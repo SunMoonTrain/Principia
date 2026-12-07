@@ -5,5 +5,138 @@ title: |
 goal: |
   会证明调和函数的平均值性质和极值原理，并用极值原理证明拉普拉斯方程和泊松方程的狄利克雷问题的解唯一。
 prerequisites: [math.pde.pde-basics, math.vector-calculus.divergence-theorem, math.vector-calculus.vector-identities, math.vector-calculus.greens-theorem]
-status: outline
+minutes: 28
+summary: |
+  $V$有界、$u$连同边界连续、$\Delta u=0$：边界上取得到最值，边界值定出$u$。
+status: reviewed
 ---
+
+## 这一节要回答的问题
+
+一块铁板里没有热源，上下两面绝热，四周的温度固定不变，过很久，板里各处的温度不再变化。最热的地方会在板的正中间吗？四周的温度给定以后，里面的温度是不是也就定了？
+
+## 讲解
+
+### 拉普拉斯方程与泊松方程
+
+$x^2-y^2$满足$u_{xx}+u_{yy}=0$。空间里$\frac1r$（$r=|\vb r|\ne0$）也类似：$\bigl(\frac1r\bigr)_{xx}=-\frac1{r^3}+\frac{3x^2}{r^5}$，$y$、$z$两项同样，加起来是$-\frac3{r^3}+\frac{3r^2}{r^5}=0$。$u_{xx}+u_{yy}+u_{zz}$就是[拉普拉斯算子](lesson:math.vector-calculus.vector-identities#def-laplacian)（Laplacian）$\nabla^2u$，这里写成$\Delta u$，平面上只有前两项。
+
+::anchor{id="def-laplace-equation"}
+方程$\Delta u=0$叫作:term[拉普拉斯方程]{id="math.pde.laplace-equation"}（Laplace's equation），它的二阶偏导数（second-order partial derivative）连续的解就是[调和函数](lesson:math.vector-calculus.vector-identities#def-harmonic)（harmonic function）；方程$-\Delta u=f$（$f$是给定的函数）叫作:term[泊松方程]{id="math.pde.poisson-equation"}（Poisson's equation）。
+
+为什么这样定义：它们描述不随时间变化的状态。没有热源时，不再变化的温度满足$\Delta u=0$；有热源时满足$-\Delta u=f$（条件见[热方程的推导](lesson:math.pde.heat-equation)）。带上负号，正的$f$就是源，静电学的[泊松方程](lesson:physics.electromagnetism.poisson-equation#thm-poisson)$\nabla^2\varphi=-\frac\rho{\varepsilon_0}$就是$f=\frac\rho{\varepsilon_0}$；有的书写$\Delta u=f$，差一个号。
+
+边界情况：$(\ln r)_{xx}=\frac1{r^2}-\frac{2x^2}{r^4}$，平面上两项相加是$0$，$\ln r$在原点以外调和；空间里三项相加是$\frac1{r^2}$，不调和。
+
+### 狄利克雷问题
+
+铁板的问题，是已知四周的$u$求里面的$u$。
+
+::anchor{id="def-dirichlet-problem"}
+设空间的一块$V$不含边界$\partial V$，每一点周围都有一个小球整个在$V$里。给定$V$里的$f$和$\partial V$上连续的$g$，求$u$：在$V$里二阶偏导数连续、$-\Delta u=f$，在$V$连同边界上连续，$\partial V$上$u=g$。这个:term[边值问题]{id="math.pde.boundary-value-problem"}（boundary value problem）叫作:term[狄利克雷问题]{id="math.pde.dirichlet-problem"}（Dirichlet problem）；平面上写$D$，球换成圆盘。
+
+为什么这样定义：$u$不连到边界的话，随便取一个满足方程的函数，在边界上另外规定成$g$就算解，$g$等于没给。边界情况：$V$伸到无穷远时解可以不止一个，半空间（half-space）$z>0$、$f=0$、$g=0$时，$u=0$和$u=z$都是解。
+
+### 平均值性质
+
+[拉普拉斯算子](lesson:math.vector-calculus.vector-identities#def-laplacian)的定义说过，平面上半径$r$的小圆周上，$u$的平均值（average value）约是圆心的值加$\frac{r^2}4\Delta u$。$u$在整个圆盘上调和时，不论圆多大都恰好相等。
+
+::anchor{id="thm-mean-value"}
+**定理 1（:term[平均值性质]{id="math.pde.mean-value-property"}，mean value property）**　设$u$在$V$里调和，$B_a(\vb r_0)$是以$\vb r_0$为球心、$a$为半径的球，连同球面$\partial B_a(\vb r_0)$都在$V$里。则球心的值等于球面上的平均值，$u(\vb r_0)=\frac1{4\pi a^2}\oint_{\partial B_a(\vb r_0)}u\,\dd a$；平面上换成圆周，$u(\vb r_0)=\frac1{2\pi a}\oint u\,\dd s$。
+
+**证明思路**：记$m(\rho)$是$u$在球面$\partial B_\rho(\vb r_0)$上的平均值。球面上的点写成$\vb r_0+\rho\vb n$（$|\vb n|=1$），面积放大$\rho^2$倍，所以$m(\rho)=\frac1{4\pi}\oint_{|\vb n|=1}u(\vb r_0+\rho\vb n)\,\dd a$。$u$的偏导数（partial derivative）连续，对$\rho$求导可以移进积分号（区间上的情形见[含参变量积分](lesson:math.analysis.parameter-integrals#thm-leibniz-rule)，球面上同理），由链式法则（chain rule），被积函数（integrand）变成$\nabla u\cdot\vb n$。$\vb n$正是球面的外法向（outward normal），由散度定理（divergence theorem）
+
+$$
+m'(\rho)=\frac1{4\pi\rho^2}\oint_{\partial B_\rho(\vb r_0)}\nabla u\cdot\dd\vb a=\frac1{4\pi\rho^2}\iiint_{B_\rho(\vb r_0)}\Delta u\,\dd V=0 .
+$$
+
+所以$m$在$0<\rho\le a$上不变，$\rho\to0$时它趋于$u(\vb r_0)$。平面上用[格林公式](lesson:math.vector-calculus.greens-theorem#thm-green-flux)（Green's theorem）的通量（flux）形式。
+
+$\Delta u\ne0$时这个式子也有用：$\rho$很小时$m'(\rho)\approx\frac\rho3\Delta u(\vb r_0)$，球面上的平均值约是$u(\vb r_0)+\frac{\rho^2}6\Delta u(\vb r_0)$。
+
+为什么重要：[调和函数](lesson:math.vector-calculus.vector-identities#def-harmonic)「在每一点都等于周围的平均值」，说的就是它；电磁学的[电势](lesson:physics.electromagnetism.poisson-equation#thm-mean-value)、复分析的[平面情形](lesson:math.complex-analysis.maximum-modulus#thm-mean-value)各有证法。边界情况：球要整个在$V$里。$\frac1{|\vb r-\vb p|}$在$\vb p$以外调和，球面不围着$\vb p$时平均值等于球心的值，围着时是$\frac1a$，不等于球心的值（见[球壳定理](lesson:physics.newtonian-mechanics.shell-theorem#thm-shell)一节）。
+
+### 极值原理
+
+$x^2-y^2$在圆盘$x^2+y^2\le1$上的最大值$1$、最小值$-1$都在圆周上取到。
+
+::anchor{id="thm-maximum-principle"}
+**定理 2（:term[极值原理]{id="math.pde.maximum-principle"}，maximum principle）**　设$V$（平面上是$D$）有界，$u$在$V$连同边界上连续、在$V$里调和，则$u$在$V$连同边界上的最大值和最小值都能在$\partial V$上取到。
+
+**证明思路**：由[最值定理](lesson:math.vector-calculus.multivariable-limits#thm-extreme-value)（extreme value theorem，空间里同理），$u$取到最大值$M$。设在$V$里的$P$取到，$d$是$P$到$\partial V$的距离，$\rho<d$时球$B_\rho(P)$连同球面都在$V$里，球面上$u\le M$而平均值是$M$；连续的$M-u\ge0$平均为$0$，只能处处为$0$。所以$B_d(P)$里处处$u=M$，由连续性，$\partial V$上离$P$最近的点处也是$M$。最小值看$-u$。
+
+取$V$为小球，说的就是[没有坑、没有包](lesson:math.vector-calculus.vector-identities#def-harmonic)。铁板最热、最冷的地方都能在四周找到；最大、最小都管，叫极值原理。电磁学[波导](lesson:physics.electromagnetism.waveguides#thm-no-tem)一节用的是平面的情形。边界情况：$V$要有界，半空间里$u=z$在边界上是$0$，里面却无界。
+
+::anchor{id="thm-strong-maximum"}
+**定理 3（强极值原理，strong maximum principle）**　设$V$（平面上是$D$）里任意两点都能用落在$V$里的折线连起来，$u$在$V$里调和，并在$V$里某一点取到最大值或最小值，则$u$在$V$里是常数。
+
+**证明思路**：设最大值$M$在$P$取到（最小值看$-u$），用折线把它和$V$里任一点$Q$连起来。折线上的点到$\partial V$的距离连续变化、处处为正，由[最值定理](lesson:math.calculus.closed-interval-properties#thm-extreme-value)不小于某个$d_0>0$（没有边界时任取）。取$a<d_0$，沿折线取$P=P_0,P_1,\dots,P_N=Q$，相邻两点相距小于$a$（几何图像）。照定理 2 的论证，$B_a(P_0)$里处处$u=M$，$P_1$在里面，$u(P_1)=M$，一个球接一个球推到$u(Q)=M$。
+
+边界情况：$V$是两个分开的球时，$u$在一个里是$0$、在另一个里是$1$，处处调和，取到最大值却不是常数。
+
+### 唯一与比较
+
+::anchor{id="thm-dirichlet-unique"}
+**定理 4**　设$V$（平面上是$D$）有界，$u_1$、$u_2$是同一个$f$、边界值分别为$g_1$、$g_2$的:term[狄利克雷问题]{id="math.pde.dirichlet-problem"}的解。则$V$里处处$|u_1-u_2|\le\max_{\partial V}|g_1-g_2|$；特别地，解至多一个。
+
+**证明**：由:term[叠加原理]{id="math.pde.superposition-principle"}（superposition principle），$w=u_1-u_2$在$V$里满足$\Delta w=0$，连同边界连续，$\partial V$上$w=g_1-g_2$。由定理 2，$w$的最值都能在$\partial V$上取到，所以$|w|\le\max_{\partial V}|g_1-g_2|$；$g_1=g_2$时$w=0$。
+
+四周的温度定了，里面的也就定了；猜出一个满足方程和边界值的函数，它就是解（电磁学[唯一性定理与镜像法](lesson:physics.electromagnetism.images-uniqueness)靠的就是它）。边界值改一点，解处处只改那么一点（见[适定性](lesson:math.pde.well-posedness)）。解存不存在是另一回事，这里不证。
+
+$V$无界时要另加条件：空间里常要求$|\vb r|\to\infty$时$u\to0$，平面上常只要求$u$有界（第 6 题，平面只证两例）。
+
+## 几何图像
+
+![示意图，球画成圆。一块不规则的 V，边界是闭曲线 ∂V，下边凹进去一块，把左右两部分隔开。左下的圆点 P 和右下的圆点 Q 由一条三段的绿色折线连起来，折线绕过凹口，整条落在 V 里。沿折线画了十个一样大的蓝色圆，半径都是 a，圆心都在折线上，每个圆心都落在前一个圆里；以 P 为心的第一个圆颜色浓一些，最后一个以 Q 为心。所有的圆都在 V 里。](ball-chain.svg)
+
+这是定理 3 的证明，球画成圆，球心依次是$P_0=P,P_1,\dots,P_9=Q$：折线从$P$绕到$Q$，球的半径$a$比折线到$\partial V$的最短距离小，所以每个球都整个在$V$里。$u$在$P$取到最大值$M$，第一个球（颜色浓的）里就处处是$M$；第二个球的球心在第一个球里，$u$在那里也等于$M$，第二个球里又处处是$M$，这样一直推到$Q$。平面的情形，复分析叫作[调和函数的最大值原理](lesson:math.complex-analysis.maximum-modulus#thm-min-harmonic)（maximum principle for harmonic functions）。
+
+:::anim{component="function-plot"}
+range: { x: [0, 6.2832], y: [-1.8, 1.5] }
+functions:
+  - expr: "ln(4 + b^2 - 4*b*cos(x))/2"
+    label: |
+      圆周上的$\ln|\vb r-\vb p|$
+  - expr: "ln(2)"
+    label: |
+      圆心处的值$\ln2$
+sliders:
+  - name: b
+    min: 0.2
+    max: 1.8
+    step: 0.1
+    default: 1
+    label: |
+      圆周的半径$b$
+:::
+
+这是定理 1 在平面上的例子：$\ln|\vb r-\vb p|$在$\vb p$以外调和，$\vb p$离圆心$2$，圆周的半径$b$小于$2$，圆盘不含$\vb p$。横轴写作 x，是圆周上的点的方向角，从$\vb p$的方向量起，纵轴写作 y。蓝线是圆周上的值，橙线是圆心处的值$\ln2$：蓝线低于橙线的部分和高于橙线的部分，面积总是一样大，所以平均值总是$\ln2$。$b$越接近$2$，蓝线在$\vb p$的方向上凹得越深，平均值照样不变。
+
+## 例题
+
+### 例 1　圆盘上的解
+
+解:term[狄利克雷问题]{id="math.pde.dirichlet-problem"}：圆盘$x^2+y^2<4$里$\Delta u=0$，圆周上$u=x^2y$。
+
+**为什么想到这么做**：圆周上$4-x^2-y^2=0$，给$x^2y$加上$4-x^2-y^2$的多项式倍，边界值不变；挑一个，让$\Delta$抵消。
+
+**推导**：$\Delta(x^2y)=2y$，$\Delta\bigl((4-x^2-y^2)y\bigr)=-8y$，所以取
+
+$$
+u=x^2y+\frac14(4-x^2-y^2)y=y+\frac{3x^2y-y^3}4 ,
+$$
+
+它满足$\Delta u=0$和边界值，由定理 4，解只有它。圆心处$u=0$，正是$x^2y$在圆周上的平均值。
+
+### 例 2　估计中心的值
+
+正方形$-1<x<1$、$-1<y<1$里$-\Delta u=1$，四边上$u=0$（均匀发热的薄板）。设解存在，估计$u(0,0)$。
+
+**为什么想到这么做**：$\Delta\frac{x^2+y^2}4=1$，所以$w=u+\frac{x^2+y^2}4$调和，边界值又已知，可以用:term[极值原理]{id="math.pde.maximum-principle"}。
+
+**推导**：四边上$w=\frac{x^2+y^2}4$，$x^2$、$y^2$里有一个是$1$，另一个在$0$和$1$之间，所以$\frac14\le w\le\frac12$。由定理 2，$\frac14\le u(0,0)=w(0,0)\le\frac12$；数值解约为$0.295$。
+
+## 常见误区
+
+- 「调和函数没有比周围都高的包，也没有比周围都低的坑，所以偏导数不会同时为$0$。」$x^2-y^2$在原点偏导数都是$0$，可它沿$x$轴往上弯、沿$y$轴往下弯，原点是:term[鞍点]{id="math.vector-calculus.saddle-point"}（saddle point），不是包也不是坑。
+- 「球面上的平均值等于球里每一点的值。」:term[平均值性质]{id="math.pde.mean-value-property"}只说球心：$u=x$在以原点为球心的球面上平均值是$0$，球里别的点的值一般不是$0$。

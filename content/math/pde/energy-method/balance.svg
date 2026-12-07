@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 262" width="660" height="262" font-size="14">
+  <!-- 两幅示意图，都是 (x, t) 平面上的矩形 [0, L] × [0, t₁]（宽 180、高 120；左幅 x 从 84 到 264，右幅 x 从 408 到 588，y 从 66 到 186）。蓝线是开始和 t₁ 两个时刻，绿线是两端。淡蓝色的箭头从底边走到顶边：左幅一样宽，表示能量不增不减；右幅越走越窄，表示里面一直在减。箭头的宽窄只是示意。 -->
+  <!-- 坐标轴：x 轴从右下角伸出，t 轴从左上角伸出 -->
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <line x1="266" y1="186" x2="300" y2="186" />
+    <line x1="590" y1="186" x2="624" y2="186" />
+    <line x1="84" y1="64" x2="84" y2="44" />
+    <line x1="408" y1="64" x2="408" y2="44" />
+  </g>
+  <g fill="currentColor">
+    <path d="M 306 186 L 298 189.6 L 298 182.4 Z" />
+    <path d="M 630 186 L 622 189.6 L 622 182.4 Z" />
+    <path d="M 84 38 L 87.6 46 L 80.4 46 Z" />
+    <path d="M 408 38 L 411.6 46 L 404.4 46 Z" />
+  </g>
+  <!-- 箭头：左幅等宽，右幅渐窄 -->
+  <g style="fill: var(--accent, #2563eb)" fill-opacity="0.3">
+    <path d="M 107 180 L 107 94 L 101 94 L 114 76 L 127 94 L 121 94 L 121 180 Z" />
+    <path d="M 227 180 L 227 94 L 221 94 L 234 76 L 247 94 L 241 94 L 241 180 Z" />
+    <path d="M 428 180 L 436 92 L 433 92 L 438 76 L 443 92 L 440 92 L 448 180 Z" />
+    <path d="M 548 180 L 556 92 L 553 92 L 558 76 L 563 92 L 560 92 L 568 180 Z" />
+  </g>
+  <!-- 绿线：两端 -->
+  <g style="stroke: var(--good, #059669)" stroke-width="3.5" fill="none">
+    <line x1="84" y1="68" x2="84" y2="184" />
+    <line x1="264" y1="68" x2="264" y2="184" />
+    <line x1="408" y1="68" x2="408" y2="184" />
+    <line x1="588" y1="68" x2="588" y2="184" />
+  </g>
+  <!-- 蓝线：开始和 t₁ 两个时刻 -->
+  <g style="stroke: var(--accent, #2563eb)" stroke-width="3.5" fill="none">
+    <line x1="82" y1="66" x2="266" y2="66" />
+    <line x1="82" y1="186" x2="266" y2="186" />
+    <line x1="406" y1="66" x2="590" y2="66" />
+    <line x1="406" y1="186" x2="590" y2="186" />
+  </g>
+  <g fill="currentColor" text-anchor="middle">
+    <text x="174" y="24" font-size="15">两端固定的弦</text>
+    <text x="498" y="24" font-size="15">两端为 0 的杆</text>
+    <text x="174" y="122">里面</text>
+    <text x="174" y="146">不增不减</text>
+    <text x="498" y="122">里面</text>
+    <text x="498" y="146">只减不增</text>
+    <text x="84" y="208">0</text>
+    <text x="264" y="208" font-style="italic">L</text>
+    <text x="408" y="208">0</text>
+    <text x="588" y="208" font-style="italic">L</text>
+    <text x="300" y="208" font-style="italic">x</text>
+    <text x="624" y="208" font-style="italic">x</text>
+    <text x="70" y="50" font-style="italic">t</text>
+    <text x="394" y="50" font-style="italic">t</text>
+    <text x="68" y="74"><tspan font-style="italic">t</tspan><tspan baseline-shift="sub" font-size="10">1</tspan></text>
+    <text x="392" y="74"><tspan font-style="italic">t</tspan><tspan baseline-shift="sub" font-size="10">1</tspan></text>
+    <text x="174" y="244"><tspan font-style="italic">E</tspan>(<tspan font-style="italic">t</tspan><tspan baseline-shift="sub" font-size="10">1</tspan>) = <tspan font-style="italic">E</tspan>(0)</text>
+    <text x="498" y="244"><tspan font-style="italic">I</tspan>(<tspan font-style="italic">t</tspan><tspan baseline-shift="sub" font-size="10">1</tspan>) ≤ <tspan font-style="italic">I</tspan>(0)</text>
+  </g>
+  <g style="fill: var(--accent, #2563eb)" text-anchor="middle">
+    <text x="174" y="208"><tspan font-style="italic">E</tspan>(0)</text>
+    <text x="174" y="55"><tspan font-style="italic">E</tspan>(<tspan font-style="italic">t</tspan><tspan baseline-shift="sub" font-size="10">1</tspan>)</text>
+    <text x="498" y="208"><tspan font-style="italic">I</tspan>(0)</text>
+    <text x="498" y="55"><tspan font-style="italic">I</tspan>(<tspan font-style="italic">t</tspan><tspan baseline-shift="sub" font-size="10">1</tspan>)</text>
+  </g>
+  <g style="fill: var(--good, #059669)" text-anchor="middle">
+    <text x="48" y="132"><tspan font-style="italic">u</tspan><tspan baseline-shift="sub" font-size="10" font-style="italic">t</tspan><tspan> = 0</tspan></text>
+    <text x="300" y="132"><tspan font-style="italic">u</tspan><tspan baseline-shift="sub" font-size="10" font-style="italic">t</tspan><tspan> = 0</tspan></text>
+    <text x="374" y="132"><tspan font-style="italic">w</tspan> = 0</text>
+    <text x="622" y="132"><tspan font-style="italic">w</tspan> = 0</text>
+  </g>
+</svg>

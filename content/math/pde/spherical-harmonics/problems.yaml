@@ -1,0 +1,307 @@
+- id: p1
+  tier: easy
+  statement: |
+    已知连带勒让德函数$P_3^1(\cos\theta)=\frac32\sin\theta\,(5\cos^2\theta-1)$。求$Y_3^{-1}$在$\theta=\frac\pi2$、$\varphi=\pi$处的值。
+  answer:
+    type: number
+    value: 3/2*sqrt(7/(48*pi))
+  hints:
+    - |
+      先由定义写出$Y_3^1$，再用$Y_l^{-m}=(-1)^m\overline{Y_l^m}$换成$Y_3^{-1}$。两步里各有一个$(-1)^m$。
+    - |
+      $l=3$、$m=1$时，根号里是$\frac7{4\pi}\cdot\frac{2!}{4!}=\frac7{48\pi}$，所以$Y_3^1=-\sqrt{\frac7{48\pi}}\,P_3^1(\cos\theta)\,e^{i\varphi}$。取共轭，再乘$-1$，就是$Y_3^{-1}$。
+    - |
+      $Y_3^{-1}=\sqrt{\frac7{48\pi}}\,P_3^1(\cos\theta)\,e^{-i\varphi}$。$\theta=\frac\pi2$时$P_3^1=\frac32\cdot1\cdot(0-1)=-\frac32$，$e^{-i\pi}=-1$，所以值是$\frac32\sqrt{\frac7{48\pi}}\approx0.323$。
+  solution: |
+    由定义，$Y_3^1=-\sqrt{\frac7{4\pi}\cdot\frac{2!}{4!}}\,P_3^1(\cos\theta)\,e^{i\varphi}=-\sqrt{\frac7{48\pi}}\,P_3^1(\cos\theta)\,e^{i\varphi}$。$m=1$，所以
+
+    $$
+    Y_3^{-1}=-\overline{Y_3^1}=\sqrt{\frac7{48\pi}}\,P_3^1(\cos\theta)\,e^{-i\varphi} .
+    $$
+
+    在$\theta=\frac\pi2$、$\varphi=\pi$处，$P_3^1=-\frac32$，$e^{-i\pi}=-1$，得$\frac32\sqrt{\frac7{48\pi}}\approx0.323$。漏掉一个$(-1)^m$，会得到$-0.323$。
+
+- id: p2
+  tier: easy
+  statement: |
+    下列说法中，正确的有哪些？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        $\overline{Y_5^{-3}}=-Y_5^3$
+      - |
+        $Y_2^1+Y_2^{-1}$在球面上处处是实数
+      - |
+        $\int_0^{2\pi}\!\int_0^\pi\bigl|Y_3^2+iY_4^2\bigr|^2\sin\theta\,\dd\theta\,\dd\varphi=2$
+      - |
+        $\Delta_S\bigl(Y_3^2+2Y_3^{-1}\bigr)=-12\bigl(Y_3^2+2Y_3^{-1}\bigr)$
+      - |
+        单位球面上，$x^2+y^2-z^2$是$Y_2^{-2},Y_2^{-1},\dots,Y_2^2$的线性组合
+    value: [1, 3, 4]
+  hints:
+    - |
+      A 用负的$m$的定义，B 把表里的两个加起来。C 把模的平方展开，用定理 2。D、E 想一想，同一个$l$的几个球谐函数加起来，还有什么共同的性质。
+    - |
+      A：$Y_5^{-3}=(-1)^3\overline{Y_5^3}$，两边取共轭。B：两个相加，剩下$e^{-i\varphi}-e^{i\varphi}$，它是实数吗？C：展开以后有四项，交叉的两项积分各是多少？
+
+      D：$l=3$时$l(l+1)$是多少，和$m$有关吗？E：每个$Y_2^m$在球面上的平均值是多少，$x^2+y^2-z^2$的呢？
+    - |
+      A：两边取共轭，$\overline{Y_5^{-3}}=-Y_5^3$，对。B：$Y_2^1+Y_2^{-1}=-2i\sqrt{\frac{15}{8\pi}}\sin\theta\cos\theta\sin\varphi$，实部处处是$0$，又不恒为$0$，不对。C：$|Y_3^2|^2$、$|Y_4^2|^2$的积分都是$1$，交叉的两项由定理 2 是$0$，一共是$2$，对。
+
+      D：$l(l+1)=12$，和$m$无关，对。E：每个$Y_2^m$和$Y_0^0$正交，平均值是$0$；$x^2+y^2-z^2$的平均值是$\frac13+\frac13-\frac13=\frac13$，不对。选 A、C、D。
+  solution: |
+    A：$Y_5^{-3}=(-1)^3\overline{Y_5^3}$，两边取共轭就是$\overline{Y_5^{-3}}=-Y_5^3$，对。B：由表，$Y_2^1+Y_2^{-1}=\sqrt{\frac{15}{8\pi}}\sin\theta\cos\theta\,(e^{-i\varphi}-e^{i\varphi})$，即$-2i\sqrt{\frac{15}{8\pi}}\sin\theta\cos\theta\sin\varphi$，实部处处是$0$，又不恒为$0$，不对；差$Y_2^1-Y_2^{-1}$才是实的。
+
+    C：展开成$|Y_3^2|^2+|Y_4^2|^2$，再加上$Y_3^2\,\overline{iY_4^2}$和它的共轭。由定理 2，前两项的积分各是$1$，后两项的是$0$，对。D：$\Delta_S$作用在$l=3$的每一个上都是乘$-12$，和$m$无关，对。
+
+    E：$Y_2^m$和$Y_0^0$正交，而$Y_0^0$是常数，所以每个$Y_2^m$在球面上的平均值是$0$，它们的线性组合也是$0$。$x^2+y^2-z^2$的平均值是$\frac13$，不是$0$（它的$\Delta$是$2$，不调和），不对。选 A、C、D。
+
+- id: p3
+  tier: medium
+  statement: |
+    把单位球面上的函数$x^2y^2$（$x$、$y$是直角坐标）展开成球谐函数，求系数$c_{20}$。
+  answer:
+    type: number
+    value: -4*sqrt(5*pi)/105
+  hints:
+    - |
+      $c_{20}$是$x^2y^2$乘哪个函数、在球面上的积分？把$x$、$y$用$\theta$、$\varphi$写出来，别忘了面积元里的$\sin\theta$。
+    - |
+      $Y_2^0=\sqrt{\frac5{16\pi}}(3\cos^2\theta-1)$是实的，$x^2y^2=\sin^4\theta\cos^2\varphi\sin^2\varphi$。对$\varphi$积分用$\cos\varphi\sin\varphi=\frac12\sin2\varphi$；对$\theta$积分换成对$s=\cos\theta$的，被积函数（integrand）是$(1-s^2)^2(3s^2-1)$。
+    - |
+      $\int_0^{2\pi}\frac14\sin^22\varphi\,\dd\varphi=\frac\pi4$。$(1-s^2)^2(3s^2-1)=-1+5s^2-7s^4+3s^6$，从$-1$到$1$积分是$2\bigl(-1+\frac53-\frac75+\frac37\bigr)=-\frac{64}{105}$。所以$c_{20}=\sqrt{\frac5{16\pi}}\cdot\frac\pi4\cdot\bigl(-\frac{64}{105}\bigr)=-\frac{4\sqrt{5\pi}}{105}\approx-0.151$。
+  solution: |
+    $Y_2^0$是实的，由定理 4，$c_{20}=\int_0^{2\pi}\!\int_0^\pi x^2y^2\,Y_2^0\sin\theta\,\dd\theta\,\dd\varphi$。$x^2y^2=\sin^4\theta\cos^2\varphi\sin^2\varphi$，对$\varphi$积分得$\int_0^{2\pi}\frac14\sin^22\varphi\,\dd\varphi=\frac\pi4$；对$\theta$积分，令$s=\cos\theta$，
+
+    $$
+    \int_{-1}^1(1-s^2)^2(3s^2-1)\,\dd s=2\Bigl(-1+\frac53-\frac75+\frac37\Bigr)=-\frac{64}{105} .
+    $$
+
+    所以$c_{20}=\sqrt{\frac5{16\pi}}\cdot\frac\pi4\cdot\bigl(-\frac{64}{105}\bigr)=-\frac{4\sqrt{5\pi}}{105}\approx-0.151$。漏掉面积元里的$\sin\theta$，会得到约$-0.146$。
+
+    核对：$c_{20}Y_2^0=-\frac1{21}(3z^2-1)$。$x^2y^2=\frac1{15}r^4+\frac17r^2\bigl(x^2+y^2-\frac23r^2\bigr)+h_4$，$h_4$是四次齐次调和多项式；球面上$\frac17\bigl(x^2+y^2-\frac23\bigr)$正是$-\frac1{21}(3z^2-1)$。
+
+- id: p4
+  tier: medium
+  statement: |
+    一个很薄的球壳，半径是$1$，里外两面都绝热，温度$u$不随$r$变，热方程（heat equation）$u_t=\Delta u$（取适当的单位）就成了$u_t=\Delta_Su$。$t=0$时$u=(x+y)^2+z$，$x$、$y$、$z$是球面上的点的直角坐标。求$t=\frac12\ln2$时北极$(0,0,1)$处的$u$。
+  answer:
+    type: number
+    value: 13/12
+  hints:
+    - |
+      把初温拆成几个$l$的部分。由定理 1，$\Delta_S$作用在每一部分上都是乘一个数，这一部分随$t$怎样变？
+    - |
+      $(x+y)^2-\frac23r^2$调和，所以球面上$l=0$、$1$、$2$的部分是$\frac23$、$z$、$(x+y)^2-\frac23$。$u_t=-l(l+1)u$，$l$的部分随$t$乘$e^{-l(l+1)t}$。
+    - |
+      $u=\frac23+z\,e^{-2t}+\bigl[(x+y)^2-\frac23\bigr]e^{-6t}$。$t=\frac12\ln2$时$e^{-2t}=\frac12$，$e^{-6t}=\frac18$；北极处$x=y=0$、$z=1$，所以$u=\frac23+\frac12-\frac23\cdot\frac18=\frac{13}{12}\approx1.083$。
+  solution: |
+    $\Delta\bigl((x+y)^2\bigr)=4$，$\Delta(r^2)=6$，所以$(x+y)^2-\frac23r^2$是二次齐次调和多项式，单位球面上$(x+y)^2=\frac23+\bigl[(x+y)^2-\frac23\bigr]$，方括号里是$l=2$的。$z$是$l=1$的。由定理 1，$l$的部分乘上$e^{-l(l+1)t}$就满足$u_t=\Delta_Su$，所以
+
+    $$
+    u=\frac23+z\,e^{-2t}+\Bigl[(x+y)^2-\frac23\Bigr]e^{-6t} ,
+    $$
+
+    它满足方程和初温，解只有它（第 6 题（3））。$t=\frac12\ln2$时$e^{-2t}=\frac12$，$e^{-6t}=\frac18$，北极处$u=\frac23+\frac12-\frac1{12}=\frac{13}{12}\approx1.083$。
+
+    要是把$l(l+1)$当成$l^2$，会得到约$1.21$。过很久只剩$\frac23$，是初温的平均值。
+
+- id: p5
+  tier: hard
+  statement: |
+    证明定理 3，再说明多项式限制在单位球面上是有限个$Y_k^m$的线性组合。多项式的系数都可以是复数。
+
+    （1）$l$次齐次多项式写成$h=\sum_{k=0}^lz^{l-k}q_k(x,y)$，$q_k$是$x$、$y$的$k$次齐次多项式。证明$\Delta h=0$等价于
+
+    $$
+    (l-k+2)(l-k+1)\,q_{k-2}=-\bigl[(q_k)_{xx}+(q_k)_{yy}\bigr]\qquad(k=2,3,\dots,l) .
+    $$
+
+    $l=3$、$q_3=x^3$、$q_2=0$时，$h$是什么？
+
+    （2）由（1）证明，$l$次齐次调和多项式组成的向量空间（vector space），维数（dimension）是$2l+1$，再由此证明定理 3。
+
+    （3）证明每个$l$次齐次多项式都能写成$h_l+r^2h_{l-2}+r^4h_{l-4}+\cdots$，$h_k$是$k$次齐次调和多项式（可以是$0$）。由此说明，$l$次多项式限制在单位球面上，是各个$Y_k^m$（$k\le l$）的线性组合。
+  hints:
+    - |
+      （1）按$z$的幂整理$\Delta h$。（2）哪两个$q_k$可以任意取，取定以后别的就都定了？（3）$r^2$乘一个$l-2$次齐次多项式，也是$l$次齐次多项式。数一数它们和$l$次齐次调和多项式各占几维，再用定理 2 说明两者没有不为零的公共元素。
+    - |
+      （1）$\Delta(z^{l-k}q_k)=(l-k)(l-k-1)z^{l-k-2}q_k+z^{l-k}\bigl[(q_k)_{xx}+(q_k)_{yy}\bigr]$。（2）$q_l$、$q_{l-1}$各有$l+1$、$l$个系数；由定理 2，各个$r^lY_l^m$线性无关。（3）$l$次齐次多项式的维数是$\frac{(l+1)(l+2)}2$。$h=r^2q$调和时，单位球面上$h=q$，一边是各个$Y_l^m$的组合，另一边（对$l$归纳）只含$k<l$的$Y_k^m$。
+    - |
+      （1）$\Delta(z^{l-k}q_k)=(l-k)(l-k-1)z^{l-k-2}q_k+z^{l-k}\bigl[(q_k)_{xx}+(q_k)_{yy}\bigr]$。对$k$求和，按$z$的幂整理，$z^{l-k}$的系数是
+
+      $$
+      (q_k)_{xx}+(q_k)_{yy}+(l-k+2)(l-k+1)\,q_{k-2}\qquad(k=2,\dots,l) ,
+      $$
+
+      $k=0$、$1$时$q_k$的二阶偏导数是$0$，也没有$q_{k-2}$。$x$、$y$固定时$\Delta h$是$z$的多项式，它恒为$0$就是每个系数都是$0$，正是要证的式子。$l=3$、$q_3=x^3$、$q_2=0$时，$k=3$给出$2q_1=-6x$，$k=2$给出$q_0=0$，所以$h=x^3-3xz^2$。
+
+      （2）$q_l$、$q_{l-1}$任意取定，由（1），$q_l$定出$q_{l-2}$、$q_{l-4}$……，$q_{l-1}$定出$q_{l-3}$……，恰好得到一个调和的$h$。$q_l$是$x^l,x^{l-1}y,\dots,y^l$的组合，有$l+1$个系数，$q_{l-1}$有$l$个（$l=0$时没有$q_{l-1}$）。每次取一个系数为$1$、别的为$0$，得到的$2l+1$个$h$是一组基（basis），所以维数是$2l+1$。
+
+      $r^lY_l^m$（$m=-l,\dots,l$）都是$l$次齐次调和多项式，正好$2l+1$个。设$\sum_ma_mr^lY_l^m=0$，取$r=1$，乘$\overline{Y_l^k}$在单位球面上积分，由定理 2 得$a_k=0$，所以它们线性无关。个数等于维数，它们就是一组基（[基与维数](lesson:math.linear-algebra.basis-dimension#thm-basis-criteria)，系数换成复数同理），每个$l$次齐次调和多项式都是它们的线性组合，写法唯一，这就是定理 3。
+
+      （3）对$l$归纳（[数学归纳法](lesson:math.logic-sets.induction)）。$l=0$、$1$时多项式本身就调和。设$l\ge2$，次数比$l$低时都成立。$x^\alpha y^\beta z^\gamma$（$\alpha+\beta+\gamma=l$）有$\frac{(l+1)(l+2)}2$个，所以$l$次齐次多项式的维数是$\frac{(l+1)(l+2)}2$；其中调和的占$2l+1$维，$r^2q$（$q$是$l-2$次齐次多项式）占$\frac{(l-1)l}2$维，加起来恰好是$\frac{(l+1)(l+2)}2$。
+
+      两部分的公共元素只有$0$：设$h=r^2q$调和，单位球面上$h=q$。$q$的次数低，已经成立，再由定理 3，$q$在球面上是$k=l-2,l-4,\dots$的各个$Y_k^m$的组合，而$h$是各个$Y_l^m$的组合。由定理 2，$h\,\overline q$在球面上的积分是$0$，可它就是$|h|^2$的积分，所以$h$在球面上是$0$；$h$是齐次的，处处是$0$。
+
+      于是两部分的基合起来线性无关，个数等于整个空间的维数，是整个空间的一组基，每个$l$次齐次多项式都是$h_l+r^2q$；$q$的次数低，已经写得成那样，代进去就是要证的式子。令$r=1$，它在单位球面上是$h_l+h_{l-2}+h_{l-4}+\cdots$，由定理 3，每个$h_k$都是$Y_k^m$的线性组合。一般的$l$次多项式按次数分成几个齐次的部分，每一部分都这样写。
+  reference: |
+    （1）$z^{l-k}$的系数是$(q_k)_{xx}+(q_k)_{yy}+(l-k+2)(l-k+1)q_{k-2}$（$k\ge2$），$k=0,1$时为$0$。例：$h=x^3-3xz^2$。
+
+    （2）$q_l$、$q_{l-1}$自由，$(l+1)+l=2l+1$维。$r^lY_l^m$由定理 2 线性无关，个数等于维数，是基。
+
+    （3）归纳：$\dim=\frac{(l+1)(l+2)}2=(2l+1)+\frac{(l-1)l}2$；$h=r^2q$调和时，球面上$h=q$，由归纳假设$q$是$k<l$的$Y_k^m$的组合，$\oint|h|^2=\oint h\overline q=0$，$h=0$。所以$p=h_l+r^2q$，再对$q$用归纳假设；$r=1$得有限和。
+
+- id: p6
+  tier: hard
+  statement: |
+    记$\dd a=\sin\theta\,\dd\theta\,\dd\varphi$，$\oint f\,\dd a$是$f$在单位球面上的积分。$f$、$g$是单位球面上的函数，可以取复数值，满足定理 4 的条件。
+
+    （1）证明$\oint f\,\Delta_Sg\,\dd a=-\oint\bigl(f_\theta g_\theta+\frac{f_\varphi g_\varphi}{\sin^2\theta}\bigr)\dd a$。由此说明$\oint f\,\Delta_Sg\,\dd a=\oint g\,\Delta_Sf\,\dd a$，并且$\oint\overline f\,\Delta_Sf\,\dd a\le0$，只在$f$是常数时等于$0$。
+
+    （2）设$f$照定理 4 那样延出去以后，四阶偏导数连续，$c_{lm}$是它的系数。证明$l\ge1$时$|c_{lm}|\le\frac C{l^2(l+1)^2}$，$C$和$l$、$m$无关。再用$|Y_l^m|\le\sqrt{\frac{2l+1}{4\pi}}$（第 8 题），证明$f$的展开式在球面上一致收敛。
+
+    （3）薄球壳上的热方程$u_t=D\,\Delta_Su$（$D>0$，见第 4 题），初温是（2）里的$f$，$f$是实的。写出级数解，再由（1）说明，连续到$t=0$的解（$t>0$时$u_t$连续，每个时刻的$u$满足定理 4 的条件）只有它。记初温的平均值是$M$，证明平均温度总是$M$，并且
+
+    $$
+    \oint(u-M)^2\,\dd a\le e^{-4Dt}\oint(f-M)^2\,\dd a .
+    $$
+
+    过很久，球壳上还看得出的是什么样的冷热？
+  hints:
+    - |
+      （1）$\sin\theta\,\Delta_Sg=(\sin\theta\,g_\theta)_\theta+\frac1{\sin\theta}g_{\varphi\varphi}$，两项各分部积分（integration by parts）。（2）把$\overline{Y_l^m}$写成$\Delta_S\overline{Y_l^m}$的倍数，用（1）把$\Delta_S$挪到$f$上，挪两次。（3）每个$c_{lm}$随$t$乘多少？$\oint(u-M)^2\,\dd a$用系数怎样写？
+    - |
+      （1）在$\varepsilon\le\theta\le\pi-\varepsilon$上做，端点的项带着$\sin\varepsilon$；对$\varphi$绕一圈，两端抵消。（2）$c_{lm}=\frac1{l^2(l+1)^2}\oint(\Delta_S\Delta_Sf)\,\overline{Y_l^m}\,\dd a$，再用$|Y_l^m|\le\frac12\bigl(1+|Y_l^m|^2\bigr)$。（3）$u=\sum c_{lm}e^{-l(l+1)Dt}Y_l^m$；唯一看两个解之差$w$的$\oint w^2\,\dd a$；$l\ge1$时$l(l+1)\ge2$。
+    - |
+      （1）$\sin\theta\,\Delta_Sg=(\sin\theta\,g_\theta)_\theta+\frac1{\sin\theta}g_{\varphi\varphi}$。在$\varepsilon\le\theta\le\pi-\varepsilon$上对$\theta$分部积分，
+
+      $$
+      \int_\varepsilon^{\pi-\varepsilon}f\,(\sin\theta\,g_\theta)_\theta\,\dd\theta=\Bigl[f\sin\theta\,g_\theta\Bigr]_\varepsilon^{\pi-\varepsilon}-\int_\varepsilon^{\pi-\varepsilon}f_\theta g_\theta\sin\theta\,\dd\theta ;
+      $$
+
+      对$\varphi$绕一圈，两端的值相同，$\int_0^{2\pi}fg_{\varphi\varphi}\,\dd\varphi=-\int_0^{2\pi}f_\varphi g_\varphi\,\dd\varphi$。$g_\theta$、$\frac{g_\varphi}{\sin\theta}$是$g$沿经线、纬线每单位长度的变化，有界，$f$的也是，所以$\varepsilon\to0$时端点的项趋于$0$，其余的积分都有极限，得到要证的式子。它的右边对调$f$、$g$不变，所以$\oint f\,\Delta_Sg\,\dd a=\oint g\,\Delta_Sf\,\dd a$。
+
+      把$f$、$g$换成$\overline f$、$f$，$\oint\overline f\,\Delta_Sf\,\dd a=-\oint\bigl(|f_\theta|^2+\frac{|f_\varphi|^2}{\sin^2\theta}\bigr)\dd a\le0$。等于$0$时，$f_\theta$、$f_\varphi$处处是$0$，$f$沿经线、纬线都不变，是常数。
+
+      （2）$\Delta_S$的系数是实的，$\Delta_S\overline{Y_l^m}=-l(l+1)\overline{Y_l^m}$，由（1），
+
+      $$
+      c_{lm}=\oint f\,\overline{Y_l^m}\,\dd a=-\frac1{l(l+1)}\oint f\,\Delta_S\overline{Y_l^m}\,\dd a=-\frac1{l(l+1)}\oint(\Delta_Sf)\,\overline{Y_l^m}\,\dd a .
+      $$
+
+      $f$沿半径不变地延出去以后，$\Delta f=\frac1{r^2}\Delta_Sf$，所以$r^2\Delta f$也沿半径不变，就是$\Delta_Sf$的延拓，二阶偏导数连续，$\Delta_Sf$也满足定理 4 的条件。再做一次，$c_{lm}=\frac1{l^2(l+1)^2}\oint(\Delta_S\Delta_Sf)\,\overline{Y_l^m}\,\dd a$。$\Delta_S\Delta_Sf$连续，在球面上有界，设绝对值不超过$B$；又$|Y_l^m|\le\frac12\bigl(1+|Y_l^m|^2\bigr)$，由定理 2，它在球面上的积分不超过$\frac12(4\pi+1)$，所以取$C=\frac12(4\pi+1)B$就行。
+
+      于是$|c_{lm}Y_l^m|\le\frac C{l^2(l+1)^2}\sqrt{\frac{2l+1}{4\pi}}$，同一个$l$的$2l+1$项加起来，不超过常数乘$\frac{l^{3/2}}{l^4}=l^{-5/2}$。$\sum l^{-5/2}$收敛，由魏尔斯特拉斯判别法（Weierstrass M-test，见[函数项级数与魏尔斯特拉斯判别法](lesson:math.analysis.function-series#thm-weierstrass-m-test)），展开式在球面上一致收敛。
+
+      （3）$u=\sum_{l,m}c_{lm}e^{-l(l+1)Dt}Y_l^m$。每一项满足方程；$c_{lm}$有界，$Y_l^m$和它的偏导数只按$l$的幂增长，$t\ge t_0>0$时，因子$e^{-l(l+1)Dt}$比$l$的任何幂变小得都快，可以逐项求导；由（2），级数对$t\ge0$和球面上的点一致收敛，$u$连续，由定理 4，$t=0$时是$f$。设$w$是两个解之差，$t>0$时$w_t$连续，求导可以移进积分号（区间上的情形见[含参变量积分](lesson:math.analysis.parameter-integrals#thm-leibniz-rule)，球面上同理），由（1），$\oint w^2\,\dd a$对$t$的导数是$2D\oint w\,\Delta_Sw\,\dd a\le0$。$\oint w^2\,\dd a$连续到$t=0$，在那里是$0$，又不小于$0$，所以一直是$0$，$w=0$。
+
+      平均温度是$c_{00}Y_0^0$，不随$t$变，就是$M$。$u-M$只含$l\ge1$的项，乘上自己的共轭逐项积分，由定理 2，
+
+      $$
+      \oint(u-M)^2\,\dd a=\sum_{l\ge1}\sum_m|c_{lm}|^2e^{-2l(l+1)Dt}\le e^{-4Dt}\sum_{l\ge1}\sum_m|c_{lm}|^2 ,
+      $$
+
+      因为$l\ge1$时$l(l+1)\ge2$；右边的和就是$t=0$时的$\oint(f-M)^2\,\dd a$。过很久，$l=1$的项按$e^{-2Dt}$变小，$l\ge2$的至少按$e^{-6Dt}$，剩下的是$u\approx M+e^{-2Dt}(\alpha x+\beta y+\gamma z)$：只要$\alpha$、$\beta$、$\gamma$不全为零，就是一边偏暖、正对面偏冷，分界是一个大圆。
+  reference: |
+    （1）$\sin\theta\,\Delta_Sg=(\sin\theta g_\theta)_\theta+\frac{g_{\varphi\varphi}}{\sin\theta}$，分部积分，端点项带$\sin\varepsilon\to0$，$\varphi$方向周期。右边对称；$\oint\overline f\Delta_Sf=-\oint(|f_\theta|^2+|f_\varphi|^2/\sin^2\theta)\le0$，等号只在常数。
+
+    （2）$c_{lm}=-\frac1{l(l+1)}\oint(\Delta_Sf)\overline{Y_l^m}=\frac1{l^2(l+1)^2}\oint(\Delta_S^2f)\overline{Y_l^m}$，$\oint|Y_l^m|\le\frac12(4\pi+1)$，$C=\frac12(4\pi+1)\max|\Delta_S^2f|$。每个$l$的和$\le Kl^{-5/2}$，一致收敛。
+
+    （3）$u=\sum c_{lm}e^{-l(l+1)Dt}Y_l^m$；$\dv{}t\oint w^2=2D\oint w\Delta_Sw\le0$，唯一。平均值$c_{00}Y_0^0=M$不变，$\oint(u-M)^2=\sum_{l\ge1}|c_{lm}|^2e^{-2l(l+1)Dt}\le e^{-4Dt}\oint(f-M)^2$。最后剩$l=1$：一边暖、正对面冷，分界是大圆。
+
+- id: p7
+  tier: thinking
+  statement: |
+    球面上的点写成单位向量$\vb n$，$-\vb n$是正对面的点，叫作$\vb n$的对径点（antipodal point）。$Y$是同一个$l$的$Y_l^{-l},\dots,Y_l^l$的一个线性组合。
+
+    （1）$Y(-\vb n)$和$Y(\vb n)$有什么关系？例 2 的展开式里，$l=3,5,7,\dots$的项都是$0$，为什么？
+
+    （2）球面上和$\vb n$的夹角都等于$\beta$的点组成一个圆。先取$\vb n$是北极，再取任意的$\vb n$，看看$Y$在这个圆上的平均值和$Y(\vb n)$是什么关系。$\beta$很小时，和平面上小圆周的平均值比一比。
+
+    （3）只知道一个函数在每个大圆上的平均值，能定出这个函数吗？定得出的是哪一部分，定不出的是哪一部分？
+  hints:
+    - |
+      （1）$r^lY$是$l$次齐次多项式，$\vb r$换成$-\vb r$会怎样？再把$\max(0,x)$拆成两个简单的函数。
+
+      （2）沿纬线圈平均，哪些$m$的项留得下来？在北极，哪些$m$的项不为零？（3）大圆就是$\beta=\frac\pi2$的圆。
+    - |
+      （1）$\max(0,x)=\frac12x+\frac12|x|$。（2）$Y=\sum a_mY_l^m$，两处都只剩$m=0$的一项。$\vb n$任意时，把$z$轴换到$\vb n$的方向。
+
+      $\beta$很小时$\cos\beta\approx1-\frac{\beta^2}2$，$P_l'(1)$由勒让德方程（Legendre's equation）在$x=1$处定出来。（3）看$P_l(0)$：$l$是奇数、偶数时各怎样？
+    - |
+      （1）$r^lY$是$l$次齐次多项式，$\vb r$换成$-\vb r$，每一项都乘$(-1)^l$，所以$Y(-\vb n)=(-1)^lY(\vb n)$。$\max(0,x)=\frac12x+\frac12|x|$，$\frac12x$只有$l=1$；$|x|$在对径点上相等，$l$是奇数时$\overline{Y_l^m}$在对径点上反号，$|x|\,\overline{Y_l^m}$在相对的两个半球上的积分抵消，系数是$0$。所以$\max(0,x)$里除了$l=1$，只有偶数的$l$。
+
+      （2）$\vb n$是北极时，这个圆是纬线圈$\theta=\beta$。$Y=\sum a_mY_l^m$沿它绕一圈平均，$m\ne0$的项含$e^{im\varphi}$，平均是$0$，剩下$a_0\sqrt{\frac{2l+1}{4\pi}}\,P_l(\cos\beta)$；在北极，$m\ne0$的项是$0$，$P_l(1)=1$，$Y(\vb n)=a_0\sqrt{\frac{2l+1}{4\pi}}$。所以平均值是$P_l(\cos\beta)\,Y(\vb n)$。$\vb n$任意时，把$z$轴换到$\vb n$的方向，$Y$还是新的同一个$l$的球谐函数的线性组合（讲解里定理 3 后面），照样成立。
+
+      $\beta$很小时，$\cos\beta\approx1-\frac{\beta^2}2$；勒让德方程里令$x=1$，得$2P_l'(1)=l(l+1)$。所以$P_l(\cos\beta)\approx1-\frac{l(l+1)}4\beta^2$，平均值约是$Y(\vb n)+\frac{\beta^2}4\Delta_SY(\vb n)$。平面上，半径$r$的小圆周上的平均值约是圆心的值加$\frac{r^2}4\Delta u$（[拉普拉斯方程与调和函数](lesson:math.pde.laplace-equation)），一模一样：$\Delta_S$就是球面上的$\Delta$。
+
+      （3）大圆是$\beta=\frac\pi2$的圆，$\vb n$是它的轴的方向。设$f$满足定理 4 的条件，$f_l$是它的$l$的部分，沿这个大圆逐项平均，得$\sum_lP_l(0)f_l(\vb n)$。$l$是奇数时$P_l$是奇函数，$P_l(0)=0$，$f_l$没有留下来。$l$是偶数时$P_l'$是奇函数，$P_l'(0)=0$，而$P_l$的零点都是单零点（simple zero，[球坐标下的分离变量与勒让德多项式](lesson:math.pde.legendre-polynomials)第 6 题（3）），所以$P_l(0)\ne0$。
+
+      把大圆上的平均值看成$\vb n$的函数，它的$l$的部分就是$P_l(0)f_l$，除以$P_l(0)$，偶数$l$的$f_l$都定得出来，合起来是$\frac12\bigl[f(\vb n)+f(-\vb n)\bigr]$。奇数$l$的合起来是$\frac12\bigl[f(\vb n)-f(-\vb n)\bigr]$，一点也定不出：大圆上的点和它的对径点成对出现，对径点上反号的函数，沿每个大圆的平均都是$0$，加上它什么都看不出来。例 2 里的$\frac12x$就是这样，单看大圆上的平均，分不出太阳在哪一边。
+  reference: |
+    （1）$r^lY$是$l$次齐次多项式，$Y(-\vb n)=(-1)^lY(\vb n)$。$\max(0,x)=\frac12x+\frac12|x|$，$|x|$对径点上相等，奇数$l$的系数为$0$。
+
+    （2）平均值$=P_l(\cos\beta)Y(\vb n)$：北极时只剩$m=0$；任意$\vb n$转轴。小$\beta$：$P_l(\cos\beta)\approx1-\frac{l(l+1)}4\beta^2$，平均值$\approx Y+\frac{\beta^2}4\Delta_SY$，和平面的$\frac{r^2}4\Delta u$一样。
+
+    （3）大圆平均是$\sum P_l(0)f_l(\vb n)$，$P_l(0)=0$（$l$奇）、$\ne0$（$l$偶，单零点加$P_l'(0)=0$）。定得出偶的部分$\frac12[f(\vb n)+f(-\vb n)]$，奇的部分完全定不出。
+
+- id: p8
+  tier: thinking
+  statement: |
+    $\vb n$、$\vb n'$是单位球面上的两点，夹角是$\gamma$。固定$l$，记$Z(\vb n,\vb n')=\sum_{m=-l}^lY_l^m(\vb n)\,\overline{Y_l^m(\vb n')}$。
+
+    （1）$l=1$时，用表把$Z$算出来，写成$\gamma$的函数。
+
+    （2）单个的$Y_l^m$和$z$轴怎样取有关，$Z$却无关，为什么？由此求出一般的$Z$。
+
+    （3）取$\vb n'=\vb n$，得出什么？它怎样给出$|Y_l^m|$的界？$l\ge1$时，$2l+1$个$|Y_l^m|^2$单个看都有特殊的方向，加起来为什么就没有了？
+
+    （4）把$\frac1{|\vb r-\vb r'|}$（$r>r'$）写成一串$\vb r$的函数乘$\vb r'$的函数之和。算一团电荷在远处的电势时，这样写比含$P_l(\cos\gamma)$的写法好在哪里？
+  hints:
+    - |
+      （1）两点的夹角满足$\cos\gamma=\cos\theta\cos\theta'+\sin\theta\sin\theta'\cos(\varphi-\varphi')$。（2）$Y$是同一个$l$的任意一个线性组合时，$Z(\vb n,\vb n')\,Y(\vb n')$对$\vb n'$在球面上的积分是什么？这一条能不能把$Z$完全定下来？
+
+      （3）左边每一项都不小于$0$。（4）见[球坐标下的分离变量与勒让德多项式](lesson:math.pde.legendre-polynomials)第 7 题。
+    - |
+      （2）照第 6 题的记号，由定理 2，$\oint Z(\vb n,\vb n')\,Y(\vb n')\,\dd a'=Y(\vb n)$。换一根$z$轴得到的和也有这个性质；设两个和之差是$W(\vb n,\vb n')$，在$\oint W(\vb n,\vb n')\,Y(\vb n')\,\dd a'=0$里取$Y(\vb n')=\overline{W(\vb n,\vb n')}$。再把$z$轴取在$\vb n'$的方向上。（4）$\frac1{|\vb r-\vb r'|}=\sum\frac{r'^l}{r^{l+1}}P_l(\cos\gamma)$。
+    - |
+      （1）由表，
+
+      $$
+      Z=\frac3{4\pi}\cos\theta\cos\theta'+\frac3{8\pi}\sin\theta\sin\theta'\bigl[e^{i(\varphi-\varphi')}+e^{-i(\varphi-\varphi')}\bigr] ,
+      $$
+
+      方括号是$2\cos(\varphi-\varphi')$，所以$Z=\frac3{4\pi}\bigl[\cos\theta\cos\theta'+\sin\theta\sin\theta'\cos(\varphi-\varphi')\bigr]=\frac3{4\pi}\cos\gamma$，后一步是$\vb n\cdot\vb n'=\cos\gamma$。
+
+      （2）设$Y=\sum a_kY_l^k$是同一个$l$的任意一个线性组合。由定理 2，$\oint Z(\vb n,\vb n')\,Y(\vb n')\,\dd a'=\sum_ma_mY_l^m(\vb n)=Y(\vb n)$。换一根$z$轴，同样的和记作$Z_1$；新的球谐函数也是正交规范的，和旧的又互为线性组合（讲解里定理 3 后面），所以对同一批$Y$，$\oint Z_1(\vb n,\vb n')\,Y(\vb n')\,\dd a'=Y(\vb n)$。
+
+      两式相减，$W=Z-Z_1$满足$\oint W(\vb n,\vb n')\,Y(\vb n')\,\dd a'=0$。固定$\vb n$，$W$是各个$\overline{Y_l^m(\vb n')}$的线性组合，它的共轭正是一个这样的$Y$；取$Y(\vb n')=\overline{W(\vb n,\vb n')}$，得$\oint|W|^2\,\dd a'=0$，$W=0$。所以$Z$和$z$轴怎样取无关：它由「乘上去积分就得回$Y$」这一条定死了，这一条没有提到轴。
+
+      把$z$轴取在$\vb n'$的方向上。$\vb n'$成了北极，$m\ne0$的$Y_l^m(\vb n')$都是$0$，$\vb n$的$\theta$就是$\gamma$，只剩
+
+      $$
+      Z=Y_l^0(\vb n)\,\overline{Y_l^0(\vb n')}=\frac{2l+1}{4\pi}P_l(\cos\gamma)P_l(1)=\frac{2l+1}{4\pi}P_l(\cos\gamma) .
+      $$
+
+      这叫作球谐函数的加法定理（addition theorem）；$l=1$就是（1）。
+
+      （3）$\gamma=0$，$\sum_{m=-l}^l|Y_l^m(\vb n)|^2=\frac{2l+1}{4\pi}$，每一项都不小于$0$，所以$|Y_l^m|\le\sqrt{\frac{2l+1}{4\pi}}$，$Y_l^0$在两极取到等号。单个$|Y_l^m|^2$绕$z$轴对称，$z$轴是特殊的方向，可$z$轴是我们随手取的；加起来的和由（2）和轴的取法无关，哪个方向都不特殊，只能是常数，常数由总积分$2l+1$除以$4\pi$定。量子力学里说「填满的一层是球对称的」，就是这个式子。
+
+      （4）由（2）和[球坐标下的分离变量与勒让德多项式](lesson:math.pde.legendre-polynomials)第 7 题，$\vb n$、$\vb n'$是$\vb r$、$\vb r'$的方向，
+
+      $$
+      \frac1{|\vb r-\vb r'|}=\sum_{l=0}^\infty\frac{4\pi}{2l+1}\sum_{m=-l}^l\frac{Y_l^m(\vb n)}{r^{l+1}}\;r'^l\,\overline{Y_l^m(\vb n')} .
+      $$
+
+      $\vb r$、$\vb r'$分在两个因子里。算一团电荷在远处的电势时，电荷的分布只通过$\int r'^l\,\overline{Y_l^m(\vb n')}\,\rho(\vb r')\,\dd V'$进来，每个$l$有$2l+1$个数，算好一次，对远处的每个点都能用。$P_l(\cos\gamma)$把两个方向缠在一起，换一个方向就要重新积分；[多极展开](lesson:physics.electromagnetism.multipole-expansion)的电四极矩，做的就是$l=2$的这种拆分。
+  reference: |
+    （1）$Z=\frac3{4\pi}[\cos\theta\cos\theta'+\sin\theta\sin\theta'\cos(\varphi-\varphi')]=\frac3{4\pi}\cos\gamma$。
+
+    （2）$\oint Z(\vb n,\vb n')Y(\vb n')\dd a'=Y(\vb n)$，这一条定死$Z$（差$W$取$Y=\overline W$得$\oint|W|^2=0$），和轴无关。取$z$轴沿$\vb n'$，$Z=\frac{2l+1}{4\pi}P_l(\cos\gamma)$（加法定理）。
+
+    （3）$\sum_m|Y_l^m|^2=\frac{2l+1}{4\pi}$，$|Y_l^m|\le\sqrt{\frac{2l+1}{4\pi}}$。和与轴无关，所以是常数$\frac{2l+1}{4\pi}$。
+
+    （4）$\frac1{|\vb r-\vb r'|}=\sum_l\frac{4\pi}{2l+1}\sum_m\frac{Y_l^m(\vb n)}{r^{l+1}}r'^l\overline{Y_l^m(\vb n')}$；电荷的矩$\int r'^l\overline{Y_l^m}\rho\,\dd V'$只算一次，每个$l$有$2l+1$个，对所有场点都能用。

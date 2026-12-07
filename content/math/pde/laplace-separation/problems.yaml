@@ -1,0 +1,263 @@
+- id: p1
+  tier: easy
+  statement: |
+    圆盘$r<2$里$\Delta u=0$，$u$在圆盘连同圆周上连续，圆周上$u(2,\theta)=3+2\cos\theta-4\sin2\theta$。求$r=1$、$\theta=\frac\pi4$处的$u$。
+  answer:
+    type: number
+    value: 2 + sqrt(2)/2
+  hints:
+    - |
+      圆周上的值已经是有限项的傅里叶级数。照定理 2，到了半径$r$处，每一项要乘什么？
+    - |
+      这里半径是$2$，$\cos n\theta$、$\sin n\theta$的项乘$\bigl(\frac r2\bigr)^n$，常数项不变：$u=3+2\cdot\frac r2\cos\theta-4\bigl(\frac r2\bigr)^2\sin2\theta$。
+    - |
+      $u=3+r\cos\theta-r^2\sin2\theta$。$r=1$、$\theta=\frac\pi4$时，$u=3+\frac{\sqrt2}2-1=2+\frac{\sqrt2}2\approx2.707$。
+  solution: |
+    圆周上的傅里叶系数是$a_0=6$、$a_1=2$、$b_2=-4$，别的都是$0$。由定理 2，
+
+    $$
+    u=3+2\cdot\frac r2\cos\theta-4\Bigl(\frac r2\Bigr)^2\sin2\theta=3+r\cos\theta-r^2\sin2\theta ,
+    $$
+
+    写成直角坐标是$3+x-2xy$，确实调和。$r=1$、$\theta=\frac\pi4$时，$u=3+\frac{\sqrt2}2-1=2+\frac{\sqrt2}2\approx2.707$。
+
+- id: p2
+  tier: easy
+  statement: |
+    下列说法中，正确的有哪些？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        $u$在圆盘$r<a$里调和、连同圆周连续，那么它在圆心的值等于它在圆周上的最大值与最小值的平均
+      - |
+        $r^{1/2}\sin\frac\theta2$在圆心附近有界，所以它可以是整个圆盘$r<a$上拉普拉斯方程的解
+      - |
+        在圆盘外面$r>a$，$\bigl(\frac ar\bigr)^3\sin3\theta$满足拉普拉斯方程，并且在圆周$r=a$上是$\sin3\theta$
+      - |
+        在矩形$0<x<a$、$0<y<b$上，$u=\cos\frac{\pi x}a\cosh\frac{\pi y}a$满足拉普拉斯方程，并且在左、右两条边上$u_x=0$
+      - |
+        在扇形（sector）$0<r<a$、$0<\theta<\frac\pi3$上，$r^3\sin3\theta$满足拉普拉斯方程，并且在$\theta=0$、$\theta=\frac\pi3$两条直边上是$0$
+    value: [3, 4, 5]
+  hints:
+    - |
+      A 想一想平均值性质说的是哪一种平均。B 看$\theta$转一圈以后的值和斜率。C、E 用极坐标的$\Delta u$，D 用直角坐标求两次导。
+    - |
+      A：圆周上取$\theta^2$（$-\pi\le\theta\le\pi$），算它的平均，再和最大、最小值的平均比。B：$\theta$换成$\theta+2\pi$是同一点；只取$-\pi<\theta\le\pi$，或者只取$0\le\theta<2\pi$，在接缝两侧比一比$u$和$u_\theta$。C、E：$r^k\sin3\theta$代进$u_{rr}+\frac1ru_r+\frac1{r^2}u_{\theta\theta}$，$k$取哪些值时为$0$？D：$u_{xx}$、$u_{yy}$各是$u$的多少倍？
+    - |
+      A：圆心的值是整圈的平均。圆周上取$\theta^2$（$-\pi\le\theta\le\pi$），平均是$\frac{\pi^2}3$，最大、最小值的平均是$\frac{\pi^2}2$，不对。
+
+      B：$\theta$增加$2\pi$回到同一点，$\sin\frac\theta2$却变了号，它不是圆盘上的一个函数。取定$\theta$的范围也不行：取$-\pi<\theta\le\pi$，它在负$x$轴上从$r^{1/2}$跳到$-r^{1/2}$（起点不是$2\pi$的整数倍时都要跳）；取$0\le\theta<2\pi$，它在正$x$轴两侧都趋于$0$，接得上，可$u_\theta$从$\frac12r^{1/2}$跳到$-\frac12r^{1/2}$，斜率接不上。那里$u=0$、两侧都为正，不合平均值性质，不对。
+
+      C、E：$r^k\sin3\theta$代进去是$(k^2-9)r^{k-2}\sin3\theta$，$k=\pm3$时为$0$；圆盘外面不含圆心，$k=-3$也行，$r=a$时$\bigl(\frac ar\bigr)^3=1$，C 对，$\theta=\frac\pi3$时$\sin3\theta=\sin\pi=0$，E 对。D：$u_{xx}=-\frac{\pi^2}{a^2}u$，$u_{yy}=\frac{\pi^2}{a^2}u$，相加为$0$；$u_x$带因子$\sin\frac{\pi x}a$，在$x=0$、$x=a$处是$0$，对。选 C、D、E。
+  solution: |
+    A：圆心的值是$u$在整个圆周上的平均值。圆周上取$\theta^2$（$-\pi\le\theta\le\pi$，按周期延拓后连续），平均是$\frac1{2\pi}\int_{-\pi}^\pi\theta^2\dd\theta=\frac{\pi^2}3$，最大值$\pi^2$和最小值$0$的平均是$\frac{\pi^2}2$，不对。
+
+    B：$(r,\theta)$和$(r,\theta+2\pi)$是同一点，$\sin\frac\theta2$却变了号，它不是圆盘上的一个函数。取定$\theta$的范围也不行：取$-\pi<\theta\le\pi$，它在负$x$轴上从$r^{1/2}$跳到$-r^{1/2}$（起点不是$2\pi$的整数倍时都要跳）；取$0\le\theta<2\pi$，它在圆盘上连续，可在正$x$轴上$u_\theta$从$\frac12r^{1/2}$跳到$-\frac12r^{1/2}$，斜率接不上。那里$u=0$、两侧都为正，以那里的点为圆心的小圆周上平均值大于$0$，不合平均值性质，不对。
+
+    C、E：$r^k\sin3\theta$代进$u_{rr}+\frac1ru_r+\frac1{r^2}u_{\theta\theta}$，得$\bigl(k(k-1)+k-9\bigr)r^{k-2}\sin3\theta$，即$(k^2-9)r^{k-2}\sin3\theta$，$k=\pm3$时为$0$。圆盘外面不含圆心，$\bigl(\frac ar\bigr)^3\sin3\theta$是$r^{-3}\sin3\theta$的$a^3$倍，处处有定义，$r=a$时是$\sin3\theta$，C 对；$\theta=0$、$\theta=\frac\pi3$时$\sin3\theta=0$，E 对。
+
+    D：$u_{xx}=-\frac{\pi^2}{a^2}u$，$u_{yy}=\frac{\pi^2}{a^2}u$，相加为$0$；$u_x=-\frac\pi a\sin\frac{\pi x}a\cosh\frac{\pi y}a$在$x=0$、$x=a$处是$0$，对。选 C、D、E。
+
+- id: p3
+  tier: medium
+  statement: |
+    矩形$0<x<\pi$、$0<y<1$里$\Delta u=0$，左、右两边$u_x(0,y)=u_x(\pi,y)=0$，下边$u(x,0)=0$，上边$u(x,1)=\cos^2x$。用分离变量法求$u$，它在$\bigl(\frac\pi2,\frac12\bigr)$处的值是多少？
+  answer:
+    type: number
+    value: 1/4 - 1/(4*cosh(1))
+  hints:
+    - |
+      左、右两边导数为零，$x$方向用余弦，从$n=0$开始。先把$\cos^2x$写成几个$\cos nx$的组合。
+    - |
+      $\cos^2x=\frac12+\frac12\cos2x$，只有$n=0$和$n=2$。$n=2$时$Y''=4Y$、$Y(0)=0$，$Y$是$\sinh2y$的倍数；$n=0$时$Y''=0$、$Y(0)=0$，$Y$是$y$的倍数。
+    - |
+      使$y=1$时正好是$\frac12+\frac12\cos2x$：$u=\frac y2+\frac{\sinh2y}{2\sinh2}\cos2x$。在$\bigl(\frac\pi2,\frac12\bigr)$，$\cos\pi=-1$，$\frac{\sinh1}{\sinh2}=\frac1{2\cosh1}$，所以$u=\frac14-\frac1{4\cosh1}\approx0.0880$。
+  solution: |
+    左、右两边$u_x=0$，$X=\cos nx$（$n=0,1,2,\dots$），$Y''=n^2Y$，下边给出$Y(0)=0$：$n\ge1$时$Y$是$\sinh ny$的倍数，$n=0$时$Y$是$y$的倍数。上边$\cos^2x=\frac12+\frac12\cos2x$，只用$n=0$和$n=2$：
+
+    $$
+    u=\frac y2+\frac{\sinh2y}{2\sinh2}\cos2x .
+    $$
+
+    在$\bigl(\frac\pi2,\frac12\bigr)$，$\cos2x=\cos\pi=-1$，$\frac{\sinh1}{\sinh2}=\frac{\sinh1}{2\sinh1\cosh1}=\frac1{2\cosh1}$，所以$u=\frac14-\frac1{4\cosh1}\approx0.0880$。漏掉$n=0$的项，或者把它当成不随$y$变的常数，下边或上边就对不上。
+
+- id: p4
+  tier: medium
+  statement: |
+    圆环$1<r<2$里$\Delta u=0$，$u$在圆环连同两个圆周上连续，$r=1$上$u=0$，$r=2$上$u=3\cos\theta+15\sin2\theta$。求$r=\sqrt2$、$\theta=\frac\pi4$处的$u$。
+  answer:
+    type: number
+    value: 7
+  hints:
+    - |
+      圆环不含圆心，$r^{-n}$也要用上。边界值里只有$\cos\theta$（$n=1$）和$\sin2\theta$（$n=2$）。
+    - |
+      $\cos\theta$乘的是$Ar+\frac Br$，它在$r=1$处是$0$，在$r=2$处是$3$；$\sin2\theta$乘的是$Cr^2+\frac D{r^2}$，在$r=1$处是$0$，在$r=2$处是$15$。
+    - |
+      $B=-A$，$A\bigl(2-\frac12\bigr)=3$，$A=2$；$D=-C$，$C\bigl(4-\frac14\bigr)=15$，$C=4$。所以$u=2\bigl(r-\frac1r\bigr)\cos\theta+4\bigl(r^2-\frac1{r^2}\bigr)\sin2\theta$。$r=\sqrt2$、$\theta=\frac\pi4$时，$u=2\cdot\frac1{\sqrt2}\cdot\frac{\sqrt2}2+4\cdot\frac32\cdot1=1+6=7$。
+  solution: |
+    圆环不含圆心，$r^n$、$r^{-n}$都能用。$\cos\theta$乘$Ar+\frac Br$，在$r=1$处是$0$、在$r=2$处是$3$，得$A=2$、$B=-2$；$\sin2\theta$乘$Cr^2+\frac D{r^2}$，在$r=1$处是$0$、在$r=2$处是$15$，得$C=4$、$D=-4$。于是
+
+    $$
+    u=2\Bigl(r-\frac1r\Bigr)\cos\theta+4\Bigl(r^2-\frac1{r^2}\Bigr)\sin2\theta ,
+    $$
+
+    它调和、两个圆周上的值都对，由[拉普拉斯方程与调和函数](lesson:math.pde.laplace-equation#thm-dirichlet-unique)的定理 4，解只有它。$r=\sqrt2$时$r-\frac1r=\frac1{\sqrt2}$，$r^2-\frac1{r^2}=\frac32$；$\theta=\frac\pi4$时$\cos\theta=\frac{\sqrt2}2$，$\sin2\theta=1$，所以$u=1+6=7$。
+
+- id: p5
+  tier: hard
+  statement: |
+    定理 2 的级数可以写成一个积分，叫作泊松公式（Poisson's formula）。
+
+    （1）设$0\le\rho<1$，证明$\frac12+\sum_{n=1}^\infty\rho^n\cos n\beta=\frac{1-\rho^2}{2(1-2\rho\cos\beta+\rho^2)}$。由此证明$r<a$时
+
+    $$
+    u(r,\theta)=\frac1{2\pi}\int_{-\pi}^\pi\frac{a^2-r^2}{a^2-2ar\cos(\theta-\alpha)+r^2}\,g(\alpha)\dd\alpha .
+    $$
+
+    （2）用这个公式证明：$r<a$时，$u$夹在$g$的最小值和最大值之间。这里为什么不能直接引用极值原理（maximum principle）？
+
+    （3）证明$r\to a$、$\theta\to\theta_0$时$u\to g(\theta_0)$，补上定理 2 没证的一步。
+  hints:
+    - |
+      （1）记级数的和是$S$，两边乘$2\rho\cos\beta$，用$2\cos\beta\cos n\beta=\cos(n+1)\beta+\cos(n-1)\beta$。再把$a_n$、$b_n$的积分公式代进定理 2 的级数。（2）$g=1$时$u$是什么？（3）积分里要紧的只是$\alpha$靠近$\theta_0$的一小段。
+    - |
+      （1）$a_n\cos n\theta+b_n\sin n\theta=\frac1\pi\int_{-\pi}^\pi g(\alpha)\cos n(\theta-\alpha)\dd\alpha$；固定$r<a$，级数对$\alpha$一致收敛，求和与积分可以对调（[一致收敛与极限交换](lesson:math.analysis.uniform-limit-theorems#thm-integral-interchange)的定理 2）。（2）记$P=\frac{a^2-r^2}{a^2-2ar\cos(\theta-\alpha)+r^2}$，它是正的，$\frac1{2\pi}\int_{-\pi}^\pi P\dd\alpha=1$。（3）$u-g(\theta_0)=\frac1{2\pi}\int P\,[g(\alpha)-g(\theta_0)]\dd\alpha$，把$|\alpha-\theta_0|\le\delta$的一段和其余的分开估计。
+    - |
+      （1）各项的绝对值不超过$\rho^n$，级数收敛，记和是$S$。由$2\cos\beta\cos n\beta=\cos(n+1)\beta+\cos(n-1)\beta$，
+
+      $$
+      2\rho\cos\beta\,S=\rho\cos\beta+\sum_{n=1}^\infty\rho^{n+1}\cos(n+1)\beta+\sum_{n=1}^\infty\rho^{n+1}\cos(n-1)\beta .
+      $$
+
+      右边第一个和是$S-\frac12-\rho\cos\beta$，第二个和是$\rho^2\bigl(S+\frac12\bigr)$，所以$(1-2\rho\cos\beta+\rho^2)S=\frac{1-\rho^2}2$。而$1-2\rho\cos\beta+\rho^2\ge(1-\rho)^2>0$，除过去就是要证的式子。
+
+      取$\rho=\frac ra$。由傅里叶系数的公式，$a_n\cos n\theta+b_n\sin n\theta=\frac1\pi\int_{-\pi}^\pi g(\alpha)\cos n(\theta-\alpha)\dd\alpha$。$g$有界，设$|g|\le K$，则$\rho^ng(\alpha)\cos n(\theta-\alpha)$的绝对值不超过$K\rho^n$，级数对$\alpha$一致收敛，求和与积分可以对调（[一致收敛与极限交换](lesson:math.analysis.uniform-limit-theorems#thm-integral-interchange)的定理 2），于是
+
+      $$
+      u=\frac1\pi\int_{-\pi}^\pi g(\alpha)\Bigl[\frac12+\sum_{n=1}^\infty\rho^n\cos n(\theta-\alpha)\Bigr]\dd\alpha .
+      $$
+
+      方括号里就是刚求的和，$\beta=\theta-\alpha$；代入$\rho=\frac ra$，分子、分母同乘$a^2$，就是泊松公式。
+
+      （2）记$P=\frac{a^2-r^2}{a^2-2ar\cos(\theta-\alpha)+r^2}$。$r<a$时分子大于$0$，分母不小于$(a-r)^2>0$，所以$P>0$。$g=1$时$a_0=2$、别的系数是$0$，$u=1$，所以$\frac1{2\pi}\int_{-\pi}^\pi P\dd\alpha=1$。设$m\le g\le M$，则$mP\le gP\le MP$，积分得$m\le u\le M$；极值原理要$u$在圆盘连同圆周上连续，这正是（3）要证的，还不能用。
+
+      （3）设$|g|\le K$。任取$\varepsilon>0$，取$0<\delta<\pi$，使$|\alpha-\theta_0|\le\delta$时$|g(\alpha)-g(\theta_0)|\le\varepsilon$。被积函数（integrand）对$\alpha$以$2\pi$为周期，积分改在$[\theta_0-\pi,\theta_0+\pi]$上，由（2），
+
+      $$
+      u(r,\theta)-g(\theta_0)=\frac1{2\pi}\int_{\theta_0-\pi}^{\theta_0+\pi}P\,\bigl[g(\alpha)-g(\theta_0)\bigr]\dd\alpha .
+      $$
+
+      $|\alpha-\theta_0|\le\delta$的一段，绝对值不超过$\varepsilon\cdot\frac1{2\pi}\int P\dd\alpha=\varepsilon$。在其余的一段，设$|\theta-\theta_0|\le\frac\delta2$、$r\ge\frac a2$，则$\frac\delta2\le|\alpha-\theta|\le\pi+\frac\delta2$，$\cos(\theta-\alpha)\le\cos\frac\delta2$，$P$的分母$(a-r)^2+2ar\bigl(1-\cos(\theta-\alpha)\bigr)\ge a^2\bigl(1-\cos\frac\delta2\bigr)$，把右边记作$c$，$c>0$。这一段的绝对值不超过$\frac{2K(a^2-r^2)}c$，$r\to a$时趋于$0$。所以$r$足够接近$a$、$|\theta-\theta_0|\le\frac\delta2$时，$|u(r,\theta)-g(\theta_0)|\le2\varepsilon$，即$u\to g(\theta_0)$。
+
+      复分析[用共形映射解平面调和问题](lesson:math.complex-analysis.conformal-applications)第 8 题（3）问圆盘里别的点的温度。圆周上的温度连续时，泊松公式说，它是圆周上温度的加权平均（weighted average），圆周上离它越近的点，权重$P$越大；那里圆周上的温度有跳跃，公式照样成立，这里不证。
+  reference: |
+    （1）$2\rho\cos\beta\,S=\rho\cos\beta+(S-\frac12-\rho\cos\beta)+\rho^2(S+\frac12)$，所以$(1-2\rho\cos\beta+\rho^2)S=\frac{1-\rho^2}2$（或用$z=\rho e^{i\beta}$，$S=\operatorname{Re}\frac{1+z}{2(1-z)}$）。$a_n\cos n\theta+b_n\sin n\theta=\frac1\pi\int g(\alpha)\cos n(\theta-\alpha)\dd\alpha$，对$\alpha$一致收敛，逐项积分，代$\rho=\frac ra$。
+
+    （2）$P>0$，$g=1$给出$\frac1{2\pi}\int P\dd\alpha=1$，$m\le u\le M$。极值原理要连续到圆周，那是（3）。
+
+    （3）近处$\le\varepsilon$；远处（$|\theta-\theta_0|\le\frac\delta2$、$r\ge\frac a2$）分母$\ge a^2(1-\cos\frac\delta2)=c$，不超过$\frac{2K(a^2-r^2)}c\to0$。
+
+- id: p6
+  tier: hard
+  statement: |
+    扇形$0<r<a$、$0<\theta<\alpha$（$0<\alpha<2\pi$）里$\Delta u=0$，两条直边$\theta=0$、$\theta=\alpha$上$u=0$，圆弧上$u(a,\theta)=g(\theta)$，$g$连续、$g(0)=g(\alpha)=0$。
+
+    （1）分离变量，写出在顶点附近有界的级数解（不用证明收敛）。
+
+    （2）设级数第一项的系数不为零。$r\to0$时，$|\nabla u|$像$r$的几次幂？分$\alpha<\pi$、$\alpha=\pi$、$\alpha>\pi$，说说顶点处会怎样。
+
+    （3）$\alpha=\frac\pi2$时，第一项是哪个熟悉的函数？$\alpha$接近$2\pi$时，第一项像什么？把$u$看成电势或温度，由此说说：凹进去的角落里和尖锐的棱边附近，什么量很小、什么量很大？
+  hints:
+    - |
+      （1）这里$\theta$不绕一圈，两条直边上的条件像矩形的哪个方向？（2）梯度（gradient）沿径向和角向的分量是$u_r$、$\frac1ru_\theta$（[柱坐标与球坐标下的梯度、散度和旋度](lesson:math.vector-calculus.curvilinear-coordinates#thm-curvilinear-gradient)）。（3）把$r^2\sin2\theta$用$x$、$y$写出来。
+    - |
+      （1）$\Theta(0)=\Theta(\alpha)=0$，所以$\lambda=\bigl(\frac{n\pi}\alpha\bigr)^2$，径向的解是$r^{n\pi/\alpha}$、$r^{-n\pi/\alpha}$。（2）记$\mu=\frac\pi\alpha$，第一项是$r^\mu\sin\mu\theta$的倍数，算$u_r^2+\frac1{r^2}u_\theta^2$。（3）$\alpha\to2\pi$时$\mu\to\frac12$，这时扇形以外只剩一片很薄的楔（wedge）。
+    - |
+      （1）设$u=R(r)\Theta(\theta)$，照讲解得$-\Theta''=\lambda\Theta$，两条直边给出$\Theta(0)=\Theta(\alpha)=0$，所以$\lambda=\bigl(\frac{n\pi}\alpha\bigr)^2$，$\Theta=\sin\frac{n\pi\theta}\alpha$（$n=1,2,\dots$）。径向的$r^2R''+rR'-\lambda R=0$的解是$r^{n\pi/\alpha}$、$r^{-n\pi/\alpha}$的组合，有界只留前一个。叠加起来，使$r=a$时是$g$的正弦级数：
+
+      $$
+      u=\sum_{n=1}^\infty b_n\Bigl(\frac ra\Bigr)^{n\pi/\alpha}\sin\frac{n\pi\theta}\alpha,\qquad b_n=\frac2\alpha\int_0^\alpha g(\theta)\sin\frac{n\pi\theta}\alpha\dd\theta .
+      $$
+
+      （2）记$\mu=\frac\pi\alpha$，第一项$u_1=b_1\bigl(\frac ra\bigr)^\mu\sin\mu\theta$的梯度，径向分量是$\frac{b_1\mu}{a^\mu}r^{\mu-1}\sin\mu\theta$，角向分量是$\frac{b_1\mu}{a^\mu}r^{\mu-1}\cos\mu\theta$，所以$|\nabla u_1|=\frac{|b_1|\mu}{a^\mu}r^{\mu-1}$。第$n$项的梯度带$r^{n\mu-1}$，$n\ge2$的各项加起来不超过常数乘$r^{2\mu-1}$，和$r^{\mu-1}$相比可以不计。所以$|\nabla u|$像$r^{\pi/\alpha-1}$：$\alpha<\pi$时，它在顶点处趋于$0$；$\alpha=\pi$时趋于不为零的常数$\frac{|b_1|}a$；$\alpha>\pi$时趋于无穷。
+
+      （3）$\alpha=\frac\pi2$时第一项是$r^2\sin2\theta=2xy$的倍数。$\alpha$接近$2\pi$时像$r^{1/2}\sin\frac\theta2$，扇形以外只剩一片很薄的楔，它的棱就是顶点，$|\nabla u|$像$r^{-1/2}$，越靠近棱越大。
+
+      $u$是电势、楔是接地的导体时，$|\nabla u|$是电场的大小；$u$是温度时，它和热流成正比。凹进去的角落（$\alpha<\pi$）里它很小，尖锐的棱边（$\alpha>\pi$）附近它很大：避雷针做成尖的，要保持高电压的导体做得圆滑，都是这个道理（[导体与静电平衡](lesson:physics.electromagnetism.conductors)）。真实的棱总有一点圆，$|\nabla u|$不会真的无穷大，可还是比别处大得多。
+  reference: |
+    （1）$\Theta=\sin\frac{n\pi\theta}\alpha$，$\lambda=(\frac{n\pi}\alpha)^2$，$u=\sum b_n(\frac ra)^{n\pi/\alpha}\sin\frac{n\pi\theta}\alpha$，$b_n=\frac2\alpha\int_0^\alpha g\sin\frac{n\pi\theta}\alpha\dd\theta$。
+
+    （2）$\mu=\frac\pi\alpha$，$|\nabla u_1|=\frac{|b_1|\mu}{a^\mu}r^{\mu-1}$，其余为$O(r^{2\mu-1})$。$|\nabla u|\sim r^{\pi/\alpha-1}$：$\alpha<\pi$趋于$0$，$\alpha=\pi$趋于$\frac{|b_1|}a$，$\alpha>\pi$趋于无穷。
+
+    （3）$2xy$的倍数；$r^{1/2}\sin\frac\theta2$，$|\nabla u|\sim r^{-1/2}$。凹角里电场、热流小，尖棱附近大。
+
+- id: p7
+  tier: thinking
+  statement: |
+    边界上的起伏能传进去多深？下面的$u$在矩形里、在圆盘$r<a$里都满足$\Delta u=0$。
+
+    （1）矩形的高$b$比宽$a$大得多，左、右、下三边$u=0$，上边$u=\sin\frac{n\pi x}a$；离上边$d$处（$d$比$b$小得多），起伏还剩上边的几分之几？圆周上$u=\cos n\theta$，$n$很大，起伏沿圆周的波长比$a$小得多，离圆周$d$处（$d$是几个波长）呢？用起伏沿边的波长$\ell$把两个结果写成同一个式子：每深入一个波长，还剩多少？
+
+    （2）圆周上的值连续。只准确知道$r=\frac a2$那一圈上的$u$，圆周上的值定得出来吗？那一圈上的值是量出来的、带着误差时呢？和[适定性](lesson:math.pde.well-posedness)一节的例子比一比。
+
+    （3）圆周上只有长$\varepsilon$的一小段弧（$\varepsilon$比$a$小得多）上大约是$1$，别处是$0$，圆心的值约是多少？这也是很细的起伏，为什么没有像（1）那样指数地变小？
+  hints:
+    - |
+      （1）照讲解写出这两个解，$z$很大时$\sinh z\approx\frac{e^z}2$，$x$很小时$\ln(1-x)\approx-x$（差约$\frac{x^2}2$）。（2）那一圈上的傅里叶系数和圆周上的差什么倍数？（3）圆心的值是平均值；再看这一小段弧的傅里叶系数。
+    - |
+      （1）矩形是$\frac{\sinh(n\pi(b-d)/a)}{\sinh(n\pi b/a)}\approx e^{-n\pi d/a}$；圆盘是$\bigl(1-\frac da\bigr)^n=e^{n\ln(1-d/a)}$，$n\frac{d^2}{a^2}$很小时约是$e^{-nd/a}$；波长分别是$\frac{2a}n$和$\frac{2\pi a}n$。（2）$r=\frac a2$处第$n$个系数是圆周上的$2^{-n}$倍。（3）以弧的中点为$\theta=0$，$a_n\approx\frac2{n\pi}\sin\frac{n\varepsilon}{2a}$，$n$比$\frac a\varepsilon$小得多时各是多少？
+    - |
+      （1）矩形里$u=\frac{\sinh(n\pi y/a)}{\sinh(n\pi b/a)}\sin\frac{n\pi x}a$，离上边$d$处剩$\frac{\sinh(n\pi(b-d)/a)}{\sinh(n\pi b/a)}\approx e^{-n\pi d/a}$。圆盘里$u=\bigl(\frac ra\bigr)^n\cos n\theta$，离圆周$d$处剩$\bigl(1-\frac da\bigr)^n=e^{n\ln(1-d/a)}$，指数与$-\frac{nd}a$相差约$\frac{nd^2}{2a^2}$，所以$n\frac{d^2}{a^2}$很小时剩约$e^{-nd/a}$；$d$是一个波长时$n\frac{d^2}{a^2}=\frac{4\pi^2}n$，$d$是几个波长、$n$很大就够小。波长是矩形的$\ell=\frac{2a}n$、圆盘的$\ell=\frac{2\pi a}n$，两个结果都约是$e^{-2\pi d/\ell}$：每深入一个波长，约剩$e^{-2\pi}\approx\frac1{535}$。
+
+      （2）准确知道就定得出来。$r=\frac a2$处的傅里叶系数是$2^{-n}a_n$、$2^{-n}b_n$，乘$2^n$就得到$a_n$、$b_n$，由定理 2，整个圆盘里的$u$都定了，令$r\to a$就是圆周上的值。带着误差时，第$n$个系数的误差也被放大到$2^n$倍，起伏越细放大得越厉害，没有一个倍数管得住所有的$n$。
+
+      这和[适定性](lesson:math.pde.well-posedness)一节的例子是一回事。阿达马（Jacques Hadamard）的例子是$u_{tt}+u_{xx}=0$，$t=0$时$u=0$、$u_t=\frac1n\sin nx$，就是拉普拉斯方程，$t$只是一个坐标；从$t=0$推到$t$，解是$\frac1{n^2}\sinh nt\,\sin nx$，初速度被放大到$\frac{\sinh nt}n$倍。反向的热方程（heat equation）$u_t=-Du_{xx}$里，初值$\frac1n\sin nx$被放大到$e^{Dn^2t}$倍，更厉害。往里走，细的起伏很快消失；反过来推，就得把消失了的从误差里放大出来。
+
+      （3）圆心的值是圆周上的平均值，约$\frac\varepsilon{2\pi a}$，只和$\varepsilon$成正比。第（1）问说的是正负相间、波长很短的起伏，相邻的正负在里面抵消；一小段弧上只有正的，抵消不了。它的$a_n\approx\frac2{n\pi}\sin\frac{n\varepsilon}{2a}$，$n$比$\frac a\varepsilon$小得多时都约是$\frac\varepsilon{\pi a}$，里面含着$n=0$和许多$n$小的项，传进去的正是这些缓变的部分。
+
+      离那段弧$d$处（$d$比$\varepsilon$大得多、比$a$小得多），$n$比$\frac ad$大得多的项已经消失，剩下的加起来约是$\frac\varepsilon{\pi a}\cdot\frac ad=\frac\varepsilon{\pi d}$：只和$\frac1d$成正比地变小。
+  reference: |
+    （1）矩形$e^{-n\pi d/a}$、圆盘$(1-\frac da)^n\approx e^{-nd/a}$（$n\frac{d^2}{a^2}$很小时，$n$很大、$d$是几个波长就是这样），波长$\ell=\frac{2a}n$、$\frac{2\pi a}n$，都约是$e^{-2\pi d/\ell}$，每个波长约剩$e^{-2\pi}\approx\frac1{535}$。
+
+    （2）准确时定得出（系数乘$2^n$，再由定理 2）；有误差时第$n$个系数的误差放大到$2^n$倍，没有共同的界，和阿达马的例子（$u_{tt}+u_{xx}=0$，$\frac{\sinh nt}n$倍）、反向热方程（$u_t=-Du_{xx}$，$e^{Dn^2t}$倍）同类。
+
+    （3）$\frac\varepsilon{2\pi a}$。一小段弧的$a_n\approx\frac\varepsilon{\pi a}$（$n\ll\frac a\varepsilon$），含许多低次的项，低次的传得进去；离弧$d$处约$\frac\varepsilon{\pi d}$。
+
+- id: p8
+  tier: thinking
+  statement: |
+    矩形$0<x<a$、$0<y<b$里$\Delta u=0$，四条边上给的都是导数：$u_x(0,y)=u_x(a,y)=0$，$u_y(x,0)=0$，$u_y(x,b)=h(x)$。$u$连同两次以内的偏导数都连续到边界。
+
+    （1）分离变量，写出级数解。$n=0$的那一项会怎样？由此看，$h$要满足什么条件才可能有解？
+
+    （2）有解时，解唯一吗，差什么？上边改成给$u(x,b)=g(x)$，为什么就没有（1）的限制，解也定下来了？
+
+    （3）记$m(y)=\frac1a\int_0^au(x,y)\dd x$，它是$u$在高为$y$的横线上的平均值。$m$满足什么方程和条件？和[偏微分方程与分类](lesson:math.pde.pde-basics)第 8 题（1）对照，说说（1）的条件为什么不是分离变量这个办法带来的。
+  hints:
+    - |
+      （1）左、右两边$u_x=0$，$X$是余弦，从$n=0$开始；下边给出$Y'(0)=0$。（2）$n=0$的那一项，上边给$u_y$和给$u$，各能定出什么？（3）对$y$求两次导，移进积分号，再用方程。
+    - |
+      （1）$n\ge1$时$Y$是$\cosh\frac{n\pi y}a$的倍数，$n=0$时$Y$是常数，它对$y$的导数是$0$。（2）$n=0$的项是一个常数$C$：给$u_y$管不到它，给$u$正好定出它。（3）$m''=\frac1a\int_0^au_{yy}\dd x=-\frac1a\int_0^au_{xx}\dd x$。
+    - |
+      （1）$X=\cos\frac{n\pi x}a$（$n=0,1,2,\dots$），$Y''=\bigl(\frac{n\pi}a\bigr)^2Y$，$Y'(0)=0$：$n\ge1$时$Y$是$\cosh\frac{n\pi y}a$的倍数，$n=0$时$Y$是常数。所以$u=C+\sum_{n=1}^\infty A_n\cosh\frac{n\pi y}a\cos\frac{n\pi x}a$，上边要
+
+      $$
+      h(x)=\sum_{n=1}^\infty A_n\frac{n\pi}a\sinh\frac{n\pi b}a\cos\frac{n\pi x}a .
+      $$
+
+      右边没有常数项，所以$h$的余弦级数（cosine series）的常数项必须是$0$，即$\int_0^ah(x)\dd x=0$；满足时，$A_n\frac{n\pi}a\sinh\frac{n\pi b}a=\frac2a\int_0^ah\cos\frac{n\pi x}a\dd x$定出$A_n$。
+
+      （2）不唯一，差一个常数：$C$任意，别的系数都定了。不靠分离变量也是这样：设$w$是两个解之差，$w_n(y)=\frac2a\int_0^aw\cos\frac{n\pi x}a\dd x$（$n\ge1$），对$y$求两次导（移进积分号的理由见（3））、对$x$分部积分两次得$w_n''=\bigl(\frac{n\pi}a\bigr)^2w_n$，又$w_n'(0)=w_n'(b)=0$，只能$w_n=0$。所以固定$y$，$w$的余弦级数只剩常数项，而由（3）它也不随$y$变，$w$是常数。
+
+      上边给$u=g$时，$n=0$的项$C$正好等于$g$的平均值，$g$的常数项是多少都接得住，$C$也就定了。给$u_y$时，常数项求导成了$0$：一方面接不住$h$的平均值，一方面自己也定不下来。
+
+      （3）$u_y$、$u_{yy}$连续到边界，对$y$求导可以移进积分号（[含参变量积分](lesson:math.analysis.parameter-integrals#thm-leibniz-rule)），$m''=\frac1a\int_0^au_{yy}\dd x=-\frac1a\int_0^au_{xx}\dd x=-\frac1a\bigl[u_x\bigr]_0^a=0$，$m'(0)=0$，$m'(b)=\frac1a\int_0^ah\dd x$。这正是[偏微分方程与分类](lesson:math.pde.pde-basics)第 8 题（1）取$f=0$的情形：$m''=0$说明$m'$是常数，两端给的$m'$必须相等，即$\int_0^ah\dd x=0$，这时$m$差一个任意常数。推导只用了方程和边界条件，所以任何解都要满足它，不管是怎么求出来的。
+  reference: |
+    （1）$u=C+\sum_{n\ge1}A_n\cosh\frac{n\pi y}a\cos\frac{n\pi x}a$，$n=0$的项是常数，$u_y$为$0$，所以必须$\int_0^ah\dd x=0$；$A_n\frac{n\pi}a\sinh\frac{n\pi b}a=\frac2a\int_0^ah\cos\frac{n\pi x}a\dd x$。
+
+    （2）差一个常数（一般的两个解：余弦系数$w_n''=(\frac{n\pi}a)^2w_n$、两端导数为零，$w_n=0$）。给$u$时$C$等于$g$的平均值，没有限制、也定得下来。
+
+    （3）$m''=0$、$m'(0)=0$、$m'(b)=\frac1a\int_0^ah\dd x$，是一维情形$f=0$；必要条件只来自方程和边界条件。

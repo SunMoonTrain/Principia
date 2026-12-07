@@ -61,7 +61,7 @@ $\divg(\nabla u)=u_{xx}+u_{yy}+u_{zz}$就是[拉普拉斯算子](lesson:math.vec
 ::anchor{id="def-steady-state"}
 不随时间变化的解，即$u_t=0$的解，叫作:term[稳态]{id="math.pde.steady-state"}（steady state），也叫稳恒。没有热源时，热方程的稳态满足$\Delta u=0$，是调和函数（harmonic function）。
 
-为什么这样定义：边界上的情况和热源都不变、表面有一部分保持恒温时，过很久温度通常不再变（这里不证），分布只由它们决定，和初温无关；$\Delta u=0$是拉普拉斯方程（Laplace's equation），见[拉普拉斯方程与调和函数](lesson:math.pde.laplace-equation)。平板上的稳态温度见复分析[调和函数](lesson:math.complex-analysis.harmonic-functions)一节，均匀产热的小球见[柱坐标与球坐标下的梯度、散度和旋度](lesson:math.vector-calculus.curvilinear-coordinates)第 7 题。边界情况：稳态的热流不一定为零，如上面的杆。受迫振动（driven oscillation）里和驱动力同频率的「稳态」，意思不同。
+为什么这样定义：边界上的情况和热源都不变、表面有一部分保持恒温时，过很久温度通常不再变（这里不证），分布只由它们决定，和初温无关；$\Delta u=0$是:term[拉普拉斯方程]{id="math.pde.laplace-equation"}（Laplace's equation），见[拉普拉斯方程与调和函数](lesson:math.pde.laplace-equation)。平板上的稳态温度见复分析[调和函数](lesson:math.complex-analysis.harmonic-functions)一节，均匀产热的小球见[柱坐标与球坐标下的梯度、散度和旋度](lesson:math.vector-calculus.curvilinear-coordinates)第 7 题。边界情况：稳态的热流不一定为零，如上面的杆。受迫振动（driven oscillation）里和驱动力同频率的「稳态」，意思不同。
 
 ::anchor{id="def-ibvp"}
 在有界的范围里求方程的解，既给初始条件（initial condition），又给边界条件（boundary condition），这样的问题叫作:term[初边值问题]{id="math.pde.initial-boundary-value-problem"}（initial-boundary value problem）。对热方程，就是给出$u(\vb r,0)=\varphi(\vb r)$和边界$\partial V$上的条件。
@@ -71,7 +71,7 @@ $\divg(\nabla u)=u_{xx}+u_{yy}+u_{zz}$就是[拉普拉斯算子](lesson:math.vec
 ::anchor{id="def-boundary-conditions"}
 设$\vb n$是$\partial V$上的外法向。边界上给定$u$本身的值，叫作:term[狄利克雷边界条件]{id="math.pde.dirichlet-boundary-condition"}（Dirichlet boundary condition），也叫第一类边界条件；边界上给定$\nabla u\cdot\vb n$的值，叫作:term[诺伊曼边界条件]{id="math.pde.neumann-boundary-condition"}（Neumann boundary condition），也叫第二类边界条件。
 
-为什么这样定义：恒温的表面给的是$u$；由:term[傅里叶定律]{id="math.pde.fouriers-law"}，每秒从单位面积流出的热量是$-\kappa\nabla u\cdot\vb n$，给定$\nabla u\cdot\vb n$就是给定流出的热流，绝热的表面$\nabla u\cdot\vb n=0$。杆$0<x<L$的右端$\vb n$指向$x$轴正方向，$\nabla u\cdot\vb n=u_x(L,t)$；左端是$-u_x(0,t)$。边界情况：表面向空气散热、热流和温差成正比时，条件是$u$和$\nabla u\cdot\vb n$的组合，属于罗宾边界条件（Robin boundary condition）。
+为什么这样定义：恒温的表面给的是$u$；由:term[傅里叶定律]{id="math.pde.fouriers-law"}，每秒从单位面积流出的热量是$-\kappa\nabla u\cdot\vb n$，给定$\nabla u\cdot\vb n$就是给定流出的热流，绝热的表面$\nabla u\cdot\vb n=0$。杆$0<x<L$的右端$\vb n$指向$x$轴正方向，$\nabla u\cdot\vb n=u_x(L,t)$；左端是$-u_x(0,t)$。边界情况：表面向空气散热、热流和温差成正比时，条件是$u$和$\nabla u\cdot\vb n$的组合，属于:term[罗宾边界条件]{id="math.pde.robin-boundary-condition"}（Robin boundary condition）。
 
 ## 几何图像
 

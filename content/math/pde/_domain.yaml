@@ -285,7 +285,7 @@ glossary:
     en: |
       separation of variables
     brief: |
-      设解是各含一个自变量的函数的乘积，化成常微分方程，由齐次边界条件定出特征值，再把乘积解叠加起来满足初始条件。
+      设解是各含一个自变量的函数的乘积，化成常微分方程，由齐次边界条件定出特征值，再把乘积解叠加起来满足初始条件等其余条件。
     definedIn: math.pde.separation-of-variables
     anchor: def-separation-of-variables
   - id: math.pde.separation-constant
@@ -393,6 +393,204 @@ glossary:
     en: |
       normal mode
     brief: |
-      两端固定的弦$u_{tt}=c^2u_{xx}$的乘积解$(A\cos\omega t+B\sin\omega t)\sin\frac{n\pi x}L$，$n$是正整数，$\omega=\frac{n\pi c}L$，$A$、$B$不全为零：各点以同一个角频率振动，形状只整体伸缩。
+      两端固定的弦、边缘固定的膜的、不恒为零的乘积解：各点以同一个角频率振动，形状只整体伸缩。长$L$的弦的第$n$个是$(A\cos\omega t+B\sin\omega t)\sin\frac{n\pi x}L$，$\omega=\frac{n\pi c}L$。
     definedIn: math.pde.string-modes
     anchor: def-normal-mode
+  - id: math.pde.laplace-equation
+    zh: |
+      拉普拉斯方程
+    en: |
+      Laplace's equation
+    brief: |
+      $\Delta u=0$（$\Delta$是拉普拉斯算子），平面上就是$u_{xx}+u_{yy}=0$；二阶偏导数连续的解叫调和函数，描述不随时间变化的状态。
+    definedIn: math.pde.laplace-equation
+    anchor: def-laplace-equation
+  - id: math.pde.poisson-equation
+    zh: |
+      泊松方程
+    en: |
+      Poisson's equation
+    brief: |
+      $-\Delta u=f$（$\Delta$是拉普拉斯算子），$f$是给定的源；有的书写成$\Delta u=f$，差一个号。$f=0$时就是拉普拉斯方程。
+    definedIn: math.pde.laplace-equation
+    anchor: def-laplace-equation
+  - id: math.pde.dirichlet-problem
+    zh: |
+      狄利克雷问题
+    en: |
+      Dirichlet problem
+    brief: |
+      给定$f$和边界上连续的$g$，求在$V$里满足$-\Delta u=f$、连同边界连续、边界上等于$g$的$u$；$V$有界时解至多一个。
+    definedIn: math.pde.laplace-equation
+    anchor: def-dirichlet-problem
+  - id: math.pde.mean-value-property
+    zh: |
+      平均值性质
+    en: |
+      mean value property
+    brief: |
+      $u$在$V$里调和、球连同球面都在$V$里时，$u$在球心的值等于它在球面上的平均值；平面上把球面换成圆周。
+    definedIn: math.pde.laplace-equation
+    anchor: thm-mean-value
+  - id: math.pde.maximum-principle
+    zh: |
+      极值原理
+    en: |
+      maximum principle
+    brief: |
+      $V$有界、$u$在$V$连同边界上连续、在$V$里调和时，$u$的最大值和最小值都能在边界上取到；也叫最大值原理。
+    definedIn: math.pde.laplace-equation
+    anchor: thm-maximum-principle
+  - id: math.pde.sturm-liouville-problem
+    zh: |
+      斯图姆-刘维尔问题
+    en: |
+      Sturm–Liouville problem
+    brief: |
+      在$[a,b]$上求$\lambda$，使$-(p\,y')'+q\,y=\lambda w\,y$（$a<x<b$时$p,w>0$）有不恒为零的解，两端各满足一个齐次的边界条件（$p=0$的一端换成$y,y'$有界）；方程叫斯图姆-刘维尔方程。
+    definedIn: math.pde.sturm-liouville-problems
+    anchor: def-sturm-liouville
+  - id: math.pde.weight-function
+    zh: |
+      权函数
+    en: |
+      weight function
+    brief: |
+      斯图姆-刘维尔方程$-(p\,y')'+q\,y=\lambda w\,y$里的$w$（$a<x<b$时$w>0$）；$\int_a^bf(x)g(x)w(x)\dd x=0$时说$f$、$g$在$[a,b]$上按权$w$正交。
+    definedIn: math.pde.sturm-liouville-problems
+    anchor: def-weight
+  - id: math.pde.robin-boundary-condition
+    zh: |
+      罗宾边界条件
+    en: |
+      Robin boundary condition
+    brief: |
+      边界上给定$\nabla u\cdot\vb n+hu$的值（$\vb n$是外法向，$h\ne0$），如散热的右端$u_x+hu=0$（$h>0$）；也叫第三类边界条件。
+    definedIn: math.pde.sturm-liouville-problems
+    anchor: def-robin
+  - id: math.pde.well-posed
+    zh: |
+      适定
+    en: |
+      well-posed
+    brief: |
+      方程配上定解条件，每组数据（初值、边界值等）都恰有一个解，并且数据改动足够小时，解的改动要多小有多小，就叫适定。
+    definedIn: math.pde.well-posedness
+    anchor: def-well-posed
+  - id: math.pde.generalized-fourier-series
+    zh: |
+      广义傅里叶级数
+    en: |
+      generalized Fourier series
+    brief: |
+      $f$的广义傅里叶级数是$\sum c_ny_n$，$y_1,y_2,\dots$依次是斯图姆-刘维尔问题（权函数是$w$）从小到大各个特征值的特征函数，$c_n=\frac{\langle f,y_n\rangle_w}{\langle y_n,y_n\rangle_w}$，$\langle f,g\rangle_w=\int_a^bfgw\dd x$。
+    definedIn: math.pde.sturm-liouville
+    anchor: def-generalized-fourier-series
+  - id: math.pde.complete
+    zh: |
+      完备
+    en: |
+      complete
+    brief: |
+      $[a,b]$上的一列函数按权$w$两两正交、都不恒为零，如果没有不恒为零的连续函数和它们都按权$w$正交，就说它完备；和实数的完备性无关。
+    definedIn: math.pde.sturm-liouville
+    anchor: def-complete
+  - id: math.pde.normal-derivative
+    zh: |
+      法向导数
+    en: |
+      normal derivative
+    brief: |
+      $u$的偏导数连同边界连续时，区域边界上$u$沿单位外法向$\vb n$的方向导数（从里面量），记作$\pdv un=\nabla u\cdot\vb n$。
+    definedIn: math.pde.greens-identities
+    anchor: def-normal-derivative
+  - id: math.pde.greens-identities
+    zh: |
+      格林恒等式
+    en: |
+      Green's identities
+    brief: |
+      $V$有界、边界分片光滑，$u$、$v$的二阶偏导数连同边界连续时，$\iiint_V(v\Delta u+\nabla v\cdot\nabla u)\dd V=\oint_{\partial V}v\pdv un\dd a$（第一恒等式，$\pdv un$是法向导数）；对调$u$、$v$再相减得第二恒等式。
+    definedIn: math.pde.greens-identities
+    anchor: thm-first-identity
+  - id: math.pde.neumann-problem
+    zh: |
+      诺伊曼问题
+    en: |
+      Neumann problem
+    brief: |
+      给定$f$、$h$，求二阶偏导数连同边界连续的$u$，使$V$里$-\Delta u=f$、分片光滑的边界上法向导数$\pdv un=h$；$V$有界、连成一块时，两个解只差一个常数。
+    definedIn: math.pde.greens-identities
+    anchor: def-neumann-problem
+  - id: math.pde.fundamental-solution
+    zh: |
+      基本解
+    en: |
+      fundamental solution
+    brief: |
+      泊松方程的基本解：空间里$\Phi(\vb r)=\frac1{4\pi|\vb r|}$，平面上$\Phi(\vb r)=-\frac1{2\pi}\ln|\vb r|$；$-\Delta\Phi$是原点处的单位点源。
+    definedIn: math.pde.greens-functions
+    anchor: def-fundamental-solution
+  - id: math.pde.greens-function
+    zh: |
+      格林函数
+    en: |
+      Green's function
+    brief: |
+      固定$V$里的$\vb r$，$G(\vb r,\vb r')$是基本解$\Phi(\vb r-\vb r')$加一个对$\vb r'$调和的函数，边界上为$0$（$V$无界时远处趋于$0$）；$V$有界时，$-\Delta u=f$、边界上$u=0$的光滑解是$\iiint_VGf\dd V'$。
+    definedIn: math.pde.greens-functions
+    anchor: def-greens-function
+  - id: math.pde.nodal-line
+    zh: |
+      节线
+    en: |
+      nodal line
+    brief: |
+      膜按一个简正模振动时，始终不动的点组成的线；边缘固定的圆膜，$(m,n)$模有$m$条直径（节径）和$n$个圆（节圆，边缘算一个）。
+    definedIn: math.pde.bessel-functions
+    anchor: def-nodal-line
+  - id: math.pde.legendre-equation
+    zh: |
+      勒让德方程
+    en: |
+      Legendre's equation
+    brief: |
+      $\bigl((1-x^2)y'\bigr)'+\lambda y=0$（$-1<x<1$，$\lambda$是常数），由轴对称的拉普拉斯方程在球坐标下分离变量得到；只有$\lambda=l(l+1)$（$l=0,1,2,\dots$）时，才有在$x=\pm1$附近都有界、不恒为零的解。
+    definedIn: math.pde.legendre-polynomials
+    anchor: def-legendre-equation
+  - id: math.pde.legendre-polynomial
+    zh: |
+      勒让德多项式
+    en: |
+      Legendre polynomial
+    brief: |
+      勒让德方程$(1-x^2)y''-2xy'+l(l+1)y=0$（$l=0,1,2,\dots$）的$l$次多项式解里$P_l(1)=1$的那一个，如$P_0=1$、$P_1=x$、$P_2=\frac{3x^2-1}2$。
+    definedIn: math.pde.legendre-polynomials
+    anchor: def-legendre-polynomial
+  - id: math.pde.spherical-laplacian
+    zh: |
+      球面拉普拉斯算子
+    en: |
+      spherical Laplacian
+    brief: |
+      拉普拉斯算子在球坐标下是$\Delta u=\frac1{r^2}\pdv{}r\bigl(r^2\pdv ur\bigr)+\frac1{r^2}\Delta_Su$，其中$\Delta_Su=\frac1{\sin\theta}\pdv{}\theta\bigl(\sin\theta\,\pdv u\theta\bigr)+\frac1{\sin^2\theta}\pdv{^2u}{\varphi^2}$只对$\theta$、$\varphi$求导，$\Delta_S$就是球面拉普拉斯算子。
+    definedIn: math.pde.associated-legendre
+    anchor: def-spherical-laplacian
+  - id: math.pde.associated-legendre-function
+    zh: |
+      连带勒让德函数
+    en: |
+      associated Legendre function
+    brief: |
+      $P_l^m(x)=(1-x^2)^{m/2}\dv{^m}{x^m}P_l(x)$（$-1\le x\le1$，整数$0\le m\le l$，$P_l$是勒让德多项式；有的书另乘$(-1)^m$）。拉普拉斯方程在球坐标下完全分离变量、两极有界的解，$\theta$的因子是$P_l^m(\cos\theta)$的倍数。
+    definedIn: math.pde.associated-legendre
+    anchor: def-associated-legendre-function
+  - id: math.pde.spherical-harmonic
+    zh: |
+      球谐函数
+    en: |
+      spherical harmonic
+    brief: |
+      $Y_l^m=(-1)^m\sqrt{\frac{2l+1}{4\pi}\frac{(l-m)!}{(l+m)!}}P_l^m(\cos\theta)e^{im\varphi}$（整数$0\le m\le l$，$P_l^m$是连带勒让德函数），$Y_l^{-m}=(-1)^m\overline{Y_l^m}$；$\Delta_SY_l^m=-l(l+1)Y_l^m$（$\Delta_S$是球面拉普拉斯算子），单位球面上$Y_l^m\overline{Y_{l'}^{m'}}$的积分在$l=l'$、$m=m'$时是$1$，否则是$0$。
+    definedIn: math.pde.spherical-harmonics
+    anchor: def-spherical-harmonic

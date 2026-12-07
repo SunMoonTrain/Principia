@@ -1,0 +1,318 @@
+- id: p1
+  tier: easy
+  statement: |
+    已知$P_3(x)=\frac{5x^3-3x}2$，求连带勒让德函数$P_3^2$在$x=\frac12$处的值$P_3^2\bigl(\frac12\bigr)$。
+  answer:
+    type: number
+    value: 45/8
+  hints:
+    - |
+      照定义，$P_3^2$是$P_3$求几次导，再乘$1-x^2$的几次幂？上标$2$不是平方。
+    - |
+      $m=2$：求两次导，再乘$(1-x^2)^{2/2}=1-x^2$。$P_3'=\frac{15x^2-3}2$，再求一次导是多少？
+    - |
+      $P_3''=15x$，所以$P_3^2(x)=15x(1-x^2)$，$x=\frac12$时是$15\cdot\frac12\cdot\frac34=\frac{45}8=5.625$。
+  solution: |
+    由定义，$P_3^2(x)=(1-x^2)^{2/2}P_3''(x)$。$P_3'=\frac{15x^2-3}2$，$P_3''=15x$，所以$P_3^2(x)=15x(1-x^2)$，$P_3^2\bigl(\frac12\bigr)=15\cdot\frac12\cdot\frac34=\frac{45}8=5.625$。只求导、漏了因子$1-x^2$，会得到$\frac{15}2$。
+
+- id: p2
+  tier: easy
+  statement: |
+    下列说法中，正确的有哪些？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        $P_4^3(\cos\theta)$是$\sin^3\theta\cos\theta$的常数倍
+      - |
+        $\int_{-1}^1P_2^1(x)\,P_4^1(x)\,\dd x=0$
+      - |
+        $m$、$k$是不超过$l$的两个不同的非负整数时，总有$\int_{-1}^1P_l^m(x)\,P_l^k(x)\,\dd x=0$
+      - |
+        $m=3$、$\lambda=6$时，连带勒让德方程有在$x=\pm1$附近都有界、不恒为零的解
+      - |
+        在$z$轴以外，$r^2P_2^1(\cos\theta)\cos2\varphi$满足拉普拉斯方程
+    value: [1, 2]
+  hints:
+    - |
+      A 看$P_4$求三次导以后剩下什么。B 和定理 2 对一对。C 取$l=2$试试。D 看定理 1 对$l$的要求，E 看$\theta$的因子和$\varphi$的因子是不是同一个$m$。
+    - |
+      A：$P_4$是四次多项式，只含偶次幂，求三次导剩下一次多项式，含哪些幂？B：$m$都是$1$，$l$一个是$2$，一个是$4$。C：$P_2^0=\frac{3x^2-1}2$，$P_2^2=3(1-x^2)$，乘起来积分。
+
+      D：$l(l+1)=6$时$l$是几？E：$P_2^1$满足的是$m=1$的方程，$\cos2\varphi$对$\varphi$求两次导却是乘$-4$。
+    - |
+      A：$P_4'''$是$x$的常数倍，$P_4^3(\cos\theta)$是$\sin^3\theta\cos\theta$的常数倍，对。B：$m$相同、$l$不同，由定理 2 是$0$，对。C：$\frac32\int_{-1}^1(3x^2-1)(1-x^2)\,\dd x=-\frac45$，不是$0$，不对。
+
+      D：$\lambda=6$给出$l=2$，比$m=3$小，由定理 1 没有这样的解，不对。E：$P_2^1$配的是$\cos\varphi$、$\sin\varphi$，换成$\cos2\varphi$，$\Delta$算出来不是$0$，不对。选 A、B。
+  solution: |
+    A：$P_4$只含偶次幂，求三次导剩下$x$的常数倍（是$105x$），乘$(1-x^2)^{3/2}=\sin^3\theta$，就是$\sin^3\theta\cos\theta$的常数倍，对。B：$m$都是$1$，$l$一个是$2$、一个是$4$，由定理 2 是$0$，对。
+
+    C：定理 2 只管同一个$m$。$l=2$、$m=0$、$k=2$时，$P_2^0P_2^2=\frac32(3x^2-1)(1-x^2)$，从$-1$到$1$积分是$-\frac45$，不是$0$，不对。D：$l(l+1)=6$只有$l=2$，而定理 1 要$l\ge m=3$，所以没有这样的解，不对。
+
+    E：$P_2^1$满足$m=1$的方程，所以$\Delta_S\bigl(P_2^1(\cos\theta)\cos2\varphi\bigr)$除了$-6$倍，还多出$-\frac{4-1}{\sin^2\theta}$倍；径向给出$6$倍，加起来
+
+    $$
+    \Delta\bigl(r^2P_2^1(\cos\theta)\cos2\varphi\bigr)=-\frac3{\sin^2\theta}P_2^1(\cos\theta)\cos2\varphi ,
+    $$
+
+    不恒为$0$，不对。选 A、B。
+
+- id: p3
+  tier: medium
+  statement: |
+    两个同心球面$r=1$、$r=2$之间$\Delta u=0$，$u$在那里连同两个球面上连续，$r=1$上$u=0$，$r=2$上$u=31\sin2\theta\sin\varphi$。求内球面上$\theta=\frac\pi4$、$\varphi=\frac\pi6$处的$u_r$。
+  answer:
+    type: number
+    value: 20
+  hints:
+    - |
+      $\sin2\theta\sin\varphi$是哪个$P_l^m(\cos\theta)$配$\sin m\varphi$？两个球面之间，$r$的因子含哪两项？
+    - |
+      $\sin2\theta=2\sin\theta\cos\theta=\frac23P_2^1(\cos\theta)$，$l=2$，所以$u=\bigl(Ar^2+\frac B{r^3}\bigr)\sin2\theta\sin\varphi$。用两个球面上的值定$A$、$B$。
+    - |
+      $r=1$上$A+B=0$，$r=2$上$4A+\frac B8=31$，所以$A=8$、$B=-8$。$u_r=8\bigl(2r+\frac3{r^4}\bigr)\sin2\theta\sin\varphi$，$r=1$、$\theta=\frac\pi4$、$\varphi=\frac\pi6$时是$8\cdot5\cdot1\cdot\frac12=20$。
+  solution: |
+    $\sin2\theta=2\sin\theta\cos\theta=\frac23P_2^1(\cos\theta)$，边界值只有$l=2$、$m=1$这一项，所以$u=\bigl(Ar^2+\frac B{r^3}\bigr)\sin2\theta\sin\varphi$。$r=1$上$A+B=0$，$r=2$上$4A+\frac B8=31$，解得$A=8$、$B=-8$，
+
+    $$
+    u=8\Bigl(r^2-\frac1{r^3}\Bigr)\sin2\theta\sin\varphi ,\qquad u_r=8\Bigl(2r+\frac3{r^4}\Bigr)\sin2\theta\sin\varphi .
+    $$
+
+    它满足方程和边界值，解只有它。$r=1$、$\theta=\frac\pi4$、$\varphi=\frac\pi6$时，$u_r=8\cdot5\cdot1\cdot\frac12=20$。照着$m=1$取$r$、$\frac1{r^2}$，会得到约$26.6$：$r$的幂看的是$l$。
+
+- id: p4
+  tier: medium
+  statement: |
+    单位球$r<1$里$\Delta u=0$，$u$在球连同球面上连续，球面上$u=\sin\theta\cos^2\theta\cos\varphi$。求$r=\frac12$、$\theta=\frac\pi2$、$\varphi=0$处的$u$。
+  answer:
+    type: number
+    value: 3/40
+  hints:
+    - |
+      $\varphi$的因子是$\cos\varphi$，$m=1$。$\theta$的因子$\sin\theta\cos^2\theta$写成哪几个$P_l^1(\cos\theta)$的组合？
+    - |
+      记$x=\cos\theta$，$P_1^1=\sqrt{1-x^2}$，$P_3^1=\frac32\sqrt{1-x^2}\,(5x^2-1)$（例 2）。把$x^2$写成$1$和$5x^2-1$的组合，再各乘上$r$的幂。
+    - |
+      $x^2=\frac15+\frac15(5x^2-1)$，所以$\sin\theta\cos^2\theta=\frac15P_1^1+\frac2{15}P_3^1$，$u=\bigl(\frac15rP_1^1+\frac2{15}r^3P_3^1\bigr)\cos\varphi$。$\theta=\frac\pi2$时$x=0$，$P_1^1=1$，$P_3^1=-\frac32$；$r=\frac12$、$\varphi=0$处$u=\frac1{10}-\frac1{40}=\frac3{40}=0.075$。
+  solution: |
+    记$x=\cos\theta$，边界值里$\varphi$的因子是$\cos\varphi$，$m=1$。$P_1^1=\sqrt{1-x^2}$，$P_3^1=\frac32\sqrt{1-x^2}\,(5x^2-1)$，而$x^2=\frac15+\frac15(5x^2-1)$，所以$\sqrt{1-x^2}\,x^2=\frac15P_1^1+\frac2{15}P_3^1$，
+
+    $$
+    u=\Bigl[\frac15rP_1^1(\cos\theta)+\frac2{15}r^3P_3^1(\cos\theta)\Bigr]\cos\varphi .
+    $$
+
+    $\theta=\frac\pi2$时$x=0$，$P_1^1=1$，$P_3^1=-\frac32$，$r=\frac12$、$\varphi=0$处$u=\frac1{10}-\frac1{40}=\frac3{40}=0.075$。两项的$m$相同、$l$不同，要各配各的幂；整个乘$r$或$r^3$，都会得到$0$。
+
+    用直角坐标核对：$u=xz^2+\frac15x(1-x^2-y^2-z^2)$，球面上是$xz^2$，$\Delta u=2x-\frac15\cdot10x=0$，解只有它；在$\bigl(\frac12,0,0\bigr)$处是$\frac15\cdot\frac12\cdot\frac34=\frac3{40}$。
+
+- id: p5
+  tier: hard
+  statement: |
+    证明定理 1。设$m$是非负整数，$\lambda$是实数。
+
+    （1）设$y=(1-x^2)^{m/2}v$。证明$y$满足连带勒让德方程，当且仅当在$-1<x<1$上
+
+    $$
+    (1-x^2)v''-2(m+1)xv'+\bigl(\lambda-m(m+1)\bigr)v=0 .
+    $$
+
+    （2）令$s=\frac{1-x}2$，求出（1）的方程形如$v_1=1+c_1s+c_2s^2+\cdots$的解，说明它在$-1<x\le1$上有各阶导数。记$y_1=(1-x^2)^{m/2}v_1$，证明连带勒让德方程在$x=1$附近有界的解，都是$y_1$的常数倍。
+
+    （3）设解$y$在$x=\pm1$附近都有界、不恒为零，$v=(1-x^2)^{-m/2}y$。证明$v$的各阶导数都连续到$x=\pm1$。再记$I_j=\int_{-1}^1(1-x^2)^{m+j}\bigl(v^{(j)}\bigr)^2\,\dd x$（$j=0,1,2,\dots$），证明
+
+    $$
+    I_{j+1}=\bigl(\lambda-(m+j)(m+j+1)\bigr)I_j ,
+    $$
+
+    由此证明定理 1。
+  hints:
+    - |
+      （1）照讲解里$m=1$的算法，换成一般的$m$。（2）$s=0$是北极，比较$s^j$的系数；两个解之间的关系用阿贝尔公式（Abel's formula）看。（3）方程里$x$换成$-x$不变，两极一样；求$j$次导以后方程还是同一个样子，$m$变成了什么？$j$很大时，等式的左边、右边各是什么号？
+    - |
+      （1）先算$(1-x^2)y'=(1-x^2)^{\frac m2+1}v'-mx(1-x^2)^{\frac m2}v$。（2）方程成了$s(1-s)\dv{^2v}{s^2}+(m+1)(1-2s)\dv vs+\bigl(\lambda-m(m+1)\bigr)v=0$；$y_1y'-y_1'y=\frac C{1-x^2}$，看$\frac y{y_1}$的导数。（3）求一次导，$m$换成$m+1$；求$j$次导后乘$(1-x^2)^{m+j}$，前两项合成一个导数，再乘$v^{(j)}$、分部积分（integration by parts）。
+    - |
+      （1）$(1-x^2)y'=(1-x^2)^{\frac m2+1}v'-mx(1-x^2)^{\frac m2}v$，再求导，含$v''$、$v'$的是$(1-x^2)^{\frac m2}\bigl[(1-x^2)v''-2(m+1)xv'\bigr]$，含$v$的是$-m(1-x^2)^{\frac m2}v+m^2x^2(1-x^2)^{\frac m2-1}v$。减去$\frac{m^2}{1-x^2}y=m^2(1-x^2)^{\frac m2-1}v$，含$v$的合成$-m(m+1)(1-x^2)^{\frac m2}v$：
+
+      $$
+      \bigl((1-x^2)y'\bigr)'-\frac{m^2y}{1-x^2}=(1-x^2)^{\frac m2}\bigl[(1-x^2)v''-2(m+1)xv'-m(m+1)v\bigr] .
+      $$
+
+      两边加$\lambda y=\lambda(1-x^2)^{\frac m2}v$，而$(1-x^2)^{\frac m2}\ne0$，就是（1）。
+
+      （2）$x=1-2s$，$1-x^2=4s(1-s)$，$\dv{}x=-\frac12\dv{}s$，把（1）的方程写成$s(1-s)\dv{^2v}{s^2}+(m+1)(1-2s)\dv vs+\bigl(\lambda-m(m+1)\bigr)v=0$。代入$\sum c_js^j$，比较$s^j$的系数，$c_{j+1}=\frac{(j+m)(j+m+1)-\lambda}{(j+1)(j+m+1)}c_j$，取$c_0=1$就定出$v_1$。$\frac{c_{j+1}}{c_j}\to1$（或者从某项起都是零），由比值判别法（ratio test），它在$|s|<1$收敛，所以在$-1<x\le1$上有各阶导数，并且$x=1$处$v_1=1$。
+
+      设$y$是任一解。由阿贝尔公式（[二阶线性方程的解的结构](lesson:math.ode.second-order-linear#thm-abel)），$y_1y'-y_1'y=\frac C{1-x^2}$，$C$是常数；$C=0$时$y$是$y_1$的常数倍。$C\ne0$时，不妨设$C>0$，在$x=1$附近
+
+      $$
+      \Bigl(\frac y{y_1}\Bigr)'=\frac C{(1-x^2)y_1^2}=\frac C{(1-x^2)^{m+1}v_1^2}\ge\frac{C'}{(1-x)^{m+1}} ,
+      $$
+
+      其中$C'$是正的常数。积分，$\frac y{y_1}$不小于$\frac{C'}{m(1-x)^m}$（$m=0$时是$C'\ln\frac1{1-x}$）减去一个常数，而$y_1$不小于正的常数乘$(1-x)^{m/2}$，所以$y$在$x=1$附近趋于无穷。于是在$x=1$附近有界的解，只有$y_1$的常数倍。
+
+      （3）由（2），$v$是$v_1$的常数倍，各阶导数连续到$x=1$。方程里$x$换成$-x$不变，$y(-x)$也是两极都有界的解，$v(-x)$也是$v_1(x)$的常数倍，所以$v$的各阶导数也连续到$x=-1$。
+
+      把（1）的方程求一次导，得$(1-x^2)v'''-2(m+2)xv''+\bigl(\lambda-(m+1)(m+2)\bigr)v'=0$，正是$m$换成$m+1$的方程；求$j$次导，$v^{(j)}$满足$m$换成$m+j$的方程。乘$(1-x^2)^{m+j}$，前两项合成一个导数：
+
+      $$
+      \Bigl[(1-x^2)^{m+j+1}v^{(j+1)}\Bigr]'+\bigl(\lambda-(m+j)(m+j+1)\bigr)(1-x^2)^{m+j}v^{(j)}=0 .
+      $$
+
+      乘$v^{(j)}$，从$-1$到$1$积分，第一项分部积分，端点的项因$(1-x^2)^{m+j+1}$为零而消失，剩下$-I_{j+1}$，就是要证的等式。
+
+      每个$I_j\ge0$。取$j$使$(m+j)(m+j+1)>\lambda$，等式左边不小于零，右边不大于零，所以$I_j=0$，$v^{(j)}$恒为零，$v$是多项式。设它是$k$次的，$v^{(k)}$是不为零的常数，$I_k>0$，$I_{k+1}=0$，所以$\lambda=(m+k)(m+k+1)$，即$\lambda=l(l+1)$，$l=m+k\ge m$。
+
+      反过来，$\lambda=l(l+1)$、$l\ge m$时，$P_l^{(m)}$是$l-m$次多项式，$P_l^m$是有界、不恒为零的解；由（2），它和别的在两极有界的解都是$y_1$的常数倍，所以后者都是$P_l^m$的常数倍。$m=0$时，这也给出勒让德方程的那条定理的另一种证法。
+  reference: |
+    （1）$(1-x^2)y'=(1-x^2)^{m/2+1}v'-mx(1-x^2)^{m/2}v$，再求导、减$\frac{m^2}{1-x^2}y$，得$(1-x^2)^{m/2}[(1-x^2)v''-2(m+1)xv'-m(m+1)v]$。
+
+    （2）$c_{j+1}=\frac{(j+m)(j+m+1)-\lambda}{(j+1)(j+m+1)}c_j$，$|s|<1$收敛。阿贝尔公式，$(y/y_1)'=\frac C{(1-x^2)^{m+1}v_1^2}$，$C\ne0$则$y$像$(1-x)^{-m/2}$（$m=0$时像$\ln$），无界。
+
+    （3）两极都用（2），$v$光滑到端点。$v^{(j)}$满足$m+j$的方程，乘$(1-x^2)^{m+j}v^{(j)}$积分，$I_{j+1}=(\lambda-(m+j)(m+j+1))I_j$。$j$大时$I_j=0$，$v$是多项式；次数$k$给出$\lambda=(m+k)(m+k+1)$。反过来由（2），都是$P_l^m$的倍数。
+
+- id: p6
+  tier: hard
+  statement: |
+    设$l\ge1$。由[球坐标下的分离变量与勒让德多项式](lesson:math.pde.legendre-polynomials)的定理 4 和第 6 题（3），$\int_{-1}^1P_l(x)^2\,\dd x=\frac2{2l+1}$，$P_l$在$(-1,1)$里恰有$l$个不同的零点。
+
+    （1）记$N_m=\int_{-1}^1P_l^m(x)^2\,\dd x$。证明$1\le m\le l$时$N_m=(l+m)(l-m+1)N_{m-1}$，由此证明定理 2 的第二个式子。
+
+    （2）设$0\le m\le l$。证明$P_l^m$在$(-1,1)$里恰有$l-m$个不同的零点；$m<l$时，相邻两个零点之间恰有$P_l^{m+1}$的一个零点。
+
+    （3）记$\Theta_m(\theta)=P_l^m(\cos\theta)$，规定$\Theta_{l+1}=0$。证明$0<\theta<\pi$时
+
+    $$
+    \begin{aligned}
+    \Theta_m'&=m\cot\theta\,\Theta_m-\Theta_{m+1}&&(0\le m\le l),\\
+    \Theta_m'&=-m\cot\theta\,\Theta_m+(l+m)(l-m+1)\Theta_{m-1}&&(1\le m\le l),
+    \end{aligned}
+    $$
+
+    并用$l=2$、$m=1$验证。
+  hints:
+    - |
+      （1）$P_l^{(m-1)}$满足的方程里，含导数的两项能不能合成一个导数？再分部积分。（2）对$P_l$、$P_l'$、$P_l''$……依次用罗尔定理（Rolle's theorem），数一数次数。（3）$\Theta_m=\sin^m\theta\,P_l^{(m)}(\cos\theta)$，直接求导；第二个式子用（1）里的那个等式。
+    - |
+      （1）乘$(1-x^2)^{m-1}$，方程成了$\bigl[(1-x^2)^mP_l^{(m)}\bigr]'=-(l+m)(l-m+1)(1-x^2)^{m-1}P_l^{(m-1)}$。$N_m$里一个$P_l^{(m)}$是$P_l^{(m-1)}$的导数。（2）$P_l^{(m)}$是$l-m$次多项式，最多$l-m$个零点。（3）等式两边换成$\theta$，$\dv{}\theta\bigl(\sin^m\theta\,\Theta_m\bigr)=(l+m)(l-m+1)\sin^m\theta\,\Theta_{m-1}$。
+    - |
+      （1）$P_l^{(m-1)}$满足讲解里的方程，$m$换成$m-1$：$(1-x^2)P_l^{(m+1)}-2mxP_l^{(m)}+\bigl(l(l+1)-m(m-1)\bigr)P_l^{(m-1)}=0$。而$l(l+1)-m(m-1)=(l+m)(l-m+1)$，乘$(1-x^2)^{m-1}$，前两项合成一个导数：
+
+      $$
+      \bigl[(1-x^2)^mP_l^{(m)}\bigr]'=-(l+m)(l-m+1)(1-x^2)^{m-1}P_l^{(m-1)} .
+      $$
+
+      $N_m=\int_{-1}^1(1-x^2)^mP_l^{(m)}\,P_l^{(m)}\,\dd x$，把第二个$P_l^{(m)}$看成$P_l^{(m-1)}$的导数，分部积分，端点的项因$(1-x^2)^m$为零而消失，
+
+      $$
+      N_m=-\int_{-1}^1\bigl[(1-x^2)^mP_l^{(m)}\bigr]'P_l^{(m-1)}\,\dd x=(l+m)(l-m+1)N_{m-1} .
+      $$
+
+      从$N_0=\frac2{2l+1}$起乘$m$次，$(l+1)(l+2)\cdots(l+m)=\frac{(l+m)!}{l!}$，$l(l-1)\cdots(l-m+1)=\frac{l!}{(l-m)!}$，所以$N_m=\frac2{2l+1}\,\frac{(l+m)!}{(l-m)!}$；$m=0$就是$N_0$。（它也是第 5 题（3）的等式取$m=0$、$v=P_l$的情形。）
+
+      （2）设$P_l^{(m)}$在$(-1,1)$里有$l-m$个不同的零点，$m<l$。由罗尔定理，相邻两个零点之间$P_l^{(m+1)}$至少有一个零点，一共至少$l-m-1$个；它是$l-m-1$次多项式，最多这么多个，所以相邻两个零点之间恰有一个，别处没有。从$m=0$（已知）起，一步步得到$P_l^{(m)}$在$(-1,1)$里恰有$l-m$个不同的零点。$(1-x^2)^{m/2}$在$(-1,1)$里是正的，$P_l^m$和$P_l^{(m)}$的零点相同。
+
+      （3）$\Theta_m=\sin^m\theta\,P_l^{(m)}(\cos\theta)$，求导，
+
+      $$
+      \Theta_m'=m\sin^{m-1}\theta\cos\theta\,P_l^{(m)}(\cos\theta)-\sin^{m+1}\theta\,P_l^{(m+1)}(\cos\theta)=m\cot\theta\,\Theta_m-\Theta_{m+1} .
+      $$
+
+      由（1）的等式和$\dv{}\theta=-\sin\theta\,\dv{}x$，$(1-x^2)^mP_l^{(m)}=\sin^m\theta\,\Theta_m$，
+
+      $$
+      \dv{}\theta\bigl(\sin^m\theta\,\Theta_m\bigr)=(l+m)(l-m+1)\sin^m\theta\,\Theta_{m-1} ,
+      $$
+
+      左边是$m\sin^{m-1}\theta\cos\theta\,\Theta_m+\sin^m\theta\,\Theta_m'$，除以$\sin^m\theta$就是第二个式子。$l=2$、$m=1$时$\Theta_1=3\sin\theta\cos\theta$，$\Theta_1'=3\cos2\theta$；第一个式子给出$3\cos^2\theta-3\sin^2\theta$，第二个给出$-3\cos^2\theta+6\cdot\frac{3\cos^2\theta-1}2=6\cos^2\theta-3$，都是$3\cos2\theta$。
+  reference: |
+    （1）$[(1-x^2)^mP_l^{(m)}]'=-(l+m)(l-m+1)(1-x^2)^{m-1}P_l^{(m-1)}$，分部积分，$N_m=(l+m)(l-m+1)N_{m-1}$，乘起来得$\frac2{2l+1}\frac{(l+m)!}{(l-m)!}$。
+
+    （2）逐次罗尔定理，次数$l-m$，恰$l-m$个，且交错。
+
+    （3）$\Theta_m=\sin^m\theta P_l^{(m)}$直接求导；第二个由（1）。$l=2$、$m=1$都得$3\cos2\theta$。
+
+- id: p7
+  tier: thinking
+  statement: |
+    讲解里$m$不超过$l$，靠的是$P_l$求导超过$l$次就成了$0$，连同定理 1。换一个不碰$P_l$的看法，记$s=\sqrt{x^2+y^2}$，是到$z$轴的距离，$m\ge1$。
+
+    （1）设$u=f(s,z)e^{im\varphi}$的各阶偏导数（partial derivative）处处连续，$z$轴上也在内。固定$z$，沿着从$z$轴出发、方位角是$\varphi$的射线，把$u$看成$s$的函数，它在$s=0$处的$k$阶导数作为$\varphi$的函数是什么样的？由此说明$s$很小时，$|f|$不超过常数乘$s^m$。
+
+    （2）设$h$是$x$、$y$、$z$的$l$次齐次多项式，不恒为零，形如$f(s,z)e^{im\varphi}$。说明$h$含因子$(x+iy)^m$，所以$m\le l$。再要求$h$调和，$m=l$、$l-1$、$l-2$时，$h$除了常数倍各是什么？和讲解的表、例 2 对一对。
+
+    （3）$l$很大时，$P_l^l(\cos\theta)$集中在哪里，那条带子大约多宽？$P_l^l(\cos\theta)\cos l\varphi$沿赤道起伏一次有多长，和带子的宽比，哪个大？
+  hints:
+    - |
+      （1）射线上$x=s\cos\varphi$、$y=s\sin\varphi$，用链式法则（chain rule）求导，$\cos\varphi$、$\sin\varphi$的$k$次式里含哪些$e^{in\varphi}$？（2）$h$按$z$的幂分开，每一份是$x$、$y$的齐次多项式。（3）$\theta=\frac\pi2+\delta$时$\sin\theta=\cos\delta$，取对数。
+    - |
+      （1）$k$阶导数等于$f$对$s$的$k$阶导数乘$e^{im\varphi}$，又是$e^{in\varphi}$（$n=k,k-2,\dots,-k$）的组合，$k<m$时会怎样？（2）$h=\sum z^{l-k}q_k(x,y)$，$q_k$是$k$次的，在射线上是$s^k$乘$e^{in\varphi}$的组合。$(x+iy)^mz^2$、$(x+iy)^m(x^2+y^2)$的$\Delta$各是多少？（3）$\ln\cos\delta\approx-\frac{\delta^2}2$，所以$\cos^l\delta\approx e^{-l\delta^2/2}$。
+    - |
+      （1）由链式法则，$u$对$s$的$k$阶导数，是$\cos^{k-j}\varphi\,\sin^j\varphi\,\frac{\partial^ku}{\partial x^{k-j}\,\partial y^j}$（$j=0,1,\dots,k$）各乘一个二项式系数再相加。$s=0$时偏导数在$z$轴上取值，和$\varphi$无关，所以结果是$\cos\varphi$、$\sin\varphi$的$k$次式；用$\cos\varphi=\frac{e^{i\varphi}+e^{-i\varphi}}2$、$\sin\varphi=\frac{e^{i\varphi}-e^{-i\varphi}}{2i}$展开，它是$e^{in\varphi}$的组合，$n=k,k-2,\dots,-k$。
+
+      它又等于$f^{(k)}(0)\,e^{im\varphi}$（对$s$求导，在$0$处取右边的值）。$k<m$时，$e^{im\varphi}$不在那些$e^{in\varphi}$里，两边乘$e^{-im\varphi}$，对$\varphi$从$0$到$2\pi$积分，左边为$0$，右边是$2\pi f^{(k)}(0)$，所以$f(0)=f'(0)=\cdots=f^{(m-1)}(0)=0$。由带余项的泰勒公式（Taylor's formula），$s$很小时$|f|$不超过常数乘$s^m$。绕$z$轴走一小圈要起伏$m$次，$x$、$y$的$k$次式一圈最多起伏$k$次，比$m$次低的项都使不上力。
+
+      （2）$h=\sum_{k=0}^lz^{l-k}q_k(x,y)$，$q_k$是$x$、$y$的$k$次齐次多项式，射线上$q_k$是$s^k$乘$e^{in\varphi}$（$n=k,k-2,\dots,-k$）的组合。$h$形如$f(s,z)e^{im\varphi}$，比较$z$的幂，每个$q_k$在射线上都只能是$s^ke^{im\varphi}$的常数倍，所以$q_k\ne0$要$k\ge m$，并且$k-m$是偶数，这时$q_k$是$s^{k-m}(s e^{i\varphi})^m$即$(x+iy)^m(x^2+y^2)^{(k-m)/2}$的常数倍。$h$不恒为零，至少有一个这样的$k$，所以$m\le k\le l$，$h$含因子$(x+iy)^m$。
+
+      $m=l$时只能$k=l$，$h$是$(x+iy)^l$的倍数；$m=l-1$时只能$k=l-1$，$h$是${z(x+iy)^{l-1}}$的倍数，两个都调和。$m=l-2$时$k=l-2$、$l$，$h=(x+iy)^m\bigl(\alpha z^2+\beta(x^2+y^2)\bigr)$。
+
+      $(x+iy)^m(x^2+y^2)=s^{m+2}e^{im\varphi}$，用极坐标算$\Delta$，得$\bigl((m+2)^2-m^2\bigr)s^me^{im\varphi}=4(m+1)(x+iy)^m$；而$\Delta\bigl((x+iy)^mz^2\bigr)=2(x+iy)^m$。所以$\Delta h=0$就是$2\alpha+4(m+1)\beta=0$，$m+1=l-1$，$\alpha=-2(l-1)\beta$，$h$是下面这个的倍数：
+
+      $$
+      (x+iy)^{l-2}\bigl(2(l-1)z^2-x^2-y^2\bigr) .
+      $$
+
+      $l=3$时实部是$x(4z^2-x^2-y^2)$，例 2 的是它的$\frac32$倍；$m=0$时也对，$l=2$就是表里$\frac{2z^2-x^2-y^2}2$的两倍。
+
+      （3）$P_l^l(\cos\theta)$是$\sin^l\theta$的倍数。$\theta=\frac\pi2+\delta$时$\sin^l\theta=\cos^l\delta\approx e^{-l\delta^2/2}$，集中在赤道附近，$|\delta|=\sqrt{\frac2l}$处降到赤道上的$\frac1e$左右，带子的宽约$2\sqrt{\frac2l}$（弧度），$l$越大越窄。$\cos l\varphi$绕赤道一圈起伏$l$次，一次长$\frac{2\pi}l$（弧度）。$l\to\infty$时两个都趋于$0$，可$\frac1l$比$\frac1{\sqrt l}$趋得快，带子里能放下好些起伏：比如$l=100$，带子宽约$16^\circ$，起伏一次$3.6^\circ$。
+  reference: |
+    （1）射线上$k$阶导数是$\sum\binom kj\cos^{k-j}\varphi\sin^j\varphi\,\partial_x^{k-j}\partial_y^ju|_{s=0}$，只含$e^{in\varphi}$，$|n|\le k$、奇偶同$k$；又等于$f^{(k)}(0)e^{im\varphi}$。$k<m$得$f^{(k)}(0)=0$，泰勒公式给$|f|\le Cs^m$。
+
+    （2）$h=\sum z^{l-k}q_k$，$q_k=C_k(x+iy)^m(x^2+y^2)^{(k-m)/2}$，$m\le k\le l$。$m=l$：$(x+iy)^l$；$m=l-1$：$z(x+iy)^{l-1}$；$m=l-2$：$(x+iy)^{l-2}(2(l-1)z^2-x^2-y^2)$。
+
+    （3）$\sin^l\theta\approx e^{-l\delta^2/2}$，赤道附近，宽约$2\sqrt{2/l}$弧度；沿赤道的起伏长$2\pi/l$，比宽小。$l=100$：$16^\circ$，$3.6^\circ$。
+
+- id: p8
+  tier: thinking
+  statement: |
+    换一根轴。$\gamma$是和$x$轴正方向的夹角，$\cos\gamma=\sin\theta\cos\varphi$。
+
+    （1）把$P_2(\cos\gamma)$写成$P_2(\cos\theta)$和$P_2^2(\cos\theta)\cos2\varphi$的组合。
+
+    （2）例 1 的边界值$\sin\theta\cos\theta\cos\varphi$绕$z$轴不对称。把它写成两个函数之差，这两个函数各绕一根轴对称。$l=2$的五个角向函数，是不是都能写成几个绕某根轴对称的函数的组合？
+
+    （3）设$P_l(\cos\gamma)$能写成有限个$P_{l'}^m(\cos\theta)\cos m\varphi$、$P_{l'}^m(\cos\theta)\sin m\varphi$的组合，说明里面只会有$l'=l$的。由此说说，把球转一个角度，$l$和$m$哪个会变，哪个不变，为什么？
+  hints:
+    - |
+      （1）$\cos^2\varphi=\frac{1+\cos2\varphi}2$。（2）单位球面上它是$xz$，写成两个平方之差，平方又和绕哪根轴的$P_2$有关？（3）$r^lP_l(\cos\gamma)$满足$\Delta u=0$吗？球内的解由边界值定，又怎样随$r$变？
+    - |
+      （1）$P_2(\cos\gamma)=\frac{3\sin^2\theta\cos^2\varphi-1}2$，把不含$\varphi$的部分和$P_2(\cos\theta)$比。（2）$xz=\frac14\bigl[(x+z)^2-(x-z)^2\bigr]$；夹角为$\gamma$时$\cos^2\gamma=\frac{2P_2(\cos\gamma)+1}3$。（3）坐标轴转一下，$\Delta u$不变；用球内的解唯一，再固定一个方向比较$r$的幂。
+    - |
+      （1）用$\cos^2\varphi=\frac{1+\cos2\varphi}2$，
+
+      $$
+      P_2(\cos\gamma)=\frac{3\sin^2\theta\cos^2\varphi-1}2=\frac34\sin^2\theta-\frac12+\frac34\sin^2\theta\cos2\varphi .
+      $$
+
+      前两项用$\sin^2\theta=1-\cos^2\theta$写成$\frac14-\frac34\cos^2\theta=-\frac12P_2(\cos\theta)$，而$P_2^2(\cos\theta)=3\sin^2\theta$，所以
+
+      $$
+      P_2(\cos\gamma)=-\frac12P_2(\cos\theta)+\frac14P_2^2(\cos\theta)\cos2\varphi .
+      $$
+
+      （2）单位球面上$\sin\theta\cos\theta\cos\varphi=xz=\frac14\bigl[(x+z)^2-(x-z)^2\bigr]$。$\frac{x+z}{\sqrt2}$、$\frac{x-z}{\sqrt2}$是和方向$(1,0,1)$、$(1,0,-1)$的夹角$\gamma_+$、$\gamma_-$的余弦，所以
+
+      $$
+      \sin\theta\cos\theta\cos\varphi=\frac12(\cos^2\gamma_+-\cos^2\gamma_-)=\frac13\bigl[P_2(\cos\gamma_+)-P_2(\cos\gamma_-)\bigr] ,
+      $$
+
+      每一项绕自己的轴对称。$xy$、$yz$同理。$x^2-y^2=\frac23\bigl[P_2(\cos\gamma_x)-P_2(\cos\gamma_y)\bigr]$，$\gamma_x$、$\gamma_y$是和$x$轴、$y$轴的夹角；单位球面上$2z^2-x^2-y^2=2P_2(\cos\theta)$，本来就绕$z$轴对称。五个都能。
+
+      （3）$\Delta u$由$u$在小球面上的平均值（average value）和球心的值之差定出来（[拉普拉斯方程与调和函数](lesson:math.pde.laplace-equation#thm-mean-value)定理 1 后面的式子），和坐标轴怎么取无关。所以$r^lP_l(\cos\gamma)$和$r^lP_l(\cos\theta)$一样，是单位球里调和的函数，边界值是$P_l(\cos\gamma)$。边界值要是写成有限个$P_{l'}^m(\cos\theta)\cos m\varphi$、$\sin m\varphi$的组合，解就是每一项各乘$r^{l'}$；由唯一性，两个式子相等。固定一个方向，$r^lP_l(\cos\gamma)$等于各个$r^{l'}$的常数倍之和，对每个$0<r<1$成立，比较$r$的幂，同一个$l'\ne l$的项合起来是$0$，留下的只有$l'=l$的。
+
+      $\Delta$、$r$都不随轴的取法变，$\Delta_S=r^2\Delta-\pdv{}r\bigl(r^2\pdv{}r\bigr)$也就不变，$\Delta_SY=-l(l+1)Y$照样成立，$l$不变。$m$数的是绕$z$轴一圈起伏的次数，和轴怎么取有关，转动以后，一个$m$的函数一般变成同一个$l$的几个$m$的组合。如（1）里，绕$x$轴看只有$m=0$，绕$z$轴看就有$m=0$和$m=2$。
+  reference: |
+    （1）$P_2(\cos\gamma)=-\frac12P_2(\cos\theta)+\frac14P_2^2(\cos\theta)\cos2\varphi$。
+
+    （2）$\sin\theta\cos\theta\cos\varphi=xz=\frac13[P_2(\cos\gamma_+)-P_2(\cos\gamma_-)]$，$\gamma_\pm$是和$(1,0,\pm1)$的夹角。五个都能：$xy$、$yz$、$zx$用两根斜轴，$x^2-y^2=\frac23[P_2(\cos\gamma_x)-P_2(\cos\gamma_y)]$，$2z^2-x^2-y^2=2P_2(\cos\theta)$。
+
+    （3）$r^lP_l(\cos\gamma)$调和；边界值写成有限个角向函数的组合，解是各乘$r^{l'}$，由唯一性和比较$r$的幂，$l'=l$。$\Delta$、$r$转动不变，$\Delta_S$也不变，$l$不变；$m$依赖轴，变成同一$l$的几个$m$的组合。

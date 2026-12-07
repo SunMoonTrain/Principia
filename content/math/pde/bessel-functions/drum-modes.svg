@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 410" width="640" height="410" font-size="15">
+  <!-- 六个圆膜的简正模，半径都是 78 像素，圆心在 x = 116、320、524，y = 94、296。
+       节径是直径；里面的节圆按半径的比例画：(0, 2) 是 j01/j02 = 0.4357，34.0 像素；(1, 2) 是 j11/j12 = 0.5462，42.6 像素。
+       涂色的部分标 +，是同一时刻向上的部分。 -->
+  <g style="fill: var(--accent, #2563eb)" fill-opacity="0.16" stroke="none">
+    <circle cx="116" cy="94" r="78" />
+    <path d="M 320 16 A 78 78 0 0 1 320 172 Z" />
+    <path d="M 524 94 L 579.2 38.8 A 78 78 0 0 1 579.2 149.2 Z" />
+    <path d="M 524 94 L 468.8 149.2 A 78 78 0 0 1 468.8 38.8 Z" />
+    <circle cx="116" cy="296" r="34" />
+    <path d="M 320 296 L 387.5 257 A 78 78 0 0 1 387.5 335 Z" />
+    <path d="M 320 296 L 252.5 257 A 78 78 0 0 1 320 218 Z" />
+    <path d="M 320 296 L 320 374 A 78 78 0 0 1 252.5 335 Z" />
+    <path d="M 524 253.4 A 42.6 42.6 0 0 1 524 338.6 Z" />
+    <path d="M 524 218 A 78 78 0 0 0 524 374 L 524 338.6 A 42.6 42.6 0 0 1 524 253.4 Z" />
+  </g>
+  <g style="stroke: var(--accent, #2563eb)" stroke-width="2" fill="none">
+    <line x1="320" y1="16" x2="320" y2="172" />
+    <line x1="468.8" y1="38.8" x2="579.2" y2="149.2" />
+    <line x1="468.8" y1="149.2" x2="579.2" y2="38.8" />
+    <line x1="252.5" y1="257" x2="387.5" y2="335" />
+    <line x1="252.5" y1="335" x2="387.5" y2="257" />
+    <line x1="320" y1="218" x2="320" y2="374" />
+    <line x1="524" y1="218" x2="524" y2="374" />
+  </g>
+  <g style="stroke: var(--good, #059669)" stroke-width="2" fill="none">
+    <circle cx="116" cy="296" r="34" />
+    <circle cx="524" cy="296" r="42.6" />
+  </g>
+  <g stroke="currentColor" stroke-width="3" fill="none">
+    <circle cx="116" cy="94" r="78" />
+    <circle cx="320" cy="94" r="78" />
+    <circle cx="524" cy="94" r="78" />
+    <circle cx="116" cy="296" r="78" />
+    <circle cx="320" cy="296" r="78" />
+    <circle cx="524" cy="296" r="78" />
+  </g>
+  <g fill="currentColor" font-size="18" text-anchor="middle">
+    <text x="116" y="100">+</text>
+    <text x="359" y="100">+</text>
+    <text x="281" y="100">−</text>
+    <text x="572" y="100">+</text>
+    <text x="476" y="100">+</text>
+    <text x="524" y="52">−</text>
+    <text x="524" y="148">−</text>
+    <text x="116" y="302">+</text>
+    <text x="172" y="302">−</text>
+    <text x="60" y="302">−</text>
+    <text x="370" y="302">+</text>
+    <text x="295" y="259">+</text>
+    <text x="295" y="345">+</text>
+    <text x="345" y="259">−</text>
+    <text x="345" y="345">−</text>
+    <text x="270" y="302">−</text>
+    <text x="544" y="302">+</text>
+    <text x="504" y="302">−</text>
+    <text x="584" y="302">−</text>
+    <text x="464" y="302">+</text>
+  </g>
+  <g fill="currentColor" text-anchor="middle">
+    <text x="116" y="196">(0, 1)</text>
+    <text x="320" y="196">(1, 1)</text>
+    <text x="524" y="196">(2, 1)</text>
+    <text x="116" y="398">(0, 2)</text>
+    <text x="320" y="398">(3, 1)</text>
+    <text x="524" y="398">(1, 2)</text>
+  </g>
+</svg>

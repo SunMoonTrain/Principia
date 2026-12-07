@@ -1,0 +1,247 @@
+- id: p1
+  tier: easy
+  statement: |
+    $V$是球$|\vb r|<3$，$\vb r=(x,y,z)$，$u=x^2+yz$。求球面上的点$(1,2,2)$处的:term[法向导数]{id="math.pde.normal-derivative"}$\pdv un$。
+  answer:
+    type: number
+    value: 10/3
+  hints:
+    - |
+      $\pdv un=\nabla u\cdot\vb n$：先求这一点的$\nabla u$和单位外法向$\vb n$，再求点积（dot product）。
+    - |
+      $\nabla u=(2x,z,y)$；球面$|\vb r|=3$上，$\vb n=\frac{\vb r}3$。
+    - |
+      在$(1,2,2)$处，$\nabla u=(2,2,2)$，$\vb n=\frac13(1,2,2)$，所以$\pdv un=\frac{2+4+4}3=\frac{10}3$。
+  solution: |
+    $\nabla u=(2x,z,y)$，在$(1,2,2)$处是$(2,2,2)$。球面$|\vb r|=3$上单位外法向是$\frac{\vb r}3$，在这一点是$\frac13(1,2,2)$。所以$\pdv un=\nabla u\cdot\vb n=\frac{2+4+4}3=\frac{10}3\approx3.333$。
+
+- id: p2
+  tier: easy
+  statement: |
+    $V$是空间里有界的一块，$D$是平面上有界的一块，边界都分片光滑；下面说到的$u$、$v$，二阶偏导数都在$V$（或$D$）连同边界上连续。下列说法中，正确的有哪些？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        如果$V$里$\Delta u=0$，那么$\partial V$上处处$\pdv un=0$
+      - |
+        如果$V$里$-\Delta u=1$，那么$\oint_{\partial V}\pdv un\,\dd a$等于$V$的体积的相反数
+      - |
+        总能找到一个$u$，使$V$里$\Delta u=0$，$\partial V$上$\pdv un=1$
+      - |
+        如果$u$、$v$在$D$里都调和，那么$\oint_{\partial D}\bigl(u\pdv vn-v\pdv un\bigr)\dd s=0$
+      - |
+        如果$V$里任意两点都能用落在$V$里的折线连起来，$V$里$\Delta u=0$，并且$\oint_{\partial V}u\pdv un\,\dd a=0$，那么$u$恒为$0$
+    value: [2, 4]
+  hints:
+    - |
+      选项 A、B、C 在定理 1 里取$v=1$，选项 D 用定理 2 的平面情形，选项 E 在定理 1 里取$v=u$。
+    - |
+      选项 A：$\oint_{\partial V}\pdv un\,\dd a=0$说的是总和，试单位球上的$u=x$。选项 C：照定理 4 的相容条件，$\pdv un$在$\partial V$上的积分应该是多少？选项 E：$\iiint_V|\nabla u|^2\,\dd V=0$能推出$u$是什么？
+    - |
+      选项 A：单位球上$u=x$调和，球面上$\vb n=\vb r$，$\pdv un=x$，不处处是$0$，不对。选项 B：定理 1 取$v=1$，$\oint_{\partial V}\pdv un\,\dd a=\iiint_V\Delta u\,\dd V$，$\Delta u=-1$，对。选项 C：$\iiint_V\Delta u\,\dd V=0$，可$\pdv un=1$的积分是$\partial V$的面积，不是$0$，不对。
+
+      选项 D：定理 2 的左边是$0$，右边也就是$0$，对。选项 E：只推出$\nabla u=\vb0$，$u$是常数，$u=1$就满足全部条件，不对。选 B、D。
+  solution: |
+    选项 A：单位球上$u=x$调和，球面上$\vb n=\vb r$，$\pdv un=\nabla u\cdot\vb r=x$，只有总和是$0$，不对。选项 B：定理 1 取$v=1$，$\oint_{\partial V}\pdv un\,\dd a=\iiint_V\Delta u\,\dd V$，$\Delta u=-1$，所以是$V$的体积的相反数，对。
+
+    选项 C：同一个式子左边要等于$0$，可$\pdv un=1$时左边是$\partial V$的面积，不是$0$，所以这样的$u$一个也没有（相容条件不成立），不对。选项 D：对$u$、$v$用定理 2 的平面情形，$\Delta u=\Delta v=0$，左边是$0$，所以右边$\oint_{\partial D}\bigl(v\pdv un-u\pdv vn\bigr)\dd s=0$，变号就是题目的式子，对。
+
+    选项 E：定理 1 取$v=u$，$\iiint_V|\nabla u|^2\,\dd V=\oint_{\partial V}u\pdv un\,\dd a=0$，所以$\nabla u=\vb0$，$u$是常数，不一定是$0$，如$u=1$，不对。选 B、D。
+
+- id: p3
+  tier: medium
+  statement: |
+    $V$是长方体$0<x<1$、$0<y<2$、$0<z<3$，$u$的二阶偏导数在$V$连同边界上连续，$V$里$-\Delta u=xy$。顶面$z=3$上$\pdv un=c$，$c$是常数，其余五个面上$\pdv un=0$。$c$只能是多少？
+  answer:
+    type: number
+    value: -3/2
+  hints:
+    - |
+      用相容条件$\oint_{\partial V}h\,\dd a=-\iiint_Vf\,\dd V$，这里$f=xy$，$h$只在顶面不为零。
+    - |
+      顶面的面积是$2$，所以左边是$2c$。右边的三重积分（triple integral）$\iiint_Vxy\,\dd V=\int_0^1x\,\dd x\int_0^2y\,\dd y\int_0^3\dd z$。
+    - |
+      三重积分是$\frac12\times2\times3=3$，所以$2c=-3$，$c=-\frac32$。
+  solution: |
+    由相容条件，$\oint_{\partial V}h\,\dd a=-\iiint_Vxy\,\dd V$。$h$只在顶面上不为零，顶面的面积是$1\times2=2$，左边是$2c$；右边$\iiint_Vxy\,\dd V=\frac12\times2\times3=3$。所以$2c=-3$，$c=-\frac32$。
+
+    把$u$看成温度：$f=xy$是热源，里面在发热，五个面绝热，热量只能从顶面流走，所以顶面上$u$往外变小，$c$是负的。
+
+- id: p4
+  tier: medium
+  statement: |
+    $u$在单位球$|\vb r|\le1$上二阶偏导数连续，球里$\Delta u=0$，球面$S$（$|\vb r|=1$）上$u=x^2$。不求$u$，求$\oint_S(x^2-y^2)\pdv un\,\dd a$。可以用$\oint_Sx^4\,\dd a=\frac{4\pi}5$、$\oint_Sx^2y^2\,\dd a=\frac{4\pi}{15}$。
+  answer:
+    type: number
+    value: 16*pi/15
+  hints:
+    - |
+      $v=x^2-y^2$也是调和函数。对$u$、$v$用:term[格林第二恒等式]{id="math.pde.greens-identities"}（Green's second identity），把求导从$u$挪到$v$上。
+    - |
+      定理 2 的左边是$0$，所以$\oint_Sv\pdv un\,\dd a=\oint_Su\pdv vn\,\dd a$。球面上$\vb n=\vb r$，$\pdv vn=\nabla v\cdot\vb r=2x^2-2y^2$。
+    - |
+      球面上$u=x^2$，所以要求的积分是$\oint_Sx^2(2x^2-2y^2)\,\dd a=2\bigl(\frac{4\pi}5-\frac{4\pi}{15}\bigr)=\frac{16\pi}{15}\approx3.351$。
+  solution: |
+    $v=x^2-y^2$是调和函数，球里$\Delta u=\Delta v=0$，由定理 2，$\oint_S\bigl(v\pdv un-u\pdv vn\bigr)\dd a=0$，即$\oint_Sv\pdv un\,\dd a=\oint_Su\pdv vn\,\dd a$。
+
+    球面上$\vb n=\vb r$，$\nabla v=(2x,-2y,0)$，$\pdv vn=2x^2-2y^2$；又$u=x^2$，所以要求的积分是
+
+    $$
+    \oint_Sx^2(2x^2-2y^2)\,\dd a=2\Bigl(\frac{4\pi}5-\frac{4\pi}{15}\Bigr)=\frac{16\pi}{15}\approx3.351 .
+    $$
+
+- id: p5
+  tier: hard
+  statement: |
+    $V$有界，边界分片光滑；下面说的解，二阶偏导数都在$V$连同边界上连续。
+
+    （1）$\partial V$分成$S_1$、$S_2$两部分，$S_1$的面积不为零。给定$V$里的$f$、$S_1$上的$u$、$S_2$上的$\pdv un$，设$V$里任意两点都能用落在$V$里的折线连起来。证明满足$-\Delta u=f$和这些条件的解至多一个。
+
+    （2）给定$V$里的$f$和$\partial V$上$\pdv un+\beta u$的值，$\beta$是正常数。证明满足$-\Delta u=f$和这个条件的解至多一个。这里要不要$V$连成一块？
+
+    （3）把（2）里的$\beta$换成$-1$，$V$取单位球，看$u=z$。这时结论还成立吗，（2）的证明断在哪里？
+  hints:
+    - |
+      设$w$是两个解的差，它满足什么方程、什么边界条件？在定理 1 里$u$、$v$都取$w$。
+    - |
+      （1）$S_1$上$w=0$，$S_2$上$\pdv wn=0$，所以$w\pdv wn$在整个$\partial V$上是$0$。（2）$\pdv wn=-\beta w$，$\oint_{\partial V}w\pdv wn\,\dd a$不可能是正的。（3）球面上$\vb n=\vb r$，算$\pdv un-u$。
+    - |
+      （1）设$w$是两个解的差，$V$里$\Delta w=0$，$S_1$上$w=0$，$S_2$上$\pdv wn=0$，所以$\partial V$上处处$w\pdv wn=0$。定理 1 里$u$、$v$都取$w$，得$\iiint_V|\nabla w|^2\,\dd V=\oint_{\partial V}w\pdv wn\,\dd a=0$。被积函数连续、不小于零，所以$\nabla w=\vb0$。
+
+      $V$里任意两点能用折线连起来，由[方向导数与梯度](lesson:math.vector-calculus.gradient)第 6 题，$w$在$V$里是常数；它连续到边界，在$S_1$上是$0$，所以这个常数是$0$，两个解相同。薄膜的一部分边缘固定、其余边缘可以自由移动时，条件就是这样：变分法[多元函数的变分问题](lesson:math.calculus-of-variations.multivariable-functionals)第 8 题里，自由的边缘上$\pdv un=0$，叫作:term[自然边界条件]{id="math.calculus-of-variations.natural-boundary-condition"}（natural boundary condition）。
+
+      （2）这时$V$里$\Delta w=0$，$\partial V$上$\pdv wn=-\beta w$，所以
+
+      $$
+      \iiint_V|\nabla w|^2\,\dd V=\oint_{\partial V}w\pdv wn\,\dd a=-\beta\oint_{\partial V}w^2\,\dd a .
+      $$
+
+      左边不小于零，右边不大于零，两边都是零：$\nabla w=\vb0$，$\partial V$上$w=0$。照定理 3 的证明，从$V$里任一点沿射线走到$\partial V$，$w$不变，所以$w=0$。每一点都直接走到了边界，用不着$V$连成一块。表面向外散热、热流和里外的温差成正比时，给定的就是$\pdv un+\beta u$（等于$\beta$乘外面的温度），叫作:term[罗宾边界条件]{id="math.pde.robin-boundary-condition"}（Robin boundary condition）。
+
+      （3）$u=z$调和，球面上$\pdv un=\nabla z\cdot\vb r=z$，所以$\pdv un-u=0$；$u=0$也满足同样的方程和条件，解不唯一，（2）的结论不成立。$\beta=-1$时右边是$+\oint_{\partial V}w^2\,\dd a$，也不小于零，和左边不矛盾，推不出$w=0$，证明断在这一步。物理上，这样的表面越热，从外面流进的热反而越多，里面不靠热源也能一直有温差。
+  reference: |
+    设$w$是两个解的差，$\Delta w=0$，定理 1 取$u=v=w$：$\iiint_V|\nabla w|^2\,\dd V=\oint_{\partial V}w\pdv wn\,\dd a$。
+
+    （1）$S_1$上$w=0$、$S_2$上$\pdv wn=0$，右边为$0$，$\nabla w=\vb0$；$V$连成一块，$w$是常数，在$S_1$上为$0$，所以$w=0$。
+
+    （2）右边是$-\beta\oint_{\partial V}w^2\,\dd a\le0$，两边都为零，$\nabla w=\vb0$、$\partial V$上$w=0$；沿射线走到边界，$w=0$，不用$V$连成一块。
+
+    （3）$u=z$：$\pdv un=z$，$\pdv un-u=0$，和$u=0$满足同样的条件，不唯一。$\beta=-1$时右边是$+\oint w^2\,\dd a\ge0$，推不出$w=0$。
+
+- id: p6
+  tier: hard
+  statement: |
+    设$u$在球$|\vb r|\le a$上二阶偏导数连续，$r=|\vb r|$。
+
+    （1）在球壳$\varepsilon<r<a$上对$u$和$v=\frac1r-\frac1a$用:term[格林第二恒等式]{id="math.pde.greens-identities"}，再令$\varepsilon\to0$，证明
+
+    $$
+    u(\vb0)=\frac1{4\pi a^2}\oint_{r=a}u\,\dd a+\frac1{4\pi}\iiint_{r<a}\Bigl(\frac1r-\frac1a\Bigr)(-\Delta u)\,\dd V .
+    $$
+
+    （2）$u$调和时，它说的是什么？处处$-\Delta u\ge0$时，$u(\vb0)$和$u$在球面$r=a$上的平均值哪个大？
+
+    （3）用$u=1-r^2$核对（1）的式子。
+  hints:
+    - |
+      （1）球壳上$v$调和；球壳的边界是两个球面，里面那个上的外法向指向球心。（2）$r<a$时$\frac1r-\frac1a$是正的。（3）把球分成一层层球壳来积。
+    - |
+      （1）$r=a$上$v=0$，$\pdv vn=-\frac1{a^2}$；$r=\varepsilon$上$v=\frac1\varepsilon-\frac1a$，$\pdv vn=+\frac1{\varepsilon^2}$。小球面的面积是$4\pi\varepsilon^2$，看它上面的两项各趋于什么。（3）$-\Delta(1-r^2)=6$。
+    - |
+      （1）$\frac1r$在原点以外调和，所以球壳上$\Delta v=0$，由定理 2，
+
+      $$
+      \iiint_{\varepsilon<r<a}v\Delta u\,\dd V=\oint\Bigl(v\pdv un-u\pdv vn\Bigr)\dd a ,
+      $$
+
+      右边在两个球面上积分。外面的球面$r=a$上，$v=0$，$\vb n=\frac{\vb r}r$，$\pdv vn=-\frac1{a^2}$，这部分是$\frac1{a^2}\oint_{r=a}u\,\dd a$。
+
+      里面的球面$r=\varepsilon$上$\vb n=-\frac{\vb r}r$，$\pdv vn=\frac1{\varepsilon^2}$，$0<v<\frac1\varepsilon$。$u$的偏导数有界，设$|\nabla u|\le K$，则$\bigl|\oint_{r=\varepsilon}v\pdv un\,\dd a\bigr|\le\frac1\varepsilon\cdot K\cdot4\pi\varepsilon^2=4\pi K\varepsilon$，趋于$0$；$-\oint_{r=\varepsilon}u\pdv vn\,\dd a=-\frac1{\varepsilon^2}\oint_{r=\varepsilon}u\,\dd a$，是$-4\pi$乘$u$在小球面上的平均值，趋于$-4\pi u(\vb0)$。
+
+      左边：$\Delta u$有界，$\frac1r$在小球$r<\varepsilon$上的积分是$\int_0^\varepsilon\frac1r\cdot4\pi r^2\,\dd r=2\pi\varepsilon^2$，趋于$0$，所以左边趋于整个球上的积分。于是$\iiint_{r<a}v\Delta u\,\dd V=\frac1{a^2}\oint_{r=a}u\,\dd a-4\pi u(\vb0)$，解出$u(\vb0)$就是要证的式子。
+
+      （2）$u$调和时后一项是$0$，球心的值等于球面上的平均值，就是:term[平均值性质]{id="math.pde.mean-value-property"}（mean value property）。处处$-\Delta u\ge0$时，$\frac1r-\frac1a>0$，后一项不小于零，所以$u(\vb0)$不小于球面上的平均值：里面有热源，球心就不会比球面的平均更冷。
+
+      （3）左边$u(\vb0)=1$。右边第一项是$1-a^2$；$-\Delta u=6$，第二项是$\frac6{4\pi}\int_0^a\bigl(\frac1r-\frac1a\bigr)4\pi r^2\,\dd r=6\bigl(\frac{a^2}2-\frac{a^2}3\bigr)$，等于$a^2$。两项相加正好是$1$。
+  reference: |
+    （1）球壳上$\Delta v=0$，定理 2：$\iiint_{\varepsilon<r<a}v\Delta u\,\dd V=\oint(v\pdv un-u\pdv vn)\dd a$。$r=a$：$v=0$、$\pdv vn=-\frac1{a^2}$，贡献$\frac1{a^2}\oint_{r=a}u\,\dd a$。
+
+    $r=\varepsilon$（外法向指向球心）：$|\oint v\pdv un\,\dd a|\le4\pi K\varepsilon\to0$，$\pdv vn=\frac1{\varepsilon^2}$，$-\frac1{\varepsilon^2}\oint u\,\dd a\to-4\pi u(\vb0)$。左边因$\frac1r$可积趋于整个球上的积分，整理即得。
+
+    （2）调和时是平均值性质；$-\Delta u\ge0$时$u(\vb0)\ge$球面平均（上调和）。
+
+    （3）$u(\vb0)=1$，第一项$1-a^2$，第二项$6\int_0^a(r-\frac{r^2}a)\,\dd r=6(\frac{a^2}2-\frac{a^2}3)=a^2$，和为$1$。
+
+- id: p7
+  tier: thinking
+  statement: |
+    相容条件不成立时，物理上会发生什么？$V$有界，边界分片光滑，任意两点都能用落在$V$里的折线连起来。物体里的温度满足$u_t=\Delta u+f$（取适当的单位，见[热方程的推导](lesson:math.pde.heat-equation)），表面上$\pdv un=h$，$f$、$h$不随时间变。设$u$、$u_t$和$u$对位置的一阶、二阶偏导数在$V$连同边界上都连续。
+
+    （1）$V$里的平均温度怎样随时间变？
+
+    （2）找形如$u=ct+w(\vb r)$的解，$c$是常数。$c$要取多少？$w$满足哪个:term[诺伊曼问题]{id="math.pde.neumann-problem"}，它的相容条件成立吗？
+
+    （3）设（2）里定出的$c$不是$0$，这时没有不随时间变的解。过很久以后，物体里的温度大概是什么样子？$c$的正、负各是什么意思？
+  hints:
+    - |
+      （1）平均温度是$\frac1{|V|}\iiint_Vu\,\dd V$（$|V|$是体积），对$t$求导，把$u_t$换成$\Delta u+f$。（2）代进方程和边界条件，看$w$满足什么。（3）任取一个解，看它和（2）找到的解相差什么。
+    - |
+      （1）由定理 1 取$v=1$，$\iiint_V\Delta u\,\dd V=\oint_{\partial V}h\,\dd a$。（2）$c=\Delta w+f$，即$-\Delta w=f-c$，$\partial V$上$\pdv wn=h$；让它的相容条件成立，解出$c$。（3）把（2）的解从$u$里减掉，剩下的满足什么方程和边界条件？$c$的式子里，$f$和$h$的积分各是什么热量？
+    - |
+      （1）$V$固定、$u_t$连续，求导可以移进积分号（区间上的情形见[含参变量积分](lesson:math.analysis.parameter-integrals#thm-leibniz-rule)，有界区域上同理）。再用定理 1 取$v=1$，
+
+      $$
+      \dv{}t\iiint_Vu\,\dd V=\iiint_V(\Delta u+f)\,\dd V=\oint_{\partial V}h\,\dd a+\iiint_Vf\,\dd V .
+      $$
+
+      右边不随时间变。记$c_0=\frac1{|V|}\bigl(\oint_{\partial V}h\,\dd a+\iiint_Vf\,\dd V\bigr)$，平均温度就匀速地变，每单位时间变$c_0$；相容条件成立，正是$c_0=0$。
+
+      （2）代入$u=ct+w$，得$c=\Delta w+f$，所以$w$满足的是：$V$里$-\Delta w=f-c$，$\partial V$上$\pdv wn=h$。它的相容条件是$\oint_{\partial V}h\,\dd a=-\iiint_V(f-c)\,\dd V=-\iiint_Vf\,\dd V+c|V|$，即$c=c_0$。别的$c$都没有解；$c=c_0$时相容条件成立，$f$、$h$和边界足够光滑时就有解$w$，差一个常数。
+
+      （3）把（2）找到的解$c_0t+w$从$u$里减掉，剩下的$\tilde u$满足$\tilde u_t=\Delta\tilde u$，$\partial V$上$\pdv{\tilde u}n=0$：没有热源，表面绝热，过很久趋于一个常数（这里不证）。照（1）算，$\tilde u$的平均值不随时间变，所以这个常数就是$\tilde u$开始时的平均值。于是$u$大约是$c_0t+w$加这个常数：各处之间的温差不再变，整体匀速地升或降。
+
+      $c_0|V|$是每单位时间里面产生的热（$f$的积分）加上从表面流进的热（$h$的积分，$h>0$的地方流进）。$c_0>0$时总有结余，没有地方去，物体越来越热；$c_0<0$时总是入不敷出，物体越来越冷。
+  reference: |
+    （1）$\dv{}t\iiint_Vu\,\dd V=\iiint_V(\Delta u+f)\,\dd V=\oint_{\partial V}h\,\dd a+\iiint_Vf\,\dd V$，是常数；平均温度匀速变化，速率$c_0=\frac1{|V|}\bigl(\oint h\,\dd a+\iiint f\,\dd V\bigr)$。
+
+    （2）$-\Delta w=f-c$，$\pdv wn=h$；相容条件$\oint h\,\dd a=-\iiint f\,\dd V+c|V|$，要求$c=c_0$，这时相容条件成立，解存在（光滑条件下）、差一个常数。
+
+    （3）$u-(c_0t+w)$满足绝热、无源的热方程，趋于常数，所以$u\approx c_0t+w+$常数，形状不变、整体匀速升降；常数由初始的平均温度定（$w$取平均值为$0$时就是初始平均温度）。$c_0|V|=\oint h\,\dd a+\iiint f\,\dd V$是每单位时间净进账的热：$c_0>0$越来越热，$c_0<0$越来越冷。
+
+- id: p8
+  tier: thinking
+  statement: |
+    物体占着有界的$V$，边界分片光滑，各处导热的本领不同：热导率$\kappa$随位置变，偏导数在$V$连同边界上连续。没有热源时，不再变化的温度$u$满足$\divg(\kappa\nabla u)=0$（推导和[热方程的推导](lesson:math.pde.heat-equation)一样，只是$\kappa$不能提到散度（divergence）外面）；设$u$的二阶偏导数在$V$连同边界上连续。
+
+    （1）设处处$\kappa>0$。把定理 3 的证明改一改，说明边界上给定$u$时，解仍然至多一个。
+
+    （2）设处处$\kappa>0$。:term[平均值性质]{id="math.pde.mean-value-property"}还成立吗？先看一维的$(\kappa u')'=0$。「最大值、最小值都能在$\partial V$上取到」呢？
+
+    （3）$V$里夹着一层$\kappa=0$的材料时，解还至多一个吗？物理上是什么意思？
+  hints:
+    - |
+      （1）把乘积法则用到$w\kappa\nabla w$上。（2）一维时$\kappa u'$是常数，$u$还是一次函数吗？（3）看（1）的证明，哪一步用了$\kappa>0$？
+    - |
+      （1）$\divg(w\kappa\nabla w)=\kappa|\nabla w|^2+w\,\divg(\kappa\nabla w)$。（2）试$\kappa=\frac1{1+2x}$、$u=x+x^2$。后一问设$\partial V$上$u\le M$，取$v=\bigl(\max(u-M,0)\bigr)^2$，它的偏导数连续，对$v\kappa\nabla u$用散度定理。（3）$\kappa=0$的地方，$\kappa|\nabla w|^2=0$说明了什么？
+    - |
+      （1）设$w$是两个解的差，$\divg(\kappa\nabla w)=0$，$\partial V$上$w=0$。由乘积法则，$\divg(w\kappa\nabla w)=\kappa|\nabla w|^2$，用散度定理，$\iiint_V\kappa|\nabla w|^2\,\dd V=\oint_{\partial V}w\kappa\pdv wn\,\dd a=0$。$\kappa>0$，所以$\nabla w=\vb0$，后面和定理 3 一样，$w=0$。
+
+      （2）平均值性质不成立。一维时$\kappa u'$是常数；只要它不是$0$，$\kappa$变，$u'$就跟着变，$u$不是一次函数：$\kappa=\frac1{1+2x}$、$u=x+x^2$时$\kappa u'=1$，在$[0,1]$的中点$u=\frac34$，两端的平均却是$1$。空间里用同样的$\kappa$、$u$（只看$x>-\frac12$的部分），$\divg(\kappa\nabla u)=0$而$\Delta u=2$，照[拉普拉斯方程与调和函数](lesson:math.pde.laplace-equation#thm-mean-value)定理 1 的证明，半径$a$的球面上的平均值比球心的值大$\frac{a^2}3$。
+
+      「最大值、最小值都能在$\partial V$上取到」仍然成立。设$\partial V$上$u\le M$，令$v=\bigl(\max(u-M,0)\bigr)^2$。函数$\bigl(\max(s,0)\bigr)^2$有连续的导数$2\max(s,0)$，所以$v$的偏导数连续，$\nabla v=2\max(u-M,0)\nabla u$，并且$\partial V$上$v=0$。对$v\kappa\nabla u$用散度定理，由$\divg(\kappa\nabla u)=0$，
+
+      $$
+      \iiint_V2\max(u-M,0)\,\kappa|\nabla u|^2\,\dd V=\oint_{\partial V}v\kappa\pdv un\,\dd a=0 .
+      $$
+
+      被积函数连续、不小于零，所以处处$\max(u-M,0)\nabla u=\vb0$，即$\nabla v=\vb0$。照定理 3 的证明，从任一点沿射线走到$\partial V$，$v$不变，所以$v=0$，即$u\le M$。$M$取边界上的最大值，就得最大值的那一半；最小值看$-u$。
+
+      （3）不是。在（1）里只推出$\kappa>0$的地方$\nabla w=\vb0$，$\kappa=0$的那一层里$\kappa|\nabla w|^2$本来就是$0$，$w$可以随便变，所以只要有解就不止一个。例如$V$是球$|\vb r|<3$，$\kappa$在${1\le|\vb r|\le2}$上是$0$、在别处是正的：$w$在$|\vb r|\le1$里取$1$，在$|\vb r|\ge2$里取$0$，中间光滑地过渡，它满足方程，边界上是$0$，却不恒为$0$，任一个解加上它还是解。物理上，这一层完全不导热，把里外隔开了，像理想的保温瓶：里面的温度由它自己的过去决定，边界上的温度管不到。
+  reference: |
+    （1）$\divg(w\kappa\nabla w)=\kappa|\nabla w|^2+w\,\divg(\kappa\nabla w)$，积分得$\iiint\kappa|\nabla w|^2=\oint w\kappa\pdv wn=0$，$\kappa>0$故$\nabla w=\vb0$，沿射线到边界，$w=0$。
+
+    （2）平均值性质不成立：$\kappa=\frac1{1+2x}$、$u=x+x^2$，$\kappa u'=1$，中点$\frac34$、两端平均$1$；空间里$\Delta u=2$，球面平均比球心大$\frac{a^2}3$。极值原理成立：$v=(\max(u-M,0))^2$（偏导数连续），$\iiint\kappa\nabla v\cdot\nabla u=\oint v\kappa\pdv un-\iiint v\,\divg(\kappa\nabla u)=0$，即$\iiint2\max(u-M,0)\kappa|\nabla u|^2=0$，所以$\nabla v=\vb0$，$v$沿射线不变、边界上为$0$，$u\le M$。
+
+    （3）不唯一：$\kappa=0$的层里$w$任意，层里面的部分可取另一个常数。物理上绝热层把里外隔开，里面的温度由历史定。

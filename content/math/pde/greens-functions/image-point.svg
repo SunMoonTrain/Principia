@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" font-size="16">
+  <!-- 半空间 z > 0 的竖直截面：平面 z = 0 画在 y = 175。点源 r′ = (230, 95)，镜像点 r′* = (230, 255)，关于平面对称；Q = (110, 175) 在平面上，到两者的线段一样长；r = (470, 65)。 -->
+  <rect x="20" y="16" width="590" height="159" style="fill: var(--accent, #2563eb)" fill-opacity="0.07" />
+  <line x1="20" y1="175" x2="610" y2="175" stroke="currentColor" stroke-width="2" />
+  <line x1="230" y1="104" x2="230" y2="246" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.1" stroke-dasharray="2 4" />
+  <path d="M 230 166 L 239 166 L 239 175" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.1" />
+  <line x1="110" y1="175" x2="222.5" y2="100" style="stroke: var(--accent, #2563eb)" stroke-width="2" />
+  <line x1="110" y1="175" x2="222.5" y2="250" style="stroke: var(--accent, #2563eb)" stroke-width="2" />
+  <path d="M 167.2 130.8 L 172.8 139.2 M 167.2 219.2 L 172.8 210.8" fill="none" style="stroke: var(--accent, #2563eb)" stroke-width="2" />
+  <line x1="470" y1="65" x2="239.9" y2="93.8" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 5" />
+  <line x1="470" y1="65" x2="237.8" y2="248.8" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 5" />
+  <line x1="540" y1="175" x2="540" y2="224" style="stroke: var(--good, #059669)" stroke-width="2" />
+  <path d="M 540 234 L 535.5 223 L 544.5 223 Z" style="fill: var(--good, #059669)" />
+  <circle cx="230" cy="95" r="9" style="fill: var(--accent, #2563eb); stroke: var(--accent, #2563eb)" fill-opacity="0.25" stroke-width="2" />
+  <path d="M 225 95 L 235 95 M 230 90 L 230 100" stroke="currentColor" stroke-width="1.6" fill="none" />
+  <circle cx="230" cy="255" r="9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3" />
+  <path d="M 225 255 L 235 255" stroke="currentColor" stroke-width="1.6" fill="none" />
+  <circle cx="110" cy="175" r="4" fill="currentColor" />
+  <circle cx="470" cy="65" r="4" fill="currentColor" />
+  <g fill="currentColor">
+    <text x="34" y="42"><tspan font-style="italic">V</tspan>（<tspan font-style="italic">z</tspan> &gt; 0）</text>
+    <text x="600" y="166" text-anchor="end"><tspan font-style="italic">z</tspan> = 0</text>
+    <text x="230" y="76" text-anchor="middle">点源 <tspan font-weight="bold">r</tspan>′</text>
+    <text x="230" y="287" text-anchor="middle">镜像点 <tspan font-weight="bold">r</tspan>′*</text>
+    <text x="482" y="66" font-weight="bold">r</text>
+    <text x="100" y="163" text-anchor="end" font-style="italic">Q</text>
+    <text x="150" y="122" text-anchor="end">等长</text>
+    <text x="24" y="212">影响抵消，</text>
+    <text x="24" y="236"><tspan font-style="italic">G</tspan> = 0</text>
+    <text x="350" y="64" text-anchor="middle">|<tspan font-weight="bold">r</tspan> − <tspan font-weight="bold">r</tspan>′|</text>
+    <text x="412" y="140">|<tspan font-weight="bold">r</tspan> − <tspan font-weight="bold">r</tspan>′*|</text>
+    <text x="554" y="222" font-weight="bold" style="fill: var(--good, #059669)">n</text>
+  </g>
+</svg>

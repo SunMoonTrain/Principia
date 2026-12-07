@@ -1,0 +1,223 @@
+- id: p1
+  tier: easy
+  statement: |
+    $u$在闭圆盘（closed disk）$x^2+y^2\le4$上连续，在$x^2+y^2<4$里调和，在圆周$x^2+y^2=4$上$u=|x|$。求$u(0,0)$。
+  answer:
+    type: number
+    value: 4/pi
+  hints:
+    - |
+      用:term[平均值性质]{id="math.pde.mean-value-property"}。最外面的圆周贴着边界，先看半径$a<2$的圆周，再让$a\to2$。
+    - |
+      $0<a<2$时，$u(0,0)=\frac1{2\pi}\int_0^{2\pi}u(a\cos t,a\sin t)\,\dd t$。$u$在闭圆盘上连续，由[含参变量积分](lesson:math.analysis.parameter-integrals#thm-parameter-continuous)的定理 1，$a\to2$时右边趋于$a=2$时的积分，那里$u=|2\cos t|$。
+    - |
+      $u(0,0)=\frac1{2\pi}\int_0^{2\pi}|2\cos t|\,\dd t$。$|\cos t|$在$[0,2\pi]$上的积分是$\int_0^{\pi/2}\cos t\,\dd t=1$的$4$倍，所以$u(0,0)=\frac{2\cdot4}{2\pi}=\frac4\pi\approx1.273$。
+  solution: |
+    $0<a<2$时，圆盘$x^2+y^2\le a^2$整个在$x^2+y^2<4$里，由平均值性质，$u(0,0)$等于$u$在圆周$x^2+y^2=a^2$上的平均值$\frac1{2\pi}\int_0^{2\pi}u(a\cos t,a\sin t)\,\dd t$。$u$在闭圆盘上连续，令$a\to2$，由[含参变量积分](lesson:math.analysis.parameter-integrals#thm-parameter-continuous)的定理 1，得$u(0,0)=\frac1{2\pi}\int_0^{2\pi}|2\cos t|\,\dd t$。
+
+    $|\cos t|$在$[0,2\pi]$上的积分是$\int_0^{\pi/2}\cos t\,\dd t=1$的$4$倍，所以$u(0,0)=\frac{2\cdot4}{2\pi}=\frac4\pi\approx1.273$。它在边界值的最小值$0$和最大值$2$之间，和极值原理相符。
+
+- id: p2
+  tier: easy
+  statement: |
+    下列说法中，正确的有哪些？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        $u$在整个空间里调和，它在球面$|\vb r|=2$上的平均值是$4$，那么它在球面$|\vb r|=5$上的平均值也是$4$
+      - |
+        $u$在整个空间里调和，那么$u^2$在每个球面上的平均值都等于$u^2$在球心的值
+      - |
+        平面上，$u$在闭圆盘$x^2+y^2\le1$上连续，在圆盘里二阶偏导数连续、$\Delta u=1$，那么$u$在闭圆盘上的最大值能在圆周上取到
+      - |
+        平面上，$u$在闭圆盘$x^2+y^2\le1$上连续，在圆盘里二阶偏导数连续、$\Delta u=1$，那么$u$在闭圆盘上的最小值能在圆周上取到
+      - |
+        $u$在球$|\vb r|<3$里调和、连同球面连续，球面上$u\ge0$并且不恒为$0$，那么球里处处$u>0$
+    value: [1, 3, 5]
+  hints:
+    - |
+      A、B 用:term[平均值性质]{id="math.pde.mean-value-property"}。C、D 看圆盘里一点周围小圆周上的平均值，$\Delta u=1$时它比圆心的值大还是小？E 先用定理 2，再用定理 3。
+    - |
+      A：两个平均值都等于哪一点的值？B：$u^2$还调和吗，试$u=x$。C、D：平面上照定理 1 的证明，小圆周上的平均值$m(\rho)$满足$m'(\rho)=\frac1{2\pi\rho}\iint\Delta u\,\dd A=\frac\rho2$。E：球里某一点$u=0$的话，那一点取到最小值。
+    - |
+      A：两个球面都以原点为球心，平均值都是$u(\vb 0)$，对。B：$u=x$调和，$u^2=x^2$在原点是$0$，在以原点为球心的球面上的平均值大于$0$，不对。C：里面一点周围的小圆周上，平均值比这一点的值大$\frac{\rho^2}4$，总有比它大的点，所以最大值不在里面取到，对。
+
+      D：$u=\frac{x^2+y^2}4$满足$\Delta u=1$，最小值$0$只在圆心取到，圆周上是$\frac14$，不对。E：由定理 2，$u\ge0$；里面某点$u=0$的话，由定理 3，$u$在球里恒为$0$，由连续性球面上也恒为$0$，和条件矛盾，对。选 A、C、E。
+  solution: |
+    A：$u$在整个空间里调和，由平均值性质，两个球面上的平均值都等于$u(\vb 0)$，对。B：$u=x$调和，$u^2=x^2$在原点是$0$，在球面$|\vb r|=a$上不小于$0$、不恒为$0$，平均值大于$0$，不对（$\Delta(x^2)=2$，$u^2$不调和）。
+
+    C：设圆盘里一点$P$周围半径为$\rho$的圆盘都在里面。平面上照定理 1 的证明，圆周上的平均值$m(\rho)$满足$m'(\rho)=\frac1{2\pi\rho}\cdot\pi\rho^2=\frac\rho2$，所以$m(\rho)=u(P)+\frac{\rho^2}4>u(P)$，圆周上总有比$u(P)$大的值，$P$不是最大值点。闭圆盘上的最大值存在，只能在圆周上取到，对。D：$u=\frac{x^2+y^2}4$满足$\Delta u=1$，最小值$0$只在圆心取到，圆周上处处是$\frac14$，不对。
+
+    E：由定理 2，$u$的最小值能在球面上取到，所以球里$u\ge0$。如果球里某点$u=0$，$u$就在那里取到它在球里的最小值；球里任意两点用线段就能连起来，由定理 3，$u$在球里恒为$0$，由连续性球面上也恒为$0$，和条件矛盾。所以球里处处$u>0$，对。选 A、C、E。
+
+- id: p3
+  tier: medium
+  statement: |
+    单位球$|\vb r|<1$里$-\Delta u=10z$，球面$|\vb r|=1$上$u=0$，$\vb r=(x,y,z)$。求这个:term[狄利克雷问题]{id="math.pde.dirichlet-problem"}的解在$\bigl(0,0,\frac12\bigr)$处的值。
+  answer:
+    type: number
+    value: 3/8
+  hints:
+    - |
+      照例 1 的想法：球面上$1-|\vb r|^2=0$，它乘任何一个多项式，在球面上都是$0$。挑一个多项式，让方程也成立。
+    - |
+      试$u=c\,(1-|\vb r|^2)z$，$c$是常数。$|\vb r|^2z=x^2z+y^2z+z^3$，$\Delta(|\vb r|^2z)=2z+2z+6z=10z$。
+    - |
+      $-\Delta\bigl(c\,(1-|\vb r|^2)z\bigr)=10cz$，要等于$10z$，$c=1$。$u=(1-|\vb r|^2)z$满足方程和边界值，由定理 4，解只有它。在$\bigl(0,0,\frac12\bigr)$处$u=\frac34\cdot\frac12=\frac38$。
+  solution: |
+    球面上$1-|\vb r|^2=0$，试$u=c\,(1-|\vb r|^2)z$。$|\vb r|^2z=x^2z+y^2z+z^3$，$\Delta(|\vb r|^2z)=2z+2z+6z=10z$，又$\Delta z=0$，所以$-\Delta u=10cz$，取$c=1$。
+
+    $u=(1-|\vb r|^2)z$是多项式，满足方程和边界值，由定理 4，解只有它。在$\bigl(0,0,\frac12\bigr)$处$u=\bigl(1-\frac14\bigr)\cdot\frac12=\frac38$。
+
+- id: p4
+  tier: medium
+  statement: |
+    $u$在整个空间里二阶偏导数连续，满足$\Delta u=|\vb r|^2$，在球面$|\vb r|=2$上的平均值是$3$。求$u(\vb 0)$。
+  answer:
+    type: number
+    value: 11/5
+  hints:
+    - |
+      记$m(\rho)$是$u$在球面$|\vb r|=\rho$上的平均值。照定理 1 的证明求$m'(\rho)$，这里$\Delta u$不是$0$。
+    - |
+      $m'(\rho)=\frac1{4\pi\rho^2}\iiint_{|\vb r|<\rho}|\vb r|^2\,\dd V$。把球分成一层层球壳，这个三重积分（triple integral）是$\int_0^\rho s^2\cdot4\pi s^2\,\dd s=\frac{4\pi\rho^5}5$。
+    - |
+      $m'(\rho)=\frac{\rho^3}5$。$\rho\to0$时$m(\rho)\to u(\vb 0)$，所以$m(2)-u(\vb 0)=\int_0^2\frac{\rho^3}5\,\dd\rho=\frac{16}{20}=\frac45$，$u(\vb 0)=3-\frac45=\frac{11}5$。
+  solution: |
+    记$m(\rho)$是$u$在球面$|\vb r|=\rho$上的平均值。照定理 1 的证明，$m'(\rho)=\frac1{4\pi\rho^2}\iiint_{|\vb r|<\rho}|\vb r|^2\,\dd V$；把球分成一层层球壳，三重积分是$\int_0^\rho s^2\cdot4\pi s^2\,\dd s=\frac{4\pi\rho^5}5$，所以$m'(\rho)=\frac{\rho^3}5$。
+
+    $\rho\to0$时$m(\rho)\to u(\vb 0)$，所以$m(2)-u(\vb 0)=\int_0^2\frac{\rho^3}5\,\dd\rho=\frac45$，$u(\vb 0)=3-\frac45=\frac{11}5$。验算：$u=\frac{|\vb r|^4}{20}+\frac{11}5$满足$\Delta u=|\vb r|^2$，在球面$|\vb r|=2$上是$\frac{16}{20}+\frac{11}5=3$。
+
+- id: p5
+  tier: hard
+  statement: |
+    （1）设$u$在$V$里调和，球$B_a(\vb r_0)$连同球面都在$V$里。由定理 1 证明，$u(\vb r_0)$也等于$u$在整个球上的平均值：$u(\vb r_0)=\frac3{4\pi a^3}\iiint_{B_a(\vb r_0)}u\,\dd V$。
+
+    （2）设$u$在整个空间里调和，并且有界。证明$u$是常数。
+
+    （3）$f$给定，整个空间里$-\Delta u=f$的两个有界解（二阶偏导数都连续）之差是什么样的函数？再要求$|\vb r|\to\infty$时$u\to0$，这样的解最多有几个？
+  hints:
+    - |
+      （1）把球分成一层层同心的球壳，每一层用定理 1。（2）任取两点$\vb p$、$\vb q$，用以它们为球心、半径同为$a$的两个大球上的平均值来比较$u(\vb p)$和$u(\vb q)$；$a$很大时，两个球几乎重合。（3）两个解之差满足什么方程？
+    - |
+      （2）设处处$|u|\le K$，$\vb p$、$\vb q$相距$d$，取$a>d$。两个大球公共部分上的积分在相减时抵消；以$\vb p$为球心、半径$a-d$的小球同时在两个大球里，所以每个大球多出来的部分，体积不超过$\frac43\pi\bigl(a^3-(a-d)^3\bigr)$。（3）由:term[叠加原理]{id="math.pde.superposition-principle"}，两个解之差是有界的调和函数。
+    - |
+      （1）由定理 1，$0<\rho\le a$时$u$在球面$\partial B_\rho(\vb r_0)$上的积分是$4\pi\rho^2u(\vb r_0)$。把球分成一层层球壳，
+
+      $$
+      \iiint_{B_a(\vb r_0)}u\,\dd V=\int_0^a4\pi\rho^2u(\vb r_0)\,\dd\rho=\frac43\pi a^3u(\vb r_0) ,
+      $$
+
+      两边除以球的体积$\frac43\pi a^3$即得。这里和定理 1 一样，只用到$u$的二阶偏导数连续；其实调和函数自动有各阶连续的偏导数，这里不证，平面的情形见复分析[调和函数](lesson:math.complex-analysis.harmonic-functions)第 7 题（1）。
+
+      （2）设处处$|u|\le K$。任取两点$\vb p$、$\vb q$，相距$d$，取$a>d$。以$\vb p$为球心、半径$a-d$的球里，每一点到$\vb q$的距离小于$(a-d)+d=a$，所以它同时在$B_a(\vb p)$和$B_a(\vb q)$里；$B_a(\vb p)$不在$B_a(\vb q)$里的部分，体积不超过$\frac43\pi\bigl(a^3-(a-d)^3\bigr)$，对调$\vb p$、$\vb q$也一样。由（1），$\frac43\pi a^3\bigl(u(\vb p)-u(\vb q)\bigr)$是$u$在两个球上的积分之差，公共部分抵消，只剩这两部分，所以
+
+      $$
+      |u(\vb p)-u(\vb q)|\le2K\cdot\frac{a^3-(a-d)^3}{a^3}=2K\Bigl[1-\Bigl(1-\frac da\Bigr)^3\Bigr] .
+      $$
+
+      $a\to+\infty$时右边趋于$0$，左边和$a$无关，所以$u(\vb p)=u(\vb q)$，$u$是常数。这叫作调和函数的刘维尔定理（Liouville's theorem）。
+
+      （3）设$u_1$、$u_2$是两个有界解，$w=u_1-u_2$满足$\Delta w=0$，在整个空间里有界，由（2）是常数：两个有界解只差一个常数。再要求$u\to0$时，$w\to0$，这个常数只能是$0$，所以这样的解最多有一个。
+  reference: |
+    （1）$\iiint_{B_a}u\,\dd V=\int_0^a\Bigl(\oint_{\partial B_\rho}u\,\dd a\Bigr)\dd\rho=\int_0^a4\pi\rho^2u(\vb r_0)\,\dd\rho=\frac43\pi a^3u(\vb r_0)$。
+
+    （2）$|u|\le K$，$|\vb p-\vb q|=d<a$。$B_{a-d}(\vb p)\subset B_a(\vb p)\cap B_a(\vb q)$，所以$B_a(\vb p)\setminus B_a(\vb q)$的体积不超过$\frac43\pi(a^3-(a-d)^3)$，另一个同样。由（1），$|u(\vb p)-u(\vb q)|\le\frac{3}{4\pi a^3}\cdot2K\cdot\frac43\pi(a^3-(a-d)^3)=2K\bigl[1-(1-\frac da)^3\bigr]\to0$（$a\to\infty$），所以$u$是常数。
+
+    （3）差是整个空间里有界的调和函数，由（2）是常数；再要求$u\to0$，常数为$0$，解至多一个。
+
+- id: p6
+  tier: hard
+  statement: |
+    $V$伸到无穷远时，解的唯一要另加条件。
+
+    （1）$V$是空间的一块，伸到无穷远。$w$在$V$连同边界上连续，在$V$里调和，$\partial V$上$w=0$，$V$里的点$|\vb r|\to\infty$时$w\to0$。证明$w=0$。
+
+    （2）平面上，$w$在上半平面（upper half-plane）$y>0$里调和、有界，连同$x$轴连续，$x$轴上$w=0$。和$\varepsilon h$比较，其中$h=\frac12\ln\bigl(x^2+(y+1)^2\bigr)$、$\varepsilon>0$，证明$w=0$。（这就是[用共形映射解平面调和问题](lesson:math.complex-analysis.conformal-applications#thm-uniqueness)里没有证的那一句。）
+
+    （3）在平面上圆盘的外面$x^2+y^2>1$，和在空间里球的外面$|\vb r|>1$，调和、边界上$u=1$、连同边界连续并且有界的$u$各有几个？两种情形为什么不同？
+  hints:
+    - |
+      （1）定理 2 要$V$有界，先用一个很大的球截出有界的一块。（2）$h$在上半平面上不小于$0$，在远处趋于无穷，哪怕乘上很小的$\varepsilon$，在足够远的地方也超过$|w|$的界。（3）先各找出几个只依赖到原点的距离的解。
+    - |
+      （1）任取$\varepsilon>0$，取$R$使$V$里$|\vb r|\ge R$处$|w|<\varepsilon$，看$V$在球$|\vb r|<R$里的部分。（2）设$|w|\le K$，在半圆盘$x^2+y^2<R^2$、$y>0$上对$w-\varepsilon h$和$-w-\varepsilon h$用定理 2，$R$取得使$\varepsilon\ln R\ge K$。（3）平面上可以用$\ln r$代替$h$，空间里看$1$和$\frac1{|\vb r|}$。
+    - |
+      （1）固定$V$里一点$P$，任取$\varepsilon>0$。取$R$比$P$到原点的距离大，并且$V$里$|\vb r|\ge R$的点处都有$|w|<\varepsilon$。$V$在球$|\vb r|<R$里的部分有界，它的边界上的点，要么在$\partial V$上，$w=0$；要么在$V$里、球面$|\vb r|=R$上，$|w|<\varepsilon$。由定理 2，$|w(P)|\le\varepsilon$；$\varepsilon$任取，所以$w(P)=0$。
+
+      （2）$h$是到点$(0,-1)$的距离的对数，在$(0,-1)$以外调和。$y\ge0$时$x^2+(y+1)^2\ge1$，所以$h\ge0$；又$x^2+(y+1)^2\ge x^2+y^2$，所以在$x^2+y^2=R^2$、$y\ge0$上$h\ge\ln R$。
+
+      设$|w|\le K$。固定上半平面里一点$P$和$\varepsilon>0$，取$R$很大，使$P$在半圆盘$x^2+y^2<R^2$、$y>0$里，并且$\varepsilon\ln R\ge K$。$w-\varepsilon h$在半圆盘里调和、连同边界连续，在直径上等于$-\varepsilon h\le0$，在半圆弧上不超过$K-\varepsilon\ln R\le0$。由定理 2，$w(P)\le\varepsilon h(P)$；对$-w$同样，所以$|w(P)|\le\varepsilon h(P)$，令$\varepsilon\to0$，$w(P)=0$。
+
+      （3）平面上：$u=1$是一个。两个这样的解之差$w$有界、在圆周上为$0$；把（2）里的$h$换成$\ln r$（$r$是到原点的距离，$r\ge1$时$\ln r\ge0$，在远处趋于无穷），在$1<r<R$上照样比较，得$w=0$，所以只有$u=1$一个。空间里：$c+\frac{1-c}{|\vb r|}$（$c$是任意常数）都满足，有无穷多个。
+
+      不同在于，平面上有$\ln r$这样在远处趋于无穷、处处不小于$0$的调和函数，可以压住有界的$w$；空间里只依赖到原点的距离的调和函数是$A+\frac B{|\vb r|}$（[向量微分恒等式与拉普拉斯算子](lesson:math.vector-calculus.vector-identities)第 8 题），在远处趋于常数，压不住。所以空间里要另外要求$u\to0$，由（1）就只剩$\frac1{|\vb r|}$；平面上要求$u\to0$反而没有解，因为有界的解只有$u=1$。
+  reference: |
+    （1）固定$P$、$\varepsilon>0$，取$R>|P|$使$V$里$|\vb r|\ge R$处$|w|<\varepsilon$。$V_R=V\cap\{|\vb r|<R\}$有界，边界上的点在$\partial V$上（$w=0$）或在球面$|\vb r|=R$、$V$里（$|w|<\varepsilon$），由定理 2，$|w(P)|\le\varepsilon$，所以$w(P)=0$。
+
+    （2）$h$在$(0,-1)$以外调和，$y\ge0$时$h\ge0$，在$x^2+y^2=R^2$、$y\ge0$上$h\ge\ln R$。$|w|\le K$，取$\varepsilon\ln R\ge K$，半圆盘上$\pm w-\varepsilon h$的边界值$\le0$，由定理 2，$|w(P)|\le\varepsilon h(P)\to0$。
+
+    （3）平面上只有$u=1$（差$w$有界、边界为$0$，用$\ln r$照（2）比较）；空间里$c+\frac{1-c}{|\vb r|}$都是，无穷多个。平面上的$\ln r\to\infty$可以当比较函数，空间里$A+\frac B{|\vb r|}$有界、压不住。要求$u\to0$时空间里只剩$\frac1{|\vb r|}$，平面上没有解。
+
+- id: p7
+  tier: thinking
+  statement: |
+    在平面上取间距为$h$的正方形格点（grid point）。挑出有限个，叫内部格点（interior grid point）；其余的格点里，和某个内部格点相邻（在它的上、下、左或右一格）的，叫边界格点（boundary grid point）。边界格点上的值给定，要求内部格点上的值，使每个内部格点的值等于上下左右四个格点的值的平均。
+
+    （1）内部格点的值会不会超出边界格点的值的范围？照定理 2 的想法说明。
+
+    （2）满足要求的内部格点的值，是不是恰好有一组？
+
+    （3）这和$\Delta u=0$有什么关系？你对第（2）问的论证，搬到$V$上的:term[狄利克雷问题]{id="math.pde.dirichlet-problem"}，走到哪一步就走不通？
+  hints:
+    - |
+      （1）假设最大值在某个内部格点取到，它的四个邻居的值是多少？（2）把要求的值当未知数，每个内部格点给一个方程，数一数方程和未知数各有几个。（3）比较四个邻居的平均和中心，写成$u_{xx}$、$u_{yy}$。
+    - |
+      （1）四个邻居都不超过最大值$M$，平均却等于$M$，所以都等于$M$；一直往右走，会走到哪里？（2）边界值全为$0$时，（1）说明内部的值只能全为$0$，再用[线性方程组与高斯消元](lesson:math.linear-algebra.linear-systems#thm-square)的定理。（3）$u(x+h,y)+u(x-h,y)-2u(x,y)\approx h^2u_{xx}$；第（2）问里，唯一靠什么、存在靠什么，哪一个搬得过去？
+    - |
+      （1）不会。设内部格点和边界格点上的最大值是$M$，在内部格点$P$取到。$P$的四个邻居都是内部格点或边界格点，值都不超过$M$，平均却是$M$，只能都等于$M$；往右走一格，如果还在内部，同样的论证又可以再往右走一格。内部格点只有有限个，最后走到一个边界格点，它的值是$M$，所以最大值能在边界格点上取到；最小值看相反数。
+
+      （2）恰好有一组。设有$n$个内部格点，未知数就是这$n$个值，每个内部格点给一个方程：$4$乘它的值，减去它的邻居里内部格点的值，等于它的邻居里边界格点的值之和。这是$n$个方程、$n$个未知数的线性方程组（system of linear equations）；边界值全为$0$时它是齐次的（homogeneous），由（1），内部的值只能全为$0$。由[线性方程组与高斯消元](lesson:math.linear-algebra.linear-systems#thm-square)的定理，对每一组边界值，解都恰好有一组。
+
+      （3）$u$有连续的二阶偏导数、$h$很小时，$u(x+h,y)+u(x-h,y)-2u(x,y)\approx h^2u_{xx}$（见[偏微分方程与分类](lesson:math.pde.pde-basics)第 7 题），$y$方向也一样，所以四个邻居的平均减去中心约是$\frac{h^2}4\Delta u$，和半径为$h$的小圆周上的平均一样。「等于四个邻居的平均」就是$\Delta u=0$的近似，取很小的$h$解这个方程组，可以近似地求狄利克雷问题的解。
+
+      第（2）问里唯一那一半搬得过去，就是定理 2、定理 4。由唯一推出存在，靠的是未知数只有有限个，方程和未知数一样多；狄利克雷问题要求的是$V$里每一点的值，有无穷多个，没有「方程和未知数一样多」可说，这一步走不通。
+
+      换别的证法也各有一步不能照搬。让相邻格点之差的平方和最小，未知数只有有限个，值很大时平方和也很大，最小值一定取得到；$V$上相应的是$|\nabla u|^2$的积分，最小值取不取得到要另外证。从任一组值开始反复取平均，格点上的极限就是解；$V$上还要证明极限连到边界上连续、取到边界值。定理 4 只说解至多一个，有没有解要另外证（矩形、圆盘上的解见[矩形与圆盘上的拉普拉斯方程](lesson:math.pde.laplace-separation)）。
+  reference: |
+    （1）不会。最大值$M$在内部格点取到时，四邻都不超过$M$、平均为$M$，都等于$M$；往右一直走，内部格点有限，总走到边界格点，值为$M$。最小值看相反数。
+
+    （2）恰好一组。$n$个未知数、$n$个线性方程；边界值为$0$时由（1）只有零解，由「方程个数等于未知数个数」的定理，对每组边界值恰有一组解。
+
+    （3）四邻平均减中心约为$\frac{h^2}4\Delta u$，是$\Delta u=0$的差分近似，可以用来数值求解。唯一那一半搬得过去（定理 2、4）；由唯一推存在靠有限个未知数、方程个数相同，连续问题未知的是无穷多个值，这一步走不通。别的证法也各有一步不能照搬：相邻格点之差的平方和，未知数只有有限个，值很大时平方和也很大，最小值一定取得到，$\iint|\nabla u|^2$的最小值取不取得到要另证；反复取平均，格点上的极限就是解，$V$上还要证极限连到边界上连续、取到边界值。
+
+- id: p8
+  tier: thinking
+  statement: |
+    把方程换成$\Delta u+cu=0$，$c$是常数。
+
+    （1）取$c=-1$。$V$是空间里有界的一块，$u$在$V$连同边界上连续，在$V$里二阶偏导数连续、$\Delta u=u$，$\partial V$上$u=0$。证明$u=0$。
+
+    （2）取$c=2$，看平面上正方形$0<x<\pi$、$0<y<\pi$里的$u=\sin x\sin y$。极值原理和解的唯一还成立吗？
+
+    （3）定理 1 的证明对这个方程断在哪里？把$u$看成不再变化的温度，$cu$是什么意思？由此解释（1）（2）为什么不同。
+  hints:
+    - |
+      （1）假设$u$在$V$里某点取到正的最大值，这一点附近$\Delta u$是正的还是负的？（2）算$\Delta u$，再看四边上和中心处的值。（3）把方程写成$-\Delta u=f$的样子。
+    - |
+      （1）照定理 1 的证明，最大值点周围小球面上的平均值$m(\rho)$满足$m'(\rho)=\frac1{4\pi\rho^2}\iiint\Delta u\,\dd V$，和球面上的值都不超过最大值矛盾吗？（3）$f=cu$是热源：$c$的正负决定越热的地方是发热还是散热。
+    - |
+      （1）$u$取到最大值$M$。假设$M>0$，边界上$u=0$，所以$M$在$V$里的某点$P$取到；由连续性，以$P$为球心的一个小球里$u>0$，那里$\Delta u=u>0$。照定理 1 的证明，小球面上的平均值$m(\rho)$满足$m'(\rho)=\frac1{4\pi\rho^2}\iiint_{B_\rho(P)}\Delta u\,\dd V>0$，所以$m(\rho)>M$，可球面上处处$u\le M$，矛盾。所以$u\le0$；对$-u$同样，$u\ge0$，于是$u=0$。
+
+      （2）$\Delta(\sin x\sin y)=-2\sin x\sin y$，所以$\Delta u+2u=0$；四边上$u=0$，中心$\bigl(\frac\pi2,\frac\pi2\bigr)$处$u=1$。最大值$1$在里面取到，边界上却处处是$0$，极值原理不成立；$u=0$和$u=\sin x\sin y$的边界值相同，解也不唯一。
+
+      （3）$m'(\rho)=\frac1{4\pi\rho^2}\iiint\Delta u\,\dd V=-\frac c{4\pi\rho^2}\iiint u\,\dd V$，一般不是$0$，球面上的平均值随半径变，证明断在这一步。方程写成$-\Delta u=cu$，$cu$就是热源：$c<0$时，比$0$热的地方在散热，比$0$冷的地方在吸热，温度总被拉向$0$，边界又保持$0$，里面只能是$0$。
+
+      $c>0$时，越热的地方发热越多。在（2）里，发出的热正好补上从四周流走的热，里面就能自己热着，边界却保持$0$；最热的地方在中心，热源在那里也最强。
+  reference: |
+    （1）若$\max u=M>0$，在$V$里的$P$取到，$P$附近$u>0$、$\Delta u=u>0$，小球面上的平均$m'(\rho)>0$，$m(\rho)>M$，与$u\le M$矛盾，所以$u\le0$；对$-u$同理，$u=0$。
+
+    （2）$\Delta(\sin x\sin y)=-2\sin x\sin y$，四边为$0$，中心为$1$：极值原理和唯一都不成立（$0$与$\sin x\sin y$边界值相同）。
+
+    （3）$m'(\rho)=-\frac c{4\pi\rho^2}\iiint u\,\dd V$一般不为$0$。$-\Delta u=cu$，$cu$是热源：$c<0$是按温度成比例地散热，温度被拉回$0$；$c>0$是越热发热越多，（2）里发的热正好补上从边界流走的，里面能维持热的状态（$c$小于第一个特征值时仍唯一，正方形上是$2$）。

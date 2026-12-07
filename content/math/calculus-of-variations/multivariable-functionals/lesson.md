@@ -61,7 +61,7 @@ $D[u]=\frac12\iint_D\bigl(u_x^2+u_y^2\bigr)\dd x\,\dd y$叫作$u$的:term[狄利
 $F=\frac12(p^2+q^2)$，$F_u=0$，$F_{u_x}=u_x$，$F_{u_y}=u_y$，方程是$u_{xx}+u_{yy}=0$。反过来，满足这个方程的函数确实使$D$最小：
 
 ::anchor{id="thm-dirichlet-principle"}
-定理（:term[狄利克雷原理]{id="math.calculus-of-variations.dirichlet-principle"}，Dirichlet principle）：设$u$在$D$内满足拉普拉斯方程（Laplace's equation）$u_{xx}+u_{yy}=0$，并取给定的边界值。那么对每个取同样边界值的:term[容许函数]{id="math.calculus-of-variations.admissible-function"}（admissible function）$v$，都有$D[v]\ge D[u]$，等号只在$v=u$时成立。
+定理（:term[狄利克雷原理]{id="math.calculus-of-variations.dirichlet-principle"}，Dirichlet principle）：设$u$在$D$内满足:term[拉普拉斯方程]{id="math.pde.laplace-equation"}（Laplace's equation）$u_{xx}+u_{yy}=0$，并取给定的边界值。那么对每个取同样边界值的:term[容许函数]{id="math.calculus-of-variations.admissible-function"}（admissible function）$v$，都有$D[v]\ge D[u]$，等号只在$v=u$时成立。
 
 证明：记$v=u+\eta$，$\eta$在边界上为零，则$D[v]=D[u]+\iint_D(u_x\eta_x+u_y\eta_y)\,\dd x\,\dd y+D[\eta]$。中间一项按上面用格林公式的办法化成$-\iint_D(u_{xx}+u_{yy})\eta\,\dd x\,\dd y=0$，所以$D[v]=D[u]+D[\eta]\ge D[u]$。等号要求$\eta_x=\eta_y=0$，$\eta$是常数，而它在边界上为零，所以$\eta\equiv0$。拉普拉斯方程在偏微分方程里会专门讲（[拉普拉斯方程与调和函数](lesson:math.pde.laplace-equation)）。
 
@@ -76,7 +76,7 @@ $$
 ::anchor{id="def-minimal-surface"}
 满足这个方程的函数$u$的图像叫作:term[极小曲面]{id="math.calculus-of-variations.minimal-surface"}（minimal surface），这个方程叫作极小曲面方程（minimal surface equation）。
 
-为什么这样定义：它是面积的:term[第一变分]{id="math.calculus-of-variations.first-variation"}（first variation）为零的条件，铁丝框上的肥皂膜在表面张力（surface tension）作用下停在这样的曲面上。名字是历史沿用的，方程只保证面积取驻值（stationary value），不一定是最小：[贝尔特拉米恒等式与最速降线](lesson:math.calculus-of-variations.beltrami-identity)里较细的那个:term[悬链面]{id="math.calculus-of-variations.catenoid"}（catenoid）也满足同样的条件，面积却比较粗的那个大。边界情况：平面$u=ax+by+c$的二阶导数全为零，是极小曲面；坡度很小时$W\approx1$，方程近似为拉普拉斯方程，绷得很平的肥皂膜和薄膜满足同一个方程。
+为什么这样定义：它是面积的:term[第一变分]{id="math.calculus-of-variations.first-variation"}（first variation）为零的条件，铁丝框上的肥皂膜在表面张力（surface tension）作用下停在这样的曲面上。名字是历史沿用的，方程只保证面积取驻值（stationary value），不一定是最小：[贝尔特拉米恒等式与最速降线](lesson:math.calculus-of-variations.beltrami-identity)里较细的那个:term[悬链面]{id="math.calculus-of-variations.catenoid"}（catenoid）也满足同样的条件，面积却比较粗的那个大。边界情况：平面$u=ax+by+c$的二阶导数全为零，是极小曲面；坡度很小时$W\approx1$，方程近似为:term[拉普拉斯方程]{id="math.pde.laplace-equation"}，绷得很平的肥皂膜和薄膜满足同一个方程。
 
 ## 几何图像
 
@@ -88,7 +88,7 @@ $$
 
 ### 例 1　狄利克雷原理的一次验证
 
-在单位正方形$D=[0,1]^2$上，$u=xy$满足拉普拉斯方程。$v=xy+x(1-x)y(1-y)$和$u$的边界值相同。比较$D[u]$和$D[v]$。
+在单位正方形$D=[0,1]^2$上，$u=xy$满足:term[拉普拉斯方程]{id="math.pde.laplace-equation"}。$v=xy+x(1-x)y(1-y)$和$u$的边界值相同。比较$D[u]$和$D[v]$。
 
 **为什么想到这么做**：按:term[狄利克雷原理]{id="math.calculus-of-variations.dirichlet-principle"}的证明，$D[v]=D[u]+D[\eta]$，$\eta=x(1-x)y(1-y)$，交叉项为零。只要分别算$D[u]$和$D[\eta]$，再直接算一遍$D[v]$核对。
 
@@ -112,5 +112,5 @@ $$
 
 - 「$\frac{\partial}{\partial x}F_{u_x}$是把$u$看成不动，只对$F_{u_x}$里显含的$x$求偏导。」$u$、$u_x$、$u_y$都随$x$变，要按链式法则（chain rule）全部算进去；对:term[狄利克雷积分]{id="math.calculus-of-variations.dirichlet-integral"}，它给出的是$u_{xx}$。
 - 「:term[极小曲面]{id="math.calculus-of-variations.minimal-surface"}就是面积最小的曲面。」方程只保证面积取驻值；较细的:term[悬链面]{id="math.calculus-of-variations.catenoid"}就是一个满足方程却不取最小的例子。
-- 「满足拉普拉斯方程的函数使狄利克雷积分最小，所以任给边界值，总能找到一个使它最小的函数，再由它得到方程的解。」后半句是历史上的:term[狄利克雷原理]{id="math.calculus-of-variations.dirichlet-principle"}的反向用法，最小值的存在并不显然，见 p7。
+- 「满足:term[拉普拉斯方程]{id="math.pde.laplace-equation"}的函数使狄利克雷积分最小，所以任给边界值，总能找到一个使它最小的函数，再由它得到方程的解。」后半句是历史上的:term[狄利克雷原理]{id="math.calculus-of-variations.dirichlet-principle"}的反向用法，最小值的存在并不显然，见 p7。
 - 「边界上$\eta=0$，所以格林公式里的边界积分总会消失。」那是因为边界值给定；边界值不给定的部分会留下边界积分，给出二维的:term[自然边界条件]{id="math.calculus-of-variations.natural-boundary-condition"}（natural boundary condition，p8）。

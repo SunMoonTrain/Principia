@@ -1,0 +1,257 @@
+- id: p1
+  tier: easy
+  statement: |
+    单位球外$r>1$里$\Delta u=0$，$u$在球外连同球面上连续，$r\to\infty$时$u\to0$，球面上$u=10+16P_3(\cos\theta)$。求$r=2$、$\theta=\pi$处的$u$。
+  answer:
+    type: number
+    value: 4
+  hints:
+    - |
+      球面上的值已经是勒让德多项式的组合。球外、远处趋于零时，和$P_l(\cos\theta)$相配的是$r$的什么函数？$\theta=\pi$是南极的方向，$P_3$在那里是多少？
+    - |
+      $P_0$配$\frac1r$，$P_3$配$\frac1{r^4}$，球面上$r=1$，所以取$u=\frac{10}r+\frac{16}{r^4}P_3(\cos\theta)$。$\theta=\pi$时$\cos\theta=-1$，$P_3(-1)=(-1)^3=-1$。
+    - |
+      这个$u$在球外调和，连同球面连续，在远处趋于零，球面上的值也对，解只有它（[拉普拉斯方程与调和函数](lesson:math.pde.laplace-equation)第 6 题（1））。$r=2$、$\theta=\pi$时，$u=\frac{10}2-\frac{16}{16}=5-1=4$。
+  solution: |
+    照定理 3（2），球外、远处趋于零时，$P_l(\cos\theta)$配$\frac1{r^{l+1}}$；球面上是$10P_0+16P_3$，$r=1$，所以取$u=\frac{10}r+\frac{16}{r^4}P_3(\cos\theta)$。它在球外调和，连同球面连续，在远处趋于零，球面上的值也对，由[拉普拉斯方程与调和函数](lesson:math.pde.laplace-equation)第 6 题（1），解只有它。$\theta=\pi$时$\cos\theta=-1$，$P_3(-1)=-1$，$r=2$处$u=5-1=4$。
+
+- id: p2
+  tier: easy
+  statement: |
+    下列说法中，正确的有哪些？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        $\lambda=\frac{15}4$，即$\frac32\bigl(\frac32+1\bigr)$时，勒让德方程有在$x=\pm1$附近都有界、不恒为零的解
+      - |
+        $P_5(0)=0$
+      - |
+        球$r<a$里$u$调和、绕$z$轴对称，在正$z$轴上$u=z^2$，那么在整个球里$u=\frac{2z^2-x^2-y^2}2$
+      - |
+        $\int_{-1}^1P_4(x)\,(3x^2+x-1)\,\dd x=0$
+      - |
+        在球外$r>a$，$\frac1{r^2}P_2(\cos\theta)$满足拉普拉斯方程
+    value: [2, 3, 4]
+  hints:
+    - |
+      选项 A 看定理 1 对$l$的要求，选项 B 看$P_l$的奇偶。选项 C 想一想，轴上的值怎样定出展开式的系数。选项 D 把二次多项式写成几个$P_l$的组合，选项 E 看和$P_2$相配的径向函数。
+    - |
+      选项 A：$l$要是非负整数。选项 B：$P_5$只含奇次幂。选项 C：正$z$轴上$u=\sum A_lr^l$，哪个$A_l$不是零？
+
+      选项 D：$3x^2+x-1$是$P_0$、$P_1$、$P_2$的组合。选项 E：$r^s$满足$(r^2R')'=6R$时，$s$是多少？
+    - |
+      选项 A：$l=\frac32$不是整数，$\frac{15}4$也不等于别的$l(l+1)$（$0$、$2$、$6$……），不对。选项 B：$P_5$是奇函数，$P_5(0)=0$，对。选项 C：正$z$轴上$\sum A_lr^l=r^2$，只有$A_2=1$，所以$u=r^2P_2(\cos\theta)=\frac{3z^2-r^2}2=\frac{2z^2-x^2-y^2}2$，对。
+
+      选项 D：$3x^2+x-1$是$P_0$、$P_1$、$P_2$的组合，$P_4$和它们都正交，对。选项 E：$s(s+1)=6$，$s=2$或$-3$，$P_2$在球外配的是$\frac1{r^3}$，不对。选 B、C、D。
+  solution: |
+    选项 A：定理 1 要$l$是非负整数，$\frac32$不是；$l(l+1)$依次是$0$、$2$、$6$……，没有$\frac{15}4$，所以没有这样的解，不对。选项 B：$P_5$只含奇次幂，$P_5(0)=0$，对。选项 C：由定理 3（1），$u=\sum A_lr^lP_l(\cos\theta)$，正$z$轴上$P_l(1)=1$，$\sum A_lr^l=r^2$，所以$A_2=1$，别的是零，$u=r^2P_2(\cos\theta)=\frac{3r^2\cos^2\theta-r^2}2=\frac{2z^2-x^2-y^2}2$，对。
+
+    选项 D：次数不超过$2$的多项式都是$P_0$、$P_1$、$P_2$的组合，由定理 4，它们都和$P_4$正交，对。选项 E：$(r^2R')'=6R$的解是$r^2$和$\frac1{r^3}$，$\frac1{r^2}$配的是$P_1$，不对。选 B、C、D。
+
+- id: p3
+  tier: medium
+  statement: |
+    单位球$r<1$里$\Delta u=0$，$u$在球连同球面上连续，球面上$u=\cos^4\theta$。求球心到北极的线段中点（$r=\frac12$、$\theta=0$）处的$u$。
+  answer:
+    type: number
+    value: 5/14
+  hints:
+    - |
+      $x^4$是四次的偶函数，写成$\sum c_lP_l$时用到哪些$l$？在北极方向上，每个$P_l$是多少？
+    - |
+      $x^4=c_0+c_2P_2+c_4P_4$。由定理 4，$c_0=\frac12\int_{-1}^1x^4\,\dd x$，$c_2=\frac52\int_{-1}^1x^4\cdot\frac{3x^2-1}2\,\dd x$；令$x=1$，$c_0+c_2+c_4=1$。
+    - |
+      $c_0=\frac15$，$c_2=\frac54\bigl(\frac67-\frac25\bigr)=\frac47$，$c_4=1-\frac15-\frac47=\frac8{35}$。每一项$c_lP_l(\cos\theta)$乘$r^l$再相加，在球里调和，连同球面连续，球面上正好是$\cos^4\theta$，解只有它（[拉普拉斯方程与调和函数](lesson:math.pde.laplace-equation#thm-dirichlet-unique)的定理 4）。在$\theta=0$上$P_l(1)=1$，$u=\frac15+\frac47r^2+\frac8{35}r^4$，$r=\frac12$时$u=\frac15+\frac17+\frac1{70}=\frac5{14}\approx0.357$。
+  solution: |
+    $x^4$是四次的偶函数，$x^4=c_0P_0+c_2P_2+c_4P_4$。由定理 4，
+
+    $$
+    c_0=\frac12\int_{-1}^1x^4\,\dd x=\frac15,\qquad c_2=\frac52\int_{-1}^1x^4\cdot\frac{3x^2-1}2\,\dd x=\frac54\Bigl(\frac67-\frac25\Bigr)=\frac47 ,
+    $$
+
+    令$x=1$，$c_0+c_2+c_4=1$，所以$c_4=\frac8{35}$，不必求出$P_4$。取$u=\frac15+\frac47r^2P_2(\cos\theta)+\frac8{35}r^4P_4(\cos\theta)$，它在球里调和，连同球面连续，球面上正好是$\cos^4\theta$，由[拉普拉斯方程与调和函数](lesson:math.pde.laplace-equation#thm-dirichlet-unique)的定理 4，解只有它。$\theta=0$、$r=\frac12$处$u=\frac15+\frac47\cdot\frac14+\frac8{35}\cdot\frac1{16}=\frac5{14}\approx0.357$。
+
+- id: p4
+  tier: medium
+  statement: |
+    一大块均匀的材料里，不随时间变化的温度是$u=Gz$（$G>0$）。以原点为心挖出一个半径$a$的球形空洞，洞壁绝热，离洞很远处的温度不受影响，即$r\to\infty$时$u-Gz\to0$。温度再次不变以后，洞壁上$\theta=0$处的温度是挖洞以前那里的几倍？
+  answer:
+    type: number
+    value: 3/2
+  hints:
+    - |
+      找绕$z$轴对称的解。洞外哪些函数满足$\Delta u=0$、绕$z$轴对称、在远处趋于零？洞壁绝热写成$r=a$处的什么条件？
+    - |
+      找绕$z$轴对称的解：$u-Gz$在洞外调和、在远处趋于零，由定理 3（2），$u=GrP_1(\cos\theta)+\sum\frac{B_l}{r^{l+1}}P_l(\cos\theta)$。绝热是$r=a$处$u_r=0$，让各个$P_l$的系数都是零。
+    - |
+      $l=1$的系数是$G-\frac{2B_1}{a^3}=0$，$B_1=\frac12Ga^3$；别的$l$给出$B_l=0$，所以$u=G\bigl(r+\frac{a^3}{2r^2}\bigr)\cos\theta$。它在洞外调和，$r=a$处$u_r=0$，$r\to\infty$时$u-Gz\to0$，满足全部条件（这样的解只有一个，这里不证）。$r=a$、$\theta=0$处是$\frac32Ga$，原来是$Ga$，是原来的$\frac32$倍。
+  solution: |
+    找绕$z$轴对称的解。$u-Gz$在洞外调和、绕$z$轴对称、在远处趋于零，由定理 3（2），$u=Gr\cos\theta+\sum\frac{B_l}{r^{l+1}}P_l(\cos\theta)$。洞壁绝热，$r=a$处
+
+    $$
+    u_r=G\cos\theta-\sum_{l=0}^\infty\frac{(l+1)B_l}{a^{l+2}}P_l(\cos\theta)=0 ,
+    $$
+
+    $\cos\theta=P_1(\cos\theta)$，让各个$P_l$的系数都是零：$G=\frac{2B_1}{a^3}$，$l\ne1$时$B_l=0$，得$u=G\bigl(r+\frac{a^3}{2r^2}\bigr)\cos\theta$。反过来，它在洞外调和，$r=a$处$u_r=G\bigl(1-\frac{a^3}{r^3}\bigr)\cos\theta=0$，$r\to\infty$时$u-Gz\to0$，满足全部条件；这样的解只有一个，这里不证。
+
+    洞壁上$\theta=0$处是$\frac32Ga$，挖洞以前是$Ga$，所以是原来的$\frac32$倍：热流不能穿过空洞，只好绕过去，洞的上端就比原来更热、下端更冷。
+
+- id: p5
+  tier: hard
+  statement: |
+    证明定理 1。设$\lambda$是实数，$y=\sum a_kx^k$（$|x|<1$）是勒让德方程的解，只含偶次项或者只含奇次项，并且不截断：从首项起，这些幂的系数都不是零。
+
+    （1）记$b_k=ka_k$，写出$k\ge1$时$b_{k+2}$和$b_k$的关系。
+
+    （2）证明：从某个$K$起，$b_K$、$b_{K+2}$、$b_{K+4}$、……符号相同，绝对值都不小于$\frac12|b_K|>0$。
+
+    （3）由（2）证明$x\to1$（$x<1$）时$|y|\to+\infty$，再由此证明定理 1。
+  hints:
+    - |
+      （1）把递推公式两边乘$k+2$。（2）相邻两个$b$之比等于$1$减去一个很小的数，许多个这样的数乘起来，离$1$差多少？（3）$\sum\frac{x^k}k$在$x\to1$时会怎样？有界的解的偶次部分、奇次部分能不能分开看？
+    - |
+      （1）$b_{k+2}=\bigl(1-\frac\lambda{k(k+1)}\bigr)b_k$。（2）$\lambda>0$时取$K\ge2\lambda$，用$\prod(1-t_j)\ge1-\sum t_j$（$0\le t_j\le1$）和$\frac1{k(k+1)}=\frac1k-\frac1{k+1}$。（3）$k\ge K$时$a_k$同号，$|a_k|\ge\frac{|b_K|}{2k}$，和调和级数（harmonic series）比。
+    - |
+      （1）递推公式两边乘$k+2$，$b_{k+2}=\frac{k(k+1)-\lambda}{k+1}a_k$，代入$a_k=\frac{b_k}k$，得$b_{k+2}=\bigl(1-\frac\lambda{k(k+1)}\bigr)b_k$。
+
+      （2）取$K\ge2$，和$y$里的幂同奇偶，并且$K\ge2\lambda$。$\lambda\le0$时每个因子不小于$1$，$b_k$符号不变，绝对值不减。$\lambda>0$时记$t_k=\frac\lambda{k(k+1)}$，$k\ge K$时$0<t_k<1$，因子都是正的，$b_k$符号不变。
+
+      再看$\lambda>0$时的大小。设$0\le P\le1$、$P\ge1-S$、$0\le t\le1$，则$P(1-t)\ge P-t\ge1-S-t$；从$P=1$、$S=0$开始，一个因子一个因子乘上去，$\frac{b_{K+2m}}{b_K}\ge1-\sum t_k$，求和的$k$从$K$起。而
+
+      $$
+      \sum_{k=K}^\infty t_k=\lambda\sum_{k=K}^\infty\Bigl(\frac1k-\frac1{k+1}\Bigr)=\frac\lambda K\le\frac12 ,
+      $$
+
+      所以$|b_{K+2m}|\ge\frac12|b_K|$。
+
+      （3）由（2），$k\ge K$的$a_k=\frac{b_k}k$同号，$|a_k|\ge\frac{|b_K|}{2k}$。任取$N>K$，$0<x<1$时，$k\ge K$的各项之和的绝对值不小于$\frac{|b_K|}2\sum\frac{x^k}k$，这里$k$取从$K$到$N$、和$K$同奇偶的数；$x\to1$时它趋于$\frac{|b_K|}2\sum\frac1k$。这样的$\sum\frac1k$不小于从$K$到$N$的全部$\frac1k$之和的一半，调和级数发散，取$N$足够大，它就要多大有多大。$k<K$的有限项有界，所以$|y|\to+\infty$。
+
+      定理 1：$x=0$是常点，$(-1,1)$上的解都是$\sum a_kx^k$（[幂级数解法](lesson:math.ode.series-solutions#thm-series-solution)给出两个线性无关的级数解，[二阶线性方程的解的结构](lesson:math.ode.second-order-linear#thm-solution-space)说别的解都是它们的组合）。设解$y$在$x=\pm1$附近有界、不恒为零，方程里$x$换成$-x$不变，所以它的偶次部分、奇次部分也都是有界的解，由上面，各自要么是零，要么截断。截断就是$\lambda=k(k+1)$，$k$和这一部分的幂同奇偶；$k\ge0$时$k(k+1)$严格增大，这样的$k$至多一个，记作$l$。于是和$l$奇偶不同的部分是零，$y$是从首项系数递推出来的$l$次多项式，只差常数倍；反过来，$\lambda=l(l+1)$时这个多项式就是有界的解。
+
+      $\lambda=l(l+1)$时，也可以不用级数，看出别的解无界。设$y$是和$P_l$线性无关的解，由阿贝尔公式（Abel's formula，[二阶线性方程的解的结构](lesson:math.ode.second-order-linear#thm-abel)），$P_ly'-P_l'y=\frac C{1-x^2}$，$C\ne0$，所以$\bigl(\frac y{P_l}\bigr)'=\frac C{(1-x^2)P_l^2}$。$x=1$附近$P_l$接近$1$，右边像$\frac C{2(1-x)}$，积分到$1$发散，$\frac y{P_l}$趋于无穷，$y$也就无界。
+  reference: |
+    （1）$b_{k+2}=(1-\frac\lambda{k(k+1)})b_k$。
+
+    （2）$K\ge2$、$K\ge2\lambda$、同奇偶。$\lambda\le0$时$|b_k|$不减；$\lambda>0$时$\prod(1-t_k)\ge1-\sum t_k\ge1-\frac\lambda K\ge\frac12$。
+
+    （3）$|a_k|\ge\frac{|b_K|}{2k}$、同号，$|y|\ge\frac{|b_K|}2\sum\frac{x^k}k-$有限项$\to\infty$。解都是$\sum a_kx^k$，有界则偶、奇部分各自为零或截断，$k(k+1)=\lambda$至多一个$k$，得定理 1。另证：$W=\frac C{1-x^2}$，$(y/P_l)'=\frac C{(1-x^2)P_l^2}$。
+
+- id: p6
+  tier: hard
+  statement: |
+    设$l\ge1$，$w=(x^2-1)^l$。
+
+    （1）验证$(x^2-1)w'=2lxw$，两边求$l+1$次导，证明$w^{(l)}$满足$\lambda=l(l+1)$的勒让德方程，再由此证明定理 2。
+
+    （2）证明$\int_{-1}^1P_l(x)^2\,\dd x=\frac2{2l+1}$。
+
+    （3）证明$P_l$在$(-1,1)$里恰有$l$个不同的零点。
+  hints:
+    - |
+      （1）用莱布尼茨公式（Leibniz rule），$x^2-1$求三次导就没有了，$x$求两次导就没有了。（2）用定理 2，分部积分（integration by parts），把导数一次一次地从一个因子挪到另一个上。（3）$w$在$x=\pm1$处是$l$重的零点，对$w$、$w'$、$w''$……依次用罗尔定理（Rolle's theorem）。
+    - |
+      （1）左边求$l+1$次导是$(x^2-1)w^{(l+2)}+2(l+1)xw^{(l+1)}+l(l+1)w^{(l)}$，右边是$2lxw^{(l+1)}+2l(l+1)w^{(l)}$；$w^{(l)}(1)=2^ll!$（[高阶导数](lesson:math.calculus.higher-derivatives)第 6 题）。（2）$k<l$时$w^{(k)}(\pm1)=0$（同一题），$w^{(2l)}=(2l)!$，化成求$I_l=\int_{-1}^1(1-x^2)^l\,\dd x$；再分部积分，把$I_l$用$I_{l-1}$表示。（3）$k<l$时，$w^{(k)}$在$x=\pm1$处是零，它要是在$(-1,1)$里还有$k$个零点，$w^{(k+1)}$在$(-1,1)$里至少有几个？
+    - |
+      （1）$w'=l(x^2-1)^{l-1}\cdot2x$，乘$x^2-1$就是$2lxw$。两边求$l+1$次导，由莱布尼茨公式，
+
+      $$
+      (x^2-1)w^{(l+2)}+2(l+1)xw^{(l+1)}+l(l+1)w^{(l)}=2lxw^{(l+1)}+2l(l+1)w^{(l)} .
+      $$
+
+      移项，得$(x^2-1)w^{(l+2)}+2xw^{(l+1)}-l(l+1)w^{(l)}=0$；记$v=w^{(l)}$，就是$(1-x^2)v''-2xv'+l(l+1)v=0$。$w$是$2l$次多项式，$v$是$l$次多项式，在$x=\pm1$附近有界，由定理 1，$v=CP_l$。$P_l(1)=1$，$v(1)=2^ll!$（[高阶导数](lesson:math.calculus.higher-derivatives)第 6 题），所以$C=2^ll!$，就是定理 2（$l=0$时两边都是$1$）。
+
+      （2）由定理 2，$\int_{-1}^1P_l^2\,\dd x=\frac1{(2^ll!)^2}\int_{-1}^1w^{(l)}w^{(l)}\,\dd x$。分部积分$l$次，$k<l$时$w^{(k)}(\pm1)=0$，端点的项都是零，
+
+      $$
+      \int_{-1}^1w^{(l)}w^{(l)}\,\dd x=(-1)^l\int_{-1}^1w\,w^{(2l)}\,\dd x=(2l)!\,I_l ,
+      $$
+
+      这里$I_l=\int_{-1}^1(1-x^2)^l\,\dd x$，用到了$w^{(2l)}=(2l)!$。再分部积分，$I_l=\bigl[x(1-x^2)^l\bigr]_{-1}^1+2l\int_{-1}^1x^2(1-x^2)^{l-1}\,\dd x$，第一项是零，$x^2=1-(1-x^2)$，所以$I_l=2l(I_{l-1}-I_l)$，即$I_l=\frac{2l}{2l+1}I_{l-1}$。$I_0=2$，于是
+
+      $$
+      I_l=2\cdot\frac23\cdot\frac45\cdots\frac{2l}{2l+1}=\frac{2(2^ll!)^2}{(2l+1)!} ,
+      $$
+
+      代回去，$\int_{-1}^1P_l^2\,\dd x=\frac{(2l)!}{(2^ll!)^2}\cdot\frac{2(2^ll!)^2}{(2l+1)!}=\frac2{2l+1}$。
+
+      （3）$w=(x-1)^l(x+1)^l$，$k<l$时$w^{(k)}(\pm1)=0$。设$w^{(k)}$（$k<l$）在$(-1,1)$里至少有$k$个不同的零点（$k=0$时不要求），连同$x=\pm1$至少有$k+2$个，由罗尔定理，相邻两个之间$w^{(k+1)}$有零点，所以$w^{(k+1)}$在$(-1,1)$里至少有$k+1$个。从$k=0$做到$k=l-1$，$w^{(l)}$在$(-1,1)$里至少有$l$个不同的零点。它是$l$次多项式，最多$l$个零点，所以$P_l$恰有$l$个，每个都是单零点（simple zero）。
+  reference: |
+    （1）莱布尼茨公式得$(x^2-1)w^{(l+2)}+2xw^{(l+1)}-l(l+1)w^{(l)}=0$，$w^{(l)}$是$l$次多项式解，由定理 1 是$P_l$的常数倍，$w^{(l)}(1)=2^ll!$。
+
+    （2）$\int P_l^2=\frac{(2l)!}{(2^ll!)^2}I_l$，$I_l=\frac{2l}{2l+1}I_{l-1}$，$I_l=\frac{2(2^ll!)^2}{(2l+1)!}$。
+
+    （3）$w^{(k)}(\pm1)=0$（$k<l$），逐次用罗尔定理，$w^{(l)}$至少$l$个零点，又是$l$次。
+
+- id: p7
+  tier: thinking
+  statement: |
+    $z$轴正半轴上离原点$r'$处放一个:term[点源]{id="math.vector-calculus.point-source"}（point source），$u=\frac1{|\vb r-\vb r'|}$除了在$\vb r'$处，处处调和，又绕$z$轴对称。
+
+    （1）只用正$z$轴上的值和定理 3，分别写出$r<r'$和$r>r'$时$u$的展开式。
+
+    （2）背着点源的方向（$\theta=\pi$）上，$u=\frac1{r+r'}$处处光滑，$r<r'$的展开式在这个方向上却照样只在$r<r'$收敛，这是为什么？和[幂级数解法](lesson:math.ode.series-solutions)第 7 题的$\arctan x$比一比。由此说说，一般地，球心附近的展开式能用到离球心多远的地方。
+
+    （3）取$r'=1$，记$x=\cos\theta$，$\frac1{\sqrt{1-2rx+r^2}}$（$0\le r<1$）展开成$r$的幂级数，系数是什么？和[泰勒公式](lesson:math.calculus.taylor-polynomial)第 6 题对一对；再令$x=1$、$-1$、$0$，看看能得出$P_l$的哪些值。
+  hints:
+    - |
+      （1）$r<r'$的球里、$r>r'$的球外，各属于定理 3 的哪一种？正$z$轴上$u$是$\frac1{r'-r}$、$\frac1{r-r'}$。（2）不同方向上的级数，系数有什么关系？（3）用余弦定理（law of cosines）写出$|\vb r-\vb r'|$。
+    - |
+      （1）$\frac1{r'-r}$、$\frac1{r-r'}$用几何级数（geometric series）展开。（2）$\theta=0$和$\theta=\pi$上的级数，各项的绝对值一样，而朝着点源的方向上$u$在$r=r'$处是无穷大。（3）$x=0$时是$\frac1{\sqrt{1+r^2}}$。
+    - |
+      （1）$r<r'$的球里$u$调和，由定理 3（1），$u=\sum A_lr^lP_l(\cos\theta)$；正$z$轴上$u=\frac1{r'-r}=\sum\frac{r^l}{r'^{l+1}}$，所以$A_l=\frac1{r'^{l+1}}$。$r>r'$的球外$u$调和、在远处趋于零，由定理 3（2），$u=\sum\frac{B_l}{r^{l+1}}P_l(\cos\theta)$；正$z$轴上$u=\frac1{r-r'}=\sum\frac{r'^l}{r^{l+1}}$，所以$B_l=r'^l$。合起来，
+
+      $$
+      u=\sum_{l=0}^\infty\frac{r^l}{r'^{l+1}}P_l(\cos\theta)\ (r<r'),\qquad u=\sum_{l=0}^\infty\frac{r'^l}{r^{l+1}}P_l(\cos\theta)\ (r>r') .
+      $$
+
+      （2）所有方向共用一组系数$A_l$，方向只通过$P_l(\cos\theta)$进来。朝着点源的方向（$\theta=0$）上，$u$在$r=r'$处是无穷大，级数$\sum\frac{r^l}{r'^{l+1}}$到那里只能停下；背着点源的方向上是$\sum(-1)^l\frac{r^l}{r'^{l+1}}$，各项的绝对值一样，$r\ge r'$时不趋于零，也就停在同一处。
+
+      $\arctan x$在实轴上处处光滑，级数却只在$|x|\le1$收敛，因为幂级数的收敛范围是复平面上的一个圆，碰到了$\pm i$。这里的收敛范围是一个球，球面上只要有一点是坏的，别的方向也过不去。
+
+      一般地，以球心到最近的源的距离为半径，这个球里$u$调和，由定理 3，展开式能用；再大的球里有源，展开式要是在那里处处收敛到$u$，$u$就该处处调和（这样的级数处处收敛时，和是调和的，这里不证），矛盾。比如$xy$平面上半径$b$的圆环状的源，$z$轴上$u$像$\frac1{\sqrt{z^2+b^2}}$，处处光滑，球心附近的展开式也只能用到$r=b$。
+
+      （3）余弦定理给出$|\vb r-\vb r'|=\sqrt{r^2-2rr'\cos\theta+r'^2}$，取$r'=1$，由（1），$\frac1{\sqrt{1-2rx+r^2}}=\sum_{l=0}^\infty P_l(x)r^l$，系数正是$P_l(x)$。[泰勒公式](lesson:math.calculus.taylor-polynomial)第 6 题展开到二次，系数$1$、$\cos\theta$、$\frac{3\cos^2\theta-1}2$就是$P_0$、$P_1$、$P_2$。
+
+      $x=1$时是$\frac1{1-r}=\sum r^l$，$P_l(1)=1$；$x=-1$时是$\frac1{1+r}=\sum(-1)^lr^l$，$P_l(-1)=(-1)^l$。$x=0$时是$\frac1{\sqrt{1+r^2}}$，只含$r$的偶次幂，所以$l$为奇数时$P_l(0)=0$；由那道题的（1），$\frac1{\sqrt{1+r^2}}=1-\frac12r^2+\frac38r^4-\cdots$，所以$P_2(0)=-\frac12$，$P_4(0)=\frac38$。
+  reference: |
+    （1）$r<r'$：$A_l=r'^{-(l+1)}$；$r>r'$：$B_l=r'^l$。
+
+    （2）各方向共用$A_l$，$\theta=0$、$\pi$上各项绝对值相同，朝点源的方向在$r=r'$处无穷大。同$\arctan x$受$\pm i$限制。一般地，能用到离球心最近的源为止。
+
+    （3）系数是$P_l(x)$；$P_l(\pm1)=(\pm1)^l$，奇数$l$的$P_l(0)=0$，$P_2(0)=-\frac12$，$P_4(0)=\frac38$。
+
+- id: p8
+  tier: thinking
+  statement: |
+    球换成半球、圆锥，$l$还非得是整数吗？下面的$u$都绕$z$轴对称、满足$\Delta u=0$。
+
+    （1）半球$r<a$、$0\le\theta<\frac\pi2$，平的底面（$\theta=\frac\pi2$）上$u=0$，半个球面上给定$u$。要用哪些$r^lP_l(\cos\theta)$？底面改成绝热（$u_\theta=0$）呢？系数怎样求？
+
+    （2）圆锥$0\le\theta<\beta$（$0<\beta<\pi$），锥面$\theta=\beta$上$u=0$，$u$在顶点附近有界。分离变量以后，$\lambda$由什么条件定？为什么一般不再是$l(l+1)$？
+
+    （3）$\beta$接近$\pi$时，锥面收成一根细针，$u$在针的外面。说明最小的$\lambda$接近$0$，由此看看针尖附近$|\nabla u|$像$r$的几次幂。和[矩形与圆盘上的拉普拉斯方程](lesson:math.pde.laplace-separation)第 6 题（3）的薄楔（wedge）比，哪个更厉害？
+  hints:
+    - |
+      （1）$P_l(0)$、$P_l'(0)$什么时候是零？（2）圆锥里还含着哪个极？$\Theta$要满足的条件少了哪一个，多了哪一个？（3）看几何图像里的第二幅图：$\lambda$很小时，在北极有界的解要走到哪里才降到零？
+    - |
+      （1）用$P_l$的奇偶性，并把半个球面上的值按奇函数或偶函数延到下半个球面。（2）只要求在北极有界；令$s=\frac{1-x}2$，把$y$展开成$s$的幂级数，每个$\lambda$都有一个这样的解$\Theta_\lambda$，取$\Theta_\lambda(0)=1$，还要$\Theta_\lambda(\beta)=0$。（3）把$(\sin\theta\,\Theta')'=-\lambda\sin\theta\,\Theta$从$0$积分到$\theta$，估计$\Theta_\lambda$降得有多快；再想定理 1 对$0<\lambda<2$说了什么。
+    - |
+      （1）底面上$P_l(\cos\frac\pi2)=P_l(0)$，$l$为奇数时是零，所以用奇数的$l$。绝热时，$P_l(\cos\theta)$对$\theta$的导数在$\theta=\frac\pi2$是$-P_l'(0)$，$l$为偶数时$P_l'$是奇函数，$P_l'(0)=0$，所以用偶数的$l$。把半个球面上的$f(x)$（$0<x\le1$）按奇函数（绝热时按偶函数）延到$-1\le x<0$，由定理 4 展开，就只剩奇数（偶数）的$l$，并且$fP_l$是偶函数，$c_l=(2l+1)\int_0^1f(x)P_l(x)\,\dd x$。
+
+      （2）圆锥里没有南极，$\Theta$只要在北极有界，另外要$\Theta(\beta)=0$。令$s=\frac{1-x}2$，勒让德方程成了$\dv{}s\bigl(s(1-s)\dv ys\bigr)+\lambda y=0$，设$y=\sum c_js^j$，得$c_{j+1}=\frac{j(j+1)-\lambda}{(j+1)^2}c_j$；由比值判别法（ratio test），它在$s<1$时收敛，也就是除南极以外处处有定义。所以每个$\lambda$都有一个在北极有界的解$\Theta_\lambda$，取$\Theta_\lambda(0)=1$；别的解在北极无界（理由同第 5 题末尾）。
+
+      于是$\lambda$由$\Theta_\lambda(\beta)=0$来定，随$\beta$变。$l(l+1)$是「在南极也有界」挑出来的，这里没有这个要求；只有$\cos\beta$恰好是某个$P_l$的零点时，$l(l+1)$才满足它，比如（1）里的$\beta=\frac\pi2$。
+
+      （3）$\Theta_\lambda$在北极附近光滑，积分得$\sin\theta\,\Theta_\lambda'(\theta)=-\lambda\int_0^\theta\sin t\,\Theta_\lambda(t)\,\dd t$。$\lambda\le0$时，$\Theta_\lambda$从$1$开始，只要还是正的，右边就不小于$0$，它就不减，所以一直不小于$1$，到不了零，只要看$\lambda>0$。$\lambda>0$时，$\Theta_\lambda$从$1$开始，只要还是正的就一直在减。$0<\lambda<2$时，它要是一直到南极都是正的，就在两极都有界，和定理 1 矛盾，所以在某个$\beta_\lambda<\pi$处降到零。
+
+      降到零以前$0<\Theta_\lambda\le1$，所以$\sin\theta\,\Theta_\lambda'\ge-\lambda(1-\cos\theta)$，即$\Theta_\lambda'\ge-\lambda\tan\frac\theta2$，积分得$\Theta_\lambda\ge1+2\lambda\ln\cos\frac\theta2$。在$\beta_\lambda$处左边是零，所以$\cos\frac{\beta_\lambda}2\le e^{-1/(2\lambda)}$：$\lambda\to0$时$\beta_\lambda\to\pi$。$\beta_\lambda$随$\lambda$连续变化，所以给定接近$\pi$的$\beta$，有一个很小的$\lambda$使$\beta_\lambda=\beta$，最小的$\lambda$就接近$0$。
+
+      径向的方程是$(r^2R')'=\lambda R$，设$\lambda=\nu(\nu+1)$、$\nu>0$，有界的解是$r^\nu$，$\nu$也接近$0$。$u$的主要部分是$r^\nu\Theta_\lambda(\theta)$的倍数，$|\nabla u|$像$r^{\nu-1}$，差不多是$\frac1r$；薄楔的棱附近是$r^{-1/2}$，所以针尖更厉害。$\nu$趋于零趋得很慢：$\beta=170^\circ$时$\nu\approx0.20$，$\beta=179^\circ$时还有$0.11$左右。
+  reference: |
+    （1）$u=0$用奇数$l$，绝热用偶数$l$；奇（偶）延拓，$c_l=(2l+1)\int_0^1fP_l\dd x$。
+
+    （2）北极有界的解$\Theta_\lambda$对每个$\lambda$都有（$s=\frac{1-x}2$的幂级数，$s<1$收敛），$\lambda$由$\Theta_\lambda(\beta)=0$定；$l(l+1)$来自南极也有界。
+
+    （3）$\lambda\le0$时$\Theta_\lambda\ge1$，没有零点；$0<\lambda<2$时$\Theta_\lambda$递减，由定理 1 在$\beta_\lambda<\pi$处降到零；$\Theta_\lambda\ge1+2\lambda\ln\cos\frac\theta2$，所以$\lambda\to0$时$\beta_\lambda\to\pi$，反过来$\beta\to\pi$时最小的$\lambda\to0$。$|\nabla u|\sim r^{\nu-1}$，$\nu\to0$，接近$\frac1r$，比薄楔的$r^{-1/2}$厉害（$\beta=170^\circ$时$\nu\approx0.20$）。

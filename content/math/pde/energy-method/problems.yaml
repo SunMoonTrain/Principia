@@ -1,0 +1,249 @@
+- id: p1
+  tier: easy
+  statement: |
+    长$\pi$、两端固定的弦满足$u_{tt}=4u_{xx}$，$u$的二阶偏导数连续，开始时$u(x,0)=\sin x$，$u_t(x,0)=3\sin2x$。求弦的能量$E$在$t=7$时的值。
+  answer:
+    type: number
+    value: 13*pi/4
+  hints:
+    - |
+      两端固定。由定理 1，不用求出$u$就知道$E(7)$和哪个时刻的$E$相等。
+    - |
+      $E(7)=E(0)$。这里$c=2$，所以$E(0)=\frac12\int_0^\pi\bigl((3\sin2x)^2+4\cos^2x\bigr)\dd x$。
+    - |
+      $\sin^22x=\frac{1-\cos4x}2$、$\cos^2x=\frac{1+\cos2x}2$，在$[0,\pi]$上的积分都是$\frac\pi2$。所以$E(7)=E(0)=\frac12\bigl(9\cdot\frac\pi2+4\cdot\frac\pi2\bigr)=\frac{13\pi}4\approx10.21$。
+  solution: |
+    两端固定，由定理 1，$E(7)=E(0)$。$c=2$，$u_t(x,0)=3\sin2x$，$u_x(x,0)=\cos x$，所以$E(0)=\frac12\int_0^\pi\bigl(9\sin^22x+4\cos^2x\bigr)\dd x$。
+
+    $\sin^22x=\frac{1-\cos4x}2$、$\cos^2x=\frac{1+\cos2x}2$，在$[0,\pi]$上的积分都是$\frac\pi2$，所以$E(7)=\frac12\bigl(9\cdot\frac\pi2+4\cdot\frac\pi2\bigr)=\frac{13\pi}4\approx10.21$。
+
+- id: p2
+  tier: easy
+  statement: |
+    设下面的解在$0\le x\le L$、$t\ge0$上都足够光滑，$E$是弦的能量，$D>0$。下列说法中，正确的有哪些？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        弦$u_{tt}=c^2u_{xx}$的两端都能自由滑动，即$u_x(0,t)=u_x(L,t)=0$，那么$E(t)$也不随时间变
+      - |
+        $w_t=Dw_{xx}+w$，两端为$0$，那么不论$D$、$L$是多少，$\int_0^Lw^2\dd x$都不增
+      - |
+        两端固定的弦受到不随时间变的外力，$u_{tt}=c^2u_{xx}+\sin\frac{\pi x}L$，那么$E(t)$也不随时间变
+      - |
+        $w_t=Dw_{xx}-w$，两端为$0$，那么$\int_0^Lw^2\dd x$不增
+      - |
+        $u_1$、$u_2$是两端固定的弦$u_{tt}=c^2u_{xx}$的两个解，那么$u_1-u_2$的能量等于$u_1$的能量减去$u_2$的能量
+    value: [1, 4]
+  hints:
+    - |
+      选项 A、B、D 照定理 1、定理 4 的证明再算一遍，看端点项和多出来的一项。选项 C 和定理 1 的条件比一比。选项 E 想一想：能量是$u_t$、$u_x$的平方积分出来的。
+    - |
+      选项 A：端点项是$c^2u_tu_x$。选项 B、D：$ww_t=D(ww_x)_x-Dw_x^2\pm w^2$，多出来的一项是什么符号？选项 B 再试$w=e^{\sigma t}\sin\frac{\pi x}L$。
+
+      选项 C：从拉直、静止开始时，$E(0)$是多少？选项 E：取$u_1=2u_2$。
+    - |
+      选项 A 对：两端$u_x=0$，端点项$c^2u_tu_x$是$0$，$E$不变。选项 B 错：$\int_0^Lw^2\dd x$的变化率是$2\int_0^L(w^2-Dw_x^2)\dd x$，$w^2$可能占上风，$w=e^{(1-D\pi^2/L^2)t}\sin\frac{\pi x}L$在$L>\pi\sqrt D$时越来越大。选项 C 错：从拉直、静止开始时$E(0)=0$，要是$E$不变，弦就一直不动，可$u=0$不满足方程。
+
+      选项 D 对：$ww_t=D(ww_x)_x-Dw_x^2-w^2$，端点项是$0$，另两项不大于零。选项 E 错：取$u_1=2u_2$，$u_1-u_2=u_2$的能量就是$u_2$的能量，而$u_1$的能量是它的$4$倍，相减是$3$倍。选 A、D。
+  solution: |
+    选项 A 对：照定理 1 的证明，$E(t_1)-E(0)=c^2\int_0^{t_1}\bigl[u_tu_x\bigr]_{x=0}^{x=L}\dd t$，两端$u_x=0$，右边是$0$。选项 B 错：照定理 4 的证明，$\int_0^Lw^2\dd x$的变化率是$2\int_0^L(w^2-Dw_x^2)\dd x$，符号不定。$w=e^{(1-D\pi^2/L^2)t}\sin\frac{\pi x}L$满足方程和两端的条件，$L>\pi\sqrt D$时它越来越大。
+
+    选项 C 错：从拉直、静止开始时$E(0)=0$。要是$E$不变，$E(t)=0$，$u_t=0$，弦一直不动，$u=0$，可它不满足方程；外力对弦做了功，$E$要变。选项 D 对：$ww_t=D(ww_x)_x-Dw_x^2-w^2$，端点项是$0$，另两项都不大于零，所以$\int_0^Lw^2\dd x$不增。
+
+    选项 E 错：能量是$u_t$、$u_x$的平方积分出来的，不能这样相减。取$u_1=2u_2$，$u_1-u_2=u_2$，它的能量等于$u_2$的能量；$u_1$的能量是$u_2$的$4$倍，减去$u_2$的能量是$3$倍，$u_2$不恒为零时两者不等。选 A、D。
+
+- id: p3
+  tier: medium
+  statement: |
+    弦$u_{tt}=c^2u_{xx}$（$0<x<L$）的左端固定，$u(0,t)=0$；右端连着一个阻尼器（damper），给端点的阻力和端点的速度成正比，除以线密度以后，条件是$c^2u_x(L,t)=-0.4\,u_t(L,t)$。$u$的二阶偏导数连续，已知$E(0)=10$，$\int_0^{t_1}u_t(L,t)^2\,\dd t=3$，求$E(t_1)$。
+  answer:
+    type: number
+    value: 44/5
+  hints:
+    - |
+      照定理 1 的证明积分，这里右端不是固定的，端点项不为零。
+    - |
+      $E(t_1)-E(0)=c^2\int_0^{t_1}\bigl[u_tu_x\bigr]_{x=0}^{x=L}\dd t$。左端$u_t(0,t)=0$；右端的$c^2u_x$用阻尼器的条件换掉。
+    - |
+      右端$c^2u_tu_x=-0.4\,u_t(L,t)^2$，左端是$0$，所以$E(t_1)-E(0)=-0.4\int_0^{t_1}u_t(L,t)^2\,\dd t=-0.4\times3=-1.2$，$E(t_1)=10-1.2=8.8$。
+  solution: |
+    照定理 1 的证明，$E(t_1)-E(0)=c^2\int_0^{t_1}\bigl[u_tu_x\bigr]_{x=0}^{x=L}\dd t$。左端固定，$u_t(0,t)=0$；右端$c^2u_x(L,t)=-0.4\,u_t(L,t)$，所以$c^2u_tu_x=-0.4\,u_t(L,t)^2$。
+
+    于是$E(t_1)=E(0)-0.4\int_0^{t_1}u_t(L,t)^2\,\dd t=10-0.4\times3=8.8$。少掉的$1.2$（乘上线密度）就是阻尼器消耗的能量。
+
+- id: p4
+  tier: medium
+  statement: |
+    杆$0<x<\pi$两端保持$0$度，温度$w$满足$w_t=w_{xx}$，像定理 4 那样光滑，开始时$w(x,0)=3\sin x+4\sin2x$。可以验证$e^{-t}\sin x$、$e^{-4t}\sin2x$都满足方程和两端的条件。求$t=\frac12\ln2$时的$I=\frac12\int_0^\pi w^2\dd x$。
+  answer:
+    type: number
+    value: 11*pi/8
+  hints:
+    - |
+      用:term[叠加原理]{id="math.pde.superposition-principle"}凑出一个满足初值的解。由定理 4，它就是$w$。
+    - |
+      $w=3e^{-t}\sin x+4e^{-4t}\sin2x$。平方以后的交叉项$\sin x\sin2x=\frac12(\cos x-\cos3x)$，在$[0,\pi]$上的积分是多少？
+    - |
+      交叉项的积分是$0$，$\sin^2x$、$\sin^22x$的积分都是$\frac\pi2$，所以$I=\frac\pi4\bigl(9e^{-2t}+16e^{-8t}\bigr)$。$t=\frac12\ln2$时$e^{-2t}=\frac12$，$e^{-8t}=\frac1{16}$，$I=\frac\pi4\bigl(\frac92+1\bigr)=\frac{11\pi}8\approx4.320$。
+  solution: |
+    由叠加原理，$3e^{-t}\sin x+4e^{-4t}\sin2x$满足方程、两端的条件和初值，由定理 4，它就是$w$。
+
+    $\sin x\sin2x=\frac12(\cos x-\cos3x)$在$[0,\pi]$上的积分是$0$，$\sin^2x$、$\sin^22x$的积分都是$\frac\pi2$，所以$I=\frac12\cdot\frac\pi2\bigl(9e^{-2t}+16e^{-8t}\bigr)$。$t=\frac12\ln2$时$e^{-2t}=\frac12$，$e^{-8t}=\bigl(\frac12\bigr)^4=\frac1{16}$，$I=\frac\pi4\bigl(\frac92+1\bigr)=\frac{11\pi}8\approx4.320$。开始时是$\frac{25\pi}4\approx19.63$，确实减少了；$\sin2x$那一项衰减得快，开始时占$\frac{16}{25}$，这时只占$\frac2{11}$。
+
+- id: p5
+  tier: hard
+  statement: |
+    不均匀的弦$0\le x\le L$满足$\rho u_{tt}=(\tau u_x)_x-qu$，其中$\rho>0$、$\tau>0$、$q\ge0$只依赖$x$，$\rho$、$q$连续，$\tau$有连续的导数。两端各连着一个弹簧：$\tau(0)u_x(0,t)=\alpha u(0,t)$，$\tau(L)u_x(L,t)=-\beta u(L,t)$，$\alpha$、$\beta$是正的常数。设$u$在$0\le x\le L$、$t\ge0$上二阶偏导数连续。
+
+    （1）两端的弹簧也储存能量。仿照弦的能量，找一个不小于零、不随时间变的量，并证明它不变。
+
+    （2）证明给定$u(x,0)$、$u_t(x,0)$时，这样的$u$至多一个。
+
+    （3）你找到的量里，每一项在物理上是什么能量？
+  hints:
+    - |
+      （1）照定理 1 的想法，方程两边乘$u_t$，再用乘积法则改写$u_t(\tau u_x)_x$。（2）两个解之差满足什么方程、什么条件？
+    - |
+      （1）$u_t(\tau u_x)_x=(\tau u_tu_x)_x-\tau u_xu_{xt}$，所以$\bigl[\frac12(\rho u_t^2+\tau u_x^2+qu^2)\bigr]_t=(\tau u_tu_x)_x$。积分以后，端点处的$\tau u_x$用弹簧的条件换成$u$的倍数，$u\,u_t$是谁对$t$的导数？（3）左端弦给端点的力是$\tau(0)u_x(0,t)$，弹簧给端点的力呢？
+    - |
+      （1）方程两边乘$u_t$，$\rho u_tu_{tt}=\bigl(\frac12\rho u_t^2\bigr)_t$，$quu_t=\bigl(\frac12qu^2\bigr)_t$；由乘积法则和$u_{tx}=u_{xt}$，$u_t(\tau u_x)_x=(\tau u_tu_x)_x-\tau u_xu_{xt}=(\tau u_tu_x)_x-\bigl(\frac12\tau u_x^2\bigr)_t$。所以
+
+      $$
+      \Bigl[\frac12\bigl(\rho u_t^2+\tau u_x^2+qu^2\bigr)\Bigr]_t=(\tau u_tu_x)_x .
+      $$
+
+      在$[0,L]\times[0,t_1]$上积分，左边先对$t$积，右边先对$x$积，右边是$\int_0^{t_1}\bigl[\tau u_tu_x\bigr]_{x=0}^{x=L}\dd t$。由两端的条件，被积函数是$-\beta u(L,t)u_t(L,t)-\alpha u(0,t)u_t(0,t)$，正是$-\frac12\beta u(L,t)^2-\frac12\alpha u(0,t)^2$对$t$的导数。移项，
+
+      $$
+      F(t)=\frac12\int_0^L\bigl(\rho u_t^2+\tau u_x^2+qu^2\bigr)\dd x+\frac12\alpha u(0,t)^2+\frac12\beta u(L,t)^2
+      $$
+
+      满足$F(t_1)=F(0)$。它的每一项都不小于零。
+
+      （2）方程和两端的条件都是线性、齐次（homogeneous）的，两个解之差$w$也满足，初值都是$0$，所以$w$的$F(0)=0$，由（1），$F(t)=0$。每一项都不小于零，所以$\rho w_t^2$、$\tau w_x^2$的积分都是$0$，它们连续，处处为零；$\rho>0$、$\tau>0$，$w_t=w_x=0$，$w$是常数。它开始时是$0$，所以$w=0$。
+
+      （3）$\rho$是线密度，$\frac12\rho u_t^2$是单位长度的动能；$\tau$是张力（可以各处不同，如竖直挂着的绳子上面的张力大），$\frac12\tau u_x^2$是单位长度的弦被拉长而有的势能。弹性基底（elastic foundation）给单位长度的力是$-qu$，$\frac12qu^2$是它单位长度的势能。端点不计质量，左端的弦给它的力$\tau(0)u_x(0,t)$和弹簧给它的力$-\alpha u(0,t)$平衡，正是左端的条件，右端同理：$\alpha$、$\beta$是弹簧的劲度系数（spring constant），$\frac12\alpha u(0,t)^2$、$\frac12\beta u(L,t)^2$是两个弹簧的弹性势能；势能都以$u=0$时为零。
+  reference: |
+    （1）乘$u_t$，$\bigl[\frac12(\rho u_t^2+\tau u_x^2+qu^2)\bigr]_t=(\tau u_tu_x)_x$。积分，端点项$\tau u_tu_x\big|_0^L=-\beta uu_t(L)-\alpha uu_t(0)=-\bigl(\frac12\beta u(L,t)^2+\frac12\alpha u(0,t)^2\bigr)_t$，所以$F=\frac12\int_0^L(\rho u_t^2+\tau u_x^2+qu^2)\dd x+\frac12\alpha u(0,t)^2+\frac12\beta u(L,t)^2$不变。
+
+    （2）差$w$满足同样的齐次方程和端点条件，$F(0)=0$，$F(t)=0$，$w_t=w_x=0$，$w$是常数，开始时为$0$，$w=0$。
+
+    （3）动能、张力的势能、弹性基底的势能、两端弹簧的弹性势能（端点不计质量，弦的横向力和弹簧力平衡给出端点条件）。
+
+- id: p6
+  tier: hard
+  statement: |
+    $u$在整个平面上二阶偏导数连续，$u_{tt}=c^2u_{xx}$，$t=0$时在$[a,b]$上$u=u_t=0$。对$0\le t\le\frac{b-a}{2c}$，令$e(t)=\frac12\int_{a+ct}^{b-ct}\bigl(u_t^2+c^2u_x^2\bigr)\dd x$。
+
+    （1）求$e'(t)$，用$u_t$、$u_x$在$x=a+ct$和$x=b-ct$处的值写出来。
+
+    （2）证明$e'(t)\le0$。
+
+    （3）由此说出$u$在哪些点一定是$0$。和由达朗贝尔公式（d'Alembert's formula）得到的依赖区域（domain of dependence）比，这个证明没有用到什么？把方程换成$u_{tt}=c^2u_{xx}-qu$（$q>0$是常数），结论还成立吗？
+  hints:
+    - |
+      （1）积分限和被积函数都随$t$变：把下限、上限、被积函数里的$t$看成三个自变量，用多元的链式法则（chain rule）。（2）用$2|pq|\le p^2+q^2$。（3）$e$从多少开始？
+    - |
+      （1）记$\eta=\frac12(u_t^2+c^2u_x^2)$，$G(\alpha,\beta,t)=\int_\alpha^\beta\eta(x,t)\dd x$，则$e(t)=G(a+ct,b-ct,t)$。$G_\alpha$、$G_\beta$用微积分基本定理（fundamental theorem of calculus），$G_t$把求导移进积分号（见[含参变量积分](lesson:math.analysis.parameter-integrals#thm-leibniz-rule)），再用定理 1 证明里的$\eta_t=c^2(u_tu_x)_x$。（2）$|c^2u_tu_x|\le c\eta$。（3）换了方程，给$\eta$加上什么，$\eta_t$还是$c^2(u_tu_x)_x$？
+    - |
+      （1）记$\eta=\frac12(u_t^2+c^2u_x^2)$，$G(\alpha,\beta,t)=\int_\alpha^\beta\eta(x,t)\dd x$，则$e(t)=G(a+ct,b-ct,t)$。由微积分基本定理，$G_\beta=\eta(\beta,t)$，$G_\alpha=-\eta(\alpha,t)$；$\eta_t$连续，求导可以移进积分号，由定理 1 的证明，$G_t=\int_\alpha^\beta c^2(u_tu_x)_x\dd x=\bigl[c^2u_tu_x\bigr]_{x=\alpha}^{x=\beta}$。三个偏导数都连续，由多元的链式法则，$e'=cG_\alpha-cG_\beta+G_t$，即
+
+      $$
+      e'(t)=\bigl(c^2u_tu_x-c\eta\bigr)\Big|_{x=b-ct}-\bigl(c^2u_tu_x+c\eta\bigr)\Big|_{x=a+ct} .
+      $$
+
+      （2）由$2|u_t||cu_x|\le u_t^2+c^2u_x^2$，$|c^2u_tu_x|=c\,|u_t||cu_x|\le c\eta$。所以第一个括号不大于零，第二个括号不小于零，$e'(t)\le0$。
+
+      （3）$t=0$时在$[a,b]$上$u=0$，所以$u_x=0$，又$u_t=0$，$e(0)=0$。$e$不增又不小于零，$e(t)=0$，被积函数连续、不小于零，所以在三角形$a+ct\le x\le b-ct$、$0\le t\le\frac{b-a}{2c}$上$u_t=u_x=0$。三角形里任一点正下方的竖直线段也在三角形里，沿它$u_t=0$，下端$u=0$，所以三角形里处处$u=0$。
+
+      由叠加原理，两个解在$[a,b]$上的初值相同，它们在这个三角形里就相同，这正是依赖区域：三角形的两腰是特征线（characteristic curve）。这个证明没有用到解的公式，只用到方程和$|c^2u_tu_x|\le c\eta$。
+
+      结论对$u_{tt}=c^2u_{xx}-qu$也成立。取$\eta=\frac12(u_t^2+c^2u_x^2+qu^2)$，$\eta_t=u_t(c^2u_{xx}-qu)+c^2u_xu_{xt}+quu_t=c^2(u_tu_x)_x$，$|c^2u_tu_x|\le\frac c2(u_t^2+c^2u_x^2)\le c\eta$，上面三问的推导一步不改。它的解不再是达朗贝尔公式的样子，可扰动照样以不超过$c$的速度传开。
+  reference: |
+    （1）$\eta=\frac12(u_t^2+c^2u_x^2)$，$e'(t)=\bigl(c^2u_tu_x-c\eta\bigr)\big|_{x=b-ct}-\bigl(c^2u_tu_x+c\eta\bigr)\big|_{x=a+ct}$（微积分基本定理、链式法则、积分号下求导，$\eta_t=c^2(u_tu_x)_x$）。
+
+    （2）$|c^2u_tu_x|\le\frac c2(u_t^2+c^2u_x^2)=c\eta$，$e'\le0$。
+
+    （3）$e(0)=0$，$e\ge0$不增，$e\equiv0$，三角形$a+ct\le x\le b-ct$里$u_t=u_x=0$，沿竖直线段到底边，$u=0$。没有用解的公式。$u_{tt}=c^2u_{xx}-qu$：$\eta$加$\frac12qu^2$，$\eta_t=c^2(u_tu_x)_x$、$|c^2u_tu_x|\le c\eta$照旧，结论成立。
+
+- id: p7
+  tier: thinking
+  statement: |
+    能量方法用哪个积分，是挑出来的。
+
+    （1）对两端固定的弦，用$\frac12\int_0^Lw^2\dd x$代替$E$行不行？取$L=\pi$、$c=1$，看$w=\sin x\sin t$。
+
+    （2）对两端为$0$的:term[热方程]{id="math.pde.heat-equation"}$w_t=Dw_{xx}$（$D>0$，设下面用到的偏导数在$0\le x\le L$、$t\ge0$上都连续），用$\frac12\int_0^Lw_x^2\dd x$代替$I$行不行？由它能得出解的什么估计？
+
+    （3）还是两端为$0$的热方程，$k$是正整数。证明$\int_0^Lw^{2k}\dd x$不增；再用它证明：若$0\le x\le L$时$|w(x,0)|\le\delta$（$\delta>0$），则以后处处$|w(x,t)|\le\delta$。
+
+    （4）讲解只要求这个积分不小于零、不增，是$0$时推得出$w=0$。由（1）到（3）看，挑的时候还要看哪几点？
+  hints:
+    - |
+      （1）$t=0$时这个积分是多少，以后呢？（2）照定理 4 的证明，先求$\bigl(\frac12w_x^2\bigr)_t$。（3）$\bigl(w^{2k}\bigr)_t=2kw^{2k-1}w_t$。$k$很大时，$\int_0^Lw^{2k}\dd x$主要由$|w|$大的地方决定。
+    - |
+      （2）$w_xw_{xt}=(w_xw_t)_x-w_{xx}w_t$，两端$w_t$是多少？得出估计时照定理 3 的证明，由$\int_0^Lw_x^2\dd x$估计$|w|$。（3）$w^{2k-1}w_{xx}=(w^{2k-1}w_x)_x-(2k-1)w^{2k-2}w_x^2$。假设某时刻有一点$|w|>\delta$，在这一点附近的一小段上$|w|$也比$\delta$大，令$k\to\infty$。
+    - |
+      （1）不行。$w=\sin x\sin t$满足$w_{tt}=w_{xx}$，两端为$0$，$\frac12\int_0^\pi w^2\dd x=\frac\pi4\sin^2t$从$0$开始增大；它开始时是$0$，$w$却不恒为零。这个积分看不见初速度：弦的初值有位移和速度两样，只有一样是$0$时定不出$w=0$。
+
+      （2）行：$\bigl(\frac12w_x^2\bigr)_t=w_xw_{xt}=(w_xw_t)_x-w_{xx}w_t=(w_xw_t)_x-Dw_{xx}^2$。两端$w$恒为$0$，所以$w_t=0$，端点项是$0$，积分得$\frac12\int_0^Lw_x^2\dd x$不增。照定理 3 的证明，$|w(x,t)|\le\int_0^L|w_x|\dd x\le\sqrt{L\int_0^Lw_x^2\dd x}\le\sqrt{L\int_0^Lw_x(x,0)^2\dd x}$：初值的导数差得少，解就处处差得少。代价是要$w_{xt}$连续，比定理 4 要的光滑。
+
+      （3）$\bigl(w^{2k}\bigr)_t=2kw^{2k-1}w_t=2kDw^{2k-1}w_{xx}$，由乘积法则，它等于$2kD(w^{2k-1}w_x)_x-2k(2k-1)Dw^{2k-2}w_x^2$。后一项不大于零，端点处$w=0$，照定理 4 的证明积分，$\int_0^Lw^{2k}\dd x$不增。
+
+      假设某时刻$t_1$有一点$|w|>\delta$。$w(x,t_1)$连续，所以有$M>\delta$和一段长$\ell>0$的区间，在上面$|w(x,t_1)|\ge M$。于是$\ell M^{2k}\le\int_0^Lw(x,t_1)^{2k}\dd x\le\int_0^Lw(x,0)^{2k}\dd x\le L\delta^{2k}$，即$\bigl(\frac M\delta\bigr)^{2k}\le\frac L\ell$，对每个$k$都成立；可$\frac M\delta>1$，左边随$k$趋于无穷，矛盾。所以处处$|w(x,t)|\le\delta$：两个初值处处相差不超过$\delta$，两个解就处处相差不超过$\delta$，这正是[适定性](lesson:math.pde.well-posedness)一节的量法。
+
+      （4）一看它管不管得住全部的初值：开始时是$0$，要能说明初值全是$0$。弦的初值有两样，第（1）问的积分漏了初速度，所以开始时是$0$，以后却不保持为$0$。它是$0$时推不推得出$w=0$也要看清：$\int_0^Lw^2\dd x$、$\int_0^Lw^{2k}\dd x$直接就推得出，$E$和$\int_0^Lw_x^2\dd x$只含导数，差一个常数看不出来，要靠端点的条件。
+
+      二看它量的是哪一种大小：$\int_0^Lw^2\dd x$量的是总体，个别地方可以差得多；$\int_0^Lw_x^2\dd x$管住导数，$\int_0^Lw^{2k}\dd x$令$k\to\infty$管住最大值，都能得出处处差得少。三看它要解有多光滑、端点条件合不合用：第（2）问比定理 4 多要$w_{xt}$连续，端点上多出来的$w_xw_t$也要管得住。
+  reference: |
+    （1）不行：$\frac12\int_0^\pi w^2\dd x=\frac\pi4\sin^2t$从$0$增大，开始时是$0$而$w\not\equiv0$；它不含速度。
+
+    （2）行：$\bigl(\frac12w_x^2\bigr)_t=(w_xw_t)_x-Dw_{xx}^2$，端点$w_t=0$，不增；$|w|\le\sqrt{L\int w_x^2}\le\sqrt{L\int w_x(x,0)^2}$。要$w_{xt}$连续。
+
+    （3）$(w^{2k})_t=2kD(w^{2k-1}w_x)_x-2k(2k-1)Dw^{2k-2}w_x^2$，端点$w=0$，$\int w^{2k}$不增。若$|w(x,t_1)|\ge M>\delta$在长$\ell$的一段上成立，$\ell M^{2k}\le L\delta^{2k}$，$(M/\delta)^{2k}\le L/\ell$对一切$k$成立，矛盾。
+
+    （4）开始时为$0$要等于说初值全为$0$（波动方程两样初值都要管住）；为$0$时推得出$w=0$（$E$、$\int w_x^2$要靠端点的条件）；量的是想要的那种大小（平方积分、导数、最大值）；需要的光滑性和端点条件也不同。
+
+- id: p8
+  tier: thinking
+  statement: |
+    两端固定的弦，每一点还受到和位移的三次方成正比的回复力（restoring force）：$u_{tt}=u_{xx}-u^3$（$0<x<L$），$u(0,t)=u(L,t)=0$。设解在$0\le x\le L$、$t\ge0$上二阶偏导数连续。
+
+    （1）找一个不小于零、不随时间变的能量。
+
+    （2）设$u_1$、$u_2$是初值相同的两个解。照定理 2 的证明做，断在哪一步？第（1）问的能量能直接推出$u_1=u_2$吗？
+
+    （3）取$t_1>0$。两个解在$0\le x\le L$、$0\le t\le t_1$上连续，所以都有界，设$|u_1|\le K$、$|u_2|\le K$。记$w=u_1-u_2$，$E_w(t)=\frac12\int_0^L\bigl(w_t^2+w_x^2\bigr)\dd x$。证明有常数$C$，使$0\le t\le t_1$时$E_w'\le CE_w$，并由此证明$w=0$。
+
+    （4）和讲解里的能量方法比，（3）放宽了哪一条？为什么放宽以后还能证出唯一？
+  hints:
+    - |
+      （1）方程两边乘$u_t$。（2）$w$满足什么方程？（3）先写出$w_{tt}-w_{xx}$，再照定理 1 求$E_w'$，用$|pq|\le\frac12(p^2+q^2)$和定理 3 证明里的估计。（4）比较「不增」和$E_w'\le CE_w$。
+    - |
+      （2）（3）$u_1^3-u_2^3=Qw$，$Q=u_1^2+u_1u_2+u_2^2$，所以$w_{tt}=w_{xx}-Qw$，$|Q|\le3K^2$。求$E_w'$时把求导移进积分号（见[含参变量积分](lesson:math.analysis.parameter-integrals#thm-leibniz-rule)），$E_w'=-\int_0^LQww_t\dd x$；再由$\int_0^Lw^2\dd x\le L^2\int_0^Lw_x^2\dd x$估计。得到$E_w'\le CE_w$以后，看$e^{-Ct}E_w$的导数。
+    - |
+      （1）乘$u_t$，$u_tu_{tt}=u_tu_{xx}-u^3u_t$。照定理 1 的证明，$\bigl[\frac12u_t^2+\frac12u_x^2+\frac14u^4\bigr]_t=(u_tu_x)_x$，两端$u_t=0$，所以$\frac12\int_0^L\bigl(u_t^2+u_x^2+\frac12u^4\bigr)\dd x$不变，它不小于零。
+
+      （2）断在「差也满足齐次的波动方程」：$w_{tt}=w_{xx}-(u_1^3-u_2^3)$，方程不是线性的，叠加原理用不上，没有理由说$w$的能量不变。第（1）问的能量对每个解各自不变，初值相同的两个解能量也相同，可能量相同推不出解相同：$u$和$-u$都是解，能量就一样。
+
+      （3）$u_1^3-u_2^3=Qw$，$Q=u_1^2+u_1u_2+u_2^2$，$|Q|\le3K^2$，所以$w_{tt}-w_{xx}=-Qw$。被积函数对$t$的偏导数连续，求导可以移进积分号，
+
+      $$
+      E_w'=\int_0^L\bigl(w_tw_{tt}+w_xw_{xt}\bigr)\dd x=\int_0^L\bigl[(w_tw_x)_x+w_t(w_{tt}-w_{xx})\bigr]\dd x .
+      $$
+
+      两端$w_t=0$，所以$E_w'=-\int_0^LQww_t\dd x$，绝对值不超过$3K^2\int_0^L|w||w_t|\dd x\le\frac32K^2\int_0^L(w^2+w_t^2)\dd x$。照定理 3 的证明，$w(x,t)^2\le L\int_0^Lw_x^2\dd x$，对$x$积分得$\int_0^Lw^2\dd x\le L^2\int_0^Lw_x^2\dd x\le2L^2E_w$；又$\int_0^Lw_t^2\dd x\le2E_w$。所以$E_w'\le CE_w$，$C=3K^2(1+L^2)$。
+
+      于是$\bigl(e^{-Ct}E_w\bigr)'=e^{-Ct}(E_w'-CE_w)\le0$，$e^{-Ct}E_w$从$0$开始、不增、不小于零，一直是$0$。$E_w=0$，照定理 2 的证明，$w=0$；$t_1$任取，所以解唯一。
+
+      （4）放宽的是「不增」：只要$E_w'\le CE_w$，即增长得不比指数快。从$0$开始的量，增长的快慢又受它自己的大小限制，就没有东西可以长起来；$e^{-Ct}E_w$才是那个不增的量。初值不同时$E_w(t)\le E_w(0)e^{Ct}$，$C$里的$K$由初值就定得出（照定理 3 的证明，$u_i^2$不超过第（1）问的能量的$2L$倍），所以在有限的时间里还能得出连续依赖，只是界随时间变大。能量方法不只管线性方程。
+  reference: |
+    （1）$\frac12\int_0^L\bigl(u_t^2+u_x^2+\frac12u^4\bigr)\dd x$（乘$u_t$，端点$u_t=0$）。
+
+    （2）断在差满足齐次线性方程：$w_{tt}=w_{xx}-(u_1^3-u_2^3)$，没有叠加原理。能量相同推不出解相同（$u$和$-u$）。
+
+    （3）$u_1^3-u_2^3=Qw$，$|Q|\le3K^2$。$E_w'=-\int_0^LQww_t\dd x\le\frac32K^2\int_0^L(w^2+w_t^2)\dd x\le3K^2(1+L^2)E_w$（$\int w^2\le L^2\int w_x^2\le2L^2E_w$，$\int w_t^2\le2E_w$）。$(e^{-Ct}E_w)'\le0$，$E_w(0)=0$，$E_w\equiv0$，$w=0$。
+
+    （4）「不增」放宽成$E_w'\le CE_w$（增长不快于指数），$e^{-Ct}E_w$不增；有限时间里还有连续依赖$E_w(t)\le E_w(0)e^{Ct}$（$u_i^2$不超过（1）的能量的$2L$倍，所以$K$由初值定得出）。

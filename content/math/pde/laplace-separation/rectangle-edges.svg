@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 326" width="640" height="326" font-size="14">
+  <!-- 左下：矩形 0 < x < a、0 < y < b，px = 64 + 220x/a，py = 284 − 140y/b（b/a = 140/220），上边画粗线。
+       上：sin(nπx/a)，和矩形左右对齐，横轴在 py = 70，振幅 28 像素。
+       右：sinh(nπy/a)/sinh(nπb/a)，和矩形上下对齐，px = 392 + 140 × 值。n = 1 蓝，n = 2 绿。 -->
+  <g stroke="currentColor" stroke-width="1" stroke-opacity="0.45" stroke-dasharray="4 4" fill="none">
+    <line x1="64" y1="36" x2="64" y2="140" />
+    <line x1="284" y1="36" x2="284" y2="140" />
+    <line x1="288" y1="144" x2="392" y2="144" />
+    <line x1="288" y1="284" x2="392" y2="284" />
+  </g>
+  <g stroke="currentColor" stroke-width="1" stroke-opacity="0.45" fill="none">
+    <line x1="64" y1="70" x2="284" y2="70" />
+    <line x1="392" y1="144" x2="392" y2="284" />
+    <line x1="392" y1="144" x2="532" y2="144" />
+    <line x1="392" y1="284" x2="532" y2="284" />
+  </g>
+  <g stroke="currentColor" fill="none">
+    <path d="M 64 144 L 64 284 L 284 284 L 284 144" stroke-width="1.8" />
+    <line x1="62" y1="144" x2="286" y2="144" stroke-width="5" />
+  </g>
+  <g style="stroke: var(--accent, #2563eb)" stroke-width="2" fill="none" stroke-linejoin="round">
+    <path d="M 64.0 70.0 L 69.0 68.0 L 74.0 66.0 L 79.0 64.0 L 84.0 62.1 L 89.0 60.2 L 94.0 58.4 L 99.0 56.6 L 104.0 54.9 L 109.0 53.2 L 114.0 51.7 L 119.0 50.2 L 124.0 48.8 L 129.0 47.6 L 134.0 46.4 L 139.0 45.4 L 144.0 44.5 L 149.0 43.8 L 154.0 43.1 L 159.0 42.6 L 164.0 42.3 L 169.0 42.1 L 174.0 42.0 L 179.0 42.1 L 184.0 42.3 L 189.0 42.6 L 194.0 43.1 L 199.0 43.8 L 204.0 44.5 L 209.0 45.4 L 214.0 46.4 L 219.0 47.6 L 224.0 48.8 L 229.0 50.2 L 234.0 51.7 L 239.0 53.2 L 244.0 54.9 L 249.0 56.6 L 254.0 58.4 L 259.0 60.2 L 264.0 62.1 L 269.0 64.0 L 274.0 66.0 L 279.0 68.0 L 284.0 70.0" />
+    <path d="M 392.0 284.0 L 393.8 280.8 L 395.5 277.6 L 397.3 274.5 L 399.1 271.3 L 400.9 268.1 L 402.7 264.9 L 404.5 261.7 L 406.4 258.5 L 408.2 255.4 L 410.2 252.2 L 412.1 249.0 L 414.1 245.8 L 416.2 242.6 L 418.3 239.5 L 420.4 236.3 L 422.6 233.1 L 424.9 229.9 L 427.2 226.7 L 429.7 223.5 L 432.1 220.4 L 434.7 217.2 L 437.4 214.0 L 440.1 210.8 L 443.0 207.6 L 445.9 204.5 L 449.0 201.3 L 452.2 198.1 L 455.5 194.9 L 459.0 191.7 L 462.6 188.5 L 466.3 185.4 L 470.2 182.2 L 474.2 179.0 L 478.4 175.8 L 482.8 172.6 L 487.4 169.5 L 492.2 166.3 L 497.1 163.1 L 502.3 159.9 L 507.8 156.7 L 513.4 153.5 L 519.4 150.4 L 525.5 147.2 L 532.0 144.0" />
+    <line x1="440" y1="70" x2="464" y2="70" />
+  </g>
+  <g style="stroke: var(--good, #059669)" stroke-width="2" fill="none" stroke-linejoin="round">
+    <path d="M 64.0 70.0 L 69.0 66.0 L 74.0 62.1 L 79.0 58.4 L 84.0 54.9 L 89.0 51.7 L 94.0 48.8 L 99.0 46.4 L 104.0 44.5 L 109.0 43.1 L 114.0 42.3 L 119.0 42.0 L 124.0 42.3 L 129.0 43.1 L 134.0 44.5 L 139.0 46.4 L 144.0 48.8 L 149.0 51.7 L 154.0 54.9 L 159.0 58.4 L 164.0 62.1 L 169.0 66.0 L 174.0 70.0 L 179.0 74.0 L 184.0 77.9 L 189.0 81.6 L 194.0 85.1 L 199.0 88.3 L 204.0 91.2 L 209.0 93.6 L 214.0 95.5 L 219.0 96.9 L 224.0 97.7 L 229.0 98.0 L 234.0 97.7 L 239.0 96.9 L 244.0 95.5 L 249.0 93.6 L 254.0 91.2 L 259.0 88.3 L 264.0 85.1 L 269.0 81.6 L 274.0 77.9 L 279.0 74.0 L 284.0 70.0" />
+    <path d="M 392.0 284.0 L 392.5 280.8 L 392.9 277.6 L 393.4 274.5 L 393.9 271.3 L 394.4 268.1 L 394.9 264.9 L 395.5 261.7 L 396.1 258.5 L 396.7 255.4 L 397.3 252.2 L 398.0 249.0 L 398.8 245.8 L 399.6 242.6 L 400.4 239.5 L 401.4 236.3 L 402.4 233.1 L 403.5 229.9 L 404.7 226.7 L 406.0 223.5 L 407.4 220.4 L 408.9 217.2 L 410.6 214.0 L 412.5 210.8 L 414.5 207.6 L 416.6 204.5 L 419.0 201.3 L 421.7 198.1 L 424.5 194.9 L 427.6 191.7 L 431.1 188.5 L 434.8 185.4 L 438.9 182.2 L 443.4 179.0 L 448.3 175.8 L 453.7 172.6 L 459.6 169.5 L 466.0 166.3 L 473.1 163.1 L 480.8 159.9 L 489.3 156.7 L 498.6 153.5 L 508.7 150.4 L 519.8 147.2 L 532.0 144.0" />
+    <line x1="530" y1="70" x2="554" y2="70" />
+  </g>
+  <g fill="currentColor" font-size="13">
+    <text x="174" y="130" text-anchor="middle" font-size="14"><tspan font-style="italic">u</tspan> = <tspan font-style="italic">g</tspan>(<tspan font-style="italic">x</tspan>)</text>
+    <text x="54" y="219" text-anchor="end" font-size="14"><tspan font-style="italic">u</tspan> = 0</text>
+    <text x="296" y="219" font-size="14"><tspan font-style="italic">u</tspan> = 0</text>
+    <text x="174" y="306" text-anchor="middle" font-size="14"><tspan font-style="italic">u</tspan> = 0</text>
+    <text x="174" y="219" text-anchor="middle" font-size="14">Δ<tspan font-style="italic">u</tspan> = 0</text>
+    <text x="64" y="306" text-anchor="middle">0</text>
+    <text x="284" y="306" text-anchor="middle" font-style="italic">a</text>
+    <text x="50" y="149" text-anchor="end" font-style="italic">b</text>
+    <text x="304" y="60" font-size="14"><tspan font-style="italic">x</tspan> 方向</text>
+    <text x="304" y="84">sin(<tspan font-style="italic">nπx</tspan>/<tspan font-style="italic">a</tspan>)</text>
+    <text x="472" y="75"><tspan font-style="italic">n</tspan> = 1</text>
+    <text x="562" y="75"><tspan font-style="italic">n</tspan> = 2</text>
+    <text x="392" y="134" text-anchor="middle">0</text>
+    <text x="532" y="134" text-anchor="middle">1</text>
+    <text x="546" y="149"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">b</tspan></text>
+    <text x="546" y="289"><tspan font-style="italic">y</tspan> = 0</text>
+    <text x="392" y="314" font-size="14"><tspan font-style="italic">y</tspan> 方向<tspan dx="8" font-size="13">sinh(<tspan font-style="italic">nπy</tspan>/<tspan font-style="italic">a</tspan>) / sinh(<tspan font-style="italic">nπb</tspan>/<tspan font-style="italic">a</tspan>)</tspan></text>
+  </g>
+</svg>

@@ -1,0 +1,216 @@
+- id: p1
+  tier: easy
+  statement: |
+    把$y''+2xy'+\lambda y=0$写成$-(p\,y')'+q\,y=\lambda w\,y$的样子，取$p(0)=1$。求:term[权函数]{id="math.pde.weight-function"}$w$在$x=1$处的值。
+  answer:
+    type: number
+    value: exp(1)
+  hints:
+    - |
+      乘上一个函数$p$，要使$p\,y''+2xp\,y'$正好是$(p\,y')'$，$p$要满足什么？
+    - |
+      $(p\,y')'=p\,y''+p'y'$，所以要$p'=2xp$；由$p(0)=1$，$p=e^{x^2}$。这时乘着$\lambda$的是什么函数？
+    - |
+      $p=e^{x^2}$，方程化成$-\bigl(e^{x^2}y'\bigr)'=\lambda e^{x^2}y$，:term[权函数]{id="math.pde.weight-function"}是$w=e^{x^2}$，在$x=1$处是$e\approx2.718$。
+  solution: |
+    取$p$使$p'=2xp$、$p(0)=1$，即$p=e^{x^2}$。方程两边乘$p$，$p\,y''+2xp\,y'=(p\,y')'$，化成$-\bigl(e^{x^2}y'\bigr)'=\lambda e^{x^2}y$，所以$q=0$、$w=e^{x^2}$，$w(1)=e\approx2.718$。
+
+- id: p2
+  tier: easy
+  statement: |
+    下列说法中，正确的有哪些？（C、E 说的是:term[斯图姆-刘维尔问题]{id="math.pde.sturm-liouville-problem"}$-(p\,y')'+q\,y=\lambda w\,y$。）
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        $(1+x)y''+y'+\lambda y=0$（$0\le x\le1$）可以写成$-\bigl((1+x)y'\bigr)'=\lambda y$，:term[权函数]{id="math.pde.weight-function"}是$1$
+      - |
+        $-\bigl((1+x^2)y'\bigr)'+xy=\lambda y$（$0\le x\le1$）、$y'(0)=0$、$y(1)+2y'(1)=0$的属于不同特征值的特征函数$y$、$z$满足$\int_0^1yz\,\dd x=0$
+      - |
+        把$q$换成$q+w$，$p$、$w$和两端的条件不变，特征函数和特征值都不变
+      - |
+        $x^2y''+xy'+\lambda y=0$（$x>0$）写成:term[斯图姆-刘维尔形式]{id="math.pde.sturm-liouville-problem"}，取$p=x$，:term[权函数]{id="math.pde.weight-function"}是$x$
+      - |
+        把$w$换成$2w$，$p$、$q$和两端的条件不变，特征函数不变，每个特征值变成原来的一半
+    value: [1, 2, 5]
+  hints:
+    - |
+      写成$-(p\,y')'+q\,y=\lambda w\,y$以后，:term[权函数]{id="math.pde.weight-function"}就是乘在$\lambda y$上的那个函数，$p$、$q$不进权。A、D 先把方程写成这个样子；B 用定理 3；C、E 看换了以后的方程能不能改写成原来方程的样子。
+    - |
+      A：$\bigl((1+x)y'\bigr)'=(1+x)y''+y'$。B：$p=1+x^2$、$q=x$、$w=1$，两端的条件各管一端。
+
+      C：$-(p\,y')'+(q+w)y=\lambda w\,y$，把$w\,y$移到右边。D：方程两边先除以$x$。E：$\lambda w=\frac\lambda2\cdot2w$。
+    - |
+      A：$p=1+x$，乘在$\lambda y$上的是$1$，权函数是$1$，对。B：定理 3 的权函数是$w=1$，$p$、$q$不进权，结论就是$\int_0^1yz\,\dd x=0$，对。C：换成$q+w$后，方程是$-(p\,y')'+q\,y=(\lambda-1)w\,y$，特征函数不变，可每个特征值都加了$1$，不对。
+
+      D：除以$x$得$xy''+y'+\frac\lambda xy=0$，即$-(x\,y')'=\lambda\frac1xy$，权函数是$\frac1x$，不对。E：$-(p\,y')'+q\,y=\lambda w\,y=\frac\lambda2\cdot(2w)y$，对。选 A、B、E。
+  solution: |
+    A：$\bigl((1+x)y'\bigr)'=(1+x)y''+y'$，方程就是$-\bigl((1+x)y'\bigr)'=\lambda y$，乘在$\lambda y$上的是$1$，权函数是$1$，对。B：两端的条件各管一端，是正则的斯图姆-刘维尔问题，$w=1$，由定理 3，属于不同特征值的特征函数按权$1$正交；$p=1+x^2$、$q=x$不进权，对。C：$-(p\,y')'+(q+w)y=\lambda w\,y$就是$-(p\,y')'+q\,y=(\lambda-1)w\,y$，所以特征函数不变，每个特征值都加了$1$，不对。
+
+    D：两边除以$x$，得$xy''+y'+\frac\lambda xy=0$，即$-(x\,y')'=\lambda\frac1xy$，取$p=x$，权函数是$\frac1x$，不对。E：特征函数满足$-(p\,y')'+q\,y=\lambda w\,y=\frac\lambda2\cdot(2w)\,y$，换成$2w$以后还是同一个$y$，特征值是$\frac\lambda2$，对。选 A、B、E。
+
+- id: p3
+  tier: medium
+  statement: |
+    求:term[边值问题]{id="math.pde.boundary-value-problem"}（boundary value problem）$x^2y''+xy'+\lambda y=0$（$1\le x\le e^2$）、$y(1)=y(e^2)=0$的第三小的:term[特征值]{id="math.pde.eigenvalue"}。
+  answer:
+    type: number
+    value: 9*pi^2/4
+  hints:
+    - |
+      方程的系数是$x$的幂，试一试把$\ln x$当新的自变量。
+    - |
+      令$x=e^t$，由[常系数齐次线性方程](lesson:math.ode.constant-coefficients)第 6 题的办法，方程化成$\ddot y+\lambda y=0$（点表示对$t$求导）；$x$从$1$到$e^2$时，$t$从$0$到$2$，两端仍为零。
+    - |
+      $\ddot y+\lambda y=0$、$t=0$和$t=2$处$y=0$，是[分离变量法](lesson:math.pde.separation-of-variables#def-eigen)一节$L=2$的情形，:term[特征值]{id="math.pde.eigenvalue"}是$\bigl(\frac{n\pi}2\bigr)^2$（$n=1,2,\dots$）。第三小的是$n=3$时的$\frac{9\pi^2}4\approx22.21$。
+  solution: |
+    令$x=e^t$，$\dot y=xy'$，$\ddot y=x^2y''+xy'$，方程化成$\ddot y+\lambda y=0$（点表示对$t$求导，见[常系数齐次线性方程](lesson:math.ode.constant-coefficients)第 6 题），$0\le t\le2$，两端$y=0$。$\lambda\le0$时只有零解；$\lambda>0$时$y=\sin\sqrt\lambda\,t$（乘常数），$\sin2\sqrt\lambda=0$，$\lambda=\bigl(\frac{n\pi}2\bigr)^2$（$n=1,2,\dots$），第三小的是$\frac{9\pi^2}4\approx22.21$。
+
+    写成斯图姆-刘维尔形式是$-(x\,y')'=\lambda\frac1xy$，权函数是$\frac1x$；由定理 3，特征函数$\sin\frac{n\pi\ln x}2$两两按权$\frac1x$正交。
+
+- id: p4
+  tier: medium
+  statement: |
+    求边值问题$-y''=\lambda y$（$0<x<1$）、$y'(0)=0$、$y'(1)+y(1)=0$的最小的:term[特征值]{id="math.pde.eigenvalue"}，结果保留三位有效数字。
+  answer:
+    type: number
+    value: 0.7401738844
+  tolerance: { rel: 5.0e-3 }
+  hints:
+    - |
+      左端绝热、右端散热（$h=1$）。照例 1 按$\lambda$的符号讨论，$\lambda=\mu^2>0$时，满足$y'(0)=0$的解是什么？
+    - |
+      $\lambda=0$时$y=1$，$y'(1)+y(1)=1\ne0$；$\lambda=-k^2<0$时$y=e^{kx}+e^{-kx}$，$y'(1)+y(1)=k(e^k-e^{-k})+e^k+e^{-k}>0$，都不是特征值。$\lambda=\mu^2>0$时$y=\cos\mu x$（乘常数），右端给出$\cos\mu=\mu\sin\mu$，即$\mu\tan\mu=1$。
+    - |
+      $0<\mu<\frac\pi2$时$\mu\tan\mu$从$0$增到$+\infty$，最小的正根就在这里。$\mu=0.8603$时$\mu\tan\mu-1\approx-0.0001$，$\mu=0.8604$时约$0.0002$，所以$\mu\approx0.8603$，最小的特征值是$\mu^2\approx0.740$。
+  solution: |
+    $\lambda=0$时$y=1$，$y'(1)+y(1)=1\ne0$；$\lambda=-k^2$（$k>0$）时$y=e^{kx}+e^{-kx}$，$y'(1)+y(1)=k(e^k-e^{-k})+e^k+e^{-k}>0$，都不是特征值。$\lambda=\mu^2$（$\mu>0$）时$y=\cos\mu x$（乘常数），$y'(1)+y(1)=\cos\mu-\mu\sin\mu=0$，即$\mu\tan\mu=1$。
+
+    $0<\mu<\frac\pi2$时左边从$0$增到$+\infty$，恰有一个根，用二分法（bisection method）得$\mu\approx0.8603$；后面的根都更大。所以最小的特征值是$\mu^2\approx0.740$，每个特征值都大于$0$，这和右端散热、左端绝热的杆最后会凉到零度是一致的。
+
+- id: p5
+  tier: hard
+  statement: |
+    考虑正则的:term[斯图姆-刘维尔问题]{id="math.pde.sturm-liouville-problem"}：$-(p\,y')'+q\,y=\lambda w\,y$，两端各有一个齐次的边界条件。
+
+    （1）证明属于同一个:term[特征值]{id="math.pde.eigenvalue"}的（实的）:term[特征函数]{id="math.pde.eigenfunction"}$y$、$z$只差一个常数倍。
+
+    （2）设$q\ge0$，每一端的条件是$y=0$、$y'=0$或散热中的一种，散热是右端$y'+hy=0$、左端$-y'+hy=0$（$h>0$，两端的$h$可以不同）。证明特征值都不小于零。什么时候$0$是特征值？
+
+    （3）在（2）里$0$是特征值的情形，$0$对应的特征函数是什么？别的特征函数和它按权$w$正交，说的是什么？在不均匀的杆$c\rho\,u_t=(\kappa u_x)_x$里，$0$对应的乘积解是什么样的温度分布？
+  hints:
+    - |
+      （1）$y$、$z$满足同一个二阶线性方程（second-order linear equation），看它们的朗斯基行列式（Wronskian）$yz'-y'z$在$x=a$处等于多少。（2）方程两边乘$y$再积分，把$(p\,y')'$分部积分。（3）用（2）的结论。
+    - |
+      （1）方程写成$y''+\frac{p'}py'+\frac{\lambda w-q}py=0$，系数连续；$\alpha_1y+\alpha_2y'=0$、$\alpha_1z+\alpha_2z'=0$在$x=a$处给出$yz'-y'z=0$。（2）$\lambda\int_a^bw\,y^2\dd x=\int_a^b\bigl(p\,y'^2+q\,y^2\bigr)\dd x-\bigl[p\,y\,y'\bigr]_a^b$，逐端看$-\bigl[p\,y\,y'\bigr]_a^b$里两项的符号。（3）看（2）里的等号怎样才成立。
+    - |
+      （1）$y$、$z$满足$y''+\frac{p'}py'+\frac{\lambda w-q}py=0$，$p>0$，系数在$[a,b]$上连续。在$x=a$，不全为零的$\alpha_1$、$\alpha_2$满足$\alpha_1y+\alpha_2y'=0$、$\alpha_1z+\alpha_2z'=0$，所以$yz'-y'z=0$，朗斯基行列式$W$在$a$处是$0$。由阿贝尔公式（Abel's formula，见[二阶线性方程的解的结构](lesson:math.ode.second-order-linear#thm-abel)），$W$在$[a,b]$上处处为零，$y$、$z$线性相关（linearly dependent）；两者都不恒为零，所以$z$是$y$的非零常数倍。
+
+      （2）由定理 2，$\lambda$是实数，$y$取实函数。方程两边乘$y$，在$[a,b]$上积分，$-(p\,y')'y$分部积分，得$\lambda\int_a^bw\,y^2\dd x=\int_a^b\bigl(p\,y'^2+q\,y^2\bigr)\dd x-p(b)y(b)y'(b)+p(a)y(a)y'(a)$。右端$y(b)=0$或$y'(b)=0$时$-p(b)y(b)y'(b)=0$，散热时$y'(b)=-hy(b)$，这一项是$hp(b)y(b)^2\ge0$；左端前两种也是$0$，散热时$y'(a)=hy(a)$，这一项是$hp(a)y(a)^2\ge0$。所以右边不小于零，$\int_a^bw\,y^2\dd x>0$，$\lambda\ge0$。
+
+      $\lambda=0$要右边的各项都是$0$：$p\,y'^2$连续、不小于零，积分为$0$，$y'\equiv0$，$y$是不为零的常数$C$；$q\,C^2$的积分为$0$，$q\equiv0$；散热那一端的项$hp\,C^2>0$，不行；$y=0$的那一端也不行。所以只有$q\equiv0$、两端都是$y'=0$时$0$才是特征值，这时$y=1$确实满足方程和两端的条件。
+
+      （3）由（2），$0$对应的特征函数是常数，取$1$。属于别的特征值的特征函数$y_n$和它按权$w$正交，就是$\int_a^bw\,y_n\dd x=0$：$y_n$按权$w$的加权平均是零。乘积解是$X=1$、$T$为常数，是处处相同、不随时间变的温度分布；两端绝热，热量出不去。$y_n$的乘积解$e^{-\lambda_nt}y_n$（$\lambda_n>0$）对$\int_a^bc\rho\,u\,\dd x$没有贡献（$w=c\rho$），也会衰减掉，所以总热量只由常数那一项给出，始终不变。
+  reference: |
+    （1）标准形式$y''+\frac{p'}py'+\frac{\lambda w-q}py=0$系数连续。$x=a$处同一组不全为零的$\alpha_1$、$\alpha_2$给出$W(a)=0$，阿贝尔公式给出$W\equiv0$，线性相关。
+
+    （2）$\lambda\int wy^2=\int(py'^2+qy^2)-p(b)y(b)y'(b)+p(a)y(a)y'(a)$；散热端$y'(b)=-hy(b)$、$y'(a)=hy(a)$给出$hp\,y^2\ge0$，其余端为$0$，所以$\lambda\ge0$。等号要$y'\equiv0$、$q\equiv0$、没有散热端、没有$y=0$的端，即$q\equiv0$且两端$y'=0$。
+
+    （3）特征函数$1$；$\langle y_n,1\rangle_w=\int wy_n=0$是加权平均为零；$0$对应的乘积解是均匀、不变的温度，两端绝热，总热量守恒。
+
+- id: p6
+  tier: hard
+  statement: |
+    边界条件不一定各管一端。在$[0,2\pi]$上考虑$-y''=\lambda y$，条件是周期的（periodic）：$y(0)=y(2\pi)$，$y'(0)=y'(2\pi)$。
+
+    （1）设$y$、$z$有连续的二阶导数，都满足这两个条件。证明$\int_0^{2\pi}(-y'')z\,\dd x=\int_0^{2\pi}y\,(-z'')\,\dd x$，所以定理 1–3 在这里照样成立。
+
+    （2）求:term[特征值]{id="math.pde.eigenvalue"}和:term[特征函数]{id="math.pde.eigenfunction"}，并和[傅里叶级数](lesson:math.analysis.fourier-series)一节对照：三角函数的正交现在可以怎样得到？
+
+    （3）在（2）里，有的特征值有两个线性无关（linearly independent）的特征函数，为什么不违反第 5 题（1）？
+
+    （4）条件换成$y(0)=-y(2\pi)$、$y'(0)=-y'(2\pi)$呢？求特征值，每个特征值有几个线性无关的特征函数？
+  hints:
+    - |
+      （1）照定理 1 的证明，边界项是$\bigl[y'z-yz'\bigr]_0^{2\pi}$。（2）按$\lambda$的符号分三种情形，$\lambda=\mu^2$时$y=C_1\cos\mu x+C_2\sin\mu x$。（3）第 5 题（1）里，哪一步用到了「两端各管一个条件」？（4）做法同（2）。
+    - |
+      （1）周期的条件使$y'z-yz'$在两端的值相同。（2）$\mu>0$时两个条件化成$C_1(1-\cos2\pi\mu)-C_2\sin2\pi\mu=0$、$C_1\sin2\pi\mu+C_2(1-\cos2\pi\mu)=0$，要有不全为零的解，系数行列式$2(1-\cos2\pi\mu)$必须是$0$。（4）把$1-\cos$换成$1+\cos$。
+    - |
+      （1）由乘积的求导法则，$(y')'z-y(z')'=(y'z-yz')'$，所以两边之差是$-\bigl[y'z-yz'\bigr]_0^{2\pi}$。$y(2\pi)=y(0)$、$y'(2\pi)=y'(0)$，$z$也一样，$y'z-yz'$在$2\pi$和$0$处的值相等，差是$0$。定理 2、3 只用到定理 1、$w>0$和共轭也满足条件，都成立。
+
+      （2）$\lambda=0$：$y=C_1+C_2x$，$y(0)=y(2\pi)$给出$C_2=0$，$y=1$。$\lambda=-k^2<0$：$y=C_1e^{kx}+C_2e^{-kx}$，两个条件给出$C_1(1-e^{2\pi k})=0$、$C_2(1-e^{-2\pi k})=0$，只有零解。$\lambda=\mu^2$（$\mu>0$）：$y=C_1\cos\mu x+C_2\sin\mu x$，两个条件化成$C_1(1-\cos2\pi\mu)-C_2\sin2\pi\mu=0$、$C_1\sin2\pi\mu+C_2(1-\cos2\pi\mu)=0$，系数行列式是$2(1-\cos2\pi\mu)$，它为零即$\mu=n$（$n=1,2,\dots$）时才有不全为零的解，这时$C_1$、$C_2$任意。
+
+      所以特征值是$n^2$（$n=0,1,2,\dots$），特征函数是$1$、$\cos nx$、$\sin nx$，正是傅里叶级数（Fourier series）里的三角函数。属于不同特征值的两两正交，由定理 3 直接得出，不用逐个算积分；属于同一个$n^2$的$\cos nx$和$\sin nx$，定理 3 管不到，它们的正交要另外验证。
+
+      （3）第 5 题（1）用到：两个特征函数在$x=a$这一端满足同一个条件$\alpha_1y+\alpha_2y'=0$，所以朗斯基行列式在$a$处是$0$。周期的条件把两端连在一起，没有哪一个条件只涉及$x=0$一端，$y$、$z$在$0$处的值和导数可以是任意的，朗斯基行列式不必为零。例如$\cos nx$、$\sin nx$的朗斯基行列式是$n$，不为零。
+
+      （4）$\lambda=0$：$C_1+C_1+2\pi C_2=0$、$C_2=-C_2$，只有零解。$\lambda=-k^2$时$C_1(1+e^{2\pi k})=0$、$C_2(1+e^{-2\pi k})=0$，也只有零解。$\lambda=\mu^2$：要$2(1+\cos2\pi\mu)=0$，$2\pi\mu=(2n-1)\pi$，特征值是$\bigl(n-\frac12\bigr)^2$（$n=1,2,\dots$），$C_1$、$C_2$任意，每个特征值有两个线性无关的特征函数$\cos(n-\frac12)x$、$\sin(n-\frac12)x$。$y'z-yz'$的两端的值也相等（两个负号相乘），定理 1–3 同样成立。
+  reference: |
+    （1）边界项$\bigl[y'z-yz'\bigr]_0^{2\pi}$由周期性为$0$，于是对称；定理 2、3 只用对称、$w>0$和取共轭仍满足条件。
+
+    （2）$\lambda<0$无，$\lambda=0$：$y=1$，$\lambda=\mu^2$：行列式$2(1-\cos2\pi\mu)=0$，$\mu=n$，特征函数$\cos nx$、$\sin nx$。正交由定理 3 给出；同一$n$的$\cos nx$、$\sin nx$另验。
+
+    （3）第 5 题（1）用到同一端处两个特征函数满足同一条件，$W(a)=0$；周期条件不在一端给出条件，$W(0)=n\ne0$。
+
+    （4）$\lambda=\bigl(n-\frac12\bigr)^2$，各有两个线性无关的特征函数；边界项同样为零。
+
+- id: p7
+  tier: thinking
+  statement: |
+    这一节要求:term[权函数]{id="math.pde.weight-function"}$w>0$。
+
+    （1）定理 2 的证明里哪一步用到它？$w$在$[a,b]$上有正有负时，那一步会怎样断？
+
+    （2）有限维（finite-dimensional）的对照：$A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$、$M=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$都是实对称矩阵。求使$A\vb x=\lambda M\vb x$有非零复向量解$\vb x$的$\lambda$。两个矩阵都对称，为什么这里没有保证$\lambda$是实数？
+
+    （3）把$A$换成对每个非零的实向量$\vb u$都有$\vb u\cdot A\vb u>0$的实对称矩阵，$M$不变，$\lambda$一定是实数吗？搬到斯图姆-刘维尔方程上，$w$变号时，什么条件能保证特征值仍是实数？（复向量的$\bar{\vb x}\cdot\vb y$指$\sum\bar x_jy_j$。）
+  hints:
+    - |
+      （1）看证明的最后一步：由什么推出$\lambda=\bar\lambda$？（2）写出两个分量的方程。再算$\bar{\vb x}\cdot M\vb x$。（3）两边和$\bar{\vb x}$作点积，看左边是不是实数。
+    - |
+      （1）$\lambda\int_a^bw|y|^2\dd x=\bar\lambda\int_a^bw|y|^2\dd x$里，积分可能是什么值？（2）$x_2=\lambda x_1$，$x_1=-\lambda x_2$。（3）$\bar{\vb x}\cdot A\vb x=\lambda\,\bar{\vb x}\cdot M\vb x$；记$\vb x=\vb u+i\vb v$，$A$是实对称矩阵，$\bar{\vb x}\cdot A\vb x=\vb u\cdot A\vb u+\vb v\cdot A\vb v$。对斯图姆-刘维尔方程，乘$\bar y$再积分，左边有什么正的项？
+    - |
+      （1）最后一步由$(\lambda-\bar\lambda)\int_a^bw|y|^2\dd x=0$推出$\lambda=\bar\lambda$，要积分大于$0$，这由$w>0$保证。$w$有正有负时，积分可以是$0$（正的部分和负的部分抵消），这时两边都是$0$，推不出$\lambda=\bar\lambda$，特征值可能不是实数。
+
+      （2）$A\vb x=\lambda M\vb x$的两个分量是$x_2=\lambda x_1$、$x_1=-\lambda x_2$，代入得$x_1=-\lambda^2x_1$。$x_1\ne0$（否则$x_2=0$），所以$\lambda^2=-1$，$\lambda=\pm i$。对称只保证$\bar{\vb x}\cdot A\vb x$、$\bar{\vb x}\cdot M\vb x$都是实数；$\lambda=i$时$x_2=ix_1$，$\bar{\vb x}\cdot M\vb x=|x_1|^2-|x_2|^2=0$，$\bar{\vb x}\cdot A\vb x=\lambda\,\bar{\vb x}\cdot M\vb x$两边都是$0$，正是（1）里断的那一步。把$M$换成对角元都是正数的对角矩阵（diagonal matrix），$\bar{\vb x}\cdot M\vb x>0$，就能约掉。
+
+      （3）一定是实数。$\vb x=\vb u+i\vb v$不为零时，$\bar{\vb x}\cdot A\vb x=\vb u\cdot A\vb u+\vb v\cdot A\vb v$是正的实数，$\bar{\vb x}\cdot M\vb x$是实数，由$\bar{\vb x}\cdot A\vb x=\lambda\,\bar{\vb x}\cdot M\vb x$，它不为零，$\lambda$是两个实数之比，可正可负。
+
+      斯图姆-刘维尔方程两边乘$\bar y$、在$[a,b]$上积分，分部积分得$\int_a^b\bigl(p|y'|^2+q|y|^2\bigr)\dd x-\bigl[p\,y'\bar y\bigr]_a^b=\lambda\int_a^bw|y|^2\dd x$。$q\ge0$、每一端是$y=0$、$y'=0$或散热（第 5 题（2））时，左边不小于零，只在$q\equiv0$、两端都是$y'=0$、$y$是常数时等于零，这时$\lambda=0$。其余情形左边是正的实数，$\int_a^bw|y|^2\dd x$是不为零的实数，$\lambda$仍是实数，可以是正的，也可以是负的。
+  reference: |
+    （1）$(\lambda-\bar\lambda)\int w|y|^2=0$；$w$变号时积分可以为$0$，推不出$\lambda=\bar\lambda$。
+
+    （2）$x_1=-\lambda^2x_1$，$\lambda=\pm i$；$\bar{\vb x}\cdot M\vb x=|x_1|^2-|x_2|^2=0$，对称只保证两个二次式是实数。
+
+    （3）是实数：$\bar{\vb x}\cdot A\vb x>0$、$\bar{\vb x}\cdot M\vb x$为实数，$\lambda$是两者之比。斯图姆-刘维尔方程里，$q\ge0$、每一端是$y=0$、$y'=0$或散热时，左边$\int(p|y'|^2+q|y|^2)$加端点项不小于零，除了常数特征函数（$\lambda=0$）以外大于零，$\int w|y|^2\ne0$，$\lambda$是实数，可正可负。
+
+- id: p8
+  tier: thinking
+  statement: |
+    杆的右端如果不是散热，而是向里送热，温度越高送得越快，条件还是$y'(L)+hy(L)=0$，只是$h<0$。考虑$-y''=\lambda y$（$0<x<L$）、$y(0)=0$、$y'(L)+hy(L)=0$。
+
+    （1）$h$等于多少时，$0$是特征值？
+
+    （2）记（1）里的值为$h_0$，证明$h<h_0$时恰有一个负的特征值，$h>h_0$时没有负的特征值。（设$\lambda=-k^2$，$k>0$，把条件写成$-h=k\frac{e^{kL}+e^{-kL}}{e^{kL}-e^{-kL}}$。）
+
+    （3）:term[热方程]{id="math.pde.heat-equation"}（heat equation）$u_t=Du_{xx}$里，负的特征值对应的乘积解怎样随时间变？这在物理上是什么情形？实际中它会一直这样下去吗，什么东西会限制它？
+  hints:
+    - |
+      （1）$\lambda=0$时满足$y(0)=0$的解是什么？（2）$\lambda=-k^2$时满足$y(0)=0$的解是$e^{kx}-e^{-kx}$（乘常数），先证明右边那个函数随$k$严格增加。（3）时间因子满足$T'=-D\lambda T$。
+    - |
+      （2）令$s=2kL$，右边是$\frac1{2L}G(s)$，$G(s)=\frac{s(e^s+1)}{e^s-1}$。求导，分子是$e^s(e^s-e^{-s}-2s)$；再看$e^s-e^{-s}-2s$在$s=0$处的值和导数的符号。$s\to0^+$时$G\to2$，$s\to+\infty$时$G\to+\infty$。（3）$\lambda=-k^2$代入$e^{-D\lambda t}$。
+    - |
+      （1）$\lambda=0$时$y=x$（乘常数），$y'(L)+hy(L)=1+hL=0$，$h=-\frac1L$。
+
+      （2）$\lambda=-k^2$时$y=e^{kx}-e^{-kx}$，条件是$k(e^{kL}+e^{-kL})+h(e^{kL}-e^{-kL})=0$，即$-h=g(k)$，$g(k)=k\frac{e^{kL}+e^{-kL}}{e^{kL}-e^{-kL}}$。分子、分母同乘$e^{kL}$，令$s=2kL$，$g=\frac1{2L}G(s)$，$G(s)=\frac{s(e^s+1)}{e^s-1}$。
+
+      $G'(s)=\frac{e^{2s}-1-2se^s}{(e^s-1)^2}=\frac{e^s\bigl(e^s-e^{-s}-2s\bigr)}{(e^s-1)^2}$。记$\eta(s)=e^s-e^{-s}-2s$，$\eta(0)=0$，$s>0$时$\eta'(s)=e^s+e^{-s}-2=\bigl(e^{s/2}-e^{-s/2}\bigr)^2>0$，所以$\eta>0$，$G'>0$，$g$严格增加。$s\to0^+$时$\frac s{e^s-1}\to1$，$G\to2$，$g\to\frac1L$；$s\to+\infty$时$G>s\to+\infty$。所以$g$从$\frac1L$（取不到）严格增到$+\infty$：$-h>\frac1L$（即$h<h_0$）时恰有一个$k$使$g(k)=-h$，恰有一个负的特征值；$-h\le\frac1L$（即$h\ge h_0$）时没有。
+
+      （3）$\lambda=-k^2<0$时$T=e^{Dk^2t}$，乘积解$e^{Dk^2t}\bigl(e^{kx}-e^{-kx}\bigr)$按指数增长，右端最热、增长得最快。右端流进杆里的热流和那里的温度成正比，像端点上有一个温度越高、放热越快的热源（如放热反应、带反馈的加热器）；$h<-\frac1L$时，送进来的热超过左端能导走的，温度就一直升，这叫热失控（thermal runaway）。真实的热源不会让送热的速率一直和温度成正比：反应物会用完，温度高了散热（如辐射）增得更快，材料会烧坏，方程里的线性条件只在温度不太高时成立。$-\frac1L<h<0$时热源不够强，左端导热占上风，所有特征值都是正的，温度仍然降到零。
+  reference: |
+    （1）$y=x$，$1+hL=0$，$h=-\frac1L$。
+
+    （2）$-h=g(k)=k\frac{e^{kL}+e^{-kL}}{e^{kL}-e^{-kL}}$，$s=2kL$，$g=\frac1{2L}\frac{s(e^s+1)}{e^s-1}$，$G'\propto e^s-e^{-s}-2s>0$，$g$从$\frac1L$增到$+\infty$：$h<-\frac1L$恰一个，$h\ge-\frac1L$没有负特征值。
+
+    （3）时间因子$e^{Dk^2t}$指数增长；端点送热速率和温度成正比（热失控），由热源耗尽、辐射等限制；$-\frac1L<h<0$时仍全部衰减。

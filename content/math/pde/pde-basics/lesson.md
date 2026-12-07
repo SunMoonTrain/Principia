@@ -19,7 +19,7 @@ status: reviewed
 
 ### 偏微分方程
 
-先看三个典型的方程。:term[热方程]{id="math.pde.heat-equation"}（heat equation）$u_t=u_{xx}$也叫热传导方程：杆上的温度满足$u_t=Du_{xx}$（$D$是正常数），换一下时间的单位就约掉了$D$。:term[波动方程]{id="math.pde.wave-equation"}（wave equation）是$u_{tt}=c^2u_{xx}$，拉普拉斯方程（Laplace's equation）是$u_{xx}+u_{yy}=0$。
+先看三个典型的方程。:term[热方程]{id="math.pde.heat-equation"}（heat equation）$u_t=u_{xx}$也叫热传导方程：杆上的温度满足$u_t=Du_{xx}$（$D$是正常数），换一下时间的单位就约掉了$D$。:term[波动方程]{id="math.pde.wave-equation"}（wave equation）是$u_{tt}=c^2u_{xx}$，:term[拉普拉斯方程]{id="math.pde.laplace-equation"}（Laplace's equation）是$u_{xx}+u_{yy}=0$。
 
 ::anchor{id="def-pde"}
 含有未知多元函数（function of several variables）的偏导数的方程，叫作:term[偏微分方程]{id="math.pde.pde"}；方程里出现的偏导数最高是几阶，方程就是几阶（order）的。
@@ -49,7 +49,7 @@ $e^{-t}\sin x$、$e^{-4t}\sin2x$都满足$u_t=u_{xx}$，它们的和、常数倍
 
 ### 二阶方程的分类
 
-把$u_{xx}$、$u_{xy}$、$u_{yy}$、$u_x$、$u_y$换成$\xi^2$、$\xi\eta$、$\eta^2$、$\xi$、$\eta$：拉普拉斯方程的$u_{xx}+u_{yy}$像椭圆$\xi^2+\eta^2=1$；:term[热方程]{id="math.pde.heat-equation"}以$x$、$t$为自变量写成$u_{xx}-u_t=0$，像抛物线$\xi^2-\eta=0$；:term[波动方程]{id="math.pde.wave-equation"}写成$c^2u_{xx}-u_{tt}=0$，像双曲线$c^2\xi^2-\eta^2=1$。二阶部分写成$Au_{xx}+2Bu_{xy}+Cu_{yy}$时（自变量是$x$、$t$就把$y$换成$t$），三者的$B^2-AC$依次是$-1$、$0$、$c^2$，正好是负、零、正。
+把$u_{xx}$、$u_{xy}$、$u_{yy}$、$u_x$、$u_y$换成$\xi^2$、$\xi\eta$、$\eta^2$、$\xi$、$\eta$：:term[拉普拉斯方程]{id="math.pde.laplace-equation"}的$u_{xx}+u_{yy}$像椭圆$\xi^2+\eta^2=1$；:term[热方程]{id="math.pde.heat-equation"}以$x$、$t$为自变量写成$u_{xx}-u_t=0$，像抛物线$\xi^2-\eta=0$；:term[波动方程]{id="math.pde.wave-equation"}写成$c^2u_{xx}-u_{tt}=0$，像双曲线$c^2\xi^2-\eta^2=1$。二阶部分写成$Au_{xx}+2Bu_{xy}+Cu_{yy}$时（自变量是$x$、$t$就把$y$换成$t$），三者的$B^2-AC$依次是$-1$、$0$、$c^2$，正好是负、零、正。
 
 ::anchor{id="def-classification"}
 两个自变量的:term[二阶线性偏微分方程]{id="math.pde.linear-pde"}写成$Au_{xx}+2Bu_{xy}+Cu_{yy}+\cdots=f$，$A$、$B$、$C$在每一点不全为$0$，「$\cdots$」是$u_x$、$u_y$、$u$各乘系数的低阶项（lower-order terms），系数和$f$都只依赖自变量。在$B^2-AC<0$、$=0$、$>0$的点，方程分别叫作:term[椭圆型]{id="math.pde.elliptic-equation"}（elliptic）、:term[抛物型]{id="math.pde.parabolic-equation"}（parabolic）、:term[双曲型]{id="math.pde.hyperbolic-equation"}（hyperbolic）的；在所考虑的范围里处处是同一型，就叫作椭圆型方程（elliptic equation）、抛物型方程（parabolic equation）、双曲型方程（hyperbolic equation）。
@@ -99,7 +99,7 @@ sliders:
       $C$
 :::
 
-图上是$(B,C)$平面，横轴写作 x，是$B$；纵轴写作 y，是$C$。$A\ne0$时方程两边同除以$A$，就能取$A=1$，这时$B^2-AC=B^2-C$：蓝色的抛物线$C=B^2$上是:term[抛物型]{id="math.pde.parabolic-equation"}，它上方是:term[椭圆型]{id="math.pde.elliptic-equation"}，下方是:term[双曲型]{id="math.pde.hyperbolic-equation"}。纵轴上三个固定的圆点，从上到下是拉普拉斯方程、以$x$、$t$为自变量的:term[热方程]{id="math.pde.heat-equation"}和$c=1$的:term[波动方程]{id="math.pde.wave-equation"}。拖动滑块$B$、$C$，第四个圆点跟着走，看它越过抛物线时类型怎样变。
+图上是$(B,C)$平面，横轴写作 x，是$B$；纵轴写作 y，是$C$。$A\ne0$时方程两边同除以$A$，就能取$A=1$，这时$B^2-AC=B^2-C$：蓝色的抛物线$C=B^2$上是:term[抛物型]{id="math.pde.parabolic-equation"}，它上方是:term[椭圆型]{id="math.pde.elliptic-equation"}，下方是:term[双曲型]{id="math.pde.hyperbolic-equation"}。纵轴上三个固定的圆点，从上到下是:term[拉普拉斯方程]{id="math.pde.laplace-equation"}、以$x$、$t$为自变量的:term[热方程]{id="math.pde.heat-equation"}和$c=1$的:term[波动方程]{id="math.pde.wave-equation"}。拖动滑块$B$、$C$，第四个圆点跟着走，看它越过抛物线时类型怎样变。
 
 ## 例题
 

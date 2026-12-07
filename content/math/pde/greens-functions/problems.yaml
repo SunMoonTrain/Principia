@@ -1,0 +1,271 @@
+- id: p1
+  tier: easy
+  statement: |
+    $V$是半空间$z>0$，$\vb r=(0,0,2)$，$\vb r'=(3,0,2)$。求:term[格林函数]{id="math.pde.greens-function"}的值$G(\vb r,\vb r')$。
+  answer:
+    type: number
+    value: 1/(30*pi)
+  hints:
+    - |
+      半空间的$G(\vb r,\vb r')=\Phi(\vb r-\vb r')-\Phi(\vb r-\vb r'^*)$，先写出镜像点$\vb r'^*$。
+    - |
+      $\vb r'^*=(3,0,-2)$，$|\vb r-\vb r'|=3$，$|\vb r-\vb r'^*|=\sqrt{3^2+4^2}=5$。
+    - |
+      $G=\frac1{4\pi}\bigl(\frac13-\frac15\bigr)=\frac1{4\pi}\cdot\frac2{15}=\frac1{30\pi}\approx0.01061$。
+  solution: |
+    镜像点是$\vb r'^*=(3,0,-2)$。$\vb r-\vb r'=(-3,0,0)$，长$3$；$\vb r-\vb r'^*=(-3,0,4)$，长$5$。所以$G(\vb r,\vb r')=\frac1{4\pi}\bigl(\frac13-\frac15\bigr)=\frac1{30\pi}\approx0.01061$。
+
+- id: p2
+  tier: easy
+  statement: |
+    $G$是半空间$z>0$的:term[格林函数]{id="math.pde.greens-function"}。下列说法中，正确的有哪些？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        平面上，$-\frac1{2\pi}\ln\frac{|\vb r|}3$也满足$-\Delta u=\delta(x)\delta(y)$
+      - |
+        如果$\vb r$、$\vb r'$是半空间里不同的两点，那么$G(\vb r,\vb r')>0$
+      - |
+        固定$\vb r$，$G(\vb r,\vb r')$作为$\vb r'$的函数，在$z'>0$里有两个点源
+      - |
+        定理 4 的公式里，如果处处$g\ge0$，那么处处$u\ge0$
+      - |
+        $V$取单位球，在定理 2 的右边代$\Delta'u=0$、球面上$u=0$和$\pdv u{n'}=1$，算出的函数在$\vb r$趋于球面时趋于$0$
+    value: [1, 2, 4]
+  hints:
+    - |
+      A 看它和基本解差多少，B 比较$\vb r$到$\vb r'$、到$\vb r'^*$的距离，C 想想镜像点在哪里，D 看泊松核的符号，E 先算球心处的值。
+    - |
+      A：$\ln\frac{|\vb r|}3=\ln|\vb r|-\ln3$。B：$z$、$z'$都是正数，$|z-z'|$和$z+z'$哪个大？E：$\vb r=\vb0$时右边只剩$\oint\Phi\,\dd a'$，球面上$\Phi=\frac1{4\pi}$。
+    - |
+      A：它等于基本解加常数$\frac{\ln3}{2\pi}$，常数的$\Delta$是$0$，对。B：水平方向的距离相同，而$|z-z'|<z+z'$，所以$|\vb r-\vb r'|<|\vb r-\vb r'^*|$，$G>0$，对。C：镜像点在$z<0$，在$z'>0$里只有$\vb r$处一个点源，不对。D：核是正的，$g\ge0$时积分不小于$0$，对。
+
+      E：球心处的值是$\frac1{4\pi}\cdot4\pi=1$。这个函数在球里调和，如果$\vb r$趋于球面时它趋于$0$，由:term[极值原理]{id="math.pde.maximum-principle"}（maximum principle）它就恒为$0$，和$1$矛盾，不对。选 A、B、D。
+  solution: |
+    A：它等于$-\frac1{2\pi}\ln|\vb r|+\frac{\ln3}{2\pi}$，和基本解差一个常数，常数的$\Delta$是$0$，所以也满足，对。B：$\vb r$到$\vb r'$和到$\vb r'^*$的水平距离相同，竖直方向$|z-z'|<z+z'$，所以$|\vb r-\vb r'|<|\vb r-\vb r'^*|$，$G=\frac1{4\pi}\bigl(\frac1{|\vb r-\vb r'|}-\frac1{|\vb r-\vb r'^*|}\bigr)>0$，对。
+
+    C：$G$的后一项是$(x,y,-z)$处的点源的影响，那里不在$z'>0$里，所以$z'>0$里只有$\vb r$处一个点源，不对。D：泊松核处处是正的，$g\ge0$时积分不小于$0$，对。
+
+    E：$\vb r=\vb0$时右边是$\oint\Phi\,\dd a'=\frac1{4\pi}\cdot4\pi=1$。右边作为$\vb r$的函数在球里调和（求导可以移进积分号，同定理 4 的证明），如果它在球面上趋于$0$，由极值原理就恒为$0$，和球心处是$1$矛盾，不对。随便给的$u$和$\pdv u{n'}$，拼出来的函数不一定取到它们。选 A、B、D。
+
+- id: p3
+  tier: medium
+  statement: |
+    半空间$z>0$里的$u$由定理 4 的公式给出：平面$z=0$上，圆环（annulus）${3<\sqrt{x^2+y^2}<4\sqrt3}$里$g=1$，别处$g=0$。求$u(0,0,4)$。
+  answer:
+    type: number
+    value: 3/10
+  hints:
+    - |
+      在圆心正上方，核只依赖平面上的点到圆心的距离$s$；也可以把这个边界值看成两个圆盘的边界值相减，用例 1。
+    - |
+      $u(0,0,4)=\int_3^{4\sqrt3}\frac4{2\pi(s^2+16)^{3/2}}\,2\pi s\,\dd s$，$-\frac4{\sqrt{s^2+16}}$的导数是$\frac{4s}{(s^2+16)^{3/2}}$。
+    - |
+      $s=3$时$\sqrt{s^2+16}=5$，$s=4\sqrt3$时$\sqrt{s^2+16}=8$，所以$u(0,0,4)=\frac45-\frac48=\frac3{10}$。
+  solution: |
+    例 1 取$h=4$：半径$4\sqrt3$的圆盘给出$1-\frac4{\sqrt{48+16}}=1-\frac48=\frac12$，半径$3$的圆盘给出$1-\frac4{\sqrt{9+16}}=1-\frac45=\frac15$。公式对$g$是线性的，圆环的边界值是两者相减，$u(0,0,4)=\frac12-\frac15=\frac3{10}$。
+
+- id: p4
+  tier: medium
+  statement: |
+    $|\vb r|\le1$时$f(\vb r)=(1-|\vb r|^2)^2$，$|\vb r|>1$时$f(\vb r)=0$。$u$在整个空间里二阶偏导数连续，满足$-\Delta u=f$，$|\vb r|\to\infty$时$u\to0$。求$u(\vb 0)$。
+  answer:
+    type: number
+    value: 1/6
+  hints:
+    - |
+      先看$f$满不满足定理 1 的条件，再在$u=\iiint\Phi(\vb r-\vb r')f(\vb r')\,\dd V'$里取$\vb r=\vb 0$。
+    - |
+      $|\vb r'|=s$的球面上，$\Phi=\frac1{4\pi s}$，$f=(1-s^2)^2$。把球分成一层层球壳，$u(\vb 0)=\int_0^1\frac1{4\pi s}(1-s^2)^2\cdot4\pi s^2\,\dd s$。
+    - |
+      $\nabla f=-4(1-|\vb r|^2)\vb r$在球面上是$\vb 0$，$f$的一阶偏导数在整个空间里连续，可以用定理 1。$-\frac16(1-s^2)^3$的导数是$s(1-s^2)^2$，所以$u(\vb 0)=\int_0^1s(1-s^2)^2\,\dd s=\frac16$。
+  solution: |
+    球里$\nabla f=-4(1-|\vb r|^2)\vb r$，在球面$|\vb r|=1$上是$\vb 0$，和外面接得上，所以$f$的一阶偏导数在整个空间里连续，在球外为零，由定理 1，$u(\vb r)=\iiint\Phi(\vb r-\vb r')f(\vb r')\,\dd V'$。
+
+    取$\vb r=\vb 0$，把球分成一层层球壳，$u(\vb 0)=\int_0^1\frac1{4\pi s}(1-s^2)^2\cdot4\pi s^2\,\dd s=\int_0^1s(1-s^2)^2\,\dd s$。$-\frac16(1-s^2)^3$的导数正是$s(1-s^2)^2$，所以$u(\vb 0)=\frac16$。
+
+- id: p5
+  tier: hard
+  statement: |
+    设$V$有界，边界分片光滑，有:term[格林函数]{id="math.pde.greens-function"}$G$。$\vb r_1$、$\vb r_2$是$V$里不同的两点。
+
+    （1）证明$G(\vb r_1,\vb r_2)=G(\vb r_2,\vb r_1)$。
+
+    （2）把$G$看成表面保持$0$度时单位热源造成的温度，用一句话说出（1）的意思。
+
+    （3）固定$V$里的$\vb r$，证明$V$里别的点$\vb r'$处都有$G(\vb r,\vb r')<\Phi(\vb r-\vb r')$，也用热源和温度说出它的意思。
+  hints:
+    - |
+      （1）把$G(\vb r_1,\vb r')$、$G(\vb r_2,\vb r')$都看成$\vb r'$的函数，挖掉以$\vb r_1$、$\vb r_2$为球心的两个小球，用:term[格林第二恒等式]{id="math.pde.greens-identities"}（Green's second identity）。（2）$G(\vb r_1,\vb r_2)$是热源在哪里、温度计在哪里？（3）$G-\Phi=v$在边界上是正的还是负的？
+    - |
+      （1）挖掉以后两个函数都调和，$\partial V$上都是$0$，只剩两个小球面上的积分。在以$\vb r_1$为球心、$\varepsilon$为半径的小球面上，$G(\vb r_1,\vb r')=\frac1{4\pi\varepsilon}+v_1$，外法向指向$\vb r_1$，它的$\pdv{}{n'}$是$\frac1{4\pi\varepsilon^2}+\pdv{v_1}{n'}$；$v_1$和它的偏导数有界，面积是$4\pi\varepsilon^2$，令$\varepsilon\to0$。（3）$v$在$V$里调和，边界上$v=-\Phi<0$，用:term[极值原理]{id="math.pde.maximum-principle"}。
+    - |
+      （1）记$G_1=G(\vb r_1,\vb r')=\Phi(\vb r_1-\vb r')+v_1$，$G_2=G(\vb r_2,\vb r')=\Phi(\vb r_2-\vb r')+v_2$，都看成$\vb r'$的函数。取两个小球的半径同为$\varepsilon$，小到连同球面都在$V$里、互不相交。挖掉它们以后，$G_1$、$G_2$都调和，二阶偏导数连同边界连续，$\partial V$上$G_1=G_2=0$；由格林第二恒等式，两个小球面上的积分之和
+
+      $$
+      \oint\Bigl(G_1\pdv{G_2}{n'}-G_2\pdv{G_1}{n'}\Bigr)\dd a'=0 .
+      $$
+
+      在以$\vb r_1$为球心的小球面上，$G_1=\frac1{4\pi\varepsilon}+v_1$，$v_1$、$\pdv{G_2}{n'}$有界，面积是$4\pi\varepsilon^2$，所以$\oint G_1\pdv{G_2}{n'}\,\dd a'\to0$。外法向指向$\vb r_1$，$\pdv{G_1}{n'}=\frac1{4\pi\varepsilon^2}+\pdv{v_1}{n'}$，$\pdv{v_1}{n'}$有界，它那一项的积分趋于零；剩下的$-\frac1{4\pi\varepsilon^2}\oint G_2\,\dd a'$是$-G_2$的平均值，趋于$-G_2(\vb r_1)$。
+
+      在以$\vb r_2$为球心的小球面上，$G_1$、$G_2$的角色对调，式子差一个负号，极限是$G_1(\vb r_2)$。所以$G_1(\vb r_2)-G_2(\vb r_1)=0$，即$G(\vb r_1,\vb r_2)=G(\vb r_2,\vb r_1)$。
+
+      （2）$G(\vb r_1,\vb r')$作为$\vb r'$的函数，是$\vb r_1$处放单位热源、表面保持$0$度时各处的温度，$G(\vb r_1,\vb r_2)$就是热源在$\vb r_1$时$\vb r_2$处的温度。所以第（1）问说的是：热源和温度计对调位置，读数不变，哪怕$V$的形状毫无对称可言。
+
+      （3）$v$在$V$里调和、连同边界连续，边界上$v=-\Phi(\vb r-\vb r')<0$。由极值原理，$v$的最大值能在边界上取到，所以它是负的，$V$里处处$v<0$，$G=\Phi+v<\Phi$。意思是：表面保持$0$度，热不断从表面流走，每一点都比整个空间里只有这个热源时更冷。
+  reference: |
+    （1）$G_i=\Phi(\vb r_i-\vb r')+v_i$。在$V$挖掉两个小球的部分用第二恒等式，$\partial V$上两者为$0$，体积分为$0$，两个小球面上的$\oint(G_1\pdv{G_2}{n'}-G_2\pdv{G_1}{n'})\dd a'$之和为$0$。
+
+    $\partial B_\varepsilon(\vb r_1)$上外法向指向$\vb r_1$，$\pdv{G_1}{n'}=\frac1{4\pi\varepsilon^2}+O(1)$，$G_1=\frac1{4\pi\varepsilon}+O(1)$：第一项$O(\varepsilon)$，第二项趋于$-G_2(\vb r_1)$。$\partial B_\varepsilon(\vb r_2)$上同理趋于$+G_1(\vb r_2)$。
+
+    （2）热源和温度计对调，读数不变。（3）$v$在边界上是$-\Phi<0$，由极值原理$V$里$v<0$，$G<\Phi$；表面保持$0$度，热从表面流走，所以更冷。
+
+- id: p6
+  tier: hard
+  statement: |
+    $V$是球$|\vb r|<a$。$\vb r'\ne\vb 0$在球里时，记$\vb r'^*=\frac{a^2}{|\vb r'|^2}\vb r'$。
+
+    （1）证明$|\vb r|=a$时$|\vb r-\vb r'^*|=\frac a{|\vb r'|}|\vb r-\vb r'|$，由此用镜像法写出$G(\vb r,\vb r')$；再整理成关于$\vb r$、$\vb r'$对称的式子，说明它就是$V$的:term[格林函数]{id="math.pde.greens-function"}。
+
+    （2）证明$|\vb r'|=a$时$-\pdv G{n'}=\frac{a^2-|\vb r|^2}{4\pi a\,|\vb r-\vb r'|^3}$；并说明对球里每个$\vb r$，右边在球面上的积分都是$1$。
+
+    （3）设$u$在$|\vb r|\le a$上二阶偏导数连续，球里调和，处处$u\ge0$。证明$|\vb r|<a$时$u(\vb r)\le\frac{a(a+|\vb r|)}{(a-|\vb r|)^2}\,u(\vb 0)$；由此证明，在整个空间里调和、处处不小于$0$的函数是常数。
+  hints:
+    - |
+      （1）把$|\vb r-\vb r'^*|^2$展开；镜像点源的强度不再是$-1$。（2）固定$\vb r$，把$\vb r'$写成$\rho\vb n$（$|\vb n|=1$），外法向的导数就是对$\rho$求导；积分不用硬算，挑一个最简单的$u$用定理 3。（3）用（2）和定理 3，球面上$|\vb r-\vb r'|$至少是多少？
+    - |
+      （1）$|\vb r|=a$时$|\vb r-\vb r'^*|^2=\frac{a^2}{|\vb r'|^2}\bigl(|\vb r'|^2-2\vb r\cdot\vb r'+a^2\bigr)$，强度取$-\frac a{|\vb r'|}$；$|\vb r'|\,|\vb r-\vb r'^*|$写成根号，关于$\vb r$、$\vb r'$是对称的。（2）$\rho=a$时，两个分母里的根号一个是$|\vb r-\vb r'|$，一个是$a|\vb r-\vb r'|$；后一半取$u=1$。（3）$|\vb r-\vb r'|\ge a-|\vb r|$；定理 3 取$\vb r=\vb 0$，得$\oint u\,\dd a'=4\pi a^2u(\vb 0)$。
+    - |
+      （1）$|\vb r|=a$时，$|\vb r-\vb r'^*|^2=a^2-\frac{2a^2}{|\vb r'|^2}\vb r\cdot\vb r'+\frac{a^4}{|\vb r'|^2}=\frac{a^2}{|\vb r'|^2}\bigl(|\vb r'|^2-2\vb r\cdot\vb r'+a^2\bigr)$，括号里是$|\vb r-\vb r'|^2$，开方即得。所以球面上$\Phi(\vb r-\vb r')=\frac a{|\vb r'|}\Phi(\vb r-\vb r'^*)$，而$|\vb r'^*|=\frac{a^2}{|\vb r'|}>a$，镜像点在球外：放一个强度$-\frac a{|\vb r'|}$的点源，
+
+      $$
+      G(\vb r,\vb r')=\frac1{4\pi}\Bigl(\frac1{|\vb r-\vb r'|}-\frac a{|\vb r'|\,|\vb r-\vb r'^*|}\Bigr) .
+      $$
+
+      展开得$|\vb r'|^2|\vb r-\vb r'^*|^2=|\vb r|^2|\vb r'|^2-2a^2\vb r\cdot\vb r'+a^4$，所以
+
+      $$
+      G=\frac1{4\pi}\Bigl(\frac1{|\vb r-\vb r'|}-\frac a{\sqrt{|\vb r|^2|\vb r'|^2-2a^2\vb r\cdot\vb r'+a^4}}\Bigr) ,
+      $$
+
+      关于$\vb r$、$\vb r'$对称，$\vb r'=\vb 0$时也有意义。固定$\vb r\ne\vb 0$，由对称，后一项作为$\vb r'$的函数是球外的点$\frac{a^2}{|\vb r|^2}\vb r$处点源的影响，在球连同球面上光滑、调和；$\vb r=\vb 0$时它是常数$-\frac1{4\pi a}$。由对称和前面的等式，$|\vb r'|=a$时$G=0$，合乎定义。
+
+      （2）固定$\vb r$，令$\vb r'=\rho\vb n$，$c=\vb r\cdot\vb n$，则
+
+      $$
+      4\pi G=\frac1{\sqrt{|\vb r|^2-2\rho c+\rho^2}}-\frac a{\sqrt{|\vb r|^2\rho^2-2a^2\rho c+a^4}} .
+      $$
+
+      对$\rho$求导，在$\rho=a$处取值。记$d=|\vb r-a\vb n|$，第一个根号是$d$，第二个根号是$a\,d$，所以前一项的导数是$-\frac{a-c}{d^3}$，后一项的是$a\,\frac{|\vb r|^2a-a^2c}{a^3d^3}=\frac{|\vb r|^2-ac}{a\,d^3}$。两项相加是$\frac{|\vb r|^2-a^2}{a\,d^3}$，所以$-\pdv G{n'}=\frac{a^2-|\vb r|^2}{4\pi a\,d^3}$。
+
+      取$u=1$，这时$f=0$、$g=1$，定理 3 就是$1=\oint\frac{a^2-|\vb r|^2}{4\pi a\,|\vb r-\vb r'|^3}\,\dd a'$，对球里每个$\vb r$都成立。这个核处处是正的，所以和半空间一样，$f=0$时$u(\vb r)$是边界值的加权平均，核就是权重。
+
+      （3）由定理 3，$u(\vb r)=\oint\frac{a^2-|\vb r|^2}{4\pi a\,|\vb r-\vb r'|^3}\,u\,\dd a'$；$\vb r=\vb 0$时核是常数$\frac1{4\pi a^2}$，所以$\oint u\,\dd a'=4\pi a^2u(\vb 0)$。球面上$|\vb r-\vb r'|\ge a-|\vb r|$，又$u\ge0$，所以
+
+      $$
+      u(\vb r)\le\frac{a^2-|\vb r|^2}{4\pi a(a-|\vb r|)^3}\oint u\,\dd a'=\frac{a+|\vb r|}{4\pi a(a-|\vb r|)^2}\cdot4\pi a^2u(\vb 0) ,
+      $$
+
+      就是要证的，它叫作哈纳克不等式（Harnack's inequality）。
+
+      $u$在整个空间里调和、不小于$0$时，对固定的$\vb r$，每个$a>|\vb r|$都有这个不等式，令$a\to\infty$，$\frac{a(a+|\vb r|)}{(a-|\vb r|)^2}\to1$，所以处处$u(\vb r)\le u(\vb 0)$。由:term[平均值性质]{id="math.pde.mean-value-property"}（mean value property），任一个以原点为球心的球面上，${u\le u(\vb 0)}$而平均值等于$u(\vb 0)$，只能处处相等，$u$是常数。[拉普拉斯方程与调和函数](lesson:math.pde.laplace-equation)第 5 题（2）要$u$有界，这里只要一边有界。
+  reference: |
+    （1）展开即得距离的比。$G=\frac1{4\pi}\bigl(\frac1{|\vb r-\vb r'|}-\frac a{|\vb r'||\vb r-\vb r'^*|}\bigr)=\frac1{4\pi}\bigl(\frac1{|\vb r-\vb r'|}-\frac a{\sqrt{|\vb r|^2|\vb r'|^2-2a^2\vb r\cdot\vb r'+a^4}}\bigr)$，对称；固定$\vb r$，后一项对$\vb r'$在球连同球面上光滑、调和（源在球外，$\vb r=\vb 0$时是常数），球面上$G=0$。
+
+    （2）$\vb r'=\rho\vb n$，$\pdv{(4\pi G)}\rho\big|_{\rho=a}=-\frac{a-c}{d^3}+\frac{|\vb r|^2-ac}{ad^3}=\frac{|\vb r|^2-a^2}{ad^3}$。定理 3 取$u=1$（$f=0$、$g=1$），核在球面上的积分是$1$。
+
+    （3）$\vb r=\vb 0$时核是$\frac1{4\pi a^2}$，$\oint u\,\dd a'=4\pi a^2u(\vb 0)$；$|\vb r-\vb r'|\ge a-|\vb r|$，$u\ge0$，$u(\vb r)\le\frac{a+|\vb r|}{4\pi a(a-|\vb r|)^2}\cdot4\pi a^2u(\vb 0)$。$a\to\infty$得$u\le u(\vb 0)$，再由平均值性质，$u$在每个以原点为心的球面上恒等于$u(\vb 0)$。
+
+- id: p7
+  tier: thinking
+  statement: |
+    把边界条件换成:term[诺伊曼问题]{id="math.pde.neumann-problem"}（Neumann problem）的$\pdv un=h$（$h$是边界上给定的函数，不是例 1 的高度），:term[格林函数]{id="math.pde.greens-function"}也该换：希望$G(\vb r,\vb r')=\Phi(\vb r-\vb r')+v(\vb r')$在边界上满足$\pdv G{n'}=0$，别的要求和定义里一样。
+
+    （1）$V$有界、边界分片光滑时，为什么这样的$G$一个也没有？用热源和温度解释。
+
+    （2）可以怎样改要求，让它不再矛盾？改边界上的$\pdv G{n'}$，或者改$\Delta'v$，各想一种。设改好以后有这样的$G$，诺伊曼问题$-\Delta u=f$、$\pdv un=h$的解$u$怎样用它表示？式子里有没有$f$、$h$定不下来的东西，为什么？
+
+    （3）半空间$z>0$却有满足原来要求的$G$（$|\vb r'|\to\infty$时$G\to0$）：写出来。它为什么不受（1）的限制？
+  hints:
+    - |
+      （1）单位点源冒出来的热要流到哪里去？在$V$上算$\pdv G{n'}$在边界上的积分。（2）让边界上流出的总量正好是$1$，或者让$V$里的源总量正好是$0$。（3）试两个同号的点源。
+    - |
+      （1）$\oint_{\partial V}\pdv v{n'}\,\dd a'=0$，$-\oint_{\partial V}\pdv\Phi{n'}\,\dd a'=1$。（2）取$\pdv G{n'}=-\frac1{|\partial V|}$（$|\partial V|$是面积），或者$\Delta'v=\frac1{|V|}$（$|V|$是体积）、$\pdv G{n'}=0$；照定理 3 的证明，对$u$、$v$用格林第二恒等式。（3）$z'$换成$-z'$，$\Phi(\vb r-\vb r')+\Phi(\vb r-\vb r'^*)$不变。
+    - |
+      （1）$v$在$V$里调和，由:term[格林第一恒等式]{id="math.pde.greens-identities"}（Green's first identity，取$1$和$v$），$\oint_{\partial V}\pdv v{n'}\,\dd a'=\iiint_V\Delta'v\,\dd V'=0$。$\Phi$在挖掉$B_\varepsilon(\vb r)$以后调和，穿出$\partial V$的总量等于穿出小球面的总量，$-\oint_{\partial V}\pdv\Phi{n'}\,\dd a'=\frac1{4\pi\varepsilon^2}\cdot4\pi\varepsilon^2=1$。所以$\oint_{\partial V}\pdv G{n'}\,\dd a'=-1$，和$\pdv G{n'}=0$矛盾。
+
+      意思是：$V$里有一个热源不停地发热，表面却绝热（insulated），热没有出路，温度只会一直升，没有不随时间变的解。[格林恒等式](lesson:math.pde.greens-identities#thm-neumann)定理 4（1）说的也是这件事。
+
+      （2）改法一：让热从表面均匀流出，$\pdv G{n'}=-\frac1{|\partial V|}$，总量正好是$-1$。改法二：给整个$V$加上均匀的负热源，$-\Delta'G=\delta^3(\vb r'-\vb r)-\frac1{|V|}$，即$\Delta'v=\frac1{|V|}$，边界上仍要$\pdv G{n'}=0$。
+
+      设$u$的二阶偏导数连同边界连续。对$u$、$v$用格林第二恒等式，加到定理 2 上，$-\Delta u=f$，$\pdv un=h$，得
+
+      $$
+      u(\vb r)=\iiint_VGf\,\dd V'+\oint_{\partial V}Gh\,\dd a'+\iiint_Vu\,\Delta'v\,\dd V'-\oint_{\partial V}u\pdv G{n'}\,\dd a' .
+      $$
+
+      改法一的后两项是$\frac1{|\partial V|}\oint_{\partial V}u\,\dd a'$，$u$在表面上的平均值；改法二的是$\frac1{|V|}\iiint_Vu\,\dd V'$，$u$在$V$里的平均值。它们都不依赖$\vb r$，是$f$、$h$定不下来的一个常数：诺伊曼问题的解本来就可以差一个常数，再给定这个平均值（例如取$0$），解才定下来。
+
+      （3）$G(\vb r,\vb r')=\Phi(\vb r-\vb r')+\Phi(\vb r-\vb r'^*)$。后一项对$\vb r'$在$z'>0$连同平面上调和，远处$G\to0$；把$z'$换成$-z'$，$\vb r'$和$\vb r'^*$对调，$G$不变，所以它是$z'$的偶函数，$z'=0$时$\pdv G{z'}=0$。
+
+      在（1）里，$V$有界，边界把它围死了，热没有出路。半空间的边界只有一张平面，热可以流到无穷远去：半径为$\rho$的大半球面上$G\approx2\cdot\frac1{4\pi\rho}$，流出的总量约是$\frac2{4\pi\rho^2}\cdot2\pi\rho^2=1$，正是点源冒出来的全部。
+  reference: |
+    （1）$\oint\pdv v{n'}=0$，$-\oint\pdv\Phi{n'}=1$，所以$\oint_{\partial V}\pdv G{n'}\dd a'=-1\ne0$。热源发热而表面绝热，没有稳态。
+
+    （2）$\pdv G{n'}=-\frac1{|\partial V|}$，或$-\Delta'G=\delta^3-\frac1{|V|}$、$\pdv G{n'}=0$。$u(\vb r)=\iiint Gf\,\dd V'+\oint Gh\,\dd a'+\iiint u\Delta'v\,\dd V'-\oint u\pdv G{n'}\dd a'$，后两项分别是$u$在表面、在$V$里的平均值，是定不下来的常数，和诺伊曼问题的解可以差一个常数一致。
+
+    （3）$G=\Phi(\vb r-\vb r')+\Phi(\vb r-\vb r'^*)$，$z'$的偶函数。$V$无界，热可以流到无穷远：大半球面上流出的总量趋于$1$。
+
+- id: p8
+  tier: thinking
+  statement: |
+    设$k>0$，$r=|\vb r|$。方程$-(\Delta+k^2)u=f$在波的问题里出现：三维:term[波动方程]{id="math.pde.wave-equation"}（wave equation）$w_{tt}=c^2\Delta w$（$c$是波速）的解$w$形如$u(\vb r)\cos\omega t$时，$u$满足$\Delta u+k^2u=0$，$k=\frac\omega c$。
+
+    （1）验证$r\ne0$时$\frac{\cos kr}{4\pi r}$满足$\Delta u+k^2u=0$，并且穿出小球面$r=\varepsilon$的总量$-\oint\pdv un\,\dd a$在$\varepsilon\to0$时趋于$1$，所以$-(\Delta+k^2)\frac{\cos kr}{4\pi r}=\delta^3(\vb r)$。换成$\frac{\sin kr}{4\pi r}$呢？
+
+    （2）由此说明$\frac{e^{ikr}}{4\pi r}$和$\frac{e^{-ikr}}{4\pi r}$都满足$-(\Delta+k^2)u=\delta^3(\vb r)$（$e^{\pm ikr}=\cos kr\pm i\sin kr$，见[欧拉公式与复指数](lesson:math.complex-analysis.complex-exponential)）。它们在远处都趋于零，点源的响应为什么不止一个？和$-\Delta u=\delta^3(\vb r)$相比，少了什么？
+
+    （3）$f$有连续的一阶偏导数，在一个有界的范围以外为零。用（2）里的任一个写出整个空间里$-(\Delta+k^2)u=f$的一个解，说说用到了方程的哪两条性质。换成半空间$z>0$、平面$z=0$上$u=0$，哪一条不成立了，点源的响应要改成什么样子？
+  hints:
+    - |
+      （1）只依赖$r$的函数，$\Delta u=u''+\frac2ru'$，化成$ru$的式子。（2）两个响应之差满足什么方程？（3）点源从原点移到$\vb r'$，响应怎么变？许多点源加起来呢？
+    - |
+      （1）$\Delta u=\frac1r(ru)''$；$-\oint\pdv un\,\dd a=-4\pi\varepsilon^2u'(\varepsilon)$。（2）$\frac{\sin kr}r$在整个空间里满足$\Delta u+k^2u=0$，远处趋于零，却不是$0$；对$\Delta u=0$，这样的函数只有$0$。（3）平移以后方程不变，响应跟着平移；有了边界，竖直方向一平移，离边界的远近就变了。
+    - |
+      （1）$(ru)''=ru''+2u'$，所以$r\ne0$时$\Delta u=u''+\frac2ru'=\frac1r(ru)''$（$f''+\frac2rf'$见[向量微分恒等式与拉普拉斯算子](lesson:math.vector-calculus.vector-identities)第 8 题）。$ru=\frac{\cos kr}{4\pi}$时$(ru)''=-k^2ru$，所以$\Delta u+k^2u=0$。$-4\pi\varepsilon^2u'(\varepsilon)=\cos k\varepsilon+k\varepsilon\sin k\varepsilon\to1$。
+
+      $V$包住原点时，挖掉小球，在剩下的部分$-\Delta u=k^2u$，用格林第一恒等式（取$1$和$u$），令$\varepsilon\to0$，
+
+      $$
+      -\oint_{\partial V}\pdv un\,\dd a-k^2\iiint_Vu\,\dd V=1 ;
+      $$
+
+      $V$不含原点时右边是$0$，这就是$-(\Delta+k^2)u=\delta^3(\vb r)$的意思。$\frac{\sin kr}{4\pi r}$同样满足$\Delta u+k^2u=0$，可穿出小球面的总量是$\sin k\varepsilon-k\varepsilon\cos k\varepsilon\to0$：原点处没有源，右边是$0$（补上原点的值，它在原点也光滑）。
+
+      （2）$\frac{e^{\pm ikr}}{4\pi r}=\frac{\cos kr}{4\pi r}\pm i\,\frac{\sin kr}{4\pi r}$，方程是线性的，前一项给出$\delta^3(\vb r)$，后一项给出$0$，所以两个都满足。$\frac{\cos kr}{4\pi r}$加上$\frac{\sin kr}{4\pi r}$的任意常数倍，也都满足，远处也都趋于零，响应有无穷多个。
+
+      对$-\Delta u=\delta^3(\vb r)$，两个响应之差在整个空间里调和、在远处趋于零，由极值原理只能是$0$。$\Delta u+k^2u=0$没有极值原理：$\frac{\sin kr}r$在球$r<\frac\pi k$里是正的，球面上却是$0$（平面上的例子见[拉普拉斯方程与调和函数](lesson:math.pde.laplace-equation)第 8 题（2））。它在远处也趋于零，所以「远处趋于零」定不下解，要另加条件，规定远处的波往外走还是往里走。两个里哪一个往外走，要看时间因子怎么取，量子力学用到时再选（见[玻恩近似](lesson:physics.quantum-mechanics.born-approximation)）。
+
+      （3）取$\frac{e^{ikr}}{4\pi r}$（另一个也行）。点源移到$\vb r'$，响应跟着平移，是$\frac{e^{ik|\vb r-\vb r'|}}{4\pi|\vb r-\vb r'|}$；源$f$是许多点源叠加，响应也叠加：
+
+      $$
+      u(\vb r)=\iiint\frac{e^{ik|\vb r-\vb r'|}}{4\pi|\vb r-\vb r'|}\,f(\vb r')\,\dd V' ,
+      $$
+
+      它满足方程，可以照定理 1 证明。用到的两条：方程是线性的，响应可以相加；方程的系数是常数，又没有边界，平移以后不变（平移不变，translation invariance），响应只依赖$\vb r-\vb r'$。
+
+      半空间里线性还在，平移不变没有了：点源上下移动，离平面的远近就变了。响应要写成两个变量的函数，用镜像法，
+
+      $$
+      G(\vb r,\vb r')=\frac{e^{ik|\vb r-\vb r'|}}{4\pi|\vb r-\vb r'|}-\frac{e^{ik|\vb r-\vb r'^*|}}{4\pi|\vb r-\vb r'^*|} ,
+      $$
+
+      平面上是$0$，$z>0$里只有$\vb r'$处一个点源，一个解是$\iiint_VGf\,\dd V'$。常微分方程里系数随时间变时，冲激响应$h(t-\tau)$要换成两个变量的$G(t,\tau)$（[阶跃函数、冲激与卷积](lesson:math.ode.convolution-impulse)第 8 题），是同一回事。
+  reference: |
+    （1）$\Delta u=\frac1r(ru)''$，$ru=\frac{\cos kr}{4\pi}$，$(ru)''=-k^2ru$；$-4\pi\varepsilon^2u'(\varepsilon)=\cos k\varepsilon+k\varepsilon\sin k\varepsilon\to1$，体积分$k^2\iiint_{B_\varepsilon}u\to0$。$\frac{\sin kr}{4\pi r}$：流出$\sin k\varepsilon-k\varepsilon\cos k\varepsilon\to0$，右边是$0$。
+
+    （2）线性组合即得。$\frac{\sin kr}r$满足齐次方程、远处趋于零而不为零，响应不唯一；$-\Delta$的情形由极值原理唯一，这里极值原理不成立，要另加条件（往外走的波），哪一个往外取决于时间因子，不在这里定。
+
+    （3）$u=\iiint\frac{e^{\pm ik|\vb r-\vb r'|}}{4\pi|\vb r-\vb r'|}f(\vb r')\,\dd V'$；线性和平移不变。半空间里竖直方向的平移不变没有了，$G=\frac{e^{ik|\vb r-\vb r'|}}{4\pi|\vb r-\vb r'|}-\frac{e^{ik|\vb r-\vb r'^*|}}{4\pi|\vb r-\vb r'^*|}$，$u=\iiint_VGf\,\dd V'$。

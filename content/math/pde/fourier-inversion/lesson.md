@@ -149,7 +149,7 @@ $$
 f(x)=\frac1{2\sqrt\pi}\,e^{-x^2/4}\,e^{i\xi_0x}.
 $$
 
-$f$是钟形的包络（envelope）$\frac1{2\sqrt\pi}e^{-x^2/4}$乘上振荡的$e^{i\xi_0x}$，所含的频率集中在$\xi_0$附近：这样的函数物理里叫作波包（wave packet）。
+$f$是钟形的:term[包络]{id="physics.oscillations-waves.envelope"}（envelope）$\frac1{2\sqrt\pi}e^{-x^2/4}$乘上振荡的$e^{i\xi_0x}$，所含的频率集中在$\xi_0$附近：这样的函数物理里叫作:term[波包]{id="physics.oscillations-waves.wave-packet"}（wave packet）。
 
 ## 常见误区
 

@@ -1,0 +1,249 @@
+- id: p1
+  tier: easy
+  statement: |
+    $-\bigl(e^{2x}y'\bigr)'=\lambda e^{2x}y$（$0<x<\pi$）、$y(0)=y(\pi)=0$的:term[特征函数]{id="math.pde.eigenfunction"}是$y_n=e^{-x}\sin nx$（$n=1,2,\dots$，见[斯图姆-刘维尔问题](lesson:math.pde.sturm-liouville-problems)）。求$f(x)=e^{-x}$的:term[广义傅里叶级数]{id="math.pde.generalized-fourier-series"}$\sum_{n=1}^\infty c_ny_n$的系数$c_3$。
+  answer:
+    type: number
+    value: 4/(3*pi)
+  hints:
+    - |
+      系数是$c_n=\frac{\langle f,y_n\rangle_w}{\langle y_n,y_n\rangle_w}$，这里的:term[权函数]{id="math.pde.weight-function"}$w$是什么？
+    - |
+      $w=e^{2x}$，所以$f\,y_n\,w=e^{-x}\cdot e^{-x}\sin nx\cdot e^{2x}=\sin nx$，$y_n^2\,w=\sin^2nx$。
+    - |
+      $\int_0^\pi\sin3x\,\dd x=\frac23$，$\int_0^\pi\sin^23x\,\dd x=\frac\pi2$，$c_3=\frac{2/3}{\pi/2}=\frac4{3\pi}\approx0.4244$。
+  solution: |
+    权函数是乘在$\lambda y$上的$w=e^{2x}$。$\langle f,y_n\rangle_w=\int_0^\pi e^{-x}\cdot e^{-x}\sin nx\cdot e^{2x}\,\dd x=\int_0^\pi\sin nx\,\dd x$，$\langle y_n,y_n\rangle_w=\int_0^\pi\sin^2nx\,\dd x=\frac\pi2$。$n=3$时前者是$\frac23$，所以$c_3=\frac4{3\pi}\approx0.4244$。
+
+    漏掉权$e^{2x}$就会算成约$1.029$：不带权时$y_1,y_2,\dots$不正交，这样算出的数不是展开式的系数。
+
+- id: p2
+  tier: easy
+  statement: |
+    考虑一个:term[斯图姆-刘维尔问题]{id="math.pde.sturm-liouville-problem"}，系数满足定理 1 的条件（$p$、$p'$、$q$、$w$在$[a,b]$上连续，连同两端$p>0$、$w>0$），$\lambda_n$、$y_n$、$R[y]$和讲解里的一样。下列说法中，正确的有哪些？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        第$3$个:term[特征函数]{id="math.pde.eigenfunction"}$y_3$在$(a,b)$里恰有$3$个零点
+      - |
+        不论$y_1$、$y_4$取哪个常数倍，$f=2y_1-3y_4$都满足$\|f\|_w^2=13$
+      - |
+        连续的$f$如果和$y_1$按权$w$正交，那么$f$在$(a,b)$里一定有零点
+      - |
+        有满足两端的条件、二阶导数连续、不恒为零的$y$，使$R[y]<\lambda_1$
+      - |
+        满足两端的条件、二阶导数连续、不恒为零的$y$，如果和$y_1$、$y_2$都按权$w$正交，那么$R[y]\ge\lambda_3$
+    value: [3, 5]
+  hints:
+    - |
+      A 看定理 1 说的零点个数；B 用按权正交算$\|f\|_w^2$；C 想一想$y_1$在$(a,b)$里变不变号；D、E 用定理 4。
+    - |
+      A：$y_n$有$n-1$个零点。B：交叉项是零，$\|f\|_w^2=4\|y_1\|_w^2+9\|y_4\|_w^2$。
+
+      C：$y_1$在$(a,b)$里没有零点，不变号；$f$如果也不变号，$\int_a^bf\,y_1w\,\dd x$会是零吗？E：在定理 4 的后半句里取$k=2$。
+    - |
+      A：$y_3$有$2$个零点，不对。B：$\|f\|_w^2=4\|y_1\|_w^2+9\|y_4\|_w^2$，$y_1$换成$2y_1$，第一项就变了，不对。C：$f$在$(a,b)$里没有零点的话，由介值定理（intermediate value theorem）不变号，$y_1$也一样，$f\,y_1w$在$(a,b)$里连续、不变号、处处不为零，积分不会是零，所以$f$一定有零点，对。
+
+      D：由定理 4，总有$R[y]\ge\lambda_1$，不对。E：定理 4 的后半句取$k=2$，对。选 C、E。
+  solution: |
+    A：由定理 1，$y_3$恰有$2$个零点，不对。B：不同的特征函数按权$w$正交，$\|f\|_w^2=4\|y_1\|_w^2+9\|y_4\|_w^2$，都取成$\|y_1\|_w=\|y_4\|_w=1$时碰巧是$13$，换个常数倍一般就不是了，不对。C：$y_1$在$(a,b)$里没有零点，由介值定理不变号；$f$如果在$(a,b)$里也没有零点，同样不变号，$f\,y_1w$连续、不变号、处处不为零，$\langle f,y_1\rangle_w\ne0$，和正交矛盾，所以对。
+
+    D：由定理 4，满足这些条件的$y$都有$R[y]\ge\lambda_1$，不对。E：定理 4 的后半句取$k=2$，对。选 C、E。
+
+- id: p3
+  tier: medium
+  statement: |
+    考虑$-y''=\lambda(1+x)y$（$0<x<1$）、$y(0)=0$、$y'(1)+2y(1)=0$。取试探函数$y=x-\beta x^2$，$\beta$由右端的条件定，求它给出的$\lambda_1$的上界$R[y]$。
+  answer:
+    type: number
+    value: 36/11
+  hints:
+    - |
+      先把$y=x-\beta x^2$代进右端的条件求$\beta$。再看$p$、$q$、$w$、$h$各是什么，分子有没有端点项。
+    - |
+      $y'(1)+2y(1)=(1-2\beta)+2(1-\beta)=0$，$\beta=\frac34$。$p=1$、$q=0$、$w=1+x$、$h=2$，分子是$\int_0^1y'^2\,\dd x+2y(1)^2$，分母是$\int_0^1(1+x)y^2\,\dd x$。
+    - |
+      $y'=1-\frac32x$，$\int_0^1y'^2\,\dd x=\frac14$，$y(1)=\frac14$，分子是$\frac14+\frac18=\frac38$。$y^2=x^2-\frac32x^3+\frac9{16}x^4$，$\int_0^1y^2\,\dd x=\frac{17}{240}$，$\int_0^1xy^2\,\dd x=\frac7{160}$，分母是$\frac{11}{96}$。
+
+      所以$R[y]=\frac38\cdot\frac{96}{11}=\frac{36}{11}\approx3.273$。
+  solution: |
+    右端的条件给出$(1-2\beta)+2(1-\beta)=0$，$\beta=\frac34$，$y=x-\frac34x^2$也满足$y(0)=0$。右端散热，$h=2$，分子是$\int_0^1\bigl(1-\frac32x\bigr)^2\dd x+2y(1)^2=\frac14+\frac18=\frac38$；也可以直接算$\int_0^1(-y'')y\,\dd x=\int_0^1\frac32\bigl(x-\frac34x^2\bigr)\dd x=\frac38$。
+
+    分母是$\int_0^1(1+x)\bigl(x^2-\frac32x^3+\frac9{16}x^4\bigr)\dd x=\frac{17}{240}+\frac7{160}=\frac{11}{96}$，所以$R[y]=\frac{36}{11}\approx3.273$，$\lambda_1\le\frac{36}{11}$。数值解是$\lambda_1\approx3.194$。漏掉端点项得$\frac{24}{11}\approx2.18$，比$\lambda_1$还小，不是上界。
+
+- id: p4
+  tier: medium
+  statement: |
+    $\mu_1<\mu_2<\cdots$是$\tan\mu=-\frac\mu2$的全部正根，$\sin\mu_nx$（$n=1,2,\dots$）是$-y''=\lambda y$（$0<x<1$）、$y(0)=0$、$y'(1)+2y(1)=0$的全部:term[特征函数]{id="math.pde.eigenfunction"}（不计常数倍）。把$f(x)=x$按它们展开，用定理 3 的等式求$\sum_{n=1}^\infty\frac1{\mu_n^2(\mu_n^2+6)}$。
+  answer:
+    type: number
+    value: 1/54
+  hints:
+    - |
+      这里$w=1$，要用$\sum_{n=1}^\infty c_n^2\|y_n\|^2=\|f\|^2$。先算$\langle f,y_n\rangle$和$\|y_n\|^2$，把$\sin\mu_n$换成$-\frac{\mu_n}2\cos\mu_n$。
+    - |
+      $\langle f,y_n\rangle=\int_0^1x\sin\mu_nx\,\dd x=-\frac{\cos\mu_n}{\mu_n}+\frac{\sin\mu_n}{\mu_n^2}=-\frac{3\cos\mu_n}{2\mu_n}$。$\|y_n\|^2=\frac12-\frac{\sin\mu_n\cos\mu_n}{2\mu_n}=\frac{2+\cos^2\mu_n}4$。
+
+      又$\cos^2\mu_n=\frac1{1+\tan^2\mu_n}=\frac4{\mu_n^2+4}$。
+    - |
+      $c_n^2\|y_n\|^2=\frac{\langle f,y_n\rangle^2}{\|y_n\|^2}=\frac{9\cos^2\mu_n}{\mu_n^2(2+\cos^2\mu_n)}$。代入$\cos^2\mu_n=\frac4{\mu_n^2+4}$，$\frac{\cos^2\mu_n}{2+\cos^2\mu_n}=\frac2{\mu_n^2+6}$，所以它是$\frac{18}{\mu_n^2(\mu_n^2+6)}$。
+
+      由定理 3，这些项的和是$\|f\|^2=\int_0^1x^2\,\dd x=\frac13$，所求的和是$\frac13\div18=\frac1{54}\approx0.01852$。
+  solution: |
+    分部积分得$\int_0^1x\sin\mu_nx\,\dd x=-\frac{\cos\mu_n}{\mu_n}+\frac{\sin\mu_n}{\mu_n^2}$，代入$\sin\mu_n=-\frac{\mu_n}2\cos\mu_n$，是$-\frac{3\cos\mu_n}{2\mu_n}$；$\int_0^1\sin^2\mu_nx\,\dd x=\frac12-\frac{\sin\mu_n\cos\mu_n}{2\mu_n}=\frac{2+\cos^2\mu_n}4$。所以
+
+    $$
+    c_n^2\|y_n\|^2=\frac{\langle f,y_n\rangle^2}{\|y_n\|^2}=\frac{9\cos^2\mu_n}{\mu_n^2(2+\cos^2\mu_n)} .
+    $$
+
+    $\cos^2\mu_n=\frac1{1+\tan^2\mu_n}=\frac4{\mu_n^2+4}$，代入得$\frac{18}{\mu_n^2(\mu_n^2+6)}$。由定理 3，$\sum_{n=1}^\infty\frac{18}{\mu_n^2(\mu_n^2+6)}=\int_0^1x^2\,\dd x=\frac13$，所求的和是$\frac1{54}\approx0.01852$。第一项用$\mu_1\approx2.2889$算是$0.01698$，已经占了九成多。
+
+- id: p5
+  tier: hard
+  statement: |
+    定理 4 要$y$的二阶导数连续，还要满足两端的条件，这道题把它放宽。系数满足定理 1 的条件，每一端的条件是$y=0$、$y'=0$或散热中的一种，散热是右端$y'(b)+hy(b)=0$、左端$-y'(a)+hy(a)=0$（$h>0$，两端的$h$可以不同）。
+
+    对在$[a,b]$上连续、分段光滑、在给定$y=0$的端取$0$的函数$y$、$z$，记$E(y,z)=\int_a^b(p\,y'z'+q\,yz)\,\dd x$，每个散热的端再加上$h\,p\,y\,z$在那一端的值。
+
+    （1）证明$E(y_n,z)=\lambda_n\langle y_n,z\rangle_w$。
+
+    （2）设$c_n$是$y$的系数，$r_N=y-\sum_{n=1}^Nc_ny_n$。证明$E(y,y)=\sum_{n=1}^N\lambda_nc_n^2\|y_n\|_w^2+E(r_N,r_N)$。
+
+    （3）证明$y$不恒为零时$\frac{E(y,y)}{\|y\|_w^2}\ge\lambda_1$，等号只在$y$是$y_1$的常数倍时成立；$y$还和$y_1,\dots,y_k$都按权$w$正交时，这个商不小于$\lambda_{k+1}$。所以试探函数只要在给定$y=0$的端为零，含$y'$的条件不必满足。
+
+    （4）取$-y''=\lambda y$（$0<x<1$）、$y(0)=0$、$y'(1)=0$和$y=x$。$\frac{E(y,y)}{\|y\|^2}$给出的上界是多少？改用$\frac{\int_0^1(-y'')y\,\dd x}{\int_0^1y^2\,\dd x}$呢，为什么不行？
+  hints:
+    - |
+      （1）对$\int_a^bp\,y_n'z'\,\dd x$分部积分，把导数从$z$上移走，再看端点项。（2）记$S_N=\sum_{n=1}^Nc_ny_n$，$y=S_N+r_N$，用（1）算$E(S_N,S_N)$和$E(S_N,r_N)$。（3）$E(r_N,r_N)$里只有$q$的那一项可能是负的，它能负到哪里去？（4）$y=x$满足右端的条件吗？
+    - |
+      （1）端点项是$\bigl[p\,y_n'z\bigr]_a^b$，逐端看三种条件。（2）$n\le N$时$\langle y_n,r_N\rangle_w=0$。
+
+      （3）设$m$是$\frac qw$在$[a,b]$上的最小值，$E(r_N,r_N)\ge m\|r_N\|_w^2$，由定理 3 右边趋于$0$。看等号时，把某个$(\lambda_j-\lambda_1)c_j^2\|y_j\|_w^2$（$j\ge2$）留在式子里。
+    - |
+      （1）$p\,y_n'$有连续的导数，$z$连续、分段光滑，在每一段上分部积分再相加，分点处的项抵消，$\int_a^bp\,y_n'z'\,\dd x=\bigl[p\,y_n'z\bigr]_a^b-\int_a^b(p\,y_n')'z\,\dd x$。给定$y=0$的端$z=0$，给定$y'=0$的端$y_n'=0$，都没有端点项；散热的右端$p\,y_n'z=-h\,p\,y_nz$，左端$-p\,y_n'z=-h\,p\,y_nz$，正好和$E$里加上的项抵消。所以$E(y_n,z)=\int_a^b\bigl[-(p\,y_n')'+q\,y_n\bigr]z\,\dd x=\lambda_n\langle y_n,z\rangle_w$。
+
+      （2）记$S_N=\sum_{n=1}^Nc_ny_n$，$r_N=y-S_N$也连续、分段光滑、在给定$y=0$的端为零。$n\le N$时$\langle y_n,S_N\rangle_w=c_n\|y_n\|_w^2=\langle y_n,y\rangle_w$，所以$\langle y_n,r_N\rangle_w=0$。由（1），$E(S_N,r_N)=\sum_{n=1}^Nc_n\lambda_n\langle y_n,r_N\rangle_w=0$，$E(S_N,S_N)=\sum_{n=1}^Nc_n\lambda_n\langle y_n,S_N\rangle_w=\sum_{n=1}^N\lambda_nc_n^2\|y_n\|_w^2$。代进$E(y,y)=E(S_N,S_N)+2E(S_N,r_N)+E(r_N,r_N)$就是要证的。
+
+      （3）$\frac qw$在$[a,b]$上连续，有最小值$m$；$p\,r_N'^2\ge0$，散热端加上的$h\,p\,r_N^2\ge0$，所以$E(r_N,r_N)\ge\int_a^bq\,r_N^2\,\dd x\ge m\|r_N\|_w^2$。又$\lambda_n\ge\lambda_1$，由（2），$E(y,y)\ge\lambda_1\sum_{n=1}^Nc_n^2\|y_n\|_w^2+m\|r_N\|_w^2$。令$N\to\infty$，由定理 3 右边趋于$\lambda_1\|y\|_w^2$，所以$E(y,y)\ge\lambda_1\|y\|_w^2$。
+
+      取等号时，任取$j\ge2$，$N\ge j$时右边可以多留一项$(\lambda_j-\lambda_1)c_j^2\|y_j\|_w^2$；令$N\to\infty$，得$(\lambda_j-\lambda_1)c_j^2\|y_j\|_w^2\le0$，$c_j=0$。于是由定理 3，$\|y-c_1y_1\|_w=0$，两者都连续，$y=c_1y_1$；反过来由（1），$E(y_1,y_1)=\lambda_1\|y_1\|_w^2$。$y$和$y_1,\dots,y_k$都按权$w$正交时，$c_1=\dots=c_k=0$，同样得$E(y,y)\ge\lambda_{k+1}\|y\|_w^2$，$y_{k+1}$取到等号。
+
+      （4）$E(y,y)=\int_0^11\,\dd x=1$，$\|y\|^2=\frac13$，上界是$3$；精确的$\lambda_1$是$\frac{\pi^2}4\approx2.467$（[瑞利商与特征值的变分刻画](lesson:math.calculus-of-variations.rayleigh-quotient)第 6 题也得到这个数），确实不超过$3$。$y=x$时$-y''=0$，后一个式子是$0$，比$\lambda_1$小，不是上界。两个分子之差是端点项$\bigl[p\,y\,y'\bigr]_0^1=1$，右端的条件$y'(1)=0$满足时它是零。
+
+      $E(y,y)$除以$\|y\|_w^2$的最小值点$y_1$自动满足含$y'$的条件，变分法把这样的条件叫作:term[自然边界条件]{id="math.calculus-of-variations.natural-boundary-condition"}（natural boundary condition，见[自然边界条件与可动端点](lesson:math.calculus-of-variations.natural-boundary-conditions)）。
+  reference: |
+    （1）分段分部积分，$E(y_n,z)=\int[-(p\,y_n')'+q\,y_n]z$加端点项；$y=0$端$z=0$，$y'=0$端$y_n'=0$，散热端的端点项和$E$里添的$hpy_nz$抵消，所以等于$\lambda_n\langle y_n,z\rangle_w$。
+
+    （2）$\langle y_n,r_N\rangle_w=0$（$n\le N$），由（1）$E(S_N,r_N)=0$，$E(S_N,S_N)=\sum_{n\le N}\lambda_nc_n^2\|y_n\|_w^2$，展开$E(y,y)$。
+
+    （3）$E(r_N,r_N)\ge m\|r_N\|_w^2\to0$，$m=\min\frac qw$，所以$E(y,y)\ge\sum\lambda_nc_n^2\|y_n\|_w^2\ge\lambda_1\|y\|_w^2$；等号迫使$c_j=0$（$j\ge2$），$y=c_1y_1$。和$y_1,\dots,y_k$正交时$c_1=\dots=c_k=0$，同样得$\ge\lambda_{k+1}$。
+
+    （4）$E=1$、$\|y\|^2=\frac13$，上界$3\ge\frac{\pi^2}4$；另一式是$0$，两者差端点项$y(1)y'(1)=1$，右端的条件$y'(1)=0$满足时它是零。
+
+- id: p6
+  tier: hard
+  statement: |
+    系数满足定理 1 的条件，$f$在$[a,b]$上连续，$f_n=\frac{\langle f,y_n\rangle_w}{\langle y_n,y_n\rangle_w}$。考虑$-(p\,y')'+q\,y=\lambda w\,y+w\,f$，两端的条件和:term[斯图姆-刘维尔问题]{id="math.pde.sturm-liouville-problem"}的一样（齐次）。
+
+    （1）设$y$是它的解（二阶导数连续），$c_n$是$y$的系数。证明$(\lambda_n-\lambda)c_n=f_n$，所以$\lambda$不是:term[特征值]{id="math.pde.eigenvalue"}时解至多有一个。
+
+    （2）$\lambda=\lambda_k$时，证明有解必须$\langle f,y_k\rangle_w=0$。有解的话，有多少个？
+
+    （3）在$[0,\pi]$上$-y''=y+f$，$y(0)=y(\pi)=0$。$f=\cos x$和$f=1$时各有没有解？有的话全部求出来。
+
+    （4）弦受外力，$u_{tt}=u_{xx}+f(x)\cos\omega t$，$u(0,t)=u(\pi,t)=0$。形如$X(x)\cos\omega t$的解，$X$满足什么？$\omega=1$、$f=1$时有没有这样的解，弦会怎样？
+  hints:
+    - |
+      （1）照定理 4 的证明，把$F=\frac{-(p\,y')'+q\,y}w$和$y_n$的带权内积用两种办法算。（2）在（1）里取$n=k$；再看两个解之差满足什么。（3）$\lambda=1$是第一个特征值，先看（2）的条件。（4）代进去，约掉$\cos\omega t$。
+    - |
+      （1）$\langle F,y_n\rangle_w=\lambda_n\langle y,y_n\rangle_w$，又$F=\lambda y+f$；解的唯一要用完备。（2）$n=k$时左边是零，两个解之差是零或$\lambda_k$的特征函数。（3）$\int_0^\pi\cos x\sin x\,\dd x=0$，$\int_0^\pi\sin x\,\dd x=2$；$f=\cos x$时试$y=Ax\sin x$。（4）$\omega=1$时$X$满足的正是（3）；再看$u$的第一个系数$a_1(t)$满足什么方程。
+    - |
+      （1）方程两边除以$w$，$F=\frac{-(p\,y')'+q\,y}w=\lambda y+f$。由斯图姆-刘维尔问题一节的定理 1，$\langle F,y_n\rangle_w=\lambda_n\langle y,y_n\rangle_w=\lambda_nc_n\|y_n\|_w^2$；另一方面它等于$(\lambda c_n+f_n)\|y_n\|_w^2$。所以$(\lambda_n-\lambda)c_n=f_n$。$\lambda$不是特征值时$c_n=\frac{f_n}{\lambda_n-\lambda}$由$f$定出；两个解之差连续、和每个$y_n$都按权$w$正交，由完备恒为零，解至多有一个。
+
+      （2）$n=k$时左边是零，所以$f_k=0$，即$\langle f,y_k\rangle_w=0$。两个解之差满足$-(p\,y')'+q\,y=\lambda_kw\,y$和两端的条件，由定理 1 是$y_k$的常数倍；反过来，一个解加上$y_k$的常数倍还是解。所以有解就有无穷多个，彼此差$y_k$的常数倍。
+
+      （3）这里$\lambda=1=\lambda_1$，$y_1=\sin x$。$f=1$时$\int_0^\pi\sin x\,\dd x=2\ne0$，没有解。$f=\cos x$时条件满足，试$y=Ax\sin x$：$-y''-y=-2A\cos x$，取$A=-\frac12$，它在两端为零，是一个解。全部的解是$-\frac12x\sin x+C\sin x$，$C$是任意常数。
+
+      （4）代入得$-\omega^2X\cos\omega t=(X''+f)\cos\omega t$，即$-X''=\omega^2X+f$、$X(0)=X(\pi)=0$，就是$\lambda=\omega^2$的这个问题。$\omega=1$、$f=1$时没有解。形式上设$u=\sum_{n=1}^\infty a_n(t)\sin nx$，$n=1$的系数满足$a_1''+a_1=f_1\cos t$，$f_1=\frac2\pi\int_0^\pi\sin x\,\dd x=\frac4\pi$；$a_1=\frac{f_1}2t\sin t$满足它，别的解只差$\cos t$、$\sin t$的组合，所以不论怎样开始，时间长了振幅都越来越大、没有上限，这就是共振（resonance，见[待定系数法](lesson:math.ode.undetermined-coefficients)）。$f=\cos x$时$f_1=0$，外力和$\sin x$正交，推不动这个形状，频率对上了也不共振。
+  reference: |
+    （1）$F=\lambda y+f$，$\langle F,y_n\rangle_w=\lambda_nc_n\|y_n\|_w^2=(\lambda c_n+f_n)\|y_n\|_w^2$，得$(\lambda_n-\lambda)c_n=f_n$；两解之差系数全为零，由完备为零。
+
+    （2）$n=k$给出$f_k=0$；有解时全部解差$y_k$的常数倍，无穷多个。
+
+    （3）$f=1$：$\int_0^\pi\sin x=2\ne0$，无解；$f=\cos x$：$-\frac12x\sin x+C\sin x$。
+
+    （4）$-X''=\omega^2X+f$；$\omega=1$、$f=1$时$a_1=\frac{f_1}2t\sin t$（$f_1=\frac4\pi$），振幅线性增长，共振；$f=\cos x$时$f_1=0$，不共振。
+
+- id: p7
+  tier: thinking
+  statement: |
+    讲解里的区间都是有限的。
+
+    （1）$-y''=\lambda y$、$y(0)=y(L)=0$，相邻的$\sqrt{\lambda_n}$相差多少？$L\to+\infty$时，:term[特征值]{id="math.pde.eigenvalue"}在$(0,+\infty)$上怎样分布？
+
+    （2）换成半无界的杆$x>0$，只给$y(0)=0$。哪些$\lambda$有在$x>0$上有界、不恒为零的解？这些解的$\int_0^{+\infty}y^2\,\dd x$收敛吗？定理 1 和系数公式$c_n=\frac{\langle f,y_n\rangle_w}{\langle y_n,y_n\rangle_w}$各有什么地方不能照搬？
+
+    （3）设$f$分段光滑，只在有限的范围里不为零。把它在$[0,L]$上的正弦级数写成对$\xi_n=\frac{n\pi}L$、间隔$\Delta\xi=\frac\pi L$的和，形式上令$L\to+\infty$，得到什么？等式$\sum c_n^2\|y_n\|^2=\|f\|^2$形式上又变成什么？
+
+    （4）把$f$延成奇函数，和:term[傅里叶变换]{id="math.pde.fourier-transform"}（Fourier transform，$\hat f(\xi)=\int_{-\infty}^{+\infty}f(x)e^{-i\xi x}\,\dd x$，见[傅里叶变换](lesson:math.pde.fourier-transform)）对照：特征函数、系数和（3）的两个式子各对应什么？
+  hints:
+    - |
+      （1）$\lambda_n=\bigl(\frac{n\pi}L\bigr)^2$。（2）按$\lambda$的符号分三种情形。（3）$b_n=\frac2L\int_0^Lf\sin\xi_ns\,\dd s$，把$\frac2L$换成$\frac2\pi\Delta\xi$。（4）奇函数乘$\cos\xi x$的积分是零。
+    - |
+      （2）$\lambda>0$时$\sin\sqrt\lambda x$有界，它的平方在$[0,M]$上的积分随$M$怎样变？（3）记$g(\xi)=\int_0^{+\infty}f(s)\sin\xi s\,\dd s$，级数是$\frac2\pi\sum g(\xi_n)\sin\xi_nx\,\Delta\xi$；$\|\sin\xi_nx\|^2=\frac L2=\frac\pi{2\Delta\xi}$。（4）$\hat f(\xi)=-2ig(\xi)$。
+    - |
+      （1）$\sqrt{\lambda_n}=\frac{n\pi}L$，相邻的相差$\frac\pi L$。$L\to+\infty$时间隔趋于$0$，任何一段正数里都挤进越来越多的特征值，最后每个正数附近都有：分立的一列变成连成一片。
+
+      （2）$\lambda>0$时$\sin\sqrt\lambda x$有界；$\lambda=0$时是$x$，$\lambda=-k^2<0$时是$e^{kx}-e^{-kx}$，都无界。所以每个$\lambda>0$都行。$\int_0^M\sin^2\sqrt\lambda x\,\dd x=\frac M2-\frac{\sin2\sqrt\lambda M}{4\sqrt\lambda}$，$M\to+\infty$时趋于无穷，积分发散。定理 1 的「排成一列、有最小的、趋于无穷」和「恰有$n-1$个零点」都不成立（每个解都有无穷多个零点）；系数公式的分母成了无穷大，也没有「第$n$个」可说。
+
+      （3）$L$大到包住$f$不为零的范围时，$b_n=\frac2L\int_0^Lf\sin\xi_ns\,\dd s=\frac2\pi g(\xi_n)\,\Delta\xi$，其中$g(\xi)=\int_0^{+\infty}f(s)\sin\xi s\,\dd s$。级数是$\frac2\pi\sum g(\xi_n)\sin\xi_nx\,\Delta\xi$，像一个黎曼和（Riemann sum），$L\to+\infty$时形式上成为$f(x)=\frac2\pi\int_0^{+\infty}g(\xi)\sin\xi x\,\dd\xi$。
+
+      等式里$b_n^2\cdot\frac L2=\frac4{\pi^2}g(\xi_n)^2(\Delta\xi)^2\cdot\frac\pi{2\Delta\xi}=\frac2\pi g(\xi_n)^2\,\Delta\xi$，形式上成为$\frac2\pi\int_0^{+\infty}g(\xi)^2\,\dd\xi=\int_0^{+\infty}f(x)^2\,\dd x$。
+
+      （4）$f$延成奇函数，$\hat f(\xi)=\int_{-\infty}^{+\infty}f(x)e^{-i\xi x}\,\dd x=-2ig(\xi)$。特征函数$\sin\frac{n\pi x}L$对应$e^{i\xi x}$（成对地合成$\sin\xi x$），序号$n$换成连续变化的$\xi$；系数$b_n$对应$\hat f(\xi)$；第（3）问的第一个式子就是:term[傅里叶反演公式]{id="math.pde.fourier-inversion-formula"}（Fourier inversion formula）$f(x)=\frac1{2\pi}\int_{-\infty}^{+\infty}\hat f(\xi)e^{i\xi x}\,\dd\xi$，因为$g$是奇函数，只剩$\sin\xi x$。第二个式子乘$2$，就是$\int_{-\infty}^{+\infty}f^2\,\dd x=\frac1{2\pi}\int_{-\infty}^{+\infty}|\hat f|^2\,\dd\xi$，见[傅里叶反演公式](lesson:math.pde.fourier-inversion#thm-plancherel)。
+  reference: |
+    （1）间隔$\frac\pi L\to0$，特征值在$(0,+\infty)$上越来越密，连成一片。
+
+    （2）每个$\lambda>0$都有有界解$\sin\sqrt\lambda x$，$\int_0^{+\infty}\sin^2$发散；没有分立的、有最小值的一列特征值，每个解有无穷多个零点，系数公式的分母无穷大。
+
+    （3）$b_n=\frac2\pi g(\xi_n)\Delta\xi$，$f=\frac2\pi\int_0^{+\infty}g\sin\xi x\,\dd\xi$，$\frac2\pi\int_0^{+\infty}g^2\,\dd\xi=\int_0^{+\infty}f^2\,\dd x$。
+
+    （4）$\hat f=-2ig$；特征函数$\to e^{i\xi x}$，系数$\to\hat f(\xi)$，两个式子分别是反演公式和$\int|f|^2=\frac1{2\pi}\int|\hat f|^2$。
+
+- id: p8
+  tier: thinking
+  statement: |
+    在$[0,\pi]$上$-y''=\lambda y$，$y(0)=y(\pi)=0$，$\lambda_1=1$，$\lambda_2=4$。设想不知道$y_1=\sin x$，手里只有一个近似$\tilde y_1=\sin x+\varepsilon\sin2x$（$0<\varepsilon<1$）。
+
+    （1）验证$y=\sin2x-\varepsilon\sin x$和$\tilde y_1$正交。$R[y]$是多少？和$\lambda_2$比呢？
+
+    （2）这和定理 4 的后半句矛盾吗？用「和近似的$y_1$正交的试探函数」估计$\lambda_2$，有什么风险？
+
+    （3）设$\varphi_1$、$\varphi_2$是两个线性无关的试探函数，都满足两端的条件、二阶导数连续。为什么$a\varphi_1+b\varphi_2$（$a$、$b$不全为零）里$R$的最大值一定不小于$\lambda_2$？取$\varphi_1=x(\pi-x)$、$\varphi_2=x(\pi-x)(\pi-2x)$试一试。
+
+    （4）推广：不知道$y_1,\dots,y_{k-1}$时，怎样得到$\lambda_k$可靠的上界？试探函数怎样取，上界正好是$\lambda_k$？
+  hints:
+    - |
+      （1）用$\int_0^\pi\sin mx\sin nx\,\dd x=0$（$m\ne n$）。（2）$y$的系数$c_1$是零吗？（3）$a\varphi_1+b\varphi_2$里有没有和$y_1$正交的？（4）$k$个试探函数的组合里，有没有和$y_1,\dots,y_{k-1}$都正交的？
+    - |
+      （1）$R[y]=\frac{4+\varepsilon^2}{1+\varepsilon^2}$。（2）定理 4 要和$y_1$本身正交。（3）$a\langle\varphi_1,y_1\rangle+b\langle\varphi_2,y_1\rangle=0$是$a$、$b$的一个齐次方程；例子里$\varphi_1$关于$x=\frac\pi2$对称，$\varphi_2$关于它反对称。（4）$k$个未知数、$k-1$个齐次方程。
+    - |
+      （1）$\int_0^\pi y\,\tilde y_1\,\dd x=\frac\pi2(\varepsilon-\varepsilon)=0$。$\int_0^\pi y'^2\,\dd x=\frac\pi2(4+\varepsilon^2)$，$\int_0^\pi y^2\,\dd x=\frac\pi2(1+\varepsilon^2)$，$R[y]=\frac{4+\varepsilon^2}{1+\varepsilon^2}$，比$\lambda_2=4$小$\frac{3\varepsilon^2}{1+\varepsilon^2}$。
+
+      （2）不矛盾：定理 4 要$y$和$y_1$本身正交，这里$y$含有$-\varepsilon\sin x$，$c_1=-\varepsilon\ne0$，$R[y]$是$\lambda_1=1$、$\lambda_2=4$按$\varepsilon^2:1$加权的平均。风险是算出来的数可能比$\lambda_2$小，当不了上界；近似的$y_1$差了多少，单看这个数看不出来。
+
+      （3）要$a\varphi_1+b\varphi_2$和$y_1$正交，就是$a\langle\varphi_1,y_1\rangle+b\langle\varphi_2,y_1\rangle=0$，两个未知数一个齐次方程，有不全为零的解；$\varphi_1$、$\varphi_2$线性无关，这个组合不恒为零，由定理 4 它的$R\ge\lambda_2$，所以最大值不小于$\lambda_2$。（$R$不随整体的倍数变，取$a=\cos\theta$、$b=\sin\theta$，它是$\theta$的连续函数，最大值取得到。）
+
+      例子里$\varphi_1$关于$x=\frac\pi2$对称，$\varphi_2$反对称，$\int_0^\pi\varphi_1\varphi_2\,\dd x=0$，$\int_0^\pi\varphi_1'\varphi_2'\,\dd x=0$，所以$R[a\varphi_1+b\varphi_2]$是$R[\varphi_1]=\frac{10}{\pi^2}$和$R[\varphi_2]=\frac{42}{\pi^2}$的加权平均，最大值是$\frac{42}{\pi^2}\approx4.26$，确实不小于$4$。
+
+      （4）取$k$个线性无关的试探函数，它们的组合里$R$的最大值就是$\lambda_k$的上界：要和$y_1,\dots,y_{k-1}$都正交，是$k$个未知数、$k-1$个齐次方程，有不全为零的解，这个组合的$R\ge\lambda_k$。试探函数正好取$y_1,\dots,y_k$时，组合的$R$是$\lambda_1,\dots,\lambda_k$的加权平均，最大值是$\lambda_k$。所以$\lambda_k$是所有取法里这个最大值的最小值，这叫作极小极大原理（min-max principle），刻画$\lambda_k$不用先知道前面的特征函数。
+  reference: |
+    （1）内积$\frac\pi2(\varepsilon-\varepsilon)=0$，$R=\frac{4+\varepsilon^2}{1+\varepsilon^2}<4$。
+
+    （2）不矛盾，$c_1=-\varepsilon\ne0$；近似的$y_1$会让估计低于$\lambda_2$，不是上界。
+
+    （3）组合里总有和$y_1$正交的非零函数，$R\ge\lambda_2$；例子的最大值$\frac{42}{\pi^2}\approx4.26\ge4$。
+
+    （4）$k$个试探函数的组合里$R$的最大值不小于$\lambda_k$，取$y_1,\dots,y_k$时相等（极小极大原理）。
