@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 360" width="620" height="360" font-size="14">
+  <!-- 抛三枚均匀的硬币，正面记 1、反面记 0。上面一排是 8 个样本点，按正面的个数分四组（x = 150；248、290、332；388、430、472；570）；每个样本点连一条线到中间数轴上它的 X 值（正面的个数，刻度 0、1、2、3 在 x = 150、290、430、570）。下面的柱图是分布列，柱高按 1/8 对应 32 像素画：1/8、3/8、3/8、1/8。连到 2 的三条线和 2 处的柱子用强调色 -->
+  <!-- 左侧三行说明 -->
+  <g fill="currentColor">
+    <text x="12" y="40">样本点</text>
+    <text x="12" y="62" font-style="italic">ω</text>
+    <text x="12" y="166">取值</text>
+    <text x="12" y="188"><tspan font-style="italic">X</tspan><tspan dx="2">(</tspan><tspan font-style="italic">ω</tspan>)</text>
+    <text x="12" y="278">概率</text>
+    <text x="12" y="300"><tspan font-style="italic">P</tspan><tspan dx="2">(</tspan><tspan font-style="italic">X</tspan> = <tspan font-style="italic">k</tspan>)</text>
+  </g>
+  <!-- 上面一排：8 个样本点 -->
+  <g fill="currentColor" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="150" y="48">000</text>
+    <text x="248" y="48">100</text>
+    <text x="290" y="48">010</text>
+    <text x="332" y="48">001</text>
+    <text x="388" y="48">110</text>
+    <text x="430" y="48">101</text>
+    <text x="472" y="48">011</text>
+    <text x="570" y="48">111</text>
+  </g>
+  <g fill="currentColor">
+    <circle cx="150" cy="61" r="2.5" />
+    <circle cx="248" cy="61" r="2.5" />
+    <circle cx="290" cy="61" r="2.5" />
+    <circle cx="332" cy="61" r="2.5" />
+    <circle cx="388" cy="61" r="2.5" />
+    <circle cx="430" cy="61" r="2.5" />
+    <circle cx="472" cy="61" r="2.5" />
+    <circle cx="570" cy="61" r="2.5" />
+  </g>
+  <!-- 每个样本点连到它的 X 值 -->
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <line x1="150" y1="64" x2="150" y2="158" />
+    <line x1="248" y1="64" x2="290" y2="158" />
+    <line x1="290" y1="64" x2="290" y2="158" />
+    <line x1="332" y1="64" x2="290" y2="158" />
+    <line x1="570" y1="64" x2="570" y2="158" />
+  </g>
+  <g stroke-width="1.8" fill="none" style="stroke: var(--accent, #2563eb)">
+    <line x1="388" y1="64" x2="430" y2="158" />
+    <line x1="430" y1="64" x2="430" y2="158" />
+    <line x1="472" y1="64" x2="430" y2="158" />
+  </g>
+  <!-- 数轴和刻度 -->
+  <line x1="110" y1="162" x2="598" y2="162" stroke="currentColor" stroke-width="1.2" />
+  <polygon points="606,162 596,157.5 596,166.5" fill="currentColor" />
+  <g fill="currentColor">
+    <circle cx="150" cy="162" r="4" />
+    <circle cx="290" cy="162" r="4" />
+    <circle cx="570" cy="162" r="4" />
+  </g>
+  <circle cx="430" cy="162" r="4.5" style="fill: var(--accent, #2563eb)" />
+  <g fill="currentColor" text-anchor="middle">
+    <text x="150" y="186">0</text>
+    <text x="290" y="186">1</text>
+    <text x="430" y="186">2</text>
+    <text x="570" y="186">3</text>
+  </g>
+  <!-- 分布列的柱图：底线 y = 330，1/8 对应 32 像素 -->
+  <line x1="110" y1="330" x2="606" y2="330" stroke="currentColor" stroke-width="1.2" />
+  <g fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.2">
+    <rect x="132" y="298" width="36" height="32" />
+    <rect x="272" y="234" width="36" height="96" />
+    <rect x="552" y="298" width="36" height="32" />
+  </g>
+  <rect x="412" y="234" width="36" height="96" fill-opacity="0.35" stroke-width="1.6" style="fill: var(--accent, #2563eb); stroke: var(--accent, #2563eb)" />
+  <g fill="currentColor" text-anchor="middle">
+    <text x="150" y="290">1/8</text>
+    <text x="290" y="226">3/8</text>
+    <text x="430" y="226">3/8</text>
+    <text x="570" y="290">1/8</text>
+  </g>
+  <g fill="currentColor" text-anchor="middle" font-size="13">
+    <text x="150" y="349">0</text>
+    <text x="290" y="349">1</text>
+    <text x="430" y="349">2</text>
+    <text x="570" y="349">3</text>
+  </g>
+</svg>

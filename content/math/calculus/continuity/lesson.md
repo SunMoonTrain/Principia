@@ -27,7 +27,7 @@ status: reviewed
 反例：$\frac{x^2-4}{x-2}$在$2$处没有定义，所以不连续，尽管极限是$4$；补上$f(2)=4$，它就连续了，补成别的数仍不连续。$\frac{|x|}{x}$在$0$处的:term[左极限]{id="math.calculus.left-limit"}（left-hand limit）和:term[右极限]{id="math.calculus.right-limit"}（right-hand limit）不相等，$f(0)$定义成多少都不连续。
 
 ::anchor{id="def-one-sided-continuous"}
-如果$\lim_{x\to a^-}f(x)=f(a)$，就说$f$在$a$处左连续（left-continuous）；如果$\lim_{x\to a^+}f(x)=f(a)$，就说右连续（right-continuous）。$f$在开区间$(a,b)$内每一点都连续，就说$f$在$(a,b)$上连续；如果它还在$a$处右连续、在$b$处左连续，就说$f$在闭区间$[a,b]$上连续。在区间上连续的函数叫作:term[连续函数]{id="math.calculus.continuous"}（continuous function）。
+如果$\lim_{x\to a^-}f(x)=f(a)$，就说$f$在$a$处:term[左连续]{id="math.calculus.left-continuous"}（left-continuous）；如果$\lim_{x\to a^+}f(x)=f(a)$，就说:term[右连续]{id="math.calculus.right-continuous"}（right-continuous）。$f$在开区间$(a,b)$内每一点都连续，就说$f$在$(a,b)$上连续；如果它还在$a$处右连续、在$b$处左连续，就说$f$在闭区间$[a,b]$上连续。在区间上连续的函数叫作:term[连续函数]{id="math.calculus.continuous"}（continuous function）。
 
 为什么要单侧连续：区间的端点只有一侧，比如$\sqrt x$在$0$处左边没有定义，只能要求右连续，它在$[0,+\infty)$上连续。边界情况：$\lfloor x\rfloor$（不超过$x$的最大整数）在每个整数处右连续、不左连续，所以它在$[0,1]$上不连续，在$[0,1)$上连续。
 

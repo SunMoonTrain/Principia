@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 352" width="600" height="352" font-size="14">
+  <!-- 掷一红一蓝两颗骰子的 36 个样本点 (i, j)：i 在 x = 190, 234, …, 410，j 在 y = 296, 252, …, 76。竖的圆角框圈住 i = 5 的一列（事件 A），斜的圆角框圈住 i = j 的对角线（事件 B），公共点 (5, 5) 用强调色画大 -->
+  <g stroke="currentColor" fill="none" stroke-width="1.2">
+    <line x1="164" y1="322" x2="440" y2="322" />
+    <line x1="164" y1="322" x2="164" y2="46" />
+  </g>
+  <g stroke="currentColor">
+    <line x1="190" y1="322" x2="190" y2="317" />
+    <line x1="234" y1="322" x2="234" y2="317" />
+    <line x1="278" y1="322" x2="278" y2="317" />
+    <line x1="322" y1="322" x2="322" y2="317" />
+    <line x1="366" y1="322" x2="366" y2="317" />
+    <line x1="410" y1="322" x2="410" y2="317" />
+    <line x1="164" y1="296" x2="169" y2="296" />
+    <line x1="164" y1="252" x2="169" y2="252" />
+    <line x1="164" y1="208" x2="169" y2="208" />
+    <line x1="164" y1="164" x2="169" y2="164" />
+    <line x1="164" y1="120" x2="169" y2="120" />
+    <line x1="164" y1="76" x2="169" y2="76" />
+  </g>
+  <g fill="currentColor" text-anchor="middle">
+    <text x="190" y="341">1</text>
+    <text x="234" y="341">2</text>
+    <text x="278" y="341">3</text>
+    <text x="322" y="341">4</text>
+    <text x="366" y="341">5</text>
+    <text x="410" y="341">6</text>
+  </g>
+  <g fill="currentColor" text-anchor="end">
+    <text x="154" y="301">1</text>
+    <text x="154" y="257">2</text>
+    <text x="154" y="213">3</text>
+    <text x="154" y="169">4</text>
+    <text x="154" y="125">5</text>
+    <text x="154" y="81">6</text>
+  </g>
+  <text x="450" y="327" fill="currentColor">红骰子 <tspan font-style="italic">i</tspan></text>
+  <text x="164" y="32" fill="currentColor" text-anchor="middle">蓝骰子 <tspan font-style="italic">j</tspan></text>
+  <!-- 事件 A、B 的框：边离框里的点 16，离框外的点至少 15 -->
+  <g fill="none" stroke="currentColor" stroke-width="1.8">
+    <rect x="350" y="60" width="32" height="252" rx="16" />
+    <rect x="128" y="170" width="344" height="32" rx="16" transform="rotate(-45 300 186)" />
+  </g>
+  <text x="366" y="46" fill="currentColor" text-anchor="middle"><tspan font-style="italic">A</tspan>：红骰子是 5 点</text>
+  <text x="440" y="74" fill="currentColor"><tspan font-style="italic">B</tspan>：点数相同</text>
+  <!-- 36 个样本点，(5, 5) 另画 -->
+  <g fill="currentColor">
+    <circle cx="190" cy="296" r="4" />
+    <circle cx="234" cy="296" r="4" />
+    <circle cx="278" cy="296" r="4" />
+    <circle cx="322" cy="296" r="4" />
+    <circle cx="366" cy="296" r="4" />
+    <circle cx="410" cy="296" r="4" />
+    <circle cx="190" cy="252" r="4" />
+    <circle cx="234" cy="252" r="4" />
+    <circle cx="278" cy="252" r="4" />
+    <circle cx="322" cy="252" r="4" />
+    <circle cx="366" cy="252" r="4" />
+    <circle cx="410" cy="252" r="4" />
+    <circle cx="190" cy="208" r="4" />
+    <circle cx="234" cy="208" r="4" />
+    <circle cx="278" cy="208" r="4" />
+    <circle cx="322" cy="208" r="4" />
+    <circle cx="366" cy="208" r="4" />
+    <circle cx="410" cy="208" r="4" />
+    <circle cx="190" cy="164" r="4" />
+    <circle cx="234" cy="164" r="4" />
+    <circle cx="278" cy="164" r="4" />
+    <circle cx="322" cy="164" r="4" />
+    <circle cx="366" cy="164" r="4" />
+    <circle cx="410" cy="164" r="4" />
+    <circle cx="190" cy="120" r="4" />
+    <circle cx="234" cy="120" r="4" />
+    <circle cx="278" cy="120" r="4" />
+    <circle cx="322" cy="120" r="4" />
+    <circle cx="410" cy="120" r="4" />
+    <circle cx="190" cy="76" r="4" />
+    <circle cx="234" cy="76" r="4" />
+    <circle cx="278" cy="76" r="4" />
+    <circle cx="322" cy="76" r="4" />
+    <circle cx="366" cy="76" r="4" />
+    <circle cx="410" cy="76" r="4" />
+  </g>
+  <circle cx="366" cy="120" r="7" style="fill: var(--accent, #2563eb)" />
+</svg>

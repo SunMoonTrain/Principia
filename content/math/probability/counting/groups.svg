@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 232" width="620" height="232" font-size="14">
+  <!-- 四个等大的方框，一个方框是 a、b、c、d 里取三个的一个组合（标题，强调色），框里是这三个字母的六个排列（等宽字体）；下面写明个数 -->
+  <g fill="none" stroke="currentColor" stroke-width="1.4">
+    <rect x="18" y="44" width="134" height="116" rx="10" />
+    <rect x="168" y="44" width="134" height="116" rx="10" />
+    <rect x="318" y="44" width="134" height="116" rx="10" />
+    <rect x="468" y="44" width="134" height="116" rx="10" />
+  </g>
+  <!-- 标题：组合写成集合，字母用斜体，和正文一致 -->
+  <g font-size="15" text-anchor="middle" style="fill: var(--accent, #2563eb)">
+    <text x="85" y="30">组合 {<tspan font-style="italic">a</tspan>, <tspan font-style="italic">b</tspan>, <tspan font-style="italic">c</tspan><tspan dx="2">}</tspan></text>
+    <text x="235" y="30">组合 {<tspan font-style="italic">a</tspan>, <tspan font-style="italic">b</tspan>, <tspan font-style="italic">d</tspan><tspan dx="2">}</tspan></text>
+    <text x="385" y="30">组合 {<tspan font-style="italic">a</tspan>, <tspan font-style="italic">c</tspan>, <tspan font-style="italic">d</tspan><tspan dx="2">}</tspan></text>
+    <text x="535" y="30">组合 {<tspan font-style="italic">b</tspan>, <tspan font-style="italic">c</tspan>, <tspan font-style="italic">d</tspan><tspan dx="2">}</tspan></text>
+  </g>
+  <!-- 框里：六个排列，两列三行 -->
+  <g font-size="17" text-anchor="middle" fill="currentColor" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="53" y="77">abc</text>
+    <text x="117" y="77">acb</text>
+    <text x="53" y="109">bac</text>
+    <text x="117" y="109">bca</text>
+    <text x="53" y="141">cab</text>
+    <text x="117" y="141">cba</text>
+    <text x="203" y="77">abd</text>
+    <text x="267" y="77">adb</text>
+    <text x="203" y="109">bad</text>
+    <text x="267" y="109">bda</text>
+    <text x="203" y="141">dab</text>
+    <text x="267" y="141">dba</text>
+    <text x="353" y="77">acd</text>
+    <text x="417" y="77">adc</text>
+    <text x="353" y="109">cad</text>
+    <text x="417" y="109">cda</text>
+    <text x="353" y="141">dac</text>
+    <text x="417" y="141">dca</text>
+    <text x="503" y="77">bcd</text>
+    <text x="567" y="77">bdc</text>
+    <text x="503" y="109">cbd</text>
+    <text x="567" y="109">cdb</text>
+    <text x="503" y="141">dbc</text>
+    <text x="567" y="141">dcb</text>
+  </g>
+  <!-- 每个框的个数 -->
+  <g text-anchor="middle" style="fill: var(--muted, #6b7280)">
+    <text x="85" y="184">6 个排列</text>
+    <text x="235" y="184">6 个排列</text>
+    <text x="385" y="184">6 个排列</text>
+    <text x="535" y="184">6 个排列</text>
+  </g>
+  <text x="310" y="218" text-anchor="middle" fill="currentColor">24 个排列，每 6 个合成一个组合，一共 4 个组合</text>
+</svg>

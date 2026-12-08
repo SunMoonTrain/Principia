@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 310" width="620" height="310" font-size="14">
+  <!-- 抛两枚均匀硬币，正面个数 X 的分布函数 F。横坐标 x 对应 200 + 120x（x = -1、0、1、2、3 在 80、200、320、440、560），纵坐标 F 对应 270 - 220F（F = 0、1/4、3/4、1 在 270、215、105、50）。纵轴画在 x = -1.2（56）处，免得和 x = 0 处的跳跃重合。水平线段用强调色，左端实心圆、右端空心圆；跳跃画成竖的虚线，右边标出跳的高度 -->
+  <!-- 读数的辅助虚线 -->
+  <g stroke="currentColor" stroke-width="1" stroke-dasharray="2 4" opacity="0.5">
+    <line x1="60" y1="215" x2="195" y2="215" />
+    <line x1="60" y1="105" x2="315" y2="105" />
+    <line x1="60" y1="50" x2="435" y2="50" />
+  </g>
+  <!-- 坐标轴 -->
+  <g stroke="currentColor" stroke-width="1.2">
+    <line x1="56" y1="270" x2="592" y2="270" />
+    <line x1="56" y1="270" x2="56" y2="32" />
+    <line x1="52" y1="215" x2="60" y2="215" />
+    <line x1="52" y1="105" x2="60" y2="105" />
+    <line x1="52" y1="50" x2="60" y2="50" />
+    <line x1="80" y1="270" x2="80" y2="275" />
+    <line x1="200" y1="270" x2="200" y2="275" />
+    <line x1="320" y1="270" x2="320" y2="275" />
+    <line x1="440" y1="270" x2="440" y2="275" />
+    <line x1="560" y1="270" x2="560" y2="275" />
+  </g>
+  <g fill="currentColor">
+    <polygon points="602,270 591,265.5 591,274.5" />
+    <polygon points="56,22 51.5,33 60.5,33" />
+  </g>
+  <g fill="currentColor">
+    <text x="607" y="275" font-style="italic">x</text>
+    <text x="66" y="30"><tspan font-style="italic">F</tspan><tspan dx="2">(</tspan><tspan font-style="italic">x</tspan>)</text>
+  </g>
+  <g fill="currentColor" text-anchor="end">
+    <text x="48" y="275">0</text>
+    <text x="48" y="220">1/4</text>
+    <text x="48" y="110">3/4</text>
+    <text x="48" y="55">1</text>
+  </g>
+  <g fill="currentColor" text-anchor="middle">
+    <text x="80" y="292">−1</text>
+    <text x="200" y="292">0</text>
+    <text x="320" y="292">1</text>
+    <text x="440" y="292">2</text>
+    <text x="560" y="292">3</text>
+  </g>
+  <!-- 跳跃：竖的虚线 -->
+  <g stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3">
+    <line x1="200" y1="265" x2="200" y2="220" />
+    <line x1="320" y1="210" x2="320" y2="110" />
+    <line x1="440" y1="100" x2="440" y2="55" />
+  </g>
+  <!-- 分布函数的水平线段 -->
+  <g stroke-width="2.5" fill="none" style="stroke: var(--accent, #2563eb)">
+    <line x1="56" y1="270" x2="200" y2="270" />
+    <line x1="200" y1="215" x2="320" y2="215" />
+    <line x1="320" y1="105" x2="440" y2="105" />
+    <line x1="440" y1="50" x2="592" y2="50" />
+  </g>
+  <!-- 右端空心圆（不取这个值），左端实心圆（取这个值） -->
+  <g stroke-width="2" style="fill: var(--bg, #fff); stroke: var(--accent, #2563eb)">
+    <circle cx="200" cy="270" r="4.5" />
+    <circle cx="320" cy="215" r="4.5" />
+    <circle cx="440" cy="105" r="4.5" />
+  </g>
+  <g style="fill: var(--accent, #2563eb)">
+    <circle cx="200" cy="215" r="4.5" />
+    <circle cx="320" cy="105" r="4.5" />
+    <circle cx="440" cy="50" r="4.5" />
+  </g>
+  <!-- 跳的高度 -->
+  <g fill="currentColor">
+    <text x="210" y="247"><tspan font-style="italic">P</tspan><tspan dx="2">(</tspan><tspan font-style="italic">X</tspan> = 0) = 1/4</text>
+    <text x="330" y="165"><tspan font-style="italic">P</tspan><tspan dx="2">(</tspan><tspan font-style="italic">X</tspan> = 1) = 1/2</text>
+    <text x="450" y="82"><tspan font-style="italic">P</tspan><tspan dx="2">(</tspan><tspan font-style="italic">X</tspan> = 2) = 1/4</text>
+  </g>
+</svg>

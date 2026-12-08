@@ -1,0 +1,265 @@
+- id: p1
+  tier: easy
+  statement: |
+    $X$的:term[概率密度]{id="math.probability.probability-density"}在$[0,1]$上是$f(x)=4x^3$，别处是$0$。求$P\bigl(X>\frac12\bigr)$。
+  answer:
+    type: number
+    value: 15/16
+  hints:
+    - |
+      由讲解的定理 1，$X$落在一段里的概率是密度在这一段上的积分。$x>1$时密度是$0$，只要在$\bigl[\frac12,1\bigr]$上积分。
+    - |
+      $P\bigl(X>\frac12\bigr)=\int_{1/2}^14x^3\,\dd x$，$x^4$是$4x^3$的原函数。
+    - |
+      $\int_{1/2}^14x^3\,\dd x=x^4\Big|_{1/2}^1=1-\frac1{16}=\frac{15}{16}$。
+  solution: |
+    $x>1$时密度是$0$，由讲解的定理 1，$P\bigl(X>\frac12\bigr)=\int_{1/2}^14x^3\,\dd x=x^4\Big|_{1/2}^1=1-\frac1{16}=\frac{15}{16}$。
+
+    也可以先求:term[分布函数]{id="math.probability.cumulative-distribution-function"}：$0\le x\le1$时$F(x)=\int_0^x4t^3\,\dd t=x^4$，所以$P\bigl(X>\frac12\bigr)=1-F\bigl(\frac12\bigr)=\frac{15}{16}$。端点$\frac12$的概率是$0$，问$P\bigl(X\ge\frac12\bigr)$也是这个数。
+
+- id: p2
+  tier: easy
+  statement: |
+    下面哪些函数是某个随机变量的:term[概率密度]{id="math.probability.probability-density"}？每个选项只写出$f$在一段上的式子，其余的$x$处$f(x)=0$。
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        $f(x)=\frac32x^2$，$-1\le x\le1$
+      - |
+        $f(x)=1-|x|$，$-1\le x\le1$
+      - |
+        $f(x)=\sin x$，$0\le x\le\frac{3\pi}2$
+      - |
+        $f(x)=\frac1{x^2}$，$x\ge2$
+      - |
+        $f(x)=\frac1{x^2}$，$x\ge1$
+    value: [1, 2, 5]
+  hints:
+    - |
+      讲解里说过：不取负值、总积分是$1$的函数，就是某个随机变量的概率密度；反过来，概率密度一定满足这两条。逐个查。
+    - |
+      选项 A 用原函数$\frac12x^3$算；选项 B 的图像是三角形，用面积算。选项 C 看$\pi<x<\frac{3\pi}2$时$\sin x$的正负。选项 D、E 是反常积分，$-\frac1x$是$\frac1{x^2}$的原函数。
+    - |
+      选项 A：总积分是$\frac12x^3\Big|_{-1}^1=1$。选项 B：底$2$、高$1$的三角形，面积是$1$。选项 C：总积分是$-\cos x\Big|_0^{3\pi/2}=1$，可$\sin x$在$\bigl(\pi,\frac{3\pi}2\bigr)$上是负的。
+
+      选项 D：$\int_2^{+\infty}\frac{\dd x}{x^2}=\frac12$，不是$1$。选项 E：$\int_1^{+\infty}\frac{\dd x}{x^2}=1$。所以选 A、B、E。
+  solution: |
+    概率密度要满足两条：不取负值，总积分是$1$（讲解的定理 1）；反过来，满足这两条的函数就是某个随机变量的概率密度。
+
+    选项 A 是：$\frac32x^2\ge0$，$\int_{-1}^1\frac32x^2\,\dd x=\frac12x^3\Big|_{-1}^1=1$。$|x|>\sqrt{\frac23}$时$f(x)$大于$1$，不要紧，密度的值不是概率。选项 B 是：图像是底$2$、高$1$的三角形，面积是$1$。
+
+    选项 C 不是：总积分$-\cos x\Big|_0^{3\pi/2}=0-(-1)=1$，可$\pi<x<\frac{3\pi}2$时$\sin x<0$，落在这一段里的「概率」成了负数。选项 D 不是：$\int_2^{+\infty}\frac{\dd x}{x^2}=-\frac1x\Big|_2^{+\infty}=\frac12$。选项 E 是：$\int_1^{+\infty}\frac{\dd x}{x^2}=1$，取值没有上界也不要紧。
+
+    所以选 A、B、E。
+
+- id: p3
+  tier: medium
+  statement: |
+    $X$服从$[a,b]$上的:term[均匀分布]{id="math.probability.uniform-distribution"}，$\E(X)=5$，$\Var(X)=3$。依次求$a$、$b$。
+  answer:
+    type: tuple
+    value: [2, 8]
+  hints:
+    - |
+      用讲解的定理 2，把$\E(X)$、$\Var(X)$写成$a$、$b$的式子，得到两个方程。
+    - |
+      $\frac{a+b}2=5$，$\frac{(b-a)^2}{12}=3$。均匀分布要求$a<b$，所以$b-a$取正的平方根。
+    - |
+      $a+b=10$，$(b-a)^2=36$，$b-a=6$，所以$a=2$，$b=8$。填$(2,8)$。
+  solution: |
+    由讲解的定理 2，$\frac{a+b}2=5$，$\frac{(b-a)^2}{12}=3$，即$a+b=10$，$(b-a)^2=36$。均匀分布要求$a<b$，所以$b-a=6$，解得$a=2$，$b=8$。验算：$[2,8]$的中点是$5$，$\frac{6^2}{12}=3$。
+
+    :term[标准差]{id="math.probability.standard-deviation"}是$\sqrt3$，区间$[2,8]$从期望$5$往两边各伸出$3$，正好是标准差的$\sqrt3$倍。一般地，由定理 2，$\sigma=\frac{b-a}{2\sqrt3}$，均匀分布的区间从期望往两边各伸出$\sqrt3\,\sigma$。
+
+- id: p4
+  tier: medium
+  statement: |
+    $X$服从$[-1,2]$上的:term[均匀分布]{id="math.probability.uniform-distribution"}，求$\E(|X|)$。
+  answer:
+    type: number
+    value: 5/6
+  hints:
+    - |
+      用讲解里$\E\bigl(g(X)\bigr)$的积分公式，$g(x)=|x|$。$|x|$在$0$两边的式子不同，积分要在$0$处分开。
+    - |
+      密度在$[-1,2]$上是$\frac13$，$\E(|X|)=\frac13\Bigl(\int_{-1}^0(-x)\,\dd x+\int_0^2x\,\dd x\Bigr)$。
+    - |
+      $\int_{-1}^0(-x)\,\dd x=\frac12$，$\int_0^2x\,\dd x=2$，所以$\E(|X|)=\frac13\times\frac52=\frac56$。
+  solution: |
+    密度在$[-1,2]$上是$\frac13$，别处是$0$，$|x|$乘上它以后积分收敛。由讲解里$\E\bigl(g(X)\bigr)$的积分公式，$\E(|X|)=\frac13\Bigl(\int_{-1}^0(-x)\,\dd x+\int_0^2x\,\dd x\Bigr)=\frac13\Bigl(\frac12+2\Bigr)=\frac56$。
+
+    不能写成$|\E(X)|=\frac12$：取了绝对值，$X$取负值的那一段就和正的那一段加在一起，不再抵消，所以$\E(|X|)\ge|\E(X)|$，这里严格大于。
+
+    验算：也可以先求$|X|$的:term[分布函数]{id="math.probability.cumulative-distribution-function"}。$0\le y\le1$时$P(|X|\le y)=P(-y\le X\le y)=\frac{2y}3$，$1\le y\le2$时$P(|X|\le y)=P(-1\le X\le y)=\frac{y+1}3$，所以$|X|$的密度在$[0,1]$上是$\frac23$、在$(1,2]$上是$\frac13$，$\E(|X|)=\frac23\times\frac12+\frac13\times\frac32=\frac56$。
+
+- id: p5
+  tier: hard
+  statement: |
+    设$b>0$，$X$的:term[概率密度]{id="math.probability.probability-density"}$f$在$[0,b]$上连续，在别处是$0$，$F$是$X$的:term[分布函数]{id="math.probability.cumulative-distribution-function"}。
+
+    （1）求$x\bigl(1-F(x)\bigr)$在$[0,b]$上的导数，端点处指单侧导数（one-sided derivative）。
+
+    （2）证明$\E(X)=\int_0^b\bigl(1-F(x)\bigr)\,\dd x$，并说出它是图上哪一块的面积。
+
+    （3）[数学期望](lesson:math.probability.expectation)第 5 题证明了：$X$的取值都是非负整数、有期望时，$\E(X)=\sum_{k=1}^{\infty}P(X\ge k)$。它和第（2）问的式子说的是一件事吗？
+  hints:
+    - |
+      （1）用乘积法则（product rule）；由讲解的定理 1，$F'$是什么？
+
+      （2）把第（1）问的结果在$[0,b]$上积分，用牛顿-莱布尼茨公式（Newton-Leibniz formula）。$x\bigl(1-F(x)\bigr)$在$x=0$、$x=b$处各是多少？
+
+      （3）$1-F(x)$是$X$落在哪里的概率？$X$只取非负整数时，它在$[k-1,k)$上是多少？
+    - |
+      （1）$0\le x\le b$时$F(x)=\int_0^xf(t)\,\dd t$，由微积分基本定理，$F'(x)=f(x)$，所以导数是$1-F(x)-xf(x)$。
+
+      （2）$F(b)=1$，所以$x\bigl(1-F(x)\bigr)$在两端都是$0$；$\int_0^bxf(x)\,\dd x$就是$\E(X)$。面积看$F$的图像和直线$y=1$之间。
+
+      （3）$1-F(x)=P(X>x)$。$X$只取非负整数时，$k-1\le x<k$时$P(X>x)=P(X\ge k)$。
+    - |
+      （1）$0\le x\le b$时$F(x)=\int_0^xf(t)\,\dd t$，$f$在$[0,b]$上连续，由微积分基本定理，$F'(x)=f(x)$（端点处是单侧导数）。由乘积法则，$\Bigl(x\bigl(1-F(x)\bigr)\Bigr)'=1-F(x)-xf(x)$。
+
+      （2）$1-F(x)-xf(x)$在$[0,b]$上连续，由牛顿-莱布尼茨公式，
+
+      $$
+      \int_0^b\bigl(1-F(x)-xf(x)\bigr)\,\dd x=x\bigl(1-F(x)\bigr)\Big|_0^b=b\bigl(1-F(b)\bigr)=0,
+      $$
+
+      因为$F(b)=\int_0^bf(x)\,\dd x=1$。$xf(x)$在$[0,b]$外是$0$，所以$X$有期望，$\E(X)=\int_0^bxf(x)\,\dd x$；移项，$\E(X)=\int_0^b\bigl(1-F(x)\bigr)\,\dd x$。在图上，这是$F$的图像上方、直线$y=1$下方、$0\le x\le b$的那一块，左边是$y$轴上从$0$到$1$的一段。
+
+      （3）是一件事。$1-F(x)=P(X>x)$，$x>b$时它是$0$，第（2）问的式子就是$\E(X)=\int_0^{+\infty}P(X>x)\,\dd x$。$X$只取非负整数时，$k-1\le x<k$时$P(X>x)=P(X\ge k)$，$P(X>x)$的图像是一级一级的台阶，在$[k-1,k)$上的面积是$P(X\ge k)$，积分就是$\sum_{k=1}^{\infty}P(X\ge k)$。两个式子都说：期望是$P(X>x)$的图像下、$x\ge0$那部分的面积。
+  reference: |
+    （1）$1-F(x)-xf(x)$；要说明$F'=f$（微积分基本定理，端点处是单侧导数）。
+
+    （2）把第（1）问的式子在$[0,b]$上积分，由$F(b)=1$得$0=\int_0^b\bigl(1-F(x)\bigr)\,\dd x-\E(X)$。面积是$F$的图像上方、直线$y=1$下方、$0\le x\le b$的那一块。只写出等式、不交代$F(b)=1$或两端的值，算部分。
+
+    （3）是一件事：都是$\E(X)=\int_0^{+\infty}P(X>x)\,\dd x$；取非负整数时$P(X>x)$在$[k-1,k)$上等于$P(X\ge k)$，积分就是那个级数。
+
+- id: p6
+  tier: hard
+  statement: |
+    设$f$是$X$的:term[概率密度]{id="math.probability.probability-density"}，并且对每个实数$x$都有$f(-x)=f(x)$。
+
+    （1）设$X$有:term[期望]{id="math.probability.expectation"}，证明$\E(X)=0$。
+
+    （2）$f(x)=\frac1{\pi(1+x^2)}$是一个概率密度（总积分是$1$要用到[隐函数与反函数的求导](lesson:math.calculus.implicit-differentiation)里:term[反正切函数]{id="math.calculus.arctangent"}（arctangent）的导数，这里直接承认）。用[无穷区间上的反常积分](lesson:math.calculus.improper-integrals)「常见误区」里算出的结果说明，这个$X$没有期望。
+
+    （3）对第（2）问的$X$，哪些$a>0$使$\E(|X|^a)$存在？
+  hints:
+    - |
+      （1）$xf(x)$是奇函数（odd function）。$X$有期望时，$\int_{-\infty}^0xf(x)\,\dd x$和$\int_0^{+\infty}xf(x)\,\dd x$都收敛。
+
+      （2）要说明$\int_{-\infty}^{+\infty}|x|f(x)\,\dd x$发散，只看$x\ge0$的一半就够了。
+
+      （3）$x$很大时，$\frac{x^a}{1+x^2}$和$x$的几次幂差不多？
+    - |
+      （1）奇函数在$[-R,R]$上的积分是$0$（见[定积分的性质](lesson:math.calculus.integral-properties)），所以$\int_{-R}^0xf(x)\,\dd x=-\int_0^Rxf(x)\,\dd x$，再让$R\to+\infty$。
+
+      （2）那条误区算出$\int_0^b\frac{x\,\dd x}{1+x^2}=\frac12\ln(1+b^2)$，$b\to+\infty$时没有上界。
+
+      （3）$x\ge1$时$1+x^2\le2x^2$，所以$\frac{x^{a-2}}2\le\frac{x^a}{1+x^2}\le x^{a-2}$，和$\int_1^{+\infty}x^{a-2}\,\dd x$比较。
+    - |
+      （1）$X$有期望，所以$\int_{-\infty}^0xf(x)\,\dd x$和$\int_0^{+\infty}xf(x)\,\dd x$都收敛，$\E(X)$是两者之和。$g(x)=xf(x)$满足$g(-x)=-xf(x)=-g(x)$，是奇函数，在$[-R,R]$上的积分是$0$（见[定积分的性质](lesson:math.calculus.integral-properties)），即$\int_{-R}^0xf(x)\,\dd x=-\int_0^Rxf(x)\,\dd x$。令$R\to+\infty$，两边的极限都存在，所以$\int_{-\infty}^0xf(x)\,\dd x=-\int_0^{+\infty}xf(x)\,\dd x$，$\E(X)=0$。
+
+      （2）$\ln(1+x^2)$的导数是$\frac{2x}{1+x^2}$，所以$\int_0^b|x|f(x)\,\dd x=\frac1\pi\int_0^b\frac{x\,\dd x}{1+x^2}=\frac1{2\pi}\ln(1+b^2)$，$b\to+\infty$时没有上界，$\int_{-\infty}^{+\infty}|x|f(x)\,\dd x$发散，$X$没有期望。可对每个$b$都有$\int_{-b}^bxf(x)\,\dd x=0$：密度左右对称，期望却不存在，第（1）问的「设$X$有期望」不能省。
+
+      （3）由讲解，$\E(|X|^a)$存在就是$\int_{-\infty}^{+\infty}\frac{|x|^a}{\pi(1+x^2)}\,\dd x$收敛。被积函数（integrand）关于$y$轴对称，在$[0,1]$上连续，只要看$\int_1^{+\infty}\frac{x^a}{1+x^2}\,\dd x$。$x\ge1$时$1+x^2\le2x^2$，所以$\frac{x^{a-2}}2\le\frac{x^a}{1+x^2}\le x^{a-2}$。
+
+      由比较判别法（comparison test）和幂函数的反常积分（见[无穷区间上的反常积分](lesson:math.calculus.improper-integrals#thm-power-improper)），$a-2<-1$即$a<1$时收敛，$a\ge1$时发散。所以$0<a<1$时$\E(|X|^a)$存在，$a\ge1$时不存在。密度是$\frac1{\pi(1+x^2)}$的随机变量，说它服从柯西分布（Cauchy distribution）。
+  reference: |
+    （1）$xf(x)$是奇函数，$\int_{-R}^0xf(x)\,\dd x=-\int_0^Rxf(x)\,\dd x$；两个半边都收敛，取极限得$\E(X)=0$。只说「左右抵消」、不用到两个半边各自收敛，算部分：第（2）问正是反例。
+
+    （2）$\int_0^b\frac{x\,\dd x}{\pi(1+x^2)}=\frac{\ln(1+b^2)}{2\pi}$没有上界，$|x|f(x)$的积分发散，没有期望。
+
+    （3）$0<a<1$时存在，$a\ge1$时不存在。要和$x^{a-2}$比较，两个方向的不等式都写出来。
+
+- id: p7
+  tier: thinking
+  statement: |
+    在半径为$1$的圆里随便画一条弦，它比圆的内接正三角形的边（长$\sqrt3$）长的概率是多少？下面按三种「随便」各算一遍。
+
+    （1）固定一个端点，另一个端点在圆周上均匀地取：两个端点所对的圆心角$\theta$（从固定的端点量起，$0\le\theta\le2\pi$）服从$[0,2\pi]$上的:term[均匀分布]{id="math.probability.uniform-distribution"}。
+
+    （2）弦和一条固定的直径垂直，垂足在这条直径上均匀地取：以圆心为原点，垂足的坐标服从$[-1,1]$上的均匀分布。
+
+    （3）弦的中点在圆面上均匀地取：中点落在圆面上一块地方的概率，和这块地方的面积成正比。
+
+    （4）三个答案不同，哪一个对？「随便」两个字少说了什么？[古典概型](lesson:math.probability.classical-probability)一节说，等可能（equally likely）是模型的假设，换个:term[样本空间]{id="math.probability.sample-space"}（sample space）可能就不成立；这里也是这样吗？
+  hints:
+    - |
+      （1）弦长和圆心角$\theta$有什么关系？弦比$\sqrt3$长，$\theta$要在什么范围里？
+
+      （2）弦到圆心的距离是$d$时，弦长是$2\sqrt{1-d^2}$。弦比$\sqrt3$长，$d$要小于多少？
+
+      （3）中点到圆心的距离和弦长有什么关系？
+
+      （4）三种取法里，「均匀」的分别是什么量？
+    - |
+      （1）弦长是$2\sin\frac\theta2$，比$\sqrt3$长就是$\sin\frac\theta2>\frac{\sqrt3}2$，即$\frac{2\pi}3<\theta<\frac{4\pi}3$。
+
+      （2）垂足的坐标是$t$时，弦到圆心的距离是$|t|$，要$|t|<\frac12$。
+
+      （3）中点到圆心的距离就是弦到圆心的距离，要小于$\frac12$，即中点落在半径为$\frac12$的同心圆里。
+
+      （4）每种取法都是一个样本空间，加上一种「均匀」的规定。按第（1）问的取法，中点落在半径为$\frac12$的同心圆里的概率还是面积之比吗？
+    - |
+      （1）$\theta$不是$0$、$\pi$、$2\pi$时，两个端点和圆心组成腰长为$1$的等腰三角形，顶角在$\theta<\pi$时是$\theta$，在$\theta>\pi$时是$2\pi-\theta$，弦长都是$2\sin\frac\theta2$（$\sin\frac{2\pi-\theta}2=\sin\frac\theta2$）；这三个值的概率是$0$，不影响结果。弦比$\sqrt3$长，就是$\sin\frac\theta2>\frac{\sqrt3}2$，即$\frac\pi3<\frac\theta2<\frac{2\pi}3$，$\frac{2\pi}3<\theta<\frac{4\pi}3$。这一段长$\frac{2\pi}3$，概率是$\frac{2\pi/3}{2\pi}=\frac13$。
+
+      （2）垂足的坐标是$t$时，弦到圆心的距离是$|t|$，弦长是$2\sqrt{1-t^2}$，比$\sqrt3$长就是$|t|<\frac12$。$t$服从$[-1,1]$上的均匀分布，概率是$\frac12$。
+
+      （3）中点不是圆心时，弦和圆心到中点的连线垂直，中点到圆心的距离$d$就是弦到圆心的距离，弦长是$2\sqrt{1-d^2}$，比$\sqrt3$长就是$d<\frac12$，即中点落在半径为$\frac12$的同心圆里。概率是面积之比$\frac{\pi/4}{\pi}=\frac14$；中点正好是圆心的概率是$0$，不影响结果。
+
+      （4）三个答案都对，它们回答的是三个不同的问题。「随便画一条弦」没有说清是什么量均匀：第（1）问是圆心角均匀，第（2）问是垂足的位置均匀，第（3）问是中点在圆面上均匀；这三种规定互不相同，例如按第（1）问的取法，中点落在半径为$\frac12$的同心圆里，和弦比$\sqrt3$长是同一回事，概率是$\frac13$，不是面积之比$\frac14$。
+
+      和:term[古典概型]{id="math.probability.classical-probability-model"}（classical probability model）一样，「均匀」「等可能」是建模时选定的假设，不是从「随便」两个字推出来的；要说清样本空间是什么、哪个量均匀，答案才确定。哪一种贴近实际，要看弦是怎样画出来的。这个例子叫贝特朗悖论（Bertrand paradox）。
+  reference: |
+    （1）$\frac13$，（2）$\frac12$，（3）$\frac14$：弦长大于$\sqrt3$依次化成$\frac{2\pi}3<\theta<\frac{4\pi}3$、垂足到圆心的距离小于$\frac12$、中点落在半径为$\frac12$的同心圆里。
+
+    （4）三个都对，是三个不同的模型，「随便」没说清哪个量均匀。答到「均匀、等可能是建模的假设，要说清样本空间和哪个量均匀，答案才确定」即可，和古典概型里换了样本空间就不等可能是一回事。不要求说出哪一种「更对」。
+
+- id: p8
+  tier: thinking
+  statement: |
+    $X$服从$[0,1]$上的:term[均匀分布]{id="math.probability.uniform-distribution"}。
+
+    （1）每个$x$都有$P(X=x)=0$；而$x$取遍$[0,1]$时，所有的$\{X=x\}$并起来是$\{0\le X\le1\}$，概率是$1$。这和:term[可数可加性]{id="math.probability.countable-additivity"}（countable additivity）矛盾吗？
+
+    （2）$X$取到有理数的概率是多少？（有理数能排成一列，见[可数集的子集与有理数集](lesson:math.logic-sets.countable-subsets#thm-rationals-countable)。）$X$落在$[0,1]$的任何一小段里的概率都大于$0$，每一小段里又都有有理数（见[可数集的子集与有理数集](lesson:math.logic-sets.countable-subsets)第 5 题（1）），这和算出的概率矛盾吗？
+
+    （3）反过来，承认有这样的$X$，说明$[0,1]$里的数不能排成一列。和[不可数集与对角线论证](lesson:math.logic-sets.uncountable-sets)里的证明比，这个理由靠的是什么？
+
+    （4）:term[离散型随机变量]{id="math.probability.discrete-random-variable"}会不会每一点的概率都是$0$？
+  hints:
+    - |
+      （1）可数可加性说的是怎样的一些事件（event）？$[0,1]$里的数能排成一列吗？
+
+      （2）[分布函数](lesson:math.probability.distribution-functions)第 8 题（1）把$P(X\in\Q)$写成了各个有理数处$F$跳的高度之和，这里$F$连续，每一项是多少？$X$落进一小段，就一定取到这一段里的有理数吗？
+
+      （3）要是$[0,1]$里的数能排成$x_1,x_2,x_3,\dots$，用可数可加性算$P(0\le X\le1)$。
+
+      （4）:term[分布列]{id="math.probability.probability-mass-function"}里的概率加起来是多少？
+    - |
+      （1）可数可加性只管一列:term[两两互斥]{id="math.probability.pairwise-exclusive"}（pairwise mutually exclusive）的事件；$[0,1]$里的数排不成一列（见[不可数集与对角线论证](lesson:math.logic-sets.uncountable-sets)）。
+
+      （2）把有理数排成$q_1,q_2,q_3,\dots$，由[分布函数](lesson:math.probability.distribution-functions)第 8 题（1），$P(X\in\Q)=\sum_k\bigl(F(q_k)-\lim_{x\to q_k^-}F(x)\bigr)$；由讲解的定理 1，$F$处处连续，每一项都是$0$。$X$落在一小段$[c,d]$里的概率是$d-c$，取到这一段里的有理数的概率呢？
+
+      （3）能排成一列，就会得到$1=P(0\le X\le1)=\sum_kP(X=x_k)=0$。:term[对角线论证]{id="math.logic-sets.diagonal-argument"}（diagonal argument）直接造出一个不在这一列里的数；这里的理由却要先有这样一个$X$。
+
+      （4）离散型的$X$取值$x_1,x_2,\dots$，$\sum_kP(X=x_k)=1$。
+    - |
+      （1）不矛盾。可数可加性说的是一列两两互斥的事件$A_1,A_2,\dots$，并的概率等于$\sum_{n=1}^{\infty}P(A_n)$。$[0,1]$里的数排不成一列（见[不可数集与对角线论证](lesson:math.logic-sets.uncountable-sets)），这么多个$\{X=x\}$不是「一列」事件，公理没有说它们的概率能加起来，这样的「和」也没有定义。
+
+      （2）把有理数排成$q_1,q_2,q_3,\dots$。由[分布函数](lesson:math.probability.distribution-functions)第 8 题（1），$P(X\in\Q)=\sum_k\bigl(F(q_k)-\lim_{x\to q_k^-}F(x)\bigr)$；由讲解的定理 1，$F$处处连续，每一项都是$0$，所以$X$取到有理数的概率是$0$。不矛盾：$X$落在一小段$[c,d]$里的概率是$d-c$，这一段里的有理数只是全体有理数的一部分，取到它们的概率也是$0$，所以取到这一段里无理数的概率就是$d-c$。有理数在$[0,1]$的任何一小段里都有，$X$取到有理数的概率却是$0$：在每一小段里都有，不等于概率大于$0$；概率是$0$，也不等于不可能。
+
+      （3）要是$[0,1]$里的数能排成$x_1,x_2,x_3,\dots$，$\{0\le X\le1\}$就是两两互斥的$\{X=x_k\}$的并，由可数可加性，$1=P(0\le X\le1)=\sum_kP(X=x_k)=0$，矛盾。:term[对角线论证]{id="math.logic-sets.diagonal-argument"}从任给的一列数出发，直接造出一个不在其中的数，用到的是小数的写法；这里的理由却要先有这样一个$X$，也就是$[0,1]$上一个满足:term[概率的公理]{id="math.probability.probability-axioms"}（axioms of probability）、又让每一段的概率等于它的长度的$P$。造出这个$P$要证明长度有可数可加性，并不比对角线论证省事；讲解里「这样的$F$一定是某个随机变量的分布函数」，用的就是[分布函数](lesson:math.probability.distribution-functions#thm-cdf-properties)一节没有证明的定理。
+
+      （4）不会。离散型的$X$取值$x_1,x_2,\dots$（有限个或者一列），由[随机变量与分布列](lesson:math.probability.random-variables#thm-distribution-sum)，$\sum_kP(X=x_k)=1$，所以总有一个$P(X=x_k)>0$。反过来说，每一点的概率都是$0$的随机变量，取值一定排不成一列。
+  reference: |
+    （1）不矛盾：可数可加性只管一列两两互斥的事件，$[0,1]$里的数排不成一列。
+
+    （2）$0$：照分布函数一节第 8 题（1）的式子，$F$连续，每一项都是$0$；直接用可数可加性把一列$0$加起来也行。不矛盾：一小段的概率全在其中的无理数上，要答到在每一小段里都有，不等于概率大于$0$。能指出「概率是$0$」不等于「取不到」更好，不要求。
+
+    （3）能排成一列就有$1=\sum_kP(X=x_k)=0$，矛盾。答到「靠的是有这样一个满足公理、每一点概率为$0$的$P$，造出它要用长度的可数可加性，并不省事」即可；只说「由第（1）问」、不说出这个依赖，算部分。
+
+    （4）不会，分布列的概率之和是$1$。

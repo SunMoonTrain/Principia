@@ -5,5 +5,92 @@ title: |
 goal: |
   会判断事件是否独立，并区分两两独立和相互独立。
 prerequisites: [math.probability.conditional-probability, math.probability.classical-probability]
-status: outline
+minutes: 27
+summary: |
+  ${P(A\cap B)}=P(A)P(B)$叫作$A$、$B$独立；三个以上要任取几个都如此，只看两两不够。
+status: reviewed
 ---
+
+## 这一节要回答的问题
+
+掷一红一蓝两颗骰子，红骰子出几点，和蓝骰子出几点看来没有关系；可「点数之和是$7$」和「红骰子是$3$点」也没有关系吗？「知道一件事发生了，另一件事的概率（probability）不变」，怎样写成一个好用的等式？三件事两两之间都没有关系，合在一起就没有关系吗？
+
+## 讲解
+
+### 两个事件
+
+掷一红一蓝两颗均匀的骰子，红骰子的点数写在前，$36$个:term[样本点]{id="math.probability.sample-point"}（sample point）等可能（equally likely）。记$A$为「红骰子是偶数点」，$B$为「蓝骰子至少$5$点」，则$P(A)=\frac12$，$P(B)=\frac13$；${A\cap B}$含$3\times2=6$个样本点，${P(A\cap B)}=\frac16$。于是:term[条件概率]{id="math.probability.conditional-probability"}（conditional probability）${P(A\mid B)}=\frac{1/6}{1/3}=\frac12$，正好等于$P(A)$：知道$B$发生了，$A$的概率不变。
+
+::anchor{id="def-independent"}
+设$A$、$B$是事件（event）。如果${P(A\cap B)}=P(A)P(B)$，就说$A$与$B$:term[相互独立]{id="math.probability.independent-events"}（independent），简称独立。
+
+为什么这样定义：$P(B)>0$时，由:term[乘法公式]{id="math.probability.multiplication-rule"}（multiplication rule），${P(A\cap B)}=P(B)\,{P(A\mid B)}$，定义里的等式就成了${P(A\mid B)}=P(A)$，知道$B$发生不改变$A$的概率；$P(A)>0$时，它也就是${P(B\mid A)}=P(B)$。不直接拿${P(A\mid B)}=P(A)$当定义，是因为它要求$P(B)>0$，$A$、$B$的地位也不对称；写成乘积，概率是$0$的事件也能谈，$A$、$B$也对称了。按定义，$\Omega$、$\varnothing$和任何事件都独立。
+
+边界情况：独立和:term[互斥]{id="math.probability.mutually-exclusive"}（mutually exclusive）不是一回事。$P(A)>0$、$P(B)>0$时，互斥的$A$、$B$满足${P(A\cap B)}=0<P(A)P(B)$，一定不独立：一个发生了，另一个的概率就变成$0$。线性代数的:term[线性无关]{id="math.linear-algebra.linearly-independent"}（linearly independent）英文里也有 independent，同样是另一回事。
+
+::anchor{id="thm-independent-complement"}
+**定理**　设事件$A$与$B$独立，则把其中一个或两个换成:term[对立事件]{id="math.probability.complementary-event"}（complementary event），仍然独立：$A$与$B^{\mathrm c}$、$A^{\mathrm c}$与$B$、$A^{\mathrm c}$与$B^{\mathrm c}$都独立。
+
+**证明**：$A$由互斥的${A\cap B}$和${A\cap B^{\mathrm c}}$并成，由:term[有限可加性]{id="math.probability.finite-additivity"}（finite additivity），${P(A\cap B^{\mathrm c})}=P(A)-{P(A\cap B)}$；再用独立和[概率的公理](lesson:math.probability.probability-axioms#thm-complement)定理 3，
+
+$$
+P(A\cap B^{\mathrm c})=P(A)-P(A)P(B)=P(A)\bigl(1-P(B)\bigr)=P(A)P(B^{\mathrm c}),
+$$
+
+即$A$与$B^{\mathrm c}$独立。对调$A$、$B$的角色，得$A^{\mathrm c}$与$B$独立；对$A^{\mathrm c}$与$B$再用一次，得$A^{\mathrm c}$与$B^{\mathrm c}$独立。
+
+独立常常不是算出来的，而是建模型时认定的。两颗骰子互不影响（偏微分方程[卷积与卷积定理](lesson:math.pde.convolution)第 8 题第 3 级提示用的就是这句话），就认定只和红骰子有关的事件与只和蓝骰子有关的事件独立；规定$36$个样本点等可能，已经含着这个认定：每个$\{(i,j)\}$的概率$\frac1{36}$，正是「红骰子是$i$点」的概率乘「蓝骰子是$j$点」的概率。认定得对不对，要讲道理，也要拿:term[频率]{id="math.probability.relative-frequency"}（relative frequency）去检验。
+
+### $n$个事件
+
+抛两枚均匀的硬币，正面记$1$，反面记$0$，第一枚的写在前，四个:term[样本点]{id="math.probability.sample-point"}$(1,1),(1,0),(0,1),(0,0)$等可能。记$A$为「第一枚是正面」，$B$为「第二枚是正面」，$C$为「两枚相同」，它们的概率都是$\frac12$；任意两个的交都恰好是$\{(1,1)\}$，概率是$\frac14$，所以任意两个都:term[独立]{id="math.probability.independent-events"}。可是${P(A\cap B\cap C)}=\frac14$，不是$\frac18$：知道$A$、$B$都发生了，$C$就一定发生。
+
+::anchor{id="def-mutually-independent"}
+设$A_1,A_2,\dots,A_n$是$n$个事件（$n\ge2$）。如果从中任意取出若干个（至少两个），它们的交的概率都等于它们各自的概率之积，就说这$n$个事件相互独立（mutually independent）。
+
+为什么要任意取：只要求两个两个地成立，管不住三个一起，上面的硬币就是例子；只要求全部$n$个的交，又管不住其中的一部分（见第 6 题）。$n=2$时，这就是两个事件的定义。
+
+::anchor{id="def-pairwise-independent"}
+设$A_1,A_2,\dots,A_n$是$n$个事件（$n\ge2$）。如果其中任意两个都独立，就说它们:term[两两独立]{id="math.probability.pairwise-independent"}（pairwise independent）。
+
+为什么单独起名：相互独立的一定两两独立，反过来却不一定，说清是哪一种才不会用错。边界情况：$n=2$时两者是一回事；硬币的$A$、$B$、$C$两两独立，却不相互独立。
+
+::anchor{id="thm-mutual-complement"}
+**定理**　设事件$A_1,A_2,\dots,A_n$相互独立，把其中任意几个换成各自的:term[对立事件]{id="math.probability.complementary-event"}，得到的$n$个事件仍相互独立。
+
+**证明**：一次换一个，反复换就行。把$A_1$换成$A_1^{\mathrm c}$时，不含$A_1^{\mathrm c}$的交没有变；含$A_1^{\mathrm c}$的，记同时取出的其余几个的交为$D$，由相互独立，${P(A_1\cap D)}$和$P(D)$都是概率之积，${P(A_1\cap D)}=P(A_1)P(D)$，再由两个事件的定理，${P(A_1^{\mathrm c}\cap D)}=P(A_1^{\mathrm c})P(D)$，仍是各自概率之积。换别的事件也一样。
+
+### 独立地重复
+
+一颗均匀的骰子掷了又掷，前面掷出几点，不影响后面掷出几点。
+
+::anchor{id="def-independent-repetition"}
+把一个:term[随机试验]{id="math.probability.random-experiment"}（random experiment）独立地重复做$n$次（independent trials），指的是：单看每一次，结果的概率都和只做一次时一样；并且任取一个只和第$1$次的结果有关的事件、一个只和第$2$次的结果有关的事件、……、一个只和第$n$次的结果有关的事件，这$n$个事件总:term[相互独立]{id="math.probability.independent-events"}。
+
+为什么这样定义：「互不影响」落到式子上，就是各次的事件概率相乘。例如记$A_k$为「第$k$次掷出$6$点」（$k=1,2,\dots,n$），则$A_1,A_2,\dots,A_n$相互独立，概率都是$\frac16$。边界情况：从袋里一个一个地摸球，每次都放回（with replacement）是独立地重复；不放回（without replacement）就不是，前面摸走了什么，会改变后面的概率。
+
+求「至少一次」，换成「一次也没有」最省事：一次也没掷出$6$点是${A_1^{\mathrm c}\cap A_2^{\mathrm c}\cap\cdots\cap A_n^{\mathrm c}}$，由$n$个事件换成:term[对立事件]{id="math.probability.complementary-event"}的那条定理，它的概率是$\bigl(\frac56\bigr)^n$，所以至少掷出一次$6$点的概率是$1-\bigl(\frac56\bigr)^n$。一般地，独立地重复$n$次、每次发生的概率都是$p$时，至少发生一次的概率是$1-(1-p)^n$。
+
+## 几何图像
+
+![两个一样大的正方形并排，各表示样本空间，一条竖线把每个正方形分成左边的 B 和右边的 B 的对立事件，左图下方标着左边一条的宽 P(B)。左图里涂色的 A 在两条中一样高，顶边是一条贯穿的横线，左侧标着它的高 P(A)，左下角强调色的一块写着 A 与 B 的交，下面写着独立。右图里涂色的 A 在左边一条高、在右边一条低，一条横的虚线右端标着 P(A)，强调色的 A 与 B 的交高出虚线，下面写着不独立](area-independent.svg)
+
+两个正方形的面积都是$1$，表示$\Omega$；竖线左边宽为$P(B)$的一条是$B$，涂色的部分是$A$，强调色的一块是${A\cap B}$。左图里$A$在$B$里占的比例和在$B^{\mathrm c}$里占的一样，涂色部分的顶边是一条贯穿的横线，高度就是$P(A)$，所以${A\cap B}$是宽$P(B)$、高$P(A)$的矩形：$A$与$B$:term[独立]{id="math.probability.independent-events"}，就是这一块的面积等于宽乘高。右图里$A$在$B$里占的比例大，虚线的高度是$P(A)$（虚线以下的面积和$A$的一样大），${A\cap B}$高出虚线一截，${P(A\cap B)}>P(A)P(B)$：知道$B$发生，$A$的概率变大了，两者不独立。
+
+## 例题
+
+### 例 1　和与红骰子
+
+掷一红一蓝两颗均匀的骰子，记$C$为「红骰子是$3$点」，$A$为「点数之和是$7$」，$B$为「点数之和是$8$」。$A$与$C$:term[独立]{id="math.probability.independent-events"}吗？$B$与$C$呢？
+
+**为什么想到这么做**：点数之和要看红骰子，看上去两对都有关系；独立不独立，照定义算出交的概率，和概率之积比一比就知道，不能凭感觉。
+
+**推导**：$P(C)=\frac16$。和是$7$的有六个:term[样本点]{id="math.probability.sample-point"}，$P(A)=\frac16$；${A\cap C}=\{(3,4)\}$，${P(A\cap C)}=\frac1{36}=P(A)P(C)$，独立。和是$8$的有$(2,6),(3,5),(4,4),(5,3),(6,2)$五个，$P(B)=\frac5{36}$；${B\cap C}=\{(3,5)\}$，${P(B\cap C)}=\frac1{36}$，而$P(B)P(C)=\frac5{216}$，不相等，不独立。
+
+差别在哪里：不管红骰子是几点，总恰有一个蓝骰子的点数使和是$7$，知道红骰子是几点帮不上忙；和要是$8$，红骰子就不能是$1$点，知道它是$3$点，排除了$1$点，机会就变大了。可见独立不独立只看乘积的等式，不看谁影响谁：$A$、$C$都要看红骰子，照样独立。
+
+## 常见误区
+
+- 「:term[互斥]{id="math.probability.mutually-exclusive"}就是:term[独立]{id="math.probability.independent-events"}。」不对：概率都大于$0$的两个互斥事件一定不独立，一个发生了，另一个就不会发生。
+- 「三个事件:term[两两独立]{id="math.probability.pairwise-independent"}，就相互独立。」不对：讲解里两枚硬币的$A$、$B$、$C$就是反例。反过来，只验证三个一起的交也不够，见第 6 题。
+- 「连掷$5$次都没出$6$点，下一次出$6$点的机会就大了。」独立地掷均匀的骰子时不对：前$5$次都没出$6$点的概率大于$0$，在这个条件下，第$6$次出$6$点的:term[条件概率]{id="math.probability.conditional-probability"}照旧是$\frac16$。

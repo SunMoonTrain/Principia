@@ -1,0 +1,237 @@
+- id: p1
+  tier: easy
+  statement: |
+    随机变量$X$的:term[分布函数]{id="math.probability.cumulative-distribution-function"}是
+
+    $$
+    F(x)=\begin{cases}0,&x<1,\\0.15,&1\le x<3,\\0.6,&3\le x<4,\\1,&x\ge4.\end{cases}
+    $$
+
+    依次求$P(X=3)$和$P(X\ge3)$。
+  answer:
+    type: tuple
+    value: [0.45, 0.85]
+  hints:
+    - |
+      $P(X=3)$是$F$在$3$处跳的高度。$\{X\ge3\}$的对立事件是什么，它的概率怎样由$F$求出？
+    - |
+      由定理 4，$P(X=3)=F(3)-\lim_{x\to3^-}F(x)$，$P(X<3)=\lim_{x\to3^-}F(x)$；$x$从左边靠近$3$时，$F(x)$一直是$0.15$。
+    - |
+      $P(X=3)=0.6-0.15=0.45$。$\{X\ge3\}$的对立事件是$\{X<3\}$，概率是$0.15$，所以$P(X\ge3)=1-0.15=0.85$。填$(0.45,0.85)$。
+  solution: |
+    $x$从左边靠近$3$时$F(x)$一直是$0.15$，左极限是$0.15$。由定理 4，$P(X=3)=0.6-0.15=0.45$，$P(X<3)=0.15$，所以$P(X\ge3)=1-0.15=0.85$；也可以把$X$取$3$、取$4$的概率相加，$0.45+0.4=0.85$。
+
+    用$1-F(3)=0.4$算出的是$P(X>3)$，漏掉了$X=3$。
+
+- id: p2
+  tier: easy
+  statement: |
+    下面哪些函数是某个随机变量的:term[分布函数]{id="math.probability.cumulative-distribution-function"}？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        $F(x)=\frac12+\frac12\sin x$
+      - |
+        $x<0$时$F(x)=0$，$0\le x\le1$时$F(x)=\frac x3$，$x>1$时$F(x)=1$
+      - |
+        $F(x)=\frac{e^x}{1+e^x}$
+      - |
+        $x<0$时$F(x)=0$，$x\ge0$时$F(x)=\frac{1+x}{2+x}$
+      - |
+        $x<0$时$F(x)=\frac12$，$x\ge0$时$F(x)=1$
+    value: [3, 4]
+  hints:
+    - |
+      由讲解，满足定理 3 那四条的函数，都是某个随机变量的分布函数：单调不减，$x\to-\infty$时趋于$0$，$x\to+\infty$时趋于$1$，每一点都右连续。对每个选项逐条查。
+    - |
+      选项 A 在$\frac\pi2$和$\frac{3\pi}2$之间是减的。选项 B 在$1$处的右极限（right-hand limit）和$F(1)$相等吗？选项 E 在$x\to-\infty$时趋于几？选项 C 写成$1-\frac1{1+e^x}$，选项 D 在$x\ge0$时写成$1-\frac1{2+x}$，再看单调性、两端和右连续。
+    - |
+      选项 A 不单调，$x\to\pm\infty$时也没有极限。选项 B 的$F(1)=\frac13$，$x\to1^+$时$F(x)\to1$，在$1$处不右连续。选项 E 在$x\to-\infty$时趋于$\frac12$，不是$0$。
+
+      选项 C 是$1-\frac1{1+e^x}$，单调增加、处处连续，$x\to-\infty$时$e^x\to0$，$F(x)\to0$，$x\to+\infty$时$F(x)\to1$。选项 D 在$0$处从$0$跳到$\frac12$，取的是跳上去以后的值，右连续；$x\ge0$时$1-\frac1{2+x}$单调增加，趋于$1$。两个都满足四条，所以选 C、D。
+  solution: |
+    由讲解，满足定理 3 那四条的函数都是某个随机变量的分布函数，不满足的就不是。选项 A 在$\bigl(\frac\pi2,\frac{3\pi}2\bigr)$上减小，$x\to\pm\infty$时也没有极限；选项 B 的$F(1)=\frac13$，右边却趋于$1$，在$1$处不右连续；选项 E 往左趋于$\frac12$，不是$0$。
+
+    选项 C 等于$1-\frac1{1+e^x}$，单调增加、处处连续，两端趋于$0$和$1$。选项 D 在$0$处从$0$跳到$\frac12$，$F(0)=\frac12$，右连续；$x\ge0$时$1-\frac1{2+x}$单调增加、趋于$1$。所以选 C、D。
+
+- id: p3
+  tier: medium
+  statement: |
+    随机变量$X$的:term[分布函数]{id="math.probability.cumulative-distribution-function"}是：$x<0$时$F(x)=0$，$x\ge0$时$F(x)=c-\frac k{1+x}$，其中$c$、$k$是常数。已知$P(X=0)=\frac14$，求$P(1<X\le3)$。
+  answer:
+    type: number
+    value: 3/16
+  hints:
+    - |
+      要定两个常数，就要两个条件：一个是定理 3 里$x\to+\infty$时的极限，一个是$F$在$0$处跳的高度。
+    - |
+      $x\to+\infty$时$\frac k{1+x}\to0$，所以$c=1$。$x<0$时$F(x)=0$，在$0$处的左极限是$0$，由定理 4，$P(X=0)=F(0)=c-k$。
+    - |
+      $c=1$，$1-k=\frac14$，$k=\frac34$。由定理 1，$P(1<X\le3)=F(3)-F(1)$，即$\Bigl(1-\frac3{16}\Bigr)-\Bigl(1-\frac38\Bigr)=\frac3{16}$。
+  solution: |
+    由定理 3，$x\to+\infty$时$F(x)\to1$，而$\frac k{1+x}\to0$，所以$c=1$。$x<0$时$F(x)=0$，在$0$处的左极限是$0$，由定理 4，$P(X=0)=F(0)=1-k=\frac14$，所以$k=\frac34$。
+
+    由定理 1，$P(1<X\le3)=F(3)-F(1)$，即$\Bigl(1-\frac3{16}\Bigr)-\Bigl(1-\frac38\Bigr)=\frac3{16}$。
+
+- id: p4
+  tier: medium
+  statement: |
+    随机变量$X$的:term[分布函数]{id="math.probability.cumulative-distribution-function"}是
+
+    $$
+    F(x)=\begin{cases}0,&x<0,\\\frac x4,&0\le x<1,\\\frac12,&1\le x<2,\\\frac{11}{12},&2\le x<3,\\1,&x\ge3.\end{cases}
+    $$
+
+    依次求$P\bigl(\frac12<X<2\bigr)$和$P(1\le X\le2)$。
+  answer:
+    type: tuple
+    value: [3/8, 2/3]
+  hints:
+    - |
+      端点取不取要分开算：$X<2$不含$2$，$1\le X$含$1$。先看$F$在$1$、$2$处各跳了多高。
+    - |
+      由讲解，$a<b$时$P(a<X<b)=F(b)-F(a)-P(X=b)$，$P(a\le X\le b)=F(b)-F(a)+P(X=a)$。$x$从左边靠近$1$时$F(x)=\frac x4\to\frac14$，靠近$2$时$F(x)$一直是$\frac12$，由定理 4 得$P(X=1)$、$P(X=2)$。
+    - |
+      $P(X=1)=\frac12-\frac14=\frac14$，$P(X=2)=\frac{11}{12}-\frac12=\frac5{12}$。所以$P\bigl(\frac12<X<2\bigr)=\frac{11}{12}-\frac18-\frac5{12}=\frac38$，$P(1\le X\le2)=\frac{11}{12}-\frac12+\frac14=\frac23$。填$\bigl(\frac38,\frac23\bigr)$。
+  solution: |
+    $x$从左边靠近$1$时$F(x)=\frac x4\to\frac14$，所以$P(X=1)=\frac12-\frac14=\frac14$；$x$从左边靠近$2$时$F(x)$一直是$\frac12$，所以$P(X=2)=\frac{11}{12}-\frac12=\frac5{12}$。
+
+    于是$P\bigl(\frac12<X<2\bigr)=F(2)-F\bigl(\frac12\bigr)-P(X=2)$，代入得$\frac{11}{12}-\frac18-\frac5{12}=\frac38$；$P(1\le X\le2)=F(2)-F(1)+P(X=1)$，代入得$\frac{11}{12}-\frac12+\frac14=\frac23$。只算$F(2)-F\bigl(\frac12\bigr)=\frac{19}{24}$，多算了$X=2$；只算$F(2)-F(1)=\frac5{12}$，漏了$X=1$。
+
+- id: p5
+  tier: hard
+  statement: |
+    设$X$是随机变量，$F$是它的:term[分布函数]{id="math.probability.cumulative-distribution-function"}。
+
+    （1）设$n$是正整数。证明：使$P(X=a)\ge\frac1n$的实数$a$至多有$n$个。
+
+    （2）证明：$F$的间断点只有有限个，或者能排成一列。
+
+    （3）把全体有理数不重复、不遗漏地排成一列$q_1,q_2,q_3,\dots$（见[可数集的子集与有理数集](lesson:math.logic-sets.countable-subsets#thm-rationals-countable)），设随机变量$Y$满足$P(Y=q_k)=\frac1{2^k}$（$k=1,2,3,\dots$），这样的$Y$是有的，见[随机变量与分布列](lesson:math.probability.random-variables)第 5 题（1）。证明：$Y$的分布函数$F_Y$在每个有理数处间断，在每个无理数处连续，并且在任何一段区间上都不是常数。
+  hints:
+    - |
+      （1）几个不同的$a$，事件$\{X=a\}$之间是什么关系？（2）由定理 4，$F$的间断点是哪些点？按$P(X=a)$的大小把它们分批。
+
+      （3）$P(Y\in\Q)$是多少？任意两个不同的实数之间，有没有有理数？
+    - |
+      （1）要是有$n+1$个这样的$a$，它们的$\{X=a\}$两两互斥，概率加起来超过$1$。（2）间断点就是$P(X=a)>0$的点；第$m$批取使$P(X=a)\ge\frac1m$的点，由（1）只有有限个。
+
+      （3）各个$\{Y=q_k\}$两两互斥，概率加起来是$1$；$x<y$时，$x$、$y$之间有某个$q_k$（见[可数集的子集与有理数集](lesson:math.logic-sets.countable-subsets)第 5 题（1）：从$0$起把数轴每隔$\frac1n$分一格，分点都是有理数，$\frac1n$比$y-x$短时，总有分点落在$x$、$y$之间），而$F_Y(y)-F_Y(x)=P(x<Y\le y)$。
+    - |
+      （1）设$a_1,a_2,\dots,a_{n+1}$是$n+1$个不同的实数，每个$P(X=a_j)\ge\frac1n$。各个${\{X=a_j\}}$:term[两两互斥]{id="math.probability.pairwise-exclusive"}，由有限可加性，它们的并的概率不小于$\frac{n+1}n>1$，可概率都不超过$1$，矛盾。所以这样的$a$至多有$n$个。
+
+      （2）由定理 4，$F$的间断点正是使$P(X=a)>0$的点，每个这样的$a$都对某个正整数$m$满足$P(X=a)\ge\frac1m$。先排$P(X=a)\ge1$的点，再排$P(X=a)\ge\frac12$里还没排过的，再排$P(X=a)\ge\frac13$里还没排过的，这样下去；由（1），每一批只有有限个，所以每个间断点都排在一个确定的位置上。一共只有有限个时，就是有限个；不然就不重复、不遗漏地排成了一列。
+
+      （3）$P(Y=q_k)=\frac1{2^k}>0$，由定理 4，$F_Y$在每个$q_k$处间断，也就是在每个有理数处间断。各个$\{Y=q_k\}$两两互斥，并起来是$\{Y\in\Q\}$，由可数可加性和几何级数（geometric series）的和，$P(Y\in\Q)=\sum_{k=1}^{\infty}\frac1{2^k}=1$，所以$P(Y\in\R\setminus\Q)=0$。$a$是无理数时，$\{Y=a\}\subseteq\{Y\in\R\setminus\Q\}$，由概率的单调性，$P(Y=a)=0$，由定理 4，$F_Y$在$a$处连续。
+
+      $x<y$时，$x$、$y$之间有有理数：取正整数$n$使$\frac1n<y-x$，形如$\frac mn$（$m$是整数）的数每隔$\frac1n$就有一个，总有一个落在$x$、$y$之间（见[可数集的子集与有理数集](lesson:math.logic-sets.countable-subsets)第 5 题（1））。设它是$q_k$，则$F_Y(y)-F_Y(x)=P(x<Y\le y)\ge P(Y=q_k)>0$，所以$F_Y$在任何一段区间上都不是常数。$F_Y$全靠跳着往上走，跳的高度加起来是$1$，可跳的点在任何一段区间里都有，图像上没有一段水平线段。
+  reference: |
+    （1）$n+1$个不同的点各有$P(X=a_j)\ge\frac1n$，$\{X=a_j\}$两两互斥，并的概率$\ge\frac{n+1}n>1$，矛盾。
+
+    （2）由定理 4，间断点集$D=\{a:P(X=a)>0\}=\bigcup_{m\ge1}\{a:P(X=a)\ge\frac1m\}$，每一批至多$m$个；逐批排列（跳过已排的）得到有限列或一列。即间断点至多可数（不要求用这个词）。
+
+    （3）$q_k$处跳$2^{-k}$，故间断。$P(Y\in\Q)=\sum2^{-k}=1$（可数可加），无理数$a$满足$P(Y=a)\le P(Y\in\R\setminus\Q)=0$，连续。$x<y$时取$(x,y)$中的有理数$q_k$（有这样的有理数，见逻辑与集合「可数集的子集与有理数集」第 5 题（1），链外，提示里注了出处），$F_Y(y)-F_Y(x)\ge2^{-k}>0$，$F_Y$严格增。这说明讲解里「取值能排成一列，却不一定能从小到大排」的情形：$F_Y$全靠跳跃上升，却没有一段水平。
+
+- id: p6
+  tier: hard
+  statement: |
+    设$\Omega$是:term[样本空间]{id="math.probability.sample-space"}（sample space），事件经过补、有限个的并和交还是事件；给每个事件$A$规定了实数$P(A)$，满足:term[非负性]{id="math.probability.nonnegativity"}（nonnegativity）、:term[规范性]{id="math.probability.normalization"}（normalization）和:term[有限可加性]{id="math.probability.finite-additivity"}，但不一定满足:term[可数可加性]{id="math.probability.countable-additivity"}。
+
+    （1）设事件$B_1,B_2,B_3,\dots$两两互斥，它们的并$B$也是事件。证明：如果每一列满足$A_1\supseteq A_2\supseteq A_3\supseteq\cdots$、$\bigcap_{n=1}^{\infty}A_n=\varnothing$的事件都有$\lim_{n\to\infty}P(A_n)=0$，那么$P(B)=\sum_{n=1}^{\infty}P(B_n)$。
+
+    （2）在[概率的公理](lesson:math.probability.probability-axioms)第 7 题（3）里，$\Omega=\{1,2,3,\dots\}$，只把有限集（finite set）和补集（complement）是有限集的集合当作事件，前一种的概率规定为$0$，后一种的规定为$1$，这个$P$满足非负性、规范性和有限可加性。说明它不满足（1）里的条件。
+
+    （3）在（2）的$\Omega$上，令$X(\omega)=\omega$，$Y(\omega)=-\omega$，$Z(\omega)=\frac1\omega$；对每个实数$x$，$\{X\le x\}$、$\{Y\le x\}$、$\{Z\le x\}$都是事件。照$F_X(x)=P(X\le x)$这样写出$F_X$、$F_Y$、$F_Z$，定理 3 的四条，它们各有哪几条不成立？四条里，哪几条只用有限可加性就证得出来？
+  hints:
+    - |
+      （1）从$B$里去掉前$n$个$B_k$，剩下的部分随$n$怎样变，交是什么？（2）找一列补集是有限集、一个包含下一个、交是空集（empty set）的事件。
+
+      （3）对每个$x$，$\{X\le x\}$是有限集，还是补集是有限集的集合？$Y$、$Z$也这样看。
+    - |
+      （1）令$A_n=B\setminus(B_1\cup\cdots\cup B_n)$，它一个包含下一个，交是$\varnothing$；由有限可加性，$P(B)=P(B_1)+\cdots+P(B_n)+P(A_n)$。（2）$A_n=\{n,n+1,n+2,\dots\}$。
+
+      （3）$\{X\le x\}$总是有限集；$\{Y\le x\}$由不小于$-x$的正整数组成，补集是有限集；$\{Z\le x\}$在$x\le0$时是$\varnothing$，在$x>0$时补集是有限集。
+    - |
+      （1）令$A_n=B\setminus(B_1\cup\cdots\cup B_n)$，它是事件。$A_{n+1}$比$A_n$多去掉了$B_{n+1}$，所以$A_1\supseteq A_2\supseteq\cdots$；$B$的每个样本点（sample point）都属于某个$B_k$，$n\ge k$时就不在$A_n$里，所以交是$\varnothing$。$B$由两两互斥的$B_1,\dots,B_n$和$A_n$并成，由有限可加性，$P(B)=P(B_1)+\cdots+P(B_n)+P(A_n)$。由条件，$P(A_n)\to0$，所以部分和趋于$P(B)$，即$P(B)=\sum_{n=1}^{\infty}P(B_n)$。
+
+      反过来，满足可数可加性时，由定理 2 的后一半和$P(\varnothing)=0$，（1）里的条件成立。
+
+      （2）$A_n=\{n,n+1,n+2,\dots\}$的补集$\{1,\dots,n-1\}$是有限集，所以$A_n$是事件，概率是$1$。$A_1\supseteq A_2\supseteq\cdots$，每个正整数$k$都不在$A_{k+1}$里，交是$\varnothing$，可$P(A_n)$一直是$1$，不趋于$0$。这和那道题的结论一致：这个$P$不满足可数可加性。
+
+      （3）$\{X\le x\}$由不超过$x$的正整数组成，是有限集，所以$F_X(x)=0$对每个$x$成立。$\{Y\le x\}$由不小于$-x$的正整数组成，补集是有限集，所以$F_Y(x)=1$对每个$x$成立。$x\le0$时$\{Z\le x\}=\varnothing$，$x>0$时$\{Z\le x\}$由不小于$\frac1x$的正整数组成，补集是有限集，所以$F_Z(x)$在$x\le0$时是$0$，在$x>0$时是$1$。
+
+      三个函数都单调不减。$F_X$在$x\to+\infty$时趋于$0$，第 (3) 条不成立；$F_Y$在$x\to-\infty$时趋于$1$，第 (2) 条不成立；$F_Z(0)=0$，$x\to0^+$时$F_Z(x)\to1$，在$0$处不右连续，第 (4) 条不成立。讲解里证第 (1) 条只用了概率的单调性，它只要非负性和有限可加性；另外三条都用了概率的连续性，这三个例子说明，只有有限可加性时它们确实可以不成立。
+  reference: |
+    （1）$A_n=B\setminus(B_1\cup\dots\cup B_n)$递减、交为$\varnothing$，有限可加性给$P(B)=\sum_{k\le n}P(B_k)+P(A_n)$，令$n\to\infty$。反之可数可加性经定理 2 后一半给出该条件，所以在有限可加性之下两者等价（只对并也是事件的情形说）。
+
+    （2）$A_n=\{k\ge n\}$，补集有限，$P(A_n)=1$，递减，交为空，$P(A_n)\not\to0$。
+
+    （3）$F_X\equiv0$（违反$x\to+\infty$趋于$1$），$F_Y\equiv1$（违反$x\to-\infty$趋于$0$），$F_Z=\mathbf 1_{(0,+\infty)}$（在$0$处不右连续）。三者都单调不减。结论：单调不减只用有限可加性（加非负性）；其余三条都依赖概率的连续性，例子表明不能省。
+
+- id: p7
+  tier: thinking
+  statement: |
+    有的书把分布函数定义成$G(x)=P(X<x)$（$x$取遍实数），$F$仍表示本节的:term[分布函数]{id="math.probability.cumulative-distribution-function"}$F(x)=P(X\le x)$。
+
+    （1）定理 3 的四条，$G$还都满足吗？哪一条要改，改成什么？
+
+    （2）设$a<b$，用$G$写出$P(a\le X<b)$和$P(a<X\le b)$。
+
+    （3）$G$和$F$在哪些点不相等，差多少？只知道$G$，能不能把$F$找回来？
+
+    （4）两种定义各方便在哪里？能不能说哪一种「对」？
+  hints:
+    - |
+      （1）$\{X<x\}$随$x$怎样变？$x$从左边、从右边靠近$a$时，$\{X<x\}$各越来越接近哪个事件？（3）由定理 4，$P(X<a)$用$F$怎样写？
+    - |
+      （1）$\{X<a-\frac1n\}$一个包含于下一个，并是$\{X<a\}$；$\{X<a+\frac1n\}$一个包含下一个，交是$\{X\le a\}$。由概率的连续性，$x\to a^-$时$G(x)\to G(a)$，$x\to a^+$时$G(x)\to F(a)$。（3）$G(a)=\lim_{x\to a^-}F(x)$，$F(a)-G(a)=P(X=a)$。
+    - |
+      （1）单调不减、两端趋于$0$和$1$仍然成立：$x<y$时$\{X<x\}\subseteq\{X<y\}$；$G(x)\le F(x)$，往左趋于$0$；$\{X<n\}$一个包含于下一个、并是$\Omega$，往右趋于$1$。右连续要改：$\{X<a-\frac1n\}$的并是$\{X<a\}$，照定理 4 的证明，$x\to a^-$时$G(x)\to G(a)$，$G$处处左连续。$\{X<a+\frac1n\}$的交却是$\{X\le a\}$，$x\to a^+$时$G(x)\to F(a)$，在$P(X=a)>0$的点上，$G$不右连续。
+
+      （2）$\{X<a\}\subseteq\{X<b\}$，多出来的是$\{a\le X<b\}$，所以$P(a\le X<b)=G(b)-G(a)$。$P(a<X\le b)=F(b)-F(a)$，而第（1）问得到$F(a)=\lim_{x\to a^+}G(x)$，所以它是$\lim_{x\to b^+}G(x)-\lim_{x\to a^+}G(x)$。
+
+      （3）由定理 4，$G(a)=P(X<a)=\lim_{x\to a^-}F(x)$，所以$F(a)-G(a)=P(X=a)$：两者只在$P(X=a)>0$的点不相等，差的正是这一点的概率，也就是$F$在那里跳的高度。只知道$G$，由$F(a)=\lim_{x\to a^+}G(x)$就能把$F$找回来；反过来$G(a)=\lim_{x\to a^-}F(x)$，知道一个就知道另一个。
+
+      （4）$F$配左开右闭的区间，$P(a<X\le b)=F(b)-F(a)$，离散型时$F(x)=\sum_{x_k\le x}p_k$，说的是「不超过」；$G$配左闭右开的区间，$P(a\le X<b)=G(b)-G(a)$。两者包含的消息一样多，谈不上哪一种「对」，只是约定，现在的书多用$F$。要紧的是看书时先弄清用的是哪一种，端点的概率才不会算错。
+  reference: |
+    （1）$G$单调不减，$\lim_{-\infty}G=0$（$G\le F$），$\lim_{+\infty}G=1$（$\{X<n\}\uparrow\Omega$）；左连续（$\{X<a-\frac1n\}\uparrow\{X<a\}$），一般不右连续：$G(a+)=F(a)=G(a)+P(X=a)$。
+
+    （2）$P(a\le X<b)=G(b)-G(a)$；$P(a<X\le b)=G(b+)-G(a+)$。
+
+    （3）$F(a)-G(a)=P(X=a)$，只在原子处不同；$F(a)=G(a+)$，$G(a)=F(a-)$，互相确定。
+
+    （4）纯属约定：$\le$配$(a,b]$、配「不超过」，$<$配$[a,b)$；信息相同。今天多用$\le$。
+
+- id: p8
+  tier: thinking
+  statement: |
+    只知道随机变量$X$的:term[分布函数]{id="math.probability.cumulative-distribution-function"}$F$，还能知道哪些事？
+
+    （1）对下面三种实数集合$S$，$P(X\in S)$都能由$F$求出来吗：有限个区间的并；一列区间的并；全体有理数组成的集合$\Q$？
+
+    （2）令$Y=-X$。用$F$写出$Y$的分布函数$F_Y$。式子里为什么会出现$F$的左极限？$F_Y$照样右连续吗？
+
+    （3）在相同的条件下把试验做$n$次，记下$X$的$n$个值$t_1,t_2,\dots,t_n$。对每个实数$x$，令$F_n(x)$是事件$\{X\le x\}$在这$n$次里的:term[频率]{id="math.probability.relative-frequency"}（relative frequency）。$F_n$满足定理 3 的四条吗？它是哪个随机变量的分布函数？
+  hints:
+    - |
+      （1）区间的端点取不取，讲解都会算，向右没有尽头的看对立事件；一列区间怎样改成互不重叠的？$\Q$能不能排成一列？（2）$-X\le y$就是$X\ge-y$，它的对立事件是什么？
+
+      （3）$F_n(x)$是记下的$n$个值里不超过$x$的那些所占的比例。
+    - |
+      （1）照[集族的并与交](lesson:math.logic-sets.indexed-families)例 2，令$C_1=I_1$，$C_n=I_n\setminus(I_1\cup\cdots\cup I_{n-1})$，每个$C_n$是有限个互不相交（disjoint）的区间的并；$\Q$能排成一列，见[可数集的子集与有理数集](lesson:math.logic-sets.countable-subsets#thm-rationals-countable)。（2）$F_Y(y)=1-P(X<-y)$，再用定理 4。
+
+      （3）$F_n$只在$t_1,\dots,t_n$处往上跳，跳的高度是这个值出现的次数除以$n$。
+    - |
+      （1）都求得出来。区间的概率由$F$的定义和定理 1、定理 4 算出，向右没有尽头的再用对立事件（如$P(X>a)=1-F(a)$）；单点$\{a\}$也算一个区间，概率是$F$在$a$处跳的高度；有限个区间先改成有限个互不相交的区间，再用:term[有限可加性]{id="math.probability.finite-additivity"}。一列区间$I_1,I_2,\dots$照集族的并与交例 2 改成两两不相交（pairwise disjoint）的$C_n$，每个$C_n$是一个区间去掉有限个区间，仍是有限个互不相交的区间的并，由:term[可数可加性]{id="math.probability.countable-additivity"}，$P(X\in S)=\sum_nP(X\in C_n)$，每一项都由$F$算出。$\Q$排成一列$q_1,q_2,\dots$，各个$\{X=q_k\}$两两互斥，所以$P(X\in\Q)=\sum_k\bigl(F(q_k)-\lim_{x\to q_k^-}F(x)\bigr)$。
+
+      （2）$\{Y\le y\}=\{X\ge-y\}$，它的对立事件是$\{X<-y\}$，所以$Y$是随机变量；由定理 4，$F_Y(y)=1-P(X<-y)=1-\lim_{x\to(-y)^-}F(x)$。取负号把「$\le$」翻成了「$\ge$」，对立事件里就是「$<$」，它的概率是左极限，正是第 7 题的$G$：$F_Y(y)=1-G(-y)$。$Y$是随机变量，由定理 3，$F_Y$当然右连续；从式子看，$y$从右边靠近$y_0$时，$-y$从左边靠近$-y_0$，而$G$左连续（第 7 题第（1）问），所以$F_Y$右连续。
+
+      （3）$F_n(x)$是$t_1,\dots,t_n$里不超过$x$的个数除以$n$。它单调不减，$x$比每个$t_k$都小时是$0$，不小于每个$t_k$时是$1$；在$t_k$处往上跳，跳的高度是这个值出现的次数除以$n$，在那里取跳上去以后的值，所以右连续，四条都满足。它是这样一个随机变量的分布函数：$\Omega=\{1,2,\dots,n\}$，$n$个样本点等可能，$W(k)=t_k$，$W$取每个值的概率就是这个值在记下的数里出现的次数除以$n$。$n$很大时，$F_n(x)$稳定在$F(x)$附近（这里只当作事实，确切的说法见[大数定律](lesson:math.probability.law-of-large-numbers)），所以$F$可以由试验估计出来。
+  reference: |
+    （1）都能：任意区间（含单点、无界）的概率由$F(b)$、$F(b-)$、$F(a)$、$F(a-)$表示；有限并化为不交并用有限可加；一列区间用集族例 2 化为可数个不交区间（每个$C_n$是有限个不交区间），用可数可加；$P(X\in\Q)=\sum_k[F(q_k)-F(q_k-)]$。（更一般地，$F$决定$X$的分布，这里不要求。）
+
+    （2）$F_Y(y)=P(X\ge-y)=1-F((-y)-)=1-G(-y)$；取负号把$\le$翻成$\ge$，补事件带严格不等号，出现左极限。$Y$是随机变量，$F_Y$必右连续；$t\mapsto F(t-)$左连续，复合$y\mapsto-y$后右连续，一致。
+
+    （3）经验分布函数：单调、两端$0$和$1$、右连续，是在$\{t_k\}$上按出现次数等可能取值的随机变量（$\Omega=\{1,\dots,n\}$等可能，$W(k)=t_k$）的分布函数；$n$大时逐点接近$F$（大数定律，只当事实）。

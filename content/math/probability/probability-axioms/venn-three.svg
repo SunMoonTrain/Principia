@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 400" width="620" height="400" font-size="15">
+  <!-- 矩形 Ω 里三个两两相交的圆 A、B、C：半径 108，圆心 (244, 140)、(376, 140)、(310, 254.3)，两两相距 132，三个圆心的中心是 (310, 178.1)。圆周把矩形分成 8 块，每块里写一句说法；三个圆公共的一块用强调色浅涂，只画分块，不写数 -->
+  <!-- 公共的一块：三段半径 108 的弧，顶点是每两个圆在第三个圆里的交点 -->
+  <path d="M 268.97 154.41 A 108 108 0 0 1 351.03 154.41 A 108 108 0 0 1 310 225.49 A 108 108 0 0 1 268.97 154.41 Z" style="fill: var(--accent, #2563eb); opacity: 0.25" />
+  <g fill="none" stroke="currentColor" stroke-width="1.6">
+    <rect x="14" y="12" width="592" height="376" />
+    <circle cx="244" cy="140" r="108" />
+    <circle cx="376" cy="140" r="108" />
+    <circle cx="310" cy="254.3" r="108" />
+  </g>
+  <!-- 名字：Ω 在矩形左上角，A、B、C 在各自的圆外侧 -->
+  <text x="36" y="42" fill="currentColor" font-size="18" text-anchor="middle">Ω</text>
+  <g fill="currentColor" font-size="18" font-style="italic" text-anchor="middle">
+    <text x="156" y="62">A</text>
+    <text x="464" y="62">B</text>
+    <text x="400" y="350">C</text>
+  </g>
+  <!-- 只在一个圆里的三块 -->
+  <g fill="currentColor" text-anchor="middle">
+    <text x="208" y="126">只有 <tspan font-style="italic">A</tspan></text>
+    <text x="412" y="126">只有 <tspan font-style="italic">B</tspan></text>
+    <text x="310" y="300">只有 <tspan font-style="italic">C</tspan></text>
+  </g>
+  <!-- 只在两个圆里的三块，分两行写 -->
+  <g fill="currentColor" text-anchor="middle">
+    <text x="310" y="96">只有</text>
+    <text x="310" y="119"><tspan font-style="italic">A</tspan>、<tspan font-style="italic">B</tspan></text>
+    <text x="378" y="212">只有</text>
+    <text x="378" y="235"><tspan font-style="italic">B</tspan>、<tspan font-style="italic">C</tspan></text>
+    <text x="242" y="212">只有</text>
+    <text x="242" y="235"><tspan font-style="italic">C</tspan>、<tspan font-style="italic">A</tspan></text>
+  </g>
+  <!-- 三个圆公共的一块，和三个圆外面的一块 -->
+  <text x="310" y="184" fill="currentColor" text-anchor="middle">都发生</text>
+  <text x="100" y="344" fill="currentColor" text-anchor="middle">都不发生</text>
+</svg>

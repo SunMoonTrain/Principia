@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" font-size="15">
+  <!-- 左：边长 200 的正方形 (78, 46)–(278, 246) 表示 Ω，竖线 x = 158 分成 B（宽 0.4）和 B 的对立事件；A 在左边一条占下部 0.5，在右边一条占下部 0.25，四块对着右边的四条路。右：两层的树形图，最上面一条路用强调色。只表示大小关系，不写数 -->
+  <!-- A 的两块 -->
+  <rect x="78" y="146" width="80" height="100" style="fill: var(--accent, #2563eb); opacity: 0.28" />
+  <rect x="158" y="196" width="120" height="50" fill="currentColor" opacity="0.12" />
+  <g fill="none" stroke="currentColor" stroke-width="1.6">
+    <rect x="78" y="46" width="200" height="200" />
+    <line x1="158" y1="46" x2="158" y2="246" />
+    <line x1="158" y1="196" x2="278" y2="196" />
+  </g>
+  <line x1="78" y1="146" x2="158" y2="146" stroke-width="2" style="stroke: var(--accent, #2563eb)" />
+  <!-- 宽和高的尺寸线 -->
+  <g fill="none" stroke="currentColor" stroke-width="1">
+    <path d="M80 252 L80 260 M80 256 L156 256 M156 252 L156 260" />
+    <path d="M160 252 L160 260 M160 256 L276 256 M276 252 L276 260" />
+    <path d="M64 148 L72 148 M68 148 L68 244 M64 244 L72 244" />
+    <path d="M284 198 L292 198 M288 198 L288 244 M284 244 L292 244" />
+  </g>
+  <g fill="currentColor" text-anchor="middle">
+    <text x="118" y="36" font-style="italic">B</text>
+    <text x="218" y="36"><tspan font-style="italic">B</tspan><tspan dx="1" dy="-6" font-size="11">c</tspan></text>
+    <text x="118" y="278"><tspan font-style="italic">P</tspan><tspan dx="2">(</tspan><tspan font-style="italic">B</tspan><tspan dx="1">)</tspan></text>
+    <text x="218" y="278"><tspan font-style="italic">P</tspan><tspan dx="2">(</tspan><tspan font-style="italic">B</tspan><tspan dx="1" dy="-6" font-size="11">c</tspan><tspan dy="6">)</tspan></text>
+    <text x="118" y="201"><tspan font-style="italic">A</tspan> ∩ <tspan font-style="italic">B</tspan></text>
+    <text x="218" y="227"><tspan font-style="italic">A</tspan> ∩ <tspan font-style="italic">B</tspan><tspan dx="1" dy="-6" font-size="11">c</tspan></text>
+    <text x="118" y="101"><tspan font-style="italic">A</tspan><tspan dx="1" dy="-6" font-size="11">c</tspan><tspan dy="6"> ∩ </tspan><tspan font-style="italic">B</tspan></text>
+    <text x="218" y="126"><tspan font-style="italic">A</tspan><tspan dx="1" dy="-6" font-size="11">c</tspan><tspan dy="6"> ∩ </tspan><tspan font-style="italic">B</tspan><tspan dx="1" dy="-6" font-size="11">c</tspan></text>
+  </g>
+  <text x="66" y="60" fill="currentColor" text-anchor="end">Ω</text>
+  <text x="58" y="201" fill="currentColor" text-anchor="end"><tspan font-style="italic">P</tspan><tspan dx="2">(</tspan><tspan font-style="italic">A</tspan> | <tspan font-style="italic">B</tspan><tspan dx="1">)</tspan></text>
+  <text x="298" y="226" fill="currentColor"><tspan font-style="italic">P</tspan><tspan dx="2">(</tspan><tspan font-style="italic">A</tspan> | <tspan font-style="italic">B</tspan><tspan dx="1" dy="-6" font-size="11">c</tspan><tspan dy="6">)</tspan></text>
+  <!-- 树形图：除最上面一条路以外的叉 -->
+  <g stroke="currentColor" stroke-width="1.6">
+    <line x1="388" y1="153" x2="462" y2="208" />
+    <line x1="484" y1="90" x2="564" y2="116" />
+    <line x1="488" y1="210" x2="564" y2="184" />
+    <line x1="488" y1="218" x2="564" y2="244" />
+  </g>
+  <!-- 最上面一条路 -->
+  <g stroke-width="2.4" style="stroke: var(--accent, #2563eb)">
+    <line x1="388" y1="147" x2="462" y2="92" />
+    <line x1="484" y1="82" x2="564" y2="56" />
+  </g>
+  <circle cx="384" cy="150" r="4" fill="currentColor" />
+  <g fill="currentColor">
+    <text x="473" y="91" text-anchor="middle" font-style="italic">B</text>
+    <text x="474" y="219" text-anchor="middle"><tspan font-style="italic">B</tspan><tspan dx="1" dy="-6" font-size="11">c</tspan></text>
+    <text x="420" y="112" text-anchor="end"><tspan font-style="italic">P</tspan><tspan dx="2">(</tspan><tspan font-style="italic">B</tspan><tspan dx="1">)</tspan></text>
+    <text x="420" y="199" text-anchor="end"><tspan font-style="italic">P</tspan><tspan dx="2">(</tspan><tspan font-style="italic">B</tspan><tspan dx="1" dy="-6" font-size="11">c</tspan><tspan dy="6">)</tspan></text>
+    <text x="514" y="54" text-anchor="middle"><tspan font-style="italic">P</tspan><tspan dx="2">(</tspan><tspan font-style="italic">A</tspan> | <tspan font-style="italic">B</tspan><tspan dx="1">)</tspan></text>
+    <text x="514" y="131" text-anchor="middle"><tspan font-style="italic">P</tspan><tspan dx="2">(</tspan><tspan font-style="italic">A</tspan><tspan dx="1" dy="-6" font-size="11">c</tspan><tspan dy="6"> | </tspan><tspan font-style="italic">B</tspan><tspan dx="1">)</tspan></text>
+    <text x="514" y="180" text-anchor="middle"><tspan font-style="italic">P</tspan><tspan dx="2">(</tspan><tspan font-style="italic">A</tspan> | <tspan font-style="italic">B</tspan><tspan dx="1" dy="-6" font-size="11">c</tspan><tspan dy="6">)</tspan></text>
+    <text x="514" y="260" text-anchor="middle"><tspan font-style="italic">P</tspan><tspan dx="2">(</tspan><tspan font-style="italic">A</tspan><tspan dx="1" dy="-6" font-size="11">c</tspan><tspan dy="6"> | </tspan><tspan font-style="italic">B</tspan><tspan dx="1" dy="-6" font-size="11">c</tspan><tspan dy="6">)</tspan></text>
+    <text x="571" y="61"><tspan font-style="italic">A</tspan> ∩ <tspan font-style="italic">B</tspan></text>
+    <text x="571" y="121"><tspan font-style="italic">A</tspan><tspan dx="1" dy="-6" font-size="11">c</tspan><tspan dy="6"> ∩ </tspan><tspan font-style="italic">B</tspan></text>
+    <text x="571" y="189"><tspan font-style="italic">A</tspan> ∩ <tspan font-style="italic">B</tspan><tspan dx="1" dy="-6" font-size="11">c</tspan></text>
+    <text x="571" y="249"><tspan font-style="italic">A</tspan><tspan dx="1" dy="-6" font-size="11">c</tspan><tspan dy="6"> ∩ </tspan><tspan font-style="italic">B</tspan><tspan dx="1" dy="-6" font-size="11">c</tspan></text>
+  </g>
+</svg>

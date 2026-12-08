@@ -102,6 +102,24 @@ glossary:
       $f$在$a$处连续：$\lim_{x\to a}f(x)=f(a)$，图像在那里不断开；区间上每一点都连续的函数叫连续函数。
     definedIn: math.calculus.continuity
     anchor: def-continuous
+  - id: math.calculus.left-continuous
+    zh: |
+      左连续
+    en: |
+      left-continuous
+    brief: |
+      $f$在$a$处左连续：$\lim_{x\to a^-}f(x)=f(a)$，左极限等于函数值；左连续又右连续，就是在$a$处连续。
+    definedIn: math.calculus.continuity
+    anchor: def-one-sided-continuous
+  - id: math.calculus.right-continuous
+    zh: |
+      右连续
+    en: |
+      right-continuous
+    brief: |
+      $f$在$a$处右连续：$\lim_{x\to a^+}f(x)=f(a)$，右极限等于函数值；例如$\lfloor x\rfloor$在每个整数处右连续。
+    definedIn: math.calculus.continuity
+    anchor: def-one-sided-continuous
   - id: math.calculus.elementary-function
     zh: |
       初等函数

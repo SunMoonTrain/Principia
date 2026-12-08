@@ -31,4 +31,427 @@ macros:
     ^{\mathsf{T}}
   \kB: |
     k_{\mathrm{B}}
-glossary: []
+glossary:
+  - id: math.probability.addition-principle
+    zh: |
+      加法原理
+    en: |
+      addition principle
+    brief: |
+      办法分成几类，每一种恰好属于其中一类时，办法的总数等于各类个数之和；全称分类加法计数原理。
+    definedIn: math.probability.counting
+    anchor: def-addition-principle
+  - id: math.probability.multiplication-principle
+    zh: |
+      乘法原理
+    en: |
+      multiplication principle
+    brief: |
+      依次做几步，每步的种数和前面怎样做无关，有一步不同结果就不同时，结果的总数等于各步种数之积；全称分步乘法计数原理。
+    definedIn: math.probability.counting
+    anchor: def-multiplication-principle
+  - id: math.probability.permutation
+    zh: |
+      排列
+    en: |
+      permutation
+    brief: |
+      从$n$个不同的对象里取出$k$个，按先后次序排成的一队；$k=n$时叫作全排列。
+    definedIn: math.probability.counting
+    anchor: def-permutation
+  - id: math.probability.number-of-permutations
+    zh: |
+      排列数
+    en: |
+      number of permutations
+    brief: |
+      从$n$个不同的对象里取$k$个（$1\le k\le n$）的排列的个数，等于$n(n-1)\cdots(n-k+1)=\frac{n!}{(n-k)!}$。
+    definedIn: math.probability.counting
+    anchor: def-number-of-permutations
+  - id: math.probability.factorial
+    zh: |
+      阶乘
+    en: |
+      factorial
+    brief: |
+      正整数$n$的阶乘$n!$是从$1$到$n$的各整数之积；规定$0!=1$。
+    definedIn: math.probability.counting
+    anchor: def-factorial
+  - id: math.probability.combination
+    zh: |
+      组合
+    en: |
+      combination
+    brief: |
+      从$n$个不同的对象里取出$k$个，不管先后合成的一组，也就是由其中$k$个对象组成的子集。
+    definedIn: math.probability.counting
+    anchor: def-combination
+  - id: math.probability.binomial-coefficient
+    zh: |
+      组合数
+    en: |
+      binomial coefficient
+    brief: |
+      $n$个元素的集合里，由$k$个元素组成的子集的个数$\binom nk$，$0\le k\le n$时等于$\frac{n!}{k!\,(n-k)!}$，$k>n$时规定为$0$；也叫二项式系数。
+    definedIn: math.probability.counting
+    anchor: def-binomial-coefficient
+  - id: math.probability.random-experiment
+    zh: |
+      随机试验
+    en: |
+      random experiment
+    brief: |
+      事先知道全部可能的结果、每次恰好出现其中一个、却不能预先确定是哪一个的操作或观察。
+    definedIn: math.probability.sample-spaces
+    anchor: def-random-experiment
+  - id: math.probability.sample-point
+    zh: |
+      样本点
+    en: |
+      sample point
+    brief: |
+      随机试验的一个可能的结果，常记作$\omega$；每次试验恰好出现一个样本点。
+    definedIn: math.probability.sample-spaces
+    anchor: def-sample-space
+  - id: math.probability.sample-space
+    zh: |
+      样本空间
+    en: |
+      sample space
+    brief: |
+      随机试验的全部可能的结果（样本点）组成的集合，记作$\Omega$。
+    definedIn: math.probability.sample-spaces
+    anchor: def-sample-space
+  - id: math.probability.elementary-event
+    zh: |
+      基本事件
+    en: |
+      elementary event
+    brief: |
+      只含一个样本点$\omega$的事件$\{\omega\}$。
+    definedIn: math.probability.sample-spaces
+    anchor: def-elementary-event
+  - id: math.probability.certain-event
+    zh: |
+      必然事件
+    en: |
+      certain event
+    brief: |
+      每次试验都发生的事件，即整个样本空间$\Omega$。
+    definedIn: math.probability.sample-spaces
+    anchor: def-certain-impossible
+  - id: math.probability.impossible-event
+    zh: |
+      不可能事件
+    en: |
+      impossible event
+    brief: |
+      每次试验都不发生的事件，即空集$\varnothing$。
+    definedIn: math.probability.sample-spaces
+    anchor: def-certain-impossible
+  - id: math.probability.union-of-events
+    zh: |
+      并事件
+    en: |
+      union of events
+    brief: |
+      「事件$A$、$B$至少有一个发生」这个事件，即$A\cup B$；也叫和事件。
+    definedIn: math.probability.sample-spaces
+    anchor: def-union-intersection-events
+  - id: math.probability.intersection-of-events
+    zh: |
+      交事件
+    en: |
+      intersection of events
+    brief: |
+      「事件$A$、$B$都发生」这个事件，即$A\cap B$；也叫积事件。
+    definedIn: math.probability.sample-spaces
+    anchor: def-union-intersection-events
+  - id: math.probability.mutually-exclusive
+    zh: |
+      互斥
+    en: |
+      mutually exclusive
+    brief: |
+      两个事件$A$、$B$不能都发生，即$A\cap B=\varnothing$；也说它们互不相容。
+    definedIn: math.probability.sample-spaces
+    anchor: def-mutually-exclusive
+  - id: math.probability.complementary-event
+    zh: |
+      对立事件
+    en: |
+      complementary event
+    brief: |
+      「$A$不发生」这个事件，即$A$在样本空间$\Omega$里的补集$A^{\mathrm c}$；也说$A$与$A^{\mathrm c}$互为对立。
+    definedIn: math.probability.sample-spaces
+    anchor: def-complementary-event
+  - id: math.probability.binomial-theorem
+    zh: |
+      二项式定理
+    en: |
+      binomial theorem
+    brief: |
+      设$n$是正整数，$a$、$b$是数，则$(a+b)^n=\sum_{k=0}^n\binom nka^{n-k}b^k$，$a^{n-k}b^k$的系数是组合数$\binom nk$；$a^0$、$b^0$都按$1$算。
+    definedIn: math.probability.binomial-theorem
+    anchor: thm-binomial
+  - id: math.probability.relative-frequency
+    zh: |
+      频率
+    en: |
+      relative frequency
+    brief: |
+      在相同的条件下把一个随机试验做$n$次，事件$A$发生了$n_A$次，比值$\frac{n_A}n$是$A$在这$n$次试验中的频率；和振动的频率不是一回事。
+    definedIn: math.probability.probability-axioms
+    anchor: def-relative-frequency
+  - id: math.probability.probability-axioms
+    zh: |
+      概率的公理
+    en: |
+      axioms of probability
+    brief: |
+      概率$P$要满足的三条：每个事件$A$有$P(A)\ge0$；样本空间的概率是$1$；一列两两互斥的事件，并的概率等于概率之和；也叫柯尔莫哥洛夫公理。
+    definedIn: math.probability.probability-axioms
+    anchor: def-probability-axioms
+  - id: math.probability.countable-additivity
+    zh: |
+      可数可加性
+    en: |
+      countable additivity
+    brief: |
+      一列两两互斥的事件$A_1,A_2,\dots$，并的概率等于$\sum_{n=1}^{\infty}P(A_n)$；也叫可列可加性。
+    definedIn: math.probability.probability-axioms
+    anchor: def-probability-axioms
+  - id: math.probability.pairwise-exclusive
+    zh: |
+      两两互斥
+    en: |
+      pairwise mutually exclusive
+    brief: |
+      有限个或者一列事件中任意两个都互斥，即任意两个都不能同时发生。
+    definedIn: math.probability.probability-axioms
+    anchor: def-pairwise-exclusive
+  - id: math.probability.finite-additivity
+    zh: |
+      有限可加性
+    en: |
+      finite additivity
+    brief: |
+      有限个两两互斥的事件，并的概率等于各个概率之和。
+    definedIn: math.probability.probability-axioms
+    anchor: thm-finite-additivity
+  - id: math.probability.monotonicity-of-probability
+    zh: |
+      概率的单调性
+    en: |
+      monotonicity of probability
+    brief: |
+      $A$、$B$是事件，$A\subseteq B$时，$P(A)\le P(B)$。
+    definedIn: math.probability.probability-axioms
+    anchor: thm-monotonicity
+  - id: math.probability.inclusion-exclusion-principle
+    zh: |
+      容斥原理
+    en: |
+      inclusion–exclusion principle
+    brief: |
+      几个事件的并的概率，等于各个概率之和，减去任取两个的交的概率，加上任取三个的交的概率，依次加减交替；两个时是$P(A)+P(B)-P(A\cap B)$。
+    definedIn: math.probability.probability-axioms
+    anchor: thm-inclusion-exclusion
+  - id: math.probability.classical-probability-model
+    zh: |
+      古典概型
+    en: |
+      classical probability model
+    brief: |
+      样本空间是有限集，各个样本点的概率都相等，这样的样本空间连同其上的概率；事件的概率等于它含的样本点数除以样本点总数。
+    definedIn: math.probability.classical-probability
+    anchor: def-classical-model
+  - id: math.probability.conditional-probability
+    zh: |
+      条件概率
+    en: |
+      conditional probability
+    brief: |
+      事件$A$、$B$满足$P(B)>0$时，在$B$发生的条件下$A$的概率是${P(A\mid B)}=\frac{P(A\cap B)}{P(B)}$。
+    definedIn: math.probability.conditional-probability
+    anchor: def-conditional-probability
+  - id: math.probability.multiplication-rule
+    zh: |
+      乘法公式
+    en: |
+      multiplication rule
+    brief: |
+      $P(B)>0$时$P(A\cap B)=P(B)\,{P(A\mid B)}$；事件$A_1,\dots,A_n$里前$n-1$个都发生的概率大于$0$时，都发生的概率是$P(A_1)$依次乘上$A_2,\dots,A_n$各自在前面都发生的条件下的概率。
+    definedIn: math.probability.conditional-probability
+    anchor: thm-multiplication-rule
+  - id: math.probability.discrete-random-variable
+    zh: |
+      离散型随机变量
+    en: |
+      discrete random variable
+    brief: |
+      取值只有有限个，或者能排成一列的随机变量，也叫离散随机变量。
+    definedIn: math.probability.random-variables
+    anchor: def-discrete-random-variable
+  - id: math.probability.probability-mass-function
+    zh: |
+      分布列
+    en: |
+      probability mass function
+    brief: |
+      离散型随机变量$X$的各个不同取值$x_k$，连同取它的概率$p_k={P(X=x_k)}$；$p_k\ge0$，总和是$1$。也叫概率分布列。
+    definedIn: math.probability.random-variables
+    anchor: def-probability-mass-function
+  - id: math.probability.bernoulli-distribution
+    zh: |
+      两点分布
+    en: |
+      Bernoulli distribution
+    brief: |
+      随机变量$X$满足${P(X=1)}=p$、${P(X=0)}=1-p$（$0<p<1$）时，$X$的分布叫参数为$p$的两点分布；也叫$0$-$1$分布、伯努利分布。
+    definedIn: math.probability.random-variables
+    anchor: def-bernoulli-distribution
+  - id: math.probability.independent-events
+    zh: |
+      相互独立
+    en: |
+      independent
+    brief: |
+      事件$A$、$B$满足${P(A\cap B)}=P(A)P(B)$时，说它们相互独立，简称独立；$n$个事件相互独立，要求任取其中几个，交的概率都等于概率之积。
+    definedIn: math.probability.independence
+    anchor: def-independent
+  - id: math.probability.pairwise-independent
+    zh: |
+      两两独立
+    en: |
+      pairwise independent
+    brief: |
+      几个事件中任意两个都独立；三个以上时，由它推不出这几个事件相互独立。
+    definedIn: math.probability.independence
+    anchor: def-pairwise-independent
+  - id: math.probability.cumulative-distribution-function
+    zh: |
+      分布函数
+    en: |
+      cumulative distribution function
+    brief: |
+      随机变量$X$的分布函数是$F(x)=P(X\le x)$（$x$取遍实数）；它单调不减、右连续，两端趋于$0$和$1$。
+    definedIn: math.probability.distribution-functions
+    anchor: def-distribution-function
+  - id: math.probability.bernoulli-trial
+    zh: |
+      伯努利试验
+    en: |
+      Bernoulli trial
+    brief: |
+      只关心一个事件发生还是不发生的随机试验；发生叫作成功，记作$1$，不发生叫作失败，记作$0$。
+    definedIn: math.probability.discrete-distributions
+    anchor: def-bernoulli-trial
+  - id: math.probability.repeated-bernoulli-trials
+    zh: |
+      $n$重伯努利试验
+    en: |
+      $n$ repeated Bernoulli trials
+    brief: |
+      把成功概率为$p$（$0<p<1$）的伯努利试验独立地重复做$n$次；也叫独立重复试验。
+    definedIn: math.probability.discrete-distributions
+    anchor: def-repeated-bernoulli-trials
+  - id: math.probability.binomial-distribution
+    zh: |
+      二项分布
+    en: |
+      binomial distribution
+    brief: |
+      成功概率为$p$的$n$重伯努利试验里，成功次数$X$的分布：$P(X=k)=\binom nkp^k(1-p)^{n-k}$（$k=0,1,\dots,n$），记作$X\sim B(n,p)$。
+    definedIn: math.probability.discrete-distributions
+    anchor: def-binomial-distribution
+  - id: math.probability.geometric-distribution
+    zh: |
+      几何分布
+    en: |
+      geometric distribution
+    brief: |
+      独立地重复成功概率为$p$（$0<p<1$）的伯努利试验，做到第一次成功的次数$X$的分布：$P(X=k)=(1-p)^{k-1}p$，$k=1,2,3,\dots$。
+    definedIn: math.probability.discrete-distributions
+    anchor: def-geometric-distribution
+  - id: math.probability.memorylessness
+    zh: |
+      无记忆性
+    en: |
+      memorylessness
+    brief: |
+      $X$服从几何分布时，对非负整数$m$、$k$有${P(X>m+k\mid X>m)}=P(X>k)$：已经失败了$m$次，再做$k$次还不成功的概率和刚开始时一样。
+    definedIn: math.probability.discrete-distributions
+    anchor: thm-memoryless
+  - id: math.probability.expectation
+    zh: |
+      数学期望
+    en: |
+      expectation
+    brief: |
+      随机变量的取值以概率为权的平均；离散型时$\E(X)=\sum_kx_kp_k$，取值有一列时要求$\sum_k|x_k|p_k$收敛；也叫均值。
+    definedIn: math.probability.expectation
+    anchor: def-expectation
+  - id: math.probability.variance
+    zh: |
+      方差
+    en: |
+      variance
+    brief: |
+      $X^2$有期望时，$\Var(X)=\E\bigl((X-\mu)^2\bigr)$，$\mu=\E(X)$：随机变量和期望之差的平方的期望，也等于$\E(X^2)-[\E(X)]^2$。
+    definedIn: math.probability.variance
+    anchor: def-variance
+  - id: math.probability.standard-deviation
+    zh: |
+      标准差
+    en: |
+      standard deviation
+    brief: |
+      方差的算术平方根$\sqrt{\Var(X)}$，常记作$\sigma$，单位和随机变量的单位相同；也叫均方差。
+    definedIn: math.probability.variance
+    anchor: def-variance
+  - id: math.probability.continuous-random-variable
+    zh: |
+      连续型随机变量
+    en: |
+      continuous random variable
+    brief: |
+      分布函数能写成$F(x)=\int_{-\infty}^xf(t)\,\dd t$（$f$不取负值）的随机变量，$f$叫作它的概率密度。
+    definedIn: math.probability.continuous-distributions
+    anchor: def-continuous-random-variable
+  - id: math.probability.probability-density
+    zh: |
+      概率密度
+    en: |
+      probability density
+    brief: |
+      连续型随机变量$X$的分布函数写成$F(x)=\int_{-\infty}^xf(t)\,\dd t$时，式中不取负值的$f$；$X$落在一段里的概率是$f$在这段上的积分。也叫概率密度函数、密度。
+    definedIn: math.probability.continuous-distributions
+    anchor: def-continuous-random-variable
+  - id: math.probability.uniform-distribution
+    zh: |
+      均匀分布
+    en: |
+      uniform distribution
+    brief: |
+      区间$[a,b]$（$a<b$）上的均匀分布：概率密度在$[a,b]$上是$\frac1{b-a}$，在别处是$0$；落在其中一段里的概率和这一段的长度成正比。
+    definedIn: math.probability.continuous-distributions
+    anchor: def-uniform-distribution
+  - id: math.probability.nonnegativity
+    zh: |
+      非负性
+    en: |
+      nonnegativity
+    brief: |
+      概率的公理的第一条：每个事件$A$都有$P(A)\ge0$。
+    definedIn: math.probability.probability-axioms
+    anchor: def-probability-axioms
+  - id: math.probability.normalization
+    zh: |
+      规范性
+    en: |
+      normalization
+    brief: |
+      概率的公理的第二条：样本空间的概率是$1$，即$P(\Omega)=1$。
+    definedIn: math.probability.probability-axioms
+    anchor: def-probability-axioms

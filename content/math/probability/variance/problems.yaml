@@ -1,0 +1,304 @@
+- id: p1
+  tier: easy
+  statement: |
+    随机变量$X$取$0,1,3$的概率依次是$0.2,0.5,0.3$。求$\Var(X)$。
+  answer:
+    type: number
+    value: 1.24
+  hints:
+    - |
+      记$\mu=\E(X)$。照定义要先求$\mu$，再求$(X-\mu)^2$的期望；$\mu$不是整数时，用$\Var(X)=\E(X^2)-[\E(X)]^2$更省事。
+    - |
+      $\E(X)=0\times0.2+1\times0.5+3\times0.3$，$\E(X^2)=0^2\times0.2+1^2\times0.5+3^2\times0.3$。
+    - |
+      $\E(X)=0.5+0.9=1.4$，$\E(X^2)=0.5+2.7=3.2$，所以$\Var(X)=3.2-1.96=1.24$。
+  solution: |
+    $\E(X)=0\times0.2+1\times0.5+3\times0.3=1.4$，$\E(X^2)=0\times0.2+1\times0.5+9\times0.3=3.2$，所以
+
+    $$
+    \Var(X)=\E(X^2)-[\E(X)]^2=3.2-1.4^2=1.24 .
+    $$
+
+    照定义对一遍：$(0-1.4)^2\times0.2=0.392$，$(1-1.4)^2\times0.5=0.08$，$(3-1.4)^2\times0.3=0.768$，加起来也是$1.24$。减去的是$1.4^2=1.96$，不是$1.4$。
+
+- id: p2
+  tier: easy
+  statement: |
+    离散型随机变量$X$的:term[期望]{id="math.probability.expectation"}是$3$，:term[方差]{id="math.probability.variance"}是$2$。依次求$\Var(5-3X)$和$\E\bigl((2X-1)^2\bigr)$。
+  answer:
+    type: tuple
+    value: [18, 33]
+  hints:
+    - |
+      第一个用$\Var(aX+b)=a^2\Var(X)$。第二个把平方展开，逐项求期望；$\E(X^2)$由$\Var(X)=\E(X^2)-[\E(X)]^2$反过来求。
+    - |
+      $\Var(5-3X)=(-3)^2\Var(X)$。$\E(X^2)=\Var(X)+[\E(X)]^2=2+3^2$，$\E\bigl((2X-1)^2\bigr)=4\E(X^2)-4\E(X)+1$。
+    - |
+      $\Var(5-3X)=9\times2=18$。$\E(X^2)=11$，$\E\bigl((2X-1)^2\bigr)=4\times11-4\times3+1=33$。填$(18,33)$。
+  solution: |
+    由$\Var(aX+b)=a^2\Var(X)$，$\Var(5-3X)=(-3)^2\times2=18$：系数是负的，平方以后照样是$9$；加上的常数$5$不影响方差。
+
+    由$\Var(X)=\E(X^2)-[\E(X)]^2$，$\E(X^2)=2+3^2=11$。${(2X-1)^2=4X^2-4X+1}$的三项都是$X$的函数，逐项求期望，得$\E\bigl((2X-1)^2\bigr)=4\times11-4\times3+1=33$。
+
+    也可以这样算：$2X-1$的期望是$5$，方差是$4\times2=8$，它的平方的期望是$8+5^2=33$。写成$(2\times3-1)^2=25$就错了，那是期望的平方。
+
+- id: p3
+  tier: medium
+  statement: |
+    $X$是离散型随机变量，下面写到的期望、方差都存在。哪些一定成立？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        $\E(X^2)=\Var(X)$时，$P(X=0)=1$
+      - |
+        $X$的取值都在区间$[0,1]$里时，$\Var(X)\le\E(X)$
+      - |
+        $\Var(X^2)=0$时，$|X|$以概率$1$取常数
+      - |
+        $\Var(X)=0$时，$\E(X)=0$
+      - |
+        $\Var(|X|)=\Var(X)$
+    value: [2, 3]
+  hints:
+    - |
+      把每个选项翻成期望的式子：$\Var(X)=\E(X^2)-[\E(X)]^2$。说「一定」的，试着找反例，只取两三个值的$X$最好试。
+    - |
+      选项 A：$\E(X^2)=\Var(X)$就是$[\E(X)]^2=0$。选项 B：$0\le x\le1$时$x^2\le x$。选项 C：把讲解里方差为$0$的那个定理用到$X^2$上。选项 D、E：试试以概率$1$取$3$的$X$，试试取$-1,0,1$的概率依次是$\frac14,\frac12,\frac14$的$X$。
+    - |
+      选项 A 不一定：$X$取$-1,0,1$的概率依次是$\frac14,\frac12,\frac14$时，$\E(X)=0$，$\E(X^2)=\Var(X)=\frac12$，可$P(X=0)=\frac12$。选项 B 成立：$x^2\le x$，所以$\E(X^2)\le\E(X)$，$\Var(X)=\E(X^2)-[\E(X)]^2\le\E(X)$。
+
+      选项 C 成立：由讲解里方差为$0$的定理，$X^2$以概率$1$取一个常数$c$，$c\ge0$，于是$|X|$以概率$1$取$\sqrt c$。选项 D 不一定：$X$以概率$1$取$3$时，方差是$0$，期望是$3$。
+
+      选项 E 不一定：还是那个取$-1,0,1$的$X$，$|X|$取$0$、$1$的概率各是$\frac12$，$\Var(|X|)=\frac14$，而$\Var(X)=\frac12$。所以选 B、C。
+  solution: |
+    选项 A 不一定成立。$\E(X^2)=\Var(X)$就是$[\E(X)]^2=0$，只说明$\E(X)=0$：$X$取$-1,0,1$的概率依次是$\frac14,\frac12,\frac14$时，$\E(X^2)=\Var(X)=\frac12$，可$P(X=0)=\frac12$。
+
+    选项 B 成立。$0\le x\le1$时$x^2\le x$，由[数学期望](lesson:math.probability.expectation#thm-expectation-rules)里逐项比较期望的定理，$\E(X^2)\le\E(X)$，所以$\Var(X)=\E(X^2)-[\E(X)]^2\le\E(X)$。
+
+    选项 C 成立。由讲解里方差为$0$的定理，$P(X^2=c)=1$，$c=\E(X^2)\ge0$；$\{X^2=c\}$就是$\{|X|=\sqrt c\}$，所以$|X|$以概率$1$取$\sqrt c$。$X$本身不一定是常数，可以在$\sqrt c$和$-\sqrt c$两个值之间取。
+
+    选项 D 不一定成立：$X$以概率$1$取$3$时，方差是$0$，期望是$3$。方差是$0$只说明$X$以概率$1$取它的期望，期望是多少都行。
+
+    选项 E 不一定成立：仍取选项 A 里的$X$，$|X|$取$0$、$1$的概率各是$\frac12$，$\Var(|X|)=\frac12-\frac14=\frac14$，$\Var(X)=\frac12$。$X$不取负值时两边相等，一般却不相等。
+
+    所以选 B、C。
+
+- id: p4
+  tier: medium
+  statement: |
+    $X\sim B(n,p)$，$\E(X)=6$，$\Var(X)=4.2$。依次求$n$和$p$。
+  answer:
+    type: tuple
+    value: [20, 0.3]
+  hints:
+    - |
+      :term[二项分布]{id="math.probability.binomial-distribution"}的期望、方差各是什么？两个式子相除，能消掉什么？
+    - |
+      $np=6$，$np(1-p)=4.2$，后一式除以前一式得$1-p$。
+    - |
+      $1-p=\frac{4.2}6=0.7$，所以$p=0.3$，$n=\frac6{0.3}=20$。填$(20,0.3)$。
+  solution: |
+    由讲解，$\E(X)=np=6$，$\Var(X)=np(1-p)=4.2$。后一式除以前一式，$1-p=0.7$，所以$p=0.3$，$n=\frac6{0.3}=20$。验算：$20\times0.3\times0.7=4.2$。
+
+    $0<p<1$，所以二项分布的方差$np(1-p)$总比期望$np$小；题里给的方差要是不小于期望，就没有这样的二项分布。
+
+- id: p5
+  tier: hard
+  statement: |
+    设离散型随机变量$X$的取值都在区间$[a,b]$里（$a<b$）。
+
+    （1）证明$\Var(X)\le\frac{(b-a)^2}4$。
+
+    （2）等号什么时候成立？
+
+    （3）$X\sim B(n,p)$时，取$a=0$、$b=n$，第（1）问不等式的右边是多少？$\Var(X)$至多是它的几分之一？为什么差得这样多？
+  hints:
+    - |
+      （1）对$X$的每个取值$x$，$(x-a)(b-x)$都不是负数。对$(X-a)(b-X)$求期望，能说出$\E(X^2)$的什么？
+
+      （2）看证明里哪几处用了不等号，各自什么时候取等号。
+
+      （3）二项分布的方差是多少，$p(1-p)$最大是多少？$X$取到两头的$0$、$n$的概率是多少？
+    - |
+      （1）记$\mu=\E(X)$。$0\le\E\bigl((X-a)(b-X)\bigr)=-\E(X^2)+(a+b)\mu-ab$，代进$\Var(X)=\E(X^2)-\mu^2$，得$\Var(X)\le(\mu-a)(b-\mu)$。再记$t=\mu-a$，看${t(b-a-t)}$最大是多少。
+
+      （2）一处是$\E\bigl((X-a)(b-X)\bigr)\ge0$：不取负值的随机变量期望是$0$，说明什么？参考[数学期望](lesson:math.probability.expectation)第 2 题的选项 B。另一处是$t(b-a-t)\le\frac{(b-a)^2}4$。
+
+      （3）右边是$\frac{n^2}4$；$\Var(X)=np(1-p)$，$p(1-p)=\frac14-\bigl(p-\frac12\bigr)^2$。
+    - |
+      （1）$X$的取值有界，$X^2\le\max(a^2,b^2)$，所以$X$有方差；记$\mu=\E(X)$。对$X$的每个取值$x$都有$(x-a)(b-x)\ge0$，由[数学期望](lesson:math.probability.expectation#thm-expectation-rules)里逐项求期望、逐项比较期望的定理，$0\le\E\bigl((X-a)(b-X)\bigr)=-\E(X^2)+(a+b)\mu-ab$，即$\E(X^2)\le(a+b)\mu-ab$。所以
+
+      $$
+      \Var(X)=\E(X^2)-\mu^2\le(a+b)\mu-ab-\mu^2=(\mu-a)(b-\mu).
+      $$
+
+      记$t=\mu-a$，则
+
+      $$
+      (\mu-a)(b-\mu)=t(b-a-t)=\frac{(b-a)^2}4-\Bigl(t-\frac{b-a}2\Bigr)^2\le\frac{(b-a)^2}4 .
+      $$
+
+      （2）等号要两处都取等号。一是$\E\bigl((X-a)(b-X)\bigr)=0$：$(X-a)(b-X)$不取负值、期望是$0$，由[数学期望](lesson:math.probability.expectation)第 2 题的选项 B，它以概率$1$是$0$，即$X$以概率$1$取$a$或$b$。二是$t=\frac{b-a}2$，即$\mu=\frac{a+b}2$；这时$\mu=a+(b-a)P(X=b)$，所以$P(X=b)=\frac12$。反过来，$X$取$a$、$b$的概率各是$\frac12$时，$\Var(X)=\bigl(\frac{b-a}2\bigr)^2$，等号成立。
+
+      （3）取$a=0$、$b=n$，第（1）问不等式的右边是$\frac{n^2}4$。而$\Var(X)=np(1-p)$，$p(1-p)=\frac14-\bigl(p-\frac12\bigr)^2\le\frac14$，所以$\Var(X)\le\frac n4$，至多是$\frac{n^2}4$的$\frac1n$，$p=\frac12$时正好是。由第（2）问，方差要等于$\frac{n^2}4$，得有一半的机会取$0$、一半取$n$；可$X$取$0$、$n$的概率是$(1-p)^n$、$p^n$，$n\ge2$时不会各是$\frac12$，$p=\frac12$时都只有$\frac1{2^n}$。取值大多挤在$np$附近，所以方差小得多。
+  reference: |
+    （1）由$(X-a)(b-X)\ge0$求期望，得$\E(X^2)\le(a+b)\mu-ab$，$\Var(X)\le(\mu-a)(b-\mu)\le\frac{(b-a)^2}4$（后一步是两数之和为$b-a$时乘积的最大值）。也可以先证$\E\bigl((X-c)^2\bigr)\ge\Var(X)$，再取$c=\frac{a+b}2$，用$|X-c|\le\frac{b-a}2$；这时用到的等式要证出来。
+
+    （2）当且仅当$X$取$a$、$b$的概率各是$\frac12$。要说出两处不等号取等号的条件，并验证这时确实取等号；只说「取两端」、不说概率各半，算部分。
+
+    （3）右边是$\frac{n^2}4$；$np(1-p)\le\frac n4$，至多是它的$\frac1n$（$p=\frac12$时取到）。理由答到「要等于$\frac{n^2}4$得一半的概率在两端，二项分布取到两端的概率只有$p^n+(1-p)^n$，取值集中在$np$附近」即可。
+
+- id: p6
+  tier: hard
+  statement: |
+    $N$件产品里有$M$件次品（$2\le M<N$），不放回（without replacement）地任取$n$件（$2\le n\le N$），各种:term[组合]{id="math.probability.combination"}（combination）等可能（equally likely），$X$是取到的次品数。约定$j>m$时$\binom mj=0$，由[古典概型](lesson:math.probability.classical-probability#thm-sampling)里抽样的定理，$P(X=k)=\binom Mk\binom{N-M}{n-k}\Big/\binom Nn$（$k=0,1,\dots,n$）。
+
+    （1）用$k\binom Mk=M\binom{M-1}{k-1}$（$k\ge1$）、$\binom Nn=\frac Nn\binom{N-1}{n-1}$，以及「从$N-1$件里取$n-1$件的取法，按取到几件次品分类，加起来是全部取法」，证明$\E(X)=\frac{nM}N$。
+
+    （2）同样求$\E\bigl(X(X-1)\bigr)$，再求$\Var(X)$。
+
+    （3）有放回（with replacement）地取$n$次时，次品数服从$B\bigl(n,\frac MN\bigr)$。不放回时的方差是它的多少倍？$N$比$n$大得多时呢？$n=N$时呢？
+  hints:
+    - |
+      （1）$\E(X)=\sum_{k=1}^nk\,P(X=k)$。把$k\binom Mk$、$\binom Nn$换掉以后，剩下的和是什么？
+
+      （2）照[二项式定理](lesson:math.probability.binomial-theorem#thm-choose-leader)里的第二个等式，$k(k-1)\binom Mk$和$\binom Nn$各能换成什么？
+
+      （3）$B\bigl(n,\frac MN\bigr)$的方差是$n\frac MN\bigl(1-\frac MN\bigr)$。
+    - |
+      （1）换掉以后，
+
+      $$
+      \E(X)=\frac{nM}N\cdot\frac1{\binom{N-1}{n-1}}\sum_{k=1}^n\binom{M-1}{k-1}\binom{N-M}{n-k}.
+      $$
+
+      令$j=k-1$，$\binom{M-1}j\binom{N-M}{n-1-j}$是从$N-1$件（其中$M-1$件次品）里取$n-1$件、恰好取到$j$件次品的取法数。
+
+      （2）$k(k-1)\binom Mk=M(M-1)\binom{M-2}{k-2}$（$k\ge2$），$\binom Nn=\frac{N(N-1)}{n(n-1)}\binom{N-2}{n-2}$，得$\E\bigl(X(X-1)\bigr)=\frac{n(n-1)M(M-1)}{N(N-1)}$。再用$\Var(X)=\E\bigl(X(X-1)\bigr)+\E(X)-[\E(X)]^2$。
+
+      （3）化简以后，$\Var(X)=n\frac MN\Bigl(1-\frac MN\Bigr)\frac{N-n}{N-1}$。
+    - |
+      （1）$k=0$的项是$0$。$k\ge1$时把$k\binom Mk$换成$M\binom{M-1}{k-1}$（$k>M$时两边都是$0$），$\binom Nn$换成$\frac Nn\binom{N-1}{n-1}$，得
+
+      $$
+      \E(X)=\frac{nM}N\cdot\frac1{\binom{N-1}{n-1}}\sum_{k=1}^n\binom{M-1}{k-1}\binom{N-M}{n-k}.
+      $$
+
+      令$j=k-1$，$\binom{M-1}j\binom{N-M}{n-1-j}$是从$N-1$件（其中$M-1$件次品）里取$n-1$件、恰好取到$j$件次品的取法数，对$j=0,1,\dots,n-1$加起来，就是全部取法$\binom{N-1}{n-1}$。所以$\E(X)=\frac{nM}N$。
+
+      （2）$k=0$、$1$的项是$0$。$k\ge2$时，由[二项式定理](lesson:math.probability.binomial-theorem#thm-choose-leader)里的第二个等式，$k(k-1)\binom Mk=M(M-1)\binom{M-2}{k-2}$（$k>M$时两边都是$0$），$n(n-1)\binom Nn=N(N-1)\binom{N-2}{n-2}$；同样按次品数分类，$\sum_{k=2}^n\binom{M-2}{k-2}\binom{N-M}{n-k}=\binom{N-2}{n-2}$，所以$\E\bigl(X(X-1)\bigr)=\frac{n(n-1)M(M-1)}{N(N-1)}$。于是
+
+      $$
+      \begin{aligned}
+      \Var(X)&=\E\bigl(X(X-1)\bigr)+\E(X)-[\E(X)]^2\\
+      &=\frac{nM}N\Bigl(\frac{(n-1)(M-1)}{N-1}+1-\frac{nM}N\Bigr)\\
+      &=\frac{nM}N\cdot\frac{(N-M)(N-n)}{N(N-1)}\\
+      &=n\frac MN\Bigl(1-\frac MN\Bigr)\frac{N-n}{N-1},
+      \end{aligned}
+      $$
+
+      第二行括号里通分，分子化简后是$(N-M)(N-n)$。
+
+      （3）$B\bigl(n,\frac MN\bigr)$的方差是$n\frac MN\bigl(1-\frac MN\bigr)$，不放回时是它的$\frac{N-n}{N-1}$倍；$n\ge2$，这个因子小于$1$。$N$比$n$大得多时，因子接近$1$，和有放回差不多：取走几件几乎不改变剩下的次品比例，和[二项分布与几何分布](lesson:math.probability.discrete-distributions)第 8 题说的一样。$n=N$时因子是$0$：全部取出来，次品数总是$M$，没有随机可言。
+  reference: |
+    （1）$\E(X)=\frac{nM}N\sum_j\binom{M-1}j\binom{N-M}{n-1-j}\Big/\binom{N-1}{n-1}=\frac{nM}N$，最后的和按次品数分类数从$N-1$件里取$n-1$件的取法。要说明换因子用的两个等式，以及那个和为什么等于$\binom{N-1}{n-1}$。
+
+    （2）$\E\bigl(X(X-1)\bigr)=\frac{n(n-1)M(M-1)}{N(N-1)}$，$\Var(X)=n\frac MN\bigl(1-\frac MN\bigr)\frac{N-n}{N-1}$。思路对、化简出错，算部分。
+
+    （3）是二项分布方差的$\frac{N-n}{N-1}$倍（$n\ge2$时小于$1$）；$N$比$n$大得多时接近$1$，近似二项分布；$n=N$时方差是$0$，次品数总是$M$。
+
+- id: p7
+  tier: thinking
+  statement: |
+    用一个常数$c$去猜随机变量$X$的值，猜得好不好，可以用$\E\bigl((X-c)^2\bigr)$来量，越小越好。设$X$有方差，$\mu=\E(X)$。
+
+    （1）把$\E\bigl((X-c)^2\bigr)$写成$\Var(X)$加上一个只和$c$、$\mu$有关的量。$c$取多少时它最小？最小值是多少？
+
+    （2）线性代数[最小二乘法](lesson:math.linear-algebra.least-squares)第 1 题用一个常数去拟合三次测量的结果。把三个数据看成一个随机变量等可能的三个取值，那里的:term[最小二乘解]{id="math.linear-algebra.least-squares-solution"}（least-squares solution）是第（1）问里的什么？
+
+    （3）改用$\E(|X-c|)$来量，最好的$c$是什么，见[数学期望](lesson:math.probability.expectation)第 6 题。$X$取$0$的概率是$0.9$、取$10$的概率是$0.1$时，按两种量法，最好的$c$各是多少？
+
+    （4）把第（3）问里的$10$换成$100$（概率仍是$0.1$），两种量法最好的$c$各变成多少？个别取值大得离谱时，哪一种量法定出的$c$更受它影响，为什么？
+  hints:
+    - |
+      （1）把$X-c$写成$(X-\mu)+(\mu-c)$再平方，逐项求期望。
+
+      （2）三个数据各取$\frac13$的概率，$\E\bigl((X-c)^2\bigr)$和那里要最小化的量差一个什么因子？
+
+      （3）用平方量，最好的$c$由第（1）问得出；用绝对值量，看[数学期望](lesson:math.probability.expectation)第 6 题里$m$要满足的两个条件。
+
+      （4）照第（3）问的办法再算一遍。
+    - |
+      （1）$\E\bigl(2(\mu-c)(X-\mu)\bigr)=2(\mu-c)\E(X-\mu)=0$。
+
+      （2）设三个数据是$y_1,y_2,y_3$，那里要最小化的是$\sum_{i=1}^3(y_i-c)^2$，它是$3\E\bigl((X-c)^2\bigr)$。
+
+      （3）平方：最好的$c$是$\mu=0\times0.9+10\times0.1$。绝对值：$m=0$时$P(X\le0)=0.9$、$P(X\ge0)=1$；$m>0$时$P(X\ge m)\le0.1$。
+
+      （4）平方：$\mu$变成$0\times0.9+100\times0.1$。绝对值：$P(X\le m)$、$P(X\ge m)$只看各个取值的先后和概率。
+    - |
+      （1）$(X-c)^2=(X-\mu)^2+2(\mu-c)(X-\mu)+(\mu-c)^2$，三项都是$X$的函数，逐项求期望，中间一项是$2(\mu-c)\E(X-\mu)=0$，所以$\E\bigl((X-c)^2\bigr)=\Var(X)+(\mu-c)^2$。$c=\mu$时最小，最小值就是$\Var(X)$：方差是用一个常数去猜$X$时，平方误差的期望最小能小到多少。
+
+      （2）三个数据$y_1,y_2,y_3$各取$\frac13$的概率，那里要最小化的$\sum_{i=1}^3(y_i-c)^2$正是$3\E\bigl((X-c)^2\bigr)$。所以最小二乘解就是第（1）问里最好的$c$，即$\mu$，三个数据的平均值；最小的平方和是$3\Var(X)$。
+
+      （3）用平方量，最好的$c$是$\mu=0\times0.9+10\times0.1=1$。用绝对值量，$m=0$满足$P(X\le0)=0.9\ge\frac12$、$P(X\ge0)=1\ge\frac12$；$m<0$时$P(X\le m)=0$，$m>0$时$P(X\ge m)\le0.1$，都不满足，所以最好的$c$是$0$。直接算也一样：$0\le c\le10$时$\E(|X-c|)=0.9c+0.1(10-c)=1+0.8c$，$c=0$时最小，$c$在$[0,10]$外面只会更大。
+
+      （4）换成$100$以后，用平方量，最好的$c$变成$\mu=10$；用绝对值量，$P(X\le m)$、$P(X\ge m)$和第（3）问一样，最好的$c$仍是$0$。平方把离得远的误差放大，个别离谱的取值会把$c$往自己那边拉，概率只有$0.1$也拉得动；绝对值只按距离计，最好的$c$只看取值的先后和概率，不管远处的值有多远。所以收入这类偶尔取到特别大的值的量，平均值常常比「一半人在它以下」的那个数大得多。
+  reference: |
+    （1）$\E\bigl((X-c)^2\bigr)=\Var(X)+(\mu-c)^2$，$c=\mu$时最小，最小值$\Var(X)$。要说出交叉项的期望为什么是$0$。
+
+    （2）数据等可能时，平方和是$3\E\bigl((X-c)^2\bigr)$，最小二乘解就是$\mu$（平均值），最小的平方和是$3\Var(X)$。
+
+    （3）平方：$c=1$；绝对值：$c=0$。
+
+    （4）平方：$c=10$；绝对值：仍是$0$。平方的量法受极端值影响大（远处的误差被平方放大，$c=\mu$跟着极端值移动），绝对值的量法只看概率和先后。答到这一层即可，不要求唯一说法。
+
+- id: p8
+  tier: thinking
+  statement: |
+    期望和方差能告诉我们分布列的多少？
+
+    （1）$X$取$-1$、$1$的概率各是$\frac12$；$Y$取$-2,0,2$的概率依次是$\frac18,\frac34,\frac18$。比较它们的期望和方差，再比较$\E(X^4)$和$\E(Y^4)$。$X$、$Y$离期望的远近，情形一样吗？
+
+    （2）已知$X$只取三个不同的数$a$、$b$、$c$。知道了$\E(X)$和$\Var(X)$，$X$的:term[分布列]{id="math.probability.probability-mass-function"}定得下来吗？只知道$\E(X)$呢？
+
+    （3）已知$X$只取$n$个不同的数$x_1,\dots,x_n$（$n\ge2$）。知道了$\E(X)$、$\E(X^2)$、……、$\E(X^{n-1})$，分布列定得下来吗？
+
+    （4）一次考试，只报告「平均$70$分，标准差$10$分」，丢掉了什么？
+  hints:
+    - |
+      （1）照定义算，$X^4$、$Y^4$也是$X$、$Y$的函数。
+
+      （2）设三个概率是$p_a$、$p_b$、$p_c$。知道$\E(X)$和$\Var(X)$，就知道$\E(X)$和$\E(X^2)$，能列出几个方程？
+
+      （3）两个这样的分布列，各个概率之差$d_k$满足什么等式？试着找一个多项式，在$x_k$以外的各个$x_j$处都是$0$。
+
+      （4）期望和标准差相同，分布列还能差在哪里？想想第（1）问里$X$、$Y$的差别。
+    - |
+      （1）期望都是$0$，方差都是$1$；$\E(X^4)=1$，$\E(Y^4)=16\times\frac14=4$。
+
+      （2）$p_a+p_b+p_c=1$，$ap_a+bp_b+cp_c=\E(X)$，$a^2p_a+b^2p_b+c^2p_c=\E(X^2)$。看$\E\bigl((X-b)(X-c)\bigr)$：$X=b$、$X=c$的项是$0$。
+
+      （3）$\sum_kd_kx_k^m=0$（$m=0,1,\dots,n-1$），所以对次数不超过$n-1$的多项式$P$，都有$\sum_kd_kP(x_k)=0$。取$P(x)=\prod_{j\ne k}(x-x_j)$。
+
+      （4）一半人$60$分、一半人$80$分，期望和标准差就是$70$分、$10$分；大多数人在$70$分上下、少数人很高或很低，也可以是这两个数。
+    - |
+      （1）$\E(X)=\E(Y)=0$。$\Var(X)=\E(X^2)=1$，$\Var(Y)=\E(Y^2)=4\times\frac14=1$。$\E(X^4)=1$，$\E(Y^4)=16\times\frac14=4$。期望、方差都一样，情形却不同：$X$总是离期望$1$；$Y$有$\frac34$的机会正好在期望处，有$\frac14$的机会离期望$2$，偶尔离得远，$\E(Y^4)$把这一点显了出来。
+
+      （2）定得下来。设$X$取$a$、$b$、$c$的概率是$p_a$、$p_b$、$p_c$。$(X-b)(X-c)$在$X=b$、$X=c$时是$0$，所以$\E\bigl((X-b)(X-c)\bigr)=(a-b)(a-c)p_a$；左边展开是$\E(X^2)-(b+c)\E(X)+bc$，由$\E(X)$和$\E(X^2)=\Var(X)+[\E(X)]^2$算得出。$a$和$b$、$c$都不相等，所以$p_a$定得下来，$p_b$、$p_c$同理。
+
+      只知道$\E(X)$，一般定不下来：$X$取$-1,0,1$的概率是$\frac14,\frac12,\frac14$，或者各是$\frac13$，期望都是$0$，方差却是$\frac12$和$\frac23$。
+
+      （3）定得下来，第（2）问是$n=3$的情形。设两个分布列在$x_1,\dots,x_n$处的概率是$p_k$、$p_k'$，$d_k=p_k-p_k'$。前$n-1$个量相同，概率之和又都是$1$，所以$\sum_kd_kx_k^m=0$（$m=0,1,\dots,n-1$），对次数不超过$n-1$的多项式$P$都有$\sum_kd_kP(x_k)=0$。取$P(x)=\prod_{j\ne k}(x-x_j)$，它在$x_k$以外的各个$x_j$处是$0$，在$x_k$处不是$0$，得$d_k=0$。
+
+      （4）只知道期望和标准差，看不出分布对称不对称、有几个峰、有没有极端的值：第（1）问的$X$、$Y$期望和方差都一样，样子却很不一样。成绩可能大多在$70$分上下，也可能一半人$60$分、一半人$80$分；第（3）问说明，要把分布列定下来，一般要知道更多的量，期望和方差只是其中最粗的两个。
+  reference: |
+    （1）期望都是$0$，方差都是$1$；$\E(X^4)=1$，$\E(Y^4)=4$。$X$总离期望$1$，$Y$多半在期望处、偶尔离得远。
+
+    （2）期望、方差定了，分布列就定了：$p_a=\frac{\E\bigl((X-b)(X-c)\bigr)}{(a-b)(a-c)}$，其余同理；也可以说三个方程的解唯一，用消去法说明。只知道期望一般定不下来，要给出例子。
+
+    （3）定得下来：差$d_k$对$1,x,\dots,x^{n-1}$的加权和都是$0$，用在$x_k$以外都为$0$的多项式得$d_k=0$。只说「$n$个方程、$n$个未知数」而不说明解唯一，算部分。
+
+    （4）对称性、峰的个数、极端值、最高最低分等，答出几项即可，不要求唯一说法。

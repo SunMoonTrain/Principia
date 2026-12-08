@@ -1,0 +1,318 @@
+- id: p1
+  tier: easy
+  statement: |
+    设$A$、$B$是事件，$P(A)=0.62$，$P(B)=0.4$，$P(A\cup B)=0.78$。求$P(A\setminus B)$。
+  answer:
+    type: number
+    value: 0.38
+  hints:
+    - |
+      $A\setminus B$是「$A$发生而$B$不发生」。把$A$分成:term[互斥]{id="math.probability.mutually-exclusive"}的两部分，一部分是$A\setminus B$，另一部分是什么？
+    - |
+      $A$由互斥的$A\setminus B$和$A\cap B$并成，所以$P(A\setminus B)=P(A)-P(A\cap B)$。题目没有给$P(A\cap B)$，它可以由定理 5 求出来。
+    - |
+      由定理 5，$0.78=0.62+0.4-P(A\cap B)$，所以$P(A\cap B)=0.24$，$P(A\setminus B)=0.62-0.24=0.38$。
+  solution: |
+    由定理 5，$P(A\cap B)=P(A)+P(B)-P(A\cup B)=0.62+0.4-0.78=0.24$，所以$P(A\setminus B)=P(A)-P(A\cap B)=0.62-0.24=0.38$。
+
+    也可以少走一步：$A\cup B$由互斥的$B$和$A\setminus B$并成，所以$P(A\setminus B)=P(A\cup B)-P(B)=0.78-0.4=0.38$。填$0.22$，是算成了$P(A)-P(B)$；$B$里还有概率为$0.4-0.24=0.16$的一部分在$A$外面，不能整个减去。
+
+- id: p2
+  tier: easy
+  statement: |
+    :term[样本空间]{id="math.probability.sample-space"}是$\{1,2,3,\dots\}$。下面每一项给各个:term[样本点]{id="math.probability.sample-point"}$k$规定了一个数$p_k$，哪几项给得出一个概率$P$，使每个$P(\{k\})=p_k$？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        $p_k=\frac1k$
+      - |
+        $p_k=\frac1{\sqrt k}-\frac1{\sqrt{k+1}}$
+      - |
+        $p_k=\frac1{3^k}$
+      - |
+        $p_k=\frac3{4^k}$
+      - |
+        $p_1=\frac54$，$p_2=-\frac14$，$k\ge3$时$p_k=0$
+    value: [2, 4]
+  hints:
+    - |
+      假如有这样的概率$P$。各个$\{k\}$两两互斥，并起来是整个样本空间，由可数可加性和:term[规范性]{id="math.probability.normalization"}，这些$p_k$要满足什么？:term[非负性]{id="math.probability.nonnegativity"}又要求什么？
+    - |
+      要每个$p_k\ge0$，并且$\sum_{k=1}^{\infty}p_k=1$。反过来，由定理 6（样本点能排成一列），满足这两条就给得出一个概率。逐项看：有没有负数，级数收敛不收敛，和是多少？
+    - |
+      选项 A 是调和级数（harmonic series），发散，给不出。选项 B 的每一项都大于$0$，前$n$项的和是$1-\frac1{\sqrt{n+1}}$，趋于$1$，给得出。选项 C 是首项$\frac13$、公比$\frac13$的几何级数，和是$\frac12$，不是$1$，给不出。
+
+      选项 D 的每一项都大于$0$，首项$\frac34$、公比$\frac14$，和是$\frac{3/4}{1-1/4}=1$，给得出。选项 E 的和是$1$，可$p_2<0$，不满足:term[非负性]{id="math.probability.nonnegativity"}，给不出。所以选 B、D。
+  solution: |
+    有这样的概率$P$，每个$p_k$就不小于$0$；各个$\{k\}$两两互斥，并起来是整个样本空间，由可数可加性和:term[规范性]{id="math.probability.normalization"}，$\sum_{k=1}^{\infty}p_k=1$。反过来，满足这两条时，由定理 6（样本点能排成一列），令$P(A)=\sum_{k\in A}p_k$就得到一个概率。
+
+    选项 A 是调和级数（harmonic series），发散。选项 B 的每一项都大于$0$，前$n$项相加，中间的项一正一负抵消，和是$1-\frac1{\sqrt{n+1}}$，趋于$1$。选项 C 是首项$\frac13$、公比$\frac13$的几何级数，和是$\frac12$，整个样本空间的概率就不是$1$。
+
+    选项 D 的每一项都大于$0$，是首项$\frac34$、公比$\frac14$的几何级数，和是$\frac{3/4}{1-1/4}=1$。选项 E 的和是$1$，可$p_2=-\frac14<0$，违反:term[非负性]{id="math.probability.nonnegativity"}。选 B、D；通项趋于$0$（选项 A）、级数收敛（选项 C）、总和是$1$（选项 E），单有一样都不够。
+
+- id: p3
+  tier: medium
+  statement: |
+    甲、乙、丙三人轮流投篮：甲投第$1$次，乙投第$2$次，丙投第$3$次，再轮到甲，这样下去，谁先投中谁赢，比赛就结束。:term[样本空间]{id="math.probability.sample-space"}是$\{1,2,3,\dots\}$，:term[样本点]{id="math.probability.sample-point"}$k$表示「第$k$次投篮才第一次投中」，$P(\{k\})=\frac c{5^k}$，$c$是常数。求甲赢的概率。
+  answer:
+    type: number
+    value: 25/31
+  hints:
+    - |
+      甲赢是由哪些样本点组成的事件？常数$c$没有给，哪几条公理能把它定下来？
+    - |
+      由:term[规范性]{id="math.probability.normalization"}和可数可加性，$\sum_{k=1}^{\infty}\frac c{5^k}=1$，左边是几何级数，定得出$c$。甲投的是第$1,4,7,\dots$次，甲赢就是$\{1,4,7,\dots\}$；把这些样本点的概率相加，又是一个几何级数，公比是多少？
+    - |
+      $\sum_{k=1}^{\infty}\frac c{5^k}$的首项是$\frac c5$，公比是$\frac15$，和是$\frac c4$，所以$c=4$。
+
+      由可数可加性，甲赢的概率是$\frac45+\frac4{5^4}+\frac4{5^7}+\cdots$。首项是$\frac45$，公比是$\frac1{125}$，和是$\frac{4/5}{1-1/125}=\frac45\times\frac{125}{124}=\frac{25}{31}$。
+  solution: |
+    整个样本空间由各个$\{k\}$并成，它们两两互斥，由:term[规范性]{id="math.probability.normalization"}和可数可加性，$\sum_{k=1}^{\infty}\frac c{5^k}=1$。左边是首项$\frac c5$、公比$\frac15$的几何级数，和是$\frac{c/5}{1-1/5}=\frac c4$，所以$c=4$。
+
+    甲投的是第$1,4,7,\dots$次，甲赢是$\{1,4,7,\dots\}$。由可数可加性，它的概率是首项$\frac45$、公比$\frac1{5^3}=\frac1{125}$的几何级数的和，$\frac{4/5}{1-1/125}=\frac45\times\frac{125}{124}=\frac{25}{31}\approx0.806$。填$\frac45$，是只算了第一轮。
+
+    同样可得乙赢的概率是$\frac{4/25}{1-1/125}=\frac5{31}$，丙赢的概率是$\frac{4/125}{1-1/125}=\frac1{31}$；三个概率加起来正好是$1$，可以用来检验。
+
+- id: p4
+  tier: medium
+  statement: |
+    设$A$、$B$、$C$是事件，$P(A)=0.44$，$P(B)=0.31$，$P(C)=0.33$，$P(A\cap B)=0.14$，$P(B\cap C)=0.09$，$P(C\cap A)=0.13$，$P(A\cap B\cap C)=0.05$。
+
+    （1）求三个事件都不发生的概率。
+
+    （2）求恰有两个事件发生的概率。
+
+    按（1）、（2）的次序填。
+  answer:
+    type: tuple
+    value: [0.23, 0.21]
+  hints:
+    - |
+      （1）「三个都不发生」的:term[对立事件]{id="math.probability.complementary-event"}是什么？（2）在「几何图像」的图里，「恰有两个发生」是哪几块？
+    - |
+      （1）先由:term[容斥原理]{id="math.probability.inclusion-exclusion-principle"}求$P(A\cup B\cup C)$，再用定理 3。（2）是写着「只有$A$、$B$」「只有$B$、$C$」「只有$C$、$A$」的三块。$A\cap B$由「只有$A$、$B$」和「都发生」两块并成，所以前一块的概率是$P(A\cap B)-P(A\cap B\cap C)$，另外两块同样。
+    - |
+      （1）$S_1=0.44+0.31+0.33=1.08$，$S_2=0.14+0.09+0.13=0.36$，所以$P(A\cup B\cup C)=1.08-0.36+0.05=0.77$。都不发生的概率是$1-0.77=0.23$。
+
+      （2）三块的概率依次是$0.14-0.05=0.09$、$0.09-0.05=0.04$、$0.13-0.05=0.08$。它们两两互斥，所以恰有两个发生的概率是$0.09+0.04+0.08=0.21$。填$(0.23,0.21)$。
+  solution: |
+    （1）由容斥原理，$S_1=0.44+0.31+0.33=1.08$，$S_2=0.14+0.09+0.13=0.36$，$P(A\cup B\cup C)=1.08-0.36+0.05=0.77$。「都不发生」是「至少有一个发生」的对立事件，概率是$1-0.77=0.23$。
+
+    （2）$A\cap B$由「$A$、$B$发生而$C$不发生」和「三个都发生」这两个互斥的事件并成，所以前者的概率是$0.14-0.05=0.09$；同样，另外两块的概率是$0.09-0.05=0.04$和$0.13-0.05=0.08$。三块两两互斥，加起来是$0.21$。
+
+    直接把三个两两的交的概率相加，得到的是$0.36$，里面「三个都发生」算了三次，去掉三个$0.05$才是$0.21$。只去掉一个$0.05$，就会错填成$0.31$。
+
+- id: p5
+  tier: hard
+  statement: |
+    （1）由定理 5 证明三个事件的容斥原理。
+
+    （2）设$A_1,A_2,\dots,A_n$是事件。任取其中$k$个（$k=1,2,\dots,n$），求它们的交的概率，再对所有取法相加，得到的和记作$S_k$；$S_1$就是各个概率之和，$S_n=P(A_1\cap A_2\cap\cdots\cap A_n)$。用[数学归纳法](lesson:math.logic-sets.induction)（mathematical induction）证明
+
+    $$
+    P(A_1\cup A_2\cup\cdots\cup A_n)=S_1-S_2+S_3-\cdots+(-1)^{n-1}S_n.
+    $$
+  hints:
+    - |
+      （1）把$A\cup B$看成一个事件，对它和$C$用定理 5。（2）从$n$个事件到$n+1$个，也把前$n$个的并看成一个事件，对它和第$n+1$个用定理 5。
+    - |
+      （1）由分配律（distributive law，见[集合的运算](lesson:math.logic-sets.set-operations#thm-distributive-sets)），$(A\cup B)\cap C=(A\cap C)\cup(B\cap C)$，再用一次定理 5。
+
+      （2）前$n$个的并和$A_{n+1}$的交，是$A_1\cap A_{n+1},\dots,A_n\cap A_{n+1}$这$n$个事件的并，对它也可以用归纳假设（induction hypothesis）。从这$n$个事件里任取$k$个求交，得到的是原来哪几个事件的交？
+    - |
+      （1）把$A\cup B$看成一个事件，由定理 5，
+
+      $$
+      P(A\cup B\cup C)=P(A\cup B)+P(C)-P\bigl((A\cup B)\cap C\bigr).
+      $$
+
+      其中$P(A\cup B)=P(A)+P(B)-P(A\cap B)$。由分配律，$(A\cup B)\cap C=(A\cap C)\cup(B\cap C)$，这两个事件的交是$A\cap B\cap C$，再用一次定理 5，
+
+      $$
+      P\bigl((A\cup B)\cap C\bigr)=P(C\cap A)+P(B\cap C)-P(A\cap B\cap C).
+      $$
+
+      都代进第一个式子，就是$S_1-S_2+P(A\cap B\cap C)$。
+
+      （2）$n=1$时两边都是$P(A_1)$。设等式对任意$n$个事件成立，再看$n+1$个事件$A_1,\dots,A_{n+1}$。记$D=A_1\cup\cdots\cup A_n$，由定理 5，
+
+      $$
+      P(D\cup A_{n+1})=P(D)+P(A_{n+1})-P(D\cap A_{n+1}).
+      $$
+
+      反复用分配律，$D\cap A_{n+1}$是$A_1\cap A_{n+1},\dots,A_n\cap A_{n+1}$这$n$个事件的并。对$A_1,\dots,A_n$，把任取$k$个的交的概率之和记作$T_k$；对这$n$个新的事件，同样的和记作$R_k$。由归纳假设，
+
+      $$
+      \begin{aligned}
+      P(D)&=T_1-T_2+\cdots+(-1)^{n-1}T_n,\\
+      P(D\cap A_{n+1})&=R_1-R_2+\cdots+(-1)^{n-1}R_n.
+      \end{aligned}
+      $$
+
+      从新的事件里任取$k$个求交，得到的是$k$个$A_i$连同$A_{n+1}$的交。所以$R_k$是含$A_{n+1}$的$k+1$个事件的交的概率之和，$T_k$是不含$A_{n+1}$的$k$个事件的交的概率之和。对$n+1$个事件来说，$S_1=T_1+P(A_{n+1})$，$2\le k\le n$时$S_k=T_k+R_{k-1}$，$S_{n+1}=R_n$。
+
+      代进去，$R_k$前面的符号和$T_{k+1}$前面的相同，合并起来，
+
+      $$
+      \begin{aligned}
+      P(D\cup A_{n+1})={}&\bigl(T_1+P(A_{n+1})\bigr)-(T_2+R_1)+\cdots\\
+      &+(-1)^{n-1}(T_n+R_{n-1})+(-1)^nR_n,
+      \end{aligned}
+      $$
+
+      右边正是$S_1-S_2+\cdots+(-1)^nS_{n+1}$。由数学归纳法，等式对任意有限个事件成立。
+  reference: |
+    （1）$P(A\cup B\cup C)=P(A\cup B)+P(C)-P\bigl((A\cap C)\cup(B\cap C)\bigr)$，前后两处各用一次定理 5，其中$(A\cap C)\cap(B\cap C)=A\cap B\cap C$。
+
+    （2）对$n$归纳，$n=1$显然。设对任意$n$个事件成立，$D=A_1\cup\cdots\cup A_n$，$P(D\cup A_{n+1})=P(D)+P(A_{n+1})-P(D\cap A_{n+1})$，而$D\cap A_{n+1}=\bigcup_{i\le n}(A_i\cap A_{n+1})$。
+
+    用归纳假设展开两个并：$P(D)$给出不含$A_{n+1}$的各项$T_k$，符号$(-1)^{k-1}$；$P(D\cap A_{n+1})$给出$R_k$，是含$A_{n+1}$的$k+1$个事件的交之和，前面的符号是$-(-1)^{k-1}=(-1)^k$，正是$S_{k+1}$该有的符号。合并得$S_1-S_2+\cdots+(-1)^nS_{n+1}$。
+
+    要点：归纳假设是对任意$n$个事件的，所以能用在$A_1\cap A_{n+1},\dots,A_n\cap A_{n+1}$上。另一种证法是把$\Omega$按「属于哪几个$A_i$」分成$2^n$块，属于恰好$m\ge1$个的一块被加减的净次数是$\binom m1-\binom m2+\cdots=1$，用了二项式定理，也算对。
+
+- id: p6
+  tier: hard
+  statement: |
+    （1）设$A_1,A_2,\dots,A_n$是事件，证明$P(A_1\cup A_2\cup\cdots\cup A_n)\le P(A_1)+P(A_2)+\cdots+P(A_n)$。这叫布尔不等式（Boole's inequality）。
+
+    （2）设$A_1,A_2,A_3,\dots$是一列事件，级数$\sum_{n=1}^{\infty}P(A_n)$收敛。用[集族的并与交](lesson:math.logic-sets.indexed-families)例 2 的办法，证明$P\bigl(\bigcup_{n=1}^{\infty}A_n\bigr)\le\sum_{n=1}^{\infty}P(A_n)$。
+
+    （3）设$A_1,A_2,A_3,\dots$是一列事件，每个$P(A_n)=1$。证明$P\bigl(\bigcap_{n=1}^{\infty}A_n\bigr)=1$。
+
+    （4）证明定理 6 的最后一句里还没证的一半。$\Omega$的样本点不重复地排成一列$\omega_1,\omega_2,\omega_3,\dots$，给每个$\omega_n$一个数$p_n\ge0$，$\sum_{n=1}^{\infty}p_n=1$；对$\Omega$的每个子集$A$，规定$P(A)$是$A$的各个样本点的$p_n$按这个次序相加的和。证明$P$满足可数可加性。可以用数学分析的[单调有界原理](lesson:math.analysis.bounded-monotone#thm-monotone-convergence)（monotone convergence theorem）：只增不减、又都不超过某个数的数列收敛。
+  hints:
+    - |
+      （1）先看两个事件，再反复用。（2）这些$A_n$不一定两两互斥，不能直接用可数可加性，先把并改写成一列两两互斥的事件的并。（3）换成对立事件，交就变成并。（4）先只看前$N$个样本点，再让$N$无限增大。
+    - |
+      （2）令$C_1=A_1$，$n\ge2$时$C_n=A_n\setminus(A_1\cup\cdots\cup A_{n-1})$。各个$C_n$两两互斥，并起来和各个$A_n$并起来一样，$C_n\subseteq A_n$。再把两个级数的前$n$项的和作比较。
+
+      （3）$P(A_n^{\mathrm c})$是多少？对各个$A_n^{\mathrm c}$用第（2）问。（4）前$N$个样本点里属于并的只有有限个，它们只碰得到有限个$A_j$；等式的两边，各证一个方向的不等式。
+    - |
+      （1）由定理 5 和$P(A\cap B)\ge0$，$P(A\cup B)\le P(A)+P(B)$。$n\ge2$时，把前$n-1$个的并看成一个事件，
+
+      $$
+      P(A_1\cup\cdots\cup A_n)\le P(A_1\cup\cdots\cup A_{n-1})+P(A_n).
+      $$
+
+      再对$P(A_1\cup\cdots\cup A_{n-1})$这样做，反复用下去，右边就成了$P(A_1)+P(A_2)+\cdots+P(A_n)$；$n=1$时两边相等。
+
+      （2）令$C_1=A_1$，$n\ge2$时$C_n=A_n\setminus(A_1\cup\cdots\cup A_{n-1})$。由集族的并与交例 2，各个$C_n$两两不相交，也就是两两互斥，并且$\bigcup_{n=1}^{\infty}C_n=\bigcup_{n=1}^{\infty}A_n$。由可数可加性，$P\bigl(\bigcup_{n=1}^{\infty}A_n\bigr)=\sum_{n=1}^{\infty}P(C_n)$。
+
+      又$C_n\subseteq A_n$，由概率的单调性，$P(C_n)\le P(A_n)$。记$S=\sum_{n=1}^{\infty}P(A_n)$，对每个$n$，
+
+      $$
+      P(C_1)+\cdots+P(C_n)\le P(A_1)+\cdots+P(A_n)\le S.
+      $$
+
+      后一个不等号是因为各项都不小于$0$，部分和只增不减：要是有一个部分和大于$S$，以后的都不比它小，就不会趋于$S$。左边的部分和都不超过$S$，它们的极限$\sum_{n=1}^{\infty}P(C_n)$也不会超过$S$，不然$n$足够大时，部分和就超过$S$了。
+
+      （3）由定理 3，每个$P(A_n^{\mathrm c})=1-1=0$，所以级数$\sum_{n=1}^{\infty}P(A_n^{\mathrm c})$收敛，和是$0$。由第（2）问，$P\bigl(\bigcup_{n=1}^{\infty}A_n^{\mathrm c}\bigr)\le0$，它又不小于$0$，只能是$0$。由集族（family of sets）形式的[德摩根律](lesson:math.logic-sets.indexed-families#thm-de-morgan-families)（De Morgan's laws），$\bigcap_{n=1}^{\infty}A_n$的对立事件就是$\bigcup_{n=1}^{\infty}A_n^{\mathrm c}$，所以$P\bigl(\bigcap_{n=1}^{\infty}A_n\bigr)=1-0=1$。
+
+      （4）记$s_N(A)$为$\omega_1,\dots,\omega_N$里属于$A$的样本点的$p_n$之和。它随$N$只增不减，又不超过$1$，由单调有界原理收敛，极限就是$P(A)$，并且每个$s_N(A)\le P(A)$。设$A_1,A_2,A_3,\dots$两两互斥，并起来是$A$。
+
+      先看一个方向。对每个$m$，$s_N(A_1)+\cdots+s_N(A_m)\le s_N(A)$，因为左边算到的样本点都属于$A$，又没有算重。令$N\to\infty$，得$P(A_1)+\cdots+P(A_m)\le P(A)$。所以级数$\sum_{j=1}^{\infty}P(A_j)$的部分和只增不减，又都不超过$P(A)$，级数收敛，和不超过$P(A)$。
+
+      再看另一个方向。$\omega_1,\dots,\omega_N$里属于$A$的只有有限个，它们只属于有限个$A_j$，设都在$A_1,\dots,A_m$里，于是
+
+      $$
+      \begin{aligned}
+      s_N(A)&=s_N(A_1)+\cdots+s_N(A_m)\\
+      &\le P(A_1)+\cdots+P(A_m)\le\sum_{j=1}^{\infty}P(A_j).
+      \end{aligned}
+      $$
+
+      令$N\to\infty$，得$P(A)\le\sum_{j=1}^{\infty}P(A_j)$。两个方向合起来，就是可数可加性。顺带得到：求$P(A)$时样本点换个次序相加，和也一样，因为换了次序，仍是一列两两互斥的基本事件并成$A$。
+  reference: |
+    （1）$P(A\cup B)=P(A)+P(B)-P(A\cap B)\le P(A)+P(B)$，反复用（严格写是对$n$归纳），也可以用（2）的$C_k$和有限可加性。
+
+    （2）$C_1=A_1$，$C_n=A_n\setminus(A_1\cup\cdots\cup A_{n-1})$，两两互斥，并相同，$C_n\subseteq A_n$。$P(\bigcup A_n)=\sum P(C_n)$，部分和$\sum_{k\le n}P(C_k)\le\sum_{k\le n}P(A_k)\le\sum P(A_k)$，令$n\to\infty$。级数$\sum P(A_n)$发散时，部分和没有上界，不等式没有内容。
+
+    （3）$P(A_n^{\mathrm c})=0$，由（2）$P(\bigcup A_n^{\mathrm c})=0$，取对立事件（集族形式的德摩根律）。
+
+    （4）$s_N(A)\uparrow P(A)$。$\sum_{j\le m}s_N(A_j)\le s_N(A)$，先令$N\to\infty$，再令$m\to\infty$，得$\sum P(A_j)\le P(A)$；反过来，$s_N(A)$只涉及有限个$A_j$，所以$s_N(A)\le\sum P(A_j)$，令$N\to\infty$。非负性、规范性显然。
+
+    第（2）问的关键是先改成两两互斥，再用可数可加性；只对第（1）问「令$n\to\infty$」不够，左边是并的概率，要先说明有限并的概率趋于它，这要用概率的连续性（分布函数那一节才证）。
+
+- id: p7
+  tier: thinking
+  statement: |
+    能不能任取一个正整数，让每个数被取到的机会都相等？取样本空间$\Omega=\{1,2,3,\dots\}$。
+
+    （1）要求每个$P(\{k\})$都等于同一个数$c$，和公理矛盾吗？分$c=0$和$c>0$说。
+
+    （2）只要求$P(\{1\})\le P(\{2\})\le P(\{3\})\le\cdots$，行吗？只要求每个$P(\{k\})>0$呢？
+
+    （3）把可数可加性换成:term[有限可加性]{id="math.probability.finite-additivity"}，另外两条不变，第（1）问里的矛盾还在吗？再只把有限集和补集是有限集的集合当作事件，找一个满足这三条的$P$，使每个$P(\{k\})=0$。
+
+    （4）讲解说，试验做$n$次，各个事件的:term[频率]{id="math.probability.relative-frequency"}满足三条公理。假想某个试验一直做下去，第$n$次的结果碰巧是$n$（$n=1,2,3,\dots$）。$n$越来越大时，事件$\{k\}$和事件$\Omega$的频率各稳定在哪个数？稳定到的这些数，还满足可数可加性吗？
+  hints:
+    - |
+      （1）各个$\{k\}$两两互斥，并起来是$\Omega$。（2）通项不趋于$0$的级数收敛吗？（3）有限可加性只管有限个事件，$\Omega$是不是有限个$\{k\}$的并？（4）做完$n$次，$\{k\}$发生了几次？
+    - |
+      （2）要是某个$P(\{m\})$大于$0$，以后的各项呢？（3）$c>0$时，取很多个样本点合起来；$c=0$时，有限集的概率都是$0$，那么补集是有限集的集合，概率只能是几？再想想两个这样的集合会不会互斥。
+
+      （4）$n\ge k$时，$\{k\}$恰好发生了一次。把稳定到的数放进可数可加性的等式，两边各是多少？
+    - |
+      （1）矛盾。由可数可加性和:term[规范性]{id="math.probability.normalization"}，级数$\sum_{k=1}^{\infty}c$收敛，和是$1$。可$c=0$时和是$0$；$c>0$时通项不趋于$0$，级数发散。所以照公理，没有办法让每个正整数被取到的机会都相等。
+
+      （2）也不行。要是每个$P(\{k\})$都是$0$，总和是$0$；要是某个$P(\{m\})>0$，以后各项都不小于它，通项不趋于$0$，级数发散。只要求每个$P(\{k\})>0$是行的，例如$\frac1{2^k}$：无穷多个样本点排成一列时，可以个个都有正的概率，却不能一样大，也不能后一个总不小于前一个。
+
+      （3）$c>0$时矛盾还在：取正整数$m$使$mc>1$，由有限可加性，$P(\{1,2,\dots,m\})=mc>1$，可定理 4 说概率不超过$1$，它的证明用的是有限可加性，照样成立。$c=0$时，有限可加性只能说有限集的概率是$0$，$\Omega$不是有限个$\{k\}$的并，原来的矛盾就没有了。
+
+      只把有限集和补集是有限集的集合当作事件，有限集的概率已经定为$0$，由定理 3，另一种的概率只能是$1$；$\Omega$是无限集（infinite set），一个集合不会两种都是。:term[非负性]{id="math.probability.nonnegativity"}、规范性显然成立。两个补集是有限集的集合总有公共的样本点，因为不属于其中一个或另一个的只有有限个，所以两两互斥的有限个事件里，至多有一个是这一种。
+
+      一个也没有时，它们的并是有限集，两边都是$0$；恰有一个时，并的补集也是有限集，两边都是$1$。所以这样规定的$P$满足有限可加性，每个$P(\{k\})=0$。它不满足可数可加性：$\Omega=\bigcup_{k=1}^{\infty}\{k\}$，左边的概率是$1$，右边各项加起来是$0$。
+
+      （4）做完$n$次，结果是$1,2,\dots,n$各一次。$n\ge k$时$\{k\}$的频率是$\frac1n$，稳定在$0$；$\Omega$的频率总是$1$。稳定到的数不满足可数可加性，$1$不等于无穷多个$0$的和；而对每个$n$，频率本身满足：$n$个$\frac1n$加起来正好是$1$。
+
+      有限个两两互斥的事件，频率都稳定时，和的极限等于极限的和，所以稳定到的数满足有限可加性。一列事件就不一定：先求和再取极限，和先取极限再求和，次序不能随便换。所以可数可加性不是从频率里看出来的，是模型另外加的要求；它排除的正是（3）和（4）这类情形：总量是$1$，各个样本点分到的加起来却不到$1$（那两问里都是$0$）。
+  reference: |
+    （1）$1=P(\Omega)=\sum c$：$c=0$和为$0$，$c>0$发散，都矛盾。
+
+    （2）非减时：全$0$则和为$0$，有一项为正则以后不小于它，发散。每个$P(\{k\})>0$可以，如$2^{-k}$。
+
+    （3）$c>0$仍矛盾（$mc>1$，单调性只要有限可加性），$c=0$时没有这个矛盾。有限集取$0$、补集是有限集的取$1$：后一种的两个集合必相交，故两两互斥的有限个里至多有一个，逐一核对。它在$\Omega=\bigcup\{k\}$处不满足可数可加性。（每个子集都当事件时，这样的$P$也有，要用选择公理，这里不问。）
+
+    （4）$\{k\}$的频率$\frac1n\to0$，$\Omega$的频率恒为$1$。对固定的$n$频率是可数可加的，极限只保证有限可加。答到「可数可加性是对模型的要求，不能由频率的稳定性推出」就好。顺带：偶数的频率稳定在$\frac12$，这正是「每个数机会相等」的直觉，可它只是有限可加的，不是概率。
+
+- id: p8
+  tier: thinking
+  statement: |
+    讲解里的公式，各靠的是哪几条公理？
+
+    （1）只看讲解里的证明（容斥原理看第 5 题的证明）。定理 1 到定理 5、容斥原理、定理 6 的第一句，哪些用到了:term[非负性]{id="math.probability.nonnegativity"}，哪些用到了:term[规范性]{id="math.probability.normalization"}？
+
+    （2）把可数可加性换成「$A$、$B$互斥时，$P(A\cup B)=P(A)+P(B)$」，另外两条不变。$P(\varnothing)=0$还证得出来吗？第（1）问里的那些结论，哪些仍然成立？
+
+    （3）把规范性换成$P(\Omega)=M$（$M$是取定的正数），另外两条不变。哪些结论要改，改成什么？$\frac{P(A)}M$满足三条公理吗？把一块铁板分成许多小块，$\Omega$由这些小块组成，$P(A)$读成$A$里各块的总质量，定理 3 改了以后说的是什么？
+
+    （4）去掉非负性，允许$P(A)$是负数，另外两条不变。哪些结论不再成立？举一个例子。
+  hints:
+    - |
+      （1）一步一步看证明，找「不小于$0$」和「$P(\Omega)=1$」各用在哪里。（2）能不能把$\varnothing$写成两个互斥的事件的并？（4）哪些结论里有不等号？
+    - |
+      （1）定理 4 有三句话，分开看。（2）由$\varnothing=\varnothing\cup\varnothing$；$n$个事件时，把前$n-1$个的并看成一个事件，反复用。（3）总量变成$M$，看定理 3、定理 4 的最后一句和定理 6 的第二句。
+
+      （4）$\Omega$只有两个样本点时，给其中一个很大的正数，另一个负数，总和仍是$1$。
+    - |
+      （1）:term[非负性]{id="math.probability.nonnegativity"}只用在定理 4：由$P(B\setminus A)\ge0$得到$P(A)\le P(B)$，由此又得到每个事件的概率不超过$1$。:term[规范性]{id="math.probability.normalization"}用在定理 3（$P(A)+P(A^{\mathrm c})=P(\Omega)=1$）和定理 4 的最后一句（取$B=\Omega$）。定理 1、定理 2、定理 4 的等式、定理 5、容斥原理、定理 6 的第一句，都只用了可数可加性。
+
+      （2）证得出来：$\varnothing$和它自己互斥，并起来还是$\varnothing$，所以$P(\varnothing)=P(\varnothing)+P(\varnothing)$，只能是$0$。$A_1,\dots,A_n$两两互斥时，$A_n$和前面$n-1$个的并互斥，反复用两个事件的等式，就得到有限可加性。后面的证明只用有限可加性，没有再用可数可加性，所以这些结论全都成立。
+
+      $\Omega$是有限集时，两两互斥的一列事件只有有限个不是$\varnothing$，换了和没换一样。样本点有无穷多个时才有差别：第 7 题（3）里的$P$满足换过的三条，每个$P(\{k\})=0$，各个$\{k\}$并起来的概率却是$1$。这时样本点能排成一列，$P(A)=\sum_{\omega\in A}P(\{\omega\})$却不再成立。
+
+      讲解里的硬币不一样：各个$\{k\}$的概率加起来已经是$1$。由有限可加性和定理 4，「次数是偶数」的概率不小于$\frac14+\frac1{16}+\cdots+\frac1{4^N}$，这些部分和趋于$\frac13$，所以它不小于$\frac13$；同样，「次数是奇数」的概率不小于$\frac23$，两者互为对立事件，相加是$1$，只能都取等号。一般地，样本点能排成一列，它们的概率加起来又是$1$时，对$A$和$A^{\mathrm c}$这样夹，就得到$P(A)=\sum_{\omega\in A}P(\{\omega\})$；换了和没换，只在加起来小于$1$时才有差别。
+
+      （3）定理 3 改成$P(A^{\mathrm c})=M-P(A)$，定理 4 的最后一句改成每个$P(A)\le M$，定理 6 的第二句里总和改成$M$，别的不变。$\frac{P(A)}M$不小于$0$，$\frac{P(\Omega)}M=1$，可数可加性的两边除以$M$照样相等，所以它满足三条公理。读成质量，定理 3 说的是：剩下的质量等于总质量减去拿走的质量；$\frac{P(A)}M$就是$A$占总质量的比例，概率好比总质量是$1$的质量。
+
+      （4）$P(A)\le P(B)$和「每个事件的概率不超过$1$」不再成立，别的都是等式，证明里没有用到非负性，仍然成立。例如$\Omega=\{1,2\}$，$P(\varnothing)=0$，$P(\{1\})=2$，$P(\{2\})=-1$，$P(\Omega)=1$，规范性和可数可加性都满足；可$\{1\}\subseteq\Omega$，$P(\{1\})=2$却大于$P(\Omega)=1$。电荷就是这样：一部分带的电荷可以比总电荷还多，因为别的部分带负电荷。
+  reference: |
+    （1）非负性：只有定理 4 的$P(A)\le P(B)$和「不超过$1$」。规范性：定理 3、「不超过$1$」。其余只用可数可加性（定理 2、5、容斥、定理 6 第一句都经由有限可加性）。
+
+    （2）$P(\varnothing)=2P(\varnothing)$，得$0$；反复用得有限可加性；其余证明只用有限可加性，全部保留。差别只在无穷并（$\Omega$有限时两种说法等价）。
+
+    （3）$P(A^{\mathrm c})=M-P(A)$，$P(A)\le M$，定理 6 后一半总和为$M$；$\frac PM$是概率。质量非负、可加、总量有限，除以总质量就是概率。
+
+    （4）单调性和上界失效，如$P(\{1\})=2$，$P(\{2\})=-1$。更细的一层：允许负数时，一列事件的并和次序无关，可数可加性就要求级数换了次序也收敛到同一个数，这要求绝对收敛；答到这里更好，不要求。

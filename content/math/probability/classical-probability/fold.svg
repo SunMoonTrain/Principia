@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 344" width="620" height="344" font-size="14">
+  <!-- 3 个白球（1、2、3 号）、2 个黑球（4、5 号），放回地取两次。左图：25 个分先后的结果 (i, j)，i 在 x = 86, 126, …, 246，j 在 y = 260, 220, …, 100；两次都是白球的 9 个点用强调色画大；虚线是对角线 i = j，对折用。右图：对折以后剩下对角线和它右下方的 15 个位置（横的方向是较大的号码，竖的方向是较小的号码），每个位置写它由几个点合成：对角线上 1，其余 2；两个号码都不超过 3 的 6 个位置用强调色 -->
+  <!-- 左图的坐标轴、刻度 -->
+  <g stroke="currentColor" fill="none" stroke-width="1.2">
+    <line x1="56" y1="290" x2="266" y2="290" />
+    <line x1="56" y1="290" x2="56" y2="84" />
+  </g>
+  <g stroke="currentColor">
+    <line x1="86" y1="290" x2="86" y2="285" />
+    <line x1="126" y1="290" x2="126" y2="285" />
+    <line x1="166" y1="290" x2="166" y2="285" />
+    <line x1="206" y1="290" x2="206" y2="285" />
+    <line x1="246" y1="290" x2="246" y2="285" />
+    <line x1="56" y1="260" x2="61" y2="260" />
+    <line x1="56" y1="220" x2="61" y2="220" />
+    <line x1="56" y1="180" x2="61" y2="180" />
+    <line x1="56" y1="140" x2="61" y2="140" />
+    <line x1="56" y1="100" x2="61" y2="100" />
+  </g>
+  <g fill="currentColor" text-anchor="middle" font-size="13">
+    <text x="86" y="309">1</text>
+    <text x="126" y="309">2</text>
+    <text x="166" y="309">3</text>
+    <text x="206" y="309">4</text>
+    <text x="246" y="309">5</text>
+  </g>
+  <g fill="currentColor" text-anchor="end" font-size="13">
+    <text x="46" y="265">1</text>
+    <text x="46" y="225">2</text>
+    <text x="46" y="185">3</text>
+    <text x="46" y="145">4</text>
+    <text x="46" y="105">5</text>
+  </g>
+  <text x="161" y="333" fill="currentColor" text-anchor="middle">第一次的号码 <tspan font-style="italic">i</tspan></text>
+  <text x="56" y="70" fill="currentColor" text-anchor="middle">第二次的号码 <tspan font-style="italic">j</tspan></text>
+  <text x="166" y="28" fill="currentColor" text-anchor="middle">分先后的 25 个结果</text>
+  <!-- 对折用的虚线：对角线 i = j -->
+  <line x1="72" y1="274" x2="260" y2="86" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 5" />
+  <!-- 25 个样本点：两次都是白球的 9 个另画 -->
+  <g fill="currentColor">
+    <circle cx="206" cy="260" r="4.5" />
+    <circle cx="246" cy="260" r="4.5" />
+    <circle cx="206" cy="220" r="4.5" />
+    <circle cx="246" cy="220" r="4.5" />
+    <circle cx="206" cy="180" r="4.5" />
+    <circle cx="246" cy="180" r="4.5" />
+    <circle cx="86" cy="140" r="4.5" />
+    <circle cx="126" cy="140" r="4.5" />
+    <circle cx="166" cy="140" r="4.5" />
+    <circle cx="206" cy="140" r="4.5" />
+    <circle cx="246" cy="140" r="4.5" />
+    <circle cx="86" cy="100" r="4.5" />
+    <circle cx="126" cy="100" r="4.5" />
+    <circle cx="166" cy="100" r="4.5" />
+    <circle cx="206" cy="100" r="4.5" />
+    <circle cx="246" cy="100" r="4.5" />
+  </g>
+  <g style="fill: var(--accent, #2563eb)">
+    <circle cx="86" cy="260" r="6.5" />
+    <circle cx="126" cy="260" r="6.5" />
+    <circle cx="166" cy="260" r="6.5" />
+    <circle cx="86" cy="220" r="6.5" />
+    <circle cx="126" cy="220" r="6.5" />
+    <circle cx="166" cy="220" r="6.5" />
+    <circle cx="86" cy="180" r="6.5" />
+    <circle cx="126" cy="180" r="6.5" />
+    <circle cx="166" cy="180" r="6.5" />
+  </g>
+  <!-- 中间的箭头 -->
+  <text x="312" y="172" fill="currentColor" text-anchor="middle">沿虚线对折</text>
+  <line x1="284" y1="186" x2="332" y2="186" stroke="currentColor" stroke-width="1.6" />
+  <polygon points="342,186 330,180 330,192" fill="currentColor" />
+  <!-- 右图的坐标轴、刻度 -->
+  <g stroke="currentColor" fill="none" stroke-width="1.2">
+    <line x1="372" y1="290" x2="582" y2="290" />
+    <line x1="372" y1="290" x2="372" y2="84" />
+  </g>
+  <g stroke="currentColor">
+    <line x1="402" y1="290" x2="402" y2="285" />
+    <line x1="442" y1="290" x2="442" y2="285" />
+    <line x1="482" y1="290" x2="482" y2="285" />
+    <line x1="522" y1="290" x2="522" y2="285" />
+    <line x1="562" y1="290" x2="562" y2="285" />
+    <line x1="372" y1="260" x2="377" y2="260" />
+    <line x1="372" y1="220" x2="377" y2="220" />
+    <line x1="372" y1="180" x2="377" y2="180" />
+    <line x1="372" y1="140" x2="377" y2="140" />
+    <line x1="372" y1="100" x2="377" y2="100" />
+  </g>
+  <g fill="currentColor" text-anchor="middle" font-size="13">
+    <text x="402" y="309">1</text>
+    <text x="442" y="309">2</text>
+    <text x="482" y="309">3</text>
+    <text x="522" y="309">4</text>
+    <text x="562" y="309">5</text>
+  </g>
+  <g fill="currentColor" text-anchor="end" font-size="13">
+    <text x="362" y="265">1</text>
+    <text x="362" y="225">2</text>
+    <text x="362" y="185">3</text>
+    <text x="362" y="145">4</text>
+    <text x="362" y="105">5</text>
+  </g>
+  <text x="477" y="333" fill="currentColor" text-anchor="middle">两个号码里较大的</text>
+  <text x="372" y="70" fill="currentColor" text-anchor="middle">较小的</text>
+  <text x="482" y="28" fill="currentColor" text-anchor="middle">不分先后的 15 个结果</text>
+  <!-- 15 个位置，写它由几个点合成 -->
+  <g fill="currentColor" text-anchor="middle" font-size="17" font-weight="bold">
+    <text x="522" y="266">2</text>
+    <text x="562" y="266">2</text>
+    <text x="522" y="226">2</text>
+    <text x="562" y="226">2</text>
+    <text x="522" y="186">2</text>
+    <text x="562" y="186">2</text>
+    <text x="522" y="146">1</text>
+    <text x="562" y="146">2</text>
+    <text x="562" y="106">1</text>
+  </g>
+  <g style="fill: var(--accent, #2563eb)" text-anchor="middle" font-size="17" font-weight="bold">
+    <text x="402" y="266">1</text>
+    <text x="442" y="266">2</text>
+    <text x="482" y="266">2</text>
+    <text x="442" y="226">1</text>
+    <text x="482" y="226">2</text>
+    <text x="482" y="186">1</text>
+  </g>
+</svg>
