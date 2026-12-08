@@ -3,7 +3,7 @@
 import type { Element, ElementContent } from 'hast';
 import { describe, expect, it } from 'vitest';
 import { Diagnostics } from './diagnostics.ts';
-import { renderField } from './markdown.ts';
+import { parseFragment, renderField, transformBody } from './markdown.ts';
 
 function compile(src: string) {
   const diags = new Diagnostics();
@@ -68,6 +68,19 @@ describe('证明块 :::proof', () => {
   it('证明块不带属性', () => {
     const { diags } = compile(':::proof{id="x"}\n**证明**：显然。\n:::');
     expect(diags.errors.map((d) => d.message)).toEqual(['证明块不带属性，多了 id']);
+  });
+
+  it('正文里没包进证明块的证明段报错；包了的、题目文字里的不报', () => {
+    const body = (src: string) => {
+      const diags = new Diagnostics();
+      transformBody(parseFragment(src), { file: 'lesson.md', lineOffset: 0, macros: {}, diags, refs: { lessons: [], terms: [] } });
+      return diags.errors.map((d) => `${d.line}: ${d.message}`);
+    };
+    expect(body('定理的陈述。\n\n**证明**：显然。')).toEqual(['3: 证明要用 :::proof 和 ::: 包起来（各占一行，包住整个证明）']);
+    expect(body('**证明思路**：对 $n$ 归纳。')).toHaveLength(1);
+    expect(body(':::proof\n**证明**：显然。\n:::')).toEqual([]);
+    expect(body('这条**证明**很短。')).toEqual([]);
+    expect(compile('**证明**：显然。').diags.items).toEqual([]);
   });
 
   it('只能写一段文字的字段里不能用', () => {

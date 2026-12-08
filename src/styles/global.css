@@ -924,6 +924,14 @@ code {
   -webkit-text-stroke: 0.04em currentColor;
 }
 
+/* 标题字号大，描边按字号算会偏重，细一点 */
+.no-bold h1,
+.no-bold h2,
+.no-bold h3,
+.no-bold h4 {
+  -webkit-text-stroke: 0.03em currentColor;
+}
+
 .def-card-sep {
   margin: 0 6px;
   opacity: 0.6;

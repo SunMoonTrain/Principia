@@ -278,6 +278,10 @@ function transformNode(node: MdNode, ctx: MdContext, mode: Mode, para: Seen, top
         const figure = svgFigure(meaningful[0], ctx);
         return figure ? [figure] : [];
       }
+      // 正文里的证明都要包进证明块，网站才知道证明到哪结束、方框加在哪（题目文字里不强求）
+      if (mode === 'body' && proofKind(node) && !proofLeads.has(node)) {
+        ctx.diags.error(ctx.file, line, '证明要用 :::proof 和 ::: 包起来（各占一行，包住整个证明）');
+      }
       transformChildren(node, ctx, mode, para);
       return [node];
     }
@@ -413,6 +417,9 @@ function anchorTarget(node: MdNode, next: MdNode | undefined, ctx: MdContext, mo
   };
 }
 
+/** 证明块的第一段。正文里别处出现以「证明」「证明思路」开头的段落，说明这个证明没包进 :::proof。 */
+const proofLeads = new WeakSet<MdNode>();
+
 /** 证明块开头那一段加粗的名字：完整的证明，还是只给思路。 */
 function proofKind(first: MdNode | undefined): 'proof' | 'sketch' | null {
   const lead = first?.type === 'paragraph' ? first.children?.[0] : undefined;
@@ -443,6 +450,7 @@ function proofBlock(node: MdNode, ctx: MdContext, mode: Mode, para: Seen): MdNod
       ctx.diags.error(ctx.file, lineOf(ctx, child) ?? line, '证明块里不能再套证明块');
     }
   }
+  proofLeads.add(blocks[0]);
   transformChildren(node, ctx, mode, para);
   const children = node.children ?? [];
   if (kind === 'proof') {
