@@ -78,7 +78,8 @@ docs/
 
 - 小节的 id 就是路径的三段：`content/math/analysis/completeness/` 是 `math.analysis.completeness`。
 - 小节有三种状态：`outline`（只有目录）、`written`（写好，待审）、`reviewed`（审过）。
-- 正文是 Markdown，公式写成 `$…$`。术语写成 `:term[上确界]{id="math.analysis.supremum"}`，下定义的那一段前面加 `::anchor{id="def-…"}`，动画写成 `:::anim{component="function-plot"}` 块。YAML 里给人看的文字一律用块写法 `|`。
+- 正文是 Markdown，公式写成 `$…$`。术语写成 `:term[上确界]{id="math.analysis.supremum"}`，下定义的那一段前面加 `::anchor{id="def-…"}`，动画写成 `:::anim{component="function-plot"}` 块，证明用 `:::proof` 和 `:::` 包起来（网站画框，完整的证明末尾加 □）。YAML 里给人看的文字一律用块写法 `|`。
+- 从批次 28 起，行文要短句、例子和题目要有真实的情境（2026-12-08 定的，见 plan.md「每节固定结构与写作规范」的「句子和情境」）。
 - 细则见 plan.md 的「内容模型」「每节固定结构与写作规范」「题目与判题」「附录：动画组件参数」。
 
 ## 代码放在哪
