@@ -46,7 +46,7 @@ $f_n(x)=x^n$在$[0,1]$上每一个都是:term[连续函数]{id="math.analysis.co
 ::anchor{id="def-uniform-distance"}
 设$f$、$g$都定义在$D$上，记$\|f-g\|_\infty=\sup_{x\in D}|f(x)-g(x)|$（$|f-g|$在$D$上无界时记作$+\infty$），叫作$f$和$g$在$D$上的:term[上确界距离]{id="math.analysis.uniform-distance"}（uniform distance）。
 
-为什么这样定义：它用一个数衡量两个函数在整个$D$上最多差多少，也就是两个图像之间最宽的那道缝。它满足三角不等式$\|f-h\|_\infty\le\|f-g\|_\infty+\|g-h\|_\infty$，因为每一点都有$|f(x)-h(x)|\le|f(x)-g(x)|+|g(x)-h(x)|\le\|f-g\|_\infty+\|g-h\|_\infty$。边界情况：上确界不一定取得到，在$[0,1)$上$\|x^n-0\|_\infty=1$，可没有一点让$x^n=1$。
+为什么这样定义：它用一个数衡量两个函数在整个$D$上最多差多少，也就是两个图像之间最宽的那道缝。它满足:term[三角不等式]{id="math.topology.triangle-inequality"}（triangle inequality）$\|f-h\|_\infty\le\|f-g\|_\infty+\|g-h\|_\infty$，因为每一点都有$|f(x)-h(x)|\le|f(x)-g(x)|+|g(x)-h(x)|\le\|f-g\|_\infty+\|g-h\|_\infty$。边界情况：上确界不一定取得到，在$[0,1)$上$\|x^n-0\|_\infty=1$，可没有一点让$x^n=1$。
 
 ::anchor{id="thm-uniform-sup"}
 **定理 1**　$\{f_n\}$在$D$上:term[一致收敛]{id="math.analysis.uniform-convergence"}于$f$，当且仅当$\|f_n-f\|_\infty\to0$。

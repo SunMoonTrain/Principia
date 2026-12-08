@@ -1,0 +1,262 @@
+- id: p1
+  tier: easy
+  statement: |
+    下面哪些:term[拓扑空间]{id="math.topology.topological-space"}是:term[紧致]{id="math.topology.compact"}的？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        $\R$取:term[拓扑]{id="math.topology.topology"}（topology）：$\varnothing$和所有含$0$的子集
+      - |
+        $\R$取:term[平凡拓扑]{id="math.topology.trivial-topology"}（trivial topology）
+      - |
+        $\N$取拓扑$\{\varnothing\}\cup\bigl\{\{k\in\N:k\ge n\}:n\in\N\bigr\}$
+      - |
+        $\N$取拓扑$\{\varnothing,\N\}\cup\bigl\{\{0,1,\dots,n\}:n\in\N\bigr\}$
+      - |
+        $\R$取拓扑$\{\varnothing,\R\}\cup\{(a,+\infty):a\in\R\}$
+    value: [2, 3]
+  hints:
+    - |
+      紧致要每个:term[开覆盖]{id="math.topology.open-cover"}都挑得出有限个。说紧致，看含某一点的:term[开集]{id="math.topology.open-set"}有哪些；说不紧致，找一个挑不出有限个的开覆盖。
+    - |
+      选项 B、C：含$0$的开集各有几个？选项 A：每个$\{0,x\}$都是开集。选项 D、E 的开集一个套一个，试$\{0,1,\dots,n\}$（$n\in\N$）和$(-n,+\infty)$（$n\in\N^+$）。
+    - |
+      选项 A 不紧致：每个$\{0,x\}$（$x\in\R$）含$0$，是开集，它们并起来是$\R$；有限个的并只有有限个点，盖不住$\R$。选项 B 紧致：开集只有$\varnothing$和$\R$，开覆盖里一定有$\R$，挑它一个就够。选项 C 紧致：$\{k\in\N:k\ge n\}$含$0$只在$n=0$时，它就是$\N$，开覆盖里一定有它。
+
+      选项 D 不紧致：$\{0,1,\dots,n\}$（$n\in\N$）并起来是$\N$，有限个的并是其中$n$最大的那个，盖不住$\N$。选项 E 不紧致：$(-n,+\infty)$（$n\in\N^+$）并起来是$\R$，有限个的并是其中$n$最大的那个，也盖不住。选 B、C。
+  solution: |
+    选项 B、C 里，含$0$的开集只有整个空间，开覆盖里一定有它，挑它一个就够，所以紧致。选项 A 的全体$\{0,x\}$、选项 D 的全体$\{0,1,\dots,n\}$、选项 E 的全体$(-n,+\infty)$都是开覆盖，有限个盖不住，所以不紧致。选 B、C。
+
+- id: p2
+  tier: easy
+  statement: |
+    $K=\{0\}\cup\{\frac1n:n\in\N^+\}$当作$\R$的:term[子空间]{id="math.topology.subspace"}。开区间$U=(-0.03,\ 0.03)$和${V_n=\Bigl(\frac1n-\frac1{2n(n+1)},\ \frac1n+\frac1{2n(n+1)}\Bigr)}$（$n\in\N^+$）一起盖住$K$。至少要从中挑出几个，才能盖住$K$？
+  answer:
+    type: number
+    value: 34
+    exact: true
+  hints:
+    - |
+      先看每个:term[开集]{id="math.topology.open-set"}里有$K$的哪些点，再找只有一个开集盖得住的点：那个开集非挑不可。
+    - |
+      相邻两点$\frac1{n+1}$、$\frac1n$相距$\frac1{n(n+1)}$，$V_n$的半径是它的一半，所以$V_n$里只有$K$的点$\frac1n$。$U$里是$0$和所有小于$0.03$的$\frac1n$。
+    - |
+      $V_n$的半径$\frac1{2n(n+1)}$是$\frac1n$到$\frac1{n+1}$的距离的一半，又小于$\frac1n$到$\frac1{n-1}$（$n\ge2$）的距离的一半，所以$V_n$里只有$K$的点$\frac1n$，不含$0$。$0$只在$U$里，$U$非挑不可。$\frac1n<0.03$即$n>\frac{100}3$，$n\ge34$的点都在$U$里；$\frac11,\frac12,\dots,\frac1{33}$都不小于$\frac1{33}$，而$\frac1{33}>0.03$，它们各自只有$V_n$盖得住。所以至少要挑$U,V_1,\dots,V_{33}$，一共$34$个，它们正好盖住$K$。
+  solution: |
+    $0$只在$U$里；$V_n$里只有$K$的点$\frac1n$。$n\ge34$时$\frac1n<0.03$，在$U$里；$n\le33$时$\frac1n\ge\frac1{33}>0.03$，只有$V_n$盖得住。所以要挑$U$和$V_1,\dots,V_{33}$，至少$34$个。
+
+- id: p3
+  tier: medium
+  statement: |
+    设$X$、$Y$是任意的:term[拓扑空间]{id="math.topology.topological-space"}。下面哪些一定成立？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        $X$的任意一族:term[紧致集]{id="math.topology.compact"}的并是紧致集
+      - |
+        $X$的两个紧致集的并是紧致集
+      - |
+        $X$紧致，$f:X\to Y$:term[连续]{id="math.topology.continuous-map"}，$A_1$是$X$的:term[闭集]{id="math.topology.closed-set"}，则$f(A_1)$是$Y$的闭集
+      - |
+        $X$取:term[拓扑]{id="math.topology.topology"}$\mathcal T$时紧致，$\mathcal T'$也是$X$上的拓扑，并且$\mathcal T'\subseteq\mathcal T$，则$X$取$\mathcal T'$时也紧致
+      - |
+        $f:X\to Y$连续，$f(X)=Y$，$Y$不紧致，则$X$不紧致
+    value: [2, 4, 5]
+  hints:
+    - |
+      说一定成立，从盖住它的:term[开集]{id="math.topology.open-set"}出发，挑出有限个；说不一定，举一个反例。
+    - |
+      选项 A：$\R$的每个$\{x\}$都是有限集。选项 B：两个集合各自挑出的有限个，合起来还是有限个。选项 C：$f(A_1)$紧致，可紧致集不一定是闭集，试两点集上从:term[离散拓扑]{id="math.topology.discrete-topology"}（discrete topology）到平凡拓扑的恒等映射（identity map）。
+
+      选项 D：$\mathcal T'$的开覆盖也是$\mathcal T$的开覆盖。选项 E：用讲解里连续像的定理。
+    - |
+      选项 A 不一定：$\R$的每个$\{x\}$是有限集，紧致，可它们的并$\R$不紧致。选项 B 成立：设$K_1$、$K_2$紧致，一族开集盖住$K_1\cup K_2$，也就盖住$K_1$和$K_2$，各挑出有限个，合起来仍是有限个，盖住$K_1\cup K_2$。
+
+      选项 C 不一定：$X=Y=\{a,b\}$（$a\ne b$），$X$取离散拓扑，$Y$取平凡拓扑，$f$是恒等映射。$X$有限，紧致；$Y$只有$\varnothing$、$Y$两个开集，它们的原像都是开集，$f$连续。$\{a\}$是$X$的闭集，$f(\{a\})=\{a\}$的补集（complement）$\{b\}$却不是$Y$的开集，所以$\{a\}$不是$Y$的闭集。
+
+      选项 D 成立：$\mathcal T'$中的集合都属于$\mathcal T$，所以$\mathcal T'$的开覆盖也是$\mathcal T$的开覆盖，有有限子覆盖。选项 E 成立：$X$要是紧致，$Y=f(X)$是紧致空间的连续像，也紧致，矛盾。选 B、D、E。
+  solution: |
+    选项 A：$\R$是全体$\{x\}$的并，每个$\{x\}$紧致，$\R$不紧致。选项 C：两点集上从离散拓扑到平凡拓扑的恒等映射连续，$\{a\}$在前者里是闭集，在后者里不是。这两项不一定成立。
+
+    选项 B：两个紧致集各挑出有限个，合起来盖住并。选项 D：$\mathcal T'$的开覆盖也是$\mathcal T$的开覆盖。选项 E：$X$紧致就推出$Y=f(X)$紧致。选 B、D、E。
+
+- id: p4
+  tier: medium
+  statement: |
+    $K=\{0\}\cup\{\frac1n:n\in\N^+\}$。下面哪些集合（都当作$\R$的:term[子空间]{id="math.topology.subspace"}）是$K$在某个:term[连续映射]{id="math.topology.continuous-map"}下的像，也就是有从$K$到它的连续的满射（surjective）？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        $\{0\}\cup\{\frac1n:n\in\N^+\}\cup\{2\}$
+      - |
+        $\{0\}\cup\{\frac1n:n\in\N^+\}\cup\{1+\frac1n:n\in\N^+\}$
+      - |
+        $\{0,1\}$
+      - |
+        $\{0\}\cup\{\frac1n:n\in\N^+\}\cup\{-\frac1n:n\in\N^+\}$
+      - |
+        $[0,1]$
+    value: [1, 3, 4]
+  hints:
+    - |
+      $K$:term[紧致]{id="math.topology.compact"}，它的连续像也紧致；可这五个集合都紧致（选项 A、B、D 照讲解里判$K$的办法，$[0,1]$见[海涅-博雷尔定理](lesson:math.topology.heine-borel)），这一条排除不了哪一个。要真的造出一个连续的满射，或者说明造不出来：$K$里除$0$以外的每一点自己就是$K$的:term[开集]{id="math.topology.open-set"}，连续只看$0$处。
+    - |
+      选项 A：试把$1$送到$2$、$\frac1{n+1}$送到$\frac1n$。选项 C：$1$在$K$里离别的点都远，试把$1$送到$1$、其余的点送到$0$。选项 D：试把$\frac1{2n}$送到$\frac1n$、$\frac1{2n-1}$送到$-\frac1n$。选项 B 的集合有两处各挤着无穷多个点，$[0,1]$更是到处都有无穷多个点，$K$里有几个点能送到$f(0)$附近的一小段以外？
+    - |
+      选项 A 行：令$f(0)=0$，$f(1)=2$，$f(\frac1{n+1})=\frac1n$（$n\in\N^+$），它是满射。$K$里除$0$以外的每一点，自己就是$K$的开集（$\frac1m$和别的点隔着一段距离），只要看$0$处：$\varepsilon\le1$时取$\delta=\frac\varepsilon2$，$\frac1{n+1}<\frac\varepsilon2$推出$\frac1n<\varepsilon$，所以$f$连续。
+
+      选项 C 行：$\{1\}=(\frac12,2)\cap K$和$K\setminus\{1\}=(-1,\frac34)\cap K$都是$K$的:term[开集]{id="math.topology.open-set"}，$\{0,1\}$的每个子集的原像都是$\varnothing$、这两个集合、$K$中的一个，所以把$1$送到$1$、其余的点送到$0$是连续的满射。
+
+      选项 D 行：令$f(0)=0$，$f(\frac1{2n})=\frac1n$，$f(\frac1{2n-1})=-\frac1n$（$n\in\N^+$），每个$\frac1n$是$\frac1{2n}$的像，每个$-\frac1n$是$\frac1{2n-1}$的像，所以它是满射。由$\frac1n=2\cdot\frac1{2n}$、$\frac1n\le2\cdot\frac1{2n-1}$，处处$|f(x)|\le2|x|$；同样只要看$0$处，取$\delta=\frac\varepsilon2$，$|x|<\delta$时$|f(x)|<\varepsilon$，所以$f$连续。
+
+      选项 B、E 不行：设$f$是$K$到这个集合的连续的满射，$c=f(0)$，这个集合里离$c$不到$\frac14$的点组成开集$W$。$f^{-1}(W)$是$K$里含$0$的开集，含有某个$(-\varepsilon,\varepsilon)$里$K$的全部点，所以$K$只剩有限个点不送进$W$。可$(c-\frac14,c+\frac14)$只长$\frac12$，碰不到相隔超过$\frac12$的两段中的一段：选项 B 取$(0,\frac14)$、$(1,\frac54)$，选项 E 取$[0,\frac15]$、$[\frac45,1]$，每一段里都有这个集合的无穷多个点，满射做不到。选 A、C、D。
+  solution: |
+    这五个集合都紧致（选项 A、B、D 照讲解里判$K$的办法，$[0,1]$见[海涅-博雷尔定理](lesson:math.topology.heine-borel)），「连续像紧致」排除不了哪一个，要逐个看造不造得出连续的满射。选项 A：$0\mapsto0$，$1\mapsto2$，$\frac1{n+1}\mapsto\frac1n$。选项 C：$1\mapsto1$，其余的点$\mapsto0$。选项 D：$0\mapsto0$，$\frac1{2n}\mapsto\frac1n$，$\frac1{2n-1}\mapsto-\frac1n$，$|f(x)|\le2|x|$，在$0$处连续。
+
+    选项 B、E 不行：连续映射把$0$附近的点都送到$f(0)$附近，$K$只剩有限个点能去别处。选项 B 的集合在$0$、$1$两处各挤着无穷多个点，$f(0)$附近的一小段只照顾得到一处；$[0,1]$在这一小段以外也有无穷多个点。做不成满射，选 A、C、D。
+
+- id: p5
+  tier: hard
+  statement: |
+    设$X$是:term[拓扑空间]{id="math.topology.topological-space"}。
+
+    （1）证明：$X$:term[紧致]{id="math.topology.compact"}，当且仅当对$X$的任意一族:term[闭集]{id="math.topology.closed-set"}$\{F_i\}_{i\in I}$（$I$不是空集），只要其中任意有限个的交都不是空集，整族的交$\bigcap_{i\in I}F_i$就不是空集。
+
+    （2）由此证明：$X$紧致，$F_1\supseteq F_2\supseteq F_3\supseteq\cdots$都是$X$的非空闭集时，$\bigcap_{n=1}^\infty F_n\ne\varnothing$。
+
+    （3）$\R^2$取$d_2$。用第（2）问说明：:term[开球]{id="math.topology.open-ball"}（open ball）$B((0,0),1)$当作$\R^2$的:term[子空间]{id="math.topology.subspace"}，不紧致。
+
+    （4）对照[闭区间套定理](lesson:math.analysis.nested-intervals)第 5 题：要是已经知道闭区间紧致，那道题的结论里，哪一部分由第（2）问立刻得到？哪一部分得不到？
+  hints:
+    - |
+      （1）取补集：一族闭集的交是空集，就是它们的补集并起来是$X$。（2）一个套一个的闭集，有限个的交是哪一个？（3）找一串一个套一个、越来越贴着圆周的闭集。（4）那道题说公共部分恰好是$[\alpha,\beta]$。
+    - |
+      （1）由德摩根律（De Morgan's laws），$X\setminus\bigcap_{i\in I}F_i=\bigcup_{i\in I}(X\setminus F_i)$。（2）${F_{n_1}\cap\dots\cap F_{n_k}}$就是其中下标最大的那一个。（3）$F_n=\{p\in B((0,0),1):d_2(p,(0,0))\ge1-\frac1n\}$（$n\ge2$）。（4）把$[a_1,b_1]$当作$X$，$[a_n,b_n]$是它的非空闭集。
+    - |
+      （1）设$X$紧致，$\{F_i\}_{i\in I}$是一族闭集，任意有限个的交都不空。假如整族的交是空集，由德摩根律，$\bigcup_{i\in I}(X\setminus F_i)=X\setminus\bigcap_{i\in I}F_i=X$，这些:term[开集]{id="math.topology.open-set"}组成:term[开覆盖]{id="math.topology.open-cover"}，有有限子覆盖$X\setminus F_{i_1},\dots,X\setminus F_{i_n}$。再用德摩根律，$F_{i_1}\cap\dots\cap F_{i_n}$是这有限个补集的并的补集，是空集，矛盾。
+
+      反过来，设条件成立，$\{U_i\}_{i\in I}$是$X$的开覆盖。$X$是空集时自然紧致；$X$不空时$I$不是空集。假如挑不出有限个，那么闭集$X\setminus U_i$中任意有限个的交$X\setminus(U_{i_1}\cup\dots\cup U_{i_n})$都不空，由条件，整族的交$X\setminus\bigcup_{i\in I}U_i$不空，和开覆盖矛盾。
+
+      （2）$\{F_n\}$中任意有限个的交，就是其中下标最大的那一个，不空；由第（1）问，整族的交不空。
+
+      （3）$r>0$时，$\{p\in\R^2:d_2(p,(0,0))\ge r\}$在$\R^2$里的补集是开球$B((0,0),r)$，所以它是闭集；$F_n$（$n\ge2$）是它（$r=1-\frac1n$）和$B((0,0),1)$的交，是子空间$B((0,0),1)$的闭集（见[拓扑基与子空间拓扑](lesson:math.topology.bases-subspaces#thm-subspace-topology)）。$F_n$一个套一个，含点$(1-\frac1n,0)$，不空。公共点$p$要对每个$n$都满足$1-\frac1n\le d_2(p,(0,0))<1$，由阿基米德性质，这样的$p$没有；由第（2）问，$B((0,0),1)$不紧致。
+
+      （4）把$X=[a_1,b_1]$当作紧致空间，$[a_n,b_n]$是它的非空闭集，一个套一个，由第（2）问，公共部分不是空集，这正是那道题最后的「特别地」。$\{a_n\}$、$\{b_n\}$收敛，公共部分恰好是$[\alpha,\beta]$，第（2）问都给不出：它只说有公共点，不说公共部分是什么样子。
+  reference: |
+    （1）$X$紧致、$\{F_i\}$任意有限个的交不空而$\bigcap F_i=\varnothing$，则$\{X\setminus F_i\}$是开覆盖，有限子覆盖给出有限个$F_i$的交为空，矛盾。反之，开覆盖$\{U_i\}$若没有有限子覆盖，$\{X\setminus U_i\}$任意有限个的交不空，整族的交不空，即$\bigcup U_i\ne X$，矛盾（$X=\varnothing$时显然）。
+
+    （2）套着的闭集，有限个的交是下标最大的那个，不空，由（1）。
+
+    （3）$F_n=\{p:1-\frac1n\le d_2(p,(0,0))<1\}$（$n\ge2$）是$B((0,0),1)$里的非空闭集，一个套一个，交为空，所以开单位圆盘不紧致。
+
+    （4）$[a_1,b_1]$紧致时，由（2）得$\bigcap[a_n,b_n]\ne\varnothing$（那题的「特别地」）；端点收敛、交恰为$[\alpha,\beta]$要另证。
+
+- id: p6
+  tier: hard
+  statement: |
+    设$X$是:term[拓扑空间]{id="math.topology.topological-space"}。在$X$外添一个点$\infty$，令$X^*=X\cup\{\infty\}$，规定$X^*$的开集是：$X$的全体:term[开集]{id="math.topology.open-set"}，以及全体$X^*\setminus C$，这里$C$取遍$X$中既是:term[闭集]{id="math.topology.closed-set"}、又:term[紧致]{id="math.topology.compact"}的子集。
+
+    （1）证明这样规定的开集组成$X^*$上的:term[拓扑]{id="math.topology.topology"}。
+
+    （2）证明$X^*$紧致。
+
+    （3）$X=\N$取:term[离散拓扑]{id="math.topology.discrete-topology"}时，证明$X^*$与$K=\{0\}\cup\{\frac1n:n\in\N^+\}$（$\R$的:term[子空间]{id="math.topology.subspace"}）:term[同胚]{id="math.topology.homeomorphism"}。
+  hints:
+    - |
+      （1）$X$的开集之间的并、交好办；有$X^*\setminus C$参加的，要用讲解里闭子集的定理，还要看两个紧致集的并紧致不紧致。（2）盖住$\infty$的那个开集是什么样的？（3）离散的$\N$里，哪些子集紧致？
+    - |
+      （1）$(X^*\setminus C_1)\cap(X^*\setminus C_2)=X^*\setminus(C_1\cup C_2)$，一族$X^*\setminus C_i$的并是$X^*\setminus\bigcap C_i$；$U\cup(X^*\setminus C)=X^*\setminus(C\setminus U)$，$U\cap(X^*\setminus C)=U\setminus C$。（2）它是某个$X^*\setminus C$，剩下要盖的只是$C$。（3）紧致的子集就是有限子集；试$\infty\mapsto0$，$n\mapsto\frac1{n+1}$。
+    - |
+      （1）$\varnothing$是$X$的开集；$\varnothing$既闭又紧致，所以$X^*=X^*\setminus\varnothing$也是开集。
+
+      交只要看两个。两个$X$的开集的交是$X$的开集；$(X^*\setminus C_1)\cap(X^*\setminus C_2)=X^*\setminus(C_1\cup C_2)$，$C_1\cup C_2$是闭集，也紧致（一族开集盖住它，就盖住$C_1$、$C_2$，各挑有限个合起来）；$U\cap(X^*\setminus C)=U\cap(X\setminus C)$是$X$的两个开集的交。
+
+      并：一族里只有$X$的开集时，并是$X$的开集。否则其中有$X^*\setminus C_i$（$i\in I$，$I$不空），记$U$为其余各个（$X$的开集）的并，$C=\bigcap_{i\in I}C_i$，整个并就是$U\cup(X^*\setminus C)=X^*\setminus(C\setminus U)$。取定$i_0\in I$，$C\setminus U=C\cap(X\setminus U)$是$X$的闭集，又含于紧致的$C_{i_0}$，于是它是子空间$C_{i_0}$的闭集，由讲解里闭子集的定理，它紧致（子空间的子空间，拓扑不变，见[拓扑基与子空间拓扑](lesson:math.topology.bases-subspaces#thm-subspace-transitive)）。
+
+      （2）设$\{W_j\}_{j\in J}$是$X^*$的开覆盖，$\infty$在某个$W_{j_0}$里，$W_{j_0}$只能是某个$X^*\setminus C$。$C$的点不在$W_{j_0}$里，被别的$W_j$盖住，而每个$W_j\cap X$都是$X$的开集：$X$的开集$U$本身，或者$X\setminus C'$。$C$紧致，其中有限个盖住$C$，再添上$W_{j_0}$，就盖住了$X^*$。
+
+      （3）$\N$的每个子集都是开集，也都是闭集。无限子集$A$不紧致，全体$\{n\}$（$n\in A$）盖住$A$，挑不出有限个；有限子集紧致。所以$X^*$的开集是$\N$的全体子集，和全体$X^*\setminus C$（$C$是$\N$的有限子集）。
+
+      令$h(\infty)=0$，$h(n)=\frac1{n+1}$，$h$是$X^*\to K$的双射。$K$里不含$0$的子集都是开集，因为每个$\{\frac1m\}$都是$K$与一个小开区间的交；含$0$的子集是开集，当且仅当它含有某个$(-\varepsilon,\varepsilon)$里$K$的全部点，也就是只缺有限个$\frac1m$。$h$把$\N$的子集一个对一个地送成$K$里不含$0$的子集，把$X^*\setminus C$一个对一个地送成含$0$、只缺有限个点的子集，所以$h$和$h^{-1}$都把开集送成开集，$h$是同胚。
+  reference: |
+    （1）$\varnothing$、$X^*=X^*\setminus\varnothing$是开集。交：$(X^*\setminus C_1)\cap(X^*\setminus C_2)=X^*\setminus(C_1\cup C_2)$，两个闭紧致集的并闭且紧致；$U\cap(X^*\setminus C)=U\setminus C$开。并：$U\cup\bigcup(X^*\setminus C_i)=X^*\setminus(C\setminus U)$，$C=\bigcap C_i$，$C\setminus U$是$X$的闭集、含于紧致的$C_{i_0}$，是$C_{i_0}$的闭子集，故紧致。
+
+    （2）含$\infty$的成员是$X^*\setminus C$，其余成员与$X$的交是$X$中的开集，盖住紧致的$C$，取有限个，连同$X^*\setminus C$盖住$X^*$。
+
+    （3）离散$\N$的紧致子集就是有限子集，所以$X^*$的开集是$\N$的子集和余有限的含$\infty$的集合；$h(\infty)=0$、$h(n)=\frac1{n+1}$把它们一一对应到$K$的开集（不含$0$的任意子集、含$0$且只缺有限个点的子集），同胚。这就是一点紧化，题里不起名。
+
+- id: p7
+  tier: thinking
+  statement: |
+    把:term[紧致]{id="math.topology.compact"}的定义里「每个:term[开覆盖]{id="math.topology.open-cover"}都有:term[有限子覆盖]{id="math.topology.finite-subcover"}」换成「每一族并起来是$X$的:term[闭集]{id="math.topology.closed-set"}，都有有限个并起来是$X$」。
+
+    （1）$X$是:term[度量空间]{id="math.topology.metric-space"}时，哪些$X$满足这个条件？
+
+    （2）$X$取:term[平凡拓扑]{id="math.topology.trivial-topology"}时呢？$X$是无限集、取:term[余有限拓扑]{id="math.topology.cofinite-topology"}时呢？
+
+    （3）再换成「每一族并起来是$X$的子集，都有有限个并起来是$X$」，哪些:term[拓扑空间]{id="math.topology.topological-space"}满足？
+
+    （4）讲解开头说$\frac1x$在$(0,1)$的每一点附近都有上界，「附近」指的是含这一点的一个:term[开集]{id="math.topology.open-set"}。把这里的开集换成闭集，改说每个$x$都有一个含$x$的闭集，$f$在上面有界：在度量空间里，哪些$f:X\to\R$满足？由此说说，$K=\{0\}\cup\{\frac1n:n\in\N^+\}$紧致，却不满足第（1）问的条件，差在哪里。
+  hints:
+    - |
+      度量空间里每个$\{x\}$都是闭集（见[开集与闭集](lesson:math.topology.open-closed-sets#thm-point-closed)）。平凡拓扑、余有限拓扑的闭集各是哪些？
+    - |
+      （1）（3）用全体$\{x\}$去盖。（2）平凡拓扑里，并起来是$X$的闭集中一定有$X$；无限集上的余有限拓扑里，$\{x\}$是有限集，是闭集。（4）含$x$的闭集可以就是$\{x\}$。
+    - |
+      （1）只有有限的$X$满足。$X$有限时，每一点挑一个含它的集合，就挑出了有限个。$X$无限时，度量空间里每个$\{x\}$都是闭集，全体$\{x\}$并起来是$X$，有限个只盖住有限个点，盖不住$X$。
+
+      （2）平凡拓扑满足：闭集只有$\varnothing$和$X$，$X$不空时，并起来是$X$的一族里一定有$X$，挑它一个就够。$X$是无限集、取余有限拓扑时不满足：每个$\{x\}$是有限集，是闭集，和第（1）问一样盖不住。
+
+      （3）只有有限的$X$满足：$X$无限时，全体$\{x\}$挑不出有限个，不管拓扑是什么。
+
+      （4）所有的$f$都满足：度量空间里$\{x\}$是含$x$的闭集，$f$在上面只取一个值。用闭集说「附近」，可以小到只有这一点，什么也管不住；第（1）问的条件出毛病也在这里，$K$的每个$\{x\}$都是闭集，全体$\{x\}$盖住$K$，挑不出有限个。开集就不一样：$K$里含$0$的开集一定含有某个$(-\varepsilon,\varepsilon)$里$K$的全部点，只漏掉有限个$\frac1n$，讲解里$K$紧致靠的正是这一点。
+  reference: |
+    （1）度量空间：单点是闭集，用全体单点去盖，只有有限集满足；有限集显然满足。
+
+    （2）平凡拓扑满足（闭集只有$\varnothing$、$X$）；无限集上的余有限拓扑不满足（单点是闭集）。
+
+    （3）只有有限集。
+
+    （4）每个$f$都满足（取$\{x\}$）。闭集可以小到一点，「附近」的意思就没了，闭覆盖的条件只剩有限集；开集含$0$就含$K$的一整段尾巴，这正是$K$紧致的原因。
+
+- id: p8
+  tier: thinking
+  statement: |
+    :term[紧致]{id="math.topology.compact"}空间在有些事上像有限集。
+
+    （1）有限集到自己的单射（injective）一定是满射，见[单射、满射与双射](lesson:math.logic-sets.injective-surjective)第 5 题。紧致空间到自己的:term[连续]{id="math.topology.continuous-map"}单射也一定是满射吗？
+
+    （2）设$(X,d)$是紧致的:term[度量空间]{id="math.topology.metric-space"}，$f:X\to X$保持距离：对任意$x,y\in X$，$d(f(x),f(y))=d(x,y)$。证明$f$是满射。提示：假如$x$不在$f(X)$里，先说明$y\mapsto d(x,y)$在$f(X)$上取到最小值$\delta>0$，再看$x$、$f(x)$、$f(f(x))$……两两的距离，最后用半径为$\frac\delta2$的:term[开球]{id="math.topology.open-ball"}去盖$X$。
+
+    （3）设$K_1$、$K_2$是度量空间$X$里两个不相交（disjoint）的非空紧致集。一定有$x_0\in K_1$、$y_0\in K_2$，使$d(x_0,y_0)\le d(x,y)$对任意$x\in K_1$、$y\in K_2$成立吗？
+
+    （4）把第（3）问的$K_2$换成和$K_1$不相交的非空:term[闭集]{id="math.topology.closed-set"}$F$：$d(x,y)$（$x\in K_1$，$y\in F$）的下确界（infimum）还一定大于$0$吗？还一定取得到吗？两个都只是闭集时，下确界可以是$0$，见[连续映射与同胚](lesson:math.topology.continuous-maps)第 5 题（4）。
+  hints:
+    - |
+      （1）在$K=\{0\}\cup\{\frac1n:n\in\N^+\}$上找一个连续的单射，像漏掉一点。（2）$f$连续吗？$f(X)$是什么样的集合？（3）（4）[连续映射与同胚](lesson:math.topology.continuous-maps)第 5 题证过：$A$不空时，$y\mapsto d(y,A)=\inf_{a\in A}d(a,y)$连续；$A$是闭集、$y\notin A$时，$d(y,A)>0$。
+    - |
+      （1）试$0\mapsto0$、$\frac1n\mapsto\frac1{n+1}$。（2）$f$保持距离，当然连续，$f(X)$紧致；记$x_0=x$、$x_{k+1}=f(x_k)$，对$m<n$，反复用保持距离，$d(x_m,x_n)=d(x_0,x_{n-m})$。（3）先让$d(y,K_1)$在$K_2$上取最小值。（4）$d(x,F)$在$K_1$上取最小值；取不取得到，试$\R\setminus\{0\}$里的$K_1=\{1\}$、$F=(-\infty,0)$。
+    - |
+      （1）不一定。$K=\{0\}\cup\{\frac1n:n\in\N^+\}$紧致，令$f(0)=0$，$f(\frac1n)=\frac1{n+1}$，它把$K$映到$K$里，是单射，$1$却不是像。$K$里除$0$外每一点自己是开集，$0$处有$|f(x)|\le|x|$，所以$f$连续。
+
+      （2）$X$是空集时不用证。$f$保持距离，离得近的点送过去还一样近，所以连续，$f(X)$紧致。设$x\notin f(X)$，$g(y)=d(x,y)$由:term[三角不等式]{id="math.topology.triangle-inequality"}（triangle inequality）满足$|g(y)-g(y')|\le d(y,y')$，连续，由讲解的最值定理，它在非空紧致的$f(X)$上取到最小值$\delta=d(x,y_0)$，$y_0\in f(X)$；$y_0\ne x$，所以$\delta>0$。
+
+      记$x_0=x$，$x_{k+1}=f(x_k)$。对$m<n$，反复用保持距离$m$次，$d(x_m,x_n)=d(x_0,x_{n-m})$，而$x_{n-m}$属于$f(X)$，所以$d(x_m,x_n)\ge\delta$，这些点两两不同。全体开球$B(y,\frac\delta2)$（$y\in X$）盖住$X$，有限个就盖住；可同一个开球里两点相距小于$\delta$，每个开球至多装一个$x_k$，有限个开球装不下无穷多个$x_k$，矛盾，所以$f$是满射。
+
+      （3）一定有。记$g(y)=d(y,K_1)$，它连续，在非空紧致的$K_2$上取到最小值，设在$y_0$处。$x\mapsto d(x,y_0)$连续，在$K_1$上取到最小值，设在$x_0$处，于是对任意$x\in K_1$、$y\in K_2$，$d(x_0,y_0)=g(y_0)\le g(y)\le d(x,y)$。$K_1$、$K_2$不相交，所以$x_0\ne y_0$，这个最小的距离大于$0$。
+
+      （4）下确界还大于$0$：$x\in K_1$不在闭集$F$里，所以$d(x,F)>0$。$x\mapsto d(x,F)$连续，在$K_1$上取到最小值$d(x_1,F)>0$，每个$d(x,y)\ge d(x,F)\ge d(x_1,F)$。可不一定取得到：$X=\R\setminus\{0\}$当作$\R$的子空间，$K_1=\{1\}$，$F=(-\infty,0)$在$X$里的补集$(0,+\infty)$是开集，所以$F$是$X$的闭集，而$d(1,y)=1-y>1$对每个$y\in F$成立，下确界$1$取不到。紧致管的正是「最近」取不取得到。
+  reference: |
+    （1）不一定：$K$上$0\mapsto0$、$\frac1n\mapsto\frac1{n+1}$是连续单射，不满。
+
+    （2）等距映射连续，$f(X)$紧致；若$x\notin f(X)$，$d(x,\cdot)$在$f(X)$上取到最小值$\delta>0$。轨道$x_k$两两距离$d(x_m,x_n)=d(x,x_{n-m})\ge\delta$，用半径$\frac\delta2$的开球有限覆盖得矛盾。
+
+    （3）有：$y\mapsto d(y,K_1)$在$K_2$上取到最小值于$y_0$，$d(\cdot,y_0)$在$K_1$上取到最小值于$x_0$；距离为正。
+
+    （4）紧致对闭集：下确界为正（$d(\cdot,F)$在$K_1$上的最小值），但不一定取到：$X=\R\setminus\{0\}$，$K_1=\{1\}$，$F=(-\infty,0)$，下确界$1$取不到。两个闭集时下确界可为$0$（那题第（4）问）。

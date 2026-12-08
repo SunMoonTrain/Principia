@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 246" width="600" height="246" font-size="15">
+  <!-- 三个开球 B(0, 1)，单位长 68：左 d₁ 菱形、中 d₂ 圆盘、右 d∞ 正方形，边线都不取（虚线）；中、右两幅里的细虚线是左邻那一幅的边 -->
+  <!-- 左：d₁ -->
+  <polygon points="173,112 105,44 37,112 105,180" fill-opacity="0.18" stroke-width="1.8" stroke-dasharray="5 4" style="fill: var(--accent, #2563eb); stroke: var(--accent, #2563eb)" />
+  <line x1="17" y1="112" x2="193" y2="112" stroke="currentColor" stroke-width="1.2" />
+  <line x1="105" y1="16" x2="105" y2="200" stroke="currentColor" stroke-width="1.2" />
+  <text x="183" y="129" text-anchor="middle" fill="currentColor" font-size="13">1</text>
+  <text x="115" y="38" text-anchor="middle" fill="currentColor" font-size="13">1</text>
+  <text x="105" y="232" text-anchor="middle" fill="currentColor"><tspan font-style="italic">d</tspan><tspan font-size="11" dy="4">1</tspan><tspan dy="-4">：菱形</tspan></text>
+  <!-- 中：d₂，里面是左边的菱形 -->
+  <circle cx="300" cy="112" r="68" fill-opacity="0.18" stroke-width="1.8" stroke-dasharray="5 4" style="fill: var(--accent, #2563eb); stroke: var(--accent, #2563eb)" />
+  <polygon points="368,112 300,44 232,112 300,180" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.75" stroke-dasharray="3 3" />
+  <line x1="212" y1="112" x2="388" y2="112" stroke="currentColor" stroke-width="1.2" />
+  <line x1="300" y1="16" x2="300" y2="200" stroke="currentColor" stroke-width="1.2" />
+  <text x="378" y="129" text-anchor="middle" fill="currentColor" font-size="13">1</text>
+  <text x="310" y="38" text-anchor="middle" fill="currentColor" font-size="13">1</text>
+  <text x="300" y="232" text-anchor="middle" fill="currentColor"><tspan font-style="italic">d</tspan><tspan font-size="11" dy="4">2</tspan><tspan dy="-4">：圆盘</tspan></text>
+  <!-- 右：d∞，里面是中间的圆 -->
+  <rect x="427" y="44" width="136" height="136" fill-opacity="0.18" stroke-width="1.8" stroke-dasharray="5 4" style="fill: var(--accent, #2563eb); stroke: var(--accent, #2563eb)" />
+  <circle cx="495" cy="112" r="68" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.75" stroke-dasharray="3 3" />
+  <line x1="407" y1="112" x2="583" y2="112" stroke="currentColor" stroke-width="1.2" />
+  <line x1="495" y1="16" x2="495" y2="200" stroke="currentColor" stroke-width="1.2" />
+  <text x="573" y="129" text-anchor="middle" fill="currentColor" font-size="13">1</text>
+  <text x="505" y="38" text-anchor="middle" fill="currentColor" font-size="13">1</text>
+  <text x="495" y="232" text-anchor="middle" fill="currentColor"><tspan font-style="italic">d</tspan><tspan font-size="11" dy="4">∞</tspan><tspan dy="-4">：正方形</tspan></text>
+</svg>

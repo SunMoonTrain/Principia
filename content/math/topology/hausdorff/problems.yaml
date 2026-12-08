@@ -1,0 +1,225 @@
+- id: p1
+  tier: easy
+  statement: |
+    下面每一项都是一个:term[拓扑空间]{id="math.topology.topological-space"}，哪些是:term[豪斯多夫空间]{id="math.topology.hausdorff-space"}？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        $\Q$，当作$\R$的:term[子空间]{id="math.topology.subspace"}（subspace）
+      - |
+        $\{1,2,3\}$，:term[开集]{id="math.topology.open-set"}是$\varnothing$、$\{1\}$、$\{2\}$、$\{1,2\}$、$\{2,3\}$、$\{1,2,3\}$
+      - |
+        $\{1,2,3,4,5\}$，取:term[余有限拓扑]{id="math.topology.cofinite-topology"}
+      - |
+        $\N$，开集是所有不含$0$的子集，以及所有含$0$、补集是有限集的子集
+      - |
+        $\R^2$，开集是所有$U\times\R$，$U$取遍$\R$的开集
+    value: [1, 3, 4]
+  hints:
+    - |
+      看每两个不同的点能不能用不相交的:term[邻域]{id="math.topology.neighborhood"}隔开；讲解说过，换成含它们的开集也一样。:term[度量空间]{id="math.topology.metric-space"}都是豪斯多夫空间。有限集上的余有限拓扑，开集是哪些？
+    - |
+      选项 A 是度量空间。选项 B 看$2$和$3$，选项 E 看$(0,0)$和$(0,1)$：含后一点的开集是不是都含前一点？选项 C 里每个子集的补集都有限。选项 D 里，$0$和$n\ne0$可以试${\N\setminus\{n\}}$和$\{n\}$。
+    - |
+      选项 A：$\Q$配上$|x-y|$是度量空间，是豪斯多夫空间。选项 B：含$3$的开集只有$\{2,3\}$和$\{1,2,3\}$，都含$2$，$2$、$3$隔不开，不是。选项 C：每个子集的补集都有限，余有限拓扑就是:term[离散拓扑]{id="math.topology.discrete-topology"}（discrete topology），$\{x\}$、$\{y\}$隔开不同的$x$、$y$，是。
+
+      选项 D：$m$、$n$是不同的非零自然数时，用$\{m\}$、$\{n\}$隔开；$0$和$n\ne0$用${\N\setminus\{n\}}$、$\{n\}$隔开，前者含$0$、补集$\{n\}$有限，是开集，所以是。选项 E：含$(0,0)$的开集是$U\times\R$，$0\in U$，它也含$(0,1)$，两点隔不开，不是。选 A、C、D。
+  solution: |
+    选项 A：$\Q$配上$|x-y|$是度量空间，度量空间都是豪斯多夫空间。选项 C：有限集的每个子集的补集都有限，余有限拓扑就是离散拓扑，不同的$x$、$y$用$\{x\}$、$\{y\}$隔开。选项 D：不同的非零自然数$m$、$n$用$\{m\}$、$\{n\}$隔开；$0$和$n\ne0$用${\N\setminus\{n\}}$和$\{n\}$隔开，前者含$0$、补集有限，是开集。
+
+    选项 B 不是：含$3$的开集都含$2$。选项 E 不是：含$(0,0)$的开集$U\times\R$都含$(0,1)$，横坐标相同的两点隔不开。选 A、C、D。
+
+- id: p2
+  tier: easy
+  statement: |
+    $X=\{1,2,3,4,5\}$，它的:term[开集]{id="math.topology.open-set"}是$\varnothing$、$\{1\}$、$\{2\}$、$\{1,2\}$、$\{1,2,3\}$、$\{1,2,4\}$、$\{1,2,3,4\}$、$X$，它们组成$X$上的:term[拓扑]{id="math.topology.topology"}。点列$1,2,1,2,\dots$（奇数项是$1$，偶数项是$2$）:term[收敛]{id="math.topology.convergent-sequence"}于$X$中的几个点？
+  answer:
+    type: number
+    value: 3
+    exact: true
+  hints:
+    - |
+      点列收敛于$x$，要$x$的每个:term[邻域]{id="math.topology.neighborhood"}都装得下从某一项起的全部项，只看含$x$的开集就够了。从任何一项起，后面的项里都既有$1$，又有$2$。
+    - |
+      所以点列收敛于$x$，当且仅当含$x$的开集都同时含$1$和$2$。把含每一点的开集列出来。
+    - |
+      含$1$的开集有$\{1\}$，它不含$2$；含$2$的开集有$\{2\}$，它不含$1$，所以点列不收敛于$1$、$2$。含$3$的开集是$\{1,2,3\}$、$\{1,2,3,4\}$、$X$，含$4$的是$\{1,2,4\}$、$\{1,2,3,4\}$、$X$，含$5$的只有$X$，都同时含$1$和$2$。所以点列收敛于$3$、$4$、$5$，一共$3$个点。
+  solution: |
+    从任何一项起，后面的项都既有$1$又有$2$，所以点列收敛于$x$，当且仅当含$x$的开集都同时含$1$和$2$。$\{1\}$、$\{2\}$分别是含$1$、含$2$的开集，各缺一个；含$3$、$4$、$5$的开集都包含$\{1,2\}$。所以极限是$3$、$4$、$5$，一共$3$个，这个空间不是豪斯多夫的。
+
+- id: p3
+  tier: medium
+  statement: |
+    $X=\{1,2,3,4,5\}$，它的:term[开集]{id="math.topology.open-set"}是$\{1\}$、$\{2\}$、$\{1,3\}$、$\{2,4\}$、$\{1,2,5\}$中若干个的并（一个也不取时是$\varnothing$），这些集合组成$X$上的:term[拓扑]{id="math.topology.topology"}。$X$中两个不同的点组成的$10$对里，有几对不能用不相交的:term[邻域]{id="math.topology.neighborhood"}隔开？
+  answer:
+    type: number
+    value: 6
+    exact: true
+  hints:
+    - |
+      邻域都包含含那一点的开集，所以两点隔得开，当且仅当有含$x$的开集和含$y$的开集不相交。含$x$的开集只有有限个，它们的交还是开集。
+    - |
+      把含$x$的开集都交起来，得到含$x$的最小的开集：$1$、$2$、$3$、$4$、$5$依次对应$\{1\}$、$\{2\}$、$\{1,3\}$、$\{2,4\}$、$\{1,2,5\}$。含$x$、含$y$的开集分别包含这两个最小的开集，所以两点隔得开，当且仅当这两个最小的开集不相交。
+    - |
+      最小的开集含$1$的点是$1$、$3$、$5$，含$2$的点是$2$、$4$、$5$；每组里两两配对各有$3$对，没有重复，这$6$对的最小的开集相交，隔不开。剩下的$1$与$2$、$1$与$4$、$2$与$3$、$3$与$4$，最小的开集不相交，隔得开。所以有$6$对隔不开。
+  solution: |
+    含$x$的最小的开集，$x=1,2,3,4,5$时依次是$\{1\}$、$\{2\}$、$\{1,3\}$、$\{2,4\}$、$\{1,2,5\}$，两点隔得开当且仅当它们的最小的开集不相交。相交的是$1$与$3$、$1$与$5$、$3$与$5$（都含$1$），$2$与$4$、$2$与$5$、$4$与$5$（都含$2$），一共$6$对；隔得开的只有$1$与$2$、$1$与$4$、$2$与$3$、$3$与$4$这$4$对。
+
+- id: p4
+  tier: medium
+  statement: |
+    设$X$是任意一个集合，$\mathcal T$、$\mathcal T'$都是$X$上的:term[拓扑]{id="math.topology.topology"}。下面哪些一定成立？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        若$(X,\mathcal T)$是:term[豪斯多夫空间]{id="math.topology.hausdorff-space"}，${\mathcal T\subseteq\mathcal T'}$，则$(X,\mathcal T')$也是豪斯多夫空间
+      - |
+        若$X$至少有两点，并且$(X,\mathcal T)$是豪斯多夫空间，则$\mathcal T$里至少有 4 个:term[开集]{id="math.topology.open-set"}
+      - |
+        若$(X,\mathcal T)$是豪斯多夫空间，则$X$的:term[可数]{id="math.logic-sets.countable-set"}（countable）子集都是它的:term[闭集]{id="math.topology.closed-set"}
+      - |
+        若$(X,\mathcal T)$是豪斯多夫空间，${\mathcal T'\subseteq\mathcal T}$，则$(X,\mathcal T')$也是豪斯多夫空间
+      - |
+        若$(X,\mathcal T)$是豪斯多夫空间，$F$是它的:term[闭集]{id="math.topology.closed-set"}，$F$里的点列$\{x_n\}$:term[收敛]{id="math.topology.convergent-sequence"}于$x$，则${x\in F}$
+    value: [1, 2, 5]
+  hints:
+    - |
+      选项 A、D 比较两个拓扑：开集多了或少了，原来隔开两点的开集还在不在？选项 B 数一数：隔开两点的两个开集，连同$\varnothing$、$X$，会不会有重复的？选项 C 想想$\R$里有没有可数集，里面的点列收敛到集合外面。选项 E 照[度量空间中的收敛](lesson:math.topology.metric-convergence#thm-closed-sequences)里「闭集关得住极限」那一半的证明去想。
+    - |
+      选项 A：$\mathcal T$里隔开两点的开集也在$\mathcal T'$里。选项 B：隔开$x$、$y$的开集$U$、$V$都不空，$U$不含$y$，$V$不含$x$。选项 C：看$\R$里的${\{\frac1n:n\in\N^+\}}$，点列$\frac1n$收敛于$0$。
+
+      选项 D：$X$至少有两点时，取$\mathcal T$为离散拓扑、$\mathcal T'$为:term[平凡拓扑]{id="math.topology.trivial-topology"}。选项 E：$x\notin F$时，$X\setminus F$是含$x$的开集。
+    - |
+      选项 A 成立：$x\ne y$时，$\mathcal T$里有不相交的开集分别含$x$、$y$，它们也在$\mathcal T'$里。选项 B 成立：取$x\ne y$，有不相交的开集$U\ni x$、$V\ni y$。$U$、$V$都不空；$y\notin U$，$x\notin V$，所以它们都不是$X$，也不相等，连同$\varnothing$、$X$是 4 个不同的开集。选项 E 成立：假如$x\notin F$，$X\setminus F$是含$x$的开集，从某一项起$x_n$都在里面，和$x_n\in F$矛盾；这一条对任何拓扑空间都成立。
+
+      选项 C 不成立：$\R$是度量空间，是豪斯多夫的；${\{\frac1n:n\in\N^+\}}$的元素排成$1,\frac12,\frac13,\dots$，不重复、不遗漏，是可数集，点列$\frac1n$却收敛于不在其中的$0$，由选项 E，它不是闭集。选项 D 不成立：$X=\{1,2\}$，$\mathcal T$取离散拓扑，$\mathcal T'$取平凡拓扑，前者是豪斯多夫的，后者不是。选 A、B、E。
+  solution: |
+    选项 A：隔开两点的$\mathcal T$的开集也是$\mathcal T'$的开集。选项 B：隔开两点$x$、$y$的开集$U$、$V$都不空，$U$不含$y$，$V$不含$x$，所以都不是$X$，也不相等，连同$\varnothing$、$X$就有 4 个不同的开集。选项 E：假如$x\notin F$，开集$X\setminus F$含$x$，从某一项起装得下$x_n$，和$x_n\in F$矛盾；这一条不用豪斯多夫也成立。
+
+    选项 C：$\R$是豪斯多夫的，它的可数子集${\{\frac1n:n\in\N^+\}}$不含点列$\frac1n$的极限$0$，由选项 E 不是闭集。选项 D：$\{1,2\}$上的离散拓扑包含平凡拓扑，前者是豪斯多夫的，后者不是。选 A、B、E。
+
+- id: p5
+  tier: hard
+  statement: |
+    设$X$是:term[豪斯多夫空间]{id="math.topology.hausdorff-space"}。
+
+    （1）设$A\subseteq X$，$A$取:term[子空间拓扑]{id="math.topology.subspace-topology"}（subspace topology）：$A$的开集是全体$U\cap A$，$U$取遍$X$的开集，见[拓扑基与子空间拓扑](lesson:math.topology.bases-subspaces#def-subspace-topology)。证明$A$也是豪斯多夫空间。
+
+    （2）设$x_1,\dots,x_n$是$X$中$n$个不同的点，$n\ge2$。证明有$X$的开集$U_1,\dots,U_n$，使每个$U_i$含$x_i$，并且这$n$个开集两两不相交（pairwise disjoint）。
+
+    （3）由此证明：$X$的有限子集取子空间拓扑时，它的每个子集都是开集，也就是说，它的子空间拓扑是:term[离散拓扑]{id="math.topology.discrete-topology"}（discrete topology）。
+  hints:
+    - |
+      （1）讲解说过，隔开两点时，邻域换成开集也一样。（2）先对每一对$i\ne j$把$x_i$、$x_j$隔开，再把含$x_i$的那些开集交起来。（3）用第（2）问的$U_i$，看它和这个有限子集的交。
+    - |
+      （1）$x\ne y$都在$A$里时，取$X$里不相交的开集$U\ni x$、$V\ni y$，$U\cap A$、$V\cap A$都是$A$的开集。（2）对$j\ne i$，取不相交的开集$U_{ij}\ni x_i$、$U_{ji}\ni x_j$，令$U_i$是$n-1$个开集$U_{ij}$（$j\ne i$）的交。（3）设有限子集是$\{x_1,\dots,x_n\}$，$U_i$里没有别的$x_j$。
+    - |
+      （1）设$x\ne y$都属于$A$。$X$是豪斯多夫的，有$X$的不相交的开集$U\ni x$、$V\ni y$。$U\cap A$、$V\cap A$是$A$的开集，分别含$x$、$y$，又分别含于$U$、$V$，也不相交。所以$A$是豪斯多夫的。
+
+      （2）对每一对$i\ne j$，取$X$的不相交的开集$U_{ij}\ni x_i$、$U_{ji}\ni x_j$。令$U_i=\bigcap_{j\ne i}U_{ij}$，它是$n-1$个开集的交，是含$x_i$的开集。$i\ne j$时，$U_i\subseteq U_{ij}$，$U_j\subseteq U_{ji}$，而$U_{ij}\cap U_{ji}=\varnothing$，所以$U_i\cap U_j=\varnothing$。
+
+      （3）设$A=\{x_1,\dots,x_n\}$是$X$的有限子集，$x_i$两两不同。$n\le1$时，$A$的子集只有$\varnothing$和$A$，都是开集。$n\ge2$时取第（2）问的$U_i$：$j\ne i$时$x_j\in U_j$，而$U_j$与$U_i$不相交，所以$x_j\notin U_i$，于是$U_i\cap A=\{x_i\}$，$\{x_i\}$是$A$的开集。$A$的每个子集都是一些$\{x_i\}$的并，所以都是开集，子空间拓扑是离散拓扑。
+  reference: |
+    （1）不相交的开集$U\ni x$、$V\ni y$在$A$上的交$U\cap A$、$V\cap A$是$A$里不相交的开集。
+
+    （2）对每对$i\ne j$取不相交的$U_{ij}\ni x_i$、$U_{ji}\ni x_j$，$U_i=\bigcap_{j\ne i}U_{ij}$（有限交，开）；$U_i\cap U_j\subseteq U_{ij}\cap U_{ji}=\varnothing$。
+
+    （3）$U_i\cap A=\{x_i\}$，单点在$A$里开，所以每个子集开；$n\le1$平凡。常见漏洞：（2）只两两隔开而没取交，或取了无穷多个开集的交；（3）漏了$U_i$不含别的$x_j$的理由。
+
+- id: p6
+  tier: hard
+  statement: |
+    说映射（map）$f:X\to Y$:term[连续]{id="math.topology.continuous-map"}（continuous），指$Y$的每个:term[开集]{id="math.topology.open-set"}$V$的原像（preimage）$f^{-1}(V)=\{x\in X:f(x)\in V\}$都是$X$的开集，见[连续映射与同胚](lesson:math.topology.continuous-maps#def-continuous-map)。
+
+    （1）设$X$、$Y$是:term[拓扑空间]{id="math.topology.topological-space"}，$Y$是:term[豪斯多夫空间]{id="math.topology.hausdorff-space"}，$f,g:X\to Y$都连续。证明$\{x\in X:f(x)=g(x)\}$是$X$的:term[闭集]{id="math.topology.closed-set"}。
+
+    （2）由此证明：连续函数$f,g:\R\to\R$在$\Q$上处处相等，就处处相等。实函数的连续和这里说的连续是一回事，见[连续函数的严格定义](lesson:math.analysis.continuity)第 8 题。
+
+    （3）$Y$取例 2 的空间。令$f(x)=g(x)=x$（$x\ne0$），$f(0)=0_1$，$g(0)=0_2$。证明$f$、$g$都是$\R\to Y$的连续映射，它们只在$0$处不相等。这说明第（1）问的哪个条件少不了？
+  hints:
+    - |
+      （1）证补集是开集：$f(x)\ne g(x)$时，用$Y$是豪斯多夫的，把$f(x)$、$g(x)$隔开。（2）$\Q$的闭包（closure）是包含$\Q$的最小的闭集，见[闭包、内部与边界](lesson:math.topology.closure-interior)例 1。（3）逐个看$Y$的开集$V$的原像，分$V$含不含$0_1$讨论。
+    - |
+      （1）取$Y$的不相交的开集$V\ni f(x)$、$W\ni g(x)$，看$f^{-1}(V)\cap g^{-1}(W)$。（2）$\{x:f(x)=g(x)\}$是包含$\Q$的闭集，而$\overline\Q=\R$。（3）$t\ne0$属于原像时，看$t$附近不含$0$的一小段；$V$含$0_1$时，它包含某个$I_\varepsilon$，原像就包含$(-\varepsilon,\varepsilon)$。
+    - |
+      （1）记$E=\{x\in X:f(x)=g(x)\}$，证$X\setminus E$是开集。设$f(x)\ne g(x)$，$Y$是豪斯多夫的，有不相交的开集$V\ni f(x)$、$W\ni g(x)$。$O=f^{-1}(V)\cap g^{-1}(W)$是两个开集的交，是含$x$的开集；$z\in O$时$f(z)\in V$、$g(z)\in W$，所以$f(z)\ne g(z)$，$O\subseteq X\setminus E$。于是$X\setminus E$是它每一点的邻域，是开集，$E$是闭集。
+
+      （2）由[连续函数的严格定义](lesson:math.analysis.continuity)第 8 题，$f$、$g$在这里的意义下连续；$\R$是度量空间，是豪斯多夫的。由第（1）问，$E=\{x:f(x)=g(x)\}$是闭集，它包含$\Q$，所以包含$\Q$的闭包。由[闭包、内部与边界](lesson:math.topology.closure-interior)例 1，$\overline\Q=\R$，所以$E=\R$。
+
+      （3）设$V$是$Y$的开集，$t\in f^{-1}(V)$。$t\ne0$时$f(t)=t\in V$，有$\varepsilon>0$使$(t-\varepsilon,t+\varepsilon)$里的非零实数都在$V$里，把$\varepsilon$换成不超过$|t|$的数也行，这时这一段不含$0$，整个在$f^{-1}(V)$里。$t=0$时$0_1\in V$，有$\varepsilon>0$使$I_\varepsilon\subseteq V$，于是$(-\varepsilon,\varepsilon)\subseteq f^{-1}(V)$。所以$f^{-1}(V)$是开集，$f$连续；$g$同理，$0_1$换成$0_2$。
+
+      $f(0)=0_1\ne0_2=g(0)$，别处$f$、$g$都相等，所以$\{x:f(x)=g(x)\}=\R\setminus\{0\}$，不是闭集。$Y$不是豪斯多夫的，可见第（1）问里「$Y$是豪斯多夫的」少不了。把$x$当作时间，$f$、$g$是两种运动，时间小于$0$时一样，到$0$时却在不同的点：这样的空间里，过去定不下现在。
+  reference: |
+    （1）$f(x)\ne g(x)$时取不相交开集$V\ni f(x)$、$W\ni g(x)$，$f^{-1}(V)\cap g^{-1}(W)$是含$x$的开集，其上$f\ne g$；补集开，$E$闭。
+
+    （2）$\R$豪斯多夫；$E\supseteq\Q$且闭，故$E\supseteq\overline\Q=\R$（`closure-interior` 例 1）。实函数连续与开集原像开等价（`continuity` 第 8 题）。
+
+    （3）$f^{-1}(V)$：非零点处取不含$0$的一小段；$0\in f^{-1}(V)$即$0_1\in V$，含某$I_\varepsilon$，原像含$(-\varepsilon,\varepsilon)$。$\{f=g\}=\R\setminus\{0\}$不闭，豪斯多夫不可少。常见漏洞：（1）没说明$f^{-1}(V)\cap g^{-1}(W)$上$f\ne g$；（3）漏了非零点附近要避开$0$。
+
+- id: p7
+  tier: thinking
+  statement: |
+    「每个点列至多有一个:term[极限]{id="math.topology.sequence-limit"}」，能不能推出空间是:term[豪斯多夫空间]{id="math.topology.hausdorff-space"}？在$\R$上取这样的拓扑：开集是$\varnothing$和所有补集至多可数（at most countable）的子集。它确实是拓扑，验证和[拓扑空间](lesson:math.topology.topological-spaces#thm-cofinite-topology)里的余有限拓扑一样，有限换成至多可数。
+
+    可以直接用：至多可数集的子集至多可数，一列数$x_1,x_2,x_3,\dots$组成的集合至多可数（见[可数集的子集与有理数集](lesson:math.logic-sets.countable-subsets#thm-injection-countable)）；由此，两个至多可数集的并至多可数：都不空时，把两个集合各排成一列，有限集就重复着排，照[两个可数集的并](lesson:math.logic-sets.countable-subsets#thm-union-countable)的证法轮流取，并集就是一列数组成的集合。$\R$不是至多可数集（见[不可数集与对角线论证](lesson:math.logic-sets.uncountable-sets#thm-reals-uncountable)）。
+
+    （1）证明：在这个拓扑里，$x_n\to x$当且仅当从某一项起$x_n=x$。由此说明每个点列至多有一个极限。
+
+    （2）证明这个空间不是豪斯多夫的。
+
+    （3）$\R\setminus\{0\}$里的点列收敛时，极限在不在$\R\setminus\{0\}$里？$\R\setminus\{0\}$是:term[闭集]{id="math.topology.closed-set"}吗？[度量空间中的收敛](lesson:math.topology.metric-convergence#thm-closed-sequences)用点列刻画闭集的定理，在这里还成立吗？由此说说，在一般的拓扑空间里，点列少了什么本事。
+  hints:
+    - |
+      （1）$x_n\to x$时，看$\{x_n:x_n\ne x\}$这个集合：它的补集是不是含$x$的开集？（2）两个非空开集要是不相交，它们的补集并起来是什么？（3）$\R\setminus\{0\}$的补集$\{0\}$是开集吗？
+    - |
+      （1）$\{x_n:x_n\ne x\}$含于$\{x_1,x_2,x_3,\dots\}$，至多可数，所以$\R\setminus\{x_n:x_n\ne x\}$是含$x$的开集。（2）补集的并是整个$\R$，可它至多可数。（3）$\R\setminus\{0\}$里收敛的点列从某一项起是常数，这个常数不是$0$；可$\{0\}$的补集不是至多可数集。
+    - |
+      （1）从某一项起$x_n=x$时，含$x$的开集都装得下从这一项起的全部项，$x_n\to x$。反过来，设$x_n\to x$，令$S=\{x_n:x_n\ne x\}$。$S$含于$\{x_1,x_2,x_3,\dots\}$，至多可数，所以$\R\setminus S$是开集，它含$x$；于是从某一项起$x_n\in\R\setminus S$，也就是$x_n=x$。$x_n\to x$又$x_n\to y$时，从某一项起$x_n=x$，也从某一项起$x_n=y$，所以$x=y$。
+
+      （2）设$U$、$V$是两个非空开集，它们的补集都至多可数。假如$U\cap V=\varnothing$，$\R=(\R\setminus U)\cup(\R\setminus V)$就至多可数，矛盾。所以任意两个非空开集都相交，任何两点的邻域都相交，这个空间不是豪斯多夫的：每个点列至多有一个极限，推不出豪斯多夫。
+
+      （3）$\R\setminus\{0\}$里的点列收敛于$x$时，从某一项起$x_n=x$，所以$x\ne0$，极限在$\R\setminus\{0\}$里。可$\R\setminus\{0\}$不是至多可数集（否则加上$0$，$\R$也至多可数），所以$\{0\}$不是开集，$\R\setminus\{0\}$不是闭集；闭集只有$\R$和至多可数集，$\R\setminus\{0\}$的闭包是$\R$。那个定理的反方向（收敛点列的极限都在$F$里，$F$就是闭集）在这里不成立：收敛的点列一个也跑不出$\R\setminus\{0\}$，它却不是闭集。点列太少，看不出$0$紧挨着$\R\setminus\{0\}$，在一般的拓扑空间里，单靠点列判断不了闭集和闭包。
+  reference: |
+    余可数拓扑（这里不起名）。（1）$S=\{x_n:x_n\ne x\}$至多可数，$\R\setminus S$是含$x$的开集，故尾项都等于$x$；极限唯一随之得到。
+
+    （2）两个非空开集的补集都至多可数，并不能是$\R$，所以总相交；不豪斯多夫。于是「点列极限唯一」推不出豪斯多夫。
+
+    （3）$\R\setminus\{0\}$对点列极限封闭，却不是闭集（闭包是$\R$）。度量空间里闭集可由点列刻画，这里不行：点列不足以描述拓扑（要用网或滤子，不必提）。
+
+- id: p8
+  tier: thinking
+  statement: |
+    这一节出现了三个条件：豪斯多夫；「极限唯一」，即每个点列至多有一个:term[极限]{id="math.topology.sequence-limit"}；$T_1$，即每个$\{x\}$都是:term[闭集]{id="math.topology.closed-set"}。讲解证了豪斯多夫推出极限唯一，也推出$T_1$。
+
+    （1）证明极限唯一推出$T_1$。
+
+    （2）在讲解和第 7 题里各找一个例子，说明$T_1$推不出极限唯一，极限唯一推不出豪斯多夫。
+
+    （3）设:term[拓扑空间]{id="math.topology.topological-space"}$X$的每一点$x$都有一列含$x$的:term[开集]{id="math.topology.open-set"}$V_1\supseteq V_2\supseteq V_3\supseteq\cdots$，$x$的每个:term[邻域]{id="math.topology.neighborhood"}都包含其中某一个；:term[度量空间]{id="math.topology.metric-space"}就是这样，取$V_k=B(x,\frac1k)$。证明：这时极限唯一推出豪斯多夫。
+
+    （4）第 7 题的空间里，每一点都有第（3）问那样的一列开集吗？说出理由。由此说说，用点列来判断两点隔不隔得开，在什么样的空间里靠得住。
+  hints:
+    - |
+      （1）假如$\{x\}$不是闭集，它的闭包里有别的点$y$，看常数点列$x,x,x,\dots$。（2）讲解里$\N$上的余有限拓扑有一个点列收敛于每一点。（3）两点隔不开时，$x$的每个$V_k$都和$y$的那一列里同一个$k$的开集相交，从交里各取一点。（4）第 7 题的空间满足极限唯一，却不是豪斯多夫的。
+    - |
+      （1）由[闭包、内部与边界](lesson:math.topology.closure-interior#thm-closure-neighborhood)，$y$的每个邻域都与$\{x\}$相交，即都含$x$。（2）第 7 题的空间每个点列至多有一个极限，却不是豪斯多夫的。（3）记$y$的那一列为$W_k$，取$z_k\in V_k\cap W_k$，证$z_k\to x$，也$z_k\to y$。（4）用第（3）问反过来推。
+    - |
+      （1）设每个点列至多有一个极限，$x\in X$。假如$\{x\}$不是闭集，它的闭包里有$y\ne x$，由[闭包、内部与边界](lesson:math.topology.closure-interior#thm-closure-neighborhood)，$y$的每个邻域都与$\{x\}$相交，即都含$x$。于是常数点列$x,x,x,\dots$收敛于$y$，它又收敛于$x$，有两个极限，矛盾。所以$\{x\}$是闭集。
+
+      （2）讲解里$\N$上的余有限拓扑，有限集都是闭集，是$T_1$的，点列$x_n=n$却收敛于每一点，所以$T_1$推不出极限唯一。第 7 题的空间每个点列至多有一个极限，却不是豪斯多夫的，所以极限唯一推不出豪斯多夫。
+
+      （3）设每个点列至多有一个极限，$x\ne y$，$x$、$y$各有这样的一列开集$V_k$、$W_k$。假如每个$k$都有$V_k\cap W_k\ne\varnothing$，就取$z_k\in V_k\cap W_k$；$x$的每个邻域都包含某个$V_K$，$k\ge K$时$z_k\in V_k\subseteq V_K$，所以$z_k\to x$，同理$z_k\to y$，有两个极限，矛盾。所以有某个$k$使$V_k\cap W_k=\varnothing$，这两个开集就隔开了$x$、$y$。所以$X$是豪斯多夫的。
+
+      （4）不是每一点都有。第 7 题的空间每个点列至多有一个极限，要是每一点都有这样的一列开集，由第（3）问它就是豪斯多夫的，可它不是。在每一点都有这样一列开集的空间里（度量空间就是），点列靠得住：两点隔不开，就有一个点列同时收敛于它们，所以查极限唯一就够了。一般的拓扑空间里，邻域可能多到一列开集管不过来，点列就看不出两点隔不隔得开。
+  reference: |
+    （1）$y\in\overline{\{x\}}$、$y\ne x$时常数点列$x$收敛于$x$和$y$，与极限唯一矛盾；所以$T_1$。
+
+    （2）$T_1$不推极限唯一：无限集上的余有限拓扑（讲解，$x_n=n$）。极限唯一不推豪斯多夫：第 7 题的余可数拓扑。
+
+    （3）第一可数（这里不起名）加极限唯一推出豪斯多夫：隔不开时取$z_k\in V_k\cap W_k$，同时收敛于$x$、$y$（取$z_k$用到可数选择，不必提）。
+
+    （4）第 7 题的空间不满足（3）的条件（由（3）和第 7 题反推）。点列在第一可数空间（如度量空间）里够用，一般空间里不够。

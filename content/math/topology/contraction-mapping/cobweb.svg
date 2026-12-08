@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 336" width="600" height="336" font-size="15">
+  <!-- 蛛网图：曲线 y = cos x，直线 y = x，折线从 x₀ = 0 出发，竖直走到曲线、水平走到直线，共 7 圈；两轴等比例，单位长 250，原点在 (100, 300) -->
+  <line x1="80" y1="300" x2="500" y2="300" stroke="currentColor" stroke-width="1.2" />
+  <line x1="100" y1="316" x2="100" y2="20" stroke="currentColor" stroke-width="1.2" />
+  <path d="M 100 50 L 110 50.2 L 120 50.8 L 130 51.8 L 140 53.19 L 150 54.98 L 160 57.17 L 170 59.74 L 180 62.69 L 190 66.03 L 200 69.73 L 210 73.81 L 220 78.25 L 230 83.05 L 240 88.19 L 250 93.67 L 260 99.48 L 270 105.61 L 280 112.05 L 290 118.79 L 300 125.82 L 310 133.13 L 320 140.71 L 330 148.54 L 340 156.62 L 350 164.92 L 360 173.44 L 370 182.17 L 380 191.08 L 390 200.17 L 400 209.41 L 410 218.8 L 420 228.32 L 430 237.96 L 440 247.69 L 450 257.51" fill="none" stroke="currentColor" stroke-width="2" />
+  <line x1="100" y1="300" x2="380" y2="20" stroke="currentColor" stroke-width="1.6" />
+  <path d="M 100 300 L 100 50 L 350 50 L 350 164.92 L 235.08 164.92 L 235.08 85.61 L 314.39 85.61 L 314.39 136.43 L 263.57 136.43 L 263.57 101.63 L 298.37 101.63 L 298.37 124.66 L 275.34 124.66 L 275.34 109.01 L 290.99 109.01" fill="none" stroke-width="1.8" style="stroke: var(--accent, #2563eb)" />
+  <line x1="350" y1="164.92" x2="350" y2="300" stroke-width="1" stroke-dasharray="3 4" style="stroke: var(--muted, #6b7280)" />
+  <line x1="235.08" y1="164.92" x2="235.08" y2="300" stroke-width="1" stroke-dasharray="3 4" style="stroke: var(--muted, #6b7280)" />
+  <line x1="284.77" y1="119.23" x2="284.77" y2="300" stroke-width="1" stroke-dasharray="3 4" style="stroke: var(--muted, #6b7280)" />
+  <circle cx="284.77" cy="115.23" r="3.2" fill="currentColor" />
+  <text x="116" y="322" text-anchor="middle" fill="currentColor"><tspan font-style="italic">x</tspan><tspan font-size="11" dy="4">0</tspan></text>
+  <text x="235.08" y="322" text-anchor="middle" fill="currentColor"><tspan font-style="italic">x</tspan><tspan font-size="11" dy="4">2</tspan></text>
+  <text x="284.77" y="322" text-anchor="middle" fill="currentColor"><tspan font-style="italic">x</tspan><tspan font-size="12" dy="-5">*</tspan></text>
+  <text x="350" y="322" text-anchor="middle" fill="currentColor"><tspan font-style="italic">x</tspan><tspan font-size="11" dy="4">1</tspan></text>
+  <text x="458" y="245.51" text-anchor="start" fill="currentColor" font-size="14"><tspan font-style="italic">y</tspan> = cos <tspan font-style="italic">x</tspan></text>
+  <text x="388" y="30" text-anchor="start" fill="currentColor" font-size="14"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">x</tspan></text>
+</svg>

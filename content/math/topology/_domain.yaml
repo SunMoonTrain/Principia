@@ -19,4 +19,319 @@ macros:
     \mathbb{C}
   \dd: |
     \mathop{}\!\mathrm{d}
-glossary: []
+glossary:
+  - id: math.topology.metric
+    zh: |
+      度量
+    en: |
+      metric
+    brief: |
+      给集合$X$的任意两点规定的距离$d(x,y)$：非负，$d(x,y)=0$当且仅当$x=y$；$d(x,y)=d(y,x)$；$d(x,z)\le d(x,y)+d(y,z)$。
+    definedIn: math.topology.metric-spaces
+    anchor: def-metric
+  - id: math.topology.metric-space
+    zh: |
+      度量空间
+    en: |
+      metric space
+    brief: |
+      集合$X$连同它上面的一个度量$d$，记作$(X,d)$。
+    definedIn: math.topology.metric-spaces
+    anchor: def-metric
+  - id: math.topology.triangle-inequality
+    zh: |
+      三角不等式
+    en: |
+      triangle inequality
+    brief: |
+      对任意三点，距离$d$满足$d(x,z)\le d(x,y)+d(y,z)$，即绕道不会更近；它是度量的第三条公理。
+    definedIn: math.topology.metric-spaces
+    anchor: def-metric
+  - id: math.topology.euclidean-metric
+    zh: |
+      欧几里得度量
+    en: |
+      Euclidean metric
+    brief: |
+      $\R^n$上照勾股定理算出的度量$d_2(x,y)=\sqrt{\sum_{i=1}^n(x_i-y_i)^2}$。
+    definedIn: math.topology.metric-spaces
+    anchor: def-euclidean-metric
+  - id: math.topology.discrete-metric
+    zh: |
+      离散度量
+    en: |
+      discrete metric
+    brief: |
+      任何集合上都有的度量：不同的两点距离是$1$，同一点的距离是$0$。
+    definedIn: math.topology.metric-spaces
+    anchor: def-discrete-metric
+  - id: math.topology.sup-metric
+    zh: |
+      上确界度量
+    en: |
+      sup metric
+    brief: |
+      非空集合$S$上像集有上界也有下界的实函数之间的度量，$d_\infty(f,g)=\sup_{x\in S}|f(x)-g(x)|$。
+    definedIn: math.topology.metric-spaces
+    anchor: def-sup-metric
+  - id: math.topology.subspace
+    zh: |
+      子空间
+    en: |
+      subspace
+    brief: |
+      度量空间的子集，照用原来的距离，就成了一个度量空间，叫作原空间的子空间。拓扑空间的子集配上子空间拓扑，也叫子空间。
+    definedIn: math.topology.metric-spaces
+    anchor: def-subspace
+  - id: math.topology.open-ball
+    zh: |
+      开球
+    en: |
+      open ball
+    brief: |
+      度量空间里到$x$的距离小于$r$（$r>0$）的点组成的集合，记作$B(x,r)$。
+    definedIn: math.topology.metric-spaces
+    anchor: def-open-ball
+  - id: math.topology.open-set
+    zh: |
+      开集
+    en: |
+      open set
+    brief: |
+      度量空间的子集，它的每一点都有一个$\varepsilon>0$，使离这点不到$\varepsilon$的点都在这个子集里。一般的拓扑空间里，指拓扑中的集合。
+    definedIn: math.topology.open-closed-sets
+    anchor: def-open-set
+  - id: math.topology.closed-set
+    zh: |
+      闭集
+    en: |
+      closed set
+    brief: |
+      补集是开集的子集：$X$的子集$F$，当$X\setminus F$是开集时，叫作$X$的闭集。
+    definedIn: math.topology.open-closed-sets
+    anchor: def-closed-set
+  - id: math.topology.sequence-limit
+    zh: |
+      点列的极限
+    en: |
+      limit of a sequence
+    brief: |
+      度量空间$X$里，点列$\{x_n\}$到点$x$的距离$d(x_n,x)$趋于$0$时，$x$叫作它的极限，记作$x_n\to x$；拓扑空间里改说$x$的每个邻域都装得下从某项起的全部项。
+    definedIn: math.topology.metric-convergence
+    anchor: def-sequence-limit
+  - id: math.topology.convergent-sequence
+    zh: |
+      收敛点列
+    en: |
+      convergent sequence
+    brief: |
+      有极限的点列；点列$\{x_n\}$有极限$x$时，说它收敛于$x$。
+    definedIn: math.topology.metric-convergence
+    anchor: def-sequence-limit
+  - id: math.topology.topology
+    zh: |
+      拓扑
+    en: |
+      topology
+    brief: |
+      集合$X$上的拓扑由$X$的一些子集组成：含$\varnothing$和$X$，其中任意多个集合的并、有限个集合的交都仍在里面。
+    definedIn: math.topology.topological-spaces
+    anchor: def-topology
+  - id: math.topology.topological-space
+    zh: |
+      拓扑空间
+    en: |
+      topological space
+    brief: |
+      集合$X$连同它上面的一个拓扑；拓扑里的集合叫作$X$的开集。
+    definedIn: math.topology.topological-spaces
+    anchor: def-topology
+  - id: math.topology.metric-topology
+    zh: |
+      度量拓扑
+    en: |
+      metric topology
+    brief: |
+      度量空间$(X,d)$的全体开集组成的拓扑，也说这个拓扑来自$d$。
+    definedIn: math.topology.topological-spaces
+    anchor: def-metric-topology
+  - id: math.topology.standard-topology
+    zh: |
+      标准拓扑
+    en: |
+      standard topology
+    brief: |
+      $\R^n$上由欧几里得度量$d_2$得到的度量拓扑，也叫通常拓扑。
+    definedIn: math.topology.topological-spaces
+    anchor: def-metric-topology
+  - id: math.topology.discrete-topology
+    zh: |
+      离散拓扑
+    en: |
+      discrete topology
+    brief: |
+      集合$X$的全体子集组成的拓扑：每个子集都是开集，也都是闭集。
+    definedIn: math.topology.topological-spaces
+    anchor: def-discrete-topology
+  - id: math.topology.trivial-topology
+    zh: |
+      平凡拓扑
+    en: |
+      trivial topology, indiscrete topology
+    brief: |
+      集合$X$上只由$\varnothing$和$X$组成的拓扑，也叫密着拓扑。
+    definedIn: math.topology.topological-spaces
+    anchor: def-trivial-topology
+  - id: math.topology.cofinite-topology
+    zh: |
+      余有限拓扑
+    en: |
+      cofinite topology
+    brief: |
+      集合$X$上由$\varnothing$和所有补集是有限集的子集组成的拓扑，也叫有限补拓扑。
+    definedIn: math.topology.topological-spaces
+    anchor: def-cofinite-topology
+  - id: math.topology.cauchy-sequence
+    zh: |
+      柯西列
+    en: |
+      Cauchy sequence
+    brief: |
+      度量空间里的点列$\{x_n\}$：任给$\varepsilon>0$，从某一项起任意两项的距离$d(x_m,x_n)$都小于$\varepsilon$。
+    definedIn: math.topology.complete-metric-spaces
+    anchor: def-cauchy-sequence
+  - id: math.topology.complete-metric-space
+    zh: |
+      完备度量空间
+    en: |
+      complete metric space
+    brief: |
+      每个柯西列都在其中收敛的度量空间，也说它是完备的。
+    definedIn: math.topology.complete-metric-spaces
+    anchor: def-complete
+  - id: math.topology.basis
+    zh: |
+      拓扑基
+    en: |
+      basis
+    brief: |
+      盖住集合$X$的一族子集，任意两个成员的交里，每一点都有成员含它、又含于交；一些成员的并全体（含$\varnothing$）组成拓扑。
+    definedIn: math.topology.bases-subspaces
+    anchor: def-basis
+  - id: math.topology.subspace-topology
+    zh: |
+      子空间拓扑
+    en: |
+      subspace topology
+    brief: |
+      拓扑空间$X$的子集$A$上的拓扑，由全体$U\cap A$组成，$U$取遍$X$的开集。
+    definedIn: math.topology.bases-subspaces
+    anchor: def-subspace-topology
+  - id: math.topology.continuous-map
+    zh: |
+      连续映射
+    en: |
+      continuous map
+    brief: |
+      拓扑空间之间的映射$f:X\to Y$，使$Y$的每个开集的原像都是$X$的开集；也说$f$连续。
+    definedIn: math.topology.continuous-maps
+    anchor: def-continuous-map
+  - id: math.topology.homeomorphism
+    zh: |
+      同胚
+    en: |
+      homeomorphism
+    brief: |
+      拓扑空间之间的双射，它和它的逆映射都连续；有这样的映射时，说两个空间同胚。
+    definedIn: math.topology.continuous-maps
+    anchor: def-homeomorphism
+  - id: math.topology.topological-property
+    zh: |
+      拓扑性质
+    en: |
+      topological property
+    brief: |
+      一条性质，只要一个拓扑空间有它，与这个空间同胚的空间就都有它。
+    definedIn: math.topology.continuous-maps
+    anchor: def-topological-property
+  - id: math.topology.neighborhood
+    zh: |
+      邻域
+    en: |
+      neighborhood
+    brief: |
+      拓扑空间里，包含某个含$x$的开集的集合叫作$x$的邻域；它自己不必是开集。
+    definedIn: math.topology.closure-interior
+    anchor: def-neighborhood
+  - id: math.topology.closure
+    zh: |
+      闭包
+    en: |
+      closure
+    brief: |
+      拓扑空间$X$的子集$A$的闭包：包含$A$的所有闭集的交，即包含$A$的最小闭集，记作$\overline A$。
+    definedIn: math.topology.closure-interior
+    anchor: def-closure
+  - id: math.topology.hausdorff-space
+    zh: |
+      豪斯多夫空间
+    en: |
+      Hausdorff space
+    brief: |
+      任意两个不同的点都有不相交的邻域的拓扑空间，也叫$T_2$空间；度量空间都是豪斯多夫空间。
+    definedIn: math.topology.hausdorff
+    anchor: def-hausdorff-space
+  - id: math.topology.contraction-mapping
+    zh: |
+      压缩映射
+    en: |
+      contraction mapping
+    brief: |
+      度量空间$(X,d)$到自己的映射$f$：有常数$\alpha$，$0\le\alpha<1$，使任意$x,y\in X$都有$d(f(x),f(y))\le\alpha\,d(x,y)$。
+    definedIn: math.topology.contraction-mapping
+    anchor: def-contraction-mapping
+  - id: math.topology.fixed-point
+    zh: |
+      不动点
+    en: |
+      fixed point
+    brief: |
+      集合到自己的映射$f$的不动点，是满足$f(x^*)=x^*$的点$x^*$。
+    definedIn: math.topology.contraction-mapping
+    anchor: def-fixed-point
+  - id: math.topology.open-cover
+    zh: |
+      开覆盖
+    en: |
+      open cover
+    brief: |
+      拓扑空间$X$的一族开集，并起来是整个$X$。
+    definedIn: math.topology.compactness
+    anchor: def-open-cover
+  - id: math.topology.finite-subcover
+    zh: |
+      有限子覆盖
+    en: |
+      finite subcover
+    brief: |
+      从一个开覆盖里挑出的有限个开集，并起来仍是整个空间。
+    definedIn: math.topology.compactness
+    anchor: def-open-cover
+  - id: math.topology.compact
+    zh: |
+      紧致
+    en: |
+      compact
+    brief: |
+      拓扑空间的每个开覆盖都有有限子覆盖；说子集紧致，指它作为子空间紧致。
+    definedIn: math.topology.compactness
+    anchor: def-compact
+  - id: math.topology.connected
+    zh: |
+      连通
+    en: |
+      connected
+    brief: |
+      拓扑空间不能写成两个不相交的非空开集的并；说子集连通，指它作为子空间连通。
+    definedIn: math.topology.connectedness
+    anchor: def-connected

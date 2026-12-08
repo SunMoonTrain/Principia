@@ -63,7 +63,7 @@ $$
 ::anchor{id="thm-three-points"}
 **定理**　设$z_1$、$z_2$、$z_3$是扩充复平面上互不相同的三点，$w_1$、$w_2$、$w_3$也是。则恰有一个分式线性变换$T$，使$T(z_k)=w_k$，$k=1,2,3$。
 
-**证明**：存在：记$S(z)=(z,z_1,z_2,z_3)$、$S'(w)=(w,w_1,w_2,w_3)$，$T=S'^{-1}\circ S$把$z_k$先映成$0$、$1$、$\infty$，再映成$w_k$。唯一：设$T_1$、$T_2$都满足，$U=T_2^{-1}\circ T_1$把三个点都映成自己。$U(z)=z$化为$cz^2+(d-a)z-b=0$：$c\ne0$时$U(\infty)=\frac ac\ne\infty$，不动点至多两个；$c=0$时$\infty$是不动点，有限的不动点满足$(a-d)z+b=0$，除非$a=d$、$b=0$，至多一个。三个不动点只能是$c=b=0$、$a=d$，即$U$是:term[恒等映射]{id="math.logic-sets.identity-map"}（identity map），$T_1=T_2$。
+**证明**：存在：记$S(z)=(z,z_1,z_2,z_3)$、$S'(w)=(w,w_1,w_2,w_3)$，$T=S'^{-1}\circ S$把$z_k$先映成$0$、$1$、$\infty$，再映成$w_k$。唯一：设$T_1$、$T_2$都满足，$U=T_2^{-1}\circ T_1$把三个点都映成自己。$U(z)=z$化为$cz^2+(d-a)z-b=0$：$c\ne0$时$U(\infty)=\frac ac\ne\infty$，:term[不动点]{id="math.topology.fixed-point"}（fixed point）至多两个；$c=0$时$\infty$是不动点，有限的不动点满足$(a-d)z+b=0$，除非$a=d$、$b=0$，至多一个。三个不动点只能是$c=b=0$、$a=d$，即$U$是:term[恒等映射]{id="math.logic-sets.identity-map"}（identity map），$T_1=T_2$。
 
 为什么有用：求变换只要写出$(w,w_1,w_2,w_3)=(z,z_1,z_2,z_3)$，解出$w$。三个点又确定一个圆，所以任何一个圆或直线都能映成任何另一个圆或直线；再看一个内点，就知道:term[区域]{id="math.complex-analysis.domain"}映到哪一边。边界情况：分式线性变换只有四个系数、差一个公共倍数，自由度正好是三个点，再多指定一个点的像一般就做不到。
 

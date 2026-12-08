@@ -1,0 +1,256 @@
+- id: p1
+  tier: easy
+  statement: |
+    下面哪些集合当作$\R$的:term[子空间]{id="math.topology.subspace"}是:term[完备]{id="math.topology.complete-metric-space"}的？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        $\{x\in\R:x^2\ge2\}$
+      - |
+        $\bigl\{\frac{(-1)^n}n:n\in\N^+\bigr\}$
+      - |
+        $\{x\in\R:x^2\ne2\}$
+      - |
+        $\{\sqrt n:n\in\N^+\}$
+      - |
+        $\bigcup_{n=1}^{\infty}\bigl[\frac1{2n},\ \frac1{2n-1}\bigr]$
+    value: [1, 4]
+  hints:
+    - |
+      $\R$是完备的，由讲解里完备与闭的定理，$\R$的子集完备，当且仅当它是$\R$的:term[闭集]{id="math.topology.closed-set"}。逐个看：集合里有没有一列点，在$\R$里收敛到集合外的一点？
+    - |
+      A 看它的补集。B 的点越来越靠近哪个数？C 看$\sqrt2+\frac1n$。
+
+      D 里相邻两点越挨越近，可它的补集是哪些开区间的并？E 看每一段的左端点$\frac1{2n}$。
+    - |
+      A：补集是$(-\sqrt2,\sqrt2)$，是:term[开集]{id="math.topology.open-set"}（open set），所以 A 是闭集，完备。B：$\frac{(-1)^n}n\to0$，$0$却不在 B 里，B 不是闭集，不完备。C：$\sqrt2+\frac1n$都在 C 里，在$\R$里收敛于$\sqrt2$，$\sqrt2$不在 C 里，C 不是闭集，不完备。
+
+      D：补集是$(-\infty,1)$和所有$(\sqrt n,\sqrt{n+1})$（$n\in\N^+$）的并，是开集，所以 D 是闭集，完备；相邻两点越挨越近并不要紧，要看的是有没有点列收敛到集合外。E：$\frac1{2n}$都在 E 里，在$\R$里收敛于$0$，$0$不在 E 里，E 不完备；每一段都是闭区间，无穷多段的并却不一定是闭集。选 A、D。
+  solution: |
+    $\R$完备，所以$\R$的子集完备当且仅当它是$\R$的闭集。A 的补集$(-\sqrt2,\sqrt2)$是开集，A 完备。B 里的$\frac{(-1)^n}n\to0$，C 里的$\sqrt2+\frac1n\to\sqrt2$，E 里的$\frac1{2n}\to0$，极限都不在集合里，三个都不是闭集，不完备。
+
+    D 的补集$(-\infty,1)\cup\bigcup_{n\ge1}(\sqrt n,\sqrt{n+1})$是开集，D 完备：相邻两点越挨越近，可没有点列收敛到 D 外面。选 A、D。
+
+- id: p2
+  tier: easy
+  statement: |
+    下面哪些点列是给出的度量空间里的:term[柯西列]{id="math.topology.cauchy-sequence"}？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        $\R^2$里的$x^{(k)}=\bigl(\frac1k,\ (-1)^k\bigr)$
+      - |
+        $\R$上像集有上界也有下界的实函数全体，配上:term[上确界度量]{id="math.topology.sup-metric"}，$f_n(x)=\frac{\sin nx}n$
+      - |
+        选项 B 的函数空间里，$f_n(x)=\sin\frac xn$
+      - |
+        $\R$配上例 1 的度量$d$，$x_n=(-1)^nn$
+      - |
+        $(0,+\infty)$配上$d(x,y)=|\ln x-\ln y|$，$x_n=\frac1n$
+    value: [2]
+  hints:
+    - |
+      照定义看：从某一项起，任意两项的距离能不能都小于给定的$\varepsilon$。要说明不是柯西列，只要找到一个$\varepsilon_0>0$，无论多靠后，总有两项相距至少$\varepsilon_0$。
+    - |
+      A 看第二个坐标。B 先算$f_n$到常数函数$0$的距离。C 比较$f_n$和$f_{2n}$在$x=\frac{n\pi}2$处的值。
+
+      D 照例 1 记$h(x)=\frac x{1+|x|}$，看相邻两项的$h$值。E 看$x_n$和$x_{2n}$的距离。
+    - |
+      A：相邻两项的第二个坐标相差$2$，$d_2(x^{(k)},x^{(k+1)})\ge2$，不是柯西列。B：$|f_n(x)|\le\frac1n$，在$x=\frac\pi{2n}$处取到，所以$d_\infty(f_n,0)=\frac1n\to0$，$\{f_n\}$收敛于$0$；收敛点列都是柯西列，是。C：$f_n$的值都在$-1$和$1$之间，在这个空间里；$x=\frac{n\pi}2$处$f_n=1$、$f_{2n}=\frac{\sqrt2}2$，所以对每个$n$都有$d_\infty(f_n,f_{2n})\ge1-\frac{\sqrt2}2$，不是柯西列。
+
+      D：$h(x_n)=(-1)^n\frac n{n+1}$，相邻两项一正一负，所以对每个$n$都有$d(x_n,x_{n+1})=\frac n{n+1}+\frac{n+1}{n+2}\ge\frac12+\frac23>1$，不是柯西列。E：$d\bigl(\frac1n,\frac1{2n}\bigr)=\ln2$，对每个$n$都这样，不是柯西列；$\frac1n$在$\R$里收敛，换了度量就不是柯西列了。选 B。
+  solution: |
+    A：第二个坐标来回跳，相邻两项相距至少$2$，不是。B：$d_\infty(f_n,0)=\frac1n\to0$，收敛点列是柯西列，是。C：$f_n\bigl(\frac{n\pi}2\bigr)=1$，$f_{2n}\bigl(\frac{n\pi}2\bigr)=\frac{\sqrt2}2$，$d_\infty(f_n,f_{2n})\ge1-\frac{\sqrt2}2$，不是。
+
+    D：例 1 的$h$在相邻两项处一正一负，$d(x_n,x_{n+1})=\frac n{n+1}+\frac{n+1}{n+2}>1$，不是。E：$d\bigl(\frac1n,\frac1{2n}\bigr)=\ln2$，不是；是不是柯西列要看度量，$\frac1n$在$|x-y|$下是柯西列，在这里不是。选 B。
+
+- id: p3
+  tier: medium
+  statement: |
+    下面哪些度量空间是:term[完备]{id="math.topology.complete-metric-space"}的？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        $\R$配上$d(x,y)=\min\{|x-y|,1\}$
+      - |
+        全体无理数组成的集合，当作$\R$的子空间
+      - |
+        $\{(x,y)\in\R^2:xy=1\}$，当作$\R^2$的子空间
+      - |
+        $[0,1]$上的多项式函数全体，配上:term[上确界度量]{id="math.topology.sup-metric"}
+      - |
+        $[0,1]$上满足$|f(x)-f(y)|\le|x-y|$（对任意$x,y\in[0,1]$）的实函数全体，配上上确界度量
+    value: [1, 3, 5]
+  hints:
+    - |
+      有的直接照定义，拿一个:term[柯西列]{id="math.topology.cauchy-sequence"}看它收不收敛；有的用讲解里完备与闭的定理，在一个完备的空间里看它是不是:term[闭集]{id="math.topology.closed-set"}。D、E 都是讲解里那个完备的函数空间（$S=[0,1]$）的子集。
+    - |
+      A：$d$下的柯西列，在$|x-y|$下也是柯西列吗？B 看$\frac{\sqrt2}n$。C：[度量空间中的收敛](lesson:math.topology.metric-convergence)例 1 证过它是$\R^2$的闭集。
+
+      D：多项式$1+\frac x2+\frac{x^2}4+\cdots+\frac{x^N}{2^N}$离$\frac2{2-x}$多远？E：在不等式两边逐点取极限。
+    - |
+      A：设$\{x_n\}$是$d$下的柯西列。任给$0<\varepsilon<1$，从某一项起$d(x_m,x_n)<\varepsilon<1$，这时它就是$|x_m-x_n|$，所以$\{x_n\}$是$\R$里的柯西列，收敛于某个$x$；$d(x_n,x)\le|x_n-x|\to0$，在$d$下也收敛于$x$，完备。B：$\frac{\sqrt2}n$都是无理数，在$\R$里收敛于有理数$0$，无理数集不是$\R$的闭集，由定理的 (2)，不完备。C：它是完备的$\R^2$的闭集，由定理的 (1)，完备。
+
+      D：$p_N(x)=\sum_{k=0}^N\frac{x^k}{2^k}=\frac{1-(x/2)^{N+1}}{1-x/2}$，它和$g(x)=\frac2{2-x}$的差$\frac{(x/2)^{N+1}}{1-x/2}$随$x$递增，在$x=1$处最大，所以$d_\infty(p_N,g)=\frac1{2^N}\to0$。设有多项式$q$在$[0,1]$上等于$g$，则多项式$q(x)(2-x)-2$在$[0,1]$上处处为$0$，有无穷多个根，只能是零多项式，可它在$x=2$处等于$-2$。所以$g$不是多项式，多项式全体不是函数空间的闭集，不完备。
+
+      E：$|f(x)|\le|f(0)|+|x-0|\le|f(0)|+1$，这些函数都在函数空间里。设它们组成的点列$f_n\to f$，则每一点处$f_n(x)\to f(x)$，在$|f_n(x)-f_n(y)|\le|x-y|$里取极限，得$|f(x)-f(y)|\le|x-y|$，所以是闭集，完备。选 A、C、E。
+  solution: |
+    A：$\varepsilon<1$时$d<\varepsilon$就是$|x-y|<\varepsilon$，柯西列和收敛的点列都和$|x-y|$下一样，完备。B：无理数$\frac{\sqrt2}n\to0$，不是闭集，不完备。C：完备的$\R^2$的闭集，完备。
+
+    D：$p_N(x)=\sum_{k=0}^N\frac{x^k}{2^k}$在上确界度量下收敛于$\frac2{2-x}$，距离是$\frac1{2^N}$，而$\frac2{2-x}$不是多项式，所以多项式全体不是闭集，不完备。E：$|f(x)-f(y)|\le|x-y|$逐点取极限仍成立，是完备的函数空间的闭集，完备。选 A、C、E。
+
+- id: p4
+  tier: medium
+  statement: |
+    在$\R$上像集有上界也有下界的实函数之间取:term[上确界度量]{id="math.topology.sup-metric"}。照例 2 的办法可以证明，$f_N(x)=\sum_{k=1}^N\frac{\cos3^kx}{3^k}$收敛于某个函数$f$。求最小的正整数$N$，使$d_\infty(f_N,f)<10^{-3}$。
+  answer:
+    type: number
+    value: 6
+    exact: true
+  hints:
+    - |
+      先照例 2 估计$|f_M(x)-f_N(x)|$（$M>N$），再令$M\to\infty$，得到$|f(x)-f_N(x)|$的上界。这个上界在哪一点取得到？
+    - |
+      $|f_M(x)-f_N(x)|\le\sum_{k=N+1}^M\frac1{3^k}=\frac12\Bigl(\frac1{3^N}-\frac1{3^M}\Bigr)$。$x=0$时，每个$\cos3^kx$都是$1$。
+    - |
+      对每个$x$，$|f_M(x)-f_N(x)|\le\frac12\bigl(\frac1{3^N}-\frac1{3^M}\bigr)<\frac1{2\cdot3^N}$，令$M\to\infty$，由保不等式性，$|f(x)-f_N(x)|\le\frac1{2\cdot3^N}$。$x=0$时$f_M(0)-f_N(0)=\frac12\bigl(\frac1{3^N}-\frac1{3^M}\bigr)\to\frac1{2\cdot3^N}$，上界取到了，所以$d_\infty(f_N,f)=\frac1{2\cdot3^N}$。
+
+      它小于$10^{-3}$，就是$3^N>500$。$3^5=243$，$3^6=729$，所以$N$最小是$6$，填$6$。
+  solution: |
+    对每个$x$，$|f(x)-f_N(x)|\le\sum_{k>N}\frac1{3^k}=\frac1{2\cdot3^N}$（先对有限项估计，再令项数趋于无穷），在$x=0$处各项都取到$\frac1{3^k}$，所以$d_\infty(f_N,f)=\frac1{2\cdot3^N}$。它小于$10^{-3}$即$3^N>500$，最小的$N$是$6$。只估计成$\frac1{3^N}$会得出$7$，那不是最小的。
+
+- id: p5
+  tier: hard
+  statement: |
+    设$X$是:term[度量空间]{id="math.topology.metric-space"}，$F_1\supseteq F_2\supseteq F_3\supseteq\cdots$都是$X$的非空:term[闭集]{id="math.topology.closed-set"}。记$\delta_n=\sup\{d(x,y):x,y\in F_n\}$，设每个$\delta_n$都是有限数，并且$\delta_n\to0$。
+
+    （1）设$X$:term[完备]{id="math.topology.complete-metric-space"}。证明$\bigcap_{n=1}^\infty F_n$恰有一个点。
+
+    （2）去掉「$\delta_n\to0$」（$\delta_n$仍都是有限数），或者去掉「$X$完备」，第（1）问的结论都可能不成立。各举一个反例。
+
+    （3）反过来，设$X$里每一串满足题干条件的闭集都有公共点，证明$X$完备。
+  hints:
+    - |
+      （1）从每个$F_n$里各取一点，这一列点是什么样的点列？两个公共点之间的距离，不超过哪些数？（2）一个反例里各个$F_n$都不缩小，却越来越「靠后」；另一个在不完备的空间里找。（3）给了一个:term[柯西列]{id="math.topology.cauchy-sequence"}，造一串一个套一个、越来越小的闭集，把它靠后的项框住；离一点不超过某个正数的点，组成闭集（见[开集与闭集](lesson:math.topology.open-closed-sets#thm-closed-ball)）。
+    - |
+      （1）$m\ge n$时$x_m\in F_m\subseteq F_n$，所以$d(x_m,x_n)\le\delta_n$；极限在不在$F_n$里，用闭集的点列刻画。（2）$\N^+$配上离散度量，$F_n=\{n,n+1,n+2,\dots\}$；$(0,1)$里的$F_n=\bigl(0,\frac1{n+1}\bigr]$。（3）取$N_1<N_2<\cdots$，使$m,n\ge N_k$时$d(x_m,x_n)<\frac1{2^k}$，令$F_k=\bigl\{x\in X:d(x,x_{N_k})\le\frac2{2^k}\bigr\}$。
+    - |
+      （1）对每个$n$取$x_n\in F_n$。$m\ge n$时$x_m\in F_m\subseteq F_n$，所以$d(x_m,x_n)\le\delta_n$。任给$\varepsilon>0$，有$N$使$n>N$时$\delta_n<\varepsilon$，于是$m,n>N$时$d(x_m,x_n)<\varepsilon$；$\{x_n\}$是:term[柯西列]{id="math.topology.cauchy-sequence"}，$X$完备，它收敛于某个$x$。
+
+      固定$n$，$x_n,x_{n+1},x_{n+2},\dots$都在$F_n$里，也收敛于$x$，由[闭集的点列刻画](lesson:math.topology.metric-convergence#thm-closed-sequences)，$x\in F_n$，所以$x$是公共点。若$y$也是公共点，则对每个$n$都有$d(x,y)\le\delta_n$，令$n\to\infty$得$d(x,y)=0$，$y=x$。
+
+      （2）去掉$\delta_n\to0$：$\N^+$配上:term[离散度量]{id="math.topology.discrete-metric"}，柯西列从某一项起是同一个点，空间完备，每个子集都是闭集。$F_n=\{n,n+1,n+2,\dots\}$非空，一个套一个，$\delta_n=1$，却没有公共点。
+
+      去掉完备：$(0,1)$当作$\R$的子空间，$F_n=\bigl(0,\frac1{n+1}\bigr]$在$(0,1)$里的补集$\bigl(\frac1{n+1},1\bigr)$是开集，所以$F_n$是$(0,1)$的闭集，$\delta_n=\frac1{n+1}\to0$。公共点$x$要对每个$n$都满足$0<x\le\frac1{n+1}$，这样的数没有。[闭区间套定理](lesson:math.analysis.nested-intervals#thm-nested-intervals)（nested interval theorem）在$\Q$里不成立，也是这样。
+
+      （3）设$\{x_n\}$是$X$的柯西列。依次取正整数$N_1<N_2<\cdots$，使$m,n\ge N_k$时$d(x_m,x_n)<\frac1{2^k}$，令$F_k=\bigl\{x\in X:d(x,x_{N_k})\le\frac2{2^k}\bigr\}$。它是闭集，含$x_{N_k}$，非空；它的任意两点到$x_{N_k}$都不超过$\frac2{2^k}$，所以$\delta_k\le\frac4{2^k}\to0$。
+
+      再看一个套一个：设$x\in F_{k+1}$，由$N_{k+1}>N_k$，$d(x_{N_{k+1}},x_{N_k})<\frac1{2^k}$，所以$d(x,x_{N_k})\le d(x,x_{N_{k+1}})+d(x_{N_{k+1}},x_{N_k})<\frac1{2^k}+\frac1{2^k}$，$x\in F_k$。由条件，这些$F_k$有公共点$x$。$n\ge N_k$时，$d(x_n,x)\le d(x_n,x_{N_k})+d(x_{N_k},x)<\frac3{2^k}$，所以$x_n\to x$，$X$完备。
+  reference: |
+    （1）$x_n\in F_n$，$m\ge n$时$d(x_m,x_n)\le\delta_n\to0$，柯西列，收敛于$x$；尾巴在$F_n$里、$F_n$闭，$x\in F_n$。唯一：$d(x,y)\le\delta_n\to0$。
+
+    （2）$\N^+$配离散度量（完备），$F_n=\{n,n+1,\dots\}$，$\delta_n=1$，交为空。$(0,1)$里$F_n=(0,\frac1{n+1}]$（在$(0,1)$中闭），$\delta_n\to0$，交为空。注意$[n,+\infty)$不行，$\delta_n$是$+\infty$。
+
+    （3）柯西列取$N_1<N_2<\cdots$使$m,n\ge N_k$时$d<2^{-k}$；闭集$F_k=\{x:d(x,x_{N_k})\le2^{1-k}\}$一个套一个（三角不等式），直径$\le2^{2-k}$。公共点$x$满足$n\ge N_k$时$d(x_n,x)<3\cdot2^{-k}$，故$x_n\to x$。这是闭区间套定理在度量空间里的推广，照安排不起名。
+
+- id: p6
+  tier: hard
+  statement: |
+    设$X$由有界数列（bounded sequence）$a=(a_1,a_2,a_3,\dots)$组成，也就是$\N^+$上像集有上界也有下界的实函数，配上:term[上确界度量]{id="math.topology.sup-metric"}$d_\infty(a,b)=\sup_{n\ge1}|a_n-b_n|$。由讲解里函数空间的定理，$X$是:term[完备]{id="math.topology.complete-metric-space"}的。
+
+    （1）证明趋于$0$的数列全体$A$是$X$的:term[闭集]{id="math.topology.closed-set"}，从而$A$完备。
+
+    （2）只有有限项不为$0$的数列全体记作$E$。证明$E$不完备。
+
+    （3）证明$A$的每一点都是$E$中某个点列的极限，从而$A$是$E$的完备化。
+  hints:
+    - |
+      （1）用闭集的点列刻画：$A$里的点列$\{a^{(k)}\}$在$X$里收敛于$a$，要证$a_n\to0$。（2）在$E$里找一个:term[柯西列]{id="math.topology.cauchy-sequence"}，它在$X$里的极限有无穷多项不为$0$。（3）把$a$从第$k+1$项起都换成$0$。
+    - |
+      （1）任给$\varepsilon>0$，先取$k$使$d_\infty(a^{(k)},a)<\frac\varepsilon2$，再看$a^{(k)}$靠后的项。（2）$x^{(k)}=\bigl(1,\frac12,\dots,\frac1k,0,0,\dots\bigr)$。（3）截断以后，和$a$的距离是$\sup_{n>k}|a_n|$。
+    - |
+      （1）趋于$0$的数列有界，$A\subseteq X$。设$a^{(k)}\in A$，在$X$里$a^{(k)}\to a$。任给$\varepsilon>0$，取$k$使$d_\infty(a^{(k)},a)<\frac\varepsilon2$；$a^{(k)}$的项趋于$0$，有$M$使$n>M$时$|a^{(k)}_n|<\frac\varepsilon2$，于是$n>M$时$|a_n|\le|a_n-a^{(k)}_n|+|a^{(k)}_n|<\varepsilon$。所以$a_n\to0$，$a\in A$，由[闭集的点列刻画](lesson:math.topology.metric-convergence#thm-closed-sequences)，$A$是闭集；$X$完备，由讲解里完备与闭的定理，$A$完备。
+
+      （2）令$x^{(k)}=\bigl(1,\frac12,\dots,\frac1k,0,0,\dots\bigr)\in E$。$l>k$时，两者只在第$k+1$到第$l$项不同，$d_\infty(x^{(k)},x^{(l)})=\frac1{k+1}$，所以$\{x^{(k)}\}$是柯西列。记$b=\bigl(1,\frac12,\frac13,\dots\bigr)$，$d_\infty(x^{(k)},b)=\sup_{n>k}\frac1n=\frac1{k+1}\to0$，在$X$里$x^{(k)}\to b$。假如$\{x^{(k)}\}$在$E$里收敛于$e$，在$X$里也就收敛于$e$，由极限唯一，$e=b$，可$b$的项都不是$0$，不在$E$里，所以$E$不完备。
+
+      （3）$E\subseteq A$，$E$照用$A$的距离，是$A$的子空间，由第（1）问，$A$完备。任取$a\in A$，令$a^{(k)}=(a_1,\dots,a_k,0,0,\dots)\in E$，则$d_\infty(a^{(k)},a)=\sup_{n>k}|a_n|$。任给$\varepsilon>0$，有$M$使$n>M$时$|a_n|<\varepsilon$，于是$k\ge M$时$d_\infty(a^{(k)},a)\le\varepsilon$，$a^{(k)}\to a$。按讲解里完备化的定义，$A$是$E$的完备化。
+  reference: |
+    （1）$a^{(k)}\to a$，$\frac\varepsilon2$一段：先选$k$使$d_\infty<\frac\varepsilon2$，再用$a^{(k)}_n\to0$。$A$闭，完备空间的闭子集完备。
+
+    （2）$x^{(k)}=(1,\frac12,\dots,\frac1k,0,\dots)$，$d(x^{(k)},x^{(l)})=\frac1{k+1}$，柯西；在$X$里收敛于$(\frac1n)\notin E$，由极限唯一在$E$里不收敛。也可说$E$不是$X$的闭集。
+
+    （3）截断$a^{(k)}\in E$，$d_\infty(a^{(k)},a)=\sup_{n>k}|a_n|\to0$；$A$完备、含$E$，按定义是$E$的完备化。
+
+- id: p7
+  tier: thinking
+  statement: |
+    讲解证明了：完备的子空间，在包含它的度量空间里总是:term[闭集]{id="math.topology.closed-set"}。这一题看反过来对不对。
+
+    （1）设度量空间$X$不完备，$\{x_n\}$是$X$里没有极限的:term[柯西列]{id="math.topology.cauchy-sequence"}。在$X$外添一个点$\xi$，令$Y=X\cup\{\xi\}$；对$a\in X$，令$d(a,\xi)=d(\xi,a)=\lim_{n\to\infty}d(x_n,a)$，再令$d(\xi,\xi)=0$。证明这个极限存在并且大于$0$，$Y$配上$d$是度量空间，$X$是$Y$的子空间，却不是$Y$的闭集。
+
+    （2）由此说明：$X$:term[完备]{id="math.topology.complete-metric-space"}，当且仅当$X$在每个以它为子空间的度量空间里都是闭集。
+
+    （3）讲解说「闭」要看在哪个空间里，「完备」只看自己。这和第（2）问矛盾吗？
+  hints:
+    - |
+      （1）数列$\{d(x_n,a)\}$是不是柯西列？它的极限要是$0$，$\{x_n\}$收敛于谁？涉及$\xi$的三角不等式，先对$x_n$写出来，再取极限。
+
+      （2）一个方向就是讲解的定理，另一个方向用第（1）问。（3）「在每个这样的空间里都闭」，要看的是哪些空间？
+    - |
+      （1）$|d(x_m,a)-d(x_n,a)|\le d(x_m,x_n)$；在$d(a,b)\le d(a,x_n)+d(x_n,b)$和$d(a,x_n)\le d(a,b)+d(b,x_n)$里令$n\to\infty$。再算$d(x_n,\xi)$趋于什么。（3）第（2）问的条件说的是所有以$X$为子空间的度量空间，没有指定哪一个。
+    - |
+      （1）由[度量空间](lesson:math.topology.metric-spaces)一节的$|d(x,z)-d(y,z)|\le d(x,y)$，$|d(x_m,a)-d(x_n,a)|\le d(x_m,x_n)$，所以数列$\{d(x_n,a)\}$是柯西列，由柯西收敛准则，极限存在。假如它是$0$，就是$x_n\to a$，和$\{x_n\}$没有极限矛盾，所以$d(a,\xi)>0$。
+
+      验度量的三条。$X$里的点之间照旧；$\xi$和$X$的点距离为正，$d(\xi,\xi)=0$，公理 (1) 成立；公理 (2) 由定义。公理 (3) 只要看$\xi$出现一次的：在$d(a,b)\le d(a,x_n)+d(x_n,b)$、$d(a,x_n)\le d(a,b)+d(b,x_n)$里令$n\to\infty$，得$d(a,b)\le d(a,\xi)+d(\xi,b)$、$d(a,\xi)\le d(a,b)+d(b,\xi)$；$\xi$出现两次、三次的，一边含$d(\xi,\xi)=0$，显然成立。
+
+      $X$照用$d$，是$Y$的子空间。任给$\varepsilon>0$，有$N$使$m,n>N$时$d(x_m,x_n)<\varepsilon$，令$m\to\infty$，得$n>N$时$d(x_n,\xi)\le\varepsilon$，所以在$Y$里$x_n\to\xi$。$X$里的点列收敛到$X$外的$\xi$，由闭集的点列刻画，$X$不是$Y$的闭集。
+
+      （2）$X$完备时，由讲解里完备与闭的定理的 (2)，$X$在每个以它为子空间的度量空间里都是闭集。$X$不完备时，第（1）问造出了一个$Y$，$X$在$Y$里不是闭集。所以两句话等价。
+
+      （3）不矛盾。「闭」是$X$和某一个包含它的空间之间的事，换一个空间，答案可以变：$(0,1)$在自己里是闭集，在$\R$里不是。「在每个这样的空间里都闭」不挑空间，只由$X$自己定，第（2）问说它正好就是完备。
+  reference: |
+    （1）$\{d(x_n,a)\}$柯西（反三角不等式），极限存在；为$0$则$x_n\to a$，矛盾。三角不等式对含$\xi$一次的情形取极限得到；$d(x_n,\xi)=\lim_md(x_n,x_m)\to0$，$x_n\to\xi\notin X$，$X$在$Y$中不闭。
+
+    （2）⇒ 讲解定理 (2)；⇐ 由（1）的逆否。
+
+    （3）不矛盾：「在某个空间里闭」依赖那个空间；「在所有包含它的空间里都闭」是$X$自身的性质，恰等价于完备。
+
+- id: p8
+  tier: thinking
+  statement: |
+    补上一个空间的「洞」，要添哪些点、添多少？照讲解里完备化的定义想一想。
+
+    （1）$\N^+$配上$d(m,k)=\bigl|\frac1m-\frac1k\bigr|$。哪些:term[柯西列]{id="math.topology.cauchy-sequence"}在这个空间里没有极限？它的完备化要补几个点，补上的点到$m$的距离应该是多少？
+
+    （2）把例 1 的办法用到平面上：对$x\in\R^2$，记$|x|$为$x$到原点的距离，令$H(x)=\frac1{1+|x|}x$（坐标都乘$\frac1{1+|x|}$），$d(x,y)=d_2\bigl(H(x),H(y)\bigr)$。$\R^2$配上$d$，完备化要补多少点？补上的点和平面上的什么对应？
+
+    （3）对不同的整数$x$、$y$，设$2^k$（$k\in\N$）是整除$x-y$的最高次$2$的幂，令$d(x,y)=2^{-k}$，再令$d(x,x)=0$（[度量空间](lesson:math.topology.metric-spaces)第 6 题的度量）。证明$x_n=1+4+4^2+\cdots+4^n$是柯西列，在$\Z$里没有极限。在完备化里，它的极限$s$应该满足什么等式？
+  hints:
+    - |
+      （1）没有极限的柯西列，$\frac1{x_n}$怎样变？（2）$H$把平面压进哪个集合，$d$是那里的哪种距离？（3）$x_m-x_n$（$m>n$）被$2$的几次幂整除？$3x_n$等于什么？
+    - |
+      （1）$\bigl\{\frac1{x_n}\bigr\}$是$\R$里的柯西列，它的极限要是某个$\frac1m$，点列就收敛于$m$。（2）$|H(x)|<1$；开的单位圆盘里的$y$，是$H\bigl(\frac1{1-|y|}y\bigr)$。（3）$x_m-x_n=4^{n+1}(1+4+\cdots+4^{m-n-1})$，括号里是奇数；$3x_n=4^{n+1}-1$，乘$3$不改变$d$。
+    - |
+      （1）设$\{x_n\}$是柯西列，则$\bigl\{\frac1{x_n}\bigr\}$是$\R$里的柯西列，收敛于某个$c$。$\{0\}\cup\bigl\{\frac1m:m\in\N^+\bigr\}$的补集是一些开区间的并，它是$\R$的闭集，所以$c$是$0$或某个$\frac1m$。$c=\frac1m$时$d(x_n,m)=\bigl|\frac1{x_n}-\frac1m\bigr|\to0$，点列收敛于$m$；所以没有极限的柯西列，正是$\frac1{x_n}\to0$的那些。
+
+      它们都该收敛到同一个新点，只要补一个点$\omega$，到$m$的距离是$\lim\bigl|\frac1{x_n}-\frac1m\bigr|=\frac1m$。补完的空间和$\R$的子空间$\{0\}\cup\bigl\{\frac1m:m\in\N^+\bigr\}$只差记号，$\omega$对应$0$。
+
+      （2）$|H(x)|=\frac{|x|}{1+|x|}<1$；反过来，$|y|<1$时$y=H\bigl(\frac1{1-|y|}y\bigr)$。所以$H$把$\R^2$一对一地变成开圆盘$\{y:|y|<1\}$，$d$就是开圆盘里的$d_2$，补$\R^2$配$d$，就是补开圆盘。闭圆盘是完备的$\R^2$的闭集，所以完备；单位圆周上每一点$u$都是开圆盘里$\bigl(1-\frac1n\bigr)u$的极限，所以闭圆盘是开圆盘的完备化，要补的是整个单位圆周，有无穷多个点。
+
+      圆周上的点$u$对应沿方向$u$走向无穷远：$x_n=nu$时$H(x_n)=\frac n{1+n}u\to u$。例 1 的$\R$只有两个方向，补两个点；平面上每个方向各补一个点。
+
+      （3）$m>n$时，$x_m-x_n=4^{n+1}(1+4+\cdots+4^{m-n-1})$，括号里是$1$加上一些$4$的倍数，是奇数，所以$d(x_m,x_n)=\frac1{4^{n+1}}\to0$，是柯西列。$3$是奇数，$3a-3b$和$a-b$被同样的$2$的幂整除，所以$d(3a,3b)=d(a,b)$。
+
+      假如在$\Z$里$x_n\to s$，则$d(3x_n,3s)=d(x_n,s)\to0$；又$3x_n=4^{n+1}-1$，$d(3x_n,-1)=d(4^{n+1},0)=\frac1{4^{n+1}}\to0$，由极限唯一，$3s=-1$，没有这样的整数。所以补上的极限$s$应该满足$3s=-1$，起着$-\frac13$的作用：$1+4+4^2+\cdots$「等于」$\frac1{1-4}$，和[度量空间中的收敛](lesson:math.topology.metric-convergence)第 8 题的$1+2+4+\cdots$收敛于$-1$是同一个道理，只是这回答案不是整数。
+  reference: |
+    （1）$\frac1{x_n}$收敛于$c\in\{0\}\cup\{\frac1m\}$；$c=\frac1m$时收敛于$m$；没有极限的是$\frac1{x_n}\to0$的。补一个点$\omega$，$d(m,\omega)=\frac1m$，完备化等距于$\{0\}\cup\{\frac1m\}$。
+
+    （2）$H$是$\R^2$到开单位圆盘的双射，$d$是那里的$d_2$。完备化等距于闭圆盘，补整个单位圆周；$u$对应方向$u$上的无穷远（$nu$）。对照例 1 的$\R$补两个点。
+
+    （3）$x_m-x_n=4^{n+1}\cdot$奇数，$d=4^{-(n+1)}$，柯西。$d(3a,3b)=d(a,b)$，$3x_n=4^{n+1}-1\to-1$，若$x_n\to s\in\Z$则$3s=-1$，矛盾。完备化（$2$进整数）里$s$满足$3s=-1$，即$s=-\frac13$；题目里不提$2$进数的名字。

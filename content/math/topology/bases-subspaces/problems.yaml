@@ -1,0 +1,254 @@
+- id: p1
+  tier: easy
+  statement: |
+    $X=\{1,2,3,4\}$。下面哪些是$X$上的:term[拓扑基]{id="math.topology.basis"}？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        $\{\{1,2\},\{2,3\},\{3,4\},\{1,4\}\}$
+      - |
+        $\{\{1,2,3\},\{3,4\},\{3\}\}$
+      - |
+        $\{\{1,2\},\{2\},\{2,3,4\},\{4\}\}$
+      - |
+        $\{\{1\},\{1,2\},\{1,2,3\}\}$
+      - |
+        $\{\{1\},\{2,3\},\{2,3,4\}\}$
+    value: [2, 3, 5]
+  hints:
+    - |
+      拓扑基要满足两条：(1) $X$的每一点都属于某个成员；(2) 任取两个成员，它们的交里的每一点，都有一个成员含它、又含于这个交。逐个选项查这两条。
+    - |
+      查 (2) 时，一个成员含于另一个的，交就是小的那个，它自己就行；不相交（disjoint）的两个也不用查。只剩交不空、又互不包含的两个成员：选项 A 看$\{1,2\}\cap\{2,3\}$，选项 C 看$\{1,2\}\cap\{2,3,4\}$。选项 D 先看$4$在不在某个成员里。
+    - |
+      选项 A：$\{1,2\}\cap\{2,3\}=\{2\}$，含$2$又含于$\{2\}$的成员只能是$\{2\}$，可它不在里面，(2) 不成立，不是基。选项 B：盖住了$1,2,3,4$；$\{1,2,3\}\cap\{3,4\}=\{3\}$是成员，另两对都是一个含于另一个，是基。选项 C：盖住了；$\{1,2\}\cap\{2,3,4\}=\{2\}$是成员，$\{4\}$和$\{1,2\}$、$\{2\}$不相交，别的两两一个含于另一个，是基。
+
+      选项 D：成员两两一个含于另一个，(2) 成立，可$4$不属于任何成员，(1) 不成立，不是基。选项 E：盖住了；$\{1\}$和另两个成员都不相交，$\{2,3\}\subseteq\{2,3,4\}$，是基。选 B、C、E。
+  solution: |
+    选项 A 不满足 (2)：$\{1,2\}\cap\{2,3\}=\{2\}$里的$2$，找不到含于$\{2\}$的成员。选项 B、C、E 都盖住了$X$，交不空又互不包含的两个成员，交正好是一个成员：选项 B 是$\{1,2,3\}\cap\{3,4\}=\{3\}$，选项 C 是$\{1,2\}\cap\{2,3,4\}=\{2\}$，选项 E 没有这样的两个成员。选项 D 满足 (2)，可没有成员含$4$，不满足 (1)。选 B、C、E。
+
+- id: p2
+  tier: easy
+  statement: |
+    $A=\{0\}\cup\{\frac1n:n\in\N^+\}$当作$\R$的:term[子空间]{id="math.topology.subspace"}。下面哪些是$A$的:term[开集]{id="math.topology.open-set"}？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        $\{\frac13\}$
+      - |
+        $\{\frac1n:n\text{ 是正偶数}\}$
+      - |
+        $\{0\}\cup\{\frac1n:n\ge5\}$
+      - |
+        $\{0\}$
+      - |
+        $\{0\}\cup\{\frac1n:n\text{ 是正偶数}\}$
+    value: [1, 2, 3]
+  hints:
+    - |
+      $A$的开集就是$U\cap A$，$U$是$\R$的开集。由讲解里度量子空间的定理，也可以逐点看：$E\subseteq A$是$A$的开集，当且仅当每个$x\in E$都有$r>0$，使$(x-r,x+r)\cap A\subseteq E$。
+    - |
+      $\frac1n$两边离它最近的$A$的点是$\frac1{n+1}$和$\frac1{n-1}$（$n=1$时只有左边一个），$r$小于到它们的距离时，$(\frac1n-r,\frac1n+r)\cap A=\{\frac1n\}$。$0$呢：不论$r>0$多小，$(-r,r)$里有哪些$\frac1n$？
+    - |
+      每个$\{\frac1n\}$都是$A$的开集，所以选项 A 是开集；选项 B 是一些$\{\frac1n\}$的并，也是开集。含$0$的集合要是开集，就得含有某个$(-r,r)\cap A$，即含有$n>\frac1r$的全部$\frac1n$。选项 C 正是$(-\frac14,\frac14)\cap A$，是开集；选项 D 一个$\frac1n$也不含，不是开集；选项 E 缺了$n$是奇数的那些，不论$r$多小，$(-r,r)$里都有它们，不是开集。选 A、B、C。
+  solution: |
+    $n\ge2$时$\{\frac1n\}=(\frac1{n+1},\frac1{n-1})\cap A$，$\{1\}=(\frac12,2)\cap A$，都是$A$的开集，所以选项 A 是开集，选项 B 作为一些$\{\frac1n\}$的并也是开集。选项 C 是$(-\frac14,\frac14)\cap A$，也是开集。含$0$的开集里有某个$(-r,r)\cap A$，含有$n>\frac1r$的全部$\frac1n$，选项 D、E 做不到，不是开集。选 A、B、C。
+
+- id: p3
+  tier: medium
+  statement: |
+    $X=\{1,2,3,4,5\}$，$\mathcal B=\{\{1\},\{1,2\},\{1,3\},\{1,4\},\{5\}\}$是$X$上的:term[拓扑基]{id="math.topology.basis"}。它生成的:term[拓扑]{id="math.topology.topology"}一共有多少个开集（连同$\varnothing$和$X$）？
+  answer:
+    type: number
+    value: 18
+    exact: true
+  hints:
+    - |
+      生成的拓扑由$\mathcal B$中一些集合的并组成，一个也不取时是$\varnothing$。$\mathcal B$的成员分成两堆：含于$\{1,2,3,4\}$的四个，和$\{5\}$。
+    - |
+      开集$U$由$U\cap\{1,2,3,4\}$和$U\cap\{5\}$定下，两部分可以任意搭配。前四个成员的并，含$2$、$3$或$4$时一定含$1$；反过来，$1$和$2$、$3$、$4$中任意几个放在一起，并得出来吗？
+    - |
+      前四个成员的并：一个也不取是$\varnothing$；取了的话一定含$1$，再加上$2$、$3$、$4$中的任意几个，例如$\{1,2\}\cup\{1,3\}=\{1,2,3\}$，这样的集合有$2^3=8$个，连同$\varnothing$共$9$种。$\{5\}$取或不取，$2$种。开集一共$9\times2=18$个。
+  solution: |
+    开集是$\mathcal B$中一些集合的并。在$\{1,2,3,4\}$里，$\{1\}$、$\{1,2\}$、$\{1,3\}$、$\{1,4\}$的并是$\varnothing$，或者$1$再添上$2$、$3$、$4$中的任意几个（如$\{1,2\}\cup\{1,4\}=\{1,2,4\}$），共$1+2^3=9$种；$\{2\}$、$\{2,3\}$这样不含$1$的非空集合并不出来。$\{5\}$取或不取，两部分任意搭配，开集一共$9\times2=18$个。
+
+- id: p4
+  tier: medium
+  statement: |
+    设$X$是任意一个:term[拓扑空间]{id="math.topology.topological-space"}，$A$是$X$的任意一个非空子集，取:term[子空间拓扑]{id="math.topology.subspace-topology"}；$A_1$是$A$的子集。下面哪些一定成立？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        若对每个$x\in X$，$\{x\}$都是$X$的闭集，则对每个$a\in A$，$\{a\}$都是$A$的闭集
+      - |
+        若$A$只有有限个点，则$A_1$是$A$的开集
+      - |
+        若$A$的子空间拓扑是:term[平凡拓扑]{id="math.topology.trivial-topology"}（trivial topology），则$X$的拓扑也是平凡拓扑
+      - |
+        若$X$的拓扑是:term[余有限拓扑]{id="math.topology.cofinite-topology"}（cofinite topology），则$A$的子空间拓扑是$A$上的余有限拓扑
+      - |
+        若$\mathcal B$是$X$的拓扑的基，则$\{B\cap A:B\in\mathcal B\}$是$A$的子空间拓扑的基
+    value: [1, 4, 5]
+  hints:
+    - |
+      $A$的开集是$U\cap A$，闭集是$F\cap A$，$U$、$F$分别取遍$X$的开集、闭集。说一定成立要证明；说不一定，举一个例子，最简单的往往就够，例如$A$只有一个点，或者$X$只有两个点。
+    - |
+      选项 A：$\{a\}$是$X$的闭集，又是它自己和$A$的交；选项 B：$X=\R$时它成立，换一个拓扑空间试试，例如两点集上的平凡拓扑。选项 C：$A$只有一个点时，子空间拓扑是什么？选项 D：$A\setminus(U\cap A)=A\cap(X\setminus U)$；选项 E：用判断基的定理，对$A$的开集$U\cap A$里的点$x$，找$\mathcal B$里含$x$、又含于$U$的成员。
+    - |
+      选项 A：$a\in A$时，$\{a\}$是$X$的闭集，而$\{a\}=\{a\}\cap A$，所以$\{a\}$是$A$的闭集，一定成立。选项 B：$X=\{1,2\}$取平凡拓扑，$A=X$，$A$的开集只有$\varnothing$和$A$，$A_1=\{1\}$不是$A$的开集，不一定。选项 C：$X=\R$，$A=\{0\}$，子空间拓扑是$\{\varnothing,\{0\}\}$，是$\{0\}$上的平凡拓扑，$\R$的标准拓扑却不是平凡拓扑，不一定。
+
+      选项 D：$X\setminus U$有限时，$A\setminus(U\cap A)=A\cap(X\setminus U)$是有限集（finite set）的子集，也有限；反过来，$V\subseteq A$、$A\setminus V$有限时，$U=X\setminus(A\setminus V)$的补集有限，$U\cap A=V$。再算上$\varnothing=\varnothing\cap A$，子空间拓扑正是$A$上的余有限拓扑，一定成立。选项 E：$B\cap A$都是$A$的开集；$x\in U\cap A$时，有$B\in\mathcal B$使$x\in B\subseteq U$，于是$x\in B\cap A\subseteq U\cap A$，由判断基的定理，一定成立。选 A、D、E。
+  solution: |
+    选项 A 一定成立：$\{a\}$是$X$的闭集，$\{a\}=\{a\}\cap A$就是$A$的闭集。选项 B 不一定：$X=\{1,2\}$取平凡拓扑，$A=X$，$\{1\}$不是$A$的开集。选项 C 不一定：$\R$的子集$\{0\}$的子空间拓扑是$\{\varnothing,\{0\}\}$，是平凡拓扑，$\R$的标准拓扑却不是。
+
+    选项 D 一定成立：$A\setminus(U\cap A)=A\cap(X\setminus U)$，$X\setminus U$有限时它也有限；$A\setminus V$有限的$V\subseteq A$，是$X\setminus(A\setminus V)$与$A$的交。选项 E 一定成立：$B\cap A$是$A$的开集，$x\in U\cap A$时有$B\in\mathcal B$使$x\in B\cap A\subseteq U\cap A$，由判断基的定理即得。选 A、D、E。
+
+- id: p5
+  tier: hard
+  statement: |
+    可以用两件事：每个开区间里都有有理数（证明见[闭包、内部与边界](lesson:math.topology.closure-interior)例 1）；任给一列实数，总有实数不在这一列里（见[不可数集与对角线论证](lesson:math.logic-sets.uncountable-sets#thm-reals-uncountable)）。下面说的「例 1 的拓扑」，是所有$[a,b)$（$a<b$）生成的拓扑。
+
+    （1）证明：两端都是有理数的开区间$(p,q)$（$p<q$）全体，是$\R$的:term[标准拓扑]{id="math.topology.standard-topology"}的:term[基]{id="math.topology.basis"}。
+
+    （2）证明：在例 1 的拓扑里，每个$[a,b)$（$a<b$）既是开集，又是闭集。
+
+    （3）两端都是有理数的$[p,q)$（$p<q$）全体，是例 1 的拓扑的基吗？
+
+    （4）设$\mathcal B$是例 1 的拓扑的任意一个基。证明：对每个实数$x$，$\mathcal B$中都有一个以$x$为最小数的集合。由此证明：没有一列$B_1,B_2,B_3,\dots$能把$\mathcal B$的成员全部列进去。
+  hints:
+    - |
+      由讲解的两个定理，$\mathcal B$是拓扑$\mathcal T$的基，当且仅当$\mathcal B\subseteq\mathcal T$，并且每个开集$U$里的每一点$x$，都有$\mathcal B$的成员含$x$、又含于$U$。（1）（3）（4）都用这一条。（2）闭集看补集。
+    - |
+      （1）$x\in U$时有$\varepsilon>0$使$(x-\varepsilon,x+\varepsilon)\subseteq U$，在$(x-\varepsilon,x)$和$(x,x+\varepsilon)$里各取一个有理数。（2）把$\R\setminus[a,b)=(-\infty,a)\cup[b,+\infty)$写成一些$[c,e)$的并。（3）看$[\sqrt2,2)$。
+
+      （4）$[x,x+1)$是例 1 的拓扑的开集；含$x$、又含于$[x,x+1)$的集合，最小数是几？$x$不同时，这样的集合能相同吗？
+    - |
+      （1）开区间$(p,q)$是标准拓扑的开集。设$U$是标准拓扑的开集，$x\in U$，有$\varepsilon>0$使$(x-\varepsilon,x+\varepsilon)\subseteq U$；取有理数$p\in(x-\varepsilon,x)$、$q\in(x,x+\varepsilon)$，则$x\in(p,q)\subseteq U$。由判断基的定理，它们是标准拓扑的基。
+
+      （2）$[a,b)$是基元素，当然是开集。它的补集$(-\infty,a)\cup[b,+\infty)$是$[a-n,a)$和$[b,b+n)$（$n=1,2,3,\dots$）全体的并，也是开集，所以$[a,b)$又是闭集。
+
+      （3）不是。$[\sqrt2,2)$是例 1 的拓扑的开集，含$\sqrt2$；两端是有理数的$[p,q)$含$\sqrt2$时$p\le\sqrt2$，而$\sqrt2$不是有理数，所以$p<\sqrt2$，$p$属于$[p,q)$，却不属于$[\sqrt2,2)$。由生成拓扑的定理，它们生成的拓扑里没有$[\sqrt2,2)$，不是例 1 的拓扑；它们仍满足基的两条，只是生成的拓扑开集少了。
+
+      （4）$[x,x+1)$是例 1 的拓扑的开集，$\mathcal B$生成的就是这个拓扑，由生成拓扑的定理的后一句，有$B_x\in\mathcal B$使$x\in B_x\subseteq[x,x+1)$。$B_x$里的数都不小于$x$，又含$x$，所以$x$是$B_x$的最小数；$x\ne y$时最小数不同，$B_x\ne B_y$。假如$\mathcal B$的成员全在一列$B_1,B_2,B_3,\dots$里，令$m_n$是$B_n$的最小数（$B_n$没有最小数时令$m_n=0$）。每个实数$x$都是$B_x$的最小数，$B_x$是某个$B_n$，于是$x=m_n$，所有实数都在$m_1,m_2,m_3,\dots$这一列里，和题干给的第二件事矛盾。
+  reference: |
+    （1）$(p,q)$是开集；$x\in U$开，取$(x-\varepsilon,x+\varepsilon)\subseteq U$和有理数$p\in(x-\varepsilon,x)$、$q\in(x,x+\varepsilon)$，$x\in(p,q)\subseteq U$，用判断基的定理。
+
+    （2）$[a,b)$是基元素，开；补集$=\bigcup_n[a-n,a)\cup\bigcup_n[b,b+n)$开，所以闭。
+
+    （3）不是：含$\sqrt2$的有理端点$[p,q)$有$p<\sqrt2$，不含于$[\sqrt2,2)$；生成的拓扑没有$[\sqrt2,2)$（它们仍是一个拓扑基，生成的拓扑介于标准拓扑和例 1 的拓扑之间）。
+
+    （4）$[x,x+1)$开，有$B_x\in\mathcal B$，$x\in B_x\subseteq[x,x+1)$，$\min B_x=x$，不同的$x$给出不同的$B_x$。若$\mathcal B$的成员都在$B_1,B_2,\dots$中，最小数组成的数列$m_n$含所有实数，与$\R$不可数矛盾。对照（1）：有理端点的开区间可以排成一列，标准拓扑有可数基，例 1 的拓扑没有（不满足第二可数公理）。
+
+- id: p6
+  tier: hard
+  statement: |
+    设$\mathcal S$由集合$X$的一些子集组成，$X$的每一点都属于$\mathcal S$的某个成员。令$\mathcal B$由$\mathcal S$中有限个（至少一个）集合的交组成。
+
+    （1）证明$\mathcal B$是$X$上的:term[拓扑基]{id="math.topology.basis"}。
+
+    （2）证明：$\mathcal B$生成的拓扑包含$\mathcal S$，并且包含于每个包含$\mathcal S$的拓扑。它和所有包含$\mathcal S$的拓扑的交（[拓扑空间](lesson:math.topology.topological-spaces)第 5 题（3）证过这个交是拓扑）是什么关系？
+
+    （3）$X=\R$，$\mathcal S$由所有$(a,+\infty)$和所有$(-\infty,b)$组成（$a,b\in\R$）。$\mathcal B$生成的是哪个拓扑？
+
+    （4）把第（3）问里的$(a,+\infty)$都换成$[a,+\infty)$，$(-\infty,b)$不变，$\mathcal B$生成的又是哪个拓扑？
+  hints:
+    - |
+      （1）查拓扑基的两条：两个有限交再交起来，是什么？（2）一个拓扑包含$\mathcal S$时，由拓扑定义里的 (3)、(2)，它还一定含有哪些集合？（3）（4）把$\mathcal B$的成员都写出来，和讲解里标准拓扑的基、例 1 的基比一比。
+    - |
+      （1）$\mathcal S$的成员本身就是一个集合的交，属于$\mathcal B$；$S_1\cap\dots\cap S_m$与$S_1'\cap\dots\cap S_k'$的交，是$m+k$个$\mathcal S$的成员的交。（2）一族拓扑的交含于其中每一个。（3）$(a,+\infty)\cap(-\infty,b)$在$a<b$时是$(a,b)$。（4）$[a,+\infty)\cap(-\infty,b)$在$a<b$时是$[a,b)$，而$[a,+\infty)=\bigcup_{n=1}^{\infty}[a,a+n)$。
+    - |
+      （1）$\mathcal S$的每个成员是一个集合的交，属于$\mathcal B$，而$\mathcal S$盖住$X$，所以$\mathcal B$也盖住$X$，基的条件 (1) 成立。$\mathcal B$的两个成员$S_1\cap\dots\cap S_m$、$S_1'\cap\dots\cap S_k'$的交，是$m+k$个$\mathcal S$的成员的交，仍属于$\mathcal B$；交里的每一点，取这个交本身就行，(2) 成立。
+
+      （2）$\mathcal S\subseteq\mathcal B$，基元素都在生成的拓扑里，所以生成的拓扑包含$\mathcal S$。设$\mathcal T$是包含$\mathcal S$的拓扑，由拓扑定义里的 (3)，$\mathcal S$中有限个集合的交属于$\mathcal T$，即$\mathcal B\subseteq\mathcal T$；生成的拓扑里的集合是$\mathcal B$中集合的并，由 (2) 也属于$\mathcal T$。所以两者相等：生成的拓扑本身就是一个包含$\mathcal S$的拓扑，所有这样的拓扑的交含于它；它又含于每一个这样的拓扑，也就含于它们的交。
+
+      （3）$\mathcal B$的成员是$(a,+\infty)$、$(-\infty,b)$、$(a,b)$（$a<b$）和$\varnothing$：几个$(a_i,+\infty)$的交是端点最大的那个，几个$(-\infty,b_j)$的交是端点最小的那个，两种都有时交是开区间或$\varnothing$。它们都是标准拓扑的开集，所以生成的拓扑含于标准拓扑；开区间全体是标准拓扑的基，都在$\mathcal B$里，标准拓扑的开集都是它们的并。所以生成的是标准拓扑。
+
+      （4）同样，$\mathcal B$的成员是$[a,+\infty)$、$(-\infty,b)$、$[a,b)$（$a<b$）和$\varnothing$。$[a,+\infty)=\bigcup_{n=1}^{\infty}[a,a+n)$，$(-\infty,b)=\bigcup_{n=1}^{\infty}[b-n,b)$，都在例 1 的拓扑里，所以生成的拓扑含于例 1 的拓扑；例 1 的基元素$[a,b)$都在$\mathcal B$里，所以反过来也对。生成的是例 1 的拓扑：只把$(a,+\infty)$换成$[a,+\infty)$，开集就多出了$[0,1)$这样的集合。
+  reference: |
+    （1）$\mathcal S\subseteq\mathcal B$，故$\mathcal B$盖住$X$；两个有限交的交仍是有限交，属于$\mathcal B$，取$B=B_1\cap B_2$。
+
+    （2）$\mathcal S\subseteq\mathcal B\subseteq$生成的拓扑；包含$\mathcal S$的拓扑含有限交（公理 (3)），再含它们的并（公理 (2)），所以包含生成的拓扑。故生成的拓扑等于所有包含$\mathcal S$的拓扑的交（拓扑空间第 5 题（3）的$\mathcal T_0$）。
+
+    （3）$\mathcal B$由射线、开区间和$\varnothing$组成，含全体开区间，都是标准开集：生成标准拓扑。
+
+    （4）$\mathcal B$由$[a,+\infty)$、$(-\infty,b)$、$[a,b)$和$\varnothing$组成，含全体$[a,b)$，且都是例 1 的拓扑的开集：生成例 1 的拓扑。
+
+- id: p7
+  tier: thinking
+  statement: |
+    $A=[0,1)$。$Y$是$\R$的含有$A$的子集，当作$\R$的:term[子空间]{id="math.topology.subspace"}；$A$当作$Y$的子空间。
+
+    （1）各举一个$Y$，使$A$在$Y$里：是开集、不是闭集；是闭集、不是开集；既是开集，又是闭集；既不是开集，也不是闭集。
+
+    （2）$A$什么时候是$Y$的闭集？什么时候是$Y$的开集？各写出一个只看$Y$含有哪些点的充要条件，并证明。
+
+    （3）下面三句话里说的开集，都是$A$自己的开集。它们的真假会不会随$Y$变：「$A$的子空间拓扑是:term[离散拓扑]{id="math.topology.discrete-topology"}（discrete topology）」「$[0,\frac12)$是$A$的开集」「$\{0\}$是$A$的开集」？
+
+    （4）由第（1）问说明：「$A$是$Y$的开集」不能改说成只讲$A$的子空间拓扑的一句话。讲解里哪个定理保证了第（3）问那几句话和$Y$无关？
+  hints:
+    - |
+      （1）（2）$A$是$Y$的开集，就是有$\R$的开集$U$使$A=U\cap Y$；闭集同理，用$\R$的闭集。$(0,1)$里的点不会出问题，要看两个端点：$0$的左边紧挨着有没有$Y$的点，$1$在不在$Y$里。（3）$A$的子空间拓扑，从$Y$得到的和从$\R$得到的一样吗？
+    - |
+      （1）试$Y=[0,2)$、$Y=(-1,1)$、$Y=[0,1)\cup[2,3)$、$Y=\R$。（2）闭集：$1\notin Y$时，$A$是哪个闭区间落在$Y$里的部分？$1\in Y$时，含$1$的$\R$的开集碰不碰得到$A$？开集：$A=U\cap Y$时，$U$含有某个$(-\varepsilon,\varepsilon)$，$Y$在$(-\varepsilon,0)$里的点会落到哪里？
+
+      （3）用讲解里的定理：$A\subseteq Y\subseteq X$时，$A$作为$Y$的子空间和作为$X$的子空间，拓扑相同。（4）$A$的子空间拓扑不随$Y$变，可第（1）问里「$A$是$Y$的开集」时真时假。
+    - |
+      （1）$Y=[0,2)$：$A=(-1,1)\cap Y$是开集；含$1$的$\R$的开集都含有略小于$1$的$A$的点，所以$Y\setminus A=[1,2)$不是$Y$的开集，$A$不是闭集。$Y=(-1,1)$：$A=[0,+\infty)\cap Y$是闭集；含$0$的$\R$的开集都含有$Y$里的负数，所以$A$不是开集。$Y=[0,1)\cup[2,3)$：$A=(-1,\frac32)\cap Y=[-1,\frac32]\cap Y$，既开又闭。$Y=\R$：$A=[0,1)$既不是开集，也不是闭集。
+
+      （2）$A$是$Y$的闭集，当且仅当$1\notin Y$。$1\notin Y$时，$A=[0,1]\cap Y$，$[0,1]$是$\R$的闭集，所以$A$是$Y$的闭集。$1\in Y$时，假如$A$是$Y$的闭集，就有$\R$的开集$U$使$Y\setminus A=U\cap Y$；$1\in Y\setminus A\subseteq U$，有$r>0$使$(1-r,1+r)\subseteq U$，可$(1-r,1)$里总有$A$的点，它也在$U\cap Y=Y\setminus A$里，矛盾。
+
+      $A$是$Y$的开集，当且仅当有$\varepsilon>0$使$(-\varepsilon,0)\cap Y=\varnothing$。有这样的$\varepsilon$时，$A=(-\varepsilon,1)\cap Y$，是$Y$的开集。反过来，$A=U\cap Y$、$U$是$\R$的开集时，$0\in U$，有$\varepsilon>0$使$(-\varepsilon,\varepsilon)\subseteq U$，于是$(-\varepsilon,0)\cap Y\subseteq U\cap Y=A$，而$A$里没有负数，所以$(-\varepsilon,0)\cap Y=\varnothing$。第（1）问的四个$Y$，正好是这两个条件成立与否的四种搭配。
+
+      （3）都不会变。由讲解里的定理，$A$作为$Y$的子空间和作为$\R$的子空间，拓扑相同；这三句只讲这个拓扑，真假也就和$Y$无关。具体地说，$[0,\frac12)=(-1,\frac12)\cap A$，第二句真；含$0$的$\R$的开集都含有$(0,1)$里的点，$\{0\}$不是$A$的开集，第三句假，子空间拓扑也就不是离散的，第一句假。
+
+      （4）只讲$A$的子空间拓扑的话，真假不随$Y$变；「$A$是$Y$的开集」却随$Y$变，所以它说的不是$A$自己，而是$A$和$Y$的关系。保证前一件事的，就是讲解里「$A$作为$Y$的子空间和作为$X$的子空间，拓扑相同」的那个定理。
+  reference: |
+    （1）开不闭：$Y=[0,2)$；闭不开：$Y=(-1,1)$；既开又闭：$Y=[0,1)\cup[2,3)$；都不是：$Y=\R$。
+
+    （2）$A$是$Y$的闭集当且仅当$1\notin Y$：$1\notin Y$时$A=[0,1]\cap Y$；$1\in Y$时，含$1$的开集都含有$A$的点，$Y\setminus A$不开。$A$是$Y$的开集当且仅当有$\varepsilon>0$使$(-\varepsilon,0)\cap Y=\varnothing$：这时$A=(-\varepsilon,1)\cap Y$；反过来，$A=U\cap Y$时$U$含某个$(-\varepsilon,\varepsilon)$，$(-\varepsilon,0)\cap Y\subseteq A$只能是空集。
+
+    （3）都不随$Y$变（子空间的传递性）：离散假、$[0,\frac12)$开真、$\{0\}$开假。
+
+    （4）在$Y$里开、闭是$A$与$Y$的关系，不是$A$的拓扑性质；内在性质只依赖$\mathcal T_A$，由传递性定理与$Y$无关。
+
+- id: p8
+  tier: thinking
+  statement: |
+    有人提议：$X$的子集$A$上的开集，就规定成「$X$的开集中含于$A$的那些」。
+
+    （1）取$X=\R$、$A=[0,1]$。这样规定的一族满足拓扑定义里的哪几条？
+
+    （2）给这一族再添上$A$自己，证明它成了$A$上的:term[拓扑]{id="math.topology.topology"}。在这个拓扑里，含$0$的开集有哪些？含$\frac12$的呢？
+
+    （3）和$[0,1]$的:term[子空间拓扑]{id="math.topology.subspace-topology"}比，第（2）问的拓扑丢掉了哪些开集？用它还说得出「离$0$很近的点」吗？
+
+    （4）讲解说，$A$是$X$的开集时，$A$的开集就是$X$的开集中含于$A$的那些，所以第（2）问的做法和子空间拓扑一样。反过来，两者一样时，$A$一定是$X$的开集吗？$X=\R$时，什么样的$A$使两者一样？
+  hints:
+    - |
+      （1）拓扑定义的 (1) 要$\varnothing$和$A$都在里面。（2）含$0$的$\R$的开集里，有没有负数？（3）$[0,\varepsilon)$在子空间拓扑里吗？（4）试试很小的$A$；再想想$A$有不止一个点、又不是开集时，能不能找到一个$U\cap A$，它既不是$A$，又不是$\R$的开集。
+    - |
+      （1）开集的并、有限交还是开集，含于$A$的集合的并、交也含于$A$；可$[0,1]$本身不是$\R$的开集。（2）添上$A$以后，并里有$A$时就是$A$，交里有$A$时可以把$A$去掉。（3）子空间拓扑里有$[0,\varepsilon)=(-1,\varepsilon)\cap A$。
+
+      （4）$A$只有一个点时，两边各是什么？$A$不是开集时，有$x\in A$，含$x$的每个开区间都有$A$外的点；再取$A$的另一点$y$，用以$x$为中心、不含$y$的开区间去截$A$。
+    - |
+      （1）满足 (2)、(3)：$\R$的开集的任意并、有限交还是$\R$的开集，含于$A$的集合并起来、交起来也含于$A$。(1) 只满足一半：$\varnothing$在里面，$A=[0,1]$却不在，它不是$\R$的开集。
+
+      （2）记添上$A$以后的一族为$\mathcal T'$，$\varnothing$、$A$都在里面。一族成员的并：有$A$参加时是$A$，否则是含于$A$的$\R$的开集；有限个成员的交：都是$A$时是$A$，否则是其中那些$\R$的开集的交，仍在这一族里。所以$\mathcal T'$是$A$上的拓扑。含$0$的只有$A$，因为$\R$的开集含$0$就含负数，不会含于$[0,1]$；含$\frac12$的除了$A$，还有$(\frac14,\frac34)$、$(0,1)$这样所有含$\frac12$、又含于$[0,1]$的$\R$的开集。
+
+      （3）子空间拓扑里有$[0,\varepsilon)=(-1,\varepsilon)\cap A$、$(1-\varepsilon,1]$这样贴着端点的开集，$\mathcal T'$里没有。在$\mathcal T'$里，含$0$的开集只有整个$A$，「离$0$很近的点」说不出来，$0$附近的点和远处的点分不开。不含$0$、$1$的开集，两个拓扑里是同一些，差别全在含端点的开集上。
+
+      （4）不一定。$A=\{a\}$时，$\mathcal T'=\{\varnothing,\{a\}\}$，子空间拓扑也是$\{\varnothing,\{a\}\}$，可$\{a\}$不是$\R$的开集。$X=\R$时，两者一样，当且仅当$A$是开集或者$A$只有一个点：设$A$不是开集、有不止一个点，取$x\in A$，使含$x$的每个开区间都有$A$外的点，再取$A$中另一点$y$，令$r=\frac{|x-y|}2$。$U\cap A$（$U=(x-r,x+r)$）在子空间拓扑里，含$x$、不含$y$，不是$A$；它也不是$\R$的开集，不然它含有一个含$x$的开区间，这个开区间又含于$A$，和$x$的取法矛盾，所以它不在$\mathcal T'$里。
+  reference: |
+    （1）满足任意并、有限交，$\varnothing$在里面，缺$A$（$[0,1]$不是$\R$的开集）。
+
+    （2）$\mathcal T'=\{U\in\mathcal T:U\subseteq A\}\cup\{A\}$是拓扑；含$0$的只有$A$；含$\frac12$的有$A$和所有含$\frac12$、含于$[0,1]$的$\R$的开集。
+
+    （3）丢掉了贴着端点的$[0,\varepsilon)$、$(1-\varepsilon,1]$等；「离端点近」无法表达。不含端点的开集两者相同。
+
+    （4）不一定：$A=\{a\}$。$\R$中两者相同当且仅当$A$是开集或只有一个点：$A$不是开集、至少两点时，取$x\in A$使含$x$的开区间都不含于$A$，另取$y\in A$，$(x-r,x+r)\cap A$（$r=\frac{|x-y|}2$）在子空间拓扑中，既不是$A$，也不是$\R$的开集。

@@ -1,0 +1,245 @@
+- id: p1
+  tier: easy
+  statement: |
+    下面哪些是$\R$的:term[开集]{id="math.topology.open-set"}？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        $\bigcup_{n=1}^{\infty}\bigl(n-\frac1n,\ n+\frac1n\bigr)$
+      - |
+        $\Q$
+      - |
+        $\{x\in\R:x^2\ge1\}$
+      - |
+        $\R\setminus\Z$
+      - |
+        $\{x\in\R:x^3>x\}$
+    value: [1, 4, 5]
+  hints:
+    - |
+      一点一点地查：集合里的每一点，两边是不是都还有一小段在集合里？有一点不行，就不是开集；写得成开区间的并，就是开集。
+    - |
+      A 里的开区间越来越短，要紧吗？B 看$0$的旁边有没有无理数，C 看$1$的左边。D 去掉全体整数，剩下的是哪些开区间的并？E 先把$x^3-x$分解因式。
+    - |
+      A：每个$\bigl(n-\frac1n,n+\frac1n\bigr)$都是开集，任意一族开集的并是开集，所以是。B：任给$\varepsilon>0$，由阿基米德性质（Archimedean property）取正整数$n>\frac{\sqrt2}\varepsilon$，无理数$\frac{\sqrt2}n$就在$B(0,\varepsilon)$里，所以不是。C：$1$在集合里，比$1$稍小的正数都不在，所以不是。
+
+      D：它是所有开区间$(n,n+1)$（$n\in\Z$）的并，所以是。E：$x^3-x$就是$x(x-1)(x+1)$，它大于$0$，就是$-1<x<0$或$x>1$，集合是$(-1,0)\cup(1,+\infty)$，所以是。选 A、D、E。
+  solution: |
+    A 是一族开区间的并，是开集；一点在其中一个开区间里有余地就够了，各个开区间多短都不要紧。B：$0\in\Q$，任给$\varepsilon>0$，由阿基米德性质（Archimedean property）有正整数$n>\frac{\sqrt2}\varepsilon$，无理数$\frac{\sqrt2}n$在$B(0,\varepsilon)$里，所以$\Q$不是开集。C：$1$满足$x^2\ge1$，比$1$稍小的正数都不满足，不是开集。
+
+    D 是所有$(n,n+1)$（$n\in\Z$）的并，是开集。E：$x^3>x$就是$x(x-1)(x+1)>0$，即$-1<x<0$或$x>1$，集合是$(-1,0)\cup(1,+\infty)$，是开集。选 A、D、E。
+
+- id: p2
+  tier: easy
+  statement: |
+    $U=\{(x,y):|x|<5,\ |y|<4\}$是$\R^2$的:term[开集]{id="math.topology.open-set"}，$p=(3,1)\in U$。使$B(p,\varepsilon)\subseteq U$的$\varepsilon$最大是多少？
+  answer:
+    type: number
+    value: 2
+  hints:
+    - |
+      $U$是去掉四条边的长方形，$B(p,\varepsilon)$是以$p$为圆心、不带边的圆盘。圆盘越来越大时，最先碰到哪一条边？
+    - |
+      四条边在直线$x=5$、$x=-5$、$y=4$、$y=-4$上，$p=(3,1)$到它们的距离各是多少？圆盘本身不取边上的点，半径正好等于最小的那个距离时，行不行？
+    - |
+      $p=(3,1)$到$x=5$、$x=-5$、$y=4$、$y=-4$的距离依次是$2$、$8$、$3$、$5$，最小的是$2$。$B(p,2)$里的点$(x,y)$满足$|x-3|<2$、$|y-1|<2$，所以$1<x<5$，$-1<y<3$，都在$U$里。$\varepsilon>2$时，$(5,1)$到$p$的距离是$2$，它在$B(p,\varepsilon)$里，却不在$U$里。所以$\varepsilon$最大是$2$，填$2$。
+  solution: |
+    $p=(3,1)$到四条边所在的直线$x=5$、$x=-5$、$y=4$、$y=-4$的距离是$2$、$8$、$3$、$5$。$B(p,2)$里的点满足$|x-3|<2$、$|y-1|<2$，即$1<x<5$、$-1<y<3$，都在$U$里；$\varepsilon>2$时，$(5,1)\in B(p,\varepsilon)$，而$(5,1)\notin U$。所以最大是$2$，由最近的那条边定。开球不取边上的点，所以半径正好等于$2$也行。
+
+- id: p3
+  tier: medium
+  statement: |
+    $U=\{(x,y)\in\R^2:x+2y<10\}$，$p=(1,2)\in U$。分别取$d_1$、$d_2$、$d_\infty$，使:term[开球]{id="math.topology.open-ball"}$B(p,\varepsilon)\subseteq U$的$\varepsilon$最大各是多少？按$d_1$、$d_2$、$d_\infty$的顺序填。
+  answer:
+    type: tuple
+    value: [5/2, sqrt(5), 5/3]
+  hints:
+    - |
+      把点写成$(1+u,\ 2+v)$，它在$U$里就是$u+2v<5$。三种开球各对$u$、$v$限制了什么？在这个限制下，$u+2v$最多能接近多大？
+    - |
+      $B(p,\varepsilon)$依次是$|u|+|v|<\varepsilon$、$\sqrt{u^2+v^2}<\varepsilon$、$\max\{|u|,|v|\}<\varepsilon$。分别用$u+2v\le2\bigl(|u|+|v|\bigr)$，柯西-施瓦茨不等式（Cauchy-Schwarz inequality）$u+2v\le\sqrt5\sqrt{u^2+v^2}$，和$u+2v\le3\max\{|u|,|v|\}$估计，再各找一个取等号的$(u,v)$。
+    - |
+      $d_1$：$u+2v\le2\bigl(|u|+|v|\bigr)<2\varepsilon$，$\varepsilon=\frac52$时$u+2v<5$，开球在$U$里。$\varepsilon>\frac52$时，$(u,v)=\bigl(0,\frac52\bigr)$在开球里，这时$u+2v=5$，点不在$U$里。所以最大是$\frac52$。
+
+      $d_2$：$u+2v\le\sqrt5\sqrt{u^2+v^2}<\sqrt5\,\varepsilon$，$\varepsilon=\sqrt5$时$u+2v<5$，开球在$U$里。$\varepsilon>\sqrt5$时，$(u,v)=(1,2)$在开球里，这时$u+2v=5$，点不在$U$里。所以最大是$\sqrt5$。
+
+      $d_\infty$：$u+2v\le3\max\{|u|,|v|\}<3\varepsilon$，$\varepsilon=\frac53$时$u+2v<5$，开球在$U$里。$\varepsilon>\frac53$时，$(u,v)=\bigl(\frac53,\frac53\bigr)$在开球里，这时$u+2v=5$，点不在$U$里。所以最大是$\frac53$，填$\bigl(\frac52,\sqrt5,\frac53\bigr)$。
+  solution: |
+    记点为$(1+u,2+v)$，在$U$里就是$u+2v<5$。$d_1$下$u+2v\le2\bigl(|u|+|v|\bigr)$，$(u,v)=\bigl(0,\frac52\bigr)$时取等号，值是$5$，所以最大是$\frac52$。$d_2$下由柯西-施瓦茨不等式（Cauchy-Schwarz inequality），$u+2v\le\sqrt5\sqrt{u^2+v^2}$，$(u,v)=(1,2)$时取等号，值是$5$，所以最大是$\sqrt5$，正是$p$到直线$x+2y=10$的距离。
+
+    $d_\infty$下$u+2v\le3\max\{|u|,|v|\}$，$(u,v)=\bigl(\frac53,\frac53\bigr)$时取等号，值是$5$，所以最大是$\frac53$。三种开球都不取边上的点，所以这些值都取得到。答案是$\bigl(\frac52,\sqrt5,\frac53\bigr)$：$d_\infty\le d_2\le d_1$，距离算得越大，开球越小，半径就可以越大。
+
+- id: p4
+  tier: medium
+  statement: |
+    设$X$是任意一个:term[度量空间]{id="math.topology.metric-space"}，下面哪些一定成立？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        $X$的子集$A_1$、$A_2$的并是:term[开集]{id="math.topology.open-set"}时，$A_1$、$A_2$中至少有一个是开集
+      - |
+        $U$是$X$的开集，$F$是$X$的:term[闭集]{id="math.topology.closed-set"}时，$U\setminus F$是开集
+      - |
+        $X$的有限子集（finite subset）都是闭集
+      - |
+        $X$的每个非空闭集都是一些闭球的并
+      - |
+        $X$的每个子集都是一些闭集的并
+    value: [2, 3, 5]
+  hints:
+    - |
+      成立的，用讲解里开集、闭集的定理推出来；不成立的，在$\R$里举一个反例。
+    - |
+      选项 A：把$\R$从$0$处分成两半，$0$归谁？选项 B：把$U\setminus F$写成两个集合的交。选项 C、E 先看$\{x\}$；选项 D：$\R$的闭球是什么样的集合，并得出$\{0\}$吗？
+    - |
+      选项 A：$(-\infty,0]$和$[0,+\infty)$的并是$\R$，是开集，可两个都不是$\R$的开集，$0$处没有余地，不成立。选项 B：$U\setminus F=U\cap(X\setminus F)$，$X\setminus F$是开集，两个开集的交是开集，成立。选项 C：每个$\{x\}$都是闭集，有限个闭集的并是闭集，$\varnothing$也是闭集，成立。
+
+      选项 D：$\R$的闭球是$[x-r,x+r]$，$r>0$，里面不止一个数，$\{0\}$是闭集，却不是闭球的并，不成立。选项 E：$X$的每个子集$A$都是所有$\{x\}$（$x\in A$）的并，每个$\{x\}$都是闭集，$\varnothing$自己就是闭集，成立。选 B、C、E。
+  solution: |
+    选项 A：$(-\infty,0]\cup[0,+\infty)=\R$是开集，可$0$在两个集合里都没有余地，两个都不是开集，不成立。选项 B：$U\setminus F=U\cap(X\setminus F)$是两个开集的交，成立。选项 C：每个$\{x\}$是闭集，有限个闭集的并是闭集（$\varnothing$也是闭集），成立。
+
+    选项 D：开集都是开球的并，闭集却不都是闭球的并，$\R$的闭球是$[x-r,x+r]$（$r>0$），并不出$\{0\}$，不成立。选项 E：每个子集都是它的各点组成的$\{x\}$的并，每个$\{x\}$都是闭集，$\varnothing$自己就是闭集，成立；闭集的任意并什么都并得出来，所以闭集的任意并不一定是闭集。选 B、C、E。
+
+- id: p5
+  tier: hard
+  statement: |
+    设$d$、$d'$都是$X$上的:term[度量]{id="math.topology.metric"}（metric），它们的:term[开球]{id="math.topology.open-ball"}分别记作$B(x,r)$、$B'(x,r)$。
+
+    （1）证明：$d$的:term[开集]{id="math.topology.open-set"}都是$d'$的开集，当且仅当对每个$x\in X$和每个$\varepsilon>0$，都有$\delta>0$使$B'(x,\delta)\subseteq B(x,\varepsilon)$。
+
+    （2）由此证明：$d(x,y)$和$\frac{d(x,y)}{1+d(x,y)}$的开集相同。后者也是度量，见[度量空间](lesson:math.topology.metric-spaces)第 5 题。
+
+    （3）$\R$上，$|x-y|$和$|x^3-y^3|$（它也是度量，见[度量空间](lesson:math.topology.metric-spaces)第 2 题）的开集相同吗？$|x-y|$和:term[离散度量]{id="math.topology.discrete-metric"}的呢？
+  hints:
+    - |
+      （1）两个方向都从定义出发：$B(x,\varepsilon)$自己就是$d$的开集；反过来，一点一点地查。（2）两个方向各用一次（1），每次都是给一个半径、找另一个半径。（3）$x^3$严格递增，$|x^3-y^3|$的开球是怎样的区间？离散度量有哪些开集？
+    - |
+      （2）$0<r<1$时，从$\frac t{1+t}<r$解出$t<\frac r{1-r}$。（3）$x-\varepsilon<y<x+\varepsilon$就是$(x-\varepsilon)^3<y^3<(x+\varepsilon)^3$，看$x^3$离这两头各有多远；反过来，$|y^3-x^3|<\varepsilon$就是$\sqrt[3]{x^3-\varepsilon}<y<\sqrt[3]{x^3+\varepsilon}$。离散度量那一问，看$\{0\}$。
+    - |
+      （1）设$d$的开集都是$d'$的开集。$B(x,\varepsilon)$是$d$的开集，所以是$d'$的开集；它含有$x$，所以有$\delta>0$使$B'(x,\delta)\subseteq B(x,\varepsilon)$。反过来，设后一个条件成立，$U$是$d$的开集，$x\in U$，则有$\varepsilon>0$使$B(x,\varepsilon)\subseteq U$，再有$\delta>0$使$B'(x,\delta)\subseteq B(x,\varepsilon)\subseteq U$。每个$x\in U$都这样，所以$U$是$d'$的开集。
+
+      （2）记$d'=\frac d{1+d}$。$0<r<1$时，$\frac{d(x,y)}{1+d(x,y)}<r$就是$(1-r)\,d(x,y)<r$，所以$B'(x,r)=B\bigl(x,\frac r{1-r}\bigr)$。任给$\varepsilon>0$，取$\delta=\frac\varepsilon{1+\varepsilon}$，则$0<\delta<1$，$\frac\delta{1-\delta}=\varepsilon$，$B'(x,\delta)=B(x,\varepsilon)$，由（1），$d$的开集都是$d'$的开集。又$d'\le d$，所以$B(x,\varepsilon)\subseteq B'(x,\varepsilon)$，把（1）里的两个度量对调，$d'$的开集都是$d$的开集。
+
+      （3）前一对相同。记$d(x,y)=|x-y|$，$d'(x,y)=|x^3-y^3|$。任给$x$和$\varepsilon>0$，$x^3$严格递增，$(x-\varepsilon)^3<x^3<(x+\varepsilon)^3$；取$\delta$为$x^3-(x-\varepsilon)^3$和$(x+\varepsilon)^3-x^3$中较小的，则$|y^3-x^3|<\delta$时$(x-\varepsilon)^3<y^3<(x+\varepsilon)^3$，即$x-\varepsilon<y<x+\varepsilon$。所以$B'(x,\delta)\subseteq B(x,\varepsilon)$。
+
+      反过来，令$a=\sqrt[3]{x^3-\varepsilon}$，$b=\sqrt[3]{x^3+\varepsilon}$，则$a<x<b$；取$\delta$为$x-a$和$b-x$中较小的，则$|y-x|<\delta$时$a<y<b$，即$x^3-\varepsilon<y^3<x^3+\varepsilon$。所以$B(x,\delta)\subseteq B'(x,\varepsilon)$，由（1），两者的开集相同。$10$和$11$的距离，一个是$1$，一个是$331$，开集却一样。
+
+      后一对不同。离散度量下每个子集都是开集，$|x-y|$的开集当然都在其中；可$\{0\}$是离散度量的开集，却不是$|x-y|$的开集，$0$的旁边总有别的实数。
+  reference: |
+    （1）（⇒）$B(x,\varepsilon)$是$d$的开集，故是$d'$的开集，含$x$，有$B'(x,\delta)\subseteq B(x,\varepsilon)$。（⇐）$U$是$d$的开集，$x\in U$，$B'(x,\delta)\subseteq B(x,\varepsilon)\subseteq U$。
+
+    （2）$0<r<1$时$B'(x,r)=B(x,\frac r{1-r})$；$\delta=\frac\varepsilon{1+\varepsilon}$给出$B'(x,\delta)=B(x,\varepsilon)$。反方向$d'\le d$，$B(x,\varepsilon)\subseteq B'(x,\varepsilon)$。
+
+    （3）相同：$x^3$严格递增，两种开球都是含$x$的开区间，互相套得进去（$\delta=\min\{x^3-(x-\varepsilon)^3,(x+\varepsilon)^3-x^3\}$；$\delta=\min\{x-\sqrt[3]{x^3-\varepsilon},\sqrt[3]{x^3+\varepsilon}-x\}$）。也可用$|y^3-x^3|\ge\frac14|y-x|^3$（$x^2+xy+y^2-\frac14(y-x)^2=\frac34(x+y)^2$）和$|y-x|\le1$时$|y^3-x^3|\le3(|x|+1)^2|y-x|$。$\delta$必须允许随$x$变。离散度量多出$\{0\}$等，不同。
+
+- id: p6
+  tier: hard
+  statement: |
+    设$U$是$\R$的非空:term[开集]{id="math.topology.open-set"}。对每个$x\in U$，令$I_x$是所有满足$x\in(a,b)\subseteq U$的开区间$(a,b)$的并。
+
+    （1）证明：$x\in I_x\subseteq U$，并且$I_x$是$(\alpha,\beta)$、$(\alpha,+\infty)$、$(-\infty,\beta)$、$\R$中的一种，这里$\alpha$、$\beta$是实数，$\alpha<\beta$。
+
+    （2）证明：$x$、$y$都属于$U$时，$I_x=I_y$，或者$I_x\cap I_y=\varnothing$。
+
+    （3）由此说明：$\R$的每个非空开集，都是一些两两不相交（pairwise disjoint）的集合的并，其中每一个都是第（1）问那四种之一。
+  hints:
+    - |
+      （1）$I_x$往左伸到哪里，看这些开区间的左端点；往右伸到哪里，看右端点。（2）两个有公共点的开区间，并起来是什么？设$I_x$和$I_y$有公共点，从$x$出发，经过公共点和$y$，走到$I_y$的任意一点。（3）把这些$I_x$并起来，相同的只算一个。
+    - |
+      （1）左端点全体有下界（lower bound）时，令$\alpha$为它们的下确界（infimum），右端点全体有上界（upper bound）时，令$\beta$为它们的上确界（supremum）；$\alpha<t\le x$时，有一个左端点小于$t$。（2）先证：$(a_1,b_1)$和$(a_2,b_2)$有公共点时，并是$\bigl(\min\{a_1,a_2\},\ \max\{b_1,b_2\}\bigr)$。（3）由（2），不同的$I_x$没有公共点。
+    - |
+      （1）把满足$x\in(a,b)\subseteq U$的开区间叫作合格的。$U$是开集，有$\varepsilon>0$使$(x-\varepsilon,x+\varepsilon)\subseteq U$，所以合格的开区间至少有一个，$x\in I_x$；它们都含于$U$，所以$I_x\subseteq U$。
+
+      合格的开区间的左端点全体不空，有下界时，由确界原理（least-upper-bound property）有下确界，记作$\alpha$；右端点全体有上界时，有上确界$\beta$。下面证明：$I_x$由满足$\alpha<t<\beta$的全体实数$t$组成，没有$\alpha$时不要求$\alpha<t$，没有$\beta$时不要求$t<\beta$。这正是那四种集合。
+
+      设$t\in I_x$，即有合格的$(a,b)$使$a<t<b$，于是$\alpha\le a<t<b\le\beta$。反过来，设$\alpha<t<\beta$。$t\le x$时，$t$不是左端点全体的下界，所以有合格的$(a,b)$使$a<t$，又$t\le x<b$，$t\in(a,b)\subseteq I_x$；$t>x$时，有合格的$(a,b)$使$t<b$，又$a<x<t$，也有$t\in I_x$。
+
+      （2）先证：开区间$(a_1,b_1)$、$(a_2,b_2)$有公共点$z$时，并就是$(a,b)$，$a=\min\{a_1,a_2\}$，$b=\max\{b_1,b_2\}$。并显然含于$(a,b)$。任取$t\in(a,b)$：$t\le z$时，$t$大于$a_1$、$a_2$中的一个，比如$a_1<t\le z<b_1$，$t$就在$(a_1,b_1)$里；$t>z$时同样，$t$小于$b_1$、$b_2$中的一个。
+
+      设$z\in I_x\cap I_y$，则有开区间$J_1$、$J_2$都含于$U$，$J_1$含有$x$、$z$，$J_2$含有$y$、$z$。任取$w\in I_y$，又有含于$U$的开区间$J_3$，它含有$y$、$w$。$J_1$和$J_2$有公共点$z$，$J_1\cup J_2$是开区间；它和$J_3$有公共点$y$，所以$J_1\cup J_2\cup J_3$也是开区间，它含有$x$、$w$，含于$U$，于是$w\in I_x$。这就证了$I_y\subseteq I_x$；把$x$、$y$对调，得$I_x\subseteq I_y$，两者相等。
+
+      （3）每个$x\in U$都属于$I_x$，每个$I_x$都含于$U$，所以$U$是所有$I_x$（$x\in U$）的并。相同的只算一个，由（2），不同的两两没有公共点；由（1），每一个都是那四种之一。
+
+      这样的集合还只有有限个，或者能排成一列。[可数集的子集与有理数集](lesson:math.logic-sets.countable-subsets)第 5 题（2）对开区间证过：先把有理数排成一列，每一个里都有有理数，各取列里排在最前面的那一个；两两不相交，取出来的就各不相同，按它们在列里的先后把这些集合排起来就行。四种集合里都有开区间，道理一样。
+  reference: |
+    （1）$U$开，合格的开区间不空，$x\in I_x\subseteq U$。$\alpha=\inf$左端点（无下界记$-\infty$），$\beta=\sup$右端点（无上界记$+\infty$）。$t\in I_x\Rightarrow\alpha\le a<t<b\le\beta$；$\alpha<t<\beta$：$t\le x$时取左端点$a<t$的合格区间，$a<t\le x<b$；$t>x$对称。端点取不到，因为不等式是严格的。
+
+    （2）引理：有公共点的两个开区间的并是开区间。$z\in I_x\cap I_y$，$w\in I_y$，三个开区间$J_1\ni x,z$、$J_2\ni z,y$、$J_3\ni y,w$并成含$x$、$w$且含于$U$的开区间，故$w\in I_x$；对称得相等。
+
+    （3）$U=\bigcup_{x\in U}I_x$，不同的$I_x$两两不相交。还可以证这种写法只有一种：若$U$是两两不相交的这类区间的并，含$x$的那一个必是$I_x$（它含于$I_x$；若不相等，它有一个端点在$I_x\subseteq U$里，这个端点属于另一个开的区间，于是两个区间相交）。至多可数见可数集的子集与有理数集第 5 题（2）。
+
+- id: p7
+  tier: thinking
+  statement: |
+    :term[开集]{id="math.topology.open-set"}的定义里，$\varepsilon$可以随$x$变。换一种更严的要求：$U$是:term[度量空间]{id="math.topology.metric-space"}$X$的子集，如果有一个$r>0$，使每个$x\in U$都有$B(x,r)\subseteq U$，就暂且说$U$是「一致开」的。一致开的集合当然是开集。
+
+    （1）$\R$的子集里，哪些一致开？证明你的结论。
+
+    （2）把$[0,1]\cup[2,3]$和$\Z$当作$\R$的:term[子空间]{id="math.topology.subspace"}，它们各有哪些子集一致开？
+
+    （3）证明：$U$一致开时，$X\setminus U$也一致开，所以一致开的集合既是开集，又是:term[闭集]{id="math.topology.closed-set"}。反过来，既开又闭的集合一定一致开吗？
+
+    （4）讲解里说，$\varnothing$和$X$、任意一族开集的并、有限个开集的交都是开集。把「开集」换成「一致开的集合」，这三条哪些还成立？
+  hints:
+    - |
+      （1）从$U$的一点出发，每一步走得比$r$短，能走到哪里？（2）在一段里面走得通，跨不到另一段；$\Z$里，半径多大的开球只含中心？（3）设$x\notin U$，看$B(x,r)$里有没有$U$的点；反过来的那一问，找各点余地越来越小的例子。（4）有限个正数里有最小的。
+    - |
+      （1）$x\in U$时，$x+\frac r2$、$x-\frac r2$也在$U$里，再从它们出发。（2）$[0,1]$的点和$[2,3]$的点相距至少是$1$。（3）$u\in U$，$d(u,x)<r$时，$x\in B(u,r)$。第（3）问、第（4）问的反例，都可以在$n$和$n+\frac1n$（$n=2,3,4,\dots$）组成的子空间里找：一对比一对挨得近。
+    - |
+      （1）只有$\varnothing$和$\R$。$\varnothing$里没有点要检查，$\R$也显然一致开。设$U$非空、一致开，$x\in U$，则$x\pm\frac r2$离$x$都不到$r$，都在$U$里；再从它们出发，$x\pm r$、$x\pm\frac{3r}2$、……都在$U$里。任何实数离其中某一个都不到$r$，所以也在$U$里，$U=\R$。
+
+      （2）$[0,1]\cup[2,3]$里有四个：$\varnothing$、$[0,1]$、$[2,3]$和整个空间。两段的点相距至少是$1$，取$r=1$，开球碰不到另一段，所以这四个都一致开。反过来，一致开的$U$要是含有一段里的某一点，在这一段里每一步走得比$r$短，走得到这一段的每一点，整段都在$U$里，所以只有这四个。$\Z$的每个子集都一致开：取$r=1$，$B(n,1)=\{n\}$。
+
+      （3）设$U$一致开，$r$是它的那个半径，任取$x\in X\setminus U$。假如$B(x,r)$里有$U$的点$u$，则$d(u,x)<r$，$x\in B(u,r)\subseteq U$，矛盾。所以$B(x,r)\subseteq X\setminus U$，$X\setminus U$也一致开，半径还是$r$。于是$U$和$X\setminus U$都是开集，$U$又是闭集。
+
+      反过来不对。设$X$由$n$和$n+\frac1n$（$n=2,3,4,\dots$）组成，当作$\R$的子空间，$U=\{2,3,4,\dots\}$。在$X$里，$n$、$n+\frac1n$到别的点的距离都不小于$\frac1n$，所以$B\bigl(n,\frac1n\bigr)$、$B\bigl(n+\frac1n,\frac1n\bigr)$都只含中心，$X$的每个子集都是开集，也都是闭集。可任给$r>0$，取$n\ge2$使$\frac1n<r$，则$n+\frac1n\in B(n,r)$，它不在$U$里，$U$不一致开。
+
+      （4）第一条、第三条成立，第二条不成立。$\varnothing$和$X$一致开，哪个$r$都行。$U_1,\dots,U_n$一致开，半径是$r_1,\dots,r_n$时，令$r$为其中最小的，交里的每一点$x$都有$B(x,r)\subseteq U_k$，$k=1,\dots,n$，所以交一致开。
+
+      任意并的反例，仍用（3）里的$X$：$B\bigl(n,\frac1n\bigr)=\{n\}$，每个$\{n\}$都一致开，可它们的并$\{2,3,4,\dots\}$不一致开。允许$\varepsilon$随$x$变，各处的余地不必商量成同一个数，任意并才保得住。
+  reference: |
+    （1）只有$\varnothing$、$\R$：$x\in U$推出$x+k\frac r2\in U$（$k\in\Z$），这些点的$r$开球盖住$\R$。
+
+    （2）$[0,1]\cup[2,3]$：$\varnothing$、$[0,1]$、$[2,3]$、全空间（$r=1$；段内小步走遍）。$\Z$：全体子集（$r=1$）。
+
+    （3）$x\notin U$，$u\in U\cap B(x,r)$则$x\in B(u,r)\subseteq U$，矛盾；补集用同一个$r$。反过来不对：$\{n,n+\frac1n:n\ge2\}$里的$\{2,3,\dots\}$（离散，每个子集既开又闭；$\frac1n\to0$）。别的例子也行，如$\R\setminus\{0\}$里的$(0,+\infty)$。
+
+    （4）$\varnothing$、$X$、有限交（取最小的$r$）成立；任意并不成立：各$\{n\}$一致开（$r=\frac1n$），并不一致开。由（3），任意交也不成立，有限并成立。一致开就是和补集隔开一个正的距离。
+
+- id: p8
+  tier: thinking
+  statement: |
+    讲解说，无穷多个:term[开集]{id="math.topology.open-set"}的交不一定是开集。设:term[度量空间]{id="math.topology.metric-space"}$X$偏偏是这样：任意一族开集（至少一个）的交总是开集。
+
+    （1）证明$X$的每个子集都是开集。
+
+    （2）把条件减弱，只要求任意一列开集$U_1,U_2,U_3,\dots$的交都是开集。第（1）问的结论还成立吗？
+
+    （3）讲解证过，:term[离散度量]{id="math.topology.discrete-metric"}下每个子集都是开集。证明：$\N^+$配上$|m-k|$，或者配上$\bigl|\frac1m-\frac1k\bigr|$，也是这样。后一个也是:term[度量]{id="math.topology.metric"}：$\frac1m=\frac1k$只在$m=k$时成立，三角不等式由绝对值的性质得到。
+
+    （4）$\N^+$上的这三种度量，开集都是全体子集。那么，只知道哪些子集是开集，判断得了两点的距离有没有上界、不同两点的距离可不可以任意小吗？
+  hints:
+    - |
+      （1）先看$\{x\}$：它是哪一族开球的交？（2）第（1）问里那一族开球，能不能只挑出一列？（3）给每个$m$找一个只含$m$的开球。（4）三种度量的开集一样，别的一样吗？
+    - |
+      （1）$\{x\}=\bigcap_{r>0}B(x,r)$；子集是它的各点组成的$\{x\}$的并。（2）$y\ne x$时，有正整数$n$使$\frac1n<d(x,y)$。（3）$k\ne m$时，$\bigl|\frac1m-\frac1k\bigr|$不小于$\frac1m-\frac1{m+1}$。（4）看$m$和$m+1$的三种距离，$1$和$m$的三种距离。
+    - |
+      （1）任取$x\in X$。$x$属于每个$B(x,r)$；$y\ne x$时，$y\notin B(x,d(x,y))$。所以$\bigcap_{r>0}B(x,r)=\{x\}$，它是一族开集的交，由条件是开集。$X$的任何子集都是它的各点组成的$\{x\}$的并，开集的并是开集，所以每个子集都是开集。
+
+      （2）还成立，只用$B(x,1),B\bigl(x,\frac12\bigr),B\bigl(x,\frac13\bigr),\dots$这一列就够了。$y\ne x$时，由阿基米德性质（Archimedean property）有正整数$n>\frac1{d(x,y)}$，于是$\frac1n<d(x,y)$，$y\notin B\bigl(x,\frac1n\bigr)$，所以这一列的交也是$\{x\}$。于是每个$\{x\}$是开集，每个子集都是开集；这时任意一族开集的交当然也是开集，两个条件是一回事。
+
+      （3）只要说明每个$\{m\}$都是开集，别的子集都是它们的并。$|m-k|$下，$B(m,1)=\{m\}$。$\bigl|\frac1m-\frac1k\bigr|$下，$k>m$时距离$\frac1m-\frac1k$不小于$\frac1m-\frac1{m+1}=\frac1{m(m+1)}$；${k<m}$时距离$\frac1k-\frac1m$不小于$\frac1{m-1}-\frac1m=\frac1{m(m-1)}$，它大于$\frac1{m(m+1)}$。所以$B\bigl(m,\frac1{m(m+1)}\bigr)=\{m\}$。
+
+      （4）都判断不了，三种度量的开集一样，答案却不一样。离散度量、$\bigl|\frac1m-\frac1k\bigr|$下两点的距离都不超过$1$，$|m-k|$却没有上界。离散度量、$|m-k|$下不同的两点相距至少是$1$，$\bigl|\frac1m-\frac1k\bigr|$下$m$和$m+1$的距离是$\frac1{m(m+1)}$，可以任意小。开集只说得出每一点周围有没有余地，说不出余地有多大。
+  reference: |
+    （1）$\{x\}=\bigcap_{r>0}B(x,r)$是开集，子集是$\{x\}$的并。
+
+    （2）成立：$\{x\}=\bigcap_{n\ge1}B(x,\frac1n)$，由阿基米德性质。所以「可数交」和「任意交」的条件等价，都等价于每个子集是开集。
+
+    （3）$B(m,\frac12)$、$B(m,1)$、$B(m,\frac1{m(m+1)})$都是$\{m\}$。
+
+    （4）都不能：三种度量开集相同，一种有上界且距离不小于$1$，一种无上界，一种有上界而距离可任意小。开集不决定距离的大小，也不决定「一致」的余地（第三种没有一个$r$管所有的点，见第 7 题）。

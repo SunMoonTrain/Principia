@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 300" width="590" height="300" font-size="15">
+  <!-- 左：大开球半径 r = 120，y 离中心 66，小开球半径 ε = 54，内切；z 在小开球里 -->
+  <circle cx="142" cy="136" r="120" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4" />
+  <circle cx="208" cy="136" r="54" fill-opacity="0.18" stroke-width="1.8" stroke-dasharray="5 4" style="fill: var(--accent, #2563eb); stroke: var(--accent, #2563eb)" />
+  <line x1="142" y1="136" x2="50.1" y2="213.1" stroke="currentColor" stroke-width="1.2" />
+  <line x1="142" y1="136" x2="208" y2="136" stroke="currentColor" stroke-width="1.6" />
+  <line x1="208" y1="136" x2="262" y2="136" stroke-width="1.8" style="stroke: var(--accent, #2563eb)" />
+  <line x1="142" y1="136" x2="216" y2="106" stroke="currentColor" stroke-width="1" stroke-opacity="0.75" />
+  <line x1="208" y1="136" x2="216" y2="106" stroke="currentColor" stroke-width="1" stroke-opacity="0.75" />
+  <circle cx="142" cy="136" r="4" fill="currentColor" />
+  <circle cx="208" cy="136" r="4" style="fill: var(--accent, #2563eb)" />
+  <circle cx="216" cy="106" r="3" fill="currentColor" />
+  <text x="132" y="129" text-anchor="middle" fill="currentColor" font-style="italic">x</text>
+  <text x="222" y="131" text-anchor="middle" fill="currentColor" font-style="italic">y</text>
+  <text x="228" y="107" text-anchor="middle" fill="currentColor" font-style="italic">z</text>
+  <text x="84" y="167" text-anchor="middle" fill="currentColor" font-style="italic">r</text>
+  <text x="181" y="154" text-anchor="middle" fill="currentColor" font-size="13"><tspan font-style="italic">d</tspan><tspan dx="2">(</tspan><tspan font-style="italic">x</tspan>, <tspan font-style="italic">y</tspan><tspan dx="2">)</tspan></text>
+  <text x="235" y="154" text-anchor="middle" fill="currentColor" font-style="italic">ε</text>
+  <text x="142" y="284" text-anchor="middle" fill="currentColor">开球是开集：<tspan font-style="italic">r</tspan> = <tspan font-style="italic">d</tspan><tspan dx="2">(</tspan><tspan font-style="italic">x</tspan>, <tspan font-style="italic">y</tspan><tspan dx="2">)</tspan> + <tspan font-style="italic">ε</tspan></text>
+  <!-- 右：闭球半径 r = 68，y 离中心 122，小开球半径 ε = 54，外切；z 在小开球里 -->
+  <circle cx="388" cy="136" r="68" fill="none" stroke="currentColor" stroke-width="1.8" />
+  <circle cx="510" cy="136" r="54" fill-opacity="0.18" stroke-width="1.8" stroke-dasharray="5 4" style="fill: var(--accent, #2563eb); stroke: var(--accent, #2563eb)" />
+  <line x1="388" y1="136" x2="456" y2="136" stroke="currentColor" stroke-width="1.6" />
+  <line x1="456" y1="136" x2="510" y2="136" stroke-width="1.8" style="stroke: var(--accent, #2563eb)" />
+  <line x1="388" y1="136" x2="492" y2="106" stroke="currentColor" stroke-width="1" stroke-opacity="0.75" />
+  <line x1="510" y1="136" x2="492" y2="106" stroke="currentColor" stroke-width="1" stroke-opacity="0.75" />
+  <circle cx="388" cy="136" r="4" fill="currentColor" />
+  <circle cx="510" cy="136" r="4" style="fill: var(--accent, #2563eb)" />
+  <circle cx="492" cy="106" r="3" fill="currentColor" />
+  <text x="378" y="129" text-anchor="middle" fill="currentColor" font-style="italic">x</text>
+  <text x="523" y="131" text-anchor="middle" fill="currentColor" font-style="italic">y</text>
+  <text x="505" y="104" text-anchor="middle" fill="currentColor" font-style="italic">z</text>
+  <text x="422" y="154" text-anchor="middle" fill="currentColor" font-style="italic">r</text>
+  <text x="483" y="154" text-anchor="middle" fill="currentColor" font-style="italic">ε</text>
+  <text x="442" y="284" text-anchor="middle" fill="currentColor">闭球是闭集：<tspan font-style="italic">d</tspan><tspan dx="2">(</tspan><tspan font-style="italic">x</tspan>, <tspan font-style="italic">y</tspan><tspan dx="2">)</tspan> = <tspan font-style="italic">r</tspan> + <tspan font-style="italic">ε</tspan></text>
+</svg>

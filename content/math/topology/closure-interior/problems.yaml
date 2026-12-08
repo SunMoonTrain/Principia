@@ -1,0 +1,218 @@
+- id: p1
+  tier: easy
+  statement: |
+    把$A=[0,2)\cup\{4\}\cup(5,+\infty)$当作$\R$的子集。它的边界$\partial A$里有几个点？
+  answer:
+    type: number
+    value: 4
+    exact: true
+  hints:
+    - |
+      边界是闭包去掉内部。也可以逐点看：一点的每个:term[邻域]{id="math.topology.neighborhood"}是不是既碰到$A$，又碰到$A$外面？
+    - |
+      $\Int A=(0,2)\cup(5,+\infty)$：单独的$4$周围没有一整段开区间在$A$里。$\overline A=[0,2]\cup\{4\}\cup[5,+\infty)$。
+    - |
+      $\partial A=\overline A\setminus\Int A=\{0,2,4,5\}$。$0$、$2$、$5$是区间的端点；$4$属于$A$，可它的每个邻域里都有不属于$A$的点，它也是边界点。一共有$4$个点。
+  solution: |
+    $\Int A=(0,2)\cup(5,+\infty)$，$\overline A=[0,2]\cup\{4\}\cup[5,+\infty)$，所以$\partial A=\{0,2,4,5\}$，有$4$个点。边界点可以属于$A$（$0$、$4$），也可以不属于$A$（$2$、$5$）；单独的一点$4$不是内点，它是边界点。
+
+- id: p2
+  tier: easy
+  statement: |
+    $X=\{1,2,3,4\}$取:term[拓扑]{id="math.topology.topology"}$\{\varnothing,\{1\},\{2\},\{1,2\},\{1,2,3\},X\}$。$\{1\}$的:term[闭包]{id="math.topology.closure"}$\overline{\{1\}}$、$\{3\}$的闭包$\overline{\{3\}}$和$\{1,3,4\}$的内部$\Int\{1,3,4\}$各有几个元素？按这个顺序填。
+  answer:
+    type: tuple
+    value: [3, 2, 1]
+    exact: true
+  hints:
+    - |
+      闭集是开集的补集，先把六个闭集写出来，闭包是包含这个集合的闭集的交。也可以逐点用「$x\in\overline A$，当且仅当$x$的每个邻域都与$A$相交」，只看含$x$的开集就够了。
+    - |
+      闭集是$X$、$\{2,3,4\}$、$\{1,3,4\}$、$\{3,4\}$、$\{4\}$、$\varnothing$。含于$\{1,3,4\}$的开集只有$\varnothing$和$\{1\}$。
+    - |
+      包含$\{1\}$的闭集是$X$和$\{1,3,4\}$，交是$\{1,3,4\}$，有$3$个元素。包含$\{3\}$的闭集是$X$、$\{2,3,4\}$、$\{1,3,4\}$、$\{3,4\}$，交是$\{3,4\}$，有$2$个元素。$\Int\{1,3,4\}=\{1\}$，有$1$个元素，依次填$3$、$2$、$1$。
+  solution: |
+    闭集是六个开集的补集：$X$、$\{2,3,4\}$、$\{1,3,4\}$、$\{3,4\}$、$\{4\}$、$\varnothing$。包含$\{1\}$的闭集交起来是$\{1,3,4\}$，包含$\{3\}$的交起来是$\{3,4\}$；含于$\{1,3,4\}$的最大的开集是$\{1\}$。逐点查也一样：含$3$的开集$\{1,2,3\}$、$X$都含$1$，所以$3\in\overline{\{1\}}$；含$2$的开集$\{2\}$不含$1$，所以$2$不在$\overline{\{1\}}$里。答案依次是$3$、$2$、$1$。
+
+- id: p3
+  tier: medium
+  statement: |
+    设$A_1$、$A_2$是:term[拓扑空间]{id="math.topology.topological-space"}$X$的任意两个子集。下面哪些一定成立？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        $\overline{A_1\cap A_2}=\overline{A_1}\cap\overline{A_2}$
+      - |
+        $\overline{A_1\cup A_2}=\overline{A_1}\cup\overline{A_2}$
+      - |
+        $\Int(A_1\cup A_2)=\Int A_1\cup\Int A_2$
+      - |
+        $\partial(A_1\cup A_2)=\partial A_1\cup\partial A_2$
+      - |
+        $\Int(A_1\cap A_2)=\Int A_1\cap\Int A_2$
+    value: [2, 5]
+  hints:
+    - |
+      讲解里证过：$A\subseteq E$时$\overline A\subseteq\overline E$，$\Int A\subseteq\Int E$，由此得到选项 A、B、C、E 里等式一边的包含。另一边先这样查：右边是闭集（开集），又包含（含于）左边取闭包（内部）的那个集合时，右边就包含（含于）左边。要是这样查出来的仍是已有的那一边，就到$\R$里找具体的$A_1$、$A_2$作反例。边界没有「$A\subseteq E$时$\partial A\subseteq\partial E$」这样的性质，选项 D 也到$\R$里试。
+    - |
+      有限个:term[闭集]{id="math.topology.closed-set"}的并是闭集，有限个开集的交是开集。反例试$A_1=(0,1)$、$A_2=(1,2)$，再试$A_1=[0,1]$、$A_2=[1,2]$。
+    - |
+      选项 B：$\overline{A_1}\cup\overline{A_2}$是包含$A_1\cup A_2$的闭集，所以包含$\overline{A_1\cup A_2}$；反过来，$A_1$、$A_2$都含于$A_1\cup A_2$，各自的闭包也就含于$\overline{A_1\cup A_2}$，成立。选项 E：$\Int A_1\cap\Int A_2$是含于$A_1\cap A_2$的开集，所以含于$\Int(A_1\cap A_2)$；反过来，$A_1\cap A_2$含于$A_1$、$A_2$，它的内部也就含于$\Int A_1$、$\Int A_2$，成立。
+
+      选项 A：$(0,1)\cap(1,2)=\varnothing$，闭包的交却是$\{1\}$。选项 C：$[0,1]\cup[1,2]$的内部是$(0,2)$，内部的并却是$(0,1)\cup(1,2)$，少了$1$。选项 D：还是这两个集合，并的边界是$\{0,2\}$，边界的并却是$\{0,1,2\}$。选 B、E。
+  solution: |
+    选项 B 成立：$\overline{A_1}\cup\overline{A_2}$是包含$A_1\cup A_2$的闭集，包含$\overline{A_1\cup A_2}$；又由$A_i\subseteq A_1\cup A_2$得$\overline{A_i}\subseteq\overline{A_1\cup A_2}$。选项 E 成立：$\Int A_1\cap\Int A_2$是含于$A_1\cap A_2$的开集，含于$\Int(A_1\cap A_2)$；又由$A_1\cap A_2\subseteq A_i$得$\Int(A_1\cap A_2)\subseteq\Int A_i$。
+
+    在$\R$里，$A_1=(0,1)$、$A_2=(1,2)$时，$\overline{A_1\cap A_2}=\varnothing$，$\overline{A_1}\cap\overline{A_2}=\{1\}$，选项 A 不成立。$A_1=[0,1]$、$A_2=[1,2]$时，$\Int(A_1\cup A_2)=(0,2)$，$\Int A_1\cup\Int A_2$不含$1$，选项 C 不成立；$\partial(A_1\cup A_2)=\{0,2\}$，$\partial A_1\cup\partial A_2=\{0,1,2\}$，选项 D 不成立。选 B、E。
+
+- id: p4
+  tier: medium
+  statement: |
+    把$A=(\Q\cap(0,1))\cup(1,2)$当作$\R$的子集。从$A$出发，反复取:term[闭包]{id="math.topology.closure"}、取内部，先后次序随意，一共能得到几个不同的集合（$A$自己也算）？
+  answer:
+    type: number
+    value: 5
+    exact: true
+  hints:
+    - |
+      先求$\Int A$和$\overline A$，再对得到的集合接着取，每次看是不是已经出现过。同一种连取两次不会变：$\Int A$是开集，$\overline A$是闭集。
+    - |
+      照例 1 的道理，每个开区间里既有有理数，也有无理数，所以$\Q\cap(0,1)$的点都不是内点，$[0,1]$的点都在它的闭包里。于是$\Int A=(1,2)$，$\overline A=[0,2]$。
+    - |
+      接着取：$\Int\overline A=(0,2)$，$\overline{\Int A}=[1,2]$。再取就回到已有的集合：$\overline{(0,2)}=[0,2]$，$\Int[1,2]=(1,2)$，开集取内部、闭集取闭包都不变。不同的集合是$A$、$(1,2)$、$[0,2]$、$(0,2)$、$[1,2]$，一共$5$个。
+  solution: |
+    每个开区间里都有无理数，$\Q\cap(0,1)$的点都不是内点，所以$\Int A=(1,2)$；$[0,1]$的点的每个邻域里都有$(0,1)$里的有理数，所以$\overline A=[0,2]$。接着$\Int\overline A=(0,2)$，$\overline{\Int A}=[1,2]$。对这五个集合再取闭包、内部，得到的都还在其中：$\overline{(0,2)}=[0,2]$，$\Int[1,2]=(1,2)$，开集的内部、闭集的闭包是它自己。所以一共有$5$个。
+
+- id: p5
+  tier: hard
+  statement: |
+    设$(X,d)$是:term[度量空间]{id="math.topology.metric-space"}，$A$是$X$的非空子集。对$x\in X$，令$d(x,A)=\inf\{d(x,a):a\in A\}$，即这些距离的下确界（infimum）。
+
+    （1）证明：$x\in\overline A$，当且仅当$d(x,A)=0$。
+
+    （2）证明：$x\in\overline A$，当且仅当有$A$里的点列（sequence）$\{x_n\}$使$d(x_n,x)\to0$，也就是$\{x_n\}$:term[收敛]{id="math.topology.convergent-sequence"}（converge）于$x$，见[度量空间中的收敛](lesson:math.topology.metric-convergence)。
+
+    （3）证明：$r>0$时，$\{x\in X:d(x,A)<r\}$是:term[开集]{id="math.topology.open-set"}，并且$\overline A=\bigcap_{n=1}^{\infty}\{x\in X:d(x,A)<\frac1n\}$。由此说明：度量空间的每个:term[闭集]{id="math.topology.closed-set"}都是一列开集的交。
+  hints:
+    - |
+      （1）讲解说过，度量空间里$x\in\overline A$当且仅当每个开球$B(x,r)$都与$A$相交；$d(x,A)=0$又是什么意思？（2）$x\in\overline A$时，每个$B(x,\frac1n)$里都有$A$的点。（3）$d(x,A)<r$，就是有$a\in A$使$d(x,a)<r$。
+    - |
+      （1）$d(x,A)\ge0$，它等于$0$，就是每个$r>0$都不是$\{d(x,a):a\in A\}$的下界（lower bound）。（2）对每个正整数$n$取$x_n\in B(x,\frac1n)\cap A$；反过来，$d(x_n,x)\to0$时，每个$B(x,r)$都装得下从某一项起的全部项。（3）$\{x:d(x,A)<r\}=\bigcup_{a\in A}B(a,r)$；对每个正整数$n$都有$d(x,A)<\frac1n$，就是$d(x,A)=0$。
+    - |
+      （1）$d(x,A)\ge0$。$d(x,A)=0$，就是每个$r>0$都不是$\{d(x,a):a\in A\}$的下界，即对每个$r>0$都有$a\in A$使$d(x,a)<r$，也就是每个开球$B(x,r)$都与$A$相交。讲解说过，度量空间里这正是$x\in\overline A$。
+
+      （2）设$x\in\overline A$。对每个正整数$n$，$B(x,\frac1n)$与$A$相交，取其中一点$x_n$，则$x_n\in A$，$0\le d(x_n,x)<\frac1n$，所以$d(x_n,x)\to0$。反过来，设$x_n\in A$，$d(x_n,x)\to0$，任给$r>0$，有$n$使$d(x_n,x)<r$，$x_n$就是$B(x,r)$里$A$的点。每个开球都与$A$相交，所以$x\in\overline A$。
+
+      （3）$d(x,A)<r$当且仅当有$a\in A$使$d(x,a)<r$，即$x\in B(a,r)$，所以$\{x:d(x,A)<r\}=\bigcup_{a\in A}B(a,r)$，它是开球的并，是开集。$x$属于每一个$\{x:d(x,A)<\frac1n\}$，就是$0\le d(x,A)<\frac1n$对每个正整数$n$都成立；这只能是$d(x,A)=0$，否则取$n>\frac1{d(x,A)}$就不成立。由（1），这正是$x\in\overline A$。
+
+      $F$是非空闭集时$\overline F=F$，所以$F$是开集$\{x:d(x,F)<\frac1n\}$（$n=1,2,\dots$）的交；$F=\varnothing$时，它是一列$\varnothing$的交。
+  reference: |
+    （1）$d(x,A)=0$当且仅当对每个$r>0$都有$a\in A$使$d(x,a)<r$，即每个$B(x,r)$与$A$相交；度量空间里只看开球（讲解「为什么有用」），这就是$x\in\overline A$。
+
+    （2）⇒：对每个$n$取$x_n\in B(x,\frac1n)\cap A$（用到正整数为指标的选择，不必提）。⇐：$d(x_n,x)\to0$，每个$B(x,r)$都含某个$x_n\in A$。
+
+    （3）$\{x:d(x,A)<r\}=\bigcup_{a\in A}B(a,r)$是开集；$\bigcap_n\{x:d(x,A)<\frac1n\}=\{x:d(x,A)=0\}=\overline A$。非空闭集$F=\overline F$是一列开集的交；$F=\varnothing$时取每个开集都是$\varnothing$。
+
+    常见的漏洞：（1）只证了一个方向；（2）没要求$x_n$取在$A$里；（3）没说明$\{x:d(x,A)<r\}$是开集，或漏了$F=\varnothing$。
+
+- id: p6
+  tier: hard
+  statement: |
+    设$A$是:term[拓扑空间]{id="math.topology.topological-space"}$X$的子集。从$A$出发，反复取:term[闭包]{id="math.topology.closure"}、取内部，先后次序随意，会得到一些集合。
+
+    （1）记$U=\Int\overline A$。证明$\Int\overline U=U$。
+
+    （2）证明$\overline{\Int\overline{\Int A}}=\overline{\Int A}$。
+
+    （3）由此证明：这样至多得到$7$个不同的集合（$A$自己也算）。
+
+    （4）在$\R$里举一个正好得到$7$个不同集合的$A$。
+  hints:
+    - |
+      （1）（2）都两头夹，用讲解里证过的：$A\subseteq E$时$\overline A\subseteq\overline E$，$\Int A\subseteq\Int E$。一头用$U$是开集，一头用$U\subseteq\overline A$。（3）同一种连取两次不变；交替地取，看第几步开始重复。（4）把几种情形拼在一起：缺一个点的开区间、单独的一点、一段里的有理数。
+    - |
+      （1）$U$是含于$\overline U$的开集，所以$U\subseteq\Int\overline U$；$U\subseteq\overline A$，所以$\overline U\subseteq\overline A$，再取内部。（2）记$F=\overline{\Int A}$，照第（1）问的样子，开集、内部换成闭集、闭包。（3）分别以$\Int A$、$\overline A$开头交替地取，用（1）（2）截断。（4）试$(0,1)\cup(1,2)\cup\{3\}\cup(\Q\cap[4,5])$。
+    - |
+      （1）$U$是开集，又$U\subseteq\overline U$，所以$U\subseteq\Int\overline U$。另一方面$U\subseteq\overline A$，所以$\overline U\subseteq\overline{\overline A}=\overline A$，再取内部得$\Int\overline U\subseteq\Int\overline A=U$。所以$\Int\overline U=U$。
+
+      （2）记$F=\overline{\Int A}$，它是闭集。$\Int A$是含于$F$的开集，所以$\Int A\subseteq\Int F$，取闭包得$F\subseteq\overline{\Int F}$。另一方面$\Int F\subseteq F$，所以$\overline{\Int F}\subseteq\overline F=F$，于是$\overline{\Int F}=F$。
+
+      （3）开集取内部、闭集取闭包都不变，所以连着取同一种和只取一次一样，只要看交替地取。以内部开头：$\Int A$，$\overline{\Int A}$，$\Int\overline{\Int A}$，再取闭包，由第（2）问回到$\overline{\Int A}$，以后就在这几个里打转。以闭包开头：$\overline A$，$\Int\overline A$，$\overline{\Int\overline A}$，再取内部，由第（1）问回到$\Int\overline A$。连同$A$，至多$7$个。
+
+      （4）取$A=(0,1)\cup(1,2)\cup\{3\}\cup(\Q\cap[4,5])$。$\Int A=(0,1)\cup(1,2)$，$\overline A=[0,2]\cup\{3\}\cup[4,5]$，$\Int\overline A=(0,2)\cup(4,5)$，$\overline{\Int A}=[0,2]$，$\overline{\Int\overline A}=[0,2]\cup[4,5]$，$\Int\overline{\Int A}=(0,2)$。这$7$个集合两两不同：含$3$的只有$A$和$\overline A$，前者不含无理数$4+\frac{\sqrt2}4$，后者含；剩下五个里，含$\frac92$的是$\Int\overline A$和$\overline{\Int\overline A}$，看含不含$0$就分开；最后三个里只有$\Int A$不含$1$，$\overline{\Int A}$和$\Int\overline{\Int A}$看含不含$0$分开。
+  reference: |
+    （1）$U$开且$U\subseteq\overline U$，故$U\subseteq\Int\overline U$；$U\subseteq\overline A$，故$\overline U\subseteq\overline A$，$\Int\overline U\subseteq\Int\overline A=U$。
+
+    （2）$F=\overline{\Int A}$：$\Int A\subseteq\Int F$，故$F\subseteq\overline{\Int F}$；$\Int F\subseteq F$，故$\overline{\Int F}\subseteq F$。也可以对$X\setminus A$用（1），再取补集。
+
+    （3）开集取内部、闭集取闭包不变；交替的取法由（1）（2）截断。至多 7 个：$A$、$\Int A$、$\overline A$、$\Int\overline A$、$\overline{\Int A}$、$\overline{\Int\overline A}$、$\Int\overline{\Int A}$。这是库拉托夫斯基（Kuratowski）的闭包与内部问题；闭包和补集交替取时至多 14 个。
+
+    （4）上面的例子 7 个两两不同，用$0$、$1$、$3$、$\frac92$、$4+\frac{\sqrt2}4$的归属区分。
+
+- id: p7
+  tier: thinking
+  statement: |
+    内部是含于$A$的最大的:term[开集]{id="math.topology.open-set"}，闭包是包含$A$的最小的:term[闭集]{id="math.topology.closed-set"}。把开、闭对调一下，又会怎样？
+
+    （1）在$\R$里，包含$[0,1]$的开集中有没有最小的？含于$(0,1)$的闭集中有没有最大的？
+
+    （2）讲解说，内部、闭包总是有的，因为开集的任意并还是开集，闭集的任意交还是闭集。第（1）问里的两种，要的是开集、闭集的什么性质？为什么不一定有？
+
+    （3）例 2 里，含每一点的开集中都有一个最小的。开集只有有限个时总是这样：含这一点的开集只有有限个，交起来就是最小的（见[拓扑空间](lesson:math.topology.topological-spaces)第 3 题）。反过来，含每一点的开集中都有最小的，开集是不是只有有限个？那一节例 1 的拓扑（由$\varnothing$、$\R$和所有$(a,+\infty)$组成）里，含$0$的开集中有没有最小的？
+
+    （4）设拓扑空间$X$的每一点$x$都有一个含$x$的最小的开集$U_x$。用$U_x$说出$x\in\overline A$的条件。这时包含$A$的开集中有没有最小的？
+  hints:
+    - |
+      （1）设$U$是包含$[0,1]$的开集，它一定比$[0,1]$大；从$U$里去掉一个不在$[0,1]$里的点，还是开集吗？（2）内部是一族开集的并，闭包是一族闭集的交；对调以后，要的是一族开集的交、一族闭集的并。（3）试试每个单点集都是开集的拓扑；射线组成的那个拓扑里，把含$0$的开集交起来看看。（4）每个含$x$的开集都包含$U_x$。
+    - |
+      （1）$[0,1]$不是开集，所以$U\ne[0,1]$；取$y\in U\setminus[0,1]$，$\{y\}$是闭集，$U\setminus\{y\}$是开集。（2）$\bigcap_{n=1}^{\infty}\bigl(-\frac1n,1+\frac1n\bigr)=[0,1]$不是开集。（3）$\N$上的离散拓扑里，含$n$的最小的开集是$\{n\}$；射线组成的那个拓扑里，含$0$的开集是$\R$和$a<0$时的$(a,+\infty)$，交起来是$[0,+\infty)$。（4）$x\in\overline A$当且仅当$U_x$与$A$相交；看$\bigcup_{a\in A}U_a$。
+    - |
+      （1）都没有。设$U$是包含$[0,1]$的开集，$[0,1]$不是开集，所以$U$里有不属于$[0,1]$的点$y$。$\{y\}$是$\R$的闭集，$U\setminus\{y\}=U\cap(\R\setminus\{y\})$是开集，仍包含$[0,1]$，又比$U$小，所以$U$不是最小的。同样，设$F$是含于$(0,1)$的闭集，$(0,1)$不是闭集，取$y\in(0,1)\setminus F$，$F\cup\{y\}$就是更大的、含于$(0,1)$的闭集。
+
+      （2）包含$A$的最小的开集要是有，它就是包含$A$的所有开集的交，所以它有，当且仅当这个交是开集。拓扑只保证有限个开集的交是开集，这个交可以不是：$\bigcap_{n=1}^{\infty}\bigl(-\frac1n,1+\frac1n\bigr)=[0,1]$。含于$A$的最大的闭集同理，它有，当且仅当含于$A$的所有闭集的并是闭集，而闭集只保证有限个的并还是闭集。
+
+      （3）不一定。$\N$上的离散拓扑里，$\{n\}$是开集，含$n$的开集都包含它，所以它是含$n$的最小的开集；可$\N$的每个子集都是开集，开集有无穷多个。所以第（4）问说的空间不限于只有有限个开集的。射线组成的那个拓扑里，含$0$的开集是$\R$和$a<0$时的$(a,+\infty)$，交起来是$[0,+\infty)$，不在这个拓扑里；每个$(a,+\infty)$都包含更小的$(\frac a2,+\infty)$，所以没有最小的。
+
+      （4）每个含$x$的开集都包含$U_x$，$U_x$自己又是$x$的邻域，所以「$x$的每个邻域都与$A$相交」就是「$U_x$与$A$相交」，这是$x\in\overline A$的条件，例 2 正是这样查的。包含$A$的开集中有最小的：$\bigcup_{a\in A}U_a$是开集，包含$A$；每个包含$A$的开集$V$都含每个$a\in A$，所以包含$U_a$，也就包含这个并。
+  reference: |
+    （1）都没有：开集$U\supseteq[0,1]$一定比$[0,1]$大（$[0,1]$不是开集），去掉$U\setminus[0,1]$中一点仍是开集；闭集$F\subseteq(0,1)$一定比$(0,1)$小，添上一点仍是闭集。
+
+    （2）最小的开集$\supseteq A$存在当且仅当包含$A$的所有开集的交是开集；最大的闭集$\subseteq A$存在当且仅当含于$A$的所有闭集的并是闭集。拓扑只保证有限交、有限并，一般不成立：$\bigcap_n(-\frac1n,1+\frac1n)=[0,1]$。
+
+    （3）不一定：$\N$上的离散拓扑里，$\{n\}$是含$n$的最小的开集，开集却有无穷多个。射线拓扑里含$0$的开集的交是$[0,+\infty)$，不是开集，没有最小的。
+
+    （4）$x\in\overline A$当且仅当$U_x\cap A\ne\varnothing$。包含$A$的最小的开集是$\bigcup_{a\in A}U_a$。这类空间里开集的任意交都是开集（亚历山德罗夫拓扑），不要求读者知道这个名字。
+
+- id: p8
+  tier: thinking
+  statement: |
+    （1）圆盘$E=\{(x,y):x^2+y^2\le1\}$当作$\R^2$的子集，它的内部、:term[闭包]{id="math.topology.closure"}、边界各是什么？把它放进空间，$\{(x,y,0):x^2+y^2\le1\}$当作$\R^3$的子集，这三样又各是什么？
+
+    （2）多变量微积分讲:term[斯托克斯公式]{id="math.vector-calculus.stokes-theorem"}（Stokes' theorem）时，曲面$S$的边界$\partial S$指它边上的那一圈曲线，球面没有边界，见[斯托克斯公式](lesson:math.vector-calculus.stokes-theorem#def-boundary-orientation)。上半球面${H=\{(x,y,z):x^2+y^2+z^2=1,\ z\ge0\}}$当作$\R^3$的子集，这一节说的边界是什么？两种「边界」差在哪里？
+
+    （3）把$E$当作一个:term[度量空间]{id="math.topology.metric-space"}，即$\R^2$的:term[子空间]{id="math.topology.subspace"}（subspace），$E$在它自己里面的内部、闭包、边界又是什么？
+
+    （4）平常说的「里面」「边上」，只由集合自己决定吗？斯托克斯公式里的边界呢？
+  hints:
+    - |
+      （1）以$\R^3$里的那个圆盘上一点为中心的开球，伸不伸得出$xy$平面？（2）$H$是不是闭集，以$H$上一点为中心的开球里有没有不在$H$里的点？（3）在$E$自己里面，整个空间$E$是开集还是闭集？（4）对比第（1）问和第（3）问里同一个圆盘的三种答案。
+    - |
+      （1）$\R^2$里内部是$x^2+y^2<1$的部分，边界是单位圆周；$\R^3$里的那个圆盘，每一点的开球都含有$z\ne0$的点，所以内部是空集，它又是闭集。（2）$H$在$\R^3$里也是这样：内部是空集，$H$是闭集。（3）整个空间既开又闭。（4）斯托克斯公式的边界只看曲面自己：边上的点附近，曲面像半个圆盘，别的点附近像整个圆盘。
+    - |
+      （1）在$\R^2$里，$E$是闭集，$\Int E=\{(x,y):x^2+y^2<1\}$，$\overline E=E$，$\partial E$是单位圆周。在$\R^3$里，那个圆盘上一点$p=(x,y,0)$的开球$B(p,r)$含有$(x,y,\frac r2)$，它不在圆盘上，所以圆盘的内部是$\varnothing$。圆盘外面的点，$z\ne0$的离$xy$平面有一段距离，$z=0$的离圆盘也有一段距离，各有开球碰不到圆盘，所以圆盘是闭集，闭包是它自己，边界也是它自己。
+
+      （2）同样的道理，$H$上每一点的开球里都有不在球面上的点，$\Int H=\varnothing$；球面和$z\ge0$的半空间都是闭集，$H$是它们的交，也是闭集。所以这一节说的边界是整个$H$，斯托克斯公式的$\partial H$却只是$z=0$的那一圈圆周。前者看$H$放在哪个空间里、周围有没有$H$外面的点，后者只看$H$自己哪里是「边」；球面在$\R^3$里的边界是它自己，斯托克斯公式却说它没有边界。
+
+      （3）在$E$自己里面，$E$是整个空间，既开又闭，所以内部、闭包都是$E$，边界是空集。
+
+      （4）不只由集合自己决定，还要看把它放在哪个空间里：同一个圆盘，在$\R^2$里边界是圆周，在$\R^3$里是整个圆盘，在它自己里面是空集。斯托克斯公式里的边界只看曲面自己：圆周上的点附近，圆盘只占了半边，别的点附近四面八方都是圆盘的点，不论把圆盘放进$\R^2$还是$\R^3$，「边」都是那一圈圆周。这种只看自己的边界，微分几何讲[流形上的积分与斯托克斯定理](lesson:math.differential-geometry.stokes-on-manifolds)时还会用到。
+  reference: |
+    （1）$\R^2$：$\Int E$是开圆盘，$\overline E=E$，$\partial E$是单位圆周。$\R^3$里的那个圆盘：内部是$\varnothing$（开球伸出平面），它是闭集，边界是它自己。
+
+    （2）$\Int H=\varnothing$，$H$是闭集（球面与闭半空间之交），这一节的边界是$H$；斯托克斯公式的$\partial H$是$z=0$的圆周，是只看曲面自己的「边」。球面：这一节的边界是它自己，斯托克斯公式说它没有边界。
+
+    （3）作为自己的子空间，$E$既开又闭：$\Int E=\overline E=E$，$\partial E=\varnothing$。
+
+    （4）这一节的边界依赖于外面的空间；斯托克斯公式的边界（以后叫流形的边界）只看集合自己，是局部像半平面的那些点。

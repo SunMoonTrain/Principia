@@ -1,0 +1,245 @@
+- id: p1
+  tier: easy
+  statement: |
+    下面哪些集合当作$\R$或$\R^2$的:term[子空间]{id="math.topology.subspace"}是:term[连通]{id="math.topology.connected"}的？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        $\{x\in\R:x^3\ge x\}$
+      - |
+        $\{(x,y)\in\R^2:x^2+y^2\ne1\}$
+      - |
+        $\bigl\{(x,\sin\frac1x):x>0\bigr\}$
+      - |
+        $\{(x,\lfloor x\rfloor):x\in\R\}$，$\lfloor x\rfloor$是不超过$x$的最大整数
+      - |
+        $\{(\cos t,\sin2t):t\in\R\}$
+    value: [3, 5]
+  hints:
+    - |
+      $\R$的子集，看它是不是区间。$\R^2$的子集，要说连通，找一个连续映射把一个区间映成它；要说不连通，找两个不相交的$\R^2$的:term[开集]{id="math.topology.open-set"}，它落在里面的两部分都不空，并起来是它自己。
+    - |
+      选项 A：$x^3-x=x(x-1)(x+1)$，$0$、$1$在里面，$\frac12$呢？选项 B 用圆内$x^2+y^2<1$和圆外$x^2+y^2>1$分开，选项 D 的纵坐标都是整数，用$y<\frac12$和$y>\frac12$分开。选项 C、E 分别看$t\mapsto(t,\sin\frac1t)$和$t\mapsto(\cos t,\sin2t)$。
+    - |
+      选项 A：$x^3-x=x(x-1)(x+1)$，看三个因式的正负，集合是$[-1,0]\cup[1,+\infty)$；$0$、$1$在里面，它们之间的$\frac12$不在（$\bigl(\frac12\bigr)^3=\frac18<\frac12$），不是区间，不连通。选项 B：圆内是开球（open ball）$B((0,0),1)$，圆外是闭集$\{(x,y):x^2+y^2\le1\}$（见[开集与闭集](lesson:math.topology.open-closed-sets#thm-closed-ball)）的补集，都是$\R^2$的开集，不相交，$(0,0)$、$(2,0)$各在一边，所以不连通。选项 D：半平面$y<\frac12$、$y>\frac12$是开集，图像上的点纵坐标都是整数，$(0,0)$、$(1,1)$各在一边，不连通。
+
+      选项 C、E：由$d_2\le d_1$，$(t,\sin\frac1t)$与$(a,\sin\frac1a)$的距离不超过$|t-a|+|\sin\frac1t-\sin\frac1a|$，$\sin\frac1t$在$a>0$处连续，所以$t\mapsto(t,\sin\frac1t)$是$(0,+\infty)\to\R^2$的连续映射；同理$t\mapsto(\cos t,\sin2t)$是$\R\to\R^2$的连续映射。区间连通，连通空间的连续像连通，所以 C、E 连通。答案是 C、E。
+  solution: |
+    选项 C 是区间$(0,+\infty)$在$t\mapsto(t,\sin\frac1t)$下的像，选项 E 是$\R$在$t\mapsto(\cos t,\sin2t)$下的像，两个映射都连续，所以连通。选项 A 是$[-1,0]\cup[1,+\infty)$，含$0$、$1$而不含$\frac12$，不是区间；选项 B 被圆内、圆外分开；选项 D 被$y<\frac12$、$y>\frac12$分开。选 C、E。
+
+- id: p2
+  tier: easy
+  statement: |
+    $X=\{0\}\cup[1,2)\cup(2,3]\cup\{5\}$当作$\R$的:term[子空间]{id="math.topology.subspace"}。$X$有多少个子集既是$X$的:term[开集]{id="math.topology.open-set"}，又是$X$的:term[闭集]{id="math.topology.closed-set"}（$\varnothing$和$X$也算）？
+  answer:
+    type: number
+    value: 16
+    exact: true
+  hints:
+    - |
+      $X$由几段组成，每一段都:term[连通]{id="math.topology.connected"}吗？设$C$既开又闭，又不是$\varnothing$、$X$，那么$C$和$X\setminus C$是$X$的分离，每一段会怎样落在里面？
+    - |
+      四段是$\{0\}$、$[1,2)$、$(2,3]$、$\{5\}$，都是区间，所以连通。由讲解的定理，每一段整个在$C$里，或者整个在$X\setminus C$里；反过来，每一段都是$\R$的一个开区间落在$X$里的部分，是$X$的开集。
+    - |
+      $\{0\}=X\cap(-\frac12,\frac12)$，$[1,2)=X\cap(\frac12,2)$，$(2,3]=X\cap(2,4)$，$\{5\}=X\cap(4,6)$，每一段都是$X$的开集。任取几段并起来得到$C$，它是开集；$X\setminus C$是其余几段的并，也是开集，所以$C$既开又闭。反过来，既开又闭的$C$不是$\varnothing$、$X$时，$C$、$X\setminus C$是$X$的分离，每一段连通，整个落在其中一个里，所以$C$是若干段的并。
+
+      所以既开又闭的子集和「四段里取哪几段」一个对一个，一共$2^4=16$个。
+  solution: |
+    四段$\{0\}$、$[1,2)$、$(2,3]$、$\{5\}$都连通，又都是$X$的开集。既开又闭的子集不会把一段拆开，正好是若干段的并，每一段可取可不取，共$2^4=16$个。
+
+- id: p3
+  tier: medium
+  statement: |
+    把大写字母 C、D、E、I、O、S、T、U、X、Y 看成平面上的细线（不带衬线），当作$\R^2$的:term[子空间]{id="math.topology.subspace"}。可以直接承认：一个字母的线弯一弯、拉一拉就能和另一个重合时，两者:term[同胚]{id="math.topology.homeomorphism"}。把互相同胚的字母归为一类，一共有几类？
+  answer:
+    type: number
+    value: 4
+    exact: true
+  hints:
+    - |
+      先按弯一弯能不能重合分组。不同组的字母，要证明它们不同胚：照例 1，同胚的两个空间去掉一对对应的点，剩下的仍同胚，看去掉一点以后最多能断成几块。
+    - |
+      C、I、S、U 是一段线，D、O 是一圈，E、T、Y 是三条线接在一点上，X 是四条线接在一点上。「去掉某一点后，剩下的能写成$k$个两两不相交的非空:term[开集]{id="math.topology.open-set"}的并」，同胚把这样的写法变成同样多块的写法。一圈去掉哪一点都还:term[连通]{id="math.topology.connected"}；一段线去掉中间一点断成 2 块，三岔去掉岔口断成 3 块，X 去掉交叉点断成 4 块。
+    - |
+      分组：C、I、S、U 都是一段线；D、O 都是一圈；E 的上下两横连同竖线的上下两半是两条线，中间一横是第三条，所以 E、T、Y 都是三条线接在一点上；X 是四条线接在一点上。对一个空间，记$k$为最大的块数：去掉某一点后，剩下的能写成$k$个两两不相交的非空开集的并。同胚$h$把去掉$p$剩下的部分同胚地映成去掉$h(p)$剩下的部分（例 1 的一般情形），开集映成开集，所以同胚的空间$k$相同。
+
+      一圈去掉一点剩下一段弧，连通，$k=1$。一段线去掉中间一点剩两段弧，各自连通，由讲解的定理每段整个落在一块里，至多 2 块，取这两段本身正好 2 块，$k=2$。三条线接在一点上，去掉岔口剩三条线，同理$k=3$，去掉别的点块数只会更少；X 同理$k=4$。四组的$k$分别是$2$、$1$、$3$、$4$，互不相同，所以一共$4$类。
+  solution: |
+    C、I、S、U 是一段线，D、O 是一圈，E、T、Y 是三岔，X 是四岔，同组的弯一弯就重合。去掉一点以后最多能断成几块，四组依次是$2$、$1$、$3$、$4$块，同胚保持这个数，所以四组互不同胚，共$4$类。
+
+- id: p4
+  tier: medium
+  statement: |
+    设$X$是任意一个:term[拓扑空间]{id="math.topology.topological-space"}。下面哪些一定成立？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        若$(X,d)$是:term[连通]{id="math.topology.connected"}的:term[度量空间]{id="math.topology.metric-space"}（metric space），$x,y\in X$，$0<r<d(x,y)$，则有$z\in X$使$d(x,z)=r$
+      - |
+        若$X$是无限集（infinite set），取:term[余有限拓扑]{id="math.topology.cofinite-topology"}（cofinite topology），则$X$连通
+      - |
+        若$A_1$、$A_2$都是$X$的连通集，则$A_1\cap A_2$也是$X$的连通集
+      - |
+        若$X$连通，$f:X\to\R$连续，$f(X)\subseteq\Q$，则$f$是常值映射（constant map）
+      - |
+        若对每个$p\in X$，子空间$X\setminus\{p\}$都连通，则$X$连通
+    value: [1, 2, 4]
+  hints:
+    - |
+      对的用讲解的定理证，错的举反例。选项 A 看$z\mapsto d(x,z)$；选项 B 看两个非空:term[开集]{id="math.topology.open-set"}有没有公共点；选项 C 试圆周上的两段弧；选项 D 看$f(X)$是$\R$的什么样的子集；选项 E 试只有两点的空间。
+    - |
+      选项 A：由:term[三角不等式]{id="math.topology.triangle-inequality"}（triangle inequality），$|d(x,z)-d(x,z')|\le d(z,z')$，$z\mapsto d(x,z)$连续，再用讲解的介值定理。选项 B：两个非空开集的补集都有限。
+
+      选项 C：上半圆周和下半圆周只交于两点。选项 D：$f(X)$是含于$\Q$的区间。选项 E：两点集取离散拓扑。
+    - |
+      选项 A：$d(x,z)\le d(x,z')+d(z',z)$，对调$z$、$z'$，得$|d(x,z)-d(x,z')|\le d(z,z')$，取$\delta=\varepsilon$可知$g(z)=d(x,z)$是$X\to\R$的连续映射。$g(x)=0<r<d(x,y)=g(y)$，由讲解的介值定理，有$z$使$g(z)=r$，对。选项 B：两个非空开集$U$、$V$的补集都有限，并起来也有限，不是整个无限集$X$，所以$U\cap V$不空；不相交的非空开集都没有，就没有分离，对。
+
+      选项 C：例 2 的$f$把$[0,\frac12]$、$[\frac12,1]$映成上半圆周、下半圆周，它们都连通，交却是$\{(1,0),(-1,0)\}$。这两点相距$2$，各自是开球$B((1,0),1)$、$B((-1,0),1)$落在交里的部分，所以交不连通，错。选项 D：$f(X)$是$\R$的连通集，所以是区间；它若含两个不同的有理数$u<v$，就含它们之间的无理数$u+\frac{v-u}{\sqrt2}$，所以$f(X)$至多一个元素，$f$是常值映射，对。
+
+      选项 E：$\{1,2\}$取离散拓扑，去掉一点只剩一点，连通，可$\{1\}$、$\{2\}$是它的分离，错。答案是 A、B、D。
+  solution: |
+    选项 A：$z\mapsto d(x,z)$连续，从$0$变到$d(x,y)$，由介值定理取到$r$。选项 B：两个非空开集的补集都有限，盖不住无限集，所以总相交，没有分离。选项 D：$f(X)$是含于$\Q$的区间，至多一个元素。
+
+    选项 C：上半圆周、下半圆周都连通，交是两点，不连通。选项 E：两点集取离散拓扑，去掉哪一点都连通，自身却不连通。选 A、B、D。
+
+- id: p5
+  tier: hard
+  statement: |
+    （1）设$\{A_i\}_{i\in I}$是:term[拓扑空间]{id="math.topology.topological-space"}$X$的一族:term[连通]{id="math.topology.connected"}集，$I$不是空集，有一点$p$属于每一个$A_i$。证明$\bigcup_{i\in I}A_i$是$X$的连通集。
+
+    （2）由此证明$\R^2\setminus\{(0,0)\}$连通。可以用例 2 的圆周$S^1$和从原点出发的射线$\{tu:t>0\}$，这里$u\in S^1$，$tu$指$(tu_1,tu_2)$。
+
+    （3）证明$\R$与$\R^2$不:term[同胚]{id="math.topology.homeomorphism"}。
+  hints:
+    - |
+      （1）设这个并有分离$U$、$V$，$p$在其中一个里，每个$A_i$会落在哪一边？（2）射线是哪个区间的连续像？一条射线和$S^1$有没有公共点？（3）照例 1，两边各去掉一点，看剩下的连不连通。
+    - |
+      （1）由讲解的定理，含$p$的连通集$A_i$整个落在$p$所在的那一边。（2）$t\mapsto tu$把$(0,+\infty)$连续地映成射线，射线和$S^1$交于$u$；射线并上$S^1$连通，这些集合又都含$(1,0)$。（3）$\R$去掉一点不连通；平移$q\mapsto q-q_0$把$\R^2$去掉$q_0$剩下的部分变成$\R^2\setminus\{(0,0)\}$。
+    - |
+      （1）记$A=\bigcup_{i\in I}A_i$，设$U$、$V$是子空间$A$的分离，不妨设$p\in U$。每个$A_i$作为$A$的子空间和作为$X$的子空间拓扑相同，是$A$的连通集；由讲解的定理，$A_i\subseteq U$或$A_i\subseteq V$，它含$p$，只能$A_i\subseteq U$。于是$A\subseteq U$，$V$是空集，矛盾，所以$A$连通。
+
+      （2）对$u\in S^1$，$tu$与$su$相距$|t-s|$，所以$t\mapsto tu$是$(0,+\infty)\to\R^2$的连续映射，射线$R_u=\{tu:t>0\}$连通。$R_u$和$S^1$都含$u$，由第（1）问，$R_u\cup S^1$连通；这些集合都含$(1,0)$，再由第（1）问，它们的并连通。不是原点的点$q$都在某个$R_u$上，$u$取$q$的坐标都除以$q$到原点的距离，所以这个并就是$\R^2\setminus\{(0,0)\}$。
+
+      （3）假如$h:\R\to\R^2$是同胚，记$q_0=h(0)$。由例 1 的一般情形，$\R\setminus\{0\}$与$\R^2\setminus\{q_0\}$同胚。平移$q\mapsto q-q_0$保持距离，它和它的逆映射都连续，是同胚，所以$\R^2\setminus\{q_0\}$与$\R^2\setminus\{(0,0)\}$同胚，由第（2）问连通；可$\R\setminus\{0\}$不连通，连通又是拓扑性质，矛盾。
+  reference: |
+    （1）设$U$、$V$是$A=\bigcup A_i$的分离，$p\in U$。各$A_i$是$A$的连通集（子空间拓扑传递），由讲解的定理（连通集落在分离的一边）得$A_i\subseteq U$，故$A\subseteq U$，$V=\varnothing$，矛盾。
+
+    （2）射线$R_u$是$(0,+\infty)$在$t\mapsto tu$（$tu$与$su$相距$|t-s|$）下的连续像；$R_u\cup S^1$含$u$，由（1）连通；它们都含$(1,0)$，并是$\R^2\setminus\{0\}$，再由（1）连通。
+
+    （3）同胚$h$限制成$\R\setminus\{0\}\to\R^2\setminus\{h(0)\}$的同胚；平移把后者同胚地变成$\R^2\setminus\{0\}$，连通；前者不连通，矛盾。
+
+- id: p6
+  tier: hard
+  statement: |
+    （1）设$X$是:term[连通]{id="math.topology.connected"}的:term[拓扑空间]{id="math.topology.topological-space"}，$Y$是集合，$f:X\to Y$。每个$x\in X$都有含$x$的:term[开集]{id="math.topology.open-set"}$V_x$，使$f$在$V_x$上只取一个值。证明$f$是常值映射（constant map）。
+
+    （2）线段$[p,q]$指$\{(1-t)p+tq:0\le t\le1\}$（$p$、$q$是$\R^n$的点），折线由有限条首尾相接的线段组成。设$U$是$\R^n$的连通的开集，$x_0\in U$。证明$U$的每一点都能和$x_0$用落在$U$里的折线连起来。
+
+    （3）设$A\subseteq\R^n$，$A$里任意两点都能用落在$A$里的折线连起来。证明$A$连通。
+
+    （4）能不能去掉第（2）问里的「开」？看圆周$S^1$。
+  hints:
+    - |
+      （1）取一点$x_0$，看$f$取值$f(x_0)$的点组成的集合。（2）看能和$x_0$用折线连起来的点组成的集合$P$：它和$U\setminus P$是不是都是开集？（3）线段连通；设$A$有分离，看一条折线落在哪一边。（4）$S^1$里有没有线段？
+    - |
+      （1）$C=f^{-1}(\{f(x_0)\})$含$x_0$；$x\in C$时$V_x\subseteq C$，$x\notin C$时$V_x\subseteq X\setminus C$。（2）开球里任一点和球心连成的线段都在开球里。取$B(y,r)\subseteq U$：$y\in P$则整个开球在$P$里，$y\notin P$则整个开球都不在$P$里。
+
+      （3）$t\mapsto(1-t)p+tq$连续；折线的第一条线段含起点，相邻两条有公共点，由讲解的定理一条接一条落在同一边。（4）一条直线和圆周至多交于两点。
+    - |
+      （1）令$C=f^{-1}(\{f(x_0)\})$，$x_0\in C$。$x\in C$时，$f$在$V_x$上只取$f(x)=f(x_0)$，所以$V_x\subseteq C$；$x\notin C$时，$f$在$V_x$上只取$f(x)\ne f(x_0)$，所以$V_x\subseteq X\setminus C$。于是$C$、${X\setminus C}$都是一些开集的并，都是开集，$C$既开又闭、不空，由讲解的定理$C=X$，$f$处处等于$f(x_0)$。[方向导数与梯度](lesson:math.vector-calculus.gradient)第 6 题里梯度（gradient）处处为零的函数，在每个小开球上是常数，连通的开集上就处处是同一个常数，用的正是这个道理。
+
+      （2）设$z\in B(c,r)$，$0\le t\le1$，则$(1-t)c+tz$到$c$的距离是$t\,d_2(z,c)<r$，所以线段$[c,z]$在$B(c,r)$里。记$P$为$U$中能和$x_0$用落在$U$里的折线连起来的点，$x_0\in P$（取退化成一点的线段$[x_0,x_0]$）。任取$y\in U$和$B(y,r)\subseteq U$：$y\in P$时，接上线段$[y,z]$，$B(y,r)$的每一点$z$都在$P$里；$y\notin P$时，若$B(y,r)$里有$z\in P$，接上$[z,y]$就有$y\in P$，所以$B(y,r)$整个不在$P$里。于是$P$、$U\setminus P$都是开集，$U$连通、$P$不空，所以$P=U$。
+
+      （3）$(1-t)p+tq$与$(1-s)p+sq$相距$|t-s|\,d_2(p,q)$，所以$t\mapsto(1-t)p+tq$连续，线段$[p,q]$是$[0,1]$的连续像，连通。设$A$有分离$W_1$、$W_2$，取$x\in W_1$、$y\in W_2$，用$A$里的折线把它们连起来。第一条线段含$x$，由讲解的定理整个在$W_1$里；下一条和它有公共点，也整个在$W_1$里；一条接一条，最后一条也在$W_1$里，于是$y\in W_1$，矛盾。
+
+      （4）不能。$S^1$连通（例 2），可一条直线和圆周至多交于两点，$S^1$不含任何长度为正的线段，两个不同的点没法用落在$S^1$里的折线连起来。
+  reference: |
+    （1）$C=f^{-1}(\{f(x_0)\})$与其补集都是若干$V_x$的并，故既开又闭；$C\ni x_0$，由连通$C=X$。
+
+    （2）开球是凸的；能用折线与$x_0$相连的点集$P$及$U\setminus P$都是开集（在小开球里接一段线段），$P\ne\varnothing$，故$P=U$。
+
+    （3）线段是$[0,1]$的连续像（距离为$|t-s|\,d_2(p,q)$），连通；若$A$有分离$W_1$、$W_2$，从$x\in W_1$到$y\in W_2$的折线逐段落在$W_1$里（连通集落在分离的一边、相邻两段有公共点），矛盾。
+
+    （4）不能：$S^1$连通，但直线与圆周至多交于两点，$S^1$不含正长度的线段，折线连不了两个不同的点。
+
+- id: p7
+  tier: thinking
+  statement: |
+    讲解用确界原理（least-upper-bound property）证明了区间:term[连通]{id="math.topology.connected"}。这一题看反过来对不对，以及「连成一片」到底要什么。
+
+    （1）只用「$\R$连通」和$\R$的大小次序，证明确界原理：$\R$的非空、有上界的子集$S$有上确界。
+
+    （2）在$\Q$里照第（1）问的做法，取$S=\{x\in\Q:x^2<2\}$，会得到$\Q$的哪两个集合？和讲解里$\Q$的分离比一比。
+
+    （3）$X=[0,1]\cup[2,3]$当作$\R$的:term[子空间]{id="math.topology.subspace"}。证明$X$的每个非空子集$E$在$X$里都有最小的上界：$X$里不小于$E$的每个元素的数中，有最小的一个。可$X$不连通。讲解里区间连通的证明，用在$X$上，在哪一步走不通？
+
+    （4）由此说说：$\R$「连成一片」靠的是哪两条性质？$\Q$缺了哪一条，$X$缺了哪一条？
+  hints:
+    - |
+      （1）假如$S$没有上确界，把$\R$分成$S$的上界全体$U$和其余的数$V$，它们都是:term[开集]{id="math.topology.open-set"}吗？（2）$S$在$\Q$里的上界是哪些有理数？
+
+      （3）在$\R$里取$E$的上确界，它会不会落在$(1,2)$里？区间连通的证明取了$a\in U$、$b\in V$以后，用到了$[a,b]$的什么？（4）比一比$\Q$和$X$各自卡在哪一步。
+    - |
+      （1）$x\in V$时有$s\in S$，$s>x$，$(-\infty,s)$整个在$V$里；$x\in U$时$x$不是最小的上界，有上界$x'<x$，$(x',+\infty)$整个在$U$里。（2）上界是大于$\sqrt2$的有理数。
+
+      （3）$E$的元素都不超过它的上确界，上确界小于$2$时，$E$只能在$[0,1]$里。证明用到了$[a,b]\subseteq I$，也就是比$s$稍大的点还在空间里。（4）一条说没有洞，一条说没有缝。
+    - |
+      （1）假如$S$没有上确界。令$U$是$S$的上界全体，$V=\R\setminus U$；$S$有上界，$U$不空；任取$s\in S$，$s-1\in V$，$V$也不空。$x\in V$时有$s\in S$，$s>x$，比$s$小的数都不是上界，所以$(-\infty,s)\subseteq V$；$x\in U$时$x$不是最小的上界，有上界$x'<x$，比$x'$大的数都是上界，所以$(x',+\infty)\subseteq U$。$U$、$V$因此都是开集，不相交，并起来是$\R$，是$\R$的分离，和$\R$连通矛盾。
+
+      （2）$S$在$\Q$里的上界，就是满足$x^2>2$的正有理数，也就是大于$\sqrt2$的有理数。照搬第（1）问，$U=\{x\in\Q:x>\sqrt2\}$，$V=\{x\in\Q:x<\sqrt2\}$，$S$在$\Q$里没有最小的上界，所以两个都是$\Q$的开集。这正是讲解里$\Q$的分离：$\Q$不连通，和$\Q$里确界原理不成立，是同一个洞。
+
+      （3）$E\subseteq X\subseteq[0,3]$，在$\R$里有上确界$s$，$0\le s\le3$。若$1<s<2$，$E$的元素都不超过$s<2$，只能在$[0,1]$里，上确界就不超过$1$，矛盾；所以$s\in X$，它就是$E$在$X$里最小的上界。$X$却有分离$[0,1]$、$[2,3]$。证明里取$a=1\in U$、$b=2\in V$以后说「$[a,b]\subseteq I$」，这一步在$X$上不对；接着$s=1\in U$，取比$s$稍大的$t$以后说「$t\in[a,b]$，$t>s$，$t\in U$」，最后一条落空了：$1$右边紧挨着的点根本不在$X$里。
+
+      （4）两条：确界原理（没有洞），和任意两个不同的点之间还有空间里的点（没有缝）；区间连通的证明，前一条用在取上确界，后一条用在比$s$稍大的点$t$还在空间里这一步。$\Q$没有缝，任意两个有理数之间还有有理数，缺的是确界原理；$X$有确界原理，缺的是$1$和$2$之间的点。$\R$两条都有，所以连成一片；一般的、任意两个元素都能比大小的集合，开集取开区间和开射线（open ray，即$\{x:x<b\}$、$\{x:x>a\}$）的并时，连通也正是这两条合起来，这里不证。
+  reference: |
+    （1）若$S$无上确界，$U$=上界全体、$V=\R\setminus U$都非空；$x\in V$有$s\in S$，$(-\infty,s)\subseteq V$；$x\in U$有更小的上界$x'$，$(x',+\infty)\subseteq U$。$U$、$V$是$\R$的分离，矛盾。所以「$\R$连通」与确界原理等价（在序的其余性质下）。
+
+    （2）$U=\{x\in\Q:x>\sqrt2\}$，$V=\{x\in\Q:x<\sqrt2\}$，就是讲解里$\Q$的分离；$\Q$的不连通和确界原理在$\Q$中不成立是同一件事。
+
+    （3）$\sup E\notin(1,2)$，否则$E\subseteq[0,1]$，$\sup E\le1$；故$X$有相对的确界原理，却有分离$[0,1]$、$[2,3]$。证明在「$[a,b]\subseteq I$」和「$t\in U$」处失效（$a=1$，$b=2$，$s=1$，比$s$稍大的$t$不在$X$里）。
+
+    （4）确界原理（无洞）加任意两点之间还有点（无缝）；$\Q$缺前者，$X$缺后者（$1$与$2$之间无点）。全序集在序拓扑下连通，当且仅当二者同时成立（线性连续统）。
+
+- id: p8
+  tier: thinking
+  statement: |
+    单摆不计阻力，取合适的单位后，摆角$\theta(t)$满足$\theta''=-\sin\theta$。记角速度$\omega=\theta'$，机械能守恒：$\frac12\omega^2-\cos\theta$始终等于一个常数$E$。把$(\theta,\omega)$看成$\R^2$的点（$\theta$不按$2\pi$折回），${t\mapsto(\theta(t),\omega(t))}$就是$\R\to\R^2$的连续映射。记$L_E$为满足$\frac12\omega^2-\cos\theta=E$的点$(\theta,\omega)$组成的等值集（level set），运动的像落在$L_E$里。
+
+    （1）$E=2$时，$L_E$:term[连通]{id="math.topology.connected"}吗？由此说明摆一直朝同一个方向转圈。
+
+    （2）$E=0$时，说明摆过不了最高点：有整数$k$，使$\theta(t)$始终在$[2k\pi-\frac\pi2,\ 2k\pi+\frac\pi2]$里。
+
+    （3）$E=1$时，$L_E$由两条曲线$\omega=2\cos\frac\theta2$、$\omega=-2\cos\frac\theta2$组成，证明$L_E$连通。从$\theta=0$、$\omega=2$出发的摆，事实上只会越来越接近最高点$\theta=\pi$，永远到不了；这件事能不能只用连通说明？
+
+    （4）由此说说：守恒量的等值集连不连通，能告诉我们运动的什么，又告诉不了什么？
+  hints:
+    - |
+      （1）$\omega$能不能是$0$？用$\omega>0$、$\omega<0$把$L_E$分开。（2）$L_E$上$\cos\theta$是正是负？竖条$|\theta-2k\pi|<\pi$把它分成几块？
+
+      （3）两条曲线各是哪个区间的连续像，它们有没有公共点？（4）运动的像是连通的，它会待在$L_E$的哪里？
+    - |
+      （1）$\frac12\omega^2=2+\cos\theta\ge1$，$\omega\ne0$；运动的像连通，由讲解的定理，整个落在$\omega>0$或$\omega<0$那一边。（2）$\cos\theta=\frac12\omega^2\ge0$，$\theta$不会是$\pi$的奇数倍；各个竖条是$\R^2$的:term[开集]{id="math.topology.open-set"}，两两不相交，盖住$L_E$，运动的像只能在一个竖条里。
+
+      （3）$\frac12\omega^2=1+\cos\theta=2\cos^2\frac\theta2$；两条曲线是$\R$在$\theta\mapsto(\theta,\pm2\cos\frac\theta2)$下的像，在$\theta=\pi$处相交，用第 5 题（1）。到不了最高点，要用微分方程解的唯一性。
+    - |
+      （1）$L_E$上$\frac12\omega^2=2+\cos\theta\ge1$，所以$\omega\ne0$。半平面$\omega>0$、$\omega<0$是$\R^2$的开集，$(0,\sqrt6)$、$(0,-\sqrt6)$分别在里面，所以它们落在$L_E$里的部分是$L_E$的分离，$L_E$不连通。运动的像是$\R$的连续像，连通，由讲解的定理整个落在一边：$\omega(t)$始终是正的，或者始终是负的，又$|\omega|\ge\sqrt2$，摆一直朝同一个方向转圈。
+
+      （2）$L_E$上$\cos\theta=\frac12\omega^2\ge0$，$\theta$不会是$\pi$的奇数倍。竖条${W_k=\{(\theta,\omega):|\theta-2k\pi|<\pi\}}$（$k\in\Z$）是$\R^2$的开集，两两不相交，盖住$L_E$。取$\theta(0)$所在的$W_k$，运动的像落在$W_k$里的部分和落在其余竖条里的部分，都是像的开集，不相交，并起来是整个像；像连通，前一部分不空，后一部分只能是空的。所以$\theta(t)$始终在$W_k$里，那里$\cos\theta\ge0$，即$2k\pi-\frac\pi2\le\theta(t)\le2k\pi+\frac\pi2$。
+
+      （3）$\frac12\omega^2=1+\cos\theta=2\cos^2\frac\theta2$，所以$L_E$是$\omega=2\cos\frac\theta2$、$\omega=-2\cos\frac\theta2$两条曲线。每一条是$\R$在$\theta\mapsto(\theta,\pm2\cos\frac\theta2)$下的连续像，连通；两条在$(\pi,0)$相交，由第 5 题（1），$L_E$连通。所以连通拦不住运动从一条曲线走到另一条，也拦不住它走到$(\pi,0)$，只用连通说明不了。
+
+      到不了要靠方程本身：$\theta\equiv\pi$本身是一个解（摆倒立着静止）。假如从$(0,2)$出发的解在某个时刻$t_1$到了$(\pi,0)$，它和静止的解在$t_1$处的值相同；由[解的存在唯一性](lesson:math.ode.existence-uniqueness#thm-systems)（$\theta''=-\sin\theta$的右边满足利普希茨条件，Lipschitz condition），两个解在$t_1$附近相同，两个解相同的时刻组成的集合因此是开集，由连续性又是闭集，$\R$连通，所以处处相同，可$t=0$时一个在$(0,2)$、一个在$(\pi,0)$，矛盾。
+
+      （4）等值集不连通时，运动的像连通，只能待在其中一块里：转圈的摆不会掉头，来回摆的摆过不了顶。等值集连通时，拓扑什么也没禁止，运动走不走得到，还要看方程本身，第（3）问就是例子。守恒量的等值集分成几块，只说出运动不能去哪里，说不出它会去哪里。
+  reference: |
+    （1）$\frac12\omega^2=2+\cos\theta\ge1$，$\omega\ne0$；$\{\omega>0\}$、$\{\omega<0\}$给出$L_2$的分离；运动的像连通，故$\omega$不变号，单向转圈。
+
+    （2）$\cos\theta=\frac12\omega^2\ge0$，$L_0$被不相交的开竖条$|\theta-2k\pi|<\pi$盖住；像连通，落在一个竖条里，且$|\theta-2k\pi|\le\frac\pi2$。
+
+    （3）$\omega=\pm2\cos\frac\theta2$两条图像连通，交于$(\pi,0)$，由第 5 题（1）$L_1$连通；连通不排除到达鞍点。到不了靠唯一性：若在$t_1$到达$(\pi,0)$则与平衡解在$t_1$附近重合，重合时刻集既开又闭，$\R$连通，处处重合，矛盾。（解析解$\theta=4\arctan e^t-\pi$。）
+
+    （4）等值集不连通给出约束（运动被关在一个分支里）；连通时拓扑不给约束，是否到达由动力学决定。

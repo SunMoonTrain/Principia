@@ -32,7 +32,7 @@ status: reviewed
 $\vb F$在区域$D$上:term[连续]{id="math.vector-calculus.continuous"}。如果$D$里任意两点之间，$\int_C\vb F\cdot\dd\vb r$只由起点和终点决定，和走哪条曲线无关（路径无关，path independence），就说$\vb F$是$D$上的:term[保守场]{id="math.vector-calculus.conservative-field"}（conservative field）。等价地，沿$D$里每一条:term[闭曲线]{id="math.vector-calculus.closed-curve"}的:term[环量]{id="math.vector-calculus.circulation"}（circulation）都是零（第 5 题）。
 
 ::anchor{id="thm-potential"}
-设$D$是区域（任意两点能用$D$里的曲线连起来的开集（open set）），$\vb F$在$D$上连续。$\vb F$是保守场，当且仅当有函数$f$使$\vb F=\nabla f$，即$\vb F$是:term[梯度场]{id="math.vector-calculus.gradient-field"}；这样的$f$叫作$\vb F$的:term[势函数]{id="math.vector-calculus.potential-function"}（potential function），在$D$上它最多差一个常数。
+设$D$是区域（任意两点能用$D$里的曲线连起来的:term[开集]{id="math.topology.open-set"}（open set）），$\vb F$在$D$上连续。$\vb F$是保守场，当且仅当有函数$f$使$\vb F=\nabla f$，即$\vb F$是:term[梯度场]{id="math.vector-calculus.gradient-field"}；这样的$f$叫作$\vb F$的:term[势函数]{id="math.vector-calculus.potential-function"}（potential function），在$D$上它最多差一个常数。
 
 **证明思路**：有势函数时，由基本定理，积分只看两端，所以是保守场。反过来，在$D$里取定一点$A$，令$f(\vb x)=\int_A^{\vb x}\vb F\cdot\dd\vb r$，沿哪条曲线都行，路径无关保证它有意义。从$\vb x$沿$x$方向再走一小段，$f\bigl(\vb x+(h,0,0)\bigr)-f(\vb x)=\int_0^hP\bigl(\vb x+(s,0,0)\bigr)\dd s$，除以$h$、令$h\to0$得$f_x=P$，另两个分量同理。
 

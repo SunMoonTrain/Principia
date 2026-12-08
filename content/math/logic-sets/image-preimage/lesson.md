@@ -13,7 +13,7 @@ status: reviewed
 
 ## 这一节要回答的问题
 
-:term[映射]{id="math.logic-sets.map"}（map）把元素逐个送过去，也就把一整个集合送了过去；反过来也可以问，哪些元素会被送进给定的集合。拓扑里问开集（open set）的:term[原像]{id="math.logic-sets.preimage"}（preimage）是不是开集，概率论里问「哪些结果的取值不超过$x$」，都是后一种问题。先取并再送过去，和先送过去再取并，结果一样吗？换成交和补，换成倒过来找，又怎样？
+:term[映射]{id="math.logic-sets.map"}（map）把元素逐个送过去，也就把一整个集合送了过去；反过来也可以问，哪些元素会被送进给定的集合。拓扑里问:term[开集]{id="math.topology.open-set"}（open set）的:term[原像]{id="math.logic-sets.preimage"}（preimage）是不是开集，概率论里问「哪些结果的取值不超过$x$」，都是后一种问题。先取并再送过去，和先送过去再取并，结果一样吗？换成交和补，换成倒过来找，又怎样？
 
 ## 讲解
 
@@ -46,7 +46,7 @@ $x$在不在$f^{-1}(B)$里，只看$f(x)$这一个元素在不在$B$里，所以
 
 (1)、(2) 里的:term[集族的并]{id="math.logic-sets.family-union"}（union of a family）、:term[集族的交]{id="math.logic-sets.family-intersection"}（intersection of a family）见[集族的并与交](lesson:math.logic-sets.indexed-families#def-family-union-intersection)；$I=\{1,2\}$时就是两个集合的并、交。:term[补集]{id="math.logic-sets.complement"}（complement）写成$Y\setminus B$、$X\setminus f^{-1}(B)$，不写$B^{\mathrm c}$，因为两边的:term[全集]{id="math.logic-sets.universal-set"}（universal set）不同。有了 (1)、(3)，由:term[德摩根律]{id="math.logic-sets.de-morgan-laws"}（De Morgan's laws，见[集族形式](lesson:math.logic-sets.indexed-families#thm-de-morgan-families)）也能推出 (2)。
 
-拓扑里用「开集的原像是开集」定义连续映射（continuous map，见[连续函数的严格定义](lesson:math.analysis.continuity)第 8 题），把原像和并、交、补换次序都靠这三条。
+拓扑里用「:term[开集]{id="math.topology.open-set"}的原像是开集」定义:term[连续映射]{id="math.topology.continuous-map"}（continuous map，见[连续函数的严格定义](lesson:math.analysis.continuity)第 8 题），把原像和并、交、补换次序都靠这三条。
 
 ### 像保持并，不一定保持交
 
@@ -77,7 +77,7 @@ $y$在不在$f(A)$里，问的却是有没有$x\in A$被送到$y$。取$f(x)=x^2
 
 **证明**：$f(A)\subseteq B$和$A\subseteq f^{-1}(B)$说的是同一件事：$A$的元素都被送进$B$。取$B=f(A)$，前一句成立，后一句就是$A\subseteq f^{-1}(f(A))$；取$A=f^{-1}(B)$，后一句成立，前一句就是$f(f^{-1}(B))\subseteq B$。
 
-两处的左边都可以是右边的:term[真子集]{id="math.logic-sets.proper-subset"}（proper subset）。送过去再找回来，会把$A$外面、和$A$的元素撞到一处的元素也带回来；找回来再送过去，会丢掉$B$中不是像的元素，$f(x)=x^2$，$B=[-1,4]$时，$f^{-1}(B)=[-2,2]$，$f(f^{-1}(B))=[0,4]$。等号什么时候成立，见第 5、6 题。拓扑里证「紧致集（compact set）的连续像是紧致的」，要用这两条，还有像、:term[原像]{id="math.logic-sets.preimage"}都保持并。
+两处的左边都可以是右边的:term[真子集]{id="math.logic-sets.proper-subset"}（proper subset）。送过去再找回来，会把$A$外面、和$A$的元素撞到一处的元素也带回来；找回来再送过去，会丢掉$B$中不是像的元素，$f(x)=x^2$，$B=[-1,4]$时，$f^{-1}(B)=[-2,2]$，$f(f^{-1}(B))=[0,4]$。等号什么时候成立，见第 5、6 题。拓扑里证「:term[紧致集]{id="math.topology.compact"}（compact set）的连续像是紧致的」，要用这两条，还有像、:term[原像]{id="math.logic-sets.preimage"}都保持并。
 
 ## 几何图像
 

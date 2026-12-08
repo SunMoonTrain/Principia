@@ -1,0 +1,248 @@
+- id: p1
+  tier: easy
+  statement: |
+    $\R^3$里的点列$x^{(k)}=\Bigl(\frac{2k-1}{k+3},\ \frac{(-1)^k}{\sqrt k},\ \bigl(1+\frac1k\bigr)^2\Bigr)$:term[收敛]{id="math.topology.convergent-sequence"}于哪一点？按坐标的顺序填三个数。
+  answer:
+    type: tuple
+    value: [2, 0, 1]
+    exact: true
+  hints:
+    - |
+      讲解证过：$\R^n$里的点列收敛，当且仅当每个坐标都收敛。所以一个坐标一个坐标地求极限。
+    - |
+      第一个坐标的分子、分母同除以$k$；第二个坐标的绝对值是$\frac1{\sqrt k}$；第三个坐标里$\frac1k\to0$。
+    - |
+      $\frac{2k-1}{k+3}=\frac{2-\frac1k}{1+\frac3k}\to2$；$\bigl|\frac{(-1)^k}{\sqrt k}\bigr|=\frac1{\sqrt k}\to0$，所以第二个坐标趋于$0$；$\bigl(1+\frac1k\bigr)^2\to1$。由按坐标收敛的定理，$x^{(k)}\to(2,0,1)$，填$(2,0,1)$。
+  solution: |
+    由按坐标收敛的定理，只要分别求三个坐标的极限。$\frac{2k-1}{k+3}=\frac{2-\frac1k}{1+\frac3k}\to2$，$\bigl|\frac{(-1)^k}{\sqrt k}\bigr|=\frac1{\sqrt k}\to0$，$\bigl(1+\frac1k\bigr)^2\to1$，所以$x^{(k)}\to(2,0,1)$。第二个坐标的符号一正一负地跳，可绝对值趋于$0$，不妨碍收敛。
+
+- id: p2
+  tier: easy
+  statement: |
+    下面哪些点列在给出的度量空间里:term[收敛]{id="math.topology.convergent-sequence"}？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        单位圆周$\{(x,y)\in\R^2:x^2+y^2=1\}$（当作$\R^2$的子空间）里的$x^{(k)}=\bigl(\cos\frac1k,\ \sin\frac1k\bigr)$
+      - |
+        $\Z$配上$d(x,y)=|2^x-2^y|$，$x_n=-n$
+      - |
+        $[0,1]$上像集有上界也有下界的实函数，取上确界度量，$f_n(x)=\sqrt{x+\frac1n}$
+      - |
+        $\Z$（当作$\R$的子空间）里的$x_n=\bigl\lfloor\frac{100}n\bigr\rfloor$
+      - |
+        $\R^2$配上$d_1$，$x^{(k)}=\bigl((-1)^k\frac k{k+1},\ \frac1k\bigr)$
+    value: [1, 3, 4]
+  hints:
+    - |
+      逐个看：这个空间里的距离怎样算，点列到哪一点的距离可能趋于$0$。极限要是这个空间里的点。
+    - |
+      A 先在$\R^2$里按坐标求极限，再看它在不在圆周上。B 看$x_n$到一个整数$m$的距离$|2^{-n}-2^m|$趋于多少。C 把$\sqrt{x+\frac1n}-\sqrt x$分子有理化。
+
+      D 看$n>100$以后的项。E 看第一个坐标的奇数项和偶数项。
+    - |
+      A：$\cos\frac1k\to1$，$\sin\frac1k\to0$，由按坐标收敛的定理，在$\R^2$里$x^{(k)}\to(1,0)$。子空间照用原来的距离，$(1,0)$又在圆周上，所以在圆周里也收敛于它。B：不同的整数$x$对应不同的$2^x$，所以$d$是度量；可对每个整数$m$，$d(x_n,m)=|2^{-n}-2^m|\to2^m>0$，不收敛。
+
+      C：$0\le\sqrt{x+\frac1n}-\sqrt x=\frac{1/n}{\sqrt{x+1/n}+\sqrt x}\le\frac{1/n}{\sqrt{1/n}}=\frac1{\sqrt n}$，$x=0$时取到，所以$f_n$到$f(x)=\sqrt x$的距离是$\frac1{\sqrt n}\to0$。$\sqrt x$在$[0,1]$上介于$0$和$1$之间，是这个空间的点，所以$f_n$收敛于它。D：$n>100$时$0<\frac{100}n<1$，$x_n=0$，从某一项起都是$0$，收敛于$0$。
+
+      E：偶数项的第一个坐标$\frac k{k+1}\to1$，奇数项的是$-\frac k{k+1}\to-1$。假如$x^{(k)}\to a$，由$|x^{(k)}_1-a_1|\le d_1(x^{(k)},a)$，第一个坐标要收敛于$a_1$，矛盾，所以不收敛。选 A、C、D。
+  solution: |
+    A：在$\R^2$里$x^{(k)}\to(1,0)$，$(1,0)$在圆周上，子空间照用原来的距离，收敛。B：$d(x_n,m)=|2^{-n}-2^m|\to2^m>0$，对哪个整数$m$都不收敛，虽然$2^{-n}$在$\R$里趋于$0$，$0$却不是任何$2^m$。C：$\sqrt x$在$[0,1]$上介于$0$和$1$之间，是这个空间的点，$d_\infty\bigl(f_n,\sqrt x\bigr)=\frac1{\sqrt n}\to0$，收敛于$\sqrt x$。
+
+    D：$n>100$时$x_n=0$，收敛于$0$。E：第一个坐标在$1$和$-1$附近来回跳，$d_1$下的距离不小于这个坐标的差，不收敛。选 A、C、D。
+
+- id: p3
+  tier: medium
+  statement: |
+    取$S=[0,2]$，在$S$上像集有上界也有下界的实函数之间取:term[上确界度量]{id="math.topology.sup-metric"}。$f_n(x)=\frac{nx^2}{1+nx}$收敛于$f(x)=x$。求最小的正整数$N$，使$n\ge N$时都有$d_\infty(f_n,f)<\frac1{20}$。
+  answer:
+    type: number
+    value: 20
+    exact: true
+  hints:
+    - |
+      先化简$f(x)-f_n(x)$，再看它在$[0,2]$上的最大值在哪里。
+    - |
+      $f(x)-f_n(x)=x-\frac{nx^2}{1+nx}=\frac x{1+nx}$。把它写成$\frac1n\bigl(1-\frac1{1+nx}\bigr)$，$x$越大它越大吗？
+    - |
+      $\frac x{1+nx}=\frac1n\bigl(1-\frac1{1+nx}\bigr)$随$x$递增，在$x=2$处最大，所以$d_\infty(f_n,f)=\frac2{1+2n}$，它随$n$递减。$\frac2{1+2n}<\frac1{20}$就是$1+2n>40$，即$n>19.5$。核对：$n=19$时是$\frac2{39}>\frac1{20}$，$n=20$时是$\frac2{41}<\frac1{20}$，填$20$。
+  solution: |
+    $f(x)-f_n(x)=\frac x{1+nx}=\frac1n\bigl(1-\frac1{1+nx}\bigr)\ge0$，随$x$递增，所以上确界（supremum）在右端点取到，$d_\infty(f_n,f)=\frac2{1+2n}$。它随$n$递减，$\frac2{1+2n}<\frac1{20}$即$n>19.5$，最小的$N$是$20$。$x$越靠近右端，$f_n$追上$f$越慢，最远的那一点定了$N$。
+
+- id: p4
+  tier: medium
+  statement: |
+    在$[0,1]$上像集有上界也有下界的实函数之间取上确界度量。下面哪些子集是这个度量空间的:term[闭集]{id="math.topology.closed-set"}？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        满足$f(0)=0$的$f$组成的集合
+      - |
+        只取有限个不同的值的$f$组成的集合
+      - |
+        处处有$f(x)>0$的$f$组成的集合
+      - |
+        至少在一点处取值为$0$的$f$组成的集合
+      - |
+        对每个$x\in[0,1]$都有$f(x)+f(1-x)=1$的$f$组成的集合
+    value: [1, 5]
+  hints:
+    - |
+      用讲解里闭集的点列刻画：集合里的函数列在上确界度量下收敛时，看极限还在不在集合里。要说明不是闭集，就找集合里的一列函数，收敛到集合外的函数。
+    - |
+      上确界度量下收敛，每一点的值也收敛：$|f_n(x)-f(x)|\le d_\infty(f_n,f)$。B 看$\frac{\lfloor nx\rfloor}n$和$x$差多少；C 看常数函数$\frac1n$；D 取$g(0)=1$、$x>0$时$g(x)=x$，它没有零点，在一点处改一改就有了。
+    - |
+      A：设$f_n(0)=0$，$f_n\to f$，则$|f(0)|=|f_n(0)-f(0)|\le d_\infty(f_n,f)\to0$，所以$f(0)=0$，是闭集。B：$\frac{\lfloor nx\rfloor}n$只取$0,\frac1n,\dots,1$这些值，又$0\le x-\frac{\lfloor nx\rfloor}n<\frac1n$，所以它收敛于$x$，而$x$取无穷多个值，不是闭集。C：常数函数$\frac1n$处处大于$0$，它到常数函数$0$的距离是$\frac1n\to0$，极限$0$不在集合里，不是闭集。
+
+      D：把$g$在$\frac1n$处的值改成$0$，得到$g_n$，它有零点，$d_\infty(g_n,g)=g\bigl(\frac1n\bigr)=\frac1n\to0$，可$g$没有零点，不是闭集。E：设$f_n$都满足条件，$f_n\to f$，则每一点处$f_n(x)\to f(x)$，$f_n(1-x)\to f(1-x)$，对$f_n(x)+f_n(1-x)=1$取极限，得$f(x)+f(1-x)=1$，是闭集。选 A、E。
+  solution: |
+    A：$|f(0)-f_n(0)|\le d_\infty(f_n,f)$，取极限得$f(0)=0$，是闭集。B：$\frac{\lfloor nx\rfloor}n$各取有限个值，到$x$的距离不超过$\frac1n$，$x$却取无穷多个值，不是闭集。C：$\frac1n\to0$，$0$不是处处大于$0$，不是闭集。
+
+    D：$g(0)=1$、$x>0$时$g(x)=x$，没有零点；在$\frac1n$处改成$0$的$g_n$有零点，离$g$只有$\frac1n$，不是闭集。毛病在于$g$的值能任意接近$0$，却取不到$0$。E：等式在每一点处取极限仍成立，是闭集。选 A、E。
+
+- id: p5
+  tier: hard
+  statement: |
+    设$(X,d)$是:term[度量空间]{id="math.topology.metric-space"}。
+
+    （1）证明：对任意$x,y,x',y'\in X$，都有$|d(x,y)-d(x',y')|\le d(x,x')+d(y,y')$。
+
+    （2）由此证明：$x_n\to x$、$y_n\to y$时，$d(x_n,y_n)\to d(x,y)$。
+
+    （3）设$a,b\in X$。用点列证明$\{x\in X:d(x,a)\le d(x,b)\}$是:term[闭集]{id="math.topology.closed-set"}，再说明$\{x\in X:d(x,a)<d(x,b)\}$是开集。
+
+    （4）$d(x_n,y_n)\to0$，并且$x_n\to x$，能推出$y_n\to x$吗？只知道$d(x_n,y_n)\to0$时，$\{x_n\}$、$\{y_n\}$一定收敛吗？
+  hints:
+    - |
+      （1）[度量空间](lesson:math.topology.metric-spaces)一节说过只换一个点的情形：$|d(x,z)-d(y,z)|\le d(x,y)$。（2）把$x'$、$y'$换成$x_n$、$y_n$。（3）先证闭集，取极限时用第（2）问；开的那个集合，它的补集是什么？（4）前一问用三角不等式，后一问在$\R$里找例子。
+    - |
+      （1）$d(x,y)\le d(x,x')+d(x',y')+d(y',y)$，再把两组点对调。（2）$|d(x_n,y_n)-d(x,y)|\le d(x_n,x)+d(y_n,y)$。（3）点列$x_n\to x$时，把常数点列$a,a,\dots$当作第（2）问里的$\{y_n\}$，得$d(x_n,a)\to d(x,a)$。（4）$d(y_n,x)\le d(y_n,x_n)+d(x_n,x)$。
+    - |
+      （1）由:term[三角不等式]{id="math.topology.triangle-inequality"}，$d(x,y)\le d(x,x')+d(x',y')+d(y',y)$，所以$d(x,y)-d(x',y')\le d(x,x')+d(y,y')$。把$x$、$y$和$x'$、$y'$对调，又得$d(x',y')-d(x,y)\le d(x,x')+d(y,y')$，两式合起来就是要证的。
+
+      （2）由第（1）问，$|d(x_n,y_n)-d(x,y)|\le d(x_n,x)+d(y_n,y)$。右边两项都趋于$0$，由夹逼定理（squeeze theorem），$d(x_n,y_n)\to d(x,y)$。
+
+      （3）记$F=\{x\in X:d(x,a)\le d(x,b)\}$。设$x_n\in F$，$x_n\to x$。把常数点列$a,a,\dots$当作第（2）问里的$\{y_n\}$，得$d(x_n,a)\to d(x,a)$；同样$d(x_n,b)\to d(x,b)$。由$d(x_n,a)\le d(x_n,b)$和保不等式性（order limit theorem），$d(x,a)\le d(x,b)$，即$x\in F$，所以$F$是闭集。
+
+      $\{x\in X:d(x,a)<d(x,b)\}$的补集是$\{x\in X:d(x,b)\le d(x,a)\}$，把上面的$a$、$b$对调，它是闭集，所以前者是:term[开集]{id="math.topology.open-set"}。
+
+      （4）能：$d(y_n,x)\le d(y_n,x_n)+d(x_n,x)\to0$。只知道$d(x_n,y_n)\to0$时不一定：在$\R$里取$x_n=y_n=n$，$d(x_n,y_n)=0$，两个点列都不收敛。
+  reference: |
+    （1）三角不等式两次：$d(x,y)\le d(x,x')+d(x',y')+d(y',y)$，对调两组点得另一半。
+
+    （2）$|d(x_n,y_n)-d(x,y)|\le d(x_n,x)+d(y_n,y)\to0$。
+
+    （3）$x_n\in F$、$x_n\to x$，由（2）（另一个点列取常数）$d(x_n,a)\to d(x,a)$、$d(x_n,b)\to d(x,b)$，保不等式性给出$x\in F$。严格不等式的集合是对调$a$、$b$后的闭集的补集，是开集；$a=b$时两个集合是$X$和$\varnothing$，结论照样成立。
+
+    （4）能，三角不等式。只知道距离趋于$0$不够：$\R$里$x_n=y_n=n$。
+
+- id: p6
+  tier: hard
+  statement: |
+    $X$由全体实数列组成。对$x=(x_1,x_2,\dots)$、$y=(y_1,y_2,\dots)$，令$d(x,y)=\sup_{n\ge1}\frac{\min\{|x_n-y_n|,1\}}n$。
+
+    （1）证明$d$是$X$上的:term[度量]{id="math.topology.metric"}。
+
+    （2）证明：$x^{(k)}\to x$，当且仅当每个$n$都有$x^{(k)}_n\to x_n$（$k\to\infty$）。
+
+    （3）例 2 的$\{e_k\}$在上确界度量下不收敛。在这里收敛吗？两个度量差在哪里？
+  hints:
+    - |
+      （1）先看$\R$上的$\min\{|s-t|,1\}$满不满足三角不等式，再对每个$n$用它，最后取上确界。（2）一个方向看单独一个坐标；另一个方向，靠后的坐标被$\frac1n$压小了，前面只剩有限个坐标。（3）算$e_k$到全零数列的距离。
+    - |
+      （1）$a,b\ge0$时，$\min\{a+b,1\}\le\min\{a,1\}+\min\{b,1\}$：$a$、$b$中有一个不小于$1$时，右边就不小于$1$。（2）$\min\{|x^{(k)}_n-x_n|,1\}\le n\,d(x^{(k)},x)$；反过来，任给$\varepsilon>0$，取正整数$M>\frac1\varepsilon$，$n>M$的项都小于$\varepsilon$。（3）$e_k$只有第$k$项不是$0$。
+    - |
+      （1）每一项都在$0$和$1$之间，上确界存在，$d(x,y)\ge0$。$d(x,y)=0$当且仅当每一项都是$0$，即每个$n$都有$x_n=y_n$，也就是$x=y$；对称显然。$a,b\ge0$时，$a$、$b$中有一个不小于$1$，右边就不小于$1$，否则右边是$a+b$，总有$\min\{a+b,1\}\le\min\{a,1\}+\min\{b,1\}$。
+
+      由$|x_n-z_n|\le|x_n-y_n|+|y_n-z_n|$，对每个$n$，
+
+      $$
+      \begin{aligned}
+      \min\{|x_n-z_n|,1\}&\le\min\{|x_n-y_n|,1\}+\min\{|y_n-z_n|,1\}\\
+      &\le n\,d(x,y)+n\,d(y,z) .
+      \end{aligned}
+      $$
+
+      两边除以$n$，右边$d(x,y)+d(y,z)$是各项的上界，所以$d(x,z)\le d(x,y)+d(y,z)$，$d$是度量。
+
+      （2）设$x^{(k)}\to x$。对固定的$n$，$\min\{|x^{(k)}_n-x_n|,1\}\le n\,d(x^{(k)},x)\to0$；$k$足够大时右边小于$1$，左边就是$|x^{(k)}_n-x_n|$，所以$x^{(k)}_n\to x_n$。
+
+      反过来，设每个坐标都收敛。任给$\varepsilon>0$，取正整数$M>\frac1\varepsilon$，第$n$项（$n>M$）不超过$\frac1n<\varepsilon$。对$n=1,\dots,M$，各有$K_n$，使$k>K_n$时$|x^{(k)}_n-x_n|<\varepsilon$；令$K$是$K_1,\dots,K_M$中最大的。$k>K$时，前$M$项都不超过$|x^{(k)}_n-x_n|<\varepsilon$，所以$d(x^{(k)},x)\le\varepsilon$，$d(x^{(k)},x)\to0$。
+
+      （3）收敛。$e_k$只有第$k$项是$1$，所以它到全零数列的距离是$\frac1k\to0$，$e_k$收敛于全零数列。上确界度量对每个坐标一视同仁，$e_k$在第$k$个坐标上差$1$，距离就一直是$1$；这里第$k$个坐标的差要除以$k$，坐标越靠后分量越轻，收敛就成了按坐标收敛。
+  reference: |
+    （1）$\min\{|\cdot|,1\}$满足三角不等式（$\min\{a+b,1\}\le\min\{a,1\}+\min\{b,1\}$），逐项除以$n$后取上确界；各项在$[0,1]$里，上确界存在。
+
+    （2）（⇒）$\min\{|x^{(k)}_n-x_n|,1\}\le n\,d(x^{(k)},x)$。（⇐）$M>\frac1\varepsilon$，$n>M$的项小于$\varepsilon$；前$M$个坐标各取$K_n$，$K=\max$，$k>K$时$d\le\varepsilon$。
+
+    （3）$d(e_k,0)=\frac1k\to0$，收敛于全零数列；上确界度量下$d_\infty(e_k,0)=1$。权重$\frac1n$让靠后的坐标几乎不算数，这个度量的收敛就是按坐标收敛（乘积拓扑在可数个$\R$上的度量化，题目里不提这个名字）。
+
+- id: p7
+  tier: thinking
+  statement: |
+    设$d$、$d'$是集合$X$上的两个:term[度量]{id="math.topology.metric"}。
+
+    （1）设对$X$里的任何点列$\{x_n\}$和任何$x\in X$，$x_n\to x$对$d$成立当且仅当对$d'$成立。证明$d$和$d'$的:term[闭集]{id="math.topology.closed-set"}一样，:term[开集]{id="math.topology.open-set"}也一样。
+
+    （2）反过来，$d$和$d'$的开集一样时，第（1）问里的条件一定成立吗？
+
+    （3）只知道「对$d$收敛的点列，和对$d'$收敛的点列，是同一些点列」，没说极限相同。同一个点列对$d$、对$d'$的极限一定相同吗？设$x_n\to x$对$d$成立，试看$x_1,x,x_2,x,x_3,x,\dots$。
+  hints:
+    - |
+      （1）用讲解里闭集的点列刻画，再取补集。（2）讲解里收敛有一种只提开集的说法。（3）插进$x$得到的点列对$d$收敛吗？它对$d'$的极限，和$x$有什么关系？
+    - |
+      （1）$F$是$d$的闭集，当且仅当$F$里对$d$收敛的点列，极限都在$F$里。（2）$x_n\to x$，当且仅当每个含$x$的开集都装得下点列从某一项起的全部项。（3）插进$x$得到的点列对$d$收敛于$x$，所以对$d'$也收敛，设收敛于$y$；它有无穷多项等于$x$。
+    - |
+      （1）由[闭集的点列刻画](lesson:math.topology.metric-convergence#thm-closed-sequences)，$F$是$d$的闭集，当且仅当$F$里对$d$收敛的点列，极限都在$F$里。条件说「对$d$收敛于$x$」和「对$d'$收敛于$x$」是一回事，所以这句话对$d$成立当且仅当对$d'$成立，两个度量的闭集一样。开集正是闭集的补集，所以开集也一样。
+
+      （2）一定成立。由[收敛的开集说法](lesson:math.topology.metric-convergence#thm-limit-balls)，$x_n\to x$当且仅当每个含$x$的开集都装得下点列从某一项起的全部项。这句话只提到开集，开集一样，它对$d$、对$d'$就同时成立或同时不成立。
+
+      （3）一定相同。设$x_n\to x$对$d$成立，令$z_{2n-1}=x_n$，$z_{2n}=x$，得到点列$x_1,x,x_2,x,\dots$。$d(z_m,x)$是$0$或某个$d(x_n,x)$，所以$z_m\to x$对$d$成立；由条件，$\{z_m\}$对$d'$也收敛，设收敛于$y$。
+
+      任给$\varepsilon>0$，从某一项起$d'(z_m,y)<\varepsilon$，其中就有等于$x$的项，所以$d'(x,y)<\varepsilon$，于是$d'(x,y)=0$，$y=x$。这样$d'(x_n,x)=d'(z_{2n-1},x)\to0$，$x_n\to x$对$d'$也成立；对调$d$、$d'$也一样，所以第（1）问的条件成立。在度量空间里，知道哪些点列收敛，就知道它们的极限，也就知道了全部开集。
+  reference: |
+    （1）`thm-closed-sequences`：闭集由「收敛点列的极限」决定；开集是闭集的补集。
+
+    （2）成立：`thm-limit-balls`，收敛只用含$x$的开集就能说。所以「开集相同」和「收敛（连同极限）相同」等价。
+
+    （3）相同。穿插$x$的点列对$d$收敛于$x$，故对$d'$收敛于某个$y$；它有无穷多项等于$x$，故$d'(x,y)<\varepsilon$对任意$\varepsilon$成立，$y=x$；原点列是它的奇数项，对$d'$收敛于$x$。结论：只要两个度量收敛的点列相同，开集就相同。
+
+- id: p8
+  tier: thinking
+  statement: |
+    取[度量空间](lesson:math.topology.metric-spaces)第 6 题的度量：对不同的整数$x$、$y$，设$2^k$（$k\in\N$）是整除$x-y$的最高次$2$的幂，令$d(x,y)=2^{-k}$；再令$d(x,x)=0$。下面说的收敛都在$\Z$里。
+
+    （1）证明：对这个$d$，$2^n\to0$，$1+2+4+\cdots+2^n\to-1$。
+
+    （2）等比数列求和公式$1+q+\cdots+q^n=\frac{1-q^{n+1}}{1-q}$取$q=2$，和第（1）问有什么关系？和$\R$里$|q|<1$的情形比一比。
+
+    （3）取$\Z$上的$|x-y|$时，收敛的点列有什么特点？它们对$d$也收敛吗？反过来呢？
+
+    （4）$n!$对$d$收敛吗？$3^n$呢？
+  hints:
+    - |
+      （1）$d(x,y)$小，就是$x-y$被高次的$2$的幂整除。（2）在$\R$里，$|q|<1$时$q^{n+1}\to0$，和趋于什么？（3）$|x-y|$下，$B\bigl(m,\frac12\bigr)$里有几个整数？
+
+      （4）$n!$里有多少个因数$2$？$3^{n+1}-3^n$呢？
+    - |
+      （1）$2^n-0=2^n$，$(1+2+\cdots+2^n)-(-1)=2^{n+1}$。（2）公式给出$1+2+\cdots+2^n=2^{n+1}-1$，而这里$2^{n+1}\to0$。（3）$|x-y|$下收敛的点列从某一项起是常数；$2^n$在两种距离下各怎样？（4）$n\ge2m$时，$2,4,\dots,2m$都是$n!$的因数；$3^{n+1}-3^n=2\cdot3^n$。
+    - |
+      （1）整除$2^n-0=2^n$的最高次$2$的幂就是$2^n$，所以$d(2^n,0)=2^{-n}\to0$。$1+2+\cdots+2^n=2^{n+1}-1$，它和$-1$相差$2^{n+1}$，所以它到$-1$的距离是$2^{-(n+1)}\to0$。
+
+      （2）公式取$q=2$，正是$1+2+\cdots+2^n=\frac{1-2^{n+1}}{1-2}=2^{n+1}-1$。在$\R$里，$|q|<1$时$q^{n+1}\to0$，和趋于$\frac1{1-q}$；这里$2^{n+1}\to0$也成立，和就趋于$\frac1{1-2}=-1$。「$q^{n+1}$很小」在这个度量下是被很高次的$2$的幂整除，所以$1+2+4+\cdots$收敛于$-1$并不荒唐，只是换了一种「近」。
+
+      （3）$|x-y|$下$B\bigl(m,\frac12\bigr)=\{m\}$，所以$x_n\to m$时从某一项起$x_n=m$：收敛的点列就是从某一项起是常数的点列。它们对$d$也收敛，从某一项起$d(x_n,m)=0$。反过来不对：$2^n$对$d$收敛于$0$，对$|x-y|$却越来越大，不收敛。
+
+      （4）$n!$收敛于$0$：$n\ge2m$时，$2,4,\dots,2m$都是$n!$的因数，它们的积$2^m\cdot m!$整除$n!$，所以$d(n!,0)\le2^{-m}$，而$m$可以任意大。$3^n$不收敛：$3^{n+1}-3^n=2\cdot3^n$只含一个因数$2$，相邻两项的距离总是$\frac12$；假如$3^n\to L$，则$d(3^{n+1},3^n)\le d(3^{n+1},L)+d(L,3^n)\to0$，矛盾。
+  reference: |
+    （1）$d(2^n,0)=2^{-n}$；$1+\cdots+2^n=2^{n+1}-1$，到$-1$的距离$2^{-(n+1)}$。
+
+    （2）$\frac{1-q^{n+1}}{1-q}$，$q^{n+1}\to0$（这里是$2$进意义下）时和趋于$\frac1{1-q}=-1$；和$\R$里$|q|<1$的几何级数同一个道理，「小」的意思变了。
+
+    （3）$|x-y|$下收敛即从某项起为常数（$B(m,\frac12)=\{m\}$），对$d$也收敛；反过来不对，$2^n$。所以$d$下收敛的点列更多。
+
+    （4）$2^m\mid n!$（$n\ge2m$），$n!\to0$；$3^{n+1}-3^n=2\cdot3^n$，相邻距离恒为$\frac12$，不收敛（收敛点列相邻两项的距离趋于$0$）。这是$2$进数（2-adic numbers）的起点，题目里不提这个名字。

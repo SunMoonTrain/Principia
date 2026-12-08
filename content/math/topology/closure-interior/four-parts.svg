@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 190" width="620" height="190" font-size="16">
+  <!-- 集合 A：去掉圆心的圆盘，左半圆周取、右半圆周不取，另加右边单独一点 -->
+  <circle cx="62" cy="82" r="46" stroke="none" fill-opacity="0.18" style="fill: var(--accent, #2563eb)" />
+  <path d="M 62 36 A 46 46 0 0 0 62 128" fill="none" stroke="currentColor" stroke-width="2" />
+  <path d="M 62 36 A 46 46 0 0 1 62 128" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4" />
+  <circle cx="62" cy="82" r="4" stroke="currentColor" stroke-width="1.5" style="fill: var(--bg, #ffffff)" />
+  <circle cx="126" cy="82" r="4" fill="currentColor" />
+  <text x="69" y="166" text-anchor="end" fill="currentColor">集合</text>
+  <text x="77" y="166" fill="currentColor"><tspan font-style="italic">A</tspan></text>
+
+  <!-- 内部：开圆盘去掉圆心 -->
+  <circle cx="217" cy="82" r="46" stroke="none" fill-opacity="0.18" style="fill: var(--accent, #2563eb)" />
+  <circle cx="217" cy="82" r="46" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4" />
+  <circle cx="217" cy="82" r="4" stroke="currentColor" stroke-width="1.5" style="fill: var(--bg, #ffffff)" />
+  <text x="224" y="166" text-anchor="end" fill="currentColor">内部</text>
+  <text x="232" y="166" fill="currentColor">int <tspan font-style="italic">A</tspan></text>
+
+  <!-- 闭包：闭圆盘连同单独的一点 -->
+  <circle cx="372" cy="82" r="46" stroke="none" fill-opacity="0.18" style="fill: var(--accent, #2563eb)" />
+  <circle cx="372" cy="82" r="46" fill="none" stroke="currentColor" stroke-width="2" />
+  <circle cx="436" cy="82" r="4" fill="currentColor" />
+  <text x="379" y="166" text-anchor="end" fill="currentColor">闭包</text>
+  <text x="387" y="166" fill="currentColor"><tspan font-style="italic">A</tspan></text>
+  <line x1="389" y1="149" x2="400" y2="149" stroke="currentColor" stroke-width="1.2" />
+
+  <!-- 边界：圆周、圆心和单独的一点 -->
+  <circle cx="527" cy="82" r="46" fill="none" stroke="currentColor" stroke-width="2" />
+  <circle cx="527" cy="82" r="4" fill="currentColor" />
+  <circle cx="591" cy="82" r="4" fill="currentColor" />
+  <text x="534" y="166" text-anchor="end" fill="currentColor">边界</text>
+  <text x="542" y="166" fill="currentColor">∂<tspan font-style="italic">A</tspan></text>
+</svg>
