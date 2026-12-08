@@ -27,7 +27,9 @@ status: reviewed
 ::anchor{id="thm-cylindrical"}
 **柱坐标下的:term[三重积分]{id="math.vector-calculus.triple-integral"}（triple integral）**　设立体$\Omega$在柱坐标下由$(s,\varphi,z)$的一个区域$E$描述，$f$在$\Omega$上:term[连续]{id="math.vector-calculus.continuous"}（continuous），则$\iiint_\Omega f\,\dd V=\iiint_Ef(s\cos\varphi,s\sin\varphi,z)\,s\,\dd s\dd\varphi\dd z$，右边按$E$的形状化成:term[累次积分]{id="math.vector-calculus.iterated-integral"}（iterated integral）。
 
+:::proof
 **证明思路**：先对$z$穿线，再把$xy$平面上的投影换成极坐标：$s\le s'\le s+\Delta s$、$\varphi\le\varphi'\le\varphi+\Delta\varphi$、$z\le z'\le z+\Delta z$的小块是一段圆环柱，底面积约$s\,\Delta s\Delta\varphi$，体积约$s\,\Delta s\Delta\varphi\Delta z$。
+:::
 
 ### 球坐标
 
@@ -39,7 +41,9 @@ status: reviewed
 ::anchor{id="thm-spherical"}
 **球坐标下的:term[三重积分]{id="math.vector-calculus.triple-integral"}**　设立体$\Omega$在球坐标下由$(r,\theta,\varphi)$的一个区域$E$描述，$f$在$\Omega$上:term[连续]{id="math.vector-calculus.continuous"}，则$\iiint_\Omega f\,\dd V=\iiint_Ef(r\sin\theta\cos\varphi,r\sin\theta\sin\varphi,r\cos\theta)\,r^2\sin\theta\,\dd r\dd\theta\dd\varphi$。
 
+:::proof
 **证明思路**：$r$、$\theta$、$\varphi$各增加$\Delta r$、$\Delta\theta$、$\Delta\varphi$围成的小块近似一个长方体，三条棱分别是：沿半径$\Delta r$；沿经线（$\theta$变化）是半径$r$的圆弧，长$r\Delta\theta$；沿纬线（$\varphi$变化）是半径$s=r\sin\theta$的圆弧，长$r\sin\theta\,\Delta\varphi$。三条棱两两垂直，体积约$r^2\sin\theta\,\Delta r\Delta\theta\Delta\varphi$。严格的说明见[重积分的换元与雅可比行列式](lesson:math.vector-calculus.change-of-variables)。
+:::
 
 为什么是$r^2\sin\theta$：离原点越远，同样的角度张开的小块越大，按$r^2$长；靠近$z$轴（$\theta$接近$0$或$\pi$）时纬线圆缩小，小块变薄，按$\sin\theta$变小。验算：半径$R$的球，$\int_0^{2\pi}\int_0^\pi\int_0^Rr^2\sin\theta\,\dd r\dd\theta\dd\varphi=2\pi\cdot2\cdot\frac{R^3}3=\frac43\pi R^3$。
 

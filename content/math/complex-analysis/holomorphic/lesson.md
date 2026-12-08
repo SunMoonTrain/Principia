@@ -22,6 +22,7 @@ status: reviewed
 ::anchor{id="thm-cauchy-riemann"}
 **定理（:term[柯西-黎曼方程]{id="math.complex-analysis.cauchy-riemann-equations"}，Cauchy-Riemann equations）**　设$f=u+iv$在$z_0=x_0+iy_0$附近有定义。$f$在$z_0$处:term[复可导]{id="math.complex-analysis.complex-derivative"}，当且仅当$u$、$v$在$(x_0,y_0)$处可微（differentiable），并且满足$u_x=v_y$，$u_y=-v_x$；这时$f'(z_0)=u_x+iv_x=v_y-iu_y$，偏导数都在$(x_0,y_0)$处取值。
 
+:::proof
 **证明**：记$h=h_1+ih_2$。先设$f'(z_0)=p+iq$存在。由[复导数的几何意义](lesson:math.complex-analysis.complex-derivative#thm-local-linear)，$f(z_0+h)-f(z_0)=(p+iq)(h_1+ih_2)+\varepsilon(h)h$，$\varepsilon(h)\to0$。取:term[实部]{id="math.complex-analysis.real-part"}（real part）、:term[虚部]{id="math.complex-analysis.imaginary-part"}（imaginary part），
 
 $$
@@ -32,6 +33,7 @@ v(x_0+h_1,y_0+h_2)-v(x_0,y_0)&=qh_1+ph_2+\Im\bigl(\varepsilon(h)h\bigr).
 $$
 
 两个余项（remainder）的绝对值都不超过$|\varepsilon(h)||h|$，除以$|h|$后趋于$0$，所以$u$、$v$可微，并且$u_x=p$，$u_y=-q$，$v_x=q$，$v_y=p$，这正是柯西-黎曼方程，$f'(z_0)=u_x+iv_x$。反过来，设$u$、$v$可微，记$p=u_x=v_y$，$q=v_x=-u_y$，则两式的余项$r_1$、$r_2$满足$\frac{r_1}{|h|}\to0$、$\frac{r_2}{|h|}\to0$；把第二式乘$i$加到第一式上，左边是$f(z_0+h)-f(z_0)$，右边是$(p+iq)h+r_1+ir_2$。于是差商等于$p+iq+\frac{r_1+ir_2}h$，趋于$p+iq$。
+:::
 
 为什么有用：证明说明，柯西-黎曼方程正是要$(u,v)$的线性近似$(h_1,h_2)\mapsto(u_xh_1+u_yh_2,\ v_xh_1+v_yh_2)$恰好是乘以:term[复数]{id="math.complex-analysis.complex-number"}（complex number）$u_x+iv_x$。用起来常常更省事：由[可微的充分条件](lesson:math.vector-calculus.differentiability#thm-continuous-partials)，$u$、$v$的偏导数在$z_0$附近存在、在$z_0$处连续，又满足柯西-黎曼方程，$f$就在$z_0$处复可导。边界情况：只满足方程而不可微不行，$u=\sqrt{|xy|}$、$v=0$在原点的四个偏导数都是$0$，方程成立，可沿$h=t(1+i)$（$t>0$）的差商是$\frac{t}{t(1+i)}=\frac1{1+i}$，沿:term[实轴]{id="math.complex-analysis.real-axis"}（real axis）却是$0$，$f$在原点不复可导。
 
@@ -47,7 +49,9 @@ $$
 ::anchor{id="thm-exp-holomorphic"}
 **定理**　$e^z$、$\sin z$、$\cos z$都是:term[整函数]{id="math.complex-analysis.entire-function"}，并且$(e^z)'=e^z$，$(\sin z)'=\cos z$，$(\cos z)'=-\sin z$。
 
+:::proof
 **证明**：$e^z=e^x\cos y+ie^x\sin y$，$u=e^x\cos y$，$v=e^x\sin y$，四个偏导数$u_x=e^x\cos y$、$u_y=-e^x\sin y$、$v_x=e^x\sin y$、$v_y=e^x\cos y$处处连续，所以$u$、$v$处处可微，而且$u_x=v_y$、$u_y=-v_x$。由上面的定理，$e^z$处处:term[复可导]{id="math.complex-analysis.complex-derivative"}，$(e^z)'=u_x+iv_x=e^z$。由复合的[求导法则](lesson:math.complex-analysis.complex-derivative#thm-derivative-rules)，$(e^{iz})'=ie^{iz}$，$(e^{-iz})'=-ie^{-iz}$，所以$(\sin z)'=\frac{ie^{iz}+ie^{-iz}}{2i}=\cos z$；$(\cos z)'=-\sin z$同理。
+:::
 
 为什么有用：多项式、$e^z$、$\sin z$、$\cos z$经过加减乘除和复合得到的函数，在有定义的地方都:term[全纯]{id="math.complex-analysis.holomorphic-function"}，导数照实数时的公式求。导数处处为$0$的全纯函数，在:term[区域]{id="math.complex-analysis.domain"}（domain）上一定是常数，证明见第 5 题。边界情况：实数里的公式不能随便搬，比如$|\sin z|\le1$不再成立，可求导公式都保留了下来，因为它们只用到了指数法则和求导法则。
 

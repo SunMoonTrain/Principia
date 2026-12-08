@@ -22,7 +22,9 @@ status: reviewed
 ::anchor{id="thm-inverse-function"}
 **:term[反函数定理]{id="math.vector-calculus.inverse-function-theorem"}（inverse function theorem）**　设$\vb f$把$\R^n$里的一块区域映到$\R^n$，各分量有:term[连续]{id="math.vector-calculus.continuous"}（continuous）的:term[偏导数]{id="math.vector-calculus.partial-derivative"}（partial derivative），并且$\vb f$在$\vb a$处的:term[雅可比矩阵]{id="math.vector-calculus.jacobian-matrix"}（Jacobian matrix）的行列式不为$0$。则$\vb a$附近和$\vb f(\vb a)$附近各有一小块区域，$\vb f$在这两块之间一一对应，反过来的:term[映射]{id="math.logic-sets.map"}$\vb f^{-1}$也有连续的偏导数，并且$J_{\vb f^{-1}}\bigl(\vb f(\vb x)\bigr)=\bigl(J_{\vb f}(\vb x)\bigr)^{-1}$。这时说$\vb f$在$\vb a$附近局部可逆（locally invertible）。
 
+:::proof
 **证明思路**：由:term[局部线性近似]{id="math.vector-calculus.local-linear-approximation"}（local linear approximation），$\vb f(\vb a+\vb h)\approx\vb f(\vb a)+J\vb h$，$J$可逆，所以解$\vb f(\vb x)=\vb y$近似于解线性方程组（system of linear equations）$J\vb h=\vb y-\vb f(\vb a)$，有唯一解；再说明线性近似的误差足够小，用逐次逼近（successive approximation）修正出真正的解，严格的证明这里不证。导数的公式由:term[链式法则]{id="math.vector-calculus.chain-rule"}（chain rule）得到：$\vb f^{-1}\circ\vb f$是:term[恒等映射]{id="math.logic-sets.identity-map"}（identity map），雅可比矩阵是单位矩阵（identity matrix），所以$J_{\vb f^{-1}}J_{\vb f}=I$（见[雅可比矩阵](lesson:math.vector-calculus.jacobian)第 5 题）。
+:::
 
 为什么看行列式：$J$可逆当且仅当$\det J\ne0$（见[行列式的计算与性质](lesson:math.linear-algebra.determinant-properties)），这个行列式以后在[重积分的换元](lesson:math.vector-calculus.change-of-variables)里叫作:term[雅可比行列式]{id="math.vector-calculus.jacobian-determinant"}（Jacobian determinant）。边界情况：结论只管一点附近。$(u,v)\mapsto(e^u\cos v,e^u\sin v)$的雅可比矩阵的行列式处处是$e^{2u}\ne0$，每一点附近都可逆，可$v$和$v+2\pi$映到同一点，整体并不一一对应（例 1）。
 
@@ -31,7 +33,9 @@ status: reviewed
 ::anchor{id="thm-implicit-function"}
 **:term[隐函数定理]{id="math.vector-calculus.implicit-function-theorem"}（implicit function theorem）**　设$F(x,y)$在$(a,b)$附近有:term[连续]{id="math.vector-calculus.continuous"}的:term[偏导数]{id="math.vector-calculus.partial-derivative"}，$F(a,b)=0$，$F_y(a,b)\ne0$。则$a$附近有唯一一个有连续导数的函数$y=\varphi(x)$，使$\varphi(a)=b$、$F\bigl(x,\varphi(x)\bigr)=0$，并且$\varphi'(x)=-\frac{F_x}{F_y}$（在$\bigl(x,\varphi(x)\bigr)$处取值）。三个变量时，$F(a,b,c)=0$、$F_z\ne0$，就能在附近解出$z=\varphi(x,y)$，$\varphi_x=-\frac{F_x}{F_z}$，$\varphi_y=-\frac{F_y}{F_z}$。
 
+:::proof
 **证明思路**：令$G(x,y)=\bigl(x,F(x,y)\bigr)$，它的:term[雅可比矩阵]{id="math.vector-calculus.jacobian-matrix"}（Jacobian matrix）$\begin{pmatrix}1&0\\F_x&F_y\end{pmatrix}$的行列式是$F_y\ne0$，由:term[反函数定理]{id="math.vector-calculus.inverse-function-theorem"}，$G$在$(a,b)$附近可逆。曲线$F=0$上的点被$G$映成$(x,0)$，反过来$G^{-1}(x,0)$的第二个坐标就是要找的$\varphi(x)$。对$F\bigl(x,\varphi(x)\bigr)=0$求导，由:term[链式法则]{id="math.vector-calculus.chain-rule"}得$F_x+F_y\varphi'=0$。
+:::
 
 为什么要$F_y\ne0$：$F_y=0$的地方，曲线在那里的切线往往是竖直的，$y$没法写成$x$的可导函数（differentiable function），例如圆$x^2+y^2=1$在$(\pm1,0)$处。由它还得到：$F(a,b)=c$、$(F_x,F_y)\ne\vb0$时，:term[等值线]{id="math.vector-calculus.level-curve"}（level curve）$F=c$在$(a,b)$附近是一条:term[光滑曲线]{id="math.vector-calculus.smooth-curve"}（smooth curve）（$F_y\ne0$时写成$y(x)$，$F_x\ne0$时写成$x(y)$），这正是[方向导数与梯度](lesson:math.vector-calculus.gradient)里留下没证的那一步。边界情况：条件只是充分的，$F=y^3-x$在原点$F_y=0$，却仍能解出$y=\sqrt[3]x$，只是它在$0$处不可导。
 

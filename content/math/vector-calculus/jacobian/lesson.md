@@ -34,7 +34,9 @@ status: reviewed
 ::anchor{id="thm-local-linear"}
 **:term[局部线性近似]{id="math.vector-calculus.local-linear-approximation"}（local linear approximation）**　设$\vb f$的各分量函数在$\vb a$处都:term[可微]{id="math.vector-calculus.differentiable"}，则$\vb f(\vb a+\vb h)=\vb f(\vb a)+J_{\vb f}(\vb a)\vb h+\vb r(\vb h)$，其中$\vb h\to\vb 0$时$\frac{|\vb r(\vb h)|}{|\vb h|}\to0$。
 
+:::proof
 **证明思路**：每个分量可微，$f_i(\vb a+\vb h)=f_i(\vb a)+\sum_j\pdv{f_i}{x_j}(\vb a)h_j+r_i$，$\frac{r_i}{|\vb h|}\to0$。把$m$个式子竖着排起来，$\sum_j\pdv{f_i}{x_j}h_j$正是$J_{\vb f}\vb h$的第$i$个分量；$|\vb r|\le|r_1|+\dots+|r_m|$，所以$\frac{|\vb r|}{|\vb h|}\to0$。
+:::
 
 所以在$\vb a$附近，$\vb f$的作用差不多就是线性变换$\vb h\mapsto J_{\vb f}(\vb a)\vb h$（见[线性变换及其矩阵](lesson:math.linear-algebra.linear-maps)）：小正方形被变成近似的平行四边形。常微分方程里的:term[线性化]{id="math.ode.linearization"}（linearization）用的正是这个近似。
 
@@ -43,7 +45,9 @@ status: reviewed
 ::anchor{id="thm-chain-rule-matrix"}
 **:term[链式法则]{id="math.vector-calculus.chain-rule"}的矩阵形式**　设$\vb g:\R^n\to\R^m$在$\vb a$处:term[可微]{id="math.vector-calculus.differentiable"}，$\vb f:\R^m\to\R^p$在$\vb g(\vb a)$处可微，则复合函数$\vb f\circ\vb g$在$\vb a$处可微，并且$J_{\vb f\circ\vb g}(\vb a)=J_{\vb f}\bigl(\vb g(\vb a)\bigr)J_{\vb g}(\vb a)$。
 
+:::proof
 **证明思路**：记$\vb u=\vb g(\vb x)$。由多个自变量的链式法则，$\pdv{(f_i\circ\vb g)}{x_j}=\sum_k\pdv{f_i}{u_k}\pdv{g_k}{x_j}$，正是$J_{\vb f}$的第$i$行乘以$J_{\vb g}$的第$j$列。复合函数可微，道理是两个:term[局部线性近似]{id="math.vector-calculus.local-linear-approximation"}复合起来，误差仍比$|\vb h|$小得多。
+:::
 
 为什么是乘积：$\vb g$在$\vb a$附近近似于线性变换$J_{\vb g}$，$\vb f$在$\vb g(\vb a)$附近近似于$J_{\vb f}$，先作用$J_{\vb g}$、再作用$J_{\vb f}$，就是乘以矩阵$J_{\vb f}J_{\vb g}$。次序不能颠倒：外层函数的:term[雅可比矩阵]{id="math.vector-calculus.jacobian-matrix"}写在左边。上一节依赖关系图（dependency diagram）上「每条路径相乘再相加」，写成矩阵就是这一个乘法。
 

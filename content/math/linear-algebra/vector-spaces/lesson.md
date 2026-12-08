@@ -40,7 +40,9 @@ status: reviewed
 ::anchor{id="thm-coordinates-iso"}
 **坐标把$V$变成$\R^n$**　设$\mathcal B=(\vb b_1,\dots,\vb b_n)$是$V$的一组基。$\vb v\mapsto[\vb v]_{\mathcal B}$是$V$和$\R^n$之间的一一对应，并且$[\vb u+\vb v]_{\mathcal B}=[\vb u]_{\mathcal B}+[\vb v]_{\mathcal B}$，$[c\vb u]_{\mathcal B}=c[\vb u]_{\mathcal B}$；这样保持加法和数乘的一一对应叫作:term[同构]{id="math.linear-algebra.isomorphism"}（isomorphism）。
 
+:::proof
 **证明思路**：坐标是唯一的，$\R^n$里每个数组$(c_1,\dots,c_n)$又恰好对应$V$里的$c_1\vb b_1+\dots+c_n\vb b_n$，所以是一一对应。两个线性组合相加、乘以数，系数也对应相加、乘以数（[基与维数](lesson:math.linear-algebra.basis-dimension)第 7 题）。所以在$n$维的$V$里判断线性无关、求维数、解方程，都可以先换成坐标，在$\R^n$里用消元来做（例 1）。
+:::
 
 ### 函数的线性无关
 

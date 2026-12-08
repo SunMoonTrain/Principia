@@ -33,22 +33,26 @@ status: reviewed
 ::anchor{id="thm-exp-derivative"}
 **定理 1**　$\exp$在$\R$上:term[可导]{id="math.analysis.differentiable-function"}（differentiable），$\exp'(x)=\exp x$，并且$\exp 0=1$。
 
+:::proof
 **证明**：收敛半径是$+\infty$，由[幂级数的收敛理论](lesson:math.analysis.power-series-theory#thm-termwise)的定理 3，可以逐项求导：
 
 $$\exp'(x)=\sum_{n=1}^\infty\frac{nx^{n-1}}{n!}=\sum_{n=1}^\infty\frac{x^{n-1}}{(n-1)!}=\exp x.$$
 
 $x=0$时级数只有第一项是$1$，其余各项都是$0$，所以$\exp 0=1$。
+:::
 
 ### 加法公式
 
 ::anchor{id="thm-exp-addition"}
 **定理 2**　对任意实数$x$、$y$，$\exp(x+y)=\exp x\cdot\exp y$。
 
+:::proof
 **证明**：两个:term[级数]{id="math.analysis.series"}$\sum\frac{x^n}{n!}$、$\sum\frac{y^n}{n!}$都:term[绝对收敛]{id="math.analysis.absolute-convergence"}，由[级数的重排](lesson:math.analysis.rearrangement#thm-cauchy-product)的定理 3，它们的:term[柯西乘积]{id="math.analysis.cauchy-product"}（Cauchy product）:term[收敛]{id="math.analysis.convergent-series"}于$\exp x\cdot\exp y$。柯西乘积的第$n$项是
 
 $$c_n=\sum_{k=0}^n\frac{x^k}{k!}\cdot\frac{y^{n-k}}{(n-k)!}=\frac{1}{n!}\sum_{k=0}^n\binom{n}{k}x^ky^{n-k}=\frac{(x+y)^n}{n!},$$
 
 最后一步用了二项式定理（binomial theorem）。所以$\exp x\cdot\exp y=\sum_{n=0}^\infty\frac{(x+y)^n}{n!}=\exp(x+y)$。
+:::
 
 为什么想到这么做：两个:term[幂级数]{id="math.analysis.power-series"}相乘，把次数相同的项归到一起，正是柯西乘积。$\frac{1}{k!\,(n-k)!}$乘上$n!$恰好是二项式系数（binomial coefficient）$\binom{n}{k}$，系数取$\frac{1}{n!}$，正好让这一步成立。
 
@@ -62,7 +66,9 @@ $$c_n=\sum_{k=0}^n\frac{x^k}{k!}\cdot\frac{y^{n-k}}{(n-k)!}=\frac{1}{n!}\sum_{k=
 ::anchor{id="thm-exp-unique"}
 **定理 3**　设$f$在$\R$上:term[可导]{id="math.analysis.differentiable-function"}，$f'=f$，$f(0)=1$，则$f=\exp$。
 
+:::proof
 **证明**：令$g(x)=f(x)\exp(-x)$。由:term[链式法则]{id="math.analysis.chain-rule"}（chain rule），$\bigl(\exp(-x)\bigr)'=-\exp(-x)$，于是$g'(x)=f(x)\exp(-x)-f(x)\exp(-x)=0$。由[中值定理的证明](lesson:math.analysis.mean-value-proofs)的例 1，$g$恒等于$g(0)=1$，所以$f(x)=\frac{1}{\exp(-x)}=\exp x$。
+:::
 
 为什么想到这么做：要证两个函数相等，就看它们的比。$\exp$处处不为$0$，比$\frac{f}{\exp}=f(x)\exp(-x)$有定义，它的导数是$0$，比就是常数。定理 3 说明满足$f'=f$、$f(0)=1$的可导函数只有$\exp$一个，这个定义没有选错。
 
@@ -84,7 +90,9 @@ $\exp$在$\R$上:term[连续]{id="math.analysis.continuous-function"}、严格�
 ::anchor{id="thm-exp-onto"}
 **定理 4**　对每个$y>0$，恰好有一个实数$x$使$\exp x=y$。
 
+:::proof
 **证明**：$\exp$严格递增，不同的$x$给出不同的值，所以至多有一个。由$x>0$时$\exp x>1+x$，得$\exp y>1+y>y$，并且$\exp\bigl(-\frac1y\bigr)=\frac{1}{\exp\frac1y}<\frac{1}{1+\frac1y}<y$。$\exp$在闭区间$\bigl[-\frac1y,\ y\bigr]$上连续，由:term[介值定理]{id="math.analysis.intermediate-value-theorem"}（intermediate value theorem），其中有$x$使$\exp x=y$。
+:::
 
 ::anchor{id="def-ln"}
 对$y>0$，使$\exp x=y$的那个唯一的$x$叫作$y$的:term[自然对数]{id="math.analysis.natural-logarithm"}，记作$\ln y$。也就是说，$\ln$是$\exp$的反函数：$\ln(\exp x)=x$对所有实数$x$成立，$\exp(\ln y)=y$对所有$y>0$成立。
@@ -94,11 +102,13 @@ $\exp$在$\R$上:term[连续]{id="math.analysis.continuous-function"}、严格�
 ::anchor{id="thm-ln"}
 **定理 5**　(1) $a,b>0$时，$\ln(ab)=\ln a+\ln b$；(2) $\ln$在$(0,+\infty)$上严格递增、连续；(3) $\ln$在$(0,+\infty)$上:term[可导]{id="math.analysis.differentiable-function"}，$\ln'(y)=\frac1y$。
 
+:::proof
 **证明**：(1) 由定理 2，$\exp(\ln a+\ln b)=\exp(\ln a)\exp(\ln b)=ab$，所以$\ln a+\ln b$就是$ab$的自然对数。
 
 (2) 设$0<a<b$。若$\ln a\ge\ln b$，则$a=\exp(\ln a)\ge\exp(\ln b)=b$，矛盾，所以$\ln$严格递增。再证在$y_0>0$处连续，记$x_0=\ln y_0$：任给$\varepsilon>0$，取$\delta=\min\{y_0-\exp(x_0-\varepsilon),\ \exp(x_0+\varepsilon)-y_0\}>0$，则$|y-y_0|<\delta$时$\exp(x_0-\varepsilon)<y<\exp(x_0+\varepsilon)$，两边取$\ln$，得$|\ln y-x_0|<\varepsilon$。
 
 (3) 任取$y_0>0$和$y\ne y_0$（$y>0$），记$x_0=\ln y_0$、$x=\ln y$，则$x\ne x_0$。由:term[拉格朗日中值定理]{id="math.analysis.mean-value-theorem"}，有介于$x$与$x_0$之间的$\xi$，使$y-y_0=\exp x-\exp x_0=\exp\xi\cdot(x-x_0)$，于是$\frac{\ln y-\ln y_0}{y-y_0}=\frac{1}{\exp\xi}$。由 (2)，$y\to y_0$时$|\xi-x_0|\le|\ln y-\ln y_0|\to0$；$\exp$连续，所以这个差商趋于$\frac{1}{\exp x_0}=\frac{1}{y_0}$。
+:::
 
 为什么想到这么做：$\ln$的差商就是$\exp$的差商倒过来。中值定理把后者换成一点处的导数$\exp\xi$，而$\xi$夹在$x$和$x_0$之间，跟着它们一起趋于$x_0$。
 

@@ -32,7 +32,9 @@ $$
 ::anchor{id="thm-quantifier-order"}
 **定理**　设$A$、$B$是两个取值范围，$P(x,y)$是含有变量$x$、$y$的语句。若$\exists y\in B,\ \forall x\in A,\quad P(x,y)$为真，则$\forall x\in A,\ \exists y\in B,\quad P(x,y)$也为真；反过来不一定。
 
+:::proof
 **证明**：取$y_0\in B$，使每个$x\in A$都满足$P(x,y_0)$。任给$x\in A$，$y=y_0$就使$P(x,y)$成立，所以$\forall x\in A,\ \exists y\in B,\quad P(x,y)$为真。反过来不一定：上面$x+y=0$的例子里，$\forall x\,\exists y$为真，$\exists y\,\forall x$为假。
+:::
 
 $\forall x\in A,\ \forall y\in B$和$\forall y\in B,\ \forall x\in A$说的都是每一对$x$、$y$都满足$P(x,y)$，两个$\exists$也一样；会改变意思的，是全称和存在的先后。
 
@@ -56,9 +58,11 @@ $\forall x\in A,\ \forall y\in B$和$\forall y\in B,\ \forall x\in A$说的都�
 ::anchor{id="thm-restricted-negation"}
 **定理**　设$C(x)$、$P(x)$是含有变量$x$的语句，则$\neg\bigl(\forall x\,(C(x)\Rightarrow P(x))\bigr)\iff\exists x\,\bigl(C(x)\land\neg P(x)\bigr)$，$\neg\bigl(\exists x\,(C(x)\land P(x))\bigr)\iff\forall x\,\bigl(C(x)\Rightarrow\neg P(x)\bigr)$。
 
+:::proof
 **证明**：由[否定量词命题的定理](lesson:math.logic-sets.quantifiers#thm-quantifier-negation)，第一条的左边和$\exists x\,\neg\bigl(C(x)\Rightarrow P(x)\bigr)$:term[逻辑等价]{id="math.logic-sets.logical-equivalence"}（logical equivalence）。对每个取定的$x$，由[$\neg(P\Rightarrow Q)\iff P\land\neg Q$](lesson:math.logic-sets.implication#thm-implication-negation)，$\neg\bigl(C(x)\Rightarrow P(x)\bigr)$和$C(x)\land\neg P(x)$同真同假，所以「有$x$使前者为真」和「有$x$使后者为真」同真同假，第一条成立。
 
 第二条同样：左边和$\forall x\,\neg\bigl(C(x)\land P(x)\bigr)$逻辑等价；对每个取定的$x$，由:term[德摩根律]{id="math.logic-sets.de-morgan-laws"}（De Morgan's laws）和[$P\Rightarrow Q\iff\neg P\lor Q$](lesson:math.logic-sets.implication#thm-implication-or)，$\neg\bigl(C(x)\land P(x)\bigr)$、$\neg C(x)\lor\neg P(x)$、$C(x)\Rightarrow\neg P(x)$同真同假，所以第二条也成立。
+:::
 
 所以否定时条件照抄，只否定$P(x)$：「每个大于$2$的素数都是奇数」的:term[否定]{id="math.logic-sets.negation"}是「有大于$2$的素数不是奇数」，$\forall\varepsilon>0$否定以后是$\exists\varepsilon>0$。
 
@@ -67,6 +71,7 @@ $\forall x\in A,\ \forall y\in B$和$\forall y\in B,\ \forall x\in A$说的都�
 ::anchor{id="thm-nested-negation"}
 **定理**　否定一个几个量词连用的命题（量词依次写在前面，后面接一个语句）时，把量词逐个否定：任意变存在，存在变任意，取值范围和条件照抄，最后的语句取反。得到的命题和原命题的:term[否定]{id="math.logic-sets.negation"}:term[逻辑等价]{id="math.logic-sets.logical-equivalence"}，叫作原命题的否定形式（negated form）。
 
+:::proof
 **证明**：$\forall x,\ \exists y,\ \forall z,\quad P(x,y,z)$是在只含变量$x$的语句$\exists y,\ \forall z,\quad P(x,y,z)$前面加上$\forall x$，一层套一层（证明里略去取值范围）。从最外层起，每一步用一次否定量词命题的定理（带条件时用上面的定理），把否定号往里移过一个量词，这个量词换成另一种，取值范围和条件照抄。外层的变量取定以后，每一步换前换后同真同假，整句也就同真同假。三个量词时是这样，连写的$\iff$表示一步接一步：
 
 $$
@@ -77,6 +82,7 @@ $$
 &\iff\exists x,\ \forall y,\ \exists z,\quad \neg P(x,y,z) .
 \end{aligned}
 $$
+:::
 
 例如$\forall x\in\Z,\ \exists n\in\Z,\quad n>x$为真，取$n=x+1$就行；它的否定形式$\exists x\in\Z,\ \forall n\in\Z,\quad n\le x$说「有整数$x$，使所有整数$n$都满足$n\le x$」，即有最大的整数，为假。
 

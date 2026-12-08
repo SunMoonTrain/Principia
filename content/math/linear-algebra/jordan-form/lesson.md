@@ -41,14 +41,18 @@ status: reviewed
 ::anchor{id="thm-chain"}
 **一条链给出一个:term[若尔当块]{id="math.linear-algebra.jordan-block"}**　若尔当链$\vb v_1,\dots,\vb v_m$:term[线性无关]{id="math.linear-algebra.linearly-independent"}（linearly independent）；在它们:term[生成]{id="math.linear-algebra.span"}（span）的:term[子空间]{id="math.linear-algebra.subspace"}（subspace）里，$A$在基$\vb v_1,\dots,\vb v_m$下的矩阵是$J_m(\lambda)$。
 
+:::proof
 **证明思路**：设$\sum c_k\vb v_k=\vb 0$。作用$(A-\lambda I)^{m-1}$，除$\vb v_m=\vb w$以外的项都变成$\vb 0$，剩下$c_m\vb v_1=\vb 0$，所以$c_m=0$；再作用$(A-\lambda I)^{m-2}$得$c_{m-1}=0$，依次下去全为零。矩阵：$A\vb v_1=\lambda\vb v_1$，$A\vb v_k=\vb v_{k-1}+\lambda\vb v_k$，坐标正是$J_m(\lambda)$的第$k$列。
+:::
 
 ### 若尔当标准形
 
 ::anchor{id="thm-jordan"}
 **:term[若尔当标准形]{id="math.linear-algebra.jordan-canonical-form"}**　每个:term[方阵]{id="math.linear-algebra.square-matrix"}$A$都和一个分块对角矩阵（block diagonal matrix）$J=\begin{pmatrix}J_{m_1}(\lambda_1)&&\\&\ddots&\\&&J_{m_s}(\lambda_s)\end{pmatrix}$:term[相似]{id="math.linear-algebra.similar"}（similar），即$A=PJP^{-1}$，空白处都是$0$；不计各块的次序，$J$是唯一的，叫作$A$的若尔当标准形，也叫若尔当形。:term[特征值]{id="math.linear-algebra.eigenvalue"}都是实数时，$P$可以取实矩阵；有复数特征值时，$P$、$J$是复矩阵。
 
+:::proof
 **证明思路**：一般情形的证明较长，这里不证；做法是给每个特征值找出若干条若尔当链，把它们排成$P$的各列。从结果可以读出：属于$\lambda$的块的个数是它的:term[几何重数]{id="math.linear-algebra.geometric-multiplicity"}（geometric multiplicity），这些块的阶数之和是它的:term[代数重数]{id="math.linear-algebra.algebraic-multiplicity"}；所以全是一阶块，正好就是能:term[对角化]{id="math.linear-algebra.diagonalization"}（diagonalize）。块的大小由:term[秩]{id="math.linear-algebra.rank"}决定：阶数至少为$k$的块的个数，等于$\rank(A-\lambda I)^{k-1}-\rank(A-\lambda I)^k$。这是因为$(A-\lambda I)^k$与$(J-\lambda I)^k$相似、秩相同：$J_m(\lambda)-\lambda I$的$k$次方秩是$\max(m-k,0)$，每多乘一次，阶数不小于$k$的块各让秩少$1$；属于别的特征值的块减去$\lambda I$后:term[可逆]{id="math.linear-algebra.invertible"}（invertible），秩不变。
+:::
 
 二阶实矩阵只有一个特征值$\lambda$（二重根）、又不能对角化时，可以直接验证：取一个不是:term[特征向量]{id="math.linear-algebra.eigenvector"}的$\vb w$，$\vb v=(A-\lambda I)\vb w\ne\vb 0$，可以验证$(A-\lambda I)^2=O$（第 6 题），于是$\vb v$是特征向量，$\vb v$、$\vb w$就是一条链，$A$相似于$J_2(\lambda)$。
 

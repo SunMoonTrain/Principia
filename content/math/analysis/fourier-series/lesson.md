@@ -32,7 +32,9 @@ status: reviewed
 ::anchor{id="thm-orthogonality"}
 **定理 1**　:term[三角函数系]{id="math.analysis.trig-system"}里任意两个不同的函数在$[-\pi,\pi]$上正交；并且对正整数$n$，$\int_{-\pi}^{\pi}\cos^2nx\dd x=\int_{-\pi}^{\pi}\sin^2nx\dd x=\pi$，$\int_{-\pi}^{\pi}1^2\dd x=2\pi$。
 
+:::proof
 **证明**：对非零整数$k$，$\int_{-\pi}^{\pi}\cos kx\dd x=\Bigl[\frac{\sin kx}{k}\Bigr]_{-\pi}^{\pi}=0$，同样$\int_{-\pi}^{\pi}\sin kx\dd x=0$。由积化和差公式（product-to-sum formulas），$\cos mx\cos nx=\frac12[\cos(m-n)x+\cos(m+n)x]$，$\sin mx\sin nx=\frac12[\cos(m-n)x-\cos(m+n)x]$，$\sin mx\cos nx=\frac12[\sin(m+n)x+\sin(m-n)x]$。$m\ne n$（$m,n\ge0$）时，右边每一项都是某个$\cos kx$或$\sin kx$（$k\ne0$），或者是$\sin0=0$，积分都是$0$；$\sin nx\cos nx=\frac12\sin2nx$，积分也是$0$。$m=n\ge1$时，$\cos^2nx=\frac12(1+\cos2nx)$，$\sin^2nx=\frac12(1-\cos2nx)$，积分都是$\pi$。
+:::
 
 ### 傅里叶系数
 
@@ -46,14 +48,18 @@ status: reviewed
 ::anchor{id="thm-trig-polynomial"}
 **定理 2**　设$T(x)=\frac{A_0}{2}+\sum_{n=1}^N(A_n\cos nx+B_n\sin nx)$，这样的有限和叫作三角多项式（trigonometric polynomial）。$T$的傅里叶系数就是$A_n$、$B_n$（$n\le N$），$n>N$时都是$0$。
 
+:::proof
 **证明**：有限和可以逐项积分。$T(x)\cos mx$在$[-\pi,\pi]$上积分时，由定理 1，只有含$\cos^2mx$的那一项（$m=0$时是常数项乘$1$）不为$0$，积分是$\pi A_m$，所以$a_m=A_m$；$m>N$时没有这一项，$a_m=0$。$b_m$同理。
+:::
 
 ### 奇函数与偶函数
 
 ::anchor{id="thm-parity"}
 **定理 3**　设$f$在$[-\pi,\pi]$上:term[可积]{id="math.analysis.riemann-integral"}。若$f$是偶函数（even function），则$b_n=0$，$a_n=\frac2\pi\int_0^\pi f(x)\cos nx\dd x$，:term[傅里叶级数]{id="math.analysis.fourier-series"}只含:term[余弦]{id="math.analysis.cosine"}（cosine，cos）项，叫作:term[余弦级数]{id="math.analysis.cosine-series"}（cosine series）；若$f$是奇函数（odd function），则$a_n=0$，$b_n=\frac2\pi\int_0^\pi f(x)\sin nx\dd x$，级数只含:term[正弦]{id="math.analysis.sine"}（sine，sin）项，叫作:term[正弦级数]{id="math.analysis.sine-series"}（sine series）。
 
+:::proof
 **证明**：$f$是偶函数时，$f(x)\sin nx$是奇函数，在对称区间上积分为$0$；$f(x)\cos nx$是偶函数，在$[-\pi,\pi]$上的积分是在$[0,\pi]$上的$2$倍。$f$是奇函数时反过来。
+:::
 
 ### 一般的周期
 

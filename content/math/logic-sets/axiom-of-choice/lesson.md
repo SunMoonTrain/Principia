@@ -35,7 +35,9 @@ proofPolicy: sketch
 ::anchor{id="thm-finite-choice"}
 **定理**　设$n$是正整数，$A_1,A_2,\dots,A_n$都是非空集合，则$\{A_i\}_{i\in\{1,2,\dots,n\}}$有选择函数，证明不用选择公理。
 
+:::proof
 **证明**：对$n$归纳。$n=1$时，$A_1$非空，有$a\in A_1$，令$f(1)=a$。设$n$时成立，给了$n+1$个：由:term[归纳假设]{id="math.logic-sets.induction-hypothesis"}（induction hypothesis），前$n$个有选择函数$f$；$A_{n+1}$非空，有$a\in A_{n+1}$，补上$f(n+1)=a$。
+:::
 
 策梅洛（Ernst Zermelo）把选择公理说成：一些:term[两两不相交]{id="math.logic-sets.pairwise-disjoint"}（pairwise disjoint）的非空集合，总有一个集合$C$，和其中每一个恰有一个公共元素。因为两两不相交，选择函数的:term[像集]{id="math.logic-sets.range"}（range）就是这样的$C$；反过来见第 5 题（1）。从无穷多个:term[等价类]{id="math.logic-sets.equivalence-class"}（equivalence class）里各挑一个:term[代表元]{id="math.logic-sets.representative"}（representative）、又写不出规则时，用的就是它。[复合映射与逆映射](lesson:math.logic-sets.composition-inverse)说的「每个:term[满射]{id="math.logic-sets.surjective"}（surjective）都有:term[右逆]{id="math.logic-sets.right-inverse"}（right inverse）」是另一种说法。
 
@@ -55,16 +57,20 @@ proofPolicy: sketch
 ::anchor{id="thm-zorn-choice"}
 **定理**　由佐恩引理可以推出选择公理。
 
+:::proof
 **证明**：设$\{A_i\}_{i\in I}$由非空集合组成，$I$不是:term[空集]{id="math.logic-sets.empty-set"}（否则不用挑）。$P$由所有的$(J,f)$组成，其中$J$是$I$的非空:term[子集]{id="math.logic-sets.subset"}，$f$是$\{A_i\}_{i\in J}$的选择函数；$J\subseteq K$并且$f$、$g$在$J$上处处相同时，规定$(J,f)\preceq(K,g)$，即$g$接着$f$往下挑。这是:term[偏序]{id="math.logic-sets.partial-order"}（partial order）。取$i\in I$和$a\in A_i$，只在$\{i\}$上挑$a$，就是$P$的元素，所以$P$不空。
 
 设$C$是$P$的非空的链，$K$是$C$中各个$J$的:term[并]{id="math.logic-sets.family-union"}（union of a family）。对$i\in K$，$C$中满足$i\in J$的$(J,f)$至少有一个，任意两个:term[可比]{id="math.logic-sets.comparable"}（comparable），所以在$i$处的值相同；令$g(i)$为这个值。于是$g(i)\in A_i$，$(K,g)\in P$，它是$C$的上界。
 
 由佐恩引理，$P$有极大元$(J,f)$。若$J\ne I$，取$i\in I\setminus J$和$a\in A_i$，补上$f(i)=a$，得到更大的元素，和极大矛盾。所以$J=I$，$f$就是要找的选择函数。
+:::
 
 ::anchor{id="thm-choice-zorn"}
 **定理**　由选择公理可以推出佐恩引理。
 
+:::proof
 **证明思路**：用选择公理，给每条还能再长的链挑好一个要添的元素；从空链出发一直添，直到得出一条不能再长的链。它的上界就是极大元，否则还能再长。「一直添」怎样说严格，证明见第 6 题。
+:::
 
 ::anchor{id="def-well-ordering-theorem"}
 每个集合上都有一个:term[全序]{id="math.logic-sets.total-order"}（total order），使得按这个序，每个非空子集都有:term[最小元]{id="math.logic-sets.least-element"}（least element），这叫作良序定理（well-ordering theorem）。

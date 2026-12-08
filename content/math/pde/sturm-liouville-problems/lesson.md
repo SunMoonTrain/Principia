@@ -50,7 +50,9 @@ $y$、$z$两端为零时，分部积分（integration by parts）两次得$\int_
 ::anchor{id="thm-symmetric"}
 **定理 1**　设$y$、$z$有连续的二阶导数（second derivative），都满足:term[斯图姆-刘维尔问题]{id="math.pde.sturm-liouville-problem"}两端的条件，则$\int_a^b\bigl[-(p\,y')'+q\,y\bigr]z\,\dd x=\int_a^by\bigl[-(p\,z')'+q\,z\bigr]\dd x$成立，这个性质叫作对称（symmetric）。
 
+:::proof
 **证明**：$q$的项两边相同。由乘积的求导法则（product rule），$(p\,y')'z-y\,(p\,z')'=\bigl[p(y'z-yz')\bigr]'$，所以左边减右边是$-\bigl[p(y'z-yz')\bigr]_a^b$。在$x=a$，$\alpha_1y+\alpha_2y'=0$、$\alpha_1z+\alpha_2z'=0$有不全为零的解$\alpha_1$、$\alpha_2$，所以行列式（determinant）$yz'-y'z=0$；$x=b$同理。
+:::
 
 为什么叫对称：把$y\mapsto-(p\,y')'+q\,y$看成满足两端条件的函数上的「矩阵」，定理 1 说它能从积分的一边挪到另一边，正是[实对称矩阵的谱定理](lesson:math.linear-algebra.spectral-theorem)一节的$A\vb x\cdot\vb y=\vb x\cdot A\vb y$。两端为零的$-X''$换成差分（finite difference），就是[分离变量法](lesson:math.pde.separation-of-variables)第 8 题的矩阵，它是[特征值与特征向量](lesson:math.linear-algebra.eigenvalues)第 7 题的矩阵除以分点间距的平方。边界情况：条件不是分离型的就未必成立，如$p=1$、$y(b)=2y(a)$、$y'(b)=y'(a)$，边界项是$y'(a)z(a)-y(a)z'(a)$，一般不为零。
 
@@ -66,11 +68,14 @@ $y$、$z$两端为零时，分部积分（integration by parts）两次得$\int_
 ::anchor{id="thm-real-eigenvalues"}
 **定理 2**　就算允许$\lambda$和解取复数值，:term[斯图姆-刘维尔问题]{id="math.pde.sturm-liouville-problem"}的:term[特征值]{id="math.pde.eigenvalue"}也都是实数，特征函数可以取成实函数。
 
+:::proof
 **证明**：复值函数（complex-valued function）按实部、虚部求导、积分（见[欧拉公式与复指数](lesson:math.complex-analysis.complex-exponential#def-complex-valued-function)），定理 1 照样成立。设$y$属于$\lambda$，系数和条件都是实的，取共轭（complex conjugate），$\bar y$属于$\bar\lambda$。定理 1 取$z=\bar y$，得$\lambda\int_a^bw|y|^2\dd x=\bar\lambda\int_a^bw|y|^2\dd x$；$w|y|^2$连续、不小于零、不恒为零，积分大于$0$，所以$\lambda=\bar\lambda$。于是$y$的实部、虚部都满足方程和条件，不恒为零的就是实的特征函数。
+:::
 
 ::anchor{id="thm-weighted-orthogonal"}
 **定理 3**　设$y$、$z$是斯图姆-刘维尔问题属于不同特征值$\lambda_1$、$\lambda_2$的（实的）特征函数，则$\langle y,z\rangle_w=0$。
 
+:::proof
 **证明**：由定理 1，
 
 $$
@@ -78,6 +83,7 @@ $$
 $$
 
 而$\lambda_1\ne\lambda_2$。
+:::
 
 和[实对称矩阵的谱定理](lesson:math.linear-algebra.spectral-theorem)一节对照：
 

@@ -47,29 +47,39 @@ status: reviewed
 ::anchor{id="thm-empty-event"}
 **定理 1**　:term[不可能事件]{id="math.probability.impossible-event"}（impossible event）的概率是$0$，即$P(\varnothing)=0$。
 
+:::proof
 **证明**：取$A_1=A_2=\cdots=\varnothing$，它们:term[两两互斥]{id="math.probability.pairwise-exclusive"}，并起来还是$\varnothing$，所以$P(\varnothing)=\sum_{n=1}^{\infty}P(\varnothing)$。级数收敛，通项趋于$0$（见[无穷级数与收敛](lesson:math.calculus.series#thm-term-test)），通项又是常数，只能是$0$。
+:::
 
 ::anchor{id="thm-finite-additivity"}
 **定理 2（:term[有限可加性]{id="math.probability.finite-additivity"}，finite additivity）**　事件$A_1,A_2,\dots,A_n$两两互斥时，$P(A_1\cup A_2\cup\cdots\cup A_n)=P(A_1)+P(A_2)+\cdots+P(A_n)$。
 
+:::proof
 **证明**：在后面接上$\varnothing,\varnothing,\dots$，并起来不变，也仍然两两互斥，用:term[可数可加性]{id="math.probability.countable-additivity"}和定理 1。
+:::
 
 ::anchor{id="thm-complement"}
 **定理 3**　事件$A$的:term[对立事件]{id="math.probability.complementary-event"}（complementary event）的概率是$P(A^{\mathrm c})=1-P(A)$。
 
+:::proof
 **证明**：$A$与$A^{\mathrm c}$:term[互斥]{id="math.probability.mutually-exclusive"}，并起来是$\Omega$，所以$P(A)+P(A^{\mathrm c})=P(\Omega)=1$。
+:::
 
 ::anchor{id="thm-monotonicity"}
 **定理 4（:term[概率的单调性]{id="math.probability.monotonicity-of-probability"}，monotonicity of probability）**　事件$A$、$B$满足$A\subseteq B$时，$P(B)=P(A)+P(B\setminus A)$，从而$P(A)\le P(B)$；特别地，每个事件的概率都不超过$1$。
 
+:::proof
 **证明**：$A$与$B\setminus A$互斥，并起来是$B$，用有限可加性；又$P(B\setminus A)\ge0$。最后一句取$B=\Omega$。
+:::
 
 对任意的$A$、$B$，$A\cap B\subseteq B$，$B\setminus(A\cap B)=B\setminus A$，把定理 4 里的$A$换成$A\cap B$，得$P(B\setminus A)=P(B)-P(A\cap B)$。
 
 ::anchor{id="thm-union"}
 **定理 5**　对任意两个事件$A$、$B$，$P(A\cup B)=P(A)+P(B)-P(A\cap B)$。
 
+:::proof
 **证明**：$A\cup B$由互斥的$A$和$B\setminus A$并成，所以$P(A\cup B)=P(A)+P(B\setminus A)$，再代入上面的式子。
+:::
 
 为什么要减：$A\cap B$这一部分在$P(A)$、$P(B)$里各算了一次，和[集合的运算](lesson:math.logic-sets.set-operations)第 1 题数元素个数时一样。几个事件也先加、再减、再加，凑成每一部分恰好算一次。
 
@@ -81,7 +91,9 @@ status: reviewed
 ::anchor{id="thm-finite-sample-space"}
 **定理 6**　设:term[样本空间]{id="math.probability.sample-space"}$\Omega$是有限集（finite set），$P$是$\Omega$上的概率，则对每个事件$A$，$P(A)=\sum_{\omega\in A}P(\{\omega\})$（$A=\varnothing$时和是$0$）。反过来，给每个:term[样本点]{id="math.probability.sample-point"}$\omega$一个数$p_\omega\ge0$，总和是$1$，令$P(A)=\sum_{\omega\in A}p_\omega$，就得到$\Omega$上的一个概率。样本点能排成一列时，把和换成级数，也都成立。
 
+:::proof
 **证明**：$A$由它的样本点的:term[基本事件]{id="math.probability.elementary-event"}并成，它们两两互斥，用有限可加性。反过来，公理 (1)、(2) 由$p_\omega\ge0$和总和是$1$得到；有限集里两两互斥的一列事件只有有限个不是$\varnothing$，(3) 就是把一些$p_\omega$分组相加。排成一列时，前一句用可数可加性，后一句的证明见第 6 题。
+:::
 
 所以样本点有限或能排成一列时，只要定出各样本点的概率，抛硬币的$\frac1{2^k}$就是例子。
 

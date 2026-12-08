@@ -36,7 +36,9 @@ status: reviewed
 ::anchor{id="thm-hermitian-real"}
 **:term[厄米矩阵]{id="math.linear-algebra.hermitian-matrix"}的:term[特征值]{id="math.linear-algebra.eigenvalue"}（eigenvalue）是实数**　厄米矩阵的特征值都是实数，属于不同特征值的:term[特征向量]{id="math.linear-algebra.eigenvector"}:term[正交]{id="math.linear-algebra.orthogonal"}。
 
+:::proof
 **证明思路**：设$A\vb v=\lambda\vb v$，$\vb v\ne\vb 0$。$\lambda\langle\vb v,\vb v\rangle=\langle\vb v,A\vb v\rangle=\langle A\vb v,\vb v\rangle=\bar\lambda\langle\vb v,\vb v\rangle$，$\langle\vb v,\vb v\rangle>0$，所以$\lambda=\bar\lambda$。设$A\vb x=\lambda_1\vb x$、$A\vb y=\lambda_2\vb y$，$\lambda_2\langle\vb x,\vb y\rangle=\langle\vb x,A\vb y\rangle=\langle A\vb x,\vb y\rangle=\lambda_1\langle\vb x,\vb y\rangle$（$\lambda_1$是实数，取共轭不变），$\lambda_1\ne\lambda_2$时$\langle\vb x,\vb y\rangle=0$。
+:::
 
 ### 酉矩阵
 
@@ -48,7 +50,9 @@ status: reviewed
 ::anchor{id="thm-hermitian-spectral"}
 **:term[厄米矩阵]{id="math.linear-algebra.hermitian-matrix"}的:term[谱定理]{id="math.linear-algebra.spectral-theorem"}（spectral theorem）**　设$A$是厄米矩阵。则$\C^n$有一组由$A$的:term[特征向量]{id="math.linear-algebra.eigenvector"}组成的正交规范基；也就是说，有酉矩阵$U$和:term[实对角矩阵]{id="math.linear-algebra.diagonal-matrix"}（diagonal matrix）$D$，使$A=UDU\HT$。
 
+:::proof
 **证明思路**：和[实对称矩阵的谱定理](lesson:math.linear-algebra.spectral-theorem#thm-spectral)一样对$n$归纳：取一个特征值$\lambda_1$和单位特征向量$\vb u_1$，$\vb x$与$\vb u_1$:term[正交]{id="math.linear-algebra.orthogonal"}时，$\langle\vb u_1,A\vb x\rangle=\langle A\vb u_1,\vb x\rangle=\lambda_1\langle\vb u_1,\vb x\rangle=0$，所以$A$把$\vb u_1$的:term[正交补]{id="math.linear-algebra.orthogonal-complement"}送回自己，在正交补里重复这一步。复数范围里:term[特征多项式]{id="math.linear-algebra.characteristic-polynomial"}（characteristic polynomial）总有根，这里不必先证明特征值存在于实数里。
+:::
 
 以后在[希尔伯特空间与狄拉克符号](lesson:physics.quantum-mechanics.hilbert-space)里会看到，量子力学用厄米矩阵（以及无穷维的类似物）描述可观测量（observable），这一节的两条结论在那里都要用到。
 

@@ -53,7 +53,9 @@ $a_0$定偶次项，$a_1$定奇次项，各成一个解。$\lambda=2$时$a_3=0$�
 ::anchor{id="thm-legendre-bounded"}
 **定理 1**　设$\lambda$是实数。:term[勒让德方程]{id="math.pde.legendre-equation"}有在$x=\pm1$附近都有界、不恒为零的解，当且仅当$\lambda=l(l+1)$，$l$是非负整数；这时这样的解都是同一个$l$次多项式的非零常数倍。
 
+:::proof
 **证明思路**：方程里$x$换成$-x$不变，所以$y(x)$有界时，它的偶次部分$\frac{y(x)+y(-x)}2$、奇次部分$\frac{y(x)-y(-x)}2$也都是有界的解。哪一部分不截断，$k$很大以后$\frac{a_{k+2}}{a_k}$约是$\frac k{k+2}$，$a_k$约和$\frac1k$成正比，$x\to1$时它像$\sum\frac{x^k}k$一样趋于无穷，所以各自要么是零，要么截断。$k(k+1)$随$k$增大，至多对一个$k$等于$\lambda$，两部分至多截断一个，另一个就是零。完整的证明见第 5 题。
+:::
 
 两极有界代替了两端的边界条件（boundary condition），定出的:term[特征值]{id="math.pde.eigenvalue"}（eigenvalue）就是$l(l+1)$。
 
@@ -87,6 +89,7 @@ $r^lP_l(\cos\theta)$由$z^kr^{l-k}$（$l-k$是偶数）组成，是$x$、$y$、$
 ::anchor{id="thm-legendre-orthogonality"}
 **定理 4**　$l\ne k$时$\int_{-1}^1P_l(x)P_k(x)\,\dd x=0$；$\int_{-1}^1P_l(x)^2\,\dd x=\frac2{2l+1}$。所以$f=\sum c_lP_l$是有限和时，$c_l=\frac{2l+1}2\int_{-1}^1f(x)P_l(x)\,\dd x$。
 
+:::proof
 **证明**：$\bigl((1-x^2)P_l'\bigr)'=-l(l+1)P_l$乘$P_k$，减去$l$、$k$对调的式子，得
 
 $$
@@ -94,6 +97,7 @@ $$
 $$
 
 从$-1$到$1$积分，左边因$1-x^2$在两端为零而是$0$，$k(k+1)\ne l(l+1)$，所以$\int_{-1}^1P_lP_k\,\dd x=0$。$\int_{-1}^1P_l^2\,\dd x$的值见第 6 题。
+:::
 
 两个这样的有限和处处相等，系数就一项一项相等（无穷多项、能逐项积分时也一样），各个$P_l$线性无关（linearly independent）。$f$在$[-1,1]$上分段光滑（piecewise smooth）时，系数也照这个公式算，级数在$-1<x<1$收敛到左右极限（one-sided limits）的平均，这里不证。取$f(\cos\theta)=g(\theta)$，球内$A_l=\frac{c_l}{a^l}$，球外$B_l=c_la^{l+1}$；$c_0$是$g$在球面上的平均值（average value），正是球心的值，和:term[平均值性质]{id="math.pde.mean-value-property"}（mean value property）一致。
 

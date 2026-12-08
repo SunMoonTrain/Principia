@@ -29,7 +29,9 @@ status: reviewed
 ::anchor{id="thm-open-neighborhood"}
 **定理**　设$X$是拓扑空间，$U\subseteq X$。$U$是开集，当且仅当$U$是它每一点的邻域。
 
+:::proof
 **证明**：$U$是开集时，它自己就是含每一点的开集。反过来，若$U$是它每一点的邻域，含于$U$的开集就盖住了$U$，并起来正是$U$；开集的并是开集，所以$U$是开集。
+:::
 
 ### 内部与闭包
 
@@ -50,14 +52,18 @@ $\R$里的$[0,1)$既不是:term[开集]{id="math.topology.open-set"}，也不是
 ::anchor{id="thm-closure-complement"}
 **定理**　设$A$是拓扑空间$X$的子集，则$X\setminus\overline A=\Int(X\setminus A)$。
 
+:::proof
 **证明**：由德摩根律（De Morgan's laws），$X\setminus\overline A$是所有$X\setminus F$的并，$F$取遍包含$A$的闭集。$F$是包含$A$的闭集，就是$X\setminus F$是含于$X\setminus A$的开集，而含于$X\setminus A$的开集$U$都这样得到（取$F=X\setminus U$）。所以这个并就是含于$X\setminus A$的所有开集的并，即$\Int(X\setminus A)$。
+:::
 
 闭包的外面就是补集的内部。把$A$换成$X\setminus A$再取补集，又得$\overline{X\setminus A}=X\setminus\Int A$。
 
 ::anchor{id="thm-closure-neighborhood"}
 **定理**　设$A$是拓扑空间$X$的子集，$x\in X$。$x\in\overline A$，当且仅当$x$的每个邻域都与$A$相交。
 
+:::proof
 **证明**：两边都取否定来证。$x\notin\overline A$，由上一个定理就是$x\in\Int(X\setminus A)$，即$X\setminus A$是$x$的邻域，它与$A$不相交（disjoint）。反过来，若$x$有邻域$N$与$A$不相交，则$X\setminus A$包含$N$，也是$x$的邻域，所以$x\notin\overline A$。
+:::
 
 为什么有用：定义要把包含$A$的闭集全都交起来，这个定理只看$x$周围。只看含$x$的开集也就够了：每个邻域里都有一个含$x$的开集，开集自己又是邻域。在:term[度量空间]{id="math.topology.metric-space"}（metric space）里还可以只看:term[开球]{id="math.topology.open-ball"}（open ball）：含$x$的开集都含有某个$B(x,r)$，开球又是开集，所以$x\in\overline A$当且仅当每个$B(x,r)$都与$A$相交。
 

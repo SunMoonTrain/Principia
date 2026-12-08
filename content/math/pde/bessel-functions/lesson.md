@@ -82,7 +82,9 @@ $J_m$有无穷多个正零点，相邻的间隔越来越接近$\pi$（证明见�
 ::anchor{id="thm-drum-modes"}
 **定理 1**　半径$a$、边缘固定的圆膜，$u_{tt}=c^2\Delta u$的、二阶偏导数连续的乘积解$R(r)\Theta(\theta)T(t)$是$J_m\bigl(\frac{j_{mn}r}a\bigr)(A\cos m\theta+B\sin m\theta)\cos(\omega_{mn}t-\alpha)$，其中$\omega_{mn}=\frac{c\,j_{mn}}a$（$j_{mn}$是$J_m$的第$n$个正零点），$m=0,1,2,\dots$，$n=1,2,\dots$，$A$、$B$、$\alpha$是任意常数；此外没有别的。不恒为零的也叫:term[简正模]{id="math.pde.normal-mode"}（normal mode），记作$(m,n)$模。
 
+:::proof
 **证明**：$J_m(ka)=0$给出$k=\frac{j_{mn}}a$，$T''=-c^2k^2T$给出时间因子。反过来，$J_m(kr)\cos m\theta$是多项式$r^m\cos m\theta$（[矩形与圆盘上的拉普拉斯方程](lesson:math.pde.laplace-separation#thm-disk)）乘$x^2+y^2$的幂级数（power series），圆心处也光滑，由连续性也满足方程；$\sin m\theta$同理。
+:::
 
 和弦一样，一个模里各点以同一个角频率振动，形状只整体伸缩，$f_{mn}=\frac{\omega_{mn}}{2\pi}$是固有频率。从小到大是$(0,1)$、$(1,1)$、$(2,1)$、$(0,2)$、$(3,1)$、$(1,2)$……，频率之比是
 
@@ -112,7 +114,9 @@ $$
 ::anchor{id="thm-bessel-orthogonality"}
 **定理 2**　记号同定理 1，固定$m$，令$R_n(r)=J_m\bigl(\frac{j_{mn}r}a\bigr)$。$n\ne l$时$\int_0^aR_nR_l\,r\,\dd r=0$，又$\int_0^aR_n^2\,r\,\dd r=\frac{a^2}2J_{m+1}(j_{mn})^2$。所以$f=\sum c_nR_n$、乘上$rR_l$又能逐项积分时，$c_n=\frac2{a^2J_{m+1}(j_{mn})^2}\int_0^afR_n\,r\,\dd r$；以它为系数的级数叫作$f$的傅里叶-贝塞尔级数（Fourier–Bessel series）。
 
+:::proof
 **证明思路**：$R_n$是上面那个方程属于$\lambda=\bigl(\frac{j_{mn}}a\bigr)^2$的:term[特征函数]{id="math.pde.eigenfunction"}（eigenfunction），$p=r$在$0$处为零，$R_n(a)=0$，端点项都没有了，照[斯图姆-刘维尔问题](lesson:math.pde.sturm-liouville-problems#thm-weighted-orthogonal)的定理 3，它们按:term[权函数]{id="math.pde.weight-function"}（weight function）$r$正交（orthogonal）。第二个式子，$m=0$的见第 5 题，一般的这里不证。
+:::
 
 为什么带着$r$：它正是面积元（area element）$r\,\dd r\,\dd\theta$里的那个。边界情况：$m$不同，展开同一个$f$用的函数就不同，用哪个$m$由$\cos m\theta$、$\sin m\theta$定。$f$分段光滑（piecewise smooth）时，级数在$0<r<a$里收敛到左右极限（one-sided limits）的平均，这里不证：[斯图姆-刘维尔理论](lesson:math.pde.sturm-liouville#thm-completeness)的定理 3 要连同两端$p>0$，不能直接套。
 

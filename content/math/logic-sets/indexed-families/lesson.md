@@ -55,9 +55,11 @@ status: reviewed
 ::anchor{id="thm-de-morgan-families"}
 **:term[德摩根律]{id="math.logic-sets.de-morgan-laws"}（:term[集族]{id="math.logic-sets.family-of-sets"}形式）**　设$\{A_i\}_{i\in I}$是集族，$I$不是:term[空集]{id="math.logic-sets.empty-set"}，每个$A_i$都是:term[全集]{id="math.logic-sets.universal-set"}（universal set）$U$的:term[子集]{id="math.logic-sets.subset"}（subset），则$\bigl(\bigcup_{i\in I}A_i\bigr)^{\mathrm c}=\bigcap_{i\in I}A_i^{\mathrm c}$，$\bigl(\bigcap_{i\in I}A_i\bigr)^{\mathrm c}=\bigcup_{i\in I}A_i^{\mathrm c}$。
 
+:::proof
 **证明**：两边都是$U$的子集（$I$不是空集，交才有定义），只需看$U$中的$x$。$x\in\bigl(\bigcup_{i\in I}A_i\bigr)^{\mathrm c}$就是$\neg\bigl(\exists i\in I,\ x\in A_i\bigr)$，由[全称量词与存在量词](lesson:math.logic-sets.quantifiers#thm-quantifier-negation)里否定量词命题的定理，它和$\forall i\in I,\ x\notin A_i$同真同假。对$U$中的$x$，$x\notin A_i$就是$x\in A_i^{\mathrm c}$，所以这正是$x\in\bigcap_{i\in I}A_i^{\mathrm c}$；两边的元素完全相同，第一条成立。
 
 第二条同样：$x\in\bigl(\bigcap_{i\in I}A_i\bigr)^{\mathrm c}$就是$\neg\bigl(\forall i\in I,\ x\in A_i\bigr)$，由同一个定理，它和$\exists i\in I,\ x\notin A_i$同真同假，也就是$x\in\bigcup_{i\in I}A_i^{\mathrm c}$。
+:::
 
 用中文说：一个$A_i$也不属于，就是属于每一个$A_i^{\mathrm c}$；并非属于每一个$A_i$，就是至少不属于其中一个，即属于某一个$A_i^{\mathrm c}$。分配律也能推广到集族，见第 5 题。
 

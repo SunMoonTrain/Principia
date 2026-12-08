@@ -27,14 +27,18 @@ status: reviewed
 ::anchor{id="thm-diagonalizable"}
 **对角化就是找够:term[特征向量]{id="math.linear-algebra.eigenvector"}（eigenvector）**　$n$阶方阵$A$可以对角化，当且仅当$A$有$n$个:term[线性无关]{id="math.linear-algebra.linearly-independent"}（linearly independent）的特征向量。这时$P$的各列取这$n$个特征向量，$D$的主对角元（diagonal entries）依次是对应的特征值。
 
+:::proof
 **证明思路**：$A=PDP^{-1}$等价于$AP=PD$。设$P$的各列是$\vb p_1,\dots,\vb p_n$、$D$的主对角元是$d_1,\dots,d_n$，按列比较，$AP=PD$就是$A\vb p_j=d_j\vb p_j$，即每一列都是特征向量。$P$可逆，当且仅当这$n$列线性无关。
+:::
 
 ### 不同的特征值，特征向量线性无关
 
 ::anchor{id="thm-distinct-independent"}
 **不同:term[特征值]{id="math.linear-algebra.eigenvalue"}的:term[特征向量]{id="math.linear-algebra.eigenvector"}:term[线性无关]{id="math.linear-algebra.linearly-independent"}**　属于不同特征值的特征向量线性无关。所以$n$阶:term[方阵]{id="math.linear-algebra.square-matrix"}有$n$个互不相同的实数特征值时，一定可以:term[对角化]{id="math.linear-algebra.diagonalization"}。
 
+:::proof
 **证明思路**：设$\vb v_1,\dots,\vb v_k$分别属于不同的特征值$\lambda_1,\dots,\lambda_k$，并且已经线性无关；若再加一个属于$\lambda_{k+1}$的$\vb v_{k+1}=\sum_{i\le k}c_i\vb v_i$，两边作用$A-\lambda_{k+1}I$，得$\vb 0=\sum_{i\le k}c_i(\lambda_i-\lambda_{k+1})\vb v_i$。由线性无关，$c_i(\lambda_i-\lambda_{k+1})=0$，而$\lambda_i\ne\lambda_{k+1}$，所以各$c_i=0$，$\vb v_{k+1}=\vb 0$，这不可能。从一个向量开始，一个一个加上去，就得到结论。
+:::
 
 同样的论证说明，把各个:term[特征空间]{id="math.linear-algebra.eigenspace"}（eigenspace）的:term[基]{id="math.linear-algebra.basis"}合在一起，仍然线性无关。所以特征值有重复时，只要每个特征空间里的特征向量够数，照样能对角化（例 2）。
 
@@ -50,7 +54,9 @@ status: reviewed
 ::anchor{id="thm-multiplicity"}
 **:term[几何重数]{id="math.linear-algebra.geometric-multiplicity"}（geometric multiplicity）不超过:term[代数重数]{id="math.linear-algebra.algebraic-multiplicity"}（algebraic multiplicity）**　每个特征值的几何重数都不超过它的代数重数。$A$可以:term[对角化]{id="math.linear-algebra.diagonalization"}，当且仅当特征多项式的根都是实数，并且每个特征值的几何重数等于代数重数。
 
+:::proof
 **证明思路**：设特征值$\lambda_0$的几何重数是$g$，取:term[特征空间]{id="math.linear-algebra.eigenspace"}的一组基，再补成$\R^n$的一组基（[线性算子的矩阵与相似](lesson:math.linear-algebra.similarity)第 6 题）。在这组基下，矩阵的前$g$列只有主对角元$\lambda_0$不为零，沿第一列[展开](lesson:math.linear-algebra.determinant-properties#thm-cofactor-expansion)$g$次，特征多项式含因子$(\lambda_0-\lambda)^g$，所以代数重数至少是$g$。至于判别法：能对角化要$n$个:term[线性无关]{id="math.linear-algebra.linearly-independent"}的:term[特征向量]{id="math.linear-algebra.eigenvector"}，各特征空间的:term[维数]{id="math.linear-algebra.dimension"}（dimension）加起来最多是各代数重数之和，而这个和不超过$n$，只有每一处都取等号、所有根都是实数时才够数。
+:::
 
 ## 几何图像
 

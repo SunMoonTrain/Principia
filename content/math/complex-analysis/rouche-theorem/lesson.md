@@ -26,11 +26,13 @@ status: reviewed
 ::anchor{id="thm-rouche"}
 **定理（:term[儒歇定理]{id="math.complex-analysis.rouche-theorem"}，Rouché's theorem）**　设$C$是分段光滑（piecewise smooth）的简单闭曲线（simple closed curve），$f$、$g$在一个包含$C$和它围成的部分的:term[开集]{id="math.complex-analysis.open-set"}（open set）上:term[全纯]{id="math.complex-analysis.holomorphic-function"}（holomorphic），在$C$上处处$|g(z)|<|f(z)|$。则$f+g$和$f$在$C$里面的零点个数相同，零点都按阶计，:term[$m$阶零点]{id="math.complex-analysis.order-of-zero"}（zero of order m）算$m$个。
 
+:::proof
 **证明**：让$C$取逆时针方向，零点个数和方向无关。$C$上$|f|>|g|\ge0$，$f$不为$0$；由:term[三角不等式]{id="math.complex-analysis.triangle-inequality"}（triangle inequality），$|f+g|\ge|f|-|g|>0$，$f+g$也不为$0$。$f$、$f+g$都没有:term[极点]{id="math.complex-analysis.pole"}（pole），由辐角原理，它们在$C$里面的零点个数分别是$\frac1{2\pi i}\oint_C\frac{f'}f\,\dd z$和$\frac1{2\pi i}\oint_C\frac{(f+g)'}{f+g}\,\dd z$，只要证明这两个积分相等。
 
 记定理里的开集为$D$，令$U$是$D$里满足$|g(z)|<|f(z)|$的点组成的集合，它包含$C$，并且在它上面$f\ne0$。$|f|-|g|$连续，在$U$的每一点为正，就在以这一点为圆心、含在$D$里的某个:term[开圆盘]{id="math.complex-analysis.open-disc"}（open disc）上为正，所以$U$是开集。在$U$上令$h=1+\frac gf$，它全纯，并且$\Re h\ge1-\bigl|\frac gf\bigr|>0$：$h$的值都在右半平面里，碰不到原点和:term[负实轴]{id="math.complex-analysis.real-axis"}（negative real axis）。
 
 由[对数的导数](lesson:math.complex-analysis.complex-logarithm#thm-log-derivative)，:term[对数主值]{id="math.complex-analysis.principal-logarithm"}（principal logarithm）$\Log$在去掉原点和负实轴的平面上全纯，导数是$\frac1w$；再由复合函数的[求导法则](lesson:math.complex-analysis.complex-derivative#thm-derivative-rules)，$\Log h$在$U$上全纯，导数是$\frac{h'}h$。$h'$也全纯（[导数自动连续](lesson:math.complex-analysis.higher-derivatives#thm-derivative-continuous)），$h$在$U$上不为$0$，所以$\frac{h'}h$在$U$上连续，$\Log h$是它的:term[原函数]{id="math.complex-analysis.antiderivative"}（antiderivative）；$C$是$U$里的闭曲线，由[有原函数时的积分](lesson:math.complex-analysis.cauchy-theorem#thm-antiderivative-integral)那条定理，$\oint_C\frac{h'}h\,\dd z=0$。而$h=\frac{f+g}f$，直接求导可得$\frac{h'}h=\frac{(f+g)'}{f+g}-\frac{f'}f$，:term[对数导数]{id="math.complex-analysis.logarithmic-derivative"}（logarithmic derivative）把商变成了差，所以两个积分相等。
+:::
 
 为什么有用：要数某个函数在$C$里面的零点，把它拆成$f+g$，$f$取在$C$上占上风、零点又好数的那一部分，就不用解方程，也不用跟踪:term[辐角]{id="math.complex-analysis.argument"}（例 1、例 2）。
 
@@ -43,9 +45,11 @@ status: reviewed
 ::anchor{id="thm-fta-rouche"}
 **定理**　设$p(z)=a_nz^n+\dots+a_1z+a_0$是复系数多项式，$n\ge1$，$a_n\ne0$；记$A=|a_0|+\dots+|a_{n-1}|$，$\rho=\max\bigl\{1,\frac{2A}{|a_n|}\bigr\}$。则$p$恰好有$n$个根，重根按重数计，并且都在:term[开圆盘]{id="math.complex-analysis.open-disc"}$|z|<\rho$里。
 
+:::proof
 **证明**：设$R\ge\rho$，取$f(z)=a_nz^n$、$g=p-f$。在圆周$|z|=R$上，因为$R\ge1$，$k\le n-1$时$|a_kz^k|\le|a_k|R^{n-1}$，所以$|g(z)|\le AR^{n-1}$。$A>0$时$|a_n|R\ge|a_n|\rho\ge2A>A$，于是$|g(z)|<|a_n|R^n=|f(z)|$；$A=0$时$g=0$，这个不等式也成立。
 
 $f$在$|z|<R$里只有:term[$n$阶零点]{id="math.complex-analysis.order-of-zero"}$0$，由儒歇定理，$p=f+g$在$|z|<R$里恰有$n$个零点，按阶计；多项式的$m$重根正是$m$阶零点（见[零点的阶](lesson:math.complex-analysis.identity-theorem#def-zero-order)），所以这就是重根按重数计的$n$个根。取$R=\rho$，它们都在$|z|<\rho$里；$R>\rho$时$|z|<R$里也只有这$n$个，圆周$|z|=\rho$上又没有根（$|p|\ge|f|-|g|>0$），所以$|z|\ge\rho$处没有根。
+:::
 
 为什么有用：刘维尔定理与代数基本定理一节的常见误区说，证明里的估计「只说明根都在圆盘$|z|<\rho$里」，现在连圆盘里有几个根也知道了。[平均值性质与最大模原理](lesson:math.complex-analysis.maximum-modulus)一节第 6 题用$|p|$在圆盘上的最小值又证了一次，三种证法的比较见本节第 8 题。
 

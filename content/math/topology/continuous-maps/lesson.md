@@ -31,21 +31,27 @@ $f:\R\to\R$，$f(x)=x^2$时，开区间$(1,4)$的原像$f^{-1}((1,4))=(-2,-1)\cu
 ::anchor{id="thm-epsilon-delta"}
 **定理**　设$(X,d)$、$(Y,\rho)$是:term[度量空间]{id="math.topology.metric-space"}（metric space），两边都取:term[度量拓扑]{id="math.topology.metric-topology"}（metric topology），$f:X\to Y$。$f$连续，当且仅当对每个$a\in X$和每个$\varepsilon>0$，都有$\delta>0$，使$d(x,a)<\delta$时$\rho(f(x),f(a))<\varepsilon$。
 
+:::proof
 **证明**：设$f$连续，$a\in X$，$\varepsilon>0$。:term[开球]{id="math.topology.open-ball"}（open ball）是开集（见[开集与闭集](lesson:math.topology.open-closed-sets#thm-ball-open)），所以$f^{-1}(B(f(a),\varepsilon))$是含$a$的开集，有$\delta>0$使$B(a,\delta)$含于其中，即$d(x,a)<\delta$时$\rho(f(x),f(a))<\varepsilon$。
 
 反过来，设条件成立，$V$是$Y$的开集，$a\in f^{-1}(V)$。有$\varepsilon>0$使$B(f(a),\varepsilon)\subseteq V$；取条件给的$\delta$，$B(a,\delta)$的点都被送进$B(f(a),\varepsilon)$，所以$B(a,\delta)\subseteq f^{-1}(V)$，$f^{-1}(V)$是开集。
+:::
 
 所以把$\R$的子集$A$当作:term[子空间]{id="math.topology.subspace"}（subspace），$A$上处处连续的实函数就是连续映射$A\to\R$。度量空间之间的映射$f$，[数列刻画](lesson:math.analysis.continuity#thm-sequential-continuity)换成点列（sequence）也成立，证明照搬：$f$连续，当且仅当对每个$a$，:term[收敛]{id="math.topology.convergent-sequence"}（converge）于$a$的点列$\{x_n\}$都使$f(x_n)$收敛于$f(a)$。$A$是度量空间$X$的子空间时，包含映射（inclusion map）$A\to X$连续，取$\delta=\varepsilon$。
 
 ::anchor{id="thm-closed-preimage"}
 **定理**　设$X$、$Y$是拓扑空间。映射$f:X\to Y$连续，当且仅当$Y$的每个:term[闭集]{id="math.topology.closed-set"}（closed set）的原像都是$X$的闭集。
 
+:::proof
 **证明**：对$Y$的子集$F$，由原像保持补，$X\setminus f^{-1}(F)=f^{-1}(Y\setminus F)$，所以$f^{-1}(F)$是闭集，就是$f^{-1}(Y\setminus F)$是开集。$F$取遍$Y$的闭集时，$Y\setminus F$正好取遍$Y$的开集，所以两种说法是一回事。
+:::
 
 ::anchor{id="thm-composition"}
 **定理**　设$X$、$Y$、$Z$是拓扑空间，$f:X\to Y$、$g:Y\to Z$都连续，则复合映射（composite map）$g\circ f$连续。
 
+:::proof
 **证明**：设$W$是$Z$的开集。$x\in(g\circ f)^{-1}(W)$，就是$g(f(x))\in W$，也就是$f(x)\in g^{-1}(W)$，所以$(g\circ f)^{-1}(W)=f^{-1}(g^{-1}(W))$。$g$连续，$g^{-1}(W)$是$Y$的开集；$f$连续，$f^{-1}(g^{-1}(W))$是$X$的开集。
+:::
 
 这个等式对任何两个映射都成立，用不着逆映射（inverse map）；[复合映射与逆映射](lesson:math.logic-sets.composition-inverse#thm-inverse-composite)的${(g\circ f)^{-1}=f^{-1}\circ g^{-1}}$只对双射（bijective）说，讲的是逆映射，不是原像。
 

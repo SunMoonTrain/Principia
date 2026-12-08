@@ -27,19 +27,25 @@ status: reviewed
 ::anchor{id="thm-existence-linear"}
 **存在唯一性**　设$p$、$q$、$g$在区间$I$上连续，$x_0\in I$。对任意给定的两个数$a$、$b$，方程$y''+p(x)y'+q(x)y=g(x)$在整个$I$上有唯一的解满足$y(x_0)=a$、$y'(x_0)=b$。
 
+:::proof
 **证明思路**：令$u=y$、$v=y'$，方程化成:term[一阶方程组]{id="math.ode.first-order-system"}（system of first-order equations）$u'=v$、$v'=g-pv-qu$，在$I$的每个有界闭子区间上，右边对$(u,v)$满足:term[利普希茨条件]{id="math.ode.lipschitz-condition"}（Lipschitz condition），常数可以取$1+|p|+|q|$的最大值。由[方程组与高阶方程](lesson:math.ode.existence-uniqueness#thm-systems)的定理，解在$x_0$附近存在且唯一。线性方程的解不会爆破（blow-up），能一直延伸到整个$I$：右边对$(u,v)$至多线性增长，解至多指数增长，不会在$I$内跑到无穷（道理和[一阶线性方程](lesson:math.ode.linear-first-order)第 7 题一样）；只要解有界，就能一段段接下去（见[解的存在唯一性](lesson:math.ode.existence-uniqueness)），这里不细证。
+:::
 
 ### 叠加原理与解空间
 
 ::anchor{id="thm-superposition"}
 **:term[叠加原理]{id="math.ode.superposition-principle"}（superposition principle）**　若$y_1$、$y_2$是齐次方程$y''+py'+qy=0$的解，则对任意常数$C_1$、$C_2$，$C_1y_1+C_2y_2$也是解。所以齐次方程在$I$上的全部解组成一个向量空间（vector space）。
 
+:::proof
 **证明思路**：记$L[y]=y''+py'+qy$，求导对加法和数乘都是线性的，所以$L[C_1y_1+C_2y_2]=C_1L[y_1]+C_2L[y_2]=0$。$I$上的函数按逐点相加、数乘组成一个向量空间，全部解是其中的一个子集，含零函数，对加法和数乘封闭，因此是一个子空间（subspace）。
+:::
 
 ::anchor{id="thm-solution-space"}
 **解空间是二维的**　设$p$、$q$在区间$I$上连续，则齐次方程$y''+p(x)y'+q(x)y=0$在$I$上的解组成二维的向量空间：任取两个线性无关（linearly independent）的解$y_1$、$y_2$，每个解都能唯一地写成$C_1y_1+C_2y_2$。
 
+:::proof
 **证明思路**：取$x_0\in I$，由存在唯一性，有解$\phi$满足$\phi(x_0)=1$、$\phi'(x_0)=0$，有解$\psi$满足$\psi(x_0)=0$、$\psi'(x_0)=1$。任一解$y$和$y(x_0)\phi+y'(x_0)\psi$在$x_0$处的值和导数都相同，由唯一性两者相等，所以$\phi$、$\psi$张成（span）解空间；$C_1\phi+C_2\psi\equiv0$时在$x_0$处取值和导数得$C_1=C_2=0$，它们线性无关，是一组基（basis），维数（dimension）是$2$。二维空间里任意两个线性无关的向量都是一组基，所以$y_1$、$y_2$也是。
+:::
 
 ::anchor{id="def-fundamental-set"}
 齐次方程的两个线性无关的解$y_1$、$y_2$叫作一个:term[基本解组]{id="math.ode.fundamental-set"}（fundamental set of solutions），这时$y=C_1y_1+C_2y_2$是齐次方程的:term[通解]{id="math.ode.general-solution"}（general solution）。
@@ -58,14 +64,18 @@ status: reviewed
 ::anchor{id="thm-abel"}
 **:term[阿贝尔公式]{id="math.ode.abel-formula"}（Abel's formula）**　设$y_1$、$y_2$是齐次方程$y''+py'+qy=0$在$I$上的解，$P$是$p$的一个原函数，则$W(y_1,y_2)=Ce^{-P(x)}$，$C$是常数。所以$W$要么在$I$上处处为零，要么处处不为零；处处为零当且仅当$y_1$、$y_2$线性相关。
 
+:::proof
 **证明思路**：直接求导，$W'=y_1y_2''-y_1''y_2$，把$y_i''=-py_i'-qy_i$代进去，$q$的两项抵消，剩下$W'=-pW$；这是:term[一阶线性方程]{id="math.ode.linear-first-order-equation"}，所以$W=Ce^{-P}$。若$W(x_0)=0$，可以取不全为零的$C_1$、$C_2$，使$C_1y_1+C_2y_2$在$x_0$处的值和导数都为零，由唯一性它恒为零，$y_1$、$y_2$线性相关；反过来，线性相关时$W$显然处处为零。详细的证明见第 5 题。
+:::
 
 ### 非齐次方程
 
 ::anchor{id="thm-nonhomogeneous"}
 **非齐次方程的解**　设$y_p$是$y''+py'+qy=g$的一个解，$y_1$、$y_2$是对应的齐次方程的:term[基本解组]{id="math.ode.fundamental-set"}，则非齐次方程的每个解都能写成$y=y_p+C_1y_1+C_2y_2$。
 
+:::proof
 **证明思路**：非齐次方程的两个解之差满足齐次方程，由解空间是二维的，它等于某个$C_1y_1+C_2y_2$。这和[一阶线性方程](lesson:math.ode.linear-first-order#thm-linear-structure)的情形一样：非齐次方程的解，是一个:term[特解]{id="math.ode.particular-solution"}加上齐次方程的:term[通解]{id="math.ode.general-solution"}。怎样找特解，见后面的[待定系数法](lesson:math.ode.undetermined-coefficients)和[常数变易法](lesson:math.ode.variation-of-parameters)。
+:::
 
 ## 几何图像
 

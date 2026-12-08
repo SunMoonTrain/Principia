@@ -31,7 +31,9 @@ status: reviewed
 ::anchor{id="thm-interval-probability"}
 **定理 1**　设$X$是随机变量，$F$是它的分布函数，$a<b$，则$P(a<X\le b)=F(b)-F(a)$。
 
+:::proof
 **证明**：$X(\omega)\le a$的$\omega$都满足$X(\omega)\le b$，所以$\{X\le a\}\subseteq\{X\le b\}$，多出来的部分正是$\{a<X\le b\}$。由[概率的公理](lesson:math.probability.probability-axioms#thm-monotonicity)定理 4，$P(X\le b)=P(X\le a)+P(a<X\le b)$，移项即得。
+:::
 
 ### 概率的连续性
 
@@ -40,11 +42,13 @@ $x$变大，$\{X\le x\}$跟着变大。要看$F$往两头、在一点左右怎�
 ::anchor{id="thm-continuity-of-probability"}
 **定理 2（概率的连续性，continuity of probability）**　设$A_1,A_2,A_3,\dots$是事件。如果$A_1\subseteq A_2\subseteq A_3\subseteq\cdots$，那么$P\bigl(\bigcup_{n=1}^{\infty}A_n\bigr)=\lim_{n\to\infty}P(A_n)$；如果$A_1\supseteq A_2\supseteq A_3\supseteq\cdots$，那么$P\bigl(\bigcap_{n=1}^{\infty}A_n\bigr)=\lim_{n\to\infty}P(A_n)$。
 
+:::proof
 **证明**：先看越来越大的情形。令$C_1=A_1$，$n\ge2$时$C_n=A_n\setminus A_{n-1}$，即$A_n$新添的部分，也是事件。$A_1\cup\cdots\cup A_{n-1}$就是$A_{n-1}$，这正是[集族的并与交](lesson:math.logic-sets.indexed-families)例 2 里的$C_n$：各个$C_n$:term[两两互斥]{id="math.probability.pairwise-exclusive"}（pairwise mutually exclusive），并起来是$\bigcup_{n=1}^{\infty}A_n$；同样的道理，前$n$个并起来是$A_n$。
 
 由:term[可数可加性]{id="math.probability.countable-additivity"}（countable additivity），$P\bigl(\bigcup_{n=1}^{\infty}A_n\bigr)=\sum_{n=1}^{\infty}P(C_n)$；由:term[有限可加性]{id="math.probability.finite-additivity"}（finite additivity），它的前$n$项之和是$P(A_n)$。级数的和是部分和的极限，所以它等于$\lim_{n\to\infty}P(A_n)$。
 
 再看越来越小的情形。这时$A_1^{\mathrm c}\subseteq A_2^{\mathrm c}\subseteq\cdots$，由德摩根律（De Morgan's laws，见[集族的并与交](lesson:math.logic-sets.indexed-families#thm-de-morgan-families)），它们的并是$\bigl(\bigcap_{n=1}^{\infty}A_n\bigr)^{\mathrm c}$。对这些:term[对立事件]{id="math.probability.complementary-event"}（complementary event）用前一半，再用[概率的公理](lesson:math.probability.probability-axioms#thm-complement)定理 3，得$1-P\bigl(\bigcap_{n=1}^{\infty}A_n\bigr)=\lim_{n\to\infty}\bigl(1-P(A_n)\bigr)$，即后一半。
+:::
 
 为什么叫连续性：先取并（或交）再求概率，和先求概率再取极限，结果一样，好比连续函数可以先取极限再求值。边界情况：事件要一个套一个。抛一枚均匀的硬币，$A_n$在$n$是奇数时取「正面朝上」，偶数时取「反面朝上」，并起来是$\Omega$，$P(A_n)$却一直是$\frac12$。
 
@@ -53,16 +57,20 @@ $x$变大，$\{X\le x\}$跟着变大。要看$F$往两头、在一点左右怎�
 ::anchor{id="thm-cdf-properties"}
 **定理 3**　设$X$是随机变量，$F$是它的:term[分布函数]{id="math.probability.cumulative-distribution-function"}，则：(1) $F$单调不减，即$a<b$时$F(a)\le F(b)$；(2) $\lim_{x\to-\infty}F(x)=0$；(3) $\lim_{x\to+\infty}F(x)=1$；(4) $F$在每一点右连续（right-continuous），即对每个实数$a$，$\lim_{x\to a^+}F(x)=F(a)$。
 
+:::proof
 **证明**：(1) 定理 1 的证明里已有$\{X\le a\}\subseteq\{X\le b\}$，用:term[概率的单调性]{id="math.probability.monotonicity-of-probability"}（monotonicity of probability）。(2)、(3) 每个$X(\omega)$都大于某个$-n$，也不超过某个$n$，所以一个包含下一个的$\{X\le-n\}$（$n=1,2,3,\dots$）交是$\varnothing$，一个包含于下一个的$\{X\le n\}$并是$\Omega$。由概率的连续性，$F(-n)\to0$，$F(n)\to1$；再由 (1)，$x\le-n$时$0\le F(x)\le F(-n)$，$x\ge n$时$F(n)\le F(x)\le1$，所以$x\to-\infty$时$F(x)\to0$，$x\to+\infty$时$F(x)\to1$。
 
 (4) $\{X\le a+\frac1n\}$一个包含下一个，不超过每个$a+\frac1n$的数就不超过$a$，所以交是$\{X\le a\}$，$F\bigl(a+\frac1n\bigr)\to F(a)$；$a<x\le a+\frac1n$时$F(a)\le F(x)\le F\bigl(a+\frac1n\bigr)$，于是$x\to a^+$时$F(x)\to F(a)$。
+:::
 
 反过来，满足这四条的函数都是某个随机变量的分布函数，这是定理，这里不证；判断一个函数是不是分布函数，查这四条就够了。
 
 ::anchor{id="thm-point-probability"}
 **定理 4**　设$X$是随机变量，$F$是它的分布函数，$a$是实数，则左极限（left-hand limit）$\lim_{x\to a^-}F(x)$存在，等于$P(X<a)$，并且$P(X=a)=F(a)-\lim_{x\to a^-}F(x)$。特别地，$F$在$a$处连续，当且仅当$P(X=a)=0$。
 
+:::proof
 **证明**：事件$\{X\le a-\frac1n\}$一个包含于下一个；$X(\omega)<a$时总有$n$使$X(\omega)\le a-\frac1n$，所以它们的并是$\{X<a\}$，由概率的连续性，$F\bigl(a-\frac1n\bigr)\to P(X<a)$。$a-\frac1n\le x<a$时，$F\bigl(a-\frac1n\bigr)\le F(x)\le P(X<a)$，所以左极限存在，等于$P(X<a)$。$\{X=a\}$是$\{X\le a\}$去掉$\{X<a\}$，由[概率的公理](lesson:math.probability.probability-axioms#thm-monotonicity)定理 4，$P(X=a)=F(a)-P(X<a)$。$F$总是右连续，在$a$处连续就是左连续（left-continuous），即左极限等于$F(a)$，也就是$P(X=a)=0$。
+:::
 
 所以$P(X=a)>0$时，$a$是$F$的跳跃间断点（jump discontinuity，见[连续与间断](lesson:math.calculus.continuity#def-jump)），跳的高度就是$P(X=a)$；$F$的间断点（point of discontinuity）都是这样的点，有多少个见第 5 题。由定理 1、定理 4，端点取不取都算得出，例如$a<b$时，$P(a\le X\le b)=F(b)-F(a)+P(X=a)$，$P(a<X<b)=F(b)-F(a)-P(X=b)$。
 

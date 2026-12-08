@@ -29,7 +29,9 @@ status: reviewed
 ::anchor{id="thm-convergent-cauchy"}
 **定理**　度量空间里，:term[收敛点列]{id="math.topology.convergent-sequence"}（convergent sequence）都是柯西列。
 
+:::proof
 **证明**：设$x_n\to x$。任给$\varepsilon>0$，有$N$使$n>N$时$d(x_n,x)<\frac\varepsilon2$。于是$m,n>N$时，由:term[三角不等式]{id="math.topology.triangle-inequality"}（triangle inequality），$d(x_m,x_n)\le d(x_m,x)+d(x,x_n)<\varepsilon$。
+:::
 
 ### 完备
 
@@ -47,7 +49,9 @@ status: reviewed
 ::anchor{id="thm-rn-complete"}
 **定理**　$\R^n$配上:term[欧几里得度量]{id="math.topology.euclidean-metric"}（Euclidean metric）是完备的。
 
+:::proof
 **证明**：设$\{x^{(k)}\}$是$\R^n$的柯西列。对每个$i$，$|x_i^{(k)}-x_i^{(l)}|\le d_2(x^{(k)},x^{(l)})$，所以第$i$个坐标组成的数列是柯西列，由柯西收敛准则，它收敛，记极限为$a_i$。由[按坐标收敛的定理](lesson:math.topology.metric-convergence#thm-coordinatewise)，$x^{(k)}\to a=(a_1,\dots,a_n)$。
+:::
 
 ### 函数空间
 
@@ -56,9 +60,11 @@ status: reviewed
 ::anchor{id="thm-sup-complete"}
 **定理**　设$S$是非空集合。$S$上像集（range）有上界（upper bound）也有下界（lower bound）的实函数全体，配上:term[上确界度量]{id="math.topology.sup-metric"}（sup metric），是:term[完备]{id="math.topology.complete-metric-space"}的。
 
+:::proof
 **证明**：设$\{f_n\}$是这个空间的:term[柯西列]{id="math.topology.cauchy-sequence"}。对每个$x\in S$，$|f_m(x)-f_n(x)|\le d_\infty(f_m,f_n)$，所以数列$\{f_n(x)\}$是柯西列，由柯西收敛准则，它收敛，记极限为$f(x)$。任给$\varepsilon>0$，有$N$使$m,n>N$时$d_\infty(f_m,f_n)<\varepsilon$；固定$n>N$和$x\in S$，在$|f_m(x)-f_n(x)|<\varepsilon$里令$m\to\infty$，由保不等式性（order limit theorem），$|f(x)-f_n(x)|\le\varepsilon$。
 
 $N$与$x$无关，所以$n>N$时这对每个$x\in S$都成立。于是$|f(x)|\le|f_n(x)|+\varepsilon$，$f$的像集也有上界和下界，$f$在这个空间里；而且$n>N$时$d_\infty(f_n,f)\le\varepsilon$，所以$f_n\to f$。
+:::
 
 逐点的极限只给出候选的$f$，柯西列的$N$不随$x$变，才保证$f_n\to f$。这里的收敛就是一致收敛（uniform convergence），这个证明也就是:term[一致收敛的柯西准则]{id="math.analysis.uniform-cauchy-criterion"}（Cauchy criterion for uniform convergence）的证明。
 
@@ -67,9 +73,11 @@ $N$与$x$无关，所以$n>N$时这对每个$x\in S$都成立。于是$|f(x)|\le
 ::anchor{id="thm-closed-complete"}
 **定理**　设$X$是:term[度量空间]{id="math.topology.metric-space"}，$A\subseteq X$当作$X$的:term[子空间]{id="math.topology.subspace"}。(1) 若$X$:term[完备]{id="math.topology.complete-metric-space"}，$A$是$X$的:term[闭集]{id="math.topology.closed-set"}（closed set），则$A$完备；(2) 若$A$完备，则$A$是$X$的闭集。
 
+:::proof
 **证明**：(1) 设$\{x_n\}$是$A$的:term[柯西列]{id="math.topology.cauchy-sequence"}。$A$照用$X$的距离，它也是$X$的柯西列；$X$完备，所以它在$X$里:term[收敛]{id="math.topology.convergent-sequence"}于某个$x$。$A$是闭集，由[闭集的点列刻画](lesson:math.topology.metric-convergence#thm-closed-sequences)，$x\in A$，所以$\{x_n\}$在$A$里收敛于$x$。
 
 (2) 设$A$里的点列在$X$里收敛于$x$。由收敛点列都是柯西列的定理，它是$X$的柯西列，也就是$A$的柯西列；$A$完备，它在$A$里收敛于某个$a$，在$X$里也就收敛于$a$。由:term[极限]{id="math.topology.sequence-limit"}[唯一](lesson:math.topology.metric-convergence#thm-limit-unique)，$x=a\in A$，再由闭集的点列刻画，$A$是$X$的闭集。
+:::
 
 所以在完备的空间里，子集完备和闭是一回事。$\R$里的$[a,b]$、$[a,+\infty)$，$\R^n$里的$\{y:d_2(x,y)\le r\}$，都是闭集（见[开集与闭集](lesson:math.topology.open-closed-sets)），所以都完备。
 

@@ -34,7 +34,9 @@ $\vb r'(t)\ne\vb 0$时，它叫作曲线在这一点的:term[切向量]{id="math
 ::anchor{id="thm-derivative-rules"}
 **求导法则**　$\vb u$、$\vb v$是可导的:term[向量值函数]{id="math.vector-calculus.vector-valued-function"}，$f$是可导的一元函数，则$(\vb u+\vb v)'=\vb u'+\vb v'$，$(f\vb u)'=f'\vb u+f\vb u'$，$(\vb u\cdot\vb v)'=\vb u'\cdot\vb v+\vb u\cdot\vb v'$。
 
+:::proof
 **证明思路**：按分量写开，用一元的乘积求导法则。例如$\vb u\cdot\vb v=u_1v_1+u_2v_2+u_3v_3$，逐项求导，$(u_kv_k)'=u_k'v_k+u_kv_k'$，前一部分加起来是$\vb u'\cdot\vb v$，后一部分是$\vb u\cdot\vb v'$。
+:::
 
 为什么有用：$|\vb r(t)|^2=\vb r\cdot\vb r$，求导得$2\vb r\cdot\vb r'$，这样就能求到原点的距离怎样变化。距离保持不变时，:term[速度向量]{id="math.vector-calculus.velocity-vector"}处处和位置向量（position vector）垂直（例 2）：在球面上运动，速度总是贴着球面。
 

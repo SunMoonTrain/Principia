@@ -40,7 +40,9 @@ $x$在不在$f^{-1}(B)$里，只看$f(x)$这一个元素在不在$B$里，所以
 ::anchor{id="thm-preimage-operations"}
 **定理**　设$f:X\to Y$，$\{B_i\}_{i\in I}$是$Y$的:term[子集]{id="math.logic-sets.subset"}组成的:term[集族]{id="math.logic-sets.family-of-sets"}（family of sets），$B\subseteq Y$。(1) $f^{-1}\bigl(\bigcup_{i\in I}B_i\bigr)=\bigcup_{i\in I}f^{-1}(B_i)$；(2) $I$不是:term[空集]{id="math.logic-sets.empty-set"}（empty set）时，$f^{-1}\bigl(\bigcap_{i\in I}B_i\bigr)=\bigcap_{i\in I}f^{-1}(B_i)$；(3) $f^{-1}(Y\setminus B)=X\setminus f^{-1}(B)$。
 
+:::proof
 **证明**：每条的两边都是$X$的子集，任取$x\in X$。(1) $x$属于左边，就是$f(x)\in\bigcup_{i\in I}B_i$，即有$i\in I$使$f(x)\in B_i$；这就是有$i\in I$使$x\in f^{-1}(B_i)$，即$x$属于右边。(2) 一样，只把「有$i\in I$」换成「对每个$i\in I$」。(3) $f(x)$总在$Y$里，$x$属于左边就是$f(x)\notin B$，即$x\notin f^{-1}(B)$，$x$属于右边。
+:::
 
 原像也保持包含：$B\subseteq B'\subseteq Y$时，$f(x)\in B$推出$f(x)\in B'$，所以$f^{-1}(B)\subseteq f^{-1}(B')$。
 
@@ -55,7 +57,9 @@ $y$在不在$f(A)$里，问的却是有没有$x\in A$被送到$y$。取$f(x)=x^2
 ::anchor{id="thm-image-operations"}
 **定理**　设$f:X\to Y$，$A\subseteq A'\subseteq X$，$\{A_i\}_{i\in I}$是$X$的:term[子集]{id="math.logic-sets.subset"}组成的:term[集族]{id="math.logic-sets.family-of-sets"}。(1) $f(A)\subseteq f(A')$；(2) $f\bigl(\bigcup_{i\in I}A_i\bigr)=\bigcup_{i\in I}f(A_i)$；(3) $I$不是:term[空集]{id="math.logic-sets.empty-set"}时，$f\bigl(\bigcap_{i\in I}A_i\bigr)\subseteq\bigcap_{i\in I}f(A_i)$，两边可以不相等。
 
+:::proof
 **证明**：(1) $y\in f(A)$时，有$x\in A$使$f(x)=y$；$x$也属于$A'$，所以$y\in f(A')$。(2) $y$属于左边，就是有$i\in I$和$x\in A_i$使$f(x)=y$；这就是有$i\in I$使$y\in f(A_i)$，即$y$属于右边。(3) $\bigcap_{i\in I}A_i$包含于每个$A_i$，由 (1)，左边包含于每个$f(A_i)$，也就包含于右边；上面的例子里两边不相等。
+:::
 
 为什么差一步：$y\in f(A_1)\cap f(A_2)$只说有$x_1\in A_1$、$x_2\in A_2$都被送到$y$，它们未必是同一个。「有一个$x$」和「且」一般不能换次序，和「或」却可以，所以像保持并。:term[常值映射]{id="math.logic-sets.constant-map"}（constant map）更极端：$A_1$、$A_2$非空而:term[不相交]{id="math.logic-sets.disjoint"}（disjoint）时，$f(A_1\cap A_2)=\varnothing$，$f(A_1)\cap f(A_2)$却有一个元素。复分析里，$z^2$把张角$\frac{3\pi}2$的扇形映过去，上半平面都盖了两层（见[共形映射](lesson:math.complex-analysis.conformal-maps#thm-sector-strip)），也是两个点撞到了一处。
 
@@ -75,7 +79,9 @@ $y$在不在$f(A)$里，问的却是有没有$x\in A$被送到$y$。取$f(x)=x^2
 ::anchor{id="thm-image-preimage"}
 **定理**　设$f:X\to Y$，$A\subseteq X$，$B\subseteq Y$，则$A\subseteq f^{-1}(f(A))$，$f(f^{-1}(B))\subseteq B$。
 
+:::proof
 **证明**：$f(A)\subseteq B$和$A\subseteq f^{-1}(B)$说的是同一件事：$A$的元素都被送进$B$。取$B=f(A)$，前一句成立，后一句就是$A\subseteq f^{-1}(f(A))$；取$A=f^{-1}(B)$，后一句成立，前一句就是$f(f^{-1}(B))\subseteq B$。
+:::
 
 两处的左边都可以是右边的:term[真子集]{id="math.logic-sets.proper-subset"}（proper subset）。送过去再找回来，会把$A$外面、和$A$的元素撞到一处的元素也带回来；找回来再送过去，会丢掉$B$中不是像的元素，$f(x)=x^2$，$B=[-1,4]$时，$f^{-1}(B)=[-2,2]$，$f(f^{-1}(B))=[0,4]$。等号什么时候成立，见第 5、6 题。拓扑里证「:term[紧致集]{id="math.topology.compact"}（compact set）的连续像是紧致的」，要用这两条，还有像、:term[原像]{id="math.logic-sets.preimage"}都保持并。
 

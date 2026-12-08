@@ -35,6 +35,7 @@ status: reviewed
 ::anchor{id="thm-conditional-axioms"}
 **定理**　设$B$是事件，$P(B)>0$。给每个事件$A$规定实数${P(A\mid B)}$，得到的也是$\Omega$上的概率，即满足:term[概率的公理]{id="math.probability.probability-axioms"}（axioms of probability）：(1) ${P(A\mid B)\ge0}$；(2) ${P(\Omega\mid B)=1}$；(3) 一列事件$A_1,A_2,\dots$:term[两两互斥]{id="math.probability.pairwise-exclusive"}（pairwise mutually exclusive）时，${P\bigl(\bigcup_{n=1}^{\infty}A_n\bigm|B\bigr)}=\sum_{n=1}^{\infty}{P(A_n\mid B)}$。
 
+:::proof
 **证明**：(1) 分子不小于$0$。(2) $\Omega\cap B=B$，分子、分母相同。(3) :term[样本点]{id="math.probability.sample-point"}属于$\bigl(\bigcup_{n=1}^{\infty}A_n\bigr)\cap B$，就是属于$B$并且属于某个$A_n$，也就是属于某个$A_n\cap B$，所以
 
 $$
@@ -42,6 +43,7 @@ $$
 $$
 
 这是[分配律](lesson:math.logic-sets.set-operations#thm-distributive-sets)（distributive law）推广到一列集合，和[集族的并与交](lesson:math.logic-sets.indexed-families)第 5 题（1）一样。各个$A_n\cap B$含于$A_n$，也两两互斥，由:term[可数可加性]{id="math.probability.countable-additivity"}（countable additivity），左边的概率等于$\sum_{n=1}^{\infty}{P(A_n\cap B)}$，两边除以$P(B)$就是 (3)。
+:::
 
 为什么有用：由公理推出的公式，换成同一个条件$B$下的条件概率都成立，例如${P(A^{\mathrm c}\mid B)}=1-{P(A\mid B)}$，${P(A\cup C\mid B)}={P(A\mid B)}+{P(C\mid B)}-{P(A\cap C\mid B)}$。
 
@@ -52,7 +54,9 @@ $$
 ::anchor{id="thm-multiplication-rule"}
 **定理（:term[乘法公式]{id="math.probability.multiplication-rule"}，multiplication rule）**　设$A$、$B$是事件，$P(B)>0$，则${P(A\cap B)}=P(B)\,{P(A\mid B)}$。一般地，$n$个事件$A_1,A_2,\dots,A_n$（$n\ge2$）满足${P(A_1\cap\cdots\cap A_{n-1})}>0$时，${P(A_1\cap\cdots\cap A_n)}$等于$P(A_1)$依次乘上${P(A_2\mid A_1)}$、${P(A_3\mid A_1\cap A_2)}$、……、${P(A_n\mid A_1\cap\cdots\cap A_{n-1})}$。
 
+:::proof
 **证明**：前一半就是把定义里的分母乘过去。记$D_k=A_1\cap A_2\cap\cdots\cap A_k$，$k<n$时$D_{n-1}\subseteq D_k$，由:term[概率的单调性]{id="math.probability.monotonicity-of-probability"}（monotonicity of probability），$P(D_k)>0$，各个条件概率都有定义。从$k=n$起，对$D_k=D_{k-1}\cap A_k$反复用两个事件的公式，$P(D_k)=P(D_{k-1})\,{P(A_k\mid D_{k-1})}$，把$P(D_n)$一直拆到只剩$P(D_1)=P(A_1)$。
+:::
 
 为什么有用：一步一步做的试验，知道了前几步，下一步的条件概率往往一眼看得出，连乘起来就是整串结果的概率。热学讲:term[平均自由程]{id="physics.thermal-physics.mean-free-path"}（mean free path）的[那一节](lesson:physics.thermal-physics.mean-free-path)第 6 题把路程分成$k$段，每段剩下的比例都以前面没撞为条件，$k$段连乘用的就是它。
 

@@ -32,7 +32,9 @@ $f$在$(a,b)$处两个:term[偏导数]{id="math.vector-calculus.partial-derivati
 ::anchor{id="thm-directional-gradient"}
 **:term[方向导数]{id="math.vector-calculus.directional-derivative"}和梯度**　$f$在$(a,b)$处:term[可微]{id="math.vector-calculus.differentiable"}（differentiable），则沿任意单位向量$\vb u$的:term[方向导数]{id="math.vector-calculus.directional-derivative"}都存在，并且$D_{\vb u}f(a,b)=\nabla f(a,b)\cdot\vb u$。更一般地，沿可导的曲线$\vb r(t)$，$\dv{}{t}f\bigl(\vb r(t)\bigr)=\nabla f\bigl(\vb r(t)\bigr)\cdot\vb r'(t)$。
 
+:::proof
 **证明思路**：令$\vb r(t)=(a+tu_1,b+tu_2)$，由:term[链式法则]{id="math.vector-calculus.chain-rule"}（chain rule），$\dv{}{t}f\bigl(\vb r(t)\bigr)=f_xu_1+f_yu_2=\nabla f\cdot\vb u$，在$t=0$处就是方向导数。一般的曲线也是链式法则$f_xx'+f_yy'$，写成点积（dot product）的样子就是$\nabla f\cdot\vb r'$。
+:::
 
 所以沿一条曲线，函数的变化率只依赖于这一刻的速度$\vb r'(t)$，和曲线以前、以后怎么走无关。:term[全微分]{id="math.vector-calculus.total-differential"}（total differential）也可以写成$\dd f=\nabla f\cdot\dd\vb r$，其中$\dd\vb r=(\dd x,\dd y)$是位移。
 
@@ -41,7 +43,9 @@ $f$在$(a,b)$处两个:term[偏导数]{id="math.vector-calculus.partial-derivati
 ::anchor{id="thm-gradient-direction"}
 **:term[梯度]{id="math.vector-calculus.gradient"}的方向**　设$f$在$(a,b)$处:term[可微]{id="math.vector-calculus.differentiable"}，$\nabla f(a,b)\ne\vb 0$。(1) 沿$\nabla f$的方向，:term[方向导数]{id="math.vector-calculus.directional-derivative"}最大，等于$|\nabla f|$；沿$-\nabla f$最小，等于$-|\nabla f|$；沿和$\nabla f$垂直的方向为$0$。(2) $\nabla f(a,b)$垂直于过$(a,b)$的:term[等值线]{id="math.vector-calculus.level-curve"}（level curve）：沿等值线走的任何可导曲线，在$(a,b)$处的速度都和$\nabla f(a,b)$垂直；$\nabla f$指向$f$增大的一侧。
 
+:::proof
 **证明思路**：(1) 设$\vb u$和$\nabla f$的夹角为$\theta$，由[点积、长度与夹角](lesson:math.linear-algebra.dot-product)，$D_{\vb u}f=|\nabla f||\vb u|\cos\theta=|\nabla f|\cos\theta$，$\theta=0$时最大，$\theta=\pi$时最小，$\theta=\frac\pi2$时为$0$。(2) 设$\vb r(t)$是沿等值线$f=c$走的可导曲线，$\vb r(0)=(a,b)$。对$f\bigl(\vb r(t)\bigr)=c$求导得$\nabla f\cdot\vb r'(0)=0$；沿$\nabla f$走，方向导数$|\nabla f|>0$，$f$增大。$\nabla f\ne\vb0$时，过$(a,b)$的等值线在这一点附近确实是一条:term[光滑曲线]{id="math.vector-calculus.smooth-curve"}（smooth curve），这要用到[反函数定理与隐函数定理](lesson:math.vector-calculus.inverse-implicit)，这里不证。
+:::
 
 :term[三元函数]{id="math.vector-calculus.multivariable-function"}（function of three variables）也一样：$\nabla F$垂直于$F$的:term[等值面]{id="math.vector-calculus.level-surface"}（level surface），等值面$F=c$在点$P$处的:term[切平面]{id="math.vector-calculus.tangent-plane"}（tangent plane）是$\nabla F(P)\cdot(\vb x-P)=0$（例 2）。
 

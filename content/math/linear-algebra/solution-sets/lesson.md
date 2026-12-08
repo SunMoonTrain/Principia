@@ -38,14 +38,18 @@ status: reviewed
 ::anchor{id="thm-homogeneous-combinations"}
 **齐次解相加、数乘仍是解**　如果$\vb u$、$\vb v$是:term[齐次线性方程组]{id="math.linear-algebra.homogeneous-system"}（homogeneous linear system）的解，$c$是数，那么$\vb u+\vb v$和$c\vb u$也是它的解；所以齐次方程组的解的任何:term[线性组合]{id="math.linear-algebra.linear-combination"}（linear combination）都是它的解。
 
+:::proof
 **证明思路**：对每个方程，$L(\vb u+\vb v)=L(\vb u)+L(\vb v)=0+0=0$，$L(c\vb u)=cL(\vb u)=0$。齐次方程组的:term[通解]{id="math.linear-algebra.general-solution"}$t_1\vb v_1+\dots+t_k\vb v_k$里没有$\vb p$：常数项都是$0$，参数全取$0$得到的就是零解（trivial solution）。所以齐次方程组的全部解，正是$\vb v_1,\dots,\vb v_k$的全部线性组合。以后[列空间与零空间](lesson:math.linear-algebra.column-null-space)里讲的:term[零空间]{id="math.linear-algebra.null-space"}（null space），就是这个集合。
+:::
 
 ### 非齐次方程组的解集
 
 ::anchor{id="thm-structure"}
 **:term[解集]{id="math.linear-algebra.solution-set"}的结构**　常数项不全为零的:term[线性方程组]{id="math.linear-algebra.linear-system"}叫作非齐次线性方程组（nonhomogeneous linear system）。设$\vb p$是一个线性方程组的:term[特解]{id="math.linear-algebra.particular-solution"}，那么$\vb x$是它的解，当且仅当$\vb x-\vb p$是对应的:term[齐次方程组]{id="math.linear-algebra.homogeneous-system"}的解；也就是说，全部的解恰好是$\vb p+\vb h$，$\vb h$取遍对应齐次方程组的全部解。
 
+:::proof
 **证明思路**：对每个方程$L(\vb x)=b$，有$L(\vb x)-L(\vb p)=L(\vb x-\vb p)$，而$L(\vb p)=b$，所以$L(\vb x)=b$当且仅当$L(\vb x-\vb p)=0$。所有方程同时看，就是定理的结论。
+:::
 
 为什么这件事重要：解一个方程组，只要找到一个特解，再解出对应的齐次方程组，两者相加就是全部的解；常数项不同、系数相同的方程组，解集都是同一个齐次解集平移过去，只是有的方程组根本无解。几何上，齐次方程组的解集是过原点的直线、平面这类图形，非齐次的是把它平移到$\vb p$的位置。边界情况：两个不同的特解$\vb p$、$\vb p'$给出同一个解集，因为$\vb p'-\vb p$本身就是齐次方程组的解。
 

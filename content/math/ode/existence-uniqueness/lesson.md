@@ -50,12 +50,14 @@ $y'=3y^{2/3}$出问题的地方在$y=0$附近：$f(y)=3y^{2/3}$在那里陡得�
 ::anchor{id="thm-picard-lindelof"}
 **:term[皮卡-林德勒夫定理]{id="math.ode.picard-lindelof-theorem"}（Picard–Lindelöf theorem）**　设$f$在矩形$R$（$|x-x_0|\le a$，$|y-y_0|\le b$）上连续，$|f|\le M$，并且对$y$满足:term[利普希茨条件]{id="math.ode.lipschitz-condition"}，常数为$L$。令$h=\min\bigl(a,\frac bM\bigr)$，则:term[初值问题]{id="math.ode.initial-value-problem"}$y'=f(x,y)$、$y(x_0)=y_0$在区间$[x_0-h,x_0+h]$上有解，并且只有一个；:term[皮卡迭代]{id="math.ode.picard-iteration"}在这个区间上一致收敛到它。
 
+:::proof
 **证明思路**：
 
 - 迭代不出界：若$\varphi_n$的图像留在$R$里，则$|\varphi_{n+1}(x)-y_0|\le M|x-x_0|\le Mh\le b$，所以每个$\varphi_n$都能代进$f$；$h$里的$\frac bM$就是为此取的。
 - 迭代收敛：由利普希茨条件和归纳法（mathematical induction），$|\varphi_{n+1}(x)-\varphi_n(x)|\le\frac{ML^n|x-x_0|^{n+1}}{(n+1)!}$，在区间上不超过$c_n=\frac{ML^nh^{n+1}}{(n+1)!}$。$\frac{c_{n+1}}{c_n}=\frac{Lh}{n+2}$在$n\ge2Lh$以后不到$\frac12$，所以$\sum c_n$的部分和（partial sum）单调增，又不超过前面几项加上一个几何级数（geometric series），由单调有界原理（monotone convergence theorem）收敛。由:term[魏尔斯特拉斯判别法]{id="math.analysis.weierstrass-m-test"}（Weierstrass M-test，见[函数项级数](lesson:math.analysis.function-series#thm-weierstrass-m-test)），$\varphi_n$一致收敛到连续函数$\varphi$。细节见第 6 题。
 - 极限是解：一致收敛时[积分和极限可以交换](lesson:math.analysis.uniform-limit-theorems#thm-integral-interchange)，在迭代式两边取极限，$\varphi$满足积分方程。
 - 解唯一：若$\psi$也是解，$w=|\varphi-\psi|$满足$w(x)\le L\left|\int_{x_0}^{x}w(s)\dd s\right|$，由此可以推出$w\equiv0$，见第 5 题。
+:::
 
 ### 方程组与高阶方程
 

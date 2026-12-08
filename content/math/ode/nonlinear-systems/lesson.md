@@ -36,7 +36,9 @@ status: reviewed
 ::anchor{id="thm-hartman-grobman"}
 **:term[哈特曼-格罗布曼定理]{id="math.ode.hartman-grobman-theorem"}（Hartman-Grobman theorem）**　设$\vb x^*$是双曲平衡点。则在$\vb x^*$附近，$\vb x'=\vb f(\vb x)$和它的:term[线性化]{id="math.ode.linearization"}有同样样子的:term[相图]{id="math.ode.phase-portrait"}：有一个连续的一一对应，把$\vb x^*$附近的:term[轨线]{id="math.ode.trajectory"}（trajectory）变成线性化的轨线，并保持运动的方向。所以稳定性由线性化决定：$J$的特征值的实部都为负时$\vb x^*$:term[渐近稳定]{id="math.ode.asymptotically-stable"}（asymptotically stable），有一个为正时不稳定。
 
+:::proof
 **证明思路**：这里不证。直观上，离$\vb x^*$越近，高阶的小量越小，而双曲时线性部分的「推力」处处不为零（实部为负的方向往里拉，为正的方向往外推），小量改变不了它。进一步还可以证明（$\vb f$足够光滑时），线性化是鞍点、两个特征值不同的结点、焦点时，原来的系统在$\vb x^*$附近也分别是鞍点、结点、焦点。
+:::
 
 中心不是双曲的，线性化判断不了。例如$x'=-y+x(x^2+y^2)$、$y'=x+y(x^2+y^2)$，在原点的线性化是$x'=-y$、$y'=x$，原点是中心；可换成极坐标（polar coordinates），$r'=r^3>0$、$\theta'=1$，轨线盘旋着离开原点，原点其实是不稳定的焦点（第 5 题）。
 
@@ -50,7 +52,9 @@ status: reviewed
 ::anchor{id="thm-conserved-center"}
 **守恒量与:term[中心]{id="math.ode.center"}**　设$E$是$\vb x'=\vb f(\vb x)$的守恒量，$\vb x^*$是孤立的:term[平衡点]{id="math.ode.equilibrium-point"}（附近没有别的平衡点），并且$E$在$\vb x^*$处取严格的局部极小值。则$\vb x^*$附近的轨线都是绕$\vb x^*$的闭曲线，$\vb x^*$是:term[中心]{id="math.ode.center"}。
 
+:::proof
 **证明思路**：$E$在严格极小点附近的等值线是一圈套一圈的闭曲线，解就在上面走；附近没有别的平衡点，解不会停下来，绕一圈回到出发点，轨线是闭的。所以对守恒的系统，:term[线性化]{id="math.ode.linearization"}是中心时可以再用守恒量确认。分析力学[相空间与刘维尔定理](lesson:physics.analytical-mechanics.phase-space-liouville)里势能的极小点周围是闭曲线，就是这个定理的一个例子。
+:::
 
 ## 几何图像
 

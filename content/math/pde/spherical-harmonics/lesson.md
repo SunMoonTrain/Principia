@@ -49,11 +49,13 @@ status: reviewed
 
 这个积分的值常写成$\delta_{ll'}\delta_{mm'}$，$\delta_{ij}$在$i=j$时是$1$，否则是$0$；$\sin\theta\,\dd\theta\,\dd\varphi$就是单位球面的面积元（area element）。为什么要带共轭：$l$、$m$都相同时，它才是$|Y_l^m|^2$的积分；不带的话，$(Y_1^1)^2$含$e^{2i\varphi}$，积分是$0$。
 
+:::proof
 **证明**：先对$\varphi$积分，$m\ne m'$时$\int_0^{2\pi}e^{i(m-m')\varphi}\,\dd\varphi=0$，$m=m'$时是$2\pi$。再对$\theta$积分，照[球坐标下的分离变量与勒让德多项式](lesson:math.pde.legendre-polynomials#thm-legendre-orthogonality)定理 4 前面那样，换成对$s=\cos\theta$从$-1$到$1$的积分，由[连带勒让德函数](lesson:math.pde.associated-legendre#thm-associated-orthogonality)的定理 2，$l\ne l'$时是$0$，$l=l'$时（$m<0$就把$m$换成$|m|$）是
 
 $$
 2\pi\cdot\frac{2l+1}{4\pi}\,\frac{(l-m)!}{(l+m)!}\cdot\frac2{2l+1}\,\frac{(l+m)!}{(l-m)!}=1 .
 $$
+:::
 
 ### 调和多项式
 
@@ -80,7 +82,9 @@ $\Delta$和多项式的次数都不随坐标轴的取法变（[连带勒让德�
 ::anchor{id="thm-sh-ball"}
 **定理 5**　设$f$在球面$r=a$上连续，$c_{lm}$照定理 4 的式子算。球$r<a$里$\Delta u=0$、连同球面连续、球面上$u=f$的解，球里是$u=\sum_{l=0}^\infty\bigl(\frac ra\bigr)^l\sum_{m=-l}^lc_{lm}Y_l^m$；换成球外$r>a$、${r\to\infty}$时$u\to0$的解，球外是把$\bigl(\frac ra\bigr)^l$换成$\bigl(\frac ar\bigr)^{l+1}$。
 
+:::proof
 **证明思路**：每一项调和；$c_{lm}$有界，单位球里$r^lY_l^m$和它的偏导数（partial derivative）只按$l$的幂增长，所以${r\le\rho<a}$时，$l\ge1$的项连同两次以内的偏导数，大小不超过常数乘$l^4\bigl(\frac\rho a\bigr)^l$，可以逐项求导，照[矩形与圆盘上的拉普拉斯方程](lesson:math.pde.laplace-separation#thm-disk)的定理 2。$f$满足定理 4 的条件时，两个部分和之差调和，由:term[极值原理]{id="math.pde.maximum-principle"}（maximum principle），它的绝对值在球里不超过在球面上的最大值，级数就在整个球上一致收敛，和连续到球面；一般的$f$，$r=a$时级数未必收敛，$r\to a$时$u\to f$这里不证。球外同理，唯一见[拉普拉斯方程与调和函数](lesson:math.pde.laplace-equation#thm-dirichlet-unique)的定理 4、第 6 题（1）。
+:::
 
 $f$和方位角（azimuthal angle）无关时只剩$m=0$，就是[球坐标下的分离变量与勒让德多项式](lesson:math.pde.legendre-polynomials#thm-axisymmetric)的定理 3，电磁学[分离变量法解静电问题](lesson:physics.electromagnetism.electrostatic-separation)用的是它。球心的值是$c_{00}Y_0^0$，和:term[平均值性质]{id="math.pde.mean-value-property"}（mean value property）一致。
 

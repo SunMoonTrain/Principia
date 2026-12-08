@@ -69,7 +69,9 @@ $n$是正整数时，$1\times2\times\cdots\times n$叫作$n$的:term[阶乘]{id=
 ::anchor{id="thm-binomial-symmetry"}
 **定理**　$0\le k\le n$时，$\binom nk=\binom n{n-k}$，并且$\binom n0=\binom nn=1$。
 
+:::proof
 **证明**：取走$k$个就是留下$n-k$个，取法和留法一个配一个，个数相同。$\binom n0$数的是什么都不取，只有一种，所以$\binom nn=\binom n0=1$。
+:::
 
 ### 有序与无序，放回与不放回
 

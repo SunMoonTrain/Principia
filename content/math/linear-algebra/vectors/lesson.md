@@ -55,7 +55,9 @@ status: reviewed
 ::anchor{id="thm-componentwise"}
 **按分量运算**　设$\vb u=(u_1,u_2)$、$\vb v=(v_1,v_2)$，$c$是数，则$\vb u+\vb v=(u_1+v_1,\,u_2+v_2)$，$c\vb v=(cv_1,\,cv_2)$；空间里多一个分量，同样逐个分量相加、相乘。
 
+:::proof
 **证明思路**：从原点先走$\vb u$到点$(u_1,u_2)$，再走$\vb v$，横坐标增加$v_1$、纵坐标增加$v_2$，终点是$(u_1+v_1,u_2+v_2)$。:term[数乘]{id="math.linear-algebra.scalar-multiplication"}把箭头按同一比例拉长或反向，由相似三角形，两个分量都乘以$c$。
+:::
 
 ### 更多分量的向量
 
@@ -67,7 +69,9 @@ status: reviewed
 ::anchor{id="thm-laws"}
 **运算律**　对$\R^n$中的向量$\vb u$、$\vb v$、$\vb w$和数$c$、$d$：$\vb u+\vb v=\vb v+\vb u$，$(\vb u+\vb v)+\vb w=\vb u+(\vb v+\vb w)$，$\vb v+\vb 0=\vb v$，$\vb v+(-\vb v)=\vb 0$，$c(\vb u+\vb v)=c\vb u+c\vb v$，$(c+d)\vb v=c\vb v+d\vb v$，$(cd)\vb v=c(d\vb v)$，$1\vb v=\vb v$。
 
+:::proof
 **证明思路**：每一条按分量写开，都是数的运算律；例如第$i$个分量上，$c(u_i+v_i)=cu_i+cv_i$。以后在[抽象向量空间](lesson:math.linear-algebra.vector-spaces)里，这八条会成为:term[向量空间]{id="math.linear-algebra.vector-space"}（vector space）的定义。
+:::
 
 ### 线性组合
 

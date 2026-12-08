@@ -41,6 +41,7 @@ status: reviewed
 ::anchor{id="thm-triangle-inequality"}
 **定理（:term[三角不等式]{id="math.complex-analysis.triangle-inequality"}，triangle inequality）**　对任意复数$z$、$w$，$|z+w|\le|z|+|w|$；$w\ne0$时，等号成立当且仅当$z=tw$，其中$t\ge0$是实数。
 
+:::proof
 **证明**：由$|z|^2=z\bar z$，
 
 $$
@@ -48,6 +49,7 @@ $$
 $$
 
 又$|z\bar w|^2=(\Re z\bar w)^2+(\Im z\bar w)^2$，所以$\Re(z\bar w)\le|z\bar w|=|z||w|$，于是$|z+w|^2\le(|z|+|w|)^2$，开方即得。等号成立当且仅当$\Re(z\bar w)=|z\bar w|$，即$z\bar w$是一个非负实数$s$；这时$z=\frac{s}{\bar w}=\frac{s}{|w|^2}w$，取$t=\frac s{|w|^2}$即可。反过来，$z=tw$（$t\ge0$）时两边都是$(t+1)|w|$。
+:::
 
 为什么叫三角不等式：$z$、$w$、$z+w$对应的向量组成一个三角形，它说一边不超过另两边之和。把$z$换成$z-w$，得$|z|-|w|\le|z-w|$。以后估计积分时，常把一串复数之和的模放大成模之和。
 
@@ -63,6 +65,7 @@ $$
 ::anchor{id="thm-multiplication"}
 **定理**　设$z_1=r_1(\cos\theta_1+i\sin\theta_1)$，$z_2=r_2(\cos\theta_2+i\sin\theta_2)$，则$z_1z_2=r_1r_2\bigl(\cos(\theta_1+\theta_2)+i\sin(\theta_1+\theta_2)\bigr)$：:term[模]{id="math.complex-analysis.modulus"}相乘，:term[辐角]{id="math.complex-analysis.argument"}相加。
 
+:::proof
 **证明**：展开乘积，再用两角和的余弦、正弦公式，
 
 $$
@@ -71,6 +74,7 @@ z_1z_2&=r_1r_2\bigl[(\cos\theta_1\cos\theta_2-\sin\theta_1\sin\theta_2)+i(\sin\t
 &=r_1r_2\bigl(\cos(\theta_1+\theta_2)+i\sin(\theta_1+\theta_2)\bigr).
 \end{aligned}
 $$
+:::
 
 为什么有用：固定$w=r(\cos\theta+i\sin\theta)$，:term[映射]{id="math.logic-sets.map"}（map）$z\mapsto wz$把每个点到原点的距离乘以$r$，把辐角加上$\theta$：乘以一个:term[复数]{id="math.complex-analysis.complex-number"}，就是绕原点转$\theta$角、再伸缩为$r$倍。乘$i$是转$90^\circ$，乘$-1$是转$180^\circ$，$i^2=-1$说的就是「转两次直角等于掉头」。除法反过来，$z_2\ne0$时$\frac{z_1}{z_2}$的模是$\frac{r_1}{r_2}$，辐角是$\theta_1-\theta_2$。边界情况：辐角相加只在差$2\pi$的整数倍的意义下成立，:term[主值]{id="math.complex-analysis.principal-argument"}相加可能跑出$(-\pi,\pi]$，例如$\Arg(-1)+\Arg(-1)=2\pi$，而$\Arg\bigl((-1)(-1)\bigr)=0$。
 

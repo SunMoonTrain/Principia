@@ -29,14 +29,18 @@ status: reviewed
 ::anchor{id="thm-change-of-variables"}
 **:term[重积分的换元公式]{id="math.vector-calculus.change-of-variables-formula"}（change of variables formula）**　设$T$把$uv$平面的区域$E$一对一地变成$xy$平面的区域$D$，$x(u,v)$、$y(u,v)$有:term[连续]{id="math.vector-calculus.continuous"}（continuous）的:term[偏导数]{id="math.vector-calculus.partial-derivative"}，$f$在$D$上连续，则$\iint_Df(x,y)\,\dd x\dd y=\iint_Ef\bigl(x(u,v),y(u,v)\bigr)\left|\frac{\partial(x,y)}{\partial(u,v)}\right|\dd u\dd v$。在$E$的边界上可以不一一对应、:term[雅可比行列式]{id="math.vector-calculus.jacobian-determinant"}可以为$0$。三个变量时把$\left|\frac{\partial(x,y,z)}{\partial(u,v,w)}\right|$乘在$\dd u\dd v\dd w$上，公式一样。
 
+:::proof
 **证明思路**：把$E$分成小矩形，每一块被$T$变成$D$里近似的平行四边形，面积约$\left|\frac{\partial(x,y)}{\partial(u,v)}\right|\Delta u\Delta v$。这些像拼成$D$，于是$\sum f\bigl(T(u_i,v_j)\bigr)\left|\frac{\partial(x,y)}{\partial(u,v)}\right|\Delta u\Delta v$既是右边的黎曼和（Riemann sum），又近似$D$上的:term[二重积分]{id="math.vector-calculus.double-integral"}（double integral）。要说明「近似平行四边形」带来的误差在取极限时消失，严格的证明这里不给。
+:::
 
 为什么取绝对值：雅可比行列式为负，说明$T$把小块翻了个面（朝向（orientation）反了），面积仍然是正的。验算：极坐标$x=r\cos\theta$、$y=r\sin\theta$，$\frac{\partial(x,y)}{\partial(r,\theta)}=\cos\theta\cdot r\cos\theta-(-r\sin\theta)\sin\theta=r$，正是[极坐标下的二重积分](lesson:math.vector-calculus.polar-double-integrals)里的因子$r$。边界情况：$T$不是一对一时，同一块区域会被算好几次，例如极坐标里让$\theta$从$0$积到$4\pi$，圆盘的面积就算成了两倍。
 
 ::anchor{id="thm-jacobian-inverse"}
 **反过来的雅可比行列式**　若$u=u(x,y)$、$v=v(x,y)$是$T$的反过来的变换，则在对应的点上$\frac{\partial(x,y)}{\partial(u,v)}\cdot\frac{\partial(u,v)}{\partial(x,y)}=1$。
 
+:::proof
 **证明思路**：先用$T$、再用反过来的变换，每一点都回到原处，面积不变；两次的放大倍数相乘是$1$，带上朝向，两个行列式的乘积也是$1$。只知道$u$、$v$用$x$、$y$表示时，先算$\frac{\partial(u,v)}{\partial(x,y)}$再取倒数，不必解出$x$、$y$（例 2）。
+:::
 
 ## 几何图像
 

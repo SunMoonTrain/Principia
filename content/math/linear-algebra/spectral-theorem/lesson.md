@@ -24,19 +24,25 @@ status: reviewed
 ::anchor{id="thm-real-eigenvalues"}
 **:term[特征值]{id="math.linear-algebra.eigenvalue"}是实数**　:term[实对称矩阵]{id="math.linear-algebra.symmetric-matrix"}的特征值都是实数，属于每个特征值的:term[特征向量]{id="math.linear-algebra.eigenvector"}都可以取成实向量。
 
+:::proof
 **证明思路**：在复数范围里，设$A\vb v=\lambda\vb v$，$\vb v\ne\vb 0$，$\bar{\vb v}$是$\vb v$的各:term[分量]{id="math.linear-algebra.component"}（component）取共轭。数$\bar{\vb v}\T A\vb v$取共轭，得$\vb v\T A\bar{\vb v}$（$A$是实矩阵）；它是$1\times1$矩阵，等于自己的:term[转置]{id="math.linear-algebra.transpose"}（transpose）$\bar{\vb v}\T A\T\vb v=\bar{\vb v}\T A\vb v$，所以$\bar{\vb v}\T A\vb v$是实数。又$\bar{\vb v}\T A\vb v=\lambda\,\bar{\vb v}\T\vb v$，而$\bar{\vb v}\T\vb v=|v_1|^2+\dots+|v_n|^2>0$，所以$\lambda$是实数；这时$A-\lambda I$是不:term[可逆]{id="math.linear-algebra.invertible"}（invertible）的实矩阵，它的:term[零空间]{id="math.linear-algebra.null-space"}（null space）里有非零的实向量。
+:::
 
 ::anchor{id="thm-orthogonal-eigenvectors"}
 **不同特征值的特征向量:term[正交]{id="math.linear-algebra.orthogonal"}（orthogonal）**　设$A$是实对称矩阵，$A\vb x=\lambda_1\vb x$，$A\vb y=\lambda_2\vb y$，$\lambda_1\ne\lambda_2$，则$\vb x\cdot\vb y=0$。
 
+:::proof
 **证明思路**：$\lambda_1\,\vb x\cdot\vb y=A\vb x\cdot\vb y=\vb x\cdot A\vb y=\lambda_2\,\vb x\cdot\vb y$，所以$(\lambda_1-\lambda_2)\,\vb x\cdot\vb y=0$，而$\lambda_1\ne\lambda_2$。
+:::
 
 ### 谱定理
 
 ::anchor{id="thm-spectral"}
 **:term[谱定理]{id="math.linear-algebra.spectral-theorem"}（spectral theorem）**　设$A$是$n$阶:term[实对称矩阵]{id="math.linear-algebra.symmetric-matrix"}。则$\R^n$有一组由$A$的:term[特征向量]{id="math.linear-algebra.eigenvector"}组成的:term[正交规范基]{id="math.linear-algebra.orthonormal-basis"}（orthonormal basis）；也就是说，有:term[正交矩阵]{id="math.linear-algebra.orthogonal-matrix"}（orthogonal matrix）$Q$和:term[实对角矩阵]{id="math.linear-algebra.diagonal-matrix"}（diagonal matrix）$D$，使$A=QDQ\T$。反过来，能这样写的矩阵一定对称。
 
+:::proof
 **证明思路**：对$n$归纳，由[特征值是实数](lesson:math.linear-algebra.spectral-theorem#thm-real-eigenvalues)，取一个:term[实数特征值]{id="math.linear-algebra.eigenvalue"}$\lambda_1$和单位特征向量$\vb q_1$，令$W$是$\vb q_1$的:term[正交补]{id="math.linear-algebra.orthogonal-complement"}（orthogonal complement）。$\vb x\in W$时$A\vb x\cdot\vb q_1=\vb x\cdot A\vb q_1=\lambda_1\vb x\cdot\vb q_1=0$，所以$A$把$W$送回$W$。在$W$里取正交规范基$\vb w_2,\dots,\vb w_n$，$A$在$W$上的作用由$b_{ij}=A\vb w_j\cdot\vb w_i$给出，$b_{ij}=\vb w_j\cdot A\vb w_i=b_{ji}$，是$n-1$阶实对称矩阵，由:term[归纳假设]{id="math.logic-sets.induction-hypothesis"}（induction hypothesis），$W$有一组由特征向量组成的正交规范基，添上$\vb q_1$就是$\R^n$的。反过来，$(QDQ\T)\T=QD\T Q\T=QDQ\T$。
+:::
 
 $Q$的各列是正交规范的特征向量，$D$的对角元（diagonal entries）依次是对应的特征值；由[对角化就是找够特征向量](lesson:math.linear-algebra.diagonalization#thm-diagonalizable)，$A=QDQ^{-1}$，而$Q^{-1}=Q\T$。特征值都是实数，所以可以按大小排成$\lambda_1\le\lambda_2\le\dots\le\lambda_n$。
 

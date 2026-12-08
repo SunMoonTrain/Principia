@@ -56,7 +56,9 @@ status: reviewed
 ::anchor{id="thm-distribution-sum"}
 **定理**　设离散型随机变量$X$的不同取值是$x_1,x_2,\dots$（有限个或者一列），$p_k={P(X=x_k)}$。则$p_k\ge0$，$\sum_kp_k=1$；对实数的每个子集$S$，${\{X\in S\}}$都是事件，${P(X\in S)}=\sum_{x_k\in S}p_k$（没有$x_k$属于$S$时和是$0$）。
 
+:::proof
 **证明**：$p_k$是概率，不小于$0$。$x_k$互不相同，各个$\{X=x_k\}$两两互斥，$x_k\in S$的那些并起来正是$\{X\in S\}$，所以它是事件；用:term[有限可加性]{id="math.probability.finite-additivity"}（finite additivity）或者:term[可数可加性]{id="math.probability.countable-additivity"}（countable additivity）得到等式。取$S=\R$，得总和是$1$。
+:::
 
 取值有一列时，换个次序排，和也不变，都等于$P(X\in S)$；各项不小于$0$的收敛级数都这样，见数学分析的:term[重排]{id="math.analysis.rearrangement"}（rearrangement）。反过来，给定互不相同的取值和满足这两条的$p_k$，总有随机变量以此为分布列，见第 5 题。
 

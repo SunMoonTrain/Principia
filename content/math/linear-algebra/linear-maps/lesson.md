@@ -31,7 +31,9 @@ status: reviewed
 ::anchor{id="thm-standard-matrix"}
 **:term[线性变换]{id="math.linear-algebra.linear-transformation"}都是矩阵乘向量**　设$T:\R^n\to\R^m$是线性变换，$A$是以$T(\vb e_1),\dots,T(\vb e_n)$为各列的$m\times n$矩阵，则对每个$\vb x\in\R^n$都有$T(\vb x)=A\vb x$；这个$A$叫作$T$的:term[标准矩阵]{id="math.linear-algebra.standard-matrix"}（standard matrix）。
 
+:::proof
 **证明思路**：$\vb x=x_1\vb e_1+\dots+x_n\vb e_n$，由线性，$T(\vb x)=x_1T(\vb e_1)+\dots+x_nT(\vb e_n)$，按矩阵乘向量的定义，这正是$A\vb x$。标准矩阵是唯一的：若$T(\vb x)=B\vb x$对每个$\vb x$成立，取$\vb x=\vb e_j$，$B$的第$j$列只能是$T(\vb e_j)$。
+:::
 
 所以要写出一个线性变换的矩阵，只要看它把:term[标准基向量]{id="math.linear-algebra.standard-basis-vector"}（standard basis vectors）变到哪里，把这些:term[像]{id="math.linear-algebra.image"}依次排成列。
 
@@ -58,7 +60,9 @@ status: reviewed
 ::anchor{id="thm-composition"}
 **先后做两个:term[线性变换]{id="math.linear-algebra.linear-transformation"}**　设$T:\R^n\to\R^m$、$S:\R^m\to\R^p$是:term[线性变换]{id="math.linear-algebra.linear-transformation"}，:term[标准矩阵]{id="math.linear-algebra.standard-matrix"}分别是$A$、$B$，则先做$T$再做$S$的变换$\vb x\mapsto S(T(\vb x))$叫作它们的复合（composition），记作$S\circ T$；它也是线性变换，标准矩阵是$BA$。
 
+:::proof
 **证明思路**：$S(T(\vb x))=B(A\vb x)=(BA)\vb x$，第二个等号正是:term[矩阵乘法]{id="math.linear-algebra.matrix-multiplication"}（matrix multiplication）的定义要保证的（见[矩阵与矩阵乘法](lesson:math.linear-algebra.matrices#def-matrix-product)）。$\vb x\mapsto(BA)\vb x$是矩阵乘向量，所以是线性变换。注意次序：先做的$T$的矩阵写在右边，和$S(T(\vb x))$里$T$靠近$\vb x$一样。
+:::
 
 变换一般不能交换次序，矩阵乘法不满足交换律正是这个缘故：先转$\frac\pi2$再关于$x$轴反射，和先反射再转$\frac\pi2$，结果不同（第 3 题）。
 

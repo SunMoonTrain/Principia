@@ -29,7 +29,9 @@ status: reviewed
 ::anchor{id="thm-gaussian-transform"}
 **定理 1**　设$a>0$，则$e^{-ax^2}$的:term[傅里叶变换]{id="math.pde.fourier-transform"}是$\sqrt{\frac\pi a}\,e^{-\xi^2/(4a)}$，$\xi$是:term[频率变量]{id="math.pde.frequency-variable"}（frequency variable）。
 
+:::proof
 **证明思路**：$e^{-i\xi x}=\cos\xi x-i\sin\xi x$，$e^{-ax^2}\sin\xi x$是奇函数，积分为$0$，余下$2\int_0^{+\infty}e^{-ax^2}\cos\xi x\dd x$。令$x=\frac s{\sqrt a}$（先在$[0,R]$上换元，再令$R\to+\infty$），它就成了$\frac2{\sqrt a}$乘[含参变量积分](lesson:math.analysis.parameter-integrals)第 6 题证明的$\int_0^{+\infty}e^{-s^2}\cos(2sy)\dd s=\frac{\sqrt\pi}2e^{-y^2}$，其中$y=\frac\xi{2\sqrt a}$。
+:::
 
 为什么重要：中心在原点的高斯函数，变换还是中心在原点的高斯函数。变换在$|\xi|=2\sqrt a$处降到峰高的$\frac1e$，这个宽度乘$e^{-ax^2}$的宽度$\frac1{\sqrt a}$得$2$，不随$a$变：函数越窄，变换越宽（几何图像）。
 
@@ -46,6 +48,7 @@ $$
 ::anchor{id="thm-inversion"}
 **定理 2（:term[傅里叶反演公式]{id="math.pde.fourier-inversion-formula"}，Fourier inversion formula）**　设$f$:term[绝对可积]{id="math.pde.absolutely-integrable"}，在每个有限区间上分段光滑（piecewise smooth），则对每个$x$，$\lim_{R\to+\infty}\frac1{2\pi}\int_{-R}^{R}\hat f(\xi)e^{i\xi x}\dd\xi=\frac{f(x^-)+f(x^+)}2$；在$f$连续的点，它就是$f(x)$。这里$f(x^-)$、$f(x^+)$是$f$在$x$处的左、右极限（one-sided limits），左边是按对称的极限理解的逆变换。这个公式也简称反演公式。
 
+:::proof
 **证明思路**：把$\hat f(\xi)=\int_{-\infty}^{+\infty}f(y)e^{-i\xi y}\dd y$代进去，交换两个积分的次序（被积函数的绝对值在$[-R,R]\times\R$上的积分是$2R\int_{-\infty}^{+\infty}|f|\dd y$，有限，可以这样交换，这里不证；闭矩形上的连续函数见[二重积分](lesson:math.vector-calculus.double-integrals#thm-fubini)的富比尼定理（Fubini's theorem））。先对$\xi$积分，$\frac1{2\pi}\int_{-R}^{R}e^{i\xi(x-y)}\dd\xi=\frac{\sin R(x-y)}{\pi(x-y)}$；再令$y=x+u$，左边的积分成了
 
 $$
@@ -53,6 +56,7 @@ $$
 $$
 
 [傅里叶级数的收敛](lesson:math.analysis.fourier-convergence)一节的部分和是$\frac1\pi\int_{-\pi}^{\pi}f(x+u)D_N(u)\dd u$，而狄利克雷核（Dirichlet kernel）$D_N(u)=\frac{\sin(N+\frac12)u}{2\sin\frac u2}$在$u$很小时约为$\frac{\sin(N+\frac12)u}u$：两者同一个样子，$R$相当于$N+\frac12$。照那里狄利克雷定理（Dirichlet's theorem）的证明，用$\frac1\pi\int_0^{+\infty}\frac{\sin Ru}u\dd u=\frac12$代替$\frac1\pi\int_0^\pi D_N(u)\dd u=\frac12$，再减去$\frac{f(x^-)+f(x^+)}2$。取一个大数$M$：$|u|\le M$的部分由黎曼-勒贝格引理（Riemann-Lebesgue lemma）趋于$0$；$|u|>M$的部分里，含$f$的项不超过$\frac1{\pi M}\int|f|$，$M$取得大就很小，常数项是收敛积分$\int\frac{\sin v}v\dd v$的尾巴，$R\to+\infty$时也趋于$0$。这里用到$\int_0^{+\infty}\frac{\sin u}u\dd u=\frac\pi2$，它也由狄利克雷核得出，见第 5 题。
+:::
 
 为什么：$f$是各个$e^{i\xi x}$的叠加，频率为$\xi$的那个成分的:term[复振幅]{id="physics.oscillations-waves.complex-amplitude"}（complex amplitude）是$\frac1{2\pi}\hat f(\xi)\dd\xi$，定理 2 说这样加回去确实得到$f$。在跳跃点得到左右极限的平均，和傅里叶级数（Fourier series）在狄利克雷定理里的结论一样。对称的极限就是复分析里积分限为$\pm\infty$时的:term[柯西主值]{id="math.complex-analysis.cauchy-principal-value"}（Cauchy principal value）；$\int_0^{+\infty}\frac{\sin u}u\dd u$复分析里也算过（[柯西主值与实轴上的极点](lesson:math.complex-analysis.cauchy-principal-value)例 1），[若尔当引理与傅里叶型积分](lesson:math.complex-analysis.jordan-lemma)第 8 题也猜出过它。
 
@@ -63,7 +67,9 @@ $$
 ::anchor{id="thm-uniqueness"}
 **推论**　设$f$、$g$都连续、:term[绝对可积]{id="math.pde.absolutely-integrable"}，在每个有限区间上分段光滑。如果$\hat f(\xi)=\hat g(\xi)$对一切$\xi$成立，那么$f=g$。
 
+:::proof
 **证明**：$f$、$g$连续，由定理 2，$f(x)$和$g(x)$都等于同一个极限$\lim_{R\to+\infty}\frac1{2\pi}\int_{-R}^{R}\hat f(\xi)e^{i\xi x}\dd\xi$。
+:::
 
 为什么有用：认出一个:term[傅里叶变换]{id="math.pde.fourier-transform"}是哪个满足推论条件的函数的变换，就找回了原来的函数（例 2）；[卷积与卷积定理](lesson:math.pde.convolution)、[热核与无界区域上的热方程](lesson:math.pde.heat-kernel)两节都这样认出:term[高斯函数]{id="math.pde.gaussian-function"}。边界情况：去掉「连续」就不对，在一点改动$f$的值，积分不变，$\hat f$也不变。
 

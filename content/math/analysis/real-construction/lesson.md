@@ -42,12 +42,16 @@ proofPolicy: sketch
 ::anchor{id="thm-cut-total-order"}
 **定理 1**　任意两个实数$\alpha$、$\beta$，$\alpha\le\beta$和$\beta\le\alpha$至少有一个成立。
 
+:::proof
 **证明**：设$\alpha\not\subseteq\beta$，取$p\in\alpha$、$p\notin\beta$。对每个$q\in\beta$，若$q\ge p$，由 (2)，$p\in\beta$，矛盾，所以$q<p$；再由 (2)，$q\in\alpha$。于是$\beta\subseteq\alpha$。
+:::
 
 ::anchor{id="thm-cut-supremum"}
 **定理 2**　$\R$的每个有:term[上界]{id="math.analysis.upper-bound"}（upper bound）的非空子集$A$，都有:term[上确界]{id="math.analysis.supremum"}（supremum，sup），它就是$A$里所有分割的并集$\gamma=\bigcup_{\alpha\in A}\alpha$。
 
+:::proof
 **证明**：先看$\gamma$是分割。$A$非空，所以$\gamma$非空；设$\beta$是$A$的上界，则每个$\alpha\in A$都满足$\alpha\subseteq\beta$，所以$\gamma\subseteq\beta\ne\Q$。(2)、(3) 对每个$\alpha$成立，对并集也成立：$\gamma$里的数属于某个$\alpha$，比它小的有理数、比它大的那个$r$也都在这个$\alpha$里。最后，$\gamma$包含每个$\alpha$，是上界；若$\delta$也是上界，每个$\alpha\subseteq\delta$，所以$\gamma\subseteq\delta$，$\gamma$是最小的上界。
+:::
 
 为什么想到这么做：上确界左边的有理数，就是「比$A$里某个数小」的有理数，正好是这些集合的并。把数定义成集合以后，:term[确界原理]{id="math.analysis.supremum-principle"}从公理变成了定理，证明只有一句话：取并集。
 
@@ -58,7 +62,9 @@ proofPolicy: sketch
 
 为什么这样定义：比$\alpha+\beta$小的有理数，应该能拆成一个比$\alpha$小的有理数加一个比$\beta$小的有理数。边界情况：相反数不能照样定义成$\{-p:p\in\alpha\}$，那是有理数轴的「右半边」，不满足 (2)；正确的写法是：$-\alpha$由这样的有理数$p$组成，有某个有理数$s>0$使$-p-s\notin\alpha$。
 
+:::proof
 **证明思路**：可以验证$\alpha+\beta$是:term[分割]{id="math.analysis.dedekind-cut"}（第 6 题），加法满足交换律、结合律，$0^*$是零元，$\alpha+(-\alpha)=0^*$。乘法先对正数定义，$\alpha\beta=\{p\in\Q:p\le0\}\cup\{rs:r\in\alpha,\ s\in\beta,\ r>0,\ s>0\}$，再按符号推广到一般情形。逐条验证域的公理和「$\alpha<\beta$时$\alpha+\gamma<\beta+\gamma$」等序的性质，繁琐，但没有新的想法。
+:::
 
 这样造出来的$\R$是一个满足:term[确界原理]{id="math.analysis.supremum-principle"}的有序域（ordered field），并且在保持运算和大小的意义下，这样的数系只有一个。所以前面各节用到的实数性质，现在都有了来历。
 

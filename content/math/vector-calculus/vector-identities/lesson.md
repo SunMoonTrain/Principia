@@ -22,7 +22,9 @@ status: reviewed
 ::anchor{id="thm-two-zeros"}
 **两个恒等式**　设函数$f$和:term[向量场]{id="math.vector-calculus.vector-field"}（vector field）$\vb F$的各分量有:term[连续]{id="math.vector-calculus.continuous"}（continuous）的:term[二阶偏导数]{id="math.vector-calculus.second-partial-derivative"}（second-order partial derivative），则:term[梯度]{id="math.vector-calculus.gradient"}的:term[旋度]{id="math.vector-calculus.curl"}处处为零，$\curl(\nabla f)=\vb 0$；旋度的:term[散度]{id="math.vector-calculus.divergence"}也处处为零，$\divg(\curl\vb F)=0$。
 
+:::proof
 **证明**：$\curl(\nabla f)$的第一个分量是$\pdv{}y f_z-\pdv{}z f_y=f_{zy}-f_{yz}$，由:term[施瓦茨定理]{id="math.vector-calculus.schwarz-theorem"}（Schwarz's theorem）为零，另两个分量同理。$\divg(\curl\vb F)=(R_y-Q_z)_x+(P_z-R_x)_y+(Q_x-P_y)_z$，展开的六项两两配成同一个函数的两个:term[混合偏导数]{id="math.vector-calculus.mixed-partial-derivative"}（mixed partial derivative）之差，也都为零。
+:::
 
 为什么重要：它们给出了两个必要条件。:term[梯度场]{id="math.vector-calculus.gradient-field"}（gradient field）都是:term[无旋场]{id="math.vector-calculus.irrotational-field"}（irrotational field），所以旋度不为零的场不可能是梯度场；任何场的旋度都是:term[无散场]{id="math.vector-calculus.divergence-free-field"}（divergence-free field），所以散度不为零的场不可能是某个场的旋度。记法上，它们像向量的$\vb v\times\vb v=\vb 0$和$\vb v\cdot(\vb v\times\vb w)=0$：把$\nabla$当成向量，自己和自己叉积（cross product）为零。
 
@@ -43,7 +45,9 @@ status: reviewed
 ::anchor{id="thm-product-rules"}
 **乘积法则**　设$f$、$g$是函数，$\vb F$、$\vb G$是:term[向量场]{id="math.vector-calculus.vector-field"}，都有:term[连续]{id="math.vector-calculus.continuous"}的:term[偏导数]{id="math.vector-calculus.partial-derivative"}，则$\nabla(fg)=f\nabla g+g\nabla f$，$\divg(f\vb F)=f\,\divg\vb F+\nabla f\cdot\vb F$，$\curl(f\vb F)=f\,\curl\vb F+\nabla f\times\vb F$，$\divg(\vb F\times\vb G)=\vb G\cdot(\curl\vb F)-\vb F\cdot(\curl\vb G)$。
 
+:::proof
 **证明思路**：按分量写开，每个乘积用一元的乘积求导法则。例如$\divg(f\vb F)$的第一项是$\pdv{}x(fP)=fP_x+f_xP$，三项加起来，第一部分是$f\,\divg\vb F$，第二部分是$\nabla f\cdot\vb F$。最后一条把$\vb F\times\vb G$的三个分量写出来求:term[散度]{id="math.vector-calculus.divergence"}，得到十二项，按导数落在$\vb F$上还是$\vb G$上分成两组（第 4 题可以用来验算）。
+:::
 
 记法：每一条都是「两个因子轮流求导」，$\nabla$先作用在第一个因子上、再作用在第二个上。点积（dot product）、叉积里因子的次序照原样保持，叉积交换次序要变号，最后一条的负号就是从这里来的。
 

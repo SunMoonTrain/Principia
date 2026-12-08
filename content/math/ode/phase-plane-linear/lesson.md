@@ -42,7 +42,9 @@ status: reviewed
 ::anchor{id="thm-complex-solutions"}
 **复特征值给出的实解**　设实矩阵$A$有特征值$\alpha+i\beta$（$\beta\ne0$），对应的特征向量是$\vb a+i\vb b$，$\vb a$、$\vb b$是实向量。则$e^{\alpha t}(\vb a\cos\beta t-\vb b\sin\beta t)$和$e^{\alpha t}(\vb a\sin\beta t+\vb b\cos\beta t)$是$\vb x'=A\vb x$的两个线性无关的实解。
 
+:::proof
 **证明思路**：和[特征值给出的解](lesson:math.ode.eigen-solutions#thm-eigen-solution)一样代入，$\vb z=e^{(\alpha+i\beta)t}(\vb a+i\vb b)$满足$\vb z'=A\vb z$。由欧拉公式（Euler's formula）展开，$\vb z$的实部和虚部正是上面两个函数；$A$是实矩阵，$\vb z'=A\vb z$的实部、虚部各自成立，所以它们都是解。它们在$t=0$处的值是$\vb a$、$\vb b$，$\beta\ne0$时这两个向量线性无关（第 5 题）。
+:::
 
 ::anchor{id="def-focus-center"}
 $\alpha\ne0$时，:term[轨线]{id="math.ode.trajectory"}绕着原点盘旋，原点叫作:term[焦点]{id="math.ode.focus"}（focus，也叫 spiral point）：$\alpha<0$时盘旋着进入原点，:term[渐近稳定]{id="math.ode.asymptotically-stable"}；$\alpha>0$时盘旋着离开，不稳定。$\alpha=0$时，轨线是绕原点的闭曲线（椭圆），原点叫作:term[中心]{id="math.ode.center"}（center）。
@@ -54,7 +56,9 @@ $\alpha\ne0$时，:term[轨线]{id="math.ode.trajectory"}绕着原点盘旋，�
 ::anchor{id="thm-trace-det"}
 **用迹和行列式分类**　设$T=\operatorname{tr}A$、$D=\det A\ne0$。(1) $D<0$时原点是:term[鞍点]{id="math.ode.saddle-point"}；(2) $D>0$、$T^2\ge4D$时原点是:term[结点]{id="math.ode.node"}，$T<0$时:term[渐近稳定]{id="math.ode.asymptotically-stable"}，$T>0$时不稳定；(3) $D>0$、$T^2<4D$时，$T\ne0$是:term[焦点]{id="math.ode.focus"}，$T<0$时渐近稳定，$T>0$时不稳定，$T=0$是:term[中心]{id="math.ode.center"}。
 
+:::proof
 **证明思路**：两个特征值满足$\lambda_1+\lambda_2=T$、$\lambda_1\lambda_2=D$，判别式是$T^2-4D$。$D<0$时两个特征值的乘积为负，是异号的实数；$D>0$、$T^2\ge4D$时是同号的实数，符号和它们的和$T$相同；$T^2<4D$时是一对复数$\frac T2\pm i\beta$，实部是$\frac T2$。所以原点渐近稳定，当且仅当$T<0$并且$D>0$（第 6 题）。
+:::
 
 ### 阻尼振子与单摆
 

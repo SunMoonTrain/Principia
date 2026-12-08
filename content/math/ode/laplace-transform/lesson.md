@@ -32,7 +32,9 @@ status: reviewed
 ::anchor{id="thm-laplace-exists"}
 **存在性**　设$f$在$[0,+\infty)$上分段连续（piecewise continuous），并且$t\ge T$时$|f(t)|\le Me^{at}$。则$F(s)$在$s>a$时存在，并且$s\to+\infty$时$F(s)\to0$。
 
+:::proof
 **证明思路**：$[0,T]$上$f$有界，设$|f|\le K$；$t\ge T$时$|e^{-st}f(t)|\le Me^{-(s-a)t}$，它在$[T,+\infty)$上的积分收敛，由[比较判别法](lesson:math.calculus.improper-integrals)，$F(s)$的积分绝对收敛（absolutely convergent）。并且$|F(s)|\le\int_0^TKe^{-st}\dd t+\int_T^{+\infty}Me^{-(s-a)t}\dd t\le\frac Ks+\frac{M}{s-a}$，$s\to+\infty$时趋于$0$。
+:::
 
 ### 常用的变换
 
@@ -49,12 +51,16 @@ status: reviewed
 ::anchor{id="thm-laplace-shift"}
 **线性与平移**　设$\mathcal L\{f\}=F$、$\mathcal L\{g\}=G$。则$\mathcal L\{\alpha f+\beta g\}=\alpha F+\beta G$；并且$\mathcal L\{e^{at}f(t)\}=F(s-a)$，乘上$e^{at}$相当于把变换向右平移$a$。
 
+:::proof
 **证明思路**：积分对被积函数是线性的。平移：$\int_0^{+\infty}e^{-st}e^{at}f(t)\dd t=\int_0^{+\infty}e^{-(s-a)t}f(t)\dd t$，正是$F$在$s-a$处的值，对使$F(s-a)$存在的$s$都成立。
+:::
 
 ::anchor{id="thm-laplace-derivative"}
 **导数的变换**　设$f$连续、$f'$分段连续，并且它们都是:term[指数阶]{id="math.ode.exponential-order"}的，则$\mathcal L\{f'\}=sF(s)-f(0)$。同样，$f''$也满足这些条件时，$\mathcal L\{f''\}=s^2F(s)-sf(0)-f'(0)$。
 
+:::proof
 **证明思路**：分部积分，$\int_0^{T}e^{-st}f'(t)\dd t=e^{-sT}f(T)-f(0)+s\int_0^{T}e^{-st}f(t)\dd t$；$s$足够大时$e^{-sT}f(T)\to0$（$T\to+\infty$），得$sF(s)-f(0)$。把这个公式用在$f'$上，$\mathcal L\{f''\}=s\mathcal L\{f'\}-f'(0)=s^2F(s)-sf(0)-f'(0)$。详细的证明见第 5 题。
+:::
 
 ### 逆变换
 

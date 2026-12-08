@@ -39,9 +39,11 @@ $$
 ::anchor{id="thm-nested-intervals"}
 **定理**　若$\{[a_n,b_n]\}$是:term[闭区间套]{id="math.analysis.nested-intervals"}，则恰有一个实数$\xi$属于每一个区间$[a_n,b_n]$，并且$a_n\to\xi$，$b_n\to\xi$。这叫作:term[闭区间套定理]{id="math.analysis.nested-interval-theorem"}（nested interval theorem）。
 
+:::proof
 **证明**：由$a_n\le a_{n+1}\le b_{n+1}\le b_n\le b_1$，$\{a_n\}$单调递增、以$b_1$为:term[上界]{id="math.analysis.upper-bound"}（upper bound）；同理$\{b_n\}$单调递减、以$a_1$为下界（lower bound）。由:term[单调有界原理]{id="math.analysis.monotone-convergence-theorem"}（monotone convergence theorem），两个数列都:term[收敛]{id="math.analysis.convergent-sequence"}（convergent sequence）：$a_n\to\xi=\sup\{a_n\}$，$b_n\to\eta=\inf\{b_n\}$。由差的法则，$\eta-\xi=\lim_{n\to\infty}(b_n-a_n)=0$，所以$\xi=\eta$。
 
 于是对每个$n$，$a_n\le\sup\{a_n\}=\xi=\inf\{b_n\}\le b_n$，即$\xi\in[a_n,b_n]$。再证唯一：若$\zeta$也属于每个区间，则$a_n\le\zeta\le b_n$，两边都趋于$\xi$，由:term[夹逼定理]{id="math.analysis.squeeze-theorem"}（squeeze theorem），常数数列$\zeta$趋于$\xi$，所以$\zeta=\xi$。
+:::
 
 为什么想到单调有界原理：左端点一路往右走，又被$b_1$挡住；右端点一路往左走，又被$a_1$挡住，正是单调有界原理管的情形。两个:term[极限]{id="math.analysis.sequence-limit"}（limit of a sequence，lim）各自存在，长度趋于$0$再让它们重合。:term[完备性]{id="math.analysis.real-completeness"}用在单调有界原理里：在$\Q$里，用有理数端点二分出来的区间套照样能逼近$\sqrt2$，却没有一个有理数属于所有区间。
 

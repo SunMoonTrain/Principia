@@ -22,7 +22,9 @@ status: reviewed
 ::anchor{id="thm-basis-matrix"}
 **坐标与向量**　设$\mathcal B=(\vb b_1,\dots,\vb b_n)$是$\R^n$的一组:term[基]{id="math.linear-algebra.basis"}，$P_{\mathcal B}$是以$\vb b_1,\dots,\vb b_n$为各列的矩阵。那么$\vb v=P_{\mathcal B}[\vb v]_{\mathcal B}$；$P_{\mathcal B}$:term[可逆]{id="math.linear-algebra.invertible"}（invertible），$[\vb v]_{\mathcal B}=P_{\mathcal B}^{-1}\vb v$。
 
+:::proof
 **证明思路**：设:term[坐标向量]{id="math.linear-algebra.coordinate-vector"}（coordinate vector）$[\vb v]_{\mathcal B}=(c_1,\dots,c_n)$，由[按列算矩阵乘向量](lesson:math.linear-algebra.matrices#def-matrix-vector)，$P_{\mathcal B}[\vb v]_{\mathcal B}=c_1\vb b_1+\dots+c_n\vb b_n=\vb v$。基向量:term[线性无关]{id="math.linear-algebra.linearly-independent"}（linearly independent），$P_{\mathcal B}\vb x=\vb 0$只有零解，由[可逆与方程组](lesson:math.linear-algebra.matrix-inverse#thm-invertible)，$P_{\mathcal B}$可逆，两边左乘$P_{\mathcal B}^{-1}$即得第二式。
+:::
 
 所以$P_{\mathcal B}$把坐标变成向量，$P_{\mathcal B}^{-1}$把向量变成坐标；从$\vb v$求坐标，就是解方程组$P_{\mathcal B}\vb x=\vb v$。
 
@@ -36,12 +38,16 @@ status: reviewed
 ::anchor{id="thm-change-of-basis"}
 **换算坐标**　对$V$里的每个向量$\vb v$，$[\vb v]_{\mathcal C}=P_{\mathcal C\leftarrow\mathcal B}[\vb v]_{\mathcal B}$；$P_{\mathcal C\leftarrow\mathcal B}$:term[可逆]{id="math.linear-algebra.invertible"}，它的逆是$P_{\mathcal B\leftarrow\mathcal C}$。
 
+:::proof
 **证明思路**：设$\vb v=c_1\vb b_1+\dots+c_n\vb b_n$。坐标保持加法和:term[数乘]{id="math.linear-algebra.scalar-multiplication"}（scalar multiplication）（[坐标把$V$变成$\R^n$](lesson:math.linear-algebra.vector-spaces#thm-coordinates-iso)），所以$[\vb v]_{\mathcal C}=c_1[\vb b_1]_{\mathcal C}+\dots+c_n[\vb b_n]_{\mathcal C}$，正是$P_{\mathcal C\leftarrow\mathcal B}$乘以$(c_1,\dots,c_n)$。先从$\mathcal B$换到$\mathcal C$、再换回$\mathcal B$，每个坐标都回到原样，所以$P_{\mathcal B\leftarrow\mathcal C}P_{\mathcal C\leftarrow\mathcal B}=I$，由[一边成立就够](lesson:math.linear-algebra.matrix-inverse#thm-one-sided)，两者互为:term[逆矩阵]{id="math.linear-algebra.inverse-matrix"}（inverse matrix）。
+:::
 
 ::anchor{id="thm-rn-change"}
 **$\R^n$里怎样求**　在$\R^n$里，$P_{\mathcal C\leftarrow\mathcal B}=P_{\mathcal C}^{-1}P_{\mathcal B}$；对$(P_{\mathcal C}\mid P_{\mathcal B})$做:term[初等行变换]{id="math.linear-algebra.elementary-row-operation"}（elementary row operations），把左半边化成$I$，右半边就是它。
 
+:::proof
 **证明思路**：$\vb v=P_{\mathcal B}[\vb v]_{\mathcal B}=P_{\mathcal C}[\vb v]_{\mathcal C}$，两边左乘$P_{\mathcal C}^{-1}$即得第一式。它的第$j$列是$[\vb b_j]_{\mathcal C}$，即方程组$P_{\mathcal C}\vb x=\vb b_j$的解；$n$个方程组的系数相同，可以把$\vb b_1,\dots,\vb b_n$并排放在右边一起消元，道理和[用初等行变换求逆](lesson:math.linear-algebra.matrix-inverse#thm-gauss-jordan)一样。
+:::
 
 ## 几何图像
 

@@ -33,7 +33,9 @@ $\Z\to\Z$的:term[映射]{id="math.logic-sets.map"}$n\mapsto2n$把不同的整�
 ::anchor{id="thm-monotone-injective"}
 **定理**　设$D,E\subseteq\R$，$f:D\to E$严格递增（strictly increasing，即$x_1<x_2$时$f(x_1)<f(x_2)$）或严格递减（strictly decreasing，即$x_1<x_2$时$f(x_1)>f(x_2)$），则$f$是单射。
 
+:::proof
 **证明**：任取$D$中的$x_1\ne x_2$。对调两者，条件和要证的$f(x_1)\ne f(x_2)$都不变，所以不妨设$x_1<x_2$。严格递增时$f(x_1)<f(x_2)$，严格递减时$f(x_1)>f(x_2)$，总有$f(x_1)\ne f(x_2)$。
+:::
 
 证函数是单射，常用这个办法，中学的指数函数、对数函数和$x^3$都归它管。反过来，单射未必严格递增或严格递减，反例（counterexample）见常见误区。
 

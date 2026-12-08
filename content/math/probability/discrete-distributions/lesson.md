@@ -49,7 +49,9 @@ status: reviewed
 ::anchor{id="thm-binomial-mode"}
 **定理**　设$X\sim B(n,p)$，$1\le k\le n$。$k<(n+1)p$时$P(X=k)>P(X=k-1)$，$k=(n+1)p$时两者相等，$k>(n+1)p$时$P(X=k)<P(X=k-1)$。所以$(n+1)p$不是整数时，$P(X=k)$在不超过$(n+1)p$的最大整数处最大；$(n+1)p$是整数时，在$k=(n+1)p-1$和$k=(n+1)p$两处一样大，都是最大的。
 
+:::proof
 **证明**：比和$1$比较，就是$(n-k+1)p$和$k(1-p)$比较，两者之差是$(n+1)p-k$，所以$P(X=k)$先一个比一个大，过了$(n+1)p$就一个比一个小。又$0<(n+1)p<n+1$，所说的$k$都在$0$到$n$之间。
+:::
 
 ### 几何分布
 
@@ -65,7 +67,9 @@ $X>k$就是前$k$次都失败，所以$P(X>k)=(1-p)^k$（$k=0,1,2,\dots$）。
 ::anchor{id="thm-memoryless"}
 **定理（:term[无记忆性]{id="math.probability.memorylessness"}，memorylessness）**　设$X$服从参数为$p$的几何分布，$m$、$k$是非负整数，则${P(X>m+k\mid X>m)}=P(X>k)$。
 
+:::proof
 **证明**：$P(X>m)=(1-p)^m>0$，:term[条件概率]{id="math.probability.conditional-probability"}有定义。$\{X>m+k\}\subseteq\{X>m\}$，两者的交就是$\{X>m+k\}$，所以左边是$\frac{(1-p)^{m+k}}{(1-p)^m}=(1-p)^k$，正是右边。
+:::
 
 它说的是：已经失败了$m$次，再做$k$次还不成功的概率和刚开始时一样，白等的不算数。取正整数值、每个$P(X>m)$都大于$0$的随机变量里，具有无记忆性的只有几何分布，证明见第 5 题。热学[平均自由程](lesson:physics.thermal-physics.mean-free-path)一节第 6 题里没撞的比例逐段连乘，就是这样的$(1-p)^k$在段分得越来越细时的极限。
 

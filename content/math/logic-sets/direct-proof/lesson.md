@@ -60,7 +60,9 @@ status: reviewed
 ::anchor{id="thm-or-proof"}
 **定理**　$P\lor Q\iff(\neg P\Rightarrow Q)$。
 
+:::proof
 **证明**：由[蕴含与充要条件](lesson:math.logic-sets.implication#thm-implication-or)里的定理，$\neg P\Rightarrow Q$和$\neg\neg P\lor Q$:term[逻辑等价]{id="math.logic-sets.logical-equivalence"}；$\neg\neg P$和$P$逻辑等价，所以$\neg P\Rightarrow Q$和$P\lor Q$逻辑等价。
+:::
 
 $P\lor Q$和$Q\lor P$逻辑等价，所以也可以设$Q$不成立、推出$P$，哪个顺手设哪个。
 
@@ -69,7 +71,9 @@ $P\lor Q$和$Q\lor P$逻辑等价，所以也可以设$Q$不成立、推出$P$�
 ::anchor{id="thm-cases"}
 **定理（:term[分情况讨论]{id="math.logic-sets.proof-by-cases"}，proof by cases）**　若$P\lor Q$、$P\Rightarrow R$、$Q\Rightarrow R$都成立，则$R$成立。
 
+:::proof
 **证明**：$P\lor Q$成立，所以$P$、$Q$至少有一个为真。$P$为真时，$R$不能为假，否则$P\Rightarrow R$条件真、结论假，不成立；$Q$为真时同理。所以$R$为真。
+:::
 
 情形多于两种也一样，只要各种情形合起来不漏。
 
@@ -84,7 +88,9 @@ $P\lor Q$和$Q\lor P$逻辑等价，所以也可以设$Q$不成立、推出$P$�
 
 能这样写是中学学过的带余除法（division with remainder），这里只证唯一。
 
+:::proof
 **证明**：设$a=qn+r=q'n+r'$，两种写法都满足条件。则$r'-r=n(q-q')$，记$k=q-q'$，它是整数。由$0\le r<n$和$0\le r'<n$得$-n<r'-r<n$，即$-n<nk<n$，两边除以正数$n$得$-1<k<1$，所以$k=0$。于是$q'=q$，$r'=r$。
+:::
 
 所以说「$a$除以$n$的余数」，指的就是这个唯一的$r$。
 

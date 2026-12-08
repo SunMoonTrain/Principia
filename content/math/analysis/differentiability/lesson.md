@@ -37,7 +37,9 @@ $$
 
 **定理 1**　$f$在$a$处可导，则$f$在$a$处连续。
 
+:::proof
 **证明**：$h\ne0$时$f(a+h)-f(a)=\frac{f(a+h)-f(a)}{h}\cdot h$。$h\to0$时右边第一个因子趋于$f'(a)$，第二个趋于$0$，由:term[极限的四则运算法则]{id="math.analysis.algebraic-limit-theorem"}（algebraic limit theorem），左边趋于$0$，即$\lim_{h\to0}f(a+h)=f(a)$。反过来不成立，$|x|$就是例子。
+:::
 
 ### 线性近似
 
@@ -46,7 +48,9 @@ $$
 ::anchor{id="thm-linear-approximation"}
 **定理 2**　$f$在$a$处可导，当且仅当有常数$A$和定义在$0$附近的函数$r(h)$，使$f(a+h)=f(a)+Ah+r(h)$，并且$\lim_{h\to0}\frac{r(h)}{h}=0$。这时$A=f'(a)$。$f(a)+Ah$叫作$f$在$a$处的:term[线性近似]{id="math.analysis.linear-approximation"}（linear approximation）。
 
+:::proof
 **证明**：若$f$在$a$处可导，取$A=f'(a)$，$r(h)=f(a+h)-f(a)-f'(a)h$，则$h\ne0$时$\frac{r(h)}{h}=\frac{f(a+h)-f(a)}{h}-f'(a)\to0$。反过来，若有这样的$A$和$r(h)$，则$\frac{f(a+h)-f(a)}{h}=A+\frac{r(h)}{h}\to A$，所以$f$在$a$处可导，$f'(a)=A$。
+:::
 
 为什么要这样写：它把「可导」说成「在$a$附近能用一次函数近似，误差比$h$高阶」，几何上就是「放大了看，曲线越来越像切线」。这个说法里没有除法，所以能推广到差商没有意义的地方，比如自变量是平面上的点（第 7 题）。微积分里的微分（differential）$\dd y=f'(x)\dd x$说的也是这件事，见[微分与线性近似](lesson:math.calculus.differentials)。
 
@@ -54,7 +58,9 @@ $$
 
 **定理 3**　$f$在$a$处可导，当且仅当有一个在$a$处:term[连续]{id="math.analysis.continuous-function"}的函数$\varphi$，使$a$附近的$x$都满足$f(x)-f(a)=\varphi(x)(x-a)$。这时$\varphi(a)=f'(a)$。
 
+:::proof
 **证明**：若$f$在$a$处可导，令$x\ne a$时$\varphi(x)=\frac{f(x)-f(a)}{x-a}$，$\varphi(a)=f'(a)$。等式对$x\ne a$成立，$x=a$时两边都是$0$；而$\lim_{x\to a}\varphi(x)=f'(a)=\varphi(a)$，这正是$\varphi$在$a$处连续。反过来，若有这样的$\varphi$，则$x\ne a$时$\frac{f(x)-f(a)}{x-a}=\varphi(x)$，由$\varphi$在$a$处连续，$x\to a$时它趋于$\varphi(a)$，所以$f'(a)=\varphi(a)$。
+:::
 
 $\varphi(x)$是从$(a,f(a))$到$(x,f(x))$的割线的斜率。定理 3 说：可导，就是这个斜率函数能在$a$处补上一个值，补完以后连续，补上的值就是$f'(a)$。$|x|$在$0$处的斜率函数在$x>0$时是$1$、$x<0$时是$-1$，在$0$处补什么值都不连续。
 
@@ -63,6 +69,7 @@ $\varphi(x)$是从$(a,f(a))$到$(x,f(x))$的割线的斜率。定理 3 说：可
 ::anchor{id="thm-chain-rule"}
 **定理 4**　设$g$在$a$处:term[可导]{id="math.analysis.differentiable-function"}，$f$在$b=g(a)$处可导，则复合函数$f\circ g$在$a$处可导，并且$(f\circ g)'(a)=f'(g(a))\,g'(a)$。这叫作:term[链式法则]{id="math.analysis.chain-rule"}。
 
+:::proof
 **证明**：由定理 3，有在$a$处:term[连续]{id="math.analysis.continuous-function"}的$\psi$和在$b$处连续的$\varphi$，使$g(x)-g(a)=\psi(x)(x-a)$，$f(y)-f(b)=\varphi(y)(y-b)$，并且$\psi(a)=g'(a)$，$\varphi(b)=f'(b)$。$g$在$a$处可导，由定理 1 也连续，所以$x$离$a$足够近时$g(x)$落在$b$附近，$f(g(x))$有定义。把$y=g(x)$代进第二个等式，再用第一个：
 
 $$
@@ -70,6 +77,7 @@ f(g(x))-f(g(a))=\varphi(g(x))\bigl(g(x)-g(a)\bigr)=\varphi(g(x))\,\psi(x)\,(x-a)
 $$
 
 $\varphi$在$g(a)$处连续、$g$在$a$处连续，由[连续函数的严格定义](lesson:math.analysis.continuity)的定理 2，$\varphi\circ g$在$a$处连续，再乘上在$a$处连续的$\psi$，乘积仍在$a$处连续。由定理 3，$f\circ g$在$a$处可导，导数是$\varphi(g(a))\,\psi(a)=f'(g(a))\,g'(a)$。
+:::
 
 为什么想到这么做：开头那个推导的毛病出在除以$g(x)-g(a)$。定理 3 把除法换成了乘法：$g(x)=g(a)$时，等式$f(g(x))-f(g(a))=\varphi(g(x))\cdot0$照样成立，用不着单独处理。这种情况确实会出现，例 2 里的$g(x)=x^2\sin\frac1x$在$0$附近有无穷多个点满足$g(x)=g(0)$。
 

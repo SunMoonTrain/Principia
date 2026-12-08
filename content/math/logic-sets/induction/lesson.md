@@ -29,7 +29,9 @@ status: reviewed
 ::anchor{id="thm-induction-start"}
 **定理**　设$n_0$是整数，$P(n)$是含有变量$n$的语句，$n$取不小于$n_0$的整数。若$P(n_0)$成立，并且对每个整数$k\ge n_0$，由$P(k)$能推出$P(k+1)$，则$P(n)$对所有整数$n\ge n_0$都成立。
 
+:::proof
 **证明**：对$m\in\N$，记$Q(m)$为「$P(n_0+m)$成立」。$Q(0)$就是$P(n_0)$，成立；对每个$m\in\N$，取$k=n_0+m\ge n_0$，由条件，$Q(m)$能推出$Q(m+1)$。由归纳原理，$Q(m)$对所有$m\in\N$成立，即$P(n)$对所有整数$n\ge n_0$成立。
+:::
 
 ::anchor{id="def-induction"}
 用归纳原理和上面的定理证明「$P(n)$对所有整数$n\ge n_0$成立」，这种方法叫作:term[数学归纳法]{id="math.logic-sets.mathematical-induction"}（mathematical induction）。它分两步：证明$P(n_0)$成立，叫作归纳奠基（base case）；对每个整数$k\ge n_0$，证明由$P(k)$能推出$P(k+1)$，叫作归纳递推（inductive step），其中假设成立的$P(k)$叫作:term[归纳假设]{id="math.logic-sets.induction-hypothesis"}（induction hypothesis）。
@@ -47,14 +49,18 @@ status: reviewed
 ::anchor{id="thm-strong-induction"}
 **定理（:term[强归纳法]{id="math.logic-sets.strong-induction"}，strong induction）**　设$n_0$是整数，$P(n)$是含有变量$n$的语句，$n$取不小于$n_0$的整数。若$P(n_0)$成立，并且对每个整数$k\ge n_0$，由「$n_0\le m\le k$时$P(m)$都成立」能推出$P(k+1)$，则$P(n)$对所有整数$n\ge n_0$都成立。用这个定理证明的方法叫作强归纳法，也叫第二数学归纳法，它的:term[归纳假设]{id="math.logic-sets.induction-hypothesis"}是$P(n_0)$、$P(n_0+1)$、…、$P(k)$都成立。
 
+:::proof
 **证明**：对整数$n\ge n_0$，记$Q(n)$为「$n_0\le m\le n$时$P(m)$都成立」。$Q(n_0)$就是$P(n_0)$，成立。若$Q(k)$成立，由条件，$P(k+1)$成立，连同$Q(k)$就是$Q(k+1)$。由:term[数学归纳法]{id="math.logic-sets.mathematical-induction"}，$Q(n)$对所有整数$n\ge n_0$成立，其中就有$P(n)$。
+:::
 
 归纳假设多了，递推更好证，所以叫「强」；可它是用普通的数学归纳法证出来的，能证的命题并不更多。边界情况：$k=n_0$时归纳假设只有$P(n_0)$，而$P(n_0)$本身前面没有数可用，只能单独证明，所以强归纳法也少不了奠基。
 
 ::anchor{id="thm-prime-product"}
 **定理**　每个大于$1$的整数都能写成素数的乘积。
 
+:::proof
 **证明**：用强归纳法，$n_0=2$。$2$是素数，本身就是一个乘积。设$2\le m\le k$时$m$都能写成素数的乘积，看$k+1$：它是素数时已经是；不是素数时，它有正因数$a$满足$1<a<k+1$，记$b=\frac{k+1}a$，则$b$也是整数且$1<b<k+1$。这样$a$、$b$都在$2$和$k$之间，由归纳假设，它们都能写成素数的乘积，乘起来就是$k+1=ab$的写法。
+:::
 
 ### 良序原理
 

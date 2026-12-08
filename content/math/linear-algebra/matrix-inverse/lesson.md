@@ -27,31 +27,41 @@ status: reviewed
 ::anchor{id="thm-invertible"}
 **可逆与方程组**　对$n$阶方阵$A$，下面几条等价：(1) $A$可逆；(2) 对每个$\vb b\in\R^n$，$A\vb x=\vb b$都有唯一解；(3) $A\vb x=\vb 0$只有零解（trivial solution）；(4) $A$的:term[简化行阶梯形]{id="math.linear-algebra.reduced-row-echelon-form"}（reduced row echelon form）是$I$。$A$可逆时，$A\vb x=\vb b$的唯一解是$\vb x=A^{-1}\vb b$。
 
+:::proof
 **证明思路**：(1) 推 (2)：$A(A^{-1}\vb b)=\vb b$，所以$A^{-1}\vb b$是解；任何解$\vb x$都满足$\vb x=A^{-1}(A\vb x)=A^{-1}\vb b$，所以唯一。(2)、(3)、(4) 等价，就是[线性方程组与高斯消元](lesson:math.linear-algebra.linear-systems#thm-square)里「方程个数等于未知数个数」那个定理：都说的是$A$的$n$列都有:term[主元]{id="math.linear-algebra.pivot"}（pivot）。(4) 推 (1) 由下面求逆的方法给出。
+:::
 
 ::anchor{id="thm-one-sided"}
 **一边成立就够**　设$A$、$B$都是$n$阶方阵，$AB=I$，那么$BA=I$，即$B=A^{-1}$。
 
+:::proof
 **证明思路**：若$B\vb x=\vb 0$，则$\vb x=(AB)\vb x=A(B\vb x)=\vb 0$，所以$B\vb x=\vb 0$只有零解，$B$满足 (3)。于是对每个$j$，$B\vb c_j=\vb e_j$都有唯一解，以$\vb c_j$为各列的矩阵$C$满足$BC=I$。由此$A=A(BC)=(AB)C=C$，所以$BA=BC=I$。检验一个矩阵是不是$A$的逆，只要乘一边。
+:::
 
 ### 用初等行变换求逆
 
 ::anchor{id="thm-gauss-jordan"}
 **求:term[逆矩阵]{id="math.linear-algebra.inverse-matrix"}**　对$n\times2n$矩阵$(A\mid I)$做:term[初等行变换]{id="math.linear-algebra.elementary-row-operation"}（elementary row operations）：如果左半边能化成$I$，右半边就化成了$A^{-1}$；如果左半边的:term[简化行阶梯形]{id="math.linear-algebra.reduced-row-echelon-form"}不是$I$，$A$不:term[可逆]{id="math.linear-algebra.invertible"}。
 
+:::proof
 **证明思路**：求$A^{-1}$的第$j$列，就是解方程组$A\vb x=\vb e_j$；$n$个方程组系数相同，消元的步骤也相同，可以把$n$个常数项列并排放在右边一起算。左半边化成$I$时，右边第$j$列就是$A\vb x=\vb e_j$的解，右半边$X$满足$AX=I$，由上面的定理$X=A^{-1}$。左半边化不成$I$时，有一列没有:term[主元]{id="math.linear-algebra.pivot"}，$A\vb x=\vb 0$有非零解，$A$不可逆。
+:::
 
 二阶矩阵可以直接写出逆矩阵。
 
 ::anchor{id="thm-two-by-two"}
 **二阶矩阵的逆**　设$A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$。$ad-bc\ne0$时$A$可逆，$A^{-1}=\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$；$ad-bc=0$时$A$不可逆。
 
+:::proof
 **证明思路**：直接相乘，$\begin{pmatrix}a&b\\c&d\end{pmatrix}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}=(ad-bc)I$，$ad-bc\ne0$时两边除以它即得，乘一边就够。$ad-bc=0$时，这个乘积是$O$；若$A$可逆，左乘$A^{-1}$得$\begin{pmatrix}d&-b\\-c&a\end{pmatrix}=O$，于是$A=O$，可$O$不可逆，矛盾。以后[行列式：有向面积与体积](lesson:math.linear-algebra.determinant)里讲的:term[行列式]{id="math.linear-algebra.determinant"}（determinant），对二阶矩阵正是这个$ad-bc$。
+:::
 
 ::anchor{id="thm-inverse-laws"}
 **逆矩阵的运算律**　设$A$、$B$是同阶的可逆矩阵，$c\ne0$：(1) $(A^{-1})^{-1}=A$；(2) $AB$可逆，$(AB)^{-1}=B^{-1}A^{-1}$；(3) $(cA)^{-1}=c^{-1}A^{-1}$。
 
+:::proof
 **证明思路**：每一条都只要乘一边验证，例如$(AB)(B^{-1}A^{-1})=A(BB^{-1})A^{-1}=AA^{-1}=I$。次序要倒过来：先穿袜子再穿鞋，脱的时候先脱鞋再脱袜子。
+:::
 
 ### 转置
 
@@ -63,7 +73,9 @@ status: reviewed
 ::anchor{id="thm-transpose-laws"}
 **转置的运算律**　(1) $(A+B)\T=A\T+B\T$，$(cA)\T=cA\T$；(2) $(AB)\T=B\T A\T$；(3) $A$:term[可逆]{id="math.linear-algebra.invertible"}时$A\T$也可逆，$(A\T)^{-1}=(A^{-1})\T$。
 
+:::proof
 **证明思路**：(1) 逐个位置看。(2) $(AB)\T$第$i$行第$j$列是$(AB)_{ji}=\sum_ka_{jk}b_{ki}$，而$B\T A\T$第$i$行第$j$列是$\sum_k(B\T)_{ik}(A\T)_{kj}=\sum_kb_{ki}a_{jk}$，两者相等，次序同样要倒过来。(3) 由 (2)，$A\T(A^{-1})\T=(A^{-1}A)\T=I\T=I$，再用「一边成立就够」。
+:::
 
 ## 几何图像
 

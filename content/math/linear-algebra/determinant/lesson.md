@@ -29,7 +29,9 @@ status: reviewed
 ::anchor{id="thm-signed-area"}
 **有向面积的公式**　$\vb a=(a_1,a_2)$、$\vb b=(b_1,b_2)$的有向面积是$D(\vb a,\vb b)=a_1b_2-a_2b_1$。
 
+:::proof
 **证明思路**：先由 (2)、(3)，$0=D(\vb e_1+\vb e_2,\vb e_1+\vb e_2)=D(\vb e_1,\vb e_2)+D(\vb e_2,\vb e_1)$，所以$D(\vb e_2,\vb e_1)=-1$。再把$\vb a=a_1\vb e_1+a_2\vb e_2$、$\vb b=b_1\vb e_1+b_2\vb e_2$代进去，用 (3) 拆成四项：$a_1b_1D(\vb e_1,\vb e_1)+a_1b_2D(\vb e_1,\vb e_2)+a_2b_1D(\vb e_2,\vb e_1)+a_2b_2D(\vb e_2,\vb e_2)=a_1b_2-a_2b_1$。只用了三条性质，所以满足这三条的函数只能是这个式子。
+:::
 
 ### 行列式
 
@@ -43,7 +45,9 @@ status: reviewed
 ::anchor{id="thm-det-unique"}
 **行列式由三条性质确定**　满足上面三条的函数只有一个；它按各列展开，是$n!$项的和，每一项从每一列、每一行各取一个数相乘，再配上正号或负号。
 
+:::proof
 **证明思路**：把每一列写成$\vb a_j=a_{1j}\vb e_1+\dots+a_{nj}\vb e_n$，用多重线性一列一列拆开，$\det A$成了许多项$a_{i_11}a_{i_22}\cdots a_{i_nn}\det(\vb e_{i_1},\dots,\vb e_{i_n})$的和。行号$i_1,\dots,i_n$有重复的项，有两列相同，是零；剩下的是$1,\dots,n$的各种排列（permutation），共$n!$项，$\det(\vb e_{i_1},\dots,\vb e_{i_n})$经若干次交换两列变成$\det I=1$，每交换一次变一次号，所以是$+1$或$-1$。可以证明（这里不证），这样配好符号的$n!$项之和确实满足三条，所以行列式存在而且唯一；具体怎样算，在[行列式的计算与性质](lesson:math.linear-algebra.determinant-properties)里讲。
+:::
 
 三阶时$3!=6$项，按定理展开得
 $$
@@ -56,7 +60,9 @@ $$
 ::anchor{id="thm-det-volume"}
 **:term[行列式]{id="math.linear-algebra.determinant"}是体积的放大倍数**　以$n$阶:term[方阵]{id="math.linear-algebra.square-matrix"}$A$的各列为棱的平行多面体（parallelotope，即$n$维的平行六面体），体积是$|\det A|$；:term[线性变换]{id="math.linear-algebra.linear-transformation"}（linear transformation）$\vb x\mapsto A\vb x$把任何区域的面积（$n=2$）、体积（$n=3$）都放大$|\det A|$倍。$\det A>0$时保持朝向，$\det A<0$时把朝向翻过来，$\det A=0$时把整个空间压扁。
 
+:::proof
 **证明思路**：这个变换把单位正方形（单位立方体）变成以$A\vb e_1,\dots,A\vb e_n$，也就是以$A$的各列为棱的平行多面体，体积从$1$变成$|\det A|$。网格里的每个小正方形（小立方体）都被变成平移过的同一形状，放大的倍数都一样；一个区域用越来越细的小格子去拼，它的面积、体积也就放大$|\det A|$倍。$n>3$时，就把$|\det A|$当作以各列为棱的平行多面体的体积，它在二维、三维和面积、体积一致，[重积分的换元与雅可比行列式](lesson:math.vector-calculus.change-of-variables)里也是这样用的。
+:::
 
 朝向的意思是：$\det A<0$的变换像照镜子，逆时针转的方向被变成顺时针转的方向；行列式为零时，各列落在一条直线（三维时是一个平面）里，平行多面体被压扁，体积为零。
 

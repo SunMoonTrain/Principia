@@ -35,7 +35,9 @@ status: reviewed
 ::anchor{id="thm-integral-inner-product"}
 **积分给出内积**　在$[a,b]$上连续的函数全体记作$C[a,b]$，它是一个向量空间。对$f,g\in C[a,b]$，$\langle f,g\rangle=\int_a^bf(x)g(x)\dd x$是$C[a,b]$上的内积。
 
+:::proof
 **证明思路**：(1)、(2) 来自积分的线性性质。(3)：$f^2\ge0$，所以$\int_a^bf^2\dd x\ge0$；若某个$f(x_0)\ne0$，由连续，在$x_0$附近的一小段上$f(x)^2>\frac12f(x_0)^2$，积分就大于$0$，所以积分为$0$时$f$处处为$0$。
+:::
 
 这里要求连续，是为了第 (3) 条：允许不连续的函数，只在一个点不为$0$的函数，平方的积分也是$0$。在$[-\pi,\pi]$上，$\langle\sin x,\cos x\rangle=\int_{-\pi}^{\pi}\sin x\cos x\dd x=0$，这两个函数:term[正交]{id="math.linear-algebra.orthogonal"}；$\langle\sin x,\sin x\rangle=\int_{-\pi}^{\pi}\sin^2x\dd x=\pi$。[傅里叶级数](lesson:math.analysis.fourier-series)里三角函数两两正交，说的正是这个内积。
 
@@ -49,19 +51,25 @@ status: reviewed
 ::anchor{id="thm-pythagorean"}
 **勾股定理（Pythagorean theorem）**　若$\vb u$与$\vb v$正交，则$\|\vb u+\vb v\|^2=\|\vb u\|^2+\|\vb v\|^2$。
 
+:::proof
 **证明思路**：$\|\vb u+\vb v\|^2=\langle\vb u+\vb v,\vb u+\vb v\rangle=\|\vb u\|^2+2\langle\vb u,\vb v\rangle+\|\vb v\|^2$，中间一项是$0$。
+:::
 
 ::anchor{id="thm-cauchy-schwarz"}
 **:term[柯西-施瓦茨不等式]{id="math.linear-algebra.cauchy-schwarz-inequality"}（Cauchy-Schwarz inequality）**　在内积空间里，$|\langle\vb u,\vb v\rangle|\le\|\vb u\|\,\|\vb v\|$，等号当且仅当$\vb u$、$\vb v$:term[线性相关]{id="math.linear-algebra.linearly-dependent"}（linearly dependent）时成立。
 
+:::proof
 **证明思路**：$\vb v=\vb 0$时两边都是$0$。$\vb v\ne\vb 0$时取$t=\frac{\langle\vb u,\vb v\rangle}{\|\vb v\|^2}$，$t\vb v$就是$\vb u$在$\vb v$上的:term[投影]{id="math.linear-algebra.projection"}，$\vb u-t\vb v$和$\vb v$正交，由勾股定理，$\|\vb u\|^2=\|\vb u-t\vb v\|^2+t^2\|\vb v\|^2\ge t^2\|\vb v\|^2=\frac{\langle\vb u,\vb v\rangle^2}{\|\vb v\|^2}$。等号成立，当且仅当$\vb u-t\vb v=\vb 0$，即$\vb u$是$\vb v$的倍数。
+:::
 
 用到$C[a,b]$上，这个不等式说$\bigl(\int_a^bfg\dd x\bigr)^2\le\int_a^bf^2\dd x\cdot\int_a^bg^2\dd x$，单看积分不容易想到（第 6 题用它）。它还说明$\vb u$、$\vb v$都不为$\vb 0$时，$\frac{\langle\vb u,\vb v\rangle}{\|\vb u\|\,\|\vb v\|}$在$-1$和$1$之间，所以可以照点积的办法规定:term[夹角]{id="math.linear-algebra.angle"}：$\cos\theta=\frac{\langle\vb u,\vb v\rangle}{\|\vb u\|\,\|\vb v\|}$，$0\le\theta\le\pi$。
 
 ::anchor{id="thm-triangle"}
 **三角不等式（triangle inequality）**　在内积空间里，$\|\vb u+\vb v\|\le\|\vb u\|+\|\vb v\|$：两个向量之和的长度，不超过各自长度之和。
 
+:::proof
 **证明思路**：$\|\vb u+\vb v\|^2=\|\vb u\|^2+2\langle\vb u,\vb v\rangle+\|\vb v\|^2\le\|\vb u\|^2+2\|\vb u\|\,\|\vb v\|+\|\vb v\|^2=\bigl(\|\vb u\|+\|\vb v\|\bigr)^2$，中间一步用的是柯西-施瓦茨不等式。
+:::
 
 ## 几何图像
 

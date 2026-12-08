@@ -74,7 +74,9 @@ $\{1,2\}$的元素都在$\{1,2,3\}$里，$\{1\}$和$\{2\}$却不是这样。
 ::anchor{id="thm-set-equality"}
 **定理**　$A=B$当且仅当$A\subseteq B$且$B\subseteq A$。
 
+:::proof
 **证明**：$A=B$时两者元素相同，自然互相包含。反过来，互相包含时，属于其中一个的元素都属于另一个，两者元素相同，即$A=B$。
+:::
 
 所以证两个集合相等，就证互相包含：任取$x\in A$，推出$x\in B$；再反过来，见例 1。
 
@@ -102,7 +104,9 @@ $\{1,2\}$的元素都在$\{1,2,3\}$里，$\{1\}$和$\{2\}$却不是这样。
 ::anchor{id="thm-empty-subset"}
 **定理**　对任何集合$A$，$\varnothing\subseteq A$；空集只有一个。
 
+:::proof
 **证明**：$\varnothing\subseteq A$即$\forall x\in\varnothing,\ x\in A$。取值范围里没有元素，找不到反例（counterexample），照[全称量词与存在量词](lesson:math.logic-sets.quantifiers#def-universal)里的定义为真；读成「若$x\in\varnothing$，则$x\in A$」也一样，条件永远不成立，照:term[蕴含]{id="math.logic-sets.implication"}（implication）的定义为真。若$E_1$、$E_2$都是空集，则$E_1\subseteq E_2$且$E_2\subseteq E_1$，所以$E_1=E_2$。
+:::
 
 同样，「$\varnothing$的每个元素都……」不管后面说什么都为真：数学分析说每个实数都是空集的:term[上界]{id="math.analysis.upper-bound"}（upper bound），道理就在这里。
 
@@ -118,7 +122,9 @@ $\{1,2\}$的元素都在$\{1,2,3\}$里，$\{1\}$和$\{2\}$却不是这样。
 ::anchor{id="thm-subset-count"}
 **定理**　有$n$个元素的集合恰有$2^n$个子集。
 
+:::proof
 **证明**：造一个子集，就是对每个元素决定放还是不放；每个元素两种选法，由乘法原理（multiplication principle）共$2^n$种。不同的选法给出不同的子集，每个子集也由一种选法得到：放进它含有的元素。所以子集恰有$2^n$个。
+:::
 
 ## 几何图像
 

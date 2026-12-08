@@ -23,14 +23,18 @@ status: reviewed
 
 **引理 1**　设$f$在$[a,b]$上:term[可积]{id="math.analysis.riemann-integral"}，并且$m\le f(x)\le M$对所有$x$成立，则$m(b-a)\le\int_a^bf\le M(b-a)$。
 
+:::proof
 **证明**：取最粗的:term[分割]{id="math.analysis.partition"}（partition）$P=\{a,b\}$。$f$的:term[下确界]{id="math.analysis.infimum"}（infimum，inf）不小于$m$，:term[上确界]{id="math.analysis.supremum"}（supremum，sup）不大于$M$，所以$m(b-a)\le L(f,P)\le\int_a^bf\le U(f,P)\le M(b-a)$。
+:::
 
 ::anchor{id="thm-additivity"}
 **引理 2**　设$a<c<b$，$f$在$[a,b]$上:term[可积]{id="math.analysis.riemann-integral"}，则$f$在$[a,c]$和$[c,b]$上都可积，并且$\int_a^bf=\int_a^cf+\int_c^bf$。这叫作积分的区间可加性（additivity）。
 
+:::proof
 **证明**：任给$\varepsilon>0$，由:term[可积准则]{id="math.analysis.integrability-criterion"}（Riemann's criterion），有$[a,b]$的分割$P$使$U(f,P)-L(f,P)<\varepsilon$。添上分点$c$得到它的:term[加细]{id="math.analysis.refinement"}（refinement）$P^*$，差仍小于$\varepsilon$。$P^*$在$[a,c]$、$[c,b]$上的部分记作$P_1$、$P_2$，则$U(f,P^*)-L(f,P^*)=\bigl[U(f,P_1)-L(f,P_1)\bigr]+\bigl[U(f,P_2)-L(f,P_2)\bigr]$，两个方括号都不小于$0$，所以各自小于$\varepsilon$，$f$在两段上都可积。
 
 再看积分的值：$\int_a^bf$夹在$L(f,P^*)=L(f,P_1)+L(f,P_2)$和$U(f,P^*)=U(f,P_1)+U(f,P_2)$之间，$\int_a^cf+\int_c^bf$也夹在这两个数之间，所以两者相差小于$\varepsilon$。$\varepsilon$是任意的，所以两者相等。
+:::
 
 ::anchor{id="def-reversed-limits"}
 约定$\int_a^af=0$；$a>b$时，$\int_a^bf=-\int_b^af$。
@@ -46,11 +50,14 @@ status: reviewed
 
 **定理 1**　设$f$在$[a,b]$上:term[可积]{id="math.analysis.riemann-integral"}，$|f|\le K$，则对$[a,b]$里的$x$、$y$都有$|F(y)-F(x)|\le K|y-x|$。特别地，$F$在$[a,b]$上:term[连续]{id="math.analysis.continuous-function"}。
 
+:::proof
 **证明**：设$x<y$。由引理 2，$F(y)-F(x)=\int_x^yf$；由引理 1（$m=-K$，$M=K$），$-K(y-x)\le\int_x^yf\le K(y-x)$。
+:::
 
 ::anchor{id="thm-ftc"}
 **定理 2**　设$f$在$[a,b]$上:term[可积]{id="math.analysis.riemann-integral"}，在$x_0\in[a,b]$处:term[连续]{id="math.analysis.continuous-function"}，则$F$在$x_0$处:term[可导]{id="math.analysis.differentiable-function"}（端点处是单侧导数，one-sided derivative），并且$F'(x_0)=f(x_0)$。这叫作:term[微积分基本定理]{id="math.analysis.fundamental-theorem-of-calculus"}（fundamental theorem of calculus）。
 
+:::proof
 **证明**：任给$\varepsilon>0$，由$f$在$x_0$处连续，有$\delta>0$，使$|t-x_0|<\delta$时$f(x_0)-\varepsilon<f(t)<f(x_0)+\varepsilon$。设$0<h<\delta$，由引理 2，$F(x_0+h)-F(x_0)=\int_{x_0}^{x_0+h}f$；在$[x_0,x_0+h]$上用引理 1，得$\bigl(f(x_0)-\varepsilon\bigr)h\le F(x_0+h)-F(x_0)\le\bigl(f(x_0)+\varepsilon\bigr)h$，即
 
 $$
@@ -58,6 +65,7 @@ $$
 $$
 
 $-\delta<h<0$时，$F(x_0)-F(x_0+h)=\int_{x_0+h}^{x_0}f$，同样得到这个不等式。$\varepsilon$是任意的，所以差商（difference quotient）趋于$f(x_0)$。
+:::
 
 为什么想到这么做：$F(x_0+h)-F(x_0)$是$x_0$到$x_0+h$之间的一条细带的面积，宽$h$，高在$f$的:term[上确界]{id="math.analysis.supremum"}和:term[下确界]{id="math.analysis.infimum"}之间。$f$在$x_0$处连续，带子上的函数值都贴近$f(x_0)$，面积除以宽度，就贴近$f(x_0)$。连续只用在$x_0$这一点：$f$在别处怎么跳都不影响结论。
 
@@ -68,6 +76,7 @@ $f$在$[a,b]$上连续时，$F$处处可导，$F'=f$：闭区间上的:term[连�
 ::anchor{id="thm-newton-leibniz"}
 **定理 3**　设$F$在$[a,b]$上:term[可导]{id="math.analysis.differentiable-function"}（端点处是单侧导数），并且$f=F'$在$[a,b]$上:term[可积]{id="math.analysis.riemann-integral"}，则$\int_a^bf(x)\dd x=F(b)-F(a)$。这叫作:term[牛顿-莱布尼茨公式]{id="math.analysis.newton-leibniz-formula"}（Newton-Leibniz formula）。
 
+:::proof
 **证明**：任取$[a,b]$的:term[分割]{id="math.analysis.partition"}$P$。在每一段$[x_{i-1},x_i]$上，$F$可导，也就:term[连续]{id="math.analysis.continuous-function"}，由:term[拉格朗日中值定理]{id="math.analysis.mean-value-theorem"}（mean value theorem），有$\xi_i\in(x_{i-1},x_i)$使$F(x_i)-F(x_{i-1})=f(\xi_i)\Delta x_i$。把各段加起来，
 
 $$
@@ -75,6 +84,7 @@ F(b)-F(a)=\sum_{i=1}^n\bigl[F(x_i)-F(x_{i-1})\bigr]=\sum_{i=1}^nf(\xi_i)\Delta x
 $$
 
 右边每一项都夹在$m_i\Delta x_i$和$M_i\Delta x_i$之间，所以$L(f,P)\le F(b)-F(a)\le U(f,P)$。这对每个分割都成立，所以$F(b)-F(a)$不小于下积分（lower integral）、不大于上积分（upper integral）；$f$可积，两者都等于$\int_a^bf$，于是$\int_a^bf=F(b)-F(a)$。
+:::
 
 为什么想到这么做：中值定理在每一段上挑出一个点$\xi_i$，让$F(b)-F(a)$恰好等于一个黎曼和（Riemann sum）。任何分割都能这样做，而可积函数的黎曼和只能逼近一个数，那就是积分。证明里没用到$f$连续，只用到两条：$F$在每一点都可导，$F'$可积。
 

@@ -39,6 +39,7 @@ $$
 ::anchor{id="thm-addition-lemma"}
 **定理**　对所有$m,n\in\N$，$0+n=n$，$(m+1)+n=(m+n)+1$。
 
+:::proof
 **证明**：都对$n$归纳。前一条：$0+0=0$；设$0+n=n$，则$0+(n+1)=(0+n)+1=n+1$。后一条：$n=0$时两边都是$m+1$；设$n$时成立，则
 
 $$
@@ -49,12 +50,14 @@ $$
 $$
 
 第二个等号用:term[归纳假设]{id="math.logic-sets.induction-hypothesis"}，其余两个都是加法的定义。
+:::
 
 这样左边也有了着落：左边的数加$1$，和也加$1$。
 
 ::anchor{id="thm-addition-laws"}
 **定理（加法的结合律、交换律）**　对所有$m,n,k\in\N$，$(m+n)+k=m+(n+k)$，$m+n=n+m$。
 
+:::proof
 **证明**：结合律取定$m$、$n$，对$k$归纳。$k=0$时两边都是$m+n$；设$k$时成立，则
 
 $$
@@ -71,13 +74,16 @@ $$
 $$
 m+(n+1)=(m+n)+1=(n+m)+1=(n+1)+m.
 $$
+:::
 
 为什么挑这两个变量来归纳：加法的:term[递归定义]{id="math.logic-sets.recursive-definition"}（recursive definition）管的是右边的数，归纳的变量出现在右边，定义才用得上；别的字母先取定，归纳时不动。
 
 ::anchor{id="thm-cancellation"}
 **定理（加法的:term[消去律]{id="math.logic-sets.cancellation-law"}，cancellation law）**　对所有$m,n,k\in\N$，若$m+k=n+k$，则$m=n$。
 
+:::proof
 **证明**：取定$m$、$n$，对$k$归纳。$k=0$时就是$m=n$。设$k$时成立；若$m+(k+1)=n+(k+1)$，即$(m+k)+1=(n+k)+1$，两个数的后继相同，由[皮亚诺公理与递归定义](lesson:math.logic-sets.peano-axioms#def-peano-axioms)的公理 (4)，$m+k=n+k$，再由归纳假设，$m=n$。
+:::
 
 为什么起名：自然数里没有减法，「两边同时减去$k$」就由它代替；由交换律，$k$写在左边也能消去。边界情况：少了公理 (4) 就不成立。那一节缺 (4) 的反例（counterexample）$\{0,1,2\}$里，$S(1)=S(2)=2$，照定义的两条也能加，结合律、交换律都成立，可$1+1=2=2+1$，$1$消不掉。
 
@@ -102,6 +108,7 @@ $4\cdot3$是$3$个$4$相加：从$0$起每次加$4$，加三次，依次是$4$�
 ::anchor{id="thm-distributive"}
 **定理（乘法对加法的分配律）**　对所有$m,n,k\in\N$，$m(n+k)=mn+mk$。
 
+:::proof
 **证明**：取定$m$、$n$，对$k$归纳。$k=0$时两边都是$mn$。设$k$时成立，则
 
 $$
@@ -112,6 +119,7 @@ m(n+(k+1))&=m((n+k)+1)=m(n+k)+m\\
 $$
 
 依次用了加法的定义、乘法的定义、:term[归纳假设]{id="math.logic-sets.induction-hypothesis"}、加法的结合律、乘法的定义。
+:::
 
 乘法也满足交换律$mn=nm$（用例 2 的两个等式）、结合律$(mn)k=m(nk)$（用分配律），证明见第 5 题；由交换律，$(n+k)m=nm+km$也成立。$0$却不能消去：$2\cdot0=3\cdot0$，可$2\ne3$。
 

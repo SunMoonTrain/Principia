@@ -29,7 +29,9 @@ status: reviewed
 ::anchor{id="thm-polar"}
 **极坐标下的:term[二重积分]{id="math.vector-calculus.double-integral"}（double integral）**　设区域$D$在极坐标下是$\alpha\le\theta\le\beta$、$g_1(\theta)\le r\le g_2(\theta)$，其中$0\le\beta-\alpha\le2\pi$，$g_1$、$g_2$:term[连续]{id="math.vector-calculus.continuous"}（continuous），$0\le g_1\le g_2$；$f$在$D$上连续，则$\iint_Df\,\dd A=\int_\alpha^\beta\int_{g_1(\theta)}^{g_2(\theta)}f(r\cos\theta,r\sin\theta)\,r\,\dd r\dd\theta$。
 
+:::proof
 **证明思路**：用一族同心圆和过原点的射线把$D$分成小的极坐标矩形，在每一块里取$r$的中点$\bar r$、任意一个$\theta$，黎曼和（Riemann sum）$\sum f(\bar r\cos\theta,\bar r\sin\theta)\,\bar r\,\Delta r\Delta\theta$里$\bar r\Delta r\Delta\theta$正是这一块的面积。$f$连续时，小块越分越细，黎曼和照样趋于$\iint_Df\,\dd A$（这里不证）。另一方面，它又是右边那个:term[累次积分]{id="math.vector-calculus.iterated-integral"}（iterated integral）对$(r,\theta)$的黎曼和。
+:::
 
 为什么多出一个$r$：直角坐标的小块是$\Delta x\times\Delta y$，处处一样大；极坐标的小块沿圆周方向的边长是$r\Delta\theta$，不是$\Delta\theta$。被积函数和区域都绕原点对称时，换成极坐标常常能把二重积分拆成两个一元积分的乘积。
 
@@ -41,7 +43,9 @@ status: reviewed
 ::anchor{id="thm-gaussian"}
 **:term[高斯积分]{id="math.vector-calculus.gaussian-integral"}（Gaussian integral）**　$\int_{-\infty}^{\infty}e^{-x^2}\dd x=\sqrt\pi$。
 
+:::proof
 **证明**：记$I(R)=\int_{-R}^Re^{-x^2}\dd x$。在正方形上，被积函数$e^{-x^2-y^2}=e^{-x^2}e^{-y^2}$可以拆开，$\iint_{S_R}e^{-x^2-y^2}\dd A=I(R)^2$。在圆盘上换成极坐标，$\iint_{D_R}e^{-x^2-y^2}\dd A=\int_0^{2\pi}\int_0^Re^{-r^2}r\,\dd r\dd\theta=\pi\bigl(1-e^{-R^2}\bigr)$。被积函数为正，$D_R\subset S_R\subset D_{\sqrt2R}$，所以$\pi\bigl(1-e^{-R^2}\bigr)\le I(R)^2\le\pi\bigl(1-e^{-2R^2}\bigr)$；令$R\to\infty$，夹逼得$I(R)^2\to\pi$，而$I(R)>0$，所以$\int_{-\infty}^{\infty}e^{-x^2}\dd x=\sqrt\pi$（这个反常积分（improper integral）收敛：$|x|\ge1$时$e^{-x^2}\le e^{-|x|}$，由比较判别法（comparison test））。
+:::
 
 为什么要绕到二维：$e^{-x^2}$没有初等函数表示的原函数，一元的办法算不出它；平方以后变成平面上的积分，换到极坐标多出的因子$r$正好是$e^{-r^2}$的导数的一部分，$\int e^{-r^2}r\,\dd r=-\frac12e^{-r^2}$就积得出来了。只看第一象限也一样：正方形$[0,R]^2$和四分之一圆盘互相夹住，得$\int_0^\infty e^{-x^2}\dd x=\frac{\sqrt\pi}2$。
 

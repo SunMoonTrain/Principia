@@ -34,7 +34,9 @@ status: reviewed
 ::anchor{id="thm-row-rule"}
 **按行计算**　$A\vb x$的第$i$个分量，是$A$的第$i$行与$\vb x$的分量对应相乘再相加：$(A\vb x)_i=a_{i1}x_1+a_{i2}x_2+\dots+a_{in}x_n$；并且$A(\vb x+\vb y)=A\vb x+A\vb y$，$A(c\vb x)=c(A\vb x)$。
 
+:::proof
 **证明思路**：$x_1\vb a_1+\dots+x_n\vb a_n$的第$i$个分量是$x_1a_{i1}+\dots+x_na_{in}$，正是第$i$行与$\vb x$对应相乘再相加。后两个等式逐行由数的运算律得到。所以第$i$个方程的左边，正是$A\vb x$的第$i$个分量。
+:::
 
 按列看，$A\vb x$是各列的组合，适合想它是什么；按行看，每个分量是一行与$\vb x$对应相乘再相加，适合动手算。学过[点积、长度与夹角](lesson:math.linear-algebra.dot-product)的话，这正是第$i$行与$\vb x$的:term[点积]{id="math.linear-algebra.dot-product"}（dot product）。
 
@@ -48,7 +50,9 @@ status: reviewed
 ::anchor{id="thm-product-laws"}
 **矩阵乘法的运算律**　在乘积有定义时：(1) $(AB)C=A(BC)$；(2) $A(B+C)=AB+AC$，$(A+B)C=AC+BC$；(3) $c(AB)=(cA)B=A(cB)$。
 
+:::proof
 **证明思路**：(1) 比较第$j$列：左边是$(AB)\vb c_j$，右边是$A(B\vb c_j)$，由$AB$的定义两者相等。(2)、(3) 用按行计算的公式，逐个位置都是数的运算律。乘法一般不能交换次序：$AB$和$BA$可能一个有定义、一个没有，都有定义时也常常不相等（例 2）。
+:::
 
 ### 对角矩阵与单位矩阵
 

@@ -29,7 +29,9 @@ status: reviewed
 ::anchor{id="thm-green"}
 **:term[格林公式]{id="math.vector-calculus.greens-theorem"}（Green's theorem）**　$D$是平面上的有界区域，边界$\partial D$取:term[正向]{id="math.vector-calculus.positive-orientation"}，$P$、$Q$在$D$和它的边界上有:term[连续]{id="math.vector-calculus.continuous"}（continuous）的:term[偏导数]{id="math.vector-calculus.partial-derivative"}（partial derivative），则$\oint_{\partial D}P\,\dd x+Q\,\dd y=\iint_D\bigl(Q_x-P_y\bigr)\dd A$。
 
+:::proof
 **证明思路**：先看$D=\{a\le x\le b,\ g_1(x)\le y\le g_2(x)\}$这样的区域。$\iint_D P_y\,\dd A=\int_a^b\bigl[P(x,g_2(x))-P(x,g_1(x))\bigr]\dd x$；而沿正向的边界，$\oint P\,\dd x$在下边界从左往右走、上边界从右往左走，竖边上$\dd x=0$，所以正好是$-\iint_DP_y\,\dd A$。区域也能写成$\{c\le y\le d,\ h_1(y)\le x\le h_2(y)\}$时，同理$\oint Q\,\dd y=\iint_DQ_x\,\dd A$；一般的区域切成这样的几块，切口上的两条边方向相反，:term[曲线积分]{id="math.vector-calculus.line-integral"}（line integral）抵消（第 5 题是矩形的情形）。
+:::
 
 为什么是这个式子：$Q_x-P_y$是平面上的:term[旋度]{id="math.vector-calculus.curl"}，量的是当地小块转得多快。把$D$切成小方块，每个小方块的:term[环量]{id="math.vector-calculus.circulation"}约是$(Q_x-P_y)\Delta A$；相邻两块共用的边被走了两次、方向相反，加起来只剩外面的边界。所以「沿边界的环量」等于「区域里各处的旋度加起来」；这也说明平面旋度（scalar curl）正是单位面积上的环量（第 7 题）。
 
@@ -40,7 +42,9 @@ status: reviewed
 ::anchor{id="thm-green-flux"}
 **通量形式**　条件同上，$\oint_{\partial D}\bigl(P\,\dd y-Q\,\dd x\bigr)=\iint_D\bigl(P_x+Q_y\bigr)\dd A$。左边是$\oint_{\partial D}\vb F\cdot\vb n\,\dd s$，$\vb n$是指向区域外面的单位法向量（unit normal vector）；它量的是单位时间穿过边界往外流的量，也就是$\vb F$穿过$\partial D$的:term[通量]{id="math.vector-calculus.flux"}（flux）。
 
+:::proof
 **证明**：对$(-Q,P)$用:term[格林公式]{id="math.vector-calculus.greens-theorem"}：$\oint-Q\,\dd x+P\,\dd y=\iint\bigl(P_x-(-Q_y)\bigr)\dd A$，就是上式。沿:term[正向]{id="math.vector-calculus.positive-orientation"}走，:term[单位切向量]{id="math.vector-calculus.unit-tangent-vector"}（unit tangent vector）是$\vb T=\frac{(\dd x,\dd y)}{\dd s}$，把它顺时针转$90°$得到朝外的$\vb n=\frac{(\dd y,-\dd x)}{\dd s}$，所以$\vb F\cdot\vb n\,\dd s=P\,\dd y-Q\,\dd x$。
+:::
 
 为什么重要：$P_x+Q_y$是:term[散度]{id="math.vector-calculus.divergence"}，是当地往外冒的强度。通量形式说：从边界流出的总量，等于区域里各处冒出的量之和；没有源的地方，流进多少就流出多少。一元的:term[分部积分]{id="math.calculus.integration-by-parts"}（integration by parts）把导数从一个因子挪到另一个因子上，平面上靠的正是这个形式：取$P=fg_1$、$Q=fg_2$，按一元的乘积求导法则展开$P_x+Q_y$，边界上$f=0$时得$\iint_D(f_xg_1+f_yg_2)\dd A=-\iint_Df\bigl((g_1)_x+(g_2)_y\bigr)\dd A$。
 

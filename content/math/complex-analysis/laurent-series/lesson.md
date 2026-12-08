@@ -36,7 +36,9 @@ $|z|>1$时$\bigl|\frac1z\bigr|<1$，同样用等比级数，得$\frac1{z(1-z)}=-
 ::anchor{id="thm-laurent-convergence"}
 **定理**　设洛朗级数$\sum_{n=-\infty}^{\infty}a_n(z-a)^n$在:term[圆环]{id="math.complex-analysis.annulus"}$r<|z-a|<R$里处处收敛。则它在圆环里绝对收敛（absolute convergence），和在圆环上:term[全纯]{id="math.complex-analysis.holomorphic-function"}。$r<\rho_1<\rho_2<R$时，非负次幂的部分在$|z-a|\le\rho_2$上、负次幂的部分在$|z-a|\ge\rho_1$上都一致收敛（uniform convergence），所以沿$\rho_1\le|z-a|\le\rho_2$里的分段光滑（piecewise smooth）曲线$C$，乘上$C$上的连续函数以后可以逐项积分。
 
+:::proof
 **证明**：非负次幂的部分是在圆环里处处收敛的幂级数，由[复幂级数](lesson:math.complex-analysis.complex-power-series#thm-disc-of-convergence)一节的定理，收敛半径（radius of convergence）不小于$R$（否则圆环里比收敛半径更远的点处它发散）；负次幂的部分是$\frac1{z-a}$的幂级数，同理收敛半径不小于$\frac1r$（$r=0$时是$+\infty$）。由[逐项求导的定理](lesson:math.complex-analysis.complex-power-series#thm-termwise-complex)和复合函数的[求导法则](lesson:math.complex-analysis.complex-derivative#thm-derivative-rules)，两部分的和都全纯。$|z-a|\le\rho_2$时，余项（remainder）的:term[模]{id="math.complex-analysis.modulus"}不超过和$z$无关、趋于$0$的$\sum_{n>N}|a_n|\rho_2^n$，负次幂的部分同理；再用 :term[ML 不等式]{id="math.complex-analysis.ml-inequality"}（ML inequality）估计积分之差，就能逐项积分。
+:::
 
 为什么有用：幂级数在圆盘里收敛，洛朗级数在圆环里收敛；下面求系数、证唯一性，以后的[留数定理](lesson:math.complex-analysis.residue-theorem)一节，都要沿圆环里的曲线逐项积分。边界情况：一般只能保证离开边界的地方一致收敛，$\sum_{n\ge0}z^n$在$|z|<1$里处处收敛，余项$\frac{z^{N+1}}{1-z}$却在$z\to1$时模趋于$+\infty$。
 
@@ -45,6 +47,7 @@ $|z|>1$时$\bigl|\frac1z\bigr|<1$，同样用等比级数，得$\frac1{z(1-z)}=-
 ::anchor{id="thm-laurent"}
 **定理**　设$f$在:term[圆环]{id="math.complex-analysis.annulus"}$r<|z-a|<R$上:term[全纯]{id="math.complex-analysis.holomorphic-function"}。则在这个圆环里$f(z)=\sum_{n=-\infty}^{\infty}a_n(z-a)^n$，其中$a_n=\frac1{2\pi i}\oint_{C_\rho}\frac{f(\zeta)}{(\zeta-a)^{n+1}}\,\dd\zeta$，$n$取一切整数，$C_\rho$是逆时针的圆周$|\zeta-a|=\rho$，$r<\rho<R$，$a_n$和$\rho$的取法无关。这样的展开是唯一的，它叫作$f$在这个圆环里的:term[洛朗级数]{id="math.complex-analysis.laurent-series"}。
 
+:::proof
 **证明**：[柯西积分公式](lesson:math.complex-analysis.cauchy-integral-formula)一节的定理都要$f$在曲线围成的整块上全纯，套不上圆环，所以先证两圈的积分表示。固定圆环里的$z$，取$r<\rho_1<|z-a|<\rho_2<R$；令$g(\zeta)=\frac{f(\zeta)-f(z)}{\zeta-z}$（$\zeta\ne z$），$g(z)=f'(z)$，它在圆环上连续、除$z$外全纯，由[高阶导数与莫雷拉定理](lesson:math.complex-analysis.higher-derivatives#thm-morera)一节的结论，在圆环上全纯。由[变形积分路径](lesson:math.complex-analysis.cauchy-theorem#thm-deformation)（$g'$[自动连续](lesson:math.complex-analysis.higher-derivatives#thm-derivative-continuous)），$\oint_{C_{\rho_2}}g\,\dd\zeta=\oint_{C_{\rho_1}}g\,\dd\zeta$；$z$在$C_{\rho_2}$里面、在$C_{\rho_1}$外面，$\oint_{C_{\rho_2}}\frac{\dd\zeta}{\zeta-z}=2\pi i$，$\oint_{C_{\rho_1}}\frac{\dd\zeta}{\zeta-z}=0$（两个都见[变形积分路径](lesson:math.complex-analysis.cauchy-theorem#thm-deformation)后面的说明），所以
 
 $$
@@ -60,6 +63,7 @@ $$
 乘以$\frac{f(\zeta)}{2\pi i}$、沿$C_{\rho_1}$积分，$(z-a)^{-k}$的系数正是按$C_{\rho_1}$算的$a_{-k}$。设$C_{\rho_1}$上$|f|\le M$，由 :term[ML 不等式]{id="math.complex-analysis.ml-inequality"}，余项的积分不超过$\frac{M\rho_1}{|z-a|-\rho_1}\bigl(\frac{\rho_1}{|z-a|}\bigr)^N$，趋于$0$，所以第二项等于$\sum_{k\ge1}a_{-k}(z-a)^{-k}$。
 
 最后，$\frac{f(\zeta)}{(\zeta-a)^{n+1}}$在圆环上全纯，由变形积分路径，沿任意两个$C_\rho$的积分相等（同[柯西积分定理](lesson:math.complex-analysis.cauchy-theorem)一节第 5 题（1）），所以两组系数都可以改按同一个$C_\rho$算。唯一性：圆环里若$f(\zeta)=\sum_nb_n(\zeta-a)^n$，乘以$\frac{(\zeta-a)^{-k-1}}{2\pi i}$沿$C_\rho$逐项积分（[收敛的定理](lesson:math.complex-analysis.laurent-series#thm-laurent-convergence)），由[一个最重要的例子](lesson:math.complex-analysis.contour-integrals#thm-power-integral)，只剩$n=k$的一项，得$b_k=a_k$。
+:::
 
 为什么有用：有了唯一性，就能像[全纯函数的幂级数展开](lesson:math.complex-analysis.power-series)一节误区 3 那样，借已知的级数凑出洛朗级数（例 1、例 2）。$n=-1$时系数公式是$\oint_{C_\rho}f\,\dd\zeta=2\pi ia_{-1}$，绕一圈的积分只由一个系数决定，以后[留数定理](lesson:math.complex-analysis.residue-theorem)一节专门讲它。边界情况：$f$在整个$|z-a|<R$上全纯时，$n<0$的被积函数（integrand）也全纯，积分是$0$，洛朗级数就是泰勒级数。
 

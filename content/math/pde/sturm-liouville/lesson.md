@@ -40,6 +40,7 @@ $-y''=\lambda y$两端为零时，:term[特征函数]{id="math.pde.eigenfunction
 ::anchor{id="thm-weighted-bessel"}
 **定理 2（贝塞尔不等式，Bessel's inequality）**　设$f$、$y_n$、$c_n$同上面的定义。$\sum_{n=1}^\infty c_n^2\|y_n\|_w^2$收敛，和不超过$\|f\|_w^2$（$\|f\|_w=\sqrt{\langle f,f\rangle_w}$）。
 
+:::proof
 **证明**：照[正交补与正交投影](lesson:math.linear-algebra.orthogonal-projection)第 7 题，内积换成带权的：不同的$y_n$按权$w$正交（orthogonal），$\langle f,y_n\rangle_w=c_n\|y_n\|_w^2$，展开得
 
 $$
@@ -47,6 +48,7 @@ $$
 $$
 
 $N$任意，各项不小于零，部分和递增、有上界（upper bound），所以收敛。
+:::
 
 ### 完备
 
@@ -82,6 +84,7 @@ $$
 ::anchor{id="thm-rayleigh-minimum"}
 **定理 4**　条件同定理 1。设$y$的二阶导数连续，满足两端的条件，不恒为零，$c_n$是它的系数，则$R[y]=\frac{\sum_{n=1}^\infty\lambda_nc_n^2\|y_n\|_w^2}{\sum_{n=1}^\infty c_n^2\|y_n\|_w^2}\ge\lambda_1$，等号只在$y$是$y_1$的常数倍时成立。如果$y$和$y_1,\dots,y_k$都按权$w$正交，则$R[y]\ge\lambda_{k+1}$，$y_{k+1}$取到它。
 
+:::proof
 **证明**：$F=\frac{-(p\,y')'+q\,y}w$连续，$R$的分子是$\langle F,y\rangle_w$。由[斯图姆-刘维尔问题](lesson:math.pde.sturm-liouville-problems#thm-symmetric)的定理 1，
 
 $$
@@ -91,6 +94,7 @@ $$
 记$S_N=\sum_{n=1}^Nc_ny_n$，于是$\langle F,S_N\rangle_w=\sum_{n=1}^N\lambda_nc_n^2\|y_n\|_w^2$。由柯西-施瓦茨不等式（Cauchy-Schwarz inequality）和定理 3，$|\langle F,y-S_N\rangle_w|\le\|F\|_w\|y-S_N\|_w\to0$，所以$\langle F,y\rangle_w=\sum_{n=1}^\infty\lambda_nc_n^2\|y_n\|_w^2$；分母用定理 3 的等式。
 
 $\lambda_n\ge\lambda_1$给出不等式；$n\ge2$时$\lambda_n>\lambda_1$，取等号要$c_2=c_3=\cdots=0$，这时$\|y-c_1y_1\|_w=0$，$y=c_1y_1$。后半句里$c_1=\dots=c_k=0$，同理。
+:::
 
 $R[y]$是各个$\lambda_n$按$c_n^2\|y_n\|_w^2$加权的平均，正是$\frac{\vb x\cdot A\vb x}{\vb x\cdot\vb x}=\frac{\sum\lambda_ic_i^2}{\sum c_i^2}$的函数版本。[瑞利商与特征值的变分刻画](lesson:math.calculus-of-variations.rayleigh-quotient)留下的两处由此得出：带系数时最小值取得到，是$\lambda_1$；两端为零、$p=w=1$、$q=0$时，和$\sin\frac{\pi x}L$正交的函数里最小值是$\lambda_2=\frac{4\pi^2}{L^2}$。所以满足条件的试探函数（trial function）给出$\lambda_1$的上界；那里的容许函数（admissible function）只要求导数连续，结论照样成立，证明见第 5 题。
 

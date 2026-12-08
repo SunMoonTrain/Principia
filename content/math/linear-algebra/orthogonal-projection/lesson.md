@@ -36,7 +36,9 @@ status: reviewed
 ::anchor{id="thm-projection-exists"}
 **投影的存在和求法**　设$W$是:term[有限维]{id="math.linear-algebra.finite-dimensional"}（finite-dimensional）的子空间，$\vb w_1,\dots,\vb w_k$是它的一组:term[基]{id="math.linear-algebra.basis"}（basis）。则$\operatorname{proj}_W\vb v=c_1\vb w_1+\dots+c_k\vb w_k$存在，系数由方程组$\sum_{j=1}^kc_j\langle\vb w_j,\vb w_i\rangle=\langle\vb v,\vb w_i\rangle$（$i=1,\dots,k$）唯一确定；若这组基两两:term[正交]{id="math.linear-algebra.orthogonal"}，$c_i=\frac{\langle\vb v,\vb w_i\rangle}{\langle\vb w_i,\vb w_i\rangle}$。
 
+:::proof
 **证明思路**：$\vb v-\sum c_j\vb w_j$和每个$\vb w_i$正交，展开正是这个方程组，有$k$个方程、$k$个未知数。它对应的:term[齐次线性方程组]{id="math.linear-algebra.homogeneous-system"}（homogeneous linear system）只有零解（trivial solution）：若$\sum_jc_j\langle\vb w_j,\vb w_i\rangle=0$对每个$i$成立，令$\vb u=\sum c_j\vb w_j$，则$\langle\vb u,\vb u\rangle=\sum_ic_i\langle\vb u,\vb w_i\rangle=0$，$\vb u=\vb 0$，由:term[线性无关]{id="math.linear-algebra.linearly-independent"}（linearly independent）各$c_j=0$。所以化成:term[行阶梯形]{id="math.linear-algebra.row-echelon-form"}（row echelon form）后每一列都有:term[主元]{id="math.linear-algebra.pivot"}（pivot），原方程组恰有一个解；基两两正交时，第$i$个方程只剩$c_i\langle\vb w_i,\vb w_i\rangle=\langle\vb v,\vb w_i\rangle$。
+:::
 
 两两正交的基最方便：投影就是分别投到每个基向量上，再加起来（例 1 的基不正交，就要解方程组）。这个定理只要求$W$有限维，$V$可以是无限维（infinite-dimensional）的，例如$C[a,b]$：向一个有限维的函数子空间投影，照样存在。
 
@@ -45,7 +47,9 @@ status: reviewed
 ::anchor{id="thm-best-approximation"}
 **:term[正交投影]{id="math.linear-algebra.orthogonal-projection"}离得最近**　设$\vb p=\operatorname{proj}_W\vb v$。对$W$中每个$\vb w$，都有$\|\vb v-\vb w\|\ge\|\vb v-\vb p\|$，等号只在$\vb w=\vb p$时成立。
 
+:::proof
 **证明思路**：$\vb v-\vb w=(\vb v-\vb p)+(\vb p-\vb w)$，后一项在$W$里，和前一项:term[正交]{id="math.linear-algebra.orthogonal"}。由[勾股定理](lesson:math.linear-algebra.inner-product-spaces#thm-pythagorean)，$\|\vb v-\vb w\|^2=\|\vb v-\vb p\|^2+\|\vb p-\vb w\|^2\ge\|\vb v-\vb p\|^2$，等号只在$\vb p-\vb w=\vb 0$时成立。
+:::
 
 所以$\|\vb v-\operatorname{proj}_W\vb v\|$就是$\vb v$到$W$的距离。在$C[a,b]$里，:term[范数]{id="math.linear-algebra.norm"}（norm）的平方是$\int_a^b(f-g)^2\dd x$，正交投影是在$W$里找平方误差的积分最小的函数（例 2）。[贝塞尔不等式与帕塞瓦尔等式](lesson:math.analysis.parseval)里，:term[傅里叶级数]{id="math.analysis.fourier-series"}（Fourier series）的:term[部分和]{id="math.calculus.partial-sum"}（partial sum）是平方平均意义下最好的三角多项式（trigonometric polynomial），用的正是这个定理。
 
@@ -59,7 +63,9 @@ status: reviewed
 ::anchor{id="thm-orthogonal-decomposition"}
 **:term[正交分解]{id="math.linear-algebra.orthogonal-decomposition"}（orthogonal decomposition）**　$W$是:term[内积空间]{id="math.linear-algebra.inner-product-space"}$V$的:term[有限维]{id="math.linear-algebra.finite-dimensional"}子空间时，$V=W\oplus W^\perp$。$V$也有限维时，$\dim W+\dim W^\perp=\dim V$，并且$(W^\perp)^\perp=W$。
 
+:::proof
 **证明思路**：每个$\vb v$都能写成$\operatorname{proj}_W\vb v+(\vb v-\operatorname{proj}_W\vb v)$，而$W\cap W^\perp=\{\vb 0\}$，所以分法唯一。把$W$的一组:term[基]{id="math.linear-algebra.basis"}和$W^\perp$的一组基合起来，就是$V$的一组基，:term[维数]{id="math.linear-algebra.dimension"}（dimension）相加（第 5 题）；$(W^\perp)^\perp$的证明也在第 5 题。
+:::
 
 ## 几何图像
 

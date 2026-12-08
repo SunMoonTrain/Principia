@@ -29,7 +29,9 @@ ${(\Pow(X),\subseteq)}$里，$X$包含它的每个:term[子集]{id="math.logic-s
 ::anchor{id="thm-greatest-unique"}
 **定理**　偏序集的子集$S$至多有一个最大元，也至多有一个最小元。
 
+:::proof
 **证明**：设$g_1$、$g_2$都是最大元，则$g_1\preceq g_2$，$g_2\preceq g_1$，由:term[反对称性]{id="math.logic-sets.antisymmetric"}（antisymmetry），$g_1=g_2$。最小元倒过来就是。
+:::
 
 把序倒过来，规定$a\preceq'b$当且仅当$b\preceq a$：三条性质照样成立，$\preceq'$也是:term[偏序]{id="math.logic-sets.partial-order"}（partial order），它的最大元就是原来的最小元。所以下面的结论把序倒过来也都成立，有的只叙述一半，证明都只写一半。
 
@@ -45,16 +47,20 @@ $2$到$10$按整除，$6$到$10$在里面的倍数都只有自己：没有一个
 ::anchor{id="thm-greatest-maximal"}
 **定理**　设$S$是偏序集的子集。(1) 若$S$有最大元$g$，则$g$是$S$的唯一的极大元。(2) 若$S$是:term[链]{id="math.logic-sets.chain"}（chain），则$S$的极大元就是最大元。
 
+:::proof
 **证明**：(1) 设$x\in S$，$g\preceq x$；又有$x\preceq g$，由:term[反对称性]{id="math.logic-sets.antisymmetric"}$x=g$，所以$g$极大。若$m$也极大，由$m\preceq g$得$g=m$。(2) 设$m$极大，任取$x\in S$，$m$与$x$可比：或者$x\preceq m$，或者$m\preceq x$而$x=m$，总有$x\preceq m$。
+:::
 
 由 (1)，有两个极大元就没有最大元；由 (2)，在:term[全序集]{id="math.logic-sets.total-order"}（totally ordered set）里两者是一回事，实数按$\le$就是这样。
 
 ::anchor{id="thm-finite-maximal"}
 **定理**　非空的有限偏序集一定有极大元，也一定有极小元。
 
+:::proof
 **证明**：对元素个数归纳，只证极大元。只有一个元素时，它就极大。设有$n$个元素的都有极大元，$P$有$n+1$个元素：去掉一个元素$a$，由:term[归纳假设]{id="math.logic-sets.induction-hypothesis"}（induction hypothesis），剩下的有极大元$m$。
 
 若$m\prec a$，则$a$极大：设$a\preceq x$而$x\ne a$，则$x$在剩下的里，由:term[传递性]{id="math.logic-sets.transitive"}（transitivity）$m\preceq x$，于是$x=m$，$a\preceq m$，连同$m\preceq a$，由反对称性$a=m$，矛盾。若$m\prec a$不成立，则$m$极大：$m\preceq x$时$x$不会是$a$，只能在剩下的里，所以$x=m$。
+:::
 
 有限时，唯一的极大元就是最大元，证明见第 5 题。无限的不一定有极大元，如${(\N,\le)}$；:term[佐恩引理]{id="math.logic-sets.zorn-lemma"}（Zorn's lemma）给出一个保证有的条件，见[选择公理与佐恩引理](lesson:math.logic-sets.axiom-of-choice)。
 
@@ -77,7 +83,9 @@ ${(\Pow(X),\subseteq)}$里$\sup\{A,B\}=A\cup B$：它包含$A$、$B$，而包含
 ::anchor{id="thm-max-sup"}
 **定理**　设$S$是偏序集的子集。若$S$有最大元，则$\sup S=\max S$。
 
+:::proof
 **证明**：$\max S$是$S$的上界；它属于$S$，所以每个上界$u$都满足$\max S\preceq u$。
+:::
 
 有上确界不一定有最大元：${(\R,\le)}$里，$[0,1)$的上确界是$1$，却没有最大元。${(\R,\le)}$里的这几个概念，就是[实数的完备性](lesson:math.analysis.completeness)里的:term[上界]{id="math.analysis.upper-bound"}、:term[上确界]{id="math.analysis.supremum"}、:term[最大元]{id="math.analysis.maximum"}（maximum），那里上界、下界写作$M$、$m$；${(\Q,\le)}$里的$\{x\in\Q:x^2<2\}$有上界而没有上确界，也见那一节。
 

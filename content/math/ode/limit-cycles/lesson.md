@@ -34,7 +34,9 @@ status: reviewed
 ::anchor{id="thm-poincare-bendixson"}
 **:term[庞加莱-本迪克松定理]{id="math.ode.poincare-bendixson-theorem"}（Poincaré-Bendixson theorem）**　设平面方程组$\vb x'=\vb f(\vb x)$的$\vb f$有连续的偏导数（partial derivative），$R$是平面上的有界闭区域，里面没有:term[平衡点]{id="math.ode.equilibrium-point"}。如果有一条:term[轨线]{id="math.ode.trajectory"}从某个时刻起一直留在$R$里，那么$R$里有一条:term[闭轨]{id="math.ode.closed-orbit"}：这条轨线本身是闭轨，或者随$t\to+\infty$盘旋着趋近一条闭轨。
 
+:::proof
 **证明思路**：这里不证。关键是平面上的轨线不能相交：一条轨线被关在有界的区域里，又不能停在平衡点上，只能越绕越贴近自己走过的路，最后贴到一条闭曲线上。三维时轨线可以从旁边绕过去，定理不再成立，见以后的[混沌初步](lesson:math.ode.chaos)。
+:::
 
 ::anchor{id="def-trapping-region"}
 如果从区域$R$的边界上出发的轨线都进入$R$（边界上$\vb f$指向$R$的里面），从$R$里出发的轨线就再也出不去，这样的$R$叫作:term[捕获区域]{id="math.ode.trapping-region"}（trapping region）。

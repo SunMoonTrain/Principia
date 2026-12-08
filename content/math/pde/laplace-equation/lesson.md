@@ -44,6 +44,7 @@ $x^2-y^2$满足$u_{xx}+u_{yy}=0$。空间里$\frac1r$（$r=|\vb r|\ne0$）也类
 ::anchor{id="thm-mean-value"}
 **定理 1（:term[平均值性质]{id="math.pde.mean-value-property"}，mean value property）**　设$u$在$V$里调和，$B_a(\vb r_0)$是以$\vb r_0$为球心、$a$为半径的球，连同球面$\partial B_a(\vb r_0)$都在$V$里。则球心的值等于球面上的平均值，$u(\vb r_0)=\frac1{4\pi a^2}\oint_{\partial B_a(\vb r_0)}u\,\dd a$；平面上换成圆周，$u(\vb r_0)=\frac1{2\pi a}\oint u\,\dd s$。
 
+:::proof
 **证明思路**：记$m(\rho)$是$u$在球面$\partial B_\rho(\vb r_0)$上的平均值。球面上的点写成$\vb r_0+\rho\vb n$（$|\vb n|=1$），面积放大$\rho^2$倍，所以$m(\rho)=\frac1{4\pi}\oint_{|\vb n|=1}u(\vb r_0+\rho\vb n)\,\dd a$。$u$的偏导数（partial derivative）连续，对$\rho$求导可以移进积分号（区间上的情形见[含参变量积分](lesson:math.analysis.parameter-integrals#thm-leibniz-rule)，球面上同理），由链式法则（chain rule），被积函数（integrand）变成$\nabla u\cdot\vb n$。$\vb n$正是球面的外法向（outward normal），由散度定理（divergence theorem）
 
 $$
@@ -51,6 +52,7 @@ m'(\rho)=\frac1{4\pi\rho^2}\oint_{\partial B_\rho(\vb r_0)}\nabla u\cdot\dd\vb a
 $$
 
 所以$m$在$0<\rho\le a$上不变，$\rho\to0$时它趋于$u(\vb r_0)$。平面上用[格林公式](lesson:math.vector-calculus.greens-theorem#thm-green-flux)（Green's theorem）的通量（flux）形式。
+:::
 
 $\Delta u\ne0$时这个式子也有用：$\rho$很小时$m'(\rho)\approx\frac\rho3\Delta u(\vb r_0)$，球面上的平均值约是$u(\vb r_0)+\frac{\rho^2}6\Delta u(\vb r_0)$。
 
@@ -63,14 +65,18 @@ $x^2-y^2$在圆盘$x^2+y^2\le1$上的最大值$1$、最小值$-1$都在圆周上
 ::anchor{id="thm-maximum-principle"}
 **定理 2（:term[极值原理]{id="math.pde.maximum-principle"}，maximum principle）**　设$V$（平面上是$D$）有界，$u$在$V$连同边界上连续、在$V$里调和，则$u$在$V$连同边界上的最大值和最小值都能在$\partial V$上取到。
 
+:::proof
 **证明思路**：由[最值定理](lesson:math.vector-calculus.multivariable-limits#thm-extreme-value)（extreme value theorem，空间里同理），$u$取到最大值$M$。设在$V$里的$P$取到，$d$是$P$到$\partial V$的距离，$\rho<d$时球$B_\rho(P)$连同球面都在$V$里，球面上$u\le M$而平均值是$M$；连续的$M-u\ge0$平均为$0$，只能处处为$0$。所以$B_d(P)$里处处$u=M$，由连续性，$\partial V$上离$P$最近的点处也是$M$。最小值看$-u$。
+:::
 
 取$V$为小球，说的就是[没有坑、没有包](lesson:math.vector-calculus.vector-identities#def-harmonic)。铁板最热、最冷的地方都能在四周找到；最大、最小都管，叫极值原理。电磁学[波导](lesson:physics.electromagnetism.waveguides#thm-no-tem)一节用的是平面的情形。边界情况：$V$要有界，半空间里$u=z$在边界上是$0$，里面却无界。
 
 ::anchor{id="thm-strong-maximum"}
 **定理 3（强极值原理，strong maximum principle）**　设$V$（平面上是$D$）里任意两点都能用落在$V$里的折线连起来，$u$在$V$里调和，并在$V$里某一点取到最大值或最小值，则$u$在$V$里是常数。
 
+:::proof
 **证明思路**：设最大值$M$在$P$取到（最小值看$-u$），用折线把它和$V$里任一点$Q$连起来。折线上的点到$\partial V$的距离连续变化、处处为正，由[最值定理](lesson:math.calculus.closed-interval-properties#thm-extreme-value)不小于某个$d_0>0$（没有边界时任取）。取$a<d_0$，沿折线取$P=P_0,P_1,\dots,P_N=Q$，相邻两点相距小于$a$（几何图像）。照定理 2 的论证，$B_a(P_0)$里处处$u=M$，$P_1$在里面，$u(P_1)=M$，一个球接一个球推到$u(Q)=M$。
+:::
 
 边界情况：$V$是两个分开的球时，$u$在一个里是$0$、在另一个里是$1$，处处调和，取到最大值却不是常数。
 
@@ -79,7 +85,9 @@ $x^2-y^2$在圆盘$x^2+y^2\le1$上的最大值$1$、最小值$-1$都在圆周上
 ::anchor{id="thm-dirichlet-unique"}
 **定理 4**　设$V$（平面上是$D$）有界，$u_1$、$u_2$是同一个$f$、边界值分别为$g_1$、$g_2$的:term[狄利克雷问题]{id="math.pde.dirichlet-problem"}的解。则$V$里处处$|u_1-u_2|\le\max_{\partial V}|g_1-g_2|$；特别地，解至多一个。
 
+:::proof
 **证明**：由:term[叠加原理]{id="math.pde.superposition-principle"}（superposition principle），$w=u_1-u_2$在$V$里满足$\Delta w=0$，连同边界连续，$\partial V$上$w=g_1-g_2$。由定理 2，$w$的最值都能在$\partial V$上取到，所以$|w|\le\max_{\partial V}|g_1-g_2|$；$g_1=g_2$时$w=0$。
+:::
 
 四周的温度定了，里面的也就定了；猜出一个满足方程和边界值的函数，它就是解（电磁学[唯一性定理与镜像法](lesson:physics.electromagnetism.images-uniqueness)靠的就是它）。边界值改一点，解处处只改那么一点（见[适定性](lesson:math.pde.well-posedness)）。解存不存在是另一回事，这里不证。
 

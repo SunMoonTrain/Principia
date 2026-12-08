@@ -27,13 +27,16 @@ status: reviewed
 ::anchor{id="thm-exp-series"}
 **定理**　对每个复数$z$，级数$\sum_{n=0}^\infty\frac{z^n}{n!}$收敛。
 
+:::proof
 **证明**：$\bigl|\frac{z^n}{n!}\bigr|=\frac{|z|^n}{n!}$，而$\sum\frac{|z|^n}{n!}$是$e^x$的泰勒级数在$x=|z|$处的值，收敛（见[泰勒级数](lesson:math.calculus.taylor-series#thm-exp-sin-cos-series)）。由上面的说明，原级数收敛。
+:::
 
 ### 欧拉公式
 
 ::anchor{id="thm-euler"}
 **定理（:term[欧拉公式]{id="math.complex-analysis.euler-formula"}，Euler's formula）**　对每个实数$\theta$，$\sum_{n=0}^\infty\frac{(i\theta)^n}{n!}=\cos\theta+i\sin\theta$。
 
+:::proof
 **证明**：$i$的乘方四个一循环，$i^{2k}=(-1)^k$，$i^{2k+1}=(-1)^ki$。所以这个级数前$2m+2$项的和是
 
 $$
@@ -41,6 +44,7 @@ $$
 $$
 
 :term[实部]{id="math.complex-analysis.real-part"}、:term[虚部]{id="math.complex-analysis.imaginary-part"}正是$\cos\theta$、$\sin\theta$的麦克劳林多项式（Maclaurin polynomial）。由[泰勒级数](lesson:math.calculus.taylor-series#thm-exp-sin-cos-series)，$m\to\infty$时它们分别趋于$\cos\theta$和$\sin\theta$。级数收敛，部分和趋于它的和，前$2m+2$项的那些部分和也趋于同一个和，所以和是$\cos\theta+i\sin\theta$。
+:::
 
 为什么重要：$e^x=\sum\frac{x^n}{n!}$本来只对实数$x$成立；把同一个级数用到$x=i\theta$上，得到的正是[复数与复平面](lesson:math.complex-analysis.complex-numbers#def-exponential-form)里记作$e^{i\theta}$的那个数。所以那个记号不只是乘法法则凑巧一样，它就是$e^x$的级数在虚数处的值。取$\theta=\pi$得$e^{i\pi}+1=0$，把$0$、$1$、$i$、$\pi$、$e$连在了一起。边界情况：公式里的$\theta$是实数；$\theta$是:term[复数]{id="math.complex-analysis.complex-number"}时，右边的$\cos\theta$、$\sin\theta$还没有定义，要到[复变函数与映射](lesson:math.complex-analysis.complex-functions)里用复指数来定义。
 
@@ -54,6 +58,7 @@ $$
 ::anchor{id="thm-exp-addition"}
 **定理**　对任意复数$z$、$w$，$e^{z+w}=e^ze^w$。特别地，$e^{z+2\pi i}=e^z$；$e^z=1$当且仅当$z=2k\pi i$，$k$是整数。
 
+:::proof
 **证明**：设$z=x+iy$，$w=u+iv$。由实数的指数法则和$e^{iy}e^{iv}=e^{i(y+v)}$（[乘法是旋转加伸缩](lesson:math.complex-analysis.complex-numbers#thm-multiplication)），
 
 $$
@@ -61,6 +66,7 @@ e^{z+w}=e^{x+u}e^{i(y+v)}=e^xe^u\,e^{iy}e^{iv}=e^ze^w.
 $$
 
 $e^{2\pi i}=\cos2\pi+i\sin2\pi=1$，取$w=2\pi i$即得周期性。$e^z=1$时$|e^z|=e^x=1$，所以$x=0$，而$\cos y+i\sin y=1$要求$y$是$2\pi$的整数倍；反过来显然。
+:::
 
 为什么有用：指数法则把乘法变成加法，$e^{-z}=\frac1{e^z}$，$(e^z)^n=e^{nz}$（$n$是整数）；特别地$(e^{i\theta})^n=e^{in\theta}$，求复数的:term[$n$次方根]{id="math.complex-analysis.nth-root"}（nth root）就靠它，见[复数的$n$次方根](lesson:math.complex-analysis.complex-roots)。边界情况：$e^z=e^w$只能推出$z-w=2k\pi i$，推不出$z=w$；实数里$e^x$是一一对应的，复数里不是。
 
@@ -74,6 +80,7 @@ $e^{2\pi i}=\cos2\pi+i\sin2\pi=1$，取$w=2\pi i$即得周期性。$e^z=1$时$|e
 ::anchor{id="thm-exp-derivative"}
 **定理**　设$\lambda$是复数，则$(e^{\lambda t})'=\lambda e^{\lambda t}$；$\lambda\ne0$时，$\int_a^be^{\lambda t}\dd t=\frac{e^{\lambda b}-e^{\lambda a}}\lambda$。
 
+:::proof
 **证明**：设$\lambda=\alpha+i\beta$，则$e^{\lambda t}=e^{\alpha t}\cos\beta t+ie^{\alpha t}\sin\beta t$。实部、虚部分别求导，
 
 $$
@@ -84,6 +91,7 @@ $$
 $$
 
 另一方面，把$\lambda e^{\lambda t}=(\alpha+i\beta)e^{\alpha t}(\cos\beta t+i\sin\beta t)$展开，实部、虚部和上面两行相同。积分：$\frac{e^{\lambda t}}\lambda$的导数是$e^{\lambda t}$，用牛顿-莱布尼茨公式即得。
+:::
 
 为什么有用：:term[常微分方程]{id="math.ode.ode"}里试$y=e^{\lambda x}$时，复数$\lambda$也照样代：$(e^{\lambda x})''=\lambda^2e^{\lambda x}$，于是$y''+ay'+by=(\lambda^2+a\lambda+b)e^{\lambda x}$，见[常系数齐次线性方程](lesson:math.ode.constant-coefficients)。积分公式给出$\int_0^{2\pi}e^{int}\dd t=0$（$n$是非零整数），以后算:term[复积分]{id="math.complex-analysis.contour-integral"}（contour integral）常用。边界情况：$g(t)=e^{it}$满足$g(2\pi)=g(0)$，导数$ie^{it}$的:term[模]{id="math.complex-analysis.modulus"}却处处是$1$，没有哪一点导数为$0$：拉格朗日中值定理（mean value theorem）不能照搬到复值函数上。
 

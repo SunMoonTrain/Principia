@@ -22,7 +22,9 @@ status: reviewed
 ::anchor{id="thm-taylor"}
 **二阶的:term[多元泰勒公式]{id="math.vector-calculus.taylor-formula"}（Taylor's formula）**　设$f$在$(a,b)$附近有:term[连续]{id="math.vector-calculus.continuous"}（continuous）的:term[二阶偏导数]{id="math.vector-calculus.second-partial-derivative"}（second-order partial derivative），则$f(a+h,b+k)=f(a,b)+f_xh+f_yk+\frac12\bigl(f_{xx}h^2+2f_{xy}hk+f_{yy}k^2\bigr)+r(h,k)$，其中各:term[偏导数]{id="math.vector-calculus.partial-derivative"}都在$(a,b)$处取值，并且$(h,k)\to(0,0)$时$\frac{r(h,k)}{h^2+k^2}\to0$。
 
+:::proof
 **证明思路**：把$f$限制在线段上，令$g(t)=f(a+th,b+tk)$。由:term[链式法则]{id="math.vector-calculus.chain-rule"}（chain rule），$g'(t)=f_xh+f_yk$，再用一次得$g''(t)=f_{xx}h^2+2f_{xy}hk+f_{yy}k^2$，偏导数在$(a+th,b+tk)$处取值，两个混合项由:term[施瓦茨定理]{id="math.vector-calculus.schwarz-theorem"}（Schwarz's theorem）合并成$2f_{xy}hk$。令$\varphi(t)=g(t)-g(0)-g'(0)t-\frac12g''(0)t^2$，$\varphi(0)=\varphi'(0)=0$，对$\varphi$、$\varphi'$各用一次微分中值定理（mean value theorem，见[微分中值定理](lesson:math.calculus.mean-value-theorem)），得$r=\varphi(1)=\varphi''(\theta)\theta_1$，$0<\theta<\theta_1<1$；而$\varphi''(\theta)=g''(\theta)-g''(0)$，二阶偏导数连续，它比$h^2+k^2$小得多。
+:::
 
 为什么是这个样子：沿线段看，就是一元的泰勒公式$g(1)\approx g(0)+g'(0)+\frac12g''(0)$（见[泰勒公式](lesson:math.calculus.taylor-polynomial)）。一次项是:term[全微分]{id="math.vector-calculus.total-differential"}（total differential），二次项是$h$、$k$的二次式，三个系数是三个二阶偏导数。$n$元函数同样有$f(\vb a+\vb h)=f(\vb a)+\sum_i\pdv{f}{x_i}(\vb a)h_i+\frac12\sum_{i,j}\frac{\partial^2f}{\partial x_i\,\partial x_j}(\vb a)h_ih_j+r$，$\frac{r}{|\vb h|^2}\to0$。
 
@@ -48,7 +50,9 @@ $f$的:term[二阶偏导数]{id="math.vector-calculus.second-partial-derivative"
 ::anchor{id="thm-hessian-min"}
 **:term[黑塞矩阵]{id="math.vector-calculus.hessian-matrix"}与极小**　设$f$在$\vb a$附近有:term[连续]{id="math.vector-calculus.continuous"}的:term[二阶偏导数]{id="math.vector-calculus.second-partial-derivative"}，$\vb a$是:term[驻点]{id="math.vector-calculus.stationary-point"}，并且有常数$m>0$，使对所有$\vb h$都有$\sum_{i,j}H_{ij}h_ih_j\ge m|\vb h|^2$（$H_{ij}$在$\vb a$处取值），则$\vb a$是$f$的严格局部极小点：$\vb a$附近的其他点处都有$f>f(\vb a)$。
 
+:::proof
 **证明思路**：由二阶泰勒公式，$f(\vb a+\vb h)-f(\vb a)=\frac12\sum_{i,j}H_{ij}h_ih_j+r\ge\frac m2|\vb h|^2-|r|$。$\frac{r}{|\vb h|^2}\to0$，所以$|\vb h|$足够小时$|r|<\frac m4|\vb h|^2$，于是差值大于$\frac m4|\vb h|^2>0$。
+:::
 
 二元时，若$f_{xx}>0$、$f_{xx}f_{yy}-f_{xy}^2>0$（在$\vb a$处取值），这样的$m$就存在（证明见第 5 题）。关于主对角线对称、并且对所有$\vb h\ne\vb0$都有$\sum_{i,j}H_{ij}h_ih_j>0$的矩阵，就是线性代数里的:term[正定]{id="math.linear-algebra.positive-definite"}（positive definite）矩阵，正定的矩阵总有这样的$m$（见[二次型与正定矩阵](lesson:math.linear-algebra.quadratic-forms)），所以常说「驻点处黑塞矩阵正定，就是严格局部极小」。把$f$换成$-f$得到极大的条件；$f_{xx}f_{yy}-f_{xy}^2<0$时二次项沿一些方向为正、沿另一些方向为负，驻点是鞍点，完整的判别留到[多元函数的极值](lesson:math.vector-calculus.extrema)。
 

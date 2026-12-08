@@ -22,7 +22,9 @@ status: reviewed
 ::anchor{id="thm-complex-abel"}
 **定理**　设$a$、$z_1$、$a_n$都是:term[复数]{id="math.complex-analysis.complex-number"}，$z_1\ne a$，并且数列$\{a_n(z_1-a)^n\}$有界，比如$\sum a_n(z_1-a)^n$收敛。则对满足$|z-a|<|z_1-a|$的每个$z$，$\sum a_n(z-a)^n$绝对收敛（absolute convergence）。这是复数版的阿贝尔引理（Abel's lemma）。
 
+:::proof
 **证明**：设$|a_n(z_1-a)^n|\le M$。记$q=\frac{|z-a|}{|z_1-a|}<1$，则$|a_n(z-a)^n|=|a_n(z_1-a)^n|q^n\le Mq^n$。由比较判别法（comparison test），$\sum|a_n(z-a)^n|$收敛；各项取:term[模]{id="math.complex-analysis.modulus"}（modulus）以后收敛的:term[复数项级数]{id="math.complex-analysis.complex-series"}（complex series）一定收敛（见[欧拉公式与复指数](lesson:math.complex-analysis.complex-exponential#def-complex-series)）。
+:::
 
 ::anchor{id="def-disc-of-convergence"}
 对复系数的幂级数$\sum a_n(z-a)^n$，取实幂级数$\sum|a_n|x^n$的收敛半径（radius of convergence）$R$（$0\le R\le+\infty$），圆盘$\{z:|z-a|<R\}$叫作它的:term[收敛圆盘]{id="math.complex-analysis.disc-of-convergence"}（disc of convergence），$R$也叫这个复幂级数的收敛半径。
@@ -32,13 +34,16 @@ status: reviewed
 ::anchor{id="thm-disc-of-convergence"}
 **定理**　设$R$是$\sum a_n(z-a)^n$的收敛半径。$|z-a|<R$时级数绝对收敛，$|z-a|>R$时级数发散。
 
+:::proof
 **证明**：$|z-a|<R$时，由实幂级数收敛半径的定义，有使$\sum|a_n|x_1^n$收敛的$x_1>|z-a|$，再由[阿贝尔引理](lesson:math.analysis.power-series-theory#thm-abel-lemma)，$\sum|a_n||z-a|^n$收敛，即原级数绝对收敛。$|z-a|>R$时，假如原级数收敛，取$r$满足$R<r<|z-a|$，由上面的定理（把$z_1$取成这个$z$，把$z$取成$a+r$），$\sum|a_n|r^n$收敛，和$r>R$矛盾。
+:::
 
 ### 逐项求导
 
 ::anchor{id="thm-termwise-complex"}
 **定理**　设$\sum a_n(z-a)^n$的收敛半径$R>0$，和函数是$f(z)$。则$f$在:term[收敛圆盘]{id="math.complex-analysis.disc-of-convergence"}里:term[全纯]{id="math.complex-analysis.holomorphic-function"}（holomorphic），$f'(z)=\sum_{n\ge1}na_n(z-a)^{n-1}$，右边的收敛半径也是$R$。
 
+:::proof
 **证明**：不妨设$a=0$。由[逐项求导的定理](lesson:math.analysis.power-series-theory#thm-termwise)的（1），实级数$\sum n|a_n|x^{n-1}$、$\sum n(n-1)|a_n|x^{n-2}$的收敛半径都是$R$，所以右边级数的收敛半径是$R$。取定$|z|<R$，再取$r$满足$|z|<r<R$。$0<|h|\le r-|z|$时，由二项式定理，
 
 $$
@@ -52,6 +57,7 @@ $$
 $$
 
 右边的级数收敛，$h\to0$时整个式子趋于$0$。
+:::
 
 为什么有用：幂级数在收敛圆盘里不光可导，导数还是幂级数，可以一直求下去：$f$无穷次可导，逐项求导$k$次再令$z=a$，得$f^{(k)}(a)=k!\,a_k$。所以系数由和函数决定：两个幂级数在$a$附近的和函数相同，系数就相同。边界情况：逐项求导可能让圆周上的收敛性变坏，$\sum\frac{z^n}{n^2}$在$|z|=1$上处处收敛，求导以后的$\sum\frac{z^{n-1}}n$在$z=1$处发散。
 
@@ -60,7 +66,9 @@ $$
 ::anchor{id="thm-exp-power-series"}
 **定理**　对一切:term[复数]{id="math.complex-analysis.complex-number"}$z$，$e^z=\sum_{n=0}^\infty\frac{z^n}{n!}$。
 
+:::proof
 **证明**：记右边为$E(z)$。它对每个$z$绝对收敛（见[欧拉公式与复指数](lesson:math.complex-analysis.complex-exponential#thm-exp-series)），收敛半径是$+\infty$；由上面的定理，$E$处处:term[全纯]{id="math.complex-analysis.holomorphic-function"}，$E'(z)=\sum_{n\ge1}\frac{z^{n-1}}{(n-1)!}=E(z)$。令$g(z)=E(z)e^{-z}$，则$g'(z)=E(z)e^{-z}-E(z)e^{-z}=0$。对任一$z$，$\varphi(t)=g(tz)$（$0\le t\le1$）的导数是$g'(tz)z=0$，它的:term[实部]{id="math.complex-analysis.real-part"}（real part）、:term[虚部]{id="math.complex-analysis.imaginary-part"}（imaginary part）都是导数为$0$的实函数，是常数，所以$g(z)=g(0)=1$，即$E(z)=e^z$。
+:::
 
 为什么有用：:term[复指数函数]{id="math.complex-analysis.complex-exponential"}（complex exponential function）先用$e^x(\cos y+i\sin y)$定义，这里证明它和级数$\sum\frac{z^n}{n!}$是同一个函数，兑现了[欧拉公式与复指数](lesson:math.complex-analysis.complex-exponential#def-complex-exp)一节说的「两种定义给出同一个函数」。由$e^{iz}$、$e^{-iz}$的级数相加减，又得$\cos z=\sum\frac{(-1)^nz^{2n}}{(2n)!}$、$\sin z=\sum\frac{(-1)^nz^{2n+1}}{(2n+1)!}$，对一切复数成立。边界情况：这里用的是$E'=E$、$E(0)=1$在整个:term[复平面]{id="math.complex-analysis.complex-plane"}（complex plane）上成立；只凭一段:term[实轴]{id="math.complex-analysis.real-axis"}（real axis）上$E(x)=e^x$，现在还推不出整个复平面上相等，以后[零点的孤立性与唯一性定理](lesson:math.complex-analysis.identity-theorem)一节会说明其实推得出。
 

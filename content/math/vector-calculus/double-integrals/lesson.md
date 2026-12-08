@@ -34,7 +34,9 @@ status: reviewed
 ::anchor{id="thm-fubini"}
 **:term[富比尼定理]{id="math.vector-calculus.fubini-theorem"}（Fubini's theorem）**　设$f$在闭矩形$R=[a,b]\times[c,d]$上:term[连续]{id="math.vector-calculus.continuous"}，则$\iint_Rf\,\dd A=\int_a^b\int_c^df(x,y)\dd y\dd x=\int_c^d\int_a^bf(x,y)\dd x\dd y$。
 
+:::proof
 **证明思路**：把$[a,b]$分成$n$段、$[c,d]$分成$m$段，在每个小矩形里都取左下角，黎曼和可以先按列加起来：$\sum_i\Bigl(\sum_jf(x_i,y_j)\Delta y\Bigr)\Delta x$。括号里是$\int_c^df(x_i,y)\dd y$的黎曼和，$m\to\infty$时趋于$A(x_i)$；外面再对$i$求和，是$\int_a^bA(x)\dd x$的黎曼和。要说明这两步极限能合成一步取，严格的证明这里不给；先按行加起来，就得到另一种次序，两种次序相等的证明见[含参变量积分](lesson:math.analysis.parameter-integrals)。
+:::
 
 特别地，$f(x,y)=g(x)h(y)$时，里层积分把另一个因子当常数提出来，$\iint_Rf\,\dd A=\int_a^bg(x)\dd x\cdot\int_c^dh(y)\dd y$。边界情况：$f$不连续时，两个累次积分可能都存在却不相等，见[含参变量积分](lesson:math.analysis.parameter-integrals)第 4 题。
 
@@ -46,7 +48,9 @@ status: reviewed
 ::anchor{id="thm-general-region"}
 **一般区域上化成:term[累次积分]{id="math.vector-calculus.iterated-integral"}**　设$D=\{(x,y):a\le x\le b,\ \varphi_1(x)\le y\le\varphi_2(x)\}$，$\varphi_1$、$\varphi_2$在$[a,b]$上:term[连续]{id="math.vector-calculus.continuous"}，$f$在$D$上连续，则$\iint_Df\,\dd A=\int_a^b\int_{\varphi_1(x)}^{\varphi_2(x)}f(x,y)\dd y\dd x$。$D=\{(x,y):c\le y\le d,\ \psi_1(y)\le x\le\psi_2(y)\}$时同样有$\iint_Df\,\dd A=\int_c^d\int_{\psi_1(y)}^{\psi_2(y)}f(x,y)\dd x\dd y$。
 
+:::proof
 **证明思路**：对$\tilde f$用:term[富比尼定理]{id="math.vector-calculus.fubini-theorem"}。$\tilde f$在$D$的边界上可能不连续，但不连续的点只在两条边界曲线上，结论照样成立（这里不证）；固定$x$时，$\tilde f(x,y)$只在$\varphi_1(x)\le y\le\varphi_2(x)$上不为零，所以里层只需从$\varphi_1(x)$积到$\varphi_2(x)$。
+:::
 
 为什么要会两种写法：同一个区域常常两种方式都能描述，换一种次序时，积分限要重新从区域读出来，有时换过来里层才积得出来（例 2）。$f\equiv1$时得到$D$的面积$\int_a^b\bigl(\varphi_2(x)-\varphi_1(x)\bigr)\dd x$，就是一元时两条曲线之间的面积。边界情况：区域既不能写成上下两条曲线之间、也不能写成左右两条曲线之间时，把它切成几块，分别积再相加。
 

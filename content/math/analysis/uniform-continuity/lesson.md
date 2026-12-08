@@ -44,9 +44,11 @@ $$
 ::anchor{id="thm-heine-cantor"}
 **定理**　闭区间$[a,b]$上的:term[连续函数]{id="math.analysis.continuous-function"}（continuous function）一定:term[一致连续]{id="math.analysis.uniform-continuity"}。这叫作:term[康托尔定理]{id="math.analysis.heine-cantor-theorem"}（Heine-Cantor theorem）。
 
+:::proof
 **证明**：用反证法。假设$f$在$[a,b]$上不一致连续，由数列说法，有$\varepsilon_0>0$和$[a,b]$里的$x_n$、$y_n$，使$|x_n-y_n|<\frac1n$，而$|f(x_n)-f(y_n)|\ge\varepsilon_0$。$\{x_n\}$:term[有界]{id="math.analysis.bounded-sequence"}（bounded sequence），由:term[致密性定理]{id="math.analysis.bolzano-weierstrass"}（Bolzano-Weierstrass theorem），有:term[子列]{id="math.analysis.subsequence"}（subsequence）$x_{n_k}\to\xi$；由$a\le x_{n_k}\le b$和:term[保不等式性]{id="math.analysis.order-limit-theorem"}（order limit theorem），$\xi\in[a,b]$。
 
 $|y_{n_k}-\xi|\le|y_{n_k}-x_{n_k}|+|x_{n_k}-\xi|<\frac{1}{n_k}+|x_{n_k}-\xi|$，右边趋于$0$，所以$y_{n_k}\to\xi$。$f$在$\xi$处连续，由[连续函数的严格定义](lesson:math.analysis.continuity)的定理 1，$f(x_{n_k})\to f(\xi)$，$f(y_{n_k})\to f(\xi)$，于是$f(x_{n_k})-f(y_{n_k})\to0$。可这个差的绝对值总不小于$\varepsilon_0$，矛盾。
+:::
 
 为什么想到这么做：不一致连续意味着「坏点对」$x_n$、$y_n$越挤越近，致密性定理让它们一起挤到某一点$\xi$；而在$\xi$处，连续本身就不允许附近有函数值相差$\varepsilon_0$的两点。三个条件各用在一处：区间有界，才有:term[收敛]{id="math.analysis.convergent-sequence"}（convergent sequence）的子列（$x^2$在$[0,+\infty)$上，坏点对跑向无穷）；区间是闭的，$\xi$才在定义域里（$\frac1x$在$(0,1]$上，坏点对挤向$0$）；$f$在$\xi$处连续，最后一步才成立。
 

@@ -31,7 +31,9 @@ $\sum x^n$在$|x|<1$时:term[收敛]{id="math.analysis.convergent-series"}，$|x
 ::anchor{id="thm-abel-lemma"}
 **引理**　若$x_1\ne0$，并且$\{a_nx_1^n\}$是:term[有界数列]{id="math.analysis.bounded-sequence"}（bounded sequence），比如$\sum a_nx_1^n$收敛，则$|x|<|x_1|$时$\sum a_nx^n$:term[绝对收敛]{id="math.analysis.absolute-convergence"}（absolute convergence）。这叫作阿贝尔引理（Abel's lemma）。
 
+:::proof
 **证明**：设$|a_nx_1^n|\le K$。$|x|<|x_1|$时记$q=\bigl|\frac{x}{x_1}\bigr|<1$，则$|a_nx^n|=|a_nx_1^n|\,q^n\le Kq^n$。等比级数（geometric series）$\sum Kq^n$收敛，由:term[比较判别法]{id="math.analysis.comparison-test"}（comparison test），$\sum a_nx^n$绝对收敛。
+:::
 
 ::anchor{id="def-radius"}
 记$E$为使$\sum a_nx^n$收敛的$x$组成的集合，$R=\sup\{|x|:x\in E\}$（$E$里的$|x|$没有:term[上界]{id="math.analysis.upper-bound"}（upper bound）时记$R=+\infty$），$R$叫作幂级数的:term[收敛半径]{id="math.analysis.radius-of-convergence"}，$(-R,R)$叫作收敛区间（interval of convergence）。
@@ -45,9 +47,11 @@ $\sum x^n$在$|x|<1$时:term[收敛]{id="math.analysis.convergent-series"}，$|x
 ::anchor{id="thm-cauchy-hadamard"}
 **定理 1**　记$\rho=\limsup_{n\to\infty}\sqrt[n]{|a_n|}$，则:term[收敛半径]{id="math.analysis.radius-of-convergence"}$R=\frac1\rho$；这里约定$\rho=0$时$R=+\infty$，$\rho=+\infty$时$R=0$。这叫作:term[柯西-阿达马公式]{id="math.analysis.cauchy-hadamard-formula"}（Cauchy-Hadamard formula）。
 
+:::proof
 **证明**：设$\rho<+\infty$，这时$\{\sqrt[n]{|a_n|}\}$有:term[上界]{id="math.analysis.upper-bound"}，也就:term[有界]{id="math.analysis.bounded-sequence"}。任取$x\ne0$满足$\rho|x|<1$，取$q$使$\rho|x|<q<1$，再取$\varepsilon>0$使$(\rho+\varepsilon)|x|\le q$。由[上极限与下极限](lesson:math.analysis.limsup-liminf)的定理 1，大于$\rho+\varepsilon$的$\sqrt[n]{|a_n|}$只有有限个，所以$n$足够大时$|a_nx^n|\le\bigl((\rho+\varepsilon)|x|\bigr)^n\le q^n$，由:term[比较判别法]{id="math.analysis.comparison-test"}，:term[级数]{id="math.analysis.series"}:term[绝对收敛]{id="math.analysis.absolute-convergence"}。
 
 再设$x$满足$\rho|x|>1$（$\rho=+\infty$时取任意$x\ne0$）。若$\{\sqrt[n]{|a_n|}\}$有界，由同一个定理 1，取$\varepsilon>0$使$(\rho-\varepsilon)|x|>1$，大于$\rho-\varepsilon$的项有无穷多个；若无界，大于$\frac{1}{|x|}$的项也有无穷多个。两种情况下，都有无穷多个$n$使$|a_nx^n|>1$，项不趋于$0$，级数发散。所以$R=\frac1\rho$。
+:::
 
 为什么想到这么做：要和等比级数比，就看$|a_nx^n|$开$n$次方以后，最终能不能压到某个$q<1$以下。压不压得住，取决于$\sqrt[n]{|a_n|}$最终能无穷多次达到多高，这正是上极限。比值算法是它的特殊情形：$\bigl|\frac{a_{n+1}}{a_n}\bigr|$有极限$L$时，$\sqrt[n]{|a_n|}$也趋于$L$（第 5 题）。
 
@@ -63,11 +67,14 @@ $\sum x^n$在$|x|<1$时:term[收敛]{id="math.analysis.convergent-series"}，$|x
 ::anchor{id="thm-power-series-uniform"}
 **定理 2**　设$\sum a_nx^n$的:term[收敛半径]{id="math.analysis.radius-of-convergence"}$R>0$，则它在$(-R,R)$上:term[内闭一致收敛]{id="math.analysis.locally-uniform-convergence"}，和函数$S$在$(-R,R)$上:term[连续]{id="math.analysis.continuous-function"}（continuous）。
 
+:::proof
 **证明**：任取闭区间$[c,d]\subset(-R,R)$，记$r=\max\{|c|,|d|\}<R$。$x\in[c,d]$时$|a_nx^n|\le|a_n|r^n$，而$r<R$，$\sum a_nr^n$:term[绝对收敛]{id="math.analysis.absolute-convergence"}，由:term[魏尔斯特拉斯判别法]{id="math.analysis.weierstrass-m-test"}（Weierstrass M-test），:term[级数]{id="math.analysis.series"}在$[c,d]$上一致收敛。:term[部分和]{id="math.analysis.partial-sum"}（partial sum）都是多项式，连续，由[一致收敛与极限交换](lesson:math.analysis.uniform-limit-theorems)的定理 1，$S$在$[c,d]$上连续；$(-R,R)$里每一点都在某个这样的$[c,d]$的内部，所以$S$在$(-R,R)$上连续。
+:::
 
 ::anchor{id="thm-termwise"}
 **定理 3**　设$\sum a_nx^n$的收敛半径$R>0$，和函数为$S$。则 (1) 逐项求导得到的$\sum_{n=1}^\infty na_nx^{n-1}$、逐项积分得到的$\sum_{n=0}^\infty\frac{a_n}{n+1}x^{n+1}$，收敛半径都是$R$；(2) $S$在$(-R,R)$上:term[可导]{id="math.analysis.differentiable-function"}（differentiable），$S'(x)=\sum_{n=1}^\infty na_nx^{n-1}$；(3) $|x|<R$时，$\int_0^xS(t)\dd t=\sum_{n=0}^\infty\frac{a_n}{n+1}x^{n+1}$。
 
+:::proof
 **证明**：(1) 设$|x|<r<R$。$\sum a_nr^n$:term[收敛]{id="math.analysis.convergent-series"}，项:term[有界]{id="math.analysis.bounded-sequence"}，设$|a_nr^n|\le K$；记$s=\frac{|x|}{r}<1$，则$|na_nx^{n-1}|=\frac nr|a_nr^n|s^{n-1}\le\frac Kr\,ns^{n-1}$。由比值判别法（ratio test），$\sum ns^{n-1}$收敛，所以$\sum na_nx^{n-1}$绝对收敛，逐项求导得到的级数，收敛半径不小于$R$。
 
 若它的收敛半径大于$R$，取$|x|>R$并且小于它的收敛半径，它在$x$处绝对收敛；而$n\ge1$时$|a_nx^n|\le|x|\,|na_nx^{n-1}|$，于是$\sum a_nx^n$在$x$处也绝对收敛，和$|x|>R$矛盾。所以收敛半径恰好是$R$。逐项积分得到的级数，逐项求导正好回到$\sum a_nx^n$，由刚才的结论，两者收敛半径相同。
@@ -75,6 +82,7 @@ $\sum x^n$在$|x|<1$时:term[收敛]{id="math.analysis.convergent-series"}，$|x
 (2) 任取$x_0\in(-R,R)$，再取$r$使$|x_0|<r<R$。在$[-r,r]$上，部分和$S_N(x)=\sum_{n=0}^Na_nx^n$是多项式，导函数连续；由 (1) 和定理 2，导函数$\sum_{n=1}^Nna_nx^{n-1}$在$[-r,r]$上一致收敛，$S_N(-r)$也收敛。由[一致收敛与极限交换](lesson:math.analysis.uniform-limit-theorems)的定理 3，$S$在$[-r,r]$上可导，导数是$\sum na_nx^{n-1}$，在$x_0$处当然也是。
 
 (3) 在以$0$和$x$为端点的闭区间上，部分和一致收敛于$S$（定理 2）。由[一致收敛与极限交换](lesson:math.analysis.uniform-limit-theorems)的定理 2，积分和极限可以交换：$\int_0^xS=\lim_{N\to\infty}\sum_{n=0}^N\int_0^xa_nt^n\dd t=\sum_{n=0}^\infty\frac{a_n}{n+1}x^{n+1}$。
+:::
 
 为什么想到这么做：逐项求导以后收敛半径不变，所以在$(-R,R)$的每个闭子区间上，导函数的级数也能用魏尔斯特拉斯判别法，一致收敛，正好满足求导和极限交换的条件。反复用 (2)，$S$在$(-R,R)$上任意阶可导，并且$a_n=\frac{S^{(n)}(0)}{n!}$：幂级数就是它的和函数的泰勒级数。
 

@@ -26,7 +26,9 @@ $z=x+iy$时$|e^{iz}|=|e^{ix}e^{-y}|=e^{-y}$；在上半圆周$C_R$上$y=R\sin t$
 ::anchor{id="thm-jordan-inequality"}
 **定理（若尔当不等式，Jordan's inequality）**　$0\le t\le\frac\pi2$时，$\sin t\ge\frac{2t}\pi$。
 
+:::proof
 **证明**：在区间$\bigl[0,\frac\pi2\bigr]$上$(\sin t)''=-\sin t\le0$，由[凹凸性与拐点](lesson:math.calculus.concavity#thm-convex-second-derivative)一节的定理，$\sin t$在这个区间上是凹函数（concave function）。按[定义](lesson:math.calculus.concavity#def-convex)，区间里的曲线不低于连接两个端点$(0,0)$、$\bigl(\frac\pi2,1\bigr)$的弦，而这条弦上横坐标为$t$的点高$\frac{2t}\pi$。
+:::
 
 为什么有用：它给出$e^{-R\sin t}\le e^{-2Rt/\pi}$，右边积得出来；和$t$很小时$\sin t\approx t$给出的$e^{-Rt}$相比，指数里只多乘了一个$\frac2\pi$。边界情况：$t>\frac\pi2$时不等式不成立，比如$t=\pi$时左边是$0$、右边是$2$；所以下面把半圆周在$t=\frac\pi2$处分成两半，后一半用$\sin(\pi-t)=\sin t$翻到前一半。
 
@@ -35,6 +37,7 @@ $z=x+iy$时$|e^{iz}|=|e^{ix}e^{-y}|=e^{-y}$；在上半圆周$C_R$上$y=R\sin t$
 ::anchor{id="thm-jordan-lemma"}
 **定理（:term[若尔当引理]{id="math.complex-analysis.jordan-lemma"}，Jordan's lemma）**　设$\lambda>0$，$g$在上半圆周$C_R$：$z=Re^{it}$（$0\le t\le\pi$）上连续，并且$C_R$上处处$|g(z)|\le M$。则$\Bigl|\int_{C_R}g(z)e^{i\lambda z}\,\dd z\Bigr|\le\frac{\pi M}\lambda$。所以，如果$R$足够大时$g$都在$C_R$上连续，$C_R$上处处$|g(z)|\le M(R)$，并且$R\to+\infty$时$M(R)\to0$，那么$\int_{C_R}g(z)e^{i\lambda z}\,\dd z\to0$。
 
+:::proof
 **证明**：$z=x+iy$时，$e^{i\lambda z}$的:term[模]{id="math.complex-analysis.modulus"}（modulus）是$|e^{i\lambda x}e^{-\lambda y}|=e^{-\lambda y}$；在$C_R$上$y=R\sin t$，又$|z'(t)|=|iRe^{it}|=R$。由[积分的模不超过模的积分](lesson:math.complex-analysis.contour-integrals#thm-integral-modulus)，
 
 $$
@@ -48,6 +51,7 @@ $$
 $$
 
 取$M=M(R)$，令$R\to+\infty$，就得到后一半。
+:::
 
 为什么有用：$|e^{i\lambda z}|$在$C_R$上的最大值是$1$，:term[ML 不等式]{id="math.complex-analysis.ml-inequality"}给的界是$\pi R\cdot M$，要$M(R)$比$\frac1R$衰减得快才趋于$0$（[复积分](lesson:math.complex-analysis.contour-integrals)一节例 2）。若尔当引理的界里没有$R$（见几何图像）。分母只比分子高一次的有理函数（rational function）在$C_R$上的模像$\frac1R$，ML 不等式差一点，若尔当引理正好够用。
 
@@ -65,6 +69,7 @@ $$
 ::anchor{id="thm-fourier-type"}
 **定理**　设$P$、$Q$是实系数多项式，$Q$的次数至少比$P$的次数高$1$，$Q$没有实根，$\lambda>0$。则$\int_{-\infty}^{+\infty}\frac{P(x)}{Q(x)}\cos\lambda x\,\dd x$、$\int_{-\infty}^{+\infty}\frac{P(x)}{Q(x)}\sin\lambda x\,\dd x$都收敛，并且$\int_{-\infty}^{+\infty}\frac{P(x)}{Q(x)}e^{i\lambda x}\,\dd x=2\pi i\sum_{k=1}^n\Res_{z=z_k}\frac{P(z)}{Q(z)}e^{i\lambda z}$，其中$z_1,\dots,z_n$是$Q$在上半平面里互不相同的全部根。
 
+:::proof
 **证明**：记$f=\frac PQ$，$q$是$Q$的次数。照[有理函数那条定理](lesson:math.complex-analysis.real-integrals#thm-rational-real)证明里的估计（那里$P$的次数不超过$q-2$，这里不超过$q-1$），有正数$\rho_0$、$K$，使$|z|\ge\rho_0$时$|f(z)|\le\frac K{|z|}$，并且$Q$的根都满足$|z|<\rho_0$。$f'=\frac{P'Q-PQ'}{Q^2}$的分子的次数不超过$2q-2$，分母是$2q$次、没有实根，同样的估计给出正数$\rho_1$、$K'$，使$|x|\ge\rho_1$时$|f'(x)|\le\frac{K'}{x^2}$。
 
 收敛：由乘积法则（product rule，见[实变量的复值函数](lesson:math.complex-analysis.complex-exponential#def-complex-valued-function)）和[求导公式](lesson:math.complex-analysis.complex-exponential#thm-exp-derivative)$(e^{i\lambda x})'=i\lambda e^{i\lambda x}$，对实数$x$有$\Bigl(\frac{f(x)e^{i\lambda x}}{i\lambda}\Bigr)'=f(x)e^{i\lambda x}+\frac{f'(x)e^{i\lambda x}}{i\lambda}$。在$[0,b]$上用牛顿-莱布尼茨公式（Newton-Leibniz formula），得
@@ -82,6 +87,7 @@ $$
 $$
 
 $C_R$上$|f(z)|\le\frac KR$，由:term[若尔当引理]{id="math.complex-analysis.jordan-lemma"}，第二个积分趋于$0$。傅里叶型积分已经证明收敛，$\int_{-R}^R$的实部、虚部各自趋于它们（同有理函数那条定理的证明），所以等式左边趋于$\int_{-\infty}^{+\infty}f(x)e^{i\lambda x}\,\dd x$，它就等于右边。
+:::
 
 为什么要先证收敛：同有理函数那条定理后面的说明。分母只比分子高一次时，比较判别法又不能直接用：例如$x\ge1$时$\bigl|\frac{x\sin x}{x^2+1}\bigr|\ge\frac{|\sin x|}{2x}$，而$\int_1^{+\infty}\frac{|\sin x|}x\,\dd x$发散（[无穷区间上的反常积分](lesson:math.calculus.improper-integrals)一节第 6 题）。这样的积分收敛而不绝对收敛，和级数里的条件收敛（conditional convergence）是同一种情形；上面先验证乘积的导数、再积分，正是那道题证$\int_1^{+\infty}\frac{\sin x}x\,\dd x$收敛的办法。
 

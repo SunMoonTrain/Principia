@@ -38,7 +38,9 @@ status: reviewed
 ::anchor{id="thm-subspaces"}
 **核与像都是:term[子空间]{id="math.linear-algebra.subspace"}**　$\ker T$是$V$的子空间，$\im T$是$W$的子空间。
 
+:::proof
 **证明思路**：$T(\vb 0)=\vb 0$，所以$\vb 0$在两者里。若$T(\vb u)=T(\vb v)=\vb 0$，则$T(\vb u+\vb v)=\vb 0$、$T(c\vb u)=\vb 0$，核对加法和:term[数乘]{id="math.linear-algebra.scalar-multiplication"}封闭。若$\vb w_1=T(\vb v_1)$、$\vb w_2=T(\vb v_2)$，则$\vb w_1+\vb w_2=T(\vb v_1+\vb v_2)$、$c\vb w_1=T(c\vb v_1)$，像也封闭。
+:::
 
 求核与像，常借助坐标。$V$、$W$都是:term[有限维]{id="math.linear-algebra.finite-dimensional"}（finite-dimensional）的时，取$V$的一组:term[基]{id="math.linear-algebra.basis"}$\mathcal B=(\vb b_1,\dots,\vb b_n)$和$W$的一组基$\mathcal C$，以:term[坐标向量]{id="math.linear-algebra.coordinate-vector"}（coordinate vector）$[T(\vb b_1)]_{\mathcal C},\dots,[T(\vb b_n)]_{\mathcal C}$为各列排成矩阵$A$。$\vb v=x_1\vb b_1+\dots+x_n\vb b_n$时$T(\vb v)=x_1T(\vb b_1)+\dots+x_nT(\vb b_n)$，取坐标就得到$[T(\vb v)]_{\mathcal C}=A[\vb v]_{\mathcal B}$；于是核、像分别对应$N(A)$、$C(A)$（例 2）。
 
@@ -52,21 +54,27 @@ status: reviewed
 ::anchor{id="thm-injective-kernel"}
 **单射看:term[核]{id="math.linear-algebra.kernel"}**　:term[线性映射]{id="math.linear-algebra.linear-map"}$T$是单射，当且仅当$\ker T=\{\vb 0\}$。
 
+:::proof
 **证明思路**：$T(\vb u)=T(\vb v)$等价于$T(\vb u-\vb v)=\vb 0$，即$\vb u-\vb v\in\ker T$。核只有$\vb 0$时，由$T(\vb u)=T(\vb v)$只能得出$\vb u=\vb v$；核里有非零的$\vb k$时，$\vb k$和$\vb 0$的像都是$\vb 0$，$T$就不是单射。
+:::
 
 ### 维数公式
 
 ::anchor{id="thm-dimension-formula"}
 **:term[维数公式]{id="math.linear-algebra.dimension-formula"}（dimension theorem）**　设$V$是:term[有限维]{id="math.linear-algebra.finite-dimensional"}的，$T:V\to W$是:term[线性映射]{id="math.linear-algebra.linear-map"}，则$\dim\ker T+\dim\im T=\dim V$。对矩阵给出的$\vb x\mapsto A\vb x$，这就是:term[秩-零化度定理]{id="math.linear-algebra.rank-nullity-theorem"}（rank–nullity theorem）；所以$\dim\im T$也叫$T$的:term[秩]{id="math.linear-algebra.rank"}（rank）。
 
+:::proof
 **证明思路**：取$V$的一组:term[基]{id="math.linear-algebra.basis"}$\vb b_1,\dots,\vb b_n$。$\im T$由$T(\vb b_1),\dots,T(\vb b_n)$:term[生成]{id="math.linear-algebra.span"}（span），也是有限维的；取它的一组基$\mathcal C$，和上面一样以$[T(\vb b_j)]_{\mathcal C}$为各列排成矩阵$A$。坐标把$\ker T$一一对应到$N(A)$、把$\im T$对应到$C(A)$，并且把一组基变成一组基，所以$\dim\ker T=\dim N(A)$、$\dim\im T=\rank A$；由秩-零化度定理，两者之和是$A$的列数$n$。
+:::
 
 由维数公式，$\dim V>\dim W$时$T$不可能是:term[单射]{id="math.linear-algebra.injective"}，:term[核]{id="math.linear-algebra.kernel"}至少有$\dim V-\dim W$维；$\dim V<\dim W$时不可能是:term[满射]{id="math.linear-algebra.surjective"}，:term[像]{id="math.linear-algebra.image"}至多有$\dim V$维。:term[维数]{id="math.linear-algebra.dimension"}相同时，情形最简单：
 
 ::anchor{id="thm-isomorphism"}
 **维数相同时，单射就是满射**　设$\dim V=\dim W=n$。线性映射$T:V\to W$是单射，当且仅当它是满射；这时$T$是一一对应，是$V$到$W$的:term[同构]{id="math.linear-algebra.isomorphism"}（isomorphism）。两个有限维:term[向量空间]{id="math.linear-algebra.vector-space"}同构，当且仅当维数相同。
 
+:::proof
 **证明思路**：单射即$\dim\ker T=0$，由维数公式即$\dim\im T=n$；$\im T$是$n$维空间$W$的$n$维:term[子空间]{id="math.linear-algebra.subspace"}，借助坐标和[基与维数](lesson:math.linear-algebra.basis-dimension)第 5 题，它就是$W$本身，即$T$是满射，每一步都能倒推回来。维数相同时，取两边的基，坐标把$V$、$W$都一一对应到$\R^n$，合起来就是$V$到$W$的同构；反过来有同构时，核是$\{\vb 0\}$、像是$W$，由维数公式两边维数相同。
+:::
 
 ## 几何图像
 

@@ -36,6 +36,7 @@ status: reviewed
 ::anchor{id="thm-mobius-decomposition"}
 **定理**　每个:term[分式线性变换]{id="math.complex-analysis.mobius-transformation"}都由平移$z\mapsto z+\beta$、旋转伸缩$z\mapsto\alpha z$（$\alpha\ne0$）和倒数$z\mapsto\frac1z$复合而成。
 
+:::proof
 **证明**：$c=0$时$d\ne0$，$T(z)=\frac adz+\frac bd$，先旋转伸缩、再平移。$c\ne0$时，
 
 $$
@@ -43,13 +44,16 @@ T(z)=\frac ac-\frac{ad-bc}{c^2}\cdot\frac1{z+\frac dc},
 $$
 
 依次做平移$z\mapsto z+\frac dc$、倒数、乘以$-\frac{ad-bc}{c^2}$、平移$z\mapsto z+\frac ac$。
+:::
 
 ### 圆和直线的像
 
 ::anchor{id="thm-circles"}
 **定理**　:term[分式线性变换]{id="math.complex-analysis.mobius-transformation"}把圆或直线映成圆或直线。$c\ne0$时，原来的圆或直线经过$-\frac dc$，像（image）就是直线，否则是圆；$c=0$时，圆映成圆，直线映成直线。
 
+:::proof
 **证明**：由上面的分解，只要对三种简单变换分别证。平移、旋转伸缩把圆映成圆、直线映成直线。倒数：圆和直线都能写成$A|z|^2+\bar Bz+B\bar z+C=0$，其中$A$、$C$是实数，$|B|^2>AC$（$A\ne0$时配方得圆$\bigl|z+\frac BA\bigr|^2=\frac{|B|^2-AC}{A^2}$，$A=0$时是直线$2\Re(\bar Bz)+C=0$）。令$z=\frac1w$，乘以$|w|^2$得$C|w|^2+Bw+\bar B\bar w+A=0$，形状相同，系数满足同样的不等式，所以像也是圆或直线；$C=0$即原来经过$0$时像是直线。
+:::
 
 为什么有用：判断像是圆还是直线，只看原来的圆或直线经不经过使分母为$0$的点，经过就成直线。确定像的位置，取原来曲线上三个点算出像，三点定一个圆（或一条直线）；再取一个内点，看:term[区域]{id="math.complex-analysis.domain"}（domain）映到哪一边。边界情况：圆心一般不映成像的圆心，比如$\frac1z$把圆$|z-2|=1$映成以$\frac23$为圆心的圆（第 3 题），圆心$2$却映成$\frac12$。
 
@@ -63,7 +67,9 @@ $$
 ::anchor{id="thm-three-points"}
 **定理**　设$z_1$、$z_2$、$z_3$是扩充复平面上互不相同的三点，$w_1$、$w_2$、$w_3$也是。则恰有一个分式线性变换$T$，使$T(z_k)=w_k$，$k=1,2,3$。
 
+:::proof
 **证明**：存在：记$S(z)=(z,z_1,z_2,z_3)$、$S'(w)=(w,w_1,w_2,w_3)$，$T=S'^{-1}\circ S$把$z_k$先映成$0$、$1$、$\infty$，再映成$w_k$。唯一：设$T_1$、$T_2$都满足，$U=T_2^{-1}\circ T_1$把三个点都映成自己。$U(z)=z$化为$cz^2+(d-a)z-b=0$：$c\ne0$时$U(\infty)=\frac ac\ne\infty$，:term[不动点]{id="math.topology.fixed-point"}（fixed point）至多两个；$c=0$时$\infty$是不动点，有限的不动点满足$(a-d)z+b=0$，除非$a=d$、$b=0$，至多一个。三个不动点只能是$c=b=0$、$a=d$，即$U$是:term[恒等映射]{id="math.logic-sets.identity-map"}（identity map），$T_1=T_2$。
+:::
 
 为什么有用：求变换只要写出$(w,w_1,w_2,w_3)=(z,z_1,z_2,z_3)$，解出$w$。三个点又确定一个圆，所以任何一个圆或直线都能映成任何另一个圆或直线；再看一个内点，就知道:term[区域]{id="math.complex-analysis.domain"}映到哪一边。边界情况：分式线性变换只有四个系数、差一个公共倍数，自由度正好是三个点，再多指定一个点的像一般就做不到。
 

@@ -38,7 +38,9 @@ status: reviewed
 ::anchor{id="thm-linear-solution"}
 **定理 1**　设$p$、$q$在区间$I$上连续，$\mu$是积分因子，$F$是$\mu q$的一个原函数。则方程$y'+p(x)y=q(x)$在$I$上的:term[通解]{id="math.ode.general-solution"}（general solution）是$y=\frac{F(x)+C}{\mu(x)}$；对$x_0\in I$和任意$y_0$，:term[初值问题]{id="math.ode.initial-value-problem"}（initial value problem）$y(x_0)=y_0$在整个$I$上有唯一的解，其中$C=\mu(x_0)y_0-F(x_0)$。
 
+:::proof
 **证明思路**：$y$是解，当且仅当$(\mu y)'=\mu q$，当且仅当$\mu y$是$\mu q$的原函数。同一个函数在区间上的原函数只差常数（见[原函数与不定积分](lesson:math.calculus.antiderivatives)），所以$\mu y=F+C$；连续函数$\mu q$一定有原函数，这由:term[微积分基本定理]{id="math.calculus.fundamental-theorem-of-calculus"}（fundamental theorem of calculus，见[微积分基本定理](lesson:math.calculus.fundamental-theorem)）保证。初始条件定出唯一的$C$。
+:::
 
 为什么想到这么做：左边$y'+py$差一点就是乘积的导数，缺的是一个因子$\mu$，它要满足$\mu'=p\mu$，指数函数正好有这个性质。和$y'=y^2$不同，线性方程的解在$p$、$q$连续的整个区间上都存在，不会中途跑到无穷（第 7 题）。
 
@@ -47,7 +49,9 @@ status: reviewed
 ::anchor{id="thm-linear-structure"}
 **定理 2**　设$y_p$是$y'+p(x)y=q(x)$的一个解，则这个方程的每一个解都能写成$y=y_p+Ce^{-P(x)}$，其中$Ce^{-P(x)}$是齐次线性方程$y'+py=0$的:term[通解]{id="math.ode.general-solution"}。
 
+:::proof
 **证明思路**：两个解$y_1$、$y_2$相减，$(y_1-y_2)'+p(y_1-y_2)=q-q=0$，差是齐次线性方程的解；由定理 1（取$q=0$），齐次线性方程的解是$Ce^{-P(x)}$。
+:::
 
 为什么想到这么做：方程对$y$是线性的，两个解之差就把右边的$q$抵消了。在物理上，$Ce^{-P(x)}$常常随时间衰减掉，最后只剩下$y_p$：起点不同，只影响会衰减掉的那一项（几何图像）。边界情况：非线性方程没有这种结构，$y'=y^2$的两个解之差不满足任何简单的方程。
 

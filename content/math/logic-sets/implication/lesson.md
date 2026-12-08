@@ -40,7 +40,9 @@ status: reviewed
 ::anchor{id="thm-implication-or"}
 **定理**　$P\Rightarrow Q\iff\neg P\lor Q$。
 
+:::proof
 **证明**：$P\Rightarrow Q$只在$P$真、$Q$假时为假；$\neg P\lor Q$为假要$\neg P$、$Q$都假，也只在这一行。两边每一行真假都相同，由:term[逻辑等价]{id="math.logic-sets.logical-equivalence"}（logical equivalence）的定义，定理成立。
+:::
 
 用中文说，「若$P$则$Q$」就是「$P$不成立，或者$Q$成立」。
 
@@ -56,6 +58,7 @@ status: reviewed
 ::anchor{id="thm-contrapositive"}
 **定理**　原命题和逆否命题:term[逻辑等价]{id="math.logic-sets.logical-equivalence"}：$P\Rightarrow Q\iff\neg Q\Rightarrow\neg P$；逆命题和否命题也逻辑等价：$Q\Rightarrow P\iff\neg P\Rightarrow\neg Q$。原命题和逆命题却不一定同真同假。
 
+:::proof
 **证明**：照:term[蕴含]{id="math.logic-sets.implication"}的定义列表，只有条件真、结论假的格为假：
 
 | $P$ | $Q$ | $P\Rightarrow Q$ | $Q\Rightarrow P$ | $\neg P\Rightarrow\neg Q$ | $\neg Q\Rightarrow\neg P$ |
@@ -66,6 +69,7 @@ status: reviewed
 | 假 | 假 | 真 | 真 | 真 | 真 |
 
 第三、六列逐行相同，第四、五列也逐行相同，所以前两条成立；第三、四列在第二、三行不同。
+:::
 
 所以开头那句话的逆否命题也对每个$n$都对。原命题不好证时，可以改证逆否命题，见[直接证明与逆否证明](lesson:math.logic-sets.direct-proof)。
 
@@ -74,7 +78,9 @@ status: reviewed
 ::anchor{id="thm-implication-negation"}
 **定理**　$\neg(P\Rightarrow Q)\iff P\land\neg Q$。
 
+:::proof
 **证明**：$\neg(P\Rightarrow Q)$为真，就是$P\Rightarrow Q$为假，由:term[蕴含]{id="math.logic-sets.implication"}的定义即$P$真、$Q$假，也就是$P\land\neg Q$为真。两边每一行真假都相同，所以:term[逻辑等价]{id="math.logic-sets.logical-equivalence"}。
+:::
 
 用中文说，「若$P$则$Q$」的:term[否定]{id="math.logic-sets.negation"}（negation）是「$P$成立，而$Q$不成立」：条件留着，结论取反。要推翻开头那类话，就要找满足条件、不满足结论的$n$，也就是反例。
 
@@ -110,7 +116,9 @@ $P\Rightarrow Q$成立时，说$P$是$Q$的:term[充分条件]{id="math.logic-se
 ::anchor{id="thm-chain"}
 **定理**　若$P\Rightarrow Q$和$Q\Rightarrow R$都成立，则$P\Rightarrow R$也成立。
 
+:::proof
 **证明**：$P$真时，$Q$不能假，否则$P\Rightarrow Q$为假；同样$R$也不能假，所以$P\Rightarrow R$为真。$P$假时，$P\Rightarrow R$本来就为真。
+:::
 
 书上说「下面几条等价」，是说任两条都能互推；由这条定理，按$(1)\Rightarrow(2)\Rightarrow\cdots\Rightarrow(1)$绕一圈证完就够了，连写的$\Rightarrow$表示一步接一步。$P\Rightarrow Q$成立时也说$P$比$Q$强、$Q$比$P$弱。
 

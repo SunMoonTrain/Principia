@@ -37,13 +37,17 @@ status: reviewed
 ::anchor{id="thm-series-cauchy"}
 **定理 1**　:term[级数]{id="math.analysis.series"}$\sum a_n$:term[收敛]{id="math.analysis.convergent-series"}，当且仅当任给$\varepsilon>0$，都存在正整数$N$，使得当$n>m>N$时都有$|a_{m+1}+a_{m+2}+\cdots+a_n|<\varepsilon$。这叫作:term[级数的柯西准则]{id="math.analysis.series-cauchy-criterion"}（Cauchy criterion for series）。
 
+:::proof
 **证明**：$a_{m+1}+\cdots+a_n=S_n-S_m$，所以条件说的是：任给$\varepsilon>0$，有$N$，使$n>m>N$时$|S_n-S_m|<\varepsilon$。$m=n$时差是$0$，交换$m$、$n$差只变号，所以这正是说部分和组成的数列是:term[柯西列]{id="math.analysis.cauchy-sequence"}（Cauchy sequence）。由柯西收敛准则，这又等价于部分和组成的数列:term[收敛]{id="math.analysis.convergent-sequence"}，也就是级数收敛。
+:::
 
 为什么它有用：判断收敛，用不着先猜出和，只要说明从某项以后，任意一段连续的项加起来都很小。:term[完备性]{id="math.analysis.real-completeness"}（completeness of the real numbers）藏在柯西收敛准则里。在$\Q$里，$\sqrt2$的十进制展开$1+\frac{4}{10}+\frac{1}{10^2}+\frac{4}{10^3}+\cdots$各项都是有理数，部分和组成柯西列，可是没有有理数的和。
 
 **推论**　级数收敛，则$a_n\to0$。
 
+:::proof
 **证明**：在定理 1 里取$n=m+1$：$m>N$时$|a_{m+1}|<\varepsilon$，所以$a_n\to0$。
+:::
 
 反过来不成立。调和级数（harmonic series）$\sum\frac1n$的项趋于$0$，可是取$n=2m$，$\frac{1}{m+1}+\frac{1}{m+2}+\cdots+\frac{1}{2m}\ge m\cdot\frac{1}{2m}=\frac12$。不管$N$多大，取$m>N$，这样的一段和都不小于$\frac12$，柯西准则对$\varepsilon=\frac12$不成立，所以调和级数:term[发散]{id="math.analysis.divergent-series"}。
 
@@ -59,14 +63,18 @@ $\sum\frac{\sin n}{n^2}$的项有正有负，可每一项的绝对值都不超�
 ::anchor{id="thm-absolute-convergence"}
 **定理 2**　:term[绝对收敛]{id="math.analysis.absolute-convergence"}的级数一定收敛，并且$\bigl|\sum_{n=1}^\infty a_n\bigr|\le\sum_{n=1}^\infty|a_n|$。
 
+:::proof
 **证明**：任给$\varepsilon>0$，由:term[级数的柯西准则]{id="math.analysis.series-cauchy-criterion"}，有$N$，使$n>m>N$时$|a_{m+1}|+\cdots+|a_n|<\varepsilon$。由三角不等式，$|a_{m+1}+\cdots+a_n|\le|a_{m+1}|+\cdots+|a_n|<\varepsilon$，所以$\sum a_n$也满足柯西准则，它收敛。记$T=\sum_{k=1}^\infty|a_k|$，单调递增数列的项都不超过它的:term[极限]{id="math.analysis.sequence-limit"}，所以$|S_n|\le|a_1|+\cdots+|a_n|\le T$，即$-T\le S_n\le T$；由:term[保不等式性]{id="math.analysis.order-limit-theorem"}（order limit theorem）取极限，得$-T\le\sum a_n\le T$。
+:::
 
 为什么想到这么做：不知道$\sum a_n$的和，自然想到柯西准则；一段和的绝对值，用三角不等式就能放大成$\sum|a_n|$的一段和。反过来不成立：条件收敛的级数收敛，各项的绝对值组成的级数却发散。
 
 ::anchor{id="thm-comparison"}
 **定理 3**　若从某一项起$|a_n|\le b_n$，并且$\sum b_n$收敛，则$\sum a_n$绝对收敛。这叫作:term[比较判别法]{id="math.analysis.comparison-test"}（comparison test）。
 
+:::proof
 **证明**：设$n>N_0$时$|a_n|\le b_n$。任给$\varepsilon>0$，由柯西准则，有$N$，使$n>m>N$时$b_{m+1}+\cdots+b_n<\varepsilon$，不妨设$N\ge N_0$。于是$|a_{m+1}|+\cdots+|a_n|\le b_{m+1}+\cdots+b_n<\varepsilon$，$\sum|a_n|$满足柯西准则，它收敛。
+:::
 
 ## 几何图像
 

@@ -29,6 +29,7 @@ status: reviewed
 ::anchor{id="thm-rational-relation"}
 **定理**　$\sim$是$\Z\times(\Z\setminus\{0\})$上的:term[等价关系]{id="math.logic-sets.equivalence-relation"}（equivalence relation）。
 
+:::proof
 **证明**：用[整数的运算律](lesson:math.logic-sets.number-constructions#thm-integer-laws)。$ab=ba$，所以$\sim$:term[自反]{id="math.logic-sets.reflexive"}（reflexive）；$ad=bc$可以改写成$cb=da$，所以它:term[对称]{id="math.logic-sets.symmetric"}（symmetric）。再看传递：设$ad=bc$，$cf=de$，则
 
 $$
@@ -36,6 +37,7 @@ $$
 $$
 
 $d\ne0$，由:term[消去律]{id="math.logic-sets.cancellation-law"}（cancellation law），$af=be$，即$(a,b)\sim(e,f)$。
+:::
 
 ::anchor{id="def-rationals"}
 :term[商集]{id="math.logic-sets.quotient-set"}（quotient set）$\Q=(\Z\times(\Z\setminus\{0\}))/{\sim}$的元素叫作有理数（rational number），$(a,b)$所在的:term[等价类]{id="math.logic-sets.equivalence-class"}（equivalence class）记作$[(a,b)]$。
@@ -49,6 +51,7 @@ $d\ne0$，由:term[消去律]{id="math.logic-sets.cancellation-law"}（cancellat
 ::anchor{id="thm-rational-addition"}
 **定理**　规定$[(a,b)]+[(c,d)]=[(ad+bc,\ bd)]$是良定义的，它给出$\Q\times\Q\to\Q$的:term[映射]{id="math.logic-sets.map"}（map），叫作有理数的加法。
 
+:::proof
 **证明**：[非零整数的积不是$0$](lesson:math.logic-sets.number-constructions#thm-integer-laws)，所以$bd\ne0$，右边确实是有理数。设$(a,b)\sim(a',b')$，$(c,d)\sim(c',d')$，即$ab'=ba'$，$cd'=dc'$，则
 
 $$
@@ -59,12 +62,14 @@ $$
 $$
 
 这正是$(ad+bc,\ bd)\sim(a'd'+b'c',\ b'd')$。
+:::
 
 定理里，左边的加号是刚规定的，右边圆括号里的是整数的加法。乘法照$\frac ab\cdot\frac cd=\frac{ac}{bd}$来规定。
 
 ::anchor{id="thm-rational-multiplication"}
 **定理**　规定$[(a,b)]\cdot[(c,d)]=[(ac,\ bd)]$是良定义的，它给出$\Q\times\Q\to\Q$的映射，叫作有理数的乘法。
 
+:::proof
 **证明**：同样$bd\ne0$。设$ab'=ba'$，$cd'=dc'$，则
 
 $$
@@ -72,6 +77,7 @@ $$
 $$
 
 即$(ac,\ bd)\sim(a'c',\ b'd')$。
+:::
 
 顺手的规定不一定行。「分子加分子，分母加分母」，即$[(a,b)]\oplus[(c,d)]=[(a+c,\ b+d)]$，就不是良定义的：$(1,2)$和$(1,1)$给出$(2,3)$，把$(1,2)$换成$(2,4)$，给出$(3,5)$，而$2\cdot5\ne3\cdot3$；况且$b+d$可能是$0$。
 
@@ -82,7 +88,9 @@ $[(3,1)]$是$3$除以$1$，应当就是整数$3$。
 ::anchor{id="thm-integers-in-rationals"}
 **定理**　$a\mapsto[(a,1)]$把不同的整数送到不同的有理数，并且$[(a,1)]+[(c,1)]=[(a+c,1)]$，$[(a,1)]\cdot[(c,1)]=[(ac,1)]$。
 
+:::proof
 **证明**：$[(a,1)]=[(c,1)]$就是$a\cdot1=1\cdot c$，即$a=c$；两个等式照规定算出来就是。
+:::
 
 所以可以把整数$a$和$[(a,1)]$看成一个，$\Z$就放进了$\Q$。$[(a,b)]=0$就是$a\cdot1=b\cdot0$，即$a=0$。
 

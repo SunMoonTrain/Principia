@@ -52,7 +52,9 @@ $[0,1]\cup[2,3]$、$\Q\cap[0,1]$、$\R\setminus\{0\}$这样的写法，以后到
 ::anchor{id="thm-difference-complement"}
 **定理**　设$A$、$B$都是全集$U$的子集，则$A\setminus B=A\cap B^{\mathrm c}$。
 
+:::proof
 **证明**：$x\notin A$时，$x$既不属于左边，也不属于右边。$x\in A$时$x\in U$，由补集的定义，$x\notin B$就是$x\in B^{\mathrm c}$，所以$x\in A\setminus B$和$x\in A\cap B^{\mathrm c}$同真同假。两边的元素完全相同，所以相等。
+:::
 
 ### 运算律
 
@@ -72,14 +74,18 @@ $[0,1]\cup[2,3]$、$\Q\cap[0,1]$、$\R\setminus\{0\}$这样的写法，以后到
 ::anchor{id="thm-distributive-sets"}
 **分配律（集合形式）**　对任何集合$A$、$B$、$C$，$A\cap(B\cup C)=(A\cap B)\cup(A\cap C)$。
 
+:::proof
 **证明**：对任何$x$，$x\in A\cap(B\cup C)$就是$x\in A\land(x\in B\lor x\in C)$。由[命题与逻辑联结词](lesson:math.logic-sets.propositions#thm-distributive)里的分配律 (1)，它和$(x\in A\land x\in B)\lor(x\in A\land x\in C)$同真同假，而后者就是$x\in(A\cap B)\cup(A\cap C)$。两边的元素完全相同，所以相等。
+:::
 
 把交和并对调，$A\cup(B\cap C)=(A\cup B)\cap(A\cup C)$也成立，用的是命题的分配律 (2)，证明见第 5 题。
 
 ::anchor{id="thm-de-morgan-sets"}
 **:term[德摩根律]{id="math.logic-sets.de-morgan-laws"}（集合形式）**　设$A$、$B$都是:term[全集]{id="math.logic-sets.universal-set"}$U$的:term[子集]{id="math.logic-sets.subset"}，则$(A\cup B)^{\mathrm c}=A^{\mathrm c}\cap B^{\mathrm c}$。
 
+:::proof
 **证明**：两边都是$U$的子集，只需看$U$中的$x$。这时$x\in(A\cup B)^{\mathrm c}$就是$\neg(x\in A\lor x\in B)$，由[命题与逻辑联结词](lesson:math.logic-sets.propositions#thm-de-morgan)里的德摩根律，它和$x\notin A\land x\notin B$同真同假，也就是$x\in A^{\mathrm c}\land x\in B^{\mathrm c}$，即$x\in A^{\mathrm c}\cap B^{\mathrm c}$。两边的元素完全相同，所以相等。
+:::
 
 同样有$(A\cap B)^{\mathrm c}=A^{\mathrm c}\cup B^{\mathrm c}$，证明见第 6 题。用中文说，不属于$A\cup B$，就是既不属于$A$、也不属于$B$；不属于$A\cap B$，就是不属于$A$或不属于$B$。取:term[补集]{id="math.logic-sets.complement"}把并集、交集互换，正像「非」把「或」「且」互换。
 

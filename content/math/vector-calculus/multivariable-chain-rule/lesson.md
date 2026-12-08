@@ -22,7 +22,9 @@ status: reviewed
 ::anchor{id="thm-chain-rule"}
 **:term[链式法则]{id="math.vector-calculus.chain-rule"}（chain rule）**　设$x(t)$、$y(t)$在$t$处可导，$f$在点$\bigl(x(t),y(t)\bigr)$处:term[可微]{id="math.vector-calculus.differentiable"}（differentiable），则$z=f\bigl(x(t),y(t)\bigr)$在$t$处可导，并且$\dv{z}{t}=f_x\dv{x}{t}+f_y\dv{y}{t}$，其中$f_x$、$f_y$在$\bigl(x(t),y(t)\bigr)$处取值。
 
+:::proof
 **证明思路**：记$\Delta x=x(t+\Delta t)-x(t)$、$\Delta y=y(t+\Delta t)-y(t)$，$\rho=\sqrt{\Delta x^2+\Delta y^2}$。由可微，$\Delta z=f_x\Delta x+f_y\Delta y+r$，两边除以$\Delta t$得$\frac{\Delta z}{\Delta t}=f_x\frac{\Delta x}{\Delta t}+f_y\frac{\Delta y}{\Delta t}+\frac{r}{\Delta t}$。$\Delta t\to0$时前两项趋于$f_xx'+f_yy'$；$\rho=0$时$r=0$，否则$\left|\frac r{\Delta t}\right|=\frac{|r|}{\rho}\cdot\frac{\rho}{|\Delta t|}$，第一个因子趋于$0$，第二个趋于$\sqrt{x'^2+y'^2}$，有界，所以最后一项趋于$0$。
+:::
 
 为什么是这个样子：把:term[全微分]{id="math.vector-calculus.total-differential"}（total differential）$\dd z=f_x\dd x+f_y\dd y$两边「除以$\dd t$」就是它：$t$变一点，$x$、$y$各变一点，各自通过:term[偏导数]{id="math.vector-calculus.partial-derivative"}影响$z$，再加起来。$n$个变量时$\dv{z}{t}=\sum_i\pdv{f}{x_i}\dv{x_i}{t}$。常用的特殊情形是$y$是$x$的函数：$\dv{}{x}F\bigl(x,y(x)\bigr)=F_x+F_yy'$；如果沿曲线$F\bigl(x,y(x)\bigr)=0$，就得到:term[隐函数]{id="math.calculus.implicit-function"}（implicit function）的求导公式$y'=-\frac{F_x}{F_y}$（$F_y\ne0$），什么时候$y(x)$存在留到[反函数定理与隐函数定理](lesson:math.vector-calculus.inverse-implicit)。
 
@@ -38,7 +40,9 @@ status: reviewed
 ::anchor{id="thm-chain-rule-partial"}
 **多个自变量的:term[链式法则]{id="math.vector-calculus.chain-rule"}**　设$x=x(s,t)$、$y=y(s,t)$在$(s,t)$处的:term[偏导数]{id="math.vector-calculus.partial-derivative"}都存在，$f$在对应的点$(x,y)$处:term[可微]{id="math.vector-calculus.differentiable"}，则$z=f\bigl(x(s,t),y(s,t)\bigr)$满足$\pdv zs=f_x\pdv xs+f_y\pdv ys$，$\pdv zt=f_x\pdv xt+f_y\pdv yt$。
 
+:::proof
 **证明思路**：求$\pdv zs$时$t$固定，$x$、$y$都只随$s$变，就是上面沿曲线求导的情形；$\pdv zt$同理。
+:::
 
 ::anchor{id="def-dependency-diagram"}
 把每个变量直接依赖哪些变量画成从上往下的箭头，叫作依赖关系图（dependency diagram）。$\pdv zs$等于从$z$到$s$的每一条路径上各段:term[偏导数]{id="math.vector-calculus.partial-derivative"}的乘积，再对所有路径求和。

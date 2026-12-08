@@ -36,9 +36,11 @@ $$
 ::anchor{id="thm-rectangle"}
 **定理 1**　设$g$在$[0,a]$上分段光滑（piecewise smooth）。则$0\le x\le a$、$0\le y<b$时上面的级数收敛，它的和$u$在矩形里满足$\Delta u=0$，在左、右、下三条边上是$0$；$y=b$时，级数在$0<x<a$的每一点收敛到$\frac{g(x^-)+g(x^+)}2$。如果$g$还连续、$g(0)=g(a)=0$，$u$就在矩形连同边界上连续，是这个:term[狄利克雷问题]{id="math.pde.dirichlet-problem"}（Dirichlet problem）唯一的解。
 
+:::proof
 **证明思路**：记$k=\frac{n\pi}a$，$0\le y\le b$时$\frac{\sinh ky}{\sinh kb}=e^{-k(b-y)}\frac{1-e^{-2ky}}{1-e^{-2kb}}$在$0$和$e^{-k(b-y)}$之间，求导出现的$\frac{\cosh ky}{\sinh kb}$也不超过常数乘$e^{-k(b-y)}$，$|b_n|$有界。所以$y\le b-\delta$（$\delta>0$）时，各项连同两次以内的偏导数（partial derivative），大小不超过常数乘$n^2e^{-n\pi\delta/a}$，由比值判别法（ratio test），它们的和收敛。由:term[魏尔斯特拉斯判别法]{id="math.analysis.weierstrass-m-test"}（Weierstrass M-test，见[函数项级数与魏尔斯特拉斯判别法](lesson:math.analysis.function-series#thm-weierstrass-m-test)），这些级数都一致收敛（uniform convergence），各项的导数连续，可以逐项求导，导数也连续（[一致收敛与极限交换](lesson:math.analysis.uniform-limit-theorems#thm-derivative-interchange)的定理 3、定理 1，二元同理）；每一项满足的方程和三边的条件，和也满足。$y=b$时，级数是$g$:term[奇延拓]{id="math.pde.odd-extension"}（odd extension）后的傅里叶级数（Fourier series），用狄利克雷定理（Dirichlet's theorem，[傅里叶级数的收敛](lesson:math.analysis.fourier-convergence#thm-dirichlet)，周期换成$2a$同理，下同）。
 
 $g$连续、两端为零时，奇延拓后连续、分段光滑，$\sum|b_n|$收敛（[傅里叶级数的收敛](lesson:math.analysis.fourier-convergence#thm-fourier-uniform)定理 2 的证明），级数在矩形连同边界上一致收敛，和就连续；唯一见[拉普拉斯方程与调和函数](lesson:math.pde.laplace-equation#thm-dirichlet-unique)的定理 4。
+:::
 
 边界情况：$g=1$时，$n$为奇数的$b_n=\frac4{n\pi}$，别的是$0$（电磁学[分离变量法解静电问题](lesson:physics.electromagnetism.electrostatic-separation)第 5 题用到）；边界值在上面两角跳跃，级数在角上是$0$。边界值连续处，$u$仍连续地取到它，这里不证。
 
@@ -65,7 +67,9 @@ $$
 ::anchor{id="thm-disk"}
 **定理 2**　设$g$连续、以$2\pi$为周期，傅里叶系数（Fourier coefficients）是$a_n$、$b_n$。则$r<a$时级数$u=\frac{a_0}2+\sum_{n=1}^\infty\bigl(\frac ra\bigr)^n(a_n\cos n\theta+b_n\sin n\theta)$收敛，和满足$\Delta u=0$；$r\to a$、$\theta\to\theta_0$时$u\to g(\theta_0)$，圆周上补成$g$，$u$就在圆盘连同圆周上连续，是这个:term[狄利克雷问题]{id="math.pde.dirichlet-problem"}唯一的解。
 
+:::proof
 **证明思路**：$r^n\cos n\theta$、$r^n\sin n\theta$是${(x+iy)^n}=r^ne^{in\theta}$的实部、虚部，是$x$、$y$的多项式。${(x+iy)^n}$对$x$求两次导是$n(n-1)(x+iy)^{n-2}$，对$y$求两次导还要乘$i^2=-1$，相加为$0$，圆心也在内。$|a_n|$、$|b_n|$有界，$r\le\rho<a$时，级数各项连同两次以内的偏导数，大小不超过常数乘$n^2\bigl(\frac\rho a\bigr)^n$，像定理 1 那样逐项求导。$r\to a$的极限见第 5 题（3），唯一同定理 1。
+:::
 
 边界情况：$r=a$时级数未必处处收敛（[傅里叶级数的收敛](lesson:math.analysis.fourier-convergence)第 7 题），所以圆周上要补成$g$。复分析[用共形映射解平面调和问题](lesson:math.complex-analysis.conformal-applications)例 2 的边界值在$\theta=0$、$\pi$处跳跃，定理 2 管不到，可那里的解也是这样的级数，$50+\frac{200}\pi\sum_{n\ \text{奇}}\frac{r^n\sin n\theta}n$（$a=1$）。
 

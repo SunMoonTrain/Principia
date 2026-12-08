@@ -29,14 +29,18 @@ $\R^3$中的向量$\vb u=(u_1,u_2,u_3)$与$\vb v=(v_1,v_2,v_3)$的:term[叉积]{
 ::anchor{id="thm-cross-laws"}
 **叉积的运算律**　对$\R^3$中的向量$\vb u$、$\vb v$、$\vb w$和数$c$：(1) $\vb v\times\vb u=-(\vb u\times\vb v)$；(2) $\vb u\times(\vb v+\vb w)=\vb u\times\vb v+\vb u\times\vb w$，$(c\vb u)\times\vb v=c(\vb u\times\vb v)=\vb u\times(c\vb v)$；(3) $\vb u\times\vb u=\vb 0$。
 
+:::proof
 **证明思路**：叉积的每个分量都形如$u_iv_j-u_jv_i$。交换$\vb u$、$\vb v$，每个分量都变号，这是 (1)；它对$\vb u$的分量、$\vb v$的分量都是一次的，这是 (2)；$\vb u=\vb v$时每个分量都是$u_iu_j-u_ju_i=0$，这是 (3)。(2) 说的是叉积对每个因子都是线性的，(1) 说明换了次序要变号，叉积不满足交换律。
+:::
 
 ### 几何意义
 
 ::anchor{id="thm-cross-geometry"}
 **:term[叉积]{id="math.linear-algebra.cross-product"}的几何意义**　设$\vb u$、$\vb v$是$\R^3$中的向量：(1) $\vb u\times\vb v$与$\vb u$、$\vb v$都:term[正交]{id="math.linear-algebra.orthogonal"}（orthogonal）；(2) $|\vb u\times\vb v|^2=|\vb u|^2|\vb v|^2-(\vb u\cdot\vb v)^2$；两者都不为零时，设它们的:term[夹角]{id="math.linear-algebra.angle"}（angle）是$\theta$，则$|\vb u\times\vb v|=|\vb u||\vb v|\sin\theta$，等于以$\vb u$、$\vb v$为邻边的平行四边形的面积；(3) $\vb u\times\vb v=\vb 0$当且仅当$\vb u$与$\vb v$:term[平行]{id="math.linear-algebra.parallel"}（parallel）。
 
+:::proof
 **证明思路**：(1) 直接计算，$\vb u\cdot(\vb u\times\vb v)=u_1(u_2v_3-u_3v_2)+u_2(u_3v_1-u_1v_3)+u_3(u_1v_2-u_2v_1)$，六项两两相消，$\vb v$同样。(2) 第一个式子把两边按:term[分量]{id="math.linear-algebra.component"}展开可以验证（第 5 题），再代入$\vb u\cdot\vb v=|\vb u||\vb v|\cos\theta$得$|\vb u|^2|\vb v|^2\sin^2\theta$，而$\theta\in[0,\pi]$时$\sin\theta\ge0$。平行四边形以$|\vb u|$为底，高是$|\vb v|\sin\theta$。(3) 由 (2)，$\vb u\times\vb v=\vb 0$当且仅当$|\vb u\cdot\vb v|=|\vb u||\vb v|$，由:term[柯西-施瓦茨不等式]{id="math.linear-algebra.cauchy-schwarz-inequality"}（Cauchy-Schwarz inequality）的等号条件，这正是两者平行。
+:::
 
 ::anchor{id="def-right-hand-rule"}
 $\vb u$、$\vb v$不平行时，$\vb u\times\vb v$的方向由:term[右手定则]{id="math.linear-algebra.right-hand-rule"}（right-hand rule）确定：右手四指从$\vb u$经过小于$\pi$的角弯向$\vb v$，伸直的拇指就指向$\vb u\times\vb v$；这里的坐标系取右手系（right-handed coordinate system），即$x$轴、$y$轴、$z$轴的正方向依次符合右手定则。

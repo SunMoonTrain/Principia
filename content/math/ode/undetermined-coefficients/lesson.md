@@ -29,7 +29,9 @@ status: reviewed
 ::anchor{id="thm-trial-form"}
 **试探解的样子**　设$g(x)=P_n(x)e^{kx}$，$P_n$是$n$次多项式。若$k$不是特征根（characteristic root），有形如$Q_n(x)e^{kx}$的特解；若$k$是$m$重的特征根（$m=1$或$2$），有形如$x^mQ_n(x)e^{kx}$的特解，$Q_n$是系数待定的$n$次多项式。$g(x)=e^{\alpha x}\bigl(P(x)\cos\beta x+R(x)\sin\beta x\bigr)$时，把$k$换成$\alpha+\beta i$同样判断，试探解里$\cos\beta x$、$\sin\beta x$两项都要写上，多项式的次数取$P$、$R$里较高的那个。
 
+:::proof
 **证明思路**：记$p(r)=r^2+ar+b$，直接求导可得$L[u(x)e^{kx}]=\bigl(u''+p'(k)u'+p(k)u\bigr)e^{kx}$（第 5 题）。$p(k)\ne0$时，括号作用在$n$次多项式$u$上仍得$n$次多项式，比较系数可以从最高次起一项一项解出$u$；$k$是单根时$p(k)=0$、$p'(k)\ne0$，括号把次数降一，所以$u$要取$n+1$次的$xQ_n$；二重根时$p(k)=p'(k)=0$，只剩$u''$，$u$要取$x^2Q_n$。复数的$k$同理，最后取实部、虚部。
+:::
 
 右边是几项之和时，$L$是线性的，可以对每一项分别求出特解再相加：$L[y_1]=g_1$、$L[y_2]=g_2$时，$L[y_1+y_2]=g_1+g_2$，这和:term[叠加原理]{id="math.ode.superposition-principle"}（superposition principle）是同一个道理。
 

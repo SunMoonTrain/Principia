@@ -36,11 +36,13 @@ $k$阶方程的解，如果在所考虑的范围里（不算边界）直到$k$�
 ::anchor{id="thm-wave-continuous"}
 **定理**　设$u_1$、$u_2$是:term[波动方程]{id="math.pde.wave-equation"}$u_{tt}=c^2u_{xx}$在整个平面上的古典解，$u_i(x,0)=\varphi_i(x)$，$(u_i)_t(x,0)=\psi_i(x)$（$i=1,2$）。若处处$|\varphi_1-\varphi_2|\le\delta$、$|\psi_1-\psi_2|\le\delta$，则$t\ge0$时处处$|u_1-u_2|\le(1+t)\delta$。
 
+:::proof
 **证明**：由:term[叠加原理]{id="math.pde.superposition-principle"}（superposition principle），$w=u_1-u_2$也是解，初值是$\varphi_1-\varphi_2$、$\psi_1-\psi_2$。由:term[达朗贝尔公式]{id="math.pde.dalembert-formula"}（d'Alembert's formula），
 
 $$
 |w(x,t)|\le\frac12(\delta+\delta)+\frac1{2c}\int_{x-ct}^{x+ct}\delta\dd s=\delta+t\delta .
 $$
+:::
 
 初位移的误差不会放大，初速度的误差随时间累积。只看$0\le t\le t_1$，要$|u_1-u_2|\le\varepsilon$，取$\delta=\frac\varepsilon{1+t_1}$就行；存在、唯一见[一维波动方程与达朗贝尔公式](lesson:math.pde.wave-dalembert#thm-dalembert)的定理 2。所以初值像那里一样光滑时，有限的时间里，波动方程的:term[初值问题]{id="math.pde.initial-value-problem"}是:term[适定]{id="math.pde.well-posed"}的。
 

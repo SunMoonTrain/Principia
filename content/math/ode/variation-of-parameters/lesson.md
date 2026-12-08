@@ -33,7 +33,9 @@ status: reviewed
 ::anchor{id="thm-variation-formula"}
 **常数变易公式**　设$p$、$q$、$g$在区间$I$上连续，$y_1$、$y_2$是齐次方程的基本解组，$W$是它们的:term[朗斯基行列式]{id="math.ode.wronskian"}（Wronskian）。则$u_1'=-\frac{y_2g}{W}$、$u_2'=\frac{y_1g}{W}$，任取它们的原函数$u_1$、$u_2$，$y_p=u_1y_1+u_2y_2$就是$y''+py'+qy=g$的一个特解。
 
+:::proof
 **证明思路**：$u_1'$、$u_2'$满足方程组$u_1'y_1+u_2'y_2=0$、$u_1'y_1'+u_2'y_2'=g$，它的系数正好组成朗斯基行列式，由[阿贝尔公式](lesson:math.ode.second-order-linear#thm-abel)（Abel's formula），$W$处处不为零，消元即得上面的解。验证：记$L[y]=y''+py'+qy$，由附加条件$y_p'=u_1y_1'+u_2y_2'$，于是$L[y_p]=u_1L[y_1]+u_2L[y_2]+u_1'y_1'+u_2'y_2'=g$。详细的推导见第 5 题。
+:::
 
 把原函数写成从$x_0$开始的积分，特解可以合成一个积分：
 

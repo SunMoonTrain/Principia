@@ -24,7 +24,9 @@ $(a+b)^2=a^2+2ab+b^2$，$(a+b)^3=a^3+3a^2b+3ab^2+b^3$。再往下乘，$(a+b)^{1
 ::anchor{id="thm-binomial"}
 **定理（:term[二项式定理]{id="math.probability.binomial-theorem"}，binomial theorem）**　设$n$是正整数，$a$、$b$是数，则$(a+b)^n=\sum_{k=0}^n\binom nka^{n-k}b^k$，其中$a^0$、$b^0$都按$1$算。右边的$\binom nka^{n-k}b^k$（$k=0,1,\dots,n$）叫作展开式的通项（general term）。
 
+:::proof
 **证明**：反复用分配律（distributive law），$n$个因式$a+b$的积等于所有挑法得到的积之和，一种挑法就是在每个因式里挑$a$或者挑$b$。挑出$k$个$b$、$n-k$个$a$的，由$ab=ba$，积都等于$a^{n-k}b^k$；这样的挑法就是在$n$个因式里取$k$个出$b$，有$\binom nk$种，合起来是$\binom nka^{n-k}b^k$。让$k$从$0$取到$n$，每种挑法恰好算了一次，加起来就是右边。
+:::
 
 为什么有用：要哪一项就直接写通项，不必全部展开，开头问的$a^7b^3$是$k=3$的一项，系数是$\binom{10}3=120$。$\binom nk$又叫二项式系数，名字就是这样来的。取$a=1$、$b=x$，得到最常用的写法$(1+x)^n=\sum_{k=0}^n\binom nkx^k$：把$\binom nk$看成多项式的系数，多项式的运算就能用来算组合数（见第 5 题）。
 
@@ -37,7 +39,9 @@ $(a+b)^2=a^2+2ab+b^2$，$(a+b)^3=a^3+3a^2b+3ab^2+b^3$。再往下乘，$(a+b)^{1
 ::anchor{id="thm-pascal-rule"}
 **定理**　$1\le k\le n$时，$\binom nk=\binom{n-1}{k-1}+\binom{n-1}k$。
 
+:::proof
 **证明**：从$n$个对象里取$k$个，盯住其中一个。取到它的，还要在其余$n-1$个里取$k-1$个，有$\binom{n-1}{k-1}$种；没取到它的，要在其余$n-1$个里取$k$个，有$\binom{n-1}k$种（$k=n$时是$0$）。每种取法恰好属于其中一类，由:term[加法原理]{id="math.probability.addition-principle"}（addition principle）相加。
+:::
 
 ::anchor{id="def-yanghui-triangle"}
 把$\binom n0,\binom n1,\dots,\binom nn$写成一行，$n=0,1,2,\dots$的各行从上到下居中排好，得到的三角形数表叫作杨辉三角（Yang Hui's triangle，英文书里多叫 Pascal's triangle）。
@@ -53,14 +57,18 @@ $(a+b)^2=a^2+2ab+b^2$，$(a+b)^3=a^3+3a^2b+3ab^2+b^3$。再往下乘，$(a+b)^{1
 ::anchor{id="thm-binomial-sums"}
 **定理**　$n$是正整数时，$\sum_{k=0}^n\binom nk=2^n$，$\sum_{k=0}^n(-1)^k\binom nk=0$。
 
+:::proof
 **证明**：在:term[二项式定理]{id="math.probability.binomial-theorem"}里取$a=b=1$，得第一式；取$a=1$、$b=-1$，左边是$0^n=0$，得第二式。
+:::
 
 从取法看，第一式说的是：$n$个元素的集合的全部子集（subset）按元素个数分类，合起来有$2^n$个（$n=3$时就是[集合与子集](lesson:math.logic-sets.sets#thm-subset-count)图上的四层$1,3,3,1$）。第二式说的是：有偶数个元素的子集，和有奇数个元素的一样多。盯住一个元素，子集里有它就去掉，没有就添上，元素个数的奇偶正好变一变，再做一次又变回来，两种子集就一个配一个了。边界情况：$n=0$时没有元素可盯，第二式的左边是$\binom00=1$，不是$0$；第一式照样成立。
 
 ::anchor{id="thm-choose-leader"}
 **定理**　$1\le k\le n$时，$k\binom nk=n\binom{n-1}{k-1}$；$2\le k\le n$时，$k(k-1)\binom nk=n(n-1)\binom{n-2}{k-2}$。
 
+:::proof
 **证明**：从$n$个人里选$k$个组成一队，再从队里选一名队长。由:term[乘法原理]{id="math.probability.multiplication-principle"}（multiplication principle），先选队、后选队长，有$\binom nk\cdot k$种；先选队长，再从其余$n-1$人里选$k-1$名队员，有$n\binom{n-1}{k-1}$种。数的是同一件事，所以相等。队长以外再选一名副队长，两种数法分别得${k(k-1)\binom nk}$和${n(n-1)\binom{n-2}{k-2}}$，就是第二式。
+:::
 
 为什么有用：左边的因数$k$换成了和$k$无关的$n$，求和时可以提出去（见例 2），以后[数学期望](lesson:math.probability.expectation)、[方差与标准差](lesson:math.probability.variance)两节求和都要用；数学分析[魏尔斯特拉斯逼近定理](lesson:math.analysis.weierstrass-approximation)里的引理，也是用这两个等式算的。边界情况：$k=0$时第一式的左边是$0$，右边的$\binom{n-1}{-1}$没有规定，所以要求$k\ge1$。
 

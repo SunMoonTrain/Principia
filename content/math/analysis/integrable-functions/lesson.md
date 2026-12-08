@@ -23,6 +23,7 @@ status: reviewed
 
 **定理 1**　$[a,b]$上的单调函数都:term[可积]{id="math.analysis.riemann-integral"}。
 
+:::proof
 **证明**：设$f$递增（递减时对$-f$论证），则$f(a)\le f(x)\le f(b)$，$f$:term[有界]{id="math.analysis.bounded-function"}。取等分:term[分割]{id="math.analysis.partition"}$P_n$，每段长$\frac{b-a}{n}$。$f$递增，第$i$段上的:term[上确界]{id="math.analysis.supremum"}（supremum，sup）和:term[下确界]{id="math.analysis.infimum"}（infimum，inf）就是右端点、左端点的值，于是
 
 $$
@@ -30,6 +31,7 @@ U(f,P_n)-L(f,P_n)=\sum_{i=1}^n\bigl[f(x_i)-f(x_{i-1})\bigr]\frac{b-a}{n}=\frac{\
 $$
 
 任给$\varepsilon>0$，由:term[阿基米德性质]{id="math.analysis.archimedean-property"}（Archimedean property）取$n$大到右边小于$\varepsilon$，由:term[可积准则]{id="math.analysis.integrability-criterion"}，$f$可积。
+:::
 
 为什么这么简单：方括号里的差一项接一项地相消，各段的振幅（oscillation）加起来正好是$f(b)-f(a)$，不管$f$在哪里跳、跳多少次。所以单调函数即使有无穷多个间断点（point of discontinuity），也照样可积（例 2）。
 
@@ -37,6 +39,7 @@ $$
 
 **定理 2**　$[a,b]$上的:term[连续函数]{id="math.analysis.continuous-function"}（continuous function）都:term[可积]{id="math.analysis.riemann-integral"}。
 
+:::proof
 **证明**：由:term[康托尔定理]{id="math.analysis.heine-cantor-theorem"}（Heine-Cantor theorem），$f$在$[a,b]$上:term[一致连续]{id="math.analysis.uniform-continuity"}（uniform continuity）。任给$\varepsilon>0$，有$\delta>0$，使$[a,b]$里$|x-y|<\delta$的两点都满足$|f(x)-f(y)|<\eta$，其中$\eta=\frac{\varepsilon}{2(b-a)}$。取一个每段都短于$\delta$的:term[分割]{id="math.analysis.partition"}$P$，比如等分成$n>\frac{b-a}{\delta}$段。
 
 同一段里任意两点的函数值相差小于$\eta$。于是$f$在每一段上:term[有界]{id="math.analysis.bounded-function"}（不超过左端点的函数值的绝对值加$\eta$），段数有限，$f$在$[a,b]$上有界，:term[上和]{id="math.analysis.upper-sum"}、:term[下和]{id="math.analysis.lower-sum"}有意义。再由$f(x)<f(y)+\eta$，先对$x$取:term[上确界]{id="math.analysis.supremum"}、再对$y$取:term[下确界]{id="math.analysis.infimum"}，得$M_i-m_i\le\eta$，所以
@@ -46,6 +49,7 @@ U(f,P)-L(f,P)=\sum_{i=1}^n(M_i-m_i)\Delta x_i\le\eta\,(b-a)=\frac\varepsilon2<\v
 $$
 
 由:term[可积准则]{id="math.analysis.integrability-criterion"}，$f$可积。
+:::
 
 为什么要一致连续：可积准则要的是一个分割，它必须在每一段上都把振幅压小。只知道每一点连续，每一点各有各的$\delta$，凑不出一个处处够细的分割；一致连续给的是一个对整个区间都管用的$\delta$。有界性这里直接从一致连续推出，也可以用[有界性定理与最值定理](lesson:math.analysis.extreme-value)里的:term[有界性定理]{id="math.analysis.boundedness-theorem"}（boundedness theorem）。
 

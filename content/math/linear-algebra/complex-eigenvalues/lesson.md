@@ -26,7 +26,9 @@ status: reviewed
 ::anchor{id="thm-conjugate-pairs"}
 **复特征值成对出现**　设$A$是实矩阵。若复数$\lambda$是$A$的特征值，$\vb v$是属于它的特征向量，则共轭$\bar\lambda$也是$A$的特征值，$\bar{\vb v}$（各分量取共轭）是属于$\bar\lambda$的特征向量。
 
+:::proof
 **证明思路**：$A$的元素都是实数，取共轭不变，所以$A\bar{\vb v}=\overline{A\vb v}=\overline{\lambda\vb v}=\bar\lambda\bar{\vb v}$，而$\bar{\vb v}\ne\vb 0$。也可以从特征多项式看：它的系数都是实数，复数根和它的共轭总是同时是根。
+:::
 
 ### 在实基下：旋转加伸缩
 
@@ -35,7 +37,9 @@ status: reviewed
 ::anchor{id="thm-rotation-scaling"}
 **旋转加伸缩**　设二阶实矩阵$A$有特征值$\lambda=a+bi$，$b\ne0$，属于它的:term[特征向量]{id="math.linear-algebra.eigenvector"}是$\vb v=\vb x+i\vb y$，$\vb x$、$\vb y$是实向量。则$\vb y$、$\vb x$:term[线性无关]{id="math.linear-algebra.linearly-independent"}（linearly independent）；以它们为两列的$P=(\vb y\ \ \vb x)$:term[可逆]{id="math.linear-algebra.invertible"}（invertible），并且$P^{-1}AP=\begin{pmatrix}a&-b\\b&a\end{pmatrix}$。
 
+:::proof
 **证明思路**：比较$A(\vb x+i\vb y)=(a+bi)(\vb x+i\vb y)$两边的实部和虚部，得$A\vb x=a\vb x-b\vb y$，$A\vb y=b\vb x+a\vb y$。在:term[基]{id="math.linear-algebra.basis"}（basis）$\vb y$、$\vb x$下，$A\vb y$的坐标是$(a,b)$，$A\vb x$的坐标是$(-b,a)$，正是右边的矩阵（[换基时算子的矩阵怎样变](lesson:math.linear-algebra.similarity#thm-change-operator)）。若$\vb y$、$\vb x$:term[线性相关]{id="math.linear-algebra.linearly-dependent"}（linearly dependent），$\vb v$就是某个实向量$\vb u$的复数倍，$A\vb u=\lambda\vb u$左边是实向量，$\lambda$只能是实数，矛盾。
+:::
 
 所以复特征值的二阶实矩阵，在实基$\vb y$、$\vb x$下就是旋转$\theta$加伸缩$r$倍，$r=|\lambda|$，$\theta$是$\lambda$的辐角（argument）。在原来的坐标里看，$P$把圆变成椭圆，反复作用$A$时，点沿着椭圆转（例 2），$r>1$时一圈圈向外，$r<1$时一圈圈向里。
 

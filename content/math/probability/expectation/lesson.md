@@ -39,6 +39,7 @@ status: reviewed
 ::anchor{id="thm-binomial-expectation"}
 **定理**　$X$服从参数为$n$、$p$的:term[二项分布]{id="math.probability.binomial-distribution"}（binomial distribution）时，$\E(X)=np$。
 
+:::proof
 **证明**：$k=0$的项是$0$；$k\ge1$时，用$k\binom nk=n\binom{n-1}{k-1}$（见[二项式定理](lesson:math.probability.binomial-theorem#thm-choose-leader)）把因数$k$换掉：
 
 $$
@@ -50,10 +51,12 @@ $$
 $$
 
 最后一步令$j=k-1$，用:term[二项式定理]{id="math.probability.binomial-theorem"}（binomial theorem）。
+:::
 
 ::anchor{id="thm-geometric-expectation"}
 **定理**　$X$服从参数为$p$的:term[几何分布]{id="math.probability.geometric-distribution"}（geometric distribution）时，$\E(X)=\frac1p$。
 
+:::proof
 **证明**：记$q=1-p$，$0<q<1$，$T_n=\sum_{k=1}^nkq^{k-1}$。错位相减，
 
 $$
@@ -61,6 +64,7 @@ T_n-qT_n=1+q+\cdots+q^{n-1}-nq^n=\frac{1-q^n}p-nq^n.
 $$
 
 $n\to\infty$时$q^n\to0$。记$a=\ln\frac1q>0$，则$nq^n=\frac n{e^{an}}$；$x\to+\infty$时，分子、分母各求一次导得$\frac1{ae^{ax}}\to0$，所以$\frac x{e^{ax}}\to0$（见[洛必达法则](lesson:math.calculus.lhopital#thm-lhopital)），让$x$只取正整数，得$nq^n\to0$（[二项式定理](lesson:math.probability.binomial-theorem)第 6 题用别的办法证过）。于是$pT_n=T_n-qT_n\to\frac1p$，$T_n\to\frac1{p^2}$，即$\sum_{k=1}^{\infty}kq^{k-1}=\frac1{p^2}$。各项都是正的，$\sum_k|x_k|p_k$就是$p\sum_kkq^{k-1}$，收敛，所以$\E(X)=p\cdot\frac1{p^2}=\frac1p$。
+:::
 
 掷一颗均匀的骰子，平均要掷$6$次才第一次出$6$点；成功的概率越小，等得越久。
 
@@ -71,16 +75,20 @@ $n\to\infty$时$q^n\to0$。记$a=\ln\frac1q>0$，则$nq^n=\frac n{e^{an}}$；$x\
 ::anchor{id="thm-function-expectation"}
 **定理**　设:term[离散型随机变量]{id="math.probability.discrete-random-variable"}$X$的不同取值是$x_1,x_2,\dots$，$p_k=P(X=x_k)$，$g$在每个$x_k$处都有定义，取实数值。$X$的取值有限个，或者$\sum_k|g(x_k)|p_k$收敛时，$\E\bigl(g(X)\bigr)=\sum_kg(x_k)p_k$；取值有一列而这个级数发散时，$g(X)$没有:term[期望]{id="math.probability.expectation"}。
 
+:::proof
 **证明思路**：设$y$是$g(X)$的一个取值，$\{g(X)=y\}$由那些$g(x_k)=y$的$\{X=x_k\}$并成，由[随机变量与分布列](lesson:math.probability.random-variables#thm-distribution-sum)，$y\,P\bigl(g(X)=y\bigr)=\sum_{g(x_k)=y}g(x_k)p_k$。对$g(X)$的各个取值$y$相加，就是把$\sum_kg(x_k)p_k$的项按$g(x_k)$的值分组求和。取值有一列时，正项级数怎样分组，和都不变（理由和换次序一样），先用在$|g(x_k)|p_k$上，知道两边一起收敛或一起发散，再分别用在正、负两部分上。
+:::
 
 边界情况：$X$没有期望时，$g(X)$也可以有。上面$P(X=k)=\frac1{k(k+1)}$的$X$，$\E\bigl(\frac1X\bigr)=\sum_k\frac1{k^2(k+1)}$，各项不超过$\frac1{k(k+1)}$，由比较判别法（comparison test），这个级数收敛。
 
 ::anchor{id="thm-expectation-rules"}
 **定理**　设$X$是离散型随机变量，$g(X)$、$h(X)$都有期望，$a$、$b$是常数。(1) $\E\bigl(ag(X)+bh(X)\bigr)=a\E\bigl(g(X)\bigr)+b\E\bigl(h(X)\bigr)$；特别地，$X$有期望时，$\E(aX+b)=a\E(X)+b$。(2) 对$X$的每个取值$x$都有$g(x)\le h(x)$时，$\E\bigl(g(X)\bigr)\le\E\bigl(h(X)\bigr)$。(3) 对每个事件（event）$A$，$\E(\mathbf 1_A)=P(A)$。
 
+:::proof
 **证明**：(1) 取值有一列时，由$|ag(x)+bh(x)|\le|a||g(x)|+|b||h(x)|$和比较判别法，$\sum_k|ag(x_k)+bh(x_k)|p_k$收敛。由$\E\bigl(g(X)\bigr)=\sum_kg(x_k)p_k$那条定理，$ag(X)+bh(X)$的期望是$\sum_k\bigl(ag(x_k)+bh(x_k)\bigr)p_k$，收敛的级数可以逐项相加、乘常数，得$a\E\bigl(g(X)\bigr)+b\E\bigl(h(X)\bigr)$。取$g(x)=x$、$h(x)=1$，因为$\sum_kp_k=1$，就得$\E(aX+b)=a\E(X)+b$。
 
 (2) 由 (1)，$\E\bigl(h(X)\bigr)-\E\bigl(g(X)\bigr)=\sum_k\bigl(h(x_k)-g(x_k)\bigr)p_k$，各项都不小于$0$，和也不小于$0$。(3) 指示函数（indicator function）$\mathbf 1_A$取$1$的概率是$P(A)$（见[随机变量与分布列](lesson:math.probability.random-variables)），取$0$时乘出来是$0$。
+:::
 
 这里相加的都是同一个$X$的函数；两个不同的随机变量相加，见[期望的线性性](lesson:math.probability.linearity-of-expectation)。
 

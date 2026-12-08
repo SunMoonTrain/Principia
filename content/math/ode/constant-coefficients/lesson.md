@@ -29,7 +29,9 @@ status: reviewed
 ::anchor{id="thm-constant-coefficients"}
 **常系数齐次方程的解法**　设特征方程$r^2+ar+b=0$的两个根是$r_1$、$r_2$。(1) $r_1\ne r_2$都是实数时，:term[通解]{id="math.ode.general-solution"}（general solution）是$y=C_1e^{r_1x}+C_2e^{r_2x}$；(2) $r_1=r_2=r$时，通解是$y=(C_1+C_2x)e^{rx}$；(3) $r_{1,2}=\alpha\pm\beta i$（$\beta>0$）时，通解是$y=e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)$。
 
+:::proof
 **证明思路**：由[解空间是二维的](lesson:math.ode.second-order-linear#thm-solution-space)，只要找出两个线性无关的解，看它们的:term[朗斯基行列式]{id="math.ode.wronskian"}（Wronskian）不为零即可。(1) $W(e^{r_1x},e^{r_2x})=(r_2-r_1)e^{(r_1+r_2)x}\ne0$。(2) 重根时$r=-\frac a2$，代入可以验证$xe^{rx}$也是解（第 5 题），$W(e^{rx},xe^{rx})=e^{2rx}\ne0$。(3) 由[欧拉公式](lesson:math.complex-analysis.complex-exponential)，$e^{(\alpha+\beta i)x}=e^{\alpha x}(\cos\beta x+i\sin\beta x)$满足方程，系数是实数，它的实部和虚部各自满足方程（第 5 题），朗斯基行列式是$\beta e^{2\alpha x}\ne0$。
+:::
 
 $n$阶常系数方程$y^{(n)}+a_{n-1}y^{(n-1)}+\dots+a_0y=0$也一样：特征方程是$n$次方程，一个$k$重的根$r$给出$k$个解$e^{rx}$、$xe^{rx}$、…、$x^{k-1}e^{rx}$，一对$k$重的复根同样给出$2k$个实的解，合起来正好$n$个线性无关的解。证明的办法和二阶时一样，这里不展开。
 

@@ -29,7 +29,9 @@ $x^2+y^2=C$是一族圆，对$x$求导得$2x+2yy'=0$，常写成$x\dd x+y\dd y=0
 ::anchor{id="thm-exactness-test"}
 **判别法**　设$M$、$N$和偏导数（partial derivatives）$\frac{\partial M}{\partial y}$、$\frac{\partial N}{\partial x}$在矩形$R$上连续，则方程$M\dd x+N\dd y=0$在$R$上恰当，当且仅当在$R$上$\frac{\partial M}{\partial y}=\frac{\partial N}{\partial x}$。
 
+:::proof
 **证明思路**：必要性：若$F$存在，$\frac{\partial M}{\partial y}$和$\frac{\partial N}{\partial x}$是$F$的两个混合偏导数（mixed partial derivatives），连续时相等（见[偏导数](lesson:math.vector-calculus.partial-derivatives)）。充分性：取$(x_0,y_0)\in R$，令$F(x,y)=\int_{x_0}^{x}M(s,y_0)\dd s+\int_{y_0}^{y}N(x,t)\dd t$，它对$y$求偏导得$N$；对$x$求偏导时，第二项要:term[积分号下求导]{id="math.analysis.differentiation-under-integral"}（differentiation under the integral sign），$N$、$\frac{\partial N}{\partial x}$在矩形上连续，正满足[含参变量积分](lesson:math.analysis.parameter-integrals#thm-leibniz-rule)里的条件；再用$\frac{\partial N}{\partial x}=\frac{\partial M}{\partial y}$，就得到$M$。详细的证明见第 5 题。
+:::
 
 「矩形」这个条件不能随便去掉：区域里有洞时，$\frac{\partial M}{\partial y}=\frac{\partial N}{\partial x}$处处成立，方程也可能不恰当（第 6 题）。
 
@@ -49,7 +51,9 @@ $x^2+y^2=C$是一族圆，对$x$求导得$2x+2yy'=0$，常写成$x\dd x+y\dd y=0
 ::anchor{id="thm-integrating-factor-x"}
 **只依赖$x$的积分因子**　若$\frac{1}{N}\bigl(\frac{\partial M}{\partial y}-\frac{\partial N}{\partial x}\bigr)$只是$x$的函数$\phi(x)$，则$\mu(x)=e^{\int\phi(x)\dd x}$是积分因子；对称地，若$\frac{1}{M}\bigl(\frac{\partial N}{\partial x}-\frac{\partial M}{\partial y}\bigr)$只是$y$的函数$\psi(y)$，则$\mu(y)=e^{\int\psi(y)\dd y}$是积分因子。
 
+:::proof
 **证明思路**：$\mu=\mu(x)$时，$\mu M\dd x+\mu N\dd y=0$恰当的条件是$\mu\frac{\partial M}{\partial y}=\mu'N+\mu\frac{\partial N}{\partial x}$，即$\frac{\mu'}{\mu}=\frac1N\bigl(\frac{\partial M}{\partial y}-\frac{\partial N}{\partial x}\bigr)$。右边只依赖$x$时，这是一个可以直接积分的式子；依赖$y$的情形同理。
+:::
 
 ## 几何图像
 

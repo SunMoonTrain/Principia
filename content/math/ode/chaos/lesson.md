@@ -55,7 +55,9 @@ status: reviewed
 ::anchor{id="thm-no-planar-chaos"}
 **平面上没有:term[混沌]{id="math.ode.chaos"}**　设平面:term[自治]{id="math.ode.autonomous-equation"}方程组$\vb x'=\vb f(\vb x)$的$\vb f$有连续的偏导数（partial derivative），只有有限个:term[平衡点]{id="math.ode.equilibrium-point"}。则一条有界的:term[轨线]{id="math.ode.trajectory"}（trajectory）随$t\to+\infty$趋于一个平衡点、一条:term[闭轨]{id="math.ode.closed-orbit"}（closed orbit），或者由几个平衡点和连接它们的轨线组成的闭环。
 
+:::proof
 **证明思路**：这里不证，它是:term[庞加莱-本迪克松定理]{id="math.ode.poincare-bendixson-theorem"}（Poincaré-Bendixson theorem）的推广，关键同样是平面上的轨线不能相交：有界的轨线转回来时会被自己走过的路挡住，没有不规则地来回的余地。三维时这个限制消失了：:term[洛伦茨系统]{id="math.ode.lorenz-system"}的轨线可以从旁边绕过去，在两个翅膀之间不规则地来回，永远不闭合也不停下。
+:::
 
 所以自治的方程组要出现混沌，至少要三维。受周期外力驱动的二维系统，例如$x''+\delta x'-x+x^3=\gamma\cos\omega t$，右边显含$t$，把$t$也当作一个状态变量，就是三维的自治方程组（[一阶线性方程组](lesson:math.ode.first-order-systems)第 7 题），可以出现混沌。
 

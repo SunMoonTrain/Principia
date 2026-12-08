@@ -29,7 +29,9 @@ $S$是:term[有向曲面]{id="math.vector-calculus.oriented-surface"}（oriented
 ::anchor{id="thm-stokes"}
 **:term[斯托克斯公式]{id="math.vector-calculus.stokes-theorem"}（Stokes' theorem）**　$S$是:term[分片光滑]{id="math.vector-calculus.piecewise-smooth-surface"}（piecewise smooth）的:term[有向曲面]{id="math.vector-calculus.oriented-surface"}，边界$\partial S$是:term[分段光滑]{id="math.vector-calculus.piecewise-smooth"}（piecewise smooth）的:term[闭曲线]{id="math.vector-calculus.closed-curve"}，取:term[正向]{id="math.vector-calculus.positive-orientation"}；:term[向量场]{id="math.vector-calculus.vector-field"}（vector field）$\vb F$在一块包住$S$的区域上有:term[连续]{id="math.vector-calculus.continuous"}（continuous）的:term[偏导数]{id="math.vector-calculus.partial-derivative"}（partial derivative），则$\oint_{\partial S}\vb F\cdot\dd\vb r=\iint_S(\curl\vb F)\cdot\dd\vb a$。左边是沿边界的:term[环量]{id="math.vector-calculus.circulation"}，右边是:term[旋度]{id="math.vector-calculus.curl"}穿过$S$的:term[通量]{id="math.vector-calculus.flux"}（flux）。
 
+:::proof
 **证明思路**：先看$S$是函数$z=g(x,y)$（$(x,y)\in D$）的图像、法向量朝上的情形。沿$\partial S$走时$z=g(x,y)$，$\dd z=g_x\dd x+g_y\dd y$，左边变成$xy$平面上沿$\partial D$的:term[曲线积分]{id="math.vector-calculus.line-integral"}（line integral）$\oint_{\partial D}(P+Rg_x)\dd x+(Q+Rg_y)\dd y$；对它用:term[格林公式]{id="math.vector-calculus.greens-theorem"}，再用:term[链式法则]{id="math.vector-calculus.chain-rule"}（chain rule）展开，被积函数正好是$\curl\vb F$和$(-g_x,-g_y,1)$的点积（dot product），也就是右边（第 5 题）。一般的曲面切成小块，每一块都是某个坐标平面上的函数图像；相邻两块共用的边被走了两次、方向相反，加起来只剩外面的边界。
+:::
 
 为什么是这个式子：取平面区域、$\vb n=(0,0,1)$，右边是$\iint_D(Q_x-P_y)\dd A$，斯托克斯公式就是格林公式。弯曲的曲面也一样：切成很多小块，每一小块的环量约是$(\curl\vb F)\cdot\vb n\,\Delta a$（下面的「旋度是单位面积的环量」），加起来，内部的边都抵消（几何图像）。边界情况：曲面要能取定方向，而且整个落在$\vb F$有连续偏导数的区域里；绕着去掉的$z$轴的圈，找不到这样的曲面（第 8 题）。
 
@@ -40,7 +42,9 @@ $S$是:term[有向曲面]{id="math.vector-calculus.oriented-surface"}（oriented
 ::anchor{id="thm-curl-circulation"}
 $\vb F$有:term[连续]{id="math.vector-calculus.continuous"}的:term[偏导数]{id="math.vector-calculus.partial-derivative"}，$\vb n$是单位向量，$D_\varepsilon$是过点$\vb p$、垂直于$\vb n$、半径为$\varepsilon$的小圆盘，边界取和$\vb n$配套的:term[正向]{id="math.vector-calculus.positive-orientation"}，则$(\curl\vb F)(\vb p)\cdot\vb n=\lim_{\varepsilon\to0}\frac1{\pi\varepsilon^2}\oint_{\partial D_\varepsilon}\vb F\cdot\dd\vb r$。
 
+:::proof
 **证明思路**：由:term[斯托克斯公式]{id="math.vector-calculus.stokes-theorem"}，$\oint_{\partial D_\varepsilon}\vb F\cdot\dd\vb r=\iint_{D_\varepsilon}(\curl\vb F)\cdot\vb n\,\dd a$。$\curl\vb F$连续，在小圆盘上和$(\curl\vb F)(\vb p)$相差很小，积分约是$(\curl\vb F)(\vb p)\cdot\vb n\cdot\pi\varepsilon^2$，除以面积再取极限即得。平面上取$\vb n=(0,0,1)$，就回到「:term[平面旋度]{id="math.vector-calculus.curl"}（scalar curl）是单位面积上的:term[环量]{id="math.vector-calculus.circulation"}」（见[格林公式](lesson:math.vector-calculus.greens-theorem)）。
+:::
 
 为什么有用：这给了旋度一个不靠坐标的说法：$\curl\vb F$在$\vb n$方向的分量，是垂直于$\vb n$的平面上单位面积的环量；所以$\curl\vb F$指向环量最大的那个平面的法向，长度就是那个最大值（第 7 题）。反过来，如果对每一小片曲面$S$都有$\oint_{\partial S}\vb F\cdot\dd\vb r=\iint_S\vb G\cdot\dd\vb a$，$\vb G$连续，那么取小圆盘、除以面积、让半径趋于零，就得到$\curl\vb F=\vb G$。积分形式和微分形式说的是同一件事，物理里的:term[安培环路定理]{id="physics.electromagnetism.ampere-law"}（Ampère's circuital law）就是这样在两种形式之间转换的。
 
@@ -49,7 +53,9 @@ $\vb F$有:term[连续]{id="math.vector-calculus.continuous"}的:term[偏导数]
 ::anchor{id="thm-simply-connected-space"}
 空间里的:term[单连通区域]{id="math.vector-calculus.simply-connected-region"}（simply connected region）$D$上，$\vb F$有:term[连续]{id="math.vector-calculus.continuous"}的:term[偏导数]{id="math.vector-calculus.partial-derivative"}，并且$\curl\vb F=\vb 0$处处成立，则$\vb F$是$D$上的:term[保守场]{id="math.vector-calculus.conservative-field"}（conservative field）。这正是[保守场与路径无关](lesson:math.vector-calculus.conservative-fields#thm-simply-connected)里留下没证的空间情形。
 
+:::proof
 **证明思路**：任取$D$里的一条:term[闭曲线]{id="math.vector-calculus.closed-curve"}$C$。$D$单连通，$C$能在$D$里连续地缩成一点，缩的过程中$C$扫过一张以$C$为边界的曲面$S$，整个在$D$里。对$S$用:term[斯托克斯公式]{id="math.vector-calculus.stokes-theorem"}，$\oint_C\vb F\cdot\dd\vb r=\iint_S\vb 0\cdot\dd\vb a=0$；每条闭曲线的:term[环量]{id="math.vector-calculus.circulation"}都是零，:term[曲线积分]{id="math.vector-calculus.line-integral"}就和路径无关，$\vb F$是保守场。扫出的曲面可能自己相交、不够光滑，把它修成:term[分片光滑]{id="math.vector-calculus.piecewise-smooth-surface"}的曲面这一步，这里不证。
+:::
 
 为什么要单连通：去掉$z$轴的空间不是单连通的。$\vb G=\frac{(-y,x,0)}{x^2+y^2}$在那里:term[旋度]{id="math.vector-calculus.curl"}为零，绕$z$轴一圈的环量却是$2\pi$，和[保守场与路径无关](lesson:math.vector-calculus.conservative-fields)例 2 的平面场一样，所以不是保守场；以这个圈为边界的曲面都要穿过$z$轴（第 8 题）。去掉一个点的空间却是单连通的：绕着那一点的圈可以从旁边滑过去、缩成一点，所以:term[引力场]{id="physics.general-relativity.gravitational-field"}（gravitational field）在去掉质点的空间里是保守场。
 

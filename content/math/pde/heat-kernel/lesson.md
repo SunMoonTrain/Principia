@@ -63,9 +63,11 @@ $$
 
 为什么这样要求：左、右极限存在，结论里的平均值才有意义。$\sin\frac1x$（$0$处任补一个值）有界，只在$0$处间断，可那里没有左、右极限，不算分段连续。
 
+:::proof
 **证明思路**：$K$满足热方程，直接求导就能验证。对$u$求导时把导数移进积分号（differentiation under the integral sign）：$K$的偏导数是$K$乘一个多项式，$|y|$大时衰减得极快，$\varphi$又有界，照[含参变量积分](lesson:math.analysis.parameter-integrals#thm-leibniz-improper)的定理 4 就行（在$\varphi$的间断点处分段），所以$u$也满足热方程。
 
 $t\to0^+$时，由$\int K\dd y=1$，$u(x,t)-\varphi(x)=\int_{-\infty}^{+\infty}K(x-y,t)\bigl(\varphi(y)-\varphi(x)\bigr)\dd y$，和[狄拉克 δ 函数](lesson:math.calculus.dirac-delta)一节第 6 题一样；可$K$并不只在一小段上不为零，要多一步。$\varphi$在$x$处连续时，离$x$近的$y$，$\varphi(y)$和$\varphi(x)$差得少；离得远的，$|\varphi(y)-\varphi(x)|$有界，而这部分的权重之和随$t\to0^+$趋于$0$（[魏尔斯特拉斯逼近定理](lesson:math.analysis.weierstrass-approximation)一节的证明也这样分成两部分）。在间断点，$K$左右两半的权重各是$\frac12$，就得到平均值；完整的证明见第 5、6 题。
+:::
 
 ::anchor{id="def-erf"}
 函数$\operatorname{erf}z=\frac2{\sqrt\pi}\int_0^ze^{-s^2}\dd s$叫作:term[误差函数]{id="math.pde.error-function"}（error function）。

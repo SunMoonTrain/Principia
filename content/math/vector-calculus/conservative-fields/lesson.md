@@ -22,7 +22,9 @@ status: reviewed
 ::anchor{id="thm-fundamental"}
 **:term[曲线积分基本定理]{id="math.vector-calculus.fundamental-theorem-line-integrals"}（fundamental theorem for line integrals）**　设$f$在区域$D$上有:term[连续]{id="math.vector-calculus.continuous"}（continuous）的:term[偏导数]{id="math.vector-calculus.partial-derivative"}（partial derivative），$C$是$D$里从$A$到$B$的:term[分段光滑]{id="math.vector-calculus.piecewise-smooth"}（piecewise smooth）曲线，则$\int_C\nabla f\cdot\dd\vb r=f(B)-f(A)$。
 
+:::proof
 **证明**：设$C$是$\vb r(t)$（$a\le t\le b$）。由:term[链式法则]{id="math.vector-calculus.chain-rule"}（chain rule），$\dv{}tf\bigl(\vb r(t)\bigr)=\nabla f\cdot\vb r'(t)$，所以$\int_C\nabla f\cdot\dd\vb r=\int_a^b\dv{}tf\bigl(\vb r(t)\bigr)\dd t=f(B)-f(A)$。分段光滑时逐段相加，中间的端点两两抵消。
+:::
 
 为什么重要：它是一元的牛顿-莱布尼茨公式（Newton–Leibniz formula）搬到曲线上：导数的积分只看两端的值。所以:term[梯度场]{id="math.vector-calculus.gradient-field"}（gradient field）沿任何路径的:term[曲线积分]{id="math.vector-calculus.line-integral"}（line integral）只由起点和终点决定，沿:term[闭曲线]{id="math.vector-calculus.closed-curve"}（closed curve）的积分是零。重力$(0,0,-mg)$是$-mgz$的:term[梯度]{id="math.vector-calculus.gradient"}（gradient），做的功只看高度差，正是这个道理。
 
@@ -34,7 +36,9 @@ $\vb F$在区域$D$上:term[连续]{id="math.vector-calculus.continuous"}。如�
 ::anchor{id="thm-potential"}
 设$D$是区域（任意两点能用$D$里的曲线连起来的:term[开集]{id="math.topology.open-set"}（open set）），$\vb F$在$D$上连续。$\vb F$是保守场，当且仅当有函数$f$使$\vb F=\nabla f$，即$\vb F$是:term[梯度场]{id="math.vector-calculus.gradient-field"}；这样的$f$叫作$\vb F$的:term[势函数]{id="math.vector-calculus.potential-function"}（potential function），在$D$上它最多差一个常数。
 
+:::proof
 **证明思路**：有势函数时，由基本定理，积分只看两端，所以是保守场。反过来，在$D$里取定一点$A$，令$f(\vb x)=\int_A^{\vb x}\vb F\cdot\dd\vb r$，沿哪条曲线都行，路径无关保证它有意义。从$\vb x$沿$x$方向再走一小段，$f\bigl(\vb x+(h,0,0)\bigr)-f(\vb x)=\int_0^hP\bigl(\vb x+(s,0,0)\bigr)\dd s$，除以$h$、令$h\to0$得$f_x=P$，另两个分量同理。
+:::
 
 为什么叫「保守」：在保守的力场（force field）里，力做的功只由位置决定，可以定义势能（potential energy）$U=-f$，力$\vb F=-\nabla U$；物体沿闭曲线走一圈回到原处，能量不多也不少，机械能守恒。物理书习惯写$\vb F=-\nabla U$，数学书习惯写$\vb F=\nabla f$，只差一个符号。
 
@@ -49,7 +53,9 @@ $\vb F$在区域$D$上:term[连续]{id="math.vector-calculus.continuous"}。如�
 ::anchor{id="thm-simply-connected"}
 **单连通区域上的判别法**　$D$是单连通区域，$\vb F$在$D$上有连续的:term[偏导数]{id="math.vector-calculus.partial-derivative"}。$\vb F$是保守场，当且仅当$\curl\vb F=\vb 0$；平面上就是$Q_x=P_y$。
 
+:::proof
 **证明思路**：必要性见上。充分性要说明「旋度为零」能推出「沿每一条闭曲线:term[环量]{id="math.vector-calculus.circulation"}为零」：平面的情形在[格林公式](lesson:math.vector-calculus.greens-theorem)里证明，空间的情形要用:term[斯托克斯公式]{id="math.vector-calculus.stokes-theorem"}（Stokes' theorem），证明见[斯托克斯公式](lesson:math.vector-calculus.stokes-theorem#thm-simply-connected-space)。
+:::
 
 为什么要单连通：例 2 的场在原点以外旋度处处为零，可绕原点一圈的环量是$2\pi$。旋度为零只说明每一小块不转；绕着洞的那一圈缩不成小圈，各处的「不转」拼不成整体的「不转」。
 

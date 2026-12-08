@@ -27,7 +27,9 @@ $\int_0^\infty e^{-t}\dd t=1$，$\int_0^\infty te^{-t}\dd t=1$，$\int_0^\infty 
 ::anchor{id="thm-gamma-converges"}
 **定理 1**　$x>0$时这个反常积分（improper integral）收敛（convergent），$x\le0$时发散（divergent）。
 
+:::proof
 **证明**：拆成$\int_0^1$和$\int_1^\infty$两段。在$(0,1]$上$0<t^{x-1}e^{-t}\le t^{x-1}$，而$x>0$时$\int_0^1t^{x-1}\dd t=\frac1x$收敛。在$[1,+\infty)$上，$t^{x+1}e^{-t}\to0$（$t\to+\infty$，见[用幂级数定义指数函数与对数](lesson:math.analysis.exp-log-construction)的例 1），所以它不超过某个常数$K$，$t^{x-1}e^{-t}\le\frac{K}{t^2}$，$\int_1^\infty$也收敛。$x\le0$时，$(0,1]$上$t^{x-1}e^{-t}\ge e^{-1}t^{-1}$，而$\int_0^1\frac{\dd t}{t}$发散，所以整个积分发散。
+:::
 
 为什么这样定义：指数写成$x-1$而不是$x$，是历史上勒让德（Legendre）定下的记号，这样$\Gamma(n)=(n-1)!$，第 6 题里的贝塔函数（beta function）公式也更整齐。边界情况：$x\to0^+$时$\Gamma(x)\ge\int_0^1t^{x-1}e^{-1}\dd t=\frac{1}{ex}\to+\infty$，$\Gamma$在$0$处没有定义，也不能:term[连续]{id="math.analysis.continuous-function"}（continuous）地补上一个值。
 
@@ -36,7 +38,9 @@ $\int_0^\infty e^{-t}\dd t=1$，$\int_0^\infty te^{-t}\dd t=1$，$\int_0^\infty 
 ::anchor{id="thm-gamma-recursion"}
 **定理 2**　$x>0$时$\Gamma(x+1)=x\Gamma(x)$；$\Gamma(1)=1$；因此正整数$n$满足$\Gamma(n+1)=n!$。
 
+:::proof
 **证明**：由乘积的求导法则，$\bigl(t^xe^{-t}\bigr)'=xt^{x-1}e^{-t}-t^xe^{-t}$。在$[\varepsilon,A]$上用:term[牛顿-莱布尼茨公式]{id="math.analysis.newton-leibniz-formula"}（Newton-Leibniz formula），得$A^xe^{-A}-\varepsilon^xe^{-\varepsilon}=x\int_\varepsilon^At^{x-1}e^{-t}\dd t-\int_\varepsilon^At^xe^{-t}\dd t$。令$\varepsilon\to0^+$、$A\to+\infty$，左边趋于$0$（$x>0$），得$0=x\Gamma(x)-\Gamma(x+1)$。又$\Gamma(1)=\int_0^\infty e^{-t}\dd t=1$，由数学归纳法（mathematical induction），$\Gamma(n+1)=n\Gamma(n)=\cdots=n!$。
+:::
 
 为什么想到这么做：这就是:term[分部积分]{id="math.calculus.integration-by-parts"}（见[分部积分法](lesson:math.calculus.integration-by-parts)）：把$t^x$求导、降一次幂，把$e^{-t}$积分。微积分里算$\int_0^\infty t^ne^{-t}\dd t$用的就是这一步，现在$x$不必是整数。反复用定理 2，任何$\Gamma(x)$都能化成某个$\Gamma(x')$乘一串因子，$0<x'\le1$。
 
@@ -45,7 +49,9 @@ $\int_0^\infty e^{-t}\dd t=1$，$\int_0^\infty te^{-t}\dd t=1$，$\int_0^\infty 
 ::anchor{id="thm-gamma-half"}
 **定理 3**　$\Gamma\bigl(\frac12\bigr)=\sqrt\pi$。
 
+:::proof
 **证明**：换元（substitution）$t=u^2$（$u>0$），先在$[\varepsilon,A]$上换元再取极限（换元公式见[换元积分法](lesson:math.calculus.substitution)），得$\Gamma\bigl(\frac12\bigr)=\int_0^\infty t^{-1/2}e^{-t}\dd t=\int_0^\infty\frac1ue^{-u^2}\cdot2u\dd u=2\int_0^\infty e^{-u^2}\dd u$。由[极坐标下的二重积分](lesson:math.vector-calculus.polar-double-integrals)，$\int_{-\infty}^\infty e^{-u^2}\dd u=\sqrt\pi$；$e^{-u^2}$是偶函数（even function），所以$2\int_0^\infty e^{-u^2}\dd u=\sqrt\pi$。
+:::
 
 再用定理 2，$\Gamma\bigl(\frac32\bigr)=\frac12\sqrt\pi$，$\Gamma\bigl(\frac52\bigr)=\frac32\cdot\frac12\sqrt\pi$，依此类推：半整数处的值都是$\sqrt\pi$的有理数倍。
 
@@ -54,7 +60,9 @@ $\int_0^\infty e^{-t}\dd t=1$，$\int_0^\infty te^{-t}\dd t=1$，$\int_0^\infty 
 ::anchor{id="thm-gamma-smooth"}
 **定理 4**　$\Gamma$在$(0,+\infty)$上:term[可导]{id="math.analysis.differentiable-function"}（differentiable），$\Gamma'(x)=\int_0^\infty t^{x-1}\ln t\,e^{-t}\dd t$。
 
+:::proof
 **证明**：任取$[c,d]\subset(0,+\infty)$，把$\Gamma$拆成$\int_1^\infty$和$\int_0^1$。第一段：$\frac{\partial}{\partial x}\bigl(t^{x-1}e^{-t}\bigr)=t^{x-1}\ln t\,e^{-t}$，在$[1,+\infty)\times[c,d]$上，由$\ln t\le t$，它不超过$g(t)=t^de^{-t}$，$\int_1^\infty g$收敛，由[含参变量积分](lesson:math.analysis.parameter-integrals#thm-leibniz-improper)的定理 4，可以:term[积分号下求导]{id="math.analysis.differentiation-under-integral"}（differentiation under the integral sign）。第二段换元$t=\frac1s$，化成$\int_1^\infty s^{-x-1}e^{-1/s}\dd s$；对$x$的偏导数的绝对值是$s^{-x-1}\ln s\,e^{-1/s}\le s^{-c-1}\ln s$，它在$[1,+\infty)$上的积分收敛，同样可以求导。两段的导数合起来（第二段换回$t$），就是要证的式子。
+:::
 
 为什么想到这么做：那里的定理 4 只管$[a,+\infty)$这种区间。$\int_0^1$的麻烦在$t=0$附近，换元$t=\frac1s$把它搬到了无穷远处。可导的函数一定:term[连续]{id="math.analysis.continuous-function"}，所以$\Gamma$是连续函数；再求一次导会得到什么，见第 5 题。
 

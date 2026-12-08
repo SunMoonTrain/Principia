@@ -24,7 +24,9 @@ status: reviewed
 ::anchor{id="thm-eigen-solution"}
 **特征值（eigenvalue）给出的解**　设$\lambda$是$A$的特征值，$\vb v$是对应的特征向量（eigenvector），即$A\vb v=\lambda\vb v$、$\vb v\ne\vb 0$，则$\vb x(t)=e^{\lambda t}\vb v$是$\vb x'=A\vb x$的解；反过来，形如$e^{\lambda t}\vb v$（$\vb v\ne\vb 0$）的解，$\lambda$、$\vb v$一定是$A$的特征值和特征向量。
 
+:::proof
 **证明思路**：就是上面的代入：$\vb x'=A\vb x$对所有$t$成立，当且仅当$\lambda\vb v=A\vb v$。几何上（$\lambda$、$\vb v$是实的时），这个解的方向始终是$\vb v$，只是长度按$e^{\lambda t}$变化：在:term[相平面]{id="math.ode.phase-plane"}（phase plane）上，它的:term[轨线]{id="math.ode.trajectory"}（trajectory）落在过原点、沿$\vb v$的直线上，$\lambda<0$时沿直线趋向原点，$\lambda>0$时沿直线离开原点。
+:::
 
 例如$y''+py'+qy=0$化成的方程组，$A=\begin{pmatrix}0&1\\-q&-p\end{pmatrix}$，特征多项式（characteristic polynomial）是$\det(A-\lambda I)=\lambda^2+p\lambda+q$，正是二阶方程的:term[特征方程]{id="math.ode.characteristic-equation"}；特征值$\lambda$对应的特征向量是$(1,\lambda)$，解$e^{\lambda t}(1,\lambda)$的第一个分量就是以前的$e^{\lambda t}$（第 6 题）。
 
@@ -33,7 +35,9 @@ status: reviewed
 ::anchor{id="thm-eigen-general"}
 **用特征向量写出全部的解**　设$n\times n$的实矩阵$A$有$n$个线性无关的特征向量$\vb v_1,\dots,\vb v_n$，对应的特征值$\lambda_1,\dots,\lambda_n$都是实数（可以有相同的）。则$\vb x'=A\vb x$的:term[通解]{id="math.ode.general-solution"}（general solution）是$\vb x=c_1e^{\lambda_1t}\vb v_1+\dots+c_ne^{\lambda_nt}\vb v_n$，以$e^{\lambda_it}\vb v_i$为列的矩阵是一个:term[基本解矩阵]{id="math.ode.fundamental-matrix"}（fundamental matrix）。
 
+:::proof
 **证明思路**：由上面的定理，每个$e^{\lambda_it}\vb v_i$都是解。它们在$t=0$处的值$\vb v_1,\dots,\vb v_n$线性无关，由[解的结构](lesson:math.ode.first-order-systems#thm-linear-system-space)，这$n$个解线性无关，正好是$n$维解空间的一组基。初值$\vb x(0)=\vb x_0$定出系数：$c_1\vb v_1+\dots+c_n\vb v_n=\vb x_0$，$c_i$是$\vb x_0$在特征向量这组基下的坐标。
+:::
 
 $n$个实特征值互不相同时，对应的特征向量一定线性无关，定理的条件自动满足。特征值有相同的时，只要对应的特征向量够数，照样可以用这个定理（例 2）。特征值是复数、或特征向量不够$n$个时，见以后的[平面线性系统的相图](lesson:math.ode.phase-plane-linear)和[矩阵指数](lesson:math.ode.matrix-exponential)。
 
@@ -42,7 +46,9 @@ $n$个实特征值互不相同时，对应的特征向量一定线性无关，�
 ::anchor{id="thm-decoupling"}
 **解耦（decoupling）**　设$A=PDP^{-1}$，$D=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$，$P$的各列是对应的特征向量。令$\vb x=P\vb y$，方程组$\vb x'=A\vb x$就化成$\vb y'=D\vb y$，即$y_i'=\lambda_iy_i$（$i=1,\dots,n$），$n$个方程互不相关。
 
+:::proof
 **证明思路**：$P$是常数矩阵，$\vb x'=P\vb y'$，代入得$P\vb y'=AP\vb y$，两边左乘$P^{-1}$，$\vb y'=P^{-1}AP\vb y=D\vb y$。于是$y_i=c_ie^{\lambda_it}$，$\vb x=P\vb y=\sum c_ie^{\lambda_it}\vb v_i$，和上面的:term[通解]{id="math.ode.general-solution"}一致。
+:::
 
 对角化（diagonalization）在方程组里的意思正在于此：换到特征向量作基的坐标里，各个坐标各自按指数变化，互不牵连。由此也看得出解的长期行为：所有$\lambda_i<0$时，每个解都趋于$\vb 0$；有一个$\lambda_i>0$时，只要初值在$\vb v_i$方向上的坐标不为零，解就随$t$增大而无界（第 5 题）。
 

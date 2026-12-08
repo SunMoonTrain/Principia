@@ -22,6 +22,7 @@ status: reviewed
 ::anchor{id="thm-cauchy-formula"}
 **定理（:term[柯西积分公式]{id="math.complex-analysis.cauchy-integral-formula"}，Cauchy's integral formula）**　设$f$在以$a$为圆心、半径为$R$的:term[开圆盘]{id="math.complex-analysis.open-disc"}（open disc）$\Delta$上:term[全纯]{id="math.complex-analysis.holomorphic-function"}，$0<r<R$，$C_r$是圆周$|\zeta-a|=r$，取逆时针方向。则对满足$|z-a|<r$的每个$z$，$f(z)=\frac1{2\pi i}\oint_{C_r}\frac{f(\zeta)}{\zeta-z}\,\dd\zeta$。
 
+:::proof
 **证明**：固定$z$。令$g(\zeta)=\frac{f(\zeta)-f(z)}{\zeta-z}$（$\zeta\ne z$），$g(z)=f'(z)$。由导数的定义，$\zeta\to z$时$g(\zeta)\to f'(z)$，所以$g$在$\Delta$上连续；在$\zeta\ne z$处，$g$是两个全纯函数的商，分母不为$0$，所以全纯。由[允许一个例外点](lesson:math.complex-analysis.goursat#thm-goursat-point)的定理，$g$沿$\Delta$里每个三角形的边界积分为$0$，再由[圆盘里的原函数](lesson:math.complex-analysis.goursat#thm-disc-antiderivative)，$\oint_{C_r}g\,\dd\zeta=0$，即
 
 $$
@@ -29,6 +30,7 @@ $$
 $$
 
 右边的积分里，$\frac1{\zeta-z}$在去掉$z$的平面上全纯，导数$-\frac1{(\zeta-z)^2}$连续，$z$在$C_r$里面，由[变形积分路径](lesson:math.complex-analysis.cauchy-theorem#thm-deformation)，它等于$2\pi i$。两边除以$2\pi i$即得公式。
+:::
 
 为什么想到这么做：$\frac{f(\zeta)}{\zeta-z}$在$\zeta=z$处分母为$0$，不能直接用圆盘里的:term[原函数]{id="math.complex-analysis.antiderivative"}（antiderivative）。减去$\frac{f(z)}{\zeta-z}$，分子在$\zeta=z$处也为$0$，商变得连续，只剩一个不知道是否全纯的点，[古尔萨定理](lesson:math.complex-analysis.goursat)一节正是为这一步准备的；减掉的部分是常数$f(z)$乘$\frac1{\zeta-z}$，积分可以直接算。
 
@@ -39,11 +41,13 @@ $$
 ::anchor{id="thm-mean-on-circle"}
 **定理**　在上面定理的条件下，$f(a)=\frac1{2\pi}\int_0^{2\pi}f(a+re^{it})\,\dd t$，即$f$在圆心的值等于它在圆周$C_r$上的平均值（average value）。
 
+:::proof
 **证明**：在公式里取$z=a$。$C_r$的参数是$\zeta=a+re^{it}$，$0\le t\le2\pi$，$\dd\zeta=ire^{it}\,\dd t$，$\zeta-a=re^{it}$，所以
 
 $$
 f(a)=\frac1{2\pi i}\int_0^{2\pi}\frac{f(a+re^{it})}{re^{it}}\,ire^{it}\,\dd t=\frac1{2\pi}\int_0^{2\pi}f(a+re^{it})\,\dd t.
 $$
+:::
 
 为什么有用：分别取:term[实部]{id="math.complex-analysis.real-part"}（real part）和:term[虚部]{id="math.complex-analysis.imaginary-part"}（imaginary part），$f$的实部、虚部在圆心的值也都等于各自在圆周上的平均值，这能用来算一些实积分（例 2）。[平均值性质与最大模原理](lesson:math.complex-analysis.maximum-modulus)一节由它证明：不是常数的:term[全纯函数]{id="math.complex-analysis.holomorphic-function"}，$|f|$在圆盘内部取不到最大值。边界情况：只有圆心有这样简单的形式；圆内别的点$z$，公式里的权重$\frac1{\zeta-z}$随$\zeta$变化，$f(z)$一般不是圆周上的平均值，比如$f(z)=z$在单位圆周上的平均值是$0$，却不等于$f\bigl(\frac12\bigr)$。
 
@@ -52,7 +56,9 @@ $$
 ::anchor{id="thm-cauchy-formula-curve"}
 **定理**　设$C$是分段光滑（piecewise smooth）的简单闭曲线（simple closed curve），取逆时针方向，$f$在一个包含$C$和它围成的部分的:term[开集]{id="math.complex-analysis.open-set"}（open set）$D$上:term[全纯]{id="math.complex-analysis.holomorphic-function"}、$f'$连续，$z$在$C$围成的部分里面。则$f(z)=\frac1{2\pi i}\oint_C\frac{f(\zeta)}{\zeta-z}\,\dd\zeta$。
 
+:::proof
 **证明**：取$\rho_0>0$，使$0<\rho<\rho_0$时圆周$C_\rho$：$|\zeta-z|=\rho$都落在$C$围成的部分里面。$\frac{f(\zeta)}{\zeta-z}$在$D$去掉$z$以后的开集上全纯，导数$\frac{f'(\zeta)}{\zeta-z}-\frac{f(\zeta)}{(\zeta-z)^2}$连续，由[变形积分路径](lesson:math.complex-analysis.cauchy-theorem#thm-deformation)，对每个这样的$\rho$，$\oint_C\frac{f(\zeta)}{\zeta-z}\dd\zeta=\oint_{C_\rho}\frac{f(\zeta)}{\zeta-z}\dd\zeta$。左边和$\rho$无关；$f$在$z$处连续，由[复积分](lesson:math.complex-analysis.contour-integrals)第 6 题，$\rho\to0^+$时右边趋于$2\pi if(z)$。所以左边就等于$2\pi if(z)$。
+:::
 
 为什么有用：多项式、$e^z$、$\sin z$、$\cos z$，以及它们的和、积和分母不为$0$处的商，导数都明显连续，对它们，圆周可以换成正方形、椭圆这类任何绕着$z$的简单闭曲线。条件「$f'$连续」只是为了用变形积分路径；[高阶导数与莫雷拉定理](lesson:math.complex-analysis.higher-derivatives)一节会证明全纯函数的导数自动连续，那时这个条件就去掉了。边界情况：$z$在$C$外面时，$\frac{f(\zeta)}{\zeta-z}$在$D$去掉$z$以后的开集上全纯、导数连续，这个开集包含$C$和它围成的部分，由:term[柯西积分定理]{id="math.complex-analysis.cauchy-theorem"}（Cauchy's integral theorem），积分是$0$。
 

@@ -27,21 +27,27 @@ status: reviewed
 ::anchor{id="thm-triangular"}
 **三角矩阵的行列式**　三角矩阵的行列式等于主对角线上各数的乘积。
 
+:::proof
 **证明思路**：按[行列式由三条性质确定](lesson:math.linear-algebra.determinant#thm-det-unique)展开，每一项从每一列、每一行各取一个数。上三角时，第一列只有第$1$行的数可能不为零，这一项只能取$a_{11}$；第二列剩下的行里只有第$2$行可能不为零，只能取$a_{22}$；依此类推，不为零的只有$a_{11}a_{22}\cdots a_{nn}$这一项，它的行号就是$1,2,\dots,n$，符号为正。下三角时从最后一列倒着取，道理一样。
+:::
 
 ### 转置与行变换
 
 ::anchor{id="thm-det-transpose"}
 **:term[转置]{id="math.linear-algebra.transpose"}不变**　$\det A\T=\det A$。
 
+:::proof
 **证明思路**：展开式的每一项是从每一行、每一列各取一个数相乘，转置只是把「行」「列」两个字对调，乘积还是那些乘积。一项的符号是：列按顺序排好时，行号要交换几次才排成$1,\dots,n$；把这些交换倒着做，就得到行按顺序排好时列号的排法，交换次数相同，所以每一项的符号也不变。例如三阶的一项$a_{21}a_{32}a_{13}$：列按顺序排时行号是$(2,3,1)$，行按顺序排时列号是$(3,1,2)$，各交换两次排好，符号都是正号。
+:::
 
 由这个定理，:term[行列式]{id="math.linear-algebra.determinant"}对每一行也是线性的，有两行相同时也为零；对列说的每一条性质，对行都成立。
 
 ::anchor{id="thm-row-ops-det"}
 **行变换怎样改变行列式**　交换两行，行列式变号；某一行乘以数$c$，行列式乘以$c$；把一行的倍数加到另一行上，行列式不变。
 
+:::proof
 **证明思路**：对列，这三条在[行列式：有向面积与体积](lesson:math.linear-algebra.determinant)里已经由:term[多重线性]{id="math.linear-algebra.multilinear"}和:term[交错]{id="math.linear-algebra.alternating"}得到；转置以后行变成列，行列式不变，所以对行也成立。
+:::
 
 于是算行列式，只要用:term[初等行变换]{id="math.linear-algebra.elementary-row-operation"}（elementary row operations）把:term[方阵]{id="math.linear-algebra.square-matrix"}化成:term[上三角矩阵]{id="math.linear-algebra.upper-triangular-matrix"}，一边记下交换了几次、哪些行乘过数，最后乘出主对角线（例 1）。化的过程中某一列找不到:term[主元]{id="math.linear-algebra.pivot"}（pivot）时，得到的三角矩阵主对角线上有$0$，行列式就是$0$。
 
@@ -50,14 +56,18 @@ status: reviewed
 ::anchor{id="thm-det-product"}
 **乘积的:term[行列式]{id="math.linear-algebra.determinant"}**　同阶:term[方阵]{id="math.linear-algebra.square-matrix"}$A$、$B$满足$\det(AB)=\det A\det B$。
 
+:::proof
 **证明思路**：固定$A$，看$f(B)=\det(AB)$。$AB$的第$j$列是$A\vb b_j$（[矩阵与矩阵乘法](lesson:math.linear-algebra.matrices#def-matrix-product)），它对$\vb b_j$是线性的，$B$有两列相同时$AB$也有两列相同，所以$f$对$B$的各列也满足:term[多重线性]{id="math.linear-algebra.multilinear"}和:term[交错]{id="math.linear-algebra.alternating"}。把[行列式由三条性质确定](lesson:math.linear-algebra.determinant#thm-det-unique)的展开照搬一遍，只是最后不用$\det I=1$，得到$f(B)=f(I)\det B=\det A\det B$。
+:::
 
 几何上，先作用$B$，体积放大$|\det B|$倍；再作用$A$，又放大$|\det A|$倍；朝向（orientation）翻两次就翻回来，所以符号也相乘。
 
 ::anchor{id="thm-det-invertible"}
 **:term[可逆]{id="math.linear-algebra.invertible"}当且仅当行列式不为零**　方阵$A$可逆，当且仅当$\det A\ne0$；可逆时$\det A^{-1}=\frac1{\det A}$。
 
+:::proof
 **证明思路**：可逆时$\det A\det A^{-1}=\det I=1$，所以$\det A\ne0$，并且$\det A^{-1}=\frac1{\det A}$。不可逆时，由[可逆与方程组](lesson:math.linear-algebra.matrix-inverse#thm-invertible)，$A\vb x=\vb 0$有非零解$\vb x$；取$x_j\ne0$，第$j$列就是其余各列的组合$\vb a_j=-\frac1{x_j}\sum_{i\ne j}x_i\vb a_i$，由[行列式：有向面积与体积](lesson:math.linear-algebra.determinant)第 5 题，$\det A=0$。二阶时，这正是[二阶矩阵的逆](lesson:math.linear-algebra.matrix-inverse#thm-two-by-two)里$ad-bc\ne0$的条件。
+:::
 
 ### 按行展开
 
@@ -69,7 +79,9 @@ status: reviewed
 ::anchor{id="thm-cofactor-expansion"}
 **按行展开**　对任何一行$i$，$\det A=a_{i1}C_{i1}+a_{i2}C_{i2}+\dots+a_{in}C_{in}$；按任何一列展开也一样。
 
+:::proof
 **证明思路**：第$i$行是$a_{i1}(1,0,\dots,0)+\dots+a_{in}(0,\dots,0,1)$，由对行的线性，$\det A$是$n$个行列式的组合，第$j$个是把第$i$行换成第$j$个位置为$1$的那一行。把这一行逐次和上面相邻的行交换、换到第一行，再把第$j$列逐次和左边相邻的列交换、换到第一列，共交换$(i-1)+(j-1)$次，符号是$(-1)^{i+j}$。这时第一行是$(1,0,\dots,0)$，把它的倍数从下面各行减去，第一列除了左上角都变成$0$；再按定义展开，第一列只能取左上角的$1$，剩下的正是$M_{ij}$的展开式。
+:::
 
 按有许多$0$的行或列展开最省事（例 2）。三阶时按第一行展开，得到的正是[行列式：有向面积与体积](lesson:math.linear-algebra.determinant)里的六项公式。
 

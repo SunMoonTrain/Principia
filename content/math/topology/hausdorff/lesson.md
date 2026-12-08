@@ -40,19 +40,25 @@ status: reviewed
 ::anchor{id="thm-metric-hausdorff"}
 **定理**　:term[度量空间]{id="math.topology.metric-space"}都是豪斯多夫空间。
 
+:::proof
 **证明**：设$x\ne y$，$r=\frac{d(x,y)}2>0$。若有$z\in B(x,r)\cap B(y,r)$，由:term[三角不等式]{id="math.topology.triangle-inequality"}（triangle inequality），$d(x,y)\le d(x,z)+d(z,y)<2r=d(x,y)$，矛盾。所以:term[开球]{id="math.topology.open-ball"}$B(x,r)$、$B(y,r)$是不相交的邻域。
+:::
 
 ::anchor{id="thm-limit-unique"}
 **定理**　豪斯多夫空间里，点列至多有一个:term[极限]{id="math.topology.sequence-limit"}。
 
+:::proof
 **证明**：设$x_n\to x$，$x_n\to y$，$x\ne y$。取$x$、$y$的不相交的邻域$N$、$N'$，从某一项起$x_n\in N$，也从某一项起$x_n\in N'$，两者都满足的项属于$N\cap N'=\varnothing$，矛盾。
+:::
 
 所以豪斯多夫空间里可以写$\lim_{n\to\infty}x_n$。数学分析里极限唯一，靠的正是$\R$是豪斯多夫的；[用幂级数定义指数函数与对数](lesson:math.analysis.exp-log-construction#def-e)把乘方「连续地延拓到了无理数上」，延拓只有一种：两个连续函数（continuous function）在$\Q$上相等就处处相等，见第 6 题。
 
 ::anchor{id="thm-finite-closed"}
 **定理**　豪斯多夫空间里，有限集（finite set）都是:term[闭集]{id="math.topology.closed-set"}（closed set）。
 
+:::proof
 **证明**：$\varnothing$是闭集；非空有限集是有限个$\{x\}$的并，由[拓扑空间](lesson:math.topology.topological-spaces#thm-closed-sets)只要看$\{x\}$。$y\ne x$时，$y$有不含$x$的邻域，所以$X\setminus\{x\}$是它每一点的邻域，由[闭包、内部与边界](lesson:math.topology.closure-interior#thm-open-neighborhood)是开集。
+:::
 
 ::anchor{id="def-t1-space"}
 设$X$是拓扑空间。如果$X$的每个$\{x\}$都是闭集，就说$X$是$T_1$空间（$T_1$ space）。

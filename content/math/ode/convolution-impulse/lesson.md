@@ -27,7 +27,9 @@ status: reviewed
 ::anchor{id="thm-second-shift"}
 **时间平移**　设$\mathcal L\{f\}=F$，$c\ge0$，则$\mathcal L\{u_c(t)f(t-c)\}=e^{-cs}F(s)$；特别地，$\mathcal L\{u_c(t)\}=\frac{e^{-cs}}{s}$。
 
+:::proof
 **证明思路**：$\int_0^{+\infty}e^{-st}u_c(t)f(t-c)\dd t=\int_c^{+\infty}e^{-st}f(t-c)\dd t$，换元$\tau=t-c$，等于$e^{-cs}\int_0^{+\infty}e^{-s\tau}f(\tau)\dd\tau=e^{-cs}F(s)$。和[乘$e^{at}$的平移](lesson:math.ode.laplace-transform#thm-laplace-shift)对照：在$t$这边乘$e^{at}$，$s$那边平移；在$t$这边平移，$s$那边乘$e^{-cs}$。
+:::
 
 ### 冲激
 
@@ -48,7 +50,9 @@ status: reviewed
 ::anchor{id="thm-convolution"}
 **卷积定理**　设$f$、$g$分段连续（piecewise continuous）、是:term[指数阶]{id="math.ode.exponential-order"}（exponential order）的，则$\mathcal L\{f*g\}=F(s)G(s)$。所以初值都为零时，$y''+ay'+by=g$的解是$y=h*g=\int_0^th(t-\tau)g(\tau)\dd\tau$。
 
+:::proof
 **证明思路**：$F(s)G(s)=\int_0^{+\infty}\int_0^{+\infty}e^{-s(\tau+\sigma)}f(\tau)g(\sigma)\dd\sigma\dd\tau$；令$t=\tau+\sigma$，再交换二重积分（double integral）的次序，它变成$\int_0^{+\infty}e^{-st}\Bigl(\int_0^tf(\tau)g(t-\tau)\dd\tau\Bigr)\dd t$。积分区域无界，被积函数的绝对值在区域上的积分有限时可以这样交换（这里不证）；$s$足够大时这一条满足，详细的推导见第 5 题。由$Y=HG$和逆变换的唯一性，$y=h*g$。
+:::
 
 对$y''+y=g$，$h=\sin t$，$y=\int_0^t\sin(t-\tau)g(\tau)\dd\tau$，这正是[常数变易法](lesson:math.ode.variation-of-parameters)（variation of parameters）给出的那个积分。
 

@@ -41,6 +41,7 @@ status: reviewed
 ::anchor{id="thm-recursion"}
 **:term[递归定理]{id="math.logic-sets.recursion-theorem"}（recursion theorem）**　设$X$是集合，$c\in X$，$g:X\to X$。则恰有一个映射$h:\N\to X$，使$h(0)=c$，并且对每个$n\in\N$，$h(S(n))=g(h(n))$。
 
+:::proof
 **证明**：先证至少有一个。看:term[笛卡儿积]{id="math.logic-sets.cartesian-product"}（Cartesian product）$\N\times X$的满足下面两条的:term[子集]{id="math.logic-sets.subset"}$R$：(i) $(0,c)\in R$；(ii) 对每个$(n,x)\in R$，都有$(S(n),g(x))\in R$。$\N\times X$本身就是一个。
 
 用$\mathcal R$记所有这样的$R$组成的集合，它不空，照[集族的并与交](lesson:math.logic-sets.indexed-families#def-family-union-intersection)拿它自己当:term[指标集]{id="math.logic-sets.index-set"}（index set），取:term[集族的交]{id="math.logic-sets.family-intersection"}（intersection of a family）$T=\bigcap_{R\in\mathcal R}R$。(i)、(ii) 对每个$R$都成立，所以$T$也满足 (i)、(ii)；它包含在每个$R$里，是其中最小的。
@@ -52,6 +53,7 @@ status: reviewed
 于是令$h(n)$为使$(n,x)\in T$的那个$x$，就得到映射$h:\N\to X$。由 (i)，$h(0)=c$；由 (ii)，$(S(n),g(h(n)))\in T$，即$h(S(n))=g(h(n))$。
 
 再证至多有一个。设$h$、$h'$都满足条件，令$A=\{n\in\N:h(n)=h'(n)\}$。$h(0)=c=h'(0)$，$0\in A$；$n\in A$时，$h(S(n))=g(h(n))=g(h'(n))=h'(S(n))$，$S(n)\in A$。由公理 (5)，$A=\N$，所以$h=h'$。
+:::
 
 为什么想到取交：要的是从$(0,c)$出发、一步步走得到的那些:term[有序对]{id="math.logic-sets.ordered-pair"}（ordered pair），别的一概不要。拿$X=\N$、$c=1$、$g(x)=2x$来看，走得到的是$(0,1),(1,2),(2,4),\dots$；再添上所有的$(n,0)$，(i)、(ii) 也都满足，可$0$对应了$1$和$0$两个数，不是映射。走得到的那些自己就满足 (i)、(ii)，所以取交正好筛掉走不到的，剩下的每个$n$恰配一个$x$。
 

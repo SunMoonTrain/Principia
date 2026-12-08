@@ -30,6 +30,7 @@ $z^2+4z+1$的根是$-2\pm\sqrt3$，只有$z_1=-2+\sqrt3$在单位圆里。它是
 ::anchor{id="thm-trig-period"}
 **定理**　设$R(\sin\theta,\cos\theta)$是三角函数有理式（rational function of sine and cosine），对每个实数$\theta$都有定义（算的时候不出现除以$0$）。令$F(z)=\frac1{iz}R\Bigl(\frac{z-z^{-1}}{2i},\frac{z+z^{-1}}2\Bigr)$，则$F$在单位圆周上处处:term[全纯]{id="math.complex-analysis.holomorphic-function"}（holomorphic），在单位圆里只有有限个:term[孤立奇点]{id="math.complex-analysis.isolated-singularity"}（isolated singularity）$z_1,\dots,z_n$，并且$\int_0^{2\pi}R(\sin\theta,\cos\theta)\,\dd\theta=2\pi i\sum_{k=1}^n\Res_{z=z_k}F(z)$。
 
+:::proof
 **证明**：$F$由$z$和常数经有限次四则运算得到，是$z$的有理函数（rational function），奇点只能是分母的有限个根。$z=e^{i\theta}$时，由欧拉公式，$\frac{z-z^{-1}}{2i}=\sin\theta$，$\frac{z+z^{-1}}2=\cos\theta$，算$F(z)$的各步就是算$R(\sin\theta,\cos\theta)$的各步再除以$iz$，都不出现除以$0$；各个分母连续，在圆周上每点附近也不为$0$，所以$F$在单位圆周上全纯。由复积分的定义，
 
 $$
@@ -37,6 +38,7 @@ $$
 $$
 
 平面去掉$F$在圆外的奇点，是包含单位圆周和它围成的部分的:term[开集]{id="math.complex-analysis.open-set"}（open set），$F$在上面除$z_1,\dots,z_n$外全纯，由留数定理，左边等于$2\pi i\sum_{k=1}^n\Res_{z=z_k}F(z)$。
+:::
 
 为什么有用：三角函数有理式处处有定义时，它在一个周期上的积分就化成了$z$的有理函数的留数之和，只要解代数方程、求导数，不用求原函数。[柯西积分定理](lesson:math.complex-analysis.cauchy-theorem)一节第 6 题反过来用过这个代换：把$\oint_{|z|=1}e^z\,\dd z$化成实积分。
 
@@ -62,6 +64,7 @@ $$
 ::anchor{id="thm-rational-real"}
 **定理**　设$P$、$Q$是实系数多项式，$Q$的次数至少比$P$的次数高$2$，$Q$没有实根。则$\int_{-\infty}^{+\infty}\frac{P(x)}{Q(x)}\,\dd x$绝对收敛（absolutely convergent），并且等于$2\pi i\sum_{k=1}^n\Res_{z=z_k}\frac{P(z)}{Q(z)}$，其中$z_1,\dots,z_n$是$Q$在上半平面（upper half-plane）$\Im z>0$里互不相同的全部根。
 
+:::proof
 **证明**：设$Q(z)=b_qz^q+\dots+b_1z+b_0$，$b_q\ne0$，记$B=|b_0|+\dots+|b_{q-1}|$，$A$是$P$的各系数的模之和。$|z|\ge\rho_0=\max\bigl\{1,\frac{2B}{|b_q|}\bigr\}$时，$|Q(z)-b_qz^q|\le B|z|^{q-1}\le\frac{|b_q|}2|z|^q$，由三角不等式，$|Q(z)|\ge\frac{|b_q|}2|z|^q$；又$|P(z)|\le A|z|^{q-2}$。所以
 
 $$
@@ -77,6 +80,7 @@ $$
 $$
 
 由 ML 不等式，第二个积分的模不超过$\frac K{\rho^2}\cdot\pi\rho=\frac{\pi K}\rho$，$\rho\to+\infty$时趋于$0$。积分收敛，$\int_{-\rho}^{\rho}=\int_{-\rho}^0+\int_0^\rho$的两项各自趋于$\int_{-\infty}^0$和$\int_0^{+\infty}$，所以第一个积分趋于$\int_{-\infty}^{+\infty}\frac{P(x)}{Q(x)}\,\dd x$，它就等于右边。
+:::
 
 为什么要先证收敛：围道直接给出的只是对称的极限$\lim_{\rho\to+\infty}\int_{-\rho}^{\rho}$，而$\int_{-\infty}^{+\infty}$收敛要求两端各自收敛（[无穷区间上的反常积分](lesson:math.calculus.improper-integrals#def-improper-both-ends)一节）。$\frac x{1+x^2}$的分母只比分子高一次，$\int_{-\rho}^{\rho}\frac{x\,\dd x}{1+x^2}$对每个$\rho$都是$0$，积分却发散（那一节的常见误区）。
 

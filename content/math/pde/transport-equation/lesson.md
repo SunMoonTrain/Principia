@@ -38,7 +38,9 @@ status: reviewed
 ::anchor{id="thm-transport"}
 **定理 1**　设$\varphi$在$\R$上可导。:term[输运方程]{id="math.pde.transport-equation"}在整个$(x,t)$平面上满足$u(x,0)=\varphi(x)$的可微解恰好有一个，就是$u(x,t)=\varphi(x-ct)$。
 
+:::proof
 **证明思路**：$\varphi(x-ct)$可微，代入方程可以验证它是解。反过来，可微解沿每条:term[特征线]{id="math.pde.characteristic-curve"}不变，过$(x,t)$的那一条在$t=0$时经过$x-ct$，所以$u(x,t)=u(x-ct,0)=\varphi(x-ct)$。
+:::
 
 换一组自变量看：令$\xi=x-ct$、$\tau=t$（这里的$\xi$只是新坐标的名字），记$u(x,t)=w(\xi,\tau)$，由[多个自变量的链式法则](lesson:math.vector-calculus.multivariable-chain-rule#thm-chain-rule-partial)，$u_x=w_\xi$，$u_t=-cw_\xi+w_\tau$，方程变成$w_\tau=0$，$w$只依赖$\xi$。$w_\tau$固定$\xi$，是随水漂流时看到的变化率，$u_t$固定$x$，是站在岸上看到的：偏导数（partial derivative）的值取决于另外哪个变量保持不变（[偏导数](lesson:math.vector-calculus.partial-derivatives)第 7 题）。
 
@@ -54,7 +56,9 @@ $u_x+2xu_y=0$的系数随$x$变。它的:term[特征线]{id="math.pde.characteri
 ::anchor{id="thm-first-order"}
 **定理 2**　设$a$、$b$在平面上某个范围里连续，$\Phi(x,y)$在那里有连续的偏导数，并且$a\Phi_x+b\Phi_y=0$。那么对每个可导的一元函数$F$，$u=F(\Phi)$都是$au_x+bu_y=0$的解，并且沿每条特征线不变。
 
+:::proof
 **证明思路**：由一元的链式法则，$u_x=F'(\Phi)\Phi_x$，$u_y=F'(\Phi)\Phi_y$，所以$au_x+bu_y=F'(\Phi)(a\Phi_x+b\Phi_y)=0$。沿特征线，$\Phi$的变化率是$a\Phi_x+b\Phi_y=0$，所以每条特征线都落在$\Phi$的一条等值线（level curve）上。反过来，可微解沿特征线不变，所以每条特征线都和给初值的曲线恰好交一次时，解由初值唯一定出。
+:::
 
 怎样找$\Phi$：在$a\ne0$的地方，特征线满足$\dv yx=\frac ba$，也就是$b\dd x-a\dd y=0$。[恰当方程](lesson:math.ode.exact-equations#def-exact)一节说，这个方程恰当（exact）时，解曲线都落在势函数（potential function）的等值线上；$\Phi$就是那里的势函数$F$（这里的$F$另有用处），要乘积分因子（integrating factor）才恰当时也一样。上面的例子里$b\dd x-a\dd y=2x\dd x-\dd y$，势函数是$x^2-y$，整个平面上的可微解都是$F(x^2-y)$的样子。
 

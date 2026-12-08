@@ -31,7 +31,9 @@ status: reviewed
 ::anchor{id="thm-legendre-derivative"}
 **:term[勒让德变换]{id="math.vector-calculus.legendre-transform"}的导数**　$f^*$在每一点都可导，并且$(f^*)'(p)=x(p)$：变换后的函数对新变量的导数，正是原来的自变量。
 
+:::proof
 **证明思路**：对任意$p$、$q$，$f^*(q)$是$qx-f(x)$的最大值，不小于它在$x(p)$处的值，所以$f^*(q)\ge qx(p)-f\bigl(x(p)\bigr)=f^*(p)+(q-p)x(p)$；交换$p$、$q$得$f^*(p)\ge f^*(q)+(p-q)x(q)$。两式合起来，$q>p$时$x(p)\le\frac{f^*(q)-f^*(p)}{q-p}\le x(q)$。$x(p)$是严格增加的:term[连续]{id="math.vector-calculus.continuous"}（continuous）函数$f'$的反函数，随$p$连续变化，令$q\to p$，由夹逼得$(f^*)'(p)=x(p)$；$q<p$同理。
+:::
 
 所以$p=f'(x)$和$x=(f^*)'(p)$是一对互逆的关系：两个函数互相用对方的导数当自变量。$x(p)$严格增加，$f^*$也严格凸；进一步还有$(f^*)''(p)=\frac{1}{f''(x(p))}$（第 6 题）。
 
@@ -40,7 +42,9 @@ status: reviewed
 ::anchor{id="thm-legendre-involution"}
 **对合性**　对$f^*$再做一次:term[勒让德变换]{id="math.vector-calculus.legendre-transform"}，得到原来的函数：$(f^*)^*=f$。
 
+:::proof
 **证明思路**：$f^*$严格凸，导数是$x(p)$。对$f^*$做变换时，要由$(f^*)'(p)=x$解出$p$，也就是$x(p)=x$，解是$p=f'(x)$。所以$(f^*)^*(x)=x\,f'(x)-f^*\bigl(f'(x)\bigr)=xf'(x)-\bigl(f'(x)\,x-f(x)\bigr)=f(x)$。
+:::
 
 这说明换自变量没有丢掉信息：知道了$f^*$，就能把$f$完全变回来。几何上，曲线是它全部切线的包络（envelope），$f^*$记下了每个斜率的切线截距，切线族就确定了曲线。对称地写，$p=f'(x)$时$f(x)+f^*(p)=px$。
 

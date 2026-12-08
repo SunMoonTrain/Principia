@@ -40,7 +40,9 @@ $$
 ::anchor{id="thm-general-solution"}
 **定理 1**　设$u$在整个$(x,t)$平面上二阶偏导数连续。$u$满足:term[波动方程]{id="math.pde.wave-equation"}，当且仅当$u=F(x-ct)+G(x+ct)$，其中$F$、$G$是二阶可导（twice differentiable）的一元函数。
 
+:::proof
 **证明思路**：记$u(x,t)=w(\xi,\eta)$。由[多个自变量的链式法则](lesson:math.vector-calculus.multivariable-chain-rule#thm-chain-rule-partial)（chain rule），$u_x=w_\xi+w_\eta$，$u_t=-cw_\xi+cw_\eta$；再求一次，用施瓦茨定理（Schwarz's theorem，见[偏导数](lesson:math.vector-calculus.partial-derivatives#thm-schwarz)）合并混合偏导数（mixed partial derivative），得$u_{tt}-c^2u_{xx}=-4c^2w_{\xi\eta}$。所以方程就是$w_{\xi\eta}=0$：$w_\xi$不随$\eta$变，只是$\xi$的函数；再对$\xi$积分，得$w=F(\xi)+G(\eta)$。反方向是[偏导数](lesson:math.vector-calculus.partial-derivatives)第 5 题。
+:::
 
 $F(x-ct)$是以速度$c$向右传播的:term[行波]{id="math.pde.traveling-wave"}，$G(x+ct)$向左传播。方程是线性的，由:term[叠加原理]{id="math.pde.superposition-principle"}（superposition principle），两列反向行波之和仍是解；定理 1 说，整个平面上二阶偏导数连续的解只有这一种，通解（general solution）里是两个任意的二阶可导的一元函数。
 
@@ -60,7 +62,9 @@ $$
 ::anchor{id="thm-dalembert"}
 **定理 2（:term[达朗贝尔公式]{id="math.pde.dalembert-formula"}，d'Alembert's formula）**　设$\varphi$有连续的二阶导数（second derivative），$\psi$有连续的导数。:term[波动方程]{id="math.pde.wave-equation"}在整个$(x,t)$平面上满足$u(x,0)=\varphi(x)$、$u_t(x,0)=\psi(x)$的二阶偏导数连续的解恰好有一个，就是$u(x,t)=\frac12\bigl[\varphi(x-ct)+\varphi(x+ct)\bigr]+\frac1{2c}\int_{x-ct}^{x+ct}\psi(s)\dd s$。
 
+:::proof
 **证明思路**：上面的推导说明，这样的解只能是这个式子，所以至多有一个。反过来要验证它确实是解，对积分的上下限求导时用[微积分基本定理](lesson:math.calculus.fundamental-theorem#thm-ftc)（fundamental theorem of calculus），完整的验证见第 6 题。
+:::
 
 为什么是这个样子：$\psi=0$时$u=\frac12\bigl[\varphi(x-ct)+\varphi(x+ct)\bigr]$，开始时的形状分成两半，高度减半，各以速度$c$向左右跑开（见几何图像）。第二项把区间$[x-ct,x+ct]$上的初速度累积起来：开始时被推动的每一小段，影响都以速度$c$向两边扩展。边界情况：$\varphi$带折角时（如三角形的脉冲），公式照样给出一个函数，可它在一些点没有二阶偏导数，只是放宽了意思的解（第 7 题）。
 
@@ -76,7 +80,9 @@ $$
 ::anchor{id="thm-finite-speed"}
 **定理 3（:term[有限传播速度]{id="math.pde.finite-propagation-speed"}，finite propagation speed）**　设$\varphi$、$\psi$满足定理 2 的条件，并且在区间$[a,b]$以外都是$0$。那么$t>0$时，定理 2 的解在$[a-ct,b+ct]$以外都是$0$：扰动传开的速度不超过$c$。
 
+:::proof
 **证明思路**：$x>b+ct$时，依赖区间$[x-ct,x+ct]$整个在$b$的右边，那里$\varphi$、$\psi$都是$0$，所以$u(x,t)=0$；$x<a-ct$时同理。
+:::
 
 过一点的两条特征线，很像狭义相对论里:term[光锥]{id="physics.special-relativity.light-cone"}（light cone）的两条光线：从这一点发出的信号，传不出它们向上夹住的范围。
 

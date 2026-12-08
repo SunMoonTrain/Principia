@@ -34,7 +34,9 @@ $f(x)=\frac1x$在$(0,1)$的每一点附近都有上界（upper bound），比如
 ::anchor{id="thm-compact-subset"}
 **定理**　设$X$是拓扑空间，$K\subseteq X$。$K$紧致，当且仅当$X$的任何一族开集只要并起来包含$K$，其中就有有限个并起来也包含$K$。
 
+:::proof
 **证明**：$K$取:term[子空间拓扑]{id="math.topology.subspace-topology"}（subspace topology），开集是$U\cap K$，$U$是$X$的开集（见[拓扑基与子空间拓扑](lesson:math.topology.bases-subspaces#def-subspace-topology)）。$X$的开集$U_i$的并包含$K$，就是$K$的开集$U_i\cap K$的并是$K$，所以$K$紧致时挑得出有限个$U_i$。反过来，设$\{W_i\}_{i\in I}$是$K$的开覆盖，所有使$U\cap K$是某个$W_i$的$X$的开集$U$并起来包含$K$，其中有限个就包含$K$，它们对应的有限个$W_i$的并是$K$。
+:::
 
 以后都用后一种说法，「盖住$K$」指并起来包含$K$。有限集（finite set）总是紧致的，每一点挑一个含它的开集就够了。$K=\{0\}\cup\{\frac1n:n\in\N^+\}$是$\R$的紧致集：盖住它的开集里取一个含$0$的，它含有某个$(-\varepsilon,\varepsilon)$，$\frac1n<\varepsilon$的点全在里面，剩下有限个点各挑一个。
 
@@ -47,14 +49,18 @@ $f(x)=\frac1x$在$(0,1)$的每一点附近都有上界（upper bound），比如
 ::anchor{id="thm-compact-image"}
 **定理**　设$X$、$Y$是:term[拓扑空间]{id="math.topology.topological-space"}，$f:X\to Y$是:term[连续映射]{id="math.topology.continuous-map"}（continuous map），$K$是$X$的:term[紧致集]{id="math.topology.compact"}，则$f(K)$是$Y$的紧致集。
 
+:::proof
 **证明**：设$Y$的一族:term[开集]{id="math.topology.open-set"}$\{V_i\}_{i\in I}$盖住$f(K)$。$f$连续，所以每个原像（preimage）$f^{-1}(V_i)$都是$X$的开集。由[像与原像](lesson:math.logic-sets.image-preimage#thm-image-preimage)（那里的$A$、$B$这里写$K$、$V$）、原像保持包含和[并](lesson:math.logic-sets.image-preimage#thm-preimage-operations)，$K\subseteq f^{-1}(f(K))\subseteq f^{-1}\bigl(\bigcup_{i\in I}V_i\bigr)=\bigcup_{i\in I}f^{-1}(V_i)$，这些原像盖住$K$。$K$紧致，有$i_1,\dots,i_n$使$K\subseteq f^{-1}(V_{i_1})\cup\dots\cup f^{-1}(V_{i_n})$；两边取像（image），像保持包含和[并](lesson:math.logic-sets.image-preimage#thm-image-operations)，再由$f(f^{-1}(V))\subseteq V$，得$f(K)\subseteq V_{i_1}\cup\dots\cup V_{i_n}$。
+:::
 
 一句话：把盖住$f(K)$的开集拉回$X$里，挑出有限个，再送过去。所以紧致是:term[拓扑性质]{id="math.topology.topological-property"}（topological property）：:term[同胚]{id="math.topology.homeomorphism"}（homeomorphism）$h:X\to Y$和它的逆映射（inverse map）都连续，$X$、$Y$一个紧致，另一个也紧致。
 
 ::anchor{id="thm-closed-compact"}
 **定理**　设$X$是紧致的拓扑空间，$F$是$X$的:term[闭集]{id="math.topology.closed-set"}（closed set），则$F$是$X$的紧致集。
 
+:::proof
 **证明**：设$X$的一族开集$\{U_i\}_{i\in I}$盖住$F$。添上开集$X\setminus F$，就盖住了整个$X$，所以其中有限个已经盖住$X$。这有限个里要是有$X\setminus F$，把它去掉，剩下的有限个$U_i$仍盖住$F$，因为$X\setminus F$里没有$F$的点。
+:::
 
 反过来，紧致集不一定是闭集：无限集（infinite set）$X$取:term[余有限拓扑]{id="math.topology.cofinite-topology"}时，每个子集都紧致，闭集却只有$X$和有限集。在:term[豪斯多夫空间]{id="math.topology.hausdorff-space"}（Hausdorff space，见[豪斯多夫空间](lesson:math.topology.hausdorff)）里，紧致集都是闭集，:term[度量空间]{id="math.topology.metric-space"}（metric space）都是豪斯多夫空间，这里不证。
 
@@ -63,7 +69,9 @@ $f(x)=\frac1x$在$(0,1)$的每一点附近都有上界（upper bound），比如
 ::anchor{id="thm-extreme-value"}
 **定理**　设:term[拓扑空间]{id="math.topology.topological-space"}$X$非空、:term[紧致]{id="math.topology.compact"}，$\R$取:term[标准拓扑]{id="math.topology.standard-topology"}（standard topology），$f:X\to\R$:term[连续]{id="math.topology.continuous-map"}，则$f$的像集（range）有上界也有下界（lower bound），并且$f$取到最大值和最小值。
 
+:::proof
 **证明**：$(-\infty,n)$是$\R$的:term[开集]{id="math.topology.open-set"}（见[开集与闭集](lesson:math.topology.open-closed-sets#thm-open-intervals)），$f^{-1}((-\infty,n))$（$n\in\N^+$）是$X$的开集，一个套一个，由阿基米德性质（Archimedean property）盖住$X$；有限个就盖住，其中最大的$n$就是上界。由确界原理（least-upper-bound property），上确界（supremum）$M=\sup_{x\in X}f(x)$存在。假如$M$取不到，每个$x$都有$f(x)<M$，有$n$使$f(x)<M-\frac1n$，开集${f^{-1}((-\infty,M-\frac1n))}$盖住$X$；取有限个里最大的$n$，处处$f(x)<M-\frac1n$，和$M$是上确界矛盾。$-f$也连续（$t\mapsto-t$连续，复合仍连续，见[连续映射与同胚](lesson:math.topology.continuous-maps#thm-composition)），对它用同样的结论，就得到下界和最小值。
+:::
 
 这推广了有界性定理（boundedness theorem）和最值定理（extreme value theorem）：闭区间换成了非空的紧致空间。还差一步：$[a,b]$紧致，$\R^n$里有界（bounded）的:term[闭集]{id="math.topology.closed-set"}都紧致，要用实数的完备性（completeness of the real numbers），见[海涅-博雷尔定理](lesson:math.topology.heine-borel)；有了它，多变量微积分里「这里不证」的:term[最值定理]{id="math.vector-calculus.extreme-value-theorem"}才算证完。
 

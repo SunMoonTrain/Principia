@@ -89,6 +89,7 @@ $P$、$Q$真假的四种组合下，三个新命题的真假如下表，行的�
 ::anchor{id="thm-de-morgan"}
 **定理（:term[德摩根律]{id="math.logic-sets.de-morgan-laws"}，De Morgan's laws）**　$\neg(P\land Q)\iff\neg P\lor\neg Q$，$\neg(P\lor Q)\iff\neg P\land\neg Q$。
 
+:::proof
 **证明**：列真值表，逐行比较两边。
 
 | $P$ | $Q$ | $\neg(P\land Q)$ | $\neg P\lor\neg Q$ | $\neg(P\lor Q)$ | $\neg P\land\neg Q$ |
@@ -99,6 +100,7 @@ $P$、$Q$真假的四种组合下，三个新命题的真假如下表，行的�
 | 假 | 假 | 真 | 真 | 真 | 真 |
 
 每格都照定义算出，如第二行$P\land Q$假，所以$\neg(P\land Q)$真；$\neg Q$真，所以$\neg P\lor\neg Q$真。第三、四列逐行相同，第五、六列也是，所以两条都成立。
+:::
 
 用中文说：「并非$P$且$Q$」就是「$P$、$Q$至少有一个不成立」，「并非$P$或$Q$」就是「$P$、$Q$都不成立」。所以「两个数都小于$1$」的:term[否定]{id="math.logic-sets.negation"}是「至少有一个不小于$1$」，开头的问题就答上了。否定「且」得「或」、否定「或」得「且」，每部分各取否定。
 
@@ -107,12 +109,16 @@ $P$、$Q$真假的四种组合下，三个新命题的真假如下表，行的�
 ::anchor{id="thm-distributive"}
 **定理（分配律，distributive laws）**　(1) $P\land(Q\lor R)\iff(P\land Q)\lor(P\land R)$；(2) $P\lor(Q\land R)\iff(P\lor Q)\land(P\lor R)$。
 
+:::proof
 **证明**：按$P$的真假把$8$行分成两组。对任一命题$X$，$P$真时$P\land X$和$X$同真假，$P\lor X$真；$P$假时$P\land X$假，$P\lor X$和$X$同真假。所以$P$真的$4$行，(1) 两边都和$Q\lor R$同真假，(2) 两边都真；$P$假的$4$行，(1) 两边都假，(2) 两边都和$Q\land R$同真假。
+:::
 
 ::anchor{id="thm-contradiction"}
 **定理**　对任何命题$R$，$R\land\neg R$总是假的。
 
+:::proof
 **证明**：$R$真时$\neg R$假，$R$假时$R$本身假，所以每一行都有一部分假；由:term[合取]{id="math.logic-sets.conjunction"}的定义，$R\land\neg R$在每一行都假。
+:::
 
 从一些前提推出「$R$且非$R$」，就说明这些前提不能都成立，[反证法与证明方法的选择](lesson:math.logic-sets.proof-methods)一节的证法就靠这一点。
 

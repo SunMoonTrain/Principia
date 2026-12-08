@@ -29,6 +29,7 @@ status: reviewed
 ::anchor{id="thm-integer-relation"}
 **定理**　$\sim$是$\N\times\N$上的:term[等价关系]{id="math.logic-sets.equivalence-relation"}（equivalence relation）。
 
+:::proof
 **证明**：由加法的交换律（commutative law），$a+b=b+a$，所以$\sim$:term[自反]{id="math.logic-sets.reflexive"}（reflexive）；$a+d=b+c$可以改写成$c+b=d+a$，所以它:term[对称]{id="math.logic-sets.symmetric"}（symmetric）。再看:term[传递]{id="math.logic-sets.transitive"}（transitive）：设$a+d=b+c$，$c+f=d+e$，两式相加，由结合律（associative law）、交换律重排成
 
 $$
@@ -36,6 +37,7 @@ $$
 $$
 
 由[自然数的加法与乘法](lesson:math.logic-sets.natural-arithmetic#thm-cancellation)的:term[消去律]{id="math.logic-sets.cancellation-law"}（cancellation law），$a+f=b+e$，即$(a,b)\sim(e,f)$。少了消去律会怎样，见第 8 题。
+:::
 
 ::anchor{id="def-integers"}
 :term[商集]{id="math.logic-sets.quotient-set"}（quotient set）$\Z=(\N\times\N)/{\sim}$的元素叫作整数（integer），$(a,b)$所在的:term[等价类]{id="math.logic-sets.equivalence-class"}（equivalence class）记作$[(a,b)]$。
@@ -56,6 +58,7 @@ $$
 ::anchor{id="thm-integer-addition"}
 **定理**　规定$[(a,b)]+[(c,d)]=[(a+c,\ b+d)]$是良定义的，它给出$\Z\times\Z\to\Z$的映射，叫作整数的加法。
 
+:::proof
 **证明**：设$(a,b)\sim(a',b')$，$(c,d)\sim(c',d')$，即$a+b'=b+a'$，$c+d'=d+c'$。两式相加，重排成
 
 $$
@@ -63,6 +66,7 @@ $$
 $$
 
 这正是$(a+c,\ b+d)\sim(a'+c',\ b'+d')$。
+:::
 
 定理里，左边的加号是刚规定的整数加法，右边圆括号里的加号是自然数的加法：收入、支出分别相加。有了这个定理，才说得上「两个整数的和」。边界情况：加$[(0,0)]$，整数不变。
 
@@ -71,6 +75,7 @@ $$
 ::anchor{id="thm-integer-multiplication"}
 **定理**　规定$[(a,b)]\cdot[(c,d)]=[(ac+bd,\ ad+bc)]$是良定义的，它给出$\Z\times\Z\to\Z$的映射，叫作整数的乘法。
 
+:::proof
 **证明**：先只换第一个代表元。设$a+b'=b+a'$，由分配律（distributive law），两边乘$c$，得$ac+b'c=bc+a'c$；两边对调再乘$d$，得$bd+a'd=ad+b'd$。相加、重排，
 
 $$
@@ -80,6 +85,7 @@ $$
 即$(ac+bd,\ ad+bc)\sim(a'c+b'd,\ a'd+b'c)$。
 
 再只换第二个代表元。设$c+d'=d+c'$，两边乘$a'$，对调再乘$b'$，同样得到$(a'c+b'd,\ a'd+b'c)\sim(a'c'+b'd',\ a'd'+b'c')$。由:term[传递性]{id="math.logic-sets.transitive"}，两个都换，结果也不变。
+:::
 
 边界情况：乘$[(0,0)]$，总得$[(0,0)]$。
 
@@ -90,7 +96,9 @@ $[(3,0)]$是收入$3$、没有支出，应当就是自然数$3$。
 ::anchor{id="thm-naturals-in-integers"}
 **定理**　$n\mapsto[(n,0)]$把不同的自然数送到不同的整数，并且$[(m,0)]+[(n,0)]=[(m+n,0)]$，$[(m,0)]\cdot[(n,0)]=[(mn,0)]$。每个整数都等于某个$[(n,0)]$或$[(0,n)]$。
 
+:::proof
 **证明**：$[(m,0)]=[(n,0)]$就是$m+0=0+n$，即$m=n$；两个等式照规定算出来就是。对$(a,b)$，[总有自然数$k$](lesson:math.logic-sets.natural-arithmetic#def-natural-order)使$a=b+k$或$b=a+k$：前者$[(a,b)]=[(b+k,b)]=[(k,0)]$，后者$[(a,b)]=[(a,a+k)]=[(0,k)]$。
+:::
 
 所以可以把$n$和$[(n,0)]$看成一个，在$\N$里算，和放进$\Z$以后再算，结果一样，$\N$就放进了$\Z$。
 

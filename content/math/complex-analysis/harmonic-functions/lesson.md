@@ -22,7 +22,9 @@ status: reviewed
 ::anchor{id="thm-real-part-harmonic"}
 **定理**　设$f=u+iv$在:term[开集]{id="math.complex-analysis.open-set"}（open set）$D$上:term[全纯]{id="math.complex-analysis.holomorphic-function"}。则$u$、$v$在$D$上有各阶连续的偏导数（partial derivative），并且$\lap u=0$、$\lap v=0$，即$u$、$v$都是调和函数。
 
+:::proof
 **证明**：由[导数自动连续](lesson:math.complex-analysis.higher-derivatives#thm-derivative-continuous)，$f'$、$f''$、……都在$D$上全纯。由:term[柯西-黎曼方程]{id="math.complex-analysis.cauchy-riemann-equations"}（Cauchy-Riemann equations），$u_x=\Re f'$，$u_y=-\Im f'$，$v_x=\Im f'$，$v_y=\Re f'$；对$f'$再用一次，二阶偏导数都是$\pm\Re f''$或$\pm\Im f''$，依此类推，各阶偏导数都是某个$f^{(k)}$的:term[实部]{id="math.complex-analysis.real-part"}或:term[虚部]{id="math.complex-analysis.imaginary-part"}，都连续。由施瓦茨定理（Schwarz's theorem），$v_{xy}=v_{yx}$，而$u_{xx}=(v_y)_x$、$u_{yy}=(-v_x)_y$，所以$u_{xx}+u_{yy}=v_{yx}-v_{xy}=0$；同样$v_{xx}+v_{yy}=-u_{yx}+u_{xy}=0$。
+:::
 
 为什么有用：由此得到大量调和函数：$z^2$给出$x^2-y^2$和$2xy$，$e^z$给出$e^x\cos y$和$e^x\sin y$，在去掉:term[负实轴]{id="math.complex-analysis.real-axis"}（negative real axis）的平面上，$\Log z$给出$\ln|z|$和$\Arg z$。边界情况：反过来，两个调和函数凑在一起不一定是全纯函数：$u=x$、$v=-y$都调和，可$x-iy$就是$\bar z$，处处不全纯。
 
@@ -38,9 +40,11 @@ status: reviewed
 ::anchor{id="thm-conjugate-disc"}
 **定理**　设$u$在:term[开圆盘]{id="math.complex-analysis.open-disc"}（open disc）$\Delta$上有连续的二阶偏导数，并且$\lap u=0$。则有$\Delta$上的:term[全纯函数]{id="math.complex-analysis.holomorphic-function"}$f$使$\Re f=u$，即$u$在$\Delta$上有:term[共轭调和函数]{id="math.complex-analysis.harmonic-conjugate"}。
 
+:::proof
 **证明**：令$g=u_x-iu_y$。它的:term[实部]{id="math.complex-analysis.real-part"}$P=u_x$、:term[虚部]{id="math.complex-analysis.imaginary-part"}$Q=-u_y$有连续的偏导数，$P_x-Q_y=u_{xx}+u_{yy}=0$，由施瓦茨定理$P_y+Q_x=u_{xy}-u_{yx}=0$，满足:term[柯西-黎曼方程]{id="math.complex-analysis.cauchy-riemann-equations"}，所以$g$在$\Delta$上全纯。由[圆盘里的原函数](lesson:math.complex-analysis.goursat#thm-disc-antiderivative)，$g$在$\Delta$上有:term[原函数]{id="math.complex-analysis.antiderivative"}（antiderivative）$F=U+iV$。
 
 由柯西-黎曼方程，$F'=U_x-iU_y$，和$g$比较得$U_x=u_x$、$U_y=u_y$。所以$U-u$的梯度（gradient）处处为$0$，沿圆盘里的线段求导可知它是常数$c$，$f=F-c$就满足$\Re f=u$。
+:::
 
 为什么有用：求共轭调和函数可以照证明做：算出$g=u_x-iu_y$，写成$z$的函数，求原函数，取虚部（例 1）。证明里用到圆盘的地方，是$g$在圆盘里一定有原函数。边界情况：圆盘不能换成任意:term[开集]{id="math.complex-analysis.open-set"}，$\ln|z|$在去掉原点的平面上调和，却没有共轭调和函数（例 2）。
 
@@ -49,7 +53,9 @@ status: reviewed
 ::anchor{id="thm-orthogonal"}
 **定理**　设$f=u+iv$在:term[开集]{id="math.complex-analysis.open-set"}$D$上:term[全纯]{id="math.complex-analysis.holomorphic-function"}，$z_0\in D$，$f'(z_0)\ne0$。则在$z_0$处，$u$、$v$的梯度都不为$0$并且互相垂直，所以经过$z_0$的等值线（level curve）$u=u(z_0)$和$v=v(z_0)$在$z_0$处正交。
 
+:::proof
 **证明**：由:term[柯西-黎曼方程]{id="math.complex-analysis.cauchy-riemann-equations"}，$\nabla u=(u_x,u_y)$，$\nabla v=(-u_y,u_x)$，所以$\nabla u\cdot\nabla v=-u_xu_y+u_yu_x=0$，而$|\nabla u|=|\nabla v|=|f'(z_0)|\ne0$。等值线在一点的切线和那里的梯度垂直，两条等值线的切线也就互相垂直。
+:::
 
 为什么有用：$u$、$v$的等值线织成一张处处直角相交的网；平板上的:term[稳恒温度]{id="math.pde.steady-state"}（steady-state temperature）$u$有:term[共轭调和函数]{id="math.complex-analysis.harmonic-conjugate"}$v$时，$u$的等值线是等温线，$v$的等值线就是热流的路线（第 8 题）。边界情况：$f'(z_0)=0$时可能不正交，见下面的图。
 

@@ -29,7 +29,9 @@ $\R^n$中两个向量$\vb u=(u_1,\dots,u_n)$、$\vb v=(v_1,\dots,v_n)$的:term[�
 ::anchor{id="thm-dot-laws"}
 **点积的运算律**　对$\R^n$中的向量$\vb u$、$\vb v$、$\vb w$和数$c$：(1) $\vb u\cdot\vb v=\vb v\cdot\vb u$；(2) $\vb u\cdot(\vb v+\vb w)=\vb u\cdot\vb v+\vb u\cdot\vb w$；(3) $(c\vb u)\cdot\vb v=c(\vb u\cdot\vb v)$；(4) $\vb v\cdot\vb v\ge0$，等号只在$\vb v=\vb 0$时成立。
 
+:::proof
 **证明思路**：(1) 到 (3) 按分量写开，都是数的运算律，例如 (2) 的第$i$项是$u_i(v_i+w_i)=u_iv_i+u_iw_i$。(4) $\vb v\cdot\vb v=v_1^2+\dots+v_n^2$，平方和不是负数，并且只有每一项都是零时才等于零。
+:::
 
 ### 长度
 
@@ -43,14 +45,18 @@ $\R^n$中两个向量$\vb u=(u_1,\dots,u_n)$、$\vb v=(v_1,\dots,v_n)$的:term[�
 ::anchor{id="thm-dot-angle"}
 **:term[点积]{id="math.linear-algebra.dot-product"}与:term[夹角]{id="math.linear-algebra.angle"}**　平面或空间里的两个非零向量$\vb u$、$\vb v$从同一点出发，夹角为$\theta$（$0\le\theta\le\pi$），则$\vb u\cdot\vb v=|\vb u||\vb v|\cos\theta$。
 
+:::proof
 **证明思路**：$\vb u$、$\vb v$和$\vb u-\vb v$围成三角形，$\vb u-\vb v$所对的角是$\theta$。由余弦定理（law of cosines），$|\vb u-\vb v|^2=|\vb u|^2+|\vb v|^2-2|\vb u||\vb v|\cos\theta$；由运算律，$|\vb u-\vb v|^2=(\vb u-\vb v)\cdot(\vb u-\vb v)=|\vb u|^2-2\,\vb u\cdot\vb v+|\vb v|^2$。比较两式即得；$\vb u$、$\vb v$同向或反向时三角形退化，直接验证也成立。
+:::
 
 $n\ge4$时没有图，要反过来用$\frac{\vb u\cdot\vb v}{|\vb u||\vb v|}$定义夹角的余弦，先得知道这个数在$-1$和$1$之间。
 
 ::anchor{id="thm-cauchy-schwarz"}
 **:term[柯西-施瓦茨不等式]{id="math.linear-algebra.cauchy-schwarz-inequality"}（Cauchy-Schwarz inequality）**　对$\R^n$中任意两个向量，$|\vb u\cdot\vb v|\le|\vb u||\vb v|$，等号当且仅当$\vb u$与$\vb v$:term[平行]{id="math.linear-algebra.parallel"}（parallel）时成立。
 
+:::proof
 **证明思路**：$\vb v=\vb 0$时两边都是$0$。否则对每个实数$t$，$0\le|\vb u-t\vb v|^2=|\vb v|^2t^2-2(\vb u\cdot\vb v)t+|\vb u|^2$，这个关于$t$的二次函数不取负值，所以判别式$4(\vb u\cdot\vb v)^2-4|\vb u|^2|\vb v|^2\le0$。等号成立时它有零点$t_0$，即$\vb u=t_0\vb v$；反过来，两者平行时直接代入，等号成立。
+:::
 
 ::anchor{id="def-angle"}
 $\R^n$中两个非零向量$\vb u$、$\vb v$的:term[夹角]{id="math.linear-algebra.angle"}（angle）是由$\cos\theta=\frac{\vb u\cdot\vb v}{|\vb u||\vb v|}$确定的$\theta\in[0,\pi]$。

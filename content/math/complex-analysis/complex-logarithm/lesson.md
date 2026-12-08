@@ -34,9 +34,11 @@ status: reviewed
 ::anchor{id="thm-arg-continuous"}
 **定理**　记$D=\C\setminus(-\infty,0]$，即去掉原点和:term[负实轴]{id="math.complex-analysis.real-axis"}（negative real axis）的平面。对$D$里的$z=x+iy$，$\Arg z=2\arctan\frac y{|z|+x}$，所以$\Arg z$和$\Log z$都在$D$上连续；在负实轴上的每一点，$\Arg z$都不连续。
 
+:::proof
 **证明**：设$z=re^{i\theta}$，$\theta=\Arg z$。$z$在$D$里时$\theta\in(-\pi,\pi)$，$\cos\theta\ne-1$，由半角公式，$\tan\frac\theta2=\frac{\sin\theta}{1+\cos\theta}=\frac y{r+x}$；又$\frac\theta2$落在$\bigl(-\frac\pi2,\frac\pi2\bigr)$里，正是反正切函数（arctangent）的值域，所以$\theta=2\arctan\frac y{r+x}$。$D$里$r+x>0$：$x>0$时显然，$x\le0$时$y\ne0$，$r>|x|$。
 
 所以$\Arg z$是连续函数复合而成，连续；$\ln|z|$也连续，$\Log z$连续。负实轴上的点$-a$（$a>0$）处$\Arg(-a)=\pi$，可$\varepsilon\to0^+$时$\Arg(-a-i\varepsilon)\to-\pi$，所以$\Arg z$在那里不连续。
+:::
 
 ::anchor{id="def-branch"}
 设$G$是:term[区域]{id="math.complex-analysis.domain"}（domain），$F$在$G$上连续，并且对$G$里的每个$z$都有$e^{F(z)}=z$，就说$F$是$\log z$在$G$上的一个:term[分支]{id="math.complex-analysis.branch"}（branch）。为了得到分支而从平面上去掉的曲线叫作:term[支割线]{id="math.complex-analysis.branch-cut"}（branch cut）。
@@ -48,6 +50,7 @@ status: reviewed
 ::anchor{id="thm-log-derivative"}
 **定理**　$\log z$在:term[区域]{id="math.complex-analysis.domain"}$G$上的任何一个:term[分支]{id="math.complex-analysis.branch"}$F$都在$G$上:term[全纯]{id="math.complex-analysis.holomorphic-function"}（holomorphic），并且$F'(z)=\frac1z$。特别地，$\Log$在$D$上全纯，$(\Log z)'=\frac1z$。
 
+:::proof
 **证明**：设$z_0\in G$，$w_0=F(z_0)$。$z\in G$、$z\ne z_0$时记$w=F(z)$，则$e^w=z\ne z_0$，所以$w\ne w_0$，
 
 $$
@@ -55,6 +58,7 @@ $$
 $$
 
 $z\to z_0$时，由$F$连续，$w\to w_0$；$e^w$在$w_0$处的:term[复导数]{id="math.complex-analysis.complex-derivative"}（complex derivative）是$e^{w_0}\ne0$（见[$e^z$全纯](lesson:math.complex-analysis.holomorphic#thm-exp-holomorphic)），所以右边趋于$\frac1{e^{w_0}}$，即$\frac1{z_0}$。
+:::
 
 为什么有用：这和实数里的反函数的求导法则（inverse function rule）是同一个道理，只是要先有连续的分支，「$w\to w_0$」才说得通。于是在$D$里，$\Log z$是一个导数为$\frac1z$的全纯函数；在去掉原点的整个平面上，由上面的边界情况，$\log z$连一个分支都没有。边界情况：$\Log$在:term[负实轴]{id="math.complex-analysis.real-axis"}上不连续，更谈不上可导，尽管$\frac1z$在那里好好的。
 
@@ -68,7 +72,9 @@ $z\to z_0$时，由$F$连续，$w\to w_0$；$e^w$在$w_0$处的:term[复导数]{
 ::anchor{id="thm-power-values"}
 **定理**　设$z\ne0$。$a$是整数时，$z^a$只有一个值，就是$z$（或$\frac1z$）自乘的结果；$a=\frac pq$（$q\ge2$，$p$、$q$互素）时，$z^a$恰有$q$个值，就是$z^p$的全部:term[$q$次方根]{id="math.complex-analysis.nth-root"}（nth root）；$a$是无理数或者不是实数时，$z^a$有无穷多个值。
 
+:::proof
 **证明**：$z^a$的各个值是$e^{a(\Log z+2k\pi i)}=e^{a\Log z}e^{2k\pi ia}$（$k$是整数）。$k$、$m$给出的值相同，当且仅当$e^{2(k-m)\pi ia}=1$，即$(k-m)a$是整数，因为$e^w=1$当且仅当$w$是$2\pi i$的整数倍（见[指数法则](lesson:math.complex-analysis.complex-exponential#thm-exp-addition)）。$a$是整数时这对一切$k$、$m$成立，只有一个值，由指数法则它是$(e^{\Log z})^a$；$a=\frac pq$时它成立当且仅当$q$整除$k-m$，恰有$q$个不同的值，它们的$q$次方都是$e^{p\Log z}$，即$z^p$。$a$是无理数或不是实数时，只有$k=m$才成立，值两两不同。
+:::
 
 为什么有用：例如$i^i=e^{i\log i}=e^{-\frac\pi2-2k\pi}$，每个值都是正实数，主值是$e^{-\pi/2}\approx0.208$。$a=\frac1n$时，$z^{1/n}$的$n$个值正是[复数的$n$次方根](lesson:math.complex-analysis.complex-roots#thm-nth-roots)一节的$n$个方根，主值是:term[辐角]{id="math.complex-analysis.argument"}在$\bigl(-\frac\pi n,\frac\pi n\bigr]$里的那一个。边界情况：$z^az^b=z^{a+b}$对主值成立，两边都是$e^{(a+b)\Log z}$；$(z^a)^b=z^{ab}$却不一定，见常见误区。
 

@@ -29,7 +29,9 @@ $n$个未知函数$x_1(t),\dots,x_n(t)$满足的一组方程$x_i'=f_i(t,x_1,\dot
 ::anchor{id="thm-reduction"}
 **高阶方程化成方程组**　令$x_1=y$、$x_2=y'$、…、$x_n=y^{(n-1)}$，$n$阶方程$y^{(n)}=g(t,y,y',\dots,y^{(n-1)})$就化成:term[一阶方程组]{id="math.ode.first-order-system"}$x_1'=x_2$、…、$x_{n-1}'=x_n$、$x_n'=g(t,x_1,\dots,x_n)$；方程的解$y$和方程组的解$\vb x$通过$\vb x=(y,y',\dots,y^{(n-1)})$一一对应。
 
+:::proof
 **证明思路**：若$y$是方程的解，按上面的方式排出的$\vb x$满足方程组，前$n-1$个方程只是记号的定义。反过来，若$\vb x$满足方程组，前几个方程依次给出$x_2=x_1'$、…、$x_n=x_1^{(n-1)}$，最后一个方程就是$x_1$满足的$n$阶方程。初值$y(t_0)$、…、$y^{(n-1)}(t_0)$也正好对应$\vb x(t_0)$。
+:::
 
 例如$y''+p(t)y'+q(t)y=g(t)$化成$x_1'=x_2$、$x_2'=-q(t)x_1-p(t)x_2+g(t)$。几个高阶方程连在一起时也一样，每个未知函数和它的各阶导数（最高阶的除外）都当作新的未知函数，见例 1。
 
@@ -43,7 +45,9 @@ $n$个未知函数$x_1(t),\dots,x_n(t)$满足的一组方程$x_i'=f_i(t,x_1,\dot
 ::anchor{id="thm-linear-system-space"}
 **解的结构**　设$A(t)$、$\vb g(t)$在区间$I$上连续，$t_0\in I$。则对任意$\vb x_0$，:term[初值问题]{id="math.ode.initial-value-problem"}$\vb x'=A(t)\vb x+\vb g(t)$、$\vb x(t_0)=\vb x_0$在整个$I$上有唯一的解；齐次方程组$\vb x'=A(t)\vb x$的全部解组成$n$维的向量空间（vector space），并且$n$个解线性无关，当且仅当它们在$t_0$处的值是$n$个线性无关的向量。
 
+:::proof
 **证明思路**：存在唯一性和[二阶线性方程](lesson:math.ode.second-order-linear#thm-existence-linear)的情形一样，右边对$\vb x$满足:term[利普希茨条件]{id="math.ode.lipschitz-condition"}，并且至多线性增长，解不会在$I$内跑到无穷，这里不细证。解空间的部分照搬[解空间是二维的](lesson:math.ode.second-order-linear#thm-solution-space)的证明：把解$\vb x$对应到它在$t_0$处的值$\vb x(t_0)\in\R^n$，这个对应是线性的，由存在性它取遍$\R^n$，由唯一性只有零解对应零向量。所以解空间和$\R^n$一样是$n$维的，线性无关的解对应线性无关的初值（第 5 题）。
+:::
 
 ::anchor{id="def-fundamental-matrix"}
 以齐次方程组$\vb x'=A(t)\vb x$的$n$个线性无关的解为列排成的矩阵$\Phi(t)$叫作这个方程组的:term[基本解矩阵]{id="math.ode.fundamental-matrix"}（fundamental matrix）；这时$\Phi'=A\Phi$，齐次方程组的:term[通解]{id="math.ode.general-solution"}（general solution）是$\vb x=\Phi(t)\vb c$，$\vb c$是任意的常数向量。

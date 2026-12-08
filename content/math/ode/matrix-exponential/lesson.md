@@ -29,7 +29,9 @@ status: reviewed
 ::anchor{id="thm-matrix-exponential"}
 **:term[矩阵指数]{id="math.ode.matrix-exponential"}的性质**　(1) $\frac{\dd}{\dd t}e^{tA}=Ae^{tA}=e^{tA}A$；(2) 若$AB=BA$，则$e^{A+B}=e^Ae^B$，特别地$e^{(s+t)A}=e^{sA}e^{tA}$，并且$e^{tA}$可逆，逆矩阵是$e^{-tA}$；(3) $P$可逆时$e^{PBP^{-1}}=Pe^BP^{-1}$。
 
+:::proof
 **证明思路**：(1) $e^{tA}$的每个元素都是$t$的幂级数（power series），处处收敛，可以[逐项求导](lesson:math.calculus.power-series-calculus#thm-termwise)（term-by-term differentiation）：$\sum_{k\ge1}\frac{kt^{k-1}A^k}{k!}=A\sum_{k\ge1}\frac{t^{k-1}A^{k-1}}{(k-1)!}=Ae^{tA}$，$A$也可以提到右边。(2) 令$X(t)=e^{t(A+B)}$、$Y(t)=e^{tA}e^{tB}$；$B$和每个$A^k$可交换，所以和$e^{tA}$可交换，于是$Y'=Ae^{tA}e^{tB}+e^{tA}Be^{tB}=(A+B)Y$。$X$也满足$X'=(A+B)X$，并且$X(0)=Y(0)=I$，对每一列用[解的结构](lesson:math.ode.first-order-systems#thm-linear-system-space)里的唯一性，$X\equiv Y$，取$t=1$即得；(3) 由$(PBP^{-1})^k=PB^kP^{-1}$逐项得到。
+:::
 
 数$a$、$b$总能交换，$e^{a+b}=e^ae^b$不需要条件；矩阵不可交换时，$e^{A+B}$一般不等于$e^Ae^B$（第 7 题）。
 
@@ -38,7 +40,9 @@ status: reviewed
 ::anchor{id="thm-exp-solution"}
 **用:term[矩阵指数]{id="math.ode.matrix-exponential"}写出解**　:term[初值问题]{id="math.ode.initial-value-problem"}（initial value problem）$\vb x'=A\vb x$、$\vb x(t_0)=\vb x_0$的唯一解是$\vb x(t)=e^{(t-t_0)A}\vb x_0$；$e^{tA}$是满足$\Phi(0)=I$的:term[基本解矩阵]{id="math.ode.fundamental-matrix"}（fundamental matrix）。
 
+:::proof
 **证明思路**：由性质 (1)，$\vb x'=Ae^{(t-t_0)A}\vb x_0=A\vb x$，并且$\vb x(t_0)=I\vb x_0=\vb x_0$；由唯一性它就是那个解。$e^{tA}$的第$i$列是从标准基（standard basis）向量$\vb e_i$出发的解，它们在$t=0$处的值线性无关，所以$e^{tA}$是基本解矩阵。
+:::
 
 这和一个方程的$x=e^{at}x_0$一字不差，只是$a$换成了矩阵：$e^{tA}$把$0$时刻的状态送到$t$时刻的状态。$A$是复矩阵时，定义和上面的性质都不变，量子力学的时间演化算符（time evolution operator）$U(t)=e^{-iHt/\hbar}$就是这样的矩阵指数，见以后的[薛定谔绘景与海森伯绘景](lesson:physics.quantum-mechanics.heisenberg-picture)。
 
@@ -49,7 +53,9 @@ $A$能对角化（diagonalize）时，$A=PDP^{-1}$，由性质 (3)，$e^{tA}=Pe^
 ::anchor{id="thm-jordan-exponential"}
 **若尔当块的指数**　设$J=\lambda I+N$是$m$阶的若尔当块，$N$的主对角线上方一条斜线上是$1$、其余是$0$，满足$N^m=O$。则$e^{tJ}=e^{\lambda t}\Bigl(I+tN+\frac{t^2N^2}{2!}+\dots+\frac{t^{m-1}N^{m-1}}{(m-1)!}\Bigr)$；例如$m=2$时$e^{tJ}=e^{\lambda t}\begin{pmatrix}1&t\\0&1\end{pmatrix}$。
 
+:::proof
 **证明思路**：$\lambda I$和任何矩阵都可交换，由性质 (2)，$e^{tJ}=e^{\lambda tI}e^{tN}=e^{\lambda t}e^{tN}$。$N$是幂零矩阵（nilpotent matrix），$N^m=O$，$e^{tN}$的级数到$N^{m-1}$那一项就停了，只是有限项之和。
+:::
 
 所以不能对角化时，解里会出现$te^{\lambda t}$、$t^2e^{\lambda t}$这样的项，这正是[常系数齐次线性方程](lesson:math.ode.constant-coefficients#thm-constant-coefficients)重根时的$xe^{rx}$。特征值（eigenvalue）$\lambda$只有一个特征向量$\vb v$时，取广义特征向量（generalized eigenvector）$\vb w$满足$(A-\lambda I)\vb w=\vb v$，$e^{\lambda t}(\vb w+t\vb v)$就是另一个解（第 6 题）。
 

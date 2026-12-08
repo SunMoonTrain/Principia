@@ -22,7 +22,9 @@ status: reviewed
 ::anchor{id="thm-power"}
 **:term[对角化]{id="math.linear-algebra.diagonalization"}（diagonalization）以后算幂**　若$A=PDP^{-1}$，$D$是主对角元（diagonal entries）为$\lambda_1,\dots,\lambda_n$的:term[对角矩阵]{id="math.linear-algebra.diagonal-matrix"}（diagonal matrix），则$A^k=PD^kP^{-1}$，$D^k$的主对角元是$\lambda_1^k,\dots,\lambda_n^k$。若$\vb x=c_1\vb v_1+\dots+c_n\vb v_n$，$\vb v_i$是$P$的各列，则$A^k\vb x=c_1\lambda_1^k\vb v_1+\dots+c_n\lambda_n^k\vb v_n$。
 
+:::proof
 **证明思路**：$A^2=PDP^{-1}PDP^{-1}=PD^2P^{-1}$，中间的$P^{-1}P$消掉，$k$次同理；对角矩阵乘方，就是各对角元乘方。第二个式子：$A\vb v_i=\lambda_i\vb v_i$，作用$k$次得$\lambda_i^k\vb v_i$，再由线性相加。
+:::
 
 所以把$\vb x$按:term[特征向量]{id="math.linear-algebra.eigenvector"}（eigenvector）分解，每个方向各自按$\lambda_i^k$变，互不牵连。这要求$A$能对角化；不能对角化时，幂里会多出$k\lambda^{k-1}$这样的项，见[若尔当标准形](lesson:math.linear-algebra.jordan-form)第 7 题。
 
@@ -33,7 +35,9 @@ $k$很大时，$\lambda_i^k$里模最大的那一项压倒其余各项。
 ::anchor{id="thm-dominant"}
 **模最大的:term[特征值]{id="math.linear-algebra.eigenvalue"}（eigenvalue）决定长期的方向**　设$A$可以:term[对角化]{id="math.linear-algebra.diagonalization"}，特征值$\lambda_1$的模比其余特征值的模都大，这样的$\lambda_1$叫作主导特征值（dominant eigenvalue）。若$\vb x=c_1\vb v_1+\dots+c_n\vb v_n$且$c_1\ne0$，则$k\to\infty$时，$\frac{A^k\vb x}{\lambda_1^k}\to c_1\vb v_1$，$A^k\vb x$的方向越来越接近$\vb v_1$。
 
+:::proof
 **证明思路**：$\frac{A^k\vb x}{\lambda_1^k}=c_1\vb v_1+\sum_{i\ge2}c_i\bigl(\frac{\lambda_i}{\lambda_1}\bigr)^k\vb v_i$，各个$\bigl|\frac{\lambda_i}{\lambda_1}\bigr|<1$，它们的$k$次方都趋于$0$。
+:::
 
 人口的例子：$M=\begin{pmatrix}0.9&0.2\\0.1&0.8\end{pmatrix}$的特征值是$1$和$0.7$，:term[特征向量]{id="math.linear-algebra.eigenvector"}是$\vb v_1=(2,1)$和$\vb v_2=(1,-1)$。$\vb x=c_1\vb v_1+c_2\vb v_2$时$M^k\vb x=c_1\vb v_1+0.7^kc_2\vb v_2$，第二项一年年变小；比较两个:term[分量]{id="math.linear-algebra.component"}（component）之和，$c_1=\frac{x_1+x_2}3$。所以几十年后，人口趋于$(x_1+x_2)\bigl(\frac23,\frac13\bigr)$：三分之二住在城区，和一开始怎样分布无关。
 
@@ -49,7 +53,9 @@ $k$很大时，$\lambda_i^k$里模最大的那一项压倒其余各项。
 ::anchor{id="thm-recurrence"}
 **线性递推的通项**　若$\lambda^2=p\lambda+q$有两个不同的根$r_1$、$r_2$，则满足$a_{k+2}=pa_{k+1}+qa_k$的数列都是$a_k=\alpha r_1^k+\beta r_2^k$，$\alpha$、$\beta$由$a_0$、$a_1$决定。
 
+:::proof
 **证明思路**：矩阵$\begin{pmatrix}p&q\\1&0\end{pmatrix}$的两个:term[特征值]{id="math.linear-algebra.eigenvalue"}$r_1$、$r_2$不同，可以:term[对角化]{id="math.linear-algebra.diagonalization"}，由本节第一个定理，$(a_{k+1},a_k)$是$r_1^k$、$r_2^k$分别乘两个固定向量之和，取第二个:term[分量]{id="math.linear-algebra.component"}就是$\alpha r_1^k+\beta r_2^k$。反过来，$r_i^{k+2}=pr_i^{k+1}+qr_i^k$，所以这样的式子都满足递推；$a_0$、$a_1$给出$\alpha+\beta=a_0$、$\alpha r_1+\beta r_2=a_1$，$r_1\ne r_2$，能唯一解出$\alpha$、$\beta$。
+:::
 
 斐波那契数列的$\lambda^2=\lambda+1$有两个根$\varphi=\frac{1+\sqrt5}2$、$\psi=\frac{1-\sqrt5}2$，由$F_0=0$、$F_1=1$解得$\alpha=\frac1{\sqrt5}$、$\beta=-\frac1{\sqrt5}$，所以$F_k=\frac{\varphi^k-\psi^k}{\sqrt5}$。$|\psi|<1$，$\psi^k$很快变得微不足道，$F_k$就是离$\frac{\varphi^k}{\sqrt5}$最近的整数，$\varphi$是主导特征值。
 

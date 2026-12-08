@@ -40,7 +40,9 @@ status: reviewed
 
 $$\nabla f=\pdv fr\uv r+\frac1r\pdv f\theta\uv\theta+\frac1{r\sin\theta}\pdv f\varphi\uv\varphi,\qquad\nabla f=\pdv fs\uv s+\frac1s\pdv f\varphi\uv\varphi+\pdv fz\uv z.$$
 
+:::proof
 **证明思路**：$\nabla f\cdot\uv e_1$是沿$\uv e_1$的:term[方向导数]{id="math.vector-calculus.directional-derivative"}（directional derivative）。沿$\uv e_1$走$h_1\dd q_1$这么长，$f$变了$\pdv f{q_1}\dd q_1$，每单位长度的变化是$\frac1{h_1}\pdv f{q_1}$；另两个分量同理，三个单位向量两两垂直，合起来就是:term[梯度]{id="math.vector-calculus.gradient"}。验算：$f=r\cos\theta$就是$z$，公式给出$\nabla f=\cos\theta\,\uv r-\sin\theta\,\uv\theta$，按上面$\uv r$、$\uv\theta$的分量相加，正是$(0,0,1)$。
+:::
 
 ### 散度
 
@@ -53,7 +55,9 @@ $$\divg\vb F=\frac1{r^2}\pdv{}r(r^2F_r)+\frac1{r\sin\theta}\pdv{}\theta(\sin\the
 
 $$\divg\vb F=\frac1s\pdv{}s(sF_s)+\frac1s\pdv{F_\varphi}\varphi+\pdv{F_z}z.$$
 
+:::proof
 **证明思路**：:term[散度]{id="math.vector-calculus.divergence"}是单位体积往外流出的:term[通量]{id="math.vector-calculus.flux"}（flux，见[高斯公式（散度定理）](lesson:math.vector-calculus.divergence-theorem)）。取每个坐标各变一点的小盒子，和$\uv e_1$垂直的两个面，面积约$h_2h_3\Delta q_2\Delta q_3$，可两个面上的$h_2h_3$不一样大。从这两个面流出的净量约$\bigl[h_2h_3F_1\bigr]_{q_1}^{q_1+\Delta q_1}\Delta q_2\Delta q_3\approx\pdv{}{q_1}(h_2h_3F_1)\Delta q_1\Delta q_2\Delta q_3$；三对面加起来，除以体积$h_1h_2h_3\Delta q_1\Delta q_2\Delta q_3$，就是上面的公式。
+:::
 
 为什么$h$要放进求导里面：外面的面比里面的大（几何图像左图），同样大的$F_r$，从外面流出的比从里面流进的多。例如$\vb F=\uv r$，$\divg\vb F=\frac1{r^2}\pdv{}r(r^2)=\frac2r$，不是$0$：每个球面上流出的量$4\pi r^2$越往外越大。$\vb F=\frac{\uv r}{r^2}$时$r^2F_r=1$，散度在原点以外处处为零，和[高斯公式（散度定理）](lesson:math.vector-calculus.divergence-theorem)里$\frac{\vb r}{r^3}$的结论一致。
 
@@ -68,7 +72,9 @@ $$\begin{aligned}\curl\vb F=&\ \frac1{r\sin\theta}\Bigl[\pdv{}\theta(\sin\theta\
 
 $$\curl\vb F=\Bigl[\frac1s\pdv{F_z}\varphi-\pdv{F_\varphi}z\Bigr]\uv s+\Bigl[\pdv{F_s}z-\pdv{F_z}s\Bigr]\uv\varphi+\frac1s\Bigl[\pdv{}s(sF_\varphi)-\pdv{F_s}\varphi\Bigr]\uv z.$$
 
+:::proof
 **证明思路**：:term[旋度]{id="math.vector-calculus.curl"}沿$\uv e_1$的分量，是垂直于$\uv e_1$的面上单位面积的:term[环量]{id="math.vector-calculus.circulation"}（circulation，见[斯托克斯公式](lesson:math.vector-calculus.stokes-theorem#thm-curl-circulation)）。在$q_1$不变的坐标面上取小「矩形」，两边长$h_2\Delta q_2$、$h_3\Delta q_3$，按$\uv e_2\to\uv e_3$的转向绕一圈。沿$\uv e_2$的两条边上，$F_2h_2\Delta q_2$在$q_3$和$q_3+\Delta q_3$处走向相反，合起来约$-\pdv{}{q_3}(h_2F_2)\Delta q_2\Delta q_3$；另两条边合起来约$\pdv{}{q_2}(h_3F_3)\Delta q_2\Delta q_3$，除以面积$h_2h_3\Delta q_2\Delta q_3$就是公式。
+:::
 
 为什么有用：轴对称、球对称的场分量少，套这些公式只剩一两项（例 1）。边界情况：公式里的$\frac1s$、$\frac1{r\sin\theta}$在$z$轴上没有意义，那是坐标的问题；场在轴上是否光滑，要换回直角坐标判断。
 

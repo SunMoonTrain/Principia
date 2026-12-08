@@ -51,7 +51,9 @@ $f_n(x)=x^n$在$[0,1]$上每一个都是:term[连续函数]{id="math.analysis.co
 ::anchor{id="thm-uniform-sup"}
 **定理 1**　$\{f_n\}$在$D$上:term[一致收敛]{id="math.analysis.uniform-convergence"}于$f$，当且仅当$\|f_n-f\|_\infty\to0$。
 
+:::proof
 **证明**：设一致收敛。任给$\varepsilon>0$，有$N$，使$n>N$时所有$x$都满足$|f_n(x)-f(x)|<\varepsilon$，于是上确界$\|f_n-f\|_\infty\le\varepsilon$，所以$\|f_n-f\|_\infty\to0$。反过来，若$\|f_n-f\|_\infty\to0$，任给$\varepsilon>0$，有$N$，使$n>N$时$\|f_n-f\|_\infty<\varepsilon$，每个$x$都满足$|f_n(x)-f(x)|\le\|f_n-f\|_\infty<\varepsilon$。
+:::
 
 为什么它有用：一致收敛本来要对无穷多个$x$同时说话，现在变成一个数列$\|f_n-f\|_\infty$趋于$0$。要说明不一致收敛，只要找到$x_n\in D$，使$|f_n(x_n)-f(x_n)|$不趋于$0$，因为它不超过$\|f_n-f\|_\infty$。
 

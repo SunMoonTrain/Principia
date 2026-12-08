@@ -35,12 +35,16 @@ status: reviewed
 ::anchor{id="thm-first-identity"}
 **定理 1（:term[格林第一恒等式]{id="math.pde.greens-identities"}，Green's first identity）**　设$V$有界，边界分片光滑，在$V$连同边界上$u$的二阶偏导数连续、$v$的偏导数连续，则$\iiint_V(v\Delta u+\nabla v\cdot\nabla u)\,\dd V=\oint_{\partial V}v\pdv un\,\dd a$；平面上是$\iint_D(v\Delta u+\nabla v\cdot\nabla u)\,\dd A=\oint_{\partial D}v\pdv un\,\dd s$。
 
+:::proof
 **证明**：照上面的乘积法则，对$v\nabla u$用散度定理（divergence theorem）。平面上用[格林公式](lesson:math.vector-calculus.greens-theorem#thm-green-flux)（Green's theorem）的通量（flux）形式。
+:::
 
 ::anchor{id="thm-second-identity"}
 **定理 2（格林第二恒等式，Green's second identity）**　设$V$有界，边界分片光滑，在$V$连同边界上$u$、$v$的二阶偏导数连续，则$\iiint_V(v\Delta u-u\Delta v)\,\dd V=\oint_{\partial V}\bigl(v\pdv un-u\pdv vn\bigr)\dd a$；平面上同样。
 
+:::proof
 **证明**：定理 1 里对调$u$、$v$，两式相减，$\nabla v\cdot\nabla u$抵消。
+:::
 
 为什么有用：求导从$u$挪到了$v$上，$v$可以任意挑。取$v=1$，$\iiint_V\Delta u\,\dd V=\oint_{\partial V}\pdv un\,\dd a$，所以调和函数（harmonic function）的$\nabla u$穿过$\partial V$的通量是零；取$v=u$，左边出现不小于零的$|\nabla u|^2$，下面两条唯一性都靠它。变分法证:term[狄利克雷原理]{id="math.calculus-of-variations.dirichlet-principle"}（Dirichlet principle）时[消去的中间一项](lesson:math.calculus-of-variations.multivariable-functionals#thm-dirichlet-principle)，用的就是平面上的定理 1。
 
@@ -51,6 +55,7 @@ status: reviewed
 ::anchor{id="thm-dirichlet-unique"}
 **定理 3**　设$V$有界，边界分片光滑，$u_1$、$u_2$是同一个:term[狄利克雷问题]{id="math.pde.dirichlet-problem"}（Dirichlet problem）$-\Delta u=f$、$\partial V$上$u=g$的解，二阶偏导数都在$V$连同边界上连续，则$u_1=u_2$。平面上同样。
 
+:::proof
 **证明**：$w=u_1-u_2$在$V$里满足$\Delta w=0$，在$\partial V$上是$0$。定理 1 里$u$、$v$都取$w$，
 
 $$
@@ -58,6 +63,7 @@ $$
 $$
 
 $|\nabla w|^2$连续、不小于零，只能处处为零，所以$\nabla w=\vb0$。从$V$里任一点沿一条射线走，$w$不变；$V$有界，总会碰到$\partial V$，那里$w=0$，所以这一点也是$w=0$。
+:::
 
 比起:term[极值原理]{id="math.pde.maximum-principle"}，这里要$u$一直光滑到边界；好处是边界上改为给定$\pdv un$时，同一个办法还能用。电磁学[唯一性定理与镜像法](lesson:physics.electromagnetism.images-uniqueness)第 6 题用的就是它。
 
@@ -73,7 +79,9 @@ $|\nabla w|^2$连续、不小于零，只能处处为零，所以$\nabla w=\vb0$
 ::anchor{id="thm-neumann"}
 **定理 4**　设$V$有界，边界分片光滑。（1）诺伊曼问题有解时，一定有$\oint_{\partial V}h\,\dd a=-\iiint_Vf\,\dd V$，这叫作相容条件（compatibility condition）。（2）如果$V$里任意两点都能用落在$V$里的折线连起来（$V$连成一块），任意两个解就只差一个常数。平面上同样，相容条件是$\oint_{\partial D}h\,\dd s=-\iint_Df\,\dd A$。
 
+:::proof
 **证明**：（1）定理 1 取$v=1$，$\oint_{\partial V}h\,\dd a=\iiint_V\Delta u\,\dd V=-\iiint_Vf\,\dd V$。（2）两个解的差$w$满足$\Delta w=0$、$\pdv wn=0$，照定理 3 的证明得$\nabla w=\vb0$，由[方向导数与梯度](lesson:math.vector-calculus.gradient)第 6 题，$w$是常数。
+:::
 
 相容条件的意思：温度不再变化时，里面产生的热量正好等于从表面流出的。一维的情形是[偏微分方程与分类](lesson:math.pde.pde-basics)第 8 题，那里写$u''=f$，和这里差一个号。反过来，$V$连成一块，$f$、$h$和边界足够光滑时，相容条件成立就有解，这里不证。
 

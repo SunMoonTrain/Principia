@@ -29,7 +29,9 @@ $\Z$、$\N\times\N$看着比$\N$大得多，却都能排成一列。数学分析
 ::anchor{id="thm-uncountable-criterion"}
 **定理**　设$A$不是:term[空集]{id="math.logic-sets.empty-set"}（empty set）。若任给$A$的一列元素$x_1,x_2,x_3,\dots$（可以重复），$A$中总有元素不在其中，则$A$是不可数集。
 
+:::proof
 **证明**：$A$要是可数集，它的元素能排成一列，一个不漏；要是有限集，因为不空，写成$\{a_1,a_2,\dots,a_n\}$（$n\ge1$），$a_1,a_2,\dots,a_n,a_n,a_n,\dots$也是一列，一个不漏。都和条件矛盾，所以$A$是不可数集。
+:::
 
 [闭区间套定理](lesson:math.analysis.nested-intervals)例 2 说的，就是$[0,1]$不可数。
 
@@ -40,6 +42,7 @@ $\Z$、$\N\times\N$看着比$\N$大得多，却都能排成一列。数学分析
 ::anchor{id="thm-decimals"}
 **定理**　设$d_1,d_2,d_3,\dots$都是$4$或$5$，$s_n=0.d_1d_2\cdots d_n$。(1) 数列$s_1,s_2,s_3,\dots$有极限（limit），它在$\bigl[\frac49,\frac59\bigr]$里，就是无限小数$0.d_1d_2d_3\cdots$表示的实数；(2) 两个这样的无限小数只要有一位不同，表示的实数就不同。
 
+:::proof
 **证明**：(1) $0.44\cdots4\le s_n\le0.55\cdots5$（都是$n$位），即$\frac49(1-10^{-n})\le s_n\le\frac59(1-10^{-n})$。$s_n$随$n$递增，又都小于$\frac59$，由[单调有界原理](lesson:math.analysis.bounded-monotone#thm-monotone-convergence)（monotone convergence theorem）有极限；两头的极限是$\frac49$、$\frac59$，由[保不等式性](lesson:math.analysis.limit-properties#thm-order-limit)（order limit theorem），它在$\bigl[\frac49,\frac59\bigr]$里。
 
 (2) 设第$j$位第一次不同，一个是$5$，另一个是$4$；$n>j$时，截到第$n$位分别是$s_n$、$t_n$。第$j$位让$s_n$多出$10^{-j}$，后面的第$k$位至多让它少$10^{-k}$，所以
@@ -49,13 +52,16 @@ s_n-t_n\ge10^{-j}-\bigl(10^{-(j+1)}+\cdots+10^{-n}\bigr)>10^{-j}-\frac19\cdot10^
 $$
 
 两边取极限，两个实数至少相差$\frac89\cdot10^{-j}$，所以不同。
+:::
 
 ::anchor{id="thm-reals-uncountable"}
 **定理**　任给一列实数，$[0,1]$里总有数不在其中；所以$\R$和$[0,1]$都是:term[不可数集]{id="math.logic-sets.uncountable-set"}。
 
+:::proof
 **证明**：任给一列实数$x_1,x_2,x_3,\dots$。$x_n$等于某个只含$4$、$5$的无限小数时，由上面的定理，写法只有一种，记作$0.a_{n1}a_{n2}a_{n3}\cdots$，取$d_n$为$4$、$5$中不等于$a_{nn}$的那个；否则取$d_n=4$。令$x=0.d_1d_2d_3\cdots$，$x\in\bigl[\frac49,\frac59\bigr]\subseteq[0,1]$。
 
 对每个$n$，$x\ne x_n$：前一种情形，两者的第$n$位不同，由上面的定理，是不同的实数；后一种情形，$x$是这样的小数，$x_n$不是。所以$x$不在这一列里，由第一个定理，$\R$和$[0,1]$都不可数。
+:::
 
 ::anchor{id="def-diagonal-argument"}
 任给一列对象，造一个同类的对象，让它和第$n$个在第$n$处不同（编号也可以用别的集合的元素），由此断定它不在其中、这一列没有排全，这样的论证叫作:term[对角线论证]{id="math.logic-sets.diagonal-argument"}（diagonal argument）。
@@ -69,7 +75,9 @@ $$
 ::anchor{id="thm-cantor"}
 **:term[康托尔定理]{id="math.logic-sets.cantor-theorem"}（Cantor's theorem）**　设$A$是任何集合，从$A$到:term[幂集]{id="math.logic-sets.power-set"}$\Pow(A)$的:term[映射]{id="math.logic-sets.map"}（map）都不是:term[满射]{id="math.logic-sets.surjective"}（surjective），所以$A$与$\Pow(A)$不:term[等势]{id="math.logic-sets.equinumerous"}。
 
+:::proof
 **证明**：任给$f:A\to\Pow(A)$，每个$f(x)$都是$A$的子集，$x$属不属于它是确定的。令$D=\{x\in A:x\notin f(x)\}$，也是$A$的子集。任取$a\in A$，$a\in D$当且仅当$a\notin f(a)$，所以$D$和$f(a)$在$a$这一处不同，$D\ne f(a)$。于是$D$不是任何元素的像（image），$f$不是满射。
+:::
 
 另一方面，$x\mapsto\{x\}$是从$A$到$\Pow(A)$的:term[单射]{id="math.logic-sets.injective"}（injective）。有单射，没有:term[双射]{id="math.logic-sets.bijective"}（bijective），「幂集的元素更多」就这样说清了，有限、无限都一样。于是$\Pow(\N)$比$\N$多，$\Pow(\Pow(\N))$又更多，哪个集合都不是元素最多的。
 

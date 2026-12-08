@@ -43,7 +43,9 @@ $e^{-t}\sin x$、$e^{-4t}\sin2x$都满足$u_t=u_{xx}$，它们的和、常数倍
 ::anchor{id="thm-superposition"}
 **:term[叠加原理]{id="math.pde.superposition-principle"}（superposition principle）**　设$L[u]=0$是齐次线性偏微分方程。（1）$u_1$、$u_2$是它在同一个范围里的解，$c_1$、$c_2$是常数，则$c_1u_1+c_2u_2$也是解。（2）$u_{\mathrm p}$是$L[u]=f$的一个解，则$L[u]=f$的解恰好是$u_{\mathrm p}$加上$L[u]=0$的解。
 
+:::proof
 **证明思路**：求偏导数、乘只依赖自变量的系数都保持加法和数乘，所以$L[c_1u_1+c_2u_2]=c_1L[u_1]+c_2L[u_2]$；（2）由$L[u]-f=L[u-u_{\mathrm p}]$得出。完整证明见第 5 题。
+:::
 
 无穷多个解叠加起来，还要验证:term[级数]{id="math.calculus.series"}（series）收敛、能一项一项地求导，见[分离变量法](lesson:math.pde.separation-of-variables)。
 

@@ -24,7 +24,9 @@ status: reviewed
 ::anchor{id="thm-best-approximation"}
 **定理 1**　设$f$在$[-\pi,\pi]$上:term[可积]{id="math.analysis.riemann-integral"}（Riemann integrable），$S_N$是它的:term[傅里叶级数]{id="math.analysis.fourier-series"}（Fourier series）的第$N$个:term[部分和]{id="math.analysis.partial-sum"}（partial sum）。对每个次数不超过$N$的三角多项式$T$，都有$\|f-T\|\ge\|f-S_N\|$，并且$\int_{-\pi}^{\pi}(f-S_N)^2\dd x=\int_{-\pi}^{\pi}f^2\dd x-\pi\bigl(\frac{a_0^2}{2}+\sum_{n=1}^N(a_n^2+b_n^2)\bigr)$。
 
+:::proof
 **证明**：由:term[傅里叶系数]{id="math.analysis.fourier-coefficients"}的定义和[傅里叶级数](lesson:math.analysis.fourier-series#thm-trig-polynomial)的定理 2，$k\le N$时$\langle S_N,\cos kx\rangle=\pi a_k=\langle f,\cos kx\rangle$，所以$\langle f-S_N,\cos kx\rangle=0$；$\sin kx$同理。于是$f-S_N$和每个次数不超过$N$的三角多项式正交，特别是和$S_N-T$、$S_N$正交。由勾股定理（Pythagorean theorem），$\|f-T\|^2=\|f-S_N\|^2+\|S_N-T\|^2\ge\|f-S_N\|^2$，$\|f\|^2=\|f-S_N\|^2+\|S_N\|^2$。最后由正交性，$\|S_N\|^2=\pi\bigl(\frac{a_0^2}{2}+\sum_{n=1}^N(a_n^2+b_n^2)\bigr)$。
+:::
 
 为什么想到这么做：这正是[正交补与正交投影](lesson:math.linear-algebra.orthogonal-projection)里的正交投影（orthogonal projection）：$S_N$是$f$在这个子空间上的投影，误差$f-S_N$垂直于子空间。所以傅里叶部分和是平方平均意义下最好的三角多项式逼近，系数不用一起调整，每个系数各算各的。
 
@@ -33,7 +35,9 @@ status: reviewed
 ::anchor{id="thm-bessel"}
 **定理 2**　设$f$在$[-\pi,\pi]$上:term[可积]{id="math.analysis.riemann-integral"}，则$\frac{a_0^2}{2}+\sum_{n=1}^\infty(a_n^2+b_n^2)$:term[收敛]{id="math.analysis.convergent-series"}（convergent series），并且$\frac{a_0^2}{2}+\sum_{n=1}^\infty(a_n^2+b_n^2)\le\frac1\pi\int_{-\pi}^{\pi}f(x)^2\dd x$。这叫作:term[贝塞尔不等式]{id="math.analysis.bessel-inequality"}（Bessel's inequality）。
 
+:::proof
 **证明**：由定理 1，$\int(f-S_N)^2\ge0$，所以每个:term[部分和]{id="math.analysis.partial-sum"}$\sigma_N=\frac{a_0^2}{2}+\sum_{n=1}^N(a_n^2+b_n^2)$都不超过$\frac1\pi\int f^2$。这个:term[级数]{id="math.analysis.series"}的项都非负，$\sigma_N$单调递增、有:term[上界]{id="math.analysis.upper-bound"}（upper bound），由:term[确界原理]{id="math.analysis.supremum-principle"}（least-upper-bound property），$\{\sigma_N\}$有:term[上确界]{id="math.analysis.supremum"}（supremum，sup）$\sigma\le\frac1\pi\int f^2$。任给$\varepsilon>0$，有某个$\sigma_M>\sigma-\varepsilon$；$\sigma_N$单调递增，所以$N\ge M$时$\sigma-\varepsilon<\sigma_N\le\sigma$，级数收敛于$\sigma$。
+:::
 
 推论：级数收敛，项趋于$0$，所以$a_n\to0$、$b_n\to0$。在几何上，这是说$f$在各个坐标轴上的投影的长度平方加起来，不超过$f$本身的长度平方。
 
@@ -50,7 +54,9 @@ status: reviewed
 ::anchor{id="thm-parseval-continuous"}
 (2) 设$f$以$2\pi$为周期、:term[连续]{id="math.analysis.continuous-function"}（continuous），并且在$[-\pi,\pi]$上:term[分段光滑]{id="math.analysis.piecewise-smooth"}（piecewise smooth），则$f$满足帕塞瓦尔等式。
 
+:::proof
 **证明**：(1) 由定理 1，$\int(f-S_N)^2$等于$\int f^2$减去$\pi$乘以左边级数的:term[部分和]{id="math.analysis.partial-sum"}，它趋于$0$当且仅当部分和趋于$\frac1\pi\int f^2$。(2) 由[傅里叶级数的收敛](lesson:math.analysis.fourier-convergence#thm-fourier-uniform)的定理 2，$S_N$:term[一致收敛]{id="math.analysis.uniform-convergence"}（uniform convergence）于$f$：任给$\varepsilon>0$，$N$足够大时$|f(x)-S_N(x)|<\varepsilon$对所有$x$成立，于是$\int(f-S_N)^2\le2\pi\varepsilon^2$。所以级数平方平均收敛，由 (1)，等式成立。
+:::
 
 为什么想到这么做：(1) 说的是勾股定理能不能推到无穷维：长度平方等于所有坐标的平方和，当且仅当坐标轴「够用」，部分和能把$f$逼近到误差为$0$。(2) 用一致收敛给出平方平均收敛，是最省事的一条路。事实上，帕塞瓦尔等式对每个可积函数都成立，第 8 题给出了证明的思路；第 7 题说明，这和:term[三角函数系]{id="math.analysis.trig-system"}「够用」有关。
 

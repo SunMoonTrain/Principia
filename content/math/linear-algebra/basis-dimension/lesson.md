@@ -34,7 +34,9 @@ status: reviewed
 ::anchor{id="thm-exchange"}
 **个数的上限**　若:term[子空间]{id="math.linear-algebra.subspace"}$V$由$k$个向量:term[生成]{id="math.linear-algebra.span"}，那么$V$里任何多于$k$个的向量都:term[线性相关]{id="math.linear-algebra.linearly-dependent"}（linearly dependent）。
 
+:::proof
 **证明思路**：设$V=\Span\{\vb v_1,\dots,\vb v_k\}$，$\vb w_1,\dots,\vb w_m\in V$，$m>k$，每个$\vb w_j=a_{1j}\vb v_1+\dots+a_{kj}\vb v_k$。:term[齐次线性方程组]{id="math.linear-algebra.homogeneous-system"}（homogeneous linear system）$\sum_{j=1}^ma_{ij}x_j=0$（$i=1,\dots,k$）方程比未知数少，有不全为零的解（[线性方程组与高斯消元](lesson:math.linear-algebra.linear-systems)第 6 题）。于是$\sum_jx_j\vb w_j=\sum_i\bigl(\sum_ja_{ij}x_j\bigr)\vb v_i=\vb 0$，$\vb w_1,\dots,\vb w_m$线性相关。
+:::
 
 ::anchor{id="def-dimension"}
 子空间$V$的任何两组:term[基]{id="math.linear-algebra.basis"}含有同样多的向量；这个个数叫作$V$的:term[维数]{id="math.linear-algebra.dimension"}（dimension），记作$\dim V$。
@@ -44,24 +46,32 @@ status: reviewed
 ::anchor{id="thm-basis-exists"}
 **基总是存在**　$\R^n$的每个子空间$V$都有一组基，并且$\dim V\le n$。
 
+:::proof
 **证明思路**：$V=\{\vb 0\}$时没什么可说。否则从$V$里一个非零向量开始，只要当前这组向量还生成不了$V$，就从$V$里再取一个不在已生成的子空间里的向量加进去，由[线性无关](lesson:math.linear-algebra.linear-independence)第 5 题，每一步仍线性无关。$\R^n$里多于$n$个向量一定线性相关，所以至多加到$n$个就停，停下时这组向量生成$V$，是一组基。
+:::
 
 ::anchor{id="thm-basis-criteria"}
 **个数对了，只需查一条**　设$\dim V=k$。$V$里的$k$个向量只要线性无关，就是$V$的一组基；只要生成$V$，也是$V$的一组基。
 
+:::proof
 **证明思路**：线性无关的$k$个向量若生成不了$V$，再加一个不在已生成的子空间里的向量，得到$V$里$k+1$个线性无关的向量；可$V$由一组基的$k$个向量生成，这和上面的定理矛盾。生成$V$的$k$个向量若线性相关，去掉一个多余的，剩下$k-1$个仍生成$V$，而基的$k$个向量线性无关，又和上面的定理矛盾。
+:::
 
 ### 求一组基
 
 ::anchor{id="thm-pivot-basis"}
 **挑出一组:term[基]{id="math.linear-algebra.basis"}的办法**　以$\vb v_1,\dots,\vb v_k$为各列化成:term[行阶梯形]{id="math.linear-algebra.row-echelon-form"}（row echelon form），有:term[主元]{id="math.linear-algebra.pivot"}（pivot）的那些列对应的原来的向量，是$\Span\{\vb v_1,\dots,\vb v_k\}$的一组基。
 
+:::proof
 **证明思路**：由[按列消元判断](lesson:math.linear-algebra.linear-independence#thm-independence-pivots)，没有主元的列对应的向量能用它前面的主元列表示，去掉它们，:term[生成]{id="math.linear-algebra.span"}的:term[子空间]{id="math.linear-algebra.subspace"}不变。只看主元列时，化成的行阶梯形每一列都有主元，所以它们:term[线性无关]{id="math.linear-algebra.linearly-independent"}。注意取的是原来的向量，不是行阶梯形里的那些列：行变换改变了各列，却不改变各列之间的线性关系（linear relation）。
+:::
 
 ::anchor{id="thm-solution-basis"}
 **齐次解的基**　:term[齐次线性方程组]{id="math.linear-algebra.homogeneous-system"}的:term[通解]{id="math.linear-algebra.general-solution"}（general solution）$t_1\vb v_1+\dots+t_k\vb v_k$里的$\vb v_1,\dots,\vb v_k$，是它的:term[解集]{id="math.linear-algebra.solution-set"}（solution set）的一组基；解集的:term[维数]{id="math.linear-algebra.dimension"}等于:term[自由变量]{id="math.linear-algebra.free-variable"}（free variable）的个数。
 
+:::proof
 **证明思路**：齐次方程组的全部解正是这些向量的:term[线性组合]{id="math.linear-algebra.linear-combination"}（[解集的结构](lesson:math.linear-algebra.solution-sets#thm-homogeneous-combinations)），所以它们生成解集；每个$\vb v_i$在自己的自由变量的位置上是$1$、在别的自由变量的位置上是$0$，所以线性无关。
+:::
 
 ## 几何图像
 

@@ -37,9 +37,11 @@ $M_i$、$m_i$的存在靠:term[确界原理]{id="math.analysis.supremum-principl
 
 **定理 1**　(1) 若$P^*$是$P$的:term[加细]{id="math.analysis.refinement"}，则$L(f,P)\le L(f,P^*)\le U(f,P^*)\le U(f,P)$。(2) 对任意两个分割$P$、$Q$，都有$L(f,P)\le U(f,Q)$。
 
+:::proof
 **证明**：(1) 先看只添一个点$t\in(x_{i-1},x_i)$的情形，只有第$i$段变了。$[x_{i-1},t]$和$[t,x_i]$上的:term[下确界]{id="math.analysis.infimum"}都不小于$m_i$，因为它们是在更小的集合上取的，所以这两段对:term[下和]{id="math.analysis.lower-sum"}的贡献之和不小于$m_i(t-x_{i-1})+m_i(x_i-t)=m_i\Delta x_i$，下和不减；同理:term[上和]{id="math.analysis.upper-sum"}不增。添多个点时一个一个地添，$L(f,P^*)\le U(f,P^*)$则因为每一段上$m_i\le M_i$。
 
 (2) $P\cup Q$同时是$P$和$Q$的加细，由 (1)，$L(f,P)\le L(f,P\cup Q)\le U(f,P\cup Q)\le U(f,Q)$。
+:::
 
 ### 黎曼积分
 
@@ -60,9 +62,11 @@ $\underline I=\sup_PL(f,P)$叫作$f$在$[a,b]$上的下积分（lower integral�
 ::anchor{id="thm-integrability-criterion"}
 **定理 2**　:term[有界函数]{id="math.analysis.bounded-function"}$f$在$[a,b]$上:term[可积]{id="math.analysis.riemann-integral"}，当且仅当任给$\varepsilon>0$，都有:term[分割]{id="math.analysis.partition"}$P$使$U(f,P)-L(f,P)<\varepsilon$。这叫作:term[可积准则]{id="math.analysis.integrability-criterion"}（Riemann's criterion）。
 
+:::proof
 **证明**：若条件成立，对每个分割$P$都有$L(f,P)\le\underline I\le\overline I\le U(f,P)$，所以$0\le\overline I-\underline I\le U(f,P)-L(f,P)$。任给$\varepsilon$都能让右边小于$\varepsilon$，所以$\overline I=\underline I$。
 
 反过来，设$f$可积，积分是$I$。任给$\varepsilon>0$，$I-\frac\varepsilon2$不是:term[下和]{id="math.analysis.lower-sum"}的:term[上界]{id="math.analysis.upper-bound"}，$I+\frac\varepsilon2$不是:term[上和]{id="math.analysis.upper-sum"}的下界，所以有分割$P_1$、$P_2$，使$L(f,P_1)>I-\frac\varepsilon2$，$U(f,P_2)<I+\frac\varepsilon2$。取$P=P_1\cup P_2$，由定理 1，$L(f,P)\ge L(f,P_1)$，$U(f,P)\le U(f,P_2)$，所以$U(f,P)-L(f,P)<\varepsilon$。
+:::
 
 为什么它有用：按定义判断可积，要对所有分割取:term[上确界]{id="math.analysis.supremum"}、:term[下确界]{id="math.analysis.infimum"}；有了准则，只要对每个$\varepsilon$找出一个够好的分割。
 

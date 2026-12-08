@@ -27,12 +27,16 @@ status: reviewed
 ::anchor{id="thm-span-system"}
 **判断在不在生成的集合里**　$\vb b\in\Span\{\vb v_1,\dots,\vb v_k\}$，当且仅当以$\vb v_1,\dots,\vb v_k$为各列系数、$\vb b$为常数项的:term[线性方程组]{id="math.linear-algebra.linear-system"}（system of linear equations）$x_1\vb v_1+\dots+x_k\vb v_k=\vb b$有解；它的每一个解$(x_1,\dots,x_k)$都给出$\vb b$的一种写法。
 
+:::proof
 **证明思路**：$\vb b$在里面，就是有数$x_1,\dots,x_k$使$x_1\vb v_1+\dots+x_k\vb v_k=\vb b$。按:term[分量]{id="math.linear-algebra.component"}（component）写开，第$i$个分量是一个方程，$n$个分量正好组成$n$个方程、$k$个未知数的方程组，它的:term[增广矩阵]{id="math.linear-algebra.augmented-matrix"}（augmented matrix）的各列依次是$\vb v_1,\dots,\vb v_k,\vb b$。
+:::
 
 ::anchor{id="thm-span-rn"}
 **生成整个$\R^n$**　$\vb v_1,\dots,\vb v_k$生成$\R^n$，当且仅当以它们为各列的系数部分化成:term[行阶梯形]{id="math.linear-algebra.row-echelon-form"}（row echelon form）后，每一行都有:term[主元]{id="math.linear-algebra.pivot"}（pivot）。特别地，少于$n$个向量生成不了$\R^n$。
 
+:::proof
 **证明思路**：每一行都有主元时，不论常数项是什么，化成行阶梯形后都不会出现$(0\ \cdots\ 0\mid c)$、$c\ne0$这样的行，由[解的三种情况](lesson:math.linear-algebra.linear-systems#thm-three-cases)，方程组总有解。反过来，若最后一行没有主元，系数部分的最后一行全是零：让常数项这一行是$1$，再把做过的:term[初等行变换]{id="math.linear-algebra.elementary-row-operation"}（elementary row operations）倒着做回去，得到的$\vb b$使方程组无解。主元个数不超过列数$k$，$k<n$时总有一行没有主元。
+:::
 
 ### 子空间
 
@@ -46,12 +50,16 @@ $\R^n$的子集$V$如果满足：(1) $\vb 0\in V$；(2) $\vb u,\vb v\in V$时$\v
 ::anchor{id="thm-span-subspace"}
 **:term[生成]{id="math.linear-algebra.span"}的集合是子空间**　$\Span\{\vb v_1,\dots,\vb v_k\}$是$\R^n$的:term[子空间]{id="math.linear-algebra.subspace"}，它含有每个$\vb v_i$；任何含有$\vb v_1,\dots,\vb v_k$的子空间都包含它，所以它是含有这些向量的最小的子空间。
 
+:::proof
 **证明思路**：系数全取$0$得到$\vb 0$；两个线性组合相加、乘以数，系数对应相加、相乘，仍是线性组合。若子空间$W$含有每个$\vb v_i$，由 (2)、(3) 反复用，$W$含有它们的每个线性组合。子空间$V$等于$\Span\{\vb v_1,\dots,\vb v_k\}$时，也说$\vb v_1,\dots,\vb v_k$生成$V$。
+:::
 
 ::anchor{id="thm-homogeneous-subspace"}
 **齐次解组成子空间**　$n$个未知数的:term[齐次线性方程组]{id="math.linear-algebra.homogeneous-system"}的:term[解集]{id="math.linear-algebra.solution-set"}（solution set）是$\R^n$的子空间；常数项不全为零的方程组，解集不是子空间。
 
+:::proof
 **证明思路**：由[齐次解相加、数乘仍是解](lesson:math.linear-algebra.solution-sets#thm-homogeneous-combinations)，后两条成立，零解又在里面。常数项不全为零时，把$\vb 0$代进去，左边全是$0$，等不到那个不为零的常数项，所以$\vb 0$不是解。
+:::
 
 所以子空间有两种常见的给法：用一组向量生成，或者用一个齐次方程组的解集刻画（例 2）。在[列空间与零空间](lesson:math.linear-algebra.column-null-space)里，这两种给法分别成为矩阵的:term[列空间]{id="math.linear-algebra.column-space"}（column space）和:term[零空间]{id="math.linear-algebra.null-space"}（null space）。
 

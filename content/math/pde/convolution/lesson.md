@@ -43,6 +43,7 @@ $g$越窄，抹得越轻。取[狄拉克 δ 函数](lesson:math.calculus.dirac-d
 ::anchor{id="thm-convolution"}
 **定理（:term[卷积定理]{id="math.pde.convolution-theorem"}，convolution theorem）**　设$f$、$g$都:term[绝对可积]{id="math.pde.absolutely-integrable"}，其中一个有界，则$f*g$也绝对可积，并且对一切$\xi$，$\widehat{f*g}(\xi)=\hat f(\xi)\,\hat g(\xi)$。
 
+:::proof
 **证明思路**：把卷积代进变换，交换两个积分的次序，再把$e^{-i\xi x}$拆成$e^{-i\xi(x-y)}e^{-i\xi y}$：
 
 $$
@@ -50,6 +51,7 @@ $$
 $$
 
 里层令$s=x-y$就是$\hat f(\xi)$。被积函数的绝对值在整个平面上的积分是$\int|f|\dd x\cdot\int|g|\dd y$，有限，这时可以交换次序，这里不证（闭矩形上的连续函数见[二重积分](lesson:math.vector-calculus.double-integrals#thm-fubini)的富比尼定理（Fubini's theorem））。同样地交换次序，得$\int|f*g|\dd x\le\int|f|\dd x\int|g|\dd y$；$f*g$又是连续的（这里不证），所以它绝对可积。光学[夫琅禾费衍射与傅里叶变换](lesson:physics.optics.fourier-optics#thm-convolution)一节说「严格的证明要交换两重积分的次序」，指的就是这一步。
+:::
 
 为什么有用：卷积在$x$这边是一个积分，到了频率这边只是乘法。取$\xi=0$，得$\int(f*g)\dd x=\int f\dd x\int g\dd y$：$g\ge0$、积分为$1$时，抹开不改变总量，照片糊了，总的亮度不变。反过来，看出一个变换是两个变换之积，由[傅里叶反演公式](lesson:math.pde.fourier-inversion#thm-uniqueness)一节的推论（函数满足那里的条件时），就能认出原来的函数是一个卷积（例 2）；[热核与无界区域上的热方程](lesson:math.pde.heat-kernel)一节就这样把解写成卷积。
 

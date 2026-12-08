@@ -30,7 +30,9 @@ $$
 ::anchor{id="thm-radial-reduction"}
 **定理 1**　设$u$只依赖$r$和$t$，在$r>0$上二阶偏导数（second-order partial derivative）连续，记$w=ru$。$u$在$r>0$上满足三维的波动方程，当且仅当$w$满足一维的波动方程$w_{tt}=c^2w_{rr}$；这时$u=\frac{F(r-ct)+G(r+ct)}r$，$F$、$G$是二阶可导（twice differentiable）的一元函数。
 
+:::proof
 **证明思路**：$w_{tt}=ru_{tt}$，$c^2w_{rr}=c^2r\Delta u$，两边只差一个不为零的因子$r$。通解（general solution）照[一维波动方程与达朗贝尔公式](lesson:math.pde.wave-dalembert#thm-general-solution)的定理 1：令$\xi=r-ct$、$\eta=r+ct$，由$w_{\xi\eta}=0$积分两次；$r>0$是半平面$\xi+\eta>0$，固定$\xi$或$\eta$时另一个仍在一个区间里变，积分照样成立。
+:::
 
 乘上$r$，三维的问题就成了半直线$r>0$上的一维问题；多出的端点$r=0$要满足什么条件，后面再说。
 
@@ -62,7 +64,9 @@ $$
 u(r,t)=\frac{(r-ct)\varphi(|r-ct|)+(r+ct)\varphi(r+ct)}{2r}+\frac1{2cr}\int_{r-ct}^{r+ct}s\psi(|s|)\dd s .
 $$
 
+:::proof
 **证明思路**：$w$满足一维的:term[波动方程]{id="math.pde.wave-equation"}，开始时$w=r\varphi$、$w_t=r\psi$，原点处$w=0$，正是[一维波动方程与达朗贝尔公式](lesson:math.pde.wave-dalembert)第 5 题里左端固定的弦：初值延成奇函数后，公式在端点给出$0$。$\varphi'(0)=0$保证$s\varphi(|s|)$在$0$处也有连续的二阶导数，公式给出真正的解。唯一：有界的解写成$\frac{F(r-ct)+G(r+ct)}r$，初值定出$F$、$G$在正半轴上的值（只差一个消得掉的常数），$G(s)=-F(-s)$再定出$F$在负半轴上的值。
+:::
 
 边界情况：$\varphi'(0)\ne0$时开始的形状在原点有个尖，如$\varphi(r)=e^{-r}$，公式给出的只是放宽了意思的解。原点处的值取$r\to0^+$时的极限，一般的式子见第 5 题。
 

@@ -33,14 +33,18 @@ status: reviewed
 ::anchor{id="thm-contour-properties"}
 **定理**　复积分有这些性质：$\int_C(\alpha f+\beta g)\,\dd z=\alpha\int_Cf\,\dd z+\beta\int_Cg\,\dd z$，$\alpha$、$\beta$是复常数；$C$由$C_1$、$C_2$首尾相接而成时，$\int_Cf\,\dd z=\int_{C_1}f\,\dd z+\int_{C_2}f\,\dd z$；$\int_{-C}f\,\dd z=-\int_Cf\,\dd z$。
 
+:::proof
 **证明**：第一条是:term[复值函数]{id="math.complex-analysis.complex-valued-function"}积分的线性性，见[实变量的复值函数](lesson:math.complex-analysis.complex-exponential#def-complex-valued-function)。第二条把参数区间在接头处分成两段。第三条：$-C$可以写成$w(s)=z(a+b-s)$，$w'(s)=-z'(a+b-s)$，作换元$t=a+b-s$即得。
+:::
 
 ### 一个最重要的例子
 
 ::anchor{id="thm-power-integral"}
 **定理**　设$n$是整数，$C$是圆周$|z-z_0|=r$，逆时针走一圈。则$n\ne-1$时$\oint_C(z-z_0)^n\,\dd z=0$，而$\oint_C\frac{\dd z}{z-z_0}=2\pi i$。
 
+:::proof
 **证明**：取$z(t)=z_0+re^{it}$，$0\le t\le2\pi$，则$(z(t)-z_0)^nz'(t)=r^ne^{int}\cdot ire^{it}=ir^{n+1}e^{i(n+1)t}$。由[$e^{\lambda t}$的积分公式](lesson:math.complex-analysis.complex-exponential#thm-exp-derivative)，$n+1\ne0$时$\int_0^{2\pi}e^{i(n+1)t}\,\dd t=0$；$n=-1$时被积函数（integrand）是常数$i$，积分是$2\pi i$。
+:::
 
 为什么重要：以后计算:term[复积分]{id="math.complex-analysis.contour-integral"}，很多都要化成这一个结果。$\oint_C\frac{\dd z}{z-z_0}=2\pi i$和半径$r$无关：被积函数的:term[模]{id="math.complex-analysis.modulus"}（modulus）是$\frac1r$，圆周长$2\pi r$，两者正好抵消。边界情况：$n\ne-1$时积分为$0$，可沿半个圆周就不一定为$0$，例如$\int\frac{\dd z}{z^2}$沿上半圆从$r$到$-r$是$\frac2r$（第 3 题是同一类计算）。
 
@@ -49,11 +53,14 @@ status: reviewed
 ::anchor{id="thm-integral-modulus"}
 **引理**　设$g$是$[a,b]$上连续的:term[复值函数]{id="math.complex-analysis.complex-valued-function"}，则$\Bigl|\int_a^bg(t)\,\dd t\Bigr|\le\int_a^b|g(t)|\,\dd t$。
 
+:::proof
 **证明**：记$I=\int_a^bg(t)\,\dd t$，$I=0$时不用证。$I\ne0$时写成$I=|I|e^{i\theta}$，则$|I|=e^{-i\theta}I=\int_a^be^{-i\theta}g(t)\,\dd t$。左边是实数，所以它等于右边积分的:term[实部]{id="math.complex-analysis.real-part"}（real part），即$\int_a^b\Re\bigl(e^{-i\theta}g(t)\bigr)\,\dd t$。而$\Re\bigl(e^{-i\theta}g(t)\bigr)\le|g(t)|$，由保序性（monotonicity），$|I|\le\int_a^b|g(t)|\,\dd t$。
+:::
 
 ::anchor{id="thm-ml-inequality"}
 **定理（:term[ML 不等式]{id="math.complex-analysis.ml-inequality"}，ML inequality）**　设光滑曲线$C$的长度是$L$，$f$在$C$上连续，并且$C$上处处$|f(z)|\le M$。则$\bigl|\int_Cf(z)\,\dd z\bigr|\le ML$。
 
+:::proof
 **证明**：由引理和$|z'(t)|=\sqrt{x'(t)^2+y'(t)^2}$，
 
 $$
@@ -61,6 +68,7 @@ $$
 $$
 
 最后一步用了弧长（arc length）公式$L=\int_a^b\sqrt{x'(t)^2+y'(t)^2}\,\dd t$。分段光滑时各段相加，结论不变。
+:::
 
 为什么有用：很多积分算不出来，只要知道它很小，这个估计就够了，例如证明某个积分在半径趋于无穷时趋于$0$（例 2）。它的名字就是「最大:term[模]{id="math.complex-analysis.modulus"}$M$乘长度$L$」。边界情况：这个界只管大小、不管抵消，$\oint_{|z|=r}\frac{\dd z}{z^2}=0$，ML 不等式给的界却是$\frac1{r^2}\cdot2\pi r=\frac{2\pi}r$。
 

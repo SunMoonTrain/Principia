@@ -41,7 +41,9 @@ status: reviewed
 ::anchor{id="thm-sequential-continuity"}
 **定理 1**　$f$在$a$处:term[连续]{id="math.analysis.continuous-function"}，当且仅当：对定义域里每个趋于$a$的数列$\{x_n\}$，都有$f(x_n)\to f(a)$。
 
+:::proof
 **证明**：设$f$在$a$处连续，$x_n\to a$。任给$\varepsilon>0$，有$\delta$使$|x-a|<\delta$时$|f(x)-f(a)|<\varepsilon$；又有$N$使$n>N$时$|x_n-a|<\delta$，于是$|f(x_n)-f(a)|<\varepsilon$。反过来，若$f$在$a$处不连续，则有$\varepsilon_0>0$，对每个$\delta=\frac1n$都有定义域里的$x_n$满足$|x_n-a|<\frac1n$，而$|f(x_n)-f(a)|\ge\varepsilon_0$；这个$\{x_n\}$趋于$a$，$f(x_n)$却不趋于$f(a)$。
+:::
 
 这和:term[海涅定理]{id="math.analysis.heine-theorem"}（Heine's theorem）几乎一样，只是$x_n$可以等于$a$，函数的:term[极限]{id="math.analysis.function-limit"}换成了$f(a)$。它可以写成
 
@@ -57,7 +59,9 @@ $$
 
 **定理 2**　设$f$、$g$在$a$处:term[连续]{id="math.analysis.continuous-function"}，则$f\pm g$、$fg$在$a$处连续；若还有$g(a)\ne0$，则$\frac fg$在$a$处连续。若$g$在$a$处连续，$f$在$g(a)$处连续，则复合函数$f(g(x))$在$a$处连续。
 
+:::proof
 **证明**：都用定理 1。设$x_n\to a$（在相应函数的定义域里），则$f(x_n)\to f(a)$，$g(x_n)\to g(a)$，由:term[极限的四则运算法则]{id="math.analysis.algebraic-limit-theorem"}（algebraic limit theorem），$f(x_n)\pm g(x_n)\to f(a)\pm g(a)$，积、商同理。复合函数：$g(x_n)\to g(a)$，再由$f$在$g(a)$处连续，$f(g(x_n))\to f(g(a))$。
+:::
 
 由定理 2，从常数和$x$出发，多项式处处连续，有理函数（rational function）在分母不为零的点都连续。$\sin x$、$e^x$这些函数的连续性，要等[用幂级数定义指数函数与对数](lesson:math.analysis.exp-log-construction)等几节给出它们的严格定义以后才能证明；在那之前，用到它们时承认微积分里的结论。
 

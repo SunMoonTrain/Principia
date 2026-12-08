@@ -34,7 +34,9 @@ $\vb F$是区域$D$上的:term[向量场]{id="math.vector-calculus.vector-field"
 ::anchor{id="thm-scalar-potential"}
 $D$是:term[单连通区域]{id="math.vector-calculus.simply-connected-region"}，$\vb F$在$D$上有:term[连续]{id="math.vector-calculus.continuous"}（continuous）的:term[偏导数]{id="math.vector-calculus.partial-derivative"}（partial derivative），则$\vb F$有:term[标量势]{id="math.vector-calculus.scalar-potential"}当且仅当$\curl\vb F=\vb 0$。$D$是以$\vb r_0$为中心的星形区域时，可以取$U(\vb r)=-\int_0^1\vb F\bigl(\vb r_0+t(\vb r-\vb r_0)\bigr)\cdot(\vb r-\vb r_0)\dd t$。
 
+:::proof
 **证明思路**：必要性是$\curl\nabla U=\vb 0$。充分性：用:term[斯托克斯公式]{id="math.vector-calculus.stokes-theorem"}（Stokes' theorem）可以证明（见[斯托克斯公式](lesson:math.vector-calculus.stokes-theorem#thm-simply-connected-space)），单连通区域上:term[无旋场]{id="math.vector-calculus.irrotational-field"}是:term[保守场]{id="math.vector-calculus.conservative-field"}（conservative field），保守场有势函数$f$，取$U=-f$。星形区域上的式子，就是沿线段从$\vb r_0$走到$\vb r$做的功取负号：参数取$\vb r_0+t(\vb r-\vb r_0)$，$0\le t\le1$。
+:::
 
 ### 矢量势
 
@@ -46,7 +48,9 @@ $D$是:term[单连通区域]{id="math.vector-calculus.simply-connected-region"}�
 ::anchor{id="thm-vector-potential"}
 $\vb G=(G_1,G_2,G_3)$在全空间或一个长方体上有:term[连续]{id="math.vector-calculus.continuous"}的:term[偏导数]{id="math.vector-calculus.partial-derivative"}，$\divg\vb G=0$，则$\vb G$有:term[矢量势]{id="math.vector-calculus.vector-potential"}。取定$x_0$、$y_0$（全空间上可以取$0$，长方体取它一个角的坐标），可以令$\vb A=(0,\ A_2,\ A_3)$，$A_2=\int_{x_0}^xG_3(t,y,z)\dd t$，$A_3=-\int_{x_0}^xG_2(t,y,z)\dd t+\int_{y_0}^yG_1(x_0,s,z)\dd s$。
 
+:::proof
 **证明思路**：先让$\vb A$的第一个分量为零，这是利用矢量势不唯一。$\curl\vb A$的第二、三个分量是$-\pdv{A_3}x=G_2$、$\pdv{A_2}x=G_3$，由微积分基本定理（fundamental theorem of calculus）直接成立。第一个分量是$\pdv{A_3}y-\pdv{A_2}z=-\int_{x_0}^x\bigl(\pdv{G_2}y+\pdv{G_3}z\bigr)\dd t+G_1(x_0,y,z)$（$\vb G$的偏导数连续，对$y$、$z$求导可以移进积分号，见[含参变量积分](lesson:math.analysis.parameter-integrals#thm-leibniz-rule)）；由$\divg\vb G=0$，被积函数是$-\pdv{G_1}t$，积分得$G_1(x,y,z)-G_1(x_0,y,z)$，再加上最后一项正好是$G_1$。
+:::
 
 为什么有用：这给出了一个具体的求法（例 1）。更一般地，以原点为中心的星形区域上，$\vb A(\vb r)=\int_0^1t\,\vb G(t\vb r)\times\vb r\,\dd t$也是一个矢量势（第 5 题）。
 

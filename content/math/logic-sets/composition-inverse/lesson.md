@@ -31,7 +31,9 @@ status: reviewed
 ::anchor{id="thm-composition-laws"}
 **定理**　设$f:A\to B$，$g:B\to C$，$h:C\to D$。(1) 结合律（associative law）：$h\circ(g\circ f)=(h\circ g)\circ f$；(2) 和:term[恒等映射]{id="math.logic-sets.identity-map"}（identity map）复合，映射不变：$f\circ\mathrm{id}_A=f=\mathrm{id}_B\circ f$。
 
+:::proof
 **证明**：(1) 两边都是$A\to D$的映射，都把$x$送到$h(g(f(x)))$；定义域、陪域相同，又逐点相等，所以[相等](lesson:math.logic-sets.functions#def-map-equality)。(2) 三个都是$A\to B$的映射，都把$x$送到$f(x)$。
+:::
 
 所以几个映射连着复合不用写括号，恒等映射在复合里就像乘法里的$1$。数列$a:\N^+\to\R$的:term[子列]{id="math.analysis.subsequence"}（subsequence），就是先用严格递增（strictly increasing）的$k\mapsto n_k$挑下标、再做$a$，也是复合。
 
@@ -55,26 +57,31 @@ $\R\to\R$的$f(x)=2x+1$和$g(y)=\frac{y-1}2$，不论先做哪个，再做另一
 ::anchor{id="thm-inverse-unique"}
 **定理**　$f:A\to B$的逆映射至多有一个。
 
+:::proof
 **证明**：设$g_1$、$g_2$都是$f$的逆映射，由结合律和:term[恒等映射]{id="math.logic-sets.identity-map"}的性质，
 
 $$
 g_1=g_1\circ\mathrm{id}_B=g_1\circ(f\circ g_2)=(g_1\circ f)\circ g_2=\mathrm{id}_A\circ g_2=g_2 .
 $$
+:::
 
 所以$f^{-1}$指得清是哪个映射。证明只用到$g_1$是左逆、$g_2$是右逆：两样都有时，它们相等，就是逆映射。
 
 ::anchor{id="thm-inverse-bijective"}
 **定理**　$f:A\to B$有逆映射，当且仅当$f$是:term[双射]{id="math.logic-sets.bijective"}（bijective）。
 
+:::proof
 **证明**：设$f$有逆映射$g$。若$f(x_1)=f(x_2)$，两边用$g$送回去，得$x_1=x_2$，$f$是:term[单射]{id="math.logic-sets.injective"}；任取$y\in B$，$y=f(g(y))$是$g(y)$的像（image），$f$是:term[满射]{id="math.logic-sets.surjective"}。
 
 反过来，设$f$是双射，则每个$y\in B$[恰有一个](lesson:math.logic-sets.nested-quantifiers#def-exactly-one)$x\in A$使$f(x)=y$，令$g(y)$为这个$x$，就得到映射$g:B\to A$。按取法，$f(g(y))=y$；任取$x\in A$，$g(f(x))$是被$f$送到$f(x)$的那个元素，就是$x$。所以$g$是$f$的逆映射。
+:::
 
 满射让每个$y$都送得回去，单射让它只有一处可回；$f^{-1}(y)$就是方程$f(x)=y$的唯一解。反过来，写出$g$、验证两个等式，就证了$f$是双射。
 
 ::anchor{id="thm-inverse-composite"}
 **定理**　设$f:A\to B$，$g:B\to C$都是双射，则$g\circ f$是双射，$(g\circ f)^{-1}=f^{-1}\circ g^{-1}$；$f^{-1}$也是双射，$(f^{-1})^{-1}=f$。
 
+:::proof
 **证明**：由结合律和恒等映射的性质，
 
 $$
@@ -85,6 +92,7 @@ $$
 $$
 
 所以$f^{-1}\circ g^{-1}$是$g\circ f$的逆映射，$g\circ f$是双射。$f^{-1}\circ f=\mathrm{id}_A$、$f\circ f^{-1}=\mathrm{id}_B$也说明$f$是$f^{-1}$的逆映射，所以$f^{-1}$是双射。
+:::
 
 次序倒过来，就像先穿袜子后穿鞋，脱时先脱鞋。
 

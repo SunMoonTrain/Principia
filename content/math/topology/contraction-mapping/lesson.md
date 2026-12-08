@@ -36,7 +36,9 @@ status: reviewed
 ::anchor{id="thm-derivative-contraction"}
 **定理**　设区间$I$当作$\R$的:term[子空间]{id="math.topology.subspace"}（subspace），$f:I\to I$连续（continuous），在$I$的内部可导（differentiable），并且有常数$\alpha$，$0\le\alpha<1$，使$I$的内部处处$|f'(x)|\le\alpha$。则$f$是$I$上以$\alpha$为压缩常数的压缩映射。
 
+:::proof
 **证明**：任取$I$里的$x<y$。$f$在$[x,y]$上连续，在$(x,y)$内可导，由[拉格朗日中值定理](lesson:math.calculus.mean-value-theorem#thm-mean-value)，有$\xi\in(x,y)$使$f(y)-f(x)=f'(\xi)(y-x)$；$\xi$在$I$的内部，所以$|f(y)-f(x)|\le\alpha|y-x|$。
+:::
 
 ### 压缩映射原理
 
@@ -45,6 +47,7 @@ status: reviewed
 ::anchor{id="thm-contraction-mapping"}
 **定理（压缩映射原理，contraction mapping principle）**　设$X$是非空的:term[完备度量空间]{id="math.topology.complete-metric-space"}（complete metric space），$f$是$X$上的:term[压缩映射]{id="math.topology.contraction-mapping"}。则$f$恰有一个:term[不动点]{id="math.topology.fixed-point"}$x^*$，并且任取$x_0\in X$，令$x_{n+1}=f(x_n)$，点列$\{x_n\}$都:term[收敛]{id="math.topology.convergent-sequence"}（converge）于$x^*$。它也叫巴拿赫不动点定理（Banach fixed-point theorem）。
 
+:::proof
 **证明**：设$\alpha$是$f$的一个压缩常数。先证不动点至多一个：$x$、$y$都是不动点时，$d(x,y)=d(f(x),f(y))\le\alpha\,d(x,y)$，即$(1-\alpha)\,d(x,y)\le0$，而$1-\alpha>0$，所以$d(x,y)=0$，$x=y$。
 
 再证点列收敛。由数学归纳法（mathematical induction），$d(x_k,x_{k+1})\le\alpha^kd(x_0,x_1)$对每个$k\ge0$成立：$k=0$时取等号；$d(x_{k+1},x_{k+2})=d(f(x_k),f(x_{k+1}))\le\alpha\,d(x_k,x_{k+1})$，由$k$推得$k+1$。$m>n$时，反复用:term[三角不等式]{id="math.topology.triangle-inequality"}（triangle inequality），再按等比数列求和：
@@ -56,13 +59,16 @@ $$
 由[数列的极限](lesson:math.analysis.sequences-limits)例 2，$\alpha^n\to0$，任给$\varepsilon>0$，有$N$使$n>N$时右边小于$\varepsilon$，所以$\{x_n\}$是:term[柯西列]{id="math.topology.cauchy-sequence"}（Cauchy sequence）。$X$完备，$\{x_n\}$收敛，记:term[极限]{id="math.topology.sequence-limit"}（limit）为$x^*$。
 
 最后证$x^*$是不动点。$d(x_{n+1},f(x^*))=d(f(x_n),f(x^*))\le\alpha\,d(x_n,x^*)\to0$，由夹逼定理（squeeze theorem），$x_1,x_2,x_3,\dots$收敛于$f(x^*)$；它只比$\{x_n\}$少了第一项，也收敛于$x^*$。由[极限唯一](lesson:math.topology.metric-convergence#thm-limit-unique)，$f(x^*)=x^*$。
+:::
 
 $x_0$任取，极限都是那唯一的不动点，停下的数因此和开头无关。证明的核心是[柯西收敛准则](lesson:math.analysis.cauchy-sequences)第 5 题的压缩数列（contractive sequence），那里的$a_1$、$q$、$|a_2-a_1|$就是这里的$x_0$、$\alpha$、$d(x_0,x_1)$；完备只用在柯西列有极限这一步。
 
 ::anchor{id="thm-error-estimates"}
 **定理**　设$X$是非空的完备度量空间，$f$是$X$上的压缩映射，$\alpha$是它的一个压缩常数，$x^*$是它的不动点；任取$x_0\in X$，令$x_{n+1}=f(x_n)$。则对每个$n\ge0$，都有$d(x_n,x^*)\le\frac{\alpha^n}{1-\alpha}\,d(x_0,x_1)$和$d(x_n,x^*)\le\frac1{1-\alpha}\,d(x_n,x_{n+1})$，前者叫作事前估计（a priori estimate），后者叫作事后估计（a posteriori estimate）。
 
+:::proof
 **证明**：$m>n$时，由三角不等式和上面的不等式，$d(x_n,x^*)\le d(x_n,x_m)+d(x_m,x^*)\le\frac{\alpha^n}{1-\alpha}\,d(x_0,x_1)+d(x_m,x^*)$。令$m\to\infty$，$d(x_m,x^*)\to0$，由保不等式性（order limit theorem）得前者。又$d(x_{n+1},x^*)=d(f(x_n),f(x^*))\le\alpha\,d(x_n,x^*)$，所以$d(x_n,x^*)\le d(x_n,x_{n+1})+\alpha\,d(x_n,x^*)$，移项得后者。
+:::
 
 事前估计动手之前就给出步数，事后估计看相邻两项的差决定何时停。[数列的极限](lesson:math.analysis.sequences-limits)第 8 题说，误差每步至少按固定比例缩小时，停止规则就靠得住，压缩映射保证了这一点。
 

@@ -29,7 +29,9 @@ status: reviewed
 ::anchor{id="thm-classical"}
 **定理**　在古典概型里，事件（event）$A$的概率是$P(A)=\frac{|A|}{|\Omega|}$，其中$|A|$表示有限集$A$的元素个数。
 
+:::proof
 **证明**：设每个样本点的概率都是$p$。由[概率的公理](lesson:math.probability.probability-axioms#thm-finite-sample-space)定理 6，事件的概率等于它的各个样本点的概率之和，所以$P(A)=|A|\,p$，$P(\Omega)=|\Omega|\,p$。后者等于$1$，所以$p=\frac1{|\Omega|}$，$P(A)=\frac{|A|}{|\Omega|}$。
+:::
 
 竖线中间是集合，不是绝对值；空集（empty set）的元素个数是$0$，课本把$|A|$写作$n(A)$。$A$、$B$不相交（disjoint）时$|A\cup B|=|A|+|B|$，这就是:term[加法原理]{id="math.probability.addition-principle"}（addition principle），两边除以$|\Omega|$，正是两个事件的:term[有限可加性]{id="math.probability.finite-additivity"}（finite additivity）。取$B=A^{\mathrm c}$，得$|A^{\mathrm c}|=|\Omega|-|A|$：直接数$A$麻烦时，可以先数它的:term[对立事件]{id="math.probability.complementary-event"}（complementary event）。
 
@@ -53,7 +55,9 @@ status: reviewed
 ::anchor{id="thm-sampling"}
 **定理**　$N$个对象里有$M$个带记号（$0<M<N$），$n$是正整数，$0\le k\le n$。(1) 不放回地取$n$个（$n\le N$），各种:term[组合]{id="math.probability.combination"}等可能，那么恰好取到$k$个带记号的概率是$\binom Mk\binom{N-M}{n-k}\Big/\binom Nn$。(2) 放回地取$n$次，$N^n$种分先后的结果等可能，那么恰有$k$次取到带记号的概率是$\binom nk\frac{M^k(N-M)^{n-k}}{N^n}$。
 
+:::proof
 **证明**：(1) 先在带记号的里取$k$个，再在其余的里取$n-k$个，由:term[乘法原理]{id="math.probability.multiplication-principle"}（multiplication principle）相乘；取不到时（$k>M$或者$n-k>N-M$），式子里有一个:term[组合数]{id="math.probability.binomial-coefficient"}（binomial coefficient）是$0$，照样对。(2) 先定是哪$k$次取到带记号的，有$\binom nk$种；这$k$次各有$M$种取法，其余$n-k$次各有$N-M$种。
+:::
 
 把$n$个人随便分进$N$个房间，每人都有$N$间可去，一共有$N^n$种分法，规定它们等可能。${n\le N}$时，各人都不同房的有$N(N-1)\cdots(N-n+1)$种，正是:term[排列数]{id="math.probability.number-of-permutations"}（number of permutations）。
 

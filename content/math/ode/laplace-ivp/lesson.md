@@ -24,7 +24,9 @@ status: reviewed
 ::anchor{id="thm-laplace-ivp"}
 **用变换求解**　设$g$分段连续（piecewise continuous）、是:term[指数阶]{id="math.ode.exponential-order"}（exponential order）的，$y$是$y''+ay'+by=g$、$y(0)=y_0$、$y'(0)=y_1$的解。则$Y(s)=\frac{G(s)+(s+a)y_0+y_1}{s^2+as+b}$，$y=\mathcal L^{-1}\{Y\}$。
 
+:::proof
 **证明思路**：可以证明，这时解$y$和$y'$、$y''$也都是指数阶的（这里不证），所以能对方程两边取变换；由[导数的变换](lesson:math.ode.laplace-transform#thm-laplace-derivative)，左边是$(s^2+as+b)Y-(s+a)y_0-y_1$，解出$Y$即可。$y$连续，由逆变换的唯一性，它就是$Y$的:term[拉普拉斯逆变换]{id="math.ode.inverse-laplace-transform"}（inverse Laplace transform）。
+:::
 
 ::anchor{id="def-transfer-function"}
 $H(s)=\frac{1}{s^2+as+b}$叫作方程$y''+ay'+by=g$的:term[传递函数]{id="math.ode.transfer-function"}（transfer function）：初值都为零时，$Y(s)=H(s)G(s)$。

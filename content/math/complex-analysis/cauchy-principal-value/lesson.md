@@ -39,6 +39,7 @@ status: reviewed
 ::anchor{id="thm-small-arc"}
 **定理（小半圆引理，small semicircle lemma）**　设$x_0$是实数，$f$在:term[去心圆盘]{id="math.complex-analysis.punctured-disc"}（punctured disc）$0<|z-x_0|<r_0$上:term[全纯]{id="math.complex-analysis.holomorphic-function"}（holomorphic），$(z-x_0)f(z)$在$x_0$处补上一个值以后全纯（$x_0$是$f$的:term[一阶极点]{id="math.complex-analysis.pole"}时就是这样，见[极点的阶的定理](lesson:math.complex-analysis.singularities#thm-pole-order)），$f$在$x_0$处的:term[留数]{id="math.complex-analysis.residue"}（residue）是$c=\Res_{z=x_0}f(z)$。设$\gamma_\varepsilon$是上半小半圆$z=x_0+\varepsilon e^{it}$，$t$从$\pi$减小到$0$，即从$x_0-\varepsilon$沿顺时针走到$x_0+\varepsilon$（$0<\varepsilon<r_0$）。则$\varepsilon\to0^+$时$\int_{\gamma_\varepsilon}f(z)\,\dd z\to-\pi ic$。
 
+:::proof
 **证明**：把补上值以后的$(z-x_0)f(z)$记作$g(z)$，由[极点处留数的定理](lesson:math.complex-analysis.residue-theorem#thm-residue-poles)（$m=1$），$g(x_0)=c$。$\gamma_\varepsilon$是$z=x_0+\varepsilon e^{it}$（$0\le t\le\pi$）反过来走，由[反向走积分变号](lesson:math.complex-analysis.contour-integrals#thm-contour-properties)，
 
 $$
@@ -48,6 +49,7 @@ $$
 所以$\int_{\gamma_\varepsilon}f(z)\,\dd z+\pi ic=\int_{\gamma_\varepsilon}\frac{g(z)-g(x_0)}{z-x_0}\,\dd z$。
 
 任给$\delta>0$，$g$在$x_0$处连续，$\varepsilon$足够小时$\gamma_\varepsilon$上处处$|g(z)-g(x_0)|<\delta$，上式右边被积函数的:term[模]{id="math.complex-analysis.modulus"}（modulus）小于$\frac\delta\varepsilon$。$\gamma_\varepsilon$长$\pi\varepsilon$，由 :term[ML 不等式]{id="math.complex-analysis.ml-inequality"}（ML inequality），右边的模不超过$\pi\delta$。$\delta$可以任意小，所以$\int_{\gamma_\varepsilon}f(z)\,\dd z\to-\pi ic$。这和[复积分](lesson:math.complex-analysis.contour-integrals)一节第 6 题的证明一样，只是整个圆周换成了半个。
+:::
 
 边界情况：引理管不了二阶极点。$\frac1{z^2}$的留数是$0$，可它沿上半圆周从$\varepsilon$逆时针走到$-\varepsilon$的积分是$\frac2\varepsilon$（[一个最重要的例子](lesson:math.complex-analysis.contour-integrals#thm-power-integral)后面的边界情况），沿$\gamma_\varepsilon$是$-\frac2\varepsilon$，$\varepsilon\to0^+$时趋于无穷：整圈上正负抵消成$0$，半圈抵消不掉。
 
@@ -58,6 +60,7 @@ $$
 ::anchor{id="thm-pv-real"}
 **定理**　设$P$、$Q$是实系数多项式，$Q$的实根$x_1,\dots,x_m$都是:term[单零点]{id="math.complex-analysis.order-of-zero"}（simple zero），$z_1,\dots,z_n$是$Q$在上半平面（upper half-plane）里互不相同的全部根；$\lambda\ge0$，$\lambda>0$时$Q$的次数至少比$P$的次数高$1$，$\lambda=0$时至少高$2$。记$f(z)=\frac{P(z)}{Q(z)}e^{i\lambda z}$，则$\operatorname{P.V.}\int_{-\infty}^{+\infty}f(x)\,\dd x$存在，并且等于$2\pi i\sum_{k=1}^n\Res_{z=z_k}f(z)+\pi i\sum_{j=1}^m\Res_{z=x_j}f(z)$。这里$f$在实轴上取的值一般不是实数，它的:term[柯西主值]{id="math.complex-analysis.cauchy-principal-value"}按:term[实部]{id="math.complex-analysis.real-part"}（real part）、:term[虚部]{id="math.complex-analysis.imaginary-part"}分别取。
 
+:::proof
 **证明**：照[有理函数那条定理](lesson:math.complex-analysis.real-integrals#thm-rational-real)证明里的估计，有正数$\rho_0$、$K$，使$|z|\ge\rho_0$时$\bigl|\frac{P(z)}{Q(z)}\bigr|\le\frac K{|z|}$（$\lambda=0$时可以取成$\frac K{|z|^2}$），并且$Q$的根都满足$|z|<\rho_0$。取$R>\rho_0$，再取正数$\varepsilon$，小于各实根之间距离的一半，也小于$R-\rho_0$和各$z_k$的虚部。
 
 从$-R$沿实轴走到$R$，在每个$x_j$处改走上半小半圆$\gamma_j$：$z=x_j+\varepsilon e^{it}$，$t$从$\pi$减小到$0$；再沿上半圆周$C_R$：$z=Re^{it}$（$0\le t\le\pi$）回到$-R$。这个围道围着$z_1,\dots,z_n$，$Q$的实根和下半平面（lower half-plane）的根都在外面，平面去掉这些根是包含围道和它围成的部分的:term[开集]{id="math.complex-analysis.open-set"}（open set）。记$I(\varepsilon,R)$是$[-R,R]$挖去各个$(x_j-\varepsilon,x_j+\varepsilon)$后剩下各段上$\int f(x)\,\dd x$之和，由:term[留数定理]{id="math.complex-analysis.residue-theorem"}（residue theorem），
@@ -67,6 +70,7 @@ I(\varepsilon,R)+\sum_{j=1}^m\int_{\gamma_j}f(z)\,\dd z+\int_{C_R}f(z)\,\dd z=2\
 $$
 
 $x_j$是$Q$的单零点，$Q(z)=(z-x_j)Q_j(z)$，$Q_j$是多项式，$Q_j(x_j)=Q'(x_j)\ne0$，所以$(z-x_j)f(z)=\frac{P(z)e^{i\lambda z}}{Q_j(z)}$在$x_j$附近:term[全纯]{id="math.complex-analysis.holomorphic-function"}；由小半圆引理，$\int_{\gamma_j}f(z)\,\dd z\to-\pi i\Res_{z=x_j}f(z)$。$C_R$上$|e^{i\lambda z}|\le1$：$\lambda>0$时$\bigl|\frac{P(z)}{Q(z)}\bigr|\le\frac KR\to0$，由:term[若尔当引理]{id="math.complex-analysis.jordan-lemma"}（Jordan's lemma），$\int_{C_R}f(z)\,\dd z\to0$；$\lambda=0$时由 :term[ML 不等式]{id="math.complex-analysis.ml-inequality"}，它的:term[模]{id="math.complex-analysis.modulus"}不超过$\frac K{R^2}\cdot\pi R\to0$。把上式移项，右边每一项只含$\varepsilon$、$R$中的一个，所以$\varepsilon\to0^+$、$R\to+\infty$时$I(\varepsilon,R)$趋于定理里的那个数。
+:::
 
 为什么有用：实轴上的:term[一阶极点]{id="math.complex-analysis.pole"}只算「半个」，系数是$\pi i$，不是$2\pi i$，正好对应小半圆只绕了半圈。$Q$没有实根时，公式和[有理函数那条定理](lesson:math.complex-analysis.real-integrals#thm-rational-real)、[若尔当引理与傅里叶型积分](lesson:math.complex-analysis.jordan-lemma#thm-fourier-type)一节的定理一样；那两条还证明了积分本身收敛，柯西主值就等于它。
 

@@ -29,7 +29,9 @@ $f(z)=\sum_{n=0}^\infty z^n$在:term[开圆盘]{id="math.complex-analysis.open-d
 ::anchor{id="thm-continuation-unique"}
 **定理**　设$D_1\subset D_2$都是区域，$F$、$G$都是$f$到$D_2$的解析延拓，则$F$、$G$在$D_2$上处处相等。
 
+:::proof
 **证明**：$F$、$G$都在$D_2$上全纯，在:term[开集]{id="math.complex-analysis.open-set"}（open set）$D_1$上都等于$f$，所以在其中一点处，两者的函数值、各阶导数都分别相等。由:term[唯一性定理]{id="math.complex-analysis.identity-theorem"}（identity theorem），$F$、$G$在$D_2$上处处相等。
+:::
 
 为什么有用：于是可以说「$f$到$D_2$的那个解析延拓」，用什么办法找到它都一样；[伽马函数的解析延拓](lesson:math.complex-analysis.gamma-continuation)一节就靠这一点。边界情况：$D_2$要连成一片，是两个:term[不相交]{id="math.logic-sets.disjoint"}（disjoint）的开圆盘时延拓就不唯一，例子见[唯一性定理](lesson:math.complex-analysis.identity-theorem#thm-identity)后面的边界情况。
 
@@ -40,9 +42,11 @@ $f(z)=\sum_{n=0}^\infty z^n$的收敛圆周（circle of convergence）是$|z|=1$
 ::anchor{id="thm-recenter"}
 **定理**　设幂级数$\sum_{n=0}^\infty a_n(z-a)^n$的收敛半径$R>0$，收敛圆盘是$\Delta$，和函数（sum function）是$f$，$b\in\Delta$。则$f$在$b$处的泰勒级数的收敛半径$R_b\ge R-|b-a|$；记这个泰勒级数的收敛圆盘为$\Delta_b$、和函数为$g$，则在$\Delta\cap\Delta_b$上$g=f$，于是$f$、$g$合起来是$f$到$\Delta\cup\Delta_b$的:term[解析延拓]{id="math.complex-analysis.analytic-continuation"}。
 
+:::proof
 **证明**：由[逐项求导的定理](lesson:math.complex-analysis.complex-power-series#thm-termwise-complex)，$f$在$\Delta$上:term[全纯]{id="math.complex-analysis.holomorphic-function"}。由:term[三角不等式]{id="math.complex-analysis.triangle-inequality"}（triangle inequality），以$b$为圆心、半径为$R-|b-a|$的:term[开圆盘]{id="math.complex-analysis.open-disc"}含在$\Delta$里；由[泰勒展开的定理](lesson:math.complex-analysis.power-series#thm-taylor)，$f$在这个圆盘里等于它在$b$处的泰勒级数，所以$R_b\ge R-|b-a|$，并且在这个圆盘里$g=f$。
 
 由三角不等式，开圆盘里两点连成的线段仍在圆盘里，所以$\Delta\cap\Delta_b$是:term[区域]{id="math.complex-analysis.domain"}。$f$、$g$在它上面全纯、在$b$附近相等，由:term[唯一性定理]{id="math.complex-analysis.identity-theorem"}在整个$\Delta\cap\Delta_b$上相等，所以在$\Delta$上取$f$、在$\Delta_b$上取$g$的函数有定义，每一点附近等于$f$或$g$，因而全纯；$\Delta\cup\Delta_b$里的点都能经过$b$用折线连起来，也是区域。
+:::
 
 为什么有用：一次次换中心重新展开，能把$f$沿一串圆盘延拓出去。边界情况：$R_b$可能正好是$R-|b-a|$：$\sum z^n$在$b=\frac12$处重新展开，$z\to1$时$\bigl|\frac1{1-z}\bigr|\to+\infty$，由[收敛半径和最近的不全纯点](lesson:math.complex-analysis.power-series#thm-radius-nearest)的定理，收敛半径只有$\frac12$。
 

@@ -24,6 +24,7 @@ status: reviewed
 ::anchor{id="thm-uniform-limit-continuous"}
 **定理 1**　设每个$f_n$在$D$上:term[连续]{id="math.analysis.continuous-function"}，$\{f_n\}$在$D$上:term[一致收敛]{id="math.analysis.uniform-convergence"}于$f$，则$f$在$D$上连续。
 
+:::proof
 **证明**：任取$x_0\in D$和$\varepsilon>0$。由一致收敛，有$n$使:term[上确界距离]{id="math.analysis.uniform-distance"}（uniform distance）$\|f_n-f\|_\infty<\frac\varepsilon3$，把这个$n$固定下来。$f_n$在$x_0$处连续，有$\delta>0$，使$x\in D$、$|x-x_0|<\delta$时$|f_n(x)-f_n(x_0)|<\frac\varepsilon3$。于是这样的$x$都满足
 
 $$
@@ -31,6 +32,7 @@ $$
 $$
 
 所以$f$在$x_0$处连续。
+:::
 
 为什么想到这么做：$f$本身不好直接估计，就借一个处处都离它很近的$f_n$过渡，把$|f(x)-f(x_0)|$拆成三段。一致收敛的作用是：同一个$n$，在$x$和$x_0$两处都管用。只是:term[逐点收敛]{id="math.analysis.pointwise-convergence"}（pointwise convergence）的话，$x$变了，$n$也得跟着变，中间那一段就没法用$f_n$的连续性了。
 
@@ -41,6 +43,7 @@ $$
 ::anchor{id="thm-integral-interchange"}
 **定理 2**　设每个$f_n$在$[a,b]$上:term[可积]{id="math.analysis.riemann-integral"}（Riemann integrable），$\{f_n\}$在$[a,b]$上:term[一致收敛]{id="math.analysis.uniform-convergence"}于$f$，则$f$在$[a,b]$上可积，并且$\Bigl|\int_a^bf-\int_a^bf_n\Bigr|\le(b-a)\|f-f_n\|_\infty$，从而$\int_a^bf=\lim_{n\to\infty}\int_a^bf_n$。
 
+:::proof
 **证明**：记$\eta=\|f-f_n\|_\infty$。$f_n$可积，所以:term[有界]{id="math.analysis.bounded-function"}（bounded function），$|f|\le|f_n|+\eta$也有界。任取$[a,b]$的:term[分割]{id="math.analysis.partition"}（partition）$P$，在每一段上$f\le f_n+\eta$，所以$f$的:term[上确界]{id="math.analysis.supremum"}（supremum，sup）不超过$f_n$的上确界加$\eta$；同理$f$的:term[下确界]{id="math.analysis.infimum"}（infimum，inf）不小于$f_n$的下确界减$\eta$。于是
 
 $$
@@ -50,6 +53,7 @@ $$
 可积：$U(f,P)-L(f,P)\le U(f_n,P)-L(f_n,P)+2\eta(b-a)$。任给$\varepsilon>0$，先取$n$使$2\eta(b-a)<\frac\varepsilon2$，再由:term[可积准则]{id="math.analysis.integrability-criterion"}（Riemann's criterion）取$P$使$U(f_n,P)-L(f_n,P)<\frac\varepsilon2$，就有$U(f,P)-L(f,P)<\varepsilon$，所以$f$可积。
 
 积分的值：$\int_a^bf$夹在$L(f,P)$和$U(f,P)$之间，$\int_a^bf_n$夹在$L(f_n,P)$和$U(f_n,P)$之间，由上式，两者之差不超过$U(f_n,P)-L(f_n,P)+\eta(b-a)$。$P$可以取得使$U(f_n,P)-L(f_n,P)$任意小，所以$\bigl|\int_a^bf-\int_a^bf_n\bigr|\le\eta(b-a)\to0$。
+:::
 
 为什么想到这么做：一致收敛让$f$和$f_n$在每一小段上的上确界、下确界都只差$\eta$，:term[上和]{id="math.analysis.upper-sum"}（upper sum）、:term[下和]{id="math.analysis.lower-sum"}（lower sum）也就只差$\eta(b-a)$，而积分的事全由上和、下和管着。反例：开头的帐篷函数:term[逐点收敛]{id="math.analysis.pointwise-convergence"}于$0$，积分却一直是$1$；它不一致收敛，:term[上确界距离]{id="math.analysis.uniform-distance"}是$n$。
 
@@ -60,9 +64,11 @@ $$
 ::anchor{id="thm-derivative-interchange"}
 **定理 3**　设每个$f_n$在$[a,b]$上:term[可导]{id="math.analysis.differentiable-function"}（differentiable），导函数$f_n'$在$[a,b]$上:term[连续]{id="math.analysis.continuous-function"}，$\{f_n'\}$在$[a,b]$上:term[一致收敛]{id="math.analysis.uniform-convergence"}于$g$，并且$\{f_n(a)\}$收敛。则$\{f_n\}$在$[a,b]$上一致收敛于某个函数$f$，$f$可导，并且$f'=g$，即$\bigl(\lim f_n\bigr)'=\lim f_n'$。
 
+:::proof
 **证明**：$f_n'$连续，所以:term[可积]{id="math.analysis.riemann-integral"}，由:term[牛顿-莱布尼茨公式]{id="math.analysis.newton-leibniz-formula"}（Newton-Leibniz formula），$f_n(x)=f_n(a)+\int_a^xf_n'(t)\dd t$。由定理 1，$g$连续。记$A=\lim f_n(a)$，令$f(x)=A+\int_a^xg(t)\dd t$。
 
 把定理 2 用在$[a,x]$上，$\bigl|\int_a^xf_n'-\int_a^xg\bigr|\le(x-a)\|f_n'-g\|_\infty$，所以对所有$x\in[a,b]$，$|f_n(x)-f(x)|\le|f_n(a)-A|+(b-a)\|f_n'-g\|_\infty$。右边和$x$无关，并且趋于$0$，所以$f_n$一致收敛于$f$。$g$连续，由:term[微积分基本定理]{id="math.analysis.fundamental-theorem-of-calculus"}（fundamental theorem of calculus），$f'(x)=g(x)$。
+:::
 
 为什么想到这么做：导函数一致收敛，积分以后就得到函数本身的一致收敛（定理 2），再用微积分基本定理求一次导回来。「$f_n(a)$收敛」也不能少：$f_n=n$的导函数都是$0$，$f_n$却不收敛。「导函数连续」这个条件其实可以去掉，证明要换成:term[中值定理]{id="math.analysis.mean-value-theorem"}（mean value theorem），见第 6 题。
 

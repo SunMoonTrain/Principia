@@ -61,6 +61,7 @@ $$
 ::anchor{id="thm-squeeze"}
 **定理 2**　设从某一项起$b_n\le a_n\le c_n$，并且$b_n\to L$，$c_n\to L$，则$a_n\to L$。这叫作:term[夹逼定理]{id="math.analysis.squeeze-theorem"}（squeeze theorem）。
 
+:::proof
 **证明**：设$n>N_0$时$b_n\le a_n\le c_n$。任给$\varepsilon>0$，有$N_1$使$n>N_1$时$b_n>L-\varepsilon$，有$N_2$使$n>N_2$时$c_n<L+\varepsilon$。于是$n>\max\{N_0,N_1,N_2\}$时
 
 $$
@@ -68,6 +69,7 @@ L-\varepsilon<b_n\le a_n\le c_n<L+\varepsilon ,
 $$
 
 即$|a_n-L|<\varepsilon$。
+:::
 
 为什么要这条定理：上一节的:term[保不等式性]{id="math.analysis.order-limit-theorem"}（order limit theorem）只能在已经知道$\{a_n\}$:term[收敛]{id="math.analysis.convergent-sequence"}时比较:term[极限]{id="math.analysis.sequence-limit"}的大小；夹逼定理连$\{a_n\}$收敛也一并证出来了。几何上看，两边的数列进了$L$的$\varepsilon$:term[邻域]{id="math.analysis.neighborhood"}（neighborhood），夹在中间的$a_n$也只好跟着进去。
 

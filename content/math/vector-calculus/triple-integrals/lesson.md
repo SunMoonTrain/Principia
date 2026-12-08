@@ -29,7 +29,9 @@ status: reviewed
 ::anchor{id="thm-triple-iterated"}
 **先穿线、再投影**　设立体$\Omega=\{(x,y,z):(x,y)\in D,\ \varphi_1(x,y)\le z\le\varphi_2(x,y)\}$，其中$D$是$\Omega$在$xy$平面上的投影，$\varphi_1$、$\varphi_2$在$D$上:term[连续]{id="math.vector-calculus.continuous"}，$f$在$\Omega$上连续，则$\iiint_\Omega f\,\dd V=\iint_D\Bigl(\int_{\varphi_1(x,y)}^{\varphi_2(x,y)}f(x,y,z)\dd z\Bigr)\dd A$。$D$再按[二重积分](lesson:math.vector-calculus.double-integrals)的办法化成:term[累次积分]{id="math.vector-calculus.iterated-integral"}（iterated integral），就是三层的累次积分。
 
+:::proof
 **证明思路**：黎曼和可以先把同一根竖柱里的小长方体加起来：$\sum_{i,j}\Bigl(\sum_kf(x_i,y_j,z_k)\Delta z\Bigr)\Delta x\Delta y$。括号里是沿竖线$\int f\,\dd z$的黎曼和，外面是$D$上的:term[二重积分]{id="math.vector-calculus.double-integral"}的黎曼和。$\Omega$是长方体时，这就是三维的:term[富比尼定理]{id="math.vector-calculus.fubini-theorem"}（Fubini's theorem），六种积分次序都对。
+:::
 
 ::anchor{id="thm-slicing"}
 **先切片、再积**　设$\Omega$夹在平面$z=p$和$z=q$之间，用平面$z=$常数截$\Omega$所得的截面记作$\Omega_z$，$f$在$\Omega$上:term[连续]{id="math.vector-calculus.continuous"}，则$\iiint_\Omega f\,\dd V=\int_p^q\Bigl(\iint_{\Omega_z}f(x,y,z)\,\dd A\Bigr)\dd z$。

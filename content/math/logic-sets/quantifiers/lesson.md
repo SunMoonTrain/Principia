@@ -68,9 +68,11 @@ $\forall x\in A,\ P(x)$读作「对任意$x\in A$，$P(x)$」，$\exists x\in A,
 ::anchor{id="thm-quantifier-negation"}
 **定理**　对任何取值范围$A$和含有变量$x$的语句$P(x)$，$\neg\bigl(\forall x\in A,\ P(x)\bigr)\iff\exists x\in A,\ \neg P(x)$，$\neg\bigl(\exists x\in A,\ P(x)\bigr)\iff\forall x\in A,\ \neg P(x)$。
 
+:::proof
 **证明**：第一条的左边为真，就是「$A$中每个元素都使$P(x)$为真」不成立，即$A$中有元素$a$使$P(a)$为假、$\neg P(a)$为真，这正是右边为真。每一步都只是换个说法，倒过来也成立，所以两边总是同真同假。
 
 第二条同样：左边为真，就是$A$中没有元素使$P(x)$为真，即每个元素都使$P(x)$为假、$\neg P(x)$为真，这正是右边为真。
+:::
 
 为什么会是这样：$A$只有$a$、$b$两个元素时，$\forall x\in A,\ P(x)$就是$P(a)\land P(b)$，$\exists x\in A,\ P(x)$就是$P(a)\lor P(b)$，定理正是:term[德摩根律]{id="math.logic-sets.de-morgan-laws"}（De Morgan's laws）；元素更多、甚至有无穷多个时，定理就是德摩根律的推广。
 

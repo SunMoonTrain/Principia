@@ -29,7 +29,9 @@ $\R^2$里的点列（sequence）$x^{(k)}=\bigl(\frac1k,\frac{(-1)^k}k\bigr)$到�
 ::anchor{id="thm-limit-balls"}
 **定理**　设$X$是度量空间，$\{x_n\}$是$X$里的点列，$x\in X$。$x_n\to x$，当且仅当$x$的每个:term[开球]{id="math.topology.open-ball"}（open ball）都装得下点列从某一项起的全部项，也当且仅当每个含$x$的:term[开集]{id="math.topology.open-set"}（open set）都装得下点列从某一项起的全部项。
 
+:::proof
 **证明**：$x_n\in B(x,\varepsilon)$就是$d(x_n,x)<\varepsilon$，所以开球的说法就是定义。含$x$的开集里有$x$的一个开球，开球自己[又是开集](lesson:math.topology.open-closed-sets#thm-ball-open)，所以开球的说法和开集的说法是一回事。
+:::
 
 $\R$里的开球就是$\varepsilon$邻域（neighborhood），开球的说法正是[数列的极限](lesson:math.analysis.sequences-limits#def-neighborhood)里用邻域说的那一句。
 
@@ -40,7 +42,9 @@ $\R$里的开球就是$\varepsilon$邻域（neighborhood），开球的说法正
 ::anchor{id="thm-limit-unique"}
 **定理**　度量空间里，点列至多有一个极限。
 
+:::proof
 **证明**：设$x_n\to x$，又$x_n\to y$，而$x\ne y$。令$\varepsilon=\frac{d(x,y)}2>0$，从某一项起$d(x_n,x)<\varepsilon$，从某一项起$d(x_n,y)<\varepsilon$；取一个$n$，使两个不等式都成立。由:term[三角不等式]{id="math.topology.triangle-inequality"}（triangle inequality），$d(x,y)\le d(x,x_n)+d(x_n,y)<2\varepsilon=d(x,y)$，矛盾。
+:::
 
 这和[收敛数列的基本性质](lesson:math.analysis.limit-properties)的定理 1 是同一个证明，也就是[数列的极限](lesson:math.analysis.sequences-limits)第 7 题说的「取$\varepsilon$为这个距离的一半就能把它们分开」：$B(x,\varepsilon)$和$B(y,\varepsilon)$没有公共点。有了唯一性，才可以写$\lim_{n\to\infty}x_n=x$。
 
@@ -51,7 +55,9 @@ $\R$里的开球就是$\varepsilon$邻域（neighborhood），开球的说法正
 ::anchor{id="thm-coordinatewise"}
 **定理**　设$x^{(1)},x^{(2)},\dots$是$\R^n$里的点列，$a\in\R^n$。在:term[欧几里得度量]{id="math.topology.euclidean-metric"}（Euclidean metric）下，$x^{(k)}\to a$当且仅当每个坐标都趋于$a$的相应坐标，即对$i=1,\dots,n$都有$x_i^{(k)}\to a_i$。
 
+:::proof
 **证明**：由三个:term[度量]{id="math.topology.metric"}的[比较](lesson:math.topology.metric-spaces#thm-metric-compare)，对每个$i$都有$|x_i^{(k)}-a_i|\le d_2(x^{(k)},a)\le\sum_{j=1}^n|x_j^{(k)}-a_j|$。$d_2(x^{(k)},a)\to0$时，由左边的不等号，每个$|x_i^{(k)}-a_i|\to0$。反过来，每个$|x_j^{(k)}-a_j|\to0$时，这$n$个数列的和也趋于$0$，由右边的不等号，$d_2(x^{(k)},a)\to0$。
+:::
 
 所以$\R^n$里的:term[极限]{id="math.topology.sequence-limit"}可以一个坐标一个坐标地求。$d_1$、$d_\infty$也夹在同样的两头之间，换成它们，:term[收敛]{id="math.topology.convergent-sequence"}的点列和极限都不变：度量变了，收敛不一定跟着变。
 
@@ -60,7 +66,9 @@ $\R$里的开球就是$\varepsilon$邻域（neighborhood），开球的说法正
 ::anchor{id="thm-sup-convergence"}
 **定理**　设$S$是非空集合，$f_n$、$f$都是$S$上像集（range）有上界（upper bound）也有下界（lower bound）的实函数。在:term[上确界度量]{id="math.topology.sup-metric"}（sup metric）下，$f_n\to f$当且仅当$\{f_n\}$在$S$上一致收敛（uniform convergence）于$f$。
 
+:::proof
 **证明**：$f_n\to f$就是$d_\infty(f_n,f)\to0$。$d_\infty(f_n,f)$就是数学分析的$\|f_n-f\|_\infty$，它趋于$0$当且仅当一致收敛，见[逐点收敛与一致收敛](lesson:math.analysis.uniform-convergence#thm-uniform-sup)的定理 1。
+:::
 
 于是函数列（sequence of functions）的一致收敛，成了:term[度量空间]{id="math.topology.metric-space"}里一列点的收敛。逐点收敛（pointwise convergence）才好比按坐标收敛；「坐标」有无穷多个时，它推不出$f_n\to f$，见例 2。变分法比较:term[容许函数]{id="math.calculus-of-variations.admissible-function"}（admissible function）的[远近](lesson:math.calculus-of-variations.functionals#def-variational-problem)还算上导数：在$[0,\pi]$上，$\frac1n\sin(n^2x)$在上确界度量下收敛于$0$，按那里的距离却不收敛于$0$，它的导数最大是$n$。
 
@@ -71,9 +79,11 @@ $\R$里的开球就是$\varepsilon$邻域（neighborhood），开球的说法正
 ::anchor{id="thm-closed-sequences"}
 **定理**　设$X$是:term[度量空间]{id="math.topology.metric-space"}，$F\subseteq X$。$F$是$X$的闭集，当且仅当：$F$里的点列只要在$X$里:term[收敛]{id="math.topology.convergent-sequence"}，:term[极限]{id="math.topology.sequence-limit"}就在$F$里。
 
+:::proof
 **证明**：设$F$是闭集，$x_n\in F$，$x_n\to x$。假如$x\notin F$，$x$就在:term[开集]{id="math.topology.open-set"}$X\setminus F$里，这个开集装得下点列从某一项起的全部项，和$x_n\in F$矛盾。所以$x\in F$。
 
 反过来，设$F$不是闭集，即$X\setminus F$不是开集：有$x\in X\setminus F$，它的每个:term[开球]{id="math.topology.open-ball"}都不包含于$X\setminus F$，也就是都含有$F$的点。对每个正整数$n$，取$x_n\in B(x,\frac1n)\cap F$，则$d(x_n,x)<\frac1n\to0$，$x_n\to x$。$\{x_n\}$是$F$里的点列，在$X$里收敛，极限$x$却不在$F$里，后一个条件不成立。
+:::
 
 为什么有用：要证一个集合是闭集，不必给外面的每一点都找一个开球，只要看它里面收敛的点列，极限还在不在里面，见例 1。边界情况：$\varnothing$里没有点列，条件自动成立，它是闭集。
 

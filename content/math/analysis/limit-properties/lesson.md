@@ -23,6 +23,7 @@ status: reviewed
 
 **定理 1（:term[极限]{id="math.analysis.sequence-limit"}的唯一性）**　:term[收敛数列]{id="math.analysis.convergent-sequence"}只有一个极限。
 
+:::proof
 **证明**：设$a_n\to L_1$，又$a_n\to L_2$，假设$L_1\ne L_2$。取$\varepsilon=\frac{|L_1-L_2|}{2}>0$，则有正整数$N_1$、$N_2$，使$n>N_1$时$|a_n-L_1|<\varepsilon$，$n>N_2$时$|a_n-L_2|<\varepsilon$。取一个$n>\max\{N_1,N_2\}$，两个不等式同时成立，于是
 
 $$
@@ -30,6 +31,7 @@ $$
 $$
 
 矛盾。所以$L_1=L_2$。
+:::
 
 为什么取$\varepsilon=\frac{|L_1-L_2|}{2}$：这时$L_1$和$L_2$的$\varepsilon$:term[邻域]{id="math.analysis.neighborhood"}（neighborhood）恰好在中点相接、没有公共部分，而数列从某一项起要同时待在两个邻域里，做不到。正因为极限唯一，记号$\lim_{n\to\infty}a_n$才有意义：它指的是一个确定的数。
 
@@ -42,6 +44,7 @@ $$
 
 **定理 2**　:term[收敛数列]{id="math.analysis.convergent-sequence"}一定有界。
 
+:::proof
 **证明**：设$a_n\to L$。取$\varepsilon=1$，有正整数$N$，使$n>N$时$|a_n-L|<1$，从而$|a_n|\le|a_n-L|+|L|<1+|L|$。前$N$项只有有限个，令
 
 $$
@@ -49,6 +52,7 @@ M=\max\bigl\{|a_1|,|a_2|,\dots,|a_N|,\ 1+|L|\bigr\} ,
 $$
 
 则每一项都满足$|a_n|\le M$。
+:::
 
 这个证明的思路以后会反复用：后面无穷多项用:term[极限]{id="math.analysis.sequence-limit"}管住，前面有限项单独处理。定理 2 反过来不成立：$\{(-1)^n\}$有界，却是:term[发散数列]{id="math.analysis.divergent-sequence"}（divergent sequence）。但它的逆否命题很有用：无界的数列一定发散，例如$\{n\}$和$\{(-2)^n\}$。
 
@@ -57,14 +61,18 @@ $$
 ::anchor{id="thm-sign-preserving"}
 **定理 3**　设$a_n\to L$。若$L>0$，则对任意满足$0<r<L$的数$r$，从某一项起都有$a_n>r$，特别地$a_n>0$；若$L<0$，则从某一项起$a_n<0$。这条性质叫作:term[保号性]{id="math.analysis.sign-preservation"}（sign-preserving property）。
 
+:::proof
 **证明**：设$L>0$，$0<r<L$。取$\varepsilon=L-r>0$，有正整数$N$，使$n>N$时$|a_n-L|<L-r$，从而$a_n>L-(L-r)=r>0$。$L<0$时，由定义直接看出$-a_n\to-L>0$，对$\{-a_n\}$用刚证的结论即可。
+:::
 
 为什么叫保号性：:term[极限]{id="math.analysis.sequence-limit"}不为零时，它的符号被数列从某一项起的所有项「继承」下来。$L=0$时什么也推不出：$\frac{(-1)^n}{n}\to0$，各项却一正一负地交替。
 
 ::anchor{id="thm-order-limit"}
 **推论**　设$a_n\to a$，$b_n\to b$，并且从某一项起$a_n\le b_n$，则$a\le b$。这条性质叫作:term[保不等式性]{id="math.analysis.order-limit-theorem"}（order limit theorem）。
 
+:::proof
 **证明**：设$n>N_0$时$a_n\le b_n$。假设$a>b$，取$\varepsilon=\frac{a-b}{2}$，有$N_1$、$N_2$，使$n>N_1$时$a_n>a-\varepsilon=\frac{a+b}{2}$，$n>N_2$时$b_n<b+\varepsilon=\frac{a+b}{2}$。取$n>\max\{N_0,N_1,N_2\}$，就有$a_n>b_n$，和$a_n\le b_n$矛盾。所以$a\le b$。
+:::
 
 特别地，若从某一项起$a_n\ge0$，则$\lim_{n\to\infty}a_n\ge0$。不等号会变弱：$\frac1n>0$对每一项都成立，极限却是$0$。所以由$a_n<b_n$只能推出$a\le b$，推不出$a<b$。
 

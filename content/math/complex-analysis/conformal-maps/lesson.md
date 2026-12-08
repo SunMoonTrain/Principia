@@ -29,7 +29,9 @@ status: reviewed
 ::anchor{id="thm-conformal"}
 **定理**　设$f$在$z_0$附近:term[全纯]{id="math.complex-analysis.holomorphic-function"}，$f'(z_0)\ne0$。经过$z_0$的曲线$z(t)$（$z(0)=z_0$，$z'(0)\ne0$）的像$w(t)=f(z(t))$在$t=0$处可导，$w'(0)=f'(z_0)z'(0)$：切向量转了$\arg f'(z_0)$，长度乘$|f'(z_0)|$。所以任意两条这样的曲线，它们的像在$f(z_0)$处的夹角和原来的夹角相等，大小和转向都不变。
 
+:::proof
 **证明**：由沿曲线的[求导法则](lesson:math.complex-analysis.complex-derivative#thm-derivative-rules)，$w'(0)=f'(z(0))z'(0)=f'(z_0)z'(0)$，它不为$0$。两条曲线的像在$t=0$处的切向量之比是$\frac{f'(z_0)z_2'(0)}{f'(z_0)z_1'(0)}=\frac{z_2'(0)}{z_1'(0)}$，:term[辐角]{id="math.complex-analysis.argument"}不变，所以夹角不变。乘以:term[复数]{id="math.complex-analysis.complex-number"}（complex number）$f'(z_0)$就是转$\arg f'(z_0)$角、伸缩为$|f'(z_0)|$倍（见[乘法是旋转加伸缩](lesson:math.complex-analysis.complex-numbers#thm-multiplication)）。
+:::
 
 为什么有用：这就是$z^2$、$\frac1z$、$e^z$的网格交成直角的原因：方格的两族线在每个交点处成直角，这几个函数在那些交点处导数都不为$0$。它也是[局部线性近似](lesson:math.complex-analysis.complex-derivative#thm-local-linear)的另一种说法：$z_0$附近$f$像是先转一个角、再伸缩，小图形的形状大致不变。边界情况：$\bar z$保持夹角的大小，却把转向反过来（切向量都取:term[共轭]{id="math.complex-analysis.conjugate"}（complex conjugate），商的辐角变号）；它也不全纯。
 
@@ -47,7 +49,9 @@ $f'(z_0)=0$时上面的定理不管用。$f(z)=z^n$（$n\ge2$）在原点：从�
 ::anchor{id="thm-sector-strip"}
 **定理**　（1）设$n$是正整数，$0<\beta\le\frac{2\pi}n$，$R>0$，则$z^n$把扇形$\{re^{i\theta}:0<r<R,\ 0<\theta<\beta\}$一一地映成扇形$\{\rho e^{i\varphi}:0<\rho<R^n,\ 0<\varphi<n\beta\}$。（2）设$a<b\le a+2\pi$，则$e^z$把带形$\{z:a<\Im z<b\}$一一地映成扇形$\{\rho e^{i\varphi}:\rho>0,\ a<\varphi<b\}$。两者都是:term[共形映射]{id="math.complex-analysis.conformal-map"}。
 
+:::proof
 **证明**：（1）$re^{i\theta}$映成$r^ne^{in\theta}$，:term[模]{id="math.complex-analysis.modulus"}（modulus）$r^n$取遍$(0,R^n)$，角$n\theta$取遍$(0,n\beta)$。两个点的像相同，要模相同、角差$2\pi$的整数倍，可两个角都在长度不超过$2\pi$的开区间$(0,n\beta)$里，差的绝对值小于$2\pi$，所以角相同、原来就是同一点。（2）$x+iy$映成$e^xe^{iy}$，$e^x$取遍一切正数，$y$取遍$(a,b)$，同样由$b-a\le2\pi$得一一。导数$nz^{n-1}$、$e^z$在这两个:term[区域]{id="math.complex-analysis.domain"}里都不为$0$。
+:::
 
 为什么有用：求区域的像，先看边界的每一段映成什么，再看一个内点落在哪一边；有了一一性，像就是这些边界围成的那一块。扇形和带形是最常用的标准区域：$z^n$把角拉开$n$倍，$e^z$把带形卷成扇形；[复变函数与映射](lesson:math.complex-analysis.complex-functions)一节的例 1 就是（2）取$a=0$、$b=\pi$。边界情况：$\beta>\frac{2\pi}n$时$z^n$不再一一，比如$z^2$把扇形$\{0<\theta<\frac{3\pi}2\}$映成整个平面去掉原点，上半平面里的点都盖了两层。
 

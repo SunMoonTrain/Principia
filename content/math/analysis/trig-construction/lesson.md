@@ -35,30 +35,38 @@ $$\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots,\qquad\cos x=1-\frac{x^2}{2!}+\f
 ::anchor{id="thm-sin-cos-derivative"}
 **定理 1**　$\sin$、$\cos$在$\R$上:term[可导]{id="math.analysis.differentiable-function"}（differentiable），$\sin'=\cos$，$\cos'=-\sin$；$\sin 0=0$，$\cos 0=1$；$\sin(-x)=-\sin x$，$\cos(-x)=\cos x$。
 
+:::proof
 **证明**：收敛半径是$+\infty$，由[幂级数的收敛理论](lesson:math.analysis.power-series-theory#thm-termwise)的定理 3，可以逐项求导：
 
 $$\sin'x=\sum_{n=0}^\infty\frac{(-1)^n(2n+1)x^{2n}}{(2n+1)!}=\cos x,\qquad\cos'x=\sum_{n=1}^\infty\frac{(-1)^n(2n)x^{2n-1}}{(2n)!}=-\sin x.$$
 
 第二式里令$n=m+1$，$\frac{(-1)^{m+1}x^{2m+1}}{(2m+1)!}$正是$-\sin x$的项。代入$x=0$得初值；$\sin$的级数只含奇次项，$\cos$的只含偶次项，所以前者是奇函数（odd function），后者是偶函数（even function）。
+:::
 
 ::anchor{id="thm-pythagoras"}
 **定理 2**　对每个实数$x$，$\sin^2x+\cos^2x=1$；因此$|\sin x|\le1$，$|\cos x|\le1$。
 
+:::proof
 **证明**：令$h(x)=\sin^2x+\cos^2x$，由定理 1，$h'(x)=2\sin x\cos x-2\cos x\sin x=0$。由[中值定理的证明](lesson:math.analysis.mean-value-proofs)的例 1，$h$是常数，$h(x)=h(0)=1$。
+:::
 
 ### 和角公式
 
 ::anchor{id="thm-oscillator-unique"}
 **定理 3**　设$f$在$\R$上二阶:term[可导]{id="math.analysis.differentiable-function"}，$f''=-f$，$f(0)=f'(0)=0$，则$f$恒等于$0$。
 
+:::proof
 **证明**：令$E(x)=f(x)^2+f'(x)^2$，则$E'=2ff'+2f'f''=2f'(f+f'')=0$，所以$E$恒等于$E(0)=0$。平方和等于$0$，所以$f(x)=0$。
+:::
 
 为什么想到这么做：在物理上，$f''=-f$描述弹簧上的振子，$\frac12(f^2+f'^2)$是它的能量。能量守恒，一开始既没有位移也没有速度，振子就一直不动。
 
 ::anchor{id="thm-addition"}
 **定理 4**　对任意实数$x$、$y$，$\sin(x+y)=\sin x\cos y+\cos x\sin y$，$\cos(x+y)=\cos x\cos y-\sin x\sin y$。
 
+:::proof
 **证明**：固定$y$，令$f(x)=\sin(x+y)-\sin x\cos y-\cos x\sin y$。由定理 1 和:term[链式法则]{id="math.analysis.chain-rule"}（chain rule），$f'(x)=\cos(x+y)-\cos x\cos y+\sin x\sin y$，$f''(x)=-f(x)$；又$f(0)=\sin y-\sin y=0$，$f'(0)=\cos y-\cos y=0$。由定理 3，$f$恒等于$0$，这是第一式；于是$f'$也恒等于$0$，这正是第二式。
+:::
 
 为什么想到这么做：要证一个恒等式，就把两边之差看成$x$的函数，证明它满足一个只有零解的方程。[用幂级数定义指数函数与对数](lesson:math.analysis.exp-log-construction#thm-exp-unique)的定理 3 用的也是这个想法；也可以像那里的加法公式一样用:term[柯西乘积]{id="math.analysis.cauchy-product"}（Cauchy product）硬算，只是麻烦得多。
 
@@ -68,9 +76,11 @@ $\cos 0=1>0$。下面的引理说明$\cos 2<0$，由:term[零点定理]{id="math
 
 **引理**　$\cos 2<-\frac13$。
 
+:::proof
 **证明**：$\cos 2=\sum_{n=0}^\infty(-1)^na_n$，其中$a_n=\frac{2^{2n}}{(2n)!}$：$a_0=1$，$a_1=2$，$a_2=\frac23$；$n\ge1$时$\frac{a_{n+1}}{a_n}=\frac{4}{(2n+1)(2n+2)}<1$，$a_n$递减。从第四项起两两结合，$\cos 2=1-2+\frac23-\bigl[(a_3-a_4)+(a_5-a_6)+\cdots\bigr]$，结合后的:term[级数]{id="math.analysis.series"}的:term[部分和]{id="math.analysis.partial-sum"}是原来部分和的:term[子列]{id="math.analysis.subsequence"}（subsequence），和不变。方括号里每一对都是正数，所以$\cos 2<1-2+\frac23=-\frac13$。
 
 记$Z$为$\cos$在$(0,2)$里的零点组成的集合，它非空、以$0$为下界（lower bound），设$t$是它的:term[下确界]{id="math.analysis.infimum"}（infimum，inf）。$Z$里有一列点趋于$t$，$\cos$:term[连续]{id="math.analysis.continuous-function"}（continuous），所以$\cos t=0$；又$\cos 0=1$，所以$t>0$。因此$t$本身是$\cos$的零点，并且没有比它更小的正零点。
+:::
 
 ::anchor{id="def-pi"}
 $\cos$的最小正零点记作$\frac{\pi}{2}$，即:term[圆周率]{id="math.analysis.pi"}$\pi$定义为这个零点的$2$倍。
@@ -80,18 +90,22 @@ $\cos$的最小正零点记作$\frac{\pi}{2}$，即:term[圆周率]{id="math.ana
 ::anchor{id="thm-periodic"}
 **定理 5**　(1) $\sin\frac{\pi}{2}=1$；(2) $\sin\bigl(x+\frac{\pi}{2}\bigr)=\cos x$，$\cos\bigl(x+\frac{\pi}{2}\bigr)=-\sin x$；(3) $\sin$和$\cos$都以$2\pi$为周期（period）。
 
+:::proof
 **证明**：(1) 在$\bigl(0,\frac{\pi}{2}\bigr)$上$\cos x>0$：否则由零点定理，$\cos$在$(0,x]$里有零点，比$\frac{\pi}{2}$还小。由:term[拉格朗日中值定理]{id="math.analysis.mean-value-theorem"}（mean value theorem），$\sin\frac{\pi}{2}-\sin 0=\frac{\pi}{2}\cos\xi>0$，又$\sin^2\frac{\pi}{2}=1-\cos^2\frac{\pi}{2}=1$，所以$\sin\frac{\pi}{2}=1$。
 
 (2) 由定理 4，$\sin\bigl(x+\frac{\pi}{2}\bigr)=\sin x\cdot0+\cos x\cdot1=\cos x$，$\cos\bigl(x+\frac{\pi}{2}\bigr)=\cos x\cdot0-\sin x\cdot1=-\sin x$。(3) 用两次 (2)，得$\sin(x+\pi)=-\sin x$，$\cos(x+\pi)=-\cos x$；再用两次，$x+2\pi$处的值就和$x$处相同。
+:::
 
 ### 单位圆
 
 ::anchor{id="thm-unit-circle"}
 **定理 6**　满足$a^2+b^2=1$的每个点$(a,b)$，都恰好对应一个$t\in[0,2\pi)$，使$(a,b)=(\cos t,\sin t)$。
 
+:::proof
 **证明**：先看$(0,\pi)$上$\sin>0$：$\bigl(0,\frac{\pi}{2}\bigr]$上$\sin x=\cos\bigl(x-\frac{\pi}{2}\bigr)$，而$\cos$在$\bigl(-\frac{\pi}{2},0\bigr]$上是正的（偶函数，用定理 5 证明里的结论）；$\bigl[\frac{\pi}{2},\pi\bigr)$上同理，因为$x-\frac{\pi}{2}\in\bigl[0,\frac{\pi}{2}\bigr)$。于是在$(0,\pi)$上$\cos'=-\sin<0$，$\cos$在$[0,\pi]$上从$1$严格递减到$-1$。由:term[介值定理]{id="math.analysis.intermediate-value-theorem"}（intermediate value theorem），有唯一的$t_0\in[0,\pi]$使$\cos t_0=a$，这时$\sin t_0\ge0$，$\sin t_0=\sqrt{1-a^2}=|b|$。
 
 $b\ge0$时取$t=t_0$；$b<0$时$t_0\in(0,\pi)$，取$t=2\pi-t_0$，这时$\cos t=\cos t_0=a$，$\sin t=-\sin t_0=b$。唯一性：$[0,\pi]$上$\sin\ge0$，$(\pi,2\pi)$上$\sin x=-\sin(x-\pi)<0$，而$\cos$在这两段上各自严格单调，所以不同的$t$给出不同的点。
+:::
 
 于是单位圆上的点和$[0,2\pi)$里的数一一对应，$t$可以当作这个点的「角」。这个$t$恰好是从$(1,0)$沿单位圆走到这个点的弧长，$\pi$也就是几何里的$\pi$，见第 7 题。
 

@@ -36,7 +36,9 @@ status: reviewed
 ::anchor{id="thm-euler-order"}
 **:term[欧拉法]{id="math.ode.euler-method"}是一阶方法**　设$f$对$y$满足$|f(x,y)-f(x,z)|\le L|y-z|$（$L$是常数），解$y$有连续的二阶导数，则欧拉法的局部截断误差是$\frac{h^2}{2}y''(\xi)$，在有界区间上，整体误差是$h$的量级。
 
+:::proof
 **证明思路**：由带拉格朗日余项（Lagrange remainder）的[泰勒公式](lesson:math.calculus.taylor-remainder#thm-lagrange-remainder)（Taylor's formula），$y(x_n+h)=y(x_n)+hy'(x_n)+\frac{h^2}{2}y''(\xi)$，后一项就是局部截断误差。$N\sim\frac1h$步、每步$h^2$量级的误差加起来是$h$量级；前面的误差每走一步至多放大到$1+hL$倍，这正是定理里对$f$的条件保证的，累积起来仍是$h$的量级，严格的估计见第 5 题。
+:::
 
 ### 改进的欧拉法与龙格-库塔法
 

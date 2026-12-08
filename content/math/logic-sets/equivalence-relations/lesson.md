@@ -41,9 +41,11 @@ status: reviewed
 ::anchor{id="thm-congruence-equivalence"}
 **定理**　设$n$是正整数。(1) 模$n$同余是$\Z$上的等价关系；(2) $a\equiv b\pmod n$当且仅当$a$、$b$除以$n$的余数相同。
 
+:::proof
 **证明**：(1) $a-a=0\cdot n$；若$a-b=kn$，则$b-a=(-k)n$；若又有$b-c=ln$，则$a-c=(k+l)n$。$k$、$l$是整数，所以模$n$同余自反、对称、传递。
 
 (2) 由带余除法（division with remainder），设$a=qn+r$，$b=q'n+r'$，$0\le r<n$，$0\le r'<n$。若$r=r'$，则$a-b=(q-q')n$。反过来，若$a-b=kn$，则$a=(q'+k)n+r'$，由:term[余数的唯一性]{id="math.logic-sets.remainder-uniqueness"}（uniqueness of remainder，见[直接证明与逆否证明](lesson:math.logic-sets.direct-proof#thm-remainder-unique)），$r=r'$。
+:::
 
 ### 等价类与商集
 
@@ -57,9 +59,11 @@ status: reviewed
 ::anchor{id="thm-class-lemma"}
 **定理**　设$\sim$是集合$A$上的等价关系，$a,b\in A$。(1) $[a]=[b]$当且仅当$a\sim b$；(2) 若$[a]\cap[b]\ne\varnothing$，则$[a]=[b]$。
 
+:::proof
 **证明**：(1) 若$[a]=[b]$，则$a\in[a]=[b]$，即$a\sim b$。反过来设$a\sim b$：任取$x\in[a]$，则$x\sim a$，由:term[传递性]{id="math.logic-sets.transitive"}$x\sim b$，$x\in[b]$，所以$[a]\subseteq[b]$；由:term[对称性]{id="math.logic-sets.symmetric"}$b\sim a$，同理$[b]\subseteq[a]$，所以$[a]=[b]$。
 
 (2) 取$c\in[a]\cap[b]$，则$c\sim a$，$c\sim b$，由对称性、传递性得$a\sim b$，再用 (1)。
+:::
 
 所以两个等价类要么相等，要么:term[不相交]{id="math.logic-sets.disjoint"}（disjoint）。
 
@@ -87,7 +91,9 @@ status: reviewed
 ::anchor{id="thm-partition"}
 **定理**　若$\sim$是集合$A$上的:term[等价关系]{id="math.logic-sets.equivalence-relation"}，则全部:term[等价类]{id="math.logic-sets.equivalence-class"}组成$A$的一个划分，即:term[商集]{id="math.logic-sets.quotient-set"}$A/{\sim}$是$A$的划分。
 
+:::proof
 **证明**：每个$a\in A$都属于$[a]$，所以等价类都不是:term[空集]{id="math.logic-sets.empty-set"}，并起来是$A$；由上面关于等价类的定理，不同的等价类:term[不相交]{id="math.logic-sets.disjoint"}。
+:::
 
 反过来，给定$A$的一个划分，规定$a\sim b$当且仅当$a$、$b$在同一块里，$\sim$就是等价关系，它的等价类正是这些块，证明见第 5 题（1）。由上面关于等价类的定理 (1)，$a\sim b$当且仅当$a$、$b$在同一类里，即等价关系又由等价类定下来，所以$A$上的等价关系和$A$的划分一个对一个。
 

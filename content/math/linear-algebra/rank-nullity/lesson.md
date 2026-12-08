@@ -27,7 +27,9 @@ status: reviewed
 ::anchor{id="thm-rank-nullity"}
 **秩与零化度之和**　$m\times n$矩阵$A$满足$\rank A+\dim N(A)=n$，这叫作:term[秩-零化度定理]{id="math.linear-algebra.rank-nullity-theorem"}（rank–nullity theorem）。
 
+:::proof
 **证明思路**：化成行阶梯形以后，每一列要么有主元，要么对应一个自由变量，两者必居其一。主元个数是秩，自由变量个数是零化度，合起来正好是列数$n$。
+:::
 
 这个等式把两件看起来无关的事绑在了一起：未知数个数$n$一定时，$A$能到达的方向越多，被压成$\vb 0$的方向就越少。
 
@@ -41,14 +43,18 @@ status: reviewed
 ::anchor{id="thm-row-rank"}
 **:term[行秩]{id="math.linear-algebra.rank"}（row rank）等于列秩（column rank）**　行空间的:term[维数]{id="math.linear-algebra.dimension"}等于$\rank A$。所以一个矩阵的行里最多有几个:term[线性无关]{id="math.linear-algebra.linearly-independent"}（linearly independent），列里也就最多有几个。
 
+:::proof
 **证明思路**：行变换不改变行空间，所以只看化成的:term[行阶梯形]{id="math.linear-algebra.row-echelon-form"}。它的非零行生成行空间；它们又线性无关：设一个组合等于零，看第一个:term[主元]{id="math.linear-algebra.pivot"}所在的列，只有第一行在那里不为零，所以第一行的系数是$0$，再看第二个主元所在的列，依此类推。非零行的个数就是主元的个数，即$\rank A$。
+:::
 
 ### 用秩看方程组
 
 ::anchor{id="thm-rank-solvability"}
 **判断方程组的解**　设$A$是$m\times n$矩阵。$A\vb x=\vb b$有解，当且仅当$\rank A=\rank(A\mid\vb b)$；有解时，:term[解集]{id="math.linear-algebra.solution-set"}（solution set）是一个:term[特解]{id="math.linear-algebra.particular-solution"}（particular solution）加上$n-\rank A$维的:term[零空间]{id="math.linear-algebra.null-space"}，所以$\rank A=n$时解唯一。$A\vb x=\vb b$对每个$\vb b$都有解，当且仅当$\rank A=m$。
 
+:::proof
 **证明思路**：化成:term[行阶梯形]{id="math.linear-algebra.row-echelon-form"}，无解恰好是:term[增广矩阵]{id="math.linear-algebra.augmented-matrix"}（augmented matrix）多出一行$(0\ \cdots\ 0\mid c)$、$c\ne0$，:term[主元]{id="math.linear-algebra.pivot"}多了一个（[解的三种情况](lesson:math.linear-algebra.linear-systems#thm-three-cases)）。有解时解集是特解加零空间，零空间的:term[维数]{id="math.linear-algebra.dimension"}由:term[秩-零化度定理]{id="math.linear-algebra.rank-nullity-theorem"}得出。$\rank A=m$即每一行都有主元，由[生成整个$\R^n$](lesson:math.linear-algebra.span-subspaces#thm-span-rn)，$A$的各列:term[生成]{id="math.linear-algebra.span"}$\R^m$。
+:::
 
 :term[方阵]{id="math.linear-algebra.square-matrix"}（square matrix）$m=n$时，「对每个$\vb b$有解」和「解唯一」都等价于$\rank A=n$，这正是[方程个数等于未知数个数时](lesson:math.linear-algebra.linear-systems#thm-square)的定理。
 

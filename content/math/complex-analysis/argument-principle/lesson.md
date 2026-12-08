@@ -35,6 +35,7 @@ $$
 ::anchor{id="thm-log-residue"}
 **定理**　设$a$是$f$的:term[$m$阶零点]{id="math.complex-analysis.order-of-zero"}（zero of order m）或$m$阶极点。则$a$是$\frac{f'}f$的一阶极点（simple pole），留数分别是$m$和$-m$。
 
+:::proof
 **证明**：由[零点的阶](lesson:math.complex-analysis.identity-theorem#def-zero-order)和[极点的阶的定理](lesson:math.complex-analysis.singularities#thm-pole-order)，在$a$附近$f(z)=(z-a)^kg(z)$，零点时$k=m$，极点时$k=-m$；$g$在以$a$为圆心的某个:term[开圆盘]{id="math.complex-analysis.open-disc"}（open disc）上全纯、不为$0$（$g(a)\ne0$，由连续性把圆盘取小）。在去掉圆心的圆盘里，
 
 $$
@@ -42,15 +43,18 @@ $$
 $$
 
 $g'$也全纯（[导数自动连续](lesson:math.complex-analysis.higher-derivatives#thm-derivative-continuous)），$\frac{g'}g$在整个圆盘上全纯、等于泰勒级数（Taylor series），由:term[洛朗级数]{id="math.complex-analysis.laurent-series"}（Laurent series）的唯一性，$\frac{f'}f$在$a$处的:term[主部]{id="math.complex-analysis.principal-part"}（principal part）是$\frac k{z-a}$（$k\ne0$）：$a$是一阶极点，留数是$k$。
+:::
 
 ### 辐角原理
 
 ::anchor{id="thm-argument-principle"}
 **定理（:term[辐角原理]{id="math.complex-analysis.argument-principle"}，argument principle）**　设$C$是逆时针的分段光滑简单闭曲线；$f$在一个包含$C$和它围成的部分的:term[开集]{id="math.complex-analysis.open-set"}上，除$C$里面的有限个:term[极点]{id="math.complex-analysis.pole"}外处处:term[全纯]{id="math.complex-analysis.holomorphic-function"}，在$C$上没有零点。则$f$在$C$里面只有有限个零点，并且$\frac1{2\pi i}\oint_C\frac{f'(z)}{f(z)}\,\dd z=N-P$，其中$N$、$P$分别是$f$在$C$里面的零点个数和极点个数，都按阶计：:term[$m$阶零点]{id="math.complex-analysis.order-of-zero"}、$m$阶极点都算$m$个。
 
+:::proof
 **证明**：零点有限：否则照[零点的孤立性与唯一性定理](lesson:math.complex-analysis.identity-theorem#thm-finite-zeros)一节第二个推论的证明，有一列互不相同的零点收敛到$C$上或$C$里面的一点$z^*$。$z^*$不是极点（[极点附近$|f|\to+\infty$](lesson:math.complex-analysis.singularities#thm-pole-modulus)），所以$f$在$z^*$附近全纯，由连续性$f(z^*)=0$；$f$在$C$上不为$0$，所以$z^*$在$C$里面，是不孤立的零点。$C$围成的部分去掉极点是:term[区域]{id="math.complex-analysis.domain"}（domain），由:term[零点的孤立性]{id="math.complex-analysis.isolated-zeros"}（principle of isolated zeros），$f$在上面恒为$0$，由连续性在$C$上也是$0$，矛盾。
 
 $f$全纯、不为$0$的点组成开集，添上$C$里面的零点、极点仍是开集（它们各有一个:term[去心圆盘]{id="math.complex-analysis.punctured-disc"}（punctured disc），$f$在里面全纯、不为$0$），$\frac{f'}f$在上面除这些点外全纯。由上面的定理和:term[留数定理]{id="math.complex-analysis.residue-theorem"}，$\frac1{2\pi i}\oint_C\frac{f'}f\,\dd z$是它们的留数之和，即$N-P$。
+:::
 
 ### 连续辐角与绕数
 
@@ -64,9 +68,11 @@ $z=e^{it}$从$t=0$走到$2\pi$时，$z^2=e^{2it}$绕原点两圈，它的:term[�
 ::anchor{id="thm-continuous-arg"}
 **定理**　设$w(t)$在$[\alpha,\beta]$上连续、处处不为$0$，$[\alpha,\beta]$能分成有限段，在每一段上$w'$连续；令$L(t)=\int_\alpha^t\frac{w'(s)}{w(s)}\,\dd s$。（1）设$\theta_0$是$w(\alpha)$的一个辐角，则$w(t)=w(\alpha)e^{L(t)}$，$\theta_0+\Im L(t)$是$w$的一个连续辐角。（2）$w$的两个连续辐角只差一个常数，所以连续辐角的增量$\theta(\beta)-\theta(\alpha)$总是$\Im L(\beta)$。（3）$w(\beta)=w(\alpha)$时，$L(\beta)$是$2\pi i$的整数倍，这个增量是$2\pi$的整数倍。
 
+:::proof
 **证明**：（1）令$h=we^{-L}$。在每一段上，对:term[实部]{id="math.complex-analysis.real-part"}、:term[虚部]{id="math.complex-analysis.imaginary-part"}分别用微积分基本定理（fundamental theorem of calculus），$L'=\frac{w'}w$，再由沿曲线的[求导法则](lesson:math.complex-analysis.complex-derivative#thm-derivative-rules)，$h'=w'e^{-L}-wL'e^{-L}=0$；由中值定理（mean value theorem）的[推论](lesson:math.calculus.mean-value-theorem#thm-zero-derivative)，$h$的实部、虚部在每一段上是常数，各段接起来，$h(t)=h(\alpha)=w(\alpha)$。写$w(\alpha)=|w(\alpha)|e^{i\theta_0}$，取:term[模]{id="math.complex-analysis.modulus"}（modulus）得$|w(t)|=|w(\alpha)|e^{\Re L(t)}$，所以$w(t)=|w(t)|e^{i(\theta_0+\Im L(t))}$，而$\theta_0+\Im L(t)$连续。
 
 （2）两个连续辐角之差除以$2\pi$，是只取整数的连续函数，由介值定理（intermediate value theorem）是常数，所以增量都和（1）里的一样，是$\Im L(\beta)$。（3）$e^{L(\beta)}=\frac{w(\beta)}{w(\alpha)}=1$，由[指数法则](lesson:math.complex-analysis.complex-exponential#thm-exp-addition)，$L(\beta)$是$2\pi i$的整数倍。
+:::
 
 ::anchor{id="def-winding-number"}
 设$C$是闭曲线$z(t)$（$\alpha\le t\le\beta$），$[\alpha,\beta]$能分成有限段，在每一段上$z'$连续；点$a$不在$C$上。由上面的定理，$z(t)-a$的连续辐角走完一圈的增量是$2\pi$的整数倍，这个整数叫作$C$绕$a$的:term[绕数]{id="math.complex-analysis.winding-number"}（winding number），记作$\operatorname{Ind}_C(a)$。
@@ -82,6 +88,7 @@ $$
 ::anchor{id="thm-argument-winding"}
 **定理**　设$C$、$f$满足辐角原理的条件，$C$是$z(t)$（$\alpha\le t\le\beta$）。则像曲线（image curve）$f(C)$：$w(t)=f(z(t))$不经过原点，并且$\operatorname{Ind}_{f(C)}(0)=N-P$，即沿$C$走一圈，$f(z)$的连续辐角增加$2\pi(N-P)$。
 
+:::proof
 **证明**：$C$上$f$:term[全纯]{id="math.complex-analysis.holomorphic-function"}、不为$0$，由沿曲线的求导法则，在$C$的每一段上$w'(t)=f'(z(t))z'(t)$，它连续，所以
 
 $$
@@ -89,6 +96,7 @@ $$
 $$
 
 再由连续辐角的定理即得。
+:::
 
 为什么有用：数零点、:term[极点]{id="math.complex-analysis.pole"}可以改成看像曲线绕原点几圈（例 1），「辐角原理」由此得名：$\frac{f'}f\,\dd z=\dd\ln|f|+i\,\dd\arg f$，走一圈$\ln|f|$回到原值，只剩辐角的增量。「按阶计」和[刘维尔定理与代数基本定理](lesson:math.complex-analysis.liouville)一节的「重根按重数计」一致。
 

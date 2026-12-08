@@ -27,9 +27,11 @@ status: reviewed
 ::anchor{id="thm-fermat"}
 **定理 1**　设$f$在$c$处取到极大值或极小值，并且$f$在$c$处:term[可导]{id="math.analysis.differentiable-function"}，则$f'(c)=0$。这叫作:term[费马定理]{id="math.analysis.fermat-theorem"}（Fermat's theorem）。
 
+:::proof
 **证明**：设$f$在$c$处取到极大值，$f(x)\le f(c)$对$c$的某个邻域里的$x$成立。$h>0$且足够小时，差商（difference quotient）$\frac{f(c+h)-f(c)}{h}\le0$。:term[保不等式性]{id="math.analysis.order-limit-theorem"}（order limit theorem）借:term[海涅定理]{id="math.analysis.heine-theorem"}（Heine's theorem）可以搬到:term[函数的极限]{id="math.analysis.function-limit"}（limit of a function）上，所以右导数（right derivative）不超过$0$。$h<0$时差商$\ge0$，同理左导数（left derivative）不小于$0$。
 
 $f$在$c$处可导，左、右导数都等于$f'(c)$，所以$f'(c)=0$。极小值的情形，对$-f$用同样的论证。
+:::
 
 为什么要「某个邻域」：$c$只有一边有点时，差商只有一个方向，推不出$f'(c)=0$。$f(x)=x$在$[0,1]$上，最大值在端点$1$处取到，$f'(1)=1$。反过来也不成立：$x^3$在$0$处导数为$0$，却不是极值点。
 
@@ -38,9 +40,11 @@ $f$在$c$处可导，左、右导数都等于$f'(c)$，所以$f'(c)=0$。极小�
 ::anchor{id="thm-rolle"}
 **定理 2**　设$f$在$[a,b]$上:term[连续]{id="math.analysis.continuous-function"}，在$(a,b)$内:term[可导]{id="math.analysis.differentiable-function"}，并且$f(a)=f(b)$，则有$\xi\in(a,b)$使$f'(\xi)=0$。这叫作:term[罗尔定理]{id="math.analysis.rolle-theorem"}（Rolle's theorem）。
 
+:::proof
 **证明**：由:term[最值定理]{id="math.analysis.extreme-value-theorem"}（extreme value theorem），$f$在$[a,b]$上取到最大值$M$和最小值$m$。若$M=m$，$f$是常数，$(a,b)$里每一点的导数都是$0$。否则$M$、$m$中至少有一个不等于$f(a)=f(b)$，不妨设$M>f(a)$，那么最大值点$\xi$不是端点，$\xi\in(a,b)$。
 
 $\xi$在开区间里，有一个:term[邻域]{id="math.analysis.neighborhood"}整个落在$[a,b]$里，$f(\xi)=M$是这个邻域里的最大值，所以$f$在$\xi$处取到极大值。$f$在$\xi$处可导，由:term[费马定理]{id="math.analysis.fermat-theorem"}，$f'(\xi)=0$。
+:::
 
 三个条件各用在一处，缺一个都不行。在$[0,1]$上，$f(x)=x$（$x<1$）、$f(1)=0$，两端相等、在$(0,1)$内可导，却在端点$1$处不连续，导数处处是$1$；$|x|$在$[-1,1]$上连续、两端相等，却在$0$处不可导；$x$在$[0,1]$上两端不相等。:term[实数的完备性]{id="math.analysis.real-completeness"}（completeness of the real numbers）藏在最值定理里：没有它，连最大值点$\xi$都找不到。
 
@@ -49,7 +53,9 @@ $\xi$在开区间里，有一个:term[邻域]{id="math.analysis.neighborhood"}�
 ::anchor{id="thm-mean-value"}
 **定理 3**　设$f$在$[a,b]$上:term[连续]{id="math.analysis.continuous-function"}，在$(a,b)$内:term[可导]{id="math.analysis.differentiable-function"}，则有$\xi\in(a,b)$使$f'(\xi)=\frac{f(b)-f(a)}{b-a}$。这就是:term[拉格朗日中值定理]{id="math.analysis.mean-value-theorem"}。
 
+:::proof
 **证明**：记$k=\frac{f(b)-f(a)}{b-a}$，令$g(x)=f(x)-\bigl[f(a)+k(x-a)\bigr]$。$g$在$[a,b]$上连续、在$(a,b)$内可导，$g(a)=0$，$g(b)=f(b)-f(a)-k(b-a)=0$。由:term[罗尔定理]{id="math.analysis.rolle-theorem"}，有$\xi\in(a,b)$使$g'(\xi)=f'(\xi)-k=0$。
+:::
 
 为什么想到这么做：方括号里是连接两个端点的弦所在的直线。从$f$里减去它，两端就都变成$0$，正好符合罗尔定理的条件；而减去一条斜率为$k$的直线，导数恰好少了$k$。几何上，这是把整个图形「扶正」，让弦变成水平的。
 
@@ -58,7 +64,9 @@ $\xi$在开区间里，有一个:term[邻域]{id="math.analysis.neighborhood"}�
 ::anchor{id="thm-cauchy-mean-value"}
 **定理 4**　设$f$、$g$在$[a,b]$上:term[连续]{id="math.analysis.continuous-function"}，在$(a,b)$内:term[可导]{id="math.analysis.differentiable-function"}，并且$g'(x)\ne0$对$(a,b)$里的$x$都成立，则有$\xi\in(a,b)$使$\frac{f(b)-f(a)}{g(b)-g(a)}=\frac{f'(\xi)}{g'(\xi)}$。这叫作:term[柯西中值定理]{id="math.analysis.cauchy-mean-value-theorem"}（Cauchy's mean value theorem）。
 
+:::proof
 **证明**：先说明分母不为零：若$g(b)=g(a)$，由:term[罗尔定理]{id="math.analysis.rolle-theorem"}，有一点使$g'=0$，和条件矛盾。记$k=\frac{f(b)-f(a)}{g(b)-g(a)}$，令$h(x)=f(x)-f(a)-k\bigl(g(x)-g(a)\bigr)$，则$h(a)=h(b)=0$。由罗尔定理，有$\xi\in(a,b)$使$h'(\xi)=f'(\xi)-kg'(\xi)=0$，两边除以$g'(\xi)\ne0$即得。
+:::
 
 取$g(x)=x$，它就是:term[拉格朗日中值定理]{id="math.analysis.mean-value-theorem"}。把$\bigl(g(t),f(t)\bigr)$看成平面上一条曲线上的点，它说的是：曲线上某一点的切线，和连接两个端点的弦平行。它最常见的用处是证明洛必达法则（L'Hôpital's rule），见[洛必达法则](lesson:math.calculus.lhopital)。
 

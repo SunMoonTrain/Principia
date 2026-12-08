@@ -37,12 +37,16 @@ $\int_0^1x^y\dd x=\frac{1}{y+1}$（$y>-1$），$\int_0^\pi\sin(xy)\dd x$，$\int
 ::anchor{id="thm-uniform-continuity-2d"}
 **引理**　设$f$在闭矩形$R$上连续，则$f$在$R$上:term[一致连续]{id="math.analysis.uniform-continuity"}（uniform continuity）：任给$\varepsilon>0$，有$\delta>0$，使$R$里满足$|x-x'|<\delta$、$|y-y'|<\delta$的任意两点，都有$|f(x,y)-f(x',y')|<\varepsilon$。
 
+:::proof
 **证明**：照[一致连续](lesson:math.analysis.uniform-continuity#thm-heine-cantor)里:term[康托尔定理]{id="math.analysis.heine-cantor-theorem"}（Heine-Cantor theorem）的证明。若不然，有$\varepsilon_0>0$和$R$里的两列点$P_n=(x_n,y_n)$、$Q_n=(x_n',y_n')$，对应坐标之差都小于$\frac1n$，而$|f(P_n)-f(Q_n)|\ge\varepsilon_0$。由:term[致密性定理]{id="math.analysis.bolzano-weierstrass"}（Bolzano-Weierstrass theorem），$\{x_n\}$有:term[收敛]{id="math.analysis.convergent-sequence"}（convergent sequence）的:term[子列]{id="math.analysis.subsequence"}（subsequence），在这个子列里$\{y_n\}$又有收敛的子列，于是$P_{n_k}$趋于某个$P\in R$，$Q_{n_k}$也趋于$P$。由$f$在$P$处连续，$f(P_{n_k})-f(Q_{n_k})\to0$，矛盾。
+:::
 
 ::anchor{id="thm-parameter-continuous"}
 **定理 1**　设$f$在$R$上连续，则$F(y)=\int_a^bf(x,y)\dd x$在$[c,d]$上连续。
 
+:::proof
 **证明**：任给$\varepsilon>0$，取引理里的$\delta$。$|y-y_0|<\delta$时，对每个$x$都有$|f(x,y)-f(x,y_0)|<\varepsilon$，所以$|F(y)-F(y_0)|\le\int_a^b|f(x,y)-f(x,y_0)|\dd x\le(b-a)\varepsilon$。
+:::
 
 为什么想到这么做：$F(y)-F(y_0)$是$f(x,y)-f(x,y_0)$的积分，只要后者对所有$x$同时很小，积分就小。「对所有$x$同时」正是一致连续给的，边界情况里的例子在$(0,0)$附近就做不到。
 
@@ -51,7 +55,9 @@ $\int_0^1x^y\dd x=\frac{1}{y+1}$（$y>-1$），$\int_0^\pi\sin(xy)\dd x$，$\int
 ::anchor{id="thm-leibniz-rule"}
 **定理 2**　设$f$和偏导数（partial derivative）$\frac{\partial f}{\partial y}$都在$R$上:term[连续]{id="math.analysis.continuous-function"}，则$F(y)=\int_a^bf(x,y)\dd x$在$[c,d]$上:term[可导]{id="math.analysis.differentiable-function"}（differentiable），并且$F'(y)=\int_a^b\frac{\partial f}{\partial y}(x,y)\dd x$。这叫作:term[积分号下求导]{id="math.analysis.differentiation-under-integral"}（differentiation under the integral sign）。
 
+:::proof
 **证明**：任给$\varepsilon>0$，对$\frac{\partial f}{\partial y}$取引理里的$\delta$。设$0<|h|<\delta$，$y$、$y+h\in[c,d]$；对每个$x$，由:term[拉格朗日中值定理]{id="math.analysis.mean-value-theorem"}（mean value theorem），有介于$y$和$y+h$之间的$\eta$，使$\frac{f(x,y+h)-f(x,y)}{h}=\frac{\partial f}{\partial y}(x,\eta)$，它和$\frac{\partial f}{\partial y}(x,y)$相差小于$\varepsilon$。对$x$积分，得$\Bigl|\frac{F(y+h)-F(y)}{h}-\int_a^b\frac{\partial f}{\partial y}(x,y)\dd x\Bigr|\le(b-a)\varepsilon$。
+:::
 
 为什么想到这么做：差商$\frac{F(y+h)-F(y)}{h}$是$\frac{f(x,y+h)-f(x,y)}{h}$对$x$的积分。中值定理把被积函数换成偏导数在附近某点的值，:term[一致连续]{id="math.analysis.uniform-continuity"}保证它对所有$x$同时接近$\frac{\partial f}{\partial y}(x,y)$（几何图像）。由定理 1，这样得到的$F'$还是连续的。
 
@@ -60,9 +66,11 @@ $\int_0^1x^y\dd x=\frac{1}{y+1}$（$y>-1$），$\int_0^\pi\sin(xy)\dd x$，$\int
 ::anchor{id="thm-fubini-rectangle"}
 **定理 3**　设$f$在$R$上:term[连续]{id="math.analysis.continuous-function"}，则$\int_c^d\Bigl(\int_a^bf(x,y)\dd x\Bigr)\dd y=\int_a^b\Bigl(\int_c^df(x,y)\dd y\Bigr)\dd x$。
 
+:::proof
 **证明**：对$t\in[c,d]$，令$g(x,t)=\int_c^tf(x,y)\dd y$，$\varphi(t)=\int_c^t\Bigl(\int_a^bf(x,y)\dd x\Bigr)\dd y$，$\psi(t)=\int_a^bg(x,t)\dd x$。由定理 1，内层积分是$y$的连续函数，由:term[微积分基本定理]{id="math.analysis.fundamental-theorem-of-calculus"}（fundamental theorem of calculus），$\varphi'(t)=\int_a^bf(x,t)\dd x$。$g$在$R$上连续（理由见下段），$\frac{\partial g}{\partial t}=f(x,t)$也连续，由定理 2，$\psi'(t)=\int_a^bf(x,t)\dd x$。$\varphi'=\psi'$，$\varphi(c)=\psi(c)=0$，所以$\varphi(d)=\psi(d)$，这就是要证的等式。
 
 $g$的连续性：记$M$为$|f|$在$R$上的最大值，则$|g(x,t)-g(x_0,t_0)|\le\int_c^d|f(x,y)-f(x_0,y)|\dd y+M|t-t_0|$。由引理，$|x-x_0|<\delta$时第一项不超过$(d-c)\varepsilon$，所以$(x,t)\to(x_0,t_0)$时右边趋于$0$。
+:::
 
 为什么想到这么做：两边都看成右端点的函数，比较导数，导数相同、起点相同的两个函数相等。[二重积分](lesson:math.vector-calculus.double-integrals)把二重积分（double integral）化成累次积分（iterated integral）时，默认了两种次序结果一样；这里对矩形上的连续函数补上了证明。$f$不连续时，两种次序可能不一样（第 4 题）。
 
@@ -73,7 +81,9 @@ $g$的连续性：记$M$为$|f|$在$R$上的最大值，则$|g(x,t)-g(x_0,t_0)|\
 ::anchor{id="thm-leibniz-improper"}
 **定理 4**　设$f$和$\frac{\partial f}{\partial y}$在$[a,+\infty)\times[c,d]$上:term[连续]{id="math.analysis.continuous-function"}，对每个$y\in[c,d]$，$\int_a^\infty f(x,y)\dd x$收敛；又有$[a,+\infty)$上的连续函数$g$，使$\bigl|\frac{\partial f}{\partial y}(x,y)\bigr|\le g(x)$，并且$\int_a^\infty g(x)\dd x$收敛。则$F(y)=\int_a^\infty f(x,y)\dd x$在$[c,d]$上:term[可导]{id="math.analysis.differentiable-function"}，$F'(y)=\int_a^\infty\frac{\partial f}{\partial y}(x,y)\dd x$。
 
+:::proof
 **证明**：对整数$n>a$，令$F_n(y)=\int_a^nf(x,y)\dd x$。由定理 2 和定理 1，$F_n'(y)=\int_a^n\frac{\partial f}{\partial y}(x,y)\dd x$，它是连续函数。由反常积分的比较判别法（comparison test），$G(y)=\int_a^\infty\frac{\partial f}{\partial y}(x,y)\dd x$收敛，并且$|G(y)-F_n'(y)|\le\int_n^\infty g(x)\dd x$，右边与$y$无关、趋于$0$，所以$F_n'$在$[c,d]$上一致收敛于$G$。又$F_n(y)\to F(y)$，由[一致收敛与极限交换](lesson:math.analysis.uniform-limit-theorems#thm-derivative-interchange)的定理 3，$F$可导，$F'=G$。
+:::
 
 为什么想到这么做：无穷区间切成有限段，有限段上用定理 2；剩下的尾巴$\int_n^\infty$，不论$y$是多少都被同一个$\int_n^\infty g$压住，这就是一致收敛。没有这样的$g$时，结论可能不对（第 7 题）。
 

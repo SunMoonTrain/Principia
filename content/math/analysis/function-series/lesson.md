@@ -35,9 +35,11 @@ $\sum_{n=1}^\infty\frac{\sin nx}{n^2}$对每个$x$都:term[绝对收敛]{id="mat
 ::anchor{id="thm-uniform-cauchy"}
 **定理 1**　函数列$\{f_n\}$在$D$上:term[一致收敛]{id="math.analysis.uniform-convergence"}（于某个函数），当且仅当任给$\varepsilon>0$，都存在正整数$N$，使得当$m,n>N$时，对所有$x\in D$都有$|f_m(x)-f_n(x)|<\varepsilon$。这叫作:term[一致收敛的柯西准则]{id="math.analysis.uniform-cauchy-criterion"}（Cauchy criterion for uniform convergence）。
 
+:::proof
 **证明**：设$\{f_n\}$一致收敛于$f$。任给$\varepsilon>0$，有$N$，使$n>N$时所有$x$都满足$|f_n(x)-f(x)|<\frac\varepsilon2$，于是$m,n>N$时$|f_m(x)-f_n(x)|\le|f_m(x)-f(x)|+|f(x)-f_n(x)|<\varepsilon$。
 
 反过来，设条件成立。对每个$x$，$\{f_n(x)\}$是:term[柯西列]{id="math.analysis.cauchy-sequence"}（Cauchy sequence），由柯西收敛准则，它是:term[收敛数列]{id="math.analysis.convergent-sequence"}（convergent sequence），把极限记作$f(x)$。任给$\varepsilon>0$，取条件里的$N$；固定$n>N$和$x$，在$|f_m(x)-f_n(x)|<\varepsilon$里令$m\to\infty$，由:term[保不等式性]{id="math.analysis.order-limit-theorem"}（order limit theorem），$|f(x)-f_n(x)|\le\varepsilon$。这对所有$x$都成立，所以$\|f_n-f\|_\infty\le\varepsilon$，$\{f_n\}$一致收敛于$f$。
+:::
 
 为什么想到这么做：先逐点用柯西收敛准则造出极限函数，再把「对所有$x$」一路带到极限里；$N$只依赖$\varepsilon$，一致性就保住了。
 
@@ -54,7 +56,9 @@ $\sum\frac{\sin nx}{n^2}$的每一项，不管$x$是多少，绝对值都不超�
 ::anchor{id="thm-weierstrass-m-test"}
 **定理 2**　若有数列$\{M_n\}$，使所有$x\in D$都满足$|u_n(x)|\le M_n$，并且$\sum M_n$:term[收敛]{id="math.analysis.convergent-series"}（convergent series），则$\sum u_n(x)$在$D$上:term[一致收敛]{id="math.analysis.uniform-convergence"}，并且对每个$x$都:term[绝对收敛]{id="math.analysis.absolute-convergence"}。这叫作:term[魏尔斯特拉斯判别法]{id="math.analysis.weierstrass-m-test"}（Weierstrass M-test）。
 
+:::proof
 **证明**：任给$\varepsilon>0$，由:term[级数的柯西准则]{id="math.analysis.series-cauchy-criterion"}（Cauchy criterion for series），有$N$，使$n>m>N$时$M_{m+1}+\cdots+M_n<\varepsilon$。于是对所有$x\in D$，$|u_{m+1}(x)+\cdots+u_n(x)|\le|u_{m+1}(x)|+\cdots+|u_n(x)|\le M_{m+1}+\cdots+M_n<\varepsilon$。由定理 1 的推论，:term[级数]{id="math.analysis.series"}在$D$上一致收敛；中间那个不等式也说明$\sum|u_n(x)|$满足柯西准则，所以对每个$x$绝对收敛。
+:::
 
 为什么它好用：要找的只是一串和$x$无关的:term[上界]{id="math.analysis.upper-bound"}，最好的选择是$M_n=\|u_n\|_\infty$，所以判别法也可以说成「$\sum\|u_n\|_\infty$收敛，则一致收敛」。反过来不成立：一致收敛的级数，不一定找得到这样的$M_n$（第 5 题）。
 

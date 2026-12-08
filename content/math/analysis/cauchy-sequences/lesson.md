@@ -50,7 +50,9 @@ $$
 
 **定理 1**　:term[柯西列]{id="math.analysis.cauchy-sequence"}一定:term[有界]{id="math.analysis.bounded-sequence"}（bounded sequence）。
 
+:::proof
 **证明**：取$\varepsilon=1$，有正整数$N$，使$m,n>N$时$|a_m-a_n|<1$。固定$m=N+1$，则$n>N$时$|a_n|\le|a_n-a_{N+1}|+|a_{N+1}|<1+|a_{N+1}|$。令$M=\max\bigl\{|a_1|,\dots,|a_N|,\ 1+|a_{N+1}|\bigr\}$，则每一项都满足$|a_n|\le M$。
+:::
 
 这和「:term[收敛数列]{id="math.analysis.convergent-sequence"}有界」的证明是同一个思路：后面无穷多项用一项管住，前面有限项单独处理。差别是这里没有:term[极限]{id="math.analysis.sequence-limit"}，就拿第$N+1$项当锚。
 
@@ -59,6 +61,7 @@ $$
 ::anchor{id="thm-cauchy-criterion"}
 **定理 2**　数列:term[收敛]{id="math.analysis.convergent-sequence"}，当且仅当它是:term[柯西列]{id="math.analysis.cauchy-sequence"}。这叫作:term[柯西收敛准则]{id="math.analysis.cauchy-criterion"}（Cauchy criterion）。
 
+:::proof
 **证明**：收敛数列是柯西列，前面已经证过，下面证反过来的方向。设$\{a_n\}$是柯西列，由定理 1，它:term[有界]{id="math.analysis.bounded-sequence"}；由:term[致密性定理]{id="math.analysis.bolzano-weierstrass"}（Bolzano-Weierstrass theorem），它有收敛的:term[子列]{id="math.analysis.subsequence"}（subsequence）$a_{n_k}\to L$。剩下的事是证明整个数列都趋于$L$。
 
 任给$\varepsilon>0$。由柯西列的定义，有$N$使$m,n>N$时$|a_m-a_n|<\frac\varepsilon2$；由$a_{n_k}\to L$，有$K$使$k>K$时$|a_{n_k}-L|<\frac\varepsilon2$。取一个$k>\max\{K,N\}$，则$n_k\ge k>N$。于是对每个$n>N$，
@@ -68,6 +71,7 @@ $$
 $$
 
 所以$a_n\to L$。
+:::
 
 为什么要绕道子列：柯西列的条件只说项和项越来越近，没有指出它们往哪里挤。:term[致密性定理]{id="math.analysis.bolzano-weierstrass"}先找出一个候选的$L$，柯西列的条件再把其余的项全拉到$L$身边。这个证明顺带说明了一件以后常用的事：柯西列只要有一个子列收敛，整个数列就收敛到同一个:term[极限]{id="math.analysis.sequence-limit"}。
 

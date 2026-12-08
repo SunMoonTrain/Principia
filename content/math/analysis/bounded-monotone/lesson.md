@@ -33,6 +33,7 @@ status: reviewed
 ::anchor{id="thm-monotone-convergence"}
 **定理**　单调递增且有:term[上界]{id="math.analysis.upper-bound"}的数列:term[收敛]{id="math.analysis.convergent-sequence"}，:term[极限]{id="math.analysis.sequence-limit"}是它的项的:term[上确界]{id="math.analysis.supremum"}（supremum，sup）；单调递减且有下界的数列收敛，极限是它的项的:term[下确界]{id="math.analysis.infimum"}（infimum，inf）。这叫作:term[单调有界原理]{id="math.analysis.monotone-convergence-theorem"}（monotone convergence theorem）。
 
+:::proof
 **证明**：设$\{a_n\}$单调递增、有上界。项的集合$A=\{a_n:n\in\N^+\}$非空、有上界，由:term[确界原理]{id="math.analysis.supremum-principle"}（least-upper-bound property），$s=\sup A$存在。任给$\varepsilon>0$，$s-\varepsilon$不是$A$的上界，所以有某一项$a_N>s-\varepsilon$。当$n>N$时，由单调$a_n\ge a_N$，又$s$是上界，于是
 
 $$
@@ -40,6 +41,7 @@ s-\varepsilon<a_N\le a_n\le s ,
 $$
 
 即$|a_n-s|<\varepsilon$，所以$a_n\to s$。单调递减、有下界时，$\{-a_n\}$单调递增、有上界，收敛于$\sup\{-a_n\}=-\inf A$，所以$a_n\to\inf A$。
+:::
 
 为什么想到上确界：极限应该是数列「被挡住的地方」，也就是最紧的那个上界。上确界的定义只说「在$s-\varepsilon$和$s$之间总有某一项」，单调性再把「某一项」变成「从这一项起的每一项」，这正是收敛要的。
 

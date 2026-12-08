@@ -31,11 +31,13 @@ $e^{1/z}=1+z^{-1}+\frac{z^{-2}}{2!}+\cdots$在去掉原点的平面上处处成�
 ::anchor{id="thm-residue"}
 **定理（:term[留数定理]{id="math.complex-analysis.residue-theorem"}，residue theorem）**　设$C$是分段光滑（piecewise smooth）的简单闭曲线（simple closed curve），取逆时针方向，$z_1,\dots,z_n$是$C$围成的部分里面互不相同的点，$f$在一个包含$C$和它围成的部分的:term[开集]{id="math.complex-analysis.open-set"}（open set）上除$z_1,\dots,z_n$外处处:term[全纯]{id="math.complex-analysis.holomorphic-function"}。则$\oint_Cf(z)\,\dd z=2\pi i\sum_{k=1}^n\Res_{z=z_k}f(z)$。
 
+:::proof
 **证明**：$f$在每个$z_k$的某个:term[去心圆盘]{id="math.complex-analysis.punctured-disc"}上全纯，记$h_k$是$f$在$z_k$处的:term[主部]{id="math.complex-analysis.principal-part"}。由[主部](lesson:math.complex-analysis.laurent-series#def-principal-part)那里的说明，$h_k$在去掉$z_k$的整个平面上全纯，$f-h_k$在$z_k$处补上值以后在$z_k$附近全纯。令$g=f-h_1-\dots-h_n$：在$z_k$附近，$g$是$f-h_k$减去另外几个在$z_k$附近全纯的$h_j$，所以每个$z_k$都是$g$的:term[可去奇点]{id="math.complex-analysis.removable-singularity"}，补上值以后$g$在整个开集上全纯。由:term[柯西积分定理]{id="math.complex-analysis.cauchy-theorem"}（Cauchy's integral theorem），$\oint_Cg\,\dd z=0$（$g'$连续由[导数自动连续](lesson:math.complex-analysis.higher-derivatives#thm-derivative-continuous)保证），所以$\oint_Cf\,\dd z=\sum_{k=1}^n\oint_Ch_k\,\dd z$。
 
 剩下要算每个$\oint_Ch_k\,\dd z$。$C$不经过$z_k$，$|z(t)-z_k|$在参数区间上连续、处处为正，由最值定理（extreme value theorem）有正的最小值$\delta$，所以$C$落在$\delta\le|z-z_k|\le\rho$里（$\rho$足够大）。$h_k$是只有负次幂的:term[洛朗级数]{id="math.complex-analysis.laurent-series"}，在$0<|z-z_k|<+\infty$里处处收敛，由[收敛的定理](lesson:math.complex-analysis.laurent-series#thm-laurent-convergence)，可以沿$C$逐项积分。$\oint_C\frac{\dd z}{z-z_k}=2\pi i$（见[变形积分路径](lesson:math.complex-analysis.cauchy-theorem#thm-deformation)后面的说明）；$j\ge2$时$(z-z_k)^{-j}$在去掉$z_k$的平面上有:term[原函数]{id="math.complex-analysis.antiderivative"}（antiderivative）$\frac{(z-z_k)^{1-j}}{1-j}$，[沿闭曲线的积分是$0$](lesson:math.complex-analysis.cauchy-theorem#thm-antiderivative-integral)。
 
 所以$\oint_Ch_k\,\dd z$是$2\pi i$乘$h_k$里$(z-z_k)^{-1}$的系数，也就是$2\pi i$乘$f$在$z_k$处的:term[留数]{id="math.complex-analysis.residue"}，相加即得。
+:::
 
 为什么有用：每个:term[孤立奇点]{id="math.complex-analysis.isolated-singularity"}各算一个数，加起来乘以$2\pi i$就是积分，$C$外面的点不算；:term[极点]{id="math.complex-analysis.pole"}处的留数还有下面的公式。[变形积分路径](lesson:math.complex-analysis.cauchy-theorem#thm-deformation)只换一条内圈，奇点不止一个时套不上，所以上面先减去主部；也可以对$C$和绕各奇点的小圆周之间的部分用格林公式（Green's theorem）。
 
@@ -48,9 +50,11 @@ $e^{1/z}=1+z^{-1}+\frac{z^{-2}}{2!}+\cdots$在去掉原点的平面上处处成�
 ::anchor{id="thm-residue-poles"}
 **定理**　设$f$在:term[去心圆盘]{id="math.complex-analysis.punctured-disc"}$0<|z-a|<R$上:term[全纯]{id="math.complex-analysis.holomorphic-function"}。（1）设$m$是正整数，$a$是$(z-a)^mf(z)$的:term[可去奇点]{id="math.complex-analysis.removable-singularity"}（$a$是$f$的$m$阶极点（pole of order m）时就是这样，见[极点的阶的定理](lesson:math.complex-analysis.singularities#thm-pole-order)），在$a$处补上值以后记作$g(z)$，则$\Res_{z=a}f(z)=\frac{g^{(m-1)}(a)}{(m-1)!}$；特别地，$m=1$时$\Res_{z=a}f(z)=\lim_{z\to a}(z-a)f(z)$。（2）设$f=\frac pq$，$p$、$q$在$|z-a|<R$上全纯，$a$是$q$的:term[单零点]{id="math.complex-analysis.order-of-zero"}（simple zero），$q$在去心圆盘里不为$0$，则$\Res_{z=a}f(z)=\frac{p(a)}{q'(a)}$。
 
+:::proof
 **证明**：（1）$g$在$|z-a|<R$上全纯，由[泰勒展开的定理](lesson:math.complex-analysis.power-series#thm-taylor)，它等于自己的泰勒级数（Taylor series）$\sum_{k\ge0}\frac{g^{(k)}(a)}{k!}(z-a)^k$。在去心圆盘里除以$(z-a)^m$，得到$f$的洛朗级数（展开唯一），$(z-a)^{-1}$这一项来自$k=m-1$。$m=1$时$g$在$a$处连续，所以$g(a)=\lim_{z\to a}g(z)=\lim_{z\to a}(z-a)f(z)$。
 
 （2）由[零点的阶](lesson:math.complex-analysis.identity-theorem#def-zero-order)，$q(z)=(z-a)q_1(z)$，$q_1$在$|z-a|<R$上全纯，$q_1(a)=q'(a)\ne0$；$q$在去心圆盘里不为$0$，所以$q_1$在整个$|z-a|<R$上都不为$0$。于是$(z-a)f(z)=\frac{p(z)}{q_1(z)}$在$a$处补上值$\frac{p(a)}{q_1(a)}$以后全纯，由（1）（$m=1$），留数是$\frac{p(a)}{q_1(a)}=\frac{p(a)}{q'(a)}$。
+:::
 
 为什么有用：（1）里取$m=1$、$f(z)=\frac{F(z)}{z-a}$，$F$在$|z-a|<R$上全纯，留数就是$F(a)$，所以:term[柯西积分公式]{id="math.complex-analysis.cauchy-integral-formula"}（Cauchy's integral formula）是:term[留数定理]{id="math.complex-analysis.residue-theorem"}的特例。[高阶导数与莫雷拉定理](lesson:math.complex-analysis.higher-derivatives)一节第 3 题的$\frac{e^z}{z^2(z-1)}$在一阶极点（simple pole）$1$处的留数是$e$；$0$是二阶极点，$g(z)=\frac{e^z}{z-1}$，留数是$g'(0)=-2$，相加正是那里的$e-2$；那一节的例 1 是$m=3$的情形。[柯西积分公式](lesson:math.complex-analysis.cauchy-integral-formula)一节误区 2 的$\frac1{\zeta(\zeta-\frac12)}$在$0$、$\frac12$处的留数是$-2$、$2$，相加是$0$，正是那里的「实际积分是$0$」。
 

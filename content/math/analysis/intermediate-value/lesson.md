@@ -24,11 +24,13 @@ status: reviewed
 ::anchor{id="thm-bolzano"}
 **定理 1**　设$f$在$[a,b]$上:term[连续]{id="math.analysis.continuous-function"}，$f(a)$与$f(b)$异号，则有$\xi\in(a,b)$使$f(\xi)=0$。这叫作:term[零点定理]{id="math.analysis.bolzano-theorem"}（Bolzano's theorem）。
 
+:::proof
 **证明**：不妨设$f(a)<0<f(b)$，否则把$f$换成$-f$。用二分法造区间：令$[a_1,b_1]=[a,b]$；已有$[a_n,b_n]$且$f(a_n)<0<f(b_n)$时，取中点$m$。若$f(m)=0$，零点已经找到；若$f(m)<0$，令$[a_{n+1},b_{n+1}]=[m,b_n]$；若$f(m)>0$，令$[a_{n+1},b_{n+1}]=[a_n,m]$。
 
 如果某一步的中点恰好是零点，证明就结束了。否则得到一串一个套一个的闭区间，每个都满足$f(a_n)<0<f(b_n)$，长度$\frac{b-a}{2^{n-1}}\to0$，这是一个:term[闭区间套]{id="math.analysis.nested-intervals"}（nested intervals）。由:term[闭区间套定理]{id="math.analysis.nested-interval-theorem"}（nested interval theorem），有$\xi$属于每一个区间，并且$a_n\to\xi$，$b_n\to\xi$。
 
 $\xi\in[a,b]$，$f$在$\xi$处连续，由[连续函数的严格定义](lesson:math.analysis.continuity)的定理 1，$f(a_n)\to f(\xi)$，$f(b_n)\to f(\xi)$。由:term[保不等式性]{id="math.analysis.order-limit-theorem"}（order limit theorem），$f(a_n)<0$推出$f(\xi)\le0$，$f(b_n)>0$推出$f(\xi)\ge0$，所以$f(\xi)=0$。又$f(a)\ne0$、$f(b)\ne0$，所以$\xi\ne a,b$。
+:::
 
 ### 证明用到了什么
 
@@ -43,7 +45,9 @@ $\xi\in[a,b]$，$f$在$\xi$处连续，由[连续函数的严格定义](lesson:m
 ::anchor{id="thm-intermediate-value"}
 **定理 2**　设$f$在$[a,b]$上:term[连续]{id="math.analysis.continuous-function"}，$c$严格介于$f(a)$与$f(b)$之间，则有$\xi\in(a,b)$使$f(\xi)=c$。这叫作:term[介值定理]{id="math.analysis.intermediate-value-theorem"}（intermediate value theorem）。
 
+:::proof
 **证明**：令$g(x)=f(x)-c$，它在$[a,b]$上连续，$g(a)=f(a)-c$与$g(b)=f(b)-c$异号。由:term[零点定理]{id="math.analysis.bolzano-theorem"}，有$\xi\in(a,b)$使$g(\xi)=0$，即$f(\xi)=c$。
+:::
 
 介值定理换个说法就是：区间上的连续函数，取到的值也组成一个区间。设$f$在区间$I$上连续，$y_1=f(x_1)$、$y_2=f(x_2)$是两个函数值，$y_1<y<y_2$，对$x_1$、$x_2$之间的闭区间用定理 2，$y$也是一个函数值。值的集合里两个数之间的数都在里面，这正是区间的特征。
 

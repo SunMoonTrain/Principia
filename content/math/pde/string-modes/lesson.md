@@ -49,7 +49,9 @@ $t=0$时要$\sum A_n\sin\frac{n\pi x}L=\varphi(x)$、$\sum\omega_nB_n\sin\frac{n
 ::anchor{id="thm-string-series"}
 **定理**　设$\varphi$有连续的二阶导数（second derivative）、$\varphi''$分段光滑（piecewise smooth），$\psi$有连续的导数、$\psi'$分段光滑，并且$\varphi$、$\varphi''$、$\psi$在$x=0$和$x=L$处都是$0$。令$A_n=\frac2L\int_0^L\varphi(x)\sin\frac{n\pi x}L\dd x$，$B_n=\frac2{\omega_nL}\int_0^L\psi(x)\sin\frac{n\pi x}L\dd x$，则上面的级数在$0\le x\le L$上对一切$t$收敛，和$u$的二阶偏导数（second-order partial derivative）连续，满足方程、两端的条件和两个初始条件。
 
+:::proof
 **证明思路**：$t=0$时两个级数是$\varphi$、$\psi$奇延拓、再按周期$2L$延开以后的傅里叶级数（Fourier series），由狄利克雷定理（Dirichlet's theorem，见[傅里叶级数的收敛](lesson:math.analysis.fourier-convergence#thm-dirichlet)，周期换成$2L$同理）收敛到$\varphi$、$\psi$。第$n$项和它的一、二阶偏导数，绝对值都不超过某个常数乘$n^2(|A_n|+|B_n|)$；只要$\sum n^2(|A_n|+|B_n|)$收敛，由:term[魏尔斯特拉斯判别法]{id="math.analysis.weierstrass-m-test"}（Weierstrass M-test，见[函数项级数与魏尔斯特拉斯判别法](lesson:math.analysis.function-series#thm-weierstrass-m-test)），这些级数都一致收敛（uniform convergence）；各项的导数都连续，可以逐项求导（[一致收敛与极限交换](lesson:math.analysis.uniform-limit-theorems#thm-derivative-interchange)的定理 3）。分部积分（integration by parts）两次，$A_n$是$-\bigl(\frac L{n\pi}\bigr)^2$乘$\varphi''$的正弦级数的系数，$\varphi''$在两端为$0$，奇延拓后连续、分段光滑，由[傅里叶级数的收敛](lesson:math.analysis.fourier-convergence#thm-fourier-uniform)定理 2 的证明，这些系数的绝对值之和收敛；$B_n$同理，完整的证明见第 5 题。
+:::
 
 为什么是这个样子：两个物块的每个运动都是简正模的叠加（[耦合振子与简正模](lesson:physics.oscillations-waves.normal-modes#thm-mode-superposition)），弦的运动是无穷多个简正模的版本。小球越来越密时，链的简正模趋于弦的简正模（[一维链与连续极限](lesson:physics.oscillations-waves.beaded-string#thm-continuum-limit)），那一节第 5 题用离散的正交性求各个振幅，这里换成了积分。满足定理条件的解只有这一个，见[能量方法](lesson:math.pde.energy-method)。
 

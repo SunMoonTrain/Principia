@@ -30,9 +30,11 @@ status: reviewed
 
 **引理**　对每个$x$，(1) $\sum_{k=0}^np_{n,k}(x)=1$；(2) $\sum_{k=0}^nk\,p_{n,k}(x)=nx$；(3) $\sum_{k=0}^n(k-nx)^2p_{n,k}(x)=nx(1-x)$。
 
+:::proof
 **证明**：(1) 是二项式定理。(2) 用$k\binom nk=n\binom{n-1}{k-1}$：$\sum_kk\,p_{n,k}(x)=nx\sum_{k=1}^n\binom{n-1}{k-1}x^{k-1}(1-x)^{n-k}=nx\bigl(x+(1-x)\bigr)^{n-1}=nx$。
 
 (3) 同理，用$k(k-1)\binom nk=n(n-1)\binom{n-2}{k-2}$得$\sum_kk(k-1)p_{n,k}(x)=n(n-1)x^2$，于是$\sum_kk^2p_{n,k}(x)=n(n-1)x^2+nx$。展开$(k-nx)^2=k^2-2nxk+n^2x^2$，由 (1)(2)，和为$n(n-1)x^2+nx-2n^2x^2+n^2x^2=nx(1-x)$。
+:::
 
 (3) 说的正是权重集中在$k\approx nx$附近：$|k-nx|\ge n\delta$的那些$k$，权重加起来不超过$\sum_k\frac{(k-nx)^2}{n^2\delta^2}p_{n,k}(x)=\frac{x(1-x)}{n\delta^2}\le\frac{1}{4n\delta^2}$，$n$大时很小。
 
@@ -41,6 +43,7 @@ status: reviewed
 ::anchor{id="thm-weierstrass-approximation"}
 **定理**　设$f$在$[a,b]$上:term[连续]{id="math.analysis.continuous-function"}，则任给$\varepsilon>0$，都有多项式$p$，使所有$x\in[a,b]$都满足$|f(x)-p(x)|<\varepsilon$；也就是说，有一列多项式在$[a,b]$上:term[一致收敛]{id="math.analysis.uniform-convergence"}于$f$。这叫作:term[魏尔斯特拉斯逼近定理]{id="math.analysis.weierstrass-approximation-theorem"}（Weierstrass approximation theorem）。
 
+:::proof
 **证明**：先化到$[0,1]$上。$g(t)=f\bigl(a+(b-a)t\bigr)$在$[0,1]$上连续；若多项式$q$满足$|g(t)-q(t)|<\varepsilon$，则$p(x)=q\bigl(\frac{x-a}{b-a}\bigr)$也是多项式，并且$|f(x)-p(x)|<\varepsilon$。下面设$[a,b]=[0,1]$，证明$B_nf$一致收敛于$f$。
 
 由:term[康托尔定理]{id="math.analysis.heine-cantor-theorem"}（Heine-Cantor theorem），$f$在$[0,1]$上:term[一致连续]{id="math.analysis.uniform-continuity"}（uniform continuity）。取$\varepsilon=1$对应的$\delta_1$，把$[0,1]$分成长度小于$\delta_1$的有限段，每段上$|f|$不超过左端点处的值的绝对值加$1$，所以$f$:term[有界]{id="math.analysis.bounded-function"}（bounded function），设$|f|\le M$。
@@ -48,6 +51,7 @@ status: reviewed
 任给$\varepsilon>0$，由一致连续，有$\delta>0$，使$|s-t|<\delta$时$|f(s)-f(t)|<\frac\varepsilon2$。由引理 (1)，$f(x)-B_nf(x)=\sum_k\bigl(f(x)-f(\frac kn)\bigr)p_{n,k}(x)$。把$k$分成两类：$|\frac kn-x|<\delta$的，$|f(x)-f(\frac kn)|<\frac\varepsilon2$，这部分的和不超过$\frac\varepsilon2\sum_kp_{n,k}(x)=\frac\varepsilon2$；其余的，$|f(x)-f(\frac kn)|\le2M$，而权重之和不超过$\frac{1}{4n\delta^2}$，这部分不超过$\frac{M}{2n\delta^2}$。
 
 所以$|f(x)-B_nf(x)|<\frac\varepsilon2+\frac{M}{2n\delta^2}$，右边和$x$无关。$n>\frac{M}{\varepsilon\delta^2}$时它小于$\varepsilon$，所以$B_nf$在$[0,1]$上一致收敛于$f$。
+:::
 
 为什么想到这么做：$B_nf(x)$是加权平均。离$x$近的节点，函数值和$f(x)$差得少，用一致连续；离得远的节点差得可能多，但权重之和很小，用有界和引理 (3)。一致连续给出的$\delta$对所有$x$都管用，所以最后的估计和$x$无关，这正是一致收敛。
 

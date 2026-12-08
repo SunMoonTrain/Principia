@@ -45,12 +45,16 @@ status: reviewed
 ::anchor{id="thm-distance-to-plane"}
 **点到平面的距离**　点$Q$（:term[位置向量]{id="math.linear-algebra.position-vector"}$\vb q$）到平面$\vb n\cdot(\vb r-\vb r_0)=0$的距离是$\dfrac{|\vb n\cdot(\vb q-\vb r_0)|}{|\vb n|}$；平面写成$ax+by+cz=d$、$Q=(x_1,y_1,z_1)$时，距离是$\dfrac{|ax_1+by_1+cz_1-d|}{\sqrt{a^2+b^2+c^2}}$。
 
+:::proof
 **证明思路**：从$Q$向平面作垂线，垂足是$F$，距离是$|\overrightarrow{FQ}|$。$\overrightarrow{FQ}$与$\vb n$:term[平行]{id="math.linear-algebra.parallel"}，正是$\vb q-\vb r_0$在$\vb n$上的:term[投影]{id="math.linear-algebra.projection"}（projection），它的:term[长度]{id="math.linear-algebra.length"}（length）是$\frac{|\vb n\cdot(\vb q-\vb r_0)|}{|\vb n|}$。第二个式子是把$\vb n=(a,b,c)$、$\vb n\cdot\vb r_0=d$代进去。垂足是平面上离$Q$最近的点（第 5 题）。
+:::
 
 ::anchor{id="thm-distance-to-line"}
 **点到直线的距离**　点$Q$到直线$\vb r=\vb r_0+t\vb v$的距离是$\dfrac{|(\vb q-\vb r_0)\times\vb v|}{|\vb v|}$。
 
+:::proof
 **证明思路**：以$\vb q-\vb r_0$和$\vb v$为邻边作平行四边形，面积是:term[叉积]{id="math.linear-algebra.cross-product"}的长度$|(\vb q-\vb r_0)\times\vb v|$；底边长$|\vb v|$，高正是$Q$到这条直线的距离，面积除以底即得。
+:::
 
 ## 几何图像
 

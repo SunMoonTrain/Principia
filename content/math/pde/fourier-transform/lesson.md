@@ -72,13 +72,16 @@ $\xi=0$时是$a$。$f$在无限的范围里不为零时，这个积分是反常�
 ::anchor{id="thm-fourier-properties"}
 **定理 1**　设$f$:term[绝对可积]{id="math.pde.absolutely-integrable"}，$x_0$、$\xi_0$、$\alpha$是实数，$\alpha\ne0$。（1）$f(x-x_0)$的:term[傅里叶变换]{id="math.pde.fourier-transform"}是$e^{-i\xi x_0}\hat f(\xi)$；（2）$e^{i\xi_0x}f(x)$的变换是$\hat f(\xi-\xi_0)$；（3）$f(\alpha x)$的变换是$\frac1{|\alpha|}\hat f\bigl(\frac\xi\alpha\bigr)$；（4）$f$取实数值时，$\hat f(-\xi)=\overline{\hat f(\xi)}$。
 
+:::proof
 **证明思路**：（1）（3）都是换元，要先在$[-R,R]$上换元，再令$R\to+\infty$：[换元积分法](lesson:math.calculus.substitution#thm-substitution-definite)（integration by substitution）只管有限区间上的连续函数；线性换元把$[-R,R]$的分割（partition）和黎曼和一一对应过去，$f$可积就成立。（1）令$y=x-x_0$，$e^{-i\xi(y+x_0)}=e^{-i\xi x_0}e^{-i\xi y}$，常数因子提到积分号外；（3）令$y=\alpha x$，$\alpha<0$时上下限对调，翻回来多一个负号，所以是$\frac1{|\alpha|}$。（2）（4）直接代：$e^{i\xi_0x}e^{-i\xi x}=e^{-i(\xi-\xi_0)x}$；$f$是实的，共轭可以移进积分号，而$\overline{e^{-i\xi x}}=e^{i\xi x}$。
+:::
 
 为什么有用：平移只让变换乘一个模为$1$的因子，各个频率的成分大小$|\hat f|$不变；乘$e^{i\xi_0x}$反过来让变换整体平移$\xi_0$。$0<\alpha<1$时$f(\alpha x)$把$f$横向拉宽为原来的$\frac1\alpha$倍，变换却缩窄为原来的$\alpha$、高度变为$\frac1\alpha$倍：函数越宽，变换越窄。$\alpha=-1$时$f$左右翻转，变换也左右翻转；（4）说实函数的变换只要看$\xi\ge0$的一半。
 
 ::anchor{id="thm-fourier-derivative"}
 **定理 2**　设$f$连续，除有限个点外可导、导数连续，并且$f$和$f'$都绝对可积，那么$f'$的变换是$i\xi\hat f(\xi)$。
 
+:::proof
 **证明思路**：在$[-R,R]$上分部积分（integration by parts；有不可导的点就在那里分段，$f$连续，分点处的项抵消），
 
 $$
@@ -86,6 +89,7 @@ $$
 $$
 
 $f$和$f'$都绝对可积保证$f(\pm R)\to0$（第 5 题），令$R\to+\infty$，边界项消失。
+:::
 
 为什么有用：对$x$求导变成乘$i\xi$；对$x$的:term[常系数线性常微分方程]{id="math.ode.ode"}（linear ordinary differential equation with constant coefficients）变成代数方程，:term[热方程]{id="math.pde.heat-equation"}（heat equation）对$x$作变换变成对$t$的常微分方程，[热核与无界区域上的热方程](lesson:math.pde.heat-kernel)一节就靠这一条。常微分方程的:term[拉普拉斯变换]{id="math.ode.laplace-transform"}（Laplace transform）也是一边平移、另一边乘指数（见[拉普拉斯变换](lesson:math.ode.laplace-transform#thm-laplace-shift)、[阶跃函数、冲激与卷积](lesson:math.ode.convolution-impulse#thm-second-shift)），可那里求导多出一项$-f(0)$；这里积分从$-\infty$起，两头都趋于$0$，没有这一项。边界情况：去掉「$f$连续」就不对，矩形除两个跳跃点外导数都是$0$，$i\xi\hat f(\xi)$却不是$0$。
 

@@ -35,7 +35,9 @@ status: reviewed
 ::anchor{id="thm-kirchhoff"}
 **定理（基尔霍夫公式，Kirchhoff's formula）**　设$\varphi$有连续的三阶偏导数（third-order partial derivative），$\psi$有连续的二阶偏导数（second-order partial derivative）。三维的:term[波动方程]{id="math.pde.wave-equation"}满足$u(\vb r,0)=\varphi(\vb r)$、$u_t(\vb r,0)=\psi(\vb r)$、在$t\ge0$时二阶偏导数连续的解恰好有一个，$t>0$时就是$u(\vb r,t)=\pdv{}{t}\bigl[tM_\varphi(\vb r,ct)\bigr]+tM_\psi(\vb r,ct)$。
 
+:::proof
 **证明思路**：固定$\vb r$，记$M(\rho,t)$为$u(\cdot,t)$在以$\vb r$为心、半径为$\rho$的球面上的平均。由散度定理（divergence theorem）可以证明，$\rho M$满足$(\rho M)_{tt}=c^2(\rho M)_{\rho\rho}$，$\rho\to0^+$时趋于$0$，开始时的值和速度是$\rho M_\varphi(\vb r,\rho)$、$\rho M_\psi(\vb r,\rho)$：正是[球面波与球对称的初值问题](lesson:math.pde.spherical-waves#thm-spherical-ivp)定理 2 里$w=ru$的问题。照那里用:term[达朗贝尔公式]{id="math.pde.dalembert-formula"}（d'Alembert's formula）求出$\rho M$，再令$\rho\to0^+$，$M\to u(\vb r,t)$，就得到上面的式子：解只能是它。完整的推导和验证见第 5 题；推导中要把求导移进球面上的积分，$u$的二阶偏导数连续，可以这样做（区间上的情形见[含参变量积分](lesson:math.analysis.parameter-integrals#thm-leibniz-rule)，球面上同理）。
+:::
 
 ### 惠更斯原理
 

@@ -41,30 +41,38 @@ $$S_N(x)=\frac1\pi\int_{-\pi}^{\pi}f(x+u)D_N(u)\dd u,\qquad D_N(u)=\frac12+\sum_
 ::anchor{id="thm-dirichlet"}
 **定理 1**　设$f$以$2\pi$为周期，在$[-\pi,\pi]$上分段光滑，则$f$的:term[傅里叶级数]{id="math.analysis.fourier-series"}在每一点$x$都:term[收敛]{id="math.analysis.convergent-series"}，和是$\frac{f(x^-)+f(x^+)}{2}$；在$f$连续的点，和就是$f(x)$。这叫作:term[狄利克雷定理]{id="math.analysis.dirichlet-theorem"}（Dirichlet's theorem）。
 
+:::proof
 **证明思路**：$D_N$是偶函数，$\frac1\pi\int_0^\pi D_N=\frac12$，所以
 
 $$S_N(x)-\frac{f(x^-)+f(x^+)}{2}=\frac1\pi\int_0^\pi\bigl[f(x+u)-f(x^+)\bigr]D_N(u)\dd u+\frac1\pi\int_0^\pi\bigl[f(x-u)-f(x^-)\bigr]D_N(u)\dd u.$$
 
 第一项里，令$g(u)=\frac{f(x+u)-f(x^+)}{2\sin\frac u2}$，它在$(0,\pi]$上有界、:term[可积]{id="math.analysis.riemann-integral"}：$u\to0^+$时它和差商$\frac{f(x+u)-f(x^+)}{u}$只差一个趋于$1$的因子。于是第一项是$\frac1\pi\int_0^\pi g(u)\sin\bigl(N+\frac12\bigr)u\dd u$，由下面的引理，它趋于$0$；第二项同理。
+:::
 
 ::anchor{id="thm-riemann-lebesgue"}
 **引理**　设$g$在$[a,b]$上可积，则$\lambda\to+\infty$时$\int_a^bg(u)\sin\lambda u\dd u\to0$，把$\sin$换成$\cos$也一样。这叫作:term[黎曼-勒贝格引理]{id="math.analysis.riemann-lebesgue-lemma"}（Riemann-Lebesgue lemma）。
 
+:::proof
 **证明思路**：$g$是常数$c$时，$\int_a^bc\sin\lambda u\dd u=\frac{c(\cos\lambda a-\cos\lambda b)}{\lambda}\to0$：$\lambda$大了，正负两半一波一波地抵消。阶梯函数（step function）是有限个常数拼成的，结论也成立；一般的可积函数在积分的意义下能用阶梯函数任意逼近（取一个:term[分割]{id="math.analysis.partition"}（partition）上的:term[下和]{id="math.analysis.lower-sum"}（lower sum）对应的阶梯函数），就推到了一般情形，见第 5 题。$g$有连续导数时，分部积分（integration by parts）直接给出$O\bigl(\frac1\lambda\bigr)$，见[傅里叶级数](lesson:math.analysis.fourier-series)第 5 题。
+:::
 
 ### 一致收敛与吉布斯现象
 
 ::anchor{id="thm-fourier-uniform"}
 **定理 2**　设$f$以$2\pi$为周期、:term[连续]{id="math.analysis.continuous-function"}，并且在$[-\pi,\pi]$上:term[分段光滑]{id="math.analysis.piecewise-smooth"}，则$f$的:term[傅里叶级数]{id="math.analysis.fourier-series"}在$\R$上:term[一致收敛]{id="math.analysis.uniform-convergence"}（uniform convergence）于$f$。
 
+:::proof
 **证明思路**：分部积分，并用$f(-\pi)=f(\pi)$，$f'$的:term[傅里叶系数]{id="math.analysis.fourier-coefficients"}（Fourier coefficients）是$nb_n$和$-na_n$。记$T_N$为$f'$的傅里叶级数的:term[部分和]{id="math.analysis.partial-sum"}，由正交性，$0\le\int_{-\pi}^{\pi}(f'-T_N)^2\dd x=\int_{-\pi}^{\pi}f'^2\dd x-\pi\sum_{n=1}^Nn^2(a_n^2+b_n^2)$，所以$\sum n^2(a_n^2+b_n^2)$:term[收敛]{id="math.analysis.convergent-series"}（这是:term[贝塞尔不等式]{id="math.analysis.bessel-inequality"}（Bessel's inequality），[贝塞尔不等式与帕塞瓦尔等式](lesson:math.analysis.parseval)会细讲）；又$|a_n|\le\frac12\bigl(n^2a_n^2+\frac{1}{n^2}\bigr)$，所以$\sum(|a_n|+|b_n|)$收敛。$|a_n\cos nx+b_n\sin nx|\le|a_n|+|b_n|$，由:term[魏尔斯特拉斯判别法]{id="math.analysis.weierstrass-m-test"}（Weierstrass M-test，见[函数项级数与魏尔斯特拉斯判别法](lesson:math.analysis.function-series#thm-weierstrass-m-test)），:term[级数]{id="math.analysis.series"}（series）一致收敛，由定理 1，和就是$f$。
+:::
 
 反过来，$f$有跳跃时，级数不可能一致收敛：部分和都是连续函数，一致收敛的连续函数列，极限也连续（[一致收敛与极限交换](lesson:math.analysis.uniform-limit-theorems#thm-uniform-limit-continuous)的定理 1）。跳跃附近发生的事，就是下面的现象。
 
 ::anchor{id="def-gibbs"}
 方波$f(x)=-1$（$-\pi<x<0$）、$f(x)=1$（$0<x<\pi$）的部分和$S_N(x)=\frac4\pi\sum_{k=1}^N\frac{\sin(2k-1)x}{2k-1}$，在$x=\frac{\pi}{2N}$处取得$(0,\pi)$里的第一个极大值。$N\to\infty$时这个极大值趋于$\frac2\pi\int_0^\pi\frac{\sin t}{t}\dd t\approx1.1790$，比$f$的值$1$高出跳跃高度$2$的约$9\%$。部分和在跳跃旁边冲过头、冲过头的幅度不随$N$减小，这叫作:term[吉布斯现象]{id="math.analysis.gibbs-phenomenon"}（Gibbs phenomenon）。
 
+:::proof
 **证明思路**：$S_N'(x)=\frac4\pi\sum_{k=1}^N\cos(2k-1)x=\frac{2\sin2Nx}{\pi\sin x}$，它在$(0,\pi)$里的第一个零点是$\frac{\pi}{2N}$。代进去，$S_N\bigl(\frac{\pi}{2N}\bigr)=\frac2\pi\sum_{k=1}^N\frac{\pi}{N}\cdot\frac{\sin t_k}{t_k}$，$t_k=\frac{(2k-1)\pi}{2N}$，这是$\frac{\sin t}{t}$在$[0,\pi]$上的黎曼和（Riemann sum），趋于那个积分。
+:::
 
 为什么要单独起名：它说明:term[逐点收敛]{id="math.analysis.pointwise-convergence"}（pointwise convergence）和一致收敛的差别在画面上就看得见：尖峰的位置$\frac{\pi}{2N}$越来越靠近跳跃点，高度却不降。边界情况：$f$连续并且分段光滑时（如$|x|$）没有吉布斯现象，定理 2 保证了一致收敛。
 

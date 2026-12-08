@@ -46,6 +46,7 @@ status: reviewed
 
 由此，有:term[子列]{id="math.analysis.subsequence"}（subsequence）:term[收敛]{id="math.analysis.convergent-sequence"}于$L^*$，并且每个收敛的子列，:term[极限]{id="math.analysis.sequence-limit"}都不超过$L^*$。所以$L^*$是所有子列极限里最大的一个。对称地，:term[下极限]{id="math.analysis.limit-inferior"}是最小的子列极限。
 
+:::proof
 **证明**：(1) 由$M_n\to L^*$，有$N$使$M_N<L^*+\varepsilon$。对$k\ge N$，$a_k\le M_N<L^*+\varepsilon$，所以大于$L^*+\varepsilon$的项只可能在前$N-1$项里。
 
 (2) 单调递减的$\{M_n\}$收敛于它的项的:term[下确界]{id="math.analysis.infimum"}，所以每个$M_n\ge L^*>L^*-\varepsilon$。于是$L^*-\varepsilon$不是$\{a_k:k\ge n\}$的:term[上界]{id="math.analysis.upper-bound"}（upper bound），有$k\ge n$使$a_k>L^*-\varepsilon$。$n$可以任意大，所以这样的项有无穷多个。
@@ -53,6 +54,7 @@ status: reviewed
 再造收敛于$L^*$的子列。由 (1)、(2)，对每个正整数$j$，落在$\bigl(L^*-\frac1j,\ L^*+\frac1j\bigr]$里的项有无穷多个。依次取$n_1<n_2<\cdots$，使$a_{n_j}$落在第$j$个区间里，则$|a_{n_j}-L^*|\le\frac1j$，由:term[夹逼定理]{id="math.analysis.squeeze-theorem"}（squeeze theorem），$a_{n_j}\to L^*$。
 
 最后，设子列$a_{n_k}\to L'$。由$a_{n_k}\le M_{n_k}$，而$\{M_{n_k}\}$是$\{M_n\}$的子列，趋于$L^*$，由:term[保不等式性]{id="math.analysis.order-limit-theorem"}得$L'\le L^*$。
+:::
 
 为什么要两种看法：尾巴:term[上确界]{id="math.analysis.supremum"}的定义保证:term[上极限]{id="math.analysis.limit-superior"}总存在，也好算；子列的看法说明它是数列能无穷多次靠近的最高处。证明「$\limsup_{n\to\infty}a_n\le q$」一类的结论时，最常用的是 (1)：从某一项起，所有的项都不超过$L^*+\varepsilon$。
 
@@ -61,7 +63,9 @@ status: reviewed
 ::anchor{id="thm-limsup-convergence"}
 **定理 2**　:term[有界数列]{id="math.analysis.bounded-sequence"}$\{a_n\}$:term[收敛]{id="math.analysis.convergent-sequence"}，当且仅当$\limsup_{n\to\infty}a_n=\liminf_{n\to\infty}a_n$；这时$\lim_{n\to\infty}a_n$就等于这个公共值。
 
+:::proof
 **证明**：若$a_n\to L$，由[子列与致密性定理](lesson:math.analysis.subsequences)的定理 1，每个:term[子列]{id="math.analysis.subsequence"}都收敛于$L$；由定理 1，:term[上极限]{id="math.analysis.limit-superior"}和:term[下极限]{id="math.analysis.limit-inferior"}都是某个子列的:term[极限]{id="math.analysis.sequence-limit"}，所以都等于$L$。反过来，若两者都等于$L$，由$m_n\le a_n\le M_n$和:term[夹逼定理]{id="math.analysis.squeeze-theorem"}，$a_n\to L$。
+:::
 
 $M_n-m_n$是第$n$项起所有项占据的范围的长度。定理 2 说的是：数列收敛，当且仅当这个长度趋于$0$。上极限减下极限，衡量的是数列最终来回摆动的幅度。
 

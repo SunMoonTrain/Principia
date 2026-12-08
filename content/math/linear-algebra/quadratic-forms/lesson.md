@@ -27,14 +27,18 @@ $n$个变量的二次齐次多项式$Q(\vb x)=\sum_{i,j}a_{ij}x_ix_j$叫作:term
 ::anchor{id="thm-polarization"}
 **极化恒等式（polarization identity）**　对称矩阵$A$满足$\vb x\T A\vb y=\frac14\bigl[(\vb x+\vb y)\T A(\vb x+\vb y)-(\vb x-\vb y)\T A(\vb x-\vb y)\bigr]$。所以对称矩阵由它的二次型完全决定：两个对称矩阵的二次型处处相等，它们就相等。
 
+:::proof
 **证明思路**：展开两项，$\vb x\T A\vb x$、$\vb y\T A\vb y$相消，剩下$2\vb x\T A\vb y+2\vb y\T A\vb x$；$A$对称时$\vb y\T A\vb x=(\vb y\T A\vb x)\T=\vb x\T A\vb y$，所以是$4\vb x\T A\vb y$。二次型处处相等，由这个等式$\vb x\T A\vb y$也处处相等，取$\vb x=\vb e_i$、$\vb y=\vb e_j$就得到每个元素相等。[内积空间](lesson:math.linear-algebra.inner-product-spaces)第 5 题是同一个等式。
+:::
 
 ### 主轴变换
 
 ::anchor{id="thm-principal-axes"}
 **主轴定理（principal axis theorem）**　设$A$是:term[实对称矩阵]{id="math.linear-algebra.symmetric-matrix"}，由:term[谱定理]{id="math.linear-algebra.spectral-theorem"}（spectral theorem），$A=QDQ\T$，$Q$是:term[正交矩阵]{id="math.linear-algebra.orthogonal-matrix"}（orthogonal matrix），$D$的对角元（diagonal entries）是:term[特征值]{id="math.linear-algebra.eigenvalue"}（eigenvalue）$\lambda_1,\dots,\lambda_n$。令$\vb x=Q\vb y$，则$\vb x\T A\vb x=\lambda_1y_1^2+\dots+\lambda_ny_n^2$。$Q$的各列叫作这个:term[二次型]{id="math.linear-algebra.quadratic-form"}的主轴（principal axes）。
 
+:::proof
 **证明思路**：$\vb x\T A\vb x=\vb y\T Q\T AQ\vb y=\vb y\T D\vb y$，$D$是:term[对角矩阵]{id="math.linear-algebra.diagonal-matrix"}，没有交叉项。
+:::
 
 主轴是互相垂直的:term[单位特征向量]{id="math.linear-algebra.eigenvector"}（eigenvector），$y_1,\dots,y_n$是沿主轴的坐标。$\vb x=Q\vb y$是:term[正交变换]{id="math.linear-algebra.orthogonal-transformation"}（orthogonal transformation），不改变:term[长度]{id="math.linear-algebra.length"}（length）和:term[夹角]{id="math.linear-algebra.angle"}（angle），所以$Q(\vb x)=1$这样的曲线、曲面只是转了个方向，形状不变：两个变量时，两个特征值同正是椭圆，一正一负是双曲线（几何图像）。
 
@@ -48,7 +52,9 @@ $n$个变量的二次齐次多项式$Q(\vb x)=\sum_{i,j}a_{ij}x_ix_j$叫作:term
 ::anchor{id="thm-positive-definite-eigen"}
 **用:term[特征值]{id="math.linear-algebra.eigenvalue"}判断**　对称矩阵$A$正定，当且仅当它的特征值都是正数。
 
+:::proof
 **证明思路**：由主轴定理，$\vb x\T A\vb x=\lambda_1y_1^2+\dots+\lambda_ny_n^2$，$\vb x\ne\vb 0$当且仅当$\vb y=Q\T\vb x\ne\vb 0$。各$\lambda_i>0$时它对$\vb y\ne\vb 0$为正；若某个$\lambda_i\le0$，取$\vb y=\vb e_i$，值为$\lambda_i\le0$。
+:::
 
 二阶时不用求特征值：$\begin{pmatrix}a&b\\b&c\end{pmatrix}$的两个特征值之和是$a+c$、积是$ac-b^2$，都为正当且仅当$a>0$、$ac-b^2>0$（第 6 题）。$n$阶时也有类似的判别法：左上角$1$阶、$2$阶、……、$n$阶子矩阵的:term[行列式]{id="math.linear-algebra.determinant"}（determinant）都为正，这里不证。
 
@@ -59,7 +65,9 @@ $n$个变量的二次齐次多项式$Q(\vb x)=\sum_{i,j}a_{ij}x_ix_j$叫作:term
 ::anchor{id="thm-inertia"}
 **:term[惯性定理]{id="math.linear-algebra.law-of-inertia"}（Sylvester's law of inertia）**　设$A$是:term[实对称矩阵]{id="math.linear-algebra.symmetric-matrix"}。无论用怎样的可逆线性换元$\vb x=P\vb y$把$\vb x\T A\vb x$化成$d_1y_1^2+\dots+d_ny_n^2$，正系数的个数$p$、负系数的个数$q$都不变，分别等于$A$的正特征值、负特征值的个数（按:term[代数重数]{id="math.linear-algebra.algebraic-multiplicity"}（algebraic multiplicity）算）。$p$、$q$叫作:term[二次型]{id="math.linear-algebra.quadratic-form"}的正惯性指数（positive index of inertia）、负惯性指数（negative index of inertia），$p-q$叫作符号差（signature）。
 
+:::proof
 **证明思路**：设两种化法的正系数个数$p>p'$。取第一种化法里系数为正的$p$个方向，它们:term[生成]{id="math.linear-algebra.span"}（span）的:term[子空间]{id="math.linear-algebra.subspace"}$U$里，非零向量的值都为正；取第二种化法里系数不为正的$n-p'$个方向，生成的子空间$W$里，值都不为正。$U$、$W$的:term[基]{id="math.linear-algebra.basis"}（basis）合起来有$p+n-p'>n$个向量，必:term[线性相关]{id="math.linear-algebra.linearly-dependent"}（linearly dependent），把相关关系两边整理，就得到一个同时在$U$、$W$里的非零向量，它的值既为正又不为正，矛盾；$q$同理。
+:::
 
 物理里说的号差（signature），常指符号的排列本身，和数学里的符号差不是一回事，例如[四维矢量与闵可夫斯基度规](lesson:physics.special-relativity.four-vectors)里的$(+,-,-,-)$。惯性定理保证，无论怎样线性换元，:term[时空间隔]{id="physics.special-relativity.spacetime-interval"}（spacetime interval）里正项、负项的个数都是一个、三个。
 

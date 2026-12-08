@@ -22,6 +22,7 @@ status: reviewed
 ::anchor{id="thm-cauchy-type"}
 **定理**　设$C_r$是圆周$|\zeta-a|=r$，$\varphi$在$C_r$上连续，$n$是正整数。令$F_n(z)=\oint_{C_r}\frac{\varphi(\zeta)}{(\zeta-z)^n}\,\dd\zeta$，则$F_n$在:term[开圆盘]{id="math.complex-analysis.open-disc"}（open disc）$|z-a|<r$上:term[全纯]{id="math.complex-analysis.holomorphic-function"}，并且$F_n'=nF_{n+1}$。这样的积分叫作柯西型积分（Cauchy-type integral）。
 
+:::proof
 **证明**：固定$z$，记$\delta=r-|z-a|$，则$C_r$上的$\zeta$满足$|\zeta-z|\ge\delta$。取$0<|h|<\frac\delta2$，则$|\zeta-z-h|>\frac\delta2$。记$A=\zeta-z$、$B=\zeta-z-h$，$A-B=h$。对正整数$m$，由$A^m-B^m=(A-B)\sum_{j=0}^{m-1}A^{m-1-j}B^j$，
 
 $$
@@ -41,6 +42,7 @@ $$
 $$
 
 $h\to0$时趋于$0$，所以$F_n'(z)=nF_{n+1}(z)$。
+:::
 
 为什么想到这么做：求导就是让$h\to0$，难处在把极限搬进积分号里。被积函数里只有$\frac1{(\zeta-z)^n}$含$z$，而$\zeta$在圆周上、$z$在圆内，两者的距离至少是$\delta$，所以差商和它的极限之差能对所有$\zeta$统一地用$K|h|$控制，ML 不等式再把这个界带到积分上。
 
@@ -51,7 +53,9 @@ $h\to0$时趋于$0$，所以$F_n'(z)=nF_{n+1}(z)$。
 ::anchor{id="thm-higher-derivatives"}
 **定理（:term[高阶导数公式]{id="math.complex-analysis.higher-derivative-formula"}）**　设$f$在以$a$为圆心、半径为$R$的:term[开圆盘]{id="math.complex-analysis.open-disc"}$\Delta$上:term[全纯]{id="math.complex-analysis.holomorphic-function"}，$0<r<R$，$C_r$是圆周$|\zeta-a|=r$，取逆时针方向。则$f$在$\Delta$上无穷次:term[复可导]{id="math.complex-analysis.complex-derivative"}，并且对满足$|z-a|<r$的$z$和每个正整数$n$，$f^{(n)}(z)=\frac{n!}{2\pi i}\oint_{C_r}\frac{f(\zeta)}{(\zeta-z)^{n+1}}\,\dd\zeta$。
 
+:::proof
 **证明**：由:term[柯西积分公式]{id="math.complex-analysis.cauchy-integral-formula"}（Cauchy's integral formula），$|z-a|<r$时$f(z)=\frac1{2\pi i}F_1(z)$，这里$\varphi$取$f$在$C_r$上的值。由上面的定理，$F_1'=F_2$，$F_2'=2F_3$，……，一步步得$F_1^{(n)}=n!\,F_{n+1}$，所以在$|z-a|<r$里$f$无穷次复可导，$f^{(n)}=\frac{n!}{2\pi i}F_{n+1}$。$\Delta$里每一点$z$都满足$|z-a|<R$，取$r$在$|z-a|$和$R$之间，$z$就在$C_r$里面，所以$f$在整个$\Delta$上无穷次复可导。
+:::
 
 为什么有用：它把全纯函数的各阶导数写成圆周上的积分，反过来可以用来算积分：$\oint_{C_r}\frac{f(\zeta)}{(\zeta-z)^{n+1}}\dd\zeta=\frac{2\pi i}{n!}f^{(n)}(z)$（例 1）；[刘维尔定理与代数基本定理](lesson:math.complex-analysis.liouville)一节还要用它估计导数的大小。把$n=0$代进去（$0!=1$），就是柯西积分公式。边界情况：公式要$z$在圆内；$z$在圆周外面时，被积函数在开圆盘$|\zeta-a|<\min\{|z-a|,R\}$上全纯，右边的积分是$0$。
 
@@ -60,7 +64,9 @@ $h\to0$时趋于$0$，所以$F_n'(z)=nF_{n+1}(z)$。
 ::anchor{id="thm-derivative-continuous"}
 **定理**　设$f$在:term[开集]{id="math.complex-analysis.open-set"}（open set）$D$上:term[全纯]{id="math.complex-analysis.holomorphic-function"}。则$f$在$D$上无穷次可导，每一阶导数都在$D$上全纯，特别地$f'$连续。
 
+:::proof
 **证明**：$D$里每一点$z_0$都是某个含在$D$里的:term[开圆盘]{id="math.complex-analysis.open-disc"}的圆心，对这个圆盘用上面的定理（$a$取$z_0$），$f$在$z_0$附近无穷次:term[复可导]{id="math.complex-analysis.complex-derivative"}。所以每一阶导数$f^{(n)}$在$D$上处处复可导，即全纯；复可导的函数是连续的，所以$f^{(n)}$连续。
+:::
 
 为什么有用：:term[柯西积分定理]{id="math.complex-analysis.cauchy-theorem"}、[变形积分路径](lesson:math.complex-analysis.cauchy-theorem#thm-deformation)和[柯西积分公式](lesson:math.complex-analysis.cauchy-integral-formula#thm-cauchy-formula-curve)一节换成一般闭曲线的定理，都假设了$f'$连续，现在这个条件自动满足，可以删掉：$f$在包含分段光滑的简单闭曲线$C$和它围成的部分的开集上全纯，就有$\oint_Cf\,\dd z=0$。这兑现了[柯西积分定理](lesson:math.complex-analysis.cauchy-theorem)一节「导数自动连续」的说法。边界情况：实函数没有这个性质，$x|x|$在$\R$上可导，导数$2|x|$连续，却在$0$处不可导。
 
@@ -69,7 +75,9 @@ $h\to0$时趋于$0$，所以$F_n'(z)=nF_{n+1}(z)$。
 ::anchor{id="thm-morera"}
 **定理（:term[莫雷拉定理]{id="math.complex-analysis.morera-theorem"}，Morera's theorem）**　设$f$在:term[开集]{id="math.complex-analysis.open-set"}$D$上连续，并且对每个连同内部都在$D$里的三角形$T$，$\oint_{\partial T}f\,\dd z=0$。则$f$在$D$上:term[全纯]{id="math.complex-analysis.holomorphic-function"}。
 
+:::proof
 **证明**：任取$z_0\in D$，再取以$z_0$为圆心、含在$D$里的:term[开圆盘]{id="math.complex-analysis.open-disc"}$\Delta$。由[圆盘里的原函数](lesson:math.complex-analysis.goursat#thm-disc-antiderivative)，$F(z)=\int_{[z_0,z]}f(\zeta)\,\dd\zeta$在$\Delta$上全纯，$F'=f$。由上面的定理，$F$的导数$f$在$\Delta$上也全纯，特别地在$z_0$处:term[复可导]{id="math.complex-analysis.complex-derivative"}。
+:::
 
 为什么有用：它是:term[古尔萨定理]{id="math.complex-analysis.goursat-theorem"}（Goursat's theorem）倒过来的说法，不用求导，只看积分就能判断函数全纯。和[允许一个例外点](lesson:math.complex-analysis.goursat#thm-goursat-point)的定理合起来：$f$在开集$D$上连续、除一点外全纯，就在整个$D$上全纯，那个点其实并不例外（例 2）。边界情况：连续不能去掉：$z\ne0$时$f(z)=0$、$f(0)=1$，沿每个三角形的积分都是$0$（被积函数至多在一点不为$0$），可$f$在$0$处不连续，当然不全纯。
 

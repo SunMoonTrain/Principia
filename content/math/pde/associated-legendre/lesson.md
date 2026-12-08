@@ -77,7 +77,9 @@ $$
 ::anchor{id="thm-associated-solution"}
 **定理 1**　设$m$是非负整数，$\lambda$是实数。连带勒让德方程有在$x=\pm1$附近都有界、不恒为零的解，当且仅当$\lambda=l(l+1)$，$l=m,m+1,m+2,\dots$；这时这样的解都是$P_l^m$的非零常数倍。
 
+:::proof
 **证明思路**：$P_l^m$是解，上面已经得到，它有界；$m=0$就是[球坐标下的分离变量与勒让德多项式](lesson:math.pde.legendre-polynomials#thm-legendre-bounded)的定理 1。反过来，设$m\ge1$，照那里把偶次、奇次部分分开：设$v$是只含偶次或奇次项的幂级数（power series）$\sum a_kx^k$，递推公式（recurrence relation）是$a_{k+2}=\frac{(k+m)(k+m+1)-\lambda}{(k+1)(k+2)}a_k$，在$k$次截断就要$\lambda=l(l+1)$，$l=k+m\ge m$，得到的是$P_l^{(m)}$的倍数，两部分至多截断一个。不截断时，$k$很大以后$\frac{a_{k+2}}{a_k}$约是$\frac{k+2m}{k+2}$，和$(1-x^2)^{-m}$的系数增长得一样快，$x\to1$时$v$像$(1-x)^{-m}$，乘上$(1-x^2)^{m/2}$，$y$仍无界。第 5 题换一个办法，给出完整的证明。
+:::
 
 ### 分离变量得到的解
 
@@ -98,6 +100,7 @@ $$
 ::anchor{id="thm-associated-orthogonality"}
 **定理 2**　设$m$是非负整数，$l$、$k$是不小于$m$的整数。$l\ne k$时$\int_{-1}^1P_l^m(x)P_k^m(x)\,\dd x=0$；$\int_{-1}^1P_l^m(x)^2\,\dd x=\frac2{2l+1}\,\frac{(l+m)!}{(l-m)!}$。
 
+:::proof
 **证明**：记$f=P_l^m$、$g=P_k^m$。两个方程交叉相乘、相减，含$\frac{m^2}{1-x^2}$的项抵消：
 
 $$
@@ -105,6 +108,7 @@ $$
 $$
 
 $f$、$g$各是$(1-x^2)^{m/2}$乘多项式，方括号里就是$(1-x^2)^{m+1}$乘多项式，在两端为零，所以从$-1$到$1$积分，左边是$0$，而$k(k+1)\ne l(l+1)$。第二个式子见第 6 题。
+:::
 
 所以$m$固定、$h=\sum c_lP_l^m$是有限和时，$c_l=\frac{2l+1}2\,\frac{(l-m)!}{(l+m)!}\int_{-1}^1h(x)P_l^m(x)\,\dd x$；$m$不同的，靠$e^{im\varphi}$在一圈上的正交（orthogonal）分开。球面上一般的函数怎样展开，见[球谐函数](lesson:math.pde.spherical-harmonics)。
 

@@ -43,6 +43,7 @@ status: reviewed
 ::anchor{id="thm-derivative-rules"}
 **定理**　设$f$、$g$在$z_0$处:term[复可导]{id="math.complex-analysis.complex-derivative"}。则$(f\pm g)'=f'\pm g'$，$(fg)'=f'g+fg'$，$g(z_0)\ne0$时$\bigl(\frac fg\bigr)'=\frac{f'g-fg'}{g^2}$，等式左边的函数都在$z_0$处复可导。若$F$在$f(z_0)$处复可导，则$(F\circ f)'(z_0)=F'(f(z_0))f'(z_0)$；若实变量的:term[复值函数]{id="math.complex-analysis.complex-valued-function"}（complex-valued function）$z(t)$在$t_0$处可导，$f$在$z(t_0)$处复可导，则$f(z(t))$在$t_0$处的导数是$f'(z(t_0))z'(t_0)$。
 
+:::proof
 **证明**：先看复可导推出连续：$f(z_0+h)-f(z_0)=h\cdot\frac{f(z_0+h)-f(z_0)}h\to0\cdot f'(z_0)=0$；和、积、商的法则，证明和一元实函数的一字不差，只用到极限的四则运算和这个连续性。复合的法则：记$w_0=f(z_0)$，令$w\ne w_0$时$\varphi(w)=\frac{F(w)-F(w_0)}{w-w_0}$，$\varphi(w_0)=F'(w_0)$，则$\varphi$在$w_0$处连续，并且对一切$w$都有$F(w)-F(w_0)=\varphi(w)(w-w_0)$。取$w=f(z_0+h)$，除以$h$，
 
 $$
@@ -50,6 +51,7 @@ $$
 $$
 
 令$h\to0$，右边趋于$F'(w_0)f'(z_0)$。沿曲线的法则同理，把$h$换成实数$t-t_0$，把$f(z_0+h)$换成$f(z(t))$。
+:::
 
 为什么有用：于是多项式、分式在有定义的地方都复可导，求导公式和实数时一样，例如$\bigl(\frac1z\bigr)'=-\frac1{z^2}$（例 1）。沿曲线的法则，以后用:term[原函数]{id="math.complex-analysis.antiderivative"}（antiderivative）算:term[复积分]{id="math.complex-analysis.contour-integral"}（contour integral）、看:term[映射]{id="math.logic-sets.map"}（map）是否保持角度时都要用。边界情况：$e^z$、$\sin z$也复可导，可它们不是由$z$做有限次加减乘除得来的，这些法则管不到，要等[柯西-黎曼方程与全纯函数](lesson:math.complex-analysis.holomorphic)一节。
 
@@ -58,7 +60,9 @@ $$
 ::anchor{id="thm-local-linear"}
 **定理**　$f$在$z_0$处:term[复可导]{id="math.complex-analysis.complex-derivative"}，当且仅当有:term[复数]{id="math.complex-analysis.complex-number"}$A$，使$f(z_0+h)=f(z_0)+Ah+\varepsilon(h)h$，其中$h\to0$时$\varepsilon(h)\to0$；这时$A=f'(z_0)$。
 
+:::proof
 **证明**：复可导时，取$\varepsilon(h)=\frac{f(z_0+h)-f(z_0)}h-f'(z_0)$即可。反过来，有这样的$A$时，差商等于$A+\varepsilon(h)$，趋于$A$。
+:::
 
 为什么有用：它说$z_0$附近$f$近似于$h\mapsto f(z_0)+f'(z_0)h$，而乘以复数$f'(z_0)$就是转$\arg f'(z_0)$角、伸缩为$|f'(z_0)|$倍，见[乘法是旋转加伸缩](lesson:math.complex-analysis.complex-numbers#thm-multiplication)。所以$f'(z_0)\ne0$时，$z_0$附近很小的正方形被$f$变成近似的正方形，只是转了一个角、放大了一个倍数。这比二元函数的可微（differentiable）强得多：可微只要求有线性的近似，它可以把正方形变成随便什么平行四边形，复可导要求这个线性近似恰好是旋转加伸缩。边界情况：$f'(z_0)=0$时线性部分消失，$z^2$在$0$处把从$0$出发的两条射线的夹角加倍，这时的样子由更高次的项决定。
 

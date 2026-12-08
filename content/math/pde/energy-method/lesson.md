@@ -29,6 +29,7 @@ status: reviewed
 ::anchor{id="thm-string-energy"}
 **定理 1**　设$u$在$0\le x\le L$、$t\ge0$上二阶偏导数（second-order partial derivative）连续，满足:term[波动方程]{id="math.pde.wave-equation"}（wave equation）$u_{tt}=c^2u_{xx}$和$u(0,t)=u(L,t)=0$，则对一切$t\ge0$，弦的能量$E(t)=E(0)$。
 
+:::proof
 **证明**：像推机械能守恒那样，方程两边乘速度$u_t$。由乘积法则（product rule）和施瓦茨定理（Schwarz's theorem，$u_{xt}=u_{tx}$），
 
 $$
@@ -42,6 +43,7 @@ E(t_1)-E(0)=c^2\int_0^{t_1}\bigl[u_tu_x\bigr]_{x=0}^{x=L}\dd t .
 $$
 
 两端$u$恒为$0$，所以那里$u_t=0$，右边是$0$。
+:::
 
 $-c^2u_tu_x$乘上线密度，就是:term[能流]{id="physics.oscillations-waves.energy-flux"}（energy flux）：能量的变化等于从两端净流进来的，[波的能量与能流](lesson:physics.oscillations-waves.wave-energy#thm-energy-continuity)、[场的拉格朗日表述](lesson:physics.analytical-mechanics.field-lagrangian#thm-energy-continuity)里是同一个等式。边界情况：端点被外力来回推动时，右边一般不为零，乘上线密度就是外力做的功。
 
@@ -50,7 +52,9 @@ $-c^2u_tu_x$乘上线密度，就是:term[能流]{id="physics.oscillations-waves
 ::anchor{id="thm-wave-unique"}
 **定理 2**　对:term[初边值问题]{id="math.pde.initial-boundary-value-problem"}（initial-boundary value problem）$u_{tt}=c^2u_{xx}+f$，给定$f$、两端的$u(0,t)$、$u(L,t)$和初始条件（initial condition）$u(x,0)$、$u_t(x,0)$，在$0\le x\le L$、$t\ge0$上二阶偏导数连续的解至多一个。
 
+:::proof
 **证明**：设$u_1$、$u_2$都是这样的解。由:term[叠加原理]{id="math.pde.superposition-principle"}（superposition principle），$w=u_1-u_2$满足$w_{tt}=c^2w_{xx}$，两端恒为$0$，$w(x,0)=w_t(x,0)=0$；于是$w_x(x,0)=0$，$w$的能量$E(0)=0$。由定理 1，$E(t)=0$，所以$w_t$、$w_x$处处为零，$w$是常数；它在端点是$0$，所以$w=0$。
+:::
 
 不写出解，就知道只有一个：[弦振动与简正模](lesson:math.pde.string-modes#thm-string-series)的定理给出的:term[级数]{id="math.calculus.series"}，就是唯一的解（$t<0$时看$u(x,-t)$）。振子也这样证（[简谐运动](lesson:physics.oscillations-waves.simple-harmonic-motion#thm-shm-solution)），静电学的版本是[唯一性定理与镜像法](lesson:physics.electromagnetism.images-uniqueness)第 6 题。边界情况：少了右端的条件就不行，$0\le t\le\frac Lc$时，$u=\max(0,x+ct-L)^3$（从右端送进来的波）的二阶偏导数连续，满足$u_{tt}=c^2u_{xx}$、$u(0,t)=0$，初值和$u=0$一样是零。
 
@@ -59,11 +63,13 @@ $-c^2u_tu_x$乘上线密度，就是:term[能流]{id="physics.oscillations-waves
 ::anchor{id="thm-wave-estimate"}
 **定理 3**　设$u_1$、$u_2$是定理 2 里那样光滑的解，$f$和两端的值都相同，初位移、初速度是$\varphi_i$、$\psi_i$（$i=1,2$）。若在$[0,L]$上$|\varphi_1'-\varphi_2'|\le\delta$、$|\psi_1-\psi_2|\le\delta$，则对$0\le x\le L$和一切$t\ge0$，$|u_1-u_2|\le\frac{L\sqrt{1+c^2}}c\,\delta$。
 
+:::proof
 **证明**：$w=u_1-u_2$满足定理 1 的条件，$E(t)=E(0)\le\frac12L(1+c^2)\delta^2$。固定$t$，$w$在$x=0$处为$0$，所以$|w(x,t)|=\Bigl|\int_0^xw_x(s,t)\dd s\Bigr|\le\int_0^L|w_x|\dd x$，右边记作$Lm$。展开$\int_0^L(|w_x|-m)^2\dd x\ge0$，得$Lm^2\le\int_0^Lw_x^2\dd x\le\frac{2E(t)}{c^2}$，于是
 
 $$
 |w|\le Lm\le\frac1c\sqrt{2L\,E(t)}=\frac1c\sqrt{2L\,E(0)}\le\frac{L\sqrt{1+c^2}}c\,\delta .
 $$
+:::
 
 和[适定性](lesson:math.pde.well-posedness#thm-wave-continuous)里整条直线上的$(1+t)\delta$比，这里量$\varphi$的差用的是导数（能量里只有导数）；界对一切时间都一样，是因为两端把弦拉住了，那里初速度的误差却随时间累积。
 
@@ -74,6 +80,7 @@ $$
 ::anchor{id="thm-heat-decay"}
 **定理 4**　设$w$在$0\le x\le L$、$t\ge0$上连续，$w_t$、$w_x$、$w_{xx}$在$0\le x\le L$、$t>0$上连续，$w_t=Dw_{xx}$（$D>0$），$t>0$时，每一端始终$w=0$或者始终$w_x=0$，则$I(t)=\frac12\int_0^Lw^2\dd x$不增。所以:term[初边值问题]{id="math.pde.initial-boundary-value-problem"}$u_t=Du_{xx}+f$，给定$f$和初值、每一端给定$u$或$u_x$时，这样光滑的解至多一个；初值是$\varphi_1$、$\varphi_2$、其余相同的两个解，对一切$t\ge0$满足$\int_0^L(u_1-u_2)^2\dd x\le\int_0^L(\varphi_1-\varphi_2)^2\dd x$。
 
+:::proof
 **证明**：$t>0$时，由$(ww_x)_x=w_x^2+ww_{xx}$，$\bigl(\frac12w^2\bigr)_t=ww_t=Dww_{xx}=D(ww_x)_x-Dw_x^2$。在$[0,L]\times[t_0,t_1]$（$0<t_0<t_1$）上积分，端点处$ww_x=0$，
 
 $$
@@ -81,6 +88,7 @@ I(t_1)-I(t_0)=-D\int_{t_0}^{t_1}\!\int_0^Lw_x^2\,\dd x\,\dd t\le0 .
 $$
 
 $w$连续，$I$在$t\ge0$上也连续（[含参变量积分](lesson:math.analysis.parameter-integrals#thm-parameter-continuous)的定理 1），令$t_0\to0$，得$I(t_1)\le I(0)$。用到两个解之差上，就是最后的不等式；初值相同时$I(0)=0$，差恒为$0$。
+:::
 
 这里用差的平方的积分量改动；改看处处相差多少，见第 7 题。
 

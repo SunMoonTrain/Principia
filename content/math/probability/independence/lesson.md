@@ -31,6 +31,7 @@ status: reviewed
 ::anchor{id="thm-independent-complement"}
 **定理**　设事件$A$与$B$独立，则把其中一个或两个换成:term[对立事件]{id="math.probability.complementary-event"}（complementary event），仍然独立：$A$与$B^{\mathrm c}$、$A^{\mathrm c}$与$B$、$A^{\mathrm c}$与$B^{\mathrm c}$都独立。
 
+:::proof
 **证明**：$A$由互斥的${A\cap B}$和${A\cap B^{\mathrm c}}$并成，由:term[有限可加性]{id="math.probability.finite-additivity"}（finite additivity），${P(A\cap B^{\mathrm c})}=P(A)-{P(A\cap B)}$；再用独立和[概率的公理](lesson:math.probability.probability-axioms#thm-complement)定理 3，
 
 $$
@@ -38,6 +39,7 @@ P(A\cap B^{\mathrm c})=P(A)-P(A)P(B)=P(A)\bigl(1-P(B)\bigr)=P(A)P(B^{\mathrm c})
 $$
 
 即$A$与$B^{\mathrm c}$独立。对调$A$、$B$的角色，得$A^{\mathrm c}$与$B$独立；对$A^{\mathrm c}$与$B$再用一次，得$A^{\mathrm c}$与$B^{\mathrm c}$独立。
+:::
 
 独立常常不是算出来的，而是建模型时认定的。两颗骰子互不影响（偏微分方程[卷积与卷积定理](lesson:math.pde.convolution)第 8 题第 3 级提示用的就是这句话），就认定只和红骰子有关的事件与只和蓝骰子有关的事件独立；规定$36$个样本点等可能，已经含着这个认定：每个$\{(i,j)\}$的概率$\frac1{36}$，正是「红骰子是$i$点」的概率乘「蓝骰子是$j$点」的概率。认定得对不对，要讲道理，也要拿:term[频率]{id="math.probability.relative-frequency"}（relative frequency）去检验。
 
@@ -58,7 +60,9 @@ $$
 ::anchor{id="thm-mutual-complement"}
 **定理**　设事件$A_1,A_2,\dots,A_n$相互独立，把其中任意几个换成各自的:term[对立事件]{id="math.probability.complementary-event"}，得到的$n$个事件仍相互独立。
 
+:::proof
 **证明**：一次换一个，反复换就行。把$A_1$换成$A_1^{\mathrm c}$时，不含$A_1^{\mathrm c}$的交没有变；含$A_1^{\mathrm c}$的，记同时取出的其余几个的交为$D$，由相互独立，${P(A_1\cap D)}$和$P(D)$都是概率之积，${P(A_1\cap D)}=P(A_1)P(D)$，再由两个事件的定理，${P(A_1^{\mathrm c}\cap D)}=P(A_1^{\mathrm c})P(D)$，仍是各自概率之积。换别的事件也一样。
+:::
 
 ### 独立地重复
 

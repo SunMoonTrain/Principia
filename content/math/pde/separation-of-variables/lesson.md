@@ -81,7 +81,9 @@ $t=0$时要$\varphi(x)=\sum_{n=1}^\infty b_n\sin\frac{n\pi x}L$（$0<x<L$）。$
 ::anchor{id="thm-heat-series"}
 **定理**　设$\varphi$在$[0,L]$上分段光滑（piecewise smooth），$b_n=\frac2L\int_0^L\varphi(x)\sin\frac{n\pi x}L\dd x$。则$t>0$时上面的级数收敛，它的和$u$满足$u_t=Du_{xx}$和$u(0,t)=u(L,t)=0$；$t=0$时，级数在$0<x<L$的每一点收敛到$\frac{\varphi(x^-)+\varphi(x^+)}2$，在$\varphi$连续的点就是$\varphi(x)$。
 
+:::proof
 **证明思路**：$t=0$时，级数是$\varphi$奇延拓后的傅里叶级数，延拓后仍分段光滑，由狄利克雷定理（Dirichlet's theorem，见[傅里叶级数的收敛](lesson:math.analysis.fourier-convergence#thm-dirichlet)，周期换成$2L$同理）得出。$t\ge t_0>0$时，$|b_n|\le C=\frac2L\int_0^L|\varphi|\dd x$，级数逐项对$t$求一次、对$x$求两次导数前后，各项的绝对值都不超过某个常数乘$n^2e^{-D(n\pi/L)^2t_0}$，由比值判别法（ratio test），它们的和收敛。由:term[魏尔斯特拉斯判别法]{id="math.analysis.weierstrass-m-test"}（Weierstrass M-test，见[函数项级数与魏尔斯特拉斯判别法](lesson:math.analysis.function-series#thm-weierstrass-m-test)），这几个级数都一致收敛（uniform convergence）；各项的导数都连续，可以逐项求导（[一致收敛与极限交换](lesson:math.analysis.uniform-limit-theorems#thm-derivative-interchange)的定理 3），每一项满足的方程和两端的条件，和也满足。完整的证明见第 5 题。
+:::
 
 $b_1\ne0$时，$t$大了以后第一项远大于其余各项之和，$u\approx b_1e^{-D\pi^2t/L^2}\sin\frac{\pi x}L$：形状变成半个正弦波，整体按指数衰减，快慢由$\frac{D\pi^2}{L^2}$决定，像热水和室温的温差（[一阶线性方程与积分因子](lesson:math.ode.linear-first-order)）。两端保持不为零的温度时，先减去:term[稳态]{id="math.pde.steady-state"}（steady state），见第 4 题。
 

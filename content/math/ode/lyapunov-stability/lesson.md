@@ -38,7 +38,9 @@ status: reviewed
 ::anchor{id="thm-lyapunov"}
 **李雅普诺夫稳定性定理（Lyapunov stability theorem）**　设$V$是平衡点$\vb x^*$的李雅普诺夫函数，则$\vb x^*$:term[稳定]{id="math.ode.lyapunov-stable"}；如果$V$是严格的李雅普诺夫函数，则$\vb x^*$:term[渐近稳定]{id="math.ode.asymptotically-stable"}。
 
+:::proof
 **证明思路**：给定小的$\varepsilon$，$V$在圆周$|\vb x-\vb x^*|=\varepsilon$上的最小值$m>0$；由连续性，可以取$\delta$使$|\vb x-\vb x^*|<\delta$时$V<m$。从那里出发的解$V$不增，始终小于$m$，到不了那个圆周，于是一直在$\varepsilon$以内。严格时$V(\vb x(t))$单调减小，有极限$c\ge0$；若$c>0$，解始终待在$V\ge c$的一圈里，那里$\dot V$有负的上界，$V$会减到负数，矛盾，所以$c=0$，解趋于$\vb x^*$（第 5 题）。
+:::
 
 ### 拉萨尔不变原理
 
@@ -47,7 +49,9 @@ status: reviewed
 ::anchor{id="thm-lasalle"}
 **:term[拉萨尔不变原理]{id="math.ode.lasalle-invariance-principle"}（LaSalle's invariance principle）**　设$V$是:term[平衡点]{id="math.ode.equilibrium-point"}$\vb x^*$的:term[李雅普诺夫函数]{id="math.ode.lyapunov-function"}。如果在$\vb x^*$附近，除了$\vb x^*$本身，没有一个解能一直待在$\dot V=0$的点组成的集合里，则$\vb x^*$渐近稳定。
 
+:::proof
 **证明思路**：这里不证。直观上，$V$沿着解减小，最后停在某个值上；解趋近的那些点上，$V$不再变化，也就是$\dot V=0$，而且从那些点出发的解要一直保持$\dot V=0$。如果这样的解只有平衡点本身，解就只能趋于它。
+:::
 
 对有阻尼的单摆，$\dot E=0$要求$v=0$；一直保持$v\equiv0$的解，要$v'=-\sin\theta=0$，在$(0,0)$附近只有$\theta=0$，所以只有平衡点本身。由拉萨尔不变原理，$(0,0)$渐近稳定（例 1）。
 

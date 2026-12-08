@@ -61,7 +61,9 @@ status: reviewed
 ::anchor{id="thm-cofinite-topology"}
 **定理**　集合$X$上的余有限拓扑是$X$上的拓扑。
 
+:::proof
 **证明**：(1) $X\setminus X=\varnothing$有限。(2) $\{U_i\}_{i\in I}$全是$\varnothing$时（$I$是空集也算），并是$\varnothing$；有一个$U_{i_0}\ne\varnothing$时，$X\setminus\bigcup_{i\in I}U_i\subseteq X\setminus U_{i_0}$，而有限集的子集有限。(3) $U$、$V$有一个是$\varnothing$时，交是$\varnothing$；否则由德摩根律（De Morgan's laws），$X\setminus(U\cap V)=(X\setminus U)\cup(X\setminus V)$，两个有限集的并有限（元素个数不超过两者之和）。
+:::
 
 为什么考虑它：只看「缺几个点」，用不着距离，也用不着次序，任何集合都能这样配上拓扑。$X$有限时，它就是离散拓扑。
 
@@ -77,7 +79,9 @@ status: reviewed
 ::anchor{id="thm-closed-sets"}
 **定理**　在拓扑空间$X$里：(1) $\varnothing$和$X$是闭集；(2) 有限个闭集的并是闭集；(3) 任意一族闭集$\{F_i\}_{i\in I}$（$I$不是空集）的交$\bigcap_{i\in I}F_i$是闭集。
 
+:::proof
 **证明**：和[开集与闭集](lesson:math.topology.open-closed-sets#thm-closed-sets)一样：$\varnothing$、$X$的补集（complement）是$X$、$\varnothing$；由德摩根律，并的补集是补集的交，交的补集是补集的并，再用:term[拓扑]{id="math.topology.topology"}的 (3)、(2)。
+:::
 
 三个例子里的闭集：:term[离散拓扑]{id="math.topology.discrete-topology"}里每个子集既开又闭；:term[平凡拓扑]{id="math.topology.trivial-topology"}里只有$\varnothing$和$X$；:term[余有限拓扑]{id="math.topology.cofinite-topology"}里是$X$和全体有限子集。边界情况：$\{x\}$在度量空间里总是闭集（见[开集与闭集](lesson:math.topology.open-closed-sets#thm-point-closed)），在至少有两点的平凡拓扑里却不是。
 

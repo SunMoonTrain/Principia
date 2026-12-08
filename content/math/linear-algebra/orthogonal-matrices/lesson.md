@@ -31,7 +31,9 @@ status: reviewed
 ::anchor{id="thm-preserve-dot"}
 **:term[正交矩阵]{id="math.linear-algebra.orthogonal-matrix"}保持:term[点积]{id="math.linear-algebra.dot-product"}**　对$n$阶:term[方阵]{id="math.linear-algebra.square-matrix"}$Q$，下面三条等价：(1) $Q$是正交矩阵；(2) 对所有$\vb x$、$\vb y$，$Q\vb x\cdot Q\vb y=\vb x\cdot\vb y$；(3) 对所有$\vb x$，$|Q\vb x|=|\vb x|$。
 
+:::proof
 **证明思路**：(1) 推 (2)：$Q\vb x\cdot Q\vb y=(Q\vb x)\T(Q\vb y)=\vb x\T Q\T Q\vb y=\vb x\T\vb y$。(2) 推 (3)：取$\vb y=\vb x$。(3) 推 (1)：由[内积空间](lesson:math.linear-algebra.inner-product-spaces)第 5 题，$\vb x\cdot\vb y=\frac14\bigl(|\vb x+\vb y|^2-|\vb x-\vb y|^2\bigr)$，:term[长度]{id="math.linear-algebra.length"}不变，点积也就不变；取$\vb x=\vb e_i$、$\vb y=\vb e_j$，$Q$的第$i$、$j$列的点积等于$\vb e_i\cdot\vb e_j$，各列正交规范。
+:::
 
 ::anchor{id="def-orthogonal-transformation"}
 $Q$是正交矩阵时，:term[线性变换]{id="math.linear-algebra.linear-transformation"}（linear transformation）$\vb x\mapsto Q\vb x$叫作:term[正交变换]{id="math.linear-algebra.orthogonal-transformation"}（orthogonal transformation）。
@@ -43,14 +45,18 @@ $Q$是正交矩阵时，:term[线性变换]{id="math.linear-algebra.linear-trans
 ::anchor{id="thm-det-orthogonal"}
 **:term[行列式]{id="math.linear-algebra.determinant"}（determinant）是$\pm1$**　:term[正交矩阵]{id="math.linear-algebra.orthogonal-matrix"}的行列式是$1$或$-1$。
 
+:::proof
 **证明思路**：由[行列式的乘法](lesson:math.linear-algebra.determinant-properties#thm-det-product)和[转置不改变行列式](lesson:math.linear-algebra.determinant-properties#thm-det-transpose)，$1=\det(Q\T Q)=\det Q\T\det Q=(\det Q)^2$。
+:::
 
 行列式的绝对值是$1$，面积、体积不变；符号表示定向：$\det Q=1$时右手仍是右手，$\det Q=-1$时右手变成左手，像照镜子。反过来不成立：$\begin{pmatrix}1&1\\0&1\end{pmatrix}$的行列式是$1$，可它把$(0,1)$变成$(1,1)$，:term[长度]{id="math.linear-algebra.length"}变了，不是正交矩阵。
 
 ::anchor{id="thm-2d-orthogonal"}
 **平面上的正交矩阵**　二阶正交矩阵只有两种：行列式为$1$的是:term[旋转矩阵]{id="math.linear-algebra.rotation-matrix"}$R_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$；行列式为$-1$的是$S_\theta=\begin{pmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta\end{pmatrix}$，它是关于过原点、和$x$轴正方向:term[夹角]{id="math.linear-algebra.angle"}为$\frac\theta2$的直线的反射。
 
+:::proof
 **证明思路**：第一列是:term[单位向量]{id="math.linear-algebra.unit-vector"}（unit vector），写成$(\cos\theta,\sin\theta)$；第二列是和它:term[正交]{id="math.linear-algebra.orthogonal"}的单位向量，只能是$(-\sin\theta,\cos\theta)$或$(\sin\theta,-\cos\theta)$，行列式分别是$1$、$-1$。记$\varphi=\frac\theta2$，由和角公式，$S_\theta(\cos\varphi,\sin\varphi)=(\cos\varphi,\sin\varphi)$，$S_\theta(-\sin\varphi,\cos\varphi)=-(-\sin\varphi,\cos\varphi)$：沿这条直线的向量不动，垂直于它的向量反向，正是关于这条直线的反射。
+:::
 
 所以[逆矩阵与转置](lesson:math.linear-algebra.matrix-inverse)第 7 题里$R_\theta^{-1}=R_\theta\T$，正是因为旋转矩阵是正交矩阵。空间里也一样：转动用行列式为$1$的三阶正交矩阵描述，:term[刚体]{id="physics.newtonian-mechanics.rigid-body"}（rigid body）的取向就是这样一个矩阵（见[刚体的角速度与欧拉角](lesson:physics.analytical-mechanics.rigid-body-kinematics)）。
 

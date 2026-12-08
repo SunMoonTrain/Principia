@@ -40,7 +40,9 @@ $f(\vb u,\vb v)=u_1v_2-u_2v_1$对$\vb u$是线性的，对$\vb v$也是线性的
 ::anchor{id="thm-universal"}
 **:term[张量积]{id="math.linear-algebra.tensor-product"}把双线性变成线性**　对每个:term[双线性映射]{id="math.linear-algebra.bilinear-map"}$f:V\times W\to U$，恰有一个:term[线性映射]{id="math.linear-algebra.linear-map"}$F:V\otimes W\to U$，使对所有$\vb v$、$\vb w$都有$F(\vb v\otimes\vb w)=f(\vb v,\vb w)$。
 
+:::proof
 **证明思路**：线性映射由:term[基]{id="math.linear-algebra.basis"}的:term[像]{id="math.linear-algebra.image"}决定，令$F(\vb b_i\otimes\vb c_j)=f(\vb b_i,\vb c_j)$。则$F(\vb v\otimes\vb w)=\sum x_iy_jf(\vb b_i,\vb c_j)=f(\vb v,\vb w)$，后一个等号用的是$f$双线性。基向量$\vb b_i\otimes\vb c_j$本身就形如$\vb v\otimes\vb w$，$F$在它们上的值已被定死，所以只有这一个。
+:::
 
 所以$V\times W$上的双线性函数（bilinear form），和$V\otimes W$上的:term[线性函数]{id="math.linear-algebra.linear-functional"}（linear functional）一一对应，它们组成$mn$维的:term[对偶空间]{id="math.linear-algebra.dual-space"}（dual space）$(V\otimes W)^*$。三个以上的因子也一样：$V_1\otimes\dots\otimes V_k$以$\vb b_{i_1}\otimes\dots\otimes\vb b_{i_k}$为基，上面的线性映射就是$V_1\times\dots\times V_k$上对每个变量都线性的:term[映射]{id="math.logic-sets.map"}。
 
@@ -49,7 +51,9 @@ $f(\vb u,\vb v)=u_1v_2-u_2v_1$对$\vb u$是线性的，对$\vb v$也是线性的
 ::anchor{id="thm-tensor-change"}
 **每个指标各变一次**　设$V$、$W$换:term[基]{id="math.linear-algebra.basis"}时，向量的坐标分别按$[\vb v]'=Q[\vb v]$、$[\vb w]'=R[\vb w]$变，$Q$、$R$是两个空间的:term[基变换矩阵]{id="math.linear-algebra.change-of-basis-matrix"}（change-of-basis matrix）。那么$V\otimes W$中的张量在新基$\vb b_k'\otimes\vb c_l'$下的系数是$t'_{kl}=\sum_{i,j}q_{ki}r_{lj}t_{ij}$，写成矩阵是$T'=QTR\T$：两个指标各按自己空间的坐标变换变一次。
 
+:::proof
 **证明思路**：$\vb b_i$都能用$\vb b_k'$展开，$\vb c_j$都能用$\vb c_l'$展开，由双线性，每个$\vb b_i\otimes\vb c_j$都是$\vb b_k'\otimes\vb c_l'$的组合；这$mn$个向量:term[生成]{id="math.linear-algebra.span"}（span）$mn$维的空间，所以也是一组基。对$\vb v\otimes\vb w$，用新坐标展开得系数矩阵$(Q\vb x)(R\vb y)\T=Q(\vb x\vb y\T)R\T$。每个张量都是若干个这样的项之和，两边都是线性的，所以对一般的张量也成立。
+:::
 
 $V=W$时，系数按$T'=QTQ\T$变，这正是[能量-动量张量](lesson:physics.special-relativity.stress-energy-tensor)里「两个指标各变换一次」的意思，那里的$Q$是:term[洛伦兹变换]{id="physics.special-relativity.lorentz-transformation"}（Lorentz transformation）的矩阵。第二个因子换成$V^*$时，由[余向量的坐标跟着基变](lesson:math.linear-algebra.dual-space#thm-dual-change)，那个指标反着变，系数按$T'=QTQ^{-1}$变，这正是[线性算子的矩阵与相似](lesson:math.linear-algebra.similarity)里矩阵换基的样子。
 

@@ -30,7 +30,9 @@ $\{(-1)^n\}$是:term[发散数列]{id="math.analysis.divergent-sequence"}（dive
 
 **定理 1**　若$a_n\to L$，则$\{a_n\}$的每个:term[子列]{id="math.analysis.subsequence"}都:term[收敛]{id="math.analysis.convergent-sequence"}于$L$。
 
+:::proof
 **证明**：任给$\varepsilon>0$，有正整数$N$，使$n>N$时$|a_n-L|<\varepsilon$。当$k>N$时，$n_k\ge k>N$，所以$|a_{n_k}-L|<\varepsilon$。这说明$a_{n_k}\to L$。
+:::
 
 定理 1 的逆否形式是判断:term[发散]{id="math.analysis.divergent-sequence"}最快的办法：只要找到两个子列收敛于不同的数，或者找到一个不收敛的子列，原数列就是:term[发散数列]{id="math.analysis.divergent-sequence"}。例如$\{(-1)^n\}$的偶数项子列收敛于$1$，奇数项子列收敛于$-1$，所以它发散。
 
@@ -39,6 +41,7 @@ $\{(-1)^n\}$是:term[发散数列]{id="math.analysis.divergent-sequence"}（dive
 ::anchor{id="thm-bolzano-weierstrass"}
 **定理 2**　:term[有界数列]{id="math.analysis.bounded-sequence"}一定有:term[收敛]{id="math.analysis.convergent-sequence"}的:term[子列]{id="math.analysis.subsequence"}。这叫作:term[致密性定理]{id="math.analysis.bolzano-weierstrass"}（Bolzano-Weierstrass theorem），也叫波尔查诺-魏尔斯特拉斯定理。
 
+:::proof
 **证明**：设$|a_n|\le M$对所有$n$成立。说一个区间「含无穷多项」，是指有无穷多个$n$使$a_n$在这个区间里。
 
 $I_1=[-M,M]$含所有的项。把它平分成左右两个闭区间：每个$n$的$a_n$至少落在其中一个里，所以两半中至少有一个含无穷多项，取这样的一半作为$I_2$。这样一直二分下去，得到一串一个套一个的闭区间$I_k$，每个都含无穷多项，$I_k$的长度是$\frac{2M}{2^{k-1}}$，趋于$0$。
@@ -50,6 +53,7 @@ $$
 $$
 
 由:term[夹逼定理]{id="math.analysis.squeeze-theorem"}（squeeze theorem），$a_{n_k}\to\xi$。
+:::
 
 为什么要盯住「含无穷多项」：我们要挑出无穷多项、下标还要越来越大，所以每一步留下的区间里，必须有用不完的项可挑。只含有限项的那一半，再往后挑几次就没得挑了。定理只说收敛的子列存在，不说它唯一，也不说:term[极限]{id="math.analysis.sequence-limit"}是多少：$\{(-1)^n\}$就有收敛于$1$和收敛于$-1$的两种子列。
 

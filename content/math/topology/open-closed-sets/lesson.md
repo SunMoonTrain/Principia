@@ -33,12 +33,16 @@ $\R$里，$x\in(0,1)$时，取$\varepsilon$为$x$和$1-x$中较小的一个，$(
 ::anchor{id="thm-ball-open"}
 **定理**　度量空间里，开球是开集。
 
+:::proof
 **证明**：设$y\in B(x,r)$，令$\varepsilon=r-d(x,y)$，它大于$0$。任取$z\in B(y,\varepsilon)$，由:term[三角不等式]{id="math.topology.triangle-inequality"}（triangle inequality），$d(x,z)\le d(x,y)+d(y,z)<d(x,y)+\varepsilon=r$，所以$z\in B(x,r)$。于是$B(y,\varepsilon)\subseteq B(x,r)$，开球的「开」到这里才有了依据。
+:::
 
 ::anchor{id="thm-open-intervals"}
 **定理**　$\R$中，开区间$(a,b)$和$(a,+\infty)$、$(-\infty,b)$都是开集。
 
+:::proof
 **证明**：$(a,b)$就是以中点为中心的开球。$x>a$时，$B(x,x-a)=(a,2x-a)\subseteq(a,+\infty)$；$(-\infty,b)$同理。
+:::
 
 ### 任意并与有限交
 
@@ -47,7 +51,9 @@ $(0,2)\cup(1,3)$里的点，在自己那一段里有余地就够；$(0,2)\cap(1,
 ::anchor{id="thm-open-sets"}
 **定理**　在:term[度量空间]{id="math.topology.metric-space"}$X$里：(1) $\varnothing$和$X$是:term[开集]{id="math.topology.open-set"}；(2) 任意一族开集$\{U_i\}_{i\in I}$的并$\bigcup_{i\in I}U_i$是开集；(3) 有限个开集$U_1,\dots,U_n$的交$U_1\cap\dots\cap U_n$是开集。
 
+:::proof
 **证明**：(1) 上面说过。(2) 设$x$属于这个并，则有$i\in I$使$x\in U_i$；$U_i$是开集，有$\varepsilon>0$使$B(x,\varepsilon)\subseteq U_i$，它也就包含于这个并。(3) 设$x$属于每一个$U_k$，则对每个$k$都有$\varepsilon_k>0$使$B(x,\varepsilon_k)\subseteq U_k$；令$\varepsilon$为$\varepsilon_1,\dots,\varepsilon_n$中最小的，则$\varepsilon>0$，$B(x,\varepsilon)$包含于每个$U_k$。
+:::
 
 为什么交只许有限个：有限个正数里有最小的，它仍是正数；无穷多个正数可以要多小有多小，这时凑不出共同的余地。$\bigcap_{r>0}(-r,r)=\{0\}$（见[集族的并与交](lesson:math.logic-sets.indexed-families#def-family-union-intersection)）就不是$\R$的开集。
 
@@ -56,7 +62,9 @@ $(0,2)\cup(1,3)$里的点，在自己那一段里有余地就够；$(0,2)\cap(1,
 ::anchor{id="thm-union-of-balls"}
 **定理**　度量空间$X$的子集$U$是开集，当且仅当$U$是一些:term[开球]{id="math.topology.open-ball"}的并（一个也不取时，并是$\varnothing$）。
 
+:::proof
 **证明**：设$U$是开集，把含在$U$里的开球全部并起来：$U$的每一点都在其中一个里，并又不超出$U$，所以就是$U$。反过来，开球是开集，一些开球的并由 (2) 是开集。
+:::
 
 ### 闭集
 
@@ -72,26 +80,34 @@ $[0,1]$在$\R$里的补集（complement）$(-\infty,0)\cup(1,+\infty)$是:term[�
 ::anchor{id="thm-closed-intervals"}
 **定理**　$\R$中，闭区间$[a,b]$和$[a,+\infty)$、$(-\infty,b]$都是闭集。
 
+:::proof
 **证明**：它们的补集依次是$(-\infty,a)\cup(b,+\infty)$、$(-\infty,a)$、$(b,+\infty)$，都是开集。
+:::
 
 ::anchor{id="thm-closed-sets"}
 **定理**　在度量空间$X$里：(1) $\varnothing$和$X$是闭集；(2) 有限个闭集的并是闭集；(3) 任意一族闭集$\{F_i\}_{i\in I}$（$I$不是空集）的交$\bigcap_{i\in I}F_i$是闭集。
 
+:::proof
 **证明**：(1) 它们的补集是$X$和$\varnothing$。(2)、(3) 由德摩根律（De Morgan's laws，见[集族的并与交](lesson:math.logic-sets.indexed-families#thm-de-morgan-families)），并的补集是补集的交，交的补集是补集的并；有限个开集的交、任意一族开集的并都是开集。
+:::
 
 闭集的任意并（arbitrary union）不一定是闭集：$\bigcup_{r>0}[r,1]=(0,1]$（见[集族的并与交](lesson:math.logic-sets.indexed-families#def-family-union-intersection)）不是$\R$的闭集，$0$在外面，它的每个开球里却都有$(0,1]$的点。
 
 ::anchor{id="thm-closed-ball"}
 **定理**　设$(X,d)$是度量空间，$x\in X$，$r>0$。集合$\{y\in X:d(x,y)\le r\}$叫作以$x$为中心、$r$为半径的闭球（closed ball），它是闭集。
 
+:::proof
 **证明**：设$y$不在里面，即$d(x,y)>r$，令$\varepsilon=d(x,y)-r$。任取$z\in B(y,\varepsilon)$，由:term[三角不等式]{id="math.topology.triangle-inequality"}，$d(x,z)\ge d(x,y)-d(y,z)>d(x,y)-\varepsilon=r$，$z$也不在里面。所以补集是开集。
+:::
 
 为什么起名：它是闭集，只比开球多了「恰好等于$r$」的点。多多少要看距离怎样算，:term[离散度量]{id="math.topology.discrete-metric"}（discrete metric）下，$B(x,1)=\{x\}$，半径为$1$的闭球却是整个空间。
 
 ::anchor{id="thm-point-closed"}
 **定理**　度量空间里，每个$\{x\}$都是闭集；离散度量下，每个子集既是开集，又是闭集。
 
+:::proof
 **证明**：$y\ne x$时，$B(y,d(x,y))$不含$x$，所以$\{x\}$的补集是开集。离散度量下，$B(x,\frac12)=\{x\}$总在含$x$的子集里，所以每个子集都是开集；补集也是子集，所以又都是闭集。
+:::
 
 闭集还有一种说法：$F$里的点列（sequence）:term[收敛]{id="math.topology.convergent-sequence"}（converge）时，:term[极限]{id="math.topology.sequence-limit"}（limit）总在$F$里，$F$「关得住」极限，见[度量空间中的收敛](lesson:math.topology.metric-convergence)。
 

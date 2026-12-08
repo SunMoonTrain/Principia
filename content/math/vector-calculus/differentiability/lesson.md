@@ -27,7 +27,9 @@ status: reviewed
 ::anchor{id="thm-differentiable-necessary"}
 **可微的必要条件**　$f$在$(a,b)$处:term[可微]{id="math.vector-calculus.differentiable"}，则$f$在$(a,b)$处:term[连续]{id="math.vector-calculus.continuous"}（continuous），两个:term[偏导数]{id="math.vector-calculus.partial-derivative"}都存在，并且$A=f_x(a,b)$、$B=f_y(a,b)$。
 
+:::proof
 **证明思路**：$(h,k)\to(0,0)$时$Ah+Bk+r\to0$，所以连续。取$k=0$，$\frac{f(a+h,b)-f(a,b)}{h}=A+\frac{r(h,0)}{h}$，而$\left|\frac{r(h,0)}h\right|=\frac{|r(h,0)|}{\sqrt{h^2}}\to0$，所以$f_x(a,b)=A$；$B$同理。
+:::
 
 边界情况：反过来不对。$f(x,y)=\sqrt{|xy|}$在原点连续，$f(h,0)=f(0,k)=0$，两个偏导数都是$0$；如果可微，就只能$A=B=0$、$r=f$，可沿$h=k=t$，$\frac{r}{\sqrt{h^2+k^2}}=\frac{|t|}{\sqrt2|t|}=\frac1{\sqrt2}$，不趋于$0$。所以它在原点不可微。
 
@@ -43,7 +45,9 @@ $f$在$(a,b)$处:term[可微]{id="math.vector-calculus.differentiable"}时，一
 ::anchor{id="thm-continuous-partials"}
 **:term[可微]{id="math.vector-calculus.differentiable"}的充分条件**　设$f_x$、$f_y$在$(a,b)$附近存在，并且在$(a,b)$处:term[连续]{id="math.vector-calculus.continuous"}，则$f$在$(a,b)$处:term[可微]{id="math.vector-calculus.differentiable"}。
 
+:::proof
 **证明思路**：把改变量拆成两步，先动$x$、再动$y$：$f(a+h,b+k)-f(a,b)=[f(a+h,b+k)-f(a,b+k)]+[f(a,b+k)-f(a,b)]$。两个方括号各用一次微分中值定理（mean value theorem，见[微分中值定理](lesson:math.calculus.mean-value-theorem)），等于$f_x(a+\theta_1h,b+k)h+f_y(a,b+\theta_2k)k$，$0<\theta_1,\theta_2<1$。由连续性，$f_x(a+\theta_1h,b+k)=f_x(a,b)+\varepsilon_1$、$f_y(a,b+\theta_2k)=f_y(a,b)+\varepsilon_2$，$\varepsilon_1,\varepsilon_2\to0$，所以误差$r=\varepsilon_1h+\varepsilon_2k$满足$|r|\le(|\varepsilon_1|+|\varepsilon_2|)\sqrt{h^2+k^2}$，比位移的长度小得多。
+:::
 
 所以多项式、$e^x$、$\sin x$、$\ln x$这些函数经四则运算和复合得到的:term[多元函数]{id="math.vector-calculus.multivariable-function"}（function of several variables），在定义域里:term[偏导数]{id="math.vector-calculus.partial-derivative"}连续的地方都可微。这个条件只是充分的：可微的函数，偏导数也可能不连续（第 6 题）。
 

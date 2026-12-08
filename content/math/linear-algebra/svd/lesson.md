@@ -31,7 +31,9 @@ status: reviewed
 ::anchor{id="thm-svd"}
 **:term[奇异值分解]{id="math.linear-algebra.svd"}（singular value decomposition）**　每个$m\times n$实矩阵$A$都能写成$A=U\Sigma V\T$：$U$是$m$阶:term[正交矩阵]{id="math.linear-algebra.orthogonal-matrix"}，$V$是$n$阶正交矩阵，$\Sigma$是$m\times n$矩阵，主对角线（main diagonal）上依次是:term[奇异值]{id="math.linear-algebra.singular-value"}$\sigma_1\ge\sigma_2\ge\dots$，其余元素都是$0$。
 
+:::proof
 **证明思路**：$V$的各列取上面的$\vb v_1,\dots,\vb v_n$。设前$r$个奇异值不为$0$，令$\vb u_i=\frac{A\vb v_i}{\sigma_i}$（$i\le r$），由上面的计算，它们是正交规范的；再把它们补成$\R^m$的一组:term[正交规范基]{id="math.linear-algebra.orthonormal-basis"}（orthonormal basis）$\vb u_1,\dots,\vb u_m$，作$U$的各列。$i\le r$时$A\vb v_i=\sigma_i\vb u_i$，$i>r$时$|A\vb v_i|=\sigma_i=0$，所以$AV=U\Sigma$，两边右乘$V\T$即得。
+:::
 
 读法是从右往左：$V\T$把$\vb v_i$转到第$i$条坐标轴上，$\Sigma$把第$i$个坐标乘以$\sigma_i$，$U$再把第$i$条坐标轴转到$\vb u_i$上。所以$A$把单位圆变成椭圆（$\R^n$里是椭球），半轴沿$\vb u_i$、:term[长度]{id="math.linear-algebra.length"}是$\sigma_i$；奇异值为$0$的方向被压扁，椭圆退化成线段（例 2）。平面上的正交矩阵是旋转或反射（reflection）；一般地，正交矩阵只是转动、翻转，不改变长度。所以任何矩阵都是「转动或翻转，沿坐标轴伸缩，再转动或翻转」。
 

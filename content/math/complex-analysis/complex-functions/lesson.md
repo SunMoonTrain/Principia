@@ -53,7 +53,9 @@ $$
 ::anchor{id="thm-sin-modulus"}
 **定理**　设$z=x+iy$，则$\cos(iy)=\cosh y$，$\sin(iy)=i\sinh y$，$\sin z=\sin x\cosh y+i\cos x\sinh y$，并且$|\sin z|^2=\sin^2x+\sinh^2y$。
 
+:::proof
 **证明**：由定义，$\cos(iy)=\frac{e^{-y}+e^y}2=\cosh y$，$\sin(iy)=\frac{e^{-y}-e^y}{2i}=i\,\frac{e^y-e^{-y}}2$，正是$i\sinh y$。用加法公式，$\sin(x+iy)=\sin x\cos(iy)+\cos x\sin(iy)$，代入即得第三式。于是$|\sin z|^2=\sin^2x\cosh^2y+\cos^2x\sinh^2y$，再用$\cosh^2y=1+\sinh^2y$和$\sin^2x+\cos^2x=1$，得第四式。
+:::
 
 为什么有用：$|\sin z|\ge|\sinh y|$，沿:term[虚轴]{id="math.complex-analysis.imaginary-axis"}（imaginary axis）走，$|\sin(iy)|=|\sinh y|$随$|y|$无限增大，复数里$\sin z$无界，和实数里$|\sin x|\le1$截然不同。零点却没有变多：$|\sin z|^2=0$迫使$\sin x=0$且$\sinh y=0$，即$z=k\pi$。$\cos(iy)=\cosh y$、$\sin(iy)=i\sinh y$还说明，双曲函数（hyperbolic functions）就是虚变量的三角函数。边界情况：在水平带形$|\Im z|\le M$里$|\sin z|^2\le1+\sinh^2M$，仍然有界，无界只发生在离:term[实轴]{id="math.complex-analysis.real-axis"}越来越远的地方。
 

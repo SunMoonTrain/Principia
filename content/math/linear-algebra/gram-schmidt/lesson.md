@@ -27,12 +27,16 @@ status: reviewed
 ::anchor{id="thm-orthogonal-independent"}
 **正交的非零向量:term[线性无关]{id="math.linear-algebra.linearly-independent"}（linearly independent）**　两两正交、都不为$\vb 0$的向量$\vb u_1,\dots,\vb u_k$线性无关。
 
+:::proof
 **证明思路**：若$c_1\vb u_1+\dots+c_k\vb u_k=\vb 0$，两边和$\vb u_j$作:term[内积]{id="math.linear-algebra.inner-product"}（inner product），其余各项都是$0$，剩下$c_j\|\vb u_j\|^2=0$，而$\|\vb u_j\|\ne0$，所以$c_j=0$。
+:::
 
 ::anchor{id="thm-orthonormal-coordinates"}
 **正交规范基下的坐标**　设$\vb q_1,\dots,\vb q_n$是$V$的正交规范基。则每个$\vb v=\langle\vb v,\vb q_1\rangle\vb q_1+\dots+\langle\vb v,\vb q_n\rangle\vb q_n$；若$\vb v$、$\vb w$的坐标是$(a_1,\dots,a_n)$、$(b_1,\dots,b_n)$，则$\langle\vb v,\vb w\rangle=a_1b_1+\dots+a_nb_n$，$\|\vb v\|^2=a_1^2+\dots+a_n^2$。
 
+:::proof
 **证明思路**：$\vb v=\sum a_i\vb q_i$两边和$\vb q_j$作内积，得$a_j=\langle\vb v,\vb q_j\rangle$。再把$\langle\sum a_i\vb q_i,\sum b_j\vb q_j\rangle$按线性展开，$i\ne j$的项都是$0$，$i=j$的项是$a_ib_i$。
+:::
 
 所以在正交规范基下，求坐标不用解方程组，内积就是坐标的:term[点积]{id="math.linear-algebra.dot-product"}：[点积、长度与夹角](lesson:math.linear-algebra.dot-product)第 7 题里的斜坐标轴不行，正交规范的坐标轴就行。函数空间里同样的式子要有无穷多项，见[贝塞尔不等式与帕塞瓦尔等式](lesson:math.analysis.parseval)。
 
@@ -43,7 +47,9 @@ status: reviewed
 ::anchor{id="thm-gram-schmidt"}
 **:term[施密特正交化]{id="math.linear-algebra.gram-schmidt"}（Gram-Schmidt process）**　设$\vb a_1,\dots,\vb a_k$:term[线性无关]{id="math.linear-algebra.linearly-independent"}。令$\vb u_1=\vb a_1$，依次令$\vb u_j=\vb a_j-\sum_{i<j}\frac{\langle\vb a_j,\vb u_i\rangle}{\langle\vb u_i,\vb u_i\rangle}\vb u_i$（$j=2,\dots,k$）。则$\vb u_1,\dots,\vb u_k$两两正交、都不为$\vb 0$，并且对每个$j$，$\Span\{\vb u_1,\dots,\vb u_j\}=\Span\{\vb a_1,\dots,\vb a_j\}$；再令$\vb q_j=\frac{\vb u_j}{\|\vb u_j\|}$，就得到正交规范的$\vb q_1,\dots,\vb q_k$。
 
+:::proof
 **证明思路**：对$j$归纳。设$\vb u_1,\dots,\vb u_{j-1}$两两正交、和$\vb a_1,\dots,\vb a_{j-1}$生成同一个子空间$W$。它们是$W$的:term[正交基]{id="math.linear-algebra.orthogonal-basis"}，所以减去的和式正是$\vb a_j$在$W$上的正交投影，$\vb u_j$和$W$正交。$\vb a_j$不在$W$里，否则$\vb a_1,\dots,\vb a_j$:term[线性相关]{id="math.linear-algebra.linearly-dependent"}（linearly dependent），所以$\vb u_j\ne\vb 0$；$\vb u_j$是$\vb a_1,\dots,\vb a_j$的组合，$\vb a_j$又是$\vb u_1,\dots,\vb u_j$的组合，两组生成同一个子空间。
+:::
 
 所以每个:term[有限维]{id="math.linear-algebra.finite-dimensional"}（finite-dimensional）的:term[内积空间]{id="math.linear-algebra.inner-product-space"}都有正交规范基：任取一组基做施密特正交化就行。$\vb u_j$用到的是前面已经正交化的$\vb u_i$，不是原来的$\vb a_i$；每一步都要减去在前面所有$\vb u_i$上的投影，不只是上一个。
 
@@ -54,7 +60,9 @@ status: reviewed
 ::anchor{id="thm-qr"}
 **:term[QR 分解]{id="math.linear-algebra.qr-decomposition"}（QR decomposition）**　各列线性无关的$m\times n$矩阵$A$可以写成$A=QR$：$Q$是$m\times n$矩阵，各列在点积下是正交规范的；$R$是$n$阶:term[方阵]{id="math.linear-algebra.square-matrix"}（square matrix），主对角线（main diagonal）以下全是$0$，主对角元（diagonal entries）都是正数。
 
+:::proof
 **证明思路**：$Q$的各列取$\vb q_1,\dots,\vb q_n$，$R$的第$j$列取$(r_{1j},\dots,r_{jj},0,\dots,0)$。按:term[矩阵乘法]{id="math.linear-algebra.matrix-multiplication"}（matrix multiplication），$QR$的第$j$列是$Q$的各列以$R$的第$j$列为系数的:term[线性组合]{id="math.linear-algebra.linear-combination"}（linear combination），正是$\vb a_j$。
+:::
 
 $R$的形状来自施密特正交化的次序：$\vb a_1$只用$\vb q_1$，$\vb a_2$只用$\vb q_1$、$\vb q_2$，依此类推。$Q$的各列正交规范，$R$又容易反着解，以后解[最小二乘问题](lesson:math.linear-algebra.least-squares)（least-squares problem）时也常用这个分解。
 

@@ -34,12 +34,16 @@ $[0,1]\cup(2,3)$当作$\R$的:term[子空间]{id="math.topology.subspace"}（sub
 ::anchor{id="thm-clopen"}
 **定理**　拓扑空间$X$连通，当且仅当$X$中既是开集又是:term[闭集]{id="math.topology.closed-set"}（closed set）的只有$\varnothing$和$X$。
 
+:::proof
 **证明**：$U$、$V$是$X$的分离，就是$U$、$V$都是非空开集，并且$V=X\setminus U$；也就是$U$既是开集又是闭集，$U\ne\varnothing$，$U\ne X$。所以$X$有分离，当且仅当有$\varnothing$、$X$以外的既开又闭的集合。
+:::
 
 ::anchor{id="thm-connected-one-side"}
 **定理**　设$U$、$V$是拓扑空间$X$的一个分离，$A$是$X$的连通集，则$A\subseteq U$或$A\subseteq V$。
 
+:::proof
 **证明**：$A\cap U$、$A\cap V$是子空间$A$的开集，不相交，并起来是$A$。$A$连通，它们不能都不空；有一个是$\varnothing$，$A$就含于另一个。
+:::
 
 $\Q$也不连通：$\{x\in\Q:x<\sqrt2\}$、$\{x\in\Q:x>\sqrt2\}$是$\R$的开集$(-\infty,\sqrt2)$、$(\sqrt2,+\infty)$落在$\Q$里的部分，不相交，都不空，并起来是$\Q$。[介值定理](lesson:math.analysis.intermediate-value)第 7 题的函数，就是在这两块落在$[0,2]$里的部分上分别取$-1$、$1$。连不连通只看子空间自己，不管它放在哪个更大的空间里（见[拓扑基与子空间拓扑](lesson:math.topology.bases-subspaces#thm-subspace-transitive)）。
 
@@ -48,18 +52,22 @@ $\Q$也不连通：$\{x\in\Q:x<\sqrt2\}$、$\{x\in\Q:x>\sqrt2\}$是$\R$的开集
 ::anchor{id="thm-interval-connected"}
 **定理**　$\R$的区间（其中任意两个数之间的数都在里面的子集）都是:term[连通]{id="math.topology.connected"}的。
 
+:::proof
 **证明**：设区间$I$有分离$U$、$V$。取$a\in U$，$b\in V$，不妨设$a<b$（否则把$U$、$V$对调），则$[a,b]\subseteq I$。令$S=U\cap[a,b]$，它含$a$，以$b$为上界（upper bound），由确界原理（least-upper-bound property）有上确界（supremum）$s$。$a\le s\le b$，所以$s\in I$，$s$属于$U$或$V$。
 
 若$s\in U$：$U$是$I$的:term[开集]{id="math.topology.open-set"}，所以有$\varepsilon>0$，使$I$中离$s$不到$\varepsilon$的点都在$U$里。又$b\in V$，所以$s\ne b$；取$t=\min\{s+\frac\varepsilon2,b\}$，则$t\in[a,b]$，$t>s$，$t\in U$，即$t\in S$，和$s$是上界矛盾。
 
 若$s\in V$：同样有$\varepsilon>0$，使$I$中离$s$不到$\varepsilon$的点都在$V$里，不在$S$里。$S$的元素都不超过$s$，所以都不超过$s-\varepsilon$，和$s$是最小的上界矛盾。
+:::
 
 「没有洞」就用在取上确界这一步，在$\Q$里正是它走不通。[介值定理](lesson:math.analysis.intermediate-value)第 7 题说「在拓扑里，这叫区间是连通的」，到这里才算证了。
 
 ::anchor{id="thm-connected-subsets"}
 **定理**　$\R$的子集是连通集，当且仅当它是区间（$\varnothing$和只有一个数的集合也算区间）。
 
+:::proof
 **证明**：区间连通，上面证过。设$A\subseteq\R$不是区间，则有$a,b\in A$和$c\notin A$，$a<c<b$。$A\cap(-\infty,c)$和$A\cap(c,+\infty)$是$A$的开集，不相交，分别含$a$、$b$，并起来是$A$，所以$A$不连通。
+:::
 
 微积分里「定义域要是一个区间」（如[原函数与不定积分](lesson:math.calculus.antiderivatives)），要的就是连通：断成两段，原函数的常数就能两段各取各的。
 
@@ -68,12 +76,16 @@ $\Q$也不连通：$\{x\in\Q:x<\sqrt2\}$、$\{x\in\Q:x>\sqrt2\}$是$\R$的开集
 ::anchor{id="thm-connected-image"}
 **定理**　设$X$、$Y$是:term[拓扑空间]{id="math.topology.topological-space"}，$f:X\to Y$是:term[连续映射]{id="math.topology.continuous-map"}（continuous map），$X$:term[连通]{id="math.topology.connected"}，则$f(X)$是$Y$的连通集。
 
+:::proof
 **证明**：假如:term[子空间]{id="math.topology.subspace"}$f(X)$有分离，两块写成$f(X)\cap W_1$、$f(X)\cap W_2$，$W_1$、$W_2$是$Y$的:term[开集]{id="math.topology.open-set"}。它们的原像（preimage）$f^{-1}(W_1)$、$f^{-1}(W_2)$是$X$的开集；每个$f(x)$都在其中一块里，所以两个原像并起来是$X$。两块都不空，原像也都不空；$x$同属两个原像的话，$f(x)$就同属两块。所以两个原像是$X$的分离，和$X$连通矛盾。
+:::
 
 ::anchor{id="thm-intermediate-value"}
 **定理（介值定理，intermediate value theorem）**　设$X$是连通的拓扑空间，$f:X\to\R$连续，$p,q\in X$，$f(p)<c<f(q)$，则有$\xi\in X$使$f(\xi)=c$。
 
+:::proof
 **证明**：由上一个定理，$f(X)$是$\R$的连通集，所以是区间；$f(p)$、$f(q)$在$f(X)$里，它们之间的$c$也在里面。
+:::
 
 取$X=[a,b]$就是[介值定理](lesson:math.analysis.intermediate-value#thm-intermediate-value)（$c$不等于两端的值，$\xi$不是端点）。那里用闭区间套（nested intervals）找$\xi$，用到的「没有洞」现在归到一句话：区间连通。
 

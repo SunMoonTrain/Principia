@@ -38,7 +38,9 @@ $f_x$、$f_y$仍是$x$、$y$的函数，对它们再求:term[偏导数]{id="math
 ::anchor{id="thm-schwarz"}
 **:term[施瓦茨定理]{id="math.vector-calculus.schwarz-theorem"}（Schwarz's theorem）**　设$f$的:term[混合偏导数]{id="math.vector-calculus.mixed-partial-derivative"}$f_{xy}$、$f_{yx}$在$(a,b)$附近都存在，并且在$(a,b)$处:term[连续]{id="math.vector-calculus.continuous"}，则$f_{xy}(a,b)=f_{yx}(a,b)$。这个定理也叫克莱罗定理（Clairaut's theorem）。
 
+:::proof
 **证明思路**：考虑$\Delta=f(a+h,b+k)-f(a+h,b)-f(a,b+k)+f(a,b)$。令$\varphi(x)=f(x,b+k)-f(x,b)$，则$\Delta=\varphi(a+h)-\varphi(a)$；对$\varphi$用一次微分中值定理（mean value theorem，见[微分中值定理](lesson:math.calculus.mean-value-theorem)），再对$f_x(\xi,\cdot)$用一次，得$\Delta=f_{xy}(\xi,\eta)hk$，$(\xi,\eta)$在以$(a,b)$、$(a+h,b+k)$为对角的矩形里。换个次序，令$\psi(y)=f(a+h,y)-f(a,y)$，同样得$\Delta=f_{yx}(\xi',\eta')hk$。两式相等，约去$hk$后让$h,k\to0$，由连续性得$f_{xy}(a,b)=f_{yx}(a,b)$。
+:::
 
 所以:term[二阶偏导数]{id="math.vector-calculus.second-partial-derivative"}都连续时，求导的次序可以随便换，三阶以上也一样。条件不能少：有的函数两个混合偏导数在原点都存在，却不相等（第 6 题）。
 

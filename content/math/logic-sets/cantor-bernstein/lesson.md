@@ -39,6 +39,7 @@ status: reviewed
 
 怎样想到证法：设$f:A\to B$、$g:B\to A$是单射，想把$A$分成两部分，在$C$上用$f$，在$A\setminus C$上把$g$倒着走。$A\setminus g(B)$的元素不是$g$的值，倒不回去，只好归$C$；$x$归了$C$，就占了$f(x)$，$g(f(x))$要是倒着走，也会走到$f(x)$，所以$g(f(x))$也得归$C$。非归$C$不可的才归，别的都倒着走，所以取最小的$C$。
 
+:::proof
 **证明**：看$A$的满足下面两条的:term[子集]{id="math.logic-sets.subset"}（subset）$X$：(i) $A\setminus g(B)\subseteq X$；(ii) $g(f(X))\subseteq X$。$A$本身就是一个，所以这样的$X$组成的集合$\mathcal S$不空；照[集族的并与交](lesson:math.logic-sets.indexed-families#def-family-union-intersection)拿它自己当:term[指标集]{id="math.logic-sets.index-set"}（index set），取:term[集族的交]{id="math.logic-sets.family-intersection"}（intersection of a family）$C=\bigcap_{X\in\mathcal S}X$。
 
 每个$X\in\mathcal S$都包含$A\setminus g(B)$，$C$也包含。$C\subseteq X$，子集的像（image）[保持包含](lesson:math.logic-sets.image-preimage#thm-image-operations)，所以$g(f(C))\subseteq g(f(X))\subseteq X$对每个$X\in\mathcal S$成立，$g(f(C))\subseteq C$。于是$C\in\mathcal S$，是其中最小的。
@@ -50,6 +51,7 @@ status: reviewed
 $h$是单射：设$h(x)=h(x')$。$x$、$x'$都在$C$里时，由$f$是单射，$x=x'$；都不在$C$里时，由$x=g(h(x))$、$x'=g(h(x'))$得$x=x'$。若$x\in C$而$x'\notin C$（对调也一样），则$x'=g(h(x'))=g(h(x))$，$g(h(x))=g(f(x))\in C$，矛盾。
 
 $h$是满射：任取$y\in B$。$g(y)\notin C$时，$h(g(y))=y$。$g(y)\in C$时，$g(y)$不属于$A\setminus g(B)$，只能属于$g(f(C))$，即有$x\in C$使$g(y)=g(f(x))$；$g$是单射，所以$y=f(x)=h(x)$。
+:::
 
 $f$是单射，保证$h$在$C$上不把两个元素送到一处；$g$是单射，保证$g^{-1}(x)$只有一个，也保证最后一步有$y=f(x)$。$h$不冲突、不遗漏，靠等式$C=(A\setminus g(B))\cup g(f(C))$；别的子集行不行，见第 6 题。
 

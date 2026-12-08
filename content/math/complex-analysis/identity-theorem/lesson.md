@@ -31,16 +31,20 @@ status: reviewed
 ::anchor{id="thm-flat-zero"}
 **引理**　设$f$在:term[区域]{id="math.complex-analysis.domain"}$D$上:term[全纯]{id="math.complex-analysis.holomorphic-function"}，$a\in D$，$f(a)$和$f$在$a$处的各阶导数都是$0$。则$f$在$D$上恒为$0$。
 
+:::proof
 **证明**：记$E$是$D$里$f$和各阶导数都为$0$的点的集合，$a\in E$。任取$w\in D$，由区域的定义，有落在$D$里的折线$\gamma(s)$（$0\le s\le1$）从$a$连到$w$；记$s^*$是使$\gamma(s)$（$0\le s\le t$）都在$E$里的$t$的上确界（supremum）。$f$的各阶导数都:term[复可导]{id="math.complex-analysis.complex-derivative"}（complex differentiable），因而连续（见[泰勒展开的定理](lesson:math.complex-analysis.power-series#thm-taylor)），它们在$s<s^*$的$\gamma(s)$处为$0$，所以在$b=\gamma(s^*)$处也为$0$，$b\in E$（$s^*=0$时$b=a$）。
 
 取以$b$为圆心、含在$D$里的:term[开圆盘]{id="math.complex-analysis.open-disc"}$\Delta$。$f$在$\Delta$上等于它在$b$处的泰勒级数，系数全是$0$，所以$f$和各阶导数在$\Delta$上都是$0$，$\Delta\subset E$。假如$s^*<1$，由$\gamma$连续，比$s^*$稍大的$s$也有$\gamma(s)\in\Delta\subset E$，和上确界矛盾；所以$s^*=1$，$w=b\in E$。
+:::
 
 实函数$e^{-1/x^2}$做不到的，只有证明里「$f$在$\Delta$上等于泰勒级数」这一步。
 
 ::anchor{id="thm-isolated-zeros"}
 **定理（:term[零点的孤立性]{id="math.complex-analysis.isolated-zeros"}，principle of isolated zeros）**　设$f$在区域$D$上全纯，在$D$上不恒为$0$，$a\in D$，$f(a)=0$。则$a$是$f$的某个:term[$m$阶零点]{id="math.complex-analysis.order-of-zero"}，并且以$a$为圆心的某个开圆盘里，除$a$以外$f$没有零点。
 
+:::proof
 **证明**：由引理，$f$在$a$处有某阶导数不为$0$，$a$是某个$m$阶零点，$f(z)=(z-a)^mg(z)$，$g(a)\ne0$。$g$在$a$处连续，在以$a$为圆心的某个开圆盘里不为$0$，那里$z\ne a$时$f(z)=(z-a)^mg(z)\ne0$。
+:::
 
 为什么有用：零点可以有无穷多个（如$\sin z$的$k\pi$），但彼此隔开；[复幂级数](lesson:math.complex-analysis.complex-power-series)第 8 题（3）在一个圆盘里用过这个想法。
 
@@ -51,7 +55,9 @@ status: reviewed
 ::anchor{id="thm-identity"}
 **定理（:term[唯一性定理]{id="math.complex-analysis.identity-theorem"}，identity theorem）**　设$f$、$g$在:term[区域]{id="math.complex-analysis.domain"}$D$上:term[全纯]{id="math.complex-analysis.holomorphic-function"}，并且下面两条有一条成立：（1）$D$里有一列互不相同的点$z_n$，$f(z_n)=g(z_n)$，$z_n\to z^*\in D$；（2）在$D$里的一点$a$处，$f$和$g$的函数值、各阶导数都分别相等。则$f$、$g$在$D$上处处相等。
 
+:::proof
 **证明**：令$h=f-g$。条件（2）下，由引理$h$恒为$0$。条件（1）下，$h(z^*)=\lim h(z_n)=0$；假如$h$不恒为$0$，由:term[零点的孤立性]{id="math.complex-analysis.isolated-zeros"}，以$z^*$为圆心的某个:term[开圆盘]{id="math.complex-analysis.open-disc"}里除$z^*$外没有$h$的零点。可$n$足够大时$z_n$都落在这个圆盘里，它们互不相同，至多一项等于$z^*$，其余都是$h$在圆盘里异于$z^*$的零点，矛盾。
+:::
 
 为什么有用：在一条线段、一段圆弧上相等就够了，[柯西积分公式](lesson:math.complex-analysis.cauchy-integral-formula)一节还要整个圆周。[复变函数与映射](lesson:math.complex-analysis.complex-functions)一节展开验证的$\sin^2z+\cos^2z=1$，两边都是整函数，在实轴上成立就处处成立；那一节说「不等式却不一定」，原因见本节第 7 题。
 
@@ -62,14 +68,18 @@ status: reviewed
 ::anchor{id="thm-local-constant"}
 **推论**　设$f$在:term[区域]{id="math.complex-analysis.domain"}$D$上:term[全纯]{id="math.complex-analysis.holomorphic-function"}，在$D$里某个:term[开圆盘]{id="math.complex-analysis.open-disc"}上恒等于常数$c$。则$f$在$D$上恒等于$c$。
 
+:::proof
 **证明**：沿这个开圆盘的一条半径取一列互不相同、收敛到圆心的点，对$f$和常数$c$用:term[唯一性定理]{id="math.complex-analysis.identity-theorem"}。
+:::
 
 为什么有用：[平均值性质与最大模原理](lesson:math.complex-analysis.maximum-modulus)一节证明了$|f|$在$z_0$附近不超过$|f(z_0)|$时$f$在$z_0$附近是常数；有了这条推论，$f$在整个区域上是常数。
 
 ::anchor{id="thm-finite-zeros"}
 **推论**　设$f$在区域$D$上全纯，在$D$上不恒为$0$，$K$是含在$D$里的有界闭区域（bounded closed region），即包括边界在内、能放进某个圆盘里的集合（它不是:term[开集]{id="math.complex-analysis.open-set"}（open set））。则$f$在$K$里只有有限个零点。
 
+:::proof
 **证明**：否则取$K$里一列互不相同的零点$z_n$，$K$有界，由平面上的致密性定理（Bolzano-Weierstrass theorem，见[子列与致密性定理](lesson:math.analysis.subsequences)第 7 题），有子列（subsequence）收敛到某一点$z^*$。以$z^*$为圆心的每个圆盘里都有$K$的点，$z^*$不在$K$里就在$K$的边界上，而$K$包括边界，所以$z^*\in K\subset D$。由唯一性定理，$f$在$D$上恒为$0$，矛盾。
+:::
 
 为什么有用：[辐角原理](lesson:math.complex-analysis.argument-principle)一节要数闭曲线里有几个零点，这条推论保证个数有限。边界情况：$\sin\frac\pi z$在$0<|z|\le1$里有无穷多个零点$\frac1k$，这个集合缺了边界上的$0$。
 

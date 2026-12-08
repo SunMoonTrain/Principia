@@ -31,9 +31,11 @@ $\frac1x$在$(0,1]$上:term[连续]{id="math.analysis.continuous-function"}（co
 ::anchor{id="thm-boundedness"}
 **定理 1**　闭区间$[a,b]$上的:term[连续函数]{id="math.analysis.continuous-function"}一定:term[有界]{id="math.analysis.bounded-function"}。这叫作:term[有界性定理]{id="math.analysis.boundedness-theorem"}（boundedness theorem）。
 
+:::proof
 **证明**：用反证法。假设$f$在$[a,b]$上无界，则对每个正整数$n$，$n$都不是界，有$x_n\in[a,b]$使$|f(x_n)|>n$。数列$\{x_n\}$:term[有界]{id="math.analysis.bounded-sequence"}，由:term[致密性定理]{id="math.analysis.bolzano-weierstrass"}（Bolzano-Weierstrass theorem），它有:term[收敛]{id="math.analysis.convergent-sequence"}（convergent sequence）的:term[子列]{id="math.analysis.subsequence"}（subsequence）$x_{n_k}\to\xi$。
 
 由$a\le x_{n_k}\le b$和:term[保不等式性]{id="math.analysis.order-limit-theorem"}（order limit theorem），$a\le\xi\le b$，所以$f$在$\xi$处连续。由[连续函数的严格定义](lesson:math.analysis.continuity)的定理 1，$f(x_{n_k})\to f(\xi)$，收敛数列有界。可$|f(x_{n_k})|>n_k\ge k$，$\{f(x_{n_k})\}$无界，矛盾。
+:::
 
 三个条件各用在一处。区间有界，$\{x_n\}$才有收敛的子列：$f(x)=x$在$[0,+\infty)$上无界，那里的$x_n$可以跑向无穷。区间是闭的，:term[极限]{id="math.analysis.sequence-limit"}（limit of a sequence，lim）$\xi$才留在定义域里：在$(0,1]$上，$\frac1x$的$x_n$可以挤向$0$，而$0$不在定义域里。$f$在$\xi$处连续，$f(x_{n_k})$才跟着$x_{n_k}$收敛。
 
@@ -47,9 +49,11 @@ $\frac1x$在$(0,1]$上:term[连续]{id="math.analysis.continuous-function"}（co
 ::anchor{id="thm-extreme-value"}
 **定理 2**　设$f$在$[a,b]$上:term[连续]{id="math.analysis.continuous-function"}，则有$x_1,x_2\in[a,b]$，使所有$x\in[a,b]$都满足$f(x_1)\le f(x)\le f(x_2)$。也就是说，$f$在$[a,b]$上取到最大值和最小值。这叫作:term[最值定理]{id="math.analysis.extreme-value-theorem"}（extreme value theorem）。
 
+:::proof
 **证明**：由:term[有界性定理]{id="math.analysis.boundedness-theorem"}，函数值的集合有上界，由确界原理，$M=\sup_{x\in[a,b]}f(x)$存在。对每个正整数$n$，$M-\frac1n$不是上界，所以有$x_n\in[a,b]$使$M-\frac1n<f(x_n)\le M$。$\{x_n\}$:term[有界]{id="math.analysis.bounded-sequence"}，由:term[致密性定理]{id="math.analysis.bolzano-weierstrass"}，有:term[子列]{id="math.analysis.subsequence"}$x_{n_k}\to\xi$，和定理 1 一样，$\xi\in[a,b]$。
 
 一方面，$M-\frac1{n_k}<f(x_{n_k})\le M$，由:term[夹逼定理]{id="math.analysis.squeeze-theorem"}（squeeze theorem），$f(x_{n_k})\to M$。另一方面，$f$在$\xi$处连续，$f(x_{n_k})\to f(\xi)$。由:term[极限]{id="math.analysis.sequence-limit"}的唯一性，$f(\xi)=M$，取$x_2=\xi$即可。对$-f$用同样的论证，$-f$的最大值点就是$f$的最小值点$x_1$。
+:::
 
 为什么要先取上确界：最大值要是存在，只能是上确界，所以先用确界原理把这个「候选」找出来，再证明它真被取到。证明里先用致密性定理找到一串函数值逼近$M$的点，再用连续把「逼近」变成「等于」。
 

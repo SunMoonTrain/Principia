@@ -31,9 +31,11 @@ status: reviewed
 ::anchor{id="thm-density"}
 **定理 1**　设连续型随机变量$X$的概率密度$f$除有限个点外连续，在这些点处左、右极限都存在，$F$是$X$的分布函数，则：(1) $\int_{-\infty}^{+\infty}f(x)\,\dd x=1$；(2) $F$处处连续，对每个实数$a$，$P(X=a)=0$；(3) $a<b$时，$P(a<X\le b)=\int_a^bf(x)\,\dd x$，两个端点取不取，概率都一样；(4) 在$f$的连续点$x$处，$F'(x)=f(x)$。
 
+:::proof
 **证明**：(1) 由[分布函数](lesson:math.probability.distribution-functions#thm-cdf-properties)定理 3，$x\to+\infty$时$F(x)=\int_{-\infty}^xf(t)\,\dd t\to1$。(2) 在这些点处把有限的闭区间分段，每段上$f$和某个连续函数只差端点的值，由最值定理（extreme value theorem），$f$在有限的区间上有界（bounded）。设$|x-a|\le1$时$f(x)\le M$，这些$x$就满足$|F(x)-F(a)|=\Bigl|\int_a^xf(t)\,\dd t\Bigr|\le M|x-a|$，所以$F$在$a$处连续，由[分布函数](lesson:math.probability.distribution-functions#thm-point-probability)定理 4，$P(X=a)=0$。
 
 (3) 由[分布函数](lesson:math.probability.distribution-functions#thm-interval-probability)定理 1，$P(a<X\le b)=F(b)-F(a)=\int_a^bf(x)\,\dd x$；两个端点的概率都是$0$，取不取都一样。(4) $f$在$x$附近的一小段上连续，在这一段上用[微积分基本定理](lesson:math.calculus.fundamental-theorem#thm-ftc)（fundamental theorem of calculus）。
+:::
 
 反过来，不取负值、总积分是$1$的$f$，总是某个随机变量的密度：$F(x)=\int_{-\infty}^xf(t)\,\dd t$满足[分布函数](lesson:math.probability.distribution-functions#thm-cdf-properties)定理 3 的四条，那一节说过，这样的$F$一定是某个随机变量的分布函数。由 (4)，在$f$的连续点$x$处，$\frac{P(x<X\le x+\Delta x)}{\Delta x}=\frac{F(x+\Delta x)-F(x)}{\Delta x}$在$\Delta x\to0^+$时趋于$f(x)$，所以$\Delta x$很小时$P(x<X\le x+\Delta x)\approx f(x)\Delta x$：密度大的地方，同样长的一小段更容易落进去。
 
@@ -58,7 +60,9 @@ status: reviewed
 ::anchor{id="thm-uniform-moments"}
 **定理 2**　设$X$服从$[a,b]$上的:term[均匀分布]{id="math.probability.uniform-distribution"}，则$\E(X)=\frac{a+b}2$，$\Var(X)=\frac{(b-a)^2}{12}$。
 
+:::proof
 **证明**：密度在$[a,b]$外是$0$，$|x|f(x)$、$x^2f(x)$的积分都收敛。$\E(X)=\frac1{b-a}\int_a^bx\,\dd x=\frac{b^2-a^2}{2(b-a)}=\frac{a+b}2$，$\E(X^2)=\frac1{b-a}\int_a^bx^2\,\dd x=\frac{b^3-a^3}{3(b-a)}=\frac{a^2+ab+b^2}3$。所以$\Var(X)=\frac{a^2+ab+b^2}3-\frac{(a+b)^2}4=\frac{(b-a)^2}{12}$。
+:::
 
 期望是区间的中点；方差只和区间长度有关：区间平移，$X$整体加一个常数，方差不变。
 

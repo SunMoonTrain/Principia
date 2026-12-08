@@ -29,9 +29,11 @@ status: reviewed
 ::anchor{id="thm-whole-space"}
 **定理 1**　设$f$有连续的一阶偏导数（partial derivative），在一个有界的范围以外为零。则$u(\vb r)=\iiint\Phi(\vb r-\vb r')f(\vb r')\,\dd V'$（对整个空间积分）的二阶偏导数（second-order partial derivative）连续，$-\Delta u=f$，$|\vb r|\to\infty$时$u\to0$；这样的$u$只有这一个。
 
+:::proof
 **证明思路**：记$R=|\vb r-\vb r'|$。$R\to0$时$\Phi$、$\nabla\Phi$像$\frac1R$、$\frac1{R^2}$，乘上球面积$4\pi R^2$仍有界，积分收敛，求一次导可以移进积分号（不细证）；两次都落在$\Phi$上，$\frac1{R^3}$的积分就发散了。所以一次落在$f$上（$u=\iiint\Phi(\vb s)f(\vb r-\vb s)\,\dd V_s$），一次落在$\Phi$上，得$\Delta u=-\iiint\nabla'\Phi\cdot\nabla'f\,\dd V'$，$\nabla'$对$\vb r'$求导。
 
 挖掉以$\vb r$为球心、$\varepsilon$为半径的球$B_\varepsilon(\vb r)$，这一块的积分随$\varepsilon$趋于零；在外面用:term[格林第一恒等式]{id="math.pde.greens-identities"}（Green's first identity），$\Delta'\Phi=0$，$f$在远处为零，只剩小球面上的$-\oint f\pdv\Phi{n'}\,\dd a'$。外法向（outward normal）指向$\vb r$，$\pdv\Phi{n'}=\frac1{4\pi\varepsilon^2}$，这个积分就是$-f$在小球面上的平均值（average value），趋于$-f(\vb r)$，所以$\Delta u=-f$。远处$\Phi\to0$，所以$u\to0$。唯一：两个解之差调和，由:term[极值原理]{id="math.pde.maximum-principle"}（maximum principle），它在大球里的最值都能在球面上取到，而远处趋于零，所以差是$0$。
+:::
 
 定理 1 就是[三维 δ 函数与点源](lesson:math.vector-calculus.delta-3d)一节没证的那一步（那里的$f$、$\rho$是这里的$u$、$f$，条件照定理 1）。平面上换成$-\frac1{2\pi}\ln R$，$-\Delta u=f$照样成立，只是$u$不一定趋于零。
 
@@ -42,7 +44,9 @@ status: reviewed
 ::anchor{id="thm-representation"}
 **定理 2（格林表示公式，Green's representation formula）**　设$V$有界，边界分片光滑（piecewise smooth），$u$的二阶偏导数在$V$连同边界上连续，则对$V$里的$\vb r$，$u(\vb r)=\iiint_V\Phi\,(-\Delta'u)\,\dd V'+\oint_{\partial V}\bigl(\Phi\pdv u{n'}-u\pdv\Phi{n'}\bigr)\dd a'$，其中$\Phi$都是$\Phi(\vb r-\vb r')$，带撇的求导都对$\vb r'$。
 
+:::proof
 **证明思路**：挖掉$B_\varepsilon(\vb r)$，在$V$剩下的部分对$u$和$\Phi(\vb r-\vb r')$用:term[格林第二恒等式]{id="math.pde.greens-identities"}（Green's second identity），那里$\Delta'\Phi=0$。小球面上$\Phi=\frac1{4\pi\varepsilon}$，面积$4\pi\varepsilon^2$，$\varepsilon\to0$时含$\pdv u{n'}$的项趋于零；$\pdv\Phi{n'}=\frac1{4\pi\varepsilon^2}$，含$u$的项是$-u$的平均值，趋于$-u(\vb r)$，移项就是结论。
+:::
 
 里面的值由源和边界上的$u$、$\pdv un$定出。可是给定源和边界上的$u$，解就至多一个（[格林恒等式](lesson:math.pde.greens-identities#thm-dirichlet-unique)的定理 3），$\pdv un$不能再给，得去掉它。
 
@@ -60,7 +64,9 @@ $V$是球$|\vb r'|<a$、$\vb r=\vb0$时，$\Phi$在球面上是常数$\frac1{4\p
 ::anchor{id="thm-green-solution"}
 **定理 3**　设$V$有界，边界分片光滑，有格林函数$G$，$u$的二阶偏导数在$V$连同边界上连续，$V$里$-\Delta u=f$，$\partial V$上$u=g$，则对$V$里的$\vb r$，$u(\vb r)=\iiint_VG(\vb r,\vb r')f(\vb r')\,\dd V'-\oint_{\partial V}g(\vb r')\pdv G{n'}\,\dd a'$。
 
+:::proof
 **证明**：对$u$、$v$用:term[格林第二恒等式]{id="math.pde.greens-identities"}，$\Delta'v=0$，得$\iiint_Vv\,(-\Delta'u)\,\dd V'+\oint_{\partial V}\bigl(v\pdv u{n'}-u\pdv v{n'}\bigr)\dd a'=0$，加到定理 2 上。$\Phi+v=G$在边界上是$0$，含$\pdv u{n'}$的项就没了。
+:::
 
 解是点源的响应乘上源、再积分，加上边界值按权重$-\pdv G{n'}$的积分。道理不靠这一个方程：任意的源是许多点源叠加，$f(\vb r)=\iiint f(\vb r')\,\delta^3(\vb r-\vb r')\,\dd V'$，只要方程是线性的，响应叠加就是一个解。
 
@@ -82,7 +88,9 @@ $$
 ::anchor{id="thm-half-space"}
 **定理 4**　设$g$在平面$z=0$上连续，在一个有界的范围以外为零。则$u(\vb r)=\iint\frac z{2\pi|\vb r-\vb r'|^3}\,g(x',y')\,\dd x'\dd y'$（$\vb r'=(x',y',0)$，对整个平面积分）在$z>0$里调和，$\vb r$趋于平面上的点时$u$趋于那里的$g$，$|\vb r|\to\infty$时$u\to0$；这样的$u$只有这一个。$\frac z{2\pi|\vb r-\vb r'|^3}$叫作半空间的泊松核（Poisson kernel）。
 
+:::proof
 **证明思路**：$V$无界，不能用定理 3，直接验证。核是$-\frac1{2\pi}\pdv{}z\frac1{|\vb r-\vb r'|}$，$z>0$时光滑、对$\vb r$调和；$g$连续、只在有界的范围里不为零，求导可以移进积分号（区间上见[含参变量积分](lesson:math.analysis.parameter-integrals#thm-leibniz-rule)，这里同理），所以$u$调和，远处$u\to0$。核是正的，用极坐标（polar coordinates），它在平面上的积分是$\int_0^\infty\frac{zs}{(s^2+z^2)^{3/2}}\,\dd s=1$；$z\to0$时，离垂足超过$\rho$的部分只有$\frac z{\sqrt{\rho^2+z^2}}\to0$，权重集中到垂足，所以$u\to g$。唯一：差在平面上为$0$、在远处趋于零，在越来越大的半球上用:term[极值原理]{id="math.pde.maximum-principle"}。
+:::
 
 $u$是边界值的加权平均，核就是权重。边界情况：$g=1$时公式给出$u=1$，在远处不趋于零，$1+z$也取到同样的边界值。
 

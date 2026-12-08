@@ -22,7 +22,9 @@ $z^2=-1$在:term[复数]{id="math.complex-analysis.complex-number"}（complex nu
 ::anchor{id="thm-de-moivre"}
 **定理（:term[棣莫弗公式]{id="math.complex-analysis.de-moivre-formula"}，de Moivre's formula）**　对每个整数$n$和实数$\theta$，$(\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta$，即$(e^{i\theta})^n=e^{in\theta}$。
 
+:::proof
 **证明**：由[指数法则](lesson:math.complex-analysis.complex-exponential#thm-exp-addition)，$e^{i\theta}$自乘$n$次是$e^{in\theta}$；$n<0$时再用$e^{-i\theta}=\frac1{e^{i\theta}}$。把两边按:term[指数形式]{id="math.complex-analysis.exponential-form"}（exponential form）的定义写开，就是要证的等式。
+:::
 
 为什么有用：非零:term[复数]{id="math.complex-analysis.complex-number"}$z=re^{i\theta}$的$n$次方是$z^n=r^ne^{in\theta}$，:term[模]{id="math.complex-analysis.modulus"}（modulus）变成$r^n$，:term[辐角]{id="math.complex-analysis.argument"}（argument）变成$n\theta$，不必把$n$个因子乘开。例如$1+i=\sqrt2e^{i\pi/4}$，$(1+i)^8=16e^{2\pi i}=16$。边界情况：$n$不是整数时公式不能照搬，$\bigl(e^{i\theta}\bigr)^{1/2}$连意思都还没有，平方等于$e^{i\theta}$的数有两个：$e^{i\theta/2}$和$-e^{i\theta/2}$。
 
@@ -36,7 +38,9 @@ $z^2=-1$在:term[复数]{id="math.complex-analysis.complex-number"}（complex nu
 ::anchor{id="thm-nth-roots"}
 **定理**　设$w=\rho e^{i\varphi}\ne0$，$\rho>0$。则$w$恰有$n$个$n$次方根$z_k=\sqrt[n]\rho\,e^{i(\varphi+2k\pi)/n}$，$k=0,1,\dots,n-1$；它们是以原点为圆心、$\sqrt[n]\rho$为半径的圆的内接正$n$边形的顶点。
 
+:::proof
 **证明**：设$z=re^{i\theta}$（$r>0$），由:term[棣莫弗公式]{id="math.complex-analysis.de-moivre-formula"}，$z^n=w$就是$r^ne^{in\theta}=\rho e^{i\varphi}$。两个非零复数相等，当且仅当:term[模]{id="math.complex-analysis.modulus"}相等、:term[辐角]{id="math.complex-analysis.argument"}相差$2\pi$的整数倍，所以$r^n=\rho$，$n\theta=\varphi+2k\pi$（$k$是整数），即$r=\sqrt[n]\rho$，$\theta=\frac{\varphi+2k\pi}n$。$k$换成$k+n$时$\theta$增加$2\pi$，是同一个点；$k=0,1,\dots,n-1$时这些$\theta$两两之差不为$0$、绝对值小于$2\pi$，给出$n$个不同的点。它们的模都是$\sqrt[n]\rho$，相邻两个的辐角差$\frac{2\pi}n$，所以组成正$n$边形。
+:::
 
 ### 单位根
 
@@ -50,7 +54,9 @@ $1$的$n$个:term[$n$次方根]{id="math.complex-analysis.nth-root"}$e^{2k\pi i/
 ::anchor{id="thm-quadratic"}
 **定理**　设$a$、$b$、$c$是:term[复数]{id="math.complex-analysis.complex-number"}，$a\ne0$，$s$是$b^2-4ac$的一个平方根。则$az^2+bz+c=0$的根恰是$\frac{-b+s}{2a}$和$\frac{-b-s}{2a}$。
 
+:::proof
 **证明**：配方，$4a(az^2+bz+c)=(2az+b)^2-(b^2-4ac)$，所以方程等价于$(2az+b)^2=s^2$，即$(2az+b-s)(2az+b+s)=0$。由$|z_1z_2|=|z_1||z_2|$，两个复数的积为$0$当且仅当其中一个为$0$，所以$z=\frac{-b+s}{2a}$或$z=\frac{-b-s}{2a}$。
+:::
 
 为什么有用：判别式不必是正实数，取它的哪一个平方根都行，另一个平方根是$-s$，只是把两个根的名字对调。实系数的方程判别式为负时，就得到一对:term[共轭]{id="math.complex-analysis.conjugate"}（complex conjugate）的根。边界情况：$s=0$时两个根重合，是一个二重根。
 

@@ -27,19 +27,25 @@ $m\times n$矩阵$A$的各列在$\R^m$里:term[生成]{id="math.linear-algebra.s
 ::anchor{id="thm-solvability"}
 **两个子空间管着方程组**　$A\vb x=\vb b$有解，当且仅当$\vb b\in C(A)$；有解时，全部的解是$\vb p+\vb h$，$\vb p$是任意一个:term[特解]{id="math.linear-algebra.particular-solution"}（particular solution），$\vb h$取遍$N(A)$。所以有解时解唯一，当且仅当$N(A)=\{\vb 0\}$，即$A$的各列:term[线性无关]{id="math.linear-algebra.linearly-independent"}（linearly independent）。
 
+:::proof
 **证明思路**：第一句就是$C(A)$等于全体$A\vb x$；第二句是[解集的结构](lesson:math.linear-algebra.solution-sets#thm-structure)。各列线性无关，说的正是只有$\vb x=\vb 0$使$x_1\vb a_1+\dots+x_n\vb a_n=\vb 0$，即$N(A)=\{\vb 0\}$。
+:::
 
 ### 求两组基
 
 ::anchor{id="thm-column-basis"}
 **:term[列空间]{id="math.linear-algebra.column-space"}的:term[基]{id="math.linear-algebra.basis"}**　把$A$化成:term[行阶梯形]{id="math.linear-algebra.row-echelon-form"}（row echelon form），有:term[主元]{id="math.linear-algebra.pivot"}（pivot）的那些列对应的$A$的原来的列，是$C(A)$的一组基；$C(A)$的:term[维数]{id="math.linear-algebra.dimension"}（dimension）等于主元的个数。
 
+:::proof
 **证明思路**：$C(A)$由$A$的各列:term[生成]{id="math.linear-algebra.span"}，用[挑出一组基的办法](lesson:math.linear-algebra.basis-dimension#thm-pivot-basis)即得。要用原来的列，因为:term[初等行变换]{id="math.linear-algebra.elementary-row-operation"}（elementary row operations）不改变$A\vb x=\vb 0$的解，也就不改变各列之间的线性关系（linear relation），却会改变各列本身，从而改变列空间（常见误区）。
+:::
 
 ::anchor{id="thm-null-basis"}
 **:term[零空间]{id="math.linear-algebra.null-space"}的基**　把$A\vb x=\vb 0$的:term[通解]{id="math.linear-algebra.general-solution"}（general solution）写成$t_1\vb v_1+\dots+t_k\vb v_k$，每个:term[自由变量]{id="math.linear-algebra.free-variable"}（free variable）对应一个向量，$\vb v_1,\dots,\vb v_k$就是$N(A)$的一组基；$N(A)$的维数等于自由变量的个数。
 
+:::proof
 **证明思路**：由[齐次解的基](lesson:math.linear-algebra.basis-dimension#thm-solution-basis)即得。
+:::
 
 主元的个数加上自由变量的个数等于列数$n$，所以$\dim C(A)+\dim N(A)=n$。这件事在[秩与秩-零化度定理](lesson:math.linear-algebra.rank-nullity)里会单独讲：列空间越大，零空间就越小。
 

@@ -31,7 +31,9 @@ status: reviewed
 ::anchor{id="thm-equinumerous"}
 **定理**　设$A$、$B$、$C$是集合。(1) ${|A|=|A|}$；(2) 若${|A|=|B|}$，则${|B|=|A|}$；(3) 若${|A|=|B|}$且${|B|=|C|}$，则${|A|=|C|}$。
 
+:::proof
 **证明**：(1) :term[恒等映射]{id="math.logic-sets.identity-map"}（identity map）$\mathrm{id}_A$是双射。(2)、(3) 设$f:A\to B$、$g:B\to C$是双射，由[复合映射与逆映射](lesson:math.logic-sets.composition-inverse#thm-inverse-composite)，:term[逆映射]{id="math.logic-sets.inverse-map"}（inverse map）$f^{-1}:B\to A$和$g\circ f:A\to C$也是双射。
+:::
 
 由 (2)，说等势不必分先后；由 (3)，可以借$B$来过渡。
 
@@ -52,7 +54,9 @@ status: reviewed
 ::anchor{id="thm-naturals-infinite"}
 **定理**　有限集不会和它的:term[真子集]{id="math.logic-sets.proper-subset"}等势；$\N$是无限集。
 
+:::proof
 **证明**：设$B$是有限集$A$的真子集，取$a\in A$，$a\notin B$。由 (3)、(2)，$B$有限，$B\cup\{a\}$的元素个数比$B$的多$1$，又不超过$A$的；所以$B$的元素个数比$A$的小，由 (1)，两者不等势。$\N$却和真子集$\N^+$等势，所以不是有限集。
+:::
 
 由等势的定理，和$\N$等势的也都是无限集。$\N$的非空子集是无限集，当且仅当它没有最大的数，见[可数集的子集与有理数集](lesson:math.logic-sets.countable-subsets)。
 
@@ -72,16 +76,20 @@ status: reviewed
 ::anchor{id="thm-integers-countable"}
 **定理**　$\Z$是可数集。
 
+:::proof
 **证明**：照$0,1,-1,2,-2,\dots$来排：令$f:\N\to\Z$，$n$是奇数时$f(n)=\frac{n+1}2$，$n$是偶数时$f(n)=-\frac n2$。再令$g:\Z\to\N$，$k>0$时$g(k)=2k-1$，$k\le0$时$g(k)=-2k$。$n$是奇数时$f(n)>0$，$g(f(n))=2f(n)-1=n$；$n$是偶数时$f(n)\le0$，$g(f(n))=-2f(n)=n$；分$k>0$、$k\le0$，同样算得$f(g(k))=k$。所以$g$是$f$的:term[逆映射]{id="math.logic-sets.inverse-map"}，$f$是双射。
+:::
 
 两个自然数也能合成一个：$40=2^3(2\cdot2+1)$，由$40$就认得出$3$和$2$。
 
 ::anchor{id="thm-pairs-countable"}
 **定理**　(1) $\N\times\N$是可数集。(2) $A$、$B$是可数集时，:term[笛卡儿积]{id="math.logic-sets.cartesian-product"}（Cartesian product）$A\times B$也是可数集。
 
+:::proof
 **证明**：(1) 证$(m,n)\mapsto2^m(2n+1)-1$是$\N\times\N\to\N$的双射，也就是每个正整数恰有一种写法$2^m(2n+1)$。至少一种，用:term[强归纳法]{id="math.logic-sets.strong-induction"}（strong induction）：$1=2^0\cdot1$；$a\ge2$时，设比$a$小的正整数都写得出，若$a$是奇数$2n+1$，取$m=0$，若$a$是偶数$2j$，由:term[归纳假设]{id="math.logic-sets.induction-hypothesis"}（induction hypothesis）$j=2^m(2n+1)$，$a=2^{m+1}(2n+1)$。至多一种：设$2^m(2n+1)=2^k(2l+1)$，若$m<k$，约去$2^m$，左边是奇数，右边是偶数，矛盾；$m>k$同理。所以$m=k$，$n=l$。
 
 (2) 取双射$p:\N\to A$、$q:\N\to B$，则$(m,n)\mapsto(p(m),q(n))$是$\N\times\N\to A\times B$的双射，逆映射是$(a,b)\mapsto(p^{-1}(a),q^{-1}(b))$。所以$A\times B$与$\N\times\N$等势，由 (1)，也与$\N$等势。
+:::
 
 $\N\times\N$也可以照几何图像那样沿斜线排，$(m,n)$的编号是$\frac{(m+n)(m+n+1)}2+n$（证明见第 6 题）；数学分析[级数的重排](lesson:math.analysis.rearrangement#thm-cauchy-product)算:term[柯西乘积]{id="math.analysis.cauchy-product"}（Cauchy product）时按「对角线」排，就是这样。$\Q$也是可数集，证明见[可数集的子集与有理数集](lesson:math.logic-sets.countable-subsets)。
 

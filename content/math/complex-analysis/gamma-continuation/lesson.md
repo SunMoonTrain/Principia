@@ -31,6 +31,7 @@ status: reviewed
 ::anchor{id="thm-gamma-holomorphic"}
 **定理**　设$\Re z>0$。则$\int_0^{+\infty}t^{z-1}e^{-t}\dd t$绝对收敛，记作$\Gamma(z)$；这样得到的$\Gamma$在右半平面$\Re z>0$上:term[全纯]{id="math.complex-analysis.holomorphic-function"}（holomorphic），$\Gamma'(z)=\int_0^{+\infty}t^{z-1}\ln t\,e^{-t}\dd t$。
 
+:::proof
 **证明**：记$x=\Re z$。由[伽马函数](lesson:math.analysis.gamma-function#thm-gamma-converges)一节的定理 1，$s>0$时$\int_0^{+\infty}t^{s-1}e^{-t}\dd t$收敛，取$s=x$就知道$\Gamma(z)$绝对收敛。先准备两个不等式：对复数$w$，由$e^w=\sum_{n\ge0}\frac{w^n}{n!}$（见[指数函数的幂级数](lesson:math.complex-analysis.complex-power-series#thm-exp-power-series)），$|e^w-1-w|\le\sum_{n\ge2}\frac{|w|^n}{n!}\le|w|^2e^{|w|}$；由$e^u\ge1+u>u$（[微分中值定理](lesson:math.calculus.mean-value-theorem)第 5 题）取$u=\frac x8|\ln t|$，这时$e^u$是$t^{x/8}$、$t^{-x/8}$中较大的那个，得$|\ln t|<\frac8x\bigl(t^{x/8}+t^{-x/8}\bigr)$。
 
 取$0<|h|\le\frac x2$。由[指数法则](lesson:math.complex-analysis.complex-exponential#thm-exp-addition)，$t^{z+h-1}=t^{z-1}e^{h\ln t}$；在第一个不等式里取$w=h\ln t$，用$e^{|h||\ln t|}\le t^{x/2}+t^{-x/2}$，再把第二个不等式平方（$(a+b)^2\le2a^2+2b^2$），得
@@ -40,6 +41,7 @@ $$
 $$
 
 右边乘开是四项，各是$t^{s-1}e^{-t}$乘常数，$s$依次取$\frac{7x}4$、$\frac{5x}4$、$\frac{3x}4$、$\frac x4$，都是正数，所以右边的积分收敛，记作$K|h|$。同样由第二个不等式，候选的导数$\int_0^{+\infty}t^{z-1}\ln t\,e^{-t}\dd t$也绝对收敛。左边正是差商（difference quotient）和候选导数之差的被积函数，所以差的模不超过$K|h|$，$h\to0$时趋于$0$：$\Gamma$在$z$处:term[复可导]{id="math.complex-analysis.complex-derivative"}（complex differentiable），导数就是这个积分。
+:::
 
 为什么想到这么做：伽马函数一节定理 4 用的积分号下求导（differentiation under the integral sign）只管实参数，这里照[高阶导数与莫雷拉定理](lesson:math.complex-analysis.higher-derivatives#thm-cauchy-type)一节第一个定理的证明，把差商和候选导数之差对所有$t$统一地用$|h|$乘一个和$h$无关的可积函数控制住。
 
@@ -50,7 +52,9 @@ $$
 ::anchor{id="thm-gamma-recursion-complex"}
 **定理**　$\Re z>0$时$\Gamma(z+1)=z\Gamma(z)$。
 
+:::proof
 **证明**：$\Re(z+1)>1$，由[求导法则](lesson:math.complex-analysis.complex-derivative#thm-derivative-rules)，$\Gamma(z+1)$和$z\Gamma(z)$都在右半平面上:term[全纯]{id="math.complex-analysis.holomorphic-function"}。右半平面是:term[区域]{id="math.complex-analysis.domain"}，由[伽马函数](lesson:math.analysis.gamma-function#thm-gamma-recursion)一节的定理 2，两者在:term[正实轴]{id="math.complex-analysis.real-axis"}（positive real axis）上相等，特别是在收敛到$1$的点$1+\frac1k$（$k=1,2,\dots$）上相等；由:term[唯一性定理]{id="math.complex-analysis.identity-theorem"}，两者在整个右半平面上相等。
+:::
 
 为什么这样证：两边都全纯，唯一性定理把正实轴上的等式推到整个右半平面，不必对:term[复数]{id="math.complex-analysis.complex-number"}$z$再做一遍:term[分部积分]{id="math.calculus.integration-by-parts"}（integration by parts）。
 
@@ -59,9 +63,11 @@ $$
 ::anchor{id="thm-gamma-continuation"}
 **定理**　对正整数$n$，记$D_n$是半平面$\Re z>-n$去掉$0,-1,\dots,-(n-1)$得到的集合，$\Gamma_n(z)=\frac{\Gamma(z+n)}{z(z+1)\cdots(z+n-1)}$。则$\Gamma_n$在$D_n$上:term[全纯]{id="math.complex-analysis.holomorphic-function"}，在右半平面上等于$\Gamma$，并且在$D_n$上$\Gamma_{n+1}=\Gamma_n$。于是在$D=\C\setminus\{0,-1,-2,\dots\}$上令$\Gamma(z)=\Gamma_n(z)$（$n$取任何一个使$\Re z>-n$的正整数），就得到$\Gamma$到$D$的:term[解析延拓]{id="math.complex-analysis.analytic-continuation"}，它是唯一的，并且在整个$D$上$\Gamma(z+1)=z\Gamma(z)$。
 
+:::proof
 **证明**：$z\in D_n$时$\Re(z+n)>0$，分母不为$0$，由求导法则$\Gamma_n$在$D_n$上全纯。$\Re z>0$时，依次对$z+n-1$、…、$z$用递推公式，得$\Gamma(z+n)=(z+n-1)\cdots(z+1)z\,\Gamma(z)$，即$\Gamma_n(z)=\Gamma(z)$；$z\in D_n$时由$\Gamma(z+n+1)=(z+n)\Gamma(z+n)$，$\Gamma_{n+1}(z)$的分子、分母约去$z+n\ne0$就是$\Gamma_n(z)$。所以$D$上的$\Gamma$不依赖$n$的取法，在每个$D_n$上等于$\Gamma_n$，因而全纯。
 
 $D$是:term[区域]{id="math.complex-analysis.domain"}：每一点离$0,-1,-2,\dots$都有一段正的距离，以它为圆心的小:term[开圆盘]{id="math.complex-analysis.open-disc"}（open disc）落在$D$里；每一点都能先竖直移到:term[虚部]{id="math.complex-analysis.imaginary-part"}为$1$或$-1$的直线上（不越过:term[实轴]{id="math.complex-analysis.real-axis"}），再水平移进右半平面。由[延拓的唯一性](lesson:math.complex-analysis.analytic-continuation#thm-continuation-unique)，这个解析延拓是唯一的；$\Gamma(z+1)$和$z\Gamma(z)$都在$D$上全纯（$z\in D$时$z+1\in D$），在右半平面上相等，由:term[唯一性定理]{id="math.complex-analysis.identity-theorem"}在$D$上处处相等。
+:::
 
 为什么有用：在实轴上，延拓给出的正是伽马函数一节第 7 题「另行定义」的值，比如$\Gamma\bigl(-\frac12\bigr)=\frac{\Gamma(1/2)}{-1/2}=-2\sqrt\pi$。那里的定义不是随手的约定：在$D$上全纯、在正实轴上等于积分的函数只有这一个，用什么办法找到它都一样（本节第 5 题是另一种写法）。
 
@@ -72,7 +78,9 @@ $D$是:term[区域]{id="math.complex-analysis.domain"}：每一点离$0,-1,-2,\d
 ::anchor{id="thm-gamma-poles"}
 **定理**　对每个自然数$k$，$-k$是$\Gamma$的:term[一阶极点]{id="math.complex-analysis.pole"}（simple pole），:term[留数]{id="math.complex-analysis.residue"}（residue）$\Res_{z=-k}\Gamma(z)=\frac{(-1)^k}{k!}$。所以$\Gamma$是$\C$上的:term[亚纯函数]{id="math.complex-analysis.meromorphic-function"}（meromorphic function）。
 
+:::proof
 **证明**：取$n=k+1$，在$-k$附近$\Gamma(z)=\frac{g(z)}{z+k}$，$g(z)=\frac{\Gamma(z+k+1)}{z(z+1)\cdots(z+k-1)}$（$k=0$时分母是$1$）。$g$在:term[开圆盘]{id="math.complex-analysis.open-disc"}$|z+k|<1$上:term[全纯]{id="math.complex-analysis.holomorphic-function"}，$g(-k)=\frac{\Gamma(1)}{(-k)(-k+1)\cdots(-1)}=\frac{(-1)^k}{k!}\ne0$。$\Gamma$在$0<|z+k|<1$上全纯，由[极点的阶](lesson:math.complex-analysis.singularities#thm-pole-order)的定理（2），:term[孤立奇点]{id="math.complex-analysis.isolated-singularity"}（isolated singularity）$-k$是一阶极点，由[极点处的留数](lesson:math.complex-analysis.residue-theorem#thm-residue-poles)的定理（1）（$m=1$），留数是$g(-k)$；$\Gamma$在其余各点全纯，所以亚纯。
+:::
 
 为什么有用：有了留数，就能用:term[留数定理]{id="math.complex-analysis.residue-theorem"}（residue theorem）算$\Gamma$沿不经过极点的简单闭曲线（simple closed curve）的积分（例 2）。
 

@@ -27,26 +27,34 @@ status: reviewed
 ::anchor{id="thm-dependent-redundant"}
 **相关就有多余的向量**　$\vb v_1,\dots,\vb v_k$（$k\ge2$）线性相关，当且仅当其中某一个能用其余的向量线性表示；这时去掉它，:term[生成]{id="math.linear-algebra.span"}的:term[子空间]{id="math.linear-algebra.subspace"}不变。
 
+:::proof
 **证明思路**：若$c_1\vb v_1+\dots+c_k\vb v_k=\vb 0$而$c_j\ne0$，两边除以$c_j$再移项，就把$\vb v_j$写成了其余向量的组合。反过来，$\vb v_j=\sum_{i\ne j}a_i\vb v_i$移项，得到$\vb v_j$的系数为$-1$的线性关系。去掉以后生成的子空间不变，正是[生成与子空间](lesson:math.linear-algebra.span-subspaces)第 6 题。
+:::
 
 ### 用主元判断
 
 ::anchor{id="thm-independence-pivots"}
 **按列消元判断**　把$\vb v_1,\dots,\vb v_k$作为各列，化成:term[行阶梯形]{id="math.linear-algebra.row-echelon-form"}（row echelon form）。它们:term[线性无关]{id="math.linear-algebra.linearly-independent"}，当且仅当每一列都有:term[主元]{id="math.linear-algebra.pivot"}（pivot）；第$j$列没有主元时，$\vb v_j$能用它前面有主元的那些列对应的向量表示。
 
+:::proof
 **证明思路**：线性无关就是:term[齐次线性方程组]{id="math.linear-algebra.homogeneous-system"}（homogeneous linear system）$x_1\vb v_1+\dots+x_k\vb v_k=\vb 0$只有零解，也就是没有:term[自由变量]{id="math.linear-algebra.free-variable"}（free variable），每一列都有主元。若第$j$列没有主元，化成:term[简化行阶梯形]{id="math.linear-algebra.reduced-row-echelon-form"}（reduced row echelon form），令$x_j=1$、其余自由变量为$0$；第$j$列只在它左边那些主元所在的行里有非零的数，所以回代时右边的主变量（pivot variable）都是$0$。这个解把$\vb v_j$写成了它前面的主元列对应的向量的组合。
+:::
 
 ::anchor{id="thm-too-many"}
 **向量太多一定相关**　$\R^n$里多于$n$个向量一定:term[线性相关]{id="math.linear-algebra.linearly-dependent"}。
 
+:::proof
 **证明思路**：主元个数不超过行数$n$，多于$n$列时一定有一列没有主元。这也就是[线性方程组与高斯消元](lesson:math.linear-algebra.linear-systems)第 6 题：方程比未知数少的齐次方程组有不全为零的解。
+:::
 
 ### 线性无关与唯一的写法
 
 ::anchor{id="thm-unique-coefficients"}
 **写法唯一**　$\vb v_1,\dots,\vb v_k$:term[线性无关]{id="math.linear-algebra.linearly-independent"}，当且仅当$\Span\{\vb v_1,\dots,\vb v_k\}$里的每个向量都只有一种写法。
 
+:::proof
 **证明思路**：若$\vb b=\sum a_i\vb v_i=\sum b_i\vb v_i$，两式相减得$\sum(a_i-b_i)\vb v_i=\vb 0$；线性无关时每个$a_i-b_i=0$，两种写法相同。反过来，:term[零向量]{id="math.linear-algebra.zero-vector"}有写法$0\vb v_1+\dots+0\vb v_k$，写法唯一就说明只有零系数的组合等于零向量。
+:::
 
 [解集的结构](lesson:math.linear-algebra.solution-sets)第 6 题证明了:term[通解]{id="math.linear-algebra.general-solution"}（general solution）里参数的取法唯一，说的正是通解里那几个向量线性无关：每个向量在自己的:term[自由变量]{id="math.linear-algebra.free-variable"}的位置上是$1$，在别的自由变量的位置上是$0$。
 

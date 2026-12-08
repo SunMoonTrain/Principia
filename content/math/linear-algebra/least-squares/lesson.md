@@ -31,14 +31,18 @@ status: reviewed
 ::anchor{id="thm-normal-equations"}
 **:term[法方程]{id="math.linear-algebra.normal-equations"}（normal equations）**　$\hat{\vb x}$是$A\vb x=\vb b$的:term[最小二乘解]{id="math.linear-algebra.least-squares-solution"}，当且仅当$A\T A\hat{\vb x}=A\T\vb b$。这个方程组总有解。
 
+:::proof
 **证明思路**：$C(A)$是$\R^m$的:term[子空间]{id="math.linear-algebra.subspace"}，由[正交投影离得最近](lesson:math.linear-algebra.orthogonal-projection#thm-best-approximation)，$\|A\vb x-\vb b\|$最小，当且仅当$A\hat{\vb x}=\operatorname{proj}_{C(A)}\vb b$，即$\vb b-A\hat{\vb x}$和$C(A)$:term[正交]{id="math.linear-algebra.orthogonal"}（orthogonal）。这又等价于残差和$A$的每一列正交；$A\T\vb r$的第$j$个元素正是$A$的第$j$列和$\vb r$的:term[点积]{id="math.linear-algebra.dot-product"}，所以条件就是$A\T(\vb b-A\hat{\vb x})=\vb 0$。:term[投影]{id="math.linear-algebra.orthogonal-projection"}总存在，又在$C(A)$里，总有$\hat{\vb x}$使$A\hat{\vb x}$等于它，所以法方程总有解。
+:::
 
 「法」是法线的法，说的是垂直：残差垂直于:term[列空间]{id="math.linear-algebra.column-space"}。法方程把一个求最小值的问题，变成了一个$n$阶的:term[线性方程组]{id="math.linear-algebra.linear-system"}。
 
 ::anchor{id="thm-unique-least-squares"}
 **什么时候唯一**　若$A$的各列:term[线性无关]{id="math.linear-algebra.linearly-independent"}（linearly independent），则$A\T A$:term[可逆]{id="math.linear-algebra.invertible"}（invertible），最小二乘解唯一，$\hat{\vb x}=(A\T A)^{-1}A\T\vb b$。
 
+:::proof
 **证明思路**：$A\T A$是$n$阶:term[方阵]{id="math.linear-algebra.square-matrix"}（square matrix）。若$A\T A\vb x=\vb 0$，由[转置的运算律](lesson:math.linear-algebra.matrix-inverse#thm-transpose-laws)，$\vb x\T A\T A\vb x=(A\vb x)\cdot(A\vb x)=\|A\vb x\|^2=0$，所以$A\vb x=\vb 0$，各列线性无关，$\vb x=\vb 0$。由[可逆与方程组](lesson:math.linear-algebra.matrix-inverse#thm-invertible)，$A\T A$可逆。
+:::
 
 实际计算时不必求逆，直接解法方程就行（例 2）。
 

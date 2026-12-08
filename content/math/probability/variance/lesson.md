@@ -31,21 +31,27 @@ $X$取$499$、$501$的概率（probability）各是$\frac12$，$Y$取$480$、$52
 ::anchor{id="thm-zero-variance"}
 **定理**　设离散型随机变量$X$有方差，$\mu=\E(X)$，则$\Var(X)\ge0$；$\Var(X)=0$当且仅当$P(X=\mu)=1$。
 
+:::proof
 **证明**：$\sum_k(x_k-\mu)^2p_k$的各项都不小于$0$，和也不小于$0$。和是$0$当且仅当各项都是$0$，即${x_k\ne\mu}$的$p_k$都是$0$，也就是$P(X=\mu)=1$。
+:::
 
 ### 怎样算方差
 
 ::anchor{id="thm-variance-formula"}
 **定理**　设:term[离散型随机变量]{id="math.probability.discrete-random-variable"}$X$有:term[方差]{id="math.probability.variance"}，则$\Var(X)=\E(X^2)-[\E(X)]^2$。
 
+:::proof
 **证明**：记$\mu=\E(X)$。$(X-\mu)^2=X^2-2\mu X+\mu^2$的三项都是同一个$X$的函数，都有:term[期望]{id="math.probability.expectation"}，逐项求期望（见[数学期望](lesson:math.probability.expectation#thm-expectation-rules)），得$\E(X^2)-2\mu\cdot\mu+\mu^2=\E(X^2)-\mu^2$。
+:::
 
 为什么有用：不必先减去$\mu$再平方，$\mu$不是整数时省事得多。由$\Var(X)\ge0$还得到$\E(X^2)\ge[\E(X)]^2$，只有$X$以概率$1$取常数时才相等：平方的平均不小于平均的平方。热学的$\langle v^2\rangle-\langle v\rangle^2\ge0$（见[气体动理论](lesson:physics.thermal-physics.kinetic-theory)，:term[方均根速率]{id="physics.thermal-physics.rms-speed"}（root-mean-square speed）因此不小于平均速率）、线性代数[内积空间](lesson:math.linear-algebra.inner-product-spaces)第 6 题的$\bigl(\int_0^1f(x)\dd x\bigr)^2\le\int_0^1f(x)^2\dd x$，说的都是这件事。期望是$0$时，:term[标准差]{id="math.probability.standard-deviation"}就是方均根值（root-mean-square value），例如热学[能量均分定理](lesson:physics.thermal-physics.equipartition)第 6 题镜子的转角。
 
 ::anchor{id="thm-variance-linear"}
 **定理**　设离散型随机变量$X$有方差，$a$、$b$是常数，则$\Var(aX+b)=a^2\Var(X)$，标准差变成原来的$|a|$倍。
 
+:::proof
 **证明**：$(aX+b)^2\le2a^2X^2+2b^2$，所以$aX+b$也有方差。$\E(aX+b)=a\E(X)+b$，$aX+b-\E(aX+b)=a\bigl(X-\E(X)\bigr)$，平方以后提出$a^2$。
+:::
 
 为什么这样：加上常数，只是整体平移；乘上$a$，离期望的距离都变成原来的$|a|$倍。
 
@@ -61,6 +67,7 @@ $X$取$499$、$501$的概率（probability）各是$\frac12$，$Y$取$480$、$52
 ::anchor{id="thm-binomial-variance"}
 **定理**　参数为$p$的:term[两点分布]{id="math.probability.bernoulli-distribution"}（Bernoulli distribution）的:term[方差]{id="math.probability.variance"}是$p(1-p)$；参数为$n$、$p$的:term[二项分布]{id="math.probability.binomial-distribution"}（binomial distribution）的方差是$np(1-p)$。
 
+:::proof
 **证明**：两点分布的$X^2=X$，方差是$p-p^2$。$X\sim B(n,p)$、$n\ge2$时（$n=1$就是两点分布）先求$\E\bigl(X(X-1)\bigr)$：$k(k-1)\binom nk=n(n-1)\binom{n-2}{k-2}$（$2\le k\le n$，见[二项式定理](lesson:math.probability.binomial-theorem#thm-choose-leader)）把因数换成了和$k$无关的数，$k^2\binom nk$却不能这样换。$k=0$、$1$的项是$0$，所以
 
 $$
@@ -72,12 +79,14 @@ $$
 $$
 
 最后一步令$j=k-2$，用:term[二项式定理]{id="math.probability.binomial-theorem"}（binomial theorem）。于是$\E(X^2)=\E\bigl(X(X-1)\bigr)+\E(X)=n(n-1)p^2+np$，$\Var(X)=n(n-1)p^2+np-n^2p^2=np(1-p)$。
+:::
 
 $n$变成$4$倍，:term[标准差]{id="math.probability.standard-deviation"}$\sqrt{np(1-p)}$只变成$2$倍；由$\Var(aX+b)=a^2\Var(X)$，:term[频率]{id="math.probability.relative-frequency"}（relative frequency）$\frac Xn$的标准差是$\frac1n\sqrt{np(1-p)}=\sqrt{\frac{p(1-p)}n}$，随$n$增大而变小。$p(1-p)\le\frac14$，${n=1000}$时它不超过$0.016$：[二项分布与几何分布](lesson:math.probability.discrete-distributions)第 8 题随机问$1000$个人，问出的比例「可靠的程度」就这样量。数学分析[魏尔斯特拉斯逼近定理](lesson:math.analysis.weierstrass-approximation)的引理 (3)，算的正是二项分布的方差。
 
 ::anchor{id="thm-geometric-variance"}
 **定理**　参数为$p$的:term[几何分布]{id="math.probability.geometric-distribution"}（geometric distribution）的方差是$\frac{1-p}{p^2}$。
 
+:::proof
 **证明**：设$X$服从这个分布，记$q=1-p$。和二项分布一样先求$\E\bigl(X(X-1)\bigr)=\sum_{k=2}^{\infty}k(k-1)q^{k-1}p$，它的部分和是$pqS_n$，$S_n=\sum_{k=2}^nk(k-1)q^{k-2}$。也用错位相减，相邻两项系数的差是$k(k-1)-(k-1)(k-2)=2(k-1)$：
 
 $$
@@ -85,6 +94,7 @@ S_n-qS_n=2\sum_{k=2}^n(k-1)q^{k-2}-n(n-1)q^{n-1}.
 $$
 
 右边的和是$\sum_{j=1}^{n-1}jq^{j-1}$，$n\to\infty$时趋于$\frac1{p^2}$（见[数学期望](lesson:math.probability.expectation#thm-geometric-expectation)）。记$a=\ln\frac1q>0$，$x\to+\infty$时$\frac{x^2}{e^{ax}}$的分子、分母求两次导得$\frac2{a^2e^{ax}}\to0$（见[洛必达法则](lesson:math.calculus.lhopital#thm-lhopital)），所以$n^2q^n\to0$，$n(n-1)q^{n-1}\le\frac{n^2q^n}q\to0$。于是$pS_n\to\frac2{p^2}$；那个级数的各项都不小于$0$，部分和$pqS_n\to\frac{2q}{p^2}$，所以$\E\bigl(X(X-1)\bigr)=\frac{2q}{p^2}$，$\E(X^2)=\frac{2q}{p^2}+\frac1p$，方差是$\frac{2q}{p^2}+\frac1p-\frac1{p^2}=\frac q{p^2}$。
+:::
 
 $p$很小时，标准差$\frac{\sqrt{1-p}}p$和:term[期望]{id="math.probability.expectation"}$\frac1p$差不多大：掷骰子等第一个$6$点，平均要掷$6$次，标准差约有$5.5$次。只说平均要等多久，会漏掉等的次数散得很开这一点。
 

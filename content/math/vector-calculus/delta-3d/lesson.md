@@ -38,7 +38,9 @@ $\delta^3(\vb r)=\delta(x)\delta(y)\delta(z)$叫作:term[三维$\delta$函数]{i
 ::anchor{id="thm-div-point-source"}
 $\divg\frac{\uv r}{r^2}=4\pi\delta^3(\vb r)$。意思是：对每一个原点不在边界上的区域$V$，$\oint_{\partial V}\frac{\uv r}{r^2}\cdot\dd\vb a=4\pi\iiint_V\delta^3(\vb r)\dd V$，原点在$V$里面时两边都是$4\pi$，在外面时都是$0$。
 
+:::proof
 **证明思路**：原点在$V$外面时，$\frac{\uv r}{r^2}$在$V$上有:term[连续]{id="math.vector-calculus.continuous"}的:term[偏导数]{id="math.vector-calculus.partial-derivative"}（partial derivative），:term[散度]{id="math.vector-calculus.divergence"}为零，由:term[散度定理]{id="math.vector-calculus.divergence-theorem"}，:term[通量]{id="math.vector-calculus.flux"}是零。原点在$V$里面时，挖掉一个以原点为球心、半径为$\varepsilon$的小球：剩下的区域里散度为零，所以穿过$\partial V$的通量等于穿过小球面的通量，小球面上取:term[外法向]{id="math.vector-calculus.outward-normal"}（outward normal）。小球面上$\frac{\uv r}{r^2}\cdot\vb n=\frac1{\varepsilon^2}$，面积$4\pi\varepsilon^2$，通量是$4\pi$（[高斯公式（散度定理）](lesson:math.vector-calculus.divergence-theorem)第 6 题）。
+:::
 
 为什么是这个式子：散度定理照样成立，只是原点处有一个总量为$4\pi$的:term[点源]{id="math.vector-calculus.point-source"}，逐点求散度看不见它，$4\pi\delta^3$把它写了出来。把点源换成越来越小的一团，场的散度就是$4\pi$乘那一团的密度，团缩成一点时正好得到$4\pi\delta^3$（例 2）。物理里点电荷$q$的电场是$\frac q{4\pi\varepsilon_0}\frac{\uv r}{r^2}$，它的散度是$\frac q{\varepsilon_0}\delta^3(\vb r)$，正是:term[高斯定律]{id="physics.electromagnetism.gauss-law"}（Gauss's law）的微分形式在点电荷上的样子。
 
@@ -47,7 +49,9 @@ $\divg\frac{\uv r}{r^2}=4\pi\delta^3(\vb r)$。意思是：对每一个原点不
 ::anchor{id="thm-laplacian-inverse-r"}
 $r\ne0$时$\nabla\frac1r=-\frac{\uv r}{r^2}$，所以$\divg\nabla\frac1r=-4\pi\delta^3(\vb r)$；平移以后，$\divg\nabla\frac1{|\vb r-\vb r'|}=-4\pi\delta^3(\vb r-\vb r')$（对$\vb r$求导，$\vb r'$固定）。$\divg\nabla$就是:term[拉普拉斯算子]{id="math.vector-calculus.laplacian"}（Laplacian）$\lap$，所以这两个式子也写成$\lap\frac1r=-4\pi\delta^3(\vb r)$和$\lap\frac1{|\vb r-\vb r'|}=-4\pi\delta^3(\vb r-\vb r')$。
 
+:::proof
 **证明思路**：直接求:term[偏导数]{id="math.vector-calculus.partial-derivative"}，$\pdv{}x\frac1r=-\frac1{r^2}\pdv rx=-\frac x{r^3}$，另两个分量同理，$\nabla\frac1r=-\frac{\vb r}{r^3}=-\frac{\uv r}{r^2}$。再由上面的结论，$\divg\nabla\frac1r=\divg\bigl(-\frac{\uv r}{r^2}\bigr)=-4\pi\delta^3(\vb r)$；把原点挪到$\vb r'$，就是第二个式子。
+:::
 
 为什么有用：在原点以外$\divg\nabla\frac1r=0$，$\frac1r$的:term[梯度]{id="math.vector-calculus.gradient"}（gradient）的:term[散度]{id="math.vector-calculus.divergence"}全部集中在原点。所以把:term[点源]{id="math.vector-calculus.point-source"}的$\frac1{|\vb r-\vb r'|}$按密度$\rho(\vb r')$叠加起来，$f(\vb r)=\frac1{4\pi}\iiint\frac{\rho(\vb r')}{|\vb r-\vb r'|}\dd V'$满足$\lap f=-\rho$：对$\vb r$求梯度的散度、移进积分号，再用筛选性质（第 7 题）。这一步把$\delta^3$当普通函数在积分号下处理，严格的证明这里不给；电磁学由此从库仑定律得到电势满足的方程。
 

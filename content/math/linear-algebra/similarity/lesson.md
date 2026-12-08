@@ -31,7 +31,9 @@ status: reviewed
 ::anchor{id="thm-change-operator"}
 **换:term[基]{id="math.linear-algebra.basis"}时:term[算子]{id="math.linear-algebra.linear-operator"}的矩阵怎样变**　设$\mathcal B$、$\mathcal C$是$V$的两组基，$P=P_{\mathcal B\leftarrow\mathcal C}$是:term[基变换矩阵]{id="math.linear-algebra.change-of-basis-matrix"}（change-of-basis matrix），它的各列是$[\vb c_k]_{\mathcal B}$。则$[T]_{\mathcal C}=P^{-1}[T]_{\mathcal B}P$。
 
+:::proof
 **证明思路**：对每个$\vb v$，由[换算坐标](lesson:math.linear-algebra.change-of-basis#thm-change-of-basis)，$[T(\vb v)]_{\mathcal C}=P^{-1}[T(\vb v)]_{\mathcal B}=P^{-1}[T]_{\mathcal B}[\vb v]_{\mathcal B}=P^{-1}[T]_{\mathcal B}P[\vb v]_{\mathcal C}$。另一方面$[T(\vb v)]_{\mathcal C}=[T]_{\mathcal C}[\vb v]_{\mathcal C}$，而$[\vb v]_{\mathcal C}$可以是任何一列数，所以两个矩阵相等。
+:::
 
 从右往左读$P^{-1}[T]_{\mathcal B}P$：先用$P$把$\mathcal C$坐标换成$\mathcal B$坐标，再在$\mathcal B$坐标里作用$T$，最后用$P^{-1}$换回$\mathcal C$坐标。
 
@@ -45,7 +47,9 @@ status: reviewed
 ::anchor{id="thm-similar-invariants"}
 **:term[相似]{id="math.linear-algebra.similar"}的矩阵的:term[秩]{id="math.linear-algebra.rank"}（rank）和幂**　若$B=P^{-1}AP$，则$\rank B=\rank A$，并且对每个正整数$k$，$B^k=P^{-1}A^kP$。
 
+:::proof
 **证明思路**：$A$、$B$是同一个:term[算子]{id="math.linear-algebra.linear-operator"}$T$在两组:term[基]{id="math.linear-algebra.basis"}下的矩阵，秩都是$\dim\im T$；也可以由[秩与秩-零化度定理](lesson:math.linear-algebra.rank-nullity)第 5 题，乘上:term[可逆]{id="math.linear-algebra.invertible"}矩阵，秩不变大，再乘回去也不变大。幂：$B^2=P^{-1}APP^{-1}AP=P^{-1}A^2P$，中间的$PP^{-1}$都消掉了，$B^k$同理。
+:::
 
 所以$A$满足$A^2=O$、$A^2=A$这样的等式时，和它相似的矩阵也满足。相似的矩阵还有别的共同点，以后在[对角化](lesson:math.linear-algebra.diagonalization)里会看到。反过来，若能挑一组基，使算子的矩阵是:term[对角矩阵]{id="math.linear-algebra.diagonal-matrix"}（diagonal matrix），算它的幂就只要把对角元（diagonal entries）各自乘方，这正是:term[对角化]{id="math.linear-algebra.diagonalization"}（diagonalization）要做的事。
 

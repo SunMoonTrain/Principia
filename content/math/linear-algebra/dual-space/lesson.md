@@ -38,7 +38,9 @@ $f(x,y,z)=2x-y+3z$满足$f(\vb u+\vb v)=f(\vb u)+f(\vb v)$、$f(c\vb u)=cf(\vb u
 ::anchor{id="thm-dual-basis"}
 **对偶基是一组基**　对偶基存在而且唯一，是$V^*$的一组基，所以$\dim V^*=\dim V$；每个线性函数都写成$f=f(\vb b_1)f_1+\dots+f(\vb b_n)f_n$。在$\R^n$里，$f_i$就是矩阵$P_{\mathcal B}^{-1}$的第$i$行（乘列向量$\vb x$）。
 
+:::proof
 **证明思路**：一个线性函数由它在一组基上的值完全决定，这些值也可以随便指定：要$f(\vb b_j)=a_j$，令$f(\vb v)=a_1c_1+\dots+a_nc_n$即可，所以满足条件的$f_i$存在而且唯一。$a_1f_1+\dots+a_nf_n=0$时，两边作用在$\vb b_j$上得$a_j=0$，所以它们:term[线性无关]{id="math.linear-algebra.linearly-independent"}（linearly independent）；$f$和$f(\vb b_1)f_1+\dots+f(\vb b_n)f_n$在每个$\vb b_j$上的值相同，所以相等，于是对偶基:term[生成]{id="math.linear-algebra.span"}（span）$V^*$。在$\R^n$里，$P_{\mathcal B}^{-1}P_{\mathcal B}=I$说的正是：$P_{\mathcal B}^{-1}$的第$i$行乘$\vb b_j$，$i=j$时得$1$，否则得$0$。
+:::
 
 ### 换基时，向量和余向量反着变
 
@@ -47,7 +49,9 @@ $f(x,y,z)=2x-y+3z$满足$f(\vb u+\vb v)=f(\vb u)+f(\vb v)$、$f(c\vb u)=cf(\vb u
 ::anchor{id="thm-dual-change"}
 **:term[余向量]{id="math.linear-algebra.covector"}的坐标跟着基变**　设$\mathcal C$是$V$的另一组基。则$[f]_{\mathcal C}=[f]_{\mathcal B}P_{\mathcal B\leftarrow\mathcal C}$，而$[\vb v]_{\mathcal C}=P_{\mathcal B\leftarrow\mathcal C}^{-1}[\vb v]_{\mathcal B}$：余向量的坐标用$P_{\mathcal B\leftarrow\mathcal C}$去乘，向量的坐标用它的逆去乘，两者正好相反。
 
+:::proof
 **证明思路**：记$P_{\mathcal B\leftarrow\mathcal C}=(p_{jk})$，它的第$k$列是$[\vb c_k]_{\mathcal B}$，即$\vb c_k=\sum_jp_{jk}\vb b_j$，所以$f(\vb c_k)=\sum_jf(\vb b_j)p_{jk}$，正是行$[f]_{\mathcal B}$乘矩阵的第$k$列。向量那一边就是[换算坐标](lesson:math.linear-algebra.change-of-basis#thm-change-of-basis)，$P_{\mathcal C\leftarrow\mathcal B}=P_{\mathcal B\leftarrow\mathcal C}^{-1}$。两者一乘，$[f]_{\mathcal C}[\vb v]_{\mathcal C}=[f]_{\mathcal B}[\vb v]_{\mathcal B}$，$f(\vb v)$这个数和基无关。
+:::
 
 举个例子：在一条直线上，把基向量从$1$米换成$1$厘米，新基向量是旧的$\frac1{100}$。一段$2$米的位移，坐标从$2$变成$200$，是原来的$100$倍；「每米升高$5$摄氏度」这个线性函数，在新基向量上的值是$0.05$，坐标是原来的$\frac1{100}$。两者一乘，温度升高的度数还是$10$。
 
