@@ -910,16 +910,54 @@ code {
 }
 
 .def-card-label {
-  margin-bottom: 2px;
+  margin-bottom: 4px;
   color: var(--accent);
-  font-size: 14px;
-  font-weight: 650;
+  font-size: 17px;
+  font-weight: 700;
   letter-spacing: 0.04em;
+}
+
+/* 系统字体没有粗体的电脑（见 bold-fallback.ts）：用描边把加粗的字补出来 */
+.no-bold strong,
+.no-bold b,
+.no-bold .def-card-label {
+  -webkit-text-stroke: 0.04em currentColor;
 }
 
 .def-card-sep {
   margin: 0 6px;
   opacity: 0.6;
+}
+
+/* 证明块：整个证明框起来，和定义卡片区分开（不上强调色）；完整的证明末尾有结束方框 */
+.proof-box {
+  margin: 0.2em 0 1.2em;
+  padding: 12px 18px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--muted);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--muted) 6%, var(--surface));
+}
+
+.proof-box > :last-child {
+  margin-bottom: 0;
+}
+
+/* 清掉浮动，方框不会掉到框外 */
+.proof-box::after {
+  content: '';
+  display: block;
+  clear: both;
+}
+
+.qed {
+  float: right;
+  margin-left: 12px;
+  color: var(--text-soft);
+}
+
+.qed-line {
+  margin-top: -0.4em;
 }
 
 /* 卡片自己有底色，跳过来时只让外圈亮一下 */

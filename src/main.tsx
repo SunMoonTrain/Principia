@@ -6,6 +6,9 @@ import { BrowserRouter } from 'react-router';
 import { App } from './App';
 import { ContentProvider } from './content/ContentContext';
 import { ProgressProvider } from './progress/ProgressContext';
+import { markMissingBold } from './styles/bold-fallback';
+
+markMissingBold();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

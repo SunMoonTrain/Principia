@@ -8,6 +8,7 @@ import { AnchorBlock } from '../components/AnchorBlock';
 import { AnimBlock, AnimLabel } from '../components/AnimBlock';
 import { ContentLink } from '../components/ContentLink';
 import { MathHtml } from '../components/MathHtml';
+import { ProofBlock } from '../components/ProofBlock';
 import { TermRef } from '../components/TermRef';
 
 function Plain({ children }: { children?: ReactNode }) {
@@ -20,6 +21,7 @@ const components = {
   'x-anim': AnimBlock,
   'x-anim-label': AnimLabel,
   'x-anchor': AnchorBlock,
+  'x-proof': ProofBlock,
   a: ContentLink,
 } as unknown as Partial<Components>;
 
@@ -29,6 +31,7 @@ const inertComponents = {
   'x-term': Plain,
   'x-anim': () => null,
   'x-anchor': Plain,
+  'x-proof': Plain,
   a: Plain,
 } as unknown as Partial<Components>;
 

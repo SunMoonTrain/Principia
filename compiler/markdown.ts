@@ -290,6 +290,7 @@ function transformNode(node: MdNode, ctx: MdContext, mode: Mode, para: Seen, top
       ctx.diags.error(ctx.file, line, node.name === 'anchor' ? '这里不能放锚点（只有正文里能放）' : `不认识的标记 ::${node.name}`);
       return [];
     case 'containerDirective': {
+      if (node.name === 'proof' && mode !== 'plain') return proofBlock(node, ctx, mode, para);
       if (node.name === 'anim' && mode === 'body') {
         const anim = processAnim(node, ctx);
         return anim ? [anim] : [];
@@ -410,6 +411,56 @@ function anchorTarget(node: MdNode, next: MdNode | undefined, ctx: MdContext, mo
     data: { hName: 'x-anchor', hProperties: { dataAnchor: id } },
     children: inner,
   };
+}
+
+/** 证明块开头那一段加粗的名字：完整的证明，还是只给思路。 */
+function proofKind(first: MdNode | undefined): 'proof' | 'sketch' | null {
+  const lead = first?.type === 'paragraph' ? first.children?.[0] : undefined;
+  if (lead?.type !== 'strong') return null;
+  const label = toString(lead as never).trim();
+  if (label === '证明') return 'proof';
+  if (label === '证明思路') return 'sketch';
+  return null;
+}
+
+/**
+ * `:::proof` 到 `:::` 之间是一个证明：第一段以 **证明** 或 **证明思路** 开头，后面的段落、行间公式、列表都算在里面。
+ * 网站把它框起来；完整的证明在最后一段末尾加上结束方框 □，只给思路的不加。
+ */
+function proofBlock(node: MdNode, ctx: MdContext, mode: Mode, para: Seen): MdNode[] {
+  const line = lineOf(ctx, node) ?? 1;
+  const blocks = node.children ?? [];
+  const extra = Object.keys(node.attributes ?? {});
+  if (extra.length) ctx.diags.error(ctx.file, line, `证明块不带属性，多了 ${extra.join('、')}`);
+  const kind = proofKind(blocks[0]);
+  if (!kind) {
+    ctx.diags.error(ctx.file, line, '证明块的第一段要以 **证明** 或 **证明思路** 开头');
+    return blocks.flatMap((child) => transformNode(child, ctx, mode, para, false));
+  }
+  for (const child of blocks) {
+    if (child.type === 'heading') ctx.diags.error(ctx.file, lineOf(ctx, child) ?? line, '证明块里不能写标题');
+    if (child.type === 'containerDirective' && child.name === 'proof') {
+      ctx.diags.error(ctx.file, lineOf(ctx, child) ?? line, '证明块里不能再套证明块');
+    }
+  }
+  transformChildren(node, ctx, mode, para);
+  const children = node.children ?? [];
+  if (kind === 'proof') {
+    const square = compileTex('\\square', false, ctx.macros);
+    const qed: MdNode = {
+      type: 'qed',
+      data: {
+        hName: 'span',
+        hProperties: { className: ['qed'], title: '证毕' },
+        hChildren: [{ type: 'element', tagName: 'x-math', properties: { dataHtml: square.html ?? '□' }, children: [] }],
+      },
+    };
+    const last = children[children.length - 1];
+    // 最后一块是段落：方框跟在这一段末尾，靠右；是行间公式、列表时另起一行
+    if (last?.type === 'paragraph') (last.children ??= []).push(qed);
+    else children.push({ type: 'paragraph', children: [qed], data: { hProperties: { className: ['qed-line'] } } });
+  }
+  return [{ type: 'proofBlock', data: { hName: 'x-proof', hProperties: { dataKind: kind } }, children }];
 }
 
 /** 去掉 hast 上的位置信息，内容包小一些。 */
