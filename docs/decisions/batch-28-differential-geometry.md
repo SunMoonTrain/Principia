@@ -4,6 +4,14 @@
 
 只调研、不动内容：这一份里写的大纲改动、术语表条目、收尾改动，都要用户批了以后，由落盘的会话照做。
 
+**勘误和补充**（写稿、审查时发现的，写代码的会话记；正文原话不改，以这里为准）：
+
+- 第 3.5 节例 1 的恒向线方程写成 $\varphi'\sin\theta=\cot\alpha\cdot\theta'$，错。$\alpha$ 从经线量起时应是 $\varphi'=-\frac{\tan\alpha}{\sin\theta}\theta'$（$\alpha=0$ 是经线）。`first-fundamental-form` 已照对的写，审查核过。
+- 第 3.5 节第 4 题把怀俄明州、科罗拉多州的面积写反了：科罗拉多更大。已写成「怀俄明是科罗拉多的几倍」，答案 0.941。
+- 「局部参数化」的统一说法：`regular-surfaces#def-regular-surface` 的定义要求像恰好是曲面落在某个小球里的部分，竖条、扇形、去掉一条母线的圆锥面照字面不算。`first-fundamental-form#def-wide-parametrization` 放宽了：满足那里 (1)–(4)、像落在 $S$ 上的参数化都叫局部参数化。后面的 `second-fundamental-form`、`gauss-map`、`christoffel-symbols`、`theorema-egregium`、`covariant-derivative`、`geodesics` 用到整块参数化（如整个去掉一条经线的球面）时，按这个锚点引，不再各自解释。
+- 各节安排里写「标链上别的领域的术语」的地方（如第 3.1、3.4 节），和第 5.5 节、plan.md「术语规范」矛盾，以后者为准：链上别的领域的术语不标，第一次出现括注英文。
+- 第 3.2 节开头的问题（方向盘打多少和车速有没有关系）：对真车不成立，轮胎有侧偏。`curvature` 已写成理想模型（轮子只沿自己的朝向滚），另起一段说真车开快了要多打一点。
+
 文中约定：
 
 - 行号照 2026-12-13 `main`（`acf8663`）的文件。`小节:行号` 指那一节的 `lesson.md`；`小节 pN` 指那一节的第 N 题；`#锚点` 指锚点。

@@ -2941,6 +2941,14 @@ math.analysis.completeness:
   - 另外定的：第二基本形式的系数用 $L$、$M$、$N$；用「最大公因数」，第一次出现提一句「也叫最大公约数」，画廊 `packages/sim/src/GalleryDemo.tsx` 的两处由写代码的会话改；`rational-construction` 第 8 题的链接收尾时改指 `integral-domains`。
   - 做法（写代码的会话定的）：写、审都用 Opus、思考强度高，提示词用「批次 28 起」那一版。每个写稿员在自己的工作树里写（`.worktrees/` 下，各自装依赖，这样几个会话同时构建、看页面互不干扰），审查员在同一个工作树里审；一波审完由写代码的会话并回批次的分支，同一领域几节往术语表末尾加的条目合并时接起来。先写第一波 4 节（两条线的第 1 步），你读过再发后面的。
   - 收尾时退回 `written`、随这一批复核的已写小节四节：变分法 `holonomic-constraints`（「测地线」进表），牛顿力学 `earth-rotation`（「傅科摆」进表），单变量微积分 `hyperbolic-functions`（第 8 题第 3 级提示），逻辑与集合 `rational-construction`（第 8 题的链接）。
+  - 写下来以后（写代码的会话记，每波补）：
+    - 第一波 4 节（`regular-curves`、`regular-surfaces`、`divisibility`、`groups`）、第二波 3 节（`curvature`、`first-fundamental-form`、`modular-arithmetic`）在 2026-12-13 写完、审过。每节的审查报告先各存一份：`docs/reviews/batch-28-<领域>-<小节>.md`，含修订说明和复核；不另汇总成每个领域一份（写代码的会话定的：每节的报告已经是完整的一轮，汇总只会重抄）。
+    - 篇幅：抽象代数三节都写到 30 分钟的上限（`full`，证明要写完），微分几何 27 到 29。后面的节下笔时就按预算控制。
+    - 「局部参数化」的两种宽严：`regular-surfaces#def-regular-surface` 的定义严（像恰好是曲面落在某个小球里的部分），`first-fundamental-form#def-wide-parametrization` 放宽成满足那里 (1)–(4)、像落在曲面上的参数化都算。后面的节用到整块参数化时按后一个锚点引。要不要回头把 `regular-surfaces` 的定义改成宽的，没定。
+    - 决定稿的勘误记在 `docs/decisions/batch-28-differential-geometry.md` 开头（恒向线方程、两个州的面积、方向盘和车速、链上术语标不标）。
+    - 现实说法、史实各被审查抓出一处错并改了：`curvature` 的「开快开慢方向盘打的一样」，`modular-arithmetic` 的「改用 13 位书号以后书店才能扫码」。审查凭已有知识核的，没联网。
+    - 扫补标时的排除：抽象代数的「对称」（`math.abstract-algebra.symmetry`）和逻辑与集合的「对称性」（`math.logic-sets.symmetric`）同名，「对称轴」「对称差」也不算。别的领域要不要补标「互素」「剩余类」「对称」「有限群」，收尾时一起扫。
+    - 给后面的节：`cosets-lagrange` 写稿时链 `divisibility` 的欧几里得引理，并写出「互素的数都整除时乘积也整除」那一步；「消去律」等后面几节用到时再定进不进表。
 
 **分工**：一共三个 agent：写代码、写内容、审内容。开发台阶 8、9 由写内容 agent 和审内容 agent 执行。写内容和审内容必须是两个独立会话。
 
