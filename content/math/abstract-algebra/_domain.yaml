@@ -137,3 +137,48 @@ glossary:
       作为集合是有限集的群，如正$n$边形的对称组成的群；它的元素个数叫作群的阶。
     definedIn: math.abstract-algebra.groups
     anchor: def-group-order
+  - id: math.abstract-algebra.congruence
+    zh: |
+      同余
+    en: |
+      congruence
+    brief: |
+      设$n$是正整数，整数$a$、$b$满足$n\mid a-b$时，说$a$与$b$模$n$同余，记作$a\equiv b\pmod n$。
+    definedIn: math.abstract-algebra.modular-arithmetic
+    anchor: def-congruence
+  - id: math.abstract-algebra.residue-class
+    zh: |
+      剩余类
+    en: |
+      residue class
+    brief: |
+      与整数$a$模$n$同余的全体整数组成的等价类$[a]$，也叫同余类；全部剩余类组成$\Z_n=\{[0],\dots,[n-1]\}$。
+    definedIn: math.abstract-algebra.modular-arithmetic
+    anchor: def-residue-class
+  - id: math.abstract-algebra.well-defined
+    zh: |
+      良定义
+    en: |
+      well-defined
+    brief: |
+      借代表元给商集（如$\Z_n$）的类规定一个值或一种运算时，换成同一个类里别的代表元，结果都不变，就说它是良定义的。
+    definedIn: math.abstract-algebra.modular-arithmetic
+    anchor: def-well-defined
+  - id: math.abstract-algebra.multiplicative-inverse
+    zh: |
+      乘法逆元
+    en: |
+      multiplicative inverse
+    brief: |
+      在$\Z_n$里，满足$[a][b]=[1]$的$[b]$叫作$[a]$的乘法逆元；它存在当且仅当$\gcd(a,n)=1$，存在时只有一个。
+    definedIn: math.abstract-algebra.modular-arithmetic
+    anchor: def-multiplicative-inverse
+  - id: math.abstract-algebra.euler-phi
+    zh: |
+      欧拉函数
+    en: |
+      Euler's totient function
+    brief: |
+      $\varphi(n)$是$\Z_n$里有乘法逆元的类的个数，即$1,2,\dots,n$里与$n$互素的数的个数（$n$是正整数）。
+    definedIn: math.abstract-algebra.modular-arithmetic
+    anchor: def-euler-phi
