@@ -30,7 +30,7 @@ const euclid: Machine<State, State> = {
 const options: PlaybackOptions = {
   names: ['a', 'b', 'steps'], stepsPerSecond: 2,
   pauses: [{ when: 'steps == 2', text: '先猜一猜：下一次相除，余数会是多少？' }],
-  goals: [{ when: 'b == 0', text: '让余数变成 0，读出最大公约数。' }],
+  goals: [{ when: 'b == 0', text: '让余数变成 0，读出最大公因数。' }],
 };
 
 export default function GalleryDemo() {
@@ -40,7 +40,7 @@ export default function GalleryDemo() {
   const b = Number(input);
   return <><div className="sim-demo">
     <h3>辗转相除法</h3>
-    <p>从 1071 和 462 开始，每步用除数和余数替换这两个数。余数为 0 时，被除数就是最大公约数。</p>
+    <p>从 1071 和 462 开始，每步用除数和余数替换这两个数。余数为 0 时，被除数就是最大公因数。</p>
     <StepperBar player={player}>
       <dl className="sim-state">
         <div data-touch={touchKind(events, 'a')}><dt>被除数 a</dt><dd>{state.a}</dd></div>
