@@ -68,3 +68,66 @@ glossary:
       各阶偏导数连续的$f(x,y,z)$，若等值面$f=c$上处处$\nabla f\ne\vb 0$，就说$c$是$f$的正则值；这时非空的$f=c$是正则曲面。
     definedIn: math.differential-geometry.regular-surfaces
     anchor: def-regular-value
+  - id: math.differential-geometry.curvature
+    zh: |
+      曲率
+    en: |
+      curvature
+    brief: |
+      以弧长$s$为参数的正则曲线在一点的$\kappa=|\vb r''(s)|$，即单位切向量每走单位长度转过的弧度；直线的曲率处处是$0$。
+    definedIn: math.differential-geometry.curvature
+    anchor: def-curvature
+  - id: math.differential-geometry.principal-normal
+    zh: |
+      主法向量
+    en: |
+      principal normal
+    brief: |
+      曲线上曲率$\kappa>0$处的单位向量$\vb N=\frac{\vb r''(s)}{\kappa}$（$s$是弧长）：和切向量垂直，指向曲线弯向的一侧。
+    definedIn: math.differential-geometry.curvature
+    anchor: def-principal-normal
+  - id: math.differential-geometry.radius-of-curvature
+    zh: |
+      曲率半径
+    en: |
+      radius of curvature
+    brief: |
+      曲线上曲率$\kappa>0$处的$\frac1\kappa$，即那一点密切圆的半径；曲率为$0$处没有曲率半径。
+    definedIn: math.differential-geometry.curvature
+    anchor: def-osculating-circle
+  - id: math.differential-geometry.osculating-circle
+    zh: |
+      密切圆
+    en: |
+      osculating circle
+    brief: |
+      曲线上曲率$\kappa>0$处，圆心在$\vb r+\frac1\kappa\vb N$、半径为$\frac1\kappa$的圆，$\vb N$是主法向量；圆在切线和$\vb N$张成的平面里，和曲线相切、曲率相同。
+    definedIn: math.differential-geometry.curvature
+    anchor: def-osculating-circle
+  - id: math.differential-geometry.first-fundamental-form
+    zh: |
+      第一基本形式
+    en: |
+      first fundamental form
+    brief: |
+      正则曲面上切向量长度的平方$\mathrm I(\vb w)=\vb w\cdot\vb w$；在局部参数化下写成$E\,\dd u^2+2F\,\dd u\,\dd v+G\,\dd v^2$，$E=\vb r_u\cdot\vb r_u$，$F=\vb r_u\cdot\vb r_v$，$G=\vb r_v\cdot\vb r_v$。
+    definedIn: math.differential-geometry.first-fundamental-form
+    anchor: def-first-fundamental-form
+  - id: math.differential-geometry.local-isometry
+    zh: |
+      局部等距
+    en: |
+      local isometry
+    brief: |
+      把正则曲面的一块（局部参数化的像）一一对应到另一张正则曲面的一部分、保持导数连续的曲线长度的映射，如纸卷成圆筒。
+    definedIn: math.differential-geometry.first-fundamental-form
+    anchor: def-local-isometry
+  - id: math.differential-geometry.rhumb-line
+    zh: |
+      恒向线
+    en: |
+      rhumb line
+    brief: |
+      球面上（两极除外）和每条经线都交成同一个角的曲线，也叫斜航线（loxodrome）；照罗盘一个方向航行走的就是它，在墨卡托地图上是直线。
+    definedIn: math.differential-geometry.first-fundamental-form
+    anchor: def-rhumb-line

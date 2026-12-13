@@ -1,0 +1,263 @@
+- id: p1
+  tier: easy
+  statement: |
+    马鞍形的曲面$z=xy$用$(x,y)$作参数，写成${\vb r(x,y)=(x,y,xy)}$。求它在${(x,y)=(1,2)}$处:term[第一基本形式]{id="math.differential-geometry.first-fundamental-form"}的三个系数。按$E$、$F$、$G$的顺序填写。
+  answer:
+    type: tuple
+    value: [5, 2, 2]
+    exact: true
+  hints:
+    - |
+      先求$\vb r_x$和$\vb r_y$，再按定义两两作点积。
+    - |
+      ${\vb r_x=(1,0,y)}$，${\vb r_y=(0,1,x)}$。在这一点，${\vb r_x=(1,0,2)}$，${\vb r_y=(0,1,1)}$。
+    - |
+      ${E=\vb r_x\cdot\vb r_x=1+4=5}$，${G=\vb r_y\cdot\vb r_y=1+1=2}$。${F=\vb r_x\cdot\vb r_y=2}$。所以填$(5,2,2)$。
+
+      $F$不为零，所以在这一点，$x$曲线和$y$曲线并不垂直。它们在$xy$平面上的投影却是垂直的。
+  solution: |
+    在这一点，${\vb r_x=(1,0,2)}$，${\vb r_y=(0,1,1)}$。所以$E=5$，$F=2$，$G=2$。
+
+    $F$不为零：曲面上的$x$曲线和$y$曲线在这里斜着相交，虽然从正上方看，它们是一横一竖。
+
+- id: p2
+  tier: easy
+  statement: |
+    某个:term[局部参数化]{id="math.differential-geometry.local-parametrization"}在一点处的:term[第一基本形式]{id="math.differential-geometry.first-fundamental-form"}是${\mathrm I=\dd u^2+2\,\dd u\,\dd v+4\,\dd v^2}$。这一点处的$u$曲线和$v$曲线交成多少度的角？
+  answer:
+    type: number
+    value: 60
+    exact: true
+    unit: |
+      $^\circ$
+  hints:
+    - |
+      $u$曲线的速度是$\vb r_u$，坐标是$(1,0)$。$v$曲线的速度是$\vb r_v$，坐标是$(0,1)$。用讲解里定理的夹角公式。
+    - |
+      先读出系数。交叉项前面的$2$是$2F$，所以${F=1}$。另外${E=1}$，${G=4}$。
+    - |
+      ${\mathrm I(\vb r_u,\vb r_v)=F}$，${\mathrm I(\vb r_u)=E}$，${\mathrm I(\vb r_v)=G}$。所以
+
+      $$
+      \cos\beta=\frac F{\sqrt{EG}}=\frac1{\sqrt{1\cdot4}}=\frac12,
+      $$
+
+      夹角是$60^\circ$。$F$不为零，这里的参数网不是正交的。
+  solution: |
+    系数是${E=1}$、${F=1}$、${G=4}$。两条参数曲线的速度，坐标是$(1,0)$和$(0,1)$。所以夹角$\beta$满足${\cos\beta=\frac F{\sqrt{EG}}=\frac12}$，是$60^\circ$。
+
+    交叉项的系数是$2F$，不是$F$。读成${F=2}$会得出$\cos\beta=1$，两条曲线就相切了，这和局部参数化的要求矛盾。
+
+- id: p3
+  tier: medium
+  statement: |
+    一艘船从赤道出发，始终朝东北开，航线和每条经线都成$45^\circ$，是一条:term[恒向线]{id="math.differential-geometry.rhumb-line"}。由例 1，它会绕着北极转无数圈。
+
+    把地球看成半径${R=6371\,\mathrm{km}}$的球，不管陆地。求这条航线从赤道一直到北极的总长度，以$\mathrm{km}$为单位，保留四位有效数字。
+  answer:
+    type: number
+    value: pi*6371/sqrt(2)
+    unit: |
+      $\mathrm{km}$
+  tolerance: { rel: 4.0e-4 }
+  hints:
+    - |
+      用例 1 的方程，把速率写成只含$\theta'$的式子，再积分。
+    - |
+      由例 1，${\sin^2\theta\,\varphi'^2=\tan^2\alpha\,\theta'^2}$。代进速率的平方$R^2(\theta'^2+\sin^2\theta\,\varphi'^2)$，得$\frac{R^2\theta'^2}{\cos^2\alpha}$。
+    - |
+      速率是$\frac{R|\theta'|}{\cos\alpha}$。$\theta$从$\frac\pi2$一直减到$0$。换成对$\theta$积分，长度是
+
+      $$
+      \int_0^{\pi/2}\frac R{\cos\alpha}\,\dd\theta=\frac{\pi R}{2\cos45^\circ}=\frac{\pi R}{\sqrt2}\approx1.415\times10^4\,\mathrm{km}.
+      $$
+
+      船绕了无数圈，路程却是有限的，只是沿经线直奔北极的$\sqrt2$倍。越靠近北极，绕一圈的路就越短。
+  solution: |
+    由例 1 的方程，速率的平方是$\frac{R^2\theta'^2}{\cos^2\alpha}$。$\theta$从$\frac\pi2$减到$0$。所以长度是$\frac{\pi R}{2\cos\alpha}$。
+
+    取${\alpha=45^\circ}$，得${\frac{\pi R}{\sqrt2}\approx1.415\times10^4\,\mathrm{km}}$。绕了无数圈，航程却有限，是沿经线直奔北极的$\sqrt2$倍。
+
+- id: p4
+  tier: medium
+  statement: |
+    美国科罗拉多州的边界大致沿经纬线：北纬$37^\circ$到$41^\circ$，经度跨$7^\circ$。北边紧挨着的怀俄明州，北纬$41^\circ$到$45^\circ$，经度也跨$7^\circ$。
+
+    把地球看成球，用:term[第一基本形式]{id="math.differential-geometry.first-fundamental-form"}算面积。怀俄明州的面积是科罗拉多州的几倍？保留三位小数。
+  answer:
+    type: number
+    value: (sin(45*pi/180)-sin(41*pi/180))/(sin(41*pi/180)-sin(37*pi/180))
+  tolerance: { abs: 6.0e-4 }
+  hints:
+    - |
+      用纬度$\lambda$、经度$\varphi$作参数，先写出球面的第一基本形式，再用讲解里定理的面积公式。
+    - |
+      ${\mathrm I=R^2(\dd\lambda^2+\cos^2\lambda\,\dd\varphi^2)}$，所以${\sqrt{EG-F^2}=R^2\cos\lambda}$。设一块地的纬度从$\lambda_1$到$\lambda_2$，经度跨$\Delta\varphi$（弧度）。它的面积是$R^2\Delta\varphi\,(\sin\lambda_2-\sin\lambda_1)$。
+
+      这和[参数曲面与曲面面积](lesson:math.vector-calculus.parametric-surfaces)第 7 题一致：纬线带的面积只和高度差有关。
+    - |
+      两州的$\Delta\varphi$一样，$R$也约掉了。所以面积之比是
+
+      $$
+      \frac{\sin45^\circ-\sin41^\circ}{\sin41^\circ-\sin37^\circ}\approx\frac{0.05105}{0.05424}\approx0.941.
+      $$
+
+      经纬度跨得一样多，北边的怀俄明州却小了约$6\%$。真实数据：怀俄明州公布的面积约$25.3$万平方千米，科罗拉多州约$27.0$万。比约是$0.94$，和球面上算的很接近。
+  solution: |
+    用纬度、经度作参数，面积元是$R^2\cos\lambda\,\dd\lambda\,\dd\varphi$。一块经纬度矩形的面积是$R^2\Delta\varphi\,(\sin\lambda_2-\sin\lambda_1)$。
+
+    两州经度跨度相同，面积之比是${\frac{\sin45^\circ-\sin41^\circ}{\sin41^\circ-\sin37^\circ}\approx0.941}$。越往北，同样跨度的经纬度围出的地越小。
+
+- id: p5
+  tier: hard
+  statement: |
+    设$\vb r(u,v)$是:term[局部参数化]{id="math.differential-geometry.local-parametrization"}，:term[第一基本形式]{id="math.differential-geometry.first-fundamental-form"}的矩阵是${M=\begin{pmatrix}E&F\\F&G\end{pmatrix}}$。换一组参数$(\sigma,\tau)$，写成${u=u(\sigma,\tau)}$、${v=v(\sigma,\tau)}$。这个换元一一对应，各阶偏导数连续，雅可比行列式（Jacobian determinant）处处不为零。记${\hat{\vb r}(\sigma,\tau)=\vb r\bigl(u(\sigma,\tau),v(\sigma,\tau)\bigr)}$，它的第一基本形式的矩阵记作$\hat M$。
+
+    （1）记${J=\begin{pmatrix}u_\sigma&u_\tau\\v_\sigma&v_\tau\end{pmatrix}}$。证明${\hat M=J^{\mathsf T}MJ}$，这里$M$在$\bigl(u(\sigma,\tau),v(\sigma,\tau)\bigr)$处取值。
+
+    （2）设$\vb r$是等角的，即$M$是单位矩阵的$\mu$倍。证明$\hat{\vb r}$也等角，当且仅当每一点处的$J^{\mathsf T}J$都是单位矩阵的正数倍。
+
+    （3）平面用极坐标$(\rho,\psi)$（$\rho>0$），不是等角的。令${\sigma=\ln\rho}$，证明参数$(\sigma,\psi)$是等角的，并求出$\mu$。
+  hints:
+    - |
+      （1）用链式法则（chain rule）求$\hat{\vb r}_\sigma$和$\hat{\vb r}_\tau$。它们都是$\vb r_u$、$\vb r_v$的组合，$\hat M$的元素是它们两两的点积。
+
+      （2）把「$M$是单位矩阵的$\mu$倍」代进第（1）问的式子。（3）把极坐标看成从直角坐标换过来的参数，直角坐标下$M$是单位矩阵。
+    - |
+      （1）${\hat{\vb r}_\sigma=u_\sigma\vb r_u+v_\sigma\vb r_v}$，它的坐标是$J$的第一列。$\hat{\vb r}_\tau$的坐标是第二列。
+
+      （2）这时${\hat M=\mu J^{\mathsf T}J}$。（3）${x=e^\sigma\cos\psi}$，${y=e^\sigma\sin\psi}$。
+    - |
+      （1）由链式法则，
+
+      $$
+      \hat{\vb r}_\sigma=u_\sigma\vb r_u+v_\sigma\vb r_v,\qquad\hat{\vb r}_\tau=u_\tau\vb r_u+v_\tau\vb r_v.
+      $$
+
+      所以$\hat{\vb r}_\sigma$的坐标是$J$的第一列，记作$\vb j_1$。$\hat{\vb r}_\tau$的坐标是第二列$\vb j_2$。由夹角公式里$\mathrm I(\vb w_1,\vb w_2)$的式子，两个切向量的点积等于坐标代进$M$：
+
+      $$
+      \hat E=\vb j_1^{\mathsf T}M\vb j_1,\qquad\hat F=\vb j_1^{\mathsf T}M\vb j_2,\qquad\hat G=\vb j_2^{\mathsf T}M\vb j_2.
+      $$
+
+      这三个式子合起来，就是${\hat M=J^{\mathsf T}MJ}$。
+
+      （2）$M$是单位矩阵的$\mu$倍，代进去得${\hat M=\mu J^{\mathsf T}J}$。设每点的$J^{\mathsf T}J$都是单位矩阵的$c$倍，${c>0}$。那么$\hat M$是单位矩阵的$\mu c$倍，$\hat{\vb r}$等角。反过来，若$\hat M$是单位矩阵的正数倍，除以$\mu$可知$J^{\mathsf T}J$也是。
+
+      （3）平面的直角坐标$(x,y,0)$是等角的，$M$是单位矩阵。由${x=e^\sigma\cos\psi}$、${y=e^\sigma\sin\psi}$，
+
+      $$
+      J=\begin{pmatrix}e^\sigma\cos\psi&-e^\sigma\sin\psi\\e^\sigma\sin\psi&e^\sigma\cos\psi\end{pmatrix},\qquad J^{\mathsf T}J=\begin{pmatrix}e^{2\sigma}&0\\0&e^{2\sigma}\end{pmatrix}.
+      $$
+
+      由第（2）问，$(\sigma,\psi)$是等角的，${\mu=e^{2\sigma}=\rho^2}$。也就是${\mathrm I=\rho^2(\dd\sigma^2+\dd\psi^2)}$。取对数把$\dd\rho^2$和$\rho^2\,\dd\psi^2$配平了，例 2 的墨卡托地图用的是同一招。
+  reference: |
+    （1）$\hat{\vb r}_\sigma=J_{11}\vb r_u+J_{21}\vb r_v$等，$\hat g_{ij}=\vb j_i^{\mathsf T}M\vb j_j$，即${\hat M=J^{\mathsf T}MJ}$。（2）${\hat M=\mu J^{\mathsf T}J}$，等角当且仅当$J^{\mathsf T}J$是单位矩阵的$c$倍，$c=\hat\mu/\mu>0$。（3）$(x,y)=e^\sigma(\cos\psi,\sin\psi)$，$J^{\mathsf T}J$是单位矩阵的$e^{2\sigma}$倍，$\mu=e^{2\sigma}=\rho^2$。要点：换元时系数按$J^{\mathsf T}MJ$变，等角要求$J$是正交矩阵的正数倍（类似柯西-黎曼方程）。
+
+- id: p6
+  tier: hard
+  statement: |
+    派对帽是用扇形的纸卷成的圆锥面。设圆锥面的半顶角是$\alpha$（${0<\alpha<\frac\pi2}$），顶点在原点，去掉顶点以后写成
+
+    $$
+    \vb r(s,\varphi)=(s\sin\alpha\cos\varphi,\ s\sin\alpha\sin\varphi,\ s\cos\alpha),\qquad s>0.
+    $$
+
+    （1）求它的:term[第一基本形式]{id="math.differential-geometry.first-fundamental-form"}。$s$在圆锥面上量的是什么？
+
+    （2）平面用极坐标$(\rho,\psi)$。找一个对应${(s,\varphi)\mapsto(\rho,\psi)}$，使两边在同一组参数下的第一基本形式相同。由此说明，圆锥面去掉一条母线（generatrix）后，和平面上的一个扇形:term[局部等距]{id="math.differential-geometry.local-isometry"}。扇形的圆心角是多少？
+
+    （3）要做一顶半顶角$30^\circ$的帽子，该剪圆心角多大的扇形？为什么圆心角总小于$360^\circ$？
+  hints:
+    - |
+      （1）求$\vb r_s$、$\vb r_\varphi$，两两作点积。（2）平面的极坐标给出$\dd\rho^2+\rho^2\,\dd\psi^2$，要和第（1）问的结果对上。（3）用第（2）问求出的圆心角。
+    - |
+      （1）${\vb r_s=(\sin\alpha\cos\varphi,\ \sin\alpha\sin\varphi,\ \cos\alpha)}$是单位向量。${\vb r_\varphi=s\sin\alpha\,(-\sin\varphi,\cos\varphi,0)}$和它垂直。
+
+      （2）令${\rho=s}$，${\psi=\varphi\sin\alpha}$。
+    - |
+      （1）$\vb r_s$是单位向量，$\vb r_\varphi$的长是$s\sin\alpha$，两者垂直。所以
+
+      $$
+      \mathrm I=\dd s^2+s^2\sin^2\alpha\,\dd\varphi^2.
+      $$
+
+      $\varphi$不变时，曲线是一条母线，长度就是$s$的变化量。所以$s$是沿母线到顶点的距离。
+
+      （2）令${\rho=s}$，${\psi=\varphi\sin\alpha}$，平面上的点写成$\bigl(s\cos(\varphi\sin\alpha),\ s\sin(\varphi\sin\alpha),\ 0\bigr)$。它的第一基本形式是
+
+      $$
+      \dd\rho^2+\rho^2\,\dd\psi^2=\dd s^2+s^2\sin^2\alpha\,\dd\varphi^2,
+      $$
+
+      和圆锥面的一样。
+
+      ${\psi=\varphi\sin\alpha}$把长$2\pi$的区间缩成长$2\pi\sin\alpha$的区间。${\sin\alpha<1}$，它比$2\pi$短。所以两边都一一对应，各阶偏导数连续，$s>0$时叉积不为零。两边都满足正则曲面定义里的 (1)–(4)，是讲解里放宽后的局部参数化。
+
+      由讲解里同一组参数下系数相同的那条定理，两块局部等距。圆锥面去掉一条母线，对应半径不限、圆心角为$2\pi\sin\alpha$的扇形。
+
+      （3）${2\pi\sin30^\circ=\pi}$，要剪一个半圆。${\sin\alpha<1}$，所以圆心角总小于$2\pi$，也就是$360^\circ$。$\alpha$越接近$\frac\pi2$，帽子越扁，扇形越接近整个圆盘。
+  reference: |
+    （1）$|\vb r_s|=1$，$|\vb r_\varphi|=s\sin\alpha$，正交，$\mathrm I=\dd s^2+s^2\sin^2\alpha\,\dd\varphi^2$，$s$是到顶点的母线长。（2）$\rho=s$，$\psi=\varphi\sin\alpha$，平面参数$(s\cos(\varphi\sin\alpha),s\sin(\varphi\sin\alpha))$的$\mathrm I$相同；$\varphi$区间长$2\pi$时$\psi$区间长$2\pi\sin\alpha<2\pi$，两边都单射，由定理局部等距，扇形圆心角$2\pi\sin\alpha$。（3）$\alpha=30^\circ$得$\pi$（半圆）；${\sin\alpha<1}$故小于$2\pi$。
+
+- id: p7
+  tier: thinking
+  statement: |
+    在墨卡托地图上，格陵兰看着和非洲差不多大。真实的面积，非洲约$3000$万平方千米，格陵兰约$217$万平方千米，前者约是后者的$14$倍。
+
+    （1）格陵兰大部分在北纬$60^\circ$到$83^\circ$之间。非洲在北纬$37^\circ$到南纬$35^\circ$之间。用例 2 的放大倍数解释这个错觉。
+
+    （2）能不能画一张地图，既等角、又保持面积？保持面积指地图上每一块的面积，都等于球面上对应那一块的面积。假设能画，这张地图和平面是什么关系？
+
+    （3）以后在[高斯绝妙定理](lesson:math.differential-geometry.theorema-egregium)一节会讲到：球面的任何一块都不和平面:term[局部等距]{id="math.differential-geometry.local-isometry"}。航海用的地图和比较各国面积的地图，各该放弃哪一样？
+  hints:
+    - |
+      （1）放大倍数$\frac1{\cos^2\lambda}$在两块地方各是多少？（2）设地图等角，${\mathrm I=\mu\,(\dd x^2+\dd y^2)}$。地图上的面积元是$\dd x\,\dd y$，保持面积对$\mu$有什么要求？
+
+      （3）航海要用的，是例 2 里的哪件事？
+    - |
+      （1）北纬$72^\circ$左右，${\frac1{\cos^2\lambda}\approx10}$。非洲大部分在南北纬$35^\circ$以内，那里的放大倍数在$1$到$1.5$之间。
+
+      （2）球面上的面积元是$\sqrt{EG-F^2}\,\dd x\,\dd y$，也就是$\mu\,\dd x\,\dd y$。
+    - |
+      （1）格陵兰从南到北，放大倍数从$4$涨到$60$多。它的中部在北纬$72^\circ$左右，放大约$10$倍。非洲大部分在南北纬$35^\circ$以内，放大倍数不超过$1.5$。真实面积相差$14$倍，放大倍数却也相差十倍上下，所以画出来差不多大。
+
+      （2）设地图等角，${\mathrm I=\mu\,(\dd x^2+\dd y^2)}$。球面上的面积元是${\sqrt{EG-F^2}\,\dd x\,\dd y=\mu\,\dd x\,\dd y}$，地图上是$\dd x\,\dd y$。保持面积就要处处${\mu=1}$，于是${\mathrm I=\dd x^2+\dd y^2}$，和平面的直角坐标一样。
+
+      地图的参数$(x,y)$和平面的${(x,y)\mapsto(x,y,0)}$，都按讲解里放宽的说法算局部参数化。由同一组参数下系数相同的那条定理，球面的这一块和平面局部等距。
+
+      （3）这和高斯绝妙定理（Theorema Egregium）矛盾，所以等角和保持面积只能二选一。航海图要等角，放弃面积：恒向线画成直线，量出的角就是罗盘方向。比较面积、画人口分布的地图要保持面积，放弃角度，形状只好变形。例如把经度$\varphi$、纬度$\lambda$的点画在$(a\varphi,\ a\sin\lambda)$处，面积处处不变。
+  reference: |
+    （1）$\sec^2\lambda$：格陵兰$60^\circ$–$83^\circ$为$4$–$67$，$72^\circ$约$10.5$；非洲$|\lambda|\le35^\circ$内$\le1.49$。放大倍数之比约十倍，抵消了约$14$倍的真实面积比。（2）等角$\mathrm I=\mu(\dd x^2+\dd y^2)$，面积元$\mu\,\dd x\dd y$，保面积即$\mu\equiv1$，于是$\mathrm I=\dd x^2+\dd y^2$，由同参数同系数定理，球面一块与平面局部等距。（3）与绝妙定理矛盾，二者不可兼得：航海用等角（恒向线为直线），面积比较用等面积投影（如$(a\varphi,a\sin\lambda)$，兰伯特圆柱等积投影）。
+
+- id: p8
+  tier: thinking
+  statement: |
+    讲解里说，平面和圆柱面:term[局部等距]{id="math.differential-geometry.local-isometry"}。设一只蚂蚁生活在半径为$a$的圆柱面上，只会在曲面上量长度和角度。
+
+    （1）把一张纸卷成这个圆筒。纸上的直线卷上去，在圆柱面上会是哪几种曲线？蚂蚁沿哪一种爬，会回到出发点？
+
+    （2）在身边一小块里，蚂蚁量出的一切都和在平面上一样。给它一个办法，确定自己不在平面上，并量出$a$。
+
+    （3）天文学家问过类似的问题。宇宙在大尺度上几乎是平直的，会不会像圆柱面那样，在某个方向上卷了回来？要是卷了回来，往天上看会看到什么？
+  hints:
+    - |
+      （1）纸上的直线分竖的、横的、斜的三种。（2）用第（1）问里会回到出发点的那种曲线。
+
+      （3）光沿「直线」走。在圆柱面上，从一点出发的光能不能绕一圈回来？
+    - |
+      （1）竖线卷成母线，横线卷成水平的圆，斜线卷成螺旋线（helix）。（2）沿水平的圆爬一圈，路有多长？
+
+      （3）想象自己是圆柱面上的蚂蚁，朝着横的方向往远处看。
+    - |
+      （1）竖的直线卷成母线，横的卷成水平的圆，斜的卷成螺旋线（helix）。只有沿水平的圆爬，才会回到出发点，路长$2\pi a$。沿螺旋线爬一圈，会到出发点的正上方或正下方，却不是出发点。
+
+      （2）蚂蚁照平面上的办法「走直线」：每一小段都不拐弯，展开到纸上就是直线。它从出发点朝各个方向试，总有一个方向走$2\pi a$后回到原处。在平面上，朝哪个方向走直线都回不来。所以只要回来了，它就知道自己不在平面上，走过的长度除以$2\pi$就是$a$。
+
+      范围比$a$小得多时看不出区别，因为那一小块和平面局部等距，量出的长度、角度都一样。
+
+      （3）光在这样的宇宙里也走「直线」。要是在某个方向上卷了回来，同一个星系的光会从好几个方向传来，天上会出现重复的像。正好在卷起来那个方向上的星系，光从相反的两个方向传来。
+
+      天文学家在宇宙微波背景（cosmic microwave background）里找过这样成对重复的花纹，没有找到确凿的证据。所以即使卷了回来，绕一圈的长度也至少和我们能看到的范围差不多大。
+  reference: |
+    （1）竖线→母线，横线→水平圆（周长$2\pi a$，唯一能回到出发点的），斜线→螺旋线（回到出发点正上下方）。（2）沿各方向「走直线」，某方向走$2\pi a$回到原处，即得$a$；平面上不会。局部等距保证小范围（比$a$小得多）测不出。（3）光走测地线，卷回则同一天体在相反方向出现重复像；宇宙微波背景中寻找配对圆环（circles in the sky）未发现，故若有拓扑，尺度不小于可观测宇宙的量级。
