@@ -13,4 +13,58 @@ macros:
     \frac{\partial #1}{\partial #2}
   \Lie: |
     \mathcal{L}
-glossary: []
+glossary:
+  - id: math.differential-geometry.regular-curve
+    zh: |
+      正则曲线
+    en: |
+      regular curve
+    brief: |
+      $\vb r(t)$各阶导数都连续、$\vb r'(t)$处处不为$\vb 0$的参数曲线；正则说的是参数化：同一条直线，$(t,t)$正则，$(t^3,t^3)$不正则。
+    definedIn: math.differential-geometry.regular-curves
+    anchor: def-regular-curve
+  - id: math.differential-geometry.reparametrization
+    zh: |
+      参数变换
+    en: |
+      reparametrization
+    brief: |
+      用$t=\varphi(u)$换参数，$\varphi$定义在区间上、取遍原参数区间、各阶导数都连续、$\varphi'$处处不为$0$；正则曲线换完仍正则，轨迹不变。
+    definedIn: math.differential-geometry.regular-curves
+    anchor: def-reparametrization
+  - id: math.differential-geometry.arc-length-parametrization
+    zh: |
+      弧长参数化
+    en: |
+      arc-length parametrization
+    brief: |
+      正则曲线处处满足$|\vb r'(s)|=1$的参数化，参数之差就是弧长；正则曲线都能经参数变换改成这样，只差起点和方向。
+    definedIn: math.differential-geometry.regular-curves
+    anchor: def-arc-length-parametrization
+  - id: math.differential-geometry.regular-surface
+    zh: |
+      正则曲面
+    en: |
+      regular surface
+    brief: |
+      空间中的点集$S$：每一点附近，$S$都恰好是一个局部参数化的像。球面是，带尖的双圆锥、自己穿过自己的管子不是。
+    definedIn: math.differential-geometry.regular-surfaces
+    anchor: def-regular-surface
+  - id: math.differential-geometry.local-parametrization
+    zh: |
+      局部参数化
+    en: |
+      local parametrization
+    brief: |
+      铺满曲面一块的参数化$\vb r:U\to\R^3$：$U$每点周围有小圆盘在$U$里，各阶偏导数连续，$\vb r_u\times\vb r_v\ne\vb 0$，一一对应且$\vb r^{-1}$连续。
+    definedIn: math.differential-geometry.regular-surfaces
+    anchor: def-regular-surface
+  - id: math.differential-geometry.regular-value
+    zh: |
+      正则值
+    en: |
+      regular value
+    brief: |
+      各阶偏导数连续的$f(x,y,z)$，若等值面$f=c$上处处$\nabla f\ne\vb 0$，就说$c$是$f$的正则值；这时非空的$f=c$是正则曲面。
+    definedIn: math.differential-geometry.regular-surfaces
+    anchor: def-regular-value
