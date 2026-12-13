@@ -2971,6 +2971,12 @@ math.analysis.completeness:
     - 复核通过以后又挑出、写代码的会话直接改了并在报告里记明的：`normal-subgroups` 两句措辞，`covariant-derivative` 第 8 题题干补一句从哪边看。没改的：`covariant-derivative` 第 8 题参考解答有一段 5 句（不显示）。
     - 篇幅：`principal-curvatures` 30 分钟（1556 个汉字，离上限剩 4 个字），`permutation-parity` 29（1506，离分界剩 2 个字），`covariant-derivative` 28（1451），`group-actions` 28（1426），`normal-subgroups` 25（1298）。
     - 收尾要补标的又多了几处：`cosets-lagrange/lesson.md:178` 的「交错群」（现在 `permutation-parity` 起了名）、`permutation-parity` 里的「共轭」（`normal-subgroups` 起的名，不在它的链上，只括注或当旁白）；`covariant-derivative` 的「傅科摆」等牛顿力学那条术语进表以后再标。`normal-subgroups` 第 3 题题面、第 1 题提示、第 5 题（2）已经给出 `class-equation` 草案第 2 题和例 1 的一半，写那一节时换题或回指。
+    - 最后一波 4 节（`theorema-egregium`、`geodesics`、`class-equation`、`isomorphism-theorems`）在 2026-12-13 写完、审过。到这里这一批的 25 节都写完、审过了：微分几何 12 节（27 节里），抽象代数群那条线 13 节（36 节里）。剩收尾。初审合计重要 2 条、小问题 38 条，4 节都是一轮复核通过。
+    - 这一波发之前，写代码的会话用脚本把两个领域已写的 21 节的开头、例题头一句、8 道题题干头一句都列出来看了一遍，查出决定稿里 5 处会和已写内容撞的草案，写进各节的交代：`isomorphism-theorems` 第 8 题（毕达哥拉斯音差）和 `cyclic-groups` 第 8 题几乎相同；`geodesics` 的开头和例 1 是 `christoffel-symbols` 例 2 已有的结论；`class-equation` 第 2 题和例 1 的中心 `normal-subgroups` 已给出一半；`theorema-egregium` 第 2 题的选项 `first-fundamental-form` 判过；螺旋坡道、派对帽用过多次。这一波写出来没有再撞。以后每一批发写稿任务之前都这样列一遍。
+    - 写代码的会话的交代带偏了一处：给 `geodesics` 的交代说「测地线方程不是线性的，所以引局部的存在唯一性定理」，写稿会话顺着拿「不是线性的」去解释去掉原点的平面上测地线会走断，推理不成立（那里方程是线性的，断是因为曲面缺了一点），审查按重要报了、已改。交代里写理由要和写结论一样小心。
+    - 审查抓出的现实和史实的错：《八十天环游地球》的主人公以为自己晚了几分钟，不是晚了一天（`isomorphism-theorems`）；恩尼格玛有反射器，题里那个置换的轮换总是成对等长，不可能是 26-轮换（`class-equation`）；「飞行员却说自己没拐弯」是编的话、罗盘有磁偏角（`geodesics`）。都改了。
+    - 篇幅：`theorema-egregium` 30 分钟（1551 个汉字）、`geodesics` 30（1552）、`class-equation` 30（1541）都贴着上限，`isomorphism-theorems` 25（1282）。
+    - 复核通过以后又挑出、写代码的会话直接改了并在报告里记明的：`theorema-egregium` 第 7 题（2）补一问和一处措辞，`class-equation` 一段拆开、两处补英文括注。
 
 **分工**：一共三个 agent：写代码、写内容、审内容。开发台阶 8、9 由写内容 agent 和审内容 agent 执行。写内容和审内容必须是两个独立会话。
 

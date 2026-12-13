@@ -11,7 +11,7 @@
   2. 大纲改动落盘，单独一个提交：新建 `gauss-map`、`cyclic-groups`、`permutation-parity`、`integral-domains` 4 节，改标题 2 节、goal 6 节、前置 17 处（含拓扑 1 节、群表示论 2 节）。
   3. `plan.md` 加了「- 批次 28：」一项（顺延到批次 29 的、三条对照、两条线各 6 步的次序、大纲改动、做法），和批次 28 起用的写稿、审查提示词。
 - 没做：
-  1. 写、审、修订、复核：分波走，每波你点头再发下一波。写完审过的 21 节：第一波 `regular-curves`、`regular-surfaces`、`divisibility`、`groups`，第二波 `curvature`、`first-fundamental-form`、`modular-arithmetic`，第三波 `frenet-frame`、`second-fundamental-form`、`subgroups`，第四波 `gauss-map`、`christoffel-symbols`、`cosets-lagrange`、`cyclic-groups`、`homomorphisms`、`symmetric-groups`，第五波 `principal-curvatures`、`covariant-derivative`、`group-actions`、`normal-subgroups`、`permutation-parity`。最后一波 4 节：微分几何 `theorema-egregium`、`geodesics`，抽象代数 `class-equation`、`isomorphism-theorems`。次序见 plan.md「- 批次 28：」一项。
+  1. 写、审、修订、复核：25 节都写完、审过了（2026-12-13），分六波：第一波 `regular-curves`、`regular-surfaces`、`divisibility`、`groups`，第二波 `curvature`、`first-fundamental-form`、`modular-arithmetic`，第三波 `frenet-frame`、`second-fundamental-form`、`subgroups`，第四波 `gauss-map`、`christoffel-symbols`、`cosets-lagrange`、`cyclic-groups`、`homomorphisms`、`symmetric-groups`，第五波 `principal-curvatures`、`covariant-derivative`、`group-actions`、`normal-subgroups`、`permutation-parity`，第六波 `theorema-egregium`、`geodesics`、`class-equation`、`isomorphism-theorems`。每波的记录见 plan.md「- 批次 28：」一项的「写下来以后」。剩下面的收尾。
   2. 画廊 `packages/sim/src/GalleryDemo.tsx:33`、`:43` 的「最大公约数」改成「最大公因数」（写代码的会话改）。
   3. 收尾：退回 `written`、随这一批复核的已写小节四节：变分法 `holonomic-constraints`（「测地线」进变分法的表），牛顿力学 `earth-rotation`（「傅科摆」进表），单变量微积分 `hyperbolic-functions`（第 8 题第 3 级提示），逻辑与集合 `rational-construction`（第 8 题的链接改指 `integral-domains`）。具体改什么在两份决定稿的第 5 节。然后提交、写回。
 - 下面各段里写着「见备份目录 `b28/…`」的地方，那些文件已经没有了，以 `docs/decisions/` 下重做的两份为准。

@@ -19,6 +19,8 @@
 - 第 3.9 节（`christoffel-symbols`）第 3 题草案借了 `principal-curvatures` 例 2 的环面坐标，那一节不在链上，正文没用。第 3.9 节用 $\varphi$ 写极坐标，会和球面的经度 $\varphi$ 撞字母，正文的极角改用 $\psi$。球面用余纬 $\theta$、经度 $\varphi$。
 - 第 3.8 节（`principal-curvatures`）把肥皂泡内外的压强差写成 $\Delta p=2\gamma|H|$，少了一个 2 倍：肥皂泡的膜有里外两层液面，应为 $4\gamma|H|$（半径 $R$ 的泡是 $\frac{4\gamma}R$）。正文第 8 题写的是对的。同一节第 4 题草案的白话「两毫米的十分之二」应为「一毫米的十分之二」，正文换了题。脐点、椭圆点等这一节都没有起名。法曲率的欧拉公式里角从较小主曲率的方向量起。
 - 第 3.11 节（`covariant-derivative`）让平行移动的存在唯一链 `existence-uniqueness`：那条只保证局部有解，这里要整段路上都有解，正文链的是 `math.ode.first-order-systems#thm-linear-system-space`（线性方程组在整个区间上唯一可解）。这一节没用「内蕴」「和乐」，没定义测地线；「沿大圆匀速走，速度沿自己平行」是当场算出来的。第 6 题题号没挪。傅科摆只括注了英文，等牛顿力学那条术语进表以后再标。
+- 第 3.10 节（`theorema-egregium`）：第 6 题草案就是 `first-fundamental-form` 第 7 题（2），正文只问新的（等角地图的 $K$ 式子、面积放大倍数没有内部最大值）；第 3 题草案的答案 25.8 km 和第 8 题的 0.0258 km 是同一串数字，正文第 3 题改成 2000 km 的一圈（约 205 km）；第 2 题的选项、第 4 题的情境照已写小节换过。稿子没提「从局部等距到 $E$、$F$、$G$ 相同的一对参数化」不是一步就有（`first-fundamental-form` 的局部等距没要求可导），正文写了「这里不证」。
+- 第 3.12 节（`geodesics`）：开头和例 1 的「沿纬线往东要一直往左拐」`christoffel-symbols` 例 2 已经得出，正文改成温哥华到巴黎（都在北纬 49° 附近）、给出拐多少（$\kappa_g=\frac{\cot\theta_0}a$）并回指；例 2 改成算大圆起飞的航向和最北到哪里；第 2 题草案的答案 $\sqrt3$ 和 `second-fundamental-form` 第 2 题撞数，换成倾斜的赛道上带符号的 $\kappa_g$；第 4 题的纸帽换成蛋筒。测地线方程的局部存在唯一链的是 `math.ode.existence-uniqueness#thm-systems`；测地线能不能一直延长取决于曲面本身，和方程是不是线性的无关。$\kappa_g$ 的符号用 $\vb n\times\vb T$ 定。
 - 莫比乌斯带在 `gauss-map` 只括注了英文，没有标记（`gauss-map/lesson.md:43`、第 7 题题干）；它在向量微积分 `surface-integrals` 里有没有进表、要不要补标，收尾时看。
 
 文中约定：
