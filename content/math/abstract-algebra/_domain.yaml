@@ -17,4 +17,123 @@ macros:
     \operatorname{Gal}
   \normal: |
     \trianglelefteq
-glossary: []
+glossary:
+  - id: math.abstract-algebra.gcd
+    zh: |
+      最大公因数
+    en: |
+      greatest common divisor
+    abbr: |
+      gcd
+    brief: |
+      整数$a$、$b$不全为$0$时，它们的公因数里最大的一个，记作$\gcd(a,b)$；也叫最大公约数。
+    definedIn: math.abstract-algebra.divisibility
+    anchor: def-gcd
+  - id: math.abstract-algebra.euclidean-algorithm
+    zh: |
+      辗转相除法
+    en: |
+      Euclidean algorithm
+    brief: |
+      求最大公因数的办法，也叫欧几里得算法：$b>0$时，反复把$(a,b)$换成$(b,r)$，$r$是$a$除以$b$的余数，换到$(d,0)$时$d=\gcd(a,b)$。
+    definedIn: math.abstract-algebra.divisibility
+    anchor: thm-euclidean-algorithm
+  - id: math.abstract-algebra.bezout-theorem
+    zh: |
+      贝祖定理
+    en: |
+      Bézout's identity
+    brief: |
+      整数$a$、$b$不全为$0$时，有整数$x$、$y$使$ax+by=\gcd(a,b)$，并且$a$、$b$的每个公因数都整除$\gcd(a,b)$。
+    definedIn: math.abstract-algebra.divisibility
+    anchor: thm-bezout
+  - id: math.abstract-algebra.coprime
+    zh: |
+      互素
+    en: |
+      coprime
+    brief: |
+      整数$a$、$b$不全为$0$且$\gcd(a,b)=1$，即除$\pm1$外没有公因数；等价于有整数$x$、$y$使$ax+by=1$。
+    definedIn: math.abstract-algebra.divisibility
+    anchor: def-coprime
+  - id: math.abstract-algebra.binary-operation
+    zh: |
+      二元运算
+    en: |
+      binary operation
+    brief: |
+      集合$G$上的二元运算是映射$G\times G\to G$，把$G$的一对元素合成$G$的一个元素，如整数的加法。
+    definedIn: math.abstract-algebra.groups
+    anchor: def-binary-operation
+  - id: math.abstract-algebra.group
+    zh: |
+      群
+    en: |
+      group
+    brief: |
+      带二元运算的集合，运算满足结合律，有单位元，每个元素都有逆元，如$(\Z,+)$。
+    definedIn: math.abstract-algebra.groups
+    anchor: def-group
+  - id: math.abstract-algebra.identity-element
+    zh: |
+      单位元
+    en: |
+      identity element
+    brief: |
+      群$G$里对每个$a$都满足$ea=ae=a$的元素$e$，只有一个；$(\Z,+)$里是$0$。
+    definedIn: math.abstract-algebra.groups
+    anchor: def-group
+  - id: math.abstract-algebra.inverse-element
+    zh: |
+      逆元
+    en: |
+      inverse element
+    brief: |
+      群里满足$ab=ba=e$的$b$叫$a$的逆元，只有一个，记作$a^{-1}$：做了$a$再做$b$，回到原样。
+    definedIn: math.abstract-algebra.groups
+    anchor: def-group
+  - id: math.abstract-algebra.abelian-group
+    zh: |
+      阿贝尔群
+    en: |
+      abelian group
+    brief: |
+      任意两个元素$a$、$b$都满足$ab=ba$的群，也叫交换群，如$(\Z,+)$；正三角形的对称组成的群不是。
+    definedIn: math.abstract-algebra.groups
+    anchor: def-abelian-group
+  - id: math.abstract-algebra.group-order
+    zh: |
+      群的阶
+    en: |
+      order of a group
+    brief: |
+      有限群$G$的元素个数，记作$|G|$；群是无限集时，说它是无限阶的。
+    definedIn: math.abstract-algebra.groups
+    anchor: def-group-order
+  - id: math.abstract-algebra.dihedral-group
+    zh: |
+      二面体群
+    en: |
+      dihedral group
+    brief: |
+      正$n$边形（$n\ge3$）的全部对称在复合下组成的群，记作$D_n$，有$n$个旋转、$n$个翻折，共$2n$个元素。
+    definedIn: math.abstract-algebra.groups
+    anchor: def-dihedral-group
+  - id: math.abstract-algebra.symmetry
+    zh: |
+      对称
+    en: |
+      symmetry
+    brief: |
+      平面图形$T$的对称是保持任意两点距离、像集是$T$本身的映射$T\to T$，如正三角形的转动和翻折。
+    definedIn: math.abstract-algebra.groups
+    anchor: def-symmetry
+  - id: math.abstract-algebra.finite-group
+    zh: |
+      有限群
+    en: |
+      finite group
+    brief: |
+      作为集合是有限集的群，如正$n$边形的对称组成的群；它的元素个数叫作群的阶。
+    definedIn: math.abstract-algebra.groups
+    anchor: def-group-order
