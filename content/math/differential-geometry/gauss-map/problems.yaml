@@ -1,0 +1,319 @@
+- id: p1
+  tier: easy
+  statement: |
+    下面的曲面里，函数的图像都取$z$分量为正的单位法向量。关于它们的:term[高斯映射]{id="math.differential-geometry.gauss-map"}的像，哪些说法对？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        圆锥面${z=\sqrt{x^2+y^2}}$（去掉顶点）的像是单位球面上的一个圆。
+      - |
+        马鞍面（saddle surface）${z=xy}$的像，比抛物面（paraboloid）${z=x^2+y^2}$的像小。
+      - |
+        单叶双曲面（hyperboloid of one sheet）${x^2+y^2-z^2=1}$取和$(x,y,-z)$同向的单位法向量，像是整个单位球面。
+      - |
+        曲面${z=e^x}$（$x$、$y$任取）的像落在一个大圆（great circle）上。
+      - |
+        马鞍面${z=x^2-y^2}$上有两个不同的点，被送到单位球面上的同一点。
+    value: [1, 4]
+  hints:
+    - |
+      先写出各曲面的单位法向量，再看它的分量能取哪些值。图像${z=h(x,y)}$的法向量和$(-h_x,-h_y,1)$同向。
+    - |
+      圆锥面上${\vb n=\frac1{\sqrt2}\bigl(-\frac xr,-\frac yr,1\bigr)}$，${r=\sqrt{x^2+y^2}}$。曲面${z=e^x}$的$\vb n$和$(-e^x,0,1)$同向。
+    - |
+      A 对：$\vb n$的$z$分量总是$\frac1{\sqrt2}$，前两个分量绕一圈，像是一个圆。
+
+      B 错：马鞍面$z=xy$的$\vb n$和$(-y,-x,1)$同向。抛物面的$\vb n$和$(-2x,-2y,1)$同向。两者的前两个分量都取遍全平面，像都是单位球面上$z$分量为正的那一半。
+
+      C 错：双曲面上${x^2+y^2=1+z^2}$。$\vb n$的$z$分量是$\frac{-z}{\sqrt{1+2z^2}}$。它的绝对值总小于$\frac1{\sqrt2}$，两极附近碰不到。
+
+      D 对：$\vb n$没有$y$分量，像落在单位球面和$xz$平面的交线上，这是一个大圆。
+
+      E 错：$\vb n$和$(-2x,2y,1)$同向。由它的方向读得出$x$和$y$，不同的点送到不同的地方。所以选 A、D。
+  solution: |
+    选 A、D。
+
+    圆锥面上$\vb n$的$z$分量总是$\frac1{\sqrt2}$，像是一个圆。曲面$z=e^x$的$\vb n$没有$y$分量，像落在一个大圆上。
+
+    马鞍面$z=xy$和抛物面的像相同，都是单位球面上$z$分量为正的那一半。单叶双曲面的像碰不到两极附近。$z=x^2-y^2$上不同的点，$\vb n$也不同。
+
+- id: p2
+  tier: easy
+  statement: |
+    曲面${z=2x^2+y^2}$取$z$分量为正的单位法向量$\vb n$。一只蚂蚁从原点出发，在曲面上以单位速率爬，出发时的速度是${\vb w=\bigl(\frac35,\frac45,0\bigr)}$。
+
+    求出发那一刻$\vb n$的变化率，按分量填写。可以写分数。
+  answer:
+    type: tuple
+    value: [-12/5, -8/5, 0]
+  hints:
+    - |
+      由:term[形状算子]{id="math.differential-geometry.shape-operator"}的读法，$\vb n$的变化率是$-W_p(\vb w)$。先求原点处的$\vb n_x$、$\vb n_y$。
+    - |
+      $\vb n$和$(-4x,-2y,1)$同向，长度因子${\frac1{\sqrt{1+16x^2+4y^2}}}$在原点的偏导数是零。所以原点处${\vb n_x=(-4,0,0)}$，${\vb n_y=(0,-2,0)}$。
+    - |
+      原点处${\vb r_x=(1,0,0)}$，${\vb r_y=(0,1,0)}$。所以$\vb w$的坐标是$\bigl(\frac35,\frac45\bigr)$，$\vb n$的变化率是
+
+      $$
+      \frac35\vb n_x+\frac45\vb n_y=\Bigl(-\frac{12}5,\ -\frac85,\ 0\Bigr).
+      $$
+
+      填$\bigl(-\frac{12}5,-\frac85,0\bigr)$，即$(-2.4,-1.6,0)$。它和$\vb w$不平行。曲面沿$x$方向弯得更厉害，$\vb n$在这个方向上倒得多。
+  solution: |
+    原点处${\vb n_x=(-4,0,0)}$，${\vb n_y=(0,-2,0)}$。$\vb n$的变化率是${\frac35\vb n_x+\frac45\vb n_y=\bigl(-\frac{12}5,-\frac85,0\bigr)}$。
+
+    它不和$\vb w$平行：$x$方向弯得更厉害，$\vb n$往那边倒得多。
+
+- id: p3
+  tier: medium
+  statement: |
+    WGS 84 的椭球面赤道半径${a=6378137\,\mathrm m}$。扁率（flattening）${f=\frac{a-b}a=\frac1{298.257223563}}$，$b$是极半径。这些都是真实数据。
+
+    手机定位显示北纬$30^\circ$，这是$p$点的法线和赤道面的夹角。$p$和地心的连线与赤道面的夹角，比$30^\circ$小多少度？保留三位有效数字。
+  answer:
+    type: number
+    value: 30 - atan((1 - 1/298.257223563)^2 * tan(pi/6)) * 180/pi
+    unit: |
+      $^\circ$
+  tolerance: { abs: 6.0e-4 }
+  hints:
+    - |
+      在过$p$的经线平面里取坐标$(\rho,z)$，$\rho$是到地轴的距离。经线是${\frac{\rho^2}{a^2}+\frac{z^2}{b^2}=1}$，法线的方向由梯度给出。
+    - |
+      法向量和$\bigl(\frac\rho{a^2},\frac z{b^2}\bigr)$同向，所以纬度$\lambda$满足${\tan\lambda=\frac{a^2}{b^2}\cdot\frac z\rho}$。连地心的线和赤道面成角$\psi$，${\tan\psi=\frac z\rho}$。
+    - |
+      $\frac ba=1-f$，所以
+
+      $$
+      \tan\psi=(1-f)^2\tan30^\circ.
+      $$
+
+      算得${\psi\approx29.8336^\circ}$，小了约$0.166^\circ$。填$0.166$。
+
+      差得不多，可落到地面上，沿经线约有$18$千米。只有赤道和两极，两种算法才一样。
+  solution: |
+    经线平面里，法向量和$\bigl(\frac\rho{a^2},\frac z{b^2}\bigr)$同向。所以${\tan30^\circ=\frac{a^2}{b^2}\tan\psi}$，$\psi$是连地心的线和赤道面的夹角。
+
+    ${\tan\psi=(1-f)^2\tan30^\circ}$，${\psi\approx29.8336^\circ}$，小了约$0.166^\circ$。沿经线量，约差$18$千米。
+
+- id: p4
+  tier: medium
+  statement: |
+    纽约的韦拉扎诺海峡大桥（Verrazzano-Narrows Bridge），两座塔相距约$1298\,\mathrm m$，各高约$211\,\mathrm m$，是真实数据。两塔都沿当地的铅垂线立着。
+
+    把地球看成半径$6371\,\mathrm{km}$的球，两个塔顶的距离比两个塔底的距离多多少毫米？保留两位有效数字。
+  answer:
+    type: number
+    value: 211 * 1298 / 6371000 * 1000
+    unit: |
+      $\mathrm{mm}$
+  tolerance: { abs: 0.6 }
+  hints:
+    - |
+      两塔沿各自的单位法向量立着。从一个塔底到另一个，法向量转过多少？
+    - |
+      球面取朝外的$\vb n$，${\vb n=\frac{\vb r}R}$。塔顶在塔底$\vb r$加上$h\vb n$处，也就是$\bigl(1+\frac hR\bigr)\vb r$。
+    - |
+      两个塔顶都是塔底乘上$\bigl(1+\frac hR\bigr)$，距离也乘上这个数。所以多出
+
+      $$
+      \frac hR\,d=\frac{211\times1298}{6.371\times10^6}\,\mathrm m\approx0.0430\,\mathrm m,
+      $$
+
+      约$43\,\mathrm{mm}$。这座桥的介绍里常说，塔顶比塔底远约四厘米，和算出的大致相符。
+
+      两塔的法向量差了约$\frac dR$弧度，不到$0.012^\circ$。塔高$211\,\mathrm m$，顶上就张开了四厘米多。
+  solution: |
+    ${\vb n=\frac{\vb r}R}$，塔顶在$\bigl(1+\frac hR\bigr)\vb r$处，两塔顶的距离是塔底的$1+\frac hR$倍。多出${\frac{hd}R\approx0.0430\,\mathrm m}$，约$43\,\mathrm{mm}$。
+
+    法向量只转了约$0.012^\circ$，乘上$211\,\mathrm m$的塔高，就是四厘米多。
+
+- id: p5
+  tier: hard
+  statement: |
+    设$\vb r(u,v)$是:term[局部参数化]{id="math.differential-geometry.local-parametrization"}，$W_p$按它自带的单位法向量$\vb n$定。第一、第二基本形式的系数矩阵记作$\mathrm I$、$\mathrm{II}$。
+
+    （1）把讲解里定理的证明写完整。证明${W_p(\vb r_u)\cdot\vb r_u=L}$，${W_p(\vb r_v)\cdot\vb r_v=N}$。再证明$W_p(\vb r_u)\cdot\vb r_v$、$W_p(\vb r_v)\cdot\vb r_u$都等于$M$。由此推出${W_p(\vb w_1)\cdot\vb w_2=\mathrm{II}(\vb w_1,\vb w_2)}$，以及$W_p$:term[自伴]{id="math.differential-geometry.self-adjoint"}。
+
+    （2）证明$W_p$在基$(\vb r_u,\vb r_v)$下的矩阵是$\mathrm I^{-1}\mathrm{II}$。
+
+    （3）换一组参数$(\sigma,\tau)$，记号$J$、$\hat{\vb r}$同[第二基本形式与法曲率](lesson:math.differential-geometry.second-fundamental-form)第 5 题（2）。新参数下算出的矩阵是$\hat{\mathrm I}^{-1}\hat{\mathrm{II}}$。证明${\det J>0}$时它等于$J^{-1}(\mathrm I^{-1}\mathrm{II})J$，${\det J<0}$时等于它的相反数。这和「$W_p$是同一个线性算子」怎样对得上？
+  hints:
+    - |
+      （1）对${\vb n\cdot\vb r_u=0}$、${\vb n\cdot\vb r_v=0}$分别求偏导数。
+
+      （2）把$W_p$作用在两个基向量上的结果，写成基向量的组合，两边再点乘基向量。
+
+      （3）先用$J$写出$\hat{\mathrm I}$、$\hat{\mathrm{II}}$。再想想$J$的两列是什么。
+    - |
+      （1）${\vb n\cdot\vb r_u=0}$对$v$求偏导数，得${\vb n_v\cdot\vb r_u+\vb n\cdot\vb r_{uv}=0}$。
+
+      （2）$\mathrm I\,[W_p]$的每一项，是一个基向量点乘$W_p$作用在另一个基向量上的结果。
+
+      （3）[第一基本形式](lesson:math.differential-geometry.first-fundamental-form)第 5 题（1）给出${\hat{\mathrm I}=J^{\mathsf T}\mathrm IJ}$，那里把$\mathrm I$的矩阵记作$M$。第二基本形式一节第 5 题（2）给出${\hat{\mathrm{II}}=\pm J^{\mathsf T}\mathrm{II}J}$，正负号和$\det J$相同。那里把$\mathrm{II}$的矩阵记作$B$。
+    - |
+      （1）${\vb n\cdot\vb r_u=0}$对$u$求偏导数，得${\vb n_u\cdot\vb r_u=-\vb n\cdot\vb r_{uu}=-L}$。所以${W_p(\vb r_u)\cdot\vb r_u=L}$，$N$同理。
+
+      同一个式子对$v$求偏导数，得${W_p(\vb r_v)\cdot\vb r_u=\vb r_{uv}\cdot\vb n}$。${\vb n\cdot\vb r_v=0}$对$u$求偏导数，得${W_p(\vb r_u)\cdot\vb r_v=\vb r_{vu}\cdot\vb n}$。由施瓦茨定理（Schwarz's theorem），两个都是$M$。
+
+      记${\vb w_1=\xi_1\vb r_u+\eta_1\vb r_v}$、${\vb w_2=\xi_2\vb r_u+\eta_2\vb r_v}$。$W_p$是线性的，点积对两边也是线性的。展开以后，由上面的结果，
+
+      $$
+      W_p(\vb w_1)\cdot\vb w_2=\xi_1\xi_2L+\xi_1\eta_2M+\eta_1\xi_2M+\eta_1\eta_2N=\mathrm{II}(\vb w_1,\vb w_2).
+      $$
+
+      右边对调$\vb w_1$、$\vb w_2$不变，所以$W_p$自伴。
+
+      （2）设${W_p(\vb r_j)=\sum_kw_{kj}\vb r_k}$，这里${\vb r_1=\vb r_u}$，${\vb r_2=\vb r_v}$。点乘$\vb r_i$，得${\sum_k(\vb r_i\cdot\vb r_k)w_{kj}=W_p(\vb r_j)\cdot\vb r_i}$。左边是$\mathrm I\,[W_p]$的$(i,j)$项。由第（1）问，右边是$\mathrm{II}$的$(i,j)$项。
+
+      $\mathrm I$正定，可逆，所以${[W_p]=\mathrm I^{-1}\mathrm{II}}$。
+
+      （3）由那两道题，
+
+      $$
+      \hat{\mathrm I}^{-1}\hat{\mathrm{II}}=\pm(J^{\mathsf T}\mathrm IJ)^{-1}J^{\mathsf T}\mathrm{II}J=\pm J^{-1}\mathrm I^{-1}\mathrm{II}J.
+      $$
+
+      中间用了${(J^{\mathsf T}\mathrm IJ)^{-1}=J^{-1}\mathrm I^{-1}(J^{\mathsf T})^{-1}}$。正负号和$\det J$相同。
+
+      由链式法则（chain rule），${\hat{\vb r}_\sigma=u_\sigma\vb r_u+v_\sigma\vb r_v}$，${\hat{\vb r}_\tau=u_\tau\vb r_u+v_\tau\vb r_v}$。$J$的两列正是新基向量在旧基下的坐标，也就是基变换矩阵（change-of-basis matrix）。同一个线性算子在两组基下的矩阵，正好差$J^{-1}(\cdot)J$，见[线性算子的矩阵与相似](lesson:math.linear-algebra.similarity#thm-change-operator)。
+
+      ${\det J>0}$时两组参数自带同一个$\vb n$，$W_p$是同一个算子，两个矩阵相似（similar）。${\det J<0}$时新参数自带的是$-\vb n$，算子整个变号，矩阵也多一个负号。
+  reference: |
+    （1）$\partial_u(\vb n\cdot\vb r_u)=0\Rightarrow -\vb n_u\cdot\vb r_u=L$；$\partial_v(\vb n\cdot\vb r_u)=0\Rightarrow -\vb n_v\cdot\vb r_u=\vb r_{uv}\cdot\vb n$；$\partial_u(\vb n\cdot\vb r_v)=0\Rightarrow -\vb n_u\cdot\vb r_v=\vb r_{vu}\cdot\vb n$；施瓦茨定理给出两者都是$M$；$N$同理。双线性展开得$W_p(\vb w_1)\cdot\vb w_2=\mathrm{II}(\vb w_1,\vb w_2)$，右边对称，故自伴。
+
+    （2）$W_p(\vb r_j)=\sum_kw_{kj}\vb r_k$，点乘$\vb r_i$：$(\mathrm I[W_p])_{ij}=\mathrm{II}_{ij}$，$\mathrm I$正定可逆，$[W_p]=\mathrm I^{-1}\mathrm{II}$。
+
+    （3）$\hat{\mathrm I}=J^{\mathsf T}\mathrm IJ$（`first-fundamental-form` p5），$\hat{\mathrm{II}}=\operatorname{sgn}(\det J)J^{\mathsf T}\mathrm{II}J$（`second-fundamental-form` p5），故$\hat{\mathrm I}^{-1}\hat{\mathrm{II}}=\operatorname{sgn}(\det J)J^{-1}(\mathrm I^{-1}\mathrm{II})J$。$J$的列是$\hat{\vb r}_\sigma$、$\hat{\vb r}_\tau$在$(\vb r_u,\vb r_v)$下的坐标，即基变换矩阵$P_{\mathcal B\leftarrow\mathcal C}$，$[T]_{\mathcal C}=P^{-1}[T]_{\mathcal B}P$；$\det J<0$时$\hat{\vb n}=-\vb n$，$W$变号。
+
+- id: p6
+  tier: hard
+  statement: |
+    高斯 1827 年量曲面在一点弯得多厉害，用的是球面像的面积和曲面面积之比。设$\vb r(u,v)$是局部参数化，$\vb n$是它自带的单位法向量。每一点处的$W_p$都按这个$\vb n$定，$\det W_p$是它的矩阵的行列式。
+
+    （1）证明${\vb n_u\times\vb n_v=\det W_p\,(\vb r_u\times\vb r_v)}$，这里${p=\vb r(u,v)}$。
+
+    （2）设$p_0=\vb r(u_0,v_0)$处${\det W_{p_0}\ne0}$。$D_\varepsilon$是参数平面上以$(u_0,v_0)$为圆心、半径为$\varepsilon$的圆盘。$\varepsilon$很小时，$\vb n(u,v)$在$D_\varepsilon$上是一一对应的光滑曲面，这一点不用证。证明它的面积和$\vb r(D_\varepsilon)$的面积之比，在${\varepsilon\to0}$时趋于$|\det W_{p_0}|$。
+
+    （3）半径为$a$的球面，这个比是多少？例 1 的卷芯上$\det W_p=0$，它的球面像是什么样子？
+  hints:
+    - |
+      （1）${\vb n_u=-W_p(\vb r_u)}$，${\vb n_v=-W_p(\vb r_v)}$。用矩阵的各项写出来，再作叉积（cross product）。
+
+      （2）用参数曲面的面积公式，把两块的面积都写成$D_\varepsilon$上的二重积分。
+    - |
+      （1）设$[W_p]=(w_{ij})$，则${\vb n_u=-(w_{11}\vb r_u+w_{21}\vb r_v)}$，${\vb n_v=-(w_{12}\vb r_u+w_{22}\vb r_v)}$。$\vb r_u\times\vb r_u$、$\vb r_v\times\vb r_v$都是零。
+
+      （2）由第（1）问，球面像的面积是$\iint_{D_\varepsilon}|\det W_p|\,|\vb r_u\times\vb r_v|\,\dd u\,\dd v$。$|\det W_p|$随$(u,v)$连续变化。
+    - |
+      （1）展开叉积，只剩两项：
+
+      $$
+      \vb n_u\times\vb n_v=w_{11}w_{22}\,\vb r_u\times\vb r_v+w_{21}w_{12}\,\vb r_v\times\vb r_u=(w_{11}w_{22}-w_{12}w_{21})\,\vb r_u\times\vb r_v.
+      $$
+
+      括号里正是$\det W_p$。
+
+      （2）由参数曲面与曲面面积一节的面积公式和第（1）问，两块的面积是
+
+      $$
+      A_\varepsilon=\iint_{D_\varepsilon}|\vb r_u\times\vb r_v|\,\dd u\,\dd v,\qquad\tilde A_\varepsilon=\iint_{D_\varepsilon}|\det W_p|\,|\vb r_u\times\vb r_v|\,\dd u\,\dd v.
+      $$
+
+      $[W_p]=\mathrm I^{-1}\mathrm{II}$的各项随$(u,v)$连续变化，所以$|\det W_p|$也连续。任给${\delta>0}$。$\varepsilon$很小时，$D_\varepsilon$上处处${\bigl||\det W_p|-|\det W_{p_0}|\bigr|<\delta}$。
+
+      于是${|\tilde A_\varepsilon-|\det W_{p_0}|A_\varepsilon|\le\delta A_\varepsilon}$，比值和$|\det W_{p_0}|$相差不到$\delta$。$\delta$任取，所以比值趋于$|\det W_{p_0}|$。
+
+      （3）球面上${W_p=\pm\frac1a}$乘恒等映射，$\det W_p=\frac1{a^2}$，比是$\frac1{a^2}$。整个球面面积$4\pi a^2$，球面像是整个单位球面，面积$4\pi$，也是这个比。
+
+      卷芯上$\vb n$只随$\varphi$变，球面像是赤道那一圈大圆，面积是零。它不是一块曲面，第（2）问的条件不满足。可面积之比是零，仍和$\det W_p=0$对得上。
+  reference: |
+    （1）$\vb n_u=-(w_{11}\vb r_u+w_{21}\vb r_v)$，$\vb n_v=-(w_{12}\vb r_u+w_{22}\vb r_v)$，$\vb n_u\times\vb n_v=(w_{11}w_{22}-w_{21}w_{12})\vb r_u\times\vb r_v=\det W_p\,\vb r_u\times\vb r_v$。
+
+    （2）面积公式：$\tilde A_\varepsilon=\iint_{D_\varepsilon}|\vb n_u\times\vb n_v|=\iint_{D_\varepsilon}|\det W_p||\vb r_u\times\vb r_v|$；$|\det W_p|$连续，$\varepsilon$小时与$|\det W_{p_0}|$之差小于$\delta$，故$|\tilde A_\varepsilon/A_\varepsilon-|\det W_{p_0}||\le\delta$。
+
+    （3）球面$\det W=1/a^2$，像为整个单位球面，$4\pi/(4\pi a^2)$；圆柱$\det W=0$，像是赤道大圆（一条曲线，面积零）。
+
+- id: p7
+  tier: thinking
+  statement: |
+    传送带有时做成莫比乌斯带（Möbius strip），带子的两面轮流贴着滚筒，磨损得一样匀。由[曲面积分与通量](lesson:math.vector-calculus.surface-integrals)第 7 题，沿带子的中线绕一圈，连续变化的$\vb n$回来时变成了$-\vb n$。
+
+    在带子上一点附近任取一个局部参数化，用它自带的$\vb n$算。
+
+    （1）换一个局部参数化，自带的$\vb n$可能反过来。这时$\mathrm{II}(\vb w)$、$W_p$、$\det W_p$各变不变？哪些在整条带子上每一点都有确定的值？
+
+    （2）记$\operatorname{tr}W_p$为$W_p$的矩阵的迹（trace）。沿中线绕一圈，一路连续地取$\vb n$，$\operatorname{tr}W_p$也连续变化。回到出发点时它变成多少？由此说明，中线上一定有一点$\operatorname{tr}W_p=0$。
+
+    （3）用纸条粘一条莫比乌斯带。它能不能处处都不弯，即处处${W_p=0}$？
+  hints:
+    - |
+      （1）$\vb n$反向，$W_p$整个变号。$2$阶矩阵乘$-1$，行列式和迹各怎样变？
+
+      （2）用介值定理（intermediate value theorem）。
+
+      （3）$W_p=0$说明$\vb n_u$、$\vb n_v$都是零。
+    - |
+      （1）${\det(-A)=\det A}$，${\operatorname{tr}(-A)=-\operatorname{tr}A}$。（2）迹在哪组基下算都一样，见讲解。绕一圈回到出发点时，算子从$W_p$变成了$-W_p$。
+
+      （3）处处${W_p=0}$时，沿中线走，$\vb n$的导数处处是零。
+    - |
+      （1）$\vb n$反向时，$\mathrm{II}(\vb w)$和$W_p$都整个变号。$\det W_p$却不变。所以在莫比乌斯带上，$\mathrm{II}(\vb w)$、$W_p$只在选定一侧以后才有值。$|\mathrm{II}(\vb w)|$和$\det W_p$不用选侧，每一点都有确定的值。
+
+      第 6 题说$|\det W_p|$是球面像的面积放大率。在莫比乌斯带上，连$\det W_p$的正负也有意义。
+
+      （2）沿中线绕一圈，记出发时的迹为$c$。回到出发点时，$\vb n$变成$-\vb n$，迹变成$-c$。连续函数从$c$变到$-c$，由介值定理，中途某处是$0$。$c=0$时出发点就是。
+
+      （3）不能。处处${W_p=0}$，$\vb n$沿中线的导数处处是零，$\vb n$一路不变。可它绕一圈回来要变成$-\vb n$，矛盾。所以纸条粘成的莫比乌斯带，总有地方是弯的。
+  reference: |
+    （1）$\vb n\to-\vb n$：$\mathrm{II}\to-\mathrm{II}$，$W_p\to-W_p$，$\det W_p$不变（$2\times2$），$\operatorname{tr}W_p$变号；整体有定义的：$\det W_p$、$|\mathrm{II}(\vb w)|$、$|\operatorname{tr}W_p|$。
+
+    （2）沿中线连续取$\vb n$，$g(t)=\operatorname{tr}W$连续，$g(t_1)=-g(t_0)$，介值定理给出零点。
+
+    （3）$W\equiv0\Rightarrow\vb n$局部常值，沿中线不变，与回来变成$-\vb n$矛盾；所以不能处处不弯。
+
+- id: p8
+  tier: thinking
+  statement: |
+    塔式光热电站在塔的周围铺上成千上万面定日镜（heliostat）。每面镜子看成平面镜，各自转动，把阳光反射到塔顶的集热器$Q$上。设$\vb s$是指向太阳的单位向量，反射时入射角等于反射角。
+
+    （1）位置在$p$的那面镜子，单位法向量该指向哪里？为什么一天里它要不停地转？
+
+    （2）一面平面镜的:term[高斯映射]{id="math.differential-geometry.gauss-map"}的像只是一个点。想用一整面固定的曲面镜，把平行的阳光聚到$Q$。它在每一点$p$处的$\vb n(p)$要满足什么？
+
+    （3）设$\vb s$竖直向上。说明焦点在$Q$、轴竖直的旋转抛物面（paraboloid of revolution）满足这个条件。太阳斜过去以后呢？电站为什么用许多可转的小平面镜，而不用一面固定的大抛物面镜？
+  hints:
+    - |
+      （1）入射光、反射光和法线在同一平面里，法线平分入射光反方向和反射光的夹角。
+
+      （2）把第（1）问的条件对每一点$p$都写出来。
+
+      （3）抛物线上的点到焦点的距离，等于它到准线（directrix）的距离。
+    - |
+      （1）$\vb n$和${\vb s+\frac{Q-p}{|Q-p|}}$同向。
+
+      （3）取${Q=(0,0,c)}$，曲面${z=\frac{x^2+y^2}{4c}}$。它上面的点到$Q$的距离是$z+c$。
+    - |
+      （1）$\vb s$是从镜子指向太阳的方向，$\frac{Q-p}{|Q-p|}$是从镜子指向集热器的方向。法线要平分这两个单位向量的夹角，所以和它们的和同向。太阳在动，$\vb s$在变，$\vb n$也得跟着变。
+
+      （2）对曲面上每一点$p$，$\vb n(p)$都要和${\vb s+\frac{Q-p}{|Q-p|}}$同向。也就是说，高斯映射由位置定死了。
+
+      （3）在${z=\frac{x^2+y^2}{4c}}$上，${|Q-p|=z+c}$，于是
+
+      $$
+      \vb s+\frac{Q-p}{|Q-p|}=(0,0,1)+\frac{(-x,-y,c-z)}{z+c}=\frac{(-x,-y,2c)}{z+c}.
+      $$
+
+      曲面的法向量和${\bigl(-\frac x{2c},-\frac y{2c},1\bigr)}$同向，也就是和$(-x,-y,2c)$同向，条件成立。
+
+      太阳斜过去，$\vb s$变了，要求的$\vb n(p)$跟着变。固定的抛物面镜不再满足条件，光聚不到$Q$，除非整面镜子一起转。电站有上千米宽，整面转不动。
+
+      许多小平面镜各自转，每一面只管让自己那一点的$\vb n$满足第（2）问的条件。合起来，它们近似一面随时在变的曲面镜。
+  reference: |
+    （1）反射定律：$\vb n\parallel\vb s+\frac{Q-p}{|Q-p|}$；$\vb s$随时间变，镜子要跟踪。
+
+    （2）$\vb n(p)\parallel\vb s+\frac{Q-p}{|Q-p|}$，高斯映射由位置定。
+
+    （3）$z=\frac{x^2+y^2}{4c}$，$|Q-p|=z+c$，$\vb s+\frac{Q-p}{|Q-p|}=\frac{(-x,-y,2c)}{z+c}$，与法向$(-x,-y,2c)$平行。$\vb s$斜了以后条件变，固定抛物面不再聚焦；大面积整体跟踪不可行，用各自跟踪的小平面镜逐点满足条件。

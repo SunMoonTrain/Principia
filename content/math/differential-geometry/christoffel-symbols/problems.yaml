@@ -1,0 +1,318 @@
+- id: p1
+  tier: easy
+  statement: |
+    某个:term[局部参数化]{id="math.differential-geometry.local-parametrization"}的:term[第一基本形式]{id="math.differential-geometry.first-fundamental-form"}是${\mathrm I=\dd u^2+e^{2u}\,\dd v^2}$，${u^1=u}$，${u^2=v}$。求${u=0}$处的$\Gamma^1_{22}$和$\Gamma^2_{12}$，按这个顺序填写。
+  answer:
+    type: tuple
+    value: [-1, 1]
+    exact: true
+  hints:
+    - |
+      先读出$E$、$F$、$G$。${F=0}$，可以查讲解末尾的表。
+    - |
+      ${E=1}$，${F=0}$，${G=e^{2u}}$。表里${\Gamma^1_{22}=-\frac{G_u}{2E}}$，${\Gamma^2_{12}=\frac{G_u}{2G}}$。
+    - |
+      ${G_u=2e^{2u}}$。所以${\Gamma^1_{22}=-e^{2u}}$，在${u=0}$处是$-1$。${\Gamma^2_{12}=\frac{2e^{2u}}{2e^{2u}}=1}$，处处都是$1$。填$(-1,1)$。
+
+      $|\vb r_2|=e^u$。沿$u$方向走，$\vb r_2$的长度按比率$1$增长。这就是$\Gamma^2_{12}$。
+  solution: |
+    ${E=1}$，${F=0}$，${G=e^{2u}}$。查表，${\Gamma^1_{22}=-\frac{G_u}{2E}=-e^{2u}}$，在${u=0}$处是$-1$。${\Gamma^2_{12}=\frac{G_u}{2G}=1}$，处处都是$1$。
+
+    $|\vb r_2|=e^u$。沿$u$方向走，$\vb r_2$的长度按比率$1$增长。
+
+- id: p2
+  tier: easy
+  statement: |
+    设$\vb r$是:term[正则曲面]{id="math.differential-geometry.regular-surface"}的:term[局部参数化]{id="math.differential-geometry.local-parametrization"}。下面哪些说法对？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        把分解式里的$\vb n$换成反方向，全部$\Gamma^k_{ij}$都变号。
+      - |
+        某一点处全部$\Gamma^k_{ij}$都是$0$。那么这一点的三个二阶偏导数$\vb r_{ij}$都是$\vb n$的倍数。
+      - |
+        把一个地球仪做成两倍大，每一点$p$换成$2p$，经纬参数不变。全部$\Gamma^k_{ij}$都不变。
+      - |
+        要算$\Gamma^k_{ij}$，只知道第一基本形式不够，还得知道第二基本形式的系数。
+      - |
+        知道一点处全部的$\Gamma^k_{ij}$，就能算出这一点的第一基本形式。
+    value: [2, 3]
+  hints:
+    - |
+      回到定义：$\Gamma^k_{ij}$是$\vb r_{ij}$切向部分的系数。$\vb n$反向、整体放大时，$\vb r_{ij}$和$\vb r_k$各怎样变？D、E 对照讲解里的定理。
+    - |
+      A：$\vb n$换成$-\vb n$，法向部分写成${(-L_{ij})(-\vb n)}$，切向部分不动。C：位置向量变成$2$倍，一阶、二阶偏导数也都变成$2$倍。
+    - |
+      A 错：切向部分不随$\vb n$变，变号的只是$L_{ij}$。B 对：切向部分是零，只剩$L_{ij}\vb n$。
+
+      C 对：分解式两边都乘$2$，系数不变。D 错：由讲解里的定理，$E$、$F$、$G$和它们的一阶偏导数就够了。
+
+      E 错：C 正好是反例。放大以后，第一基本形式的系数都变成$4$倍，$\Gamma^k_{ij}$却一样。所以选 B、C。
+  solution: |
+    选 B、C。
+
+    $\Gamma^k_{ij}$是切向部分的系数，$\vb n$反向只让$L_{ij}$变号，A 错。切向部分为零时只剩法向部分，B 对。整体放大$2$倍，一阶、二阶偏导数都乘$2$，系数不变，C 对。
+
+    D 错：由讲解里的定理，只用第一基本形式就够。E 错：C 里第一基本形式变成$4$倍，$\Gamma^k_{ij}$却没变。
+
+- id: p3
+  tier: medium
+  statement: |
+    卫星电视的天线面是抛物面。取适当的长度单位，设它是${z=\frac{x^2+y^2}4}$。用$(x,y)$作参数，${u^1=x}$，${u^2=y}$。从正上方看，$x$坐标线是一条条直线。
+
+    在${(x,y)=(2,1)}$处，依次求$\Gamma^1_{11}$和$\Gamma^2_{11}$。可以写分数，写小数时保留四位小数。
+  answer:
+    type: tuple
+    value: [2/9, 1/9]
+  tolerance: { abs: 6.0e-5 }
+  hints:
+    - |
+      先求这一点的$E$、$F$、$G$。这里${F\ne0}$，不能查表，要用讲解里定理的一般式子，或者直接解证明思路里的方程组。
+    - |
+      ${\vb r_x=\bigl(1,0,\frac x2\bigr)}$，${\vb r_y=\bigl(0,1,\frac y2\bigr)}$，${\vb r_{xx}=\bigl(0,0,\frac12\bigr)}$。在这一点，${E=2}$，${F=\frac12}$，${G=\frac54}$。
+
+      ${\vb r_{xx}\cdot\vb r_x=\frac12}$，${\vb r_{xx}\cdot\vb r_y=\frac14}$。
+    - |
+      由${\vb r_{11}\cdot\vb r_l=\sum_k\Gamma^k_{11}g_{kl}}$，$l$取两个值，得
+
+      $$
+      2\Gamma^1_{11}+\tfrac12\Gamma^2_{11}=\tfrac12,\qquad\tfrac12\Gamma^1_{11}+\tfrac54\Gamma^2_{11}=\tfrac14.
+      $$
+
+      解得${\Gamma^1_{11}=\frac29\approx0.2222}$，${\Gamma^2_{11}=\frac19\approx0.1111}$。填$\bigl(\frac29,\frac19\bigr)$。
+
+      $\vb r_{xx}$竖直向上，一点$y$分量也没有，$\Gamma^2_{11}$却不是零。$\vb r_x$、$\vb r_y$不垂直，切向部分要按这两个斜着的方向拆。
+  solution: |
+    这一点${E=2}$，${F=\frac12}$，${G=\frac54}$。又${\vb r_{xx}=\bigl(0,0,\frac12\bigr)}$，它点乘$\vb r_x$得$\frac12$。点乘$\vb r_y$得$\frac14$。解方程组
+
+    $$
+    2\Gamma^1_{11}+\tfrac12\Gamma^2_{11}=\tfrac12,\qquad\tfrac12\Gamma^1_{11}+\tfrac54\Gamma^2_{11}=\tfrac14,
+    $$
+
+    得$\bigl(\frac29,\frac19\bigr)\approx(0.2222,\ 0.1111)$。
+
+    $\vb r_{xx}$没有$y$分量，$\Gamma^2_{11}$却不为零。$\vb r_x$和$\vb r_y$斜着相交，按它们拆，$y$方向也分到一份。
+
+- id: p4
+  tier: medium
+  statement: |
+    由[第一基本形式](lesson:math.differential-geometry.first-fundamental-form)例 2，取${a=1}$，在墨卡托地图的坐标$(x,y)$下，球面的:term[第一基本形式]{id="math.differential-geometry.first-fundamental-form"}是${\mathrm I=\cos^2\lambda\,(\dd x^2+\dd y^2)}$。这里$\lambda$是纬度，${\cos\lambda=\frac1{\cosh y}}$。
+
+    伦敦约在北纬$51.5^\circ$。在伦敦所在的纬线上，求$\Gamma^y_{xx}$，保留三位小数。
+  answer:
+    type: number
+    value: sin(51.5*pi/180)
+  tolerance: { abs: 6.0e-4 }
+  hints:
+    - |
+      把$E$、$G$写成$y$的函数。${F=0}$，查讲解末尾的表。最后把$y$换回$\lambda$。
+    - |
+      ${E=G=\frac1{\cosh^2y}}$。表里${\Gamma^y_{xx}=-\frac{E_y}{2G}}$，又${E_y=-\frac{2\sinh y}{\cosh^3y}}$。
+    - |
+      所以${\Gamma^y_{xx}=\frac{\sinh y}{\cosh y}=\tanh y}$。由${\cos\lambda=\frac1{\cosh y}}$，得${\tanh^2y=1-\cos^2\lambda=\sin^2\lambda}$。北半球${y>0}$，所以${\Gamma^y_{xx}=\sin\lambda}$。
+
+      伦敦处约是${\sin51.5^\circ\approx0.783}$。在地图上沿纬线往东走，$\vb r_x$的变化有一份朝北。系数$\Gamma^y_{xx}$纬度越高越大，赤道上是零。
+  solution: |
+    ${E=G=\frac1{\cosh^2y}}$，${F=0}$。查表，${\Gamma^y_{xx}=-\frac{E_y}{2G}=\tanh y}$。由${\cos\lambda=\frac1{\cosh y}}$，北半球${\tanh y=\sin\lambda}$。伦敦处约是${\sin51.5^\circ\approx0.783}$。
+
+    和例 2 的$-\sin\theta\cos\theta$不一样，是因为坐标换了。说的却是同一件事：沿纬线往东，正东方向一路往北偏。
+
+- id: p5
+  tier: hard
+  statement: |
+    （1）把讲解里由:term[第一基本形式]{id="math.differential-geometry.first-fundamental-form"}算:term[克里斯托费尔符号]{id="math.differential-geometry.christoffel-symbols"}的定理证完整，每一步都写出来。
+
+    （2）平面上取参数${\vb r(u,v)=(u+v^2,\ v,\ 0)}$，${u^1=u}$，${u^2=v}$。这时${F\ne0}$。分别用（1）的公式和直接分解$\vb r_{ij}$两种办法，求全部克里斯托费尔符号。哪一族坐标线的坐标方向在变？
+  hints:
+    - |
+      （1）对${g_{jl}=\vb r_j\cdot\vb r_l}$用乘积的求导法则，再把$\vb r_{ij}$的分解式点乘$\vb r_l$。
+
+      （2）先求$E$、$F$、$G$和逆矩阵。直接分解时，看$\vb r_{vv}$是$\vb r_u$、$\vb r_v$的什么组合。
+    - |
+      （1）写出$\partial_ig_{jl}$、$\partial_jg_{il}$、$\partial_lg_{ij}$三个式子。化简时要用${\vb r_{il}=\vb r_{li}}$这类等式。前两个相加、减去第三个，多余的项两两抵消。
+
+      （2）${E=1}$，${F=2v}$，${G=1+4v^2}$。行列式${EG-F^2=1}$。
+    - |
+      （1）由乘积的求导法则，${\partial_ig_{jl}=\vb r_{ij}\cdot\vb r_l+\vb r_j\cdot\vb r_{il}}$。同样，
+
+      $$
+      \partial_jg_{il}=\vb r_{ij}\cdot\vb r_l+\vb r_i\cdot\vb r_{jl},\qquad\partial_lg_{ij}=\vb r_{il}\cdot\vb r_j+\vb r_i\cdot\vb r_{jl}.
+      $$
+
+      前两式相加、减去第三式，$\vb r_j\cdot\vb r_{il}$和$\vb r_i\cdot\vb r_{jl}$都消掉，得
+
+      $$
+      \partial_ig_{jl}+\partial_jg_{il}-\partial_lg_{ij}=2\,\vb r_{ij}\cdot\vb r_l.
+      $$
+
+      另一方面，$\vb n$垂直于$\vb r_l$。分解式点乘$\vb r_l$，得${\vb r_{ij}\cdot\vb r_l=\sum_k g_{lk}\Gamma^k_{ij}}$。两边乘$g^{ml}$，再对$l$求和。
+
+      两个矩阵相乘是单位矩阵，所以$\sum_lg^{ml}g_{lk}$在${k=m}$时是$1$，否则是零。右边只剩$\Gamma^m_{ij}$。左边代进前面的式子，得
+
+      $$
+      \Gamma^m_{ij}=\frac12\sum_{l=1}^2g^{ml}\bigl(\partial_ig_{jl}+\partial_jg_{il}-\partial_lg_{ij}\bigr).
+      $$
+
+      （2）${E=1}$，${F=2v}$，${G=1+4v^2}$。行列式${EG-F^2=1}$，逆矩阵是
+
+      $$
+      (g^{ij})=\begin{pmatrix}1+4v^2&-2v\\-2v&1\end{pmatrix}.
+      $$
+
+      不为零的偏导数只有${F_v=2}$和${G_v=8v}$。代进去，$ij$取$11$、$12$时，括号里全是零。取${ij=22}$时，${\vb r_{22}\cdot\vb r_l}$在${l=1,2}$时依次是
+
+      $$
+      \frac12(2F_v-G_u)=2,\qquad\frac12G_v=4v.
+      $$
+
+      所以${\Gamma^1_{22}=(1+4v^2)\cdot2-2v\cdot4v=2}$，${\Gamma^2_{22}=-2v\cdot2+4v=0}$，其余都是$0$。
+
+      直接分解：${\vb r_{uu}=\vb r_{uv}=\vb 0}$，${\vb r_{vv}=(2,0,0)=2\vb r_u}$，结果一样。$v$坐标线是抛物线${x=u+y^2}$。沿它走，$\vb r_v$朝$\vb r_u$的方向变。平面一点也不弯，$\Gamma^1_{22}$却是$2$。
+  reference: |
+    （1）$\partial_ig_{jl}=\vb r_{ij}\cdot\vb r_l+\vb r_j\cdot\vb r_{il}$，轮换三式，前两式之和减第三式得$2\vb r_{ij}\cdot\vb r_l$；分解式点乘$\vb r_l$得$\vb r_{ij}\cdot\vb r_l=\sum_kg_{lk}\Gamma^k_{ij}$；乘$g^{ml}$求和解出。
+
+    （2）$E=1$，$F=2v$，$G=1+4v^2$，$EG-F^2=1$，$g^{-1}=\begin{pmatrix}1+4v^2&-2v\\-2v&1\end{pmatrix}$；$\vb r_{22}\cdot\vb r_1=F_v-\frac12G_u=2$，$\vb r_{22}\cdot\vb r_2=\frac12G_v=4v$，$\Gamma^1_{22}=2$，$\Gamma^2_{22}=0$，其余为$0$。直接：$\vb r_{vv}=(2,0,0)=2\vb r_u$。$v$线是抛物线，$\vb r_v$沿它朝$\vb r_u$变。
+
+- id: p6
+  tier: hard
+  statement: |
+    设$\vb r(u^1,u^2)$是:term[局部参数化]{id="math.differential-geometry.local-parametrization"}，:term[克里斯托费尔符号]{id="math.differential-geometry.christoffel-symbols"}是$\Gamma^k_{ij}$。换一组参数$(\bar u^1,\bar u^2)$，记作${u^i=u^i(\bar u^1,\bar u^2)}$。这个换元一一对应，各阶偏导数连续，雅可比行列式（Jacobian determinant）处处不为零。
+
+    记${\bar{\vb r}(\bar u^1,\bar u^2)=\vb r\bigl(u^1(\bar u^1,\bar u^2),\ u^2(\bar u^1,\bar u^2)\bigr)}$，它的克里斯托费尔符号记作$\bar\Gamma^c_{ab}$。
+
+    （1）证明下式。这里$\frac{\partial\bar u^c}{\partial u^k}$是反过来的换元的偏导数。
+
+    $$
+    \bar\Gamma^c_{ab}=\sum_{k=1}^2\frac{\partial\bar u^c}{\partial u^k}\Bigl(\sum_{i,j=1}^2\Gamma^k_{ij}\frac{\partial u^i}{\partial\bar u^a}\frac{\partial u^j}{\partial\bar u^b}+\frac{\partial^2u^k}{\partial\bar u^a\,\partial\bar u^b}\Bigr)
+    $$
+
+    （2）平面从直角坐标$(x,y)$换到极坐标$(\rho,\psi)$。用（1）的式子，重新得出例 1 的结果。
+
+    （3）设平面上两组参数下的克里斯托费尔符号都处处为零，参数区域连成一片。两组参数之间的换元是什么样的？
+  hints:
+    - |
+      （1）用链式法则（chain rule）写出$\bar{\vb r}_a$，再求一次导得$\bar{\vb r}_{ab}$，取切向部分。最后把$\vb r_k$换成$\bar{\vb r}_c$的组合。
+
+      （2）直角坐标下全部$\Gamma^k_{ij}$是零，只剩二阶偏导数那一项。（3）用（1）的式子，两边的克里斯托费尔符号都是零。
+    - |
+      （1）${\bar{\vb r}_a=\sum_i\frac{\partial u^i}{\partial\bar u^a}\vb r_i}$。反过来，${\vb r_k=\sum_c\frac{\partial\bar u^c}{\partial u^k}\bar{\vb r}_c}$，两个雅可比矩阵互为逆矩阵。$\bar{\vb r}$自带的单位法向量是$\pm\vb n$，见[第二基本形式与法曲率](lesson:math.differential-geometry.second-fundamental-form)第 5 题。
+
+      （2）${x=\rho\cos\psi}$，${y=\rho\sin\psi}$。反过来的换元的偏导数是
+
+      $$
+      \rho_x=\cos\psi,\quad\rho_y=\sin\psi,\quad\psi_x=-\frac{\sin\psi}\rho,\quad\psi_y=\frac{\cos\psi}\rho.
+      $$
+    - |
+      （1）由链式法则，${\bar{\vb r}_a=\sum_i\frac{\partial u^i}{\partial\bar u^a}\vb r_i}$。再对$\bar u^b$求导，
+
+      $$
+      \bar{\vb r}_{ab}=\sum_{i,j}\frac{\partial u^i}{\partial\bar u^a}\frac{\partial u^j}{\partial\bar u^b}\vb r_{ij}+\sum_k\frac{\partial^2u^k}{\partial\bar u^a\,\partial\bar u^b}\vb r_k.
+      $$
+
+      把${\vb r_{ij}=\sum_k\Gamma^k_{ij}\vb r_k+L_{ij}\vb n}$代进去，切向部分是$\sum_k(\cdots)\vb r_k$，括号里正是要证的式子里的括号。法向部分是$\vb n$的倍数。
+
+      两个雅可比矩阵互为逆矩阵，所以${\vb r_k=\sum_c\frac{\partial\bar u^c}{\partial u^k}\bar{\vb r}_c}$。代进切向部分，$\bar{\vb r}_c$的系数就是右边。$\bar{\vb r}$自带的单位法向量是$\pm\vb n$，由分解的唯一性，这个系数就是$\bar\Gamma^c_{ab}$。
+
+      （2）取${(\bar u^1,\bar u^2)=(\rho,\psi)}$，${(u^1,u^2)=(x,y)}$，${\Gamma^k_{ij}=0}$。二阶偏导数是
+
+      $$
+      x_{\psi\psi}=-\rho\cos\psi,\quad y_{\psi\psi}=-\rho\sin\psi,\quad x_{\rho\psi}=-\sin\psi,\quad y_{\rho\psi}=\cos\psi,
+      $$
+
+      $x_{\rho\rho}$、$y_{\rho\rho}$是$0$。代进去，
+
+      $$
+      \bar\Gamma^\rho_{\psi\psi}=\cos\psi\,x_{\psi\psi}+\sin\psi\,y_{\psi\psi}=-\rho,\qquad\bar\Gamma^\psi_{\rho\psi}=-\frac{\sin\psi}\rho x_{\rho\psi}+\frac{\cos\psi}\rho y_{\rho\psi}=\frac1\rho.
+      $$
+
+      同样算得${\bar\Gamma^\psi_{\psi\psi}=\sin\psi\cos\psi-\cos\psi\sin\psi=0}$，${\bar\Gamma^\rho_{\rho\psi}=0}$。下标是$\rho\rho$的两个也是零，和例 1 一样。直角坐标里全是零，极坐标里不是，差别全来自二阶偏导数那一项。
+
+      （3）两边的克里斯托费尔符号都是零，（1）的式子变成${\sum_k\frac{\partial\bar u^c}{\partial u^k}\frac{\partial^2u^k}{\partial\bar u^a\partial\bar u^b}=0}$。矩阵$\bigl(\frac{\partial\bar u^c}{\partial u^k}\bigr)$可逆，所以二阶偏导数全是零。
+
+      于是$u^k$的一阶偏导数都是常数。区域连成一片，所以$u^k$是新参数的一次函数加常数。两组参数只差一个可逆的线性变换和一个平移，例如斜着的、拉伸过的直角坐标。
+  reference: |
+    （1）$\bar{\vb r}_{ab}=\sum_{i,j}u^i_{,a}u^j_{,b}\vb r_{ij}+\sum_ku^k_{,ab}\vb r_k$；代入分解，切向部分$\sum_k(\sum\Gamma^k_{ij}u^i_{,a}u^j_{,b}+u^k_{,ab})\vb r_k$，$\vb r_k=\sum_c\bar u^c_{,k}\bar{\vb r}_c$，$\bar{\vb n}=\pm\vb n$，由唯一性得式。
+
+    （2）$\Gamma=0$，$\bar\Gamma^c_{ab}=\sum_k\bar u^c_{,k}x^k_{,ab}$；$\bar\Gamma^\rho_{\psi\psi}=-\rho$，$\bar\Gamma^\psi_{\rho\psi}=1/\rho$，其余$0$。
+
+    （3）$\sum_k\bar u^c_{,k}u^k_{,ab}=0$，矩阵可逆，$u^k_{,ab}=0$，连通区域上$u^k$是仿射函数：两组参数差一个可逆线性变换加平移。
+
+- id: p7
+  tier: thinking
+  statement: |
+    测量员在一大片平地上用直角坐标铺方格网，格线都是直的，坐标方向处处不转。设:term[正则曲面]{id="math.differential-geometry.regular-surface"}$S$有一个:term[局部参数化]{id="math.differential-geometry.local-parametrization"}，参数区域$U$连成一片。在这个区域上，处处${\Gamma^k_{ij}=0}$。
+
+    （1）$E$、$F$、$G$会怎样？
+
+    （2）$S$的这一块和平面是什么关系？举一个不是平面、却能取到这样参数的曲面。
+
+    （3）[第一基本形式](lesson:math.differential-geometry.first-fundamental-form)第 7 题（3）的题干说过：球面的任何一块都不和平面局部等距。这要等以后的[高斯绝妙定理](lesson:math.differential-geometry.theorema-egregium)一节证明。把这句当已知，球面上能不能取到这样的参数？只用本节和那一节自己推，推理会卡在哪一步？
+  hints:
+    - |
+      （1）讲解里定理的证明思路有两个式子：${\vb r_{ij}\cdot\vb r_l=\sum_k\Gamma^k_{ij}g_{kl}}$，和$\partial_ig_{jl}$的展开式。
+
+      （2）一个正定二次型，换一组线性的坐标能变成什么样？（3）把第（1）（2）问反过来想：有${\mathrm I=\dd x^2+\dd y^2}$的参数，$\Gamma^k_{ij}$会怎样？
+    - |
+      （1）$\Gamma^k_{ij}$全是零，$\vb r_{ij}\cdot\vb r_l$就全是零。（2）由[第一基本形式](lesson:math.differential-geometry.first-fundamental-form)一节同一组参数下系数相同的那条定理。
+
+      （3）取得到这样的参数，和这一块与平面局部等距，是一回事。要自己证明球面不行，得在球面上找出一个和平面不一样、换参数也不变的东西。
+    - |
+      （1）$\Gamma^k_{ij}$全是零，所以${\vb r_{ij}\cdot\vb r_l=0}$。于是${\partial_ig_{jl}=\vb r_{ij}\cdot\vb r_l+\vb r_j\cdot\vb r_{il}=0}$，第一基本形式的系数的偏导数处处是零。$U$连成一片，它们都是常数。
+
+      （2）系数都是常数，$\mathrm I$是一个固定的正定二次型（positive definite quadratic form）。由线性代数，换一组线性的参数$(x,y)$，能把它变成${\dd x^2+\dd y^2}$。平面的直角坐标也是${\dd x^2+\dd y^2}$。
+
+      这时套用[第一基本形式](lesson:math.differential-geometry.first-fundamental-form)一节的定理：同一组参数下系数相同，就局部等距。所以$S$的这一块和平面的一块:term[局部等距]{id="math.differential-geometry.local-isometry"}（local isometry）。圆柱面就是例子：那一节卷纸用的参数下${\mathrm I=\dd x^2+\dd y^2}$，系数是常数，$\Gamma^k_{ij}$全是零。它在空间里是弯的，可住在上面的人分不出它和平面。
+
+      （3）反过来，有${\mathrm I=\dd x^2+\dd y^2}$的参数，$\Gamma^k_{ij}$就全是零。所以「取得到$\Gamma^k_{ij}$处处为零的参数」和「这一块和平面局部等距」互相推得出。由题干那句已知，球面上取不到。
+
+      卡住的一步是：自己说明球面的一块不和平面局部等距。球面的经纬坐标下$\Gamma^k_{ij}$不全为零，可这说明不了什么。平面的极坐标下也不全为零，换一组参数，也许就成了零。
+
+      要排除，得对所有的参数一起下结论。也就是要找一个只由第一基本形式算出、换参数也不变的量，球面上和平面上不一样。这一节还没有这样的量，要等[高斯绝妙定理](lesson:math.differential-geometry.theorema-egregium)一节。
+  reference: |
+    （1）$\Gamma\equiv0\Rightarrow\vb r_{ij}\cdot\vb r_l=0\Rightarrow\partial_ig_{jl}=0$，$U$连通，$g_{ij}$为常数。（2）常系数正定型经线性换元化为$\dd x^2+\dd y^2$，由同参数同系数定理与平面局部等距；例：圆柱面（卷纸坐标）、圆锥面去掉母线（扇形的直角坐标）。（3）反之$\mathrm I=\dd x^2+\dd y^2$时$\Gamma\equiv0$，故等价于球面一块与平面局部等距；由题干的已知，取不到。卡住的一步：$\Gamma$随参数变（平面极坐标也非零），本节没有由$\mathrm I$算出、与参数无关、能区分球面和平面的量（以后的$K$）。
+
+- id: p8
+  tier: thinking
+  statement: |
+    例 1 给出了平面上运动的加速度。牛顿第二定律在极坐标里写成沿$\vb r_\rho$、沿$\vb r_\psi$的两条式子。广义相对论（general relativity）里，引力就体现在运动方程里带克里斯托费尔符号的项上。这里只当背景，不要求答。
+
+    （1）设冰面光滑，一只冰球不受水平方向的力，沿直线匀速滑行。原点取在这条直线外，冰球的$\psi'$一直不为零。
+
+    由例 1，${\rho''=\rho\psi'^2>0}$。有人说：冰球受了一个把它往外推的力。这话错在哪里？
+
+    （2）行星绕太阳运动，把太阳看成不动，取太阳为原点，引力只沿$\vb r_\rho$方向。说明$\rho^2\psi'$不随时间变，并说明行星离太阳越近，绕得越快。
+
+    1609 年，开普勒（Johannes Kepler）发表了他的第二定律。它说行星和太阳的连线，在相等的时间里扫过相等的面积。它和$\rho^2\psi'$不变是什么关系？
+
+    （3）冰球换成质量大一倍的铅饼，沿同一条直线、以同样的速度滑，$\rho''$和冰球的一样吗？再看光滑水平面上一个只受弹簧拉力的物体。弹簧伸长一样、拉力也一样时，物体的质量加倍，加速度怎样变？由此说说，这些「像力一样」的项和真实的力有什么不同。
+  hints:
+    - |
+      （1）力等于质量乘加速度$\vb r''$，看例 1 里$\vb r''$的两个分量是不是零。（2）沿$\vb r_\psi$的分量是零，看$(\rho^2\psi')'$。
+
+      （3）例 1 里多出的项只含$\rho$、$\rho'$、$\psi'$。里面有没有质量？
+    - |
+      （1）$\rho''$是距离的二阶导数，不是加速度的一个分量。（2）${(\rho^2\psi')'=\rho\,(\rho\psi''+2\rho'\psi')}$。扫过的面积，在$\Delta t$里约是$\frac12\rho^2\psi'\Delta t$。
+
+      （3）弹簧伸长一样，拉力就一样，质量加倍，加速度减半。坐标带来的项却只由运动本身定。
+    - |
+      （1）冰球不受水平力，加速度$\vb r''$是零。由例 1，两个分量都是零，${\rho''-\rho\psi'^2=0}$。$\rho''>0$只说明$\rho'$一直在增大：冰球先越来越慢地靠近原点，过了最近点，再越来越快地远去。走直线本来就这样。
+
+      $\rho''$不是加速度的一个分量，$\vb r_\rho$的方向一直在变。把$\rho\psi'^2$挪到等号另一边当成力，就把坐标方向的转动错当成了推力。没有哪个物体在推冰球。
+
+      （2）引力只沿$\vb r_\rho$，所以沿$\vb r_\psi$的分量${\psi''+\frac2\rho\rho'\psi'=0}$。乘上$\rho^2$，正是${(\rho^2\psi')'=0}$，$\rho^2\psi'$不变。$\rho$小，$\psi'$就大，行星离太阳近时绕得快。
+
+      在一小段时间$\Delta t$里，连线扫过一个顶角约$\psi'\Delta t$的细长扇形，面积约$\frac12\rho^2\psi'\Delta t$。$\rho^2\psi'$不变，相等的时间就扫过相等的面积，这正是第二定律。多出来的$\frac2\rho\rho'\psi'$，就是行星靠近太阳时自己转快的那一项，不是一个沿$\vb r_\psi$的力。
+
+      （3）${\rho''=\rho\psi'^2}$只由运动本身定，和质量无关。铅饼走同一条直线、速度一样，$\rho''$也和冰球一样。弹簧伸长一样，拉力就一样，加速度是拉力除以质量，质量加倍，加速度减半。
+
+      把$m\rho\psi'^2$挪到等号另一边当成「力」。这个「力」总和质量成正比。同样位置、同样速度的物体，不论质量多大，它给的加速度都一样。弹簧的拉力由弹簧伸长多少定，不跟着被拉物体的质量变，给的加速度和质量成反比。
+
+      牛顿力学里的引力恰好也和质量成正比。同一处的物体，不论质量多大，引力给的加速度都一样。这是广义相对论能把引力写进这类项的原因之一，这里不展开。
+  reference: |
+    （1）$F=0\Rightarrow\vb r''=0$，$\rho''-\rho\psi'^2=0$；$\rho''$不是加速度分量（$\vb r_\rho$在转），$m\rho\psi'^2$是坐标项，没有施力物体。
+
+    （2）$\psi''+\frac2\rho\rho'\psi'=0\Leftrightarrow(\rho^2\psi')'=0$，角动量守恒；面积速度$\frac12\rho^2\psi'$为常数即开普勒第二定律；$\rho$小则$\psi'$大。
+
+    （3）坐标项只由运动定，与质量无关（铅饼的$\rho''$相同）；当成「力」则与质量成正比，同样位置、同样速度的物体加速度相同。弹簧拉力由伸长定、与被拉物体质量无关，加速度与质量成反比。引力也与质量成正比（同一处加速度相同），是广义相对论把它写进$\Gamma$项的缘由之一。

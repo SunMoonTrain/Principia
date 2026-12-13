@@ -185,3 +185,39 @@ glossary:
       曲面上以弧长$s$为参数的曲线的$\kappa_n=\vb r''(s)\cdot\vb n$，$\vb n$是曲面的单位法向量；它只由切方向$\vb w$定，$\vb n$取局部参数化自带的那一侧时等于$\frac{\mathrm{II}(\vb w)}{\mathrm I(\vb w)}$。
     definedIn: math.differential-geometry.second-fundamental-form
     anchor: def-normal-curvature
+  - id: math.differential-geometry.gauss-map
+    zh: |
+      高斯映射
+    en: |
+      Gauss map
+    brief: |
+      选定了随点连续变化的单位法向量$\vb n$的正则曲面$S$上，把每一点$p$送到$\vb n(p)$的映射$S\to S^2$，$S^2$是单位球面。
+    definedIn: math.differential-geometry.gauss-map
+    anchor: def-gauss-map
+  - id: math.differential-geometry.shape-operator
+    zh: |
+      形状算子
+    en: |
+      shape operator
+    brief: |
+      正则曲面上取定随点连续变化的单位法向量$\vb n$后，$p$处切平面上的线性算子$W_p$：$W_p(\vb w)$是沿$\vb w$走时$\vb n$的变化率取负；$\vb n$反向时它变号。
+    definedIn: math.differential-geometry.gauss-map
+    anchor: def-shape-operator
+  - id: math.differential-geometry.self-adjoint
+    zh: |
+      自伴
+    en: |
+      self-adjoint
+    brief: |
+      切平面$T_pS$上的线性算子$A$，对其中任意$\vb v$、$\vb w$都有$A(\vb v)\cdot\vb w=\vb v\cdot A(\vb w)$；它在正交规范基下的矩阵对称。
+    definedIn: math.differential-geometry.gauss-map
+    anchor: def-self-adjoint
+  - id: math.differential-geometry.christoffel-symbols
+    zh: |
+      克里斯托费尔符号
+    en: |
+      Christoffel symbols
+    brief: |
+      正则曲面的局部参数化下，把二阶偏导数写成$\vb r_{ij}=\sum_k\Gamma^k_{ij}\vb r_k+L_{ij}\vb n$（$\vb r_k$是一阶偏导数），切向部分的系数$\Gamma^k_{ij}$；只由第一基本形式算出。
+    definedIn: math.differential-geometry.christoffel-symbols
+    anchor: def-christoffel-symbols
