@@ -128,7 +128,7 @@ glossary:
     en: |
       rhumb line
     brief: |
-      球面上（两极除外）和每条经线都交成同一个角的曲线，也叫斜航线（loxodrome）；照罗盘一个方向航行走的就是它，在墨卡托地图上是直线。
+      球面上（两极除外）和每条经线都交成同一个角的曲线，也叫斜航线（loxodrome）；航向不变地航行，走的就是它，在墨卡托地图上是直线。
     definedIn: math.differential-geometry.first-fundamental-form
     anchor: def-rhumb-line
   - id: math.differential-geometry.binormal
@@ -227,7 +227,7 @@ glossary:
     en: |
       principal curvature
     brief: |
-      正则曲面上一点处形状算子$W_p$的两个实特征值$\kappa_1\le\kappa_2$，即各切方向法曲率的最小值和最大值；单位法向量$\vb n$反向时都变号。
+      正则曲面上一点处形状算子$W_p$的两个实特征值$\kappa_1\le\kappa_2$，即各切方向法曲率的最小值和最大值；单位法向量$\vb n$反向时变成$-\kappa_2\le-\kappa_1$。
     definedIn: math.differential-geometry.principal-curvatures
     anchor: def-principal-curvature
   - id: math.differential-geometry.principal-direction

@@ -1137,3 +1137,12 @@ glossary:
       圆形物体在平面上滚动时，和平面接触的那一点相对平面静止；这时质心的速率$v_{\mathrm C}=R\omega$，接触点要是受摩擦力，就是静摩擦力。
     definedIn: physics.newtonian-mechanics.rolling
     anchor: def-rolling
+  - id: physics.newtonian-mechanics.foucault-pendulum
+    zh: |
+      傅科摆
+    en: |
+      Foucault pendulum
+    brief: |
+      摆线很长、摆球很重、能朝任何方向摆动的单摆；在纬度$\lambda$处，摆动平面相对地面以角速度$\omega|\sin\lambda|$转动，$\omega$是地球自转的角速度。
+    definedIn: physics.newtonian-mechanics.earth-rotation
+    anchor: def-foucault-pendulum

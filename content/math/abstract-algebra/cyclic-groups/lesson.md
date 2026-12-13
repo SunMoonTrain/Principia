@@ -115,7 +115,7 @@ $\Z_{12}$的子群按含于关系画出来，就是 12 的正因数按整除画�
 
 **为什么想到这么做**：步长$k$叠出的音正是$\langle[k]\rangle$。定理 3 列出了全部:term[子群]{id="math.abstract-algebra.subgroup"}，定理 2 说$[k]$落在哪一个里。
 
-**推导**：由定理 2，$\langle[k]\rangle$有$\frac{12}{\gcd(12,k)}$个元素。由定理 3，元素个数相同，就是同一个子群。按$\gcd(12,k)$把 1 到 11 分组：
+**推导**：由定理 2，$\langle[k]\rangle$有$\frac{12}{\gcd(12,k)}$个元素。由定理 3，元素个数相同，就是同一个子群。按$\gcd(12,k)$把 1 到 11 分组。
 
 下表的半音阶（chromatic scale）、减七和弦（diminished seventh chord）、增三和弦（augmented triad）是乐理的叫法。
 

@@ -78,7 +78,7 @@ $$
 $a$的逆元于是记作$a^{-1}$。运算写成加法时，单位元写$0$，逆元写$-a$。
 
 ::anchor{id="thm-cancellation"}
-**定理（消去律，cancellation law）**　设$G$是群，$a,b,c\in G$。若$ab=ac$，则$b=c$；若$ba=ca$，则$b=c$。
+**定理（:term[消去律]{id="math.abstract-algebra.cancellation-law"}，cancellation law）**　设$G$是群，$a,b,c\in G$。若$ab=ac$，则$b=c$；若$ba=ca$，则$b=c$。
 
 :::proof
 **证明**：在$ab=ac$两边左乘$a^{-1}$，由结合律，
@@ -130,7 +130,7 @@ $$
 
 为什么是$2n$个：对称把相邻的顶点送到相邻的顶点。顶点 1 有$n$个去处，它的一个邻点只剩 2 个去处。这两点的去处一定，对称就定了。这两件事不证。
 
-$n$个旋转、$n$个翻折正好占满这$2n$种。它们组成群：转$\theta$的逆元是转$360^\circ-\theta$，翻折的逆元是自己，其余同正三角形。
+$n$个旋转、$n$个翻折正好占满这$2n$种。它们组成群：转$\theta$的:term[逆元]{id="math.abstract-algebra.inverse-element"}是转$360^\circ-\theta$，翻折的逆元是自己，其余同正三角形。
 
 为什么起名：这是最容易画出的一族不能交换的群。边界情况：$n=3$就是开头正三角形的那个群。
 
@@ -143,7 +143,7 @@ $n$个旋转、$n$个翻折正好占满这$2n$种。它们组成群：转$\theta
 **定理**　群表的每一行、每一列里，群的每个元素都恰好出现一次。
 
 :::proof
-**证明**：第$a$行列出所有的$ax$。由消去律，$x\ne y$时$ax\ne ay$。任取$g\in G$，令$x=a^{-1}g$，就有$ax=g$。列同理。
+**证明**：第$a$行列出所有的$ax$。由:term[消去律]{id="math.abstract-algebra.cancellation-law"}，$x\ne y$时$ax\ne ay$。任取$g\in G$，令$x=a^{-1}g$，就有$ax=g$。列同理。
 :::
 
 ## 几何图像

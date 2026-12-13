@@ -116,7 +116,7 @@ $[(0,2)]$的收入、支出对调，得$[(2,0)]$，欠$2$变成了有$2$。
 
 它们都化成自然数的性质。例如加法的结合律，设$x=[(a,b)]$，$y=[(c,d)]$，$z=[(e,f)]$，则$(x+y)+z=[((a+c)+e,\ (b+d)+f)]$，$x+(y+z)=[(a+(c+e),\ b+(d+f))]$，由自然数加法的结合律，两个:term[有序对]{id="math.logic-sets.ordered-pair"}相同。
 
-这套步骤以后还要用：规定哪些看成一样，借代表元规定运算，再验证良定义。[用等价类构造有理数](lesson:math.logic-sets.rational-construction)、数学分析里用有理数的:term[柯西列]{id="math.analysis.cauchy-sequence"}（Cauchy sequence）造实数的办法（见[柯西收敛准则](lesson:math.analysis.cauchy-sequences)第 8 题）、抽象代数的[剩余类](lesson:math.abstract-algebra.modular-arithmetic)（residue class），走的都是它。
+这套步骤以后还要用：规定哪些看成一样，借代表元规定运算，再验证良定义。[用等价类构造有理数](lesson:math.logic-sets.rational-construction)、数学分析里用有理数的:term[柯西列]{id="math.analysis.cauchy-sequence"}（Cauchy sequence）造实数的办法（见[柯西收敛准则](lesson:math.analysis.cauchy-sequences)第 8 题）、抽象代数的:term[剩余类]{id="math.abstract-algebra.residue-class"}（residue class，见[同余与模 n 的剩余类](lesson:math.abstract-algebra.modular-arithmetic)），走的都是它。
 
 ## 几何图像
 

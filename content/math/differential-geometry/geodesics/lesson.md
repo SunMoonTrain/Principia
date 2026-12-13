@@ -127,7 +127,7 @@ $\vb r_\theta$朝南、长$a$。自带的$\vb n$朝外，$\vb n\times\vb T$朝�
 
 **为什么想到这么做**：航向$\psi$是速度和正北的夹角，要从方程里找出它满足的关系。
 
-**推导**：由[曲面上的克里斯托费尔符号](lesson:math.differential-geometry.christoffel-symbols)例 2，测地线方程是
+**推导**：由[曲面上的克里斯托费尔符号](lesson:math.differential-geometry.christoffel-symbols)例 2，:term[测地线]{id="math.differential-geometry.geodesic"}方程是
 
 $$
 \theta''-\sin\theta\cos\theta\,\varphi'^2=0,\qquad\varphi''+2\cot\theta\,\theta'\varphi'=0.

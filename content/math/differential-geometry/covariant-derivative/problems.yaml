@@ -222,7 +222,7 @@
 - id: p7
   tier: thinking
   statement: |
-    1851 年，傅科（Léon Foucault）在巴黎先贤祠当众演示傅科摆（Foucault pendulum）。这是一个很长的摆，摆动的平面相对地面慢慢转动。[地球自转的效应](lesson:physics.newtonian-mechanics.earth-rotation)一节用科里奥利力（Coriolis force）解释过它，这里换几何的说法。把地球看成球，只考虑自转。
+    1851 年，傅科（Léon Foucault）在巴黎先贤祠当众演示:term[傅科摆]{id="physics.newtonian-mechanics.foucault-pendulum"}（Foucault pendulum）。这是一个很长的摆，摆动的平面相对地面慢慢转动。[地球自转的效应](lesson:physics.newtonian-mechanics.earth-rotation)一节用科里奥利力（Coriolis force）解释过它，这里换几何的说法。把地球看成球，只考虑自转。
 
     （1）从不随地球转的参考系看，摆的悬点被地球带着，自转一周沿所在的纬线绕一圈。摆动平面和地面的交线给出一个方向，像一支贴着地面的箭。为什么可以把它近似看成沿纬线作:term[平行移动]{id="math.differential-geometry.parallel-transport"}？
 
@@ -287,4 +287,8 @@
 
       所以要紧的不是路上有没有帽尖，而是路有没有绕着帽尖的位置转一圈。
   reference: |
-    （1）展开为长方形，两边差平移，箭平移后与出发时相同，不转。（2）$\alpha\to0$：$2\pi(1-\sin\alpha)\to2\pi$，即不转；半径$r$固定时尖端远去、母线趋于平行于轴，局部趋于半径$r$的圆柱面，与（1）一致。$\alpha\to\frac\pi2$：角$\to0$，趋于平面圆盘，平移不转。中间的$\alpha$转角非$2\pi$整数倍。（3）不绕帽尖的小圈可整个放进一张展开图，不转；帽尖周围摊开缺$2\pi(1-\sin\alpha)$的角；灯罩（圆台）的展开是环形扇区，两边仍差转动，绕帽尖位置一圈就转。
+    （1）展开为长方形，两边差平移，箭平移后与出发时相同，不转。
+
+    （2）$\alpha\to0$：$2\pi(1-\sin\alpha)\to2\pi$，即不转；半径$r$固定时尖端远去、母线趋于平行于轴，局部趋于半径$r$的圆柱面，与（1）一致。$\alpha\to\frac\pi2$：角$\to0$，趋于平面圆盘，平移不转。中间的$\alpha$转角非$2\pi$整数倍。
+
+    （3）不绕帽尖的小圈可整个放进一张展开图，不转；帽尖周围摊开缺$2\pi(1-\sin\alpha)$的角；灯罩（圆台）的展开是环形扇区，两边仍差转动，绕帽尖位置一圈就转。

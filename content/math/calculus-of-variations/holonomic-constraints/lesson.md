@@ -44,7 +44,7 @@ $$
 $$
 
 ::anchor{id="def-geodesic"}
-曲面上以弧长为参数、满足$\mathbf r''=\lambda\nabla G$的曲线，叫作这张曲面的测地线（geodesic）。
+曲面上以弧长为参数、满足$\mathbf r''=\lambda\nabla G$的曲线，叫作这张曲面的:term[测地线]{id="math.calculus-of-variations.geodesic"}（geodesic）。
 
 为什么这样定义：$\nabla G$是曲面的法向量（normal vector），方程说曲线的「弯曲」全都朝着曲面的法向，在曲面里看没有左右拐弯，是曲面上的「直线」。两点间最短的:term[光滑曲线]{id="math.vector-calculus.smooth-curve"}（smooth curve）一定是测地线，因为它是长度在约束下的局部极值。边界情况：反过来，测地线不一定最短，圆柱面（cylinder）上两点之间可以绕不同的圈数连出许多条测地线（几何图像），球面上超过半个大圆（great circle）的弧也不是最短的（见[雅可比条件与共轭点](lesson:math.calculus-of-variations.jacobi-condition)）。微分几何（differential geometry）会从曲面本身的角度再讲测地线，见[测地线](lesson:math.differential-geometry.geodesics)。
 
@@ -52,7 +52,7 @@ $$
 
 ![圆柱面上从 A 到 B 的两条测地线和展开图](cylinder-geodesics.svg)
 
-圆柱面可以剪开展平而不改变长度，展平以后测地线就是直线段。从$A$到$B$，逆时针转四分之一圈的螺旋线（helix）画成绿色，展开后是连到$B$的线段；顺时针转四分之三圈的画成蓝色，展开后是连到$B$的另一个像$B'$的线段。两条都是测地线，绿色的更短。
+圆柱面可以剪开展平而不改变长度，展平以后:term[测地线]{id="math.calculus-of-variations.geodesic"}就是直线段。从$A$到$B$，逆时针转四分之一圈的螺旋线（helix）画成绿色，展开后是连到$B$的线段；顺时针转四分之三圈的画成蓝色，展开后是连到$B$的另一个像$B'$的线段。两条都是测地线，绿色的更短。
 
 ## 例题
 
@@ -60,13 +60,13 @@ $$
 
 在球面$x^2+y^2+z^2=R^2$上，求两点之间长度的:term[极值曲线]{id="math.calculus-of-variations.extremal"}（extremal）。
 
-**为什么想到这么做**：用测地线方程$\mathbf r''=\lambda\nabla G$。$\nabla G=2\mathbf r$，方程说$\mathbf r''$和$\mathbf r$平行，叉积（cross product）$\mathbf r\times\mathbf r''$就是零，而它正是$\mathbf r\times\mathbf r'$的导数。
+**为什么想到这么做**：用:term[测地线]{id="math.calculus-of-variations.geodesic"}方程$\mathbf r''=\lambda\nabla G$。$\nabla G=2\mathbf r$，方程说$\mathbf r''$和$\mathbf r$平行，叉积（cross product）$\mathbf r\times\mathbf r''$就是零，而它正是$\mathbf r\times\mathbf r'$的导数。
 
 **推导**：$G=x^2+y^2+z^2-R^2$，方程是$\mathbf r''=2\lambda\mathbf r$。于是$\dv{}{s}(\mathbf r\times\mathbf r')=\mathbf r'\times\mathbf r'+\mathbf r\times\mathbf r''=\mathbf 0$，$\mathbf r\times\mathbf r'$是一个常向量$\mathbf n$。$\mathbf n$和$\mathbf r(s)$垂直，所以整条曲线落在过球心、法向量为$\mathbf n$的平面上：极值曲线是大圆的弧。乘子也能求出：$|\mathbf r|^2=R^2$求两次导数得$\mathbf r'\cdot\mathbf r'+\mathbf r\cdot\mathbf r''=0$，即$1+2\lambda R^2=0$，$\lambda=-\frac{1}{2R^2}$，在球面上是常数。
 
 ### 例 2　圆柱面上的测地线
 
-在圆柱面$x^2+y^2=R^2$上，求以弧长为参数的测地线。
+在圆柱面$x^2+y^2=R^2$上，求以弧长为参数的:term[测地线]{id="math.calculus-of-variations.geodesic"}。
 
 **为什么想到这么做**：$\nabla G=(2x,2y,0)$没有$z$分量，方程的第三个分量是$z''=0$；前两个分量用圆柱的角度$\theta$表示。
 
@@ -75,6 +75,6 @@ $$
 ## 常见误区
 
 - 「:term[完整约束]{id="math.calculus-of-variations.holonomic-constraint"}也只配一个常数乘子。」每一点各有一个约束，乘子是函数$\lambda(t)$；只有积分约束才配常数乘子。
-- 「测地线就是两点之间最短的路。」最短的:term[光滑曲线]{id="math.vector-calculus.smooth-curve"}是测地线，反过来不一定：圆柱面上绕更多圈的螺旋线、球面上超过半个大圆的弧，都是测地线却不是最短的。
+- 「:term[测地线]{id="math.calculus-of-variations.geodesic"}就是两点之间最短的路。」最短的:term[光滑曲线]{id="math.vector-calculus.smooth-curve"}是测地线，反过来不一定：圆柱面上绕更多圈的螺旋线、球面上超过半个大圆的弧，都是测地线却不是最短的。
 - 「测地线都像球面的大圆那样，落在一个平面里。」圆柱面上的螺旋线（例 2）就不在任何平面里；球面上能用平面来描述，靠的是例 1 里$\mathbf r\times\mathbf r'$守恒这个特殊的性质。
 - 「乘子$\lambda$总是常数。」球面上用弧长作参数时恰好是常数（例 1），一般它随位置变化。

@@ -45,7 +45,7 @@ status: reviewed
 
 结合律在$G$里成立，在$H$里也就成立。$e$仍是单位元，每个元素的逆元也都在$H$里，所以$H$成群。
 
-反过来，设${H\le G}$，$e'$是$H$的单位元。在$G$里${e'e'=e'=e'e}$，由[消去律](lesson:math.abstract-algebra.groups#thm-cancellation)（cancellation law），${e'=e}$。
+反过来，设${H\le G}$，$e'$是$H$的单位元。在$G$里${e'e'=e'=e'e}$，由:term[消去律]{id="math.abstract-algebra.cancellation-law"}（cancellation law），${e'=e}$。
 
 再设${b\in H}$，它在$H$里的逆元是$b'$。在$G$里也有${bb'=b'b=e}$，由[逆元只有一个](lesson:math.abstract-algebra.groups#thm-unique)，${b'=b^{-1}}$。所以${ab^{-1}=ab'\in H}$。
 :::
@@ -151,7 +151,7 @@ $\Z_n$的每个剩余类$[k]$都是$k[1]$。所以${\Z_n=\langle[1]\rangle}$，�
 
 取${V=\{e,r^2,s,r^2s\}}$，$r^2s$是沿水平的对称轴翻折。$s$、$r^2s$接连做是转$180^\circ$。转$180^\circ$再接其中一个翻折，得到另一个。$V$的每个元素又都是自己的逆，所以${ab^{-1}=ab\in V}$，$V$是子群。
 
-由阶的定理，$V$里每个元素生成的子群至多 2 个元素，装不下$V$的 4 个。所以$V$不是循环群，和[群的定义](lesson:math.abstract-algebra.groups)第 3 题的床垫一样。$D_4$里阶最大是$4$，每个元素生成的子群至多 4 个元素，凑不满 8 个，所以$D_4$也不是循环群。8 个对称里，每个最多做 4 步就回到原样。
+由阶的定理，$V$里每个元素:term[生成的子群]{id="math.abstract-algebra.cyclic-subgroup"}至多 2 个元素，装不下$V$的 4 个。所以$V$不是循环群，和[群的定义](lesson:math.abstract-algebra.groups)第 3 题的床垫一样。$D_4$里阶最大是$4$，每个元素生成的子群至多 4 个元素，凑不满 8 个，所以$D_4$也不是循环群。8 个对称里，每个最多做 4 步就回到原样。
 
 ### 例 2　三班倒的交班时刻
 

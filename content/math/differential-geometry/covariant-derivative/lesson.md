@@ -83,7 +83,7 @@ $$
 
 出发时箭指向第一段的经线，回来时指向第三段的经线，差$90^\circ$。沿原路走回去，箭就不会变。所以平行移动的结果和走的路有关，平面上则无关。
 
-傅科摆（Foucault pendulum）的摆动平面一天转过的角，和沿纬线平行移动一圈有关，见第 7 题。
+:term[傅科摆]{id="physics.newtonian-mechanics.foucault-pendulum"}（Foucault pendulum）的摆动平面一天转过的角，和沿纬线平行移动一圈有关，见第 7 题。
 
 ### 能摊平的曲面
 

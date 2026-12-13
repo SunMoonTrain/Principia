@@ -40,7 +40,7 @@ status: reviewed
 ### 傅科摆和信风
 
 ::anchor{id="def-foucault-pendulum"}
-摆线很长、摆球很重、能朝任何方向摆动的单摆，叫作傅科摆（Foucault pendulum）。
+摆线很长、摆球很重、能朝任何方向摆动的单摆，叫作:term[傅科摆]{id="physics.newtonian-mechanics.foucault-pendulum"}（Foucault pendulum）。
 
 为什么这样定义：摆线长、摆球重，空气的影响相对小，能一连摆上几个小时，摆动平面的缓慢转动才看得出来。边界情况：普通的单摆也受:term[科里奥利力]{id="physics.newtonian-mechanics.coriolis-force"}，可摆不了多久就停了。
 
@@ -71,7 +71,7 @@ status: reviewed
 
 ### 例 2　巴黎的傅科摆
 
-巴黎在北纬$48.9^\circ$。那里的傅科摆，摆动平面转一圈要多少小时？地球自转一周取$86164\,\mathrm s$。
+巴黎在北纬$48.9^\circ$。那里的:term[傅科摆]{id="physics.newtonian-mechanics.foucault-pendulum"}，摆动平面转一圈要多少小时？地球自转一周取$86164\,\mathrm s$。
 
 **为什么想到这么做**：平面转动的:term[角速度]{id="physics.newtonian-mechanics.angular-velocity"}是$\omega\sin\lambda$，转一圈的时间是自转一周的时间除以$\sin\lambda$。
 
@@ -81,4 +81,4 @@ status: reviewed
 
 - 「北半球洗手池里的水，总是逆时针流进下水口。」那里:term[科里奥利力]{id="physics.newtonian-mechanics.coriolis-force"}带来的:term[加速度]{id="physics.newtonian-mechanics.acceleration"}只有:term[重力加速度]{id="physics.newtonian-mechanics.gravitational-acceleration"}的百万分之一左右，远比池子的形状、水原来的旋转影响小，哪个方向都可能。
 - 「赤道上的物体不受科里奥利力。」赤道上水平运动的物体不左右偏，可下落的物体偏东（例 1）。
-- 「傅科摆的摆动平面转动，是有什么:term[力]{id="physics.newtonian-mechanics.force"}在推它。」在北极，从:term[惯性系]{id="physics.newtonian-mechanics.inertial-frame"}看平面根本不动，是地球在它下面转。
+- 「:term[傅科摆]{id="physics.newtonian-mechanics.foucault-pendulum"}的摆动平面转动，是有什么:term[力]{id="physics.newtonian-mechanics.force"}在推它。」在北极，从:term[惯性系]{id="physics.newtonian-mechanics.inertial-frame"}看平面根本不动，是地球在它下面转。

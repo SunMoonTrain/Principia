@@ -275,7 +275,7 @@
 
       （3）两种情形下，第一基本形式一样吗？$K$一样吗？
     - |
-      （1）试旋转曲面。子午线的弧长记作$u$，到轴的距离记作$\rho(u)$，这时${\mathrm I=\dd u^2+\rho^2\,\dd\theta^2}$。由讲解里特例的式子，处处${K=\frac1{b^2}}$就是${\rho''=-\frac\rho{b^2}}$。
+      （1）试旋转曲面。子午线的弧长记作$u$，到轴的距离记作$\rho(u)$。绕轴转过的角记作$\varphi$，这时${\mathrm I=\dd u^2+\rho^2\,\dd\varphi^2}$。由讲解里特例的式子，处处${K=\frac1{b^2}}$就是${\rho''=-\frac\rho{b^2}}$。
 
       （2）$\frac\pi3\cdot\frac{r^3}{R^2}$，$r$、$R$都以千米计。
 
@@ -283,7 +283,7 @@
     - |
       （1）不能。取${\rho=cb\sin\frac ub}$，${0<c<1}$，${0<u<\pi b}$，它满足这个方程。${|\rho'|\le c<1}$，所以配得上高度${z(u)}$，使子午线的弧长仍是$u$。这张曲面两头尖，像纺锤，不是球面。
 
-      把$c\theta$当新的经度，它的$\mathrm I$就和半径为$b$的球面的一样。由[第一基本形式](lesson:math.differential-geometry.first-fundamental-form)一节同一组参数下系数相同的那条定理，两者局部等距。地面上量出的一切都相同。所以测量只定得出$K$，定不出曲面在空间里的样子。
+      把$c\varphi$当新的经度，它的$\mathrm I$就和半径为$b$的球面的一样。由[第一基本形式](lesson:math.differential-geometry.first-fundamental-form)一节同一组参数下系数相同的那条定理，两者局部等距。地面上量出的一切都相同。所以测量只定得出$K$，定不出曲面在空间里的样子。
 
       （2）${\frac\pi3\cdot\frac{100^3}{6371^2}\approx0.0258\,\mathrm{km}}$，约$26\,\mathrm m$。周长约$628\,\mathrm{km}$，短了约两万四千分之一。要看出这么小的差别，量距离得很准，范围也不能太小。
 
@@ -291,7 +291,7 @@
 
       球面和圆柱面却分得开：一个${K=\frac1{R^2}}$，一个${K=0}$，量一圈的周长就知道。测量里更常用三角形，它的内角和也藏着$K$的信息，见以后的[高斯-博内定理](lesson:math.differential-geometry.gauss-bonnet)。
   reference: |
-    （1）不能。纺锤形旋转面$\rho=cb\sin(u/b)$（$0<c<1$，$z'=\sqrt{1-\rho'^2}$）处处$K=-\rho''/\rho=1/b^2$，不是球面；$\theta'=c\theta$时$\mathrm I=\dd u^2+b^2\sin^2(u/b)\,\dd\theta'^2$，与半径$b$的球面相同，局部等距，内蕴测量无法区分。$K$只定到局部等距为止（明金定理，不要求）。
+    （1）不能。纺锤形旋转面$\rho=cb\sin(u/b)$（$0<c<1$，$z'=\sqrt{1-\rho'^2}$）处处$K=-\rho''/\rho=1/b^2$，不是球面；$\tilde\varphi=c\varphi$时$\mathrm I=\dd u^2+b^2\sin^2(u/b)\,\dd\tilde\varphi^2$，与半径$b$的球面相同，局部等距，内蕴测量无法区分。$K$只定到局部等距为止（明金定理，不要求）。
 
     （2）$\Delta C\approx\frac\pi3r^3/R^2=0.0258\,\mathrm{km}\approx26\,\mathrm m$，相对$2\pi r\approx628\,\mathrm{km}$约$4.1\times10^{-5}$（两万四千分之一）。
 

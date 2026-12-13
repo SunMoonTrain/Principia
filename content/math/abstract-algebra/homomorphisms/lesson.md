@@ -40,7 +40,7 @@ ${n\mapsto(-1)^n}$把$(\Z,+)$送到$(\{1,-1\},\times)$。「奇数加奇数是�
 读法：同态把单位元送到单位元，把:term[逆元]{id="math.abstract-algebra.inverse-element"}（inverse element）送到逆元，把幂送到幂。对数里，这就是${\lg1=0}$、${\lg\frac1x=-\lg x}$和${\lg x^k=k\lg x}$。
 
 :::proof
-**证明**：${\varphi(e)\varphi(e)=\varphi(ee)=\varphi(e)=\varphi(e)e'}$。由[消去律](lesson:math.abstract-algebra.groups#thm-cancellation)（cancellation law），${\varphi(e)=e'}$。
+**证明**：${\varphi(e)\varphi(e)=\varphi(ee)=\varphi(e)=\varphi(e)e'}$。由:term[消去律]{id="math.abstract-algebra.cancellation-law"}（cancellation law），${\varphi(e)=e'}$。
 
 又${\varphi(a)\varphi(a^{-1})=\varphi(aa^{-1})=e'}$，同样${\varphi(a^{-1})\varphi(a)=e'}$。由[逆元只有一个](lesson:math.abstract-algebra.groups#thm-unique)，${\varphi(a^{-1})=\varphi(a)^{-1}}$。
 

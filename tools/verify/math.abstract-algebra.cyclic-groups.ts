@@ -12,6 +12,8 @@
 // - Z 的子群：在 −60…60 上枚举由一组生成元生成的子群，最小正数 m 时等于 mZ。
 // - p7、p8 的数在后面 checkHardThinking 里核（读完参考解答以后补的，见报告）。
 // - 复核时第 3 题换成散列表的题（原来是干支数 Z_60 的子群，答案 12），p3 的验算跟着换了。
+// - 批次 28 收尾时第 1 题换成「Z_288 的子群里元素个数是偶数的有几个」（原来是 Z_40 的生成元个数，答案 16），
+//   p1 的验算跟着换了（docs/reviews/batch-28-closeout.md）。
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
@@ -219,9 +221,61 @@ function checkCicada(): void {
 // 题目
 // ---------------------------------------------------------------------------
 
-// p1：Z_40 里，从 0 起反复加 [k] 能走遍 40 个类的 k 的个数
+// p1（收尾时换的题）：Z_288 的子群里，元素个数是偶数的有几个（Z_288 本身也算）。
+// 不用定理 1、3：Z_288 的子集太多，不能像 checkTheorems 那样逐个试，改成从 {0} 出发、
+// 每次往已找到的子群里添一个不在里面的元素、取它们生成的子群（反复加减直到封闭），
+// 直到找不到新的。每个子群都能这样一个元素一个元素地添出来，所以找到的就是全部子群。
+// gens 生成的子群：从 0 起，对已到的每个数加、减每个生成元，直到不再长（广度优先）。
+function closureZn(n: number, gens: number[]): Set<number> {
+  const H = new Set<number>([0]);
+  const todo = [0];
+  while (todo.length) {
+    const a = todo.pop()!;
+    for (const g of gens)
+      for (const c of [(a + g) % n, (((a - g) % n) + n) % n])
+        if (!H.has(c)) {
+          H.add(c);
+          todo.push(c);
+        }
+  }
+  return H;
+}
+function allSubgroupsByClosure(n: number): number[][] {
+  // 每个找到的子群记下生成它的那几个元素，添元素时只在这几个后面加一个
+  const found = new Map<string, number[]>();
+  const queue: { gens: number[]; H: Set<number> }[] = [{ gens: [], H: closureZn(n, []) }];
+  found.set('0', [0]);
+  while (queue.length) {
+    const { gens, H } = queue.shift()!;
+    for (let x = 0; x < n; x++) {
+      if (H.has(x)) continue;
+      const g2 = [...gens, x];
+      const K = closureZn(n, g2);
+      const s = [...K].sort((a, b) => a - b);
+      const k = key(s);
+      if (!found.has(k)) {
+        found.set(k, s);
+        queue.push({ gens: g2, H: K });
+      }
+    }
+  }
+  return [...found.values()];
+}
 function p1(): number {
-  return Array.from({ length: 40 }, (_, k) => k).filter((k) => generated(40, k).length === 40).length;
+  // 先在 n ≤ 16 上和逐个子集试出的子群对一遍，确认这个找法不漏
+  for (let n = 1; n <= 16; n++) {
+    const a = allSubgroups(n).map((s) => key(s)).sort();
+    const b = allSubgroupsByClosure(n).map((s) => key(s)).sort();
+    if (key(a) !== key(b)) throw new Error(`Z_${n}：两种找子群的办法对不上`);
+  }
+  const subs = allSubgroupsByClosure(288);
+  // 顺带核题目文字里的数：共 18 个子群；奇数个元素的是 1、3、9；2 个元素的是 {[0],[144]}
+  if (subs.length !== 18) throw new Error(`Z_288 的子群 ${subs.length} 个`);
+  const odd = subs.map((s) => s.length).filter((m) => m % 2 === 1).sort((a, b) => a - b);
+  if (key(odd) !== '1,3,9') throw new Error(`奇数个元素的子群：${odd}`);
+  const two = subs.filter((s) => s.length === 2);
+  if (two.length !== 1 || key(two[0]) !== '0,144') throw new Error('2 个元素的子群不对');
+  return subs.filter((s) => s.length % 2 === 0).length;
 }
 
 // p2：阶是 54 的 g 取成 Z_54 的 [1]（它的阶是 54），g^21 就是 [21]；从 0 起反复加 21 数回到 0 的步数
@@ -346,7 +400,9 @@ function checkHardThinking(): void {
 export const verification: Verification = {
   lesson: 'math.abstract-algebra.cyclic-groups',
   notes: {
-    p1: '对 k = 0…39 从 [0] 起反复加 [k]，数走遍 40 个类的 k：16 个（不用 φ 的公式）。',
+    p1:
+      '（收尾换的题）从 {0} 起每次往已找到的子群里添一个元素、取反复加减得到的封闭集合，找出 Z_288 的全部子群' +
+      '（这个找法先在 n ≤ 16 上和逐个子集试的结果对过），共 18 个，元素个数是偶数的 15 个（不用定理 3 和因数个数）。',
     p2: '阶 54 的 g 取成 Z_54 的 [1]，g^21 是 [21]；从 0 起反复加 21，第 18 步回到 0。',
     p3:
       '（修订后的散列表题）对 k = 1…63、每个起点 h 照题面逐步试槽（加 k，超过 63 减 64），把试得到的槽占满、其余空着（表没满时），' +

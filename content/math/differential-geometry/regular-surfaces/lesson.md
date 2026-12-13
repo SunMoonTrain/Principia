@@ -137,5 +137,5 @@ $$
 ## 常见误区
 
 - 「$c$不是$f$的:term[正则值]{id="math.differential-geometry.regular-value"}，等值面$f=c$就不是:term[正则曲面]{id="math.differential-geometry.regular-surface"}。」判别法只是充分条件。${f=z^3}$在平面$z=0$上处处$\nabla f=\vb 0$。所以$0$不是正则值，可$f=0$正是这个平面。
-- 「参数化处处$\vb r_u\times\vb r_v\ne\vb 0$，它的像就是正则曲面。」这只说明它是光滑曲面。正则曲面要求每一点附近都有一一对应、$\vb r^{-1}$也连续的局部参数化。「8」字管子是光滑曲面，却沿$x$轴自己穿过自己。
-- 「换一个:term[局部参数化]{id="math.differential-geometry.local-parametrization"}，切平面会跟着变。」$T_pS$是过$p$的曲线的速度全体，说法里没有参数化。两个参数化算出的$\vb r_u$、$\vb r_v$不同，张成的却是同一个平面。
+- 「参数化处处$\vb r_u\times\vb r_v\ne\vb 0$，它的像就是正则曲面。」这只说明它是光滑曲面。正则曲面要求每一点附近都有一一对应、$\vb r^{-1}$也连续的:term[局部参数化]{id="math.differential-geometry.local-parametrization"}。「8」字管子是光滑曲面，却沿$x$轴自己穿过自己。
+- 「换一个局部参数化，切平面会跟着变。」$T_pS$是过$p$的曲线的速度全体，说法里没有参数化。两个参数化算出的$\vb r_u$、$\vb r_v$不同，张成的却是同一个平面。

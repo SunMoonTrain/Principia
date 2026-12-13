@@ -273,3 +273,12 @@ glossary:
       在有限个基函数的线性组合中求泛函的最小值，用来近似原问题；得到的值是上界。
     definedIn: math.calculus-of-variations.direct-methods
     anchor: def-ritz-method
+  - id: math.calculus-of-variations.geodesic
+    zh: |
+      测地线
+    en: |
+      geodesic
+    brief: |
+      曲面上以弧长为参数、加速度$\mathbf r''$处处沿曲面法向的曲线；两点间最短的光滑曲线都是它，反过来不一定。
+    definedIn: math.calculus-of-variations.holonomic-constraints
+    anchor: def-geodesic

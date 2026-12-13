@@ -24,7 +24,7 @@ status: reviewed
 ::anchor{id="def-composite"}
 设$f:A\to B$，$g:B\to C$。先做$f$、再做$g$，得到映射$A\to C$，$x\mapsto g(f(x))$，叫作$f$与$g$的:term[复合映射]{id="math.logic-sets.composite-map"}（composite map），简称复合（composition），记作$g\circ f$；先做的$f$写在右边。数集之间的复合映射，就是中学说的复合函数（composite function）。
 
-为什么这样定义：两步并成一步，得到的仍是映射。记号照着$(g\circ f)(x)=g(f(x))$，先做的$f$挨着$x$；[线性代数](lesson:math.linear-algebra.linear-maps#thm-composition)也这样写。以后抽象代数的[置换群](lesson:math.abstract-algebra.symmetric-groups)里，两个置换（permutation）的乘积$\sigma\tau$指$\sigma\circ\tau$，有的书次序相反。
+为什么这样定义：两步并成一步，得到的仍是映射。记号照着$(g\circ f)(x)=g(f(x))$，先做的$f$挨着$x$；[线性代数](lesson:math.linear-algebra.linear-maps#thm-composition)也这样写。以后抽象代数的[置换群](lesson:math.abstract-algebra.symmetric-groups)里，两个:term[置换]{id="math.abstract-algebra.permutation"}（permutation）的乘积$\sigma\tau$指$\sigma\circ\tau$，有的书次序相反。
 
 边界情况：$f$的:term[陪域]{id="math.logic-sets.codomain"}（codomain）要正是$g$的:term[定义域]{id="math.logic-sets.domain"}，$\sqrt{x-1}$要写成复合，得先把$x\mapsto x-1$看成$[1,+\infty)\to[0,+\infty)$的映射。$f\circ g$要$C=A$才有意义；有意义也未必等于$g\circ f$，上面的$(x+1)^2$和$x^2+1$在$x=1$处就不同，复合一般不能交换次序。
 
