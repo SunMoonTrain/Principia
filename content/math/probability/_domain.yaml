@@ -455,3 +455,21 @@ glossary:
       概率的公理的第二条：样本空间的概率是$1$，即$P(\Omega)=1$。
     definedIn: math.probability.probability-axioms
     anchor: def-probability-axioms
+  - id: math.probability.law-of-total-probability
+    zh: |
+      全概率公式
+    en: |
+      law of total probability
+    brief: |
+      事件$A_1,\dots,A_n$两两互斥、并起来是$\Omega$、概率都大于$0$时，任何事件$B$有$P(B)=\sum_{i=1}^nP(A_i)\,{P(B\mid A_i)}$。
+    definedIn: math.probability.bayes
+    anchor: thm-total-probability
+  - id: math.probability.bayes-formula
+    zh: |
+      贝叶斯公式
+    en: |
+      Bayes' formula
+    brief: |
+      事件$A_1,\dots,A_n$两两互斥、并起来是$\Omega$、概率都大于$0$，$P(B)>0$时，${P(A_k\mid B)}$等于$P(A_k)\,{P(B\mid A_k)}$除以全概率公式给出的$P(B)$。
+    definedIn: math.probability.bayes
+    anchor: thm-bayes
