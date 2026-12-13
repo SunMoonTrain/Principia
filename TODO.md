@@ -1,6 +1,6 @@
 # 待办
 
-截至 2026-12-08，内容批次 27 写完、提交以后。`docs/plan.md` 仍是唯一依据。这里把散在各批记录里、还没做的事集中列出来，每条注明记在 `plan.md` 哪一行。行号是当天的行号；文件改过以后，按原话找。后四段每条末尾的「记在」后面是 plan.md 的行号，同一条记了几处的都列出，括号里是批次或章节。文件路径从仓库根起；`小节:行号` 指那一节的 `lesson.md`，`小节#锚点` 指那一节的锚点，单写的 `:行号`、`#锚点` 指前面刚提到的那个文件或小节。不在仓库里的材料写「备份目录」下的路径，备份目录指 `~/.claude/projects/-Users-sunmoontrain-Principia/c208bdf3-d0ba-40c6-b884-1564d13ba51b/work/`。当天「接下来的批次」以后的四段共 195 条：原有问题 65 条，写代码的待办 23 条，以后写到时做 96 条，待定的决定 11 条。同一天稍后做了模型测试，写回 `plan.md` 以后「待定的决定」多了 1 条（共 196 条、12 条），`plan.md` 的行号也变了：这里记的行号，原来在 286 到 338 行的加 19，340 到 2903 行的加 21，2905 到 2921 行的加 26，2922 行以后的加 29；285 行以前的不变。
+截至 2026-12-08，内容批次 27 写完、提交以后。`docs/plan.md` 仍是唯一依据。这里把散在各批记录里、还没做的事集中列出来，每条注明记在 `plan.md` 哪一行。行号是当天的行号；文件改过以后，按原话找。后四段每条末尾的「记在」后面是 plan.md 的行号，同一条记了几处的都列出，括号里是批次或章节。文件路径从仓库根起；`小节:行号` 指那一节的 `lesson.md`，`小节#锚点` 指那一节的锚点，单写的 `:行号`、`#锚点` 指前面刚提到的那个文件或小节。不在仓库里的材料写「备份目录」下的路径，备份目录指 `~/.claude/projects/-Users-sunmoontrain-Principia/c208bdf3-d0ba-40c6-b884-1564d13ba51b/work/`。当天「接下来的批次」以后的四段共 195 条：原有问题 65 条，写代码的待办 23 条，以后写到时做 96 条，待定的决定 11 条。同一天稍后做了模型测试，写回 `plan.md` 以后「待定的决定」多了 1 条（共 196 条、12 条）；2026-12-13 把模型测试的 `bayes` 并进来，这 1 条又去掉了，「原有问题」多了 2 条（现在共 197 条：原有问题 67 条，写代码的待办 23 条，以后写到时做 96 条，待定的决定 11 条），`plan.md` 的行号也变了：这里记的行号，原来在 286 到 338 行的加 19，340 到 2903 行的加 21，2905 到 2921 行的加 26，2922 行以后的加 29；285 行以前的不变。
 
 ## 接下来的批次
 
@@ -80,6 +80,11 @@
 #### 偏微分方程
 
 - `content/math/pde/heat-equation/heat-flux.svg:1`：画布宽 520，窄于 580；照「以前写的不回改」先不动，改到这一节时加宽到 580–680、图形居中（plan.md:2817 第 3 条）；记在 plan.md:2824（批次 27）
+
+#### 概率论
+
+- `content/math/probability/bayes/problems.yaml:90`（第 3 题，出租车问题）：和讲解开头的检测例子、例 1 是同一个结构，代一次贝叶斯公式就出答案，不够中等题；审查建议保留情境，改问「目击者认对颜色的概率至少要多大，肇事车是蓝色的概率才超过一半」（答案 0.85，正好等于绿车的比例）。改题要连提示、解答、`tools/verify/math.probability.bayes.ts` 一起改，这一节退回 `written` 复核；记在 `docs/reviews/batch-27-model-test-bayes.md` 的「新发现的问题」第 1 条
+- `content/math/probability/bayes/problems.yaml:93`（第 3 题题干）：「多数人答 $80\%$」可能说过头，文献里说的是最常见的答案、答案的中位数是 80%；改成「最常见的答案是 $80\%$」；记在同一份报告「新发现的问题」第 2 条
 
 #### 拓扑
 
@@ -175,7 +180,7 @@
 
 ### 批次 29 的起草
 
-- 概率论第二批 9 节（`bayes`、`entropy`、`linearity-of-expectation`、`markov-chains`、`vitali-set`、`sigma-algebras`、`stationary-distributions`、`exponential-distribution`、`inequalities`）：起草时照决定稿再核讲什么、退路，再进 15 条术语；决定稿在备份目录的 `b27/decisions-probability.md`；批次 29 起草时做（原写批次 28）；记在 plan.md:2478、2738、2760、2842（批次 27）
+- 概率论第二批 8 节（`entropy`、`linearity-of-expectation`、`markov-chains`、`vitali-set`、`sigma-algebras`、`stationary-distributions`、`exponential-distribution`、`inequalities`；原来 9 节里的 `bayes` 已在 2026-12-13 由模型测试的稿子并进来）：起草时照决定稿再核讲什么、退路，再进术语（原定 9 节共 15 条，其中全概率公式、贝叶斯公式两条已随 `bayes` 进表）；决定稿在备份目录的 `b27/decisions-probability.md`；批次 29 起草时做（原写批次 28）；记在 plan.md:2478、2738、2760、2842（批次 27）
 - 概率论「讨论过、不加的前置」（`joint-distributions`、`functions-of-random-variables`、`sums-of-random-variables`）：起草时再试算；记在 plan.md:2590（批次 27）
 - 已写的小节指向概率论第二批 9 节的各处：起草时再核；记在 plan.md:2662（批次 27）
 - 概率论第二批的词，扫补标用的排除表：到那一批再列；记在 plan.md:2753（批次 27）
@@ -193,7 +198,7 @@
 - `vitali-set`：链 `axiom-of-choice`、`countable-subsets` 的锚点；写这一节时做（批次 29；plan.md:2467 交给它的照旧有效）；记在 plan.md:2467（批次 26），2888、2895（批次 27）
 - `poisson-distribution`、`moment-generating-functions`、量子力学 `delta-potential`：以 `taylor-series`、`dirac-delta` 为前置，记号照批次 21（同批的复分析 `complex-exponential` 已写）；写这几节时做；记在 plan.md:1527（批次 21）
 - 概率论的 $p$、$f$、$\mu$、$F$、$\Omega$、$P$ 和热学、量子力学的记号相撞时：由那一批在节首说明；记在 plan.md:2685（批次 27）
-- `bayes`：回指 `conditional-probability` 讲树形图的那一段（`#def-tree-diagram`，修订时加的锚点），那里说了同一点分出的叉两两互斥、一条路的概率连乘、不同的路相加，没起名全概率公式；`independence` 第 8 题已经用了两条路相加（题里说的是分两种情形）。`bayes`、`markov-chains` 要把 $P(A\mid B\cap C)$（分两次缩小和一次缩到 $B\cap C$ 一样，设计稿的退路删掉了）当已知用，就当场说明；写这两节时做；记在 plan.md:2892（批次 27）
+- `markov-chains`：要把 $P(A\mid B\cap C)$（分两次缩小和一次缩到 $B\cap C$ 一样，设计稿的退路删掉了）当已知用时，引 `bayes` 第 5 题（1）（那里当场证了）或当场说明；写这一节时做。原来同一条里 `bayes` 的两件（回指 `conditional-probability#def-tree-diagram`、当场说明）已随 2026-12-13 并进来的稿子做了；记在 plan.md:2892（批次 27）
 - `linearity-of-expectation`、`functions-of-random-variables`：`continuous-distributions:56` 的 $\E\bigl(g(X)\bigr)=\int_{-\infty}^{+\infty}g(x)f(x)\,\dd x$ 只叙述、不证，$g(X)$ 既不是离散型也不是连续型时，这个积分就是期望的定义；回指那里，别另立不一致的定义；`expectation` 只以链接提到期望的线性性，没当名词用；写这两节时做；记在 plan.md:2854、2893（批次 27）
 - `functions-of-random-variables`、`exponential-distribution`、`normal-distribution`：`continuous-distributions` 的密度约定是除有限个点外连续、在这些点处左右极限都存在（`:27`、`:32`），定理 1 带着这个条件；用到无界的密度（如 $X^2$ 的）时重述条件，或说明结论照样成立；写这几节时做；记在 plan.md:2854、2894（批次 27）
 - `normal-distribution`、`central-limit-theorem` 要用 `:term` 标「标准化」：先给 `variance#def-standardization`（现在只加了锚点）进表；写这两节时做；记在 plan.md:2894（批次 27）
@@ -312,4 +317,3 @@
 - 积分里微分号前写不写 `\,` 各节不一（批次 26、27 都是），没统一；原话只说「没统一」，没说谁定、什么时候定；记在 plan.md:2797（批次 27）
 - 「最大公约数」还是「最大公因数」：画廊 `packages/sim/src/GalleryDemo.tsx:33`、`:43` 写「最大公约数」，内容里（`content/math/logic-sets/maximal-elements/lesson.md`、`problems.yaml`，大纲 `content/math/abstract-algebra/divisibility/lesson.md`）写「最大公因数」；统一成哪个由写代码的会话定，最晚在批次 28 写 `divisibility` 之前；记在备份目录 `b28/decisions-scope.md:275`（plan.md 里没有）
 - `~/.npm/_npx/fd45a72a545557e9` 删不删：里面是 tsx 4.23.15（带 esbuild），批次 27 拓扑 `closure-interior` 的写稿员在仓库以外的临时目录（scratchpad，不是备份目录）里跑 `npx tsx` 时 npx 从网上装的，没动仓库和 `package.json`；已告诉用户，写代码的会话不删，由用户定；记在 plan.md:2886（批次 27，拓扑决定第 6 条）
-- 模型测试的那份 `bayes` 用不用：5 份测试稿各提交在本机的分支 `model-test/sonnet`、`model-test/opus`、`model-test/fable`、`model-test/opus-style-medium`、`model-test/opus-style-high` 上（没推送，测试用的工作树已删）；你选中的是 `model-test/opus-style-high`，直接并进来还是以后照常起草，由你定。并进来时只取 `content/math/probability/`、`tools/verify/math.probability.bayes.ts`，审查报告改个名字再放进 `docs/reviews/`；复核留下两条小问题（第 3 题一步代入就出答案、「多数人答 80%」说过头）。定了以后其余 4 个分支可以删。记在 plan.md「批次 27 之后的模型测试」
