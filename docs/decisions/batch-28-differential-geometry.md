@@ -14,6 +14,10 @@
 - 第 3.6 节的情境和题目和正文出入较大（开头改用水准测量，例 2 改成斜切圆柱，第 2 到 7 题都换过），理由在那一节的审查报告里，审查逐处认可；后面 `gauss-map`、`principal-curvatures` 写稿时以已写的正文为准，别再用稿里已经被换掉的例子去接。
 - 记号补充：`second-fundamental-form` 里离切平面的高度记 $h$，系数矩阵记 $B$，$H$ 留给平均曲率。
 - 第 3.2 节开头的问题（方向盘打多少和车速有没有关系）：对真车不成立，轮胎有侧偏。`curvature` 已写成理想模型（轮子只沿自己的朝向滚），另起一段说真车开快了要多打一点。
+- 形状算子的符号：`gauss-map` 取 $W_p=-\dd\vb n$，$\vb n$ 取局部参数化自带的那一个，这样 $W_p(\vb w_1)\cdot\vb w_2=\mathrm{II}(\vb w_1,\vb w_2)$；坐标下的矩阵记 $[W_p]=\mathrm I^{-1}\mathrm{II}$，自伴写成坐标是 $\mathrm I[W_p]$ 对称。$\det W_p$、$\operatorname{tr}W_p$ 和基的取法无关（`gauss-map` 讲解里链了 `diagonalization#thm-similar-charpoly`），`principal-curvatures` 直接接着用。`gauss-map` 没有起名「高斯曲率」，第 6 题（球面像面积之比趋于 $|\det W_p|$）留给 `principal-curvatures` 回指。
+- 第 3.7 节（`gauss-map`）的例题、题目和正文出入较大（例 1 改成卷芯的两组参数，第 1、2、5、7 题换过），理由在那一节的审查报告里；稿里说的 $z=xy$ 在 $(1,0)$ 处那个点本节没用，留给 `principal-curvatures` 例 1。
+- 第 3.9 节（`christoffel-symbols`）第 3 题草案借了 `principal-curvatures` 例 2 的环面坐标，那一节不在链上，正文没用。第 3.9 节用 $\varphi$ 写极坐标，会和球面的经度 $\varphi$ 撞字母，正文的极角改用 $\psi$。球面用余纬 $\theta$、经度 $\varphi$。
+- 莫比乌斯带在 `gauss-map` 只括注了英文，没有标记（`gauss-map/lesson.md:43`、第 7 题题干）；它在向量微积分 `surface-integrals` 里有没有进表、要不要补标，收尾时看。
 
 文中约定：
 
