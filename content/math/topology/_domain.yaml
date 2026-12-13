@@ -335,3 +335,111 @@ glossary:
       拓扑空间不能写成两个不相交的非空开集的并；说子集连通，指它作为子空间连通。
     definedIn: math.topology.connectedness
     anchor: def-connected
+  - id: math.topology.product-topology
+    zh: |
+      积拓扑
+    en: |
+      product topology
+    brief: |
+      拓扑空间$X$、$Y$的笛卡儿积$X\times Y$上，以全体$U\times V$为基生成的拓扑，$U$、$V$分别取遍$X$、$Y$的开集。
+    definedIn: math.topology.product-topology
+    anchor: def-product-topology
+  - id: math.topology.product-space
+    zh: |
+      积空间
+    en: |
+      product space
+    brief: |
+      拓扑空间$X$、$Y$的笛卡儿积$X\times Y$配上积拓扑，叫作$X$与$Y$的积空间。
+    definedIn: math.topology.product-topology
+    anchor: def-product-topology
+  - id: math.topology.natural-map
+    zh: |
+      自然映射
+    en: |
+      natural map
+    brief: |
+      集合$X$上有等价关系$\sim$时，把每个元素送到它所在等价类的映射${q:X\to X/{\sim}}$，${q(x)=[x]}$；它总是满射。
+    definedIn: math.topology.quotient-spaces
+    anchor: def-natural-map
+  - id: math.topology.quotient-topology
+    zh: |
+      商拓扑
+    en: |
+      quotient topology
+    brief: |
+      拓扑空间$X$关于等价关系的商集上的拓扑：子集$U$是开集，当且仅当它在自然映射$q$下的原像$q^{-1}(U)$是$X$的开集。
+    definedIn: math.topology.quotient-spaces
+    anchor: def-quotient-topology
+  - id: math.topology.quotient-space
+    zh: |
+      商空间
+    en: |
+      quotient space
+    brief: |
+      拓扑空间$X$关于等价关系$\sim$的商集配上商拓扑，记作$X/{\sim}$。
+    definedIn: math.topology.quotient-spaces
+    anchor: def-quotient-topology
+  - id: math.topology.bounded-set
+    zh: |
+      有界集
+    en: |
+      bounded set
+    brief: |
+      度量空间$(X,d)$的子集$A$：有实数$M$，使$A$中任意两点都满足$d(x,y)\le M$。
+    definedIn: math.topology.heine-borel
+    anchor: def-bounded-set
+  - id: math.topology.heine-borel-theorem
+    zh: |
+      海涅-博雷尔定理
+    en: |
+      Heine–Borel theorem
+    brief: |
+      $\R^n$（取欧几里得度量）的子集紧致，当且仅当它有界并且是闭集。
+    definedIn: math.topology.heine-borel
+    anchor: thm-heine-borel
+  - id: math.topology.path
+    zh: |
+      道路
+    en: |
+      path
+    brief: |
+      拓扑空间$X$里的连续映射$\gamma:[0,1]\to X$，叫作从起点$\gamma(0)$到终点$\gamma(1)$的道路。
+    definedIn: math.topology.path-connectedness
+    anchor: def-path
+  - id: math.topology.path-connected
+    zh: |
+      道路连通
+    en: |
+      path-connected
+    brief: |
+      拓扑空间的任意两点之间都有道路；说子集道路连通，指它作为子空间道路连通。
+    definedIn: math.topology.path-connectedness
+    anchor: def-path-connected
+  - id: math.topology.pasting-lemma
+    zh: |
+      粘接引理
+    en: |
+      pasting lemma
+    brief: |
+      拓扑空间$X$是两个闭集$A$、$B$的并，映射$f$在$A$、$B$上的限制都连续，则$f$连续。
+    definedIn: math.topology.path-connectedness
+    anchor: thm-pasting-lemma
+  - id: math.topology.path-product
+    zh: |
+      道路的乘积
+    en: |
+      product of paths
+    brief: |
+      $\gamma(1)=\delta(0)$时，前一半时间以加倍的速度走完道路$\gamma$、后一半走完$\delta$的道路，记作$\gamma\cdot\delta$。
+    definedIn: math.topology.path-connectedness
+    anchor: def-path-product
+  - id: math.topology.reverse-path
+    zh: |
+      逆道路
+    en: |
+      reverse path
+    brief: |
+      道路$\gamma$倒着走得到的道路$\bar\gamma(s)=\gamma(1-s)$，从$\gamma(1)$走到$\gamma(0)$。
+    definedIn: math.topology.path-connectedness
+    anchor: def-path-product

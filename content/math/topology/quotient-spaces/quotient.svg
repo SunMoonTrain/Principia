@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 345" width="640" height="345" font-size="15">
+  <!-- 上图：R/Z。数轴 0 到 3，t = 0.1 的一类 t、t+1、t+2（强调色），p 把它们送到圆周上同一点 p(t)（角 36 度）。开区间 (2.3, 2.5)（另一种颜色，两端不取）被 p 送成角 108 到 180 度的开弧；以弧的中点（144 度）为中心、半径 2 sin(0.1 pi) 乘 75 的虚线圆是开球，在圆周上截出的正是这段弧。下图：R 上相差有理数的关系，开区间 (a, b) 里三类各画几点：圆点、方块、三角 -->
+  <text x="20" y="24" fill="currentColor" font-size="14">相差整数的点看成一样</text>
+  <line x1="20" y1="120" x2="360" y2="120" stroke="currentColor" stroke-width="1.6" />
+  <line x1="40" y1="114" x2="40" y2="126" stroke="currentColor" stroke-width="1.4" />
+  <line x1="140" y1="114" x2="140" y2="126" stroke="currentColor" stroke-width="1.4" />
+  <line x1="240" y1="114" x2="240" y2="126" stroke="currentColor" stroke-width="1.4" />
+  <line x1="340" y1="114" x2="340" y2="126" stroke="currentColor" stroke-width="1.4" />
+  <text x="40" y="147" text-anchor="middle" fill="currentColor" font-size="14">0</text>
+  <text x="140" y="147" text-anchor="middle" fill="currentColor" font-size="14">1</text>
+  <text x="240" y="147" text-anchor="middle" fill="currentColor" font-size="14">2</text>
+  <text x="340" y="147" text-anchor="middle" fill="currentColor" font-size="14">3</text>
+  <circle cx="50" cy="120" r="4.5" style="fill: var(--accent, #2563eb)" />
+  <circle cx="150" cy="120" r="4.5" style="fill: var(--accent, #2563eb)" />
+  <circle cx="250" cy="120" r="4.5" style="fill: var(--accent, #2563eb)" />
+  <text x="50" y="102" text-anchor="middle" font-style="italic" style="fill: var(--accent, #2563eb)">t</text>
+  <text x="150" y="102" text-anchor="middle" style="fill: var(--accent, #2563eb)"><tspan font-style="italic">t</tspan> + 1</text>
+  <text x="250" y="102" text-anchor="middle" style="fill: var(--accent, #2563eb)"><tspan font-style="italic">t</tspan> + 2</text>
+  <line x1="270" y1="120" x2="290" y2="120" stroke-width="4.5" style="stroke: var(--good, #16a34a)" />
+  <circle cx="270" cy="120" r="4" stroke-width="1.8" style="fill: var(--bg, #ffffff); stroke: var(--good, #16a34a)" />
+  <circle cx="290" cy="120" r="4" stroke-width="1.8" style="fill: var(--bg, #ffffff); stroke: var(--good, #16a34a)" />
+  <text x="280" y="176" text-anchor="middle" font-size="13" style="fill: var(--good, #16a34a)">长不到 1 的开区间</text>
+  <line x1="372" y1="120" x2="400" y2="120" stroke="currentColor" stroke-width="1.4" />
+  <polygon points="409,120 400,115.5 400,124.5" fill="currentColor" />
+  <text x="388" y="108" text-anchor="middle" font-style="italic" fill="currentColor">p</text>
+  <circle cx="515" cy="120" r="75" fill="none" stroke="currentColor" stroke-width="1.6" />
+  <path d="M 491.82 48.67 A 75 75 0 0 0 440 120" fill="none" stroke-width="4.5" style="stroke: var(--good, #16a34a)" />
+  <circle cx="454.32" cy="75.92" r="46.35" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4" />
+  <circle cx="491.82" cy="48.67" r="4" stroke-width="1.8" style="fill: var(--bg, #ffffff); stroke: var(--good, #16a34a)" />
+  <circle cx="440" cy="120" r="4" stroke-width="1.8" style="fill: var(--bg, #ffffff); stroke: var(--good, #16a34a)" />
+  <text x="404" y="26" text-anchor="middle" fill="currentColor" font-size="13">开球</text>
+  <circle cx="575.68" cy="75.92" r="4.5" style="fill: var(--accent, #2563eb)" />
+  <text x="586" y="70" text-anchor="start" style="fill: var(--accent, #2563eb)"><tspan font-style="italic">p</tspan><tspan dx="1">(</tspan><tspan font-style="italic">t</tspan><tspan dx="1">)</tspan></text>
+  <text x="580" y="198" text-anchor="start" fill="currentColor"><tspan font-style="italic">S</tspan><tspan font-size="11" dy="-6">1</tspan></text>
+  <line x1="20" y1="218" x2="620" y2="218" stroke="currentColor" stroke-width="0.6" opacity="0.35" />
+  <text x="20" y="244" fill="currentColor" font-size="14">相差有理数的点看成一样</text>
+  <text x="322" y="274" text-anchor="middle" fill="currentColor" font-size="14">每一类在 (<tspan font-style="italic">a</tspan>, <tspan font-style="italic">b</tspan>) 里都有点</text>
+  <line x1="20" y1="305" x2="620" y2="305" stroke="currentColor" stroke-width="1.6" />
+  <line x1="170" y1="305" x2="470" y2="305" stroke="currentColor" stroke-width="3" />
+  <circle cx="170" cy="305" r="4.5" stroke="currentColor" stroke-width="1.8" style="fill: var(--bg, #ffffff)" />
+  <circle cx="470" cy="305" r="4.5" stroke="currentColor" stroke-width="1.8" style="fill: var(--bg, #ffffff)" />
+  <text x="170" y="332" text-anchor="middle" font-style="italic" fill="currentColor">a</text>
+  <text x="470" y="332" text-anchor="middle" font-style="italic" fill="currentColor">b</text>
+  <circle cx="192" cy="305" r="4.5" style="fill: var(--accent, #2563eb)" />
+  <rect x="210" y="301" width="8" height="8" style="fill: var(--good, #16a34a)" />
+  <polygon points="236,299.5 231,309 241,309" style="fill: var(--muted, #6b7280)" />
+  <circle cx="258" cy="305" r="4.5" style="fill: var(--accent, #2563eb)" />
+  <polygon points="280,299.5 275,309 285,309" style="fill: var(--muted, #6b7280)" />
+  <rect x="298" y="301" width="8" height="8" style="fill: var(--good, #16a34a)" />
+  <circle cx="324" cy="305" r="4.5" style="fill: var(--accent, #2563eb)" />
+  <rect x="342" y="301" width="8" height="8" style="fill: var(--good, #16a34a)" />
+  <circle cx="368" cy="305" r="4.5" style="fill: var(--accent, #2563eb)" />
+  <polygon points="390,299.5 385,309 395,309" style="fill: var(--muted, #6b7280)" />
+  <rect x="408" y="301" width="8" height="8" style="fill: var(--good, #16a34a)" />
+  <circle cx="434" cy="305" r="4.5" style="fill: var(--accent, #2563eb)" />
+  <polygon points="456,299.5 451,309 461,309" style="fill: var(--muted, #6b7280)" />
+</svg>
