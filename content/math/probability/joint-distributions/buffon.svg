@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 285" width="650" height="285" font-size="15">
+  <!-- 左：地板上间距 d = 100 的三条平行线，针长 l = 80（l = 0.8d）。强调色的针中点 (170, 188)，离最近的线 y = 160 距离 28，和线的夹角 55°，上端过了线（压线）。右：θ 从 0 到 π/2 映到 380–600，x 从 0 到 d/2 映到 250–70；曲线 x = (l/2) sin θ，l/2 = 0.4d 对应高 144 -->
+  <!-- 左图：平行线 -->
+  <g stroke="currentColor" stroke-width="1.6">
+    <line x1="40" y1="60" x2="310" y2="60" />
+    <line x1="40" y1="160" x2="310" y2="160" />
+    <line x1="40" y1="260" x2="310" y2="260" />
+  </g>
+  <!-- 间距 d -->
+  <g fill="none" stroke="currentColor" stroke-width="1">
+    <path d="M22 60 L30 60 M26 60 L26 160 M22 160 L30 160" />
+  </g>
+  <text x="15" y="115" fill="currentColor" text-anchor="middle" font-style="italic">d</text>
+  <!-- 其余的针 -->
+  <g stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity="0.55">
+    <line x1="47.4" y1="113.7" x2="122.6" y2="86.3" />
+    <line x1="236.3" y1="112.6" x2="263.7" y2="37.4" />
+    <line x1="55.4" y1="216" x2="124.6" y2="256" />
+    <line x1="231.4" y1="237.7" x2="292.6" y2="186.3" />
+    <line x1="194.6" y1="76.4" x2="215.4" y2="153.6" />
+  </g>
+  <!-- 强调色的针、中点、到线的距离、夹角 -->
+  <line x1="147.1" y1="220.8" x2="192.9" y2="155.2" style="stroke: var(--accent, #2563eb)" stroke-width="3" stroke-linecap="round" />
+  <circle cx="170" cy="188" r="3" style="fill: var(--accent, #2563eb)" />
+  <g fill="none" stroke="currentColor" stroke-width="1.2">
+    <line x1="170" y1="188" x2="170" y2="160" stroke-dasharray="4 3" />
+    <line x1="170" y1="188" x2="212" y2="188" stroke-dasharray="4 3" />
+    <path d="M190 188 A20 20 0 0 0 181.5 171.6" />
+  </g>
+  <text x="162" y="181" fill="currentColor" text-anchor="end" font-style="italic">X</text>
+  <text x="198" y="181" fill="currentColor" text-anchor="middle">Θ</text>
+
+  <!-- 右图：坐标轴 -->
+  <g fill="none" stroke="currentColor" stroke-width="1.4">
+    <line x1="380" y1="250" x2="620" y2="250" />
+    <path d="M614 246 L622 250 L614 254" />
+    <line x1="380" y1="250" x2="380" y2="50" />
+    <path d="M376 56 L380 48 L384 56" />
+  </g>
+  <!-- 压线的一块 -->
+  <path d="M380.0 250.0 L387.3 242.5 L394.7 234.9 L402.0 227.5 L409.3 220.1 L416.7 212.7 L424.0 205.5 L431.3 198.4 L438.7 191.4 L446.0 184.6 L453.3 178.0 L460.7 171.6 L468.0 165.4 L475.3 159.4 L482.7 153.6 L490.0 148.2 L497.3 143.0 L504.7 138.1 L512.0 133.5 L519.3 129.2 L526.7 125.3 L534.0 121.7 L541.3 118.4 L548.7 115.6 L556.0 113.0 L563.3 110.9 L570.7 109.1 L578.0 107.8 L585.3 106.8 L592.7 106.2 L600.0 106.0 L600 250 Z" style="fill: var(--accent, #2563eb); opacity: 0.25" />
+  <path d="M380.0 250.0 L387.3 242.5 L394.7 234.9 L402.0 227.5 L409.3 220.1 L416.7 212.7 L424.0 205.5 L431.3 198.4 L438.7 191.4 L446.0 184.6 L453.3 178.0 L460.7 171.6 L468.0 165.4 L475.3 159.4 L482.7 153.6 L490.0 148.2 L497.3 143.0 L504.7 138.1 L512.0 133.5 L519.3 129.2 L526.7 125.3 L534.0 121.7 L541.3 118.4 L548.7 115.6 L556.0 113.0 L563.3 110.9 L570.7 109.1 L578.0 107.8 L585.3 106.8 L592.7 106.2 L600.0 106.0" fill="none" style="stroke: var(--accent, #2563eb)" stroke-width="2" />
+  <!-- 矩形的上边、右边，l/2 的高度 -->
+  <g fill="none" stroke="currentColor" stroke-width="1.4">
+    <path d="M380 70 L600 70 L600 250" />
+  </g>
+  <line x1="380" y1="106" x2="600" y2="106" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" />
+  <!-- 刻度和标注 -->
+  <g fill="currentColor" text-anchor="middle">
+    <text x="380" y="270">0</text>
+    <text x="600" y="270"><tspan font-style="italic">π</tspan>/2</text>
+    <text x="632" y="255" font-style="italic">θ</text>
+    <text x="380" y="40" font-style="italic">x</text>
+    <text x="520" y="215">压线</text>
+    <text x="428" y="142">不压线</text>
+  </g>
+  <g fill="currentColor" text-anchor="end">
+    <text x="372" y="75"><tspan font-style="italic">d</tspan>/2</text>
+    <text x="372" y="111"><tspan font-style="italic">l</tspan>/2</text>
+  </g>
+  <!-- 曲线的式子写在曲线下方，用一条短引线指到曲线上（θ 映到 545 处，曲线在 y = 117） -->
+  <line x1="545" y1="156" x2="545" y2="121" stroke="currentColor" stroke-width="1" />
+  <text x="545" y="173" fill="currentColor" text-anchor="middle"><tspan font-style="italic">x</tspan> = (<tspan font-style="italic">l</tspan>/2) sin <tspan font-style="italic">θ</tspan></text>
+</svg>

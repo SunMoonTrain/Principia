@@ -473,3 +473,111 @@ glossary:
       事件$A_1,\dots,A_n$两两互斥、并起来是$\Omega$、概率都大于$0$，$P(B)>0$时，${P(A_k\mid B)}$等于$P(A_k)\,{P(B\mid A_k)}$除以全概率公式给出的$P(B)$。
     definedIn: math.probability.bayes
     anchor: thm-bayes
+  - id: math.probability.joint-distribution
+    zh: |
+      联合分布
+    en: |
+      joint distribution
+    brief: |
+      同一个样本空间上的随机变量$X$、$Y$，各个${P\bigl((X,Y)\in D\bigr)}$（$D$是平面集合）合在一起，叫作它们的联合分布。
+    definedIn: math.probability.joint-distributions
+    anchor: def-joint-distribution
+  - id: math.probability.joint-probability-mass-function
+    zh: |
+      联合分布列
+    en: |
+      joint probability mass function
+    brief: |
+      离散型随机变量$X$、$Y$的各对不同取值，连同概率$p_{jk}={P(X=x_j,\ Y=y_k)}$；常写成表，逗号读作「且」。
+    definedIn: math.probability.joint-distributions
+    anchor: def-joint-pmf
+  - id: math.probability.joint-density
+    zh: |
+      联合概率密度
+    en: |
+      joint probability density
+    brief: |
+      不取负值、在有界区域上有界、除有限条连续函数的图像外连续的$f(x,y)$，使$(X,Y)$落在每个矩形里的概率是$f$在上面的二重积分。
+    definedIn: math.probability.joint-distributions
+    anchor: def-joint-density
+  - id: math.probability.marginal-distribution
+    zh: |
+      边缘分布
+    en: |
+      marginal distribution
+    brief: |
+      由联合分布得到的$X$、$Y$各自的分布。离散型时${P(X=x_j)}=\sum_k{P(X=x_j,\ Y=y_k)}$；有联合密度$f$时，$X$的密度是$\int_{-\infty}^{+\infty}f(x,y)\,\dd y$。
+    definedIn: math.probability.joint-distributions
+    anchor: def-marginal
+  - id: math.probability.independent-random-variables
+    zh: |
+      随机变量的独立性
+    en: |
+      independence of random variables
+    brief: |
+      对任意区间$S$、$T$，事件${\{X\in S\}}$与${\{Y\in T\}}$都相互独立时，说随机变量$X$、$Y$相互独立；$n$个的也这样定义。
+    definedIn: math.probability.joint-distributions
+    anchor: def-independent-rv
+  - id: math.probability.linearity-of-expectation
+    zh: |
+      期望的线性性
+    en: |
+      linearity of expectation
+    brief: |
+      同一个样本空间上的随机变量$X$、$Y$都有期望时，$\E(aX+bY)=a\E(X)+b\E(Y)$（$a$、$b$是常数）；不要求独立。
+    definedIn: math.probability.linearity-of-expectation
+    anchor: thm-linearity
+  - id: math.probability.markov-chain
+    zh: |
+      马尔可夫链
+    en: |
+      Markov chain
+    brief: |
+      取值在有限个状态里的一列随机变量$X_0,X_1,\dots$：已知现在和全部过去时，下一步到各状态的条件概率只由现在的状态定，也不随时间变。
+    definedIn: math.probability.markov-chains
+    anchor: def-markov-chain
+  - id: math.probability.markov-property
+    zh: |
+      马尔可夫性
+    en: |
+      Markov property
+    brief: |
+      一列随机变量的性质：已知现在和全部过去时，下一步取各个值的条件概率只由现在的值决定，和更早的值无关。
+    definedIn: math.probability.markov-chains
+    anchor: def-markov-chain
+  - id: math.probability.transition-probability
+    zh: |
+      转移概率
+    en: |
+      transition probability
+    brief: |
+      马尔可夫链里，已知现在在状态$j$（和更早的状态）时，下一步到状态$i$的条件概率$m_{ij}$；它不随时间变。
+    definedIn: math.probability.markov-chains
+    anchor: def-markov-chain
+  - id: math.probability.transition-matrix
+    zh: |
+      转移矩阵
+    en: |
+      transition matrix
+    brief: |
+      马尔可夫链的转移概率排成的方阵$M$，第$i$行第$j$列是从$j$到$i$的$m_{ij}$；元素不小于$0$，每列之和是$1$。
+    definedIn: math.probability.markov-chains
+    anchor: def-transition-matrix
+  - id: math.probability.n-step-transition-probability
+    zh: |
+      $n$步转移概率
+    en: |
+      $n$-step transition probability
+    brief: |
+      马尔可夫链里，已知$X_k=j$时$X_{k+n}=i$的条件概率；它等于转移矩阵的$n$次幂$M^n$第$i$行第$j$列的元，和$k$无关。
+    definedIn: math.probability.markov-chains
+    anchor: def-n-step-transition
+  - id: math.probability.vitali-set
+    zh: |
+      维塔利集
+    en: |
+      Vitali set
+    brief: |
+      把$[0,1)$里的数按「两数之差是有理数」分成等价类，从每一类里各取一个数组成的集合；靠选择公理取出，不唯一。
+    definedIn: math.probability.vitali-set
+    anchor: def-vitali-set
