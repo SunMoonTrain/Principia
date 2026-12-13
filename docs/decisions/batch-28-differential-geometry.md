@@ -17,6 +17,8 @@
 - 形状算子的符号：`gauss-map` 取 $W_p=-\dd\vb n$，$\vb n$ 取局部参数化自带的那一个，这样 $W_p(\vb w_1)\cdot\vb w_2=\mathrm{II}(\vb w_1,\vb w_2)$；坐标下的矩阵记 $[W_p]=\mathrm I^{-1}\mathrm{II}$，自伴写成坐标是 $\mathrm I[W_p]$ 对称。$\det W_p$、$\operatorname{tr}W_p$ 和基的取法无关（`gauss-map` 讲解里链了 `diagonalization#thm-similar-charpoly`），`principal-curvatures` 直接接着用。`gauss-map` 没有起名「高斯曲率」，第 6 题（球面像面积之比趋于 $|\det W_p|$）留给 `principal-curvatures` 回指。
 - 第 3.7 节（`gauss-map`）的例题、题目和正文出入较大（例 1 改成卷芯的两组参数，第 1、2、5、7 题换过），理由在那一节的审查报告里；稿里说的 $z=xy$ 在 $(1,0)$ 处那个点本节没用，留给 `principal-curvatures` 例 1。
 - 第 3.9 节（`christoffel-symbols`）第 3 题草案借了 `principal-curvatures` 例 2 的环面坐标，那一节不在链上，正文没用。第 3.9 节用 $\varphi$ 写极坐标，会和球面的经度 $\varphi$ 撞字母，正文的极角改用 $\psi$。球面用余纬 $\theta$、经度 $\varphi$。
+- 第 3.8 节（`principal-curvatures`）把肥皂泡内外的压强差写成 $\Delta p=2\gamma|H|$，少了一个 2 倍：肥皂泡的膜有里外两层液面，应为 $4\gamma|H|$（半径 $R$ 的泡是 $\frac{4\gamma}R$）。正文第 8 题写的是对的。同一节第 4 题草案的白话「两毫米的十分之二」应为「一毫米的十分之二」，正文换了题。脐点、椭圆点等这一节都没有起名。法曲率的欧拉公式里角从较小主曲率的方向量起。
+- 第 3.11 节（`covariant-derivative`）让平行移动的存在唯一链 `existence-uniqueness`：那条只保证局部有解，这里要整段路上都有解，正文链的是 `math.ode.first-order-systems#thm-linear-system-space`（线性方程组在整个区间上唯一可解）。这一节没用「内蕴」「和乐」，没定义测地线；「沿大圆匀速走，速度沿自己平行」是当场算出来的。第 6 题题号没挪。傅科摆只括注了英文，等牛顿力学那条术语进表以后再标。
 - 莫比乌斯带在 `gauss-map` 只括注了英文，没有标记（`gauss-map/lesson.md:43`、第 7 题题干）；它在向量微积分 `surface-integrals` 里有没有进表、要不要补标，收尾时看。
 
 文中约定：

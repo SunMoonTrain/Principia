@@ -14,7 +14,12 @@
 - 第 3.7 节（`permutation-parity`）的情境候选说变换鸣钟「行的奇偶交替」，错：一次可以同时对调几对相邻的钟，$(1\ 2)(3\ 4)$ 是偶置换，Plain Bob 的行并不逐行交替。写这一节时改说法或不用这个情境。第 3.6 节第 7 题草案的「每次只许相邻两口钟换位」同样不对，`symmetric-groups` 正文已照实际写（每口钟每次至多挪一格）。
 - 第 3.5 节（`cyclic-groups`）第 3 题草案（干支）只是给 $\Z_{60}$ 的元素换名字，没用；正文换成散列表的步长。第 4.1 节的表还让这一节链余数的唯一性，照上面第 2 条，链带余除法。
 - 第 3.9 节（`homomorphisms`）第 4 题草案的五对选项里四对在同一节别处判过，第 6 题草案的前一半讲解已经给出；正文都换了。`homomorphisms` 第 7 题（3）已经让读者举出 $z\mapsto\lg|z|$（核是单位圆），`isomorphism-theorems` 的第 5 题草案只差一步套定理，写那一节时回指这道题或换题。
-- 加了宏 `\im`（`\operatorname{im}`，和线性代数一字不差），同态的像都写 `\im\varphi`。
+- 加了宏 `\im`（`\operatorname{im}`，和线性代数一字不差），同态的像都写 `\im\varphi`。第五波前加了宏 `\sgn`（`\operatorname{sgn}`，第 4.3 节定的）。
+- 第 3.10 节（`normal-subgroups`）第 4 题草案说「魔方公式 $B$ 只对调两个角块」：真魔方上做不到只对调两个角块而别的块都不动（`permutation-parity` 第 5 题证的正是这类事），换成真有的公式（如轮换三个角块）。同一节让共轭「回指 `symmetric-groups` 换标签的式子」：`symmetric-groups` 不在 `normal-subgroups` 的前置链上，只能当旁白，第 4 题要能只靠复合做出来。
+- 第 3.10 节把「先做 $A$、做 $B$、再撤回 $A$」写成 $ABA^{-1}$：照全领域「先做右边」应是 $A^{-1}BA$（取 $g=A^{-1}$ 就是共轭 $gBg^{-1}$），`normal-subgroups` 全节照这个写。魔方的预备动作 `symmetric-groups` 第 4 题已经用过，`normal-subgroups` 第 4 题改成两步预备动作、问撤回的次序。
+- 第 3.12 节（`group-actions`）第 6 题草案说足球可以用「棱」再数一遍 60：足球的 90 条棱分成两条轨道（60 条的稳定子只有不转，30 条的稳定子有 2 个），不能这样数。正文数的是五边形、顶点、六边形。例 2（MISSISSIPPI）挪进了第 3 题，二十面体骰子没用（会先透露足球那题的答案）。
+- 第 3.7 节（`permutation-parity`）：例 2 照退路删了，只留十五数码一道例题；第 4 题改用八数码。定理编了号（定理 1 到 7）。右乘相邻对换 $s_i$ 是对调两行记法下一行第 $i$、$i+1$ 个位置上的数（左乘才是对调值），全节一致。
+- 给 `class-equation`：`normal-subgroups` 第 3 题题面、第 1 题提示、第 5 题（2）已经给出草案第 2 题（$D_6$ 的中心）和例 1（$D_4$ 的中心）的一半，写时换题或回指；`group-actions` 没有讲共轭作用，左乘作用有锚点 `def-left-multiplication-action`。
 - 同一步几节并行写时撞过两次情境：「52 张牌完美外洗」归 `symmetric-groups`（`cosets-lagrange` 第 3 题改成 40 张一副的牌）；「干支纪年」归 `homomorphisms` 例 2。后面几步并行写之前，先把各节决定稿里的情境分清，交代里写明哪些情境别的节占了。
 - 轮换型：每个不动的元素记一个 $1$（`symmetric-groups#def-cycle-type`），$S_n$ 的轮换型就是 $n$ 的一个分拆；`class-equation` 数共轭类时照这个说。
 - `homomorphisms`、`symmetric-groups`、`cosets-lagrange` 都写到了 30 分钟的上限（1559、1547、1550 个汉字，上限 1560），以后改这三节要先删字。

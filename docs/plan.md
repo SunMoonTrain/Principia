@@ -2963,6 +2963,14 @@ math.analysis.completeness:
     - 篇幅：`homomorphisms`、`symmetric-groups`、`cosets-lagrange` 都到了 30 分钟的上限（1559、1547、1550 个汉字），`gauss-map` 29（1508，正卡在分界上），以后改这几节要先删字。
     - 审查这一波抓出的典型：从 0 编号时把「位置 17」说成「第 17 张」；定理说「写法只有一种」，同一节前面却说同一个轮换有 $k$ 种写法；小标题和「常见误区」驳的那句话一字不差；题目的情境只是给元素换了名字（干支）；思考题的结论讲解已经说完；简单题只是套公式、和这一节的概念没有实质关系（分贝）。
     - 给后面的节：`permutation-parity` 别用决定稿里「变换鸣钟的行奇偶交替」那个说法（错的）；`isomorphism-theorems` 第 5 题草案和 `homomorphisms` 第 7 题（3）只差一步；`principal-curvatures` 接 `gauss-map` 的 $W_p=-\dd\vb n$、$[W_p]=\mathrm I^{-1}\mathrm{II}$ 和第 6 题；`class-equation` 数共轭类时照 `symmetric-groups#def-cycle-type` 的说法。详见两份决定稿开头的勘误。
+    - 第五波 5 节（`principal-curvatures`、`covariant-derivative`、`group-actions`、`normal-subgroups`、`permutation-parity`）在 2026-12-13 写完、审过。到这里微分几何写了 10 节（第 1 到 5 步），抽象代数写了 11 节（第 1 到 5 步），两条线各剩最后一步 2 节。初审合计重要 0 条、小问题 33 条；`group-actions` 复核了两轮（修订时新写的一句把先后次序写反了）。
+    - 这一波发之前先分了情境：每节的交代里写明哪些情境归它、哪些归同时在写的节、哪些已写的节用过，通用交代也补了上一波的教训。同一波的节之间没有再撞。漏了一处已写的节：`symmetric-groups` 第 4 题已经用过魔方的预备动作，`normal-subgroups` 第 4 题和它几乎是同一道，审查挑出来换了题。以后分情境时，要把链上已写小节的 8 道题逐道看过，不能只看讲解和例题。
+    - 修订时新写的话出错，这是连续第二波：上一波 `christoffel-symbols` 的摩擦力，这一波 `group-actions` 的先后次序。复核把修订时新写的当新稿审，要一直这样做；修订的交代里也已加上这一条。
+    - 抽象代数加了宏 `\sgn`（`\operatorname{sgn}`，决定稿第 4.3 节定的）。
+    - 乘积「先做右边」时，「先做 $A$、再做 $B$、再撤回 $A$」写成 $A^{-1}BA$（决定稿写的 $ABA^{-1}$ 反了），`normal-subgroups` 全节照这个写。
+    - 复核通过以后又挑出、写代码的会话直接改了并在报告里记明的：`normal-subgroups` 两句措辞，`covariant-derivative` 第 8 题题干补一句从哪边看。没改的：`covariant-derivative` 第 8 题参考解答有一段 5 句（不显示）。
+    - 篇幅：`principal-curvatures` 30 分钟（1556 个汉字，离上限剩 4 个字），`permutation-parity` 29（1506，离分界剩 2 个字），`covariant-derivative` 28（1451），`group-actions` 28（1426），`normal-subgroups` 25（1298）。
+    - 收尾要补标的又多了几处：`cosets-lagrange/lesson.md:178` 的「交错群」（现在 `permutation-parity` 起了名）、`permutation-parity` 里的「共轭」（`normal-subgroups` 起的名，不在它的链上，只括注或当旁白）；`covariant-derivative` 的「傅科摆」等牛顿力学那条术语进表以后再标。`normal-subgroups` 第 3 题题面、第 1 题提示、第 5 题（2）已经给出 `class-equation` 草案第 2 题和例 1 的一半，写那一节时换题或回指。
 
 **分工**：一共三个 agent：写代码、写内容、审内容。开发台阶 8、9 由写内容 agent 和审内容 agent 执行。写内容和审内容必须是两个独立会话。
 
