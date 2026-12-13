@@ -2927,6 +2927,20 @@ math.analysis.completeness:
   - 「句子和情境」「证明块」写进「每节固定结构与写作规范」，无限小数的精度写进「题目与判题」，审查清单加了三项（见「每批的流程」第 3 条）。史实不联网核。
   - 你选中的那一份（Opus、高档、带「句子和情境」的要求，原在本机的测试分支 `model-test/opus-style-high` 上）在 2026-12-13 并进来了（你定的）：`bayes` 的 `lesson.md`、`problems.yaml`、图，术语表的两条（全概率公式、贝叶斯公式），验算脚本；审查报告改名成 `docs/reviews/batch-27-model-test-bayes.md`。它没有走批次的调研和决定稿，`status: reviewed` 是测试里同模型的另一个会话复核后标的；复核留下的两条小问题记在 `TODO.md`「原有问题」的概率论一段。其余 4 份测试稿连分支一起删了。概率论现在 35 节写了 14 节；批次 27 那一项里说 `bayes` 留到后面的批次写的地方，原文不改，以这里为准。
   - 测试里看到、以后发任务要照办的两件事（写代码的会话记的）：交代里没写「页面检查只用进度写临时目录的服务」（见 `README.md`）时，有的写稿、审查会话会起开发服务器，往 `progress/` 写记录，所以这句话每次都写进交代；`plan.md` 现在有 1.7 MB，一个会话读不完，测试时给的是行段（内容模型、每节固定结构与写作规范、题目与判题、每批的流程、常见坑、附录里用到的组件），再加这一节的交接和同领域的范文。
+- 批次 28（2026-12-13 你定的，各条都照决定稿的推荐）：微分几何第一批 12 节、抽象代数群那条线 13 节，共 25 节，两个都是新领域。
+  - 顺延：批次 26、27 两项里说「批次 28 写」的（概率论第二批、拓扑第二批 3 节、振动与波 `membrane-modes`、概率论第 14–18 层 13 节再调研等），都顺延到批次 29，原文不改。其中概率论 `bayes` 已在 2026-12-13 并进来（见上一条）。
+  - 三条对照，原文不改，以这里为准（行号照 2026-12-13 的文件）：plan.md:2135、2446、2503 说拓扑 `fundamental-group` 起 4 节等抽象代数 `groups` 的，改成等到 `homomorphisms`；plan.md:2133、2181、2491 说 `homomorphisms` 挂 `injective-surjective` 的，改成挂 `composition-inverse`；plan.md:2149 留的良定义两种办法取「自己起名」，由 `modular-arithmetic` 起名、进表 `math.abstract-algebra.well-defined`，旁白链 `number-constructions#def-well-defined`。
+  - 决定稿：2026-11-25 的原稿放在旧电脑的会话备份目录里，丢了；2026-12-13 重做，放进仓库：`docs/decisions/batch-28-differential-geometry.md`、`docs/decisions/batch-28-abstract-algebra.md`。每节讲什么、情境、术语、题目草案、和已写小节的衔接、记号、收尾要动的已写小节都在里面，写稿员照它写，审查员照它核；写稿时要偏离稿子的，写进汇报。以后各批的决定稿都放 `docs/decisions/`，不再放会话目录（写代码的会话定的）。
+  - 微分几何 12 节（`sketch`，约 333 分钟），按步写，同一步的互不为前置：(1) `regular-curves`、`regular-surfaces`；(2) `curvature`、`first-fundamental-form`；(3) `frenet-frame`、`second-fundamental-form`；(4) `gauss-map`（新）、`christoffel-symbols`；(5) `principal-curvatures`、`covariant-derivative`；(6) `theorema-egregium`、`geodesics`。剩下 14 节留给以后：`gauss-bonnet` 等拓扑 `euler-characteristic`，`manifolds` 起 13 节另排。审查报告 `docs/reviews/batch-28-differential-geometry.md`。
+  - 抽象代数 13 节（`full`，约 358 分钟）：(1) `divisibility`、`groups`；(2) `modular-arithmetic`；(3) `subgroups`；(4) `cosets-lagrange`、`cyclic-groups`（新）、`homomorphisms`、`symmetric-groups`；(5) `group-actions`、`normal-subgroups`、`permutation-parity`（新）；(6) `class-equation`、`isomorphism-theorems`。群表示论 14 节等这一批审完就能写。审查报告 `docs/reviews/batch-28-abstract-algebra.md`。
+  - 大纲改动（单独一个提交，构建核过：0 个错误，没有多余前置，全站 705 节变 709 节）：
+    - 新建 4 节（id 定了不再改）：微分几何 `gauss-map`「高斯映射与形状算子」，排在 `second-fundamental-form` 之后；抽象代数 `cyclic-groups`「循环群的子群」、`permutation-parity`「置换的奇偶性」、`integral-domains`「整环与域」（环那条线，这一批不写）。
+    - 改标题 2 节：`second-fundamental-form`「第二基本形式与法曲率」，`rings`「环的定义」。改 goal 6 节：`first-fundamental-form`（加局部等距）、`geodesics`（改成测地线方程、测地曲率、和变分法的定义是一回事）、`subgroups`、`symmetric-groups`、`cosets-lagrange`（加欧拉定理）、`rings`。`subgroups`、`symmetric-groups` 的标题不改，已写小节里指向它们的链接文字不用动。
+    - 前置：微分几何 `regular-curves` 加 `higher-derivatives`，`regular-surfaces` 加 `gradient`，叉积从 `frenet-frame` 挪到 `curvature`，`first-fundamental-form` 加 `quadratic-forms`，`principal-curvatures` 改挂 `gauss-map`，`geodesics` 加变分法 `holonomic-constraints`，`geodesics-on-manifolds` 去掉多余的 `euler-lagrange`；抽象代数 `homomorphisms`（见上面的对照）、`solvable-groups` 改挂 `permutation-parity`、`direct-products` 加 `cyclic-groups`、`polynomial-rings` 改挂 `integral-domains`、`maximal-ideals` 加 `integral-domains`；别的领域三条：拓扑 `fundamental-group`（见对照）、群表示论 `matrix-lie-groups` 的 `subgroups` 换成 `isomorphism-theorems`、`character-tables` 加 `permutation-parity`。
+    - 层级（页面上的第 N 层）：新节 `gauss-map` 19、`cyclic-groups` 11、`permutation-parity` 12、`integral-domains` 11；`principal-curvatures` 19→20、`theorema-egregium` 20→21、`polynomial-rings` 11→12，都还是大纲；已写的节不动。
+  - 另外定的：第二基本形式的系数用 $L$、$M$、$N$；用「最大公因数」，第一次出现提一句「也叫最大公约数」，画廊 `packages/sim/src/GalleryDemo.tsx` 的两处由写代码的会话改；`rational-construction` 第 8 题的链接收尾时改指 `integral-domains`。
+  - 做法（写代码的会话定的）：写、审都用 Opus、思考强度高，提示词用「批次 28 起」那一版。每个写稿员在自己的工作树里写（`.worktrees/` 下，各自装依赖，这样几个会话同时构建、看页面互不干扰），审查员在同一个工作树里审；一波审完由写代码的会话并回批次的分支，同一领域几节往术语表末尾加的条目合并时接起来。先写第一波 4 节（两条线的第 1 步），你读过再发后面的。
+  - 收尾时退回 `written`、随这一批复核的已写小节四节：变分法 `holonomic-constraints`（「测地线」进表），牛顿力学 `earth-rotation`（「傅科摆」进表），单变量微积分 `hyperbolic-functions`（第 8 题第 3 级提示），逻辑与集合 `rational-construction`（第 8 题的链接）。
 
 **分工**：一共三个 agent：写代码、写内容、审内容。开发台阶 8、9 由写内容 agent 和审内容 agent 执行。写内容和审内容必须是两个独立会话。
 
@@ -3142,6 +3156,39 @@ T = 2\pi\sqrt{L/g}
 文字规范：中文与英文、数字之间加空格，公式与中文之间不用手动加空格（页面会自动留出）；引号用「」。
 ```
 
+批次 28 起用下面这一版（2026-12-13 写代码的会话照模型测试的做法写的，测试见「内容生产与审查流水线」里「批次 27 之后的模型测试」）。每节一个写稿员，用 Opus、思考强度高；尖括号里的按每一节填。和上一版不同的地方：不再说「通读全文」（`plan.md` 有 1.7 MB，读不完），改成按节读；写明页面检查只用进度写临时目录的服务；行文照「句子和情境」。
+
+```text
+你负责为一个只给用户自己用的本地数学物理学习网站 Principia 写一节内容。
+
+工作目录：<仓库或工作树的绝对路径>。所有读、写、跑命令都只在这里面做，路径写绝对路径（你的会话默认目录可能不是它，以这里写的为准）。
+- 只改两处：content/<学科>/<领域>/<小节>/（lesson.md、problems.yaml、SVG），和 content/<学科>/<领域>/_domain.yaml（加术语）。规矩要求你改别的已写小节时（例如给新术语补标），不要改，写进汇报。
+- 不要 git commit、切分支、stash、推送。不碰 progress/。不改代码、测试和 docs/plan.md。
+- 含反斜杠的文件（公式）用 Write/Edit 工具写，不经过 shell。
+- 只用仓库里已经装好的工具：不要 npm install，不要用 npx 下载东西，跑命令在工作目录用 npm run。
+- 要在浏览器里看页面时，不要用 npm run dev、npm start、npm run serve、vite 开发服务器：它们会往 progress/ 写学习记录。只能先 npm run build，再跑 node --import tsx server/main.ts --port <端口> --data <你的 scratchpad 里的临时目录>，看完把服务停掉，最后用 git status progress/ 确认没动过。
+
+先读规矩。唯一依据是 docs/plan.md，但它有 1.7 MB，一个会话读不完，很多行很长。先用 Grep 查 `^## ` 和 `^\*\*每批的流程` 的行号，再用 Read 的 offset/limit 读下面几节（单次读不下就分几次）：
+- 「内容模型」
+- 「每节固定结构与写作规范」，读到「### 计算机小节的写作与审查」之前。其中「句子和情境」「证明块」两段逐条照做。
+- 「题目与判题」
+- 「内容生产与审查流水线」里的「每批的流程」（第 3 条是审查清单，你写的东西会照它审）
+- 「常见坑」
+- 「附录：动画组件参数」里你要用的组件
+- 这一批的安排：<plan.md 里「- 批次 N：」那一项的行段>；这一节的交接：<plan.md、TODO.md 里提到这一节的行>
+再读本领域的材料：_domain.yaml（证明深度 proofPolicy、符号宏、术语表）；直接前置的小节（lesson.md 和 problems.yaml 全读）；同领域已写的两三节，看锚点、术语标记、题目的格式（2026-12-08 以前写的节句子偏长，行文以「句子和情境」为准，不要学）；这个领域上一份审查报告 <docs/reviews/…>；<这一节的决定稿。没有就写：没有决定稿，讲什么自己定，写进汇报的「我替你定的」>。
+
+要写的：小节 <小节 id>「<标题>」，目录 <content/…>。goal、prerequisites 已定，id 不能改。
+1. lesson.md：按「每节固定结构」写全；文件头补上 summary（一句话，不超过 30 字）和 minutes（按实际读讲解和例题的时间估，不超过 30），status 改成 written。证明写到多深按 proofPolicy，证明包进 :::proof。
+2. 几何图像：至少一张 SVG（当场写进小节目录），或用附录里有写法的动画组件。
+3. problems.yaml：恰好 8 道，p1、p2 简单，p3、p4 中等，p5、p6 难，p7、p8 思考；每题恰好 3 条提示。答案是无限小数的数值题，题面写明保留几位并配 tolerance。
+4. 术语：新术语写进 _domain.yaml 的术语表，在下定义的那一段加锚点，按「术语规范」做标记。
+
+校验：npm run content 必须 0 个错误；npm test 跑一遍，有失败写进汇报，不要改测试；简单题、中等题的答案自己重算一遍；超过 40 字的句子占比自己数一遍。
+
+汇报（最终回复，用中文）：这一节写了什么（讲解的主线、用了哪些情境、几何图像、8 道题各考什么、哪几道有情境）；句长的数；用到的史实和数据各有多大把握；跑了哪些命令、结果如何；拿不准的地方；「我替你定的」；规矩要求但按上面的限制没做的事。之后会有另一个独立的审查会话来审，你会收到审查报告、按它修订。
+```
+
 ## 给审内容 agent 的提示词
 
 这一版用于批次 0。必须和写内容 agent 是两个独立会话。
@@ -3175,6 +3222,32 @@ T = 2\pi\sqrt{L/g}
 3. 几何图像：只有占位框的小节不能标 reviewed；用了动画组件的，看参数是否合理（滑块范围、初值）。
 
 产出：报告存为 docs/reviews/<报告文件名>.md，按小节分节，每条写清是哪一节、什么问题（标「重要」或「小问题」）、建议怎么改；验算脚本留在 tools/verify/。不要改内容文件，也不要提交。验算、检查只用仓库里已经装好的工具，不要用 npx、npm、pip 这类命令下载或安装仓库里没有的包（批次 27 审查后写代码的会话定的：一位逐节审查员没经同意就用 npx 下载了两个代码检查工具）；跑 .ts 脚本用仓库的 node_modules/.bin/tsx，npx 只在仓库目录里跑（批次 27 拓扑审查后定的：在别的目录里跑 npx tsx，npx 会从网上另装一份）。写内容 agent 修订后你复核，把复核结果补在报告末尾；复核通过的小节，由你把文件头的 status 改成 reviewed（这是你唯一要改的内容文件）。
+```
+
+批次 28 起用下面这一版（2026-12-13 写代码的会话照模型测试的做法写的）。每节一个审查员，和写稿员不是同一个会话，用 Opus、思考强度高；尖括号里的按每一节填。几节的审查意见由写代码的会话汇总成这一批、这个领域的一份报告。
+
+```text
+你负责审查一个只给用户自己用的本地数学物理学习网站 Principia 的一节内容。你和写内容的会话是两个独立会话：不要沿用它的结论，你也拿不到它的会话记录和交接说明。
+
+工作目录：<仓库或工作树的绝对路径>。所有读、写、跑命令都只在这里面做，路径写绝对路径（你的会话默认目录可能不是它，以这里写的为准）。
+- 不要改内容文件（content/ 下的一切），问题都写进报告。你只新建两个文件：审查报告和验算脚本。
+- 不要 git commit、切分支、stash、推送。不碰 progress/。不改代码、测试和 docs/plan.md。
+- 含反斜杠的文件用 Write/Edit 工具写，不经过 shell。只用仓库里已经装好的工具，不要 npm install，不要用 npx 下载东西。
+- 快照和脚本放进你的 scratchpad 的子目录 <review-小节名>，别的会话也在用同一个 scratchpad，别的文件不要动。
+- 要在浏览器里看页面时，不要用 npm run dev、npm start、npm run serve、vite 开发服务器。只能先 npm run build，再跑 node --import tsx server/main.ts --port <端口> --data <你的 scratchpad 里的临时目录>，看完把服务停掉，最后用 git status progress/ 确认没动过。
+
+先读规矩。docs/plan.md 有 1.7 MB，读不完。先用 Grep 查 `^## ` 和 `^\*\*每批的流程` 的行号，再用 Read 的 offset/limit 读：「内容模型」；「每节固定结构与写作规范」（读到「### 计算机小节的写作与审查」之前，含「句子和情境」「证明块」）；「题目与判题」；「每批的流程」（第 3 条是你的审查清单和问题分级的口径，第 4 条讲修订和复核）；「常见坑」；小节用了动画组件时读附录里对应的部分；这一批的安排 <行段> 和这一节的交接 <行>。再读本领域的 _domain.yaml、直接前置的小节、这个领域上一份审查报告 <docs/reviews/…>。
+
+要审的：小节 <小节 id>「<标题>」：<content/…> 下的 lesson.md、problems.yaml、图，以及 _domain.yaml 里这一节新加的术语（用 git diff 看）。按「每批的流程」第 3 条的清单逐项检查，另外：
+1. 简单题、中等题独立验算：先用 npm run statements -- <小节 id> --tier easy,medium 读题，验算完之前不要打开 problems.yaml；在 tools/verify/<小节 id>.ts 写验算脚本（照 tools/verify/ 里同领域已有脚本的写法），跑 npm run verify 和标准答案比对。数值题照题面的位数四舍五入后代进容差算一遍。
+2. 难题核对参考解答；思考题看问题是否清楚、参考解答是否站得住。
+3. 句长用脚本数，报出占比和超长的句子。史实逐条核（凭已有知识，不联网）：有把握是错的按重要报，核不了的单独列一张表。
+4. 几何图像：只有占位框不能通过；看画的和说明、替代文字是否一致。
+5. 跑 npm run content，确认 0 个错误。初审时把要审的文件拷一份快照，复核时和快照比。
+
+产出：报告存为 <docs/reviews/…>，每条写清在哪个文件哪一行、什么问题、标「重要」或「小问题」、建议怎么改；开头写两级各几条；末尾留出「修订说明」「复核」两节。验算脚本留在 tools/verify/。最终回复用中文：重要、小问题各几条并逐条一句话；验算结果；句长和史实的检查结果；跑了哪些命令。
+
+之后写内容的会话按报告修订，你会被叫回来复核：把复核结果补在报告末尾；全部通过就把 lesson.md 文件头的 status 改成 reviewed（这是你唯一可以改的内容文件），还有没过的重要问题就不改，写清还差什么。
 ```
 
 ## 给审方案 agent 的提示词

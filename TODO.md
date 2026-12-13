@@ -1,21 +1,20 @@
 # 待办
 
-截至 2026-12-08，内容批次 27 写完、提交以后。`docs/plan.md` 仍是唯一依据。这里把散在各批记录里、还没做的事集中列出来，每条注明记在 `plan.md` 哪一行。行号是当天的行号；文件改过以后，按原话找。后四段每条末尾的「记在」后面是 plan.md 的行号，同一条记了几处的都列出，括号里是批次或章节。文件路径从仓库根起；`小节:行号` 指那一节的 `lesson.md`，`小节#锚点` 指那一节的锚点，单写的 `:行号`、`#锚点` 指前面刚提到的那个文件或小节。不在仓库里的材料写「备份目录」下的路径，备份目录指 `~/.claude/projects/-Users-sunmoontrain-Principia/c208bdf3-d0ba-40c6-b884-1564d13ba51b/work/`。当天「接下来的批次」以后的四段共 195 条：原有问题 65 条，写代码的待办 23 条，以后写到时做 96 条，待定的决定 11 条。同一天稍后做了模型测试，写回 `plan.md` 以后「待定的决定」多了 1 条（共 196 条、12 条）；2026-12-13 把模型测试的 `bayes` 并进来，这 1 条又去掉了，「原有问题」多了 2 条（现在共 197 条：原有问题 67 条，写代码的待办 23 条，以后写到时做 96 条，待定的决定 11 条），`plan.md` 的行号也变了：这里记的行号，原来在 286 到 338 行的加 19，340 到 2903 行的加 21，2905 到 2921 行的加 26，2922 行以后的加 29；285 行以前的不变。
+截至 2026-12-08，内容批次 27 写完、提交以后。`docs/plan.md` 仍是唯一依据。这里把散在各批记录里、还没做的事集中列出来，每条注明记在 `plan.md` 哪一行。行号是当天的行号；文件改过以后，按原话找。后四段每条末尾的「记在」后面是 plan.md 的行号，同一条记了几处的都列出，括号里是批次或章节。文件路径从仓库根起；`小节:行号` 指那一节的 `lesson.md`，`小节#锚点` 指那一节的锚点，单写的 `:行号`、`#锚点` 指前面刚提到的那个文件或小节。不在仓库里的材料写「备份目录」下的路径，备份目录指 `~/.claude/projects/-Users-sunmoontrain-Principia/c208bdf3-d0ba-40c6-b884-1564d13ba51b/work/`。当天「接下来的批次」以后的四段共 195 条：原有问题 65 条，写代码的待办 23 条，以后写到时做 96 条，待定的决定 11 条。同一天稍后做了模型测试，写回 `plan.md` 以后「待定的决定」多了 1 条（共 196 条、12 条）；2026-12-13 把模型测试的 `bayes` 并进来，这 1 条又去掉了，「原有问题」多了 2 条（现在共 197 条：原有问题 67 条，写代码的待办 23 条，以后写到时做 96 条，待定的决定 11 条），`plan.md` 的行号也变了：这里记的行号，原来在 286 到 338 行的加 19，340 到 2903 行的加 21，2905 到 2921 行的加 26，2922 行以后的加 29；285 行以前的不变。2026-12-13 `plan.md` 又加了批次 28 起用的两段提示词模板：照上面算完以后，落在 3145 到 3179 行的再加 34，3180 行以后的再加 59。
 
 ## 接下来的批次
 
 ### 批次 28：微分几何 12 节、抽象代数群那条线 13 节（共 25 节）
 
-- 已做：调研、两份决定稿和范围稿（2026-11-25），写代码的会话的回答（全照推荐）。
+- 已做（2026-12-13）：
+  1. 决定稿重做（2026-11-25 的原稿在旧电脑的会话备份目录里，丢了），这次放在仓库里：`docs/decisions/batch-28-differential-geometry.md`、`docs/decisions/batch-28-abstract-algebra.md`；你批了，各条全照推荐。
+  2. 大纲改动落盘，单独一个提交：新建 `gauss-map`、`cyclic-groups`、`permutation-parity`、`integral-domains` 4 节，改标题 2 节、goal 6 节、前置 17 处（含拓扑 1 节、群表示论 2 节）。
+  3. `plan.md` 加了「- 批次 28：」一项（顺延到批次 29 的、三条对照、两条线各 6 步的次序、大纲改动、做法），和批次 28 起用的写稿、审查提示词。
 - 没做：
-  1. 大纲改动一次落盘，单独一个提交。包括微分几何 12 节的（新节 `gauss-map` 等），抽象代数群那条线和环那条线的（新节 `cyclic-groups`、`permutation-parity`、`integral-domains` 等），别的领域的前置三条。
-  2. `plan.md` 加「- 批次 28：」一项。开头写明：批次 26、27 两项里说「批次 28 写」的（概率论 9 节、拓扑 3 节、`membrane-modes`、概率论第 14–18 层 13 节再调研等），都顺延到批次 29，原文不改（见 plan.md:2842）。同一处照范围稿「要写代码的会话定的」第 4 条甲再写三条对照，也不改原文：plan.md:2114、2425、2482 说拓扑 4 节等抽象代数 `groups` 的，改成等到 `homomorphisms`；plan.md:2112、2160、2470 说 `homomorphisms` 挂 `injective-surjective` 的，改成挂 `composition-inverse`；plan.md:2128 留的良定义两种办法取「自己定义」（备份目录 `b28/decisions-scope.md:302`）。
-  3. 写、审、修订、复核、提交、写回。收尾时退回 `written`、随这一批复核的已写小节有四节：变分法 `holonomic-constraints`（「测地线」进变分法的表），牛顿力学 `earth-rotation`（「傅科摆」进表），单变量微积分 `hyperbolic-functions`（第 8 题第 3 级提示），逻辑与集合 `rational-construction`（第 8 题的链接）。
-- 材料不在仓库里，在备份目录下：
-  - `b28/decisions-differential-geometry.md`、`b28/decisions-abstract-algebra.md`：两份决定稿。
-  - `b28/decisions-scope.md`：范围与衔接。
-  - `b28/extra-decisions.md`：写代码的会话的回答。
-  - `b28/outline-partial/`：大纲落盘做了一半的改动（补丁和 4 个新节）。它是照 2026-11-25 的文件做的，用之前按现在的 HEAD 核一遍。
+  1. 写、审、修订、复核：分波走，先写第一波 4 节（`regular-curves`、`regular-surfaces`、`divisibility`、`groups`），你读过再发后面的。次序见 plan.md「- 批次 28：」一项。
+  2. 画廊 `packages/sim/src/GalleryDemo.tsx:33`、`:43` 的「最大公约数」改成「最大公因数」（写代码的会话改）。
+  3. 收尾：退回 `written`、随这一批复核的已写小节四节：变分法 `holonomic-constraints`（「测地线」进变分法的表），牛顿力学 `earth-rotation`（「傅科摆」进表），单变量微积分 `hyperbolic-functions`（第 8 题第 3 级提示），逻辑与集合 `rational-construction`（第 8 题的链接改指 `integral-domains`）。具体改什么在两份决定稿的第 5 节。然后提交、写回。
+- 下面各段里写着「见备份目录 `b28/…`」的地方，那些文件已经没有了，以 `docs/decisions/` 下重做的两份为准。
 
 ### 批次 29：量子力学、热学统计力学、概率论和拓扑第二批、振动与波 `membrane-modes`
 
@@ -315,5 +314,5 @@
 - 热学 `einstein-solid` 挂 `photons` 还是 `bohr-model`：只用 hν 就挂 `photons`，要用 ħω、量子化、能级就挂 `bohr-model`；写热学统计部分时定；记在 plan.md:2297（批次 26）
 - 「紧致集在豪斯多夫空间里是闭集」「紧致空间到豪斯多夫空间的连续双射是同胚」放哪一节：现在前一条在 `content/math/topology/compactness/lesson.md:59` 写「这里不证」，后一条在 `content/math/topology/continuous-maps/problems.yaml:193`（第 7 题第 3 级提示）写是以后的定理、这里不证；批次 29 调研拓扑第二批时给它们找一节（原写批次 28），哪一节证了，就在这两处加链接；记在 plan.md:2688、2842、2900（批次 27）
 - 积分里微分号前写不写 `\,` 各节不一（批次 26、27 都是），没统一；原话只说「没统一」，没说谁定、什么时候定；记在 plan.md:2797（批次 27）
-- 「最大公约数」还是「最大公因数」：画廊 `packages/sim/src/GalleryDemo.tsx:33`、`:43` 写「最大公约数」，内容里（`content/math/logic-sets/maximal-elements/lesson.md`、`problems.yaml`，大纲 `content/math/abstract-algebra/divisibility/lesson.md`）写「最大公因数」；统一成哪个由写代码的会话定，最晚在批次 28 写 `divisibility` 之前；记在备份目录 `b28/decisions-scope.md:275`（plan.md 里没有）
+- 「最大公约数」还是「最大公因数」（2026-12-13 定了用「最大公因数」，画廊两处待改，见「接下来的批次」批次 28）：画廊 `packages/sim/src/GalleryDemo.tsx:33`、`:43` 写「最大公约数」，内容里（`content/math/logic-sets/maximal-elements/lesson.md`、`problems.yaml`，大纲 `content/math/abstract-algebra/divisibility/lesson.md`）写「最大公因数」；统一成哪个由写代码的会话定，最晚在批次 28 写 `divisibility` 之前；记在备份目录 `b28/decisions-scope.md:275`（plan.md 里没有）
 - `~/.npm/_npx/fd45a72a545557e9` 删不删：里面是 tsx 4.23.15（带 esbuild），批次 27 拓扑 `closure-interior` 的写稿员在仓库以外的临时目录（scratchpad，不是备份目录）里跑 `npx tsx` 时 npx 从网上装的，没动仓库和 `package.json`；已告诉用户，写代码的会话不删，由用户定；记在 plan.md:2886（批次 27，拓扑决定第 6 条）
