@@ -1,0 +1,322 @@
+- id: p1
+  tier: easy
+  statement: |
+    正则曲面上一点$p$处，用某个局部参数化（按它自带的单位法向量）算得
+    $$
+    \mathrm I=\dd u^2+4\,\dd v^2,\qquad\mathrm{II}=2\,\dd u^2+4\,\dd u\,\dd v+2\,\dd v^2.
+    $$
+    求$p$处的两个:term[主曲率]{id="math.differential-geometry.principal-curvature"}，从小到大填写。可以写分数。
+  answer:
+    type: tuple
+    value: [0, 5/2]
+  hints:
+    - |
+      主曲率是${\det(\mathrm{II}-\kappa\,\mathrm I)=0}$的两个根。先写出两个系数矩阵。
+    - |
+      交叉项的系数是$2M$，所以${M=2}$。两个矩阵是
+      $$
+      \mathrm I=\begin{pmatrix}1&0\\0&4\end{pmatrix},\qquad\mathrm{II}=\begin{pmatrix}2&2\\2&2\end{pmatrix}.
+      $$
+    - |
+      方程是${(2-\kappa)(2-4\kappa)-4=0}$，展开得${4\kappa^2-10\kappa=0}$。所以主曲率是$0$和$\frac52$，填$\bigl(0,\frac52\bigr)$。
+
+      沿一个主方向曲面不弯，沿另一个弯得厉害。$\mathrm{II}$的矩阵自己的特征值是$0$和$4$，那不是主曲率。$\mathrm I$不是单位矩阵，不能丢掉。
+  solution: |
+    ${\det(\mathrm{II}-\kappa\,\mathrm I)=(2-\kappa)(2-4\kappa)-4=4\kappa^2-10\kappa}$。它的根是$0$和$\frac52$，这就是两个主曲率。
+
+    只求$\mathrm{II}$的矩阵的特征值，会得到$0$和$4$。漏掉了$\mathrm I$，第二个就错了。
+
+- id: p2
+  tier: easy
+  statement: |
+    下面各曲面在指定的点处，哪些的:term[高斯曲率]{id="math.differential-geometry.gaussian-curvature"}${K>0}$？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        ${z=x^2+3y^2}$，在原点。
+      - |
+        ${z=(x+y)^2}$，在原点。
+      - |
+        ${z=x^2+4xy+y^2}$，在原点。
+      - |
+        椭球面（ellipsoid）${\frac{x^2}4+y^2+z^2=1}$，在点$(2,0,0)$。
+      - |
+        ${z=-x^2-y^2}$取朝下的单位法向量，在原点。
+    value: [1, 4, 5]
+  hints:
+    - |
+      这几个点处，切平面都平行于一个坐标平面。把曲面在那里写成图像，用图像的两个坐标作参数，$\mathrm I$是单位矩阵。
+    - |
+      对图像${z=h(x,y)}$，在${h_x=h_y=0}$的点取朝上的$\vb n$。$L,M,N$就是$h$的三个二阶偏导数，${K=LN-M^2}$。椭球面在$(2,0,0)$附近是${x=2\sqrt{1-y^2-z^2}}$。
+    - |
+      选项 A：${K=2\cdot6-0=12>0}$。选项 B：${K=2\cdot2-2^2=0}$。沿${x+y=0}$走，曲面一直是${z=0}$，这个方向一点也不弯。
+
+      选项 C：${K=2\cdot2-4^2=-12<0}$。系数全是正的，可沿${y=-x}$走，${z=-2x^2}$往下弯。
+
+      选项 D：在那里${(x_{yy},x_{yz},x_{zz})=(-2,0,-2)}$，${K=4>0}$。选项 E：朝上时${K=(-2)(-2)=4}$。法向量换到另一侧，$K$不变。所以选 A、D、E。
+  solution: |
+    选 A、D、E。
+
+    这几个点处，$K$是$h$的二阶偏导数组成的行列式。A 是$12$，D 是$4$，E 是$4$，法向量朝哪边都一样。
+
+    B 是$0$：沿${x+y=0}$曲面是直线。C 是$-12$：系数全正，沿${y=-x}$却往下弯。
+
+- id: p3
+  tier: medium
+  statement: |
+    水桶绕竖直的轴匀速转，水面会凹成一个旋转抛物面（paraboloid of revolution），这是物理的结论。取适当的长度单位，设水面是${z=x^2+y^2}$，取朝上的单位法向量。
+
+    水面绕轴对称，可它在离轴的地方往各个方向弯得一样吗？求点${(x,y)=(1,2)}$处的两个:term[主曲率]{id="math.differential-geometry.principal-curvature"}，从小到大填写。可以写根式，写小数时保留四位小数。
+  answer:
+    type: tuple
+    value: [2/(21*sqrt(21)), 2/sqrt(21)]
+  tolerance: { abs: 6.0e-5 }
+  hints:
+    - |
+      用$(x,y)$作参数。先求$E,F,G$和$L,M,N$，再解${\det(\mathrm{II}-\kappa\,\mathrm I)=0}$。
+    - |
+      在这一点，${\vb r_x=(1,0,2)}$，${\vb r_y=(0,1,4)}$。所以${E=5}$，${F=8}$，${G=17}$。
+
+      叉积是$(-2,-4,1)$，长$\sqrt{21}$。二阶偏导数依次是$(0,0,2)$、$\vb 0$、$(0,0,2)$。所以${L=N=\frac2{\sqrt{21}}}$，${M=0}$。
+    - |
+      记${c=\frac2{\sqrt{21}}}$。方程是${(c-5\kappa)(c-17\kappa)-64\kappa^2=0}$，整理得
+      $$
+      21\kappa^2-22c\kappa+c^2=(21\kappa-c)(\kappa-c)=0.
+      $$
+      所以主曲率是$\frac c{21}$和$c$。写出来是${\frac2{21\sqrt{21}}\approx0.0208}$和${\frac2{\sqrt{21}}\approx0.4364}$，填$(0.0208,\ 0.4364)$。
+
+      ${\kappa=c}$时，主方向的坐标满足${\xi=-2\eta}$，是${2\vb r_x-\vb r_y=(2,-1,0)}$。它水平，沿着绕轴的那一圈。另一个主方向顺着坡往上。绕轴方向弯得是顺坡方向的$21$倍，离轴越远，差得越多。
+  solution: |
+    ${E=5}$，${F=8}$，${G=17}$。${L=N=\frac2{\sqrt{21}}}$，${M=0}$。解${\det(\mathrm{II}-\kappa\,\mathrm I)=0}$，得主曲率${\frac2{21\sqrt{21}}\approx0.0208}$和${\frac2{\sqrt{21}}\approx0.4364}$。
+
+    较大的那个沿着绕轴的一圈，较小的顺着坡往上，相差$21$倍。水面虽然绕轴对称，离开轴以后，各个方向弯得并不一样。
+
+- id: p4
+  tier: medium
+  statement: |
+    角膜（cornea）前表面中心附近的一小块，以中心为原点、视线往眼内的方向为$z$轴，近似是
+    $$
+    z=0.065x^2+0.001xy+0.064y^2,
+    $$
+    长度以毫米计，$x$轴水平，$y$轴竖直。取$z$分量为正的单位法向量。
+
+    光学里，设空气和折射率为$n_2$的介质之间，有半径为$R$的球面折射面。它的:term[光焦度]{id="physics.optics.optical-power"}（optical power）是$\frac{n_2-1}R$，见[球面折射与近轴近似](lesson:physics.optics.paraxial-refraction)。沿一个主方向，把$\frac1R$换成那个方向的:term[主曲率]{id="math.differential-geometry.principal-curvature"}。角膜的折射率约是$1.376$，这是真实数据。
+
+    （1）两个主方向上的光焦度差多少屈光度（diopter）？保留三位有效数字。
+
+    （2）弯得较厉害的那个主方向，和$x$轴成多少度？取$0$到$180$之间的值。
+
+    依次填写这两个数。
+  answer:
+    type: tuple
+    value: [0.376*2*sqrt(2), 22.5]
+  tolerance: { abs: 6.0e-3 }
+  hints:
+    - |
+      原点处切平面是$xy$平面，$\mathrm I$是单位矩阵。$\mathrm{II}$的矩阵由$z$的二阶偏导数组成，主曲率就是它的特征值，主方向是特征向量。
+    - |
+      $\mathrm{II}$的矩阵是$\begin{pmatrix}0.130&0.001\\0.001&0.128\end{pmatrix}$，单位是$\mathrm{mm^{-1}}$。它的两个特征值是${0.129\pm0.001\sqrt2}$。
+    - |
+      两个主曲率差${0.002\sqrt2\,\mathrm{mm^{-1}}}$，也就是${2\sqrt2\,\mathrm{m^{-1}}\approx2.828\,\mathrm{m^{-1}}}$。乘上${1.376-1=0.376}$，光焦度差约$1.06$个屈光度。
+
+      较大的特征值是${\lambda=0.129+0.001\sqrt2}$。特征向量$(\xi,\eta)$满足${(0.130-\lambda)\xi+0.001\eta=0}$，所以${\frac\eta\xi=\sqrt2-1=\tan22.5^\circ}$。填$(1.06,\ 22.5)$。
+
+      两个方向的曲率半径约是$7.67\,\mathrm{mm}$和$7.84\,\mathrm{mm}$，只差$0.17\,\mathrm{mm}$。国内习惯把$1$个屈光度说成$100$度，这已是一百多度的散光。
+  solution: |
+    原点处$\mathrm I$是单位矩阵，$\mathrm{II}$是$\begin{pmatrix}0.130&0.001\\0.001&0.128\end{pmatrix}\,\mathrm{mm^{-1}}$。主曲率是${0.129\pm0.001\sqrt2\,\mathrm{mm^{-1}}}$，差$2\sqrt2\,\mathrm{m^{-1}}$。
+
+    光焦度差${0.376\times2\sqrt2\approx1.06}$个屈光度。较弯的主方向满足${\frac\eta\xi=\sqrt2-1}$，和$x$轴成$22.5^\circ$。
+
+    验光单量的是整只眼睛，晶状体等也有贡献，柱镜不一定等于这里算的数。轴位标哪一个主方向、从哪边量，有专门的约定，这里不细说。
+
+- id: p5
+  tier: hard
+  statement: |
+    设$\vb r$是正则曲面的局部参数化，$W_p$、:term[主曲率]{id="math.differential-geometry.principal-curvature"}、法曲率都按它自带的$\vb n$算。
+
+    （1）设$\vb e_1,\vb e_2$是$p$处互相垂直的单位主方向，对应的主曲率是${\kappa_1\le\kappa_2}$。证明沿单位切向量${\vb w=\cos\theta\,\vb e_1+\sin\theta\,\vb e_2}$的法曲率是${\kappa_1\cos^2\theta+\kappa_2\sin^2\theta}$。再说明两个主曲率是法曲率的最小值和最大值。这就是讲解里法曲率的欧拉公式。
+
+    （2）设${\kappa_1<\kappa_2}$。证明法曲率只在$\pm\vb e_2$方向取到最大值。
+
+    （3）不用谱定理，换一条路证明主方向存在：取$T_pS$的正交规范基$\vb e,\vb e'$，记${f(\theta)=\mathrm{II}(\cos\theta\,\vb e+\sin\theta\,\vb e')}$。设$f$在$\theta_0$处取最大值。记${\vb w_0=\cos\theta_0\,\vb e+\sin\theta_0\,\vb e'}$，${\vb w_0^\perp=-\sin\theta_0\,\vb e+\cos\theta_0\,\vb e'}$。证明${W_p(\vb w_0)\cdot\vb w_0^\perp=0}$，并由此推出这两个向量都是$W_p$的特征向量。
+
+    （4）由$W_p$在基$(\vb r_u,\vb r_v)$下的矩阵是$\mathrm I^{-1}\mathrm{II}$，证明
+    $$
+    K=\frac{LN-M^2}{EG-F^2},\qquad H=\frac{EN-2FM+GL}{2(EG-F^2)}.
+    $$
+  hints:
+    - |
+      （1）由[高斯映射与形状算子](lesson:math.differential-geometry.gauss-map)讲解里的定理，单位向量$\vb w$方向的法曲率是${W_p(\vb w)\cdot\vb w}$。
+
+      （3）$f$连续，以$2\pi$为周期，一定有最大值。把$f$写成${W_p(\vb w)\cdot\vb w}$，对$\theta$求导。
+
+      （4）$2$阶矩阵的特征多项式是${\lambda^2-(\operatorname{tr}A)\lambda+\det A}$。
+    - |
+      （1）$W_p$是线性的，${W_p(\vb e_1)=\kappa_1\vb e_1}$，${W_p(\vb e_2)=\kappa_2\vb e_2}$。（2）把（1）的式子写成${\kappa_1+(\kappa_2-\kappa_1)\sin^2\theta}$。
+
+      （3）记${\vb w(\theta)=\cos\theta\,\vb e+\sin\theta\,\vb e'}$，它的导数是$\vb w$转过直角得到的单位向量。$W_p$:term[自伴]{id="math.differential-geometry.self-adjoint"}，所以${f'(\theta)=2W_p(\vb w)\cdot\vb w'}$。
+
+      （4）由根与系数的关系，${\kappa_1\kappa_2=\det A}$，${\kappa_1+\kappa_2=\operatorname{tr}A}$。再写出$\mathrm I^{-1}$。
+    - |
+      （1）由线性，${W_p(\vb w)=\kappa_1\cos\theta\,\vb e_1+\kappa_2\sin\theta\,\vb e_2}$。$\vb e_1$、$\vb e_2$是互相垂直的单位向量，点乘$\vb w$得
+      $$
+      \kappa_n=\kappa_1\cos^2\theta+\kappa_2\sin^2\theta.
+      $$
+      又${\cos^2\theta+\sin^2\theta=1}$，所以${\kappa_n=\kappa_1+(\kappa_2-\kappa_1)\sin^2\theta}$。$\sin^2\theta$在$0$和$1$之间，所以法曲率总在两个主曲率之间。两头分别在${\theta=0}$和${\theta=\frac\pi2}$取到。
+
+      （2）${\kappa_2-\kappa_1>0}$，所以${\kappa_n=\kappa_2}$当且仅当${\sin^2\theta=1}$。这时${\cos\theta=0}$，${\vb w=\pm\vb e_2}$。
+
+      （3）由[高斯映射与形状算子](lesson:math.differential-geometry.gauss-map)讲解里的定理，${f(\theta)=W_p(\vb w)\cdot\vb w}$，$\vb w$同第 2 级提示。$f$是$\cos\theta$、$\sin\theta$的二次式，可导。$W_p$是线性的，对$\theta$求导得
+      $$
+      f'(\theta)=W_p(\vb w')\cdot\vb w+W_p(\vb w)\cdot\vb w'=2W_p(\vb w)\cdot\vb w',
+      $$
+      第二个等号用了自伴。
+
+      ${\vb w'(\theta_0)=\vb w_0^\perp}$。最大值点处导数为零，所以${W_p(\vb w_0)\cdot\vb w_0^\perp=0}$。这两个向量是切平面的正交规范基，所以$W_p(\vb w_0)$只剩沿$\vb w_0$的分量，$\vb w_0$是特征向量。
+
+      又由自伴，${W_p(\vb w_0^\perp)\cdot\vb w_0=\vb w_0^\perp\cdot W_p(\vb w_0)=0}$，所以$\vb w_0^\perp$也是特征向量。这样不用谱定理，也找到了两个互相垂直的主方向，法曲率最大的方向就是其中一个。
+
+      （4）主曲率是$W_p$的特征值，换基不改变特征多项式，所以也是${A=\mathrm I^{-1}\mathrm{II}}$的特征值。由根与系数的关系，
+      $$
+      K=\kappa_1\kappa_2=\det A=\frac{\det\mathrm{II}}{\det\mathrm I}=\frac{LN-M^2}{EG-F^2}.
+      $$
+      记${\Delta=EG-F^2}$，则${\mathrm I^{-1}=\frac1\Delta\begin{pmatrix}G&-F\\-F&E\end{pmatrix}}$。$A$的两个对角元是$\frac{GL-FM}\Delta$和$\frac{EN-FM}\Delta$。所以
+      $$
+      H=\frac12\operatorname{tr}A=\frac{EN-2FM+GL}{2\Delta}.
+      $$
+  reference: |
+    （1）$\kappa_n(\vb w)=W_p(\vb w)\cdot\vb w$（`gauss-map#thm-shape-operator`，单位向量$\mathrm I(\vb w)=1$）；$W_p\vb w=\kappa_1\cos\theta\,\vb e_1+\kappa_2\sin\theta\,\vb e_2$，正交规范，得法曲率的欧拉公式；$\kappa_n=\kappa_1+(\kappa_2-\kappa_1)\sin^2\theta\in[\kappa_1,\kappa_2]$。
+
+    （2）$\kappa_1<\kappa_2$时$\kappa_n=\kappa_2\iff\sin^2\theta=1\iff\vb w=\pm\vb e_2$。
+
+    （3）$f(\theta)=W_p\vb w\cdot\vb w$光滑、周期，有最大值点$\theta_0$；自伴给$f'=2W_p\vb w\cdot\vb w'$，$\vb w'(\theta_0)=\vb w_0^\perp$，故$W_p\vb w_0\perp\vb w_0^\perp$，$\vb w_0$是特征向量；$W_p\vb w_0^\perp\cdot\vb w_0=\vb w_0^\perp\cdot W_p\vb w_0=0$，$\vb w_0^\perp$也是。
+
+    （4）$[W_p]$与算子特征多项式相同；Vieta：$K=\det(\mathrm I^{-1}\mathrm{II})=(LN-M^2)/(EG-F^2)$；$\operatorname{tr}(\mathrm I^{-1}\mathrm{II})=(GL-2FM+EN)/(EG-F^2)=2H$。
+
+- id: p6
+  tier: hard
+  statement: |
+    两个圆环之间的肥皂膜是:term[悬链面]{id="math.calculus-of-variations.catenoid"}（catenoid），见[贝尔特拉米恒等式与最速降线](lesson:math.calculus-of-variations.beltrami-identity)。把轴放在$z$轴上，它可以写成
+    $$
+    \vb r(u,v)=\Bigl(c\cosh\frac vc\cos u,\ c\cosh\frac vc\sin u,\ v\Bigr),\qquad c>0.
+    $$
+    $\mathrm{II}$、主曲率都按这个参数化自带的单位法向量算。双曲函数的求导和恒等式见[双曲函数](lesson:math.calculus.hyperbolic-functions)。
+
+    （1）求$E,F,G$和$L,M,N$。证明处处${H=0}$，并求$K$。
+
+    （2）$|K|$在哪一圈最大？那一圈上，两个主方向各沿什么方向，主曲率各是多少？
+
+    （3）说明悬链面的:term[高斯映射]{id="math.differential-geometry.gauss-map"}把它一一对应到单位球面去掉南北两极的部分。由[高斯映射与形状算子](lesson:math.differential-geometry.gauss-map)第 6 题（2）里的面积公式，求整张悬链面上$|K|$的积分。
+  hints:
+    - |
+      （1）用${\cosh^2-\sinh^2=1}$化简。$F,M$都是零时，主曲率是$\frac LE$和$\frac NG$。
+
+      （3）先写出自带的$\vb n$，看它的$z$分量随$v$怎样变。
+    - |
+      （1）${\vb r_u\times\vb r_v=c\cosh\frac vc\bigl(\cos u,\ \sin u,\ -\sinh\frac vc\bigr)}$，长度是$c\cosh^2\frac vc$。
+
+      （3）$\vb n$的$z$分量是$-\tanh\frac vc$。面积元是${|\vb r_u\times\vb r_v|\,\dd u\,\dd v}$。
+    - |
+      （1）记${\operatorname{ch}=\cosh\frac vc}$，${\operatorname{sh}=\sinh\frac vc}$。求导得${E=c^2\operatorname{ch}^2}$，${F=0}$，${G=\operatorname{sh}^2+1=\operatorname{ch}^2}$。由第 2 级提示，
+      $$
+      \vb n=\frac1{\operatorname{ch}}(\cos u,\ \sin u,\ -\operatorname{sh}).
+      $$
+      ${\vb r_{uu}=-c\operatorname{ch}(\cos u,\sin u,0)}$，${\vb r_{uv}=\operatorname{sh}(-\sin u,\cos u,0)}$，${\vb r_{vv}=\frac{\operatorname{ch}}c(\cos u,\sin u,0)}$。点乘$\vb n$，得${(L,M,N)=\bigl(-c,0,\frac1c\bigr)}$。
+
+      两个主曲率是${\frac LE=-\frac1{c\operatorname{ch}^2}}$和${\frac NG=\frac1{c\operatorname{ch}^2}}$，等大反号。所以${H=0}$，${K=-\frac1{c^2\cosh^4(v/c)}}$。
+
+      （2）$\cosh\frac vc$在${v=0}$最小，所以$|K|$在腰上那一圈最大。那里${K=-\frac1{c^2}}$。
+
+      主方向沿$\vb r_u$和$\vb r_v$：一个绕着轴，是那一圈本身，主曲率$-\frac1c$。另一个沿着悬链线，主曲率$\frac1c$。腰上那一圈半径是$c$，两个方向弯得一样厉害。
+
+      （3）$\vb n$的水平部分指向$(\cos u,\sin u)$。它的竖直分量${-\tanh\frac vc}$随$v$严格递减，取遍$(-1,1)$里的值。所以$(u,v)$和单位球面去掉两极的部分一一对应。
+
+      $K$处处不为零，由那道题的（1），${\vb n_u\times\vb n_v\ne\vb 0}$，球面像是光滑曲面。参数区域无界，先在${|v|\le V}$的一段上用那道题的面积公式：
+      $$
+      \iint|K|\,|\vb r_u\times\vb r_v|\,\dd u\,\dd v=\int_0^{2\pi}\!\!\int_{-V}^{V}\frac{\dd v}{c\cosh^2\frac vc}\,\dd u=4\pi\tanh\frac Vc.
+      $$
+      再令${V\to+\infty}$，$|K|$在整张悬链面上的积分是$4\pi$，正是单位球面的面积。整张悬链面无限大，可它的法向量只把球面盖了一遍。
+  reference: |
+    （1）$E=c^2\cosh^2$，$F=0$，$G=\cosh^2$；$\vb n=(\cos u,\sin u,-\sinh)/\cosh$；$L=-c$，$M=0$，$N=1/c$；$\kappa=\mp1/(c\cosh^2(v/c))$，$H=0$，$K=-1/(c^2\cosh^4(v/c))$。
+
+    （2）$v=0$腰圈，$K=-1/c^2$；主方向：纬圈（$\kappa=-1/c$）与经线悬链线（$\kappa=1/c$）。
+
+    （3）$\vb n$：方位角$u$，$z$分量$-\tanh(v/c)$严格单调，取遍$(-1,1)$，故一一对应球面去两极；$K\ne0$，$\vb n_u\times\vb n_v=K\,\vb r_u\times\vb r_v\ne\vb 0$；在$|v|\le V$上$\iint|K|\,\dd A=4\pi\tanh(V/c)$，$V\to\infty$得$4\pi$。
+
+- id: p7
+  tier: thinking
+  statement: |
+    :term[平均曲率]{id="math.differential-geometry.mean-curvature"}定义成两个主曲率的平均。这一题看这个「平均」还能怎样理解。法曲率、主曲率都按同一个单位法向量算，$p$处的主曲率是${\kappa_1\le\kappa_2}$。
+
+    （1）在$p$处任取两个互相垂直的单位切向量。证明沿它们的法曲率之和总是$2H$。
+
+    （2）把沿单位切向量的法曲率看成方向角$\theta$的函数$\kappa_n(\theta)$。求它在$[0,2\pi]$上的平均值${\frac1{2\pi}\int_0^{2\pi}\kappa_n(\theta)\,\dd\theta}$。
+
+    （3）$K$能不能也这样理解？两个互相垂直的方向上法曲率的乘积，对方向取平均，是不是$K$？什么时候是？
+  hints:
+    - |
+      都用法曲率的欧拉公式。互相垂直的两个方向，方向角差$\frac\pi2$。
+    - |
+      （1）${\cos^2\bigl(\theta+\frac\pi2\bigr)=\sin^2\theta}$。（2）$\cos^2\theta$在一个周期上的平均值是$\frac12$。
+
+      （3）把${\kappa_n(\theta)\,\kappa_n\bigl(\theta+\frac\pi2\bigr)}$展开，凑出${\kappa_1\kappa_2}$。
+    - |
+      （1）设两个方向和$\vb e_1$成角$\theta$和${\theta+\frac\pi2}$。由法曲率的欧拉公式，两个法曲率之和是
+      $$
+      \kappa_1(\cos^2\theta+\sin^2\theta)+\kappa_2(\sin^2\theta+\cos^2\theta)=\kappa_1+\kappa_2=2H.
+      $$
+      不必沿主方向量，任取一对互相垂直的方向就够。
+
+      （2）$\cos^2\theta$和$\sin^2\theta$的平均值都是$\frac12$。所以平均值是${\frac{\kappa_1+\kappa_2}2=H}$。$H$不只是两个主曲率的平均，也是各个方向法曲率的平均。
+
+      （3）记${c=\cos\theta}$，${s=\sin\theta}$。展开得
+      $$
+      (\kappa_1c^2+\kappa_2s^2)(\kappa_1s^2+\kappa_2c^2)=\kappa_1\kappa_2+(\kappa_1-\kappa_2)^2c^2s^2.
+      $$
+      ${c^2s^2=\frac14\sin^22\theta}$的平均值是$\frac18$，所以乘积的平均是${K+\frac18(\kappa_1-\kappa_2)^2}$。只在${\kappa_1=\kappa_2}$时等于$K$。
+
+      所以$K$不是这样的平均。它是两个极端值之积。另一个自然的理解，是球面像的面积放大率，见[高斯映射与形状算子](lesson:math.differential-geometry.gauss-map)第 6 题。
+  reference: |
+    （1）法曲率的欧拉公式：$\kappa_n(\theta)+\kappa_n(\theta+\pi/2)=\kappa_1+\kappa_2=2H$。
+
+    （2）$\overline{\cos^2}=\overline{\sin^2}=1/2$，平均值$H$。
+
+    （3）$\kappa_n(\theta)\kappa_n(\theta+\pi/2)=K+(\kappa_1-\kappa_2)^2\cos^2\theta\sin^2\theta$，平均$K+(\kappa_1-\kappa_2)^2/8$，仅当$\kappa_1=\kappa_2$（该点各方向弯得一样）时等于$K$。
+
+- id: p8
+  tier: thinking
+  statement: |
+    吹肥皂泡时，泡里的气压比外面高一点。物理上，肥皂膜有里外两层液面。
+
+    由杨-拉普拉斯公式（Young–Laplace equation），膜两侧的压强差是${\Delta p=4\gamma|H|}$。这里$\gamma$是肥皂水的表面张力（surface tension）系数。这是物理的结论，这里当作已知。
+
+    （1）半径为$R$的球形肥皂泡，$\Delta p$是多少？大泡和小泡，哪个里面的气压高？
+
+    （2）在一根细管的两端各吹一个泡泡，一大一小。空气往哪边流？最后会停在什么样子？
+
+    （3）在半径为$r_0$的管口上吹泡泡，膜开始是平的。慢慢往里吹气，泡里的气压怎样变？为什么开头那一下最费劲？
+  hints:
+    - |
+      （1）球面上每一点都是两个主曲率相等的点。（2）细管里的空气从气压高的一边流向低的一边。
+
+      （3）管口上的膜是球面的一块，边缘固定在半径为$r_0$的圆上。它的半径随吹进的气怎样变？
+    - |
+      （1）半径为$R$的球面，${|H|=\frac1R}$。（2）吹在管口上的泡泡，其实是球面的一块，边缘固定在管口上。小泡缩到只剩半球以后，再缩会怎样？
+
+      （3）这块球面的半径不会小于$r_0$，正好是半球时等于$r_0$。
+    - |
+      （1）${\Delta p=\frac{4\gamma}R}$。半径越小，压强差越大，所以小泡里的气压高。很多人以为大泡里气多，气压也高，正好相反。压强差管的是膜弯得多厉害，不管里面有多少气。
+
+      （2）空气从小泡流进大泡。小泡越缩越小，半径变小，气压更高，流得更快。缩到管口上只剩半球以后，膜变得越来越平，半径反而变大。
+
+      等它的半径和大泡相同，两边气压相等，就停下了。最后大泡更大一点，小泡只剩管口上一块比半球浅的球面，半径和大泡一样。
+
+      （3）膜从平的往外鼓，半径从无穷大一路变小。到半球时半径最小，等于$r_0$，气压差最大，是$\frac{4\gamma}{r_0}$。过了半球，泡越吹越大，半径变大，气压差反而变小。所以要先顶过半球这一关，后面就省劲了。
+  reference: |
+    （1）$|H|=1/R$，$\Delta p=4\gamma/R$；小泡压强高，与大泡气多压强就大的直觉相反。
+
+    （2）气从小泡流入大泡；小泡缩至半球后变成越来越平的球冠，曲率半径增大，直到与大泡半径相同，达到平衡（这时小泡是比半球浅的球冠，平衡稳定：再失气则更平、压强更低）。
+
+    （3）球冠半径$R\ge r_0$，半球时$R=r_0$最小，$\Delta p$最大$4\gamma/r_0$；之前$\Delta p$随吹气增大，之后减小。吹泡泡要先越过半球时的最大压强差。

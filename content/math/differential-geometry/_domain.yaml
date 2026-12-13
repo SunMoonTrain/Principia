@@ -221,3 +221,57 @@ glossary:
       正则曲面的局部参数化下，把二阶偏导数写成$\vb r_{ij}=\sum_k\Gamma^k_{ij}\vb r_k+L_{ij}\vb n$（$\vb r_k$是一阶偏导数），切向部分的系数$\Gamma^k_{ij}$；只由第一基本形式算出。
     definedIn: math.differential-geometry.christoffel-symbols
     anchor: def-christoffel-symbols
+  - id: math.differential-geometry.principal-curvature
+    zh: |
+      主曲率
+    en: |
+      principal curvature
+    brief: |
+      正则曲面上一点处形状算子$W_p$的两个实特征值$\kappa_1\le\kappa_2$，即各切方向法曲率的最小值和最大值；单位法向量$\vb n$反向时都变号。
+    definedIn: math.differential-geometry.principal-curvatures
+    anchor: def-principal-curvature
+  - id: math.differential-geometry.principal-direction
+    zh: |
+      主方向
+    en: |
+      principal direction
+    brief: |
+      正则曲面上一点处形状算子$W_p$的特征向量所在的切方向；总有互相垂直的两个，法曲率沿它们取最小值和最大值。
+    definedIn: math.differential-geometry.principal-curvatures
+    anchor: def-principal-curvature
+  - id: math.differential-geometry.gaussian-curvature
+    zh: |
+      高斯曲率
+    en: |
+      Gaussian curvature
+    brief: |
+      正则曲面上一点处两个主曲率之积$K=\kappa_1\kappa_2$，也等于形状算子的行列式；单位法向量换到另一侧时它不变。
+    definedIn: math.differential-geometry.principal-curvatures
+    anchor: def-gaussian-curvature
+  - id: math.differential-geometry.mean-curvature
+    zh: |
+      平均曲率
+    en: |
+      mean curvature
+    brief: |
+      正则曲面上一点处两个主曲率的平均$H=\frac{\kappa_1+\kappa_2}2$，即形状算子的迹的一半；单位法向量换到另一侧时它变号。
+    definedIn: math.differential-geometry.principal-curvatures
+    anchor: def-gaussian-curvature
+  - id: math.differential-geometry.covariant-derivative
+    zh: |
+      协变导数
+    en: |
+      covariant derivative
+    brief: |
+      正则曲面上沿曲线的切向量场$\vb w(t)$，把导数$\vb w'(t)$投影到切平面上得到的$\frac{D\vb w}{\dd t}$；坐标下只用到克里斯托费尔符号。
+    definedIn: math.differential-geometry.covariant-derivative
+    anchor: def-covariant-derivative
+  - id: math.differential-geometry.parallel-transport
+    zh: |
+      平行移动
+    en: |
+      parallel transport
+    brief: |
+      沿正则曲面上的曲线，协变导数处处为$\vb 0$的切向量场叫平行向量场；由它在起点的值得到终点的值，叫平行移动，保持长度和夹角。
+    definedIn: math.differential-geometry.covariant-derivative
+    anchor: def-parallel-transport

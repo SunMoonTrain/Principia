@@ -1,0 +1,290 @@
+- id: p1
+  tier: easy
+  statement: |
+    下面哪些切向量场沿所给的曲线平行？球面指以原点为球心的单位球面。
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        球面上沿赤道往东走，始终指向东北（和正东、正北都成$45^\circ$）的单位向量。
+      - |
+        $xy$平面上沿单位圆走，始终沿圆的切线、朝前进方向的单位向量。
+      - |
+        沿某条曲线的平行向量场$\vb w$处处不为$\vb 0$，把它乘上$t^2+1$得到的向量场。
+      - |
+        圆柱面${x^2+y^2=1}$上沿一条母线往上走，始终水平、和曲面相切、朝同一侧的单位向量。
+      - |
+        沿同一条曲线的两个平行向量场，它们的和。
+    value: [1, 4, 5]
+  hints:
+    - |
+      A 拆成正东、正北两部分，各用讲解里赤道上的结论。B、D 先看这个向量在空间里变不变，变的话再看导数有没有在切平面里的部分。C、E 用投影的性质。
+    - |
+      A：讲解开头算过，沿赤道指向正东的箭，:term[协变导数]{id="math.differential-geometry.covariant-derivative"}是$\vb 0$。赤道上的正北是常向量$(0,0,1)$。B：平面上协变导数就是导数。D：沿一条母线，圆柱面的切平面不变。
+    - |
+      A 对：东北的单位向量，是正东、正北两个单位向量之和除以$\sqrt2$。两部分都平行，投影又是线性的，所以它也平行，道理和 E 一样。B 错：向量是$(-\sin t,\cos t,0)$，导数$(-\cos t,-\sin t,0)$在平面里，不是$\vb 0$。
+
+      C 错：投影是线性的，$\vb w$又在切平面里，所以协变导数是${2t\,\vb w+(t^2+1)\frac{D\vb w}{\dd t}=2t\,\vb w}$。${t\ne0}$时它不是$\vb 0$。
+
+      D 对：设母线过点$(\cos\varphi_0,\sin\varphi_0,0)$，这个向量处处是$\pm(-\sin\varphi_0,\cos\varphi_0,0)$，是常向量。E 对：和的协变导数是协变导数之和，两个都是$\vb 0$。所以选 A、D、E。
+  solution: |
+    选 A、D、E。
+
+    A 是正东、正北两个单位向量之和除以$\sqrt2$。沿赤道，正东平行（讲解开头），正北是常向量，所以 A 也平行。D 里的向量在空间里不变，导数是$\vb 0$，当然平行。B 在平面上，协变导数就是导数，圆的单位切向量一直在转，不平行。
+
+    投影是线性的，和的协变导数是协变导数之和，E 对。C 的协变导数是$2t\,\vb w$，${t\ne0}$时不为零，C 错。
+
+- id: p2
+  tier: easy
+  statement: |
+    设想你站在一个大球的北极，要沿一条经线往南走。出发时，手电筒贴着地面，照向你的左手边。
+
+    你走到赤道，沿赤道往东走，经度增加$60^\circ$，再沿经线走回北极。一路上手电筒只跟着你挪动，从不在地面上转，作的是:term[平行移动]{id="math.differential-geometry.parallel-transport"}。回到北极时，手电筒的光和出发时成多少度角？
+  answer:
+    type: number
+    value: 60
+    exact: true
+    unit: |
+      $^\circ$
+  hints:
+    - |
+      分三段看。每一段上，找一个在空间里不变、又一直贴着地面的向量。沿赤道那一段，也可以用讲解里的「沿大圆匀速走，速度沿自己平行」。
+    - |
+      设第一条经线是${\varphi=0}$，它在$xz$平面里。面朝正南时左手边是正东，就是$(0,1,0)$，沿这条经线处处一样。到赤道时，正东正是往前走的方向。
+    - |
+      第一段：$(0,1,0)$是常向量，又处处和球面相切，所以平行，到赤道时手电筒照向正东。第二段沿赤道这个大圆走，速度平行，手电筒和速度同向，一直照向正东。
+
+      到经度$60^\circ$处，正东是$(-\sin60^\circ,\cos60^\circ,0)$。第三段沿经线${\varphi=60^\circ}$往北，这个向量处处一样，手电筒照着它回到北极。它和$(0,1,0)$的夹角是$60^\circ$，填$60$。
+
+      出发时照向第一条经线的正东，回来时照向第二条经线的正东。两者差的正是经度差。
+  solution: |
+    第一段沿经线${\varphi=0}$，手电筒照向常向量$(0,1,0)$，它平行。第二段沿赤道，手电筒和速度同向，速度沿大圆平行。第三段沿经线${\varphi=60^\circ}$，手电筒照向常向量$(-\sin60^\circ,\cos60^\circ,0)$。
+
+    回到北极，光的方向从$(0,1,0)$变成了$(-\sin60^\circ,\cos60^\circ,0)$，夹角是$60^\circ$。手电筒一次也没在地面上转过。
+
+- id: p3
+  tier: medium
+  statement: |
+    平面用极坐标（polar coordinates）$(\rho,\psi)$作参数，${u^1=\rho}$，${u^2=\psi}$。沿圆${\rho=2}$逆时针走，参数取${\psi=t}$。从${t=0}$走到${t=\frac\pi3}$。
+
+    起点处的向量是$\vb r_\rho$。把它沿这段圆弧:term[平行移动]{id="math.differential-geometry.parallel-transport"}到终点，写成${w^\rho\vb r_\rho+w^\psi\vb r_\psi}$。依次求$w^\rho$、$w^\psi$，可以写根式，写小数时保留四位小数。
+  answer:
+    type: tuple
+    value: [1/2, -sqrt(3)/4]
+  tolerance: { abs: 6.0e-5 }
+  hints:
+    - |
+      平面上平行移动是什么？也可以用:term[协变导数]{id="math.differential-geometry.covariant-derivative"}的坐标式列方程直接解。
+    - |
+      平面上平行移动就是平移，起点处${\vb r_\rho=(1,0)}$，终点处的向量还是$(1,0)$。在${\psi=\frac\pi3}$处，${\vb r_\rho=(\cos\psi,\sin\psi)}$，${\vb r_\psi=(-2\sin\psi,\ 2\cos\psi)}$。
+    - |
+      这两个坐标方向互相垂直，长度是$1$和$2$。$(1,0)$点乘它们，再除以长度的平方，得
+
+      $$
+      w^\rho=\cos\frac\pi3=\frac12,\qquad w^\psi=\frac{-2\sin\frac\pi3}{4}=-\frac{\sqrt3}4\approx-0.4330.
+      $$
+
+      填$\bigl(\frac12,-\frac{\sqrt3}4\bigr)$。用坐标式也一样，方程是${(w^\rho)'-2w^\psi=0}$和${(w^\psi)'+\frac12w^\rho=0}$。解是${w^\rho=\cos t}$、${w^\psi=-\frac12\sin t}$。分量一直在变，向量在平面上却一点也没转。
+  solution: |
+    平面上平行移动就是平移，终点处的向量仍是$(1,0)$。终点处${\vb r_\rho=\bigl(\frac12,\frac{\sqrt3}2\bigr)}$，${\vb r_\psi=(-\sqrt3,\ 1)}$，两者垂直。所以
+
+    $$
+    w^\rho=\frac{(1,0)\cdot\vb r_\rho}{|\vb r_\rho|^2}=\frac12,\qquad w^\psi=\frac{(1,0)\cdot\vb r_\psi}{|\vb r_\psi|^2}=-\frac{\sqrt3}4\approx-0.4330.
+    $$
+
+    分量变了，向量没变：变的是坐标方向。解坐标式的方程，得${w^\rho=\cos t}$、${w^\psi=-\frac12\sin t}$，结果一样。
+
+- id: p4
+  tier: medium
+  statement: |
+    一个灯罩是圆台的侧面：上口半径$10\,\mathrm{cm}$，下口半径$20\,\mathrm{cm}$，沿侧面从上口量到下口长$15\,\mathrm{cm}$。
+
+    把一支小箭头贴在灯罩外面，沿下口绕灯罩一圈作:term[平行移动]{id="math.differential-geometry.parallel-transport"}。回到出发点时，箭头和出发时成多少度角？
+  answer:
+    type: number
+    value: 120
+    exact: true
+    unit: |
+      $^\circ$
+  hints:
+    - |
+      把圆台的侧面补成一个完整的圆锥面，再用例 1。先求圆锥的半顶角$\alpha$的正弦。
+    - |
+      侧面的母线延长后交于圆锥的顶点。设下口沿母线离顶点$L$，上口就离顶点${L-15}$。半径和到顶点的距离成正比，${\frac{L-15}L=\frac{10}{20}}$。
+    - |
+      解得${L=30\,\mathrm{cm}}$，所以${\sin\alpha=\frac{20}{30}=\frac23}$。展开后，整个圆锥面是圆心角${2\pi\sin\alpha}$的扇形，即$240^\circ$。
+
+      由例 1，箭头往一个方向转了$240^\circ$，也就是往另一个方向转了$120^\circ$。两支箭头的夹角是$120^\circ$，填$120$。沿上口绕一圈，$\alpha$一样，结果也一样。
+  solution: |
+    母线延长后交于顶点。下口离顶点$L$，由${\frac{L-15}L=\frac{10}{20}}$得${L=30\,\mathrm{cm}}$。所以${\sin\alpha=\frac23}$。
+
+    由例 1，绕一圈箭头往一个方向转了${2\pi\sin\alpha}$，即$240^\circ$。这等于往另一个方向转$120^\circ$，所以夹角是$120^\circ$。灯罩虽然只是圆锥面的一段，算转角只要半顶角。
+
+- id: p5
+  tier: hard
+  statement: |
+    设$\vb r(u^1,u^2)$是:term[局部参数化]{id="math.differential-geometry.local-parametrization"}，曲线是$\vb r\bigl(u^1(t),u^2(t)\bigr)$。沿它的两个切向量场记作${\vb v=\sum_iv^i\vb r_i}$、${\vb w=\sum_jw^j\vb r_j}$，各个函数导数连续。
+
+    （1）把讲解里:term[协变导数]{id="math.differential-geometry.covariant-derivative"}的坐标式证完整，每一步都写出来。
+
+    （2）点积写成${\vb v\cdot\vb w=\sum_{i,j}g_{ij}v^iw^j}$。只用$g_{ij}$和:term[克里斯托费尔符号]{id="math.differential-geometry.christoffel-symbols"}的式子，不用$\vb n$，证明下式。
+
+    $$
+    (\vb v\cdot\vb w)'=\frac{D\vb v}{\dd t}\cdot\vb w+\vb v\cdot\frac{D\vb w}{\dd t}
+    $$
+
+    （3）沿曲线把起点切平面里的向量平行移动到终点。由此说明，这是保持点积的线性映射。
+  hints:
+    - |
+      （1）先对${\vb w=\sum_jw^j\,\vb r_j(u^1,u^2)}$用乘积的求导法则，$\vb r_j$对$t$求导要用链式法则（chain rule）。
+
+      （2）关键是$\partial_kg_{ij}$怎样用$\Gamma$和$g$表示。（3）平行的条件是线性方程组。
+    - |
+      （1）$\vb r_j$对$t$的导数是$\sum_i(u^i)'\vb r_{ij}$。再代进$\vb r_{ij}$的分解式。
+
+      （2）由[曲面上的克里斯托费尔符号](lesson:math.differential-geometry.christoffel-symbols#thm-christoffel-formula)里的定理，${\sum_l\Gamma^l_{ki}g_{lj}=\frac12(\partial_kg_{ij}+\partial_ig_{kj}-\partial_jg_{ki})}$。把$i$、$j$对调再写一个，两式相加。
+    - |
+      （1）由乘积的求导法则和链式法则，
+
+      $$
+      \vb w'=\sum_j(w^j)'\,\vb r_j+\sum_{i,j}(u^i)'w^j\,\vb r_{ij}.
+      $$
+
+      代进${\vb r_{ij}=\sum_k\Gamma^k_{ij}\vb r_k+L_{ij}\vb n}$。法向部分是$\vb n$的倍数，切向部分是
+
+      $$
+      \sum_k\Bigl((w^k)'+\sum_{i,j}\Gamma^k_{ij}(u^i)'w^j\Bigr)\vb r_k.
+      $$
+
+      $\vb r_1$、$\vb r_2$、$\vb n$是一组基，投影到切平面就是只留切向部分，坐标式得证。
+
+      （2）由提示里的式子，$i$、$j$对调后相加，右边只剩$\partial_kg_{ij}$：
+
+      $$
+      \partial_kg_{ij}=\sum_l\bigl(\Gamma^l_{ki}g_{lj}+\Gamma^l_{kj}g_{il}\bigr).
+      $$
+
+      左边求导，得
+
+      $$
+      (\vb v\cdot\vb w)'=\sum_{i,j,k}\partial_kg_{ij}\,(u^k)'v^iw^j+\sum_{i,j}g_{ij}\bigl((v^i)'w^j+v^i(w^j)'\bigr).
+      $$
+
+      右边按坐标式展开，第一项是
+
+      $$
+      \frac{D\vb v}{\dd t}\cdot\vb w=\sum_{l,j}g_{lj}\Bigl((v^l)'+\sum_{k,i}\Gamma^l_{ki}(u^k)'v^i\Bigr)w^j,
+      $$
+
+      另一项同理。把上面$\partial_kg_{ij}$的式子代进左边，两边逐项相同。
+
+      （3）平行的条件是$w^1$、$w^2$的线性方程组。两个解的和、解的常数倍还是解，所以把起点的向量送到终点，是线性映射。由第（2）问，两个平行向量场的点积导数为零，点积不变，这个映射保持点积。
+
+      第（2）问说明，平行移动保持长度和夹角，只用到第一基本形式。
+  reference: |
+    （1）$\vb w'=\sum_j(w^j)'\vb r_j+\sum_{i,j}(u^i)'w^j\vb r_{ij}$，代入$\vb r_{ij}=\sum_k\Gamma^k_{ij}\vb r_k+L_{ij}\vb n$，取切向部分。（2）由$\Gamma$的公式，$\sum_l\Gamma^l_{ki}g_{lj}=\frac12(\partial_kg_{ij}+\partial_ig_{kj}-\partial_jg_{ki})$，$i\leftrightarrow j$相加得$\partial_kg_{ij}=\sum_l(\Gamma^l_{ki}g_{lj}+\Gamma^l_{kj}g_{il})$；代入$(\sum g_{ij}v^iw^j)'$即为右边。（3）方程线性，解的线性组合仍是解，映射线性；由（2）点积不变。
+
+- id: p6
+  tier: hard
+  statement: |
+    球面半径为$a$，用余纬$\theta$和经度$\varphi$作参数。箭沿余纬为$\theta_0$（${0<\theta_0<\pi}$）的纬线往东走一圈，作:term[平行移动]{id="math.differential-geometry.parallel-transport"}。
+
+    （1）出发时箭长$1$，指向正南。由例 2 的方程，求出经度$\varphi$处箭沿正南、正东的分量。证明走完一圈，从球外看，箭比出发时逆时针转了${2\pi(1-\cos\theta_0)}$，差$2\pi$的整数倍不计。再证明它等于纬线以北那块球冠的面积除以$a^2$。
+
+    （2）同一条纬线也围着以南的那块球冠。用它的面积除以$a^2$，再从那一侧看转向，结果和（1）对得上吗？
+
+    （3）设${0<\theta_0<\frac\pi2}$。作一个圆锥面，沿这条纬线和球面相切。说明沿这条纬线，圆锥面上的:term[协变导数]{id="math.differential-geometry.covariant-derivative"}和球面上的一样，再用例 1 重新得出（1）的角。
+  hints:
+    - |
+      （1）记${c=\cos\theta_0}$，例 2 的方程是${A'=cB}$、${B'=-cA}$。正南、正东走一圈回到原样。球冠的面积用:term[第一基本形式]{id="math.differential-geometry.first-fundamental-form"}的面积公式。
+
+      （2）从南边那块球冠外面看，往东走是顺时针还是逆时针？（3）协变导数是把导数投影到切平面上。
+    - |
+      （1）${A=\cos(c\varphi)}$，${B=-\sin(c\varphi)}$。球冠的面积是$\int_0^{2\pi}\!\int_0^{\theta_0}a^2\sin\theta\,\dd\theta\,\dd\varphi$。
+
+      （2）以南的球冠面积是${2\pi a^2(1+\cos\theta_0)}$。（3）沿纬线，圆锥面的切平面就是球面的切平面。圆锥的母线和轴的夹角是${\frac\pi2-\theta_0}$。
+    - |
+      （1）代进去可以验证，${A=\cos(c\varphi)}$、${B=-\sin(c\varphi)}$满足方程，${\varphi=0}$时指向正南。箭相对正南、正东顺时针转，转角是$c\varphi$。走完一圈，${\varphi=2\pi}$，正南、正东回到原样，所以箭比出发时顺时针转了${2\pi\cos\theta_0}$。
+
+      顺时针转${2\pi\cos\theta_0}$，就是逆时针转${2\pi-2\pi\cos\theta_0}$。球面上${\sqrt{EG-F^2}=a^2\sin\theta}$，北边球冠的面积是${2\pi a^2(1-\cos\theta_0)}$，除以$a^2$正是这个角。
+
+      （2）以南的球冠面积除以$a^2$，是${2\pi(1+\cos\theta_0)}$。往东走时，北边的球冠在左手边，南边的在右手边。从南边球冠外面看，这一圈是顺时针绕它的，按同样的说法，箭顺时针转${2\pi(1+\cos\theta_0)}$。
+
+      它和逆时针转${2\pi(1-\cos\theta_0)}$相差$4\pi$，正好是$2\pi$的整数倍，两种说法一致。$4\pi a^2$正是整个球面的面积。
+
+      （3）沿纬线，圆锥面和球面相切，每一点的切平面相同。箭在空间里是同一个$\vb w(t)$，导数$\vb w'$相同，投影到同一个切平面上，协变导数也相同。所以沿这条纬线，两边的平行向量场是同一个。
+
+      圆锥的母线就是经线在这一点的切线，和轴的夹角是${\frac\pi2-\theta_0}$，所以半顶角${\alpha=\frac\pi2-\theta_0}$，${\sin\alpha=\cos\theta_0}$。由例 1，逆时针转${2\pi(1-\sin\alpha)=2\pi(1-\cos\theta_0)}$，和（1）一样。
+  reference: |
+    （1）$A=\cos(c\varphi)$，$B=-\sin(c\varphi)$，$c=\cos\theta_0$；相对标架顺时针$2\pi\cos\theta_0$，标架复原，故相对起点逆时针$2\pi(1-\cos\theta_0)$；北冠面积$2\pi a^2(1-\cos\theta_0)$。（2）南冠$2\pi(1+\cos\theta_0)$，相对南冠是顺时针绕行，顺时针转该角，与（1）差$4\pi$，一致。（3）切平面相同、$\vb w'$相同，投影相同，平行场相同；切锥半顶角$\frac\pi2-\theta_0$，例 1 给$2\pi(1-\cos\theta_0)$。
+
+- id: p7
+  tier: thinking
+  statement: |
+    1851 年，傅科（Léon Foucault）在巴黎先贤祠当众演示傅科摆（Foucault pendulum）。这是一个很长的摆，摆动的平面相对地面慢慢转动。[地球自转的效应](lesson:physics.newtonian-mechanics.earth-rotation)一节用科里奥利力（Coriolis force）解释过它，这里换几何的说法。把地球看成球，只考虑自转。
+
+    （1）从不随地球转的参考系看，摆的悬点被地球带着，自转一周沿所在的纬线绕一圈。摆动平面和地面的交线给出一个方向，像一支贴着地面的箭。为什么可以把它近似看成沿纬线作:term[平行移动]{id="math.differential-geometry.parallel-transport"}？
+
+    （2）在纬度$\lambda$处，用例 2 说明：自转一周，摆动平面相对地面转过$360^\circ\sin\lambda$，而不是$360^\circ$。
+
+    （3）赤道上怎样？靠近北极时，摆动平面相对它在空间里原来的方向，自转一周转了多少？这和那一节说的「从惯性系看，平面根本不动」对得上吗？这里的惯性系（inertial frame）就是不随地球转的参考系。
+  hints:
+    - |
+      （1）摆球受哪些力？有没有力让摆动平面绕竖直方向转？（2）纬度$\lambda$对应的余纬是多少？地面上的人用来量方向的，是正南、正东。
+
+      （3）用第 6 题（1）的结果。
+    - |
+      （1）摆动平面总含着竖直方向。悬点被带着走时，竖直方向在变，平面只好跟着倾斜。（2）余纬${\theta_0=90^\circ-\lambda}$，${\cos\theta_0=\sin\lambda}$。
+
+      （3）箭相对出发时的方向只转了${2\pi(1-\cos\theta_0)}$。靠近北极时，正南、正东相对箭转了将近一整圈。
+    - |
+      （1）摆球受重力和摆线的拉力，两者都在摆动平面里，没有力让这个平面绕竖直方向转。悬点被带着走，竖直方向一直在变，平面只跟着竖直方向倾斜。所以那支箭方向的变化只剩法向部分，在切平面里的部分是零，正是平行移动。
+
+      说「近似」，是因为要求摆得比地球转得快得多，还略去了一些很小的效应。
+
+      （2）余纬${\theta_0=90^\circ-\lambda}$，${\cos\theta_0=\sin\lambda}$。由例 2，箭相对正南、正东每走一圈转$360^\circ\cos\theta_0$，即$360^\circ\sin\lambda$。地面上的人跟着正南、正东一起转，看到的就是这个角。北半球从上往下看是顺时针，和那一节的结论一致。
+
+      在北极，平面在空间里不动，地面在它下面整整转一圈，看到的是$360^\circ$。在别的纬度，箭贴着地面，被曲面带着转，相对地面就转不满一圈。
+
+      那一节由科里奥利力得出角速度$\omega\sin\lambda$，乘上自转一周的时间，也是$360^\circ\sin\lambda$。巴黎、北京转一圈要多少小时，那一节的例 2 和第 1 题算过，这里不重算。
+
+      （3）赤道上${\sin\lambda=0}$，不转：赤道是大圆，例 2 里箭相对正南不转。靠近北极时，由第 6 题（1），箭相对原来的方向只转了${360^\circ(1-\sin\lambda)}$。这接近$0$，平面在空间里几乎不动。
+
+      相对地面转的将近$360^\circ$，是正南、正东跟着地面转了将近一圈。这正是那一节说的，在北极，从惯性系看平面根本不动，是地球在它下面转。
+  reference: |
+    （1）力（重力、拉力）都在摆动平面内，无绕竖直轴的力矩；平面只随竖直方向倾斜，交线方向的变化只有法向部分，协变导数为零，即沿纬线平行移动（摆动远快于自转、略去小量）。（2）$\theta_0=90^\circ-\lambda$，例 2 每圈相对南、东标架转$360^\circ\cos\theta_0=360^\circ\sin\lambda$，北半球顺时针；与$\omega\sin\lambda\times T$一致。（3）赤道为大圆，不转；近北极相对空间方向转$360^\circ(1-\sin\lambda)\to0$，标架绕一圈，即惯性系中平面不动。
+
+- id: p8
+  tier: thinking
+  statement: |
+    易拉罐的侧面近似圆柱面，例 1 的派对帽是圆锥面。两者都能剪开摊平，和平面上的一块:term[局部等距]{id="math.differential-geometry.local-isometry"}。
+
+    （1）把一支箭贴在易拉罐侧面，沿水平的一圈作:term[平行移动]{id="math.differential-geometry.parallel-transport"}。回来时箭转了没有？用展开图说明。
+
+    （2）例 1 说过，扇形的两条边要绕顶点转一个角才重合，箭跟着转。从帽尖上方看，逆时针绕一圈，箭逆时针转了${2\pi(1-\sin\alpha)}$。保持那一圈的半径$r$不变，把帽子拉尖（${\alpha\to0}$）或压扁（${\alpha\to\frac\pi2}$），这个角各趋于多少？那一圈附近的帽子各越来越像什么曲面，和（1）、和平面上的结论对得上吗？
+
+    （3）在派对帽上，沿一个不圈住帽尖的小圈走一圈，箭转不转？第 4 题的灯罩上根本没有帽尖，箭为什么也转？
+  hints:
+    - |
+      （1）剪开摊平以后，绕一圈就是从展开图的一条边走到另一条边。卷回去时，这两条边怎样对上？
+
+      （2）在例 1 的式子里取极限，再想想转一整圈意味着什么。
+    - |
+      （1）易拉罐的展开图是长方形，两条边平移一下就重合。（2）半径$r$不变时，那一圈沿母线离帽尖$\frac r{\sin\alpha}$。
+
+      （3）小圈碰不到剪开的那条母线时，能整个画在一张展开图里。
+    - |
+      （1）沿一条母线剪开，圆柱面摊成长方形，水平的一圈变成一条横线。箭在长方形上一路平移。卷回去时，右边平移过去就和左边重合，箭不跟着转。所以回来时，箭和出发时一样。
+
+      （2）${\alpha\to0}$时，${2\pi(1-\sin\alpha)\to2\pi}$，转一整圈等于没转。这时帽尖离那一圈越来越远，母线几乎和轴平行，那一圈附近越来越像半径为$r$的圆柱面。这和第（1）问对得上。${\alpha\to\frac\pi2}$时这个角趋于$0$，帽子压成平面上的圆盘，平行移动就是平移，也不转。
+
+      两头之间，转角不是$2\pi$的整数倍，箭真的转了。
+
+      （3）小圈不圈住帽尖时，可以挑一条不碰它的母线剪开。整个小圈落在一张扇形里，箭一路平移，回来时不转。
+
+      转动的中心是帽尖：帽尖周围的一圈摊开以后，缺了一个${2\pi(1-\sin\alpha)}$的角，拼不成完整的一圈平面。灯罩是圆锥面的一段，绕一圈仍圈住了帽尖原来的位置。它的展开图是扇形的一段圆环，两条边还是差一个转动，所以箭照样转。
+
+      所以要紧的不是路上有没有帽尖，而是路有没有绕着帽尖的位置转一圈。
+  reference: |
+    （1）展开为长方形，两边差平移，箭平移后与出发时相同，不转。（2）$\alpha\to0$：$2\pi(1-\sin\alpha)\to2\pi$，即不转；半径$r$固定时尖端远去、母线趋于平行于轴，局部趋于半径$r$的圆柱面，与（1）一致。$\alpha\to\frac\pi2$：角$\to0$，趋于平面圆盘，平移不转。中间的$\alpha$转角非$2\pi$整数倍。（3）不绕帽尖的小圈可整个放进一张展开图，不转；帽尖周围摊开缺$2\pi(1-\sin\alpha)$的角；灯罩（圆台）的展开是环形扇区，两边仍差转动，绕帽尖位置一圈就转。
