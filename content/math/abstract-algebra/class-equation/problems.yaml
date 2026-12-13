@@ -1,0 +1,319 @@
+- id: p1
+  tier: easy
+  statement: |
+    $S_5$有 120 个元素。它们分成几个:term[共轭类]{id="math.abstract-algebra.conjugacy-class"}（conjugacy class）？
+  answer:
+    type: number
+    value: 7
+    exact: true
+  hints:
+    - |
+      由讲解里$S_n$共轭类的定理，两个置换共轭，当且仅当:term[轮换型]{id="math.abstract-algebra.cycle-type"}（cycle type）相同。所以要数的是轮换型有几种。
+    - |
+      $S_5$的轮换型，就是把 5 拆成正整数之和的一种拆法，不计次序。按最大的那个数从 5 往下，一种种列出来。
+    - |
+      5 的拆法有
+      $$
+      5,\quad 4+1,\quad 3+2,\quad 3+1+1,\quad 2+2+1,\quad 2+1+1+1,\quad 1+1+1+1+1,
+      $$
+      共 7 种。所以共轭类有 7 个，填$7$。
+  solution: |
+    两个置换共轭当且仅当轮换型相同，所以共轭类和 5 的拆法一一对应。5 的拆法有 7 种，填$7$。
+
+    120 个元素只分成 7 类。同一类里的置换，只是把标签换了换。
+
+- id: p2
+  tier: easy
+  statement: |
+    三氟化硼$\mathrm{BF_3}$的分子是平面正三角形，硼原子在中心。化学课本的特征标表（character table）把它的 12 个对称操作按:term[共轭类]{id="math.abstract-algebra.conjugacy-class"}（conjugacy class）列成表头：
+
+    $$
+    E,\quad 2C_3,\quad 3C_2',\quad \sigma_\mathrm{h},\quad 2S_3,\quad 3\sigma_\mathrm{v}.
+    $$
+
+    每一项前面的数，是这一类有几个操作，是 1 时不写。$\sigma_\mathrm{h}$是对分子所在平面的镜面反射。
+
+    不用画分子，只读表头，依次填两个数：这 12 个操作里，和每个操作都可交换的有几个？和$C_3$（绕三重轴转$120^\circ$）可交换的有几个？
+  answer:
+    type: tuple
+    value: [2, 6]
+    exact: true
+  hints:
+    - |
+      和每个元素都可交换的元素，组成群的:term[中心]{id="math.abstract-algebra.center"}（center of a group）。和$C_3$可交换的，组成它的:term[中心化子]{id="math.abstract-algebra.centralizer"}（centralizer）。讲解里哪两条定理把它们和共轭类连了起来？
+    - |
+      $z$在中心里，当且仅当${\operatorname{Cl}(z)=\{z\}}$，所以要找前面没写数的项。共轭类的元素个数是中心化子的指数，$C_3$在$2C_3$那一类里。
+    - |
+      前面没写数的只有$E$和$\sigma_\mathrm{h}$，它们各自成一类。其余的类都不止一个操作，里面的操作都不在中心里。所以中心有 2 个元素。
+
+      $C_3$所在的类有 2 个操作。由共轭类大小的定理，它的中心化子有${12\div2=6}$个元素。依次填$2,6$。
+  solution: |
+    中心正好由自成一类的元素组成。表头里只有$E$、$\sigma_\mathrm{h}$前面没写数，所以中心有 2 个元素。$C_3$的类有 2 个元素，中心化子有${12\div2=6}$个。依次填$2,6$。
+
+    拿 12 除以表头里某一项前面的数，就是和这一类里的操作可交换的操作个数。对分子所在平面的反射，和哪个操作先做后做都一样。
+
+- id: p3
+  tier: medium
+  statement: |
+    在$S_7$里，和${\sigma=(1\ 2\ 3)(4\ 5\ 6)}$可交换的置换有几个？$\sigma$自己也算。
+  answer:
+    type: number
+    value: 18
+    exact: true
+  hints:
+    - |
+      要数的是:term[中心化子]{id="math.abstract-algebra.centralizer"}（centralizer）$C_{S_7}(\sigma)$的元素个数。由讲解里共轭类大小的定理，可以先数$\sigma$的共轭类，再拿$7!$去除。
+    - |
+      由$S_n$共轭类的定理，$\sigma$的共轭类就是轮换型为$3,3,1$的全部置换。把 1 到 7 依次填进下面的 7 个空：
+      $$
+      (\square\ \square\ \square)(\square\ \square\ \square)(\square).
+      $$
+      同一个置换会被填出几次？
+    - |
+      填法有${7!=5040}$种，每种都填出一个轮换型为$3,3,1$的置换。每个 3-轮换有 3 种写法，两个 3-轮换又能对调先后，所以同一个置换恰好被填出${3\times3\times2=18}$次。
+
+      于是共轭类有${5040\div18=280}$个元素。由共轭类大小的定理，中心化子有${5040\div280=18}$个元素，填$18$。
+  solution: |
+    轮换型为$3,3,1$的置换有${7!\div(3\times3\times2)=280}$个，这就是$\sigma$的共轭类。共轭类的元素个数是中心化子的指数，所以中心化子有${5040\div280=18}$个元素，填$18$。
+
+    直接看也对得上。和$\sigma$可交换的，是把两圈各自转几格，或者再把两圈对调，${3\times3\times2=18}$。
+
+- id: p4
+  tier: medium
+  statement: |
+    碗烯$\mathrm{C_{20}H_{10}}$的分子像一只浅碗：中间一个五元环，四周一圈五个六元环。它有一根五重转轴，还有 5 个过这根轴的竖直镜面。10 个:term[对称操作]{id="math.abstract-algebra.symmetry"}（symmetry operation）是绕轴转$72^\circ$的 0 到 4 倍，和 5 个镜面反射。
+
+    特征标表（character table）按:term[共轭类]{id="math.abstract-algebra.conjugacy-class"}（conjugacy class）列表头。$C_5^k$表示转$k$个$72^\circ$。${k=1}$时简写成$C_5$。每一项前面的数是这一类有几个操作，是 1 时不写。
+
+    下面哪一个是碗烯的表头？
+  answer:
+    type: choice
+    multiple: false
+    options:
+      - |
+        $E,\ 4C_5,\ 5\sigma_\mathrm{v}$
+      - |
+        $E,\ C_5,\ C_5^2,\ C_5^3,\ C_5^4,\ 5\sigma_\mathrm{v}$
+      - |
+        $E,\ 2C_5,\ 2C_5^2,\ 5\sigma_\mathrm{v}$
+      - |
+        $E,\ 2C_5,\ 2C_5^2,\ 3\sigma_\mathrm{v},\ 2\sigma_\mathrm{d}$
+      - |
+        $E,\ 2C_5,\ 2C_5^2,\ 2C_5^3,\ 5\sigma_\mathrm{v}$
+    value: 3
+  hints:
+    - |
+      仿照讲解里的氨分子和例 1：用镜面反射去:term[共轭]{id="math.abstract-algebra.conjugate"}（conjugate）转动，用转动去共轭镜面反射。各类的操作个数加起来要是 10。
+    - |
+      记$r$为转$72^\circ$，$s$为一个镜面反射。和氨分子一样，镜子里逆时针转成了顺时针转，${srs^{-1}=r^4}$。由此${sr^ks^{-1}=r^{-k}}$，又${sr^{-1}=rs}$，所以${rsr^{-1}=r^2s}$。
+    - |
+      转动：由${sr^ks^{-1}=r^{-k}}$，每个转动都和它的逆同类。设$k$是 1 到 4 之一。$\langle r\rangle$的 5 个元素都和$r^k$可交换，$s$却不行。所以$r^k$的:term[中心化子]{id="math.abstract-algebra.centralizer"}有 5 个元素，它的共轭类有${10\div5=2}$个元素。
+
+      所以四个转动分成两类，依次是表头的$2C_5$、$2C_5^2$：
+      $$
+      \{r,r^4\},\qquad \{r^2,r^3\}.
+      $$
+
+      镜面反射：用$r$接连共轭$s$，每次左边多乘$r^2$：
+      $$
+      s\to r^2s\to r^4s\to rs\to r^3s\to s.
+      $$
+      五个反射在一类，是$5\sigma_\mathrm{v}$。${10=1+2+2+5}$，选 C。
+
+      选项 A 把转$72^\circ$、转$144^\circ$放进了一类，可每个转动所在的类只有 2 个操作。选项 B 漏了镜面反射能把转动反向。
+
+      选项 D 把镜面分成两种。可五元环的边数是奇数，每个镜面都过环上的一个原子和对边的中点，只有一种。选项 E 的个数加起来是 12，$C_5^3$就是反着转$144^\circ$，已经在$2C_5^2$里。
+  solution: |
+    选 C。转$72^\circ$和反着转$72^\circ$是一类。转$144^\circ$和反着转$144^\circ$是另一类。镜面反射只把转动反向，改不了转角，所以转$72^\circ$、转$144^\circ$分在两列。
+
+    五个镜面却只有一种。五元环的边数是奇数，转动能把任何一个镜面转到任何一个上。这和五氟化溴的两种镜面（例 1）不同。
+
+- id: p5
+  tier: hard
+  statement: |
+    设$p$是素数。
+
+    （1）设$G$是:term[群]{id="math.abstract-algebra.group"}（group），:term[商群]{id="math.abstract-algebra.quotient-group"}（quotient group）$G/Z(G)$是:term[循环群]{id="math.abstract-algebra.cyclic-group"}（cyclic group）。证明$G$是:term[阿贝尔群]{id="math.abstract-algebra.abelian-group"}（abelian group）。
+
+    （2）证明有$p^2$个元素的群都是阿贝尔群。
+
+    （3）设$G$有$p^3$个元素，不是阿贝尔群。证明${|Z(G)|=p}$。
+  hints:
+    - |
+      （1）设$aZ(G)$生成$G/Z(G)$。$G$的每个元素能写成什么样子？
+
+      （2）$|Z(G)|$能是哪些数？用（1）排除一种。（3）照（2）的办法，排除$|Z(G)|$的其余取值。
+    - |
+      （1）每个$g$所在的陪集是某个$a^mZ(G)$。所以${g=a^mz}$，$z$在:term[中心]{id="math.abstract-algebra.center"}里。两个这样的元素相乘，能交换次序吗？
+
+      （2）由讲解里$p$群的定理和它的证明，中心的元素个数是$p$的倍数，又整除$p^2$。是$p$时，$G/Z(G)$有$p$个元素。由[素数阶的群那条推论](lesson:math.abstract-algebra.cosets-lagrange#thm-prime-order)，它是循环群。
+    - |
+      （1）由讲解里中心的定理，$Z(G)$正规，$G/Z(G)$是群。设它由$aZ(G)$生成。由商群乘法的规定，${(aZ(G))^m=a^mZ(G)}$。
+
+      任取${g,h\in G}$，它们所在的陪集是$a^mZ(G)$、$a^nZ(G)$。所以${g=a^mz}$，${h=a^nw}$，这里${z,w\in Z(G)}$。$z$、$w$和谁都可交换，所以
+      $$
+      gh=a^mza^nw=a^{m+n}zw,\qquad hg=a^nwa^mz=a^{m+n}wz.
+      $$
+      两者相等，$G$是阿贝尔群。
+
+      （2）设${|G|=p^2}$。由讲解里$p$群的定理，${|Z(G)|>1}$。由:term[拉格朗日定理]{id="math.abstract-algebra.lagrange-theorem"}（Lagrange's theorem），它整除$p^2$。
+
+      它的素因数整除$p^2$，由[欧几里得引理](lesson:math.abstract-algebra.divisibility#thm-euclid-lemma)（Euclid's lemma）只能是$p$，所以可写成$pm$。$m$整除$p$，只能是 1 或$p$。所以${|Z(G)|}$是$p$或$p^2$。
+
+      若${|Z(G)|=p}$，$G/Z(G)$有${p^2\div p=p}$个元素。由素数阶的群那条推论，它是循环群。由（1），$G$是阿贝尔群，于是${Z(G)=G}$，有$p^2$个元素，矛盾。所以${Z(G)=G}$，$G$是阿贝尔群。
+
+      （3）照（2）的办法，中心的元素个数大于 1、整除$p^3$。它只能是$p$、$p^2$、$p^3$之一。
+
+      是$p^3$时$G$是阿贝尔群，矛盾。是$p^2$时，$G/Z(G)$有$p$个元素，是循环群。由（1），$G$也是阿贝尔群，矛盾。
+
+      所以${|Z(G)|=p}$。例 1 的$D_4$正是这样：8 个元素，中心有 2 个。
+  reference: |
+    （1）$Z(G)\normal G$。$G/Z(G)=\langle aZ(G)\rangle$，$g=a^mz$，$h=a^nw$，$z,w\in Z(G)$，$gh=a^{m+n}zw=hg$。
+
+    （2）$|Z(G)|\in\{p,p^2\}$（$p$群中心非平凡，拉格朗日定理）。若为$p$，$|G/Z(G)|=p$，素数阶群循环，由（1）$G$阿贝尔，$Z(G)=G$，矛盾。
+
+    （3）$|Z(G)|\in\{p,p^2,p^3\}$；$p^3$即阿贝尔；$p^2$时$G/Z(G)$阶$p$循环，由（1）阿贝尔，矛盾。故为$p$。例：$D_4$，$Z=\{e,r^2\}$。
+
+- id: p6
+  tier: hard
+  statement: |
+    （1）设$N$是群$G$的:term[正规子群]{id="math.abstract-algebra.normal-subgroup"}（normal subgroup），${x\in N}$。证明$x$的整个:term[共轭类]{id="math.abstract-algebra.conjugacy-class"}（conjugacy class）都在$N$里。由此说明，$N$是若干个共轭类的并。
+
+    （2）由讲解里$S_4$各类的元素个数，说明$S_4$的正规子群只能有 1、4、12 或 24 个元素。
+
+    （3）记
+    $$
+    V=\{e,\ (1\ 2)(3\ 4),\ (1\ 3)(2\ 4),\ (1\ 4)(2\ 3)\}.
+    $$
+    证明$V$是$S_4$的正规子群。
+  hints:
+    - |
+      （1）用正规子群的定义。（2）$N$一定含$e$，再加上几个整类。元素个数还要整除 24。
+
+      （3）先验证$V$是:term[子群]{id="math.abstract-algebra.subgroup"}（subgroup），再看它由哪几个共轭类组成。
+    - |
+      （1）对每个$g$，${gxg^{-1}\in gNg^{-1}}$，而${gNg^{-1}=N}$。（2）各类的元素个数是$1,6,3,8,6$。把$1$加上其余几个数的各种和都列出来。
+
+      （3）算$(1\ 2)(3\ 4)$乘$(1\ 3)(2\ 4)$，先做右边。$V$是$\{e\}$和一整个共轭类的并。
+    - |
+      （1）$N$正规，所以对每个${g\in G}$，都有${gxg^{-1}\in gNg^{-1}=N}$。这就是${\operatorname{Cl}(x)\subseteq N}$。$N$的每个元素都带着自己的整个共轭类，所以$N$是这些共轭类的并。
+
+      （2）$N$含$e$，所以是$\{e\}$加上另外几类。由:term[拉格朗日定理]{id="math.abstract-algebra.lagrange-theorem"}（Lagrange's theorem），元素个数整除 24。$1$加上$6,3,8,6$里任取几个，和可能是
+      $$
+      1,\ 4,\ 7,\ 9,\ 10,\ 12,\ 13,\ 15,\ 16,\ 18,\ 21,\ 24.
+      $$
+      其中整除 24 的只有$1,4,12,24$。
+
+      （3）$V$里不是$e$的三个元素，自乘都是$e$。任两个之积是第三个，例如
+      $$
+      (1\ 2)(3\ 4)\cdot(1\ 3)(2\ 4)=(1\ 4)(2\ 3).
+      $$
+      每个元素又是自己的逆，所以一个元素乘另一个的逆，仍在$V$里。由[子群判别](lesson:math.abstract-algebra.subgroups#thm-subgroup-test)，$V$是子群。
+
+      由$S_n$共轭类的定理，这三个元素正是轮换型为$2,2$的那一整类。所以$V$是共轭类的并，${gVg^{-1}\subseteq V}$。由[正规子群的判别](lesson:math.abstract-algebra.normal-subgroups#thm-normal-criterion)，$V$正规。12 个元素的那个，正是[置换的奇偶性](lesson:math.abstract-algebra.permutation-parity)里的:term[交错群]{id="math.abstract-algebra.alternating-group"}（alternating group）$A_4$，这里不证。
+  reference: |
+    （1）$gxg^{-1}\in gNg^{-1}=N$，故$\operatorname{Cl}(x)\subseteq N$，$N=\bigcup_{x\in N}\operatorname{Cl}(x)$。
+
+    （2）$|N|=1+$（$\{6,3,8,6\}$的子集和），可能值$1,4,7,9,10,12,13,15,16,18,21,24$，整除 24 的只有$1,4,12,24$（脚本逐个核过，四种都确实是正规子群）。
+
+    （3）$V$中非单位元两两之积为第三个、自逆，子群判别；$V=\{e\}\cup$（型$2,2$的类），共轭类之并，$gVg^{-1}\subseteq V$，正规。
+
+- id: p7
+  tier: thinking
+  statement: |
+    20 世纪 30 年代，德军用恩尼格玛（Enigma）密码机加密电报。波兰数学家雷耶夫斯基（Marian Rejewski）和同事破译了它。
+
+    简化地说，他们能从一天截获的电报里，算出 26 个字母的一个:term[置换]{id="math.abstract-algebra.permutation"}（permutation）$X$。它等于$SQS^{-1}$。这里$Q$只由机器里转子（rotor）的排法和位置决定，$S$是当天插线板（plugboard）的接法。
+
+    转子的排法和位置合起来约有十万种，插线板的接法却多得没法一一去试。
+
+    （1）说明不论插线板怎样接，$X$和$Q$的:term[轮换型]{id="math.abstract-algebra.cycle-type"}（cycle type）都相同。他们为转子的每一种排法和位置算出$Q$的轮换型，编成目录。这本目录怎样帮他们绕开插线板？
+
+    （2）设$Q$已经找到，$\pi$是满足${\pi Q\pi^{-1}=X}$的一个置换。记$C(Q)$为$Q$在$S_{26}$里的:term[中心化子]{id="math.abstract-algebra.centralizer"}（centralizer）。证明满足${SQS^{-1}=X}$的置换$S$，恰好组成:term[左陪集]{id="math.abstract-algebra.coset"}（left coset）$\pi C(Q)$。
+
+    （3）机器里有反射器（reflector），它使$Q$里同样长的:term[轮换]{id="math.abstract-algebra.cycle"}（cycle）总是成对出现，这里不证。假如$Q$由两个 13-轮换组成，满足${SQS^{-1}=X}$的$S$有几个？$Q$的幂够不够凑满$C(Q)$？只凭$X$和$Q$，为什么还定不出插线板？
+  hints:
+    - |
+      （1）用讲解里$S_n$共轭类的定理。（2）把${SQS^{-1}=\pi Q\pi^{-1}}$两边都用$\pi^{-1}$去共轭。
+
+      （3）用讲解里共轭类大小的定理，先求$|C(Q)|$。
+    - |
+      （1）拿当天$X$的轮换型去查目录，只要试轮换型相同的那些转子位置。
+
+      （2）得到的是${(\pi^{-1}S)Q(\pi^{-1}S)^{-1}=Q}$。（3）$Q$的共轭类就是轮换型为$13,13$的全部置换。照第 3 题的数法：把 26 个字母填进两个长 13 的圈，同一个置换被填出几次？
+    - |
+      （1）$X$是$Q$的:term[共轭]{id="math.abstract-algebra.conjugate"}（conjugate）。由$S_n$共轭类的定理，两者轮换型相同，和$S$无关。查目录时只看$X$的轮换型，插线板根本不出场。要试的转子位置，从十万种缩到目录里轮换型相同的那一些。
+
+      （2）在${SQS^{-1}=\pi Q\pi^{-1}}$两边左乘$\pi^{-1}$、右乘$\pi$，得到
+      $$
+      (\pi^{-1}S)Q(\pi^{-1}S)^{-1}=Q.
+      $$
+      这就是说$\pi^{-1}S$和$Q$可交换，即${\pi^{-1}S\in C(Q)}$。也就是${S\in\pi C(Q)}$。每一步都能倒推回去，所以这样的$S$恰好组成$\pi C(Q)$。
+
+      （3）把 26 个字母填进两个长 13 的圈，有$26!$种填法。每个 13-轮换有 13 种写法，两个圈又能对调先后，所以同一个置换被填出${13\times13\times2=338}$次。共轭类有${26!\div338}$个元素，由共轭类大小的定理，${|C(Q)|=338}$。由（2），这样的$S$有 338 个。
+
+      $Q$的阶是 13，它的幂只有 13 个，凑不满$C(Q)$。两个圈各自转几格有${13\times13}$种，再加上把两圈对调，才凑够 338 个。
+
+      所以$X$和$Q$只把插线板缩到 338 种可能。真的那一种，还要靠别的线索去挑，例如插线板只是对调字母，自乘一定是$e$。
+  reference: |
+    （1）$X=SQS^{-1}$与$Q$共轭，轮换型相同（$S_n$共轭类的定理），与$S$无关；按轮换型查目录，只试轮换型相同的转子位置。
+
+    （2）$SQS^{-1}=\pi Q\pi^{-1}\iff(\pi^{-1}S)Q(\pi^{-1}S)^{-1}=Q\iff\pi^{-1}S\in C(Q)\iff S\in\pi C(Q)$。
+
+    （3）反射器使每个位置上的置换是无不动点的对合，$Q$是两个这样的对合之积，轮换成对等长（雷耶夫斯基用过的事实，这里不证）。型$13,13$：$|\operatorname{Cl}(Q)|=26!/338$，$|C(Q)|=338=13\cdot13\cdot2$，$\langle Q\rangle$只有 13 个元素，$C(Q)=(\langle c_1\rangle\times\langle c_2\rangle)\rtimes$（对调两圈）。$S$有 338 个候选，需别的约束（$S$为对合等）。史实只取稳妥部分：雷耶夫斯基利用插线板只把置换换成共轭、轮换型不变，编了按轮换型查转子位置的目录。
+
+- id: p8
+  tier: thinking
+  statement: |
+    [群作用、轨道与稳定子](lesson:math.abstract-algebra.group-actions)例 1 按转轴，把立方体（骰子）的 24 个旋转分成了四种：
+
+    - 不转：1 个。
+    - 绕过两个面心的轴：9 个。
+    - 绕过两个顶点的轴：8 个。
+    - 绕过两条棱中点的轴：6 个。
+
+    把立方体的中心放在原点，三条过面心的轴取作$x$、$y$、$z$轴。转角都从轴的正方向往原点看，按逆时针量。下面说的:term[共轭]{id="math.abstract-algebra.conjugate"}（conjugate），都在立方体的旋转组成的群里。记$a$为绕$z$轴转$90^\circ$。
+
+    （1）$a$和绕$x$轴转$90^\circ$的旋转共轭吗？找出一个旋转，把$a$共轭成它。
+
+    （2）$a$和绕$z$轴转$270^\circ$的旋转共轭吗？和转$180^\circ$的呢？
+
+    （3）按转轴分的四种，是不是就是:term[共轭类]{id="math.abstract-algebra.conjugacy-class"}（conjugacy class）？写出这个群的:term[类方程]{id="math.abstract-algebra.class-equation"}（class equation）。化学家说两个转动是「同一种」，指的是哪一种分法？
+  hints:
+    - |
+      照讲解里的氨分子想：$gag^{-1}$是先用$g^{-1}$挪过去，做$a$，再挪回来。所以$gag^{-1}$绕的是$g$把$a$的转轴送到的那条轴，转同样大的角。方向要看$g$把转轴的正方向送到了哪一头。
+
+      （2）共轭的两个元素，:term[阶]{id="math.abstract-algebra.element-order"}（order of an element）一样吗？
+    - |
+      （1）试试绕$(1,1,1)$方向的体对角线（body diagonal）转$120^\circ$。它把三条坐标轴轮流换位，$z$轴转到了哪里？
+
+      （2）绕$x$轴转$180^\circ$，$z$轴的正方向转到了哪一头？又有${(gag^{-1})^k=ga^kg^{-1}}$。（3）绕体对角线转$120^\circ$和转$240^\circ$，能不能用一个把这条对角线两头对调的旋转连起来？
+    - |
+      （1）共轭。记$g$为绕$(1,1,1)$方向的体对角线转$120^\circ$。它把三条坐标轴轮流换位，$z$轴的正方向转到了$x$轴的正方向。
+
+      $gag^{-1}$不动$x$轴上的点。这些点先被$g^{-1}$送到$z$轴上，转的时候不动，再被$g$送回来。所以$gag^{-1}$绕$x$轴转，转角也是$90^\circ$，方向随着正方向一起送了过去。
+
+      （2）记$h$为绕$x$轴转$180^\circ$。它把$z$轴的正方向转到负方向。$hah^{-1}$仍绕$z$轴转$90^\circ$。可是从正方向看，它是顺时针转的，也就是转$270^\circ$。
+
+      所以$a$和转$270^\circ$的旋转共轭。共轭的元素阶相同：${(gag^{-1})^k=ga^kg^{-1}}$，它是$e$当且仅当${a^k=e}$。转$90^\circ$的阶是 4，转$180^\circ$的阶是 2，所以两者不共轭。
+
+      （3）不是。照（1）（2）的办法，三条面心轴能互相转到，正负方向也能对调。所以转$90^\circ$、$270^\circ$的 6 个在一类，转$180^\circ$的 3 个在另一类，面心轴的 9 个分成了两类。
+
+      顶点轴的 8 个是一类。四条体对角线能互相转到。绕$(1,-1,0)$方向过棱中点的轴转$180^\circ$，又能把$(1,1,1)$方向的对角线两头对调。
+
+      由[群作用、轨道与稳定子](lesson:math.abstract-algebra.group-actions)例 1，12 条棱能互相转到。所以 6 条棱中点轴也能互相转到，这 6 个转$180^\circ$是一类。可旋转把面心送到面心、棱中点送到棱中点，绕面心轴的转动共轭以后还绕面心轴转。所以同样转$180^\circ$，面心轴的 3 个和棱中点轴的 6 个不同类。
+
+      类方程是
+      $$
+      24=1+3+6+6+8.
+      $$
+
+      化学里立方体的旋转组成的点群（point group）记作$O$，特征标表的表头列的正是这五类。所以「同一种」指共轭类：转$90^\circ$要做 4 次才回原样，转$180^\circ$做 2 次就回，不是同一种转动。
+
+      它和讲解里$S_4$的类方程一样，这不是巧合。立方体的旋转挪动 4 条体对角线，这个群和$S_4$:term[同构]{id="math.abstract-algebra.isomorphism"}（isomorphism），这里不证。
+  reference: |
+    （1）$g$：绕$(1,1,1)$转$120^\circ$，$e_x\to e_y\to e_z\to e_x$，$gR_z(90^\circ)g^{-1}=R_{ge_z}(90^\circ)=R_x(90^\circ)$（矩阵核过）。
+
+    （2）$h=R_x(180^\circ)$，$he_z=-e_z$，$hR_z(90^\circ)h^{-1}=R_{-z}(90^\circ)=R_z(270^\circ)$（矩阵核过）。共轭保持阶，$4\ne2$。
+
+    （3）24 个带号置换矩阵逐个共轭核过：类为$1$（恒等）、$3$（面心轴$180^\circ$）、$6$（面心轴$\pm90^\circ$）、$8$（顶点轴）、$6$（棱轴），$24=1+3+6+6+8$；与$S_4$的$1+3+6+6+8$一致（作用在 4 条体对角线上，$\cong S_4$）。点群$O$的表头$E$、$6C_4$、$3C_2$、$8C_3$、$6C_2'$。

@@ -479,3 +479,66 @@ glossary:
       $S_n$里全体偶置换组成的子群，记作$A_n$；$n\ge2$时它有$\frac{n!}2$个元素，是$S_n$的一半。
     definedIn: math.abstract-algebra.permutation-parity
     anchor: def-alternating-group
+  - id: math.abstract-algebra.conjugacy-class
+    zh: |
+      共轭类
+    en: |
+      conjugacy class
+    brief: |
+      群$G$里，$x$的全部共轭$gxg^{-1}$（$g$取遍$G$）组成的集合，记作$\operatorname{Cl}(x)$；它是共轭作用的轨道，各类组成$G$的划分。
+    definedIn: math.abstract-algebra.class-equation
+    anchor: def-conjugacy-class
+  - id: math.abstract-algebra.centralizer
+    zh: |
+      中心化子
+    en: |
+      centralizer
+    brief: |
+      群$G$里和$x$可交换的元素组成的子群$C_G(x)=\{g\in G:gx=xg\}$；$x$的共轭类的元素个数是指数$[G:C_G(x)]$。
+    definedIn: math.abstract-algebra.class-equation
+    anchor: def-centralizer
+  - id: math.abstract-algebra.center
+    zh: |
+      群的中心
+    en: |
+      center of a group
+    brief: |
+      和群$G$的每个元素都可交换的元素组成的集合，记作$Z(G)$；它是正规子群，正好由自成一个共轭类的元素组成。
+    definedIn: math.abstract-algebra.class-equation
+    anchor: def-center
+  - id: math.abstract-algebra.class-equation
+    zh: |
+      类方程
+    en: |
+      class equation
+    brief: |
+      有限群$G$里，$|G|=|Z(G)|+\sum[G:C_G(x_i)]$，$x_i$取自元素多于一个的各共轭类，每类取一个；每个指数都大于$1$、整除$|G|$。
+    definedIn: math.abstract-algebra.class-equation
+    anchor: thm-class-equation
+  - id: math.abstract-algebra.p-group
+    zh: |
+      $p$群
+    en: |
+      $p$-group
+    brief: |
+      设$p$是素数，元素个数是$p^k$（$k$是正整数）的有限群叫作$p$群；它的中心不只有单位元。
+    definedIn: math.abstract-algebra.class-equation
+    anchor: def-p-group
+  - id: math.abstract-algebra.circle-group
+    zh: |
+      圆周群
+    en: |
+      circle group
+    brief: |
+      模为$1$的全体复数${S^1=\{z\in\C:|z|=1\}}$在复数乘法下组成的群，相乘就是转角相加；它同构于$\R/\Z$。
+    definedIn: math.abstract-algebra.isomorphism-theorems
+    anchor: def-circle-group
+  - id: math.abstract-algebra.first-isomorphism-theorem
+    zh: |
+      同态基本定理
+    en: |
+      fundamental homomorphism theorem
+    brief: |
+      群同态$\varphi:G\to H$的核$K$正规，${aK\mapsto\varphi(a)}$是良定义的、$G/K$到像$\im\varphi$的同构。也叫第一同构定理。
+    definedIn: math.abstract-algebra.isomorphism-theorems
+    anchor: thm-first-isomorphism
