@@ -21,6 +21,8 @@ macros:
     \operatorname{ord}
   \im: |
     \operatorname{im}
+  \sgn: |
+    \operatorname{sgn}
 glossary:
   - id: math.abstract-algebra.gcd
     zh: |
@@ -358,3 +360,122 @@ glossary:
       置换写成不相交的轮换之积时，各轮换的长度（每个不动的元素记一个$1$）从大到小排成的一列数。
     definedIn: math.abstract-algebra.symmetric-groups
     anchor: def-cycle-type
+  - id: math.abstract-algebra.group-action
+    zh: |
+      群作用
+    en: |
+      group action
+    brief: |
+      群$G$在集合$X$上的作用把$(g,x)$送到$g\cdot x\in X$，满足$e\cdot x=x$和$g\cdot(h\cdot x)=(gh)\cdot x$，如立方体的旋转挪动它的面。
+    definedIn: math.abstract-algebra.group-actions
+    anchor: def-group-action
+  - id: math.abstract-algebra.orbit
+    zh: |
+      轨道
+    en: |
+      orbit
+    brief: |
+      群$G$作用在$X$上时，$x$的轨道是$G\cdot x=\{g\cdot x:g\in G\}$，即$x$能被挪到的点；各条轨道组成$X$的划分。
+    definedIn: math.abstract-algebra.group-actions
+    anchor: def-orbit
+  - id: math.abstract-algebra.stabilizer
+    zh: |
+      稳定子
+    en: |
+      stabilizer
+    brief: |
+      群$G$作用在$X$上时，$x$的稳定子是$G_x=\{g\in G:g\cdot x=x\}$，即不挪动$x$的元素；它是$G$的子群。
+    definedIn: math.abstract-algebra.group-actions
+    anchor: def-stabilizer
+  - id: math.abstract-algebra.orbit-stabilizer-theorem
+    zh: |
+      轨道-稳定子定理
+    en: |
+      orbit-stabilizer theorem
+    brief: |
+      群$G$作用在$X$上时，$x$的轨道与稳定子$G_x$的左陪集一一对应；$G$有限时$|G|=|G\cdot x|\cdot|G_x|$。
+    definedIn: math.abstract-algebra.group-actions
+    anchor: thm-orbit-stabilizer
+  - id: math.abstract-algebra.conjugate
+    zh: |
+      共轭
+    en: |
+      conjugate
+    brief: |
+      群$G$里，$gxg^{-1}$叫作元素$x$的共轭；子群$H$的共轭是$gHg^{-1}=\{ghg^{-1}:h\in H\}$，这里$g\in G$。
+    definedIn: math.abstract-algebra.normal-subgroups
+    anchor: def-conjugate
+  - id: math.abstract-algebra.normal-subgroup
+    zh: |
+      正规子群
+    en: |
+      normal subgroup
+    brief: |
+      群$G$的子群$N$，对每个$g\in G$都有$gNg^{-1}=N$，记作$N\normal G$；等价于每个左陪集$gN$都等于右陪集$Ng$。
+    definedIn: math.abstract-algebra.normal-subgroups
+    anchor: def-normal-subgroup
+  - id: math.abstract-algebra.quotient-group
+    zh: |
+      商群
+    en: |
+      quotient group
+    brief: |
+      $N$是$G$的正规子群时，$N$的全部左陪集按$(aN)(bN)=abN$相乘组成的群，记作$G/N$，有$[G:N]$个元素。
+    definedIn: math.abstract-algebra.normal-subgroups
+    anchor: def-quotient-group
+  - id: math.abstract-algebra.natural-homomorphism
+    zh: |
+      自然同态
+    en: |
+      natural homomorphism
+    brief: |
+      $N$是$G$的正规子群时，把每个元素送到它所在陪集的同态$G\to G/N$，$a\mapsto aN$，常记作$q$；它的核是$N$。
+    definedIn: math.abstract-algebra.normal-subgroups
+    anchor: def-natural-homomorphism
+  - id: math.abstract-algebra.transposition
+    zh: |
+      对换
+    en: |
+      transposition
+    brief: |
+      长度为$2$的轮换$(a\ b)$：对调$a$、$b$，其余元素不动。有限集合的每个置换都能写成对换之积。
+    definedIn: math.abstract-algebra.permutation-parity
+    anchor: def-transposition
+  - id: math.abstract-algebra.even-permutation
+    zh: |
+      偶置换
+    en: |
+      even permutation
+    brief: |
+      能写成偶数个对换之积的置换，如$e$和$3$-轮换。同一个置换不论怎样写成对换之积，个数的奇偶都一样。
+    definedIn: math.abstract-algebra.permutation-parity
+    anchor: def-parity
+  - id: math.abstract-algebra.odd-permutation
+    zh: |
+      奇置换
+    en: |
+      odd permutation
+    brief: |
+      能写成奇数个对换之积的置换，如对换本身。写成对换之积时个数的奇偶由置换定死，所以不会既奇又偶。
+    definedIn: math.abstract-algebra.permutation-parity
+    anchor: def-parity
+  - id: math.abstract-algebra.sign
+    zh: |
+      置换的符号
+    en: |
+      sign of a permutation
+    abbr: |
+      sgn
+    brief: |
+      偶置换的符号是$1$，奇置换的是$-1$，记作$\sgn\sigma$；对$S_n$的任意$\sigma$、$\tau$，$\sgn(\sigma\tau)=\sgn\sigma\cdot\sgn\tau$。
+    definedIn: math.abstract-algebra.permutation-parity
+    anchor: def-sign
+  - id: math.abstract-algebra.alternating-group
+    zh: |
+      交错群
+    en: |
+      alternating group
+    brief: |
+      $S_n$里全体偶置换组成的子群，记作$A_n$；$n\ge2$时它有$\frac{n!}2$个元素，是$S_n$的一半。
+    definedIn: math.abstract-algebra.permutation-parity
+    anchor: def-alternating-group
