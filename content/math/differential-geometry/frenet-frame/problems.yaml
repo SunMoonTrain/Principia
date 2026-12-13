@@ -1,0 +1,324 @@
+- id: p1
+  tier: easy
+  statement: |
+    沿旋转楼梯的扶手往上走和往下走，走的是同一条曲线，只是方向相反。设扶手以弧长$s$为参数，处处${\kappa>0}$。改用反向的弧长${\tilde s=-s}$以后，在同一点上，下面哪些说法对？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        主法向量（principal normal）$\vb N$变成$-\vb N$
+      - |
+        单位切向量（unit tangent vector）$\vb T$变成$-\vb T$
+      - |
+        挠率（torsion）$\tau$变成$-\tau$
+      - |
+        密切平面（osculating plane）不变
+      - |
+        副法向量（binormal vector）$\vb B$变成$-\vb B$
+    value: [2, 4, 5]
+  hints:
+    - |
+      设${\tilde{\vb r}(\tilde s)=\vb r(-\tilde s)}$。按定义，依次求新的切向量、主法向量、副法向量和挠率。
+    - |
+      由链式法则（chain rule），新的单位切向量是$-\vb T$。再对$\tilde s$求一次导，两个负号抵消。副法向量用叉积的定义算。
+    - |
+      新的单位切向量是$-\vb T$，选项 B 对。再求一次导，两个负号抵消，${\tilde{\vb T}'(\tilde s)=\vb T'(s)}$。所以曲率不变，主法向量还是$\vb N$，选项 A 错。
+
+      新的副法向量是${(-\vb T)\times\vb N=-\vb B}$，选项 E 对。再对$\tilde s$求导，两个负号又抵消，它的导数仍是$-\tau\vb N$。和挠率的定义比，新的挠率还是$\tau$，选项 C 错。
+
+      密切平面和$\vb T$、$\vb N$都平行，$\vb T$只是反了向，所以平面不变，选项 D 对。所以选 B、D、E。
+
+      扶手是右手螺旋还是左手螺旋，和往上走、往下走无关。
+  solution: |
+    设${\tilde{\vb r}(\tilde s)=\vb r(-\tilde s)}$。新的单位切向量是$-\vb T$，再求一次导，两个负号抵消。所以曲率、主法向量都不变，选项 B 对、A 错。
+
+    新的副法向量是${(-\vb T)\times\vb N=-\vb B}$，选项 E 对。它对$\tilde s$的导数仍是$-\tau\vb N$，所以挠率不变，选项 C 错。密切平面和$\vb T$、$\vb N$都平行，不变，选项 D 对。
+
+    所以选 B、D、E。楼梯是右手螺旋还是左手螺旋，和往哪边走无关。
+
+- id: p2
+  tier: easy
+  statement: |
+    求曲线${\vb r(t)=(t,\ t^2,\ t^3)}$在${t=0}$处的挠率。
+  answer:
+    type: number
+    value: 3
+    exact: true
+  hints:
+    - |
+      $t$不是弧长，用一般参数下的挠率公式。要求到三阶导数。
+    - |
+      在${t=0}$处，三阶导数依次是
+
+      $$
+      \vb r'=(1,0,0),\qquad\vb r''=(0,2,0),\qquad\vb r'''=(0,0,6).
+      $$
+    - |
+      ${\vb r'\times\vb r''=(0,0,2)}$，长度的平方是$4$。混合积是${(0,0,2)\cdot(0,0,6)=12}$，所以挠率是${\frac{12}4=3}$。
+
+      在原点，曲线贴着$xy$平面弯，$t^3$这一项让它离开这个平面。挠率是正的，往前走时，它翘向$z$轴的正方向。填$3$。
+  solution: |
+    在${t=0}$处，${\vb r'=(1,0,0)}$，${\vb r''=(0,2,0)}$。又${\vb r'''=(0,0,6)}$。
+
+    ${\vb r'\times\vb r''=(0,0,2)}$，长度的平方是$4$。混合积是$12$，所以挠率是${\frac{12}4=3}$。
+
+    在原点，曲线贴着$xy$平面弯，$t^3$这一项让它离开这个平面。往前走时，它翘向$z$轴的正方向。
+
+- id: p3
+  tier: medium
+  statement: |
+    把铁丝按右手螺旋的方向绕在圆棒上，铁丝的中线是半径$1\,\mathrm{cm}$的螺旋线。螺距，也就是绕一圈升高的距离，可以随意选。绕得很密，铁丝像一摞圆。拉得很开，又像一根直线。
+
+    螺距取多少时，中线的挠率最大？依次填螺距（厘米，保留两位小数）和最大的挠率（单位$\mathrm{cm^{-1}}$）。
+  answer:
+    type: tuple
+    value: [2*pi, 1/2]
+  tolerance: { abs: 6.0e-3 }
+  hints:
+    - |
+      由例 1，半径$a$、螺距$2\pi b$的右手螺旋线，挠率是$\frac b{a^2+b^2}$。这里${a=1}$，把挠率看成$b$的函数。
+    - |
+      求${f(b)=\frac b{1+b^2}}$在${b>0}$上的最大值。求导，看导数在哪里变号。
+    - |
+      求导得
+
+      $$
+      f'(b)=\frac{1-b^2}{(1+b^2)^2}.
+      $$
+
+      它在${0<b<1}$时为正，${b>1}$时为负。所以${b=1}$时挠率最大，是$\frac12\,\mathrm{cm^{-1}}$。螺距是${2\pi\approx6.28}$厘米。
+
+      这时铁丝和棒的轴成$45^\circ$角。绕得再密，它越来越像平放的圆。拉得再开，它越来越像直线。两头都不怎么扭，最扭的在中间。
+
+      填$(6.28,\ 0.5)$。
+  solution: |
+    由例 1，半径$1$、螺距$2\pi b$的右手螺旋线，挠率是${f(b)=\frac b{1+b^2}}$。求导得${f'(b)=\frac{1-b^2}{(1+b^2)^2}}$。
+
+    $f'$在${0<b<1}$时为正，${b>1}$时为负。所以${b=1}$时挠率最大，是$\frac12\,\mathrm{cm^{-1}}$。螺距是${2\pi\approx6.28}$厘米。
+
+    绕得太密像平放的圆，拉得太开像直线，两头都不怎么扭。最扭的在中间，铁丝和轴成$45^\circ$角。
+
+- id: p4
+  tier: medium
+  statement: |
+    曲线${\vb r(t)=(e^t\cos t,\ e^t\sin t,\ e^t)}$绕着圆锥面${z=\sqrt{x^2+y^2}}$盘旋上升，越绕越大。求它在${t=\ln2}$处的挠率，保留三位小数。
+  answer:
+    type: number
+    value: 1/6
+  tolerance: { abs: 6.0e-4 }
+  hints:
+    - |
+      用一般参数下的挠率公式，先求三阶导数。每一阶都带着因子$e^t$，可以提出来。
+    - |
+      逐阶求导得
+
+      $$
+      \begin{aligned}
+      \vb r'&=e^t(\cos t-\sin t,\ \sin t+\cos t,\ 1),\\
+      \vb r''&=e^t(-2\sin t,\ 2\cos t,\ 1),\\
+      \vb r'''&=e^t(-2\sin t-2\cos t,\ 2\cos t-2\sin t,\ 1).
+      \end{aligned}
+      $$
+    - |
+      叉积是
+
+      $$
+      \vb r'\times\vb r''=e^{2t}(\sin t-\cos t,\ -\sin t-\cos t,\ 2),
+      $$
+
+      长度的平方是$6e^{4t}$。它和$\vb r'''$作点积，前两项之和是$0$，只剩第三项$2e^{3t}$。所以挠率是${\frac{2e^{3t}}{6e^{4t}}=\frac13e^{-t}}$。
+
+      在${t=\ln2}$处，挠率是${\frac16\approx0.167}$。曲线每绕一圈，尺寸放大到原来的$e^{2\pi}$倍。挠率按$e^{-t}$变小：放大了的曲线，扭得也缓了。填$0.167$。
+  solution: |
+    三阶导数都带因子$e^t$。算得${\vb r'\times\vb r''=e^{2t}(\sin t-\cos t,\ -\sin t-\cos t,\ 2)}$，长度的平方是$6e^{4t}$。
+
+    混合积化简后是$2e^{3t}$。所以挠率是$\frac13e^{-t}$，在${t=\ln2}$处是${\frac16\approx0.167}$。
+
+    曲线越绕越大，挠率按$e^{-t}$变小：放大了的曲线，扭得也缓了。
+
+- id: p5
+  tier: hard
+  statement: |
+    把讲解里的两条定理证完整。
+
+    （1）设$\vb r(t)$是正则曲线（regular curve），${v=|\vb r'(t)|}$。证明在${\kappa>0}$的点，
+
+    $$
+    \tau=\frac{(\vb r'\times\vb r'')\cdot\vb r'''}{|\vb r'\times\vb r''|^2}.
+    $$
+
+    （2）讲解里平面曲线的那条定理，只证了一个方向。设以弧长为参数的正则曲线$\vb r(s)$处处${\kappa>0}$，整条落在一个平面里。证明它的挠率处处为$0$。
+  hints:
+    - |
+      （1）由[曲线的曲率](lesson:math.differential-geometry.curvature#thm-curvature-formula)里的定理，${\vb r''=v'\vb T+\kappa v^2\vb N}$。再求一次导，只要$\vb r'''$沿$\vb B$的分量。
+
+      （2）设平面过点$\vb p$，单位法向量是$\vb n$。对${(\vb r-\vb p)\cdot\vb n=0}$求两次导。
+    - |
+      （1）先证${\vb r'\times\vb r''=\kappa v^3\vb B}$。对$\vb N$求导要用弗雷内公式（Frenet formulas）的中间一条，并乘上$v$。
+
+      （2）求两次导以后，$\vb n$和$\vb T$、$\vb N$都垂直。所以$\vb B$只能是$\vb n$或$-\vb n$。
+    - |
+      （1）${\vb r'=v\vb T}$，和${\vb r''=v'\vb T+\kappa v^2\vb N}$作叉积。${\vb T\times\vb T=\vb 0}$，${\vb T\times\vb N=\vb B}$，所以${\vb r'\times\vb r''=\kappa v^3\vb B}$。它的长度的平方是$\kappa^2v^6$。
+
+      再对$t$求导。由链式法则（chain rule），${\frac{\dd\vb N}{\dd t}=v\,\vb N'(s)}$。$\vb r''$里只有$\kappa v^2\vb N$这一项求导会出现$\vb B$：
+
+      $$
+      \frac{\dd}{\dd t}\bigl(\kappa v^2\vb N\bigr)=(\kappa v^2)'\vb N+\kappa v^3(-\kappa\vb T+\tau\vb B).
+      $$
+
+      所以$\vb r'''$沿$\vb B$的分量是$\kappa\tau v^3$。于是${(\vb r'\times\vb r'')\cdot\vb r'''=\kappa^2\tau v^6}$。$\kappa$、$v$都不为零，除以$\kappa^2v^6$就得到要证的式子。
+
+      （2）设平面过点$\vb p$，单位法向量是$\vb n$，则${(\vb r(s)-\vb p)\cdot\vb n=0}$。求一次导，得${\vb T\cdot\vb n=0}$。再求一次，得${\kappa\vb N\cdot\vb n=0}$。因为${\kappa>0}$，所以${\vb N\cdot\vb n=0}$。
+
+      $\vb B$和$\vb T$、$\vb N$都垂直，又是单位向量。所以它只能是$\vb n$或$-\vb n$。假如两个都取到，${\vb B\cdot\vb n}$就要从$1$连续地变到$-1$。由介值定理（intermediate value theorem），中间会取到$0$，不可能。
+
+      所以$\vb B$是常向量，${\vb B'=\vb 0}$，挠率处处为$0$。这里两处用到了${\kappa>0}$：除掉$\kappa$，以及$\vb B$处处有定义、连续。
+  reference: |
+    （1）$\vb r'=v\vb T$，$\vb r''=v'\vb T+\kappa v^2\vb N$，$\vb r'\times\vb r''=\kappa v^3\vb B$；$\vb r'''$的$\vb B$分量只来自$\kappa v^2\frac{\dd\vb N}{\dd t}=\kappa v^3\vb N'(s)$，为$\kappa\tau v^3$。混合积$\kappa^2\tau v^6$，除以$|\vb r'\times\vb r''|^2=\kappa^2v^6$。
+
+    （2）$(\vb r-\vb p)\cdot\vb n=0$求导两次：$\vb T\cdot\vb n=0$、$\kappa\vb N\cdot\vb n=0$，$\kappa>0$得$\vb N\perp\vb n$，故$\vb B=\pm\vb n$；$\vb B$连续，由介值定理恒为其一，$\vb B'=\vb 0$，$\tau=0$。
+
+- id: p6
+  tier: hard
+  statement: |
+    设以弧长为参数的曲线处处${\kappa>0}$。令${\boldsymbol\omega=\tau\vb T+\kappa\vb B}$，它叫作达布向量（Darboux vector）。
+
+    （1）证明${\vb T'=\boldsymbol\omega\times\vb T}$，${\vb N'=\boldsymbol\omega\times\vb N}$，${\vb B'=\boldsymbol\omega\times\vb B}$。
+
+    （2）以角速度矢量（angular velocity vector）$\boldsymbol\omega$转动的刚体，固定在上面的向量$\vb u$满足${\vb u'=\boldsymbol\omega\times\vb u}$。这是力学里的事实，这里当已知。由第（1）问，弗雷内标架（Frenet frame）怎样运动？每走单位长度，转得有多快？
+
+    （3）求例 1 螺旋线的$\boldsymbol\omega$。它为什么指向螺旋线的轴？
+  hints:
+    - |
+      （1）把$\boldsymbol\omega$代进去，用叉积的分配律展开，再和弗雷内公式比。要用到$\vb T$、$\vb N$、$\vb B$两两的叉积。（2）比较第（1）问和题干里的式子。（3）把例 1 算出的$\vb T$、$\vb B$代进去。
+    - |
+      （1）标架的三个向量两两垂直，次序符合右手定则（right-hand rule）。它们的叉积，像坐标轴的单位向量那样轮换：
+
+      $$
+      \vb T\times\vb N=\vb B,\qquad\vb N\times\vb B=\vb T,\qquad\vb B\times\vb T=\vb N.
+      $$
+
+      交换次序要变号。（2）$\vb T$、$\vb B$互相垂直，$|\boldsymbol\omega|$可以用勾股定理算。（3）例 1 里，${\tau=\frac b{c^2}}$，${\kappa=\frac a{c^2}}$。
+    - |
+      （1）三条依次是：
+
+      $$
+      \begin{aligned}
+      \boldsymbol\omega\times\vb T&=\tau\vb T\times\vb T+\kappa\vb B\times\vb T=\kappa\vb N,\\
+      \boldsymbol\omega\times\vb N&=\tau\vb T\times\vb N+\kappa\vb B\times\vb N=\tau\vb B-\kappa\vb T,\\
+      \boldsymbol\omega\times\vb B&=\tau\vb T\times\vb B+\kappa\vb B\times\vb B=-\tau\vb N.
+      \end{aligned}
+      $$
+
+      由弗雷内公式，它们正是$\vb T'$、$\vb N'$、$\vb B'$。
+
+      （2）标架的三个向量都满足${\vb u'=\boldsymbol\omega\times\vb u}$。所以弗雷内标架像一个刚体那样只转、不变形，角速度矢量就是$\boldsymbol\omega$。曲率让它绕$\vb B$转，挠率让它绕$\vb T$转，合起来绕$\boldsymbol\omega$转。$\vb T$、$\vb B$是互相垂直的单位向量，每走单位长度转过的弧度是${|\boldsymbol\omega|=\sqrt{\kappa^2+\tau^2}}$。
+
+      （3）记${c=\sqrt{a^2+b^2}}$，例 1 算出
+
+      $$
+      \vb T=\frac1c(-a\sin t,\ a\cos t,\ b),\qquad\vb B=\frac1c(b\sin t,\ -b\cos t,\ a).
+      $$
+
+      $\tau\vb T$、$\kappa\vb B$的前两个分量正好抵消。第三个分量是${\frac{b^2+a^2}{c^3}=\frac1c}$，所以${\boldsymbol\omega=\bigl(0,\ 0,\ \frac1c\bigr)}$，沿着螺旋线的轴。
+
+      螺旋线绕轴转一个角、同时往上挪一段，就和自己重合。标架跟着曲线走，所以只绕轴的方向转。绕一圈的弧长是$2\pi c$，标架正好转回原样、转过$2\pi$，转速是$\frac1c$。
+  reference: |
+    （1）用$\vb T\times\vb N=\vb B$、$\vb N\times\vb B=\vb T$、$\vb B\times\vb T=\vb N$：$\boldsymbol\omega\times\vb T=\kappa\vb N$，$\boldsymbol\omega\times\vb N=\tau\vb B-\kappa\vb T$，$\boldsymbol\omega\times\vb B=-\tau\vb N$，与弗雷内公式一致。
+
+    （2）标架以角速度$\boldsymbol\omega$作刚体转动，$|\boldsymbol\omega|=\sqrt{\kappa^2+\tau^2}$。
+
+    （3）螺旋线：$\boldsymbol\omega=\frac1{c^3}\bigl(b(-a\sin t,a\cos t,b)+a(b\sin t,-b\cos t,a)\bigr)=(0,0,\frac1c)$，沿轴；螺旋运动使曲线自身重合，一圈弧长$2\pi c$转$2\pi$。
+
+- id: p7
+  tier: thinking
+  statement: |
+    公路上的 S 形弯先往右拐、再往左拐。曲率连续地变化时，中间有一点曲率是$0$。水管工有时把管子先在水平面里弯一下，再在竖直面里弯一下，两次弯之间几乎是直的。
+
+    （1）设 S 形弯是平面曲线${y=x^3}$，沿$x$增大的方向走。原点两侧的主法向量$\vb N$各指向曲线的哪一侧？副法向量$\vb B$呢？弗雷内标架经过原点时怎样变？
+
+    （2）水管的中线要用[正则曲线与弧长参数](lesson:math.differential-geometry.regular-curves)第 7 题的函数$\beta$。${t\ne0}$时${\beta(t)=e^{-1/t^2}}$，又${\beta(0)=0}$。已知$\beta$的各阶导数都连续，在$0$处都是$0$。另知${0<|t|<\frac12}$时${\beta''(t)>0}$。
+
+    中线取成
+
+    $$
+    \vb r(t)=\begin{cases}\bigl(t,\ \beta(t),\ 0\bigr),&-\frac12<t\le0,\\[2pt]\bigl(t,\ 0,\ \beta(t)\bigr),&0<t<\frac12.\end{cases}
+    $$
+
+    它是正则曲线吗？哪些点${\kappa>0}$？那些点的挠率是多少？整条中线落在一个平面里吗？
+
+    （3）这和讲解里平面曲线的那条定理矛盾吗？曲线论基本定理为什么也要${\kappa>0}$？
+  hints:
+    - |
+      （1）用有向曲率（signed curvature）看左拐、右拐，再看$\vb N$在哪一侧。（2）每一段都在一个坐标平面里。在原点，各阶导数从两边看都是$0$。（3）定理的证明里，哪一步要用到$\vb B$处处有定义、连续？
+    - |
+      （1）${y''=6x}$，${x<0}$时右拐，${x>0}$时左拐。$\vb B$等于${\vb T\times\vb N}$，只能是$\pm\vb e_3$。
+
+      （2）中线的第一个分量是$t$，速度不为零。每一段的曲率，就是这一段当平面曲线看的曲率。
+
+      （3）拿第（2）问的中线，和整条在$xy$平面里的${\bigl(t,\ \beta(t),\ 0\bigr)}$比一比。
+    - |
+      （1）${y''=6x}$。${x<0}$时${y''<0}$，曲线右拐，$\vb N$指向曲线下方。${x>0}$时左拐，$\vb N$指向上方。
+
+      $\vb T$、$\vb N$都在$xy$平面里，副法向量和它垂直。所以${x<0}$时${\vb B=-\vb e_3}$。${x>0}$时${\vb B=\vb e_3}$。过原点时$\vb T$连续，$\vb N$、$\vb B$却一下子翻了过来。
+
+      曲线又平又光滑，跳的是标架，不是曲线。有向曲率${k=\frac{6x}{(1+9x^4)^{3/2}}}$倒是连续地由负变正。
+
+      （2）$\vb r'$的第一个分量恒为$1$，速度不为零。在原点，按那道题第（1）问的道理，两段的各阶导数都趋于$\vb 0$、拼得上。所以各阶导数都连续，它是正则曲线。
+
+      左段在$xy$平面里，是${y=\beta(x)}$的图像。由${\beta''>0}$，那里${\kappa>0}$。右段同理，在$xz$平面里。原点处${\vb r''=\vb 0}$，${\kappa=0}$。
+
+      左段的$\vb B$是$\pm\vb e_3$之一，不变，挠率是$0$。右段的$\vb B$是$\pm\vb e_2$之一，挠率也是$0$。所以挠率能定义的地方，处处是$0$。
+
+      左段不是直线，含着它的平面只能是$xy$平面。右段的点${z=\beta(t)>0}$，不在这个平面里。所以整条中线不在一个平面里。
+
+      （3）不矛盾。那条定理要求处处${\kappa>0}$，这里原点处${\kappa=0}$。证明靠的是$\vb B$在整条曲线上有定义、连续，才推出它是常向量。$\vb B$在原点断开，两段可以各自是平的，却平在不同的平面里。
+
+      曲线论基本定理也一样。把中线和${\bigl(t,\ \beta(t),\ 0\bigr)}$比，$t$的范围相同。两者的右段只差绕$x$轴转$90^\circ$。
+
+      所以两者从原点量起的弧长一样，同一弧长处的曲率相等。挠率能定义的地方，两者都是$0$。可后者在一个平面里，前者不在，转动加平移不能让它们重合。
+
+      曲率为零的那一点，$\vb N$可以绕$\vb T$随意转一个角再接下去，曲率和挠率都记不下这个角。
+  reference: |
+    （1）$y''=6x$：$x<0$右拐，$\vb N$朝下，$\vb B=-\vb e_3$；$x>0$左拐，$\vb N$朝上，$\vb B=\vb e_3$。过原点$\vb T$连续，$\vb N$、$\vb B$翻转；有向曲率$k=6x/(1+9x^4)^{3/2}$连续变号。标架跳，曲线不跳。
+
+    （2）$x=t$，$\vb r'\ne\vb 0$；原点处两侧各阶导数都为$\vb 0$，光滑，正则。$t\ne0$处$\kappa>0$（$\beta''>0$），$t=0$处$\kappa=0$。左段$\vb B=\pm\vb e_3$、右段$\vb B=\pm\vb e_2$，各自恒定，$\tau=0$。左段确定$xy$平面，右段$z>0$不在其中，整体不共面。
+
+    （3）不矛盾：定理要求处处$\kappa>0$，证明要$\vb B$全程连续。与$(t,\beta(t),0)$比：$\kappa(s)$相同、$\tau=0$处处（可定义处），但一个共面、一个不共面，不合同。$\kappa=0$处$\vb N$可绕$\vb T$任意转动后接续，$\kappa$、$\tau$记不住，所以基本定理要$\kappa>0$。
+
+- id: p8
+  tier: thinking
+  statement: |
+    细胞里的 DNA 多是右手的 B 型双螺旋，蛋白质里常见的 α 螺旋（alpha helix）也是右手的。照镜子，右手螺旋就成了左手螺旋。同一种分子的左、右两种形态，在生物体内的作用常常不同。
+
+    （1）设$\vb r(s)$以弧长为参数，处处${\kappa>0}$。它在镜面${z=0}$里的像是${\tilde{\vb r}(s)=M\vb r(s)}$。$M$把$(x,y,z)$变成$(x,y,-z)$。$\tilde{\vb r}$的曲率、挠率和$\vb r$的各有什么关系？
+
+    （2）只量曲率，分得清一条螺旋形的分子链和它的镜像吗？只量挠率呢？
+
+    （3）设想有人一直用左手定则定义叉积：四指从$\vb u$弯向$\vb v$，左手拇指的方向。他算出的挠率和我们的差什么？他会说 B 型 DNA 的挠率是正是负？两个人在什么事情上的判断总是一致？
+  hints:
+    - |
+      （1）$M$保持长度，$\tilde{\vb r}$仍以弧长为参数。依次求新的$\vb T$、$\vb N$、$\vb B$。关键是${M\vb u\times M\vb v}$和${M(\vb u\times\vb v)}$的关系。
+
+      （2）由第（1）问。（3）照左手定则，叉积整个变号。
+    - |
+      （1）按分量算，${M\vb u\times M\vb v=-M(\vb u\times\vb v)}$。于是镜像的副法向量是$-M\vb B$。
+
+      （2）曲率不变，挠率怎样变？（3）副法向量变了号，挠率的定义式两边怎样变？
+    - |
+      （1）$M$是线性的，保持长度和点积。${\tilde{\vb r}'=M\vb r'}$长度是$1$，所以$\tilde{\vb r}$仍以弧长为参数。再求导，${\tilde{\vb r}''=M\vb r''}$，长度不变，所以曲率相同，主法向量是$M\vb N$。
+
+      按分量算${M\vb u\times M\vb v}$，前两个分量变号，第三个不变，正好是${-M(\vb u\times\vb v)}$。所以镜像的副法向量是$-M\vb B$。它的导数是${-M\vb B'=\tau M\vb N}$，和挠率的定义比，镜像的挠率是$-\tau$。
+
+      （2）只量曲率分不清：分子和它的镜像，曲率处处一样。挠率的正负分得清：右手螺旋的挠率为正，镜像的为负。只看挠率的大小也分不清。
+
+      （3）照左手定则，叉积整个变号，他的副法向量是$-\vb B$，算出的挠率是$-\tau$。他会说 B 型 DNA 的挠率是负的。他照样可以拿自己的右手比一比，说它是右手螺旋。
+
+      所以挠率的正负里，有一部分是叉积的约定。两人总是一致的，是曲率和挠率的大小。还有两条曲线的挠率同号还是异号，也就是手性相同还是相反。镜子能把手性变成相反，换约定却不能。
+  reference: |
+    （1）$M$保距、线性：$\tilde{\vb T}=M\vb T$，$\tilde\kappa=\kappa$，$\tilde{\vb N}=M\vb N$；$M\vb u\times M\vb v=-M(\vb u\times\vb v)$（$\det M=-1$），$\tilde{\vb B}=-M\vb B$，$\tilde{\vb B}'=\tau\tilde{\vb N}$，$\tilde\tau=-\tau$。
+
+    （2）曲率分不清手性，挠率的符号分得清，$|\tau|$分不清。
+
+    （3）左手定则下$\times$变号，$\vb B\to-\vb B$，$\tau\to-\tau$，B 型 DNA 的挠率在他那里为负；两人对$\kappa$、$|\tau|$、两条曲线挠率是否同号（手性是否相同）一致。要点：挠率符号依赖定向约定，手性异同不依赖。

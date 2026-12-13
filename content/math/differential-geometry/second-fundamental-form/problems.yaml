@@ -1,0 +1,331 @@
+- id: p1
+  tier: easy
+  statement: |
+    曲面${z=2x^2-3xy+y^2}$用$(x,y)$作参数，取朝上的单位法向量。求原点处:term[第二基本形式]{id="math.differential-geometry.second-fundamental-form"}的三个系数，按$L$、$M$、$N$的顺序填写。
+  answer:
+    type: tuple
+    value: [4, -3, 2]
+    exact: true
+  hints:
+    - |
+      先求$\vb r_x$、$\vb r_y$和原点处的$\vb n$。再求三个二阶偏导数，各自点乘$\vb n$。
+    - |
+      ${\vb r_x=(1,0,4x-3y)}$，${\vb r_y=(0,1,-3x+2y)}$。在原点，它们是$(1,0,0)$和$(0,1,0)$，所以${\vb n=(0,0,1)}$。
+    - |
+      ${\vb r_{xx}=(0,0,4)}$，${\vb r_{xy}=(0,0,-3)}$，${\vb r_{yy}=(0,0,2)}$。点乘$\vb n$就是取第三个分量，所以填$(4,-3,2)$。
+
+      写成$\mathrm{II}$时，交叉项是$-6\,\dd x\,\dd y$。它的系数是$2M$，不是$M$。
+  solution: |
+    在原点，${\vb n=(0,0,1)}$。三个二阶偏导数点乘$\vb n$，得${(L,M,N)=(4,-3,2)}$。
+
+    原点处${\mathrm{II}=4\,\dd x^2-6\,\dd x\,\dd y+2\,\dd y^2}$。交叉项的系数是$2M$，读成${M=-6}$就错了。
+
+- id: p2
+  tier: easy
+  statement: |
+    一艘船沿北纬$60^\circ$的纬线一直往东开。把地球看成半径为$R$的球，取朝上（朝外）的单位法向量$\vb n$。
+
+    以弧长为参数，航线的$\vb r''$可以分成沿$\vb n$的部分和在切平面里的部分。依次求航线的:term[曲率]{id="math.differential-geometry.curvature"}和后一部分的长度，以$\frac1R$为单位。可以写根式，写小数时保留四位小数。
+  answer:
+    type: tuple
+    value: [2, sqrt(3)]
+    unit: |
+      $\frac1R$
+  tolerance: { abs: 6.0e-5 }
+  hints:
+    - |
+      纬线是一个圆，先求它的半径。沿$\vb n$的部分就是:term[法曲率]{id="math.differential-geometry.normal-curvature"}，讲解里算过球面上的。
+    - |
+      纬线的半径是${R\cos60^\circ=\frac R2}$，所以曲率是$\frac2R$。取朝外的$\vb n$，球面上${\kappa_n=-\frac1R}$。
+    - |
+      ${\vb r''=\kappa\vb N}$，长度是$\kappa$。沿$\vb n$的部分长${|\kappa_n|=\frac1R}$，两部分互相垂直。由勾股定理，在切平面里的部分长
+
+      $$
+      \sqrt{\kappa^2-\kappa_n^2}=\frac{\sqrt{4-1}}R=\frac{\sqrt3}R.
+      $$
+
+      填$(2,\sqrt3)$，写小数是$(2,\ 1.7321)$。这一部分不为零，说明船在海面上一直在拐弯。往东开时它指向北边，船一直往左拐。
+  solution: |
+    纬线的半径是$\frac R2$，曲率是$\frac2R$。取朝外的$\vb n$，${\kappa_n=-\frac1R}$。在切平面里的部分长${\sqrt{\kappa^2-\kappa_n^2}=\frac{\sqrt3}R}$。
+
+    沿纬线开的船，在海面上一直往左拐。沿赤道或别的大圆走，这一部分才是零。
+
+- id: p3
+  tier: medium
+  statement: |
+    曲面${z=\frac{x^2}2+y^2}$用$(x,y)$作参数，取朝上的单位法向量。在${(x,y)=(2,1)}$处，依次求沿切向量${\vb w_1=\vb r_x+\vb r_y}$和${\vb w_2=\vb r_x-\vb r_y}$的:term[法曲率]{id="math.differential-geometry.normal-curvature"}。可以写分数，写小数时保留四位小数。
+  answer:
+    type: tuple
+    value: [1/18, 1/2]
+  tolerance: { abs: 6.0e-5 }
+  hints:
+    - |
+      先求这一点的$\vb n$和第二基本形式的系数，再求第一基本形式的系数。两个切向量的坐标是$(1,1)$和$(1,-1)$。
+    - |
+      ${\vb r_x=(1,0,x)}$，${\vb r_y=(0,1,2y)}$。在这一点，它们是$(1,0,2)$和$(0,1,2)$。叉积是$(-2,-2,1)$，朝上，长度是$3$。
+
+      二阶偏导数是$(0,0,1)$、$\vb 0$、$(0,0,2)$。所以${L=\frac13}$，${M=0}$，${N=\frac23}$。
+    - |
+      又${E=5}$，${F=4}$，${G=5}$。两个方向上${\mathrm{II}=L+N=1}$，$\mathrm I$却不同：
+
+      $$
+      \mathrm I(\vb w_1)=E+2F+G=18,\qquad\mathrm I(\vb w_2)=E-2F+G=2.
+      $$
+
+      所以法曲率依次是${\frac1{18}\approx0.0556}$和$\frac12$。填$\bigl(\frac1{18},\frac12\bigr)$。
+
+      $\vb w_2=(1,-1,0)$是水平的，沿着等高线。$\vb w_1=(1,1,4)$很陡，长是$\vb w_2$的$3$倍。$\mathrm{II}$一样，除以长度的平方，前者的法曲率只有后者的$\frac19$。
+  solution: |
+    这一点${\vb n=\frac13(-2,-2,1)}$。系数是${(L,M,N)=\bigl(\frac13,0,\frac23\bigr)}$，${(E,F,G)=(5,4,5)}$。两个方向上$\mathrm{II}$都是$1$，$\mathrm I$却不同，所以
+
+    $$
+    \kappa_n(\vb w_1)=\frac1{\mathrm I(\vb w_1)}=\frac1{18},\qquad\kappa_n(\vb w_2)=\frac1{\mathrm I(\vb w_2)}=\frac12.
+    $$
+
+    忘了除以$\mathrm I$，两个方向就分不出来了。陡的$\vb w_1$长，同样的$\mathrm{II}$除以它长度的平方，就小得多。
+
+- id: p4
+  tier: medium
+  statement: |
+    俄国工程师舒霍夫（Vladimir Shukhov）造过用笔直的钢条斜着搭成的塔。塔身是单叶双曲面（hyperboloid of one sheet）。设塔身是${x^2+y^2-\frac{z^2}9=4}$，单位是$10\,\mathrm m$，$z$轴竖直向上，数是为了好算编的。
+
+    它可以写成${\vb r(u,z)=\bigl(\rho(z)\cos u,\ \rho(z)\sin u,\ z\bigr)}$，${\rho(z)=\sqrt{4+\frac{z^2}9}}$。取朝外的单位法向量。在塔最细一圈上的点$(2,0,0)$处，:term[法曲率]{id="math.differential-geometry.normal-curvature"}为$0$的方向和竖直方向成多少度？保留两位小数。
+  answer:
+    type: number
+    value: atan(1/3)*180/pi
+    unit: |
+      $^\circ$
+  tolerance: { abs: 6.0e-3 }
+  hints:
+    - |
+      先在这一点求$\vb n$和第二基本形式的系数。再设方向的坐标是$(\xi,\eta)$，解${\mathrm{II}=0}$。
+    - |
+      ${\rho(0)=2}$，${\rho'(0)=0}$。由${\rho^2=4+\frac{z^2}9}$求两次导，得${\rho''(0)=\frac1{18}}$。在这一点，${\vb r_u=(0,2,0)}$，${\vb r_z=(0,0,1)}$，${\vb n=(1,0,0)}$。
+    - |
+      ${\vb r_{uu}=(-2,0,0)}$，${\vb r_{uz}=\vb 0}$，${\vb r_{zz}=\bigl(\frac1{18},0,0\bigr)}$。所以${L=-2}$，${M=0}$，${N=\frac1{18}}$。
+
+      ${\mathrm{II}=-2\xi^2+\frac1{18}\eta^2}$为零，得${\eta=\pm6\xi}$。取${\xi=1}$，方向是${\vb r_u+6\vb r_z=(0,2,6)}$。它和竖直方向的夹角$\beta$满足${\tan\beta=\frac13}$，${\beta\approx18.43^\circ}$。
+
+      曲面上的直线，法曲率都是$0$，所以钢条在这里只能这样斜。点$(2,t,3t)$都满足塔身的方程，这条直线确实躺在塔身上。
+  solution: |
+    在$(2,0,0)$处，${\vb n=(1,0,0)}$，${\mathrm{II}=-2\,\dd u^2+\frac1{18}\dd z^2}$。$\mathrm{II}$为零的方向是${\vb r_u\pm6\vb r_z=(0,2,\pm6)}$，和竖直方向成$\arctan\frac13\approx18.43^\circ$。
+
+    钢条是直线，法曲率必须是$0$，所以只能沿这两个方向斜着搭。$\vb n$取朝里，$\mathrm{II}$整个变号，这两个方向不变。
+
+- id: p5
+  tier: hard
+  statement: |
+    设$\vb r(u,v)$是:term[局部参数化]{id="math.differential-geometry.local-parametrization"}，$\vb n$是它自带的单位法向量，法曲率都按这个$\vb n$算。第二基本形式的系数矩阵记作${B=\begin{pmatrix}L&M\\M&N\end{pmatrix}}$。
+
+    （1）把讲解里法曲率定理的证明写完整。设曲面上的曲线${\vb r\bigl(u(s),v(s)\bigr)}$以弧长为参数，$u$、$v$的二阶导数连续。它在$p$处的切向量和非零向量$\vb w$平行。证明它在$p$处的:term[法曲率]{id="math.differential-geometry.normal-curvature"}是$\frac{\mathrm{II}(\vb w)}{\mathrm I(\vb w)}$。
+
+    （2）换一组参数$(\sigma,\tau)$，${u=u(\sigma,\tau)}$、${v=v(\sigma,\tau)}$。这个换元一一对应，各阶偏导数连续，雅可比行列式（Jacobian determinant）处处不为零。记${\hat{\vb r}(\sigma,\tau)=\vb r\bigl(u(\sigma,\tau),v(\sigma,\tau)\bigr)}$，它的系数矩阵$\hat B$用$\hat{\vb r}$自带的单位法向量算。再记
+
+    $$
+    J=\begin{pmatrix}u_\sigma&u_\tau\\v_\sigma&v_\tau\end{pmatrix}.
+    $$
+
+    直接求导证明两件事。${\det J>0}$时，${\hat B=J^{\mathsf T}BJ}$。${\det J<0}$时，${\hat B=-J^{\mathsf T}BJ}$。
+  hints:
+    - |
+      （1）先求$\vb r'$和$\vb r''$，再点乘$\vb n$。$\vb r'$是单位向量，和$\vb w$平行。
+
+      （2）用链式法则（chain rule）求$\hat{\vb r}_\sigma$、$\hat{\vb r}_{\sigma\sigma}$等。再看$\hat{\vb r}_\sigma\times\hat{\vb r}_\tau$是$\vb r_u\times\vb r_v$的几倍。
+    - |
+      （1）$\vb r''$展开后，含$u''$、$v''$的两项在切平面里。
+
+      （2）$\hat{\vb r}_{\sigma\sigma}$里多出两项，含$u_{\sigma\sigma}$、$v_{\sigma\sigma}$。它们在切平面里，点乘$\vb n$是零。叉积是${\hat{\vb r}_\sigma\times\hat{\vb r}_\tau=\det J\,\vb r_u\times\vb r_v}$。
+    - |
+      （1）由链式法则，${\vb r'=u'\vb r_u+v'\vb r_v}$，它是单位向量。再求一次导，
+
+      $$
+      \vb r''=u'^2\vb r_{uu}+2u'v'\vb r_{uv}+v'^2\vb r_{vv}+u''\vb r_u+v''\vb r_v.
+      $$
+
+      最后两项在切平面里，点乘$\vb n$是零，所以
+
+      $$
+      \kappa_n=\vb r''\cdot\vb n=Lu'^2+2Mu'v'+Nv'^2=\mathrm{II}(\vb r').
+      $$
+
+      $\vb r'$和$\vb w$平行，记${\vb r'=c\vb w}$。$\vb r'$是单位向量，所以${c^2=\frac1{\mathrm I(\vb w)}}$。$\mathrm{II}$是二次式，于是
+
+      $$
+      \kappa_n=\mathrm{II}(c\vb w)=c^2\,\mathrm{II}(\vb w)=\frac{\mathrm{II}(\vb w)}{\mathrm I(\vb w)}.
+      $$
+
+      （2）由链式法则，
+
+      $$
+      \hat{\vb r}_\sigma=u_\sigma\vb r_u+v_\sigma\vb r_v,\qquad\hat{\vb r}_\tau=u_\tau\vb r_u+v_\tau\vb r_v.
+      $$
+
+      两式作叉积，得${\hat{\vb r}_\sigma\times\hat{\vb r}_\tau=\det J\,\vb r_u\times\vb r_v}$。所以${\det J>0}$时，$\hat{\vb r}$自带的单位法向量就是$\vb n$。${\det J<0}$时，它是$-\vb n$。
+
+      再求一次导，
+
+      $$
+      \hat{\vb r}_{\sigma\sigma}=u_\sigma^2\vb r_{uu}+2u_\sigma v_\sigma\vb r_{uv}+v_\sigma^2\vb r_{vv}+u_{\sigma\sigma}\vb r_u+v_{\sigma\sigma}\vb r_v.
+      $$
+
+      最后两项在切平面里，点乘$\vb n$是零。记$J$的两列为$\vb j_1$、$\vb j_2$。于是${\hat{\vb r}_{\sigma\sigma}\cdot\vb n=\vb j_1^{\mathsf T}B\vb j_1}$。同样求$\hat{\vb r}_{\sigma\tau}$、$\hat{\vb r}_{\tau\tau}$，多出的项也都在切平面里，得
+
+      $$
+      \hat{\vb r}_{\sigma\tau}\cdot\vb n=\vb j_1^{\mathsf T}B\vb j_2,\qquad\hat{\vb r}_{\tau\tau}\cdot\vb n=\vb j_2^{\mathsf T}B\vb j_2.
+      $$
+
+      三个式子合起来，就是$J^{\mathsf T}BJ$。${\det J>0}$时$\hat B$正是它。${\det J<0}$时$\hat B$用的是$-\vb n$，整个变号。
+
+      多出的项都在切平面里，被$\vb n$滤掉了。所以第二基本形式和第一基本形式一样，换参数时按$J^{\mathsf T}(\cdot)J$变，只多一个正负号。
+  reference: |
+    （1）$\vb r''=u'^2\vb r_{uu}+2u'v'\vb r_{uv}+v'^2\vb r_{vv}+u''\vb r_u+v''\vb r_v$，点乘$\vb n$得$\kappa_n=\mathrm{II}(\vb r')$；$\vb r'=c\vb w$，$c^2=1/\mathrm I(\vb w)$，二次齐次，$\kappa_n=\mathrm{II}(\vb w)/\mathrm I(\vb w)$。
+
+    （2）$\hat{\vb r}_\sigma\times\hat{\vb r}_\tau=\det J\,\vb r_u\times\vb r_v$，故$\hat{\vb n}=\operatorname{sgn}(\det J)\vb n$。$\hat{\vb r}_{\sigma\sigma}$等的二阶部分给$\vb j_i^{\mathsf T}B\vb j_k$，含$u_{\sigma\sigma}$等的项沿$\vb r_u$、$\vb r_v$，点乘$\vb n$为零；于是$\hat B=\operatorname{sgn}(\det J)\,J^{\mathsf T}BJ$。
+
+- id: p6
+  tier: hard
+  statement: |
+    下面证明讲解里默尼耶定理的后半。考虑曲面上过$p$、切向量和$\vb w$平行的曲线。设沿$\vb w$的:term[法曲率]{id="math.differential-geometry.normal-curvature"}${\kappa_n\ne0}$。
+
+    （1）设其中一条在$p$处的曲率${\kappa>0}$，:term[主法向量]{id="math.differential-geometry.principal-normal"}是$\vb N$。证明它的:term[密切圆]{id="math.differential-geometry.osculating-circle"}落在球心为${C=p+\frac1{\kappa_n}\vb n}$、半径为$\frac1{|\kappa_n|}$的球面上。
+
+    （2）改设${\kappa_n=0}$。这些曲线里曲率不为零的，密切圆都落在哪里？
+
+    （3）例 2 里香肠切口最尖处的密切圆，落在哪个球面上？这个球和香肠是什么关系？
+  hints:
+    - |
+      （1）密切圆的圆心是${c=p+\frac1\kappa\vb N}$。先证$C$到密切圆所在平面的垂足正是$c$，再用勾股定理。
+
+      （2）由默尼耶定理，$\vb N$和$\vb n$成多大角？（3）用第（1）问的球心和半径。
+    - |
+      （1）$\vb n$和单位切向量$\vb T$垂直。所以${\vb n=\cos\theta\,\vb N+\sin\theta\,\vb e}$，$\vb e$是垂直于密切圆平面的单位向量。
+
+      （2）${\kappa\cos\theta=0}$，而${\kappa>0}$。（3）最尖处$\vb n$朝里，${\kappa_n=\frac1a}$，球心在香肠的轴上。
+    - |
+      （1）记$\vb T$为单位切向量。密切圆在过$p$、由$\vb T$和$\vb N$张成的平面里。它的圆心是${c=p+\frac1\kappa\vb N}$，半径是$\frac1\kappa$。
+
+      $\vb n$和$\vb T$垂直。所以${\vb n=\cos\theta\,\vb N+\sin\theta\,\vb e}$，这里$\vb e$是垂直于这个平面的单位向量。
+
+      ${\kappa_n\ne0}$，由默尼耶定理${\cos\theta\ne0}$，并且${\frac{\cos\theta}{\kappa_n}=\frac1\kappa}$。所以
+
+      $$
+      C-p=\frac1{\kappa_n}\vb n=\frac1\kappa\vb N+\frac{\sin\theta}{\kappa_n}\vb e=(c-p)+\frac{\sin\theta}{\kappa_n}\vb e.
+      $$
+
+      也就是说，$C-c$垂直于密切圆所在的平面，长是$\frac{|\sin\theta|}{|\kappa_n|}$。设$q$在密切圆上，$q-c$在这个平面里。由勾股定理，
+
+      $$
+      |q-C|^2=|q-c|^2+|c-C|^2=\frac1{\kappa^2}+\frac{\sin^2\theta}{\kappa_n^2}=\frac{\cos^2\theta+\sin^2\theta}{\kappa_n^2}=\frac1{\kappa_n^2}.
+      $$
+
+      中间一步用了${\frac1{\kappa^2}=\frac{\cos^2\theta}{\kappa_n^2}}$。所以密切圆在这个球面上。球心和半径只由$p$、$\vb n$和$\kappa_n$定，和是哪条曲线无关。
+
+      （2）${\kappa\cos\theta=\kappa_n=0}$，而${\kappa>0}$，所以${\cos\theta=0}$。$\vb N$在切平面里，密切圆所在的平面就是切平面。这些密切圆都落在切平面上，可以看成半径无穷大的「球面」。
+
+      （3）最尖处取朝里的$\vb n$，${\kappa_n=\frac1a}$。球心${C=p+a\vb n}$在香肠的轴上，和最尖处在同一个横截面里，半径是$a$。
+
+      这个球正好塞得进香肠，贴着最尖处的那一圈横截面。切口尖头那一小段很弯的弧，紧贴着这个球的球面。
+  reference: |
+    （1）$c=p+\vb N/\kappa$；$\vb n\perp\vb T$，$\vb n=\cos\theta\,\vb N+\sin\theta\,\vb e$；$\kappa_n=\kappa\cos\theta\ne0$，$C-p=\vb N/\kappa+(\sin\theta/\kappa_n)\vb e$，故$C$在密切平面上的投影是$c$；$|q-C|^2=1/\kappa^2+\sin^2\theta/\kappa_n^2=1/\kappa_n^2$。
+
+    （2）$\cos\theta=0$，$\vb N\in T_pS$，密切圆都在切平面上（球面退化成平面）。
+
+    （3）$\kappa_n=1/a$（朝里），$C=p+a\vb n$在轴上，与尖点同一横截面，半径$a$：内切于圆柱、沿那一圈相切的球。密切圆半径$a/2$，在刀面里，圆心在$C$的投影处，$|C-c|^2=a^2-a^2/4$。
+
+- id: p7
+  tier: thinking
+  statement: |
+    鸡蛋放在平桌面上，桌面就是接触点处的切平面，接触点附近的蛋壳都在桌面上方。品客薯片的中心却不能这样顶在桌面上。由例 1，它沿$x$轴向上弯、沿$y$轴向下弯，有一部分会穿到桌面下面去。设$p$是正则曲面上一点，$\vb n$是那里的单位法向量。
+
+    （1）设$p$处的$\mathrm{II}$正定（positive definite），即非零切向量都有${\mathrm{II}(\vb w)>0}$。说明$p$附近的曲面除$p$以外，都在切平面朝$\vb n$的一侧。
+
+    （2）$p$处${\mathrm{II}=0}$时，举两个例子：一个附近的曲面在切平面一侧，一个在两侧。$\mathrm{II}$半正定（positive semidefinite）、又不是零时呢？
+
+    （3）把$\vb n$换成反方向，第（1）问的条件要怎样改写？曲面在一点附近落在切平面一侧，这件事和$\vb n$取哪一侧有没有关系？
+  hints:
+    - |
+      （1）设$p$的参数是$(u_0,v_0)$，沿参数平面里的直线走，看${h(t)=\bigl(\vb r(u_0+t\xi,\ v_0+t\eta)-p\bigr)\cdot\vb n}$。$h(0)$、$h'(0)$、$h''(0)$各是多少？
+
+      （2）试试原点处的${z=x^4+y^4}$和${z=x^3-3xy^2}$。
+    - |
+      （1）${h''(0)=\mathrm{II}(\xi\vb r_u+\eta\vb r_v)}$。在${\xi^2+\eta^2=1}$上，它有正的最小值$m$。二阶偏导数连续，$t$很小时${h''(t)\ge\frac m2}$，对所有这样的$(\xi,\eta)$一起成立。
+
+      （2）半正定的例子：${z=x^2+y^4}$和${z=x^2+y^3}$。
+    - |
+      （1）$h'(0)$是切向量点乘$\vb n$，所以${h(0)=h'(0)=0}$。求两次导，
+
+      $$
+      h''(t)=\bigl(\xi^2\vb r_{uu}+2\xi\eta\,\vb r_{uv}+\eta^2\vb r_{vv}\bigr)\cdot\vb n,
+      $$
+
+      二阶偏导数在$(u_0+t\xi,\ v_0+t\eta)$处取值，$\vb n$取$p$处的。$t=0$时，它就是$\mathrm{II}(\xi\vb r_u+\eta\vb r_v)$。
+
+      取${\xi=\cos\phi}$、${\eta=\sin\phi}$。$h''(0)$随$\phi$连续变化，在闭区间上有最小值$m$。$\mathrm{II}$正定，所以${m>0}$。
+
+      再说明：有${\delta>0}$，使${|t|<\delta}$时${h''(t)\ge\frac m2}$。这对所有的$\phi$一起成立。记参数点${q=(u_0+t\xi,\ v_0+t\eta)}$、${q_0=(u_0,v_0)}$。$h''(t)-h''(0)$是三项之和，第一项是${\xi^2\bigl(\vb r_{uu}(q)-\vb r_{uu}(q_0)\bigr)\cdot\vb n}$，另两项同理。
+
+      $|\xi|$、$|\eta|$都不超过$1$。所以差的绝对值不超过三个差向量的长度之和，中间那个乘 2，这个界和$\phi$无关。二阶偏导数在$q_0$处连续。所以$|t|$很小时，三个差向量都短于$\frac m8$，差就小于$\frac m2$。
+
+      由微分中值定理（mean value theorem），${0<t<\delta}$时${h'(t)>0}$。再用一次，${h(t)>0}$。$t<0$时同理。
+
+      曲面上很靠近这一点的点，参数离$(u_0,v_0)$都不到$\delta$，因为$\vb r^{-1}$连续。所以这些点（$p$除外）都在切平面朝$\vb n$的一侧。
+
+      （2）${z=x^4+y^4}$在原点${\mathrm{II}=0}$，曲面在切平面${z=0}$上方。猴鞍面（monkey saddle）${z=x^3-3xy^2}$在原点也是${\mathrm{II}=0}$。可它沿$x$轴是$x^3$，两侧都有。
+
+      半正定时也一样分不出。${z=x^2+y^4}$和${z=x^2+y^3}$在原点都是${\mathrm{II}=2\,\dd x^2}$。前者在一侧，后者沿$y$轴是$y^3$，在两侧。$\mathrm{II}$退化时，它说了不算，要看更高阶的项。
+
+      （3）$\vb n$换成反方向，$\mathrm{II}$整个变号，正定变成负定。所以条件应写成$\mathrm{II}$正定或负定，结论是曲面在切平面的一侧。落在一侧是曲面自己的形状，和$\vb n$取哪边无关。
+  reference: |
+    （1）$h(0)=h'(0)=0$，$h''(0)=\mathrm{II}(\xi\vb r_u+\eta\vb r_v)\ge m>0$（单位圆上最小值）；$h''(t)-h''(0)$的绝对值不超过$|\Delta_{uu}|+2|\Delta_{uv}|+|\Delta_{vv}|$（与$\phi$无关），二阶偏导数在该点连续，故$|t|<\delta$时$h''\ge m/2$，两次中值定理得$h(t)>0$；$\vb r^{-1}$连续，$p$附近的点都由这样的$(t,\phi)$给出。
+
+    （2）$\mathrm{II}=0$：$x^4+y^4$（一侧）、猴鞍面$x^3-3xy^2$（两侧）。半正定非零：$x^2+y^4$（一侧）、$x^2+y^3$（两侧）。退化时由高阶项定。
+
+    （3）$\vb n$反向$\mathrm{II}$变号；条件写成$\mathrm{II}$定号（正定或负定），结论与$\vb n$的选取无关。不定时（例 1）两侧都有。
+
+- id: p8
+  tier: thinking
+  statement: |
+    水准测量时，仪器架在两根竖着的标尺中间。先读后面一根，再读前面一根，两个读数之差就是两点的高差。规范要求前后两段视距大致相等。
+
+    大气下密上疏，视线会往下弯一点。测量上常把视线的曲率取成地球表面曲率的$0.13$倍，这个数叫折光系数（coefficient of refraction）。地球半径取$6371\,\mathrm{km}$。
+
+    （1）由讲解，不计折光时，视距为$d$的读数偏大约$\frac{d^2}{2R}$。为什么前后视距相等，这项误差就消掉了？一段$50\,\mathrm m$、一段$70\,\mathrm m$时，剩下多少？
+
+    （2）视线往下弯，读数偏大还是偏小？两样合起来，视距$1\,\mathrm{km}$时读数偏多少？光线和地面，哪个弯得厉害？
+
+    （3）要是视线弯得和地面一样厉害，站在海边往远处看，会看到什么？
+  hints:
+    - |
+      （1）两个读数都偏大，偏多少只看各自的视距。（2）光线在竖直平面里弯。它离开原来那条直线的高度，和讲解里地面离开切平面一样算。
+
+      （3）把两样合起来的偏差写成$d$的式子，看它变成什么。
+    - |
+      （1）设两段视距是$d_1$、$d_2$，高差的偏差是$\frac{d_1^2-d_2^2}{2R}$。
+
+      （2）视线往下弯，打在标尺上的点变低，读数偏小，约$\frac{0.13\,d^2}{2R}$。合起来偏大约${(1-0.13)\frac{d^2}{2R}}$。
+    - |
+      （1）后面、前面的读数各偏大约$\frac{d_1^2}{2R}$、$\frac{d_2^2}{2R}$。高差是两者之差，偏差是$\frac{d_1^2-d_2^2}{2R}$，${d_1=d_2}$时是零。一段$50\,\mathrm m$、一段$70\,\mathrm m$时，
+
+      $$
+      \frac{70^2-50^2}{2\times6.371\times10^6}\,\mathrm m\approx1.9\times10^{-4}\,\mathrm m,
+      $$
+
+      约$0.19\,\mathrm{mm}$。单是$70\,\mathrm m$那一段就偏约$0.38\,\mathrm{mm}$，两段差不多长，大半就抵消了。
+
+      （2）视线的曲率约是$\frac{0.13}R$，在视距$d$处比直线低约$\frac{0.13\,d^2}{2R}$。打在标尺上的点变低，读数偏小。两样合起来，读数偏大约
+
+      $$
+      (1-0.13)\frac{d^2}{2R}.
+      $$
+
+      ${d=1\,\mathrm{km}}$时，$\frac{d^2}{2R}$约是$7.85\,\mathrm{cm}$。乘上$0.87$，约是$6.8\,\mathrm{cm}$。地面弯得厉害，曲率约是光线的$7.7$倍。两段的空气差不多时，折光这一项也和$d^2$成正比，前后视距相等就一起消掉。
+
+      （3）$0.13$换成$1$，偏差没了。视线一直和地面隔着同样的高度，看上去地面是平的。平常落在海平线以下的远处景物，也会被看到。
+
+      下冷上热的逆温（temperature inversion）天气里，光线确实可能弯得比平常厉害得多。这时有可能看到平常看不到的远处海岸。
+  reference: |
+    （1）读数偏大$d_i^2/(2R)$，高差偏差$(d_1^2-d_2^2)/(2R)$；$50$、$70\,\mathrm m$：$2400/(1.2742\times10^7)\,\mathrm m\approx0.19\,\mathrm{mm}$（计折光乘$0.87$约$0.16\,\mathrm{mm}$）。
+
+    （2）光线曲率$k/R$向下弯，读数偏小$k d^2/(2R)$；合起来$(1-k)d^2/(2R)$，$1\,\mathrm{km}$约$6.8\,\mathrm{cm}$；地面曲率是光线的$1/k\approx7.7$倍。前后视距相等时两项都抵消（空气条件相近）。
+
+    （3）$k=1$时视线与地面等距，看上去大地平直，几何海平线以下的远处景物可见（逆温时的上现蜃景、远处海岸「浮起」）。

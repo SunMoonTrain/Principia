@@ -131,3 +131,57 @@ glossary:
       球面上（两极除外）和每条经线都交成同一个角的曲线，也叫斜航线（loxodrome）；照罗盘一个方向航行走的就是它，在墨卡托地图上是直线。
     definedIn: math.differential-geometry.first-fundamental-form
     anchor: def-rhumb-line
+  - id: math.differential-geometry.binormal
+    zh: |
+      副法向量
+    en: |
+      binormal vector
+    brief: |
+      曲线上曲率$\kappa>0$处的单位向量$\vb B=\vb T\times\vb N$，$\vb T$、$\vb N$是单位切向量和主法向量；它垂直于这两者所在的平面。
+    definedIn: math.differential-geometry.frenet-frame
+    anchor: def-frenet-frame
+  - id: math.differential-geometry.frenet-frame
+    zh: |
+      弗雷内标架
+    en: |
+      Frenet frame
+    brief: |
+      曲线上曲率$\kappa>0$处的单位切向量$\vb T$、主法向量$\vb N$、副法向量$\vb B$合起来的一组，三者两两垂直、成右手系，随点移动。
+    definedIn: math.differential-geometry.frenet-frame
+    anchor: def-frenet-frame
+  - id: math.differential-geometry.torsion
+    zh: |
+      挠率
+    en: |
+      torsion
+    brief: |
+      量曲线扭得多快：以弧长$s$为参数、曲率$\kappa>0$处由$\vb B'(s)=-\tau\vb N$定出的数$\tau$，$\vb B$、$\vb N$是副法向量和主法向量。
+    definedIn: math.differential-geometry.frenet-frame
+    anchor: def-torsion
+  - id: math.differential-geometry.frenet-formulas
+    zh: |
+      弗雷内公式
+    en: |
+      Frenet formulas
+    brief: |
+      以弧长为参数、曲率处处为正的曲线满足$\vb T'=\kappa\vb N$，$\vb N'=-\kappa\vb T+\tau\vb B$，$\vb B'=-\tau\vb N$，$(\vb T,\vb N,\vb B)$是弗雷内标架；也叫弗雷内-塞雷公式。
+    definedIn: math.differential-geometry.frenet-frame
+    anchor: thm-frenet-formulas
+  - id: math.differential-geometry.second-fundamental-form
+    zh: |
+      第二基本形式
+    en: |
+      second fundamental form
+    brief: |
+      正则曲面在局部参数化$\vb r$下，$\vb n=\frac{\vb r_u\times\vb r_v}{|\vb r_u\times\vb r_v|}$，$\mathrm{II}(\vb w)=L\xi^2+2M\xi\eta+N\eta^2$，$\vb w=\xi\vb r_u+\eta\vb r_v$，$L=\vb r_{uu}\cdot\vb n$，$M=\vb r_{uv}\cdot\vb n$，$N=\vb r_{vv}\cdot\vb n$；$\vb n$反向时它整个变号。
+    definedIn: math.differential-geometry.second-fundamental-form
+    anchor: def-second-fundamental-form
+  - id: math.differential-geometry.normal-curvature
+    zh: |
+      法曲率
+    en: |
+      normal curvature
+    brief: |
+      曲面上以弧长$s$为参数的曲线的$\kappa_n=\vb r''(s)\cdot\vb n$，$\vb n$是曲面的单位法向量；它只由切方向$\vb w$定，$\vb n$取局部参数化自带的那一侧时等于$\frac{\mathrm{II}(\vb w)}{\mathrm I(\vb w)}$。
+    definedIn: math.differential-geometry.second-fundamental-form
+    anchor: def-normal-curvature
