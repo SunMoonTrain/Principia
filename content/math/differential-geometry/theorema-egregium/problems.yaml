@@ -1,0 +1,298 @@
+- id: p1
+  tier: easy
+  statement: |
+    某个:term[局部参数化]{id="math.differential-geometry.local-parametrization"}的:term[第一基本形式]{id="math.differential-geometry.first-fundamental-form"}是${\mathrm I=\dd u^2+(1+u^2)^2\,\dd v^2}$。求${u=2}$处的:term[高斯曲率]{id="math.differential-geometry.gaussian-curvature"}。可以写分数。
+  answer:
+    type: number
+    value: -2/5
+  hints:
+    - |
+      它是${\mathrm I=\dd u^2+G(u)\,\dd v^2}$的样子，用讲解里这个特例的式子。
+    - |
+      这里${\sqrt G=1+u^2}$。它对$u$的二阶导数是$2$。
+    - |
+      由${K=-\frac{(\sqrt G)''}{\sqrt G}}$，得${K=-\frac2{1+u^2}}$。在${u=2}$处是$-\frac25$，填$-0.4$。
+
+      $K$是负的，这一点附近的曲面像马鞍。$\sqrt G$的图像往上弯，$v$方向的拉长倍数涨得越来越快。
+  solution: |
+    ${\sqrt G=1+u^2}$，二阶导数是$2$。所以${K=-\frac2{1+u^2}}$，在${u=2}$处是$-\frac25$。
+
+    只给了第一基本形式，不知道曲面怎样摆在空间里，$K$照样算得出。
+
+- id: p2
+  tier: easy
+  statement: |
+    由:term[高斯绝妙定理]{id="math.differential-geometry.theorema-egregium"}，:term[局部等距]{id="math.differential-geometry.local-isometry"}的两块曲面在对应点的$K$相同。下面每一对里，前者是一张曲面上指定的部分。
+
+    哪些只用这一点就能断定：前者里的任何一块，都不和后者的任何一块局部等距？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        半径为$1$的球面，和半径为$2$的球面。
+      - |
+        环面（torus）上${K>0}$的外半圈，和任意半径的球面。环面的写法同[主曲率、高斯曲率与平均曲率](lesson:math.differential-geometry.principal-curvatures)例 2。
+      - |
+        同一个环面上，顶上那一圈（${K=0}$）的点附近，和平面。
+      - |
+        抛物柱面（parabolic cylinder）${z=x^2}$，和平面。
+      - |
+        半径为$1$的球面，和另一张处处${K=1}$的曲面。
+    value: [1, 2, 3]
+  hints:
+    - |
+      定理只能用来否定：局部等距时，对应点的$K$必须相同。怎样对应都做不到这一点，就断定了不局部等距。$K$处处一样时，它什么也断定不了。
+    - |
+      环面的$K$由那一节例 2 给出，随$\theta$变。球面、平面上$K$处处一样。选项 D 自己求一下$K$。
+    - |
+      选项 A：$K$分别是$1$和$\frac14$，对不上。选项 B：外半圈的任何一块里，$\theta$不止一个值，$K$也不止一个值，球面上$K$却是常数。
+
+      选项 C：$K$只在那一圈上是$0$。那附近的任何一块，都含${K\ne0}$的点。平面上却处处${K=0}$。
+
+      选项 D：${\vb r=(x,y,x^2)}$，${\vb r_{xy}=\vb r_{yy}=\vb 0}$。所以${M=N=0}$，${K=0}$，和平面一样，定理断定不了。
+
+      选项 E 也一样，$K$处处相同。所以选 A、B、C。
+  solution: |
+    选 A、B、C。
+
+    A 里$K$是$1$和$\frac14$。B 里环面一块上的$K$随$\theta$变，球面上的是常数。C 里那一圈附近有${K\ne0}$的点，平面上处处是$0$。三对都对不上。
+
+    D 的抛物柱面${K=0}$，E 的两张都是${K=1}$，定理推不出不等距。其实这两对确实局部等距，D 只要把抛物线按弧长展开，E 这里不证。
+
+- id: p3
+  tier: medium
+  statement: |
+    测量员不离开地面，也能看出地球是弯的。把地球看成半径${R=6371\,\mathrm{km}}$的球，地面上到北京的距离都是$2000\,\mathrm{km}$的点围成一圈，距离沿地面量。
+
+    按球面精确地算，不用讲解里的近似式。这一圈的周长比$2\pi\times2000\,\mathrm{km}$短多少千米？保留三位有效数字。
+  answer:
+    type: number
+    value: 2*pi*(2000 - 6371*sin(2000/6371))
+    unit: |
+      $\mathrm{km}$
+  tolerance: { abs: 0.55 }
+  hints:
+    - |
+      把北京当成北极，用余纬$\theta$和经度$\varphi$作参数。先求北京到余纬$\theta$处的地面距离，再求那一圈的周长。
+    - |
+      球面上${\mathrm I=R^2\,\dd\theta^2+R^2\sin^2\theta\,\dd\varphi^2}$，所以速率不小于$R|\theta'|$。从北京走到余纬$\theta$处，任何曲线都不短于$R\theta$，沿经线正好是$R\theta$。
+    - |
+      所以距离是$R\theta$，那一圈是${\theta=\frac rR}$的纬线，${r=2000\,\mathrm{km}}$。它的周长是$2\pi R\sin\frac rR$。
+
+      $$
+      2\pi\Bigl(r-R\sin\frac rR\Bigr)\approx2\pi\times32.69\approx205\,\mathrm{km}.
+      $$
+
+      填$205$。周长短了约$1.6\%$。讲解里的近似式给出约$206\,\mathrm{km}$，$r$不算小，差了约$1\,\mathrm{km}$。
+  solution: |
+    从北京走到余纬$\theta$处，任何曲线都不短于$R\theta$，所以那一圈是${\theta=\frac rR}$的纬线。周长是$2\pi R\sin\frac rR$，比$2\pi r$短约$205\,\mathrm{km}$。
+
+    少了约$1.6\%$。只在地面上量这一圈的长，就看得出地面是弯的。近似式${\frac\pi3Kr^3}$给出约$206\,\mathrm{km}$，$r$已经不算小了。
+
+- id: p4
+  tier: medium
+  statement: |
+    [正则曲面与切平面](lesson:math.differential-geometry.regular-surfaces)第 3 题的螺旋滑梯，滑道近似螺旋面（helicoid）${\vb r(u,v)=\bigl(v\cos u,\ v\sin u,\ \frac u2\bigr)}$。单位是$\mathrm m$，$v$是到中心轴的距离。
+
+    厂家想用一张平的钢板只弯不拉，压成这段滑道。先求离轴$1\,\mathrm m$处的:term[高斯曲率]{id="math.differential-geometry.gaussian-curvature"}，再想想这能不能办到。可以写分数。
+  answer:
+    type: number
+    value: -4/25
+    unit: |
+      $\mathrm{m^{-2}}$
+  hints:
+    - |
+      先求$E$、$F$、$G$。长度为$1$的是$\vb r_v$，不是$\vb r_u$。讲解里特例的式子，要把$u$、$v$对调着用。
+    - |
+      ${\vb r_u=\bigl(-v\sin u,\ v\cos u,\ \frac12\bigr)}$，${\vb r_v=(\cos u,\ \sin u,\ 0)}$。所以${E=v^2+\frac14}$，${F=0}$，${G=1}$。
+    - |
+      对调以后是${K=-\frac{(\sqrt E)''}{\sqrt E}}$，撇号表示对$v$求导。$\sqrt E$的二阶导数是$\frac14\bigl(v^2+\frac14\bigr)^{-3/2}$，所以
+      $$
+      K=-\frac{1/4}{(v^2+1/4)^2}.
+      $$
+      在${v=1}$处是$-\frac4{25}$，填$-0.16$。
+
+      办不到。平板的$K$是$0$，只弯不拉，$K$就不变。滑道上${K\ne0}$，钢板一定得拉伸或压缩。离轴越远，$|K|$越小。
+  solution: |
+    ${E=v^2+\frac14}$，${F=0}$，${G=1}$。$u$、$v$对调着用讲解里的式子，得${K=-\frac{1/4}{(v^2+1/4)^2}}$。在${v=1}$处是$-\frac4{25}\,\mathrm{m^{-2}}$。
+
+    不对调、直接套${K=-\frac{(\sqrt G)''}{\sqrt G}}$，由${G=1}$会错得出$0$。滑道上$K$不是$0$，平钢板只弯不拉压不出来，得拉伸成形。
+
+- id: p5
+  tier: hard
+  statement: |
+    设$\vb r$是:term[正则曲面]{id="math.differential-geometry.regular-surface"}的:term[局部参数化]{id="math.differential-geometry.local-parametrization"}，记号同讲解里的高斯方程。
+
+    （1）把高斯方程的推导写完整。写出$\vb r_{112}$和$\vb r_{121}$里$\vb r_2$前面的系数，令两者相等，化简出高斯方程。
+
+    （2）设${\mathrm I=\dd u^2+G(u)\,\dd v^2}$，${G>0}$。用（1）和[曲面上的克里斯托费尔符号](lesson:math.differential-geometry.christoffel-symbols)讲解末尾的表，证明${K=-\frac{(\sqrt G)''}{\sqrt G}}$。再用平面极坐标（polar coordinates）验证它给出${K=0}$。
+
+    （3）设${\sqrt G=\frac{\sinh cu}c}$，${c>0}$。求$K$。再求曲线${u=r}$绕一圈的长度，${0\le v\le2\pi}$。说明$r$很小时，它约是${2\pi r+\frac\pi3c^2r^3}$，和讲解旁白里的近似式一致。
+  hints:
+    - |
+      （1）对分解式${\vb r_{11}=\Gamma^1_{11}\vb r_1+\Gamma^2_{11}\vb r_2+L\vb n}$求$\partial_2$，用乘积的求导法则。$\vb r_{12}$同样求$\partial_1$。
+
+      （2）先列出不为零的$\Gamma^k_{ij}$。（3）用（2）的式子，再用${\sinh x\approx x+\frac{x^3}6}$。
+    - |
+      （1）冒出来的$\vb r_{12}$、$\vb r_{22}$、$\vb r_{11}$再用分解式换掉。$\vb n$的偏导数是${-W_p(\vb r_i)}$。$W_p$的矩阵记作${A=(a_{kj})=\mathrm I^{-1}\mathrm{II}}$。
+
+      （2）${E=1}$，$G$只和$u$有关。不为零的只有${\Gamma^2_{12}=\frac{G'}{2G}}$和${\Gamma^1_{22}=-\frac{G'}2}$。
+    - |
+      （1）$\vb r_{112}$里$\vb r_2$的系数是
+      $$
+      \partial_2\Gamma^2_{11}+\Gamma^1_{11}\Gamma^2_{12}+\Gamma^2_{11}\Gamma^2_{22}-La_{22}.
+      $$
+      $\vb r_{121}$里是
+      $$
+      \partial_1\Gamma^2_{12}+\Gamma^1_{12}\Gamma^2_{11}+(\Gamma^2_{12})^2-Ma_{21}.
+      $$
+      记${\Delta=EG-F^2}$。由${A=\mathrm I^{-1}\mathrm{II}}$，得
+      $$
+      a_{21}=\frac{EM-FL}\Delta,\qquad a_{22}=\frac{EN-FM}\Delta.
+      $$
+
+      两个系数相等，含$\Gamma$的项移到一边，另一边是${La_{22}-Ma_{21}=\frac{E(LN-M^2)}\Delta=EK}$。这就是高斯方程。
+
+      （2）记${g=\sqrt G}$，则${\Gamma^2_{12}=\frac{g'}g}$。代进高斯方程，右边只剩两项：
+      $$
+      K=-\Bigl(\frac{g'}g\Bigr)'-\Bigl(\frac{g'}g\Bigr)^2=-\frac{g''}g.
+      $$
+      平面极坐标${\mathrm I=\dd\rho^2+\rho^2\,\dd\psi^2}$，${g=\rho}$。${g''=0}$，所以${K=0}$。
+
+      （3）${g''=c^2g}$，所以${K=-c^2}$，处处一样。
+
+      $\mathrm I$里$\dd u^2$的系数是$1$，道理同第 3 题第 2 级提示。所以$u$就是到${u=0}$那一点的距离。
+
+      曲线${u=r}$上${\dd u=0}$，长度是${\int_0^{2\pi}g(r)\,\dd v=\frac{2\pi\sinh cr}c}$。$r$很小时它约是${2\pi r+\frac\pi3c^2r^3}$，比$2\pi r$长。把${K=-c^2}$代进讲解里的${2\pi r-\frac\pi3Kr^3}$，正好一样。
+  reference: |
+    （1）$\vb r_{112}$的$\vb r_2$系数：$\partial_2\Gamma^2_{11}+\Gamma^1_{11}\Gamma^2_{12}+\Gamma^2_{11}\Gamma^2_{22}-La_{22}$；$\vb r_{121}$：$\partial_1\Gamma^2_{12}+\Gamma^1_{12}\Gamma^2_{11}+(\Gamma^2_{12})^2-Ma_{21}$。$a_{21}=(EM-FL)/\Delta$，$a_{22}=(EN-FM)/\Delta$，$La_{22}-Ma_{21}=E(LN-M^2)/\Delta=EK$。
+
+    （2）$E=1$，$G=G(u)$：$\Gamma^2_{12}=G'/(2G)=g'/g$，$\Gamma^1_{22}=-G'/2$，其余为$0$。$EK=-\partial_1\Gamma^2_{12}-(\Gamma^2_{12})^2=-g''/g$。极坐标$g=\rho$，$K=0$。
+
+    （3）$g''=c^2g$，$K=-c^2$；周长$2\pi\sinh(cr)/c=2\pi r+\frac\pi3c^2r^3+O(r^5)$，与$2\pi r-\frac\pi3Kr^3$一致。
+
+- id: p6
+  tier: hard
+  statement: |
+    设地图用的局部参数化是等角的：${\mathrm I=\mu\,(\dd x^2+\dd y^2)}$，$\mu$处处为正。地图上一小块的面积，是球面上对应那一块的$\frac1\mu$倍，算法同[第一基本形式](lesson:math.differential-geometry.first-fundamental-form)例 2。
+
+    （1）由讲解里${F=0}$时的式子，证明${K=-\frac1{2\mu}\bigl[(\ln\mu)_{xx}+(\ln\mu)_{yy}\bigr]}$。
+
+    （2）那一节例 2 的墨卡托地图上，${\mu=\cos^2\lambda}$，$\lambda$是纬度。可以验证${\cos\lambda=\frac1{\cosh(y/a)}}$。用（1）算出$K$，核对它是$\frac1{a^2}$。
+
+    （3）那一节第 7 题说明了：不存在既等角、又保持面积的地图。设地图画的是半径为$a$的球面的一块。证明面积放大倍数$\frac1\mu$在地图内部任何一点都取不到局部最大值。所以放大得最厉害的地方，不会在地图中间。
+  hints:
+    - |
+      （1）${E=G=\mu}$，所以${\sqrt{EG}=\mu}$。（2）先写出$\ln\mu$，它只和$y$有关。
+
+      （3）$\frac1\mu$取局部最大值的点，就是$\ln\mu$取局部最小值的点。在那一点，$\ln\mu$沿$x$方向、沿$y$方向各是怎样的？
+    - |
+      （1）${\frac{E_y}{\sqrt{EG}}=\frac{\mu_y}\mu=(\ln\mu)_y}$，$\frac{G_x}{\sqrt{EG}}$同理。（2）${\ln\mu=-2\ln\cosh\frac ya}$。
+
+      （3）固定$y$，$\ln\mu$是$x$的一元函数，在那一点取局部最小值。用[凹凸性与拐点](lesson:math.calculus.concavity#thm-second-derivative-test)里的二阶导数判别法（second derivative test），说明它的二阶导数不能是负的。
+    - |
+      （1）把讲解里${F=0}$时的式子写成$x$、$y$的，代进去：
+      $$
+      K=-\frac1{2\mu}\Bigl[\Bigl(\frac{\mu_y}\mu\Bigr)_y+\Bigl(\frac{\mu_x}\mu\Bigr)_x\Bigr]=-\frac1{2\mu}\bigl[(\ln\mu)_{xx}+(\ln\mu)_{yy}\bigr].
+      $$
+
+      （2）${(\ln\mu)_y=-\frac2a\tanh\frac ya}$，再求一次导得$-\frac2{a^2\cosh^2(y/a)}$，${(\ln\mu)_{xx}=0}$。又${\mu=\frac1{\cosh^2(y/a)}}$，所以
+      $$
+      K=-\frac{\cosh^2(y/a)}2\cdot\Bigl(-\frac2{a^2\cosh^2(y/a)}\Bigr)=\frac1{a^2}.
+      $$
+      只用地图上的$\mu$，就量出了地球的弯曲。
+
+      （3）设$\frac1\mu$在内部的点$q$取局部最大值。那么$\ln\mu$在$q$取局部最小值。固定$y$，把$\ln\mu$看成一元函数，它在$q$处导数是零。
+
+      它的二阶导数若是负的，由[凹凸性与拐点](lesson:math.calculus.concavity#thm-second-derivative-test)里的二阶导数判别法，$q$是局部最大值点。它又是局部最小值点，$\ln\mu$在$q$附近只能是常数，二阶导数是零，矛盾。所以${(\ln\mu)_{xx}\ge0}$，同样${(\ln\mu)_{yy}\ge0}$。
+
+      由（1），$q$处${K\le0}$。可球面上${K=\frac1{a^2}>0}$，矛盾。所以等角地图把面积放大得最厉害的地方，不会在中间某一点。墨卡托地图正是越往两极放得越大，赤道上放大得最少。
+  reference: |
+    （1）$E=G=\mu$，$\sqrt{EG}=\mu$，$E_y/\mu=(\ln\mu)_y$，$G_x/\mu=(\ln\mu)_x$，代入正交坐标公式得$K=-\Delta\ln\mu/(2\mu)$。
+
+    （2）$\mu=\operatorname{sech}^2(y/a)$，$\ln\mu=-2\ln\cosh(y/a)$，$(\ln\mu)_{yy}=-2/(a^2\cosh^2(y/a))$，$K=-\frac{\cosh^2}2\cdot(-\frac2{a^2\cosh^2})=1/a^2$。
+
+    （3）$1/\mu$内部局部极大$\Leftrightarrow\ln\mu$局部极小；一元截面在极小点二阶导数$\ge0$（若$<0$，由二阶导数判别法（`concavity#thm-second-derivative-test`）是极大值点，又是极小值点，截面局部为常数，二阶导数为$0$，矛盾）；故$\Delta\ln\mu\ge0$，$K\le0$，与$K=1/a^2$矛盾。面积放大倍数没有内部局部极大，墨卡托在两极趋于无穷。
+
+- id: p7
+  tier: thinking
+  statement: |
+    瓦楞纸板（corrugated board）中间夹着一层波浪形的纸。屋顶用的波纹板，也压成一道道平行的波纹。设一张波纹板是${z=h\sin\frac x\ell}$，${h,\ell>0}$，波纹沿$y$方向延伸。把它理想化成没有厚度的曲面。
+
+    （1）取朝上的单位法向量，求波峰${x=\frac{\pi\ell}2}$处的两个:term[主曲率]{id="math.differential-geometry.principal-curvature"}、两个:term[主方向]{id="math.differential-geometry.principal-direction"}和$K$。
+
+    （2）把板顺着波纹的方向弯成拱，板上的点$(x,y,z)$送到${\bigl(x,\ (R+z)\sin\frac yR,\ (R+z)\cos\frac yR-R\bigr)}$。这里$R$比$h$大得多，每道波纹的横截面不变，沿$y$的直线弯成圆弧。
+
+    求弯过以后波峰处的$K$。沿波峰的线、沿波谷的线，长度各变成原来的几倍？这样弯，板能不能只弯不伸？
+
+    （3）现实里板有厚度，能伸缩一点。为什么板越薄，越接近只弯不伸？一张厚为$t$的平板不压波纹，直接弯成半径为$R$的圆弧，表层伸缩多少？和（2）比一比，说说压出波纹以后，为什么顺着波纹就难弯了。
+  hints:
+    - |
+      （1）用$(x,y)$作参数，在波峰处$\mathrm I$是单位矩阵。（2）把新曲面写成以$(x,y)$为参数的式子，在波峰处求$E,F,G$和$L,M,N$。$K$和法向取哪一侧无关。
+
+      （3）弯的时候，板里哪一层不伸缩？
+    - |
+      （1）波峰处${\vb r_x=(1,0,0)}$，${\vb r_y=(0,1,0)}$，${\vb n=(0,0,1)}$。二阶偏导数只有$\vb r_{xx}$不为零。
+
+      （2）记${f=h\sin\frac x\ell}$、${\rho=R+f}$、${\varphi=\frac yR}$。新曲面是${\vb s=(x,\ \rho\sin\varphi,\ \rho\cos\varphi-R)}$。波峰处${f'=0}$，$\vb s_x$、$\vb s_y$互相垂直。
+
+      （3）按弹性力学的薄板模型，弯曲的难度和厚度的立方成正比。拉伸的难度只和厚度成正比。
+    - |
+      （1）${\vb r_{xx}=\bigl(0,0,-\frac h{\ell^2}\bigr)}$，所以${L=-\frac h{\ell^2}}$，${M=N=0}$。主曲率是$-\frac h{\ell^2}$和零，主方向沿$x$轴和$y$轴。所以${K=0}$，波峰往下拱，沿波纹却是直的。
+
+      （2）波峰处${\vb s_x=(1,0,0)}$，${\vb s_y=\frac\rho R(0,\ \cos\varphi,\ -\sin\varphi)}$，法向取背离拱的轴的${\vb n=(0,\ \sin\varphi,\ \cos\varphi)}$。于是${E=1}$，${F=0}$，${G=\frac{\rho^2}{R^2}}$。又${L=f''=-\frac h{\ell^2}}$，${M=0}$，${N=-\frac\rho{R^2}}$。所以
+      $$
+      K=\frac{LN}{EG}=\frac h{\ell^2(R+h)}\approx\frac h{\ell^2R}.
+      $$
+      弯以前处处${K=0}$，弯过以后波峰处不是零。由高斯绝妙定理，这样弯不是局部等距，板一定得伸缩。
+
+      沿波峰的线弯成半径为${R+h}$的圆弧，长度变成原来的$\frac{R+h}R$倍。沿波谷的线是$\frac{R-h}R$倍。波峰拉长、波谷压短，都差约$\frac hR$。
+
+      （3）弯的时候，中面不伸缩，离中面越远伸缩越大。厚为$t$的平板弯成半径$R$，表层伸缩约$\frac t{2R}$。按第 2 级提示的薄板模型，厚度减半，弯曲的难度降到原来的$\frac18$，拉伸只降到$\frac12$。所以越薄，越宁可只弯不伸。
+
+      压出波纹以后，顺着波纹弯，波峰、波谷要伸缩约$\frac hR$，而且是整个厚度一起伸缩。波纹高$h$比板厚$t$大得多，这比平板弯曲时的$\frac t{2R}$大得多，又是最费劲的拉伸。所以顺着波纹很难弯，这正是把板压成波纹的用处。
+  reference: |
+    （1）$L=-h/\ell^2$，$M=N=0$，$\mathrm I=\mathrm{id}$：主曲率$-h/\ell^2$（沿$x$）、$0$（沿$y$），$K=0$（处处$K=0$）。
+
+    （2）$\vb s=(x,\rho\sin\varphi,\rho\cos\varphi-R)$，$\rho=R+h\sin(x/\ell)$，$\varphi=y/R$。波峰处$E=1$，$F=0$，$G=\rho^2/R^2$，$\vb n$径向向外，$L=-h/\ell^2$，$M=0$，$N=-\rho/R^2$，$K=h/(\ell^2(R+h))\ne0$，故不是局部等距，须伸缩。波峰线长变为$(R+h)/R$倍，波谷线$(R-h)/R$倍。
+
+    （3）弯曲：应变$\propto$离中面距离，表层$t/(2R)$；弯曲刚度$\propto t^3$，拉伸刚度$\propto t$，薄板宁可等距变形。波纹板顺波纹弯须中面伸缩$\pm h/R$，$h\gg t$，且是薄膜应变，代价远大于平板弯曲，故波纹使板顺波纹方向变硬。
+
+- id: p8
+  tier: thinking
+  statement: |
+    1820 年代，高斯主持汉诺威王国的大地测量。设想测量员只在地面上量距离和角度，不量到地心，也不看星星和铅垂线。
+
+    （1）测量员量出，这一带地面上处处${K=\frac1{b^2}}$，$b$是一个常数。他能断定这一带地面是一块半径为$b$的球面吗？
+
+    （2）地球半径取$6371\,\mathrm{km}$，用讲解旁白里的近似式估算。地面上半径${r=100\,\mathrm{km}}$的一圈，周长比$2\pi r$短多少米？约是周长的几分之一？
+
+    （3）测量员能不能分辨，地面是一个大球的外表面，还是一个空心大球的内表面？能不能分辨地面是球面，还是半径很大的圆柱面？
+  hints:
+    - |
+      （1）回想第 2 题 E 项。能不能找到一张处处${K=\frac1{b^2}}$、却不是球面的曲面？（2）地球半径记作$R$，${K=\frac1{R^2}}$。
+
+      （3）两种情形下，第一基本形式一样吗？$K$一样吗？
+    - |
+      （1）试旋转曲面。子午线的弧长记作$u$，到轴的距离记作$\rho(u)$，这时${\mathrm I=\dd u^2+\rho^2\,\dd\theta^2}$。由讲解里特例的式子，处处${K=\frac1{b^2}}$就是${\rho''=-\frac\rho{b^2}}$。
+
+      （2）$\frac\pi3\cdot\frac{r^3}{R^2}$，$r$、$R$都以千米计。
+
+      （3）大球的外表面和内表面是同一张曲面，只是法向取了相反的两侧。圆柱面上${K=0}$。
+    - |
+      （1）不能。取${\rho=cb\sin\frac ub}$，${0<c<1}$，${0<u<\pi b}$，它满足这个方程。${|\rho'|\le c<1}$，所以配得上高度${z(u)}$，使子午线的弧长仍是$u$。这张曲面两头尖，像纺锤，不是球面。
+
+      把$c\theta$当新的经度，它的$\mathrm I$就和半径为$b$的球面的一样。由[第一基本形式](lesson:math.differential-geometry.first-fundamental-form)一节同一组参数下系数相同的那条定理，两者局部等距。地面上量出的一切都相同。所以测量只定得出$K$，定不出曲面在空间里的样子。
+
+      （2）${\frac\pi3\cdot\frac{100^3}{6371^2}\approx0.0258\,\mathrm{km}}$，约$26\,\mathrm m$。周长约$628\,\mathrm{km}$，短了约两万四千分之一。要看出这么小的差别，量距离得很准，范围也不能太小。
+
+      （3）外表面和内表面是同一张曲面，第一基本形式完全一样。地面上量出的一切都一样，分辨不了。差别只在$\vb n$朝哪一侧，要抬头看天或看铅垂线才知道。
+
+      球面和圆柱面却分得开：一个${K=\frac1{R^2}}$，一个${K=0}$，量一圈的周长就知道。测量里更常用三角形，它的内角和也藏着$K$的信息，见以后的[高斯-博内定理](lesson:math.differential-geometry.gauss-bonnet)。
+  reference: |
+    （1）不能。纺锤形旋转面$\rho=cb\sin(u/b)$（$0<c<1$，$z'=\sqrt{1-\rho'^2}$）处处$K=-\rho''/\rho=1/b^2$，不是球面；$\theta'=c\theta$时$\mathrm I=\dd u^2+b^2\sin^2(u/b)\,\dd\theta'^2$，与半径$b$的球面相同，局部等距，内蕴测量无法区分。$K$只定到局部等距为止（明金定理，不要求）。
+
+    （2）$\Delta C\approx\frac\pi3r^3/R^2=0.0258\,\mathrm{km}\approx26\,\mathrm m$，相对$2\pi r\approx628\,\mathrm{km}$约$4.1\times10^{-5}$（两万四千分之一）。
+
+    （3）内外表面是同一曲面，$\mathrm I$相同，内蕴测量无法区分（只差$\vb n$的取向，$\mathrm{II}$、$H$变号，$K$不变）。球面$K=1/R^2$与圆柱面$K=0$可由周长亏损区分。三角形内角和与$K$的关系留给高斯-博内定理，只定性提。

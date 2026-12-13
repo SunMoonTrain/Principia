@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 225" width="640" height="225" font-size="14">
+  <!-- 左：橘子皮（球面的一块）压平后从边缘往里裂开六道缝。右：纸卷成圆筒，竖线卷成母线。示意图，不按比例。 -->
+  <g fill="none" stroke="currentColor" stroke-width="1.5">
+    <!-- 穹顶形的橘子皮 -->
+    <path d="M33 110 A52 52 0 0 1 137 110 A52 13 0 0 1 33 110 Z" fill="var(--accent, #2563eb)" fill-opacity="0.15" stroke="none"/>
+    <path d="M33 110 A52 52 0 0 1 137 110"/>
+    <path d="M33 110 A52 13 0 0 0 137 110"/>
+    <path d="M33 110 A52 13 0 0 1 137 110" stroke-dasharray="4 3" stroke-width="1"/>
+    <path d="M85 58 L85 123" stroke-width="1"/>
+    <path d="M85 58 Q117 72 111 121.3" stroke-width="1"/>
+    <path d="M85 58 Q53 72 59 121.3" stroke-width="1"/>
+    <!-- 箭头 -->
+    <path d="M150 95 L184 95"/>
+    <!-- 压平后裂开的橘子皮 -->
+    <path d="M255 75 L262.8 39.5 A56 56 0 0 1 299.1 60.5 L272.3 85 L306.9 74 A56 56 0 0 1 306.9 116 L272.3 105 L299.1 129.5 A56 56 0 0 1 262.8 150.5 L255 115 L247.2 150.5 A56 56 0 0 1 210.9 129.5 L237.7 105 L203.1 116 A56 56 0 0 1 203.1 74 L237.7 85 L210.9 60.5 A56 56 0 0 1 247.2 39.5 L255 75 Z" fill="var(--accent, #2563eb)" fill-opacity="0.15"/>
+    <!-- 纸 -->
+    <rect x="365" y="55" width="90" height="80" fill="var(--accent, #2563eb)" fill-opacity="0.15"/>
+    <path d="M387.5 55 L387.5 135 M410 55 L410 135 M432.5 55 L432.5 135" stroke-width="1"/>
+    <!-- 箭头 -->
+    <path d="M466 95 L500 95"/>
+    <!-- 圆筒 -->
+    <path d="M535 55 L535 135 A30 8 0 0 0 595 135 L595 55 A30 8 0 0 1 535 55 Z" fill="var(--accent, #2563eb)" fill-opacity="0.15" stroke="none"/>
+    <ellipse cx="565" cy="55" rx="30" ry="8"/>
+    <path d="M535 55 L535 135 M595 55 L595 135"/>
+    <path d="M535 135 A30 8 0 0 0 595 135"/>
+    <path d="M535 135 A30 8 0 0 1 595 135" stroke-dasharray="4 3" stroke-width="1"/>
+    <path d="M550 61.9 L550 141.9 M565 63 L565 143 M580 61.9 L580 141.9" stroke-width="1"/>
+  </g>
+  <g fill="currentColor" stroke="none">
+    <path d="M192 95 L183 90 L183 100 Z"/>
+    <path d="M508 95 L499 90 L499 100 Z"/>
+  </g>
+  <g fill="currentColor" text-anchor="middle">
+    <text x="85" y="148">橘子皮</text>
+    <text x="255" y="176">压平：边上裂开</text>
+    <text x="410" y="176">一张纸</text>
+    <text x="565" y="176">卷成圆筒：不皱不裂</text>
+    <text x="160" y="210">球面的一块：<tspan font-style="italic">K</tspan> &gt; 0</text>
+    <text x="490" y="210">平面、圆柱面：<tspan font-style="italic">K</tspan> = 0</text>
+  </g>
+</svg>

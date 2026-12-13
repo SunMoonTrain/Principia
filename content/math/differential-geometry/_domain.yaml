@@ -275,3 +275,39 @@ glossary:
       沿正则曲面上的曲线，协变导数处处为$\vb 0$的切向量场叫平行向量场；由它在起点的值得到终点的值，叫平行移动，保持长度和夹角。
     definedIn: math.differential-geometry.covariant-derivative
     anchor: def-parallel-transport
+  - id: math.differential-geometry.theorema-egregium
+    zh: |
+      高斯绝妙定理
+    en: |
+      Theorema Egregium
+    brief: |
+      高斯曲率只由第一基本形式的系数及其一、二阶偏导数算出，局部等距的曲面在对应点高斯曲率相同；拉丁文原名意为绝妙的定理。
+    definedIn: math.differential-geometry.theorema-egregium
+    anchor: thm-theorema-egregium
+  - id: math.differential-geometry.intrinsic
+    zh: |
+      内蕴
+    en: |
+      intrinsic
+    brief: |
+      只由正则曲面第一基本形式的系数及其各阶偏导数算出的量是内蕴的，如长度、面积、高斯曲率；平均曲率不是。
+    definedIn: math.differential-geometry.theorema-egregium
+    anchor: def-intrinsic
+  - id: math.differential-geometry.geodesic
+    zh: |
+      测地线
+    en: |
+      geodesic
+    brief: |
+      正则曲面上二阶导数连续、速度处处不为$\vb 0$且沿曲线平行的曲线，即$\frac{D\vb r'}{\dd t}=\vb 0$；它的速率不变，如球面上匀速走的大圆。
+    definedIn: math.differential-geometry.geodesics
+    anchor: def-geodesic
+  - id: math.differential-geometry.geodesic-curvature
+    zh: |
+      测地曲率
+    en: |
+      geodesic curvature
+    brief: |
+      正则曲面上以弧长为参数的曲线，由$\frac{D\vb T}{\dd s}=\kappa_g\,\vb n\times\vb T$定出的数$\kappa_g$，$\vb T$、$\vb n$是单位切向量和单位法向量；相对$\vb n$左拐为正，测地线处处为$0$。
+    definedIn: math.differential-geometry.geodesics
+    anchor: def-geodesic-curvature

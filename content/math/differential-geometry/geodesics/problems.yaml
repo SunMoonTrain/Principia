@@ -1,0 +1,284 @@
+- id: p1
+  tier: easy
+  statement: |
+    设$S$是:term[正则曲面]{id="math.differential-geometry.regular-surface"}。下面哪些说法对？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        $S$上含有一段直线，写成${\vb r(t)=\vb p+t\vb v}$，${\vb v\ne\vb 0}$。按这个参数走，它是$S$的:term[测地线]{id="math.differential-geometry.geodesic"}。
+      - |
+        $\vb r(t)$是$S$的测地线，常数${c\ne0}$。那么$\vb r(ct)$也是$S$的测地线。
+      - |
+        $S$上以弧长为参数、二阶导数连续的曲线，处处有${|\kappa_g|\le\kappa}$。
+      - |
+        圆柱面${x^2+y^2=1}$被平面${z=y}$截出一个椭圆。按弧长取参数，它是圆柱面的测地线。
+      - |
+        $\vb r(t)$是$S$的测地线。那么${t>0}$时，$\vb r(t^2)$也是$S$的测地线。
+    value: [1, 2, 3]
+  hints:
+    - |
+      A、B、E 直接用定义：求出速度，再看它的:term[协变导数]{id="math.differential-geometry.covariant-derivative"}是不是$\vb 0$。C 用把$\kappa$、$\kappa_n$、$\kappa_g$联系起来的那条定理。D 把圆柱面摊平。
+    - |
+      A：${\vb r''=\vb 0}$。B：由链式法则（chain rule），$\vb r(ct)$的二阶导数是$c^2\vb r''(ct)$。
+
+      D：椭圆是$(\cos t,\ \sin t,\ \sin t)$，摊平以后看它在平面上是什么曲线。E：测地线的速率不变。
+    - |
+      A 对：$\vb r''$是$\vb 0$，投影到切平面上也是$\vb 0$。B 对：$\vb r(ct)$的二阶导数是$c^2\vb r''(ct)$，切向部分仍是$\vb 0$。C 对：${\kappa^2=\kappa_n^2+\kappa_g^2\ge\kappa_g^2}$。
+
+      D 错：摊平以后，椭圆成了正弦曲线${y=\sin x}$，不是直线。:term[局部等距]{id="math.differential-geometry.local-isometry"}把测地线变成测地线，所以它不是测地线。E 错：速率是$2t\,|\vb r'(t^2)|$，随$t$变，而测地线的速率不变。所以选 A、B、C。
+  solution: |
+    选 A、B、C。
+
+    A 的$\vb r''=\vb 0$，切向部分当然是$\vb 0$。B 的二阶导数是$c^2\vb r''(ct)$，切向部分仍是$\vb 0$。C 由${\kappa^2=\kappa_n^2+\kappa_g^2}$得出。
+
+    D 摊平后是正弦曲线，不是直线。E 的速率是$2t\,|\vb r'(t^2)|$，不是常数。同一条轨迹，换个走法就可能不再是测地线。
+
+- id: p2
+  tier: easy
+  statement: |
+    场地自行车赛的赛道在弯道处向内倾斜，比赛按逆时针方向骑（从上往下看）。设某段弯道的路面和水平面成$42^\circ$，车手沿路面上一圈水平的圆骑，圆的半径是$25\,\mathrm m$。
+
+    把这段路面看成正则曲面，取离开路面、朝上的单位法向量$\vb n$。求这个圆的:term[测地曲率]{id="math.differential-geometry.geodesic-curvature"}$\kappa_g$，带正负号，以$\mathrm{m^{-1}}$为单位，保留三位有效数字。
+  answer:
+    type: number
+    value: cos(42*pi/180)/25
+    unit: |
+      $\mathrm{m^{-1}}$
+  tolerance: { rel: 2.0e-3 }
+  hints:
+    - |
+      照定义算：$\frac{D\vb T}{\dd s}$是$\vb r''$在切平面上的部分，再看它是$\vb n\times\vb T$的几倍。$\vb n\times\vb T$指向哪里，要头朝$\vb n$、面朝前进方向去看。
+    - |
+      以弧长为参数，$\vb r''$水平地指向圆心，长$\frac1{25}$。路面上过这一点、和$\vb T$垂直的方向，是沿坡往下、朝场内的方向，和水平面成$42^\circ$。逆时针骑时场内在左手边，所以这个方向就是$\vb n\times\vb T$。
+    - |
+      $\vb n\times\vb T$在切平面里，又垂直于$\vb T$。所以$\kappa_g$就是$\vb r''$在$\vb n\times\vb T$上的分量：
+
+      $$
+      \kappa_g=\vb r''\cdot(\vb n\times\vb T)=\frac{\cos42^\circ}{25}\approx0.0297\,\mathrm{m^{-1}}.
+      $$
+
+      填$0.0297$。正号说明，相对朝上的$\vb n$，车手往左也就是往场内拐。平地上骑同样大小的圆，$\kappa_g$是$0.04\,\mathrm{m^{-1}}$，这里只有它的约$0.74$倍。另一部分弯由倾斜的路面逼出来，算在$\kappa_n$里。
+  solution: |
+    以弧长为参数，$\vb r''$水平指向圆心，长$\frac1{25}\,\mathrm{m^{-1}}$。路面上和$\vb T$垂直、沿坡往下朝场内的方向就是$\vb n\times\vb T$，它和水平面成$42^\circ$。所以
+
+    $$
+    \kappa_g=\vb r''\cdot(\vb n\times\vb T)=\frac{\cos42^\circ}{25}\approx0.0297\,\mathrm{m^{-1}}.
+    $$
+
+    正号表示相对朝上的$\vb n$往左拐，也就是往场内拐。取朝下的$\vb n$，答案就成了负的。
+
+- id: p3
+  tier: medium
+  statement: |
+    一个花瓶的外壁是旋转曲面（surface of revolution），由曲线${\rho=2+\sin z}$绕$z$轴转一圈得到。这里${0<z<2\pi}$，$\rho$是到轴的距离，长度以分米为单位。
+
+    一只蚂蚁沿外壁上一圈水平的圆匀速爬。只在哪几圈上，它走的是:term[测地线]{id="math.differential-geometry.geodesic"}？求这几圈的周长之和，以分米为单位，保留三位有效数字。
+  answer:
+    type: number
+    value: 8*pi
+    unit: |
+      $\mathrm{dm}$
+  tolerance: { rel: 2.0e-3 }
+  hints:
+    - |
+      用$(z,\varphi)$作参数，$\varphi$是绕轴转的角，写出:term[第一基本形式]{id="math.differential-geometry.first-fundamental-form"}。求出要用的:term[克里斯托费尔符号]{id="math.differential-geometry.christoffel-symbols"}，再把${z=z_0}$、${\varphi=t}$代进测地线方程。
+    - |
+      曲面是${\vb r=(\rho\cos\varphi,\ \rho\sin\varphi,\ z)}$，${\rho=\rho(z)}$。所以${E=1+\rho'^2}$，${F=0}$，${G=\rho^2}$。查[曲面上的克里斯托费尔符号](lesson:math.differential-geometry.christoffel-symbols)讲解里${F=0}$时的那张表，${\Gamma^z_{\varphi\varphi}=-\frac{\rho\rho'}{1+\rho'^2}}$。
+    - |
+      沿这一圈${z'=0}$，${\varphi'=1}$，$\varphi$那个方程自动成立。$z$那个方程成了${-\frac{\rho\rho'}{1+\rho'^2}=0}$，也就是${\rho'(z_0)=0}$。
+
+      ${\rho'=\cos z}$，它在$\frac\pi2$和$\frac{3\pi}2$处为零。那两圈的半径是$3$和$1$分米。周长之和是${2\pi(3+1)=8\pi\approx25.1}$分米，填$25.1$。
+
+      这两圈是瓶身最鼓的一圈和瓶颈最细的一圈。别的圈上，蚂蚁得一直朝一侧拐。
+  solution: |
+    用参数$(z,\varphi)$，有
+
+    $$
+    E=1+\rho'^2,\quad F=0,\quad G=\rho^2,\qquad\Gamma^z_{\varphi\varphi}=-\frac{\rho\rho'}{1+\rho'^2}.
+    $$
+
+    把${z=z_0}$、${\varphi=t}$代进测地线方程，得${\rho'(z_0)=0}$。${\rho'=\cos z}$，它在$\frac\pi2$和$\frac{3\pi}2$处为零。那两圈的半径是$3$和$1$，周长之和是${8\pi\approx25.1}$分米。只有最鼓、最细的两圈是测地线。
+
+- id: p4
+  tier: medium
+  statement: |
+    一个蛋筒的锥面，口沿是半径$2\,\mathrm{cm}$的圆，从尖沿侧面量到口沿长$14\,\mathrm{cm}$。设想把锥面往口外一直延伸，只去掉尖。
+
+    一只蚂蚁在锥面上沿一条:term[测地线]{id="math.differential-geometry.geodesic"}爬，不经过尖，从很远处爬来，又爬到很远处去。它爬过的路线和自己交叉几次？
+  answer:
+    type: number
+    value: 3
+    exact: true
+  hints:
+    - |
+      圆锥面沿一条母线（generatrix）剪开，和扇形:term[局部等距]{id="math.differential-geometry.local-isometry"}，测地线变成直线。扇形的圆心角见[协变导数与平行移动](lesson:math.differential-geometry.covariant-derivative)例 1。锥面上的同一点，在展开图里是什么样的两点？
+    - |
+      半顶角$\alpha$满足${\sin\alpha=\frac2{14}=\frac17}$，圆心角是${\beta=2\pi\sin\alpha=\frac{2\pi}7}$。在展开的平面上以尖为原点用极坐标$(\rho,\psi)$，$\psi$可以一直往下数。两点到尖一样远、$\psi$差$\beta$的整数倍，就是锥面上的同一点。
+    - |
+      设直线离原点最近的一点在$\psi_0$处，直线是${\rho=\frac d{\cos(\psi-\psi_0)}}$。$\psi$只在$\psi_0$两侧各$\frac\pi2$以内取值。到尖一样远的两点，$\psi$在$\psi_0$两侧对称，相差${2t}$。这里${0<2t<\pi}$。
+
+      要${2t=k\beta}$（$k$是正整数），就得${k<\frac\pi\beta=\frac72}$。所以${k=1,2,3}$，每个$k$给出一个交点。共交叉$3$次，填$3$。锥面越尖，$\beta$越小，交叉的次数越多。
+  solution: |
+    ${\sin\alpha=\frac17}$，展开后是圆心角${\beta=\frac{2\pi}7}$的扇形，测地线是不过尖的直线。从尖看，这条直线张开的角是$\pi$。
+
+    直线上到尖一样远、张角差$\beta$的整数倍的两点，是锥面上的同一点。张角差取$\beta$的一、二、三倍，都小于$\pi$。$4\beta$已经超过$\pi$，所以交叉$3$次。
+
+- id: p5
+  tier: hard
+  statement: |
+    把讲解里的两条定理证完整。设$S$是:term[正则曲面]{id="math.differential-geometry.regular-surface"}。
+
+    （1）证明$S$上:term[测地线]{id="math.differential-geometry.geodesic"}的速率不变。
+
+    （2）设$S$是等值面（level surface）${f(x,y,z)=c}$，在它上面处处${\nabla f\ne\vb 0}$。曲线$\vb r(s)$在$S$上，以弧长为参数，二阶导数连续。证明它是测地线，当且仅当有函数$\lambda(s)$使${\vb r''=\lambda\nabla f}$。
+
+    （3）对（2）里的曲线，记${\vb T=\vb r'}$，$\vb n$是局部参数化自带的单位法向量。证明$\frac{D\vb T}{\dd s}$垂直于$\vb T$，并且${\kappa^2=\kappa_n^2+\kappa_g^2}$。再证明它是测地线，当且仅当处处${\kappa_g=0}$。
+  hints:
+    - |
+      （1）对$\vb r'\cdot\vb r'$求导，再想想导数的法向部分点乘切向量是多少。（2）:term[协变导数]{id="math.differential-geometry.covariant-derivative"}是$\vb r''$去掉法向部分。$\nabla f$和切平面是什么关系？
+
+      （3）$\vb n$、$\vb T$、$\vb n\times\vb T$是一组什么样的基？
+    - |
+      （1）${(\vb r'\cdot\vb r')'=2\vb r''\cdot\vb r'}$。$\vb r''$的法向部分和$\vb r'$垂直，所以这等于${2\frac{D\vb r'}{\dd t}\cdot\vb r'}$。
+
+      （2）由[正则曲面与切平面](lesson:math.differential-geometry.regular-surfaces#thm-tangent-plane)里的切平面定理，$T_pS$垂直于$\nabla f(p)$。（3）$\vb r''$的切向部分是$\frac{D\vb T}{\dd s}$，法向部分是$\kappa_n\vb n$。
+    - |
+      （1）$\vb r''$的法向部分和切向量$\vb r'$垂直，所以
+
+      $$
+      (\vb r'\cdot\vb r')'=2\vb r''\cdot\vb r'=2\frac{D\vb r'}{\dd t}\cdot\vb r'.
+      $$
+
+      测地线上${\frac{D\vb r'}{\dd t}=\vb 0}$，所以$|\vb r'|^2$不变，速率不变。
+
+      （2）切平面$T_pS$垂直于$\nabla f(p)$，而${\nabla f\ne\vb 0}$。所以$S$的法向就是$\nabla f$的方向。$\frac{D\vb r'}{\dd s}$是$\vb r''$在切平面上的投影。它为$\vb 0$，当且仅当$\vb r''$和$\nabla f$平行。
+
+      这就是${\vb r''=\lambda\nabla f}$，其中${\lambda=\frac{\vb r''\cdot\nabla f}{|\nabla f|^2}}$是$s$的函数。
+
+      （3）$|\vb T|=1$，照（1）的算法，
+
+      $$
+      0=(\vb T\cdot\vb T)'=2\frac{D\vb T}{\dd s}\cdot\vb T,
+      $$
+
+      所以$\frac{D\vb T}{\dd s}$垂直于$\vb T$。它又在切平面里，所以是$\vb n\times\vb T$的倍数，$\kappa_g$有定义。
+
+      $\vb r''$的法向部分是${(\vb r''\cdot\vb n)\vb n=\kappa_n\vb n}$，切向部分是$\frac{D\vb T}{\dd s}$。所以${\vb r''=\kappa_n\vb n+\kappa_g\,\vb n\times\vb T}$。
+
+      $\vb n$和$\vb n\times\vb T$是互相垂直的单位向量。$|\vb r''|$又是曲率$\kappa$，取长度的平方，得${\kappa^2=\kappa_n^2+\kappa_g^2}$。$\vb n\times\vb T$不为零，所以${\kappa_g\equiv0}$就是${\frac{D\vb T}{\dd s}\equiv\vb 0}$。这正是说$\vb r$是测地线。
+  reference: |
+    （1）$(\vb r'\cdot\vb r')'=2\vb r''\cdot\vb r'=2\frac{D\vb r'}{\dd t}\cdot\vb r'=0$。（2）$T_pS\perp\nabla f(p)$且$\nabla f\ne\vb 0$，法向即$\nabla f$方向；投影为零当且仅当$\vb r''\parallel\nabla f$，$\lambda=\vb r''\cdot\nabla f/|\nabla f|^2$。（3）$(\vb T\cdot\vb T)'=2\frac{D\vb T}{\dd s}\cdot\vb T=0$，$\frac{D\vb T}{\dd s}\in T_pS$且$\perp\vb T$，故为$\vb n\times\vb T$的倍数；$\vb r''=\kappa_n\vb n+\kappa_g\vb n\times\vb T$，正交分解取模得$\kappa^2=\kappa_n^2+\kappa_g^2$；$\kappa_g\equiv0\iff\frac{D\vb T}{\dd s}\equiv\vb 0$。
+
+- id: p6
+  tier: hard
+  statement: |
+    球面半径为$a$，用余纬$\theta$、经度$\varphi$作参数。自带的$\vb n$朝外。记${\vb e_\theta=\frac1a\vb r_\theta}$（朝南），${\vb e_\varphi=\frac1{a\sin\theta}\vb r_\varphi}$（朝东）。曲线$\bigl(\theta(s),\varphi(s)\bigr)$以弧长为参数，不经过两极。
+
+    （1）证明沿这条曲线有下式。
+
+    $$
+    \frac{D\vb e_\varphi}{\dd s}=-\cos\theta\,\varphi'\,\vb e_\theta,\qquad\frac{D\vb e_\theta}{\dd s}=\cos\theta\,\varphi'\,\vb e_\varphi
+    $$
+
+    （2）:term[恒向线]{id="math.differential-geometry.rhumb-line"}（rhumb line）和每条经线都成角$\alpha$，${0<\alpha<\frac\pi2}$，往东北走。求它的:term[测地曲率]{id="math.differential-geometry.geodesic-curvature"}，说明它往哪边拐。
+
+    （3）船从赤道出发，沿${\alpha=45^\circ}$的恒向线一直开向北极。[第一基本形式](lesson:math.differential-geometry.first-fundamental-form)第 3 题算过，航程是有限的。把一路上的$\kappa_g$对弧长积分，累计往左拐了多少？
+  hints:
+    - |
+      （1）用:term[协变导数]{id="math.differential-geometry.covariant-derivative"}的坐标式，$\Gamma^k_{ij}$用[曲面上的克里斯托费尔符号](lesson:math.differential-geometry.christoffel-symbols)例 2 的。注意$\vb e_\varphi$的分量$\frac1{a\sin\theta}$沿曲线在变。
+
+      （2）把单位切向量写成$\vb e_\theta$、$\vb e_\varphi$的组合，系数是常数。（3）把$\kappa_g\,\dd s$写成$\theta$的式子。
+    - |
+      （1）$\vb e_\varphi$的分量是$\bigl(0,\frac1{a\sin\theta}\bigr)$。$\vb e_\theta$的分量是$\bigl(\frac1a,0\bigr)$。
+
+      （2）${\vb T=-\cos\alpha\,\vb e_\theta+\sin\alpha\,\vb e_\varphi}$。朝东的分量是${a\sin\theta\,\varphi'}$，所以${\varphi'=\frac{\sin\alpha}{a\sin\theta}}$。又${\vb n\times\vb e_\theta=\vb e_\varphi}$，${\vb n\times\vb e_\varphi=-\vb e_\theta}$。
+
+      （3）${\theta'=-\frac{\cos\alpha}a}$。
+    - |
+      （1）对$\vb e_\varphi$，$\theta$分量是${\Gamma^\theta_{\varphi\varphi}\varphi'\cdot\frac1{a\sin\theta}=-\frac{\cos\theta\,\varphi'}a}$。$\varphi$分量是下式，两项抵消：
+
+      $$
+      \Bigl(\frac1{a\sin\theta}\Bigr)'+\Gamma^\varphi_{\theta\varphi}\,\theta'\,\frac1{a\sin\theta}=-\frac{\cos\theta\,\theta'}{a\sin^2\theta}+\frac{\cos\theta\,\theta'}{a\sin^2\theta}=0.
+      $$
+
+      乘上$\vb r_\theta$，得${-\cos\theta\,\varphi'\,\vb e_\theta}$。对$\vb e_\theta$，只有$\varphi$分量不为零，是${\Gamma^\varphi_{\varphi\theta}\varphi'\cdot\frac1a}$。乘上$\vb r_\varphi$，得${\cos\theta\,\varphi'\,\vb e_\varphi}$。
+
+      （2）系数是常数，由（1），
+
+      $$
+      \frac{D\vb T}{\dd s}=\cos\theta\,\varphi'\,(-\sin\alpha\,\vb e_\theta-\cos\alpha\,\vb e_\varphi)=\cos\theta\,\varphi'\,\vb n\times\vb T.
+      $$
+
+      所以${\kappa_g=\cos\theta\,\varphi'=\frac{\sin\alpha\cot\theta}a}$。北半球它是正的，相对朝外的$\vb n$往左拐，也就是朝北偏。${\alpha=\frac\pi2}$时，就是例 1 的纬线。
+
+      （3）${\dd s=-\frac a{\cos\alpha}\dd\theta}$，所以${\kappa_g\,\dd s=-\tan\alpha\cot\theta\,\dd\theta}$。$\theta$从$\frac\pi2$减到$0$，累计的角是
+
+      $$
+      \tan\alpha\int_0^{\pi/2}\cot\theta\,\dd\theta=+\infty.
+      $$
+
+      船开过的路有限，往左拐的角却无穷大。越近北极，$\cot\theta$越大，一小段路就要拐很多，这正是它绕着北极转个不停。
+  reference: |
+    （1）$\vb e_\varphi=(0,\frac1{a\sin\theta})$：$\theta$分量$\Gamma^\theta_{\varphi\varphi}\varphi'/(a\sin\theta)=-\cos\theta\varphi'/a$；$\varphi$分量$-\cos\theta\theta'/(a\sin^2\theta)+\cot\theta\,\theta'/(a\sin\theta)=0$。$\vb e_\theta=(\frac1a,0)$：$\varphi$分量$\cot\theta\varphi'/a$，乘$\vb r_\varphi$得$\cos\theta\varphi'\vb e_\varphi$。（2）$\vb T=-\cos\alpha\vb e_\theta+\sin\alpha\vb e_\varphi$，$\frac{D\vb T}{\dd s}=\cos\theta\varphi'(-\sin\alpha\vb e_\theta-\cos\alpha\vb e_\varphi)=\cos\theta\varphi'\,\vb n\times\vb T$；$\varphi'=\sin\alpha/(a\sin\theta)$，$\kappa_g=\sin\alpha\cot\theta/a>0$，左拐（偏北）。（3）$\kappa_g\dd s=\tan\alpha\cot\theta\,|\dd\theta|$，$\int_0^{\pi/2}\cot\theta\dd\theta$发散，累计转角无穷，航程$\pi a/(2\cos\alpha)$有限。
+
+- id: p7
+  tier: thinking
+  statement: |
+    [第一基本形式](lesson:math.differential-geometry.first-fundamental-form)一节讲过，墨卡托地图（Mercator projection）等角，恒向线（rhumb line）在图上是直线。由那一节例 2，纬度$\lambda$处球面上的长度，在图上放大成$\frac1{\cos\lambda}$倍。北半球同纬度两城之间的大圆航线，画在这张图上向北拱起。
+
+    （1）不算式子，用这个放大倍数说明：最短的路为什么在图上往北拱，而不是往南拱？
+
+    （2）大圆航线更短，可早年的远洋航行，多半是保持一个固定的航向开，走恒向线。从船上要知道什么、要做什么想一想，原因是什么？要大致沿大圆走，又可以怎样借用恒向线？
+
+    （3）从赤道上一点出发，朝北偏东$45^\circ$走。沿大圆走，最北到北纬多少度？沿恒向线走呢？
+  hints:
+    - |
+      （1）图上同样长的一段，画在北边和画在南边，代表的真实距离哪个短？（2）沿大圆走，航向一路在变。要知道该朝哪个方向，先得知道什么？
+
+      （3）用例 2 的克莱罗关系（Clairaut's relation）。
+    - |
+      （1）真实长度是图上长度的$\cos\lambda$倍，越往北越「便宜」。（2）纬度可以看太阳、北极星测，经度在海上很难测准，要靠可靠的钟。
+
+      （3）出发时${\theta=90^\circ}$、${\psi=45^\circ}$。所以$\sin\theta\sin\psi$一路都是$\sin45^\circ$。
+    - |
+      （1）真实长度是图上长度的$\cos\lambda$倍，北边的每一厘米代表的路更短。图上的直线在图上量最短，可它全在两城的纬度上。往北拱一点，图上的路长了一些，可这些路落在更「便宜」的北边，真实的总长反而短了。往南拱，图上的路变长，又落到更「贵」的南边，只会更长。
+
+      （2）照恒向线走，一路只要保持同一个航向，不用随时知道自己的经度。沿大圆走，航向要随位置不断改，得随时知道自己的经纬度。在可靠的航海钟（marine chronometer）出现以前，海上很难测准经度，所以多照恒向线走。早年常见的办法还有：先开到目的地的纬度，再沿纬线一直往东或往西开。
+
+      要大致沿大圆走，可以把航线分成几段。每段保持一个固定的航向开，走的是恒向线。分得越细，越接近大圆。
+
+      （3）由克莱罗关系，$\sin\theta\sin\psi$一路都是$\sin45^\circ$。最北点航向正东，${\psi=90^\circ}$，所以${\sin\theta=\sin45^\circ}$，最北到北纬$45^\circ$，之后折向东南。恒向线却一直往北偏东$45^\circ$，绕着北极转无数圈，一直逼近北极，见那一节例 1。出发时方向一样，两条路越走分得越开。
+  reference: |
+    （1）真实长度＝图上长度×$\cos\lambda$，北边单位图长代表的真实路程短；直线（恒向线）全在两城纬度上，向北拱以较长的图上路径换取更小的$\cos\lambda$，真实总长更短；向南拱两头都吃亏（类比折射率随位置变的光线弯曲）。（2）恒向线只需保持航向，不需随时知道经度；大圆要随位置调整航向，需经度，航海钟以前难测；常用纬度航行。近似：把大圆分成若干段恒向线。（3）克莱罗：$\sin\theta\sin\psi=\sin45^\circ$，最北点$\psi=90^\circ$，$\theta=45^\circ$，北纬$45^\circ$；恒向线趋于北极、绕无数圈。
+
+- id: p8
+  tier: thinking
+  statement: |
+    照[曲线的曲率](lesson:math.differential-geometry.curvature)一节的理想模型，轮子只沿自己的朝向滚、不往侧面滑。在平地上，方向盘的角度定的是路的曲率，固定一个角度，车就绕一个圆走。讲解开头说，在很大的球形场地上，方向盘回正、车速不变，车走的是:term[测地线]{id="math.differential-geometry.geodesic"}。下面都设场地比车大得多，车速不变。
+
+    （1）在球形场地上，把方向盘固定在一个不为零的角度。这时固定不变的，是路线的曲率，还是:term[测地曲率]{id="math.differential-geometry.geodesic-curvature"}？
+
+    （2）球形场地的半径是$a$，取朝外的单位法向量。方向盘固定后${\kappa_g=c>0}$。车沿什么样的曲线跑，会不会回到出发点？$c$很小、很大时，各是什么样？
+
+    （3）换成半径为$R$的圆柱形场地，方向盘照样固定，测地曲率的绝对值是${c>0}$。车会回到出发点吗？$c$很小时，路线大致什么样？
+  hints:
+    - |
+      （1）方向盘回正时，路线的曲率是多少？车在地面上能感觉到的拐弯，是哪一部分？（2）找一条测地曲率处处等于$c$的圆，用例 1。
+
+      （3）把圆柱面摊平。
+    - |
+      （1）方向盘回正时走大圆，曲率是$\frac1a$，不是$0$。（2）例 1 的纬线${\kappa_g=\frac{\cot\theta_0}a}$。把球转一转，任何一个小圆都可以当成纬线。
+
+      （3）:term[局部等距]{id="math.differential-geometry.local-isometry"}保持协变导数，测地曲率最多差一个正负号。摊平以后，测地曲率就是平面上的有向曲率（signed curvature）。
+    - |
+      （1）车贴着地面，方向盘只管车头在地面上转多快，管不着地面在空间里怎样弯。方向盘回正时，大圆的曲率是$\frac1a$，测地曲率才是$0$。所以固定的是测地曲率，曲面逼出来的$\kappa_n$另外加在上面。平地上${\kappa_n=0}$，两者只差正负号，那一节就分不出来。
+
+      （2）由例 1，余纬$\theta_0$的纬线有${\kappa_g=\frac{\cot\theta_0}a}$。取${\cot\theta_0=ac}$，把球转一转，让这样的一个小圆过出发点、和出发的方向相切，圆心在车的左手边。和测地线一样，给定起点和方向，测地曲率是常数的曲线只有一条，这里不证。所以车沿这个小圆跑，会回到出发点。
+
+      小圆的周长是${2\pi a\sin\theta_0=\frac{2\pi a}{\sqrt{1+a^2c^2}}}$。$c$很小时它接近大圆，周长接近$2\pi a$。平地上$c$很小时，圆会大得没边；在球上却不会超过一个大圆。$c$很大时，小圆的半径约$\frac1c$，和平地上差不多。
+
+      （3）摊平后，测地曲率不变号的路线是平面上半径$\frac1c$的圆。卷回去是一条闭曲线，车会回到出发点。$c$很小时，这个圆比圆柱的周长大得多。卷回去，路线绕着圆柱转很多圈，先往上、再往下，上下跨度约$\frac2c$，还和自己交叉很多次。
+  reference: |
+    （1）方向盘定车头在切平面内的转向率，即$\kappa_g$；$\kappa_n$由曲面强加。回正时大圆$\kappa=1/a$、$\kappa_g=0$。平面上$\kappa_n=0$，$\kappa=|\kappa_g|$。（2）$\kappa_g=\cot\theta_0/a=c$的小圆（任意轴），由唯一性即为路线，闭合；周长$2\pi a/\sqrt{1+a^2c^2}$，$c\to0$趋于大圆，$c\to\infty$半径约$1/c$。（3）摊平：局部等距保持$|\kappa_g|$，平面上即半径$1/c$的圆，卷回闭合；$c$小时绕柱多圈、高度跨度$2/c$、多次自交。
