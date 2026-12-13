@@ -10,10 +10,11 @@
   1. 决定稿重做（2026-11-25 的原稿在旧电脑的会话备份目录里，丢了），这次放在仓库里：`docs/decisions/batch-28-differential-geometry.md`、`docs/decisions/batch-28-abstract-algebra.md`；你批了，各条全照推荐。
   2. 大纲改动落盘，单独一个提交：新建 `gauss-map`、`cyclic-groups`、`permutation-parity`、`integral-domains` 4 节，改标题 2 节、goal 6 节、前置 17 处（含拓扑 1 节、群表示论 2 节）。
   3. `plan.md` 加了「- 批次 28：」一项（顺延到批次 29 的、三条对照、两条线各 6 步的次序、大纲改动、做法），和批次 28 起用的写稿、审查提示词。
-- 没做：
-  1. 写、审、修订、复核：25 节都写完、审过了（2026-12-13），分六波：第一波 `regular-curves`、`regular-surfaces`、`divisibility`、`groups`，第二波 `curvature`、`first-fundamental-form`、`modular-arithmetic`，第三波 `frenet-frame`、`second-fundamental-form`、`subgroups`，第四波 `gauss-map`、`christoffel-symbols`、`cosets-lagrange`、`cyclic-groups`、`homomorphisms`、`symmetric-groups`，第五波 `principal-curvatures`、`covariant-derivative`、`group-actions`、`normal-subgroups`、`permutation-parity`，第六波 `theorema-egregium`、`geodesics`、`class-equation`、`isomorphism-theorems`。每波的记录见 plan.md「- 批次 28：」一项的「写下来以后」。剩下面的收尾。
-  2. 画廊 `packages/sim/src/GalleryDemo.tsx:33`、`:43` 的「最大公约数」改成「最大公因数」（写代码的会话改）。
-  3. 收尾：退回 `written`、随这一批复核的已写小节四节：变分法 `holonomic-constraints`（「测地线」进变分法的表），牛顿力学 `earth-rotation`（「傅科摆」进表），单变量微积分 `hyperbolic-functions`（第 8 题第 3 级提示），逻辑与集合 `rational-construction`（第 8 题的链接改指 `integral-domains`）。具体改什么在两份决定稿的第 5 节。然后提交、写回。
+- 做完了（2026-12-13，下面三条原来列在「没做」里）：
+  1. 写、审、修订、复核：25 节都写完、审过了（2026-12-13），分六波：第一波 `regular-curves`、`regular-surfaces`、`divisibility`、`groups`，第二波 `curvature`、`first-fundamental-form`、`modular-arithmetic`，第三波 `frenet-frame`、`second-fundamental-form`、`subgroups`，第四波 `gauss-map`、`christoffel-symbols`、`cosets-lagrange`、`cyclic-groups`、`homomorphisms`、`symmetric-groups`，第五波 `principal-curvatures`、`covariant-derivative`、`group-actions`、`normal-subgroups`、`permutation-parity`，第六波 `theorema-egregium`、`geodesics`、`class-equation`、`isomorphism-theorems`。每波的记录见 plan.md「- 批次 28：」一项的「写下来以后」。
+  2. 画廊 `packages/sim/src/GalleryDemo.tsx:33`、`:43` 的「最大公约数」改成了「最大公因数」。
+  3. 收尾：决定稿点名的四节（变分法 `holonomic-constraints`、牛顿力学 `earth-rotation`、单变量微积分 `hyperbolic-functions`、逻辑与集合 `rational-construction`）改了；「消去律」进了抽象代数的表；新术语全站补标；连同补标带出来的共 13 节退回、复核、改回 `reviewed`。记录见 plan.md「- 批次 28：」一项的「收尾」，报告是 `docs/reviews/batch-28-closeout.md`。
+- 这一批留给以后的（都记在 plan.md「- 批次 28：」一项的「收尾」里）：交给下游小节的话（`gauss-bonnet`、`riemannian-metrics`、`quotient-topology`、`direct-products`、`finite-fields`、`sylow`、`rings` 等）；原有问题 2 条（复分析 `complex-logarithm:73` 的「互素」；全站旧节同一块里同一术语标两次的 177 处）；没改的小处（`first-fundamental-form` 正文「照罗盘」开船、`number-constructions:119` 的长句、`regular-surfaces` 的局部参数化定义没有改宽）。
 - 下面各段里写着「见备份目录 `b28/…`」的地方，那些文件已经没有了，以 `docs/decisions/` 下重做的两份为准。
 
 ### 批次 29：量子力学、热学统计力学、概率论和拓扑第二批、振动与波 `membrane-modes`
