@@ -1,0 +1,312 @@
+- id: p1
+  tier: easy
+  statement: |
+    $\C\setminus\{0\}$对复数的乘法成群。下面每一项都是它的子集，哪些是它的:term[子群]{id="math.abstract-algebra.subgroup"}？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        实部大于$0$的全体复数
+      - |
+        ${\{z\in\C:z^3=1\}}$
+      - |
+        ${\{z\in\C:|z|=1\}}$
+      - |
+        全体正实数
+      - |
+        ${\{z\in\C:0<|z|\le1\}}$
+    value: [2, 3, 4]
+  hints:
+    - |
+      逐项用讲解里的子群判别：非空吗？任取$a$、$b$，$ab^{-1}$还在里面吗？这个群里$ab^{-1}$就是$\frac ab$。
+    - |
+      选项 A 算一算$(1+i)^2$。选项 B、C 分别看$\bigl(\frac ab\bigr)^3$和$\bigl|\frac ab\bigr|$。选项 E 看$\frac12$的:term[逆元]{id="math.abstract-algebra.inverse-element"}。
+    - |
+      选项 A 不是：$1+i$在里面，可它的平方${(1+i)^2=2i}$实部为$0$，积跑出去了。
+
+      选项 B 是：$1$在里面。$a^3=b^3=1$时，${\bigl(\frac ab\bigr)^3=\frac{a^3}{b^3}=1}$。选项 C 是：$|a|=|b|=1$时，${\bigl|\frac ab\bigr|=1}$。
+
+      选项 D 是：两个正实数相除，仍是正实数。选项 E 不是：$\frac12$在里面，它的逆元$2$的模是$2$，不在里面。所以选 B、C、D。
+  solution: |
+    选项 A 不是子群：${(1+i)^2=2i}$，两个实部为正的数，积的实部是$0$。选项 B、C、D 是：都含$1$。两个立方为$1$的数相除，商的立方还是$1$。
+
+    两个模为$1$的数相除，商的模还是$1$。两个正实数相除，还是正实数。选项 E 不是：$\frac12$的逆元$2$不在里面。
+
+    选 B、C、D。选项 E 对乘法封闭，也含$1$，只差逆元。
+
+- id: p2
+  tier: easy
+  statement: |
+    有的大货车，车轮用$10$个螺母固定，螺母均匀排成一圈。有人图省事：从一个螺母拧起，每次顺着同一个方向，拧往后数的第$4$个。拧回起点就停。他一共拧到了几个不同的螺母？
+  answer:
+    type: number
+    value: 5
+    exact: true
+  hints:
+    - |
+      把螺母依次编号成$\Z_{10}$的$[0],[1],\dots,[9]$。往后数第$4$个，就是加$[4]$。拧到的螺母组成哪个:term[循环子群]{id="math.abstract-algebra.cyclic-subgroup"}？
+    - |
+      拧到的是$\langle[4]\rangle$，个数就是$[4]$的:term[阶]{id="math.abstract-algebra.element-order"}。从$[0]$起依次加$[4]$，算到回到$[0]$为止。
+    - |
+      从$[0]$起依次加$[4]$，得到
+
+      $$
+      [4],\quad [8],\quad [12]=[2],\quad [6],\quad [10]=[0].
+      $$
+
+      第 5 次回到起点，所以${\ord([4])=5}$。拧到的是$\{[0],[4],[8],[2],[6]\}$，填$5$。编号是奇数的那一半，一个也没拧到。
+  solution: |
+    把螺母编号成$\Z_{10}$，拧到的是$\langle[4]\rangle$。从$[0]$起依次加$[4]$，得到
+
+    $$
+    [4],\quad [8],\quad [2],\quad [6],\quad [0].
+    $$
+
+    第 5 次回到起点，${\ord([4])=5}$，填$5$。另一半螺母一个也没拧到。
+
+- id: p3
+  tier: medium
+  statement: |
+    理想的雪花图案是正六边形的样子，它的:term[对称]{id="math.abstract-algebra.symmetry"}组成$D_6$：6 个旋转、6 个翻折。$D_6$里有几个不同的:term[循环子群]{id="math.abstract-algebra.cyclic-subgroup"}$\langle g\rangle$？$\{e\}=\langle e\rangle$也算一个。
+  answer:
+    type: number
+    value: 10
+    exact: true
+  hints:
+    - |
+      12 个元素各生成一个$\langle g\rangle$，可不同的$g$可能生成同一个子群。先求每个元素的:term[阶]{id="math.abstract-algebra.element-order"}。
+    - |
+      记$r$为逆时针转$60^\circ$。每个翻折的阶都是$2$，生成的子群各有 2 个元素。旋转里，$\langle r\rangle$和$\langle r^5\rangle$是什么关系？$\langle r^2\rangle$和$\langle r^4\rangle$呢？
+    - |
+      每个翻折$t$生成$\{e,t\}$，6 个翻折给出 6 个子群，两两不同。旋转生成的子群里只有旋转，有下面 4 个：
+
+      $$
+      \begin{aligned}
+      &\langle e\rangle=\{e\},\qquad \langle r^3\rangle=\{e,r^3\},\\
+      &\langle r^2\rangle=\langle r^4\rangle=\{e,r^2,r^4\},\qquad \langle r\rangle=\langle r^5\rangle.
+      \end{aligned}
+      $$
+
+      $r^5=r^{-1}$，它的幂和$r$的幂是同一批，所以$\langle r^5\rangle$也是全部 6 个旋转。$r^4$的幂依次是${r^4,\ r^8=r^2,\ r^{12}=e}$。
+
+      一共${6+4=10}$个，填$10$。
+  solution: |
+    6 个翻折各生成一个 2 元的子群，两两不同。旋转生成的子群有 4 个：
+
+    $$
+    \{e\},\qquad \{e,r^3\},\qquad \{e,r^2,r^4\},\qquad \langle r\rangle.
+    $$
+
+    这里$r$是逆时针转$60^\circ$。由于${\langle r^5\rangle=\langle r\rangle}$、${\langle r^4\rangle=\langle r^2\rangle}$，共$10$个。12 个元素只生成 10 个不同的循环子群，因为不同的元素可以生成同一个。
+
+- id: p4
+  tier: medium
+  statement: |
+    用竖式算$\frac1{41}$，会得到循环小数。循环节的位数，正是使$10^k-1$为$41$的倍数的最小正整数$k$。$10^k-1$就是由$k$个$9$组成的数。
+
+    $\Z_{41}$的$40$个非零类对乘法成:term[群]{id="math.abstract-algebra.group"}。$41$是素数，由欧几里得引理（Euclid's lemma，见[整除与最大公因数](lesson:math.abstract-algebra.divisibility#thm-euclid-lemma)），两个非零类的积不是$[0]$。每个非零类都有:term[乘法逆元]{id="math.abstract-algebra.multiplicative-inverse"}，见[同余与模 n 的剩余类](lesson:math.abstract-algebra.modular-arithmetic#thm-inverse)。
+
+    1 到 100 里，有几个正整数$k$使$10^k-1$是$41$的倍数？
+  answer:
+    type: number
+    value: 20
+    exact: true
+  hints:
+    - |
+      $41$整除$10^k-1$，就是在这个乘法群里${[10]^k=[1]}$。先求$[10]$的:term[阶]{id="math.abstract-algebra.element-order"}，再用讲解里阶的定理。
+    - |
+      依次算$10^k$除以$41$的余数。每次把上一个余数乘 10，再除以 41 取余数。从$10$起，什么时候第一次得到$1$？
+    - |
+      余数依次是 10、18、16、37、1，算法是
+
+      $$
+      \begin{aligned}
+      100&=2\times41+18, & 180&=4\times41+16,\\
+      160&=3\times41+37, & 370&=9\times41+1.
+      \end{aligned}
+      $$
+
+      所以$[10]$的阶是$5$。由阶的定理，${[10]^k=[1]}$当且仅当$5$整除$k$。1 到 100 里，5 的倍数有$20$个，填$20$。$\frac1{41}=0.02439\,02439\cdots$，循环节正是 5 位。
+  solution: |
+    在$\Z_{41}$的非零类组成的乘法群里，$[10]$的幂依次是
+
+    $$
+    [10],\quad [18],\quad [16],\quad [37],\quad [1].
+    $$
+
+    所以$[10]$的阶是$5$。由阶的定理，$10^k-1$是$41$的倍数，当且仅当$k$是 5 的倍数。1 到 100 里有$20$个，填$20$。不必去除 100 个大数，只要知道乘 10 五次就回到$1$。
+
+- id: p5
+  tier: hard
+  statement: |
+    设$g$是:term[群]{id="math.abstract-algebra.group"}$G$的元素。按讲解里幂的定义，证明幂的运算律：对任意整数$m,n$，
+
+    （1）${g^mg^n=g^{m+n}}$。
+
+    （2）${(g^m)^n=g^{mn}}$。
+  hints:
+    - |
+      （1）先证对每个整数$k$，${g^kg=g^{k+1}}$，${g^kg^{-1}=g^{k-1}}$。$k$的正负要分开看。再固定$m$，从$n=0$起往两个方向归纳。
+
+      （2）先由（1）得出${(g^m)^{-1}=g^{-m}}$。
+    - |
+      （1）$k\ge0$时，${g^kg=g^{k+1}}$就是定义。$k=-j<0$时，由定义${g^{-j}=(g^{-1})^{j-1}g^{-1}}$，右乘$g$即得。另一式：$k\ge1$时，把$g^k$写成$g^{k-1}g$。$k\le0$时，用$g^{-1}$的幂的定义。
+
+      （2）$n\ge0$时对$n$归纳。$n<0$时把$(g^m)^n$写成$\bigl((g^m)^{-1}\bigr)^{-n}$。
+    - |
+      （1）先证对每个整数$k$，
+
+      $$
+      g^kg=g^{k+1},\qquad g^kg^{-1}=g^{k-1}.
+      $$
+
+      $k\ge0$时，前一式就是定义。$k=-j$，$j\ge1$时，由定义${g^{-j}=(g^{-1})^{j-1}g^{-1}}$。右乘$g$，得${g^{-j}g=(g^{-1})^{j-1}=g^{-j+1}}$。
+
+      后一式：$k\ge1$时，${g^kg^{-1}=g^{k-1}gg^{-1}=g^{k-1}}$。$k\le0$时，${g^k=(g^{-1})^{-k}}$。由$g^{-1}$的幂的定义，${g^kg^{-1}=(g^{-1})^{1-k}=g^{k-1}}$。
+
+      固定$m$。$n=0$时两边都是$g^m$。设对某个$n$成立，由上面两式和结合律，
+
+      $$
+      g^mg^{n+1}=(g^mg^n)g=g^{m+n+1},\qquad g^mg^{n-1}=(g^mg^n)g^{-1}=g^{m+n-1}.
+      $$
+
+      所以从$n=0$起往上、往下都成立。
+
+      （2）由（1），${g^mg^{-m}=g^0=e}$。两边左乘$(g^m)^{-1}$，得${(g^m)^{-1}=g^{-m}}$。
+
+      $n\ge0$时对$n$归纳。$n=0$时两边都是$e$。设对$n$成立，由幂的定义和（1），${(g^m)^{n+1}=(g^m)^ng^m=g^{mn}g^m=g^{mn+m}}$。
+
+      $n=-j<0$时，把已证的$j\ge0$的情形用在$-m$上：
+
+      $$
+      (g^m)^{-j}=\bigl((g^m)^{-1}\bigr)^j=(g^{-m})^j=g^{-mj}=g^{mn}.
+      $$
+  reference: |
+    （1）引理：对一切整数$k$，$g^kg=g^{k+1}$，$g^kg^{-1}=g^{k-1}$。$k\ge0$前者是定义；$k=-j<0$时$g^{-j}g=(g^{-1})^{j-1}g^{-1}g=g^{-(j-1)}$。后者：$k\ge1$时$g^{k-1}gg^{-1}$；$k\le0$时$(g^{-1})^{-k}g^{-1}=(g^{-1})^{1-k}=g^{k-1}$。固定$m$，$n=0$平凡，由引理和结合律从$n$推到$n\pm1$。
+
+    （2）由（1）$g^mg^{-m}=e$，故$(g^m)^{-1}=g^{-m}$。$n\ge0$归纳：$(g^m)^{n+1}=(g^m)^ng^m=g^{mn}g^m=g^{mn+m}$。$n=-j<0$：$(g^m)^{-j}=((g^m)^{-1})^j=(g^{-m})^j=g^{-mj}$。
+
+- id: p6
+  tier: hard
+  statement: |
+    （1）设$H$是:term[群]{id="math.abstract-algebra.group"}$G$的非空子集。它是有限集，并且其中任意两个元素的积仍在其中。证明${H\le G}$。这里$G$不必是有限群。
+
+    （2）记$R$、$U$为顺时针拧右层、上层一下。只许拧$R$、$U$，拧一下或接连拧几下，能得到的拧法组成集合$H$。也允许逆时针拧，即也允许用$R^{-1}$、$U^{-1}$时，能得到的拧法组成集合$K$。证明${H=K}$：只拧这两层弄乱的魔方，只顺时针拧也能拼好。
+  hints:
+    - |
+      （1）任取$h\in H$，$h,h^2,h^3,\dots$都在$H$里。$H$是有限集，它们会重复吗？由此找出$h^{-1}$。
+
+      （2）$H$对接连做封闭。魔方的拧法有几种？
+    - |
+      （1）有${i<j}$使${h^i=h^j}$，于是${h^{j-i}=e}$。记${m=j-i}$，则$h^{-1}$等于$h$的几次幂？$m=1$时单独看一下。
+
+      （2）由（1），$H$是:term[子群]{id="math.abstract-algebra.subgroup"}，所以含$R^{-1}$、$U^{-1}$。
+    - |
+      （1）任取$h\in H$。由封闭，$h,h^2,h^3,\dots$都在$H$里。$H$只有有限个元素，所以有${i<j}$使${h^i=h^j}$。两边左乘$h^{-i}$，得${h^m=e}$，这里${m=j-i\ge1}$。
+
+      于是${h^{m-1}h=e}$，${h^{-1}=h^{m-1}}$。$m\ge2$时它是$h$的正整数次幂，在$H$里。$m=1$时${h=e}$，${h^{-1}=h\in H}$。
+
+      所以对任意${a,b\in H}$，${b^{-1}\in H}$，再由封闭，${ab^{-1}\in H}$。由子群判别，${H\le G}$。证明只用了$H$有限，没用$G$有限。
+
+      （2）${H\subseteq K}$是显然的。$H$非空，对接连做封闭。讲解说过魔方的拧法只有有限多种，所以$H$是有限集。由（1），$H$是子群，含$R^{-1}$、$U^{-1}$。
+
+      $K$里的拧法，都是这两层顺时针、逆时针的拧法接连做出来的。这四种拧法都在$H$里，$H$又封闭，所以${K\subseteq H}$。弄乱的魔方是做了$K$里某个拧法$x$。拼好只要再做$x^{-1}$，它也在$H$里。
+
+      最直接地看，逆时针拧一下，就是顺时针拧三下。
+  reference: |
+    （1）$h\in H$的正整数次幂都在$H$里，$H$有限，故有$i<j$使$h^i=h^j$，$h^m=e$（$m=j-i\ge1$）。$h^{-1}=h^{m-1}$：$m\ge2$时是正次幂，在$H$里；$m=1$时$h=e$。于是$b^{-1}\in H$，$ab^{-1}\in H$，由子群判别得$H\le G$。
+
+    （2）$H\subseteq K$。$H$非空、封闭、有限（魔方群有限），由（1）是子群，含$R^{-1}=R^3$、$U^{-1}=U^3$，故$K\subseteq H$。
+
+- id: p7
+  tier: thinking
+  statement: |
+    晶体里的原子周期性地排列。把它简化成平面上的一组格点（lattice point）$L$。任意两个不同的格点相距都不小于某个$d>0$，并且有两个格点相距正好$d$。整组格点沿任意两个格点连成的向量平移，还是原来那组格点。
+
+    设$n\ge2$。绕某一点转$\frac{360^\circ}n$，把$L$变成自己。这个转动是$L$的一个:term[对称]{id="math.abstract-algebra.symmetry"}，阶是$n$。
+
+    （1）说明两个格点连成的向量，转了以后仍是两个格点连成的向量。再说明这样的两个向量之和也是。这些向量组成$(\R^2,+)$的什么？
+
+    （2）取两个相距$d$的格点，从一个到另一个的向量记作$\boldsymbol v$。把$\boldsymbol v$转$\frac{360^\circ}n$，得到$\boldsymbol v'$。由${|\boldsymbol v-\boldsymbol v'|}$说明${n\le6}$，再说明${n\ne5}$。
+
+    （3）晶体学由此认为，晶体的旋转对称只能是 1、2、3、4、6 阶。1982 年，谢赫特曼（Dan Shechtman）在急速冷却的铝锰合金里，发现了带五重旋转对称的有序结构。它后来叫作准晶（quasicrystal），他因此获 2011 年诺贝尔化学奖。
+
+    这和（2）矛盾吗？推理里的哪个假设，在准晶里不成立？
+  hints:
+    - |
+      （1）转动把格点变成格点，平移也是。
+
+      （2）$\boldsymbol v-\boldsymbol v'$也是两个格点连成的向量，它不是零向量时，长度至少是多少？$n=5$时，试试$\boldsymbol v$和转两次所得的$\boldsymbol v''$。
+
+      （3）推理的每一步，用了$L$的哪一条性质？
+    - |
+      （1）两个格点转到的位置还是格点，转后的向量就连着这两个新格点。两个向量相加，是把第二个向量的起点平移到第一个的终点。
+
+      （2）两个向量长都是$d$，夹角是$\frac{360^\circ}n$。所以${|\boldsymbol v-\boldsymbol v'|=2d\sin\frac{180^\circ}n}$。$n=5$时，把$\boldsymbol v$转两次得$\boldsymbol v''$。两者的夹角是$144^\circ$。
+
+      （3）准晶的原子排列有序，可它是周期的吗？
+    - |
+      （1）转动把两个格点变成两个格点，转后的向量就连着这两个新格点。设${\boldsymbol u=\overrightarrow{AB}}$、${\boldsymbol w=\overrightarrow{CD}}$都由格点连成。整组格点沿$\boldsymbol w$平移，$B$变成格点$B'$。于是${\boldsymbol u+\boldsymbol w=\overrightarrow{AB'}}$。
+
+      又有${\overrightarrow{BA}=-\overrightarrow{AB}}$。由讲解里的子群判别，这些向量组成$(\R^2,+)$的:term[子群]{id="math.abstract-algebra.subgroup"}。
+
+      （2）两个向量长都是$d$，夹角是$\frac{360^\circ}n$。所以${|\boldsymbol v-\boldsymbol v'|=2d\sin\frac{180^\circ}n}$。$n\ge7$时它大于$0$、小于$d$。可由（1），它是两个不同的格点连成的向量，长度不小于$d$，矛盾。
+
+      $n=5$时，把$\boldsymbol v$转两次得$\boldsymbol v''$。两者夹角是$144^\circ$，所以${|\boldsymbol v+\boldsymbol v''|=2d\cos72^\circ\approx0.62d}$。它也大于$0$、小于$d$，同样矛盾。
+
+      $n=6$时${2d\sin30^\circ=d}$，不矛盾。把平面铺满同样大的正三角形，取它们的顶点作格点，就有 6 阶的旋转对称。
+
+      （3）不矛盾。推理在（1）里用到了平移：两个格点连成的向量，加起来还是这样的向量。准晶的原子排列有序，却不是周期的，沿哪个方向平移，都不能和原来完全重合。所以晶体学的这条限制管不到它。
+  reference: |
+    （1）旋转$\rho$保$L$，$\rho(\overrightarrow{PQ})=\overrightarrow{\rho(P)\rho(Q)}$。$\boldsymbol u=\overrightarrow{AB}$，$\boldsymbol w=\overrightarrow{CD}$，$B+\boldsymbol w\in L$，故$\boldsymbol u+\boldsymbol w=\overrightarrow{A(B+\boldsymbol w)}$；取反、零向量显然，格点向量组成$(\R^2,+)$的子群，且非零元的长度$\ge d$。
+
+    （2）$|\boldsymbol v-\rho\boldsymbol v|=2d\sin\frac{180^\circ}n<d$（$n\ge7$），非零，矛盾。$n=5$：$|\boldsymbol v+\rho^2\boldsymbol v|=2d\cos72^\circ\approx0.618d$，非零，矛盾。剩下$n=2,3,4,6$，都由三角形格或正方形格实现。
+
+    （3）不矛盾：准晶有长程序但没有平移周期性，「格点向量对加法封闭」这一步不成立。三维的结论相同（用旋转矩阵在格基下的迹是整数$1+2\cos\theta$证）。
+
+- id: p8
+  tier: thinking
+  statement: |
+    记$R$、$U$为魔方顺时针拧右层、上层一下。只拧右层得到的拧法组成$\langle R\rangle$，只拧上层的组成$\langle U\rangle$。
+
+    （1）$\langle R\rangle\cap\langle U\rangle$里有哪些拧法？$\langle R\rangle\cup\langle U\rangle$是:term[子群]{id="math.abstract-algebra.subgroup"}吗？
+
+    （2）设$H$、$K$是群$G$的子群。证明${H\cap K}$总是子群。再证明${H\cup K}$是子群，当且仅当${H\subseteq K}$或${K\subseteq H}$。
+
+    （3）两个子群的并不是子群时，含它的子群里有没有最小的一个？想办法把它造出来。
+  hints:
+    - |
+      （1）$R^i$动不动下层的色块？$U^j$呢？
+
+      （2）并：设并集是子群，可$H$、$K$谁也不含谁。取${h\in H\setminus K}$、${k\in K\setminus H}$，$hk$落在哪里？
+
+      （3）把含$H\cup K$的子群都拿来。
+    - |
+      （1）$U^j$不动下层。$R^i$（$i=1,2,3$）却会挪走右层最下面那条棱上的色块。
+
+      （2）若${hk\in H}$，则${k=h^{-1}(hk)}$也在$H$里。
+
+      （3）把它们交起来。第（2）问里证交的办法，对任意多个子群也管用。
+    - |
+      （1）$U^j$只动上层，不动下层的色块。$R^i$（$i=1,2,3$）会把右层最下面那条棱上的色块挪走。所以${R^i=U^j}$只在两边都是不拧时成立，交是$\{e\}$。
+
+      并不是子群。先拧$R$再拧$U$是$UR$。若${UR=R^i}$，则${U=R^{i-1}}$在交里，只能是不拧，矛盾。若${UR=U^j}$，同样得${R=e}$，矛盾。
+
+      （2）交：$e$同在两个子群里，所以$H\cap K$非空。$a,b\in H\cap K$时，$ab^{-1}$同在两个子群里。由子群判别，${H\cap K\le G}$。
+
+      并：一个含另一个时，并就是大的那个，是子群。反过来，设$H\cup K$是子群，可$H$、$K$谁也不含谁。于是可取${h\in H\setminus K}$、${k\in K\setminus H}$。$hk$在$H\cup K$里。
+
+      若${hk\in H}$，则${k=h^{-1}(hk)\in H}$，矛盾。若${hk\in K}$，则${h=(hk)k^{-1}\in K}$，也矛盾。
+
+      （3）有。把含$H\cup K$的子群全部取来，$G$自己就是一个，它们的交记作$M$。第（2）问里证交的办法，换成任意多个子群照样成立，所以$M$是子群。$M$含$H\cup K$，又含于每个这样的子群，就是最小的。
+
+      魔方里，含$\langle R\rangle\cup\langle U\rangle$的最小子群就是第 6 题的$K$。$K$是只拧右层、上层（两个方向都允许）能得到的全部拧法。这些拧法接连做、撤回都还在里面，是子群。含$R$、$U$的子群又都含它们。
+
+      并集不封闭，交起来的办法却总能造出最小的子群。
+  reference: |
+    （1）$U^j$固定下层，$R^i$（$i\not\equiv0\pmod 4$）移动右下棱，故交为$\{e\}$。$UR\notin\langle R\rangle\cup\langle U\rangle$：否则$U$或$R$在交里。并不是子群。
+
+    （2）交：非空，$ab^{-1}$同在两者中。并：若$h\in H\setminus K$、$k\in K\setminus H$，则$hk\in H$推出$k\in H$，$hk\in K$推出$h\in K$，均矛盾。
+
+    （3）含$H\cup K$的全部子群之交是子群（交的证明对任意族成立），且是最小的，即由$H\cup K$生成的子群。魔方里是$R$、$U$生成的子群。

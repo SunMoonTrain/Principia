@@ -17,6 +17,8 @@ macros:
     \operatorname{Gal}
   \normal: |
     \trianglelefteq
+  \ord: |
+    \operatorname{ord}
 glossary:
   - id: math.abstract-algebra.gcd
     zh: |
@@ -182,3 +184,57 @@ glossary:
       $\varphi(n)$是$\Z_n$里有乘法逆元的类的个数，即$1,2,\dots,n$里与$n$互素的数的个数（$n$是正整数）。
     definedIn: math.abstract-algebra.modular-arithmetic
     anchor: def-euler-phi
+  - id: math.abstract-algebra.subgroup
+    zh: |
+      子群
+    en: |
+      subgroup
+    brief: |
+      群$G$的非空子集$H$，积都留在$H$里，并且沿用$G$的运算自己也成群，就叫$G$的子群，记作$H\le G$。
+    definedIn: math.abstract-algebra.subgroups
+    anchor: def-subgroup
+  - id: math.abstract-algebra.trivial-subgroup
+    zh: |
+      平凡子群
+    en: |
+      trivial subgroup
+    brief: |
+      群$G$里只含单位元的子群$\{e\}$。
+    definedIn: math.abstract-algebra.subgroups
+    anchor: def-trivial-subgroup
+  - id: math.abstract-algebra.element-order
+    zh: |
+      元素的阶
+    en: |
+      order of an element
+    brief: |
+      群里使$g^n=e$的最小正整数$n$，记作$\ord(g)$；没有这样的$n$时，说$g$是无限阶的。
+    definedIn: math.abstract-algebra.subgroups
+    anchor: def-element-order
+  - id: math.abstract-algebra.cyclic-subgroup
+    zh: |
+      循环子群
+    en: |
+      cyclic subgroup
+    brief: |
+      群里元素$g$的全部整数次幂组成的子群$\langle g\rangle=\{g^k:k\in\Z\}$，也叫由$g$生成的子群；它是含$g$的最小子群。
+    definedIn: math.abstract-algebra.subgroups
+    anchor: def-cyclic-subgroup
+  - id: math.abstract-algebra.cyclic-group
+    zh: |
+      循环群
+    en: |
+      cyclic group
+    brief: |
+      有元素$g$使$G=\langle g\rangle$的群$G$，即每个元素都是$g$的整数次幂，如$(\Z,+)=\langle1\rangle$。
+    definedIn: math.abstract-algebra.subgroups
+    anchor: def-cyclic-group
+  - id: math.abstract-algebra.generator
+    zh: |
+      生成元
+    en: |
+      generator
+    brief: |
+      群$G=\langle g\rangle$时，$g$叫作循环群$G$的生成元；生成元可以不止一个，如$\Z=\langle1\rangle=\langle-1\rangle$。
+    definedIn: math.abstract-algebra.subgroups
+    anchor: def-cyclic-group
