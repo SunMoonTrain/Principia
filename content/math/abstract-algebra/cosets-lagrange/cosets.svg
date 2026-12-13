@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" font-size="14">
+  <!-- 左：钟面看成 Z12，H = <[4]> = {[0],[4],[8]}。四个陪集 [a]+H（a = 0,1,2,3）各用一种颜色和记号，同一陪集的三个钟点连成三角形。右：D3 = {e, r, r², s, rs, r²s}，H = {e, s}。左一幅实线圈出左陪集 {e,s}、{r,rs}、{r²,r²s}；右一幅虚线圈出右陪集 {e,s}、{r,r²s}、{r²,rs}。 -->
+  <circle cx="140" cy="132" r="88" fill="none" stroke="currentColor" stroke-width="1" opacity="0.45" />
+  <polygon points="140,44 216.2,176 63.8,176" fill="none" stroke-width="2.2" style="stroke: var(--accent, #2563eb)" />
+  <polygon points="184,55.8 184,208.2 52,132" fill="none" stroke-width="1.6" style="stroke: var(--good, #16a34a)" />
+  <polygon points="216.2,88 140,220 63.8,88" fill="none" stroke-width="1.6" style="stroke: currentColor" />
+  <polygon points="228,132 96,208.2 96,55.8" fill="none" stroke-width="1.6" style="stroke: var(--muted, #6b7280)" />
+  <circle cx="140" cy="44" r="6" style="fill: var(--accent, #2563eb)" />
+  <circle cx="216.2" cy="176" r="6" style="fill: var(--accent, #2563eb)" />
+  <circle cx="63.8" cy="176" r="6" style="fill: var(--accent, #2563eb)" />
+  <rect x="178.5" y="50.3" width="11" height="11" style="fill: var(--good, #16a34a)" />
+  <rect x="178.5" y="202.7" width="11" height="11" style="fill: var(--good, #16a34a)" />
+  <rect x="46.5" y="126.5" width="11" height="11" style="fill: var(--good, #16a34a)" />
+  <polygon points="216.2,81 223.2,88 216.2,95 209.2,88" style="fill: currentColor" />
+  <polygon points="140,213 147,220 140,227 133,220" style="fill: currentColor" />
+  <polygon points="63.8,81 70.8,88 63.8,95 56.8,88" style="fill: currentColor" />
+  <polygon points="228,125 234.5,137 221.5,137" style="fill: var(--muted, #6b7280)" />
+  <polygon points="96,201.2 102.5,213.2 89.5,213.2" style="fill: var(--muted, #6b7280)" />
+  <polygon points="96,48.8 102.5,60.8 89.5,60.8" style="fill: var(--muted, #6b7280)" />
+  <g text-anchor="middle" font-size="13" fill="currentColor">
+    <text x="192.5" y="45.6">1</text>
+    <text x="230.9" y="84">2</text>
+    <text x="245" y="136.5">3</text>
+    <text x="230.9" y="189">4</text>
+    <text x="192.5" y="227.4">5</text>
+    <text x="140" y="241.5">6</text>
+    <text x="87.5" y="227.4">7</text>
+    <text x="49.1" y="189">8</text>
+    <text x="35" y="136.5">9</text>
+    <text x="49.1" y="84">10</text>
+    <text x="87.5" y="45.6">11</text>
+    <text x="140" y="31.5">12</text>
+  </g>
+  <text x="140" y="262" text-anchor="middle" style="fill: var(--accent, #2563eb)">H = {[0], [4], [8]}</text>
+  <text x="140" y="286" text-anchor="middle" fill="currentColor">同一种记号的钟点是一个陪集</text>
+  <text x="392" y="52" text-anchor="middle" fill="currentColor">左陪集 gH（实线圈）</text>
+  <rect x="270" y="129" width="128" height="40" rx="20" fill="none" stroke="currentColor" stroke-width="1.6" transform="rotate(90 334 149)" />
+  <rect x="328" y="129" width="128" height="40" rx="20" fill="none" stroke="currentColor" stroke-width="1.6" transform="rotate(90 392 149)" />
+  <rect x="386" y="129" width="128" height="40" rx="20" fill="none" stroke="currentColor" stroke-width="1.6" transform="rotate(90 450 149)" />
+  <g text-anchor="middle" font-size="17" font-style="italic" fill="currentColor">
+    <text x="334" y="114">e</text>
+    <text x="392" y="114">r</text>
+    <text x="450" y="114">r²</text>
+    <text x="334" y="196">s</text>
+    <text x="392" y="196">rs</text>
+    <text x="450" y="196">r²s</text>
+  </g>
+  <text x="578" y="52" text-anchor="middle" fill="currentColor">右陪集 Hg（虚线圈）</text>
+  <rect x="456" y="129" width="128" height="40" rx="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4" transform="rotate(90 520 149)" />
+  <rect x="533.8" y="129" width="146.4" height="40" rx="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4" transform="rotate(54.7 607 149)" />
+  <rect x="533.8" y="129" width="146.4" height="40" rx="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4" transform="rotate(125.3 607 149)" />
+  <g text-anchor="middle" font-size="17" font-style="italic" fill="currentColor">
+    <text x="520" y="114">e</text>
+    <text x="578" y="114">r</text>
+    <text x="636" y="114">r²</text>
+    <text x="520" y="196">s</text>
+    <text x="578" y="196">rs</text>
+    <text x="636" y="196">r²s</text>
+  </g>
+  <text x="485" y="286" text-anchor="middle" fill="currentColor">r：逆时针转 120°　s：沿过位置 1 的竖直轴翻折</text>
+</svg>

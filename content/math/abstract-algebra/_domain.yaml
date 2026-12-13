@@ -19,6 +19,8 @@ macros:
     \trianglelefteq
   \ord: |
     \operatorname{ord}
+  \im: |
+    \operatorname{im}
 glossary:
   - id: math.abstract-algebra.gcd
     zh: |
@@ -238,3 +240,121 @@ glossary:
       群$G=\langle g\rangle$时，$g$叫作循环群$G$的生成元；生成元可以不止一个，如$\Z=\langle1\rangle=\langle-1\rangle$。
     definedIn: math.abstract-algebra.subgroups
     anchor: def-cyclic-group
+  - id: math.abstract-algebra.coset
+    zh: |
+      陪集
+    en: |
+      coset
+    brief: |
+      群$G$的子群$H$和$g\in G$给出左陪集$gH=\{gh:h\in H\}$，右陪集是$Hg$。不同的左陪集两两不相交、一样大，合起来是$G$。
+    definedIn: math.abstract-algebra.cosets-lagrange
+    anchor: def-coset
+  - id: math.abstract-algebra.index
+    zh: |
+      指数
+    en: |
+      index
+    brief: |
+      子群$H$在群$G$中的左陪集的个数，记作$[G:H]$；$G$是有限群时，它等于$\frac{|G|}{|H|}$。
+    definedIn: math.abstract-algebra.cosets-lagrange
+    anchor: def-index
+  - id: math.abstract-algebra.lagrange-theorem
+    zh: |
+      拉格朗日定理
+    en: |
+      Lagrange's theorem
+    brief: |
+      有限群$G$的子群$H$的元素个数整除$|G|$；更精确地，$|G|=[G:H]\cdot|H|$，$[G:H]$是左陪集的个数。
+    definedIn: math.abstract-algebra.cosets-lagrange
+    anchor: thm-lagrange
+  - id: math.abstract-algebra.unit-group
+    zh: |
+      模$n$的单位群
+    en: |
+      group of units modulo $n$
+    brief: |
+      $\Z_n$里有乘法逆元的类组成的集合$\Z_n^\times$，配上$\Z_n$的乘法；它是阿贝尔群，有$\varphi(n)$个元素。
+    definedIn: math.abstract-algebra.cosets-lagrange
+    anchor: def-unit-group
+  - id: math.abstract-algebra.euler-theorem
+    zh: |
+      欧拉定理
+    en: |
+      Euler's theorem
+    brief: |
+      设$n$是正整数，整数$a$与$n$互素，则$a^{\varphi(n)}\equiv1\pmod n$，这里$\varphi$是欧拉函数。
+    definedIn: math.abstract-algebra.cosets-lagrange
+    anchor: thm-euler
+  - id: math.abstract-algebra.fermat-little-theorem
+    zh: |
+      费马小定理
+    en: |
+      Fermat's little theorem
+    brief: |
+      设$p$是素数，整数$a$不是$p$的倍数，则$a^{p-1}\equiv1\pmod p$；它是欧拉定理在模为素数时的情形。
+    definedIn: math.abstract-algebra.cosets-lagrange
+    anchor: thm-fermat
+
+  - id: math.abstract-algebra.homomorphism
+    zh: |
+      群同态
+    en: |
+      group homomorphism
+    brief: |
+      群$G$到群$H$的映射$\varphi$，对任意$a,b\in G$都有$\varphi(ab)=\varphi(a)\varphi(b)$；简称同态，如$\lg$把正实数的乘法变成实数的加法。
+    definedIn: math.abstract-algebra.homomorphisms
+    anchor: def-homomorphism
+  - id: math.abstract-algebra.kernel
+    zh: |
+      核
+    en: |
+      kernel
+    brief: |
+      群同态$\varphi:G\to H$的核$\ker\varphi$是$G$里被送到$H$的单位元的全体元素；它是$G$的子群，只有单位元时$\varphi$是单射。
+    definedIn: math.abstract-algebra.homomorphisms
+    anchor: def-kernel
+  - id: math.abstract-algebra.isomorphism
+    zh: |
+      同构
+    en: |
+      isomorphism
+    brief: |
+      双射的群同态；有$G\to H$的同构时说$G$与$H$同构，记作$G\cong H$。同构的两个群只差元素的名字。
+    definedIn: math.abstract-algebra.homomorphisms
+    anchor: def-isomorphism
+  - id: math.abstract-algebra.permutation
+    zh: |
+      置换
+    en: |
+      permutation
+    brief: |
+      有限集合到自身的双射，如洗一次牌时各位置的去向；$\{1,\dots,n\}$的置换共有$n!$个。
+    definedIn: math.abstract-algebra.symmetric-groups
+    anchor: def-permutation
+  - id: math.abstract-algebra.symmetric-group
+    zh: |
+      对称群
+    en: |
+      symmetric group
+    brief: |
+      $\{1,\dots,n\}$的全部置换在复合下组成的群，记作$S_n$，有$n!$个元素；乘积$\sigma\tau$指先做$\tau$、再做$\sigma$。
+    definedIn: math.abstract-algebra.symmetric-groups
+    anchor: def-symmetric-group
+  - id: math.abstract-algebra.cycle
+    zh: |
+      轮换
+    en: |
+      cycle
+    brief: |
+      把互不相同的$a_1,\dots,a_k$依次送到下一个、$a_k$送回$a_1$，其余元素不动的置换，记作$(a_1\ \dots\ a_k)$；$k$叫作长度。
+    definedIn: math.abstract-algebra.symmetric-groups
+    anchor: def-cycle
+  - id: math.abstract-algebra.cycle-type
+    zh: |
+      轮换型
+    en: |
+      cycle type
+    brief: |
+      置换写成不相交的轮换之积时，各轮换的长度（每个不动的元素记一个$1$）从大到小排成的一列数。
+    definedIn: math.abstract-algebra.symmetric-groups
+    anchor: def-cycle-type
