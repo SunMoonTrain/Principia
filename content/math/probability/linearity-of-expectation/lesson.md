@@ -5,7 +5,7 @@ title: |
 goal: |
   会用期望的线性性求随机变量之和的期望，并把计数问题写成指示函数之和来求期望。
 prerequisites: [math.probability.expectation]
-minutes: 25
+minutes: 26
 summary: |
   离散型随机变量都有期望时，$\E(aX+bY)=a\E(X)+b\E(Y)$，不要求独立。
 status: reviewed
@@ -50,11 +50,13 @@ $j+k$相同的数对$(j,k)$只有有限个。按$j+k$从小到大一段段排，
 
 乘积没有这样的性质。设$X$等可能地取$\pm1$，$Y=X$。这时$XY$恒为$1$，可${\E(X)\E(Y)=0}$。乘积的期望什么时候能拆开，见[协方差与相关系数](lesson:math.probability.covariance)。
 
-这一节只对离散型证明。两个:term[连续型随机变量]{id="math.probability.continuous-random-variable"}（continuous random variable）有联合密度（joint density）时也成立，见[协方差与相关系数](lesson:math.probability.covariance)。更一般的情形要用测度论（measure theory）才能定义期望，这里不讲。
+这一节只对离散型证明。两个:term[连续型随机变量]{id="math.probability.continuous-random-variable"}（continuous random variable）$X$、$Y$有:term[联合密度]{id="math.probability.joint-density"}（joint probability density）时，期望的线性性也成立。这一情形在[协方差与相关系数](lesson:math.probability.covariance)里由二维的期望公式推出。更一般的情形要用测度论（measure theory）才能给期望下定义，这里不讲。
 
 ### 数一数发生了几件
 
-把成功概率为$p$的:term[伯努利试验]{id="math.probability.bernoulli-trial"}（Bernoulli trial）:term[独立地]{id="math.probability.independent-events"}（independently）做$n$次。记$A_i$为第$i$次成功，成功的次数就是${X=\mathbf 1_{A_1}+\cdots+\mathbf 1_{A_n}}$。由[逐项求期望那条定理](lesson:math.probability.expectation#thm-expectation-rules)的 (3)，指示函数（indicator function）$\mathbf 1_{A_i}$的:term[期望]{id="math.probability.expectation"}是${P(A_i)=p}$，相加得${\E(X)=np}$。这就是:term[二项分布]{id="math.probability.binomial-distribution"}（binomial distribution）的期望（见[数学期望](lesson:math.probability.expectation#thm-binomial-expectation)），不用:term[组合数]{id="math.probability.binomial-coefficient"}（binomial coefficient）的恒等式，也没用到各次独立。
+把成功概率为$p$的:term[伯努利试验]{id="math.probability.bernoulli-trial"}（Bernoulli trial）:term[独立地]{id="math.probability.independent-events"}（independently）做$n$次。记$A_i$为第$i$次成功，成功的次数就是${X=\mathbf 1_{A_1}+\cdots+\mathbf 1_{A_n}}$。由[逐项求期望那条定理](lesson:math.probability.expectation#thm-expectation-rules)的 (3)，指示函数（indicator function）$\mathbf 1_{A_i}$的:term[期望]{id="math.probability.expectation"}是${P(A_i)=p}$，相加得${\E(X)=np}$。
+
+这就是:term[二项分布]{id="math.probability.binomial-distribution"}（binomial distribution）的期望（见[数学期望](lesson:math.probability.expectation#thm-binomial-expectation)）。这里不用:term[组合数]{id="math.probability.binomial-coefficient"}（binomial coefficient）的恒等式，也没用到各次独立：每次成功的概率都是$p$就够了。
 
 ::anchor{id="thm-indicator-sum"}
 **定理**　设$A_1,\dots,A_n$是同一个:term[样本空间]{id="math.probability.sample-space"}里的事件，$N=\mathbf 1_{A_1}+\cdots+\mathbf 1_{A_n}$是其中发生的个数，则$\E(N)=P(A_1)+\cdots+P(A_n)$。

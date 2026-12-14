@@ -5,7 +5,7 @@ title: |
 goal: |
   会证明$\R^n$中的有界闭集是紧致的，并用它判断具体的集合是否紧致。
 prerequisites: [math.topology.compactness, math.topology.hausdorff]
-minutes: 28
+minutes: 32
 summary: |
   $\R^n$的子集紧致，当且仅当它有界并且是闭集。
 status: reviewed
@@ -36,13 +36,15 @@ status: reviewed
 **定理**　$\R^n$里的闭长方体（closed box）$Q=[a_1,b_1]\times\dots\times[a_n,b_n]$（$a_i<b_i$）是:term[紧致集]{id="math.topology.compact"}。
 
 :::proof
-**证明**：假如有一族:term[开集]{id="math.topology.open-set"}（open set）盖住$Q$，其中有限个总盖不住。把每条边对半分，$Q$分成$2^n$个小闭长方体，事先给它们排好次序。它们要是各被有限个开集盖住，合起来也只用有限个，所以其中有盖不住的。取排在最前的一个，记作$Q_1$。
+**证明**：由[紧致性](lesson:math.topology.compactness#thm-compact-subset)，只要证$\R^n$的任何一族:term[开集]{id="math.topology.open-set"}（open set）盖住$Q$时，其中有限个就盖住$Q$。
+
+假如有一族开集盖住$Q$，其中有限个总盖不住。把每条边对半分，$Q$分成$2^n$个小闭长方体，事先给它们排好次序。它们要是各被有限个开集盖住，合起来也只用有限个，所以其中有盖不住的。取排在最前的一个，记作$Q_1$。
 
 $Q_1$照样再分，得到$Q_2$，一直分下去。每个$Q_k$都不能被有限个开集盖住。$Q_k$在第$i$个坐标上的范围是长$\frac{b_i-a_i}{2^k}$的闭区间，这些区间一个套一个，长度趋于零，组成闭区间套（nested intervals）。由[闭区间套定理](lesson:math.analysis.nested-intervals#thm-nested-intervals)（nested interval theorem），有数$p_i$属于每一个这样的区间。
 
 于是$p=(p_1,\dots,p_n)$属于每个$Q_k$。盖住$Q$的开集里有一个含$p$，记作$U$。$U$含有某个:term[开球]{id="math.topology.open-ball"}（open ball）$B(p,\varepsilon)$。
 
-$Q_k$的对角线长是$Q$的对角线长的$\frac1{2^k}$，趋于零。$Q_k$里的点离$p$都不超过这么远。这个长度小于$\varepsilon$时，$Q_k$整个落进$U$，一个开集就盖住了它，矛盾。
+$Q_k$的对角线长是$Q$的对角线长的$\frac1{2^k}$，趋于零。$Q_k$里两点的每个坐标相差不超过那一边的长，所以两点相距不超过对角线长。$p$也在$Q_k$里，所以$Q_k$的点离它都不超过这么远。这个长度小于$\varepsilon$时，$Q_k$整个落进$U$，一个开集就盖住了它，矛盾。
 :::
 
 一句话：盖不住的那一块越缩越小，终究被一个开集装下，所以盖不住的情形不会出现。
@@ -64,6 +66,8 @@ $Q_k$的对角线长是$Q$的对角线长的$\frac1{2^k}$，趋于零。$Q_k$里
 
 白话：$K$外面的一点，和$K$的每一点都隔得开。紧致让隔开只要做有限次，有限个含$x$的开集交起来还是开集。:term[度量空间]{id="math.topology.metric-space"}都是豪斯多夫空间（见[豪斯多夫空间](lesson:math.topology.hausdorff#thm-metric-hausdorff)），所以度量空间里紧致集都是闭集。
 
+豪斯多夫这一条少不了。[紧致性](lesson:math.topology.compactness)一节讲过，无限集取:term[余有限拓扑]{id="math.topology.cofinite-topology"}（cofinite topology）时，每个子集都紧致。可这时闭集只有整个空间和有限集，无限的真子集紧致却不闭。
+
 ### 海涅-博雷尔定理
 
 ::anchor{id="thm-heine-borel"}
@@ -81,7 +85,9 @@ $K$空时显然有界，下面设它不空。以原点为中心的:term[开球]{
 
 白话：在$\R^n$里，装得进一个大盒子、又关得住极限的集合，正是紧致集。多变量微积分里「这里不证」的:term[最值定理]{id="math.vector-calculus.extreme-value-theorem"}（extreme value theorem），到这里证完了。它由[紧致性](lesson:math.topology.compactness#thm-extreme-value)的最值定理加上这条定理得到。
 
-回到开头，有界数列的那个闭球不紧致。以它的每一点为中心、半径$\frac12$的开球盖住它。同一个开球里两点相距不到$1$，装不下两个$e_k$，有限个开球就装不下全部$e_k$。闭长方体的证明每次分成$2^n$块，坐标有无穷多个时，块数就不是有限个了。
+回到开头。有界数列空间里的那个闭球确实有界。里面的点离全零数列都不超过$1$，任意两点相距不超过$2$。它也是闭集，因为闭球都是闭集（见[开集与闭集](lesson:math.topology.open-closed-sets#thm-closed-ball)）。
+
+可它不紧致。以它的每一点为中心、半径$\frac12$的开球盖住它。同一个开球里两点相距不到$1$，装不下两个$e_k$，有限个开球就装不下全部$e_k$。闭长方体的证明每次分成$2^n$块，坐标有无穷多个时，块数就不是有限个了。
 
 ## 几何图像
 

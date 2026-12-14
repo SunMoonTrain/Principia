@@ -5,7 +5,7 @@ title: |
 goal: |
   会由等价关系写出商拓扑，并用自然映射判断从商空间出发的映射是否连续。
 prerequisites: [math.topology.continuous-maps, math.logic-sets.number-constructions]
-minutes: 28
+minutes: 34
 summary: |
   商空间里$U$开当且仅当$q^{-1}(U)$开；$g$连续当且仅当${g\circ q}$连续。
 status: reviewed
@@ -72,7 +72,7 @@ $\R/\Z$上，${[t]\mapsto\cos2\pi t}$换代表元（representative）不变，�
 **证明**：同一类里换代表元，$f$的值不变，所以$\bar f$是良定义的。对每个$x$，${\bar f(q(x))=\bar f([x])=f(x)}$，即${\bar f\circ q=f}$。$f$连续，由拉回原空间查连续的定理，$\bar f$也连续。
 :::
 
-读法：在每一类上取同一个值的连续映射，诱导出商空间上的连续映射。
+读法：在每一类上取同一个值的连续映射，诱导出商空间上的连续映射。反过来，商空间上的连续映射$g$，就是由连续的${g\circ q}$诱导的。所以从商空间出去的连续映射，和在每一类上取同一个值的连续映射一个对一个。
 
 ### 圆周与有理数
 
@@ -86,7 +86,9 @@ ${p(t)=(\cos2\pi t,\sin2\pi t)}$把$\R$一圈圈绕到圆周上，在每一类�
 
 由诱导映射的定理，$\bar p$良定义、连续。由上一句，$\bar p$是单射（injective）。$p$是满射，所以$\bar p$也是。
 
-还要证$\bar p$把:term[开集]{id="math.topology.open-set"}送成开集，这就是$\bar p^{-1}$连续。设$U$是$\R/\Z$的开集。$q$是满射，所以${\bar p(U)=p(q^{-1}(U))}$。$q^{-1}(U)$是$\R$的开集，每一点都在一个含于它、长不到$1$的开区间里，所以它是这些开区间的并。
+还要证$\bar p$把:term[开集]{id="math.topology.open-set"}送成开集，这就是$\bar p^{-1}$连续。设$U$是$\R/\Z$的开集。$q$是满射，所以${\bar p(U)=p(q^{-1}(U))}$。
+
+$q^{-1}(U)$是$\R$的开集，每一点都有一个:term[开球]{id="math.topology.open-ball"}（open ball）含于它。半径取得小于$\frac12$，这个开球就是长不到$1$的开区间。所以$q^{-1}(U)$是含于它、长不到$1$的开区间全体的并。
 
 设开区间的中点是$m$、长是${\ell<1}$，它被$p$送成一段开弧。圆周上每一点都是某个${|t-m|\le\frac12}$的$p(t)$，对这样的$t$，
 
@@ -94,7 +96,9 @@ $$
 d_2\bigl(p(t),p(m)\bigr)=\sqrt{2-2\cos2\pi(t-m)}=2\bigl|\sin\pi(t-m)\bigr|
 $$
 
-随$|t-m|$增大。所以这段弧正是$S^1$里的:term[开球]{id="math.topology.open-ball"}（open ball）$B\bigl(p(m),2\sin\frac{\pi\ell}2\bigr)$，是开集。$\bar p(U)$是这些弧的并，也是开集。
+随$|t-m|$增大。所以到$p(m)$的距离小于$2\sin\frac{\pi\ell}2$，就是$t$落在那个开区间里。这段弧正是$S^1$里的开球$B\bigl(p(m),2\sin\frac{\pi\ell}2\bigr)$，是开集。
+
+$\bar p(U)$是这些弧的并，也是开集。
 :::
 
 读法：粘完以后$0.99$和$0.01$真的挨在一起，$\R/\Z$就是圆周。抽象代数证过它和:term[圆周群]{id="math.abstract-algebra.circle-group"}（circle group）同构（见[同态基本定理](lesson:math.abstract-algebra.isomorphism-theorems#thm-r-mod-z)），那里管加法，这里管远近。
@@ -130,9 +134,9 @@ ${y'\sim y}$时${q(y')=q(y)}$，所以$q^{-1}(U)$由整类组成。它含每一�
 
 [等价关系与商集](lesson:math.logic-sets.equivalence-relations)例 1 把$\R^2$上到原点距离相同的点看成一样，求过商集。证明这个:term[商空间]{id="math.topology.quotient-space"}与$[0,+\infty)$:term[同胚]{id="math.topology.homeomorphism"}，后者当作$\R$的:term[子空间]{id="math.topology.subspace"}。
 
-**为什么想到这么做**：每一类是以原点为圆心的圆，到原点的距离在每一类上不变。从每个圆上挑出$x$轴正半轴上那一点，就能直接写出逆映射。
+**为什么想到这么做**：每一类是以原点为圆心的圆，到原点的距离在每一类上不变。从每个圆上挑出$x$轴正半轴上那一点，就能直接写出逆映射。逆映射写得出来又:term[连续]{id="math.topology.continuous-map"}，就不用像讲解里证圆周那样去查:term[开集]{id="math.topology.open-set"}了。
 
-**推导**：记${|x|=d_2(x,0)}$。由:term[三角不等式]{id="math.topology.triangle-inequality"}（triangle inequality），${\bigl||x|-|y|\bigr|\le d_2(x,y)}$，所以${f(x)=|x|}$是:term[连续映射]{id="math.topology.continuous-map"}（continuous map）。它在每一类上取同一个值，诱导出连续的$\bar f$。${|x|=|y|}$只在${x\sim y}$时成立，所以$\bar f$是单射。
+**推导**：记${|x|=d_2(x,0)}$。由:term[三角不等式]{id="math.topology.triangle-inequality"}（triangle inequality），${\bigl||x|-|y|\bigr|\le d_2(x,y)}$，所以${f(x)=|x|}$是连续映射（continuous map）。它在每一类上取同一个值，诱导出连续的$\bar f$。${|x|=|y|}$只在${x\sim y}$时成立，所以$\bar f$是单射。
 
 令${g(r)=q((r,0))}$。${r\mapsto(r,0)}$保持距离，$q$也连续，所以$g$连续。
 
@@ -140,7 +144,23 @@ ${y'\sim y}$时${q(y')=q(y)}$，所以$q^{-1}(U)$由整类组成。它含每一�
 
 每个同心圆粘成一点，按半径排开，就是一条射线。
 
+### 例 2　把一段缩成一点
+
+$[0,1]$上，把$[0,\frac12]$的点都看成同一点$*$，其余各点自成一类。证明这个:term[商空间]{id="math.topology.quotient-space"}与$[\frac12,1]$:term[同胚]{id="math.topology.homeomorphism"}，后者当作$\R$的:term[子空间]{id="math.topology.subspace"}。
+
+**为什么想到这么做**：左半段成了一点，右半段照旧，粘出来的应当像$[\frac12,1]$。$*$就是左端点$\frac12$。把左半段都推到$\frac12$、右半段不动，正好在每一类上取同一个值。逆映射和例 1 一样借$q$写出。
+
+**推导**：令${f(x)=\max\{x,\frac12\}}$。取较大的数不会把两个数拉远，${|f(x)-f(y)|\le|x-y|}$，所以$f$:term[连续]{id="math.topology.continuous-map"}。它在$[0,\frac12]$上恒为$\frac12$，诱导出连续的$\bar f$。
+
+不同的类上$f$的值不同，所以$\bar f$是单射。$f$又取遍$[\frac12,1]$，$\bar f$也是满射。
+
+令${g(y)=q(y)}$，${\frac12\le y\le1}$。$g$是包含映射（inclusion map）和$q$的复合，包含映射连续（见[连续映射与同胚](lesson:math.topology.continuous-maps)），所以$g$连续。
+
+两个复合是${\bar f(g(y))=y}$和${g(\bar f([x]))=[x]}$。后者在${x\le\frac12}$时两边都是$*$。所以$\bar f$是同胚。
+
+缩掉的一段成了端点$\frac12$。比$\frac12$稍大的点，在商空间里仍挨着$*$，粘起来没有把它们撕开。
+
 ## 常见误区
 
-- 「从:term[商空间]{id="math.topology.quotient-space"}出去的规定，只要良定义，就:term[连续]{id="math.topology.continuous-map"}。」不对：把$[0,1]$里的$[0,\frac12]$缩成一点$*$，其余各点自成一类。令${g(*)=0}$，在其余各点取$1$，这是良定义的。可${g\circ q}$在$\frac12$右边跳了一下，$g$不连续：良定义只管映射有没有，连续要拉回原空间另查。
+- 「从:term[商空间]{id="math.topology.quotient-space"}出去的规定，只要良定义，就:term[连续]{id="math.topology.continuous-map"}。」不对：例 2 的商空间上，令${g(*)=0}$，在其余各点取$1$，这是良定义的。可${g\circ q}$在$\frac12$右边跳了一下，$g$不连续：良定义只管映射有没有，连续要拉回原空间另查。
 - 「诱导出的$\bar f$是连续的双射，商空间就与$Z$:term[同胚]{id="math.topology.homeomorphism"}。」不对：$[0,1)$上取相等作等价关系，商空间与它同胚。$p$诱导出到$S^1$的连续双射，[连续映射与同胚](lesson:math.topology.continuous-maps)讲过，它的逆不连续。所以讲解证$\R/\Z$是圆周时，还另证了$\bar p^{-1}$连续。
