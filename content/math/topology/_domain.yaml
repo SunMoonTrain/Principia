@@ -443,3 +443,111 @@ glossary:
       道路$\gamma$倒着走得到的道路$\bar\gamma(s)=\gamma(1-s)$，从$\gamma(1)$走到$\gamma(0)$。
     definedIn: math.topology.path-connectedness
     anchor: def-path-product
+  - id: math.topology.homotopy
+    zh: |
+      同伦
+    en: |
+      homotopy
+    brief: |
+      从连续映射$f$到$g$（都是$X\to Y$）的连续映射$H:X\times[0,1]\to Y$，积拓扑下连续，$H(x,0)=f(x)$，$H(x,1)=g(x)$。有它时说$f$与$g$同伦。
+    definedIn: math.topology.homotopy
+    anchor: def-homotopy
+  - id: math.topology.convex-set
+    zh: |
+      凸集
+    en: |
+      convex set
+    brief: |
+      $\R^n$的子集，其中任意两点连成的线段都整个含于这个子集。
+    definedIn: math.topology.homotopy
+    anchor: def-convex-set
+  - id: math.topology.straight-line-homotopy
+    zh: |
+      直线同伦
+    en: |
+      straight-line homotopy
+    brief: |
+      $Y\subseteq\R^n$是凸集、$f,g:X\to Y$连续时，从$f$到$g$的同伦$H(x,t)=(1-t)f(x)+tg(x)$。
+    definedIn: math.topology.homotopy
+    anchor: thm-straight-line
+  - id: math.topology.contractible
+    zh: |
+      可缩
+    en: |
+      contractible
+    brief: |
+      拓扑空间$X$的恒等映射与某个常值映射同伦时，说$X$可缩：整个空间能在$X$里连续地缩成一点。
+    definedIn: math.topology.homotopy
+    anchor: def-contractible
+  - id: math.topology.path-homotopy
+    zh: |
+      道路同伦
+    en: |
+      path homotopy
+    brief: |
+      起点相同、终点也相同的两条道路之间，每个时刻都不动起点和终点的同伦；有它时说两条道路道路同伦，记作$\gamma_0\simeq_p\gamma_1$。
+    definedIn: math.topology.homotopy
+    anchor: def-path-homotopy
+  - id: math.topology.path-class
+    zh: |
+      道路类
+    en: |
+      path class
+    brief: |
+      和道路$\gamma$道路同伦的道路全体，记作$[\gamma]$。两条道路的道路类相同，当且仅当它们道路同伦。
+    definedIn: math.topology.homotopy
+    anchor: def-path-homotopy
+  - id: math.topology.gluing
+    zh: |
+      粘合
+    en: |
+      gluing
+    brief: |
+      给定拓扑空间里要粘在一起的点对，取包含它们的最小的等价关系，所得的商空间叫作把这些点对粘合以后的空间。
+    definedIn: math.topology.quotient-topology
+    anchor: def-gluing
+  - id: math.topology.torus
+    zh: |
+      环面
+    en: |
+      torus
+    brief: |
+      两个圆周的积空间$S^1\times S^1$；它与正方形把左右、上下两对边各同向粘合得到的空间同胚。
+    definedIn: math.topology.quotient-topology
+    anchor: def-torus
+  - id: math.topology.mobius-strip
+    zh: |
+      莫比乌斯带
+    en: |
+      Möbius strip
+    brief: |
+      正方形$[0,1]^2$把每个$(0,y)$与$(1,1-y)$粘合得到的空间，也叫默比乌斯带；纸条一端扭半圈再接上，就是它的样子。
+    definedIn: math.topology.quotient-topology
+    anchor: def-mobius-strip
+  - id: math.topology.sequentially-compact
+    zh: |
+      列紧
+    en: |
+      sequentially compact
+    brief: |
+      度量空间里的每个点列都有收敛于这个空间中某一点的子列；说子集列紧，指它作为子空间列紧。
+    definedIn: math.topology.sequential-compactness
+    anchor: def-sequentially-compact
+  - id: math.topology.lebesgue-number
+    zh: |
+      勒贝格数
+    en: |
+      Lebesgue number
+    brief: |
+      度量空间的开覆盖的勒贝格数，指这样的正数$\delta$：每个半径为$\delta$的开球都含于覆盖里的某个开集。
+    definedIn: math.topology.sequential-compactness
+    anchor: def-lebesgue-number
+  - id: math.topology.lebesgue-number-lemma
+    zh: |
+      勒贝格数引理
+    en: |
+      Lebesgue number lemma
+    brief: |
+      列紧的度量空间的每个开覆盖都有勒贝格数。
+    definedIn: math.topology.sequential-compactness
+    anchor: thm-lebesgue-number

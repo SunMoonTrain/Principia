@@ -1,0 +1,261 @@
+- id: p1
+  tier: easy
+  statement: |
+    下面每一项给出一个:term[度量空间]{id="math.topology.metric-space"}和它里面的一个点列（$n=1,2,3,\dots$）。哪些点列有:term[收敛]{id="math.topology.convergent-sequence"}于这个空间中某一点的子列？区间都当作$\R$的:term[子空间]{id="math.topology.subspace"}。
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        $\N$配上度量：不同的两点相距都是$1$。点列${x_n=n}$。
+      - |
+        $(0,1)$里的${x_n=\frac12+(-1)^n\bigl(\frac12-\frac1{n+2}\bigr)}$
+      - |
+        $\R^2$里的${x_n=(\cos n,\sin n)}$
+      - |
+        $(0,1)$里的${x_n=\frac12+(-1)^n\bigl(\frac14+\frac1{n+4}\bigr)}$
+      - |
+        $\R^2$里的${x_n=(n,\frac1n)}$
+    value: [3, 4]
+  hints:
+    - |
+      照:term[列紧]{id="math.topology.sequentially-compact"}的定义看：子列的极限必须是这个空间里的点。点列的项两两离得远，或者子列只能趋于空间外的点，都不行。
+    - |
+      选项 A 的子列两两相距多远？选项 B、D 把奇数项、偶数项分开看，各趋于哪里？选项 C 的两个坐标都有界。
+    - |
+      选项 A 不行：子列的项各不相同，两两相距$1$，不会越挤越近。选项 E 也不行：任意两项的横坐标至少差$1$，两点相距至少$1$。
+
+      选项 B 不行：奇数项是$\frac1{n+2}$，趋于$0$。偶数项是${1-\frac1{n+2}}$，趋于$1$。任一个子列里有无穷多个奇数项或偶数项，收敛的话在$\R$里只能趋于$0$或$1$，都不在空间里。
+
+      选项 D 行：偶数项是${\frac34+\frac1{n+4}}$，都在$(0,1)$里，趋于$\frac34$。整个点列不收敛，可子列收敛就够了。
+
+      选项 C 行：两个坐标都有界，先后对两个坐标挑子列就行。这是[子列与致密性定理](lesson:math.analysis.subsequences)第 7 题的提示说的，极限在$\R^2$里。选 C、D。
+  solution: |
+    选项 C：点列有界，先后对横坐标、纵坐标挑收敛的子列，极限在$\R^2$里。选项 D：偶数项都在$(0,1)$里，趋于$\frac34$。
+
+    选项 A、E 的任意两项都相距至少$1$，没有收敛的子列。选项 B 的奇数项趋于$0$、偶数项趋于$1$，都在空间外，子列在$(0,1)$里一个也不收敛。选 C、D。
+
+- id: p2
+  tier: easy
+  statement: |
+    设${X=\{0,1,3\}}$，当作$\R$的:term[子空间]{id="math.topology.subspace"}。$X$的每个子集都是:term[开集]{id="math.topology.open-set"}。${U_1=\{0,1\}}$和${U_2=\{1,3\}}$组成$X$的一个:term[开覆盖]{id="math.topology.open-cover"}，求它最大的:term[勒贝格数]{id="math.topology.lebesgue-number"}。
+  answer:
+    type: number
+    value: 2
+    exact: true
+  hints:
+    - |
+      :term[开球]{id="math.topology.open-ball"}$B(x,\delta)$只含这三个点里离中心不到$\delta$的。让$\delta$从小往大变，看三个开球各是什么。
+    - |
+      哪一个开球最先同时装进$0$和$3$？$B(1,\delta)$在${\delta=2}$时含不含$3$？
+    - |
+      ${\delta\le1}$时，三个开球都是单点集，各含于某个$U_i$。${1<\delta\le2}$时，${B(0,\delta)=B(1,\delta)=\{0,1\}}$，含于$U_1$。这时${B(3,\delta)=\{3\}}$，因为别的点离$3$都至少是$2$。它含于$U_2$。
+
+      ${\delta>2}$时，$B(1,\delta)$就是整个空间，哪个$U_i$也装不下。所以最大的勒贝格数是$2$。它取得到，因为$B(1,2)$不含离中心恰好是$2$的点$3$。
+  solution: |
+    ${\delta\le2}$时，三个开球都含于某个$U_i$。注意${B(1,2)=\{0,1\}}$：开球不含离中心恰好是$2$的点$3$。
+
+    ${\delta>2}$时，${B(1,\delta)=X}$，哪个$U_i$也装不下。所以最大的勒贝格数是$2$，比$U_1$里两点的距离还大，而且取得到。
+
+- id: p3
+  tier: medium
+  statement: |
+    单位圆周${S^1=\{(x,y):x^2+y^2=1\}}$当作$\R^2$的:term[子空间]{id="math.topology.subspace"}，两点的距离取它们之间的直线距离（弦长），不取弧长。圆周上满足${y>-\frac12}$的点组成$U$。满足${y<\frac12}$的点组成$V$。
+
+    $U$、$V$组成$S^1$的一个:term[开覆盖]{id="math.topology.open-cover"}。求它最大的:term[勒贝格数]{id="math.topology.lebesgue-number"}，保留四位小数。
+  answer:
+    type: number
+    value: 2*sin(pi/12)
+  tolerance: { abs: 5.0e-5 }
+  hints:
+    - |
+      $S^1$里的:term[开球]{id="math.topology.open-ball"}是以中心为中点的一段开弧。$U$、$V$的交是哪两段弧？哪一点的开球最难装进$U$或$V$？
+    - |
+      两个开集的交是${|y|<\frac12}$的两段弧，每段的圆心角是$\frac\pi3$。最难办的是它们的中点$(\pm1,0)$。圆心角是$\varphi$的两点，弦长是$2\sin\frac\varphi2$。
+    - |
+      设开球的中心是$p$，${\delta>2}$时开球是整个圆周，不用考虑。下面取$\alpha$使${2\sin\frac\alpha2=\delta}$。弦长不到$\delta$的点，就是和$p$的圆心角小于$\alpha$的点。所以开球是以$p$为中点、两边各张开$\alpha$角的开弧。
+
+      中心是$(1,0)$时，开弧往上、往下各张开$\alpha$。要它落在$U$里，不能碰到${y=-\frac12}$的那一点。那一点的圆心角离$(1,0)$是$\frac\pi6$。要落在$V$里也一样，所以必须${\alpha\le\frac\pi6}$。
+
+      反过来设${\alpha\le\frac\pi6}$。中心在上半圆周上时，开弧整个在${y>-\frac12}$的那边。中心在下半圆周上时，开弧整个在${y<\frac12}$的那边。所以$\alpha$最大是$\frac\pi6$，最大的勒贝格数是${2\sin\frac\pi{12}=\frac{\sqrt6-\sqrt2}2\approx0.5176}$。
+
+      它取得到：中心是$(1,0)$、半径是这个数的开球，正好是${|y|<\frac12}$的那段开弧。它不是重叠弧弦长的一半$0.5$，也不是弧长的一半${\frac\pi6\approx0.5236}$：度量是弦长，开球却按圆心角张开。
+  solution: |
+    开球是以中心为中点的开弧，弦长$\delta$对应半张角$\alpha$，${\delta=2\sin\frac\alpha2}$。最难办的是$(\pm1,0)$，那里的开弧往上、往下都不能碰到${|y|=\frac12}$的点，所以${\alpha\le\frac\pi6}$。
+
+    ${\alpha\le\frac\pi6}$时，中心在上半圆周的开弧都在${y>-\frac12}$那边，在下半圆周的都在${y<\frac12}$那边。所以最大的勒贝格数是${2\sin\frac\pi{12}=\frac{\sqrt6-\sqrt2}2\approx0.5176}$，并且取得到。它比按弦长折半的$0.5$大一点，比弧长的一半$0.5236$小一点。
+
+- id: p4
+  tier: medium
+  statement: |
+    下面每个集合都当作$\R$的:term[子空间]{id="math.topology.subspace"}。在哪些空间里，每个:term[开覆盖]{id="math.topology.open-cover"}都有:term[勒贝格数]{id="math.topology.lebesgue-number"}？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        ${[0,1]\cup\{2\}}$
+      - |
+        $\N$
+      - |
+        ${(0,1)\cup(1,2)}$
+      - |
+        $\R$
+      - |
+        ${\{\frac1n:n\in\N^+\}}$
+    value: [1, 2]
+  hints:
+    - |
+      列紧的空间用:term[勒贝格数引理]{id="math.topology.lebesgue-number-lemma"}。不列紧的空间也可能每个开覆盖都有勒贝格数，要逐个看。或者找一个没有勒贝格数的开覆盖，或者说明为什么都有。
+    - |
+      选项 B 试${\delta=\frac12}$。选项 C 试开覆盖$\{(0,1),(1,2)\}$，看$1$附近。选项 D 的开集要越往远处越窄，试${U_k=\{x:k-1<x^2<k+1\}}$（${k\in\N}$）。选项 E 的每个单点集都是开集。
+    - |
+      选项 A 有界，是两个闭集的并，也是闭集，由讲解它列紧。由勒贝格数引理，每个开覆盖都有勒贝格数。选项 B：${B(n,\frac12)=\{n\}}$，它含于任何一个含$n$的开集，所以$\frac12$总是勒贝格数。
+
+      选项 C 不行。看开覆盖$\{(0,1),(1,2)\}$，任给${\delta>0}$。在$1$左边离它不到$\frac\delta2$处取一点作中心。半径$\delta$的开球就跨过了$1$，两边都有点，哪一个开集也装不下。
+
+      选项 D 不行：每个实数的平方都落在某个${[k,k+1)}$里，所以这些$U_k$盖住$\R$。$U_k$里两点的平方相差小于$2$。取${x>\frac1\delta}$，${x\pm\frac\delta2}$都在$B(x,\delta)$里。这两点的平方相差${2x\delta>2}$，所以$B(x,\delta)$不含于任何$U_k$。
+
+      选项 E 不行。$\frac1n$离别的点至少${\frac1{n(n+1)}}$，所以${B(\frac1n,\frac1{n(n+1)})=\{\frac1n\}}$，单点集都是开集。用全体单点集去盖，足够靠后的$\frac1n$离下一个点$\frac1{n+1}$不到$\delta$。这时$B(\frac1n,\delta)$装着两个点，不含于单点集。
+
+      选 A、B。勒贝格数引理反过来不对：$\N$的每个开覆盖都有勒贝格数，它却不列紧，也不紧致。
+  solution: |
+    选项 A 有界、是闭集，列紧，由勒贝格数引理每个开覆盖都有勒贝格数。选项 B 里${B(n,\frac12)=\{n\}}$，$\frac12$总是勒贝格数。
+
+    选项 C 的开覆盖$\{(0,1),(1,2)\}$在$1$附近装不下跨过$1$的开球。选项 D 用${U_k=\{x:k-1<x^2<k+1\}}$，$x$很大时开球里的平方相差超过$2$。选项 E 的单点集都是开集，用它们去盖，相邻两点越来越近。
+
+    选 A、B。$\N$说明勒贝格数引理反过来不对。它的每个开覆盖都有勒贝格数，它却不紧致，点列$\{n\}$也没有收敛的子列。
+
+- id: p5
+  tier: hard
+  statement: |
+    设$(X,d_X)$、$(Y,d_Y)$是:term[度量空间]{id="math.topology.metric-space"}，${f:X\to Y}$。如果任给${\varepsilon>0}$都有${\delta>0}$，使相距不到$\delta$的任意两点，像都相距不到$\varepsilon$，就说$f$:term[一致连续]{id="math.analysis.uniform-continuity"}（uniformly continuous）。这里的$\delta$只跟$\varepsilon$有关，不跟点有关。
+
+    （1）设$X$:term[紧致]{id="math.topology.compact"}，$f$:term[连续]{id="math.topology.continuous-map"}。用:term[勒贝格数引理]{id="math.topology.lebesgue-number-lemma"}证明$f$一致连续。这推广了数学分析里的:term[康托尔定理]{id="math.analysis.heine-cantor-theorem"}（Heine-Cantor theorem）。
+
+    （2）$(0,1]$上的${f(x)=\frac1x}$连续，却不一致连续。取${\varepsilon=1}$，照你在（1）里的造法造出$(0,1]$的开覆盖。说明它没有:term[勒贝格数]{id="math.topology.lebesgue-number"}，$f$也确实不一致连续。
+  hints:
+    - |
+      （1）给定$\varepsilon$，每一点附近都有一块地方，那里的像离这一点的像不到$\frac\varepsilon2$。这些地方组成一个开覆盖。（2）在$0$附近，这些地方有多宽？
+    - |
+      （1）把全体${V_z=f^{-1}\bigl(B(f(z),\frac\varepsilon2)\bigr)}$（${z\in X}$）取来，取它们的勒贝格数作$\delta$。两点都在同一个$V_z$里时，用三角不等式。（2）这时$V_z$里两点的$\frac1x$相差小于$1$。看$t$和$\frac t2$。
+    - |
+      （1）$X$紧致，由讲解它:term[列紧]{id="math.topology.sequentially-compact"}。给定${\varepsilon>0}$，对每个${z\in X}$，令${V_z=f^{-1}\bigl(B(f(z),\frac\varepsilon2)\bigr)}$。$f$连续，开球是开集，所以$V_z$是开集。${z\in V_z}$，所以全体$V_z$是$X$的开覆盖。
+
+      由勒贝格数引理，它有勒贝格数$\delta$。设${d_X(x,y)<\delta}$，则${y\in B(x,\delta)}$。$B(x,\delta)$含于某个$V_z$，两点就都在$V_z$里。由三角不等式，
+
+      $$d_Y(f(x),f(y))\le d_Y(f(x),f(z))+d_Y(f(z),f(y))<\varepsilon .$$
+
+      $\delta$只跟$\varepsilon$有关，所以$f$一致连续。
+
+      （2）取${\varepsilon=1}$。$V_z$由使${|\frac1x-\frac1z|<\frac12}$的点$x$组成。$V_z$里两点的$\frac1x$相差小于$1$。
+
+      任给${\delta>0}$，取一个比它小、又不超过$1$的正数$t$。$t$和$\frac t2$都在$B(t,\delta)$里。可${\frac2t-\frac1t=\frac1t\ge1}$，这两点不在同一个$V_z$里。所以$B(t,\delta)$不含于任何$V_z$，$\delta$不是勒贝格数。
+
+      同样，这两点相距不到$\delta$，像却相差至少$1$，所以$f$不一致连续。毛病出在$(0,1]$不紧致：越靠近$0$，$f$变得越快。
+  reference: |
+    （1）$V_z=f^{-1}(B(f(z),\varepsilon/2))$开，盖住$X$；$X$紧致即列紧，取勒贝格数$\delta$。$d(x,y)<\delta$时$x,y\in B(x,\delta)\subseteq V_z$，三角不等式得$d(f(x),f(y))<\varepsilon$。
+
+    （2）$\varepsilon=1$：$V_z$中两点的$1/x$相差$<1$。对任意$\delta$，取$t\le1$、$t<\delta$，$t$与$t/2$同在$B(t,\delta)$，$1/x$相差$1/t\ge1$，不在同一$V_z$；同一对点说明$f$不一致连续。常见漏洞：（1）取$\delta$时依赖了点；没说明$V_z$是开集、盖住$X$。
+
+- id: p6
+  tier: hard
+  statement: |
+    设$(X,d)$是非空的:term[紧致]{id="math.topology.compact"}:term[度量空间]{id="math.topology.metric-space"}，${f:X\to X}$。对任意两点${x\ne y}$，都有${d(f(x),f(y))<d(x,y)}$。[压缩映射原理](lesson:math.topology.contraction-mapping)一节说过，$[1,+\infty)$上的${x+\frac1x}$也满足这个不等式，却没有:term[不动点]{id="math.topology.fixed-point"}（fixed point）。不动点指满足${f(x)=x}$的点。
+
+    （1）证明$f$恰有一个不动点。
+
+    （2）任取${x_0\in X}$，令${x_{n+1}=f(x_n)}$。证明点列$\{x_n\}$:term[收敛]{id="math.topology.convergent-sequence"}于这个不动点。
+  hints:
+    - |
+      （1）看${g(x)=d(x,f(x))}$在哪里最小。（2）$d(x_n,x^*)$怎样变化？$X$:term[列紧]{id="math.topology.sequentially-compact"}，可以先挑一个收敛的子列。
+    - |
+      （1）${|g(x)-g(y)|\le2d(x,y)}$。最小值点$a$要是不动，比较$g(f(a))$和$g(a)$。（2）${a_n=d(x_n,x^*)}$单调不增，有极限$c$。设子列${x_{n_k}\to y}$，算$d(y,x^*)$和$d(f(y),x^*)$。
+    - |
+      （1）由不等式，${d(f(x),f(y))\le d(x,y)}$总成立，所以$f$:term[连续]{id="math.topology.continuous-map"}，取${\delta=\varepsilon}$就行。由三角不等式，
+
+      $$|g(x)-g(y)|\le d(x,y)+d(f(x),f(y))\le2d(x,y),$$
+
+      $g$也连续。由[紧致性](lesson:math.topology.compactness#thm-extreme-value)的最值定理（extreme value theorem），$g$在非空紧致的$X$上取到最小值，设在$a$处。
+
+      假如${f(a)\ne a}$，由题设的不等式，
+
+      $$g(f(a))=d(f(a),f(f(a)))<d(a,f(a))=g(a),$$
+
+      和$g(a)$最小矛盾。所以${f(a)=a}$。假如还有不动点${b\ne a}$，则${d(a,b)=d(f(a),f(b))<d(a,b)}$，矛盾。所以不动点恰有一个，记作$x^*$。
+
+      （2）记${a_n=d(x_n,x^*)}$，则${a_{n+1}=d(f(x_n),f(x^*))\le a_n}$。$\{a_n\}$单调不增，又不小于$0$，由单调有界原理（monotone convergence theorem）有极限$c$。$X$紧致，由讲解它列紧，$\{x_n\}$有子列${x_{n_k}\to y}$。
+
+      由[度量空间中的收敛](lesson:math.topology.metric-convergence)第 5 题（1），${|d(x_{n_k},x^*)-d(y,x^*)|\le d(x_{n_k},y)}$。右边趋于$0$，所以${d(y,x^*)=c}$。又${d(f(x_{n_k}),f(y))\le d(x_{n_k},y)\to0}$，也就是${x_{n_k+1}\to f(y)}$，同理${d(f(y),x^*)=c}$。
+
+      假如${y\ne x^*}$，则${d(f(y),f(x^*))<d(y,x^*)}$，也就是${c<c}$，矛盾。所以${y=x^*}$，${c=0}$，即${x_n\to x^*}$。$[1,+\infty)$不紧致，${x+\frac1x}$的迭代一直往右跑，挑不出收敛的子列。
+  reference: |
+    （1）$f$为 1-利普希茨，连续；$g(x)=d(x,f(x))$满足$|g(x)-g(y)|\le2d(x,y)$，在非空紧致$X$上取最小值于$a$；若$f(a)\ne a$，$g(f(a))<g(a)$，矛盾。唯一：两不动点$d(a,b)=d(f(a),f(b))<d(a,b)$。
+
+    （2）$a_n=d(x_n,x^*)$单调不增，极限$c$；子列$x_{n_k}\to y$（紧致即列紧），则$d(y,x^*)=c$，$x_{n_k+1}\to f(y)$，$d(f(y),x^*)=c$；若$y\ne x^*$则$d(f(y),x^*)<d(y,x^*)$，矛盾，故$c=0$。常见漏洞：没说明$g$连续；（2）只证子列收敛，没回到整个点列（这里靠$a_n$单调）。
+
+- id: p7
+  tier: thinking
+  statement: |
+    手机在通话中随车沿公路走，要从一座基站切换到下一座。一次切换要花一段时间$\tau$，下面假设这段时间里车得一直在新基站的范围里。把每座基站的覆盖理想化成公路上的:term[开集]{id="math.topology.open-set"}，公路是闭区间$[0,L]$，车速恒为$v$。
+
+    （1）设这个:term[开覆盖]{id="math.topology.open-cover"}有:term[勒贝格数]{id="math.topology.lebesgue-number"}$\delta$，并且${v\tau<2\delta}$。说明车开到哪里，都有一座基站在接下来的$\tau$时间里一直管得着它。
+
+    （2）沿路排着很多座基站，每座管一段区间，只有相邻的两座有重叠。最大的勒贝格数和各段重叠的长度有什么关系？
+
+    （3）高铁比汽车快得多。照（1）（2）的道理，沿高铁布基站时，相邻基站的重叠段要怎样安排？这样做要付出什么代价？
+  hints:
+    - |
+      （1）接下来的$\tau$时间里，车走过的是长$v\tau$的一段路，这段路的中点在哪里？（2）先看两座基站的情形，就是讲解的例 1。（3）把（1）的条件换成重叠段的长度。
+    - |
+      （1）长不到$2\delta$的一段路，含于以它的中点为中心、半径$\delta$的开球。（2）在每段重叠的中点试开球。别的点离各段重叠的中点更远，看它们的余地是不是更大。（3）由（2），条件${v\tau<2\delta}$就是最短的重叠段要比$v\tau$长。
+    - |
+      （1）接下来的$\tau$时间里，车走过的路不超过$v\tau$，比$2\delta$短。这段路含于以它的中点为中心、半径$\delta$的开球。这个开球又含于某座基站的范围，那座基站这段时间里一直管得着车。
+
+      （2）最大的勒贝格数是最短的那段重叠长度的一半。
+
+      设某段重叠是$(s,t)$，左边那座基站管到$t$为止，右边那座从$s$开始。以重叠段的中点为中心、半径大于$\frac{t-s}2$的开球，同时装着$s$和$t$。$s$不在右边那座里，$t$不在左边那座里。别的基站要么在$s$以前结束，要么从$t$以后开始，也装不下它。
+
+      反过来，设$\delta$不超过每段重叠长度的一半。重叠段里中点右边的点$x$，往左到$s$至少还有$\delta$。右边那座基站的右端，就是下一段重叠的右端。下一段重叠从$t$或更右处开始，长至少$2\delta$，所以往右的余地也大于$\delta$。
+
+      于是$B(x,\delta)$含于右边那座，中点左边的点同理落进左边那座。只在一座基站里的点，左右都隔着一整段重叠才到这座基站的边，开球也落在这座里。到公路的端点为止的那两座，在端点那一头不用管余地。
+
+      （3）要${v\tau<2\delta}$，最短的重叠段就要比$v\tau$长，车越快，重叠段越长。代价是同样一段路要建更多基站，或者把每座基站的功率开大、管得更远。重叠的地方两座基站的信号会互相干扰，设备的开销也更大。实际的网络还有别的办法，比如把沿线几处天线合成一个小区，少切换几次，这里不展开。
+  reference: |
+    （1）接下来$\tau$内走过的路段长$\le v\tau<2\delta$，含于以中点为心、半径$\delta$的开球，后者含于某个基站范围。
+
+    （2）只有相邻两座重叠时，最大勒贝格数是最短重叠段长度的一半：重叠$(s,t)$中点处半径$>\frac{t-s}2$的球含$s$、$t$，没有一座装得下；$\delta\le$各重叠半长时每个$B(x,\delta)$都在一座里（重叠段中点右侧的点落进右边那座，左侧的落进左边那座，独占部分的点两侧各隔一整段重叠）。
+
+    （3）要最短重叠$>v\tau$；车速越高重叠越长，代价是基站更密或功率更大、重叠区干扰、设备开销。可提把沿线几处天线合成一个小区、减少切换次数等实际做法。
+
+- id: p8
+  tier: thinking
+  statement: |
+    两端固定、长为$1$的琴弦，能振出$\sin(m\pi x)$这样的形状，$m$是正整数。下面取其中的一串${f_k(x)=\sin(2^k\pi x)}$（${0\le x\le1}$，${k\in\N}$）。它们都是$[0,1]$上像集有上界也有下界的实函数，这些函数组成的空间取:term[上确界度量]{id="math.topology.sup-metric"}$d_\infty$。
+
+    （1）证明${j<k}$时${d_\infty(f_j,f_k)\ge1}$，所以$\{f_k\}$没有:term[收敛]{id="math.topology.convergent-sequence"}的子列。
+
+    （2）这些$f_k$都在这个空间里以零函数为中心、半径为$1$的闭球里。这个闭球:term[有界]{id="math.topology.bounded-set"}，又是:term[闭集]{id="math.topology.closed-set"}。和:term[海涅-博雷尔定理]{id="math.topology.heine-borel-theorem"}对比，这里缺了什么，才挑不出收敛的子列？从$f_k$的图像上看。
+
+    （3）黎曼（Riemann）证明复分析里的定理时，用过狄利克雷原理（Dirichlet principle）。它说：满足给定边界条件的函数里，使某个积分最小的那一个一定存在。1870 年前后，魏尔斯特拉斯（Weierstrass）指出这一步没有根据（暂找不到来源）。用这一节的话说，在函数空间里求最小值，为什么不能像在闭区间上那样，默认取得到？
+  hints:
+    - |
+      （1）在${x=2^{-j-1}}$处比较$f_j$和$f_k$。（2）$f_k$的图像在$[0,1]$上起伏几次？（3）闭区间上的最值定理，证明时先挑了什么？
+    - |
+      （1）${f_j(2^{-j-1})=\sin\frac\pi2}$，而${2^k\pi\cdot2^{-j-1}}$是$\pi$的整数倍。两两相距至少$1$时，照讲解列紧推出紧致的证明，挑不出收敛的子列。（2）$f_k$的斜率最大是$2^k\pi$。（3）想一列积分越来越小的函数，它要是没有收敛的子列，会怎样。
+    - |
+      （1）${f_j(2^{-j-1})=\sin\frac\pi2=1}$。${k>j}$时$2^{k-j-1}$是正整数，所以${f_k(2^{-j-1})=\sin(2^{k-j-1}\pi)=0}$。于是${d_\infty(f_j,f_k)\ge1}$。假如子列${f_{k_i}\to g}$，从某一项起都有${d_\infty(f_{k_i},g)<\frac12}$，其中两项就相距不到$1$，矛盾。
+
+      （2）由（1）和讲解，这个闭球不列紧，也不紧致。在$\R^n$里有界闭集就列紧，这里不够。缺的是对变化快慢的控制：$f_k$的斜率最大是$2^k\pi$，图像在同样的高度里抖得越来越密。没有一个子列能稳定下来，每两个都在某处差出$1$。
+
+      [海涅-博雷尔定理](lesson:math.topology.heine-borel)一节讲解的末尾说过，坐标有无穷多个时，闭长方体的证明就不灵了。函数在每一点的值就是它的一个坐标，有无穷多个。要是再要求这些函数的斜率都不超过同一个数，就能挑出收敛的子列，这里不证。
+
+      （3）闭区间上，先取一列值越来越接近最小值的点，再挑出收敛的子列。它的极限就是最小值点。
+
+      函数空间里也可以取一列函数，积分越来越接近下确界（infimum）。可有界闭集不一定列紧，这列函数可能没有收敛的子列。像（1）的$f_k$那样越抖越快，什么也收不拢。于是下确界可能取不到，狄利克雷原理说的那个最小的函数，也就不一定存在。
+  reference: |
+    （1）$x=2^{-j-1}$处$f_j=1$、$f_k=0$，$d_\infty\ge1$；两两距离$\ge1$的点列无收敛子列。
+
+    （2）有界闭但不列紧（不紧致）；缺的是一致的变化快慢控制（等度连续，equicontinuity），$f_k$斜率$2^k\pi\to\infty$。阿尔泽拉-阿斯科利定理（Arzelà–Ascoli theorem）：$[0,1]$上一致有界、等度连续的连续函数列有一致收敛子列（不证）。
+
+    （3）最值定理靠「取极小化序列、挑收敛子列」；函数空间中有界闭集不紧致，极小化序列可无收敛子列，下确界可取不到。魏尔斯特拉斯的反例：在$\varphi(-1)=-1$、$\varphi(1)=1$的光滑函数中，$\int_{-1}^1x^2\varphi'(x)^2\dd x$的下确界$0$取不到。希尔伯特 1900 年前后用直接方法补上了狄利克雷原理的证明（暂找不到来源）。

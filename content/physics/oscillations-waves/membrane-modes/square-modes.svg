@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-size="15">
+  <!-- 正方形膜的六种简正模，边长 144 像素，左边缘 x = 44、248、452，上边缘 y = 14、214。
+       数学坐标取左下角为原点、y 向上；SVG 的 y 向下，所以 (X, Y) 画在 (x0 + X, y0 + 144 - Y)。
+       涂色的部分标 +，是同一时刻向上的部分：
+       (1,1) 全是 +；(2,1) = sin2a sinb 左 + 右 -；(1,2) = sina sin2b 下 + 上 -；
+       (2,2) 左下、右上 +；(1,2)+(2,1) 正比于 cos a + cos b，左下三角 +；(1,2)-(2,1) 正比于 cos b - cos a，右下三角 +。 -->
+  <g style="fill: var(--accent, #2563eb)" fill-opacity="0.16" stroke="none">
+    <rect x="44" y="14" width="144" height="144" />
+    <rect x="248" y="14" width="72" height="144" />
+    <rect x="452" y="86" width="144" height="72" />
+    <rect x="44" y="286" width="72" height="72" />
+    <rect x="116" y="214" width="72" height="72" />
+    <polygon points="248,214 248,358 392,358" />
+    <polygon points="452,358 596,358 596,214" />
+  </g>
+  <g style="stroke: var(--accent, #2563eb)" stroke-width="2" fill="none">
+    <line x1="320" y1="14" x2="320" y2="158" />
+    <line x1="452" y1="86" x2="596" y2="86" />
+    <line x1="116" y1="214" x2="116" y2="358" />
+    <line x1="44" y1="286" x2="188" y2="286" />
+    <line x1="248" y1="214" x2="392" y2="358" />
+    <line x1="452" y1="358" x2="596" y2="214" />
+  </g>
+  <g stroke="currentColor" stroke-width="3" fill="none">
+    <rect x="44" y="14" width="144" height="144" />
+    <rect x="248" y="14" width="144" height="144" />
+    <rect x="452" y="14" width="144" height="144" />
+    <rect x="44" y="214" width="144" height="144" />
+    <rect x="248" y="214" width="144" height="144" />
+    <rect x="452" y="214" width="144" height="144" />
+  </g>
+  <g fill="currentColor" font-size="18" text-anchor="middle">
+    <text x="116" y="92">+</text>
+    <text x="284" y="92">+</text>
+    <text x="356" y="92">−</text>
+    <text x="524" y="128">+</text>
+    <text x="524" y="56">−</text>
+    <text x="80" y="328">+</text>
+    <text x="152" y="256">+</text>
+    <text x="152" y="328">−</text>
+    <text x="80" y="256">−</text>
+    <text x="290" y="322">+</text>
+    <text x="350" y="262">−</text>
+    <text x="554" y="322">+</text>
+    <text x="494" y="262">−</text>
+  </g>
+  <g fill="currentColor" text-anchor="middle">
+    <text x="116" y="182">(1, 1)</text>
+    <text x="320" y="182">(2, 1)</text>
+    <text x="524" y="182">(1, 2)</text>
+    <text x="116" y="382">(2, 2)</text>
+    <text x="320" y="382">(1, 2) + (2, 1)</text>
+    <text x="524" y="382">(1, 2) − (2, 1)</text>
+  </g>
+</svg>
