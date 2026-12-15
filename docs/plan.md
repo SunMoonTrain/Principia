@@ -3020,6 +3020,17 @@ math.analysis.completeness:
     - 留给收尾补标的：`linearity-of-expectation:53` 的「联合密度」（现在 `joint-distributions` 起了名）；`vitali-set` 讲解里的「σ代数」等 `sigma-algebras` 进表；`heine-borel`、`product-topology` 题目和解答里提到的「商空间」「积空间」（题目文字，可标可不标）。
     - 浏览器面板：改 SVG 文件时面板会自动打开一个标签页，几个会话同时写就把标签页占满了，后来的会话开不了新的。通用交代里加了「自己开的和自动打开的标签页都关掉；开不了就用本机浏览器的无头模式」。
     - 决定稿的毛病记在三份稿子开头的「批准和补充」里。
+    - 第二波 8 节在 2026-12-15 写完、审过：拓扑 `homotopy`（55 分钟）、`quotient-topology`（56）、`sequential-compactness`（52），振动与波 `membrane-modes`（55；这个领域 23 节写完），概率论 `poisson-distribution`（34）、`exponential-distribution`（43）、`normal-distribution`（42）、`covariance`（57）。初审合计重要 5 条、小问题 72 条，32 道简单题、中等题的验算全部一致；8 节都一轮修订、一轮复核通过。
+    - 第二波的重要问题，3 条是同一种：前面一句话说满了，和同一节后面的话矛盾（`homotopy`「凸集都可缩」漏了空集，`quotient-topology`「只粘写出来的点对」正是误区驳的话，`membrane-modes`「只有厚斑做得到」和定音鼓靠空气做到矛盾）。另外 2 条在 `sequential-compactness`：图上标长 1 的窗口画成了长 2；第 3 题「信号看直线距离，所以取弦长」推不出来（出自决定稿）。后面各波的交代里加：写完把「都、只、只有、一定」这类句子和全节（误区、边界情况、图注）对一遍；图里每个数按比例尺量一遍，不只量文字出没出界。
+    - 情境：交代里写明了严口径，初审仍数出 5 节不足 4 道。概率论的两节补够了（`exponential-distribution` 第 4 题改问档案取整带来的偏差，`covariance` 第 4 题改问报警门槛定松了几倍）；拓扑三节照纯数学的退路，按严口径 3 道半、3 道、2 道，理由在各自的修订说明里。
+    - 篇幅：平均 49 分钟，5 节在 50 以上，都不到 60。审查逐节找了注水：`homotopy`、`quotient-topology` 各两三句，`covariance` 约 190 字，都删了；其余五节没有找出来。
+    - 决定稿以为在链上、其实不在的：`homotopy` 的等价关系、等价类（照 `path-connectedness` 写成三条性质，道路类直接下定义）；`quotient-topology` 的连通（证不了的不同胚写「这里不证」，大纲里没有哪一节会严格证莫比乌斯带和圆柱面不同胚）；`normal-distribution` 的换元积分法（改用微积分基本定理当场核对）。
+    - 新加的锚点，后面可以直接链：`homotopy` 的 `thm-path-homotopy-equivalence`、`thm-path-class`、`thm-straight-line-path`（凸集里起点、终点相同的两条道路，直线同伦就是道路同伦；`circle-fundamental-group` 在去掉原点的平面里用时单引它不够，还要用限制定理缩回去）；`quotient-topology` 的 `thm-gluing-classes`、`thm-gluing-homeomorphism`；`sequential-compactness` 的 `def-lebesgue-number`；`poisson-distribution` 的 `thm-poisson-error`（这里不证）；`normal-distribution` 的 `thm-from-standard-normal`、`def-standardization-continuous`；`covariance` 的 `thm-function-expectation-density`、`thm-linearity-density`。
+    - 约定：`covariance` 只管离散型的一对和有联合密度的一对；$X$、$Y$ 的函数的协方差照 $X$、$Y$ 的联合分布算；$n$ 个不全是离散型时和的方差公式照样成立，这一节不证。`law-of-large-numbers` 第 6 题的 $g(U_i)$ 写成「协方差为 0」，不写「不相关」。`exponential-distribution` 第 5 题不假设连续型，连续型是推出来的。
+    - 复核以后写代码的会话直接改的话（措辞、补条件、一处容差），逐条记在各节报告「复核之后的处理」里，没再过审查。术语「无记忆性」的简介补上了指数分布（先由审查会话审过）。
+    - 选择题的字母并回以后：拓扑 A 到 E 各 21，振动与波 12、12、11、12、12；概率论 A11、B11、C8、D16、E11，照决定稿的字母表剩下 13 节写完是 18、18、19、18、19。
+    - 留给收尾的补标又添几处：「标准化」`variance:61`、`:63`、`:121`；「莫比乌斯带」`surface-integrals:32`、`:75`，`gauss-map:43`；「环面」`principal-curvatures:106`、`:140`，分析力学 `constraints` 位形空间的图注（规矩 C）；「概率的连续性」在 `distribution-functions`。
+    - 中途撞上每周用量上限，7 个会话同时停下，额度恢复以后用原来的会话续上，没有丢东西。续的时候让修订到一半的先对着改动核「有没有改到一半的段落」。
 
 **分工**：一共三个 agent：写代码、写内容、审内容。开发台阶 8、9 由写内容 agent 和审内容 agent 执行。写内容和审内容必须是两个独立会话。
 
