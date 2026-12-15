@@ -1,0 +1,315 @@
+- id: p1
+  tier: easy
+  statement: |
+    设想一家厂家这样给 LED 灯标「平均寿命」：把一大批灯一起点亮，$10000$小时后还亮着的占$80\%$。这家厂家假设每盏灯的寿命服从:term[指数分布]{id="math.probability.exponential-distribution"}（exponential distribution）。照这个模型，平均寿命是多少小时？保留三位有效数字。
+  answer:
+    type: number
+    value: 10000/log(1.25)
+    unit: |
+      小时
+  tolerance: { rel: 2.0e-3 }
+  hints:
+    - |
+      设速率是$\lambda$。一盏灯点了$10000$小时还亮着，概率怎样用$\lambda$写？平均寿命和$\lambda$有什么关系？
+    - |
+      灯很多时，还亮着的比例接近这个概率，所以取${e^{-10000\lambda}=0.8}$，得${\lambda=\frac{\ln1.25}{10000}}$。由讲解的定理 1，平均寿命是$\frac1\lambda$。
+    - |
+      平均寿命是${\frac1\lambda=\frac{10000}{\ln1.25}\approx44814}$小时，保留三位有效数字是$4.48\times10^4$小时。
+  solution: |
+    设速率是$\lambda$。一大批灯里还亮着的比例，接近一盏灯的寿命$T$超过$10000$小时的概率。所以取${e^{-10000\lambda}=0.8}$，${\lambda=\frac{\ln1.25}{10000}}$。由讲解的定理 1，平均寿命是
+
+    $$
+    \E(T)=\frac1\lambda=\frac{10000}{\ln1.25}\approx44814\ \text{小时},
+    $$
+
+    保留三位有效数字是$4.48\times10^4$小时。
+
+    厂家只点了一万小时，四万多小时这个数没有人真等过，是用模型外推出来的。灯的寿命要是不服从指数分布，这个数也就靠不住，见第 7 题。
+
+    这道题是设想的标法。实际的 LED 灯标的寿命，常指亮度降到初始的七成左右所用的时间，另有一套试验和外推的办法。按指数分布标平均无故障时间（mean time between failures，MTBF），是电子元件常见的做法。
+
+- id: p2
+  tier: easy
+  statement: |
+    设$\lambda>0$，$T$服从参数为$\lambda$的:term[指数分布]{id="math.probability.exponential-distribution"}。下面哪些说法对？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        对每个${t>0}$，都有${P(T\le t)<\lambda t}$
+      - |
+        $2T$服从参数为$\frac\lambda2$的指数分布
+      - |
+        ${P(1<T\le2)=P(0<T\le1)}$
+      - |
+        ${P(T>3\mid T>1)=P(T>4\mid T>2)}$
+      - |
+        ${P\bigl(T>\frac2\lambda\bigr)=\frac14}$
+    value: [1, 2, 4]
+  hints:
+    - |
+      每一项都先用${P(T>t)=e^{-\lambda t}}$（${t\ge0}$）写成具体的式子。选项 A 比较$1-e^{-x}$和$x$。选项 D 用讲解的定理 2。
+    - |
+      选项 A：令${g(x)=x-(1-e^{-x})}$，则${g(0)=0}$，${g'(x)=1-e^{-x}}$。选项 B：${t\ge0}$时${P(2T>t)=P\bigl(T>\frac t2\bigr)}$。选项 C：左边是${e^{-\lambda}-e^{-2\lambda}}$。选项 E：两个平均寿命和两个半衰期不是一回事。
+    - |
+      选项 A 对。${x>0}$时${g'(x)>0}$。由拉格朗日中值定理（mean value theorem），有介于 0 和$x$之间的$\xi$，使${g(x)=g'(\xi)x}$。所以${g(x)>0}$，取${x=\lambda t}$就是选项 A。
+
+      选项 B 对：$2T$活过$t$的概率是$e^{-\lambda t/2}$。选项 C 错：左边是右边的$e^{-\lambda}$倍。选项 D 对：两边都是$e^{-2\lambda}$。
+
+      选项 E 错：它是${e^{-2}\approx0.135}$，两个半衰期以后才剩$\frac14$。所以选 A、B、D。
+  solution: |
+    选项 A 对：令${g(x)=x-(1-e^{-x})}$，则${g(0)=0}$。${x>0}$时${g'(x)=1-e^{-x}>0}$。由[拉格朗日中值定理](lesson:math.calculus.mean-value-theorem#thm-mean-value)（mean value theorem），有介于 0 和$x$之间的$\xi$，使${g(x)=g'(\xi)x>0}$。取${x=\lambda t}$，就是${P(T\le t)=1-e^{-\lambda t}<\lambda t}$。
+
+    选项 B 对：${t\ge0}$时${P(2T\le t)=P\bigl(T\le\frac t2\bigr)=1-e^{-\lambda t/2}}$，${t<0}$时它是零。它等于${\int_{-\infty}^tg(s)\,\dd s}$，这里的$g$在负半轴上取零。${s\ge0}$时${g(s)=\frac\lambda2e^{-\lambda s/2}}$。所以$2T$有密度$g$，服从参数为$\frac\lambda2$的指数分布：寿命都拉长一倍，速率就减半。
+
+    选项 C 错。${P(1<T\le2)=e^{-\lambda}-e^{-2\lambda}=e^{-\lambda}(1-e^{-\lambda})}$，是${P(0<T\le1)=1-e^{-\lambda}}$的$e^{-\lambda}$倍，严格小于它。无记忆性说的是条件概率，不是这两段的概率相等：要先活过$1$，才轮得到第二段。
+
+    选项 D 对。由定理 2，两边都等于${P(T>2)=e^{-2\lambda}}$。
+
+    选项 E 错。${P\bigl(T>\frac2\lambda\bigr)=e^{-2}\approx0.135}$。过两个半衰期$\frac{2\ln2}\lambda$才剩$\frac14$，平均寿命比半衰期长，过两个平均寿命剩得更少。
+
+    所以选 A、B、D。
+
+- id: p3
+  tier: medium
+  statement: |
+    医院用来治疗甲状腺疾病的碘-131，半衰期约$8$天（按$8$天算）。一批刚生产出来的碘-131 里有大量原子，它们各自:term[独立]{id="math.probability.independent-events"}地衰变。每个原子的寿命都服从:term[指数分布]{id="math.probability.exponential-distribution"}。生产后满$10$天到满$20$天之间衰变掉的原子，约占原有个数的多少（保留三位小数）？
+  answer:
+    type: number
+    value: 2^(-10/8) - 2^(-20/8)
+  tolerance: { abs: 5.0e-4 }
+  hints:
+    - |
+      先求一个原子在这段时间里衰变的概率，用:term[分布函数]{id="math.probability.cumulative-distribution-function"}（cumulative distribution function）写。大量原子各自独立地衰变时，衰变掉的比例接近这个概率。
+    - |
+      由半衰期，${\lambda=\frac{\ln2}8}$（单位：每天）。所求的概率是${P(10<T\le20)=e^{-10\lambda}-e^{-20\lambda}}$，也就是$2^{-10/8}-2^{-20/8}$。
+    - |
+      ${2^{-10/8}\approx0.42045}$，${2^{-20/8}\approx0.17678}$，相减约是$0.24367$。保留三位小数是$0.244$。
+  solution: |
+    记一个原子的寿命为$T$（单位：天），速率${\lambda=\frac{\ln2}8}$。这个原子在第$10$天到第$20$天之间衰变的概率是
+
+    $$
+    \begin{aligned}
+    P(10<T\le20)&=F(20)-F(10)=e^{-10\lambda}-e^{-20\lambda}\\
+    &=2^{-10/8}-2^{-20/8}\approx0.42045-0.17678\approx0.244.
+    \end{aligned}
+    $$
+
+    原子很多、各自独立地衰变，衰变掉的比例就接近这个概率（确切的说法见[大数定律](lesson:math.probability.law-of-large-numbers)）。所以这十天里衰变掉的，约占原有的四分之一。
+
+    别算成「第$10$天还剩下的原子里，接下来$10$天衰变掉的比例」。由定理 2，那是${1-2^{-10/8}\approx0.580}$。它的分母是第$10$天还剩下的约四成二，不是原有的全部。
+
+- id: p4
+  tier: medium
+  statement: |
+    一种设备的寿命$T$（单位：年）服从:term[指数分布]{id="math.probability.exponential-distribution"}，半衰期是$2$年。维修档案只记设备是在第几年里坏的：${k-1<T\le k}$时记作第$k$年，$k$是正整数。拿档案上记的年数$Y$求期望，当作平均寿命，比真实的平均寿命$\E(T)$长多少年？保留三位小数。
+  answer:
+    type: number
+    value: 2 + sqrt(2) - 2/log(2)
+  tolerance: { abs: 5.0e-4 }
+  hints:
+    - |
+      分别求$\E(Y)$和$\E(T)$。先求${P(Y=k)}$，看$Y$服从哪一种学过的分布。
+    - |
+      记${q=2^{-1/2}}$。${P(Y=k)=P(k-1<T\le k)=2^{-(k-1)/2}-2^{-k/2}=q^{k-1}(1-q)}$，所以$Y$服从参数为$1-q$的:term[几何分布]{id="math.probability.geometric-distribution"}（geometric distribution）。由讲解的定理 1，${\E(T)=\frac2{\ln2}}$。
+    - |
+      由[数学期望](lesson:math.probability.expectation#thm-geometric-expectation)里几何分布的期望，${\E(Y)=\frac1{1-2^{-1/2}}=2+\sqrt2\approx3.41421}$。${\E(T)=\frac2{\ln2}\approx2.88539}$，两者相差约$0.52882$，保留三位小数是$0.529$。
+  solution: |
+    半衰期是$2$年，所以${P(T>t)=2^{-t/2}}$（${t\ge0}$）。${T\le0}$的概率是零，$Y$总有定义。记${q=2^{-1/2}}$，对正整数$k$，
+
+    $$
+    P(Y=k)=P(k-1<T\le k)=2^{-(k-1)/2}-2^{-k/2}=q^{k-1}(1-q).
+    $$
+
+    ${0<q<1}$，所以$Y$服从参数为$1-q$的:term[几何分布]{id="math.probability.geometric-distribution"}。由[数学期望](lesson:math.probability.expectation#thm-geometric-expectation)里几何分布的期望，
+
+    $$
+    \E(Y)=\frac1{1-2^{-1/2}}=\frac{\sqrt2}{\sqrt2-1}=2+\sqrt2\approx3.41421.
+    $$
+
+    由定理 1，真实的平均寿命是${\E(T)=\frac2{\ln2}\approx2.88539}$年。两者相差约$0.52882$年，保留三位小数是$0.529$年。
+
+    按整年往上记，每个寿命都记长了不到一年。直觉以为平均正好记长半年，实际多一点。密度一路往下降，在每一年里，寿命落在年初的机会比落在年末大，所以记长的部分平均超过半年。
+
+- id: p5
+  tier: hard
+  statement: |
+    设随机变量$T$只取非负值，即${P(T\ge0)=1}$，记${G(t)=P(T>t)}$。这里不假设$T$是连续型的。设${G(t)>0}$对每个${t\ge0}$成立。又设对所有非负实数$s$、$t$，都有${P(T>s+t\mid T>s)=P(T>t)}$。
+
+    （1）证明${G(0)=1}$。再证明对所有非负实数$s$、$t$都有${G(s+t)=G(s)G(t)}$。
+
+    （2）记${a=G(1)}$。证明${0<a<1}$，并且对每个正有理数$r$都有${G(r)=a^r}$。
+
+    （3）证明对每个${t\ge0}$都有${G(t)=a^t}$。由此证明$T$是:term[连续型随机变量]{id="math.probability.continuous-random-variable"}（continuous random variable），服从参数为$-\ln a$的:term[指数分布]{id="math.probability.exponential-distribution"}（exponential distribution）。
+
+    （4）参数为$p$的:term[几何分布]{id="math.probability.geometric-distribution"}（geometric distribution）也有:term[无记忆性]{id="math.probability.memorylessness"}（memorylessness），见[二项分布与几何分布](lesson:math.probability.discrete-distributions#thm-memoryless)。它为什么和这道题的结论不矛盾？
+  hints:
+    - |
+      （1）题设的等式在${s=t=0}$时说的是什么？$\{T>s+t\}$和$\{T>s\}$是什么关系？
+
+      （2）若${a=1}$，$G(n)$是多少？${n\to+\infty}$时$G(n)$又该趋于什么？对正整数$q$，$G(1)$和$G\bigl(\frac1q\bigr)$有什么关系？
+
+      （3）$G$是单调的。把$t$夹在两个越来越近的有理数之间。
+
+      （4）几何分布的无记忆性对哪些$m$、$k$说？
+    - |
+      （1）${s=t=0}$时左边是${P(T>0\mid T>0)=1}$。一般地，条件概率是$\frac{G(s+t)}{G(s)}$。
+
+      （2）反复用第（1）问，${G(n)=a^n}$，${G(1)=G\bigl(\frac1q\bigr)^q}$，${G\bigl(\frac jq\bigr)=G\bigl(\frac1q\bigr)^j}$。由[分布函数](lesson:math.probability.distribution-functions#thm-cdf-properties)定理 3，${G(n)\to0}$。
+
+      （3）$G$单调不增。取${r_k=\frac{\lfloor10^kt\rfloor}{10^k}}$和${r_k'=r_k+\frac1{10^k}}$，它们都是有理数。${r_k\le t<r_k'}$，两者都趋于$t$。
+
+      （4）在${s=t=\frac12}$时验一下几何分布。
+    - |
+      （1）由题设${G(0)>0}$，条件概率${P(T>0\mid T>0)}$有定义，等于$1$。取${s=t=0}$，题设的等式就是${1=G(0)}$。一般地，由${\{T>s+t\}\subseteq\{T>s\}}$，两者的交就是$\{T>s+t\}$，条件概率是$\frac{G(s+t)}{G(s)}$。题设的等式就是${G(s+t)=G(s)G(t)}$。
+
+      （2）由题设${a>0}$。反复用第（1）问，对正整数$n$有${G(n)=a^n}$。要是${a=1}$，每个$G(n)$都是 1，可由[分布函数](lesson:math.probability.distribution-functions#thm-cdf-properties)定理 3，${G(n)=1-F(n)\to0}$，矛盾。所以${0<a<1}$。
+
+      对正整数$q$，${a=G\bigl(q\cdot\frac1q\bigr)=G\bigl(\frac1q\bigr)^q}$。$G\bigl(\frac1q\bigr)$是正数，所以${G\bigl(\frac1q\bigr)=a^{1/q}}$。对正整数$j$，${G\bigl(\frac jq\bigr)=G\bigl(\frac1q\bigr)^j=a^{j/q}}$。
+
+      （3）${t=0}$时两边都是 1，下面设${t>0}$。把$t$的小数截到第$k$位，得到的有理数记作$r_k$。令${r_k'=r_k+\frac1{10^k}}$，它也是有理数，并且${r_k\le t<r_k'}$。${k\to\infty}$时两者都趋于$t$。
+
+      $F$单调不减，${G=1-F}$就单调不增。所以${a^{r_k'}=G(r_k')\le G(t)\le G(r_k)=a^{r_k}}$，$r_k$是 0 时右边按${G(0)=1}$算。$a^x$连续，令${k\to\infty}$，夹出${G(t)=a^t}$。
+
+      令${\lambda=-\ln a}$，由${0<a<1}$得${\lambda>0}$。于是${t\ge0}$时${F(t)=1-e^{-\lambda t}=\int_0^t\lambda e^{-\lambda s}\,\dd s}$。${t<0}$时${F(t)\le P(T<0)=0}$。
+
+      所以$F(t)$总是参数为$\lambda$的指数分布的密度从负无穷积到$t$的积分。按定义，$T$是连续型随机变量，这个密度就是它的密度，$T$服从这个指数分布。
+
+      （4）几何分布的无记忆性只对非负整数$m$、$k$说，这道题却要求对所有非负实数都成立。服从几何分布的$X$在${s=t=\frac12}$时就不满足。${P\bigl(X>\frac12\bigr)=1}$，所以${P\bigl(X>1\mid X>\frac12\bigr)=P(X>1)=1-p}$，不等于${P\bigl(X>\frac12\bigr)}$。关键不在连不连续：这道题没有假设$T$是连续型，几何分布不满足的是「对所有实数」那个条件。
+  reference: |
+    （1）取$s=t=0$：$1=P(T>0\mid T>0)=G(0)$（不用连续型）；$\{T>s+t\}\subseteq\{T>s\}$，题设即$G(s+t)=G(s)G(t)$。用「连续型单点概率为 0」得$G(0)=1$不对：题设没有连续型。
+
+    （2）$G(n)=a^n$；$a=1$与$G(n)\to0$矛盾，$a>0$由题设；$G(1/q)^q=a$、$G(1/q)>0$得$G(1/q)=a^{1/q}$，再得$G(j/q)=a^{j/q}$。
+
+    （3）$G$单调不增，用夹在$t$两侧、趋于$t$的有理数（如小数截断）和$a^x$的连续性夹出$G(t)=a^t$；$\lambda=-\ln a>0$；$F(t)=1-e^{-\lambda t}$（$t\ge0$）、$F(t)=0$（$t<0$）是指数分布密度的积分，所以$T$是连续型、有这个密度。只对有理数证、不说明无理数，或不交代$a<1$，算部分。
+
+    （4）几何分布只对整数满足，取$s=t=\frac12$：$P(X>1\mid X>\frac12)=1-p\ne1=P(X>\frac12)$。只答「它不是连续型」不对：题设没有要求连续型，几何分布取非负值、每个$P(X>t)>0$，差的只是对一切实数成立那一条。
+
+- id: p6
+  tier: hard
+  statement: |
+    设$\lambda>0$，$T$服从参数为$\lambda$的:term[指数分布]{id="math.probability.exponential-distribution"}。
+
+    （1）设$n$是正整数。用分部积分（integration by parts）和归纳法证明$\E(T^n)$存在，并且${\E(T^n)=\frac{n!}{\lambda^n}}$。${\lambda=1}$时，和[伽马函数](lesson:math.analysis.gamma-function)一节开头的${\int_0^\infty t^ne^{-t}\,\dd t=n!}$对照。
+
+    （2）求${\E\Bigl(\bigl(T-\frac1\lambda\bigr)^3\Bigr)}$。它为什么是正的？和:term[密度]{id="math.probability.probability-density"}（probability density）的图像有什么关系？
+  hints:
+    - |
+      （1）记${I_n(b)=\int_0^bt^n\lambda e^{-\lambda t}\,\dd t}$，仿照讲解定理 1 的证明，找出$I_n(b)$和$I_{n-1}(b)$的关系。
+
+      （2）把立方展开，用第（1）问的结果逐项算。
+    - |
+      （1）取${u=t^n}$、${v=-e^{-\lambda t}}$，得${I_n(b)=-b^ne^{-\lambda b}+\frac n\lambda I_{n-1}(b)}$。${b\to+\infty}$时$b^ne^{-\lambda b}$趋于什么？
+
+      （2）记${\mu=\frac1\lambda}$，${(T-\mu)^3=T^3-3\mu T^2+3\mu^2T-\mu^3}$。由讲解里$\E\bigl(g(X)\bigr)$的积分式，积分可以逐项算。
+    - |
+      （1）${I_0(b)=1-e^{-\lambda b}\to1}$。设${n\ge1}$，取${u=t^n}$、${v=-e^{-\lambda t}}$，由[分部积分法](lesson:math.calculus.integration-by-parts#thm-parts-definite)，
+
+      $$
+      I_n(b)=-b^ne^{-\lambda b}+\frac n\lambda I_{n-1}(b).
+      $$
+
+      由[洛必达法则](lesson:math.calculus.lhopital)例 2，${b^ne^{-\lambda b}\to0}$。设${I_{n-1}(b)\to\frac{(n-1)!}{\lambda^{n-1}}}$，则${I_n(b)\to\frac n\lambda\cdot\frac{(n-1)!}{\lambda^{n-1}}=\frac{n!}{\lambda^n}}$。被积函数不取负值，由讲解里$\E\bigl(g(X)\bigr)$的积分式，$\E(T^n)$存在，等于这个极限。${\lambda=1}$时就是伽马函数那一节开头的式子。
+
+      （2）由第（1）问，${\E(T^2)=2\mu^2}$，${\E(T^3)=6\mu^3}$。逐项积分，
+
+      $$
+      \E\bigl((T-\mu)^3\bigr)=6\mu^3-3\mu\cdot2\mu^2+3\mu^2\cdot\mu-\mu^3=2\mu^3=\frac2{\lambda^3}>0.
+      $$
+
+      ${T<\mu}$时，$(T-\mu)^3$不小于$-\mu^3$。${T>\mu}$时，它却可以大得多。密度在$0$处被截断，往右拖着一条长尾巴，大的正项胜过了负项。这就是讲解说的「少数原子活得特别久」。
+  reference: |
+    （1）$I_n(b)=-b^ne^{-\lambda b}+\frac n\lambda I_{n-1}(b)$，$I_0(b)\to1$，$b^ne^{-\lambda b}\to0$（洛必达），归纳得$\frac{n!}{\lambda^n}$；要说明积分收敛（被积函数非负、部分积分有极限）。$\lambda=1$时是$\int_0^\infty t^ne^{-t}\,\dd t=n!$。只写递推、不交代端点项趋于$0$，算部分。
+
+    （2）$\E(T^3)-3\mu\E(T^2)+3\mu^2\E(T)-\mu^3=6\mu^3-6\mu^3+3\mu^3-\mu^3=2\mu^3=\frac2{\lambda^3}$。正：左边偏离至多$\mu$，右边有长尾。答出「右边的尾巴长」即可。
+
+- id: p7
+  tier: thinking
+  statement: |
+    记元件的寿命为$T$（单位：小时）。已经用了$t$小时还没坏的元件，接下来$\Delta t$小时里坏掉的条件概率是${P(T\le t+\Delta t\mid T>t)}$。它除以$\Delta t$，在${\Delta t\to0^+}$时的极限记作$h(t)$，叫作故障率（failure rate）。
+
+    （1）元件的寿命服从参数为$\lambda$的:term[指数分布]{id="math.probability.exponential-distribution"}时，求$h(t)$。厂家用指数分布标「平均寿命」，等于假设了什么？
+
+    （2）实际元件的故障率$h(t)$画出来常像一个浴缸，叫浴缸曲线（bathtub curve）。刚出厂时高、往后降，中间一大段差不多平，用久了又升高。三段各像是什么原因造成的？哪一段可以用指数分布描述？
+
+    （3）不少厂家出厂前先让元件通电工作一段时间，剔除坏掉的，叫老化筛选（burn-in）。按浴缸曲线，这样做为什么有用？要是寿命严格服从指数分布呢？
+
+    （4）人的寿命也可以这样看。要是人的寿命服从平均$80$岁的指数分布，活过$120$岁的人约占多少？由此说说人的寿命为什么不是指数分布，放射性原子为什么可以是。
+  hints:
+    - |
+      （1）用讲解的定理 2 求那个条件概率。
+
+      （2）新元件里混着有毛病的，旧元件会磨损。
+
+      （3）熬过了故障率高的一段，剩下的元件的故障率是高还是低？
+
+      （4）用${P(T>t)=e^{-\lambda t}}$。人会老，原子核会吗？
+    - |
+      （1）由定理 2，${P(T\le t+\Delta t\mid T>t)=P(T\le\Delta t)=1-e^{-\lambda\Delta t}}$。除以$\Delta t$，用[两个重要极限](lesson:math.calculus.special-limits#thm-log-exp-limits)里的推论。
+
+      （2）中间那段的故障率是常数。
+
+      （3）筛选后留下的元件，接下来的故障率等于浴缸曲线上筛选时长以后的值。
+
+      （4）${\lambda=\frac1{80}}$，${P(T>120)=e^{-1.5}}$。
+    - |
+      （1）由定理 2，${P(T\le t+\Delta t\mid T>t)=1-P(T>t+\Delta t\mid T>t)=1-e^{-\lambda\Delta t}}$。由两个重要极限里的推论，${\frac{1-e^{-\lambda\Delta t}}{\Delta t}\to\lambda}$，所以${h(t)=\lambda}$，和$t$无关。厂家用指数分布，等于假设元件不论用了多久，接下来坏掉的机会都一样。也就是没有出厂时的毛病，也不会磨损。
+
+      （2）刚出厂时坏的，多是制造时留下缺陷的元件，叫早期失效（early failure）。它们坏掉以后，剩下的较结实，故障率往下降。中间一段的故障多来自偶然的冲击、过载，故障率差不多是常数，可以用指数分布描述。最后一段是磨损、老化，越旧越容易坏。
+
+      厂家按指数分布标出的平均寿命，描述的只是中间这一段。
+
+      （3）筛选的时长落在故障率下降的那一段里，剔除的正是有缺陷的元件。留下的元件接下来的故障率比新元件低，更可靠。要是寿命严格服从指数分布，熬过筛选的元件由无记忆性和新的一样。筛选就只白白耗掉了一些元件和工时。
+
+      （4）${P(T>120)=e^{-120/80}=e^{-1.5}\approx0.223}$，约九个人里就有两个活过$120$岁。实际上，有可靠记录的、活过$120$岁的人寥寥无几。人会衰老：成年以后，年纪越大，接下来一年里去世的机会越大，故障率一直往上升。原子核里没有会磨损的零件，衰变的机会不随它存在了多久而变。
+
+      放射性样品的衰变数随时间按指数下降，和这个模型对得上。
+  reference: |
+    （1）$h(t)=\lim\frac{1-e^{-\lambda\Delta t}}{\Delta t}=\lambda$，常数；假设没有早期缺陷、也不磨损。
+
+    （2）早期失效（缺陷品先坏，故障率下降）、偶然失效（故障率约为常数，可用指数分布）、磨损失效（故障率上升）。
+
+    （3）筛选落在故障率下降的那段，留下的比新的可靠；严格指数分布时由无记忆性，筛选没有好处。答到这两点即可。
+
+    （4）$e^{-1.5}\approx0.223$，与实际不符；人的故障率随年龄上升，原子核不老化。不要求说出冈珀茨定律之类的名字。
+
+- id: p8
+  tier: thinking
+  statement: |
+    宇宙射线（cosmic rays）在离地面$15\,\mathrm{km}$高处产生缪子（muon），有一个缪子以$0.998c$竖直向下飞。它静止时的平均寿命是$2.2\,\mu\mathrm s$。由:term[时间延缓]{id="physics.special-relativity.time-dilation"}（time dilation），在地面参考系（frame of reference）里，它的平均寿命约是$2.2\,\mu\mathrm s$的$15.8$倍（见[时间延缓](lesson:physics.special-relativity.time-dilation)例 1）。设在地面参考系里，它的寿命服从:term[指数分布]{id="math.probability.exponential-distribution"}，取${c=3.0\times10^8\,\mathrm{m/s}}$，不计它在大气里减速。
+
+    （1）这样的缪子，能飞到地面的约占多少？
+
+    （2）要是没有时间延缓，地面参考系里的平均寿命仍是$2.2\,\mu\mathrm s$，能飞到地面的约占多少？
+
+    （3）只在地面数缪子，说明不了时间延缓：不知道高空一共产生了多少个。[时间延缓](lesson:physics.special-relativity.time-dilation)一节例 1 后面说的实验，是在山顶和海平面各数一小时缪子，比两处的个数。设缪子来得稳定，照题干不计减速，两处数的就是同样快的缪子。
+
+    山顶测到的缪子，在那以前已经飞了长短不一的一段。为什么从山顶到海平面还剩下的比例，只由这段路程的飞行时间定？要是缪子的寿命不服从指数分布，而是每个都恰好活一样长，这个办法还行吗？
+  hints:
+    - |
+      （1）（2）飞到地面要多长时间？寿命比这段时间长的概率是多少？
+
+      （3）山顶上的每个缪子已经活了多久各不相同。讲解的定理 2 对其中每一个说的是什么？
+    - |
+      （1）飞$15\,\mathrm{km}$要${\frac{15000}{0.998\times3.0\times10^8}\,\mathrm s\approx50.1\,\mu\mathrm s}$。平均寿命约${15.8\times2.2\approx34.8\,\mu\mathrm s}$，所求的是$e^{-50.1/34.8}$。
+
+      （2）所求的是$e^{-50.1/2.2}$。
+
+      （3）记缪子在地面参考系里的寿命为$T$，从山顶飞到海平面要$t$。一个缪子在山顶时已经活了$s$，它再活过$t$的条件概率是${P(T>s+t\mid T>s)}$。每个缪子都恰好活$L$那么久时，这个条件概率又是多少？
+    - |
+      （1）飞到地面要约$50.1\,\mu\mathrm s$。地面参考系里平均寿命约$34.8\,\mu\mathrm s$，速率是它的倒数。寿命超过$50.1\,\mu\mathrm s$的概率是${e^{-50.1/34.8}\approx e^{-1.44}\approx0.237}$，约四分之一飞得到地面。
+
+      （2）${e^{-50.1/2.2}\approx e^{-22.8}\approx1.3\times10^{-10}}$，约八十亿个里才有一个，地面几乎测不到。两者差了九个数量级，正是时间延缓留在计数里的痕迹。
+
+      （3）记从山顶飞到海平面要$t$，地面参考系里的速率是$\lambda$。由定理 2，山顶上一个已经活了$s$的缪子，再活过$t$的条件概率是$e^{-\lambda t}$，和它已经活了多久无关。缪子很多时，海平面数到的个数约是山顶的$e^{-\lambda t}$倍。
+
+      所以比一比两处的个数，就量出了平均寿命$\frac1\lambda$。不用知道缪子在哪里产生、已经飞了多久。再和静止时的平均寿命比，就能检验时间延缓。
+
+      要是每个缪子都恰好活$L$那么久，山顶上已经活了$s$的缪子能不能飞到海平面，全看${s+t<L}$成不成立。剩下的比例要看山顶上的缪子各自已经活了多久，这正是不知道的，办法就不行了。指数分布的无记忆性，让「已经飞了多久」这个量不起作用。
+  reference: |
+    （1）$t\approx50.1\,\mu\mathrm s$，$\gamma\tau\approx34.8\,\mu\mathrm s$，$e^{-1.44}\approx0.237$。
+
+    （2）$e^{-22.8}\approx1.3\times10^{-10}$。
+
+    （3）由无记忆性，山顶上每个还活着的缪子，再活过飞行时间$t$的条件概率都是$e^{-\lambda t}$，和已活多久无关，所以两处个数之比约是$e^{-\lambda t}$，量出$\frac1\lambda$。寿命都恰好是$L$时，到不到得了取决于已活多久，比值依赖不知道的年龄分布，办法不行。答到这两点即可；只说「由无记忆性」、不说为什么年龄未知也无妨，算部分。

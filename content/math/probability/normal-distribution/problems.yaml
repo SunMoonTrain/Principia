@@ -1,0 +1,258 @@
+- id: p1
+  tier: easy
+  statement: |
+    常见的智力测验把成绩换算成均值$100$、:term[标准差]{id="math.probability.standard-deviation"}$15$的分数。设某种智力测验的成绩服从$N(100,\ 15^2)$。门萨（Mensa）俱乐部只接收成绩排在人群前$2\%$的人，用这种测验，至少要考多少分？保留一位小数，给$\Phi(2.054)\approx0.98$。
+  answer:
+    type: number
+    value: 100 + 15*2.053748911
+  tolerance: { abs: 0.05 }
+  hints:
+    - |
+      排在前$2\%$，就是成绩超过门槛$x$的概率是$0.02$。把$x$:term[标准化]{id="math.probability.standardization"}。
+    - |
+      由讲解里的定理 3，${P(X>x)=1-\Phi\bigl(\frac{x-100}{15}\bigr)}$。它等于$0.02$，就是$\Phi\bigl(\frac{x-100}{15}\bigr)=0.98$，所以$\frac{x-100}{15}=2.054$。
+    - |
+      $x=100+15\times2.054\approx130.8$。填$130.8$。
+  solution: |
+    记成绩为$X$，门槛为$x$。由讲解里的定理 3，${P(X>x)=1-\Phi\bigl(\frac{x-100}{15}\bigr)}$，要它等于$0.02$。所以$\frac{x-100}{15}=2.054$，$x=100+15\times2.054\approx130.8$。
+
+    常听说的「智商 $130$ 以上」，大致就是人群的前$2\%$。要是另一种测验把标准差定成$16$，同样的前$2\%$要考到$100+16\times2.054\approx132.9$分。分数本身说明不了什么，要看它离均值几个标准差。
+
+- id: p2
+  tier: easy
+  statement: |
+    设${X\sim N(\mu,\sigma^2)}$，$f$是$X$的:term[密度]{id="math.probability.probability-density"}。下面哪些说法对？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        ${\mu=1,\ \sigma^2=4}$时，$\frac{X-1}4$服从$N(0,1)$
+      - |
+        不论$\mu$、$\sigma$取多少，都有${f(x)\le1}$
+      - |
+        ${P(X>\mu+1)=P(X<\mu-1)}$
+      - |
+        ${f(\mu+\sigma)=e^{-1/2}f(\mu)}$
+      - |
+        ${P(X\le\mu+\sigma)>0.8}$
+    value: [3, 4, 5]
+  hints:
+    - |
+      记号$N(\mu,\sigma^2)$的第二个参数是:term[方差]{id="math.probability.variance"}还是:term[标准差]{id="math.probability.standard-deviation"}？峰高是多少？选项 E 用$3\sigma$原则，再想想密度的对称。
+    - |
+      选项 A 里$\sigma=2$，选项 B 看$\sigma$很小的时候。选项 C 用${\Phi(-z)=1-\Phi(z)}$。选项 D 把$x=\mu+\sigma$代进密度。选项 E 里，$X\le\mu+\sigma$由$\mu\pm\sigma$里那一块和$\mu-\sigma$左边那一块组成。
+    - |
+      选项 A 错：$\sigma=2$，要除以$2$。选项 B 错：峰高是$\frac1{\sqrt{2\pi}\,\sigma}$，$\sigma=0.1$时约是$3.99$。选项 C 对：两边都等于$1-\Phi\bigl(\frac1\sigma\bigr)$。
+
+      选项 D 对：$\frac{f(\mu+\sigma)}{f(\mu)}=e^{-\sigma^2/(2\sigma^2)}=e^{-1/2}$。选项 E 对：$\mu\pm\sigma$里约占$0.683$，剩下的$0.317$对称地分在两侧。所以${P(X\le\mu+\sigma)\approx0.842}$，选 C、D、E。
+  solution: |
+    选项 A 错：$N(1,4)$的方差是$4$，标准差是$2$。标准化要除以$2$，$\frac{X-1}4$的标准差只有$\frac12$。
+
+    选项 B 错：峰高是$\frac1{\sqrt{2\pi}\,\sigma}$，$\sigma<\frac1{\sqrt{2\pi}}\approx0.399$时就大于$1$。例如$\sigma=0.1$时峰高约是$3.99$，密度的值不是概率，可以大于$1$。
+
+    选项 C 对：由讲解里的定理 3，${P(X>\mu+1)=1-\Phi\bigl(\frac1\sigma\bigr)}$，${P(X<\mu-1)=\Phi\bigl(-\frac1\sigma\bigr)}$，两者相等。这就是密度关于$\mu$对称。
+
+    选项 D 对：$\frac{f(\mu+\sigma)}{f(\mu)}=e^{-\sigma^2/(2\sigma^2)}=e^{-1/2}\approx0.61$。离期望一个标准差处，曲线的高度总是峰高的六成左右，和$\sigma$无关。
+
+    选项 E 对：由$3\sigma$原则，落在$\mu\pm\sigma$里的约占$0.683$。剩下的$0.317$关于$\mu$对称地分在两侧。所以${P(X\le\mu+\sigma)\approx0.683+0.159=0.842}$，正是$\Phi(1)$。所以选 C、D、E。
+
+- id: p3
+  tier: medium
+  statement: |
+    包装机给大米装袋，每袋标称$10\,\mathrm{kg}$。设实际重量服从$N(10.05,\ 0.04^2)$，单位是$\mathrm{kg}$。依次求两个数，都保留三位小数：
+
+    （1）不足$10\,\mathrm{kg}$的袋子所占的比例；
+
+    （2）标准差不变，要让不足$10\,\mathrm{kg}$的袋子不超过$0.5\%$，均值至少要调到多少千克。
+
+    给$\Phi(1.25)\approx0.8944$，$\Phi(2.576)\approx0.995$。
+  answer:
+    type: tuple
+    value: [1 - 0.8943502263, 10 + 0.04*2.575829304]
+  tolerance: { abs: 0.0006, rel: 2.0e-4 }
+  hints:
+    - |
+      不足$10\,\mathrm{kg}$就是$X<10$，把$10$:term[标准化]{id="math.probability.standardization"}。（2）里均值$m$待定，要${P(X<10)\le0.005}$。
+    - |
+      （1）$\frac{10-10.05}{0.04}=-1.25$，${P(X<10)=\Phi(-1.25)=1-\Phi(1.25)}$。（2）${P(X<10)=\Phi\bigl(\frac{10-m}{0.04}\bigr)}$，要它不超过$0.005=1-0.995$，就要$\frac{10-m}{0.04}\le-2.576$。
+    - |
+      （1）$1-0.8944=0.1056$，约$0.106$。（2）$m\ge10+2.576\times0.04\approx10.103$。填$(0.106,\ 10.103)$。
+  solution: |
+    （1）由讲解里的定理 3，${P(X<10)=\Phi\bigl(\frac{10-10.05}{0.04}\bigr)=\Phi(-1.25)}$，即$1-\Phi(1.25)\approx0.106$。现在大约十袋里就有一袋不足。
+
+    （2）均值调到$m$以后，${P(X<10)=\Phi\bigl(\frac{10-m}{0.04}\bigr)}$。$\Phi$是增函数，要它不超过$0.005$，就要$\frac{10-m}{0.04}\le-2.576$。即$m\ge10+2.576\times0.04\approx10.103$。
+
+    要让两百袋里最多一袋不足，每袋平均得装到约$10.103\,\mathrm{kg}$，比现在多装约$53$克。厂家不把均值定在$10\,\mathrm{kg}$，是因为那样一半的袋子都不足。
+
+- id: p4
+  tier: medium
+  statement: |
+    设某地成年男子的身高服从正态分布。约$15.87\%$的人高于$176\,\mathrm{cm}$。约$2.28\%$的人矮于$158\,\mathrm{cm}$。
+
+    依次求均值$\mu$、标准差$\sigma$，单位都是厘米。再求门框至少多高，才能让$99\%$的成年男子不用低头。门框只按身高算，不计鞋和头顶的余量，保留一位小数。
+
+    给$\Phi(1)\approx0.8413$，$\Phi(2)\approx0.9772$，$\Phi(2.326)\approx0.99$。
+  answer:
+    type: tuple
+    value: [170, 6, 170 + 6*2.326347874]
+  tolerance: { abs: 0.05 }
+  hints:
+    - |
+      两个比例各给出一个:term[标准化]{id="math.probability.standardization"}以后的值：$\frac{176-\mu}\sigma$和$\frac{158-\mu}\sigma$各是多少？
+    - |
+      ${1-\Phi\bigl(\frac{176-\mu}\sigma\bigr)=0.1587=1-\Phi(1)}$，所以$\frac{176-\mu}\sigma=1$。${\Phi\bigl(\frac{158-\mu}\sigma\bigr)=0.0228=1-\Phi(2)=\Phi(-2)}$，所以$\frac{158-\mu}\sigma=-2$。门框高$h$要满足$\frac{h-\mu}\sigma\ge2.326$。
+    - |
+      两式相减得$\frac{18}\sigma=3$，$\sigma=6$，$\mu=170$。$h\ge170+2.326\times6\approx184.0$。填$(170,\ 6,\ 184.0)$。
+  solution: |
+    记身高为$X$。由讲解里的定理 3，${P(X>176)=1-\Phi\bigl(\frac{176-\mu}\sigma\bigr)}$。它是$0.1587=1-\Phi(1)$，所以$176-\mu=\sigma$。同样，${P(X<158)=\Phi\bigl(\frac{158-\mu}\sigma\bigr)=0.0228}$，而$\Phi(-2)=1-0.9772=0.0228$，所以$158-\mu=-2\sigma$。
+
+    两式相减，$18=3\sigma$，所以$\sigma=6$，$\mu=170$。门框高$h$要使${P(X\le h)\ge0.99}$，即$\frac{h-170}6\ge2.326$。所以$h\ge184.0$。
+
+    两个比例就定下了整个分布，因为正态分布只有两个参数。门框只比平均身高高$14\,\mathrm{cm}$，就能让$99\%$的人不低头。
+
+- id: p5
+  tier: hard
+  statement: |
+    设${X\sim N(\mu,\sigma^2)}$，$f$是它的:term[密度]{id="math.probability.probability-density"}。$\varphi$、$\Phi$照讲解里记。
+
+    （1）设$a\ne0$，$b$是常数。证明$aX+b$服从$N(a\mu+b,\ a^2\sigma^2)$。$a<0$时，证明里哪一步和讲解里定理 3 的证明不同？
+
+    （2）接例 1，检验员把直径不在$[\mu-c\sigma,\ \mu+c\sigma]$里的螺栓都挑掉（$c>0$）。再从剩下的螺栓里随便取一个，它的直径记作$W$。
+
+    记事件${A=\{|X-\mu|\le c\sigma\}}$，$W$的:term[分布函数]{id="math.probability.cumulative-distribution-function"}是${G(w)=P(X\le w\mid A)}$。证明$W$是:term[连续型随机变量]{id="math.probability.continuous-random-variable"}，并且$\Var(W)=\sigma^2\Bigl(1-\frac{2c\varphi(c)}{2\Phi(c)-1}\Bigr)$。
+
+    （3）例 1 里$c=2.5$。取$\Phi(2.5)\approx0.9938$、$\varphi(2.5)\approx0.0175$，挑过以后直径的标准差约是原来的几倍（保留两位小数）？把不合格的挑掉，剩下的螺栓整齐了多少？
+  hints:
+    - |
+      （1）照定理 3 的证明，先写出$aX+b$的分布函数，再求导。$a<0$时不等式要变号。（2）$G$按$w$的位置分三段写，求导得$W$的密度。求方差时注意$(w-\mu)f(w)=-\sigma^2f'(w)$，可以用分部积分（integration by parts）。
+    - |
+      （1）$a<0$时，${P(aX+b\le y)=P\bigl(X\ge\frac{y-b}a\bigr)=1-F\bigl(\frac{y-b}a\bigr)}$。两种情形求导，都得到$\frac1{|a|}f\bigl(\frac{y-b}a\bigr)$。
+
+      （2）$P(A)=2\Phi(c)-1$。在$[\mu-c\sigma,\ \mu+c\sigma]$上，$G(w)=\frac{F(w)-F(\mu-c\sigma)}{2\Phi(c)-1}$。这一段左边$G$恒为$0$，右边恒为$1$。
+
+      所以$W$的密度在这一段上是$\frac{f(w)}{2\Phi(c)-1}$，别处是$0$。分部积分时取$u=w-\mu$、$v=-\sigma^2f(w)$。
+    - |
+      （1）记$Y=aX+b$，$F$是$X$的分布函数。$a>0$时${P(Y\le y)=F\bigl(\frac{y-b}a\bigr)}$。$a<0$时除以$a$要变号，端点的概率又是$0$。所以${P(Y\le y)=1-F\bigl(\frac{y-b}a\bigr)}$。
+
+      这就是和定理 3 不同的一步，多出来的负号在求导时被$\frac1a<0$抵掉。两种情形求导都得$\frac1{|a|}f\bigl(\frac{y-b}a\bigr)=\frac1{\sqrt{2\pi}\,|a|\sigma}e^{-(y-a\mu-b)^2/(2a^2\sigma^2)}$，正是$N(a\mu+b,\ a^2\sigma^2)$的密度。它处处连续，和定理 3 的证明一样，由中值定理的推论，$Y$的分布函数就是它的积分。
+
+      （2）由定理 3，$P(A)=\Phi(c)-\Phi(-c)=2\Phi(c)-1$。由条件概率（conditional probability）的定义，$w<\mu-c\sigma$时$G(w)=0$。$w>\mu+c\sigma$时$G(w)=1$。在两者之间，$G(w)=\frac{P(\mu-c\sigma\le X\le w)}{2\Phi(c)-1}=\frac{F(w)-F(\mu-c\sigma)}{2\Phi(c)-1}$。
+
+      令$g(w)=\frac{f(w)}{2\Phi(c)-1}$（$|w-\mu|\le c\sigma$），别处$g(w)=0$。$g$不取负值，只在两点处间断，并且$G(w)=\int_{-\infty}^wg(t)\,\dd t$。所以$W$是连续型随机变量，$g$是它的密度。$g$关于$\mu$对称，取值又只在一段有限区间里，所以$\E(W)=\mu$。
+
+      由$\bigl(-\sigma^2f(w)\bigr)'=(w-\mu)f(w)$分部积分，取$u=w-\mu$、$v=-\sigma^2f(w)$：
+
+      $$
+      \int_{\mu-c\sigma}^{\mu+c\sigma}(w-\mu)^2f(w)\,\dd w=-2c\sigma\cdot\sigma^2f(\mu+c\sigma)+\sigma^2\bigl(2\Phi(c)-1\bigr).
+      $$
+
+      $f(\mu+c\sigma)=\frac{\varphi(c)}\sigma$，所以右边是$\sigma^2\bigl(2\Phi(c)-1-2c\varphi(c)\bigr)$。除以$2\Phi(c)-1$，就是要证的$\Var(W)$。
+
+      （3）$2\Phi(2.5)-1\approx0.9876$，$2c\varphi(c)\approx0.0875$，方差变成原来的约$0.911$倍。标准差约是原来的$0.95$倍。挑掉了约$1.2\%$的螺栓，标准差只降了约$4.5\%$。尾巴上的螺栓本来就少，挑掉它们，合格品的直径并不会整齐多少。
+
+      要真正整齐，得让机床本身的$\sigma$变小，见例 1 的末尾。
+  reference: |
+    （1）$Y=aX+b$。$a>0$时$F_Y(y)=F\bigl(\frac{y-b}a\bigr)$。$a<0$时$F_Y(y)=P\bigl(X\ge\frac{y-b}a\bigr)=1-F\bigl(\frac{y-b}a\bigr)$，端点概率为$0$。两种情形求导都是$\frac1{|a|}f\bigl(\frac{y-b}a\bigr)$。
+
+    代入$f$：$\frac{y-b}a-\mu=\frac{y-a\mu-b}a$，平方后分母是$a^2$。所以导数是$N(a\mu+b,\ a^2\sigma^2)$的密度，标准差$|a|\sigma$。它处处连续，$F_Y$与它的变上限积分导数相同、在$-\infty$处都趋于$0$，所以相等。不同的一步：$a<0$时不等式反向，出现$1-F$。
+
+    （2）$P(A)=2\Phi(c)-1>0$。$G(w)=\frac{P(X\le w,\ A)}{P(A)}$，在这一段左边为$0$、右边为$1$。中间为$\frac{F(w)-F(\mu-c\sigma)}{2\Phi(c)-1}$。所以$W$连续型，密度$g=\frac f{2\Phi(c)-1}$只在这一段上不为零。
+
+    $\E(W)=\mu$：$\int(w-\mu)f\,\dd w=\bigl[-\sigma^2f\bigr]_{\mu-c\sigma}^{\mu+c\sigma}=0$。分部积分得$\int_{\mu-c\sigma}^{\mu+c\sigma}(w-\mu)^2f\,\dd w=-2c\sigma^3f(\mu+c\sigma)+\sigma^2\bigl(2\Phi(c)-1\bigr)$。代入$f(\mu+c\sigma)=\frac{\varphi(c)}\sigma$，除以$P(A)$即得。
+
+    （3）精确值：$\varphi(2.5)=0.017528$，$2\Phi(2.5)-1=0.987581$。方差因子$0.911256$，标准差因子$0.954597\approx0.95$，用题给的近似值得$0.95467$。例 1 的$\sigma=0.02$变成约$0.0191\,\mathrm{mm}$。
+
+- id: p6
+  tier: hard
+  statement: |
+    设$z>0$，$\varphi$、$\Phi$照讲解里记。
+
+    （1）把$1-\Phi(z)$写成$\int_z^{+\infty}\frac1t\cdot t\varphi(t)\,\dd t$，用分部积分（integration by parts）证明$1-\Phi(z)<\frac{\varphi(z)}z$。
+
+    （2）对第（1）问里剩下的积分再用一次分部积分，证明$1-\Phi(z)>\Bigl(\frac1z-\frac1{z^3}\Bigr)\varphi(z)$。
+
+    （3）取$\varphi(3)\approx0.004432$，$z=3$时两个界各约是多少（保留三位有效数字）？表上$1-\Phi(3)\approx0.00135$。$z$越来越大时，两个界之比怎样变？
+  hints:
+    - |
+      $t\varphi(t)$的一个原函数是$-\varphi(t)$。先在有限区间$[z,b]$上分部积分，再令$b\to+\infty$。
+    - |
+      取$u=\frac1t$、$v=-\varphi(t)$，$\int_z^b\varphi(t)\,\dd t=\frac{\varphi(z)}z-\frac{\varphi(b)}b-\int_z^b\frac{\varphi(t)}{t^2}\,\dd t$。剩下的积分是正的。对它再取$u=\frac1{t^3}$、$v=-\varphi(t)$。
+    - |
+      （1）在$[z,b]$上取$u=\frac1t$、$v=-\varphi(t)$，得
+
+      $$
+      \int_z^b\varphi(t)\,\dd t=\frac{\varphi(z)}z-\frac{\varphi(b)}b-\int_z^b\frac{\varphi(t)}{t^2}\,\dd t.
+      $$
+
+      $b\to+\infty$时$\frac{\varphi(b)}b\to0$。最后一个积分的被积函数为正，又不超过$\frac{\varphi(t)}{z^2}$，由比较判别法（comparison test）收敛，极限$J>0$。所以$1-\Phi(z)=\frac{\varphi(z)}z-J<\frac{\varphi(z)}z$。
+
+      （2）同样取$u=\frac1{t^3}$、$v=-\varphi(t)$，得$J=\frac{\varphi(z)}{z^3}-\int_z^{+\infty}\frac{3\varphi(t)}{t^4}\,\dd t<\frac{\varphi(z)}{z^3}$。代回（1），$1-\Phi(z)>\frac{\varphi(z)}z-\frac{\varphi(z)}{z^3}$。
+
+      （3）上界$\frac{0.004432}3\approx0.00148$，下界$0.004432\times\bigl(\frac13-\frac1{27}\bigr)\approx0.00131$，真值$0.00135$夹在中间。两个界之比是$\frac{z^2}{z^2-1}$，$z\to+\infty$时趋于$1$。所以$z$很大时，$1-\Phi(z)\approx\frac{\varphi(z)}z$，相对误差不到$\frac1{z^2-1}$。不查表，也能估出很远的尾巴。
+  reference: |
+    （1）在$[z,b]$上取$u=\frac1t$、$v=-\varphi$分部积分。$\int_z^b\varphi=\bigl[-\frac{\varphi(t)}t\bigr]_z^b-\int_z^b\frac{\varphi(t)}{t^2}\,\dd t$。$b\to\infty$时$\frac{\varphi(b)}b\to0$。$0<\frac{\varphi(t)}{t^2}\le\frac{\varphi(t)}{z^2}$，积分收敛到$J>0$，故$1-\Phi(z)=\frac{\varphi(z)}z-J<\frac{\varphi(z)}z$。
+
+    （2）对$J$同样分部积分，得$J<\frac{\varphi(z)}{z^3}$。差是$3\int_z^\infty\frac\varphi{t^4}$。所以$1-\Phi(z)>\varphi(z)\bigl(\frac1z-\frac1{z^3}\bigr)$。
+
+    （3）$z=3$时上界$0.0014773\approx0.00148$，下界$0.0013131\approx0.00131$。真值$0.0013499$，比值$\frac{z^2}{z^2-1}\to1$。
+
+- id: p7
+  tier: thinking
+  statement: |
+    1809 年，高斯（Gauss）在讨论怎样由观测定出行星轨道的书里，用:term[正态分布]{id="math.probability.normal-distribution"}描述观测的误差。他的出发点大意是：同一个量测了许多次，测得值的算术平均最可能是真值。由此他推出，误差的密度只能是正态分布的（推导这里不讲）。
+
+    （1）设误差服从$N(0,\sigma^2)$，各次测量独立地重复。照这个模型，一次误差的绝对值超过$3\sigma$、超过$4\sigma$的概率各约是多少？测$1000$次，超过$4\sigma$的平均有几次？给$\Phi(3)\approx0.99865$，$1-\Phi(4)\approx3.17\times10^{-5}$。
+
+    （2）实际测量里偶尔有读错、记错的大错，误差可以是几十个$\sigma$。[方差与标准差](lesson:math.probability.variance)第 7 题（4）说过，个别取值大得离谱时，平均数受它的影响很大。照第（1）问，正态模型怎样看待这样的大错？高斯的出发点在什么情形下靠不住？
+
+    （3）有人定了一条剔除读数的规矩：偏离平均超过$3\sigma$的，一律当作大错删掉。它只是拿定理 4 的数当界线，本身不是定理。同一个量测了$1000$次，其实一次大错也没有，平均会误删几次正常的读数？测的次数越多，这条界线该怎样改？
+  hints:
+    - |
+      （1）用讲解里的定理 3 和${\Phi(-z)=1-\Phi(z)}$。$n$次里超过$4\sigma$的次数服从:term[二项分布]{id="math.probability.binomial-distribution"}（binomial distribution）。（2）设想测了$10$次，其中一次错了$50\sigma$，平均被拉偏多少？（3）$1000$次里超过$3\sigma$的次数也服从二项分布。
+    - |
+      （1）$P(|Z|>3)=2\bigl(1-\Phi(3)\bigr)$，$P(|Z|>4)=2\bigl(1-\Phi(4)\bigr)$，平均次数是$n$乘这个概率。（2）照（1），$50\sigma$的误差在模型里几乎不可能出现，可它一出现，平均就偏了约$5\sigma$。（3）误删的平均次数是$1000\times0.0027$。要让它不随次数变多，界线$k\sigma$里的$k$得跟着$n$变大。
+    - |
+      （1）超过$3\sigma$的概率约是$0.0027$。超过$4\sigma$的约是$6.3\times10^{-5}$。测$1000$次，平均只有约$0.063$次。照这个模型，真碰上一次超过$4\sigma$的误差，多半不是正常的误差，而是出了错。
+
+      （2）正态模型认为几十个$\sigma$的误差根本不会发生。可实际上会发生，而且一次就够。测$10$次、其中一次错了$50\sigma$，平均就偏了约$5\sigma$，比任何一次正常的误差都大。中位数（median）却几乎不动。
+
+      所以误差真像正态分布那样尾巴极细时，高斯的出发点是合理的。有大错混进来时，算术平均就不再是最可能的值。这时得先查出、去掉大错，或者改用中位数这类不怕离谱值的办法。
+
+      （3）每次误删的概率约是$0.0027$，$1000$次平均误删约$2.7$次。次数越多，正常读数里超过$3\sigma$的就越多，界线得随次数放宽。例如要求误删的平均次数不超过$\frac12$。$n=1000$时，要$2000\bigl(1-\Phi(k)\bigr)\le\frac12$，解出来约是$k\ge3.5$。
+  reference: |
+    （1）$2(1-0.99865)=0.0027$，$2\times3.17\times10^{-5}=6.34\times10^{-5}$。$1000$次的期望次数约$0.063$。
+
+    （2）正态尾巴极细，模型几乎排除了大误差。有粗大误差时，算术平均被拉偏，$10$次中一次$50\sigma$就偏$5\sigma$，中位数稳健。高斯的前提依赖于误差确实近似正态、没有粗大误差。可以接受的回答：先剔除粗大误差，或用中位数、截尾平均。
+
+    （3）期望误删$1000\times0.0027=2.7$次。界线应随$n$增大。$n=1000$时要$1-\Phi(k)\le2.5\times10^{-4}$，即$k\ge3.48$。大致$k$按$\sqrt{2\ln n}$的速度增长。
+
+- id: p8
+  tier: thinking
+  statement: |
+    20 世纪 80 年代，摩托罗拉公司提出了「六西格玛」（Six Sigma）的质量目标。它要求规格界限离生产过程的均值$6\sigma$。他们说，达到这个目标，每一百万次出错的机会里只有约$3.4$个缺陷。设产品的尺寸服从:term[正态分布]{id="math.probability.normal-distribution"}，给$1-\Phi(4.5)\approx3.40\times10^{-6}$，$1-\Phi(6)\approx9.87\times10^{-10}$，$1-\Phi(7.5)\approx3.19\times10^{-14}$。
+
+    （1）均值正好在两条界限正中间时，尺寸超出界限的概率是多少？它约是$3.4\times10^{-6}$的几分之一？
+
+    （2）他们的算法假定，长期下来均值会偏离中间$1.5\sigma$。偏了以后，两条界限各离均值几个$\sigma$？超出界限的概率是多少？$3.4$是怎样来的？
+
+    （3）为什么要先假定均值会偏？均值真的稳在中间时，「百万分之三点四」这个说法是说多了还是说少了？
+  hints:
+    - |
+      超出界限就是落在两条界限之外，两边分开算，每边各用一次$1-\Phi$。
+    - |
+      （1）两边都离均值$6\sigma$，概率是$2\bigl(1-\Phi(6)\bigr)$。（2）均值往一边偏了$1.5\sigma$。近的那条界限离它$6-1.5$个$\sigma$，远的那条离它$6+1.5$个。（3）想想机器用久了、换一批原料、换一个人操作，均值会怎样。
+    - |
+      （1）$2\times9.87\times10^{-10}\approx1.97\times10^{-9}$，约十亿个里两个，约是$3.4\times10^{-6}$的$\frac1{1700}$。
+
+      （2）近的界限离均值$4.5\sigma$，远的离$7.5\sigma$。超出的概率是$3.40\times10^{-6}+3.19\times10^{-14}\approx3.40\times10^{-6}$，正是百万分之$3.4$。这个数几乎全出在近的那一边，远的那一边只有约$3\times10^{-14}$，可以不管。所以「百万分之$3.4$」其实是$4.5\sigma$外的一条尾巴，不是$6\sigma$外的两条。
+
+      （3）实际的生产过程，均值会随刀具磨损、原料批次、温度、操作的人慢慢漂移。短期里量出的$\sigma$看不出这种漂移，$1.5\sigma$就是给它留的余量。这个余量是经验的约定，不是推出来的。
+
+      均值真的稳在中间时，缺陷只有约十亿分之二。所以「百万分之三点四」是说多了，是留了余地的说法。
+  reference: |
+    （1）$2\bigl(1-\Phi(6)\bigr)=1.97\times10^{-9}$，约为$3.4\times10^{-6}$的$\frac1{1720}$。
+
+    （2）近侧$4.5\sigma$，远侧$7.5\sigma$，概率$3.398\times10^{-6}+3.19\times10^{-14}$。$3.4$只来自近侧，远侧约为近侧的$10^{-8}$倍。
+
+    （3）均值会长期漂移（刀具磨损、批次、环境、操作者），短期$\sigma$低估长期波动。$1.5\sigma$是经验约定。均值居中时实际约$2\times10^{-9}$，$3.4\times10^{-6}$偏保守，是说多了。

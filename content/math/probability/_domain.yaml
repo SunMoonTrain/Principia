@@ -380,7 +380,7 @@ glossary:
     en: |
       memorylessness
     brief: |
-      $X$服从几何分布时，对非负整数$m$、$k$有${P(X>m+k\mid X>m)}=P(X>k)$：已经失败了$m$次，再做$k$次还不成功的概率和刚开始时一样。
+      $X$服从几何分布时对非负整数$m$、$k$，服从指数分布时对非负实数$m$、$k$，都有${P(X>m+k\mid X>m)}=P(X>k)$：已经等过的不影响还要等多久。
     definedIn: math.probability.discrete-distributions
     anchor: thm-memoryless
   - id: math.probability.expectation
@@ -581,3 +581,84 @@ glossary:
       把$[0,1)$里的数按「两数之差是有理数」分成等价类，从每一类里各取一个数组成的集合；靠选择公理取出，不唯一。
     definedIn: math.probability.vitali-set
     anchor: def-vitali-set
+  - id: math.probability.poisson-distribution
+    zh: |
+      泊松分布
+    en: |
+      Poisson distribution
+    brief: |
+      取非负整数值、$P(X=k)=e^{-\lambda}\frac{\lambda^k}{k!}$的分布（$\lambda>0$）。期望、方差都是$\lambda$；$p$小时近似二项分布$B(n,p)$，$\lambda=np$。
+    definedIn: math.probability.poisson-distribution
+    anchor: def-poisson-distribution
+  - id: math.probability.exponential-distribution
+    zh: |
+      指数分布
+    en: |
+      exponential distribution
+    brief: |
+      速率$\lambda>0$时，密度在$t\ge0$处是$\lambda e^{-\lambda t}$、在$t<0$处是$0$的分布；服从它的$T$有$P(T>t)=e^{-\lambda t}$（$t\ge0$），期望是$\frac1\lambda$。
+    definedIn: math.probability.exponential-distribution
+    anchor: def-exponential-distribution
+  - id: math.probability.continuity-of-probability
+    zh: |
+      概率的连续性
+    en: |
+      continuity of probability
+    brief: |
+      一列事件一个包含于下一个时，并的概率等于它们的概率的极限；一个包含下一个时，交的概率也等于它们的概率的极限。
+    definedIn: math.probability.distribution-functions
+    anchor: thm-continuity-of-probability
+  - id: math.probability.normal-distribution
+    zh: |
+      正态分布
+    en: |
+      normal distribution
+    brief: |
+      设$\sigma>0$，概率密度为$\frac1{\sqrt{2\pi}\,\sigma}e^{-(x-\mu)^2/(2\sigma^2)}$的分布，记作$N(\mu,\sigma^2)$，也叫高斯分布。它的期望是$\mu$，方差是$\sigma^2$。
+    definedIn: math.probability.normal-distribution
+    anchor: def-normal-distribution
+  - id: math.probability.standard-normal-distribution
+    zh: |
+      标准正态分布
+    en: |
+      standard normal distribution
+    brief: |
+      $\mu=0$、$\sigma=1$的正态分布$N(0,1)$。它的概率密度记作$\varphi$，分布函数记作$\Phi$。
+    definedIn: math.probability.normal-distribution
+    anchor: def-standard-normal
+  - id: math.probability.standardization
+    zh: |
+      标准化
+    en: |
+      standardization
+    brief: |
+      设随机变量$X$有方差，$\mu=\E(X)$，标准差$\sigma>0$。$\frac{X-\mu}\sigma$叫作$X$的标准化，它的期望是$0$，方差是$1$。
+    definedIn: math.probability.variance
+    anchor: def-standardization
+  - id: math.probability.covariance
+    zh: |
+      协方差
+    en: |
+      covariance
+    brief: |
+      都有方差的随机变量$X$、$Y$的偏差之积的期望：$\Cov(X,Y)=\E\bigl((X-\mu_X)(Y-\mu_Y)\bigr)$，$\mu$是期望。
+    definedIn: math.probability.covariance
+    anchor: def-covariance
+  - id: math.probability.correlation-coefficient
+    zh: |
+      相关系数
+    en: |
+      correlation coefficient
+    brief: |
+      $\rho=\frac{\Cov(X,Y)}{\sigma_X\sigma_Y}$，要求$X$、$Y$都有方差，标准差$\sigma_X$、$\sigma_Y$都大于$0$；不随单位变，总在$-1$到$1$之间。
+    definedIn: math.probability.covariance
+    anchor: def-correlation-coefficient
+  - id: math.probability.uncorrelated
+    zh: |
+      不相关
+    en: |
+      uncorrelated
+    brief: |
+      都有方差的随机变量$X$、$Y$的协方差为$0$时，说它们不相关。独立的一定不相关，反过来不一定。
+    definedIn: math.probability.covariance
+    anchor: def-uncorrelated
