@@ -23,7 +23,7 @@
     - |
       A、D 看看有没有找不到$y$的$x$，比如$x=0$。B 取定$y$以后，$x$能不能大到$x^2\ge y$？C 想想立方根；E 想想哪个数乘谁都得$0$。
     - |
-      A：$x=0$时，每个$y$都使$xy=0\ne1$，找不到$y$，假。B：不管$y$取哪个实数，$x=|y|+1$都使$x^2\ge|y|+1>y$，一个$y$管不住所有的$x$，假。C：任给$x$，取$y=\sqrt[3]x$就有$y^3=x$，真。
+      A：$x=0$时，每个$y$都使$xy=0\ne1$，找不到$y$，假。B：不管$y$取哪个实数，${x=|y|+1}$都使$x^2\ge|y|+1>y$，一个$y$管不住所有的$x$，假。C：任给$x$，取${y=\sqrt[3]x}$就有$y^3=x$，真。
 
       D：$x=0$时没有比$0$小的自然数，假。E：取$x=0$，每个$y$都使$0\cdot y=0$，真。所以选 C、E。
   solution: |
@@ -63,7 +63,7 @@
 - id: p3
   tier: medium
   statement: |
-    记$P(x,y)$为「$y$是$x$的倍数」，$x$、$y$都是正整数。求最小的正整数$m$，使命题$\exists y\in\{1,2,\dots,m\},\ \forall x\in\{1,2,\dots,6\},\quad P(x,y)$为真。
+    记$P(x,y)$为「$y$是$x$的倍数」，$x$、$y$都是正整数。求最小的正整数$m$，使命题${\exists y\in\{1,2,\dots,m\},\ \forall x\in\{1,2,\dots,6\},\quad P(x,y)}$为真。
   answer:
     type: number
     value: 60
@@ -103,7 +103,7 @@
     - |
       先把原话写成符号式：「有比$n$大的整数$p$使$S(p)$」是带条件的存在量词，条件「$p>n$」该用「且」接上，还是用「推出」接上？再逐个看选项和它是不是一个意思。
     - |
-      原话是$\forall n\in\N^+,\ \exists p\,\bigl(S(p)\land p>n\bigr)$。B 先把否定号一层层移进去；C 想想取$p=n+1$时会怎样；D 的$\exists m>n$是把条件写进了量词；E 里两个量词的先后和原话不同。
+      原话是$\forall n\in\N^+,\ \exists p\,\bigl(S(p)\land p>n\bigr)$。B 先把否定号一层层移进去；C 想想取${p=n+1}$时会怎样；D 的$\exists m>n$是把条件写进了量词；E 里两个量词的先后和原话不同。
     - |
       A 就是原话。B：由多重量词否定的定理，$\exists n\in\N^+$变成$\forall n\in\N^+$，带条件$S(p)$的$\forall p$变成$\exists p$，条件照抄，$p\le n$取反成$p>n$，得到的正是 A。D：$\exists m>n,\ S(m)$就是$\exists m\,\bigl(m>n\land S(m)\bigr)$，只是把$p$改叫$m$。
 
@@ -129,7 +129,7 @@
     - |
       （1）先证：若使$Q(n)$成立的$n$有无穷多个，则$\forall N\in\N^+,\ \exists n>N,\quad Q(n)$为真。任给正整数$N$，这样的$n$要是都不超过$N$，就都在$1,2,\dots,N$这$N$个数里，只有有限个；现在它们不只有限个，所以总有一个大于$N$。$N$是任给的，所以要证的命题为真。
 
-      再证另一个方向，改证它的:term[逆否命题]{id="math.logic-sets.contrapositive"}（contrapositive，见[蕴含与充要条件](lesson:math.logic-sets.implication#thm-contrapositive)）：若这样的$n$只有有限个，则$\forall N\in\N^+,\ \exists n>N,\quad Q(n)$为假。有的话取$N$为其中最大的，一个也没有就取$N=1$，大于$N$的$n$就都不满足$Q(n)$。所以$\exists N\in\N^+,\ \forall n>N,\quad\neg Q(n)$为真，它正是$\forall N\in\N^+,\ \exists n>N,\quad Q(n)$的否定形式，后者为假。
+      再证另一个方向，改证它的:term[逆否命题]{id="math.logic-sets.contrapositive"}（contrapositive，见[蕴含与充要条件](lesson:math.logic-sets.implication#thm-contrapositive)）：若这样的$n$只有有限个，则$\forall N\in\N^+,\ \exists n>N,\quad Q(n)$为假。有的话取$N$为其中最大的，一个也没有就取$N=1$，大于$N$的$n$就都不满足$Q(n)$。所以${\exists N\in\N^+,\ \forall n>N,\quad\neg Q(n)}$为真，它正是$\forall N\in\N^+,\ \exists n>N,\quad Q(n)$的否定形式，后者为假。
 
       （2）「从某一项起都有$P(n)$」是$\exists N\in\N^+,\ \forall n>N,\quad P(n)$，它不成立，就是它的否定形式$\forall N\in\N^+,\ \exists n>N,\quad\neg P(n)$成立。在（1）里取$Q(n)$为$\neg P(n)$，这又和「使$P(n)$不成立的$n$有无穷多个」同真同假。
   reference: |
@@ -149,7 +149,7 @@
     - |
       照本节「恰有一个」的说法：至少有一个是一个:term[存在量词命题]{id="math.logic-sets.existential-statement"}（existential statement）；至多有一个是说，任取两个实数解，它们一定相等。
     - |
-      至少有一个：试几个简单的整数。至多有一个：设$a$、$b$都是解，两式相减，把$a^3-b^3+a-b$分解因式，看另一个因子能不能是$0$。
+      至少有一个：试几个简单的整数。至多有一个：设$a$、$b$都是解，两式相减，把${a^3-b^3+a-b}$分解因式，看另一个因子能不能是$0$。
     - |
       （1）至少有一个：$\exists x\in\R,\ x^3+x=2$；至多有一个：$\forall a\in\R,\ \forall b\in\R,\quad\bigl(a^3+a=2\land b^3+b=2\bigr)\Rightarrow a=b$。
 
@@ -201,7 +201,7 @@
     - |
       乙是$\forall N\in\N^+,\ \exists n>N,\quad P(n)$。甲、丙要是都真，各有一个$N$，取一个比两个$N$都大的$n$会怎样？都假的例子想想奇偶。乙、丁的情形可以借（1）的结论，由甲、丙的情形推过来。
     - |
-      （1）乙：$\forall N\in\N^+,\ \exists n>N,\quad P(n)$。甲和丁互为否定，乙和丙互为否定：甲的否定形式$\forall N\in\N^+,\ \exists n>N,\quad\neg P(n)$正是丁，丙的否定形式$\forall N\in\N^+,\ \exists n>N,\quad P(n)$正是乙。
+      （1）乙：${\forall N\in\N^+,\ \exists n>N,\quad P(n)}$。甲和丁互为否定，乙和丙互为否定：甲的否定形式$\forall N\in\N^+,\ \exists n>N,\quad\neg P(n)$正是丁，丙的否定形式${\forall N\in\N^+,\ \exists n>N,\quad P(n)}$正是乙。
 
       （2）甲、丙不能都真：设大于$N_1$的$n$都满足$P(n)$，大于$N_2$的$n$都满足$\neg P(n)$，取$n=N_1+N_2+1$，它既满足$P(n)$又满足$\neg P(n)$，不可能。甲、丙可以都假：$P(n)$为「$n$是偶数」时，奇数、偶数都有无穷多个，两句都不成立。由（1），乙、丁都真就是丙、甲都假，可以；乙、丁都假就是丙、甲都真，不可以。
 

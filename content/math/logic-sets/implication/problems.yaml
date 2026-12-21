@@ -90,7 +90,7 @@
 - id: p4
   tier: medium
   statement: |
-    $P$、$Q$、$R$的真假一共有$8$种组合。其中使$(P\Rightarrow Q)\Rightarrow R$为真的有几种？使$P\Rightarrow(Q\Rightarrow R)$为真的有几种？按（前者，后者）的顺序填。
+    $P$、$Q$、$R$的真假一共有$8$种组合。其中使$(P\Rightarrow Q)\Rightarrow R$为真的有几种？使${P\Rightarrow(Q\Rightarrow R)}$为真的有几种？按（前者，后者）的顺序填。
   answer:
     type: tuple
     value: [5, 7]

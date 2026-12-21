@@ -53,7 +53,7 @@ $[0,1]\cup[2,3]$、$\Q\cap[0,1]$、$\R\setminus\{0\}$这样的写法，以后到
 **定理**　设$A$、$B$都是全集$U$的子集，则$A\setminus B=A\cap B^{\mathrm c}$。
 
 :::proof
-**证明**：$x\notin A$时，$x$既不属于左边，也不属于右边。$x\in A$时$x\in U$，由补集的定义，$x\notin B$就是$x\in B^{\mathrm c}$，所以$x\in A\setminus B$和$x\in A\cap B^{\mathrm c}$同真同假。两边的元素完全相同，所以相等。
+**证明**：$x\notin A$时，$x$既不属于左边，也不属于右边。$x\in A$时$x\in U$，由补集的定义，${x\notin B}$就是$x\in B^{\mathrm c}$，所以$x\in A\setminus B$和$x\in A\cap B^{\mathrm c}$同真同假。两边的元素完全相同，所以相等。
 :::
 
 ### 运算律

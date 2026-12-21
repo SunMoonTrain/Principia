@@ -26,7 +26,7 @@ status: reviewed
 
 为什么这样定义：有限个可以数，无穷多个只能配对，配得上就当作一样多。竖线中间是集合，不是绝对值，整个式子读作「$A$与$B$等势」，也读作「基数相同」（same cardinality）；有的书把等势叫「对等」，写作$\operatorname{card}A=\operatorname{card}B$或$\#A=\#B$。
 
-边界情况：一个集合可以和自己的:term[真子集]{id="math.logic-sets.proper-subset"}（proper subset）等势，如$\N$和全体非负偶数；$n\mapsto n+1$是$\N\to\N^+$的双射，$\N$多出来的$0$并不碍事。
+边界情况：一个集合可以和自己的:term[真子集]{id="math.logic-sets.proper-subset"}（proper subset）等势，如$\N$和全体非负偶数；${n\mapsto n+1}$是$\N\to\N^+$的双射，$\N$多出来的$0$并不碍事。
 
 ::anchor{id="thm-equinumerous"}
 **定理**　设$A$、$B$、$C$是集合。(1) ${|A|=|A|}$；(2) 若${|A|=|B|}$，则${|B|=|A|}$；(3) 若${|A|=|B|}$且${|B|=|C|}$，则${|A|=|C|}$。
@@ -83,7 +83,7 @@ status: reviewed
 两个自然数也能合成一个：$40=2^3(2\cdot2+1)$，由$40$就认得出$3$和$2$。
 
 ::anchor{id="thm-pairs-countable"}
-**定理**　(1) $\N\times\N$是可数集。(2) $A$、$B$是可数集时，:term[笛卡儿积]{id="math.logic-sets.cartesian-product"}（Cartesian product）$A\times B$也是可数集。
+**定理**　(1) $\N\times\N$是可数集。(2) $A$、$B$是可数集时，:term[笛卡儿积]{id="math.logic-sets.cartesian-product"}（Cartesian product）${A\times B}$也是可数集。
 
 :::proof
 **证明**：(1) 证$(m,n)\mapsto2^m(2n+1)-1$是$\N\times\N\to\N$的双射，也就是每个正整数恰有一种写法$2^m(2n+1)$。至少一种，用:term[强归纳法]{id="math.logic-sets.strong-induction"}（strong induction）：$1=2^0\cdot1$；$a\ge2$时，设比$a$小的正整数都写得出，若$a$是奇数$2n+1$，取$m=0$，若$a$是偶数$2j$，由:term[归纳假设]{id="math.logic-sets.induction-hypothesis"}（induction hypothesis）$j=2^m(2n+1)$，$a=2^{m+1}(2n+1)$。至多一种：设$2^m(2n+1)=2^k(2l+1)$，若$m<k$，约去$2^m$，左边是奇数，右边是偶数，矛盾；$m>k$同理。所以$m=k$，$n=l$。
@@ -101,7 +101,7 @@ $\N\times\N$也可以照几何图像那样沿斜线排，$(m,n)$的编号是$\fr
 
 ![左边是 5 行 5 列的点阵，横的方向是 m，竖的方向是 n，都从 0 到 4。m 与 n 的和不超过 4 的 15 个点旁边写着编号 0 到 14，强调色的斜线从右下指向左上，依次经过编号 1、2，编号 3、4、5，编号 6 到 9，编号 10 到 14。右边把同样的编号按 m + n 分成行，m + n 是 0 的一行是 0，1 的一行是 1、2，2 的一行是 3、4、5，3 的一行是 6 到 9，4 的一行是 10 到 14，每行开头的数用强调色](diagonals.svg)
 
-点$(m,n)$表示一个:term[有序对]{id="math.logic-sets.ordered-pair"}（ordered pair），旁边是它的编号，也从$0$编起。$m+n$相同的点在同一条斜线上，沿箭头走完一条，再走下一条，每个点都在有限步内排到，不重复、不遗漏，这就是$\N\times\N$和$\N$之间的:term[双射]{id="math.logic-sets.bijective"}。右边每行开头的数$0,1,3,6,10$是这条斜线以前的点数，$m+n=s$那一条以前有$1+2+\dots+s=\frac{s(s+1)}2$个点，$(m,n)$的编号还要再加$n$。
+点$(m,n)$表示一个:term[有序对]{id="math.logic-sets.ordered-pair"}（ordered pair），旁边是它的编号，也从$0$编起。$m+n$相同的点在同一条斜线上，沿箭头走完一条，再走下一条，每个点都在有限步内排到，不重复、不遗漏，这就是$\N\times\N$和$\N$之间的:term[双射]{id="math.logic-sets.bijective"}。右边每行开头的数$0,1,3,6,10$是这条斜线以前的点数，${m+n=s}$那一条以前有$1+2+\dots+s=\frac{s(s+1)}2$个点，$(m,n)$的编号还要再加$n$。
 
 ![上面一条短线段，两端的空心圈标着 0 和 1；下面一条平行的长线段，两端的空心圈标着 a 和 b。从上方的一点 O 发出四条射线，各穿过短线段上一个点和长线段上一个点；最右边一条用强调色，穿过的两个点标着 x 和 f(x)。两条虚线过 O 和两条线段的端点](intervals.svg)
 

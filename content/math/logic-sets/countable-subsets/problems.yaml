@@ -39,7 +39,7 @@
     value: [1, 2, 4]
   hints:
     - |
-      可数集不包括:term[有限集]{id="math.logic-sets.finite-set"}。先看每个集合是有限还是无限；无限的，再想它和$\N$、$\Q$、$\Q\times\Q$这样的集合有什么关系，用得上讲解里的哪条定理。
+      可数集不包括:term[有限集]{id="math.logic-sets.finite-set"}。先看每个集合是有限还是无限；无限的，再想它和$\N$、$\Q$、${\Q\times\Q}$这样的集合有什么关系，用得上讲解里的哪条定理。
     - |
       A：一个圆由圆心的两个坐标和半径这三个有理数定出来。B：它是$\N$的:term[子集]{id="math.logic-sets.subset"}，有没有最大的数？C：分子、分母各有几种取法？
 
@@ -51,7 +51,7 @@
 
       C：分子、分母各有$100$种取法，至多得到$10000$个数，是有限集。E：数字只有十个，各位互不相同的数最多十位，只有有限个。所以选 A、B、D。
   solution: |
-    A、B、D 可数。A 到$\Q\times\Q\times\Q$有:term[单射]{id="math.logic-sets.injective"}，圆送到圆心的两个坐标和半径；$\Q\times\Q\times\Q$可数，A 至多可数，又是无限集。B 是$\N$的:term[子集]{id="math.logic-sets.subset"}，含有$1^6,2^6,3^6,\dots$，没有最大的数。D 是$\{\sqrt r:r\in\Q,\ r\ge0\}$和$\{-\sqrt r:r\in\Q,\ r\ge0\}$的并集，两个都和不小于$0$的有理数一个对一个地配得起来，都可数。
+    A、B、D 可数。A 到${\Q\times\Q\times\Q}$有:term[单射]{id="math.logic-sets.injective"}，圆送到圆心的两个坐标和半径；${\Q\times\Q\times\Q}$可数，A 至多可数，又是无限集。B 是$\N$的:term[子集]{id="math.logic-sets.subset"}，含有$1^6,2^6,3^6,\dots$，没有最大的数。D 是$\{\sqrt r:r\in\Q,\ r\ge0\}$和$\{-\sqrt r:r\in\Q,\ r\ge0\}$的并集，两个都和不小于$0$的有理数一个对一个地配得起来，都可数。
 
     C、E 是:term[有限集]{id="math.logic-sets.finite-set"}。C 是可数集$\Q$的子集，可分子、分母各只有$100$种取法，至多有$10000$个数：可数集的子集只保证至多可数。E 里的数最多十位，最大的是$9876543210$，一共$8877690$个。选 A、B、D。
 
@@ -102,7 +102,7 @@
 
       选项 D：取定$b\in B$，$a\mapsto(a,b)$是什么样的映射？选项 E：$\R$到$\Z$有没有满射？
     - |
-      选项 A 不成立，$A=B$时$A\setminus B=\varnothing$。选项 B 不成立，$A=\N$、$B=\{0\}$时$A\cup B=\N$可数，$B$却是有限集。选项 E 不成立，把$x$送到不超过$x$的最大整数，是从$\R$到可数集$\Z$的满射，可$\R$不是至多可数集，见[闭区间套定理](lesson:math.analysis.nested-intervals)例 2。
+      选项 A 不成立，$A=B$时$A\setminus B=\varnothing$。选项 B 不成立，$A=\N$、$B=\{0\}$时${A\cup B=\N}$可数，$B$却是有限集。选项 E 不成立，把$x$送到不超过$x$的最大整数，是从$\R$到可数集$\Z$的满射，可$\R$不是至多可数集，见[闭区间套定理](lesson:math.analysis.nested-intervals)例 2。
 
       选项 C 成立：双射$\N\to A$和满射$A\to B$复合，是$\N\to B$的满射，$B$至多可数，又是无限集，所以可数。选项 D 成立：$A\times B$不空，所以$A$、$B$都不空；取定$b\in B$，$a\mapsto(a,b)$是$A\to A\times B$的单射，和双射$A\times B\to\N$复合，得$A$至多可数，同样$B$至多可数。要是两个都不是可数集，就都是有限集，$A\times B$也是有限集，矛盾。所以选 C、D。
   solution: |
