@@ -118,6 +118,6 @@
     - |
       每个$f$都能写成$\frac{f(x)-f(-x)}2+\frac{f(x)+f(-x)}2$，前一部分是奇函数，后一部分是偶函数。
     - |
-      偶函数都和$W$正交。反过来，若$f\in W^\perp$，把它拆成奇部分$g$和偶部分$h$，$g$在$W$里，$0=\langle f,g\rangle=\langle g,g\rangle+\langle h,g\rangle=\|g\|^2$，所以$g=0$，$f$是偶函数：$W^\perp$是偶函数全体。$e^x$的奇部分是$\frac{e^x-e^{-x}}2$，偶部分和$W$正交，所以投影是$\frac{e^x-e^{-x}}2$。定理只保证有限维子空间上的投影存在；这里不用定理，直接拆成奇、偶两部分就找到了，$C[-1,1]=W\oplus W^\perp$照样成立。
+      偶函数都和$W$正交。反过来，若$f\in W^\perp$，把它拆成奇部分$g$和偶部分$h$，$g$在$W$里，$0=\langle f,g\rangle=\langle g,g\rangle+\langle h,g\rangle=\|g\|^2$，所以$g=0$，$f$是偶函数：$W^\perp$是偶函数全体。$e^x$的奇部分是$\frac{e^x-e^{-x}}2$，偶部分和$W$正交，所以投影是$\frac{e^x-e^{-x}}2$。定理只保证有限维子空间上的投影存在；这里不用定理，直接拆成奇、偶两部分就找到了，${C[-1,1]=W\oplus W^\perp}$照样成立。
   reference: |
     $W^\perp$是偶函数全体：偶函数显然正交于奇函数；若$f\perp W$，其奇部分$g\in W$满足$\|g\|^2=\langle f,g\rangle=0$。$e^x$的投影是$\frac{e^x-e^{-x}}2$。奇偶分解直接给出$C[-1,1]=W\oplus W^\perp$。

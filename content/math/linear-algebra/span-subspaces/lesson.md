@@ -92,4 +92,4 @@ $\R^n$的子集$V$如果满足：(1) $\vb 0\in V$；(2) $\vb u,\vb v\in V$时$\v
 - 「过原点的集合都是:term[子空间]{id="math.linear-algebra.subspace"}。」两条坐标轴合在一起也过原点，可$(1,0)+(0,1)$不在上面；子空间要对加法和:term[数乘]{id="math.linear-algebra.scalar-multiplication"}都封闭。
 - 「两个向量:term[生成]{id="math.linear-algebra.span"}一个平面。」两个向量:term[平行]{id="math.linear-algebra.parallel"}时，生成的只是一条直线；两个都是:term[零向量]{id="math.linear-algebra.zero-vector"}时，只有原点。
 - 「$\R^2$是$\R^3$的子空间。」$\R^2$里的向量只有两个:term[分量]{id="math.linear-algebra.component"}，不是$\R^3$的子集；$\R^3$里和它对应的是平面$z=0$，即$\Span\{\vb e_1,\vb e_2\}$，那才是子空间。
-- 「$\vb b$在$\Span\{\vb v_1,\dots,\vb v_k\}$里，写法就只有一种。」方程组可以有无穷多个解，例如$\vb v_3=\vb v_1+\vb v_2$时同一个$\vb b$有许多写法；什么时候唯一，是[线性无关](lesson:math.linear-algebra.linear-independence)要回答的。
+- 「$\vb b$在$\Span\{\vb v_1,\dots,\vb v_k\}$里，写法就只有一种。」方程组可以有无穷多个解，例如${\vb v_3=\vb v_1+\vb v_2}$时同一个$\vb b$有许多写法；什么时候唯一，是[线性无关](lesson:math.linear-algebra.linear-independence)要回答的。

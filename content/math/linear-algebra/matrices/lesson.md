@@ -45,7 +45,7 @@ status: reviewed
 ::anchor{id="def-matrix-product"}
 设$A$是$m\times n$矩阵，$B$是$n\times p$矩阵，各列是$\vb b_1,\dots,\vb b_p$，规定$AB$是以$A\vb b_1,\dots,A\vb b_p$为各列的$m\times p$矩阵，这种运算叫作:term[矩阵乘法]{id="math.linear-algebra.matrix-multiplication"}（matrix multiplication）；按行计算，$AB$第$i$行第$j$列的数是$A$的第$i$行与$B$的第$j$列对应相乘再相加，即$\sum_{k=1}^na_{ik}b_{kj}$。
 
-为什么这样定义：要让先用$B$、再用$A$作用的结果，等于用一个矩阵一次作用，即$(AB)\vb x=A(B\vb x)$对每个$\vb x$成立。$B\vb x=x_1\vb b_1+\dots+x_p\vb b_p$，再乘$A$，由上面的线性得$x_1A\vb b_1+\dots+x_pA\vb b_p$，这正是以$A\vb b_j$为列的矩阵乘$\vb x$。边界情况：$A$的列数等于$B$的行数，$AB$才有定义；$1\times n$矩阵乘$n\times1$矩阵得到$1\times1$矩阵，就是两个向量对应:term[分量]{id="math.linear-algebra.component"}的乘积之和。
+为什么这样定义：要让先用$B$、再用$A$作用的结果，等于用一个矩阵一次作用，即${(AB)\vb x=A(B\vb x)}$对每个$\vb x$成立。$B\vb x=x_1\vb b_1+\dots+x_p\vb b_p$，再乘$A$，由上面的线性得$x_1A\vb b_1+\dots+x_pA\vb b_p$，这正是以$A\vb b_j$为列的矩阵乘$\vb x$。边界情况：$A$的列数等于$B$的行数，$AB$才有定义；$1\times n$矩阵乘$n\times1$矩阵得到$1\times1$矩阵，就是两个向量对应:term[分量]{id="math.linear-algebra.component"}的乘积之和。
 
 ::anchor{id="thm-product-laws"}
 **矩阵乘法的运算律**　在乘积有定义时：(1) $(AB)C=A(BC)$；(2) $A(B+C)=AB+AC$，$(A+B)C=AC+BC$；(3) $c(AB)=(cA)B=A(cB)$。

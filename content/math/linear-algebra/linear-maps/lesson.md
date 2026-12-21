@@ -40,7 +40,7 @@ status: reviewed
 ### 平面上的几种变换
 
 ::anchor{id="def-rotation-shear"}
-绕原点逆时针转过角$\theta$的变换把$\vb e_1$变成$(\cos\theta,\sin\theta)$、把$\vb e_2$变成$(-\sin\theta,\cos\theta)$，它的:term[标准矩阵]{id="math.linear-algebra.standard-matrix"}$R_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$叫作:term[旋转矩阵]{id="math.linear-algebra.rotation-matrix"}（rotation matrix）；把$(x,y)$变成$(x+ky,\,y)$的变换叫作水平方向的:term[剪切]{id="math.linear-algebra.shear"}（shear），标准矩阵是$\begin{pmatrix}1&k\\0&1\end{pmatrix}$。
+绕原点逆时针转过角$\theta$的变换把$\vb e_1$变成$(\cos\theta,\sin\theta)$、把$\vb e_2$变成$(-\sin\theta,\cos\theta)$，它的:term[标准矩阵]{id="math.linear-algebra.standard-matrix"}$R_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$叫作:term[旋转矩阵]{id="math.linear-algebra.rotation-matrix"}（rotation matrix）；把$(x,y)$变成${(x+ky,\,y)}$的变换叫作水平方向的:term[剪切]{id="math.linear-algebra.shear"}（shear），标准矩阵是$\begin{pmatrix}1&k\\0&1\end{pmatrix}$。
 
 为什么这样定义：旋转把以$\vb u$、$\vb v$为邻边的平行四边形整个转过去，对角线还是对角线，所以旋转保持加法，也保持:term[数乘]{id="math.linear-algebra.scalar-multiplication"}（scalar multiplication），是:term[线性变换]{id="math.linear-algebra.linear-transformation"}；$\vb e_2$在$\vb e_1$逆时针转过$\frac\pi2$的位置，转过$\theta$后到了角$\theta+\frac\pi2$的方向，就是$(-\sin\theta,\cos\theta)$。剪切让每个点沿水平方向移动，移动的距离和它的纵坐标成正比，横线仍是横线，竖线变成斜线，像推一叠扑克牌的侧面。边界情况：$\theta=0$时$R_\theta=I$，$k=0$时剪切也是$I$，都是什么也不动的恒等变换（identity transformation）。
 

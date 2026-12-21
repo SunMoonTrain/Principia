@@ -49,7 +49,7 @@ $Q$是正交矩阵时，:term[线性变换]{id="math.linear-algebra.linear-trans
 **证明思路**：由[行列式的乘法](lesson:math.linear-algebra.determinant-properties#thm-det-product)和[转置不改变行列式](lesson:math.linear-algebra.determinant-properties#thm-det-transpose)，$1=\det(Q\T Q)=\det Q\T\det Q=(\det Q)^2$。
 :::
 
-行列式的绝对值是$1$，面积、体积不变；符号表示定向：$\det Q=1$时右手仍是右手，$\det Q=-1$时右手变成左手，像照镜子。反过来不成立：$\begin{pmatrix}1&1\\0&1\end{pmatrix}$的行列式是$1$，可它把$(0,1)$变成$(1,1)$，:term[长度]{id="math.linear-algebra.length"}变了，不是正交矩阵。
+行列式的绝对值是$1$，面积、体积不变；符号表示定向：$\det Q=1$时右手仍是右手，${\det Q=-1}$时右手变成左手，像照镜子。反过来不成立：$\begin{pmatrix}1&1\\0&1\end{pmatrix}$的行列式是$1$，可它把$(0,1)$变成$(1,1)$，:term[长度]{id="math.linear-algebra.length"}变了，不是正交矩阵。
 
 ::anchor{id="thm-2d-orthogonal"}
 **平面上的正交矩阵**　二阶正交矩阵只有两种：行列式为$1$的是:term[旋转矩阵]{id="math.linear-algebra.rotation-matrix"}$R_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$；行列式为$-1$的是$S_\theta=\begin{pmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta\end{pmatrix}$，它是关于过原点、和$x$轴正方向:term[夹角]{id="math.linear-algebra.angle"}为$\frac\theta2$的直线的反射。

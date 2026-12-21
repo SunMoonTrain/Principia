@@ -94,7 +94,7 @@
     - |
       左边的第一个分量是$u_2(v_1w_2-v_2w_1)-u_3(v_3w_1-v_1w_3)=v_1(u_2w_2+u_3w_3)-w_1(u_2v_2+u_3v_3)$。右边的第一个分量是$(\vb u\cdot\vb w)v_1-(\vb u\cdot\vb v)w_1$，展开后多出的$u_1w_1v_1-u_1v_1w_1=0$，所以两边相等。第二、三个分量按下标轮换$1\to2\to3\to1$同理。
 
-      由此$(\vb u\times\vb v)\times\vb w=-\vb w\times(\vb u\times\vb v)=(\vb w\cdot\vb u)\vb v-(\vb w\cdot\vb v)\vb u$，它和$\vb u\times(\vb v\times\vb w)=(\vb u\cdot\vb w)\vb v-(\vb u\cdot\vb v)\vb w$一般不等，例如$\vb u=\vb v=\vb e_1$、$\vb w=\vb e_2$时，前者是$\vb 0$，后者是$-\vb e_2$。
+      由此$(\vb u\times\vb v)\times\vb w=-\vb w\times(\vb u\times\vb v)=(\vb w\cdot\vb u)\vb v-(\vb w\cdot\vb v)\vb u$，它和${\vb u\times(\vb v\times\vb w)=(\vb u\cdot\vb w)\vb v-(\vb u\cdot\vb v)\vb w}$一般不等，例如$\vb u=\vb v=\vb e_1$、$\vb w=\vb e_2$时，前者是$\vb 0$，后者是$-\vb e_2$。
   reference: |
     比较第一个分量：$u_2(v_1w_2-v_2w_1)-u_3(v_3w_1-v_1w_3)=(\vb u\cdot\vb w)v_1-(\vb u\cdot\vb v)w_1$，其余按轮换同理。$(\vb u\times\vb v)\times\vb w=(\vb u\cdot\vb w)\vb v-(\vb v\cdot\vb w)\vb u$与之一般不等，$\vb u=\vb v=\vb e_1$、$\vb w=\vb e_2$是反例。
 

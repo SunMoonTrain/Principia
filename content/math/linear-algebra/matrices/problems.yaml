@@ -101,7 +101,7 @@
 - id: p7
   tier: thinking
   statement: |
-    如果规定两个同样大小的矩阵的「乘积」是对应位置相乘，记作$A\circ B$。(1) $(A\circ B)\vb x=A(B\vb x)$还成立吗？(2) 单位矩阵在这种乘法下还像数$1$吗？(3) 为什么线性代数用「行与列对应相乘再相加」来定义:term[矩阵乘法]{id="math.linear-algebra.matrix-multiplication"}（matrix multiplication）？
+    如果规定两个同样大小的矩阵的「乘积」是对应位置相乘，记作$A\circ B$。(1) ${(A\circ B)\vb x=A(B\vb x)}$还成立吗？(2) 单位矩阵在这种乘法下还像数$1$吗？(3) 为什么线性代数用「行与列对应相乘再相加」来定义:term[矩阵乘法]{id="math.linear-algebra.matrix-multiplication"}（matrix multiplication）？
   hints:
     - |
       (1) 试试$A=B=\begin{pmatrix}0&1\\1&0\end{pmatrix}$，它乘向量是把两个分量对调。

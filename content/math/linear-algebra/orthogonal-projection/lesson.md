@@ -77,7 +77,7 @@ status: reviewed
 
 ### 例 1　向平面投影
 
-在$\R^3$里取:term[点积]{id="math.linear-algebra.dot-product"}（dot product），$W=\Span\{\vb w_1,\vb w_2\}$，$\vb w_1=(1,1,0)$，$\vb w_2=(1,0,1)$。求$\vb v=(1,2,3)$在$W$上的:term[正交投影]{id="math.linear-algebra.orthogonal-projection"}，以及$\vb v$到$W$的距离。
+在$\R^3$里取:term[点积]{id="math.linear-algebra.dot-product"}（dot product），$W=\Span\{\vb w_1,\vb w_2\}$，$\vb w_1=(1,1,0)$，$\vb w_2=(1,0,1)$。求${\vb v=(1,2,3)}$在$W$上的:term[正交投影]{id="math.linear-algebra.orthogonal-projection"}，以及$\vb v$到$W$的距离。
 
 **为什么想到这么做**：$\vb w_1\cdot\vb w_2=1\ne0$，这组:term[基]{id="math.linear-algebra.basis"}不:term[正交]{id="math.linear-algebra.orthogonal"}，不能分别:term[投影]{id="math.linear-algebra.projection"}再相加，要解定理里的方程组。
 

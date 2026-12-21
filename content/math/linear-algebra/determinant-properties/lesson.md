@@ -13,7 +13,7 @@ status: reviewed
 
 ## 这一节要回答的问题
 
-[行列式：有向面积与体积](lesson:math.linear-algebra.determinant)里，:term[行列式]{id="math.linear-algebra.determinant"}（determinant）由:term[多重线性]{id="math.linear-algebra.multilinear"}（multilinear）、:term[交错]{id="math.linear-algebra.alternating"}（alternating）和$\det I=1$确定，可按定义展开要算$n!$项。怎样又快又准地算出一个$4$阶、$10$阶的行列式？两个变换先后作用，体积的放大倍数怎样合起来？行列式和[逆矩阵与转置](lesson:math.linear-algebra.matrix-inverse)里的:term[可逆]{id="math.linear-algebra.invertible"}（invertible）、:term[转置]{id="math.linear-algebra.transpose"}（transpose）又有什么关系？
+[行列式：有向面积与体积](lesson:math.linear-algebra.determinant)里，:term[行列式]{id="math.linear-algebra.determinant"}（determinant）由:term[多重线性]{id="math.linear-algebra.multilinear"}（multilinear）、:term[交错]{id="math.linear-algebra.alternating"}（alternating）和${\det I=1}$确定，可按定义展开要算$n!$项。怎样又快又准地算出一个$4$阶、$10$阶的行列式？两个变换先后作用，体积的放大倍数怎样合起来？行列式和[逆矩阵与转置](lesson:math.linear-algebra.matrix-inverse)里的:term[可逆]{id="math.linear-algebra.invertible"}（invertible）、:term[转置]{id="math.linear-algebra.transpose"}（transpose）又有什么关系？
 
 ## 讲解
 
@@ -57,7 +57,7 @@ status: reviewed
 **乘积的:term[行列式]{id="math.linear-algebra.determinant"}**　同阶:term[方阵]{id="math.linear-algebra.square-matrix"}$A$、$B$满足$\det(AB)=\det A\det B$。
 
 :::proof
-**证明思路**：固定$A$，看$f(B)=\det(AB)$。$AB$的第$j$列是$A\vb b_j$（[矩阵与矩阵乘法](lesson:math.linear-algebra.matrices#def-matrix-product)），它对$\vb b_j$是线性的，$B$有两列相同时$AB$也有两列相同，所以$f$对$B$的各列也满足:term[多重线性]{id="math.linear-algebra.multilinear"}和:term[交错]{id="math.linear-algebra.alternating"}。把[行列式由三条性质确定](lesson:math.linear-algebra.determinant#thm-det-unique)的展开照搬一遍，只是最后不用$\det I=1$，得到$f(B)=f(I)\det B=\det A\det B$。
+**证明思路**：固定$A$，看$f(B)=\det(AB)$。$AB$的第$j$列是$A\vb b_j$（[矩阵与矩阵乘法](lesson:math.linear-algebra.matrices#def-matrix-product)），它对$\vb b_j$是线性的，$B$有两列相同时$AB$也有两列相同，所以$f$对$B$的各列也满足:term[多重线性]{id="math.linear-algebra.multilinear"}和:term[交错]{id="math.linear-algebra.alternating"}。把[行列式由三条性质确定](lesson:math.linear-algebra.determinant#thm-det-unique)的展开照搬一遍，只是最后不用${\det I=1}$，得到$f(B)=f(I)\det B=\det A\det B$。
 :::
 
 几何上，先作用$B$，体积放大$|\det B|$倍；再作用$A$，又放大$|\det A|$倍；朝向（orientation）翻两次就翻回来，所以符号也相乘。

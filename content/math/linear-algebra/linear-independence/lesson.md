@@ -37,7 +37,7 @@ status: reviewed
 **按列消元判断**　把$\vb v_1,\dots,\vb v_k$作为各列，化成:term[行阶梯形]{id="math.linear-algebra.row-echelon-form"}（row echelon form）。它们:term[线性无关]{id="math.linear-algebra.linearly-independent"}，当且仅当每一列都有:term[主元]{id="math.linear-algebra.pivot"}（pivot）；第$j$列没有主元时，$\vb v_j$能用它前面有主元的那些列对应的向量表示。
 
 :::proof
-**证明思路**：线性无关就是:term[齐次线性方程组]{id="math.linear-algebra.homogeneous-system"}（homogeneous linear system）$x_1\vb v_1+\dots+x_k\vb v_k=\vb 0$只有零解，也就是没有:term[自由变量]{id="math.linear-algebra.free-variable"}（free variable），每一列都有主元。若第$j$列没有主元，化成:term[简化行阶梯形]{id="math.linear-algebra.reduced-row-echelon-form"}（reduced row echelon form），令$x_j=1$、其余自由变量为$0$；第$j$列只在它左边那些主元所在的行里有非零的数，所以回代时右边的主变量（pivot variable）都是$0$。这个解把$\vb v_j$写成了它前面的主元列对应的向量的组合。
+**证明思路**：线性无关就是:term[齐次线性方程组]{id="math.linear-algebra.homogeneous-system"}（homogeneous linear system）${x_1\vb v_1+\dots+x_k\vb v_k=\vb 0}$只有零解，也就是没有:term[自由变量]{id="math.linear-algebra.free-variable"}（free variable），每一列都有主元。若第$j$列没有主元，化成:term[简化行阶梯形]{id="math.linear-algebra.reduced-row-echelon-form"}（reduced row echelon form），令$x_j=1$、其余自由变量为$0$；第$j$列只在它左边那些主元所在的行里有非零的数，所以回代时右边的主变量（pivot variable）都是$0$。这个解把$\vb v_j$写成了它前面的主元列对应的向量的组合。
 :::
 
 ::anchor{id="thm-too-many"}
