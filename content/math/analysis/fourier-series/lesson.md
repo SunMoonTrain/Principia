@@ -103,7 +103,9 @@ sliders:
 
 **推导**：$a_n=0$。$b_n=\frac2\pi\int_0^\pi x\sin nx\dd x=\frac2\pi\Bigl[-\frac{x\cos nx}{n}\Bigr]_0^\pi+\frac{2}{n\pi}\int_0^\pi\cos nx\dd x=-\frac{2\cos n\pi}{n}=\frac{2(-1)^{n+1}}{n}$。所以
 
-$$x\sim2\Bigl(\sin x-\frac{\sin2x}{2}+\frac{\sin3x}{3}-\cdots\Bigr)=2\sum_{n=1}^\infty\frac{(-1)^{n+1}\sin nx}{n}.$$
+$$
+x\sim2\Bigl(\sin x-\frac{\sin2x}{2}+\frac{\sin3x}{3}-\cdots\Bigr)=2\sum_{n=1}^\infty\frac{(-1)^{n+1}\sin nx}{n}.
+$$
 
 ### 例 2　方波
 
@@ -113,7 +115,9 @@ $$x\sim2\Bigl(\sin x-\frac{\sin2x}{2}+\frac{\sin3x}{3}-\cdots\Bigr)=2\sum_{n=1}^
 
 **推导**：$b_n=\frac2\pi\int_0^\pi\sin nx\dd x=\frac{2}{n\pi}(1-\cos n\pi)$，$n$为奇数时是$\frac{4}{n\pi}$，$n$为偶数时是$0$。所以
 
-$$f(x)\sim\frac4\pi\Bigl(\sin x+\frac{\sin3x}{3}+\frac{\sin5x}{5}+\cdots\Bigr)=\frac4\pi\sum_{k=1}^\infty\frac{\sin(2k-1)x}{2k-1}.$$
+$$
+f(x)\sim\frac4\pi\Bigl(\sin x+\frac{\sin3x}{3}+\frac{\sin5x}{5}+\cdots\Bigr)=\frac4\pi\sum_{k=1}^\infty\frac{\sin(2k-1)x}{2k-1}.
+$$
 
 $f(0)$没有定义，可:term[级数]{id="math.analysis.series"}在$x=0$处每一项都是$0$，和是$0$；这又是跳跃两侧的中点。
 

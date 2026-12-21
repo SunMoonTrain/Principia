@@ -120,7 +120,9 @@ sliders:
 
 **推导**：对$0<x<1$，$\int_a^bx^y\dd y=\Bigl[\frac{x^y}{\ln x}\Bigr]_{y=a}^{y=b}=\frac{x^b-x^a}{\ln x}$。令$0<x\le1$时$f(x,y)=x^y$，$f(0,y)=0$；因为$x^y\le x^a\to0$（$x\to0^+$），$f$在$[0,1]\times[a,b]$上:term[连续]{id="math.analysis.continuous-function"}。由定理 3，
 
-$$\int_0^1\frac{x^b-x^a}{\ln x}\dd x=\int_0^1\Bigl(\int_a^bx^y\dd y\Bigr)\dd x=\int_a^b\Bigl(\int_0^1x^y\dd x\Bigr)\dd y=\int_a^b\frac{\dd y}{y+1}=\ln\frac{b+1}{a+1}.$$
+$$
+\int_0^1\frac{x^b-x^a}{\ln x}\dd x=\int_0^1\Bigl(\int_a^bx^y\dd y\Bigr)\dd x=\int_a^b\Bigl(\int_0^1x^y\dd x\Bigr)\dd y=\int_a^b\frac{\dd y}{y+1}=\ln\frac{b+1}{a+1}.
+$$
 
 $x\to0^+$、$x\to1^-$时被积函数分别趋于$0$和$b-a$，在两端补上这两个值以后连续，左边是普通的积分。
 
@@ -132,7 +134,9 @@ $x\to0^+$、$x\to1^-$时被积函数分别趋于$0$和$b-a$，在两端补上这
 
 **推导**：取$0<c<a<d$，在$[0,+\infty)\times[c,d]$上令$f(x,y)=e^{-yx^2}$，则$\frac{\partial f}{\partial y}=-x^2e^{-yx^2}$，$\bigl|\frac{\partial f}{\partial y}\bigr|\le x^2e^{-cx^2}=g(x)$。$x^4e^{-cx^2}$:term[有界]{id="math.analysis.bounded-function"}（bounded function），设不超过$K$，则$x\ge1$时$g(x)\le\frac{K}{x^2}$，所以$\int_0^\infty g$收敛。由定理 4，$F(y)=\int_0^\infty e^{-yx^2}\dd x=\frac{\sqrt\pi}{2}y^{-1/2}$:term[可导]{id="math.analysis.differentiable-function"}，并且
 
-$$\int_0^\infty x^2e^{-ax^2}\dd x=-F'(a)=\frac{\sqrt\pi}{4}a^{-3/2}.$$
+$$
+\int_0^\infty x^2e^{-ax^2}\dd x=-F'(a)=\frac{\sqrt\pi}{4}a^{-3/2}.
+$$
 
 ## 常见误区
 

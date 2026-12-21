@@ -36,7 +36,9 @@ status: reviewed
 :::proof
 **证明**：收敛半径是$+\infty$，由[幂级数的收敛理论](lesson:math.analysis.power-series-theory#thm-termwise)的定理 3，可以逐项求导：
 
-$$\exp'(x)=\sum_{n=1}^\infty\frac{nx^{n-1}}{n!}=\sum_{n=1}^\infty\frac{x^{n-1}}{(n-1)!}=\exp x.$$
+$$
+\exp'(x)=\sum_{n=1}^\infty\frac{nx^{n-1}}{n!}=\sum_{n=1}^\infty\frac{x^{n-1}}{(n-1)!}=\exp x.
+$$
 
 $x=0$时级数只有第一项是$1$，其余各项都是$0$，所以$\exp 0=1$。
 :::
@@ -49,7 +51,9 @@ $x=0$时级数只有第一项是$1$，其余各项都是$0$，所以$\exp 0=1$�
 :::proof
 **证明**：两个:term[级数]{id="math.analysis.series"}$\sum\frac{x^n}{n!}$、$\sum\frac{y^n}{n!}$都:term[绝对收敛]{id="math.analysis.absolute-convergence"}，由[级数的重排](lesson:math.analysis.rearrangement#thm-cauchy-product)的定理 3，它们的:term[柯西乘积]{id="math.analysis.cauchy-product"}（Cauchy product）:term[收敛]{id="math.analysis.convergent-series"}于$\exp x\cdot\exp y$。柯西乘积的第$n$项是
 
-$$c_n=\sum_{k=0}^n\frac{x^k}{k!}\cdot\frac{y^{n-k}}{(n-k)!}=\frac{1}{n!}\sum_{k=0}^n\binom{n}{k}x^ky^{n-k}=\frac{(x+y)^n}{n!},$$
+$$
+c_n=\sum_{k=0}^n\frac{x^k}{k!}\cdot\frac{y^{n-k}}{(n-k)!}=\frac{1}{n!}\sum_{k=0}^n\binom{n}{k}x^ky^{n-k}=\frac{(x+y)^n}{n!},
+$$
 
 最后一步用了二项式定理（binomial theorem）。所以$\exp x\cdot\exp y=\sum_{n=0}^\infty\frac{(x+y)^n}{n!}=\exp(x+y)$。
 :::

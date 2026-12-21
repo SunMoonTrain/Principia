@@ -22,7 +22,9 @@ proofPolicy: sketch
 
 设$f$以$2\pi$为周期，在一个周期上:term[可积]{id="math.analysis.riemann-integral"}（Riemann integrable）。把系数公式代进:term[部分和]{id="math.analysis.partial-sum"}（partial sum）$S_N(x)=\frac{a_0}{2}+\sum_{n=1}^N(a_n\cos nx+b_n\sin nx)$，交换有限和与积分，再用$\cos nt\cos nx+\sin nt\sin nx=\cos n(t-x)$和换元$t=x+u$（被积函数以$2\pi$为周期，积分区间可以平移），得
 
-$$S_N(x)=\frac1\pi\int_{-\pi}^{\pi}f(x+u)D_N(u)\dd u,\qquad D_N(u)=\frac12+\sum_{n=1}^N\cos nu.$$
+$$
+S_N(x)=\frac1\pi\int_{-\pi}^{\pi}f(x+u)D_N(u)\dd u,\qquad D_N(u)=\frac12+\sum_{n=1}^N\cos nu.
+$$
 
 ::anchor{id="def-dirichlet-kernel"}
 函数$D_N(u)=\frac12+\sum_{n=1}^N\cos nu$叫作:term[狄利克雷核]{id="math.analysis.dirichlet-kernel"}（Dirichlet kernel）。$u$不是$2\pi$的整数倍时，$D_N(u)=\frac{\sin(N+\frac12)u}{2\sin\frac u2}$（第 6 题）。
