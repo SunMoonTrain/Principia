@@ -31,9 +31,9 @@
   <circle cx="201.45" cy="175.8" r="3.2" fill="currentColor" />
   <text x="150.8" y="127.15" text-anchor="end" font-size="12" fill="currentColor"><tspan font-style="italic">P</tspan></text>
   <text x="207.45" y="188.8" font-size="12" fill="currentColor"><tspan font-style="italic">Q</tspan></text>
-  <text x="222" y="244" font-size="12" fill="currentColor"><tspan font-style="italic">P</tspan> = (0.5, 1.65)，<tspan font-style="italic">Q</tspan> = (1.65, 0.5)</text>
-  <text x="222" y="262" font-size="12" style="fill: var(--good, #16a34a)"><tspan font-style="italic">P</tspan> 处切线斜率 1.65</text>
-  <text x="222" y="280" font-size="12" style="fill: var(--good, #16a34a)"><tspan font-style="italic">Q</tspan> 处切线斜率 1/1.65</text>
+  <text x="210" y="244" font-size="12" fill="currentColor"><tspan font-style="italic">P</tspan> = (0.5, 1.65)，<tspan font-style="italic">Q</tspan> = (1.65, 0.5)</text>
+  <text x="210" y="262" font-size="12" style="fill: var(--good, #16a34a)"><tspan font-style="italic">P</tspan> 处切线斜率 1.65</text>
+  <text x="210" y="280" font-size="12" style="fill: var(--good, #16a34a)"><tspan font-style="italic">Q</tspan> 处切线斜率 1/1.65</text>
   <text x="200" y="50" font-size="13" style="fill: var(--accent, #2563eb)"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">e</tspan><tspan dy="-5" font-size="10" font-style="italic">x</tspan></text>
   <text x="309.8" y="126" text-anchor="end" font-size="13" fill="currentColor"><tspan font-style="italic">y</tspan> = ln <tspan font-style="italic">x</tspan></text>
   <text x="294.3" y="33.3" text-anchor="end" font-size="12" style="fill: var(--muted, #6b7280)"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">x</tspan></text>

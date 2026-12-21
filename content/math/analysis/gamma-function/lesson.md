@@ -64,7 +64,7 @@ $\int_0^\infty e^{-t}\dd t=1$，$\int_0^\infty te^{-t}\dd t=1$，$\int_0^\infty 
 **证明**：任取$[c,d]\subset(0,+\infty)$，把$\Gamma$拆成$\int_1^\infty$和$\int_0^1$。第一段：$\frac{\partial}{\partial x}\bigl(t^{x-1}e^{-t}\bigr)=t^{x-1}\ln t\,e^{-t}$，在$[1,+\infty)\times[c,d]$上，由$\ln t\le t$，它不超过$g(t)=t^de^{-t}$，$\int_1^\infty g$收敛，由[含参变量积分](lesson:math.analysis.parameter-integrals#thm-leibniz-improper)的定理 4，可以:term[积分号下求导]{id="math.analysis.differentiation-under-integral"}（differentiation under the integral sign）。第二段换元$t=\frac1s$，化成$\int_1^\infty s^{-x-1}e^{-1/s}\dd s$；对$x$的偏导数的绝对值是$s^{-x-1}\ln s\,e^{-1/s}\le s^{-c-1}\ln s$，它在$[1,+\infty)$上的积分收敛，同样可以求导。两段的导数合起来（第二段换回$t$），就是要证的式子。
 :::
 
-为什么想到这么做：那里的定理 4 只管$[a,+\infty)$这种区间。$\int_0^1$的麻烦在$t=0$附近，换元$t=\frac1s$把它搬到了无穷远处。可导的函数一定:term[连续]{id="math.analysis.continuous-function"}，所以$\Gamma$是连续函数；再求一次导会得到什么，见第 5 题。
+为什么想到这么做：那里的定理 4 只管$[a,+\infty)$这种区间。$\int_0^1$的麻烦在$t=0$附近，换元${t=\frac1s}$把它搬到了无穷远处。可导的函数一定:term[连续]{id="math.analysis.continuous-function"}，所以$\Gamma$是连续函数；再求一次导会得到什么，见第 5 题。
 
 ## 几何图像
 

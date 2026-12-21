@@ -24,7 +24,7 @@ status: reviewed
 先把微积分里的说法翻译过来。$\lim_{x\to a}f(x)=f(a)$，按[函数极限的严格定义](lesson:math.analysis.function-limits)，就是：任给$\varepsilon>0$，有$\delta>0$，使$0<|x-a|<\delta$时$|f(x)-f(a)|<\varepsilon$。$x=a$时$|f(a)-f(a)|=0<\varepsilon$自动成立，所以条件$0<|x-a|$可以去掉。
 
 ::anchor{id="def-continuous"}
-设$a$属于函数$f$的定义域$D$。如果任给$\varepsilon>0$，都存在$\delta>0$，使得对所有满足$|x-a|<\delta$的$x\in D$都有$|f(x)-f(a)|<\varepsilon$，就说$f$在$a$处:term[连续]{id="math.analysis.continuous-function"}。若$f$在区间$I$的每一点都连续（只考虑$I$里的$x$），就说$f$在$I$上连续，也说$f$是$I$上的:term[连续函数]{id="math.analysis.continuous-function"}（continuous function）。
+设$a$属于函数$f$的定义域$D$。如果任给$\varepsilon>0$，都存在$\delta>0$，使得对所有满足${|x-a|<\delta}$的$x\in D$都有$|f(x)-f(a)|<\varepsilon$，就说$f$在$a$处:term[连续]{id="math.analysis.continuous-function"}。若$f$在区间$I$的每一点都连续（只考虑$I$里的$x$），就说$f$在$I$上连续，也说$f$是$I$上的:term[连续函数]{id="math.analysis.continuous-function"}（continuous function）。
 
 为什么这样定义：和:term[函数的极限]{id="math.analysis.function-limit"}（limit of a function）相比，$L$换成了$f(a)$，所以它同时要求三件事：$f$在$a$处有定义，$x\to a$时:term[极限]{id="math.analysis.function-limit"}存在，极限等于$f(a)$。只考虑定义域里的$x$，是为了照顾区间的端点：$\sqrt x$定义在$[0,+\infty)$上，在$0$处只能看右边的$x$，这时连续就是单侧的。
 

@@ -41,7 +41,7 @@ status: reviewed
 假设$f(x)=\frac{a_0}{2}+\sum_{n=1}^\infty(a_n\cos nx+b_n\sin nx)$，并且两边乘上$\cos mx$以后可以逐项积分。由定理 1，右边只剩$a_m\cos mx\cdot\cos mx$这一项，积分是$\pi a_m$（$m=0$时是$\frac{a_0}{2}\cdot2\pi=\pi a_0$），于是$a_m=\frac1\pi\int_{-\pi}^{\pi}f(x)\cos mx\dd x$；乘上$\sin mx$同理。系数只能是这样的：
 
 ::anchor{id="def-fourier-series"}
-设$f$在$[-\pi,\pi]$上:term[可积]{id="math.analysis.riemann-integral"}。$a_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\cos nx\dd x$（$n\ge0$）和$b_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin nx\dd x$（$n\ge1$）叫作$f$的:term[傅里叶系数]{id="math.analysis.fourier-coefficients"}（Fourier coefficients）。:term[级数]{id="math.analysis.series"}（series）$\frac{a_0}{2}+\sum_{n=1}^\infty(a_n\cos nx+b_n\sin nx)$叫作$f$的:term[傅里叶级数]{id="math.analysis.fourier-series"}（Fourier series），记作$f(x)\sim\frac{a_0}{2}+\sum_{n=1}^\infty(a_n\cos nx+b_n\sin nx)$。
+设$f$在$[-\pi,\pi]$上:term[可积]{id="math.analysis.riemann-integral"}。$a_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\cos nx\dd x$（$n\ge0$）和$b_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin nx\dd x$（$n\ge1$）叫作$f$的:term[傅里叶系数]{id="math.analysis.fourier-coefficients"}（Fourier coefficients）。:term[级数]{id="math.analysis.series"}（series）${\frac{a_0}{2}+\sum_{n=1}^\infty(a_n\cos nx+b_n\sin nx)}$叫作$f$的:term[傅里叶级数]{id="math.analysis.fourier-series"}（Fourier series），记作$f(x)\sim\frac{a_0}{2}+\sum_{n=1}^\infty(a_n\cos nx+b_n\sin nx)$。
 
 为什么这样定义：上面的推导说明，$f$真能写成这样的级数（并且可以逐项积分）时，系数只能是这些。常数项写成$\frac{a_0}{2}$，是为了让$a_n$的公式在$n=0$时也成立。边界情况：中间用的是「$\sim$」而不是「$=$」：改变$f$在一点的值，积分不变，系数和级数都不变，$f$却变了，所以级数不可能处处等于$f$。级数什么时候:term[收敛]{id="math.analysis.convergent-series"}（convergent series）、收敛到什么，是[傅里叶级数的收敛](lesson:math.analysis.fourier-convergence)的问题。
 

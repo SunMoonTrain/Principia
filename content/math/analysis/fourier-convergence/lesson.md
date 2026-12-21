@@ -44,7 +44,12 @@ $$S_N(x)=\frac1\pi\int_{-\pi}^{\pi}f(x+u)D_N(u)\dd u,\qquad D_N(u)=\frac12+\sum_
 :::proof
 **证明思路**：$D_N$是偶函数，$\frac1\pi\int_0^\pi D_N=\frac12$，所以
 
-$$S_N(x)-\frac{f(x^-)+f(x^+)}{2}=\frac1\pi\int_0^\pi\bigl[f(x+u)-f(x^+)\bigr]D_N(u)\dd u+\frac1\pi\int_0^\pi\bigl[f(x-u)-f(x^-)\bigr]D_N(u)\dd u.$$
+$$
+\begin{aligned}
+S_N(x)-\frac{f(x^-)+f(x^+)}{2}={}&\frac1\pi\int_0^\pi\bigl[f(x+u)-f(x^+)\bigr]D_N(u)\dd u\\
+&+\frac1\pi\int_0^\pi\bigl[f(x-u)-f(x^-)\bigr]D_N(u)\dd u.
+\end{aligned}
+$$
 
 第一项里，令$g(u)=\frac{f(x+u)-f(x^+)}{2\sin\frac u2}$，它在$(0,\pi]$上有界、:term[可积]{id="math.analysis.riemann-integral"}：$u\to0^+$时它和差商$\frac{f(x+u)-f(x^+)}{u}$只差一个趋于$1$的因子。于是第一项是$\frac1\pi\int_0^\pi g(u)\sin\bigl(N+\frac12\bigr)u\dd u$，由下面的引理，它趋于$0$；第二项同理。
 :::

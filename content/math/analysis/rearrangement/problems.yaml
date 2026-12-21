@@ -132,7 +132,7 @@
     - |
       能。沿用定理 2 的记号，交替地取$P$直到部分和大于$1$，取$-Q$直到部分和小于$-1$。和定理 2 的证明一样，每一步都能完成，所有的项都被用上，这是一个:term[重排]{id="math.analysis.rearrangement"}；越过$\pm1$的量不超过刚取的那一项，趋于$0$。
 
-      部分和在$-1$和$1$之间来回走，每一步的步长趋于$0$。任取$x\in[-1,1]$和$\varepsilon>0$，每一趟从$-1$附近走到$1$附近，后来的步长都小于$\varepsilon$，所以总有某个部分和落在$(x-\varepsilon,x+\varepsilon)$里，而且这样的部分和有无穷多个。由此能挑出趋于$x$的子列；部分和的:term[上极限]{id="math.analysis.limit-superior"}（limit superior，lim sup）是$1$、:term[下极限]{id="math.analysis.limit-inferior"}（limit inferior，lim inf）是$-1$，见[上极限与下极限](lesson:math.analysis.limsup-liminf)。
+      部分和在$-1$和$1$之间来回走，每一步的步长趋于$0$。任取$x\in[-1,1]$和$\varepsilon>0$，每一趟从$-1$附近走到$1$附近，后来的步长都小于$\varepsilon$，所以总有某个部分和落在${(x-\varepsilon,x+\varepsilon)}$里，而且这样的部分和有无穷多个。由此能挑出趋于$x$的子列；部分和的:term[上极限]{id="math.analysis.limit-superior"}（limit superior，lim sup）是$1$、:term[下极限]{id="math.analysis.limit-inferior"}（limit inferior，lim inf）是$-1$，见[上极限与下极限](lesson:math.analysis.limsup-liminf)。
 
       一般地，任给$\alpha\le\beta$（可以是$\pm\infty$），都能重排出上极限为$\beta$、下极限为$\alpha$的部分和。绝对收敛的级数做不到这些，它的重排都收敛到同一个和。
   reference: |

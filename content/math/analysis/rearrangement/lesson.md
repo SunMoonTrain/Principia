@@ -13,7 +13,7 @@ status: reviewed
 
 ## 这一节要回答的问题
 
-有限个数相加，换个顺序，和不变。交错调和级数（alternating harmonic series）$1-\frac12+\frac13-\frac14+\cdots$是一个:term[收敛级数]{id="math.analysis.convergent-series"}（convergent series）。把它的项重新排成「一正两负」：$1-\frac12-\frac14+\frac13-\frac16-\frac18+\cdots$，每一项都还在，也只出现一次，算出来的和却只有原来的一半（例 1）。
+有限个数相加，换个顺序，和不变。交错调和级数（alternating harmonic series）${1-\frac12+\frac13-\frac14+\cdots}$是一个:term[收敛级数]{id="math.analysis.convergent-series"}（convergent series）。把它的项重新排成「一正两负」：$1-\frac12-\frac14+\frac13-\frac16-\frac18+\cdots$，每一项都还在，也只出现一次，算出来的和却只有原来的一半（例 1）。
 
 什么样的:term[级数]{id="math.analysis.series"}（series）可以放心地换顺序？换了顺序，和又能变成什么？
 

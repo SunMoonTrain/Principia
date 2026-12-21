@@ -57,7 +57,7 @@ $\sum\frac{\sin nx}{n^2}$的每一项，不管$x$是多少，绝对值都不超�
 **定理 2**　若有数列$\{M_n\}$，使所有$x\in D$都满足$|u_n(x)|\le M_n$，并且$\sum M_n$:term[收敛]{id="math.analysis.convergent-series"}（convergent series），则$\sum u_n(x)$在$D$上:term[一致收敛]{id="math.analysis.uniform-convergence"}，并且对每个$x$都:term[绝对收敛]{id="math.analysis.absolute-convergence"}。这叫作:term[魏尔斯特拉斯判别法]{id="math.analysis.weierstrass-m-test"}（Weierstrass M-test）。
 
 :::proof
-**证明**：任给$\varepsilon>0$，由:term[级数的柯西准则]{id="math.analysis.series-cauchy-criterion"}（Cauchy criterion for series），有$N$，使$n>m>N$时$M_{m+1}+\cdots+M_n<\varepsilon$。于是对所有$x\in D$，$|u_{m+1}(x)+\cdots+u_n(x)|\le|u_{m+1}(x)|+\cdots+|u_n(x)|\le M_{m+1}+\cdots+M_n<\varepsilon$。由定理 1 的推论，:term[级数]{id="math.analysis.series"}在$D$上一致收敛；中间那个不等式也说明$\sum|u_n(x)|$满足柯西准则，所以对每个$x$绝对收敛。
+**证明**：任给$\varepsilon>0$，由:term[级数的柯西准则]{id="math.analysis.series-cauchy-criterion"}（Cauchy criterion for series），有$N$，使${n>m>N}$时$M_{m+1}+\cdots+M_n<\varepsilon$。于是对所有$x\in D$，$|u_{m+1}(x)+\cdots+u_n(x)|\le|u_{m+1}(x)|+\cdots+|u_n(x)|\le M_{m+1}+\cdots+M_n<\varepsilon$。由定理 1 的推论，:term[级数]{id="math.analysis.series"}在$D$上一致收敛；中间那个不等式也说明$\sum|u_n(x)|$满足柯西准则，所以对每个$x$绝对收敛。
 :::
 
 为什么它好用：要找的只是一串和$x$无关的:term[上界]{id="math.analysis.upper-bound"}，最好的选择是$M_n=\|u_n\|_\infty$，所以判别法也可以说成「$\sum\|u_n\|_\infty$收敛，则一致收敛」。反过来不成立：一致收敛的级数，不一定找得到这样的$M_n$（第 5 题）。
@@ -124,4 +124,4 @@ sliders:
 - 「每一点都:term[绝对收敛]{id="math.analysis.absolute-convergence"}，就:term[一致收敛]{id="math.analysis.uniform-convergence"}。」不对：$\sum x^n$在$(-1,1)$上每一点都绝对收敛，却不一致收敛（例 2）。
 - 「:term[魏尔斯特拉斯判别法]{id="math.analysis.weierstrass-m-test"}用不上，就不一致收敛。」不对：判别法只是充分条件，第 5 题的:term[级数]{id="math.analysis.series"}一致收敛，却找不到:term[收敛]{id="math.analysis.convergent-series"}的$\sum M_n$。
 - 「$M_n$可以随$x$变。」不对：$M_n$必须对所有$x$都管用。对每个$x$分别找一个收敛的:term[上界]{id="math.analysis.upper-bound"}，只能说明每一点都绝对收敛。
-- 「一致收敛的:term[函数项级数]{id="math.analysis.function-series"}，各项的绝对值组成的级数也一致收敛。」不对：常数函数$u_n(x)=\frac{(-1)^n}{n}$组成的级数一致收敛，$\sum|u_n|$却:term[发散]{id="math.analysis.divergent-series"}（divergent series），见第 7 题。
+- 「一致收敛的:term[函数项级数]{id="math.analysis.function-series"}，各项的绝对值组成的级数也一致收敛。」不对：常数函数${u_n(x)=\frac{(-1)^n}{n}}$组成的级数一致收敛，$\sum|u_n|$却:term[发散]{id="math.analysis.divergent-series"}（divergent series），见第 7 题。

@@ -61,7 +61,7 @@ $$
 3. 在递推式两边取极限。$\{a_{n+1}\}$就是$\{a_n\}$去掉第一项，所以也趋于$L$；再用:term[极限的四则运算法则]{id="math.analysis.algebraic-limit-theorem"}（algebraic limit theorem），得到$L$满足的方程。
 4. 解方程，再用数列的界和:term[保不等式性]{id="math.analysis.order-limit-theorem"}（order limit theorem）挑出正确的根。
 
-第 2 步不能省。$a_1=1$、$a_{n+1}=2a_n$时，如果直接设极限为$L$，得$L=2L$，$L=0$；可$a_n=2^{n-1}$越来越大，根本不:term[收敛]{id="math.analysis.convergent-sequence"}。方程只能告诉你「如果收敛，极限只能是哪几个数」。
+第 2 步不能省。$a_1=1$、$a_{n+1}=2a_n$时，如果直接设极限为$L$，得$L=2L$，$L=0$；可${a_n=2^{n-1}}$越来越大，根本不:term[收敛]{id="math.analysis.convergent-sequence"}。方程只能告诉你「如果收敛，极限只能是哪几个数」。
 
 ## 几何图像
 

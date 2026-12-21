@@ -132,7 +132,7 @@
     - |
       $(C^2-S^2)'=2CS-2SC=0$，所以$C^2-S^2=1$。定理 3 里的「能量」换成$f^2-f'^2$，它守恒，却不再是平方和。
     - |
-      $C(x)=\sum_{n=0}^\infty\frac{x^{2n}}{(2n)!}$，$S(x)=\sum_{n=0}^\infty\frac{x^{2n+1}}{(2n+1)!}$，也就是$\frac{e^x+e^{-x}}{2}$和$\frac{e^x-e^{-x}}{2}$，微积分里叫双曲余弦（hyperbolic cosine）、双曲正弦（hyperbolic sine），见[双曲函数](lesson:math.calculus.hyperbolic-functions)。由$(C^2-S^2)'=0$得$C^2-S^2=1$：点$(C(x),S(x))$在双曲线$u^2-v^2=1$上，不在圆上。
+      $C(x)=\sum_{n=0}^\infty\frac{x^{2n}}{(2n)!}$，$S(x)=\sum_{n=0}^\infty\frac{x^{2n+1}}{(2n+1)!}$，也就是$\frac{e^x+e^{-x}}{2}$和$\frac{e^x-e^{-x}}{2}$，微积分里叫双曲余弦（hyperbolic cosine）、双曲正弦（hyperbolic sine），见[双曲函数](lesson:math.calculus.hyperbolic-functions)。由${(C^2-S^2)'=0}$得$C^2-S^2=1$：点$(C(x),S(x))$在双曲线$u^2-v^2=1$上，不在圆上。
 
       和角公式是$S(x+y)=S(x)C(y)+C(x)S(y)$，$C(x+y)=C(x)C(y)+S(x)S(y)$。证明时定理 3 的办法失效：$f''=f$时守恒的是$f^2-f'^2$，它等于$0$推不出$f=0$。改用$g=f+f'$、$h=f-f'$：$g'=g$，$h'=-h$，初值都是$0$，由上一节:term[指数函数]{id="math.analysis.exponential-function"}（exponential function，exp）的唯一性（[那一节](lesson:math.analysis.exp-log-construction#thm-exp-unique)的定理 3，对$h$用$h(x)\exp x$的导数为$0$）得$g=h=0$，于是$f=0$。
 

@@ -52,7 +52,7 @@
 - id: p4
   tier: medium
   statement: |
-    设$f(x)=x$（$-\pi<x<\pi$）。在所有次数不超过$2$的三角多项式$T$中，$\int_{-\pi}^{\pi}\bigl(f(x)-T(x)\bigr)^2\dd x$的最小值是多少？
+    设$f(x)=x$（$-\pi<x<\pi$）。在所有次数不超过$2$的三角多项式$T$中，${\int_{-\pi}^{\pi}\bigl(f(x)-T(x)\bigr)^2\dd x}$的最小值是多少？
   answer:
     type: number
     value: 2*pi^3/3 - 5*pi
@@ -90,9 +90,9 @@
     - |
       $f'$的傅里叶系数是什么？对$f$用帕塞瓦尔等式，对$f'$用贝塞尔不等式。
     - |
-      $f'$的系数是$nb_n$、$-na_n$（分部积分，用到$f(-\pi)=f(\pi)$）；$a_0=0$。比较$\sum(a_n^2+b_n^2)$和$\sum n^2(a_n^2+b_n^2)$。
+      $f'$的系数是$nb_n$、$-na_n$（分部积分，用到$f(-\pi)=f(\pi)$）；$a_0=0$。比较${\sum(a_n^2+b_n^2)}$和$\sum n^2(a_n^2+b_n^2)$。
     - |
-      $a_0=\frac1\pi\int f=0$。分部积分，$f'$的傅里叶系数是$nb_n$和$-na_n$（边界项因$f(-\pi)=f(\pi)$而消去）。由帕塞瓦尔等式，$\frac1\pi\int f^2=\sum_{n=1}^\infty(a_n^2+b_n^2)$；由:term[贝塞尔不等式]{id="math.analysis.bessel-inequality"}，$\sum_{n=1}^\infty n^2(a_n^2+b_n^2)\le\frac1\pi\int f'^2$。而$n^2\ge1$，所以$\int f^2\le\int f'^2$。
+      $a_0=\frac1\pi\int f=0$。分部积分，$f'$的傅里叶系数是$nb_n$和$-na_n$（边界项因${f(-\pi)=f(\pi)}$而消去）。由帕塞瓦尔等式，$\frac1\pi\int f^2=\sum_{n=1}^\infty(a_n^2+b_n^2)$；由:term[贝塞尔不等式]{id="math.analysis.bessel-inequality"}，$\sum_{n=1}^\infty n^2(a_n^2+b_n^2)\le\frac1\pi\int f'^2$。而$n^2\ge1$，所以$\int f^2\le\int f'^2$。
 
       等号成立时，$\sum(n^2-1)(a_n^2+b_n^2)=0$，各项非负，所以$n\ge2$时$a_n=b_n=0$。于是$f$的部分和$S_N=a_1\cos x+b_1\sin x$（$N\ge1$），由:term[狄利克雷定理]{id="math.analysis.dirichlet-theorem"}（Dirichlet's theorem），连续的$f$就是这个级数的和，$f=a_1\cos x+b_1\sin x$。反过来，这样的$f$确实取等号。这叫作维尔丁格不等式（Wirtinger's inequality），可以用来证明平面上的等周不等式（isoperimetric inequality，见[等周问题](lesson:math.calculus-of-variations.isoperimetric-problems)）。
   reference: |

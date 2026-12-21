@@ -115,7 +115,7 @@
     - |
       若$s^2<2$，找一个很小的$h>0$，使$(s+h)^2<2$，说明$s$不是:term[上界]{id="math.analysis.upper-bound"}；若$s^2>2$，找$h>0$使$(s-h)^2>2$，说明$s-h$仍是上界。
     - |
-      $1\in S$，所以$S$非空；$x\ge2$时$x^2\ge4>2$，所以$2$是$S$的上界。由:term[确界原理]{id="math.analysis.supremum-principle"}，$s=\sup S$存在，且$s\ge1>0$。
+      $1\in S$，所以$S$非空；$x\ge2$时$x^2\ge4>2$，所以$2$是$S$的上界。由:term[确界原理]{id="math.analysis.supremum-principle"}，${s=\sup S}$存在，且$s\ge1>0$。
 
       若$s^2<2$：取$h=\min\bigl\{\frac{1}{2},\ \frac{2-s^2}{2(2s+1)}\bigr\}$，则$0<h<1$，$(s+h)^2=s^2+2sh+h^2<s^2+h(2s+1)\le s^2+\frac{2-s^2}{2}<2$。于是$s+h\in S$且$s+h>s$，和$s$是上界矛盾。
 

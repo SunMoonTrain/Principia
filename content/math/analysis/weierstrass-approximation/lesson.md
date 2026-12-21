@@ -24,7 +24,7 @@ status: reviewed
 想在$[0,1]$上用多项式模仿$f$，一个自然的办法是取$f$在$0,\frac1n,\frac2n,\dots,1$处的值做加权平均，权重是$x$的多项式，并且在$\frac kn$离$x$近时大、远时小。二项式定理给出了现成的权重：$1=\bigl(x+(1-x)\bigr)^n=\sum_{k=0}^n\binom nkx^k(1-x)^{n-k}$，记$p_{n,k}(x)=\binom nkx^k(1-x)^{n-k}$，在$[0,1]$上它们都不小于$0$，加起来是$1$。
 
 ::anchor{id="def-bernstein"}
-设$f$定义在$[0,1]$上，$n$是正整数。多项式$B_nf(x)=\sum_{k=0}^nf\bigl(\frac kn\bigr)p_{n,k}(x)=\sum_{k=0}^nf\bigl(\frac kn\bigr)\binom nkx^k(1-x)^{n-k}$叫作$f$的第$n$个:term[伯恩斯坦多项式]{id="math.analysis.bernstein-polynomial"}（Bernstein polynomial）。
+设$f$定义在$[0,1]$上，$n$是正整数。多项式${B_nf(x)=\sum_{k=0}^nf\bigl(\frac kn\bigr)p_{n,k}(x)=\sum_{k=0}^nf\bigl(\frac kn\bigr)\binom nkx^k(1-x)^{n-k}}$叫作$f$的第$n$个:term[伯恩斯坦多项式]{id="math.analysis.bernstein-polynomial"}（Bernstein polynomial）。
 
 为什么这样定义：对固定的$x$，$B_nf(x)$是$f$在各节点处的值的加权平均，权重$p_{n,k}(x)$在$k$接近$nx$时大，离得越远越小（下面的引理把这句话说准）。所以$B_nf(x)$主要由$x$附近的函数值决定。边界情况：$B_nf(0)=f(0)$，$B_nf(1)=f(1)$；中间的节点上一般不相等，比如$f(x)=x^2$时$B_2f\bigl(\frac12\bigr)=\frac38\ne\frac14$。
 
