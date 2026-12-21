@@ -53,10 +53,10 @@ $$
 
 这个条件把原点处有源的情形排除在外。例如$\frac Br$（常数$B\ne0$）在$r>0$上满足方程，可$\nabla\bigl(\frac Br\bigr)$穿过以原点为心的球面的通量（flux）总是$-4\pi B$，球面缩得再小也不趋于$0$（光滑的场会趋于$0$，见[高斯公式（散度定理）](lesson:math.vector-calculus.divergence-theorem)），原点处像放着一个:term[点源]{id="math.vector-calculus.point-source"}（point source）。[柱坐标与球坐标下的梯度、散度和旋度](lesson:math.vector-calculus.curvilinear-coordinates)第 7 题（3）要求在原点有界，排除的就是它。
 
-$u$有界时，$w=ru$在$r\to0^+$时趋于$0$，由定理 1 得$F(-ct)+G(ct)=0$，即$G(s)=-F(-s)$（$s\ge0$）：向内传播的部分由向外的部分定出，两者配成一对。
+$u$有界时，$w=ru$在$r\to0^+$时趋于$0$，由定理 1 得$F(-ct)+G(ct)=0$，即${G(s)=-F(-s)}$（$s\ge0$）：向内传播的部分由向外的部分定出，两者配成一对。
 
 ::anchor{id="thm-spherical-ivp"}
-**定理 2**　设$\varphi$在$r\ge0$上有连续的二阶导数（second derivative），$\varphi'(0)=0$，$\psi$在$r\ge0$上有连续的导数。在$r>0$上二阶偏导数连续、在原点附近有界、满足这两个初值的球面波恰好有一个：把$r\varphi(r)$、$r\psi(r)$延成奇函数，即$s\varphi(|s|)$、$s\psi(|s|)$（$s$取一切实数），代进:term[达朗贝尔公式]{id="math.pde.dalembert-formula"}求出$w$，再除以$r$。
+**定理 2**　设$\varphi$在${r\ge0}$上有连续的二阶导数（second derivative），$\varphi'(0)=0$，$\psi$在${r\ge0}$上有连续的导数。在$r>0$上二阶偏导数连续、在原点附近有界、满足这两个初值的球面波恰好有一个：把$r\varphi(r)$、$r\psi(r)$延成奇函数，即$s\varphi(|s|)$、$s\psi(|s|)$（$s$取一切实数），代进:term[达朗贝尔公式]{id="math.pde.dalembert-formula"}求出$w$，再除以$r$。
 
 写出来，$r>0$、$t\ge0$时
 
@@ -65,7 +65,7 @@ u(r,t)=\frac{(r-ct)\varphi(|r-ct|)+(r+ct)\varphi(r+ct)}{2r}+\frac1{2cr}\int_{r-c
 $$
 
 :::proof
-**证明思路**：$w$满足一维的:term[波动方程]{id="math.pde.wave-equation"}，开始时$w=r\varphi$、$w_t=r\psi$，原点处$w=0$，正是[一维波动方程与达朗贝尔公式](lesson:math.pde.wave-dalembert)第 5 题里左端固定的弦：初值延成奇函数后，公式在端点给出$0$。$\varphi'(0)=0$保证$s\varphi(|s|)$在$0$处也有连续的二阶导数，公式给出真正的解。唯一：有界的解写成$\frac{F(r-ct)+G(r+ct)}r$，初值定出$F$、$G$在正半轴上的值（只差一个消得掉的常数），$G(s)=-F(-s)$再定出$F$在负半轴上的值。
+**证明思路**：$w$满足一维的:term[波动方程]{id="math.pde.wave-equation"}，开始时$w=r\varphi$、$w_t=r\psi$，原点处$w=0$，正是[一维波动方程与达朗贝尔公式](lesson:math.pde.wave-dalembert)第 5 题里左端固定的弦：初值延成奇函数后，公式在端点给出$0$。$\varphi'(0)=0$保证$s\varphi(|s|)$在$0$处也有连续的二阶导数，公式给出真正的解。唯一：有界的解写成$\frac{F(r-ct)+G(r+ct)}r$，初值定出$F$、$G$在正半轴上的值（只差一个消得掉的常数），${G(s)=-F(-s)}$再定出$F$在负半轴上的值。
 :::
 
 边界情况：$\varphi'(0)\ne0$时开始的形状在原点有个尖，如$\varphi(r)=e^{-r}$，公式给出的只是放宽了意思的解。原点处的值取$r\to0^+$时的极限，一般的式子见第 5 题。

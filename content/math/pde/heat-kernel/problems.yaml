@@ -189,7 +189,7 @@
 
     （2）端点绝热，$u_x(0,t)=0$。该把$\varphi$延成什么样的函数？为什么？
 
-    （3）长$L$的杆两端都保持$0$度时，只延拓一次不够，该怎样延拓？用$\int_{-\infty}^{+\infty}K(x-y,t)\sin\omega y\dd y$把得到的解写成正弦级数（sine series），各项怎样随时间衰减？初温处处为正时，过了很久温度分布接近什么形状？学到[分离变量法](lesson:math.pde.separation-of-variables)一节时，可以和那里的级数解对照。
+    （3）长$L$的杆两端都保持$0$度时，只延拓一次不够，该怎样延拓？用${\int_{-\infty}^{+\infty}K(x-y,t)\sin\omega y\dd y}$把得到的解写成正弦级数（sine series），各项怎样随时间衰减？初温处处为正时，过了很久温度分布接近什么形状？学到[分离变量法](lesson:math.pde.separation-of-variables)一节时，可以和那里的级数解对照。
   hints:
     - |
       （1）$K(x,t)$是$x$的偶函数，看$u(0,t)$的被积函数的奇偶。初温是常数时，$\tilde\varphi$是例 1 那样的阶跃。（2）偶函数的导数是奇函数。（3）两端都要像（1）那样：关于$x=0$是奇的，关于$x=L$也是奇的；$\sin\omega y$是频率为$\omega$的成分。

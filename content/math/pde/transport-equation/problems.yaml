@@ -61,7 +61,7 @@
     - |
       $U'=u_t+2u_x=e^{-t}-U$，即$U'+U=e^{-t}$，$U(0)=x_0^2$。乘积分因子$e^t$。
     - |
-      $(e^tU)'=1$，所以$e^tU(t)=x_0^2+t$，$U(t)=e^{-t}(x_0^2+t)$。过$(3,1)$的特征线从$x_0=3-2=1$出发，代入$t=1$，得$u(3,1)=e^{-1}(1+1)=\frac2e\approx0.7358$。
+      $(e^tU)'=1$，所以$e^tU(t)=x_0^2+t$，$U(t)=e^{-t}(x_0^2+t)$。过$(3,1)$的特征线从${x_0=3-2=1}$出发，代入$t=1$，得$u(3,1)=e^{-1}(1+1)=\frac2e\approx0.7358$。
   solution: |
     沿特征线$x=x_0+2t$，$U(t)=u(x_0+2t,t)$满足$U'=u_t+2u_x=e^{-t}-U$，即$U'+U=e^{-t}$，$U(0)=x_0^2$。乘上积分因子$e^t$，得$(e^tU)'=1$，所以$e^tU(t)=x_0^2+t$。
 
@@ -89,7 +89,7 @@
 - id: p5
   tier: hard
   statement: |
-    在半平面$x>0$上，$u$可微，满足$xu_x+yu_y=ku$，$k$是常数。这是齐次（homogeneous）的:term[线性偏微分方程]{id="math.pde.linear-pde"}，「齐次」指没有不含$u$及其偏导数的项；下面的「$k$次齐次函数」（homogeneous function）是另一个意思，指对一切$t>0$都有$f(tx,ty)=t^kf(x,y)$的函数。
+    在半平面$x>0$上，$u$可微，满足$xu_x+yu_y=ku$，$k$是常数。这是齐次（homogeneous）的:term[线性偏微分方程]{id="math.pde.linear-pde"}，「齐次」指没有不含$u$及其偏导数的项；下面的「$k$次齐次函数」（homogeneous function）是另一个意思，指对一切$t>0$都有${f(tx,ty)=t^kf(x,y)}$的函数。
 
     （1）求这个方程的特征线。
 

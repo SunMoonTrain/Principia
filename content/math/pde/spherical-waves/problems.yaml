@@ -1,7 +1,7 @@
 - id: p1
   tier: easy
   statement: |
-    向外传播的:term[球面波]{id="math.pde.spherical-wave"}$u=\frac{F(r-ct)}r$，$c=340\,\mathrm{m/s}$。$t=0$时，$r=2\,\mathrm m$处$u=0.9$。求$t=0.01\,\mathrm s$时$r=5.4\,\mathrm m$处的$u$。
+    向外传播的:term[球面波]{id="math.pde.spherical-wave"}$u=\frac{F(r-ct)}r$，$c=340\,\mathrm{m/s}$。$t=0$时，$r=2\,\mathrm m$处$u=0.9$。求${t=0.01\,\mathrm s}$时$r=5.4\,\mathrm m$处的$u$。
   answer:
     type: number
     value: 1/3
@@ -40,7 +40,7 @@
     - |
       A 的$w=\frac{\cos(r-ct)}r$，B 的$w=\cos(r-ct)$，各算$w_{tt}$和$c^2w_{rr}$；C 的$u=x^2+y^2+z^2+3c^2t^2$，算$u_{tt}$和$c^2\Delta u$。D 里$F(s)=\cos s$。E：$F$只在$[\alpha,\beta]$上不为零时，$r$处的$u$在哪段时间里可能不为零？
     - |
-      A：$w_{tt}=-\frac{c^2\cos(r-ct)}r$，$c^2w_{rr}$却比它多出$\frac{2c^2\sin(r-ct)}{r^2}+\frac{2c^2\cos(r-ct)}{r^3}$，不满足。B：$w=\cos(r-ct)$是以$c$向右的:term[行波]{id="math.pde.traveling-wave"}（traveling wave），满足。C：$u_{tt}=6c^2$，$\Delta u=2+2+2=6$，$u_{tt}=c^2\Delta u$在每一点（包括原点）都成立。
+      A：$w_{tt}=-\frac{c^2\cos(r-ct)}r$，$c^2w_{rr}$却比它多出$\frac{2c^2\sin(r-ct)}{r^2}+\frac{2c^2\cos(r-ct)}{r^3}$，不满足。B：${w=\cos(r-ct)}$是以$c$向右的:term[行波]{id="math.pde.traveling-wave"}（traveling wave），满足。C：$u_{tt}=6c^2$，$\Delta u=2+2+2=6$，$u_{tt}=c^2\Delta u$在每一点（包括原点）都成立。
 
       D：$G(s)=-F(-s)=-\cos s$，对。E：$r$处只在$\alpha\le r-ct\le\beta$时可能不为零，这段时间长$\frac{\beta-\alpha}c$，和$r$无关，不对。选 B、C、D。
   solution: |
@@ -138,9 +138,9 @@
     - |
       （1）例 1 已经算出$0<r<a$处的$u$：先是$v_0t$，然后是第二种情形，最后是$0$。（2）用第 5 题（1）的式子。
     - |
-      （1）在$\frac{a-r}c<t<\frac{a+r}c$里，$u=\frac{v_0[a^2-(r-ct)^2]}{4cr}$从约$\frac{v_0a}c$降到$0$。这段时间有多长？$r\to0^+$时呢？（2）$\varphi=0$时，球心处的值是$t\psi(ct)$。
+      （1）在$\frac{a-r}c<t<\frac{a+r}c$里，$u=\frac{v_0[a^2-(r-ct)^2]}{4cr}$从约$\frac{v_0a}c$降到$0$。这段时间有多长？${r\to0^+}$时呢？（2）$\varphi=0$时，球心处的值是$t\psi(ct)$。
     - |
-      （1）初速度在$r=a$处的跳跃，影响以$c$向内传，$t=\frac ac$时到达球心。由例 1，$0<r<a$处$u$先是$v_0t$；$t=\frac{a-r}c$时，从球的边缘向内传来的影响到达这里，$u$变成$\frac{v_0[a^2-(r-ct)^2]}{4cr}$，在长$\frac{2r}c$的时间里连续地从$\frac{v_0(a-r)}c$降到$0$；$t=\frac{a+r}c$时，经过球心反射出去的影响也离开这里，以后$u=0$。下降的快慢：$u_t=\frac{v_0(r-ct)}{2r}$，在这段时间里约为$-\frac{v_0a}{2r}$，越靠近球心越陡。$r\to0^+$时这段时间缩成$t=\frac ac$这一刻，约$\frac{v_0a}c$的下降就成了跳跃：向内汇聚的影响在球心被放大，$r>0$处只是$u_t$的跳变（折角），到了球心成了$u$本身的跳跃。
+      （1）初速度在$r=a$处的跳跃，影响以$c$向内传，$t=\frac ac$时到达球心。由例 1，${0<r<a}$处$u$先是$v_0t$；$t=\frac{a-r}c$时，从球的边缘向内传来的影响到达这里，$u$变成$\frac{v_0[a^2-(r-ct)^2]}{4cr}$，在长$\frac{2r}c$的时间里连续地从$\frac{v_0(a-r)}c$降到$0$；$t=\frac{a+r}c$时，经过球心反射出去的影响也离开这里，以后$u=0$。下降的快慢：$u_t=\frac{v_0(r-ct)}{2r}$，在这段时间里约为$-\frac{v_0a}{2r}$，越靠近球心越陡。$r\to0^+$时这段时间缩成$t=\frac ac$这一刻，约$\frac{v_0a}c$的下降就成了跳跃：向内汇聚的影响在球心被放大，$r>0$处只是$u_t$的跳变（折角），到了球心成了$u$本身的跳跃。
 
       （2）由第 5 题（1），$\varphi=0$时球心处的值是$t\psi(ct)$。$\psi$连续，它也连续：$ct\le a$时是$v_0t$，$a<ct<a+\delta$时随$\psi$从约$\frac{v_0a}c$光滑地降到$0$，之后是$0$。所以不再跳，只是在长$\frac\delta c$的时间里很快地降下来；$\delta$越小降得越陡，$\delta\to0$时变回例 1 的跳跃。例 1 的跳跃来自$\psi$本身的跳跃，是把球的边缘理想化成突变的结果。
   reference: |
@@ -157,7 +157,7 @@
 
     （2）说明不论开始时的$u$、$u_t$怎样，$u$都以$\frac{2R}c$为周期。
 
-    （3）壁上的条件换成$u_r(R,t)=0$。$w$在$r=R$处要满足什么条件？形如$u=\frac{\sin kr}r\cos ckt$（$k>0$）的解里，$k$要满足什么方程？最小的两个$k$之比还是整数吗，（2）的结论还对吗？
+    （3）壁上的条件换成$u_r(R,t)=0$。$w$在$r=R$处要满足什么条件？形如${u=\frac{\sin kr}r\cos ckt}$（$k>0$）的解里，$k$要满足什么方程？最小的两个$k$之比还是整数吗，（2）的结论还对吗？
   hints:
     - |
       （1）原点有界给出$r=0$处的条件（讲解里定理 2 前面那一段）。（2）照定理 2 的证明，把初值延成奇函数；要$r=R$处也是$0$，还要怎样延？（3）$w_r=u+ru_r$。

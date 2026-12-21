@@ -44,7 +44,7 @@ $$
 $$
 :::
 
-初位移的误差不会放大，初速度的误差随时间累积。只看$0\le t\le t_1$，要$|u_1-u_2|\le\varepsilon$，取$\delta=\frac\varepsilon{1+t_1}$就行；存在、唯一见[一维波动方程与达朗贝尔公式](lesson:math.pde.wave-dalembert#thm-dalembert)的定理 2。所以初值像那里一样光滑时，有限的时间里，波动方程的:term[初值问题]{id="math.pde.initial-value-problem"}是:term[适定]{id="math.pde.well-posed"}的。
+初位移的误差不会放大，初速度的误差随时间累积。只看$0\le t\le t_1$，要$|u_1-u_2|\le\varepsilon$，取${\delta=\frac\varepsilon{1+t_1}}$就行；存在、唯一见[一维波动方程与达朗贝尔公式](lesson:math.pde.wave-dalembert#thm-dalembert)的定理 2。所以初值像那里一样光滑时，有限的时间里，波动方程的:term[初值问题]{id="math.pde.initial-value-problem"}是:term[适定]{id="math.pde.well-posed"}的。
 
 ### 反向的热方程
 

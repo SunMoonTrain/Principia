@@ -41,7 +41,7 @@ $$
 **定理 1**　设$\varphi$有界（bounded）、有连续的导数，$0\le t<t_1$时$1+t\varphi'$处处为正。那么$0\le t<t_1$时，对每个$(x,t)$，方程$u=\varphi(x-ut)$恰有一个解$u$；这样定出的$u(x,t)$可微，满足伯格斯方程和$u(x,0)=\varphi(x)$，并且$u_x=\frac{\varphi'(x_0)}{1+t\varphi'(x_0)}$，其中$x_0=x-ut$。
 
 :::proof
-**证明思路**：固定$t$，$X(x_0)=x_0+t\varphi(x_0)$的导数为正，由拉格朗日中值定理（mean value theorem）它严格递增；$\varphi$有界，由介值定理（intermediate value theorem）它又取遍整条直线。所以$t$时刻特征线互不相交、铺满直线，过$(x,t)$的那条从$x_0=x-ut$出发，$u=\varphi(x_0)$。$G(x,t,u)=u-\varphi(x-ut)$的偏导数连续，$G_u=1+t\varphi'(x_0)>0$，由:term[隐函数定理]{id="math.vector-calculus.implicit-function-theorem"}（implicit function theorem，见[反函数定理与隐函数定理](lesson:math.vector-calculus.inverse-implicit#thm-implicit-function)），$u$可微。固定$t$，对$u=\varphi(x-ut)$两边对$x$求导（隐函数求导，implicit differentiation），得$u_x=\varphi'(x_0)(1-tu_x)$，解出$u_x$；同样求出$u_t$，可验证方程成立。
+**证明思路**：固定$t$，$X(x_0)=x_0+t\varphi(x_0)$的导数为正，由拉格朗日中值定理（mean value theorem）它严格递增；$\varphi$有界，由介值定理（intermediate value theorem）它又取遍整条直线。所以$t$时刻特征线互不相交、铺满直线，过$(x,t)$的那条从$x_0=x-ut$出发，$u=\varphi(x_0)$。$G(x,t,u)=u-\varphi(x-ut)$的偏导数连续，$G_u=1+t\varphi'(x_0)>0$，由:term[隐函数定理]{id="math.vector-calculus.implicit-function-theorem"}（implicit function theorem，见[反函数定理与隐函数定理](lesson:math.vector-calculus.inverse-implicit#thm-implicit-function)），$u$可微。固定$t$，对${u=\varphi(x-ut)}$两边对$x$求导（隐函数求导，implicit differentiation），得$u_x=\varphi'(x_0)(1-tu_x)$，解出$u_x$；同样求出$u_t$，可验证方程成立。
 :::
 
 ### 特征线相交
@@ -51,7 +51,7 @@ $\varphi$在某处递减时，左边的值比右边大、走得快：$x_0<x_1$�
 ::anchor{id="def-breaking-time"}
 设$\varphi$有界、有连续的导数，$\varphi'$有负值，$-\varphi'$在$x_0=\eta$处取得最大值$m$。$t<\frac1m$时$1+t\varphi'\ge1-tm>0$，定理 1 给出可微的解；$t\to\frac1m$时，从$\eta$出发的特征线上$u_x\to-\infty$，波形在那里变成竖直。$\frac1m$叫作破裂时间（breaking time），记作$t^*$。
 
-为什么这样定义：上面的交点时刻$\frac1{-\varphi'(\xi)}\ge t^*$，所以$t^*$以前特征线互不相交；$t^*$以后有些已经相交，$u=\varphi(x-ut)$在一些$x$处有几个解，$u$成了多值的，$1+t\varphi'=0$正是:term[隐函数定理]{id="math.vector-calculus.implicit-function-theorem"}失效的地方。边界情况：$\varphi'$没有负值时不会破裂，如[偏微分方程与分类](lesson:math.pde.pde-basics)里的$u=\frac x{1+t}$，特征线$x=x_0(1+t)$越走越散开。
+为什么这样定义：上面的交点时刻$\frac1{-\varphi'(\xi)}\ge t^*$，所以$t^*$以前特征线互不相交；$t^*$以后有些已经相交，$u=\varphi(x-ut)$在一些$x$处有几个解，$u$成了多值的，$1+t\varphi'=0$正是:term[隐函数定理]{id="math.vector-calculus.implicit-function-theorem"}失效的地方。边界情况：$\varphi'$没有负值时不会破裂，如[偏微分方程与分类](lesson:math.pde.pde-basics)里的$u=\frac x{1+t}$，特征线${x=x_0(1+t)}$越走越散开。
 
 ### 守恒律与激波
 
@@ -77,7 +77,7 @@ $$
 **定理 2（兰金-于戈尼奥条件，Rankine–Hugoniot condition）**　设$q$有连续的导数，$u$是守恒律$u_t+q(u)_x=0$的积分形式下的解，在可导的曲线$x=s(t)$处跳跃，曲线两侧的可微解连同$u_t$都能连续地延到曲线上，跳跃左、右紧挨着的值是$u_-$、$u_+$，则$s'(t)=\frac{q(u_-)-q(u_+)}{u_--u_+}$。对伯格斯方程，$q(u)=\frac12u^2$，$s'=\frac{u_-+u_+}2$。
 
 :::proof
-**证明思路**：设跳跃附近两侧都是常数，取$a<s(t)<b$，区间里的总量$u_-(s-a)+u_+(b-s)$对$t$的导数是$(u_--u_+)s'$，由积分形式它等于$q(u_-)-q(u_+)$；两侧不是常数时见第 5 题。条件以研究气体激波的兰金（William Rankine）、于戈尼奥（Pierre-Henri Hugoniot）命名。
+**证明思路**：设跳跃附近两侧都是常数，取$a<s(t)<b$，区间里的总量${u_-(s-a)+u_+(b-s)}$对$t$的导数是$(u_--u_+)s'$，由积分形式它等于$q(u_-)-q(u_+)$；两侧不是常数时见第 5 题。条件以研究气体激波的兰金（William Rankine）、于戈尼奥（Pierre-Henri Hugoniot）命名。
 :::
 
 积分形式下的解并不唯一，能实际出现的激波还要满足：特征线从两侧走进激波，即$q'(u_-)>s'>q'(u_+)$，伯格斯方程就是$u_->u_+$；为什么见第 6 题。

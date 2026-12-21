@@ -50,7 +50,7 @@ $-c^2u_tu_x$乘上线密度，就是:term[能流]{id="physics.oscillations-waves
 ### 解唯一
 
 ::anchor{id="thm-wave-unique"}
-**定理 2**　对:term[初边值问题]{id="math.pde.initial-boundary-value-problem"}（initial-boundary value problem）$u_{tt}=c^2u_{xx}+f$，给定$f$、两端的$u(0,t)$、$u(L,t)$和初始条件（initial condition）$u(x,0)$、$u_t(x,0)$，在$0\le x\le L$、$t\ge0$上二阶偏导数连续的解至多一个。
+**定理 2**　对:term[初边值问题]{id="math.pde.initial-boundary-value-problem"}（initial-boundary value problem）$u_{tt}=c^2u_{xx}+f$，给定$f$、两端的$u(0,t)$、$u(L,t)$和初始条件（initial condition）$u(x,0)$、$u_t(x,0)$，在$0\le x\le L$、${t\ge0}$上二阶偏导数连续的解至多一个。
 
 :::proof
 **证明**：设$u_1$、$u_2$都是这样的解。由:term[叠加原理]{id="math.pde.superposition-principle"}（superposition principle），$w=u_1-u_2$满足$w_{tt}=c^2w_{xx}$，两端恒为$0$，$w(x,0)=w_t(x,0)=0$；于是$w_x(x,0)=0$，$w$的能量$E(0)=0$。由定理 1，$E(t)=0$，所以$w_t$、$w_x$处处为零，$w$是常数；它在端点是$0$，所以$w=0$。
@@ -78,7 +78,7 @@ $$
 :term[热方程]{id="math.pde.heat-equation"}（heat equation）的两个解之差满足$w_t=Dw_{xx}$。两边乘$w$，左边正好是$\bigl(\frac12w^2\bigr)_t$，所以看$\frac12\int_0^Lw^2\dd x$；它不是物理的能量（杆的内能随$\int_0^Lu\,\dd x$变），只量$w$离$0$有多远。
 
 ::anchor{id="thm-heat-decay"}
-**定理 4**　设$w$在$0\le x\le L$、$t\ge0$上连续，$w_t$、$w_x$、$w_{xx}$在$0\le x\le L$、$t>0$上连续，$w_t=Dw_{xx}$（$D>0$），$t>0$时，每一端始终$w=0$或者始终$w_x=0$，则$I(t)=\frac12\int_0^Lw^2\dd x$不增。所以:term[初边值问题]{id="math.pde.initial-boundary-value-problem"}$u_t=Du_{xx}+f$，给定$f$和初值、每一端给定$u$或$u_x$时，这样光滑的解至多一个；初值是$\varphi_1$、$\varphi_2$、其余相同的两个解，对一切$t\ge0$满足$\int_0^L(u_1-u_2)^2\dd x\le\int_0^L(\varphi_1-\varphi_2)^2\dd x$。
+**定理 4**　设$w$在$0\le x\le L$、$t\ge0$上连续，$w_t$、$w_x$、$w_{xx}$在$0\le x\le L$、$t>0$上连续，$w_t=Dw_{xx}$（$D>0$），$t>0$时，每一端始终$w=0$或者始终$w_x=0$，则${I(t)=\frac12\int_0^Lw^2\dd x}$不增。所以:term[初边值问题]{id="math.pde.initial-boundary-value-problem"}$u_t=Du_{xx}+f$，给定$f$和初值、每一端给定$u$或$u_x$时，这样光滑的解至多一个；初值是$\varphi_1$、$\varphi_2$、其余相同的两个解，对一切$t\ge0$满足$\int_0^L(u_1-u_2)^2\dd x\le\int_0^L(\varphi_1-\varphi_2)^2\dd x$。
 
 :::proof
 **证明**：$t>0$时，由$(ww_x)_x=w_x^2+ww_{xx}$，$\bigl(\frac12w^2\bigr)_t=ww_t=Dww_{xx}=D(ww_x)_x-Dw_x^2$。在$[0,L]\times[t_0,t_1]$（$0<t_0<t_1$）上积分，端点处$ww_x=0$，

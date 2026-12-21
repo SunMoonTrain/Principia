@@ -93,7 +93,7 @@
 
       代入$x=0$、$t=\ln2$：$e^{-\ln2}=\frac12$，$e^{-9\ln2}=\frac1{512}$，所求的值是$\ln2+1-\frac1{512}\approx1.6912$。
   solution: |
-    由叠加原理（1），有限项之和$\sum_kc_ke^{-k^2t}\cos kx$满足$u_t=u_{xx}$；再由（2），$u=t+\sum_kc_ke^{-k^2t}\cos kx$满足$u_t=u_{xx}+1$。$t=0$时它等于$\sum_kc_k\cos kx$，要等于$2\cos x-\cos3x$，取$c_1=2$、$c_3=-1$、其余为$0$，得$u=t+2e^{-t}\cos x-e^{-9t}\cos3x$。
+    由叠加原理（1），有限项之和$\sum_kc_ke^{-k^2t}\cos kx$满足$u_t=u_{xx}$；再由（2），${u=t+\sum_kc_ke^{-k^2t}\cos kx}$满足$u_t=u_{xx}+1$。$t=0$时它等于$\sum_kc_k\cos kx$，要等于$2\cos x-\cos3x$，取$c_1=2$、$c_3=-1$、其余为$0$，得$u=t+2e^{-t}\cos x-e^{-9t}\cos3x$。
 
     在$x=0$、$t=\ln2$处，$e^{-\ln2}=\frac12$，$e^{-9\ln2}=\frac1{512}$，所以所求的值是$\ln2+1-\frac1{512}\approx1.6912$。
 

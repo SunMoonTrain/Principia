@@ -104,7 +104,7 @@
     u=2\Bigl(r-\frac1r\Bigr)\cos\theta+4\Bigl(r^2-\frac1{r^2}\Bigr)\sin2\theta ,
     $$
 
-    它调和、两个圆周上的值都对，由[拉普拉斯方程与调和函数](lesson:math.pde.laplace-equation#thm-dirichlet-unique)的定理 4，解只有它。$r=\sqrt2$时$r-\frac1r=\frac1{\sqrt2}$，$r^2-\frac1{r^2}=\frac32$；$\theta=\frac\pi4$时$\cos\theta=\frac{\sqrt2}2$，$\sin2\theta=1$，所以$u=1+6=7$。
+    它调和、两个圆周上的值都对，由[拉普拉斯方程与调和函数](lesson:math.pde.laplace-equation#thm-dirichlet-unique)的定理 4，解只有它。${r=\sqrt2}$时$r-\frac1r=\frac1{\sqrt2}$，$r^2-\frac1{r^2}=\frac32$；$\theta=\frac\pi4$时$\cos\theta=\frac{\sqrt2}2$，$\sin2\theta=1$，所以$u=1+6=7$。
 
 - id: p5
   tier: hard
@@ -144,7 +144,7 @@
 
       （2）记$P=\frac{a^2-r^2}{a^2-2ar\cos(\theta-\alpha)+r^2}$。$r<a$时分子大于$0$，分母不小于$(a-r)^2>0$，所以$P>0$。$g=1$时$a_0=2$、别的系数是$0$，$u=1$，所以$\frac1{2\pi}\int_{-\pi}^\pi P\dd\alpha=1$。设$m\le g\le M$，则$mP\le gP\le MP$，积分得$m\le u\le M$；极值原理要$u$在圆盘连同圆周上连续，这正是（3）要证的，还不能用。
 
-      （3）设$|g|\le K$。任取$\varepsilon>0$，取$0<\delta<\pi$，使$|\alpha-\theta_0|\le\delta$时$|g(\alpha)-g(\theta_0)|\le\varepsilon$。被积函数（integrand）对$\alpha$以$2\pi$为周期，积分改在$[\theta_0-\pi,\theta_0+\pi]$上，由（2），
+      （3）设$|g|\le K$。任取$\varepsilon>0$，取$0<\delta<\pi$，使$|\alpha-\theta_0|\le\delta$时$|g(\alpha)-g(\theta_0)|\le\varepsilon$。被积函数（integrand）对$\alpha$以$2\pi$为周期，积分改在${[\theta_0-\pi,\theta_0+\pi]}$上，由（2），
 
       $$
       u(r,\theta)-g(\theta_0)=\frac1{2\pi}\int_{\theta_0-\pi}^{\theta_0+\pi}P\,\bigl[g(\alpha)-g(\theta_0)\bigr]\dd\alpha .
@@ -238,7 +238,7 @@
     （3）记$m(y)=\frac1a\int_0^au(x,y)\dd x$，它是$u$在高为$y$的横线上的平均值。$m$满足什么方程和条件？和[偏微分方程与分类](lesson:math.pde.pde-basics)第 8 题（1）对照，说说（1）的条件为什么不是分离变量这个办法带来的。
   hints:
     - |
-      （1）左、右两边$u_x=0$，$X$是余弦，从$n=0$开始；下边给出$Y'(0)=0$。（2）$n=0$的那一项，上边给$u_y$和给$u$，各能定出什么？（3）对$y$求两次导，移进积分号，再用方程。
+      （1）左、右两边$u_x=0$，$X$是余弦，从${n=0}$开始；下边给出$Y'(0)=0$。（2）${n=0}$的那一项，上边给$u_y$和给$u$，各能定出什么？（3）对$y$求两次导，移进积分号，再用方程。
     - |
       （1）$n\ge1$时$Y$是$\cosh\frac{n\pi y}a$的倍数，$n=0$时$Y$是常数，它对$y$的导数是$0$。（2）$n=0$的项是一个常数$C$：给$u_y$管不到它，给$u$正好定出它。（3）$m''=\frac1a\int_0^au_{yy}\dd x=-\frac1a\int_0^au_{xx}\dd x$。
     - |

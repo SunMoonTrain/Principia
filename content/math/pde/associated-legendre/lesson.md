@@ -53,7 +53,7 @@ $$
 \bigl((1-x^2)y'\bigr)'-\frac y{1-x^2}=\sqrt{1-x^2}\,\bigl[(1-x^2)v''-4xv'-2v\bigr] ,
 $$
 
-所以$y$满足$m=1$的方程，就是$(1-x^2)v''-4xv'+(\lambda-2)v=0$。:term[勒让德方程]{id="math.pde.legendre-equation"}$(1-x^2)P_l''-2xP_l'+l(l+1)P_l=0$求一次导，$\lambda=l(l+1)$、$v=P_l'$正好满足它，$\sqrt{1-x^2}\,P_l'$就是解。
+所以$y$满足$m=1$的方程，就是$(1-x^2)v''-4xv'+(\lambda-2)v=0$。:term[勒让德方程]{id="math.pde.legendre-equation"}${(1-x^2)P_l''-2xP_l'+l(l+1)P_l=0}$求一次导，$\lambda=l(l+1)$、$v=P_l'$正好满足它，$\sqrt{1-x^2}\,P_l'$就是解。
 
 一般的$m$，设$y=(1-x^2)^{m/2}v$，$v$要满足（第 5 题）
 
@@ -78,7 +78,7 @@ $$
 **定理 1**　设$m$是非负整数，$\lambda$是实数。连带勒让德方程有在$x=\pm1$附近都有界、不恒为零的解，当且仅当$\lambda=l(l+1)$，$l=m,m+1,m+2,\dots$；这时这样的解都是$P_l^m$的非零常数倍。
 
 :::proof
-**证明思路**：$P_l^m$是解，上面已经得到，它有界；$m=0$就是[球坐标下的分离变量与勒让德多项式](lesson:math.pde.legendre-polynomials#thm-legendre-bounded)的定理 1。反过来，设$m\ge1$，照那里把偶次、奇次部分分开：设$v$是只含偶次或奇次项的幂级数（power series）$\sum a_kx^k$，递推公式（recurrence relation）是$a_{k+2}=\frac{(k+m)(k+m+1)-\lambda}{(k+1)(k+2)}a_k$，在$k$次截断就要$\lambda=l(l+1)$，$l=k+m\ge m$，得到的是$P_l^{(m)}$的倍数，两部分至多截断一个。不截断时，$k$很大以后$\frac{a_{k+2}}{a_k}$约是$\frac{k+2m}{k+2}$，和$(1-x^2)^{-m}$的系数增长得一样快，$x\to1$时$v$像$(1-x)^{-m}$，乘上$(1-x^2)^{m/2}$，$y$仍无界。第 5 题换一个办法，给出完整的证明。
+**证明思路**：$P_l^m$是解，上面已经得到，它有界；$m=0$就是[球坐标下的分离变量与勒让德多项式](lesson:math.pde.legendre-polynomials#thm-legendre-bounded)的定理 1。反过来，设$m\ge1$，照那里把偶次、奇次部分分开：设$v$是只含偶次或奇次项的幂级数（power series）$\sum a_kx^k$，递推公式（recurrence relation）是$a_{k+2}=\frac{(k+m)(k+m+1)-\lambda}{(k+1)(k+2)}a_k$，在$k$次截断就要$\lambda=l(l+1)$，$l=k+m\ge m$，得到的是$P_l^{(m)}$的倍数，两部分至多截断一个。不截断时，$k$很大以后$\frac{a_{k+2}}{a_k}$约是$\frac{k+2m}{k+2}$，和${(1-x^2)^{-m}}$的系数增长得一样快，$x\to1$时$v$像$(1-x)^{-m}$，乘上$(1-x^2)^{m/2}$，$y$仍无界。第 5 题换一个办法，给出完整的证明。
 :::
 
 ### 分离变量得到的解

@@ -112,7 +112,7 @@
 
       （2）$\varphi''$连续、分段光滑，在两端为$0$，奇延拓、再按周期$2L$延到整条直线上以后处处连续、分段光滑；$\beta_n$是它的傅里叶系数（余弦项的系数都是$0$），由定理 2 的证明，$\sum|\beta_n|$收敛。$\psi'$偶延拓以后，在$0$和$\pm L$两侧的值相同，也连续、分段光滑，$\alpha_n$是它的傅里叶系数，$\sum|\alpha_n|$收敛。于是$n^2|A_n|=\frac{L^2}{\pi^2}|\beta_n|$，$n^2|B_n|=\frac{n^2}{\omega_n}\cdot\frac L{n\pi}|\alpha_n|=\frac{L^2}{\pi^2c}|\alpha_n|$，两个级数都收敛。
 
-      （3）第$n$项是$(A_n\cos\omega_nt+B_n\sin\omega_nt)\sin kx$，它和它的一、二阶偏导数（包括对$x$、$t$各求一次的混合偏导数（mixed partial derivative））的绝对值，都不超过$|A_n|+|B_n|$乘$1$、$k$、$\omega_n$、$k^2$、$k\omega_n$、$\omega_n^2$中的一个，所以都不超过$Cn^2(|A_n|+|B_n|)$，$C$是只和$L$、$c$有关的常数。由（2）和魏尔斯特拉斯判别法，这几个级数在$0\le x\le L$、$t\in\R$上都一致收敛（uniform convergence）；一致收敛的连续函数的级数，和也连续（[一致收敛与极限交换](lesson:math.analysis.uniform-limit-theorems#thm-uniform-limit-continuous)的定理 1，两个自变量时同理）。
+      （3）第$n$项是$(A_n\cos\omega_nt+B_n\sin\omega_nt)\sin kx$，它和它的一、二阶偏导数（包括对$x$、$t$各求一次的混合偏导数（mixed partial derivative））的绝对值，都不超过${|A_n|+|B_n|}$乘$1$、$k$、$\omega_n$、$k^2$、$k\omega_n$、$\omega_n^2$中的一个，所以都不超过$Cn^2(|A_n|+|B_n|)$，$C$是只和$L$、$c$有关的常数。由（2）和魏尔斯特拉斯判别法，这几个级数在$0\le x\le L$、$t\in\R$上都一致收敛（uniform convergence）；一致收敛的连续函数的级数，和也连续（[一致收敛与极限交换](lesson:math.analysis.uniform-limit-theorems#thm-uniform-limit-continuous)的定理 1，两个自变量时同理）。
 
       各项的各阶偏导数都连续，所以固定$t$，可以对$x$用两次定理 3，$u_x$、$u_{xx}$等于逐项求导的级数；固定$x$，在任一有界区间上对$t$用两次，$u_t$、$u_{tt}$也一样，对$u_x$的级数再对$t$用一次得$u_{xt}$，所以$u$的二阶偏导数都连续。每一项都满足方程（$\omega_n^2=c^2k^2$），所以$u_{tt}=c^2u_{xx}$；每一项在$x=0$、$x=L$处为$0$，$u$也是。$u(x,0)=\sum A_n\sin kx$是$\varphi$奇延拓后的傅里叶级数，延拓后的函数连续（$\varphi$在两端为$0$）、分段光滑，由狄利克雷定理（[傅里叶级数的收敛](lesson:math.analysis.fourier-convergence#thm-dirichlet)），它就是$\varphi(x)$；$u_t(x,0)=\sum\omega_nB_n\sin kx=\psi(x)$同理。
   reference: |

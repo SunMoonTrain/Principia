@@ -223,7 +223,7 @@
       \dv{}\theta\bigl(\sin^m\theta\,\Theta_m\bigr)=(l+m)(l-m+1)\sin^m\theta\,\Theta_{m-1} ,
       $$
 
-      左边是$m\sin^{m-1}\theta\cos\theta\,\Theta_m+\sin^m\theta\,\Theta_m'$，除以$\sin^m\theta$就是第二个式子。$l=2$、$m=1$时$\Theta_1=3\sin\theta\cos\theta$，$\Theta_1'=3\cos2\theta$；第一个式子给出$3\cos^2\theta-3\sin^2\theta$，第二个给出$-3\cos^2\theta+6\cdot\frac{3\cos^2\theta-1}2=6\cos^2\theta-3$，都是$3\cos2\theta$。
+      左边是$m\sin^{m-1}\theta\cos\theta\,\Theta_m+\sin^m\theta\,\Theta_m'$，除以$\sin^m\theta$就是第二个式子。$l=2$、${m=1}$时$\Theta_1=3\sin\theta\cos\theta$，$\Theta_1'=3\cos2\theta$；第一个式子给出$3\cos^2\theta-3\sin^2\theta$，第二个给出$-3\cos^2\theta+6\cdot\frac{3\cos^2\theta-1}2=6\cos^2\theta-3$，都是$3\cos2\theta$。
   reference: |
     （1）$[(1-x^2)^mP_l^{(m)}]'=-(l+m)(l-m+1)(1-x^2)^{m-1}P_l^{(m-1)}$，分部积分，$N_m=(l+m)(l-m+1)N_{m-1}$，乘起来得$\frac2{2l+1}\frac{(l+m)!}{(l-m)!}$。
 

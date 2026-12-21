@@ -76,7 +76,7 @@
 - id: p4
   tier: medium
   statement: |
-    $\mu_1<\mu_2<\cdots$是$\tan\mu=-\frac\mu2$的全部正根，$\sin\mu_nx$（$n=1,2,\dots$）是$-y''=\lambda y$（$0<x<1$）、$y(0)=0$、$y'(1)+2y(1)=0$的全部:term[特征函数]{id="math.pde.eigenfunction"}（不计常数倍）。把$f(x)=x$按它们展开，用定理 3 的等式求$\sum_{n=1}^\infty\frac1{\mu_n^2(\mu_n^2+6)}$。
+    $\mu_1<\mu_2<\cdots$是$\tan\mu=-\frac\mu2$的全部正根，$\sin\mu_nx$（$n=1,2,\dots$）是$-y''=\lambda y$（$0<x<1$）、$y(0)=0$、$y'(1)+2y(1)=0$的全部:term[特征函数]{id="math.pde.eigenfunction"}（不计常数倍）。把${f(x)=x}$按它们展开，用定理 3 的等式求$\sum_{n=1}^\infty\frac1{\mu_n^2(\mu_n^2+6)}$。
   answer:
     type: number
     value: 1/54
@@ -122,9 +122,9 @@
 
       （3）设$m$是$\frac qw$在$[a,b]$上的最小值，$E(r_N,r_N)\ge m\|r_N\|_w^2$，由定理 3 右边趋于$0$。看等号时，把某个$(\lambda_j-\lambda_1)c_j^2\|y_j\|_w^2$（$j\ge2$）留在式子里。
     - |
-      （1）$p\,y_n'$有连续的导数，$z$连续、分段光滑，在每一段上分部积分再相加，分点处的项抵消，$\int_a^bp\,y_n'z'\,\dd x=\bigl[p\,y_n'z\bigr]_a^b-\int_a^b(p\,y_n')'z\,\dd x$。给定$y=0$的端$z=0$，给定$y'=0$的端$y_n'=0$，都没有端点项；散热的右端$p\,y_n'z=-h\,p\,y_nz$，左端$-p\,y_n'z=-h\,p\,y_nz$，正好和$E$里加上的项抵消。所以$E(y_n,z)=\int_a^b\bigl[-(p\,y_n')'+q\,y_n\bigr]z\,\dd x=\lambda_n\langle y_n,z\rangle_w$。
+      （1）$p\,y_n'$有连续的导数，$z$连续、分段光滑，在每一段上分部积分再相加，分点处的项抵消，$\int_a^bp\,y_n'z'\,\dd x=\bigl[p\,y_n'z\bigr]_a^b-\int_a^b(p\,y_n')'z\,\dd x$。给定$y=0$的端$z=0$，给定${y'=0}$的端$y_n'=0$，都没有端点项；散热的右端$p\,y_n'z=-h\,p\,y_nz$，左端$-p\,y_n'z=-h\,p\,y_nz$，正好和$E$里加上的项抵消。所以$E(y_n,z)=\int_a^b\bigl[-(p\,y_n')'+q\,y_n\bigr]z\,\dd x=\lambda_n\langle y_n,z\rangle_w$。
 
-      （2）记$S_N=\sum_{n=1}^Nc_ny_n$，$r_N=y-S_N$也连续、分段光滑、在给定$y=0$的端为零。$n\le N$时$\langle y_n,S_N\rangle_w=c_n\|y_n\|_w^2=\langle y_n,y\rangle_w$，所以$\langle y_n,r_N\rangle_w=0$。由（1），$E(S_N,r_N)=\sum_{n=1}^Nc_n\lambda_n\langle y_n,r_N\rangle_w=0$，$E(S_N,S_N)=\sum_{n=1}^Nc_n\lambda_n\langle y_n,S_N\rangle_w=\sum_{n=1}^N\lambda_nc_n^2\|y_n\|_w^2$。代进$E(y,y)=E(S_N,S_N)+2E(S_N,r_N)+E(r_N,r_N)$就是要证的。
+      （2）记$S_N=\sum_{n=1}^Nc_ny_n$，$r_N=y-S_N$也连续、分段光滑、在给定$y=0$的端为零。$n\le N$时$\langle y_n,S_N\rangle_w=c_n\|y_n\|_w^2=\langle y_n,y\rangle_w$，所以$\langle y_n,r_N\rangle_w=0$。由（1），$E(S_N,r_N)=\sum_{n=1}^Nc_n\lambda_n\langle y_n,r_N\rangle_w=0$，$E(S_N,S_N)=\sum_{n=1}^Nc_n\lambda_n\langle y_n,S_N\rangle_w=\sum_{n=1}^N\lambda_nc_n^2\|y_n\|_w^2$。代进${E(y,y)=E(S_N,S_N)+2E(S_N,r_N)+E(r_N,r_N)}$就是要证的。
 
       （3）$\frac qw$在$[a,b]$上连续，有最小值$m$；$p\,r_N'^2\ge0$，散热端加上的$h\,p\,r_N^2\ge0$，所以$E(r_N,r_N)\ge\int_a^bq\,r_N^2\,\dd x\ge m\|r_N\|_w^2$。又$\lambda_n\ge\lambda_1$，由（2），$E(y,y)\ge\lambda_1\sum_{n=1}^Nc_n^2\|y_n\|_w^2+m\|r_N\|_w^2$。令$N\to\infty$，由定理 3 右边趋于$\lambda_1\|y\|_w^2$，所以$E(y,y)\ge\lambda_1\|y\|_w^2$。
 
@@ -162,11 +162,11 @@
     - |
       （1）方程两边除以$w$，$F=\frac{-(p\,y')'+q\,y}w=\lambda y+f$。由斯图姆-刘维尔问题一节的定理 1，$\langle F,y_n\rangle_w=\lambda_n\langle y,y_n\rangle_w=\lambda_nc_n\|y_n\|_w^2$；另一方面它等于$(\lambda c_n+f_n)\|y_n\|_w^2$。所以$(\lambda_n-\lambda)c_n=f_n$。$\lambda$不是特征值时$c_n=\frac{f_n}{\lambda_n-\lambda}$由$f$定出；两个解之差连续、和每个$y_n$都按权$w$正交，由完备恒为零，解至多有一个。
 
-      （2）$n=k$时左边是零，所以$f_k=0$，即$\langle f,y_k\rangle_w=0$。两个解之差满足$-(p\,y')'+q\,y=\lambda_kw\,y$和两端的条件，由定理 1 是$y_k$的常数倍；反过来，一个解加上$y_k$的常数倍还是解。所以有解就有无穷多个，彼此差$y_k$的常数倍。
+      （2）$n=k$时左边是零，所以$f_k=0$，即$\langle f,y_k\rangle_w=0$。两个解之差满足${-(p\,y')'+q\,y=\lambda_kw\,y}$和两端的条件，由定理 1 是$y_k$的常数倍；反过来，一个解加上$y_k$的常数倍还是解。所以有解就有无穷多个，彼此差$y_k$的常数倍。
 
-      （3）这里$\lambda=1=\lambda_1$，$y_1=\sin x$。$f=1$时$\int_0^\pi\sin x\,\dd x=2\ne0$，没有解。$f=\cos x$时条件满足，试$y=Ax\sin x$：$-y''-y=-2A\cos x$，取$A=-\frac12$，它在两端为零，是一个解。全部的解是$-\frac12x\sin x+C\sin x$，$C$是任意常数。
+      （3）这里$\lambda=1=\lambda_1$，$y_1=\sin x$。$f=1$时$\int_0^\pi\sin x\,\dd x=2\ne0$，没有解。${f=\cos x}$时条件满足，试$y=Ax\sin x$：$-y''-y=-2A\cos x$，取$A=-\frac12$，它在两端为零，是一个解。全部的解是$-\frac12x\sin x+C\sin x$，$C$是任意常数。
 
-      （4）代入得$-\omega^2X\cos\omega t=(X''+f)\cos\omega t$，即$-X''=\omega^2X+f$、$X(0)=X(\pi)=0$，就是$\lambda=\omega^2$的这个问题。$\omega=1$、$f=1$时没有解。形式上设$u=\sum_{n=1}^\infty a_n(t)\sin nx$，$n=1$的系数满足$a_1''+a_1=f_1\cos t$，$f_1=\frac2\pi\int_0^\pi\sin x\,\dd x=\frac4\pi$；$a_1=\frac{f_1}2t\sin t$满足它，别的解只差$\cos t$、$\sin t$的组合，所以不论怎样开始，时间长了振幅都越来越大、没有上限，这就是共振（resonance，见[待定系数法](lesson:math.ode.undetermined-coefficients)）。$f=\cos x$时$f_1=0$，外力和$\sin x$正交，推不动这个形状，频率对上了也不共振。
+      （4）代入得$-\omega^2X\cos\omega t=(X''+f)\cos\omega t$，即$-X''=\omega^2X+f$、$X(0)=X(\pi)=0$，就是$\lambda=\omega^2$的这个问题。$\omega=1$、$f=1$时没有解。形式上设$u=\sum_{n=1}^\infty a_n(t)\sin nx$，$n=1$的系数满足$a_1''+a_1=f_1\cos t$，$f_1=\frac2\pi\int_0^\pi\sin x\,\dd x=\frac4\pi$；$a_1=\frac{f_1}2t\sin t$满足它，别的解只差$\cos t$、$\sin t$的组合，所以不论怎样开始，时间长了振幅都越来越大、没有上限，这就是共振（resonance，见[待定系数法](lesson:math.ode.undetermined-coefficients)）。${f=\cos x}$时$f_1=0$，外力和$\sin x$正交，推不动这个形状，频率对上了也不共振。
   reference: |
     （1）$F=\lambda y+f$，$\langle F,y_n\rangle_w=\lambda_nc_n\|y_n\|_w^2=(\lambda c_n+f_n)\|y_n\|_w^2$，得$(\lambda_n-\lambda)c_n=f_n$；两解之差系数全为零，由完备为零。
 
@@ -221,7 +221,7 @@
 
     （2）这和定理 4 的后半句矛盾吗？用「和近似的$y_1$正交的试探函数」估计$\lambda_2$，有什么风险？
 
-    （3）设$\varphi_1$、$\varphi_2$是两个线性无关的试探函数，都满足两端的条件、二阶导数连续。为什么$a\varphi_1+b\varphi_2$（$a$、$b$不全为零）里$R$的最大值一定不小于$\lambda_2$？取$\varphi_1=x(\pi-x)$、$\varphi_2=x(\pi-x)(\pi-2x)$试一试。
+    （3）设$\varphi_1$、$\varphi_2$是两个线性无关的试探函数，都满足两端的条件、二阶导数连续。为什么$a\varphi_1+b\varphi_2$（$a$、$b$不全为零）里$R$的最大值一定不小于$\lambda_2$？取$\varphi_1=x(\pi-x)$、${\varphi_2=x(\pi-x)(\pi-2x)}$试一试。
 
     （4）推广：不知道$y_1,\dots,y_{k-1}$时，怎样得到$\lambda_k$可靠的上界？试探函数怎样取，上界正好是$\lambda_k$？
   hints:

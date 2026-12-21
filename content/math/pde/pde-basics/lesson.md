@@ -29,7 +29,7 @@ status: reviewed
 ::anchor{id="def-solution"}
 设$u$在某个范围里有方程中出现的各个偏导数，代进方程后在这个范围里处处成立，就说$u$是方程在这个范围里的解（solution）。
 
-为什么这样定义：和常微分方程一样，要说清解在哪里成立。边界情况：[偏导数](lesson:math.vector-calculus.partial-derivatives)例 2 的$\ln(x^2+y^2)$满足$u_{xx}+u_{yy}=0$，可它在原点没有定义，只是去掉原点的平面上的解。
+为什么这样定义：和常微分方程一样，要说清解在哪里成立。边界情况：[偏导数](lesson:math.vector-calculus.partial-derivatives)例 2 的${\ln(x^2+y^2)}$满足$u_{xx}+u_{yy}=0$，可它在原点没有定义，只是去掉原点的平面上的解。
 
 ### 线性与叠加原理
 
@@ -62,7 +62,7 @@ $e^{-t}\sin x$、$e^{-4t}\sin2x$都满足$u_t=u_{xx}$，它们的和、常数倍
 
 ### 定解条件
 
-$u_{tt}=c^2u_{xx}$的解有无穷多个：$F$、$G$二阶可导（twice differentiable）时，$F(x-ct)+G(x+ct)$都是解（[偏导数](lesson:math.vector-calculus.partial-derivatives)第 5 题）；反过来，整个$(x,t)$平面上二阶偏导数连续的解都是这种形式，见[一维波动方程与达朗贝尔公式](lesson:math.pde.wave-dalembert)。要挑出弦的一种运动，得知道开始时的形状$u(x,0)=\varphi(x)$和速度$u_t(x,0)=\psi(x)$；弦长为$L$、两端固定时，还要$u(0,t)=u(L,t)=0$。
+$u_{tt}=c^2u_{xx}$的解有无穷多个：$F$、$G$二阶可导（twice differentiable）时，${F(x-ct)+G(x+ct)}$都是解（[偏导数](lesson:math.vector-calculus.partial-derivatives)第 5 题）；反过来，整个$(x,t)$平面上二阶偏导数连续的解都是这种形式，见[一维波动方程与达朗贝尔公式](lesson:math.pde.wave-dalembert)。要挑出弦的一种运动，得知道开始时的形状$u(x,0)=\varphi(x)$和速度$u_t(x,0)=\psi(x)$；弦长为$L$、两端固定时，还要$u(0,t)=u(L,t)=0$。
 
 ::anchor{id="def-ivp-bvp"}
 给出$t=0$时$u$的值（方程对$t$是二阶时再给$u_t$的值），叫作初始条件（initial condition）；在自变量取值范围的边界上给出$u$或它的导数要满足的条件，叫作边界条件（boundary condition）；两者统称定解条件（auxiliary conditions）。只给初始条件、求以后的解，叫作:term[初值问题]{id="math.pde.initial-value-problem"}（initial value problem），也叫柯西问题（Cauchy problem）；只给边界条件、求范围里的解，叫作:term[边值问题]{id="math.pde.boundary-value-problem"}（boundary value problem）。

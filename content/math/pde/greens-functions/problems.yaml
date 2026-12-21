@@ -194,11 +194,11 @@
     - |
       （1）$\oint_{\partial V}\pdv v{n'}\,\dd a'=0$，$-\oint_{\partial V}\pdv\Phi{n'}\,\dd a'=1$。（2）取$\pdv G{n'}=-\frac1{|\partial V|}$（$|\partial V|$是面积），或者$\Delta'v=\frac1{|V|}$（$|V|$是体积）、$\pdv G{n'}=0$；照定理 3 的证明，对$u$、$v$用格林第二恒等式。（3）$z'$换成$-z'$，$\Phi(\vb r-\vb r')+\Phi(\vb r-\vb r'^*)$不变。
     - |
-      （1）$v$在$V$里调和，由:term[格林第一恒等式]{id="math.pde.greens-identities"}（Green's first identity，取$1$和$v$），$\oint_{\partial V}\pdv v{n'}\,\dd a'=\iiint_V\Delta'v\,\dd V'=0$。$\Phi$在挖掉$B_\varepsilon(\vb r)$以后调和，穿出$\partial V$的总量等于穿出小球面的总量，$-\oint_{\partial V}\pdv\Phi{n'}\,\dd a'=\frac1{4\pi\varepsilon^2}\cdot4\pi\varepsilon^2=1$。所以$\oint_{\partial V}\pdv G{n'}\,\dd a'=-1$，和$\pdv G{n'}=0$矛盾。
+      （1）$v$在$V$里调和，由:term[格林第一恒等式]{id="math.pde.greens-identities"}（Green's first identity，取$1$和$v$），$\oint_{\partial V}\pdv v{n'}\,\dd a'=\iiint_V\Delta'v\,\dd V'=0$。$\Phi$在挖掉$B_\varepsilon(\vb r)$以后调和，穿出$\partial V$的总量等于穿出小球面的总量，$-\oint_{\partial V}\pdv\Phi{n'}\,\dd a'=\frac1{4\pi\varepsilon^2}\cdot4\pi\varepsilon^2=1$。所以$\oint_{\partial V}\pdv G{n'}\,\dd a'=-1$，和${\pdv G{n'}=0}$矛盾。
 
       意思是：$V$里有一个热源不停地发热，表面却绝热（insulated），热没有出路，温度只会一直升，没有不随时间变的解。[格林恒等式](lesson:math.pde.greens-identities#thm-neumann)定理 4（1）说的也是这件事。
 
-      （2）改法一：让热从表面均匀流出，$\pdv G{n'}=-\frac1{|\partial V|}$，总量正好是$-1$。改法二：给整个$V$加上均匀的负热源，$-\Delta'G=\delta^3(\vb r'-\vb r)-\frac1{|V|}$，即$\Delta'v=\frac1{|V|}$，边界上仍要$\pdv G{n'}=0$。
+      （2）改法一：让热从表面均匀流出，$\pdv G{n'}=-\frac1{|\partial V|}$，总量正好是$-1$。改法二：给整个$V$加上均匀的负热源，$-\Delta'G=\delta^3(\vb r'-\vb r)-\frac1{|V|}$，即$\Delta'v=\frac1{|V|}$，边界上仍要${\pdv G{n'}=0}$。
 
       设$u$的二阶偏导数连同边界连续。对$u$、$v$用格林第二恒等式，加到定理 2 上，$-\Delta u=f$，$\pdv un=h$，得
 
