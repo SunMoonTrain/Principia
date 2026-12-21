@@ -52,7 +52,7 @@ status: reviewed
 ::anchor{id="thm-numerical-aperture"}
 定理（光纤的数值孔径）：纤芯和包层的折射率分别为$n_1$、$n_2$（$n_1>n_2$），端面外是空气时，$\mathrm{NA}=\sin\theta_{\max}=\sqrt{n_1^2-n_2^2}$。
 
-证明思路：光以$\theta$射到端面上，折射角$\theta'$满足$\sin\theta=n_1\sin\theta'$。纤芯里的光线射到纤芯和包层的界面上时，入射角是$90^\circ-\theta'$，它要不小于临界角，即$\cos\theta'\ge\frac{n_2}{n_1}$，也就是$n_1\sin\theta'\le\sqrt{n_1^2-n_2^2}$（第 5 题）。
+证明思路：光以$\theta$射到端面上，折射角$\theta'$满足$\sin\theta=n_1\sin\theta'$。纤芯里的光线射到纤芯和包层的界面上时，入射角是$90^\circ-\theta'$，它要不小于临界角，即$\cos\theta'\ge\frac{n_2}{n_1}$，也就是${n_1\sin\theta'\le\sqrt{n_1^2-n_2^2}}$（第 5 题）。
 
 光纤弯曲时，光线射到界面上的角度会变；只要弯得不太急，入射角仍然大于临界角，光就照样传下去（第 8 题）。不同角度的光线在纤芯里走的路程不同，同时射进去的光，到达另一端的时间有先有后，短的光脉冲会被拉长（第 6 题）。更细致地看，光是波，纤芯里只有某些特定的场的分布能稳定地传下去，每一种这样的分布是一个模（mode），和电磁学里金属管中的模是一回事（见[波导](lesson:physics.electromagnetism.waveguides)）。纤芯细到只有几个波长时，只剩一个模能传播，就是单模光纤（single-mode fiber），没有不同路程带来的时间差；例如康宁公司的 SMF-28 光纤，纤芯直径$8.2\,\mu\mathrm m$，包层直径$125\,\mu\mathrm m$，数值孔径$0.14$。
 

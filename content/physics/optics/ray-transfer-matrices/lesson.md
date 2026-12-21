@@ -111,7 +111,7 @@ sliders:
 
 ### 例 1　两块分开的薄透镜
 
-:term[焦距]{id="physics.optics.focal-length"}为$f_1$、$f_2$的两块:term[薄透镜]{id="physics.optics.thin-lens"}相距$d$。（1）求系统矩阵和:term[等效焦距]{id="physics.optics.effective-focal-length"}。（2）$f_1=f_2=20\,\mathrm{cm}$、$d=10\,\mathrm{cm}$时，等效焦距是多少？:term[像方焦点]{id="physics.optics.focal-point"}在第二块透镜后多远？
+:term[焦距]{id="physics.optics.focal-length"}为$f_1$、$f_2$的两块:term[薄透镜]{id="physics.optics.thin-lens"}相距$d$。（1）求系统矩阵和:term[等效焦距]{id="physics.optics.effective-focal-length"}。（2）$f_1=f_2=20\,\mathrm{cm}$、${d=10\,\mathrm{cm}}$时，等效焦距是多少？:term[像方焦点]{id="physics.optics.focal-point"}在第二块透镜后多远？
 
 **为什么想到这么做**：光先穿过第一块透镜，再走$d$，最后穿过第二块透镜，系统矩阵按相反的次序相乘；等效焦距读$C$，:term[焦点]{id="physics.optics.focal-point"}的位置读$-\frac AC$。
 

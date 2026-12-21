@@ -43,7 +43,7 @@ status: reviewed
 :term[自然光]{id="physics.optics.natural-light"}（natural light）里 s 偏振和 p 偏振各占一半。以:term[布儒斯特角]{id="physics.optics.brewster-angle"}入射时，反射光里只剩 s 偏振，是电场垂直于入射面的线偏振光；透射光里 p 偏振全部透过，s 偏振少了反射掉的那部分，是:term[部分偏振光]{id="physics.optics.partially-polarized-light"}（partially polarized light）。别的入射角下，反射光里 s 偏振多、p 偏振少，也是部分偏振光。
 
 ::anchor{id="def-degree"}
-用:term[偏振片]{id="physics.optics.polarizer"}（polarizer）检查一束光，转动时透过的光强最大为$I_{\max}$、最小为$I_{\min}$，$P=\frac{I_{\max}-I_{\min}}{I_{\max}+I_{\min}}$叫作这束光的:term[偏振度]{id="physics.optics.degree-of-polarization"}（degree of polarization）。
+用:term[偏振片]{id="physics.optics.polarizer"}（polarizer）检查一束光，转动时透过的光强最大为$I_{\max}$、最小为$I_{\min}$，${P=\frac{I_{\max}-I_{\min}}{I_{\max}+I_{\min}}}$叫作这束光的:term[偏振度]{id="physics.optics.degree-of-polarization"}（degree of polarization）。
 
 为什么这样定义：部分偏振光是自然光和偏振光混合而成的，自然光不管偏振片怎样转都透过一半，只有偏振光的部分让光强起伏，$I_{\max}-I_{\min}$正是偏振光那部分的光强，分母是总光强，$P$就是偏振光所占的比例。它和总光强的大小无关，只说明偏振的程度。边界情况：自然光$P=0$，线偏振光$P=1$；反过来，:term[圆偏振]{id="physics.optics.circular-polarization"}（circular polarization）光转动偏振片时光强也不变，$P$按这个式子算出来是$0$，所以这个式子只适用于自然光和线偏振光混合的情形。
 

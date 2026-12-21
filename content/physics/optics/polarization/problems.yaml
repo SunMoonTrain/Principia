@@ -81,7 +81,7 @@
     - |
       最大、最小值是$\frac52\pm\frac{\sqrt{13}}2$，比值$\frac{5+\sqrt{13}}{5-\sqrt{13}}\approx6.17$。
   solution: |
-    记$\varphi=\omega t-kz$。$\overline{E_\theta^2}=A^2\Bigl[\frac12\cos^2\theta+2\sin^2\theta+4\sin\theta\cos\theta\cdot\frac14\Bigr]$，即正比于$\cos^2\theta+4\sin^2\theta+\sin2\theta=\frac52-\frac32\cos2\theta+\sin2\theta$。后两项合起来是振幅为$\sqrt{\frac94+1}=\frac{\sqrt{13}}2$的正弦函数，所以最大值是$\frac{5+\sqrt{13}}2$，最小值是$\frac{5-\sqrt{13}}2$，比值$\frac{5+\sqrt{13}}{5-\sqrt{13}}\approx6.17$。最小值不为零：这是一束椭圆偏振光，长轴不沿坐标轴，所以光强最大的方向不在$\theta=90^\circ$，而在$\tan2\theta=-\frac23$、$\theta\approx73.2^\circ$处。
+    记$\varphi=\omega t-kz$。$\overline{E_\theta^2}=A^2\Bigl[\frac12\cos^2\theta+2\sin^2\theta+4\sin\theta\cos\theta\cdot\frac14\Bigr]$，即正比于$\cos^2\theta+4\sin^2\theta+\sin2\theta=\frac52-\frac32\cos2\theta+\sin2\theta$。后两项合起来是振幅为${\sqrt{\frac94+1}=\frac{\sqrt{13}}2}$的正弦函数，所以最大值是$\frac{5+\sqrt{13}}2$，最小值是$\frac{5-\sqrt{13}}2$，比值$\frac{5+\sqrt{13}}{5-\sqrt{13}}\approx6.17$。最小值不为零：这是一束椭圆偏振光，长轴不沿坐标轴，所以光强最大的方向不在$\theta=90^\circ$，而在$\tan2\theta=-\frac23$、$\theta\approx73.2^\circ$处。
 
 - id: p5
   tier: hard
@@ -93,7 +93,7 @@
     - |
       把$\cos(\varphi-\delta)$展开，用$\frac{E_x}{A_x}=\cos\varphi$解出$\sin\varphi$，再用$\sin^2\varphi+\cos^2\varphi=1$。
     - |
-      形如$ax^2+2bxy+cy^2=1$的曲线，$a>0$且$ac-b^2>0$时是椭圆；转向看$E_x\dot E_y-E_y\dot E_x$的正负。
+      形如$ax^2+2bxy+cy^2=1$的曲线，$a>0$且$ac-b^2>0$时是椭圆；转向看${E_x\dot E_y-E_y\dot E_x}$的正负。
     - |
       $E_x\dot E_y-E_y\dot E_x=\omega A_xA_y\sin\delta$；把坐标轴转过$\psi$，让交叉项的系数为零。
   reference: |

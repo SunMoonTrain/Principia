@@ -67,7 +67,7 @@
     - |
       $L=\frac{a^2}{2\lambda}=\frac{(1.20\times10^{-3})^2}{2\times600\times10^{-9}}\,\mathrm m=1.20\,\mathrm m$。
   solution: |
-    中心暗要求$N=\frac{a^2}{\lambda L}$是偶数，$L=\frac{a^2}{N\lambda}$随$N$增大而减小。$N=2$时最远，$L=\frac{1.44\times10^{-6}}{1.20\times10^{-6}}\,\mathrm m=1.20\,\mathrm m$。再远，孔里的半波带不到两个，中心不再全暗；$L=2.40\,\mathrm m$（$N=1$）处是最远的亮点，比它更远，中心的光强一路减小。
+    中心暗要求$N=\frac{a^2}{\lambda L}$是偶数，$L=\frac{a^2}{N\lambda}$随$N$增大而减小。$N=2$时最远，$L=\frac{1.44\times10^{-6}}{1.20\times10^{-6}}\,\mathrm m=1.20\,\mathrm m$。再远，孔里的半波带不到两个，中心不再全暗；${L=2.40\,\mathrm m}$（$N=1$）处是最远的亮点，比它更远，中心的光强一路减小。
 
 - id: p4
   tier: medium
