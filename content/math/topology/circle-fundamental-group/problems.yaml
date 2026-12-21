@@ -1,0 +1,246 @@
+- id: p1
+  tier: easy
+  statement: |
+    $S^1$里的:term[环路]{id="math.topology.loop"}（loop）
+
+    $$
+    \gamma(s)=\bigl(\cos2\pi f(s),\ \sin2\pi f(s)\bigr),\qquad f(s)=2\sin\pi s-3s,\quad 0\le s\le1.
+    $$
+
+    它的:term[绕数]{id="math.topology.winding-number"}（winding number）是多少？
+  answer:
+    type: number
+    value: -3
+    exact: true
+  hints:
+    - |
+      先找$\gamma$的一个:term[提升]{id="math.topology.lift"}（lift）。$\gamma(s)$和$p(f(s))$是什么关系？
+    - |
+      $f$连续，并且${p\circ f=\gamma}$。所以$f$本身就是$\gamma$的一个提升。绕数是提升的终点减起点，和取哪个提升无关。
+    - |
+      ${f(0)=0}$，${f(1)=2\sin\pi-3=-3}$，所以绕数是$-3$。
+
+      $f$先增到约$0.73$，再一路减到$-3$。白话：$\gamma$先逆时针转了不到一圈，再顺时针转回来，净顺时针转了三圈。
+  solution: |
+    $f$连续，并且${p\circ f=\gamma}$。所以$f$是提升，绕数是${f(1)-f(0)=-3}$。$\gamma$先逆时针转了不到一圈，净顺时针转了三圈。
+
+- id: p2
+  tier: easy
+  statement: |
+    下面哪些${\R^2\setminus\{0\}}$里的:term[环路]{id="math.topology.loop"}绕原点的:term[绕数]{id="math.topology.winding-number"}是$0$？各项里的$s$都从$0$走到$1$。
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        ${\omega_2\cdot\bar\omega_1}$：先沿$\omega_2$走，再沿$\omega_1$的:term[逆道路]{id="math.topology.reverse-path"}（reverse path）走
+      - |
+        正方形${[1,3]\times[1,3]}$的边，从左下角出发，逆时针匀速走一圈
+      - |
+        ${s\mapsto(2+\cos6\pi s)(\cos2\pi s,\ \sin2\pi s)}$
+      - |
+        ${s\mapsto(\cos2\pi s,\ -\sin2\pi s)}$
+      - |
+        ${s\mapsto(2+\cos2\pi s,\ \sin4\pi s)}$
+    value: [2, 5]
+  hints:
+    - |
+      绕原点的绕数看方向$\frac\gamma{|\gamma|}$。方向能直接写成$p(\cdots)$的，提升就能直接写出来。方向一直落在去掉一点的开弧里的，想一想[覆叠空间与道路提升](lesson:math.topology.covering-spaces)第 8 题（1）。
+    - |
+      选项 C 的方向就是$\omega_1$。选项 D 是$p(-s)$。选项 A 是两条环路的乘积，证圆周的基本群时，乘积的绕数怎样由两段得出？选项 B、E 里每一点的横坐标都至少是$1$。
+    - |
+      选项 A：它在单位圆上，方向就是它自己。${\bar\omega_1(s)=p(1-s)}$，提升是${1-s}$，绕数是$-1$。证圆周的基本群时证过，乘积的绕数是两段的绕数之和，所以它的绕数是${2+(-1)=1}$，不是$0$。
+
+      选项 C：${2+\cos6\pi s>0}$，方向就是$\omega_1$，绕数是$1$。选项 D 是$p(-s)$，提升是$-s$，绕数是$-1$。
+
+      选项 B、E：横坐标至少是$1$，方向的横坐标是正数，方向一直在${U=S^1\setminus\{(-1,0)\}}$里。照[覆叠空间与道路提升](lesson:math.topology.covering-spaces)第 8 题（1），那一节的$g_0$和方向的复合就是一个提升。方向首尾相同，提升首尾也相同，绕数是$0$。选 B、E。
+  solution: |
+    选项 B、E 的点横坐标都至少是$1$，方向落在去掉$(-1,0)$的开弧里，绕数是$0$。选项 A 的绕数是两段之和${2+(-1)=1}$。选项 C、D 的方向分别是$\omega_1$、$p(-s)$，绕数不是$0$。选 B、E。
+
+- id: p3
+  tier: medium
+  statement: |
+    一只钟走得不准，两根指针都连续地走，忽快忽慢。只知道从 0 点到 12 点，时针顺时针净转了一圈，分针顺时针净转了 12 圈。0 点和 12 点时两针都指着 12。
+
+    钟面上的方向看成$S^1$的点，取 12 点方向为$(1,0)$、3 点方向为$(0,1)$。这样取，顺时针转在$S^1$上就是逆时针。这 12 小时里两针至少重合几次？0 点那次算，12 点那次不算。
+  answer:
+    type: number
+    value: 11
+    exact: true
+  hints:
+    - |
+      时针、分针的方向是$S^1$里的道路，它们各有:term[提升]{id="math.topology.lift"}（lift），就是从 0 点起累计转过的圈数。两针重合，用两个提升怎样说？
+    - |
+      时间按比例压成$[0,1]$就能用道路提升，下面仍按小时记。设两针方向从$0$出发的提升是$a(t)$、$b(t)$。由:term[绕数]{id="math.topology.winding-number"}（winding number），${a(12)=1}$，${b(12)=12}$。两针重合，当且仅当${b(t)-a(t)}$是整数。
+    - |
+      两针重合，就是${p(a(t))=p(b(t))}$，也就是${b(t)-a(t)\in\Z}$。$b-a$连续，从$0$变到$11$。由介值定理，对${k=0,1,\dots,10}$，都有${t_k\in[0,12)}$使${b(t_k)-a(t_k)=k}$。$k$不同，时刻也不同，所以至少重合$11$次。
+
+      走得准的钟，${b(t)-a(t)=\frac{11t}{12}}$。它在$[0,12)$里是整数的时刻只有${t=\frac{12k}{11}}$，${k=0,1,\dots,10}$。所以这只钟正好重合$11$次，至少重合的次数就是$11$。白话：分针只比时针多转$11$圈，每多转一圈追上一次，不是$12$次。
+  solution: |
+    设两针方向的提升是$a$、$b$，两针重合当且仅当${b-a}$是整数。由绕数，${b-a}$连续地从$0$变到$11$。由介值定理，它经过$0$到$10$的每个整数，所以至少重合$11$次。走得准的钟正好$11$次。
+
+- id: p4
+  tier: medium
+  statement: |
+    天气图上两个高压、两个低压交错排开时，中间常有一块鞍形的气压场。设想一个理想化的模型：取适当的单位，气压是${P(x,y)=\cos x-\cos y}$加一个常数。原点附近，沿$x$轴往两边气压降低，沿$y$轴往两边气压升高。
+
+    气压的梯度（gradient）是${v(x,y)=(-\sin x,\ \sin y)}$，它在原点为$0$。从$(1,0)$起沿单位圆逆时针走一圈，梯度的方向$\frac v{|v|}$组成$S^1$里的一条环路。它的绕数是多少？
+  answer:
+    type: number
+    value: -1
+    exact: true
+  hints:
+    - |
+      把$v$换成一个好算的向量场（vector field），两者之间用:term[直线同伦]{id="math.topology.straight-line-homotopy"}（straight-line homotopy），验出途中不经过原点。
+    - |
+      单位圆上${|x|\le1}$、${|y|\le1}$。所以$-\sin x$和$-x$同号或同为$0$。$\sin y$和$y$也是这样。拿$v$和${u(x,y)=(-x,y)}$比。
+    - |
+      记${(x,y)=\omega_1(s)}$，令${H(s,t)=(1-t)\,v(x,y)+t\,u(x,y)}$。第一个分量的两项同号或同为$0$，只在${x=0}$时为$0$。第二个分量只在${y=0}$时为$0$。单位圆上没有两者都是$0$的点，所以$H$不经过原点。
+
+      取$\R^2$当凸集用[直线同伦](lesson:math.topology.homotopy#thm-straight-line)的定理，$H$是到$\R^2$的连续映射，每一时刻都是环路。由[平面里绕数不变的定理](lesson:math.topology.circle-fundamental-group#thm-winding-plane)，两个环路绕原点的绕数相同。
+
+      沿单位圆，${u(\omega_1(s))=p(\frac12-s)}$，提升是${\frac12-s}$，绕数是$-1$。白话：绕着鞍点（saddle point）逆时针走一圈，梯度的方向顺时针转了一圈。
+  solution: |
+    单位圆上$v$和${u=(-x,y)}$的两个分量分别同号或同为$0$，直线同伦途中不经过原点，所以两者绕数相同。$u$沿单位圆是$p(\frac12-s)$，绕数是$-1$。
+
+- id: p5
+  tier: hard
+  statement: |
+    设$\gamma_0$、$\gamma_1$是平面里的两条:term[环路]{id="math.topology.loop"}，$\gamma_0$不经过原点。每个$s$都满足${|\gamma_1(s)-\gamma_0(s)|<|\gamma_0(s)|}$。证明$\gamma_1$也不经过原点，并且两者绕原点的:term[绕数]{id="math.topology.winding-number"}相同。
+  hints:
+    - |
+      用直线同伦把$\gamma_0$变到$\gamma_1$，验出途中不经过原点。
+    - |
+      记${H(s,t)=(1-t)\gamma_0(s)+t\gamma_1(s)}$，则${H(s,t)-\gamma_0(s)=t\bigl(\gamma_1(s)-\gamma_0(s)\bigr)}$。
+    - |
+      对${0\le t\le1}$，
+
+      $$
+      |H(s,t)-\gamma_0(s)|=t\,|\gamma_1(s)-\gamma_0(s)|<|\gamma_0(s)|.
+      $$
+
+      假如${H(s,t)=0}$，左边就是$|\gamma_0(s)|$，矛盾。所以$H$不经过原点，${t=1}$时就是说$\gamma_1$不经过原点。
+
+      取$\R^2$当凸集，由[直线同伦](lesson:math.topology.homotopy#thm-straight-line)的定理，$H$是到$\R^2$的连续映射。$\gamma_0$、$\gamma_1$都首尾相同，所以每一时刻都是环路。由[平面里绕数不变的定理](lesson:math.topology.circle-fundamental-group#thm-winding-plane)，两者绕原点的绕数相同。
+
+      白话：$\gamma_1$离$\gamma_0$总比$\gamma_0$离原点近，就不会多绕或少绕一圈。复分析的:term[儒歇定理]{id="math.complex-analysis.rouche-theorem"}（Rouché's theorem，见[儒歇定理](lesson:math.complex-analysis.rouche-theorem#thm-rouche)）用的是同一个想法，这里只当旁白。
+  reference: |
+    $H=(1-t)\gamma_0+t\gamma_1$，$|H-\gamma_0|=t|\gamma_1-\gamma_0|<|\gamma_0|$，故$H\ne0$（$t=1$得$\gamma_1\ne0$）。直线同伦在$\R^2$中连续，像避开原点；每一时刻是环路，由平面的绕数同伦不变性，两者绕数相等。常见漏洞：只引凸集里的直线同伦而不验不过原点；忘了说每一时刻都是环路。
+
+- id: p6
+  tier: hard
+  statement: |
+    高斯（Carl Friedrich Gauss）1799 年的博士论文给出了:term[代数基本定理]{id="math.complex-analysis.fundamental-theorem-of-algebra"}（fundamental theorem of algebra）的一个证明。下面用绕数证它。把$\R^2$看成复平面，复数相乘时模相乘、辐角相加。
+
+    设${f(z)=z^n+a_{n-1}z^{n-1}+\dots+a_1z+a_0}$，${n\ge1}$，系数都是复数。假如$f$没有零点。
+
+    （1）记${R=1+|a_0|+\dots+|a_{n-1}|}$。证明环路${s\mapsto f\bigl(R\,p(s)\bigr)}$绕原点的:term[绕数]{id="math.topology.winding-number"}是$n$。可以用第 5 题。
+
+    （2）用${H(s,t)=f\bigl(tR\,p(s)\bigr)}$推出矛盾。
+  hints:
+    - |
+      （1）在圆${|z|=R}$上比较$f(z)$和$z^n$。（2）${t=0}$时这条环路是什么？
+    - |
+      （1）${|z|=R}$时，${|f(z)-z^n|\le|a_{n-1}|R^{n-1}+\dots+|a_0|}$。$R\ge1$，所以右边不超过${(R-1)R^{n-1}}$。$\bigl(R\,p(s)\bigr)^n$是${R^n\,p(ns)}$。
+
+      （2）$H$在${t=0}$时是常值环路，在${t=1}$时是（1）的环路。
+    - |
+      （1）设${|z|=R}$。${R\ge1}$，所以${k\le n-1}$时${R^k\le R^{n-1}}$。于是
+
+      $$
+      |f(z)-z^n|\le\bigl(|a_{n-1}|+\dots+|a_0|\bigr)R^{n-1}=(R-1)R^{n-1}<R^n=|z^n|.
+      $$
+
+      记${\gamma_0(s)=\bigl(R\,p(s)\bigr)^n}$，${\gamma_1(s)=f\bigl(R\,p(s)\bigr)}$，两者都是环路。由模相乘、辐角相加，${\gamma_0(s)=R^n\,p(ns)}$，不经过原点，方向是$\omega_n$，绕数是$n$。上面的不等式就是第 5 题的条件，所以$\gamma_1$绕原点的绕数也是$n$。
+
+      （2）$f(z)$的两个坐标都是$z$的两个坐标的多项式。由[四则运算的定理](lesson:math.topology.product-topology#thm-arithmetic)，$f$连续，所以$H$连续。$f$没有零点，所以$H$不取原点。${p(0)=p(1)}$，每一时刻都是环路。
+
+      ${t=0}$时，环路处处是${f(0)=a_0}$，绕数是$0$。${t=1}$时是（1）的环路，绕数是$n$。由[平面里绕数不变的定理](lesson:math.topology.circle-fundamental-group#thm-winding-plane)，${n=0}$，和${n\ge1}$矛盾。所以$f$有零点。
+
+      白话：大圆的像绕原点$n$圈，圆缩成一点时像绕$0$圈，中途总有一刻碰到原点。复分析里用刘维尔定理（Liouville's theorem）证过[代数基本定理](lesson:math.complex-analysis.liouville#thm-fundamental-algebra)，这里换了一条路。
+  reference: |
+    （1）$|z|=R=1+\sum|a_k|\ge1$时$|f(z)-z^n|\le(R-1)R^{n-1}<R^n$；$\gamma_0=R^np(ns)$的绕数是$n$，由第 5 题$f(Rp(s))$的绕数也是$n$。
+
+    （2）$H(s,t)=f(tRp(s))$连续（多项式），不取$0$，每一时刻是环路；$t=0$为常值$a_0$（绕数$0$），$t=1$绕数$n$，平面的同伦不变性给出$n=0$，矛盾。常见漏洞：没说明$R\ge1$用在$R^k\le R^{n-1}$；没说明$H$每一时刻都是环路。
+
+- id: p7
+  tier: thinking
+  statement: |
+    有一道流传很广的智力题：墙上钉两颗钉子，用一根绳子挂一幅画。要让拔掉任何一颗钉子，画都掉下来。下面理想化：墙面是平面，钉子是${P=(-1,0)}$、${Q=(1,0)}$两点，绳子连同画框是${X=\R^2\setminus\{P,Q\}}$里的一条:term[环路]{id="math.topology.loop"}。画掉下来，当作这条环路能在不碰钉子的情况下连续地缩成一点，每一时刻都是环路。
+
+    （1）只把绳子在$P$上绕一圈。用:term[绕数]{id="math.topology.winding-number"}说明：两颗钉子都在时，它缩不成一点。
+
+    （2）记
+
+    $$
+    \alpha(s)=(-1+\cos2\pi s,\ \sin2\pi s),\qquad\beta(s)=(1-\cos2\pi s,\ -\sin2\pi s).
+    $$
+
+    它们都以原点为基点，分别逆时针绕$P$、$Q$一圈。绳子按${\alpha\cdot\beta\cdot\bar\alpha\cdot\bar\beta}$绕，它绕$P$、绕$Q$的绕数各是多少？拔掉$Q$以后，为什么能缩成一点？两颗钉子都在时，凭直觉它能不能缩成一点？
+
+    （3）由此说说：只记绕数为什么不够用？$X$的:term[基本群]{id="math.topology.fundamental-group"}（fundamental group）为什么不能是交换的（abelian）？严格的结论这里不证。
+  hints:
+    - |
+      （1）缩成一点的过程不碰$P$，用讲解里平面里绕数不变的定理。（2）乘积的提升怎样接起来？逆道路（reverse path）的绕数是多少？$\beta$落在哪个凸集里？
+
+      （3）基本群要是可以交换，四段能不能两两抵消？
+    - |
+      （1）常值环路绕$P$的绕数是$0$。（2）证圆周的基本群时，乘积的提升是前一段的提升接上后一段平移过的提升，绕数相加，这和基点在哪里无关。${\bar\alpha}$的提升是$\alpha$的提升倒着走。$\beta$落在右半平面${x\ge0}$里，它是凸集，不含$P$。
+
+      （3）两个绕数是$(0,0)$，常值环路也是。可绕数相加的次序无关紧要，看不出${\alpha\cdot\beta}$和${\beta\cdot\alpha}$的差别。
+    - |
+      （1）绕一圈的绳子绕$P$的绕数是$1$。假如它能在不碰钉子的情况下缩成一点，这个过程是一个不取$P$的$H$，每一时刻都是环路。由[平面里绕数不变的定理](lesson:math.topology.circle-fundamental-group#thm-winding-plane)，绕数不变，可最后的常值环路绕数是$0$，矛盾。
+
+      （2）一条环路方向的提升接上另一条平移过的提升，就是乘积的方向的提升，所以乘积的绕数是两者之和。倒着走，提升的终点、起点对调，绕数变号。
+
+      $\beta$在右半平面里，从$P$看过去，方向的横坐标是正数。照[覆叠空间与道路提升](lesson:math.topology.covering-spaces)第 8 题（1），它绕$P$的绕数是$0$。同样，$\alpha$绕$Q$的绕数也是$0$。
+
+      所以绕$P$的绕数是${1+0-1-0=0}$。同样，绕$Q$的是${0+1-0-1=0}$。拔掉$Q$以后，空间是${\R^2\setminus\{P\}}$。$\beta$落在右半平面${x\ge0}$里，它是凸集，不含$P$。
+
+      由[凸集里的直线同伦](lesson:math.topology.homotopy#thm-straight-line-path)，$\beta$和停在原点的环路道路同伦，${[\beta]}$是单位元。
+
+      于是${[\alpha][\beta][\bar\alpha][\bar\beta]=[\alpha][\bar\alpha]}$，它是单位元，绳子能钉着原点缩成停在原地，画就掉了。拔掉$P$同理。两颗钉子都在时，直觉上绳子从$P$绕到$Q$再绕回来，缠在两颗钉子之间，解不开。
+
+      （3）两个绕数都是$0$，常值环路也是，可凭直觉两者不同伦。绕数只是两个整数，相加时次序无关，所以看不见${\alpha\cdot\beta}$和${\beta\cdot\alpha}$的差别。
+
+      假如$X$的基本群可以交换，${[\alpha][\beta][\bar\alpha][\bar\beta]=[\alpha][\bar\alpha][\beta][\bar\beta]}$，是单位元，两颗钉子都在时画也会掉。这道题有解，正说明$X$的基本群不能交换：${[\alpha][\beta]\ne[\beta][\alpha]}$。这是定理，这里不证。
+  reference: |
+    （1）绕$P$的绕数$1$是同伦不变量，常值环路是$0$。
+
+    （2）绕数对乘积相加、对逆变号；$\beta$在$x\ge0$里，绕$P$为$0$，$\alpha$绕$Q$为$0$；交换子的两个绕数都是$0$。拔掉$Q$，$\beta$在凸集$\{x\ge0\}$里道路同伦于常值，交换子变成$[\alpha][\bar\alpha]=1$。两钉都在时不能缩（$\pi_1(X)$是两个生成元的自由群，交换子非平凡，这里不证）。
+
+    （3）绕数给出到整数对的同态，像是交换群，交换子都落进核里；画挂得住正说明$\pi_1(X)$不交换。
+
+- id: p8
+  tier: thinking
+  statement: |
+    雷达、磁共振成像、光学干涉测量里，常常只量得到相位（phase）除去$2\pi$的整数倍以后的值，记成$(-\pi,\pi]$里的数。真实的相位$\theta(t)$随时间连续地变，可能已经转了很多圈。从量到的值恢复出$\theta(t)$，叫作相位展开（phase unwrapping）。把相位$\phi$对应到$S^1$上的点$p(\frac\phi{2\pi})$。
+
+    （1）说明：$\frac\theta{2\pi}$是量到的方向${t\mapsto p(\frac{\theta(t)}{2\pi})}$的:term[提升]{id="math.topology.lift"}。只要知道开始时的真相位，为什么展开的结果只有一种？
+
+    （2）实际上只能每隔时间$h$采样一次。常用的做法是：相邻两次量到的值相差超过$\pi$，就认为中间多转或少转了一圈，加上或减去$2\pi$。真相位在相邻两次之间变了超过$\pi$时，这样做会出什么错？举一个例子。
+
+    （3）设$\theta$的变化率的绝对值不超过$M$。采样间隔$h$满足什么条件时，这种做法一定对？和同伦提升证明里切小块的那一步比一比。
+  hints:
+    - |
+      （1）提升要满足两条：连续，压下去是原来的道路。唯一性用道路提升。（2）真相位一次变了${1.5\pi}$，量到的差是多少？（3）真相位一次变的量小于$\pi$时，它和量到的差有什么关系？
+    - |
+      （1）量到的方向就是$p(\frac\theta{2\pi})$。（2）量到的差和真的差只差$2\pi$的整数倍。这种做法把量到的差换成$(-\pi,\pi]$里和它差$2\pi$整数倍的那个数。
+
+      （3）${|\theta(t+h)-\theta(t)|\le Mh}$。在$(-\pi,\pi)$里，和一个数差$2\pi$整数倍的数至多一个。
+    - |
+      （1）$\theta$连续，$\frac\theta{2\pi}$也连续，在$p$下正是量到的方向，所以它是提升。开始时的真相位定了，提升的起点就定了。由:term[道路提升]{id="math.topology.path-lifting"}（path lifting），从这一点出发的提升只有一个，所以连续的真相位只有一种。时间区间按比例压成$[0,1]$就行。
+
+      （2）设真相位每过$h$增加${1.5\pi}$。量到的差和它只差$2\pi$的整数倍，这种做法就把它换成${-0.5\pi}$，每一步少算$2\pi$。真相位在逆时针转，展开出来的却在顺时针转，圈数全错了。
+
+      只有一步变得太快时，那一步算错$2\pi$的整数倍（变了$1.5\pi$时正好差$2\pi$），后面的值也都跟着差这么多。
+
+      （3）${Mh<\pi}$，即${h<\frac\pi M}$时一定对。这时真的差绝对值小于$\pi$，和量到的差只差$2\pi$的整数倍。这种做法换出来的数在$[-\pi,\pi]$里，和真的差也只差$2\pi$的整数倍，只能就是真的差。从开始一步步归纳，每一步加的都是真的差，展开的结果就是真相位。
+
+      比一比：同伦提升的证明要把正方形切得足够碎，每一块的像落进一个被均匀覆叠的开弧，靠的是勒贝格数。这里只知道采样点上的值，不知道中间怎样走，所以要更严：每一步真相位的变化小于半圈，才认得出是哪一叶。变化率的上界$M$起的就是勒贝格数的作用，给出一个对所有时刻都管用的间隔。
+  reference: |
+    （1）$\theta/2\pi$连续且$p(\theta/2\pi)$为观测方向，是提升；起点给定后由道路提升唯一。
+
+    （2）真增量$1.5\pi$被折成$-0.5\pi$，每步误差$-2\pi$，圈数（绕数）算错，之后整体偏移（混叠）。
+
+    （3）$h<\pi/M$：真增量$|\Delta|\le Mh<\pi$，与观测差同余$2\pi$，$(-\pi,\pi)$中唯一，归纳正确。类比：同伦提升里用勒贝格数把定义域切细，使每块的像落在被均匀覆叠的开弧里；只有采样值时需要更强的「增量小于半圈」，$M$提供一致的步长。

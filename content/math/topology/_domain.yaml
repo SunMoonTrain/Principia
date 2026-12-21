@@ -686,3 +686,12 @@ glossary:
       曲面里没有与莫比乌斯带同胚的子空间时叫可定向，有就叫不可定向；球面、环面可定向，射影平面不可定向。
     definedIn: math.topology.orientability
     anchor: def-orientable
+  - id: math.topology.winding-number
+    zh: |
+      绕数
+    en: |
+      winding number
+    brief: |
+      圆周$S^1$里的环路在$\R$里的提升，终点减起点，是整数，记作$w(\gamma)$；平面里不经过$a$的环路，绕$a$的绕数是方向$\frac{\gamma-a}{|\gamma-a|}$的绕数。
+    definedIn: math.topology.circle-fundamental-group
+    anchor: def-winding-number

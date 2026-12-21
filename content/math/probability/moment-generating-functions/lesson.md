@@ -5,7 +5,7 @@ title: |
 goal: |
   会求矩母函数，并用它求各阶矩和独立随机变量之和的分布。
 prerequisites: [math.probability.sums-of-random-variables, math.probability.normal-distribution]
-minutes: 60
+minutes: 61
 summary: |
   $X$有矩母函数${M_X(t)=\E(e^{tX})}$时，${M_X^{(k)}(0)=\E(X^k)}$；独立时，和的矩母函数是乘积。
 status: reviewed
@@ -84,7 +84,7 @@ $$
 
 读法：$k$阶矩是$X$的$k$次方的平均。为什么要看矩：期望说分布的中心在哪儿，二阶矩管着散开的程度。:term[方差]{id="math.probability.variance"}就是${\E(X^2)-[\E(X)]^2}$，见[方差与标准差](lesson:math.probability.variance#thm-variance-formula)和[连续型随机变量与概率密度](lesson:math.probability.continuous-distributions#def-continuous-expectation)两节。阶数越高，绝对值大的取值占的分量越重，例 1 就拿四阶矩看尾巴。
 
-这一节的矩只指$\E(X^k)$。
+名字借自力学。把概率看成摊在数轴上的质量，一阶矩是:term[质心]{id="physics.newtonian-mechanics.center-of-mass"}（center of mass）的位置。二阶矩是对原点的:term[转动惯量]{id="physics.newtonian-mechanics.moment-of-inertia"}（moment of inertia）。这一节的矩只指$\E(X^k)$。
 
 边界情况：矩不一定存在。上面那个:term[密度]{id="math.probability.probability-density"}为$\frac1{x^2}$的$X$，$\int_1^{+\infty}\frac{x}{x^2}\,\dd x$发散，连一阶矩都没有。把密度换成$\frac2{x^3}$（仍在${x\ge1}$上），一阶矩是 2。二阶矩的积分$\int_1^{+\infty}\frac2x\,\dd x$却发散。
 
