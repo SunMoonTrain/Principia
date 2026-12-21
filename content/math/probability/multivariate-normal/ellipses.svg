@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" width="680" height="340" font-size="14">
+  <!-- 两幅都是 σ1 = σ2 = 1、均值为 0 的二元正态的等密度线 q(x) = 1、q(x) = 4。比例尺 1 单位 = 44 像素，坐标轴从 −3 画到 3。右图 ρ = 0.6：Σ 的特征值 1.6、0.4，沿 y = x、y = −x，半轴 k√1.6、k√0.4（k = 1, 2）：左图的圆先沿坐标轴伸缩 √1.6、√0.4 倍，再逆时针转 45°。两条虚线是主轴。 -->
+  <text x="170" y="30" fill="currentColor" text-anchor="middle">ρ = 0</text>
+  <g stroke="currentColor" stroke-width="1" opacity="0.7">
+    <line x1="38" y1="190" x2="302" y2="190" />
+    <line x1="170" y1="58" x2="170" y2="322" />
+    <line x1="38" y1="187" x2="38" y2="193" />
+    <line x1="167" y1="322" x2="173" y2="322" />
+    <line x1="82" y1="187" x2="82" y2="193" />
+    <line x1="167" y1="278" x2="173" y2="278" />
+    <line x1="126" y1="187" x2="126" y2="193" />
+    <line x1="167" y1="234" x2="173" y2="234" />
+    <line x1="214" y1="187" x2="214" y2="193" />
+    <line x1="167" y1="146" x2="173" y2="146" />
+    <line x1="258" y1="187" x2="258" y2="193" />
+    <line x1="167" y1="102" x2="173" y2="102" />
+    <line x1="302" y1="187" x2="302" y2="193" />
+    <line x1="167" y1="58" x2="173" y2="58" />
+  </g>
+  <text x="302" y="210" fill="currentColor" font-style="italic" text-anchor="middle">x</text>
+  <text x="178" y="63" fill="currentColor" font-style="italic">y</text>
+  <text x="162" y="63" fill="currentColor" text-anchor="end">3</text>
+  <text x="510" y="30" fill="currentColor" text-anchor="middle">ρ = 0.6</text>
+  <g stroke="currentColor" stroke-width="1" opacity="0.7">
+    <line x1="378" y1="190" x2="642" y2="190" />
+    <line x1="510" y1="58" x2="510" y2="322" />
+    <line x1="378" y1="187" x2="378" y2="193" />
+    <line x1="507" y1="322" x2="513" y2="322" />
+    <line x1="422" y1="187" x2="422" y2="193" />
+    <line x1="507" y1="278" x2="513" y2="278" />
+    <line x1="466" y1="187" x2="466" y2="193" />
+    <line x1="507" y1="234" x2="513" y2="234" />
+    <line x1="554" y1="187" x2="554" y2="193" />
+    <line x1="507" y1="146" x2="513" y2="146" />
+    <line x1="598" y1="187" x2="598" y2="193" />
+    <line x1="507" y1="102" x2="513" y2="102" />
+    <line x1="642" y1="187" x2="642" y2="193" />
+    <line x1="507" y1="58" x2="513" y2="58" />
+  </g>
+  <text x="642" y="210" fill="currentColor" font-style="italic" text-anchor="middle">x</text>
+  <text x="518" y="63" fill="currentColor" font-style="italic">y</text>
+  <text x="502" y="63" fill="currentColor" text-anchor="end">3</text>
+  <g fill="none" stroke="currentColor" stroke-width="1.6">
+    <circle cx="170" cy="190" r="44" />
+    <circle cx="170" cy="190" r="88" />
+    <ellipse cx="510" cy="190" rx="55.66" ry="27.83" transform="rotate(-45 510 190)" />
+    <ellipse cx="510" cy="190" rx="111.31" ry="55.66" transform="rotate(-45 510 190)" />
+  </g>
+  <g stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4" opacity="0.8">
+    <line x1="378" y1="322" x2="642" y2="58" />
+    <line x1="378" y1="58" x2="642" y2="322" />
+  </g>
+  <text x="646" y="62" fill="currentColor">主轴</text>
+  <text x="374" y="62" fill="currentColor" text-anchor="end">主轴</text>
+</svg>

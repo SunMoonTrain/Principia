@@ -1,0 +1,341 @@
+- id: p1
+  tier: easy
+  statement: |
+    设$(X,Y)$服从:term[二元正态分布]{id="math.probability.multivariate-normal-distribution"}。$X$、$Y$的均值是 10、50，:term[标准差]{id="math.probability.standard-deviation"}是 2、5，:term[相关系数]{id="math.probability.correlation-coefficient"}是$-0.6$。依次求${\E(Y\mid X=13)}$，和给定${X=13}$时$Y$的条件分布的标准差。
+  answer:
+    type: tuple
+    value: [45.5, 4]
+  hints:
+    - |
+      用讲解里条件分布的定理：给定${X=x}$时，$Y$服从什么正态分布？它的均值、方差各是什么？
+    - |
+      条件期望是${\mu_2+\rho\frac{\sigma_2}{\sigma_1}(x-\mu_1)}$，条件方差是${\sigma_2^2(1-\rho^2)}$。这里${\rho<0}$，$X$偏高时，$Y$的条件期望偏低。
+    - |
+      ${\E(Y\mid X=13)=50+(-0.6)\times\frac52\times3=50-4.5=45.5}$。条件方差是${25\times(1-0.36)=16}$，标准差是$4$。填$(45.5,\ 4)$。
+  solution: |
+    由讲解里条件分布的定理，给定${X=13}$时，$Y$服从正态分布。它的均值是
+
+    $$
+    \E(Y\mid X=13)=50+(-0.6)\times\frac52\times(13-10)=45.5 ,
+    $$
+
+    方差是${5^2\times(1-0.36)=16}$，标准差是$4$。
+
+    $X$比平均高 1.5 个标准差，$Y$的:term[条件期望]{id="math.probability.conditional-expectation"}比平均低 0.9 个标准差。相关系数是负的，条件期望落到平均的另一侧，离平均也更近。知道了$X$，$Y$的标准差从 5 缩到 4。
+
+- id: p2
+  tier: easy
+  statement: |
+    设$(X,Y)$服从:term[二元正态分布]{id="math.probability.multivariate-normal-distribution"}，均值向量是$(\mu_1,\mu_2)\T$。两个分量的:term[标准差]{id="math.probability.standard-deviation"}$\sigma_1$、$\sigma_2$都大于 0，:term[相关系数]{id="math.probability.correlation-coefficient"}${|\rho|<1}$。下面的条件分布、:term[条件概率]{id="math.probability.conditional-probability"}（conditional probability）、条件期望，都照讲解里条件分布的定理来求。哪些一定成立？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        给定${X=x}$时$Y$的条件分布，方差随$|x-\mu_1|$增大而增大
+      - |
+        $Y$对$X$的:term[回归线]{id="math.probability.regression-line"}，斜率是$\rho$
+      - |
+        ${P(Y>\mu_2\mid X=x)>\frac12}$，当且仅当${\rho(x-\mu_1)>0}$
+      - |
+        记${m=\E(Y\mid X=x)}$，则${P\bigl(|Y-m|\le\sigma_2\bigm| X=x\bigr)<P(|Y-\mu_2|\le\sigma_2)}$
+      - |
+        有的$x$处，给定${X=x}$时$Y$的:term[条件密度]{id="math.probability.conditional-distribution"}没有定义
+    value: [3]
+  hints:
+    - |
+      讲解里的定理说：条件分布是正态分布，中心在回归线上，方差是${\sigma_2^2(1-\rho^2)}$。选项 C 想想正态分布在中心两侧各占多少。选项 E 看$f_X$有没有等于 0 的地方。
+    - |
+      选项 A：条件方差里没有$x$。选项 B：回归线的斜率是${\rho\frac{\sigma_2}{\sigma_1}}$，取${\sigma_2\ne\sigma_1}$试试。
+
+      选项 C：记条件期望为$m$，${P(Y>\mu_2\mid X=x)>\frac12}$就是${m>\mu_2}$。选项 D：比较两个正态分布的标准差。
+    - |
+      选项 A 不一定成立：条件方差${\sigma_2^2(1-\rho^2)}$和$x$无关。选项 B 不一定成立：取${\sigma_1=1}$、${\sigma_2=2}$、${\rho=0.5}$，斜率是 1，不是 0.5。
+
+      选项 C 成立：条件分布是以$m$为中心的正态分布，比$\mu_2$大的概率超过一半，当且仅当${m>\mu_2}$。而${m-\mu_2=\rho\frac{\sigma_2}{\sigma_1}(x-\mu_1)}$，和${\rho(x-\mu_1)}$同号。
+
+      选项 D 不成立：条件分布的标准差${\sigma_2\sqrt{1-\rho^2}}$不超过$\sigma_2$。所以左边不比${2\Phi(1)-1}$小，后者正是右边。选项 E 不成立：$f_X$是$N(\mu_1,\sigma_1^2)$的密度，处处为正。所以只选 C。
+  solution: |
+    选项 A 不一定成立。由讲解里的定理，条件方差是${\sigma_2^2(1-\rho^2)}$，和$x$无关。
+
+    选项 B 不一定成立。回归线的斜率是${\rho\frac{\sigma_2}{\sigma_1}}$。取${\sigma_1=1}$、${\sigma_2=2}$、${\rho=0.5}$，斜率是 1，不是 0.5。两个标准差相等时，斜率才是$\rho$。
+
+    选项 C 成立。记${m=\E(Y\mid X=x)}$，条件分布是${N\bigl(m,\ \sigma_2^2(1-\rho^2)\bigr)}$。正态分布在中心两侧各占一半，所以比$\mu_2$大的概率超过一半，当且仅当${m>\mu_2}$。而${m-\mu_2=\rho\frac{\sigma_2}{\sigma_1}(x-\mu_1)}$，和${\rho(x-\mu_1)}$同号。
+
+    选项 D 不成立。记${s=\sigma_2\sqrt{1-\rho^2}}$，它不超过$\sigma_2$。左边是${2\Phi\bigl(\frac{\sigma_2}s\bigr)-1}$，不比${2\Phi(1)-1}$小，后者正是右边。
+
+    ${\rho=0}$时两者相等，${\rho\ne0}$时左边更大。知道了$X$，$Y$就更集中。
+
+    选项 E 不成立。讲解里的证明说明，$f_X$是$N(\mu_1,\sigma_1^2)$的密度，处处为正，每个$x$处的条件密度都有定义。所以只选 C。
+
+- id: p3
+  tier: medium
+  statement: |
+    第一年打得特别好的新秀，第二年往往不如第一年。英语里把这叫作 sophomore slump，意思是第二年低潮。
+
+    设某个联赛里，球员前两个赛季的场均得分$X$、$Y$服从:term[二元正态分布]{id="math.probability.multivariate-normal-distribution"}。两年的均值相同，:term[标准差]{id="math.probability.standard-deviation"}都是 4 分。第一年比平均多 8 分的球员，第二年平均只多 6 分。数都是设的。
+
+    （1）$X$、$Y$的:term[相关系数]{id="math.probability.correlation-coefficient"}是多少？
+
+    （2）第一年比平均多$8$分的新秀，第二年的场均得分不低于第一年的概率是多少？保留四位小数。给${\Phi(0.756)\approx0.7752}$。
+  answer:
+    type: tuple
+    value: [0.75, 0.2248459]
+  tolerance: { abs: 1.0e-4 }
+  hints:
+    - |
+      第二年平均多几分，在模型里是哪个条件期望？由讲解里条件分布的定理，它和相关系数有什么关系？第（2）问要的是给定${X=x}$时$Y$的条件分布。
+    - |
+      两年的标准差相同，条件期望比平均多${8\rho}$分，所以${8\rho=6}$。给定第一年多$8$分，第二年服从正态分布，中心是比平均多$6$分，标准差是${4\sqrt{1-\rho^2}}$。
+    - |
+      （1）${\rho=0.75}$。
+
+      （2）条件分布的标准差是${4\sqrt{1-0.5625}\approx2.646}$。第二年不低于第一年，就是比平均多$8$分以上，比中心高出$2$分，约是$0.756$个标准差。概率是${1-\Phi(0.756)\approx0.2248}$。填$(0.75,\ 0.2248)$。
+  solution: |
+    （1）记两年的均值是$\mu$。由讲解里条件分布的定理，两年的标准差相同时，${\E(Y\mid X=\mu+8)=\mu+8\rho}$。它等于${\mu+6}$，所以${\rho=0.75}$。
+
+    （2）给定${X=\mu+8}$时，$Y$服从正态分布，中心是${\mu+6}$，标准差是
+
+    $$
+    4\sqrt{1-0.75^2}=\sqrt7\approx2.646 .
+    $$
+
+    第二年不低于第一年，就是${Y\ge\mu+8}$，比中心高出$2$分。:term[标准化]{id="math.probability.standardization"}以后，概率是${1-\Phi\bigl(\frac2{\sqrt7}\bigr)\approx1-\Phi(0.756)\approx0.2248}$。
+
+    第一年特别好的新秀，四个里不到一个第二年能打得一样好。
+
+- id: p4
+  tier: medium
+  statement: |
+    儿科常用一个公式估男孩的成年身高：父亲身高加母亲身高，再加 13，除以 2（厘米）。设按这个式子算出的数$M$和儿子的成年身高$S$（厘米）服从:term[二元正态分布]{id="math.probability.multivariate-normal-distribution"}，这是设的模型。两者的均值都是 172，:term[标准差]{id="math.probability.standard-deviation"}分别是 4 和 6，:term[相关系数]{id="math.probability.correlation-coefficient"}是 0.5，数也是设的。
+
+    一家的父亲身高 185，母亲身高 168。照这个模型，依次求儿子成年身高的:term[条件期望]{id="math.probability.conditional-expectation"}（厘米），和他长到公式给出的数以上的条件概率。后者保留四位小数，给${\Phi(0.529)\approx0.7016}$。
+  answer:
+    type: tuple
+    value: [180.25, 0.2983203]
+  tolerance: { abs: 1.0e-4 }
+  hints:
+    - |
+      先算出这一家的$M$。给定${M=m}$时，$S$的条件分布是什么？:term[回归线]{id="math.probability.regression-line"}的斜率是多少？
+    - |
+      ${M=\frac{185+168+13}2=183}$。回归线的斜率是${0.5\times\frac64=0.75}$，条件分布的标准差是${6\sqrt{1-0.25}}$。
+    - |
+      条件期望是${172+0.75\times(183-172)=180.25}$。条件分布的标准差是${6\sqrt{0.75}\approx5.196}$。
+
+      长到$183$以上，要比条件期望高出$2.75$，约是$0.529$个标准差。条件概率是${1-\Phi(0.529)\approx0.2984}$。填$(180.25,\ 0.2984)$。
+  solution: |
+    这一家的${M=\frac{185+168+13}2=183}$。由讲解里条件分布的定理，给定${M=183}$时，$S$服从正态分布，均值是
+
+    $$
+    172+0.5\times\frac64\times(183-172)=180.25 ,
+    $$
+
+    标准差是${6\sqrt{1-0.25}\approx5.196}$。长到$183$以上，要比条件期望高出$2.75$，约是$0.529$个标准差。所以条件概率是${1-\Phi(0.529)\approx0.2984}$。
+
+    公式给的是$183$，模型的条件期望只有约$180$，少了近$3$厘米。公式等于把回归线的斜率当成$1$。$M$比平均高得越多，公式估得越偏高。$M$比平均低时，公式反而估得偏低。
+
+    照这个模型，能长到公式那个数的，不到三成。
+
+- id: p5
+  tier: hard
+  statement: |
+    设$(X,Y)$服从:term[二元正态分布]{id="math.probability.multivariate-normal-distribution"}，均值向量是$(\mu_1,\mu_2)\T$。两个分量的:term[标准差]{id="math.probability.standard-deviation"}$\sigma_1$、$\sigma_2$都大于 0，:term[相关系数]{id="math.probability.correlation-coefficient"}${|\rho|<1}$。记${m(x)=\E(Y\mid X=x)}$。
+
+    设$g$是处处连续的函数，${\bigl(Y-g(X)\bigr)^2}$有:term[期望]{id="math.probability.expectation"}。下面证明，用$g(X)$去猜$Y$时，取${g=m}$最好。
+
+    要$g$连续，一是为了能照下面的第二件事，把这个期望写成二重积分。二是第（2）问的「严格更大」要用到它。$g$只在一点和$m$不同、别处都相同时，平均平方误差不变。
+
+    可以直接用两件事。一是：$W$服从${N(c_0,s^2)}$时，对每个常数$c$都有下面的式子，道理和[方差与标准差](lesson:math.probability.variance)第 7 题（1）一样：
+
+    $$
+    \E\bigl((W-c)^2\bigr)=s^2+(c_0-c)^2 .
+    $$
+
+    二是：照[协方差与相关系数](lesson:math.probability.covariance#thm-function-expectation-density)一节，${\E\bigl((Y-g(X))^2\bigr)}$是整个平面上的二重积分。它可以化成先对$y$、后对$x$的累次积分。
+
+    （1）记$f_X$为$X$的:term[边缘密度]{id="math.probability.marginal-distribution"}。证明
+
+    $$
+    \E\bigl((Y-g(X))^2\bigr)=\sigma_2^2(1-\rho^2)+\int_{-\infty}^{+\infty}\bigl(m(x)-g(x)\bigr)^2f_X(x)\,\dd x .
+    $$
+
+    （2）证明${g=m}$时它最小。再证明$g$只要在一点和$m$不相等，它就严格更大。最小值是多少？
+
+    （3）只用常数去猜$Y$，平均平方误差最小是多少？看了$X$以后，最小的平均平方误差变成原来的几倍？
+  hints:
+    - |
+      （1）把二重积分写成先对$y$积分。固定$x$，里层的积分用讲解里条件分布的定理和题干给的第一件事。
+
+      （2）（3）看第（1）问右边哪一项和$g$有关。
+    - |
+      （1）由条件密度的定义，${f(x,y)=f_X(x)\,f_{Y\mid X}(y\mid x)}$。里层的积分是$f_X(x)$乘上${\int\bigl(y-g(x)\bigr)^2f_{Y\mid X}(y\mid x)\,\dd y}$。后一个积分，正是题干的第一件事里，$W$取条件分布、$c$取$g(x)$的情形。
+
+      （2）$f_X$处处为正，$g$、$m$都连续。
+    - |
+      （1）由讲解里的定理，给定${X=x}$时，$Y$的条件分布是${N\bigl(m(x),\ \sigma_2^2(1-\rho^2)\bigr)}$。由题干的第一件事，固定$x$时
+
+      $$
+      \int_{-\infty}^{+\infty}\bigl(y-g(x)\bigr)^2f_{Y\mid X}(y\mid x)\,\dd y=\sigma_2^2(1-\rho^2)+\bigl(m(x)-g(x)\bigr)^2 .
+      $$
+
+      ${f(x,y)=f_X(x)\,f_{Y\mid X}(y\mid x)}$，所以先对$y$积分，里层是上式乘上$f_X(x)$。再对$x$积分，$f_X$的积分是$1$，就得到要证的式子。
+
+      （2）右边第一项和$g$无关，第二项不小于$0$。${g=m}$时第二项是$0$，所以这时最小，最小值是${\sigma_2^2(1-\rho^2)}$。
+
+      设${g(x_0)\ne m(x_0)}$。$g-m$连续，所以在$x_0$附近的一个闭区间上，${(m-g)^2}$不小于某个正数。$f_X$连续、处处为正，在这个闭区间上也不小于某个正数。所以第二项大于$0$，平均平方误差严格更大。
+
+      （3）$Y$服从${N(\mu_2,\sigma_2^2)}$。由题干的第一件事，常数取$\mu_2$时最小，是$\sigma_2^2$。看了$X$以后变成${\sigma_2^2(1-\rho^2)}$，是原来的${1-\rho^2}$倍。
+
+      所以在处处连续的函数里，条件期望就是最好的猜法。对二元正态，它是回归线，换成曲线也猜不得更好。
+  reference: |
+    （1）$f=f_Xf_{Y\mid X}$，条件分布 $N\bigl(m(x),\sigma_2^2(1-\rho^2)\bigr)$。里层 $\int(y-g(x))^2f_{Y\mid X}\,\dd y=\sigma_2^2(1-\rho^2)+(m(x)-g(x))^2$，乘 $f_X$ 再积分，$\int f_X=1$。
+
+    （2）第二项 $\ge0$，$g=m$ 时为 0，最小值 $\sigma_2^2(1-\rho^2)$。严格性：$g(x_0)\ne m(x_0)$ 时，由连续性在 $x_0$ 附近一个闭区间上 $(m-g)^2\ge\delta>0$，$f_X$ 在闭区间上有正的下界，积分 $>0$。要说清用到了 $f_X$ 处处为正和 $g$ 连续。
+
+    （3）$Y\sim N(\mu_2,\sigma_2^2)$（边缘分布，或多元正态一节定理 4 的 (2)），最好的常数是 $\mu_2$，误差 $\sigma_2^2$；比值 $1-\rho^2$。要点：对二元正态，条件期望（回归线）在连续函数里最好；$\rho^2$ 是看了 $X$ 以后平方误差减掉的比例。
+
+- id: p6
+  tier: hard
+  statement: |
+    体检和临床研究里常看到：第一次量的血压越高，复查时降得越多。有人据此说，血压高的人更容易好转。
+
+    设一个人两次量的收缩压$X$、$Y$（mmHg）服从:term[二元正态分布]{id="math.probability.multivariate-normal-distribution"}。两次之间没有任何治疗，两次的分布相同。均值都是$\mu$，:term[标准差]{id="math.probability.standard-deviation"}都是${\sigma>0}$，:term[相关系数]{id="math.probability.correlation-coefficient"}${|\rho|<1}$。记降幅${D=X-Y}$，两次的平均${M=\frac{X+Y}2}$。
+
+    （1）证明$(X,D)$服从二元正态分布，并求${\E(D\mid X=x)}$。第一次量得越高，复查时平均降得越多吗？
+
+    （2）证明$D$与$M$:term[相互独立]{id="math.probability.independent-random-variables"}。
+
+    （3）现在不再假定两次的分布相同：两次的标准差分别是$\sigma_X$、$\sigma_Y$，都大于 0，其余照旧。证明$D$与$M$:term[不相关]{id="math.probability.uncorrelated"}（uncorrelated），当且仅当${\sigma_X=\sigma_Y}$。
+
+    （4）要判断血压高的人是不是真的更容易降，看降幅和哪个量的关系才对？第一次读数，还是两次平均？为什么？
+  hints:
+    - |
+      （1）$(X,D)$是$(X,Y)$的线性变换，先用[多元正态分布](lesson:math.probability.multivariate-normal#thm-mvn-linear)一节线性变换那条定理。再用讲解里条件分布的定理。
+
+      （2）先说明$(D,M)$也服从二元正态分布，再算协方差，用那一节讲不相关与独立的定理 5。
+
+      （3）算出$D$与$M$的协方差。
+
+      （4）没有任何变化时，第（1）问的现象出现不出现？
+    - |
+      （1）${\Var(D)=2\sigma^2(1-\rho)}$，${\Cov(X,D)=\sigma^2-\rho\sigma^2}$。给定${X=x}$时，$D$的条件期望是${\frac{\Cov(X,D)}{\Var(X)}(x-\mu)}$。
+
+      （2）${\Cov(D,M)=\frac12\bigl(\Var(X)-\Var(Y)\bigr)}$。
+
+      （3）把第（2）问那个式子里的两个方差换成$\sigma_X^2$、$\sigma_Y^2$。
+
+      （4）两次分布相同时，降幅和第一次读数的协方差是多少？降幅和两次平均的呢？
+    - |
+      （1）记
+
+      $$
+      B=\begin{pmatrix}1&0\\ 1&-1\end{pmatrix} ,
+      $$
+
+      则${(X,D)\T=B(X,Y)\T}$。由线性变换那条定理的 (1)，$(X,D)$服从二元正态分布，协方差矩阵是$B\Sigma B\T$。算出${\Var(D)=2\sigma^2(1-\rho)>0}$，${\Cov(X,D)=(1-\rho)\sigma^2}$。
+
+      相关系数是${\sqrt{\frac{1-\rho}2}}$，${\rho>-1}$时它小于$1$。由讲解里的定理，${\E(D\mid X=x)=(1-\rho)(x-\mu)}$。
+
+      ${\rho<1}$，所以第一次越高，平均降得越多。第一次低于$\mu$时，平均还会升。这就是向平均回归。
+
+      （2）$(D,M)$也是$(X,Y)$的线性变换，服从二元正态分布。${\Cov(D,M)=\frac12\bigl(\Var(X)+\Cov(X,Y)-\Cov(Y,X)-\Var(Y)\bigr)=0}$。${\Var(D)=2\sigma^2(1-\rho)}$和${\Var(M)=\frac{\sigma^2(1+\rho)}2}$都大于 0。
+
+      所以协方差矩阵是对角矩阵，对角元都大于 0。由[那一节的定理 5](lesson:math.probability.multivariate-normal#thm-mvn-uncorrelated)，$D$与$M$相互独立。
+
+      （3）同样算出${\Cov(D,M)=\frac12(\sigma_X^2-\sigma_Y^2)}$。所以两者不相关，当且仅当${\sigma_X=\sigma_Y}$。
+
+      （4）降幅和第一次读数的协方差是${\sigma_X^2-\rho\sigma_X\sigma_Y}$，两次分布相同时也是正的，看不出真假。该看降幅和两次平均的关系。没有真的变化时，两者不相关，第（2）问还说明它们相互独立。血压高的人真的降得多，第二次就比第一次集中，${\sigma_Y<\sigma_X}$，降幅和两次平均就正相关。
+  reference: |
+    （1）$B=\begin{pmatrix}1&0\\1&-1\end{pmatrix}$，$B\Sigma B\T$：$\Var(D)=2\sigma^2(1-\rho)$，$\Cov(X,D)=(1-\rho)\sigma^2$，$\rho_{XD}=\sqrt{(1-\rho)/2}\in(0,1)$。$\E(D\mid X=x)=\frac{\Cov(X,D)}{\sigma^2}(x-\mu)=(1-\rho)(x-\mu)$，随 $x$ 增大。没有治疗也出现，是回归。
+
+    （2）$\Cov(D,M)=\frac12(\Var X-\Var Y)=0$；$\Var D=2\sigma^2(1-\rho)>0$，$\Var M=\sigma^2(1+\rho)/2>0$（这里用到 $|\rho|<1$）。$(D,M)$ 是线性变换，二元正态，$\Sigma$ 对角、对角元为正，由多元正态一节定理 5 独立。
+
+    （3）$\Cov(D,M)=\frac12(\sigma_X^2-\sigma_Y^2)$。
+
+    （4）$\Cov(X,D)=\sigma_X(\sigma_X-\rho\sigma_Y)$ 在 $\sigma_X=\sigma_Y$ 时仍 $>0$，所以看降幅与初值的关系分不出真的效果和回归。降幅与两次平均：无变化时独立；真有「高的降得多」时第二次更集中，$\sigma_Y<\sigma_X$，正相关。答到「用两次平均代替第一次读数」并说出理由即可；也可以答「看第二次的散布是否变小」。
+
+- id: p7
+  tier: thinking
+  statement: |
+    卡尼曼（Daniel Kahneman）讲过一件事。他给以色列空军的飞行教官讲课，说奖励比惩罚更能帮人学会技能。
+
+    一位教官不同意。学员飞得特别好时他表扬，下一次往往飞得差些。飞得特别差时他痛骂，下一次往往好些。所以他认为表扬没用，批评管用。
+
+    （1）随便挑一名学员。设他前后两次的成绩:term[标准化]{id="math.probability.standardization"}以后服从相关系数为$\rho$的:term[二元正态分布]{id="math.probability.multivariate-normal-distribution"}，${0<\rho<1}$。讲解说过，这样的两次成绩会向平均回归，用不着什么原因。
+
+    取${\rho=0.5}$，并设表扬、批评都毫无作用。第一次标准化成绩是$2$的学员受了表扬，是$-2$的挨了骂。这两类学员第二次成绩的:term[条件期望]{id="math.probability.conditional-expectation"}各是多少？教官会把这两段落差各算成什么？
+
+    （2）设每次的成绩是本领加上这一次的发挥，本领和两次的发挥记作$T$、$E_1$、$E_2$，三者:term[相互独立]{id="math.probability.independent-random-variables"}。$T$服从${N(\mu,\tau^2)}$，${\tau>0}$。两次的发挥都服从${N(0,\varepsilon^2)}$，${\varepsilon>0}$。
+
+    这时$\rho$由什么定？人和人的本领差得不多、每次发挥起伏大的项目，回归得更明显还是更不明显？
+
+    （3）有学校发现，这次考砸了的学生补课以后，下次进步最大，就说补课效果好。这个说法有什么问题？怎样比较，才能看出补课到底有没有用？
+  hints:
+    - |
+      第（1）问：给定第一次的成绩$x$，第二次成绩的条件期望是多少？教官看到的落差，是拿哪两次比的？
+
+      第（2）问：两次成绩的:term[协方差]{id="math.probability.covariance"}里，哪一部分是共有的？第（3）问：这次考砸的学生，下次就算不补课，平均会怎样？
+    - |
+      第（1）问：由讲解里条件分布的定理，第二次成绩的条件期望是$\rho x$，比$x$更靠近 0。
+
+      第（2）问：把三者标准化，两次成绩就是三个独立标准正态的一次式。由[多元正态分布](lesson:math.probability.multivariate-normal#thm-mvn-moments)一节的定理 1，协方差是两组系数的点积。第（3）问：要一组同样考砸、却没有补课的学生作对照。
+    - |
+      （1）由条件分布的定理，第一次标准化成绩是$x$时，第二次的:term[条件期望]{id="math.probability.conditional-expectation"}是$\rho x$。取${\rho=0.5}$，第一次是$2$的，第二次平均是$1$，低了 1。第一次是$-2$的，第二次平均是$-1$，高了 1。
+
+      教官的表扬、批评，正好都跟在特别好、特别差的那一次后面。他把前一段落差算成表扬的坏处，把后一段算成批评的功劳。表扬、批评毫无作用时，这两段落差全是向平均回归。
+
+      （2）记${Z_1=\frac{T-\mu}\tau}$、${Z_2=\frac{E_1}\varepsilon}$、${Z_3=\frac{E_2}\varepsilon}$，它们相互独立，都服从标准正态分布（standard normal distribution）。两次成绩的系数分别是$(\tau,\varepsilon,0)$和$(\tau,0,\varepsilon)$。由定理 1，协方差是$\tau^2$，两次的方差都是${\tau^2+\varepsilon^2}$。
+
+      于是${\rho=\frac{\tau^2}{\tau^2+\varepsilon^2}}$，本领的方差占的比例越小，$\rho$越小。人和人的本领差得不多、每次发挥起伏大的项目，$\rho$小，回归更明显。一次特别好，多半是这一次发挥得好，好发挥不会接着来。
+
+      （3）考砸的学生里，不少只是这次发挥差。下次就算不补课，平均也会回升，这就是回归。拿他们的进步当补课的效果，就把回归算进去了。
+
+      要比较，得把考砸的学生随机分成两组，一组补课、一组不补，比两组下次的平均成绩。教官那件事也一样：同样表现的学员，随机地表扬一部分、批评一部分，再比后来的表现。
+  reference: |
+    要点：（1）由条件分布的定理，$\E(Y\mid X=x)=\rho x$。$\rho=0.5$ 时，$x=2$ 的条件期望是 1，$x=-2$ 的是 $-1$，落差各是 1，与奖惩无关。奖惩的时机恰好跟着极端的成绩，于是批评之后总像有进步、表扬之后总像退步。卡尼曼的结论正是：教官看到的是回归，不是惩罚有效。
+
+    （2）$X_i=\mu+\tau Z_1+\varepsilon Z_{i+1}$，由多元正态一节定理 1（行的点积），$\Cov(X_1,X_2)=\tau^2$，$\Var X_i=\tau^2+\varepsilon^2$，$\rho=\frac{\tau^2}{\tau^2+\varepsilon^2}$。$\varepsilon^2$ 相对大时 $\rho$ 小，回归强。$\varepsilon\to0$ 时 $\rho\to1$，几乎不回归。题干没说 $(X_1,X_2)$ 是二元正态，第（2）问只要协方差的计算；答出 $\rho$ 的式子和方向即可。
+
+    （3）只看补课组自己前后比，回归和补课的作用混在一起，分不开。对照组要同样被选出（同样考砸）、随机分组、不补课。两组的回归一样大，差别才是补课的作用。也可以说按这次的成绩挑人就会带来回归，挑得越极端回归越大。答到随机对照、或者同等条件的对照组即可。
+
+- id: p8
+  tier: thinking
+  statement: |
+    讲解里的回归线和条件期望，都是对二元正态说的。设$(X,Y)$只是有:term[联合密度]{id="math.probability.joint-density"}，都有:term[方差]{id="math.probability.variance"}，标准差$\sigma_X$、$\sigma_Y$都大于 0，不一定服从二元正态分布。
+
+    （1）讲解里求最好的直线，用到的只是均值、方差和协方差。照同样的办法，用直线${a+bX}$去猜这里的$Y$，${\E\bigl((Y-a-bX)^2\bigr)}$最小时，两个系数各是多少？
+
+    （2）举一个有联合密度的例子，使${\E(Y\mid X=x)}$不是$x$的一次式。给定${X=x}$时，$Y$的条件方差也要随$x$变。
+
+    （3）对一般的$(X,Y)$，都标准化以后，最好的直线斜率是:term[相关系数]{id="math.probability.correlation-coefficient"}$\rho$，${|\rho|<1}$时它比 1 平。这能不能保证：$X$偏离平均很远时，$Y$的:term[条件期望]{id="math.probability.conditional-expectation"}离平均更近？
+  hints:
+    - |
+      （1）把${(Y-a-bX)^2}$展开，逐项求期望，看它是$a$、$b$的什么函数。
+
+      （2）试试区域上的:term[均匀分布]{id="math.probability.uniform-distribution"}（uniform distribution），让竖线截出的线段长短随$x$变。（3）找一个相关系数小于 1、条件期望却比$x$长得快的例子。
+    - |
+      （1）配方以后，它是${\Var(Y)-2b\Cov(X,Y)+b^2\Var(X)}$加上${\bigl(\E(Y)-a-b\E(X)\bigr)^2}$。
+
+      （2）取$(X,Y)$在${0<x<1}$、${0<y<x^2}$围成的区域上服从均匀分布。（3）设$X$服从标准正态分布。给定${X=x}$时，$Y$服从${N\bigl(\frac{x^3}5,\ \frac25\bigr)}$。
+    - |
+      （1）照[协方差与相关系数](lesson:math.probability.covariance#thm-linearity-density)一节的定理 2 展开、逐项求期望，再配方：
+
+      $$
+      \E\bigl((Y-a-bX)^2\bigr)=\Var(Y)-2b\Cov(X,Y)+b^2\Var(X)+\bigl(\E(Y)-a-b\E(X)\bigr)^2 .
+      $$
+
+      所以${b=\frac{\Cov(X,Y)}{\Var(X)}}$，${a=\E(Y)-b\E(X)}$。标准化以后，${b=\rho}$。
+
+      （2）区域的面积是$\frac13$，联合密度在区域上是$3$。给定${X=x}$时，$Y$在$(0,x^2)$上服从均匀分布。条件期望是$\frac{x^2}2$，不是一次式。条件方差是$\frac{x^4}{12}$，随$x$变。
+
+      （3）不能保证。设$X$服从标准正态分布。给定${X=x}$时，$Y$服从${N\bigl(\frac{x^3}5,\ \frac25\bigr)}$，联合密度规定为两个密度之积。
+
+      照[正态分布](lesson:math.probability.normal-distribution#thm-normal-moments)那一节求方差的办法分部积分，得${\E(X^{2k})=(2k-1)\E(X^{2k-2})}$。所以${\E(X^4)=3}$、${\E(X^6)=15}$，由它们可以算出，$Y$的均值是 0、方差是 1。${\Cov(X,Y)=\frac35}$，所以${\rho=0.6}$。
+
+      可${x=3}$时，条件期望是${\frac{27}5=5.4}$，比$3$离平均远得多。对一般的分布，能保证的只是最好的直线斜率的绝对值不超过 1。条件期望正好落在这条直线上、条件方差处处一样，靠的是二元正态。
+  reference: |
+    （1）展开逐项求期望：$\E\bigl((Y-a-bX)^2\bigr)=\Var(Y-bX)+(\E Y-a-b\E X)^2$，$\Var(Y-bX)=\Var Y-2b\Cov+b^2\Var X$，$b=\Cov/\Var X$，$a=\E Y-b\E X$。和讲解的推导一样，只用到二阶矩。
+
+    （2）$D=\{0<x<1,\ 0<y<x^2\}$，面积 $\frac13$，$f=3$，$f_X(x)=3x^2$，条件分布 $U(0,x^2)$，$\E(Y\mid X=x)=\frac{x^2}2$，条件方差 $\frac{x^4}{12}$。别的例子也行，只要两条都满足。
+
+    （3）$f(x,y)=\varphi(x)\cdot$（$N(x^3/5,\,2/5)$ 的密度）。$\E Y=\E(X^3)/5=0$，$\E(Y^2)=\E(X^6)/25+\frac25=\frac{15}{25}+\frac{10}{25}=1$，$\Cov=\E(X^4)/5=\frac35$。$x=3$ 时条件期望 $5.4>3$；$x>\sqrt5\approx2.236$ 时都不回归。要点：最好的直线只描述「平均意义」上的线性趋势；条件期望是否回归要看条件期望本身；二元正态时两者重合、条件方差不变。答出「不能」并给出条件期望非线性的例子即可。

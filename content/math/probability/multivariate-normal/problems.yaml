@@ -1,0 +1,338 @@
+- id: p1
+  tier: easy
+  statement: |
+    设$(X_1,X_2)$服从:term[二元正态分布]{id="math.probability.multivariate-normal-distribution"}，均值向量是$(1,2)\T$，:term[协方差矩阵]{id="math.probability.covariance-matrix"}是
+
+    $$
+    \Sigma=\begin{pmatrix}4&1.5\\ 1.5&9\end{pmatrix} .
+    $$
+
+    依次求$X_1$、$X_2$的:term[相关系数]{id="math.probability.correlation-coefficient"}和${P(X_1+X_2>6)}$，后者保留四位小数。给${\Phi(0.75)\approx0.7734}$。
+  answer:
+    type: tuple
+    value: [0.25, 1-0.7733726476]
+  tolerance: { abs: 1.0e-4 }
+  hints:
+    - |
+      协方差矩阵的对角元、另两个元各是什么？$X_1+X_2$是两个分量的一次式，由讲解里定理 4 的 (2)，它服从什么分布？
+    - |
+      对角元是两个方差，另两个元是协方差。相关系数是协方差除以两个标准差之积。取${\vb b=(1,1)\T}$，均值是$\vb b\T\boldsymbol\mu$，方差是$\vb b\T\Sigma\vb b$。
+    - |
+      两个标准差是 2、3，相关系数是${\frac{1.5}{2\times3}=0.25}$。$X_1+X_2$的均值是 3，方差是${4+9+2\times1.5=16}$，标准差是 4。
+
+      所以${P(X_1+X_2>6)=1-\Phi\bigl(\frac{6-3}4\bigr)=1-\Phi(0.75)\approx0.2266}$。填$(0.25,\ 0.2266)$。
+  solution: |
+    协方差矩阵的对角元是两个方差，所以两个标准差是 2、3。另两个元是协方差 1.5，相关系数是${\frac{1.5}{2\times3}=0.25}$。
+
+    由讲解里定理 4 的 (2)，取${\vb b=(1,1)\T}$。$X_1+X_2$的均值是${1+2=3}$，方差是
+
+    $$
+    \vb b\T\Sigma\vb b=4+9+2\times1.5=16 .
+    $$
+
+    方差大于 0，所以$X_1+X_2$服从$N(3,16)$，标准差是 4。于是${P(X_1+X_2>6)=1-\Phi(0.75)\approx0.2266}$。6 比均值高出 0.75 个标准差，和超过 6 的机会不到四分之一。
+
+- id: p2
+  tier: easy
+  statement: |
+    设$(X_1,X_2)$服从:term[二元正态分布]{id="math.probability.multivariate-normal-distribution"}，:term[协方差矩阵]{id="math.probability.covariance-matrix"}$\Sigma$可逆。下面哪些一定成立？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        $\Sigma^{-1}$的第一个对角元等于$\frac1{\Var(X_1)}$
+      - |
+        $X_1$服从正态分布
+      - |
+        ${\Cov(X_1,X_2)=0}$时，$X_1$与$X_2$相互独立
+      - |
+        $X_1$、$X_2$的联合密度能写成两者各自的密度之积
+      - |
+        $X_1-2X_2$服从正态分布
+    value: [2, 3, 5]
+  hints:
+    - |
+      选项 B、E 都是一次式，由讲解里定理 4 的 (2)，要看方差$\vb b\T\Sigma\vb b$是不是大于 0。$\Sigma$可逆时它能不能是 0？选项 A 用二阶矩阵的逆写出$\Sigma^{-1}$。选项 C 看讲解里的定理 5，选项 D 想想相关系数不是 0 的情形。
+    - |
+      设${\vb X=A\vb Z+\boldsymbol\mu}$。由${\det\Sigma=(\det A)^2}$，$A$可逆。所以${\vb b\ne\vb 0}$时${A\T\vb b\ne\vb 0}$，方差${|A\T\vb b|^2>0}$。
+
+      记两个标准差为$\sigma_1$、$\sigma_2$，相关系数为$\rho$。$\Sigma^{-1}$的第一个对角元是$\frac{\sigma_2^2}{\det\Sigma}$。
+    - |
+      选项 B 取${\vb b=(1,0)\T}$，选项 E 取${\vb b=(1,-2)\T}$，方差都大于 0，都服从正态分布。选项 C 就是讲解里的定理 5，成立。
+
+      选项 A：$\Sigma^{-1}$的第一个对角元是$\frac1{\sigma_1^2(1-\rho^2)}$。${\rho\ne0}$时它不等于$\frac1{\sigma_1^2}$，不一定成立。选项 D：联合密度能写成乘积时两者独立，协方差是 0，所以${\rho\ne0}$时不成立。所以选 B、C、E。
+  solution: |
+    设${\vb X=A\vb Z+\boldsymbol\mu}$，${AA\T=\Sigma}$。由${\det\Sigma=(\det A)^2\ne0}$，$A$可逆。$\vb b$不是零向量时$A\T\vb b$也不是，于是${\vb b\T\Sigma\vb b=|A\T\vb b|^2>0}$。
+
+    选项 B 成立：取${\vb b=(1,0)\T}$，由讲解里定理 4 的 (2)，$X_1$的方差大于 0，服从正态分布。选项 E 成立：取${\vb b=(1,-2)\T}$，道理一样。选项 C 成立：这就是讲解里的定理 5，这时$\Sigma$是对角矩阵，对角元都大于 0。
+
+    选项 A 不一定成立：记两个标准差为$\sigma_1$、$\sigma_2$，相关系数为$\rho$。由二阶矩阵的逆，$\Sigma^{-1}$的第一个对角元是$\frac1{\sigma_1^2(1-\rho^2)}$。${\rho\ne0}$时，它比$\frac1{\Var(X_1)}$大。
+
+    选项 D 不一定成立：联合密度能写成两个密度之积时，由[判定独立的那条定理](lesson:math.probability.joint-distributions#thm-independence-criteria)的 (2)，两者独立，协方差是 0。所以${\rho\ne0}$时，联合密度写不成这样的乘积。所以选 B、C、E。
+
+- id: p3
+  tier: medium
+  statement: |
+    车载导航要判断车在哪条车道上。设车正好沿一条车道的正中间行驶，车道宽 3.5 米。定位误差$\vb X$（东、北两个分量，米）服从$N(\vb 0,\Sigma)$，数都是设的：
+
+    $$
+    \Sigma=\begin{pmatrix}3&1.5\\ 1.5&2\end{pmatrix} .
+    $$
+
+    误差在垂直于道路的方向上的分量，绝对值超过 1.75 米时，导航就把车放到了隔壁车道。
+
+    依次求两个概率，都保留三位小数。一是路沿东北—西南走向时，车被放到隔壁车道的概率。二是路沿西北—东南走向时的这个概率。给${\Phi(1.75)\approx0.9599}$，${\Phi(0.875)\approx0.8092}$。
+
+    有人只看东、北两个方向的:term[标准差]{id="math.probability.standard-deviation"}，说垂直于路的误差，标准差总在这两个数之间。这个说法对吗？
+  answer:
+    type: tuple
+    value: [0.08011831, 0.3815739]
+  tolerance: { abs: 5.0e-4 }
+  hints:
+    - |
+      垂直于道路的方向用一个单位向量$\vb n$表示，误差在这个方向上的分量是$\vb n\T\vb X$。由讲解里定理 4 的 (2)，它服从什么分布？两条路的$\vb n$各是什么？
+    - |
+      东北—西南走向的路沿$(1,1)$方向，垂直于它的单位向量取${\vb n=\frac1{\sqrt2}(1,-1)\T}$。西北—东南走向的路沿$(-1,1)$方向，取${\vb n=\frac1{\sqrt2}(1,1)\T}$。方差是$\vb n\T\Sigma\vb n$。放错车道是${|\vb n\T\vb X|>1.75}$，两边都要算。
+    - |
+      第一条路：${\vb n\T\Sigma\vb n=\frac12(3-2\times1.5+2)=1}$，标准差是 1。概率是${2\bigl(1-\Phi(1.75)\bigr)\approx0.080}$。
+
+      第二条路：${\vb n\T\Sigma\vb n=\frac12(3+2\times1.5+2)=4}$，标准差是 2。概率是${2\bigl(1-\Phi(0.875)\bigr)\approx0.382}$。填$(0.080,\ 0.382)$。
+
+      东、北两个方向的标准差是$\sqrt3\approx1.73$、$\sqrt2\approx1.41$，第二条路却是 2，说法不对。
+  solution: |
+    取垂直于路的单位向量$\vb n$。由讲解里定理 4 的 (2)，误差在这个方向上的分量$\vb n\T\vb X$均值是 0，方差是$\vb n\T\Sigma\vb n$。方差大于 0 时，它服从正态分布。
+
+    东北—西南走向的路沿$(1,1)$方向，取${\vb n=\frac1{\sqrt2}(1,-1)\T}$，方差是${\frac12(3-3+2)=1}$。由正态分布的对称，放错车道的概率是${P(|\vb n\T\vb X|>1.75)=2\bigl(1-\Phi(1.75)\bigr)\approx0.080}$。
+
+    西北—东南走向的路沿$(-1,1)$方向，取${\vb n=\frac1{\sqrt2}(1,1)\T}$，方差是${\frac12(3+3+2)=4}$，标准差是 2。概率是${2\bigl(1-\Phi(0.875)\bigr)\approx0.382}$，近于前一条路的 5 倍。
+
+    东、北两个方向的标准差只有约 1.73、1.41，第二条路却是 2，那个说法不对。两个方向的误差正相关，在东北方向上叠在一起，而垂直于第二条路的正是这个方向。
+
+- id: p4
+  tier: medium
+  statement: |
+    导航和测量里，常在地图上画一个误差椭圆（error ellipse）。设一次定位的误差$\vb X$（东、北两个分量，米）服从$N(\vb 0,\Sigma)$，$\Sigma$可逆。${\{\vb x:\ \vb x\T\Sigma^{-1}\vb x\le k^2\}}$是一个椭圆，${k=1}$时常叫作$1\sigma$误差椭圆。它沿每条主轴的半轴，正好是误差在那个方向上的分量的:term[标准差]{id="math.probability.standard-deviation"}。
+
+    一维时，误差落在$\pm\sigma$以内的概率约是$68\%$。依次求两个数：误差落在$1\sigma$误差椭圆里的概率，保留四位小数。使这个概率是$95\%$的$k$，保留三位小数。
+  answer:
+    type: tuple
+    value: [1-exp(-0.5), sqrt(2*log(20))]
+  tolerance: { abs: 5.0e-4 }
+  hints:
+    - |
+      照定义写${\vb X=A\vb Z}$，$\vb Z$是二维标准正态向量。$\vb X\T\Sigma^{-1}\vb X$用$\vb Z$写出来是什么？然后要用的是哪道例题？
+    - |
+      $A$可逆，${\Sigma^{-1}=(A^{-1})\T A^{-1}}$，所以${\vb X\T\Sigma^{-1}\vb X=|\vb Z|^2}$。落在椭圆里，就是$\vb Z$落在半径为$k$的圆盘里。照例 1（取${\sigma=1}$）算这个概率。
+    - |
+      由例 1，${P(|\vb Z|\le k)=1-e^{-k^2/2}}$。${k=1}$时是${1-e^{-1/2}\approx0.3935}$。要它等于 0.95，${e^{-k^2/2}=0.05}$，${k=\sqrt{2\ln20}\approx2.448}$。填$(0.3935,\ 2.448)$。
+  solution: |
+    照定义，${\vb X=A\vb Z}$，$\vb Z$是二维标准正态向量，${AA\T=\Sigma}$。$\Sigma$可逆，所以$A$可逆，${\Sigma^{-1}=(A^{-1})\T A^{-1}}$。于是${\vb X\T\Sigma^{-1}\vb X=(A^{-1}\vb X)\T(A^{-1}\vb X)=|\vb Z|^2}$。
+
+    $\vb X$落在椭圆里，就是$\vb Z$落在半径为$k$的圆盘里。由例 1 取${\sigma=1}$，这个概率是${1-e^{-k^2/2}}$。${k=1}$时是${1-e^{-1/2}\approx0.3935}$。要它等于 0.95，就要${e^{-k^2/2}=0.05}$，${k=\sqrt{2\ln20}\approx2.448}$。
+
+    $1\sigma$误差椭圆只框住约$39\%$的定位，不是一维时的$68\%$。要框住$95\%$，椭圆得放大到约 2.45 倍，也不是一维时的 1.96 倍。落进椭圆要两个方向上的误差合起来都小，所以同样的$k$，平面上框住的比例比一维时小。
+
+- id: p5
+  tier: hard
+  statement: |
+    设$\vb Z$是二维标准正态向量，$\boldsymbol\mu$是二维列向量。两个 2 阶矩阵满足${AA\T=A'A'^{\mathsf T}}$，记作$\Sigma$，它不可逆。讲解里由密度说明了，$\Sigma$可逆时，$A\vb Z+\boldsymbol\mu$落在每个矩形里的概率只由均值向量和$\Sigma$定。下面证明$\Sigma$不可逆时也是这样。
+
+    （1）${\Sigma=0}$时，证明${A=A'=0}$。
+
+    （2）设${\Sigma\ne0}$。证明有二维列向量$\vb s$和单位列向量$\vb u$，使${A=\vb s\vb u\T}$。再证明${\Sigma=\vb s\vb s\T}$。
+
+    （3）记${W=\vb u\T\vb Z}$。说明$W$服从$N(0,1)$，并且${A\vb Z+\boldsymbol\mu=W\vb s+\boldsymbol\mu}$。
+
+    （4）$A'$也照第（2）问写成$\vb s'\vb u'^{\mathsf T}$。证明${\vb s'=\vb s}$或${\vb s'=-\vb s}$。再证明对每个矩形$R$，${P(A\vb Z+\boldsymbol\mu\in R)=P(A'\vb Z+\boldsymbol\mu\in R)}$。
+  hints:
+    - |
+      $\Sigma$的对角元是$A$各行长度的平方。$\Sigma$不可逆时，$\det A$是多少？$A$的两行有什么关系？最后一问里，${W\vb s+\boldsymbol\mu\in R}$能不能写成$W$落在一个区间里？
+    - |
+      由${\det\Sigma=(\det A)^2}$，${\det A=0}$，二阶时这说明两行成比例。取不为零的一行，除以它的长度得$\vb u$，两行都是$\vb u\T$的倍数。$\vb s\vb s\T$的元素是$s_is_j$，由它定出$\vb s$，只差一个正负号。$-W$也服从$N(0,1)$。
+    - |
+      （1）$\Sigma$的对角元是$A$各行长度的平方。${\Sigma=0}$时两行都是零，${A=0}$，$A'$也一样。
+
+      （2）${\det\Sigma=\det A\det A\T=(\det A)^2=0}$，所以${a_{11}a_{22}-a_{12}a_{21}=0}$。若第一行$(p,q)$不是零，这个式子说第二行和$(q,-p)$正交，第二行只能是$(p,q)$的倍数。第一行是零时也成比例，所以两行总成比例。
+
+      ${\Sigma\ne0}$，所以有一行$\vb r\T$不是零。令${\vb u=\vb r/|\vb r|}$，两行都写成$s_i\vb u\T$。记${\vb s=(s_1,s_2)\T}$，就是${A=\vb s\vb u\T}$，于是${\Sigma=\vb s\vb u\T\vb u\vb s\T=\vb s\vb s\T}$。
+
+      （3）由${|\vb u|=1}$和讲解里的定理 3，$W$服从$N(0,1)$。${A\vb Z=\vb s(\vb u\T\vb Z)=W\vb s}$。
+
+      （4）${\vb s\vb s\T=\vb s'\vb s'^{\mathsf T}}$，又${\Sigma\ne0}$，所以有${s_i\ne0}$。比较第$i$个对角元，得${s_i'=\varepsilon s_i}$，$\varepsilon$取正 1 或负 1。再比较$(i,j)$元，${s_is_j=s_i's_j'}$，得${s_j'=\varepsilon s_j}$。所以${\vb s'=\varepsilon\vb s}$。
+
+      于是${A'\vb Z+\boldsymbol\mu=(\varepsilon W')\vb s+\boldsymbol\mu}$，其中${W'=\vb u'^{\mathsf T}\vb Z}$。$\varepsilon W'$等于$(\varepsilon\vb u')\T\vb Z$，由定理 3 也服从$N(0,1)$。设$V$服从$N(0,1)$，${V\vb s+\boldsymbol\mu\in R}$拆成两个坐标各落在一个区间里。
+
+      每个坐标的条件，${s_j\ne0}$时是$V$落在一个区间里，${s_j=0}$时总成立或总不成立。两个合起来，就是$V$落在一个区间$I$里，$I$可以是空集。这个区间只由$\vb s$、$\boldsymbol\mu$和矩形定，和$V$是哪一个无关。所以两个概率都等于${P(V\in I)}$，相等。
+  reference: |
+    （1）$\Sigma=AA\T$的第$i$个对角元是第$i$行长度的平方。全为零就是$A=0$，$A'$同理。
+
+    （2）${\det\Sigma=(\det A)^2}$（乘积的行列式、转置不变），不可逆即${\det\Sigma=0}$，故${\det A=0}$。二阶时${a_{11}a_{22}-a_{12}a_{21}=0}$。若第一行${(p,q)\ne\vb 0}$，第二行和$(q,-p)$正交，只能是$(p,q)$的倍数。第一行是零时也成比例。
+
+    取不为零的一行$\vb r\T$，${\vb u=\vb r/|\vb r|}$，各行是$s_i\vb u\T$，${\Sigma=\vb s(\vb u\T\vb u)\vb s\T=\vb s\vb s\T}$。
+
+    （3）定理 3，${\vb c=\vb u}$，${|\vb c|=1}$，${m=0}$。$A\vb Z$的第$i$个分量是${s_i\vb u\T\vb Z=s_iW}$。
+
+    （4）$\vb s\ne\vb 0$。取$s_i\ne0$，由${s_i^2=s_i'^2}$得${s_i'=\varepsilon s_i}$，再由${s_is_j=s_i's_j'}$得${s_j'=\varepsilon s_j}$。${A'\vb Z+\boldsymbol\mu=(\varepsilon W')\vb s+\boldsymbol\mu}$，$\varepsilon W'=(\varepsilon\vb u')\T\vb Z$服从$N(0,1)$。
+
+    矩形${R=\{a_1<x_1\le b_1,\ a_2<x_2\le b_2\}}$。$V\vb s+\boldsymbol\mu\in R$即对$j=1,2$都有${a_j<s_jV+\mu_j\le b_j}$。$s_j>0$、$s_j<0$时各是$V$落在一个区间里，$s_j=0$时是$\Omega$或$\varnothing$。
+
+    两个区间之交仍是区间（或空集），记为$I$，和$V$取哪一个无关。$W$、$\varepsilon W'$都服从$N(0,1)$，落在$I$里的概率相同，都是$\Phi$之差。
+
+    要点：退化时分布由一维的$W$和方向$\vb s$决定。$\vb s$由$\Sigma$定到正负号，正负号被$N(0,1)$的对称性吸收。批改时看第（2）问「行列式为零即两行成比例」有没有交代，第（4）问的正负号是否处理，不能直接说$\vb s'=\vb s$。
+
+- id: p6
+  tier: hard
+  statement: |
+    手机静止放在一处，每秒报一次位置。只看东西方向，第$k$秒的定位误差记作$X_k$（米）。造成误差的大气、遮挡变得慢，相邻两秒的误差多半同号。
+
+    设$\vb Z$是$n$维标准正态向量。取常数${\sigma>0}$、${0<\rho<1}$，令
+
+    $$
+    X_1=\sigma Z_1,\qquad X_{k+1}=\rho X_k+\sigma\sqrt{1-\rho^2}\,Z_{k+1}\quad(k=1,\dots,n-1) ,
+    $$
+
+    这是设的模型。
+
+    （1）证明${\vb X=(X_1,\dots,X_n)\T}$服从:term[多元正态分布]{id="math.probability.multivariate-normal-distribution"}，每个$X_k$都服从$N(0,\sigma^2)$。再证明${i\le j}$时，${\Cov(X_i,X_j)=\sigma^2\rho^{\,j-i}}$。
+
+    （2）把$n$秒的读数取平均，记作$\bar X$。证明$\bar X$服从正态分布，方差是
+
+    $$
+    v_n=\frac{\sigma^2}{n^2}\Bigl(n+2\sum_{k=1}^{n-1}(n-k)\rho^k\Bigr) .
+    $$
+
+    （3）证明${n\to\infty}$时，$nv_n$趋于$\sigma^2\frac{1+\rho}{1-\rho}$。
+
+    （4）有人说，静止采 60 秒取平均，误差的:term[标准差]{id="math.probability.standard-deviation"}就缩成原来的$\frac1{\sqrt{60}}$。取${\rho=0.9}$，照第（3）问的极限估算，60 个读数的平均抵得上几个相互独立的读数？标准差约是原来的多少倍？这个说法错在哪里？
+  hints:
+    - |
+      第（1）问：用归纳法说明每个$X_k$都是$Z_1,\dots,Z_k$的一次式。协方差用讲解里的定理 1，看$A$的两行的点积。第（2）问用定理 4 的 (2)，各分量的系数都取$\frac1n$。第（3）问把$nv_n$写成$\sigma^2$乘一个和，逐项看极限。
+
+      第（4）问：$k$个相互独立的读数取平均，方差是$\frac{\sigma^2}k$。
+    - |
+      第（1）问：记$A$的第$k$行为$\vb a_k\T$。第$k$个分量是 1、其余是 0 的列向量记作$\vb e_k$。由模型，${\vb a_1=\sigma\vb e_1}$，${\vb a_{k+1}=\rho\vb a_k+\sigma\sqrt{1-\rho^2}\,\vb e_{k+1}}$。$\vb a_k$只有前$k$个分量可能不为 0。
+
+      第（2）问：$\vb b\T\Sigma\vb b$是$\Sigma$的全部元素之和除以$n^2$。数一数${|i-j|=k}$的元素有几个。第（3）问：记${S=\sum_{k=1}^{n-1}k\rho^k}$，看$S-\rho S$。
+    - |
+      （1）对$k$归纳：$X_1$是$Z_1$的倍数。设$X_k$是$Z_1,\dots,Z_k$的一次式。由模型，下一个$X_{k+1}$只多用到$Z_{k+1}$。所以有$n$阶矩阵$A$使${\vb X=A\vb Z}$。
+
+      照定义，$\vb X$服从多元正态分布，均值向量是$\vb 0$。记$A$的第$k$行为$\vb a_k\T$。第$k$个分量是 1、其余是 0 的列向量记作$\vb e_k$。由模型，${\vb a_1=\sigma\vb e_1}$，${\vb a_{k+1}=\rho\vb a_k+\sigma\sqrt{1-\rho^2}\,\vb e_{k+1}}$。
+
+      $\vb a_k$只有前$k$个分量可能不为 0。所以${i\le k}$时，${\vb a_i\cdot\vb e_{k+1}=0}$。由讲解里的定理 1，${\Cov(X_i,X_j)=\vb a_i\cdot\vb a_j}$。
+
+      先看方差。${|\vb a_1|^2=\sigma^2}$，又${|\vb a_{k+1}|^2=\rho^2|\vb a_k|^2+\sigma^2(1-\rho^2)}$，交叉项是 0。归纳得每个$X_k$的方差都是$\sigma^2$。它大于 0，由定理 4 的 (2)，$X_k$服从$N(0,\sigma^2)$。
+
+      再对$j$归纳。${i\le j}$时，${\vb a_i\cdot\vb a_{j+1}=\rho\,\vb a_i\cdot\vb a_j}$。从${\vb a_i\cdot\vb a_i=\sigma^2}$出发，得${\Cov(X_i,X_j)=\sigma^2\rho^{\,j-i}}$。
+
+      （2）取${\vb b=\frac1n(1,\dots,1)\T}$，则${\bar X=\vb b\T\vb X}$。由定理 4 的 (2)，均值是 0，方差$\vb b\T\Sigma\vb b$是$\Sigma$的全部元素之和除以$n^2$。对角线上$n$个元素都是$\sigma^2$。
+
+      ${|i-j|=k}$的元素有$2(n-k)$个，都是$\sigma^2\rho^k$。相加即得$v_n$，它不小于$\frac{\sigma^2}n$，所以$\bar X$服从正态分布。
+
+      （3）把$v_n$乘上$n$：
+
+      $$
+      nv_n=\sigma^2\Bigl(1+2\sum_{k=1}^{n-1}\rho^k-\frac2n\sum_{k=1}^{n-1}k\rho^k\Bigr) .
+      $$
+
+      第一个和趋于$\frac{\rho}{1-\rho}$。记第二个和为$S$，则${S-\rho S=\sum_{k=1}^{n-1}\rho^k-(n-1)\rho^n}$，不超过$\frac{\rho}{1-\rho}$。所以${S\le\frac{\rho}{(1-\rho)^2}}$，$\frac2nS$趋于 0。于是$nv_n$趋于${\sigma^2\bigl(1+\frac{2\rho}{1-\rho}\bigr)=\sigma^2\frac{1+\rho}{1-\rho}}$。
+
+      （4）取${\rho=0.9}$，${\frac{1+\rho}{1-\rho}=19}$。$n$大时${v_n\approx\frac{19\sigma^2}n}$，和$\frac n{19}$个独立读数的平均一样。照这个极限估算，60 个读数只抵得上约 3.2 个，标准差约是原来的${\frac1{\sqrt{3.16}}\approx0.56}$倍，不是${\frac1{\sqrt{60}}\approx0.13}$。
+
+      照第（2）问的式子精确算，${n=60}$时${nv_n\approx16.0\sigma^2}$，极限值是$19\sigma^2$。按精确值，60 个读数抵得上约 3.75 个，标准差约是原来的 0.52 倍。精确值和极限估算是同一量级。
+
+      平均数的标准差是$\frac\sigma{\sqrt n}$，要各次误差两两不相关。这里相邻的误差强烈正相关，偏差抵不掉。隔 15 秒，相关系数$0.9^{15}$还约有 0.2。
+  reference: |
+    （1）归纳：$X_k$只用到$Z_1,\dots,Z_k$，$\vb X=A\vb Z$，$A$下三角。行向量${\vb a_{k+1}=\rho\vb a_k+\sigma\sqrt{1-\rho^2}\vb e_{k+1}}$，$\vb a_i\perp\vb e_{k+1}$（$i\le k$）。定理 1：$|\vb a_k|^2=\sigma^2$，${\vb a_i\cdot\vb a_j=\sigma^2\rho^{j-i}}$。各分量方差大于 0，由定理 4 (2) 是$N(0,\sigma^2)$。
+
+    （2）$\vb b=\frac1n\vb 1$，$\vb b\T\Sigma\vb b=\frac1{n^2}\sum_{i,j}\sigma^2\rho^{|i-j|}$，$|i-j|=k\ge1$的有$2(n-k)$对。$v_n\ge\sigma^2/n>0$，正态。
+
+    （3）$nv_n/\sigma^2=1+2\sum_{k=1}^{n-1}(1-\frac kn)\rho^k$。$\sum_{k\ge1}k\rho^k=\frac{\rho}{(1-\rho)^2}$有界，除以$n$趋于 0，极限$\frac{1+\rho}{1-\rho}$。别的写法只要把$\frac1n\sum k\rho^k\to0$交代清楚就算对。
+
+    （4）数值：$\rho=0.9$，等效个数$\frac{n(1-\rho)}{1+\rho}=\frac{60}{19}\approx3.16$，标准差约$0.56$倍。精确算$n=60$：$v_{60}\approx0.26676\sigma^2$，标准差约$0.516\sigma$，等效约 3.75 个，和极限估算同一量级，答哪个都算对。
+
+    错在哪里：$\frac\sigma{\sqrt n}$要两两不相关（或独立）。正相关时协方差项都是正的，平均数的方差远大于$\frac{\sigma^2}n$。要么隔开足够长的时间取点，要么承认等效的独立个数只有$\frac{n(1-\rho)}{1+\rho}$。批改时看（1）是否写出$\vb X=A\vb Z$（不是只说「每个$X_k$是正态」就算多元正态），（3）里$\frac1n\sum k\rho^k\to0$是否交代。
+
+- id: p7
+  tier: thinking
+  statement: |
+    1860 年，麦克斯韦（Maxwell）推导气体分子速度的分布时，用了两条假设。一是速度在三个互相垂直的方向上的分量:term[相互独立]{id="math.probability.independent-random-variables"}、分布相同。二是速度的联合密度只和速率有关，和方向无关。他由此得出，每个分量都服从均值为 0 的正态分布。
+
+    讲解里的推论说，标准正态向量的分量相互独立，转一转分布不变。这道题问反过来的事，为了简单只看平面。
+
+    （1）设$X$、$Y$相互独立，有同一个密度$g$。$g$处处为正、处处可导。设$(X,Y)$的联合密度$g(x)g(y)$只和${x^2+y^2}$有关。证明$g$是某个$N(0,\sigma^2)$的密度。
+
+    （2）两条假设只留一条，还推得出正态吗？各举一个例子。
+
+    （3）第一条假设为什么不像第二条那样显然？平面上手机定位的误差满足这两条吗？不满足时，多元正态分布还用得上吗？
+  hints:
+    - |
+      第（1）问：取${y=0}$，说明${g(x)g(y)=g(0)\,g\bigl(\sqrt{x^2+y^2}\bigr)}$。再看${t\ge0}$的函数${\psi(t)=\ln\frac{g(\sqrt t)}{g(0)}}$满足什么等式。第（2）问：想想正方形、圆盘上的:term[均匀分布]{id="math.probability.uniform-distribution"}（uniform distribution）。第（3）问：联系讲解里的定理 5。
+    - |
+      第（1）问：${\psi(s)+\psi(t)=\psi(s+t)}$对${s,t\ge0}$成立。对$s$求导，$\psi'$是常数。由${\psi(0)=0}$得${\psi(t)=ct}$，即${g(x)=g(0)e^{cx^2}}$。
+
+      第（2）问：圆盘的例子见[联合分布与边缘分布](lesson:math.probability.joint-distributions)第 6 题。第（3）问：分量相互独立、分布相同，又转一转不变，$\Sigma$得是什么样子？
+    - |
+      （1）联合密度只和${x^2+y^2}$有关，记作${g(x)g(y)=k(x^2+y^2)}$。取${y=0}$，得${k(x^2)=g(x)g(0)}$。所以$g$是偶函数，并且${g(x)g(y)=g(0)\,g\bigl(\sqrt{x^2+y^2}\bigr)}$。
+
+      对${t\ge0}$令${\psi(t)=\ln\frac{g(\sqrt t)}{g(0)}}$，则${\psi(0)=0}$。$\psi$连续，在正半轴上可导。取${x=\sqrt s}$、${y=\sqrt t}$，上式两边除以$g(0)^2$再取对数。得到${\psi(s)+\psi(t)=\psi(s+t)}$。
+
+      固定${t>0}$，对${s>0}$求导，得${\psi'(s+t)=\psi'(s)}$。所以$\psi'$在正半轴上是一个常数$c$。由[原函数](lesson:math.calculus.antiderivatives)相差一个常数，再由连续性和${\psi(0)=0}$，得${\psi(t)=ct}$。
+
+      于是${g(x)=g(0)e^{cx^2}}$。$g$的积分是 1，必须${c<0}$，记${c=-\frac1{2\sigma^2}}$。由钟形下的面积，${g(0)=\frac1{\sqrt{2\pi}\,\sigma}}$，$g$正是$N(0,\sigma^2)$的密度。
+
+      （2）只留第一条：$X$、$Y$相互独立，都服从$[-1,1]$上的均匀分布。联合密度在正方形里是$\frac14$，在外面是 0。点$(1.2,0)$和$(0.6\sqrt2,0.6\sqrt2)$离原点一样远，一个在外、一个在里，不合第二条，也不是正态。
+
+      只留第二条：$(X,Y)$在半径为 1 的圆盘上服从均匀分布，联合密度只看离原点多远。由[联合分布与边缘分布](lesson:math.probability.joint-distributions)第 6 题，$X$、$Y$不独立，$X$也不服从正态分布。所以两条缺一不可。
+
+      （3）第二条只说空间里各个方向一样，是对称性。第一条说，知道了一个方向的分量，对别的方向毫无消息。这从对称性看不出来，要靠对分子碰撞的进一步分析。
+
+      手机定位的误差，两个方向常常不一样大，也会相关（例 1），两条都不满足。可它照样可以服从多元正态分布，只是$\Sigma$不是$\sigma^2I$。
+
+      由定理 5 和[协方差与相关系数](lesson:math.probability.covariance#thm-covariance-formula)那一节定理 4 的 (3)，分量独立相当于$\Sigma$是对角矩阵。再要转一转不变，$\Sigma$就得是$\sigma^2I$。两条假设合起来，挑出的是多元正态里最特殊的那一种。
+  reference: |
+    （1）要点：$g(x)g(y)=g(0)g(\sqrt{x^2+y^2})$，$g$偶；$\psi(t)=\ln\frac{g(\sqrt t)}{g(0)}$满足柯西方程$\psi(s+t)=\psi(s)+\psi(t)$（$s,t\ge0$）；可导时$\psi'$为常数，$\psi(t)=ct$，$g(x)=g(0)e^{cx^2}$，可积要$c<0$，归一化得$N(0,\sigma^2)$。只假设连续也行（连续的柯西方程解是线性的），读者用别的办法（如对$x$求导再除以$xg(x)g(y)$，得$\frac{g'(x)}{xg(x)}$为常数）同样算对。
+
+    （2）独立同分布不够：正方形上的均匀分布（或任何独立同分布的非正态）。各向同性不够：圆盘上的均匀分布，或密度正比于$e^{-\sqrt{x^2+y^2}}$。边缘都不是正态。两条合起来才逼出正态。
+
+    （3）开放题。第二条是空间各向同性，物理上自然。第一条是「独立」，没有对称性的根据（一个封闭容器里分子数有限、总能量固定时，分量严格说也不独立）。麦克斯韦后来改用碰撞的分析来推导，这一点不要求答出。手机定位的误差：东北两个方向方差不等、常有相关，两条都不满足，但仍可以是多元正态$A\vb Z$。多元正态里，独立⇔$\Sigma$对角（⇐ 是定理 5，⇒ 是协方差一节定理 4 的 (3)），再加上旋转不变⇔$\Sigma=\sigma^2I$。答到「这两条假设刻画的是$\Sigma=\sigma^2I$的情形，一般的误差用协方差矩阵描述」即可。
+
+- id: p8
+  tier: thinking
+  statement: |
+    讲解里说过：只知道$X$、$Y$各自服从正态分布、又:term[不相关]{id="math.probability.uncorrelated"}，推不出它们:term[相互独立]{id="math.probability.independent-random-variables"}。下面造一个这样的例子。设$X$服从$N(0,1)$，${c>0}$。令
+
+    $$
+    Y=\begin{cases}X, & |X|\le c,\\ -X, & |X|>c.\end{cases}
+    $$
+
+    （1）证明$Y$也服从$N(0,1)$。
+
+    （2）证明${\Cov(X,Y)=4\int_0^cx^2\varphi(x)\,\dd x-1}$，并说明有一个$c$使它等于 0。
+
+    （3）取这样的$c$。$X$、$Y$相互独立吗？$(X,Y)$服从二元正态分布吗？讲解里的定理 5，在这里是哪个条件不满足？
+  hints:
+    - |
+      第（1）问：把${Y\le t}$按$|X|$和$c$的大小拆成两种情形。$X$落在一个区间里，和落在它关于 0 对称的区间里，概率一样吗？第（2）问：$XY$是$X$的函数。第（3）问看$|X|$和$|Y|$，再看$X+Y$。
+    - |
+      由${\Phi(-z)=1-\Phi(z)}$，${P(a<X\le b)=P(-b\le X<-a)}$。$\E(XY)$等于$x^2\varphi$在$[-c,c]$上的积分减去在外面的积分。两个积分之和是${\E(X^2)=1}$。第（3）问里，${|X|>c}$时${X+Y=0}$。
+    - |
+      （1）${P(Y\le t)=P(|X|\le c,\ X\le t)+P(|X|>c,\ X\ge-t)}$。后一项的事件是$X$落在几个区间里。把每个区间换成关于 0 对称的那个，概率不变。换完正是${\{|X|>c,\ X\le t\}}$，所以${P(Y\le t)=P(X\le t)=\Phi(t)}$。
+
+      （2）$XY$是$X$的一个函数，它在每个有限区间上有界，只在$\pm c$处间断。两个期望都是 0，所以$\Cov(X,Y)$就是$\E(XY)$。它等于$x^2\varphi$在$[-c,c]$上的积分减去在外面的积分，两者之和是${\E(X^2)=1}$。$x^2\varphi$是偶函数，所以${\E(XY)=2\int_{-c}^cx^2\varphi\,\dd x-1=4\int_0^cx^2\varphi\,\dd x-1}$。
+
+      记它为$g(c)$。$c$趋于 0 时，$g(c)$趋于$-1$。$c$趋于正无穷时，$g(c)$趋于${4\times\frac12-1=1}$。$g$连续，由介值定理，有$c$使${g(c)=0}$，数值上约是 1.538。
+
+      （3）不独立：总有${|Y|=|X|}$，所以${P(|X|\le1,\ |Y|\le1)=P(|X|\le1)\approx0.683}$。两个概率之积却约是 0.466。不是二元正态：${|X|>c}$时${X+Y=0}$，所以${P(X+Y=0)>0}$。${0<|X|\le c}$时${X+Y=2X\ne0}$，所以$X+Y$既不服从正态分布，也不是常数。
+
+      要是$(X,Y)$服从二元正态，由讲解里的定理 4，$X+Y$只能服从正态分布或是常数，矛盾。所以定理 5 要的条件，$(X,Y)$合起来服从多元正态，在这里不满足。两个分量各自服从正态、协方差为 0 都有，只差这一条，结论就不成立。
+  reference: |
+    （1）对称：由${\Phi(-z)=1-\Phi(z)}$，$X$落在区间$(a,b]$与$[-b,-a)$的概率相等（端点概率为 0）。$\{|X|>c,\ X\ge-t\}$是至多两个区间之并，逐个对称过去得$\{|X|>c,\ X\le t\}$，故${P(Y\le t)=P(X\le t)}$。
+
+    （2）$\Cov(X,Y)$照协方差一节的约定按一个随机变量的函数求：${\E(XY)=\int xh(x)\varphi(x)\,\dd x}$，$h$取$\pm1$。${\int_{|x|\le c}x^2\varphi+\int_{|x|>c}x^2\varphi=1}$，故${\E(XY)=2\int_{|x|\le c}x^2\varphi-1=4\int_0^cx^2\varphi-1}$。分部积分可得${\int_0^cx^2\varphi=\Phi(c)-\frac12-c\varphi(c)}$，$g(c)=0$即${\Phi(c)-c\varphi(c)=\frac34}$，$c\approx1.5382$。只要求说明存在：$g$连续，从$-1$升到 1，介值定理。
+
+    （3）$|X|=|Y|$恒成立，$\{|X|\le1\}$、$\{|Y|\le1\}$是区间事件，${0.6827\ne0.6827^2\approx0.4661}$，不独立。${X+Y}$在${|X|\le c}$时是$2X$、否则是 0，${P(X+Y=0)=P(|X|>c)\approx0.124>0}$，又不恒为 0。二元正态时$X+Y$由定理 4 的 (2) 只能是正态或常数，故$(X,Y)$不是二元正态。
+
+    定理 5 要的是$\vb X$合起来服从多元正态（以及$\Sigma$对角）。这里$\Sigma$确实是单位矩阵，缺的是合起来是多元正态。
+
+    思考的方向：边缘分布定不出联合分布。不相关只是协方差这一个数，独立是整个联合分布的性质。多元正态的联合分布恰好由$\boldsymbol\mu$、$\Sigma$定，才让一个数管得住独立。

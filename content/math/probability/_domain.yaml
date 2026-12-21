@@ -752,7 +752,6 @@ glossary:
       离散型随机变量各取值的概率是$p_k$时，$H=-\sum_kp_k\log_2p_k$比特（$p_k=0$的项按$0$算，级数发散时说熵是无穷大），即取值揭晓时平均带来的信息量。
     definedIn: math.probability.entropy
     anchor: def-information-entropy
-
   - id: math.probability.law-of-large-numbers
     zh: |
       大数定律
@@ -789,3 +788,30 @@ glossary:
       时间轴上的随机到达：有限个两两不相交的时段里的个数相互独立；长$t$的时段里的个数服从参数为$\lambda t$的泊松分布（${\lambda>0}$）。
     definedIn: math.probability.poisson-process
     anchor: def-poisson-process
+  - id: math.probability.multivariate-normal-distribution
+    zh: |
+      多元正态分布
+    en: |
+      multivariate normal distribution
+    brief: |
+      设$\vb Z$的各分量相互独立、都服从$N(0,1)$，$A$是方阵，$\vb X=A\vb Z+\boldsymbol\mu$的分布。均值向量$\boldsymbol\mu$和协方差矩阵$AA\T$定下它。
+    definedIn: math.probability.multivariate-normal
+    anchor: def-multivariate-normal
+  - id: math.probability.covariance-matrix
+    zh: |
+      协方差矩阵
+    en: |
+      covariance matrix
+    brief: |
+      随机向量$\vb X$的各分量都有方差、两两的协方差都有定义时，以$\Cov(X_i,X_j)$为$(i,j)$元的方阵。它对称、半正定，对角元是各分量的方差。
+    definedIn: math.probability.multivariate-normal
+    anchor: def-covariance-matrix
+  - id: math.probability.regression-line
+    zh: |
+      回归线
+    en: |
+      regression line
+    brief: |
+      $(X,Y)$服从二元正态分布（均值$\mu_i$、标准差$\sigma_i$、相关系数${|\rho|<1}$）时的直线${y=\mu_2+\rho\frac{\sigma_2}{\sigma_1}(x-\mu_1)}$。用$a+bX$猜$Y$时它的平方误差的期望最小，${\E(Y\mid X=x)}$也落在它上面。
+    definedIn: math.probability.bivariate-normal
+    anchor: def-regression-line
