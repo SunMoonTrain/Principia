@@ -37,7 +37,7 @@ $\R$里的开球就是$\varepsilon$邻域（neighborhood），开球的说法正
 
 边界情况：极限要是空间里的点。:term[子空间]{id="math.topology.subspace"}（subspace）照用原来的距离，收敛于子空间里的点，在子空间里说和在原空间里说一样；可$\R$的子空间$(0,1]$里，点列$\frac1n$不收敛，它在$\R$里的极限$0$不是这个空间的点。
 
-收不收敛也看:term[度量]{id="math.topology.metric"}（metric）。:term[离散度量]{id="math.topology.discrete-metric"}（discrete metric）下，$B(x,\frac12)$里只有$x$，所以$x_n\to x$当且仅当从某一项起$x_n=x$。$\R$配上离散度量，点列$\frac1n$就不收敛了，它的项各不相同。
+收不收敛也看:term[度量]{id="math.topology.metric"}（metric）。:term[离散度量]{id="math.topology.discrete-metric"}（discrete metric）下，$B(x,\frac12)$里只有$x$，所以${x_n\to x}$当且仅当从某一项起$x_n=x$。$\R$配上离散度量，点列$\frac1n$就不收敛了，它的项各不相同。
 
 ::anchor{id="thm-limit-unique"}
 **定理**　度量空间里，点列至多有一个极限。

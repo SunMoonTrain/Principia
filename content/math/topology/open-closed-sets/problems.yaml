@@ -113,7 +113,7 @@
 
     （2）由此证明：$d(x,y)$和$\frac{d(x,y)}{1+d(x,y)}$的开集相同。后者也是度量，见[度量空间](lesson:math.topology.metric-spaces)第 5 题。
 
-    （3）$\R$上，$|x-y|$和$|x^3-y^3|$（它也是度量，见[度量空间](lesson:math.topology.metric-spaces)第 2 题）的开集相同吗？$|x-y|$和:term[离散度量]{id="math.topology.discrete-metric"}的呢？
+    （3）$\R$上，${|x-y|}$和$|x^3-y^3|$（它也是度量，见[度量空间](lesson:math.topology.metric-spaces)第 2 题）的开集相同吗？${|x-y|}$和:term[离散度量]{id="math.topology.discrete-metric"}的呢？
   hints:
     - |
       （1）两个方向都从定义出发：$B(x,\varepsilon)$自己就是$d$的开集；反过来，一点一点地查。（2）两个方向各用一次（1），每次都是给一个半径、找另一个半径。（3）$x^3$严格递增，$|x^3-y^3|$的开球是怎样的区间？离散度量有哪些开集？

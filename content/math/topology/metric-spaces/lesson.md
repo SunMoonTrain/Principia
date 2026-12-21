@@ -52,7 +52,7 @@ $$
 两边开平方，就是$d_2(x,z)\le d_2(x,y)+d_2(y,z)$。
 :::
 
-同一个集合可以有不同的度量。$d_1(x,y)=\sum_i|x_i-y_i|$（沿着横平竖直的街道走）、$d_\infty(x,y)=\max_i|x_i-y_i|$（只看差得最多的坐标）也是$\R^n$上的度量：(1)、(2) 显然，(3) 由每个坐标的${|x_i-z_i|}\le{|x_i-y_i|}+{|y_i-z_i|}$得到，前者相加，后者取最大。
+同一个集合可以有不同的度量。$d_1(x,y)=\sum_i|x_i-y_i|$（沿着横平竖直的街道走）、${d_\infty(x,y)=\max_i|x_i-y_i|}$（只看差得最多的坐标）也是$\R^n$上的度量：(1)、(2) 显然，(3) 由每个坐标的${|x_i-z_i|}\le{|x_i-y_i|}+{|y_i-z_i|}$得到，前者相加，后者取最大。
 
 ::anchor{id="thm-metric-compare"}
 **定理**　对$\R^n$中任意两点$x$、$y$，都有$d_\infty(x,y)\le d_2(x,y)\le d_1(x,y)\le n\,d_\infty(x,y)$，即$\max_i|x_i-y_i|\le\sqrt{\sum_i(x_i-y_i)^2}\le\sum_i|x_i-y_i|\le n\max_i|x_i-y_i|$。

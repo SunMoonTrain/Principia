@@ -106,7 +106,7 @@ $[0,1]$在$\R$里的补集（complement）$(-\infty,0)\cup(1,+\infty)$是:term[�
 **定理**　度量空间里，每个$\{x\}$都是闭集；离散度量下，每个子集既是开集，又是闭集。
 
 :::proof
-**证明**：$y\ne x$时，$B(y,d(x,y))$不含$x$，所以$\{x\}$的补集是开集。离散度量下，$B(x,\frac12)=\{x\}$总在含$x$的子集里，所以每个子集都是开集；补集也是子集，所以又都是闭集。
+**证明**：$y\ne x$时，$B(y,d(x,y))$不含$x$，所以$\{x\}$的补集是开集。离散度量下，${B(x,\frac12)=\{x\}}$总在含$x$的子集里，所以每个子集都是开集；补集也是子集，所以又都是闭集。
 :::
 
 闭集还有一种说法：$F$里的点列（sequence）:term[收敛]{id="math.topology.convergent-sequence"}（converge）时，:term[极限]{id="math.topology.sequence-limit"}（limit）总在$F$里，$F$「关得住」极限，见[度量空间中的收敛](lesson:math.topology.metric-convergence)。

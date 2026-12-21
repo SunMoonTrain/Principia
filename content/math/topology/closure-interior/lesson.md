@@ -74,7 +74,7 @@ $\R$里的$[0,1)$既不是:term[开集]{id="math.topology.open-set"}，也不是
 
 为什么这样定义：:term[闭包]{id="math.topology.closure"}里的点去掉内点，剩下的就是「边上」的点。由上面两个定理，$x\in\partial A$就是$x$的每个:term[邻域]{id="math.topology.neighborhood"}既与$A$相交，又与$X\setminus A$相交，所以$A$和$X\setminus A$的边界是同一个。$\R$里$[0,1)$的边界是$\{0,1\}$：这两点的每个邻域里既有$[0,1)$的点，又有外面的点，别的点都有一个邻域只碰到一边。平面区域$D$带走向的边界$\partial D$（见[格林公式](lesson:math.vector-calculus.greens-theorem#def-positive-orientation)），去掉走向，就是$D$在$\R^2$里的边界。
 
-于是$X$分成互不相交的三块：$\Int A$、$\partial A$、$\Int(X\setminus A)$，就是里面、边上、外面。反例：边界不一定是细细的一圈，例 1 里$\Q$的边界是整个$\R$。极端的情形：:term[离散拓扑]{id="math.topology.discrete-topology"}（discrete topology）里每个子集既开又闭，$\Int A=A=\overline A$，边界都是$\varnothing$；:term[平凡拓扑]{id="math.topology.trivial-topology"}（trivial topology）里，$\varnothing\ne A\ne X$时$\Int A=\varnothing$，$\overline A=X$，边界是整个$X$。
+于是$X$分成互不相交的三块：$\Int A$、$\partial A$、$\Int(X\setminus A)$，就是里面、边上、外面。反例：边界不一定是细细的一圈，例 1 里$\Q$的边界是整个$\R$。极端的情形：:term[离散拓扑]{id="math.topology.discrete-topology"}（discrete topology）里每个子集既开又闭，$\Int A=A=\overline A$，边界都是$\varnothing$；:term[平凡拓扑]{id="math.topology.trivial-topology"}（trivial topology）里，${\varnothing\ne A\ne X}$时$\Int A=\varnothing$，$\overline A=X$，边界是整个$X$。
 
 复分析证零点只有有限个时说：「以$z^*$为圆心的每个圆盘里都有$K$的点，$z^*$不在$K$里就在$K$的边界上」（见[零点的孤立性与唯一性定理](lesson:math.complex-analysis.identity-theorem#thm-finite-zeros)）。用这一节的话，前半句就是$z^*\in\overline K$，而$\overline K$里不属于$K$的点都不是内点，都在$\partial K$上。
 

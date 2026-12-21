@@ -135,7 +135,7 @@
   statement: |
     说映射（map）$f:X\to Y$:term[连续]{id="math.topology.continuous-map"}（continuous），指$Y$的每个:term[开集]{id="math.topology.open-set"}$V$的原像（preimage）$f^{-1}(V)=\{x\in X:f(x)\in V\}$都是$X$的开集，见[连续映射与同胚](lesson:math.topology.continuous-maps#def-continuous-map)。
 
-    （1）设$X$、$Y$是:term[拓扑空间]{id="math.topology.topological-space"}，$Y$是:term[豪斯多夫空间]{id="math.topology.hausdorff-space"}，$f,g:X\to Y$都连续。证明$\{x\in X:f(x)=g(x)\}$是$X$的:term[闭集]{id="math.topology.closed-set"}。
+    （1）设$X$、$Y$是:term[拓扑空间]{id="math.topology.topological-space"}，$Y$是:term[豪斯多夫空间]{id="math.topology.hausdorff-space"}，$f,g:X\to Y$都连续。证明${\{x\in X:f(x)=g(x)\}}$是$X$的:term[闭集]{id="math.topology.closed-set"}。
 
     （2）由此证明：连续函数$f,g:\R\to\R$在$\Q$上处处相等，就处处相等。实函数的连续和这里说的连续是一回事，见[连续函数的严格定义](lesson:math.analysis.continuity)第 8 题。
 
@@ -144,13 +144,13 @@
     - |
       （1）证补集是开集：$f(x)\ne g(x)$时，用$Y$是豪斯多夫的，把$f(x)$、$g(x)$隔开。（2）$\Q$的闭包（closure）是包含$\Q$的最小的闭集，见[闭包、内部与边界](lesson:math.topology.closure-interior)例 1。（3）逐个看$Y$的开集$V$的原像，分$V$含不含$0_1$讨论。
     - |
-      （1）取$Y$的不相交的开集$V\ni f(x)$、$W\ni g(x)$，看$f^{-1}(V)\cap g^{-1}(W)$。（2）$\{x:f(x)=g(x)\}$是包含$\Q$的闭集，而$\overline\Q=\R$。（3）$t\ne0$属于原像时，看$t$附近不含$0$的一小段；$V$含$0_1$时，它包含某个$I_\varepsilon$，原像就包含$(-\varepsilon,\varepsilon)$。
+      （1）取$Y$的不相交的开集$V\ni f(x)$、$W\ni g(x)$，看$f^{-1}(V)\cap g^{-1}(W)$。（2）${\{x:f(x)=g(x)\}}$是包含$\Q$的闭集，而$\overline\Q=\R$。（3）$t\ne0$属于原像时，看$t$附近不含$0$的一小段；$V$含$0_1$时，它包含某个$I_\varepsilon$，原像就包含$(-\varepsilon,\varepsilon)$。
     - |
       （1）记$E=\{x\in X:f(x)=g(x)\}$，证$X\setminus E$是开集。设$f(x)\ne g(x)$，$Y$是豪斯多夫的，有不相交的开集$V\ni f(x)$、$W\ni g(x)$。$O=f^{-1}(V)\cap g^{-1}(W)$是两个开集的交，是含$x$的开集；$z\in O$时$f(z)\in V$、$g(z)\in W$，所以$f(z)\ne g(z)$，$O\subseteq X\setminus E$。于是$X\setminus E$是它每一点的邻域，是开集，$E$是闭集。
 
       （2）由[连续函数的严格定义](lesson:math.analysis.continuity)第 8 题，$f$、$g$在这里的意义下连续；$\R$是度量空间，是豪斯多夫的。由第（1）问，$E=\{x:f(x)=g(x)\}$是闭集，它包含$\Q$，所以包含$\Q$的闭包。由[闭包、内部与边界](lesson:math.topology.closure-interior)例 1，$\overline\Q=\R$，所以$E=\R$。
 
-      （3）设$V$是$Y$的开集，$t\in f^{-1}(V)$。$t\ne0$时$f(t)=t\in V$，有$\varepsilon>0$使$(t-\varepsilon,t+\varepsilon)$里的非零实数都在$V$里，把$\varepsilon$换成不超过$|t|$的数也行，这时这一段不含$0$，整个在$f^{-1}(V)$里。$t=0$时$0_1\in V$，有$\varepsilon>0$使$I_\varepsilon\subseteq V$，于是$(-\varepsilon,\varepsilon)\subseteq f^{-1}(V)$。所以$f^{-1}(V)$是开集，$f$连续；$g$同理，$0_1$换成$0_2$。
+      （3）设$V$是$Y$的开集，$t\in f^{-1}(V)$。$t\ne0$时$f(t)=t\in V$，有$\varepsilon>0$使${(t-\varepsilon,t+\varepsilon)}$里的非零实数都在$V$里，把$\varepsilon$换成不超过$|t|$的数也行，这时这一段不含$0$，整个在$f^{-1}(V)$里。$t=0$时$0_1\in V$，有$\varepsilon>0$使$I_\varepsilon\subseteq V$，于是$(-\varepsilon,\varepsilon)\subseteq f^{-1}(V)$。所以$f^{-1}(V)$是开集，$f$连续；$g$同理，$0_1$换成$0_2$。
 
       $f(0)=0_1\ne0_2=g(0)$，别处$f$、$g$都相等，所以$\{x:f(x)=g(x)\}=\R\setminus\{0\}$，不是闭集。$Y$不是豪斯多夫的，可见第（1）问里「$Y$是豪斯多夫的」少不了。把$x$当作时间，$f$、$g$是两种运动，时间小于$0$时一样，到$0$时却在不同的点：这样的空间里，过去定不下现在。
   reference: |
@@ -180,9 +180,9 @@
     - |
       （1）从某一项起$x_n=x$时，含$x$的开集都装得下从这一项起的全部项，$x_n\to x$。反过来，设$x_n\to x$，令$S=\{x_n:x_n\ne x\}$。$S$含于$\{x_1,x_2,x_3,\dots\}$，至多可数，所以$\R\setminus S$是开集，它含$x$；于是从某一项起$x_n\in\R\setminus S$，也就是$x_n=x$。$x_n\to x$又$x_n\to y$时，从某一项起$x_n=x$，也从某一项起$x_n=y$，所以$x=y$。
 
-      （2）设$U$、$V$是两个非空开集，它们的补集都至多可数。假如$U\cap V=\varnothing$，$\R=(\R\setminus U)\cup(\R\setminus V)$就至多可数，矛盾。所以任意两个非空开集都相交，任何两点的邻域都相交，这个空间不是豪斯多夫的：每个点列至多有一个极限，推不出豪斯多夫。
+      （2）设$U$、$V$是两个非空开集，它们的补集都至多可数。假如$U\cap V=\varnothing$，${\R=(\R\setminus U)\cup(\R\setminus V)}$就至多可数，矛盾。所以任意两个非空开集都相交，任何两点的邻域都相交，这个空间不是豪斯多夫的：每个点列至多有一个极限，推不出豪斯多夫。
 
-      （3）$\R\setminus\{0\}$里的点列收敛于$x$时，从某一项起$x_n=x$，所以$x\ne0$，极限在$\R\setminus\{0\}$里。可$\R\setminus\{0\}$不是至多可数集（否则加上$0$，$\R$也至多可数），所以$\{0\}$不是开集，$\R\setminus\{0\}$不是闭集；闭集只有$\R$和至多可数集，$\R\setminus\{0\}$的闭包是$\R$。那个定理的反方向（收敛点列的极限都在$F$里，$F$就是闭集）在这里不成立：收敛的点列一个也跑不出$\R\setminus\{0\}$，它却不是闭集。点列太少，看不出$0$紧挨着$\R\setminus\{0\}$，在一般的拓扑空间里，单靠点列判断不了闭集和闭包。
+      （3）${\R\setminus\{0\}}$里的点列收敛于$x$时，从某一项起$x_n=x$，所以$x\ne0$，极限在${\R\setminus\{0\}}$里。可${\R\setminus\{0\}}$不是至多可数集（否则加上$0$，$\R$也至多可数），所以$\{0\}$不是开集，${\R\setminus\{0\}}$不是闭集；闭集只有$\R$和至多可数集，${\R\setminus\{0\}}$的闭包是$\R$。那个定理的反方向（收敛点列的极限都在$F$里，$F$就是闭集）在这里不成立：收敛的点列一个也跑不出${\R\setminus\{0\}}$，它却不是闭集。点列太少，看不出$0$紧挨着${\R\setminus\{0\}}$，在一般的拓扑空间里，单靠点列判断不了闭集和闭包。
   reference: |
     余可数拓扑（这里不起名）。（1）$S=\{x_n:x_n\ne x\}$至多可数，$\R\setminus S$是含$x$的开集，故尾项都等于$x$；极限唯一随之得到。
 
@@ -212,7 +212,7 @@
 
       （2）讲解里$\N$上的余有限拓扑，有限集都是闭集，是$T_1$的，点列$x_n=n$却收敛于每一点，所以$T_1$推不出极限唯一。第 7 题的空间每个点列至多有一个极限，却不是豪斯多夫的，所以极限唯一推不出豪斯多夫。
 
-      （3）设每个点列至多有一个极限，$x\ne y$，$x$、$y$各有这样的一列开集$V_k$、$W_k$。假如每个$k$都有$V_k\cap W_k\ne\varnothing$，就取$z_k\in V_k\cap W_k$；$x$的每个邻域都包含某个$V_K$，$k\ge K$时$z_k\in V_k\subseteq V_K$，所以$z_k\to x$，同理$z_k\to y$，有两个极限，矛盾。所以有某个$k$使$V_k\cap W_k=\varnothing$，这两个开集就隔开了$x$、$y$。所以$X$是豪斯多夫的。
+      （3）设每个点列至多有一个极限，$x\ne y$，$x$、$y$各有这样的一列开集$V_k$、$W_k$。假如每个$k$都有$V_k\cap W_k\ne\varnothing$，就取$z_k\in V_k\cap W_k$；$x$的每个邻域都包含某个$V_K$，${k\ge K}$时$z_k\in V_k\subseteq V_K$，所以$z_k\to x$，同理$z_k\to y$，有两个极限，矛盾。所以有某个$k$使$V_k\cap W_k=\varnothing$，这两个开集就隔开了$x$、$y$。所以$X$是豪斯多夫的。
 
       （4）不是每一点都有。第 7 题的空间每个点列至多有一个极限，要是每一点都有这样的一列开集，由第（3）问它就是豪斯多夫的，可它不是。在每一点都有这样一列开集的空间里（度量空间就是），点列靠得住：两点隔不开，就有一个点列同时收敛于它们，所以查极限唯一就够了。一般的拓扑空间里，邻域可能多到一列开集管不过来，点列就看不出两点隔不隔得开。
   reference: |

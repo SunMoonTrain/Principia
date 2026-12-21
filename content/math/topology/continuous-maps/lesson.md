@@ -93,7 +93,7 @@ $f(t)=(\cos2\pi t,\sin2\pi t)$把$[0,1)$绕成圆周$S^1$。左边强调色的$U
 
 **为什么想到这么做**：[映射](lesson:math.logic-sets.functions)第 6 题解出过$x=\frac y{1-|y|}$。写出逆映射、验证两个复合都是恒等映射，就证了$h$是双射（[复合映射与逆映射](lesson:math.logic-sets.composition-inverse#thm-inverse-bijective)），不用分开证单射、满射（surjective）。
 
-**推导**：$|h(x)|=\frac{|x|}{1+|x|}<1$，$h$确实映到$(-1,1)$里。令$g:(-1,1)\to\R$，$g(y)=\frac y{1-|y|}$。由$1+|g(y)|=\frac1{1-|y|}$得$h(g(y))=y$，由$1-|h(x)|=\frac1{1+|x|}$得$g(h(x))=x$，所以$h$是双射，$g=h^{-1}$。
+**推导**：$|h(x)|=\frac{|x|}{1+|x|}<1$，$h$确实映到$(-1,1)$里。令$g:(-1,1)\to\R$，$g(y)=\frac y{1-|y|}$。由${1+|g(y)|=\frac1{1-|y|}}$得$h(g(y))=y$，由$1-|h(x)|=\frac1{1+|x|}$得$g(h(x))=x$，所以$h$是双射，$g=h^{-1}$。
 
 $|x|$连续（$\bigl||x|-|a|\bigr|\le|x-a|$），$h$、$g$由它和$x$经四则运算得到，分母不为$0$，在每一点都连续（[连续与间断](lesson:math.calculus.continuity#thm-continuity-arithmetic)）。由讲解里$\varepsilon$-$\delta$的定理，它们都是:term[连续映射]{id="math.topology.continuous-map"}，$h$是同胚。
 
