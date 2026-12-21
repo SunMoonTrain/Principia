@@ -72,7 +72,7 @@ sliders:
       右边物块的初始位移$c$
 :::
 
-三个相同的物块用四根相同的弹簧连在两堵墙之间，左边的物块一开始都拉开$1$。按$\det(V-\omega^2T)=0$求，它的三个简正模是$(1,\sqrt2,1)$、$(1,0,-1)$、$(1,-\sqrt2,1)$。默认$s=1.41\approx\sqrt2$、$c=1$，几乎是第一个简正模，三个物块步调一致；拖到$s=0$、$c=-1$或$s=-1.41$、$c=1$，是另外两个简正模；别的取值是几个简正模的叠加，曲线忽大忽小。
+三个相同的物块用四根相同的弹簧连在两堵墙之间，左边的物块一开始都拉开$1$。按${\det(V-\omega^2T)=0}$求，它的三个简正模是$(1,\sqrt2,1)$、$(1,0,-1)$、$(1,-\sqrt2,1)$。默认$s=1.41\approx\sqrt2$、$c=1$，几乎是第一个简正模，三个物块步调一致；拖到$s=0$、$c=-1$或$s=-1.41$、$c=1$，是另外两个简正模；别的取值是几个简正模的叠加，曲线忽大忽小。
 
 ## 例题
 
@@ -82,13 +82,13 @@ sliders:
 
 **为什么想到这么做**：先写出精确的$L$，再在$\theta_1=\theta_2=0$处展开到二阶，读出$T$、$V$两个矩阵。动能里$\dot\theta_1\dot\theta_2$的交叉项带着$\cos(\theta_1-\theta_2)$，到二阶只要取它在平衡位置的值$1$。
 
-**推导**：第二个摆球的速度平方是$l^2\bigl[\dot\theta_1^2+\dot\theta_2^2+2\cos(\theta_1-\theta_2)\dot\theta_1\dot\theta_2\bigr]$，势能是$-2mgl\cos\theta_1-mgl\cos\theta_2$。展开到二阶，$T=ml^2\dot\theta_1^2+\frac12ml^2\dot\theta_2^2+ml^2\dot\theta_1\dot\theta_2$，$V=mgl\theta_1^2+\frac12mgl\theta_2^2$加常数，所以
+**推导**：第二个摆球的速度平方是$l^2\bigl[\dot\theta_1^2+\dot\theta_2^2+2\cos(\theta_1-\theta_2)\dot\theta_1\dot\theta_2\bigr]$，势能是$-2mgl\cos\theta_1-mgl\cos\theta_2$。展开到二阶，$T=ml^2\dot\theta_1^2+\frac12ml^2\dot\theta_2^2+ml^2\dot\theta_1\dot\theta_2$，${V=mgl\theta_1^2+\frac12mgl\theta_2^2}$加常数，所以
 
 $$
 T=ml^2\begin{pmatrix}2&1\\1&1\end{pmatrix},\qquad V=mgl\begin{pmatrix}2&0\\0&1\end{pmatrix}.
 $$
 
-记$\omega_0^2=\frac gl$，$\det(V-\omega^2T)=0$约去$ml^2$得$(2\omega_0^2-2\omega^2)(\omega_0^2-\omega^2)-\omega^4=0$，即$2(\omega_0^2-\omega^2)^2=\omega^4$，$\sqrt2(\omega_0^2-\omega^2)=\pm\omega^2$。所以$\omega^2=(2-\sqrt2)\omega_0^2$或$(2+\sqrt2)\omega_0^2$。由$(V-\omega^2T)a=0$的第二行$-\omega^2a_1+(\omega_0^2-\omega^2)a_2=0$，低频模$\frac{a_2}{a_1}=\sqrt2$，高频模$\frac{a_2}{a_1}=-\sqrt2$。
+记$\omega_0^2=\frac gl$，$\det(V-\omega^2T)=0$约去$ml^2$得$(2\omega_0^2-2\omega^2)(\omega_0^2-\omega^2)-\omega^4=0$，即$2(\omega_0^2-\omega^2)^2=\omega^4$，$\sqrt2(\omega_0^2-\omega^2)=\pm\omega^2$。所以$\omega^2=(2-\sqrt2)\omega_0^2$或$(2+\sqrt2)\omega_0^2$。由${(V-\omega^2T)a=0}$的第二行$-\omega^2a_1+(\omega_0^2-\omega^2)a_2=0$，低频模$\frac{a_2}{a_1}=\sqrt2$，高频模$\frac{a_2}{a_1}=-\sqrt2$。
 
 ### 例 2　三原子线性分子
 
@@ -99,7 +99,10 @@ $$
 **推导**：$T=\frac12m\dot x_1^2+\frac12M\dot x_2^2+\frac12m\dot x_3^2$，$V=\frac12k(x_2-x_1)^2+\frac12k(x_3-x_2)^2$，两者本来就是二次式。
 
 $$
-\det(V-\omega^2T)=\begin{vmatrix}k-m\omega^2&-k&0\\-k&2k-M\omega^2&-k\\0&-k&k-m\omega^2\end{vmatrix}=\omega^2(k-m\omega^2)\bigl(Mm\omega^2-kM-2km\bigr)=0 .
+\begin{aligned}
+\det(V-\omega^2T)&=\begin{vmatrix}k-m\omega^2&-k&0\\-k&2k-M\omega^2&-k\\0&-k&k-m\omega^2\end{vmatrix}\\
+&=\omega^2(k-m\omega^2)\bigl(Mm\omega^2-kM-2km\bigr)=0 .
+\end{aligned}
 $$
 
 三个根是$\omega_1=0$，$\omega_2=\sqrt{k/m}$，$\omega_3=\sqrt{\frac km\bigl(1+\frac{2m}{M}\bigr)}$。$\omega_1=0$的简正模是$(1,1,1)$：整个分子一起平移，没有回复力（restoring force），它对应的简正坐标正比于质心（center of mass）坐标，匀速运动。$\omega_2$的简正模是$(1,0,-1)$，中间的原子不动、两边对称地伸缩；$\omega_3$的简正模是$\bigl(1,-\frac{2m}{M},1\bigr)$，两边一起向一个方向、中间反向，质心保持不动。

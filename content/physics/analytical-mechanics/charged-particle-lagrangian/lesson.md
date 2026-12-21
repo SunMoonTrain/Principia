@@ -54,7 +54,7 @@ $$
 
 它的值等于$\frac12m|\dot{\vb{r}}|^2+q\varphi$。
 
-证明：$\vb{p}=\frac{\partial L}{\partial\dot{\vb{r}}}$直接算出。$H=\vb{p}\cdot\dot{\vb{r}}-L=(m\dot{\vb{r}}+q\vb{A})\cdot\dot{\vb{r}}-\frac12m|\dot{\vb{r}}|^2+q\varphi-q\dot{\vb{r}}\cdot\vb{A}=\frac12m|\dot{\vb{r}}|^2+q\varphi$；再用$\dot{\vb{r}}=(\vb{p}-q\vb{A})/m$换成$\vb{r},\vb{p}$的函数。
+证明：$\vb{p}=\frac{\partial L}{\partial\dot{\vb{r}}}$直接算出。$H=\vb{p}\cdot\dot{\vb{r}}-L=(m\dot{\vb{r}}+q\vb{A})\cdot\dot{\vb{r}}-\frac12m|\dot{\vb{r}}|^2+q\varphi-q\dot{\vb{r}}\cdot\vb{A}=\frac12m|\dot{\vb{r}}|^2+q\varphi$；再用${\dot{\vb{r}}=(\vb{p}-q\vb{A})/m}$换成$\vb{r},\vb{p}$的函数。
 
 磁场不做功，所以能量$\frac12m|\dot{\vb{r}}|^2+q\varphi$里没有$\vb{A}$；可是写成$\vb{p}$的函数时，$\vb{A}$藏在$\vb{p}-q\vb{A}$里，:term[哈密顿正则方程]{id="physics.analytical-mechanics.hamiltons-equations"}（Hamilton's equations）给出的仍是洛伦兹力（p5）。
 
@@ -94,7 +94,7 @@ sliders:
     step: 0.05
     default: 1
     label: |
-      漂移速度$E/B=u$
+      漂移速度${E/B=u}$
   - name: w
     min: 0.5
     max: 2
@@ -128,7 +128,7 @@ $$
 
 **为什么想到这么做**：哪个坐标是:term[循环坐标]{id="physics.analytical-mechanics.cyclic-coordinate"}，取决于:term[拉格朗日量]{id="physics.analytical-mechanics.lagrangian"}里出现哪些坐标，而拉格朗日量和规范有关。$\vb{A}_2$绕$z$轴转动对称，适合用柱坐标（cylindrical coordinates）$(\rho,\theta,z)$。
 
-**推导**：用$\vb{A}_1$，$L=\frac12m|\dot{\vb{r}}|^2-qB\dot xy$，$x$是循环坐标，$p_x=m\dot x-qBy$守恒。用$\vb{A}_2$，$\vb{A}_2=\frac B2\rho\,\uv{\theta}$，$\dot{\vb{r}}\cdot\vb{A}_2=\frac B2\rho^2\dot\theta$，$L=\frac12m(\dot\rho^2+\rho^2\dot\theta^2+\dot z^2)+\frac{qB}{2}\rho^2\dot\theta$，$\theta$是循环坐标，$p_\theta=m\rho^2\dot\theta+\frac{qB}{2}\rho^2$守恒。
+**推导**：用$\vb{A}_1$，$L=\frac12m|\dot{\vb{r}}|^2-qB\dot xy$，$x$是循环坐标，$p_x=m\dot x-qBy$守恒。用$\vb{A}_2$，$\vb{A}_2=\frac B2\rho\,\uv{\theta}$，$\dot{\vb{r}}\cdot\vb{A}_2=\frac B2\rho^2\dot\theta$，$L=\frac12m(\dot\rho^2+\rho^2\dot\theta^2+\dot z^2)+\frac{qB}{2}\rho^2\dot\theta$，$\theta$是循环坐标，${p_\theta=m\rho^2\dot\theta+\frac{qB}{2}\rho^2}$守恒。
 
 $\vb{A}_2-\vb{A}_1=\frac B2(y,x,0)=\nabla\bigl(\frac B2xy\bigr)$，两者差一个规范变换，运动完全一样。$m\dot x-qBy$和$m\rho^2\dot\theta+\frac{qB}2\rho^2$作为位置和速度的函数其实都守恒，规范只决定哪一个恰好是某个循环坐标的正则动量（p6 给出$p_\theta$的几何意义）。
 

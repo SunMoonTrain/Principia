@@ -63,7 +63,7 @@
     - |
       用滑块的位置$x$和摆角$\theta$作:term[广义坐标]{id="physics.analytical-mechanics.generalized-coordinates"}，写出:term[拉格朗日量]{id="physics.analytical-mechanics.lagrangian"}和两个方程。释放瞬间$\dot x=\dot\theta=0$，含速度的项都是零。
     - |
-      摆球在$(x+l\sin\theta,\ -l\cos\theta)$，$L=\frac12(M+m)\dot x^2+ml\cos\theta\,\dot x\dot\theta+\frac12ml^2\dot\theta^2+mgl\cos\theta$。两个方程是$(M+m)\ddot x+ml\cos\theta\,\ddot\theta-ml\sin\theta\,\dot\theta^2=0$和$l\ddot\theta+\cos\theta\,\ddot x+g\sin\theta=0$。
+      摆球在$(x+l\sin\theta,\ -l\cos\theta)$，$L=\frac12(M+m)\dot x^2+ml\cos\theta\,\dot x\dot\theta+\frac12ml^2\dot\theta^2+mgl\cos\theta$。两个方程是${(M+m)\ddot x+ml\cos\theta\,\ddot\theta-ml\sin\theta\,\dot\theta^2=0}$和$l\ddot\theta+\cos\theta\,\ddot x+g\sin\theta=0$。
     - |
       释放瞬间$\dot\theta=0$，第一式给出$\ddot x=-\frac{ml\cos\theta}{M+m}\ddot\theta$。代进第二式：
 
@@ -179,7 +179,7 @@
     - |
       推导最后得到$\dv{}{t}\frac{\partial T}{\partial\dot q_j}-\frac{\partial T}{\partial q_j}=-\frac{\partial V}{\partial q_j}$，把右边移过去并利用$\frac{\partial V}{\partial\dot q_j}=0$，只能并成$T-V$；用$T+V$会把力的符号弄反。
 
-      $L\to cL$（$c\ne0$）和$L\to L+C$都不改变方程。还有更多例子：自由质点的$L_1=\frac12m\dot x^2$和$L_2=\frac12m\dot x^2+x\dot x$给出同一个方程$m\ddot x=0$，因为$x\dot x=\dv{}{t}\bigl(\frac12x^2\bigr)$是一个函数对时间的全导数，它对方程的贡献$\dv{}{t}x-\dot x=0$。更怪的是$L_3=\dot x^4$：方程是$12\dot x^2\ddot x=0$，在$\dot x\ne0$时也给出$\ddot x=0$。
+      $L\to cL$（$c\ne0$）和$L\to L+C$都不改变方程。还有更多例子：自由质点的${L_1=\frac12m\dot x^2}$和$L_2=\frac12m\dot x^2+x\dot x$给出同一个方程$m\ddot x=0$，因为$x\dot x=\dv{}{t}\bigl(\frac12x^2\bigr)$是一个函数对时间的全导数，它对方程的贡献$\dv{}{t}x-\dot x=0$。更怪的是$L_3=\dot x^4$：方程是$12\dot x^2\ddot x=0$，在$\dot x\ne0$时也给出$\ddot x=0$。
 
       所以$L$不是一个能直接测量的量，它更像是「生成运动方程的工具」：真正有物理意义的是它给出的方程。$T-V$是从牛顿定律推出来的那个选择，而且它最自然：在后面讲的哈密顿原理里，$\int L\,\dd t$取驻值正好给出运动方程；加上一个全导数只改变这个积分的端点值。
   reference: |

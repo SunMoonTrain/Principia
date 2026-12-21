@@ -66,7 +66,7 @@
 - id: p4
   tier: medium
   statement: |
-    质量$2\,\mathrm{kg}$、半径$0.3\,\mathrm{m}$的均匀薄圆盘装在过盘心的轴上，装歪了：轴和盘的对称轴成$\gamma=0.01\,\mathrm{rad}$的角。轴以$\omega=20\,\mathrm{rad/s}$匀速转动，求轴承需要提供的力矩的大小。薄圆盘对盘心的主转动惯量：对称轴方向是$\frac12MR^2$，盘面里任何方向都是$\frac14MR^2$。
+    质量$2\,\mathrm{kg}$、半径$0.3\,\mathrm{m}$的均匀薄圆盘装在过盘心的轴上，装歪了：轴和盘的对称轴成${\gamma=0.01\,\mathrm{rad}}$的角。轴以$\omega=20\,\mathrm{rad/s}$匀速转动，求轴承需要提供的力矩的大小。薄圆盘对盘心的主转动惯量：对称轴方向是$\frac12MR^2$，盘面里任何方向都是$\frac14MR^2$。
   answer:
     type: number
     value: 2*0.3^2/8*20^2*sin(0.02)

@@ -24,7 +24,7 @@ status: reviewed
 ::anchor{id="def-action-variable"}
 一个:term[自由度]{id="physics.analytical-mechanics.degrees-of-freedom"}（degrees of freedom）、$H(q,p)$不显含时间的系统做周期运动，能量为$E$的相轨道是闭合的，$I(E)=\frac{1}{2\pi}\oint p\,\dd q$叫作:term[作用量变量]{id="physics.analytical-mechanics.action-variable"}（action variable），积分沿这条相轨道走一圈。来回运动时它等于相轨道围成的面积除以$2\pi$；单摆绕悬点转圈时，积分沿摆角从$0$走到$2\pi$。
 
-为什么这样定义：$I$只依赖$E$，反过来$E$也只依赖$I$，所以$H$可以写成$I$的函数。一个自由度时:term[正则变换]{id="physics.analytical-mechanics.canonical-transformation"}（canonical transformation）保持面积，所以$I$和用哪组正则变量无关，是相轨道本身的属性。名字来自量纲：$\oint p\,\dd q$和:term[作用量]{id="physics.analytical-mechanics.action"}（action）的量纲相同，它就是:term[特征函数]{id="physics.analytical-mechanics.characteristic-function"}$W=\int p\,\dd q$走一圈的增量。边界情况：质点跑向无穷远时相轨道不闭合，没有$I$；单摆的分界线上运动永远走不完一圈，周期是无穷大。
+为什么这样定义：$I$只依赖$E$，反过来$E$也只依赖$I$，所以$H$可以写成$I$的函数。一个自由度时:term[正则变换]{id="physics.analytical-mechanics.canonical-transformation"}（canonical transformation）保持面积，所以$I$和用哪组正则变量无关，是相轨道本身的属性。名字来自量纲：$\oint p\,\dd q$和:term[作用量]{id="physics.analytical-mechanics.action"}（action）的量纲相同，它就是:term[特征函数]{id="physics.analytical-mechanics.characteristic-function"}${W=\int p\,\dd q}$走一圈的增量。边界情况：质点跑向无穷远时相轨道不闭合，没有$I$；单摆的分界线上运动永远走不完一圈，周期是无穷大。
 
 ### 频率
 
@@ -40,7 +40,7 @@ status: reviewed
 既然$E$只依赖$I$，就用$I$作新动量造一个:term[正则变换]{id="physics.analytical-mechanics.canonical-transformation"}。:term[生成函数]{id="physics.analytical-mechanics.generating-function"}（generating function）取$F_2$型的$W(q,I)=\int^qp\bigl(q',E(I)\bigr)\dd q'$，也就是上一节的:term[特征函数]{id="physics.analytical-mechanics.characteristic-function"}，只是把常数$E$换成了$I$。它不显含时间，新的:term[哈密顿量]{id="physics.analytical-mechanics.hamiltonian"}是$K=E(I)$，不含新坐标。
 
 ::anchor{id="def-angle-variable"}
-新坐标$\theta=\frac{\partial W}{\partial I}$叫作:term[角变量]{id="physics.analytical-mechanics.angle-variable"}（angle variable）。:term[正则方程]{id="physics.analytical-mechanics.hamiltons-equations"}（Hamilton's canonical equations）给出$\dot I=-\frac{\partial K}{\partial\theta}=0$，$\dot\theta=\frac{\partial K}{\partial I}=\omega(I)$，其中$\omega(I)=\dv{H}{I}$，所以$I$守恒，$\theta=\omega t+\theta_0$均匀增加。
+新坐标$\theta=\frac{\partial W}{\partial I}$叫作:term[角变量]{id="physics.analytical-mechanics.angle-variable"}（angle variable）。:term[正则方程]{id="physics.analytical-mechanics.hamiltons-equations"}（Hamilton's canonical equations）给出$\dot I=-\frac{\partial K}{\partial\theta}=0$，$\dot\theta=\frac{\partial K}{\partial I}=\omega(I)$，其中$\omega(I)=\dv{H}{I}$，所以$I$守恒，${\theta=\omega t+\theta_0}$均匀增加。
 
 由上面的定理，$\omega=\dv{E}{I}=\frac{2\pi}{T}$，所以$\theta$每过一个周期正好增加$2\pi$：它像一个角度，转一圈系统回到原来的状态。$\omega$就是运动的角频率，只要求出$I(E)$，求一次导数就得到频率，不用解出$q(t)$。
 

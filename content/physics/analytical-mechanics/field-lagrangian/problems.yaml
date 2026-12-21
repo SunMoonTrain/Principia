@@ -68,7 +68,7 @@
 - id: p4
   tier: medium
   statement: |
-    张力$T=100\,\mathrm{N}$的长弦上，一个三角形的脉冲向右传播：$y=f(x-vt)$，$f(u)=A\bigl(1-\frac{|u|}{w}\bigr)$（$|u|<w$），其余为零，$A=0.01\,\mathrm{m}$，$w=0.1\,\mathrm{m}$。求它携带的总能量。
+    张力$T=100\,\mathrm{N}$的长弦上，一个三角形的脉冲向右传播：$y=f(x-vt)$，${f(u)=A\bigl(1-\frac{|u|}{w}\bigr)}$（$|u|<w$），其余为零，$A=0.01\,\mathrm{m}$，$w=0.1\,\mathrm{m}$。求它携带的总能量。
   answer:
     type: number
     value: 0.2

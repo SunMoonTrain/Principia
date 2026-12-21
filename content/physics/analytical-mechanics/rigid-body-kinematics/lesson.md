@@ -60,7 +60,7 @@ $$
 ::anchor{id="thm-angular-velocity-addition"}
 定理（角速度的组合）：设$R(t)=R_1(t)R_2(t)$，$R_1$、$R_2$都是转动矩阵，由$\dot R_1R_1\T$、$\dot R_2R_2\T$定出的角速度分别是$\boldsymbol{\omega}_1$、$\boldsymbol{\omega}_2$，那么$R$的角速度是$\boldsymbol{\omega}=\boldsymbol{\omega}_1+R_1\boldsymbol{\omega}_2$。
 
-证明：$\dot RR\T=(\dot R_1R_2+R_1\dot R_2)R_2\T R_1\T=\dot R_1R_1\T+R_1(\dot R_2R_2\T)R_1\T$。第二项作用在$\vb{r}$上是$R_1\bigl(\boldsymbol{\omega}_2\times R_1\T\vb{r}\bigr)=R_1\boldsymbol{\omega}_2\times\vb{r}$（用了转动矩阵保持叉积），所以$\dot RR\T\vb{r}=(\boldsymbol{\omega}_1+R_1\boldsymbol{\omega}_2)\times\vb{r}$。
+证明：$\dot RR\T=(\dot R_1R_2+R_1\dot R_2)R_2\T R_1\T=\dot R_1R_1\T+R_1(\dot R_2R_2\T)R_1\T$。第二项作用在$\vb{r}$上是${R_1\bigl(\boldsymbol{\omega}_2\times R_1\T\vb{r}\bigr)=R_1\boldsymbol{\omega}_2\times\vb{r}}$（用了转动矩阵保持叉积），所以$\dot RR\T\vb{r}=(\boldsymbol{\omega}_1+R_1\boldsymbol{\omega}_2)\times\vb{r}$。
 
 $\boldsymbol{\omega}$在体坐标轴上的分量$\omega'=R\T\boldsymbol{\omega}$也常用，即$\boldsymbol{\omega}=\sum_k\omega'_k\vb{e}'_k$。它对应的反对称矩阵是$R\T\dot R$：$R\T\dot R\rho=R\T(\boldsymbol{\omega}\times R\rho)=R\T\boldsymbol{\omega}\times\rho=\omega'\times\rho$，这里$R\T$也是转动矩阵，同样保持叉积。讲刚体的动力学时，许多量在体坐标轴下写最简单，用的正是$\omega'$。
 

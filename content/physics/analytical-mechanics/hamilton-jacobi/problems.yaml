@@ -125,7 +125,10 @@
       令$w=\frac{1}{r^2}$，$\dd w=-\frac{2\,\dd r}{r^3}$，$\frac{\dd r}{r^2}=-\frac{\dd w}{2\sqrt w}$；根号$\sqrt{2mE-mkr^2-\alpha_\varphi^2/r^2}=\frac{\sqrt{2mEw-mk-\alpha_\varphi^2w^2}}{\sqrt w}$。所以
 
       $$
-      \varphi-\beta_\varphi=-\frac{\alpha_\varphi}{2}\int\frac{\dd w}{\sqrt{2mEw-mk-\alpha_\varphi^2w^2}}=-\frac12\int\frac{\dd w}{\sqrt{D^2-(w-w_0)^2}}=\frac12\arccos\frac{w-w_0}{D},
+      \begin{aligned}
+      \varphi-\beta_\varphi&=-\frac{\alpha_\varphi}{2}\int\frac{\dd w}{\sqrt{2mEw-mk-\alpha_\varphi^2w^2}}\\
+      &=-\frac12\int\frac{\dd w}{\sqrt{D^2-(w-w_0)^2}}=\frac12\arccos\frac{w-w_0}{D},
+      \end{aligned}
       $$
 
       其中配方给出$w_0=\frac{mE}{\alpha_\varphi^2}$，$D^2=w_0^2-\frac{mk}{\alpha_\varphi^2}$。于是$\frac{1}{r^2}=w_0+D\cos2(\varphi-\beta_\varphi)$。

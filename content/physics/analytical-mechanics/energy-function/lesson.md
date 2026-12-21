@@ -89,7 +89,7 @@ sliders:
       $\omega/\sqrt{g/R}$
 :::
 
-这是例 1 推出的方程的解，时间以$\sqrt{R/g}$为单位，横轴是$\theta$（图上写作 theta），纵轴是$\dot\theta$（写作 v）。每条轨迹都是一条$h$等于常数的曲线。拖动$\omega$：$\omega<\sqrt{g/R}$时轨迹围着最低点转；$\omega>\sqrt{g/R}$时最低点变成鞍点（saddle point），轨迹改为围着两侧的$\cos\theta=\frac{g}{R\omega^2}$转，珠子被甩到一边。
+这是例 1 推出的方程的解，时间以$\sqrt{R/g}$为单位，横轴是$\theta$（图上写作 theta），纵轴是$\dot\theta$（写作 v）。每条轨迹都是一条$h$等于常数的曲线。拖动$\omega$：$\omega<\sqrt{g/R}$时轨迹围着最低点转；${\omega>\sqrt{g/R}}$时最低点变成鞍点（saddle point），轨迹改为围着两侧的$\cos\theta=\frac{g}{R\omega^2}$转，珠子被甩到一边。
 
 ## 例题
 

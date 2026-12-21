@@ -137,7 +137,16 @@
 
       再算$y_G$。取$O$为原点，$C=(R,\ 0)$，从$A$指向$C$的单位矢量是$(\cos\theta,\ \sin\theta)$。设$A=C-s(\cos\theta,\ \sin\theta)$，由$|A|=R$得$(R-s\cos\theta)^2+s^2\sin^2\theta=R^2$，即$s=2R\cos\theta$。重心$G$在离$A$距离$a$处：$G=A+a(\cos\theta,\ \sin\theta)=C+(a-2R\cos\theta)(\cos\theta,\ \sin\theta)$，所以$y_G=(a-2R\cos\theta)\sin\theta$。
 
-      求导：$\frac{\dd y_G}{\dd\theta}=2R\sin^2\theta+(a-2R\cos\theta)\cos\theta=a\cos\theta-2R(\cos^2\theta-\sin^2\theta)=a\cos\theta-2R\cos2\theta$。令它为零，就得到$2R\cos2\theta=a\cos\theta$。
+      求导：
+
+      $$
+      \begin{aligned}
+      \frac{\dd y_G}{\dd\theta}&=2R\sin^2\theta+(a-2R\cos\theta)\cos\theta\\
+      &=a\cos\theta-2R(\cos^2\theta-\sin^2\theta)=a\cos\theta-2R\cos2\theta .
+      \end{aligned}
+      $$
+
+      令它为零，就得到$2R\cos2\theta=a\cos\theta$。
   reference: |
     两处光滑接触：$A$处的力垂直于碗壁、虚位移沿碗壁；$C$处的力垂直于杆、杆上$C$点的虚位移沿杆；虚功都为零，是理想约束。于是$\delta W=-mg\,\delta y_G=0$。以碗心为原点，$C=(R,0)$，弦长$|AC|=2R\cos\theta$，$y_G=(a-2R\cos\theta)\sin\theta$，$\frac{\dd y_G}{\dd\theta}=a\cos\theta-2R\cos2\theta=0$，即$2R\cos2\theta=a\cos\theta$。
 
@@ -173,7 +182,7 @@
     - |
       在$\theta=0$附近$V\approx mgl+\frac12(\kappa-mgl)\theta^2$。$K>1$时$\theta=0$是$V$的极小，平衡稳定：扭簧的回复作用胜过重力的倾覆作用。$K<1$时它变成极大，平衡不稳定。
 
-      别的平衡位置满足$Q=0$，即$\sin\theta=K\theta$。$\sin\theta$在原点的斜率是$1$，所以直线$y=K\theta$只有在$K<1$时才和$y=\sin\theta$在$\theta\ne0$处相交，交点是对称的$\pm\theta^*$，而且都是$V$的极小，是稳定的。$K$从大于$1$降到小于$1$，一个极小分裂成两个极小夹着一个极大，杆会倒向一边、停在$\theta^*$或$-\theta^*$。
+      别的平衡位置满足$Q=0$，即$\sin\theta=K\theta$。$\sin\theta$在原点的斜率是$1$，所以直线${y=K\theta}$只有在$K<1$时才和$y=\sin\theta$在$\theta\ne0$处相交，交点是对称的$\pm\theta^*$，而且都是$V$的极小，是稳定的。$K$从大于$1$降到小于$1$，一个极小分裂成两个极小夹着一个极大，杆会倒向一边、停在$\theta^*$或$-\theta^*$。
 
       竖直的弹性细杆在顶端受压时是同一回事：弹性提供回复，压力提供倾覆，压力超过临界值时，笔直的平衡变得不稳定，杆弯向一边（屈曲，buckling）。弯向哪边由很小的不对称决定，这种「对称的问题给出不对称的结果」在物理里很常见。
   reference: |

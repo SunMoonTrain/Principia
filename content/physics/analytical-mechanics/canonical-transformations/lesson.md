@@ -42,10 +42,13 @@ $$
 证明：把$f$、$g$看成$(Q,P)$的函数，由链式法则$\frac{\partial f}{\partial q_i}=\sum_k\bigl(\frac{\partial f}{\partial Q_k}\frac{\partial Q_k}{\partial q_i}+\frac{\partial f}{\partial P_k}\frac{\partial P_k}{\partial q_i}\bigr)$，对$p_i$、对$g$也一样。代进按旧变量算的括号，按$\frac{\partial f}{\partial Q_k}\frac{\partial g}{\partial P_l}$这样的乘积整理，系数正好是新变量之间的括号：
 
 $$
-\pb{f}{g}=\sum_{k,l}\Bigl(\frac{\partial f}{\partial Q_k}\frac{\partial g}{\partial Q_l}\pb{Q_k}{Q_l}+\frac{\partial f}{\partial Q_k}\frac{\partial g}{\partial P_l}\pb{Q_k}{P_l}+\frac{\partial f}{\partial P_k}\frac{\partial g}{\partial Q_l}\pb{P_k}{Q_l}+\frac{\partial f}{\partial P_k}\frac{\partial g}{\partial P_l}\pb{P_k}{P_l}\Bigr).
+\begin{aligned}
+\pb{f}{g}=\sum_{k,l}\Bigl(&\frac{\partial f}{\partial Q_k}\frac{\partial g}{\partial Q_l}\pb{Q_k}{Q_l}+\frac{\partial f}{\partial Q_k}\frac{\partial g}{\partial P_l}\pb{Q_k}{P_l}\\
+&+\frac{\partial f}{\partial P_k}\frac{\partial g}{\partial Q_l}\pb{P_k}{Q_l}+\frac{\partial f}{\partial P_k}\frac{\partial g}{\partial P_l}\pb{P_k}{P_l}\Bigr).
+\end{aligned}
 $$
 
-代入基本括号的关系，只剩$\sum_k\bigl(\frac{\partial f}{\partial Q_k}\frac{\partial g}{\partial P_k}-\frac{\partial f}{\partial P_k}\frac{\partial g}{\partial Q_k}\bigr)$，正是用新变量算的括号。于是$\dot Q_k=\pb{Q_k}{H}$按新变量算等于$\frac{\partial K}{\partial P_k}$，同样$\dot P_k=\pb{P_k}{H}=-\frac{\partial K}{\partial Q_k}$。
+代入基本括号的关系，只剩$\sum_k\bigl(\frac{\partial f}{\partial Q_k}\frac{\partial g}{\partial P_k}-\frac{\partial f}{\partial P_k}\frac{\partial g}{\partial Q_k}\bigr)$，正是用新变量算的括号。于是${\dot Q_k=\pb{Q_k}{H}}$按新变量算等于$\frac{\partial K}{\partial P_k}$，同样$\dot P_k=\pb{P_k}{H}=-\frac{\partial K}{\partial Q_k}$。
 
 为什么这样定义：正则方程可以写成$\dot q_j=\pb{q_j}{H}$、$\dot p_j=\pb{p_j}{H}$，括号一保住，对任何$H$方程都保住，所以这种换元对所有系统都能用。条件里$Q$、$P$可以是$q$、$p$的任意混合：$Q=p$、$P=-q$满足$\pb{Q}{P}=\pb{p}{-q}=1$，把坐标和动量对调（带一个负号）也是正则变换。反例：$Q=p$、$P=q$给出$\pb{Q}{P}=-1$，不是正则变换。
 
@@ -78,7 +81,7 @@ $$
 ::anchor{id="def-generating-function"}
 上面的$F_1(q,Q,t)$或$F_2(q,P,t)$叫作这个正则变换的:term[生成函数]{id="physics.analytical-mechanics.generating-function"}（generating function）：给出一个函数，由上面的式子就定出整个换元和新的哈密顿量$K$。显含时间的换元也叫正则变换，只要它能由生成函数给出。
 
-为什么这样定义：$2n$个新变量要满足一大堆括号关系，直接凑很难；生成函数只是一个函数，几乎可以随便取，造出来的换元自动保持正则方程。取$F_2=\sum_jq_jP_j$得到恒等变换；取$F_2=\sum_jf_j(q,t)P_j$得到$Q_j=f_j(q,t)$，正是拉格朗日力学里的换坐标，动量跟着换，$K=H+\frac{\partial F_2}{\partial t}$。边界情况：$F_1(q,Q,t)$要求$q$和$Q$能各自随意变化，恒等变换$Q=q$里两者绑在一起，没有$F_1$型的生成函数，只能用$F_2$。
+为什么这样定义：$2n$个新变量要满足一大堆括号关系，直接凑很难；生成函数只是一个函数，几乎可以随便取，造出来的换元自动保持正则方程。取$F_2=\sum_jq_jP_j$得到恒等变换；取${F_2=\sum_jf_j(q,t)P_j}$得到$Q_j=f_j(q,t)$，正是拉格朗日力学里的换坐标，动量跟着换，$K=H+\frac{\partial F_2}{\partial t}$。边界情况：$F_1(q,Q,t)$要求$q$和$Q$能各自随意变化，恒等变换$Q=q$里两者绑在一起，没有$F_1$型的生成函数，只能用$F_2$。
 
 两种说法是一致的：生成函数不显含时间时$K=H$，而且上面的论证对任何$H$都成立。取$H$为函数$P_j(q,p)$，新方程给出$\dot Q_i=\frac{\partial P_j}{\partial P_i}=\delta_{ij}$，按旧变量又有$\dot Q_i=\pb{Q_i}{P_j}$，所以$\pb{Q_i}{P_j}=\delta_{ij}$；取$H$为$Q_j$或$P_j$，同理得到其余的:term[基本括号]{id="physics.analytical-mechanics.fundamental-poisson-brackets"}。
 

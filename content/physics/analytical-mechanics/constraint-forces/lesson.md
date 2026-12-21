@@ -86,7 +86,7 @@ sliders:
       释放角$\theta_0$
 :::
 
-这是例 1 的结果：珠子从$\theta_0$处由静止释放，圆环对它的力指向圆心的分量$N=mg(3\cos\theta-2\cos\theta_0)$随位置$\theta$（横轴）的变化。珠子只在两个端点$\pm\theta_0$之间来回，只有这一段曲线会真的走到；另外两个点是$N=0$的位置。拖动$\theta_0$：释放角超过$\frac{\pi}{2}$后，$N=0$的点落进运动范围，珠子在高处时圆环要往外推它。
+这是例 1 的结果：珠子从$\theta_0$处由静止释放，圆环对它的力指向圆心的分量${N=mg(3\cos\theta-2\cos\theta_0)}$随位置$\theta$（横轴）的变化。珠子只在两个端点$\pm\theta_0$之间来回，只有这一段曲线会真的走到；另外两个点是$N=0$的位置。拖动$\theta_0$：释放角超过$\frac{\pi}{2}$后，$N=0$的点落进运动范围，珠子在高处时圆环要往外推它。
 
 ## 例题
 
@@ -94,7 +94,7 @@ sliders:
 
 质量$m$的珠子套在半径$R$的光滑竖直圆环上，从和最低点成$\theta_0$角的位置由静止释放。求珠子在$\theta$处时圆环对它的力，以及这个力在哪里变向。
 
-**为什么想到这么做**：要求的正是:term[约束力]{id="physics.analytical-mechanics.constraint-force"}，所以不用一个坐标，而用极坐标$(r,\theta)$，把$f=r-R=0$留下来，配一个乘子。$f$对$r$的梯度是$1$，乘子直接就是约束力沿半径向外的分量。
+**为什么想到这么做**：要求的正是:term[约束力]{id="physics.analytical-mechanics.constraint-force"}，所以不用一个坐标，而用极坐标$(r,\theta)$，把${f=r-R=0}$留下来，配一个乘子。$f$对$r$的梯度是$1$，乘子直接就是约束力沿半径向外的分量。
 
 **推导**：原点取在圆心，珠子在$(r\sin\theta,\,-r\cos\theta)$，$L=\frac12m(\dot r^2+r^2\dot\theta^2)+mgr\cos\theta$。:term[带乘子的拉格朗日方程]{id="physics.analytical-mechanics.lagrange-equations-with-multipliers"}是
 
