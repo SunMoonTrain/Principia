@@ -144,7 +144,7 @@ $n_x$、$n_y$ 都是正整数，2 到 18 之间别的数都写不成两个正整
 
 **为什么想到这么做**：由例 1，这个:term[频率]{id="physics.oscillations-waves.frequency"}只对应 $(1,2)$、$(2,1)$ 两个模。同频的模那一块说过（这里不证），每个简正模都是同频的乘积模之和。所以这时的:term[简正模]{id="physics.oscillations-waves.normal-mode"}都是它们的组合。沙子聚在节线上，就去找哪种组合的节线是这条对角线。
 
-**推导**：取左下角为原点，记 ${a=\frac{\pi x}\ell}$、${b=\frac{\pi y}\ell}$。两个模的形状是 $\sin a\sin2b$ 和 $\sin2a\sin b$。按 $1:c$ 组合，再用 ${\sin2u=2\sin u\cos u}$ 提出公因式：
+**推导**：取左下角为原点，记 ${a=\frac{\pi x}\ell}$、${b=\frac{\pi y}\ell}$。两个模的形状是 $\sin a\sin2b$ 和 $\sin2a\sin b$。按 ${1:c}$ 组合，再用 ${\sin2u=2\sin u\cos u}$ 提出公因式：
 
 $$
 \sin a\sin2b+c\sin2a\sin b=2\sin a\sin b\,(\cos b+c\cos a) .

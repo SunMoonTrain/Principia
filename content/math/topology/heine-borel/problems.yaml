@@ -245,7 +245,7 @@
     - |
       （1）闭长方体是什么样的集合？（2）想一个一直往下走的函数。（3）有限集紧致吗？第（2）问的函数在网格上的最小值落在哪里？
     - |
-      （1）用:term[海涅-博雷尔定理]{id="math.topology.heine-borel-theorem"}和[紧致性](lesson:math.topology.compactness#thm-extreme-value)的最值定理。（2）$f(x)=x$；$(x-\frac12)^2$。（3）$f(x)=x$在网格上的最小值在最小的那个格点上，网格加密，它就往$0$挪。
+      （1）用:term[海涅-博雷尔定理]{id="math.topology.heine-borel-theorem"}和[紧致性](lesson:math.topology.compactness#thm-extreme-value)的最值定理。（2）$f(x)=x$和$(x-\frac12)^2$。（3）$f(x)=x$在网格上的最小值在最小的那个格点上，网格加密，它就往$0$挪。
     - |
       （1）闭长方体有界、是闭集，由海涅-博雷尔定理:term[紧致]{id="math.topology.compact"}，又不空。连续函数在非空紧致集上取到最小值。
 

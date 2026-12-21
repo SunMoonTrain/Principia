@@ -59,7 +59,7 @@ status: reviewed
 $X$的分布${P(X\in S)}={P\bigl((X,Y)\in S\times\R\bigr)}$由:term[联合分布]{id="math.probability.joint-distribution"}定出，这样得到的$X$、$Y$各自的分布叫作:term[边缘分布]{id="math.probability.marginal-distribution"}（marginal distribution）。有:term[联合分布列]{id="math.probability.joint-probability-mass-function"}时，${P(X=x_j)}=\sum_kp_{jk}$，${P(Y=y_k)}=\sum_jp_{jk}$。有:term[联合密度]{id="math.probability.joint-density"}$f$时，$X$是:term[连续型随机变量]{id="math.probability.continuous-random-variable"}（continuous random variable），:term[密度]{id="math.probability.probability-density"}$f_X(x)=\int_{-\infty}^{+\infty}f(x,y)\,\dd y$叫作边缘密度，$f_Y$同样。
 
 :::proof
-**证明思路**：${\{X=x_j\}}$由:term[两两互斥]{id="math.probability.pairwise-exclusive"}的${\{X=x_j,\ Y=y_k\}}$（${k=1,2,\dots}$）并成，用:term[可数可加性]{id="math.probability.countable-additivity"}（countable additivity）。有联合密度时，矩形上的概率先对$y$积，得${\int_a^b\int_c^df(x,y)\,\dd y\,\dd x}$。让矩形往上下两头伸到无穷远，左边趋于${P(a<X\le b)}$，里层趋于$f_X(x)$；极限能拿进外层的积分，这里不证。再令${a\to-\infty}$，就得到${P(X\le b)=\int_{-\infty}^bf_X(x)\,\dd x}$，正是连续型的定义。
+**证明思路**：${\{X=x_j\}}$由:term[两两互斥]{id="math.probability.pairwise-exclusive"}的${\{X=x_j,\ Y=y_k\}}$（${k=1,2,\dots}$）并成，用:term[可数可加性]{id="math.probability.countable-additivity"}（countable additivity）。有联合密度时，矩形上的概率先对$y$积，得${\int_a^b\int_c^df(x,y)\,\dd y\,\dd x}$。让矩形往上下两头伸到无穷远，左边趋于${P(a<X\le b)}$，里层趋于$f_X(x)$（极限能拿进外层的积分，这里不证）。再令${a\to-\infty}$，就得到${P(X\le b)=\int_{-\infty}^bf_X(x)\,\dd x}$，正是连续型的定义。
 :::
 
 为什么叫边缘：把联合分布列写成表，每行的和、每列的和常写在表的右边和下边。那正是表的边缘。例 1 的表就是这样写的。边界情况：反过来，边缘分布定不出联合分布，见常见误区第一条。

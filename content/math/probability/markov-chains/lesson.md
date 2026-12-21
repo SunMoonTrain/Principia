@@ -5,7 +5,7 @@ title: |
 goal: |
   会写出马尔可夫链的转移矩阵，并用矩阵的幂求多步转移概率和分布。
 prerequisites: [math.probability.discrete-distributions, math.linear-algebra.matrix-powers, math.probability.bayes]
-minutes: 36
+minutes: 37
 summary: |
   马尔可夫链的分布每步左乘转移矩阵，$n$步转移概率是$M^n$的元。
 status: reviewed

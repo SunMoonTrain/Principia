@@ -282,7 +282,7 @@
 - id: p8
   tier: thinking
   statement: |
-    单摆的位置由摆角$\theta$定，$\theta$和$\theta+2\pi$是同一个位置（见[约束与广义坐标](lesson:physics.analytical-mechanics.constraints)）。物理书上写运动方程时，让$\theta$取遍$\R$；说位置时，相差$2\pi$整数倍的角算同一个。照讲解的$\R/\Z$，这些位置组成:term[商空间]{id="math.topology.quotient-space"}$\R/2\pi\Z$，它与圆周:term[同胚]{id="math.topology.homeomorphism"}。
+    单摆的位置由摆角$\theta$定，$\theta$和$\theta+2\pi$是同一个位置（见[约束与广义坐标](lesson:physics.analytical-mechanics.constraints)）。物理书上写运动方程时，让$\theta$取遍$\R$。说位置时，相差$2\pi$整数倍的角算同一个。照讲解的$\R/\Z$，这些位置组成:term[商空间]{id="math.topology.quotient-space"}$\R/2\pi\Z$，它与圆周:term[同胚]{id="math.topology.homeomorphism"}。
 
     （1）下面三个量，哪些只由位置决定，即给出商空间上良定义的函数？
 

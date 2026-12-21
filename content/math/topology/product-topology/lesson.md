@@ -128,7 +128,7 @@ $$
 
 $v$处处不为$0$时，由限制那条定理的 (2)，它是映到$\R\setminus\{0\}$的连续映射。$\frac1t$在$\R\setminus\{0\}$上处处连续（见[连续与间断](lesson:math.calculus.continuity#thm-continuity-arithmetic)）。
 
-这里把$\R\setminus\{0\}$当作:term[度量空间]{id="math.topology.metric-space"}$\R$的子空间。由[$\varepsilon$-$\delta$的那条定理](lesson:math.topology.continuous-maps#thm-epsilon-delta)，$\frac1t$是连续映射。复合得$\frac1v$连续，乘以$u$就得$\frac uv$。
+这里把$\R\setminus\{0\}$当作:term[度量空间]{id="math.topology.metric-space"}$\R$的:term[子空间]{id="math.topology.subspace"}。由[$\varepsilon$-$\delta$的那条定理](lesson:math.topology.continuous-maps#thm-epsilon-delta)，$\frac1t$是连续映射。复合得$\frac1v$连续，乘以$u$就得$\frac uv$。
 :::
 
 读法：坐标的多项式、分母处处不为$0$的分式都连续，不必回到:term[开集]{id="math.topology.open-set"}。例如去掉原点的平面上，$x\mapsto\frac x{|x|}$把每一点沿半径推到单位圆上，它连续。它的分量是$\frac{x_1}{|x|}$、$\frac{x_2}{|x|}$，分母是坐标平方和的开方，连续又不为$0$。以后[同伦](lesson:math.topology.homotopy)一节的${(1-t)f+tg}$也靠它。

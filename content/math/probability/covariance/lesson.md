@@ -82,7 +82,7 @@ $ag_1+bg_2$也合定理 1 (2) 的条件，在每个矩形上${|ag_1+bg_2|f\le|a|
 
 边界情况：$Y=X$时，偏差之积就是$(X-\mu_X)^2$，所以${\Cov(X,X)=\Var(X)}$，方差是协方差的特例。
 
-约定：$X$、$Y$这一对的两个函数（比如$aX+b$与$cY+d$）的协方差，也照定理 1 来求。$X$是:term[连续型]{id="math.probability.continuous-random-variable"}时，$X$与$2X+1$这样的两个函数没有联合密度。它们的协方差照一个随机变量的函数的期望来求，$\Cov(X,X)$也就是$\Var(X)$。两种算法都能用时结果相同，这里不证。
+约定：$(X,Y)$这一对的两个函数（比如$aX+b$与$cY+d$）的协方差，也照定理 1 来求。$X$是:term[连续型]{id="math.probability.continuous-random-variable"}时，$X$与$2X+1$这样的两个函数没有联合密度。它们的协方差照一个随机变量的函数的期望来求，$\Cov(X,X)$也就是$\Var(X)$。两种算法都能用时结果相同，这里不证。
 
 ::anchor{id="thm-covariance-formula"}
 **定理 4**　设$X$、$Y$都是离散型，或者有联合密度，都有方差。(1) $XY$有期望，并且$\Cov(X,Y)=\E(XY)-\E(X)\E(Y)$。(2) $a$、$b$、$c$、$d$是常数时，$\Cov(aX+b,\ cY+d)=ac\Cov(X,Y)$。(3) $X$、$Y$:term[独立]{id="math.probability.independent-random-variables"}，又合定理 3 的条件时，$\Cov(X,Y)=0$。
