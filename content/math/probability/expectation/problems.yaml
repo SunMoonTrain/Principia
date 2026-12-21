@@ -98,7 +98,7 @@
     - |
       先求$X$的:term[分布列]{id="math.probability.probability-mass-function"}。$\{X\le k\}$由哪些结果组成，有几种？
     - |
-      $X\le k$就是两颗都不超过$k$点，$36$种等可能的结果里有$k^2$种。所以$P(X=k)=P(X\le k)-P(X\le k-1)=\frac{k^2-(k-1)^2}{36}=\frac{2k-1}{36}$（$k=1,2,\dots,6$）。
+      $X\le k$就是两颗都不超过$k$点，$36$种等可能的结果里有$k^2$种。所以${P(X=k)=P(X\le k)-P(X\le k-1)=\frac{k^2-(k-1)^2}{36}=\frac{2k-1}{36}}$（$k=1,2,\dots,6$）。
     - |
       $\E(X)=\sum_{k=1}^6k\cdot\frac{2k-1}{36}=\frac{1+6+15+28+45+66}{36}=\frac{161}{36}\approx4.47$。
   solution: |
@@ -174,7 +174,16 @@
     - |
       （1）$c$在$(x_j,x_{j+1})$里时，$k\le j$时$|x_k-c|=c-x_k$，$k>j$时$|x_k-c|=x_k-c$，所以$h(c)=\sum_{k\le j}(c-x_k)p_k+\sum_{k>j}(x_k-c)p_k$，是$c$的一次函数，斜率是$\sum_{k\le j}p_k-\sum_{k>j}p_k=P(X\le x_j)-\bigl(1-P(X\le x_j)\bigr)=2P(X\le x_j)-1$。
 
-      （2）设$m$是中位数，$c>m$。$x\le m$时$|x-c|-|x-m|=(c-x)-(m-x)=c-m$；$x>m$时，分$x\ge c$和$m<x<c$两种情形都能验证$|x-c|-|x-m|\ge-(c-m)$。记$g(x)$在$x\le m$时是$c-m$，在$x>m$时是$-(c-m)$，由讲解里逐项求期望那条定理的 (1)、(2)，$h(c)-h(m)=\E\bigl(|X-c|-|X-m|\bigr)\ge\E\bigl(g(X)\bigr)=(c-m)\bigl(P(X\le m)-P(X>m)\bigr)$。又$P(X>m)=1-P(X\le m)\le\frac12\le P(X\le m)$，所以$h(c)\ge h(m)$；$c<m$时把左右对调，用$P(X\ge m)\ge\frac12$，同样得$h(c)\ge h(m)$。
+      （2）设$m$是中位数，$c>m$。$x\le m$时$|x-c|-|x-m|=(c-x)-(m-x)=c-m$；$x>m$时，分$x\ge c$和$m<x<c$两种情形都能验证$|x-c|-|x-m|\ge-(c-m)$。记$g(x)$在$x\le m$时是$c-m$，在$x>m$时是$-(c-m)$，由讲解里逐项求期望那条定理的 (1)、(2)，
+
+      $$
+      \begin{aligned}
+      h(c)-h(m)&=\E\bigl(|X-c|-|X-m|\bigr)\ge\E\bigl(g(X)\bigr)\\
+      &=(c-m)\bigl(P(X\le m)-P(X>m)\bigr) .
+      \end{aligned}
+      $$
+
+      又$P(X>m)=1-P(X\le m)\le\frac12\le P(X\le m)$，所以$h(c)\ge h(m)$；$c<m$时把左右对调，用$P(X\ge m)\ge\frac12$，同样得$h(c)\ge h(m)$。
 
       （3）一定有。设$x_j$是第一个使$P(X\le x_j)\ge\frac12$的取值（$P(X\le x_n)=1$，所以有），则$j=1$，或者$P(X\le x_{j-1})<\frac12$，两种情形都有$P(X\ge x_j)>\frac12$，$x_j$是中位数。不一定只有一个：$X$取$-1$、$1$的概率各是$\frac12$时，$[-1,1]$里的每个数都是中位数，$h$在这一段上都是$1$。不一定等于$\E(X)$：$X$取$1,2,9$的概率依次是$0.3,0.4,0.3$时，中位数只有$2$，$\E(X)=3.8$，$h(2)=2.4<h(3.8)=3.12$。
   reference: |
@@ -216,7 +225,7 @@
     - |
       （1）$P(X=k)=\frac1{2^k}$（$k=1,2,\dots$），$\sum_k2^k\cdot\frac1{2^k}=1+1+1+\cdots$发散，$Y$没有期望。不超过$8$元就是$X\le3$，概率是$\frac12+\frac14+\frac18=\frac78$。
 
-      （2）$X\le N$时得$2^X$元，$X>N$时得$2^N$元，期望是$\sum_{k=1}^N2^k\cdot\frac1{2^k}+2^N\cdot\frac1{2^N}=N+1$元。$N=20$时只有$21$元。
+      （2）$X\le N$时得$2^X$元，$X>N$时得$2^N$元，期望是${\sum_{k=1}^N2^k\cdot\frac1{2^k}+2^N\cdot\frac1{2^N}=N+1}$元。$N=20$时只有$21$元。
 
       （3）不是。级数的每一项都是$1$，第$k$项来自概率只有$\frac1{2^k}$的巨款；庄家的钱多一倍，期望只多$1$元。没有期望，是因为极少出现、现实里也付不出的那些巨款把级数撑大了；而玩一次，有$\frac78$的机会只得到不超过$8$元。
 
@@ -264,7 +273,7 @@
     - |
       （1）$20$个等可能的分钟里，$5$个赶上$5$分钟的间隔，$15$个赶上$15$分钟的间隔，赶上的间隔平均是$\frac{5\times5+15\times15}{20}=12.5$分钟，比平均间隔长：长的间隔占的分钟多，更容易赶上。
 
-      （2）设有$N$个班，人数是$s$的班有$N\,P(X=s)$个，学生一共$\sum_ss\cdot N\,P(X=s)=N\,\E(X)$人，其中$Y=s$的有$s\cdot N\,P(X=s)$人。所以$P(Y=s)=\frac{s\,P(X=s)}{\E(X)}$，$\E(Y)=\sum_ss\cdot\frac{s\,P(X=s)}{\E(X)}=\frac{\E(X^2)}{\E(X)}$。记$\mu=\E(X)$，由讲解里逐项求期望的定理，$\E\bigl((X-\mu)^2\bigr)=\E(X^2)-2\mu\E(X)+\mu^2=\E(X^2)-\mu^2$，它不小于$0$，所以$\E(X^2)\ge\mu^2$，两边除以$\mu>0$，得$\E(Y)\ge\E(X)$。
+      （2）设有$N$个班，人数是$s$的班有$N\,P(X=s)$个，学生一共${\sum_ss\cdot N\,P(X=s)=N\,\E(X)}$人，其中$Y=s$的有$s\cdot N\,P(X=s)$人。所以$P(Y=s)=\frac{s\,P(X=s)}{\E(X)}$，$\E(Y)=\sum_ss\cdot\frac{s\,P(X=s)}{\E(X)}=\frac{\E(X^2)}{\E(X)}$。记$\mu=\E(X)$，由讲解里逐项求期望的定理，$\E\bigl((X-\mu)^2\bigr)=\E(X^2)-2\mu\E(X)+\mu^2=\E(X^2)-\mu^2$，它不小于$0$，所以$\E(X^2)\ge\mu^2$，两边除以$\mu>0$，得$\E(Y)\ge\E(X)$。
 
       （3）相等就是$\E\bigl((X-\mu)^2\bigr)=0$，由第 2 题的选项 B，$P(X=\mu)=1$，即各班人数都一样；第（1）问也是间隔都一样时两种平均相等。按学生问，一个班被问到的机会和它的人数成正比，大班的人数被算进去的次数多，所以得到的平均不会小，各班人数不全一样时就偏大。
 

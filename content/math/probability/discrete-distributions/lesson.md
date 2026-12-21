@@ -47,7 +47,7 @@ status: reviewed
 成功几次最可能？$1\le k\le n$时，由$\binom nk\big/\binom n{k-1}=\frac{n-k+1}k$，$\frac{P(X=k)}{P(X=k-1)}=\frac{(n-k+1)p}{k(1-p)}$。
 
 ::anchor{id="thm-binomial-mode"}
-**定理**　设$X\sim B(n,p)$，$1\le k\le n$。$k<(n+1)p$时$P(X=k)>P(X=k-1)$，$k=(n+1)p$时两者相等，$k>(n+1)p$时$P(X=k)<P(X=k-1)$。所以$(n+1)p$不是整数时，$P(X=k)$在不超过$(n+1)p$的最大整数处最大；$(n+1)p$是整数时，在$k=(n+1)p-1$和$k=(n+1)p$两处一样大，都是最大的。
+**定理**　设$X\sim B(n,p)$，$1\le k\le n$。$k<(n+1)p$时$P(X=k)>P(X=k-1)$，${k=(n+1)p}$时两者相等，$k>(n+1)p$时$P(X=k)<P(X=k-1)$。所以$(n+1)p$不是整数时，$P(X=k)$在不超过$(n+1)p$的最大整数处最大；$(n+1)p$是整数时，在${k=(n+1)p-1}$和${k=(n+1)p}$两处一样大，都是最大的。
 
 :::proof
 **证明**：比和$1$比较，就是$(n-k+1)p$和$k(1-p)$比较，两者之差是$(n+1)p-k$，所以$P(X=k)$先一个比一个大，过了$(n+1)p$就一个比一个小。又$0<(n+1)p<n+1$，所说的$k$都在$0$到$n$之间。
@@ -113,7 +113,7 @@ sliders:
 
 **为什么想到这么做**：每道题是成功概率为$\frac14$的:term[伯努利试验]{id="math.probability.bernoulli-trial"}，猜对的道数$X\sim B\bigl(10,\frac14\bigr)$；(2) 把$k=6$到$10$的加起来，(3) 用[上面的定理](lesson:math.probability.discrete-distributions#thm-binomial-mode)。
 
-**推导**：(1) $P(X=4)=\binom{10}4\bigl(\frac14\bigr)^4\bigl(\frac34\bigr)^6=\frac{210\times3^6}{4^{10}}\approx0.146$。(2) $P(X=k)=\binom{10}k3^{10-k}\big/4^{10}$，$k=6,7,8,9,10$时分子依次是$17010$、$3240$、$405$、$30$、$1$，所以$P(X\ge6)=\frac{20686}{4^{10}}\approx0.0197$，不到 2%。(3) $(n+1)p=2.75$不是整数，最可能猜对$2$道。
+**推导**：(1) $P(X=4)=\binom{10}4\bigl(\frac14\bigr)^4\bigl(\frac34\bigr)^6=\frac{210\times3^6}{4^{10}}\approx0.146$。(2) $P(X=k)=\binom{10}k3^{10-k}\big/4^{10}$，${k=6,7,8,9,10}$时分子依次是$17010$、$3240$、$405$、$30$、$1$，所以$P(X\ge6)=\frac{20686}{4^{10}}\approx0.0197$，不到 2%。(3) $(n+1)p=2.75$不是整数，最可能猜对$2$道。
 
 ### 例 2　等第一个$6$点
 
@@ -128,4 +128,4 @@ sliders:
 - 「做$n$次，成功$k$次的概率是$p^k(1-p)^{n-k}$。」那只是某一种指定的结果（哪几次成功都定了）的概率；哪$k$次成功有$\binom nk$种取法，还要乘上去。
 - 「从$N$件产品里不放回地任取$n$件（$n\ge2$），次品数服从:term[二项分布]{id="math.probability.binomial-distribution"}。」不对：不放回时各次不:term[独立]{id="math.probability.independent-events"}，要按[古典概型](lesson:math.probability.classical-probability#thm-sampling)里抽样的定理 (1) 算。例如$4$件里有$2$件次品，不放回地取$2$件，都是次品的概率是$\frac16$，按$B\bigl(2,\frac12\bigr)$算却是$\frac14$。它也不服从别的二项分布：次品数取$0$、$1$、$2$的概率都大于$0$，要服从二项分布只能是某个$B(2,q)$，可恰有一件次品的概率是$\frac23$，而$B(2,q)$取$1$的概率$2q(1-q)$都不超过$\frac12$。
 - 「成功次数最可能是最接近$np$的整数。」不一定，要看$(n+1)p$。$X\sim B(3,0.8)$时$np=2.4$，可$P(X=3)=0.512$，比$P(X=2)=0.384$大；$(n+1)p=3.2$，最可能的是$3$。
-- 「$X$服从:term[几何分布]{id="math.probability.geometric-distribution"}时，$P(X\ge k)=(1-p)^k$。」差了一位：$k$是正整数时，$X\ge k$是前$k-1$次都失败，概率是$(1-p)^{k-1}$；$(1-p)^k$是$P(X>k)$。
+- 「$X$服从:term[几何分布]{id="math.probability.geometric-distribution"}时，$P(X\ge k)=(1-p)^k$。」差了一位：$k$是正整数时，$X\ge k$是前${k-1}$次都失败，概率是$(1-p)^{k-1}$；$(1-p)^k$是$P(X>k)$。

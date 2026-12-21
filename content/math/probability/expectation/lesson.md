@@ -30,7 +30,7 @@ status: reviewed
 
 这个条件说的是级数$\sum_kx_kp_k$:term[绝对收敛]{id="math.calculus.absolute-convergence"}（absolute convergence）。不加这个条件会怎样：设$X$取$(-1)^{k+1}\frac{2^k}k$的概率是$\frac1{2^k}$（$k=1,2,\dots$），$\sum_kx_kp_k$就是$1-\frac12+\frac13-\frac14+\cdots$，它收敛，可换个次序相加，和能变成原来的一半（见[交错级数与绝对收敛](lesson:math.calculus.alternating-series)）。这样的$X$没有期望。
 
-边界情况：期望不必是$X$的一个取值，均匀骰子的点数，期望是$\frac{1+2+\cdots+6}6=3.5$。期望也可以不存在：$P(X=k)=\frac1{k(k+1)}$（$k=1,2,\dots$）加起来是$1$（见[无穷级数与收敛](lesson:math.calculus.series)例 1），可$\sum_kk\cdot\frac1{k(k+1)}=\sum_k\frac1{k+1}$是调和级数（harmonic series）去掉第一项，发散，$X$没有期望。
+边界情况：期望不必是$X$的一个取值，均匀骰子的点数，期望是$\frac{1+2+\cdots+6}6=3.5$。期望也可以不存在：$P(X=k)=\frac1{k(k+1)}$（$k=1,2,\dots$）加起来是$1$（见[无穷级数与收敛](lesson:math.calculus.series)例 1），可${\sum_kk\cdot\frac1{k(k+1)}=\sum_k\frac1{k+1}}$是调和级数（harmonic series）去掉第一项，发散，$X$没有期望。
 
 ### 两个分布的期望
 

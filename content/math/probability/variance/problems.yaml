@@ -77,7 +77,7 @@
 
     选项 B 成立。$0\le x\le1$时$x^2\le x$，由[数学期望](lesson:math.probability.expectation#thm-expectation-rules)里逐项比较期望的定理，$\E(X^2)\le\E(X)$，所以$\Var(X)=\E(X^2)-[\E(X)]^2\le\E(X)$。
 
-    选项 C 成立。由讲解里方差为$0$的定理，$P(X^2=c)=1$，$c=\E(X^2)\ge0$；$\{X^2=c\}$就是$\{|X|=\sqrt c\}$，所以$|X|$以概率$1$取$\sqrt c$。$X$本身不一定是常数，可以在$\sqrt c$和$-\sqrt c$两个值之间取。
+    选项 C 成立。由讲解里方差为$0$的定理，$P(X^2=c)=1$，$c=\E(X^2)\ge0$；${\{X^2=c\}}$就是$\{|X|=\sqrt c\}$，所以$|X|$以概率$1$取$\sqrt c$。$X$本身不一定是常数，可以在$\sqrt c$和$-\sqrt c$两个值之间取。
 
     选项 D 不一定成立：$X$以概率$1$取$3$时，方差是$0$，期望是$3$。方差是$0$只说明$X$以概率$1$取它的期望，期望是多少都行。
 
@@ -188,7 +188,7 @@
 
       令$j=k-1$，$\binom{M-1}j\binom{N-M}{n-1-j}$是从$N-1$件（其中$M-1$件次品）里取$n-1$件、恰好取到$j$件次品的取法数，对$j=0,1,\dots,n-1$加起来，就是全部取法$\binom{N-1}{n-1}$。所以$\E(X)=\frac{nM}N$。
 
-      （2）$k=0$、$1$的项是$0$。$k\ge2$时，由[二项式定理](lesson:math.probability.binomial-theorem#thm-choose-leader)里的第二个等式，$k(k-1)\binom Mk=M(M-1)\binom{M-2}{k-2}$（$k>M$时两边都是$0$），$n(n-1)\binom Nn=N(N-1)\binom{N-2}{n-2}$；同样按次品数分类，$\sum_{k=2}^n\binom{M-2}{k-2}\binom{N-M}{n-k}=\binom{N-2}{n-2}$，所以$\E\bigl(X(X-1)\bigr)=\frac{n(n-1)M(M-1)}{N(N-1)}$。于是
+      （2）$k=0$、$1$的项是$0$。$k\ge2$时，由[二项式定理](lesson:math.probability.binomial-theorem#thm-choose-leader)里的第二个等式，${k(k-1)\binom Mk=M(M-1)\binom{M-2}{k-2}}$（$k>M$时两边都是$0$），$n(n-1)\binom Nn=N(N-1)\binom{N-2}{n-2}$；同样按次品数分类，$\sum_{k=2}^n\binom{M-2}{k-2}\binom{N-M}{n-k}=\binom{N-2}{n-2}$，所以$\E\bigl(X(X-1)\bigr)=\frac{n(n-1)M(M-1)}{N(N-1)}$。于是
 
       $$
       \begin{aligned}

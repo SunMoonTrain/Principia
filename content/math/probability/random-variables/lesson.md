@@ -33,7 +33,7 @@ status: reviewed
 
 为什么这样写：一句关于$X$的话，挑出的是使它成立的样本点，「结果的取值不超过$x$」就是$\{X\le x\}$，即$(-\infty,x]$的原像。边界情况：$x$不是$X$的取值时，$\{x\}$的原像$\{X=x\}$是$\varnothing$。
 
-原像保持并、交、补（见[像与原像](lesson:math.logic-sets.image-preimage#thm-preimage-operations)），实数集合的运算原样搬到事件上：$\{X\in S\}\cup\{X\in T\}=\{X\in S\cup T\}$，$\{X\in S\}^{\mathrm c}=\{X\in\R\setminus S\}$，左边的补在$\Omega$里取，右边的在$\R$里取；$S$、$T$不相交（disjoint）时，$\{X\in S\}$与$\{X\in T\}$:term[互斥]{id="math.probability.mutually-exclusive"}（mutually exclusive）。事件经过补（complement）、可数并（countable union）、可数交（countable intersection）还是事件（见[概率的公理](lesson:math.probability.probability-axioms)），所以$S$是区间，或者由区间这样运算得来时，$\{X\in S\}$都是事件，如$\{X<x\}$是一列$\{X\le x-\frac1n\}$的并。
+原像保持并、交、补（见[像与原像](lesson:math.logic-sets.image-preimage#thm-preimage-operations)），实数集合的运算原样搬到事件上：$\{X\in S\}\cup\{X\in T\}=\{X\in S\cup T\}$，$\{X\in S\}^{\mathrm c}=\{X\in\R\setminus S\}$，左边的补在$\Omega$里取，右边的在$\R$里取；$S$、$T$不相交（disjoint）时，${\{X\in S\}}$与$\{X\in T\}$:term[互斥]{id="math.probability.mutually-exclusive"}（mutually exclusive）。事件经过补（complement）、可数并（countable union）、可数交（countable intersection）还是事件（见[概率的公理](lesson:math.probability.probability-axioms)），所以$S$是区间，或者由区间这样运算得来时，${\{X\in S\}}$都是事件，如$\{X<x\}$是一列$\{X\le x-\frac1n\}$的并。
 
 设$g:\R\to\R$，$g(X)$表示$\omega\mapsto g(X(\omega))$，如$X^2$、$|X-7|$。$X$只取有限个或者一列值时，$\{g(X)\le y\}$由那些$g(x)\le y$的$\{X=x\}$并成，是事件，所以$g(X)$也是随机变量；$g$连续时也是，这里不证。
 
