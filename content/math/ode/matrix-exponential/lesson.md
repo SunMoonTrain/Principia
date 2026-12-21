@@ -51,7 +51,7 @@ status: reviewed
 $A$能对角化（diagonalize）时，$A=PDP^{-1}$，由性质 (3)，$e^{tA}=Pe^{tD}P^{-1}$，$e^{tD}$的对角元是$e^{\lambda_it}$，这和[用特征值解线性方程组](lesson:math.ode.eigen-solutions#thm-decoupling)的解耦（decoupling）是一回事。不能对角化时，用若尔当标准形（Jordan normal form）$A=PJP^{-1}$，只要会算若尔当块（Jordan block）的指数。
 
 ::anchor{id="thm-jordan-exponential"}
-**若尔当块的指数**　设$J=\lambda I+N$是$m$阶的若尔当块，$N$的主对角线上方一条斜线上是$1$、其余是$0$，满足$N^m=O$。则$e^{tJ}=e^{\lambda t}\Bigl(I+tN+\frac{t^2N^2}{2!}+\dots+\frac{t^{m-1}N^{m-1}}{(m-1)!}\Bigr)$；例如$m=2$时$e^{tJ}=e^{\lambda t}\begin{pmatrix}1&t\\0&1\end{pmatrix}$。
+**若尔当块的指数**　设$J=\lambda I+N$是$m$阶的若尔当块，$N$的主对角线上方一条斜线上是$1$、其余是$0$，满足$N^m=O$。则$e^{tJ}=e^{\lambda t}\Bigl(I+tN+\frac{t^2N^2}{2!}+\dots+\frac{t^{m-1}N^{m-1}}{(m-1)!}\Bigr)$；例如${m=2}$时$e^{tJ}=e^{\lambda t}\begin{pmatrix}1&t\\0&1\end{pmatrix}$。
 
 :::proof
 **证明思路**：$\lambda I$和任何矩阵都可交换，由性质 (2)，$e^{tJ}=e^{\lambda tI}e^{tN}=e^{\lambda t}e^{tN}$。$N$是幂零矩阵（nilpotent matrix），$N^m=O$，$e^{tN}$的级数到$N^{m-1}$那一项就停了，只是有限项之和。

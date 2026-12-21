@@ -24,14 +24,14 @@ status: reviewed
 ::anchor{id="def-regular-singular-point"}
 设$0$是$y''+P(x)y'+Q(x)y=0$的奇点。如果$xP(x)$和$x^2Q(x)$在$0$附近都能写成收敛的幂级数，就说$0$是这个方程的:term[正则奇点]{id="math.ode.regular-singular-point"}（regular singular point）。
 
-为什么这样定义：这时方程两边乘$x^2$，可以写成$x^2y''+xp(x)y'+q(x)y=0$，$p=xP$、$q=x^2Q$是幂级数；在$0$附近$p\approx p_0$、$q\approx q_0$（$p_0=p(0)$、$q_0=q(0)$），方程就像上面那个最简单的方程。在别的点$x_0$处同样定义，把$x$换成$x-x_0$。边界情况：$x^2y''+y'+y=0$在$0$处$xP=\frac1x$不是幂级数，$0$是奇点，但不是正则奇点。
+为什么这样定义：这时方程两边乘$x^2$，可以写成$x^2y''+xp(x)y'+q(x)y=0$，$p=xP$、${q=x^2Q}$是幂级数；在$0$附近$p\approx p_0$、$q\approx q_0$（$p_0=p(0)$、$q_0=q(0)$），方程就像上面那个最简单的方程。在别的点$x_0$处同样定义，把$x$换成$x-x_0$。边界情况：$x^2y''+y'+y=0$在$0$处$xP=\frac1x$不是幂级数，$0$是奇点，但不是正则奇点。
 
 ### 弗罗贝尼乌斯方法
 
 ::anchor{id="def-frobenius"}
 在:term[正则奇点]{id="math.ode.regular-singular-point"}$0$附近，试形如$y=x^r\sum_{n=0}^{\infty}a_nx^n$（$a_0\ne0$，$x>0$）的解，代入方程求$r$和各个$a_n$，这种方法叫作:term[弗罗贝尼乌斯方法]{id="math.ode.frobenius-method"}（Frobenius method）；最低次幂的系数给出的方程$r(r-1)+p_0r+q_0=0$叫作:term[指标方程]{id="math.ode.indicial-equation"}（indicial equation）。
 
-为什么这样定义：$x^r$负责:term[奇点]{id="math.ode.singular-point"}附近的主要样子，后面的幂级数负责修正。代入$x^2y''+xpy'+qy=0$后，最低次幂$x^r$的系数是$a_0\bigl(r(r-1)+p_0r+q_0\bigr)$，$a_0\ne0$，所以$r$必须满足指标方程。边界情况：$p\equiv p_0$、$q\equiv q_0$时，级数只剩$a_0$一项，解就是$x^r$。
+为什么这样定义：$x^r$负责:term[奇点]{id="math.ode.singular-point"}附近的主要样子，后面的幂级数负责修正。代入${x^2y''+xpy'+qy=0}$后，最低次幂$x^r$的系数是$a_0\bigl(r(r-1)+p_0r+q_0\bigr)$，$a_0\ne0$，所以$r$必须满足指标方程。边界情况：$p\equiv p_0$、$q\equiv q_0$时，级数只剩$a_0$一项，解就是$x^r$。
 
 ::anchor{id="thm-frobenius"}
 **弗罗贝尼乌斯定理**　设$0$是正则奇点，$p$、$q$的幂级数在$|x|<R$里收敛，指标方程有两个实根$r_1\ge r_2$。则方程在$0<x<R$上有一个解$x^{r_1}\sum_{n=0}^{\infty}a_nx^n$（$a_0=1$）；若$r_1-r_2$不是整数，还有一个与它线性无关的解$x^{r_2}\sum_{n=0}^{\infty}b_nx^n$（$b_0=1$）。$r_1-r_2$是整数（包括$0$）时，第二个解可能含有$\ln x$乘第一个解的一项。

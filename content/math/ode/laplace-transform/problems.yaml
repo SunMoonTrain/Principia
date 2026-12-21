@@ -78,7 +78,7 @@
     - |
       设$f'$在$0=t_0<t_1<\dots<t_k=T$的每一段上连续，在每一段上分部积分再相加；$f$连续，中间各点的边界项两两抵消，得$\int_0^Te^{-st}f'(t)\dd t=e^{-sT}f(T)-f(0)+s\int_0^Te^{-st}f(t)\dd t$。
 
-      $|e^{-sT}f(T)|\le Me^{-(s-a)T}\to0$（$s>a$），而$\int_0^Te^{-st}f(t)\dd t\to F(s)$。所以左边当$T\to+\infty$时也有极限，就是$\mathcal L\{f'\}=sF(s)-f(0)$。
+      $|e^{-sT}f(T)|\le Me^{-(s-a)T}\to0$（$s>a$），而$\int_0^Te^{-st}f(t)\dd t\to F(s)$。所以左边当${T\to+\infty}$时也有极限，就是$\mathcal L\{f'\}=sF(s)-f(0)$。
   reference: |
     分段分部积分，中间的边界项因$f$连续而抵消，得$\int_0^Te^{-st}f'\dd t=e^{-sT}f(T)-f(0)+s\int_0^Te^{-st}f\dd t$。$s>a$时$e^{-sT}f(T)\to0$，令$T\to+\infty$即得。
 

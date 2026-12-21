@@ -85,7 +85,7 @@
 - id: p6
   tier: hard
   statement: |
-    有阻尼的振子受周期外力：$y''+cy'+y=\cos\omega t$（$c>0$）。(1) 求它形如$A\cos\omega t+B\sin\omega t$的特解的振幅$\sqrt{A^2+B^2}$。(2) 设$0<c<\sqrt2$，振幅在$\omega$取多少时最大？
+    有阻尼的振子受周期外力：$y''+cy'+y=\cos\omega t$（$c>0$）。(1) 求它形如${A\cos\omega t+B\sin\omega t}$的特解的振幅$\sqrt{A^2+B^2}$。(2) 设$0<c<\sqrt2$，振幅在$\omega$取多少时最大？
   hints:
     - |
       用复数更快：试$Ze^{i\omega t}$，代入$y''+cy'+y=e^{i\omega t}$，特解的实部就是原方程的特解。

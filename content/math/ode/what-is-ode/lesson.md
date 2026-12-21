@@ -34,7 +34,7 @@ status: reviewed
 ::anchor{id="def-general-solution"}
 含有任意常数、常数取遍允许的值就能给出（几乎）所有解的表达式，叫作:term[通解]{id="math.ode.general-solution"}（general solution）；常数取定一个值得到的解，叫作:term[特解]{id="math.ode.particular-solution"}（particular solution）。比如$m=Ce^{-kt}$是$m'=-km$的通解，$m=5e^{-kt}$是一个特解。
 
-为什么这样定义：解有无穷多个，一个带常数的式子就把它们一网打尽；一阶方程的通解通常含一个常数，二阶的通常含两个。边界情况：「通解」不一定真包含所有的解。$y'=-y^2$的解$y=\frac{1}{x+C}$里，$C$取什么值都得不到常数解$y=0$，可$y=0$显然也是解。
+为什么这样定义：解有无穷多个，一个带常数的式子就把它们一网打尽；一阶方程的通解通常含一个常数，二阶的通常含两个。边界情况：「通解」不一定真包含所有的解。$y'=-y^2$的解${y=\frac{1}{x+C}}$里，$C$取什么值都得不到常数解$y=0$，可$y=0$显然也是解。
 
 ::anchor{id="def-ivp"}
 给定微分方程，再要求解在某一点$x_0$取给定的值$y(x_0)=y_0$，这样的问题叫作:term[初值问题]{id="math.ode.initial-value-problem"}（initial value problem），$y(x_0)=y_0$叫作初始条件（initial condition）。

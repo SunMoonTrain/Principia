@@ -69,7 +69,7 @@
 - id: p5
   tier: hard
   statement: |
-    设$f(y,\mu)$和$f_y$连续，$f(y^*,\mu_0)=0$，$f_y(y^*,\mu_0)<0$。证明：有$\delta>0$、$\eta>0$，使$|\mu-\mu_0|<\eta$时，$f(y,\mu)$作为$y$的函数在$(y^*-\delta,y^*+\delta)$里恰好有一个零点，并且它是稳定的平衡点。
+    设$f(y,\mu)$和$f_y$连续，$f(y^*,\mu_0)=0$，$f_y(y^*,\mu_0)<0$。证明：有$\delta>0$、$\eta>0$，使${|\mu-\mu_0|<\eta}$时，$f(y,\mu)$作为$y$的函数在$(y^*-\delta,y^*+\delta)$里恰好有一个零点，并且它是稳定的平衡点。
   hints:
     - |
       先取一个小矩形，使$f_y$在上面处处为负。
@@ -124,7 +124,7 @@
     - |
       $\varepsilon>0$时判别式总为正，两个平衡点永不相遇；$\varepsilon<0$时，判别式在$\mu=\pm2\sqrt{-\varepsilon}$处为$0$。
     - |
-      平衡点是$\frac{\mu\pm\sqrt{\mu^2+4\varepsilon}}{2}$。$\varepsilon>0$时两支永不相交，上支始终稳定、下支始终不稳定，原来的交叉断开成两条曲线，分岔消失；$\varepsilon<0$时，两支在$|\mu|<2\sqrt{-\varepsilon}$上不存在，在$\mu=\pm2\sqrt{-\varepsilon}$处各有一个鞍结分岔。
+      平衡点是$\frac{\mu\pm\sqrt{\mu^2+4\varepsilon}}{2}$。$\varepsilon>0$时两支永不相交，上支始终稳定、下支始终不稳定，原来的交叉断开成两条曲线，分岔消失；$\varepsilon<0$时，两支在$|\mu|<2\sqrt{-\varepsilon}$上不存在，在${\mu=\pm2\sqrt{-\varepsilon}}$处各有一个鞍结分岔。
 
       跨临界分岔靠的是「$0$总是平衡点」，叉式分岔靠的是对称性$f(-y,\mu)=-f(y,\mu)$；一点点破坏这种结构的扰动，就把它们变成鞍结分岔或者没有分岔。鞍结分岔不需要特殊结构，$f$的一个极值越过横轴就会发生，稍微改动方程，它只是挪一挪位置。所以在没有特殊结构的模型里，看到的分岔几乎总是鞍结分岔。
   reference: |

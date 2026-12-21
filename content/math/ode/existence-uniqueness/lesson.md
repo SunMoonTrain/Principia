@@ -54,7 +54,7 @@ $y'=3y^{2/3}$出问题的地方在$y=0$附近：$f(y)=3y^{2/3}$在那里陡得�
 **证明思路**：
 
 - 迭代不出界：若$\varphi_n$的图像留在$R$里，则$|\varphi_{n+1}(x)-y_0|\le M|x-x_0|\le Mh\le b$，所以每个$\varphi_n$都能代进$f$；$h$里的$\frac bM$就是为此取的。
-- 迭代收敛：由利普希茨条件和归纳法（mathematical induction），$|\varphi_{n+1}(x)-\varphi_n(x)|\le\frac{ML^n|x-x_0|^{n+1}}{(n+1)!}$，在区间上不超过$c_n=\frac{ML^nh^{n+1}}{(n+1)!}$。$\frac{c_{n+1}}{c_n}=\frac{Lh}{n+2}$在$n\ge2Lh$以后不到$\frac12$，所以$\sum c_n$的部分和（partial sum）单调增，又不超过前面几项加上一个几何级数（geometric series），由单调有界原理（monotone convergence theorem）收敛。由:term[魏尔斯特拉斯判别法]{id="math.analysis.weierstrass-m-test"}（Weierstrass M-test，见[函数项级数](lesson:math.analysis.function-series#thm-weierstrass-m-test)），$\varphi_n$一致收敛到连续函数$\varphi$。细节见第 6 题。
+- 迭代收敛：由利普希茨条件和归纳法（mathematical induction），$|\varphi_{n+1}(x)-\varphi_n(x)|\le\frac{ML^n|x-x_0|^{n+1}}{(n+1)!}$，在区间上不超过$c_n=\frac{ML^nh^{n+1}}{(n+1)!}$。$\frac{c_{n+1}}{c_n}=\frac{Lh}{n+2}$在${n\ge2Lh}$以后不到$\frac12$，所以$\sum c_n$的部分和（partial sum）单调增，又不超过前面几项加上一个几何级数（geometric series），由单调有界原理（monotone convergence theorem）收敛。由:term[魏尔斯特拉斯判别法]{id="math.analysis.weierstrass-m-test"}（Weierstrass M-test，见[函数项级数](lesson:math.analysis.function-series#thm-weierstrass-m-test)），$\varphi_n$一致收敛到连续函数$\varphi$。细节见第 6 题。
 - 极限是解：一致收敛时[积分和极限可以交换](lesson:math.analysis.uniform-limit-theorems#thm-integral-interchange)，在迭代式两边取极限，$\varphi$满足积分方程。
 - 解唯一：若$\psi$也是解，$w=|\varphi-\psi|$满足$w(x)\le L\left|\int_{x_0}^{x}w(s)\dd s\right|$，由此可以推出$w\equiv0$，见第 5 题。
 :::
@@ -70,7 +70,7 @@ $y'=3y^{2/3}$出问题的地方在$y=0$附近：$f(y)=3y^{2/3}$在那里陡得�
 
 皮亚诺存在定理（Peano existence theorem）说，只要$f$连续，:term[初值问题]{id="math.ode.initial-value-problem"}在$x_0$附近就至少有一个解；可解不一定唯一。$y'=3y^{2/3}$、$y(0)=0$的解有无穷多个：对任意$c\ge0$，在$x\le c$时取$0$、在$x>c$时取$(x-c)^3$的函数都是解，解可以在横轴上停留任意长的时间，再离开。
 
-即使解唯一，定理也只保证它在$x_0$附近存在。$y'=y^2$的右边在每个有界矩形上都满足:term[利普希茨条件]{id="math.ode.lipschitz-condition"}，可$y(0)=1$的解$\frac{1}{1-x}$在$x\to1^-$时趋于无穷：解越大，$|f|$的上界$M$越大，$h=\min\bigl(a,\frac bM\bigr)$就越小。$f$、$f_y$在整个平面上连续时，解往右延伸，要么对所有$x>x_0$都存在，要么在某个有限的$x$处爆破（blow-up），$|y|$趋于无穷：从走到的端点再用定理往前接，只要$|y|$有界，每次能接上的长度就有一个正的下界。
+即使解唯一，定理也只保证它在$x_0$附近存在。$y'=y^2$的右边在每个有界矩形上都满足:term[利普希茨条件]{id="math.ode.lipschitz-condition"}，可$y(0)=1$的解$\frac{1}{1-x}$在$x\to1^-$时趋于无穷：解越大，$|f|$的上界$M$越大，${h=\min\bigl(a,\frac bM\bigr)}$就越小。$f$、$f_y$在整个平面上连续时，解往右延伸，要么对所有$x>x_0$都存在，要么在某个有限的$x$处爆破（blow-up），$|y|$趋于无穷：从走到的端点再用定理往前接，只要$|y|$有界，每次能接上的长度就有一个正的下界。
 
 ## 几何图像
 

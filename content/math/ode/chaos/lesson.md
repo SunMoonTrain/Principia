@@ -94,7 +94,7 @@ sliders:
 
 **为什么想到这么做**：平衡点要三个方程的右边同时为零；判断原点是否稳定，用雅可比矩阵在原点:term[线性化]{id="math.ode.linearization"}，它是双曲的，:term[哈特曼-格罗布曼定理]{id="math.ode.hartman-grobman-theorem"}在三维同样成立，结论可靠。
 
-**推导**：$x'=0$给出$y=x$；$z'=0$给出$z=\frac{x^2}{\beta}$；代入$y'=x(\rho-z)-x=x(\rho-1-z)=0$，得$x=0$或$z=\rho-1=27$。所以平衡点是原点和$C_\pm=(\pm\sqrt{72},\pm\sqrt{72},27)$，$\sqrt{72}=6\sqrt2\approx8.485$。原点处的雅可比矩阵是$\begin{pmatrix}-10&10&0\\28&-1&0\\0&0&-\frac83\end{pmatrix}$，特征值是$-\frac83$和$\lambda^2+11\lambda-270=0$的根，其中$\frac{-11+\sqrt{1201}}{2}\approx11.83>0$，原点不稳定。
+**推导**：$x'=0$给出$y=x$；$z'=0$给出$z=\frac{x^2}{\beta}$；代入$y'=x(\rho-z)-x=x(\rho-1-z)=0$，得$x=0$或$z=\rho-1=27$。所以平衡点是原点和$C_\pm=(\pm\sqrt{72},\pm\sqrt{72},27)$，$\sqrt{72}=6\sqrt2\approx8.485$。原点处的雅可比矩阵是$\begin{pmatrix}-10&10&0\\28&-1&0\\0&0&-\frac83\end{pmatrix}$，特征值是$-\frac83$和${\lambda^2+11\lambda-270=0}$的根，其中$\frac{-11+\sqrt{1201}}{2}\approx11.83>0$，原点不稳定。
 
 ### 例 2　体积和可预报时间
 
