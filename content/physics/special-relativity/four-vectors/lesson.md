@@ -30,7 +30,7 @@ $$
 它第$\mu$行、第$\nu$列的元素记作$\Lambda^\mu{}_\nu$（行、列都从$0$数起），变换就是$x'^\mu=\sum_{\nu=0}^{3}\Lambda^\mu{}_\nu x^\nu$。
 
 ::anchor{id="def-summation-convention"}
-同一项里一个指标作为上标、下标各出现一次时，就表示对它从$0$到$3$求和，求和号省去不写，这个约定叫作:term[爱因斯坦求和约定]{id="physics.special-relativity.summation-convention"}（Einstein summation convention）；例如$x'^\mu=\Lambda^\mu{}_\nu x^\nu$就是上面那个求和。
+同一项里一个指标作为上标、下标各出现一次时，就表示对它从$0$到$3$求和，求和号省去不写，这个约定叫作:term[爱因斯坦求和约定]{id="physics.special-relativity.summation-convention"}（Einstein summation convention）；例如${x'^\mu=\Lambda^\mu{}_\nu x^\nu}$就是上面那个求和。
 
 为什么这样约定：相对论的式子里这样的求和到处都是，省掉求和号，式子短得多；求和总是一上一下配对，写错了也容易看出来。被求和的指标换个字母不改变意思，如$\Lambda^\mu{}_\nu x^\nu=\Lambda^\mu{}_\rho x^\rho$；没被求和的指标在等式两边要一致，上式两边都只剩$\mu$。边界情况：$A^\mu B^\mu$两个都是上标，按约定不求和，在本领域的式子里这样写通常说明写错了。
 

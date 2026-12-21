@@ -51,7 +51,7 @@ status: reviewed
 ::anchor{id="thm-four-acceleration"}
 定理（四维加速度）：$A\cdot U=0$，$A\cdot A=-\alpha^2$，$\alpha$是固有加速度。
 
-证明：$U\cdot U=c^2$是常数，对$\tau$求导得$2A\cdot U=0$。在瞬时静止系里$U=(c,0,0,0)$，由$A\cdot U=0$得$A^0=0$；空间分量是$\dv{(\gamma_u\vb u)}{\tau}$，这一瞬间$\vb u=0$、$\gamma_u=1$，而$\gamma_u$对时间的导数正比于$\vb u\cdot\vb a$，也是零，所以空间分量就是这个参考系里的加速度。于是$A=(0,\vb a_0)$，$A\cdot A=-a_0^2=-\alpha^2$；$A\cdot A$是:term[洛伦兹标量]{id="physics.special-relativity.lorentz-scalar"}，在任何惯性系里算都是这个值。
+证明：$U\cdot U=c^2$是常数，对$\tau$求导得$2A\cdot U=0$。在瞬时静止系里$U=(c,0,0,0)$，由${A\cdot U=0}$得$A^0=0$；空间分量是$\dv{(\gamma_u\vb u)}{\tau}$，这一瞬间$\vb u=0$、$\gamma_u=1$，而$\gamma_u$对时间的导数正比于$\vb u\cdot\vb a$，也是零，所以空间分量就是这个参考系里的加速度。于是$A=(0,\vb a_0)$，$A\cdot A=-a_0^2=-\alpha^2$；$A\cdot A$是:term[洛伦兹标量]{id="physics.special-relativity.lorentz-scalar"}，在任何惯性系里算都是这个值。
 
 ::anchor{id="thm-longitudinal-force"}
 定理（沿运动方向的力）：质点沿$x$轴运动、力也沿$x$轴时，力在瞬时静止系里的值和在原来的惯性系里相同，$F'=F$；所以固有加速度$\alpha=\frac Fm$。

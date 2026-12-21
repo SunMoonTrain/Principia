@@ -93,7 +93,7 @@ sliders:
 
 **为什么想到这么做**：直接代公式。时间用秒、距离用光秒时$c=1$，公式化成$t'=\gamma(t-\beta x)$、$x'=\gamma(x-\beta t)$，最省事。
 
-**推导**：$\gamma=\frac{1}{0.8}=1.25$。A 在$S'$里仍是$(0,0)$。B：$t'=1.25\times(2-0.6\times1)=1.75\,\mathrm s$，$x'=1.25\times(1-0.6\times2)=-0.25$光秒。
+**推导**：$\gamma=\frac{1}{0.8}=1.25$。A 在$S'$里仍是$(0,0)$。B：$t'=1.25\times(2-0.6\times1)=1.75\,\mathrm s$，${x'=1.25\times(1-0.6\times2)=-0.25}$光秒。
 
 在$S'$里 B 仍在 A 之后$1.75\,\mathrm s$，地点在$S'$原点后方$0.25$光秒。两个:term[惯性系]{id="physics.special-relativity.inertial-frame"}对时间间隔、距离的说法都不同，但都同意 B 在 A 之后；先后次序会不会颠倒，见[时空图与光锥](lesson:physics.special-relativity.spacetime-diagrams)。
 

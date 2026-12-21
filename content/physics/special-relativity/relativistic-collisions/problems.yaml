@@ -63,7 +63,7 @@
     - |
       $pc=\sqrt{E^2-(m_{\pi^+}c^2)^2}\approx\sqrt{248.12^2-139.570^2}\,\mathrm{MeV}\approx205.14\,\mathrm{MeV}$。
   solution: |
-    $E_{\pi^+}=\frac{(m_K^2+m_{\pi^+}^2-m_{\pi^0}^2)c^2}{2m_K}\approx248.12\,\mathrm{MeV}$，$pc=\sqrt{E^2-m_{\pi^+}^2c^4}\approx205.14\,\mathrm{MeV}$，所以动量约$205.1\,\mathrm{MeV}/c$。$\pi^0$的动量大小相同、方向相反，可以用它的能量$m_Kc^2-E_{\pi^+}\approx245.56\,\mathrm{MeV}$核对：$\sqrt{245.56^2-134.977^2}\approx205.14$。
+    $E_{\pi^+}=\frac{(m_K^2+m_{\pi^+}^2-m_{\pi^0}^2)c^2}{2m_K}\approx248.12\,\mathrm{MeV}$，$pc=\sqrt{E^2-m_{\pi^+}^2c^4}\approx205.14\,\mathrm{MeV}$，所以动量约$205.1\,\mathrm{MeV}/c$。$\pi^0$的动量大小相同、方向相反，可以用它的能量${m_Kc^2-E_{\pi^+}\approx245.56\,\mathrm{MeV}}$核对：$\sqrt{245.56^2-134.977^2}\approx205.14$。
 
 - id: p4
   tier: medium

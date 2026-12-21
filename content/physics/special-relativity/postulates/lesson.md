@@ -90,7 +90,7 @@ $$
 
 **推导**：臂 1：去程光相对仪器的速度是$c-v$，回程是$c+v$，往返时间$t_1=\frac{L}{c-v}+\frac{L}{c+v}=\frac{2L}{c}\cdot\frac{1}{1-v^2/c^2}$。臂 2：在以太系里，光要斜着走才能追上横向移动的镜子，去程和回程都走长为$\frac{c\,t_2}{2}$的斜边，仪器同时移动$\frac{v\,t_2}{2}$，由勾股定理$\bigl(\frac{ct_2}{2}\bigr)^2=L^2+\bigl(\frac{vt_2}{2}\bigr)^2$，所以$t_2=\frac{2L}{c}\cdot\frac{1}{\sqrt{1-v^2/c^2}}$。$v\ll c$时，$t_1-t_2\approx\frac{2L}{c}\bigl(1+\frac{v^2}{c^2}\bigr)-\frac{2L}{c}\bigl(1+\frac{v^2}{2c^2}\bigr)=\frac{L}{c}\cdot\frac{v^2}{c^2}$。
 
-转$90^\circ$后时间差变成$-\frac{L}{c}\cdot\frac{v^2}{c^2}$，总共变化$\frac{2L}{c}\cdot\frac{v^2}{c^2}$，条纹移动$N=\frac{c}{\lambda}\cdot\frac{2Lv^2}{c^3}=\frac{2Lv^2}{\lambda c^2}=\frac{2\times11\times10^{-8}}{5.5\times10^{-7}}=0.4$条。迈克耳孙和莫雷估计仪器能分辨约$0.01$到$0.02$条，实测的移动肯定小于预期值的二十分之一，很可能小于四十分之一。
+转$90^\circ$后时间差变成$-\frac{L}{c}\cdot\frac{v^2}{c^2}$，总共变化$\frac{2L}{c}\cdot\frac{v^2}{c^2}$，条纹移动${N=\frac{c}{\lambda}\cdot\frac{2Lv^2}{c^3}=\frac{2Lv^2}{\lambda c^2}=\frac{2\times11\times10^{-8}}{5.5\times10^{-7}}=0.4}$条。迈克耳孙和莫雷估计仪器能分辨约$0.01$到$0.02$条，实测的移动肯定小于预期值的二十分之一，很可能小于四十分之一。
 
 ### 例 2　伽利略变换下横向传播的光
 

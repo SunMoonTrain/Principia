@@ -81,7 +81,7 @@
 - id: p5
   tier: hard
   statement: |
-    把满足$\Lambda\T\eta\Lambda=\eta$的$4\times4$实矩阵叫作洛伦兹变换的矩阵。证明：（1）两个洛伦兹变换的乘积、一个洛伦兹变换的逆仍是洛伦兹变换；（2）$\Lambda^{-1}=\eta\Lambda\T\eta$；（3）下标分量按$A'_\mu=A_\nu\,(\Lambda^{-1})^\nu{}_\mu$变换，并由此说明$A_\mu B^\mu$不随惯性系变。
+    把满足$\Lambda\T\eta\Lambda=\eta$的$4\times4$实矩阵叫作洛伦兹变换的矩阵。证明：（1）两个洛伦兹变换的乘积、一个洛伦兹变换的逆仍是洛伦兹变换；（2）$\Lambda^{-1}=\eta\Lambda\T\eta$；（3）下标分量按${A'_\mu=A_\nu\,(\Lambda^{-1})^\nu{}_\mu}$变换，并由此说明$A_\mu B^\mu$不随惯性系变。
   hints:
     - |
       （1）对$\Lambda_1\Lambda_2$直接验证；先由行列式说明$\Lambda$可逆。注意$\eta^{-1}=\eta$。

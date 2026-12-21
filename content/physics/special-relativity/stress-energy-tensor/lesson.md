@@ -57,7 +57,7 @@ status: reviewed
 为什么这样定义：粒子之间没有相对运动，就没有压强（pressure），气体的压强正来自分子杂乱的运动；没有相互作用，每个粒子都做匀速直线运动。这样每一点只有一个速度$\vb u$，物质的状态由$n_0$和$\vb u$两个随时空点变化的量描述，$n_0$是在粒子的静止系里量的，是:term[洛伦兹标量]{id="physics.special-relativity.lorentz-scalar"}。边界情况：粒子速度略有分散的稀薄气体，分散一大就有压强，不能再当作尘埃，要用下面的:term[理想流体]{id="physics.special-relativity.perfect-fluid"}（perfect fluid）描述。
 
 ::anchor{id="thm-number-flux"}
-定理（四维粒子流，number-flux four-vector）：在尘埃速度为$\vb u$的地方，$N^\mu=n_0U^\mu=(\gamma_un_0c,\gamma_un_0\vb u)$是:term[四维矢量]{id="physics.special-relativity.four-vector"}；它的时间分量除以$c$是这个惯性系里的数密度$n=\gamma_un_0$，空间分量$n\vb u$是粒子流密度（particle flux density），即单位时间穿过垂直于$\vb u$的单位面积的粒子数。
+定理（四维粒子流，number-flux four-vector）：在尘埃速度为$\vb u$的地方，${N^\mu=n_0U^\mu=(\gamma_un_0c,\gamma_un_0\vb u)}$是:term[四维矢量]{id="physics.special-relativity.four-vector"}；它的时间分量除以$c$是这个惯性系里的数密度$n=\gamma_un_0$，空间分量$n\vb u$是粒子流密度（particle flux density），即单位时间穿过垂直于$\vb u$的单位面积的粒子数。
 
 证明：$n_0$是洛伦兹标量，:term[四维速度]{id="physics.special-relativity.four-velocity"}（four-velocity）$U^\mu=\gamma_u(c,\vb u)$是四维矢量，所以$N^\mu$是四维矢量。取一小块在静止系里体积为$V_0$、含$n_0V_0$个粒子的尘埃，在它以$\vb u$运动的惯性系里，它沿运动方向按:term[长度收缩]{id="physics.special-relativity.length-contraction"}（length contraction）缩成原来的$\frac1{\gamma_u}$，横向不变，体积是$\frac{V_0}{\gamma_u}$，粒子数不变，所以$n=\gamma_un_0$。在$\dd t$时间里穿过垂直于$\vb u$的小面积$\dd a$的粒子，正是以$\dd a$为底、长为$u\,\dd t$的柱体里的那些，共$nu\,\dd t\,\dd a$个，所以粒子流密度是$n\vb u$。
 
@@ -66,7 +66,7 @@ status: reviewed
 
 证明：任取一块固定的区域$V$，里面的粒子数是$\int_Vn\,\dd V$。粒子既不产生也不消灭时，它只因粒子穿过边界$\partial V$而变：$\dv{}{t}\int_Vn\,\dd V=-\oint_{\partial V}n\vb u\cdot\dd\vb a$，$\dd\vb a$是指向外面的面元（area element）。由散度定理（divergence theorem），右边是$-\int_V\divg(n\vb u)\,\dd V$，所以$\int_V\bigl(\pdv nt+\divg(n\vb u)\bigr)\dd V=0$对每一块区域都成立，被积函数连续，只能处处为零。
 
-反过来，被积函数处处为零时，每块区域里的粒子数都只因边界上的流动而变。$\partial_\mu N^\mu=\frac1c\pdv{(cn)}{t}+\divg(n\vb u)$正是连续性方程的左边，它是洛伦兹标量（:term[四维梯度]{id="physics.special-relativity.four-gradient"}的变换定理），在一个惯性系里为零，在所有惯性系里都为零。
+反过来，被积函数处处为零时，每块区域里的粒子数都只因边界上的流动而变。${\partial_\mu N^\mu=\frac1c\pdv{(cn)}{t}+\divg(n\vb u)}$正是连续性方程的左边，它是洛伦兹标量（:term[四维梯度]{id="physics.special-relativity.four-gradient"}的变换定理），在一个惯性系里为零，在所有惯性系里都为零。
 
 ### 能量-动量张量
 

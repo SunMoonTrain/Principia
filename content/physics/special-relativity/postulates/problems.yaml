@@ -49,7 +49,7 @@
 - id: p3
   tier: medium
   statement: |
-    迈克耳孙-莫雷型干涉仪的两臂长分别是$L_1=10\,\mathrm{m}$和$L_2=15\,\mathrm{m}$，用波长$\lambda=5.0\times10^{-7}\,\mathrm{m}$的光，设仪器相对以太的速度$v=3\times10^4\,\mathrm{m/s}$，$c=3\times10^8\,\mathrm{m/s}$。按以太理论，把仪器转$90^\circ$，干涉条纹移动多少条？只保留$\frac{v^2}{c^2}$的最低阶。
+    迈克耳孙-莫雷型干涉仪的两臂长分别是$L_1=10\,\mathrm{m}$和$L_2=15\,\mathrm{m}$，用波长${\lambda=5.0\times10^{-7}\,\mathrm{m}}$的光，设仪器相对以太的速度$v=3\times10^4\,\mathrm{m/s}$，$c=3\times10^8\,\mathrm{m/s}$。按以太理论，把仪器转$90^\circ$，干涉条纹移动多少条？只保留$\frac{v^2}{c^2}$的最低阶。
   answer:
     type: number
     value: 0.5
