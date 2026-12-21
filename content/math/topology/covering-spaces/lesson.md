@@ -23,31 +23,43 @@ status: reviewed
 
 记${S^1=\{(x,y)\in\R^2:x^2+y^2=1\}}$，当作$\R^2$的:term[子空间]{id="math.topology.subspace"}（subspace）。令
 
-$$p:\R\to S^1,\qquad p(t)=(\cos2\pi t,\ \sin2\pi t).$$
+$$
+p:\R\to S^1,\qquad p(t)=(\cos2\pi t,\ \sin2\pi t).
+$$
 
 $t$每增加$1$，$p(t)$就沿圆周逆时针走一整圈。[连续映射与同胚](lesson:math.topology.continuous-maps)一节讲同胚的反例时证过，这个式子给出的是:term[连续映射]{id="math.topology.continuous-map"}（continuous map）。把$t$读成望远镜从正东起逆时针累计转过的圈数，$p(t)$就是它的朝向，正东是$(1,0)$。
 
 去掉一点，记${U=S^1\setminus\{(-1,0)\}}$。:term[度量空间]{id="math.topology.metric-space"}（metric space）里单点集是:term[闭集]{id="math.topology.closed-set"}（closed set，见[开集与闭集](lesson:math.topology.open-closed-sets#thm-point-closed)），所以$U$是$S^1$的:term[开集]{id="math.topology.open-set"}（open set）。${p(t)=(-1,0)}$当且仅当$t$是$\frac12$加一个整数，所以
 
-$$p^{-1}(U)=\bigcup_{k\in\Z}\Bigl(k-\frac12,\ k+\frac12\Bigr).$$
+$$
+p^{-1}(U)=\bigcup_{k\in\Z}\Bigl(k-\frac12,\ k+\frac12\Bigr).
+$$
 
 这些开区间互不相交（disjoint）。下面看$p$在每一个上面都能连续地倒回去。对整数$k$和$U$里的点$(x,y)$，令
 
-$$g_k(x,y)=k+\frac1\pi\arctan\frac y{1+x}.$$
+$$
+g_k(x,y)=k+\frac1\pi\arctan\frac y{1+x}.
+$$
 
 $U$里的点都满足${x>-1}$，分母不为$0$。反正切的值的绝对值小于$\frac\pi2$，所以$g_k$的值在${(k-\frac12,k+\frac12)}$里。
 
 先验证$g_k$确实把$p$倒回去。设${(x,y)\in U}$，记${u=\frac y{1+x}}$，${\varphi=\arctan u}$。由${x^2+y^2=1}$得${(1+x)^2+y^2=2(1+x)}$，于是
 
-$$\cos2\varphi=\frac{1-u^2}{1+u^2}=\frac{(1+x)^2-y^2}{(1+x)^2+y^2}=x,\qquad \sin2\varphi=\frac{2u}{1+u^2}=\frac{2y(1+x)}{(1+x)^2+y^2}=y.$$
+$$
+\cos2\varphi=\frac{1-u^2}{1+u^2}=\frac{(1+x)^2-y^2}{(1+x)^2+y^2}=x,\qquad \sin2\varphi=\frac{2u}{1+u^2}=\frac{2y(1+x)}{(1+x)^2+y^2}=y.
+$$
 
 所以
 
-$$p(g_k(x,y))=\bigl(\cos(2\pi k+2\varphi),\ \sin(2\pi k+2\varphi)\bigr)=(x,y).$$
+$$
+p(g_k(x,y))=\bigl(\cos(2\pi k+2\varphi),\ \sin(2\pi k+2\varphi)\bigr)=(x,y).
+$$
 
 反过来，设${t\in(k-\frac12,k+\frac12)}$，记${\theta=\pi t-\pi k}$。它在${(-\frac\pi2,\frac\pi2)}$里，${\cos\theta>0}$。由${2\pi t=2\theta+2\pi k}$，${p(t)=(\cos2\theta,\sin2\theta)}$，并且
 
-$$\frac{\sin2\theta}{1+\cos2\theta}=\frac{2\sin\theta\cos\theta}{2\cos^2\theta}=\tan\theta .$$
+$$
+\frac{\sin2\theta}{1+\cos2\theta}=\frac{2\sin\theta\cos\theta}{2\cos^2\theta}=\tan\theta .
+$$
 
 因为$\theta$在${(-\frac\pi2,\frac\pi2)}$里，${\arctan(\tan\theta)=\theta}$。于是${g_k(p(t))=k+\frac\theta\pi=t}$。
 
@@ -90,7 +102,9 @@ $p^{-1}(U)$拆成一叠互不相交的开区间，每一块都被$p$原样送到
 
 设$n$是正整数。圆周上的点写成$(\cos\theta,\sin\theta)$，令
 
-$$q_n(\cos\theta,\sin\theta)=(\cos n\theta,\ \sin n\theta),$$
+$$
+q_n(\cos\theta,\sin\theta)=(\cos n\theta,\ \sin n\theta),
+$$
 
 也就是${q_n(p(t))=p(nt)}$。角差一个整周时，乘上$n$以后仍差若干个整周，所以$q_n$定义得好。它是满射，也:term[连续]{id="math.topology.continuous-map"}。
 
@@ -98,7 +112,9 @@ $$q_n(\cos\theta,\sin\theta)=(\cos n\theta,\ \sin n\theta),$$
 
 $q_n$也是:term[覆叠映射]{id="math.topology.covering-map"}。${q_n(p(t))\in U}$当且仅当$nt$不是$\frac12$加整数。$p$在长为$1$的$\bigl[-\frac1{2n},1-\frac1{2n}\bigr)$上是单射。所以$q_n^{-1}(U)$由$n$段互不相交的开弧组成：
 
-$$V_k=p\Bigl(\Bigl(\frac{k-1/2}n,\ \frac{k+1/2}n\Bigr)\Bigr),\qquad k=0,1,\dots,n-1.$$
+$$
+V_k=p\Bigl(\Bigl(\frac{k-1/2}n,\ \frac{k+1/2}n\Bigr)\Bigr),\qquad k=0,1,\dots,n-1.
+$$
 
 它们都是开集。$q_n$在$V_k$上的限制是到$U$的:term[同胚]{id="math.topology.homeomorphism"}。逆映射是${(x,y)\mapsto p\bigl(\frac{k+g_0(x,y)}n\bigr)}$，验证照$g_k$那样做。把$U$换成$U'$，同理。
 

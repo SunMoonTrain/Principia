@@ -23,7 +23,9 @@ status: reviewed
 
 [道路连通](lesson:math.topology.path-connectedness#def-path-product)一节规定了:term[道路]{id="math.topology.path"}的:term[乘积]{id="math.topology.path-product"}（product of paths）。$\gamma\cdot\delta$前一半时间以加倍的速度走完$\gamma$，后一半走完$\delta$。三条首尾相接的道路接起来，括号有两种加法。拿平面里的三段路试一下：
 
-$$\alpha(s)=(s,0),\qquad\beta(s)=(1,s),\qquad\gamma(s)=(1-s,1).$$
+$$
+\alpha(s)=(s,0),\qquad\beta(s)=(1,s),\qquad\gamma(s)=(1-s,1).
+$$
 
 三段依次从原点走到$(1,0)$、$(1,1)$、$(0,1)$。在$(\alpha\cdot\beta)\cdot\gamma$里，前一半时间走完前两段，$s=\frac12$时刚到第二段的终点$(1,1)$。在$\alpha\cdot(\beta\cdot\gamma)$里，前一半时间只走完第一段，$s=\frac12$时在$(1,0)$。
 
@@ -46,7 +48,9 @@ $$\alpha(s)=(s,0),\qquad\beta(s)=(1,s),\qquad\gamma(s)=(1-s,1).$$
 :::proof
 **证明**：设$H$是从$\gamma$到$\gamma'$的:term[道路同伦]{id="math.topology.path-homotopy"}（path homotopy）。$K$是从$\delta$到$\delta'$的道路同伦。把它们左右并排接起来：
 
-$$L(s,t)=\begin{cases}H(2s,t),&0\le s\le\frac12,\\K(2s-1,t),&\frac12\le s\le1.\end{cases}$$
+$$
+L(s,t)=\begin{cases}H(2s,t),&0\le s\le\frac12,\\K(2s-1,t),&\frac12\le s\le1.\end{cases}
+$$
 
 $s=\frac12$时两行分别是$H(1,t)$、$K(0,t)$。道路同伦钉着两头，两者都是$y$。两块${[0,\frac12]\times[0,1]}$、${[\frac12,1]\times[0,1]}$是闭区间在第一个投影下的原像，都是:term[闭集]{id="math.topology.closed-set"}（closed set，见[闭集的原像](lesson:math.topology.continuous-maps#thm-closed-preimage)）。在每一块上，$L$是$H$或$K$与一个分量都连续的映射的复合，所以限制:term[连续]{id="math.topology.continuous-map"}（continuous）。
 
@@ -74,11 +78,15 @@ $s=\frac12$时两行分别是$H(1,t)$、$K(0,t)$。道路同伦钉着两头，�
 :::proof
 **证明**：(1) 两边分别是$(\alpha\cdot\beta)\cdot\gamma$、$\alpha\cdot(\beta\cdot\gamma)$的道路类。两者依次走$\alpha$、$\beta$、$\gamma$的三段时间，前者是下面左边三个区间，后者是右边三个：
 
-$$[0,\tfrac14],\ [\tfrac14,\tfrac12],\ [\tfrac12,1];\qquad[0,\tfrac12],\ [\tfrac12,\tfrac34],\ [\tfrac34,1].$$
+$$
+[0,\tfrac14],\ [\tfrac14,\tfrac12],\ [\tfrac12,1];\qquad[0,\tfrac12],\ [\tfrac12,\tfrac34],\ [\tfrac34,1].
+$$
 
 令
 
-$$\varphi(s)=\begin{cases}2s,&0\le s\le\frac14,\\s+\frac14,&\frac14\le s\le\frac12,\\\frac{s+1}2,&\frac12\le s\le1.\end{cases}$$
+$$
+\varphi(s)=\begin{cases}2s,&0\le s\le\frac14,\\s+\frac14,&\frac14\le s\le\frac12,\\\frac{s+1}2,&\frac12\le s\le1.\end{cases}
+$$
 
 它把$0,\frac14,\frac12,1$依次送到$0,\frac12,\frac34,1$。每一段上它是一次函数，相邻两段在分点处的值相同，由[有限块的粘接引理](lesson:math.topology.path-connectedness#thm-pasting-finite)连续。逐段代入可得${\bigl(\alpha\cdot(\beta\cdot\gamma)\bigr)\circ\varphi=(\alpha\cdot\beta)\cdot\gamma}$，例如${\frac14\le s\le\frac12}$时两边都是$\beta(4s-1)$。
 
@@ -88,7 +96,9 @@ $\varphi(0)=0$，$\varphi(1)=1$。由[换参数](lesson:math.topology.homotopy#t
 
 (3) 令
 
-$$H(s,t)=\begin{cases}\alpha\bigl(2s(1-t)\bigr),&0\le s\le\frac12,\\\alpha\bigl((2-2s)(1-t)\bigr),&\frac12\le s\le1.\end{cases}$$
+$$
+H(s,t)=\begin{cases}\alpha\bigl(2s(1-t)\bigr),&0\le s\le\frac12,\\\alpha\bigl((2-2s)(1-t)\bigr),&\frac12\le s\le1.\end{cases}
+$$
 
 括号里的值都在$[0,1]$里，两行在$s=\frac12$处都是$\alpha(1-t)$。和上面定理的证明一样，由:term[粘接引理]{id="math.topology.pasting-lemma"}，$H$:term[连续]{id="math.topology.continuous-map"}。$t=0$时它是$\alpha\cdot\bar\alpha$。$t=1$时它处处是$x$，就是$c_x$。
 
@@ -128,13 +138,17 @@ $\pi_1(X,x_0)$的元素是以$x_0$为:term[基点]{id="math.topology.base-point"
 
 保持乘法：由那条定理的 (3) 和 (2)，
 
-$$\beta_h([\gamma])\,\beta_h([\delta])=[\bar h][\gamma][h][\bar h][\delta][h]=[\bar h][\gamma][c_{x_0}][\delta][h]=[\bar h][\gamma][\delta][h].$$
+$$
+\beta_h([\gamma])\,\beta_h([\delta])=[\bar h][\gamma][h][\bar h][\delta][h]=[\bar h][\gamma][c_{x_0}][\delta][h]=[\bar h][\gamma][\delta][h].
+$$
 
 最后一项就是$\beta_h([\gamma][\delta])$，所以$\beta_h$是同态（homomorphism）。
 
 $\bar h$从$x_1$走到$x_0$。它的:term[逆道路]{id="math.topology.reverse-path"}是$h$，所以${\beta_{\bar h}([\eta])=[h][\eta][\bar h]}$。同样由那条定理，
 
-$$\beta_{\bar h}\bigl(\beta_h([\gamma])\bigr)=[h][\bar h][\gamma][h][\bar h]=[c_{x_0}][\gamma][c_{x_0}]=[\gamma].$$
+$$
+\beta_{\bar h}\bigl(\beta_h([\gamma])\bigr)=[h][\bar h][\gamma][h][\bar h]=[c_{x_0}][\gamma][c_{x_0}]=[\gamma].
+$$
 
 把$h$、$\bar h$对调，另一个复合也是恒等映射（identity map）。所以$\beta_h$有逆映射（inverse map），是双射（bijection），它就是同构。
 :::
@@ -176,13 +190,17 @@ $$\beta_{\bar h}\bigl(\beta_h([\gamma])\bigr)=[h][\bar h][\gamma][h][\bar h]=[c_
 
 所以每一点都由线段连到$(1,0)$，$X$:term[道路连通]{id="math.topology.path-connected"}。设$\gamma$是以$(1,0)$为基点的环路，令
 
-$$H(s,t)=(1-t)\gamma(s)+t\,(1,0).$$
+$$
+H(s,t)=(1-t)\gamma(s)+t\,(1,0).
+$$
 
 $H(s,t)$在从$(1,0)$到$\gamma(s)$的线段上。由上一段，它在$X$里。和[直线同伦](lesson:math.topology.homotopy#thm-straight-line)的证明一样，$H$是到$\R^2$的:term[连续映射]{id="math.topology.continuous-map"}。它的像在$X$里，所以也是到$X$的连续映射。
 
 $H(s,0)=\gamma(s)$，$H(s,1)=(1,0)$。还要验两头钉着。$\gamma(0)$、$\gamma(1)$都是$(1,0)$，所以每个时刻
 
-$$H(0,t)=H(1,t)=(1-t)(1,0)+t\,(1,0)=(1,0).$$
+$$
+H(0,t)=H(1,t)=(1-t)(1,0)+t\,(1,0)=(1,0).
+$$
 
 于是$\gamma$与$c_{(1,0)}$:term[道路同伦]{id="math.topology.path-homotopy"}。$\pi_1(X,(1,0))$只有单位元，所以$X$单连通。
 
@@ -201,17 +219,23 @@ $$H(0,t)=H(1,t)=(1-t)(1,0)+t\,(1,0)=(1,0).$$
 
 在正方形$[0,1]^2$里取四条边，右边倒着走：
 
-$$b(s)=(s,0),\qquad l(t)=(0,t),\qquad u(s)=(s,1),\qquad r(t)=(1,1-t).$$
+$$
+b(s)=(s,0),\qquad l(t)=(0,t),\qquad u(s)=(s,1),\qquad r(t)=(1,1-t).
+$$
 
 后三条依次是左边、上边、倒着走的右边，接成$l\cdot(u\cdot r)$。它和下边$b$都从$(0,0)$走到$(1,0)$。正方形是:term[凸集]{id="math.topology.convex-set"}，由[凸集里的直线同伦](lesson:math.topology.homotopy#thm-straight-line-path)，两者道路同伦。
 
 道路同伦和$G$复合，仍连续，也仍钉着两头，所以还是道路同伦。道路的:term[乘积]{id="math.topology.path-product"}和$G$复合，就是各段和$G$复合以后的乘积。逐条边代进去：
 
-$$G\circ b=\gamma,\qquad G\circ l=h,\qquad G\circ u=c_p,\qquad G\circ r=\bar h.$$
+$$
+G\circ b=\gamma,\qquad G\circ l=h,\qquad G\circ u=c_p,\qquad G\circ r=\bar h.
+$$
 
 第二个和最后一个用到了${\gamma(0)=\gamma(1)=x_0}$。由讲解里结合律、单位元和逆的定理，
 
-$$[\gamma]=[h]\bigl([c_p][\bar h]\bigr)=[h][\bar h]=[c_{x_0}].$$
+$$
+[\gamma]=[h]\bigl([c_p][\bar h]\bigr)=[h][\bar h]=[c_{x_0}].
+$$
 
 所以$\pi_1(X,x_0)$只有单位元，$X$单连通。
 :::

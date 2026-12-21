@@ -3,7 +3,9 @@
   statement: |
     一条公交环线由三段接驳组成，在地图上取坐标，单位是千米。第一段从总站$(0,0)$开到$(4,0)$，第二段开到$(4,3)$，第三段沿直线开回总站：
 
-    $$\alpha(s)=(4s,0),\qquad\beta(s)=(4,3s),\qquad\gamma(s)=(4-4s,\ 3-3s).$$
+    $$
+    \alpha(s)=(4s,0),\qquad\beta(s)=(4,3s),\qquad\gamma(s)=(4-4s,\ 3-3s).
+    $$
 
     全程排进一小时。甲时刻表按$(\alpha\cdot\beta)\cdot\gamma$排，乙时刻表按$\alpha\cdot(\beta\cdot\gamma)$排，$s$是已用的时间占一小时的比例。发车后$37.5$分钟时，两张时刻表上的车相距多少千米？
   answer:
@@ -92,7 +94,9 @@
 
       选项 B 对：设$\gamma,\delta$都从$x$到$y$。$[\gamma][\bar\delta]$在$\pi_1(X,x)$里，由单连通的定义后面那句，它是$[c_x]$。于是
 
-      $$[\gamma]=[\gamma][\bar\delta][\delta]=[c_x][\delta]=[\delta].$$
+      $$
+      [\gamma]=[\gamma][\bar\delta][\delta]=[c_x][\delta]=[\delta].
+      $$
 
       所以两条道路道路同伦。
 
@@ -113,7 +117,9 @@
   statement: |
     四条首尾相接的:term[道路]{id="math.topology.path"}$\alpha,\beta,\gamma,\delta$，按两种括号接起来：
 
-    $$\bigl((\alpha\cdot\beta)\cdot\gamma\bigr)\cdot\delta,\qquad\alpha\cdot\bigl(\beta\cdot(\gamma\cdot\delta)\bigr).$$
+    $$
+    \bigl((\alpha\cdot\beta)\cdot\gamma\bigr)\cdot\delta,\qquad\alpha\cdot\bigl(\beta\cdot(\gamma\cdot\delta)\bigr).
+    $$
 
     设${\varphi:[0,1]\to[0,1]}$连续，分成几段，每段都是一次函数。对任意首尾相接的四条道路，前者都等于后者与$\varphi$的复合。$\varphi(\frac38)$是多少？可以写分数。
   answer:
@@ -134,7 +140,9 @@
   statement: |
     设$X,Y$是:term[拓扑空间]{id="math.topology.topological-space"}，${x_0\in X}$，${y_0\in Y}$。$X\times Y$取:term[积拓扑]{id="math.topology.product-topology"}（product topology）。$G$由下面的元素对组成：
 
-    $$G=\{(a,b):a\in\pi_1(X,x_0),\ b\in\pi_1(Y,y_0)\}.$$
+    $$
+    G=\{(a,b):a\in\pi_1(X,x_0),\ b\in\pi_1(Y,y_0)\}.
+    $$
 
     $G$按分量相乘，即${(a,b)(a',b')=(aa',bb')}$，可以直接承认它是群（group）。
 
@@ -193,11 +201,15 @@
 
       （3）$h\cdot\bar k$是以$x_0$为基点的环路，它的类记作$g$。令${g'=[k][\bar h]}$，它也在$\pi_1(X,x_0)$里。由那条定理，
 
-      $$gg'=[h][\bar k][k][\bar h]=[h][c_{x_1}][\bar h]=[c_{x_0}],$$
+      $$
+      gg'=[h][\bar k][k][\bar h]=[h][c_{x_1}][\bar h]=[c_{x_0}],
+      $$
 
       所以${g'=g^{-1}}$。同样由那条定理，${g[k]=[h][\bar k][k]=[h]}$，${[\bar k]g^{-1}=[\bar k][k][\bar h]=[\bar h]}$。于是对每个${a\in\pi_1(X,x_0)}$，都有
 
-      $$\beta_h(a)=[\bar h]a[h]=[\bar k]g^{-1}ag[k].$$
+      $$
+      \beta_h(a)=[\bar h]a[h]=[\bar k]g^{-1}ag[k].
+      $$
 
       群是阿贝尔群，所以${g^{-1}ag=g^{-1}ga=a}$。于是${\beta_h(a)=[\bar k]a[k]=\beta_k(a)}$。
   reference: |

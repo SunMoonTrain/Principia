@@ -60,7 +60,9 @@
     - |
       全程时间记作$1$，前一半逆时针转$\frac14$圈，后一半顺时针转$\frac12$圈：
 
-      $$\theta(s)=\begin{cases}\frac s2,&0\le s\le\frac12,\\[2pt] \frac34-s,&\frac12\le s\le1.\end{cases}$$
+      $$
+      \theta(s)=\begin{cases}\frac s2,&0\le s\le\frac12,\\[2pt] \frac34-s,&\frac12\le s\le1.\end{cases}
+      $$
 
       ${s\mapsto5+\theta(s)}$连续，并且${p(5+\theta(s))=p(\theta(s))}$。
     - |
@@ -73,7 +75,9 @@
   statement: |
     $S^1$里的:term[道路]{id="math.topology.path"}
 
-    $$\gamma(s)=\Bigl(\frac{1-u^2}{1+u^2},\ \frac{2u}{1+u^2}\Bigr),\qquad u=3s-1,\quad 0\le s\le1.$$
+    $$
+    \gamma(s)=\Bigl(\frac{1-u^2}{1+u^2},\ \frac{2u}{1+u^2}\Bigr),\qquad u=3s-1,\quad 0\le s\le1.
+    $$
 
     ${\gamma(0)=(0,-1)=p(-\frac14)}$。求$\gamma$在$p$下从$-\frac14$出发的:term[提升]{id="math.topology.lift"}的终点，保留四位小数。
   answer:
@@ -235,7 +239,9 @@
   statement: |
     地平式望远镜（altazimuth mount）绕竖直轴转方位，绕水平轴转高度。设观测地的纬度是$\varphi$，一颗星的赤纬（declination）是$\delta$，两者都在$(0,\frac\pi2)$里。下面的式子可以直接承认。时角（hour angle）为$H$时，这颗星的方向在水平面上的分量，按（正北，正西）两个坐标写，是
 
-    $$h(H)=\bigl(\sin\delta\cos\varphi-\cos\delta\sin\varphi\cos H,\ \cos\delta\sin H\bigr).$$
+    $$
+    h(H)=\bigl(\sin\delta\cos\varphi-\cos\delta\sin\varphi\cos H,\ \cos\delta\sin H\bigr).
+    $$
 
     望远镜的方位朝向是$S^1$上的点$\frac h{|h|}$。$(1,0)$是正北，$(0,1)$是正西。$H$从$0$走到$2\pi$是一个恒星日（sidereal day），约 23 小时 56 分。下面设这颗星整天都在地平线以上。
 
