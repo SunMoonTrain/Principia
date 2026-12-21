@@ -125,7 +125,7 @@
 - id: p7
   tier: thinking
   statement: |
-    勒让德当年以为$P=F_{y'y'}>0$就足以保证极小。他的想法是：给$\delta^2J=\int(P\eta'^2+Q\eta^2)\,\dd x$加上$\int\dv{}{x}(w\eta^2)\,\dd x$（它等于零，因为$\eta$两端为零），再配成完全平方。试着写出$w$要满足的方程，看看这个想法在什么地方会出问题。讲解例 1（$b>\pi$）怎样说明它确实会出问题？
+    勒让德当年以为$P=F_{y'y'}>0$就足以保证极小。他的想法是：给${\delta^2J=\int(P\eta'^2+Q\eta^2)\,\dd x}$加上$\int\dv{}{x}(w\eta^2)\,\dd x$（它等于零，因为$\eta$两端为零），再配成完全平方。试着写出$w$要满足的方程，看看这个想法在什么地方会出问题。讲解例 1（$b>\pi$）怎样说明它确实会出问题？
   hints:
     - |
       $P\eta'^2+Q\eta^2+(w\eta^2)'=P\eta'^2+2w\eta\eta'+(Q+w')\eta^2$。什么时候它等于$P\bigl(\eta'+\frac wP\eta\bigr)^2$？

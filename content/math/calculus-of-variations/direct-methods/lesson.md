@@ -39,7 +39,7 @@ status: reviewed
 
 ### 里茨方法
 
-:term[直接方法]{id="math.calculus-of-variations.direct-method"}的第一步可以具体地做：在一族便于计算的函数里求$J$的最小值。取一个满足边界条件的$y_0$，和若干个在两端为零的基函数（basis function）$\varphi_1,\dots,\varphi_N$，只在$y=y_0+c_1\varphi_1+\dots+c_N\varphi_N$这样的函数中比较。这时$J$成了$N$个数$c_1,\dots,c_N$的函数，令它对各个$c_i$的偏导数（partial derivative）为零，就得到最小值点满足的方程。
+:term[直接方法]{id="math.calculus-of-variations.direct-method"}的第一步可以具体地做：在一族便于计算的函数里求$J$的最小值。取一个满足边界条件的$y_0$，和若干个在两端为零的基函数（basis function）$\varphi_1,\dots,\varphi_N$，只在${y=y_0+c_1\varphi_1+\dots+c_N\varphi_N}$这样的函数中比较。这时$J$成了$N$个数$c_1,\dots,c_N$的函数，令它对各个$c_i$的偏导数（partial derivative）为零，就得到最小值点满足的方程。
 
 ::anchor{id="def-ritz-method"}
 在形如$y_0+\sum_{i=1}^Nc_i\varphi_i$的函数中求$J$的最小值，用它近似原来的问题，这种办法叫作:term[里茨方法]{id="math.calculus-of-variations.ritz-method"}（Ritz method）。

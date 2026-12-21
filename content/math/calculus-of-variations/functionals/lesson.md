@@ -27,7 +27,7 @@ $$
 
 每条这样的曲线对应一个数$L[y]$，问题是让它最小。
 
-**最快的轨道**。取$A$为原点、$y$轴竖直向下，$B=(b,h)$，$b>0$，$h>0$。小球由静止沿轨道$y=y(x)$无摩擦地滑下，下降高度$y$时速率是$v=\sqrt{2gy}$，这是机械能守恒（conservation of mechanical energy）的结论，见[势能与机械能守恒](lesson:physics.newtonian-mechanics.potential-energy)。走过弧长$\dd s=\sqrt{1+y'^2}\,\dd x$要用时间$\dd s/v$，所以总时间是
+**最快的轨道**。取$A$为原点、$y$轴竖直向下，$B=(b,h)$，$b>0$，$h>0$。小球由静止沿轨道${y=y(x)}$无摩擦地滑下，下降高度$y$时速率是$v=\sqrt{2gy}$，这是机械能守恒（conservation of mechanical energy）的结论，见[势能与机械能守恒](lesson:physics.newtonian-mechanics.potential-energy)。走过弧长$\dd s=\sqrt{1+y'^2}\,\dd x$要用时间$\dd s/v$，所以总时间是
 
 $$
 T[y]=\frac{1}{\sqrt{2g}}\int_0^b\sqrt{\frac{1+y'^2}{y}}\,\dd x .
@@ -67,7 +67,7 @@ $$
 ::anchor{id="def-variational-problem"}
 在容许函数里找使:term[泛函]{id="math.calculus-of-variations.functional"}$J$取最小值（或最大值）的函数，叫作:term[变分问题]{id="math.calculus-of-variations.variational-problem"}（variational problem）。两个容许函数的远近用$d(y,\hat y)=\max_{[a,b]}|y-\hat y|+\max_{[a,b]}|y'-\hat y'|$衡量：如果有$\delta>0$，使所有满足$d(y,\hat y)<\delta$的容许函数$\hat y$都有$J[\hat y]\ge J[y]$，就说$J$在$y$处取局部极小值（local minimum）。
 
-为什么距离里要算上导数：泛函依赖$y'$，只要求函数值接近是不够的。例如在$[0,\pi]$上，$y_n=\frac1n\sin(n^2x)$和$y=0$的函数值相差不超过$\frac1n$，但$y_n'=n\cos(n^2x)$很大，曲线的长度随$n$趋于无穷。边界情况：变分问题不一定有解。在$y(0)=0$、$y(1)=1$的容许函数里，$\int_0^1y^2\,\dd x$总是正的，而$y=x^n$给出的值$\frac{1}{2n+1}$可以任意接近$0$，所以最小值不存在。
+为什么距离里要算上导数：泛函依赖$y'$，只要求函数值接近是不够的。例如在$[0,\pi]$上，${y_n=\frac1n\sin(n^2x)}$和$y=0$的函数值相差不超过$\frac1n$，但$y_n'=n\cos(n^2x)$很大，曲线的长度随$n$趋于无穷。边界情况：变分问题不一定有解。在$y(0)=0$、$y(1)=1$的容许函数里，$\int_0^1y^2\,\dd x$总是正的，而$y=x^n$给出的值$\frac{1}{2n+1}$可以任意接近$0$，所以最小值不存在。
 
 ### 化成一元函数的问题
 
