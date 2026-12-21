@@ -42,7 +42,7 @@ status: reviewed
 
 证明思路：只受引力的物体在那个局部惯性系里没有加速度，按引力场的定义，它们相对实验室却以$g$向下加速。由:term[爱因斯坦等效原理]{id="physics.general-relativity.einstein-equivalence-principle"}，这个局部惯性系就相当于加速飞船的[瞬时静止系](lesson:physics.special-relativity.four-force#def-instantaneous-rest-frame)。
 
-说地面近似是[惯性系](lesson:physics.newtonian-mechanics.newtons-laws#def-inertial-frame)，是把引力算作力，照样对；引力不算力时，地面相对局部惯性系向上加速，和以$\alpha=g$做双曲运动（hyperbolic motion）的火箭分不出来，钟的快慢见[引力红移](lesson:physics.general-relativity.gravitational-redshift)。用火箭算高$h$处钟的快慢，只准到$\frac{gh}{c^2}$的一阶：刚性的火箭长$h$，后端的固有加速度$g$是前端的$1+\frac{gh}{c^2}$倍（[四维力与相对论动力学](lesson:physics.special-relativity.four-force)第 8 题），均匀引力场里却处处是$g$；这点差别要到$\bigl(\frac{gh}{c^2}\bigr)^2$才影响钟的快慢。
+说地面近似是[惯性系](lesson:physics.newtonian-mechanics.newtons-laws#def-inertial-frame)，是把引力算作力，照样对；引力不算力时，地面相对局部惯性系向上加速，和以$\alpha=g$做双曲运动（hyperbolic motion）的火箭分不出来，钟的快慢见[引力红移](lesson:physics.general-relativity.gravitational-redshift)。用火箭算高$h$处钟的快慢，只准到$\frac{gh}{c^2}$的一阶：刚性的火箭长$h$，后端的固有加速度$g$是前端的${1+\frac{gh}{c^2}}$倍（[四维力与相对论动力学](lesson:physics.special-relativity.four-force)第 8 题），均匀引力场里却处处是$g$；这点差别要到$\bigl(\frac{gh}{c^2}\bigr)^2$才影响钟的快慢。
 
 ### 潮汐力
 
