@@ -632,3 +632,48 @@ glossary:
       定理：$p:E\to B$是覆叠映射，$\gamma$是$B$里的道路，$p(e_0)=\gamma(0)$时，$\gamma$恰有一个从$e_0$出发的提升。
     definedIn: math.topology.covering-spaces
     anchor: thm-path-lifting
+  - id: math.topology.surface
+    zh: |
+      曲面
+    en: |
+      surface
+    brief: |
+      非空的豪斯多夫空间，每一点都在某个与开圆盘同胚的开集里，例如平面、球面、环面。
+    definedIn: math.topology.surfaces
+    anchor: def-surface
+  - id: math.topology.closed-surface
+    zh: |
+      闭曲面
+    en: |
+      closed surface
+    brief: |
+      紧致、连通的曲面，例如球面、环面；平面是曲面，但不紧致，不是闭曲面。
+    definedIn: math.topology.surfaces
+    anchor: def-surface
+  - id: math.topology.polygonal-presentation
+    zh: |
+      多边形表示
+    en: |
+      polygonal presentation
+    brief: |
+      $2n$边形的边两两配对、标字母、画箭头，照箭头粘合；逆时针读出的字记下粘法，如环面的$aba^{-1}b^{-1}$。
+    definedIn: math.topology.surfaces
+    anchor: def-polygonal-presentation
+  - id: math.topology.projective-plane
+    zh: |
+      射影平面
+    en: |
+      projective plane
+    brief: |
+      闭圆盘$D^2$把圆周上每个$z$与$-z$粘合得到的闭曲面，字是$aa$。
+    definedIn: math.topology.surfaces
+    anchor: def-projective-plane
+  - id: math.topology.klein-bottle
+    zh: |
+      克莱因瓶
+    en: |
+      Klein bottle
+    brief: |
+      正方形$[0,1]^2$把每个$(0,y)$与$(1,y)$、每个$(x,0)$与$(1-x,1)$粘合得到的闭曲面，字是$abab^{-1}$。
+    definedIn: math.topology.surfaces
+    anchor: def-klein-bottle

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 240" width="680" height="240" font-size="15">
+  <!-- 四个正方形，边长 120，左下角的圆点是读字的起点。单箭头的边标 a（强调色），双箭头的边标 b（另一种颜色）。
+       从左到右：环面 aba⁻¹b⁻¹、克莱因瓶 abab⁻¹、射影平面 abab（例 1）、球面 aa⁻¹bb⁻¹（例 2）。
+       不画题目要算的点。 -->
+
+  <!-- 环面：x 25–145 -->
+  <line x1="25" y1="150" x2="145" y2="150" stroke-width="2.4" style="stroke: var(--accent, #2563eb)" />
+  <line x1="25" y1="30" x2="145" y2="30" stroke-width="2.4" style="stroke: var(--accent, #2563eb)" />
+  <line x1="145" y1="30" x2="145" y2="150" stroke-width="2.4" style="stroke: var(--good, #16a34a)" />
+  <line x1="25" y1="30" x2="25" y2="150" stroke-width="2.4" style="stroke: var(--good, #16a34a)" />
+  <path d="M 81 144 L 89 150 L 81 156" fill="none" stroke-width="2.2" style="stroke: var(--accent, #2563eb)" />
+  <path d="M 81 24 L 89 30 L 81 36" fill="none" stroke-width="2.2" style="stroke: var(--accent, #2563eb)" />
+  <path d="M 139 99 L 145 91 L 151 99" fill="none" stroke-width="2.2" style="stroke: var(--good, #16a34a)" />
+  <path d="M 139 89 L 145 81 L 151 89" fill="none" stroke-width="2.2" style="stroke: var(--good, #16a34a)" />
+  <path d="M 19 99 L 25 91 L 31 99" fill="none" stroke-width="2.2" style="stroke: var(--good, #16a34a)" />
+  <path d="M 19 89 L 25 81 L 31 89" fill="none" stroke-width="2.2" style="stroke: var(--good, #16a34a)" />
+  <text x="85" y="172" text-anchor="middle" font-style="italic" fill="currentColor">a</text>
+  <text x="85" y="17" text-anchor="middle" font-style="italic" fill="currentColor">a</text>
+  <text x="159" y="95" text-anchor="middle" font-style="italic" fill="currentColor">b</text>
+  <text x="11" y="95" text-anchor="middle" font-style="italic" fill="currentColor">b</text>
+  <circle cx="25" cy="150" r="3.5" fill="currentColor" />
+  <text x="85" y="200" text-anchor="middle" fill="currentColor">环面</text>
+  <text x="85" y="226" text-anchor="middle" font-style="italic" fill="currentColor" font-size="14">aba⁻¹b⁻¹</text>
+
+  <!-- 克莱因瓶：x 195–315 -->
+  <line x1="195" y1="150" x2="315" y2="150" stroke-width="2.4" style="stroke: var(--accent, #2563eb)" />
+  <line x1="195" y1="30" x2="315" y2="30" stroke-width="2.4" style="stroke: var(--accent, #2563eb)" />
+  <line x1="315" y1="30" x2="315" y2="150" stroke-width="2.4" style="stroke: var(--good, #16a34a)" />
+  <line x1="195" y1="30" x2="195" y2="150" stroke-width="2.4" style="stroke: var(--good, #16a34a)" />
+  <path d="M 251 144 L 259 150 L 251 156" fill="none" stroke-width="2.2" style="stroke: var(--accent, #2563eb)" />
+  <path d="M 259 24 L 251 30 L 259 36" fill="none" stroke-width="2.2" style="stroke: var(--accent, #2563eb)" />
+  <path d="M 309 99 L 315 91 L 321 99" fill="none" stroke-width="2.2" style="stroke: var(--good, #16a34a)" />
+  <path d="M 309 89 L 315 81 L 321 89" fill="none" stroke-width="2.2" style="stroke: var(--good, #16a34a)" />
+  <path d="M 189 99 L 195 91 L 201 99" fill="none" stroke-width="2.2" style="stroke: var(--good, #16a34a)" />
+  <path d="M 189 89 L 195 81 L 201 89" fill="none" stroke-width="2.2" style="stroke: var(--good, #16a34a)" />
+  <text x="255" y="172" text-anchor="middle" font-style="italic" fill="currentColor">a</text>
+  <text x="255" y="17" text-anchor="middle" font-style="italic" fill="currentColor">a</text>
+  <text x="329" y="95" text-anchor="middle" font-style="italic" fill="currentColor">b</text>
+  <text x="181" y="95" text-anchor="middle" font-style="italic" fill="currentColor">b</text>
+  <circle cx="195" cy="150" r="3.5" fill="currentColor" />
+  <text x="255" y="200" text-anchor="middle" fill="currentColor">克莱因瓶</text>
+  <text x="255" y="226" text-anchor="middle" font-style="italic" fill="currentColor" font-size="14">abab⁻¹</text>
+
+  <!-- 射影平面：x 365–485 -->
+  <line x1="365" y1="150" x2="485" y2="150" stroke-width="2.4" style="stroke: var(--accent, #2563eb)" />
+  <line x1="365" y1="30" x2="485" y2="30" stroke-width="2.4" style="stroke: var(--accent, #2563eb)" />
+  <line x1="485" y1="30" x2="485" y2="150" stroke-width="2.4" style="stroke: var(--good, #16a34a)" />
+  <line x1="365" y1="30" x2="365" y2="150" stroke-width="2.4" style="stroke: var(--good, #16a34a)" />
+  <path d="M 421 144 L 429 150 L 421 156" fill="none" stroke-width="2.2" style="stroke: var(--accent, #2563eb)" />
+  <path d="M 429 24 L 421 30 L 429 36" fill="none" stroke-width="2.2" style="stroke: var(--accent, #2563eb)" />
+  <path d="M 479 99 L 485 91 L 491 99" fill="none" stroke-width="2.2" style="stroke: var(--good, #16a34a)" />
+  <path d="M 479 89 L 485 81 L 491 89" fill="none" stroke-width="2.2" style="stroke: var(--good, #16a34a)" />
+  <path d="M 359 81 L 365 89 L 371 81" fill="none" stroke-width="2.2" style="stroke: var(--good, #16a34a)" />
+  <path d="M 359 91 L 365 99 L 371 91" fill="none" stroke-width="2.2" style="stroke: var(--good, #16a34a)" />
+  <text x="425" y="172" text-anchor="middle" font-style="italic" fill="currentColor">a</text>
+  <text x="425" y="17" text-anchor="middle" font-style="italic" fill="currentColor">a</text>
+  <text x="499" y="95" text-anchor="middle" font-style="italic" fill="currentColor">b</text>
+  <text x="351" y="95" text-anchor="middle" font-style="italic" fill="currentColor">b</text>
+  <circle cx="365" cy="150" r="3.5" fill="currentColor" />
+  <text x="425" y="200" text-anchor="middle" fill="currentColor">射影平面</text>
+  <text x="425" y="226" text-anchor="middle" font-style="italic" fill="currentColor" font-size="14">abab</text>
+
+  <!-- 球面：x 535–655；a 是底边和右边，b 是上边和左边 -->
+  <line x1="535" y1="150" x2="655" y2="150" stroke-width="2.4" style="stroke: var(--accent, #2563eb)" />
+  <line x1="655" y1="30" x2="655" y2="150" stroke-width="2.4" style="stroke: var(--accent, #2563eb)" />
+  <line x1="535" y1="30" x2="655" y2="30" stroke-width="2.4" style="stroke: var(--good, #16a34a)" />
+  <line x1="535" y1="30" x2="535" y2="150" stroke-width="2.4" style="stroke: var(--good, #16a34a)" />
+  <path d="M 591 144 L 599 150 L 591 156" fill="none" stroke-width="2.2" style="stroke: var(--accent, #2563eb)" />
+  <path d="M 649 86 L 655 94 L 661 86" fill="none" stroke-width="2.2" style="stroke: var(--accent, #2563eb)" />
+  <path d="M 599 24 L 591 30 L 599 36" fill="none" stroke-width="2.2" style="stroke: var(--good, #16a34a)" />
+  <path d="M 609 24 L 601 30 L 609 36" fill="none" stroke-width="2.2" style="stroke: var(--good, #16a34a)" />
+  <path d="M 529 99 L 535 91 L 541 99" fill="none" stroke-width="2.2" style="stroke: var(--good, #16a34a)" />
+  <path d="M 529 89 L 535 81 L 541 89" fill="none" stroke-width="2.2" style="stroke: var(--good, #16a34a)" />
+  <text x="595" y="172" text-anchor="middle" font-style="italic" fill="currentColor">a</text>
+  <text x="669" y="95" text-anchor="middle" font-style="italic" fill="currentColor">a</text>
+  <text x="595" y="17" text-anchor="middle" font-style="italic" fill="currentColor">b</text>
+  <text x="521" y="95" text-anchor="middle" font-style="italic" fill="currentColor">b</text>
+  <circle cx="535" cy="150" r="3.5" fill="currentColor" />
+  <text x="595" y="200" text-anchor="middle" fill="currentColor">球面</text>
+  <text x="595" y="226" text-anchor="middle" font-style="italic" fill="currentColor" font-size="14">aa⁻¹bb⁻¹</text>
+</svg>
