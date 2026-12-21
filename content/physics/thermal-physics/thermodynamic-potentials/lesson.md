@@ -32,7 +32,7 @@ status: reviewed
 ::anchor{id="def-helmholtz"}
 $F=U-TS$叫作:term[亥姆霍兹自由能]{id="physics.thermal-physics.helmholtz-free-energy"}（Helmholtz free energy），也叫自由能、亥姆霍兹函数；它是能量，不是力，化学书常写作$A$，本领域的$A$是面积。一定量的物质只做体积变化的功时，由:term[热力学基本方程]{id="physics.thermal-physics.fundamental-relation"}，$\dd F=\dd U-T\dd S-S\dd T=-S\dd T-p\,\dd V$，所以$\pdvc FTV=-S$，$\pdvc FVT=-p$。
 
-为什么这样定义：:term[温度]{id="physics.thermal-physics.temperature"}比:term[熵]{id="physics.thermal-physics.entropy"}容易控制，$F$的自变量正是$T$和$V$。它也没丢信息：由$S=-\pdvc FTV$得$U=F+TS=F-T\pdvc FTV$，这就是[勒让德变换](lesson:math.vector-calculus.legendre-transform)第 7 题的$U=F-T\dv FT$，只是那里体积固定，没写下标。$V$只是跟着的参数，不参加变换，那一节「多个变量」里说过这种情形。
+为什么这样定义：:term[温度]{id="physics.thermal-physics.temperature"}比:term[熵]{id="physics.thermal-physics.entropy"}容易控制，$F$的自变量正是$T$和$V$。它也没丢信息：由${S=-\pdvc FTV}$得$U=F+TS=F-T\pdvc FTV$，这就是[勒让德变换](lesson:math.vector-calculus.legendre-transform)第 7 题的$U=F-T\dv FT$，只是那里体积固定，没写下标。$V$只是跟着的参数，不参加变换，那一节「多个变量」里说过这种情形。
 
 边界情况：变换要求$U$对$S$严格凸。体积不变时沿:term[可逆过程]{id="physics.thermal-physics.reversible-process"}（reversible process）吸的热$T\dd S=C_V\dd T$，$C_V$是:term[定容热容]{id="physics.thermal-physics.constant-volume-heat-capacity"}（heat capacity at constant volume），所以$\pdvc STV=\frac{C_V}T$，$\bigl(\frac{\partial^2U}{\partial S^2}\bigr)_V=\pdvc TSV=\frac T{C_V}$，只要$C_V>0$就大于零。
 

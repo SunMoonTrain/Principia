@@ -65,7 +65,7 @@ $$
 
 第二式用了:term[迈耶公式]{id="physics.thermal-physics.mayers-relation"}（Mayer's relation），$\gamma$是:term[比热容比]{id="physics.thermal-physics.heat-capacity-ratio"}（heat capacity ratio）。
 
-单原子分子只有平动，$f=3$，$C_{V,\mathrm m}=\frac32R$。刚性双原子分子$f=5$，$\gamma=\frac75=1.40$：氮、氧比氦、氩多出的$R$正是两个转动平方项分到的；空气主要是氮和氧，[绝热过程](lesson:physics.thermal-physics.adiabatic-processes)当实验值用的$\gamma\approx1.40$由此而来。
+单原子分子只有平动，$f=3$，$C_{V,\mathrm m}=\frac32R$。刚性双原子分子$f=5$，$\gamma=\frac75=1.40$：氮、氧比氦、氩多出的$R$正是两个转动平方项分到的；空气主要是氮和氧，[绝热过程](lesson:physics.thermal-physics.adiabatic-processes)当实验值用的${\gamma\approx1.40}$由此而来。
 
 算上振动，$f=7$，$C_{V,\mathrm m}=\frac72R$；可室温下氮、氧的$C_{V,\mathrm m}$接近$\frac52R$，振动的一份能量比$\kB T$大得多，几乎被冻住了。氢气冷到几十开尔文以下，$C_{V,\mathrm m}$降到约$\frac32R$，连转动也冻住了。
 

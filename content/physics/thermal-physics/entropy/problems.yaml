@@ -141,9 +141,9 @@
     - |
       （1）照讲解里理想气体的做法，$p$换成$\frac{nRT}{V-V_0}$；状态平面上$T>0$、$V>V_0$是什么形状？（2）可逆的绝热过程熵不变。（3）等温时$Q=T\Delta S$；这种气体等温膨胀时内能变不变？
     - |
-      （1）$\frac{\delta Q}T=\frac{nC_{V,\mathrm m}}T\,\dd T+\frac{nR}{V-V_0}\,\dd V$，两个系数各只含一个变量。（2）$\ln T+\frac R{C_{V,\mathrm m}}\ln(V-V_0)$不变。（3）$U$只和$T$有关，等温时$\Delta U=0$，$Q=W=\int p\,\dd V$。
+      （1）$\frac{\delta Q}T=\frac{nC_{V,\mathrm m}}T\,\dd T+\frac{nR}{V-V_0}\,\dd V$，两个系数各只含一个变量。（2）${\ln T+\frac R{C_{V,\mathrm m}}\ln(V-V_0)}$不变。（3）$U$只和$T$有关，等温时$\Delta U=0$，$Q=W=\int p\,\dd V$。
     - |
-      （1）沿可逆过程，由热力学第一定律，$\delta Q=\dd U+p\,\dd V$，其中$\dd U=nC_{V,\mathrm m}\dd T$，$p=\frac{nRT}{V-V_0}$。除以$T$，$\frac{\delta Q}T=\frac{nC_{V,\mathrm m}}T\,\dd T+\frac{nR}{V-V_0}\,\dd V$，$\dd T$的系数只含$T$，$\dd V$的系数只含$V$，两个系数满足$\frac{\partial}{\partial V}\Bigl(\frac{nC_{V,\mathrm m}}T\Bigr)=\frac{\partial}{\partial T}\Bigl(\frac{nR}{V-V_0}\Bigr)=0$。状态平面上$T>0$、$V>V_0$是矩形，由恰当方程（exact equation）的判别法，它是恰当的，势函数是$S=nC_{V,\mathrm m}\ln T+nR\ln(V-V_0)+$常数，沿任何可逆过程$\dd S=\frac{\delta Q}T$。
+      （1）沿可逆过程，由热力学第一定律，$\delta Q=\dd U+p\,\dd V$，其中$\dd U=nC_{V,\mathrm m}\dd T$，$p=\frac{nRT}{V-V_0}$。除以$T$，$\frac{\delta Q}T=\frac{nC_{V,\mathrm m}}T\,\dd T+\frac{nR}{V-V_0}\,\dd V$，$\dd T$的系数只含$T$，$\dd V$的系数只含$V$，两个系数满足$\frac{\partial}{\partial V}\Bigl(\frac{nC_{V,\mathrm m}}T\Bigr)=\frac{\partial}{\partial T}\Bigl(\frac{nR}{V-V_0}\Bigr)=0$。状态平面上$T>0$、$V>V_0$是矩形，由恰当方程（exact equation）的判别法，它是恰当的，势函数是${S=nC_{V,\mathrm m}\ln T+nR\ln(V-V_0)+}$常数，沿任何可逆过程$\dd S=\frac{\delta Q}T$。
 
       （2）可逆的绝热过程是等熵过程，$S$不变，也就是$\ln T+\frac R{C_{V,\mathrm m}}\ln(V-V_0)$不变，所以$T(V-V_0)^{R/C_{V,\mathrm m}}$保持不变。$V_0=0$时，由$\frac R{C_{V,\mathrm m}}=\gamma-1$，它就是理想气体的$TV^{\gamma-1}$。
 
@@ -202,7 +202,7 @@
 
     （2）换成任意一个对外做正功的可逆循环，一圈里系统的温度始终在$T_{\min}$和$T_{\max}$之间，吸的热总共是$Q_{\mathrm H}$，放的热总共是$Q_{\mathrm L}$（都取正值）。从$T$-$S$图证明它的热机效率$1-\frac{Q_{\mathrm L}}{Q_{\mathrm H}}$不超过$1-\frac{T_{\min}}{T_{\max}}$。什么形状的循环取等号？
 
-    （3）回到奥托循环，最低、最高温度$T_1$、$T_3$不变，压缩比（compression ratio）$r=\frac{V_{\max}}{V_{\min}}$变大时，图形怎样变？从图上说明热机效率为什么提高。每个循环的净功也一直变大吗？
+    （3）回到奥托循环，最低、最高温度$T_1$、$T_3$不变，压缩比（compression ratio）${r=\frac{V_{\max}}{V_{\min}}}$变大时，图形怎样变？从图上说明热机效率为什么提高。每个循环的净功也一直变大吗？
   hints:
     - |
       （1）两段绝热过程可逆，熵不变；等容时$\dd S=nC_{V,\mathrm m}\frac{\dd T}T$，$T$怎样随$S$变？（2）可逆时$\delta Q=T\dd S$，在图上往右走、往左走各是吸热还是放热？走完一圈，往右一共走了多少，往左就一共走了多少。（3）由那一题，$T_2=T_1r^{\gamma-1}$，$T_3=T_4r^{\gamma-1}$，看图形的左右两边、上下两边各怎样变。
@@ -221,7 +221,7 @@
 
       $Q_{\mathrm H}$、$Q_{\mathrm L}$是上、下两条曲线下的面积，宽度一样，所以$\frac{Q_{\mathrm L}}{Q_{\mathrm H}}$就是下面、上面两条曲线的平均高度之比。$r$变大，吸热时的温度平均起来更高，放热时的更低，这个比值变小，热机效率就提高，和$\eta=1-r^{1-\gamma}$一致；$T_2$接近$T_3$时，它接近$1-\frac{T_1}{T_3}$。
 
-      净功却不是一直变大。它是围成的面积，$W=nC_{V,\mathrm m}(T_3-T_2-T_4+T_1)$，而$T_2T_4=T_1T_3$不变，$T_2+T_4\ge2\sqrt{T_1T_3}$，所以$T_2=T_4=\sqrt{T_1T_3}$时净功最大。$r$再大，图形变窄占了上风，净功反而减小；$T_2$接近$T_3$时，热机效率接近上限，图形却窄得几乎是一条竖直线，净功趋于零。
+      净功却不是一直变大。它是围成的面积，$W=nC_{V,\mathrm m}(T_3-T_2-T_4+T_1)$，而${T_2T_4=T_1T_3}$不变，$T_2+T_4\ge2\sqrt{T_1T_3}$，所以$T_2=T_4=\sqrt{T_1T_3}$时净功最大。$r$再大，图形变窄占了上风，净功反而减小；$T_2$接近$T_3$时，热机效率接近上限，图形却窄得几乎是一条竖直线，净功趋于零。
   reference: |
     （1）绝热段可逆，为竖直线；等容段$\dd S=nC_{V,\mathrm m}\frac{\dd T}T$，$T\propto e^{S/(nC_{V,\mathrm m})}$，向右上弯的指数曲线，体积小的那条在上（同熵时$TV^{\gamma-1}$相同）。循环顺时针：1→2 上，2→3 沿上等容线，3→4 下，4→1 沿下等容线。
 

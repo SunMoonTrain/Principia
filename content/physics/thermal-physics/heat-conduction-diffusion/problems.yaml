@@ -64,7 +64,7 @@
     - |
       热导率和压强无关，只和$\sqrt T$成正比：变为$\sqrt{\frac{450}{300}}\approx1.22$倍。扩散系数和$\frac{T^{3/2}}p$成正比：变为$\bigl(\frac{450}{300}\bigr)^{3/2}\times\frac{1.0\times10^5}{5.0\times10^4}\approx1.837\times2\approx3.67$倍。
   solution: |
-    $\kappa\approx\frac{mc_Vv_{\mathrm{rms}}}{3\sqrt2\,\sigma}$里只有$v_{\mathrm{rms}}\propto\sqrt T$随状态变，压强不影响热导率，所以它变为$\sqrt{1.5}\approx1.22$倍。$D\approx\frac{v_{\mathrm{rms}}\kB T}{3\sqrt2\,\sigma p}$和$\frac{T^{3/2}}p$成正比，变为$1.5^{3/2}\times2\approx3.67$倍。
+    $\kappa\approx\frac{mc_Vv_{\mathrm{rms}}}{3\sqrt2\,\sigma}$里只有$v_{\mathrm{rms}}\propto\sqrt T$随状态变，压强不影响热导率，所以它变为${\sqrt{1.5}\approx1.22}$倍。$D\approx\frac{v_{\mathrm{rms}}\kB T}{3\sqrt2\,\sigma p}$和$\frac{T^{3/2}}p$成正比，变为$1.5^{3/2}\times2\approx3.67$倍。
 
     扩散系数涨得多：温度升高，原子跑得更快，压强不变时平均自由程也和$T$成正比地变长；压强降为一半，挡路的原子少了一半，平均自由程又变为 2 倍。
 

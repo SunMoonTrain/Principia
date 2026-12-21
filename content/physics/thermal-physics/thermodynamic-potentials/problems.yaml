@@ -143,7 +143,7 @@
 
       （3）$C_V>0$，$F$对$T$严格凹；$\pdvc pVT<0$，$F$对$V$严格凸。$C_p>0$，$G$对$T$严格凹；温度不变时$V$、$p$互为反函数（inverse function），$\pdvc VpT$是$\pdvc pVT$的倒数，也小于零，$G$对$p$也严格凹。
 
-      规律：换进来的变量（$T$代替$S$，$p$代替$V$）方向上是凹的，没参加变换的$V$方向上仍和$U$一样是凸的。原因是：新函数对$T$的偏导数是$-S$，对$p$的偏导数是$V$；$S$随$T$增加，$V$随$p$减小，两个斜率都越来越小。这和[勒让德变换](lesson:math.vector-calculus.legendre-transform)第 6 题的$(f^*)''=\frac1{f''}>0$只差一个负号（对$V$变换时斜率是$-p$，对$p$求两次导数和对$-p$求两次一样）。
+      规律：换进来的变量（$T$代替$S$，$p$代替$V$）方向上是凹的，没参加变换的$V$方向上仍和$U$一样是凸的。原因是：新函数对$T$的偏导数是$-S$，对$p$的偏导数是$V$；$S$随$T$增加，$V$随$p$减小，两个斜率都越来越小。这和[勒让德变换](lesson:math.vector-calculus.legendre-transform)第 6 题的${(f^*)''=\frac1{f''}>0}$只差一个负号（对$V$变换时斜率是$-p$，对$p$求两次导数和对$-p$求两次一样）。
   reference: |
     （1）$F_{TT}=-\pdvc STV$，由$\dd U=T\dd S-p\,\dd V$得$C_V=\pdvc UTV=T\pdvc STV$，故$F_{TT}=-\frac{C_V}T$；$F_{VV}=-\pdvc pVT$。
 
@@ -163,7 +163,7 @@
     （3）由那道题求出的熵，写出第二种气体的$F(T,V)$。由$F(T,V)$能把两种气体区分开吗？
   hints:
     - |
-      （1）$-p$是$U$的哪个偏导数，下标是什么？（2）两种气体的$U(T,V)$一样，状态方程（equation of state）呢？（3）$F=U-TS$；那道题的熵也可以由$\dd U=T\dd S-p\,\dd V$解出$\dd S$、再积分得到。
+      （1）$-p$是$U$的哪个偏导数，下标是什么？（2）两种气体的$U(T,V)$一样，状态方程（equation of state）呢？（3）$F=U-TS$；那道题的熵也可以由${\dd U=T\dd S-p\,\dd V}$解出$\dd S$、再积分得到。
     - |
       （1）$-p=\pdvc UVS$，体积变时熵不变；$\pdvc UVT$是另一个偏导数，这里是零。（2）同一个$U(T,V)$可以配不同的压强。（3）$\dd S=\frac{\dd U+p\,\dd V}T=\frac32nR\frac{\dd T}T+\frac{nR\,\dd V}{V-nb}$，积分就是那道题的熵。
     - |

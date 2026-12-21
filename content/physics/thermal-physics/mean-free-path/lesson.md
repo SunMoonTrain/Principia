@@ -26,7 +26,7 @@ status: reviewed
 
 为什么这样定义：撞不撞只看两个中心离得多近，把两个分子的大小都算进这个圆，别的分子就成了点，撞几次就是有几个点落进圆扫过的地方。圆的半径是$d$，不是$\frac d2$，$\sigma$是一个分子横截面的 4 倍。
 
-边界情况：真实的分子不是硬球，「碰撞」没有清楚的边界；$d$是由实验数据反推的等效值（见[气体的黏性](lesson:physics.thermal-physics.viscosity)），:term[温度]{id="physics.thermal-physics.temperature"}（temperature）升高时略微变小，常见气体分子的$d$大多在$(2\sim4)\times10^{-10}\,\mathrm m$之间。
+边界情况：真实的分子不是硬球，「碰撞」没有清楚的边界；$d$是由实验数据反推的等效值（见[气体的黏性](lesson:physics.thermal-physics.viscosity)），:term[温度]{id="physics.thermal-physics.temperature"}（temperature）升高时略微变小，常见气体分子的$d$大多在${(2\sim4)\times10^{-10}\,\mathrm m}$之间。
 
 ### 平均自由程
 

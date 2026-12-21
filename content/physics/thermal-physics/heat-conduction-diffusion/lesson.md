@@ -45,7 +45,7 @@ $$
 \frac16\cdot\frac NVv_{\mathrm{rms}}\bigl[\varphi(z_0-\lambda)-\varphi(z_0+\lambda)\bigr]\approx-\frac13\cdot\frac NVv_{\mathrm{rms}}\lambda\dv{\varphi}z .
 $$
 
-黏性（viscosity）里$\varphi=mu$，$m$是分子的质量，$u$是流速。:term[理想气体]{id="physics.thermal-physics.ideal-gas"}（ideal gas）升温$\dd T$时，:term[内能]{id="physics.thermal-physics.internal-energy"}（internal energy）增加$C_V\dd T$（见[热容与焓](lesson:physics.thermal-physics.heat-capacity#thm-cv)），平均每个分子增加$mc_V\dd T$，$c_V=\frac{C_V}{Nm}$是:term[定容比热容]{id="physics.thermal-physics.constant-volume-heat-capacity"}（specific heat capacity at constant volume），所以:term[热传导]{id="physics.thermal-physics.heat-conduction"}里$\dv{\varphi}z=mc_V\dv Tz$。:term[扩散]{id="physics.thermal-physics.diffusion"}里，甲分子占总质量的$\frac{\rho_1}\rho$，$\varphi=m\frac{\rho_1}\rho$，$\rho=\frac NVm$是气体的密度。
+黏性（viscosity）里$\varphi=mu$，$m$是分子的质量，$u$是流速。:term[理想气体]{id="physics.thermal-physics.ideal-gas"}（ideal gas）升温$\dd T$时，:term[内能]{id="physics.thermal-physics.internal-energy"}（internal energy）增加$C_V\dd T$（见[热容与焓](lesson:physics.thermal-physics.heat-capacity#thm-cv)），平均每个分子增加$mc_V\dd T$，${c_V=\frac{C_V}{Nm}}$是:term[定容比热容]{id="physics.thermal-physics.constant-volume-heat-capacity"}（specific heat capacity at constant volume），所以:term[热传导]{id="physics.thermal-physics.heat-conduction"}里$\dv{\varphi}z=mc_V\dv Tz$。:term[扩散]{id="physics.thermal-physics.diffusion"}里，甲分子占总质量的$\frac{\rho_1}\rho$，$\varphi=m\frac{\rho_1}\rho$，$\rho=\frac NVm$是气体的密度。
 
 ::anchor{id="thm-conductivity"}
 定理：平均自由程远小于容器的大小时，按方均根速率粗略估算，同一种理想气体的热导率$\kappa\approx\frac13\rho c_Vv_{\mathrm{rms}}\lambda\approx\frac{mc_Vv_{\mathrm{rms}}}{3\sqrt2\,\sigma}$，$\sigma$是:term[碰撞截面]{id="physics.thermal-physics.collision-cross-section"}（collision cross section）。

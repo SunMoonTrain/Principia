@@ -137,7 +137,7 @@
 
       （2）镜面转过$\theta$，反射光转过$2\theta$，$1.0\,\mathrm m$外的光点移动约$2\theta\times1.0\,\mathrm m$，方均根约$4\times10^{-4}\,\mathrm m$，也就是$0.4\,\mathrm{mm}$。
 
-      （3）力矩造成的偏转$\frac\tau\beta$要比$\sqrt{\frac{\kB T}\beta}$大才分得出来，所以$\tau$要比$\sqrt{\beta\kB T}\approx2\times10^{-17}\,\mathrm{N\cdot m}$大。$\beta$越小，这个下限越低：偏转和$\frac1\beta$成正比，抖动只和$\frac1{\sqrt\beta}$成正比，所以细丝越软越容易测出$\tau$。降低温度也能减小抖动；能量均分定理管的不只是分子，镜子这样的宏观物体的每个平方项也分到$\frac12\kB T$，这给精密测量定下了噪声的下限。
+      （3）力矩造成的偏转$\frac\tau\beta$要比$\sqrt{\frac{\kB T}\beta}$大才分得出来，所以$\tau$要比${\sqrt{\beta\kB T}\approx2\times10^{-17}\,\mathrm{N\cdot m}}$大。$\beta$越小，这个下限越低：偏转和$\frac1\beta$成正比，抖动只和$\frac1{\sqrt\beta}$成正比，所以细丝越软越容易测出$\tau$。降低温度也能减小抖动；能量均分定理管的不只是分子，镜子这样的宏观物体的每个平方项也分到$\frac12\kB T$，这给精密测量定下了噪声的下限。
   reference: |
     （1）转角的势能$\frac12\beta\theta^2$是平方项，对时间的平均$\overline{\tfrac12\beta\theta^2}=\frac12\kB T$，$\sqrt{\overline{\theta^2}}=\sqrt{\kB T/\beta}=\sqrt{4.14\times10^{-21}/10^{-13}}\,\mathrm{rad}\approx2.0\times10^{-4}\,\mathrm{rad}$。
 

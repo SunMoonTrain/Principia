@@ -85,7 +85,7 @@
     - |
       $|W|=3.34\times10^5\times\frac{27}{273}\,\mathrm J\approx3.30\times10^4\,\mathrm J$。
   solution: |
-    水结冰时温度一直是$273\,\mathrm K$，冰箱从它这里取走热量，它就是低温热库；厨房是$300\,\mathrm K$的高温热库。卡诺制冷机的制冷系数$\frac{T_{\mathrm L}}{T_{\mathrm H}-T_{\mathrm L}}=\frac{273}{27}\approx10.1$，所以压缩机做的功$|W|=3.34\times10^5\times\frac{27}{273}\,\mathrm J\approx3.30\times10^4\,\mathrm J$。同时向厨房放出$Q_{\mathrm H}=Q_{\mathrm L}+|W|\approx3.67\times10^5\,\mathrm J$的热量，比从水里取走的还多。
+    水结冰时温度一直是$273\,\mathrm K$，冰箱从它这里取走热量，它就是低温热库；厨房是$300\,\mathrm K$的高温热库。卡诺制冷机的制冷系数$\frac{T_{\mathrm L}}{T_{\mathrm H}-T_{\mathrm L}}=\frac{273}{27}\approx10.1$，所以压缩机做的功$|W|=3.34\times10^5\times\frac{27}{273}\,\mathrm J\approx3.30\times10^4\,\mathrm J$。同时向厨房放出${Q_{\mathrm H}=Q_{\mathrm L}+|W|\approx3.67\times10^5\,\mathrm J}$的热量，比从水里取走的还多。
 
 - id: p5
   tier: hard

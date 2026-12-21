@@ -65,7 +65,7 @@
     - |
       先由能量守恒求末温：铜块放出的热量等于水吸收的热量。再给铜块、水各找一条可逆的路径，分别算熵变。
     - |
-      铜块的热容是$192.5\,\mathrm{J/K}$，水的是$8360\,\mathrm{J/K}$；末温$T_{\mathrm f}$满足$192.5\times(373.15-T_{\mathrm f})=8360\times(T_{\mathrm f}-293.15)$。总熵变是$192.5\ln\frac{T_{\mathrm f}}{373.15}+8360\ln\frac{T_{\mathrm f}}{293.15}$（单位$\mathrm{J/K}$）。
+      铜块的热容是$192.5\,\mathrm{J/K}$，水的是$8360\,\mathrm{J/K}$；末温$T_{\mathrm f}$满足$192.5\times(373.15-T_{\mathrm f})=8360\times(T_{\mathrm f}-293.15)$。总熵变是${192.5\ln\frac{T_{\mathrm f}}{373.15}+8360\ln\frac{T_{\mathrm f}}{293.15}}$（单位$\mathrm{J/K}$）。
     - |
       $T_{\mathrm f}\approx294.951\,\mathrm K$，约$21.80\,^\circ\mathrm C$。铜块的熵变约$-45.27\,\mathrm{J/K}$，水的约$+51.19\,\mathrm{J/K}$，总熵变约$5.92\,\mathrm{J/K}$。
   solution: |
@@ -108,7 +108,7 @@
     - |
       （1）物体的熵变只看始末状态；第$k$个热库放出多少热量，熵变多少？（2）把$\ln\frac{T_N}{T_0}$拆成$N$段积分$\int_{T_{k-1}}^{T_k}\frac{\dd T}T$，每一段和$\frac{\Delta T}{T_k}$比较。（3）直接代进去算。
     - |
-      （1）第$k$个热库把物体从$T_{k-1}$加热到$T_k$，放热$C\Delta T$，熵变$-\frac{C\Delta T}{T_k}$。在$T_{k-1}\le T<T_k$时$\frac1T>\frac1{T_k}$。（2）在这一段上$\frac1T-\frac1{T_k}\le\frac1{T_{k-1}}-\frac1{T_k}$，对$k$加起来，相邻的项相消。
+      （1）第$k$个热库把物体从$T_{k-1}$加热到$T_k$，放热$C\Delta T$，熵变$-\frac{C\Delta T}{T_k}$。在${T_{k-1}\le T<T_k}$时$\frac1T>\frac1{T_k}$。（2）在这一段上$\frac1T-\frac1{T_k}\le\frac1{T_{k-1}}-\frac1{T_k}$，对$k$加起来，相邻的项相消。
     - |
       （1）物体的熵是状态函数，从$T_0$变到$T_N$的熵变沿可逆加热的路径算，是$C\ln\frac{T_N}{T_0}$。第$k$个热库的温度$T_k$不变，它把物体从$T_{k-1}$加热到$T_k$，放热$C\Delta T$，熵变$-\frac{C\Delta T}{T_k}$。加起来，再把$C\ln\frac{T_N}{T_0}$拆成$N$段积分，
 
