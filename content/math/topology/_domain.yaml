@@ -677,15 +677,6 @@ glossary:
       正方形$[0,1]^2$把每个$(0,y)$与$(1,y)$、每个$(x,0)$与$(1-x,1)$粘合得到的闭曲面，字是$abab^{-1}$。
     definedIn: math.topology.surfaces
     anchor: def-klein-bottle
-  - id: math.topology.orientable
-    zh: |
-      可定向
-    en: |
-      orientable
-    brief: |
-      曲面里没有与莫比乌斯带同胚的子空间时叫可定向，有就叫不可定向；球面、环面可定向，射影平面不可定向。
-    definedIn: math.topology.orientability
-    anchor: def-orientable
   - id: math.topology.winding-number
     zh: |
       绕数
@@ -695,3 +686,84 @@ glossary:
       圆周$S^1$里的环路在$\R$里的提升，终点减起点，是整数，记作$w(\gamma)$；平面里不经过$a$的环路，绕$a$的绕数是方向$\frac{\gamma-a}{|\gamma-a|}$的绕数。
     definedIn: math.topology.circle-fundamental-group
     anchor: def-winding-number
+  - id: math.topology.orientable
+    zh: |
+      可定向
+    en: |
+      orientable
+    brief: |
+      曲面里没有与莫比乌斯带同胚的子空间时叫可定向，有就叫不可定向；球面、环面可定向，射影平面不可定向。
+    definedIn: math.topology.orientability
+    anchor: def-orientable
+  - id: math.topology.cut-and-paste
+    zh: |
+      剪开再粘
+    en: |
+      cut and paste
+    brief: |
+      定理：多边形表示的多边形沿对角线剪成两块，再沿分在两块上的一对边拼回去，粘出的空间与原来的同胚。
+    definedIn: math.topology.orientability
+    anchor: thm-cut-paste
+  - id: math.topology.zipping
+    zh: |
+      拉拉链
+    en: |
+      zipping
+    brief: |
+      定理：多边形表示的字是$xx^{-1}Y$、$Y$不空时，字$Y$表示的空间与它同胚，即挨着的$xx^{-1}$可以删去。
+    definedIn: math.topology.orientability
+    anchor: thm-zip
+  - id: math.topology.subdivision
+    zh: |
+      剖分
+    en: |
+      subdivision
+    brief: |
+      把闭曲面看成有限块多边形沿边两两粘合：边配对、画箭头照比例粘起来，粘出的空间与这个闭曲面同胚。
+    definedIn: math.topology.euler-characteristic
+    anchor: def-subdivision
+  - id: math.topology.triangulation
+    zh: |
+      三角剖分
+    en: |
+      triangulation
+    brief: |
+      每块都是三角形的剖分，每个三角形的三个顶点各不相同，任两个三角形至多共一条边或一个顶点。
+    definedIn: math.topology.euler-characteristic
+    anchor: def-triangulation
+  - id: math.topology.euler-characteristic
+    zh: |
+      欧拉示性数
+    en: |
+      Euler characteristic
+    brief: |
+      闭曲面的剖分的顶点数减边数加面数，记作$\chi$；同一个闭曲面的各个剖分给出同一个数，如球面是$2$。
+    definedIn: math.topology.euler-characteristic
+    anchor: def-euler-characteristic
+  - id: math.topology.connected-sum
+    zh: |
+      连通和
+    en: |
+      connected sum
+    brief: |
+      两个闭曲面各挖去一块圆盘的内部，把留下的两圈边界粘合得到的闭曲面，记作$M\#N$。
+    definedIn: math.topology.surface-classification
+    anchor: def-connected-sum
+  - id: math.topology.genus
+    zh: |
+      亏格
+    en: |
+      genus
+    brief: |
+      $g$个环面依次作连通和得到的闭曲面，亏格是$g$，欧拉示性数是$2-2g$；球面的亏格是$0$。
+    definedIn: math.topology.surface-classification
+    anchor: def-genus
+  - id: math.topology.classification-theorem
+    zh: |
+      曲面分类定理
+    en: |
+      classification theorem of surfaces
+    brief: |
+      定理：每个闭曲面恰与球面、若干个环面或若干个射影平面的连通和之一同胚，由可定向性和$\chi$定下。
+    definedIn: math.topology.surface-classification
+    anchor: thm-classification

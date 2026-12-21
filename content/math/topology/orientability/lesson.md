@@ -85,7 +85,7 @@ $q(K)$的补集，原像是右边这个闭集的补集，是:term[开集]{id="ma
 $aabb$和:term[克莱因瓶]{id="math.topology.klein-bottle"}的$abab^{-1}$都有指数相同的边，都不:term[可定向]{id="math.topology.orientable"}。两个字看上去不一样，粘出来是不是同一个:term[曲面]{id="math.topology.surface"}？下面的办法改写字，不改变粘出的空间。
 
 ::anchor{id="thm-cut-paste"}
-**定理（剪开再粘，cut and paste）**　设$P$是一个:term[多边形表示]{id="math.topology.polygonal-presentation"}的多边形，沿连接两个不相邻顶点的线段剪成两块$P_1$、$P_2$，两条剪口标同一个新字母$c$，两个箭头指向剪口的同一端。设字母$a$的两条边分在两块上，用平移、旋转，需要时加一次翻折，把$P_2$移成$\varphi(P_2)$，使它与$P_1$分在重合的那条$a$两侧、箭头对上。记${P'=P_1\cup\varphi(P_2)}$，照原来的配对和新的一对$c$:term[粘合]{id="math.topology.gluing"}。则$P'$粘出的空间与$P$粘出的:term[同胚]{id="math.topology.homeomorphism"}。
+**定理（:term[剪开再粘]{id="math.topology.cut-and-paste"}，cut and paste）**　设$P$是一个:term[多边形表示]{id="math.topology.polygonal-presentation"}的多边形，沿连接两个不相邻顶点的线段剪成两块$P_1$、$P_2$，两条剪口标同一个新字母$c$，两个箭头指向剪口的同一端。设字母$a$的两条边分在两块上，用平移、旋转，需要时加一次翻折，把$P_2$移成$\varphi(P_2)$，使它与$P_1$分在重合的那条$a$两侧、箭头对上。记${P'=P_1\cup\varphi(P_2)}$，照原来的配对和新的一对$c$:term[粘合]{id="math.topology.gluing"}。则$P'$粘出的空间与$P$粘出的:term[同胚]{id="math.topology.homeomorphism"}。
 
 读法：剪开，挪一块，沿另一对边拼回去，粘出来的还是同一个空间。
 
@@ -110,7 +110,7 @@ $P'$一般不是正多边形。把它同胚地变成正多边形、边对边按�
 ### 拉拉链
 
 ::anchor{id="thm-zip"}
-**定理（拉拉链，zipping）**　设一个:term[多边形表示]{id="math.topology.polygonal-presentation"}的字是$xx^{-1}Y$，$Y$不是空的。则字$Y$表示的空间与它:term[同胚]{id="math.topology.homeomorphism"}。
+**定理（:term[拉拉链]{id="math.topology.zipping"}，zipping）**　设一个:term[多边形表示]{id="math.topology.polygonal-presentation"}的字是$xx^{-1}Y$，$Y$不是空的。则字$Y$表示的空间与它:term[同胚]{id="math.topology.homeomorphism"}。
 
 读的时候，$x$顺着箭头走到共有的顶点，$x^{-1}$从它出发逆着箭头走。所以两个箭头都指向这个顶点。粘在一起的是离它一样远的两点，像从这个角起拉上拉链。
 
@@ -135,7 +135,7 @@ $P'$一般不是正多边形。把它同胚地变成正多边形、边对边按�
 
 第二行的两类配法是$aabb$、$abba$。都相反时，$aa^{-1}bb^{-1}$是球面（[曲面与多边形粘合](lesson:math.topology.surfaces)例 2），$abb^{-1}a^{-1}$拉上$bb^{-1}$也成了球面。一对相同、一对相反时，拉上相反的那一对，剩下$aa$或$bb$。两对都相同的$aabb$见例 1，$abba$从第四个顶点起读就是$aabb$。
 
-所以 12 种粘法只粘出 4 种:term[闭曲面]{id="math.topology.closed-surface"}。它们互不:term[同胚]{id="math.topology.homeomorphism"}，这是定理，这里不证。:term[可定向]{id="math.topology.orientable"}把球面、环面和射影平面、克莱因瓶分开，用到不证的那一条。同一组里的两个，以后在[欧拉示性数与曲面分类](lesson:math.topology.euler-characteristic)里用一个数分开，那一节也只给证明思路。
+所以 12 种粘法只粘出 4 种:term[闭曲面]{id="math.topology.closed-surface"}。它们互不:term[同胚]{id="math.topology.homeomorphism"}，这是定理，这里不证。:term[可定向]{id="math.topology.orientable"}把球面、环面和射影平面、克莱因瓶分开，用到不证的那一条。同一组里的两个，以后在[欧拉示性数](lesson:math.topology.euler-characteristic)里用一个数分开，那一节也只给证明思路。
 
 ## 几何图像
 
@@ -159,7 +159,7 @@ $P'$一般不是正多边形。把它同胚地变成正多边形、边对边按�
 
 **推导**：正方形的顶点从左下角起逆时针记作$P_0,P_1,P_2,P_3$（第二张图），四个指数都是$1$。沿对角线$P_1P_3$剪开，剪口标$c$，箭头指向$P_3$。左下一块从$P_0$起读是$acb$。右上一块从$P_1$起读是$abc^{-1}$。
 
-两块都读$a$，先把右上一块翻过来，它的字成了$cb^{-1}a^{-1}$。两块从$a$起读是$acb$和$a^{-1}cb^{-1}$。照剪开再粘的读法，拼成的平行四边形从$P_1$起读，字是$cbcb^{-1}$。
+两块都读$a$，先把右上一块翻过来，它的字成了$cb^{-1}a^{-1}$。两块从$a$起读是$acb$和$a^{-1}cb^{-1}$。照:term[剪开再粘]{id="math.topology.cut-and-paste"}的读法，拼成的平行四边形从$P_1$起读，字是$cbcb^{-1}$。
 
 以$P_0$为原点、边长为单位。平行四边形另外三个顶点是$P_1$、$P_3$和$(1,-1)$。令${\ell(x,y)=(x,\,x+y)}$，它是一次式的双射（bijection），逆映射也是一次式。它把平行四边形边对边、按比例地送成$[0,1]^2$，$P_1$送到右上角。
 
@@ -177,9 +177,9 @@ $P'$一般不是正多边形。把它同胚地变成正多边形、边对边按�
 
 沿$v_1v_4$剪开，剪口标$d$，箭头指向$v_4$。右上一块从$v_1$起读是$ba^{-1}cd^{-1}$。左下一块从$v_4$起读是$bc^{-1}ad$。一块读$a$、一块读$a^{-1}$，不用翻。
 
-两块从$a$起读，是$adbc^{-1}$和$a^{-1}cd^{-1}b$。照剪开再粘的读法，拼好的字是$dbc^{-1}cd^{-1}b$。
+两块从$a$起读，是$adbc^{-1}$和$a^{-1}cd^{-1}b$。照:term[剪开再粘]{id="math.topology.cut-and-paste"}的读法，拼好的字是$dbc^{-1}cd^{-1}b$。
 
-中间挨着的$c^{-1}c$可以拉上，剩下$dbd^{-1}b$。把$d$改名为$a$，就是$aba^{-1}b$，由表后的说明，它表示克莱因瓶。这里用了剪开再粘里不证的那一步，和只给了思路的拉拉链。
+中间挨着的$c^{-1}c$可以拉上，剩下$dbd^{-1}b$。把$d$改名为$a$，就是$aba^{-1}b$，由表后的说明，它表示克莱因瓶。这里用了剪开再粘里不证的那一步，和只给了思路的:term[拉拉链]{id="math.topology.zipping"}。
 
 六条边的字也粘出克莱因瓶。指数说明它不可定向，剪开再粘和拉拉链认出了它是哪一种。
 
