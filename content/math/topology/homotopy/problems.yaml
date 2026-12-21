@@ -44,7 +44,9 @@
 
     规划软件按比例把两条路线混合，生成一族中间路线：
 
-    $$H(s,t)=(1-t)\gamma_0(s)+t\gamma_1(s),\qquad 0\le s\le1.$$
+    $$
+    H(s,t)=(1-t)\gamma_0(s)+t\gamma_1(s),\qquad 0\le s\le1.
+    $$
 
     $t$从$0$变到$1$。$t$在哪个范围里时，机器人按中间路线$H(\cdot,t)$走，底座会和柱子有重叠，也就是撞上柱子？这个范围是一个开区间，依次填它的两个端点，可以写分数。
   answer:
@@ -56,7 +58,9 @@
     - |
       两个圆盘有重叠，当且仅当圆心的距离小于半径之和${0.5+0.2=0.7}$。化简得${H(s,t)=\bigl(\cos\pi s,\ (1-3t)\sin\pi s\bigr)}$，离原点的距离的平方是
 
-      $$\cos^2\pi s+(1-3t)^2\sin^2\pi s=1-\bigl(1-(1-3t)^2\bigr)\sin^2\pi s.$$
+      $$
+      \cos^2\pi s+(1-3t)^2\sin^2\pi s=1-\bigl(1-(1-3t)^2\bigr)\sin^2\pi s.
+      $$
     - |
       $(1-3t)^2<1$时，平方和在$\sin^2\pi s=1$处最小，即${s=\frac12}$。这时最近的距离是$|1-3t|$。
 
@@ -82,7 +86,9 @@
     - |
       ${t\mapsto H(x,t)}$是从$f(x)$到$g(x)$的:term[道路]{id="math.topology.path"}。$Y$由三个开区间组成：
 
-      $$(-\infty,0),\qquad(0,1),\qquad(1,+\infty).$$
+      $$
+      (-\infty,0),\qquad(0,1),\qquad(1,+\infty).
+      $$
 
       道路走不出所在的那一个。反过来，每一点的两个像都落在同一个区间里时，试试直线同伦。
     - |
@@ -169,7 +175,9 @@
 
       $(x,y)\mapsto(-x,y)$把$S$、中央方块都变成自己，也把线段变成线段，所以不妨设$c_1>1$。取从$c$到$(1,3)$的线段上$s=\frac34$的那一点：
 
-      $$p=\tfrac14c+\tfrac34(1,3)=\Bigl(\frac{c_1}4+\frac34,\ \frac{c_2}4+\frac94\Bigr).$$
+      $$
+      p=\tfrac14c+\tfrac34(1,3)=\Bigl(\frac{c_1}4+\frac34,\ \frac{c_2}4+\frac94\Bigr).
+      $$
 
       它的横坐标大于$1$，纵坐标不小于$2$。所以它既不在$A$里，也不在$B$里。$(1,3)$在$B$里，灯在$c$处却照不到它。
 
@@ -199,7 +207,9 @@
     - |
       （1）逆映射是
 
-      $$\psi(u)=\Bigl(\frac{2u}{u^2+1},\ \frac{u^2-1}{u^2+1}\Bigr).$$
+      $$
+      \psi(u)=\Bigl(\frac{2u}{u^2+1},\ \frac{u^2-1}{u^2+1}\Bigr).
+      $$
 
       （2）令${H(x,t)=\psi\bigl((1-t)\varphi(f(x))\bigr)}$。（3）转过角$\beta$的转动$\rho$连续，逆映射是转过$-\beta$。$\rho$和同伦复合，还是同伦。$S^1$道路连通，常值映射都同伦。
     - |
@@ -207,13 +217,17 @@
 
       $\psi(u)$两个坐标的平方和是
 
-      $$\frac{4u^2+(u^2-1)^2}{(u^2+1)^2}=1,$$
+      $$
+      \frac{4u^2+(u^2-1)^2}{(u^2+1)^2}=1,
+      $$
 
       纵坐标又小于$1$，所以$\psi(u)$在${S^1\setminus\{N\}}$里。由限制那条定理的 (2)，$\psi$也是到${S^1\setminus\{N\}}$的连续映射。代入可得$1-\frac{u^2-1}{u^2+1}=\frac2{u^2+1}$，于是$\varphi(\psi(u))=u$。
 
       反过来，设$u=\varphi(x,y)$。由$x^2=1-y^2$得
 
-      $$u^2=\frac{1+y}{1-y},\qquad u^2+1=\frac2{1-y},\qquad u^2-1=\frac{2y}{1-y}.$$
+      $$
+      u^2=\frac{1+y}{1-y},\qquad u^2+1=\frac2{1-y},\qquad u^2-1=\frac{2y}{1-y}.
+      $$
 
       代进$\psi$，就得$\psi(u)=(x,y)$。两个复合都是恒等映射，两个方向又都连续，所以$\varphi$是同胚。
 
@@ -223,7 +237,9 @@
 
       （3）设$f$取不到$q=(\cos\alpha,\sin\alpha)$。令$\rho$是转过角$\beta=\frac\pi2-\alpha$的转动：
 
-      $$\rho(x,y)=(x\cos\beta-y\sin\beta,\ x\sin\beta+y\cos\beta).$$
+      $$
+      \rho(x,y)=(x\cos\beta-y\sin\beta,\ x\sin\beta+y\cos\beta).
+      $$
 
       它连续，保持到原点的距离，把$S^1$映到$S^1$，并且$\rho(q)=N$。转过$-\beta$的转动是它的逆映射。$\rho\circ f$取不到$N$。由（2），它与常值映射同伦，记这个同伦为$H$。
 
@@ -242,7 +258,9 @@
   statement: |
     设$X$、$Y$是:term[拓扑空间]{id="math.topology.topological-space"}。如果有连续映射$f:X\to Y$和$g:Y\to X$满足
 
-    $$g\circ f\simeq\mathrm{id}_X,\qquad f\circ g\simeq\mathrm{id}_Y,$$
+    $$
+    g\circ f\simeq\mathrm{id}_X,\qquad f\circ g\simeq\mathrm{id}_Y,
+    $$
 
     就说这两个空间同伦等价（homotopy equivalent，只在本题这样说）。
 
