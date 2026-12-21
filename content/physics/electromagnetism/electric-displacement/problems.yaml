@@ -89,7 +89,7 @@
     - |
       两式相除得$\frac{\tan\theta_1}{\varepsilon_1}=\frac{\tan\theta_2}{\varepsilon_2}$；进入$\varepsilon$大的介质，$\tan\theta$变大，电场线更偏离法线。
     - |
-      束缚电荷面密度是$\varepsilon_0$乘以两侧$E$的法向分量之差：$\sigma_{\mathrm b}=\varepsilon_0(E_{2n}-E_{1n})=\varepsilon_0E_1\cos\theta_1\Bigl(\frac{\varepsilon_1}{\varepsilon_2}-1\Bigr)$（法线从介质 1 指向介质 2）。
+      束缚电荷面密度是$\varepsilon_0$乘以两侧$E$的法向分量之差：${\sigma_{\mathrm b}=\varepsilon_0(E_{2n}-E_{1n})=\varepsilon_0E_1\cos\theta_1\Bigl(\frac{\varepsilon_1}{\varepsilon_2}-1\Bigr)}$（法线从介质 1 指向介质 2）。
   reference: |
     （1）由界面上的条件，$\vb E$的切向分量连续：$E_1\sin\theta_1=E_2\sin\theta_2$；没有自由电荷，$\vb D$的法向分量连续：$\varepsilon_1E_1\cos\theta_1=\varepsilon_2E_2\cos\theta_2$。前式除以后式，$\frac{\tan\theta_1}{\varepsilon_1}=\frac{\tan\theta_2}{\varepsilon_2}$，即$\frac{\tan\theta_1}{\tan\theta_2}=\frac{\varepsilon_1}{\varepsilon_2}$。
 

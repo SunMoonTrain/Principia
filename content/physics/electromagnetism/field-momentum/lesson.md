@@ -19,7 +19,7 @@ status: reviewed
 
 ### 吸收电磁波得到的动量
 
-一列:term[平面电磁波]{id="physics.electromagnetism.em-wave"}（plane electromagnetic wave）照到物体上，:term[电场]{id="physics.electromagnetism.electric-field"}（electric field）推动物体里的:term[电荷]{id="physics.electromagnetism.electric-charge"}沿电场方向振动，电荷从波里吸收能量；:term[磁场]{id="physics.electromagnetism.magnetic-field"}（magnetic field）对运动电荷的力$q\vb v\times\vb B$却指向传播方向，推着物体往前走。两者之间有一个确定的比例。
+一列:term[平面电磁波]{id="physics.electromagnetism.em-wave"}（plane electromagnetic wave）照到物体上，:term[电场]{id="physics.electromagnetism.electric-field"}（electric field）推动物体里的:term[电荷]{id="physics.electromagnetism.electric-charge"}沿电场方向振动，电荷从波里吸收能量；:term[磁场]{id="physics.electromagnetism.magnetic-field"}（magnetic field）对运动电荷的力${q\vb v\times\vb B}$却指向传播方向，推着物体往前走。两者之间有一个确定的比例。
 
 ::anchor{id="thm-absorbed-momentum"}
 定理（吸收电磁波得到的动量）：物体从一列平面电磁波里吸收能量$U$时，沿传播方向得到动量$\frac Uc$；这里设物体里电荷的速度远小于光速，并且垂直于传播方向。

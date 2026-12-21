@@ -29,7 +29,7 @@ status: reviewed
 ::anchor{id="def-elementary-charge"}
 实验测得，任何带电体的电荷都是$e=1.602176634\times10^{-19}\,\mathrm C$的整数倍：质子的电荷是$e$，电子的是$-e$。$e$叫作:term[元电荷]{id="physics.electromagnetism.elementary-charge"}（elementary charge），电荷只能取它的整数倍，这叫作电荷的量子化（charge quantization）。
 
-为什么这样定义：$e$是能单独存在的最小的电荷，拿它作单位，带电体的电荷就是数出来的电子数。2019 年起，国际单位制（SI）把$e$定为精确值，库仑反过来由它定义。边界情况：夸克（quark）带$\pm\frac13e$、$\pm\frac23e$的电荷，但从来没有单独出现过；宏观的带电体，$1\,\mathrm{nC}$里就有约$6\times10^9$个$e$，电荷看起来是连续的。
+为什么这样定义：$e$是能单独存在的最小的电荷，拿它作单位，带电体的电荷就是数出来的电子数。2019 年起，国际单位制（SI）把$e$定为精确值，库仑反过来由它定义。边界情况：夸克（quark）带$\pm\frac13e$、$\pm\frac23e$的电荷，但从来没有单独出现过；宏观的带电体，$1\,\mathrm{nC}$里就有约${6\times10^9}$个$e$，电荷看起来是连续的。
 
 1909 年起，密立根（Robert Millikan）用带电的小油滴测量$e$，1913 年发表了主要结果。他得到的值是$1.592\times10^{-19}\,\mathrm C$，比现在的值小约 0.6%。
 
@@ -50,7 +50,7 @@ status: reviewed
 ::anchor{id="def-coulomb-law"}
 :term[库仑定律]{id="physics.electromagnetism.coulomb-law"}（Coulomb's law）：真空中两个静止的:term[点电荷]{id="physics.electromagnetism.point-charge"}，$q_1$在$\vb r_1$处，$q_2$在$\vb r_2$处，$q_1$对$q_2$的作用力是$\vb F_{1\to2}=\frac{1}{4\pi\varepsilon_0}\frac{q_1q_2}{|\vb r_2-\vb r_1|^3}(\vb r_2-\vb r_1)$；其中$\varepsilon_0=8.8541878188\times10^{-12}\,\mathrm{C^2/(N\,m^2)}$是一个常量，叫作:term[真空介电常量]{id="physics.electromagnetism.permittivity"}（vacuum permittivity）。
 
-为什么写成这样：$\vb r_2-\vb r_1$除以它的长度，是从$q_1$指向$q_2$的单位矢量，所以力的大小是$F=\frac{1}{4\pi\varepsilon_0}\frac{|q_1q_2|}{r^2}$（$r$是两个电荷的距离），方向沿两者的连线：$q_1q_2>0$时是斥力，$q_1q_2<0$时是引力。交换 1 和 2，力反向、大小不变，这正是牛顿第三定律（Newton's third law）。系数写成$\frac{1}{4\pi\varepsilon_0}$而不是一个简单的常数，是为了让以后的:term[高斯定律]{id="physics.electromagnetism.gauss-law"}（Gauss's law）里不出现$4\pi$；它的值约为$8.988\times10^9\,\mathrm{N\,m^2/C^2}$。
+为什么写成这样：$\vb r_2-\vb r_1$除以它的长度，是从$q_1$指向$q_2$的单位矢量，所以力的大小是${F=\frac{1}{4\pi\varepsilon_0}\frac{|q_1q_2|}{r^2}}$（$r$是两个电荷的距离），方向沿两者的连线：$q_1q_2>0$时是斥力，$q_1q_2<0$时是引力。交换 1 和 2，力反向、大小不变，这正是牛顿第三定律（Newton's third law）。系数写成$\frac{1}{4\pi\varepsilon_0}$而不是一个简单的常数，是为了让以后的:term[高斯定律]{id="physics.electromagnetism.gauss-law"}（Gauss's law）里不出现$4\pi$；它的值约为$8.988\times10^9\,\mathrm{N\,m^2/C^2}$。
 
 边界情况：库仑定律只对静止的点电荷成立。电荷运动时，它们之间还有磁力（见[磁场与洛伦兹力](lesson:physics.electromagnetism.lorentz-force)）；带电体不能看成点电荷时，要把它分成许多小块，再把各块的力加起来（见[连续分布电荷的电场](lesson:physics.electromagnetism.continuous-charge)）。
 

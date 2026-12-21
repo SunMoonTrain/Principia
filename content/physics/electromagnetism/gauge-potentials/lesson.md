@@ -24,7 +24,7 @@ status: reviewed
 ::anchor{id="def-em-potentials"}
 随时间变化的电磁场可以写成$\vb E=-\nabla\varphi-\pdv{\vb A}t$、$\vb B=\curl\vb A$；$\varphi$叫作标势（scalar potential），$\vb A$叫作矢势（vector potential），两者合起来叫作电磁势（electromagnetic potentials）。
 
-为什么这样定义：有了势，:term[麦克斯韦方程组]{id="physics.electromagnetism.maxwell-equations"}（Maxwell's equations）里的$\divg\vb B=0$和$\curl\vb E=-\pdv{\vb B}t$自动成立，剩下的两个方程成了势满足的方程；要求的也从$\vb E$、$\vb B$的六个分量减少到$\varphi$、$\vb A$的四个函数。边界情况：场不随时间变时，$\varphi$就是静电学里的:term[电势]{id="physics.electromagnetism.electric-potential"}，$\vb A$就是:term[磁矢势]{id="physics.electromagnetism.vector-potential"}；场随时间变化时，$\varphi$沿一条路径的差不再等于:term[电场]{id="physics.electromagnetism.electric-field"}做的功，因为电场里还有$-\pdv{\vb A}t$那一部分。
+为什么这样定义：有了势，:term[麦克斯韦方程组]{id="physics.electromagnetism.maxwell-equations"}（Maxwell's equations）里的$\divg\vb B=0$和${\curl\vb E=-\pdv{\vb B}t}$自动成立，剩下的两个方程成了势满足的方程；要求的也从$\vb E$、$\vb B$的六个分量减少到$\varphi$、$\vb A$的四个函数。边界情况：场不随时间变时，$\varphi$就是静电学里的:term[电势]{id="physics.electromagnetism.electric-potential"}，$\vb A$就是:term[磁矢势]{id="physics.electromagnetism.vector-potential"}；场随时间变化时，$\varphi$沿一条路径的差不再等于:term[电场]{id="physics.electromagnetism.electric-field"}做的功，因为电场里还有$-\pdv{\vb A}t$那一部分。
 
 ### 规范变换
 

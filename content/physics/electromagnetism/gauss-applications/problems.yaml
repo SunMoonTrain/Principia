@@ -15,7 +15,7 @@
     - |
       $E=\frac{3.0\times10^{-9}}{2\pi\times8.854\times10^{-12}\times0.20}\,\mathrm{N/C}\approx270\,\mathrm{N/C}$。
   solution: |
-    按轴对称，电场垂直于细线、沿径向。取同轴圆柱面作高斯面，侧面的电通量$E\cdot2\pi sL$等于$\frac{\lambda L}{\varepsilon_0}$，所以$E=\frac{\lambda}{2\pi\varepsilon_0s}=\frac{3.0\times10^{-9}}{2\pi\times8.854\times10^{-12}\times0.20}\,\mathrm{N/C}\approx270\,\mathrm{N/C}$。
+    按轴对称，电场垂直于细线、沿径向。取同轴圆柱面作高斯面，侧面的电通量${E\cdot2\pi sL}$等于$\frac{\lambda L}{\varepsilon_0}$，所以$E=\frac{\lambda}{2\pi\varepsilon_0s}=\frac{3.0\times10^{-9}}{2\pi\times8.854\times10^{-12}\times0.20}\,\mathrm{N/C}\approx270\,\mathrm{N/C}$。
 
 - id: p2
   tier: easy

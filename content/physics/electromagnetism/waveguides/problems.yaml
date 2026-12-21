@@ -85,7 +85,7 @@
     - |
       $f_{20}=12.5\,\mathrm{GHz}$，$f_{01}=10.0\,\mathrm{GHz}$，$f_{11}\approx11.8\,\mathrm{GHz}$，最低的是$f_{01}$。
   solution: |
-    $f_{10}=\frac c{2a}=6.25\,\mathrm{GHz}$。往上依次是$f_{01}=\frac c{2b}=10.0\,\mathrm{GHz}$，$f_{11}=\frac c2\sqrt{\frac1{a^2}+\frac1{b^2}}\approx11.8\,\mathrm{GHz}$（$\mathrm{TE}_{11}$和横磁模里最低的$\mathrm{TM}_{11}$，见第 5 题），$f_{20}=\frac ca=12.5\,\mathrm{GHz}$。窄边$b=1.5\,\mathrm{cm}$大于$\frac a2=1.2\,\mathrm{cm}$，第二个模是$\mathrm{TE}_{01}$而不是$\mathrm{TE}_{20}$，频率不能超过$10.0\,\mathrm{GHz}$。
+    $f_{10}=\frac c{2a}=6.25\,\mathrm{GHz}$。往上依次是$f_{01}=\frac c{2b}=10.0\,\mathrm{GHz}$，${f_{11}=\frac c2\sqrt{\frac1{a^2}+\frac1{b^2}}\approx11.8\,\mathrm{GHz}}$（$\mathrm{TE}_{11}$和横磁模里最低的$\mathrm{TM}_{11}$，见第 5 题），$f_{20}=\frac ca=12.5\,\mathrm{GHz}$。窄边$b=1.5\,\mathrm{cm}$大于$\frac a2=1.2\,\mathrm{cm}$，第二个模是$\mathrm{TE}_{01}$而不是$\mathrm{TE}_{20}$，频率不能超过$10.0\,\mathrm{GHz}$。
 
 - id: p5
   tier: hard

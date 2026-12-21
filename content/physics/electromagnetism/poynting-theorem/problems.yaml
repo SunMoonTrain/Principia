@@ -67,7 +67,7 @@
     - |
       $S=\frac{5.0^2\times0.10}{2\pi\times0.50\times10^{-3}\times2.0}\,\mathrm{W/m^2}\approx398\,\mathrm{W/m^2}$。
   solution: |
-    $E=\frac{IR}{l}=0.25\,\mathrm{V/m}$，$B=\frac{\mu_0I}{2\pi a}$，$S=\frac{EB}{\mu_0}=\frac{EI}{2\pi a}=\frac{0.25\times5.0}{2\pi\times0.50\times10^{-3}}\,\mathrm{W/m^2}\approx398\,\mathrm{W/m^2}$，指向中轴。乘以侧面积$2\pi al\approx6.3\times10^{-3}\,\mathrm{m^2}$得$2.5\,\mathrm W$，正是$I^2R$。
+    $E=\frac{IR}{l}=0.25\,\mathrm{V/m}$，$B=\frac{\mu_0I}{2\pi a}$，$S=\frac{EB}{\mu_0}=\frac{EI}{2\pi a}=\frac{0.25\times5.0}{2\pi\times0.50\times10^{-3}}\,\mathrm{W/m^2}\approx398\,\mathrm{W/m^2}$，指向中轴。乘以侧面积${2\pi al\approx6.3\times10^{-3}\,\mathrm{m^2}}$得$2.5\,\mathrm W$，正是$I^2R$。
 
 - id: p4
   tier: medium

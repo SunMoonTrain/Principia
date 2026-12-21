@@ -51,7 +51,7 @@
 - id: p3
   tier: medium
   statement: |
-    一个半径$0.20\,\mathrm m$的导体球放在空气里，离别的物体都很远。空气中的电场超过约$3.0\times10^6\,\mathrm{V/m}$时会被击穿。这个球最高能充到多大的电势（取无穷远为零）？
+    一个半径$0.20\,\mathrm m$的导体球放在空气里，离别的物体都很远。空气中的电场超过约${3.0\times10^6\,\mathrm{V/m}}$时会被击穿。这个球最高能充到多大的电势（取无穷远为零）？
   answer:
     type: number
     value: 3.0e6*0.20
@@ -94,7 +94,7 @@
     只用三条事实：高斯定律；$\vb E=-\nabla\varphi$；静电平衡的导体是等势体。
   hints:
     - |
-      先证明：以腔里一点$P$为中心、整个在腔里的球面上，电势的平均值$\bar\varphi(r)=\frac{1}{4\pi}\oint\varphi\,\dd\Omega$等于$\varphi(P)$。对球面的半径$r$求导看看。
+      先证明：以腔里一点$P$为中心、整个在腔里的球面上，电势的平均值${\bar\varphi(r)=\frac{1}{4\pi}\oint\varphi\,\dd\Omega}$等于$\varphi(P)$。对球面的半径$r$求导看看。
     - |
       $\dv{\bar\varphi}{r}=\frac{1}{4\pi}\oint\pdv{\varphi}{r}\,\dd\Omega=-\frac{1}{4\pi r^2}\oint\vb E\cdot\dd\vb a$，球里没有电荷，由高斯定律它是零；$r\to0$时$\bar\varphi\to\varphi(P)$。
     - |

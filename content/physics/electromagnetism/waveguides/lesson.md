@@ -78,7 +78,7 @@ $$
 由$\cos\frac{\pi x}a\cos(\omega t-kz)=\frac12\bigl[\cos(\omega t-kz-\frac{\pi x}a)+\cos(\omega t-kz+\frac{\pi x}a)\bigr]$，$\mathrm{TE}_{10}$模是两列:term[平面电磁波]{id="physics.electromagnetism.em-wave"}的叠加，波矢（wave vector）分别是$\bigl(\frac\pi a,0,k\bigr)$和$\bigl(-\frac\pi a,0,k\bigr)$，大小都是$\frac\omega c$。两列波在两侧窄壁之间来回反射，沿锯齿形的路线前进，传播方向和管轴的夹角$\alpha$满足$\cos\alpha=\frac{ck}\omega$。频率降到截止频率时$k=0$，$\alpha=90^\circ$，波垂直于窄壁来回反射，不再沿管前进；频率越高，$\alpha$越小，波越接近沿管直走。
 
 ::anchor{id="thm-guide-velocities"}
-定理（波导中的:term[相速度]{id="physics.oscillations-waves.phase-velocity"}和:term[群速度]{id="physics.oscillations-waves.group-velocity"}）：$\mathrm{TE}_{mn}$模的相速度（phase velocity）$v_{\mathrm p}=\frac\omega k=\frac{c}{\sqrt{1-\omega_{mn}^2/\omega^2}}$大于$c$，群速度（group velocity）$v_{\mathrm g}=\dv\omega k=c\sqrt{1-\frac{\omega_{mn}^2}{\omega^2}}$小于$c$，$v_{\mathrm p}v_{\mathrm g}=c^2$；管内波长（guide wavelength）$\lambda_{\mathrm g}=\frac{2\pi}k$比真空中同一频率的波长长。
+定理（波导中的:term[相速度]{id="physics.oscillations-waves.phase-velocity"}和:term[群速度]{id="physics.oscillations-waves.group-velocity"}）：$\mathrm{TE}_{mn}$模的相速度（phase velocity）${v_{\mathrm p}=\frac\omega k=\frac{c}{\sqrt{1-\omega_{mn}^2/\omega^2}}}$大于$c$，群速度（group velocity）$v_{\mathrm g}=\dv\omega k=c\sqrt{1-\frac{\omega_{mn}^2}{\omega^2}}$小于$c$，$v_{\mathrm p}v_{\mathrm g}=c^2$；管内波长（guide wavelength）$\lambda_{\mathrm g}=\frac{2\pi}k$比真空中同一频率的波长长。
 
 证明思路：$\omega^2=c^2k^2+\omega_{mn}^2$两边对$k$求导，得$\omega\dv\omega k=c^2k$，所以$v_{\mathrm g}=\frac{c^2k}\omega=\frac{c^2}{v_{\mathrm p}}$，再代入$ck=\sqrt{\omega^2-\omega_{mn}^2}$。用两列平面波看更直观：每列波以$c$沿锯齿形路线走，沿管前进的速度是$c\cos\alpha=\frac{c^2k}\omega$，正是群速度；波峰和管轴的交点移动得比$c$快，速度是$\frac c{\cos\alpha}$，正是相速度。
 

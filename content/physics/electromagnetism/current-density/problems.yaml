@@ -61,7 +61,7 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      均匀导线里的电场是$E=\frac{\varphi_a-\varphi_b}{L}$；由欧姆定律（Ohm's law）得$J=\sigma E$，再由$J=nev_{\mathrm d}$求漂移速度（drift velocity）。
+      均匀导线里的电场是$E=\frac{\varphi_a-\varphi_b}{L}$；由欧姆定律（Ohm's law）得$J=\sigma E$，再由${J=nev_{\mathrm d}}$求漂移速度（drift velocity）。
     - |
       $E=0.050\,\mathrm{V/m}$，$J=\sigma E=2.98\times10^6\,\mathrm{A/m^2}$。
     - |

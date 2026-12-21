@@ -84,7 +84,7 @@ sliders:
       相对介电常量$\varepsilon_{\mathrm r}$
 :::
 
-动画画的是:term[平行板电容器]{id="physics.electromagnetism.capacitor"}两极板之间（$0<x<3$，图上写作$x$）的:term[电场]{id="physics.electromagnetism.electric-field"}和:term[电位移]{id="physics.electromagnetism.electric-displacement"}，中间$1<x<2$是一块:term[相对介电常量]{id="physics.electromagnetism.relative-permittivity"}为$\varepsilon_{\mathrm r}$的:term[电介质]{id="physics.electromagnetism.dielectric"}板，纵轴以真空里的电场$\frac{\sigma_{\mathrm f}}{\varepsilon_0}$为单位。$\vb D$垂直于板面，只由极板上的:term[自由电荷]{id="physics.electromagnetism.free-charge"}决定，处处相同；电场在电介质板里变成$\frac{1}{\varepsilon_{\mathrm r}}$，在两个表面上跳变。$\varepsilon_{\mathrm r}=1$时电介质板和真空一样。
+动画画的是:term[平行板电容器]{id="physics.electromagnetism.capacitor"}两极板之间（$0<x<3$，图上写作$x$）的:term[电场]{id="physics.electromagnetism.electric-field"}和:term[电位移]{id="physics.electromagnetism.electric-displacement"}，中间${1<x<2}$是一块:term[相对介电常量]{id="physics.electromagnetism.relative-permittivity"}为$\varepsilon_{\mathrm r}$的:term[电介质]{id="physics.electromagnetism.dielectric"}板，纵轴以真空里的电场$\frac{\sigma_{\mathrm f}}{\varepsilon_0}$为单位。$\vb D$垂直于板面，只由极板上的:term[自由电荷]{id="physics.electromagnetism.free-charge"}决定，处处相同；电场在电介质板里变成$\frac{1}{\varepsilon_{\mathrm r}}$，在两个表面上跳变。$\varepsilon_{\mathrm r}=1$时电介质板和真空一样。
 
 ## 例题
 

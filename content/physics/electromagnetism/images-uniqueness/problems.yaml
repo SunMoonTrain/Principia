@@ -107,7 +107,7 @@
   statement: |
     不用平均值性质，换一种办法证明唯一性定理。
 
-    （1）设$\varphi_3$在区域$V$里满足拉普拉斯方程、在边界$S$上为零。由$\divg(\varphi_3\nabla\varphi_3)=|\nabla\varphi_3|^2+\varphi_3\nabla^2\varphi_3$和散度定理，证明$\varphi_3$在$V$里处处为零。（2）如果边界上给的不是电势，而是电势沿法线的导数$\pdv{\varphi}{n}$（电场的法向分量是它的相反数），解还唯一吗？差多少？
+    （1）设$\varphi_3$在区域$V$里满足拉普拉斯方程、在边界$S$上为零。由${\divg(\varphi_3\nabla\varphi_3)=|\nabla\varphi_3|^2+\varphi_3\nabla^2\varphi_3}$和散度定理，证明$\varphi_3$在$V$里处处为零。（2）如果边界上给的不是电势，而是电势沿法线的导数$\pdv{\varphi}{n}$（电场的法向分量是它的相反数），解还唯一吗？差多少？
   hints:
     - |
       对$V$积分，左边化成$\oint_S\varphi_3\nabla\varphi_3\cdot\dd\vb a$，在边界上为零。
