@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 365" width="680" height="365" font-size="15">
+  <!-- 例 1 的三步，正方形边长 120 表示 1。单箭头的 a 用强调色，双箭头的 b 用另一种颜色，剪口 c 用正文颜色。
+       ① 正方形 aabb：P0(40,225) P1(160,225) P2(160,105) P3(40,105)，沿对角线 P1P3 剪开。
+       ② 上：左下那一块 P0P1P3；下：右上那一块翻过来，a 边放在上面，两块的 a 箭尾都在左端。
+       ③ 两块沿 a 拼好，成平行四边形；中间的细线是拼好的 a，它的左端是 P0(520,180)，左上角是 P3(520,60)；右边的圆点 P1 是读字的起点。 -->
+
+  <!-- ① -->
+  <line x1="40" y1="225" x2="160" y2="225" stroke-width="2.4" style="stroke: var(--accent, #2563eb)" />
+  <line x1="160" y1="105" x2="160" y2="225" stroke-width="2.4" style="stroke: var(--accent, #2563eb)" />
+  <line x1="40" y1="105" x2="160" y2="105" stroke-width="2.4" style="stroke: var(--good, #16a34a)" />
+  <line x1="40" y1="105" x2="40" y2="225" stroke-width="2.4" style="stroke: var(--good, #16a34a)" />
+  <line x1="160" y1="225" x2="40" y2="105" stroke="currentColor" stroke-width="2" />
+  <path d="M 96 219 L 104 225 L 96 231" fill="none" stroke-width="2.2" style="stroke: var(--accent, #2563eb)" />
+  <path d="M 154 169 L 160 161 L 166 169" fill="none" stroke-width="2.2" style="stroke: var(--accent, #2563eb)" />
+  <path d="M 99 99 L 91 105 L 99 111" fill="none" stroke-width="2.2" style="stroke: var(--good, #16a34a)" />
+  <path d="M 109 99 L 101 105 L 109 111" fill="none" stroke-width="2.2" style="stroke: var(--good, #16a34a)" />
+  <path d="M 34 156 L 40 164 L 46 156" fill="none" stroke-width="2.2" style="stroke: var(--good, #16a34a)" />
+  <path d="M 34 166 L 40 174 L 46 166" fill="none" stroke-width="2.2" style="stroke: var(--good, #16a34a)" />
+  <path d="M -4 -6 L 4 0 L -4 6" fill="none" stroke="currentColor" stroke-width="2.2" transform="translate(100 165) rotate(225)" />
+  <text x="100" y="247" text-anchor="middle" font-style="italic" fill="currentColor">a</text>
+  <text x="176" y="170" text-anchor="middle" font-style="italic" fill="currentColor">a</text>
+  <text x="100" y="92" text-anchor="middle" font-style="italic" fill="currentColor">b</text>
+  <text x="24" y="170" text-anchor="middle" font-style="italic" fill="currentColor">b</text>
+  <text x="120" y="152" text-anchor="middle" font-style="italic" fill="currentColor">c</text>
+  <circle cx="40" cy="225" r="3.5" fill="currentColor" />
+  <text x="28" y="243" text-anchor="middle" font-style="italic" fill="currentColor" font-size="13">P₀</text>
+  <text x="172" y="243" text-anchor="middle" font-style="italic" fill="currentColor" font-size="13">P₁</text>
+  <text x="172" y="100" text-anchor="middle" font-style="italic" fill="currentColor" font-size="13">P₂</text>
+  <text x="28" y="100" text-anchor="middle" font-style="italic" fill="currentColor" font-size="13">P₃</text>
+  <text x="100" y="350" text-anchor="middle" fill="currentColor" font-size="14">① 沿对角线剪开</text>
+
+  <!-- ② 上：P0(280,150) P1(400,150) P3(280,30) -->
+  <line x1="280" y1="150" x2="400" y2="150" stroke-width="2.4" style="stroke: var(--accent, #2563eb)" />
+  <line x1="280" y1="30" x2="280" y2="150" stroke-width="2.4" style="stroke: var(--good, #16a34a)" />
+  <line x1="400" y1="150" x2="280" y2="30" stroke="currentColor" stroke-width="2" />
+  <path d="M 336 144 L 344 150 L 336 156" fill="none" stroke-width="2.2" style="stroke: var(--accent, #2563eb)" />
+  <path d="M 274 81 L 280 89 L 286 81" fill="none" stroke-width="2.2" style="stroke: var(--good, #16a34a)" />
+  <path d="M 274 91 L 280 99 L 286 91" fill="none" stroke-width="2.2" style="stroke: var(--good, #16a34a)" />
+  <path d="M -4 -6 L 4 0 L -4 6" fill="none" stroke="currentColor" stroke-width="2.2" transform="translate(340 90) rotate(225)" />
+  <text x="360" y="172" text-anchor="middle" font-style="italic" fill="currentColor">a</text>
+  <text x="264" y="95" text-anchor="middle" font-style="italic" fill="currentColor">b</text>
+  <text x="356" y="80" text-anchor="middle" font-style="italic" fill="currentColor">c</text>
+  <!-- ② 下：翻过来的一块 (280,200) (400,200) (400,320) -->
+  <line x1="280" y1="200" x2="400" y2="200" stroke-width="2.4" style="stroke: var(--accent, #2563eb)" />
+  <line x1="400" y1="200" x2="400" y2="320" stroke-width="2.4" style="stroke: var(--good, #16a34a)" />
+  <line x1="280" y1="200" x2="400" y2="320" stroke="currentColor" stroke-width="2" />
+  <path d="M 336 194 L 344 200 L 336 206" fill="none" stroke-width="2.2" style="stroke: var(--accent, #2563eb)" />
+  <path d="M 394 251 L 400 259 L 406 251" fill="none" stroke-width="2.2" style="stroke: var(--good, #16a34a)" />
+  <path d="M 394 261 L 400 269 L 406 261" fill="none" stroke-width="2.2" style="stroke: var(--good, #16a34a)" />
+  <path d="M -4 -6 L 4 0 L -4 6" fill="none" stroke="currentColor" stroke-width="2.2" transform="translate(340 260) rotate(45)" />
+  <text x="360" y="192" text-anchor="middle" font-style="italic" fill="currentColor">a</text>
+  <text x="416" y="265" text-anchor="middle" font-style="italic" fill="currentColor">b</text>
+  <text x="324" y="282" text-anchor="middle" font-style="italic" fill="currentColor">c</text>
+  <text x="340" y="350" text-anchor="middle" fill="currentColor" font-size="14">② 把右上的一块翻过来</text>
+
+  <!-- ③ 平行四边形 (520,60) (520,180) (640,300) (640,180) -->
+  <line x1="520" y1="180" x2="640" y2="180" stroke-width="1" stroke-opacity="0.7" style="stroke: var(--accent, #2563eb)" />
+  <line x1="520" y1="60" x2="520" y2="180" stroke-width="2.4" style="stroke: var(--good, #16a34a)" />
+  <line x1="640" y1="180" x2="640" y2="300" stroke-width="2.4" style="stroke: var(--good, #16a34a)" />
+  <line x1="520" y1="180" x2="640" y2="300" stroke="currentColor" stroke-width="2" />
+  <line x1="640" y1="180" x2="520" y2="60" stroke="currentColor" stroke-width="2" />
+  <path d="M 514 111 L 520 119 L 526 111" fill="none" stroke-width="2.2" style="stroke: var(--good, #16a34a)" />
+  <path d="M 514 121 L 520 129 L 526 121" fill="none" stroke-width="2.2" style="stroke: var(--good, #16a34a)" />
+  <path d="M 634 231 L 640 239 L 646 231" fill="none" stroke-width="2.2" style="stroke: var(--good, #16a34a)" />
+  <path d="M 634 241 L 640 249 L 646 241" fill="none" stroke-width="2.2" style="stroke: var(--good, #16a34a)" />
+  <path d="M -4 -6 L 4 0 L -4 6" fill="none" stroke="currentColor" stroke-width="2.2" transform="translate(580 240) rotate(45)" />
+  <path d="M -4 -6 L 4 0 L -4 6" fill="none" stroke="currentColor" stroke-width="2.2" transform="translate(580 120) rotate(225)" />
+  <text x="580" y="173" text-anchor="middle" font-style="italic" fill="currentColor" font-size="13">a</text>
+  <text x="504" y="125" text-anchor="middle" font-style="italic" fill="currentColor">b</text>
+  <text x="656" y="245" text-anchor="middle" font-style="italic" fill="currentColor">b</text>
+  <text x="596" y="110" text-anchor="middle" font-style="italic" fill="currentColor">c</text>
+  <text x="564" y="262" text-anchor="middle" font-style="italic" fill="currentColor">c</text>
+  <circle cx="640" cy="180" r="3.5" fill="currentColor" />
+  <text x="656" y="178" text-anchor="middle" font-style="italic" fill="currentColor" font-size="13">P₁</text>
+  <text x="508" y="198" text-anchor="middle" font-style="italic" fill="currentColor" font-size="13">P₀</text>
+  <text x="508" y="55" text-anchor="middle" font-style="italic" fill="currentColor" font-size="13">P₃</text>
+  <text x="580" y="350" text-anchor="middle" fill="currentColor" font-size="14">③ 沿 <tspan font-style="italic">a</tspan> 拼回去</text>
+</svg>

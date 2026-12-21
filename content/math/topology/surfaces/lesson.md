@@ -129,7 +129,7 @@ ${|x|<1}$处${\rho(x)>0}$，$h$由连续函数相乘、相除、复合得到，�
 
 为什么起名：[商拓扑与粘合](lesson:math.topology.quotient-topology)第 7 题改过规则的游戏就叫克莱因瓶。把那里的正方形转$90^\circ$，就是这里的粘法。
 
-球面、环面、射影平面、克莱因瓶互不同胚，这是定理，这里不证。[可定向性与剪开再粘](lesson:math.topology.orientability)会讲它们之间的一个区别，可定向（orientable），也会讲怎样认出两个不同的字粘出同一种:term[曲面]{id="math.topology.surface"}。
+球面、环面、射影平面、克莱因瓶互不同胚，这是定理，这里不证。[可定向性与剪开再粘](lesson:math.topology.orientability)会讲它们之间的一个区别，:term[可定向]{id="math.topology.orientable"}（orientable），也会讲怎样认出两个不同的字粘出同一种:term[曲面]{id="math.topology.surface"}。
 
 ## 几何图像
 

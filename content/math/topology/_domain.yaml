@@ -677,3 +677,12 @@ glossary:
       正方形$[0,1]^2$把每个$(0,y)$与$(1,y)$、每个$(x,0)$与$(1-x,1)$粘合得到的闭曲面，字是$abab^{-1}$。
     definedIn: math.topology.surfaces
     anchor: def-klein-bottle
+  - id: math.topology.orientable
+    zh: |
+      可定向
+    en: |
+      orientable
+    brief: |
+      曲面里没有与莫比乌斯带同胚的子空间时叫可定向，有就叫不可定向；球面、环面可定向，射影平面不可定向。
+    definedIn: math.topology.orientability
+    anchor: def-orientable
