@@ -44,7 +44,7 @@ $h\to0$时，第一项趋于$u'(x)v(x)$，这里用到$v$在$x$处可导、所�
 ::anchor{id="thm-quotient-rule"}
 **:term[商法则]{id="math.calculus.quotient-rule"}（quotient rule）**　$u$、$v$在$x$处:term[可导]{id="math.calculus.differentiable"}，$v(x)\ne0$，则$\frac uv$在$x$处可导，并且$\left(\frac uv\right)'=\frac{u'v-uv'}{v^2}$。
 
-道理：先求$\frac1v$的:term[导数]{id="math.calculus.derivative"}。$\frac{1}{h}\left(\frac1{v(x+h)}-\frac1{v(x)}\right)=-\frac{v(x+h)-v(x)}{h}\cdot\frac{1}{v(x+h)v(x)}$，$v$:term[连续]{id="math.calculus.continuous"}且$v(x)\ne0$，$h\to0$时它趋于$-\frac{v'}{v^2}$。再把$\frac uv$看成$u\cdot\frac1v$，用:term[乘积法则]{id="math.calculus.product-rule"}，$u'\cdot\frac1v+u\cdot\bigl(-\frac{v'}{v^2}\bigr)=\frac{u'v-uv'}{v^2}$。
+道理：先求$\frac1v$的:term[导数]{id="math.calculus.derivative"}。$\frac{1}{h}\left(\frac1{v(x+h)}-\frac1{v(x)}\right)=-\frac{v(x+h)-v(x)}{h}\cdot\frac{1}{v(x+h)v(x)}$，$v$:term[连续]{id="math.calculus.continuous"}且$v(x)\ne0$，${h\to0}$时它趋于$-\frac{v'}{v^2}$。再把$\frac uv$看成$u\cdot\frac1v$，用:term[乘积法则]{id="math.calculus.product-rule"}，$u'\cdot\frac1v+u\cdot\bigl(-\frac{v'}{v^2}\bigr)=\frac{u'v-uv'}{v^2}$。
 
 分子的顺序不能换：$uv'-u'v$正好差一个负号。条件$v(x)\ne0$也不能少，$\frac uv$在$v=0$的点上根本没有定义。
 

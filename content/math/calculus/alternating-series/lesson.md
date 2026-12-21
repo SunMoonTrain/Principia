@@ -20,7 +20,7 @@ $1-\frac12+\frac13-\frac14+\cdots$的各项取绝对值，就是发散的:term[�
 ### 交错级数
 
 ::anchor{id="def-alternating-series"}
-各项正负相间的:term[级数]{id="math.calculus.series"}叫作:term[交错级数]{id="math.calculus.alternating-series"}（alternating series），写作$\sum_{n=1}^\infty(-1)^{n+1}a_n=a_1-a_2+a_3-\cdots$，其中每个$a_n>0$。$a_n=\frac1n$时的$1-\frac12+\frac13-\frac14+\cdots$叫作:term[交错调和级数]{id="math.calculus.alternating-harmonic-series"}（alternating harmonic series）。
+各项正负相间的:term[级数]{id="math.calculus.series"}叫作:term[交错级数]{id="math.calculus.alternating-series"}（alternating series），写作$\sum_{n=1}^\infty(-1)^{n+1}a_n=a_1-a_2+a_3-\cdots$，其中每个$a_n>0$。$a_n=\frac1n$时的${1-\frac12+\frac13-\frac14+\cdots}$叫作:term[交错调和级数]{id="math.calculus.alternating-harmonic-series"}（alternating harmonic series）。
 
 为什么单独讲：:term[正项级数]{id="math.calculus.nonnegative-series"}的:term[部分和]{id="math.calculus.partial-sum"}（partial sum）只增不减，交错级数的部分和却一会儿加、一会儿减，前面的判别法都用不上。交错调和级数是最常拿来举例的一个，它的部分和在两个越来越近的数之间来回跳。边界情况：正负相间不保证收敛，$1-1+1-1+\cdots$也是交错级数，部分和在$1$和$0$之间跳，一直不靠拢。
 

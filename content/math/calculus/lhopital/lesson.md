@@ -48,7 +48,7 @@ $x\to a$时分子、分母都趋于$0$的分式叫作:term[$\frac00$型]{id="mat
 
 ### 化成分式
 
-另外几种:term[不定式]{id="math.calculus.indeterminate-form"}先化成:term[$\frac00$型]{id="math.calculus.zero-over-zero"}或:term[$\frac\infty\infty$型]{id="math.calculus.infinity-over-infinity"}。$0\cdot\infty$型把一个因子挪到分母上：$x\to0^+$时，$x\ln x=\frac{\ln x}{1/x}$是$\frac\infty\infty$型，求导得$\frac{1/x}{-1/x^2}=-x\to0$，所以$x\ln x\to0$。$\infty-\infty$型通分，变成一个分式（第 3 题）。
+另外几种:term[不定式]{id="math.calculus.indeterminate-form"}先化成:term[$\frac00$型]{id="math.calculus.zero-over-zero"}或:term[$\frac\infty\infty$型]{id="math.calculus.infinity-over-infinity"}。$0\cdot\infty$型把一个因子挪到分母上：$x\to0^+$时，${x\ln x=\frac{\ln x}{1/x}}$是$\frac\infty\infty$型，求导得$\frac{1/x}{-1/x^2}=-x\to0$，所以$x\ln x\to0$。$\infty-\infty$型通分，变成一个分式（第 3 题）。
 
 $1^\infty$、$0^0$、$\infty^0$型是幂$u^v$，写成$u^v=e^{v\ln u}$，指数$v\ln u$是$0\cdot\infty$型。求出指数的:term[极限]{id="math.calculus.limit"}$c$，由$e^x$的:term[连续性]{id="math.calculus.continuous"}，原式趋于$e^c$。例如$x\to0^+$时$x^{2x}=e^{2x\ln x}$，指数趋于$0$，所以$x^{2x}\to1$。
 

@@ -47,7 +47,7 @@
     - |
       绝对误差约为$75\cdot0.02=1.5\,\mathrm{cm}^3$，相对误差约为$\frac{1.5}{125}=0.012$。
   solution: |
-    $|\dd V|=3x^2|\dd x|\le3\cdot25\cdot0.02=1.5\,\mathrm{cm}^3$。$V=125\,\mathrm{cm}^3$，相对误差约为$\frac{1.5}{125}=0.012$，即$1.2\%$。棱长的相对误差是$\frac{0.02}5=0.4\%$，体积的是它的$3$倍，和$y=x^n$的结论一致。
+    $|\dd V|=3x^2|\dd x|\le3\cdot25\cdot0.02=1.5\,\mathrm{cm}^3$。$V=125\,\mathrm{cm}^3$，相对误差约为$\frac{1.5}{125}=0.012$，即$1.2\%$。棱长的相对误差是$\frac{0.02}5=0.4\%$，体积的是它的$3$倍，和${y=x^n}$的结论一致。
 
 - id: p4
   tier: medium
@@ -71,7 +71,7 @@
 - id: p5
   tier: hard
   statement: |
-    设$f$在$a$附近有定义。（1）证明：如果有常数$A$，使$f(a+\Delta x)-f(a)=A\Delta x+r(\Delta x)$，并且$\Delta x\to0$时$\frac{r(\Delta x)}{\Delta x}\to0$，那么$f$在$a$处可导，并且$A=f'(a)$。（2）反过来，$f$在$a$处可导时，这样的$A$一定存在。（3）求$f(x)=x|x|$在$0$处的微分$\dd y$，并写出$\Delta y$。
+    设$f$在$a$附近有定义。（1）证明：如果有常数$A$，使$f(a+\Delta x)-f(a)=A\Delta x+r(\Delta x)$，并且$\Delta x\to0$时$\frac{r(\Delta x)}{\Delta x}\to0$，那么$f$在$a$处可导，并且$A=f'(a)$。（2）反过来，$f$在$a$处可导时，这样的$A$一定存在。（3）求${f(x)=x|x|}$在$0$处的微分$\dd y$，并写出$\Delta y$。
   hints:
     - |
       （1）两边除以$\Delta x$，看差商的极限。（2）取$A=f'(a)$，令$r(\Delta x)=f(a+\Delta x)-f(a)-f'(a)\Delta x$。

@@ -36,7 +36,7 @@ $$
 e^x\sin x=\Bigl(1+x+\frac{x^2}2+o(x^2)\Bigr)\Bigl(x-\frac{x^3}6+o(x^3)\Bigr)=x+x^2+\frac{x^3}3+o(x^3).
 $$
 
-复合：$e^{\sin x}$里，$u=\sin x=x-\frac{x^3}6+o(x^3)$趋于$0$，把它代进$e^u=1+u+\frac{u^2}2+\frac{u^3}6+o(u^3)$。$u^2=x^2+o(x^3)$，$u^3=x^3+o(x^3)$，$o(u^3)=o(x^3)$，合起来$e^{\sin x}=1+x+\frac{x^2}2+o(x^3)$，$x^3$项正好抵消了。商可以化成乘积：$\frac1{\cos x}=\frac1{1-v}$，$v=1-\cos x=\frac{x^2}2+o(x^3)$；由$\frac1{1-v}=1+v+v^2+o(v^2)$和$v^2=o(x^3)$，得$\frac1{\cos x}=1+\frac{x^2}2+o(x^3)$，于是$\tan x=\sin x\cdot\frac1{\cos x}=x+\frac{x^3}3+o(x^3)$。
+复合：$e^{\sin x}$里，$u=\sin x=x-\frac{x^3}6+o(x^3)$趋于$0$，把它代进$e^u=1+u+\frac{u^2}2+\frac{u^3}6+o(u^3)$。$u^2=x^2+o(x^3)$，$u^3=x^3+o(x^3)$，$o(u^3)=o(x^3)$，合起来$e^{\sin x}=1+x+\frac{x^2}2+o(x^3)$，$x^3$项正好抵消了。商可以化成乘积：$\frac1{\cos x}=\frac1{1-v}$，$v=1-\cos x=\frac{x^2}2+o(x^3)$；由${\frac1{1-v}=1+v+v^2+o(v^2)}$和$v^2=o(x^3)$，得$\frac1{\cos x}=1+\frac{x^2}2+o(x^3)$，于是$\tan x=\sin x\cdot\frac1{\cos x}=x+\frac{x^3}3+o(x^3)$。
 
 ::anchor{id="thm-taylor-unique"}
 **定理**　设$f$在$0$处$n$阶可导。如果$x\to0$时$f(x)=P(x)+o(x^n)$，$P$是次数不超过$n$的多项式，那么$P$就是$f$的$n$阶:term[麦克劳林多项式]{id="math.calculus.maclaurin-polynomial"}（Maclaurin polynomial）。

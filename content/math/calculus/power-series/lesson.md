@@ -27,7 +27,7 @@ status: reviewed
 ### 收敛半径
 
 ::anchor{id="thm-abel-lemma"}
-**定理**　如果:term[幂级数]{id="math.calculus.power-series"}$\sum a_n(x-x_0)^n$在$x=x_1$（$x_1\ne x_0$）处收敛，那么在满足$|x-x_0|<|x_1-x_0|$的每个$x$处，它都:term[绝对收敛]{id="math.calculus.absolute-convergence"}（absolute convergence）；如果它在$x=x_2$处发散，那么在满足$|x-x_0|>|x_2-x_0|$的每个$x$处都发散。
+**定理**　如果:term[幂级数]{id="math.calculus.power-series"}$\sum a_n(x-x_0)^n$在$x=x_1$（$x_1\ne x_0$）处收敛，那么在满足${|x-x_0|<|x_1-x_0|}$的每个$x$处，它都:term[绝对收敛]{id="math.calculus.absolute-convergence"}（absolute convergence）；如果它在$x=x_2$处发散，那么在满足$|x-x_0|>|x_2-x_0|$的每个$x$处都发散。
 
 道理：$\sum a_n(x_1-x_0)^n$收敛，通项趋于$0$，从某一项起都小于$1$，前面只有有限项，所以有界，设$|a_n(x_1-x_0)^n|\le M$。记$q=\frac{|x-x_0|}{|x_1-x_0|}<1$，则$|a_n(x-x_0)^n|\le Mq^n$，由:term[比较判别法]{id="math.calculus.comparison-test"}（comparison test），$\sum|a_n(x-x_0)^n|$收敛。后一半：要是在离中心比$x_2$更远的某处收敛，由前一半，在$x_2$处也收敛，矛盾。
 

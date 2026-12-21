@@ -86,7 +86,7 @@ $y'=\frac{x(x-2)}{(x-1)^2}$，:term[驻点]{id="math.calculus.stationary-point"}
 | $y''$ | $-$ | $-$ | $-$ | $+$ | $+$ | $+$ |
 | $y$ | 升，向下弯 | 极大，$y=0$ | 降，向下弯 | 降，向上弯 | 极小，$y=4$ | 升，向上弯 |
 
-$1$不在定义域里，$y''$在它两侧变号，可那里没有:term[拐点]{id="math.calculus.inflection-point"}。草图：左边一支从左下方贴着$y=x+1$升到原点，再往下冲向$x=1$；右边一支从$x=1$的上方下来，到$(2,4)$最低，再贴着$y=x+1$往右上方去。
+$1$不在定义域里，$y''$在它两侧变号，可那里没有:term[拐点]{id="math.calculus.inflection-point"}。草图：左边一支从左下方贴着${y=x+1}$升到原点，再往下冲向$x=1$；右边一支从$x=1$的上方下来，到$(2,4)$最低，再贴着${y=x+1}$往右上方去。
 
 ### 例 2　奇函数
 
@@ -101,5 +101,5 @@ $y''=\frac{2x(x^2-3)}{(1+x^2)^3}$，在$(0,\sqrt3)$内为负、在$(\sqrt3,+\inf
 ## 常见误区
 
 - 「曲线不会和它的渐近线相交。」$y=\frac{x^2-x}{x^2+1}$以$y=1$为:term[水平渐近线]{id="math.calculus.horizontal-asymptote"}，可在$x=-1$处，曲线正好穿过这条直线。
-- 「$x\to+\infty$和$x\to-\infty$的渐近线是同一条。」两个方向要分开求：$y=\sqrt{x^2+1}$在$x\to+\infty$时贴着$y=x$，在$x\to-\infty$时贴着$y=-x$。
+- 「${x\to+\infty}$和$x\to-\infty$的渐近线是同一条。」两个方向要分开求：$y=\sqrt{x^2+1}$在${x\to+\infty}$时贴着$y=x$，在$x\to-\infty$时贴着$y=-x$。
 - 「找到了:term[极值点]{id="math.calculus.extremum-point"}和:term[拐点]{id="math.calculus.inflection-point"}，就能把图连出来。」还要看定义域的断点和渐近线：例 1 的两个极值点之间隔着:term[竖直渐近线]{id="math.calculus.vertical-asymptote"}$x=1$，不能直接连起来。

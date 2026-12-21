@@ -20,7 +20,7 @@ status: reviewed
 ### 曲边梯形的面积
 
 ::anchor{id="def-curvilinear-trapezoid"}
-设$f$在$[a,b]$上:term[连续]{id="math.calculus.continuous"}（continuous）并且$f\ge0$。由直线$x=a$、$x=b$、$x$轴和曲线$y=f(x)$围成的图形，叫作:term[曲边梯形]{id="math.calculus.curvilinear-trapezoid"}（curvilinear trapezoid）。
+设$f$在$[a,b]$上:term[连续]{id="math.calculus.continuous"}（continuous）并且$f\ge0$。由直线$x=a$、$x=b$、$x$轴和曲线${y=f(x)}$围成的图形，叫作:term[曲边梯形]{id="math.calculus.curvilinear-trapezoid"}（curvilinear trapezoid）。
 
 为什么起这个名字：它像一个梯形，只是顶上那条边换成了曲线；$f$是常数时它就是长方形。边界情况：$f$在某处为$0$时，图形在那里收成一点，开头那块图形在$x=0$处就是这样。
 

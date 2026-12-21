@@ -98,5 +98,5 @@ functions:
 ## 常见误区
 
 - 「$(\cosh x)'=-\sinh x$，和$\cos x$一样带负号。」$(\cosh x)'=\frac{e^x-e^{-x}}2=\sinh x$，不带负号。
-- 「$\cosh^2x+\sinh^2x=1$。」是$\cosh^2x-\sinh^2x=1$；$\cosh^2x+\sinh^2x=\cosh2x$，在$x\ne0$时大于$1$。
+- 「$\cosh^2x+\sinh^2x=1$。」是$\cosh^2x-\sinh^2x=1$；$\cosh^2x+\sinh^2x=\cosh2x$，在${x\ne0}$时大于$1$。
 - 「悬挂的链条是一条抛物线。」悬链线$y=a\cosh\frac xa$在最低点附近像抛物线，离远了比任何抛物线都陡，两者不是同一条曲线。

@@ -27,7 +27,7 @@ $\int_0^1e^{-x^2}\,\dd x$用:term[黎曼和]{id="math.calculus.riemann-sum"}（R
 ### 线性与区间可加性
 
 ::anchor{id="thm-linearity"}
-**定理（线性，linearity）**　设$f$、$g$在$[a,b]$上:term[可积]{id="math.calculus.integrable"}（integrable），$\alpha$、$\beta$是常数，则$\alpha f+\beta g$也可积，并且$\int_a^b\bigl[\alpha f(x)+\beta g(x)\bigr]\dd x=\alpha\int_a^bf(x)\,\dd x+\beta\int_a^bg(x)\,\dd x$。
+**定理（线性，linearity）**　设$f$、$g$在$[a,b]$上:term[可积]{id="math.calculus.integrable"}（integrable），$\alpha$、$\beta$是常数，则${\alpha f+\beta g}$也可积，并且$\int_a^b\bigl[\alpha f(x)+\beta g(x)\bigr]\dd x=\alpha\int_a^bf(x)\,\dd x+\beta\int_a^bg(x)\,\dd x$。
 
 道理：取同一个:term[分割]{id="math.calculus.partition"}（partition）、同一组点，$\sum\bigl[\alpha f(\xi_i)+\beta g(\xi_i)\bigr]\Delta x_i=\alpha\sum f(\xi_i)\Delta x_i+\beta\sum g(\xi_i)\Delta x_i$，分割越来越细时两边一起取极限。
 
@@ -62,7 +62,7 @@ $\int_0^1e^{-x^2}\,\dd x$用:term[黎曼和]{id="math.calculus.riemann-sum"}（R
 ::anchor{id="def-average-value"}
 $\frac1{b-a}\int_a^bf(x)\,\dd x$叫作$f$在$[a,b]$上的:term[平均值]{id="math.calculus.average-value"}（average value）。
 
-为什么这样定义：等分成$n$段的:term[黎曼和]{id="math.calculus.riemann-sum"}除以$b-a$，是$\frac1n\sum_{i=1}^nf(\xi_i)$，正是$n$个函数值的平均数；:term[分割]{id="math.calculus.partition"}越来越细，就是「所有函数值的平均」。速度在一段时间上的平均值，就是位移除以时间，即平均速度。边界情况：不连续的函数可能取不到它的平均值，$[0,2]$上$x<1$时取$0$、$x\ge1$时取$1$的函数，平均值是$\frac12$，它却只取$0$和$1$两个值。
+为什么这样定义：等分成$n$段的:term[黎曼和]{id="math.calculus.riemann-sum"}除以$b-a$，是$\frac1n\sum_{i=1}^nf(\xi_i)$，正是$n$个函数值的平均数；:term[分割]{id="math.calculus.partition"}越来越细，就是「所有函数值的平均」。速度在一段时间上的平均值，就是位移除以时间，即平均速度。边界情况：不连续的函数可能取不到它的平均值，$[0,2]$上$x<1$时取$0$、${x\ge1}$时取$1$的函数，平均值是$\frac12$，它却只取$0$和$1$两个值。
 
 ## 几何图像
 

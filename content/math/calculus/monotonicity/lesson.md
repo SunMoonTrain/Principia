@@ -88,7 +88,7 @@ sliders:
 
 **为什么想到这么做**：$f$处处:term[可导]{id="math.calculus.differentiable"}，分界点只有:term[驻点]{id="math.calculus.stationary-point"}；在每一段上看$f'$的正负，再用:term[一阶导数判别法]{id="math.calculus.first-derivative-test"}看驻点两侧变不变号。
 
-**推导**：$f'(x)=4x^3-12x^2=4x^2(x-3)$，驻点是$0$和$3$。$x<0$和$0<x<3$时$f'<0$，$x>3$时$f'>0$。$f'$只在孤立的点$0$处为$0$，所以$f$在$(-\infty,3]$上严格递减，在$[3,+\infty)$上严格递增。$0$两侧$f'$都为负，不是:term[极值点]{id="math.calculus.extremum-point"}；$3$左负右正，是极小值点，:term[极小值]{id="math.calculus.local-minimum"}是$f(3)=-27$。
+**推导**：$f'(x)=4x^3-12x^2=4x^2(x-3)$，驻点是$0$和$3$。$x<0$和$0<x<3$时$f'<0$，${x>3}$时$f'>0$。$f'$只在孤立的点$0$处为$0$，所以$f$在$(-\infty,3]$上严格递减，在$[3,+\infty)$上严格递增。$0$两侧$f'$都为负，不是:term[极值点]{id="math.calculus.extremum-point"}；$3$左负右正，是极小值点，:term[极小值]{id="math.calculus.local-minimum"}是$f(3)=-27$。
 
 ### 例 2　$\frac{\ln x}x$的最高点
 

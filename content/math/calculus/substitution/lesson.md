@@ -36,7 +36,7 @@ $\cos2x$、$e^{3x}$、$2xe^{x^2}$的:term[原函数]{id="math.calculus.antideriv
 :term[被积函数]{id="math.calculus.integrand"}里有$\sqrt x$这样碍事的部分时，可以反过来令$x=t^2$，根号就没了。
 
 ::anchor{id="thm-substitution-second"}
-**定理（:term[第二类换元法]{id="math.calculus.substitution-second-kind"}，substitution of the second kind）**　设$f$:term[连续]{id="math.calculus.continuous"}（continuous），$x=\psi(t)$在一个区间上有连续的:term[导数]{id="math.calculus.derivative"}并且严格单调，$G(t)$是$f\bigl(\psi(t)\bigr)\psi'(t)$的一个:term[原函数]{id="math.calculus.antiderivative"}，则$\int f(x)\,\dd x=G\bigl(\psi^{-1}(x)\bigr)+C$，其中$\psi^{-1}$是$\psi$的反函数（inverse function）。
+**定理（:term[第二类换元法]{id="math.calculus.substitution-second-kind"}，substitution of the second kind）**　设$f$:term[连续]{id="math.calculus.continuous"}（continuous），${x=\psi(t)}$在一个区间上有连续的:term[导数]{id="math.calculus.derivative"}并且严格单调，$G(t)$是$f\bigl(\psi(t)\bigr)\psi'(t)$的一个:term[原函数]{id="math.calculus.antiderivative"}，则$\int f(x)\,\dd x=G\bigl(\psi^{-1}(x)\bigr)+C$，其中$\psi^{-1}$是$\psi$的反函数（inverse function）。
 
 道理：$f$连续，由:term[微积分基本定理]{id="math.calculus.fundamental-theorem-of-calculus"}（fundamental theorem of calculus），它有原函数$F$。由:term[第一类换元法]{id="math.calculus.substitution-first-kind"}，$F\bigl(\psi(t)\bigr)$是$f\bigl(\psi(t)\bigr)\psi'(t)$的原函数，所以$G(t)=F\bigl(\psi(t)\bigr)+C_1$；代入$t=\psi^{-1}(x)$，得$G\bigl(\psi^{-1}(x)\bigr)=F(x)+C_1$，正是$f$的原函数。
 

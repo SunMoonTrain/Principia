@@ -36,7 +36,7 @@ $$
 
 $e^x$的各阶导数都是$e^x$，在$0$处都是$1$。$\sin x$的各阶导数在$0$处依次是$0$、$1$、$0$、$-1$，循环往复（见[高阶导数](lesson:math.calculus.higher-derivatives)），$\cos x$的依次是$1$、$0$、$-1$、$0$。$\ln(1+x)$的$k$阶导数是$\frac{(-1)^{k-1}(k-1)!}{(1+x)^k}$，$(1+x)^\alpha$的是$\alpha(\alpha-1)\cdots(\alpha-k+1)(1+x)^{\alpha-k}$，在$0$处取值再除以$k!$，就得到它们的:term[麦克劳林多项式]{id="math.calculus.maclaurin-polynomial"}，列在下一部分的末尾。
 
-$\sin x$只有奇次项，$\cos x$只有偶次项，所以$\sin x$的$T_{2m+1}$也就是$T_{2m+2}$。$\alpha$是正整数时，$(1+x)^\alpha$的麦克劳林多项式就是二项式展开（binomial expansion）；$\alpha$不是正整数时它照样存在，$\alpha=-\frac12$时前两项是$1-\frac x2$。
+$\sin x$只有奇次项，$\cos x$只有偶次项，所以$\sin x$的$T_{2m+1}$也就是$T_{2m+2}$。$\alpha$是正整数时，${(1+x)^\alpha}$的麦克劳林多项式就是二项式展开（binomial expansion）；$\alpha$不是正整数时它照样存在，$\alpha=-\frac12$时前两项是$1-\frac x2$。
 
 ### 带佩亚诺余项的泰勒公式
 

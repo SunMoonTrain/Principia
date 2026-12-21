@@ -37,9 +37,9 @@ $\sum\frac{n^2}{2^n}$、$\sum\frac{n!}{n^n}$这样的:term[级数]{id="math.calc
 
 ### 两个判别法的关系
 
-先看$\sqrt[n]n\to1$。$\sqrt[n]n=e^{\frac{\ln n}n}$；由$e^u\ge1+u$（[微分中值定理](lesson:math.calculus.mean-value-theorem)第 5 题）得$\ln y\le y-1$，取$y=\sqrt n$得$\ln n\le2\sqrt n$。所以$0<\frac{\ln n}n\le\frac2{\sqrt n}\to0$，由$e^x$的:term[连续性]{id="math.calculus.continuous"}（continuity），$\sqrt[n]n\to e^0=1$。
+先看$\sqrt[n]n\to1$。$\sqrt[n]n=e^{\frac{\ln n}n}$；由$e^u\ge1+u$（[微分中值定理](lesson:math.calculus.mean-value-theorem)第 5 题）得$\ln y\le y-1$，取${y=\sqrt n}$得$\ln n\le2\sqrt n$。所以$0<\frac{\ln n}n\le\frac2{\sqrt n}\to0$，由$e^x$的:term[连续性]{id="math.calculus.continuous"}（continuity），$\sqrt[n]n\to e^0=1$。
 
-比值趋于$\rho$时，$\sqrt[n]{a_n}$也趋于$\rho$：$0<\rho<+\infty$的情形见第 5 题；$\rho=0$时只用那里的上界$a_n\le a_N\varepsilon^{n-N}$，$\rho=+\infty$时只用下界$a_n\ge a_NM^{n-N}$（$\varepsilon$任意小，$M$任意大），道理一样。所以能用:term[比值判别法]{id="math.calculus.ratio-test"}的地方，:term[根值判别法]{id="math.calculus.root-test"}也能用；比值好算，通常先试比值。反过来不成立：$a_n=2^{(-1)^n-n}$时，相邻两项之比在$\frac18$和$2$之间来回跳，不趋于任何数，而$\sqrt[n]{a_n}=2^{\frac{(-1)^n}n-1}\to\frac12$，由根值判别法，$\sum a_n$收敛。边界情况：两个判别法都靠和:term[几何级数]{id="math.calculus.geometric-series"}比较，通项像$\frac1{n^p}$那样衰减得比任何几何级数都慢时，比值、根值都趋于$1$，要回到[比较判别法与积分判别法](lesson:math.calculus.comparison-tests)。
+比值趋于$\rho$时，$\sqrt[n]{a_n}$也趋于$\rho$：$0<\rho<+\infty$的情形见第 5 题；$\rho=0$时只用那里的上界$a_n\le a_N\varepsilon^{n-N}$，$\rho=+\infty$时只用下界$a_n\ge a_NM^{n-N}$（$\varepsilon$任意小，$M$任意大），道理一样。所以能用:term[比值判别法]{id="math.calculus.ratio-test"}的地方，:term[根值判别法]{id="math.calculus.root-test"}也能用；比值好算，通常先试比值。反过来不成立：${a_n=2^{(-1)^n-n}}$时，相邻两项之比在$\frac18$和$2$之间来回跳，不趋于任何数，而$\sqrt[n]{a_n}=2^{\frac{(-1)^n}n-1}\to\frac12$，由根值判别法，$\sum a_n$收敛。边界情况：两个判别法都靠和:term[几何级数]{id="math.calculus.geometric-series"}比较，通项像$\frac1{n^p}$那样衰减得比任何几何级数都慢时，比值、根值都趋于$1$，要回到[比较判别法与积分判别法](lesson:math.calculus.comparison-tests)。
 
 ## 几何图像
 

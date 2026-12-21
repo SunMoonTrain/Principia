@@ -20,12 +20,12 @@ status: reviewed
 ### 泰勒级数
 
 ::anchor{id="def-taylor-series"}
-设$f$在$a$附近任意阶:term[可导]{id="math.calculus.differentiable"}（differentiable），以$\frac{f^{(n)}(a)}{n!}$为系数的:term[幂级数]{id="math.calculus.power-series"}$\sum_{n=0}^\infty\frac{f^{(n)}(a)}{n!}(x-a)^n$叫作$f$在$a$处的:term[泰勒级数]{id="math.calculus.taylor-series"}（Taylor series），$a=0$时也叫:term[麦克劳林级数]{id="math.calculus.maclaurin-series"}（Maclaurin series）。
+设$f$在$a$附近任意阶:term[可导]{id="math.calculus.differentiable"}（differentiable），以$\frac{f^{(n)}(a)}{n!}$为系数的:term[幂级数]{id="math.calculus.power-series"}${\sum_{n=0}^\infty\frac{f^{(n)}(a)}{n!}(x-a)^n}$叫作$f$在$a$处的:term[泰勒级数]{id="math.calculus.taylor-series"}（Taylor series），$a=0$时也叫:term[麦克劳林级数]{id="math.calculus.maclaurin-series"}（Maclaurin series）。
 
 为什么这样定义：它的前$n+1$项之和正是$n$阶:term[泰勒多项式]{id="math.calculus.taylor-polynomial"}$T_n(x)$，泰勒级数就是把阶数越来越高的泰勒多项式排成一串。由:term[泰勒公式]{id="math.calculus.taylor-formula"}（Taylor's formula）$f(x)=T_n(x)+R_n(x)$，下面的定理随即可得。
 
 ::anchor{id="thm-taylor-series-sum"}
-**定理**　在给定的$x$处，$f$的泰勒级数收敛到$f(x)$，当且仅当:term[余项]{id="math.calculus.remainder"}（remainder）$R_n(x)=f(x)-T_n(x)$在$n\to\infty$时趋于$0$。
+**定理**　在给定的$x$处，$f$的泰勒级数收敛到$f(x)$，当且仅当:term[余项]{id="math.calculus.remainder"}（remainder）${R_n(x)=f(x)-T_n(x)}$在$n\to\infty$时趋于$0$。
 
 道理：泰勒级数前$n+1$项的和是$T_n(x)=f(x)-R_n(x)$，它趋于$f(x)$和$R_n(x)\to0$是一回事。
 
