@@ -78,6 +78,6 @@ $\vb r'=(x',y',z')$是一个固定的点，记$\vb R=\vb r-\vb r'$，$R=|\vb R|$
 ## 常见误区
 
 - 「$\lap f$就是$|\nabla f|^2$。」$\lap f=\divg(\nabla f)$是:term[二阶偏导数]{id="math.vector-calculus.second-partial-derivative"}之和，$|\nabla f|^2$是:term[一阶偏导数]{id="math.vector-calculus.partial-derivative"}的平方和。$f=x^2$时$\lap f=2$，而$|\nabla f|^2=4x^2$。
-- 「$\curl(\curl\vb F)$也恒为零。」它等于$\nabla(\divg\vb F)-\lap\vb F$（第 6 题），一般不为零；例如$\vb F=(y^2,0,0)$时$\curl(\curl\vb F)=(-2,0,0)$。
+- 「$\curl(\curl\vb F)$也恒为零。」它等于$\nabla(\divg\vb F)-\lap\vb F$（第 6 题），一般不为零；例如${\vb F=(y^2,0,0)}$时$\curl(\curl\vb F)=(-2,0,0)$。
 - 「:term[旋度]{id="math.vector-calculus.curl"}为零的场一定是:term[梯度场]{id="math.vector-calculus.gradient-field"}。」恒等式只说梯度场无旋，反过来要看区域；$\frac{(-y,x)}{x^2+y^2}$在原点以外就是反例。
 - 「$\curl(f\vb F)=f\,\curl\vb F+\vb F\times\nabla f$。」叉积的次序反了，差一个负号；$\nabla$先作用在$f$上，所以是$\nabla f\times\vb F$。

@@ -46,7 +46,7 @@ status: reviewed
 设$D$是平面上的有界区域，$f$在$D$上有定义。取一个包含$D$的闭矩形$R$，令$\tilde f$在$D$里等于$f$、在$D$外等于$0$，规定$\iint_Df\,\dd A=\iint_R\tilde f\,\dd A$，$D$叫作积分区域（region of integration）。
 
 ::anchor{id="thm-general-region"}
-**一般区域上化成:term[累次积分]{id="math.vector-calculus.iterated-integral"}**　设$D=\{(x,y):a\le x\le b,\ \varphi_1(x)\le y\le\varphi_2(x)\}$，$\varphi_1$、$\varphi_2$在$[a,b]$上:term[连续]{id="math.vector-calculus.continuous"}，$f$在$D$上连续，则$\iint_Df\,\dd A=\int_a^b\int_{\varphi_1(x)}^{\varphi_2(x)}f(x,y)\dd y\dd x$。$D=\{(x,y):c\le y\le d,\ \psi_1(y)\le x\le\psi_2(y)\}$时同样有$\iint_Df\,\dd A=\int_c^d\int_{\psi_1(y)}^{\psi_2(y)}f(x,y)\dd x\dd y$。
+**一般区域上化成:term[累次积分]{id="math.vector-calculus.iterated-integral"}**　设$D=\{(x,y):a\le x\le b,\ \varphi_1(x)\le y\le\varphi_2(x)\}$，$\varphi_1$、$\varphi_2$在$[a,b]$上:term[连续]{id="math.vector-calculus.continuous"}，$f$在$D$上连续，则$\iint_Df\,\dd A=\int_a^b\int_{\varphi_1(x)}^{\varphi_2(x)}f(x,y)\dd y\dd x$。${D=\{(x,y):c\le y\le d,\ \psi_1(y)\le x\le\psi_2(y)\}}$时同样有$\iint_Df\,\dd A=\int_c^d\int_{\psi_1(y)}^{\psi_2(y)}f(x,y)\dd x\dd y$。
 
 :::proof
 **证明思路**：对$\tilde f$用:term[富比尼定理]{id="math.vector-calculus.fubini-theorem"}。$\tilde f$在$D$的边界上可能不连续，但不连续的点只在两条边界曲线上，结论照样成立（这里不证）；固定$x$时，$\tilde f(x,y)$只在$\varphi_1(x)\le y\le\varphi_2(x)$上不为零，所以里层只需从$\varphi_1(x)$积到$\varphi_2(x)$。

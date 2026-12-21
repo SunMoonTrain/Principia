@@ -35,7 +35,7 @@
 - id: p3
   tier: medium
   statement: |
-    $A=(1,0,0)$，$B=(0,1,0)$，$C=(0,0,1)$，$\vb F=(z^2,\ x^2,\ y^2)$。求$\vb F$沿三角形边界$A\to B\to C\to A$的环量。
+    $A=(1,0,0)$，$B=(0,1,0)$，$C=(0,0,1)$，$\vb F=(z^2,\ x^2,\ y^2)$。求$\vb F$沿三角形边界${A\to B\to C\to A}$的环量。
   answer:
     type: number
     value: 1
@@ -94,7 +94,7 @@
     - |
       （1）两边都等于沿$C$的环量$\oint_C\vb A\cdot\dd\vb r$。
     - |
-      （2）把$S_2$的法向量反过来，和$S_1$拼成一张闭曲面$\Sigma$，法向量都朝外；$\divg\vb B=\divg(\curl\vb A)=0$（见[向量微分恒等式与拉普拉斯算子](lesson:math.vector-calculus.vector-identities#thm-two-zeros)）。
+      （2）把$S_2$的法向量反过来，和$S_1$拼成一张闭曲面$\Sigma$，法向量都朝外；${\divg\vb B=\divg(\curl\vb A)=0}$（见[向量微分恒等式与拉普拉斯算子](lesson:math.vector-calculus.vector-identities#thm-two-zeros)）。
     - |
       （3）（2）的论证只用到$\divg\vb B=0$：以线圈为边界的两张曲面拼成的闭曲面上，净通量为零。
   reference: |
@@ -118,7 +118,7 @@
     - |
       $\curl\vb F(\vb p)\ne\vb 0$时，$\vb n$和它同向时最大，最大值是$|\curl\vb F(\vb p)|$；$\curl\vb F(\vb p)=\vb 0$时各个方向都是零。
     - |
-      刚体转动时$\curl\vb v=2\boldsymbol\omega$（见[散度与旋度](lesson:math.vector-calculus.curl-divergence)例 2）。垂直于$\boldsymbol\omega$、半径为$\varepsilon$的小圆上，$\boldsymbol\omega\times\vb h$沿圆周，大小是$|\boldsymbol\omega|\varepsilon$。
+      刚体转动时$\curl\vb v=2\boldsymbol\omega$（见[散度与旋度](lesson:math.vector-calculus.curl-divergence)例 2）。垂直于$\boldsymbol\omega$、半径为$\varepsilon$的小圆上，${\boldsymbol\omega\times\vb h}$沿圆周，大小是$|\boldsymbol\omega|\varepsilon$。
   reference: |
     （1）由讲解，$c(\vb n)=(\curl\vb F)(\vb p)\cdot\vb n=|\curl\vb F(\vb p)|\cos\alpha$。$\curl\vb F(\vb p)\ne\vb 0$时，$\vb n=\frac{\curl\vb F(\vb p)}{|\curl\vb F(\vb p)|}$时最大，最大值是$|\curl\vb F(\vb p)|$；反方向时最小，是它的相反数。所以旋度的方向是「环量最大的那个平面」的法向，长度是那个最大值。
 

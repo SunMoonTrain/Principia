@@ -121,7 +121,7 @@
 - id: p8
   tier: thinking
   statement: |
-    $\vb F(x,y)=(x^2-y^2,\ 2xy)$的雅可比矩阵在每一点都是$\begin{pmatrix}p&-q\\q&p\end{pmatrix}$的形状。把$(x,y)$看成复数$z=x+iy$，$\vb F$就是$z\mapsto z^2$。这种形状的矩阵作用在$(h_1,h_2)$上，相当于把复数$h_1+ih_2$乘以哪个复数？一般的$\vb F=(u,v)$，雅可比矩阵要有这种形状，$u$、$v$的偏导数要满足什么条件？
+    $\vb F(x,y)=(x^2-y^2,\ 2xy)$的雅可比矩阵在每一点都是$\begin{pmatrix}p&-q\\q&p\end{pmatrix}$的形状。把$(x,y)$看成复数$z=x+iy$，$\vb F$就是$z\mapsto z^2$。这种形状的矩阵作用在$(h_1,h_2)$上，相当于把复数${h_1+ih_2}$乘以哪个复数？一般的$\vb F=(u,v)$，雅可比矩阵要有这种形状，$u$、$v$的偏导数要满足什么条件？
   hints:
     - |
       $(p+iq)(h_1+ih_2)=(ph_1-qh_2)+i(qh_1+ph_2)$，和$\begin{pmatrix}p&-q\\q&p\end{pmatrix}\begin{pmatrix}h_1\\h_2\end{pmatrix}$比一比。

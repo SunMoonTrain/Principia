@@ -22,7 +22,7 @@ status: reviewed
 先看三个平面上的:term[向量场]{id="math.vector-calculus.vector-field"}（vector field），把它们都当成水的速度场：$(x,y)$处处背离原点，像每一点都在往外冒水；$(-y,x)$绕原点转，哪里都不冒也不漏；$(y,0)$一层层水平地流，上面快、下面慢。怎样用一个数量出「往外冒」？看随水流动的一小块水的面积怎样变：往外冒的地方，这块水被撑大。
 
 ::anchor{id="def-divergence"}
-向量场$\vb F=(P,Q,R)$的各分量有:term[偏导数]{id="math.vector-calculus.partial-derivative"}（partial derivative）时，$\divg\vb F=\pdv Px+\pdv Qy+\pdv Rz$叫作$\vb F$的:term[散度]{id="math.vector-calculus.divergence"}（divergence）；平面上$\vb F=(P,Q)$时，$\divg\vb F=P_x+Q_y$。记号$\divg$把$\nabla=\bigl(\pdv{}x,\pdv{}y,\pdv{}z\bigr)$当成一个向量，和$\vb F$形式上作点积（dot product）。
+向量场$\vb F=(P,Q,R)$的各分量有:term[偏导数]{id="math.vector-calculus.partial-derivative"}（partial derivative）时，${\divg\vb F=\pdv Px+\pdv Qy+\pdv Rz}$叫作$\vb F$的:term[散度]{id="math.vector-calculus.divergence"}（divergence）；平面上$\vb F=(P,Q)$时，$\divg\vb F=P_x+Q_y$。记号$\divg$把$\nabla=\bigl(\pdv{}x,\pdv{}y,\pdv{}z\bigr)$当成一个向量，和$\vb F$形式上作点积（dot product）。
 
 为什么这样定义：取速度场里一个很小的矩形，四个顶点都随当地的流速移动。经过很短的时间$\Delta t$，沿$x$方向的边两端速度的$x$分量相差约$P_x\Delta x$，这条边被拉长到约$\Delta x(1+P_x\Delta t)$；沿$y$方向的边同样变成约$\Delta y(1+Q_y\Delta t)$。矩形还会歪成平行四边形，但它的面积到$\Delta t$的一次项只由这两项决定（第 5 题），所以面积的相对变化率$\frac1A\dv At$正是$P_x+Q_y$。空间里一小块的体积的相对变化率同样是$\divg\vb F$，所以散度是「源的强度」：正的地方往外冒，负的地方往里吸。
 

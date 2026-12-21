@@ -34,7 +34,7 @@ status: reviewed
 ### 球坐标
 
 ::anchor{id="def-spherical"}
-空间的点用$(r,\theta,\varphi)$表示：$x=r\sin\theta\cos\varphi$，$y=r\sin\theta\sin\varphi$，$z=r\cos\theta$，其中$r\ge0$是点到原点的距离，$0\le\theta\le\pi$是和$z$轴正方向的夹角，叫作极角（polar angle），$0\le\varphi<2\pi$是和:term[柱坐标]{id="math.vector-calculus.cylindrical-coordinates"}一样的方位角。$(r,\theta,\varphi)$叫作:term[球坐标]{id="math.vector-calculus.spherical-coordinates"}（spherical coordinates）。
+空间的点用$(r,\theta,\varphi)$表示：$x=r\sin\theta\cos\varphi$，$y=r\sin\theta\sin\varphi$，$z=r\cos\theta$，其中$r\ge0$是点到原点的距离，$0\le\theta\le\pi$是和$z$轴正方向的夹角，叫作极角（polar angle），${0\le\varphi<2\pi}$是和:term[柱坐标]{id="math.vector-calculus.cylindrical-coordinates"}一样的方位角。$(r,\theta,\varphi)$叫作:term[球坐标]{id="math.vector-calculus.spherical-coordinates"}（spherical coordinates）。
 
 为什么这样定义：$r=$常数是球面，$\theta=$常数是以原点为顶点的圆锥面，$\varphi=$常数是过$z$轴的半平面；点到$z$轴的距离$s=r\sin\theta$，所以$x=s\cos\varphi$这几个式子和柱坐标接得上。把地球放在原点，$\theta$相当于从北极量起的「余纬度」（colatitude），$\varphi$相当于经度。边界情况：数学书常把$\theta$、$\varphi$的意思对调，用到别的书时先看清定义；电磁学里$\varphi$要留给电势，方位角改写成$\psi$。
 
@@ -42,7 +42,7 @@ status: reviewed
 **球坐标下的:term[三重积分]{id="math.vector-calculus.triple-integral"}**　设立体$\Omega$在球坐标下由$(r,\theta,\varphi)$的一个区域$E$描述，$f$在$\Omega$上:term[连续]{id="math.vector-calculus.continuous"}，则$\iiint_\Omega f\,\dd V=\iiint_Ef(r\sin\theta\cos\varphi,r\sin\theta\sin\varphi,r\cos\theta)\,r^2\sin\theta\,\dd r\dd\theta\dd\varphi$。
 
 :::proof
-**证明思路**：$r$、$\theta$、$\varphi$各增加$\Delta r$、$\Delta\theta$、$\Delta\varphi$围成的小块近似一个长方体，三条棱分别是：沿半径$\Delta r$；沿经线（$\theta$变化）是半径$r$的圆弧，长$r\Delta\theta$；沿纬线（$\varphi$变化）是半径$s=r\sin\theta$的圆弧，长$r\sin\theta\,\Delta\varphi$。三条棱两两垂直，体积约$r^2\sin\theta\,\Delta r\Delta\theta\Delta\varphi$。严格的说明见[重积分的换元与雅可比行列式](lesson:math.vector-calculus.change-of-variables)。
+**证明思路**：$r$、$\theta$、$\varphi$各增加$\Delta r$、$\Delta\theta$、$\Delta\varphi$围成的小块近似一个长方体，三条棱分别是：沿半径$\Delta r$；沿经线（$\theta$变化）是半径$r$的圆弧，长$r\Delta\theta$；沿纬线（$\varphi$变化）是半径${s=r\sin\theta}$的圆弧，长$r\sin\theta\,\Delta\varphi$。三条棱两两垂直，体积约$r^2\sin\theta\,\Delta r\Delta\theta\Delta\varphi$。严格的说明见[重积分的换元与雅可比行列式](lesson:math.vector-calculus.change-of-variables)。
 :::
 
 为什么是$r^2\sin\theta$：离原点越远，同样的角度张开的小块越大，按$r^2$长；靠近$z$轴（$\theta$接近$0$或$\pi$）时纬线圆缩小，小块变薄，按$\sin\theta$变小。验算：半径$R$的球，$\int_0^{2\pi}\int_0^\pi\int_0^Rr^2\sin\theta\,\dd r\dd\theta\dd\varphi=2\pi\cdot2\cdot\frac{R^3}3=\frac43\pi R^3$。

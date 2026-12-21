@@ -126,7 +126,7 @@
     - |
       等值面上任取一条过$P$的可导曲线$\vb r(t)$，$F\bigl(\vb r(t)\bigr)=c$，求导看看。
     - |
-      $\nabla F(P)\cdot\vb r'(0)=0$：$\nabla F(P)$和等值面上过$P$的每条曲线的切向量都垂直。$F=z-f(x,y)$时，$\nabla F=(-f_x,-f_y,1)$。
+      $\nabla F(P)\cdot\vb r'(0)=0$：$\nabla F(P)$和等值面上过$P$的每条曲线的切向量都垂直。${F=z-f(x,y)}$时，$\nabla F=(-f_x,-f_y,1)$。
     - |
       $\nabla F(P)$垂直于等值面上过$P$的所有曲线的切向量，这些切向量组成切平面，所以它是法向量。$F=z-f$时，切平面$-f_x(x-a)-f_y(y-b)+(z-f(a,b))=0$，就是$z=f(a,b)+f_x(x-a)+f_y(y-b)$，和那一节的一样。
   reference: |

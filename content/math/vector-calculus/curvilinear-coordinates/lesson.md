@@ -20,7 +20,7 @@ status: reviewed
 ### 正交曲线坐标和单位向量
 
 ::anchor{id="def-orthogonal-coordinates"}
-:term[柱坐标]{id="math.vector-calculus.cylindrical-coordinates"}$(s,\varphi,z)$、:term[球坐标]{id="math.vector-calculus.spherical-coordinates"}$(r,\theta,\varphi)$里，让一个坐标稍稍增加、另两个不动，点就沿一个方向移动，每一点的这三个方向两两垂直；这样的坐标叫作正交曲线坐标（orthogonal curvilinear coordinates）。沿这三个方向的单位向量，柱坐标是$\uv s=(\cos\varphi,\sin\varphi,0)$、$\uv\varphi=(-\sin\varphi,\cos\varphi,0)$、$\uv z=(0,0,1)$，球坐标是$\uv r=(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta)$、$\uv\theta=(\cos\theta\cos\varphi,\cos\theta\sin\varphi,-\sin\theta)$和同样的$\uv\varphi$。按这个次序它们排成右手系：$\uv s\times\uv\varphi=\uv z$，$\uv r\times\uv\theta=\uv\varphi$。
+:term[柱坐标]{id="math.vector-calculus.cylindrical-coordinates"}$(s,\varphi,z)$、:term[球坐标]{id="math.vector-calculus.spherical-coordinates"}$(r,\theta,\varphi)$里，让一个坐标稍稍增加、另两个不动，点就沿一个方向移动，每一点的这三个方向两两垂直；这样的坐标叫作正交曲线坐标（orthogonal curvilinear coordinates）。沿这三个方向的单位向量，柱坐标是$\uv s=(\cos\varphi,\sin\varphi,0)$、$\uv\varphi=(-\sin\varphi,\cos\varphi,0)$、$\uv z=(0,0,1)$，球坐标是$\uv r=(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta)$、${\uv\theta=(\cos\theta\cos\varphi,\cos\theta\sin\varphi,-\sin\theta)}$和同样的$\uv\varphi$。按这个次序它们排成右手系：$\uv s\times\uv\varphi=\uv z$，$\uv r\times\uv\theta=\uv\varphi$。
 
 为什么这样定义：直角坐标的三个方向处处一样，这里的单位向量却随点转：$\uv r$在北极朝上，在赤道上朝外（几何图像右图是柱坐标的情形）。场写成$\vb F=F_r\uv r+F_\theta\uv\theta+F_\varphi\uv\varphi$，$F_r=\vb F\cdot\uv r$是沿当地径向的分量，球对称的场只剩这一个分量。边界情况：在$z$轴上（$s=0$，或$\theta=0$、$\pi$）$\uv\varphi$没有定义，原点处连$\uv r$也没有定义，那里要换回直角坐标看。
 
@@ -81,7 +81,7 @@ $$\curl\vb F=\Bigl[\frac1s\pdv{F_z}\varphi-\pdv{F_\varphi}z\Bigr]\uv s+\Bigl[\pd
 ### 拉普拉斯算子
 
 ::anchor{id="thm-curvilinear-laplacian"}
-把:term[梯度]{id="math.vector-calculus.gradient"}的公式代进:term[散度]{id="math.vector-calculus.divergence"}的公式（$F_i=\frac1{h_i}\pdv f{q_i}$），就得到:term[拉普拉斯算子]{id="math.vector-calculus.laplacian"}（Laplacian）$\lap f=\divg(\nabla f)$在正交曲线坐标下的式子：$\lap f=\frac1{h_1h_2h_3}\Bigl[\pdv{}{q_1}\Bigl(\frac{h_2h_3}{h_1}\pdv f{q_1}\Bigr)+\pdv{}{q_2}\Bigl(\frac{h_3h_1}{h_2}\pdv f{q_2}\Bigr)+\pdv{}{q_3}\Bigl(\frac{h_1h_2}{h_3}\pdv f{q_3}\Bigr)\Bigr]$。
+把:term[梯度]{id="math.vector-calculus.gradient"}的公式代进:term[散度]{id="math.vector-calculus.divergence"}的公式（$F_i=\frac1{h_i}\pdv f{q_i}$），就得到:term[拉普拉斯算子]{id="math.vector-calculus.laplacian"}（Laplacian）${\lap f=\divg(\nabla f)}$在正交曲线坐标下的式子：$\lap f=\frac1{h_1h_2h_3}\Bigl[\pdv{}{q_1}\Bigl(\frac{h_2h_3}{h_1}\pdv f{q_1}\Bigr)+\pdv{}{q_2}\Bigl(\frac{h_3h_1}{h_2}\pdv f{q_2}\Bigr)+\pdv{}{q_3}\Bigl(\frac{h_1h_2}{h_3}\pdv f{q_3}\Bigr)\Bigr]$。
 
 在:term[球坐标]{id="math.vector-calculus.spherical-coordinates"}、:term[柱坐标]{id="math.vector-calculus.cylindrical-coordinates"}里具体写出来是：
 

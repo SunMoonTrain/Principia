@@ -65,7 +65,7 @@ $\vb F=(x,y,z)$，$V$是半径为$a$、以原点为球心的球。分别算$\oin
 
 求$\vb F=(x^3,y^3,z^3)$穿过半径为$a$、以原点为球心的球面的:term[通量]{id="math.vector-calculus.flux"}（:term[外法向]{id="math.vector-calculus.outward-normal"}）。
 
-**为什么想到这么做**：直接在球面上积分要算$\sin\theta$、$\cos\varphi$的高次幂，麻烦；$\divg\vb F=3(x^2+y^2+z^2)$只和到原点的距离有关，用:term[散度定理]{id="math.vector-calculus.divergence-theorem"}化成体积分，再用:term[球坐标]{id="math.vector-calculus.spherical-coordinates"}（spherical coordinates）。
+**为什么想到这么做**：直接在球面上积分要算$\sin\theta$、$\cos\varphi$的高次幂，麻烦；${\divg\vb F=3(x^2+y^2+z^2)}$只和到原点的距离有关，用:term[散度定理]{id="math.vector-calculus.divergence-theorem"}化成体积分，再用:term[球坐标]{id="math.vector-calculus.spherical-coordinates"}（spherical coordinates）。
 
 **推导**：$\divg\vb F=3x^2+3y^2+3z^2=3r^2$。通量$=\iiint_V3r^2\,\dd V=\int_0^{2\pi}\int_0^\pi\int_0^a3r^2\cdot r^2\sin\theta\,\dd r\dd\theta\dd\varphi=4\pi\cdot\frac{3a^5}5=\frac{12\pi a^5}5$。
 

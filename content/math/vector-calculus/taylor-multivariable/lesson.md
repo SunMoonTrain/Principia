@@ -23,7 +23,7 @@ status: reviewed
 **二阶的:term[多元泰勒公式]{id="math.vector-calculus.taylor-formula"}（Taylor's formula）**　设$f$在$(a,b)$附近有:term[连续]{id="math.vector-calculus.continuous"}（continuous）的:term[二阶偏导数]{id="math.vector-calculus.second-partial-derivative"}（second-order partial derivative），则$f(a+h,b+k)=f(a,b)+f_xh+f_yk+\frac12\bigl(f_{xx}h^2+2f_{xy}hk+f_{yy}k^2\bigr)+r(h,k)$，其中各:term[偏导数]{id="math.vector-calculus.partial-derivative"}都在$(a,b)$处取值，并且$(h,k)\to(0,0)$时$\frac{r(h,k)}{h^2+k^2}\to0$。
 
 :::proof
-**证明思路**：把$f$限制在线段上，令$g(t)=f(a+th,b+tk)$。由:term[链式法则]{id="math.vector-calculus.chain-rule"}（chain rule），$g'(t)=f_xh+f_yk$，再用一次得$g''(t)=f_{xx}h^2+2f_{xy}hk+f_{yy}k^2$，偏导数在$(a+th,b+tk)$处取值，两个混合项由:term[施瓦茨定理]{id="math.vector-calculus.schwarz-theorem"}（Schwarz's theorem）合并成$2f_{xy}hk$。令$\varphi(t)=g(t)-g(0)-g'(0)t-\frac12g''(0)t^2$，$\varphi(0)=\varphi'(0)=0$，对$\varphi$、$\varphi'$各用一次微分中值定理（mean value theorem，见[微分中值定理](lesson:math.calculus.mean-value-theorem)），得$r=\varphi(1)=\varphi''(\theta)\theta_1$，$0<\theta<\theta_1<1$；而$\varphi''(\theta)=g''(\theta)-g''(0)$，二阶偏导数连续，它比$h^2+k^2$小得多。
+**证明思路**：把$f$限制在线段上，令$g(t)=f(a+th,b+tk)$。由:term[链式法则]{id="math.vector-calculus.chain-rule"}（chain rule），$g'(t)=f_xh+f_yk$，再用一次得$g''(t)=f_{xx}h^2+2f_{xy}hk+f_{yy}k^2$，偏导数在${(a+th,b+tk)}$处取值，两个混合项由:term[施瓦茨定理]{id="math.vector-calculus.schwarz-theorem"}（Schwarz's theorem）合并成$2f_{xy}hk$。令$\varphi(t)=g(t)-g(0)-g'(0)t-\frac12g''(0)t^2$，$\varphi(0)=\varphi'(0)=0$，对$\varphi$、$\varphi'$各用一次微分中值定理（mean value theorem，见[微分中值定理](lesson:math.calculus.mean-value-theorem)），得$r=\varphi(1)=\varphi''(\theta)\theta_1$，$0<\theta<\theta_1<1$；而$\varphi''(\theta)=g''(\theta)-g''(0)$，二阶偏导数连续，它比$h^2+k^2$小得多。
 :::
 
 为什么是这个样子：沿线段看，就是一元的泰勒公式$g(1)\approx g(0)+g'(0)+\frac12g''(0)$（见[泰勒公式](lesson:math.calculus.taylor-polynomial)）。一次项是:term[全微分]{id="math.vector-calculus.total-differential"}（total differential），二次项是$h$、$k$的二次式，三个系数是三个二阶偏导数。$n$元函数同样有$f(\vb a+\vb h)=f(\vb a)+\sum_i\pdv{f}{x_i}(\vb a)h_i+\frac12\sum_{i,j}\frac{\partial^2f}{\partial x_i\,\partial x_j}(\vb a)h_ih_j+r$，$\frac{r}{|\vb h|^2}\to0$。
@@ -93,7 +93,7 @@ sliders:
 
 **为什么想到这么做**：求出$(0,0)$处的函数值、两个:term[一阶偏导数]{id="math.vector-calculus.partial-derivative"}和三个:term[二阶偏导数]{id="math.vector-calculus.second-partial-derivative"}，代进:term[多元泰勒公式]{id="math.vector-calculus.taylor-formula"}。
 
-**推导**：$f=1$；$f_x=e^x\cos y=1$，$f_y=-e^x\sin y=0$；$f_{xx}=e^x\cos y=1$，$f_{xy}=-e^x\sin y=0$，$f_{yy}=-e^x\cos y=-1$。所以$f(x,y)\approx1+x+\frac12(x^2-y^2)$。代入得$1+0.1+\frac12(0.01-0.04)=1.085$，实际值$e^{0.1}\cos0.2\approx1.0831$，误差约$0.002$，比$x^2+y^2=0.05$小得多。
+**推导**：$f=1$；$f_x=e^x\cos y=1$，$f_y=-e^x\sin y=0$；$f_{xx}=e^x\cos y=1$，$f_{xy}=-e^x\sin y=0$，$f_{yy}=-e^x\cos y=-1$。所以$f(x,y)\approx1+x+\frac12(x^2-y^2)$。代入得$1+0.1+\frac12(0.01-0.04)=1.085$，实际值$e^{0.1}\cos0.2\approx1.0831$，误差约$0.002$，比${x^2+y^2=0.05}$小得多。
 
 ### 例 2　判断驻点附近的形状
 
