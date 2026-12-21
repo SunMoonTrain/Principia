@@ -20,7 +20,7 @@
 ### 批次 29：量子力学、热学统计力学、概率论和拓扑第二批、振动与波 `membrane-modes`
 
 - 2026-12-13 你定了范围：先数学。概率论剩下的 21 节、拓扑剩下的 13 节、振动与波 `membrane-modes`，共 35 节；量子力学、热学统计力学顺延到批次 30。
-- 2026-12-14 你批了三份决定稿（各条全照推荐）：`docs/decisions/batch-29-probability.md`、`batch-29-topology.md`、`batch-29-membrane-modes.md`。大纲改动已落盘（前置 16 处、goal 2 处，不新建小节）。安排见 plan.md「- 批次 29（」一项。正在分波写：23 节写完（`membrane-modes` 写完，振动与波 23 节全部写完），还剩概率论 8 节、拓扑 4 节；`surfaces` 写了初稿，停在要不要拆成两节上。
+- 2026-12-14 你批了三份决定稿（各条全照推荐）：`docs/decisions/batch-29-probability.md`、`batch-29-topology.md`、`batch-29-membrane-modes.md`。大纲改动已落盘（前置 16 处、goal 2 处，不新建小节）。安排见 plan.md「- 批次 29（」一项。正在分波写：25 节写完（`membrane-modes` 写完，振动与波 23 节全部写完），还剩概率论 8 节、拓扑 3 节。`surfaces` 拆成了两节（新建 `orientability`），这一批变成 36 节。
 - 下面这几条是起草以前留的，原来的决定稿（备份目录的 `b27/decisions-probability.md`、`b27/decisions-topology.md`）已经丢了，以仓库里重做的三份为准；「批次 29 的起草」那一段各条，重做的决定稿第 7 节逐条对照过。
 - 要重新调研的：概率论第 14–18 层另外 13 节；拓扑 `heine-borel` 等 6 节。拓扑 `fundamental-group` 起 4 节，等抽象代数 `groups` 写完再写；批次 28 大纲落盘时它的前置由 `groups` 换成 `homomorphisms`，那以后要等批次 28 的抽象代数审完、至少审到 `homomorphisms`（抽象代数决定稿第 13 条甲，见备份目录 `b28/decisions-abstract-algebra.md:152`、`:373`，`b28/decisions-scope.md:270`；plan.md:2890 只记了条号，没写换成什么）。
 - 各节要接住的交接，见下面「以后写到时做」。
