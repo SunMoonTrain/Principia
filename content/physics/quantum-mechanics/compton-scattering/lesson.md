@@ -31,7 +31,7 @@ X 射线、$\gamma$射线（gamma ray）被物质散射时，散射出来的射�
 ### 光子的动量
 
 ::anchor{id="thm-photon-momentum"}
-定理（:term[光子]{id="physics.quantum-mechanics.photon"}的动量，photon momentum）：真空中能量为$E$、波长为$\lambda$的光子，动量（momentum）沿传播方向，大小$p=\frac Ec=\frac h\lambda$；它的四维动量（four-momentum）$P_\gamma=\bigl(\frac Ec,\vb p\bigr)$满足$P_\gamma\cdot P_\gamma=0$。
+定理（:term[光子]{id="physics.quantum-mechanics.photon"}的动量，photon momentum）：真空中能量为$E$、波长为$\lambda$的光子，动量（momentum）沿传播方向，大小$p=\frac Ec=\frac h\lambda$；它的四维动量（four-momentum）${P_\gamma=\bigl(\frac Ec,\vb p\bigr)}$满足$P_\gamma\cdot P_\gamma=0$。
 
 证明思路：光子是无质量粒子（massless particle），由[四维速度与四维动量](lesson:physics.special-relativity.four-momentum#def-massless-particle)，$P_\gamma\cdot P_\gamma=0$，即$E=pc$，速度$\vb u=\frac{\vb pc^2}E$和动量同向；再由$E=h\nu$和$\lambda\nu=c$，$p=\frac{h\nu}c=\frac h\lambda$。下标$\gamma$表示光子，不是洛伦兹因子（Lorentz factor）。
 
@@ -77,7 +77,7 @@ $\lambda_{\mathrm C}=\frac h{m_{\mathrm e}c}=2.426\,310\,235\,38\times10^{-12}\,
 
 可见光看不出:term[康普顿散射]{id="physics.quantum-mechanics.compton-scattering"}：改变量至多$2\lambda_{\mathrm C}$，不到可见光波长（约$500\,\mathrm{nm}$）的十万分之一；况且可见光的光子只有几$\mathrm{eV}$，和电子受的束缚差不多，电子不能看成自由的。
 
-光子的能量远小于$m_{\mathrm e}c^2$时，自由电子的散射回到汤姆孙散射。[拉莫尔公式](lesson:physics.electromagnetism.larmor-formula)第 5 题算过它的[散射截面](lesson:physics.quantum-mechanics.cross-sections)（scattering cross section）$\frac{8\pi}3r_{\mathrm e}^2$，$r_{\mathrm e}=\frac{e^2}{4\pi\varepsilon_0m_{\mathrm e}c^2}\approx2.818\times10^{-15}\,\mathrm m$时约为$6.65\times10^{-29}\,\mathrm{m^2}$（那道题取$2.82\times10^{-15}\,\mathrm m$，得$6.66\times10^{-29}\,\mathrm{m^2}$）。
+光子的能量远小于$m_{\mathrm e}c^2$时，自由电子的散射回到汤姆孙散射。[拉莫尔公式](lesson:physics.electromagnetism.larmor-formula)第 5 题算过它的[散射截面](lesson:physics.quantum-mechanics.cross-sections)（scattering cross section）$\frac{8\pi}3r_{\mathrm e}^2$，$r_{\mathrm e}=\frac{e^2}{4\pi\varepsilon_0m_{\mathrm e}c^2}\approx2.818\times10^{-15}\,\mathrm m$时约为${6.65\times10^{-29}\,\mathrm{m^2}}$（那道题取$2.82\times10^{-15}\,\mathrm m$，得$6.66\times10^{-29}\,\mathrm{m^2}$）。
 
 ## 几何图像
 

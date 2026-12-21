@@ -96,7 +96,7 @@
   statement: |
     电子从静止经电势差$\Delta\varphi$加速，电势差很高时，要按狭义相对论求它的动量。
 
-    （1）用[四维速度与四维动量](lesson:physics.special-relativity.four-momentum#thm-energy-momentum)里的能量-动量关系（energy–momentum relation）$E^2=p^2c^2+m_{\mathrm e}^2c^4$证明，电子的德布罗意波长是
+    （1）用[四维速度与四维动量](lesson:physics.special-relativity.four-momentum#thm-energy-momentum)里的能量-动量关系（energy–momentum relation）${E^2=p^2c^2+m_{\mathrm e}^2c^4}$证明，电子的德布罗意波长是
 
     $$
     \lambda=\frac h{\sqrt{2m_{\mathrm e}e\Delta\varphi\,\bigl(1+\frac{e\Delta\varphi}{2m_{\mathrm e}c^2}\bigr)}}.

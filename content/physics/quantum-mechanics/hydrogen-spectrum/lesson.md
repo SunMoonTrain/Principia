@@ -36,7 +36,7 @@ status: reviewed
 为什么这样定义：取$n_1=2$就是巴耳末公式；换别的$n_1$，它预言了新的谱线，后来真在紫外、红外找到了。边界情况：有两个以上电子的原子，谱线没有这么整齐。课本把$R_{\mathrm H}$也写成$R_\infty$；本领域的$R_\infty$指原子核（nucleus）不动时的理论值，见[原子光谱与玻尔模型](lesson:physics.quantum-mechanics.bohr-model)。
 
 ::anchor{id="def-spectral-series"}
-$n_1$相同、$n_2$依次取$n_1+1$、$n_1+2$……的一组谱线叫作一个:term[谱线系]{id="physics.quantum-mechanics.spectral-series"}（spectral series），也叫线系：$n_1=1$的是莱曼系（Lyman series），在紫外；$n_1=2$的是巴耳末系（Balmer series），可见光的四条都在其中；$n_1=3$的是帕邢系（Paschen series），在红外。$n_2\to\infty$时波长趋于$\frac{n_1^2}{R_{\mathrm H}}$，这叫作这个谱线系的线系限（series limit）。
+$n_1$相同、$n_2$依次取$n_1+1$、$n_1+2$……的一组谱线叫作一个:term[谱线系]{id="physics.quantum-mechanics.spectral-series"}（spectral series），也叫线系：$n_1=1$的是莱曼系（Lyman series），在紫外；$n_1=2$的是巴耳末系（Balmer series），可见光的四条都在其中；$n_1=3$的是帕邢系（Paschen series），在红外。${n_2\to\infty}$时波长趋于$\frac{n_1^2}{R_{\mathrm H}}$，这叫作这个谱线系的线系限（series limit）。
 
 为什么这样定义：同一系的谱线最有规律，$n_2$越大，波长越短、越挤，挤向线系限（几何图像）。边界情况：线系限本身不是一条谱线。
 
