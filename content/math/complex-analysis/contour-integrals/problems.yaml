@@ -106,7 +106,9 @@
   reference: |
     由$\oint_{C_r}\frac{\dd z}{z-a}=2\pi i$，
 
-    $$\oint_{C_r}\frac{f(z)}{z-a}\,\dd z-2\pi if(a)=\oint_{C_r}\frac{f(z)-f(a)}{z-a}\,\dd z.$$
+    $$
+    \oint_{C_r}\frac{f(z)}{z-a}\,\dd z-2\pi if(a)=\oint_{C_r}\frac{f(z)-f(a)}{z-a}\,\dd z.
+    $$
 
     任给$\varepsilon>0$，由连续性，$r$足够小时$C_r$上处处$|f(z)-f(a)|<\varepsilon$，被积函数的模小于$\frac\varepsilon r$。$C_r$长$2\pi r$，由 ML 不等式，上式右边的模不超过$2\pi\varepsilon$。$\varepsilon$可以任意小，所以极限是$2\pi if(a)$。以后证明柯西积分公式时要用这一步。
 

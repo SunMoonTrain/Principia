@@ -114,7 +114,9 @@
   reference: |
     $e^z$是整函数，由柯西积分定理，$\oint_{|z|=1}e^z\,\dd z=0$。取$z=e^{i\theta}$，$0\le\theta\le2\pi$，积分变成$i\int_0^{2\pi}e^{\cos\theta}e^{i(\theta+\sin\theta)}\,\dd\theta$，所以
 
-    $$\int_0^{2\pi}e^{\cos\theta}\cos(\theta+\sin\theta)\,\dd\theta=0,\qquad\int_0^{2\pi}e^{\cos\theta}\sin(\theta+\sin\theta)\,\dd\theta=0.$$
+    $$
+    \int_0^{2\pi}e^{\cos\theta}\cos(\theta+\sin\theta)\,\dd\theta=0,\qquad\int_0^{2\pi}e^{\cos\theta}\sin(\theta+\sin\theta)\,\dd\theta=0.
+    $$
 
     直接对实变量$\theta$积分，很难看出结果是$0$。
 
