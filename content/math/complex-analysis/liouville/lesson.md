@@ -42,12 +42,12 @@ $\sin x$在:term[实轴]{id="math.complex-analysis.real-axis"}（real axis）上
 ### 代数基本定理
 
 ::anchor{id="thm-fundamental-algebra"}
-**定理（:term[代数基本定理]{id="math.complex-analysis.fundamental-theorem-of-algebra"}，fundamental theorem of algebra）**　设$p(z)=a_nz^n+\dots+a_1z+a_0$是复系数多项式，$n\ge1$，$a_n\ne0$。则$p$在:term[复数]{id="math.complex-analysis.complex-number"}（complex number）里至少有一个根。
+**定理（:term[代数基本定理]{id="math.complex-analysis.fundamental-theorem-of-algebra"}，fundamental theorem of algebra）**　设${p(z)=a_nz^n+\dots+a_1z+a_0}$是复系数多项式，$n\ge1$，$a_n\ne0$。则$p$在:term[复数]{id="math.complex-analysis.complex-number"}（complex number）里至少有一个根。
 
 :::proof
 **证明**：记$A=|a_0|+\dots+|a_{n-1}|$，$\rho=\max\bigl\{1,\frac{2A}{|a_n|}\bigr\}$。$|z|\ge\rho$时，$k<n$的项满足$|a_kz^k|\le|a_k||z|^{n-1}$，所以$|p(z)|\ge|a_n||z|^n-A|z|^{n-1}\ge\frac{|a_n|}2|z|^n\ge\frac{|a_n|}2$。假如$p$没有根，$g=\frac1p$是:term[整函数]{id="math.complex-analysis.entire-function"}，$|z|\ge\rho$时$|g|\le\frac2{|a_n|}$。$|z|<\rho$时，对圆周$|\zeta|=2\rho$用:term[柯西积分公式]{id="math.complex-analysis.cauchy-integral-formula"}（Cauchy's integral formula），圆周上$|\zeta-z|>\rho$，由:term[ML 不等式]{id="math.complex-analysis.ml-inequality"}，$|g(z)|\le\frac1{2\pi}\cdot\frac2{|a_n|\rho}\cdot4\pi\rho=\frac4{|a_n|}$。
 
-于是$g$是有界的整函数，由:term[刘维尔定理]{id="math.complex-analysis.liouville-theorem"}是常数，$p=\frac1g$也是常数，和$|z|\ge\rho$时$|p(z)|\ge\frac{|a_n|}2|z|^n$无界矛盾。所以$p$有根。
+于是$g$是有界的整函数，由:term[刘维尔定理]{id="math.complex-analysis.liouville-theorem"}是常数，$p=\frac1g$也是常数，和$|z|\ge\rho$时${|p(z)|\ge\frac{|a_n|}2|z|^n}$无界矛盾。所以$p$有根。
 :::
 
 为什么有用：设$z_1$是根，由$z^k-z_1^k=(z-z_1)(z^{k-1}+z^{k-2}z_1+\dots+z_1^{k-1})$，$p(z)-p(z_1)$能提出因子$z-z_1$，即$p(z)=(z-z_1)q(z)$，$q$是$n-1$次多项式；一次次做下去，$p(z)=a_n(z-z_1)(z-z_2)\cdots(z-z_n)$，$p$在复数里恰好有$n$个根（重根按重数计）。单变量微积分[有理函数的积分](lesson:math.calculus.partial-fractions)一节说「这里不证」的，就是这件事，复数里不必再扩充数系。边界情况：系数是实数时$\overline{p(z)}=p(\bar z)$，不是实数的根成对出现，互为:term[共轭复数]{id="math.complex-analysis.conjugate"}（complex conjugate），实系数多项式因此能分解成实系数的一次、二次因式的乘积（例 2）。

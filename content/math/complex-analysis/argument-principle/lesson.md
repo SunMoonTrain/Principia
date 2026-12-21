@@ -66,7 +66,7 @@ $z=e^{it}$从$t=0$走到$2\pi$时，$z^2=e^{2it}$绕原点两圈，它的:term[�
 为什么这样定义：辐角只确定到$2\pi$的整数倍，要说转了多少，得挑出随$t$连续变化的一个；[复对数与幂函数](lesson:math.complex-analysis.complex-logarithm)一节第 7 题沿单位圆连续地取的辐角就是$\theta(t)=t$。边界情况：$\theta+2\pi$也是连续辐角，下面的定理说明只能差这样的常数。
 
 ::anchor{id="thm-continuous-arg"}
-**定理**　设$w(t)$在$[\alpha,\beta]$上连续、处处不为$0$，$[\alpha,\beta]$能分成有限段，在每一段上$w'$连续；令$L(t)=\int_\alpha^t\frac{w'(s)}{w(s)}\,\dd s$。（1）设$\theta_0$是$w(\alpha)$的一个辐角，则$w(t)=w(\alpha)e^{L(t)}$，$\theta_0+\Im L(t)$是$w$的一个连续辐角。（2）$w$的两个连续辐角只差一个常数，所以连续辐角的增量$\theta(\beta)-\theta(\alpha)$总是$\Im L(\beta)$。（3）$w(\beta)=w(\alpha)$时，$L(\beta)$是$2\pi i$的整数倍，这个增量是$2\pi$的整数倍。
+**定理**　设$w(t)$在$[\alpha,\beta]$上连续、处处不为$0$，$[\alpha,\beta]$能分成有限段，在每一段上$w'$连续；令$L(t)=\int_\alpha^t\frac{w'(s)}{w(s)}\,\dd s$。（1）设$\theta_0$是$w(\alpha)$的一个辐角，则$w(t)=w(\alpha)e^{L(t)}$，${\theta_0+\Im L(t)}$是$w$的一个连续辐角。（2）$w$的两个连续辐角只差一个常数，所以连续辐角的增量$\theta(\beta)-\theta(\alpha)$总是$\Im L(\beta)$。（3）$w(\beta)=w(\alpha)$时，$L(\beta)$是$2\pi i$的整数倍，这个增量是$2\pi$的整数倍。
 
 :::proof
 **证明**：（1）令$h=we^{-L}$。在每一段上，对:term[实部]{id="math.complex-analysis.real-part"}、:term[虚部]{id="math.complex-analysis.imaginary-part"}分别用微积分基本定理（fundamental theorem of calculus），$L'=\frac{w'}w$，再由沿曲线的[求导法则](lesson:math.complex-analysis.complex-derivative#thm-derivative-rules)，$h'=w'e^{-L}-wL'e^{-L}=0$；由中值定理（mean value theorem）的[推论](lesson:math.calculus.mean-value-theorem#thm-zero-derivative)，$h$的实部、虚部在每一段上是常数，各段接起来，$h(t)=h(\alpha)=w(\alpha)$。写$w(\alpha)=|w(\alpha)|e^{i\theta_0}$，取:term[模]{id="math.complex-analysis.modulus"}（modulus）得$|w(t)|=|w(\alpha)|e^{\Re L(t)}$，所以$w(t)=|w(t)|e^{i(\theta_0+\Im L(t))}$，而$\theta_0+\Im L(t)$连续。

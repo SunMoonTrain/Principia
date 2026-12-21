@@ -13,7 +13,7 @@ status: reviewed
 
 ## 这一节要回答的问题
 
-[三角函数的积分](lesson:math.calculus.trig-integrals)一节第 6 题用万能代换（universal substitution）求$\int_0^{2\pi}\frac{\dd x}{2+\cos x}$：$t=\tan\frac x2$在$x=\pi$处从$+\infty$跳到$-\infty$，直接把上下限换成$t=0$、$t=0$会得到$0$，正好漏掉了这一跳。$\int_{-\infty}^{+\infty}\frac{\dd x}{(x^2+1)^2}$也要先费一番功夫求出原函数。能不能不求原函数，把这样的实积分变成闭曲线（closed curve）上的积分，交给:term[留数定理]{id="math.complex-analysis.residue-theorem"}（residue theorem）去算？
+[三角函数的积分](lesson:math.calculus.trig-integrals)一节第 6 题用万能代换（universal substitution）求$\int_0^{2\pi}\frac{\dd x}{2+\cos x}$：${t=\tan\frac x2}$在$x=\pi$处从$+\infty$跳到$-\infty$，直接把上下限换成$t=0$、$t=0$会得到$0$，正好漏掉了这一跳。$\int_{-\infty}^{+\infty}\frac{\dd x}{(x^2+1)^2}$也要先费一番功夫求出原函数。能不能不求原函数，把这样的实积分变成闭曲线（closed curve）上的积分，交给:term[留数定理]{id="math.complex-analysis.residue-theorem"}（residue theorem）去算？
 
 ## 讲解
 
@@ -118,7 +118,7 @@ $$
 \int_{-\rho}^{\rho}\frac{e^{ix}}{x^2+1}\,\dd x+\int_{C_\rho}\frac{e^{iz}}{z^2+1}\,\dd z=2\pi i\cdot\frac1{2ie}=\frac\pi e.
 $$
 
-在$C_\rho$上$|e^{iz}|\le1$，$|z^2+1|\ge\rho^2-1$，由 ML 不等式，第二个积分的:term[模]{id="math.complex-analysis.modulus"}不超过$\frac{\pi\rho}{\rho^2-1}\to0$，这正是[复积分](lesson:math.complex-analysis.contour-integrals)一节第 5 题。左边第一个积分是:term[复值函数]{id="math.complex-analysis.complex-valued-function"}（complex-valued function）的积分，按[定义](lesson:math.complex-analysis.complex-exponential#def-complex-valued-function)，它的实部、:term[虚部]{id="math.complex-analysis.imaginary-part"}（imaginary part）分别是$\int_{-\rho}^{\rho}\frac{\cos x}{x^2+1}\,\dd x$和$\int_{-\rho}^{\rho}\frac{\sin x}{x^2+1}\,\dd x$。取实部，令$\rho\to+\infty$（积分收敛，同讲解里定理的证明），
+在$C_\rho$上$|e^{iz}|\le1$，$|z^2+1|\ge\rho^2-1$，由 ML 不等式，第二个积分的:term[模]{id="math.complex-analysis.modulus"}不超过$\frac{\pi\rho}{\rho^2-1}\to0$，这正是[复积分](lesson:math.complex-analysis.contour-integrals)一节第 5 题。左边第一个积分是:term[复值函数]{id="math.complex-analysis.complex-valued-function"}（complex-valued function）的积分，按[定义](lesson:math.complex-analysis.complex-exponential#def-complex-valued-function)，它的实部、:term[虚部]{id="math.complex-analysis.imaginary-part"}（imaginary part）分别是$\int_{-\rho}^{\rho}\frac{\cos x}{x^2+1}\,\dd x$和$\int_{-\rho}^{\rho}\frac{\sin x}{x^2+1}\,\dd x$。取实部，令${\rho\to+\infty}$（积分收敛，同讲解里定理的证明），
 
 $$
 \int_{-\infty}^{+\infty}\frac{\cos x}{x^2+1}\,\dd x=\frac\pi e.

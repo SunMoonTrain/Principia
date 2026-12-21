@@ -34,7 +34,7 @@ status: reviewed
 ### 复平面与模
 
 ::anchor{id="def-complex-plane"}
-把:term[复数]{id="math.complex-analysis.complex-number"}$a+bi$画成平面上的点$(a,b)$，这样表示复数的平面叫作:term[复平面]{id="math.complex-analysis.complex-plane"}（complex plane），横轴叫作:term[实轴]{id="math.complex-analysis.real-axis"}（real axis），纵轴叫作:term[虚轴]{id="math.complex-analysis.imaginary-axis"}（imaginary axis）。$z$到原点的距离$|z|=\sqrt{a^2+b^2}$叫作$z$的:term[模]{id="math.complex-analysis.modulus"}（modulus）。
+把:term[复数]{id="math.complex-analysis.complex-number"}$a+bi$画成平面上的点$(a,b)$，这样表示复数的平面叫作:term[复平面]{id="math.complex-analysis.complex-plane"}（complex plane），横轴叫作:term[实轴]{id="math.complex-analysis.real-axis"}（real axis），纵轴叫作:term[虚轴]{id="math.complex-analysis.imaginary-axis"}（imaginary axis）。$z$到原点的距离${|z|=\sqrt{a^2+b^2}}$叫作$z$的:term[模]{id="math.complex-analysis.modulus"}（modulus）。
 
 为什么这样定义：复数由两个实数决定，正好对应一个点，也对应从原点指向这个点的向量；复数相加就是向量按平行四边形法则相加，$|z-w|$就是两点间的距离。:term[共轭]{id="math.complex-analysis.conjugate"}是关于实轴的反射。由$|z|^2=z\bar z$得$|zw|^2=zw\,\overline{zw}=z\bar z\cdot w\bar w$，所以$|zw|=|z||w|$。边界情况：$|z|=0$只在$z=0$时成立；模为$1$的复数组成以原点为圆心的单位圆。
 

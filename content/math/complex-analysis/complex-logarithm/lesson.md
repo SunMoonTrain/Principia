@@ -57,7 +57,7 @@ $$
 \frac{F(z)-F(z_0)}{z-z_0}=\frac{w-w_0}{e^w-e^{w_0}}.
 $$
 
-$z\to z_0$时，由$F$连续，$w\to w_0$；$e^w$在$w_0$处的:term[复导数]{id="math.complex-analysis.complex-derivative"}（complex derivative）是$e^{w_0}\ne0$（见[$e^z$全纯](lesson:math.complex-analysis.holomorphic#thm-exp-holomorphic)），所以右边趋于$\frac1{e^{w_0}}$，即$\frac1{z_0}$。
+$z\to z_0$时，由$F$连续，$w\to w_0$；$e^w$在$w_0$处的:term[复导数]{id="math.complex-analysis.complex-derivative"}（complex derivative）是${e^{w_0}\ne0}$（见[$e^z$全纯](lesson:math.complex-analysis.holomorphic#thm-exp-holomorphic)），所以右边趋于$\frac1{e^{w_0}}$，即$\frac1{z_0}$。
 :::
 
 为什么有用：这和实数里的反函数的求导法则（inverse function rule）是同一个道理，只是要先有连续的分支，「$w\to w_0$」才说得通。于是在$D$里，$\Log z$是一个导数为$\frac1z$的全纯函数；在去掉原点的整个平面上，由上面的边界情况，$\log z$连一个分支都没有。边界情况：$\Log$在:term[负实轴]{id="math.complex-analysis.real-axis"}上不连续，更谈不上可导，尽管$\frac1z$在那里好好的。

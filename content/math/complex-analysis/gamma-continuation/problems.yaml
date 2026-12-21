@@ -59,7 +59,7 @@
     - |
       这是$e^x$的泰勒级数（Taylor series）$\sum_{k\ge0}\frac{x^k}{k!}$在$x=-1$处的部分和（partial sum），$N\to\infty$时趋于$e^{-1}\approx0.3679$。
   solution: |
-    非正整数里模小于$N+\frac12$的是$0,-1,\dots,-N$，圆周上没有极点；$\Gamma$在开集$|z|<N+1$上除这$N+1$个点外全纯。由留数定理和讲解里留数的公式，$I_N=\sum_{k=0}^N\frac{(-1)^k}{k!}$。这是$e^x=\sum_{k\ge0}\frac{x^k}{k!}$在$x=-1$处的部分和，所以$\lim_{N\to\infty}I_N=e^{-1}$，填 `exp(-1)`。
+    非正整数里模小于$N+\frac12$的是$0,-1,\dots,-N$，圆周上没有极点；$\Gamma$在开集${|z|<N+1}$上除这$N+1$个点外全纯。由留数定理和讲解里留数的公式，$I_N=\sum_{k=0}^N\frac{(-1)^k}{k!}$。这是$e^x=\sum_{k\ge0}\frac{x^k}{k!}$在$x=-1$处的部分和，所以$\lim_{N\to\infty}I_N=e^{-1}$，填 `exp(-1)`。
 
 - id: p4
   tier: medium
@@ -153,9 +153,9 @@
 
       （2）能。$1+\frac1{100k}$（$k=1,2,\dots$）收敛到$1\in D$，由唯一性定理，$f=\Gamma$在$D$上处处成立，连递推公式都用不着。
 
-      （3）第一问能：$0<x<1$时$f(x)=\frac{f(x+1)}x$，而$f(x+1)=\Gamma(x+1)$，所以$f(x)=\Gamma(x)$；$x>2$时$f(x)=(x-1)f(x-1)$，一步步降到$[1,2)$，同样等于$\Gamma(x)$。第二问不能：取$\varphi$（$u>0$时$e^{-1/u}$，$u\le0$时$0$），令$\psi(s)=\varphi\bigl(s-\frac1{100}\bigr)\varphi(1-s)$（$0\le s<1$），再按周期$1$延拓成$P(x)$。
+      （3）第一问能：$0<x<1$时$f(x)=\frac{f(x+1)}x$，而$f(x+1)=\Gamma(x+1)$，所以$f(x)=\Gamma(x)$；$x>2$时$f(x)=(x-1)f(x-1)$，一步步降到$[1,2)$，同样等于$\Gamma(x)$。第二问不能：取$\varphi$（$u>0$时$e^{-1/u}$，$u\le0$时$0$），令${\psi(s)=\varphi\bigl(s-\frac1{100}\bigr)\varphi(1-s)}$（$0\le s<1$），再按周期$1$延拓成$P(x)$。
 
-      $P$无穷次可导，$P\ge0$，在每个$\bigl[k,k+\frac1{100}\bigr]$上为$0$，在$\bigl(\frac1{100},1\bigr)$上为正。$f=\Gamma\cdot(1+P)$满足$f(x+1)=xf(x)$，在$\bigl[1,1+\frac1{100}\bigr]$上等于$\Gamma$，却不是$\Gamma$。全纯函数在一小段上的值就决定了整个区域上的值，靠的是唯一性定理，不靠递推；无穷次可导的函数在一段上的值管不到别处，只能靠递推公式把一整个周期$[1,2]$搬过去。
+      $P$无穷次可导，$P\ge0$，在每个$\bigl[k,k+\frac1{100}\bigr]$上为$0$，在$\bigl(\frac1{100},1\bigr)$上为正。${f=\Gamma\cdot(1+P)}$满足$f(x+1)=xf(x)$，在$\bigl[1,1+\frac1{100}\bigr]$上等于$\Gamma$，却不是$\Gamma$。全纯函数在一小段上的值就决定了整个区域上的值，靠的是唯一性定理，不靠递推；无穷次可导的函数在一段上的值管不到别处，只能靠递推公式把一整个周期$[1,2]$搬过去。
   reference: |
     （1）不能：$\Gamma(z)+\sin\pi z$在正整数处和$\Gamma$相等。正整数趋于无穷，不收敛到$D$中的点，唯一性定理的条件不满足。
 

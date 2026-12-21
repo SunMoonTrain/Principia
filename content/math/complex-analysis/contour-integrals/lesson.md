@@ -19,7 +19,7 @@ status: reviewed
 
 ### 曲线的复数写法
 
-平面上的曲线$C$写成$z(t)=x(t)+iy(t)$，$a\le t\le b$，是实变量的:term[复值函数]{id="math.complex-analysis.complex-valued-function"}（complex-valued function）。$z'(t)=x'(t)+iy'(t)$连续并且处处不为$0$时，$C$是光滑曲线（smooth curve），$z'(t)$就是切向量（tangent vector）；几段光滑曲线首尾相接，叫作分段光滑（piecewise smooth）。$C$的方向是从起点$z(a)$走到终点$z(b)$，反方向走的同一条曲线记作$-C$；$z(a)=z(b)$时$C$是闭曲线（closed curve）。
+平面上的曲线$C$写成$z(t)=x(t)+iy(t)$，$a\le t\le b$，是实变量的:term[复值函数]{id="math.complex-analysis.complex-valued-function"}（complex-valued function）。$z'(t)=x'(t)+iy'(t)$连续并且处处不为$0$时，$C$是光滑曲线（smooth curve），$z'(t)$就是切向量（tangent vector）；几段光滑曲线首尾相接，叫作分段光滑（piecewise smooth）。$C$的方向是从起点$z(a)$走到终点$z(b)$，反方向走的同一条曲线记作$-C$；${z(a)=z(b)}$时$C$是闭曲线（closed curve）。
 
 最常用的两条：圆周$|z-z_0|=r$逆时针走一圈写成$z(t)=z_0+re^{it}$，$0\le t\le2\pi$，$z'(t)=ire^{it}$；从$z_1$到$z_2$的线段写成$z(t)=z_1+t(z_2-z_1)$，$0\le t\le1$。
 

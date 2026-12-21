@@ -38,7 +38,10 @@ $$
 对每个括号用刚才的估计（$m$取$n-k$），第$k$项的模不超过$\frac1{\delta^{k+1}}\cdot\frac{(n-k)2^{n-k}}{\delta^{n-k+1}}|h|$，也就不超过$\frac{n2^n}{\delta^{n+2}}|h|$，所以右边的模不超过$\frac{n^22^n}{\delta^{n+2}}|h|$，记作$K|h|$，$K$和$\zeta$无关。$\varphi(a+re^{it})$是$[0,2\pi]$上的连续函数，有界，设$|\varphi|\le M$。由:term[ML 不等式]{id="math.complex-analysis.ml-inequality"}（ML inequality），
 
 $$
-\Bigl|\frac{F_n(z+h)-F_n(z)}h-nF_{n+1}(z)\Bigr|=\Bigl|\oint_{C_r}\varphi(\zeta)\Bigl[\frac1h\Bigl(\frac1{B^n}-\frac1{A^n}\Bigr)-\frac n{A^{n+1}}\Bigr]\dd\zeta\Bigr|\le MK|h|\cdot2\pi r,
+\begin{aligned}
+\Bigl|\frac{F_n(z+h)-F_n(z)}h-nF_{n+1}(z)\Bigr|&=\Bigl|\oint_{C_r}\varphi(\zeta)\Bigl[\frac1h\Bigl(\frac1{B^n}-\frac1{A^n}\Bigr)-\frac n{A^{n+1}}\Bigr]\dd\zeta\Bigr|\\
+&\le MK|h|\cdot2\pi r,
+\end{aligned}
 $$
 
 $h\to0$时趋于$0$，所以$F_n'(z)=nF_{n+1}(z)$。
@@ -51,7 +54,7 @@ $h\to0$时趋于$0$，所以$F_n'(z)=nF_{n+1}(z)$。
 ### 高阶导数公式
 
 ::anchor{id="thm-higher-derivatives"}
-**定理（:term[高阶导数公式]{id="math.complex-analysis.higher-derivative-formula"}）**　设$f$在以$a$为圆心、半径为$R$的:term[开圆盘]{id="math.complex-analysis.open-disc"}$\Delta$上:term[全纯]{id="math.complex-analysis.holomorphic-function"}，$0<r<R$，$C_r$是圆周$|\zeta-a|=r$，取逆时针方向。则$f$在$\Delta$上无穷次:term[复可导]{id="math.complex-analysis.complex-derivative"}，并且对满足$|z-a|<r$的$z$和每个正整数$n$，$f^{(n)}(z)=\frac{n!}{2\pi i}\oint_{C_r}\frac{f(\zeta)}{(\zeta-z)^{n+1}}\,\dd\zeta$。
+**定理（:term[高阶导数公式]{id="math.complex-analysis.higher-derivative-formula"}）**　设$f$在以$a$为圆心、半径为$R$的:term[开圆盘]{id="math.complex-analysis.open-disc"}$\Delta$上:term[全纯]{id="math.complex-analysis.holomorphic-function"}，$0<r<R$，$C_r$是圆周$|\zeta-a|=r$，取逆时针方向。则$f$在$\Delta$上无穷次:term[复可导]{id="math.complex-analysis.complex-derivative"}，并且对满足${|z-a|<r}$的$z$和每个正整数$n$，$f^{(n)}(z)=\frac{n!}{2\pi i}\oint_{C_r}\frac{f(\zeta)}{(\zeta-z)^{n+1}}\,\dd\zeta$。
 
 :::proof
 **证明**：由:term[柯西积分公式]{id="math.complex-analysis.cauchy-integral-formula"}（Cauchy's integral formula），$|z-a|<r$时$f(z)=\frac1{2\pi i}F_1(z)$，这里$\varphi$取$f$在$C_r$上的值。由上面的定理，$F_1'=F_2$，$F_2'=2F_3$，……，一步步得$F_1^{(n)}=n!\,F_{n+1}$，所以在$|z-a|<r$里$f$无穷次复可导，$f^{(n)}=\frac{n!}{2\pi i}F_{n+1}$。$\Delta$里每一点$z$都满足$|z-a|<R$，取$r$在$|z-a|$和$R$之间，$z$就在$C_r$里面，所以$f$在整个$\Delta$上无穷次复可导。

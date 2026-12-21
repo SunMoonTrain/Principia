@@ -1,7 +1,7 @@
 - id: p1
   tier: easy
   statement: |
-    设$\Re z>0$时$F(z)=\int_0^{+\infty}e^{-zt}\,\dd t$（指$A\to+\infty$时$\int_0^Ae^{-zt}\,\dd t$的极限）。求$F$到$\C\setminus\{0\}$的解析延拓在$z=-4$处的值。
+    设$\Re z>0$时$F(z)=\int_0^{+\infty}e^{-zt}\,\dd t$（指$A\to+\infty$时$\int_0^Ae^{-zt}\,\dd t$的极限）。求$F$到${\C\setminus\{0\}}$的解析延拓在$z=-4$处的值。
   answer:
     type: number
     value: -1/4
@@ -13,7 +13,7 @@
     - |
       $\Re z>0$时$F(z)=\frac1z$；哪个函数在$\C\setminus\{0\}$上全纯、在右半平面上等于$F$？
   solution: |
-    由[复指数的积分公式](lesson:math.complex-analysis.complex-exponential#thm-exp-derivative)，$\int_0^Ae^{-zt}\,\dd t=\frac{1-e^{-zA}}z$。$\Re z>0$时$|e^{-zA}|=e^{-A\Re z}\to0$，所以$F(z)=\frac1z$。$\frac1z$在区域$\C\setminus\{0\}$上全纯，在右半平面上等于$F$，所以它就是$F$到$\C\setminus\{0\}$的解析延拓，在$z=-4$处的值是$-\frac14$。这时积分本身发散：$\int_0^Ae^{4t}\,\dd t=\frac{e^{4A}-1}4\to+\infty$。
+    由[复指数的积分公式](lesson:math.complex-analysis.complex-exponential#thm-exp-derivative)，$\int_0^Ae^{-zt}\,\dd t=\frac{1-e^{-zA}}z$。$\Re z>0$时$|e^{-zA}|=e^{-A\Re z}\to0$，所以$F(z)=\frac1z$。$\frac1z$在区域${\C\setminus\{0\}}$上全纯，在右半平面上等于$F$，所以它就是$F$到${\C\setminus\{0\}}$的解析延拓，在$z=-4$处的值是$-\frac14$。这时积分本身发散：$\int_0^Ae^{4t}\,\dd t=\frac{e^{4A}-1}4\to+\infty$。
 
 - id: p2
   tier: easy

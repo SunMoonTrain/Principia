@@ -31,7 +31,7 @@ $\frac1{z(1-z)}$在$0$处没有定义，却在:term[去心圆盘]{id="math.compl
 $\frac{\sin z}z=1-\frac{z^2}{3!}+\cdots$在$0$处的:term[主部]{id="math.complex-analysis.principal-part"}是$0$，$\frac1z$的是它自己，$e^{1/z}=\sum_{n\ge0}\frac{z^{-n}}{n!}$的有无穷多项（见[洛朗级数](lesson:math.complex-analysis.laurent-series#def-principal-part)一节），正好对着开头的三种表现。
 
 ::anchor{id="def-singularity-types"}
-设$a$是$f$的:term[孤立奇点]{id="math.complex-analysis.isolated-singularity"}。$f$在$a$处的主部为$0$时，$a$叫作:term[可去奇点]{id="math.complex-analysis.removable-singularity"}（removable singularity）；主部不为$0$、只有有限项时，$a$叫作:term[极点]{id="math.complex-analysis.pole"}（pole），最低次项是$a_{-m}(z-a)^{-m}$（$a_{-m}\ne0$）时叫$m$阶极点（pole of order m），$m=1$时叫一阶极点（simple pole）；主部有无穷多项时，$a$叫作:term[本性奇点]{id="math.complex-analysis.essential-singularity"}（essential singularity）。
+设$a$是$f$的:term[孤立奇点]{id="math.complex-analysis.isolated-singularity"}。$f$在$a$处的主部为$0$时，$a$叫作:term[可去奇点]{id="math.complex-analysis.removable-singularity"}（removable singularity）；主部不为$0$、只有有限项时，$a$叫作:term[极点]{id="math.complex-analysis.pole"}（pole），最低次项是${a_{-m}(z-a)^{-m}}$（$a_{-m}\ne0$）时叫$m$阶极点（pole of order m），$m=1$时叫一阶极点（simple pole）；主部有无穷多项时，$a$叫作:term[本性奇点]{id="math.complex-analysis.essential-singularity"}（essential singularity）。
 
 为什么这样定义：$f$减去主部、在$a$处补上$a_0$，就在$|z-a|<R$上:term[全纯]{id="math.complex-analysis.holomorphic-function"}（见[洛朗级数](lesson:math.complex-analysis.laurent-series#def-principal-part)一节），毛病全在主部里；三种情形不重不漏，下面三段说明它们分别对应有界、:term[模]{id="math.complex-analysis.modulus"}趋于$+\infty$、两样都不是。边界情况：$f$在可去奇点处可以有定义、只是值不对，如$f(0)=0$、$z\ne0$时$f(z)=\frac{\sin z}z$，改成$f(0)=1$就好。极坐标（polar coordinates）的极点英文也叫 pole，和这里是两回事。
 
@@ -41,7 +41,7 @@ $\frac{\sin z}z=1-\frac{z^2}{3!}+\cdots$在$0$处的:term[主部]{id="math.compl
 **定理（黎曼可去奇点定理，Riemann's removable singularity theorem）**　设$f$在:term[去心圆盘]{id="math.complex-analysis.punctured-disc"}$0<|z-a|<R$上:term[全纯]{id="math.complex-analysis.holomorphic-function"}，$a$是它的:term[孤立奇点]{id="math.complex-analysis.isolated-singularity"}。则$a$是:term[可去奇点]{id="math.complex-analysis.removable-singularity"}，当且仅当$f$在$a$的某个去心圆盘里有界。这时在$a$处补上（或改成）:term[洛朗级数]{id="math.complex-analysis.laurent-series"}的常数项$a_0$，$f$就在$|z-a|<R$上全纯。
 
 :::proof
-**证明**：可去时，由[洛朗级数](lesson:math.complex-analysis.laurent-series#def-principal-part)一节对:term[主部]{id="math.complex-analysis.principal-part"}的说明，补上$a_0$以后$f$在$|z-a|<R$上全纯，在$a$处连续，所以在$a$附近有界。反过来，设$0<|z-a|<\delta$里$|f|\le M$，$0<\rho<\delta$，$C_\rho$是逆时针的圆周$|\zeta-a|=\rho$。由[洛朗展开](lesson:math.complex-analysis.laurent-series#thm-laurent)的系数公式和 :term[ML 不等式]{id="math.complex-analysis.ml-inequality"}（ML inequality），$n\ge1$时
+**证明**：可去时，由[洛朗级数](lesson:math.complex-analysis.laurent-series#def-principal-part)一节对:term[主部]{id="math.complex-analysis.principal-part"}的说明，补上$a_0$以后$f$在$|z-a|<R$上全纯，在$a$处连续，所以在$a$附近有界。反过来，设$0<|z-a|<\delta$里$|f|\le M$，$0<\rho<\delta$，$C_\rho$是逆时针的圆周$|\zeta-a|=\rho$。由[洛朗展开](lesson:math.complex-analysis.laurent-series#thm-laurent)的系数公式和 :term[ML 不等式]{id="math.complex-analysis.ml-inequality"}（ML inequality），${n\ge1}$时
 
 $$
 |a_{-n}|=\biggl|\frac1{2\pi i}\oint_{C_\rho}f(\zeta)(\zeta-a)^{n-1}\,\dd\zeta\biggr|\le\frac{M\rho^{n-1}\cdot2\pi\rho}{2\pi}=M\rho^n,

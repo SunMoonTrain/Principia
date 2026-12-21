@@ -13,7 +13,7 @@ status: reviewed
 
 ## 这一节要回答的问题
 
-[用留数计算实积分](lesson:math.complex-analysis.real-integrals)一节例 2 算$\int_{-\infty}^{+\infty}\frac{\cos x}{x^2+1}\,\dd x$时，把$\cos x$换成$e^{ix}$，在上半圆周$C_R$：$z=Re^{it}$（$0\le t\le\pi$）上有$|e^{iz}|\le1$；分母又比分子高两次，:term[ML 不等式]{id="math.complex-analysis.ml-inequality"}（ML inequality）就说明了$C_R$上的积分趋于$0$。$\int_{-\infty}^{+\infty}\frac{x\sin x}{x^2+1}\,\dd x$的分母只比分子高一次，同样的估计给出的界是$\pi R\cdot\frac R{R^2-1}$，$R\to+\infty$时趋于$\pi$，不趋于$0$。
+[用留数计算实积分](lesson:math.complex-analysis.real-integrals)一节例 2 算$\int_{-\infty}^{+\infty}\frac{\cos x}{x^2+1}\,\dd x$时，把$\cos x$换成$e^{ix}$，在上半圆周$C_R$：${z=Re^{it}}$（$0\le t\le\pi$）上有$|e^{iz}|\le1$；分母又比分子高两次，:term[ML 不等式]{id="math.complex-analysis.ml-inequality"}（ML inequality）就说明了$C_R$上的积分趋于$0$。$\int_{-\infty}^{+\infty}\frac{x\sin x}{x^2+1}\,\dd x$的分母只比分子高一次，同样的估计给出的界是$\pi R\cdot\frac R{R^2-1}$，$R\to+\infty$时趋于$\pi$，不趋于$0$。
 
 这是估计得太粗，还是$\int_{C_R}\frac{ze^{iz}}{z^2+1}\,\dd z$真的不趋于$0$？没有$e^{iz}$时它确实不趋于$0$，$\int_{C_R}\frac z{z^2+1}\,\dd z$对每个$R>1$都是$\pi i$（那一节第 8 题）。可$|e^{iz}|=e^{-y}$在上半平面（upper half-plane）里随高度$y$很快变小，怎样把这一点算进估计里？
 

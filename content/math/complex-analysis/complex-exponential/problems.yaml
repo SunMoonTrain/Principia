@@ -80,7 +80,10 @@
   tier: hard
   statement: |
     设$\theta$不是$2\pi$的整数倍，$n$是正整数。用$e^{ik\theta}$的等比数列求和，证明
-    $$\sum_{k=0}^{n}\cos k\theta=\frac{\sin\frac{(n+1)\theta}2\cos\frac{n\theta}2}{\sin\frac\theta2}.$$
+
+    $$
+    \sum_{k=0}^{n}\cos k\theta=\frac{\sin\frac{(n+1)\theta}2\cos\frac{n\theta}2}{\sin\frac\theta2}.
+    $$
   hints:
     - |
       公比$e^{i\theta}\ne1$，所以$\sum_{k=0}^ne^{ik\theta}=\frac{e^{i(n+1)\theta}-1}{e^{i\theta}-1}$。
