@@ -1,0 +1,349 @@
+- id: p1
+  tier: easy
+  statement: |
+    设随机变量$X$的:term[矩母函数]{id="math.probability.moment-generating-function"}（moment-generating function）是${M_X(t)=(0.3+0.7e^t)^5}$，对每个实数$t$都有定义。求$X$的:term[方差]{id="math.probability.variance"}（variance）。
+  answer:
+    type: number
+    value: 1.05
+  hints:
+    - |
+      由讲解里的定理 2，$M_X$在 0 处的一阶、二阶导数各是什么？方差和一阶、二阶:term[矩]{id="math.probability.moment"}有什么关系？
+    - |
+      ${\E(X)=M_X'(0)}$，${\E(X^2)=M_X''(0)}$。方差是${\E(X^2)-[\E(X)]^2}$。记${u=0.3+0.7e^t}$，则${M_X'(t)=3.5e^tu^4}$。
+    - |
+      再求导，${M_X''(t)=3.5e^tu^4+9.8e^{2t}u^3}$。${t=0}$时${u=1}$，所以${\E(X)=3.5}$。同样，${\E(X^2)=13.3}$。方差是${13.3-3.5^2=1.05}$，填 1.05。
+  solution: |
+    记${u=0.3+0.7e^t}$，${u'=0.7e^t}$。由链式法则（chain rule），
+
+    $$
+    M_X'(t)=5u^4\cdot0.7e^t=3.5e^tu^4,\qquad M_X''(t)=3.5e^tu^4+9.8e^{2t}u^3.
+    $$
+
+    ${t=0}$时${u=1}$。由讲解里的定理 2，${\E(X)=M_X'(0)=3.5}$，${\E(X^2)=M_X''(0)=13.3}$。所以${\Var(X)=13.3-12.25=1.05}$。
+
+    也可以先认出分布。由二项式定理（binomial theorem），:term[二项分布]{id="math.probability.binomial-distribution"}（binomial distribution）$B(5,\ 0.7)$的矩母函数是
+
+    $$
+    \sum_{k=0}^5\binom5k(0.7e^t)^k\,0.3^{5-k}=(0.3+0.7e^t)^5.
+    $$
+
+    由讲解里的定理 4，$X$服从$B(5,\ 0.7)$。它的方差是${5\times0.7\times0.3=1.05}$，对得上。
+
+- id: p2
+  tier: easy
+  statement: |
+    下面各选项里的随机变量都是离散型或连续型。哪些说法对？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        $X$只取有限个值时，$M_X(t)$对每个实数$t$都有定义
+      - |
+        $X$有:term[矩母函数]{id="math.probability.moment-generating-function"}时，只要$M_X(t)$、$M_X(-t)$都有定义，两者的乘积就是 1
+      - |
+        ${P(X\ge0)=1}$时，对每个${t\le0}$，$M_X(t)$都有定义并且不超过 1
+      - |
+        $X$有矩母函数时，$M_X$在它有定义的范围里是增函数
+      - |
+        $X$有矩母函数时，$X$有:term[方差]{id="math.probability.variance"}
+    value: [1, 3, 5]
+  hints:
+    - |
+      选项 A、C 看$e^{tX}$的取值有多大。选项 B 用一个两点分布（Bernoulli distribution）试。选项 D 看讲解里的定理 1，选项 E 看定理 2。
+    - |
+      选项 A：期望是有限项的和。选项 C：${t\le0}$、${x\ge0}$时${e^{tx}\le1}$。选项 B：设$X$取 0、1 的概率各是$\frac12$，试${t=1}$。选项 D：试$N(0,1)$，看${t<0}$的那一边。
+    - |
+      选项 A 对：期望是有限项之和，总有意义。选项 C 对：$e^{tX}$的取值在 0 和 1 之间，期望存在，不超过 1。选项 E 对：由定理 2，二阶矩存在。
+
+      选项 B 错：两点分布时，$M_X(1)$乘$M_X(-1)$是${\frac{(1+e)(1+e^{-1})}4\approx1.27}$。选项 D 错：$N(0,1)$的$e^{t^2/2}$在${t<0}$时递减。所以选 A、C、E。
+  solution: |
+    选项 A 对：设$X$的取值是$x_1,\dots,x_n$。$M_X(t)$是有限项之和${\sum_ke^{tx_k}P(X=x_k)}$，对每个$t$都有意义。
+
+    选项 C 对：${t\le0}$、${x\ge0}$时，${0<e^{tx}\le1}$。离散型时，每项不超过$P(X=x_k)$，由比较判别法（comparison test）收敛，和不超过 1。连续型时，负半轴上:term[密度]{id="math.probability.probability-density"}的积分是 0，同样比较，积分不超过 1。
+
+    选项 E 对：由讲解里定理 2 的 (1)，二阶矩$\E(X^2)$存在，所以$X$有方差。
+
+    选项 B 错：设$X$取 0、1 的概率各是$\frac12$，则${M_X(t)=\frac{1+e^t}2}$，
+
+    $$
+    M_X(1)\,M_X(-1)=\frac{(1+e)(1+e^{-1})}4=\frac{2+e+e^{-1}}4\approx1.27\ne1.
+    $$
+
+    $e^{-tX}$确实是$\frac1{e^{tX}}$，可倒数的期望不是期望的倒数。
+
+    选项 D 错：由讲解里的定理 1，$N(0,1)$的矩母函数是$e^{t^2/2}$，在${t<0}$时递减。例如$M(-1)$约是 1.65，比${M(0)=1}$大。$X$常取负值时，$t$往负的方向走，$e^{tX}$反而变大。
+
+    所以选 A、C、E。
+
+- id: p3
+  tier: medium
+  statement: |
+    一个零件先后经过两道工序。设两道工序的用时（单位：小时）:term[相互独立]{id="math.probability.independent-random-variables"}，分别服从$N(10,\ 4)$和$N(12,\ 5)$。工艺员把两道工序的:term[标准差]{id="math.probability.standard-deviation"}（standard deviation）直接相加，估计总用时的标准差约是${2+\sqrt5\approx4.24}$小时。照他的估计，26.5 小时之内做完的概率约是 0.856。
+
+    照讲解里正态分布之和的推论，这个概率实际是多少？保留四位小数。下面几个$\Phi$值里，有要用的，也有用不到的：
+
+    $$
+    \Phi(0.5)\approx0.6915,\quad\Phi(0.7)\approx0.7580,\quad\Phi(1.5)\approx0.9332.
+    $$
+  answer:
+    type: number
+    value: 0.9331928
+  tolerance: { abs: 1.0e-4 }
+  hints:
+    - |
+      记两道工序的用时为$X$、$Y$，总用时${S=X+Y}$。由讲解里的推论，$S$服从什么分布？它的标准差是多少？
+    - |
+      $S$服从${N(10+12,\ 4+5)}$，即$N(22,\ 9)$。它的标准差是 3，不是 4.24。把 26.5 :term[标准化]{id="math.probability.standardization"}（standardization）。
+    - |
+      ${\frac{26.5-22}3=1.5}$，所以${P(S\le26.5)=\Phi(1.5)\approx0.9332}$，填 0.9332。
+  solution: |
+    记两道工序的用时为$X$、$Y$。由讲解里的推论，${S=X+Y}$服从$N(22,\ 9)$，标准差是 3 小时。由[正态分布](lesson:math.probability.normal-distribution#thm-standardize-normal)一节的定理 3，
+
+    $$
+    P(S\le26.5)=\Phi\Bigl(\frac{26.5-22}3\Bigr)=\Phi(1.5)\approx0.9332.
+    $$
+
+    相加的是方差，不是标准差。${\sqrt{4+5}=3}$，比${2+\sqrt5\approx4.24}$小。工艺员高估了总用时的波动，把按时做完的把握说低了：实际约是$93\%$，不是$86\%$。两道工序一道慢了，另一道常常不慢，偏差有一部分互相抵掉。
+
+- id: p4
+  tier: medium
+  statement: |
+    设$X$、$Y$:term[相互独立]{id="math.probability.independent-random-variables"}，都服从参数为 1 的:term[指数分布]{id="math.probability.exponential-distribution"}（exponential distribution）。记${D=X-Y}$。依次求$\Var(D)$和$\E(D^4)$。
+  answer:
+    type: tuple
+    value: [2, 24]
+    exact: true
+  hints:
+    - |
+      把$D$写成$X+(-Y)$。$-Y$的:term[密度]{id="math.probability.probability-density"}是什么？它和$X$独立吗？用讲解里的定理 3 求$M_D$，再展开成幂级数，和定理 2 的 (2) 比系数。
+    - |
+      $-Y$的分布函数（cumulative distribution function）是${P(Y\ge-y)}$。它的密度在${y\le0}$时是$e^y$，在${y>0}$时是 0。${\{-Y\in T\}}$就是${\{Y\in-T\}}$，区间翻过来还是区间。
+
+      所以$X$与$-Y$独立。${t>-1}$时，${M_{-Y}(t)=\frac1{1+t}}$。
+    - |
+      ${|t|<1}$时，${M_D(t)=\frac1{1-t}\cdot\frac1{1+t}}$，展开是${1+t^2+t^4+\cdots}$。所以${\E(D)=0}$，${\E(D^2)=2!\times1=2}$，${\E(D^4)=4!\times1=24}$。$\Var(D)$是 2，填$(2,\ 24)$。
+  solution: |
+    $Y$的:term[分布函数]{id="math.probability.cumulative-distribution-function"}（cumulative distribution function）在${u\ge0}$时是${1-e^{-u}}$。所以${y\le0}$时，${P(-Y\le y)=P(Y\ge-y)=e^y}$。${y>0}$时这个概率是 1。
+
+    所以$-Y$有密度，在${y\le0}$时是$e^y$，在正半轴上是 0。这个密度有界，只在 0 处跳一下。${\{-Y\in T\}}$就是${\{Y\in-T\}}$，而$-T$也是区间。所以$X$与$-Y$相互独立，由讲解里的定理 3，对${|t|<1}$，
+
+    $$
+    M_D(t)=M_X(t)\,M_{-Y}(t)=\frac1{1-t}\int_{-\infty}^0e^{ty}e^y\,\dd y=\frac1{1-t}\cdot\frac1{1+t}=\frac1{1-t^2}.
+    $$
+
+    由几何级数（geometric series），${\frac1{1-t^2}=\sum_{m=0}^{\infty}t^{2m}}$。由定理 2 的 (2)，$M_D(t)$也是一个幂级数，$t^k$的系数是$\frac{\E(D^k)}{k!}$。两个幂级数在$(-1,1)$上处处相等，和例 1 一样，系数也相等。
+
+    所以奇数阶的矩是 0，${\E(D^2)=2}$，${\E(D^4)=24}$。方差是${2-0^2=2}$。
+
+    两次等待时间之差，期望是 0，左右对称。它的峰度是${\frac{24}{2^2}=6}$，是正态分布的 3 的两倍：这个分布的尾巴比正态分布的厚。
+
+- id: p5
+  tier: hard
+  statement: |
+    接例 2，保险公司一年的总出险次数$N$服从参数为 200 的:term[泊松分布]{id="math.probability.poisson-distribution"}。出险不少于$a$次，就算准备的赔款不够。逐项加泊松分布的概率很费事，下面用:term[矩母函数]{id="math.probability.moment-generating-function"}给${P(N\ge a)}$一个上界。
+
+    （1）马尔可夫不等式（Markov's inequality）说：设离散型或连续型随机变量$V$满足${P(V\ge0)=1}$，并且有期望。则对每个${c>0}$，${P(V\ge c)\le\frac{\E(V)}c}$。它在[马尔可夫不等式与切比雪夫不等式](lesson:math.probability.inequalities#thm-markov-inequality)一节证明，不在这一节的前置里，这里当作已知。证明：对每个${t>0}$，${P(N\ge a)\le e^{-ta}M_N(t)}$。
+
+    （2）设${a>200}$。选使右边最小的$t$，证明${P(N\ge a)\le e^{-200}\bigl(\frac{200e}a\bigr)^a}$。取${a=250}$，这个上界约是多少？实际的${P(N\ge250)}$约是 0.00036。
+
+    （3）这类由矩母函数得到的上界叫切尔诺夫界（Chernoff bound）。直接对$N$用马尔可夫不等式，${P(N\ge250)}$的上界是多少？为什么换成$e^{tN}$好得多？
+
+    （4）公司要求赔款不够的概率不超过 0.001。按切尔诺夫界，$a$至少要取多少？实际取 246 就够，差得多吗？
+  hints:
+    - |
+      （1）${t>0}$时，${\{N\ge a\}}$和${\{e^{tN}\ge e^{ta}\}}$是同一个事件吗？对$e^{tN}$用马尔可夫不等式。
+
+      （2）右边是${e^{-ta+200(e^t-1)}}$，求指数的最小值。
+
+      （3）直接用，上界就是$\frac{\E(N)}{250}$。（4）在第（2）问的界里依次试$a$。
+    - |
+      （1）$e^{tx}$是增函数，两个事件相同。$e^{tN}$取正值，期望是$M_N(t)$，由例 2 它对每个$t$都有定义。
+
+      （2）指数对$t$求导，得${-a+200e^t}$。它在${t=\ln\frac a{200}}$处为 0，这个$t$大于 0。代回去时用${e^t=\frac a{200}}$。
+
+      （3）马尔可夫不等式只用到期望，远处的尾巴它看不见。$e^{tN}$把远处的取值放大了多少？
+    - |
+      （1）${t>0}$时，$e^{tx}$严格递增，所以${\{N\ge a\}=\{e^{tN}\ge e^{ta}\}}$。$e^{tN}$是离散型随机变量，取正值。由例 2，它的期望${M_N(t)=e^{200(e^t-1)}}$存在。由马尔可夫不等式，${P(N\ge a)\le\frac{M_N(t)}{e^{ta}}}$。
+
+      （2）右边是$e^{g(t)}$，其中${g(t)=-ta+200(e^t-1)}$。${g'(t)=-a+200e^t}$，记${t_0=\ln\frac a{200}}$。
+
+      $g'$在$t_0$左边为负、右边为正。所以$g$在$t_0$处最小，并且${t_0>0}$。代回，
+
+      $$
+      g(t_0)=-a\ln\frac a{200}+a-200,\qquad P(N\ge a)\le e^{-200}\Bigl(\frac{200e}a\Bigr)^a.
+      $$
+
+      ${a=250}$时，${g(t_0)=-250\ln1.25+50\approx-5.79}$，上界约是 0.0031。它是实际的 0.00036 的约 8.5 倍。
+
+      （3）直接用，上界是${\frac{200}{250}=0.8}$，几乎没用。马尔可夫不等式只用到期望，对远处的尾巴很粗。换成$e^{tN}$，远处的取值被指数放大，期望里就记下了尾巴的信息，再挑最好的$t$。所以这个界随$a$按指数变小。
+
+      （4）依次试，${a=254}$时界约是 0.0012，${a=255}$时约是 0.00096，所以至少取 255。实际取 246 就够，只多准备了约$4\%$。界本身差了好几倍，可尾巴降得极快，换算成要准备的次数，差得并不多。这是偏稳妥的一边：照它准备，赔款只会多备，不会少备。
+  reference: |
+    （1）$t>0$ 时 $\{N\ge a\}=\{e^{tN}\ge e^{ta}\}$。$e^{tN}\ge0$，期望 $M_N(t)=e^{200(e^t-1)}$ 有限。马尔可夫不等式给出 $P(N\ge a)\le e^{-ta}M_N(t)$。要说明两个事件相同（靠 $t>0$），以及 $e^{tN}$ 满足马尔可夫不等式的条件。
+
+    （2）$g(t)=-ta+200(e^t-1)$，$g'(t)=-a+200e^t$，最小点 $t_0=\ln(a/200)>0$（要 $a>200$），$g(t_0)=-a\ln(a/200)+a-200$，即 $e^{-200}(200e/a)^a$。$a=250$ 时 $e^{-5.786}\approx0.00307\approx0.0031$。实际 $0.000362$，约 8.5 倍。
+
+    （3）直接用是 $0.8$。指数函数放大尾部，可调的 $t$ 给出随 $a$ 指数衰减的界。
+
+    （4）界不超过 $0.001$ 的最小整数是 $a=255$（$a=254$ 时约 $0.00122$，$a=255$ 时约 $0.00096$）。实际 $P(N\ge246)\approx0.00091$，$P(N\ge245)\approx0.00114$，所以是 246。多备约 4%。答到「界保守，换算成准备的次数差得不多」即可。
+
+- id: p6
+  tier: hard
+  statement: |
+    设$X$、$Y$:term[相互独立]{id="math.probability.independent-random-variables"}，都只取非负整数值。$X$服从参数为$\lambda$的:term[泊松分布]{id="math.probability.poisson-distribution"}。$X+Y$服从参数为$\lambda+\mu$的泊松分布，这里${\mu>0}$。
+
+    （1）证明对每个非负整数$k$，${P(Y=k)\le e^{\lambda}P(X+Y=k)}$。由此说明$M_Y(t)$对每个实数$t$都有定义。
+
+    （2）用讲解里的定理 3、定理 4 证明：$Y$服从参数为$\mu$的泊松分布。
+
+    （3）不用定理 4，直接由卷积公式（convolution formula）依次定出${P(Y=0)}$、${P(Y=1)}$、……，再证一遍同一个结论。两种证法各靠的是什么？
+  hints:
+    - |
+      （1）事件${\{X=0,\ Y=k\}}$包含在哪个事件里？${P(X=0)}$是多少？
+
+      （2）由（1），$Y$有矩母函数。$M_X$、$M_{X+Y}$都是什么？
+
+      （3）写出卷积公式里${n=0}$的那一个式子。再看${P(X+Y=n)}$的式子里，${P(Y=n)}$前面乘的是什么。
+    - |
+      （1）${\{X=0,\ Y=k\}\subseteq\{X+Y=k\}}$。由独立，左边的概率是${e^{-\lambda}P(Y=k)}$。再乘$e^{tk}$、对$k$求和，用比较判别法。
+
+      （2）由定理 3，${M_Y(t)=\frac{M_{X+Y}(t)}{M_X(t)}}$。
+
+      （3）卷积公式给出${P(X+Y=n)=e^{-\lambda}P(Y=n)+\sum_{k=1}^{n}P(X=k)P(Y=n-k)}$。泊松分布之和的定理的证明里，用的是参数为$\mu$的泊松分布的概率，代进去等式也成立。
+    - |
+      （1）${\{X=0,\ Y=k\}}$包含在${\{X+Y=k\}}$里。由独立，${P(X=0,\ Y=k)=e^{-\lambda}P(Y=k)}$，它不超过${P(X+Y=k)}$。对每个实数$t$，${e^{tk}P(Y=k)\le e^{\lambda}e^{tk}P(X+Y=k)}$。右边对$k$的和是$e^{\lambda}M_{X+Y}(t)$，有限，由比较判别法，$M_Y(t)$有定义。
+
+      （2）$X$、$Y$都取整数值，由定理 3，${M_{X+Y}(t)=M_X(t)M_Y(t)}$。$M_X(t)$总是正的，所以
+
+      $$
+      M_Y(t)=\frac{e^{(\lambda+\mu)(e^t-1)}}{e^{\lambda(e^t-1)}}=e^{\mu(e^t-1)}.
+      $$
+
+      这正是参数为$\mu$的泊松分布的矩母函数。由定理 4，$Y$服从参数为$\mu$的泊松分布。
+
+      （3）记${q_n=P(Y=n)}$，${r_n=e^{-\mu}\frac{\mu^n}{n!}}$。由卷积公式，对每个非负整数$n$，
+
+      $$
+      e^{-\lambda}q_n=P(X+Y=n)-\sum_{k=1}^{n}e^{-\lambda}\frac{\lambda^k}{k!}\,q_{n-k}.
+      $$
+
+      ${n=0}$时，右边只有第一项，定出$q_0$。知道了$q_0,\dots,q_{n-1}$，这个式子就定出$q_n$。所以各个$q_n$由$X+Y$的分布一个一个定死了。
+
+      另一方面，泊松分布之和的定理的证明只是代数运算。把$q_k$换成$r_k$，这个等式照样成立。由归纳，${q_0=r_0}$。设${q_k=r_k}$对${k<n}$都成立，两个等式的右边相同，所以${q_n=r_n}$。
+
+      第（2）问靠的是不证的唯一性定理，还要先说明$Y$有矩母函数。第（3）问只用了卷积公式和${P(X=0)>0}$，每一步都证了。可它要的是取非负整数值，有最小的取值，才能从$q_0$一个一个往上定。矩母函数的办法不要这一条，有密度时也能用。
+  reference: |
+    （1）$\{X=0,Y=k\}\subseteq\{X+Y=k\}$，独立得 $e^{-\lambda}P(Y=k)\le P(X+Y=k)$。逐项比较，$M_Y(t)\le e^\lambda M_{X+Y}(t)<\infty$，对一切 $t$。只说「$Y\le X+Y$ 所以 $M_Y\le M_{X+Y}$」而不给理由的，算部分（两个随机变量的期望比较不在链上）。
+
+    （2）定理 3（整数值）得 $M_Y=e^{\mu(e^t-1)}$，定理 4 得结论。要说明 $M_Y$ 存在（第（1）问）、$M_X>0$ 可除。
+
+    （3）$q_n$ 由递推唯一定出：$e^{-\lambda}q_n=P(X+Y=n)-\sum_{k\ge1}P(X=k)q_{n-k}$。泊松数列 $r_n$ 满足同一组等式（thm-poisson-sum 的证明是代数恒等式），归纳得 $q_n=r_n$。比较：（2）靠唯一性（不证），（3）靠递推和 $P(X=0)>0$，只适用于有最小取值的整数值情形。说出这两点即可。
+
+- id: p7
+  tier: thinking
+  statement: |
+    统计物理里，一个系统可能处在$m$个状态，第$i$个状态的能量是$E_i$。系统和温度为$T$的环境达到平衡时，处在第$i$个状态的概率是$\frac{e^{-\beta E_i}}{Z(\beta)}$。
+
+    这里${\beta=\frac1{\kB T}}$，$\kB$是玻尔兹曼常量（Boltzmann constant）。${Z(\beta)=\sum_{i=1}^me^{-\beta E_i}}$叫作配分函数（partition function）。这些是热学的结论，这里当作已知。系统的能量记作随机变量$X$：处在第$i$个状态时，${X=E_i}$。
+
+    （1）证明$X$的:term[矩母函数]{id="math.probability.moment-generating-function"}是${M_X(t)=\frac{Z(\beta-t)}{Z(\beta)}}$，对每个实数$t$都有定义。
+
+    （2）记${K(t)=\ln M_X(t)}$。证明${K'(0)=\E(X)}$，${K''(0)=\Var(X)}$。由此说明，平均能量是$-\dv{\ln Z}{\beta}$，能量的方差是$\frac{\mathrm d^2\ln Z}{\mathrm d\beta^2}$。
+
+    （3）温度升高时，平均能量怎样变？热学里把体积不变（各个$E_i$不变）时平均能量对温度的导数叫定容热容（heat capacity at constant volume）。它和能量的方差有什么关系？为什么它不会是负的？
+  hints:
+    - |
+      （1）照离散型的矩母函数的式子直接写，和$Z(\beta-t)$比。
+
+      （2）$K'$是$\frac{M_X'}{M_X}$，再求一次导。$K(t)$等于$\ln Z(\beta-t)$减去一个常数。
+
+      （3）由（2），平均能量对$\beta$的导数是什么？$\beta$随$T$怎样变？
+    - |
+      （1）${\sum_ie^{tE_i}\frac{e^{-\beta E_i}}{Z(\beta)}=\frac1{Z(\beta)}\sum_ie^{-(\beta-t)E_i}}$。
+
+      （2）${K''=\frac{M_X''}{M_X}-\bigl(\frac{M_X'}{M_X}\bigr)^2}$，再用定理 2 和${M_X(0)=1}$。由链式法则，${K'(t)=-(\ln Z)'(\beta-t)}$，${K''(t)=(\ln Z)''(\beta-t)}$。
+
+      （3）平均能量对$\beta$的导数是$-\Var(X)$。$\beta$对$T$的导数是$-\frac1{\kB T^2}$。
+    - |
+      （1）$X$只取有限个值，期望是有限项之和：
+
+      $$
+      M_X(t)=\sum_{i=1}^me^{tE_i}\cdot\frac{e^{-\beta E_i}}{Z(\beta)}=\frac1{Z(\beta)}\sum_{i=1}^me^{-(\beta-t)E_i}=\frac{Z(\beta-t)}{Z(\beta)}.
+      $$
+
+      （2）${M_X(0)=1}$。由定理 2，${M_X'(0)=\E(X)}$，${M_X''(0)=\E(X^2)}$。所以${K'(0)=\E(X)}$，${K''(0)=\E(X^2)-[\E(X)]^2=\Var(X)}$。
+
+      另一方面，${K(t)=\ln Z(\beta-t)-\ln Z(\beta)}$。由链式法则，${K'(0)=-(\ln Z)'(\beta)}$，${K''(0)=(\ln Z)''(\beta)}$。两边一比，就是要说明的两个式子。
+
+      （3）把平均能量看成$\beta$的函数，它对$\beta$的导数是${-(\ln Z)''(\beta)=-\Var(X)}$，不大于 0。温度升高，$\beta$变小，平均能量不减。能量不全相同时，它严格增加。由链式法则，
+
+      $$
+      \frac{\mathrm d\E(X)}{\mathrm dT}=-\Var(X)\cdot\Bigl(-\frac1{\kB T^2}\Bigr)=\frac{\Var(X)}{\kB T^2}.
+      $$
+
+      定容热容等于能量的方差除以$\kB T^2$。方差不会是负的，所以它也不会是负的。
+
+      这里有两件事值得想。一是热容这个靠加热、量温度测出来的量，竟然由能量的涨落定出。二是矩母函数在这里就是配分函数换了一个自变量，知道了配分函数，平均能量、涨落都能由求导得到。
+  reference: |
+    （1）有限和：$M_X(t)=Z(\beta-t)/Z(\beta)$，对一切 $t$ 有定义。
+
+    （2）$K=\ln M_X$，$K'(0)=M'(0)/M(0)=\E X$，$K''(0)=M''(0)-M'(0)^2=\Var X$。又 $K(t)=\ln Z(\beta-t)-\ln Z(\beta)$，$K'(0)=-(\ln Z)'(\beta)$，$K''(0)=(\ln Z)''(\beta)$。
+
+    （3）$\frac{\mathrm d\E X}{\mathrm d\beta}=-\Var X\le0$，$T$ 升高 $\beta$ 降低，平均能量增加（能级不全同时严格）。$C=\frac{\mathrm d\E X}{\mathrm dT}=\frac{\Var X}{\kB T^2}\ge0$。能说出「热容由能量涨落决定、所以非负」即可。不要求说出这是哪条物理定律的名字。
+
+- id: p8
+  tier: thinking
+  statement: |
+    知道了一个随机变量的全部各阶:term[矩]{id="math.probability.moment"}，它的分布就定下来了吗？1894 年，斯蒂尔切斯（Stieltjes）在研究连分数（continued fraction）的长文里提出了这类矩问题（moment problem）。他给出过各阶矩全都相同、分布却不同的例子（暂找不到来源）。
+
+    下面看一个这样的例子。设$Z$服从标准正态分布，${W=e^Z}$。$W$的分布叫作对数正态分布（log-normal distribution）。
+
+    （1）由讲解里的定理 1 求$\E(W^k)$，$k$是正整数。再说明$W$没有:term[矩母函数]{id="math.probability.moment-generating-function"}：${t>0}$时，$e^{tW}$没有期望。
+
+    （2）设$Z'$的密度是${\varphi(z)\bigl(1+\sin(2\pi z)\bigr)}$，${W'=e^{Z'}}$。先说明这确实是一个密度。再证明对每个正整数$k$，${\E(W'^k)=\E(W^k)}$。最后说明$W$与$W'$的分布不同。
+
+    （3）有矩母函数，比「各阶矩都存在」多要求了什么？试着说明：$X$有矩母函数时，第（2）问这样的事不会发生。也就是说，各阶矩都和$X$的一样的随机变量，分布也和$X$的一样。
+  hints:
+    - |
+      （1）$W^k$就是$e^{kZ}$。${t>0}$时，${e^{te^z}\varphi(z)}$在${z\to+\infty}$时怎样？
+
+      （2）$\varphi(z)\sin(2\pi z)$是奇函数。求$\E(W'^k)$时，照定理 1 的证明在指数上配方，再平移。
+
+      （3）由定理 2 的证明，有矩母函数时，$\E(|X|^k)$随$k$至多长得多快？$\E(W^k)$长得多快？
+    - |
+      （1）${\E(W^k)=M_Z(k)}$。${te^z-\frac{z^2}2\to+\infty}$，所以被积函数趋于$+\infty$。
+
+      （2）${e^{kz}\varphi(z)=e^{k^2/2}\varphi(z-k)}$。平移以后，$\sin(2\pi z)$变成$\sin(2\pi u+2\pi k)$。$k$是整数，它就是$\sin(2\pi u)$。分布不同：比较$Z$、$Z'$的分布函数的导数。
+
+      （3）由定理 2 的证明，${\E(|X|^k)\le C\frac{k!}{s^k}}$，$C$是常数。级数$\sum_k\frac{\E(W^k)}{k!}s^k$对哪些$s$收敛？
+    - |
+      （1）由定理 1，${\E(W^k)=\E(e^{kZ})=M_Z(k)=e^{k^2/2}}$。设${t>0}$，$\E(e^{tW})$要是存在，就是${\int_{-\infty}^{+\infty}e^{te^z}\varphi(z)\,\dd z}$。${z\to+\infty}$时${te^z-\frac{z^2}2\to+\infty}$，被积函数趋于$+\infty$，积分发散。
+
+      ${t\le0}$时被积函数不超过$\varphi$，积分收敛。和讲解里密度为$\frac1{x^2}$的例子一样，只在一侧有定义，$W$没有矩母函数。
+
+      （2）$\varphi(z)\bigl(1+\sin(2\pi z)\bigr)$处处连续，不取负值。$\varphi(z)\sin(2\pi z)$是奇函数，绝对值不超过$\varphi(z)$，积分收敛，值是 0。所以总积分是 1，它是一个密度。照定理 1 的证明配方，${e^{kz}\varphi(z)=e^{k^2/2}\varphi(z-k)}$，所以
+
+      $$
+      \E(W'^k)=e^{k^2/2}+e^{k^2/2}\int_{-\infty}^{+\infty}\varphi(z-k)\sin(2\pi z)\,\dd z.
+      $$
+
+      平移$k$，积分变成${\int\varphi(u)\sin(2\pi u+2\pi k)\,\dd u}$，也就是${\int\varphi(u)\sin(2\pi u)\,\dd u=0}$。所以${\E(W'^k)=e^{k^2/2}=\E(W^k)}$。
+
+      分布不同：$Z$、$Z'$的分布函数要是相同，导数就处处相同，于是${\varphi(z)\sin(2\pi z)=0}$。可${z=\frac14}$时它不是 0。所以有某个$a$，使${P(Z\le a)\ne P(Z'\le a)}$。$e^z$严格递增，两个随机变量不超过$e^a$的概率就是这两个数，也不同。
+
+      （3）由定理 2 的证明，取${0<s<h}$，${\E(|X|^k)\le\frac{k!}{s^k}\bigl(M_X(s)+M_X(-s)\bigr)}$。也就是说，各阶矩长得不比$\frac{k!}{s^k}$乘一个常数快。$W$的矩$e^{k^2/2}$长得太快。对每个${s>0}$，$\frac{e^{k^2/2}s^k}{k!}$都趋于$+\infty$，级数发散。
+
+      所以「各阶矩都存在」只说每个都有限。有矩母函数，还要它们长得不太快。
+
+      设$X$在$(-h,h)$上有矩母函数。另一个随机变量$Y$的各阶矩，都和$X$的相同。取${0<s<h}$。
+
+      ${e^{sy}+e^{-sy}}$展开成$\sum_m\frac{2s^{2m}}{(2m)!}y^{2m}$，各项不小于 0。逐项求期望（这里不证），再用$Y$、$X$的偶数阶矩相同，得${\E(e^{sY}+e^{-sY})=M_X(s)+M_X(-s)}$。它是有限的，所以$Y$也有矩母函数。
+
+      由定理 2 的 (2)，$M_Y$和$M_X$是同一个幂级数，在$0$附近相等。由定理 4，$X$、$Y$同分布。$W$没有矩母函数，这条路走不通，于是有了第（2）问的$W'$。
+  reference: |
+    （1）$\E W^k=M_Z(k)=e^{k^2/2}$。$t>0$ 时 $\int e^{te^z}\varphi(z)\dd z$ 发散（$te^z-z^2/2\to\infty$），$t\le0$ 时收敛：只在一侧，无矩母函数。
+
+    （2）$\varphi(1+\sin2\pi z)\ge0$，$\int\varphi\sin(2\pi z)=0$（奇函数），是密度。$e^{kz}\varphi(z)=e^{k^2/2}\varphi(z-k)$，平移后 $\sin$ 的周期 1 使附加项为 0，矩相同。分布不同：密度在 $z=1/4$ 附近不同，由导数论证 $F_Z\ne F_{Z'}$，$e^z$ 单调保持。
+
+    （3）有矩母函数相当于矩的增长不快于 $C\,k!/s^k$（$\sum \E|X|^k s^k/k!<\infty$），对数正态的 $e^{k^2/2}$ 增长过快。有矩母函数时，同矩的 $Y$ 也有矩母函数（偶数阶矩控制 $\E e^{s|Y|}$，交换不证），由定理 2(2) 和定理 4 同分布。答到「多要求了矩增长不太快」「有矩母函数时矩定分布」即可，不要求严格的交换论证。

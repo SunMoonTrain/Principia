@@ -743,3 +743,49 @@ glossary:
       转移矩阵为$M$的马尔可夫链里，分量非负、和为$1$且满足$M\boldsymbol\pi=\boldsymbol\pi$的列向量$\boldsymbol\pi$；从它出发，每一步的分布都是它。
     definedIn: math.probability.stationary-distributions
     anchor: def-stationary-distribution
+  - id: math.probability.information-entropy
+    zh: |
+      信息熵
+    en: |
+      information entropy
+    brief: |
+      离散型随机变量各取值的概率是$p_k$时，$H=-\sum_kp_k\log_2p_k$比特（$p_k=0$的项按$0$算，级数发散时说熵是无穷大），即取值揭晓时平均带来的信息量。
+    definedIn: math.probability.entropy
+    anchor: def-information-entropy
+
+  - id: math.probability.law-of-large-numbers
+    zh: |
+      大数定律
+    en: |
+      law of large numbers
+    brief: |
+      随机变量两两不相关、期望都是$\mu$、方差都是$\sigma^2$时，前$n$个的平均数离$\mu$达到任一${\varepsilon>0}$的概率至多$\frac{\sigma^2}{n\varepsilon^2}$，趋于$0$。
+    definedIn: math.probability.law-of-large-numbers
+    anchor: thm-weak-lln
+  - id: math.probability.moment-generating-function
+    zh: |
+      矩母函数
+    en: |
+      moment-generating function
+    brief: |
+      ${M_X(t)=\E(e^{tX})}$，要求在某个包含$0$的开区间上都有定义；这时${M_X^{(k)}(0)=\E(X^k)}$，独立时和的矩母函数是乘积。
+    definedIn: math.probability.moment-generating-functions
+    anchor: def-mgf
+  - id: math.probability.moment
+    zh: |
+      矩
+    en: |
+      moment
+    brief: |
+      $k$是正整数、$X^k$有期望时，$\E(X^k)$叫作$X$的$k$阶矩；一阶矩就是期望。
+    definedIn: math.probability.moment-generating-functions
+    anchor: def-moment
+  - id: math.probability.poisson-process
+    zh: |
+      泊松过程
+    en: |
+      Poisson process
+    brief: |
+      时间轴上的随机到达：有限个两两不相交的时段里的个数相互独立；长$t$的时段里的个数服从参数为$\lambda t$的泊松分布（${\lambda>0}$）。
+    definedIn: math.probability.poisson-process
+    anchor: def-poisson-process

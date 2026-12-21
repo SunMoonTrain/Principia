@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 180" width="640" height="180" font-size="14">
+  <!-- 时间轴：每分钟 40 像素，0 分钟在 x = 40，轴在 y = 110。设想的 8 次到达在 0.9、1.5、4.6、5.3、9.4、10.1、11.0、13.6 分钟，即 x = 76、100、224、252、416、444、480、584。间隔 T1…T8 依次长 0.9、0.6、3.1、0.7、4.1、0.7、0.9、2.6 分钟。抬头的时刻 s = 6.6 分钟（x = 304），落在 T5 里（5.3 到 9.4，画出的最长的间隔）；W = 9.4 − 6.6 = 2.8 分钟。S3 = 4.6 分钟。 -->
+  <!-- s 所在的间隔 -->
+  <rect x="252" y="100" width="164" height="20" style="fill: var(--accent, #2563eb); opacity: 0.15" />
+  <!-- 时间轴和刻度 -->
+  <g fill="none" stroke="currentColor" stroke-width="1.2">
+    <line x1="40" y1="110" x2="626" y2="110" />
+    <path d="M620 106 L628 110 L620 114" />
+    <path d="M40 110 L40 116 M120 110 L120 116 M200 110 L200 116 M280 110 L280 116 M360 110 L360 116 M440 110 L440 116 M520 110 L520 116 M600 110 L600 116" />
+  </g>
+  <g fill="currentColor" text-anchor="middle" font-size="12">
+    <text x="40" y="131">0</text>
+    <text x="120" y="131">2</text>
+    <text x="200" y="131">4</text>
+    <text x="280" y="131">6</text>
+    <text x="360" y="131">8</text>
+    <text x="440" y="131">10</text>
+    <text x="520" y="131">12</text>
+    <text x="600" y="131">14</text>
+  </g>
+  <text x="628" y="152" fill="currentColor" text-anchor="end" font-size="12">时间（分钟）</text>
+  <!-- 到达 -->
+  <g fill="currentColor">
+    <circle cx="76" cy="110" r="4" />
+    <circle cx="100" cy="110" r="4" />
+    <circle cx="224" cy="110" r="4" />
+    <circle cx="252" cy="110" r="4" />
+    <circle cx="416" cy="110" r="4" />
+    <circle cx="444" cy="110" r="4" />
+    <circle cx="480" cy="110" r="4" />
+    <circle cx="584" cy="110" r="4" />
+  </g>
+  <!-- 间隔的括线 -->
+  <g fill="none" stroke="currentColor" stroke-width="1.1">
+    <path d="M42 92 L42 84 L74 84 L74 92" />
+    <path d="M78 92 L78 84 L98 84 L98 92" />
+    <path d="M102 92 L102 84 L222 84 L222 92" />
+    <path d="M226 92 L226 84 L250 84 L250 92" />
+    <path d="M446 92 L446 84 L478 84 L478 92" />
+    <path d="M418 92 L418 84 L442 84 L442 92" />
+    <path d="M482 92 L482 84 L582 84 L582 92" />
+  </g>
+  <path d="M254 92 L254 84 L414 84 L414 92" fill="none" style="stroke: var(--accent, #2563eb)" stroke-width="2" />
+  <g fill="currentColor" text-anchor="middle">
+    <text x="58" y="74"><tspan font-style="italic">T</tspan><tspan font-size="10" dy="4">1</tspan></text>
+    <text x="88" y="74"><tspan font-style="italic">T</tspan><tspan font-size="10" dy="4">2</tspan></text>
+    <text x="162" y="74"><tspan font-style="italic">T</tspan><tspan font-size="10" dy="4">3</tspan></text>
+    <text x="238" y="74"><tspan font-style="italic">T</tspan><tspan font-size="10" dy="4">4</tspan></text>
+    <text x="334" y="74"><tspan font-style="italic">T</tspan><tspan font-size="10" dy="4">5</tspan></text>
+    <text x="430" y="74"><tspan font-style="italic">T</tspan><tspan font-size="10" dy="4">6</tspan></text>
+    <text x="462" y="74"><tspan font-style="italic">T</tspan><tspan font-size="10" dy="4">7</tspan></text>
+    <text x="532" y="74"><tspan font-style="italic">T</tspan><tspan font-size="10" dy="4">8</tspan></text>
+  </g>
+  <!-- 抬头的时刻 s -->
+  <line x1="304" y1="48" x2="304" y2="120" style="stroke: var(--accent, #2563eb)" stroke-width="1.6" stroke-dasharray="4 3" />
+  <text x="304" y="38" fill="currentColor" text-anchor="middle"><tspan font-style="italic">s</tspan>（抬头的时刻）</text>
+  <!-- 下方的括线：S3 和 W -->
+  <g fill="none" stroke="currentColor" stroke-width="1.1">
+    <path d="M40 140 L40 148 L224 148 L224 140" />
+  </g>
+  <path d="M304 140 L304 148 L416 148 L416 140" fill="none" style="stroke: var(--accent, #2563eb)" stroke-width="2" />
+  <text x="132" y="170" fill="currentColor" text-anchor="middle"><tspan font-style="italic">S</tspan><tspan font-size="10" dy="4">3</tspan><tspan dy="-4"> = </tspan><tspan font-style="italic">T</tspan><tspan font-size="10" dy="4">1</tspan><tspan dy="-4"> + </tspan><tspan font-style="italic">T</tspan><tspan font-size="10" dy="4">2</tspan><tspan dy="-4"> + </tspan><tspan font-style="italic">T</tspan><tspan font-size="10" dy="4">3</tspan></text>
+  <text x="360" y="170" fill="currentColor" text-anchor="middle" font-style="italic">W</text>
+</svg>

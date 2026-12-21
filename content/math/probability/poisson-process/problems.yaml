@@ -1,0 +1,381 @@
+- id: p1
+  tier: easy
+  statement: |
+    某夜有一场流星雨，设看得到的流星组成强度为每小时 12 颗的:term[泊松过程]{id="math.probability.poisson-process"}。平均每 5 分钟就有一颗，你只看 20 分钟。这 20 分钟里一颗也看不到的概率是多少？（保留三位小数）
+  answer:
+    type: number
+    value: exp(-4)
+  tolerance: { abs: 5.0e-4 }
+  hints:
+    - |
+      20 分钟里看到的颗数服从什么分布？参数是强度乘时间，两者的时间单位要一致。
+    - |
+      20 分钟是$\frac13$小时，参数是${12\times\frac13=4}$。所求的是这个:term[泊松分布]{id="math.probability.poisson-distribution"}取$0$的概率。
+    - |
+      所求的概率是${e^{-4}\approx0.0183}$，保留三位小数是$0.018$。
+  solution: |
+    由讲解里泊松过程定义的 (ii)，20 分钟里看到的颗数服从参数为${12\times\frac13=4}$的:term[泊松分布]{id="math.probability.poisson-distribution"}。一颗也看不到的概率是${e^{-4}\approx0.018}$。
+
+    平均能看到 4 颗，可大约五十五次里仍有一次一颗也看不到。实际的流星雨，强度在一夜里会变，这里设它不变。
+
+- id: p2
+  tier: easy
+  statement: |
+    设到达组成强度为$\lambda$的:term[泊松过程]{id="math.probability.poisson-process"}，$N(t)$、$S_2$同讲解。下面哪些说法对？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        总有${N(2)=2N(1)}$
+      - |
+        $N(1)$与$N(2)$不:term[相互独立]{id="math.probability.independent-random-variables"}
+      - |
+        对每个${t\ge0}$，都有${P(S_2>t)=e^{-\lambda t}(1+\lambda t)}$
+      - |
+        已知$(0,2]$里一个也没来，$(2,3]$里也一个不来的条件概率（conditional probability）是$e^{-\lambda}$
+      - |
+        ${t>0}$时，$N(t)$的标准差与期望之比随$t$增大而减小
+    value: [2, 3, 4, 5]
+  hints:
+    - |
+      选项 A 看$N(2)$能不能取奇数。选项 B 找两个取值，让它们同时出现的概率是$0$。
+
+      选项 C 用讲解里第$n$次到达的时刻那条定理。选项 D 用定义的 (i)。选项 E 用泊松分布的期望和方差。
+    - |
+      选项 A：${P\bigl(N(2)=1\bigr)}$是多少？选项 B：看${\{N(1)=1\}}$和${\{N(2)=0\}}$。
+
+      选项 C：${\{S_2>t\}}$就是${\{N(t)\le1\}}$。选项 D：$(0,2]$和$(2,3]$不相交。选项 E：$N(t)$的期望、方差都是$\lambda t$。
+    - |
+      选项 A 错：${P\bigl(N(2)=1\bigr)=2\lambda e^{-2\lambda}>0}$，这时$2N(1)$却是偶数。选项 B 对：${N(2)\ge N(1)}$，${P\bigl(N(1)=1,\ N(2)=0\bigr)=0}$，两个概率之积却大于$0$。
+
+      选项 C 对：${P(S_2>t)=P\bigl(N(t)\le1\bigr)=e^{-\lambda t}(1+\lambda t)}$。选项 D 对：由 (i)，条件概率等于${P\bigl(N(2,3]=0\bigr)=e^{-\lambda}}$。
+
+      选项 E 对：比是$\frac1{\sqrt{\lambda t}}$，随$t$增大而减小。所以选 B、C、D、E。
+  solution: |
+    选项 A 错。$N(2)$服从参数为$2\lambda$的泊松分布，${P\bigl(N(2)=1\bigr)=2\lambda e^{-2\lambda}>0}$。这时$2N(1)$是偶数，不等于$N(2)$。时间长一倍，平均个数多一倍，个数本身却不会恰好翻倍。
+
+    选项 B 对。$(0,1]$在$(0,2]$里面，所以${N(2)\ge N(1)}$。于是${P\bigl(N(1)=1,\ N(2)=0\bigr)=0}$。可这两个概率${P\bigl(N(1)=1\bigr)=\lambda e^{-\lambda}}$、${P\bigl(N(2)=0\bigr)=e^{-2\lambda}}$都大于 0，乘积不是 0。
+
+    照随机变量独立的定义（区间取只含一点的$[1,1]$、$[0,0]$），两者不独立。定义的 (i) 只管不相交的时段。
+
+    选项 C 对。由讲解里第$n$次到达的时刻那条定理，${P(S_2\le t)=P\bigl(N(t)\ge2\bigr)}$，所以
+
+    $$
+    P(S_2>t)=P\bigl(N(t)\le1\bigr)=e^{-\lambda t}+\lambda te^{-\lambda t}.
+    $$
+
+    选项 D 对。${P\bigl(N(2)=0\bigr)=e^{-2\lambda}>0}$，条件概率有定义。由 (i)，${\{N(0,2]=0\}}$与${\{N(2,3]=0\}}$独立，所以条件概率等于${P\bigl(N(2,3]=0\bigr)}$。由 (ii)，它是$e^{-\lambda}$：前面好久没来，不会让后面来得更快。
+
+    选项 E 对。$N(t)$的期望、方差都是$\lambda t$。标准差与期望之比是${\frac{\sqrt{\lambda t}}{\lambda t}=\frac1{\sqrt{\lambda t}}}$，随$t$增大而减小。时间越长，个数的相对起伏越小。
+
+    所以选 B、C、D、E。
+
+- id: p3
+  tier: medium
+  statement: |
+    一条没有红绿灯的马路，设驶过某处的车组成强度为每秒 0.2 辆的:term[泊松过程]{id="math.probability.poisson-process"}。一位老人过这条路要 8 秒。他只在下一辆车超过 8 秒才到时才走。不然就等这辆车驶过，再看它和后一辆车相隔多久，照样判断。
+
+    他走到路边的时刻是事先定的，和车流无关。
+
+    （1）他一到路边就能走的概率是多少？
+
+    （2）他平均要等驶过几辆车才走？
+
+    两个数都保留三位小数，依次填。
+  answer:
+    type: tuple
+    value: [exp(-1.6), exp(1.6) - 1]
+  tolerance: { abs: 5.0e-4 }
+  hints:
+    - |
+      从他到路边的时刻起重新计时，车流还是泊松过程吗？他每次判断，看的都是一个间隔超没超过 8 秒。驶过的车数取$k$，是哪几个间隔怎样？
+    - |
+      他到路边的时刻记作$s$。区间${(s+a,s+b]}$也是原来的区间，满足定义的 (i)(ii)。所以从$s$起重新计时，仍是强度为$0.2$的泊松过程。
+
+      由讲解里间隔的定理，它的间隔$T_1',T_2',\dots$:term[相互独立]{id="math.probability.independent-random-variables"}，都服从参数为$0.2$的:term[指数分布]{id="math.probability.exponential-distribution"}。驶过$k$辆车才走，就是前$k$个间隔都不超过 8 秒，第$k+1$个超过 8 秒。
+    - |
+      一个间隔超过 8 秒的概率是${p=e^{-0.2\times8}=e^{-1.6}\approx0.2019}$。（1）一到就能走的概率约是$0.202$。
+
+      （2）驶过的车数记作$K$，${P(K=k)=(1-p)^kp}$。所以$K+1$服从参数为$p$的:term[几何分布]{id="math.probability.geometric-distribution"}（geometric distribution），期望是$\frac1p$。${\E(K)=\frac1p-1=e^{1.6}-1\approx3.953}$。填$(0.202,\ 3.953)$。
+  solution: |
+    他到路边的时刻记作$s$。从$s$起重新计时，用到的区间${(s+a,s+b]}$都是原来的区间，满足定义的 (i)(ii)。所以它仍是强度为$0.2$的:term[泊松过程]{id="math.probability.poisson-process"}。
+
+    由讲解里间隔的定理，它的间隔$T_1',T_2',\dots$:term[相互独立]{id="math.probability.independent-random-variables"}，都服从参数为$0.2$的:term[指数分布]{id="math.probability.exponential-distribution"}（单位：每秒）。$T_1'$就是他等第一辆车的时间。
+
+    （1）一到就能走，就是${T_1'>8}$，概率是${p=e^{-1.6}\approx0.202}$。
+
+    （2）记驶过的车数为$K$。${K=k}$就是前$k$个间隔都不超过 8 秒、第$k+1$个超过 8 秒。这$k+1$个间隔相互独立，所以
+
+    $$
+    P(K=k)=(1-p)^kp,\qquad k=0,1,2,\dots
+    $$
+
+    $K+1$服从参数为$p$的:term[几何分布]{id="math.probability.geometric-distribution"}，由[数学期望](lesson:math.probability.expectation#thm-geometric-expectation)里几何分布的期望，${\E(K+1)=\frac1p}$。由[逐项求期望那条定理](lesson:math.probability.expectation#thm-expectation-rules)，${\E(K)=\frac1p-1=e^{1.6}-1\approx3.953}$。
+
+    平均每 5 秒来一辆车，比 8 秒短。五次里只有一次一到就能走，平均要放过近 4 辆车。实际的马路上游常有红绿灯，车会一队一队地来。那时车流不像泊松过程，要另算。
+
+- id: p4
+  tier: medium
+  statement: |
+    一条热线的来电组成强度为每小时 4 个的:term[泊松过程]{id="math.probability.poisson-process"}。每个电话:term[独立]{id="math.probability.independent-events"}地以概率$\frac14$是投诉，和别的电话、和到达的时刻都无关。某个 5 小时的班次里只来了 2 个投诉。主管据此说，投诉还不到平常的一半，服务变好了。
+
+    照这个模型，服务没有变时，一个 5 小时的班次里投诉不超过 2 个的概率是多少？（保留三位小数）
+  answer:
+    type: number
+    value: 18.5*exp(-5)
+  tolerance: { abs: 5.0e-4 }
+  hints:
+    - |
+      5 小时里的来电数服从什么分布？每个独立地以$\frac14$是投诉，投诉数服从什么分布？看[泊松分布](lesson:math.probability.poisson-distribution)第 5 题。
+    - |
+      来电数服从参数为${4\times5=20}$的:term[泊松分布]{id="math.probability.poisson-distribution"}。照泊松分布第 5 题（1），把「记下」换成「是投诉」，投诉数服从参数为${20\times\frac14=5}$的泊松分布。
+    - |
+      不超过 2 个的概率是${e^{-5}\bigl(1+5+\frac{25}2\bigr)=18.5e^{-5}\approx0.1247}$，保留三位小数是$0.125$。
+  solution: |
+    由定义的 (ii)，5 小时里的来电数$N$服从参数为$20$的:term[泊松分布]{id="math.probability.poisson-distribution"}。投诉数记作$M$。每个电话独立地以$\frac14$是投诉。所以给定${N=n}$时，${P(M=k\mid N=n)=\binom nk\bigl(\frac14\bigr)^k\bigl(\frac34\bigr)^{n-k}}$。
+
+    这正是[泊松分布](lesson:math.probability.poisson-distribution)第 5 题的假设，由它的第（1）问，$M$服从参数为${20\times\frac14=5}$的泊松分布。所以
+
+    $$
+    P(M\le2)=e^{-5}\Bigl(1+5+\frac{25}2\Bigr)=18.5e^{-5}\approx0.125.
+    $$
+
+    服务一点没变，大约每八个班次里也有一个只来两个以下的投诉。只凭这一个班次，说明不了服务变好。平均只有 5 个时，相对的起伏很大，要多看几个班次才说得准。
+
+- id: p5
+  tier: hard
+  statement: |
+    设到达组成强度为$\lambda$的:term[泊松过程]{id="math.probability.poisson-process"}，各个记号同讲解。这道题补上讲解里间隔的定理在${n=2}$时的证明。设${0\le a<b}$，${t>0}$，记${E=\{a<T_1\le b,\ T_2>t\}}$。
+
+    （1）取正整数$m$，使${h=\frac{b-a}m<t}$。对${j=0,1,\dots,m-1}$，记${x_j=a+jh}$，以及
+
+    $$
+    \begin{aligned}
+    L_j&=\{N(0,x_j]=0\}\cap\{N(x_j,x_j+h]=1\}\\
+    &\quad\cap\{N(x_j+h,x_j+h+t]=0\},\\
+    U_j&=\{N(0,x_j]=0\}\cap\{N(x_j,x_j+h]\ge1\}\\
+    &\quad\cap\{N(x_j+h,x_j+t]=0\}.
+    \end{aligned}
+    $$
+
+    ${a=0}$时$(0,x_0]$是空的，照讲解的约定${N(0,0]=0}$。证明${L_j\subseteq\{x_j<T_1\le x_j+h,\ T_2>t\}\subseteq U_j}$，并求$P(L_j)$、$P(U_j)$。
+
+    （2）把各个$j$的结果加起来，令${m\to\infty}$，证明${P(E)=(e^{-\lambda a}-e^{-\lambda b})\,e^{-\lambda t}}$。
+
+    （3）由此证明$T_2$服从参数为$\lambda$的:term[指数分布]{id="math.probability.exponential-distribution"}，并且${P(E)=P(a<T_1\le b)\,P(T_2>t)}$。照[联合分布与边缘分布](lesson:math.probability.joint-distributions#def-independent-rv)里随机变量独立的定义，要说$T_1$、$T_2$:term[相互独立]{id="math.probability.independent-random-variables"}，还差哪些情形？说出补上的办法。
+  hints:
+    - |
+      （1）${x_j<T_1\le x_j+h}$用$N$怎样说？${T_2>t}$说的是${(S_1,S_1+t]}$里怎样？$L_j$、$U_j$里的三个区间两两不相交，用定义的 (i)(ii)。
+
+      （2）$\sum_je^{-\lambda x_j}$是等比数列。
+
+      （3）取${a=0}$，让$b$变大。区间的端点开不开，单点的概率是多少？
+    - |
+      （1）$L_j$发生时，${(x_j,x_j+h]}$里恰有一个，之后很长一段都没有。所以${S_2>x_j+h+t\ge S_1+t}$。另一边，${S_1\le x_j+h}$，${S_1+t>x_j+t}$。所以${(x_j+h,x_j+t]}$落在${(S_1,S_1+t]}$里面。
+
+      （2）${\sum_{j=0}^{m-1}e^{-\lambda x_j}=\frac{e^{-\lambda a}-e^{-\lambda b}}{1-e^{-\lambda h}}}$。由[两个重要极限](lesson:math.calculus.special-limits#thm-log-exp-limits)里的推论，${h\to0}$时$\frac{1-e^{-\lambda h}}{\lambda h}\to1$。
+
+      （3）${P(T_1>b)=e^{-\lambda b}\to0}$。由[分布函数](lesson:math.probability.distribution-functions#thm-point-probability)定理 4，分布函数连续时单点的概率是$0$。
+    - |
+      （1）$L_j$发生时，$(0,x_j]$里没有到达，${(x_j,x_j+h]}$里恰有一个。所以${x_j<S_1\le x_j+h}$，这就是${x_j<T_1\le x_j+h}$。之后到$x_j+h+t$为止没有到达，所以${S_2>x_j+h+t\ge S_1+t}$，即${T_2>t}$。
+
+      反过来，设${x_j<T_1\le x_j+h}$、${T_2>t}$。前一条说$(0,x_j]$里没有到达，${(x_j,x_j+h]}$里至少有一个。
+
+      ${T_2>t}$说${(S_1,S_1+t]}$里没有到达。由${S_1\le x_j+h}$、${S_1+t>x_j+t}$，区间${(x_j+h,x_j+t]}$在它里面。这一段也没有到达，这就是$U_j$。
+
+      三个区间两两不相交，由定义的 (i)，三个个数相互独立，三件事的概率可以相乘。再由 (ii)，
+
+      $$
+      \begin{aligned}
+      P(L_j)&=e^{-\lambda x_j}\cdot\lambda he^{-\lambda h}\cdot e^{-\lambda t},\\
+      P(U_j)&=e^{-\lambda x_j}\cdot(1-e^{-\lambda h})\cdot e^{-\lambda(t-h)}.
+      \end{aligned}
+      $$
+
+      （2）各个${\{x_j<T_1\le x_j+h,\ T_2>t\}}$两两互斥（pairwise mutually exclusive），并起来是$E$。由（1）和概率的可加性、单调性，${\sum_jP(L_j)\le P(E)\le\sum_jP(U_j)}$。等比数列求和得
+
+      $$
+      \sum_{j=0}^{m-1}e^{-\lambda x_j}=e^{-\lambda a}\cdot\frac{1-e^{-\lambda(b-a)}}{1-e^{-\lambda h}}=\frac{e^{-\lambda a}-e^{-\lambda b}}{1-e^{-\lambda h}}.
+      $$
+
+      记${c=(e^{-\lambda a}-e^{-\lambda b})e^{-\lambda t}}$，于是
+
+      $$
+      c\cdot\frac{\lambda h}{1-e^{-\lambda h}}\cdot e^{-\lambda h}\le P(E)\le c\,e^{\lambda h}.
+      $$
+
+      ${m\to\infty}$时${h\to0}$。由[两个重要极限](lesson:math.calculus.special-limits#thm-log-exp-limits)里的推论，$\frac{1-e^{-\lambda h}}{\lambda h}\to1$，两边都趋于$c$，所以${P(E)=c}$。
+
+      （3）取${a=0}$。由讲解，${P(T_1>0)=1}$，${P(T_1>b)=e^{-\lambda b}}$。
+
+      ${\{T_2>t\}}$包含$E$。它又包含在三者的并里：$E$、${\{T_1>b\}}$和${\{T_1\le0\}}$。后两者的概率是$e^{-\lambda b}$和$0$，所以
+
+      $$
+      (1-e^{-\lambda b})e^{-\lambda t}\le P(T_2>t)\le(1-e^{-\lambda b})e^{-\lambda t}+e^{-\lambda b}.
+      $$
+
+      令${b\to+\infty}$，得${P(T_2>t)=e^{-\lambda t}}$（${t>0}$）。对每个${t>0}$，${P(T_2\le0)\le1-e^{-\lambda t}}$，所以${P(T_2\le0)=0}$。$T_2$的分布函数和参数为$\lambda$的指数分布的一样，照定义，$T_2$服从这个指数分布。又${P(a<T_1\le b)=e^{-\lambda a}-e^{-\lambda b}}$，所以${P(E)=P(a<T_1\le b)\,P(T_2>t)}$。
+
+      还差的是别的区间。$T_2$落在一段$(s,t]$里的情形，由两个这样的等式相减得到，仍是乘积。两者的分布函数连续，单点的概率是$0$，端点开不开都一样。
+
+      伸到负半轴的部分概率是$0$，可以去掉。无界的区间，像上面那样让$b$变大再夹。这样任意两个区间都满足乘积的等式，$T_1$、$T_2$相互独立。
+  reference: |
+    （1）$L_j$：窗口里恰一个、其后长 $t$ 内没有，故 $S_1$ 在窗口里、$S_2>x_j+h+t\ge S_1+t$。包含于 $U_j$：$(x_j+h,x_j+t]\subseteq(S_1,S_1+t]$。$P(L_j)=e^{-\lambda x_j}\lambda he^{-\lambda h}e^{-\lambda t}$，$P(U_j)=e^{-\lambda x_j}(1-e^{-\lambda h})e^{-\lambda(t-h)}$，要写明三段不相交、用 (i) 相乘。
+
+    （2）$\sum_je^{-\lambda x_j}=\frac{e^{-\lambda a}-e^{-\lambda b}}{1-e^{-\lambda h}}$，下界 $c\frac{\lambda h}{1-e^{-\lambda h}}e^{-\lambda h}$、上界 $ce^{\lambda h}$，$h\to0$ 夹出 $c=(e^{-\lambda a}-e^{-\lambda b})e^{-\lambda t}$。只说「求和取极限」而不给两边的界，算部分。
+
+    （3）$a=0$，$b\to\infty$ 夹出 $P(T_2>t)=e^{-\lambda t}$，$P(T_2\le0)=0$，故 $T_2$ 服从指数分布，$P(E)$ 是乘积。补全：相减得 $(s,t]$；单点概率 0；负半轴概率 0；无界区间取极限。说出这几步即可，不要求逐条写细。
+
+- id: p6
+  tier: hard
+  statement: |
+    设到达组成强度为$\lambda$的:term[泊松过程]{id="math.probability.poisson-process"}，各个记号同讲解，${t>0}$。
+
+    （1）证明：对${0\le s\le t}$，${P\bigl(S_1\le s\mid N(t)=1\bigr)=\frac st}$。已知$(0,t]$里恰好来了一个，它的到达时刻服从什么分布？
+
+    （2）设${0\le a\le b\le t}$。证明${P\bigl(S_1\le a,\ S_2\le b\mid N(t)=2\bigr)=\frac{2ab-a^2}{t^2}}$。
+
+    （3）设$U$、$V$:term[相互独立]{id="math.probability.independent-random-variables"}，都服从$[0,t]$上的:term[均匀分布]{id="math.probability.uniform-distribution"}（uniform distribution）。两者里小的记作$L$，大的记作$R$。证明${P(L\le a,\ R\le b)}$也等于第（2）问的式子。已知$(0,t]$里来了两个，两个到达时刻像是怎样来的？
+  hints:
+    - |
+      （1）${\{S_1\le s\}\cap\{N(t)=1\}}$用$(0,s]$和$(s,t]$里的个数怎样说？
+
+      （2）用$a$、$b$把$(0,t]$切成三段。一共两个，又要${S_1\le a}$、${S_2\le b}$，三段里各可以有几个？
+
+      （3）${R\le b}$是两个都不超过$b$。${P(L\le a,\ R\le b)}$等于${P(R\le b)}$减去什么？
+    - |
+      （1）它就是${\{N(0,s]=1\}\cap\{N(s,t]=0\}}$，用定义的 (i)(ii)。
+
+      （2）只有两种分法：$(2,0,0)$和$(1,1,0)$。
+
+      （3）${\{L>a,\ R\le b\}}$是两个都落在$(a,b]$里。
+    - |
+      （1）${S_1\le s}$且${N(t)=1}$，就是$(0,s]$里恰有一个、后面一段里没有。由 (i)(ii)，
+
+      $$
+      P\bigl(S_1\le s\mid N(t)=1\bigr)=\frac{\lambda se^{-\lambda s}\cdot e^{-\lambda(t-s)}}{\lambda te^{-\lambda t}}=\frac st.
+      $$
+
+      ${s=0}$时两边都是$0$。条件概率也满足概率的公理，所以对${0\le c<d\le t}$，${P\bigl(c<S_1\le d\mid N(t)=1\bigr)=\frac{d-c}t}$。已知只来了一个，它落在$(0,t]$里每一段的机会和这一段的长成正比，像$[0,t]$上的均匀分布。
+
+      （2）记三段里的个数为$N_1$、$N_2$、$N_3$。${S_1\le a}$说${N_1\ge1}$。${S_2\le b}$说${N_1+N_2\ge2}$，而一共只有 2 个。所以只有${(N_1,N_2,N_3)=(2,0,0)}$或$(1,1,0)$，两者互斥（mutually exclusive）。
+
+      三段的个数相互独立，由 (i)(ii)，
+
+      $$
+      \begin{aligned}
+      &P\bigl(S_1\le a,\ S_2\le b,\ N(t)=2\bigr)\\
+      &=e^{-\lambda t}\Bigl(\frac{(\lambda a)^2}2+\lambda a\cdot\lambda(b-a)\Bigr).
+      \end{aligned}
+      $$
+
+      除以${P\bigl(N(t)=2\bigr)=e^{-\lambda t}\frac{(\lambda t)^2}2}$，得$\frac{a^2+2a(b-a)}{t^2}=\frac{2ab-a^2}{t^2}$。
+
+      （3）${R\le b}$就是${U\le b}$且${V\le b}$。${L>a}$且${R\le b}$就是两个都落在$(a,b]$里。由独立，
+
+      $$
+      P(L\le a,\ R\le b)=\Bigl(\frac bt\Bigr)^2-\Bigl(\frac{b-a}t\Bigr)^2=\frac{2ab-a^2}{t^2}.
+      $$
+
+      两边一样：已知来了两个，两个到达时刻就像在$[0,t]$上:term[独立]{id="math.probability.independent-random-variables"}地随手取两个点，再按先后排好。到达的时刻本身没有偏向哪一段。
+  reference: |
+    （1）$\{S_1\le s,\ N(t)=1\}=\{N(0,s]=1,\ N(s,t]=0\}$，概率 $\lambda se^{-\lambda t}$，除以 $\lambda te^{-\lambda t}$ 得 $\frac st$；条件分布是 $[0,t]$ 上的均匀分布。
+
+    （2）分法只有 $(2,0,0)$、$(1,1,0)$，分子 $e^{-\lambda t}\bigl(\frac{(\lambda a)^2}2+\lambda^2a(b-a)\bigr)$，比值 $\frac{2ab-a^2}{t^2}$。要说明为什么只有这两种分法、三段个数独立。
+
+    （3）$P(R\le b)-P(a<U\le b,\ a<V\le b)=\frac{b^2-(b-a)^2}{t^2}$，和（2）一样：像两个独立均匀点排序。答到这一句即可。
+
+- id: p7
+  tier: thinking
+  statement: |
+    埃尔朗（Agner Krarup Erlang）是丹麦数学家，在哥本哈根电话公司工作。1909 年他发表文章，说明一段时间里打到交换台的电话个数服从泊松分布。交换台要决定装多少条线：线全占着时，新来的电话就打不进来。
+
+    （1）设来电组成强度为每分钟 2 个的:term[泊松过程]{id="math.probability.poisson-process"}。每个电话恰好打 3 分钟，线够用时一来就接通。说明对${t\ge3}$，时刻$t$正在通话的电话个数服从参数为$6$的泊松分布。
+
+    （2）平均只有 6 个电话同时在打。对每个时刻${t\ge3}$，要让时刻$t$要用的线比装的线多的概率小于$1\%$，至少要装几条线？只按平均数装 6 条，会怎样？
+
+    （3）实际的通话有长有短。午饭前后、晚上，或者电视里刚播完一条请观众打电话的广告，来电又会怎样？模型的哪一条不成立？设计交换台时，该怎样用这个模型？
+  hints:
+    - |
+      （1）时刻$t$正在打的电话，是在哪一段时间里打进来的？
+
+      （2）记正在通话的个数为$X$，逐个算${P(X>c)}$。
+
+      （3）强度会不会随时刻变？很多人会不会因为同一件事同时打？
+    - |
+      （1）在${(t-3,t]}$里打进来的，正好还没打完。（2）${P(X>11)\approx0.020}$，${P(X>12)\approx0.0088}$。
+
+      （3）定义的 (ii) 要强度不变。(i) 要互不重叠的时段互不相干。
+    - |
+      （1）一个电话在时刻$u$打进来，在$u+3$打完。时刻$t$还在打，就是${t-3<u\le t}$，恰在这一刻打完的算打完了。所以正在通话的个数是${N(t-3,t]}$，由 (ii)，它服从参数为${2\times3=6}$的:term[泊松分布]{id="math.probability.poisson-distribution"}。
+
+      （2）记它为$X$，${P(X>11)\approx0.020}$，${P(X>12)\approx0.0088}$，至少要装 12 条线，是平均数的两倍。只装 6 条，${P(X>6)\approx0.394}$，四成的时间里线都不够用。个数的起伏不小，只按平均数装，常常打不进来。线不够时打不进的电话就丢了，所以这里算的是缺线的机会，不是确切的丢话比例。
+
+      （3）通话有长有短时，设各个通话的时长相互独立、分布相同，和来电无关。时长又都不超过某个上限$d$，线仍够用。那么${t\ge d}$时，正在通话的个数仍服从泊松分布，参数是强度乘平均通话时长。这是定理，这里不证。
+
+      午饭前后、晚上，来电的多少随时刻变。强度不是常数，(ii) 不成立，可在一小段时间里仍能当作常数。
+
+      广告一播完，许多人因为同一件事几乎同时打，来电扎堆，(i) 也不成立。所以设计时按一天里最忙的那一段的强度算线数，再给扎堆留余量。
+
+      埃尔朗后来接着研究线全占时来电打不进的概率。话务量的单位 erlang（常译作爱尔兰）就以他的名字命名。
+  reference: |
+    （1）正在通话的是 $(t-3,t]$ 里打进来的，个数 $N(t-3,t]$ 服从参数 6 的泊松分布（由 (ii)）。要说出「正在通话＝最近 3 分钟内到达」。
+
+    （2）$P(X>11)\approx0.020$，$P(X>12)\approx0.0088$，要 12 条；6 条时 $P(X>6)\approx0.39$。要说出起伏使得只按平均数装远远不够。
+
+    （3）开放：通话时长不定时仍为泊松（条件见第 3 级提示，参数为强度乘平均时长，是定理，这里不证，不要求）；强度随时刻变，(ii) 不成立，按忙时设计；广告、突发事件使来电扎堆，(i) 不成立；可提到打不进时重拨也会破坏 (i)。说出两条以上合理的失效和对应的用法即可。
+
+- id: p8
+  tier: thinking
+  statement: |
+    一路公交车按时刻表每 10 分钟一班，实际上却常常两两挤在一起到站。这叫作串车（bus bunching）。[数学期望](lesson:math.probability.expectation)第 8 题算过间隔交替为 5 分钟、15 分钟的情形。那时随便哪一刻到站的人，赶上的间隔平均是 12.5 分钟。
+
+    这里问的是等车的时间。设乘客到站的时刻在一轮里服从均匀分布，和车怎样到站无关。
+
+    （1）严格每 10 分钟一班时，一轮是 10 分钟。乘客平均等多久？
+
+    （2）两两串车时，设相邻两班的间隔交替为$g$分钟、${20-g}$分钟（${0<g<10}$）。一轮是 20 分钟，平均间隔仍是 10 分钟。乘客平均等多久？${g=2}$和$g$趋于$0$时各是多少？
+
+    （3）讲解里说过，车按强度为每分钟$\frac1{10}$的:term[泊松过程]{id="math.probability.poisson-process"}到站时，乘客平均也要等 10 分钟。这里乘客到站的时刻是事先定的。公交公司说平均间隔没变，乘客却觉得等得更久了，谁说得对？
+
+    （4）串车为什么一旦出现，就会越串越紧？调度上可以怎样办？
+  hints:
+    - |
+      （1）等的时间服从什么分布？
+
+      （2）乘客落进长为$g$的间隔的概率是多少？落进去以后，等的时间服从什么分布？
+
+      （3）公司按一班一班平均，乘客按一分钟一分钟平均。
+
+      （4）晚到的那辆车站上的人多不多？
+    - |
+      （2）等车时间记作$W$。它的:term[密度]{id="math.probability.probability-density"}（probability density）在$[0,g]$上是$\frac2{20}$。在${(g,20-g]}$上是$\frac1{20}$，别处是 0。
+
+      （4）上车的人越多，停站越久。
+    - |
+      （1）等的时间服从$[0,10]$上的:term[均匀分布]{id="math.probability.uniform-distribution"}（uniform distribution），平均 5 分钟。
+
+      （2）把乘客到站的时刻记作$U$，一轮里前一班在$g$处到、后一班在$20$处到。${W\le w}$，就是$U$落在两班车到站前长$w$的两段里，每段的长不超过它所在的间隔。所以$W$的密度在$[0,g]$上是$\frac2{20}$。在${(g,20-g]}$上是$\frac1{20}$，别处是 0。
+
+      由密度直接算期望：
+
+      $$
+      \E(W)=\frac1{20}\Bigl(\int_0^gw\,\dd w+\int_0^{20-g}w\,\dd w\Bigr)=\frac{g^2+(20-g)^2}{40}.
+      $$
+
+      ${g=2}$时是$8.2$分钟。$g$趋于$0$时趋于 10 分钟，两辆车并成一辆，等于每 20 分钟来一班。
+
+      （3）两边都对，说的是两种平均。公司按一班一班平均，间隔确实还是 10 分钟。乘客按一分钟一分钟碰上间隔，长的间隔被碰上的机会大，所以等得久。
+
+      间隔越不齐，等得越久。完全串成一对时平均要等 10 分钟，和车完全随机到站一样，是准点时的两倍。
+
+      （4）一辆车晚了一点，站上积的人多，上车慢，停站更久，就更晚。后面那辆车站上人少，停得短，跑得快，越追越近，最后两车并在一起。常见的办法是在一些站上让跑快的车多停一会儿，按间隔而不是按时刻表调度。也可以让后车越过前车，或者给车留出余量，不排得太满。
+  reference: |
+    （1）5 分钟。
+
+    （2）$\E(W)=\frac{g^2+(20-g)^2}{40}$，$g=2$ 时 8.2 分钟，$g\to0$ 时 10 分钟。要从等车时间的分布（或按落进各间隔的比例）直接算。
+
+    （3）都对：按班平均与按时间平均不同，乘客的平均偏向长间隔；间隔越不均匀等得越久，完全串车时和泊松到站一样是 10 分钟，是准点时的两倍。
+
+    （4）晚的车上车人多、停站久、更晚，后车追上（正反馈）；办法如按间隔调度、在控制站让车等、允许超车等。说出正反馈的机理和一种办法即可。

@@ -1,0 +1,306 @@
+- id: p1
+  tier: easy
+  statement: |
+    某城市七月正午的气温$X$（摄氏度）是:term[连续型随机变量]{id="math.probability.continuous-random-variable"}（设）。它的:term[密度]{id="math.probability.probability-density"}在${x=30}$处连续，值是$0.09$。照密度乘区间长度来估，气温落在$29.5$到$30.5$摄氏度之间的概率约是$0.09$。
+
+    美国的天气网站用华氏度，${Y=1.8X+32}$。照同样的估法，气温落在$85.5$到$86.5$华氏度之间的概率约是多少？
+  answer:
+    type: number
+    value: 0.09/1.8
+  tolerance: { abs: 0.001 }
+  hints:
+    - |
+      用讲解里定理 1 的特例：${a\ne0}$时，${Y=aX+b}$的密度是$\frac1{|a|}f_X\bigl(\frac{y-b}a\bigr)$。先求$Y$在$86$处的密度，区间的长度要用华氏度量。
+    - |
+      这里${a=1.8}$，${b=32}$，${\frac{86-32}{1.8}=30}$。所以${f_Y(86)=\frac{f_X(30)}{1.8}}$，区间长$1$华氏度。
+    - |
+      ${f_Y(86)=\frac{0.09}{1.8}=0.05}$，乘区间长$1$，概率约是$0.05$。
+  solution: |
+    由讲解里定理 1 的特例，${a=1.8}$，${b=32}$。$86$华氏度对应${\frac{86-32}{1.8}=30}$摄氏度，所以${f_Y(86)=\frac{f_X(30)}{1.8}=0.05}$。区间长$1$华氏度，概率约是${0.05\times1=0.05}$。
+
+    华氏度的一度只有摄氏度一度的$\frac1{1.8}$。这$1$华氏度只对应约$0.56$摄氏度，概率也就只有约$0.05$。把$0.09$原样当作每华氏度的数，就多算了。
+
+- id: p2
+  tier: easy
+  statement: |
+    $U$服从$[0,1]$上的:term[均匀分布]{id="math.probability.uniform-distribution"}，取值都在$(0,1)$里。下面哪些随机变量服从某个区间上的均匀分布？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        $|2U-1|$
+      - |
+        $\frac1{1+U}$
+      - |
+        $3U$减去不超过它的最大整数，即$3U$的小数部分
+      - |
+        $4U(1-U)$
+      - |
+        $U+U^2$
+    value: [1, 3]
+  hints:
+    - |
+      每个都先求:term[分布函数]{id="math.probability.cumulative-distribution-function"}。服从$[a,b]$上的均匀分布，就是分布函数在$[a,b]$上是$\frac{y-a}{b-a}$。单调的那几个也可以用定理 1，看求出的密度是不是常数。
+    - |
+      选项 A：${|2U-1|\le y}$就是${\frac{1-y}2\le U\le\frac{1+y}2}$。选项 C：小数部分不超过$y$，就是$U$落在三段${\bigl[\frac k3,\frac{k+y}3\bigr]}$之一里。选项 B、E 用定理 1。选项 D 的$4u(1-u)$在${u=\frac12}$两边各自单调，要分两段。
+    - |
+      选项 A：${0\le y<1}$时概率是$y$，服从$[0,1]$上的均匀分布。选项 C：三段各长$\frac y3$，概率合起来是$y$，也服从$[0,1]$上的均匀分布。
+
+      选项 B：${h(y)=\frac1y-1}$，密度是${\bigl(1+h(y)\bigr)^2=\frac1{y^2}}$，不是常数。选项 D：${0<y\le1}$时分布函数是$1-\sqrt{1-y}$，不是一次函数。选项 E：${g'(u)=1+2u}$，密度是$\frac1{\sqrt{1+4y}}$，也不是常数。所以选 A、C。
+  solution: |
+    选项 A 是。${0\le y<1}$时，${|2U-1|\le y}$就是${\frac{1-y}2\le U\le\frac{1+y}2}$。这一段长$y$，所以分布函数在$[0,1]$上是$y$。
+
+    选项 C 是。${0\le y<1}$时，小数部分不超过$y$，就是$U$落在下面三段之一里。这三段是${\bigl[\frac k3,\frac{k+y}3\bigr]}$（${k=0,1,2}$），各长$\frac y3$。概率合起来是$y$。
+
+    选项 B 不是。${g(u)=\frac1{1+u}}$在$(-1,+\infty)$上有连续的导数${-\frac1{(1+u)^2}}$。${h(y)=\frac1y-1}$，由定理 1，密度在$\bigl(\frac12,1\bigr)$上是${\bigl(1+h(y)\bigr)^2=\frac1{y^2}}$。它从$4$降到$1$，不是常数。
+
+    选项 E 不是。${g'(u)=1+2u}$，${h(y)=\frac{\sqrt{1+4y}-1}2}$。由定理 1，密度在$(0,2)$上是$\frac1{\sqrt{1+4y}}$，越往右越小。
+
+    选项 D 不是。${0<y\le1}$时，${4u(1-u)\le y}$的解是两头的两段。$u$不超过$\frac{1-\sqrt{1-y}}2$，或不小于$\frac{1+\sqrt{1-y}}2$。概率是$1-\sqrt{1-y}$，不是$y$的一次函数。
+
+    所以选 A、C。A、C 的函数都不单调，叠起来却仍是均匀的。$|2U-1|$把区间在中点对折，$3U$的小数部分把它切成三段叠起来。每一层都均匀，叠起来也均匀。
+
+- id: p3
+  tier: medium
+  statement: |
+    车床车出的圆形垫片，半径$R$（厘米）服从$[1,2]$上的:term[均匀分布]{id="math.probability.uniform-distribution"}（设）。面积${S=\pi R^2}$（平方厘米）在$\pi$到$4\pi$之间。
+
+    （1）质检按面积分大、小两号，面积超过$2.5\pi$（最小、最大面积的平均值）的算大号。量半径比量面积省事，车间就把半径超过$1.5$厘米的算作大号。这样分，有多大比例的垫片分错了号？
+
+    （2）$S$的:term[密度]{id="math.probability.probability-density"}在${s=3\pi}$处的值是多少？
+
+    依次填两个数，各保留三位小数。
+  answer:
+    type: tuple
+    value: [sqrt(2.5) - 1.5, 1/(2*pi*sqrt(3))]
+  tolerance: { abs: 0.0006 }
+  hints:
+    - |
+      （1）换回半径来算：面积超过$2.5\pi$，半径要超过多少？两种分法在哪一段半径上不一样？（2）用讲解里的定理 1，${g(r)=\pi r^2}$，$I$取$(0,+\infty)$。
+    - |
+      （1）${S>2.5\pi}$就是${R>\sqrt{2.5}\approx1.581}$。半径在$1.5$和$\sqrt{2.5}$之间的垫片，车间算作大号，其实是小号。
+
+      （2）${g'(r)=2\pi r}$，${h(s)=\sqrt{s/\pi}}$。$R$的密度在$[1,2]$上是$1$，所以
+
+      $$
+      f_S(s)=\frac1{2\pi\sqrt{s/\pi}}=\frac1{2\sqrt{\pi s}},\qquad \pi<s<4\pi.
+      $$
+    - |
+      （1）${P\bigl(1.5<R\le\sqrt{2.5}\bigr)=\sqrt{2.5}-1.5\approx0.081}$。（2）${f_S(3\pi)=\frac1{2\sqrt{3\pi^2}}=\frac1{2\sqrt3\,\pi}\approx0.092}$。填$(0.081,\ 0.092)$。
+  solution: |
+    （1）面积和半径一一对应，${S>2.5\pi}$就是${R>\sqrt{2.5}\approx1.581}$。车间的分界$1.5$厘米，对应的面积只有$2.25\pi$。半径在$1.5$和$\sqrt{2.5}$之间的垫片被算作大号，其实是小号，别的都分对了。所求比例是${\sqrt{2.5}-1.5\approx0.081}$。
+
+    （2）${g(r)=\pi r^2}$在$(0,+\infty)$上有连续的导数${2\pi r>0}$。半径的取值都在这个区间里，${h(s)=\sqrt{s/\pi}}$。由讲解的定理 1，
+
+    $$
+    f_S(s)=\frac{1}{2\pi\sqrt{s/\pi}}=\frac1{2\sqrt{\pi s}},\qquad \pi<s<4\pi,
+    $$
+
+    所以${f_S(3\pi)=\frac1{2\sqrt3\,\pi}\approx0.092}$。
+
+    面积的中间值对应的半径约是$1.581$，不是半径的中间值，按半径分就有约$8\%$分错了号。面积在$\pi$到$4\pi$之间并不均匀：半径大时面积涨得快。同样长的一段面积，对应的半径区间更短，概率更小，密度随$s$变小。
+
+- id: p4
+  tier: medium
+  statement: |
+    做蒙特卡洛模拟（Monte Carlo simulation）时，常要让粒子朝随机的方向飞出。方向在球面上均匀，是说对单位球面上的任何一块，方向落在里面的概率都和这一块的面积成正比。
+
+    离北极的夹角不超过$\theta$的那一块叫球冠（spherical cap），面积是$2\pi(1-\cos\theta)$。所以方向和北极方向的夹角$\Theta$，:term[分布函数]{id="math.probability.cumulative-distribution-function"}在$[0,\pi]$上是${F(\theta)=\frac{1-\cos\theta}2}$。
+
+    （1）用$(0,1)$里的均匀随机数$U$，照讲解的定理 2 造出$\Theta$。${U=0.25}$时，造出的$\Theta$是多少度？
+
+    （2）有人图省事，直接取${\Theta'=\pi U}$，让夹角在$[0,\pi]$上均匀。照这个办法，方向落在离北极$30^\circ$以内的概率，是正确值的几倍？
+
+    依次填两个数，第二个保留两位小数。
+  answer:
+    type: tuple
+    value: [60, 1/(3*(1 - sqrt(3)/2))]
+  tolerance: { abs: 0.006 }
+  hints:
+    - |
+      （1）解${u=F(\theta)}$，得到$F$的反函数。（2）两种办法下，各算一次夹角不超过$\frac\pi6$的概率，再相除。
+    - |
+      （1）${u=\frac{1-\cos\theta}2}$，${\theta=\arccos(1-2u)}$。（2）照错的办法，${P\bigl(\pi U\le\frac\pi6\bigr)=\frac16}$。正确的是${F\bigl(\frac\pi6\bigr)=\frac{1-\cos(\pi/6)}2}$。
+    - |
+      （1）取${\Theta=\arccos(1-2U)}$。${U=0.25}$时，${\Theta=\arccos0.5=\frac\pi3}$，即$60^\circ$。
+
+      （2）${F\bigl(\frac\pi6\bigr)=\frac{1-\sqrt3/2}2\approx0.0670}$，错的办法给出$\frac16$。两者之比是$\frac{1/6}{0.0670}\approx2.49$。填$(60,\ 2.49)$。
+  solution: |
+    （1）$F$处处连续，在${0<F(\theta)<1}$的范围$(0,\pi)$上严格递增，可以用讲解的定理 2。解${u=\frac{1-\cos\theta}2}$，得${\theta=\arccos(1-2u)}$，所以取${\Theta=\arccos(1-2U)}$。${U=0.25}$时，${\Theta=\arccos0.5=\frac\pi3}$，即$60^\circ$。
+
+    （2）照错的办法，${P\bigl(\Theta'\le\frac\pi6\bigr)=P\bigl(U\le\frac16\bigr)=\frac16}$。正确的概率是${F\bigl(\frac\pi6\bigr)=\frac{1-\sqrt3/2}2\approx0.0670}$，两者之比约是$2.49$。
+
+    离北极$30^\circ$以内的那一块，面积只占球面的约$6.7\%$。夹角均匀时，它却分到$\frac16$的方向。两极附近面积小，却和赤道附近分到一样多的夹角，方向就挤到了两极。
+
+- id: p5
+  tier: hard
+  statement: |
+    （1）对${g'<0}$的情形，写出讲解里定理 1 的证明。要说明$g$严格递减，${y\in J}$时${F_Y(y)=1-F_X\bigl(h(y)\bigr)}$。再用换元说明${F_Y(y)=\int_{-\infty}^yf_Y(t)\,\dd t}$。
+
+    （2）设$X$的:term[密度]{id="math.probability.probability-density"}$f$处处连续。证明：${Y=X^2}$有一个密度，在${y>0}$时是$\frac{f(\sqrt y)+f(-\sqrt y)}{2\sqrt y}$。${y\le0}$时它是$0$。
+  hints:
+    - |
+      （1）由中值定理（mean value theorem），${g'<0}$推出$g$严格递减。$X$的取值都在这个开区间里，所以${g(X)\le y}$就是${X\ge h(y)}$。$X$取$h(y)$的概率是$0$。
+
+      （2）${y>0}$时，${\{X^2\le y\}}$是${\{-\sqrt y\le X\le\sqrt y\}}$。$f$处处连续，$X$的分布函数处处可导，导数是$f$。
+    - |
+      （1）在$I$里取${d>h(y)}$。由定理 1 的式子，${f_X(x)=-f_Y\bigl(g(x)\bigr)g'(x)}$。令${t=g(x)}$换元，上下限换成$g(d)$和$y$。再让$d$趋于$I$的右端。
+
+      （2）${y>0}$时，${F_Y(y)=F_X(\sqrt y)-F_X(-\sqrt y)}$，用链式法则（chain rule）求导。在$[\varepsilon,y]$上用牛顿-莱布尼茨公式（Newton-Leibniz formula），再让${\varepsilon\to0^+}$。
+    - |
+      （1）由中值定理，${x_1<x_2}$时${g(x_2)-g(x_1)=g'(\xi)(x_2-x_1)<0}$，$g$严格递减。设${y\in J}$。因为$X$只在这个开区间里取值，${g(X)\le y}$就是${X\ge h(y)}$。由[连续型随机变量与概率密度](lesson:math.probability.continuous-distributions#thm-density)定理 1 的 (2)，${P\bigl(X=h(y)\bigr)=0}$（对讲解里约定的密度也成立），所以${F_Y(y)=1-F_X\bigl(h(y)\bigr)}$。
+
+      在$I$里取${d>h(y)}$。由定理 1 的式子，${f_X(x)=f_Y\bigl(g(x)\bigr)|g'(x)|=-f_Y\bigl(g(x)\bigr)g'(x)}$。由[定积分的换元](lesson:math.calculus.substitution#thm-substitution-definite)，令${t=g(x)}$（$f_X$有间断点时，照讲解里定理 1 的证明分段、取极限），
+
+      $$
+      F_X(d)-F_X\bigl(h(y)\bigr)=-\int_{h(y)}^{d}f_Y\bigl(g(x)\bigr)g'(x)\,\dd x=\int_{g(d)}^yf_Y(t)\,\dd t.
+      $$
+
+      让$d$沿一列数趋于$I$的右端，${\{X\le d\}}$一个包含于下一个，并是整个样本空间。由概率的连续性（continuity of probability），${F_X(d)\to1}$。同时$g(d)$趋于$J$的左端，那左边的密度是$0$。所以${F_Y(y)=1-F_X\bigl(h(y)\bigr)=\int_{-\infty}^yf_Y(t)\,\dd t}$。
+
+      $J$以外，两边同为$0$或同为$1$。负号来自换元时上下限对调，它和${g'<0}$抵消，所以式子里是$|g'|$。
+
+      （2）${y<0}$时${\{X^2\le y\}}$是空集，而${P(Y\le0)=P(X=0)=0}$。${y>0}$时，${F_Y(y)=P(-\sqrt y\le X\le\sqrt y)=F_X(\sqrt y)-F_X(-\sqrt y)}$。这里用了$X$取$-\sqrt y$的概率是$0$。
+
+      $f$处处连续，由[连续型随机变量与概率密度](lesson:math.probability.continuous-distributions#thm-density)定理 1 的 (4)，${F_X'=f}$。由链式法则，
+
+      $$
+      F_Y'(y)=\frac{f(\sqrt y)}{2\sqrt y}+\frac{f(-\sqrt y)}{2\sqrt y}=f_Y(y),\qquad y>0.
+      $$
+
+      $f_Y$在$(0,+\infty)$上连续。对${0<\varepsilon<y}$，由牛顿-莱布尼茨公式，${F_Y(y)-F_Y(\varepsilon)=\int_\varepsilon^yf_Y(t)\,\dd t}$。${\varepsilon\to0^+}$时，${F_Y(\varepsilon)=F_X(\sqrt\varepsilon)-F_X(-\sqrt\varepsilon)\to0}$，因为$F_X$连续。
+
+      所以右边在$0$处的反常积分收敛，${F_Y(y)=\int_{-\infty}^yf_Y(t)\,\dd t}$。$f_Y$是$Y$的密度。${f(0)>0}$时，这个密度在$0$附近无界。
+  reference: |
+    （1）由中值定理，${g'<0}$时$g$严格递减。${\{Y\le y\}=\{X\ge h(y)\}}$，单点的概率是$0$，所以${F_Y(y)=1-F_X\bigl(h(y)\bigr)}$。用${f_X(x)=-f_Y\bigl(g(x)\bigr)g'(x)}$换元，上下限对调的负号和${g'<0}$抵消。$d$趋于$I$的右端时，由概率的连续性，${F_X(d)\to1}$。要交代$J$以外的$y$，和$f_X$有间断点时分段、取极限。只写「同理」、不写出负号怎样抵消，算部分。
+
+    （2）${y>0}$时${F_Y(y)=F_X(\sqrt y)-F_X(-\sqrt y)}$，链式法则求导得所给的式子。还要说明它的积分正是$F_Y$：在$[\varepsilon,y]$上用牛顿-莱布尼茨公式，${\varepsilon\to0^+}$时${F_Y(\varepsilon)\to0}$。只求导、不说明$F_Y$是$f_Y$的积分，算部分。
+
+- id: p6
+  tier: hard
+  statement: |
+    设讲解里定理 1 的条件都成立，记号照那里的用，$f_Y$是定理 1 给出的密度。$I$、$J$端点处的积分按反常积分理解。
+
+    （1）证明：$\int_J|y|f_Y(y)\,\dd y$和$\int_I|g(x)|f_X(x)\,\dd x$同时收敛或同时发散。
+
+    （2）都收敛时，证明${\int_Jyf_Y(y)\,\dd y=\int_Ig(x)f_X(x)\,\dd x}$。这说明对这样的$g$，两种算法给出同一个:term[期望]{id="math.probability.expectation"}。一种是[连续型随机变量与概率密度](lesson:math.probability.continuous-distributions#def-continuous-expectation)一节的积分式$\int g(x)f_X(x)\,\dd x$。另一种是先求$Y$的密度，再照定义求期望。
+  hints:
+    - |
+      先在$I$里的一段$[c,d]$上比较两个积分，用定积分的换元${t=g(x)}$。再让$c$、$d$分别趋于$I$的两端。
+    - |
+      设${g'>0}$。由定理 1 的式子，${f_X(x)=f_Y\bigl(g(x)\bigr)g'(x)}$。换元得${\int_c^d|g(x)|f_X(x)\,\dd x=\int_{g(c)}^{g(d)}|t|f_Y(t)\,\dd t}$。被积函数不取负值。
+    - |
+      设${g'>0}$，${g'<0}$时上下限对调，写法相同。在$I$里取${c<d}$。由定理 1，${f_X(x)=f_Y\bigl(g(x)\bigr)g'(x)}$。由[定积分的换元](lesson:math.calculus.substitution#thm-substitution-definite)，令${t=g(x)}$（$f_X$有间断点时，照讲解里定理 1 的证明分段、取极限），
+
+      $$
+      \int_c^d|g(x)|f_X(x)\,\dd x=\int_c^d\bigl|g(x)\bigr|f_Y\bigl(g(x)\bigr)g'(x)\,\dd x=\int_{g(c)}^{g(d)}|t|f_Y(t)\,\dd t.
+      $$
+
+      （1）让$[c,d]$往两头伸展到整个$I$，换元后的区间也就伸展到整个$J$。两边的被积函数都不取负值，所以两边一起只增不减。左边有上界，当且仅当右边有上界：两个反常积分同时收敛或同时发散。
+
+      （2）去掉绝对值，同样有${\int_c^dg(x)f_X(x)\,\dd x=\int_{g(c)}^{g(d)}tf_Y(t)\,\dd t}$。由第（1）问，两边都绝对收敛，伸展到两端时两边的极限都存在且相等。因为$J$外的密度是$0$，右边就是$\E(Y)$。左边就是那一节说的积分式$\int g(x)f_X(x)\,\dd x$，所以两种算法给出同一个期望，也同时说没有期望。
+
+      那一节写那个积分式时，要求$g$在每个有限区间上有界。例 1 的正切函数在$I$的两端附近无界，不合那个要求，可上面的积分照样有意义，两种算法照样一样。
+  reference: |
+    在$[c,d]\subseteq I$上，由${f_X=f_Y(g)\,|g'|}$和定积分的换元，${\int_c^d|g|f_X\,\dd x=\int_{g(c)}^{g(d)}|t|f_Y\,\dd t}$（${g'<0}$时上下限对调）。
+
+    （1）被积函数不取负值，$c$、$d$趋于$I$的两端时，两边单调地趋于同一个值，有限或无穷，所以同时收敛。（2）去掉绝对值同样相等，在绝对收敛下取极限。要说清$g(c)$、$g(d)$趋于$J$的两端，$f_X$有间断点时分段、取极限。只对有限区间换元、不交代端点的极限，算部分。
+
+- id: p7
+  tier: thinking
+  statement: |
+    计算机模拟一颗均匀的骰子，常见的写法是取$\lfloor6U\rfloor+1$。这里$U$是$[0,1)$里的均匀随机数，取整号表示不超过它的最大整数。
+
+    （1）说明它取$1$到$6$每个值的概率都是$\frac16$。有人写成$\mathrm{round}(5U)+1$，这里$\mathrm{round}$是四舍五入到整数。照这个写法，点数是$1$和$6$的概率各是多少？中间四个呢？
+
+    （2）骰子的点数$X$的:term[分布函数]{id="math.probability.cumulative-distribution-function"}$F$是台阶形的，有水平段也有跳跃，讲解里的定理 2 用不上。把$F^{-1}(u)$换成${G(u)=\min\{x:F(x)\ge u\}}$（${0<u<1}$）。对骰子写出$G$，它和$\lfloor6u\rfloor+1$有什么关系？
+
+    （3）设$F$是任何一个满足[分布函数](lesson:math.probability.distribution-functions#thm-cdf-properties)定理 3 那四条的函数，${0<u<1}$。说明${\{x:F(x)\ge u\}}$里有最小的数，并且${G(u)\le x}$当且仅当${u\le F(x)}$。由此说明$G(U)$的分布函数正是$F$，这里$U$只取开区间里的值。
+
+    可以承认实数的这条性质：有下界的非空实数集有最大的下界。它叫作:term[下确界]{id="math.analysis.infimum"}（infimum），见[实数的完备性](lesson:math.analysis.completeness#def-infimum)。
+
+    这里用到了右连续的哪一点？这和[分布函数](lesson:math.probability.distribution-functions)一节那条不证的定理是什么关系？
+  hints:
+    - |
+      （1）${\lfloor6U\rfloor+1=k}$是$U$落在哪一段里？四舍五入时，$5U$落在哪一段会舍成$0$，哪一段会入成$5$？
+
+      （2）${F(x)\ge u}$对哪些$x$成立？$F$在整数处往上跳。
+
+      （3）${\{x:F(x)\ge u\}}$是不是一段往右无限延伸的区间？它的左端点算不算在里面？
+    - |
+      （1）${\frac{k-1}6\le U<\frac k6}$。${\mathrm{round}(5U)=0}$就是${0\le5U<0.5}$。${\mathrm{round}(5U)=5}$就是${4.5\le5U<5}$。
+
+      （2）${\frac{k-1}6<u\le\frac k6}$时${G(u)=k}$。
+
+      （3）由$F$单调不减，$x$在集合里时，比$x$大的数也在。${x\to-\infty}$时${F(x)\to0}$，集合有下界。取它的:term[下确界]{id="math.analysis.infimum"}$x_0$。在$x_0$右边取一列趋于它的数，用右连续。
+    - |
+      （1）${\lfloor6U\rfloor+1=k}$就是${k-1\le6U<k}$，即${\frac{k-1}6\le U<\frac k6}$。这一段长$\frac16$，概率是$\frac16$。
+
+      换成四舍五入，${\mathrm{round}(5U)=0}$就是${0\le U<0.1}$，长$\frac1{10}$。${\mathrm{round}(5U)=5}$就是${0.9\le U<1}$，也长$\frac1{10}$。中间的四个值$j$，各对应${j-0.5\le5U<j+0.5}$，长$\frac15$。
+
+      所以点数是$1$和$6$的概率各是$\frac1{10}$。中间四个各是$\frac15$，两头只占到中间的一半，这样的骰子不均匀。
+
+      （2）${\frac{k-1}6<u\le\frac k6}$时，${F(x)\ge u}$就是${x\ge k}$。所以${G(u)=k}$。在${u=\frac16,\dots,\frac56}$这五个点上，${\lfloor6u\rfloor+1=G(u)+1}$。这几个点和${u=0}$的概率都是$0$，两种写法造出的点数分布一样。
+
+      （3）记${S_u=\{x:F(x)\ge u\}}$。${x\to+\infty}$时${F(x)\to1>u}$，$S_u$不空。${x\to-\infty}$时${F(x)\to0<u}$，$S_u$有下界。$F$单调不减，$x$在$S_u$里时，比它大的也在。
+
+      由题干承认的那条性质，$S_u$有:term[下确界]{id="math.analysis.infimum"}$x_0$。$x_0+\frac1n$不是下界，所以$S_u$里有比它小的数。$S_u$往右封闭，$x_0+\frac1n$也就在$S_u$里。
+
+      由右连续，${F(x_0)=\lim F\bigl(x_0+\frac1n\bigr)\ge u}$。所以$x_0$在$S_u$里，它就是最小的数$G(u)$。
+
+      ${u\le F(x)}$时，$x$就在这个集合里，所以${G(u)\le x}$。反过来，${G(u)\le x}$时，由单调性，${F(x)\ge F\bigl(G(u)\bigr)\ge u}$。所以${P\bigl(G(U)\le x\bigr)=P\bigl(U\le F(x)\bigr)=F(x)}$。
+
+      右连续用在下确界本身也在$S_u$里。要是$F$在跳跃点只是左连续，$F(x_0)$可能小于$u$，最小的数就不存在。
+
+      这就是那条定理的证明，前提是先承认有均匀分布的$U$，和题干里实数的那条性质。$F$连续、严格递增时，$G$就是$F^{-1}$，回到讲解的定理 2。计算机造离散型的随机数，常用的也是这个办法。
+  reference: |
+    （1）${\lfloor6U\rfloor+1=k}$即${\frac{k-1}6\le U<\frac k6}$，概率是$\frac16$。$\mathrm{round}(5U)+1$取$1$和$6$的概率各是$\frac1{10}$（$U$在$[0,0.1)$、$[0.9,1)$里），取$2$到$5$各是$\frac15$。要答到「两头的段只有中间的一半长」。
+
+    （2）${\frac{k-1}6<u\le\frac k6}$时${G(u)=k}$，和$\lfloor6u\rfloor+1$只在$\frac16,\dots,\frac56$这五点不同（$u=0$处$G$没有定义），概率是$0$。
+
+    （3）$S_u$不空、有下界、往右封闭。下确界$x_0$由右连续满足${F(x_0)\ge u}$，所以是最小值。${G(u)\le x}$当且仅当${u\le F(x)}$，所以$G(U)$的分布函数是$F$。答到「右连续保证最小值取得到」「这证明了满足四条的函数都是分布函数，前提是有均匀分布的$U$」即可。只说「取反函数」、不处理水平段和跳跃，算部分。
+
+- id: p8
+  tier: thinking
+  statement: |
+    1881 年，纽科姆（Newcomb）注意到，对数表前面几页比后面几页磨损得厉害。前面几页查的是首位数字小的数。1938 年，本福特（Benford）整理了许多来源的数据，发现首位数字是$1$的约占$30\%$。后人把这叫作本福特定律（Benford's law）。
+
+    它不是对所有数据都成立。常被举出的是跨好几个数量级的数据，例如各地的人口、公司账目里的金额。
+
+    （1）设$X$是正的随机变量，$\lg X$的小数部分记作$V$。设$V$服从$[0,1]$上的:term[均匀分布]{id="math.probability.uniform-distribution"}，取值都在$[0,1)$里。证明：$X$的首位数字是$d$的概率是$\lg\bigl(1+\frac1d\bigr)$。${d=1}$时约是多少？
+
+    （2）成年人的身高（以米为单位）为什么不合这条定律？换成以厘米为单位呢？用$V$说明。
+
+    （3）审计时有人拿它筛查账目：把金额首位数字的比例和$\lg\bigl(1+\frac1d\bigr)$比。为什么偏离大的只能当作要细查的线索，不能当作造假的证据？
+  hints:
+    - |
+      （1）首位数字是$d$，就是$X$落在某个${[d\cdot10^k,(d+1)\cdot10^k)}$里。这里$k$是整数。取对数，这对$V$是什么条件？
+
+      （2）身高大约在哪个范围里？$V$会落在$[0,1)$的哪一小段？
+
+      （3）哪些正当的原因，也会让首位数字偏离？
+    - |
+      （1）${d\cdot10^k\le X<(d+1)\cdot10^k}$就是${\lg d\le V<\lg(d+1)}$，这一段长${\lg(d+1)-\lg d}$。
+
+      （2）身高在$1.4$到$2.1$米之间。$V$挤在${\lg1.4\approx0.15}$到${\lg2.1\approx0.32}$之间，远不是均匀的。
+
+      （3）定价、上限、按固定规则开出的金额，首位数字本来就会扎堆。
+    - |
+      （1）记${\lg X=k+V}$，$k$是整数，于是${X=10^k\cdot10^V}$。因为${1\le10^V<10}$，首位数字就是$10^V$的整数部分。它是$d$，当且仅当${d\le10^V<d+1}$，即${\lg d\le V<\lg(d+1)}$。$V$均匀，概率是这一段的长${\lg(d+1)-\lg d=\lg\bigl(1+\frac1d\bigr)}$。
+
+      ${d=1}$时概率是${\lg2\approx0.301}$。${d=9}$时只有约$0.046$。
+
+      （2）成年人的身高大约在$1.4$到$2.1$米之间。首位数字几乎总是$1$，个别是$2$，远多于三成。$V$只落在约$0.15$到$0.32$这一小段里，不是均匀的。换成厘米，身高乘$100$，$\lg X$只加了整数，$V$不变。
+
+      首位数字也照样几乎总是$1$。身高跨不到一个数量级，$V$挤在一小段里，就铺不匀。
+
+      （3）这条定律是对许多数据的经验描述，不是定理。某一份账目不合它，可能有正当的原因。商品定价、报销上限、按固定比例算出的金额，首位数字本来就会扎堆。
+
+      编出来的数字不一定照这个比例，所以偏离大值得细查。可偏离只说明它不像一份自然形成的数据，要定是不是造假，还得一笔一笔去核。
+  reference: |
+    （1）首位为$d$等价于${\lg d\le V<\lg(d+1)}$，$V$均匀，概率是${\lg\bigl(1+\frac1d\bigr)}$。${d=1}$时约是$0.301$。要写出${X=10^k\cdot10^V}$这一步。
+
+    （2）身高跨不到一个数量级，$V$挤在约$[0.15,0.32]$里，几乎都以$1$开头。乘$100$只把$\lg X$平移$2$，$V$不变，结论一样。答到「$V$集中、不均匀」即可。
+
+    （3）定律是经验规律，有正当的偏离原因（定价、上限、按规则算出的金额）。偏离只是线索，要逐笔核查。答到「不是所有数据都服从、偏离不等于造假」即可。
