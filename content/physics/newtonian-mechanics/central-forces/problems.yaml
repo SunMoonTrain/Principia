@@ -16,7 +16,7 @@
     - |
       $r_0=\frac{(5.30\times10^{10})^2}{6.67\times10^{-11}\times5.97\times10^{24}}\approx7.05\times10^6\,\mathrm m$。
   solution: |
-    引力的有效势$-\frac{GMm}r+\frac{L^2}{2mr^2}$在$r_0=\frac{L^2}{GMm^2}=\frac{(L/m)^2}{GM}$处最小，圆轨道的半径就是它：$r_0=\frac{(5.30\times10^{10})^2}{6.67\times10^{-11}\times5.97\times10^{24}}\approx7.05\times10^6\,\mathrm m$。也可以用圆轨道的速率$v=\sqrt{\frac{GM}r}$和$\frac Lm=rv$验证：$\frac Lm=\sqrt{GMr}$，同样得到这个半径。
+    引力的有效势$-\frac{GMm}r+\frac{L^2}{2mr^2}$在$r_0=\frac{L^2}{GMm^2}=\frac{(L/m)^2}{GM}$处最小，圆轨道的半径就是它：$r_0=\frac{(5.30\times10^{10})^2}{6.67\times10^{-11}\times5.97\times10^{24}}\approx7.05\times10^6\,\mathrm m$。也可以用圆轨道的速率$v=\sqrt{\frac{GM}r}$和${\frac Lm=rv}$验证：$\frac Lm=\sqrt{GMr}$，同样得到这个半径。
 
 - id: p2
   tier: easy
@@ -127,7 +127,7 @@
     - |
       绳长不变，$r$增大多少，重物就升高多少，重物的速率是$|v_r|$。绳子对小球的力指向小孔，小球对小孔的角动量守恒。
     - |
-      绳子对两个物体做的功一正一负，相加为零；机械能$E=\frac12(m+M)v_r^2+\frac{L^2}{2mr^2}+Mgr+$常数。
+      绳子对两个物体做的功一正一负，相加为零；机械能${E=\frac12(m+M)v_r^2+\frac{L^2}{2mr^2}+Mgr+}$常数。
     - |
       有效势$Mgr+\frac{L^2}{2mr^2}$的最低点满足$Mg=\frac{L^2}{mr^3}$。
   reference: |

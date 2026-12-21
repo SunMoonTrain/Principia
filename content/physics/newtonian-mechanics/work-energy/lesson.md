@@ -22,7 +22,7 @@ status: reviewed
 ::anchor{id="def-work"}
 大小、方向都不变的:term[力]{id="physics.newtonian-mechanics.force"}$\vb F$作用在沿直线运动的质点上，质点的:term[位移]{id="physics.newtonian-mechanics.displacement"}（displacement）是$\Delta\vb r$，点积（dot product）$W=\vb F\cdot\Delta\vb r=F|\Delta\vb r|\cos\theta$叫作这个力做的:term[功]{id="physics.newtonian-mechanics.work"}（work），$\theta$是力和位移的夹角。功的单位是焦耳，$1\,\mathrm J=1\,\mathrm{N\cdot m}$。
 
-为什么这样定义：只有沿位移方向的分力$F\cos\theta$让质点变快或变慢，垂直于位移的分力只改变运动的方向，这一点下面会说明。所以功只算沿位移的分力，乘上位移的大小。边界情况：$\theta>90^\circ$时功是负的，例如竖直上抛的物体上升时，:term[重力]{id="physics.newtonian-mechanics.weight"}（weight）做负功；力和位移垂直时不做功，提着水桶水平走时，手对水桶的力就不做功。
+为什么这样定义：只有沿位移方向的分力$F\cos\theta$让质点变快或变慢，垂直于位移的分力只改变运动的方向，这一点下面会说明。所以功只算沿位移的分力，乘上位移的大小。边界情况：${\theta>90^\circ}$时功是负的，例如竖直上抛的物体上升时，:term[重力]{id="physics.newtonian-mechanics.weight"}（weight）做负功；力和位移垂直时不做功，提着水桶水平走时，手对水桶的力就不做功。
 
 ### 功率与变力的功
 
