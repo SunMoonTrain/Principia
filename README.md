@@ -117,6 +117,8 @@ docs/
 | `npm run listings -- [范围…]` | 检查 Rust、TypeScript、Python 清单，显示输出和出错行；范围写学科、领域或小节 id，省略时检查全部 |
 | `npm run verify` | 跑 `tools/verify/` 下的全部验算脚本，和标准答案比对 |
 | `npm run statements -- [范围…] [--tier easy,medium]` | 只导出题干；范围写学科、领域或小节的 id，不写就是全部 |
+| `npm run check -- <小节 id>` | 写稿、审查时一次查完一节：汉字数和 `minutes`、句长、每句公式个数、每段句数、术语漏标、文件头和题目的硬规矩；有不合规矩的项退出码是 1 |
+| `npm run check:page -- <小节 id>` | 先 `npm run build`；在无头浏览器里按 768 宽打开这一节，点开全部提示和解答，查横向滚动、公式报错、断行、溢出、图上文字出界和重叠。自己起服务，进度写系统临时目录，不碰 `progress/` |
 | `npm test` | 单元测试（Vitest） |
 | `npm run typecheck` | 类型检查 |
 
