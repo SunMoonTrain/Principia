@@ -48,14 +48,28 @@ const lessonParser = unified()
 
 const fragmentParser = unified().use(remarkParse).use(remarkGfm, { singleTilde: false }).use(remarkMath).use(remarkDirective);
 
+/**
+ * 「$$公式$$」写在一行里（开头的 $$ 后面紧跟着公式），remark-math 解析成行内公式，页面上靠左、小号，不是行间公式。
+ * 节点里看不出用了几个 $，解析完对着原文在节点上记一笔，renderMath 里报警告。
+ */
+function markDoubleDollar(tree: MdNode, src: string): MdNode {
+  const visit = (node: MdNode): void => {
+    const start = node.position?.start.offset;
+    if (node.type === 'inlineMath' && start !== undefined && src.startsWith('$$', start)) node.data = { ...node.data, doubleDollar: true };
+    node.children?.forEach(visit);
+  };
+  visit(tree);
+  return tree;
+}
+
 /** 解析整个 lesson.md（含文件头），节点上的行号就是文件里的行号。 */
 export function parseLessonMarkdown(src: string): MdNode {
-  return lessonParser.runSync(lessonParser.parse(src)) as unknown as MdNode;
+  return markDoubleDollar(lessonParser.runSync(lessonParser.parse(src)) as unknown as MdNode, src);
 }
 
 /** 解析一个文字字段（不认文件头）。 */
 export function parseFragment(src: string): MdNode {
-  return fragmentParser.runSync(fragmentParser.parse(src)) as unknown as MdNode;
+  return markDoubleDollar(fragmentParser.runSync(fragmentParser.parse(src)) as unknown as MdNode, src);
 }
 
 export interface RefLesson {
@@ -132,6 +146,9 @@ function renderMath(node: MdNode, ctx: MdContext): void {
   const start = lineOf(ctx, node) ?? 1;
   const multiline = node.position ? node.position.end.line > node.position.start.line : false;
   const lineAt = (position = 0) => start + (display && multiline ? 1 : 0) + countNewlines(tex.slice(0, position));
+  if (node.data?.doubleDollar) {
+    ctx.diags.warn(ctx.file, start, '「$$公式$$」写在一行里会被当成行内公式（靠左、小号）：行间公式要让 $$、公式、$$ 各占一行', `公式：${tex}`);
+  }
   const result = compileTex(tex, display, ctx.macros);
   if (result.problems.length || result.html === undefined) {
     ctx.diags.error(ctx.file, lineAt(result.position), `公式无法渲染：${result.problems.join('；')}`, `公式：${tex}`);

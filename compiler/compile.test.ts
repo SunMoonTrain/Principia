@@ -296,6 +296,27 @@ describe('公式能渲染、但多半是反斜杠被吃掉了：只警告，指�
   });
 });
 
+describe('「$$公式$$」写在一行里会被当成行内公式：只警告，指出文件和行号', () => {
+  function warnings(root: string): Diagnostic[] {
+    const { report } = compileContent(root);
+    expect(report.errors).toEqual([]);
+    return report.warnings.filter((w) => !w.message.includes('还是 outline'));
+  }
+
+  // edit 用的是 String.replace：替换串里要写 $$$$，换出来才是 $$
+  it('正文里独占一行的 $$公式$$', () => {
+    const root = fixture();
+    const line = edit(root, LESSON, '$$\n1-\\frac{1}{n} > 1-\\varepsilon ,\n$$', '$$$$1-\\frac{1}{n} > 1-\\varepsilon ,$$$$');
+    expect(warnings(root)).toMatchObject([{ file: LESSON, line, message: expect.stringContaining('各占一行') }]);
+  });
+
+  it('题目文字里夹在句子中间的 $$公式$$ 也查', () => {
+    const root = fixture();
+    const line = edit(root, PROBLEMS, '求$\\sup A$。\n', '求$$$$\\sup A$$$$。\n');
+    expect(warnings(root)).toMatchObject([{ file: PROBLEMS, line, message: expect.stringContaining('各占一行') }]);
+  });
+});
+
 describe('动画组件块（台阶 7）', () => {
   const findAll = (node: Rich | Rich['children'][number], tag: string): Element[] => {
     const own = node.type === 'element' && node.tagName === tag ? [node] : [];
