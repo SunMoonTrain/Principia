@@ -1,0 +1,274 @@
+- id: p1
+  tier: easy
+  statement: |
+    七段数码管（seven-segment display）用 a 到 g 七段拼出数字。a 在顶上，b 在右上，c 在右下，d 在底下，e 在左下，f 在左上，g 在中间。照常见的写法，各数字点亮的段是：
+
+    | 数字 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+    | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+    | 段 | abcdef | bc | abdeg | abcdg | bcfg | acdfg | acdefg | abc | abcdefg | abcdfg |
+
+    一台计算器的 g 段坏了，怎么也不亮，其余各段正常。它显示 0 到 9 中的一个数字，你只看屏幕。:term[样本空间]{id="math.probability.sample-space"}（sample space）取${\Omega=\{0,1,\dots,9\}}$，由屏幕能判断的事件组成的$\sigma$代数有几个集合？
+  answer:
+    type: number
+    value: 512
+    exact: true
+  hints:
+    - |
+      屏幕上看到的是去掉 g 段以后的那些段。显示得一模一样的数字分不开，用定理 3 数一共几组。
+    - |
+      把表里每个数字的 g 去掉，再比一比。去掉以后哪两个数字的段完全一样？
+    - |
+      0 本来就没有 g，8 去掉 g 以后是 abcdef，和 0 一样。其余八个数字去掉 g 以后各不相同，也和 abcdef 不同。所以分成$9$组，由定理 3，这个$\sigma$代数有${2^9=512}$个集合。
+  solution: |
+    去掉 g 段，0 和 8 都显示 abcdef。其余的是：1 bc，2 abde，3 abcd，4 bcf，5 acdf，6 acdef，7 abc，9 abcdf。
+
+    只有 0 和 8 显示得一样，分成$9$组。由定理 3，这个$\sigma$代数有${2^9=512}$个集合。没注意到 0 和 8 分不开，会错数成${2^{10}=1024}$。「要显示的数字是 0」这个事件就判断不了。
+
+- id: p2
+  tier: easy
+  statement: |
+    设${\Omega=\N^+}$（正整数集）。下面每一项都是由正整数集的一些子集$S$组成的集族，哪些是$\Omega$上的:term[$\sigma$代数]{id="math.probability.sigma-algebra"}？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        这样的全部$S$：每个正整数都和比它大 3 的数同属于或同不属于它
+      - |
+        偶数集的全部子集，以及包含全体奇数的全部子集
+      - |
+        这样的全部$S$：$1$和$2$同属于或同不属于它
+      - |
+        ${\{\varnothing,\{1\},\Omega\setminus\{1\},\Omega\}}$和${\{\varnothing,\{2\},\Omega\setminus\{2\},\Omega\}}$里的集合，合在一起
+      - |
+        这样的全部$S$，再加上$\varnothing$和$\Omega$：它和它的补集里都有无穷多个偶数
+    value: [1, 2, 3]
+  hints:
+    - |
+      逐项查定义的三条：含$\Omega$，对补集封闭，对一列的并封闭。不是的，找出补集或并不在其中的例子。
+    - |
+      选项 A：$S$不含$k$时，会不会含$k+3$？选项 B：偶数集的子集，补集包含什么？选项 D：${\{1\}\cup\{2\}}$在不在里面？选项 E：试试$4$的倍数组成的集合，和其余的偶数组成的集合。
+    - |
+      选项 A：条件说一个数和比它大 3 的数同在或同不在$S$里，对补集也一样成立。一列满足条件的集合，并也满足，所以是$\sigma$代数。选项 C 同理，补集、并都还满足条件。
+
+      选项 B：偶数集的子集，补集包含全体奇数，反过来也一样。一列集合里有一个包含全体奇数时，并也包含全体奇数，否则并是偶数集的子集。所以是$\sigma$代数。
+
+      选项 D：${\{1\}\cup\{2\}=\{1,2\}}$不在里面。选项 E：$4$的倍数组成的集合在里面，其余的偶数组成的集合也在。它们并起来是偶数集，补集里没有偶数，不在里面。选 A、B、C。
+  solution: |
+    选项 A 里的$S$都是除以$3$余数相同的几类数的并。条件对$S$和它的补集是一样的，所以补集也满足条件，并也满足。选项 C 同理。
+
+    选项 B：偶数集的子集和包含全体奇数的集合互为补集。一列里有一个包含全体奇数，并就包含全体奇数，否则并是偶数集的子集。
+
+    选项 D 缺$\{1,2\}$。选项 E 里，$4$的倍数组成的集合和其余的偶数组成的集合都在其中。它们的并是偶数集，却不在其中。选 A、B、C。
+
+    选项 D 说明，两个$\sigma$代数里的集合合在一起，不一定是$\sigma$代数。
+
+- id: p3
+  tier: medium
+  statement: |
+    按最简单的遗传模型（设）：ABO 血型由一对基因决定，每个是 A、B、O 之一。AA、AO 是 A 型，BB、BO 是 B 型，AB 是 AB 型，OO 是 O 型。Rh 血型由另一对基因决定，DD、Dd 是 Rh 阳性，dd 是 Rh 阴性。
+
+    :term[样本空间]{id="math.probability.sample-space"}（sample space）取一个人的两对基因，如「AO、Dd」，基因对不计次序。体检报告只写 ABO 血型，以及 Rh 是阴性还是阳性。由报告能判断的事件组成一个$\sigma$代数。依次求两个数：这个$\sigma$代数里集合的个数，$\Omega$的子集里由报告判断不了的个数。
+  answer:
+    type: tuple
+    value: [256, 261888]
+    exact: true
+  hints:
+    - |
+      先数$\Omega$有几个:term[样本点]{id="math.probability.sample-point"}（sample point）。报告一样的样本点分不开，分成了几组？再用定理 3。
+    - |
+      ABO 的基因对有 6 种，Rh 的有 3 种，$\Omega$有${6\times3=18}$个样本点。报告相同的分在一组：ABO 血型 4 种，Rh 阴阳 2 种。
+    - |
+      共${4\times2=8}$组，每组都不空，例如 A 型、Rh 阴性的有「AA、dd」「AO、dd」。由定理 3，这个$\sigma$代数有${2^8=256}$个集合。$\Omega$有${2^{18}=262144}$个子集，判断不了的有${262144-256=261888}$个。填$(256,\ 261888)$。
+  solution: |
+    ABO 的基因对有 AA、AO、BB、BO、AB、OO 六种，Rh 的有 DD、Dd、dd 三种，$\Omega$有$18$个样本点。报告相同的样本点，对报告能判断的每个事件同属于或同不属于。按报告分组，得到$8$组，都不空。
+
+    由定理 3，这个$\sigma$代数有${2^8=256}$个集合。$\Omega$的子集共有${2^{18}=262144}$个，判断不了的有$261888$个。例如「这个人带 O 基因」：A 型里有 AO 也有 AA，判断不了。
+
+- id: p4
+  tier: medium
+  statement: |
+    和例 2 一样，在$[0,1)$里随机取一个数，用不以 9 循环结尾的十进制写法。求「十进制展开里第一个数字 7 出现在第偶数位上」的概率（保留四位小数）。
+  answer:
+    type: number
+    value: 9/19
+  tolerance: { abs: 0.00006 }
+  hints:
+    - |
+      按第一个 7 出现在第几位，把这个事件拆开。「第一个 7 在第$n$位」只管前$n$位，是有限个区间的并。
+    - |
+      前$n-1$位都不是 7、第$n$位是 7 的数位串有$9^{n-1}$个。每个数位串对应一个长$10^{-n}$的区间。所以第一个 7 在第$n$位的概率是${0.1\times0.9^{n-1}}$。
+    - |
+      这些事件两两互斥（pairwise mutually exclusive），取${n=2,4,6,\dots}$并起来，就是所求的事件。由可数可加性和几何级数（geometric series）的和，概率是
+
+      $$
+      0.1\times\bigl(0.9+0.9^3+0.9^5+\cdots\bigr)=\frac{0.09}{1-0.81}=\frac9{19}\approx0.4737 .
+      $$
+  solution: |
+    记$B_n$为「第一个 7 在第$n$位」。前$n-1$位都不是 7、第$n$位是 7 的数位串有$9^{n-1}$个。每个对应一个长$10^{-n}$的区间，所以${P(B_n)=0.1\times0.9^{n-1}}$。
+
+    各个$B_n$两两互斥，所求事件是$B_2,B_4,B_6,\dots$的并。由:term[可数可加性]{id="math.probability.countable-additivity"}，概率是${\sum_{j=1}^{\infty}0.1\times0.9^{2j-1}=\frac{0.09}{0.19}=\frac9{19}}$，约为$0.4737$。
+
+    同样算出第一个 7 在第奇数位的概率是$\frac{10}{19}$，两者之和是$1$。剩下的「没有 7」概率是$0$，和例 2 对得上。第一位就有机会出现 7，所以奇数位稍占便宜。
+
+- id: p5
+  tier: hard
+  statement: |
+    设$X$是随机变量，${g:\R\to\R}$在每一点都连续。对实数$y$，令${U=\{x\in\R:g(x)>y\}}$。
+
+    （1）证明：$U$是那些端点都是有理数、又含于$U$的开区间的并。这样的开区间至多可数个。
+
+    （2）由此证明$g(X)$是随机变量，即定理 5。
+
+    （3）取整函数（floor function）$\lfloor x\rfloor$（不超过$x$的最大整数）不连续。$\lfloor X\rfloor$是不是随机变量？
+  hints:
+    - |
+      （1）要证每个${a\in U}$都落在一个这样的开区间里。先由连续找出$a$附近整段在$U$里的开区间，再在里面取有理数。（2）用定理 4。（3）直接看${\{\lfloor X\rfloor\le y\}}$是哪个集合。
+    - |
+      （1）取${\varepsilon=g(a)-y}$。由连续，有${\delta>0}$使${(a-\delta,a+\delta)\subseteq U}$。开区间里有有理数，见[可数集的子集与有理数集](lesson:math.logic-sets.countable-subsets)第 5 题（1）。数开区间时，把每个开区间对应到它的两个端点组成的数对。
+
+      （3）整数不超过$y$，就是不超过$\lfloor y\rfloor$。所以${\lfloor x\rfloor\le y}$当且仅当${x<\lfloor y\rfloor+1}$。
+    - |
+      （1）设${a\in U}$，${\varepsilon=g(a)-y>0}$。$g$在$a$处连续，即${\lim_{x\to a}g(x)=g(a)}$（见[连续与间断](lesson:math.calculus.continuity#def-continuous)）。照[函数极限的直观](lesson:math.calculus.limits-intuition#def-limit)里极限的意思，自变量离$a$足够近时，函数值和$g(a)$相差不到$\varepsilon$。函数值大于${g(a)-\varepsilon=y}$，所以有${\delta>0}$，使${(a-\delta,a+\delta)\subseteq U}$。
+
+      开区间$(c,d)$里有有理数，见[可数集的子集与有理数集](lesson:math.logic-sets.countable-subsets)第 5 题（1）。关键一步是：取正整数${n>\frac1{d-c}}$，令$m$为大于$nc$的最小整数。则${c<\frac mn<d}$。
+
+      在$a$左边那一段里取有理数$r$，右边那一段里取有理数$s$。于是${a\in(r,s)\subseteq U}$。这样的开区间又都含于$U$，所以它们的并恰好是$U$。这里把这样的开区间全部取来，用不着逐个挑选。
+
+      每个这样的开区间由端点定下，端点组成的数对在$\Q\times\Q$里。$\Q\times\Q$可数（[等势与可数集](lesson:math.logic-sets.countable-sets#thm-pairs-countable)）。所以这样的开区间至多可数（[可数集的子集与有理数集](lesson:math.logic-sets.countable-subsets#thm-injection-countable)）。
+
+      （2）这样的开区间一个也没有时，${U=\varnothing}$。否则把它们排成$I_1,I_2,I_3,\dots$（只有有限个时让最后一个重复下去），${U=\bigcup_{n=1}^{\infty}I_n}$。开区间是博雷尔集，所以$U$是博雷尔集。由定理 4，${\{g(X)>y\}=\{X\in U\}}$是事件。
+
+      它的补集${\{g(X)\le y\}}$也是事件。$y$是任取的，所以$g(X)$是随机变量。
+
+      （3）是。由第 2 级提示，${\{\lfloor X\rfloor\le y\}=\{X<\lfloor y\rfloor+1\}}$。它是区间$(-\infty,\lfloor y\rfloor+1)$的原像，由定理 4 是事件。所以连续只是$g(X)$是随机变量的充分条件，不是必要条件。
+  reference: |
+    （1）连续加$\varepsilon=g(a)-y$给$(a-\delta,a+\delta)\subseteq U$。两侧取有理数（阿基米德性质，链上 `countable-subsets` 第 5 题（1），提示写了关键一步），得$a\in(r,s)\subseteq U$。把所有这样的有理端点区间全部取来，不用选择。它们单射到$\Q\times\Q$，至多可数。
+
+    （2）$U$是至多可数个开区间的并（或空集），是博雷尔集。定理 4 给$\{g(X)>y\}\in\mathcal F$，取补。
+
+    （3）$\{\lfloor X\rfloor\le y\}=\{X<\lfloor y\rfloor+1\}$，是事件，所以$\lfloor X\rfloor$是随机变量。连续是充分不必要的。
+
+- id: p6
+  tier: hard
+  statement: |
+    设$X$、$Y$是同一个:term[概率空间]{id="math.probability.probability-space"}$(\Omega,\mathcal F,P)$上的随机变量。$X+Y$在每个样本点处的值是两者的值之和，$XY$是两者的值之积。
+
+    （1）证明：对每个实数$z$，
+
+    $$
+    \{X+Y>z\}=\bigcup_{r\in\Q}\bigl(\{X>r\}\cap\{Y>z-r\}\bigr) .
+    $$
+
+    由此证明$X+Y$是随机变量。
+
+    （2）设$c$是实数。证明$cX$是随机变量。
+
+    （3）证明$XY$是随机变量。可以用定理 5。
+  hints:
+    - |
+      （1）右边含于左边好证。左边的$\omega$满足${z-Y(\omega)<X(\omega)}$，在这两个数之间取一个有理数。（2）分${c>0}$、${c=0}$、${c<0}$三种。（3）$XY$能不能用和、差的平方写出来？
+    - |
+      （1）有理数能排成一列，右边是一列事件的并。${\{X>r\}}$是${\{X\le r\}}$的补集。
+
+      （2）${c<0}$时，${\{cX\le x\}}$是${\{X<\frac xc\}}$的补集。${\{X<t\}}$是一列${\{X\le t-\frac1n\}}$的并。（3）${XY=\frac14\bigl((X+Y)^2-(X-Y)^2\bigr)}$。
+    - |
+      （1）设右边的样本点对某个有理数$r$满足${X(\omega)>r}$、${Y(\omega)>z-r}$。两式相加，它在左边。左边的$\omega$满足${z-Y(\omega)<X(\omega)}$，两数之间有有理数，见[可数集的子集与有理数集](lesson:math.logic-sets.countable-subsets)第 5 题（1）。
+
+      关键一步是让分母$n$大于两数之差的倒数。再取分母为$n$、大于$z-Y(\omega)$的分数里最小的那个，它就是要找的有理数$r$。于是${X(\omega)>r}$，${Y(\omega)>z-r}$，$\omega$在右边。
+
+      把$\Q$排成$q_1,q_2,q_3,\dots$（[可数集的子集与有理数集](lesson:math.logic-sets.countable-subsets#thm-rationals-countable)）。每个${\{X>q_k\}}$、${\{Y>z-q_k\}}$都是事件的补集，是事件。由定理 1，它们的交，以及这一列交的并，都是事件。所以${\{X+Y>z\}}$是事件，补集${\{X+Y\le z\}}$也是，$X+Y$是随机变量。
+
+      （2）${c>0}$时，${\{cX\le x\}=\{X\le\frac xc\}}$。${c=0}$时，$cX$是取值为$0$的常值映射，[随机变量与分布列](lesson:math.probability.random-variables#def-random-variable)一节说过它是随机变量。
+
+      ${c<0}$时，${\{cX\le x\}=\{X\ge\frac xc\}}$，它是${\{X<\frac xc\}}$的补集。${\{X<t\}}$是一列${\{X\le t-\frac1n\}}$的并。三种情形都是事件，所以$cX$是随机变量。
+
+      （3）由第（2）问，$-Y$是随机变量，由第（1）问，${X-Y=X+(-Y)}$也是。${t\mapsto t^2}$处处连续，由定理 5，$(X+Y)^2$、$(X-Y)^2$是随机变量。再由第（1）（2）问，${\frac14(X+Y)^2+\bigl(-\frac14\bigr)(X-Y)^2}$是随机变量。展开平方，它在每个样本点处都等于$XY$的值，所以$XY$是随机变量。
+  reference: |
+    （1）$\supseteq$显然。$\subseteq$：$z-Y(\omega)<X(\omega)$之间取有理数（链上 `countable-subsets` 第 5 题（1），提示写了关键一步）。右边是可数个事件的并，取补得$\{X+Y\le z\}\in\mathcal F$。
+
+    （2）$c>0$直接，$c=0$是常值。$c<0$时$\{cX\le x\}=\{X<\frac xc\}^{\mathrm c}$，$\{X<t\}=\bigcup_n\{X\le t-\frac1n\}$。
+
+    （3）$XY=\frac14[(X+Y)^2-(X-Y)^2]$，用（1）（2）和定理 5（$g(t)=t^2$）。答到这一步就好，直接对$\{XY>z\}$分情形也行。
+
+- id: p7
+  tier: thinking
+  statement: |
+    希尔伯特（David Hilbert）1900 年提出了 23 个数学问题。第六个要求用公理处理物理学，排在最前面的是概率论和力学。柯尔莫哥洛夫 1933 年用:term[概率空间]{id="math.probability.probability-space"}回答了概率这一半，其中要定的一件事是事件的范围取多大。
+
+    下面都取${\Omega=[0,1)}$，要的是[维塔利集](lesson:math.probability.vitali-set#def-length-requirements)一节 (i)(ii)(iii) 那样的概率。
+
+    （1）有人主张，事件应当对任意并封闭，不只是可数并。要是每个单点集都是事件，这会推出什么？这时还能有满足 (i)(ii)(iii) 的概率吗？
+
+    （2）仍设单点集都是事件，再把可数可加性也改成：任意多个两两互斥的事件，概率都相加。这里任意多个$0$相加仍是$0$。满足 (i) 的概率还能有吗？
+
+    （3）反过来取得很小：事件只取可数集（countable set）和补集可数的集合。可数集的概率规定为$0$，另一种规定为$1$。转盘整块转过一个角度，事件和概率变不变？均匀转盘为什么不用它？
+
+    这里的$\mathcal F$是$\sigma$代数，$P$满足:term[概率的公理]{id="math.probability.probability-axioms"}（axioms of probability），这些当作已知。
+  hints:
+    - |
+      （1）一个子集是哪些单点集的并？（2）一个单点集的概率是多少？$[0,1)$是哪些单点集的并？（3）区间$\bigl[0,\frac12\bigr)$在不在这个$\mathcal F$里？
+    - |
+      （1）每个子集都是它的元素组成的单点集的并，于是每个子集都成了事件。（2）$\{a\}$含于长度任意小的区间$[a,a+\varepsilon)$。
+
+      （3）转过一个角度（[维塔利集](lesson:math.probability.vitali-set#def-circular-shift)一节的$x\mapsto x\oplus q$）是双射，可数集转过以后还是可数集。$\bigl[0,\frac12\bigr)$和它的补集都含一段区间，见[不可数集与对角线论证](lesson:math.logic-sets.uncountable-sets)例 2。
+    - |
+      （1）每个子集都是它的元素组成的单点集的并。事件对任意并封闭，每个子集就都是事件。由[维塔利集](lesson:math.probability.vitali-set#thm-no-length)一节定理 2，在全部子集上没有满足 (i)(ii)(iii) 的概率。所以对任意并封闭和这样的概率不能兼得。
+
+      （2）由 (i) 和:term[概率的单调性]{id="math.probability.monotonicity-of-probability"}（monotonicity of probability），${P(\{a\})\le P\bigl([a,a+\varepsilon)\bigr)=\varepsilon}$。这对每个${0<\varepsilon\le1-a}$都成立，所以${P(\{a\})=0}$。$[0,1)$是全部单点集的并，它们两两互斥。照任意可加，${P\bigl([0,1)\bigr)}$是任意多个$0$之和，也是$0$。
+
+      这和 (i) 给的$1$矛盾，连 (ii) 都没用上。只要单点的概率都是$0$，就不能要求任意多个相加。
+
+      （3）转动是双射，可数集转过以后可数，补集可数的集合转过以后补集也可数。概率不变，(ii) 成立，(iii) 也成立。可$\bigl[0,\frac12\bigr)$和它的补集都含一段区间，都不可数，它不是事件。「指针停在前半圈」没有概率，(i) 根本说不出来。
+
+      事件取得太大，如全部子集，规定不出均匀的概率。取得太小，又谈不了区间。柯尔莫哥洛夫的办法是取包含区间的$\sigma$代数，博雷尔集正好卡在中间。
+  reference: |
+    （1）任意并加单点可测，推出$\mathcal F=\Pow([0,1))$。维塔利集定理 2 说这时没有满足 (i)(ii)(iii) 的$\ell$。
+
+    （2）单点概率为$0$（单调性加 (i)），任意可加给$P([0,1))=0$，与$1$矛盾。只用了 (i)，可加性最多到可数。
+
+    （3）可数-余可数$\sigma$代数转动不变、可数可加，但不含区间，(i) 无从谈起。结论：事件的范围要含区间，又不能是全部子集，博雷尔集在中间。三问答到这三层就好。
+
+- id: p8
+  tier: thinking
+  statement: |
+    把一枚硬币一直抛下去，正面记 1，反面记 0。样本空间$\Omega$取全体无穷的 0、1 序列，它不可数，见[不可数集与对角线论证](lesson:math.logic-sets.uncountable-sets)例 1。
+
+    设${A\subseteq\Omega}$。前$n$项相同的任意两个序列，要是对它都同属于或同不属于，就说它只看前$n$次。各个$n$的只看前$n$次的集合，合起来组成集族$\mathcal C_0$。
+
+    （1）证明$\mathcal C_0$含$\Omega$，对补集和有限并封闭。「至少有一次正面」在不在$\mathcal C_0$里？$\mathcal C_0$是不是$\sigma$代数？
+
+    （2）看两个事件：「从某一次起一直是正面」和「正面的:term[频率]{id="math.probability.relative-frequency"}（relative frequency）趋于$\frac12$」。它们能不能由$\mathcal C_0$里的集合经过可数次补、并、交写出来？它们在不在$\mathcal C_0$里？
+
+    （3）博雷尔 1909 年证明：抛均匀的硬币，第二个事件的概率是$1$。这是强大数定律（strong law of large numbers）的一种，这里不证。要是只在$\mathcal C_0$上规定了概率，为什么连这句话都说不出来？只问能不能写成事件，不问概率是多少。
+  hints:
+    - |
+      （1）只看前$m$次的集合，也只看前$n$次（${n\ge m}$）。（2）「从某一次起」是「有$N$，对每个${n\ge N}$」。频率趋于$\frac12$，照数列极限的定义写，$\varepsilon$取$\frac1k$。（3）看第（2）问的结论。
+    - |
+      （1）对「至少有一次正面」和每个$n$，找前$n$项相同、一个在里面一个不在的两个序列。（2）记$H_n$为「第$n$次是正面」。$S_n$是前$n$次里正面的次数。第一个事件是$\bigcup_{N=1}^{\infty}\bigcap_{n\ge N}H_n$。
+
+      第二个事件说的是：对每个$k$，从某一次起都有${\bigl|\frac{S_n}n-\frac12\bigr|<\frac1k}$。这个不等式只看前$n$次。
+    - |
+      （1）$\Omega$只看前$1$次。只看前$n$次的集合，补集也只看前$n$次。两个集合分别只看前$m$次、前$n$次时，都只看前$\max(m,n)$次，并也一样。有限个的并也这样。
+
+      「至少有一次正面」是各个$H_n$的并，每个$H_n$只看前$n$次。可对每个$n$，前$n$项都是 0、后面全是 1 的序列在里面，全是 0 的序列不在里面。两者前$n$项相同，所以它不在$\mathcal C_0$里。$\mathcal C_0$对可数并不封闭，不是$\sigma$代数。
+
+      （2）第一个事件是$\bigcup_{N=1}^{\infty}\bigcap_{n\ge N}H_n$。记$D_{n,k}$为${\bigl|\frac{S_n}n-\frac12\bigr|<\frac1k}$，它只看前$n$次。第二个事件是
+
+      $$
+      \bigcap_{k=1}^{\infty}\bigcup_{N=1}^{\infty}\bigcap_{n\ge N}D_{n,k} .
+      $$
+
+      由定理 1，两个事件都在$\sigma(\mathcal C_0)$里。两个都不在$\mathcal C_0$里：改动前$n$项，不影响「从某一次起」，也不影响频率的极限。例如前$n$项都是 0、后面全是 1 的序列在第一个事件里，全是 0 的不在。
+
+      $0101\cdots$的频率趋于$\frac12$。前$n$项照抄它、后面全是 1 的序列，频率趋于$1$。
+
+      （3）概率只给$\mathcal C_0$里的集合规定了，第二个事件不在其中，问它的概率就没有意义。要先有包含$\mathcal C_0$的$\sigma$代数，如$\sigma(\mathcal C_0)$，它才是事件。能不能在$\sigma(\mathcal C_0)$上规定概率、让只看前$n$次的事件取原来的值，是另一件事。这是定理，这里不证。
+
+      讲极限的定理，第一步就要$\sigma$代数。说「无穷次里会怎样」的事件，往往要可数次并、交才写得出。
+  reference: |
+    （1）$\mathcal C_0$是集代数（含$\Omega$、对补和有限并封闭）。「至少一次正面」$=\bigcup H_n$，对每个$n$都有前$n$项相同、一进一出的两个序列，不在$\mathcal C_0$里，所以$\mathcal C_0$不是$\sigma$代数。
+
+    （2）$\bigcup_N\bigcap_{n\ge N}H_n$，频率趋于$\frac12$是$\bigcap_k\bigcup_N\bigcap_{n\ge N}D_{n,k}$。都在$\sigma(\mathcal C_0)$里，都不在$\mathcal C_0$里（尾事件，改前$n$项不变）。
+
+    （3）只在$\mathcal C_0$上有$P$时，这个事件没有概率，要先扩到$\sigma(\mathcal C_0)$。扩张的存在（卡拉泰奥多里扩张定理）不要求，也不在这一节证。答到「极限事件不在$\mathcal C_0$里，在$\sigma(\mathcal C_0)$里」就好。

@@ -83,7 +83,7 @@ $$
 
 [矩阵的幂与线性递推](lesson:math.linear-algebra.matrix-powers)里城区、郊区的人口，也是这样逐年乘一次矩阵。把每个人住在哪里看成一条两状态的链，各人:term[独立]{id="math.probability.independent-events"}地搬家。城区人口所占的比例，平均来说就是任挑一人、他住在城区的概率。
 
-那一节第 8 题说，转移矩阵都有特征值（eigenvalue）$1$。属于它、分量非负且和为$1$的向量，就是[平稳分布](lesson:math.probability.stationary-distributions)一节讲的平稳分布（stationary distribution）。
+那一节第 8 题说，转移矩阵都有特征值（eigenvalue）$1$。属于它、分量非负且和为$1$的向量，就是[平稳分布](lesson:math.probability.stationary-distributions)一节讲的:term[平稳分布]{id="math.probability.stationary-distribution"}（stationary distribution）。
 
 ### 多步转移概率
 

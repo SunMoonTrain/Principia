@@ -551,3 +551,84 @@ glossary:
       列紧的度量空间的每个开覆盖都有勒贝格数。
     definedIn: math.topology.sequential-compactness
     anchor: thm-lebesgue-number
+  - id: math.topology.loop
+    zh: |
+      环路
+    en: |
+      loop
+    brief: |
+      起点、终点都是同一点$x_0$的道路，叫作以$x_0$为基点的环路。
+    definedIn: math.topology.fundamental-group
+    anchor: def-loop
+  - id: math.topology.base-point
+    zh: |
+      基点
+    en: |
+      base point
+    brief: |
+      环路的起点，也是它的终点；以$x_0$为基点的环路从$x_0$出发，又回到$x_0$。
+    definedIn: math.topology.fundamental-group
+    anchor: def-loop
+  - id: math.topology.fundamental-group
+    zh: |
+      基本群
+    en: |
+      fundamental group
+    brief: |
+      以$x_0$为基点的环路的道路类全体，按$[\gamma][\delta]=[\gamma\cdot\delta]$相乘组成的群，记作$\pi_1(X,x_0)$。
+    definedIn: math.topology.fundamental-group
+    anchor: def-fundamental-group
+  - id: math.topology.simply-connected
+    zh: |
+      单连通
+    en: |
+      simply connected
+    brief: |
+      道路连通、并且基本群只有单位元的拓扑空间，例如$\R^n$里的非空凸集。
+    definedIn: math.topology.fundamental-group
+    anchor: def-simply-connected
+  - id: math.topology.evenly-covered
+    zh: |
+      均匀覆叠
+    en: |
+      evenly covered
+    brief: |
+      对连续满射$p:E\to B$，$B$的开集$U$被均匀覆叠，指$p^{-1}(U)$是互不相交的开集的并，$p$把每一块都同胚地映到$U$上。
+    definedIn: math.topology.covering-spaces
+    anchor: def-covering-map
+  - id: math.topology.covering-map
+    zh: |
+      覆叠映射
+    en: |
+      covering map
+    brief: |
+      拓扑空间之间的连续满射$p:E\to B$，并且$B$的每一点都含在某个被$p$均匀覆叠的开集里。
+    definedIn: math.topology.covering-spaces
+    anchor: def-covering-map
+  - id: math.topology.covering-space
+    zh: |
+      覆叠空间
+    en: |
+      covering space
+    brief: |
+      覆叠映射$p:E\to B$里的空间$E$；$B$的每个被均匀覆叠的开集上方，$E$里的原像分成互不相交的叶。
+    definedIn: math.topology.covering-spaces
+    anchor: def-covering-map
+  - id: math.topology.lift
+    zh: |
+      提升
+    en: |
+      lift
+    brief: |
+      设$p:E\to B$是覆叠映射，$f:Z\to B$连续。满足$p\circ\tilde f=f$的连续映射$\tilde f:Z\to E$叫作$f$的提升。
+    definedIn: math.topology.covering-spaces
+    anchor: def-lift
+  - id: math.topology.path-lifting
+    zh: |
+      道路提升
+    en: |
+      path lifting
+    brief: |
+      定理：$p:E\to B$是覆叠映射，$\gamma$是$B$里的道路，$p(e_0)=\gamma(0)$时，$\gamma$恰有一个从$e_0$出发的提升。
+    definedIn: math.topology.covering-spaces
+    anchor: thm-path-lifting

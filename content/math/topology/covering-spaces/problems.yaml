@@ -1,0 +1,283 @@
+- id: p1
+  tier: easy
+  statement: |
+    下面哪些是:term[覆叠映射]{id="math.topology.covering-map"}？区间和下面出现的$\R$的子集，都当作$\R$的:term[子空间]{id="math.topology.subspace"}。$\{0\}$是只有一点的:term[拓扑空间]{id="math.topology.topological-space"}。
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        ${\R\to\R}$，${x\mapsto x^3}$
+      - |
+        ${\R\to[0,+\infty)}$，${x\mapsto x^2}$
+      - |
+        ${\R\setminus\{0\}\to(0,+\infty)}$，${x\mapsto|x|}$
+      - |
+        ${\R^2\to\R}$，${(x,y)\mapsto x}$
+      - |
+        ${\Z\to\{0\}}$，${n\mapsto0}$
+    value: [1, 3, 5]
+  hints:
+    - |
+      照定义逐项看。说「是」，就给每一点找一个含它的:term[被均匀覆叠]{id="math.topology.evenly-covered"}的开集。说「不是」，就找一点，含它的开集都不被均匀覆叠。
+    - |
+      选项 A 取整个$\R$，原像只有一叶。立方根连续，因为${|u-v|^3\le4|u^3-v^3|}$。选项 B 看$0$，它只有一个原像。选项 C 取整个$(0,+\infty)$，原像分成正、负两半。
+
+      选项 D 的每一叶都是开集，含一个开圆盘。选项 E 里，$\Z$的每个单点集都是开集。
+    - |
+      选项 A 是。$x^3$连续，是双射（bijection），逆映射是立方根。${4(u^2+uv+v^2)-(u-v)^2=3(u+v)^2\ge0}$，乘上$|u-v|$得${|u-v|^3\le4|u^3-v^3|}$。取${\delta=\frac{\varepsilon^3}4}$，可知立方根连续，所以$x^3$是同胚。
+
+      于是整个$\R$被均匀覆叠，只有一叶，就是$\R$自己。
+
+      选项 B 不是，毛病在$0$。设含$0$的开集$W$被均匀覆叠。$0$的原像只有它自己，每一叶都映满$W$，都含这个原像。叶互不相交，所以只有一叶，$x^2$在它上面是单射。
+
+      可$W$含某个$[0,\eta)$，原像就含${\pm\frac{\sqrt\eta}2}$，这两点的像相同，矛盾。
+
+      选项 C 是。$(0,+\infty)$的原像是$(0,+\infty)$和$(-\infty,0)$，都是开集，互不相交。$|x|$在前一块上是恒等映射（identity map），在后一块上是${x\mapsto-x}$，都是到$(0,+\infty)$的同胚。
+
+      选项 D 不是。假如某个非空的开集$W$被均匀覆叠，取它上方含某点$(a,b)$的一叶$V$。$V$是开集，含某个开圆盘$B((a,b),r)$。$(a,b)$和$(a,b+\frac r2)$都在$V$里，像却相同，所以投影在这一叶上不是单射。
+
+      选项 E 是。${\{n\}=\Z\cap(n-\frac12,n+\frac12)}$，所以$\Z$的单点集都是开集。$\{0\}$的原像$\Z$是这些单点集的并，每个单点集到$\{0\}$的映射都是同胚。
+
+      叶可以有无穷多片，覆叠空间也不必连通。选 A、C、E。
+  solution: |
+    选项 A：$x^3$是同胚，立方根连续，整个$\R$被均匀覆叠，只有一叶。选项 C：$(0,+\infty)$的原像分成正、负两个开区间，$|x|$在两块上都是同胚。选项 E：$\Z$的单点集都是开集，各是一叶。
+
+    选项 B 在$0$处不行：只能有一叶，$x^2$在$0$附近却不是单射。选项 D 的每一叶都含开圆盘，投影在上面不是单射。选 A、C、E。
+
+- id: p2
+  tier: easy
+  statement: |
+    天线的方位轴用电缆接线，电缆计数器记的是逆时针累计转过的圈数。读数为$t$时，天线朝向$p(t)$，$(1,0)$是正东。
+
+    天线从正东出发，先逆时针转$90^\circ$，再顺时针转$180^\circ$。计数器开始时读$5$，结束时读多少？
+  answer:
+    type: number
+    value: 4.75
+  hints:
+    - |
+      计数器的读数随时间连续地变，又总对得上朝向。所以它是朝向这条:term[道路]{id="math.topology.path"}的:term[提升]{id="math.topology.lift"}，从$5$出发。先把朝向写成$p(\theta(s))$。
+    - |
+      全程时间记作$1$，前一半逆时针转$\frac14$圈，后一半顺时针转$\frac12$圈：
+
+      $$\theta(s)=\begin{cases}\frac s2,&0\le s\le\frac12,\\[2pt] \frac34-s,&\frac12\le s\le1.\end{cases}$$
+
+      ${s\mapsto5+\theta(s)}$连续，并且${p(5+\theta(s))=p(\theta(s))}$。
+    - |
+      $\theta$在两段上连续，在$\frac12$处两段的值都是$\frac14$，由:term[粘接引理]{id="math.topology.pasting-lemma"}（pasting lemma）连续。${5+\theta(s)}$是从$5$出发的提升，由:term[道路提升]{id="math.topology.path-lifting"}，它是唯一的那一个。终点是${5+\theta(1)=5-\frac14=4.75}$。计数器读$4.75$：电缆比开始时顺时针松了$\frac14$圈。
+  solution: |
+    朝向是$p(\theta(s))$，转角先增到$\frac14$圈，再减到$-\frac14$圈。${5+\theta(s)}$连续，从$5$出发，在$p$下就是朝向。由道路提升，它就是计数器的读数。结束时读${5-\frac14=4.75}$。
+
+- id: p3
+  tier: medium
+  statement: |
+    $S^1$里的:term[道路]{id="math.topology.path"}
+
+    $$\gamma(s)=\Bigl(\frac{1-u^2}{1+u^2},\ \frac{2u}{1+u^2}\Bigr),\qquad u=3s-1,\quad 0\le s\le1.$$
+
+    ${\gamma(0)=(0,-1)=p(-\frac14)}$。求$\gamma$在$p$下从$-\frac14$出发的:term[提升]{id="math.topology.lift"}的终点，保留四位小数。
+  answer:
+    type: number
+    value: atan(2)/pi
+  tolerance: { abs: 5.0e-5 }
+  hints:
+    - |
+      $\gamma$会不会经过$(-1,0)$？不经过时，它一直在讲解的$U$里。$U$上方每一叶上的逆映射，是讲解里的$g_k$。
+    - |
+      ${\frac{1-u^2}{1+u^2}>-1}$，所以$\gamma$一直在$U$里。又${1+\frac{1-u^2}{1+u^2}=\frac2{1+u^2}}$，所以在$\gamma(s)$处${\frac y{1+x}=u}$。
+    - |
+      令${\tilde\gamma(s)=g_0(\gamma(s))=\frac1\pi\arctan(3s-1)}$。它连续，并且$p\circ g_0$是$U$上的恒等映射，所以${p\circ\tilde\gamma=\gamma}$。又${\tilde\gamma(0)=\frac1\pi\arctan(-1)=-\frac14}$，由:term[道路提升]{id="math.topology.path-lifting"}，它就是要求的提升。
+
+      终点是${\frac1\pi\arctan2\approx0.3524}$。道路没经过$(-1,0)$，提升就一直留在$(-\frac12,\frac12)$这一叶里，转了不到一圈。
+  solution: |
+    $\gamma$的横坐标总大于$-1$，所以它一直在$U$里。在$\gamma(s)$处${\frac y{1+x}=u}$。于是${g_0(\gamma(s))=\frac1\pi\arctan(3s-1)}$连续，从$-\frac14$出发，在$p$下就是这条道路。由道路提升，它就是要求的提升，终点是${\frac1\pi\arctan2\approx0.3524}$。
+
+- id: p4
+  tier: medium
+  statement: |
+    设想某台望远镜的方位轴用电缆直接接线。电缆计数是从正中位置起逆时针累计的转角，以度计。它只能在$-270^\circ$到$270^\circ$之间，两端也算。计数为$c$时，朝向角（从正东起逆时针量）是$c$加上$360^\circ$的某个整数倍。
+
+    现在计数是$200^\circ$，要转到朝向角$300^\circ$的方向。望远镜最少要转过多少度？
+  answer:
+    type: number
+    value: 260
+    exact: true
+    unit: |
+      度
+  hints:
+    - |
+      计数随时间连续地变，又总对得上朝向，它就是朝向这条:term[道路]{id="math.topology.path"}的:term[提升]{id="math.topology.lift"}，只是以度计。转完以后，计数要对得上朝向角$300^\circ$，又不能出范围。
+    - |
+      对得上朝向角$300^\circ$的计数是${300^\circ+k\cdot360^\circ}$，$k$是整数。其中落在范围里的只有$-60^\circ$。计数从$200^\circ$连续地变到$-60^\circ$，由介值定理（intermediate value theorem），中间的每个数都要经过。
+    - |
+      所以计数经过了从$-60^\circ$到$200^\circ$的每个数，望远镜至少转过$260^\circ$。匀速地顺时针转$260^\circ$，计数${200^\circ-260^\circ s}$一直在范围里，办得到。只看朝向，逆时针转$100^\circ$就到了，可那样计数会到$300^\circ$，超出范围。最少要转过$260^\circ$。
+  solution: |
+    计数是朝向的提升，转完以后要对得上朝向角$300^\circ$，在范围里的只有$-60^\circ$。计数从$200^\circ$连续地变到$-60^\circ$，至少转过$260^\circ$，匀速顺时针转就办得到。逆时针转$100^\circ$看着近，计数却会超出范围。
+
+- id: p5
+  tier: hard
+  statement: |
+    设${p:E\to B}$是:term[覆叠映射]{id="math.topology.covering-map"}，$B$:term[连通]{id="math.topology.connected"}。
+
+    （1）证明：任取${b,b'\in B}$，$p^{-1}(b)$与$p^{-1}(b')$之间都有双射。所以各点的原像都是有限集时，它们的元素个数都一样。
+
+    （2）$B$不连通时，举例说明各点原像的元素个数可以不同。
+  hints:
+    - |
+      先看一个:term[被均匀覆叠]{id="math.topology.evenly-covered"}的开集$U$里的点，它们的原像和$U$上方的叶有什么关系？再取定一点$b_0$，看哪些点的原像和$p^{-1}(b_0)$之间有双射。
+    - |
+      每一叶被$p$一一地映满$U$，所以和$U$里每一点的原像恰好交于一点。记$A$为原像与$p^{-1}(b_0)$之间有双射的点组成的集合，证明它既开又闭。
+    - |
+      （1）设$U$被均匀覆叠，上方的叶是$V_j$（${j\in J}$）。每一叶被$p$一一地映满$U$。所以$U$里每一点的原像和每一叶恰好交于一点。把$b$的原像在$V_j$里的那一点记作$v_j(b)$。
+
+      $b$的原像含于这些叶的并，叶又互不相交。所以${j\mapsto v_j(b)}$是从$J$到$b$的原像的双射。于是$U$里任意两点的原像之间都有双射：先映到$J$，再映过去。
+
+      取定$b_0$，记$A$为这样的点组成的集合：它的原像与$p^{-1}(b_0)$之间有双射。$A$含$b_0$。任取一点$b$和含它的被均匀覆叠的开集$U$。
+
+      $b$在$A$里时，$U$整个含于其中。$b$不在$A$里时，$U$与它不相交，因为双射的逆、复合仍是双射。于是$A$和${B\setminus A}$都是一些开集的并，都是开集。
+
+      $A$既开又闭、不空，$B$连通，由[连通性](lesson:math.topology.connectedness#thm-clopen)，${A=B}$。原像是有限集时，有双射就说明元素个数相同。
+
+      （2）取${B=\{0,1\}}$、${E=\{0,1,2\}}$，都当作$\R$的子空间，每个子集都是开集。令${p(0)=0}$，${p(1)=p(2)=1}$。$\{0\}$、$\{1\}$都被均匀覆叠，上方分别有一叶、两叶。所以$p$是覆叠映射，两点的原像分别有$1$个、$2$个点。
+  reference: |
+    （1）$U$被均匀覆叠、叶$\{V_j\}_{j\in J}$时，$b\in U$的原像与每个$V_j$恰交于一点，$j\mapsto v_j(b)$是$J\to p^{-1}(b)$的双射，故$U$内各点原像两两等势。$A=\{b:p^{-1}(b)\text{ 与 }p^{-1}(b_0)\text{ 之间有双射}\}$含$b_0$；对每点取被均匀覆叠的开集$U$，$U\subseteq A$或$U\cap A=\varnothing$，所以$A$、$B\setminus A$开，$B$连通得$A=B$。
+
+    （2）离散的$E=\{0,1,2\}\to B=\{0,1\}$，$0\mapsto0$，$1,2\mapsto1$：一叶和两叶。常见漏洞：只对有限原像数个数，没说明无穷时的含义；没说明叶与原像点一一对应要用到叶互不相交、原像含于叶的并。
+
+- id: p6
+  tier: hard
+  statement: |
+    记${X=\R^2\setminus\{(0,0)\}}$，当作$\R^2$的:term[子空间]{id="math.topology.subspace"}。令${F:\R^2\to X}$，${F(x,y)=e^x(\cos y,\sin y)}$。
+
+    （1）证明$F$是:term[覆叠映射]{id="math.topology.covering-map"}。可以用${F(x,y)=e^x\,p\bigl(\frac y{2\pi}\bigr)}$和讲解里$p$在每一叶上的逆映射$g_k$。
+
+    （2）设$\gamma$是这个空间里的:term[道路]{id="math.topology.path"}，它在$F$下的一个:term[提升]{id="math.topology.lift"}是${(\tilde x,\tilde y)}$。说明${\tilde x(s)=\ln|\gamma(s)|}$。再说明$\frac{\tilde y}{2\pi}$是$\frac\gamma{|\gamma|}$在$p$下的提升。
+  hints:
+    - |
+      分四步：$F$连续，是满射，再找两个盖住$X$的开集，证明它们都被均匀覆叠。去掉负半轴和去掉正半轴，正好用上讲解的$U$和$U'$。第（2）问把${F\circ\tilde\gamma=\gamma}$两边取长度。
+    - |
+      连续：$F$的两个坐标是$e^x\cos y$、$e^x\sin y$，用按坐标收敛的定理和极限的四则运算。把$X$里不在负半轴上的点记作$W_-$。$F(x,y)$在$W_-$里，当且仅当${p(\frac y{2\pi})\in U}$。
+
+      所以$F^{-1}(W_-)$是横条$S_k$的并，${S_k=\R\times(2\pi k-\pi,2\pi k+\pi)}$。在$S_k$上，逆映射是${G_k(w)=\bigl(\ln|w|,\ 2\pi g_k(\frac w{|w|})\bigr)}$。
+    - |
+      （1）连续：设${(x_m,y_m)\to(a,b)}$。由[按坐标收敛的定理](lesson:math.topology.metric-convergence#thm-coordinatewise)，${x_m\to a}$，${y_m\to b}$。$e^x$和三角函数连续，由数列刻画和极限的四则运算，${e^{x_m}\cos y_m\to e^a\cos b}$，另一个坐标也一样。再由按坐标收敛的定理，${F(x_m,y_m)\to F(a,b)}$，所以$F$连续。
+
+      满射：$F$的值的长度是${e^x>0}$，所以落在$X$里。任取${w\in X}$，它的方向$\frac w{|w|}$是某个$p(t)$。于是${F(\ln|w|,2\pi t)=|w|\,p(t)=w}$。
+
+      均匀覆叠：把$X$里不在负半轴上的点记作$W_-$，不在正半轴上的点记作$W_+$。半轴在$X$里是闭集，所以它们都是$X$的开集，合起来是$X$。$F(x,y)$在$W_-$里，当且仅当${p(\frac y{2\pi})\in U}$。也就是说，$\frac y{2\pi}$不是$\frac12$加一个整数。
+
+      所以$F^{-1}(W_-)$是互不相交的开集$S_k$的并，${S_k=\R\times(2\pi k-\pi,2\pi k+\pi)}$。在$S_k$上取${G_k(w)=\bigl(\ln|w|,\ 2\pi g_k(\frac w{|w|})\bigr)}$，其中${w\in W_-}$。$w$不在负半轴上，它的方向就在$U$里。所以$G_k$有定义，值在$S_k$里。
+
+      ${F(G_k(w))=|w|\,p\bigl(g_k(\frac w{|w|})\bigr)=w}$。反过来设${(x,y)\in S_k}$，则${\frac y{2\pi}\in(k-\frac12,k+\frac12)}$。由${g_k(p(t))=t}$，${G_k(F(x,y))=(x,y)}$。
+
+      $G_k$连续。$|w|$连续，因为${\bigl||w|-|w'|\bigr|\le|w-w'|}$。$\frac w{|w|}$的坐标是连续函数的商，$\ln$和$g_k$也连续，再按坐标判断就行。
+
+      所以$F$在$S_k$上的限制是到$W_-$的同胚，这个开集被均匀覆叠。$W_+$同理，用${F(x,y+\pi)=-F(x,y)}$。它上方的叶是$\R\times(2\pi k,2\pi k+2\pi)$，逆映射是${w\mapsto G_k(-w)+(0,\pi)}$。所以$F$是覆叠映射。
+
+      （2）由${F\circ\tilde\gamma=\gamma}$，${e^{\tilde x(s)}=|\gamma(s)|}$，所以${\tilde x(s)=\ln|\gamma(s)|}$。两边再除以长度，得${p\bigl(\frac{\tilde y(s)}{2\pi}\bigr)=\frac{\gamma(s)}{|\gamma(s)|}}$。$\frac{\tilde y}{2\pi}$连续，所以是$\frac\gamma{|\gamma|}$在$p$下的提升。
+
+      把平面看成复平面，$F$就是复分析里的$e^z$。$F$下的提升，就是沿道路连续地取的对数，$\tilde y$是:term[连续辐角]{id="math.complex-analysis.continuous-argument"}（continuous argument，见[辐角原理](lesson:math.complex-analysis.argument-principle#def-continuous-arg)）。这层联系这里只当旁白。
+  reference: |
+    （1）连续：坐标$e^x\cos y$、$e^x\sin y$按点列连续（按坐标收敛 + 四则运算），再按坐标得$F$连续；$|F|=e^x>0$。满射：$w=F(\ln|w|,2\pi t)$，$p(t)=w/|w|$。$W_\mp$为$X$去掉负（正）半轴，开且盖住$X$。$F^{-1}(W_-)=\bigsqcup_kS_k$，$S_k=\R\times(2\pi k-\pi,2\pi k+\pi)$，逆$G_k(w)=(\ln|w|,2\pi g_k(w/|w|))$，两边复合为恒等，$G_k$连续。$W_+$：$F(x,y+\pi)=-F(x,y)$，叶$\R\times(2\pi k,2\pi k+2\pi)$，逆$w\mapsto G_k(-w)+(0,\pi)$。
+
+    （2）$|F\circ\tilde\gamma|=e^{\tilde x}=|\gamma|$；方向$p(\tilde y/2\pi)=\gamma/|\gamma|$。常见漏洞：只验证$F$在叶上是双射，没证逆映射连续；只用一个开集$W_-$，漏了负半轴上的点。
+
+- id: p7
+  tier: thinking
+  statement: |
+    雷达、望远镜的方位轴要把电信号传到转动的部分上。一种办法是电缆直接接线，转动要设限位。另一种是装滑环（slip ring），靠滑动的触点传信号，可以一直朝一个方向转。下面把电缆的状态记成从正中位置起逆时针累计的圈数$t$，朝向是$p(t)$。
+
+    （1）电缆直接接线，设$t$只能在闭区间$[-a,a]$里，两端也算，${a>0}$。要让每个朝向都转得到，$a$至少要多大？这时是不是总有某个朝向对应电缆的至少两种状态？
+
+    （2）可以直接承认：$p$限制到$[-a,a]$上不是:term[覆叠映射]{id="math.topology.covering-map"}，道路提升不能直接用。设${t_0\in[-a,a]}$，$\gamma$是圆周上从$p(t_0)$出发的:term[道路]{id="math.topology.path"}。什么时候有连续映射${\tilde\gamma:[0,1]\to[-a,a]}$，满足${\tilde\gamma(0)=t_0}$和${p\circ\tilde\gamma=\gamma}$？这对控制系统提出了什么要求？
+
+    （3）装了滑环的雷达一直转下去，朝向是连续映射${\gamma:[0,+\infty)\to S^1}$。证明：它在$p$下从$0$出发的:term[提升]{id="math.topology.lift"}，在整个$[0,+\infty)$上存在而且唯一。这个提升就是到每个时刻为止累计的圈数。
+  hints:
+    - |
+      （1）先看正西$p(\frac12)$：哪些计数对得上它？（2）先在$\R$里提，再看提出来的落没落在$[-a,a]$里。（3）在每个$[0,n]$上提，再看这些提升接不接得起来。
+    - |
+      （1）正西的原像是${\frac12+\Z}$，绝对值都不小于$\frac12$。${a\ge\frac12}$时，比较两个端点的朝向。
+
+      （2）落在$[-a,a]$里的那种映射，看成到$\R$的映射也是提升，由唯一性就是$\R$里那一个。
+
+      （3）${m<n}$时，两个提升在$[0,m]$上都从$0$出发。$[0,m]$连通，由提升唯一的定理，它们在那里相同。
+    - |
+      （1）$a$至少是$\frac12$，也就是范围至少有一整圈。设${a<\frac12}$。正西的原像是${\frac12+k}$，$k$是整数，绝对值都不小于$\frac12$。它们都不在范围里，正西转不到。
+
+      ${a\ge\frac12}$时，每个实数减去一个合适的整数，就落进$[-\frac12,\frac12)$，也就落进$[-a,a]$。所以每个朝向都转得到。
+
+      这时总有朝向对应至少两种状态。$-a$和${1-a}$相差$1$，朝向相同。由${a\ge\frac12}$，${1-a\le a}$，两个计数都在范围里。
+
+      比如${a=\frac12}$时，正西对应逆时针缠了半圈和顺时针缠了半圈两种状态。所以控制系统得记着累计圈数，只记朝向分不出这两种状态。
+
+      （2）由:term[道路提升]{id="math.topology.path-lifting"}，$\gamma$从$t_0$出发的提升存在而且唯一，记作$\tilde\gamma_0$。答案是：$\tilde\gamma_0$的值都在$[-a,a]$里时有，否则没有。
+
+      要是它的值都在$[-a,a]$里，它本身就是要找的映射。反过来，要找的映射看成到$\R$的映射，也是从$t_0$出发的提升。由[提升唯一的定理](lesson:math.topology.covering-spaces#thm-lift-unique)，它就是$\tilde\gamma_0$，所以$\tilde\gamma_0$的值都在$[-a,a]$里。
+
+      对控制系统来说，执行一个转动之前，要先算出累计圈数会怎样变。会让它出范围的转动不能执行，得换个方向转。
+
+      （3）对正整数$n$，把$\gamma$在$[0,n]$上的限制按比例压成一条道路。提升以后再按比例展开，得到$[0,n]$上从$0$出发的提升$L_n$。取${m<n}$。$L_n$限制到$[0,m]$上，和$L_m$一样，是从同一点出发的提升。
+
+      $[0,m]$连通，由提升唯一的定理，两者相同。于是对${s\ge0}$，取任一${n>s}$，令${L(s)=L_n(s)}$。这和$n$怎样取无关。
+
+      设$V$是$\R$的开集。它在$L$下的原像，是各个${L_n^{-1}(V)\cap[0,n)}$的并。这些都是$[0,+\infty)$的开集，所以$L$连续，是从$0$出发的提升。
+
+      另一个从$0$出发的提升，在每个$[0,n]$上都等于$L_n$，所以它就是上面这个。装了滑环以后，累计圈数照样唯一地定下来，只是不再受限，可以一直增大。控制系统只管朝向就行。
+  reference: |
+    （1）$a\ge\frac12$：$a<\frac12$时正西的原像$\frac12+\Z$全在$[-a,a]$外；$a\ge\frac12$时$[-\frac12,\frac12)\subseteq[-a,a]$已映满。此时$p(-a)=p(1-a)$且$-a<1-a\le a$，总有朝向对应至少两种状态（$a=\frac12$时正西$\pm\frac12$；${a\ge\frac32}$时每个朝向都有三种以上），只记朝向不够。常见漏洞：只算出$2a\ge1$，没说明为什么一定有两种状态。
+
+    （2）当且仅当$\gamma$在$\R$里从$t_0$出发的提升$\tilde\gamma_0$取值都在$[-a,a]$里：充分显然；必要由提升唯一（看成$\R$里的提升）。控制要求：执行前预判累计圈数，不让它越界（必要时反向转，如第 4 题）。
+
+    （3）$L_n$为$[0,n]$上从$0$出发的提升（按比例换成$[0,1]$），$L_n|_{[0,m]}=L_m$（$[0,m]$连通，唯一性）；$L=\bigcup L_n$良定，在开集$[0,n)$上等于$L_n$故连续；唯一同理。常见漏洞：没说明$L$的连续性只要局部检查；把唯一性定理只用在$[0,1]$上，没换到$[0,m]$。
+
+- id: p8
+  tier: thinking
+  statement: |
+    地平式望远镜（altazimuth mount）绕竖直轴转方位，绕水平轴转高度。设观测地的纬度是$\varphi$，一颗星的赤纬（declination）是$\delta$，两者都在$(0,\frac\pi2)$里。下面的式子可以直接承认。时角（hour angle）为$H$时，这颗星的方向在水平面上的分量，按（正北，正西）两个坐标写，是
+
+    $$h(H)=\bigl(\sin\delta\cos\varphi-\cos\delta\sin\varphi\cos H,\ \cos\delta\sin H\bigr).$$
+
+    望远镜的方位朝向是$S^1$上的点$\frac h{|h|}$。$(1,0)$是正北，$(0,1)$是正西。$H$从$0$走到$2\pi$是一个恒星日（sidereal day），约 23 小时 56 分。下面设这颗星整天都在地平线以上。
+
+    （1）设${\delta>\varphi}$。证明$h$不取$(0,0)$，并且跟踪一个恒星日以后，方位电缆净缠的圈数是$0$。净缠的圈数指朝向这条:term[道路]{id="math.topology.path"}在$p$下的:term[提升]{id="math.topology.lift"}的终点减起点。
+
+    （2）设${\delta<\varphi}$。证明$h$也不取$(0,0)$。净缠的圈数是多少，往哪个方向转？
+
+    （3）${\delta=\varphi}$时会出什么事？由此说说，地平式望远镜为什么跟踪不了正好经过天顶（zenith）的星。
+  hints:
+    - |
+      （1）$h$的北分量最小是多少？朝向要是一直留在一个:term[被均匀覆叠]{id="math.topology.evenly-covered"}的开弧里，提升会怎样？（2）把一天分成前后两半，各看西分量的正负。（3）${H=0}$时$h$是什么？
+    - |
+      （1）北分量不小于${\sin\delta\cos\varphi-\cos\delta\sin\varphi=\sin(\delta-\varphi)}$，它大于$0$，朝向一直在$U$里。这时$g_0$和朝向的复合就是一个提升，朝向回到原处，它也回到原处。
+
+      （2）前一半西分量不小于$0$，朝向落在去掉正东$(0,-1)$的开弧里。后一半落在去掉正西$(0,1)$的开弧里。${H=0}$时朝向是正南，${H=\pi}$时是正北。（3）${\delta=\varphi}$时${h(0)=(0,0)}$，星在天顶上。
+    - |
+      （1）北分量是${\sin\delta\cos\varphi-\cos\delta\sin\varphi\cos H}$，不小于${\sin(\delta-\varphi)}$，它大于$0$。所以$h$不取$(0,0)$，朝向一直在${U=S^1\setminus\{(-1,0)\}}$里。
+
+      记朝向为$\gamma(H)$。$g_0\circ\gamma$连续，${p\circ g_0\circ\gamma=\gamma}$。由:term[道路提升]{id="math.topology.path-lifting"}，它就是从它的起点出发的提升，时间$[0,2\pi]$按比例压成$[0,1]$就行。${\gamma(2\pi)=\gamma(0)}$，提升的终点等于起点，净圈数是$0$：方位轴来回摆，转不满一圈。
+
+      从别的原像出发的提升，是这个提升加上一个整数：加上整数仍是提升，再由唯一性。所以终点减起点和从哪里出发无关。
+
+      （2）${H=0}$时北分量是${\sin(\delta-\varphi)<0}$，西分量是$0$，朝向是正南。$h$要是原点，西分量${\cos\delta\sin H}$就是$0$。这时$H$是$\pi$的整数倍。北分量是${\sin(\delta-\varphi)}$或${\sin(\delta+\varphi)}$，都不是$0$。
+
+      前一半${0\le H\le\pi}$时，西分量${\cos\delta\sin H\ge0}$。朝向落在${S^1\setminus\{(0,-1)\}}$里，从正南走到正北：${H=\pi}$时北分量是${\sin(\delta+\varphi)>0}$。
+
+      这个开弧也被均匀覆叠。把圆周逆时针转$90^\circ$，$U$就变成这个开弧。又${p(t+\frac14)}$是$p(t)$逆时针转过$90^\circ$的点。照讲解里$U'$的做法，它上方的叶是$(k-\frac14,k+\frac34)$。
+
+      正南的原像$\frac12$在$(-\frac14,\frac34)$这一叶里。这一叶上的逆映射和朝向复合，就是从$\frac12$出发的提升，所以提升留在这一叶里。终点是正北的原像，只能是$0$。
+
+      后一半同理：西分量不大于$0$，朝向落在去掉正西$(0,1)$的开弧里。这个开弧是$U$顺时针转$90^\circ$得到的，上方的叶是$(k-\frac34,k+\frac14)$。提升从$0$出发，终点是正南的原像，只能是$-\frac12$。
+
+      所以净圈数是${-\frac12-\frac12=-1}$。从上往下看，这是顺时针转了一圈：方位从正南经正西、正北、正东回到正南。方位轴整整转了一圈，电缆也缠了一圈。
+
+      （3）${\delta=\varphi}$时${h(0)=(0,0)}$，星正好在天顶上，方位朝向没有定义。$H$略大于$0$时，西分量约为${H\cos\varphi}$，北分量小得多，朝向接近正西。$H$略小于$2\pi$时，朝向接近正东。
+
+      所以星经过天顶的那一刻，方位朝向从正东跳到正西，不是$S^1$里的道路，也就没有提升。方位轴得在一瞬间转半圈，这做不到。$\delta$接近$\varphi$时，星从天顶旁边擦过，方位要在很短的时间里转将近半圈，方位轴也跟不上。
+
+      （1）（2）的净圈数一个是$0$、一个是$-1$，正是在${\delta=\varphi}$这里变的。净圈数是整数，直观上它不会随$\delta$连续地变动，只能在这样出事的地方跳。严格的说法这里不证。
+  reference: |
+    （1）北分量$\ge\sin(\delta-\varphi)>0$，朝向在$U$内，$g_0\circ\gamma$是提升，闭合，净圈数$0$（换起点差整数平移）。
+
+    （2）$h=(0,0)$需$\sin H=0$，此时北分量$\sin(\delta\mp\varphi)\ne0$。$[0,\pi]$上西分量$\ge0$，朝向在$S^1\setminus\{(0,-1)\}$，提升从$\frac12$（正南）留在叶$(-\frac14,\frac34)$，终点$0$（正北）；$[\pi,2\pi]$同理从$0$到$-\frac12$。净$-1$：从上往下看顺时针一圈（南→西→北→东），即方位角增加$360^\circ$。
+
+    （3）$\delta=\varphi$：$h(0)=0$，星过天顶，朝向在$H=0$处从正东跳到正西，不是道路、无提升；$\delta\approx\varphi$时方位角速度极大，地平式装置在天顶附近有跟踪盲区。净圈数在$\delta=\varphi$处由$0$跳到$-1$。最后一句「整数不能连续地变」只当直观，严格说要同伦提升（这里不证）。

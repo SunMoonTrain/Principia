@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 292" width="640" height="292" font-size="13">
+  <!-- 两幅共用同一比例：一个单位 70 像素，y = 0 在 y 像素 184，y = 1 在 114。左图以 a 为单位：x = 0 在 82，x = a 在 152；阶梯在 x = a 处从 0 跳到 1；直线 y = x/a 实线从原点画到 x = 2.2a（236, 30），虚线从 x = -0.6a（40, 226）画到原点。右图以 ε 为单位、μ 为中心：μ 在 472，μ - ε 在 402，μ + ε 在 542；阶梯在两点处跳到 1；抛物线 y = (x - μ)²/ε² 画到 y = 2.2（u = ±1.483，368.2 和 575.8） -->
+  <!-- 标题 -->
+  <g fill="currentColor" text-anchor="middle" font-size="14">
+    <text x="165" y="16">马尔可夫不等式</text>
+    <text x="472" y="16">切比雪夫不等式</text>
+  </g>
+  <!-- 左图坐标轴 -->
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <line x1="36" y1="184" x2="262" y2="184" />
+    <line x1="82" y1="236" x2="82" y2="30" />
+    <line x1="152" y1="184" x2="152" y2="189" />
+    <line x1="77" y1="114" x2="82" y2="114" />
+  </g>
+  <g fill="currentColor" stroke="none">
+    <polygon points="266,184 257,180 257,188" />
+    <polygon points="82,24 78,33 86,33" />
+  </g>
+  <g fill="currentColor" font-style="italic" font-size="14">
+    <text x="268" y="188">x</text>
+    <text x="90" y="32">y</text>
+    <text x="152" y="203" text-anchor="middle">a</text>
+  </g>
+  <text x="87" y="201" fill="currentColor">0</text>
+  <text x="74" y="118" fill="currentColor" text-anchor="end">1</text>
+  <!-- 左图：直线 y = x/a -->
+  <g style="stroke: var(--good, #16a34a)" stroke-width="2" fill="none">
+    <line x1="82" y1="184" x2="236" y2="30" />
+    <line x1="40" y1="226" x2="82" y2="184" stroke-dasharray="5 4" />
+  </g>
+  <!-- 左图：阶梯 -->
+  <g style="stroke: var(--accent, #2563eb)" stroke-width="2.5" fill="none">
+    <line x1="36" y1="184" x2="148.5" y2="184" />
+    <line x1="152" y1="114" x2="250" y2="114" />
+  </g>
+  <circle cx="152" cy="184" r="3.5" style="fill: var(--bg, #ffffff); stroke: var(--accent, #2563eb)" stroke-width="1.8" />
+  <circle cx="152" cy="114" r="3.5" style="fill: var(--accent, #2563eb)" />
+  <!-- 右图坐标轴 -->
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <line x1="352" y1="184" x2="600" y2="184" />
+    <line x1="352" y1="190" x2="352" y2="30" />
+    <line x1="402" y1="184" x2="402" y2="189" />
+    <line x1="472" y1="184" x2="472" y2="189" />
+    <line x1="542" y1="184" x2="542" y2="189" />
+    <line x1="347" y1="114" x2="352" y2="114" />
+  </g>
+  <g fill="currentColor" stroke="none">
+    <polygon points="604,184 595,180 595,188" />
+    <polygon points="352,24 348,33 356,33" />
+  </g>
+  <g fill="currentColor" font-style="italic" font-size="14">
+    <text x="606" y="188">x</text>
+    <text x="360" y="32">y</text>
+  </g>
+  <g fill="currentColor" text-anchor="middle" font-size="14">
+    <text x="402" y="203"><tspan font-style="italic">μ</tspan> − <tspan font-style="italic">ε</tspan></text>
+    <text x="472" y="203" font-style="italic">μ</text>
+    <text x="542" y="203"><tspan font-style="italic">μ</tspan> + <tspan font-style="italic">ε</tspan></text>
+  </g>
+  <text x="344" y="118" fill="currentColor" text-anchor="end">1</text>
+  <!-- 右图：抛物线 -->
+  <path d="M368.2,30.0 L371.6,40.1 L375.1,49.8 L378.6,59.3 L382.0,68.3 L385.5,77.1 L388.9,85.4 L392.4,93.5 L395.9,101.2 L399.3,108.5 L402.8,115.6 L406.2,122.2 L409.7,128.6 L413.2,134.5 L416.6,140.2 L420.1,145.5 L423.5,150.5 L427.0,155.1 L430.5,159.4 L433.9,163.3 L437.4,166.9 L440.9,170.1 L444.3,173.0 L447.8,175.6 L451.2,177.8 L454.7,179.7 L458.2,181.3 L461.6,182.5 L465.1,183.3 L468.5,183.8 L472.0,184.0 L475.5,183.8 L478.9,183.3 L482.4,182.5 L485.8,181.3 L489.3,179.7 L492.8,177.8 L496.2,175.6 L499.7,173.0 L503.1,170.1 L506.6,166.9 L510.1,163.3 L513.5,159.4 L517.0,155.1 L520.5,150.5 L523.9,145.5 L527.4,140.2 L530.8,134.5 L534.3,128.6 L537.8,122.2 L541.2,115.6 L544.7,108.5 L548.1,101.2 L551.6,93.5 L555.1,85.4 L558.5,77.1 L562.0,68.3 L565.4,59.3 L568.9,49.8 L572.4,40.1 L575.8,30.0" style="stroke: var(--good, #16a34a)" stroke-width="2" fill="none" />
+  <!-- 右图：阶梯 -->
+  <g style="stroke: var(--accent, #2563eb)" stroke-width="2.5" fill="none">
+    <line x1="352" y1="114" x2="402" y2="114" />
+    <line x1="405.5" y1="184" x2="538.5" y2="184" />
+    <line x1="542" y1="114" x2="590" y2="114" />
+  </g>
+  <circle cx="402" cy="184" r="3.5" style="fill: var(--bg, #ffffff); stroke: var(--accent, #2563eb)" stroke-width="1.8" />
+  <circle cx="542" cy="184" r="3.5" style="fill: var(--bg, #ffffff); stroke: var(--accent, #2563eb)" stroke-width="1.8" />
+  <circle cx="402" cy="114" r="3.5" style="fill: var(--accent, #2563eb)" />
+  <circle cx="542" cy="114" r="3.5" style="fill: var(--accent, #2563eb)" />
+  <!-- 图例 -->
+  <g stroke-width="2.5" fill="none">
+    <line x1="36" y1="252" x2="58" y2="252" style="stroke: var(--accent, #2563eb)" />
+    <line x1="36" y1="276" x2="58" y2="276" style="stroke: var(--good, #16a34a)" stroke-width="2" />
+    <line x1="352" y1="252" x2="374" y2="252" style="stroke: var(--accent, #2563eb)" />
+    <line x1="352" y1="276" x2="374" y2="276" style="stroke: var(--good, #16a34a)" stroke-width="2" />
+  </g>
+  <g fill="currentColor">
+    <text x="64" y="257">阶梯：<tspan font-style="italic">x</tspan> ≥ <tspan font-style="italic">a</tspan> 时为 1，否则为 0</text>
+    <text x="64" y="281">直线 <tspan font-style="italic">y</tspan> = <tspan font-style="italic">x</tspan>/<tspan font-style="italic">a</tspan>，虚线是 <tspan font-style="italic">x</tspan> &lt; 0 的部分</text>
+    <text x="380" y="257">阶梯：|<tspan font-style="italic">x</tspan> − <tspan font-style="italic">μ</tspan>| ≥ <tspan font-style="italic">ε</tspan> 时为 1，否则为 0</text>
+    <text x="380" y="281">抛物线 <tspan font-style="italic">y</tspan> = (<tspan font-style="italic">x</tspan> − <tspan font-style="italic">μ</tspan>)²/<tspan font-style="italic">ε</tspan>²</text>
+  </g>
+</svg>

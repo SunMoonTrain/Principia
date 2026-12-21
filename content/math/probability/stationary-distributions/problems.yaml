@@ -1,0 +1,367 @@
+- id: p1
+  tier: easy
+  statement: |
+    一条河把城区分成河东、河西。设一辆出租车每一单都在上一单下客的那一区接客，乘客去哪一区只看他在哪一区上车。在河东上车的乘客有$40\%$要去河西，在河西上车的有$10\%$要去河东，其余都不过河。
+
+    每过一次河，要多交一笔过桥费。有人把$40\%$和$10\%$一平均，说这辆车约有四分之一的单要过河。很久以后，它的一单要过河的概率趋于多少？
+  answer:
+    type: number
+    value: 0.16
+  hints:
+    - |
+      把第$n$单上车的区记作$X_n$，河东、河西是状态 1、2，写出:term[转移矩阵]{id="math.probability.transition-matrix"}（transition matrix）。第$n$单过河，就是$X_{n+1}$和$X_n$不同。很久以后$X_n$的分布趋于什么？
+    - |
+      ${M=\begin{pmatrix}0.6&0.1\\0.4&0.9\end{pmatrix}}$，元素全为正，是正则链，$\vb p_n$趋于唯一的:term[平稳分布]{id="math.probability.stationary-distribution"}（stationary distribution）。由:term[乘法公式]{id="math.probability.multiplication-rule"}（multiplication rule），第$n$单过河的概率是${0.4P(X_n=1)+0.1P(X_n=2)}$。
+    - |
+      ${M\boldsymbol\pi=\boldsymbol\pi}$的第一行给出${0.4\pi_1=0.1\pi_2}$。加上${\pi_1+\pi_2=1}$，得${\boldsymbol\pi=(0.2,\ 0.8)}$。由[正则链的定理](lesson:math.probability.stationary-distributions#thm-regular-convergence)，${P(X_n=1)\to0.2}$，${P(X_n=2)\to0.8}$。所以过河的概率趋于
+
+      $$
+      0.2\times0.4+0.8\times0.1=0.08+0.08=0.16.
+      $$
+
+      车有八成的时候在河西，那里的乘客很少过河，所以比平均出来的$0.25$小得多。由东往西、由西往东的单各占$0.08$，正好一样多。填$0.16$。
+  solution: |
+    把第$n$单上车的区记作$X_n$，河东、河西是状态 1、2，:term[转移矩阵]{id="math.probability.transition-matrix"}是${M=\begin{pmatrix}0.6&0.1\\0.4&0.9\end{pmatrix}}$。它的元素全为正，是正则链。解${M\boldsymbol\pi=\boldsymbol\pi}$、${\pi_1+\pi_2=1}$，得${\boldsymbol\pi=(0.2,\ 0.8)}$。
+
+    第$n$单过河，是这一单由东往西或由西往东。由乘法公式，由东往西的概率是${0.4P(X_n=1)}$，由西往东的是${0.1P(X_n=2)}$。由[正则链的定理](lesson:math.probability.stationary-distributions#thm-regular-convergence)，两者之和趋于
+
+    $$
+    0.2\times0.4+0.8\times0.1=0.16.
+    $$
+
+    车多数时候在很少有人过河的河西，所以把两个百分数一平均，估得太高了。
+
+- id: p2
+  tier: easy
+  statement: |
+    设$M$是一条马尔可夫链的转移矩阵。下面哪些说法一定成立？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        若$M^2$的元素全为正，则$M^3$的元素也全为正。
+      - |
+        若这条链是正则链，则它的平稳分布的每个分量都大于$0$。
+      - |
+        若$M$有一个元素是$0$，则这条链不是正则链。
+      - |
+        若不论$\vb p_0$是什么，$\vb p_n$都趋于同一个分布，则这条链是正则链。
+      - |
+        若$\boldsymbol\pi$、$\boldsymbol\pi'$是两个不同的平稳分布，则$\frac12(\boldsymbol\pi+\boldsymbol\pi')$不是平稳分布。
+    value: [1, 2]
+  hints:
+    - |
+      每个选项要么说明为什么一定成立，要么举一个反例。选项 A 想一想${M^3=M^2M}$的一个元怎样算出。选项 B 用${\boldsymbol\pi=M^k\boldsymbol\pi}$。
+    - |
+      选项 A：$M$的每一列都有大于$0$的元。选项 B：设$M^k$的元素都不小于${\delta>0}$。
+
+      选项 C 试试${\begin{pmatrix}0&0.5\\1&0.5\end{pmatrix}}$的平方。选项 D 试试${\begin{pmatrix}1&0.5\\0&0.5\end{pmatrix}}$。选项 E 直接算$M\cdot\frac12(\boldsymbol\pi+\boldsymbol\pi')$。
+    - |
+      选项 A 成立。$M^3$的$(i,j)$元是${\sum_l(M^2)_{il}m_{lj}}$，每一项都不小于 0。$M$的每一列之和是 1，总有某个${m_{lj}>0}$。它乘的$(M^2)_{il}$大于 0，所以这一项大于 0，和也大于 0。
+
+      选项 B 成立。设$M^k$的元素都不小于${\delta>0}$。由${\boldsymbol\pi=M^k\boldsymbol\pi}$，${\pi_i=\sum_j(M^k)_{ij}\pi_j\ge\delta\sum_j\pi_j=\delta>0}$。
+
+      选项 C 不成立：${\begin{pmatrix}0&0.5\\1&0.5\end{pmatrix}^2=\begin{pmatrix}0.5&0.25\\0.5&0.75\end{pmatrix}}$，元素全为正，这条链是正则的。
+
+      选项 D 不成立：${M=\begin{pmatrix}1&0.5\\0&0.5\end{pmatrix}}$时，$\vb p_n$的第二个分量每步减半，从哪里出发都趋于$(1,0)$。可状态 1 一旦到了就不再离开，每个$M^k$左下角都是 0，不是正则的。
+
+      选项 E 不成立：${M\cdot\frac12(\boldsymbol\pi+\boldsymbol\pi')=\frac12(M\boldsymbol\pi+M\boldsymbol\pi')=\frac12(\boldsymbol\pi+\boldsymbol\pi')}$，它的分量非负、和为 1，是平稳分布。所以选 A、B。
+  solution: |
+    选项 A 成立：$M^3$的每个元是若干项之和，其中总有一项是正数乘正数。选项 B 成立：$M^k$的元素都不小于${\delta>0}$时，${\pi_i=\sum_j(M^k)_{ij}\pi_j\ge\delta}$。
+
+    选项 C 不成立：${\begin{pmatrix}0&0.5\\1&0.5\end{pmatrix}}$有$0$元，平方以后元素全为正。选项 D 不成立：${\begin{pmatrix}1&0.5\\0&0.5\end{pmatrix}}$的链从哪里出发都趋于$(1,0)$，可每个$M^k$左下角都是 0。
+
+    选项 E 不成立：两个平稳分布的平均仍满足${M\boldsymbol\pi=\boldsymbol\pi}$，也是平稳分布。所以选 A、B。
+
+- id: p3
+  tier: medium
+  statement: |
+    [马尔可夫链](lesson:math.probability.markov-chains)一节的例 2 里，三个共享单车站的转移矩阵是
+
+    $$
+    M=\begin{pmatrix}0.6&0.2&0.3\\0.3&0.7&0.2\\0.1&0.1&0.5\end{pmatrix},
+    $$
+
+    第$j$列是今天停在站$j$的车，明天停在各站的概率。运营方想按长期的情形给各站配车位。很久以后，任挑一辆车，它停在站 2 的概率趋于多少？（保留三位小数）
+  answer:
+    type: number
+    value: 17/36
+  tolerance: { abs: 0.0005 }
+  hints:
+    - |
+      长期的分布由什么定？先看这条链是不是正则链，再解方程组。
+    - |
+      $M$的元素全为正，是正则链，$\vb p_n$趋于唯一的平稳分布。${(M-I)\boldsymbol\pi=\vb 0}$的前两行是
+
+      $$
+      \begin{aligned}
+      -0.4\pi_1+0.2\pi_2+0.3\pi_3&=0,\\
+      0.3\pi_1-0.3\pi_2+0.2\pi_3&=0,
+      \end{aligned}
+      $$
+
+      再加上${\pi_1+\pi_2+\pi_3=1}$。
+    - |
+      由第二式，${\pi_1=\pi_2-\frac23\pi_3}$。代入第一式，得${-0.2\pi_2+\frac{17}{30}\pi_3=0}$，即${\pi_2=\frac{17}6\pi_3}$，从而${\pi_1=\frac{13}6\pi_3}$。三者之和是${6\pi_3=1}$，所以
+
+      $$
+      \boldsymbol\pi=\Bigl(\frac{13}{36},\ \frac{17}{36},\ \frac16\Bigr).
+      $$
+
+      停在站 2 的概率趋于${\frac{17}{36}\approx0.472}$。车很多、各自这样走时，将近一半的车会停在站 2，那里的车位要备得最多。填$0.472$。
+  solution: |
+    $M$的元素全为正，是正则链。由[正则链的定理](lesson:math.probability.stationary-distributions#thm-regular-convergence)，不论今天车怎样分布，$\vb p_n$都趋于唯一的平稳分布。解${(M-I)\boldsymbol\pi=\vb 0}$和${\pi_1+\pi_2+\pi_3=1}$，得
+
+    $$
+    \boldsymbol\pi=\Bigl(\frac{13}{36},\ \frac{17}{36},\ \frac16\Bigr).
+    $$
+
+    所以停在站 2 的概率趋于${\frac{17}{36}\approx0.472}$，站 2 要备的车位最多。
+
+- id: p4
+  tier: medium
+  statement: |
+    一条马尔可夫链有三个状态，转移矩阵是
+
+    $$
+    M=\begin{pmatrix}0.4&0&0\\0.45&1&0\\0.15&0&1\end{pmatrix}.
+    $$
+
+    开始时的分布是${\vb p_0=(0.5,\ 0.2,\ 0.3)}$。求${n\to\infty}$时${P(X_n=2)}$的极限。
+  answer:
+    type: number
+    value: 0.575
+  hints:
+    - |
+      状态 2、3 一进去就不再出来。${P(X_n=1)}$怎样随$n$变？${P(X_{n+1}=2)}$比${P(X_n=2)}$多出来的是哪一部分？
+    - |
+      由${\vb p_{n+1}=M\vb p_n}$，${P(X_{n+1}=1)=0.4P(X_n=1)}$，所以${P(X_n=1)=0.5\times0.4^n}$。又${P(X_{n+1}=2)=P(X_n=2)+0.45P(X_n=1)}$。
+    - |
+      一步步加起来，
+
+      $$
+      P(X_n=2)=0.2+0.45\times0.5\times(1+0.4+\cdots+0.4^{n-1}).
+      $$
+
+      由[几何级数的和](lesson:math.calculus.series#thm-geometric-series)（geometric series），括号里趋于${\frac1{1-0.4}=\frac53}$，所以极限是${0.2+0.225\times\frac53=0.575}$。
+
+      这条链不是正则链，$(0,1,0)$、$(0,0,1)$都是平稳分布。极限和$\vb p_0$有关：开始时就在状态 3 的，极限是 0。填$0.575$。
+  solution: |
+    由${\vb p_{n+1}=M\vb p_n}$，${P(X_n=1)=0.5\times0.4^n}$，${P(X_{n+1}=2)=P(X_n=2)+0.45P(X_n=1)}$。所以
+
+    $$
+    P(X_n=2)=0.2+0.225\,(1+0.4+\cdots+0.4^{n-1})\to0.2+\frac{0.225}{1-0.4}=0.575.
+    $$
+
+    这条链不是正则的，极限要看从哪里出发：状态 1 里的$0.5$最终有${\frac{0.45}{0.6}=0.75}$进了状态 2。
+
+- id: p5
+  tier: hard
+  statement: |
+    设$M$是$m$个状态的转移矩阵。对列向量${\vb v=(v_1,\dots,v_m)}$，记${\|\vb v\|=|v_1|+\cdots+|v_m|}$。
+
+    （1）证明对每个$\vb v$，都有${\|M\vb v\|\le\|\vb v\|}$。
+
+    （2）设$M$的元素都不小于${\delta>0}$，$\vb v$的分量之和是 0。证明${\|M\vb v\|\le(1-m\delta)\|\vb v\|}$。
+
+    （3）设这条链是正则链，$\boldsymbol\pi$是它的一个平稳分布（由[平稳分布存在的定理](lesson:math.probability.stationary-distributions#thm-stationary-exists)）。证明不论$\vb p_0$是什么，$\vb p_n$的每个分量都趋于$\boldsymbol\pi$的对应分量。再证明平稳分布只有这一个。
+  hints:
+    - |
+      （1）$(M\vb v)_i=\sum_jm_{ij}v_j$。先对每个$i$用三角不等式（triangle inequality），再对$i$求和、交换求和次序。（2）把$m_{ij}$写成$\delta$加一个不小于 0 的数。
+
+      （3）把正则链的$M^k$当作第（2）问里的矩阵，看${\vb p_n-\boldsymbol\pi}$。
+    - |
+      （1）用每列之和是 1。（2）记${b_{ij}=m_{ij}-\delta}$。分量之和为 0 时，$\delta$那部分乘$\vb v$得零向量。$b_{ij}$的每列之和是多少？
+
+      （3）$M^k$也是转移矩阵，取$\delta$为它最小的元。把$n$写成${qk+r}$，其中${0\le r<k}$。
+    - |
+      （1）由三角不等式和${m_{ij}\ge0}$，
+
+      $$
+      \|M\vb v\|=\sum_i\Bigl|\sum_jm_{ij}v_j\Bigr|\le\sum_i\sum_jm_{ij}|v_j|=\sum_j|v_j|\sum_im_{ij}=\|\vb v\|.
+      $$
+
+      最后一步用了每列之和是 1。
+
+      （2）记${b_{ij}=m_{ij}-\delta\ge0}$。每一列的$b_{ij}$之和是${1-m\delta}$，所以${1-m\delta\ge0}$。$\vb v$的分量之和是 0，所以${\sum_j\delta v_j=0}$，${(M\vb v)_i=\sum_jb_{ij}v_j}$。照第（1）问的算法，${\|M\vb v\|\le\sum_j|v_j|\sum_ib_{ij}=(1-m\delta)\|\vb v\|}$。
+
+      （3）由[多步转移概率的定理](lesson:math.probability.markov-chains#thm-chapman-kolmogorov)，$M^k$的每一列都是走$k$步后的分布，所以$M^k$也是转移矩阵。正则就是有$k$使它的元素全为正，取$\delta$为其中最小的元，${\delta>0}$。
+
+      记${\vb u=\vb p_0-\boldsymbol\pi}$，它的分量之和是 0。由${M\boldsymbol\pi=\boldsymbol\pi}$，${\vb p_n-\boldsymbol\pi=M^n\vb u}$。转移矩阵乘一个分量之和为 0 的向量，分量之和仍是 0。
+
+      把$n$写成${qk+r}$，其中${0\le r<k}$。则${M^n\vb u=M^r(M^k)^q\vb u}$。对$M^k$用$q$次第（2）问，再对$M$用剩下的几次第（1）问，得
+
+      $$
+      \|\vb p_n-\boldsymbol\pi\|\le(1-m\delta)^q\|\vb u\|\le2(1-m\delta)^q.
+      $$
+
+      ${n\to\infty}$时${q\to\infty}$。${0\le1-m\delta<1}$，所以${(1-m\delta)^q\to0}$（道理见[无穷级数与收敛](lesson:math.calculus.series#thm-geometric-series)）。${\vb p_n-\boldsymbol\pi}$的每个分量的绝对值都不超过${\|\vb p_n-\boldsymbol\pi\|}$，由[夹逼定理](lesson:math.calculus.limit-laws#thm-squeeze)（squeeze theorem）的道理，都趋于 0。
+
+      若$\boldsymbol\pi'$也是平稳分布，从它出发，每个$\vb p_n$都是它。它又要趋于$\boldsymbol\pi$，所以${\boldsymbol\pi'=\boldsymbol\pi}$。
+  reference: |
+    （1）三角不等式 + 列和为 1：$\|M\vb v\|\le\sum_j|v_j|\sum_im_{ij}=\|\vb v\|$。
+
+    （2）$b_{ij}=m_{ij}-\delta\ge0$，列和$1-m\delta$（由此$m\delta\le1$）；$\sum v_j=0$使$\delta$部分消失，$(M\vb v)_i=\sum_jb_{ij}v_j$，同（1）得$(1-m\delta)\|\vb v\|$。
+
+    （3）$M^k$是转移矩阵（$k$步分布），取$\delta=\min(M^k)_{ij}>0$。$\vb p_n-\boldsymbol\pi=M^r(M^k)^q(\vb p_0-\boldsymbol\pi)$，分量和保持为 0，$\|\cdot\|\le2(1-m\delta)^q\to0$，逐分量夹逼。唯一性：从$\boldsymbol\pi'$出发恒为$\boldsymbol\pi'$，又趋于$\boldsymbol\pi$。要点：说明$m\delta\le1$、分量和为 0 在乘$M^k$后保持、$n=qk+r$的处理。只对$M$本身元素全正的情形证明的，算部分。
+
+- id: p6
+  tier: hard
+  statement: |
+    （1）设$\boldsymbol\pi$的分量非负、和为 1，并且对所有$i,j$都满足${\pi_jm_{ij}=\pi_im_{ji}}$。这叫作细致平衡（detailed balance）。证明$\boldsymbol\pi$是平稳分布。
+
+    （2）有$m$个点，有些两点之间连着一条线，每个点至少连着一条。两点之间至多连一条线，点不和自己连。点$i$连着的线数记作$d_i$。一个人每一步在所在的点连着的线里等可能地挑一条，走到另一端。
+
+    证明${\pi_i=\frac{d_i}{d_1+\cdots+d_m}}$满足细致平衡。
+
+    （3）国际象棋的马在空棋盘上乱跳：每一步，在它能跳到的格子里等可能地挑一个。按第（2）问，角上一格和中央四格之一，平稳分布的分量各是多少？
+
+    （4）已知马能从每一格经若干步跳到每一格。证明这条链的平稳分布只有第（3）问里的这一个。
+  hints:
+    - |
+      （1）算$(M\boldsymbol\pi)_i$，把每一项$m_{ij}\pi_j$换掉，再用每列之和是 1。（2）$m_{ij}$是多少？分两点连着和不连着两种情形。
+
+      （3）把棋盘上的格当作点，马能一步跳到的两格之间连线。数各格能跳到几格，再加起来。
+
+      （4）正则链的定理在这里用得上吗？想一想马每跳一步，所在格子的颜色怎样变。记${h_i=\frac{\pi_i}{d_i}}$，看平稳的方程对$h$说了什么。
+    - |
+      （1）${(M\boldsymbol\pi)_i=\sum_jm_{ij}\pi_j=\sum_j\pi_im_{ji}}$。（2）连着时${m_{ij}=\frac1{d_j}}$，不连着时${m_{ij}=0}$。
+
+      （3）能跳到的格数：4 个角上的格各是 2。另有 8 格是 3，20 格是 4，16 格是 6，中央一带的 16 格是 8。
+
+      （4）平稳的方程是${\pi_i=\sum_j\frac{\pi_j}{d_j}}$，$j$取遍和$i$连着的点。也就是${d_ih_i=\sum_jh_j}$。取$h$最大的那一格。
+    - |
+      （1）由细致平衡和每列之和是 1，
+
+      $$
+      (M\boldsymbol\pi)_i=\sum_jm_{ij}\pi_j=\sum_j\pi_im_{ji}=\pi_i\sum_jm_{ji}=\pi_i.
+      $$
+
+      $\boldsymbol\pi$的分量非负、和为 1，所以是平稳分布。
+
+      （2）记${D=d_1+\cdots+d_m}$。两点连着时，${\pi_jm_{ij}=\frac{d_j}D\cdot\frac1{d_j}=\frac1D}$，同理${\pi_im_{ji}=\frac1D}$。不连着时两边都是 0。$\pi_i$非负、和为 1，所以满足细致平衡。
+
+      （3）能跳到的格数之和是
+
+      $$
+      4\times2+8\times3+20\times4+16\times6+16\times8=336.
+      $$
+
+      角上一格是${\frac2{336}=\frac1{168}\approx0.006}$，中央一格是${\frac8{336}=\frac1{42}\approx0.024}$，是角上的 4 倍。
+
+      （4）马每跳一步，格子的颜色就换一次。走奇数步回不到原格，走偶数步到不了相邻的格，所以每个$M^k$都有 0 元。这条链不是正则链，不能套正则链的定理，要另想办法。
+
+      设$\boldsymbol\pi$是任一平稳分布，记${h_i=\frac{\pi_i}{d_i}}$。平稳的方程${\pi_i=\sum_jm_{ij}\pi_j}$写出来就是${d_ih_i=\sum_jh_j}$。右边的$j$取遍和这一格相邻的格，共$d_i$个。所以$h_i$是它相邻各格的$h$的平均。
+
+      取$h$最大的一格$s$。它相邻各格的$h$都不超过$h_s$，平均又等于$h_s$，只能都等于它。对这些格再照样推，马能从$s$跳到每一格，所以每一格的$h$都等于$h_s$。于是$\pi_i$和$d_i$成正比，再由分量之和为 1，只能是第（3）问的那一个。
+  reference: |
+    （1）$(M\boldsymbol\pi)_i=\sum_j\pi_im_{ji}=\pi_i$。
+
+    （2）连着时两边都是$1/D$，不连着时都是 0。
+
+    （3）度数之和 336（4×2+8×3+20×4+16×6+16×8，脚本核过）；角$2/336=1/168$，中央$8/336=1/42$。
+
+    （4）$h_i=\pi_i/d_i$满足$d_ih_i=\sum_{j\sim i}h_j$（调和），最大值处邻点都取最大值，由连通性$h$为常数，$\pi\propto d$。要点：不能套正则链的定理（马每步换格子颜色，链不是正则的）；用连通性。用「不可约链平稳分布唯一」直接引用而不证的，算部分。
+
+- id: p7
+  tier: thinking
+  statement: |
+    1907 年，艾伦菲斯特夫妇（Paul Ehrenfest、Tatyana Ehrenfest）设计了一个两罐模型。$N$个球分放在 A、B 两罐里，每一步从$N$个球里等可能地挑一个，把它换到另一罐。记$X_n$是$n$步后 A 罐里的球数，它是一条马尔可夫链。
+
+    （1）取${N=4}$，写出转移矩阵，验证${\pi_k=\binom4k/16}$（${k=0,\dots,4}$）是平稳分布。
+
+    （2）开始时 4 个球都在 A 罐。$\vb p_n$收敛吗？这条链是不是正则链？
+
+    （3）每一步挑出一个球以后，改为抛一枚均匀的硬币决定放进哪一罐，可能放回原罐。新的转移矩阵和原来的有什么关系？平稳分布变不变？$\vb p_n$收敛吗？
+
+    （4）有人这样反驳玻尔兹曼（Ludwig Boltzmann）的气体理论：分子的运动迟早会回到开始的样子。那么气体总是从不均匀变均匀，怎么说得通？艾伦菲斯特夫妇想用这个模型回答。
+
+    按第（3）问，很久以后 4 个球又都在 A 罐的概率趋于多少？${N=100}$时呢？这对那个反驳说明了什么？
+  hints:
+    - |
+      （1）从$k$出发，下一步到$k-1$、$k+1$的概率各是多少？（2）看$X_n$的奇偶。
+
+      （3）挑出的球有一半的机会放回原罐。平稳的方程变了没有？从一个状态到另一个状态，几步之内都有可能？
+
+      （4）用第（3）问的极限。$N$个球时，同样可以验证${\pi_k=\binom Nk/2^N}$是平稳分布。
+    - |
+      （1）从$k$出发，挑中 A 罐里的球的概率是$\frac k4$，挑中 B 罐里的是$\frac{4-k}4$。（2）每一步球数加 1 或减 1，奇偶交替。（3）新的矩阵是${M'=\frac12(I+M)}$。
+
+      （4）A 罐里$N$个球都在，对应$\pi_N$。
+    - |
+      （1）状态依次是$0,1,2,3,4$，第$k$列是从$k$出发的情形：
+
+      $$
+      M=\begin{pmatrix}0&\frac14&0&0&0\\1&0&\frac12&0&0\\0&\frac34&0&\frac34&0\\0&0&\frac12&0&1\\0&0&0&\frac14&0\end{pmatrix}.
+      $$
+
+      ${16\boldsymbol\pi=(1,4,6,4,1)}$，${16M\boldsymbol\pi=\bigl(1,\ 1+3,\ 3+3,\ 3+1,\ 1\bigr)}$，正是$(1,4,6,4,1)$。
+
+      （2）不收敛。从 4 个球出发，偶数步时 A 罐里是 0、2 或 4 个球，奇数步时是 1 或 3 个。所以$\vb p_n$里这三个分量之和在 1 和 0 之间交替，不能趋于一个数。
+
+      每个$M^k$都有 0 元：$k$是奇数时，从状态 4 走$k$步到不了状态 4。$k$是偶数时，到不了状态 3。所以不是正则链。
+
+      （3）挑出的球以$\frac12$的概率放回原罐，以$\frac12$的概率换罐，所以${M'=\frac12(I+M)}$。${M'\boldsymbol\pi=\boldsymbol\pi}$和${M\boldsymbol\pi=\boldsymbol\pi}$是同一个方程，平稳分布不变。从一个状态到另一个状态，至多走 4 步。不够 4 步的，其余几步留在原地，每一步的概率都大于 0。
+
+      所以$(M')^4$的元素全为正，是正则链，$\vb p_n$趋于$\boldsymbol\pi$。
+
+      （4）趋于${\pi_4=\frac1{16}}$。${N=100}$时趋于${\pi_{100}=2^{-100}\approx7.9\times10^{-31}}$。回到开始的样子是可能的，概率不是 0。
+
+      可分子数多时，这个概率小到在实际的时间里根本看不到。所以平常看到的总是从不均匀变均匀。平均隔多少步才又全在 A 罐，要用期望来说，这里不讲。
+  reference: |
+    （1）$M$如提示；$16\boldsymbol\pi=(1,4,6,4,1)$代入成立（一般$N$：$\binom N{k-1}\frac{N-k+1}N+\binom N{k+1}\frac{k+1}N=\binom Nk$）。
+
+    （2）奇偶交替：$P(X_n\in\{0,2,4\})$在 1、0 之间交替，$\vb p_n$不收敛；每个$M^k$有 0 元，不是正则链（平稳分布仍唯一，可以从$k=0$起逐个解出）。
+
+    （3）$M'=\frac12(I+M)$，平稳方程等价，平稳分布不变；$(M')^4>0$，正则，收敛。
+
+    （4）$\pi_4=1/16$；$N=100$：$2^{-100}\approx7.9\times10^{-31}$。回到初态概率为正（呼应策梅洛的「回归」反驳），但大$N$时极小，宏观上表现为不可逆；平均回归时间$2^N$（卡茨）属旁白，答到「概率为正但极小，所以不矛盾」即可。
+
+- id: p8
+  tier: thinking
+  statement: |
+    讲解里的网页排名，取阻尼${d=0.85}$。设网页一共有$N$个，每个网页都至少有一个指向别的网页的链接。
+
+    （1）$M'$的元素都不小于多少？按讲解里正则链定理的证明思路，每乘一次$M'$，${\|\vb p_n-\boldsymbol\pi\|}$至少缩到原来的几倍？
+
+    要缩到$10^{-6}$以下，大约要乘多少次？这和$N$有没有关系？$d$取$0.99$呢？
+
+    （2）有人造了$s$个网页（${s\ge2}$），它们只互相链接，外面的网页没有一个链到它们。证明不论它们内部怎样链，这$s$个网页的排名之和都是$\frac sN$。
+
+    （3）要是外面有网页链到它们，排名之和会怎样？靠造一批网页来抬高排名的人，阻尼对他们有什么限制？
+  hints:
+    - |
+      （1）$M'$的元是${dm_{ij}+\frac{1-d}N}$。证明思路里的倍数是${1-m\delta}$，这里状态数是$N$。（2）把平稳的方程${\boldsymbol\pi=dM\boldsymbol\pi+\frac{1-d}NJ\boldsymbol\pi}$里，属于这$s$个网页的各行加起来。
+
+      （3）照第（2）问的办法，外面链进来的那部分记作一个数。
+    - |
+      （1）${\delta=\frac{1-d}N}$，证明思路里的倍数${1-N\delta}$就是$d$。开始时${\|\vb p_0-\boldsymbol\pi\|\le2}$。
+
+      （2）记这$s$个网页组成的集合为$S$。对每一列，看它落在$S$里的元之和：这一列的网页在$S$里时是 1，不在时是 0。（3）记$r$为外面各网页的排名乘它的链接里指向$S$的比例，再相加。
+    - |
+      （1）元素都不小于$\frac{0.15}N$，每乘一次至少缩到$0.85$倍。要${2\times0.85^n<10^{-6}}$，就要${n>\frac{\ln(2\times10^6)}{\ln(1/0.85)}\approx89.3}$，约$90$次。
+
+      这和$N$无关：网页有几十亿个，每乘一次的计算量很大，可要乘的次数仍约是$90$。$d$取$0.99$时，同样算得约$1444$次。这是至多要乘多少次的估计。$d$越接近 1，排名越贴近链接，可收敛得越慢。
+
+      （2）记${\pi(S)=\sum_{i\in S}\pi_i}$。把平稳方程里${i\in S}$的各行加起来，链接项是${d\sum_j\pi_j\sum_{i\in S}m_{ij}=d\,\pi(S)}$，随便跳的项是${\frac{1-d}N\cdot s}$。所以
+
+      $$
+      \pi(S)=d\,\pi(S)+\frac{(1-d)s}N,\qquad \pi(S)=\frac sN.
+      $$
+
+      这正是$N$个网页平分时它们该得的份额，内部链得再密也多不出来。
+
+      （3）有外面的链接时，链接项多出$dr$，同样解得
+
+      $$
+      \pi(S)=\frac sN+\frac d{1-d}\,r.
+      $$
+
+      ${d=0.85}$时，${\frac d{1-d}\approx5.7}$：链进来的排名被放大约$5.7$倍。所以作弊的人真正要的是外面的链接，例如买链接、在别人的留言里贴链接。放大的倍数就是$\frac d{1-d}$，$d$越小，放大得越少，可排名也越不看链接。
+  reference: |
+    （1）$\delta=(1-d)/N$，缩小倍数$1-N\delta=d=0.85$，与$N$无关；$2\cdot0.85^n<10^{-6}$约需$90$次；$d=0.99$约$1444$次。答到「倍数是$d$、次数与$N$无关、$d$近 1 收敛慢」即可。
+
+    （2）对$i\in S$求和：$\pi(S)=d\pi(S)+(1-d)s/N$，$\pi(S)=s/N$；要用到外面无链入、内部链接不出$S$、没有无出链网页（不然要按讲解的办法当它链向全部网页，会给$S$送进一份）。
+
+    （3）$\pi(S)=s/N+\frac d{1-d}r$，$r=\sum_{j\notin S}\pi_j\sum_{i\in S}m_{ij}$；放大倍数$\frac d{1-d}\approx5.67$。作弊者要争取外部链入；$d$小放大少但排名不反映链接。答到放大倍数和「要外部链接」即可。

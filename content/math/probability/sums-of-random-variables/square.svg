@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" width="660" height="300" font-size="14">
+  <!-- 左：x、y 各从 -5 到 5，每单位 20 像素，原点 (160, 150)；正方形 60–260 × 50–250。直线 x + y = 3 在正方形里从 (-2, 5) 到 (5, -2)，即 (120, 50) 到 (260, 190)；投影从 x = -2 到 5，长 7。右：z 从 -10 到 10 映到 380–620（每单位 12 像素），h 每 0.1 对应 150 像素，h = 0 在 y = 250；三角形顶点 (500, 100)，h(3) = 0.07 在 (536, 145)。 -->
+  <!-- 左图：x + y ≤ 3 的一块 -->
+  <path d="M60 250 L260 250 L260 190 L120 50 L60 50 Z" style="fill: var(--accent, #2563eb); opacity: 0.15" />
+  <rect x="60" y="50" width="200" height="200" fill="none" stroke="currentColor" stroke-width="1.4" />
+  <!-- 坐标轴 -->
+  <g fill="none" stroke="currentColor" stroke-width="1.2">
+    <line x1="44" y1="150" x2="290" y2="150" />
+    <path d="M284 146 L292 150 L284 154" />
+    <line x1="160" y1="266" x2="160" y2="34" />
+    <path d="M156 40 L160 32 L164 40" />
+  </g>
+  <text x="286" y="140" fill="currentColor" font-style="italic">x</text>
+  <text x="168" y="40" fill="currentColor" font-style="italic">y</text>
+  <!-- 直线 x + y = 3 -->
+  <line x1="260" y1="190" x2="284" y2="214" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3" />
+  <line x1="120" y1="50" x2="260" y2="190" style="stroke: var(--accent, #2563eb)" stroke-width="2.6" />
+  <circle cx="120" cy="50" r="3" style="fill: var(--accent, #2563eb)" />
+  <circle cx="260" cy="190" r="3" style="fill: var(--accent, #2563eb)" />
+  <text x="266" y="182" fill="currentColor"><tspan font-style="italic">x</tspan> + <tspan font-style="italic">y</tspan> = 3</text>
+  <text x="172" y="236" fill="currentColor"><tspan font-style="italic">x</tspan> + <tspan font-style="italic">y</tspan> ≤ 3</text>
+  <!-- 投影到 x 轴 -->
+  <g fill="none" stroke="currentColor" stroke-width="1">
+    <line x1="120" y1="53" x2="120" y2="262" stroke-dasharray="3 3" />
+    <line x1="260" y1="250" x2="260" y2="262" stroke-dasharray="3 3" />
+    <path d="M120 262 L120 274 M120 268 L260 268 M260 262 L260 274" />
+  </g>
+  <text x="120" y="290" fill="currentColor" text-anchor="middle">−2</text>
+  <text x="190" y="290" fill="currentColor" text-anchor="middle">长 7</text>
+  <text x="260" y="290" fill="currentColor" text-anchor="middle">5</text>
+
+  <!-- 右图：坐标轴 -->
+  <g fill="none" stroke="currentColor" stroke-width="1.2">
+    <line x1="366" y1="250" x2="642" y2="250" />
+    <path d="M636 246 L644 250 L636 254" />
+    <line x1="500" y1="250" x2="500" y2="70" />
+    <path d="M496 76 L500 68 L504 76" />
+    <path d="M380 250 L380 255 M536 250 L536 255 M620 250 L620 255 M496 100 L504 100" />
+  </g>
+  <text x="380" y="268" fill="currentColor" text-anchor="middle">−10</text>
+  <text x="500" y="268" fill="currentColor" text-anchor="middle">0</text>
+  <text x="536" y="268" fill="currentColor" text-anchor="middle">3</text>
+  <text x="620" y="268" fill="currentColor" text-anchor="middle">10</text>
+  <text x="491" y="105" fill="currentColor" text-anchor="end">0.1</text>
+  <text x="640" y="270" fill="currentColor" font-style="italic">z</text>
+  <text x="508" y="76" fill="currentColor"><tspan font-style="italic">h</tspan>(<tspan font-style="italic">z</tspan>)</text>
+  <!-- 三角形密度 -->
+  <path d="M380 250 L500 100 L620 250" fill="none" style="stroke: var(--accent, #2563eb)" stroke-width="2.2" />
+  <!-- z = 3 处的高 -->
+  <line x1="536" y1="250" x2="536" y2="145" style="stroke: var(--accent, #2563eb)" stroke-width="2.6" />
+  <circle cx="536" cy="145" r="3" style="fill: var(--accent, #2563eb)" />
+  <text x="544" y="140" fill="currentColor"><tspan font-style="italic">h</tspan>(3) = 0.07</text>
+</svg>

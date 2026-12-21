@@ -662,3 +662,84 @@ glossary:
       都有方差的随机变量$X$、$Y$的协方差为$0$时，说它们不相关。独立的一定不相关，反过来不一定。
     definedIn: math.probability.covariance
     anchor: def-uncorrelated
+  - id: math.probability.sigma-algebra
+    zh: |
+      $\sigma$代数
+    en: |
+      σ-algebra
+    brief: |
+      由$\Omega$的一些子集组成的集族，含$\Omega$，对补集和可数并封闭；概率空间里的事件组成的就是它。
+    definedIn: math.probability.sigma-algebras
+    anchor: def-sigma-algebra
+  - id: math.probability.probability-space
+    zh: |
+      概率空间
+    en: |
+      probability space
+    brief: |
+      三元组$(\Omega,\mathcal F,P)$：$\Omega$是样本空间，$\mathcal F$是$\Omega$上的$\sigma$代数，$P$定义在$\mathcal F$上、满足概率的公理。
+    definedIn: math.probability.sigma-algebras
+    anchor: def-probability-space
+  - id: math.probability.markov-inequality
+    zh: |
+      马尔可夫不等式
+    en: |
+      Markov's inequality
+    brief: |
+      离散型或连续型随机变量$X$满足${P(X\ge0)=1}$、有期望时，对每个${a>0}$，${P(X\ge a)\le\frac{\E(X)}a}$。
+    definedIn: math.probability.inequalities
+    anchor: thm-markov-inequality
+  - id: math.probability.chebyshev-inequality
+    zh: |
+      切比雪夫不等式
+    en: |
+      Chebyshev's inequality
+    brief: |
+      离散型或连续型随机变量$X$有方差、${\mu=\E(X)}$时，对每个${\varepsilon>0}$，${P(|X-\mu|\ge\varepsilon)\le\frac{\Var(X)}{\varepsilon^2}}$。
+    definedIn: math.probability.inequalities
+    anchor: thm-chebyshev-inequality
+  - id: math.probability.convolution-formula
+    zh: |
+      卷积公式
+    en: |
+      convolution formula
+    brief: |
+      $X$、$Y$相互独立时求$X+Y$的分布的式子：都取整数值时${P(X+Y=n)=\sum_kP(X=k)P(Y=n-k)}$；有密度$f$、$g$、$f$有界时，和的密度是$\int_{-\infty}^{+\infty}f(x)g(z-x)\,\dd x$。
+    definedIn: math.probability.sums-of-random-variables
+    anchor: thm-discrete-convolution
+  - id: math.probability.conditional-distribution
+    zh: |
+      条件分布
+    en: |
+      conditional distribution
+    brief: |
+      事件$A$（${P(A)>0}$）发生的条件下，按${P(\cdot\mid A)}$算出的$X$的分布；有联合密度时，给定${Y=y}$的条件密度是$\frac{f(x,y)}{f_Y(y)}$（${f_Y(y)>0}$）。
+    definedIn: math.probability.conditional-expectation
+    anchor: def-conditional-distribution
+  - id: math.probability.conditional-expectation
+    zh: |
+      条件期望
+    en: |
+      conditional expectation
+    brief: |
+      按条件分布求的期望，如${\E(X\mid A)}$、${\E(X\mid Y=y)}$；后者是$y$的函数。$X$、$Y$都是离散型、$X$有期望时，把$y$换成$Y$得到随机变量${\E(X\mid Y)}$。
+    definedIn: math.probability.conditional-expectation
+    anchor: def-conditional-expectation
+  - id: math.probability.law-of-total-expectation
+    zh: |
+      全期望公式
+    en: |
+      law of total expectation
+    brief: |
+      离散型的$X$有期望，$A_i$两两互斥、并起来是$\Omega$、概率都大于$0$时，${\E(X)=\sum_i\E(X\mid A_i)P(A_i)}$；$Y$也是离散型时可写成${\E\bigl(\E(X\mid Y)\bigr)=\E(X)}$。
+    definedIn: math.probability.conditional-expectation
+    anchor: thm-total-expectation
+  - id: math.probability.stationary-distribution
+    zh: |
+      平稳分布
+    en: |
+      stationary distribution
+    brief: |
+      转移矩阵为$M$的马尔可夫链里，分量非负、和为$1$且满足$M\boldsymbol\pi=\boldsymbol\pi$的列向量$\boldsymbol\pi$；从它出发，每一步的分布都是它。
+    definedIn: math.probability.stationary-distributions
+    anchor: def-stationary-distribution

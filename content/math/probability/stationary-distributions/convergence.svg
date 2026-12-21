@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 368" width="640" height="368" font-size="14">
+  <!-- 左：元音、辅音的链 M=(0.13,0.66;0.87,0.34)，第 n 个字母是元音的概率。右：来回跳的链 M=(0,1;1,0)，P(X_n=1)。横坐标 n 对应 ox+12+26n（左 ox=60，右 ox=370；n=0..8），纵坐标 p 对应 280-210p（p=0、0.5、1 在 280、175、70；π1=0.66/1.53≈0.4314 在 189.4）。实心圆点用强调色，空心圆点填背景色 -->
+  <g fill="currentColor" text-anchor="middle" font-size="15">
+    <text x="185" y="34">元音、辅音的链</text>
+    <text x="495" y="34">来回跳的链</text>
+  </g>
+  <g stroke="currentColor" stroke-width="1.2">
+    <line x1="60" y1="280" x2="300" y2="280" />
+    <line x1="60" y1="280" x2="60" y2="58" />
+    <line x1="72" y1="280" x2="72" y2="285" />
+    <line x1="124" y1="280" x2="124" y2="285" />
+    <line x1="176" y1="280" x2="176" y2="285" />
+    <line x1="228" y1="280" x2="228" y2="285" />
+    <line x1="280" y1="280" x2="280" y2="285" />
+    <line x1="56" y1="70" x2="64" y2="70" />
+  </g>
+  <g fill="currentColor">
+    <polygon points="310,280 299,275.5 299,284.5" />
+    <polygon points="60,48 55.5,59 64.5,59" />
+    <text x="315" y="285" font-style="italic">n</text>
+    <text x="70" y="56"><tspan font-style="italic">P</tspan><tspan dx="2">(</tspan><tspan font-style="italic">X</tspan><tspan font-size="10" dy="4" font-style="italic">n</tspan><tspan dy="-4" dx="2">= 1)</tspan></text>
+  </g>
+  <g fill="currentColor" text-anchor="middle">
+    <text x="72" y="300">0</text>
+    <text x="124" y="300">2</text>
+    <text x="176" y="300">4</text>
+    <text x="228" y="300">6</text>
+    <text x="280" y="300">8</text>
+  </g>
+  <g stroke="currentColor" stroke-width="1.2">
+    <line x1="370" y1="280" x2="610" y2="280" />
+    <line x1="370" y1="280" x2="370" y2="58" />
+    <line x1="382" y1="280" x2="382" y2="285" />
+    <line x1="434" y1="280" x2="434" y2="285" />
+    <line x1="486" y1="280" x2="486" y2="285" />
+    <line x1="538" y1="280" x2="538" y2="285" />
+    <line x1="590" y1="280" x2="590" y2="285" />
+    <line x1="366" y1="70" x2="374" y2="70" />
+  </g>
+  <g fill="currentColor">
+    <polygon points="620,280 609,275.5 609,284.5" />
+    <polygon points="370,48 365.5,59 374.5,59" />
+    <text x="625" y="285" font-style="italic">n</text>
+    <text x="380" y="56"><tspan font-style="italic">P</tspan><tspan dx="2">(</tspan><tspan font-style="italic">X</tspan><tspan font-size="10" dy="4" font-style="italic">n</tspan><tspan dy="-4" dx="2">= 1)</tspan></text>
+  </g>
+  <g fill="currentColor" text-anchor="middle">
+    <text x="382" y="300">0</text>
+    <text x="434" y="300">2</text>
+    <text x="486" y="300">4</text>
+    <text x="538" y="300">6</text>
+    <text x="590" y="300">8</text>
+  </g>
+  <g fill="currentColor" text-anchor="end">
+    <text x="54" y="285">0</text>
+    <text x="54" y="75">1</text>
+    <text x="54" y="194.4">0.43</text>
+    <text x="364" y="285">0</text>
+    <text x="364" y="75">1</text>
+    <text x="364" y="180">0.5</text>
+  </g>
+  <g stroke="currentColor" stroke-width="1" stroke-dasharray="5 4" opacity="0.7">
+    <line x1="60" y1="189.4" x2="296" y2="189.4" />
+    <line x1="370" y1="175" x2="606" y2="175" />
+  </g>
+  <g fill="none" stroke-width="1" opacity="0.45" style="stroke: var(--accent, #2563eb)">
+    <polyline points="72,70 98,252.7 124,155.9 150,207.2 176,180 202,194.4 228,186.8 254,190.8 280,188.7" />
+    <polyline points="72,280 98,141.4 124,214.9 150,175.9 176,196.6 202,185.6 228,191.4 254,188.3 280,190" />
+    <polyline points="382,70 408,280 434,70 460,280 486,70 512,280 538,70 564,280 590,70" />
+  </g>
+  <g style="fill: var(--accent, #2563eb)">
+    <circle cx="72" cy="70" r="4" />
+    <circle cx="98" cy="252.7" r="4" />
+    <circle cx="124" cy="155.9" r="4" />
+    <circle cx="150" cy="207.2" r="4" />
+    <circle cx="176" cy="180" r="4" />
+    <circle cx="202" cy="194.4" r="4" />
+    <circle cx="228" cy="186.8" r="4" />
+    <circle cx="254" cy="190.8" r="4" />
+    <circle cx="280" cy="188.7" r="4" />
+    <circle cx="382" cy="70" r="4" />
+    <circle cx="408" cy="280" r="4" />
+    <circle cx="434" cy="70" r="4" />
+    <circle cx="460" cy="280" r="4" />
+    <circle cx="486" cy="70" r="4" />
+    <circle cx="512" cy="280" r="4" />
+    <circle cx="538" cy="70" r="4" />
+    <circle cx="564" cy="280" r="4" />
+    <circle cx="590" cy="70" r="4" />
+  </g>
+  <g stroke-width="1.8" style="fill: var(--bg, #fff); stroke: var(--accent, #2563eb)">
+    <circle cx="72" cy="280" r="4" />
+    <circle cx="98" cy="141.4" r="4" />
+    <circle cx="124" cy="214.9" r="4" />
+    <circle cx="150" cy="175.9" r="4" />
+    <circle cx="176" cy="196.6" r="4" />
+    <circle cx="202" cy="185.6" r="4" />
+    <circle cx="228" cy="191.4" r="4" />
+    <circle cx="254" cy="188.3" r="4" />
+    <circle cx="280" cy="190" r="4" />
+    <circle cx="382" cy="175" r="4" />
+    <circle cx="408" cy="175" r="4" />
+    <circle cx="434" cy="175" r="4" />
+    <circle cx="460" cy="175" r="4" />
+    <circle cx="486" cy="175" r="4" />
+    <circle cx="512" cy="175" r="4" />
+    <circle cx="538" cy="175" r="4" />
+    <circle cx="564" cy="175" r="4" />
+    <circle cx="590" cy="175" r="4" />
+  </g>
+  <g style="fill: var(--accent, #2563eb)">
+    <circle cx="80" cy="327" r="4" />
+    <circle cx="390" cy="327" r="4" />
+  </g>
+  <g stroke-width="1.8" style="fill: var(--bg, #fff); stroke: var(--accent, #2563eb)">
+    <circle cx="80" cy="350" r="4" />
+    <circle cx="390" cy="350" r="4" />
+  </g>
+  <g fill="currentColor">
+    <text x="92" y="332">从元音出发</text>
+    <text x="92" y="355">从辅音出发</text>
+    <text x="402" y="332">从状态 1 出发</text>
+    <text x="402" y="355">从平稳分布 (1/2, 1/2) 出发</text>
+  </g>
+</svg>

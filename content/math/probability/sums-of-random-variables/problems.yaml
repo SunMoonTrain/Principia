@@ -1,0 +1,377 @@
+- id: p1
+  tier: easy
+  statement: |
+    某车间两条生产线各自一天出的次品数:term[相互独立]{id="math.probability.independent-random-variables"}。甲线出 0、1、2 件的概率依次是 0.2、0.5、0.3，乙线出 0、1 件的概率依次是 0.7、0.3。依次求两条线合起来恰有 2 件、恰有 3 件次品的概率。
+  answer:
+    type: tuple
+    value: [0.36, 0.09]
+  hints:
+    - |
+      记甲线、乙线的次品数为$X$、$Y$，用讲解里离散型的:term[卷积公式]{id="math.probability.convolution-formula"}。合起来 2 件有哪几种分法？哪些分法的概率是$0$？
+    - |
+      合起来 2 件的分法是甲 2 乙 0、甲 1 乙 1、甲 0 乙 2。乙线出不了 2 件，最后一种的概率是$0$。合起来 3 件只剩甲 2 乙 1 一种。
+    - |
+      ${P(X+Y=2)=0.3\times0.7+0.5\times0.3=0.36}$。${P(X+Y=3)=0.3\times0.3=0.09}$。填$(0.36,\ 0.09)$。
+  solution: |
+    记甲线、乙线的次品数为$X$、$Y$。由讲解里离散型的:term[卷积公式]{id="math.probability.convolution-formula"}，按$X$的取值分块：
+
+    $$
+    \begin{aligned}
+    P(X+Y=2)&=P(X=2)P(Y=0)+P(X=1)P(Y=1)\\
+    &\quad+P(X=0)P(Y=2)\\
+    &=0.3\times0.7+0.5\times0.3+0=0.36.
+    \end{aligned}
+    $$
+
+    乙线出不了 2 件，最后一项是$0$。合起来 3 件只能是甲线 2 件、乙线 1 件，概率是${0.3\times0.3=0.09}$。
+
+    合起来恰有 2 件的日子超过三分之一，3 件的不到一成。顺带核对：0 件、1 件的概率是 0.14、0.41，四个数加起来是 1。
+
+- id: p2
+  tier: easy
+  statement: |
+    下面哪些说法对？各选项里的随机变量都在同一个样本空间上。$p$、$q$都在 0 和 1 之间。
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        两个相互独立的随机变量分别服从$B(n,p)$、$B(m,q)$，其中${p\ne q}$。它们之和总服从某个:term[二项分布]{id="math.probability.binomial-distribution"}（binomial distribution）
+      - |
+        两个相互独立的随机变量都服从参数为$\lambda$的:term[指数分布]{id="math.probability.exponential-distribution"}。对每个正数$a$，它们之和落在$[0,a]$里的概率都比落在$[a,2a]$里的大
+      - |
+        两个:term[相互独立]{id="math.probability.independent-random-variables"}的随机变量分别服从$B(n,p)$、$B(m,p)$，它们之和服从${B(n+m,p)}$
+      - |
+        知道了两个相互独立的:term[离散型随机变量]{id="math.probability.discrete-random-variable"}各自的:term[分布列]{id="math.probability.probability-mass-function"}，还定不出它们之和的分布列
+      - |
+        $X$、$Y$相互独立，都只取非负整数值。则${P(X+Y=0)=P(X=0)\,P(Y=0)}$
+    value: [3, 5]
+  hints:
+    - |
+      选项 C、D、E 都看讲解里离散型的:term[卷积公式]{id="math.probability.convolution-formula"}。选项 A 先试${n=m=1}$。选项 B 用讲解里两个指数分布之和的密度，试一个具体的$a$。
+    - |
+      选项 C：卷积公式里两个组合数（binomial coefficient）之积的和，见[二项式定理](lesson:math.probability.binomial-theorem)第 5 题（2）。选项 A：取${p=0.2}$、${q=0.8}$，求$X+Y$取 0、1、2 的概率。选项 B：取${a=\frac1\lambda}$。
+    - |
+      选项 C 对：由卷积公式，${P(X+Y=k)}$里可以提出$p^k(1-p)^{n+m-k}$。剩下的是${\sum_j\binom nj\binom m{k-j}=\binom{n+m}k}$。选项 E 对：两者都不取负值，和为$0$只能两个都是$0$。
+
+      选项 A 错：${n=m=1}$时，取${p=0.2}$、${q=0.8}$。$X+Y$取 0、1、2 的概率是 0.16、0.68、0.16。它要是$B(2,r)$，由${r^2=0.16}$得${r=0.4}$，取 0 的概率却该是 0.36。
+
+      选项 B 错：和的密度是$\lambda^2te^{-\lambda t}$，取${a=\frac1\lambda}$。落在$[0,a]$里的概率是${1-2e^{-1}\approx0.264}$。落在$[a,2a]$里的是${2e^{-1}-3e^{-2}\approx0.330}$，反而大。
+
+      选项 D 错：独立时联合分布列每一格是两个分布列之积。和取某个值的概率，是取值加起来等于它的那些格之和。所以选 C、E。
+  solution: |
+    选项 C 对。由卷积公式，对${0\le k\le n+m}$，
+
+    $$
+    \begin{aligned}
+    P(X+Y=k)&=\sum_j\binom njp^j(1-p)^{n-j}\binom m{k-j}p^{k-j}(1-p)^{m-k+j}\\
+    &=p^k(1-p)^{n+m-k}\sum_j\binom nj\binom m{k-j}=\binom{n+m}kp^k(1-p)^{n+m-k}.
+    \end{aligned}
+    $$
+
+    $j$取遍使两个组合数都有意义的整数。最后一步是[二项式定理](lesson:math.probability.binomial-theorem)第 5 题（2）的等式：比较${(1+x)^{n+m}=(1+x)^n(1+x)^m}$两边$x^k$的系数。白话：先做$n$次、再做$m$次，每次成功的机会都一样，合起来就像一口气做了$n+m$次。
+
+    选项 E 对。两者都不取负值，和为$0$只能两个都是$0$。卷积公式里只剩${k=0}$的一项。
+
+    选项 A 错，${n=m=1}$、${p=0.2}$、${q=0.8}$就是反例。由卷积公式，$X+Y$取 0、1、2 的概率是 0.16、0.68、0.16。取值是 0、1、2、每个值都可能的二项分布只能是$B(2,r)$，其中${0<r<1}$。由${r^2=0.16}$得${r=0.4}$，可这时取 0 的概率是${0.6^2=0.36}$，不是 0.16。
+
+    选项 B 错。由讲解里两个指数分布之和的定理，和的:term[密度]{id="math.probability.probability-density"}在${t\ge0}$处是$\lambda^2te^{-\lambda t}$。用分部积分得${P(X+Y\le t)=1-e^{-\lambda t}(1+\lambda t)}$。取${a=\frac1\lambda}$：
+
+    $$
+    \begin{aligned}
+    P\Bigl(X+Y\le\frac1\lambda\Bigr)&=1-2e^{-1}\approx0.264,\\
+    P\Bigl(\frac1\lambda\le X+Y\le\frac2\lambda\Bigr)&=2e^{-1}-3e^{-2}\approx0.330.
+    \end{aligned}
+    $$
+
+    后一段反而大。一个指数分布确实越靠近 0 越可能，两个相加就不是了。要两个都很小，和才会很小。
+
+    选项 D 错。独立时，由[联合分布与边缘分布](lesson:math.probability.joint-distributions#thm-independence-criteria)里判别独立的定理的 (1)，联合分布列每一格都是两个分布列之积。和取某个值的概率，是取值加起来等于它的那些格之和，所以由各自的分布列就定出来了。都取整数值时，这正是卷积公式。
+
+    所以选 C、E。
+
+- id: p3
+  tier: medium
+  statement: |
+    手电筒带两节电池接力用：先用一节碱性电池，用完立刻换上一节碳性电池。照例 2 的设想，两节的寿命:term[相互独立]{id="math.probability.independent-random-variables"}，都服从:term[指数分布]{id="math.probability.exponential-distribution"}。碱性的平均能用 10 小时，碳性的平均能用 5 小时。
+
+    两节合起来用不满 10 小时就都没电的概率是多少？（保留三位小数）
+  answer:
+    type: number
+    value: (1 - exp(-1))^2
+  tolerance: { abs: 5.0e-4 }
+  hints:
+    - |
+      记两节的寿命为$X$、$Y$（单位：小时），速率各是多少？用讲解里有密度时的:term[卷积公式]{id="math.probability.convolution-formula"}求$X+Y$的密度。积分限从两个密度都不为零的范围读出来。
+    - |
+      速率是 0.1 和 0.2。${t\ge0}$时，${h(t)=\int_0^t0.1e^{-0.1x}\cdot0.2e^{-0.2(t-x)}\,\dd x}$。提出$e^{-0.2t}$，里面剩下$e^{0.1x}$的积分。
+    - |
+      ${t\ge0}$时${h(t)=0.2\bigl(e^{-0.1t}-e^{-0.2t}\bigr)}$。所求的是$h$从 0 到 10 的积分，等于${2(1-e^{-1})-(1-e^{-2})}$。它是${(1-e^{-1})^2\approx0.39958}$，保留三位小数是$0.400$。
+  solution: |
+    记碱性、碳性电池的寿命为$X$、$Y$（单位：小时）。由[指数分布](lesson:math.probability.exponential-distribution#thm-exponential-moments)一节的定理 1，速率是 0.1 和 0.2。由有密度时的:term[卷积公式]{id="math.probability.convolution-formula"}，被积函数只在${0\le x\le t}$时不是$0$。所以${t\ge0}$时
+
+    $$
+    h(t)=\int_0^t0.1e^{-0.1x}\cdot0.2e^{-0.2(t-x)}\,\dd x=0.02e^{-0.2t}\cdot\frac{e^{0.1t}-1}{0.1}=0.2\bigl(e^{-0.1t}-e^{-0.2t}\bigr),
+    $$
+
+    ${t<0}$时${h(t)=0}$。于是
+
+    $$
+    P(X+Y<10)=\int_0^{10}h(t)\,\dd t=2(1-e^{-1})-(1-e^{-2})=(1-e^{-1})^2\approx0.400.
+    $$
+
+    五次里约有两次，两节合起来撑不过 10 小时。先用碳性的、再用碱性的，结果一样，因为$f$、$g$对调时$h$不变。
+
+    别算成两节各自用不满 10 小时的概率之积。那是${(1-e^{-1})(1-e^{-2})\approx0.547}$，说的是两节同时装上、各用各的。
+
+- id: p4
+  tier: medium
+  statement: |
+    客服中心的质检员一个接一个地随机抽听电话录音。设每个电话不合格的概率都是 0.3，各个电话合格与否:term[相互独立]{id="math.probability.independent-events"}。规定抽到第二个不合格的电话就停下来写报告。组长估计：三成不合格，平均三个多才碰上一个，所以最可能要抽到第六、七个才停。
+
+    最可能在抽到第几个时停下？这样停下的概率是多少？依次填这两个数，概率保留三位小数。
+  answer:
+    type: tuple
+    value: [4, 3*0.3^2*0.7^2]
+  tolerance: { abs: 5.0e-4 }
+  hints:
+    - |
+      抽到第一个不合格时抽了$T_1$个，之后又抽了$T_2$个才碰上第二个。停下时一共抽了${N=T_1+T_2}$个。$T_1$、$T_2$各服从什么分布？它们:term[独立]{id="math.probability.independent-random-variables"}吗？
+    - |
+      ${\{T_1=i,\ T_2=j\}}$是前$i+j$个里只有第$i$个和最后一个不合格。所以${P(T_1=i,\ T_2=j)=0.7^{i-1}\cdot0.3\cdot0.7^{j-1}\cdot0.3}$，两者独立，都服从参数为 0.3 的:term[几何分布]{id="math.probability.geometric-distribution"}（geometric distribution）。再用:term[卷积公式]{id="math.probability.convolution-formula"}，看相邻两项的比。
+    - |
+      对${k\ge2}$，${P(N=k)=(k-1)\cdot0.3^2\cdot0.7^{k-2}}$。相邻两项之比是$\frac{0.7k}{k-1}$，它在${k\le3}$时大于 1，在${k\ge4}$时小于 1。所以最可能是第 4 个，概率${3\times0.09\times0.49=0.1323}$。填$(4,\ 0.132)$。
+  solution: |
+    抽到第一个不合格时抽了$T_1$个，之后又抽了$T_2$个，${N=T_1+T_2}$。设$i$、$j$是正整数。${\{T_1=i,\ T_2=j\}}$就是前$i+j$个里只有第$i$个和最后一个不合格：
+
+    $$
+    P(T_1=i,\ T_2=j)=0.7^{i-1}\cdot0.3\cdot0.7^{j-1}\cdot0.3.
+    $$
+
+    对$j$求和得${P(T_1=i)=0.7^{i-1}\cdot0.3}$，$T_2$同样。每一格都是两个各自的概率之积，由[联合分布与边缘分布](lesson:math.probability.joint-distributions#thm-independence-criteria)里判别独立的定理的 (1)，$T_1$、$T_2$:term[独立]{id="math.probability.independent-random-variables"}。两者都服从参数为 0.3 的:term[几何分布]{id="math.probability.geometric-distribution"}。由:term[卷积公式]{id="math.probability.convolution-formula"}，对${k\ge2}$，
+
+    $$
+    P(N=k)=\sum_{i=1}^{k-1}0.7^{i-1}\cdot0.3\cdot0.7^{k-i-1}\cdot0.3=(k-1)\cdot0.3^2\cdot0.7^{k-2}.
+    $$
+
+    也可以直接数：第$k$个不合格，前$k-1$个里恰有一个不合格。相邻两项之比是${\frac{P(N=k+1)}{P(N=k)}=\frac{0.7k}{k-1}}$，它大于 1 当且仅当${k<\frac{10}3}$。所以${P(N=k)}$从${k=2}$增大到${k=4}$，以后一路减小：
+
+    $$
+    P(N=3)=0.126,\qquad P(N=4)=0.1323,\qquad P(N=5)\approx0.1235.
+    $$
+
+    最可能在第 4 个停下，概率约$0.132$。组长估的六七个偏大了。$N$的分布往右拖着一条长尾巴，抽到十几个才停也不稀奇，可最可能的个数靠左。
+
+- id: p5
+  tier: hard
+  statement: |
+    设$X_1,\dots,X_n$:term[相互独立]{id="math.probability.independent-random-variables"}，都服从参数为$\lambda$的:term[指数分布]{id="math.probability.exponential-distribution"}，$n$是正整数。记${S_n=X_1+\cdots+X_n}$。
+
+    （1）用归纳法证明：$S_n$的密度在${t\ge0}$处是$\frac{\lambda^nt^{n-1}}{(n-1)!}e^{-\lambda t}$，在负半轴上是 0。这个分布叫作埃尔朗分布（Erlang distribution）。
+
+    （2）取${\lambda=1}$。不做分部积分，由第（1）问说明${\int_0^{+\infty}t^{n-1}e^{-t}\,\dd t=(n-1)!}$，和[伽马函数](lesson:math.analysis.gamma-function)一节开头的式子对照。[指数分布](lesson:math.probability.exponential-distribution)第 6 题（1）用分部积分得到过同一个式子，这里靠的是哪一步？
+  hints:
+    - |
+      （1）${n=1}$时是指数分布本身。设对$n-1$成立，${S_n=S_{n-1}+X_n}$。讲解里哪条定理说$S_{n-1}$与$X_n$独立？卷积公式的条件满足吗？
+
+      （2）一个密度从$-\infty$积到$+\infty$是多少？
+    - |
+      （1）由讲解里三个以上相加的那条定理，$S_{n-1}$与$X_n$独立（${n=2}$时就是题设）。$S_{n-1}$的密度至多在$0$处间断。它还有界：$t^{n-2}e^{-\lambda t}$在${t\to+\infty}$时趋于$0$。被积函数只在${0\le x\le t}$时不是$0$。
+
+      （2）由[连续型随机变量与概率密度](lesson:math.probability.continuous-distributions#thm-density)里定理 1 的 (1)，$S_n$的密度总积分是$1$。
+    - |
+      （1）${n=1}$时就是指数分布的密度。设${n\ge2}$，结论对$n-1$成立。即$S_{n-1}$的密度在${t\ge0}$处是$\frac{\lambda^{n-1}t^{n-2}}{(n-2)!}e^{-\lambda t}$，在负半轴上是 0。由讲解里三个以上相加的那条定理，$S_{n-1}$与$X_n$独立（${n=2}$时就是题设）。
+
+      这个密度至多在 0 处间断（只在${n=2}$时间断），在$[0,+\infty)$上连续。它在${t\to+\infty}$时趋于$0$，所以有界，合有密度时的卷积公式的条件。被积函数只在${0\le x\le t}$时不是$0$，所以负半轴上的密度是$0$。${t\ge0}$时，
+
+      $$
+      \int_0^t\frac{\lambda^{n-1}x^{n-2}}{(n-2)!}e^{-\lambda x}\cdot\lambda e^{-\lambda(t-x)}\,\dd x=\frac{\lambda^ne^{-\lambda t}}{(n-2)!}\int_0^tx^{n-2}\,\dd x=\frac{\lambda^nt^{n-1}}{(n-1)!}e^{-\lambda t}.
+      $$
+
+      （2）由连续型随机变量与概率密度一节定理 1 的 (1)，$S_n$的密度总积分是$1$。${\lambda=1}$时就是${\int_0^{+\infty}\frac{t^{n-1}}{(n-1)!}e^{-t}\,\dd t=1}$，即${\int_0^{+\infty}t^{n-1}e^{-t}\,\dd t=(n-1)!}$。把$n-1$换成$n$，正是伽马函数那一节开头的${\int_0^\infty t^ne^{-t}\,\dd t=n!}$。
+
+      这里一个积分也没有硬算。靠的是卷积公式保证了$h$是$S_n$的一个密度：它是一个随机变量的密度，总积分就一定是$1$。指数分布第 6 题（1）是一步步分部积分，每降一次幂提出一个因子，算出同一个数。
+  reference: |
+    （1）归纳：$n=1$是指数分布。$S_n=S_{n-1}+X_n$，由 thm-partial-sum-independent 独立。$S_{n-1}$的密度有界、至多在 0 处间断，合卷积公式的条件。积分限 $0\le x\le t$，$\int_0^t\frac{\lambda^{n-1}x^{n-2}}{(n-2)!}e^{-\lambda x}\lambda e^{-\lambda(t-x)}\dd x=\frac{\lambda^nt^{n-1}}{(n-1)!}e^{-\lambda t}$，$t<0$ 时为 0。
+
+    不交代 $S_{n-1}$ 与 $X_n$ 独立，或积分限照抄成 0 到 $+\infty$，算部分。
+
+    （2）密度总积分为 1（continuous-distributions 定理 1 (1)），$\lambda=1$ 得 $\int_0^\infty t^{n-1}e^{-t}\dd t=(n-1)!$，和 gamma-function 开头一致。要答到「卷积公式给出的 $h$ 确实是一个随机变量的密度，所以总积分为 1」。只说「代入」、不说为什么总积分是 1，算部分。
+
+- id: p6
+  tier: hard
+  statement: |
+    三件按重量计价的商品一起结账，收银机照开头的设想，把每件的价钱四舍五入到角再相加。三件的误差$E_1,E_2,E_3$:term[相互独立]{id="math.probability.independent-random-variables"}，单位取分。它们都服从$[-5,5]$上的:term[均匀分布]{id="math.probability.uniform-distribution"}，总误差${T=E_1+E_2+E_3}$。
+
+    （1）由讲解里两件之和的密度和:term[卷积公式]{id="math.probability.convolution-formula"}，求$T$的密度，分段写出。
+
+    （2）求${P(|T|\le5)}$。
+
+    （3）要是先把三件的准确价钱加起来，再四舍五入一次，总误差总在 −5 分到 5 分之间。逐件四舍五入时，总误差超出这个范围的机会有多大？两种收法，哪一种平均来说让顾客多付钱？
+  hints:
+    - |
+      （1）$E_1+E_2$与$E_3$独立吗？$E_1+E_2$的密度$h_2$讲解里算过。$T$的密度为什么是${\frac1{10}\int_{t-5}^{t+5}h_2(u)\,\dd u}$？看$[t-5,t+5]$和$[-10,10]$怎样相交，分段算。
+
+      （2）用第（1）问的密度在$[-5,5]$上积分。
+
+      （3）$T$的密度是不是偶函数？
+    - |
+      （1）由讲解里三个以上相加的那条定理，$E_1+E_2$与$E_3$独立。$E_3$的密度记作$g$。$g(t-u)$只在${|t-u|\le5}$时不为零，这时是$\frac1{10}$。分三段算：${0\le t\le5}$、${5<t\le15}$、${t>15}$，负的由对称得到。
+
+      （2）${0\le t\le5}$时，$T$的密度是$\frac{75-t^2}{1000}$。
+
+      （3）$h_2$是偶函数。第（1）问的积分在$t$换成$-t$时变不变？
+    - |
+      （1）由讲解里三个以上相加的那条定理，$E_1+E_2$与$E_3$独立。$E_1+E_2$的密度是${h_2(u)=\frac{10-|u|}{100}}$（${|u|\le10}$），有界、连续。
+
+      记$E_3$的密度为$g$。由卷积公式，$T$的密度是${h_3(t)=\int h_2(u)g(t-u)\,\dd u}$。$g(t-u)$只在${t-5\le u\le t+5}$时不为零，这时是$\frac1{10}$。所以${h_3(t)=\frac1{10}\int_{t-5}^{t+5}h_2(u)\,\dd u}$。
+
+      ${0\le t\le5}$时，区间$[t-5,t+5]$在$[-10,10]$里，跨过 0：
+
+      $$
+      h_3(t)=\frac1{1000}\Bigl(\int_{t-5}^0(10+u)\,\dd u+\int_0^{t+5}(10-u)\,\dd u\Bigr)=\frac{75-t^2}{1000}.
+      $$
+
+      ${5<t\le15}$时，只有$[t-5,10]$那一段有用，${h_3(t)=\frac1{1000}\int_{t-5}^{10}(10-u)\,\dd u}$。它等于$\frac{(15-t)^2}{2000}$。${t>15}$时${h_3(t)=0}$。$h_2$是偶函数，所以$h_3$也是：
+
+      $$
+      h_3(t)=\begin{cases}\dfrac{75-t^2}{1000},&|t|\le5,\\[6pt]\dfrac{(15-|t|)^2}{2000},&5<|t|\le15,\\[6pt]0,&|t|>15.\end{cases}
+      $$
+
+      两段在${|t|=5}$处都等于$0.05$，接得上。
+
+      （2）${P(|T|\le5)=\int_{-5}^{5}\frac{75-t^2}{1000}\,\dd t=\frac{750-\frac{250}3}{1000}=\frac23}$。
+
+      （3）逐件四舍五入时，总误差超出 ±5 分的机会是$\frac13$，每三单里约有一单。可$h_3$是偶函数，同样大小的多付和少付机会相等。平均来说哪一种都不让顾客吃亏，逐件四舍五入只是让每一单的误差散得更开。
+  reference: |
+    （1）$E_1+E_2$与$E_3$独立（thm-partial-sum-independent），$h_3(t)=\frac1{10}\int_{t-5}^{t+5}h_2$。$|t|\le5$ 时 $\frac{75-t^2}{1000}$，$5<|t|\le15$ 时 $\frac{(15-|t|)^2}{2000}$，其余为 0。分段错、没说明独立或没核对卷积公式的条件，算部分。
+
+    （2）$\frac23$。
+
+    （3）超出 ±5 分的概率 $\frac13$。密度是偶函数，多付少付对称，平均不吃亏，只是散得更开。只答「逐件的误差大，对顾客不利」而不提对称，算部分。
+
+- id: p7
+  tier: thinking
+  statement: |
+    早年的计算机能方便地造出$[0,1]$上均匀分布的随机数，要造「钟形」的随机数却不容易。常见的一个老办法是：取十二个:term[相互独立]{id="math.probability.independent-random-variables"}、都服从$[0,1]$上:term[均匀分布]{id="math.probability.uniform-distribution"}的$U_1,\dots,U_{12}$，令${W=U_1+\cdots+U_{12}-6}$。人们把$W$当作:term[正态分布]{id="math.probability.normal-distribution"}（normal distribution，见[正态分布](lesson:math.probability.normal-distribution)）里的一种来用，那一种的期望（expectation）是 0、方差（variance）是 1。
+
+    （1）$W$在什么范围里取值？说明$W$与$-W$的分布相同，由此求$\E(W)$。
+
+    （2）可以算出$W$的方差正好是 1，要用[协方差与相关系数](lesson:math.probability.covariance#thm-variance-of-sum)里和的方差的定理，这一节不算。只用两个也能凑：令${V=\sqrt6\,(U_1+U_2-1)}$。照讲解里两件之和的算法，求$U_1+U_2$的密度，再求$\E(V)$和$\Var(V)$。
+
+    （3）$V$在什么范围里取值？要模仿的那种正态分布，取任何一段区间里的值都有一点可能（见[正态分布](lesson:math.probability.normal-distribution)）。要用这些随机数模拟很少发生的大偏离，比如取值超过 3 的情形，$V$和$W$各会出什么问题？费事加十二个，换来了什么？
+  hints:
+    - |
+      （1）十二个数都取 0、都取 1 时，$W$是多少？$1-U_i$服从什么分布？它们还相互独立吗？
+
+      （2）照讲解里两件之和的算法，$U_1+U_2$的密度在$[0,2]$上是什么样的？方差按定义对这个密度积分。
+
+      （3）$V$的最大值是多少？$W$呢？
+    - |
+      （1）$1-U_i$也服从$[0,1]$上的均匀分布。${\{1-U_i\in S\}}$就是${\{U_i\in1-S\}}$，所以它们仍相互独立。$-W$是这十二个$1-U_i$之和减 6，和的分布只由各个加数的分布定。
+
+      （2）$U_1+U_2$的密度在$[0,2]$上是${1-|z-1|}$，关于 1 对称。它的方差是${\int_0^2(z-1)^2(1-|z-1|)\,\dd z}$。
+
+      （3）$V$只在$[-\sqrt6,\sqrt6]$里取值，${\sqrt6\approx2.45}$。
+    - |
+      （1）$W$在$[-6,6]$里取值。$1-U_i$也服从$[0,1]$上的均匀分布。${\{1-U_i\in S\}}$就是${\{U_i\in1-S\}}$，区间翻过来还是区间。十二个区间一起这样换，就看出它们仍相互独立。
+
+      $-W$等于十二个$1-U_i$之和减 6。由讲解里三个以上相加的那条定理，一个一个卷下去，和的分布只由各个加数的分布定。
+
+      每一步都要核对卷积公式的条件。前面那个和的密度不超过 1。均匀分布的密度不超过 1，卷出来的积分就不超过前一个密度的总积分 1。它还处处连续（第 8 题（1）），所以条件都满足。
+
+      所以$-W$和$W$的分布相同。$W$有界，期望存在。由${\E(-W)=-\E(W)}$和两者分布相同，得${\E(W)=0}$。
+
+      （2）照讲解里的算法，$U_1+U_2$的密度在$[0,2]$上是${1-|z-1|}$，别处是 0。它关于 1 对称，所以${\E(V)=0}$。
+
+      $$
+      \Var(U_1+U_2)=\int_0^2(z-1)^2(1-|z-1|)\,\dd z=2\int_0^1s^2(1-s)\,\dd s=\frac16,
+      $$
+
+      所以${\Var(V)=6\times\frac16=1}$，$V$的期望、方差和$W$的一样。
+
+      （3）$V$只在$[-\sqrt6,\sqrt6]$里取值，${\sqrt6\approx2.45}$，取值超过 3 的情形一次也造不出来。$W$能造出超过 3 的值，可尾巴比正态分布的细。
+
+      绝对值超过 3 的机会只有正态分布的四分之三左右，超过 4 的只有四分之一左右，6 以外一次也没有。这些数这里不要求算。期望、方差对上了，分布的形状不一定对得上，两头的尾巴最难模仿。
+
+      加十二个，换来的是取值范围从$\pm2.45$放宽到$\pm6$，密度也从带尖角的三角形变得更平滑。每卷一次就抹平一层，第 8 题（1）说的是卷一次就把跳跃抹平。代价是每造一个数要用十二个均匀随机数。
+
+      要模拟大偏离，就得换别的办法。和的分布像不像钟形、为什么，是[中心极限定理](lesson:math.probability.central-limit-theorem)一节的事。
+  reference: |
+    （1）$[-6,6]$。$1-U_i$独立、都是均匀分布，$-W=\sum(1-U_i)-6$。和的分布只由各自的分布定（逐个卷积、thm-partial-sum-independent），故$-W$与$W$同分布。有界故期望存在，$\E(W)=0$。
+
+    要说明$1-U_i$仍独立、仍是均匀分布。只说「对称」不说明为什么，算部分。
+
+    （2）$U_1+U_2$的密度$1-|z-1|$（$[0,2]$上），$\E(V)=0$，$\Var(U_1+U_2)=\frac16$，$\Var(V)=1$。
+
+    （3）$|V|\le\sqrt6\approx2.45$，造不出超过 3 的值。$W$造得出，但尾巴偏细：$P(|W|>3)\approx0.0020$，约是正态的四分之三，$|W|>4$ 时约四分之一，6 以外为 0。期望、方差相同不等于分布相同，尾巴最难对上。
+
+    十二个换来更宽的范围（$\pm6$）和更平滑的密度，代价是计算量。不要求算出尾部的数，说出「$V$造不出、$W$造得太少」即可。不要求说出具体的替代方法，也不要求说「像钟形」的道理。
+
+- id: p8
+  tier: thinking
+  statement: |
+    讲解里两件商品的误差，各自的密度都在 ±5 处跳一下，卷出的三角形却处处连续。
+
+    （1）设$f$是有界的密度，${f\le M}$。设$g$是$[a,b]$上:term[均匀分布]{id="math.probability.uniform-distribution"}的密度，$h$是:term[卷积公式]{id="math.probability.convolution-formula"}给出的密度。证明${|h(z+\delta)-h(z)|\le\frac{2M|\delta|}{b-a}}$对任何实数$z$、$\delta$都成立。由此，$h$处处连续。
+
+    $g$换成除有限个点外连续的一般的密度时，你觉得$h$还连续吗？说说想法。
+
+    （2）价钱以分为单位的商品，也照开头那样四舍五入到角。误差记作收的钱减去准确的价钱（单位：分）。设价钱的末位数字取 0 到 9 的机会一样，这个误差取哪些值，各是多少概率？
+
+    它和一件称重商品的误差一起结账，后者服从$[-5,5]$上的均匀分布，两者:term[相互独立]{id="math.probability.independent-random-variables"}。总误差是:term[离散型]{id="math.probability.discrete-random-variable"}还是:term[连续型]{id="math.probability.continuous-random-variable"}，它的分布列或密度是什么？
+
+    （3）一般地，独立的$X$、$Y$一个是离散型、一个是连续型时，$X+Y$是什么型的？两个都是离散型呢？由此说说「和比各自平滑」该怎样说才对。
+  hints:
+    - |
+      （1）写出$h(z+\delta)-h(z)$。被积函数里的$g(z+\delta-x)-g(z-x)$，在哪些$x$处不是$0$？
+
+      （2）末位是 0 到 4 时怎样四舍五入，是 5 到 9 时呢？末位正好是 5 时进一位还是舍去？
+
+      （2）（3）按离散的那一个的取值分块，求$X+Y$的分布函数。
+    - |
+      （1）设${\delta>0}$。两个值不相等，要$z+\delta-x$、$z-x$恰有一个落在$[a,b]$里。这样的$x$在两个短区间里，在那里差的绝对值是$\frac1{b-a}$。
+
+      （2）末位是$r$时，${r\le4}$舍去，少收$r$分。${r\ge5}$进一位，多收$10-r$分，末位是 5 也进一位。
+
+      （2）（3）由独立和:term[可数可加性]{id="math.probability.countable-additivity"}，${P(X+Y\le z)=\sum_kP(X=x_k)\,P(Y\le z-x_k)}$。再用平移，把每一项写成从$-\infty$到$z$的积分。
+    - |
+      （1）设${\delta>0}$，另一种情形把$z$换成$z+\delta$。
+
+      $$
+      h(z+\delta)-h(z)=\int_{-\infty}^{+\infty}f(x)\bigl(g(z+\delta-x)-g(z-x)\bigr)\,\dd x.
+      $$
+
+      被积函数里的差要不为零，得$z+\delta-x$、$z-x$恰有一个落在$[a,b]$里。这样的$x$组成两个长至多为$\delta$的区间，在那里差的绝对值是$\frac1{b-a}$。所以
+
+      $$
+      |h(z+\delta)-h(z)|\le M\cdot\frac1{b-a}\cdot2\delta=\frac{2M\delta}{b-a}.
+      $$
+
+      ${\delta\to0}$时它趋于 0，所以$h$在$z$处连续。$f$跳不跳都没关系，$g$的跳跃被积分抹平了。
+
+      一般的$g$也对。有限个跳跃各自只影响一小段，在别处$g$连续，平移一点点只差一点点。确切的证明这里不要求。
+
+      （2）末位是$r$时，${r\le4}$舍去，误差是$-r$。${r\ge5}$进一位，误差是$10-r$。末位是 5 也进一位，多收 5 分，所以误差取$-4,-3,\dots,5$这十个值，不是 −5 到 4。各取的概率都是$\frac1{10}$。
+
+      记这个误差为$D$，称重商品的误差为$E$，后者的密度是$g$。按$D$的取值分块，由独立和可数可加性，再用平移：
+
+      $$
+      P(D+E\le z)=\sum_{k=-4}^{5}\frac1{10}P(E\le z-k)=\int_{-\infty}^{z}\sum_{k=-4}^{5}\frac1{10}g(t-k)\,\dd t.
+      $$
+
+      所以$D+E$是连续型，密度是${\sum_{k=-4}^5\frac1{10}g(z-k)}$。第$k$项只在$[k-5,k+5]$上不为零，值是$\frac1{100}$。加起来是一串台阶：在$[-9,10]$里，从两头往中间一格一格升高，中间最高是$\frac1{10}$。
+
+      （3）设$X$取$x_1,x_2,\dots$的概率依次是$p_1,p_2,\dots$。$Y$有密度$g$。同样的办法，$X+Y$是连续型，密度是${\sum_kp_kg(z-x_k)}$。可数个值时，和与积分交换要另外说明，这里不要求。
+
+      两个离散型相加还是离散型，取值是两两之和。
+
+      所以「和比各自平滑」的确切说法是：和至少和两者里平滑的那一个一样平滑，常常更平滑。离散型加上一个独立的连续型，就有了密度。有界的密度和一个均匀分布卷起来，跳跃就没了。离散型加离散型，却不会变成连续型。
+  reference: |
+    （1）$|h(z+\delta)-h(z)|\le M\int|g(z+\delta-x)-g(z-x)|\dd x$。被积的差只在两段长至多$|\delta|$的区间上不为 0，绝对值$\frac1{b-a}$，得界$\frac{2M|\delta|}{b-a}$，故连续。一般的$g$：直觉上仍连续（其实对任何密度$g$都成立，靠的是平移以后积分的连续性），说出「有限个跳跃各自只影响一小段」的想法即可。
+
+    （2）误差取 −4 到 5（末位是 5 进一位），各$\frac1{10}$。把末位是 5 算成 −5 的，算部分。
+
+    总误差是连续型，密度$\sum_{k=-4}^5\frac1{10}g(z-k)$，在$[-9,10]$上是台阶状，中间最高$\frac1{10}$。要写出按$D$分块、用独立和可数可加性得到分布函数是积分的推导。只说「加了连续的就连续」，算部分。
+
+    （3）离散加连续（独立）是连续型，密度$\sum p_kg(z-x_k)$。离散加离散仍是离散。「平滑」至少和较平滑的那个一样。答到这几点即可。

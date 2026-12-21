@@ -1,0 +1,292 @@
+- id: p1
+  tier: easy
+  statement: |
+    一条公交环线由三段接驳组成，在地图上取坐标，单位是千米。第一段从总站$(0,0)$开到$(4,0)$，第二段开到$(4,3)$，第三段沿直线开回总站：
+
+    $$\alpha(s)=(4s,0),\qquad\beta(s)=(4,3s),\qquad\gamma(s)=(4-4s,\ 3-3s).$$
+
+    全程排进一小时。甲时刻表按$(\alpha\cdot\beta)\cdot\gamma$排，乙时刻表按$\alpha\cdot(\beta\cdot\gamma)$排，$s$是已用的时间占一小时的比例。发车后$37.5$分钟时，两张时刻表上的车相距多少千米？
+  answer:
+    type: number
+    value: 1.25
+  hints:
+    - |
+      $37.5$分钟对应$s=\frac58$。两种接法各把三段放在哪几个时间段里？
+    - |
+      甲依次用$\frac14$、$\frac14$、$\frac12$的时间走三段。乙依次用$\frac12$、$\frac14$、$\frac14$。${s=\frac58}$时，甲在第三段，乙在第二段。
+    - |
+      甲：${s=\frac58}$在后一半，位置是${\gamma(2\cdot\frac58-1)=\gamma(\frac14)=(3,\ 2.25)}$。乙：${s=\frac58}$在$[\frac12,\frac34]$里，位置是${\beta(4\cdot\frac58-2)=\beta(\frac12)=(4,\ 1.5)}$。
+
+      两点横坐标差$1$，纵坐标差$0.75$，相距${\sqrt{1+0.5625}=1.25}$千米。
+  solution: |
+    甲在${s=\frac58}$时走在第三段，位置是${\gamma(\frac14)=(3,\ 2.25)}$。乙这时走在第二段，位置是${\beta(\frac12)=(4,\ 1.5)}$。两车相距${\sqrt{1^2+0.75^2}=1.25}$千米。
+
+    两张时刻表开的是同一条线路，只是各段的快慢不同。作为道路它们不相等，作为道路类却相同。
+
+- id: p2
+  tier: easy
+  statement: |
+    $p,q,r$是拓扑空间$X$里三个不同的点。$X$里有下面四条道路：
+
+    - $\alpha$从$p$走到$q$；
+    - $\beta$从$q$走到$r$；
+    - $\gamma$从$r$走回$p$；
+    - $\delta$是以$p$为:term[基点]{id="math.topology.base-point"}（base point）的一条:term[环路]{id="math.topology.loop"}（loop）。
+
+    三段以上的乘积，括号怎样加都行，下面各项问的事和括号无关。哪些乘积首尾接得上，并且是以$p$为基点的环路？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        $\beta\cdot\alpha$
+      - |
+        $\bar\alpha\cdot\delta\cdot\alpha$
+      - |
+        $\alpha\cdot\beta\cdot\gamma$
+      - |
+        $\delta\cdot\alpha\cdot\beta\cdot\gamma$
+      - |
+        $\alpha\cdot\bar\alpha$
+    value: [3, 4, 5]
+  hints:
+    - |
+      先看每一处前一段的终点是不是后一段的起点，再看整个乘积的起点、终点是不是都是$p$。
+    - |
+      $\bar\alpha$从$q$走到$p$。选项 A 的$\beta$停在哪里，$\alpha$又从哪里出发？选项 B 接得上，可它从哪里出发？
+    - |
+      选项 A：$\beta$的终点不是$\alpha$的起点，接不上。选项 B 依次走${q\to p}$、${p\to p}$、${p\to q}$，接得上。可它是以$q$为基点的环路，不是以$p$为基点的。
+
+      选项 C 走的是${p\to q\to r\to p}$。选项 D 先绕一圈回到$p$，再走 C 的那一趟。选项 E 走的是${p\to q\to p}$。这三项都从$p$出发、回到$p$，所以选 C、D、E。
+  solution: |
+    选项 A 接不上：$\beta$停在$r$，$\alpha$却不从那里出发。选项 B 接得上，但它从$q$出发、回到$q$，是以$q$为基点的环路。选项 C、D、E 都从$p$出发又回到$p$，选 C、D、E。
+
+- id: p3
+  tier: medium
+  statement: |
+    下面哪些一定成立？$X$是:term[拓扑空间]{id="math.topology.topological-space"}，说到的:term[道路]{id="math.topology.path"}都在$X$里，乘在一起的道路都首尾相接。
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        ${[\alpha][\bar\alpha][\alpha]=[\alpha]}$
+      - |
+        $X$:term[单连通]{id="math.topology.simply-connected"}时，起点相同、终点也相同的两条道路一定:term[道路同伦]{id="math.topology.path-homotopy"}
+      - |
+        $\alpha$从$x$出发时，作为道路${c_x\cdot\alpha=\alpha}$
+      - |
+        $\gamma$、$\delta$是以$x_0$为基点的:term[环路]{id="math.topology.loop"}。若${[\gamma\cdot\delta]=[c_{x_0}]}$，则${[\delta\cdot\gamma]=[c_{x_0}]}$
+      - |
+        $[\alpha\cdot\beta]$只取决于$\alpha$、$\beta$的像集：两对道路的像集分别相同时，乘积的道路类相同
+    value: [1, 2, 4]
+  hints:
+    - |
+      对的用讲解里结合律、单位元和逆的那条定理推，错的在$\R$里举例。
+    - |
+      选项 B：设两条道路$\gamma,\delta$都从$x$到$y$。看以$x$为基点的环路$\gamma\cdot\bar\delta$。选项 D：在群（group）里，${ab=e}$推出$b$是什么？
+
+      选项 C：取${\alpha(s)=s}$，看${s=\frac12}$。选项 E：取${\alpha(s)=s}$，比较$(\alpha,\bar\alpha)$和$(\bar\alpha,\alpha)$这两对。
+    - |
+      选项 A 对：由那条定理的 (3)、(2)，${[\alpha][\bar\alpha][\alpha]=[c_x][\alpha]=[\alpha]}$。
+
+      选项 B 对：设$\gamma,\delta$都从$x$到$y$。$[\gamma][\bar\delta]$在$\pi_1(X,x)$里，由单连通的定义后面那句，它是$[c_x]$。于是
+
+      $$[\gamma]=[\gamma][\bar\delta][\delta]=[c_x][\delta]=[\delta].$$
+
+      所以两条道路道路同伦。
+
+      选项 C 错：在$\R$里取${\alpha(s)=s}$。前一半时间$c_0\cdot\alpha$一直停在$0$。$\alpha$却在往前走，${s=\frac12}$时已到$\frac12$。两者只是道路同伦。
+
+      选项 D 对：在基本群里$[\gamma][\delta]$是单位元。所以$[\delta]$是$[\gamma]$的逆元（inverse element），$[\delta][\gamma]$也是单位元。
+
+      选项 E 错：在$\R$里取${\alpha(s)=s}$。${\alpha\cdot\bar\alpha}$和${\bar\alpha\cdot\alpha}$的两段像集都是$[0,1]$。可前者从$0$出发，后者从$1$出发。两个道路类里的道路起点不同，不是同一个类。
+
+      所以选 A、B、D。
+  solution: |
+    选项 A 由逆和单位元两条得到。选项 B：$[\gamma][\bar\delta]$是以$x$为基点的环路的类，单连通时它是单位元。右边乘上$[\delta]$，就得${[\gamma]=[\delta]}$。选项 D：群里${ab=e}$推出${b=a^{-1}}$，所以${ba=e}$。
+
+    选项 C 错：$\R$里取${\alpha(s)=s}$。前一半时间$c_0\cdot\alpha$停在$0$，$\alpha$却在走。选项 E 错：${\alpha\cdot\bar\alpha}$和${\bar\alpha\cdot\alpha}$的两段像集相同，起点却不同，道路类不同。选 A、B、D。
+
+- id: p4
+  tier: medium
+  statement: |
+    四条首尾相接的:term[道路]{id="math.topology.path"}$\alpha,\beta,\gamma,\delta$，按两种括号接起来：
+
+    $$\bigl((\alpha\cdot\beta)\cdot\gamma\bigr)\cdot\delta,\qquad\alpha\cdot\bigl(\beta\cdot(\gamma\cdot\delta)\bigr).$$
+
+    设${\varphi:[0,1]\to[0,1]}$连续，分成几段，每段都是一次函数。对任意首尾相接的四条道路，前者都等于后者与$\varphi$的复合。$\varphi(\frac38)$是多少？可以写分数。
+  answer:
+    type: number
+    value: 13/16
+  hints:
+    - |
+      照讲解里证结合律的办法做。先写出每种接法里四段各占哪一段时间，再让$\varphi$把分点送到对应的分点。
+    - |
+      前者的分点是$0,\frac18,\frac14,\frac12,1$，后者的分点是$0,\frac12,\frac34,\frac78,1$。
+    - |
+      $\varphi$把$0,\frac18,\frac14,\frac12,1$依次送到$0,\frac12,\frac34,\frac78,1$，在每段上是一次函数。$\frac38$在$[\frac14,\frac12]$里，是这一段的中点，这一段走的是$\gamma$。它被送到$[\frac34,\frac78]$的中点，即$\frac{13}{16}$。
+  solution: |
+    前者四段的时长依次是$\frac18,\frac18,\frac14,\frac12$，后者是$\frac12,\frac14,\frac18,\frac18$。$\varphi$把前者的分点送到后者对应的分点。$\frac38$是前者走$\gamma$那一段的中点。它被送到后者走$\gamma$那一段的中点，即$\frac{13}{16}$。
+
+- id: p5
+  tier: hard
+  statement: |
+    设$X,Y$是:term[拓扑空间]{id="math.topology.topological-space"}，${x_0\in X}$，${y_0\in Y}$。$X\times Y$取:term[积拓扑]{id="math.topology.product-topology"}（product topology）。$G$由下面的元素对组成：
+
+    $$G=\{(a,b):a\in\pi_1(X,x_0),\ b\in\pi_1(Y,y_0)\}.$$
+
+    $G$按分量相乘，即${(a,b)(a',b')=(aa',bb')}$，可以直接承认它是群（group）。
+
+    （1）证明${\Phi([\gamma])=\bigl([\mathrm{pr}_1\circ\gamma],\ [\mathrm{pr}_2\circ\gamma]\bigr)}$是从$\pi_1(X\times Y,(x_0,y_0))$到$G$的同构（isomorphism）。
+
+    （2）由此证明：两个:term[单连通]{id="math.topology.simply-connected"}空间的:term[积空间]{id="math.topology.product-space"}（product space）单连通。
+  hints:
+    - |
+      （1）先说明$\Phi$良定义：道路同伦和投影复合会怎样？再分别验证保持乘法、单射、满射。（2）还要说明积空间道路连通。
+    - |
+      （1）${\mathrm{pr}_1\circ(\gamma\cdot\delta)=(\mathrm{pr}_1\circ\gamma)\cdot(\mathrm{pr}_1\circ\delta)}$。满射：给定两条环路$\alpha$、$\beta$，令${\gamma(s)=(\alpha(s),\beta(s))}$。单射：两个分量的道路同伦$H$、$K$拼成$(H,K)$。
+
+      （2）两个分量各取一条道路，拼成积空间里的一条道路。
+    - |
+      （1）良定义：设$F$是从$\gamma$到$\gamma'$的道路同伦。$\mathrm{pr}_1\circ F$连续，每个时刻两头都是$x_0$。它是从$\mathrm{pr}_1\circ\gamma$到$\mathrm{pr}_1\circ\gamma'$的道路同伦。第二个分量同理，所以$\Phi([\gamma])$只取决于类$[\gamma]$。
+
+      保持乘法：由乘积的定义，逐点看可得${\mathrm{pr}_1\circ(\gamma\cdot\delta)=(\mathrm{pr}_1\circ\gamma)\cdot(\mathrm{pr}_1\circ\delta)}$，第二个分量同理。所以$\Phi([\gamma][\delta])$的第一个分量是${[\mathrm{pr}_1\circ\gamma][\mathrm{pr}_1\circ\delta]}$，第二个分量也一样。这正是$\Phi([\gamma])\Phi([\delta])$。
+
+      满射：设${([\alpha],[\beta])\in G}$。令${\gamma(s)=(\alpha(s),\beta(s))}$，由[映到积空间的定理](lesson:math.topology.product-topology#thm-product-maps)，它连续。它从$(x_0,y_0)$出发又回到那里，是环路，并且${\Phi([\gamma])=([\alpha],[\beta])}$。
+
+      单射：设${\Phi([\gamma])=\Phi([\gamma'])}$。这时两个分量各自道路同伦，设第一个分量的道路同伦是$H$，第二个的是$K$。令${L(s,t)=(H(s,t),K(s,t))}$，由同一条定理它连续。
+
+      ${L(s,0)=\gamma(s)}$，${L(s,1)=\gamma'(s)}$，每个时刻两头都是$(x_0,y_0)$。所以${[\gamma]=[\gamma']}$，$\Phi$是双射（bijection）又保持乘法，是同构。
+
+      （2）设$X,Y$都单连通，$(x,y)$、$(x',y')$是积空间里的两点。$X$道路连通，有道路$\alpha$连起两点的第一个分量。同样有$Y$里的道路$\beta$连起第二个分量。${s\mapsto(\alpha(s),\beta(s))}$连起了这两点，积空间道路连通。
+
+      由（1），积空间的基本群同构于$G$。而$G$只有$([c_{x_0}],[c_{y_0}])$一个元素，所以积空间单连通。
+  reference: |
+    （1）$\Phi$良定义：$\mathrm{pr}_i\circ F$是道路同伦。同态：$\mathrm{pr}_i\circ(\gamma\cdot\delta)=(\mathrm{pr}_i\gamma)\cdot(\mathrm{pr}_i\delta)$。满：$\gamma=(\alpha,\beta)$连续（映到积空间的定理）。单：$L=(H,K)$是从$\gamma$到$\gamma'$的道路同伦。
+
+    （2）分量各取道路，拼起来连通积空间；$\pi_1\cong G$只有一个元素。
+
+- id: p6
+  tier: hard
+  statement: |
+    设$X$是:term[拓扑空间]{id="math.topology.topological-space"}，$\beta_h$照讲解里换基点的定理。
+
+    （1）设$h,k$是从$x_0$到$x_1$的两条:term[道路]{id="math.topology.path"}。若${h\simeq_p k}$，证明${\beta_h=\beta_k}$。
+
+    （2）设$h$是以$x_0$为基点的:term[环路]{id="math.topology.loop"}，记${g=[h]}$。证明对每个${a\in\pi_1(X,x_0)}$，都有${\beta_h(a)=g^{-1}ag}$。抽象代数把$xax^{-1}$这样的元素叫作$a$的:term[共轭]{id="math.abstract-algebra.conjugate"}（conjugate），这里${x=g^{-1}}$。
+
+    （3）设$\pi_1(X,x_0)$是阿贝尔群（abelian group）。证明：从基点到$x_1$的任意两条道路$h,k$，都给出${\beta_h=\beta_k}$。也就是说，换基点的同构和所选的道路无关。
+  hints:
+    - |
+      （1）$\bar h$与$\bar k$是不是也道路同伦？（2）$[\bar h]$在$\pi_1(X,x_0)$里是什么元素？（3）看以$x_0$为基点的环路$h\cdot\bar k$的类$g$。
+    - |
+      （1）把从$h$到$k$的道路同伦倒过来，看$H(1-s,t)$。（2）由讲解里结合律、单位元和逆的定理的 (3)，${[h][\bar h]=[\bar h][h]=[c_{x_0}]}$。
+
+      （3）先验证${[h]=g[k]}$，${[\bar h]=[\bar k]g^{-1}}$，其中${g^{-1}=[k][\bar h]}$。
+    - |
+      （1）设$H$是从$h$到$k$的道路同伦。令${H'(s,t)=H(1-s,t)}$，它是$H$与${(s,t)\mapsto(1-s,t)}$的复合，连续。它从$\bar h$变到$\bar k$，两头一直钉着，所以${\bar h\simeq_p\bar k}$。
+
+      于是${[h]=[k]}$，${[\bar h]=[\bar k]}$。所以$\beta_h([\gamma])$和$\beta_k([\gamma])$是同样三个类的乘积，两者相等。
+
+      （2）$h$是以$x_0$为基点的环路，$\bar h$也是。由那条定理的 (3)，$[h]$与$[\bar h]$的乘积是单位元，所以${[\bar h]=g^{-1}}$。于是${\beta_h(a)=[\bar h]a[h]=g^{-1}ag}$。
+
+      （3）$h\cdot\bar k$是以$x_0$为基点的环路，它的类记作$g$。令${g'=[k][\bar h]}$，它也在$\pi_1(X,x_0)$里。由那条定理，
+
+      $$gg'=[h][\bar k][k][\bar h]=[h][c_{x_1}][\bar h]=[c_{x_0}],$$
+
+      所以${g'=g^{-1}}$。同样由那条定理，${g[k]=[h][\bar k][k]=[h]}$，${[\bar k]g^{-1}=[\bar k][k][\bar h]=[\bar h]}$。于是对每个${a\in\pi_1(X,x_0)}$，都有
+
+      $$\beta_h(a)=[\bar h]a[h]=[\bar k]g^{-1}ag[k].$$
+
+      群是阿贝尔群，所以${g^{-1}ag=g^{-1}ga=a}$。于是${\beta_h(a)=[\bar k]a[k]=\beta_k(a)}$。
+  reference: |
+    （1）$H(1-s,t)$给出$\bar h\simeq_p\bar k$，故$[\bar h][\gamma][h]=[\bar k][\gamma][k]$。
+
+    （2）$[\bar h]=[h]^{-1}$（逆的那一条），$\beta_h(a)=g^{-1}ag$。
+
+    （3）$g=[h][\bar k]\in\pi_1(X,x_0)$，$g^{-1}=[k][\bar h]$，$[h]=g[k]$，$[\bar h]=[\bar k]g^{-1}$。$\beta_h(a)=[\bar k]g^{-1}ag[k]=[\bar k]a[k]=\beta_k(a)$（交换）。一般地$\beta_h$与$\beta_k$差一个共轭。
+
+- id: p7
+  tier: thinking
+  statement: |
+    时刻表上的路线是按实际花的时间接起来的。坐完$20$分钟的一段，再坐$15$分钟的一段，一共是$35$分钟。照这个办法，允许道路定义在任意区间$[0,\ell]$上（${\ell\ge0}$）。${\ell=0}$时就是停在一点、不花时间的道路。
+
+    设${\gamma:[0,\ell]\to X}$、${\delta:[0,m]\to X}$是这样的两条道路，首尾相接。它们的乘积$\gamma*\delta$定义在$[0,\ell+m]$上。前一段时间走$\gamma$，接着走$\delta$。
+
+    （1）这种乘积，作为道路满足结合律吗？
+
+    （2）作为道路，有没有单位元？每条道路有没有逆：和它相乘得到不花时间的那条道路？
+
+    （3）由此说说：讲解里为什么一定要从道路过渡到:term[道路类]{id="math.topology.path-class"}（path class）。过渡以后，为什么不妨把时间都压成$[0,1]$？
+  hints:
+    - |
+      （1）写出$(\gamma*\delta)*\eta$和$\gamma*(\delta*\eta)$各定义在哪个区间上，各段占哪一段时间。（2）乘积的时长是两段时长之和。
+    - |
+      （1）设三段的时长是$\ell,m,n$，两种接法都定义在$[0,\ell+m+n]$上。两者都先用$\ell$的时间走第一段，再用$m$的时间走第二段。
+
+      （2）停在$x$、时长为$0$的道路$e_x$接在前面，什么也不改变。时长不是负数，两段时长之和为$0$，只能两段都是$0$。
+    - |
+      （1）满足。两种接法都定义在$[0,\ell+m+n]$上，每一时刻都在同一处，所以作为道路相等。按实际时间接，时间表就不用重新分配。
+
+      （2）有单位元：停在$x$、不花时间的$e_x$满足${e_x*\gamma=\gamma}$。接在后面也一样。可时长${\ell>0}$的道路没有逆：$\gamma*\delta$的时长是${\ell+m\ge\ell>0}$，永远不是不花时间的那条。走过去再走回来，花了时间，作为道路就不是站着不动。
+
+      （3）结合律、单位元都能靠按实际时间接得到，逆却不行。时间怎样安排都没用：$\gamma$接上别的道路，乘积要走过$\gamma$走过的每一点。除非$\gamma$本来就停在原地，乘积就不是站着不动。讲解里$[0,1]$上的乘积也是这样，$\alpha\cdot\bar\alpha$前一半时间就是加倍速度的$\alpha$。
+
+      所以要把走过去再原路走回来和站着不动算作一样，只能用道路同伦，过渡到道路类。
+
+      把时长${\ell>0}$的道路按比例压成$[0,1]$上的道路。不花时间的$e_x$对应$c_x$。压完以后再按讲解的道路同伦算一样。同一条路线走快走慢本来就不改变道路类，压的比例无关紧要，什么也没丢。
+
+      所以讲解直接用$[0,1]$，结合律靠换参数得到，代价只是证明里多一步。
+  reference: |
+    （1）结合律作为道路成立：两边都在$[0,\ell+m+n]$上、逐点相同（Moore 道路）。
+
+    （2）单位元是时长$0$的常值道路$e_x$；时长$\ell>0$的道路没有逆，时长只增不减。得到的是幺半群，不是群。
+
+    （3）逆只能靠道路同伦得到，所以必须取道路类；取类以后时长无关紧要（换参数），压成$[0,1]$不丢信息，结合律由换参数补上。
+
+- id: p8
+  tier: thinking
+  statement: |
+    庞加莱（Henri Poincaré）在 1895 年的《位置分析》（Analysis Situs）里引入了:term[基本群]{id="math.topology.fundamental-group"}（fundamental group）。他用它来区分空间。
+
+    （1）只记「每条环路能不能钉着基点缩成一点」，也就是单连通与否。这和记下整个基本群，差在哪里？线段$[0,1]$和闭圆盘${D=\{x\in\R^2:|x|\le1\}}$都单连通，它们同胚（homeomorphic）吗？
+
+    （2）两个道路连通的空间都不单连通，基本群还能怎样把它们分开？可以直接承认：同胚的两个空间，基本群同构。例子可以提前用以后的结论：[圆周的基本群](lesson:math.topology.circle-fundamental-group)同构于$\Z$。
+
+    （3）1904 年，庞加莱提出了一个问题。粗略地说，一个空间大小有限、没有边界、每一点附近都像三维空间。它如果单连通，是不是一定和三维球面${S^3=\{x\in\R^4:|x|=1\}}$同胚？
+
+    这就是庞加莱猜想（Poincaré conjecture），2002 年到 2003 年由佩雷尔曼（Grigori Perelman）证明。和（1）对照，说说你怎样看这件事。
+  hints:
+    - |
+      （1）单连通只回答「基本群是不是只有单位元」这一个是非题。线段和闭圆盘各去掉一点，看剩下的部分。（2）基本群同构是同胚的必要条件，不同构的就不同胚。（3）第（1）问说的是一般的空间，猜想只管一类很特别的空间。
+    - |
+      （1）假如有从$D$到$[0,1]$的同胚$f$。取使${f(x)=\frac12}$的那一点$x$。$D$去掉这一点仍道路连通，$[0,1]$去掉$\frac12$却不连通。
+
+      （2）圆周的基本群是$\Z$，由第 5 题，环面（torus）$S^1\times S^1$的基本群是两个$\Z$的元素对按分量运算的群。前者由一个元素生成，后者不能。
+
+      （3）在一般的空间里，单连通把许多不同的空间放进了同一堆。猜想说，在那一类空间里，这一堆只剩一个。
+    - |
+      （1）单连通只记下一个是非：基本群是不是只有单位元。整个基本群还记下哪些环路的类相同、哪些不同，相乘以后落在哪一类。
+
+      基本群都只有单位元的两个空间不一定同胚。线段和闭圆盘都是非空凸集，都单连通，可它们不同胚。假如有从$D$到$[0,1]$的同胚$f$。照[连通性](lesson:math.topology.connectedness)一节例 2、第 5 题（3）的办法，取使${f(x)=\frac12}$的点$x$，看去掉它以后连不连通。
+
+      先说$D\setminus\{x\}$道路连通，任取其中两点$a,b$。线段$ab$不经过$x$时，它就连起了两点。线段$ab$经过$x$时，另取闭圆盘里不在这条直线上的一点$c$。折线$acb$只在两端碰到那条直线，碰不到$x$，它连起了这两点。
+
+      $f$限制在$D\setminus\{x\}$上仍连续。$f$是双射，所以像正是${[0,1]\setminus\{\frac12\}}$。$D\setminus\{x\}$道路连通，也就连通，它的连续像也连通。可${[0,1]\setminus\{\frac12\}}$被分成$[0,\frac12)$、$(\frac12,1]$两块，不连通，矛盾。
+
+      （2）同胚的两个空间基本群同构，所以基本群不同构就说明不同胚。圆周的基本群同构于$\Z$，由一个元素生成。由第 5 题，环面的基本群同构于$\Z$的元素对按分量运算的群，这里$\Z$的运算是加法。
+
+      这个群不能由一个元素生成。$(a,b)$的整数倍都形如$(na,nb)$。要取到$(1,0)$，只能${b=0}$。这时它的整数倍的第二个分量总是$0$，取不到$(0,1)$。
+
+      所以圆周和环面都不单连通，却由基本群分开了。分开的手段还有：群里有几个元素、可不可以交换、由几个元素生成。只看是不是只有单位元，这些都看不见。
+
+      （3）一般的空间里，单连通这一条信息很少。线段和闭圆盘不同胚，却都单连通。猜想说的那一类空间很特别：大小有限、没有边界、每一点附近都像三维空间。在这一类里，单连通这一条就足以认出$S^3$。
+
+      所以一种信息够不够用，要看拿它去分哪一类空间。条件把空间限制得很死，少量的信息才够用。这个猜想用了将近一百年才证出来，证明里用的工具远不止基本群。
+  reference: |
+    （1）单连通只是「$\pi_1$平凡」一个是非；整个群记下环路类的乘法结构。$\pi_1$平凡不推出同胚：$[0,1]$与闭圆盘都单连通，去掉一点后一个不连通、一个道路连通，不同胚。
+
+    （2）$\pi_1$是同胚不变量（承认）。$\pi_1(S^1)\cong\Z$是循环群，环面（第 5 题）是$\Z\times\Z$，不是循环群，故不同胚。可比较阶、交换性、生成元个数等。
+
+    （3）庞加莱猜想（1904，佩雷尔曼 2002–2003）：闭的单连通三维流形同胚于$S^3$。在受限的一类空间里，很弱的不变量也可能就够分类。
