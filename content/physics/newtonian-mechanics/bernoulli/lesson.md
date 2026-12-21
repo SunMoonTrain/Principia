@@ -41,7 +41,7 @@ status: reviewed
 ### 伯努利方程
 
 ::anchor{id="thm-bernoulli"}
-定理（:term[伯努利方程]{id="physics.newtonian-mechanics.bernoullis-equation"}，Bernoulli's equation）：:term[理想流体]{id="physics.newtonian-mechanics.ideal-fluid"}定常流动时，沿同一条流线，$p+\frac12\rho v^2+\rho gz$处处相等，$z$是这一点的高度。
+定理（:term[伯努利方程]{id="physics.newtonian-mechanics.bernoullis-equation"}，Bernoulli's equation）：:term[理想流体]{id="physics.newtonian-mechanics.ideal-fluid"}定常流动时，沿同一条流线，${p+\frac12\rho v^2+\rho gz}$处处相等，$z$是这一点的高度。
 
 证明思路：沿流线取一个长$\Delta s$、截面积$\Delta S$的小圆柱形流体块，体积$\Delta V$，:term[质量]{id="physics.newtonian-mechanics.mass"}$\rho\Delta V$，它沿流线从点 1 流到点 2。侧面受到的:term[力]{id="physics.newtonian-mechanics.force"}（force）都是垂直于侧面的压力，垂直于流线，也就垂直于:term[速度]{id="physics.newtonian-mechanics.velocity"}，不做:term[功]{id="physics.newtonian-mechanics.work"}（work）；两个底面上的压力之差是$\bigl(p(s)-p(s+\Delta s)\bigr)\Delta S\approx-\dv ps\Delta V$，和[静止流体中的压强](lesson:physics.newtonian-mechanics.fluid-statics#thm-depth)里竖直方向的推导一样。流体不可压缩，$\Delta V$不变，由微积分基本定理（fundamental theorem of calculus），这个力从点 1 到点 2 做的功是$-\Delta V\int_{s_1}^{s_2}\dv ps\,\dd s=(p_1-p_2)\Delta V$。
 

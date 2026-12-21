@@ -22,12 +22,12 @@ status: reviewed
 ::anchor{id="def-system"}
 $n$个未知函数$x_1(t),\dots,x_n(t)$满足的一组方程$x_i'=f_i(t,x_1,\dots,x_n)$（$i=1,\dots,n$）叫作:term[一阶方程组]{id="math.ode.first-order-system"}（system of first-order equations）；把未知函数排成向量$\vb x=(x_1,\dots,x_n)$，它写成$\vb x'=\vb f(t,\vb x)$，再给定$\vb x(t_0)=\vb x_0$，就是方程组的:term[初值问题]{id="math.ode.initial-value-problem"}（initial value problem）。
 
-为什么这样定义：$\vb x$记下了系统此刻的全部状态，方程说的是「状态的变化率由此刻的时间和状态决定」，和一个方程$y'=f(t,y)$是同一个意思，只是$y$换成了向量。$\vb f$满足[方程组与高阶方程](lesson:math.ode.existence-uniqueness#thm-systems)里的:term[利普希茨条件]{id="math.ode.lipschitz-condition"}（Lipschitz condition）时，初值问题在$t_0$附近有唯一的解。边界情况：$n=1$时就是以前的一阶方程。
+为什么这样定义：$\vb x$记下了系统此刻的全部状态，方程说的是「状态的变化率由此刻的时间和状态决定」，和一个方程$y'=f(t,y)$是同一个意思，只是$y$换成了向量。$\vb f$满足[方程组与高阶方程](lesson:math.ode.existence-uniqueness#thm-systems)里的:term[利普希茨条件]{id="math.ode.lipschitz-condition"}（Lipschitz condition）时，初值问题在$t_0$附近有唯一的解。边界情况：${n=1}$时就是以前的一阶方程。
 
 ### 高阶方程化成方程组
 
 ::anchor{id="thm-reduction"}
-**高阶方程化成方程组**　令$x_1=y$、$x_2=y'$、…、$x_n=y^{(n-1)}$，$n$阶方程$y^{(n)}=g(t,y,y',\dots,y^{(n-1)})$就化成:term[一阶方程组]{id="math.ode.first-order-system"}$x_1'=x_2$、…、$x_{n-1}'=x_n$、$x_n'=g(t,x_1,\dots,x_n)$；方程的解$y$和方程组的解$\vb x$通过$\vb x=(y,y',\dots,y^{(n-1)})$一一对应。
+**高阶方程化成方程组**　令$x_1=y$、$x_2=y'$、…、$x_n=y^{(n-1)}$，$n$阶方程${y^{(n)}=g(t,y,y',\dots,y^{(n-1)})}$就化成:term[一阶方程组]{id="math.ode.first-order-system"}$x_1'=x_2$、…、$x_{n-1}'=x_n$、$x_n'=g(t,x_1,\dots,x_n)$；方程的解$y$和方程组的解$\vb x$通过$\vb x=(y,y',\dots,y^{(n-1)})$一一对应。
 
 :::proof
 **证明思路**：若$y$是方程的解，按上面的方式排出的$\vb x$满足方程组，前$n-1$个方程只是记号的定义。反过来，若$\vb x$满足方程组，前几个方程依次给出$x_2=x_1'$、…、$x_n=x_1^{(n-1)}$，最后一个方程就是$x_1$满足的$n$阶方程。初值$y(t_0)$、…、$y^{(n-1)}(t_0)$也正好对应$\vb x(t_0)$。
@@ -103,7 +103,7 @@ $$
 
 ### 例 2　基本解矩阵与初值
 
-验证$\vb x_1=\begin{pmatrix}e^t\\e^t\end{pmatrix}$、$\vb x_2=\begin{pmatrix}e^{-t}\\-e^{-t}\end{pmatrix}$是$\vb x'=\begin{pmatrix}0&1\\1&0\end{pmatrix}\vb x$的解，写出:term[基本解矩阵]{id="math.ode.fundamental-matrix"}，并求满足$\vb x(0)=(2,0)$的解。
+验证$\vb x_1=\begin{pmatrix}e^t\\e^t\end{pmatrix}$、$\vb x_2=\begin{pmatrix}e^{-t}\\-e^{-t}\end{pmatrix}$是$\vb x'=\begin{pmatrix}0&1\\1&0\end{pmatrix}\vb x$的解，写出:term[基本解矩阵]{id="math.ode.fundamental-matrix"}，并求满足${\vb x(0)=(2,0)}$的解。
 
 **为什么想到这么做**：代入验证是解；看它们在$t=0$处的值是否线性无关，就知道能不能组成基本解矩阵；初值给出关于$\vb c$的线性方程组。
 

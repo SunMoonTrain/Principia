@@ -24,7 +24,7 @@ status: reviewed
 ::anchor{id="def-spherical-harmonic"}
 设整数$l$、$m$满足$0\le m\le l$，$P_l^m$是:term[连带勒让德函数]{id="math.pde.associated-legendre-function"}（associated Legendre function）。$Y_l^m(\theta,\varphi)=(-1)^m\sqrt{\frac{2l+1}{4\pi}\,\frac{(l-m)!}{(l+m)!}}\;P_l^m(\cos\theta)\,e^{im\varphi}$和$Y_l^{-m}=(-1)^m\overline{Y_l^m}$叫作:term[球谐函数]{id="math.pde.spherical-harmonic"}（spherical harmonic），横线是共轭（complex conjugate）。$(-1)^m$的这种取法叫作康登-肖特利相位（Condon–Shortley phase）。
 
-为什么这样定义：根号里的数使$|Y_l^m|^2$在单位球面上的积分是$1$（定理 2）。$(-1)^m$只是约定，照量子力学的习惯；有的书（如 DLMF、Jackson）把它放进$P_l^m$，得到的$Y_l^m$一样，量子力学里共轭写成$Y^*$。用$e^{im\varphi}$，不用$\cos m\varphi$、$\sin m\varphi$，对$\varphi$求导就只是乘一个数。边界情况：$m=0$时$Y_l^0=\sqrt{\frac{2l+1}{4\pi}}\,P_l(\cos\theta)$（$P_l$是:term[勒让德多项式]{id="math.pde.legendre-polynomial"}，Legendre polynomial）是实的，和$\varphi$无关；$m\ne0$时，$Y_l^m$在两极是$0$。
+为什么这样定义：根号里的数使$|Y_l^m|^2$在单位球面上的积分是$1$（定理 2）。$(-1)^m$只是约定，照量子力学的习惯；有的书（如 DLMF、Jackson）把它放进$P_l^m$，得到的$Y_l^m$一样，量子力学里共轭写成$Y^*$。用$e^{im\varphi}$，不用$\cos m\varphi$、$\sin m\varphi$，对$\varphi$求导就只是乘一个数。边界情况：${m=0}$时$Y_l^0=\sqrt{\frac{2l+1}{4\pi}}\,P_l(\cos\theta)$（$P_l$是:term[勒让德多项式]{id="math.pde.legendre-polynomial"}，Legendre polynomial）是实的，和$\varphi$无关；$m\ne0$时，$Y_l^m$在两极是$0$。
 
 每个$l$有$2l+1$个，$m=-l,\dots,l$。$l\le2$的列在下面，最后一列是$r^lY_l^m$写成直角坐标。
 
@@ -92,7 +92,7 @@ $f$和方位角（azimuthal angle）无关时只剩$m=0$，就是[球坐标下�
 
 ![三行球，从 x 轴和 y 轴之间、略偏上的方向看，左上角画着 x、y、z 三根轴，x 轴朝左前方，y 轴朝右前方，z 轴朝上。正的部分涂淡蓝色，负的不涂，蓝色细线是零线。最上面一行 l = 0，一个球，整个涂色，标着 1。中间一行 l = 1，三个球，标着 y、z、x，各有一个大圆作零线，依次是 y 轴一侧、上半球、x 轴一侧涂色。下面一行 l = 2，五个球，标着 xy、yz、2z² − x² − y²、xz、x² − y²：中间的一个有两圈纬线作零线，两极周围涂色，中间一带不涂；别的四个各有两个互相垂直的大圆作零线，分成四块，相对的两块涂色。五列的上方依次标着 sin 2φ、sin φ、1、cos φ、cos 2φ。](sign-regions.svg)
 
-$l\le2$的:term[球谐函数]{id="math.pde.spherical-harmonic"}在球面上哪里正、哪里负：从$x$轴和$y$轴之间略偏上看过去，涂色的是正的，细线是零线。每一列画的是$P_l^m(\cos\theta)$乘上方标的因子，$m=0$、$1$、$2$，差一个常数（$m=1$时是负的，正负要对调）就是$Y_l^m$的实部（$\cos m\varphi$）、虚部（$\sin m\varphi$），球的下面是它在直角坐标里的样子（差一个正的常数倍）。零线是$m$个过两极的大圆（great circle）和$l-m$圈纬线，一共$l$条，$l$越大，花样越细。$x$、$y$、$z$是同一个花样换了方向，$xy$、$yz$、$xz$、$x^2-y^2$也是；$2z^2-x^2-y^2$不是，可它是$(z^2-x^2)+(z^2-y^2)$，两个换了方向的$x^2-y^2$之和。
+$l\le2$的:term[球谐函数]{id="math.pde.spherical-harmonic"}在球面上哪里正、哪里负：从$x$轴和$y$轴之间略偏上看过去，涂色的是正的，细线是零线。每一列画的是$P_l^m(\cos\theta)$乘上方标的因子，$m=0$、$1$、$2$，差一个常数（$m=1$时是负的，正负要对调）就是$Y_l^m$的实部（$\cos m\varphi$）、虚部（$\sin m\varphi$），球的下面是它在直角坐标里的样子（差一个正的常数倍）。零线是$m$个过两极的大圆（great circle）和$l-m$圈纬线，一共$l$条，$l$越大，花样越细。$x$、$y$、$z$是同一个花样换了方向，$xy$、$yz$、$xz$、$x^2-y^2$也是；${2z^2-x^2-y^2}$不是，可它是$(z^2-x^2)+(z^2-y^2)$，两个换了方向的$x^2-y^2$之和。
 
 :::anim{component="function-plot"}
 range: { x: [-3.1416, 3.1416], y: [-0.35, 1.2] }

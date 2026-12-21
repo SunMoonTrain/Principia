@@ -7,7 +7,7 @@ goal: |
 prerequisites: [math.linear-algebra.linear-maps]
 minutes: 35
 summary: |
-  行列式是有向体积的放大倍数，由多重线性、交错性和$\det I=1$确定。
+  行列式是有向体积的放大倍数，由多重线性、交错性和${\det I=1}$确定。
 status: reviewed
 ---
 

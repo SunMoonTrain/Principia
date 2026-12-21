@@ -77,7 +77,7 @@ $\frac12$由$1$和$2$写出来，每个有理数都由两个整数写出来。
 **定理**　两个可数集的:term[并集]{id="math.logic-sets.union"}（union）是可数集。
 
 :::proof
-**证明**：把两个集合排成$a_1,a_2,a_3,\dots$和$b_1,b_2,b_3,\dots$，轮流取：令$f(2k)=a_{k+1}$，$f(2k+1)=b_{k+1}$（$k\in\N$）。$f$是从$\N$到并集的:term[满射]{id="math.logic-sets.surjective"}，并集至多可数，又不是有限集，所以可数。
+**证明**：把两个集合排成$a_1,a_2,a_3,\dots$和$b_1,b_2,b_3,\dots$，轮流取：令$f(2k)=a_{k+1}$，${f(2k+1)=b_{k+1}}$（$k\in\N$）。$f$是从$\N$到并集的:term[满射]{id="math.logic-sets.surjective"}，并集至多可数，又不是有限集，所以可数。
 :::
 
 可数个可数集$A_1,A_2,A_3,\dots$呢？每一个都给好了排法$a_{k1},a_{k2},\dots$时，$(k,n)\mapsto a_{kn}$是从$\N^+\times\N^+$到它们的:term[可数并]{id="math.logic-sets.family-union"}（countable union，见[集族的并与交](lesson:math.logic-sets.indexed-families#def-family-union-intersection)）的满射，所以这个并可数；:term[指标集]{id="math.logic-sets.index-set"}（index set）换成别的可数集，先把指标排成一列。只知道每个$A_k$可数、没有给好排法时，要给每一个挑一种，一般要用:term[选择公理]{id="math.logic-sets.axiom-of-choice"}（axiom of choice，见[选择公理与佐恩引理](lesson:math.logic-sets.axiom-of-choice#def-axiom-of-choice)）。

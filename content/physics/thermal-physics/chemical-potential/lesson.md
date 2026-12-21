@@ -49,7 +49,7 @@ status: reviewed
 
 证明思路：温度、压强不变时，物质变成原来的$\lambda$倍，$U$、$S$、$V$、$N$都是:term[广延量]{id="physics.thermal-physics.extensive-quantity"}（extensive quantity），都变成$\lambda$倍，$G=U-TS+pV$也变成$\lambda$倍。所以$G$和$N$成正比，$G=N\,g(T,p)$；对$N$求偏导数，$\mu=\pdvc GN{T,p}=g(T,p)$。
 
-$\mu$和温度、压强一样，两份合成一份时不变，是:term[强度量]{id="physics.thermal-physics.intensive-quantity"}（intensive quantity）。由$G=U-TS+pV$，定理也就是$U=TS-pV+\mu N$；直接由$U(\lambda S,\lambda V,\lambda N)=\lambda U(S,V,N)$也能证明它（第 6 题）。边界情况：几种粒子混在一起时，一个$\mu$不够用，$G=\sum_j\mu_jN_j$（见第 6 题）。
+$\mu$和温度、压强一样，两份合成一份时不变，是:term[强度量]{id="physics.thermal-physics.intensive-quantity"}（intensive quantity）。由$G=U-TS+pV$，定理也就是$U=TS-pV+\mu N$；直接由${U(\lambda S,\lambda V,\lambda N)=\lambda U(S,V,N)}$也能证明它（第 6 题）。边界情况：几种粒子混在一起时，一个$\mu$不够用，${G=\sum_j\mu_jN_j}$（见第 6 题）。
 
 ### 粒子往哪边流
 

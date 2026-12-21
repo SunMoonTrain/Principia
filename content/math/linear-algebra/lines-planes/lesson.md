@@ -36,7 +36,7 @@ status: reviewed
 ::anchor{id="def-plane"}
 设点$P_0$的:term[位置向量]{id="math.linear-algebra.position-vector"}是$\vb r_0$，$\vb n\ne\vb 0$，满足$\vb n\cdot(\vb r-\vb r_0)=0$的点$\vb r$组成过$P_0$、垂直于$\vb n$的平面，这个方程叫作平面的点法式方程（point-normal equation），$\vb n$叫作平面的:term[法向量]{id="math.linear-algebra.normal-vector"}（normal vector）。
 
-为什么这样定义：点$\vb r$在平面上，就是从$P_0$到它的向量$\vb r-\vb r_0$与$\vb n$:term[正交]{id="math.linear-algebra.orthogonal"}（orthogonal）。记$\vb n=(a,b,c)$，展开得$ax+by+cz=d$，$d=\vb n\cdot\vb r_0$；反过来，$a$、$b$、$c$不全为零时，$ax+by+cz=d$总是一个以$(a,b,c)$为法向量的平面。边界情况：法向量只差一个非零倍数，$a$、$b$、$c$相同而$d$不同的两个方程，表示两块互相平行的平面。
+为什么这样定义：点$\vb r$在平面上，就是从$P_0$到它的向量$\vb r-\vb r_0$与$\vb n$:term[正交]{id="math.linear-algebra.orthogonal"}（orthogonal）。记$\vb n=(a,b,c)$，展开得${ax+by+cz=d}$，$d=\vb n\cdot\vb r_0$；反过来，$a$、$b$、$c$不全为零时，${ax+by+cz=d}$总是一个以$(a,b,c)$为法向量的平面。边界情况：法向量只差一个非零倍数，$a$、$b$、$c$相同而$d$不同的两个方程，表示两块互相平行的平面。
 
 过不在同一直线上的三点$P$、$Q$、$R$的平面，法向量可以取$\overrightarrow{PQ}\times\overrightarrow{PR}$，因为:term[叉积]{id="math.linear-algebra.cross-product"}（cross product）同时垂直于这两个向量（例 1）。两个平面相交时，交线同时在两个平面上，方向和两个法向量都垂直，可以取$\vb n_1\times\vb n_2$（例 2）。
 

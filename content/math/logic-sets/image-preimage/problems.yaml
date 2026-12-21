@@ -69,7 +69,7 @@
   solution: |
     选项 A：设$y\in f(A_1)\setminus f(A_2)$，有$x\in A_1$使$f(x)=y$。$x$不能属于$A_2$，否则$y\in f(A_2)$，所以$x\in A_1\setminus A_2$，$y\in f(A_1\setminus A_2)$，成立。选项 B：$X=\{1,2\}$，$f(1)=f(2)=a$，$A_1=\{1\}$，$A_2=\{2\}$时，左边是$\{a\}$，右边是$\{a\}\setminus\{a\}=\varnothing$，不成立。
 
-    选项 C：$x\in f^{-1}(B_1\setminus B_2)$就是$f(x)\in B_1$且$f(x)\notin B_2$，即$x\in f^{-1}(B_1)$且$x\notin f^{-1}(B_2)$，成立。选项 D：$B_1$里不是像的元素对原像不起作用，$X=\{1\}$，$Y=\{a,b\}$（$a\ne b$），$f(1)=a$，$B_1=\{b\}$，$B_2=\varnothing$就是反例，不成立。选项 E：由原像保持交，$f^{-1}(B_1)\cap f^{-1}(B_2)=f^{-1}(B_1\cap B_2)=f^{-1}(\varnothing)=\varnothing$，成立。选 A、C、E。
+    选项 C：$x\in f^{-1}(B_1\setminus B_2)$就是$f(x)\in B_1$且$f(x)\notin B_2$，即$x\in f^{-1}(B_1)$且$x\notin f^{-1}(B_2)$，成立。选项 D：$B_1$里不是像的元素对原像不起作用，$X=\{1\}$，${Y=\{a,b\}}$（$a\ne b$），$f(1)=a$，$B_1=\{b\}$，$B_2=\varnothing$就是反例，不成立。选项 E：由原像保持交，$f^{-1}(B_1)\cap f^{-1}(B_2)=f^{-1}(B_1\cap B_2)=f^{-1}(\varnothing)=\varnothing$，成立。选 A、C、E。
 
 - id: p4
   tier: medium
@@ -163,7 +163,7 @@
     （3）证明$f_*(A)=Y\setminus f(X\setminus A)$，再由它和讲解里关于像的定理，重新解释（2）的结果。
   hints:
     - |
-      （1）分$y<0$、$y=0$、$y>0$，写出$f^{-1}(\{y\})$，看它是不是整个在$A$里；没有元素被送到$y$时，「凡是被送到$y$的元素，都在$A$里」是真是假？（2）把$f^{-1}(\{y\})\subseteq A_1\cap A_2$拆成两句。（3）$y\notin f_*(A)$是什么意思？
+      （1）分$y<0$、$y=0$、$y>0$，写出$f^{-1}(\{y\})$，看它是不是整个在$A$里；没有元素被送到$y$时，「凡是被送到$y$的元素，都在$A$里」是真是假？（2）把${f^{-1}(\{y\})\subseteq A_1\cap A_2}$拆成两句。（3）$y\notin f_*(A)$是什么意思？
     - |
       （1）空集是任何集合的子集。（2）一个集合包含于$A_1\cap A_2$，就是它既包含于$A_1$，又包含于$A_2$；包含于$A_1\cup A_2$，却不必整个在其中一个里，两个元素可以各占一边，试试$f(x)=x^2$。（3）$y\notin f_*(A)$，就是有不属于$A$的元素被送到$y$。
     - |
@@ -173,7 +173,7 @@
 
       （3）对$Y$中的$y$，$y\notin f_*(A)$就是$f^{-1}(\{y\})\not\subseteq A$，即有$x\in X\setminus A$使$f(x)=y$，也就是$y\in f(X\setminus A)$。所以$f_*(A)=Y\setminus f(X\setminus A)$：先取补，再取像，再取补。
 
-      取补把并和交互换（:term[德摩根律]{id="math.logic-sets.de-morgan-laws"}），前后各换一次。像保持并，所以$f_*$保持交：$f(X\setminus(A_1\cap A_2))$等于$f(X\setminus A_1)$和$f(X\setminus A_2)$的并，再取一次补，就是$f_*(A_1\cap A_2)=f_*(A_1)\cap f_*(A_2)$。像不一定保持交，所以$f_*$不一定保持并。换成量词（quantifier）的话说，「有」和「或」能换次序，「凡」和「且」能换次序（见[全称量词与存在量词](lesson:math.logic-sets.quantifiers)第 5 题）。
+      取补把并和交互换（:term[德摩根律]{id="math.logic-sets.de-morgan-laws"}），前后各换一次。像保持并，所以$f_*$保持交：${f(X\setminus(A_1\cap A_2))}$等于$f(X\setminus A_1)$和$f(X\setminus A_2)$的并，再取一次补，就是$f_*(A_1\cap A_2)=f_*(A_1)\cap f_*(A_2)$。像不一定保持交，所以$f_*$不一定保持并。换成量词（quantifier）的话说，「有」和「或」能换次序，「凡」和「且」能换次序（见[全称量词与存在量词](lesson:math.logic-sets.quantifiers)第 5 题）。
   reference: |
     （1）$f_*(A)=(-\infty,0]$。$y<0$时$f^{-1}(\{y\})=\varnothing$，条件自动成立；$y=0$时$\{0\}\subseteq A$；$y>0$时$-\sqrt y\notin A$。
 
@@ -199,7 +199,7 @@
     - |
       （1）能。$f(x)=y$就是$x\in f^{-1}(\{y\})=\Phi(\{y\})$，所以$f(x)$就是使$x\in\Phi(\{y\})$的那个$y$；不同的$f$给出不同的$\Phi$。
 
-      （2）先设$Y$不是空集。$y\ne y'$时，$\Phi(\{y\})\cap\Phi(\{y'\})=\Phi(\{y\}\cap\{y'\})=\Phi(\varnothing)=\varnothing$，所以各个$\Phi(\{y\})$:term[两两不相交]{id="math.logic-sets.pairwise-disjoint"}（pairwise disjoint）。又$\bigcup_{y\in Y}\Phi(\{y\})=\Phi\bigl(\bigcup_{y\in Y}\{y\}\bigr)=\Phi(Y)=X$，所以每个$x\in X$恰在一个$\Phi(\{y\})$里，把这个$y$记作$f(x)$，就得到映射$f:X\to Y$，并且$f^{-1}(\{y\})=\Phi(\{y\})$。
+      （2）先设$Y$不是空集。$y\ne y'$时，$\Phi(\{y\})\cap\Phi(\{y'\})=\Phi(\{y\}\cap\{y'\})=\Phi(\varnothing)=\varnothing$，所以各个$\Phi(\{y\})$:term[两两不相交]{id="math.logic-sets.pairwise-disjoint"}（pairwise disjoint）。又$\bigcup_{y\in Y}\Phi(\{y\})=\Phi\bigl(\bigcup_{y\in Y}\{y\}\bigr)=\Phi(Y)=X$，所以每个${x\in X}$恰在一个$\Phi(\{y\})$里，把这个$y$记作$f(x)$，就得到映射$f:X\to Y$，并且$f^{-1}(\{y\})=\Phi(\{y\})$。
 
       $B$不是空集时，$B=\bigcup_{y\in B}\{y\}$，所以$\Phi(B)=\bigcup_{y\in B}\Phi(\{y\})=\bigcup_{y\in B}f^{-1}(\{y\})=f^{-1}(B)$，最后一步是原像保持并；$B=\varnothing$时，两边都是$\varnothing$。这样的$f$只有一个，因为由（1），$f(x)$只能是使$x\in\Phi(\{y\})$的那个$y$。
 

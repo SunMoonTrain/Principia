@@ -80,7 +80,7 @@
   solution: |
     这样的拓扑含有$\{1,2,3\}$的全部子集（都是$\{1\}$、$\{2\}$、$\{3\}$中几个的并）。含$4$的开集只有有限个，交起来是含$4$的最小的开集$\{4\}\cup S$，$S\subseteq\{1,2,3\}$；包含它的集合都是它和$\{1,2,3\}$的某个子集的并，也是开集。所以拓扑由$\{1,2,3\}$的全体子集和包含$\{4\}\cup S$的全体子集组成。
 
-    反过来，每个$S$这样组出的一族都满足三条：$\{1,2,3\}$的子集之间的并、交，它们和任何集合的交，都还是$\{1,2,3\}$的子集；包含$\{4\}\cup S$的集合，和任何集合的并、彼此的交都还包含它。$S$有$2^3=8$种取法，答案是$8$；$S=\varnothing$时是离散拓扑，$S=\{1,2,3\}$时含$4$的开集只有$X$。
+    反过来，每个$S$这样组出的一族都满足三条：$\{1,2,3\}$的子集之间的并、交，它们和任何集合的交，都还是$\{1,2,3\}$的子集；包含$\{4\}\cup S$的集合，和任何集合的并、彼此的交都还包含它。$S$有$2^3=8$种取法，答案是$8$；$S=\varnothing$时是离散拓扑，${S=\{1,2,3\}}$时含$4$的开集只有$X$。
 
 - id: p4
   tier: medium
@@ -107,7 +107,7 @@
     - |
       选项 A、C、E 都由满足某个条件的子集组成（选项 C、E 另添了$\varnothing$或$\R$），看条件经过并、交还保不保得住。选项 B 和例 1 只差端点，试试$\bigcup_{n=1}^{\infty}[\frac1n,+\infty)$；选项 D 找两个无限集（infinite set），交只剩一点。
     - |
-      选项 A：$\varnothing$、$\R$都满足条件。$x$属于一族这样的集合的并，就属于其中某一个$U$，$x+1$也属于$U$，所以属于并；$x$属于每一个，$x+1$也属于每一个，所以交也满足条件。这一族是拓扑，连任意交都在里面。
+      选项 A：$\varnothing$、$\R$都满足条件。$x$属于一族这样的集合的并，就属于其中某一个$U$，${x+1}$也属于$U$，所以属于并；$x$属于每一个，${x+1}$也属于每一个，所以交也满足条件。这一族是拓扑，连任意交都在里面。
 
       选项 B：$\bigcup_{n=1}^{\infty}[\frac1n,+\infty)=(0,+\infty)$，它没有最小的数，$[a,+\infty)$却有最小的数$a$，它也不是$\varnothing$、$\R$，所以不是拓扑。选项 C：成员里有含$0$的，并就含$0$，否则并是$\varnothing$；有限个成员都含$0$时交含$0$，否则交是$\varnothing$，是拓扑。
 
@@ -124,9 +124,9 @@
 
     （1）设$\{\mathcal T_i\}_{i\in I}$是$X$上的一族:term[拓扑]{id="math.topology.topology"}，$I$不是空集。证明$\bigcap_{i\in I}\mathcal T_i$也是$X$上的拓扑。
 
-    （2）$\mathcal T_1$、$\mathcal T_2$都是$X$上的拓扑时，$\mathcal T_1\cup\mathcal T_2$一定满足拓扑定义里的哪几条？在$X=\{a,b,c\}$上举一个例子，使$\mathcal T_1\cup\mathcal T_2$其余几条都不满足。
+    （2）$\mathcal T_1$、$\mathcal T_2$都是$X$上的拓扑时，$\mathcal T_1\cup\mathcal T_2$一定满足拓扑定义里的哪几条？在${X=\{a,b,c\}}$上举一个例子，使$\mathcal T_1\cup\mathcal T_2$其余几条都不满足。
 
-    （3）设$\mathcal S$由$X$的一些子集组成。证明：有一个$X$上的拓扑$\mathcal T_0\supseteq\mathcal S$，使每个满足$\mathcal T\supseteq\mathcal S$的拓扑$\mathcal T$都有$\mathcal T_0\subseteq\mathcal T$。
+    （3）设$\mathcal S$由$X$的一些子集组成。证明：有一个$X$上的拓扑$\mathcal T_0\supseteq\mathcal S$，使每个满足${\mathcal T\supseteq\mathcal S}$的拓扑$\mathcal T$都有$\mathcal T_0\subseteq\mathcal T$。
 
     （4）$X=\{1,2,3,4\}$，$\mathcal S=\{\{1,2\},\{2,3\}\}$时，写出第（3）问里的$\mathcal T_0$。
   hints:
@@ -137,7 +137,7 @@
     - |
       （1）记$\mathcal T=\bigcap_{i\in I}\mathcal T_i$，$U\in\mathcal T$就是对每个$i$都有$U\in\mathcal T_i$。每个$\mathcal T_i$都含有$\varnothing$和$X$，所以$\mathcal T$也含有。设一族集合$\{U_k\}_{k\in K}$都属于$\mathcal T$，则对每个$i$，它们都属于$\mathcal T_i$，并也就属于$\mathcal T_i$；这对每个$i$都成立，所以并属于$\mathcal T$。有限个属于$\mathcal T$的集合，交同样属于每个$\mathcal T_i$，也就属于$\mathcal T$。
 
-      （2）一定满足的只有拓扑定义里的 (1)：$\varnothing$、$X$都在$\mathcal T_1$里。取$\mathcal T_1=\{\varnothing,\{a\},\{a,b\},X\}$、$\mathcal T_2=\{\varnothing,\{c\},\{b,c\},X\}$，每一族里的集合一个套一个，任意几个成员的并是其中最大的，交是其中最小的，所以都是拓扑。$\mathcal T_1\cup\mathcal T_2=\{\varnothing,\{a\},\{c\},\{a,b\},\{b,c\},X\}$缺了$\{a\}\cup\{c\}=\{a,c\}$，(2) 不满足；也缺了$\{a,b\}\cap\{b,c\}=\{b\}$，(3) 不满足。
+      （2）一定满足的只有拓扑定义里的 (1)：$\varnothing$、$X$都在$\mathcal T_1$里。取$\mathcal T_1=\{\varnothing,\{a\},\{a,b\},X\}$、$\mathcal T_2=\{\varnothing,\{c\},\{b,c\},X\}$，每一族里的集合一个套一个，任意几个成员的并是其中最大的，交是其中最小的，所以都是拓扑。${\mathcal T_1\cup\mathcal T_2=\{\varnothing,\{a\},\{c\},\{a,b\},\{b,c\},X\}}$缺了$\{a\}\cup\{c\}=\{a,c\}$，(2) 不满足；也缺了$\{a,b\}\cap\{b,c\}=\{b\}$，(3) 不满足。
 
       （3）全体包含$\mathcal S$的拓扑组成一个集合，它不空，$X$的幂集$\Pow(X)$就是其中一个。拿它自己当指标集（index set），由第（1）问，这些拓扑的交$\mathcal T_0$是拓扑。$\mathcal S$的每个成员属于其中每一个拓扑，所以属于$\mathcal T_0$；交包含于每一个，所以每个包含$\mathcal S$的拓扑$\mathcal T$都有$\mathcal T_0\subseteq\mathcal T$。
 

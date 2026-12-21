@@ -105,7 +105,7 @@
     - |
       $\frac{\rho}{4\pi\varepsilon_0}\int\frac{\vb r-\vb r'}{|\vb r-\vb r'|^3}\dd V'$是电荷密度（charge density）为$\rho$的均匀带电球的电场：球里是$\frac{\rho\vb r}{3\varepsilon_0}$，球外是$\frac{\rho R^3\vb r}{3\varepsilon_0r^3}$（见[用高斯定律求对称电场](lesson:physics.electromagnetism.gauss-applications)）。
     - |
-      所以积分在球里是$\frac{4\pi}{3}\vb r$，在球外是$\frac{4\pi R^3}{3}\frac{\vb r}{r^3}$。球里$\vb A=\frac{\mu_0}{3}\vb M\times\vb r$，由$\curl(\vb M\times\vb r)=2\vb M$得$\vb B=\frac23\mu_0\vb M$，处处相同；球外$\vb A=\frac{\mu_0}{4\pi}\frac{\vb m\times\vb r}{r^3}$，$\vb m=\frac43\pi R^3\vb M$，正是这个磁偶极子的磁场。
+      所以积分在球里是$\frac{4\pi}{3}\vb r$，在球外是$\frac{4\pi R^3}{3}\frac{\vb r}{r^3}$。球里$\vb A=\frac{\mu_0}{3}\vb M\times\vb r$，由${\curl(\vb M\times\vb r)=2\vb M}$得$\vb B=\frac23\mu_0\vb M$，处处相同；球外$\vb A=\frac{\mu_0}{4\pi}\frac{\vb m\times\vb r}{r^3}$，$\vb m=\frac43\pi R^3\vb M$，正是这个磁偶极子的磁场。
   reference: |
     （1）$\dd V'$里的磁矩是$\vb M\,\dd V'$，它的磁矢势是$\frac{\mu_0}{4\pi}\frac{\vb M\,\dd V'\times(\vb r-\vb r')}{|\vb r-\vb r'|^3}$。$\vb M$处处相同，叉乘可以提到积分号外，得$\vb A=\frac{\mu_0}{4\pi}\vb M\times\vb I(\vb r)$，$\vb I(\vb r)=\int\frac{\vb r-\vb r'}{|\vb r-\vb r'|^3}\dd V'$。场点在球里时被积函数在$\vb r'=\vb r$有奇点，但它按$\frac{1}{|\vb r-\vb r'|^2}$发散，积分收敛。
 

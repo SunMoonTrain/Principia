@@ -7,7 +7,7 @@ goal: |
 prerequisites: [math.logic-sets.induction, math.logic-sets.functions, math.logic-sets.indexed-families]
 minutes: 25
 summary: |
-  皮亚诺公理刻画自然数；给定$h(0)\in X$和映射$g:X\to X$，满足$h(n+1)=g(h(n))$的$h:\N\to X$恰有一个。
+  皮亚诺公理刻画自然数；给定$h(0)\in X$和映射$g:X\to X$，满足${h(n+1)=g(h(n))}$的$h:\N\to X$恰有一个。
 status: reviewed
 ---
 

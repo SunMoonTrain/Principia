@@ -46,7 +46,7 @@ $g$连续、两端为零时，奇延拓后连续、分段光滑，$\sum|b_n|$收
 
 四条边都不为零时，拆成四个问题，每个只留一条边不为零，解相加：留下边，就把$y$换成$b-y$；留右边，就对调$x$与$y$、$a$与$b$；留左边，再把$x$换成$a-x$。角上的值不为零时，先减去一个调和（harmonic）的$A+Bx+Cy+Dxy$，使四角为$0$。
 
-左、右两边换成:term[诺伊曼边界条件]{id="math.pde.neumann-boundary-condition"}（Neumann boundary condition）$u_x=0$，下边不变，则$X=\cos\frac{n\pi x}a$（$n=0,1,2,\dots$，见[分离变量法](lesson:math.pde.separation-of-variables)里的两端绝热），$n=0$时$Y''=0$，$Y=y$。$\Delta u+\mu u=0$（$\mu$是常数）做法相同，只是$\frac{X''}X+\frac{Y''}Y=-\mu$，两个方向可以都起伏；电磁学[波导](lesson:physics.electromagnetism.waveguides#thm-te-modes)里的$\cos\frac{m\pi x}a$就是这样来的。
+左、右两边换成:term[诺伊曼边界条件]{id="math.pde.neumann-boundary-condition"}（Neumann boundary condition）$u_x=0$，下边不变，则${X=\cos\frac{n\pi x}a}$（$n=0,1,2,\dots$，见[分离变量法](lesson:math.pde.separation-of-variables)里的两端绝热），$n=0$时$Y''=0$，$Y=y$。${\Delta u+\mu u=0}$（$\mu$是常数）做法相同，只是$\frac{X''}X+\frac{Y''}Y=-\mu$，两个方向可以都起伏；电磁学[波导](lesson:physics.electromagnetism.waveguides#thm-te-modes)里的$\cos\frac{m\pi x}a$就是这样来的。
 
 ### 圆盘
 

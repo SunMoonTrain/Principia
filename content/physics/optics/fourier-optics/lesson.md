@@ -26,7 +26,7 @@ status: reviewed
 
 为什么这样定义：衍射图样完全由孔上各处透过多少光、相位怎样决定，$t(x)$把这些都记下了：透光处$t=1$，不透光处$t=0$；半透明的地方$t$在$0$和$1$之间，盖了一层使相位落后$\varphi$的透明膜的地方，$t$乘上$e^{-i\varphi}$。边界情况：$t(x)$处处等于$1$就是没有遮挡，宽为$a$的单缝是一个高为$1$、宽为$a$的「矩形」。
 
-照[单缝衍射](lesson:physics.optics.single-slit-diffraction#thm-single-slit-intensity)的算法，$x$处的:term[次波]{id="physics.optics.secondary-wavelet"}到远处$\theta$方向，:term[光程]{id="physics.optics.optical-path-length"}（optical path length）比从原点出发的少$x\sin\theta$，用$e^{i\omega t}$的写法，相位多出$kx\sin\theta$，$k=\frac{2\pi}\lambda$。各处的次波按$t(x)$加权叠加，$\theta$方向的振幅正比于$\int t(x)e^{ikx\sin\theta}\,\dd x$。这里取函数$f$的傅里叶变换（Fourier transform）为$F(q)=\int_{-\infty}^{\infty}f(x)e^{-iqx}\,\dd x$（见[傅里叶变换](lesson:math.pde.fourier-transform)；有的书多一个常数因子或把指数的正负号反过来，不影响下面的结论）。
+照[单缝衍射](lesson:physics.optics.single-slit-diffraction#thm-single-slit-intensity)的算法，$x$处的:term[次波]{id="physics.optics.secondary-wavelet"}到远处$\theta$方向，:term[光程]{id="physics.optics.optical-path-length"}（optical path length）比从原点出发的少$x\sin\theta$，用$e^{i\omega t}$的写法，相位多出$kx\sin\theta$，$k=\frac{2\pi}\lambda$。各处的次波按$t(x)$加权叠加，$\theta$方向的振幅正比于$\int t(x)e^{ikx\sin\theta}\,\dd x$。这里取函数$f$的傅里叶变换（Fourier transform）为${F(q)=\int_{-\infty}^{\infty}f(x)e^{-iqx}\,\dd x}$（见[傅里叶变换](lesson:math.pde.fourier-transform)；有的书多一个常数因子或把指数的正负号反过来，不影响下面的结论）。
 
 ::anchor{id="thm-fraunhofer-fourier"}
 定理（夫琅禾费衍射与傅里叶变换）：孔径函数为$t(x)$的孔被平行光垂直照射，在夫琅禾费衍射中，$\theta$方向的振幅正比于$t$的傅里叶变换在$q=-k\sin\theta$处的值$T(-k\sin\theta)$；$t$是实函数时，光强正比于$|T(k\sin\theta)|^2$。
@@ -47,7 +47,7 @@ status: reviewed
 ::anchor{id="def-convolution"}
 函数$f$和$g$的卷积（convolution）是$(f*g)(x)=\int_{-\infty}^{\infty}f(x-x')g(x')\,\dd x'$。
 
-为什么这样定义：$f(x-x')$是把$f$平移到$x'$处，$g(x')\,\dd x'$是那里的权重，卷积就是把$f$平移到$g$所在的各处、按$g$的大小加权叠加起来。:term[光栅]{id="physics.optics.diffraction-grating"}正是这样：把一条缝放到一排间距为$d$的位置上，即一条缝和「一排很窄的尖峰」的卷积。边界情况：$g$是一个很窄、面积为$1$的尖峰时，$f*g$就是$f$本身；$g$是几个这样的尖峰时，$f*g$是几个平移过的$f$之和。
+为什么这样定义：$f(x-x')$是把$f$平移到$x'$处，$g(x')\,\dd x'$是那里的权重，卷积就是把$f$平移到$g$所在的各处、按$g$的大小加权叠加起来。:term[光栅]{id="physics.optics.diffraction-grating"}正是这样：把一条缝放到一排间距为$d$的位置上，即一条缝和「一排很窄的尖峰」的卷积。边界情况：$g$是一个很窄、面积为$1$的尖峰时，${f*g}$就是$f$本身；$g$是几个这样的尖峰时，${f*g}$是几个平移过的$f$之和。
 
 ::anchor{id="thm-convolution"}
 定理（卷积定理，convolution theorem）：$f*g$的傅里叶变换等于$F(q)G(q)$。

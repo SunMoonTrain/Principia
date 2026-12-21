@@ -13,7 +13,7 @@ status: reviewed
 
 ## 这一节要回答的问题
 
-河水以速度$c$流动，一团染料随水漂走，$t$时刻$x$处的浓度$u(x,t)$满足什么方程？[多元复合函数的链式法则](lesson:math.vector-calculus.multivariable-chain-rule)第 7 题发现，$u_t+cu_x=0$的可微（differentiable）解沿每条直线$x=x_0+ct$保持不变。方程的系数随位置变化时，还有这样的线吗？怎样找出它们，又怎样用它们解方程？
+河水以速度$c$流动，一团染料随水漂走，$t$时刻$x$处的浓度$u(x,t)$满足什么方程？[多元复合函数的链式法则](lesson:math.vector-calculus.multivariable-chain-rule)第 7 题发现，$u_t+cu_x=0$的可微（differentiable）解沿每条直线${x=x_0+ct}$保持不变。方程的系数随位置变化时，还有这样的线吗？怎样找出它们，又怎样用它们解方程？
 
 ## 讲解
 

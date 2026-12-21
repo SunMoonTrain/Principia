@@ -21,7 +21,7 @@ status: reviewed
 
 刚体绕固定点$O$转动，或者取$O$为质心，角动量定理（angular momentum theorem）都给出$\dot{\vb{L}}=\boldsymbol{\tau}$，$\boldsymbol{\tau}$是外力对$O$的力矩。$\vb{L}=I\boldsymbol{\omega}$在空间坐标轴（space axes）下写，:term[惯性张量]{id="physics.analytical-mechanics.inertia-tensor"}（inertia tensor）随刚体转动而变；在体坐标轴（body axes）下写，惯性张量是常数，可是坐标轴本身在转。把$\dot{\vb{L}}=\boldsymbol{\tau}$换成体分量，就得到下面的方程。
 
-记$L'=R\T\vb{L}$、$\omega'=R\T\boldsymbol{\omega}$、$\tau'=R\T\boldsymbol{\tau}$为体分量，$R$是:term[转动矩阵]{id="physics.analytical-mechanics.rotation-matrix"}（rotation matrix）。由$\vb{L}=RL'$和$\dot R=\Omega R$（$\Omega\vb{r}=\boldsymbol{\omega}\times\vb{r}$），$\dot{\vb{L}}=\dot RL'+R\dot L'=\boldsymbol{\omega}\times\vb{L}+R\dot L'$。两边左乘$R\T$，转动矩阵保持叉积（cross product），得到$\dot L'+\omega'\times L'=\tau'$。这和[转动参考系：离心力与科里奥利力](lesson:physics.newtonian-mechanics.rotating-frames)里矢量在惯性系（inertial frame）、转动系（rotating frame）里的变化率相差$\boldsymbol{\omega}\times\vb{A}$是一回事，这里的转动系固连在刚体上。
+记$L'=R\T\vb{L}$、$\omega'=R\T\boldsymbol{\omega}$、$\tau'=R\T\boldsymbol{\tau}$为体分量，$R$是:term[转动矩阵]{id="physics.analytical-mechanics.rotation-matrix"}（rotation matrix）。由${\vb{L}=RL'}$和$\dot R=\Omega R$（$\Omega\vb{r}=\boldsymbol{\omega}\times\vb{r}$），$\dot{\vb{L}}=\dot RL'+R\dot L'=\boldsymbol{\omega}\times\vb{L}+R\dot L'$。两边左乘$R\T$，转动矩阵保持叉积（cross product），得到$\dot L'+\omega'\times L'=\tau'$。这和[转动参考系：离心力与科里奥利力](lesson:physics.newtonian-mechanics.rotating-frames)里矢量在惯性系（inertial frame）、转动系（rotating frame）里的变化率相差$\boldsymbol{\omega}\times\vb{A}$是一回事，这里的转动系固连在刚体上。
 
 ::anchor{id="thm-euler-equations"}
 定理：取:term[惯量主轴]{id="physics.analytical-mechanics.principal-axes"}为体坐标轴，主转动惯量（principal moments of inertia）为$I_1,I_2,I_3$，并把体分量$\omega'_k$、$\tau'_k$简写成$\omega_k$、$\tau_k$，则刚体的转动满足:term[欧拉方程]{id="physics.analytical-mechanics.euler-equations"}（Euler's equations）：
@@ -40,7 +40,7 @@ $$
 
 ### 自由刚体的两个守恒量
 
-没有外力矩的自由刚体（free rigid body），例如抛在空中的书（重力对质心没有力矩），$\vb{L}$在空间里守恒。于是体分量的长度$|L'|^2=I_1^2\omega_1^2+I_2^2\omega_2^2+I_3^2\omega_3^2$不变；动能$T=\frac12(I_1\omega_1^2+I_2\omega_2^2+I_3\omega_3^2)$也不变，因为没有力做功。这两件事也可以直接从:term[欧拉方程]{id="physics.analytical-mechanics.euler-equations"}看出来。
+没有外力矩的自由刚体（free rigid body），例如抛在空中的书（重力对质心没有力矩），$\vb{L}$在空间里守恒。于是体分量的长度$|L'|^2=I_1^2\omega_1^2+I_2^2\omega_2^2+I_3^2\omega_3^2$不变；动能${T=\frac12(I_1\omega_1^2+I_2\omega_2^2+I_3\omega_3^2)}$也不变，因为没有力做功。这两件事也可以直接从:term[欧拉方程]{id="physics.analytical-mechanics.euler-equations"}看出来。
 
 ::anchor{id="thm-free-body-invariants"}
 定理：$\boldsymbol{\tau}=0$时，$|L'|^2$和$T$都不随时间变。

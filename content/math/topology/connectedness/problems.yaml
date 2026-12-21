@@ -25,7 +25,7 @@
     - |
       选项 A：$x^3-x=x(x-1)(x+1)$，看三个因式的正负，集合是$[-1,0]\cup[1,+\infty)$；$0$、$1$在里面，它们之间的$\frac12$不在（$\bigl(\frac12\bigr)^3=\frac18<\frac12$），不是区间，不连通。选项 B：圆内是开球（open ball）$B((0,0),1)$，圆外是闭集$\{(x,y):x^2+y^2\le1\}$（见[开集与闭集](lesson:math.topology.open-closed-sets#thm-closed-ball)）的补集，都是$\R^2$的开集，不相交，$(0,0)$、$(2,0)$各在一边，所以不连通。选项 D：半平面$y<\frac12$、$y>\frac12$是开集，图像上的点纵坐标都是整数，$(0,0)$、$(1,1)$各在一边，不连通。
 
-      选项 C、E：由$d_2\le d_1$，$(t,\sin\frac1t)$与$(a,\sin\frac1a)$的距离不超过$|t-a|+|\sin\frac1t-\sin\frac1a|$，$\sin\frac1t$在$a>0$处连续，所以$t\mapsto(t,\sin\frac1t)$是$(0,+\infty)\to\R^2$的连续映射；同理$t\mapsto(\cos t,\sin2t)$是$\R\to\R^2$的连续映射。区间连通，连通空间的连续像连通，所以 C、E 连通。答案是 C、E。
+      选项 C、E：由$d_2\le d_1$，$(t,\sin\frac1t)$与$(a,\sin\frac1a)$的距离不超过$|t-a|+|\sin\frac1t-\sin\frac1a|$，$\sin\frac1t$在$a>0$处连续，所以$t\mapsto(t,\sin\frac1t)$是${(0,+\infty)\to\R^2}$的连续映射；同理$t\mapsto(\cos t,\sin2t)$是$\R\to\R^2$的连续映射。区间连通，连通空间的连续像连通，所以 C、E 连通。答案是 C、E。
   solution: |
     选项 C 是区间$(0,+\infty)$在$t\mapsto(t,\sin\frac1t)$下的像，选项 E 是$\R$在$t\mapsto(\cos t,\sin2t)$下的像，两个映射都连续，所以连通。选项 A 是$[-1,0]\cup[1,+\infty)$，含$0$、$1$而不含$\frac12$，不是区间；选项 B 被圆内、圆外分开；选项 D 被$y<\frac12$、$y>\frac12$分开。选 C、E。
 
@@ -92,7 +92,7 @@
     - |
       对的用讲解的定理证，错的举反例。选项 A 看$z\mapsto d(x,z)$；选项 B 看两个非空:term[开集]{id="math.topology.open-set"}有没有公共点；选项 C 试圆周上的两段弧；选项 D 看$f(X)$是$\R$的什么样的子集；选项 E 试只有两点的空间。
     - |
-      选项 A：由:term[三角不等式]{id="math.topology.triangle-inequality"}（triangle inequality），$|d(x,z)-d(x,z')|\le d(z,z')$，$z\mapsto d(x,z)$连续，再用讲解的介值定理。选项 B：两个非空开集的补集都有限。
+      选项 A：由:term[三角不等式]{id="math.topology.triangle-inequality"}（triangle inequality），$|d(x,z)-d(x,z')|\le d(z,z')$，${z\mapsto d(x,z)}$连续，再用讲解的介值定理。选项 B：两个非空开集的补集都有限。
 
       选项 C：上半圆周和下半圆周只交于两点。选项 D：$f(X)$是含于$\Q$的区间。选项 E：两点集取离散拓扑。
     - |
@@ -124,7 +124,7 @@
 
       （2）对$u\in S^1$，$tu$与$su$相距$|t-s|$，所以$t\mapsto tu$是$(0,+\infty)\to\R^2$的连续映射，射线$R_u=\{tu:t>0\}$连通。$R_u$和$S^1$都含$u$，由第（1）问，$R_u\cup S^1$连通；这些集合都含$(1,0)$，再由第（1）问，它们的并连通。不是原点的点$q$都在某个$R_u$上，$u$取$q$的坐标都除以$q$到原点的距离，所以这个并就是$\R^2\setminus\{(0,0)\}$。
 
-      （3）假如$h:\R\to\R^2$是同胚，记$q_0=h(0)$。由例 1 的一般情形，$\R\setminus\{0\}$与$\R^2\setminus\{q_0\}$同胚。平移$q\mapsto q-q_0$保持距离，它和它的逆映射都连续，是同胚，所以$\R^2\setminus\{q_0\}$与$\R^2\setminus\{(0,0)\}$同胚，由第（2）问连通；可$\R\setminus\{0\}$不连通，连通又是拓扑性质，矛盾。
+      （3）假如$h:\R\to\R^2$是同胚，记$q_0=h(0)$。由例 1 的一般情形，$\R\setminus\{0\}$与${\R^2\setminus\{q_0\}}$同胚。平移$q\mapsto q-q_0$保持距离，它和它的逆映射都连续，是同胚，所以${\R^2\setminus\{q_0\}}$与$\R^2\setminus\{(0,0)\}$同胚，由第（2）问连通；可$\R\setminus\{0\}$不连通，连通又是拓扑性质，矛盾。
   reference: |
     （1）设$U$、$V$是$A=\bigcup A_i$的分离，$p\in U$。各$A_i$是$A$的连通集（子空间拓扑传递），由讲解的定理（连通集落在分离的一边）得$A_i\subseteq U$，故$A\subseteq U$，$V=\varnothing$，矛盾。
 
@@ -152,7 +152,7 @@
     - |
       （1）令$C=f^{-1}(\{f(x_0)\})$，$x_0\in C$。$x\in C$时，$f$在$V_x$上只取$f(x)=f(x_0)$，所以$V_x\subseteq C$；$x\notin C$时，$f$在$V_x$上只取$f(x)\ne f(x_0)$，所以$V_x\subseteq X\setminus C$。于是$C$、${X\setminus C}$都是一些开集的并，都是开集，$C$既开又闭、不空，由讲解的定理$C=X$，$f$处处等于$f(x_0)$。[方向导数与梯度](lesson:math.vector-calculus.gradient)第 6 题里梯度（gradient）处处为零的函数，在每个小开球上是常数，连通的开集上就处处是同一个常数，用的正是这个道理。
 
-      （2）设$z\in B(c,r)$，$0\le t\le1$，则$(1-t)c+tz$到$c$的距离是$t\,d_2(z,c)<r$，所以线段$[c,z]$在$B(c,r)$里。记$P$为$U$中能和$x_0$用落在$U$里的折线连起来的点，$x_0\in P$（取退化成一点的线段$[x_0,x_0]$）。任取$y\in U$和$B(y,r)\subseteq U$：$y\in P$时，接上线段$[y,z]$，$B(y,r)$的每一点$z$都在$P$里；$y\notin P$时，若$B(y,r)$里有$z\in P$，接上$[z,y]$就有$y\in P$，所以$B(y,r)$整个不在$P$里。于是$P$、$U\setminus P$都是开集，$U$连通、$P$不空，所以$P=U$。
+      （2）设$z\in B(c,r)$，$0\le t\le1$，则$(1-t)c+tz$到$c$的距离是$t\,d_2(z,c)<r$，所以线段$[c,z]$在$B(c,r)$里。记$P$为$U$中能和$x_0$用落在$U$里的折线连起来的点，${x_0\in P}$（取退化成一点的线段$[x_0,x_0]$）。任取$y\in U$和$B(y,r)\subseteq U$：$y\in P$时，接上线段$[y,z]$，$B(y,r)$的每一点$z$都在$P$里；$y\notin P$时，若$B(y,r)$里有$z\in P$，接上$[z,y]$就有$y\in P$，所以$B(y,r)$整个不在$P$里。于是$P$、$U\setminus P$都是开集，$U$连通、$P$不空，所以$P=U$。
 
       （3）$(1-t)p+tq$与$(1-s)p+sq$相距$|t-s|\,d_2(p,q)$，所以$t\mapsto(1-t)p+tq$连续，线段$[p,q]$是$[0,1]$的连续像，连通。设$A$有分离$W_1$、$W_2$，取$x\in W_1$、$y\in W_2$，用$A$里的折线把它们连起来。第一条线段含$x$，由讲解的定理整个在$W_1$里；下一条和它有公共点，也整个在$W_1$里；一条接一条，最后一条也在$W_1$里，于是$y\in W_1$，矛盾。
 

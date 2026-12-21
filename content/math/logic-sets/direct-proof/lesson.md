@@ -30,7 +30,7 @@ status: reviewed
 
 ### 任取一个与造出一个
 
-开头证的其实是一个:term[全称量词命题]{id="math.logic-sets.universal-statement"}（universal statement）：对所有奇数$m$、$n$，$mn$都是奇数。证明里的$m$、$n$是任取的，只用了「是奇数」这一条，所以推理对每一对奇数都适用。证$\forall x\in A,\ P(x)$就这样做：任取$x\in A$，关于它只用「$x\in A$」，推出$P(x)$。
+开头证的其实是一个:term[全称量词命题]{id="math.logic-sets.universal-statement"}（universal statement）：对所有奇数$m$、$n$，$mn$都是奇数。证明里的$m$、$n$是任取的，只用了「是奇数」这一条，所以推理对每一对奇数都适用。证${\forall x\in A,\ P(x)}$就这样做：任取$x\in A$，关于它只用「$x\in A$」，推出$P(x)$。
 
 证:term[存在量词命题]{id="math.logic-sets.existential-statement"}（existential statement）$\exists x\in A,\ P(x)$，只要造出$A$中的一个元素，验证它使$P(x)$成立。例如证「存在正整数$n$，使$n^2>50n+100$」，取$n=100$就行：$100^2=10000$，比$50\times100+100=5100$大。最小的这样的$n$其实是$52$，可证明用不着它：造出的只要够用，不必最小。
 

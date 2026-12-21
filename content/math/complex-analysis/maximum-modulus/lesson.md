@@ -28,7 +28,7 @@ status: reviewed
 **定理**　:term[全纯函数]{id="math.complex-analysis.holomorphic-function"}和调和函数都有平均值性质。
 
 :::proof
-**证明**：设$f$在开集$D$上全纯，开圆盘$|z-a|<R$含在$D$里，由[圆心处的平均值](lesson:math.complex-analysis.cauchy-integral-formula#thm-mean-on-circle)，$0<r<R$时$f(a)$等于$f$在圆周$|z-a|=r$上的平均值。设$u$在$D$上调和，即有连续的二阶偏导数、$\lap u=0$；在开圆盘$|z-a|<R$上，由[圆盘里一定有共轭调和函数](lesson:math.complex-analysis.harmonic-functions#thm-conjugate-disc)，$u$是某个全纯函数$f$的:term[实部]{id="math.complex-analysis.real-part"}（real part），对$f$的平均值公式取实部即得。
+**证明**：设$f$在开集$D$上全纯，开圆盘$|z-a|<R$含在$D$里，由[圆心处的平均值](lesson:math.complex-analysis.cauchy-integral-formula#thm-mean-on-circle)，${0<r<R}$时$f(a)$等于$f$在圆周$|z-a|=r$上的平均值。设$u$在$D$上调和，即有连续的二阶偏导数、$\lap u=0$；在开圆盘$|z-a|<R$上，由[圆盘里一定有共轭调和函数](lesson:math.complex-analysis.harmonic-functions#thm-conjugate-disc)，$u$是某个全纯函数$f$的:term[实部]{id="math.complex-analysis.real-part"}（real part），对$f$的平均值公式取实部即得。
 :::
 
 为什么有用：这兑现了[向量微分恒等式与拉普拉斯算子](lesson:math.vector-calculus.vector-identities)一节说的调和函数「在每一点都等于周围的平均值」；电磁学[泊松方程与拉普拉斯方程](lesson:physics.electromagnetism.poisson-equation)一节的三维平均值性质也是同一回事。边界情况：$|f|$一般没有平均值性质，只满足$|f(a)|\le\frac1{2\pi}\int_0^{2\pi}|f(a+re^{it})|\,\dd t$：$f(z)=z$、$a=0$时左边是$0$，右边是$r$。
@@ -39,7 +39,7 @@ status: reviewed
 **定理（:term[最大模原理]{id="math.complex-analysis.maximum-modulus-principle"}，maximum modulus principle）**　设$f$在:term[区域]{id="math.complex-analysis.domain"}$D$上:term[全纯]{id="math.complex-analysis.holomorphic-function"}，并且$|f|$在$D$里某一点$z_0$取到它在$D$上的最大值。则$f$在$D$上是常数。
 
 :::proof
-**证明**：先看$z_0$附近。记$M=|f(z_0)|$，$f(z_0)=Me^{i\alpha}$，令$g=e^{-i\alpha}f$，则$g(z_0)=M$，$D$上处处$|g|\le M$。取含在$D$里的:term[开圆盘]{id="math.complex-analysis.open-disc"}$|z-z_0|<R$，$0<r<R$时，对$g$用:term[平均值性质]{id="math.complex-analysis.mean-value-property"}再取:term[实部]{id="math.complex-analysis.real-part"}，$M=\frac1{2\pi}\int_0^{2\pi}\Re g(z_0+re^{it})\,\dd t$；而$\Re g\le|g|\le M$，连续函数$M-\Re g(z_0+re^{it})$非负、积分为$0$，只能处处为$0$。于是圆周上$\Re g=M$，又$|g|\le M$，所以:term[虚部]{id="math.complex-analysis.imaginary-part"}（imaginary part）为$0$、$g=M$；$r$任取，$f$在这个圆盘里恒等于$f(z_0)$。
+**证明**：先看$z_0$附近。记$M=|f(z_0)|$，$f(z_0)=Me^{i\alpha}$，令$g=e^{-i\alpha}f$，则$g(z_0)=M$，$D$上处处$|g|\le M$。取含在$D$里的:term[开圆盘]{id="math.complex-analysis.open-disc"}$|z-z_0|<R$，$0<r<R$时，对$g$用:term[平均值性质]{id="math.complex-analysis.mean-value-property"}再取:term[实部]{id="math.complex-analysis.real-part"}，$M=\frac1{2\pi}\int_0^{2\pi}\Re g(z_0+re^{it})\,\dd t$；而$\Re g\le|g|\le M$，连续函数${M-\Re g(z_0+re^{it})}$非负、积分为$0$，只能处处为$0$。于是圆周上$\Re g=M$，又$|g|\le M$，所以:term[虚部]{id="math.complex-analysis.imaginary-part"}（imaginary part）为$0$、$g=M$；$r$任取，$f$在这个圆盘里恒等于$f(z_0)$。
 
 再看整个$D$。任取$w\in D$，用落在$D$里的折线$\gamma(s)$（$0\le s\le1$）从$z_0$连到$w$；记$s^*$是这样的$t$的上确界（supremum）：对一切$s\le t$，$f(\gamma(s))=f(z_0)$。由连续性$f(\gamma(s^*))=f(z_0)$，$|f|$在$\gamma(s^*)$也取到最大值，由前面的论证，$f$在$\gamma(s^*)$附近的一个圆盘里恒等于$f(z_0)$；$s^*<1$的话，比$s^*$稍大的$s$也满足，和上确界矛盾。所以$s^*=1$，$f(w)=f(z_0)$。
 :::

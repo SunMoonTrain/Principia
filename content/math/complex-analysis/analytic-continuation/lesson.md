@@ -24,7 +24,7 @@ $f(z)=\sum_{n=0}^\infty z^n$在:term[开圆盘]{id="math.complex-analysis.open-d
 ::anchor{id="def-continuation"}
 设$D_1\subset D_2$都是区域，$f$在$D_1$上全纯。如果$F$在$D_2$上全纯，并且在$D_1$上处处$F=f$，就说$F$是$f$到$D_2$的:term[解析延拓]{id="math.complex-analysis.analytic-continuation"}（analytic continuation），也说把$f$解析延拓到$D_2$。
 
-为什么这样定义：级数、积分常常只在一部分地方有意义，延拓把别处补上；要求$F$全纯，延拓就是唯一的（下面的定理），实函数只要求无穷次可导就不行（见第 7 题）。$\frac1{1-z}$就是$f$到$\C\setminus\{1\}$的解析延拓。边界情况：延拓不一定存在，$f$不能延拓到含$1$的区域，否则$F$在$1$处连续、在$1$附近有界，可$z$在单位圆盘里趋于$1$时$|F(z)|=\frac1{|1-z|}\to+\infty$。
+为什么这样定义：级数、积分常常只在一部分地方有意义，延拓把别处补上；要求$F$全纯，延拓就是唯一的（下面的定理），实函数只要求无穷次可导就不行（见第 7 题）。$\frac1{1-z}$就是$f$到${\C\setminus\{1\}}$的解析延拓。边界情况：延拓不一定存在，$f$不能延拓到含$1$的区域，否则$F$在$1$处连续、在$1$附近有界，可$z$在单位圆盘里趋于$1$时$|F(z)|=\frac1{|1-z|}\to+\infty$。
 
 ::anchor{id="thm-continuation-unique"}
 **定理**　设$D_1\subset D_2$都是区域，$F$、$G$都是$f$到$D_2$的解析延拓，则$F$、$G$在$D_2$上处处相等。

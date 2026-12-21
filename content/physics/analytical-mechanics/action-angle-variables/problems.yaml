@@ -64,7 +64,7 @@
     value: 1/2
   hints:
     - |
-      不必算出积分的值，只要知道:term[作用量变量]{id="physics.analytical-mechanics.action-variable"}$I$怎样随$E$变：在$I=\frac{1}{2\pi}\oint\sqrt{2m(E-\lambda q^4)}\,\dd q$里换元$q=(E/\lambda)^{1/4}u$。
+      不必算出积分的值，只要知道:term[作用量变量]{id="physics.analytical-mechanics.action-variable"}$I$怎样随$E$变：在${I=\frac{1}{2\pi}\oint\sqrt{2m(E-\lambda q^4)}\,\dd q}$里换元$q=(E/\lambda)^{1/4}u$。
     - |
       换元后$I=\frac{1}{2\pi}\sqrt{2mE}\Bigl(\frac{E}{\lambda}\Bigr)^{1/4}\oint\sqrt{1-u^4}\,\dd u$，所以$I\propto E^{3/4}$。
     - |
@@ -137,7 +137,7 @@
 - id: p8
   tier: thinking
   statement: |
-    平面开普勒问题$V=-\frac{k}{r}$里，用极坐标分离变量，有两对作用量-角变量：$I_\varphi=\frac{1}{2\pi}\oint p_\varphi\,\dd\varphi=p_\varphi$（角动量），以及$I_r=\frac{1}{2\pi}\oint p_r\,\dd r$。可以算出（这里不要求算）束缚运动的$I_r=-I_\varphi+k\sqrt{\frac{m}{-2E}}$。由此求$H(I_r,I_\varphi)$和两个频率$\omega_r$、$\omega_\varphi$，说明为什么束缚轨道总是闭合的。如果势能多一项$\frac{\varepsilon}{r^2}$（$\varepsilon$很小），会怎样？
+    平面开普勒问题$V=-\frac{k}{r}$里，用极坐标分离变量，有两对作用量-角变量：${I_\varphi=\frac{1}{2\pi}\oint p_\varphi\,\dd\varphi=p_\varphi}$（角动量），以及$I_r=\frac{1}{2\pi}\oint p_r\,\dd r$。可以算出（这里不要求算）束缚运动的$I_r=-I_\varphi+k\sqrt{\frac{m}{-2E}}$。由此求$H(I_r,I_\varphi)$和两个频率$\omega_r$、$\omega_\varphi$，说明为什么束缚轨道总是闭合的。如果势能多一项$\frac{\varepsilon}{r^2}$（$\varepsilon$很小），会怎样？
   hints:
     - |
       从$I_r+I_\varphi=k\sqrt{\frac{m}{-2E}}$解出$E$，再对$I_r$、$I_\varphi$分别求偏导数。

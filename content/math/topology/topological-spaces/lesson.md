@@ -39,7 +39,7 @@ status: reviewed
 
 为什么起名：三条在度量空间里都成立，所以度量空间都是:term[拓扑空间]{id="math.topology.topological-space"}，开集的意思没有变。以后说拓扑空间$\R^n$，不加说明就取标准拓扑。
 
-边界情况：不同的:term[度量]{id="math.topology.metric"}（metric）可以给出同一个拓扑。$\R^n$的$d_1$、$d_2$、$d_\infty$就是：由$d_\infty\le d_2\le d_1\le n\,d_\infty$（见[度量空间](lesson:math.topology.metric-spaces#thm-metric-compare)），任取两种，前一种的:term[开球]{id="math.topology.open-ball"}（open ball）$B(x,r)$总含着后一种的$B(x,\frac rn)$，所以前一种的开集也是后一种的。
+边界情况：不同的:term[度量]{id="math.topology.metric"}（metric）可以给出同一个拓扑。$\R^n$的$d_1$、$d_2$、$d_\infty$就是：由${d_\infty\le d_2\le d_1\le n\,d_\infty}$（见[度量空间](lesson:math.topology.metric-spaces#thm-metric-compare)），任取两种，前一种的:term[开球]{id="math.topology.open-ball"}（open ball）$B(x,r)$总含着后一种的$B(x,\frac rn)$，所以前一种的开集也是后一种的。
 
 ### 离散、平凡与余有限
 
@@ -67,7 +67,7 @@ status: reviewed
 
 为什么考虑它：只看「缺几个点」，用不着距离，也用不着次序，任何集合都能这样配上拓扑。$X$有限时，它就是离散拓扑。
 
-边界情况：$X$无限时，它不来自任何度量。它的两个非空开集$U$、$V$总有公共点：$(X\setminus U)\cup(X\setminus V)$有限，盖不住$X$。而任给度量$d$，取$x\ne y$、$r=\frac{d(x,y)}2$，由:term[三角不等式]{id="math.topology.triangle-inequality"}（triangle inequality），$B(x,r)$、$B(y,r)$是$d$的没有公共点的非空开集。
+边界情况：$X$无限时，它不来自任何度量。它的两个非空开集$U$、$V$总有公共点：${(X\setminus U)\cup(X\setminus V)}$有限，盖不住$X$。而任给度量$d$，取$x\ne y$、$r=\frac{d(x,y)}2$，由:term[三角不等式]{id="math.topology.triangle-inequality"}（triangle inequality），$B(x,r)$、$B(y,r)$是$d$的没有公共点的非空开集。
 
 ### 闭集
 

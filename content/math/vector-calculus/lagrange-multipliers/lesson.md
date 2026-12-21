@@ -38,7 +38,7 @@ status: reviewed
 ### 几个约束
 
 ::anchor{id="thm-lagrange-several"}
-**几个约束**　:term[三元函数]{id="math.vector-calculus.multivariable-function"}（function of three variables）$f(x,y,z)$在两个约束$g_1=c_1$、$g_2=c_2$下于$P$取条件极值，$f$、$g_1$、$g_2$有:term[连续]{id="math.vector-calculus.continuous"}的:term[偏导数]{id="math.vector-calculus.partial-derivative"}，并且$\nabla g_1(P)$、$\nabla g_2(P)$不平行（都不为零）。则有两个数$\lambda_1$、$\lambda_2$，使$\nabla f(P)=\lambda_1\nabla g_1(P)+\lambda_2\nabla g_2(P)$。一般地，$n$个变量、$m$个约束时，只要这一点上没有哪个约束的:term[梯度]{id="math.vector-calculus.gradient"}是其余几个梯度的线性组合（linear combination），每个约束就配一个乘子：$\nabla f=\sum_k\lambda_k\nabla g_k$。
+**几个约束**　:term[三元函数]{id="math.vector-calculus.multivariable-function"}（function of three variables）$f(x,y,z)$在两个约束$g_1=c_1$、${g_2=c_2}$下于$P$取条件极值，$f$、$g_1$、$g_2$有:term[连续]{id="math.vector-calculus.continuous"}的:term[偏导数]{id="math.vector-calculus.partial-derivative"}，并且$\nabla g_1(P)$、$\nabla g_2(P)$不平行（都不为零）。则有两个数$\lambda_1$、$\lambda_2$，使$\nabla f(P)=\lambda_1\nabla g_1(P)+\lambda_2\nabla g_2(P)$。一般地，$n$个变量、$m$个约束时，只要这一点上没有哪个约束的:term[梯度]{id="math.vector-calculus.gradient"}是其余几个梯度的线性组合（linear combination），每个约束就配一个乘子：$\nabla f=\sum_k\lambda_k\nabla g_k$。
 
 :::proof
 **证明思路**：两张曲面$g_1=c_1$、$g_2=c_2$在$P$附近交成一条:term[光滑曲线]{id="math.vector-calculus.smooth-curve"}（这要用到方程组形式的:term[隐函数定理]{id="math.vector-calculus.implicit-function-theorem"}，这里不证），它的速度$\vb r'(0)$和$\nabla g_1$、$\nabla g_2$都垂直。和上面一样，$\nabla f\cdot\vb r'(0)=0$。和一个非零向量垂直的向量组成一个平面，$\nabla g_1$、$\nabla g_2$不平行，平面里的向量都能写成它们的组合，所以$\nabla f=\lambda_1\nabla g_1+\lambda_2\nabla g_2$。

@@ -99,7 +99,7 @@ sliders:
 
 ### 例 1　$\sqrt x$在$[0,+\infty)$上一致连续
 
-**为什么想到这么做**：$[0,+\infty)$不是闭区间，:term[康托尔定理]{id="math.analysis.heine-cantor-theorem"}用不上，只能直接找$\delta$。$\sqrt x$在$0$附近很陡，越往右越平，最难的地方是$0$附近，在那里$|\sqrt x-\sqrt y|$大约是$\sqrt{|x-y|}$。所以猜想$|\sqrt x-\sqrt y|\le\sqrt{|x-y|}$对所有点都成立。
+**为什么想到这么做**：$[0,+\infty)$不是闭区间，:term[康托尔定理]{id="math.analysis.heine-cantor-theorem"}用不上，只能直接找$\delta$。$\sqrt x$在$0$附近很陡，越往右越平，最难的地方是$0$附近，在那里$|\sqrt x-\sqrt y|$大约是$\sqrt{|x-y|}$。所以猜想${|\sqrt x-\sqrt y|\le\sqrt{|x-y|}}$对所有点都成立。
 
 **推导**：设$x\ge y\ge0$。$\sqrt x\le\sqrt y+\sqrt{x-y}$，因为两边平方后，右边是$y+2\sqrt{y(x-y)}+(x-y)\ge x$。所以$0\le\sqrt x-\sqrt y\le\sqrt{x-y}$，一般地
 

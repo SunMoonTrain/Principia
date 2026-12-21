@@ -19,7 +19,7 @@ status: reviewed
 
 ### 由热力学势推出
 
-一定量的物质只做体积变化的功时，:term[亥姆霍兹自由能]{id="physics.thermal-physics.helmholtz-free-energy"}（Helmholtz free energy）满足$\dd F=-S\dd T-p\,\dd V$（见[热力学势](lesson:physics.thermal-physics.thermodynamic-potentials#def-helmholtz)），所以$\pdvc FTV=-S$，$\pdvc FVT=-p$。把前一式对$V$、后一式对$T$再求一次偏导数（partial derivative）：
+一定量的物质只做体积变化的功时，:term[亥姆霍兹自由能]{id="physics.thermal-physics.helmholtz-free-energy"}（Helmholtz free energy）满足${\dd F=-S\dd T-p\,\dd V}$（见[热力学势](lesson:physics.thermal-physics.thermodynamic-potentials#def-helmholtz)），所以$\pdvc FTV=-S$，$\pdvc FVT=-p$。把前一式对$V$、后一式对$T$再求一次偏导数（partial derivative）：
 
 $$
 \pdvc SVT=-\frac{\partial^2F}{\partial V\,\partial T} ,\qquad \pdvc pTV=-\frac{\partial^2F}{\partial T\,\partial V} .
@@ -85,7 +85,7 @@ $$
 
 ### 例 1　水的两种摩尔热容差多少
 
-$20\,^\circ\mathrm C$时，水的$\alpha=2.07\times10^{-4}\,\mathrm{K^{-1}}$，$\kappa_T=4.59\times10^{-10}\,\mathrm{Pa^{-1}}$，摩尔体积（molar volume）$V_{\mathrm m}=1.805\times10^{-5}\,\mathrm{m^3/mol}$，:term[定压摩尔热容]{id="physics.thermal-physics.constant-pressure-heat-capacity"}（molar heat capacity at constant pressure）$C_{p,\mathrm m}=75.3\,\mathrm{J/(mol\cdot K)}$。求$C_{p,\mathrm m}-C_{V,\mathrm m}$和:term[比热容比]{id="physics.thermal-physics.heat-capacity-ratio"}（heat capacity ratio）$\gamma$，按$0\,^\circ\mathrm C=273.15\,\mathrm K$换算。
+$20\,^\circ\mathrm C$时，水的$\alpha=2.07\times10^{-4}\,\mathrm{K^{-1}}$，$\kappa_T=4.59\times10^{-10}\,\mathrm{Pa^{-1}}$，摩尔体积（molar volume）$V_{\mathrm m}=1.805\times10^{-5}\,\mathrm{m^3/mol}$，:term[定压摩尔热容]{id="physics.thermal-physics.constant-pressure-heat-capacity"}（molar heat capacity at constant pressure）$C_{p,\mathrm m}=75.3\,\mathrm{J/(mol\cdot K)}$。求$C_{p,\mathrm m}-C_{V,\mathrm m}$和:term[比热容比]{id="physics.thermal-physics.heat-capacity-ratio"}（heat capacity ratio）$\gamma$，按${0\,^\circ\mathrm C=273.15\,\mathrm K}$换算。
 
 **为什么想到这么做**：液体的:term[定容热容]{id="physics.thermal-physics.constant-volume-heat-capacity"}很难直接测：体积不变时加热，压强一般升得极快（第 1 题），容器很难承受。用上面的定理，就换成了测得出的$\alpha$和$\kappa_T$。
 

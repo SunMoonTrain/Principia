@@ -110,7 +110,7 @@
     - |
       令$u=y-\lambda$，$H=u\sqrt{1+u'^2}$，和肥皂膜问题的被积函数一模一样，而且不含$x$，可以用贝尔特拉米恒等式（Beltrami identity）。
     - |
-      $u=c\cosh\frac{x-x_0}{c}$，由对称$x_0=0$，所以$y=\lambda+c\cosh\frac xc$。链长$\int_{-a}^a\cosh\frac xc\,\dd x=2c\sinh\frac ac=\ell$定出$c$，再由$y(a)=0$得$\lambda=-c\cosh\frac ac$。
+      $u=c\cosh\frac{x-x_0}{c}$，由对称$x_0=0$，所以$y=\lambda+c\cosh\frac xc$。链长${\int_{-a}^a\cosh\frac xc\,\dd x=2c\sinh\frac ac=\ell}$定出$c$，再由$y(a)=0$得$\lambda=-c\cosh\frac ac$。
   reference: |
     势能$J=\int y\sqrt{1+y'^2}\,\dd x$，约束$K=\int\sqrt{1+y'^2}\,\dd x=\ell$。$y$不是$K$的极值曲线（$\ell>2a$，曲线不是直线），由乘子法则，$y$满足$H=(y-\lambda)\sqrt{1+y'^2}$的方程。令$u=y-\lambda$，$u'=y'$，$H=u\sqrt{1+u'^2}$，正是肥皂膜问题的被积函数，它不含$x$。由贝尔特拉米恒等式，$\frac{u}{\sqrt{1+u'^2}}=c$，解得$u=c\cosh\frac{x-x_0}{c}$（常函数不是方程的解，见那一节）。
 

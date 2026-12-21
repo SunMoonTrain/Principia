@@ -19,7 +19,7 @@ status: reviewed
 
 ### 哈密顿-雅可比方程
 
-先看最简单的例子。自由质点$H=\frac{p^2}{2m}$，取$F_2$型的:term[生成函数]{id="physics.analytical-mechanics.generating-function"}$S(q,\alpha,t)=\alpha q-\frac{\alpha^2t}{2m}$，新动量记作$\alpha$。新的:term[哈密顿量]{id="physics.analytical-mechanics.hamiltonian"}是$K=H+\frac{\partial S}{\partial t}=\frac{1}{2m}\bigl(\frac{\partial S}{\partial q}\bigr)^2+\frac{\partial S}{\partial t}=\frac{\alpha^2}{2m}-\frac{\alpha^2}{2m}=0$。于是新坐标$\beta=\frac{\partial S}{\partial\alpha}=q-\frac{\alpha t}{m}$和新动量$\alpha$都不随时间变，倒过来就是$q=\beta+\frac{\alpha}{m}t$、$p=\frac{\partial S}{\partial q}=\alpha$：匀速直线运动，没有解任何微分方程。
+先看最简单的例子。自由质点$H=\frac{p^2}{2m}$，取$F_2$型的:term[生成函数]{id="physics.analytical-mechanics.generating-function"}$S(q,\alpha,t)=\alpha q-\frac{\alpha^2t}{2m}$，新动量记作$\alpha$。新的:term[哈密顿量]{id="physics.analytical-mechanics.hamiltonian"}是$K=H+\frac{\partial S}{\partial t}=\frac{1}{2m}\bigl(\frac{\partial S}{\partial q}\bigr)^2+\frac{\partial S}{\partial t}=\frac{\alpha^2}{2m}-\frac{\alpha^2}{2m}=0$。于是新坐标${\beta=\frac{\partial S}{\partial\alpha}=q-\frac{\alpha t}{m}}$和新动量$\alpha$都不随时间变，倒过来就是$q=\beta+\frac{\alpha}{m}t$、$p=\frac{\partial S}{\partial q}=\alpha$：匀速直线运动，没有解任何微分方程。
 
 一般地，取$F_2$型的生成函数$S(q,P,t)$，新的哈密顿量是$K=H\bigl(q,\frac{\partial S}{\partial q},t\bigr)+\frac{\partial S}{\partial t}$。要$K=0$，$S$就要满足下面的方程；那时$\dot Q_j=\dot P_j=0$，新变量都是常数，记$P_j=\alpha_j$、$Q_j=\beta_j$。
 
@@ -39,7 +39,7 @@ H\Bigl(q_1,\dots,q_n,\frac{\partial W}{\partial q_1},\dots,\frac{\partial W}{\pa
 $$
 
 ::anchor{id="def-characteristic-function"}
-这个方程含$n$个常数（其中一个是$E$）的解$W(q,\alpha)$叫作:term[哈密顿特征函数]{id="physics.analytical-mechanics.characteristic-function"}（Hamilton's characteristic function）。由$\beta_E=\frac{\partial S}{\partial E}=\frac{\partial W}{\partial E}-t$定出$q$怎样随时间变，由其余的$\beta_j=\frac{\partial W}{\partial\alpha_j}$定出轨道的形状。
+这个方程含$n$个常数（其中一个是$E$）的解$W(q,\alpha)$叫作:term[哈密顿特征函数]{id="physics.analytical-mechanics.characteristic-function"}（Hamilton's characteristic function）。由$\beta_E=\frac{\partial S}{\partial E}=\frac{\partial W}{\partial E}-t$定出$q$怎样随时间变，由其余的${\beta_j=\frac{\partial W}{\partial\alpha_j}}$定出轨道的形状。
 
 为什么这样定义：沿着运动$\dv{W}{t}=\sum_j\frac{\partial W}{\partial q_j}\dot q_j=\sum_jp_j\dot q_j$，$W=\int\sum_jp_j\,\dd q_j$只和走过的路径有关，和走得多快无关，所以只有$E$对应的那个常数管时间。边界情况：来回运动时$q$回到原处，$W$却多了$\oint p\,\dd q$，它是多值的；这个增量下一节要用（p8）。
 

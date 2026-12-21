@@ -51,7 +51,7 @@ status: reviewed
 ::anchor{id="thm-dipole-torque"}
 定理（匀强:term[电场]{id="physics.electromagnetism.electric-field"}中的:term[电偶极子]{id="physics.electromagnetism.electric-dipole"}）：电偶极子在匀强电场$\vb E$里，受的合力为零，受的力矩（torque）是$\boldsymbol\tau=\vb p\times\vb E$，:term[电势能]{id="physics.electromagnetism.potential-energy"}（electric potential energy）是$U=-\vb p\cdot\vb E$。
 
-证明思路：两个:term[电荷]{id="physics.electromagnetism.electric-charge"}受的力$\pm q\vb E$等大反向，合力为零。对中心取力矩，$\boldsymbol\tau=\frac{\vb d}{2}\times q\vb E+\Bigl(-\frac{\vb d}{2}\Bigr)\times(-q\vb E)=q\vb d\times\vb E=\vb p\times\vb E$（见[力矩与角动量](lesson:physics.newtonian-mechanics.angular-momentum)）。匀强电场里:term[电势]{id="physics.electromagnetism.electric-potential"}是坐标的一次函数，$U=q\varphi(\vb r_+)-q\varphi(\vb r_-)=q\vb d\cdot\nabla\varphi=-\vb p\cdot\vb E$。
+证明思路：两个:term[电荷]{id="physics.electromagnetism.electric-charge"}受的力$\pm q\vb E$等大反向，合力为零。对中心取力矩，${\boldsymbol\tau=\frac{\vb d}{2}\times q\vb E+\Bigl(-\frac{\vb d}{2}\Bigr)\times(-q\vb E)=q\vb d\times\vb E=\vb p\times\vb E}$（见[力矩与角动量](lesson:physics.newtonian-mechanics.angular-momentum)）。匀强电场里:term[电势]{id="physics.electromagnetism.electric-potential"}是坐标的一次函数，$U=q\varphi(\vb r_+)-q\varphi(\vb r_-)=q\vb d\cdot\nabla\varphi=-\vb p\cdot\vb E$。
 
 力矩总是把$\vb p$转向$\vb E$的方向：两者同向时电势能$-pE$最小，是稳定的平衡；反向时电势能$+pE$最大，平衡不稳定。把$\vb p$从和$\vb E$夹角$\theta_1$转到$\theta_2$，电场的力矩做的功是$-\Delta U=pE(\cos\theta_2-\cos\theta_1)$。
 

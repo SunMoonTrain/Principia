@@ -43,7 +43,7 @@ $$
 
 ### 线性近似
 
-把差商的:term[极限]{id="math.analysis.function-limit"}换一种写法。令$r(h)=f(a+h)-f(a)-f'(a)h$，它是用一次函数$f(a)+f'(a)h$代替$f(a+h)$时的误差。:term[可导]{id="math.analysis.differentiable-function"}的定义说的正是$\frac{r(h)}{h}\to0$：误差不只是趋于$0$，而且比$h$趋于$0$得还快。
+把差商的:term[极限]{id="math.analysis.function-limit"}换一种写法。令$r(h)=f(a+h)-f(a)-f'(a)h$，它是用一次函数${f(a)+f'(a)h}$代替$f(a+h)$时的误差。:term[可导]{id="math.analysis.differentiable-function"}的定义说的正是$\frac{r(h)}{h}\to0$：误差不只是趋于$0$，而且比$h$趋于$0$得还快。
 
 ::anchor{id="thm-linear-approximation"}
 **定理 2**　$f$在$a$处可导，当且仅当有常数$A$和定义在$0$附近的函数$r(h)$，使$f(a+h)=f(a)+Ah+r(h)$，并且$\lim_{h\to0}\frac{r(h)}{h}=0$。这时$A=f'(a)$。$f(a)+Ah$叫作$f$在$a$处的:term[线性近似]{id="math.analysis.linear-approximation"}（linear approximation）。
@@ -62,7 +62,7 @@ $$
 **证明**：若$f$在$a$处可导，令$x\ne a$时$\varphi(x)=\frac{f(x)-f(a)}{x-a}$，$\varphi(a)=f'(a)$。等式对$x\ne a$成立，$x=a$时两边都是$0$；而$\lim_{x\to a}\varphi(x)=f'(a)=\varphi(a)$，这正是$\varphi$在$a$处连续。反过来，若有这样的$\varphi$，则$x\ne a$时$\frac{f(x)-f(a)}{x-a}=\varphi(x)$，由$\varphi$在$a$处连续，$x\to a$时它趋于$\varphi(a)$，所以$f'(a)=\varphi(a)$。
 :::
 
-$\varphi(x)$是从$(a,f(a))$到$(x,f(x))$的割线的斜率。定理 3 说：可导，就是这个斜率函数能在$a$处补上一个值，补完以后连续，补上的值就是$f'(a)$。$|x|$在$0$处的斜率函数在$x>0$时是$1$、$x<0$时是$-1$，在$0$处补什么值都不连续。
+$\varphi(x)$是从$(a,f(a))$到$(x,f(x))$的割线的斜率。定理 3 说：可导，就是这个斜率函数能在$a$处补上一个值，补完以后连续，补上的值就是$f'(a)$。$|x|$在$0$处的斜率函数在$x>0$时是$1$、${x<0}$时是$-1$，在$0$处补什么值都不连续。
 
 ### 链式法则
 

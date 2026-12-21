@@ -24,7 +24,7 @@ status: reviewed
 ::anchor{id="def-conductor"}
 内部有大量能自由移动的:term[电荷]{id="physics.electromagnetism.electric-charge"}的物体，叫作:term[导体]{id="physics.electromagnetism.conductor"}（conductor），例如金属、电解质溶液（electrolyte solution）；电荷几乎不能移动的物体，叫作:term[绝缘体]{id="physics.electromagnetism.insulator"}（insulator），例如玻璃、橡胶、干燥的空气。
 
-为什么这样定义：静电学（electrostatics）里关心的是电荷能不能移动。导体里的电荷会在电场的作用下重新分布，直到电场不再推动它们；绝缘体上的电荷放在哪里就留在哪里。边界情况：半导体（semiconductor）的导电能力介于两者之间；空气平时是绝缘体，电场超过约$3\times10^6\,\mathrm{V/m}$时会被击穿而导电。
+为什么这样定义：静电学（electrostatics）里关心的是电荷能不能移动。导体里的电荷会在电场的作用下重新分布，直到电场不再推动它们；绝缘体上的电荷放在哪里就留在哪里。边界情况：半导体（semiconductor）的导电能力介于两者之间；空气平时是绝缘体，电场超过约${3\times10^6\,\mathrm{V/m}}$时会被击穿而导电。
 
 ::anchor{id="def-electrostatic-equilibrium"}
 导体里的电荷不再宏观地移动的状态，叫作:term[静电平衡]{id="physics.electromagnetism.electrostatic-equilibrium"}（electrostatic equilibrium）。

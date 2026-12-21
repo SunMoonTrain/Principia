@@ -57,7 +57,7 @@ $$
 :::proof
 **证明**：先设$\lim_{x\to a}f(x)=L$，$x_n\to a$，并且$0<|x_n-a|<\rho$。任给$\varepsilon>0$，有$\delta>0$使$0<|x-a|<\delta$时$|f(x)-L|<\varepsilon$。由$x_n\to a$，有$N$使$n>N$时$|x_n-a|<\delta$，又$x_n\ne a$，所以$|f(x_n)-L|<\varepsilon$。这说明$f(x_n)\to L$。
 
-反过来用反证法。假设$f(x)$不趋于$L$，按否定形式，有$\varepsilon_0>0$，对每个$\delta$都有使$|f(x)-L|\ge\varepsilon_0$的$x$满足$0<|x-a|<\delta$。依次取$\delta=\min\bigl\{\rho,\frac1n\bigr\}$，得到$x_n$满足$0<|x_n-a|<\frac1n$和$|f(x_n)-L|\ge\varepsilon_0$。于是$x_n\to a$、$x_n\ne a$，$f(x_n)$却不:term[收敛]{id="math.analysis.convergent-sequence"}（convergent sequence）于$L$，和条件矛盾。
+反过来用反证法。假设$f(x)$不趋于$L$，按否定形式，有$\varepsilon_0>0$，对每个$\delta$都有使${|f(x)-L|\ge\varepsilon_0}$的$x$满足$0<|x-a|<\delta$。依次取$\delta=\min\bigl\{\rho,\frac1n\bigr\}$，得到$x_n$满足${0<|x_n-a|<\frac1n}$和$|f(x_n)-L|\ge\varepsilon_0$。于是$x_n\to a$、$x_n\ne a$，$f(x_n)$却不:term[收敛]{id="math.analysis.convergent-sequence"}（convergent sequence）于$L$，和条件矛盾。
 :::
 
 为什么它有用：它把函数的:term[极限]{id="math.analysis.function-limit"}化成了数列的:term[极限]{id="math.analysis.sequence-limit"}。数列极限的定理因此能整个搬过来：唯一性、:term[极限的四则运算法则]{id="math.analysis.algebraic-limit-theorem"}（algebraic limit theorem）、:term[夹逼定理]{id="math.analysis.squeeze-theorem"}（squeeze theorem）对函数极限都成立。比如$f(x)\to A$、$g(x)\to B$时，对每个这样的$\{x_n\}$都有$f(x_n)+g(x_n)\to A+B$，由海涅定理，$f(x)+g(x)\to A+B$。

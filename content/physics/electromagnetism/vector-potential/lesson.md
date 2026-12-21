@@ -27,7 +27,7 @@ status: reviewed
 为什么这样定义：用$\vb A$表示磁场，$\divg\vb B=\divg(\curl\vb A)=0$自动成立，剩下的方程只有$\curl\vb B=\mu_0\vb J$。它和:term[电势]{id="physics.electromagnetism.electric-potential"}一样，是一个「势」，只是不再是标量：磁场绕着:term[电流]{id="physics.electromagnetism.electric-current"}（electric current）转，不能写成一个函数的梯度。边界情况：磁矢势有三个分量，并不比磁场本身省事；它的用处在于积分公式简单（下面的定理），以及在带电粒子的:term[拉格朗日量]{id="physics.analytical-mechanics.lagrangian"}（Lagrangian）、量子力学和电磁辐射里直接出场。
 
 ::anchor{id="thm-vector-potential-integral"}
-定理（磁矢势的积分公式）：:term[恒定电流]{id="physics.electromagnetism.steady-current"}（steady current）的磁场可以取$\vb A(\vb r)=\frac{\mu_0}{4\pi}\int\frac{\vb J(\vb r')}{|\vb r-\vb r'|}\dd V'$作磁矢势，细导线的电流$I$则是$\frac{\mu_0}{4\pi}\oint\frac{I\,\dd\vb l'}{|\vb r-\vb r'|}$；这样取的$\vb A$还满足$\divg\vb A=0$。
+定理（磁矢势的积分公式）：:term[恒定电流]{id="physics.electromagnetism.steady-current"}（steady current）的磁场可以取${\vb A(\vb r)=\frac{\mu_0}{4\pi}\int\frac{\vb J(\vb r')}{|\vb r-\vb r'|}\dd V'}$作磁矢势，细导线的电流$I$则是$\frac{\mu_0}{4\pi}\oint\frac{I\,\dd\vb l'}{|\vb r-\vb r'|}$；这样取的$\vb A$还满足$\divg\vb A=0$。
 
 证明思路：对场点$\vb r$求梯度，$\nabla\frac{1}{|\vb r-\vb r'|}=-\frac{\vb r-\vb r'}{|\vb r-\vb r'|^3}$。$\vb J(\vb r')$和$\vb r$无关，由[向量微分恒等式](lesson:math.vector-calculus.vector-identities)，$\curl\frac{\vb J(\vb r')}{|\vb r-\vb r'|}=\nabla\frac{1}{|\vb r-\vb r'|}\times\vb J(\vb r')=\frac{\vb J(\vb r')\times(\vb r-\vb r')}{|\vb r-\vb r'|^3}$。场点在电流外面时被积函数光滑，旋度和下面的散度都可以移进积分号（[积分号下求导](lesson:math.analysis.parameter-integrals#thm-leibniz-rule)）；在电流里面时被积函数有奇点，但奇点可积，结论仍然成立，这里不证。把旋度移进积分号、对$\vb r'$积分，右边正是[毕奥-萨伐尔定律](lesson:physics.electromagnetism.biot-savart#def-biot-savart)（Biot–Savart law）给出的$\vb B$。
 

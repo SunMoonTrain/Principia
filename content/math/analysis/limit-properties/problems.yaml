@@ -124,9 +124,9 @@
     - |
       $a>b$时取$\varepsilon=\frac{a-b}{2}$，从某一项起$a_n>\frac{a+b}{2}>b_n$，于是$\max\{a_n,b_n\}=a_n$。$a=b$时用不等式$|\max\{x,y\}-c|\le\max\{|x-c|,|y-c|\}$。
     - |
-      设$a>b$（$a<b$时把两个数列对调）。取$\varepsilon_0=\frac{a-b}{2}$，有$N_1$、$N_2$，使$n>N_1$时$a_n>a-\varepsilon_0=\frac{a+b}{2}$，$n>N_2$时$b_n<b+\varepsilon_0=\frac{a+b}{2}$。所以$n>\max\{N_1,N_2\}$时$a_n>b_n$，$\max\{a_n,b_n\}=a_n$。任给$\varepsilon>0$，有$N_3$使$n>N_3$时$|a_n-a|<\varepsilon$；于是$n>\max\{N_1,N_2,N_3\}$时$|\max\{a_n,b_n\}-a|=|a_n-a|<\varepsilon$。
+      设$a>b$（$a<b$时把两个数列对调）。取$\varepsilon_0=\frac{a-b}{2}$，有$N_1$、$N_2$，使$n>N_1$时$a_n>a-\varepsilon_0=\frac{a+b}{2}$，$n>N_2$时$b_n<b+\varepsilon_0=\frac{a+b}{2}$。所以$n>\max\{N_1,N_2\}$时$a_n>b_n$，$\max\{a_n,b_n\}=a_n$。任给$\varepsilon>0$，有$N_3$使$n>N_3$时${|a_n-a|<\varepsilon}$；于是$n>\max\{N_1,N_2,N_3\}$时$|\max\{a_n,b_n\}-a|=|a_n-a|<\varepsilon$。
 
-      设$a=b$。对任意实数$x,y,c$，$\max\{x,y\}$等于$x$或$y$，所以$|\max\{x,y\}-c|\le\max\{|x-c|,|y-c|\}$。任给$\varepsilon>0$，有$N$使$n>N$时$|a_n-a|<\varepsilon$且$|b_n-a|<\varepsilon$，于是$|\max\{a_n,b_n\}-a|<\varepsilon$。
+      设$a=b$。对任意实数$x,y,c$，$\max\{x,y\}$等于$x$或$y$，所以$|\max\{x,y\}-c|\le\max\{|x-c|,|y-c|\}$。任给$\varepsilon>0$，有$N$使$n>N$时${|a_n-a|<\varepsilon}$且$|b_n-a|<\varepsilon$，于是$|\max\{a_n,b_n\}-a|<\varepsilon$。
 
       两种情况都得到$\max\{a_n,b_n\}\to\max\{a,b\}$。
   reference: |

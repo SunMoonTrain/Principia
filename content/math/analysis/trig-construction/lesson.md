@@ -21,7 +21,9 @@ status: reviewed
 
 微积分里，$\sin x$和$\cos x$的泰勒级数（Taylor series）是
 
-$$\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots,\qquad\cos x=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\cdots.$$
+$$
+\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots,\qquad\cos x=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\cdots.
+$$
 
 和上一节一样，这两个:term[级数]{id="math.analysis.series"}（series）也能从导数关系找出来。设:term[幂级数]{id="math.analysis.power-series"}$s$、$c$满足$s'=c$、$c'=-s$、$s(0)=0$、$c(0)=1$，则$s''=-s$，比较系数得$(n+2)(n+1)a_{n+2}=-a_n$；再由$a_0=0$、$a_1=1$，就得到上面$\sin x$的系数，$\cos x$同理。
 
@@ -38,7 +40,9 @@ $$\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots,\qquad\cos x=1-\frac{x^2}{2!}+\f
 :::proof
 **证明**：收敛半径是$+\infty$，由[幂级数的收敛理论](lesson:math.analysis.power-series-theory#thm-termwise)的定理 3，可以逐项求导：
 
-$$\sin'x=\sum_{n=0}^\infty\frac{(-1)^n(2n+1)x^{2n}}{(2n+1)!}=\cos x,\qquad\cos'x=\sum_{n=1}^\infty\frac{(-1)^n(2n)x^{2n-1}}{(2n)!}=-\sin x.$$
+$$
+\sin'x=\sum_{n=0}^\infty\frac{(-1)^n(2n+1)x^{2n}}{(2n+1)!}=\cos x,\qquad\cos'x=\sum_{n=1}^\infty\frac{(-1)^n(2n)x^{2n-1}}{(2n)!}=-\sin x.
+$$
 
 第二式里令$n=m+1$，$\frac{(-1)^{m+1}x^{2m+1}}{(2m+1)!}$正是$-\sin x$的项。代入$x=0$得初值；$\sin$的级数只含奇次项，$\cos$的只含偶次项，所以前者是奇函数（odd function），后者是偶函数（even function）。
 :::

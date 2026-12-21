@@ -51,7 +51,7 @@ status: reviewed
 
 证明思路：（1）偏振片只放过沿$\vb u=(\cos\theta,\sin\theta)$的分量，射出的是$(u_x\tilde E_x+u_y\tilde E_y)\vb u$，展开就是$P(\theta)\vb J$；$\theta=0$时只剩$\tilde E_x$。（2）波片让沿:term[慢轴]{id="physics.optics.slow-axis"}（slow axis）的分量多落后$\delta$，即$\tilde E_y$乘$e^{-i\delta}$。（3）先用$R(-\theta)$把$\vb J$换成元件自己的坐标里的分量，在那里乘$M$，再用$R(\theta)$换回来。（4）每过一个元件就左乘一个矩阵，后过的乘在左边。
 
-矩阵乘法（matrix multiplication）一般不能交换，元件的先后顺序不能随便调换。满足$M\vb J=\lambda\vb J$的$\vb J$是$M$的特征向量（eigenvector，见[特征值与特征向量](lesson:math.linear-algebra.eigenvalues)），这样的偏振态通过元件后只乘一个复数，偏振态不变：波片$W$的特征向量是沿快轴和沿慢轴的线偏振，特征值（eigenvalue）是$1$和$e^{-i\delta}$，所以这两个方向的线偏振光通过波片后还是原样；偏振片$P(0)$的特征值是$1$和$0$，沿透振方向的光全部透过，垂直的全被挡住。
+矩阵乘法（matrix multiplication）一般不能交换，元件的先后顺序不能随便调换。满足${M\vb J=\lambda\vb J}$的$\vb J$是$M$的特征向量（eigenvector，见[特征值与特征向量](lesson:math.linear-algebra.eigenvalues)），这样的偏振态通过元件后只乘一个复数，偏振态不变：波片$W$的特征向量是沿快轴和沿慢轴的线偏振，特征值（eigenvalue）是$1$和$e^{-i\delta}$，所以这两个方向的线偏振光通过波片后还是原样；偏振片$P(0)$的特征值是$1$和$0$，沿透振方向的光全部透过，垂直的全被挡住。
 
 ## 几何图像
 

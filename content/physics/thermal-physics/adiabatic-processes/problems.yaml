@@ -118,9 +118,9 @@
     - |
       （1）由$pV^\alpha$不变和$pV=nRT$，$TV^{\alpha-1}=\frac{pV^\alpha}{nR}$不变，取对数再求微分，$\frac{\dd T}T=-(\alpha-1)\frac{\dd V}V$。所以$p\,\dd V=nRT\frac{\dd V}V=-\frac{nR}{\alpha-1}\dd T$，$\delta Q=nC_{V,\mathrm m}\dd T+p\,\dd V=n\Bigl(C_{V,\mathrm m}-\frac R{\alpha-1}\Bigr)\dd T$，摩尔热容$C_{\mathrm m}=C_{V,\mathrm m}-\frac R{\alpha-1}$。由迈耶公式，$C_{V,\mathrm m}=\frac R{\gamma-1}$，通分得$C_{\mathrm m}=\frac{(\alpha-\gamma)R}{(\gamma-1)(\alpha-1)}$。
 
-      （2）$\alpha=0$时$p$不变，$C_{\mathrm m}=\frac{\gamma R}{\gamma-1}=\gamma C_{V,\mathrm m}=C_{p,\mathrm m}$，正是等压过程的摩尔热容；$\alpha=\gamma$时$C_{\mathrm m}=0$，正是准静态的绝热过程，不吸热，温度照样变。$\alpha\to1$时多方过程趋于等温过程，$\frac R{\alpha-1}$的绝对值趋于无穷，$|C_{\mathrm m}|\to\infty$：吸了一定的热，温度几乎不变，和等温过程的热容「无穷大」（[热容与焓](lesson:physics.thermal-physics.heat-capacity)第 7 题）对得上。
+      （2）$\alpha=0$时$p$不变，$C_{\mathrm m}=\frac{\gamma R}{\gamma-1}=\gamma C_{V,\mathrm m}=C_{p,\mathrm m}$，正是等压过程的摩尔热容；${\alpha=\gamma}$时$C_{\mathrm m}=0$，正是准静态的绝热过程，不吸热，温度照样变。$\alpha\to1$时多方过程趋于等温过程，$\frac R{\alpha-1}$的绝对值趋于无穷，$|C_{\mathrm m}|\to\infty$：吸了一定的热，温度几乎不变，和等温过程的热容「无穷大」（[热容与焓](lesson:physics.thermal-physics.heat-capacity)第 7 题）对得上。
 
-      （3）$\dd T=-(\alpha-1)T\frac{\dd V}V$，膨胀时$\dd V>0$，所以$\alpha<1$时温度升高，$\alpha>1$时温度降低。$\delta Q=nC_{\mathrm m}\dd T=\frac{(\gamma-\alpha)nRT}{\gamma-1}\cdot\frac{\dd V}V$，膨胀时$\alpha<\gamma$就吸热，$\alpha>\gamma$就放热。$1<\alpha<\gamma$时气体一边吸热一边降温，$\frac{\delta Q}{n\,\dd T}$是负的：对外做的功$p\,\dd V$比吸的热还多，差额由内能的减少补上。
+      （3）$\dd T=-(\alpha-1)T\frac{\dd V}V$，膨胀时$\dd V>0$，所以$\alpha<1$时温度升高，$\alpha>1$时温度降低。$\delta Q=nC_{\mathrm m}\dd T=\frac{(\gamma-\alpha)nRT}{\gamma-1}\cdot\frac{\dd V}V$，膨胀时$\alpha<\gamma$就吸热，$\alpha>\gamma$就放热。${1<\alpha<\gamma}$时气体一边吸热一边降温，$\frac{\delta Q}{n\,\dd T}$是负的：对外做的功$p\,\dd V$比吸的热还多，差额由内能的减少补上。
 
       在$p$-$V$图上从同一状态$(V_0,p_0)$出发向膨胀方向走，多方过程的曲线$p=p_0\bigl(\frac{V_0}V\bigr)^\alpha$在$\alpha<\gamma$时位于绝热线上方，在$\alpha>\gamma$时位于下方。所以膨胀时走在绝热线上方的吸热，走在下方的放热，绝热线正好是两者的分界。
   reference: |

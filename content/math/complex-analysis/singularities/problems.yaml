@@ -60,7 +60,7 @@
     - |
       $\frac2{z^2}$正好消掉了$0$处的主部；再用全纯函数的幂级数展开一节判断收敛半径的定理。
   solution: |
-    令$h(z)=\frac{2(1-\cos z)}{z^2}=1-\frac{z^2}{12}+\frac{z^4}{360}-\cdots$，$h(0)=1$，它是只含偶次幂的整函数。$1-\cos z=2\sin^2\frac z2$只在$z=2k\pi$处为$0$，所以$h$在$|z|<2\pi$里不为$0$，$\frac1h$在那里全纯，$\frac1h=1+c_1z+c_2z^2+\cdots$，其中$c_1=-\frac{h'(0)}{h(0)^2}=0$，再求一次导数得$c_2=\frac1{12}$。于是$0<|z|<2\pi$里$f(z)=\frac2{z^2}\Bigl(\frac1{h(z)}-1\Bigr)=2c_2+2c_3z+\cdots$，主部为$0$，补上值$\frac16$以后$f$在$|z|<2\pi$上全纯。
+    令$h(z)=\frac{2(1-\cos z)}{z^2}=1-\frac{z^2}{12}+\frac{z^4}{360}-\cdots$，$h(0)=1$，它是只含偶次幂的整函数。${1-\cos z=2\sin^2\frac z2}$只在$z=2k\pi$处为$0$，所以$h$在$|z|<2\pi$里不为$0$，$\frac1h$在那里全纯，$\frac1h=1+c_1z+c_2z^2+\cdots$，其中$c_1=-\frac{h'(0)}{h(0)^2}=0$，再求一次导数得$c_2=\frac1{12}$。于是$0<|z|<2\pi$里$f(z)=\frac2{z^2}\Bigl(\frac1{h(z)}-1\Bigr)=2c_2+2c_3z+\cdots$，主部为$0$，补上值$\frac16$以后$f$在$|z|<2\pi$上全纯。
 
     $z\to2\pi$时$1-\cos z\to0$，$\bigl|\frac1{1-\cos z}\bigr|\to+\infty$，而$\frac2{z^2}$有界，所以$|f(z)|\to+\infty$。由[收敛半径的定理](lesson:math.complex-analysis.power-series#thm-radius-nearest)，收敛半径是$2\pi$。
 

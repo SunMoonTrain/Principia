@@ -80,7 +80,7 @@
     - |
       (2) 取$c$为$h$在$[a,b]$上的平均值，$\eta(x)=\int_a^x\bigl(h(t)-c\bigr)\dd t$，算$\int_a^b(h-c)^2\,\dd x$。(3) 把$\int_a^bF_y\eta\,\dd x$分部积分，变成$\eta'$的积分。
     - |
-      (1) 在$[x_0-r,x_0+r]$内$\eta$是多项式；在两个端点处$\eta=0$，而且是二重零点（double root），所以从里面算的导数也是$0$，和外面一致，$\eta$有连续导数。$\eta\ge0$，在$(x_0-r,x_0+r)$内为正，$g$在那里为正，所以$\int_a^bg\eta\,\dd x>0$，矛盾。$g(x_0)<0$时对$-g$用同样的论证。于是$g$在$(a,b)$内为零，由连续性$g(a)=g(b)=0$。
+      (1) 在$[x_0-r,x_0+r]$内$\eta$是多项式；在两个端点处$\eta=0$，而且是二重零点（double root），所以从里面算的导数也是$0$，和外面一致，$\eta$有连续导数。$\eta\ge0$，在${(x_0-r,x_0+r)}$内为正，$g$在那里为正，所以$\int_a^bg\eta\,\dd x>0$，矛盾。$g(x_0)<0$时对$-g$用同样的论证。于是$g$在$(a,b)$内为零，由连续性$g(a)=g(b)=0$。
 
       (2) 上面的$\eta$两端为零、导数连续，$\int_a^b(h-c)^2\,\dd x=\int_a^b(h-c)\eta'\,\dd x=\int_a^bh\eta'\,\dd x-c\bigl(\eta(b)-\eta(a)\bigr)=0$，所以$h\equiv c$。
 

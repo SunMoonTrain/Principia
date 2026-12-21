@@ -65,7 +65,7 @@ status: reviewed
 ::anchor{id="thm-crossed-fields"}
 定理（互相垂直的:term[电场]{id="physics.electromagnetism.electric-field"}和:term[磁场]{id="physics.electromagnetism.magnetic-field"}里的运动）：匀强电场$\vb E$和匀强磁场$\vb B$互相垂直，$E\ll cB$。带电粒子在垂直于$\vb B$的平面里的运动，是一个匀速圆周运动，加上整体以速度$\vb u=\frac{\vb E\times\vb B}{B^2}$的匀速平移；$\vb u$和粒子的:term[电荷]{id="physics.electromagnetism.electric-charge"}、质量都无关。
 
-证明思路：换到以$\vb u$匀速运动的参考系里，粒子的速度变成$\vb v'=\vb v-\vb u$，加速度不变（见[参考系与相对运动](lesson:physics.newtonian-mechanics.relative-motion)）。:term[洛伦兹力]{id="physics.electromagnetism.lorentz-force"}$q(\vb E+\vb v\times\vb B)=q(\vb E+\vb u\times\vb B)+q\vb v'\times\vb B$，而$\vb u\times\vb B=\frac{(\vb E\times\vb B)\times\vb B}{B^2}=-\vb E$（取$\vb E=E\uv y$、$\vb B=B\uv z$核对：$(\vb E\times\vb B)\times\vb B=EB\uv x\times B\uv z=-B^2E\uv y$），第一项为零。所以在新的参考系里粒子只受磁力，做匀速圆周运动；回到原来的参考系，再加上平移$\vb u$。条件$E\ll cB$保证$u\ll c$，伽利略变换（Galilean transformation）适用。
+证明思路：换到以$\vb u$匀速运动的参考系里，粒子的速度变成$\vb v'=\vb v-\vb u$，加速度不变（见[参考系与相对运动](lesson:physics.newtonian-mechanics.relative-motion)）。:term[洛伦兹力]{id="physics.electromagnetism.lorentz-force"}$q(\vb E+\vb v\times\vb B)=q(\vb E+\vb u\times\vb B)+q\vb v'\times\vb B$，而${\vb u\times\vb B=\frac{(\vb E\times\vb B)\times\vb B}{B^2}=-\vb E}$（取$\vb E=E\uv y$、$\vb B=B\uv z$核对：$(\vb E\times\vb B)\times\vb B=EB\uv x\times B\uv z=-B^2E\uv y$），第一项为零。所以在新的参考系里粒子只受磁力，做匀速圆周运动；回到原来的参考系，再加上平移$\vb u$。条件$E\ll cB$保证$u\ll c$，伽利略变换（Galilean transformation）适用。
 
 ::anchor{id="def-velocity-selector"}
 速度恰好是$\vb u$的粒子，$\vb v'=0$，电力和磁力抵消，沿直线匀速穿过：这就是速度选择器（velocity selector），它只放过速率为$\frac EB$的粒子，和粒子的电荷、质量都无关。汤姆孙在 1897 年测荷质比时，就是先调到这种平衡，求出阴极射线粒子的速度。

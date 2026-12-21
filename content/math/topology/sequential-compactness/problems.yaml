@@ -144,7 +144,9 @@
 
       由勒贝格数引理，它有勒贝格数$\delta$。设${d_X(x,y)<\delta}$，则${y\in B(x,\delta)}$。$B(x,\delta)$含于某个$V_z$，两点就都在$V_z$里。由三角不等式，
 
-      $$d_Y(f(x),f(y))\le d_Y(f(x),f(z))+d_Y(f(z),f(y))<\varepsilon .$$
+      $$
+      d_Y(f(x),f(y))\le d_Y(f(x),f(z))+d_Y(f(z),f(y))<\varepsilon .
+      $$
 
       $\delta$只跟$\varepsilon$有关，所以$f$一致连续。
 
@@ -174,13 +176,17 @@
     - |
       （1）由不等式，${d(f(x),f(y))\le d(x,y)}$总成立，所以$f$:term[连续]{id="math.topology.continuous-map"}，取${\delta=\varepsilon}$就行。由三角不等式，
 
-      $$|g(x)-g(y)|\le d(x,y)+d(f(x),f(y))\le2d(x,y),$$
+      $$
+      |g(x)-g(y)|\le d(x,y)+d(f(x),f(y))\le2d(x,y),
+      $$
 
       $g$也连续。由[紧致性](lesson:math.topology.compactness#thm-extreme-value)的最值定理（extreme value theorem），$g$在非空紧致的$X$上取到最小值，设在$a$处。
 
       假如${f(a)\ne a}$，由题设的不等式，
 
-      $$g(f(a))=d(f(a),f(f(a)))<d(a,f(a))=g(a),$$
+      $$
+      g(f(a))=d(f(a),f(f(a)))<d(a,f(a))=g(a),
+      $$
 
       和$g(a)$最小矛盾。所以${f(a)=a}$。假如还有不动点${b\ne a}$，则${d(a,b)=d(f(a),f(b))<d(a,b)}$，矛盾。所以不动点恰有一个，记作$x^*$。
 

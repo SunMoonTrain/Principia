@@ -30,7 +30,7 @@ $$
 ::anchor{id="def-second-variation"}
 $\delta^2J[y;\eta]=\Phi''(0)$，即上面的积分，叫作$J$在$y$处沿$\eta$的:term[第二变分]{id="math.calculus-of-variations.second-variation"}（second variation）。
 
-为什么这样定义：它是一元函数二阶导数的对应物。$y$是极值曲线、又是局部极小时，$\Phi$在$\varepsilon=0$处取局部极小，$\Phi'(0)=0$，所以$\Phi''(0)\ge0$：对所有$\eta$都有$\delta^2J\ge0$，这是极小的必要条件；极大时反过来，$\delta^2J\le0$。边界情况：第二变分可以对所有$\eta$都为零，这时什么也判断不了。$J[y]=\int_0^1y'^3\,\dd x$、$y(0)=y(1)=0$时，$y=0$处$F_{y'y'}=6y'=0$，$\delta^2J\equiv0$，而$J[\varepsilon\eta]=\varepsilon^3\int_0^1\eta'^3\,\dd x$随$\varepsilon$变号，所以既不是极小也不是极大。
+为什么这样定义：它是一元函数二阶导数的对应物。$y$是极值曲线、又是局部极小时，$\Phi$在${\varepsilon=0}$处取局部极小，$\Phi'(0)=0$，所以$\Phi''(0)\ge0$：对所有$\eta$都有$\delta^2J\ge0$，这是极小的必要条件；极大时反过来，$\delta^2J\le0$。边界情况：第二变分可以对所有$\eta$都为零，这时什么也判断不了。$J[y]=\int_0^1y'^3\,\dd x$、$y(0)=y(1)=0$时，$y=0$处$F_{y'y'}=6y'=0$，$\delta^2J\equiv0$，而${J[\varepsilon\eta]=\varepsilon^3\int_0^1\eta'^3\,\dd x}$随$\varepsilon$变号，所以既不是极小也不是极大。
 
 中间一项可以分部积分：$2\eta\eta'=(\eta^2)'$，$\eta$两端为零，$\int_a^b2F_{yy'}\eta\eta'\,\dd x=-\int_a^b\Bigl(\dv{}{x}F_{yy'}\Bigr)\eta^2\,\dd x$。于是
 

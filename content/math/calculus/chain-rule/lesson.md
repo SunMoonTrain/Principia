@@ -22,7 +22,7 @@ $(x^2+1)^{10}$展开有$11$项，逐项求导很费事；$\sqrt{1+x^2}$干脆没
 先看一个能展开的例子。$y=(3x+1)^2=9x^2+6x+1$，$y'=18x+6=2(3x+1)\cdot3$：外层$y=u^2$对$u$的:term[导数]{id="math.calculus.derivative"}是$2u$，里层$u=3x+1$对$x$的导数是$3$，复合函数（composite function）的导数正好是两者的乘积。这不是巧合：$x$变一点，$u$的变化是它的$3$倍；$u$变一点，$y$的变化是它的$2u$倍；所以$y$的变化大约是$x$的变化的$2u\cdot3$倍。
 
 ::anchor{id="thm-chain-rule"}
-**:term[链式法则]{id="math.calculus.chain-rule"}（chain rule）**　设$u=g(x)$在$x$处:term[可导]{id="math.calculus.differentiable"}（differentiable），$y=f(u)$在$u=g(x)$处可导，则复合函数$y=f(g(x))$在$x$处可导，并且$\bigl(f(g(x))\bigr)'=f'(g(x))\,g'(x)$，也写成$\dv yx=\dv yu\cdot\dv ux$。
+**:term[链式法则]{id="math.calculus.chain-rule"}（chain rule）**　设${u=g(x)}$在$x$处:term[可导]{id="math.calculus.differentiable"}（differentiable），$y=f(u)$在${u=g(x)}$处可导，则复合函数$y=f(g(x))$在$x$处可导，并且$\bigl(f(g(x))\bigr)'=f'(g(x))\,g'(x)$，也写成$\dv yx=\dv yu\cdot\dv ux$。
 
 道理：$x$的增量（increment）是$\Delta x$时，$u$的增量是$\Delta u=g(x+\Delta x)-g(x)$，$y$的增量是$\Delta y=f(u+\Delta u)-f(u)$。假定$\Delta x$足够小时$\Delta u\ne0$，就可以把:term[差商]{id="math.calculus.difference-quotient"}（difference quotient）拆成两个差商相乘：$\frac{\Delta y}{\Delta x}=\frac{\Delta y}{\Delta u}\cdot\frac{\Delta u}{\Delta x}$。$\Delta x\to0$时，$g$可导所以:term[连续]{id="math.calculus.continuous"}（continuous），$\Delta u\to0$，由[连续与间断](lesson:math.calculus.continuity)里换元的定理，第一个因子趋于$f'(u)$；第二个因子趋于$g'(x)$，乘起来就是结论。
 

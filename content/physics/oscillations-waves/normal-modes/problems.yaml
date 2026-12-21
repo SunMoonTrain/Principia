@@ -80,7 +80,7 @@
     - |
       $y_1$匀速运动；$y_2$做角频率$\omega=\sqrt{\frac{2\kappa}m}=20\,\mathrm{rad/s}$的简谐运动，$y_2(0)=0$，$\dot y_2(0)=0.50\,\mathrm{m/s}$，振幅$\frac{0.50}{20}=0.025\,\mathrm m$。最大压缩量$2\times0.025\,\mathrm m=5.0\,\mathrm{cm}$。
   solution: |
-    $K$的特征值是$0$（特征向量$(1,1)$）和$2\kappa$（特征向量$(1,-1)$）。$y_1=\frac{x_1+x_2}2$满足$\ddot y_1=0$，两个物块一起以$0.50\,\mathrm{m/s}$匀速前进，这个「模」不振动；$y_2=\frac{x_1-x_2}2$以$\omega=\sqrt{\frac{2\kappa}m}=20\,\mathrm{rad/s}$振动，$\dot y_2(0)=0.50\,\mathrm{m/s}$，振幅$0.025\,\mathrm m$。压缩量$x_1-x_2=2y_2$，最大$5.0\,\mathrm{cm}$。
+    $K$的特征值是$0$（特征向量$(1,1)$）和$2\kappa$（特征向量$(1,-1)$）。$y_1=\frac{x_1+x_2}2$满足$\ddot y_1=0$，两个物块一起以$0.50\,\mathrm{m/s}$匀速前进，这个「模」不振动；$y_2=\frac{x_1-x_2}2$以${\omega=\sqrt{\frac{2\kappa}m}=20\,\mathrm{rad/s}}$振动，$\dot y_2(0)=0.50\,\mathrm{m/s}$，振幅$0.025\,\mathrm m$。压缩量$x_1-x_2=2y_2$，最大$5.0\,\mathrm{cm}$。
 
 - id: p5
   tier: hard

@@ -46,7 +46,7 @@
 
       C 对：$W\le-\Delta F$，外界对气体做的功$-W\ge\Delta F$，可逆时正好是$\Delta F$。D 错：判据由总熵不减推出，不可逆过程照样适用，这时$F$减少；可逆时$\Delta F=0$。E 对：这时总熵变是$-\frac{\Delta F}T=0$；由熵增原理，过程不可逆时总熵增加，所以它可逆。
   solution: |
-    选 C、E。A 错：最大功的定理说，等温时对外做的全部功最多是$-\Delta F$；$-\Delta G=-\Delta F-\Delta(pV)$管的只是等压时推开外界以外的功。水在$100\,^\circ\mathrm C$、1 标准大气压下汽化（vaporization）时$\Delta G=0$，可汽化时体积大增，推开大气做了正功。B 错：$F$是状态函数（state function），始末状态相同，$\Delta F$就相同；不可逆时少的是对外做的功$W$。
+    选 C、E。A 错：最大功的定理说，等温时对外做的全部功最多是$-\Delta F$；${-\Delta G=-\Delta F-\Delta(pV)}$管的只是等压时推开外界以外的功。水在$100\,^\circ\mathrm C$、1 标准大气压下汽化（vaporization）时$\Delta G=0$，可汽化时体积大增，推开大气做了正功。B 错：$F$是状态函数（state function），始末状态相同，$\Delta F$就相同；不可逆时少的是对外做的功$W$。
 
     C 对：由$W\le-\Delta F$，外界对气体做的功$-W\ge\Delta F$，可逆地压缩时取等号。D 错：判据由系统和热库的总熵不减推出，对不可逆过程照样成立，这时$F$减少；可逆时$\Delta F=0$。E 对：体积不变又不做别的功，总熵变是$-\frac{\Delta F}T$，$\Delta F=0$时总熵不变；由熵增原理，过程不可逆时总熵增加，所以它可逆。
 
@@ -187,7 +187,7 @@
     - |
       （1）等温、可逆时，最大功的定理取等号：橡皮筋对外做的功$-f\,\dd L$等于$-\dd F$，所以温度不变时$\dd F=f\,\dd L$，即$f=\pdvc FLT$。由$F=U-TS$，$f=\pdvc ULT-T\pdvc SLT$；内能和长度无关，第一项为零，$f=-T\pdvc SLT$。$f>0$，所以$\pdvc SLT<0$：拉长时熵减少。
 
-      橡皮里有许多长链分子，松着时卷曲成各种样子，拉长后被拉直，能取的样子少了，熵就小了（熵的统计意义见[玻尔兹曼熵与统计温度](lesson:physics.thermal-physics.statistical-entropy)）。拉力来自熵，不来自内能，这叫熵弹性（entropic elasticity）。理想气体也一样：内能只和温度有关，压强$-\pdvc FVT=T\pdvc SVT$也全来自熵。
+      橡皮里有许多长链分子，松着时卷曲成各种样子，拉长后被拉直，能取的样子少了，熵就小了（熵的统计意义见[玻尔兹曼熵与统计温度](lesson:physics.thermal-physics.statistical-entropy)）。拉力来自熵，不来自内能，这叫熵弹性（entropic elasticity）。理想气体也一样：内能只和温度有关，压强${-\pdvc FVT=T\pdvc SVT}$也全来自熵。
 
       （2）沿可逆过程$\delta Q=T\dd S$，外界做功$f\,\dd L$，所以$\dd U=T\dd S+f\,\dd L$（把热力学基本方程里的$-p\,\dd V$换成$f\,\dd L$）。$U$只和$T$有关，$\dd S=\frac{U'(T)}T\dd T-\frac fT\dd L$。$S$是状态函数，设$f$的偏导数连续，由[施瓦茨定理](lesson:math.vector-calculus.partial-derivatives#thm-schwarz)（Schwarz's theorem），两个混合偏导数相等：$\frac{\partial}{\partial L}\frac{U'(T)}T=0$，所以$\frac{\partial}{\partial T}\bigl(\frac fT\bigr)=0$。
 

@@ -78,9 +78,16 @@
     - |
       把$G(y+h)-G(y)$拆成三段：上限变动的部分、下限变动的部分、被积函数变动的部分。
     - |
-      $G(y+h)-G(y)=\int_{\beta(y)}^{\beta(y+h)}f(x,y+h)\dd x-\int_{\alpha(y)}^{\alpha(y+h)}f(x,y+h)\dd x+\int_{\alpha(y)}^{\beta(y)}\bigl(f(x,y+h)-f(x,y)\bigr)\dd x$。前两段用一致连续估计，第三段照定理 2 的证明。
+      $$
+      \begin{aligned}
+      G(y+h)-G(y)={}&\int_{\beta(y)}^{\beta(y+h)}f(x,y+h)\dd x-\int_{\alpha(y)}^{\alpha(y+h)}f(x,y+h)\dd x\\
+      &+\int_{\alpha(y)}^{\beta(y)}\bigl(f(x,y+h)-f(x,y)\bigr)\dd x .
+      \end{aligned}
+      $$
+
+      前两段用一致连续估计，第三段照定理 2 的证明。
     - |
-      记上式三段为$A_h$、$B_h$、$C_h$。由引理，任给$\varepsilon>0$有$\delta>0$，$|h|<\delta$且$|x-\beta(y)|\le|\beta(y+h)-\beta(y)|$时，$|f(x,y+h)-f(\beta(y),y)|<\varepsilon$（$\beta$连续，$h$小时$|\beta(y+h)-\beta(y)|<\delta$）。于是$\bigl|A_h-f(\beta(y),y)\bigl(\beta(y+h)-\beta(y)\bigr)\bigr|\le\varepsilon\,|\beta(y+h)-\beta(y)|$，两边除以$h$，令$h\to0$，得$\frac{A_h}{h}\to f(\beta(y),y)\beta'(y)$。
+      记上式三段为$A_h$、$B_h$、$C_h$。由引理，任给$\varepsilon>0$有$\delta>0$，$|h|<\delta$且${|x-\beta(y)|\le|\beta(y+h)-\beta(y)|}$时，$|f(x,y+h)-f(\beta(y),y)|<\varepsilon$（$\beta$连续，$h$小时$|\beta(y+h)-\beta(y)|<\delta$）。于是$\bigl|A_h-f(\beta(y),y)\bigl(\beta(y+h)-\beta(y)\bigr)\bigr|\le\varepsilon\,|\beta(y+h)-\beta(y)|$，两边除以$h$，令$h\to0$，得$\frac{A_h}{h}\to f(\beta(y),y)\beta'(y)$。
 
       同理$\frac{B_h}{h}\to f(\alpha(y),y)\alpha'(y)$。第三段照定理 2 的证明：由拉格朗日中值定理和引理，$\bigl|\frac{C_h}{h}-\int_{\alpha(y)}^{\beta(y)}\frac{\partial f}{\partial y}(x,y)\dd x\bigr|\le(b-a)\varepsilon$。三段相加，就得到$G'(y)$的公式。
   reference: |
@@ -111,7 +118,7 @@
 - id: p7
   tier: thinking
   statement: |
-    设$f(x,y)=ye^{-xy}$，它在$[0,+\infty)\times[0,1]$上连续，并且对每个$y\in[0,1]$，$F(y)=\int_0^\infty f(x,y)\dd x$都收敛。求出$F$，它在$y=0$处连续吗？定理 4 里那个$g$在这里为什么找不到？怎样的条件能保证$F$连续？
+    设$f(x,y)=ye^{-xy}$，它在$[0,+\infty)\times[0,1]$上连续，并且对每个$y\in[0,1]$，${F(y)=\int_0^\infty f(x,y)\dd x}$都收敛。求出$F$，它在$y=0$处连续吗？定理 4 里那个$g$在这里为什么找不到？怎样的条件能保证$F$连续？
   hints:
     - |
       分$y>0$和$y=0$两种情况算$F(y)$。

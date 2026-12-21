@@ -86,7 +86,7 @@
     - |
       $w=3e^{-t}\sin x+4e^{-4t}\sin2x$。平方以后的交叉项$\sin x\sin2x=\frac12(\cos x-\cos3x)$，在$[0,\pi]$上的积分是多少？
     - |
-      交叉项的积分是$0$，$\sin^2x$、$\sin^22x$的积分都是$\frac\pi2$，所以$I=\frac\pi4\bigl(9e^{-2t}+16e^{-8t}\bigr)$。$t=\frac12\ln2$时$e^{-2t}=\frac12$，$e^{-8t}=\frac1{16}$，$I=\frac\pi4\bigl(\frac92+1\bigr)=\frac{11\pi}8\approx4.320$。
+      交叉项的积分是$0$，$\sin^2x$、$\sin^22x$的积分都是$\frac\pi2$，所以$I=\frac\pi4\bigl(9e^{-2t}+16e^{-8t}\bigr)$。${t=\frac12\ln2}$时$e^{-2t}=\frac12$，$e^{-8t}=\frac1{16}$，$I=\frac\pi4\bigl(\frac92+1\bigr)=\frac{11\pi}8\approx4.320$。
   solution: |
     由叠加原理，$3e^{-t}\sin x+4e^{-4t}\sin2x$满足方程、两端的条件和初值，由定理 4，它就是$w$。
 
@@ -114,7 +114,7 @@
       \Bigl[\frac12\bigl(\rho u_t^2+\tau u_x^2+qu^2\bigr)\Bigr]_t=(\tau u_tu_x)_x .
       $$
 
-      在$[0,L]\times[0,t_1]$上积分，左边先对$t$积，右边先对$x$积，右边是$\int_0^{t_1}\bigl[\tau u_tu_x\bigr]_{x=0}^{x=L}\dd t$。由两端的条件，被积函数是$-\beta u(L,t)u_t(L,t)-\alpha u(0,t)u_t(0,t)$，正是$-\frac12\beta u(L,t)^2-\frac12\alpha u(0,t)^2$对$t$的导数。移项，
+      在$[0,L]\times[0,t_1]$上积分，左边先对$t$积，右边先对$x$积，右边是$\int_0^{t_1}\bigl[\tau u_tu_x\bigr]_{x=0}^{x=L}\dd t$。由两端的条件，被积函数是$-\beta u(L,t)u_t(L,t)-\alpha u(0,t)u_t(0,t)$，正是${-\frac12\beta u(L,t)^2-\frac12\alpha u(0,t)^2}$对$t$的导数。移项，
 
       $$
       F(t)=\frac12\int_0^L\bigl(\rho u_t^2+\tau u_x^2+qu^2\bigr)\dd x+\frac12\alpha u(0,t)^2+\frac12\beta u(L,t)^2
@@ -141,7 +141,7 @@
 
     （2）证明$e'(t)\le0$。
 
-    （3）由此说出$u$在哪些点一定是$0$。和由达朗贝尔公式（d'Alembert's formula）得到的依赖区域（domain of dependence）比，这个证明没有用到什么？把方程换成$u_{tt}=c^2u_{xx}-qu$（$q>0$是常数），结论还成立吗？
+    （3）由此说出$u$在哪些点一定是$0$。和由达朗贝尔公式（d'Alembert's formula）得到的依赖区域（domain of dependence）比，这个证明没有用到什么？把方程换成${u_{tt}=c^2u_{xx}-qu}$（$q>0$是常数），结论还成立吗？
   hints:
     - |
       （1）积分限和被积函数都随$t$变：把下限、上限、被积函数里的$t$看成三个自变量，用多元的链式法则（chain rule）。（2）用$2|pq|\le p^2+q^2$。（3）$e$从多少开始？
@@ -156,7 +156,7 @@
 
       （2）由$2|u_t||cu_x|\le u_t^2+c^2u_x^2$，$|c^2u_tu_x|=c\,|u_t||cu_x|\le c\eta$。所以第一个括号不大于零，第二个括号不小于零，$e'(t)\le0$。
 
-      （3）$t=0$时在$[a,b]$上$u=0$，所以$u_x=0$，又$u_t=0$，$e(0)=0$。$e$不增又不小于零，$e(t)=0$，被积函数连续、不小于零，所以在三角形$a+ct\le x\le b-ct$、$0\le t\le\frac{b-a}{2c}$上$u_t=u_x=0$。三角形里任一点正下方的竖直线段也在三角形里，沿它$u_t=0$，下端$u=0$，所以三角形里处处$u=0$。
+      （3）$t=0$时在$[a,b]$上$u=0$，所以$u_x=0$，又$u_t=0$，$e(0)=0$。$e$不增又不小于零，$e(t)=0$，被积函数连续、不小于零，所以在三角形$a+ct\le x\le b-ct$、${0\le t\le\frac{b-a}{2c}}$上$u_t=u_x=0$。三角形里任一点正下方的竖直线段也在三角形里，沿它$u_t=0$，下端$u=0$，所以三角形里处处$u=0$。
 
       由叠加原理，两个解在$[a,b]$上的初值相同，它们在这个三角形里就相同，这正是依赖区域：三角形的两腰是特征线（characteristic curve）。这个证明没有用到解的公式，只用到方程和$|c^2u_tu_x|\le c\eta$。
 
@@ -175,9 +175,9 @@
 
     （1）对两端固定的弦，用$\frac12\int_0^Lw^2\dd x$代替$E$行不行？取$L=\pi$、$c=1$，看$w=\sin x\sin t$。
 
-    （2）对两端为$0$的:term[热方程]{id="math.pde.heat-equation"}$w_t=Dw_{xx}$（$D>0$，设下面用到的偏导数在$0\le x\le L$、$t\ge0$上都连续），用$\frac12\int_0^Lw_x^2\dd x$代替$I$行不行？由它能得出解的什么估计？
+    （2）对两端为$0$的:term[热方程]{id="math.pde.heat-equation"}$w_t=Dw_{xx}$（$D>0$，设下面用到的偏导数在${0\le x\le L}$、${t\ge0}$上都连续），用$\frac12\int_0^Lw_x^2\dd x$代替$I$行不行？由它能得出解的什么估计？
 
-    （3）还是两端为$0$的热方程，$k$是正整数。证明$\int_0^Lw^{2k}\dd x$不增；再用它证明：若$0\le x\le L$时$|w(x,0)|\le\delta$（$\delta>0$），则以后处处$|w(x,t)|\le\delta$。
+    （3）还是两端为$0$的热方程，$k$是正整数。证明$\int_0^Lw^{2k}\dd x$不增；再用它证明：若${0\le x\le L}$时$|w(x,0)|\le\delta$（$\delta>0$），则以后处处$|w(x,t)|\le\delta$。
 
     （4）讲解只要求这个积分不小于零、不增，是$0$时推得出$w=0$。由（1）到（3）看，挑的时候还要看哪几点？
   hints:
@@ -209,7 +209,7 @@
 - id: p8
   tier: thinking
   statement: |
-    两端固定的弦，每一点还受到和位移的三次方成正比的回复力（restoring force）：$u_{tt}=u_{xx}-u^3$（$0<x<L$），$u(0,t)=u(L,t)=0$。设解在$0\le x\le L$、$t\ge0$上二阶偏导数连续。
+    两端固定的弦，每一点还受到和位移的三次方成正比的回复力（restoring force）：${u_{tt}=u_{xx}-u^3}$（$0<x<L$），$u(0,t)=u(L,t)=0$。设解在$0\le x\le L$、$t\ge0$上二阶偏导数连续。
 
     （1）找一个不小于零、不随时间变的能量。
 

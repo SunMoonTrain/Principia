@@ -87,7 +87,7 @@ sliders:
 
 **为什么想到这么做**：需要的:term[静摩擦力]{id="physics.newtonian-mechanics.static-friction"}由讲解里的定理给出，它不能超过:term[最大静摩擦力]{id="physics.newtonian-mechanics.maximum-static-friction"}（maximum static friction）$\mu_{\mathrm s}N$，$N=Mg\cos\theta$。
 
-**推导**：圆盘的$\frac{I_{\mathrm C}}{MR^2}=\frac12$，$f=\frac13Mg\sin\theta$。要$\frac13Mg\sin\theta\le\mu_{\mathrm s}Mg\cos\theta$，即$\mu_{\mathrm s}\ge\frac13\tan\theta$，$\theta=30^\circ$时约为$0.192$。斜面太陡或太滑，圆盘就会一边滚一边打滑。
+**推导**：圆盘的$\frac{I_{\mathrm C}}{MR^2}=\frac12$，$f=\frac13Mg\sin\theta$。要$\frac13Mg\sin\theta\le\mu_{\mathrm s}Mg\cos\theta$，即$\mu_{\mathrm s}\ge\frac13\tan\theta$，${\theta=30^\circ}$时约为$0.192$。斜面太陡或太滑，圆盘就会一边滚一边打滑。
 
 ## 常见误区
 

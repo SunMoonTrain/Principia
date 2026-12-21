@@ -51,7 +51,7 @@ $\vb F$有:term[连续]{id="math.vector-calculus.continuous"}的:term[偏导数]
 ### 空间单连通区域上的保守场
 
 ::anchor{id="thm-simply-connected-space"}
-空间里的:term[单连通区域]{id="math.vector-calculus.simply-connected-region"}（simply connected region）$D$上，$\vb F$有:term[连续]{id="math.vector-calculus.continuous"}的:term[偏导数]{id="math.vector-calculus.partial-derivative"}，并且$\curl\vb F=\vb 0$处处成立，则$\vb F$是$D$上的:term[保守场]{id="math.vector-calculus.conservative-field"}（conservative field）。这正是[保守场与路径无关](lesson:math.vector-calculus.conservative-fields#thm-simply-connected)里留下没证的空间情形。
+空间里的:term[单连通区域]{id="math.vector-calculus.simply-connected-region"}（simply connected region）$D$上，$\vb F$有:term[连续]{id="math.vector-calculus.continuous"}的:term[偏导数]{id="math.vector-calculus.partial-derivative"}，并且${\curl\vb F=\vb 0}$处处成立，则$\vb F$是$D$上的:term[保守场]{id="math.vector-calculus.conservative-field"}（conservative field）。这正是[保守场与路径无关](lesson:math.vector-calculus.conservative-fields#thm-simply-connected)里留下没证的空间情形。
 
 :::proof
 **证明思路**：任取$D$里的一条:term[闭曲线]{id="math.vector-calculus.closed-curve"}$C$。$D$单连通，$C$能在$D$里连续地缩成一点，缩的过程中$C$扫过一张以$C$为边界的曲面$S$，整个在$D$里。对$S$用:term[斯托克斯公式]{id="math.vector-calculus.stokes-theorem"}，$\oint_C\vb F\cdot\dd\vb r=\iint_S\vb 0\cdot\dd\vb a=0$；每条闭曲线的:term[环量]{id="math.vector-calculus.circulation"}都是零，:term[曲线积分]{id="math.vector-calculus.line-integral"}就和路径无关，$\vb F$是保守场。扫出的曲面可能自己相交、不够光滑，把它修成:term[分片光滑]{id="math.vector-calculus.piecewise-smooth-surface"}的曲面这一步，这里不证。

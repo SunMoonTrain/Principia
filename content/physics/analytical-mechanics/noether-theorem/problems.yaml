@@ -133,7 +133,7 @@
 - id: p7
   tier: thinking
   statement: |
-    :term[诺特定理]{id="physics.analytical-mechanics.noether-theorem"}说「对称性给出守恒量」。反过来，每个守恒量都来自某个对称性吗？以平面各向同性振子$L=\frac12m(\dot x^2+\dot y^2)-\frac12k(x^2+y^2)$为例：除了能量和角动量，验证$A=m\dot x\dot y+kxy$也守恒。它对应的是什么样的「变换」？
+    :term[诺特定理]{id="physics.analytical-mechanics.noether-theorem"}说「对称性给出守恒量」。反过来，每个守恒量都来自某个对称性吗？以平面各向同性振子$L=\frac12m(\dot x^2+\dot y^2)-\frac12k(x^2+y^2)$为例：除了能量和角动量，验证${A=m\dot x\dot y+kxy}$也守恒。它对应的是什么样的「变换」？
   hints:
     - |
       先用运动方程$m\ddot x=-kx$、$m\ddot y=-ky$算$\dv{A}{t}$。

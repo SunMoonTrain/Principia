@@ -41,7 +41,7 @@ $$
 
 频率为$\xi$的成分按$e^{-D\xi^2t}$衰减，$|\xi|$越大衰减得越快。细小的起伏是高频的成分，最先消失，温度分布越来越平滑。
 
-剩下的是认出$\hat\varphi(\xi)e^{-D\xi^2t}$是哪个函数的变换。[傅里叶反演公式](lesson:math.pde.fourier-inversion#thm-gaussian-transform)一节的定理 1 取$a=\frac1{4Dt}$，说$e^{-x^2/(4Dt)}$的变换是$\sqrt{4\pi Dt}\,e^{-D\xi^2t}$，所以$e^{-D\xi^2t}$是:term[高斯函数]{id="math.pde.gaussian-function"}（Gaussian function）$K(x,t)=\frac1{\sqrt{4\pi Dt}}e^{-x^2/(4Dt)}$（看成$x$的函数）的变换。$K$有界、绝对可积，由:term[卷积定理]{id="math.pde.convolution-theorem"}（convolution theorem），$\hat\varphi(\xi)e^{-D\xi^2t}$是$K$和$\varphi$的:term[卷积]{id="math.pde.convolution"}（convolution）的变换。$u$和这个卷积都满足[傅里叶反演公式](lesson:math.pde.fourier-inversion#thm-uniqueness)一节推论的条件（卷积连续；照下面定理的证明思路，它对$x$的导数是有界、绝对可积的$K_x$和$\varphi$的卷积，也连续），变换又相同，所以
+剩下的是认出$\hat\varphi(\xi)e^{-D\xi^2t}$是哪个函数的变换。[傅里叶反演公式](lesson:math.pde.fourier-inversion#thm-gaussian-transform)一节的定理 1 取$a=\frac1{4Dt}$，说$e^{-x^2/(4Dt)}$的变换是$\sqrt{4\pi Dt}\,e^{-D\xi^2t}$，所以$e^{-D\xi^2t}$是:term[高斯函数]{id="math.pde.gaussian-function"}（Gaussian function）${K(x,t)=\frac1{\sqrt{4\pi Dt}}e^{-x^2/(4Dt)}}$（看成$x$的函数）的变换。$K$有界、绝对可积，由:term[卷积定理]{id="math.pde.convolution-theorem"}（convolution theorem），$\hat\varphi(\xi)e^{-D\xi^2t}$是$K$和$\varphi$的:term[卷积]{id="math.pde.convolution"}（convolution）的变换。$u$和这个卷积都满足[傅里叶反演公式](lesson:math.pde.fourier-inversion#thm-uniqueness)一节推论的条件（卷积连续；照下面定理的证明思路，它对$x$的导数是有界、绝对可积的$K_x$和$\varphi$的卷积，也连续），变换又相同，所以
 
 $$
 u(x,t)=\int_{-\infty}^{+\infty}K(x-y,t)\,\varphi(y)\dd y .
@@ -56,7 +56,7 @@ $$
 
 由[极坐标下的二重积分](lesson:math.vector-calculus.polar-double-integrals)第 5 题的$\int_{-\infty}^{+\infty}x^2e^{-x^2}\dd x=\frac{\sqrt\pi}2$换元（先在有限区间上换元，再取极限），得$\int_{-\infty}^{+\infty}x^2K\dd x=2Dt$，所以拿$\sqrt{2Dt}$来量热核的宽度。它和$\sqrt t$成正比：散开的距离加倍，时间要变成$4$倍。热学[热传导与扩散](lesson:physics.thermal-physics.heat-conduction-diffusion)一节说香水分子「走$1\,\mathrm{cm}$只要十秒左右」，取那里的$D\approx1.2\times10^{-5}\,\mathrm{m^2/s}$，宽度长到$L=1\,\mathrm{cm}$要$t=\frac{L^2}{2D}\approx4\,\mathrm s$（那里按$t\approx\frac{L^2}D$只估量级）；[平均自由程](lesson:physics.thermal-physics.mean-free-path)一节说它们「离开瓶口的距离增加得极慢」，也是这件事。
 
-边界情况：$t\to0^+$时$K$越来越窄、越来越高，面积总是$1$，像[狄拉克 δ 函数](lesson:math.calculus.dirac-delta#def-dirac-delta)一节的尖峰；$t\to+\infty$时它越来越矮、越来越平。
+边界情况：$t\to0^+$时$K$越来越窄、越来越高，面积总是$1$，像[狄拉克 δ 函数](lesson:math.calculus.dirac-delta#def-dirac-delta)一节的尖峰；${t\to+\infty}$时它越来越矮、越来越平。
 
 ::anchor{id="thm-heat-solution"}
 **定理**　设$\varphi$有界，在每个有限区间上分段连续（piecewise continuous），即只有有限个间断点（point of discontinuity），在间断点处左、右极限（left-hand and right-hand limits）都存在。则$u(x,t)=\int_{-\infty}^{+\infty}K(x-y,t)\varphi(y)\dd y$在$t>0$时满足$u_t=Du_{xx}$；$t\to0^+$时，在$\varphi$连续的点$u(x,t)\to\varphi(x)$，在间断点$u(x,t)\to\frac{\varphi(x^-)+\varphi(x^+)}2$。
@@ -111,7 +111,7 @@ sliders:
 
 **为什么想到这么做**：初温有界、分段连续，由定理，解是热核和初温的:term[卷积]{id="math.pde.convolution"}；初温在两条半直线上各是常数，积分就是热核在半直线上的面积，换元后正是:term[误差函数]{id="math.pde.error-function"}。
 
-**推导**：$u(x,t)=u_1\int_{-\infty}^0K(x-y,t)\dd y+u_2\int_0^{+\infty}K(x-y,t)\dd y$。在后一个积分里令$y=x+\sqrt{4Dt}\,s$（先在有限区间上换元，再取极限），
+**推导**：$u(x,t)=u_1\int_{-\infty}^0K(x-y,t)\dd y+u_2\int_0^{+\infty}K(x-y,t)\dd y$。在后一个积分里令${y=x+\sqrt{4Dt}\,s}$（先在有限区间上换元，再取极限），
 
 $$
 \int_0^{+\infty}K(x-y,t)\dd y=\frac1{\sqrt\pi}\int_{-x/\sqrt{4Dt}}^{+\infty}e^{-s^2}\dd s=\frac12+\frac12\operatorname{erf}\frac x{\sqrt{4Dt}} ;

@@ -50,7 +50,7 @@
     - |
       A：两边取共轭，$\overline{Y_5^{-3}}=-Y_5^3$，对。B：$Y_2^1+Y_2^{-1}=-2i\sqrt{\frac{15}{8\pi}}\sin\theta\cos\theta\sin\varphi$，实部处处是$0$，又不恒为$0$，不对。C：$|Y_3^2|^2$、$|Y_4^2|^2$的积分都是$1$，交叉的两项由定理 2 是$0$，一共是$2$，对。
 
-      D：$l(l+1)=12$，和$m$无关，对。E：每个$Y_2^m$和$Y_0^0$正交，平均值是$0$；$x^2+y^2-z^2$的平均值是$\frac13+\frac13-\frac13=\frac13$，不对。选 A、C、D。
+      D：$l(l+1)=12$，和$m$无关，对。E：每个$Y_2^m$和$Y_0^0$正交，平均值是$0$；${x^2+y^2-z^2}$的平均值是$\frac13+\frac13-\frac13=\frac13$，不对。选 A、C、D。
   solution: |
     A：$Y_5^{-3}=(-1)^3\overline{Y_5^3}$，两边取共轭就是$\overline{Y_5^{-3}}=-Y_5^3$，对。B：由表，$Y_2^1+Y_2^{-1}=\sqrt{\frac{15}{8\pi}}\sin\theta\cos\theta\,(e^{-i\varphi}-e^{i\varphi})$，即$-2i\sqrt{\frac{15}{8\pi}}\sin\theta\cos\theta\sin\varphi$，实部处处是$0$，又不恒为$0$，不对；差$Y_2^1-Y_2^{-1}$才是实的。
 

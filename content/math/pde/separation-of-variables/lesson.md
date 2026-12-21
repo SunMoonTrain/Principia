@@ -104,7 +104,7 @@ $t\to+\infty$时$u\to\frac{a_0}2=\frac1L\int_0^L\varphi(x)\dd x$，正是初温�
 ::anchor{id="def-separation-of-variables"}
 像这样设解是各含一个自变量的函数的乘积，用:term[分离常数]{id="math.pde.separation-constant"}把方程化成几个常微分方程，由齐次的边界条件定出:term[特征值]{id="math.pde.eigenvalue"}和:term[特征函数]{id="math.pde.eigenfunction"}，再把乘积解叠加起来满足初始条件，这个办法叫作:term[分离变量法]{id="math.pde.separation-of-variables"}（separation of variables）。
 
-为什么这样定义：方程和边界条件都齐次，乘积解的线性组合（linear combination）仍满足它们（:term[叠加原理]{id="math.pde.superposition-principle"}），无穷多项要像上面的定理那样另外验证。系数靠特征函数两两正交（orthogonal）来求：$m\ne n$时$\int_0^L\sin\frac{m\pi x}L\sin\frac{n\pi x}L\dd x=0$，把初值按特征函数展开，两边乘$\sin\frac{m\pi x}L$再积分，能逐项积分时就只剩$b_m$那一项。边界情况：几个空间变量时逐个分离，例如设$u=X(x)Y(y)T(t)$（第 6 题）；圆形鼓面的振动要在极坐标（polar coordinates）下这样分离，见[圆膜振动与贝塞尔函数](lesson:math.pde.bessel-functions)。
+为什么这样定义：方程和边界条件都齐次，乘积解的线性组合（linear combination）仍满足它们（:term[叠加原理]{id="math.pde.superposition-principle"}），无穷多项要像上面的定理那样另外验证。系数靠特征函数两两正交（orthogonal）来求：$m\ne n$时$\int_0^L\sin\frac{m\pi x}L\sin\frac{n\pi x}L\dd x=0$，把初值按特征函数展开，两边乘$\sin\frac{m\pi x}L$再积分，能逐项积分时就只剩$b_m$那一项。边界情况：几个空间变量时逐个分离，例如设${u=X(x)Y(y)T(t)}$（第 6 题）；圆形鼓面的振动要在极坐标（polar coordinates）下这样分离，见[圆膜振动与贝塞尔函数](lesson:math.pde.bessel-functions)。
 
 ## 几何图像
 

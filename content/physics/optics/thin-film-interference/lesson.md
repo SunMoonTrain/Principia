@@ -43,7 +43,7 @@ status: reviewed
 为什么这样定义：两束光从同一束入射光分出来，相位差固定，能够干涉；膜要薄，两束光的:term[光程差]{id="physics.optics.optical-path-difference"}才不大，各种颜色的明暗才不至于混在一起（见下面的常见误区）。边界情况：空气中的玻璃膜，每个表面反射的光振幅约为入射光的$0.2$，两束反射光差不多强；在膜里多反射两次的第三束光，振幅只有它们的约$4\%$，可以不计。表面的:term[反射率]{id="physics.optics.reflectance"}很高时，多次反射的光都要算（见[多光束干涉与法布里-珀罗干涉仪](lesson:physics.optics.fabry-perot)）。
 
 ::anchor{id="thm-thin-film"}
-定理（薄膜的光程差）：光以入射角$i$照到薄膜上，在膜里的折射角为$\theta_t$，上下两个表面反射的两束光的:term[光程差]{id="physics.optics.optical-path-difference"}是$2nt\cos\theta_t$，再按:term[半波损失]{id="physics.optics.half-wave-loss"}修正：两次反射里恰有一次有半波损失时加$\frac\lambda2$，两次都有或都没有时不加。修正后的光程差$\Delta=m\lambda$时两束光相互加强，$\Delta=\Bigl(m+\frac12\Bigr)\lambda$时相互减弱，$m$是整数。
+定理（薄膜的光程差）：光以入射角$i$照到薄膜上，在膜里的折射角为$\theta_t$，上下两个表面反射的两束光的:term[光程差]{id="physics.optics.optical-path-difference"}是$2nt\cos\theta_t$，再按:term[半波损失]{id="physics.optics.half-wave-loss"}修正：两次反射里恰有一次有半波损失时加$\frac\lambda2$，两次都有或都没有时不加。修正后的光程差$\Delta=m\lambda$时两束光相互加强，${\Delta=\Bigl(m+\frac12\Bigr)\lambda}$时相互减弱，$m$是整数。
 
 证明思路：如下面的图，光线在上表面$A$点分成两束：一束直接反射；另一束折射进膜，经下表面$B$反射，从上表面$C$射出，和第一束平行。过$C$作第一束的垂线，垂足为$D$，从$C$、$D$往后两束光走的路程相同，所以光程差是$n(AB+BC)-n_0\cdot AD$。$AB=BC=\frac t{\cos\theta_t}$，$AD=AC\sin i=2t\tan\theta_t\sin i$，由:term[折射定律]{id="physics.optics.law-of-refraction"}（law of refraction）$n_0\sin i=n\sin\theta_t$，$n_0\cdot AD=\frac{2nt\sin^2\theta_t}{\cos\theta_t}$，于是光程差$\frac{2nt}{\cos\theta_t}(1-\sin^2\theta_t)=2nt\cos\theta_t$。两束光各自反射时的半波损失按定义另加。
 

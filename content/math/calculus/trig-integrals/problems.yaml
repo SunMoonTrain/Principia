@@ -130,7 +130,7 @@
     - |
       （2）$\sin mx\cos nx$是奇函数（odd function）。（3）两边乘以$\sin2x$，在$[-\pi,\pi]$上积分。
     - |
-      （1）$\sin mx\sin nx=\frac{\cos(m-n)x-\cos(m+n)x}2$，$m-n$、$m+n$都不为$0$，积分是$0$。$m=n$时被积函数是$\sin^2mx=\frac{1-\cos2mx}2$，积分是$\pi$。
+      （1）$\sin mx\sin nx=\frac{\cos(m-n)x-\cos(m+n)x}2$，$m-n$、$m+n$都不为$0$，积分是$0$。${m=n}$时被积函数是$\sin^2mx=\frac{1-\cos2mx}2$，积分是$\pi$。
 
       （2）是$0$：被积函数是奇函数，区间关于$0$对称。
 

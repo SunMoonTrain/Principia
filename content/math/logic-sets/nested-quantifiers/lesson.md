@@ -30,7 +30,7 @@ $$
 从左往右读，写在后面的量词可以依赖写在前面的变量：$\forall x\,\exists y$里$y$可以随$x$变；$\exists y\,\forall x$里$y$先定下来，对所有的$x$都得管用。中文靠语序表达:term[全称量词]{id="math.logic-sets.universal-quantifier"}（universal quantifier）和:term[存在量词]{id="math.logic-sets.existential-quantifier"}（existential quantifier）的先后：开头那两句话，一句先说「每个」，是$\forall\exists$；一句先说「有」，是$\exists\forall$。
 
 ::anchor{id="thm-quantifier-order"}
-**定理**　设$A$、$B$是两个取值范围，$P(x,y)$是含有变量$x$、$y$的语句。若$\exists y\in B,\ \forall x\in A,\quad P(x,y)$为真，则$\forall x\in A,\ \exists y\in B,\quad P(x,y)$也为真；反过来不一定。
+**定理**　设$A$、$B$是两个取值范围，$P(x,y)$是含有变量$x$、$y$的语句。若${\exists y\in B,\ \forall x\in A,\quad P(x,y)}$为真，则$\forall x\in A,\ \exists y\in B,\quad P(x,y)$也为真；反过来不一定。
 
 :::proof
 **证明**：取$y_0\in B$，使每个$x\in A$都满足$P(x,y_0)$。任给$x\in A$，$y=y_0$就使$P(x,y)$成立，所以$\forall x\in A,\ \exists y\in B,\quad P(x,y)$为真。反过来不一定：上面$x+y=0$的例子里，$\forall x\,\exists y$为真，$\exists y\,\forall x$为假。
@@ -84,7 +84,7 @@ $$
 $$
 :::
 
-例如$\forall x\in\Z,\ \exists n\in\Z,\quad n>x$为真，取$n=x+1$就行；它的否定形式$\exists x\in\Z,\ \forall n\in\Z,\quad n\le x$说「有整数$x$，使所有整数$n$都满足$n\le x$」，即有最大的整数，为假。
+例如$\forall x\in\Z,\ \exists n\in\Z,\quad n>x$为真，取$n=x+1$就行；它的否定形式${\exists x\in\Z,\ \forall n\in\Z,\quad n\le x}$说「有整数$x$，使所有整数$n$都满足$n\le x$」，即有最大的整数，为假。
 
 $n$在正整数里取值时，「从某一项起都有$P(n)$」是$\exists N\in\N^+,\ \forall n>N,\quad P(n)$，否定形式$\forall N\in\N^+,\ \exists n>N,\quad\neg P(n)$读作「无论从多靠后的地方看起，后面总还有使$P(n)$不成立的$n$」，也就是这样的$n$有无穷多个，证明见第 5 题。例如「从某一项起$n$都不是$3$的倍数」是假的：对每个正整数$N$，$n=3N$大于$N$，又是$3$的倍数。
 

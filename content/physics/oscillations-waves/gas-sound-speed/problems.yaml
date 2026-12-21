@@ -43,11 +43,11 @@
     - |
       A 比较$\frac\gamma M$；B 准静态绝热时$TV^{\gamma-1}$不变；C 等温时体积模量是$p$，绝热时是$\gamma p$。
     - |
-      A 对，$\sqrt{\frac{1.41/2.0}{1.39/32}}\approx4.0$；B 错，温度升为约$2^{0.40}\approx1.32$倍，声速约为原来的$2^{0.20}\approx1.15$倍。C 对，两者之比是$\frac1{\sqrt\gamma}=\sqrt{\frac35}$；D 错，温度升高，声速变大；E 错，要用热力学温度。
+      A 对，$\sqrt{\frac{1.41/2.0}{1.39/32}}\approx4.0$；B 错，温度升为约$2^{0.40}\approx1.32$倍，声速约为原来的${2^{0.20}\approx1.15}$倍。C 对，两者之比是$\frac1{\sqrt\gamma}=\sqrt{\frac35}$；D 错，温度升高，声速变大；E 错，要用热力学温度。
   solution: |
     选 A、C。A 对：$\sqrt{\frac{1.41/2.0}{1.39/32}}\approx4.0$，两种气体的比热容比相近，差别主要来自摩尔质量：氧气的是氢气的 16 倍。B 错：准静态绝热时$TV^{\gamma-1}$不变，体积减半，温度升为约$2^{0.40}\approx1.32$倍，声速约为原来的$2^{0.20}\approx1.15$倍。同一种气体的声速只由温度决定；声速变了，是因为绝热压缩使温度升高。
 
-    C 对：单原子理想气体的$\gamma=\frac53$，按等温算出的$\sqrt{RT/M}$是$\sqrt{\gamma RT/M}$的$\frac1{\sqrt\gamma}=\sqrt{\frac35}$倍。D 错：体积不变，密度也不变，压强却随温度升高，$\sqrt{\gamma p_0/\rho_0}$变大。E 错：声速和热力学温度的平方根成正比，例如从$10\,^\circ\mathrm C$升到$20\,^\circ\mathrm C$，声速只变为原来的约 1.02 倍。
+    C 对：单原子理想气体的$\gamma=\frac53$，按等温算出的$\sqrt{RT/M}$是$\sqrt{\gamma RT/M}$的${\frac1{\sqrt\gamma}=\sqrt{\frac35}}$倍。D 错：体积不变，密度也不变，压强却随温度升高，$\sqrt{\gamma p_0/\rho_0}$变大。E 错：声速和热力学温度的平方根成正比，例如从$10\,^\circ\mathrm C$升到$20\,^\circ\mathrm C$，声速只变为原来的约 1.02 倍。
 
 - id: p3
   tier: medium
@@ -87,7 +87,7 @@
     - |
       压强变化的振幅只是大气压的约$10^{-5}$，温度变化的振幅约为$\dv Tp$乘它：$293.15\times\frac{0.40}{1.40}\times\frac{1.0}{1.013\times10^5}\,\mathrm K\approx8.27\times10^{-4}\,\mathrm K=0.827\,\mathrm{mK}$。
   solution: |
-    准静态绝热时$p^{1-\gamma}T^\gamma$不变（见[绝热过程](lesson:physics.thermal-physics.adiabatic-processes#thm-adiabatic)）。把$T$看成$p$的函数，取对数得$(1-\gamma)\ln p+\gamma\ln T$不变，对$p$求导得$\dv Tp=\frac{\gamma-1}\gamma\cdot\frac Tp$。压强变化的振幅只是大气压的约$10^{-5}$，温度变化的振幅约为$293.15\times\frac{0.40}{1.40}\times\frac{1.0}{1.013\times10^5}\,\mathrm K\approx8.27\times10^{-4}\,\mathrm K$，即$0.827\,\mathrm{mK}$。在这么小的温度范围里，$C_{V,\mathrm m}$当然可以当作不变。
+    准静态绝热时$p^{1-\gamma}T^\gamma$不变（见[绝热过程](lesson:physics.thermal-physics.adiabatic-processes#thm-adiabatic)）。把$T$看成$p$的函数，取对数得${(1-\gamma)\ln p+\gamma\ln T}$不变，对$p$求导得$\dv Tp=\frac{\gamma-1}\gamma\cdot\frac Tp$。压强变化的振幅只是大气压的约$10^{-5}$，温度变化的振幅约为$293.15\times\frac{0.40}{1.40}\times\frac{1.0}{1.013\times10^5}\,\mathrm K\approx8.27\times10^{-4}\,\mathrm K$，即$0.827\,\mathrm{mK}$。在这么小的温度范围里，$C_{V,\mathrm m}$当然可以当作不变。
 
 - id: p5
   tier: hard

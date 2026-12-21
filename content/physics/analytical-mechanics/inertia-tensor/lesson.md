@@ -70,7 +70,7 @@ $$
 I^O_{jk}=I^C_{jk}+M\bigl(|\vb{d}|^2\delta_{jk}-d_jd_k\bigr).
 $$
 
-证明：记$\vb{r}_i=\vb{d}+\vb{s}_i$，$\vb{s}_i$是第$i$个质点相对质心的位置，$\sum_im_i\vb{s}_i=0$。代进$I_{jk}=\sum_im_i\bigl(r_i^2\delta_{jk}-x_{ij}x_{ik}\bigr)$展开，$r_i^2=|\vb{d}|^2+2\vb{d}\cdot\vb{s}_i+s_i^2$，交叉项都带着因子$\sum_im_i\vb{s}_i$，等于零。剩下的是$I^C_{jk}$，加上一个放在质心、质量为$M$的质点对$O$的惯性张量。
+证明：记$\vb{r}_i=\vb{d}+\vb{s}_i$，$\vb{s}_i$是第$i$个质点相对质心的位置，$\sum_im_i\vb{s}_i=0$。代进${I_{jk}=\sum_im_i\bigl(r_i^2\delta_{jk}-x_{ij}x_{ik}\bigr)}$展开，$r_i^2=|\vb{d}|^2+2\vb{d}\cdot\vb{s}_i+s_i^2$，交叉项都带着因子$\sum_im_i\vb{s}_i$，等于零。剩下的是$I^C_{jk}$，加上一个放在质心、质量为$M$的质点对$O$的惯性张量。
 
 两边取$\vb{n}\T(\cdot)\vb{n}$，$|\vb{d}|^2-(\vb{n}\cdot\vb{d})^2$是两根平行轴之间距离的平方，得到的正是[转动动能与平行轴定理](lesson:physics.newtonian-mechanics.rotational-energy)里的平行轴定理（parallel axis theorem）。有了它，只要知道对质心的惯性张量，就能写出对任何点的。
 

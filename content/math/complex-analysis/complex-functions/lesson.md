@@ -20,7 +20,7 @@ status: reviewed
 ### 复变函数
 
 ::anchor{id="def-complex-function"}
-设$D$是:term[复数]{id="math.complex-analysis.complex-number"}组成的集合。如果对$D$里的每个$z$，都有唯一的复数$w$和它对应，就说$w=f(z)$是定义在$D$上的:term[复变函数]{id="math.complex-analysis.complex-function"}。记$z=x+iy$、$w=u+iv$，则$u$、$v$都随$x$、$y$而定，$f(z)=u(x,y)+iv(x,y)$。
+设$D$是:term[复数]{id="math.complex-analysis.complex-number"}组成的集合。如果对$D$里的每个$z$，都有唯一的复数$w$和它对应，就说${w=f(z)}$是定义在$D$上的:term[复变函数]{id="math.complex-analysis.complex-function"}。记$z=x+iy$、$w=u+iv$，则$u$、$v$都随$x$、$y$而定，$f(z)=u(x,y)+iv(x,y)$。
 
 为什么这样定义：它和实函数的定义一字不差，只是把数换成了复数；写成$u+iv$以后，一个复变函数就是一对实函数$u(x,y)$、$v(x,y)$，例如$f(z)=z^2$时$u=x^2-y^2$，$v=2xy$。$f$把$z$平面上的点送到$w$平面上的点，是平面到平面的:term[映射]{id="math.logic-sets.map"}（mapping）：图像画不出来，就看它把一组曲线，比如方格网，变成什么。边界情况：$f(z)=\bar z$也是复变函数，$u=x$、$v=-y$，它把平面关于:term[实轴]{id="math.complex-analysis.real-axis"}（real axis）翻过来；$f(z)=|z|$只取实数值，同样是复变函数。
 

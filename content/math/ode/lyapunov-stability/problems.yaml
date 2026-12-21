@@ -92,7 +92,7 @@
 
       从这样的点出发，$V(\vb x(t))\le V(\vb x(0))<m$；如果解某时刻到达圆周，那里$V\ge m$，矛盾。所以解一直在$\varepsilon$以内。
 
-      (2) $V(\vb x(t))$单调减小，有下界$0$，有极限$c\ge0$。若$c>0$，解一直待在集合$K=\{c\le V,\ |\vb x-\vb x^*|\le\varepsilon\}$里，$K$有界闭、不含$\vb x^*$，连续函数$\dot V$在$K$上的最大值$-k<0$，于是$V(\vb x(t))\le V(\vb x(0))-kt$，$t$大时为负，矛盾。所以$c=0$。若$\vb x(t)$不趋于$\vb x^*$，就有一列时刻$t_n\to+\infty$使$|\vb x(t_n)-\vb x^*|\ge\eta>0$，那里$V$不小于$V$在$\eta\le|\vb x-\vb x^*|\le\varepsilon$上的正的最小值，和$V\to0$矛盾。
+      (2) $V(\vb x(t))$单调减小，有下界$0$，有极限$c\ge0$。若$c>0$，解一直待在集合${K=\{c\le V,\ |\vb x-\vb x^*|\le\varepsilon\}}$里，$K$有界闭、不含$\vb x^*$，连续函数$\dot V$在$K$上的最大值$-k<0$，于是$V(\vb x(t))\le V(\vb x(0))-kt$，$t$大时为负，矛盾。所以$c=0$。若$\vb x(t)$不趋于$\vb x^*$，就有一列时刻$t_n\to+\infty$使$|\vb x(t_n)-\vb x^*|\ge\eta>0$，那里$V$不小于$V$在$\eta\le|\vb x-\vb x^*|\le\varepsilon$上的正的最小值，和$V\to0$矛盾。
   reference: |
     (1) 取$V$在半径$\varepsilon$的圆周上的最小值$m$，再取$\delta$使$\delta$邻域里$V<m$；$V$沿解不增，解到不了圆周。(2) $V(\vb x(t))\to c$；若$c>0$，解留在不含$\vb x^*$的有界闭集上，$\dot V\le-k<0$，$V$会变负，矛盾；$V\to0$推出$\vb x(t)\to\vb x^*$。
 

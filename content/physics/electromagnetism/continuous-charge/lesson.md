@@ -76,7 +76,7 @@ sliders:
 
 ### 例 1　有限长的均匀带电细棒
 
-长为$2L$、:term[线电荷密度]{id="physics.electromagnetism.charge-density"}为$\lambda>0$的均匀带电细棒，求它的中垂线上离棒$s$处的:term[电场]{id="physics.electromagnetism.electric-field"}；再看$L\to\infty$的极限。
+长为$2L$、:term[线电荷密度]{id="physics.electromagnetism.charge-density"}为$\lambda>0$的均匀带电细棒，求它的中垂线上离棒$s$处的:term[电场]{id="physics.electromagnetism.electric-field"}；再看${L\to\infty}$的极限。
 
 **为什么想到这么做**：取棒的中点为原点、棒沿$x$轴，$x$处长为$\dd x$的一小段带电$\lambda\,\dd x$。$x$和$-x$两小段关于中垂线对称，沿棒方向的分量抵消，只要算垂直于棒的分量。
 

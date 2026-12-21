@@ -28,7 +28,7 @@ status: reviewed
 
 ### 特征多项式
 
-怎样找:term[特征值]{id="math.linear-algebra.eigenvalue"}？$A\vb v=\lambda\vb v$可以写成$(A-\lambda I)\vb v=\vb 0$，其中$I$是$n$阶:term[单位矩阵]{id="math.linear-algebra.identity-matrix"}（identity matrix）。所以$\lambda$是特征值，当且仅当:term[齐次线性方程组]{id="math.linear-algebra.homogeneous-system"}（homogeneous linear system）$(A-\lambda I)\vb x=\vb 0$有非零解，也就是$A-\lambda I$不:term[可逆]{id="math.linear-algebra.invertible"}；由[可逆当且仅当行列式不为零](lesson:math.linear-algebra.determinant-properties#thm-det-invertible)，这又等价于$\det(A-\lambda I)=0$。
+怎样找:term[特征值]{id="math.linear-algebra.eigenvalue"}？$A\vb v=\lambda\vb v$可以写成$(A-\lambda I)\vb v=\vb 0$，其中$I$是$n$阶:term[单位矩阵]{id="math.linear-algebra.identity-matrix"}（identity matrix）。所以$\lambda$是特征值，当且仅当:term[齐次线性方程组]{id="math.linear-algebra.homogeneous-system"}（homogeneous linear system）${(A-\lambda I)\vb x=\vb 0}$有非零解，也就是$A-\lambda I$不:term[可逆]{id="math.linear-algebra.invertible"}；由[可逆当且仅当行列式不为零](lesson:math.linear-algebra.determinant-properties#thm-det-invertible)，这又等价于$\det(A-\lambda I)=0$。
 
 ::anchor{id="def-characteristic-polynomial"}
 $\det(A-\lambda I)$是$\lambda$的$n$次多项式，叫作$A$的:term[特征多项式]{id="math.linear-algebra.characteristic-polynomial"}（characteristic polynomial）。$A$的特征值正是特征多项式的根；属于特征值$\lambda$的:term[特征向量]{id="math.linear-algebra.eigenvector"}就是$(A-\lambda I)\vb x=\vb 0$的非零解，它们连同$\vb 0$组成:term[零空间]{id="math.linear-algebra.null-space"}（null space）$N(A-\lambda I)$，叫作$A$属于$\lambda$的:term[特征空间]{id="math.linear-algebra.eigenspace"}（eigenspace）。
@@ -57,7 +57,7 @@ $\det(A-\lambda I)$是$\lambda$的$n$次多项式，叫作$A$的:term[特征多�
 
 ### 代数重数与几何重数
 
-:term[特征多项式]{id="math.linear-algebra.characteristic-polynomial"}可能有重根。$B=\begin{pmatrix}2&1\\0&2\end{pmatrix}$的特征多项式是$(2-\lambda)^2$，:term[特征值]{id="math.linear-algebra.eigenvalue"}$2$是二重根；可$B-2I=\begin{pmatrix}0&1\\0&0\end{pmatrix}$的:term[零空间]{id="math.linear-algebra.null-space"}只由$(1,0)$:term[生成]{id="math.linear-algebra.span"}（span），:term[特征向量]{id="math.linear-algebra.eigenvector"}只有一个方向。$2I$的特征值也只有二重的$2$，每个非零向量却都是它的特征向量。
+:term[特征多项式]{id="math.linear-algebra.characteristic-polynomial"}可能有重根。$B=\begin{pmatrix}2&1\\0&2\end{pmatrix}$的特征多项式是$(2-\lambda)^2$，:term[特征值]{id="math.linear-algebra.eigenvalue"}$2$是二重根；可${B-2I=\begin{pmatrix}0&1\\0&0\end{pmatrix}}$的:term[零空间]{id="math.linear-algebra.null-space"}只由$(1,0)$:term[生成]{id="math.linear-algebra.span"}（span），:term[特征向量]{id="math.linear-algebra.eigenvector"}只有一个方向。$2I$的特征值也只有二重的$2$，每个非零向量却都是它的特征向量。
 
 ::anchor{id="def-multiplicity"}
 特征值$\lambda_0$作为特征多项式的根的重数，叫作它的:term[代数重数]{id="math.linear-algebra.algebraic-multiplicity"}（algebraic multiplicity）；:term[特征空间]{id="math.linear-algebra.eigenspace"}$N(A-\lambda_0I)$的:term[维数]{id="math.linear-algebra.dimension"}（dimension），叫作它的:term[几何重数]{id="math.linear-algebra.geometric-multiplicity"}（geometric multiplicity）。

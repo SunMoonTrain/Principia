@@ -22,7 +22,7 @@ status: reviewed
 ::anchor{id="thm-rolle"}
 **:term[罗尔定理]{id="math.calculus.rolle-theorem"}（Rolle's theorem）**　设$f$在$[a,b]$上:term[连续]{id="math.calculus.continuous"}（continuous），在$(a,b)$内:term[可导]{id="math.calculus.differentiable"}（differentiable），并且$f(a)=f(b)$，那么至少有一点$\xi\in(a,b)$，使$f'(\xi)=0$。
 
-道理：由:term[最值定理]{id="math.calculus.extreme-value-theorem"}（extreme value theorem），$f$在$[a,b]$上取到最大值$M$和最小值$m$。$M=m$时$f$是常数，$(a,b)$内每一点的:term[导数]{id="math.calculus.derivative"}都是$0$。$M>m$时，因为$f(a)=f(b)$，最大值、最小值至少有一个在内部某点$\xi$取到；$\xi$附近的函数值都不超过（或都不低于）$f(\xi)$，它是:term[极值点]{id="math.calculus.extremum-point"}（extremum point），由:term[费马定理]{id="math.calculus.fermat-theorem"}（Fermat's theorem），$f'(\xi)=0$。
+道理：由:term[最值定理]{id="math.calculus.extreme-value-theorem"}（extreme value theorem），$f$在$[a,b]$上取到最大值$M$和最小值$m$。${M=m}$时$f$是常数，$(a,b)$内每一点的:term[导数]{id="math.calculus.derivative"}都是$0$。$M>m$时，因为$f(a)=f(b)$，最大值、最小值至少有一个在内部某点$\xi$取到；$\xi$附近的函数值都不超过（或都不低于）$f(\xi)$，它是:term[极值点]{id="math.calculus.extremum-point"}（extremum point），由:term[费马定理]{id="math.calculus.fermat-theorem"}（Fermat's theorem），$f'(\xi)=0$。
 
 几何上，两端一样高、中间处处有:term[切线]{id="math.calculus.tangent-line"}（tangent line）的连续曲线，中间至少有一处切线水平。三个条件少一个都不行：$|x|$在$[-1,1]$上两端一样高，可在$0$处不可导，哪里都没有水平切线；$f(x)=x$（$0\le x<1$）、$f(1)=0$在$1$处不连续，导数处处是$1$；$f(a)\ne f(b)$时，$f(x)=x$就是反例。
 
@@ -89,7 +89,7 @@ sliders:
 
 证明：对任意实数$a$、$b$，$|\sin b-\sin a|\le|b-a|$。
 
-**为什么想到这么做**：要比较的是函数值的差和自变量的差，正是:term[中值定理]{id="math.calculus.mean-value-theorem"}两边的东西；$(\sin x)'=\cos x$的绝对值不超过$1$。
+**为什么想到这么做**：要比较的是函数值的差和自变量的差，正是:term[中值定理]{id="math.calculus.mean-value-theorem"}两边的东西；${(\sin x)'=\cos x}$的绝对值不超过$1$。
 
 **推导**：$a=b$时显然。$a\ne b$时，$\sin x$在以$a$、$b$为端点的区间上:term[连续]{id="math.calculus.continuous"}、:term[可导]{id="math.calculus.differentiable"}，由拉格朗日中值定理，有介于$a$、$b$之间的$\xi$，使$\sin b-\sin a=\cos\xi\,(b-a)$。所以$|\sin b-\sin a|=|\cos\xi|\,|b-a|\le|b-a|$。取$a=0$，就得到$|\sin x|\le|x|$。
 

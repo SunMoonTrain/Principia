@@ -49,7 +49,7 @@ $$
 
 ### 驻值，不一定是极小
 
-:term[哈密顿原理]{id="physics.analytical-mechanics.hamiltons-principle"}常被叫作「最小:term[作用量]{id="physics.analytical-mechanics.action"}原理」，但真实路径只保证是驻值。以谐振子$L=\frac12m\dot x^2-\frac12m\omega^2x^2$为例，$L$是二次式，所以对真实路径$x$和任意变动$\eta$，展开是精确的：
+:term[哈密顿原理]{id="physics.analytical-mechanics.hamiltons-principle"}常被叫作「最小:term[作用量]{id="physics.analytical-mechanics.action"}原理」，但真实路径只保证是驻值。以谐振子${L=\frac12m\dot x^2-\frac12m\omega^2x^2}$为例，$L$是二次式，所以对真实路径$x$和任意变动$\eta$，展开是精确的：
 
 $$
 S[x+\varepsilon\eta]=S[x]+\varepsilon\,\delta S+\varepsilon^2\int_{t_1}^{t_2}\Bigl(\frac12m\dot\eta^2-\frac12m\omega^2\eta^2\Bigr)\dd t ,
@@ -92,7 +92,7 @@ sliders:
 
 ### 例 1　竖直上抛：在一族路径里找作用量的驻点
 
-质量$m$的小球在$t=0$时从地面（$y=0$）抛出，$t=T$时落回地面。在路径族$y_c(t)=c\,t(T-t)$里，哪一条的:term[作用量]{id="physics.analytical-mechanics.action"}取驻值？
+质量$m$的小球在$t=0$时从地面（$y=0$）抛出，$t=T$时落回地面。在路径族${y_c(t)=c\,t(T-t)}$里，哪一条的:term[作用量]{id="physics.analytical-mechanics.action"}取驻值？
 
 **为什么想到这么做**：这一族路径都满足两端的条件，$S$变成参数$c$的普通函数，「取驻值」就是$\frac{\dd S}{\dd c}=0$。如果得到的那一条正好是自由落体的真实运动，就从一个具体例子看到了:term[哈密顿原理]{id="physics.analytical-mechanics.hamiltons-principle"}在起作用。
 
@@ -106,7 +106,7 @@ $$
 
 ### 例 2　加上全导数，方程不变
 
-证明：$L'=L+\dv{}{t}F(q,t)$和$L$给出同样的运动方程。再用竖直方向的自由落体$L=\frac12m\dot y^2-mgy$和$L'=\frac12m\dot y^2+mgt\dot y$验证。
+证明：$L'=L+\dv{}{t}F(q,t)$和$L$给出同样的运动方程。再用竖直方向的自由落体${L=\frac12m\dot y^2-mgy}$和$L'=\frac12m\dot y^2+mgt\dot y$验证。
 
 **为什么想到这么做**：直接对$L'$写:term[拉格朗日方程]{id="physics.analytical-mechanics.lagrange-equations"}要算很多项；用:term[作用量]{id="physics.analytical-mechanics.action"}就简单了，全导数的积分只剩端点的值，而端点是固定的。
 

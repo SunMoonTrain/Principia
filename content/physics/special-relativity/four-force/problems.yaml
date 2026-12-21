@@ -63,7 +63,7 @@
     - |
       $\tau=\frac{2.9979\times10^8}{10}\times1.472\,\mathrm s\approx4.41\times10^7\,\mathrm s\approx1.399$年。
   solution: |
-    $0.9c$的快度$\varphi=\frac12\ln19\approx1.4722$，$\tau=\frac c\alpha\varphi\approx2.998\times10^7\times1.4722\,\mathrm s\approx4.414\times10^7\,\mathrm s\approx1.399$年。这时地面上过了$\frac c\alpha\sinh\varphi\approx0.950\times2.065\approx1.96$年，比船上多出约四成。
+    $0.9c$的快度$\varphi=\frac12\ln19\approx1.4722$，${\tau=\frac c\alpha\varphi\approx2.998\times10^7\times1.4722\,\mathrm s\approx4.414\times10^7\,\mathrm s\approx1.399}$年。这时地面上过了$\frac c\alpha\sinh\varphi\approx0.950\times2.065\approx1.96$年，比船上多出约四成。
 
 - id: p4
   tier: medium
@@ -146,7 +146,7 @@
     - |
       固有加速度为$\alpha$的双曲运动，世界线是$\bigl(x+\frac{c^2}\alpha\bigr)^2-c^2t^2=\frac{c^4}{\alpha^2}$，所有这样的双曲线有共同的中心吗？
     - |
-      取后端、前端的双曲线有同一个中心，$X^2-c^2t^2=\rho^2$，$\rho$不同。过中心的直线$ct=kX$是它们共同的同时线。
+      取后端、前端的双曲线有同一个中心，$X^2-c^2t^2=\rho^2$，$\rho$不同。过中心的直线${ct=kX}$是它们共同的同时线。
     - |
       在每条同时线上，两条双曲线之间的距离都是$\rho_{\text{前}}-\rho_{\text{后}}$；固有加速度是$\frac{c^2}{\rho}$，后端更大。
   reference: |

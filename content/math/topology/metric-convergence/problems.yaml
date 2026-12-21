@@ -25,7 +25,7 @@
     multiple: true
     options:
       - |
-        单位圆周$\{(x,y)\in\R^2:x^2+y^2=1\}$（当作$\R^2$的子空间）里的$x^{(k)}=\bigl(\cos\frac1k,\ \sin\frac1k\bigr)$
+        单位圆周$\{(x,y)\in\R^2:x^2+y^2=1\}$（当作$\R^2$的子空间）里的${x^{(k)}=\bigl(\cos\frac1k,\ \sin\frac1k\bigr)}$
       - |
         $\Z$配上$d(x,y)=|2^x-2^y|$，$x_n=-n$
       - |
@@ -67,7 +67,7 @@
     - |
       $f(x)-f_n(x)=x-\frac{nx^2}{1+nx}=\frac x{1+nx}$。把它写成$\frac1n\bigl(1-\frac1{1+nx}\bigr)$，$x$越大它越大吗？
     - |
-      $\frac x{1+nx}=\frac1n\bigl(1-\frac1{1+nx}\bigr)$随$x$递增，在$x=2$处最大，所以$d_\infty(f_n,f)=\frac2{1+2n}$，它随$n$递减。$\frac2{1+2n}<\frac1{20}$就是$1+2n>40$，即$n>19.5$。核对：$n=19$时是$\frac2{39}>\frac1{20}$，$n=20$时是$\frac2{41}<\frac1{20}$，填$20$。
+      $\frac x{1+nx}=\frac1n\bigl(1-\frac1{1+nx}\bigr)$随$x$递增，在$x=2$处最大，所以$d_\infty(f_n,f)=\frac2{1+2n}$，它随$n$递减。$\frac2{1+2n}<\frac1{20}$就是$1+2n>40$，即$n>19.5$。核对：$n=19$时是$\frac2{39}>\frac1{20}$，${n=20}$时是$\frac2{41}<\frac1{20}$，填$20$。
   solution: |
     $f(x)-f_n(x)=\frac x{1+nx}=\frac1n\bigl(1-\frac1{1+nx}\bigr)\ge0$，随$x$递增，所以上确界（supremum）在右端点取到，$d_\infty(f_n,f)=\frac2{1+2n}$。它随$n$递减，$\frac2{1+2n}<\frac1{20}$即$n>19.5$，最小的$N$是$20$。$x$越靠近右端，$f_n$追上$f$越慢，最远的那一点定了$N$。
 
@@ -113,7 +113,7 @@
 
     （2）由此证明：$x_n\to x$、$y_n\to y$时，$d(x_n,y_n)\to d(x,y)$。
 
-    （3）设$a,b\in X$。用点列证明$\{x\in X:d(x,a)\le d(x,b)\}$是:term[闭集]{id="math.topology.closed-set"}，再说明$\{x\in X:d(x,a)<d(x,b)\}$是开集。
+    （3）设$a,b\in X$。用点列证明$\{x\in X:d(x,a)\le d(x,b)\}$是:term[闭集]{id="math.topology.closed-set"}，再说明${\{x\in X:d(x,a)<d(x,b)\}}$是开集。
 
     （4）$d(x_n,y_n)\to0$，并且$x_n\to x$，能推出$y_n\to x$吗？只知道$d(x_n,y_n)\to0$时，$\{x_n\}$、$\{y_n\}$一定收敛吗？
   hints:

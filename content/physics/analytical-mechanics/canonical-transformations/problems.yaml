@@ -87,7 +87,7 @@
 - id: p5
   tier: hard
   statement: |
-    质点在匀强重力场中沿竖直方向运动，$H=\frac{p^2}{2m}+mgq$（$q$向上为正）。改用自由下落的参考系：$Q=q+\frac12gt^2$，$P=p+mgt$。证明:term[生成函数]{id="physics.analytical-mechanics.generating-function"}$F_2(q,P,t)=\bigl(q+\frac12gt^2\bigr)(P-mgt)+\frac13mg^2t^3$给出这个换元，并求新的:term[哈密顿量]{id="physics.analytical-mechanics.hamiltonian"}$K$。在自由下落的参考系里看，重力到哪里去了？
+    质点在匀强重力场中沿竖直方向运动，$H=\frac{p^2}{2m}+mgq$（$q$向上为正）。改用自由下落的参考系：$Q=q+\frac12gt^2$，$P=p+mgt$。证明:term[生成函数]{id="physics.analytical-mechanics.generating-function"}${F_2(q,P,t)=\bigl(q+\frac12gt^2\bigr)(P-mgt)+\frac13mg^2t^3}$给出这个换元，并求新的:term[哈密顿量]{id="physics.analytical-mechanics.hamiltonian"}$K$。在自由下落的参考系里看，重力到哪里去了？
   hints:
     - |
       按$p=\frac{\partial F_2}{\partial q}$、$Q=\frac{\partial F_2}{\partial P}$验证换元；再算$\frac{\partial F_2}{\partial t}$，把$H+\frac{\partial F_2}{\partial t}$全部用$Q$、$P$写出来。

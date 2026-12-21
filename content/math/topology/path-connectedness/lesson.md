@@ -50,7 +50,9 @@ status: reviewed
 
 反例：闭集的条件少不了。令
 
-$$f(t)=\begin{cases}0,&0\le t<1,\\1,&1\le t\le2.\end{cases}$$
+$$
+f(t)=\begin{cases}0,&0\le t<1,\\1,&1\le t\le2.\end{cases}
+$$
 
 $f$在两段上的限制都是常值映射（constant map），都连续，$f$却在$1$处断开。毛病出在$[0,1)$不是$[0,2]$的闭集。读法：空间是两块闭集的并时，在每一块上连续，合起来就连续。
 
@@ -138,7 +140,9 @@ $W$是$b$的:term[邻域]{id="math.topology.neighborhood"}（neighborhood）。$
 
 由$v$在$s_0$处的连续性，有$s_1\in(s_0,1]$，使
 
-$$|v(s)-v(s_0)|<\tfrac12,\qquad s_0\le s\le s_1.$$
+$$
+|v(s)-v(s_0)|<\tfrac12,\qquad s_0\le s\le s_1.
+$$
 
 取正整数$k$使$\frac1{\frac\pi2+2k\pi}<u(s_1)$。$u$在这一小段上从$0$连续地变到$u(s_1)$。由介值定理（intermediate value theorem，见[连通性](lesson:math.topology.connectedness#thm-intermediate-value)），它取得到这个数，也取得到更小的$\frac1{\frac{3\pi}2+2k\pi}$。
 
@@ -165,7 +169,9 @@ $$|v(s)-v(s_0)|<\tfrac12,\qquad s_0\le s\le s_1.$$
 
 **推导**：由[讲解里连到的三条性质](lesson:math.topology.path-connectedness#thm-path-equivalence)，只要每一点$p=(a,b)$都能连到$q=(\sqrt2,\sqrt2)$。$a$是无理数时，先沿竖线、再沿横线走：
 
-$$(a,b)\to(a,\sqrt2)\to(\sqrt2,\sqrt2).$$
+$$
+(a,b)\to(a,\sqrt2)\to(\sqrt2,\sqrt2).
+$$
 
 竖线上的点横坐标都是$a$，横线上的点纵坐标都是$\sqrt2$，都不在$\Q^2$里。两段线段的:term[乘积]{id="math.topology.path-product"}就是要找的:term[道路]{id="math.topology.path"}。$b$是无理数时，先横着走到$(\sqrt2,b)$，再竖着走到$q$。去掉的点虽然处处都有，剩下的照样四通八达。
 
@@ -179,7 +185,9 @@ $$(a,b)\to(a,\sqrt2)\to(\sqrt2,\sqrt2).$$
 
 **推导**：设$p,q\in S^2$，$q\ne-p$。令
 
-$$\gamma(s)=\frac{(1-s)p+sq}{|(1-s)p+sq|},\qquad 0\le s\le1.$$
+$$
+\gamma(s)=\frac{(1-s)p+sq}{|(1-s)p+sq|},\qquad 0\le s\le1.
+$$
 
 分母不会是$0$：要是${(1-s)p=-sq}$，两边取长度得${1-s=s}$。这时$s=\frac12$，$p=-q$，和假设不符。
 

@@ -87,7 +87,7 @@
 - id: p6
   tier: hard
   statement: |
-    质量为$m$的小球在重力$\vb F=(0,0,-mg)$下，沿螺旋滑道$\vb r(t)=\bigl(R\cos t,\ R\sin t,\ h(1-\frac t{2\pi n})\bigr)$（$0\le t\le2\pi n$）从高$h$处滑到地面，绕了$n$圈。求重力做的功；再说明，沿任何一条从高$h$处到地面的光滑曲线，重力做的功都是这个数。
+    质量为$m$的小球在重力$\vb F=(0,0,-mg)$下，沿螺旋滑道${\vb r(t)=\bigl(R\cos t,\ R\sin t,\ h(1-\frac t{2\pi n})\bigr)}$（$0\le t\le2\pi n$）从高$h$处滑到地面，绕了$n$圈。求重力做的功；再说明，沿任何一条从高$h$处到地面的光滑曲线，重力做的功都是这个数。
   hints:
     - |
       $\vb F\cdot\vb r'(t)$只剩$z$分量的乘积：$-mg\cdot z'(t)$。

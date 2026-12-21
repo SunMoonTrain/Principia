@@ -79,7 +79,7 @@ status: reviewed
 **定理**　$\neg(P\Rightarrow Q)\iff P\land\neg Q$。
 
 :::proof
-**证明**：$\neg(P\Rightarrow Q)$为真，就是$P\Rightarrow Q$为假，由:term[蕴含]{id="math.logic-sets.implication"}的定义即$P$真、$Q$假，也就是$P\land\neg Q$为真。两边每一行真假都相同，所以:term[逻辑等价]{id="math.logic-sets.logical-equivalence"}。
+**证明**：$\neg(P\Rightarrow Q)$为真，就是$P\Rightarrow Q$为假，由:term[蕴含]{id="math.logic-sets.implication"}的定义即$P$真、$Q$假，也就是${P\land\neg Q}$为真。两边每一行真假都相同，所以:term[逻辑等价]{id="math.logic-sets.logical-equivalence"}。
 :::
 
 用中文说，「若$P$则$Q$」的:term[否定]{id="math.logic-sets.negation"}（negation）是「$P$成立，而$Q$不成立」：条件留着，结论取反。要推翻开头那类话，就要找满足条件、不满足结论的$n$，也就是反例。

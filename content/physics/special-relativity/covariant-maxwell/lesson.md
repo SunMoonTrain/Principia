@@ -39,7 +39,7 @@ status: reviewed
 ### 无源的方程
 
 ::anchor{id="thm-homogeneous"}
-定理（无源的两个方程）：$\partial_\lambda F_{\mu\nu}+\partial_\mu F_{\nu\lambda}+\partial_\nu F_{\lambda\mu}=0$只有四个独立的方程：$(\lambda,\mu,\nu)=(1,2,3)$是$\divg\vb B=0$，$(0,1,2)$、$(0,2,3)$、$(0,3,1)$是法拉第定律（Faraday's law）$\curl\vb E=-\pdv{\vb B}t$的三个分量；有:term[四维势]{id="physics.special-relativity.four-potential"}（four-potential）时它自动成立。
+定理（无源的两个方程）：$\partial_\lambda F_{\mu\nu}+\partial_\mu F_{\nu\lambda}+\partial_\nu F_{\lambda\mu}=0$只有四个独立的方程：${(\lambda,\mu,\nu)=(1,2,3)}$是$\divg\vb B=0$，$(0,1,2)$、$(0,2,3)$、$(0,3,1)$是法拉第定律（Faraday's law）${\curl\vb E=-\pdv{\vb B}t}$的三个分量；有:term[四维势]{id="physics.special-relativity.four-potential"}（four-potential）时它自动成立。
 
 证明：交换$\lambda,\mu,\nu$中的两个，由$F_{\mu\nu}=-F_{\nu\mu}$，左边整个变号，所以有两个指标相同时它为零，三个指标互不相同的只有$\binom43=4$组。降指标后$F_{0i}=\frac{E_i}c$，$F_{12}=-B_z$，$F_{23}=-B_x$，$F_{31}=-B_y$。$(1,2,3)$：$\partial_1F_{23}+\partial_2F_{31}+\partial_3F_{12}=-\divg\vb B$；$(0,1,2)$：$\partial_0F_{12}+\partial_1F_{20}+\partial_2F_{01}=-\frac1c\bigl(\pdv{B_z}t+\pdv{E_y}x-\pdv{E_x}y\bigr)$，令它为零就是$(\curl\vb E)_z=-\pdv{B_z}t$，另两组同理。
 

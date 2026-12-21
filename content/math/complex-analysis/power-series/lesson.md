@@ -69,7 +69,7 @@ $$
 **定理**　设$f$在以$z_0$为圆心的:term[开圆盘]{id="math.complex-analysis.open-disc"}$\Delta$上:term[全纯]{id="math.complex-analysis.holomorphic-function"}，不是常数，$n$是使$f^{(n)}(z_0)\ne0$的最小正整数。则$f(z)-f(z_0)=(z-z_0)^ng(z)$，其中$g$在$\Delta$上全纯，$g(z_0)=\frac{f^{(n)}(z_0)}{n!}\ne0$。
 
 :::proof
-**证明**：在$\Delta$里$f(z)-f(z_0)=\sum_{k\ge1}a_k(z-z_0)^k$，$a_k=\frac{f^{(k)}(z_0)}{k!}$。$a_k$全是$0$时$f$在$\Delta$上是常数，所以这样的$n$存在，$a_1,\dots,a_{n-1}$都是$0$。令$g(z)=\sum_{k\ge n}a_k(z-z_0)^{k-n}$，$z\ne z_0$时它就是$\frac{f(z)-f(z_0)}{(z-z_0)^n}$，所以在$\Delta$里处处收敛，由逐项求导的定理在$\Delta$上全纯，$g(z_0)=a_n$。
+**证明**：在$\Delta$里$f(z)-f(z_0)=\sum_{k\ge1}a_k(z-z_0)^k$，$a_k=\frac{f^{(k)}(z_0)}{k!}$。$a_k$全是$0$时$f$在$\Delta$上是常数，所以这样的$n$存在，$a_1,\dots,a_{n-1}$都是$0$。令$g(z)=\sum_{k\ge n}a_k(z-z_0)^{k-n}$，${z\ne z_0}$时它就是$\frac{f(z)-f(z_0)}{(z-z_0)^n}$，所以在$\Delta$里处处收敛，由逐项求导的定理在$\Delta$上全纯，$g(z_0)=a_n$。
 :::
 
 为什么有用：对从$z_0$出发、$z'(0)\ne0$的光滑曲线（smooth curve）$z(t)$，由$\frac{z(t)-z_0}t\to z'(0)$，像$w(t)$满足$\frac{w(t)-f(z_0)}{t^n}\to z'(0)^ng(z_0)$，像的方向的:term[辐角]{id="math.complex-analysis.argument"}（argument）趋于$n\arg z'(0)+\arg g(z_0)$。所以两条曲线的夹角放大成$n$倍，兑现了[共形映射](lesson:math.complex-analysis.conformal-maps)一节的说法。边界情况：$n=1$即$f'(z_0)\ne0$，夹角不变，回到共形的情形。

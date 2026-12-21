@@ -86,7 +86,7 @@ $$
 $$
 
 ::anchor{id="thm-half-space"}
-**定理 4**　设$g$在平面$z=0$上连续，在一个有界的范围以外为零。则$u(\vb r)=\iint\frac z{2\pi|\vb r-\vb r'|^3}\,g(x',y')\,\dd x'\dd y'$（$\vb r'=(x',y',0)$，对整个平面积分）在$z>0$里调和，$\vb r$趋于平面上的点时$u$趋于那里的$g$，$|\vb r|\to\infty$时$u\to0$；这样的$u$只有这一个。$\frac z{2\pi|\vb r-\vb r'|^3}$叫作半空间的泊松核（Poisson kernel）。
+**定理 4**　设$g$在平面$z=0$上连续，在一个有界的范围以外为零。则${u(\vb r)=\iint\frac z{2\pi|\vb r-\vb r'|^3}\,g(x',y')\,\dd x'\dd y'}$（$\vb r'=(x',y',0)$，对整个平面积分）在$z>0$里调和，$\vb r$趋于平面上的点时$u$趋于那里的$g$，$|\vb r|\to\infty$时$u\to0$；这样的$u$只有这一个。$\frac z{2\pi|\vb r-\vb r'|^3}$叫作半空间的泊松核（Poisson kernel）。
 
 :::proof
 **证明思路**：$V$无界，不能用定理 3，直接验证。核是$-\frac1{2\pi}\pdv{}z\frac1{|\vb r-\vb r'|}$，$z>0$时光滑、对$\vb r$调和；$g$连续、只在有界的范围里不为零，求导可以移进积分号（区间上见[含参变量积分](lesson:math.analysis.parameter-integrals#thm-leibniz-rule)，这里同理），所以$u$调和，远处$u\to0$。核是正的，用极坐标（polar coordinates），它在平面上的积分是$\int_0^\infty\frac{zs}{(s^2+z^2)^{3/2}}\,\dd s=1$；$z\to0$时，离垂足超过$\rho$的部分只有$\frac z{\sqrt{\rho^2+z^2}}\to0$，权重集中到垂足，所以$u\to g$。唯一：差在平面上为$0$、在远处趋于零，在越来越大的半球上用:term[极值原理]{id="math.pde.maximum-principle"}。

@@ -52,7 +52,7 @@
 - id: p3
   tier: medium
   statement: |
-    两块接地的大导体板放在$x=0$和$x=d$，$d=2.0\,\mathrm{cm}$，中间均匀分布着体电荷密度$\rho_0=1.0\times10^{-6}\,\mathrm{C/m^3}$的电荷。求$x=0$那块板朝向电荷的那一面上的面电荷密度。
+    两块接地的大导体板放在$x=0$和$x=d$，$d=2.0\,\mathrm{cm}$，中间均匀分布着体电荷密度${\rho_0=1.0\times10^{-6}\,\mathrm{C/m^3}}$的电荷。求$x=0$那块板朝向电荷的那一面上的面电荷密度。
   answer:
     type: number
     value: -1.0e-6*0.020/2

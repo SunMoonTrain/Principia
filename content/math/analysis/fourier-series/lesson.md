@@ -41,7 +41,7 @@ status: reviewed
 假设$f(x)=\frac{a_0}{2}+\sum_{n=1}^\infty(a_n\cos nx+b_n\sin nx)$，并且两边乘上$\cos mx$以后可以逐项积分。由定理 1，右边只剩$a_m\cos mx\cdot\cos mx$这一项，积分是$\pi a_m$（$m=0$时是$\frac{a_0}{2}\cdot2\pi=\pi a_0$），于是$a_m=\frac1\pi\int_{-\pi}^{\pi}f(x)\cos mx\dd x$；乘上$\sin mx$同理。系数只能是这样的：
 
 ::anchor{id="def-fourier-series"}
-设$f$在$[-\pi,\pi]$上:term[可积]{id="math.analysis.riemann-integral"}。$a_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\cos nx\dd x$（$n\ge0$）和$b_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin nx\dd x$（$n\ge1$）叫作$f$的:term[傅里叶系数]{id="math.analysis.fourier-coefficients"}（Fourier coefficients）。:term[级数]{id="math.analysis.series"}（series）$\frac{a_0}{2}+\sum_{n=1}^\infty(a_n\cos nx+b_n\sin nx)$叫作$f$的:term[傅里叶级数]{id="math.analysis.fourier-series"}（Fourier series），记作$f(x)\sim\frac{a_0}{2}+\sum_{n=1}^\infty(a_n\cos nx+b_n\sin nx)$。
+设$f$在$[-\pi,\pi]$上:term[可积]{id="math.analysis.riemann-integral"}。$a_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\cos nx\dd x$（$n\ge0$）和$b_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin nx\dd x$（$n\ge1$）叫作$f$的:term[傅里叶系数]{id="math.analysis.fourier-coefficients"}（Fourier coefficients）。:term[级数]{id="math.analysis.series"}（series）${\frac{a_0}{2}+\sum_{n=1}^\infty(a_n\cos nx+b_n\sin nx)}$叫作$f$的:term[傅里叶级数]{id="math.analysis.fourier-series"}（Fourier series），记作$f(x)\sim\frac{a_0}{2}+\sum_{n=1}^\infty(a_n\cos nx+b_n\sin nx)$。
 
 为什么这样定义：上面的推导说明，$f$真能写成这样的级数（并且可以逐项积分）时，系数只能是这些。常数项写成$\frac{a_0}{2}$，是为了让$a_n$的公式在$n=0$时也成立。边界情况：中间用的是「$\sim$」而不是「$=$」：改变$f$在一点的值，积分不变，系数和级数都不变，$f$却变了，所以级数不可能处处等于$f$。级数什么时候:term[收敛]{id="math.analysis.convergent-series"}（convergent series）、收敛到什么，是[傅里叶级数的收敛](lesson:math.analysis.fourier-convergence)的问题。
 
@@ -103,7 +103,9 @@ sliders:
 
 **推导**：$a_n=0$。$b_n=\frac2\pi\int_0^\pi x\sin nx\dd x=\frac2\pi\Bigl[-\frac{x\cos nx}{n}\Bigr]_0^\pi+\frac{2}{n\pi}\int_0^\pi\cos nx\dd x=-\frac{2\cos n\pi}{n}=\frac{2(-1)^{n+1}}{n}$。所以
 
-$$x\sim2\Bigl(\sin x-\frac{\sin2x}{2}+\frac{\sin3x}{3}-\cdots\Bigr)=2\sum_{n=1}^\infty\frac{(-1)^{n+1}\sin nx}{n}.$$
+$$
+x\sim2\Bigl(\sin x-\frac{\sin2x}{2}+\frac{\sin3x}{3}-\cdots\Bigr)=2\sum_{n=1}^\infty\frac{(-1)^{n+1}\sin nx}{n}.
+$$
 
 ### 例 2　方波
 
@@ -113,7 +115,9 @@ $$x\sim2\Bigl(\sin x-\frac{\sin2x}{2}+\frac{\sin3x}{3}-\cdots\Bigr)=2\sum_{n=1}^
 
 **推导**：$b_n=\frac2\pi\int_0^\pi\sin nx\dd x=\frac{2}{n\pi}(1-\cos n\pi)$，$n$为奇数时是$\frac{4}{n\pi}$，$n$为偶数时是$0$。所以
 
-$$f(x)\sim\frac4\pi\Bigl(\sin x+\frac{\sin3x}{3}+\frac{\sin5x}{5}+\cdots\Bigr)=\frac4\pi\sum_{k=1}^\infty\frac{\sin(2k-1)x}{2k-1}.$$
+$$
+f(x)\sim\frac4\pi\Bigl(\sin x+\frac{\sin3x}{3}+\frac{\sin5x}{5}+\cdots\Bigr)=\frac4\pi\sum_{k=1}^\infty\frac{\sin(2k-1)x}{2k-1}.
+$$
 
 $f(0)$没有定义，可:term[级数]{id="math.analysis.series"}在$x=0$处每一项都是$0$，和是$0$；这又是跳跃两侧的中点。
 

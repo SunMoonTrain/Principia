@@ -7,7 +7,7 @@ goal: |
 prerequisites: [physics.newtonian-mechanics.accelerating-frames, physics.newtonian-mechanics.circular-dynamics, math.linear-algebra.cross-product]
 minutes: 29
 summary: |
-  在以$\boldsymbol\omega$转动的参考系里，要加上离心力$-m\boldsymbol\omega\times(\boldsymbol\omega\times\vb r')$和科里奥利力$-2m\boldsymbol\omega\times\vb v'$。
+  在以$\boldsymbol\omega$转动的参考系里，要加上离心力${-m\boldsymbol\omega\times(\boldsymbol\omega\times\vb r')}$和科里奥利力$-2m\boldsymbol\omega\times\vb v'$。
 status: reviewed
 ---
 

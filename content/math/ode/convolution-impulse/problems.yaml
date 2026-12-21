@@ -85,7 +85,7 @@
 - id: p6
   tier: hard
   statement: |
-    设$y''+ay'+by=0$的:term[特征方程]{id="math.ode.characteristic-equation"}（characteristic equation）有两个不同的实根$r_1$、$r_2$，$h$是冲激响应（$h(0)=0$、$h'(0)=1$），$g$连续。不用拉普拉斯变换，直接验证$y(t)=\int_0^th(t-\tau)g(\tau)\dd\tau$满足$y''+ay'+by=g$、$y(0)=y'(0)=0$。
+    设$y''+ay'+by=0$的:term[特征方程]{id="math.ode.characteristic-equation"}（characteristic equation）有两个不同的实根$r_1$、$r_2$，$h$是冲激响应（$h(0)=0$、$h'(0)=1$），$g$连续。不用拉普拉斯变换，直接验证${y(t)=\int_0^th(t-\tau)g(\tau)\dd\tau}$满足$y''+ay'+by=g$、$y(0)=y'(0)=0$。
   hints:
     - |
       写出$h(t)=\frac{e^{r_1t}-e^{r_2t}}{r_1-r_2}$，于是$h(t-\tau)$可以拆成$e^{r_it}$乘$e^{-r_i\tau}$的形式。

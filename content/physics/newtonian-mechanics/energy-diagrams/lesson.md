@@ -19,7 +19,7 @@ status: reviewed
 
 ### 势能曲线与转折点
 
-这一节的质点沿$x$轴运动，只有一个:term[保守力]{id="physics.newtonian-mechanics.conservative-force"}（conservative force）做:term[功]{id="physics.newtonian-mechanics.work"}（work），$F(x)=-U'(x)$（见[势能与机械能守恒](lesson:physics.newtonian-mechanics.potential-energy#thm-force-from-potential)），:term[机械能]{id="physics.newtonian-mechanics.mechanical-energy"}（mechanical energy）$E=\frac12mv^2+U(x)$不变。
+这一节的质点沿$x$轴运动，只有一个:term[保守力]{id="physics.newtonian-mechanics.conservative-force"}（conservative force）做:term[功]{id="physics.newtonian-mechanics.work"}（work），${F(x)=-U'(x)}$（见[势能与机械能守恒](lesson:physics.newtonian-mechanics.potential-energy#thm-force-from-potential)），:term[机械能]{id="physics.newtonian-mechanics.mechanical-energy"}（mechanical energy）$E=\frac12mv^2+U(x)$不变。
 
 ::anchor{id="def-potential-curve"}
 :term[势能]{id="physics.newtonian-mechanics.potential-energy"}$U$随位置$x$变化的曲线叫作:term[势能曲线]{id="physics.newtonian-mechanics.potential-energy-curve"}（potential energy curve）；在同一张图上再画一条高度为$E$的水平线，两者之间竖直方向的距离$E-U(x)$就是质点在$x$处的:term[动能]{id="physics.newtonian-mechanics.kinetic-energy"}（kinetic energy）。

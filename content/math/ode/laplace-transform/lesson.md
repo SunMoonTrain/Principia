@@ -20,7 +20,7 @@ status: reviewed
 ### 定义
 
 ::anchor{id="def-laplace"}
-设$f$定义在$[0,+\infty)$上。对使反常积分（improper integral）收敛的$s$，函数$F(s)=\int_0^{+\infty}e^{-st}f(t)\dd t$叫作$f$的:term[拉普拉斯变换]{id="math.ode.laplace-transform"}（Laplace transform），记作$\mathcal L\{f\}$。
+设$f$定义在$[0,+\infty)$上。对使反常积分（improper integral）收敛的$s$，函数${F(s)=\int_0^{+\infty}e^{-st}f(t)\dd t}$叫作$f$的:term[拉普拉斯变换]{id="math.ode.laplace-transform"}（Laplace transform），记作$\mathcal L\{f\}$。
 
 为什么这样定义：$e^{-st}$在$t$大时迅速衰减，把$f$在远处的增长压下去，反常积分才可能收敛；$s$越大，压得越狠。积分把$t$的函数变成$s$的函数，下面会看到，$f'$的变换就是$sF(s)-f(0)$。边界情况：$f\equiv1$时$\int_0^{+\infty}e^{-st}\dd t=\frac1s$，只在$s>0$时收敛，$s\le0$时积分发散。
 

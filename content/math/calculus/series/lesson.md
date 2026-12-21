@@ -20,7 +20,7 @@ status: reviewed
 ### 部分和与收敛
 
 ::anchor{id="def-series"}
-给定数列$\{a_n\}$，把它的项依次用加号连起来，$a_1+a_2+\cdots+a_n+\cdots$，叫作:term[级数]{id="math.calculus.series"}（series），记作$\sum_{n=1}^\infty a_n$，$a_n$叫作它的通项（general term）。前$n$项的和$S_n=a_1+a_2+\cdots+a_n$叫作:term[部分和]{id="math.calculus.partial-sum"}（partial sum）。如果部分和组成的数列$\{S_n\}$是:term[收敛数列]{id="math.calculus.convergent-sequence"}（convergent sequence），:term[极限]{id="math.calculus.sequence-limit"}（limit of a sequence）是$S$，就说级数收敛（converge），$S$叫作级数的和，记作$\sum_{n=1}^\infty a_n=S$；否则说级数发散（diverge）。
+给定数列$\{a_n\}$，把它的项依次用加号连起来，$a_1+a_2+\cdots+a_n+\cdots$，叫作:term[级数]{id="math.calculus.series"}（series），记作$\sum_{n=1}^\infty a_n$，$a_n$叫作它的通项（general term）。前$n$项的和${S_n=a_1+a_2+\cdots+a_n}$叫作:term[部分和]{id="math.calculus.partial-sum"}（partial sum）。如果部分和组成的数列$\{S_n\}$是:term[收敛数列]{id="math.calculus.convergent-sequence"}（convergent sequence），:term[极限]{id="math.calculus.sequence-limit"}（limit of a sequence）是$S$，就说级数收敛（converge），$S$叫作级数的和，记作$\sum_{n=1}^\infty a_n=S$；否则说级数发散（diverge）。
 
 为什么这样定义：无穷多次加法做不完，只能先加有限项，再看$n\to\infty$时部分和的极限。开头的$\frac12+\frac14+\cdots$，$S_n=1-\frac1{2^n}\to1$，和是$1$，正是走过的路程；$1-1+1-\cdots$的部分和在$1$和$0$之间来回跳，是:term[发散数列]{id="math.calculus.divergent-sequence"}（divergent sequence），级数发散。边界情况：发散的级数不能随意加括号，$(1-1)+(1-1)+\cdots$像是$0$，$1+(-1+1)+(-1+1)+\cdots$又像是$1$，这正说明它没有和。
 
@@ -34,9 +34,9 @@ $a\ne0$时，:term[级数]{id="math.calculus.series"}$a+aq+aq^2+\cdots=\sum_{n=0
 ::anchor{id="thm-geometric-series"}
 **定理**　$|q|<1$时几何级数收敛，和是$\frac a{1-q}$；$|q|\ge1$时发散。
 
-道理：$q\ne1$时，由等比数列的求和公式，前$n$项的和$S_n=\frac{a(1-q^n)}{1-q}$。$0<|q|<1$时记$\frac1{|q|}=1+h$（$h>0$），由二项式定理$(1+h)^n\ge1+nh$，所以$|q|^n\le\frac1{1+nh}\to0$，于是$S_n\to\frac a{1-q}$。$|q|\ge1$时$|aq^n|\ge|a|$，通项不趋于$0$，由下面的定理，级数发散。
+道理：$q\ne1$时，由等比数列的求和公式，前$n$项的和$S_n=\frac{a(1-q^n)}{1-q}$。$0<|q|<1$时记${\frac1{|q|}=1+h}$（$h>0$），由二项式定理$(1+h)^n\ge1+nh$，所以$|q|^n\le\frac1{1+nh}\to0$，于是$S_n\to\frac a{1-q}$。$|q|\ge1$时$|aq^n|\ge|a|$，通项不趋于$0$，由下面的定理，级数发散。
 
-为什么有用：循环小数就是几何级数，$0.\dot9=\frac9{10}+\frac9{100}+\cdots$，首项$\frac9{10}$、公比$\frac1{10}$，和是$\frac{9/10}{1-1/10}=1$。边界情况：求和公式只在$|q|<1$时成立，硬把$q=2$代进去，会得到$1+2+4+\cdots=-1$这样的荒唐结果。
+为什么有用：循环小数就是几何级数，$0.\dot9=\frac9{10}+\frac9{100}+\cdots$，首项$\frac9{10}$、公比$\frac1{10}$，和是$\frac{9/10}{1-1/10}=1$。边界情况：求和公式只在$|q|<1$时成立，硬把$q=2$代进去，会得到${1+2+4+\cdots=-1}$这样的荒唐结果。
 
 ### 通项趋于零
 

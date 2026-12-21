@@ -78,7 +78,7 @@ $1\,\mathrm{mol}$物质的质量叫作:term[摩尔质量]{id="physics.thermal-ph
 ::anchor{id="def-boltzmann-constant"}
 代入$n=\frac N{N_{\mathrm A}}$，得$pV=N\kB T$，$\kB=\frac R{N_{\mathrm A}}=1.380\,649\times10^{-23}\,\mathrm{J/K}$叫作:term[玻尔兹曼常量]{id="physics.thermal-physics.boltzmann-constant"}（Boltzmann constant），是规定的精确值。
 
-为什么这样定义：$\kB$按每个分子说话，讲分子运动时方便；$N_{\mathrm A}$、$\kB$都精确，$R=N_{\mathrm A}\kB=8.314\,462\,618\ldots\,\mathrm{J/(mol\cdot K)}$也精确。边界情况：$N$是分子个数，$n$是:term[物质的量]{id="physics.thermal-physics.amount-of-substance"}，差一个因子$N_{\mathrm A}$，不能混用。
+为什么这样定义：$\kB$按每个分子说话，讲分子运动时方便；$N_{\mathrm A}$、$\kB$都精确，${R=N_{\mathrm A}\kB=8.314\,462\,618\ldots\,\mathrm{J/(mol\cdot K)}}$也精确。边界情况：$N$是分子个数，$n$是:term[物质的量]{id="physics.thermal-physics.amount-of-substance"}，差一个因子$N_{\mathrm A}$，不能混用。
 
 ::anchor{id="def-number-density"}
 单位体积里的分子数$\frac NV$叫作:term[数密度]{id="physics.thermal-physics.number-density"}（number density），$p=\frac NV\kB T$：同温同压下，各种气体的数密度相同。

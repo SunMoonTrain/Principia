@@ -24,7 +24,7 @@ status: reviewed
 ::anchor{id="def-restoring-force"}
 质点沿直线运动，离开平衡位置（合力为零的位置）时受到的、指向平衡位置的合力叫作:term[回复力]{id="physics.oscillations-waves.restoring-force"}（restoring force）。以平衡位置为原点，回复力和位移成正比、写成$F=-kx$（$k$是正的常量）时，说回复力是线性的。
 
-为什么这样定义：回复力是按作用起的名，弹力、重力的分力或几个力的合力都可以充当。线性回复力最常见：$F(x)$在$0$处可导、$F(0)=0$时，由泰勒公式（Taylor's formula），$F(x)=F'(0)x+o(x)$（见[泰勒公式](lesson:math.calculus.taylor-polynomial#thm-peano)），$F'(0)<0$时平衡位置附近近似是$k=-F'(0)$的线性回复力。边界情况：$F=-cx^3$（$c>0$）也是回复力，可$F'(0)=0$，偏离再小也不近似是线性的。
+为什么这样定义：回复力是按作用起的名，弹力、重力的分力或几个力的合力都可以充当。线性回复力最常见：$F(x)$在$0$处可导、$F(0)=0$时，由泰勒公式（Taylor's formula），${F(x)=F'(0)x+o(x)}$（见[泰勒公式](lesson:math.calculus.taylor-polynomial#thm-peano)），$F'(0)<0$时平衡位置附近近似是$k=-F'(0)$的线性回复力。边界情况：$F=-cx^3$（$c>0$）也是回复力，可$F'(0)=0$，偏离再小也不近似是线性的。
 
 用点表示对时间求导：$\dot x=\dv xt$，$\ddot x=\frac{\dd^2x}{\dd t^2}$。只受线性回复力时，由牛顿第二定律$m\ddot x=-kx$，即
 
@@ -35,7 +35,7 @@ $$
 ### 简谐运动
 
 ::anchor{id="def-shm"}
-质点的位移随时间按$x=A\cos(\omega t+\varphi)$变化（$A>0$，$\omega>0$），这样的运动叫作:term[简谐运动]{id="physics.oscillations-waves.simple-harmonic-motion"}（simple harmonic motion），也叫简谐振动。$A$叫作:term[振幅]{id="physics.oscillations-waves.amplitude"}（amplitude），$\omega$叫作:term[角频率]{id="physics.oscillations-waves.angular-frequency"}（angular frequency），$\omega t+\varphi$叫作:term[相位]{id="physics.oscillations-waves.phase"}（phase），$t=0$时的相位$\varphi$叫作:term[初相]{id="physics.oscillations-waves.initial-phase"}（initial phase）。运动每隔$T=\frac{2\pi}\omega$重复一次，$T$叫作:term[周期]{id="physics.oscillations-waves.period"}（period）；单位时间里重复的次数$f=\frac1T=\frac\omega{2\pi}$叫作:term[频率]{id="physics.oscillations-waves.frequency"}（frequency），单位是赫兹（Hz）。
+质点的位移随时间按$x=A\cos(\omega t+\varphi)$变化（$A>0$，$\omega>0$），这样的运动叫作:term[简谐运动]{id="physics.oscillations-waves.simple-harmonic-motion"}（simple harmonic motion），也叫简谐振动。$A$叫作:term[振幅]{id="physics.oscillations-waves.amplitude"}（amplitude），$\omega$叫作:term[角频率]{id="physics.oscillations-waves.angular-frequency"}（angular frequency），$\omega t+\varphi$叫作:term[相位]{id="physics.oscillations-waves.phase"}（phase），$t=0$时的相位$\varphi$叫作:term[初相]{id="physics.oscillations-waves.initial-phase"}（initial phase）。运动每隔$T=\frac{2\pi}\omega$重复一次，$T$叫作:term[周期]{id="physics.oscillations-waves.period"}（period）；单位时间里重复的次数${f=\frac1T=\frac\omega{2\pi}}$叫作:term[频率]{id="physics.oscillations-waves.frequency"}（frequency），单位是赫兹（Hz）。
 
 为什么这样定义：余弦是最简单的周期函数，写成正弦也一样，$A\sin(\omega t+\varphi)=A\cos\bigl(\omega t+\varphi-\frac\pi2\bigr)$，只是初相差$\frac\pi2$。要求$A>0$、$\omega>0$，振幅和初相才由运动唯一确定，否则$-A$和$\varphi+\pi$给出同一个运动；相位说的是振到了一个周期里的哪一步。边界情况：振幅为$0$是静止在平衡位置，不算简谐运动；初相差$2\pi$的整数倍是同一个运动，通常取在$(-\pi,\pi]$里。
 
@@ -62,7 +62,7 @@ $$
 
 ![参考圆：P 绕圆心 O 逆时针匀速转动，OP 和 x 轴正方向的夹角是相位 ωt+φ，P 在 x 轴上的投影 Q 做简谐运动。P 的速度 v、加速度 a 沿竖直的虚线投影到 x 轴上，就是 Q 的速度和加速度。速度和加速度各按各的比例画](reference-circle.svg)
 
-图中$P$的速度$v$（蓝）沿切线、加速度$a$（绿）指向圆心，它们的水平分量就是投影$Q$的速度和加速度。此刻$Q$在平衡位置左边、往左走，加速度却指向平衡位置，所以越走越慢，到$x=-A$就折回来。
+图中$P$的速度$v$（蓝）沿切线、加速度$a$（绿）指向圆心，它们的水平分量就是投影$Q$的速度和加速度。此刻$Q$在平衡位置左边、往左走，加速度却指向平衡位置，所以越走越慢，到${x=-A}$就折回来。
 
 ## 例题
 

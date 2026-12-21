@@ -33,7 +33,7 @@ status: reviewed
 ::anchor{id="def-zones"}
 以$P$为中心，把孔所在的波阵面分成一圈圈圆环，使相邻两圈边界到$P$的距离依次相差半个波长，即第$m$圈的外边界到$P$的距离是$L+\frac{m\lambda}2$，这些圆环叫作:term[菲涅耳半波带]{id="physics.optics.half-period-zone"}（Fresnel half-period zones），简称半波带。
 
-为什么这样定义：相邻两个半波带上对应的点到$P$的距离相差$\frac\lambda2$，:term[次波]{id="physics.optics.secondary-wavelet"}到达$P$时相位相反，相互抵消，这正是[单缝衍射](lesson:physics.optics.single-slit-diffraction#thm-single-slit-dark)里配对抵消的办法，只是缝上的一段段换成了一圈圈。由$\sqrt{L^2+r_m^2}=L+\frac{m\lambda}2$，角度小时第$m$圈的外半径$r_m\approx\sqrt{m\lambda L}$，各个半波带的面积$\pi(r_m^2-r_{m-1}^2)$都约为$\pi\lambda L$，一样大。边界情况：$\lambda=500\,\mathrm{nm}$、$L=1\,\mathrm m$时，第一个半波带的半径只有约$0.7\,\mathrm{mm}$，半径$1\,\mathrm{cm}$的孔里就有约$200$个半波带。
+为什么这样定义：相邻两个半波带上对应的点到$P$的距离相差$\frac\lambda2$，:term[次波]{id="physics.optics.secondary-wavelet"}到达$P$时相位相反，相互抵消，这正是[单缝衍射](lesson:physics.optics.single-slit-diffraction#thm-single-slit-dark)里配对抵消的办法，只是缝上的一段段换成了一圈圈。由$\sqrt{L^2+r_m^2}=L+\frac{m\lambda}2$，角度小时第$m$圈的外半径$r_m\approx\sqrt{m\lambda L}$，各个半波带的面积${\pi(r_m^2-r_{m-1}^2)}$都约为$\pi\lambda L$，一样大。边界情况：$\lambda=500\,\mathrm{nm}$、$L=1\,\mathrm m$时，第一个半波带的半径只有约$0.7\,\mathrm{mm}$，半径$1\,\mathrm{cm}$的孔里就有约$200$个半波带。
 
 ::anchor{id="thm-zones"}
 定理（半波带的叠加）：$P$点的光振动是各个半波带的贡献之和，第$m$个半波带贡献的振幅$a_m$随$m$缓慢减小，相邻两个相位相反。圆孔里恰好露出$m$个半波带时，$P$点的合振幅约为$\frac{a_1}2+\frac{a_m}2$（$m$为奇数）或$\frac{a_1}2-\frac{a_m}2$（$m$为偶数）；不加任何遮挡时约为$A_0=\frac{a_1}2$。
@@ -87,7 +87,7 @@ sliders:
       圆孔或圆屏的半径$a$（$\mathrm{mm}$）
 :::
 
-平行光（波长$500\,\mathrm{nm}$）照射半径为$a$的圆孔或圆屏。横轴是观察点离孔的距离$L$（$\mathrm m$，图上写作$x$），纵轴是轴上的光强，以不加遮挡时为$1$，按上面不计倾斜的式子$I=4I_0\sin^2\frac{N\pi}2$算出。孔里露出的半波带数$N=\frac{a^2}{\lambda L}$，观察点从远处移近，$N$增大，光强在$0$和$4$之间起伏；比$N=1$的位置更远，光强一路下降，进入:term[夫琅禾费衍射]{id="physics.optics.fraunhofer-diffraction"}的范围。圆屏阴影的中心，按同样的近似，光强一直等于不加遮挡时，这就是:term[泊松亮斑]{id="physics.optics.poisson-spot"}；滑块把半径加大，起伏的位置都往远处挪。
+平行光（波长$500\,\mathrm{nm}$）照射半径为$a$的圆孔或圆屏。横轴是观察点离孔的距离$L$（$\mathrm m$，图上写作$x$），纵轴是轴上的光强，以不加遮挡时为$1$，按上面不计倾斜的式子$I=4I_0\sin^2\frac{N\pi}2$算出。孔里露出的半波带数$N=\frac{a^2}{\lambda L}$，观察点从远处移近，$N$增大，光强在$0$和$4$之间起伏；比${N=1}$的位置更远，光强一路下降，进入:term[夫琅禾费衍射]{id="physics.optics.fraunhofer-diffraction"}的范围。圆屏阴影的中心，按同样的近似，光强一直等于不加遮挡时，这就是:term[泊松亮斑]{id="physics.optics.poisson-spot"}；滑块把半径加大，起伏的位置都往远处挪。
 
 ## 例题
 

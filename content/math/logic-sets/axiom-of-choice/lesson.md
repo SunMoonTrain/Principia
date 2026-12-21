@@ -36,7 +36,7 @@ proofPolicy: sketch
 **定理**　设$n$是正整数，$A_1,A_2,\dots,A_n$都是非空集合，则$\{A_i\}_{i\in\{1,2,\dots,n\}}$有选择函数，证明不用选择公理。
 
 :::proof
-**证明**：对$n$归纳。$n=1$时，$A_1$非空，有$a\in A_1$，令$f(1)=a$。设$n$时成立，给了$n+1$个：由:term[归纳假设]{id="math.logic-sets.induction-hypothesis"}（induction hypothesis），前$n$个有选择函数$f$；$A_{n+1}$非空，有$a\in A_{n+1}$，补上$f(n+1)=a$。
+**证明**：对$n$归纳。$n=1$时，$A_1$非空，有$a\in A_1$，令$f(1)=a$。设$n$时成立，给了${n+1}$个：由:term[归纳假设]{id="math.logic-sets.induction-hypothesis"}（induction hypothesis），前$n$个有选择函数$f$；$A_{n+1}$非空，有$a\in A_{n+1}$，补上$f(n+1)=a$。
 :::
 
 策梅洛（Ernst Zermelo）把选择公理说成：一些:term[两两不相交]{id="math.logic-sets.pairwise-disjoint"}（pairwise disjoint）的非空集合，总有一个集合$C$，和其中每一个恰有一个公共元素。因为两两不相交，选择函数的:term[像集]{id="math.logic-sets.range"}（range）就是这样的$C$；反过来见第 5 题（1）。从无穷多个:term[等价类]{id="math.logic-sets.equivalence-class"}（equivalence class）里各挑一个:term[代表元]{id="math.logic-sets.representative"}（representative）、又写不出规则时，用的就是它。[复合映射与逆映射](lesson:math.logic-sets.composition-inverse)说的「每个:term[满射]{id="math.logic-sets.surjective"}（surjective）都有:term[右逆]{id="math.logic-sets.right-inverse"}（right inverse）」是另一种说法。
@@ -97,7 +97,7 @@ proofPolicy: sketch
 
 **推导**：$P$由满足前一条的所有子集组成，按$\subseteq$排，$\{0\}\in P$。设$C$是$P$的非空的:term[链]{id="math.logic-sets.chain"}，$U$是$C$中各集合的:term[并]{id="math.logic-sets.family-union"}；$U$中任意两个不同的数各在$C$的某个集合里，两个集合一个包含另一个，所以它们同在大的那个里，差是无理数。于是$U\in P$，是$C$的:term[上界]{id="math.logic-sets.upper-bound"}。
 
-由佐恩引理，$P$有:term[极大元]{id="math.logic-sets.maximal-element"}$M$。任取实数$x$：$x\in M$时$x-x=0$是有理数；$x\notin M$时$M\cup\{x\}$不在$P$里，而$M$中不同的数之差都是无理数，所以有$m\in M$使$x-m$是有理数。概率论的[维塔利集](lesson:math.probability.vitali-set)（Vitali set）就是$[0,1)$里这样的集合。
+由佐恩引理，$P$有:term[极大元]{id="math.logic-sets.maximal-element"}$M$。任取实数$x$：$x\in M$时$x-x=0$是有理数；$x\notin M$时${M\cup\{x\}}$不在$P$里，而$M$中不同的数之差都是无理数，所以有$m\in M$使$x-m$是有理数。概率论的[维塔利集](lesson:math.probability.vitali-set)（Vitali set）就是$[0,1)$里这样的集合。
 
 ## 常见误区
 

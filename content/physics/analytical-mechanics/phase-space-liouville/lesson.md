@@ -112,7 +112,7 @@ sliders:
 
 **推导**：$\frac{\partial H}{\partial p}=\frac{p}{ml^2}=0$，$\frac{\partial H}{\partial\theta}=mgl\sin\theta=0$，平衡点是$(0,0)$和$(\pm\pi,0)$，后两个是同一个位置（摆球竖直朝上）。$(0,0)$处$H$取最小值$-mgl$，是中心；$(\pm\pi,0)$处$H=mgl$，沿$\theta$方向$H$取极大、沿$p$方向取极小，是鞍点。
 
-等值线$\frac{p^2}{2ml^2}=E+mgl\cos\theta$要求右边不小于零。$-mgl<E<mgl$时，$\theta$只能在$\cos\theta\ge-\frac{E}{mgl}$的范围里，相轨道是闭曲线，摆球来回摆；$E>mgl$时任何$\theta$都可以，$p$永不为零，相轨道是上下两条波浪线，摆球绕悬点转圈。$E=mgl$时
+等值线$\frac{p^2}{2ml^2}=E+mgl\cos\theta$要求右边不小于零。$-mgl<E<mgl$时，$\theta$只能在${\cos\theta\ge-\frac{E}{mgl}}$的范围里，相轨道是闭曲线，摆球来回摆；$E>mgl$时任何$\theta$都可以，$p$永不为零，相轨道是上下两条波浪线，摆球绕悬点转圈。$E=mgl$时
 
 $$
 p^2=2m^2gl^3(1+\cos\theta)=4m^2gl^3\cos^2\frac{\theta}{2},\qquad p=\pm2ml^2\sqrt{\frac{g}{l}}\cos\frac{\theta}{2}.

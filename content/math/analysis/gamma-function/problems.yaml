@@ -134,7 +134,7 @@
     - |
       $\sin2\pi(x+1)=\sin2\pi x$，所以$f(x+1)=x\Gamma(x)\bigl(1+\frac12\sin2\pi x\bigr)=xf(x)$；$f(1)=\Gamma(1)\cdot1=1$；$1+\frac12\sin2\pi x\ge\frac12$，所以$f>0$。
 
-      要加的条件是$\ln f$为凸函数，即$f$对数凸（logarithmically convex）。玻尔-莫勒鲁普定理（Bohr-Mollerup theorem）说：在$(0,+\infty)$上满足$f(x+1)=xf(x)$、$f(1)=1$并且$\ln f$为凸函数的正函数只有$\Gamma$。$\ln\Gamma$确实是凸的（可以由施瓦茨不等式（Schwarz inequality）证明$\Gamma\Gamma''\ge(\Gamma')^2$）。
+      要加的条件是$\ln f$为凸函数，即$f$对数凸（logarithmically convex）。玻尔-莫勒鲁普定理（Bohr-Mollerup theorem）说：在$(0,+\infty)$上满足$f(x+1)=xf(x)$、${f(1)=1}$并且$\ln f$为凸函数的正函数只有$\Gamma$。$\ln\Gamma$确实是凸的（可以由施瓦茨不等式（Schwarz inequality）证明$\Gamma\Gamma''\ge(\Gamma')^2$）。
 
       上面的$f$不满足这个条件：记$h(x)=\ln\bigl(1+\frac12\sin2\pi x\bigr)$，在$\sin2\pi x=1$的点$h''=-\frac{4\pi^2}{3}\approx-13.2$，而$(\ln\Gamma)''$在$(1,2)$里只有$1$左右，所以$\ln f=\ln\Gamma+h$在那里不是凸的。只要「光滑」，就挡不住这种摆动；对数凸把摆动排除掉了。
   reference: |

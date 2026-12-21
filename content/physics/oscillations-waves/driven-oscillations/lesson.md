@@ -83,7 +83,7 @@ sliders:
 
 **为什么想到这么做**：先算$\omega_0$、$\gamma$和$\frac{F_0}m$，再代进稳态的振幅和相位的式子。
 
-**推导**：$\omega_0=\sqrt{\frac{80}{0.20}}=20\,\mathrm{rad/s}$，$\gamma=\frac{0.80}{0.20}=4.0\,\mathrm{s^{-1}}$，$Q=5$，$\frac{F_0}m=2.0\,\mathrm{m/s^2}$。$\omega=15\,\mathrm{rad/s}$时，$\omega_0^2-\omega^2=175$，$\gamma\omega=60$，$\sqrt{175^2+60^2}=185$，$A=\frac{2.0}{185}\,\mathrm m\approx1.08\,\mathrm{cm}$，$\delta=\arctan\frac{60}{175}\approx0.330$。$\omega=20\,\mathrm{rad/s}$时$A=\frac{2.0}{4.0\times20}\,\mathrm m=2.5\,\mathrm{cm}$，$\delta=\frac\pi2$，正是静态位移$\frac{F_0}k=0.50\,\mathrm{cm}$的$Q=5$倍。
+**推导**：$\omega_0=\sqrt{\frac{80}{0.20}}=20\,\mathrm{rad/s}$，$\gamma=\frac{0.80}{0.20}=4.0\,\mathrm{s^{-1}}$，$Q=5$，$\frac{F_0}m=2.0\,\mathrm{m/s^2}$。$\omega=15\,\mathrm{rad/s}$时，$\omega_0^2-\omega^2=175$，$\gamma\omega=60$，$\sqrt{175^2+60^2}=185$，$A=\frac{2.0}{185}\,\mathrm m\approx1.08\,\mathrm{cm}$，$\delta=\arctan\frac{60}{175}\approx0.330$。$\omega=20\,\mathrm{rad/s}$时$A=\frac{2.0}{4.0\times20}\,\mathrm m=2.5\,\mathrm{cm}$，$\delta=\frac\pi2$，正是静态位移${\frac{F_0}k=0.50\,\mathrm{cm}}$的$Q=5$倍。
 
 ### 例 2　由共振曲线求品质因数
 

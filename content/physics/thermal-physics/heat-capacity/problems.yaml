@@ -190,7 +190,7 @@
     - |
       （1）沿等容过程$V$不变，$\dd\Phi=\delta Q=nC_{V,\mathrm m}\dd T$，所以$\Phi_T=nC_{V,\mathrm m}$；沿等温过程$T$不变，$\dd\Phi=\delta Q=p\,\dd V$，所以$\Phi_V=\frac{nRT}V$。于是$\Phi_{TV}=0$，$\Phi_{VT}=\frac{nR}V\ne0$，和[偏导数](lesson:math.vector-calculus.partial-derivatives#thm-schwarz)里混合偏导数相等的定理矛盾。所以这样的$\Phi$不存在：$\delta Q$只是一小段过程里吸的热，不是哪个状态函数的微小改变，这正是写$\delta$不写$\dd$的原因。
 
-      （2）是。令$S(T,V)=nC_{V,\mathrm m}\ln T+nR\ln V$，沿任何准静态过程，$\dd S=nC_{V,\mathrm m}\frac{\dd T}T+nR\frac{\dd V}V=\frac{\delta Q}T$（用了$p=\frac{nRT}V$）。除以$T$以后，$\delta Q$变成了一个状态函数的微小改变；以后会知道，这个函数就是熵（entropy），所以记作$S$，见[克劳修斯不等式与熵](lesson:physics.thermal-physics.entropy)，[恰当方程](lesson:math.ode.exact-equations)第 7 题把$\frac1T$叫作积分因子（integrating factor）。
+      （2）是。令$S(T,V)=nC_{V,\mathrm m}\ln T+nR\ln V$，沿任何准静态过程，${\dd S=nC_{V,\mathrm m}\frac{\dd T}T+nR\frac{\dd V}V=\frac{\delta Q}T}$（用了$p=\frac{nRT}V$）。除以$T$以后，$\delta Q$变成了一个状态函数的微小改变；以后会知道，这个函数就是熵（entropy），所以记作$S$，见[克劳修斯不等式与熵](lesson:physics.thermal-physics.entropy)，[恰当方程](lesson:math.ode.exact-equations)第 7 题把$\frac1T$叫作积分因子（integrating factor）。
 
       （3）等温膨胀：$\int\delta Q=nRT_1\ln2$，$\int\frac{\delta Q}T=nR\ln2$。先等压后等容：等压段温度升到$2T_1$，$\int\delta Q=nC_{p,\mathrm m}T_1$，$\int\frac{\delta Q}T=nC_{p,\mathrm m}\ln2$；等容段降回$T_1$，$\int\delta Q=-nC_{V,\mathrm m}T_1$，$\int\frac{\delta Q}T=-nC_{V,\mathrm m}\ln2$。合起来$\int\delta Q=nRT_1$，和等温膨胀的$nRT_1\ln2$不同；$\int\frac{\delta Q}T=n(C_{p,\mathrm m}-C_{V,\mathrm m})\ln2=nR\ln2$，由迈耶公式，和等温膨胀的相同。
   reference: |

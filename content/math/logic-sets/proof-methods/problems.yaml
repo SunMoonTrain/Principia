@@ -40,7 +40,7 @@
     - |
       设$|5x|<0.03$等价于$|x|<c$。$\delta\le c$时，满足$|x|<\delta$的$x$都满足$|x|<c$；$\delta>c$时，$x=c$满足$|x|<\delta$，它使$|5x|<0.03$成立吗？
     - |
-      $\delta\le0.006$时，$|x|<\delta$推出$|x|<0.006$，即$|5x|<0.03$，够用。$\delta>0.006$时，$x=0.006$满足$|x|<\delta$，可$|5x|=0.03$，不小于$0.03$，不够用。所以最大的$\delta$是$0.006$。
+      $\delta\le0.006$时，$|x|<\delta$推出$|x|<0.006$，即$|5x|<0.03$，够用。$\delta>0.006$时，${x=0.006}$满足$|x|<\delta$，可$|5x|=0.03$，不小于$0.03$，不够用。所以最大的$\delta$是$0.006$。
   solution: |
     $|5x|<0.03$等价于$|x|<0.006$。$\delta\le0.006$时，满足$|x|<\delta$的$x$都满足$|x|<0.006$，即$|5x|<0.03$；$\delta>0.006$时，$x=0.006$满足$|x|<\delta$，可$|5x|=0.03$，不小于$\varepsilon$。所以最大的$\delta$是$0.006$。
 
@@ -57,13 +57,13 @@
     - |
       先解出$2$附近使$|x^2-4|<1$成立的$x$，再看以$2$为中心的开区间$(2-\delta,2+\delta)$什么时候整个落在里面。
     - |
-      $|x^2-4|<1$就是$3<x^2<5$；对正数$x$，它就是$\sqrt3<x<\sqrt5$。开区间$(2-\delta,2+\delta)$落在$(\sqrt3,\sqrt5)$里，要$\delta\le2-\sqrt3$且$\delta\le\sqrt5-2$。这两个数哪个小？
+      $|x^2-4|<1$就是$3<x^2<5$；对正数$x$，它就是$\sqrt3<x<\sqrt5$。开区间${(2-\delta,2+\delta)}$落在$(\sqrt3,\sqrt5)$里，要$\delta\le2-\sqrt3$且$\delta\le\sqrt5-2$。这两个数哪个小？
     - |
-      $2-\sqrt3=\frac1{2+\sqrt3}$，$\sqrt5-2=\frac1{\sqrt5+2}$，后者的分母大，所以$\sqrt5-2<2-\sqrt3$。$\delta\le\sqrt5-2$时，$\delta<2-\sqrt3$，即$2-\delta>\sqrt3$，又$2+\delta\le\sqrt5$，满足$|x-2|<\delta$的$x$都在$\sqrt3$和$\sqrt5$之间，所以$3<x^2<5$，够用。$\delta>\sqrt5-2$时，$x=\sqrt5$满足$|x-2|<\delta$，可$|x^2-4|=1$，不够用。所以最大的$\delta$是$\sqrt5-2$。
+      $2-\sqrt3=\frac1{2+\sqrt3}$，$\sqrt5-2=\frac1{\sqrt5+2}$，后者的分母大，所以$\sqrt5-2<2-\sqrt3$。${\delta\le\sqrt5-2}$时，$\delta<2-\sqrt3$，即$2-\delta>\sqrt3$，又$2+\delta\le\sqrt5$，满足$|x-2|<\delta$的$x$都在$\sqrt3$和$\sqrt5$之间，所以$3<x^2<5$，够用。$\delta>\sqrt5-2$时，$x=\sqrt5$满足$|x-2|<\delta$，可$|x^2-4|=1$，不够用。所以最大的$\delta$是$\sqrt5-2$。
   solution: |
     $|x^2-4|<1$即$3<x^2<5$，对正数$x$就是$\sqrt3<x<\sqrt5$。$2-\sqrt3=\frac1{2+\sqrt3}$，$\sqrt5-2=\frac1{\sqrt5+2}$，后者的分母大，所以$\sqrt5-2<2-\sqrt3$。
 
-    $\delta\le\sqrt5-2$时，由$\delta<2-\sqrt3$得$2-\delta>\sqrt3$，又$2+\delta\le\sqrt5$，所以满足$|x-2|<\delta$的$x$都满足$\sqrt3<x<\sqrt5$，于是$3<x^2<5$，即$|x^2-4|<1$，够用。$\delta>\sqrt5-2$时，$x=\sqrt5$满足$|x-2|<\delta$，可$|x^2-4|=1$，不小于$1$，不够用。所以最大的$\delta$是$\sqrt5-2$，约为$0.236$。
+    $\delta\le\sqrt5-2$时，由$\delta<2-\sqrt3$得$2-\delta>\sqrt3$，又$2+\delta\le\sqrt5$，所以满足${|x-2|<\delta}$的$x$都满足$\sqrt3<x<\sqrt5$，于是$3<x^2<5$，即$|x^2-4|<1$，够用。${\delta>\sqrt5-2}$时，$x=\sqrt5$满足${|x-2|<\delta}$，可$|x^2-4|=1$，不小于$1$，不够用。所以最大的$\delta$是$\sqrt5-2$，约为$0.236$。
 
 - id: p4
   tier: medium
@@ -95,7 +95,7 @@
     - |
       （1）照$\sqrt2$是无理数的证明写：反设$\sqrt3=\frac pq$，$p$、$q$是除了$1$没有别的公共正因数的正整数，平方以后看$p$、$q$能不能被$3$整除。要用[直接证明与逆否证明](lesson:math.logic-sets.direct-proof)第 5 题证过的事实：整数$n$是$3$的倍数，当且仅当$n^2$是$3$的倍数。
     - |
-      （1）由$p^2=3q^2$，$p^2$是$3$的倍数，所以$p$也是；设$p=3k$，再看$q$。（2）由$p^2=4q^2$能推出$p$是$4$的倍数吗？试试$p=2$、$p=6$。
+      （1）由$p^2=3q^2$，$p^2$是$3$的倍数，所以$p$也是；设$p=3k$，再看$q$。（2）由${p^2=4q^2}$能推出$p$是$4$的倍数吗？试试$p=2$、$p=6$。
     - |
       （1）反证：设$\sqrt3$是有理数。它是正数，可设$\sqrt3=\frac pq$，$p$、$q$是除了$1$没有别的公共正因数的正整数。平方得$p^2=3q^2$，$p^2$是$3$的倍数，由[直接证明与逆否证明](lesson:math.logic-sets.direct-proof)第 5 题，$p$是$3$的倍数；设$p=3k$，代入得$q^2=3k^2$，同理$q$也是$3$的倍数。$3$是$p$、$q$的公共正因数，矛盾，所以$\sqrt3$是无理数。
 

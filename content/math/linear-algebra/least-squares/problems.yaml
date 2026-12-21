@@ -116,7 +116,7 @@
     - |
       $P\vb b=A\hat{\vb x}$，$\hat{\vb x}$是最小二乘解。
     - |
-      $P^2=A(A\T A)^{-1}A\T A(A\T A)^{-1}A\T$，中间消掉一对。转置（transpose）用$(XYZ)\T=Z\T Y\T X\T$和$(A\T A)\T=A\T A$。
+      $P^2=A(A\T A)^{-1}A\T A(A\T A)^{-1}A\T$，中间消掉一对。转置（transpose）用${(XYZ)\T=Z\T Y\T X\T}$和$(A\T A)\T=A\T A$。
     - |
       $P\vb b=A\hat{\vb x}=\operatorname{proj}_{C(A)}\vb b$：$P$是向列空间作正交投影的矩阵。$P^2=A(A\T A)^{-1}(A\T A)(A\T A)^{-1}A\T=P$，投影两次和一次一样；$P\T=A\bigl((A\T A)^{-1}\bigr)\T A\T=P$。$A$可逆时，$P=AA^{-1}(A\T)^{-1}A\T=I$：列空间是整个$\R^n$，每个向量的投影是它自己。
   reference: |

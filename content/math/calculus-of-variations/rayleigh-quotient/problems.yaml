@@ -59,7 +59,7 @@
     - |
       $\int_0^1x\cos^2\pi x\,\dd x=\frac14$，分子是$\frac{3\pi^2}{4}$，分母是$\frac12$，上界是$\frac{3\pi^2}{2}\approx14.80$。
   solution: |
-    分子$\pi^2\int_0^1(1+x)\cos^2\pi x\,\dd x=\pi^2\bigl(\frac12+\frac14\bigr)=\frac{3\pi^2}{4}$，其中$\int_0^1x\cos^2\pi x\,\dd x$和$\int_0^1(1-x)\cos^2\pi x\,\dd x$相等，和为$\frac12$。分母$\int_0^1\sin^2\pi x\,\dd x=\frac12$，所以$\lambda_1\le\frac{3\pi^2}{2}\approx14.80$。数值解方程得$\lambda_1\approx14.34$；张力处处不小于$1$，所以$\lambda_1\ge\pi^2$，结果和这一点一致。
+    分子$\pi^2\int_0^1(1+x)\cos^2\pi x\,\dd x=\pi^2\bigl(\frac12+\frac14\bigr)=\frac{3\pi^2}{4}$，其中$\int_0^1x\cos^2\pi x\,\dd x$和${\int_0^1(1-x)\cos^2\pi x\,\dd x}$相等，和为$\frac12$。分母$\int_0^1\sin^2\pi x\,\dd x=\frac12$，所以$\lambda_1\le\frac{3\pi^2}{2}\approx14.80$。数值解方程得$\lambda_1\approx14.34$；张力处处不小于$1$，所以$\lambda_1\ge\pi^2$，结果和这一点一致。
 
 - id: p4
   tier: medium

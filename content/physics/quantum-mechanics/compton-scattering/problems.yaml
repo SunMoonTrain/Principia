@@ -65,7 +65,7 @@
     - |
       $\frac1{E'}=\frac1{1.33\,\mathrm{MeV}}+\frac2{0.511\,\mathrm{MeV}}\approx4.666\,\mathrm{MeV^{-1}}$，$E'\approx0.214\,\mathrm{MeV}$，最大动能$E-E'\approx1.33\,\mathrm{MeV}-0.214\,\mathrm{MeV}\approx1.12\,\mathrm{MeV}$。
   solution: |
-    电子原来静止，由能量守恒，散射后它的能量减去静能，也就是它的动能，等于光子丢掉的能量$E-E'$。由$\frac1{E'}=\frac1E+\frac{1-\cos\theta}{m_{\mathrm e}c^2}$，$\theta=180^\circ$时$E'$最小：$\frac1{E'}=\frac1{1.33}+\frac2{0.511}\approx4.666$（单位$\mathrm{MeV^{-1}}$），$E'\approx0.214\,\mathrm{MeV}$。所以反冲电子的动能最大是$1.33\,\mathrm{MeV}-0.214\,\mathrm{MeV}\approx1.12\,\mathrm{MeV}$，这时电子沿入射方向飞出。
+    电子原来静止，由能量守恒，散射后它的能量减去静能，也就是它的动能，等于光子丢掉的能量$E-E'$。由$\frac1{E'}=\frac1E+\frac{1-\cos\theta}{m_{\mathrm e}c^2}$，$\theta=180^\circ$时$E'$最小：${\frac1{E'}=\frac1{1.33}+\frac2{0.511}\approx4.666}$（单位$\mathrm{MeV^{-1}}$），$E'\approx0.214\,\mathrm{MeV}$。所以反冲电子的动能最大是$1.33\,\mathrm{MeV}-0.214\,\mathrm{MeV}\approx1.12\,\mathrm{MeV}$，这时电子沿入射方向飞出。
 
     用探测器测这种$\gamma$射线时，光子在探测器里发生康普顿散射、散射光子又逃出去，记下的只是电子的动能，它从零一直分布到$1.12\,\mathrm{MeV}$，到这里陡然降下来。能谱（energy spectrum）上的这个位置叫作康普顿边缘（Compton edge）。
 
@@ -122,7 +122,7 @@
 
     （1）用四维动量守恒求弹回的光子的能量$\varepsilon'$，以$\mathrm{MeV}$为单位。
 
-    （2）记激光光子的能量为$\varepsilon$，电子的洛伦兹因子为$\gamma_u=\frac{E_{\mathrm e}}{m_{\mathrm e}c^2}$。证明$\gamma_u\gg1$且$\gamma_u\varepsilon\ll m_{\mathrm e}c^2$时$\varepsilon'\approx4\gamma_u^2\varepsilon$，并和（1）的结果比较。
+    （2）记激光光子的能量为$\varepsilon$，电子的洛伦兹因子为$\gamma_u=\frac{E_{\mathrm e}}{m_{\mathrm e}c^2}$。证明$\gamma_u\gg1$且${\gamma_u\varepsilon\ll m_{\mathrm e}c^2}$时$\varepsilon'\approx4\gamma_u^2\varepsilon$，并和（1）的结果比较。
 
     （3）这样的装置可以用来做什么？
   hints:

@@ -102,7 +102,7 @@ sliders:
 
 ### 例 2　绕核运动的电子产生的磁场
 
-按玻尔模型的经典图像，氢原子里的电子以$2.19\times10^6\,\mathrm{m/s}$的速率绕原子核做半径为$5.29\times10^{-11}\,\mathrm m$的圆周运动。估计它在原子核处产生的:term[磁场]{id="physics.electromagnetism.magnetic-field"}。
+按玻尔模型的经典图像，氢原子里的电子以$2.19\times10^6\,\mathrm{m/s}$的速率绕原子核做半径为${5.29\times10^{-11}\,\mathrm m}$的圆周运动。估计它在原子核处产生的:term[磁场]{id="physics.electromagnetism.magnetic-field"}。
 
 **为什么想到这么做**：$\beta\approx0.0073$，远小于$1$，:term[速度场]{id="physics.electromagnetism.velocity-field"}对应的磁场就是低速时的结果$B=\frac{\mu_0}{4\pi}\frac{qv}{R^2}$（速度和半径垂直）。电子做圆周运动，有加速度，可在原子核处加速度沿着$\uv R$，:term[辐射场]{id="physics.electromagnetism.radiation-field"}带来的磁场只有上面这个磁场的约$\beta^2$倍，可以不计。
 

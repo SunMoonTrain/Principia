@@ -55,7 +55,7 @@ status: reviewed
 
 ![四条轨道共用一个力心 O 和同一个近心点，近心点在力心右边。最里面是偏心率 e = 0 的圆；e = 0.6 的椭圆向左伸得很远，力心在它的一个焦点上，不在中心；e = 1 的抛物线和 e = 1.6 的双曲线都向左边张开、一去不回，双曲线张得更开。左上角的图例说明每条线是哪一种轨道](orbits.svg)
 
-四条轨道的力心都在$O$，:term[近心点]{id="physics.newtonian-mechanics.pericenter"}也在同一处，只是质点在近心点的:term[速率]{id="physics.newtonian-mechanics.speed"}（speed）不同：由$p=\frac{L^2}{mk}$和$r_{\text{近}}=\frac p{1+e}$，近心点处速率越大，$e$越大。$e=0$时速率正好等于圆轨道的速率；速率增大，轨道拉成椭圆，力心偏在一个焦点上；速率达到刚好能逃到无穷远的值时是抛物线，再大就是双曲线。
+四条轨道的力心都在$O$，:term[近心点]{id="physics.newtonian-mechanics.pericenter"}也在同一处，只是质点在近心点的:term[速率]{id="physics.newtonian-mechanics.speed"}（speed）不同：由${p=\frac{L^2}{mk}}$和$r_{\text{近}}=\frac p{1+e}$，近心点处速率越大，$e$越大。$e=0$时速率正好等于圆轨道的速率；速率增大，轨道拉成椭圆，力心偏在一个焦点上；速率达到刚好能逃到无穷远的值时是抛物线，再大就是双曲线。
 
 ## 例题
 

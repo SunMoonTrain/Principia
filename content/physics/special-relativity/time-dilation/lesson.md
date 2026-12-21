@@ -43,7 +43,7 @@ status: reviewed
 ::anchor{id="def-lorentz-factor"}
 对速度$v$（$|v|<c$），$\gamma=\frac{1}{\sqrt{1-v^2/c^2}}$叫作:term[洛伦兹因子]{id="physics.special-relativity.lorentz-factor"}（Lorentz factor），常把$\frac vc$记作$\beta$，于是$\gamma=\frac1{\sqrt{1-\beta^2}}$。
 
-为什么这样定义：下面的定理里，两个:term[惯性系]{id="physics.special-relativity.inertial-frame"}之间时间的比例正是这个数。它总是不小于$1$，$v=0$时等于$1$，$|v|$接近$c$时趋于无穷大；$|v|\ll c$时$\gamma\approx1+\frac{v^2}{2c^2}$，因为$\bigl(1+\frac{v^2}{2c^2}\bigr)^2\bigl(1-\frac{v^2}{c^2}\bigr)=1-\frac{3v^4}{4c^4}-\frac{v^6}{4c^6}$和$1$只差$\frac{v^4}{c^4}$量级。边界情况：$|v|\ge c$时根号里不是正数，$\gamma$没有定义，以后会看到这和物体不能达到光速有关。
+为什么这样定义：下面的定理里，两个:term[惯性系]{id="physics.special-relativity.inertial-frame"}之间时间的比例正是这个数。它总是不小于$1$，$v=0$时等于$1$，$|v|$接近$c$时趋于无穷大；$|v|\ll c$时$\gamma\approx1+\frac{v^2}{2c^2}$，因为${\bigl(1+\frac{v^2}{2c^2}\bigr)^2\bigl(1-\frac{v^2}{c^2}\bigr)=1-\frac{3v^4}{4c^4}-\frac{v^6}{4c^6}}$和$1$只差$\frac{v^4}{c^4}$量级。边界情况：$|v|\ge c$时根号里不是正数，$\gamma$没有定义，以后会看到这和物体不能达到光速有关。
 
 ::anchor{id="thm-time-dilation"}
 定理（:term[时间延缓]{id="physics.special-relativity.time-dilation"}，time dilation）：两个:term[事件]{id="physics.special-relativity.event"}在惯性系$S'$里发生在同一地点，:term[固有时]{id="physics.special-relativity.proper-time"}为$\Delta\tau$；$S'$相对惯性系$S$以速度$v$运动，那么在$S$里这两个事件相隔$\Delta t=\gamma\Delta\tau$。

@@ -21,7 +21,9 @@ status: reviewed
 
 先试最直接的办法：时刻$t$把每一点$x$送到$(1-t)x$，即
 
-$$H(x,t)=(1-t)x,\qquad x\in\R^2,\ 0\le t\le1.$$
+$$
+H(x,t)=(1-t)x,\qquad x\in\R^2,\ 0\le t\le1.
+$$
 
 $t=0$时每一点都不动，$t=1$时都到了原点。中间的每一时刻，平面都缩小到原来的$1-t$倍。
 
@@ -47,7 +49,9 @@ $\R^n$的子集$Y$里任意两点$p$、$q$连成的线段${\{(1-s)p+sq:0\le s\le
 
 为什么这样定义：在凸集里，从一点沿直线走到另一点，不会走出去。下面的定理要的正是这一条。例：$\R^n$、线段、区间都是凸集。:term[开球]{id="math.topology.open-ball"}（open ball）$B(a,r)$也是：设$p$、$q$在里面，由:term[三角不等式]{id="math.topology.triangle-inequality"}（triangle inequality），
 
-$$|(1-s)p+sq-a|\le(1-s)|p-a|+s|q-a|<(1-s)r+sr=r.$$
+$$
+|(1-s)p+sq-a|\le(1-s)|p-a|+s|q-a|<(1-s)r+sr=r.
+$$
 
 闭球（closed ball）同理。反例：圆周${S^1=\{x\in\R^2:|x|=1\}}$不是凸集，$(1,0)$、$(-1,0)$连成的线段经过原点。边界情况：$\varnothing$和单点集都是凸集，前者没有两点可取，后者只能取同一点。
 
@@ -61,7 +65,9 @@ $$|(1-s)p+sq-a|\le(1-s)|p-a|+s|q-a|<(1-s)r+sr=r.$$
 
 由[四则运算的定理](lesson:math.topology.product-topology#thm-arithmetic)，$H$的每个坐标都连续。再由映到:term[积空间]{id="math.topology.product-space"}的定理，$H$是到$\R^n$的连续映射。它的像落在$Y$里，由限制那条定理的 (2)，它也是到$Y$的连续映射。两头是
 
-$$H(x,0)=f(x),\qquad H(x,1)=g(x).$$
+$$
+H(x,0)=f(x),\qquad H(x,1)=g(x).
+$$
 :::
 
 读法：所到的空间是凸集时，任意两个映射都能沿直线渐变成彼此。反例：凸这个条件少不了。不凸时线段可以跑出所到的空间，式子给出的就不再是到那里的映射，见例 1 的对照。
@@ -80,7 +86,9 @@ $$H(x,0)=f(x),\qquad H(x,1)=g(x).$$
 
 (3) 设$H$是从$f$到$g$的同伦。再设$K$是从$g$到$k$的同伦。前一半时间以加倍的速度做$H$，后一半做$K$：
 
-$$L(x,t)=\begin{cases}H(x,2t),&0\le t\le\frac12,\\K(x,2t-1),&\frac12\le t\le1.\end{cases}$$
+$$
+L(x,t)=\begin{cases}H(x,2t),&0\le t\le\frac12,\\K(x,2t-1),&\frac12\le t\le1.\end{cases}
+$$
 
 $t=\frac12$时两行都给出$g(x)$。${X\times[0,\frac12]}$是$[0,\frac12]$在$\mathrm{pr}_2$下的原像（preimage），是:term[闭集]{id="math.topology.closed-set"}（closed set），见[闭集的原像](lesson:math.topology.continuous-maps#thm-closed-preimage)。${X\times[\frac12,1]}$也是。在这两块上，$L$分别是$H$、$K$与一个分量都连续的映射的复合，所以限制都连续。
 
@@ -132,7 +140,9 @@ $t=\frac12$时两行都给出$g(x)$。${X\times[0,\frac12]}$是$[0,\frac12]$在$
 :::proof
 **证明**：把直线同伦定理里的$X$取成$[0,1]$，就知道$H$是同伦。每个时刻都有
 
-$$H(0,t)=(1-t)x+tx=x,\qquad H(1,t)=(1-t)y+ty=y,$$
+$$
+H(0,t)=(1-t)x+tx=x,\qquad H(1,t)=(1-t)y+ty=y,
+$$
 
 所以它是道路同伦。
 :::
@@ -169,7 +179,9 @@ $$H(0,t)=(1-t)x+tx=x,\qquad H(1,t)=(1-t)y+ty=y,$$
 
 $H$从$\gamma\circ\varphi$变到$\gamma$。因为$\varphi(0)=0$、$\varphi(1)=1$，每个时刻都有
 
-$$H(0,t)=\gamma(0),\qquad H(1,t)=\gamma(1).$$
+$$
+H(0,t)=\gamma(0),\qquad H(1,t)=\gamma(1).
+$$
 
 所以$H$是:term[道路同伦]{id="math.topology.path-homotopy"}。
 :::
@@ -194,7 +206,9 @@ $$H(0,t)=\gamma(0),\qquad H(1,t)=\gamma(1).$$
 
 **推导**：$r$:term[连续]{id="math.topology.continuous-map"}，见[四则运算的定理](lesson:math.topology.product-topology#thm-arithmetic)后面的读法。令
 
-$$H(x,t)=(1-t)x+t\frac x{|x|}=\Bigl(1-t+\frac t{|x|}\Bigr)x.$$
+$$
+H(x,t)=(1-t)x+t\frac x{|x|}=\Bigl(1-t+\frac t{|x|}\Bigr)x.
+$$
 
 $1-t$与$\frac t{|x|}$都不是负数，也不同时为零。所以括号里的系数是正数，$H(x,t)$不是原点。
 
@@ -212,7 +226,9 @@ $1-t$与$\frac t{|x|}$都不是负数，也不同时为零。所以括号里的�
 
 **推导**：令
 
-$$H(x,t)=\bigl(x_1\cos\pi t-x_2\sin\pi t,\ x_1\sin\pi t+x_2\cos\pi t\bigr).$$
+$$
+H(x,t)=\bigl(x_1\cos\pi t-x_2\sin\pi t,\ x_1\sin\pi t+x_2\cos\pi t\bigr).
+$$
 
 $\cos\pi t$、$\sin\pi t$是投影$\mathrm{pr}_2$与初等函数（elementary function）的复合，连续。由四则运算的定理和映到:term[积空间]{id="math.topology.product-space"}的定理，$H$是${X\times[0,1]\to\R^2}$的连续映射。展开平方和，可得$|H(x,t)|=|x|$。
 
@@ -225,7 +241,9 @@ $\cos\pi t$、$\sin\pi t$是投影$\mathrm{pr}_2$与初等函数（elementary fu
 - 「:term[可缩]{id="math.topology.contractible"}就是和单点空间:term[同胚]{id="math.topology.homeomorphism"}（homeomorphic）。」不对：平面可缩，可它有无穷多个点，和单点空间之间连双射（bijection）都没有。:term[同伦]{id="math.topology.homotopy"}允许把许多点挤到一起，同胚不许。
 - 「每一时刻的映射都:term[连续]{id="math.topology.continuous-map"}、每一点随时间连续地动，就是同伦。」不对：把[积拓扑](lesson:math.topology.product-topology)一节常见误区第 2 条的例子乘以$2$，把$y$当作时间。在${[0,1]\times[0,1]}$上令$H(0,0)=0$，其余各点
 
-  $$H(x,t)=\frac{2xt}{x^2+t^2}.$$
+  $$
+  H(x,t)=\frac{2xt}{x^2+t^2}.
+  $$
 
   那里验过，固定时间看各点、固定一点看时间都连续，合起来却在原点不连续。它不满足的，正是定义要的$H$在:term[积空间]{id="math.topology.product-space"}上连续这一条。
 

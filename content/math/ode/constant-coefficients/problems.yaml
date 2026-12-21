@@ -76,16 +76,33 @@
     - |
       (1) $(xe^{rx})'=(1+rx)e^{rx}$，$(xe^{rx})''=(2r+r^2x)e^{rx}$。(2) $L[u+iv]=L[u]+iL[v]$，实部、虚部都要为零。
     - |
-      (1) $L[xe^{rx}]=(2r+r^2x)e^{rx}+a(1+rx)e^{rx}+bxe^{rx}=(r^2+ar+b)xe^{rx}+(2r+a)e^{rx}=p(r)xe^{rx}+p'(r)e^{rx}$。$r$是重根时$p(r)=p'(r)=0$，所以$L[xe^{rx}]=0$。
+      (1)
 
-      (2) 由欧拉公式，$z=e^{(\alpha+\beta i)x}=u+iv$，$u=e^{\alpha x}\cos\beta x$，$v=e^{\alpha x}\sin\beta x$。复指数（complex exponential）的求导法则和实的一样，$L[z]=p(\alpha+\beta i)z=0$；$a$、$b$是实数，$L[z]=L[u]+iL[v]$，实部、虚部都为零，所以$L[u]=L[v]=0$。$W(u,v)=uv'-u'v=e^{2\alpha x}\bigl(\cos\beta x(\alpha\sin\beta x+\beta\cos\beta x)-(\alpha\cos\beta x-\beta\sin\beta x)\sin\beta x\bigr)=\beta e^{2\alpha x}\ne0$。
+      $$
+      \begin{aligned}
+      L[xe^{rx}]&=(2r+r^2x)e^{rx}+a(1+rx)e^{rx}+bxe^{rx}\\
+      &=(r^2+ar+b)xe^{rx}+(2r+a)e^{rx}=p(r)xe^{rx}+p'(r)e^{rx} .
+      \end{aligned}
+      $$
+
+      $r$是重根时$p(r)=p'(r)=0$，所以$L[xe^{rx}]=0$。
+
+      (2) 由欧拉公式，$z=e^{(\alpha+\beta i)x}=u+iv$，$u=e^{\alpha x}\cos\beta x$，$v=e^{\alpha x}\sin\beta x$。复指数（complex exponential）的求导法则和实的一样，$L[z]=p(\alpha+\beta i)z=0$；$a$、$b$是实数，$L[z]=L[u]+iL[v]$，实部、虚部都为零，所以$L[u]=L[v]=0$。
+
+      $$
+      \begin{aligned}
+      W(u,v)&=uv'-u'v\\
+      &=e^{2\alpha x}\bigl(\cos\beta x(\alpha\sin\beta x+\beta\cos\beta x)-(\alpha\cos\beta x-\beta\sin\beta x)\sin\beta x\bigr)\\
+      &=\beta e^{2\alpha x}\ne0 .
+      \end{aligned}
+      $$
   reference: |
     (1) 直接求导得$L[xe^{rx}]=p(r)xe^{rx}+p'(r)e^{rx}$，重根时$p(r)=p'(r)=0$。(2) $L[e^{(\alpha+\beta i)x}]=0$，系数是实数，实部、虚部分别为零；$W=\beta e^{2\alpha x}\ne0$。
 
 - id: p6
   tier: hard
   statement: |
-    方程$x^2y''+axy'+by=0$（$x>0$，$a$、$b$是常数）叫作欧拉方程（Cauchy–Euler equation）。证明：令$x=e^t$，把$y$看成$t$的函数，方程化成常系数方程$\ddot y+(a-1)\dot y+by=0$（点表示对$t$求导）。再用它求$x^2y''-xy'+y=0$的通解。
+    方程$x^2y''+axy'+by=0$（$x>0$，$a$、$b$是常数）叫作欧拉方程（Cauchy–Euler equation）。证明：令$x=e^t$，把$y$看成$t$的函数，方程化成常系数方程${\ddot y+(a-1)\dot y+by=0}$（点表示对$t$求导）。再用它求$x^2y''-xy'+y=0$的通解。
   hints:
     - |
       由链式法则（chain rule），$\dot y=\frac{\dd y}{\dd t}=xy'$。再求一次导。

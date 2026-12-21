@@ -79,7 +79,7 @@ $g$的连续性：记$M$为$|f|$在$R$上的最大值，则$|g(x,t)-g(x_0,t_0)|\
 无穷区间上的:term[含参变量积分]{id="math.analysis.parameter-integral"}$F(y)=\int_a^\infty f(x,y)\dd x$，是$F_n(y)=\int_a^nf(x,y)\dd x$当$n\to\infty$时的:term[极限]{id="math.analysis.sequence-limit"}（limit of a sequence，lim）。定理 1、2 用在每个$F_n$上，再用[一致收敛与极限交换](lesson:math.analysis.uniform-limit-theorems)里的定理把极限搬过去；要的是:term[一致收敛]{id="math.analysis.uniform-convergence"}（uniform convergence），下面用一个积分收敛的函数$g$把尾巴一起压住。
 
 ::anchor{id="thm-leibniz-improper"}
-**定理 4**　设$f$和$\frac{\partial f}{\partial y}$在$[a,+\infty)\times[c,d]$上:term[连续]{id="math.analysis.continuous-function"}，对每个$y\in[c,d]$，$\int_a^\infty f(x,y)\dd x$收敛；又有$[a,+\infty)$上的连续函数$g$，使$\bigl|\frac{\partial f}{\partial y}(x,y)\bigr|\le g(x)$，并且$\int_a^\infty g(x)\dd x$收敛。则$F(y)=\int_a^\infty f(x,y)\dd x$在$[c,d]$上:term[可导]{id="math.analysis.differentiable-function"}，$F'(y)=\int_a^\infty\frac{\partial f}{\partial y}(x,y)\dd x$。
+**定理 4**　设$f$和$\frac{\partial f}{\partial y}$在$[a,+\infty)\times[c,d]$上:term[连续]{id="math.analysis.continuous-function"}，对每个$y\in[c,d]$，$\int_a^\infty f(x,y)\dd x$收敛；又有$[a,+\infty)$上的连续函数$g$，使$\bigl|\frac{\partial f}{\partial y}(x,y)\bigr|\le g(x)$，并且$\int_a^\infty g(x)\dd x$收敛。则${F(y)=\int_a^\infty f(x,y)\dd x}$在$[c,d]$上:term[可导]{id="math.analysis.differentiable-function"}，$F'(y)=\int_a^\infty\frac{\partial f}{\partial y}(x,y)\dd x$。
 
 :::proof
 **证明**：对整数$n>a$，令$F_n(y)=\int_a^nf(x,y)\dd x$。由定理 2 和定理 1，$F_n'(y)=\int_a^n\frac{\partial f}{\partial y}(x,y)\dd x$，它是连续函数。由反常积分的比较判别法（comparison test），$G(y)=\int_a^\infty\frac{\partial f}{\partial y}(x,y)\dd x$收敛，并且$|G(y)-F_n'(y)|\le\int_n^\infty g(x)\dd x$，右边与$y$无关、趋于$0$，所以$F_n'$在$[c,d]$上一致收敛于$G$。又$F_n(y)\to F(y)$，由[一致收敛与极限交换](lesson:math.analysis.uniform-limit-theorems#thm-derivative-interchange)的定理 3，$F$可导，$F'=G$。
@@ -120,7 +120,9 @@ sliders:
 
 **推导**：对$0<x<1$，$\int_a^bx^y\dd y=\Bigl[\frac{x^y}{\ln x}\Bigr]_{y=a}^{y=b}=\frac{x^b-x^a}{\ln x}$。令$0<x\le1$时$f(x,y)=x^y$，$f(0,y)=0$；因为$x^y\le x^a\to0$（$x\to0^+$），$f$在$[0,1]\times[a,b]$上:term[连续]{id="math.analysis.continuous-function"}。由定理 3，
 
-$$\int_0^1\frac{x^b-x^a}{\ln x}\dd x=\int_0^1\Bigl(\int_a^bx^y\dd y\Bigr)\dd x=\int_a^b\Bigl(\int_0^1x^y\dd x\Bigr)\dd y=\int_a^b\frac{\dd y}{y+1}=\ln\frac{b+1}{a+1}.$$
+$$
+\int_0^1\frac{x^b-x^a}{\ln x}\dd x=\int_0^1\Bigl(\int_a^bx^y\dd y\Bigr)\dd x=\int_a^b\Bigl(\int_0^1x^y\dd x\Bigr)\dd y=\int_a^b\frac{\dd y}{y+1}=\ln\frac{b+1}{a+1}.
+$$
 
 $x\to0^+$、$x\to1^-$时被积函数分别趋于$0$和$b-a$，在两端补上这两个值以后连续，左边是普通的积分。
 
@@ -132,7 +134,9 @@ $x\to0^+$、$x\to1^-$时被积函数分别趋于$0$和$b-a$，在两端补上这
 
 **推导**：取$0<c<a<d$，在$[0,+\infty)\times[c,d]$上令$f(x,y)=e^{-yx^2}$，则$\frac{\partial f}{\partial y}=-x^2e^{-yx^2}$，$\bigl|\frac{\partial f}{\partial y}\bigr|\le x^2e^{-cx^2}=g(x)$。$x^4e^{-cx^2}$:term[有界]{id="math.analysis.bounded-function"}（bounded function），设不超过$K$，则$x\ge1$时$g(x)\le\frac{K}{x^2}$，所以$\int_0^\infty g$收敛。由定理 4，$F(y)=\int_0^\infty e^{-yx^2}\dd x=\frac{\sqrt\pi}{2}y^{-1/2}$:term[可导]{id="math.analysis.differentiable-function"}，并且
 
-$$\int_0^\infty x^2e^{-ax^2}\dd x=-F'(a)=\frac{\sqrt\pi}{4}a^{-3/2}.$$
+$$
+\int_0^\infty x^2e^{-ax^2}\dd x=-F'(a)=\frac{\sqrt\pi}{4}a^{-3/2}.
+$$
 
 ## 常见误区
 

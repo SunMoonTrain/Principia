@@ -30,7 +30,7 @@
       - |
         把长度单位从米换成厘米、时间单位不变，同一种材料的:term[扩散系数]{id="math.pde.diffusion-coefficient"}$D$的数值变为原来的$10^4$倍
       - |
-        温度的单位从摄氏度换成开尔文（各处的读数都加上$273.15$），:term[热方程]{id="math.pde.heat-equation"}$u_t=D\Delta u$的形式不变
+        温度的单位从摄氏度换成开尔文（各处的读数都加上$273.15$），:term[热方程]{id="math.pde.heat-equation"}${u_t=D\Delta u}$的形式不变
       - |
         热流密度$\vb q$指向温度升高最快的方向
       - |
@@ -44,7 +44,7 @@
     - |
       A 给定的是$u$本身的值（$0\,^\circ\mathrm C$），B 中$1\,\mathrm{m^2}=10^4\,\mathrm{cm^2}$，C 中常数的导数为零，这三项都对。D、E 都不对：热流沿$-\nabla u$，$\kappa$和$c$同时加倍时$D$不变。选 A、B、C。
   solution: |
-    A：冰水混合物保持$0\,^\circ\mathrm C$，边界上给定的是$u$本身的值，是狄利克雷边界条件，对。B：$D$的单位是$\mathrm{m^2/s}$，$1\,\mathrm{m^2/s}=10^4\,\mathrm{cm^2/s}$，数值变为原来的$10^4$倍，对。C：$w=u+273.15$时$w_t=u_t$、$\Delta w=\Delta u$，$w$满足同一个方程，对。
+    A：冰水混合物保持$0\,^\circ\mathrm C$，边界上给定的是$u$本身的值，是狄利克雷边界条件，对。B：$D$的单位是$\mathrm{m^2/s}$，$1\,\mathrm{m^2/s}=10^4\,\mathrm{cm^2/s}$，数值变为原来的$10^4$倍，对。C：${w=u+273.15}$时$w_t=u_t$、$\Delta w=\Delta u$，$w$满足同一个方程，对。
 
     D：由傅里叶定律$\vb q=-\kappa\nabla u$，热流指向温度下降最快的方向，不对。E：$D=\frac\kappa{c\rho}$，分子、分母都变为原来的$2$倍，$D$不变，不对。选 A、B、C。
 
@@ -108,7 +108,7 @@
 
       （2）由（1），对每个$t\ge0$，$\iiint_Vu\,\dd V$都等于$t=0$时的$\iiint_V\varphi\,\dd V$（$u$在$t=0$处连续）。记$\eta(t)$是$|u(\vb r,t)-m|$的最大值，则$\bigl|\iiint_V\varphi\,\dd V-m|V|\bigr|=\bigl|\iiint_V(u-m)\,\dd V\bigr|\le\eta(t)|V|\to0$。左边不随$t$变，只能是$0$，所以$m=\frac1{|V|}\iiint_V\varphi\,\dd V$：最后的温度是初温的平均值。
 
-      （3）不一定成立。这时导数仍是$\kappa\oint_{\partial V}\nabla u\cdot\dd\vb a$，可表面上$\nabla u\cdot\vb n$一般不为零：里面比表面热时，热量从表面流走，内能减少。例如$V$是立方体$0<x<\pi$、$0<y<\pi$、$0<z<\pi$，$u=e^{-3Dt}\sin x\sin y\sin z$满足热方程，在表面上为$0$，而$\iiint_Vc\rho u\,\dd V=8c\rho e^{-3Dt}$随时间减小。
+      （3）不一定成立。这时导数仍是$\kappa\oint_{\partial V}\nabla u\cdot\dd\vb a$，可表面上$\nabla u\cdot\vb n$一般不为零：里面比表面热时，热量从表面流走，内能减少。例如$V$是立方体$0<x<\pi$、$0<y<\pi$、$0<z<\pi$，$u=e^{-3Dt}\sin x\sin y\sin z$满足热方程，在表面上为$0$，而${\iiint_Vc\rho u\,\dd V=8c\rho e^{-3Dt}}$随时间减小。
   reference: |
     （1）$V$固定、$u_t$连续，求导移进积分号：$\dv{}t\iiint_Vc\rho u\,\dd V=\iiint_Vc\rho u_t\,\dd V=\kappa\iiint_V\divg(\nabla u)\,\dd V=\kappa\oint_{\partial V}\nabla u\cdot\dd\vb a$（热方程、散度定理）。绝热即$\nabla u\cdot\vb n=0$，用在最后一步，导数为零，内能不变。
 

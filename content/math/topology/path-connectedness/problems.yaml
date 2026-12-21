@@ -57,7 +57,9 @@
   statement: |
     $X$是$\R^2$的:term[子空间]{id="math.topology.subspace"}，由三部分组成：
 
-    $$G_+=\{(x,\sin\tfrac1x):x>0\},\quad G_-=\{(x,\sin\tfrac1x):x<0\},\quad I=\{(0,y):-1\le y\le1\}.$$
+    $$
+    G_+=\{(x,\sin\tfrac1x):x>0\},\quad G_-=\{(x,\sin\tfrac1x):x<0\},\quad I=\{(0,y):-1\le y\le1\}.
+    $$
 
     两点能用落在$X$里的:term[道路]{id="math.topology.path"}连起来，就把它们分在同一组。由讲解里连到的三条性质，这样分组不会自相矛盾。$X$一共分成几组？
   answer:
@@ -128,7 +130,9 @@
 
     下面两件事可以直接承认。以这一点为原点，这样的变换都能写成$(x,y)\mapsto(ax+by,\ cx+dy)$，把它记作$\R^4$的点$(a,b,c,d)$。这些点组成的集合$O(2)$是方程组
 
-    $$a^2+c^2=1,\qquad b^2+d^2=1,\qquad ab+cd=0$$
+    $$
+    a^2+c^2=1,\qquad b^2+d^2=1,\qquad ab+cd=0
+    $$
 
     的解集。$O(2)$当作$\R^4$的:term[子空间]{id="math.topology.subspace"}。
 
@@ -238,7 +242,9 @@
 
     （1）在三维空间里转不过去，是和第 5 题（2）同样的道理。有人说到四维空间里就转得过去。把$\R^3$看成$\R^4$里$x_4=0$的部分，令
 
-    $$R_s(x_1,x_2,x_3,x_4)=(x_1\cos\pi s-x_4\sin\pi s,\ x_2,\ x_3,\ x_1\sin\pi s+x_4\cos\pi s),\quad 0\le s\le1.$$
+    $$
+    R_s(x_1,x_2,x_3,x_4)=(x_1\cos\pi s-x_4\sin\pi s,\ x_2,\ x_3,\ x_1\sin\pi s+x_4\cos\pi s),\quad 0\le s\le1.
+    $$
 
     说明每个$R_s$保持距离，$R_0$是恒等变换。$R_1$在$\R^3$上就是照镜子。手套在中途到了哪里？
 
@@ -255,7 +261,9 @@
     - |
       （1）$R_s$只把$(x_1,x_4)$在它们的平面里转了角$\pi s$：
 
-      $$(x_1\cos\pi s-x_4\sin\pi s)^2+(x_1\sin\pi s+x_4\cos\pi s)^2=x_1^2+x_4^2.$$
+      $$
+      (x_1\cos\pi s-x_4\sin\pi s)^2+(x_1\sin\pi s+x_4\cos\pi s)^2=x_1^2+x_4^2.
+      $$
 
       $R_s$是线性的，对两点之差用这个等式，可知距离不变。$R_0$是恒等变换。$R_1$在$\R^3$上只把第一个坐标变号，就是关于平面$x_1=0$照镜子。
 

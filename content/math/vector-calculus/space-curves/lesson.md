@@ -19,7 +19,7 @@ status: reviewed
 
 ### 空间曲线和它的导数
 
-参数$t$在一个区间里变化时，$\vb r(t)=\bigl(x(t),y(t),z(t)\bigr)$描出一条空间曲线，例如$\vb r(t)=(\cos t,\sin t,0.2t)$是绕$z$轴盘旋上升的螺旋线（helix）。这种自变量只有一个的:term[向量值函数]{id="math.vector-calculus.vector-valued-function"}（vector-valued function）就是曲线的参数方程（parametric equation）；平面上的参数曲线（parametric curve）是$z$分量为零的情形。
+参数$t$在一个区间里变化时，$\vb r(t)=\bigl(x(t),y(t),z(t)\bigr)$描出一条空间曲线，例如${\vb r(t)=(\cos t,\sin t,0.2t)}$是绕$z$轴盘旋上升的螺旋线（helix）。这种自变量只有一个的:term[向量值函数]{id="math.vector-calculus.vector-valued-function"}（vector-valued function）就是曲线的参数方程（parametric equation）；平面上的参数曲线（parametric curve）是$z$分量为零的情形。
 
 ::anchor{id="def-velocity-vector"}
 $\vb r'(t)=\lim_{h\to0}\frac{\vb r(t+h)-\vb r(t)}h=\bigl(x'(t),y'(t),z'(t)\bigr)$叫作$\vb r$在$t$处的导数。$t$是时间时，$\vb r'(t)$叫作:term[速度向量]{id="math.vector-calculus.velocity-vector"}（velocity vector），它的长度$|\vb r'(t)|$叫作速率（speed）。

@@ -29,7 +29,7 @@
   solution: |
     A：$x\ge0$时$|x|=x$，$x<0$时$|x|=-x>0>x$，每个实数都满足，真。B：$x=\frac12$时$x^2=\frac14<\frac12$，真。C：同一个$x=\frac12$就是反例，假。
 
-    D：$n=0$时$0\ge0$，$n\ge1$时$n^2=n\cdot n\ge n$，每个自然数都满足，真。E：$x^2-2x-1=0$的根是$1\pm\sqrt2$，都不是整数，假。选 A、B、D。
+    D：$n=0$时$0\ge0$，$n\ge1$时$n^2=n\cdot n\ge n$，每个自然数都满足，真。E：${x^2-2x-1=0}$的根是$1\pm\sqrt2$，都不是整数，假。选 A、B、D。
 
 - id: p2
   tier: easy
@@ -129,7 +129,7 @@
 
       （2）左边为真，就是$A$中有某个元素$a$使$P(a)$真或$Q(a)$真。这个$a$使$P(a)$真时，右边前一半为真；使$Q(a)$真时，后一半为真。反过来，右边为真时，有元素使$P(x)$真，或者有元素使$Q(x)$真，这个元素就使$P(x)\lor Q(x)$真，左边为真。
 
-      （3）都不再逻辑等价。取$A=\Z$，$P(x)$为「$x$是奇数」，$Q(x)$为「$x$是偶数」。每个整数不是奇数就是偶数，所以$\forall x\in\Z,\ \bigl(P(x)\lor Q(x)\bigr)$为真；可$\bigl(\forall x\in\Z,\ P(x)\bigr)\lor\bigl(\forall x\in\Z,\ Q(x)\bigr)$为假，两半都是假的。$\bigl(\exists x\in\Z,\ P(x)\bigr)\land\bigl(\exists x\in\Z,\ Q(x)\bigr)$为真，奇数有$1$、偶数有$2$；可没有整数既是奇数又是偶数，$\exists x\in\Z,\ \bigl(P(x)\land Q(x)\bigr)$为假。
+      （3）都不再逻辑等价。取$A=\Z$，$P(x)$为「$x$是奇数」，$Q(x)$为「$x$是偶数」。每个整数不是奇数就是偶数，所以$\forall x\in\Z,\ \bigl(P(x)\lor Q(x)\bigr)$为真；可${\bigl(\forall x\in\Z,\ P(x)\bigr)\lor\bigl(\forall x\in\Z,\ Q(x)\bigr)}$为假，两半都是假的。${\bigl(\exists x\in\Z,\ P(x)\bigr)\land\bigl(\exists x\in\Z,\ Q(x)\bigr)}$为真，奇数有$1$、偶数有$2$；可没有整数既是奇数又是偶数，${\exists x\in\Z,\ \bigl(P(x)\land Q(x)\bigr)}$为假。
   reference: |
     （1）左边为真，就是$A$中每个元素$a$都使$P(a)\land Q(a)$为真，即$P(a)$、$Q(a)$都真。这和「每个$a$都使$P(a)$真」与「每个$a$都使$Q(a)$真」同时成立是一回事，也就是右边为真。两边同真，也就同假，所以逻辑等价。$A$是空集时两边都为真，同样成立。
 
@@ -175,9 +175,9 @@
 
       （2）分开证明时，「对$A$中所有$x$都成立」和「对两部分中所有$x$都成立」应当是什么关系？
     - |
-      （1）$A$是空集时，$\exists x\in A,\ \neg P(x)$找不到元素，为假，而定理要求它和$\neg\bigl(\forall x\in A,\ P(x)\bigr)$同真同假。
+      （1）$A$是空集时，$\exists x\in A,\ \neg P(x)$找不到元素，为假，而定理要求它和${\neg\bigl(\forall x\in A,\ P(x)\bigr)}$同真同假。
 
-      （2）$A_2$是空集时，$A_1$就是$A$。照这个主张，$\forall x\in A_2,\ P(x)$为假，可$\forall x\in A,\ P(x)$可能为真。拿「每个大于$2$的素数都是奇数」按奇偶分成两部分试试。
+      （2）$A_2$是空集时，$A_1$就是$A$。照这个主张，$\forall x\in A_2,\ P(x)$为假，可${\forall x\in A,\ P(x)}$可能为真。拿「每个大于$2$的素数都是奇数」按奇偶分成两部分试试。
     - |
       （1）照这个主张，$\forall x\in A,\ P(x)$为假，所以$\neg\bigl(\forall x\in A,\ P(x)\bigr)$为真；可$A$里没有元素，$\exists x\in A,\ \neg P(x)$为假。两边一真一假，定理不再成立。不管$P(x)$是什么都会这样，「所有大于$2$的偶素数都是$7$的倍数」和「所有大于$2$的偶素数都不是$7$的倍数」也都成了假命题。
 

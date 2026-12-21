@@ -109,7 +109,7 @@ sequences:
 
 $\{a_{m_j}\}$和$\{a_n\}$一样有界，由致密性定理，它有收敛的子列，记作$b_i=a_{m_{j_i}}$（$i=1,2,\dots$），设$b_i\to L'$。下标$m_{j_1}<m_{j_2}<\cdots$严格递增，所以$\{b_i\}$也是$\{a_n\}$的子列，按条件$L'=L$。
 
-另一方面，$b_i$都是$\{a_{m_j}\}$里的项，所以$|b_i-L|\ge\varepsilon_0$。取$x=b_i-L$、$y=L'-L$，由$\bigl||x|-|y|\bigr|\le|x-y|$得$\bigl||b_i-L|-|L'-L|\bigr|\le|b_i-L'|$，右边趋于$0$，由:term[夹逼定理]{id="math.analysis.squeeze-theorem"}得$|b_i-L|\to|L'-L|$。再由:term[保不等式性]{id="math.analysis.order-limit-theorem"}（order limit theorem）得$|L'-L|\ge\varepsilon_0>0$，和$L'=L$矛盾。所以$a_n\to L$。
+另一方面，$b_i$都是$\{a_{m_j}\}$里的项，所以$|b_i-L|\ge\varepsilon_0$。取$x=b_i-L$、$y=L'-L$，由${\bigl||x|-|y|\bigr|\le|x-y|}$得$\bigl||b_i-L|-|L'-L|\bigr|\le|b_i-L'|$，右边趋于$0$，由:term[夹逼定理]{id="math.analysis.squeeze-theorem"}得$|b_i-L|\to|L'-L|$。再由:term[保不等式性]{id="math.analysis.order-limit-theorem"}（order limit theorem）得$|L'-L|\ge\varepsilon_0>0$，和$L'=L$矛盾。所以$a_n\to L$。
 
 ## 常见误区
 

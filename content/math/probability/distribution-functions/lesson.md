@@ -60,7 +60,7 @@ $x$变大，$\{X\le x\}$跟着变大。要看$F$往两头、在一点左右怎�
 :::proof
 **证明**：(1) 定理 1 的证明里已有$\{X\le a\}\subseteq\{X\le b\}$，用:term[概率的单调性]{id="math.probability.monotonicity-of-probability"}（monotonicity of probability）。(2)、(3) 每个$X(\omega)$都大于某个$-n$，也不超过某个$n$，所以一个包含下一个的$\{X\le-n\}$（$n=1,2,3,\dots$）交是$\varnothing$，一个包含于下一个的$\{X\le n\}$并是$\Omega$。由概率的连续性，$F(-n)\to0$，$F(n)\to1$；再由 (1)，$x\le-n$时$0\le F(x)\le F(-n)$，$x\ge n$时$F(n)\le F(x)\le1$，所以$x\to-\infty$时$F(x)\to0$，$x\to+\infty$时$F(x)\to1$。
 
-(4) $\{X\le a+\frac1n\}$一个包含下一个，不超过每个$a+\frac1n$的数就不超过$a$，所以交是$\{X\le a\}$，$F\bigl(a+\frac1n\bigr)\to F(a)$；$a<x\le a+\frac1n$时$F(a)\le F(x)\le F\bigl(a+\frac1n\bigr)$，于是$x\to a^+$时$F(x)\to F(a)$。
+(4) $\{X\le a+\frac1n\}$一个包含下一个，不超过每个$a+\frac1n$的数就不超过$a$，所以交是$\{X\le a\}$，$F\bigl(a+\frac1n\bigr)\to F(a)$；$a<x\le a+\frac1n$时$F(a)\le F(x)\le F\bigl(a+\frac1n\bigr)$，于是${x\to a^+}$时$F(x)\to F(a)$。
 :::
 
 反过来，满足这四条的函数都是某个随机变量的分布函数，这是定理，这里不证；判断一个函数是不是分布函数，查这四条就够了。
@@ -69,7 +69,7 @@ $x$变大，$\{X\le x\}$跟着变大。要看$F$往两头、在一点左右怎�
 **定理 4**　设$X$是随机变量，$F$是它的分布函数，$a$是实数，则左极限（left-hand limit）$\lim_{x\to a^-}F(x)$存在，等于$P(X<a)$，并且$P(X=a)=F(a)-\lim_{x\to a^-}F(x)$。特别地，$F$在$a$处连续，当且仅当$P(X=a)=0$。
 
 :::proof
-**证明**：事件$\{X\le a-\frac1n\}$一个包含于下一个；$X(\omega)<a$时总有$n$使$X(\omega)\le a-\frac1n$，所以它们的并是$\{X<a\}$，由概率的连续性，$F\bigl(a-\frac1n\bigr)\to P(X<a)$。$a-\frac1n\le x<a$时，$F\bigl(a-\frac1n\bigr)\le F(x)\le P(X<a)$，所以左极限存在，等于$P(X<a)$。$\{X=a\}$是$\{X\le a\}$去掉$\{X<a\}$，由[概率的公理](lesson:math.probability.probability-axioms#thm-monotonicity)定理 4，$P(X=a)=F(a)-P(X<a)$。$F$总是右连续，在$a$处连续就是左连续（left-continuous），即左极限等于$F(a)$，也就是$P(X=a)=0$。
+**证明**：事件$\{X\le a-\frac1n\}$一个包含于下一个；$X(\omega)<a$时总有$n$使$X(\omega)\le a-\frac1n$，所以它们的并是$\{X<a\}$，由概率的连续性，$F\bigl(a-\frac1n\bigr)\to P(X<a)$。$a-\frac1n\le x<a$时，$F\bigl(a-\frac1n\bigr)\le F(x)\le P(X<a)$，所以左极限存在，等于$P(X<a)$。$\{X=a\}$是${\{X\le a\}}$去掉$\{X<a\}$，由[概率的公理](lesson:math.probability.probability-axioms#thm-monotonicity)定理 4，$P(X=a)=F(a)-P(X<a)$。$F$总是右连续，在$a$处连续就是左连续（left-continuous），即左极限等于$F(a)$，也就是$P(X=a)=0$。
 :::
 
 所以$P(X=a)>0$时，$a$是$F$的跳跃间断点（jump discontinuity，见[连续与间断](lesson:math.calculus.continuity#def-jump)），跳的高度就是$P(X=a)$；$F$的间断点（point of discontinuity）都是这样的点，有多少个见第 5 题。由定理 1、定理 4，端点取不取都算得出，例如$a<b$时，$P(a\le X\le b)=F(b)-F(a)+P(X=a)$，$P(a<X<b)=F(b)-F(a)-P(X=b)$。
@@ -102,7 +102,7 @@ $X$取哪些值的概率大于$0$，各是多少？再求$P(-1<X\le5)$和$P(-1\l
 
 过一个路口，等的时间$X$（单位：秒）总在$0$到$30$之间：正好是绿灯就不用等，$P(X=0)=0.4$；$0\le c<d\le30$时，$P(c<X\le d)$和$d-c$成正比。写出$X$的:term[分布函数]{id="math.probability.cumulative-distribution-function"}，并求$P(X\le12)$和$P(X=12)$。
 
-**为什么想到这么做**：按$x$的范围分段写$P(X\le x)$；比例系数由$P(0<X\le30)=1-0.4=0.6$定出。
+**为什么想到这么做**：按$x$的范围分段写$P(X\le x)$；比例系数由${P(0<X\le30)=1-0.4=0.6}$定出。
 
 **推导**：比例系数是$\frac{0.6}{30}=0.02$，即$0\le c<d\le30$时$P(c<X\le d)=0.02(d-c)$。$x<0$时$F(x)=0$；$0\le x<30$时$F(x)=P(X=0)+P(0<X\le x)=0.4+0.02x$；$x\ge30$时$F(x)=1$。于是$P(X\le12)=F(12)=0.64$；$F$在$12$处连续，由定理 4，$P(X=12)=0$。
 

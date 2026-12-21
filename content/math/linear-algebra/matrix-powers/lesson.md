@@ -33,7 +33,7 @@ status: reviewed
 $k$很大时，$\lambda_i^k$里模最大的那一项压倒其余各项。
 
 ::anchor{id="thm-dominant"}
-**模最大的:term[特征值]{id="math.linear-algebra.eigenvalue"}（eigenvalue）决定长期的方向**　设$A$可以:term[对角化]{id="math.linear-algebra.diagonalization"}，特征值$\lambda_1$的模比其余特征值的模都大，这样的$\lambda_1$叫作主导特征值（dominant eigenvalue）。若$\vb x=c_1\vb v_1+\dots+c_n\vb v_n$且$c_1\ne0$，则$k\to\infty$时，$\frac{A^k\vb x}{\lambda_1^k}\to c_1\vb v_1$，$A^k\vb x$的方向越来越接近$\vb v_1$。
+**模最大的:term[特征值]{id="math.linear-algebra.eigenvalue"}（eigenvalue）决定长期的方向**　设$A$可以:term[对角化]{id="math.linear-algebra.diagonalization"}，特征值$\lambda_1$的模比其余特征值的模都大，这样的$\lambda_1$叫作主导特征值（dominant eigenvalue）。若${\vb x=c_1\vb v_1+\dots+c_n\vb v_n}$且$c_1\ne0$，则$k\to\infty$时，$\frac{A^k\vb x}{\lambda_1^k}\to c_1\vb v_1$，$A^k\vb x$的方向越来越接近$\vb v_1$。
 
 :::proof
 **证明思路**：$\frac{A^k\vb x}{\lambda_1^k}=c_1\vb v_1+\sum_{i\ge2}c_i\bigl(\frac{\lambda_i}{\lambda_1}\bigr)^k\vb v_i$，各个$\bigl|\frac{\lambda_i}{\lambda_1}\bigr|<1$，它们的$k$次方都趋于$0$。

@@ -28,7 +28,7 @@
     - |
       $F=x^2+xy+y^2$，由$y(1)=1$得$C=3$。
     - |
-      $\frac{\partial M}{\partial y}=1=\frac{\partial N}{\partial x}$，恰当。$F=\int(2x+y)\dd x=x^2+xy+g(y)$，由$\frac{\partial F}{\partial y}=x+g'(y)=x+2y$得$g=y^2$，所以$F=x^2+xy+y^2$，过$(1,1)$的那条等值线是$x^2+xy+y^2=3$。$x=0$时$y^2=3$；解从$y(1)=1>0$连续地走过来，沿途$N=x+2y>0$，取正的那个，$y(0)=\sqrt3\approx1.732$。
+      $\frac{\partial M}{\partial y}=1=\frac{\partial N}{\partial x}$，恰当。$F=\int(2x+y)\dd x=x^2+xy+g(y)$，由${\frac{\partial F}{\partial y}=x+g'(y)=x+2y}$得$g=y^2$，所以$F=x^2+xy+y^2$，过$(1,1)$的那条等值线是$x^2+xy+y^2=3$。$x=0$时$y^2=3$；解从$y(1)=1>0$连续地走过来，沿途$N=x+2y>0$，取正的那个，$y(0)=\sqrt3\approx1.732$。
   solution: |
     $F=x^2+xy+y^2=3$，$x=0$时$y=\sqrt3$，填 `sqrt(3)`。
 

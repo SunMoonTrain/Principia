@@ -33,7 +33,7 @@ $$
 p_\psi=I_3(\dot\psi+\dot\varphi\cos\theta)=I_3\omega_3,\qquad p_\varphi=I_1\dot\varphi\sin^2\theta+I_3\omega_3\cos\theta .
 $$
 
-$p_\psi$是角动量（angular momentum）沿对称轴的分量，$p_\varphi$是角动量的竖直分量$L_z$（p6）。从力矩（torque）看也是这样：重力对$O$的力矩水平，$L_z$不变；它又垂直于对称轴，由上一节的第三个:term[欧拉方程]{id="physics.analytical-mechanics.euler-equations"}（Euler's equations），$I_1=I_2$、$\tau_3=0$时$\omega_3$不变。支点（pivot）不动，:term[约束力]{id="physics.analytical-mechanics.constraint-force"}（constraint force）不做功，重力是保守力（conservative force），所以能量$E=\frac12I_1(\dot\theta^2+\dot\varphi^2\sin^2\theta)+\frac{p_\psi^2}{2I_3}+Mgl\cos\theta$也守恒。
+$p_\psi$是角动量（angular momentum）沿对称轴的分量，$p_\varphi$是角动量的竖直分量$L_z$（p6）。从力矩（torque）看也是这样：重力对$O$的力矩水平，$L_z$不变；它又垂直于对称轴，由上一节的第三个:term[欧拉方程]{id="physics.analytical-mechanics.euler-equations"}（Euler's equations），$I_1=I_2$、$\tau_3=0$时$\omega_3$不变。支点（pivot）不动，:term[约束力]{id="physics.analytical-mechanics.constraint-force"}（constraint force）不做功，重力是保守力（conservative force），所以能量${E=\frac12I_1(\dot\theta^2+\dot\varphi^2\sin^2\theta)+\frac{p_\psi^2}{2I_3}+Mgl\cos\theta}$也守恒。
 
 ### 有效势
 
@@ -46,9 +46,9 @@ $$
 
 而方位角和自转角的变化率是$\dot\varphi=\frac{p_\varphi-p_\psi\cos\theta}{I_1\sin^2\theta}$、$\dot\psi=\frac{p_\psi}{I_3}-\dot\varphi\cos\theta$。
 
-证明：由$p_\varphi$的式子解出$\dot\varphi$，代进$E$，$\frac12I_1\dot\varphi^2\sin^2\theta=\frac{(p_\varphi-p_\psi\cos\theta)^2}{2I_1\sin^2\theta}$，移项即得；$\dot\psi$由$p_\psi=I_3(\dot\psi+\dot\varphi\cos\theta)$解出。
+证明：由$p_\varphi$的式子解出$\dot\varphi$，代进$E$，$\frac12I_1\dot\varphi^2\sin^2\theta=\frac{(p_\varphi-p_\psi\cos\theta)^2}{2I_1\sin^2\theta}$，移项即得；$\dot\psi$由${p_\psi=I_3(\dot\psi+\dot\varphi\cos\theta)}$解出。
 
-这和[有心力与有效势](lesson:physics.newtonian-mechanics.central-forces)里径向运动的处理一样：两个守恒的动量把$\varphi$、$\psi$消掉，只剩$\theta$在$U(\theta)$里做一维运动，$U$起着有效势（effective potential）的作用，$\theta$只能取$U(\theta)\le E'$的值。$|p_\varphi|\ne|p_\psi|$时，$\theta\to0$或$\theta\to\pi$都使$U\to+\infty$，所以$\theta$总在两个转折角（turning points）$\theta_1\le\theta\le\theta_2$之间，那里$U(\theta)=E'$、$\dot\theta=0$。
+这和[有心力与有效势](lesson:physics.newtonian-mechanics.central-forces)里径向运动的处理一样：两个守恒的动量把$\varphi$、$\psi$消掉，只剩$\theta$在$U(\theta)$里做一维运动，$U$起着有效势（effective potential）的作用，$\theta$只能取$U(\theta)\le E'$的值。${|p_\varphi|\ne|p_\psi|}$时，$\theta\to0$或$\theta\to\pi$都使$U\to+\infty$，所以$\theta$总在两个转折角（turning points）${\theta_1\le\theta\le\theta_2}$之间，那里$U(\theta)=E'$、$\dot\theta=0$。
 
 ### 匀速进动
 

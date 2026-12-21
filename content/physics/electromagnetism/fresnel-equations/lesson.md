@@ -52,7 +52,7 @@ status: reviewed
 ::anchor{id="thm-fresnel"}
 定理（菲涅耳公式，Fresnel equations）：两种不显磁性的线性介质的平面界面上没有:term[自由电荷]{id="physics.electromagnetism.free-charge"}和:term[自由电流]{id="physics.electromagnetism.free-current"}时，s 偏振的反射波、透射波和入射波的电场振幅之比是$r_{\mathrm s}=\frac{n_1\cos\theta_{\mathrm I}-n_2\cos\theta_{\mathrm T}}{n_1\cos\theta_{\mathrm I}+n_2\cos\theta_{\mathrm T}}$，$t_{\mathrm s}=\frac{2n_1\cos\theta_{\mathrm I}}{n_1\cos\theta_{\mathrm I}+n_2\cos\theta_{\mathrm T}}$；p 偏振的是$r_{\mathrm p}=\frac{n_1\cos\theta_{\mathrm T}-n_2\cos\theta_{\mathrm I}}{n_1\cos\theta_{\mathrm T}+n_2\cos\theta_{\mathrm I}}$，$t_{\mathrm p}=\frac{2n_1\cos\theta_{\mathrm I}}{n_1\cos\theta_{\mathrm T}+n_2\cos\theta_{\mathrm I}}$。这里 s 偏振的三个电场都以$+y$方向为正，p 偏振的三个电场都以平行于界面的分量沿$+x$方向为正。
 
-证明思路：s 偏振时电场都平行于界面，切向分量相等给出$E_{\mathrm I}+E_{\mathrm R}=E_{\mathrm T}$。磁场由$\vb B=\frac nc\uv k\times\vb E$算出，它的$x$分量对入射波是$-\frac{n_1}{c}E_{\mathrm I}\cos\theta_{\mathrm I}$，对沿$-z$方向走的反射波是$+\frac{n_1}{c}E_{\mathrm R}\cos\theta_{\mathrm I}$，对透射波是$-\frac{n_2}{c}E_{\mathrm T}\cos\theta_{\mathrm T}$；两侧$\mu$相同，$\vb H$的切向分量相等就是$B_x$相等，得$n_1\cos\theta_{\mathrm I}(E_{\mathrm I}-E_{\mathrm R})=n_2\cos\theta_{\mathrm T}E_{\mathrm T}$。两式联立解出$r_{\mathrm s}$、$t_{\mathrm s}$。p 偏振时三列波的磁场都垂直于入射面（下图），同样列出$E_x$相等和$H_y$相等两个方程。
+证明思路：s 偏振时电场都平行于界面，切向分量相等给出$E_{\mathrm I}+E_{\mathrm R}=E_{\mathrm T}$。磁场由${\vb B=\frac nc\uv k\times\vb E}$算出，它的$x$分量对入射波是$-\frac{n_1}{c}E_{\mathrm I}\cos\theta_{\mathrm I}$，对沿$-z$方向走的反射波是$+\frac{n_1}{c}E_{\mathrm R}\cos\theta_{\mathrm I}$，对透射波是$-\frac{n_2}{c}E_{\mathrm T}\cos\theta_{\mathrm T}$；两侧$\mu$相同，$\vb H$的切向分量相等就是$B_x$相等，得$n_1\cos\theta_{\mathrm I}(E_{\mathrm I}-E_{\mathrm R})=n_2\cos\theta_{\mathrm T}E_{\mathrm T}$。两式联立解出$r_{\mathrm s}$、$t_{\mathrm s}$。p 偏振时三列波的磁场都垂直于入射面（下图），同样列出$E_x$相等和$H_y$相等两个方程。
 
 垂直入射时两种偏振的结果相同：$r=\frac{n_1-n_2}{n_1+n_2}$，$t=\frac{2n_1}{n_1+n_2}$，$n_1=1$时就是[介质中的电磁波](lesson:physics.electromagnetism.waves-in-media)动画里反射波和透射波的振幅。$n_2>n_1$时$r<0$，反射波的电场和入射波反向，相当于相位突变了$\pi$；这和[波的反射与透射](lesson:physics.oscillations-waves.reflection-transmission)里波从轻的弦传到重的弦上、反射波倒过来是一回事，:term[折射率]{id="physics.electromagnetism.refractive-index"}大的一侧相当于重的弦。
 
@@ -61,7 +61,7 @@ status: reviewed
 ::anchor{id="def-reflectance"}
 单位时间里，反射波、透射波从界面上单位面积带走的能量和入射波带来的能量之比，分别叫作反射率（reflectance）和透射率（transmittance），记作$R$、$T$。
 
-为什么这样定义：$r$、$t$是电场振幅之比，实际测到的却是能量。反射波和入射波在同一种介质里、和法线的夹角相同，$R=r^2$；透射波的:term[强度]{id="physics.electromagnetism.intensity"}（intensity）和$n_2E_{\mathrm T}^2$成正比（见[介质中的电磁波](lesson:physics.electromagnetism.waves-in-media)第 5 题），斜着穿过界面的光束截面也和入射光束不同，所以$T=\frac{n_2\cos\theta_{\mathrm T}}{n_1\cos\theta_{\mathrm I}}t^2$，没有吸收时$R+T=1$（第 5 题）。边界情况：垂直入射时$R=\Bigl(\frac{n_1-n_2}{n_1+n_2}\Bigr)^2$，空气和玻璃（$n=1.50$）之间是$4\%$，空气和水之间约为$2\%$。
+为什么这样定义：$r$、$t$是电场振幅之比，实际测到的却是能量。反射波和入射波在同一种介质里、和法线的夹角相同，$R=r^2$；透射波的:term[强度]{id="physics.electromagnetism.intensity"}（intensity）和$n_2E_{\mathrm T}^2$成正比（见[介质中的电磁波](lesson:physics.electromagnetism.waves-in-media)第 5 题），斜着穿过界面的光束截面也和入射光束不同，所以$T=\frac{n_2\cos\theta_{\mathrm T}}{n_1\cos\theta_{\mathrm I}}t^2$，没有吸收时${R+T=1}$（第 5 题）。边界情况：垂直入射时$R=\Bigl(\frac{n_1-n_2}{n_1+n_2}\Bigr)^2$，空气和玻璃（$n=1.50$）之间是$4\%$，空气和水之间约为$2\%$。
 
 斜着入射时两种偏振的反射率不同。光从空气射到玻璃上，s 偏振的反射率随入射角增大一路增大，p 偏振的先降到零、再增大，掠射（grazing incidence）时都趋于$1$（见下面的动画）；在 p 偏振反射率为零的那个角度，反射光里只剩 s 偏振。湖面、路面的反光里 s 偏振占多数，电场基本平行于地面，偏振太阳镜只让电场竖直的光通过，就能挡掉大部分反光（例 2）；这个角度在[反射偏振与布儒斯特角](lesson:physics.optics.brewster-angle)里讲。
 

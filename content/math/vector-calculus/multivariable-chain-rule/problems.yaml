@@ -87,7 +87,7 @@
 - id: p6
   tier: hard
   statement: |
-    可微函数$f(x,y)$满足：对所有$t>0$和所有$(x,y)$，$f(tx,ty)=t^kf(x,y)$。这样的$f$叫作$k$次齐次函数（homogeneous function）。证明$xf_x+yf_y=kf$，并用$f(x,y)=x^3-2xy^2$验证。
+    可微函数$f(x,y)$满足：对所有$t>0$和所有$(x,y)$，$f(tx,ty)=t^kf(x,y)$。这样的$f$叫作$k$次齐次函数（homogeneous function）。证明$xf_x+yf_y=kf$，并用${f(x,y)=x^3-2xy^2}$验证。
   hints:
     - |
       把等式两边都看成$t$的函数，对$t$求导，再令$t=1$。

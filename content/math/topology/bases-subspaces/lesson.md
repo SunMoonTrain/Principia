@@ -111,5 +111,5 @@ $\Q$当作$\R$的:term[子空间]{id="math.topology.subspace"}。证明$E=\{x\in
 ## 常见误区
 
 - 「:term[拓扑基]{id="math.topology.basis"}的成员要互不重叠。」不对：$\R$的开区间重叠得很厉害，照样是基；条件 (2) 要求的只是重叠的部分里，每一点都有一个基元素含它、又含于这一部分。
-- 「$\mathcal B$生成的:term[拓扑]{id="math.topology.topology"}，就是$\mathcal B$再添上$\varnothing$和$X$。」不对：一些基元素的并全都要算进去，$(0,1)\cup(2,3)$不是开区间，却是:term[标准拓扑]{id="math.topology.standard-topology"}的:term[开集]{id="math.topology.open-set"}。
+- 「$\mathcal B$生成的:term[拓扑]{id="math.topology.topology"}，就是$\mathcal B$再添上$\varnothing$和$X$。」不对：一些基元素的并全都要算进去，${(0,1)\cup(2,3)}$不是开区间，却是:term[标准拓扑]{id="math.topology.standard-topology"}的:term[开集]{id="math.topology.open-set"}。
 - 「$E$在$A$里是:term[闭集]{id="math.topology.closed-set"}，在$X$里也是闭集。」不对：$(0,1)$在它自己里面是闭集，在$\R$里却不是。

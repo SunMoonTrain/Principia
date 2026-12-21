@@ -76,7 +76,7 @@
     - |
       圆里只有$e^{\pm i\pi/4}$，留数之和是$-\frac14\bigl(e^{i\pi/4}+e^{-i\pi/4}\bigr)=-\frac{\sqrt2}4$，积分是$-\frac{\sqrt2\pi i}2$：实部$0$，虚部$-\frac{\sqrt2\pi}2$。
   solution: |
-    $|e^{i\theta}-1|^2=2-2\cos\theta=4\sin^2\frac\theta2$，所以$e^{\pm i\pi/4}$到$1$的距离是$2\sin\frac\pi8\approx0.77$，在圆里；$e^{\pm3i\pi/4}$到$1$的距离是$2\sin\frac{3\pi}8\approx1.85$，在圆外，圆周上没有极点。$(z^4+1)'=4z^3$在这些根处不为$0$，它们都是单零点，由极点处留数的定理，在根$a$处的留数是$\frac1{4a^3}=\frac a{4a^4}=-\frac a4$。圆里两个留数之和是$-\frac14\bigl(e^{i\pi/4}+e^{-i\pi/4}\bigr)=-\frac12\cos\frac\pi4=-\frac{\sqrt2}4$。由留数定理，积分是$2\pi i\cdot\bigl(-\frac{\sqrt2}4\bigr)=-\frac{\sqrt2\pi i}2$，实部$0$，虚部$-\frac{\sqrt2\pi}2$。
+    $|e^{i\theta}-1|^2=2-2\cos\theta=4\sin^2\frac\theta2$，所以$e^{\pm i\pi/4}$到$1$的距离是$2\sin\frac\pi8\approx0.77$，在圆里；$e^{\pm3i\pi/4}$到$1$的距离是$2\sin\frac{3\pi}8\approx1.85$，在圆外，圆周上没有极点。${(z^4+1)'=4z^3}$在这些根处不为$0$，它们都是单零点，由极点处留数的定理，在根$a$处的留数是$\frac1{4a^3}=\frac a{4a^4}=-\frac a4$。圆里两个留数之和是$-\frac14\bigl(e^{i\pi/4}+e^{-i\pi/4}\bigr)=-\frac12\cos\frac\pi4=-\frac{\sqrt2}4$。由留数定理，积分是$2\pi i\cdot\bigl(-\frac{\sqrt2}4\bigr)=-\frac{\sqrt2\pi i}2$，实部$0$，虚部$-\frac{\sqrt2\pi}2$。
 
 - id: p5
   tier: hard

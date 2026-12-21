@@ -36,7 +36,7 @@ status: reviewed
 为什么这样定义：$\mu'=p\mu$，所以$(\mu y)'=\mu y'+p\mu y=\mu(y'+py)$，乘上$\mu$以后，左边正好是乘积$\mu y$的导数。边界情况：积分因子不唯一，$P$差一个常数，$\mu$就差一个正的倍数，不影响最后的解；它永远不为$0$，所以乘上它不会丢掉解，也不会添出解。
 
 ::anchor{id="thm-linear-solution"}
-**定理 1**　设$p$、$q$在区间$I$上连续，$\mu$是积分因子，$F$是$\mu q$的一个原函数。则方程$y'+p(x)y=q(x)$在$I$上的:term[通解]{id="math.ode.general-solution"}（general solution）是$y=\frac{F(x)+C}{\mu(x)}$；对$x_0\in I$和任意$y_0$，:term[初值问题]{id="math.ode.initial-value-problem"}（initial value problem）$y(x_0)=y_0$在整个$I$上有唯一的解，其中$C=\mu(x_0)y_0-F(x_0)$。
+**定理 1**　设$p$、$q$在区间$I$上连续，$\mu$是积分因子，$F$是$\mu q$的一个原函数。则方程${y'+p(x)y=q(x)}$在$I$上的:term[通解]{id="math.ode.general-solution"}（general solution）是$y=\frac{F(x)+C}{\mu(x)}$；对$x_0\in I$和任意$y_0$，:term[初值问题]{id="math.ode.initial-value-problem"}（initial value problem）$y(x_0)=y_0$在整个$I$上有唯一的解，其中$C=\mu(x_0)y_0-F(x_0)$。
 
 :::proof
 **证明思路**：$y$是解，当且仅当$(\mu y)'=\mu q$，当且仅当$\mu y$是$\mu q$的原函数。同一个函数在区间上的原函数只差常数（见[原函数与不定积分](lesson:math.calculus.antiderivatives)），所以$\mu y=F+C$；连续函数$\mu q$一定有原函数，这由:term[微积分基本定理]{id="math.calculus.fundamental-theorem-of-calculus"}（fundamental theorem of calculus，见[微积分基本定理](lesson:math.calculus.fundamental-theorem)）保证。初始条件定出唯一的$C$。

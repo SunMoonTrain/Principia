@@ -98,7 +98,7 @@
     - |
       $Y=\sin\frac{n\pi y}{a}$满足$y$方向的边界条件，对应的$X=e^{-n\pi x/a}$在远处衰减；$\varphi=\sum_nC_ne^{-n\pi x/a}\sin\frac{n\pi y}{a}$。
     - |
-      $x=0$处要求$\sum_nC_n\sin\frac{n\pi y}{a}=V_0$，按傅里叶正弦级数（Fourier sine series），$C_n=\frac{4V_0}{n\pi}$（$n$为奇数），偶数项为零。
+      $x=0$处要求$\sum_nC_n\sin\frac{n\pi y}{a}=V_0$，按傅里叶正弦级数（Fourier sine series），${C_n=\frac{4V_0}{n\pi}}$（$n$为奇数），偶数项为零。
   reference: |
     电势不依赖$z$，拉普拉斯方程是$\pdv{^2\varphi}{x^2}+\pdv{^2\varphi}{y^2}=0$。设$\varphi=X(x)Y(y)$，代入得$\frac{X''}{X}=-\frac{Y''}{Y}=k^2$。$y=0$和$y=a$处$\varphi=0$，要求$Y=\sin\frac{n\pi y}{a}$，$k=\frac{n\pi}{a}$，$n=1,2,\dots$；$X$是$e^{\pm n\pi x/a}$，远处衰减只能取$e^{-n\pi x/a}$。
 

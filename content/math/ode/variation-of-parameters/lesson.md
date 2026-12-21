@@ -31,7 +31,7 @@ status: reviewed
 为什么这样定义：附加的条件让$y'$里不出现$u_1'$、$u_2'$，于是$y''$里只出现它们的一阶导数，$u_1'$、$u_2'$满足的是一个二元一次方程组，而不是新的二阶方程。边界情况：一阶方程只有一个常数，不需要附加条件，就是上面一阶时的做法。
 
 ::anchor{id="thm-variation-formula"}
-**常数变易公式**　设$p$、$q$、$g$在区间$I$上连续，$y_1$、$y_2$是齐次方程的基本解组，$W$是它们的:term[朗斯基行列式]{id="math.ode.wronskian"}（Wronskian）。则$u_1'=-\frac{y_2g}{W}$、$u_2'=\frac{y_1g}{W}$，任取它们的原函数$u_1$、$u_2$，$y_p=u_1y_1+u_2y_2$就是$y''+py'+qy=g$的一个特解。
+**常数变易公式**　设$p$、$q$、$g$在区间$I$上连续，$y_1$、$y_2$是齐次方程的基本解组，$W$是它们的:term[朗斯基行列式]{id="math.ode.wronskian"}（Wronskian）。则$u_1'=-\frac{y_2g}{W}$、$u_2'=\frac{y_1g}{W}$，任取它们的原函数$u_1$、$u_2$，${y_p=u_1y_1+u_2y_2}$就是$y''+py'+qy=g$的一个特解。
 
 :::proof
 **证明思路**：$u_1'$、$u_2'$满足方程组$u_1'y_1+u_2'y_2=0$、$u_1'y_1'+u_2'y_2'=g$，它的系数正好组成朗斯基行列式，由[阿贝尔公式](lesson:math.ode.second-order-linear#thm-abel)（Abel's formula），$W$处处不为零，消元即得上面的解。验证：记$L[y]=y''+py'+qy$，由附加条件$y_p'=u_1y_1'+u_2y_2'$，于是$L[y_p]=u_1L[y_1]+u_2L[y_2]+u_1'y_1'+u_2'y_2'=g$。详细的推导见第 5 题。
@@ -82,7 +82,7 @@ sliders:
 
 ### 例 2　变系数的方程
 
-已知$y_1=x$、$y_2=x^2$是$x^2y''-2xy'+2y=0$（$x>0$）的:term[基本解组]{id="math.ode.fundamental-set"}，求$x^2y''-2xy'+2y=x^3$的一个:term[特解]{id="math.ode.particular-solution"}。
+已知$y_1=x$、$y_2=x^2$是$x^2y''-2xy'+2y=0$（$x>0$）的:term[基本解组]{id="math.ode.fundamental-set"}，求${x^2y''-2xy'+2y=x^3}$的一个:term[特解]{id="math.ode.particular-solution"}。
 
 **为什么想到这么做**：:term[常数变易法]{id="math.ode.variation-of-parameters-method"}只要知道基本解组，不要求系数是常数。但公式里的$g$是标准形式$y''+py'+qy=g$的右边，要先把方程两边除以$x^2$。
 

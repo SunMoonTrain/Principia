@@ -71,7 +71,7 @@ $D$是:term[区域]{id="math.complex-analysis.domain"}：每一点离$0,-1,-2,\d
 
 为什么有用：在实轴上，延拓给出的正是伽马函数一节第 7 题「另行定义」的值，比如$\Gamma\bigl(-\frac12\bigr)=\frac{\Gamma(1/2)}{-1/2}=-2\sqrt\pi$。那里的定义不是随手的约定：在$D$上全纯、在正实轴上等于积分的函数只有这一个，用什么办法找到它都一样（本节第 5 题是另一种写法）。
 
-边界情况：唯一的是在正实轴上（甚至只在收敛到$D$中一点的一列互不相同的点上）等于$\Gamma$的全纯函数，递推公式本身定不出$\Gamma$。伽马函数一节第 8 题的例子换成复变量，$f(z)=\Gamma(z)\bigl(1+\frac12\sin2\pi z\bigr)$也在$D$上全纯，满足$f(z+1)=zf(z)$、$f(1)=1$，却不是$\Gamma$；那道题要补上的对数凸（logarithmically convex）这个条件，全纯代替不了。
+边界情况：唯一的是在正实轴上（甚至只在收敛到$D$中一点的一列互不相同的点上）等于$\Gamma$的全纯函数，递推公式本身定不出$\Gamma$。伽马函数一节第 8 题的例子换成复变量，${f(z)=\Gamma(z)\bigl(1+\frac12\sin2\pi z\bigr)}$也在$D$上全纯，满足$f(z+1)=zf(z)$、$f(1)=1$，却不是$\Gamma$；那道题要补上的对数凸（logarithmically convex）这个条件，全纯代替不了。
 
 ### 极点和留数
 
@@ -79,7 +79,7 @@ $D$是:term[区域]{id="math.complex-analysis.domain"}：每一点离$0,-1,-2,\d
 **定理**　对每个自然数$k$，$-k$是$\Gamma$的:term[一阶极点]{id="math.complex-analysis.pole"}（simple pole），:term[留数]{id="math.complex-analysis.residue"}（residue）$\Res_{z=-k}\Gamma(z)=\frac{(-1)^k}{k!}$。所以$\Gamma$是$\C$上的:term[亚纯函数]{id="math.complex-analysis.meromorphic-function"}（meromorphic function）。
 
 :::proof
-**证明**：取$n=k+1$，在$-k$附近$\Gamma(z)=\frac{g(z)}{z+k}$，$g(z)=\frac{\Gamma(z+k+1)}{z(z+1)\cdots(z+k-1)}$（$k=0$时分母是$1$）。$g$在:term[开圆盘]{id="math.complex-analysis.open-disc"}$|z+k|<1$上:term[全纯]{id="math.complex-analysis.holomorphic-function"}，$g(-k)=\frac{\Gamma(1)}{(-k)(-k+1)\cdots(-1)}=\frac{(-1)^k}{k!}\ne0$。$\Gamma$在$0<|z+k|<1$上全纯，由[极点的阶](lesson:math.complex-analysis.singularities#thm-pole-order)的定理（2），:term[孤立奇点]{id="math.complex-analysis.isolated-singularity"}（isolated singularity）$-k$是一阶极点，由[极点处的留数](lesson:math.complex-analysis.residue-theorem#thm-residue-poles)的定理（1）（$m=1$），留数是$g(-k)$；$\Gamma$在其余各点全纯，所以亚纯。
+**证明**：取$n=k+1$，在$-k$附近$\Gamma(z)=\frac{g(z)}{z+k}$，$g(z)=\frac{\Gamma(z+k+1)}{z(z+1)\cdots(z+k-1)}$（$k=0$时分母是$1$）。$g$在:term[开圆盘]{id="math.complex-analysis.open-disc"}$|z+k|<1$上:term[全纯]{id="math.complex-analysis.holomorphic-function"}，$g(-k)=\frac{\Gamma(1)}{(-k)(-k+1)\cdots(-1)}=\frac{(-1)^k}{k!}\ne0$。$\Gamma$在${0<|z+k|<1}$上全纯，由[极点的阶](lesson:math.complex-analysis.singularities#thm-pole-order)的定理（2），:term[孤立奇点]{id="math.complex-analysis.isolated-singularity"}（isolated singularity）$-k$是一阶极点，由[极点处的留数](lesson:math.complex-analysis.residue-theorem#thm-residue-poles)的定理（1）（$m=1$），留数是$g(-k)$；$\Gamma$在其余各点全纯，所以亚纯。
 :::
 
 为什么有用：有了留数，就能用:term[留数定理]{id="math.complex-analysis.residue-theorem"}（residue theorem）算$\Gamma$沿不经过极点的简单闭曲线（simple closed curve）的积分（例 2）。

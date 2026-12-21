@@ -96,7 +96,7 @@ $J[y]=\int_0^b\bigl(y'^2-y^2\bigr)\dd x$，$y(0)=y(b)=0$。$b$满足什么条件
 
 **为什么想到这么做**：$y=c\cosh\frac xc$对每个$c$都是:term[极值曲线]{id="math.calculus-of-variations.extremal"}，所以$h=\frac{\partial y}{\partial c}$满足雅可比方程，不用另外解方程。看它在$[-a,a]$上是不是恒正。
 
-**推导**：记$t=\frac xc$，$h=\frac{\partial}{\partial c}\Bigl(c\cosh\frac xc\Bigr)=\cosh t-t\sinh t$。它是偶函数，$h(0)=1>0$，$h'$在$t>0$时为负，零点满足$t\tanh t=1$，即$t=\pm t_*$，$t_*\approx1.200$，正是那一节例 2 里的同一个数。$P=\frac{c}{\cosh^2(x/c)}>0$。
+**推导**：记$t=\frac xc$，$h=\frac{\partial}{\partial c}\Bigl(c\cosh\frac xc\Bigr)=\cosh t-t\sinh t$。它是偶函数，$h(0)=1>0$，$h'$在${t>0}$时为负，零点满足$t\tanh t=1$，即$t=\pm t_*$，$t_*\approx1.200$，正是那一节例 2 里的同一个数。$P=\frac{c}{\cosh^2(x/c)}>0$。
 
 - 若$\frac ac<t_*$，$h$在$[-a,a]$上恒正，由定理的 (2)，这个:term[悬链面]{id="math.calculus-of-variations.catenoid"}是局部极小。
 - 若$\frac ac>t_*$，取$\eta$在$|x|\le ct_*$上等于$h$、在别处为零，和定理 (1) 的证明一样可以使$\delta^2J<0$，它不是局部极小。

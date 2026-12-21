@@ -62,7 +62,7 @@
     - |
       对$f=y$，$k_1=y_n$，$k_2=y_n+hy_n$，所以每一步乘以$1+h+\frac{h^2}{2}$。
     - |
-      $k_1=y_n$，$k_2=(1+h)y_n$，$y_{n+1}=y_n+\frac h2(2+h)y_n=\bigl(1+h+\frac{h^2}{2}\bigr)y_n$。$h=0.5$时每步乘以$1.625$，两步后$y_2=1.625^2=\frac{169}{64}\approx2.6406$。和欧拉法的$2.25$比，离$e\approx2.718$近多了。
+      $k_1=y_n$，$k_2=(1+h)y_n$，$y_{n+1}=y_n+\frac h2(2+h)y_n=\bigl(1+h+\frac{h^2}{2}\bigr)y_n$。$h=0.5$时每步乘以$1.625$，两步后$y_2=1.625^2=\frac{169}{64}\approx2.6406$。和欧拉法的$2.25$比，离${e\approx2.718}$近多了。
   solution: |
     每步乘以$1+h+\frac{h^2}{2}=1.625$，$y_2=1.625^2=\frac{169}{64}$，填 `169/64`。
 
@@ -85,7 +85,7 @@
 - id: p6
   tier: hard
   statement: |
-    证明改进的欧拉法是二阶方法的关键一步：设$f$足够光滑，从精确值出发走一步，$y_{n+1}=y(x_n)+\frac h2\bigl(k_1+k_2\bigr)$与$y(x_n+h)$的泰勒展开对到$h^2$项，局部截断误差是$h^3$量级。
+    证明改进的欧拉法是二阶方法的关键一步：设$f$足够光滑，从精确值出发走一步，${y_{n+1}=y(x_n)+\frac h2\bigl(k_1+k_2\bigr)}$与$y(x_n+h)$的泰勒展开对到$h^2$项，局部截断误差是$h^3$量级。
   hints:
     - |
       精确解的展开：$y(x+h)=y+hy'+\frac{h^2}{2}y''+O(h^3)$，其中$y'=f$，$y''=f_x+f_yf$。$f_x$、$f_y$是$f$对$x$、$y$的[偏导数](lesson:math.vector-calculus.partial-derivatives)（partial derivative），$y''$这一步是用[多元复合函数的链式法则](lesson:math.vector-calculus.multivariable-chain-rule)（multivariable chain rule）对$f(x,y(x))$求导。

@@ -54,7 +54,7 @@ $f$在$(a,b)$处:term[可微]{id="math.vector-calculus.differentiable"}时，一
 ### 切平面
 
 ::anchor{id="def-tangent-plane"}
-$f$在$(a,b)$处:term[可微]{id="math.vector-calculus.differentiable"}时，平面$z=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)$叫作曲面$z=f(x,y)$在点$(a,b,f(a,b))$处的:term[切平面]{id="math.vector-calculus.tangent-plane"}。
+$f$在$(a,b)$处:term[可微]{id="math.vector-calculus.differentiable"}时，平面$z=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)$叫作曲面${z=f(x,y)}$在点$(a,b,f(a,b))$处的:term[切平面]{id="math.vector-calculus.tangent-plane"}。
 
 为什么这样定义：切平面就是一次近似$f(a,b)+\dd z$的图像，在切点附近，曲面和它的高度差比到切点的水平距离小得多。两条截线$z=f(x,b)$、$z=f(a,y)$在切点处的切线斜率分别是$f_x$、$f_y$，它们都在切平面上。边界情况：不可微的点没有切平面，例如圆锥面$z=\sqrt{x^2+y^2}$的顶点，那里两个:term[偏导数]{id="math.vector-calculus.partial-derivative"}都不存在。
 

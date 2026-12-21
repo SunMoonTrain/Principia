@@ -119,7 +119,7 @@
 - id: p7
   tier: thinking
   statement: |
-    （1）例 2 的结果$2\pi^2R\rho^2$等于圆盘的面积乘上圆心绕轴走过的路程。柱壳法的公式$V=2\pi\int_a^bxf(x)\,\dd x$能不能也写成「面积乘路程」？记$S=\int_a^bf(x)\,\dd x$，$\bar x=\frac1S\int_a^bxf(x)\,\dd x$。
+    （1）例 2 的结果$2\pi^2R\rho^2$等于圆盘的面积乘上圆心绕轴走过的路程。柱壳法的公式${V=2\pi\int_a^bxf(x)\,\dd x}$能不能也写成「面积乘路程」？记$S=\int_a^bf(x)\,\dd x$，$\bar x=\frac1S\int_a^bxf(x)\,\dd x$。
 
     （2）$\bar x$是什么意思？
 

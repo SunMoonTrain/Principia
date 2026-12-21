@@ -46,7 +46,7 @@ status: reviewed
 **定理**　设$p(z)=a_nz^n+\dots+a_1z+a_0$是复系数多项式，$n\ge1$，$a_n\ne0$；记$A=|a_0|+\dots+|a_{n-1}|$，$\rho=\max\bigl\{1,\frac{2A}{|a_n|}\bigr\}$。则$p$恰好有$n$个根，重根按重数计，并且都在:term[开圆盘]{id="math.complex-analysis.open-disc"}$|z|<\rho$里。
 
 :::proof
-**证明**：设$R\ge\rho$，取$f(z)=a_nz^n$、$g=p-f$。在圆周$|z|=R$上，因为$R\ge1$，$k\le n-1$时$|a_kz^k|\le|a_k|R^{n-1}$，所以$|g(z)|\le AR^{n-1}$。$A>0$时$|a_n|R\ge|a_n|\rho\ge2A>A$，于是$|g(z)|<|a_n|R^n=|f(z)|$；$A=0$时$g=0$，这个不等式也成立。
+**证明**：设$R\ge\rho$，取$f(z)=a_nz^n$、$g=p-f$。在圆周$|z|=R$上，因为$R\ge1$，${k\le n-1}$时$|a_kz^k|\le|a_k|R^{n-1}$，所以$|g(z)|\le AR^{n-1}$。$A>0$时$|a_n|R\ge|a_n|\rho\ge2A>A$，于是$|g(z)|<|a_n|R^n=|f(z)|$；$A=0$时$g=0$，这个不等式也成立。
 
 $f$在$|z|<R$里只有:term[$n$阶零点]{id="math.complex-analysis.order-of-zero"}$0$，由儒歇定理，$p=f+g$在$|z|<R$里恰有$n$个零点，按阶计；多项式的$m$重根正是$m$阶零点（见[零点的阶](lesson:math.complex-analysis.identity-theorem#def-zero-order)），所以这就是重根按重数计的$n$个根。取$R=\rho$，它们都在$|z|<\rho$里；$R>\rho$时$|z|<R$里也只有这$n$个，圆周$|z|=\rho$上又没有根（$|p|\ge|f|-|g|>0$），所以$|z|\ge\rho$处没有根。
 :::

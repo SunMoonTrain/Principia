@@ -42,7 +42,7 @@
     - |
       A、C、E 不含$x$，可以用；B、D 显含$x$，不能直接用（B 不含$y$，可以改用$F_{y'}=C$积分一次）。
   solution: |
-    A、C、E 的被积函数只依赖$y$和$y'$，可以用贝尔特拉米恒等式。B、D 显含$x$，$F-y'F_{y'}$沿极值曲线不再是常数；其中 B 不含$y$，另有首次积分$F_{y'}=2xy'$。
+    A、C、E 的被积函数只依赖$y$和$y'$，可以用贝尔特拉米恒等式。B、D 显含$x$，${F-y'F_{y'}}$沿极值曲线不再是常数；其中 B 不含$y$，另有首次积分$F_{y'}=2xy'$。
 
 - id: p3
   tier: medium
@@ -85,7 +85,7 @@
 - id: p5
   tier: hard
   statement: |
-    （摆线的等时性，tautochrone property）沿最速降线所在的摆线$x=r(\theta-\sin\theta)$、$y=r(1-\cos\theta)$（$y$轴向下）放一个小球，从$\theta=\theta_0$（$0<\theta_0<\pi$）处由静止滑下。证明它到达最低点$\theta=\pi$所用的时间是$\pi\sqrt{r/g}$，和出发点无关。
+    （摆线的等时性，tautochrone property）沿最速降线所在的摆线$x=r(\theta-\sin\theta)$、${y=r(1-\cos\theta)}$（$y$轴向下）放一个小球，从$\theta=\theta_0$（$0<\theta_0<\pi$）处由静止滑下。证明它到达最低点$\theta=\pi$所用的时间是$\pi\sqrt{r/g}$，和出发点无关。
   hints:
     - |
       从$\theta_0$由静止滑下，速率是$v=\sqrt{2g\bigl(y-y(\theta_0)\bigr)}$；弧长（arc length）元素和讲解例 1 一样是$2r\sin\frac\theta2\,\dd\theta$。

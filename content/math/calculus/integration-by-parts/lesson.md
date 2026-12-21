@@ -84,5 +84,5 @@ $I_0=e-1$，于是$I_1=e-I_0=1$，$I_2=e-2I_1=e-2$，$I_3=e-3I_2=6-2e\approx0.56
 ## 常见误区
 
 - 「$\int uv'\,\dd x=uv+\int u'v\,\dd x$。」符号错了：$(uv)'=u'v+uv'$，移项时$u'v$那一项变号，是减号。
-- 「哪个因子当$u$都一样。」取法决定剩下的积分是变简单还是变复杂，$\int x\cos x\,\dd x$取$u=\cos x$就越积越难。
+- 「哪个因子当$u$都一样。」取法决定剩下的积分是变简单还是变复杂，$\int x\cos x\,\dd x$取${u=\cos x}$就越积越难。
 - 「:term[定积分]{id="math.calculus.definite-integral"}:term[分部积分]{id="math.calculus.integration-by-parts"}时，只换掉积分，$uv$不用代上下限。」$\int_a^buv'\,\dd x=uv\Big|_a^b-\int_a^bu'v\,\dd x$，端点项要算出来；写成$uv-\int_a^bu'v\,\dd x$，结果里就混进了$x$。

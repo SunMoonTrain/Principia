@@ -78,7 +78,7 @@
   solution: |
     设$b=4.0\,\mathrm{mm}$，$c=5.0\,\mathrm{mm}$。半径$s$的圆形安培回路包住内导体的电流$I$，以及外导体里横截面积比例为$\frac{s^2-b^2}{c^2-b^2}$的反向电流，包住的总电流是$I\frac{c^2-s^2}{c^2-b^2}$。
 
-    所以$B=\frac{\mu_0I}{2\pi s}\cdot\frac{c^2-s^2}{c^2-b^2}=\frac{2\times10^{-7}\times5.0}{4.5\times10^{-3}}\times\frac{25-20.25}{25-16}\,\mathrm T\approx1.17\times10^{-4}\,\mathrm T=0.117\,\mathrm{mT}$。从$s=b$到$s=c$，磁场从$\frac{\mu_0I}{2\pi b}$连续地降到零。
+    所以$B=\frac{\mu_0I}{2\pi s}\cdot\frac{c^2-s^2}{c^2-b^2}=\frac{2\times10^{-7}\times5.0}{4.5\times10^{-3}}\times\frac{25-20.25}{25-16}\,\mathrm T\approx1.17\times10^{-4}\,\mathrm T=0.117\,\mathrm{mT}$。从${s=b}$到$s=c$，磁场从$\frac{\mu_0I}{2\pi b}$连续地降到零。
 
 - id: p5
   tier: hard

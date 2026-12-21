@@ -115,7 +115,7 @@ status: reviewed
 
 **为什么想到这么做**：两边比的是同一个式子$x^2+y^2$的值，三条性质都从等号来；和$(x_0,y_0)$等价，就是$x^2+y^2$取同一个值。
 
-**推导**：$x^2+y^2=x^2+y^2$，:term[自反]{id="math.logic-sets.reflexive"}；等式两边可以交换，:term[对称]{id="math.logic-sets.symmetric"}；$x^2+y^2=x'^2+y'^2$、$x'^2+y'^2=x''^2+y''^2$推出$x^2+y^2=x''^2+y''^2$，:term[传递]{id="math.logic-sets.transitive"}。
+**推导**：$x^2+y^2=x^2+y^2$，:term[自反]{id="math.logic-sets.reflexive"}；等式两边可以交换，:term[对称]{id="math.logic-sets.symmetric"}；$x^2+y^2=x'^2+y'^2$、${x'^2+y'^2=x''^2+y''^2}$推出$x^2+y^2=x''^2+y''^2$，:term[传递]{id="math.logic-sets.transitive"}。
 
 记$r=\sqrt{x_0^2+y_0^2}$，则$[(x_0,y_0)]=\{(x,y)\in\R^2:x^2+y^2=r^2\}$，是以原点为圆心、半径为$r$的圆，$r=0$时只有原点。这个圆和射线$\{(x,0):x\ge0\}$恰好交于$(r,0)$，所以商集是$\{[(r,0)]:r\ge0\}$，$r$不同，类就不同。
 

@@ -98,7 +98,7 @@
     - |
       （1）能量方程是$\frac12I_1\dot\theta^2=Mgl(\cos\theta_0-\cos\theta)-\frac{p_\psi^2(\cos\theta_0-\cos\theta)^2}{2I_1\sin^2\theta}$。保留到$x$的二次项，$\cos\theta_0-\cos\theta\approx x\sin\theta_0$，第二项里的$\sin^2\theta$换成$\sin^2\theta_0$，正好约掉，得到要证的式子。
 
-      （2）求导并约去$\dot x$：$I_1\ddot x=Mgl\sin\theta_0-\frac{p_\psi^2}{I_1}x$。它是以$x_c=\frac{I_1Mgl\sin\theta_0}{p_\psi^2}$为中心、角频率$\frac{p_\psi}{I_1}=\frac{I_3\omega_3}{I_1}$的简谐运动；$x(0)=\dot x(0)=0$，所以$x=x_c\bigl(1-\cos\frac{p_\psi t}{I_1}\bigr)$，在$0$和$2x_c=\frac{2I_1Mgl\sin\theta_0}{p_\psi^2}$之间来回，这就是章动的幅度。转得越快，章动越小越快。
+      （2）求导并约去$\dot x$：$I_1\ddot x=Mgl\sin\theta_0-\frac{p_\psi^2}{I_1}x$。它是以$x_c=\frac{I_1Mgl\sin\theta_0}{p_\psi^2}$为中心、角频率$\frac{p_\psi}{I_1}=\frac{I_3\omega_3}{I_1}$的简谐运动；$x(0)=\dot x(0)=0$，所以$x=x_c\bigl(1-\cos\frac{p_\psi t}{I_1}\bigr)$，在$0$和${2x_c=\frac{2I_1Mgl\sin\theta_0}{p_\psi^2}}$之间来回，这就是章动的幅度。转得越快，章动越小越快。
 
       （3）$\dot\varphi\approx\frac{p_\psi x}{I_1\sin\theta_0}$，$x$的平均值是$x_c$，所以平均进动角速度是$\frac{p_\psi x_c}{I_1\sin\theta_0}=\frac{Mgl}{p_\psi}$，正是慢进动的值。对称轴的平均倾角是$\theta_0+x_c$，比放手时低一点，降低的势能变成了进动和章动的动能。
   reference: |
@@ -107,14 +107,14 @@
 - id: p6
   tier: hard
   statement: |
-    重对称陀螺。（1）用上一节的欧拉方程证明$\omega_3$不变。（2）证明$p_\varphi=I_1\dot\varphi\sin^2\theta+I_3\omega_3\cos\theta$就是角动量的竖直分量$L_z$。（3）用力矩说明$L_z$为什么守恒，并说明$|\vb{L}|$一般不守恒。
+    重对称陀螺。（1）用上一节的欧拉方程证明$\omega_3$不变。（2）证明${p_\varphi=I_1\dot\varphi\sin^2\theta+I_3\omega_3\cos\theta}$就是角动量的竖直分量$L_z$。（3）用力矩说明$L_z$为什么守恒，并说明$|\vb{L}|$一般不守恒。
   hints:
     - |
       （1）重力对$O$的力矩是$\boldsymbol{\tau}=l\vb{e}'_3\times(-Mg\vb{e}_3)$，它的体分量$\tau_3$是多少？第三个欧拉方程里$I_1-I_2=0$。
     - |
-      （2）$\vb{L}=I_1(\omega'_1\vb{e}'_1+\omega'_2\vb{e}'_2)+I_3\omega_3\vb{e}'_3=I_1\boldsymbol{\omega}+(I_3-I_1)\omega_3\vb{e}'_3$；$\boldsymbol{\omega}$的竖直分量是$\dot\varphi+\dot\psi\cos\theta$（[刚体的角速度与欧拉角](lesson:physics.analytical-mechanics.rigid-body-kinematics)例 1）。
+      （2）$\vb{L}=I_1(\omega'_1\vb{e}'_1+\omega'_2\vb{e}'_2)+I_3\omega_3\vb{e}'_3=I_1\boldsymbol{\omega}+(I_3-I_1)\omega_3\vb{e}'_3$；$\boldsymbol{\omega}$的竖直分量是${\dot\varphi+\dot\psi\cos\theta}$（[刚体的角速度与欧拉角](lesson:physics.analytical-mechanics.rigid-body-kinematics)例 1）。
     - |
-      （1）$\boldsymbol{\tau}=-Mgl\,\vb{e}'_3\times\vb{e}_3$垂直于$\vb{e}'_3$，$\tau_3=0$。第三个欧拉方程$I_3\dot\omega_3-(I_1-I_2)\omega_1\omega_2=\tau_3$在$I_1=I_2$时变成$I_3\dot\omega_3=0$。
+      （1）$\boldsymbol{\tau}=-Mgl\,\vb{e}'_3\times\vb{e}_3$垂直于$\vb{e}'_3$，$\tau_3=0$。第三个欧拉方程${I_3\dot\omega_3-(I_1-I_2)\omega_1\omega_2=\tau_3}$在$I_1=I_2$时变成$I_3\dot\omega_3=0$。
 
       （2）$L_z=I_1(\dot\varphi+\dot\psi\cos\theta)+(I_3-I_1)\omega_3\cos\theta$。代入$\dot\psi=\omega_3-\dot\varphi\cos\theta$：$L_z=I_1\dot\varphi+I_1\omega_3\cos\theta-I_1\dot\varphi\cos^2\theta+I_3\omega_3\cos\theta-I_1\omega_3\cos\theta=I_1\dot\varphi\sin^2\theta+I_3\omega_3\cos\theta$。
 

@@ -129,7 +129,7 @@
 - id: p8
   tier: thinking
   statement: |
-    把$[0,1]$分成$N$等份，步长$h=\frac1N$，节点$x_i=ih$。「帽子函数」（hat function）$\varphi_i$在$x_i$处为$1$、在其余节点为$0$、在每一小段上是一次函数。用$\varphi_1,\dots,\varphi_{N-1}$对$J[y]=\int_0^1\bigl(y'^2-2fy\bigr)\dd x$做:term[里茨方法]{id="math.calculus-of-variations.ritz-method"}近似，矩阵$A$长什么样？和用差商（difference quotient）近似$y''$得到的方程比较，有什么好处？
+    把$[0,1]$分成$N$等份，步长$h=\frac1N$，节点$x_i=ih$。「帽子函数」（hat function）$\varphi_i$在$x_i$处为$1$、在其余节点为$0$、在每一小段上是一次函数。用$\varphi_1,\dots,\varphi_{N-1}$对${J[y]=\int_0^1\bigl(y'^2-2fy\bigr)\dd x}$做:term[里茨方法]{id="math.calculus-of-variations.ritz-method"}近似，矩阵$A$长什么样？和用差商（difference quotient）近似$y''$得到的方程比较，有什么好处？
   hints:
     - |
       $\varphi_i'$只在$(x_{i-1},x_{i+1})$上不为零，在那里是$\pm\frac1h$。

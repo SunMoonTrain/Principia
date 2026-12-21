@@ -53,7 +53,7 @@
 - id: p3
   tier: medium
   statement: |
-    求:term[边值问题]{id="math.pde.boundary-value-problem"}（boundary value problem）$x^2y''+xy'+\lambda y=0$（$1\le x\le e^2$）、$y(1)=y(e^2)=0$的第三小的:term[特征值]{id="math.pde.eigenvalue"}。
+    求:term[边值问题]{id="math.pde.boundary-value-problem"}（boundary value problem）$x^2y''+xy'+\lambda y=0$（$1\le x\le e^2$）、${y(1)=y(e^2)=0}$的第三小的:term[特征值]{id="math.pde.eigenvalue"}。
   answer:
     type: number
     value: 9*pi^2/4
@@ -81,7 +81,7 @@
     - |
       左端绝热、右端散热（$h=1$）。照例 1 按$\lambda$的符号讨论，$\lambda=\mu^2>0$时，满足$y'(0)=0$的解是什么？
     - |
-      $\lambda=0$时$y=1$，$y'(1)+y(1)=1\ne0$；$\lambda=-k^2<0$时$y=e^{kx}+e^{-kx}$，$y'(1)+y(1)=k(e^k-e^{-k})+e^k+e^{-k}>0$，都不是特征值。$\lambda=\mu^2>0$时$y=\cos\mu x$（乘常数），右端给出$\cos\mu=\mu\sin\mu$，即$\mu\tan\mu=1$。
+      $\lambda=0$时$y=1$，$y'(1)+y(1)=1\ne0$；$\lambda=-k^2<0$时$y=e^{kx}+e^{-kx}$，$y'(1)+y(1)=k(e^k-e^{-k})+e^k+e^{-k}>0$，都不是特征值。$\lambda=\mu^2>0$时${y=\cos\mu x}$（乘常数），右端给出$\cos\mu=\mu\sin\mu$，即$\mu\tan\mu=1$。
     - |
       $0<\mu<\frac\pi2$时$\mu\tan\mu$从$0$增到$+\infty$，最小的正根就在这里。$\mu=0.8603$时$\mu\tan\mu-1\approx-0.0001$，$\mu=0.8604$时约$0.0002$，所以$\mu\approx0.8603$，最小的特征值是$\mu^2\approx0.740$。
   solution: |
@@ -173,9 +173,9 @@
     - |
       （1）最后一步由$(\lambda-\bar\lambda)\int_a^bw|y|^2\dd x=0$推出$\lambda=\bar\lambda$，要积分大于$0$，这由$w>0$保证。$w$有正有负时，积分可以是$0$（正的部分和负的部分抵消），这时两边都是$0$，推不出$\lambda=\bar\lambda$，特征值可能不是实数。
 
-      （2）$A\vb x=\lambda M\vb x$的两个分量是$x_2=\lambda x_1$、$x_1=-\lambda x_2$，代入得$x_1=-\lambda^2x_1$。$x_1\ne0$（否则$x_2=0$），所以$\lambda^2=-1$，$\lambda=\pm i$。对称只保证$\bar{\vb x}\cdot A\vb x$、$\bar{\vb x}\cdot M\vb x$都是实数；$\lambda=i$时$x_2=ix_1$，$\bar{\vb x}\cdot M\vb x=|x_1|^2-|x_2|^2=0$，$\bar{\vb x}\cdot A\vb x=\lambda\,\bar{\vb x}\cdot M\vb x$两边都是$0$，正是（1）里断的那一步。把$M$换成对角元都是正数的对角矩阵（diagonal matrix），$\bar{\vb x}\cdot M\vb x>0$，就能约掉。
+      （2）$A\vb x=\lambda M\vb x$的两个分量是$x_2=\lambda x_1$、$x_1=-\lambda x_2$，代入得$x_1=-\lambda^2x_1$。$x_1\ne0$（否则$x_2=0$），所以$\lambda^2=-1$，$\lambda=\pm i$。对称只保证$\bar{\vb x}\cdot A\vb x$、${\bar{\vb x}\cdot M\vb x}$都是实数；$\lambda=i$时$x_2=ix_1$，$\bar{\vb x}\cdot M\vb x=|x_1|^2-|x_2|^2=0$，$\bar{\vb x}\cdot A\vb x=\lambda\,\bar{\vb x}\cdot M\vb x$两边都是$0$，正是（1）里断的那一步。把$M$换成对角元都是正数的对角矩阵（diagonal matrix），$\bar{\vb x}\cdot M\vb x>0$，就能约掉。
 
-      （3）一定是实数。$\vb x=\vb u+i\vb v$不为零时，$\bar{\vb x}\cdot A\vb x=\vb u\cdot A\vb u+\vb v\cdot A\vb v$是正的实数，$\bar{\vb x}\cdot M\vb x$是实数，由$\bar{\vb x}\cdot A\vb x=\lambda\,\bar{\vb x}\cdot M\vb x$，它不为零，$\lambda$是两个实数之比，可正可负。
+      （3）一定是实数。$\vb x=\vb u+i\vb v$不为零时，$\bar{\vb x}\cdot A\vb x=\vb u\cdot A\vb u+\vb v\cdot A\vb v$是正的实数，${\bar{\vb x}\cdot M\vb x}$是实数，由$\bar{\vb x}\cdot A\vb x=\lambda\,\bar{\vb x}\cdot M\vb x$，它不为零，$\lambda$是两个实数之比，可正可负。
 
       斯图姆-刘维尔方程两边乘$\bar y$、在$[a,b]$上积分，分部积分得$\int_a^b\bigl(p|y'|^2+q|y|^2\bigr)\dd x-\bigl[p\,y'\bar y\bigr]_a^b=\lambda\int_a^bw|y|^2\dd x$。$q\ge0$、每一端是$y=0$、$y'=0$或散热（第 5 题（2））时，左边不小于零，只在$q\equiv0$、两端都是$y'=0$、$y$是常数时等于零，这时$\lambda=0$。其余情形左边是正的实数，$\int_a^bw|y|^2\dd x$是不为零的实数，$\lambda$仍是实数，可以是正的，也可以是负的。
   reference: |
@@ -205,7 +205,7 @@
 
       （2）$\lambda=-k^2$时$y=e^{kx}-e^{-kx}$，条件是$k(e^{kL}+e^{-kL})+h(e^{kL}-e^{-kL})=0$，即$-h=g(k)$，$g(k)=k\frac{e^{kL}+e^{-kL}}{e^{kL}-e^{-kL}}$。分子、分母同乘$e^{kL}$，令$s=2kL$，$g=\frac1{2L}G(s)$，$G(s)=\frac{s(e^s+1)}{e^s-1}$。
 
-      $G'(s)=\frac{e^{2s}-1-2se^s}{(e^s-1)^2}=\frac{e^s\bigl(e^s-e^{-s}-2s\bigr)}{(e^s-1)^2}$。记$\eta(s)=e^s-e^{-s}-2s$，$\eta(0)=0$，$s>0$时$\eta'(s)=e^s+e^{-s}-2=\bigl(e^{s/2}-e^{-s/2}\bigr)^2>0$，所以$\eta>0$，$G'>0$，$g$严格增加。$s\to0^+$时$\frac s{e^s-1}\to1$，$G\to2$，$g\to\frac1L$；$s\to+\infty$时$G>s\to+\infty$。所以$g$从$\frac1L$（取不到）严格增到$+\infty$：$-h>\frac1L$（即$h<h_0$）时恰有一个$k$使$g(k)=-h$，恰有一个负的特征值；$-h\le\frac1L$（即$h\ge h_0$）时没有。
+      $G'(s)=\frac{e^{2s}-1-2se^s}{(e^s-1)^2}=\frac{e^s\bigl(e^s-e^{-s}-2s\bigr)}{(e^s-1)^2}$。记$\eta(s)=e^s-e^{-s}-2s$，$\eta(0)=0$，$s>0$时$\eta'(s)=e^s+e^{-s}-2=\bigl(e^{s/2}-e^{-s/2}\bigr)^2>0$，所以$\eta>0$，$G'>0$，$g$严格增加。${s\to0^+}$时$\frac s{e^s-1}\to1$，$G\to2$，$g\to\frac1L$；$s\to+\infty$时$G>s\to+\infty$。所以$g$从$\frac1L$（取不到）严格增到$+\infty$：$-h>\frac1L$（即$h<h_0$）时恰有一个$k$使$g(k)=-h$，恰有一个负的特征值；$-h\le\frac1L$（即$h\ge h_0$）时没有。
 
       （3）$\lambda=-k^2<0$时$T=e^{Dk^2t}$，乘积解$e^{Dk^2t}\bigl(e^{kx}-e^{-kx}\bigr)$按指数增长，右端最热、增长得最快。右端流进杆里的热流和那里的温度成正比，像端点上有一个温度越高、放热越快的热源（如放热反应、带反馈的加热器）；$h<-\frac1L$时，送进来的热超过左端能导走的，温度就一直升，这叫热失控（thermal runaway）。真实的热源不会让送热的速率一直和温度成正比：反应物会用完，温度高了散热（如辐射）增得更快，材料会烧坏，方程里的线性条件只在温度不太高时成立。$-\frac1L<h<0$时热源不够强，左端导热占上风，所有特征值都是正的，温度仍然降到零。
   reference: |

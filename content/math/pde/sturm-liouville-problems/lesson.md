@@ -28,7 +28,7 @@ $$
 即$-(\kappa X')'=\lambda c\rho X$。侧面再向$0$度的周围散热，左边还多一项$qX$（见那一节第 6 题）。
 
 ::anchor{id="def-sturm-liouville"}
-设$[a,b]$上$p$、$p'$、$q$、$w$是连续的实函数，$p>0$、$w>0$，两端各有一个齐次的边界条件（homogeneous boundary condition）$\alpha_1y+\alpha_2y'=0$（$\alpha_1$、$\alpha_2$是不全为零的实数，两端可以不同；这样各管一端的，叫作分离型的（separated））。求$\lambda$，使$-(p\,y')'+q\,y=\lambda w\,y$有满足两端条件、不恒为零的解$y$，这叫作:term[斯图姆-刘维尔问题]{id="math.pde.sturm-liouville-problem"}（Sturm–Liouville problem），$\lambda$、$y$仍叫:term[特征值]{id="math.pde.eigenvalue"}、:term[特征函数]{id="math.pde.eigenfunction"}；像这样连同两端$p$、$w$都为正的，叫作正则的（regular）。方程叫作斯图姆-刘维尔方程（Sturm–Liouville equation），这种写法叫作斯图姆-刘维尔形式（Sturm–Liouville form）。
+设$[a,b]$上$p$、$p'$、$q$、$w$是连续的实函数，$p>0$、$w>0$，两端各有一个齐次的边界条件（homogeneous boundary condition）$\alpha_1y+\alpha_2y'=0$（$\alpha_1$、$\alpha_2$是不全为零的实数，两端可以不同；这样各管一端的，叫作分离型的（separated））。求$\lambda$，使${-(p\,y')'+q\,y=\lambda w\,y}$有满足两端条件、不恒为零的解$y$，这叫作:term[斯图姆-刘维尔问题]{id="math.pde.sturm-liouville-problem"}（Sturm–Liouville problem），$\lambda$、$y$仍叫:term[特征值]{id="math.pde.eigenvalue"}、:term[特征函数]{id="math.pde.eigenfunction"}；像这样连同两端$p$、$w$都为正的，叫作正则的（regular）。方程叫作斯图姆-刘维尔方程（Sturm–Liouville equation），这种写法叫作斯图姆-刘维尔形式（Sturm–Liouville form）。
 
 为什么这样定义：$p$在求导号里面，是流进减流出的样子，下面的推导全靠它；$w$随位置变，因为比热容、密度各处不同。边界情况：$p=w=1$、$q=0$就是[分离变量法](lesson:math.pde.separation-of-variables#def-eigen)一节的$-X''=\lambda X$；$p$在某一端为零的，见下面的「端点$p=0$」。
 
@@ -136,7 +136,7 @@ sliders:
 
 **为什么想到这么做**：它是$p=w=1$、$q=0$的:term[斯图姆-刘维尔问题]{id="math.pde.sturm-liouville-problem"}，由定理 2，$\lambda$是实数，照[分离变量法](lesson:math.pde.separation-of-variables)一节按符号分三种情形，$\lambda>0$的那种没有现成的公式，画图看根在哪里。
 
-**推导**：$\lambda=0$时$y=x$（乘常数，下同），$y'(L)+hy(L)=1+hL\ne0$，不是特征值。$\lambda=-k^2<0$（$k>0$）时$y=e^{kx}-e^{-kx}$，$y'(L)+hy(L)=k\bigl(e^{kL}+e^{-kL}\bigr)+h\bigl(e^{kL}-e^{-kL}\bigr)>0$，也不是。
+**推导**：$\lambda=0$时$y=x$（乘常数，下同），$y'(L)+hy(L)=1+hL\ne0$，不是特征值。${\lambda=-k^2<0}$（$k>0$）时$y=e^{kx}-e^{-kx}$，$y'(L)+hy(L)=k\bigl(e^{kL}+e^{-kL}\bigr)+h\bigl(e^{kL}-e^{-kL}\bigr)>0$，也不是。
 
 $\lambda=\mu^2>0$（$\mu>0$）时$y=\sin\mu x$，要$\mu\cos\mu L+h\sin\mu L=0$；$\cos\mu L=0$时它不成立，所以$\tan\mu L=-\frac\mu h$。$\mu L$在$\bigl((n-\frac12)\pi,n\pi\bigr)$里增大时，左边从$-\infty$增到$0$，右边是负数、递减，恰有一个解$\mu=\mu_n$；在别处左边不小于零，没有解。特征值是$\lambda_n=\mu_n^2$，特征函数是$\sin\mu_nx$（$n=1,2,\dots$）；由定理 3，它们两两正交，尽管不知道$\mu_n$等于多少。
 

@@ -124,7 +124,7 @@ sliders:
 
 :term[卡诺热机]{id="physics.thermal-physics.carnot-engine"}在$800\,\mathrm K$和$300\,\mathrm K$的两个:term[热库]{id="physics.thermal-physics.heat-reservoir"}之间工作，每个:term[循环]{id="physics.thermal-physics.cyclic-process"}吸热$2000\,\mathrm J$，:term[热机效率]{id="physics.thermal-physics.thermal-efficiency"}是多少？做多少功、放多少热？
 
-**为什么想到这么做**：卡诺热机的热机效率只看两个热库的:term[热力学温度]{id="physics.thermal-physics.thermodynamic-temperature"}，再由$W=\eta Q_{\mathrm H}$、$Q_{\mathrm L}=Q_{\mathrm H}-W$求功和:term[热量]{id="physics.thermal-physics.heat"}。
+**为什么想到这么做**：卡诺热机的热机效率只看两个热库的:term[热力学温度]{id="physics.thermal-physics.thermodynamic-temperature"}，再由$W=\eta Q_{\mathrm H}$、${Q_{\mathrm L}=Q_{\mathrm H}-W}$求功和:term[热量]{id="physics.thermal-physics.heat"}。
 
 **推导**：$\eta=1-\frac{300}{800}=0.625$，$W=0.625\times2000\,\mathrm J=1250\,\mathrm J$，$Q_{\mathrm L}=2000\,\mathrm J-1250\,\mathrm J=750\,\mathrm J$。火力发电厂的蒸汽约$800\,\mathrm K$、冷却水约$300\,\mathrm K$，实际的热机效率却只有约 40%，原因之一见第 8 题。
 

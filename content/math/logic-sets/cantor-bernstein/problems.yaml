@@ -120,9 +120,9 @@
     - |
       （1）先找从$\Pow(\N)$到$F$的单射。对$S\subseteq\N$，令$u_S:\N\to\N$在$S$的元素处取$1$，在别处取$0$。由$u_S$认得出$S$，就是取值为$1$的那些数，所以$S\mapsto u_S$是单射，$|\Pow(\N)|\le|F|$。
 
-      再找从$F$到$\Pow(\N)$的单射。对$f\in F$，令$T_f=\{(n,f(n)):n\in\N\}$，它是$\N\times\N$的子集；由$T_f$认得出$f$，$f(n)$就是使$(n,k)\in T_f$的唯一的$k$。所以$f\mapsto T_f$是从$F$到$\Pow(\N\times\N)$的单射。
+      再找从$F$到$\Pow(\N)$的单射。对$f\in F$，令$T_f=\{(n,f(n)):n\in\N\}$，它是$\N\times\N$的子集；由$T_f$认得出$f$，$f(n)$就是使$(n,k)\in T_f$的唯一的$k$。所以$f\mapsto T_f$是从$F$到${\Pow(\N\times\N)}$的单射。
 
-      由[等势与可数集](lesson:math.logic-sets.countable-sets#thm-pairs-countable)，有双射$p:\N\times\N\to\N$。$p$是单射，所以对每个$T\subseteq\N\times\N$都有$p^{-1}(p(T))=T$（[像与原像](lesson:math.logic-sets.image-preimage)第 5 题（2）），由$p(T)$认得出$T$，$T\mapsto p(T)$是从$\Pow(\N\times\N)$到$\Pow(\N)$的单射。两个单射复合起来，就有$|F|\le|\Pow(\N)|$；由定理，$F$与$\Pow(\N)$等势。
+      由[等势与可数集](lesson:math.logic-sets.countable-sets#thm-pairs-countable)，有双射$p:\N\times\N\to\N$。$p$是单射，所以对每个$T\subseteq\N\times\N$都有$p^{-1}(p(T))=T$（[像与原像](lesson:math.logic-sets.image-preimage)第 5 题（2）），由$p(T)$认得出$T$，$T\mapsto p(T)$是从${\Pow(\N\times\N)}$到$\Pow(\N)$的单射。两个单射复合起来，就有$|F|\le|\Pow(\N)|$；由定理，$F$与$\Pow(\N)$等势。
 
       （2）双射也是映射，$H\subseteq F$，所以$|H|\le|F|$；由（1），$F$与$\Pow(\N)$等势，所以$|H|\le|\Pow(\N)|$。
 
@@ -141,9 +141,9 @@
   statement: |
     设$\Phi:\Pow(A)\to\Pow(A)$保持包含，即对$A$的任意子集$X$、$Y$，$X\subseteq Y$时$\Phi(X)\subseteq\Phi(Y)$。满足$\Phi(X)=X$的$X$叫作$\Phi$的不动点（fixed point）。
 
-    （1）令$C$为满足$\Phi(X)\subseteq X$的所有$X\subseteq A$的:term[交]{id="math.logic-sets.family-intersection"}，$M$为满足$X\subseteq\Phi(X)$的所有$X\subseteq A$的:term[并]{id="math.logic-sets.family-union"}（union of a family）。证明$C$、$M$都是不动点，并且每个不动点$X$都满足$C\subseteq X\subseteq M$。
+    （1）令$C$为满足$\Phi(X)\subseteq X$的所有${X\subseteq A}$的:term[交]{id="math.logic-sets.family-intersection"}，$M$为满足$X\subseteq\Phi(X)$的所有${X\subseteq A}$的:term[并]{id="math.logic-sets.family-union"}（union of a family）。证明$C$、$M$都是不动点，并且每个不动点$X$都满足$C\subseteq X\subseteq M$。
 
-    （2）设$f:A\to B$、$g:B\to A$是单射，$\Phi(X)=A\setminus g(B\setminus f(X))$。证明$\Phi$保持包含。再证明：$X$是不动点，当且仅当下面两条都成立：$A\setminus X\subseteq g(B)$；在$X$上用$f$、在$A\setminus X$上把$g$倒着走，拼成的是从$A$到$B$的双射。
+    （2）设$f:A\to B$、$g:B\to A$是单射，$\Phi(X)=A\setminus g(B\setminus f(X))$。证明$\Phi$保持包含。再证明：$X$是不动点，当且仅当下面两条都成立：$A\setminus X\subseteq g(B)$；在$X$上用$f$、在${A\setminus X}$上把$g$倒着走，拼成的是从$A$到$B$的双射。
 
     （3）设$A=B=\Z$，$f$、$g$都是$n\mapsto n+1$，$\Phi$照（2）取。求全部不动点，它们拼成几个不同的双射？讲解里的$C$是哪一个不动点？
   hints:
@@ -152,13 +152,13 @@
     - |
       （1）先证$\Phi(C)\subseteq C$，再两边取$\Phi$，看$\Phi(C)$是不是也在取交的那些集合里。（2）取:term[补集]{id="math.logic-sets.complement"}（complement）会把包含倒过来，这里取了两次。由那两条推出$X$是不动点时，设拼成的双射是$k$，$k(X)$和$k(A\setminus X)$各是什么？（3）$\Phi(X)=\{n+2:n\in X\}$，哪些$X$整个往右挪$2$不变？
     - |
-      （1）先看$C$。$\Phi(A)\subseteq A$，取交的集合至少有$A$一个，交有意义。任取满足$\Phi(X)\subseteq X$的$X$，$C\subseteq X$，所以$\Phi(C)\subseteq\Phi(X)\subseteq X$；对每个这样的$X$都成立，所以$\Phi(C)\subseteq C$。两边再取$\Phi$，得$\Phi(\Phi(C))\subseteq\Phi(C)$，$\Phi(C)$也是取交的集合之一，所以$C\subseteq\Phi(C)$，于是$\Phi(C)=C$。
+      （1）先看$C$。$\Phi(A)\subseteq A$，取交的集合至少有$A$一个，交有意义。任取满足${\Phi(X)\subseteq X}$的$X$，$C\subseteq X$，所以$\Phi(C)\subseteq\Phi(X)\subseteq X$；对每个这样的$X$都成立，所以$\Phi(C)\subseteq C$。两边再取$\Phi$，得$\Phi(\Phi(C))\subseteq\Phi(C)$，$\Phi(C)$也是取交的集合之一，所以$C\subseteq\Phi(C)$，于是$\Phi(C)=C$。
 
-      再看$M$，包含的方向全倒过来。任取满足$X\subseteq\Phi(X)$的$X$，$X\subseteq M$，所以$X\subseteq\Phi(X)\subseteq\Phi(M)$；对每个这样的$X$都成立，所以它们的并$M\subseteq\Phi(M)$。两边再取$\Phi$，得$\Phi(M)\subseteq\Phi(\Phi(M))$，$\Phi(M)$也是取并的集合之一，所以$\Phi(M)\subseteq M$，于是$\Phi(M)=M$。不动点$X$既满足$\Phi(X)\subseteq X$，又满足$X\subseteq\Phi(X)$，所以$C\subseteq X\subseteq M$。
+      再看$M$，包含的方向全倒过来。任取满足$X\subseteq\Phi(X)$的$X$，$X\subseteq M$，所以$X\subseteq\Phi(X)\subseteq\Phi(M)$；对每个这样的$X$都成立，所以它们的并$M\subseteq\Phi(M)$。两边再取$\Phi$，得$\Phi(M)\subseteq\Phi(\Phi(M))$，$\Phi(M)$也是取并的集合之一，所以$\Phi(M)\subseteq M$，于是$\Phi(M)=M$。不动点$X$既满足${\Phi(X)\subseteq X}$，又满足$X\subseteq\Phi(X)$，所以$C\subseteq X\subseteq M$。
 
       （2）设$X\subseteq Y$。像保持包含，$f(X)\subseteq f(Y)$，取补集得$B\setminus f(Y)\subseteq B\setminus f(X)$；再取像，$g(B\setminus f(Y))\subseteq g(B\setminus f(X))$，再取一次补集，就是$\Phi(X)\subseteq\Phi(Y)$。
 
-      设$X$是不动点，即$A\setminus X=g(B\setminus f(X))$，当然$A\setminus X\subseteq g(B)$。$f$是单射，$x\mapsto f(x)$是从$X$到$f(X)$的双射；$g$是单射，$y\mapsto g(y)$是从$B\setminus f(X)$到$A\setminus X$的双射，倒着走就是从$A\setminus X$到$B\setminus f(X)$的双射。$X$和$A\setminus X$不重叠地合成$A$，$f(X)$和$B\setminus f(X)$不重叠地合成$B$，两个双射拼起来，是从$A$到$B$的双射。
+      设$X$是不动点，即$A\setminus X=g(B\setminus f(X))$，当然$A\setminus X\subseteq g(B)$。$f$是单射，${x\mapsto f(x)}$是从$X$到$f(X)$的双射；$g$是单射，$y\mapsto g(y)$是从$B\setminus f(X)$到$A\setminus X$的双射，倒着走就是从$A\setminus X$到$B\setminus f(X)$的双射。$X$和$A\setminus X$不重叠地合成$A$，$f(X)$和$B\setminus f(X)$不重叠地合成$B$，两个双射拼起来，是从$A$到$B$的双射。
 
       反过来，设$A\setminus X\subseteq g(B)$，拼成的$k:A\to B$是双射。$k(X)=f(X)$；$k$是双射，取遍$B$，又不把$X$的元素和$A\setminus X$的元素送到一处，所以$k(A\setminus X)=B\setminus f(X)$。$x\in A\setminus X$时$g(k(x))=x$，所以$A\setminus X=g(k(A\setminus X))=g(B\setminus f(X))$，即$\Phi(X)=X$。
 
@@ -166,7 +166,7 @@
 
       拼成的双射把$X$中的$n$送到$n+1$，把别的$n$送到$n-1$，四个不动点给出四个不同的双射。$\varnothing$给出$n\mapsto n-1$，$\Z$给出$n\mapsto n+1$；全体偶数给出「$2j$和$2j+1$对调」，全体奇数给出「$2j-1$和$2j$对调」。
 
-      讲解里的$C$是满足 (i)、(ii) 的$X$的交。$g$是单射，$g(B\setminus f(X))=g(B)\setminus g(f(X))$，所以$\Phi(X)=(A\setminus g(B))\cup g(f(X))$，(i)、(ii) 合起来就是$\Phi(X)\subseteq X$，讲解里的$C$就是（1）的$C$，是最小的不动点。这里它是$\varnothing$：没有元素非用$f$不可，$h$处处把$g$倒着走。每一串两头都没有尽头，整串用$f$、整串把$g$倒着走都行，所以拼法不只一种。
+      讲解里的$C$是满足 (i)、(ii) 的$X$的交。$g$是单射，$g(B\setminus f(X))=g(B)\setminus g(f(X))$，所以$\Phi(X)=(A\setminus g(B))\cup g(f(X))$，(i)、(ii) 合起来就是${\Phi(X)\subseteq X}$，讲解里的$C$就是（1）的$C$，是最小的不动点。这里它是$\varnothing$：没有元素非用$f$不可，$h$处处把$g$倒着走。每一串两头都没有尽头，整串用$f$、整串把$g$倒着走都行，所以拼法不只一种。
   reference: |
     （1）$\Phi(C)\subseteq\Phi(X)\subseteq X$对每个满足$\Phi(X)\subseteq X$的$X$成立，故$\Phi(C)\subseteq C$；取$\Phi$得$\Phi(C)$也在取交的集合里，故$C\subseteq\Phi(C)$。$M$对偶。不动点同时属于两族，夹在$C$、$M$之间。（这是克纳斯特-塔斯基不动点定理用在幂集上。）
 
@@ -198,7 +198,7 @@
 
       （2）能。记$A$为全体客人，$B$为全体房间，$f$把客人送到分给他的房，$g$把房送到配给它的客人，两个都是单射；$h$是双射，所以照$h$来住，每人一间，没有空房。对每位客人$x$，由（1），$h(x)=f(x)$或者$g(h(x))=x$：前一种情形，$h(x)$是分给他的房，他愿意住；后一种情形，他是配给$h(x)$这间房的客人，也愿意住它。
 
-      （3）不一定。取$A=[0,1]$，$B=(0,1)$，$f(x)=\frac{x+1}3$，$g(y)=y$，两个单射都严格递增。假如$k:[0,1]\to(0,1)$是严格递增的双射，则$k(0)>0$，$\frac{k(0)}2\in(0,1)$，有$x\in[0,1]$使$k(x)=\frac{k(0)}2$。$\frac{k(0)}2\ne k(0)$，所以$x\ne0$，即$x>0$，于是$k(x)>k(0)$，和$k(x)=\frac{k(0)}2<k(0)$矛盾。
+      （3）不一定。取$A=[0,1]$，$B=(0,1)$，$f(x)=\frac{x+1}3$，$g(y)=y$，两个单射都严格递增。假如$k:[0,1]\to(0,1)$是严格递增的双射，则$k(0)>0$，$\frac{k(0)}2\in(0,1)$，有${x\in[0,1]}$使$k(x)=\frac{k(0)}2$。$\frac{k(0)}2\ne k(0)$，所以$x\ne0$，即$x>0$，于是$k(x)>k(0)$，和$k(x)=\frac{k(0)}2<k(0)$矛盾。
 
       （4）「客人$x$愿意住房间$h(x)$」只看一个元素和它的像，每个$x$单独查。$h(x)$不是照$f$来的，就是照$g$倒着来的，两边都合格，$h$就合格。一般地，设$R$是从$A$到$B$的:term[关系]{id="math.logic-sets.binary-relation"}（binary relation），每个$x\in A$都有$x\mathrel{R}f(x)$，每个$y\in B$都有$g(y)\mathrel{R}y$，那么每个$x\in A$都有$x\mathrel{R}h(x)$。
 

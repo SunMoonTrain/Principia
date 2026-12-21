@@ -144,7 +144,7 @@
     - |
       （1）月球上的钟是$-\frac{GM_{\text{地}}}D-\frac{GM_{\text{月}}}{R_{\text{月}}}-\frac{u_{\text{月}}^2}2$，地面上的钟是$-\frac{GM_{\text{地}}}R$；两者之差除以$c^2$，再乘以$86400\,\mathrm s$。（2）地心参考系跟着地球一起朝月球自由下落，就像跟着地球绕太阳自由下落一样。（3）地面的钟每天再慢$\frac{465^2}{2c^2}\times86400\,\mathrm s$；地球不是正球，$R$改动$10\,\mathrm{km}$，算出的结果每天差多少？
     - |
-      （1）$\frac{GM_{\text{地}}}R\approx6.257\times10^7\,\mathrm{m^2/s^2}$，$\frac{GM_{\text{地}}}D\approx1.038\times10^6\,\mathrm{m^2/s^2}$，$\frac{GM_{\text{月}}}{R_{\text{月}}}\approx2.816\times10^6\,\mathrm{m^2/s^2}$，$\frac{u_{\text{月}}^2}2\approx5.20\times10^5\,\mathrm{m^2/s^2}$。月球上的钟减地面上的钟，$\Phi-\frac{u^2}2$之差约$5.820\times10^7\,\mathrm{m^2/s^2}$，除以$c^2$约$6.47\times10^{-10}$，每天快约$55.9\,\mu\mathrm s$，2024 年更细的计算得到的也是约$56\,\mu\mathrm s$。贡献最大的是地球的引力势：月球离地球远，这一项让它每天快约$59.1\,\mu\mathrm s$；月球自己的引力势让它慢约$2.7\,\mu\mathrm s$，公转的速度让它慢约$0.50\,\mu\mathrm s$。
+      （1）$\frac{GM_{\text{地}}}R\approx6.257\times10^7\,\mathrm{m^2/s^2}$，$\frac{GM_{\text{地}}}D\approx1.038\times10^6\,\mathrm{m^2/s^2}$，$\frac{GM_{\text{月}}}{R_{\text{月}}}\approx2.816\times10^6\,\mathrm{m^2/s^2}$，$\frac{u_{\text{月}}^2}2\approx5.20\times10^5\,\mathrm{m^2/s^2}$。月球上的钟减地面上的钟，${\Phi-\frac{u^2}2}$之差约$5.820\times10^7\,\mathrm{m^2/s^2}$，除以$c^2$约$6.47\times10^{-10}$，每天快约$55.9\,\mu\mathrm s$，2024 年更细的计算得到的也是约$56\,\mu\mathrm s$。贡献最大的是地球的引力势：月球离地球远，这一项让它每天快约$59.1\,\mu\mathrm s$；月球自己的引力势让它慢约$2.7\,\mu\mathrm s$，公转的速度让它慢约$0.50\,\mu\mathrm s$。
 
       （2）地心参考系跟着地球一起朝月球自由下落，月球的引力在地球附近只剩潮汐力，像讲解里太阳的引力一样，小到可以不计。月球表面却在月球自己的引力场深处，那里月球的引力约$1.6\,\mathrm{m/s^2}$，比地心朝月球下落的加速度（约$3\times10^{-5}\,\mathrm{m/s^2}$）大得多，抵消不掉，要按月球的引力势算进去。
 

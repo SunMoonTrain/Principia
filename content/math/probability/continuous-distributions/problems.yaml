@@ -166,7 +166,7 @@
 
       （3）由讲解，$\E(|X|^a)$存在就是$\int_{-\infty}^{+\infty}\frac{|x|^a}{\pi(1+x^2)}\,\dd x$收敛。被积函数（integrand）关于$y$轴对称，在$[0,1]$上连续，只要看$\int_1^{+\infty}\frac{x^a}{1+x^2}\,\dd x$。$x\ge1$时$1+x^2\le2x^2$，所以$\frac{x^{a-2}}2\le\frac{x^a}{1+x^2}\le x^{a-2}$。
 
-      由比较判别法（comparison test）和幂函数的反常积分（见[无穷区间上的反常积分](lesson:math.calculus.improper-integrals#thm-power-improper)），$a-2<-1$即$a<1$时收敛，$a\ge1$时发散。所以$0<a<1$时$\E(|X|^a)$存在，$a\ge1$时不存在。密度是$\frac1{\pi(1+x^2)}$的随机变量，说它服从柯西分布（Cauchy distribution）。
+      由比较判别法（comparison test）和幂函数的反常积分（见[无穷区间上的反常积分](lesson:math.calculus.improper-integrals#thm-power-improper)），$a-2<-1$即$a<1$时收敛，${a\ge1}$时发散。所以$0<a<1$时$\E(|X|^a)$存在，${a\ge1}$时不存在。密度是$\frac1{\pi(1+x^2)}$的随机变量，说它服从柯西分布（Cauchy distribution）。
   reference: |
     （1）$xf(x)$是奇函数，$\int_{-R}^0xf(x)\,\dd x=-\int_0^Rxf(x)\,\dd x$；两个半边都收敛，取极限得$\E(X)=0$。只说「左右抵消」、不用到两个半边各自收敛，算部分：第（2）问正是反例。
 
@@ -204,7 +204,7 @@
 
       （4）每种取法都是一个样本空间，加上一种「均匀」的规定。按第（1）问的取法，中点落在半径为$\frac12$的同心圆里的概率还是面积之比吗？
     - |
-      （1）$\theta$不是$0$、$\pi$、$2\pi$时，两个端点和圆心组成腰长为$1$的等腰三角形，顶角在$\theta<\pi$时是$\theta$，在$\theta>\pi$时是$2\pi-\theta$，弦长都是$2\sin\frac\theta2$（$\sin\frac{2\pi-\theta}2=\sin\frac\theta2$）；这三个值的概率是$0$，不影响结果。弦比$\sqrt3$长，就是$\sin\frac\theta2>\frac{\sqrt3}2$，即$\frac\pi3<\frac\theta2<\frac{2\pi}3$，$\frac{2\pi}3<\theta<\frac{4\pi}3$。这一段长$\frac{2\pi}3$，概率是$\frac{2\pi/3}{2\pi}=\frac13$。
+      （1）$\theta$不是$0$、$\pi$、$2\pi$时，两个端点和圆心组成腰长为$1$的等腰三角形，顶角在${\theta<\pi}$时是$\theta$，在$\theta>\pi$时是$2\pi-\theta$，弦长都是$2\sin\frac\theta2$（$\sin\frac{2\pi-\theta}2=\sin\frac\theta2$）；这三个值的概率是$0$，不影响结果。弦比$\sqrt3$长，就是$\sin\frac\theta2>\frac{\sqrt3}2$，即$\frac\pi3<\frac\theta2<\frac{2\pi}3$，$\frac{2\pi}3<\theta<\frac{4\pi}3$。这一段长$\frac{2\pi}3$，概率是$\frac{2\pi/3}{2\pi}=\frac13$。
 
       （2）垂足的坐标是$t$时，弦到圆心的距离是$|t|$，弦长是$2\sqrt{1-t^2}$，比$\sqrt3$长就是$|t|<\frac12$。$t$服从$[-1,1]$上的均匀分布，概率是$\frac12$。
 
@@ -248,11 +248,11 @@
 
       （4）离散型的$X$取值$x_1,x_2,\dots$，$\sum_kP(X=x_k)=1$。
     - |
-      （1）不矛盾。可数可加性说的是一列两两互斥的事件$A_1,A_2,\dots$，并的概率等于$\sum_{n=1}^{\infty}P(A_n)$。$[0,1]$里的数排不成一列（见[不可数集与对角线论证](lesson:math.logic-sets.uncountable-sets)），这么多个$\{X=x\}$不是「一列」事件，公理没有说它们的概率能加起来，这样的「和」也没有定义。
+      （1）不矛盾。可数可加性说的是一列两两互斥的事件$A_1,A_2,\dots$，并的概率等于$\sum_{n=1}^{\infty}P(A_n)$。$[0,1]$里的数排不成一列（见[不可数集与对角线论证](lesson:math.logic-sets.uncountable-sets)），这么多个${\{X=x\}}$不是「一列」事件，公理没有说它们的概率能加起来，这样的「和」也没有定义。
 
       （2）把有理数排成$q_1,q_2,q_3,\dots$。由[分布函数](lesson:math.probability.distribution-functions)第 8 题（1），$P(X\in\Q)=\sum_k\bigl(F(q_k)-\lim_{x\to q_k^-}F(x)\bigr)$；由讲解的定理 1，$F$处处连续，每一项都是$0$，所以$X$取到有理数的概率是$0$。不矛盾：$X$落在一小段$[c,d]$里的概率是$d-c$，这一段里的有理数只是全体有理数的一部分，取到它们的概率也是$0$，所以取到这一段里无理数的概率就是$d-c$。有理数在$[0,1]$的任何一小段里都有，$X$取到有理数的概率却是$0$：在每一小段里都有，不等于概率大于$0$；概率是$0$，也不等于不可能。
 
-      （3）要是$[0,1]$里的数能排成$x_1,x_2,x_3,\dots$，$\{0\le X\le1\}$就是两两互斥的$\{X=x_k\}$的并，由可数可加性，$1=P(0\le X\le1)=\sum_kP(X=x_k)=0$，矛盾。:term[对角线论证]{id="math.logic-sets.diagonal-argument"}从任给的一列数出发，直接造出一个不在其中的数，用到的是小数的写法；这里的理由却要先有这样一个$X$，也就是$[0,1]$上一个满足:term[概率的公理]{id="math.probability.probability-axioms"}（axioms of probability）、又让每一段的概率等于它的长度的$P$。造出这个$P$要证明长度有可数可加性，并不比对角线论证省事；讲解里「这样的$F$一定是某个随机变量的分布函数」，用的就是[分布函数](lesson:math.probability.distribution-functions#thm-cdf-properties)一节没有证明的定理。
+      （3）要是$[0,1]$里的数能排成$x_1,x_2,x_3,\dots$，$\{0\le X\le1\}$就是两两互斥的${\{X=x_k\}}$的并，由可数可加性，$1=P(0\le X\le1)=\sum_kP(X=x_k)=0$，矛盾。:term[对角线论证]{id="math.logic-sets.diagonal-argument"}从任给的一列数出发，直接造出一个不在其中的数，用到的是小数的写法；这里的理由却要先有这样一个$X$，也就是$[0,1]$上一个满足:term[概率的公理]{id="math.probability.probability-axioms"}（axioms of probability）、又让每一段的概率等于它的长度的$P$。造出这个$P$要证明长度有可数可加性，并不比对角线论证省事；讲解里「这样的$F$一定是某个随机变量的分布函数」，用的就是[分布函数](lesson:math.probability.distribution-functions#thm-cdf-properties)一节没有证明的定理。
 
       （4）不会。离散型的$X$取值$x_1,x_2,\dots$（有限个或者一列），由[随机变量与分布列](lesson:math.probability.random-variables#thm-distribution-sum)，$\sum_kP(X=x_k)=1$，所以总有一个$P(X=x_k)>0$。反过来说，每一点的概率都是$0$的随机变量，取值一定排不成一列。
   reference: |

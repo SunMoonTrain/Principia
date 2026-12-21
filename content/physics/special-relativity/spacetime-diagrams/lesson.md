@@ -50,9 +50,9 @@ status: reviewed
 ::anchor{id="thm-causal-order"}
 定理（因果次序不变）：设事件 P 在 O 的光锥内或锥面上，并且$t_P>t_O$，那么在每个惯性系里 P 都在 O 之后。如果 P 在 O 的光锥外，那么有的惯性系里 P 在 O 之后，有的惯性系里在 O 之前，还有一个惯性系里两者同时。
 
-证明：记$\Delta t=t_P-t_O$，$\Delta\vb r$为空间位移。任何惯性系都可以由$S$经空间转动、沿$x$轴的洛伦兹变换、再一次空间转动和平移得到，转动和平移不改变$\Delta t$，只需看沿$x$轴的变换：$\Delta t'=\gamma\bigl(\Delta t-\frac{v\Delta x}{c^2}\bigr)$。P 在锥内或锥面上时$c\Delta t\ge|\Delta\vb r|\ge|\Delta x|$，又$|v|<c$，所以$\bigl|\frac{v\Delta x}{c^2}\bigr|<\frac{|\Delta x|}{c}\le\Delta t$（$\Delta x=0$时左边为零），$\Delta t'>0$。
+证明：记$\Delta t=t_P-t_O$，$\Delta\vb r$为空间位移。任何惯性系都可以由$S$经空间转动、沿$x$轴的洛伦兹变换、再一次空间转动和平移得到，转动和平移不改变$\Delta t$，只需看沿$x$轴的变换：$\Delta t'=\gamma\bigl(\Delta t-\frac{v\Delta x}{c^2}\bigr)$。P 在锥内或锥面上时$c\Delta t\ge|\Delta\vb r|\ge|\Delta x|$，又$|v|<c$，所以${\bigl|\frac{v\Delta x}{c^2}\bigr|<\frac{|\Delta x|}{c}\le\Delta t}$（$\Delta x=0$时左边为零），$\Delta t'>0$。
 
-P 在锥外时，先转动坐标轴让$\Delta\vb r$沿$x$轴，于是$c|\Delta t|<|\Delta x|$。$\Delta t'$随$v$连续变化，取$v=\frac{c^2\Delta t}{\Delta x}$（它的绝对值小于$c$）得$\Delta t'=0$；$v$从这个值往两边稍稍变动，$\Delta t-\frac{v\Delta x}{c^2}$的符号相反，所以$\Delta t'$可正可负。
+P 在锥外时，先转动坐标轴让$\Delta\vb r$沿$x$轴，于是$c|\Delta t|<|\Delta x|$。$\Delta t'$随$v$连续变化，取${v=\frac{c^2\Delta t}{\Delta x}}$（它的绝对值小于$c$）得$\Delta t'=0$；$v$从这个值往两边稍稍变动，$\Delta t-\frac{v\Delta x}{c^2}$的符号相反，所以$\Delta t'$可正可负。
 
 这个定理保证了因果不会颠倒：一个事件要影响另一个，中间得有不超过光速的信号，后者就在前者的未来光锥里，所有惯性系都同意先后。锥外的两个事件先后可以颠倒，但它们之间本来就不可能有因果联系。
 
@@ -88,7 +88,7 @@ sliders:
       $S'$的速度$\beta=v/c$
 :::
 
-图是$S$的:term[时空图]{id="physics.special-relativity.spacetime-diagram"}，横轴$x$、纵轴$ct$。拖动滑块，$S'$的两条坐标轴像剪刀一样向光线合拢，光线始终在两轴正中间。标出的点是$S'$里$ct'=1$、$x'=0$的:term[事件]{id="physics.special-relativity.event"}，它总在双曲线上，比$S$里$ct=1$的点高：从$S$看，$S'$的钟走得慢。经过这个点的斜线是$S'$的同时线$ct'=1$，它和双曲线在这个点相切（见 p5）。
+图是$S$的:term[时空图]{id="physics.special-relativity.spacetime-diagram"}，横轴$x$、纵轴$ct$。拖动滑块，$S'$的两条坐标轴像剪刀一样向光线合拢，光线始终在两轴正中间。标出的点是$S'$里$ct'=1$、$x'=0$的:term[事件]{id="physics.special-relativity.event"}，它总在双曲线上，比$S$里${ct=1}$的点高：从$S$看，$S'$的钟走得慢。经过这个点的斜线是$S'$的同时线$ct'=1$，它和双曲线在这个点相切（见 p5）。
 
 ## 例题
 

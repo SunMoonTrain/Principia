@@ -22,7 +22,7 @@ status: reviewed
 ::anchor{id="def-phase-portrait"}
 在:term[相平面]{id="math.ode.phase-plane"}（phase plane）上画出有代表性的几条:term[轨线]{id="math.ode.trajectory"}（trajectory），标出运动的方向，得到的图叫作方程组的:term[相图]{id="math.ode.phase-portrait"}（phase portrait）。
 
-为什么这样定义：一张相图把从各处出发的解的去向画在一起，不用写出公式，就看得出哪里是:term[平衡点]{id="math.ode.equilibrium-point"}、解是趋近还是远离、会不会转圈。对$\vb x'=A\vb x$，$\det A\ne0$时$A\vb x=\vb 0$只有零解，原点是唯一的平衡点；它附近的相图由$A$的两个特征值（eigenvalue）决定，它们是$\lambda^2-(\operatorname{tr}A)\lambda+\det A=0$的根，$\operatorname{tr}A$是$A$的迹（trace），即对角元之和。边界情况：$\det A=0$时，过原点的一整条直线上的点都是平衡点（$A=O$时是整个平面），这种情形放在第 7 题。
+为什么这样定义：一张相图把从各处出发的解的去向画在一起，不用写出公式，就看得出哪里是:term[平衡点]{id="math.ode.equilibrium-point"}、解是趋近还是远离、会不会转圈。对$\vb x'=A\vb x$，$\det A\ne0$时$A\vb x=\vb 0$只有零解，原点是唯一的平衡点；它附近的相图由$A$的两个特征值（eigenvalue）决定，它们是${\lambda^2-(\operatorname{tr}A)\lambda+\det A=0}$的根，$\operatorname{tr}A$是$A$的迹（trace），即对角元之和。边界情况：$\det A=0$时，过原点的一整条直线上的点都是平衡点（$A=O$时是整个平面），这种情形放在第 7 题。
 
 ### 实特征值：结点与鞍点
 
@@ -31,7 +31,7 @@ status: reviewed
 ::anchor{id="def-node-saddle"}
 两个特征值是同号的实数时，原点叫作:term[结点]{id="math.ode.node"}（node）：都为负时所有轨线都趋于原点，原点是:term[渐近稳定]{id="math.ode.asymptotically-stable"}（asymptotically stable）的；都为正时所有轨线都离开原点，原点不稳定。两个特征值是异号的实数时，原点叫作:term[鞍点]{id="math.ode.saddle-point"}（saddle point）：负特征值的特征向量方向上的两条轨线趋于原点，正特征值方向上的两条离开原点，其余的轨线先靠近、再离开。
 
-为什么这样定义：设$\lambda_1<\lambda_2<0$，$t\to+\infty$时$e^{\lambda_1t}$比$e^{\lambda_2t}$衰减得快，解越来越接近$c_2e^{\lambda_2t}\vb v_2$，所以除了$\vb v_1$方向上的两条，轨线都贴着衰减得慢的$\vb v_2$方向进入原点。鞍点附近，特征向量方向上的四条轨线把平面分成四块，其余的轨线像双曲线一样从原点旁边绕过：一维的线性方程$x'=\lambda x$（$\lambda\ne0$）里，:term[平衡点]{id="math.ode.equilibrium-point"}两侧的箭头只能都指向它或都背离它，平面上却可以一个方向进、另一个方向出。边界情况：$\lambda_1=\lambda_2=\lambda$时，若$A=\lambda I$，过原点的每条直线都是轨线；若$A\ne\lambda I$，只有一个特征向量方向，轨线都贴着它进入或离开（见[矩阵指数](lesson:math.ode.matrix-exponential)的几何图像），这两种情形也都叫结点。
+为什么这样定义：设$\lambda_1<\lambda_2<0$，$t\to+\infty$时$e^{\lambda_1t}$比$e^{\lambda_2t}$衰减得快，解越来越接近$c_2e^{\lambda_2t}\vb v_2$，所以除了$\vb v_1$方向上的两条，轨线都贴着衰减得慢的$\vb v_2$方向进入原点。鞍点附近，特征向量方向上的四条轨线把平面分成四块，其余的轨线像双曲线一样从原点旁边绕过：一维的线性方程${x'=\lambda x}$（$\lambda\ne0$）里，:term[平衡点]{id="math.ode.equilibrium-point"}两侧的箭头只能都指向它或都背离它，平面上却可以一个方向进、另一个方向出。边界情况：$\lambda_1=\lambda_2=\lambda$时，若$A=\lambda I$，过原点的每条直线都是轨线；若$A\ne\lambda I$，只有一个特征向量方向，轨线都贴着它进入或离开（见[矩阵指数](lesson:math.ode.matrix-exponential)的几何图像），这两种情形也都叫结点。
 
 :term[鞍结分岔]{id="math.ode.saddle-node-bifurcation"}（saddle-node bifurcation）的名字就来自这两种平衡点：平面上的方程组随参数变化时，一个鞍点和一个结点可以靠近、合并，然后一起消失（见[分岔](lesson:math.ode.bifurcations#def-saddle-node)）。
 
@@ -100,7 +100,7 @@ sliders:
       $q$（行列式$D=q$）
 :::
 
-这是$x'=y$、$y'=-qx-py$，也就是$x''+px'+qx=0$，它的迹是$-p$、行列式是$q$，拖动两个滑块，就是在上面那张图里移动。$q<0$时原点是鞍点。$q>0$时，$p=0$是中心，$0<p<2\sqrt q$是渐近稳定的焦点，$p\ge2\sqrt q$是渐近稳定的结点；$p$取负值时运动方向反过来，焦点、结点变成不稳定的。$q=0$时行列式为零，横轴上的点都是:term[平衡点]{id="math.ode.equilibrium-point"}。
+这是$x'=y$、$y'=-qx-py$，也就是$x''+px'+qx=0$，它的迹是$-p$、行列式是$q$，拖动两个滑块，就是在上面那张图里移动。$q<0$时原点是鞍点。$q>0$时，$p=0$是中心，${0<p<2\sqrt q}$是渐近稳定的焦点，$p\ge2\sqrt q$是渐近稳定的结点；$p$取负值时运动方向反过来，焦点、结点变成不稳定的。$q=0$时行列式为零，横轴上的点都是:term[平衡点]{id="math.ode.equilibrium-point"}。
 
 ## 例题
 
@@ -110,7 +110,7 @@ sliders:
 
 **为什么想到这么做**：$D=1-4=-3<0$，由分类定理原点是:term[鞍点]{id="math.ode.saddle-point"}；画相图要先找出两个特征向量方向上的直线:term[轨线]{id="math.ode.trajectory"}，其余的轨线以它们为渐近线。
 
-**推导**：$\det(A-\lambda I)=(1-\lambda)^2-4$，$\lambda=3$或$-1$。$\lambda=3$时$(A-3I)\vb v=\vb 0$给出$\vb v_1=(1,2)$，$\lambda=-1$时给出$\vb v_2=(1,-2)$。所以沿直线$y=-2x$的两条轨线趋于原点，沿$y=2x$的两条离开原点；其余的轨线从$y=-2x$附近进来，绕过原点，最后贴着$y=2x$跑远，$t\to+\infty$时$\vb x\approx c_1e^{3t}(1,2)$。
+**推导**：$\det(A-\lambda I)=(1-\lambda)^2-4$，$\lambda=3$或$-1$。$\lambda=3$时$(A-3I)\vb v=\vb 0$给出$\vb v_1=(1,2)$，$\lambda=-1$时给出$\vb v_2=(1,-2)$。所以沿直线$y=-2x$的两条轨线趋于原点，沿${y=2x}$的两条离开原点；其余的轨线从$y=-2x$附近进来，绕过原点，最后贴着${y=2x}$跑远，$t\to+\infty$时$\vb x\approx c_1e^{3t}(1,2)$。
 
 ### 例 2　焦点
 

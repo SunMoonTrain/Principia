@@ -20,16 +20,16 @@ status: reviewed
 ### 收敛圆盘
 
 ::anchor{id="thm-complex-abel"}
-**定理**　设$a$、$z_1$、$a_n$都是:term[复数]{id="math.complex-analysis.complex-number"}，$z_1\ne a$，并且数列$\{a_n(z_1-a)^n\}$有界，比如$\sum a_n(z_1-a)^n$收敛。则对满足$|z-a|<|z_1-a|$的每个$z$，$\sum a_n(z-a)^n$绝对收敛（absolute convergence）。这是复数版的阿贝尔引理（Abel's lemma）。
+**定理**　设$a$、$z_1$、$a_n$都是:term[复数]{id="math.complex-analysis.complex-number"}，$z_1\ne a$，并且数列$\{a_n(z_1-a)^n\}$有界，比如${\sum a_n(z_1-a)^n}$收敛。则对满足$|z-a|<|z_1-a|$的每个$z$，$\sum a_n(z-a)^n$绝对收敛（absolute convergence）。这是复数版的阿贝尔引理（Abel's lemma）。
 
 :::proof
-**证明**：设$|a_n(z_1-a)^n|\le M$。记$q=\frac{|z-a|}{|z_1-a|}<1$，则$|a_n(z-a)^n|=|a_n(z_1-a)^n|q^n\le Mq^n$。由比较判别法（comparison test），$\sum|a_n(z-a)^n|$收敛；各项取:term[模]{id="math.complex-analysis.modulus"}（modulus）以后收敛的:term[复数项级数]{id="math.complex-analysis.complex-series"}（complex series）一定收敛（见[欧拉公式与复指数](lesson:math.complex-analysis.complex-exponential#def-complex-series)）。
+**证明**：设$|a_n(z_1-a)^n|\le M$。记$q=\frac{|z-a|}{|z_1-a|}<1$，则$|a_n(z-a)^n|=|a_n(z_1-a)^n|q^n\le Mq^n$。由比较判别法（comparison test），${\sum|a_n(z-a)^n|}$收敛；各项取:term[模]{id="math.complex-analysis.modulus"}（modulus）以后收敛的:term[复数项级数]{id="math.complex-analysis.complex-series"}（complex series）一定收敛（见[欧拉公式与复指数](lesson:math.complex-analysis.complex-exponential#def-complex-series)）。
 :::
 
 ::anchor{id="def-disc-of-convergence"}
 对复系数的幂级数$\sum a_n(z-a)^n$，取实幂级数$\sum|a_n|x^n$的收敛半径（radius of convergence）$R$（$0\le R\le+\infty$），圆盘$\{z:|z-a|<R\}$叫作它的:term[收敛圆盘]{id="math.complex-analysis.disc-of-convergence"}（disc of convergence），$R$也叫这个复幂级数的收敛半径。
 
-为什么这样定义：由下面的定理，$|z-a|<R$时级数绝对收敛，$|z-a|>R$时发散，收敛的点都在这个圆盘和它的边界上，「收敛半径」这个名字正是由此而来。由柯西-阿达马公式（Cauchy-Hadamard formula），$R=\frac1\rho$，$\rho=\limsup\sqrt[n]{|a_n|}$，只和$|a_n|$有关。边界情况：圆周$|z-a|=R$上什么都可能发生：$\sum z^n$在$|z|=1$上处处发散（通项的模是$1$），$\sum\frac{z^n}{n^2}$处处收敛，例 1 的级数有的点收敛、有的点发散。
+为什么这样定义：由下面的定理，$|z-a|<R$时级数绝对收敛，$|z-a|>R$时发散，收敛的点都在这个圆盘和它的边界上，「收敛半径」这个名字正是由此而来。由柯西-阿达马公式（Cauchy-Hadamard formula），$R=\frac1\rho$，$\rho=\limsup\sqrt[n]{|a_n|}$，只和$|a_n|$有关。边界情况：圆周${|z-a|=R}$上什么都可能发生：$\sum z^n$在$|z|=1$上处处发散（通项的模是$1$），$\sum\frac{z^n}{n^2}$处处收敛，例 1 的级数有的点收敛、有的点发散。
 
 ::anchor{id="thm-disc-of-convergence"}
 **定理**　设$R$是$\sum a_n(z-a)^n$的收敛半径。$|z-a|<R$时级数绝对收敛，$|z-a|>R$时级数发散。
@@ -44,7 +44,7 @@ status: reviewed
 **定理**　设$\sum a_n(z-a)^n$的收敛半径$R>0$，和函数是$f(z)$。则$f$在:term[收敛圆盘]{id="math.complex-analysis.disc-of-convergence"}里:term[全纯]{id="math.complex-analysis.holomorphic-function"}（holomorphic），$f'(z)=\sum_{n\ge1}na_n(z-a)^{n-1}$，右边的收敛半径也是$R$。
 
 :::proof
-**证明**：不妨设$a=0$。由[逐项求导的定理](lesson:math.analysis.power-series-theory#thm-termwise)的（1），实级数$\sum n|a_n|x^{n-1}$、$\sum n(n-1)|a_n|x^{n-2}$的收敛半径都是$R$，所以右边级数的收敛半径是$R$。取定$|z|<R$，再取$r$满足$|z|<r<R$。$0<|h|\le r-|z|$时，由二项式定理，
+**证明**：不妨设$a=0$。由[逐项求导的定理](lesson:math.analysis.power-series-theory#thm-termwise)的（1），实级数$\sum n|a_n|x^{n-1}$、${\sum n(n-1)|a_n|x^{n-2}}$的收敛半径都是$R$，所以右边级数的收敛半径是$R$。取定$|z|<R$，再取$r$满足$|z|<r<R$。$0<|h|\le r-|z|$时，由二项式定理，
 
 $$
 \frac{(z+h)^n-z^n}h-nz^{n-1}=\sum_{k=2}^n\binom nkz^{n-k}h^{k-1}.
@@ -59,7 +59,7 @@ $$
 右边的级数收敛，$h\to0$时整个式子趋于$0$。
 :::
 
-为什么有用：幂级数在收敛圆盘里不光可导，导数还是幂级数，可以一直求下去：$f$无穷次可导，逐项求导$k$次再令$z=a$，得$f^{(k)}(a)=k!\,a_k$。所以系数由和函数决定：两个幂级数在$a$附近的和函数相同，系数就相同。边界情况：逐项求导可能让圆周上的收敛性变坏，$\sum\frac{z^n}{n^2}$在$|z|=1$上处处收敛，求导以后的$\sum\frac{z^{n-1}}n$在$z=1$处发散。
+为什么有用：幂级数在收敛圆盘里不光可导，导数还是幂级数，可以一直求下去：$f$无穷次可导，逐项求导$k$次再令$z=a$，得$f^{(k)}(a)=k!\,a_k$。所以系数由和函数决定：两个幂级数在$a$附近的和函数相同，系数就相同。边界情况：逐项求导可能让圆周上的收敛性变坏，$\sum\frac{z^n}{n^2}$在${|z|=1}$上处处收敛，求导以后的$\sum\frac{z^{n-1}}n$在$z=1$处发散。
 
 ### 指数函数的幂级数
 

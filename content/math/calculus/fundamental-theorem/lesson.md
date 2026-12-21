@@ -26,7 +26,7 @@ status: reviewed
 
 为什么这样定义：让上限动起来，:term[定积分]{id="math.calculus.definite-integral"}就从一个数变成了一个函数，可以问它怎样变化、对它求导。$x<a$时按$\int_a^xf(t)\,\dd t=-\int_x^af(t)\,\dd t$理解（见[定积分的性质](lesson:math.calculus.integral-properties#def-reversed-limits)）。:term[积分变量]{id="math.calculus.integration-variable"}（variable of integration）写成$t$，是为了不和上限$x$混淆，换个字母不改变积分的值。
 
-边界情况：$f$不连续时，只要定积分存在，$\Phi$照样有定义。$x<0$时取$0$、$x\ge0$时取$1$的台阶函数（step function）只有一个跳跃，在每个闭区间上都:term[可积]{id="math.calculus.integrable"}（integrable）；它的$\Phi(x)=\int_0^xf(t)\,\dd t$在$x\ge0$时是$x$，在$x<0$时是$0$，处处连续，在$0$处却有尖角。
+边界情况：$f$不连续时，只要定积分存在，$\Phi$照样有定义。$x<0$时取$0$、$x\ge0$时取$1$的台阶函数（step function）只有一个跳跃，在每个闭区间上都:term[可积]{id="math.calculus.integrable"}（integrable）；它的${\Phi(x)=\int_0^xf(t)\,\dd t}$在$x\ge0$时是$x$，在$x<0$时是$0$，处处连续，在$0$处却有尖角。
 
 ### 微积分基本定理
 

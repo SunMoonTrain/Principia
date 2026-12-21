@@ -64,7 +64,7 @@ status: reviewed
 **定理 2**　:term[有界数列]{id="math.analysis.bounded-sequence"}$\{a_n\}$:term[收敛]{id="math.analysis.convergent-sequence"}，当且仅当$\limsup_{n\to\infty}a_n=\liminf_{n\to\infty}a_n$；这时$\lim_{n\to\infty}a_n$就等于这个公共值。
 
 :::proof
-**证明**：若$a_n\to L$，由[子列与致密性定理](lesson:math.analysis.subsequences)的定理 1，每个:term[子列]{id="math.analysis.subsequence"}都收敛于$L$；由定理 1，:term[上极限]{id="math.analysis.limit-superior"}和:term[下极限]{id="math.analysis.limit-inferior"}都是某个子列的:term[极限]{id="math.analysis.sequence-limit"}，所以都等于$L$。反过来，若两者都等于$L$，由$m_n\le a_n\le M_n$和:term[夹逼定理]{id="math.analysis.squeeze-theorem"}，$a_n\to L$。
+**证明**：若$a_n\to L$，由[子列与致密性定理](lesson:math.analysis.subsequences)的定理 1，每个:term[子列]{id="math.analysis.subsequence"}都收敛于$L$；由定理 1，:term[上极限]{id="math.analysis.limit-superior"}和:term[下极限]{id="math.analysis.limit-inferior"}都是某个子列的:term[极限]{id="math.analysis.sequence-limit"}，所以都等于$L$。反过来，若两者都等于$L$，由${m_n\le a_n\le M_n}$和:term[夹逼定理]{id="math.analysis.squeeze-theorem"}，$a_n\to L$。
 :::
 
 $M_n-m_n$是第$n$项起所有项占据的范围的长度。定理 2 说的是：数列收敛，当且仅当这个长度趋于$0$。上极限减下极限，衡量的是数列最终来回摆动的幅度。

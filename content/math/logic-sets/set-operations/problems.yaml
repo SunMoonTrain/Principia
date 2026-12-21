@@ -76,7 +76,7 @@
     - |
       选项 C 的左边一定包含$B$，右边却不一定；选项 E 的右边一定和$C$:term[不相交]{id="math.logic-sets.disjoint"}，左边却包含整个$A$。选项 B：$x\in A\setminus(A\setminus B)$就是$x\in A$，而且「$x\in A$且$x\notin B$」不成立。
     - |
-      选项 A：左边是$x\in A$且$x\notin B\cup C$，即$x\in A$、$x\notin B$、$x\notin C$，正是$x$同时属于$A\setminus B$和$A\setminus C$，成立。选项 B：由德摩根律，「$x\in A$且$x\notin B$」不成立，就是$x\notin A$或$x\in B$；再和$x\in A$合起来，前一种不可能，只剩$x\in A$且$x\in B$，成立。
+      选项 A：左边是$x\in A$且$x\notin B\cup C$，即$x\in A$、$x\notin B$、$x\notin C$，正是$x$同时属于$A\setminus B$和$A\setminus C$，成立。选项 B：由德摩根律，「$x\in A$且$x\notin B$」不成立，就是${x\notin A}$或$x\in B$；再和$x\in A$合起来，前一种不可能，只剩$x\in A$且$x\in B$，成立。
 
       选项 C：$A=\varnothing$，$B=\{1\}$时，左边是$\{1\}$，右边是$\varnothing$，不成立。选项 D：两边都是「$x\in A$、$x\in B$且$x\notin C$」，成立。选项 E：$A=C=\{1\}$，$B=\varnothing$时，左边是$\{1\}$，右边是$\varnothing$，不成立。所以选 A、B、D。
   solution: |
@@ -116,7 +116,7 @@
     - |
       （1）照讲解里分配律（集合形式）的证法逐个元素看，换用命题的分配律 (2)。（2）两个方向分开证；$A$一定是$A\cup(B\cap C)$的子集，$(A\cup B)\cap C$一定是$C$的子集。
     - |
-      （2）设等式成立，把$A\subseteq A\cup(B\cap C)$和$(A\cup B)\cap C\subseteq C$接起来。反过来，$A\subseteq C$时，$A\cup C$等于什么？再用（1）。
+      （2）设等式成立，把$A\subseteq A\cup(B\cap C)$和$(A\cup B)\cap C\subseteq C$接起来。反过来，${A\subseteq C}$时，$A\cup C$等于什么？再用（1）。
     - |
       （1）对任何$x$，$x\in A\cup(B\cap C)$就是$x\in A\lor(x\in B\land x\in C)$。由[命题与逻辑联结词](lesson:math.logic-sets.propositions#thm-distributive)里的分配律 (2)，它和$(x\in A\lor x\in B)\land(x\in A\lor x\in C)$同真同假，后者就是$x\in(A\cup B)\cap(A\cup C)$。两边的元素完全相同，所以相等。
 

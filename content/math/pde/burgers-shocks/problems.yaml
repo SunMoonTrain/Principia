@@ -54,7 +54,7 @@
   solution: |
     A：记$v=u(x-ct,t)+c$，$v_t=u_t-cu_x$，$v_x=u_x$（右边都在$(x-ct,t)$处取值），所以$v_t+vv_x=u_t-cu_x+(u+c)u_x=u_t+uu_x=0$，对。在粒子图像里，这相当于给每个粒子都加上同一个速度$c$。
 
-    B：由兰金-于戈尼奥条件，$s'=\frac{4+(-2)}2=1>0$，向右移动，对；$u_->u_+$，:term[特征线]{id="math.pde.characteristic-curve"}从两侧走进它。C：从$x_0<x_1$出发的两条特征线在$t=\frac{x_1-x_0}{\varphi(x_0)-\varphi(x_1)}$相交，$\varphi(x_0)<\varphi(x_1)$时这个时刻是负的，$t>0$时它们越走越远，不对。
+    B：由兰金-于戈尼奥条件，$s'=\frac{4+(-2)}2=1>0$，向右移动，对；$u_->u_+$，:term[特征线]{id="math.pde.characteristic-curve"}从两侧走进它。C：从$x_0<x_1$出发的两条特征线在$t=\frac{x_1-x_0}{\varphi(x_0)-\varphi(x_1)}$相交，${\varphi(x_0)<\varphi(x_1)}$时这个时刻是负的，$t>0$时它们越走越远，不对。
 
     D：远处的特征线带着$u=0$竖直不动，取$a$、$b$离得足够远，在所看的那段时间里那里一直有$u=0$，积分形式给出$\dv{}{t}\int_a^bu\dd x=q(0)-q(0)=0$，对。E：$w=u(2x,t)$时，$w_t+ww_x=u_t+2uu_x=uu_x$，一般不为$0$；例如$u=\frac x{1+t}$时$w=\frac{2x}{1+t}$，$w_t+ww_x=\frac{2x}{(1+t)^2}$，不对。选 A、B、D。
 
@@ -114,7 +114,7 @@
     - |
       （1）取$a<s(t)<b$。记$F(t,y)=\int_a^yu\dd x$（$u$取左侧的解，连续地延到曲线上），$F_t=\int_a^yu_t\dd x$，$F_y=u(y,t)$，由链式法则，左段$\int_a^{s(t)}u\dd x$对$t$的导数是$\int_a^{s(t)}u_t\dd x+u_-s'$；同理右段的导数是$\int_{s(t)}^bu_t\dd x-u_+s'$。
 
-      两侧可微，$u_t=-q(u)_x$，由牛顿-莱布尼茨公式，$\int_a^{s(t)}u_t\dd x=q\bigl(u(a,t)\bigr)-q(u_-)$，$\int_{s(t)}^bu_t\dd x=q(u_+)-q\bigl(u(b,t)\bigr)$。相加以后和积分形式$\dv{}{t}\int_a^bu\dd x=q\bigl(u(a,t)\bigr)-q\bigl(u(b,t)\bigr)$比较，两端的两项消掉，剩下$(u_--u_+)s'-q(u_-)+q(u_+)=0$，即$s'=\frac{q(u_-)-q(u_+)}{u_--u_+}$。
+      两侧可微，$u_t=-q(u)_x$，由牛顿-莱布尼茨公式，$\int_a^{s(t)}u_t\dd x=q\bigl(u(a,t)\bigr)-q(u_-)$，$\int_{s(t)}^bu_t\dd x=q(u_+)-q\bigl(u(b,t)\bigr)$。相加以后和积分形式${\dv{}{t}\int_a^bu\dd x=q\bigl(u(a,t)\bigr)-q\bigl(u(b,t)\bigr)}$比较，两端的两项消掉，剩下$(u_--u_+)s'-q(u_-)+q(u_+)=0$，即$s'=\frac{q(u_-)-q(u_+)}{u_--u_+}$。
 
       （2）照（1）的推导，守恒的量换成$\frac{u^2}2$、流量换成$\frac{u^3}3$，这个守恒律的条件是$\bigl(\frac{u_-^2}2-\frac{u_+^2}2\bigr)s'=\frac{u_-^3}3-\frac{u_+^3}3$。假如它和$s'=\frac{u_-+u_+}2$同时成立，代进去，两边约去$u_--u_+\ne0$，得$\frac{(u_-+u_+)^2}4=\frac{u_-^2+u_-u_++u_+^2}3$，两边乘$12$整理就是$(u_--u_+)^2=0$，矛盾。例如$u_-=1$、$u_+=0$时，这个守恒律给出$s'=\frac{1/3}{1/2}=\frac23$，伯格斯方程给出$\frac12$。
 
@@ -138,7 +138,7 @@
     - |
       （1）分三块代进方程，再看两条直线上左右是否接得上。（2）跳跃两侧$u$是常数，那里的:term[特征线]{id="math.pde.characteristic-curve"}比跳跃走得快还是慢？（3）$\varphi_\varepsilon$不减，特征线不相交。
     - |
-      （1）中间一块$u_t=-\frac x{t^2}$，$uu_x=\frac xt\cdot\frac1t$。（2）左侧特征线$x=x_0$速度为$0$，右侧$x=x_0+t$速度为$1$，跳跃的速度是$\frac12$。（3）从$x_0\in[0,\varepsilon]$出发的特征线是$x=x_0\bigl(1+\frac t\varepsilon\bigr)$。
+      （1）中间一块$u_t=-\frac x{t^2}$，$uu_x=\frac xt\cdot\frac1t$。（2）左侧特征线$x=x_0$速度为$0$，右侧${x=x_0+t}$速度为$1$，跳跃的速度是$\frac12$。（3）从$x_0\in[0,\varepsilon]$出发的特征线是$x=x_0\bigl(1+\frac t\varepsilon\bigr)$。
     - |
       （1）$x<0$、$x>t$两块是常数，满足方程；中间$u=\frac xt$，$u_t=-\frac x{t^2}$，$uu_x=\frac x{t^2}$，相加为$0$。在$x=0$处$\frac xt=0$，在$x=t$处$\frac xt=1$，和两侧接上，$u$连续，只在两条直线上有折角，和例 2 一样，整体满足积分形式。这个解由从原点发出的一把特征线$x=vt$（$0\le v\le1$）铺开，叫作稀疏波（rarefaction wave）。
 

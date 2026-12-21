@@ -36,7 +36,9 @@ status: reviewed
 :::proof
 **证明**：收敛半径是$+\infty$，由[幂级数的收敛理论](lesson:math.analysis.power-series-theory#thm-termwise)的定理 3，可以逐项求导：
 
-$$\exp'(x)=\sum_{n=1}^\infty\frac{nx^{n-1}}{n!}=\sum_{n=1}^\infty\frac{x^{n-1}}{(n-1)!}=\exp x.$$
+$$
+\exp'(x)=\sum_{n=1}^\infty\frac{nx^{n-1}}{n!}=\sum_{n=1}^\infty\frac{x^{n-1}}{(n-1)!}=\exp x.
+$$
 
 $x=0$时级数只有第一项是$1$，其余各项都是$0$，所以$\exp 0=1$。
 :::
@@ -49,7 +51,9 @@ $x=0$时级数只有第一项是$1$，其余各项都是$0$，所以$\exp 0=1$�
 :::proof
 **证明**：两个:term[级数]{id="math.analysis.series"}$\sum\frac{x^n}{n!}$、$\sum\frac{y^n}{n!}$都:term[绝对收敛]{id="math.analysis.absolute-convergence"}，由[级数的重排](lesson:math.analysis.rearrangement#thm-cauchy-product)的定理 3，它们的:term[柯西乘积]{id="math.analysis.cauchy-product"}（Cauchy product）:term[收敛]{id="math.analysis.convergent-series"}于$\exp x\cdot\exp y$。柯西乘积的第$n$项是
 
-$$c_n=\sum_{k=0}^n\frac{x^k}{k!}\cdot\frac{y^{n-k}}{(n-k)!}=\frac{1}{n!}\sum_{k=0}^n\binom{n}{k}x^ky^{n-k}=\frac{(x+y)^n}{n!},$$
+$$
+c_n=\sum_{k=0}^n\frac{x^k}{k!}\cdot\frac{y^{n-k}}{(n-k)!}=\frac{1}{n!}\sum_{k=0}^n\binom{n}{k}x^ky^{n-k}=\frac{(x+y)^n}{n!},
+$$
 
 最后一步用了二项式定理（binomial theorem）。所以$\exp x\cdot\exp y=\sum_{n=0}^\infty\frac{(x+y)^n}{n!}=\exp(x+y)$。
 :::
@@ -70,7 +74,7 @@ $$c_n=\sum_{k=0}^n\frac{x^k}{k!}\cdot\frac{y^{n-k}}{(n-k)!}=\frac{1}{n!}\sum_{k=
 **证明**：令$g(x)=f(x)\exp(-x)$。由:term[链式法则]{id="math.analysis.chain-rule"}（chain rule），$\bigl(\exp(-x)\bigr)'=-\exp(-x)$，于是$g'(x)=f(x)\exp(-x)-f(x)\exp(-x)=0$。由[中值定理的证明](lesson:math.analysis.mean-value-proofs)的例 1，$g$恒等于$g(0)=1$，所以$f(x)=\frac{1}{\exp(-x)}=\exp x$。
 :::
 
-为什么想到这么做：要证两个函数相等，就看它们的比。$\exp$处处不为$0$，比$\frac{f}{\exp}=f(x)\exp(-x)$有定义，它的导数是$0$，比就是常数。定理 3 说明满足$f'=f$、$f(0)=1$的可导函数只有$\exp$一个，这个定义没有选错。
+为什么想到这么做：要证两个函数相等，就看它们的比。$\exp$处处不为$0$，比${\frac{f}{\exp}=f(x)\exp(-x)}$有定义，它的导数是$0$，比就是常数。定理 3 说明满足$f'=f$、$f(0)=1$的可导函数只有$\exp$一个，这个定义没有选错。
 
 ### $e$与$e^x$
 
@@ -79,7 +83,7 @@ $$c_n=\sum_{k=0}^n\frac{x^k}{k!}\cdot\frac{y^{n-k}}{(n-k)!}=\frac{1}{n!}\sum_{k=
 
 整数：由定理 2 和数学归纳法（mathematical induction），正整数$m$满足$\exp m=(\exp 1)^m=e^m$；又$\exp(-m)=\frac{1}{\exp m}=e^{-m}$。有理数$x=\frac pq$（$p$是整数，$q$是正整数）：由定理 2，$\bigl(\exp\frac pq\bigr)^q=\exp p=e^p$，而$\exp\frac pq>0$，所以它就是$e^p$的正的$q$次方根$e^{p/q}$。
 
-为什么这样定义：新记号在有理数处和乘方、开方的结果一致；在无理数处，比如$x=\sqrt2$，取有理数列$r_k\to\sqrt2$（如不足近似值$1,\ 1.4,\ 1.41,\dots$），由$\exp$的:term[连续]{id="math.analysis.continuous-function"}（continuous）性（:term[可导]{id="math.analysis.differentiable-function"}函数一定连续），$e^{\sqrt2}=\lim_{k\to\infty}e^{r_k}$。也就是说，$e^{\sqrt2}$是有理数次幂的:term[极限]{id="math.analysis.sequence-limit"}（limit of a sequence，lim），新定义只是把乘方连续地延拓到了无理数上。边界情况：$e^x$不再是「$e$自乘$x$次」，$x=\sqrt2$时无所谓自乘，它的值由:term[级数]{id="math.analysis.series"}给出。
+为什么这样定义：新记号在有理数处和乘方、开方的结果一致；在无理数处，比如${x=\sqrt2}$，取有理数列$r_k\to\sqrt2$（如不足近似值$1,\ 1.4,\ 1.41,\dots$），由$\exp$的:term[连续]{id="math.analysis.continuous-function"}（continuous）性（:term[可导]{id="math.analysis.differentiable-function"}函数一定连续），$e^{\sqrt2}=\lim_{k\to\infty}e^{r_k}$。也就是说，$e^{\sqrt2}$是有理数次幂的:term[极限]{id="math.analysis.sequence-limit"}（limit of a sequence，lim），新定义只是把乘方连续地延拓到了无理数上。边界情况：$e^x$不再是「$e$自乘$x$次」，${x=\sqrt2}$时无所谓自乘，它的值由:term[级数]{id="math.analysis.series"}给出。
 
 微积分里把$e$定义成$\lim_{n\to\infty}\bigl(1+\frac1n\bigr)^n$，它和$\exp 1$是同一个数，证明见第 6 题；$e$不是有理数，证明见第 5 题。
 

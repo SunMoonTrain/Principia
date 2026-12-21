@@ -45,7 +45,7 @@ status: reviewed
 :term[欧拉法]{id="math.ode.euler-method"}只用了每一步起点的斜率。要走得更准，可以多试几个点的斜率，取一个更有代表性的平均。
 
 ::anchor{id="def-heun"}
-每一步先用欧拉法试走一步，再把起点的斜率$k_1=f(x_n,y_n)$和试走终点的斜率$k_2=f(x_n+h,\,y_n+hk_1)$取平均，令$y_{n+1}=y_n+\frac h2(k_1+k_2)$，这叫作:term[改进的欧拉法]{id="math.ode.improved-euler"}（improved Euler method，也叫 Heun's method）。$f$足够光滑时，它是二阶方法（第 6 题）。
+每一步先用欧拉法试走一步，再把起点的斜率$k_1=f(x_n,y_n)$和试走终点的斜率${k_2=f(x_n+h,\,y_n+hk_1)}$取平均，令$y_{n+1}=y_n+\frac h2(k_1+k_2)$，这叫作:term[改进的欧拉法]{id="math.ode.improved-euler"}（improved Euler method，也叫 Heun's method）。$f$足够光滑时，它是二阶方法（第 6 题）。
 
 为什么这样定义：起点的斜率只代表这一步的开头，两端的斜率取平均，相当于用梯形公式（trapezoidal rule）代替矩形去算这一步的积分。边界情况：每一步要算两次$f$，比欧拉法多一倍；$f$只依赖$x$时，它就是对$\int f\dd x$用梯形公式。
 

@@ -62,7 +62,14 @@
     - |
       $2xy''$、$y'$都贡献$x^{n+r-1}$，$y$贡献$a_{n-1}x^{n+r-1}$：$(n+r)\bigl(2(n+r)-1\bigr)a_n+a_{n-1}=0$。
     - |
-      $2xy''+y'=\sum\bigl(2(n+r)(n+r-1)+(n+r)\bigr)a_nx^{n+r-1}=\sum(n+r)(2n+2r-1)a_nx^{n+r-1}$，加上$y=\sum a_{n-1}x^{n+r-1}$。$n=0$时得指标方程$r(2r-1)=0$；$r=\frac12$时，$n(2n+1)a_n=-a_{n-1}$，所以$a_1=-\frac{a_0}{3}$，$\frac{a_1}{a_0}=-\frac13$。
+      $$
+      \begin{aligned}
+      2xy''+y'&=\sum\bigl(2(n+r)(n+r-1)+(n+r)\bigr)a_nx^{n+r-1}\\
+      &=\sum(n+r)(2n+2r-1)a_nx^{n+r-1},
+      \end{aligned}
+      $$
+
+      加上$y=\sum a_{n-1}x^{n+r-1}$。$n=0$时得指标方程$r(2r-1)=0$；$r=\frac12$时，$n(2n+1)a_n=-a_{n-1}$，所以$a_1=-\frac{a_0}{3}$，$\frac{a_1}{a_0}=-\frac13$。
   solution: |
     $r=\frac12$时$n(2n+1)a_n=-a_{n-1}$，$\frac{a_1}{a_0}=-\frac13$，填 `-1/3`。
 

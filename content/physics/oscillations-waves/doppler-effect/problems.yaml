@@ -45,7 +45,7 @@
     - |
       A 对；B 错，前方被压缩成$\frac{v-u_{\mathrm s}}{f_0}$，后方拉长成$\frac{v+u_{\mathrm s}}{f_0}$；C 对。D 错，速率越大$\sin\alpha$越小，锥越尖；E 对，$\frac1{1-\beta}-(1+\beta)=\frac{\beta^2}{1-\beta}>0$。
   solution: |
-    选 A、C、E。A：波源不动，波峰的间距仍是$\frac v{f_0}$；B 错，波源前方的波长短、后方的长；C 对，频率变低叫红移。D 错，$\sin\alpha=\frac v{u_{\mathrm s}}$，飞得越快锥越尖；E 对，$\frac{f_0}{1-\beta}=f_0(1+\beta+\beta^2+\cdots)$比$f_0(1+\beta)$大。
+    选 A、C、E。A：波源不动，波峰的间距仍是$\frac v{f_0}$；B 错，波源前方的波长短、后方的长；C 对，频率变低叫红移。D 错，$\sin\alpha=\frac v{u_{\mathrm s}}$，飞得越快锥越尖；E 对，${\frac{f_0}{1-\beta}=f_0(1+\beta+\beta^2+\cdots)}$比$f_0(1+\beta)$大。
 
 - id: p3
   tier: medium

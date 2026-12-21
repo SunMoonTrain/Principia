@@ -83,7 +83,7 @@ $y$在不在$f(A)$里，问的却是有没有$x\in A$被送到$y$。取$f(x)=x^2
 **证明**：$f(A)\subseteq B$和$A\subseteq f^{-1}(B)$说的是同一件事：$A$的元素都被送进$B$。取$B=f(A)$，前一句成立，后一句就是$A\subseteq f^{-1}(f(A))$；取$A=f^{-1}(B)$，后一句成立，前一句就是$f(f^{-1}(B))\subseteq B$。
 :::
 
-两处的左边都可以是右边的:term[真子集]{id="math.logic-sets.proper-subset"}（proper subset）。送过去再找回来，会把$A$外面、和$A$的元素撞到一处的元素也带回来；找回来再送过去，会丢掉$B$中不是像的元素，$f(x)=x^2$，$B=[-1,4]$时，$f^{-1}(B)=[-2,2]$，$f(f^{-1}(B))=[0,4]$。等号什么时候成立，见第 5、6 题。拓扑里证「:term[紧致集]{id="math.topology.compact"}（compact set）的连续像是紧致的」，要用这两条，还有像、:term[原像]{id="math.logic-sets.preimage"}都保持并。
+两处的左边都可以是右边的:term[真子集]{id="math.logic-sets.proper-subset"}（proper subset）。送过去再找回来，会把$A$外面、和$A$的元素撞到一处的元素也带回来；找回来再送过去，会丢掉$B$中不是像的元素，$f(x)=x^2$，${B=[-1,4]}$时，$f^{-1}(B)=[-2,2]$，$f(f^{-1}(B))=[0,4]$。等号什么时候成立，见第 5、6 题。拓扑里证「:term[紧致集]{id="math.topology.compact"}（compact set）的连续像是紧致的」，要用这两条，还有像、:term[原像]{id="math.logic-sets.preimage"}都保持并。
 
 ## 几何图像
 

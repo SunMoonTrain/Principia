@@ -42,7 +42,7 @@ $$
 ::anchor{id="thm-normal-modes"}
 定理：$\vb x=\vb a\cos(\omega t+\varphi)$是简正模，当且仅当$K\vb a=m\omega^2\vb a$，即$\vb a$是$K$的特征向量（eigenvector），$m\omega^2$是对应的特征值（eigenvalue）。上面的两个物块有两个简正频率：$\omega_1=\sqrt{k/m}$，$\vb a$正比于$(1,1)$；$\omega_2=\sqrt{(k+2\kappa)/m}$，$\vb a$正比于$(1,-1)$。
 
-证明思路：代入方程，$-\omega^2\vb a\cos(\omega t+\varphi)=-\frac1mK\vb a\cos(\omega t+\varphi)$对所有$t$成立，即$K\vb a=m\omega^2\vb a$（见[特征值与特征向量](lesson:math.linear-algebra.eigenvalues#def-eigen)）。$\det(K-\lambda I)=(k+\kappa-\lambda)^2-\kappa^2=0$给出$\lambda=k$、$k+2\kappa$，代回求出特征向量。
+证明思路：代入方程，$-\omega^2\vb a\cos(\omega t+\varphi)=-\frac1mK\vb a\cos(\omega t+\varphi)$对所有$t$成立，即${K\vb a=m\omega^2\vb a}$（见[特征值与特征向量](lesson:math.linear-algebra.eigenvalues#def-eigen)）。$\det(K-\lambda I)=(k+\kappa-\lambda)^2-\kappa^2=0$给出$\lambda=k$、$k+2\kappa$，代回求出特征向量。
 
 第一个简正模里两个物块同向、同样大小地一起振动，中间的弹簧不伸不缩，各自只受旁边那根弹簧的力，所以:term[角频率]{id="physics.oscillations-waves.angular-frequency"}（angular frequency）就是$\sqrt{k/m}$。第二个里两个物块反向振动，中间的弹簧被拉压得最厉害，:term[回复力]{id="physics.oscillations-waves.restoring-force"}（restoring force）更大，振得更快。
 

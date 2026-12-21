@@ -97,6 +97,6 @@ sliders:
 ## 常见误区
 
 - 「:term[列空间]{id="math.linear-algebra.column-space"}由:term[行阶梯形]{id="math.linear-algebra.row-echelon-form"}的各列:term[生成]{id="math.linear-algebra.span"}。」行变换改变了列；例如$\begin{pmatrix}1\\1\end{pmatrix}$化成$\begin{pmatrix}1\\0\end{pmatrix}$，列空间从直线$y=x$变成了$x$轴。要取原来的列。
-- 「:term[零空间]{id="math.linear-algebra.null-space"}和列空间在同一个空间里。」$m\times n$矩阵的零空间在$\R^n$里，列空间在$\R^m$里，$m\ne n$时连向量的:term[分量]{id="math.linear-algebra.component"}（component）个数都不同。
+- 「:term[零空间]{id="math.linear-algebra.null-space"}和列空间在同一个空间里。」$m\times n$矩阵的零空间在$\R^n$里，列空间在$\R^m$里，${m\ne n}$时连向量的:term[分量]{id="math.linear-algebra.component"}（component）个数都不同。
 - 「$A\vb x=\vb b$的:term[解集]{id="math.linear-algebra.solution-set"}（solution set）也是:term[子空间]{id="math.linear-algebra.subspace"}。」只有$\vb b=\vb 0$时是；否则它是零空间平移到$\vb p$的结果，不含$\vb 0$。
 - 「零空间只有:term[零向量]{id="math.linear-algebra.zero-vector"}（zero vector），方程组就一定有解。」$N(A)=\{\vb 0\}$只保证有解时解唯一；例如$\begin{pmatrix}1\\1\end{pmatrix}x=\begin{pmatrix}1\\2\end{pmatrix}$无解。

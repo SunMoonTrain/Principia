@@ -35,7 +35,7 @@ status: reviewed
 ::anchor{id="thm-sphere-in-field"}
 定理（匀强电场里的导体球）：球外的电势是$\varphi=-E_0\Bigl(r-\frac{R^3}{r^2}\Bigr)\cos\theta$；球面上:term[感应电荷]{id="physics.electromagnetism.induced-charge"}的:term[面电荷密度]{id="physics.electromagnetism.charge-density"}（surface charge density）是$\sigma=3\varepsilon_0E_0\cos\theta$；球外的电场等于原来的匀强电场，加上一个位于球心的:term[电偶极子]{id="physics.electromagnetism.electric-dipole"}（electric dipole）的电场，它的:term[电偶极矩]{id="physics.electromagnetism.dipole-moment"}（dipole moment）是$\vb p=4\pi\varepsilon_0R^3E_0\uv z$。
 
-证明思路：远处的条件只含$\cos\theta$，所以只留$l=1$的两项，$A_1=-E_0$。由$\varphi(R,\theta)=\Bigl(-E_0R+\frac{B_1}{R^2}\Bigr)\cos\theta=0$得$B_1=E_0R^3$，这一项正是电偶极矩为$4\pi\varepsilon_0R^3E_0$的电偶极子的电势$\frac{1}{4\pi\varepsilon_0}\frac{p\cos\theta}{r^2}$。紧贴球面外侧，$E_r=-\pdv{\varphi}{r}=E_0\Bigl(1+\frac{2R^3}{r^3}\Bigr)\cos\theta=3E_0\cos\theta$，所以$\sigma=\varepsilon_0E_r=3\varepsilon_0E_0\cos\theta$。
+证明思路：远处的条件只含$\cos\theta$，所以只留$l=1$的两项，$A_1=-E_0$。由${\varphi(R,\theta)=\Bigl(-E_0R+\frac{B_1}{R^2}\Bigr)\cos\theta=0}$得$B_1=E_0R^3$，这一项正是电偶极矩为$4\pi\varepsilon_0R^3E_0$的电偶极子的电势$\frac{1}{4\pi\varepsilon_0}\frac{p\cos\theta}{r^2}$。紧贴球面外侧，$E_r=-\pdv{\varphi}{r}=E_0\Bigl(1+\frac{2R^3}{r^3}\Bigr)\cos\theta=3E_0\cos\theta$，所以$\sigma=\varepsilon_0E_r=3\varepsilon_0E_0\cos\theta$。
 
 感应电荷在迎着电场的一半（$\theta>\frac\pi2$）是负的，另一半是正的，总量为零。球面两极处的电场是$3E_0$，是原来电场的三倍。
 

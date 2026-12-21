@@ -47,7 +47,7 @@
 - id: p3
   tier: medium
   statement: |
-    平面各向同性振子$H=\frac12(p_x^2+p_y^2+x^2+y^2)$（无量纲）。$L_z=xp_y-yp_x$和$A=p_xp_y+xy$都守恒，由:term[泊松定理]{id="physics.analytical-mechanics.poisson-theorem"}，$C=\pb{L_z}{A}$（按本节的定义，注意次序）也守恒。求$C$在状态$x=1$、$y=0$、$p_x=0$、$p_y=2$时的值。
+    平面各向同性振子$H=\frac12(p_x^2+p_y^2+x^2+y^2)$（无量纲）。$L_z=xp_y-yp_x$和${A=p_xp_y+xy}$都守恒，由:term[泊松定理]{id="physics.analytical-mechanics.poisson-theorem"}，$C=\pb{L_z}{A}$（按本节的定义，注意次序）也守恒。求$C$在状态$x=1$、$y=0$、$p_x=0$、$p_y=2$时的值。
   answer:
     type: number
     value: 3
@@ -138,7 +138,7 @@
 
       反对称还有一层意思：$\pb{f}{g}=0$既说「$f$沿$g$生成的运动不变」，也说「$g$沿$f$生成的运动不变」，所以守恒和对称是同一件事（p5）。
 
-      量子力学里，可观测量（observable）随时间的变化是$\dv{\hat A}{t}=\frac{1}{i\hbar}[\hat A,\hat H]$，形式和$\dv{f}{t}=\pb{f}{H}$一样；狄拉克（Dirac）注意到，把泊松括号换成$\frac{1}{i\hbar}$乘对易子，经典力学的很多关系就变成量子力学的关系。对易子同样反对称、满足乘积法则和雅可比恒等式，所以$[\hat H,\hat H]=0$照样给出能量守恒。
+      量子力学里，可观测量（observable）随时间的变化是$\dv{\hat A}{t}=\frac{1}{i\hbar}[\hat A,\hat H]$，形式和${\dv{f}{t}=\pb{f}{H}}$一样；狄拉克（Dirac）注意到，把泊松括号换成$\frac{1}{i\hbar}$乘对易子，经典力学的很多关系就变成量子力学的关系。对易子同样反对称、满足乘积法则和雅可比恒等式，所以$[\hat H,\hat H]=0$照样给出能量守恒。
   reference: |
     负号源自$\dot p=-\partial H/\partial q$，$\dv{f}{t}$本身是反对称组合；对称括号不给出$\dv{f}{t}$，且$[H,H]=2\sum\partial_qH\partial_pH\ne0$，失去能量守恒。反对称使$\pb{f}{g}=0$对两者对称地成立（守恒⇔对称）。量子力学中$\dv{\hat A}{t}=\frac{1}{i\hbar}[\hat A,\hat H]$与$\dv{f}{t}=\pb{f}{H}$同形，对易子同样反对称并满足雅可比恒等式（狄拉克的对应）。
 

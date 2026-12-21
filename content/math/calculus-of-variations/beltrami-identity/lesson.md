@@ -54,7 +54,7 @@ $\theta=0$对应起点$A$，所以$x=r(\theta-\sin\theta)$。$\theta$过了$\pi$
 
 为什么这样定义：滚圆的说法一眼就能看出曲线的样子，参数$\theta$就是圆转过的角度。边界情况：$\theta=0$和$\theta=2\pi$时，那个点正贴着直线，摆线在这里出现尖点，切线是竖直的。所以最速降线在起点处竖直下落，斜率无界，严格地说不在导数连续的:term[容许函数]{id="math.calculus-of-variations.admissible-function"}（admissible function）之列。
 
-终点$B=(b,h)$定下$r$和$\theta_B$：$\frac{\theta_B-\sin\theta_B}{1-\cos\theta_B}=\frac bh$在$(0,2\pi)$内恰有一个解（p6），再由$h=r(1-\cos\theta_B)$得$r$。$\frac bh>\frac\pi2$时$\theta_B>\pi$，曲线先降到比$B$更低的最低点再升上来。至于这条极值曲线确实是最快的，而不只是:term[第一变分]{id="math.calculus-of-variations.first-variation"}（first variation）为零，证明要用更多的工具，这里不展开。
+终点$B=(b,h)$定下$r$和$\theta_B$：$\frac{\theta_B-\sin\theta_B}{1-\cos\theta_B}=\frac bh$在$(0,2\pi)$内恰有一个解（p6），再由${h=r(1-\cos\theta_B)}$得$r$。$\frac bh>\frac\pi2$时$\theta_B>\pi$，曲线先降到比$B$更低的最低点再升上来。至于这条极值曲线确实是最快的，而不只是:term[第一变分]{id="math.calculus-of-variations.first-variation"}（first variation）为零，证明要用更多的工具，这里不展开。
 
 ### 肥皂膜：悬链线
 

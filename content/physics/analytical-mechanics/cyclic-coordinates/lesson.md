@@ -19,7 +19,7 @@ status: reviewed
 
 ### 广义动量
 
-先看两个例子。自由质点用直角坐标，$L=\frac12m(\dot x^2+\dot y^2+\dot z^2)$，$\frac{\partial L}{\partial\dot x}=m\dot x$，正是动量的$x$分量。平面上的质点用极坐标，$L=\frac12m(\dot r^2+r^2\dot\varphi^2)-V(r)$，$\frac{\partial L}{\partial\dot\varphi}=mr^2\dot\varphi$；由$x=r\cos\varphi$、$y=r\sin\varphi$可以验证$m(x\dot y-y\dot x)=mr^2\dot\varphi$，这是角动量的$z$分量。
+先看两个例子。自由质点用直角坐标，$L=\frac12m(\dot x^2+\dot y^2+\dot z^2)$，$\frac{\partial L}{\partial\dot x}=m\dot x$，正是动量的$x$分量。平面上的质点用极坐标，$L=\frac12m(\dot r^2+r^2\dot\varphi^2)-V(r)$，$\frac{\partial L}{\partial\dot\varphi}=mr^2\dot\varphi$；由$x=r\cos\varphi$、${y=r\sin\varphi}$可以验证$m(x\dot y-y\dot x)=mr^2\dot\varphi$，这是角动量的$z$分量。
 
 ::anchor{id="def-generalized-momentum"}
 :term[拉格朗日量]{id="physics.analytical-mechanics.lagrangian"}对:term[广义速度]{id="physics.analytical-mechanics.generalized-velocity"}（generalized velocity）的偏导数$p_j=\frac{\partial L}{\partial\dot q_j}$，叫作和:term[广义坐标]{id="physics.analytical-mechanics.generalized-coordinates"}（generalized coordinates）$q_j$对应的:term[广义动量]{id="physics.analytical-mechanics.generalized-momentum"}（generalized momentum），也叫和$q_j$共轭的动量。

@@ -96,12 +96,12 @@
   statement: |
     匀强磁场$\vb B=B\uv z$。
 
-    （1）验证对称的磁矢势$\vb A=\frac12\vb B\times\vb r$满足库仑规范$\divg\vb A=0$，并找出把$\vb A_1=(-By,0,0)$变成它的函数$\chi$。（2）满足库仑规范、旋度又等于$\vb B$的磁矢势是唯一的吗？（3）对局限在有限区域里的电流，为什么积分公式给出的磁矢势却是确定的？
+    （1）验证对称的磁矢势$\vb A=\frac12\vb B\times\vb r$满足库仑规范$\divg\vb A=0$，并找出把${\vb A_1=(-By,0,0)}$变成它的函数$\chi$。（2）满足库仑规范、旋度又等于$\vb B$的磁矢势是唯一的吗？（3）对局限在有限区域里的电流，为什么积分公式给出的磁矢势却是确定的？
   hints:
     - |
       （1）$\frac12\vb B\times\vb r=\frac B2(-y,x,0)$；差$\frac B2(y,x,0)$是谁的梯度？
     - |
-      （2）在库仑规范里再做规范变换$\nabla\chi$，要保持$\divg\vb A=0$，$\chi$要满足什么方程？$\chi=xy$行不行？
+      （2）在库仑规范里再做规范变换$\nabla\chi$，要保持$\divg\vb A=0$，$\chi$要满足什么方程？${\chi=xy}$行不行？
     - |
       $\chi$只要满足拉普拉斯方程（Laplace's equation）$\nabla^2\chi=0$就行，$xy$、$x^2-y^2$都可以；匀强磁场伸到无穷远，没有「在无穷远处为零」的条件来排除它们。
   reference: |
@@ -152,7 +152,7 @@
 - id: p8
   tier: thinking
   statement: |
-    在没有电流的地方，$\curl\vb B=0$，似乎可以像电势一样，用一个标量函数$\Phi_{\mathrm M}$写出$\vb B=-\mu_0\nabla\Phi_{\mathrm M}$（磁标势，magnetic scalar potential）。这样做有什么问题？为什么还要磁矢势？
+    在没有电流的地方，$\curl\vb B=0$，似乎可以像电势一样，用一个标量函数$\Phi_{\mathrm M}$写出${\vb B=-\mu_0\nabla\Phi_{\mathrm M}}$（磁标势，magnetic scalar potential）。这样做有什么问题？为什么还要磁矢势？
   hints:
     - |
       [安培环路定理](lesson:physics.electromagnetism.ampere-law)的证明里，闭合电流环的磁场是$\frac{\mu_0I}{4\pi}\nabla\Omega$。由此写出$\Phi_{\mathrm M}$。

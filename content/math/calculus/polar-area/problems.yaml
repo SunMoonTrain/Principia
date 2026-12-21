@@ -113,7 +113,7 @@
 - id: p7
   tier: thinking
   statement: |
-    （1）有的书允许$r$取负值，规定$(r,\theta)$和$(-r,\theta+\pi)$是同一个点。照这个规定，$r=2a\cos\theta$在$\frac\pi2<\theta<\frac{3\pi}2$上画出的是哪一部分？
+    （1）有的书允许$r$取负值，规定$(r,\theta)$和$(-r,\theta+\pi)$是同一个点。照这个规定，${r=2a\cos\theta}$在$\frac\pi2<\theta<\frac{3\pi}2$上画出的是哪一部分？
 
     （2）由此解释常见误区里的$2\pi a^2$。
 
@@ -124,7 +124,7 @@
     - |
       （1）把$(r,\theta)$换成$(-r,\theta+\pi)$，再看$\theta+\pi$的范围。
     - |
-      （1）$\theta=\pi$时$(-2a,\pi)$就是$(2a,0)$。一般地，$\frac\pi2<\theta<\frac{3\pi}2$时这些点和$\theta-\pi\in\bigl(-\frac\pi2,\frac\pi2\bigr)$画出的点相同，又把整个圆画了一遍。
+      （1）$\theta=\pi$时$(-2a,\pi)$就是$(2a,0)$。一般地，$\frac\pi2<\theta<\frac{3\pi}2$时这些点和${\theta-\pi\in\bigl(-\frac\pi2,\frac\pi2\bigr)}$画出的点相同，又把整个圆画了一遍。
 
       （2）公式里是$r^2$，负的$r$也贡献正的面积，所以从$0$积到$2\pi$，得到的是圆面积的$2$倍。
 

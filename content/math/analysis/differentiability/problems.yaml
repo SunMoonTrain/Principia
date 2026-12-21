@@ -103,7 +103,10 @@
       由定理 3，有在$a$处连续的$\varphi$、$\psi$，使$f(x)-f(a)=\varphi(x)(x-a)$，$g(x)-g(a)=\psi(x)(x-a)$，并且$\varphi(a)=f'(a)$，$\psi(a)=g'(a)$。于是
 
       $$
-      f(x)g(x)-f(a)g(a)=\bigl(f(x)-f(a)\bigr)g(x)+f(a)\bigl(g(x)-g(a)\bigr)=\bigl[\varphi(x)g(x)+f(a)\psi(x)\bigr](x-a) .
+      \begin{aligned}
+      f(x)g(x)-f(a)g(a)&=\bigl(f(x)-f(a)\bigr)g(x)+f(a)\bigl(g(x)-g(a)\bigr)\\
+      &=\bigl[\varphi(x)g(x)+f(a)\psi(x)\bigr](x-a) .
+      \end{aligned}
       $$
 
       $g$在$a$处可导，由定理 1 也在$a$处连续。方括号里是在$a$处连续的函数的积与和，由[连续函数的严格定义](lesson:math.analysis.continuity)的定理 2，它在$a$处连续，在$a$处的值是$f'(a)g(a)+f(a)g'(a)$。再由定理 3，$fg$在$a$处可导，导数就是这个值。

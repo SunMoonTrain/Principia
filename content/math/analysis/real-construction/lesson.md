@@ -25,7 +25,7 @@ proofPolicy: sketch
 ::anchor{id="def-dedekind-cut"}
 有理数集的子集$\alpha$如果满足：(1) $\alpha$非空，并且$\alpha\ne\Q$；(2) 若$p\in\alpha$，有理数$q<p$，则$q\in\alpha$；(3) $\alpha$没有最大元，即每个$p\in\alpha$都有$r\in\alpha$使$r>p$；就叫作一个:term[戴德金分割]{id="math.analysis.dedekind-cut"}（Dedekind cut）。
 
-为什么这样定义：(1)、(2) 说$\alpha$是有理数轴上的「左半边」，既不空，也不是全部；(3) 规定切口处的那个数（如果它是有理数）归右边，这样每个有理数只对应一个分割。边界情况：$\{p\in\Q:p\le\frac32\}$满足 (1)、(2)，却有最大元$\frac32$，不是分割；$\frac32$对应的是$\{p\in\Q:p<\frac32\}$。
+为什么这样定义：(1)、(2) 说$\alpha$是有理数轴上的「左半边」，既不空，也不是全部；(3) 规定切口处的那个数（如果它是有理数）归右边，这样每个有理数只对应一个分割。边界情况：${\{p\in\Q:p\le\frac32\}}$满足 (1)、(2)，却有最大元$\frac32$，不是分割；$\frac32$对应的是$\{p\in\Q:p<\frac32\}$。
 
 ::anchor{id="def-real-number"}
 所有戴德金分割组成的集合记作$\R$，它的元素叫作实数（real number）。有理数$r$对应分割$r^*=\{p\in\Q:p<r\}$，叫作有理分割（rational cut）；不是有理分割的分割叫作无理数（irrational number）。

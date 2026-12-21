@@ -22,7 +22,9 @@ proofPolicy: sketch
 
 设$f$以$2\pi$为周期，在一个周期上:term[可积]{id="math.analysis.riemann-integral"}（Riemann integrable）。把系数公式代进:term[部分和]{id="math.analysis.partial-sum"}（partial sum）$S_N(x)=\frac{a_0}{2}+\sum_{n=1}^N(a_n\cos nx+b_n\sin nx)$，交换有限和与积分，再用$\cos nt\cos nx+\sin nt\sin nx=\cos n(t-x)$和换元$t=x+u$（被积函数以$2\pi$为周期，积分区间可以平移），得
 
-$$S_N(x)=\frac1\pi\int_{-\pi}^{\pi}f(x+u)D_N(u)\dd u,\qquad D_N(u)=\frac12+\sum_{n=1}^N\cos nu.$$
+$$
+S_N(x)=\frac1\pi\int_{-\pi}^{\pi}f(x+u)D_N(u)\dd u,\qquad D_N(u)=\frac12+\sum_{n=1}^N\cos nu.
+$$
 
 ::anchor{id="def-dirichlet-kernel"}
 函数$D_N(u)=\frac12+\sum_{n=1}^N\cos nu$叫作:term[狄利克雷核]{id="math.analysis.dirichlet-kernel"}（Dirichlet kernel）。$u$不是$2\pi$的整数倍时，$D_N(u)=\frac{\sin(N+\frac12)u}{2\sin\frac u2}$（第 6 题）。
@@ -44,7 +46,12 @@ $$S_N(x)=\frac1\pi\int_{-\pi}^{\pi}f(x+u)D_N(u)\dd u,\qquad D_N(u)=\frac12+\sum_
 :::proof
 **证明思路**：$D_N$是偶函数，$\frac1\pi\int_0^\pi D_N=\frac12$，所以
 
-$$S_N(x)-\frac{f(x^-)+f(x^+)}{2}=\frac1\pi\int_0^\pi\bigl[f(x+u)-f(x^+)\bigr]D_N(u)\dd u+\frac1\pi\int_0^\pi\bigl[f(x-u)-f(x^-)\bigr]D_N(u)\dd u.$$
+$$
+\begin{aligned}
+S_N(x)-\frac{f(x^-)+f(x^+)}{2}={}&\frac1\pi\int_0^\pi\bigl[f(x+u)-f(x^+)\bigr]D_N(u)\dd u\\
+&+\frac1\pi\int_0^\pi\bigl[f(x-u)-f(x^-)\bigr]D_N(u)\dd u.
+\end{aligned}
+$$
 
 第一项里，令$g(u)=\frac{f(x+u)-f(x^+)}{2\sin\frac u2}$，它在$(0,\pi]$上有界、:term[可积]{id="math.analysis.riemann-integral"}：$u\to0^+$时它和差商$\frac{f(x+u)-f(x^+)}{u}$只差一个趋于$1$的因子。于是第一项是$\frac1\pi\int_0^\pi g(u)\sin\bigl(N+\frac12\bigr)u\dd u$，由下面的引理，它趋于$0$；第二项同理。
 :::

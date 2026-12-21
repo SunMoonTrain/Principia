@@ -25,7 +25,7 @@ status: reviewed
 **定理 1**　设每个$f_n$在$D$上:term[连续]{id="math.analysis.continuous-function"}，$\{f_n\}$在$D$上:term[一致收敛]{id="math.analysis.uniform-convergence"}于$f$，则$f$在$D$上连续。
 
 :::proof
-**证明**：任取$x_0\in D$和$\varepsilon>0$。由一致收敛，有$n$使:term[上确界距离]{id="math.analysis.uniform-distance"}（uniform distance）$\|f_n-f\|_\infty<\frac\varepsilon3$，把这个$n$固定下来。$f_n$在$x_0$处连续，有$\delta>0$，使$x\in D$、$|x-x_0|<\delta$时$|f_n(x)-f_n(x_0)|<\frac\varepsilon3$。于是这样的$x$都满足
+**证明**：任取$x_0\in D$和$\varepsilon>0$。由一致收敛，有$n$使:term[上确界距离]{id="math.analysis.uniform-distance"}（uniform distance）$\|f_n-f\|_\infty<\frac\varepsilon3$，把这个$n$固定下来。$f_n$在$x_0$处连续，有$\delta>0$，使$x\in D$、${|x-x_0|<\delta}$时$|f_n(x)-f_n(x_0)|<\frac\varepsilon3$。于是这样的$x$都满足
 
 $$
 |f(x)-f(x_0)|\le|f(x)-f_n(x)|+|f_n(x)-f_n(x_0)|+|f_n(x_0)-f(x_0)|<\frac\varepsilon3+\frac\varepsilon3+\frac\varepsilon3=\varepsilon ,
@@ -34,7 +34,7 @@ $$
 所以$f$在$x_0$处连续。
 :::
 
-为什么想到这么做：$f$本身不好直接估计，就借一个处处都离它很近的$f_n$过渡，把$|f(x)-f(x_0)|$拆成三段。一致收敛的作用是：同一个$n$，在$x$和$x_0$两处都管用。只是:term[逐点收敛]{id="math.analysis.pointwise-convergence"}（pointwise convergence）的话，$x$变了，$n$也得跟着变，中间那一段就没法用$f_n$的连续性了。
+为什么想到这么做：$f$本身不好直接估计，就借一个处处都离它很近的$f_n$过渡，把${|f(x)-f(x_0)|}$拆成三段。一致收敛的作用是：同一个$n$，在$x$和$x_0$两处都管用。只是:term[逐点收敛]{id="math.analysis.pointwise-convergence"}（pointwise convergence）的话，$x$变了，$n$也得跟着变，中间那一段就没法用$f_n$的连续性了。
 
 定理 1 也是一种交换极限的次序：它说$\lim_{x\to x_0}\lim_{n\to\infty}f_n(x)=\lim_{n\to\infty}\lim_{x\to x_0}f_n(x)$。$x^n$在$[0,1]$上不一致收敛，在$x_0=1$处，左边是$0$，右边是$1$。证明只用到$x_0$附近的一致收敛，所以只要每一点附近一致收敛就够了：$x^n$在每个$[0,r]$（$r<1$）上一致收敛，极限函数在$[0,1)$上连续。
 
@@ -52,7 +52,7 @@ $$
 
 可积：$U(f,P)-L(f,P)\le U(f_n,P)-L(f_n,P)+2\eta(b-a)$。任给$\varepsilon>0$，先取$n$使$2\eta(b-a)<\frac\varepsilon2$，再由:term[可积准则]{id="math.analysis.integrability-criterion"}（Riemann's criterion）取$P$使$U(f_n,P)-L(f_n,P)<\frac\varepsilon2$，就有$U(f,P)-L(f,P)<\varepsilon$，所以$f$可积。
 
-积分的值：$\int_a^bf$夹在$L(f,P)$和$U(f,P)$之间，$\int_a^bf_n$夹在$L(f_n,P)$和$U(f_n,P)$之间，由上式，两者之差不超过$U(f_n,P)-L(f_n,P)+\eta(b-a)$。$P$可以取得使$U(f_n,P)-L(f_n,P)$任意小，所以$\bigl|\int_a^bf-\int_a^bf_n\bigr|\le\eta(b-a)\to0$。
+积分的值：$\int_a^bf$夹在$L(f,P)$和$U(f,P)$之间，$\int_a^bf_n$夹在$L(f_n,P)$和$U(f_n,P)$之间，由上式，两者之差不超过$U(f_n,P)-L(f_n,P)+\eta(b-a)$。$P$可以取得使${U(f_n,P)-L(f_n,P)}$任意小，所以$\bigl|\int_a^bf-\int_a^bf_n\bigr|\le\eta(b-a)\to0$。
 :::
 
 为什么想到这么做：一致收敛让$f$和$f_n$在每一小段上的上确界、下确界都只差$\eta$，:term[上和]{id="math.analysis.upper-sum"}（upper sum）、:term[下和]{id="math.analysis.lower-sum"}（lower sum）也就只差$\eta(b-a)$，而积分的事全由上和、下和管着。反例：开头的帐篷函数:term[逐点收敛]{id="math.analysis.pointwise-convergence"}于$0$，积分却一直是$1$；它不一致收敛，:term[上确界距离]{id="math.analysis.uniform-distance"}是$n$。
@@ -114,7 +114,7 @@ $f_n(x)=\frac{\sin n^2x}{n}$夹在两条虚线$y=\pm\frac1n$之间，一致趋�
 
 **为什么想到这么做**：每个$f_n$都:term[可导]{id="math.analysis.differentiable-function"}，极限$|x|$却在$0$处不可导，所以定理 3 的条件一定有不满足的；最可疑的是导函数是不是一致收敛。
 
-**推导**：和例 1 一样，$0\le f_n(x)-|x|=\frac{1/n}{\sqrt{x^2+1/n}+|x|}\le\frac{1}{\sqrt n}$，所以一致收敛于$|x|$。$f_n'(x)=\frac{x}{\sqrt{x^2+1/n}}$:term[连续]{id="math.analysis.continuous-function"}，$x>0$时趋于$1$，$x<0$时趋于$-1$，而$f_n'(0)=0$，极限函数在$0$处断开。
+**推导**：和例 1 一样，$0\le f_n(x)-|x|=\frac{1/n}{\sqrt{x^2+1/n}+|x|}\le\frac{1}{\sqrt n}$，所以一致收敛于$|x|$。${f_n'(x)=\frac{x}{\sqrt{x^2+1/n}}}$:term[连续]{id="math.analysis.continuous-function"}，$x>0$时趋于$1$，$x<0$时趋于$-1$，而$f_n'(0)=0$，极限函数在$0$处断开。
 
 由定理 1，连续函数一致收敛的极限一定连续，所以$f_n'$不一致收敛，定理 3 用不上。函数值一致收敛时，导函数可以:term[收敛]{id="math.analysis.convergent-sequence"}得很不整齐，极限函数甚至可以不可导。
 

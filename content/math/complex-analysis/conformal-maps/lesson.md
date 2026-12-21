@@ -22,7 +22,7 @@ status: reviewed
 ::anchor{id="def-curve-angle"}
 设两条曲线$z_1(t)$、$z_2(t)$在$t=0$时都经过$z_0$，在$t=0$处可导，并且$z_1'(0)\ne0$、$z_2'(0)\ne0$。从$z_1'(0)$逆时针转到$z_2'(0)$的角，也就是$\arg\frac{z_2'(0)}{z_1'(0)}$，叫作第一条曲线到第二条曲线在$z_0$处的夹角。
 
-为什么这样定义：$z'(0)$是曲线在$z_0$处的切向量（tangent vector），指出曲线从$z_0$出发的方向，两条曲线的夹角就是两个切向量的夹角。用商的:term[辐角]{id="math.complex-analysis.argument"}（argument）来定义，既记下角的大小，也记下转向：逆时针为正，两条曲线交换次序，夹角变号。这里只用到$t=0$这一点的导数，不要求曲线是光滑曲线（smooth curve）。边界情况：$z'(0)=0$时没有方向，比如$z(t)=t^3(1+i)$在$t=0$处导数为$0$，这样的曲线不在定义里；夹角只确定到$2\pi$的整数倍。
+为什么这样定义：$z'(0)$是曲线在$z_0$处的切向量（tangent vector），指出曲线从$z_0$出发的方向，两条曲线的夹角就是两个切向量的夹角。用商的:term[辐角]{id="math.complex-analysis.argument"}（argument）来定义，既记下角的大小，也记下转向：逆时针为正，两条曲线交换次序，夹角变号。这里只用到$t=0$这一点的导数，不要求曲线是光滑曲线（smooth curve）。边界情况：$z'(0)=0$时没有方向，比如${z(t)=t^3(1+i)}$在$t=0$处导数为$0$，这样的曲线不在定义里；夹角只确定到$2\pi$的整数倍。
 
 ### 全纯函数保角
 
@@ -47,7 +47,7 @@ $f'(z_0)=0$时上面的定理不管用。$f(z)=z^n$（$n\ge2$）在原点：从�
 ### 求区域的像
 
 ::anchor{id="thm-sector-strip"}
-**定理**　（1）设$n$是正整数，$0<\beta\le\frac{2\pi}n$，$R>0$，则$z^n$把扇形$\{re^{i\theta}:0<r<R,\ 0<\theta<\beta\}$一一地映成扇形$\{\rho e^{i\varphi}:0<\rho<R^n,\ 0<\varphi<n\beta\}$。（2）设$a<b\le a+2\pi$，则$e^z$把带形$\{z:a<\Im z<b\}$一一地映成扇形$\{\rho e^{i\varphi}:\rho>0,\ a<\varphi<b\}$。两者都是:term[共形映射]{id="math.complex-analysis.conformal-map"}。
+**定理**　（1）设$n$是正整数，$0<\beta\le\frac{2\pi}n$，$R>0$，则$z^n$把扇形${\{re^{i\theta}:0<r<R,\ 0<\theta<\beta\}}$一一地映成扇形$\{\rho e^{i\varphi}:0<\rho<R^n,\ 0<\varphi<n\beta\}$。（2）设$a<b\le a+2\pi$，则$e^z$把带形$\{z:a<\Im z<b\}$一一地映成扇形$\{\rho e^{i\varphi}:\rho>0,\ a<\varphi<b\}$。两者都是:term[共形映射]{id="math.complex-analysis.conformal-map"}。
 
 :::proof
 **证明**：（1）$re^{i\theta}$映成$r^ne^{in\theta}$，:term[模]{id="math.complex-analysis.modulus"}（modulus）$r^n$取遍$(0,R^n)$，角$n\theta$取遍$(0,n\beta)$。两个点的像相同，要模相同、角差$2\pi$的整数倍，可两个角都在长度不超过$2\pi$的开区间$(0,n\beta)$里，差的绝对值小于$2\pi$，所以角相同、原来就是同一点。（2）$x+iy$映成$e^xe^{iy}$，$e^x$取遍一切正数，$y$取遍$(a,b)$，同样由$b-a\le2\pi$得一一。导数$nz^{n-1}$、$e^z$在这两个:term[区域]{id="math.complex-analysis.domain"}里都不为$0$。

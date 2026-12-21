@@ -33,7 +33,7 @@ status: reviewed
 :::proof
 **证明**：任给$\varepsilon>0$，由:term[可积准则]{id="math.analysis.integrability-criterion"}（Riemann's criterion），有$[a,b]$的分割$P$使$U(f,P)-L(f,P)<\varepsilon$。添上分点$c$得到它的:term[加细]{id="math.analysis.refinement"}（refinement）$P^*$，差仍小于$\varepsilon$。$P^*$在$[a,c]$、$[c,b]$上的部分记作$P_1$、$P_2$，则$U(f,P^*)-L(f,P^*)=\bigl[U(f,P_1)-L(f,P_1)\bigr]+\bigl[U(f,P_2)-L(f,P_2)\bigr]$，两个方括号都不小于$0$，所以各自小于$\varepsilon$，$f$在两段上都可积。
 
-再看积分的值：$\int_a^bf$夹在$L(f,P^*)=L(f,P_1)+L(f,P_2)$和$U(f,P^*)=U(f,P_1)+U(f,P_2)$之间，$\int_a^cf+\int_c^bf$也夹在这两个数之间，所以两者相差小于$\varepsilon$。$\varepsilon$是任意的，所以两者相等。
+再看积分的值：$\int_a^bf$夹在$L(f,P^*)=L(f,P_1)+L(f,P_2)$和${U(f,P^*)=U(f,P_1)+U(f,P_2)}$之间，$\int_a^cf+\int_c^bf$也夹在这两个数之间，所以两者相差小于$\varepsilon$。$\varepsilon$是任意的，所以两者相等。
 :::
 
 ::anchor{id="def-reversed-limits"}
@@ -148,6 +148,6 @@ $F$处处:term[连续]{id="math.analysis.continuous-function"}，这和定理 1 
 ## 常见误区
 
 - 「$f$:term[可积]{id="math.analysis.riemann-integral"}，它的:term[变上限积分]{id="math.analysis.variable-upper-limit-integral"}就处处:term[可导]{id="math.analysis.differentiable-function"}。」不对：例 1 的$F(x)=|x|-1$在$0$处不可导。可积只保证$F$:term[连续]{id="math.analysis.continuous-function"}（定理 1）。
-- 「$F'(x_0)$存在，就等于$f(x_0)$。」不对：$f(0)=1$、其余点$f=0$时，$F$恒为$0$，$F'(0)=0\ne f(0)$（第 8 题）。定理 2 要的是$f$在$x_0$处连续。
+- 「$F'(x_0)$存在，就等于$f(x_0)$。」不对：$f(0)=1$、其余点$f=0$时，$F$恒为$0$，${F'(0)=0\ne f(0)}$（第 8 题）。定理 2 要的是$f$在$x_0$处连续。
 - 「:term[牛顿-莱布尼茨公式]{id="math.analysis.newton-leibniz-formula"}要求$f$连续。」不对：定理 3 只要求$F$处处可导、$F'$可积，例 2 的$F'$在$0$处不连续，公式照样成立。
 - 「$F$只在有限个点不可导，公式也成立。」不对：$\lfloor x\rfloor$在$[0,1.5]$上只在$1$处不可导，导数在别处都是$0$，可$\lfloor1.5\rfloor-\lfloor0\rfloor=1$。

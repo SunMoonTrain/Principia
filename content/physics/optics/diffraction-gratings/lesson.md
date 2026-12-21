@@ -118,6 +118,6 @@ sliders:
 ## 常见误区
 
 - 「缝越多，:term[主极大]{id="physics.optics.principal-maximum"}离中央越远。」主极大的位置只由$d\sin\theta=m\lambda$决定，和缝数无关；缝多了，主极大只是变细、变亮。
-- 「:term[光栅]{id="physics.optics.diffraction-grating"}把紫光偏折得多、红光偏折得少，和棱镜一样。」正好相反：光栅里波长越长，$\sin\theta=\frac{m\lambda}d$越大，红光偏离得最多。
+- 「:term[光栅]{id="physics.optics.diffraction-grating"}把紫光偏折得多、红光偏折得少，和棱镜一样。」正好相反：光栅里波长越长，${\sin\theta=\frac{m\lambda}d}$越大，红光偏离得最多。
 - 「满足:term[光栅方程]{id="physics.optics.grating-equation"}的方向上一定有亮纹。」:term[单缝衍射]{id="physics.optics.diffraction"}的因子在那里为零时，这一级:term[缺级]{id="physics.optics.missing-order"}，看不到。
-- 「照亮的缝数相同时，:term[光栅常量]{id="physics.optics.grating-constant"}越小，同一级的:term[色分辨本领]{id="physics.optics.chromatic-resolving-power"}越高。」缝数和:term[级次]{id="physics.optics.interference-order"}都不变，$R=mN$就不变：光栅常量小，同一级里不同颜色分得更开，可主极大也按同样的比例变宽，能分开的最小波长差不变。光栅一样宽时才不同：光栅常量小，缝数多，同一级的$R$就大（第 4 题）。
+- 「照亮的缝数相同时，:term[光栅常量]{id="physics.optics.grating-constant"}越小，同一级的:term[色分辨本领]{id="physics.optics.chromatic-resolving-power"}越高。」缝数和:term[级次]{id="physics.optics.interference-order"}都不变，${R=mN}$就不变：光栅常量小，同一级里不同颜色分得更开，可主极大也按同样的比例变宽，能分开的最小波长差不变。光栅一样宽时才不同：光栅常量小，缝数多，同一级的$R$就大（第 4 题）。

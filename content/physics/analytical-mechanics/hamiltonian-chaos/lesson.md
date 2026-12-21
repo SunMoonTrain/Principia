@@ -24,7 +24,7 @@ proofPolicy: sketch
 设$n$个:term[自由度]{id="physics.analytical-mechanics.degrees-of-freedom"}（degrees of freedom）的:term[哈密顿量]{id="physics.analytical-mechanics.hamiltonian"}（Hamiltonian）$H(q,p)$不显含时间。若有$n$个守恒量（conserved quantity）$F_1=H,F_2,\dots,F_n$，它们两两的:term[泊松括号]{id="physics.analytical-mechanics.poisson-bracket"}（Poisson bracket）为零，$\pb{F_i}{F_j}=0$，而且梯度（gradient）在每一点线性无关，这个系统叫作:term[可积系统]{id="physics.analytical-mechanics.integrable-system"}（integrable system）。
 
 ::anchor{id="thm-liouville-arnold"}
-定理（刘维尔-阿诺德定理，Liouville–Arnold theorem）：可积系统中，若$F_1=c_1,\dots,F_n=c_n$确定的集合有界、连通，它就是一个$n$维环面（torus）；在它附近可以取:term[作用量变量]{id="physics.analytical-mechanics.action-variable"}$I_1,\dots,I_n$和:term[角变量]{id="physics.analytical-mechanics.angle-variable"}$\theta_1,\dots,\theta_n$，使$H=H(I)$，$\dot I_k=0$，$\dot\theta_k=\omega_k(I)=\frac{\partial H}{\partial I_k}$。
+定理（刘维尔-阿诺德定理，Liouville–Arnold theorem）：可积系统中，若${F_1=c_1,\dots,F_n=c_n}$确定的集合有界、连通，它就是一个$n$维环面（torus）；在它附近可以取:term[作用量变量]{id="physics.analytical-mechanics.action-variable"}$I_1,\dots,I_n$和:term[角变量]{id="physics.analytical-mechanics.angle-variable"}$\theta_1,\dots,\theta_n$，使$H=H(I)$，$\dot I_k=0$，$\dot\theta_k=\omega_k(I)=\frac{\partial H}{\partial I_k}$。
 
 证明的思路：每个$F_k$当作哈密顿量，都生成一个:term[相流]{id="physics.analytical-mechanics.phase-flow"}（phase flow），泊松括号为零说明这些相流彼此可以交换次序，而且都不离开$F=c$的集合。$n$个可交换的相流作用在一个$n$维、有界、连通的集合上，这个集合只能是环面，相流在上面就是各个角度的平移。作用量变量取环面上$n$个独立回路（loop）上的$\frac{1}{2\pi}\oint\vb{p}\cdot\dd\vb{q}$，和一个自由度时一样。
 
@@ -80,7 +80,7 @@ $q$、$p$都取模$2\pi$的上面这个映射叫作:term[标准映射]{id="physi
 ### KAM 定理
 
 ::anchor{id="thm-kam"}
-定理（:term[KAM 定理]{id="physics.analytical-mechanics.kam-theorem"}，Kolmogorov–Arnold–Moser theorem，KAM）：设$H=H_0(I)+\varepsilon H_1(\theta,I)$，$H_0$可积，频率$\omega(I)=\frac{\partial H_0}{\partial I}$随$I$的变化不退化（$\det\frac{\partial^2H_0}{\partial I^2}\ne0$），$H_1$足够光滑。给定$\gamma>0$、$\tau>n-1$，只要$\varepsilon$足够小，频率满足$|\vb{k}\cdot\omega|\ge\frac{\gamma}{|\vb{k}|^\tau}$（对所有非零整数向量$\vb{k}$）的:term[不变环面]{id="physics.analytical-mechanics.invariant-torus"}都保留下来，只是稍微变形；被破坏的环面所占的比例随$\varepsilon\to0$趋于零。
+定理（:term[KAM 定理]{id="physics.analytical-mechanics.kam-theorem"}，Kolmogorov–Arnold–Moser theorem，KAM）：设$H=H_0(I)+\varepsilon H_1(\theta,I)$，$H_0$可积，频率$\omega(I)=\frac{\partial H_0}{\partial I}$随$I$的变化不退化（$\det\frac{\partial^2H_0}{\partial I^2}\ne0$），$H_1$足够光滑。给定$\gamma>0$、$\tau>n-1$，只要$\varepsilon$足够小，频率满足${|\vb{k}\cdot\omega|\ge\frac{\gamma}{|\vb{k}|^\tau}}$（对所有非零整数向量$\vb{k}$）的:term[不变环面]{id="physics.analytical-mechanics.invariant-torus"}都保留下来，只是稍微变形；被破坏的环面所占的比例随$\varepsilon\to0$趋于零。
 
 证明的思路：想用:term[正则变换]{id="physics.analytical-mechanics.canonical-transformation"}（canonical transformation）把$\varepsilon H_1$里依赖$\theta$的部分消掉，:term[生成函数]{id="physics.analytical-mechanics.generating-function"}（generating function）的傅里叶系数（Fourier coefficient）里会出现分母$\vb{k}\cdot\omega$；频率接近共振时这些小分母（small divisors）很小，级数可能发散。满足上面不等式的频率，分母不会太小；科尔莫戈罗夫（A. N. Kolmogorov，1954）用类似牛顿迭代（Newton's method）的办法，每一步把扰动从$\varepsilon$压到$\varepsilon^2$的量级，收敛得极快，压过了小分母的增长，阿诺德（V. I. Arnold）和莫泽（J. Moser）在 1962—1963 年完成了证明。共振的环面（$\vb{k}\cdot\omega=0$）无法这样处理，它们破裂成岛链（island chain）和夹在中间的混沌层（chaotic layer）。
 

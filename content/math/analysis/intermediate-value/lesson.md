@@ -13,7 +13,7 @@ status: reviewed
 
 ## 这一节要回答的问题
 
-微积分里常这样找方程的根：$f$在$[a,b]$上:term[连续]{id="math.analysis.continuous-function"}（continuous），$f(a)<0<f(b)$，图像从横轴下方走到上方，中间总得穿过横轴。这看上去显然，可只用有理数就不对了：$f(x)=x^2-2$在$[1,2]$里的有理数上连续，$f(1)<0<f(2)$，却没有一个有理数零点。
+微积分里常这样找方程的根：$f$在$[a,b]$上:term[连续]{id="math.analysis.continuous-function"}（continuous），$f(a)<0<f(b)$，图像从横轴下方走到上方，中间总得穿过横轴。这看上去显然，可只用有理数就不对了：${f(x)=x^2-2}$在$[1,2]$里的有理数上连续，$f(1)<0<f(2)$，却没有一个有理数零点。
 
 所以这个结论一定用到了:term[实数的完备性]{id="math.analysis.real-completeness"}（completeness of the real numbers）。它到底是在哪一步用到的？
 

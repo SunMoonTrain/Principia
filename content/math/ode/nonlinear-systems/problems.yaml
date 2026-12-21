@@ -62,7 +62,7 @@
     - |
       $J=\begin{pmatrix}0&1\\-2&0\end{pmatrix}$，$\lambda^2=-2$。
     - |
-      $\lambda=\pm i\sqrt2$，$\omega=\sqrt2\approx1.414214$。线性化是:term[中心]{id="math.ode.center"}（center），不是双曲的；可$E=\frac12v^2-\frac12x^2+\frac14x^4$是守恒量，在$(1,0)$处取严格的极小值，所以$(1,0)$确实是中心，附近的小振动角频率约为$\sqrt2$。
+      $\lambda=\pm i\sqrt2$，$\omega=\sqrt2\approx1.414214$。线性化是:term[中心]{id="math.ode.center"}（center），不是双曲的；可${E=\frac12v^2-\frac12x^2+\frac14x^4}$是守恒量，在$(1,0)$处取严格的极小值，所以$(1,0)$确实是中心，附近的小振动角频率约为$\sqrt2$。
   solution: |
     $J=\begin{pmatrix}0&1\\-2&0\end{pmatrix}$，$\lambda=\pm i\sqrt2$，填 `sqrt(2)`。
 
@@ -96,7 +96,14 @@
     - |
       (1) 在$(0,0)$处$J=\begin{pmatrix}a&0\\0&-c\end{pmatrix}$，特征值$a>0$、$-c<0$，是鞍点。在$\bigl(\frac cd,\frac ab\bigr)$处$J=\begin{pmatrix}0&-\frac{bc}{d}\\\frac{ad}{b}&0\end{pmatrix}$，$T=0$、$D=ac>0$，线性化是中心。
 
-      (2) $\frac{\dd E}{\dd t}=\bigl(d-\frac cx\bigr)x(a-by)+\bigl(b-\frac ay\bigr)y(-c+dx)=(dx-c)(a-by)+(by-a)(dx-c)=0$。
+      (2)
+
+      $$
+      \begin{aligned}
+      \frac{\dd E}{\dd t}&=\bigl(d-\frac cx\bigr)x(a-by)+\bigl(b-\frac ay\bigr)y(-c+dx)\\
+      &=(dx-c)(a-by)+(by-a)(dx-c)=0 .
+      \end{aligned}
+      $$
 
       (3) $dx-c\ln x$在$x=\frac cd$处取严格的最小值（导数$d-\frac cx$由负变正），$by-a\ln y$在$y=\frac ab$处也是，所以$E$在$\bigl(\frac cd,\frac ab\bigr)$处取严格的极小值；这个平衡点是孤立的，由守恒量与中心的定理，它是中心，两种数量周期性地变化。
   reference: |

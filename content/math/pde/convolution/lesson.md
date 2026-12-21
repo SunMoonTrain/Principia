@@ -131,4 +131,4 @@ $e^{-ax^2}$的宽度和$\frac1{\sqrt a}$成正比，而$\frac1c=\frac1a+\frac1b$
 ## 常见误区
 
 - 「乘积$fg$的:term[傅里叶变换]{id="math.pde.fourier-transform"}是$\hat f\hat g$。」两个变换之积对应的是:term[卷积]{id="math.pde.convolution"}，不是乘积。例 1 的矩形满足$g\cdot g=g$，乘积的变换就是$\frac{2\sin\xi}\xi$，并不是它的平方。
-- 「卷积就是把$f$平移到$x$处，再和$g$相乘、积分：$(f*g)(x)=\int_{-\infty}^{+\infty}f(y-x)g(y)\dd y$。」$f(x-y)$作为$y$的函数，是把$f$先左右翻转、再平移到$x$处。少了翻转，$f$不是偶函数时结果一般就不同：例如$f$、$g$都是$[0,1]$上高为$1$的矩形，$f*g$在$x=1$处最大，$\int_{-\infty}^{+\infty}f(y-x)g(y)\dd y$却在$x=0$处最大。
+- 「卷积就是把$f$平移到$x$处，再和$g$相乘、积分：$(f*g)(x)=\int_{-\infty}^{+\infty}f(y-x)g(y)\dd y$。」$f(x-y)$作为$y$的函数，是把$f$先左右翻转、再平移到$x$处。少了翻转，$f$不是偶函数时结果一般就不同：例如$f$、$g$都是$[0,1]$上高为$1$的矩形，$f*g$在$x=1$处最大，${\int_{-\infty}^{+\infty}f(y-x)g(y)\dd y}$却在$x=0$处最大。

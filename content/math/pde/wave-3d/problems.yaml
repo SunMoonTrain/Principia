@@ -44,7 +44,7 @@
     - |
       A：$M_\varphi(\vb 0,\rho)=\rho^2-1$，$u(\vb 0,t)=\pdv{}{t}\bigl[t(c^2t^2-1)\bigr]=3c^2t^2-1$，$ct=1$时是$2$，不对。B：球里一点到扰动各处的距离都不超过$2a<ct$，扰动整个在球面里面，对。C：二维时整个圆盘里的初值都起作用，圆盘盖住扰动以后它们还在起作用，不对。
 
-      D：$u=tM_\psi(\vb r,ct)\ge0$，对。E：那一节第 3 题里$\varphi=e^{-r^2}\ge0$、$c=1$，原点处$t=1$时$u=-e^{-1}<0$，不对。选 B、D。
+      D：$u=tM_\psi(\vb r,ct)\ge0$，对。E：那一节第 3 题里$\varphi=e^{-r^2}\ge0$、$c=1$，原点处${t=1}$时$u=-e^{-1}<0$，不对。选 B、D。
   solution: |
     A：取$\varphi(\vb r')=|\vb r'|^2-1$、$\psi=0$、$\vb r=\vb 0$、$ct=1$，球面$|\vb r'|=1$上$\varphi=\psi=0$。可是$M_\varphi(\vb 0,\rho)=\rho^2-1$，由基尔霍夫公式$u(\vb 0,t)=\pdv{}{t}\bigl[t(c^2t^2-1)\bigr]=3c^2t^2-1$，$ct=1$时是$2$：$\varphi$在球面上为$0$，沿半径的导数却不为$0$，不对。B：设$|\vb r|\le a$，扰动里各点离$\vb r$都不超过$|\vb r|+a\le2a<ct$，扰动整个在半径为$ct$的球面里面，球面附近$\varphi=\psi=0$，由惠更斯原理$u(\vb r,t)=0$，对。
 
@@ -116,7 +116,7 @@
 
       （2）记$W=\rho M$；$u$连续，$\rho\to0^+$时$M\to u(\vb r,t)$、$W\to0$，开始时$W=\rho M_\varphi(\vb r,\rho)$、$W_t=\rho M_\psi(\vb r,\rho)$。这正是那一节定理 2 里$w=ru$满足的问题，只是$\varphi(r)$、$\psi(r)$换成了$M_\varphi(\vb r,\rho)$、$M_\psi(\vb r,\rho)$；它们照$\frac1{4\pi}\oint_{|\vb n|=1}\varphi(\vb r+\rho\vb n)\dd a$对一切$\rho$都有定义，是$\rho$的偶函数，满足那里的条件。所以$W$就是把初值延成奇函数、代进达朗贝尔公式得到的那一个，由那一节第 5 题（1），$u(\vb r,t)=\lim_{\rho\to0^+}\frac W\rho=M_\varphi(\vb r,ct)+ct\pdv{M_\varphi}\rho(\vb r,ct)+tM_\psi(\vb r,ct)$。前两项正是$\pdv{}{t}\bigl[tM_\varphi(\vb r,ct)\bigr]$，$u$由$\varphi$、$\psi$完全定出，所以这样的解至多一个。
 
-      （3）对二阶偏导数连续的$g$，（1）的算法给出$(\rho^2\partial_\rho M_g)_\rho=\rho^2M_{\Delta g}$，即$(\rho M_g)_{\rho\rho}=\rho M_{\Delta g}$；把对$\vb r$的求导移进单位球面上的积分，$M_{\Delta g}=\Delta M_g$。$v=tM_\psi(\vb r,ct)$就是$\frac1c\bigl[\rho M_\psi(\vb r,\rho)\bigr]_{\rho=ct}$，所以
+      （3）对二阶偏导数连续的$g$，（1）的算法给出$(\rho^2\partial_\rho M_g)_\rho=\rho^2M_{\Delta g}$，即$(\rho M_g)_{\rho\rho}=\rho M_{\Delta g}$；把对$\vb r$的求导移进单位球面上的积分，$M_{\Delta g}=\Delta M_g$。${v=tM_\psi(\vb r,ct)}$就是$\frac1c\bigl[\rho M_\psi(\vb r,\rho)\bigr]_{\rho=ct}$，所以
 
       $$
       v_{tt}=c\bigl[(\rho M_\psi)_{\rho\rho}\bigr]_{\rho=ct}=c\cdot ct\,\Delta M_\psi(\vb r,ct)=c^2\Delta v ,

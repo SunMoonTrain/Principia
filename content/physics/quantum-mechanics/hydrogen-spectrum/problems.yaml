@@ -94,7 +94,7 @@
 - id: p5
   tier: hard
   statement: |
-    1909 年，盖革（Hans Geiger）和马斯登（Ernest Marsden）让$\alpha$粒子打在一块铂板上，发现大约每八千个里就有一个被弹回来，偏转超过$90^\circ$。下面按汤姆孙的原子模型（Thomson model）估计一下。设铂原子的正电荷$78e$均匀分布在半径$R=1.0\times10^{-10}\,\mathrm m$的球里：球外的电场和电荷全集中在球心时一样，球里的电场和离球心的距离成正比（见[用高斯定律求对称电场](lesson:physics.electromagnetism.gauss-applications)例 1）。$\alpha$粒子的电荷是$2e$，质量取$m_\alpha=6.64\times10^{-27}\,\mathrm{kg}$，动能是$K=7.7\,\mathrm{MeV}$；取$e=1.60\times10^{-19}\,\mathrm C$，$\frac1{4\pi\varepsilon_0}=8.99\times10^9\,\mathrm{N\cdot m^2/C^2}$。
+    1909 年，盖革（Hans Geiger）和马斯登（Ernest Marsden）让$\alpha$粒子打在一块铂板上，发现大约每八千个里就有一个被弹回来，偏转超过$90^\circ$。下面按汤姆孙的原子模型（Thomson model）估计一下。设铂原子的正电荷$78e$均匀分布在半径${R=1.0\times10^{-10}\,\mathrm m}$的球里：球外的电场和电荷全集中在球心时一样，球里的电场和离球心的距离成正比（见[用高斯定律求对称电场](lesson:physics.electromagnetism.gauss-applications)例 1）。$\alpha$粒子的电荷是$2e$，质量取$m_\alpha=6.64\times10^{-27}\,\mathrm{kg}$，动能是$K=7.7\,\mathrm{MeV}$；取$e=1.60\times10^{-19}\,\mathrm C$，$\frac1{4\pi\varepsilon_0}=8.99\times10^9\,\mathrm{N\cdot m^2/C^2}$。
 
     （1）$\alpha$粒子穿过一个铂原子时，正电荷对它的横向作用力最大约多大？这个力大约作用多长时间？由此估计它至多偏转多大的角度。电子的质量不到$\alpha$粒子的七千分之一，碰上电子只会让它偏转很小的角度，这里不计。
 

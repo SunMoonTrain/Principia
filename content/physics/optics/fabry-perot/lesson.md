@@ -29,7 +29,7 @@ status: reviewed
 ::anchor{id="thm-airy"}
 定理（多光束干涉的透射光）：上面两个表面透过的总光强和入射光强之比，即透射率（transmittance），$T=\frac1{1+F\sin^2\frac\delta2}$，$F=\frac{4R}{(1-R)^2}$。
 
-证明思路：用复数表示，透射光的振幅之和正比于$(1-R)\bigl(1+Re^{-i\delta}+R^2e^{-2i\delta}+\cdots\bigr)=\frac{1-R}{1-Re^{-i\delta}}$，这是公比为$Re^{-i\delta}$的无穷等比数列的和，$R<1$时收敛。光强正比于模的平方，而$|1-Re^{-i\delta}|^2=1-2R\cos\delta+R^2$，也就是$(1-R)^2+4R\sin^2\frac\delta2$。所以$T=\frac{(1-R)^2}{(1-R)^2+4R\sin^2\frac\delta2}=\frac1{1+F\sin^2\frac\delta2}$。
+证明思路：用复数表示，透射光的振幅之和正比于$(1-R)\bigl(1+Re^{-i\delta}+R^2e^{-2i\delta}+\cdots\bigr)=\frac{1-R}{1-Re^{-i\delta}}$，这是公比为$Re^{-i\delta}$的无穷等比数列的和，${R<1}$时收敛。光强正比于模的平方，而$|1-Re^{-i\delta}|^2=1-2R\cos\delta+R^2$，也就是$(1-R)^2+4R\sin^2\frac\delta2$。所以$T=\frac{(1-R)^2}{(1-R)^2+4R\sin^2\frac\delta2}=\frac1{1+F\sin^2\frac\delta2}$。
 
 $\delta=2\pi m$，即$2nd\cos\theta=m\lambda$时$T=1$：不管反射率多高，光都全部透过。两个透射峰正中间$\delta=(2m+1)\pi$处$T$最小，为$\frac1{1+F}=\Bigl(\frac{1-R}{1+R}\Bigr)^2$。$R=0.04$（不镀膜的玻璃）时$F\approx0.17$，$T$在$0.85$和$1$之间缓慢起伏，和双光束干涉的余弦形状差不多；$R=0.9$时$F=360$，两个峰之间$T$几乎为零，峰变得极细。
 

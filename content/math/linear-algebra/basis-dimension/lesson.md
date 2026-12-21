@@ -87,7 +87,7 @@ status: reviewed
 
 **为什么想到这么做**：$V$是齐次方程的:term[解集]{id="math.linear-algebra.solution-set"}，:term[通解]{id="math.linear-algebra.general-solution"}里的向量就是一组基；坐标就是把$\vb v$写成基向量的组合时的系数。
 
-**推导**：$y$、$z$是:term[自由变量]{id="math.linear-algebra.free-variable"}，令$y=s$、$z=t$，得$x=-s+2t$，通解是$s(-1,1,0)+t(2,0,1)$，所以$\vb b_1=(-1,1,0)$、$\vb b_2=(2,0,1)$是一组基，$\dim V=2$。$\vb v$满足$3+1-4=0$，在$V$里；设$\vb v=c_1\vb b_1+c_2\vb b_2=(-c_1+2c_2,\ c_1,\ c_2)$，比较后两个:term[分量]{id="math.linear-algebra.component"}得$c_1=1$、$c_2=2$，第一个分量$-1+4=3$也对上。所以$[\vb v]_{\mathcal B}=(1,2)$。
+**推导**：$y$、$z$是:term[自由变量]{id="math.linear-algebra.free-variable"}，令$y=s$、$z=t$，得$x=-s+2t$，通解是$s(-1,1,0)+t(2,0,1)$，所以$\vb b_1=(-1,1,0)$、$\vb b_2=(2,0,1)$是一组基，$\dim V=2$。$\vb v$满足$3+1-4=0$，在$V$里；设$\vb v=c_1\vb b_1+c_2\vb b_2=(-c_1+2c_2,\ c_1,\ c_2)$，比较后两个:term[分量]{id="math.linear-algebra.component"}得$c_1=1$、$c_2=2$，第一个分量${-1+4=3}$也对上。所以$[\vb v]_{\mathcal B}=(1,2)$。
 
 ### 例 2　从生成组里挑出一组基
 

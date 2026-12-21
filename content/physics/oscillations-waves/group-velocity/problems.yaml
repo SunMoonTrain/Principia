@@ -15,7 +15,7 @@
     - |
       $\bar\omega=60\,\mathrm{rad/s}$，$\bar k=2.0\,\mathrm{rad/m}$，波峰的速度是$\frac{60}{2.0}\,\mathrm{m/s}=30\,\mathrm{m/s}$；包络的速度是$\frac{61-59}{2.1-1.9}\,\mathrm{m/s}=10\,\mathrm{m/s}$。填`30, 10`。
   solution: |
-    两列波之和是$2A\cos(t-0.1x)\cos(60t-2.0x)$。后一个因子变得快，波峰以$\frac{60}{2.0}\,\mathrm{m/s}=30\,\mathrm{m/s}$前进；前一个因子变得慢，包络$2A\lvert\cos(t-0.1x)\rvert$以$\frac1{0.1}\,\mathrm{m/s}=10\,\mathrm{m/s}$前进，填`30, 10`。波峰比包络快，从每一群的后沿冒出来、到前沿消失，和扔石头激起的水波一样。
+    两列波之和是$2A\cos(t-0.1x)\cos(60t-2.0x)$。后一个因子变得快，波峰以$\frac{60}{2.0}\,\mathrm{m/s}=30\,\mathrm{m/s}$前进；前一个因子变得慢，包络$2A\lvert\cos(t-0.1x)\rvert$以${\frac1{0.1}\,\mathrm{m/s}=10\,\mathrm{m/s}}$前进，填`30, 10`。波峰比包络快，从每一群的后沿冒出来、到前沿消失，和扔石头激起的水波一样。
 
 - id: p2
   tier: easy
@@ -94,7 +94,7 @@
 - id: p5
   tier: hard
   statement: |
-    高斯波包$\tilde y(x,0)=e^{-x^2/w^2}e^{-ik_0x}$，色散关系在所含的波数范围里可以写成$\omega(k)=\omega(k_0)+v_{\mathrm g}q+\frac12\omega''q^2$（$q=k-k_0$，系数都是实常数，$\omega''\ne0$），下面就当它对一切$k$成立。
+    高斯波包$\tilde y(x,0)=e^{-x^2/w^2}e^{-ik_0x}$，色散关系在所含的波数范围里可以写成${\omega(k)=\omega(k_0)+v_{\mathrm g}q+\frac12\omega''q^2}$（$q=k-k_0$，系数都是实常数，$\omega''\ne0$），下面就当它对一切$k$成立。
 
     （1）由[傅里叶反演公式](lesson:math.pde.fourier-inversion#thm-gaussian-transform)写出$\tilde A(k)$，证明$\tilde y(x,t)=\frac w{2\sqrt\pi}\,e^{i(\omega(k_0)t-k_0x)}J(x-v_{\mathrm g}t)$，其中$J(s)=\int_{-\infty}^{+\infty}e^{-pq^2-iqs}\dd q$，$p=\frac{w^2}4-\frac i2\omega''t$。
 
@@ -123,7 +123,7 @@
       \dv{J(0)}t=\frac{i\omega''}2\int_{-\infty}^{+\infty}q^2e^{-pq^2}\dd q=\frac{i\omega''}{4p}J(0).
       $$
 
-      而$\dv pt=-\frac{i\omega''}2$，所以$\dv{}t\bigl(J(0)^2p\bigr)=\frac{i\omega''}2J(0)^2-\frac{i\omega''}2J(0)^2=0$，$J(0)^2p$不随$t$变。$t=0$时$p=\frac{w^2}4$，由高斯积分（Gaussian integral）$J(0)=\frac{2\sqrt\pi}w$，所以$J(0)^2p=\pi$。两边取模，$\lvert J(0)\rvert^2=\frac\pi{\lvert p\rvert}$。
+      而$\dv pt=-\frac{i\omega''}2$，所以$\dv{}t\bigl(J(0)^2p\bigr)=\frac{i\omega''}2J(0)^2-\frac{i\omega''}2J(0)^2=0$，$J(0)^2p$不随$t$变。${t=0}$时$p=\frac{w^2}4$，由高斯积分（Gaussian integral）$J(0)=\frac{2\sqrt\pi}w$，所以$J(0)^2p=\pi$。两边取模，$\lvert J(0)\rvert^2=\frac\pi{\lvert p\rvert}$。
 
       （3）$p$的实部是$\frac{w^2}4$，$\Re\frac1{4p}=\frac{w^2}{16\lvert p\rvert^2}$，而$\lvert p\rvert^2=\frac{w^4}{16}\Bigl[1+\bigl(\frac{2\omega''t}{w^2}\bigr)^2\Bigr]$，代进去，$\Re\frac1{4p}=\frac1{w(t)^2}$。包络是$\lvert\tilde y\rvert=\frac w{2\sqrt\pi}\sqrt{\frac\pi{\lvert p\rvert}}\,e^{-(x-v_{\mathrm g}t)^2/w(t)^2}$，在离峰$w(t)$处降到峰高的$\frac1e$；峰高$\frac w{2\sqrt{\lvert p\rvert}}$就是$\bigl[1+\bigl(\frac{2\omega''t}{w^2}\bigr)^2\bigr]^{-1/4}$。峰高的平方乘半宽总等于$w$，正是$\int\lvert\tilde y\rvert^2\dd x$不变；$t=\frac{w^2}{2\lvert\omega''\rvert}$时半宽是$\sqrt2\,w$，和讲解的估计一致。
 
@@ -157,7 +157,7 @@
     - |
       （1）积化和差，$y(0,t)=A\cos\omega t+\frac{bA}2\cos(\omega+\Omega)t+\frac{bA}2\cos(\omega-\Omega)t$：角频率是$\omega$、$\omega+\Omega$、$\omega-\Omega$，振幅是$A$、$\frac{bA}2$、$\frac{bA}2$。
 
-      （2）传到$x$处，两边的成分变成$\frac{bA}2\cos\bigl[(\omega t-kx)\pm\Omega(t-k'x)\bigr]$，和差化积，合起来是$bA\cos\Omega(t-k'x)\cos(\omega t-kx)$；加上$A\cos(\omega t-kx)$，就是要证的式子。$v_{\mathrm g}=\dv\omega k=\frac1{k'}$见（4）。信号没有变形，只晚到$\frac x{v_{\mathrm g}}$。
+      （2）传到$x$处，两边的成分变成$\frac{bA}2\cos\bigl[(\omega t-kx)\pm\Omega(t-k'x)\bigr]$，和差化积，合起来是$bA\cos\Omega(t-k'x)\cos(\omega t-kx)$；加上$A\cos(\omega t-kx)$，就是要证的式子。${v_{\mathrm g}=\dv\omega k=\frac1{k'}}$见（4）。信号没有变形，只晚到$\frac x{v_{\mathrm g}}$。
 
       （3）两边的成分都再落后$\frac12k''\Omega^2x$，所以
 
@@ -221,7 +221,7 @@
     - |
       （1）两种写法的$\omega$相同，分母的符号相反；$\omega(k)$以$\frac{2\pi}a$为周期，$\dv\omega k$相同。（2）小球$j+1$比小球$j$晚$\frac{ka}\omega$到最高点，它每过$\frac{2\pi}\omega$到一次，所以也可以说早了$\frac{2\pi-ka}\omega$。（3）$e^{-i(k-2\pi/a)ja}=e^{-ikja}$。
     - |
-      （1）$0<k<\frac\pi a$时$k-\frac{2\pi}a<0$，所以$\frac\omega k>0$，$\frac\omega{k-2\pi/a}<0$：一个说波峰往右，一个说波峰往左。大小也不同：$\bigl\lvert k-\frac{2\pi}a\bigr\rvert>k$，后一个较慢。群速度却相同：$\omega(k)=2\sqrt{\frac T{ma}}\,\bigl\lvert\sin\frac{ka}2\bigr\rvert$以$\frac{2\pi}a$为周期，$\dv\omega k$在$k$和$k-\frac{2\pi}a$处一样，都是$\sqrt{\frac{Ta}m}\cos\frac{ka}2>0$。
+      （1）$0<k<\frac\pi a$时$k-\frac{2\pi}a<0$，所以$\frac\omega k>0$，$\frac\omega{k-2\pi/a}<0$：一个说波峰往右，一个说波峰往左。大小也不同：$\bigl\lvert k-\frac{2\pi}a\bigr\rvert>k$，后一个较慢。群速度却相同：${\omega(k)=2\sqrt{\frac T{ma}}\,\bigl\lvert\sin\frac{ka}2\bigr\rvert}$以$\frac{2\pi}a$为周期，$\dv\omega k$在$k$和$k-\frac{2\pi}a$处一样，都是$\sqrt{\frac{Ta}m}\cos\frac{ka}2>0$。
 
       （2）看得到的只是一个个小球的运动。小球$j+1$比小球$j$晚$\frac{ka}\omega$到最高点，它每过$\frac{2\pi}\omega$到一次，所以也可以说早了$\frac{2\pi-ka}\omega$。把小球$j$的这一次最高和小球$j+1$后来的那一次连起来，波峰以$\frac\omega k$往右走；和它先前的那一次连起来，波峰以$\frac\omega{2\pi/a-k}$往左走。两个小球之间没有东西，两种连法都说得通（还可以连到更远的几次），就像[色散关系](lesson:physics.oscillations-waves.dispersion-relations)第 8 题里电影上的车轮，说它正转、倒转都对得上。
 

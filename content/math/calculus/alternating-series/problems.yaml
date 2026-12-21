@@ -80,7 +80,11 @@
   tier: hard
   statement: |
     记交错调和级数（alternating harmonic series）的和为$S=1-\frac12+\frac13-\frac14+\cdots$。把它的项换个次序，每两个正项后面跟一个负项：
-    $$1+\frac13-\frac12+\frac15+\frac17-\frac14+\frac19+\frac1{11}-\frac16+\cdots$$
+
+    $$
+    1+\frac13-\frac12+\frac15+\frac17-\frac14+\frac19+\frac1{11}-\frac16+\cdots
+    $$
+
     证明这个级数收敛，和是$\frac32S$。
   hints:
     - |

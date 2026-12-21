@@ -39,7 +39,7 @@ $$
 
 证明：$\dv{I}{t}=\sum_j\bigl(\dot p_jK_j+p_j\dot K_j\bigr)$。由:term[拉格朗日方程]{id="physics.analytical-mechanics.lagrange-equations"}（Lagrange's equations）$\dot p_j=\frac{\partial L}{\partial q_j}$，所以$\dv{I}{t}=\sum_j\bigl(\frac{\partial L}{\partial q_j}K_j+\frac{\partial L}{\partial\dot q_j}\dot K_j\bigr)$，这正是上面那个式子的左边，等于零。
 
-:term[循环坐标]{id="physics.analytical-mechanics.cyclic-coordinate"}是它的特例：$q_k$是循环坐标，就是$L$在$q_k\mapsto q_k+s$（别的坐标不变）下不变，生成元只有第$k$个分量为$1$，于是$I=p_k$。可对称性是对变换本身的说法，不依赖坐标。讲循环坐标时例 2 的「两个物体一起水平平移」，在$(x,X)$坐标里生成元是$(1,1)$，直接算出$I=p_x+p_X=m\dot x+M\dot X$（$\tan^2\alpha$的项相消），不用先找到让它变成循环坐标的那组坐标。
+:term[循环坐标]{id="physics.analytical-mechanics.cyclic-coordinate"}是它的特例：$q_k$是循环坐标，就是$L$在$q_k\mapsto q_k+s$（别的坐标不变）下不变，生成元只有第$k$个分量为$1$，于是$I=p_k$。可对称性是对变换本身的说法，不依赖坐标。讲循环坐标时例 2 的「两个物体一起水平平移」，在$(x,X)$坐标里生成元是$(1,1)$，直接算出${I=p_x+p_X=m\dot x+M\dot X}$（$\tan^2\alpha$的项相消），不用先找到让它变成循环坐标的那组坐标。
 
 ### 平移与动量，转动与角动量
 

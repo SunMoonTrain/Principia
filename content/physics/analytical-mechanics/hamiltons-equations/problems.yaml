@@ -59,7 +59,7 @@
     - |
       写出$L$，求出$p_\theta$、$p_\varphi$和$H(\theta,p_\theta,p_\varphi)$。$\theta$保持不变要求$\dot\theta=0$和$\dot p_\theta=0$。
     - |
-      $L=\frac12ml^2(\dot\theta^2+\sin^2\theta\,\dot\varphi^2)+mgl\cos\theta$，$H=\frac{p_\theta^2}{2ml^2}+\frac{p_\varphi^2}{2ml^2\sin^2\theta}-mgl\cos\theta$。求$\dot p_\theta=-\frac{\partial H}{\partial\theta}$时$p_\varphi$保持不变。
+      $L=\frac12ml^2(\dot\theta^2+\sin^2\theta\,\dot\varphi^2)+mgl\cos\theta$，$H=\frac{p_\theta^2}{2ml^2}+\frac{p_\varphi^2}{2ml^2\sin^2\theta}-mgl\cos\theta$。求${\dot p_\theta=-\frac{\partial H}{\partial\theta}}$时$p_\varphi$保持不变。
     - |
       $\dot\theta=\frac{p_\theta}{ml^2}=0$已经满足。$\dot p_\theta=-\frac{\partial H}{\partial\theta}=\frac{p_\varphi^2\cos\theta}{ml^2\sin^3\theta}-mgl\sin\theta=0$，所以
 
@@ -113,7 +113,11 @@
       反解得$\dot x'=\frac{p_{x'}}{m}+\omega y'$，$\dot y'=\frac{p_{y'}}{m}-\omega x'$，$L=\frac{p_{x'}^2+p_{y'}^2}{2m}$。于是
 
       $$
-      H=p_{x'}\dot x'+p_{y'}\dot y'-L=\frac{p_{x'}^2+p_{y'}^2}{m}+\omega(y'p_{x'}-x'p_{y'})-\frac{p_{x'}^2+p_{y'}^2}{2m}=\frac{p_{x'}^2+p_{y'}^2}{2m}-\omega\,(x'p_{y'}-y'p_{x'}).
+      \begin{aligned}
+      H&=p_{x'}\dot x'+p_{y'}\dot y'-L\\
+      &=\frac{p_{x'}^2+p_{y'}^2}{m}+\omega(y'p_{x'}-x'p_{y'})-\frac{p_{x'}^2+p_{y'}^2}{2m}\\
+      &=\frac{p_{x'}^2+p_{y'}^2}{2m}-\omega\,(x'p_{y'}-y'p_{x'}).
+      \end{aligned}
       $$
 
       正则方程的前两个就是上面的反解：$\dot x'=\frac{\partial H}{\partial p_{x'}}=\frac{p_{x'}}{m}+\omega y'$，$\dot y'=\frac{\partial H}{\partial p_{y'}}=\frac{p_{y'}}{m}-\omega x'$。后两个是$\dot p_{x'}=-\frac{\partial H}{\partial x'}=\omega p_{y'}$，$\dot p_{y'}=-\frac{\partial H}{\partial y'}=-\omega p_{x'}$，说明矢量$(p_{x'},p_{y'})$长度不变，以角速度$\omega$顺时针转。惯性系里自由质点的动量不变，而坐标轴以$\omega$逆时针转，从转动的轴上看，这个不变的矢量就反着转。
@@ -178,7 +182,7 @@
     - |
       （1）$L$不是凸函数：$p=\dot q^3-\dot q$在$|\dot q|<\frac{1}{\sqrt3}$上递减，$|p|<\frac{2}{3\sqrt3}$时同一个$p$对应三个$\dot q$。于是$H=p\dot q-L$对同一个$p$有三个值，不再是$q$、$p$的函数，正则方程无从写起。曲线上斜率为$p$的切线不止一条，正是图上看到的情形；动能的二次部分为正时$L$总是凸的，所以质点力学里不会碰到这种情况。
 
-      （2）$p_1=\frac{\partial L}{\partial\dot q_1}=\dot q_1-\dot q_2$，$p_2=-(\dot q_1-\dot q_2)$，所以对任何运动都有$p_1+p_2=0$：两个动量不独立，由它们只能定出$\dot q_1-\dot q_2$，定不出两个速度。拉格朗日方程两个都是$\ddot u=-u$（$u=q_1-q_2$），对$q_1+q_2$没有任何限制，它可以是任意的时间函数。
+      （2）$p_1=\frac{\partial L}{\partial\dot q_1}=\dot q_1-\dot q_2$，$p_2=-(\dot q_1-\dot q_2)$，所以对任何运动都有$p_1+p_2=0$：两个动量不独立，由它们只能定出$\dot q_1-\dot q_2$，定不出两个速度。拉格朗日方程两个都是${\ddot u=-u}$（$u=q_1-q_2$），对$q_1+q_2$没有任何限制，它可以是任意的时间函数。
 
       这说明坐标选多了：$q_1+q_2$这个方向不是物理上确定的量，描述里有多余的自由度。只用$u$作坐标，$L=\frac12\dot u^2-\frac12u^2$，勒让德变换就没有问题了。勒让德变换做不了，往往就是在提示某个坐标不受方程约束；电磁场的势那样的「规范自由度」（gauge freedom）就是这类情形。
   reference: |

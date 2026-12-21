@@ -13,7 +13,7 @@ status: reviewed
 
 ## 这一节要回答的问题
 
-微积分里，:term[级数]{id="math.analysis.series"}（series）$\sum a_n$的和，是它的:term[部分和]{id="math.analysis.partial-sum"}（partial sum）$S_n=a_1+a_2+\cdots+a_n$在$n\to\infty$时的:term[极限]{id="math.analysis.sequence-limit"}（limit of a sequence，lim）。判断一个级数是不是:term[收敛级数]{id="math.analysis.convergent-series"}（convergent series），常用的判别法多半是对各项都不小于$0$的级数说的。可$\sum\frac{\sin n}{n^2}$的项有正有负，部分和忽大忽小，和也猜不出来。
+微积分里，:term[级数]{id="math.analysis.series"}（series）$\sum a_n$的和，是它的:term[部分和]{id="math.analysis.partial-sum"}（partial sum）${S_n=a_1+a_2+\cdots+a_n}$在$n\to\infty$时的:term[极限]{id="math.analysis.sequence-limit"}（limit of a sequence，lim）。判断一个级数是不是:term[收敛级数]{id="math.analysis.convergent-series"}（convergent series），常用的判别法多半是对各项都不小于$0$的级数说的。可$\sum\frac{\sin n}{n^2}$的项有正有负，部分和忽大忽小，和也猜不出来。
 
 不知道和是多少，怎么判断一个级数收敛？项有正有负的级数，能不能借用那些判别法？
 
@@ -28,7 +28,7 @@ status: reviewed
 
 为什么这样定义：这样一来，级数的问题都变成了数列的问题，前面关于数列极限的定理全都用得上。比如由:term[极限的四则运算法则]{id="math.analysis.algebraic-limit-theorem"}（algebraic limit theorem），两个收敛级数可以逐项相加，也可以逐项乘同一个常数。
 
-反例：$\sum_{n=1}^\infty(-1)^{n+1}=1-1+1-\cdots$的部分和是$1,0,1,0,\dots$，它发散。写成$(1-1)+(1-1)+\cdots$像是$0$，写成$1-(1-1)-(1-1)-\cdots$又像是$1$。$\sum$是部分和数列的极限，不能像有限和那样随意加括号（第 7 题）。
+反例：$\sum_{n=1}^\infty(-1)^{n+1}=1-1+1-\cdots$的部分和是$1,0,1,0,\dots$，它发散。写成${(1-1)+(1-1)+\cdots}$像是$0$，写成$1-(1-1)-(1-1)-\cdots$又像是$1$。$\sum$是部分和数列的极限，不能像有限和那样随意加括号（第 7 题）。
 
 ### 级数的柯西准则
 

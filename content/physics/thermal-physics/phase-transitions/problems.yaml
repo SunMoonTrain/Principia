@@ -117,7 +117,7 @@
     \Delta V=\Bigl(\frac1{6095}-\frac1{5910}\Bigr)\,\mathrm{m^3}\approx-5.14\times10^{-6}\,\mathrm{m^3} ,
     $$
 
-    由克拉珀龙方程，$\dv Tp=\frac{T\Delta V}L\approx-1.94\times10^{-8}\,\mathrm{K/Pa}$。当作直线，压强增加$1.00\times10^7\,\mathrm{Pa}$（约 99 个标准大气压），熔点改变约$-0.194\,\mathrm K$，即降低约$0.19\,\mathrm K$。
+    由克拉珀龙方程，$\dv Tp=\frac{T\Delta V}L\approx-1.94\times10^{-8}\,\mathrm{K/Pa}$。当作直线，压强增加${1.00\times10^7\,\mathrm{Pa}}$（约 99 个标准大气压），熔点改变约$-0.194\,\mathrm K$，即降低约$0.19\,\mathrm K$。
 
 - id: p5
   tier: hard

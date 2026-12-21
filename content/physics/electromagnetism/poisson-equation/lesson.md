@@ -26,7 +26,7 @@ status: reviewed
 
 证明思路：上一段就是。这个方程最早出现在引力理论里：拉普拉斯（Pierre-Simon Laplace）指出物体外面的:term[引力势]{id="physics.general-relativity.gravitational-potential"}（gravitational potential）满足$\nabla^2\Phi=0$，泊松（Siméon Denis Poisson）在 1813 年发表的文章里指出，物体内部要加上和密度成正比的一项。
 
-一个方程管住了三个分量的电场，未知函数只有一个，这是电势的好处。反过来，:term[库仑定律]{id="physics.electromagnetism.coulomb-law"}（Coulomb's law）给出的电势$\varphi(\vb r)=\frac{1}{4\pi\varepsilon_0}\int\frac{\rho(\vb r')}{|\vb r-\vb r'|}\dd V'$确实满足它：由$\nabla\frac{1}{r}=-\frac{\vb r}{r^3}$和$\divg\frac{\vb r}{r^3}=4\pi\delta^3(\vb r)$（见[三维 δ 函数与点源](lesson:math.vector-calculus.delta-3d)），$\nabla^2\frac{1}{|\vb r-\vb r'|}=-4\pi\delta^3(\vb r-\vb r')$，代进积分正好得到$-\frac{\rho}{\varepsilon_0}$。
+一个方程管住了三个分量的电场，未知函数只有一个，这是电势的好处。反过来，:term[库仑定律]{id="physics.electromagnetism.coulomb-law"}（Coulomb's law）给出的电势$\varphi(\vb r)=\frac{1}{4\pi\varepsilon_0}\int\frac{\rho(\vb r')}{|\vb r-\vb r'|}\dd V'$确实满足它：由$\nabla\frac{1}{r}=-\frac{\vb r}{r^3}$和${\divg\frac{\vb r}{r^3}=4\pi\delta^3(\vb r)}$（见[三维 δ 函数与点源](lesson:math.vector-calculus.delta-3d)），$\nabla^2\frac{1}{|\vb r-\vb r'|}=-4\pi\delta^3(\vb r-\vb r')$，代进积分正好得到$-\frac{\rho}{\varepsilon_0}$。
 
 ::anchor{id="thm-electrostatic-equations"}
 定理（静电场的散度和旋度）：:term[静电场]{id="physics.electromagnetism.electric-field"}满足$\divg\vb E=\frac{\rho}{\varepsilon_0}$和$\curl\vb E=\vb 0$。

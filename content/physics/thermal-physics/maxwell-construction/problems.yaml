@@ -151,7 +151,7 @@
 - id: p6
   tier: hard
   statement: |
-    单原子（monatomic）的范德瓦耳斯气体，均匀时的内能（internal energy）是$U=\frac32nRT-\frac{an^2}V$（[热力学第一定律](lesson:physics.thermal-physics.first-law)第 6 题）。温度$T$低于临界温度时，共存的$p_{\text{饱}}$、$V_{\text{液}}$、$V_{\text{气}}$都随$T$变化，设它们对$T$都可导。
+    单原子（monatomic）的范德瓦耳斯气体，均匀时的内能（internal energy）是${U=\frac32nRT-\frac{an^2}V}$（[热力学第一定律](lesson:physics.thermal-physics.first-law)第 6 题）。温度$T$低于临界温度时，共存的$p_{\text{饱}}$、$V_{\text{液}}$、$V_{\text{气}}$都随$T$变化，设它们对$T$都可导。
 
     （1）物质从液体全部变成气体，吸收的潜热（latent heat）是$L$。由$L=\Delta H$（$H$是焓，enthalpy）和等面积法则，证明$L=nRT\ln\frac{V_{\text{气}}-nb}{V_{\text{液}}-nb}$。
 

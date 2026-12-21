@@ -45,7 +45,7 @@
     - |
       正根是$1$、$2$、$3$；把$r'$在$(0,1)$、$(1,2)$、$(2,3)$、$(3,+\infty)$上的符号列出来。
     - |
-      $0<r<1$时$r'=r\cdot(-)\cdot(-)\cdot(+)>0$；$1<r<2$时$r'<0$；$2<r<3$时$r'>0$；$r>3$时$r'<0$。所以$r=1$、$r=3$两侧的轨线都趋近它们，是稳定的；$r=2$两侧的都离开，是不稳定的。
+      $0<r<1$时$r'=r\cdot(-)\cdot(-)\cdot(+)>0$；$1<r<2$时$r'<0$；$2<r<3$时$r'>0$；$r>3$时$r'<0$。所以$r=1$、$r=3$两侧的轨线都趋近它们，是稳定的；${r=2}$两侧的都离开，是不稳定的。
   solution: |
     稳定的极限环是$r=1$和$r=3$，填 `1, 3`。
 
@@ -78,7 +78,7 @@
     - |
       设$C$是$D$里的闭轨，围住区域$S$；$D$单连通，$S\subset D$。由格林公式，$\iint_S\bigl(\frac{\partial f_1}{\partial x}+\frac{\partial f_2}{\partial y}\bigr)\dd A=\oint_C(f_1\dd y-f_2\dd x)$。沿着轨线$\dd x=f_1\dd t$、$\dd y=f_2\dd t$，右边的被积式是$(f_1f_2-f_2f_1)\dd t=0$。可左边的被积函数不变号、又不在一小块上恒为零，积分不为零，矛盾。
 
-      对$y''+(1+y^2)y'+y=0$，令$v=y'$，$f_1=v$、$f_2=-y-(1+y^2)v$，$\frac{\partial f_1}{\partial y}+\frac{\partial f_2}{\partial v}=-(1+y^2)<0$在整个平面上成立。所以平面上没有闭轨，方程没有周期解。
+      对$y''+(1+y^2)y'+y=0$，令$v=y'$，$f_1=v$、$f_2=-y-(1+y^2)v$，${\frac{\partial f_1}{\partial y}+\frac{\partial f_2}{\partial v}=-(1+y^2)<0}$在整个平面上成立。所以平面上没有闭轨，方程没有周期解。
   reference: |
     若闭轨$C$围住$S\subset D$，格林公式给出$\iint_S\bigl(\frac{\partial f_1}{\partial x}+\frac{\partial f_2}{\partial y}\bigr)\dd A=\oint_C(f_1\dd y-f_2\dd x)=0$，而左边不为零，矛盾。$y''+(1+y^2)y'+y=0$对应的散度是$-(1+y^2)<0$，没有闭轨。
 

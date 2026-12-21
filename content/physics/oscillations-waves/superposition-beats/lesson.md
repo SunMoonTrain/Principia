@@ -30,7 +30,7 @@ $\omega_1$、$\omega_2$很接近时，第二个余弦变得快，第一个变得
 ::anchor{id="def-beats"}
 两个同方向、:term[频率]{id="physics.oscillations-waves.frequency"}（frequency）相近的振动叠加，合振动的振幅周期性地时大时小，这种现象叫作:term[拍]{id="physics.oscillations-waves.beats"}（beats）；单位时间里振幅变大、变小的次数$|f_1-f_2|$叫作:term[拍频]{id="physics.oscillations-waves.beat-frequency"}（beat frequency）。
 
-为什么这样定义：$\cos\frac{(\omega_1-\omega_2)t}2$的频率是$\frac{|f_1-f_2|}2$，可它的绝对值每过半个:term[周期]{id="physics.oscillations-waves.period"}（period）就重复一次，响度在它的一个周期里大两次，所以耳朵听到的强弱变化频率是$|f_1-f_2|$。边界情况：$f_1=f_2$时振幅不随时间变，没有拍；$|f_1-f_2|$大到每秒十几次以上时，耳朵就跟不上强弱的变化，听到的是两个音或一种粗糙的声音。
+为什么这样定义：$\cos\frac{(\omega_1-\omega_2)t}2$的频率是$\frac{|f_1-f_2|}2$，可它的绝对值每过半个:term[周期]{id="physics.oscillations-waves.period"}（period）就重复一次，响度在它的一个周期里大两次，所以耳朵听到的强弱变化频率是$|f_1-f_2|$。边界情况：${f_1=f_2}$时振幅不随时间变，没有拍；$|f_1-f_2|$大到每秒十几次以上时，耳朵就跟不上强弱的变化，听到的是两个音或一种粗糙的声音。
 
 ::anchor{id="thm-beats"}
 定理：$x_1=A_1\cos(\omega_1t+\varphi_1)$和$x_2=A_2\cos(\omega_2t+\varphi_2)$叠加，两个:term[旋转矢量]{id="physics.oscillations-waves.phasor"}（phasor）的合成矢量的长度$A(t)$满足$A(t)^2=A_1^2+A_2^2+2A_1A_2\cos\bigl((\omega_2-\omega_1)t+\varphi_2-\varphi_1\bigr)$，在$A_1+A_2$和$|A_1-A_2|$之间以频率$|f_1-f_2|$变化。
@@ -44,7 +44,7 @@ $\omega_1$、$\omega_2$很接近时，第二个余弦变得快，第一个变得
 ::anchor{id="thm-perpendicular"}
 定理：$\omega_1=\omega_2=\omega$时，轨迹满足$\frac{x^2}{A^2}+\frac{y^2}{B^2}-\frac{2xy}{AB}\cos\varphi=\sin^2\varphi$：$\varphi=0$或$\pi$时是一条过原点的线段，其他情形是一个椭圆，$0<\varphi<\pi$时点沿顺时针方向走，$-\pi<\varphi<0$时沿逆时针方向走。
 
-证明思路：$\frac yB=\frac xA\cos\varphi-\sin\omega t\,\sin\varphi$，把$\frac yB-\frac xA\cos\varphi=-\sin\omega t\sin\varphi$和$\frac xA\sin\varphi=\cos\omega t\sin\varphi$两边平方相加，消去$t$即得。转向：$t=0$时点在最右边$x=A$，$\dot y=-B\omega\sin\varphi$，$0<\varphi<\pi$时为负，点在最右边往下走，是顺时针。
+证明思路：$\frac yB=\frac xA\cos\varphi-\sin\omega t\,\sin\varphi$，把$\frac yB-\frac xA\cos\varphi=-\sin\omega t\sin\varphi$和${\frac xA\sin\varphi=\cos\omega t\sin\varphi}$两边平方相加，消去$t$即得。转向：$t=0$时点在最右边$x=A$，$\dot y=-B\omega\sin\varphi$，$0<\varphi<\pi$时为负，点在最右边往下走，是顺时针。
 
 ::anchor{id="def-lissajous"}
 $x=A\cos\omega_1t$、$y=B\cos(\omega_2t+\varphi)$画出的轨迹叫作:term[李萨如图形]{id="physics.oscillations-waves.lissajous-figure"}（Lissajous figure）。

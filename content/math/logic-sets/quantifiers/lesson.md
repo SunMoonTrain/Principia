@@ -50,7 +50,7 @@ status: reviewed
 
 $\forall x\in A,\ P(x)$读作「对任意$x\in A$，$P(x)$」，$\exists x\in A,\ P(x)$读作「存在$x\in A$，使$P(x)$」，课本写成$\forall x\in M,\ p(x)$、$\exists x\in M,\ p(x)$。
 
-说明全称量词命题为真，要对取值范围里的每一个元素说出道理，只举几个例子不够；说明它为假，举出一个反例（counterexample）就够了，如$x=0$使$x^2>0$不成立，所以$\forall x\in\R,\ x^2>0$为假。存在量词命题正好反过来：找到一个就能说明它为真，说明它为假要对每一个元素说出道理。
+说明全称量词命题为真，要对取值范围里的每一个元素说出道理，只举几个例子不够；说明它为假，举出一个反例（counterexample）就够了，如$x=0$使$x^2>0$不成立，所以${\forall x\in\R,\ x^2>0}$为假。存在量词命题正好反过来：找到一个就能说明它为真，说明它为假要对每一个元素说出道理。
 
 取值范围是:term[空集]{id="math.logic-sets.empty-set"}（empty set）$\varnothing$、一个元素也没有时，照定义全称量词命题为真，存在量词命题为假：没有元素代进去得到假命题，也没有元素得到真命题。例如大于$2$的偶素数一个也没有，「所有大于$2$的偶素数都是$7$的倍数」是真命题。换个规定会怎样，见第 7 题。
 
@@ -76,7 +76,7 @@ $\forall x\in A,\ P(x)$读作「对任意$x\in A$，$P(x)$」，$\exists x\in A,
 
 为什么会是这样：$A$只有$a$、$b$两个元素时，$\forall x\in A,\ P(x)$就是$P(a)\land P(b)$，$\exists x\in A,\ P(x)$就是$P(a)\lor P(b)$，定理正是:term[德摩根律]{id="math.logic-sets.de-morgan-laws"}（De Morgan's laws）；元素更多、甚至有无穷多个时，定理就是德摩根律的推广。
 
-用中文说：「并非所有……都……」就是「有……不……」，「不存在……使……」就是「所有……都不……」。否定时:term[全称量词]{id="math.logic-sets.universal-quantifier"}和:term[存在量词]{id="math.logic-sets.existential-quantifier"}互换，取值范围不变，后面的语句换成它的否定：$\forall x\in\R,\ x^2>0$的否定是$\exists x\in\R,\ x^2\le0$，不是$\exists x\in\R,\ x^2<0$。
+用中文说：「并非所有……都……」就是「有……不……」，「不存在……使……」就是「所有……都不……」。否定时:term[全称量词]{id="math.logic-sets.universal-quantifier"}和:term[存在量词]{id="math.logic-sets.existential-quantifier"}互换，取值范围不变，后面的语句换成它的否定：${\forall x\in\R,\ x^2>0}$的否定是$\exists x\in\R,\ x^2\le0$，不是$\exists x\in\R,\ x^2<0$。
 
 ## 几何图像
 

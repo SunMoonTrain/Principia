@@ -130,7 +130,7 @@
     - |
       $h=\frac12mR^2\dot\theta^2+U(\theta)$守恒，$U(\theta)=-mgR\cos\theta-\frac12mR^2\omega^2\sin^2\theta$，$U'(\theta)=mR\sin\theta\,(g-R\omega^2\cos\theta)$，平衡位置就是$U$的驻点。
 
-      $U''(0)=mR(g-R\omega^2)$。$\omega^2<\frac{g}{R}$时$U''(0)>0$，$\theta=0$是$U$的严格极小。设$U$在$[-\delta,\delta]$里只在$0$处取最小，令$\varepsilon=\min\{U(\delta),U(-\delta)\}-U(0)>0$。若出发时$h-U(0)<\varepsilon$（离$0$足够近、速度足够小），由$U(\theta)\le h$，$\theta$永远到不了$\pm\delta$，而且$\frac12mR^2\dot\theta^2\le h-U(0)$也一直很小：珠子留在最低点附近，平衡稳定。
+      $U''(0)=mR(g-R\omega^2)$。$\omega^2<\frac{g}{R}$时$U''(0)>0$，$\theta=0$是$U$的严格极小。设$U$在$[-\delta,\delta]$里只在$0$处取最小，令$\varepsilon=\min\{U(\delta),U(-\delta)\}-U(0)>0$。若出发时${h-U(0)<\varepsilon}$（离$0$足够近、速度足够小），由$U(\theta)\le h$，$\theta$永远到不了$\pm\delta$，而且$\frac12mR^2\dot\theta^2\le h-U(0)$也一直很小：珠子留在最低点附近，平衡稳定。
 
       $\omega^2>\frac{g}{R}$时$U''(0)<0$，$\theta=0$是$U$的严格极大。珠子从$\theta_0>0$（很小）静止出发，$h=U(\theta_0)<U(0)$，它永远回不到$\theta=0$；而它在$\theta_0$处受的$\ddot\theta=-U'(\theta_0)/(mR^2)>0$，会离开$0$滑向$\theta^*$那一侧，并越过$\theta^*$摆到另一个转折点，那里离$0$并不近，所以不稳定。
 

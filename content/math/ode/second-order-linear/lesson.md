@@ -22,7 +22,7 @@ status: reviewed
 ::anchor{id="def-second-order-linear"}
 形如$y''+p(x)y'+q(x)y=g(x)$的方程叫作:term[二阶线性方程]{id="math.ode.second-order-linear-equation"}（second-order linear equation），$p$、$q$、$g$是区间$I$上给定的函数；$g\equiv0$时叫作齐次的（homogeneous），否则叫作非齐次的（nonhomogeneous）。
 
-为什么这样定义：$y$、$y'$、$y''$都只以一次的形式出现，系数只依赖$x$，所以齐次方程的两个解相加、解乘以常数，仍然是解，下面的结构都由此而来。首项系数不为零的方程$a(x)y''+b(x)y'+c(x)y=d(x)$（在$I$上$a(x)\ne0$）两边除以$a(x)$，就化成上面的标准形式。边界情况：$a$在某点为零时不能这样除，那一点附近解的样子可能完全不同（第 7 题）。
+为什么这样定义：$y$、$y'$、$y''$都只以一次的形式出现，系数只依赖$x$，所以齐次方程的两个解相加、解乘以常数，仍然是解，下面的结构都由此而来。首项系数不为零的方程${a(x)y''+b(x)y'+c(x)y=d(x)}$（在$I$上$a(x)\ne0$）两边除以$a(x)$，就化成上面的标准形式。边界情况：$a$在某点为零时不能这样除，那一点附近解的样子可能完全不同（第 7 题）。
 
 ::anchor{id="thm-existence-linear"}
 **存在唯一性**　设$p$、$q$、$g$在区间$I$上连续，$x_0\in I$。对任意给定的两个数$a$、$b$，方程$y''+p(x)y'+q(x)y=g(x)$在整个$I$上有唯一的解满足$y(x_0)=a$、$y'(x_0)=b$。
@@ -117,7 +117,7 @@ sliders:
 
 **为什么想到这么做**：先代入验证它们是解，再用:term[朗斯基行列式]{id="math.ode.wronskian"}判断是否线性无关；初值条件给出$C_1$、$C_2$的两个方程。
 
-**推导**：$y_1''+y_1'-2y_1=e^x+e^x-2e^x=0$，$y_2''+y_2'-2y_2=4e^{-2x}-2e^{-2x}-2e^{-2x}=0$。$W=e^x\cdot(-2e^{-2x})-e^x\cdot e^{-2x}=-3e^{-x}\ne0$，所以$y_1$、$y_2$线性无关，构成基本解组；这也符合:term[阿贝尔公式]{id="math.ode.abel-formula"}，这里$p=1$，$W=Ce^{-x}$。:term[通解]{id="math.ode.general-solution"}是$y=C_1e^x+C_2e^{-2x}$，由$C_1+C_2=1$、$C_1-2C_2=4$得$C_1=2$、$C_2=-1$，所求的解是$y=2e^x-e^{-2x}$。
+**推导**：$y_1''+y_1'-2y_1=e^x+e^x-2e^x=0$，$y_2''+y_2'-2y_2=4e^{-2x}-2e^{-2x}-2e^{-2x}=0$。$W=e^x\cdot(-2e^{-2x})-e^x\cdot e^{-2x}=-3e^{-x}\ne0$，所以$y_1$、$y_2$线性无关，构成基本解组；这也符合:term[阿贝尔公式]{id="math.ode.abel-formula"}，这里$p=1$，$W=Ce^{-x}$。:term[通解]{id="math.ode.general-solution"}是$y=C_1e^x+C_2e^{-2x}$，由$C_1+C_2=1$、${C_1-2C_2=4}$得$C_1=2$、$C_2=-1$，所求的解是$y=2e^x-e^{-2x}$。
 
 ### 例 2　知道一个解，求另一个
 

@@ -105,7 +105,7 @@
     - |
       （1）记$\theta=nx+\omega t$，$u_t=\frac1ne^{\sigma t}(\sigma\sin\theta+\omega\cos\theta)$，$u_x=e^{\sigma t}\cos\theta$，$u_{xx}=-ne^{\sigma t}\sin\theta$。代进方程，比较$\sin\theta$的系数得$\frac\sigma n=-\alpha n+\frac\gamma n$，比较$\cos\theta$的系数得$\frac\omega n=\beta$。所以$\sigma=\gamma-\alpha n^2$，$\omega=\beta n$。
 
-      （2）初值$\frac1n\sin nx$和$0$处处相差不超过$\frac1n$，$n$大时要多小有多小；初值是$0$时，$u=0$是解。$\alpha<0$时$\sigma=\gamma+|\alpha|n^2$，固定$t>0$，（1）的解的最大值是$\frac1ne^{\gamma t}e^{|\alpha|n^2t}>e^{\gamma t}|\alpha|nt$（用$e^x>x$），随$n$趋于无穷。初值的改动再小，也管不住$t$时刻解的改动，所以解不连续地依赖于初值。
+      （2）初值$\frac1n\sin nx$和$0$处处相差不超过$\frac1n$，$n$大时要多小有多小；初值是$0$时，${u=0}$是解。$\alpha<0$时$\sigma=\gamma+|\alpha|n^2$，固定$t>0$，（1）的解的最大值是${\frac1ne^{\gamma t}e^{|\alpha|n^2t}>e^{\gamma t}|\alpha|nt}$（用$e^x>x$），随$n$趋于无穷。初值的改动再小，也管不住$t$时刻解的改动，所以解不连续地依赖于初值。
 
       （3）放大的倍数是$e^{\sigma t}=e^{\gamma t}e^{-\alpha n^2t}$，$\alpha\ge0$时不超过$e^{\gamma t}$，这是对一切$n$都管用的界。方程换成$u_t=\alpha u_{xxxx}$时，初值是$\frac1n\sin nx$的这种解是$\frac1ne^{\alpha n^4t}\sin nx$：$\alpha<0$时放大的倍数$e^{-|\alpha|n^4t}\le1$，有共同的界；$\alpha>0$时$e^{\alpha n^4t}$随$n$趋于无穷，没有共同的界，和（2）一样不连续地依赖于初值。
 

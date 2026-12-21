@@ -13,7 +13,7 @@ status: reviewed
 
 ## 这一节要回答的问题
 
-用$1+x+\frac{x^2}{2!}+\cdots+\frac{x^n}{n!}$近似$e^x$，算$e$要准确到$10^{-6}$，$n$至少取几？带:term[佩亚诺余项]{id="math.calculus.peano-remainder"}（Peano remainder）的:term[泰勒公式]{id="math.calculus.taylor-formula"}（Taylor's formula）只说误差是$o\bigl((x-a)^n\bigr)$，即$x\to a$时比$(x-a)^n$小得多，没说在一个具体的$x$处误差到底有多大。[微分与线性近似](lesson:math.calculus.differentials)第 6 题估计过$\sqrt{1+x}\approx1+\frac x2$的误差，一般的函数怎样估计？
+用$1+x+\frac{x^2}{2!}+\cdots+\frac{x^n}{n!}$近似$e^x$，算$e$要准确到$10^{-6}$，$n$至少取几？带:term[佩亚诺余项]{id="math.calculus.peano-remainder"}（Peano remainder）的:term[泰勒公式]{id="math.calculus.taylor-formula"}（Taylor's formula）只说误差是$o\bigl((x-a)^n\bigr)$，即${x\to a}$时比$(x-a)^n$小得多，没说在一个具体的$x$处误差到底有多大。[微分与线性近似](lesson:math.calculus.differentials)第 6 题估计过$\sqrt{1+x}\approx1+\frac x2$的误差，一般的函数怎样估计？
 
 ## 讲解
 

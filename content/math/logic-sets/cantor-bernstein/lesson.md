@@ -37,7 +37,7 @@ status: reviewed
 ::anchor{id="thm-cantor-bernstein"}
 **康托尔-伯恩斯坦定理（Cantor-Bernstein theorem）**　若有从$A$到$B$的单射，又有从$B$到$A$的单射，则$A$与$B$:term[等势]{id="math.logic-sets.equinumerous"}，即$|A|\le|B|$并且$|B|\le|A|$时，$|A|=|B|$。它也叫施罗德-伯恩斯坦定理（Schröder-Bernstein theorem）。
 
-怎样想到证法：设$f:A\to B$、$g:B\to A$是单射，想把$A$分成两部分，在$C$上用$f$，在$A\setminus C$上把$g$倒着走。$A\setminus g(B)$的元素不是$g$的值，倒不回去，只好归$C$；$x$归了$C$，就占了$f(x)$，$g(f(x))$要是倒着走，也会走到$f(x)$，所以$g(f(x))$也得归$C$。非归$C$不可的才归，别的都倒着走，所以取最小的$C$。
+怎样想到证法：设$f:A\to B$、$g:B\to A$是单射，想把$A$分成两部分，在$C$上用$f$，在${A\setminus C}$上把$g$倒着走。$A\setminus g(B)$的元素不是$g$的值，倒不回去，只好归$C$；$x$归了$C$，就占了$f(x)$，$g(f(x))$要是倒着走，也会走到$f(x)$，所以$g(f(x))$也得归$C$。非归$C$不可的才归，别的都倒着走，所以取最小的$C$。
 
 :::proof
 **证明**：看$A$的满足下面两条的:term[子集]{id="math.logic-sets.subset"}（subset）$X$：(i) $A\setminus g(B)\subseteq X$；(ii) $g(f(X))\subseteq X$。$A$本身就是一个，所以这样的$X$组成的集合$\mathcal S$不空；照[集族的并与交](lesson:math.logic-sets.indexed-families#def-family-union-intersection)拿它自己当:term[指标集]{id="math.logic-sets.index-set"}（index set），取:term[集族的交]{id="math.logic-sets.family-intersection"}（intersection of a family）$C=\bigcap_{X\in\mathcal S}X$。

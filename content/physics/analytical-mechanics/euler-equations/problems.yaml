@@ -96,7 +96,7 @@
     - |
       （1）$\vb{L}\cdot\vb{e}'_3$是$\vb{L}$的第三个体分量$I_3\omega_3$，$\omega_3$和$|\vb{L}|$都不变，所以$\cos\theta=\frac{I_3\omega_3}{|\vb{L}|}$不变，$\dot\theta=0$。
 
-      （2）$\vb{L}=|\vb{L}|\vb{e}_3$，所以$\boldsymbol{\omega}=\frac{|\vb{L}|}{I_1}\vb{e}_3-\frac{I_3-I_1}{I_1}\omega_3\vb{e}'_3$。又$\dot\theta=0$，$\boldsymbol{\omega}=\dot\varphi\vb{e}_3+\dot\psi\vb{e}'_3$。$0<\theta<\pi$时$\vb{e}_3$、$\vb{e}'_3$不共线，系数必须分别相等：$\dot\varphi=\frac{|\vb{L}|}{I_1}$，$\dot\psi=-\frac{I_3-I_1}{I_1}\omega_3=\frac{I_1-I_3}{I_1}\omega_3$。三个变化率都是常数，这正是规则进动。
+      （2）$\vb{L}=|\vb{L}|\vb{e}_3$，所以$\boldsymbol{\omega}=\frac{|\vb{L}|}{I_1}\vb{e}_3-\frac{I_3-I_1}{I_1}\omega_3\vb{e}'_3$。又$\dot\theta=0$，$\boldsymbol{\omega}=\dot\varphi\vb{e}_3+\dot\psi\vb{e}'_3$。${0<\theta<\pi}$时$\vb{e}_3$、$\vb{e}'_3$不共线，系数必须分别相等：$\dot\varphi=\frac{|\vb{L}|}{I_1}$，$\dot\psi=-\frac{I_3-I_1}{I_1}\omega_3=\frac{I_1-I_3}{I_1}\omega_3$。三个变化率都是常数，这正是规则进动。
 
       （3）$\dot\varphi\cos\theta+\dot\psi=\frac{|\vb{L}|}{I_1}\cdot\frac{I_3\omega_3}{|\vb{L}|}+\frac{I_1-I_3}{I_1}\omega_3=\omega_3$，和体分量一致。另外，那一节例 1 说体分量$(\omega'_1,\omega'_2)$以角速度$-\dot\psi$绕$3'$轴转，$-\dot\psi=\frac{I_3-I_1}{I_1}\omega_3=\Omega_b$，正是讲解里的结果。
   reference: |
@@ -107,16 +107,16 @@
   statement: |
     自由刚体$I_1<I_2<I_3$，运动恰好在分界线上：$|\vb{L}|^2=2TI_2$。记$\omega_0=|\vb{L}|/I_2$，于是$2T=I_2\omega_0^2$。（1）证明$\omega_1^2=\frac{I_2(I_3-I_2)}{I_1(I_3-I_1)}(\omega_0^2-\omega_2^2)$，$\omega_3^2=\frac{I_2(I_2-I_1)}{I_3(I_3-I_1)}(\omega_0^2-\omega_2^2)$。
 
-    （2）证明$\omega_1\omega_3>0$时$\dot\omega_2=\mu(\omega_0^2-\omega_2^2)$，$\mu=\sqrt{\frac{(I_2-I_1)(I_3-I_2)}{I_1I_3}}$；再验证$\omega_2=\omega_0\tanh(\mu\omega_0t)$满足这个方程和$\omega_2(0)=0$，这里$\tanh x=\frac{e^x-e^{-x}}{e^x+e^{-x}}$。（3）$t\to\pm\infty$时刚体怎样转？$\mu\omega_0$和讲解里的增长率$\lambda$有什么关系？
+    （2）证明$\omega_1\omega_3>0$时$\dot\omega_2=\mu(\omega_0^2-\omega_2^2)$，$\mu=\sqrt{\frac{(I_2-I_1)(I_3-I_2)}{I_1I_3}}$；再验证${\omega_2=\omega_0\tanh(\mu\omega_0t)}$满足这个方程和$\omega_2(0)=0$，这里$\tanh x=\frac{e^x-e^{-x}}{e^x+e^{-x}}$。（3）$t\to\pm\infty$时刚体怎样转？$\mu\omega_0$和讲解里的增长率$\lambda$有什么关系？
   hints:
     - |
-      （1）分界线上$|L'|^2-2TI_2=I_1(I_1-I_2)\omega_1^2+I_3(I_3-I_2)\omega_3^2=0$，再和能量$I_1\omega_1^2+I_2\omega_2^2+I_3\omega_3^2=I_2\omega_0^2$联立。
+      （1）分界线上$|L'|^2-2TI_2=I_1(I_1-I_2)\omega_1^2+I_3(I_3-I_2)\omega_3^2=0$，再和能量${I_1\omega_1^2+I_2\omega_2^2+I_3\omega_3^2=I_2\omega_0^2}$联立。
     - |
       （2）第二个欧拉方程$I_2\dot\omega_2=(I_3-I_1)\omega_3\omega_1$，$\omega_1\omega_3=\sqrt{\omega_1^2\omega_3^2}$用（1）代入。验证时用$\frac{\dd}{\dd x}\tanh x=1-\tanh^2x$。
     - |
       （1）由分界线条件，$I_3\omega_3^2=\frac{I_1(I_2-I_1)}{I_3-I_2}\omega_1^2$，代进能量：$I_1\omega_1^2\bigl(1+\frac{I_2-I_1}{I_3-I_2}\bigr)=I_2(\omega_0^2-\omega_2^2)$，即$I_1\omega_1^2\frac{I_3-I_1}{I_3-I_2}=I_2(\omega_0^2-\omega_2^2)$，得到$\omega_1^2$的式子；再代回分界线条件得$\omega_3^2$。
 
-      （2）$\omega_1^2\omega_3^2=\frac{I_2^2(I_3-I_2)(I_2-I_1)}{I_1I_3(I_3-I_1)^2}(\omega_0^2-\omega_2^2)^2$，开方得$\omega_1\omega_3=\frac{I_2}{I_3-I_1}\mu(\omega_0^2-\omega_2^2)$，代进$\dot\omega_2=\frac{I_3-I_1}{I_2}\omega_3\omega_1$即得。由$\frac{\dd}{\dd x}\tanh x=1-\tanh^2x$，$\frac{\dd}{\dd t}\omega_0\tanh(\mu\omega_0t)=\mu\omega_0^2\bigl(1-\tanh^2(\mu\omega_0t)\bigr)=\mu(\omega_0^2-\omega_2^2)$，且$\tanh0=0$。$|\omega_2|<\omega_0$时$\omega_1$、$\omega_3$都不为零，它们的符号不会变，所以$\omega_1\omega_3>0$一直成立。
+      （2）$\omega_1^2\omega_3^2=\frac{I_2^2(I_3-I_2)(I_2-I_1)}{I_1I_3(I_3-I_1)^2}(\omega_0^2-\omega_2^2)^2$，开方得$\omega_1\omega_3=\frac{I_2}{I_3-I_1}\mu(\omega_0^2-\omega_2^2)$，代进${\dot\omega_2=\frac{I_3-I_1}{I_2}\omega_3\omega_1}$即得。由$\frac{\dd}{\dd x}\tanh x=1-\tanh^2x$，$\frac{\dd}{\dd t}\omega_0\tanh(\mu\omega_0t)=\mu\omega_0^2\bigl(1-\tanh^2(\mu\omega_0t)\bigr)=\mu(\omega_0^2-\omega_2^2)$，且$\tanh0=0$。$|\omega_2|<\omega_0$时$\omega_1$、$\omega_3$都不为零，它们的符号不会变，所以$\omega_1\omega_3>0$一直成立。
 
       （3）$t\to-\infty$时$\omega_2\to-\omega_0$，$t\to+\infty$时$\omega_2\to\omega_0$，$\omega_1$、$\omega_3\to0$：刚体从绕$-2$轴转变成绕$+2$轴转，相对于守恒的$\vb{L}$整个翻了个面。恰好在分界线上，这次翻转要无穷长的时间；稍微偏离一点，就变成周期性的来回翻转。$\mu\omega_0$正是讲解里以$\Omega=\omega_0$绕$2$轴转动时的增长率$\lambda$，线性化看到的指数增长，就是这次翻转的开头。
   reference: |

@@ -15,7 +15,7 @@
     - |
       $t'=1.25\times(3-0.6\times2)=2.25\,\mathrm s$。
   solution: |
-    $\gamma=1.25$，$t'=\gamma\bigl(t-\frac{vx}{c^2}\bigr)=1.25\times(3-1.2)\,\mathrm s=2.25\,\mathrm s$。顺便$x'=\gamma(x-vt)=1.25\times(2-1.8)=0.25$光秒。
+    $\gamma=1.25$，$t'=\gamma\bigl(t-\frac{vx}{c^2}\bigr)=1.25\times(3-1.2)\,\mathrm s=2.25\,\mathrm s$。顺便${x'=\gamma(x-vt)=1.25\times(2-1.8)=0.25}$光秒。
 
 - id: p2
   tier: easy

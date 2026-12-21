@@ -77,9 +77,9 @@ $\sum x^n$在$|x|<1$时:term[收敛]{id="math.analysis.convergent-series"}，$|x
 :::proof
 **证明**：(1) 设$|x|<r<R$。$\sum a_nr^n$:term[收敛]{id="math.analysis.convergent-series"}，项:term[有界]{id="math.analysis.bounded-sequence"}，设$|a_nr^n|\le K$；记$s=\frac{|x|}{r}<1$，则$|na_nx^{n-1}|=\frac nr|a_nr^n|s^{n-1}\le\frac Kr\,ns^{n-1}$。由比值判别法（ratio test），$\sum ns^{n-1}$收敛，所以$\sum na_nx^{n-1}$绝对收敛，逐项求导得到的级数，收敛半径不小于$R$。
 
-若它的收敛半径大于$R$，取$|x|>R$并且小于它的收敛半径，它在$x$处绝对收敛；而$n\ge1$时$|a_nx^n|\le|x|\,|na_nx^{n-1}|$，于是$\sum a_nx^n$在$x$处也绝对收敛，和$|x|>R$矛盾。所以收敛半径恰好是$R$。逐项积分得到的级数，逐项求导正好回到$\sum a_nx^n$，由刚才的结论，两者收敛半径相同。
+若它的收敛半径大于$R$，取$|x|>R$并且小于它的收敛半径，它在$x$处绝对收敛；而${n\ge1}$时$|a_nx^n|\le|x|\,|na_nx^{n-1}|$，于是$\sum a_nx^n$在$x$处也绝对收敛，和$|x|>R$矛盾。所以收敛半径恰好是$R$。逐项积分得到的级数，逐项求导正好回到$\sum a_nx^n$，由刚才的结论，两者收敛半径相同。
 
-(2) 任取$x_0\in(-R,R)$，再取$r$使$|x_0|<r<R$。在$[-r,r]$上，部分和$S_N(x)=\sum_{n=0}^Na_nx^n$是多项式，导函数连续；由 (1) 和定理 2，导函数$\sum_{n=1}^Nna_nx^{n-1}$在$[-r,r]$上一致收敛，$S_N(-r)$也收敛。由[一致收敛与极限交换](lesson:math.analysis.uniform-limit-theorems)的定理 3，$S$在$[-r,r]$上可导，导数是$\sum na_nx^{n-1}$，在$x_0$处当然也是。
+(2) 任取$x_0\in(-R,R)$，再取$r$使$|x_0|<r<R$。在$[-r,r]$上，部分和${S_N(x)=\sum_{n=0}^Na_nx^n}$是多项式，导函数连续；由 (1) 和定理 2，导函数$\sum_{n=1}^Nna_nx^{n-1}$在$[-r,r]$上一致收敛，$S_N(-r)$也收敛。由[一致收敛与极限交换](lesson:math.analysis.uniform-limit-theorems)的定理 3，$S$在$[-r,r]$上可导，导数是$\sum na_nx^{n-1}$，在$x_0$处当然也是。
 
 (3) 在以$0$和$x$为端点的闭区间上，部分和一致收敛于$S$（定理 2）。由[一致收敛与极限交换](lesson:math.analysis.uniform-limit-theorems)的定理 2，积分和极限可以交换：$\int_0^xS=\lim_{N\to\infty}\sum_{n=0}^N\int_0^xa_nt^n\dd t=\sum_{n=0}^\infty\frac{a_n}{n+1}x^{n+1}$。
 :::

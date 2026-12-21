@@ -87,7 +87,7 @@
 - id: p5
   tier: hard
   statement: |
-    （1）用标准位形下场的变换，证明$\vb E\cdot\vb B$在所有惯性系里相同。（2）由$E^2-c^2B^2$和$\vb E\cdot\vb B$两个不变量说明：如果在某个惯性系里$\vb E\perp\vb B$且$E<cB$，那么存在一个只有磁场的惯性系；如果$\vb E\cdot\vb B\ne0$，就不存在只有电场或只有磁场的惯性系。
+    （1）用标准位形下场的变换，证明${\vb E\cdot\vb B}$在所有惯性系里相同。（2）由$E^2-c^2B^2$和${\vb E\cdot\vb B}$两个不变量说明：如果在某个惯性系里$\vb E\perp\vb B$且$E<cB$，那么存在一个只有磁场的惯性系；如果$\vb E\cdot\vb B\ne0$，就不存在只有电场或只有磁场的惯性系。
   hints:
     - |
       $\vb E'\cdot\vb B'=E'_xB'_x+E'_yB'_y+E'_zB'_z$，代入变换式展开。

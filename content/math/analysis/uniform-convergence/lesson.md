@@ -104,7 +104,7 @@ $x^k$在$[0,1)$上的极限函数是$0$，横线$y=\varepsilon$是以它为中�
 
 **为什么想到这么做**：用定理 1，求出:term[上确界距离]{id="math.analysis.uniform-distance"}$\|f_n-0\|_\infty=\sup_{x\in\R}\frac{|x|}{1+nx^2}$。分母里$1$和$nx^2$加在一起，用均值不等式$1+nx^2\ge2\sqrt n\,|x|$，正好和分子约掉$|x|$。
 
-**推导**：$x\ne0$时，$1+nx^2\ge2\sqrt n\,|x|$，所以$|f_n(x)|\le\frac{|x|}{2\sqrt n\,|x|}=\frac{1}{2\sqrt n}$；$x=0$时$f_n(0)=0$。$x=\frac{1}{\sqrt n}$时等号成立，所以$\|f_n\|_\infty=\frac{1}{2\sqrt n}\to0$。由定理 1，$f_n$在$\R$上一致收敛于$0$。
+**推导**：$x\ne0$时，$1+nx^2\ge2\sqrt n\,|x|$，所以$|f_n(x)|\le\frac{|x|}{2\sqrt n\,|x|}=\frac{1}{2\sqrt n}$；$x=0$时$f_n(0)=0$。${x=\frac{1}{\sqrt n}}$时等号成立，所以$\|f_n\|_\infty=\frac{1}{2\sqrt n}\to0$。由定理 1，$f_n$在$\R$上一致收敛于$0$。
 
 ### 例 2　$\frac{nx}{1+n^2x^2}$逐点收敛而不一致收敛
 

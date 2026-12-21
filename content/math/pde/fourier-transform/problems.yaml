@@ -98,7 +98,7 @@
     - |
       （1）设极限是$A\ne0$，那么$x$足够大时$|f(x)|>\frac{|A|}2$，和$f$绝对可积矛盾。（2）对$f'$再用一次定理 2；对绝对可积的$g$，$|\hat g(\xi)|\le\int_{-\infty}^{+\infty}|g(x)|\dd x$（第 6 题（1））。
     - |
-      （1）$f'$绝对可积，$\int_0^{+\infty}f'(x)\dd x$绝对收敛，从而收敛，所以$f(R)=f(0)+\int_0^Rf'(x)\dd x$在$R\to+\infty$时有极限$A$。若$A\ne0$，有$X$使$x>X$时$|f(x)|>\frac{|A|}2$，于是$\int_X^R|f|\dd x>\frac{|A|}2(R-X)\to+\infty$，和$f$绝对可积矛盾，所以$A=0$；$f(-R)\to0$同理。讲解里分部积分的边界项的模不超过$|f(R)|+|f(-R)|$，趋于$0$，定理 2 得证。
+      （1）$f'$绝对可积，$\int_0^{+\infty}f'(x)\dd x$绝对收敛，从而收敛，所以${f(R)=f(0)+\int_0^Rf'(x)\dd x}$在$R\to+\infty$时有极限$A$。若$A\ne0$，有$X$使$x>X$时$|f(x)|>\frac{|A|}2$，于是$\int_X^R|f|\dd x>\frac{|A|}2(R-X)\to+\infty$，和$f$绝对可积矛盾，所以$A=0$；$f(-R)\to0$同理。讲解里分部积分的边界项的模不超过$|f(R)|+|f(-R)|$，趋于$0$，定理 2 得证。
 
       （2）$f'$满足定理 2 对$f$的要求，所以$\widehat{f''}=i\xi\widehat{f'}=(i\xi)^2\hat f=-\xi^2\hat f$。由第 6 题（1），$|\widehat{f''}(\xi)|\le\int_{-\infty}^{+\infty}|f''(x)|\dd x$，即得。
 

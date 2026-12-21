@@ -96,7 +96,16 @@
     - |
       （1）$\dot x_j=\frac{p_j-qA_j}{m}$；$\dot p_j=-\partial_jH=\frac qm\sum_k(p_k-qA_k)\partial_jA_k-q\partial_j\varphi=q\sum_kv_k\partial_jA_k-q\partial_j\varphi$。
 
-      （2）第一组就是$\dot{\vb{r}}=\vb{v}$。由$m\dot x_j=p_j-qA_j$求导：$m\ddot x_j=\dot p_j-q\partial_tA_j-q\sum_kv_k\partial_kA_j=q(-\partial_j\varphi-\partial_tA_j)+q\sum_kv_k(\partial_jA_k-\partial_kA_j)=qE_j+q(\vb{v}\times\vb{B})_j$，和讲解里由拉格朗日方程得到的一样。
+      （2）第一组就是$\dot{\vb{r}}=\vb{v}$。由$m\dot x_j=p_j-qA_j$求导：
+
+      $$
+      \begin{aligned}
+      m\ddot x_j&=\dot p_j-q\partial_tA_j-q\sum_kv_k\partial_kA_j\\
+      &=q(-\partial_j\varphi-\partial_tA_j)+q\sum_kv_k(\partial_jA_k-\partial_kA_j)=qE_j+q(\vb{v}\times\vb{B})_j,
+      \end{aligned}
+      $$
+
+      和讲解里由拉格朗日方程得到的一样。
   reference: |
     （1）$\dot x_j=(p_j-qA_j)/m$，$\dot p_j=q\sum_kv_k\partial_jA_k-q\partial_j\varphi$。（2）$m\ddot x_j=\dot p_j-q(\partial_tA_j+\sum_kv_k\partial_kA_j)=qE_j+q\sum_kv_k(\partial_jA_k-\partial_kA_j)=q(\vb{E}+\vb{v}\times\vb{B})_j$。
 
@@ -126,7 +135,7 @@
     - |
       （2）量子力学里动量算符对应的是正则动量$\vb{p}$，不是$m\dot{\vb{r}}$；绕螺线管两侧走的两束电子，相位会差多少？
     - |
-      （1）管外$\vb{E}=\vb{B}=0$，粒子不受力，轨道和没有螺线管时一样；但正则动量$\vb{p}=m\dot{\vb{r}}+q\vb{A}$和机械动量差$q\vb{A}$，而这个差可以用规范变换在局部去掉，绕螺线管一圈的$\oint\vb{A}\cdot\dd\vb{l}$却去不掉，它等于管内的磁通量。经典力学里这件事没有可观测的后果。
+      （1）管外$\vb{E}=\vb{B}=0$，粒子不受力，轨道和没有螺线管时一样；但正则动量${\vb{p}=m\dot{\vb{r}}+q\vb{A}}$和机械动量差$q\vb{A}$，而这个差可以用规范变换在局部去掉，绕螺线管一圈的$\oint\vb{A}\cdot\dd\vb{l}$却去不掉，它等于管内的磁通量。经典力学里这件事没有可观测的后果。
 
       （2）量子力学里用的是$H=\frac{|\vb{p}-q\vb{A}|^2}{2m}+q\varphi$，波函数（wave function）的相位里出现$\frac q\hbar\int\vb{A}\cdot\dd\vb{l}$。从螺线管两侧绕过的两束电子，相位差是$\frac q\hbar\oint\vb{A}\cdot\dd\vb{l}=\frac{q\Phi}{\hbar}$，干涉条纹（interference fringes）会随管内的磁通量$\Phi$移动，尽管电子走过的地方$\vb{B}=0$：这就是阿哈罗诺夫-玻姆效应（Aharonov–Bohm effect），1959 年预言，后来被实验证实。所以量子力学里，规范不变（gauge-invariant）的$\oint\vb{A}\cdot\dd\vb{l}$有可观测的后果，只知道各处的$\vb{B}$还不够。
   reference: |
