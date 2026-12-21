@@ -36,7 +36,7 @@ status: reviewed
 ::anchor{id="thm-traveling-wave"}
 定理：对任何二阶可导的函数$f$、$g$，$y=f(x-vt)$和$y=g(x+vt)$都满足:term[波动方程]{id="physics.oscillations-waves.wave-equation"}：前者的形状以:term[波速]{id="physics.oscillations-waves.wave-speed"}$v$沿$x$轴正方向平移，后者沿负方向平移。
 
-证明思路：由链式法则（chain rule），$\frac{\partial}{\partial t}f(x-vt)=-vf'(x-vt)$，再求一次得$v^2f''(x-vt)$，而对$x$求两次是$f''(x-vt)$，所以$y_{tt}=v^2y_{xx}$；$g(x+vt)$同理。$t$时刻$y=f(x-vt)$在$x_0+vt$处的值等于$0$时刻在$x_0$处的值$f(x_0)$：整个形状向右挪了$vt$。
+证明思路：由链式法则（chain rule），$\frac{\partial}{\partial t}f(x-vt)=-vf'(x-vt)$，再求一次得$v^2f''(x-vt)$，而对$x$求两次是$f''(x-vt)$，所以$y_{tt}=v^2y_{xx}$；$g(x+vt)$同理。$t$时刻${y=f(x-vt)}$在$x_0+vt$处的值等于$0$时刻在$x_0$处的值$f(x_0)$：整个形状向右挪了$vt$。
 
 ::anchor{id="def-traveling-wave"}
 形状不变、以一定的速度沿弦平移的波，例如$f(x-vt)$或$g(x+vt)$，叫作:term[行波]{id="physics.oscillations-waves.traveling-wave"}（traveling wave）。

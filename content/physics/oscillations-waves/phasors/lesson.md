@@ -45,7 +45,16 @@ status: reviewed
 ::anchor{id="thm-phasor-sum"}
 定理：同频率的两个:term[简谐运动]{id="physics.oscillations-waves.simple-harmonic-motion"}$x_1=A_1\cos(\omega t+\varphi_1)$、$x_2=A_2\cos(\omega t+\varphi_2)$之和仍是同频率的简谐运动（或恒为零），复振幅$\tilde x=A_1e^{i\varphi_1}+A_2e^{i\varphi_2}$，:term[振幅]{id="physics.oscillations-waves.amplitude"}$A=|\tilde x|$满足$A^2=A_1^2+A_2^2+2A_1A_2\cos(\varphi_2-\varphi_1)$。
 
-证明思路：由上一个定理，$x_1+x_2=\Re\bigl((\tilde x_1+\tilde x_2)e^{i\omega t}\bigr)$。$A^2=\tilde x\tilde x^*=\bigl(A_1e^{i\varphi_1}+A_2e^{i\varphi_2}\bigr)\bigl(A_1e^{-i\varphi_1}+A_2e^{-i\varphi_2}\bigr)=A_1^2+A_2^2+A_1A_2\bigl(e^{i(\varphi_2-\varphi_1)}+e^{-i(\varphi_2-\varphi_1)}\bigr)$，括号里是$2\cos(\varphi_2-\varphi_1)$。在图上，这就是两个旋转矢量首尾相接组成的三角形的余弦定理。
+证明思路：由上一个定理，$x_1+x_2=\Re\bigl((\tilde x_1+\tilde x_2)e^{i\omega t}\bigr)$。
+
+$$
+\begin{aligned}
+A^2=\tilde x\tilde x^*&=\bigl(A_1e^{i\varphi_1}+A_2e^{i\varphi_2}\bigr)\bigl(A_1e^{-i\varphi_1}+A_2e^{-i\varphi_2}\bigr)\\
+&=A_1^2+A_2^2+A_1A_2\bigl(e^{i(\varphi_2-\varphi_1)}+e^{-i(\varphi_2-\varphi_1)}\bigr),
+\end{aligned}
+$$
+
+括号里是$2\cos(\varphi_2-\varphi_1)$。在图上，这就是两个旋转矢量首尾相接组成的三角形的余弦定理。
 
 两个振动同相（$\varphi_2-\varphi_1=0$）时$A=A_1+A_2$最大；反相（相差$\pi$）时$A=|A_1-A_2|$最小，两个振幅相等时完全抵消。
 

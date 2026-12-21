@@ -169,7 +169,7 @@
 
       （2）$\xi=0$和弦的固定端$y=0$一样；$\xi_x=0$和弦末端那个能沿光滑竖杆自由滑动的轻环（$y_x=0$）一样。
 
-      （3）$\xi$满足和弦一样的波动方程，两端的条件也一一对应。封闭端放在$x=0$，驻波$\xi=B\sin kx\cos(\omega t+\varphi)$（$\omega=vk$）满足那里的条件；开口端$x=\ell$处$\xi_x=Bk\cos k\ell\cos(\omega t+\varphi)$要始终为零，所以$\cos k\ell=0$，$k\ell=\bigl(n-\frac12\bigr)\pi$，$f=\frac{vk}{2\pi}=\frac{(2n-1)v}{4\ell}$，$n=1,2,3,\dots$。封闭端是位移的波节（node），开口端是波腹（antinode），管长是$\frac\lambda4$的奇数倍；固有频率只有基频（fundamental frequency）$\frac v{4\ell}$的奇数倍，和[驻波](lesson:physics.oscillations-waves.standing-waves)第 5 题里一端固定、一端系轻环的弦一样。
+      （3）$\xi$满足和弦一样的波动方程，两端的条件也一一对应。封闭端放在$x=0$，驻波$\xi=B\sin kx\cos(\omega t+\varphi)$（$\omega=vk$）满足那里的条件；开口端$x=\ell$处${\xi_x=Bk\cos k\ell\cos(\omega t+\varphi)}$要始终为零，所以$\cos k\ell=0$，$k\ell=\bigl(n-\frac12\bigr)\pi$，$f=\frac{vk}{2\pi}=\frac{(2n-1)v}{4\ell}$，$n=1,2,3,\dots$。封闭端是位移的波节（node），开口端是波腹（antinode），管长是$\frac\lambda4$的奇数倍；固有频率只有基频（fundamental frequency）$\frac v{4\ell}$的奇数倍，和[驻波](lesson:physics.oscillations-waves.standing-waves)第 5 题里一端固定、一端系轻环的弦一样。
   reference: |
     （1）封闭端：那一层贴着管底不能动，$\xi=0$。开口端：和外面的大气连通，压强近似保持$p_0$，由$p-p_0=-K\xi_x$得$\xi_x=0$（管口修正不计）。
 
@@ -180,7 +180,7 @@
 - id: p8
   tier: thinking
   statement: |
-    （1）仿照弦的阻抗（impedance，见[波的反射与透射](lesson:physics.oscillations-waves.reflection-transmission#def-impedance)），说明向右传播的声波$\xi=f(x-vt)$里$p-p_0=Z\xi_t$，$Z=\rho_0v=\sqrt{K\rho_0}$；$Z$叫作声阻抗（acoustic impedance）。
+    （1）仿照弦的阻抗（impedance，见[波的反射与透射](lesson:physics.oscillations-waves.reflection-transmission#def-impedance)），说明向右传播的声波${\xi=f(x-vt)}$里$p-p_0=Z\xi_t$，$Z=\rho_0v=\sqrt{K\rho_0}$；$Z$叫作声阻抗（acoustic impedance）。
 
     （2）$20\,^\circ\mathrm C$的空气取$\rho_0=1.20\,\mathrm{kg/m^3}$、$v=343\,\mathrm{m/s}$，水取$K=2.2\times10^9\,\mathrm{Pa}$、$\rho_0=998\,\mathrm{kg/m^3}$，估算两者的声阻抗。声波垂直射到水面上时，界面两侧的位移连续，压强也连续；压强的变化$-K\xi_x$对应弦的横向力，$K$对应张力，所以界面像张力不同的两根弦用轻环相接的地方。[波的反射与透射](lesson:physics.oscillations-waves.reflection-transmission)第 6 题说明这时反射、透射仍只由阻抗决定，照[波的能量与能流](lesson:physics.oscillations-waves.wave-energy#thm-junction-energy)里的推导，透过去的能量占入射的比例仍是$\frac{4Z_1Z_2}{(Z_1+Z_2)^2}$，$Z_1$、$Z_2$是入射一侧和另一侧的声阻抗。为什么在水下几乎听不见岸上的人说话？
 

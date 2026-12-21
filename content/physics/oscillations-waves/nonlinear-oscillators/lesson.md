@@ -27,9 +27,9 @@ status: reviewed
 ::anchor{id="thm-period-energy"}
 定理：质点在势能$U(x)$中运动，机械能（mechanical energy）为$E$，在$x_1<x_2$之间来回，$U(x_1)=U(x_2)=E$，$U'(x_1)$、$U'(x_2)$都不为零，两点之间$U<E$；它的周期是$T(E)=\sqrt{2m}\int_{x_1}^{x_2}\frac{\dd x}{\sqrt{E-U(x)}}$。
 
-证明思路：由机械能守恒（conservation of mechanical energy），$\frac12m\dot x^2+U(x)=E$，从$x_1$走到$x_2$时$\dot x=\sqrt{\frac2m\bigl(E-U(x)\bigr)}$，用时$\int_{x_1}^{x_2}\frac{\dd x}{\dot x}$，回来的半程用时相同。端点处$E-U$和$\lvert x-x_i\rvert$同阶，被积函数和$\lvert x-x_i\rvert^{-1/2}$同阶，和[单摆与复摆](lesson:physics.oscillations-waves.pendulums#thm-large-amplitude)里的道理一样，这个反常积分（improper integral）收敛。
+证明思路：由机械能守恒（conservation of mechanical energy），$\frac12m\dot x^2+U(x)=E$，从$x_1$走到$x_2$时$\dot x=\sqrt{\frac2m\bigl(E-U(x)\bigr)}$，用时$\int_{x_1}^{x_2}\frac{\dd x}{\dot x}$，回来的半程用时相同。端点处$E-U$和${\lvert x-x_i\rvert}$同阶，被积函数和$\lvert x-x_i\rvert^{-1/2}$同阶，和[单摆与复摆](lesson:physics.oscillations-waves.pendulums#thm-large-amplitude)里的道理一样，这个反常积分（improper integral）收敛。
 
-周期和振幅的关系，就藏在$U$的形状里。例如$U=c\lvert x\rvert^n$，振幅为$A$时$E=cA^n$，换元$x=Au$（两端无界，先在去掉两端一小段的闭区间上换元，再取极限）得$T=\sqrt{\frac{2m}c}\,A^{1-n/2}\int_{-1}^1\frac{\dd u}{\sqrt{1-\lvert u\rvert^n}}$，周期和$A^{1-n/2}$成正比：$n=2$时和振幅无关，$n=4$时和振幅成反比，和简谐运动那一节第 7 题一致。
+周期和振幅的关系，就藏在$U$的形状里。例如$U=c\lvert x\rvert^n$，振幅为$A$时$E=cA^n$，换元${x=Au}$（两端无界，先在去掉两端一小段的闭区间上换元，再取极限）得$T=\sqrt{\frac{2m}c}\,A^{1-n/2}\int_{-1}^1\frac{\dd u}{\sqrt{1-\lvert u\rvert^n}}$，周期和$A^{1-n/2}$成正比：$n=2$时和振幅无关，$n=4$时和振幅成反比，和简谐运动那一节第 7 题一致。
 
 ### 大振幅单摆
 
@@ -80,7 +80,7 @@ functions:
 
 **为什么想到这么做**：直接用定理，$q=\sin45^\circ=\frac1{\sqrt2}$，要算的是$K\bigl(\frac1{\sqrt2}\bigr)$，被积函数$\frac1{\sqrt{1-\frac12\sin^2u}}$在$\bigl[0,\frac\pi2\bigr]$上光滑，数值积分即可。
 
-**推导**：数值积分得$K\bigl(\frac1{\sqrt2}\bigr)\approx1.8541$，$\frac T{T_0}=\frac2\pi K\approx1.180$；展开到$\theta_0^2$只给出$1.154$。$l=g$时$T=4K\approx7.416$，正是[非线性系统与线性化](lesson:math.ode.nonlinear-systems)第 8 题数值算出的那个数；$l=1.00\,\mathrm m$、$g=9.80\,\mathrm{m/s^2}$时$T\approx2.369\,\mathrm s$，和[单摆与复摆](lesson:physics.oscillations-waves.pendulums)例 2 一致。
+**推导**：数值积分得$K\bigl(\frac1{\sqrt2}\bigr)\approx1.8541$，$\frac T{T_0}=\frac2\pi K\approx1.180$；展开到$\theta_0^2$只给出$1.154$。$l=g$时$T=4K\approx7.416$，正是[非线性系统与线性化](lesson:math.ode.nonlinear-systems)第 8 题数值算出的那个数；$l=1.00\,\mathrm m$、${g=9.80\,\mathrm{m/s^2}}$时$T\approx2.369\,\mathrm s$，和[单摆与复摆](lesson:physics.oscillations-waves.pendulums)例 2 一致。
 
 ### 例 2　把单摆当作软弹簧
 

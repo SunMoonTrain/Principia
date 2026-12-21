@@ -43,7 +43,7 @@ status: reviewed
 ::anchor{id="thm-spherical-wave"}
 定理：对任何二阶可导的函数$f$，$\psi=\frac{f(r-vt)}r$（$r>0$，$r$是到原点的距离）满足三维的:term[波动方程]{id="physics.oscillations-waves.wave-equation"}；它是从原点向外传播的:term[球面波]{id="physics.oscillations-waves.spherical-wave"}，形状不变，:term[振幅]{id="physics.oscillations-waves.amplitude"}（amplitude）和$r$成反比。
 
-证明思路：$\psi$只和$r$有关时，$\nabla\psi=\psi'\frac{\vb r}r$（撇号表示对$r$求导），再用散度的乘积法则（product rule）和$\nabla\cdot\vb r=3$，得$\nabla^2\psi=\psi''+\frac2r\psi'$（同[向量微分恒等式与拉普拉斯算子](lesson:math.vector-calculus.vector-identities)第 8 题），它等于$\frac1r\frac{\partial^2(r\psi)}{\partial r^2}$。于是方程化成$\frac{\partial^2(r\psi)}{\partial t^2}=v^2\frac{\partial^2(r\psi)}{\partial r^2}$：$r\psi$满足一维的波动方程，由[弦的波动方程](lesson:physics.oscillations-waves.wave-equation#thm-traveling-wave)，$r\psi=f(r-vt)$是它的解。
+证明思路：$\psi$只和$r$有关时，$\nabla\psi=\psi'\frac{\vb r}r$（撇号表示对$r$求导），再用散度的乘积法则（product rule）和$\nabla\cdot\vb r=3$，得$\nabla^2\psi=\psi''+\frac2r\psi'$（同[向量微分恒等式与拉普拉斯算子](lesson:math.vector-calculus.vector-identities)第 8 题），它等于$\frac1r\frac{\partial^2(r\psi)}{\partial r^2}$。于是方程化成$\frac{\partial^2(r\psi)}{\partial t^2}=v^2\frac{\partial^2(r\psi)}{\partial r^2}$：$r\psi$满足一维的波动方程，由[弦的波动方程](lesson:physics.oscillations-waves.wave-equation#thm-traveling-wave)，${r\psi=f(r-vt)}$是它的解。
 
 振幅为什么偏偏按$\frac1r$衰减，从能量看最清楚。线性的波整体放大$c$倍仍是解，各处的位移、速度、形变都变为$c$倍；单位时间穿过单位面积的能量，即:term[能流]{id="physics.oscillations-waves.energy-flux"}（energy flux），是那里的作用力做功的功率（power），力和形变成正比，速度也变为$c$倍，所以能流和振幅的平方成正比。点波源每秒发出的能量一定，穿过半径为$r$的球面的总功率处处相同，球面积是$4\pi r^2$，能流就和$\frac1{r^2}$成正比，振幅和$\frac1r$成正比，和上面的定理一致。
 

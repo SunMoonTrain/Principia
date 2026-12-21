@@ -62,7 +62,7 @@
     - |
       $\omega_{\mathrm d}=\sqrt{100-0.01}\approx10.0\,\mathrm{rad/s}$，$t\approx6.28\,\mathrm s$，振幅之比$e^{-0.10\times6.28}\approx0.534$。
   solution: |
-    $\gamma=\frac{0.020}{0.10}=0.20\,\mathrm{s^{-1}}$，远小于$2\omega_0=20\,\mathrm{s^{-1}}$，是欠阻尼，$\omega_{\mathrm d}=\sqrt{100-0.01}\approx9.9995\,\mathrm{rad/s}$。来回 10 次用时$\frac{20\pi}{\omega_{\mathrm d}}\approx6.28\,\mathrm s$，振幅变为$e^{-\frac\gamma2t}=e^{-0.628}\approx0.534$倍。每来回一次，振幅都乘同一个因子$e^{-\pi\gamma/\omega_{\mathrm d}}\approx0.939$。
+    $\gamma=\frac{0.020}{0.10}=0.20\,\mathrm{s^{-1}}$，远小于$2\omega_0=20\,\mathrm{s^{-1}}$，是欠阻尼，$\omega_{\mathrm d}=\sqrt{100-0.01}\approx9.9995\,\mathrm{rad/s}$。来回 10 次用时$\frac{20\pi}{\omega_{\mathrm d}}\approx6.28\,\mathrm s$，振幅变为${e^{-\frac\gamma2t}=e^{-0.628}\approx0.534}$倍。每来回一次，振幅都乘同一个因子$e^{-\pi\gamma/\omega_{\mathrm d}}\approx0.939$。
 
 - id: p4
   tier: medium

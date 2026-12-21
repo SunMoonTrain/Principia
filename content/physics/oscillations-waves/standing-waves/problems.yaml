@@ -44,7 +44,7 @@
     - |
       A 错，驻波不平移；B 对；C 对，$\lambda_1=2\ell$。D 错，波节两侧反相；E 对，$v$变为 2 倍，$f_1$也变为 2 倍。
   solution: |
-    选 B、C、E。A 错：驻波的波形在原地伸缩，不平移；B 对：$\cos kx=0$的相邻两点相距$\frac\lambda2$；C 对：$\lambda_1=2\ell$。D 错：相邻波节之间同相，波节两侧反相；E 对：$f_1=\frac1{2\ell}\sqrt{T/\mu}$和$\sqrt T$成正比。
+    选 B、C、E。A 错：驻波的波形在原地伸缩，不平移；B 对：$\cos kx=0$的相邻两点相距$\frac\lambda2$；C 对：$\lambda_1=2\ell$。D 错：相邻波节之间同相，波节两侧反相；E 对：${f_1=\frac1{2\ell}\sqrt{T/\mu}}$和$\sqrt T$成正比。
 
 - id: p3
   tier: medium
