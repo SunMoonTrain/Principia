@@ -1213,3 +1213,30 @@ glossary:
       平衡态的系统里，一个量在平均值附近不停的起伏。大小用标准差来量，标准差除以平均值的大小叫相对涨落。
     definedIn: physics.thermal-physics.fluctuations
     anchor: def-fluctuation
+  - id: physics.thermal-physics.thermal-wavelength
+    zh: |
+      热波长
+    en: |
+      thermal wavelength
+    brief: |
+      质量为$m$的粒子在温度$T$时的${\lambda_{\mathrm{th}}=\frac h{\sqrt{2\pi m\kB T}}}$，$h$是普朗克常量。它和热运动的德布罗意波长差不多大。
+    definedIn: physics.thermal-physics.ideal-gas-partition-function
+    anchor: def-thermal-wavelength
+  - id: physics.thermal-physics.sackur-tetrode-equation
+    zh: |
+      萨克尔-泰特罗德公式
+    en: |
+      Sackur–Tetrode equation
+    brief: |
+      稀薄的单原子理想气体，不计原子的内部状态时，熵${S\approx N\kB\Bigl[\ln\frac V{N\lambda_{\mathrm{th}}^3}+\frac52\Bigr]}$，$\lambda_{\mathrm{th}}$是热波长。
+    definedIn: physics.thermal-physics.ideal-gas-partition-function
+    anchor: thm-sackur-tetrode
+  - id: physics.thermal-physics.gibbs-paradox
+    zh: |
+      吉布斯佯谬
+    en: |
+      Gibbs paradox
+    brief: |
+      同温同压的两瓶理想气体合并，不同种多出混合熵，再像也一样；同种不增加。给粒子编号，又认定每瓶是哪几号，却得不出后一半。
+    definedIn: physics.thermal-physics.ideal-gas-partition-function
+    anchor: def-gibbs-paradox

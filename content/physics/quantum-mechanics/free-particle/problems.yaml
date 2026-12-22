@@ -1,0 +1,438 @@
+- id: p1
+  tier: easy
+  statement: |
+    一个自由电子，开始时是高斯波包，位置的标准差是$0.100\,\mathrm{nm}$，和原子差不多大。过多少飞秒，标准差变成开始时的两倍？$1\,\mathrm{fs}=10^{-15}\,\mathrm s$，保留三位有效数字。
+
+    取${\hbar=1.0546\times10^{-34}\,\mathrm{J\cdot s}}$，${m_{\mathrm e}=9.109\times10^{-31}\,\mathrm{kg}}$。
+  answer:
+    type: number
+    value: 2*9.109e-31*(0.100e-9)^2*sqrt(3)/1.0546e-34/1e-15
+    unit: |
+      $\mathrm{fs}$
+  tolerance: { rel: 5.0e-3 }
+  hints:
+    - |
+      先求展宽时间$t_{\mathrm s}$，再看标准差到两倍时，经过的时间是$t_{\mathrm s}$的几倍。
+    - |
+      由${\sqrt{1+(t/t_{\mathrm s})^2}=2}$，得${t=\sqrt3\,t_{\mathrm s}}$，其中${t_{\mathrm s}=\frac{2m_{\mathrm e}\sigma_0^2}\hbar}$。
+    - |
+      展宽时间是
+
+      $$
+      t_{\mathrm s}=\frac{2\times9.109\times10^{-31}\times(1.00\times10^{-10})^2}{1.0546\times10^{-34}}\,\mathrm s\approx1.727\times10^{-16}\,\mathrm s .
+      $$
+
+      ${t=\sqrt3\,t_{\mathrm s}\approx2.99\times10^{-16}\,\mathrm s}$。填 0.299。
+  solution: |
+    ${\sigma(t)=2\sigma_0}$，就是${1+(t/t_{\mathrm s})^2=4}$，所以${t=\sqrt3\,t_{\mathrm s}}$。
+
+    代入数字，${t_{\mathrm s}\approx0.1727\,\mathrm{fs}}$，${t\approx0.299\,\mathrm{fs}}$。
+
+    连一飞秒都不到。原子里的电子没有这样散开，是因为有原子核吸引它，它不是自由粒子。
+
+- id: p2
+  tier: easy
+  statement: |
+    下面的粒子都不受力，能到整条直线。哪些说法正确？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        质量相同、开始时宽度也相同的两个高斯波包，一个平均不动，一个飞得很快。它们在任何时刻都一样宽
+      - |
+        平面波前面的常数取得足够小，就能把它归一化
+      - |
+        高斯波包展宽的时候，$\sigma_x\sigma_p$一直等于$\frac\hbar2$
+      - |
+        波数是$k$和$-k$的两列平面波叠加，$|\Psi|^2$不随时间变
+      - |
+        两个高斯波包开始时一样宽，质量一个是另一个的两倍。时间足够长以后，重的那个约有轻的两倍宽
+    value: [1, 4]
+  hints:
+    - |
+      A、E 看$\sigma(t)$的式子里有哪些量。B 看总积分。C 分别看两个标准差怎样变。D 看这两列波的能量。
+    - |
+      B：$|A|^2$在整条直线上的积分是多少？C：$\sigma_p$不变，$\sigma_x$呢？
+
+      D：两列的能量都是$\frac{\hbar^2k^2}{2m}$。E：时间很长时，${\sigma(t)\approx\frac{\hbar t}{2m\sigma_0}}$。
+    - |
+      A 对：$\sigma(t)$里没有$k_0$。B 错：常数只要不是 0，总积分就是无穷大。
+
+      C 错：$\sigma_p$不变，$\sigma_x$变大，乘积也变大。D 对：能量相同，叠加以后仍是定态。E 错：宽度和质量成反比，重的约是轻的一半。所以选 A、D。
+  solution: |
+    选 A、D。
+
+    A 对：$\sigma(t)$只由开始时的宽度、质量和时间决定，和中心的波数$k_0$无关。飞得快慢，只影响中心在哪里。
+
+    B 错：${|\psi|^2=|A|^2}$处处一样大。$A$不为 0，不管多小，在整条直线上积分都是无穷大。${A=0}$时积分是 0，也不是 1。
+
+    C 错：开始时乘积正好是$\frac\hbar2$。后来$\sigma_p$不变，$\sigma_x$变大，乘积就大于$\frac\hbar2$。这时$|\Psi|^2$还是钟形，$\Psi$却不再是讲解里定义的那种高斯波包，各处波纹的疏密不同了。
+
+    D 对：两列波的能量都是$\frac{\hbar^2k^2}{2m}$，时间因子相同，可以提出来。$|\Psi|^2$沿$x$有起伏，但不随时间变。
+
+    E 错：时间很长时${\sigma(t)\approx\frac{\hbar t}{2m\sigma_0}}$，和$m$成反比。重的那个约是轻的一半宽。
+
+- id: p3
+  tier: medium
+  statement: |
+    有一种办法，靠粒子飞过一段路用的时间来定它的能量，叫作飞行时间法（time of flight）。粒子到达时散开得越长，时间就越定不准。设电子枪每次只放出一个电子，平均动能是$100\,\mathrm{eV}$。
+
+    它刚离开枪口时，沿飞行方向是高斯波包，标准差$5.0\,\mathrm{nm}$。以后不受力，飞过$1.0\,\mathrm{cm}$，这个方向上的标准差是多少微米？保留三位有效数字。
+
+    取${\hbar=1.0546\times10^{-34}\,\mathrm{J\cdot s}}$，${m_{\mathrm e}=9.109\times10^{-31}\,\mathrm{kg}}$，${1\,\mathrm{eV}=1.602\times10^{-19}\,\mathrm J}$，不计相对论效应。
+  answer:
+    type: number
+    value: 1.0546e-34*0.010/(2*9.109e-31*5.0e-9)/sqrt(2*100*1.602e-19/9.109e-31)/1e-6
+    unit: |
+      $\mu\mathrm m$
+  tolerance: { rel: 5.0e-3 }
+  hints:
+    - |
+      先由动能求飞行的时间，再求这段时间里，快的成分和慢的成分拉开多远。
+    - |
+      中心的速度是${v_0=\sqrt{\frac{2K}{m_{\mathrm e}}}}$，时间是${t=\frac L{v_0}}$。速度的标准差是$\frac\hbar{2m_{\mathrm e}\sigma_0}$。
+    - |
+      ${v_0\approx5.93\times10^6\,\mathrm{m/s}}$，${t\approx1.686\times10^{-9}\,\mathrm s}$。速度的标准差是
+
+      $$
+      \frac{1.0546\times10^{-34}}{2\times9.109\times10^{-31}\times5.0\times10^{-9}}\,\mathrm{m/s}\approx1.158\times10^4\,\mathrm{m/s} .
+      $$
+
+      相乘得$1.95\times10^{-5}\,\mathrm m$。它远大于$5.0\,\mathrm{nm}$，开始时的宽度可以不计。填 19.5。
+  solution: |
+    中心的速度是${v_0=\sqrt{\frac{2K}{m_{\mathrm e}}}\approx5.93\times10^6\,\mathrm{m/s}}$，飞$1.0\,\mathrm{cm}$用${t\approx1.69\,\mathrm{ns}}$。
+
+    速度的标准差是${\frac\hbar{2m_{\mathrm e}\sigma_0}\approx1.16\times10^4\,\mathrm{m/s}}$，只有$v_0$的千分之二。可是时间够长，拉开的距离约$19.5\,\mu\mathrm m$，是开始时的近四千倍。
+
+    换成时间看。刚离开枪口时，标准差只相当于$0.84\,\mathrm{fs}$的飞行。到了$1.0\,\mathrm{cm}$处，相当于约$3.3\,\mathrm{ps}$，也就是三千多飞秒。
+
+    飞完全程要$1.69\,\mathrm{ns}$，到达的时刻散开它的千分之二。能量和时间的平方成反比，所以由时间定出的能量散开约千分之四，也就是约$0.39\,\mathrm{eV}$。这正是波包本来就有的能量散布，把路加长也减不掉。
+
+- id: p4
+  tier: medium
+  statement: |
+    把一团铷原子关在光阱里，再突然关掉光。过$20\,\mathrm{ms}$拍照，水平方向上，原子位置的标准差是$12.0\,\mu\mathrm m$，远大于开始时的。计算时，开始时的宽度可以略去不计。
+
+    设想每个原子开始时都处在同一个高斯波包里，原子之间没有作用。求开始时的标准差$\sigma_0$是多少微米，保留三位有效数字。
+
+    铷原子的质量取$86.9\,\mathrm u$，${1\,\mathrm u=1.6605\times10^{-27}\,\mathrm{kg}}$，${\hbar=1.0546\times10^{-34}\,\mathrm{J\cdot s}}$。
+  answer:
+    type: number
+    value: 1.0546e-34*0.020/(2*86.9*1.6605e-27*12.0e-6)/1e-6
+    unit: |
+      $\mu\mathrm m$
+  tolerance: { rel: 5.0e-3 }
+  hints:
+    - |
+      后来的宽度远大于开始时的，说明宽度几乎全是速度的散布拉开的。由它倒推开始时的宽度。
+    - |
+      $t$远大于展宽时间时，${\sigma(t)\approx\frac{\hbar t}{2m\sigma_0}}$，所以${\sigma_0\approx\frac{\hbar t}{2m\sigma(t)}}$。
+    - |
+      ${m\approx1.443\times10^{-25}\,\mathrm{kg}}$，于是
+
+      $$
+      \sigma_0\approx\frac{1.0546\times10^{-34}\times0.020}{2\times1.443\times10^{-25}\times12.0\times10^{-6}}\,\mathrm m\approx6.09\times10^{-7}\,\mathrm m .
+      $$
+
+      它约是$12.0\,\mu\mathrm m$的二十分之一，近似用得上。填 0.609。
+  solution: |
+    速度的标准差约是${\frac{12.0\,\mu\mathrm m}{20\,\mathrm{ms}}=0.600\,\mathrm{mm/s}}$。它等于$\frac\hbar{2m\sigma_0}$，所以${\sigma_0\approx0.609\,\mu\mathrm m}$。
+
+    回头检查：展宽时间${\frac{2m\sigma_0^2}\hbar\approx1.0\,\mathrm{ms}}$，$20\,\mathrm{ms}$约是它的二十倍，近似只差千分之一左右。
+
+    放开以后的散开，相当于一次放大。$0.6\,\mu\mathrm m$和可见光的波长差不多，直接拍很难看清。放开以后再拍，开始时越窄，照片上反而越宽。
+
+    这是设想的理想情形。真实的原子团有热运动，也会散开。要让热运动的速度散布小于$0.600\,\mathrm{mm/s}$，温度得低于约$4\times10^{-9}\,\mathrm K$。
+
+    原子之间的排斥也会把它推开。不先排除这两样，就不能这样倒推。
+
+- id: p5
+  tier: hard
+  statement: |
+    图里的波包，前面的波纹密，后面的疏。这道题把它算出来。
+
+    取讲解里证明高斯波包展宽时得到的$\Psi(x,t)$，中心从${x=0}$出发。记${\tau=\frac{\hbar t}{2m\sigma_0^2}}$，${v_0=\frac{\hbar k_0}m}$，${t>0}$。把它写成${\Psi=|\Psi|e^{i\theta}}$，$\theta$是可导的实函数。${k_{\mathrm{loc}}(x,t)=\pdv\theta x}$叫作局部波数（local wave number），它越大，那里的波纹越密。
+
+    （1）求$k_{\mathrm{loc}}$，说明每一时刻它都随$x$均匀地增加。
+
+    （2）取图里的单位，${\sigma_0=1}$，${k_0=3}$。时间取展宽时间的两倍，也就是${\tau=2}$。在中心前面、后面各$2\sigma(t)$的地方，相邻两个波峰大约各隔多远？
+
+    （3）把$k_{\mathrm{loc}}$写成$k_0$和$\frac{mx}{\hbar t}$的加权平均。$t$远大于$t_{\mathrm s}$时，它约是多少？用一句话说出这个结果的意思。
+
+    （4）有人说：开始时处处一样密，后来有密有疏，可见波数的分布变宽了。这和$|\tilde\psi|^2$不变矛盾。证明
+
+    $$
+    \sigma_k^2=\int\Bigl(\pdv{|\Psi|}x\Bigr)^2\dd x+\int|\Psi|^2(k_{\mathrm{loc}}-k_0)^2\,\dd x ,
+    $$
+
+    其中$\sigma_k$是波数的标准差。算出右边两项各是多少，用它回答这个人。
+  hints:
+    - |
+      （1）只有指数的虚部和$\theta$有关。（2）相邻波峰的间隔约是$\frac{2\pi}{k_{\mathrm{loc}}}$。
+
+      （3）把${2\sigma_0^2\tau}$换成$\frac{\hbar t}m$。（4）先把$\pdv\Psi x$用$|\Psi|$和$k_{\mathrm{loc}}$写出来。
+    - |
+      （1）${\frac1{1+i\tau}=\frac{1-i\tau}{1+\tau^2}}$。（3）$k_0$前面的权是$\frac1{1+\tau^2}$。
+
+      （4）${\Bigl|\pdv\Psi x-ik_0\Psi\Bigr|^2=\Bigl(\pdv{|\Psi|}x\Bigr)^2+|\Psi|^2(k_{\mathrm{loc}}-k_0)^2}$。左边积分，得到的是什么？
+    - |
+      （1）指数里含$x$的部分是${-\frac{(x-v_0t)^2(1-i\tau)}{4\sigma_0^2(1+\tau^2)}+ik_0x}$。其余的因子和$x$无关。取虚部，对$x$求导：
+
+      $$
+      k_{\mathrm{loc}}=k_0+\frac{\tau}{2\sigma_0^2(1+\tau^2)}\,(x-v_0t) .
+      $$
+
+      ${t>0}$时，$x$前面的系数是正数，和位置无关。所以$k_{\mathrm{loc}}$随$x$均匀地增加，在中心处正好是$k_0$。
+
+      （2）${\tau=2}$时，${\sigma(t)=\sqrt5}$，系数是${\frac2{2\times5}=0.2}$。前面、后面$2\sqrt5$处，$k_{\mathrm{loc}}$是${3\pm0.4\sqrt5}$，也就是约 3.89 和 2.11。
+
+      波峰的间隔约是${\frac{2\pi}{3.89}\approx1.6}$和${\frac{2\pi}{2.11}\approx3.0}$。后面的间隔差不多是前面的两倍，在图上量得出来。
+
+      （3）由${2\sigma_0^2\tau=\frac{\hbar t}m}$，得${\frac\tau{2\sigma_0^2(1+\tau^2)}=\frac{\tau^2}{1+\tau^2}\cdot\frac m{\hbar t}}$。又有${\frac m{\hbar t}\cdot v_0t=k_0}$。所以
+
+      $$
+      k_{\mathrm{loc}}=\frac1{1+\tau^2}\,k_0+\frac{\tau^2}{1+\tau^2}\cdot\frac{mx}{\hbar t} .
+      $$
+
+      两个权加起来是 1。时间远大于$t_{\mathrm s}$时，第一个权趋于 0，${k_{\mathrm{loc}}\approx\frac{mx}{\hbar t}}$，也就是${\frac{\hbar k_{\mathrm{loc}}}m\approx\frac xt}$。意思是：很久以后，在$x$处的，主要是速度约为$\frac xt$、刚好从出发处走到这里的那些成分。
+
+      （4）${\pdv\Psi x=\Bigl(\pdv{|\Psi|}x+ik_{\mathrm{loc}}|\Psi|\Bigr)e^{i\theta}}$。减去$ik_0\Psi$，取模的平方，
+
+      $$
+      \Bigl|\pdv\Psi x-ik_0\Psi\Bigr|^2=\Bigl(\pdv{|\Psi|}x\Bigr)^2+|\Psi|^2(k_{\mathrm{loc}}-k_0)^2 .
+      $$
+
+      左边积分，展开成三项：$\int\bigl|\pdv\Psi x\bigr|^2\dd x$，减去$2k_0\int\Im\bigl(\Psi^*\pdv\Psi x\bigr)\dd x$，加上$k_0^2$。波数的平均值是$k_0$，所以它们合起来是${\expval{k^2}-2k_0^2+k_0^2=\sigma_k^2}$。等式得证。
+
+      再算右边。${|\Psi|\propto e^{-(x-v_0t)^2/(4\sigma^2)}}$，所以${\pdv{|\Psi|}x=-\frac{x-v_0t}{2\sigma^2}|\Psi|}$。第一项是${\frac{\sigma^2}{4\sigma^4}=\frac1{4\sigma_0^2(1+\tau^2)}}$。第二项是
+
+      $$
+      \frac{\tau^2}{4\sigma_0^4(1+\tau^2)^2}\cdot\sigma_0^2(1+\tau^2)=\frac{\tau^2}{4\sigma_0^2(1+\tau^2)} .
+      $$
+
+      两项加起来是$\frac1{4\sigma_0^2}$，和时间无关。
+
+      所以波数的分布没有变宽。开始时，散布全在第一项里：波包很窄，要靠许多不同的波数才拼得出这样窄的钟形。后来钟变宽，第一项变小，散布转到第二项里，成了各处疏密的不同。那个人只看见后来多出来的，没看见开始时就有的。
+  reference: |
+    （1）$k_{\mathrm{loc}}=k_0+\frac{\tau(x-v_0t)}{2\sigma_0^2(1+\tau^2)}$，对$x$是一次函数，斜率为正。
+
+    （2）$k_{\mathrm{loc}}=3\pm0.894$，间隔约 1.61 和 2.98。用$\frac{2\pi}{k_{\mathrm{loc}}}$是近似，因为一个波纹里$k_{\mathrm{loc}}$自己也在变。
+
+    （3）权是$\frac1{1+\tau^2}$和$\frac{\tau^2}{1+\tau^2}$；长时间$k_{\mathrm{loc}}\approx\frac{mx}{\hbar t}$。这就是「让粒子自由飞很久，看它飞到哪里，就是测动量」。
+
+    （4）两项是$\frac1{4\sigma_0^2(1+\tau^2)}$和$\frac{\tau^2}{4\sigma_0^2(1+\tau^2)}$，和是$\frac1{4\sigma_0^2}$。只算出两项之和不变、没有证等式，算部分。要点是：散布从钟形的窄，转成了各处疏密的不同。
+
+- id: p6
+  tier: hard
+  statement: |
+    这道题不限于高斯波包。设处处${V=0}$，$\Psi$是讲解里自由粒子的解，那条定理的条件都满足。又设$\Psi$对$x$直到三阶的偏导数都连续。
+
+    再设在每一段有限的时间里，$\Psi$和这三个偏导数在远处都降得够快：${|x|\ge L}$时，模都不超过$\frac C{x^2}$。$L$和$C$是常数，不随时间变。
+
+    （1）由[期望值与动量算符](lesson:physics.quantum-mechanics.momentum-operator)第 6 题（3）的解答，${\dv{}t\expval{x^2}=2\int xj\,\dd x}$，$j$是概率流。由此证明
+
+    $$
+    \dv{^2}{t^2}\,\sigma_x^2=\frac{2\sigma_p^2}{m^2} .
+    $$
+
+    （2）说明${\sigma_x^2=\sigma_x^2(0)+Gt+\frac{\sigma_p^2}{m^2}t^2}$。这里$G$是开始时$\sigma_x^2$的变化率。由此说明：满足这些条件的波包，最后都会越来越宽。
+
+    什么时候它先变窄？开始时$\Psi$取实数值，会先变窄吗？
+
+    （3）开始时${\Psi(x,0)=g(x)e^{-i\beta x^2}}$，${\beta>0}$。$g$是高斯波包，中心在 0，标准差是$\sigma_0$，${k_0=0}$。前面的条件这时都满足。
+
+    求$G$和$\sigma_p$。取${\beta=\frac1{2\sigma_0^2}}$，波包最窄时有多窄，在什么时刻？
+
+    （4）对（3）里的波包，看${t=0}$时的概率流，用快慢的成分各在哪里，说明它为什么先变窄。${|\Psi(x,0)|^2}$和$g^2$一样，只看它，看得出以后会变窄吗？
+  hints:
+    - |
+      （1）还要对$t$再求一次导数。先用薛定谔方程把$\pdv jt$写成只含对$x$的导数，再分部积分。
+
+      （2）看二次函数。（3）先算$j$。（4）哪一边的概率在往里流？
+    - |
+      （1）${\pdv jt=\frac{\hbar^2}{2m^2}\Re\Bigl(\Psi^*\pdv{^3\Psi}{x^3}-\pdv{^2\Psi^*}{x^2}\pdv\Psi x\Bigr)}$。乘$x$以后积分，结果是${\frac{\hbar^2}{m^2}\int\bigl|\pdv\Psi x\bigr|^2\dd x}$。
+
+      （2）${t>0}$时能变窄，当且仅当${G<0}$。
+
+      （3）${j=-\frac{2\hbar\beta}mx\,g^2}$，${\sigma_p^2=\hbar^2\Bigl(\frac1{4\sigma_0^2}+4\beta^2\sigma_0^2\Bigr)}$。
+    - |
+      （1）${j=\frac\hbar m\Im\bigl(\Psi^*\pdv\Psi x\bigr)}$，薛定谔方程是${\pdv\Psi t=\frac{i\hbar}{2m}\pdv{^2\Psi}{x^2}}$。右边对$x$的导数连续，两个偏导数可以交换次序。所以$\pdv\Psi x$对$t$的导数等于${\frac{i\hbar}{2m}\pdv{^3\Psi}{x^3}}$。代进去，
+
+      $$
+      \pdv jt=\frac{\hbar^2}{2m^2}\Re\Bigl(\Psi^*\pdv{^3\Psi}{x^3}-\pdv{^2\Psi^*}{x^2}\pdv\Psi x\Bigr) .
+      $$
+
+      远处${\bigl|x\pdv jt\bigr|}$不超过$\frac1{|x|^3}$乘一个和$t$无关的常数。所以[在积分号下求导](lesson:math.analysis.parameter-integrals#thm-leibniz-improper)的条件满足，可以对$2\int xj\,\dd x$求导。
+
+      第一项分部积分，端点项趋于 0：
+
+      $$
+      \int x\Psi^*\pdv{^3\Psi}{x^3}\,\dd x=-\int\Psi^*\pdv{^2\Psi}{x^2}\,\dd x-\int x\pdv{\Psi^*}x\pdv{^2\Psi}{x^2}\,\dd x .
+      $$
+
+      右边第一个积分，再分部积分一次，变成${\int\bigl|\pdv\Psi x\bigr|^2\dd x}$。右边第二项的实部，和$\pdv jt$里的第二项相同。两份合起来是${-\int x\pdv{}x\bigl|\pdv\Psi x\bigr|^2\dd x}$，分部积分，又得到一个${\int\bigl|\pdv\Psi x\bigr|^2\dd x}$。
+
+      所以${\int x\pdv jt\,\dd x=\frac{\hbar^2}{m^2}\int\bigl|\pdv\Psi x\bigr|^2\dd x=\frac{\expval{p^2}}{m^2}}$，${\dv{^2}{t^2}\expval{x^2}=\frac{2\expval{p^2}}{m^2}}$。
+
+      又${\dv{\expval x}t=\frac{\expval p}m}$，$\expval p$不变，所以${\dv{^2}{t^2}\expval x^2=\frac{2\expval p^2}{m^2}}$。相减就得到要证的式子。
+
+      （2）$\sigma_p$不随时间变。二阶导数是常数，$\sigma_x^2$就是$t$的二次函数，积分两次得到题里的式子。
+
+      由不确定关系，$\sigma_p$不是 0，$t^2$的系数是正数。所以时间足够长以后，$\sigma_x$越来越大，没有上限。
+
+      ${G<0}$时，$\sigma_x^2$先减小，到${t=-\frac{Gm^2}{2\sigma_p^2}}$最小，以后才增大。${G\ge0}$时一开始就增大。
+
+      开始时$\Psi$取实数值，$j$就处处是 0，平均动量也是 0。所以${G=0}$，不会先变窄。
+
+      （3）$g$取正数值，相位就是$-\beta x^2$，所以${j=g^2\cdot\frac\hbar m\cdot(-2\beta x)}$。$|\Psi|^2$左右对称，${\expval x=\expval p=0}$，
+
+      $$
+      G=2\int xj\,\dd x=-\frac{4\hbar\beta}m\int x^2g^2\,\dd x=-\frac{4\hbar\beta\sigma_0^2}m .
+      $$
+
+      ${\bigl|\pdv\Psi x\bigr|^2=(g')^2+4\beta^2x^2g^2}$，${g'=-\frac x{2\sigma_0^2}g}$。积分得${\sigma_p^2=\hbar^2\Bigl(\frac1{4\sigma_0^2}+4\beta^2\sigma_0^2\Bigr)}$。
+
+      ${\beta=\frac1{2\sigma_0^2}}$时，${G=-\frac{2\hbar}m}$，${\sigma_p^2=\frac{5\hbar^2}{4\sigma_0^2}}$。最窄的时刻是${t=\frac{4m\sigma_0^2}{5\hbar}}$。这时
+
+      $$
+      \sigma_x^2=\sigma_0^2-\frac{G^2m^2}{4\sigma_p^2}=\sigma_0^2-\frac45\sigma_0^2=\frac{\sigma_0^2}5 .
+      $$
+
+      所以最窄时约是$0.45\sigma_0$。到${t=\frac{8m\sigma_0^2}{5\hbar}}$，又回到开始时的宽度，以后一直变宽。
+
+      （4）中心右边${j<0}$，左边${j>0}$，两边的概率都在往中间流。右边的成分主要往左走，左边的主要往右走，越靠外走得越快。它们先聚到中间，穿过去，再散开。
+
+      只看$|\Psi(x,0)|^2$看不出来。乘上$e^{-i\beta x^2}$，它一点没有变，变的是各处的相对相位。把$\beta$换成负数，$|\Psi(x,0)|^2$还是一样，波包却一开始就变宽。
+  reference: |
+    （1）核心是$\int x\pdv jt\dd x=\frac{\expval{p^2}}{m^2}$，再减去$\expval x^2$的部分。端点项和积分号下求导的控制函数要各说一句。用对易子$\comm{\hat x\hat p+\hat p\hat x}{\hat p^2}=4i\hbar\hat p^2$推，或者在波数空间写$\expval{x^2}=\int\bigl|\tilde\psi'-\frac{i\hbar kt}m\tilde\psi\bigr|^2\dd k$直接展开，都对。
+
+    （2）开口向上的二次函数；先变窄当且仅当$G<0$；实的初始状态$G=0$。$\sigma_p\ne0$要提到。
+
+    （3）$G=-\frac{4\hbar\beta\sigma_0^2}m$，$\sigma_p^2=\frac{\hbar^2}{4\sigma_0^2}(1+16\beta^2\sigma_0^4)$。$\beta=\frac1{2\sigma_0^2}$时，最窄$\frac{\sigma_0}{\sqrt5}\approx0.447\sigma_0$，时刻$\frac{4m\sigma_0^2}{5\hbar}=0.4t_{\mathrm s}$。这时$\sigma_x\sigma_p=\frac\hbar2$。
+
+    （4）往里流；相位里才有「以后怎样走」的信息。能说出$|\Psi|^2$相同、以后可以不同，就算完整。
+
+- id: p7
+  tier: thinking
+  statement: |
+    1926 年春天，薛定谔刚写出他的方程。他想把电子就看成一小团波：波包在哪里，电子就在哪里，波包多大，电子就多大。
+
+    5 月，洛伦兹写信给他，指出这样的波包会散开。薛定谔不久找到一个例子：谐振子（harmonic oscillator）里有一种高斯形的波包，来回摆动，一直不散开。他盼望氢原子里也能做出这样的波包。
+
+    （1）替洛伦兹算一算：讲解里的电子，开始时${\sigma_0=1\,\mathrm{nm}}$，一纳秒后约$58\,\mu\mathrm m$。过一秒呢？换成 1 毫克的沙子，中心开始时也散开$1\,\mathrm{nm}$，过一秒又怎样？由此说明，薛定谔的想法用在哪类东西上看不出毛病，用在哪类东西上马上出毛病。
+
+    （2）有人替薛定谔说：那就让波包开始时宽一些，它就散得慢。要一秒之内宽度不超过开始时的$\sqrt2$倍，$\sigma_0$至少要多大？这样救得了「电子就是这一小团」吗？
+
+    （3）波包由许多个定态叠加而成。谐振子的能级是等间隔的，这里当已知。由此说明，为什么过一个固定的时间，谐振子里的任何波包都会回到原来的样子。氢原子的能级是$-\frac{13.6\,\mathrm{eV}}{n^2}$，还能这样说吗？
+
+    （4）谐振子的例子，帮得了太空里的自由电子吗？再退一步，只看谐振子：那种波包一直不散开，是不是就可以当成电子本身了？
+
+    设想许多个这样的电子，准备得一模一样。过同样长的时间，各测一次位置，仪器分得清比波包小得多的距离。照薛定谔的想法和照玻恩的读法，各该得到什么？
+  hints:
+    - |
+      （1）时间远大于展宽时间时，宽度和时间成正比。（3）写出每个定态的时间因子，问什么时候它们又都对上了。
+
+      （4）太空里的电子，外面有没有把它拉回来的势能？不散开的波包，也还是有宽度的。
+    - |
+      （1）沙子的展宽时间约 600 年，拿一秒和它比。
+
+      （2）展宽时间要不小于一秒：${\frac{2m\sigma_0^2}\hbar\ge1\,\mathrm s}$。
+
+      （3）设相邻两个能级差$\Delta E$，${E_n=E_0+n\,\Delta E}$。看${t=\frac{2\pi\hbar}{\Delta E}}$时的$e^{-iE_nt/\hbar}$。
+
+      （4）照薛定谔的想法，每次面对的都是同样的一团。照玻恩的读法，$|\Psi|^2$是位置的概率密度。
+    - |
+      （1）一秒是一纳秒的十亿倍，$58\,\mu\mathrm m$变成约$58\,\mathrm{km}$。沙子的展宽时间约 600 年，一秒只是它的约两百亿分之一，宽度几乎一点没变。
+
+      所以，重的东西看不出毛病。波包很小，又不散开，中心匀速前进，和一个小球分不出来。薛定谔想从波里得出大东西的运动，这个想法有道理。电子太轻，一眨眼就散得比仪器还大，说它就是这团波，马上出毛病。
+
+      （2）${\sigma_0\ge\sqrt{\frac{\hbar\cdot1\,\mathrm s}{2m_{\mathrm e}}}\approx7.6\,\mathrm{mm}}$。这样的电子是散得慢了，可它一开始就有几毫米大，是原子的几千万倍，已经不是「一小团」。小和不散，两样不能都要。
+
+      （3）${E_n=E_0+n\,\Delta E}$时，第$n$个定态的时间因子是${e^{-iE_0t/\hbar}\,e^{-in\,\Delta E\,t/\hbar}}$。到了${t=\frac{2\pi\hbar}{\Delta E}}$，后一个因子对每个$n$都是 1。各个定态的相对相位全部复原，$|\Psi|^2$也就复原。
+
+      氢原子的能级越往上越密，间隔不相等，上面的论证用不上。只用很高的一小段能级，间隔近似相等，可以拼出一个绕着核走的波包。它走许多圈还算集中，时间长了照样散开。
+
+      （4）帮不了。谐振子里有势能，把跑远的成分拉回来，能级又正好等间隔，这是很特别的。太空里的自由电子没有势能，它的波包最后总要散开。
+
+      只看谐振子，也不能把波包当成电子本身。照薛定谔的想法，每次面对的都是同样的一团，中心在同一处。所以各次的结果该是一样的，每次都量到一团铺开的东西。
+
+      照玻恩的读法，每次在一个地方找到一整个电子，各次的地方不一样。许多次的结果合起来，标准差正是波包的宽度$\sigma$。粒子一个一个来的实验里，见到的是后一种，见[波函数与概率诠释](lesson:physics.quantum-mechanics.wavefunction)开头。
+
+      两边也有说得一样的地方。许多次的平均位置，就是波包的中心，它确实来回摆动，薛定谔这一点没有说错。毛病不全在散开：波包就算一直不散，它的宽度说的也是各次的结果差多少。
+  reference: |
+    （1）电子约 58 km。沙子${\frac{1\,\mathrm s}{t_{\mathrm s}}\approx5\times10^{-11}}$，宽度的相对变化约$10^{-21}$。要点：单看散开这一条，重的东西驳不倒薛定谔，电子才驳得倒。能指出「1 nm 说的是沙子的中心，不是沙粒的大小」，更好。
+
+    （2）$\sigma_0\ge7.6$ mm。要点是「小」和「不散」互相排斥。
+
+    （3）等间隔使所有相对相位在$\frac{2\pi\hbar}{\Delta E}$时同时复原（平均位置附近的宽度在一个周期里一般还会变，薛定谔的那种连宽度也不变）。氢的能级间隔不等。答「氢原子里永远不会接近复原」说得太满，不扣主要的分。
+
+    （4）谐振子是特例，自由电子没有势能把它拉回来。不散开也不等于波包就是电子：照薛定谔，各次结果相同；照玻恩，各次不同，标准差是$\sigma$，每次一整个电子。平均位置两边一样。只答「每次都是一整个电子」、没有说到各次的位置散开，算部分。玻恩的论文也在 1926 年夏天。
+
+    史实：洛伦兹的信写于 1926 年 5 月 27 日；薛定谔的谐振子波包发表在同年 7 月的《自然科学》（Die Naturwissenschaften）上。日期不要求答出。
+
+- id: p8
+  tier: thinking
+  statement: |
+    [物质波](lesson:physics.quantum-mechanics.matter-waves)例 1 里，经过$54\,\mathrm V$加速的电子射到镍晶体上，表面原子排的间距是${D=0.215\,\mathrm{nm}}$。那里把电子写成一列平面波，波长${\lambda=0.167\,\mathrm{nm}}$，亮纹在${\sin\theta=\frac\lambda D}$的方向，约$51^\circ$。可是平面波铺满整条直线，枪里出来的电子不会这样。
+
+    设电子沿飞行方向是高斯波包，横向足够宽，晶体上照到的原子排也足够多。每个波数的成分，各自照上面的式子落在自己的方向上。
+
+    （1）波长偏一点$\delta\lambda$，亮纹的方向偏$\delta\theta$。证明${\delta\theta=\tan\theta\cdot\frac{\delta\lambda}\lambda}$，$\delta\theta$以弧度为单位。
+
+    （2）要亮纹方向的标准差不超过$1^\circ$，波包的$\sigma_x$至少要多长？是几个波长？
+
+    （3）一个电子刚出枪口时，$\sigma_x$正好是（2）里的值。它不受力地飞$10\,\mathrm{cm}$再碰到晶体，这时沿飞行方向已经散开到约$1.4\,\mathrm{mm}$。讲解说过，它变长了，波数的散布没有变小，所以亮纹方向的标准差还是$1^\circ$。
+
+    可是在这个波包里取$1\,\mu\mathrm m$长的一段，里面有约六千个波长。它的相位和一列均匀的波相比，最多只差约 0.05 弧度。每一小段看上去都是平面波，亮纹为什么还是散开的？最先到晶体的那一头和最后到的那一头，亮纹各往哪边偏？
+
+    （4）常说「一束动量确定的电子」。照讲解里「够小」的意思，这话该怎样理解？真实的电子枪，电子的动能散开约$0.3\,\mathrm{eV}$，对（2）里$1^\circ$的要求来说，这样说行吗？换成能分辨$0.01^\circ$的仪器呢？
+
+    （5）有人说，每个电子都是很长的波包，各个电子的波数稍有不同。另一个人说，每个电子都是一样的短波包。只看衍射图样，分得出谁对吗？
+  hints:
+    - |
+      （2）把波长的散布换成波数的散布，再用高斯波包的$\sigma_x$和$\sigma_k$的关系。
+
+      （3）各小段的波长一样吗？（5）图样由什么分布决定？
+    - |
+      （1）对${D\sin\theta=\lambda}$取微分。（2）${\frac{\delta\lambda}\lambda}$和${\frac{\delta k}k}$大小相等，${\sigma_x\sigma_k=\frac12}$。
+
+      （3）看讲解的图：散开以后，前面的波纹密，后面的疏。各小段先后碰到晶体，各出各的亮纹。
+
+      （4）动能正比于$k^2$，所以${\frac{\sigma_k}k\approx\frac12\cdot\frac{0.3}{54}}$。
+    - |
+      （1）${D\cos\theta\,\delta\theta=\delta\lambda}$，除以${D\sin\theta=\lambda}$，就得到${\delta\theta=\tan\theta\cdot\frac{\delta\lambda}\lambda}$。
+
+      （2）${\tan51^\circ\approx1.23}$，$1^\circ$约是 0.0175 弧度，所以${\frac{\sigma_k}k\le\frac{0.0175}{1.23}\approx0.014}$。${k=\frac{2\pi}\lambda\approx37.6\,\mathrm{nm^{-1}}}$，${\sigma_k\le0.53\,\mathrm{nm^{-1}}}$，
+
+      $$
+      \sigma_x=\frac1{2\sigma_k}\ge0.94\,\mathrm{nm} .
+      $$
+
+      只有大约 6 个波长。离铺满整条直线还差得远，平面波却已经够用了。
+
+      （3）单看一小段，波纹几乎处处一样密，它的亮纹很清楚。可是各小段的波长不一样。前头波纹密，波长短。后头波纹疏，波长长。
+
+      ${\sin\theta=\frac\lambda D}$，波长越短，$\theta$越小。最先到的那一头，亮纹偏向$\theta$小的一边，最后到的偏向大的一边。中心前面$1.4\,\mathrm{mm}$处，波数大出约一个$\sigma_k$，亮纹的角度小$1^\circ$左右。后面同样远的地方，角度大$1^\circ$左右。
+
+      各小段到达的时刻不同，互相不干涉。仪器把各个时刻收到的都算进去，概率加在一起，亮纹就仍然散开约$1^\circ$。每一小段都像平面波，整个波包并没有更接近一列平面波。要看的是整个波包的波数散布，它和刚出枪口时一样大。
+
+      （4）没有哪个电子的动量完全确定。这句话是说，$\sigma_p$比平均动量小得多，由它引起的差别，眼前的实验分辨不出来。
+
+      动能散开$0.3\,\mathrm{eV}$，${\frac{\sigma_k}k\approx0.0028}$，亮纹的方向只散开约$0.2^\circ$。对$1^\circ$的要求来说，这样说完全可以。换成能分辨$0.01^\circ$的仪器，就不能再把它当成动量确定的了。
+
+      （5）分不出。电子一个一个地来，互不影响，图样是各个电子的概率加起来的。每个电子的概率，又只由它的$|\tilde\psi|^2$决定。只要所有电子合起来，波数的分布相同，两种说法给出的图样就一样。
+
+      要分出来，得做别的实验，例如控制每个电子什么时候出发，再量它什么时候到。只看衍射图样，不能说电子「其实」是哪一种波包。
+  reference: |
+    （1）取微分。方向变大对应波长变长，波数变小，标准差只看大小。
+
+    （2）$\frac{\sigma_k}k\le0.0142$，$\sigma_x\ge0.94$ nm，约$5.6\lambda$。用「程差$N\lambda$不能超过波包长度」估计，得到几纳米到十几纳米，量级的说法也算对。
+
+    （3）要点是：局部像平面波，各处的局部波数却不同，合起来的散布还是$\sigma_k$。先到的一头波长短，$\theta$偏小，后到的偏大，在$\pm\sigma_x$处各约$1^\circ$（$50.0^\circ$和$52.0^\circ$）。只答「$|\tilde\psi|^2$不变」，是重复题干，没有答到。
+
+    题干里的 1.4 mm：$\frac{\sigma_p}m\cdot\frac{0.10\,\mathrm m}{4.36\times10^6\,\mathrm{m/s}}$，飞行时间约 22.9 ns。0.05 弧度：局部波数的斜率约$\frac m{\hbar t}\approx3.76\times10^{-7}\,\mathrm{nm^{-2}}$，和这一段中点的波数相比，离中点$500\,\mathrm{nm}$处相位差$\frac12\cdot\frac m{\hbar t}\cdot(500\,\mathrm{nm})^2\approx0.047$。
+
+    （4）0.28%，约$0.2^\circ$，对应$\sigma_x$约 4.8 nm（按最短的高斯波包算）。「确定」是相对于实验的分辨率说的。
+
+    （5）图样只看$\sum|\tilde\psi|^2$，分不出。中子、电子的束流都是这样，这也是可以放心用平面波算比例的理由。真实的亮纹还因为电子只穿进晶体几层而变宽，不要求提。

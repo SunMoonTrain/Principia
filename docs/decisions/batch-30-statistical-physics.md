@@ -14,7 +14,9 @@
   - `ising-model`：引 `paramagnetism#thm-two-level-partition`、`#thm-curie-law`，要换掉的条件是「互不影响」。那一节的$m$是平均自旋，`paramagnetism` 第 6 题的$m$是磁矩大小，第一次用时说一句。熵只由$x$决定这一条，有自发磁化时不能照搬。普通硫酸铜是反铁磁的，三个分量都起作用，不是$J>0$的伊辛链，要当例子得说清。`paramagnetism` 许诺了：铁不合居里定律，高温下是另一个样子（居里-外斯定律），要兑现。「团块越长越大」`fluctuations` 只当作已知，可以回指；涨落大的原因分清两种：冰水那样能量差得开，是因为自由能相等，居里点附近是因为热容、磁化率大。`fluctuations` 不在这一节的前置链上，只能链过去。
   - `blackbody-radiation`：引 `einstein-solid#thm-oscillator-mean-energy` 不用补条件，低频一头引 `#thm-oscillator-limits`，第二项$-\frac12h\nu$来自零点取在最低一级。腔里的频率没有上限，`einstein-solid` 第 7 题「振子个数有限，总有一份最小的」不能照搬。
   - `debye-model`：`einstein-solid` 第 7 题问过「能量连续为什么不行」「频率有高有低，热容为什么仍趋于零」，思考题别再问；直接从「各种频率各有多少」讲起。$T^3$管的是温度远高于最小那一份能量的一段，要说一句。`paramagnetism` 说了晶体振动的热容在 1 K 上下每摩尔约千分之几焦每开，数要对得上。
-  - `photon-gas`：第 7 题引 `fluctuations#thm-energy-fluctuation` 可以，条件都满足；记号那里是$\sigma_E^2$，说一句是同一个量。
+  - `photon-gas`：第 7 题引 `fluctuations#thm-energy-fluctuation` 可以，条件都满足；记号那里是$\sigma_E^2$，说一句是同一个量。光子数不守恒，不能套$\frac{Z_1^N}{N!}$；$\mu=0$和 `ideal-gas-partition-function` 的「$\mu$是负的」来历不同，别混。
+  - `density-of-states`：$Z_1=\frac V{\lambda_{\mathrm{th}}^3}$在 `ideal-gas-partition-function` 讲解「格子有多大」里，那一式没有锚点，链到小节就行。那里例 1 数的态数和「格数」不是同一个数，要说一句；不能说「没有两个分子处在同一个态」。
+  - `fermi-gas`（这一批不写）：`ideal-gas-partition-function` 表里铜的$6.8\times10^3$没有计自旋的 2；「平均每有一对，$\ln Z$约差 1」只在稀薄时成立。`quantum-statistics` 可以回来给准确的系数$\frac{N^2\lambda_{\mathrm{th}}^3}{2^{5/2}V}$。
 - 和量子力学同名的词：「简并」「两能级系统」两边各进各的表，各标各的 id。
 - `three-dimensional-box` 的锚点（`thm-box-levels`、`def-degeneracy`）以那一节写成以后的正文为准。
 - 写下来以后查出的稿子的毛病，接着记在这里：
