@@ -1060,3 +1060,39 @@ glossary:
       体积、粒子数不变时，能量增加、玻尔兹曼熵反而减少的系统，统计温度小于 0。和正温度的系统接触时，净放热的几乎总是它。
     definedIn: physics.thermal-physics.negative-temperature
     anchor: def-negative-temperature
+  - id: physics.thermal-physics.boltzmann-distribution
+    zh: |
+      玻尔兹曼分布
+    en: |
+      Boltzmann distribution
+    brief: |
+      系统和温度为$T$的大热库只交换能量、到了平衡态时，处在能量为$E$的微观态的概率和$e^{-E/\kB T}$成正比。也叫正则分布。
+    definedIn: physics.thermal-physics.boltzmann-distribution
+    anchor: thm-boltzmann-distribution
+  - id: physics.thermal-physics.boltzmann-factor
+    zh: |
+      玻尔兹曼因子
+    en: |
+      Boltzmann factor
+    brief: |
+      温度为$T$时，能量为$E$的微观态对应的$e^{-E/\kB T}$。两个微观态的概率之比，就是两个因子之比。
+    definedIn: physics.thermal-physics.boltzmann-distribution
+    anchor: def-boltzmann-factor
+  - id: physics.thermal-physics.partition-function
+    zh: |
+      配分函数
+    en: |
+      partition function
+    brief: |
+      系统所有微观态的玻尔兹曼因子之和${Z=\sum_ie^{-E_i/\kB T}}$，一个微观态一项。用它去除每个因子，就得到概率。
+    definedIn: physics.thermal-physics.boltzmann-distribution
+    anchor: def-partition-function
+  - id: physics.thermal-physics.degeneracy
+    zh: |
+      简并度
+    en: |
+      degeneracy
+    brief: |
+      系统的能量同为$E_j$的微观态的个数，记作$g_j$，叫作这个能级的简并度。
+    definedIn: physics.thermal-physics.boltzmann-distribution
+    anchor: def-degeneracy
