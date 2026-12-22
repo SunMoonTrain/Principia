@@ -1204,3 +1204,12 @@ glossary:
       爱因斯坦固体里每个振子的频率都是$\nu$时，${\theta_{\mathrm E}=\frac{h\nu}{\kB}}$，$h$是普朗克常量。温度比它低得多时，热容接近零。
     definedIn: physics.thermal-physics.einstein-solid
     anchor: def-einstein-temperature
+  - id: physics.thermal-physics.fluctuation
+    zh: |
+      涨落
+    en: |
+      fluctuation
+    brief: |
+      平衡态的系统里，一个量在平均值附近不停的起伏。大小用标准差来量，标准差除以平均值的大小叫相对涨落。
+    definedIn: physics.thermal-physics.fluctuations
+    anchor: def-fluctuation
