@@ -1105,3 +1105,84 @@ glossary:
       系统处在第$i$个微观态的概率是$P_i$时，${S=-\kB\sum_iP_i\ln P_i}$。$\Omega$个微观态机会相等时，它等于$\kB\ln\Omega$。
     definedIn: physics.thermal-physics.partition-function
     anchor: def-gibbs-entropy
+  - id: physics.thermal-physics.maxwell-velocity-distribution
+    zh: |
+      麦克斯韦速度分布
+    en: |
+      Maxwell velocity distribution
+    brief: |
+      温度为$T$的平衡态，经典力学适用、整体不流动时，分子速度的三个分量相互独立，各服从期望为 0、方差为$\frac{\kB T}m$的正态分布。
+    definedIn: physics.thermal-physics.maxwell-speed-distribution
+    anchor: thm-velocity-distribution
+  - id: physics.thermal-physics.maxwell-speed-distribution
+    zh: |
+      麦克斯韦速率分布
+    en: |
+      Maxwell speed distribution
+    brief: |
+      温度为$T$的平衡态，经典力学适用、整体不流动时，质量为$m$的分子速率的概率密度，和$v^2e^{-mv^2/2\kB T}$成正比。
+    definedIn: physics.thermal-physics.maxwell-speed-distribution
+    anchor: thm-maxwell-speed
+  - id: physics.thermal-physics.most-probable-speed
+    zh: |
+      最概然速率
+    en: |
+      most probable speed
+    brief: |
+      使平衡态气体分子速率的概率密度最大的速率。服从麦克斯韦速率分布时，${v_{\mathrm p}=\sqrt{\frac{2\kB T}m}}$。
+    definedIn: physics.thermal-physics.maxwell-speed-distribution
+    anchor: def-most-probable-speed
+  - id: physics.thermal-physics.mean-speed
+    zh: |
+      平均速率
+    en: |
+      mean speed
+    brief: |
+      同一时刻所有分子的速率的平均值$\langle v\rangle$。服从麦克斯韦速率分布时，${\langle v\rangle=\sqrt{\frac{8\kB T}{\pi m}}}$。
+    definedIn: physics.thermal-physics.maxwell-speed-distribution
+    anchor: def-mean-speed
+  - id: physics.thermal-physics.grand-canonical-distribution
+    zh: |
+      巨正则分布
+    en: |
+      grand canonical distribution
+    brief: |
+      体积不变的系统和温度$T$、化学势$\mu$的粒子库交换能量、粒子，到了平衡态，能量为$E$、粒子数为$N$的微观态的概率和$e^{-(E-\mu N)/\kB T}$成正比。
+    definedIn: physics.thermal-physics.grand-canonical
+    anchor: thm-grand-canonical
+  - id: physics.thermal-physics.gibbs-factor
+    zh: |
+      吉布斯因子
+    en: |
+      Gibbs factor
+    brief: |
+      和温度$T$、化学势$\mu$的粒子库平衡时，能量为$E$、粒子数为$N$的微观态对应的$e^{-(E-\mu N)/\kB T}$。
+    definedIn: physics.thermal-physics.grand-canonical
+    anchor: def-gibbs-factor
+  - id: physics.thermal-physics.grand-partition-function
+    zh: |
+      巨配分函数
+    en: |
+      grand partition function
+    brief: |
+      系统所有微观态的吉布斯因子之和${\Xi=\sum_ie^{-(E_i-\mu N_i)/\kB T}}$，每种粒子数的每个微观态各一项。$T$、$\mu$是粒子库的。
+    definedIn: physics.thermal-physics.grand-canonical
+    anchor: def-grand-partition-function
+  - id: physics.thermal-physics.grand-potential
+    zh: |
+      巨势
+    en: |
+      grand potential
+    brief: |
+      ${\Phi_{\mathrm G}=-\kB T\ln\Xi}$，$\Xi$是巨配分函数。系统很大时约等于${U-TS-\mu N}$。别的书常记作$\Omega$。
+    definedIn: physics.thermal-physics.grand-canonical
+    anchor: def-grand-potential
+  - id: physics.thermal-physics.particle-reservoir
+    zh: |
+      粒子库
+    en: |
+      particle reservoir
+    brief: |
+      和系统交换能量、粒子以后，温度和化学势都几乎不变的大物体，如固体表面上方的一大团气体。它同时也是热库。
+    definedIn: physics.thermal-physics.grand-canonical
+    anchor: def-particle-reservoir

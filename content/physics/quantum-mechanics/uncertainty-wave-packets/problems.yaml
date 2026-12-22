@@ -1,0 +1,435 @@
+- id: p1
+  tier: easy
+  statement: |
+    某一时刻，一个电子的波函数正比于${e^{-x^2/b^2}e^{iqx}}$，${b=0.300\,\mathrm{nm}}$，$q$是实数。求这个电子速度的标准差，以$10^5\,\mathrm{m/s}$为单位，保留三位有效数字。
+
+    取${\hbar=1.0546\times10^{-34}\,\mathrm{J\cdot s}}$，${m_{\mathrm e}=9.109\times10^{-31}\,\mathrm{kg}}$，不计相对论效应。
+  answer:
+    type: number
+    value: 1.0546e-34/(9.109e-31*0.300e-9)/1e5
+    unit: |
+      $10^5\,\mathrm{m/s}$
+  tolerance: { rel: 5.0e-3 }
+  hints:
+    - |
+      这是一个高斯波包。先看清$b$是哪一种宽度，它是不是$\sigma_x$？
+    - |
+      和${e^{-x^2/(4\sigma^2)}}$对照，得${4\sigma^2=b^2}$，所以${\sigma_x=\frac b2}$。高斯波包取等号，${\sigma_p=\frac\hbar{2\sigma_x}}$。
+    - |
+      ${\sigma_p=\frac\hbar b}$，$q$只改变动量的平均值。速度的标准差是
+
+      $$
+      \frac{\sigma_p}{m_{\mathrm e}}=\frac{1.0546\times10^{-34}}{9.109\times10^{-31}\times3.00\times10^{-10}}\,\mathrm{m/s}\approx3.86\times10^5\,\mathrm{m/s} .
+      $$
+
+      填 3.86。
+  solution: |
+    $b$是$\psi$自己降到$\frac1e$的半宽，不是标准差。平方以后${|\psi|^2\propto e^{-2x^2/b^2}}$，和${e^{-x^2/(2\sigma_x^2)}}$对照，得${\sigma_x=\frac b2=0.150\,\mathrm{nm}}$。
+
+    高斯波包取等号，所以${\sigma_p=\frac\hbar{2\sigma_x}=\frac\hbar b}$。除以质量，速度的标准差约$3.86\times10^5\,\mathrm{m/s}$。
+
+    把$b$直接当成$\sigma_x$，会算小一半。$e^{iqx}$让$|\tilde\psi|^2$整个挪动，不改变它的宽窄，所以结果里没有$q$。
+
+- id: p2
+  tier: easy
+  statement: |
+    下面的波函数都是够好的，粒子的速率远小于光速。哪些说法总是成立？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        把$\psi$换成共轭$\psi^*$，$\sigma_p$一般会变
+      - |
+        两个状态的$|\psi|^2$处处相同，它们的$\sigma_p$仍然可以不同
+      - |
+        设${\lambda>1}$。把$\psi(x)$换成$\sqrt\lambda\,\psi(\lambda x)$，两个标准差都变了，乘积$\sigma_x\sigma_p$不变
+      - |
+        同一种粒子的两个状态，$\sigma_p$较大的那个，平均动能也较大
+      - |
+        $\psi$取实数值时，平均动能正好是$\frac{\sigma_p^2}{2m}$
+    value: [2, 3, 5]
+  hints:
+    - |
+      A 看$|\tilde\psi|^2$怎样变。B 想想给$\psi$乘上一个模为 1、随$x$变的因子。C 看宽窄各变成几分之几。D、E 先把平均动能用$\sigma_p$和$\expval p$写出来。
+    - |
+      由${\expval{p^2}=\sigma_p^2+\expval p^2}$，得${\expval K=\frac{\sigma_p^2+\expval p^2}{2m}}$。
+
+      B 里取$g$是中心在 0、平均动量也是 0 的高斯波包，令${\psi=g(x)e^{i\beta x^2}}$，算$\int|\psi'|^2\,\dd x$。
+    - |
+      A 错：$|\tilde\psi|^2$左右翻转，宽窄不变。B 对：乘上$e^{i\beta x^2}$，$|\psi|^2$不变，$\sigma_p$变大。
+
+      C 对：位置收窄到$\frac1\lambda$，波数散开到$\lambda$倍。D 错：漏了$\expval p$。E 对：实的$\psi$，${\expval p=0}$。所以选 B、C、E。
+  solution: |
+    选 B、C、E。
+
+    A 错：取共轭，$e^{ikx}$就换成$e^{-ikx}$。所以$|\tilde\psi|^2$左右翻转，$\expval p$变号，$\sigma_p$不变。
+
+    B 对：取$g$是中心在 0、平均动量也是 0 的高斯波包，令${\psi=g\,e^{i\beta x^2}}$，$\beta$是不为 0 的实数。求导会多出一个因子$x$，$g$在远处降得极快，所以$\psi$仍是够好的。
+
+    ${|\psi|^2=g^2}$和$\beta$无关。$g$左右对称，$\expval p$仍是 0，可是
+
+    $$
+    \int|\psi'|^2\,\dd x=\int(g')^2\,\dd x+4\beta^2\int x^2g^2\,\dd x .
+    $$
+
+    $|\beta|$越大，$\sigma_p$越大，要多大有多大。
+
+    C 对：新的$|\psi|^2$是原来的横向收窄到$\frac1\lambda$。由[伸缩的性质](lesson:math.pde.fourier-transform#thm-fourier-properties)，$|\tilde\psi|^2$横向拉宽到$\lambda$倍。两个标准差也跟着这样变，乘积不变。
+
+    D 错：${\expval K=\frac{\sigma_p^2+\expval p^2}{2m}}$。一个波包很长、飞得很快，$\sigma_p$很小，动能却可以很大。
+
+    E 对：$\psi$取实数值时，${\expval p=0}$，只剩$\frac{\sigma_p^2}{2m}$。
+
+- id: p3
+  tier: medium
+  statement: |
+    用电子脉冲给运动的原子拍快照，脉冲越短，照片越清楚。设每个脉冲里只有一个电子，波函数是一个波包。电子的动能，平均是$150\,\mathrm{eV}$，标准差是$0.30\,\mathrm{eV}$。
+
+    脉冲沿飞行方向的$\sigma_x$至少是多少纳米？保留三位有效数字。取${\frac{\hbar^2}{2m_{\mathrm e}}=0.0381\,\mathrm{eV\cdot nm^2}}$。
+  answer:
+    type: number
+    value: 0.0381*sqrt(150/0.0381)/0.30
+    unit: |
+      $\mathrm{nm}$
+  tolerance: { rel: 5.0e-3 }
+  hints:
+    - |
+      动能散开得比平均值小得多。先由动能的标准差求波数的标准差，再用不确定关系。
+    - |
+      设平均的波数是$k_0$。波数偏一点$q$，动能约多出${\frac{\hbar^2}{2m_{\mathrm e}}\cdot2k_0q}$。
+
+      记波数的标准差为$\sigma_k$，动能的标准差就约是${\frac{\hbar^2}{2m_{\mathrm e}}\cdot2k_0\sigma_k}$。
+    - |
+      ${k_0=\sqrt{\frac{150}{0.0381}}\,\mathrm{nm^{-1}}\approx62.75\,\mathrm{nm^{-1}}}$，于是
+
+      $$
+      \sigma_k\approx\frac{0.30}{2\times0.0381\times62.75}\,\mathrm{nm^{-1}}\approx0.06275\,\mathrm{nm^{-1}} .
+      $$
+
+      ${\sigma_x\ge\frac1{2\sigma_k}\approx7.97\,\mathrm{nm}}$。填 7.97。
+  solution: |
+    平均动能$150\,\mathrm{eV}$对应${k_0\approx62.75\,\mathrm{nm^{-1}}}$。动能的标准差只有平均值的千分之二，所以可以只取一阶：
+
+    $$
+    \sigma_E\approx\frac{\hbar^2}{2m_{\mathrm e}}\cdot2k_0\sigma_k,\qquad \sigma_k\approx0.06275\,\mathrm{nm^{-1}} .
+    $$
+
+    由${\sigma_x\sigma_k\ge\frac12}$，${\sigma_x\ge7.97\,\mathrm{nm}}$。高斯波包可以取到这个下限。
+
+    电子的速率约$7.3\times10^6\,\mathrm{m/s}$，走完$7.97\,\mathrm{nm}$约要$1.1\times10^{-15}\,\mathrm s$。原子在晶体里来回摆一次，一般要$10^{-13}\,\mathrm s$上下，这样的脉冲足够快。
+
+    想让脉冲再短一半，动能的标准差就至少要加倍。这和电子枪造得好不好无关。
+
+- id: p4
+  tier: medium
+  statement: |
+    1932 年发现中子以前，许多人以为原子核是由质子和电子组成的。一个理由是，$\beta$衰变时，确实有电子从核里飞出来，动能一般不过几个$\mathrm{MeV}$。
+
+    只看一个方向，设粒子在核里的$\sigma_x$是$3.0\,\mathrm{fm}$，$1\,\mathrm{fm}=10^{-15}\,\mathrm m$。
+
+    （1）如果它是电子，$c\sigma_p$至少是多少$\mathrm{MeV}$？${\sigma_x\sigma_p\ge\frac\hbar2}$对速率接近光速的电子也能用，取${\hbar c=197.3\,\mathrm{MeV\cdot fm}}$。
+
+    （2）如果它是中子，这个方向上的平均动能至少是多少$\mathrm{MeV}$？取中子的${\frac{\hbar^2}m=41.5\,\mathrm{MeV\cdot fm^2}}$。
+
+    依次填两个数，都保留三位有效数字。想一想，它们各说明什么。
+  answer:
+    type: tuple
+    value: [197.3/6, 41.5/72]
+    unit: |
+      $\mathrm{MeV}$
+  tolerance: { rel: 5.0e-3 }
+  hints:
+    - |
+      两问都从${\sigma_p\ge\frac\hbar{2\sigma_x}}$开始。第（2）问的中子比光慢得多，动能可以写成$\frac{p^2}{2m}$。
+    - |
+      （1）两边乘$c$，得${c\sigma_p\ge\frac{\hbar c}{2\sigma_x}}$。
+
+      （2）${\expval K\ge\frac{\hbar^2}{8m\sigma_x^2}}$。
+    - |
+      （1）${\frac{197.3}{2\times3.0}\,\mathrm{MeV}\approx32.9\,\mathrm{MeV}}$。
+
+      （2）${\frac{41.5}{8\times3.0^2}\,\mathrm{MeV}\approx0.576\,\mathrm{MeV}}$。
+
+      依次填 32.9、0.576。电子要有几十兆电子伏，比$\beta$衰变放出的电子大得多。中子只要零点几兆电子伏，留得住。
+  solution: |
+    （1）${c\sigma_p\ge\frac{\hbar c}{2\sigma_x}\approx32.9\,\mathrm{MeV}}$。
+
+    它能不能直接当成能量？电子的静能只有$0.511\,\mathrm{MeV}$，动量这样大时不能再用$\frac{p^2}{2m}$。由[能量-动量关系](lesson:physics.special-relativity.four-momentum#thm-energy-momentum)（energy–momentum relation）${E^2=c^2p^2+m_{\mathrm e}^2c^4}$，得${\expval{E^2}\ge c^2\expval{p^2}\ge(c\sigma_p)^2}$。所以能量的均方根（root mean square）至少有这么大。
+
+    静能相比之下很小，能量几乎都是动能，量级就是几十兆电子伏，三个方向合起来还要大。核里的正电荷对电子的吸引，就算在很重的核里，也只有二十几兆电子伏。这样的电子关不住。它要是飞出来，能量也不该总是只有几兆电子伏。
+
+    （2）${\expval K\ge\frac{\hbar^2}{8m\sigma_x^2}\approx0.576\,\mathrm{MeV}}$。三个方向合起来也不到$2\,\mathrm{MeV}$。核力把一个核子留在核里，平均要用约$8\,\mathrm{MeV}$才拉得出来，关得住中子。
+
+    今天知道，$\beta$衰变放出的电子是衰变时才产生的，原来并不在核里。
+
+- id: p5
+  tier: hard
+  statement: |
+    补全讲解里不确定关系的证明。设$\psi$是够好的波函数。记${x_0=\expval x}$，${k_0=\frac{\expval p}\hbar}$，${\phi(x)=\psi(x+x_0)\,e^{-ik_0x}}$。
+
+    （1）证明$\phi$也是够好的，它的位置和动量的平均值都是 0，两个标准差和$\psi$的相同。
+
+    （2）${\int x\bigl(|\phi|^2\bigr)'\,\dd x=-1}$，在[期望值与动量算符](lesson:physics.quantum-mechanics.momentum-operator)第 6 题（2）的第 3 级提示里算过。那里没有说尖角。$\phi$有尖角时，它为什么也对？
+
+    （3）说明$\sigma_p$不是 0。令${s_0=\frac{\hbar^2}{2\sigma_p^2}}$，证明
+
+    $$
+    \sigma_x^2-\frac{\hbar^2}{4\sigma_p^2}=\int|x\phi+s_0\phi'|^2\,\dd x .
+    $$
+
+    由它得出${\sigma_x\sigma_p\ge\frac\hbar2}$。右边的积分量的是什么？
+
+    （4）证明：取等号，当且仅当$\psi$是高斯波包，或者它乘上一个常数相位。
+  hints:
+    - |
+      （1）把平均值的积分换元，换回$\psi$的积分。（2）在尖角处分段，逐段分部积分。
+
+      （3）展开讲解里的那个积分，再问$s$取多少时它最小。（4）取等号时，（3）右边的积分是 0。这时被积函数是什么样？
+    - |
+      （1）${\phi'(x)=\bigl[\psi'(x+x_0)-ik_0\psi(x+x_0)\bigr]e^{-ik_0x}}$。
+
+      （2）$x|\phi|^2$处处连续。（3）${|x\phi+s\phi'|^2=x^2|\phi|^2+s\,x\bigl(|\phi|^2\bigr)'+s^2|\phi'|^2}$。
+
+      （4）得到${\phi'=-\frac x{s_0}\phi}$。考虑$\phi\,e^{x^2/(2s_0)}$的导数。
+    - |
+      （1）$\phi$连续，$\phi'$除有限个点外连续，在这些点处左、右极限存在。只是平移，总概率仍是 1。
+
+      再看远处。$|x|$足够大时，${|x+x_0|\ge\frac{|x|}2}$。所以${|\phi|\le\frac{4C}{x^2}}$，${|\phi'|\le\frac{4(1+|k_0|)C}{x^2}}$。$\phi$是够好的。
+
+      换元${y=x+x_0}$，它的平均位置是${\int(y-x_0)|\psi(y)|^2\,\dd y=0}$。平方的平均是${\int(y-x_0)^2|\psi(y)|^2\,\dd y=\sigma_x^2}$。
+
+      再看动量。${\phi^*\hat p\phi=\psi^*\hat p\psi-\hbar k_0|\psi|^2}$，右边在$x+x_0$处取值。积分得${\expval p-\hbar k_0=0}$。平方的平均是
+
+      $$
+      \hbar^2\int|\psi'-ik_0\psi|^2\,\dd x=\hbar^2\int|\psi'|^2\,\dd x-2\hbar^2k_0\int\Im(\psi^*\psi')\,\dd x+\hbar^2k_0^2 .
+      $$
+
+      ${\hbar\int\Im(\psi^*\psi')\,\dd x=\expval p=\hbar k_0}$，所以它等于${\expval{p^2}-\hbar^2k_0^2=\sigma_p^2}$。
+
+      （2）在$[a,b]$上，在尖角处分段，每一段上分部积分：
+
+      $$
+      \int_a^bx\bigl(|\phi|^2\bigr)'\,\dd x=b|\phi(b)|^2-a|\phi(a)|^2-\int_a^b|\phi|^2\,\dd x .
+      $$
+
+      $x|\phi|^2$处处连续，中间各点的端点项两两抵消，所以有尖角时这个式子照样对。
+
+      再让$a$、$b$走向两头。和那道题一样，在远处$|x||\phi|^2$不超过$\frac1{|x|^3}$乘一个常数，两头的端点项趋于 0。最后一项趋于$-1$。
+
+      （3）展开并积分，对每个实数$s$，
+
+      $$
+      Q(s)=\int|x\phi+s\phi'|^2\,\dd x=\sigma_x^2-s+\frac{\sigma_p^2}{\hbar^2}s^2\ge0 .
+      $$
+
+      $\sigma_p$要是 0，${Q(s)=\sigma_x^2-s}$，$s$很大时就是负数，矛盾。所以$\sigma_p$不是 0，$Q$是开口向上的二次函数，在${s_0=\frac{\hbar^2}{2\sigma_p^2}}$处最小。代进去，
+
+      $$
+      Q(s_0)=\sigma_x^2-\frac{\hbar^2}{2\sigma_p^2}+\frac{\hbar^2}{4\sigma_p^2}=\sigma_x^2-\frac{\hbar^2}{4\sigma_p^2} .
+      $$
+
+      这就是要证的等式。右边的积分不是负数，所以${\sigma_x^2\ge\frac{\hbar^2}{4\sigma_p^2}}$，开方就得到不等式。
+
+      积分量的是$\phi$离${s_0\phi'=-x\phi}$这个方程差多远。$\sigma_p$取定时，差得越少，$\sigma_x$就越贴近它的下限$\frac\hbar{2\sigma_p}$。
+
+      （4）先设取等号。这时第（3）问里的积分是 0。被积函数不为负，除有限个点外连续，所以在每一段上都是 0，也就是${\phi'=-\frac x{s_0}\phi}$。
+
+      于是$\phi\,e^{x^2/(2s_0)}$在每一段上导数是 0，是常数。它又处处连续，各段的常数相同。所以${\phi=Ae^{-x^2/(2s_0)}}$。
+
+      令${s_0=2\sigma^2}$，归一化定出$|A|$，$A$的辐角是一个常数相位。换回来，${\psi(x)=\phi(x-x_0)e^{ik_0(x-x_0)}}$，正是高斯波包乘上常数相位。
+
+      反过来，高斯波包的${\sigma_x=\sigma}$，${\sigma_p=\frac\hbar{2\sigma}}$，乘积正好是$\frac\hbar2$。乘上常数相位，$|\psi|^2$和$|\tilde\psi|^2$都不变。
+  reference: |
+    （1）换元。要查三件事：够好（连续、导数分段连续、远处的界）、平均值为 0、标准差不变。动量的部分也可以用$|\tilde\phi(k)|=|\tilde\psi(k+k_0)|$来答，更短，同样算对。
+
+    （2）逐段分部积分，$x|\phi|^2$连续，中间的端点项抵消。远处的端点项$\le16C^2/|x|^3\to0$，`momentum-operator` 第 6 题（2）已经算过，不要求重写。
+
+    （3）等式就是$Q(s_0)$，$s_0$是$Q$的最小点。$\sigma_p\ne0$也可以这样答：否则$\phi'$处处是 0，$\phi$连续，是常数，不能归一化。右边量的是$\phi$离高斯波包满足的方程差多远。用判别式证不等式也对，但等式要另证。
+
+    （4）取等得$\phi'=-\frac x{s_0}\phi$，$s_0=\frac{\hbar^2}{2\sigma_p^2}=2\sigma_x^2$。这是一阶线性方程，见常微分方程 `linear-first-order#thm-linear-solution`；有尖角的可能要排除（逐段解、由连续接上）。两个方向都要答。漏掉常数相位算小毛病。
+
+- id: p6
+  tier: hard
+  statement: |
+    （1）某一时刻，粒子的$\psi$在${|x|\le\frac a2}$里是三角形，中点最高，两端是 0，中间是直线。在别处是 0。[期望值与动量算符](lesson:physics.quantum-mechanics.momentum-operator)例 2 算出过它的${\int(\psi')^2\,\dd x=\frac{12}{a^2}}$。求$\sigma_x\sigma_p$，和下限比一比。
+
+    （2）电子束垂直射到宽$d$的狭缝上。刚穿过时，横向的波函数近似是${\psi=\frac1{\sqrt d}}$（${|x|<\frac d2}$），在别处是 0。求$\tilde\psi$，证明$\sigma_p$是无穷大。
+
+    有人说，每一段上都有${\psi'=0}$，所以${\expval{p^2}=0}$。错在哪里？
+
+    （3）屏离缝很远。横向波数是$k$的成分，落在屏上偏离正中的地方。在正中附近，偏开的距离正比于$k$，亮度正比于$|\tilde\psi(k)|^2$。实验上，缝越窄，中央的亮斑越宽。
+
+    $\sigma_p$在（2）里是无穷大，和缝宽无关，说不出这条规律。换一个什么量才说得清？写出它和$d$的关系。
+
+    （4）真实的缝，边缘不会这样陡。设$\psi$在两边各用长$\varepsilon$的一段，均匀地从中间的值降到 0，${\varepsilon\ll d}$。估计$\sigma_p$。它和中央亮斑的宽度，说的是一回事吗？
+  hints:
+    - |
+      （1）还缺$\sigma_x$，由$|\psi|^2$算。（2）先算$\tilde\psi$，再看$k^2|\tilde\psi|^2$在远处是什么样。
+
+      （3）看中央亮斑两边最近的暗处。（4）这时$\psi$是够好的，可以用$|\psi'|^2$。
+    - |
+      （1）${|\psi|^2=\frac3a\bigl(1-\frac{2|x|}a\bigr)^2}$，$\expval x$和$\expval p$都是 0。
+
+      （2）${\tilde\psi(k)=\sqrt{\frac2{\pi d}}\,\frac{\sin(kd/2)}k}$。（3）$\tilde\psi$在${k=\pm\frac{2\pi}d}$处第一次降到 0。
+
+      （4）只有边缘的两段上${\psi'\ne0}$，大小约是$\frac1{\varepsilon\sqrt d}$。
+    - |
+      （1）$|\psi|^2$左右对称，${\expval x=0}$。令${u=\frac{2x}a}$，
+
+      $$
+      \sigma_x^2=2\int_0^{a/2}x^2\cdot\frac3a\Bigl(1-\frac{2x}a\Bigr)^2\dd x=\frac{3a^2}4\int_0^1u^2(1-u)^2\,\dd u=\frac{3a^2}4\cdot\frac1{30}=\frac{a^2}{40} .
+      $$
+
+      $\psi$取实数值，${\expval p=0}$，${\sigma_p^2=\frac{12\hbar^2}{a^2}}$。所以${\sigma_x\sigma_p=\sqrt{\frac{12}{40}}\,\hbar=\sqrt{0.3}\,\hbar\approx0.548\hbar}$，只比$\frac\hbar2$大约一成。三角形离钟形已经不太远。
+
+      （2）由定义，
+
+      $$
+      \tilde\psi(k)=\frac1{\sqrt{2\pi d}}\int_{-d/2}^{d/2}e^{-ikx}\,\dd x=\sqrt{\frac2{\pi d}}\,\frac{\sin(kd/2)}k .
+      $$
+
+      所以${k^2|\tilde\psi|^2=\frac2{\pi d}\sin^2\frac{kd}2}$。它不趋于 0，在 0 和$\frac2{\pi d}$之间一直来回变，每一个来回的积分都相同。来回有无穷多个，积分发散，${\sigma_p=+\infty}$。
+
+      那个人的错，是用了只对够好的$\psi$才成立的公式。这里的$\psi$在缝的两边有跳跃，逐段求导看不见。把跳跃看成很陡的斜坡，斜坡越陡，$\int|\psi'|^2\,\dd x$越大，不会是 0。
+
+      （3）改用中央亮斑的宽度。$\tilde\psi$在${k=\pm\frac{2\pi}d}$处第一次降到 0，中央亮斑就占${|k|<\frac{2\pi}d}$。换成动量，半宽是${\Delta p=\frac{2\pi\hbar}d=\frac hd}$，所以${d\cdot\Delta p=h}$。$d$减半，亮斑加倍，正是实验的规律。
+
+      取亮度降到一半处的宽度也行，它同样和$d$成反比，只是常数不同。按$|\tilde\psi|^2$算，约九成的电子落在中央亮斑里。
+
+      （4）两段上${|\psi'|\approx\frac1{\varepsilon\sqrt d}}$，所以
+
+      $$
+      \int|\psi'|^2\,\dd x\approx2\varepsilon\cdot\frac1{\varepsilon^2d}=\frac2{\varepsilon d},\qquad
+      \sigma_p\approx\hbar\sqrt{\frac2{\varepsilon d}} .
+      $$
+
+      $\sigma_p$现在有限，但边缘越陡它越大。中央亮斑的宽度几乎只看$d$，和$\varepsilon$关系很小。
+
+      两者不是一回事。亮斑说的是大多数电子散到多开。$\sigma_p$还受很远处那一小部分电子影响，它们离中心远，平方以后分量很重。
+  reference: |
+    （1）$\sigma_x=\frac a{\sqrt{40}}\approx0.158a$，$\sigma_p=\frac{\sqrt{12}\hbar}a$，乘积$\sqrt{0.3}\hbar\approx0.5477\hbar$，比$\frac\hbar2$大约 9.5%。
+
+    （2）$\int_{-K}^{K}k^2|\tilde\psi|^2\dd k\approx\frac{2K}{\pi d}\to\infty$。要指出公式$\hbar^2\int|\psi'|^2$的条件是连续。
+
+    （3）第一个零点$k=\frac{2\pi}d$，$d\cdot\Delta p=h$；半高全宽是$\frac{5.57\hbar}d\approx0.886\frac hd$。中央亮斑里的比例是 0.903（把$|\tilde\psi|^2$当作概率密度，这里由题干的亮度给出）。选任何一个和$d$成反比的宽度都算对。
+
+    （4）$\sigma_p\approx\hbar\sqrt{\frac2{\varepsilon d}}$。能说出「$\sigma_p$由边缘决定，亮斑由缝宽决定」就算完整。
+
+    史实：2002 年维也纳的一组人用大分子做过单缝衍射来检验不确定关系，量的是半高全宽。不要求答出。
+
+- id: p7
+  tier: thinking
+  statement: |
+    1927 年，海森伯用一个想象的实验讲不确定关系。用显微镜看一个电子，至少要有一个光子（photon）被它弹开，再进入镜头。光子的动量是$\frac h\lambda$，这一弹就把电子踢了一脚。看得越清楚，要用的波长$\lambda$越短，这一脚也越重。
+
+    [圆孔衍射与分辨本领](lesson:physics.optics.resolving-power)给出了显微镜能分辨的最小距离。在真空里，它约是$0.61\frac\lambda{\sin u}$，$u$是镜头收进的光锥的半顶角。同一年，肯纳德（Earle Kennard）证明了${\sigma_x\sigma_p\ge\frac\hbar2}$。
+
+    （1）光子可以沿光锥里的任何方向进入镜头，我们不知道是哪一个。由此估计电子的动量在横向上变得有多不确定，再乘上能分辨的距离。结果和$\lambda$、$u$有关吗？
+
+    （2）有人说，把光子弹开以后的方向也量准，算出那一脚有多重，再扣掉就行了。这样做，还能把电子的位置看得一样清楚吗？
+
+    量准方向有两种办法，都试一试。一种是镜头照样开得很大，在焦平面（focal plane）上接收光子。方向相同的光，不管从哪里出发，透镜都把它们会聚到焦平面上的同一点。另一种是只收很窄的一束，再照常成像。
+
+    （3）在（1）里相乘的两个量，和$\sigma_x$、$\sigma_p$，说的是同样的东西吗？
+
+    （4）没有光照着、也没有人看的氢原子，里面的电子还满足${\sigma_x\sigma_p\ge\frac\hbar2}$吗？有什么事实支持你的回答？
+
+    （5）看清以后，电子的位置就集中在能分辨的距离以内。对看过以后的状态用这条定理，能得出什么？由此说说两种说法怎样接得上。
+  hints:
+    - |
+      （1）光子动量的横向分量，最大、最小各是多少？（2）光子落在焦平面上的一点，这一点说出了方向，还说得出它从哪里来吗？
+
+      （3）逐个问：它说的是一次测量，还是一个状态？
+    - |
+      （1）横向分量在$-\frac h\lambda\sin u$到$\frac h\lambda\sin u$之间。
+
+      （2）一个光子只能接收一次，收在焦平面上，就不能再去成像。只收很窄的一束时，$\sin u$变小，能分辨的距离怎样变？
+
+      （4）想想例 1 里，是什么撑住了氢原子的大小。（5）假设看之前电子的$\sigma_p$很小。看过以后呢？
+    - |
+      （1）光子总动量的大小是$\frac h\lambda$，横向分量在$\pm\frac h\lambda\sin u$之间，我们不知道是哪一个。电子得到的横向动量也就有这么大的不确定。乘上能分辨的距离：
+
+      $$
+      0.61\frac\lambda{\sin u}\cdot\frac h\lambda\sin u=0.61h .
+      $$
+
+      $\lambda$和$u$都消去了。换波长、换镜头，乘积总在$h$的量级。
+
+      （2）不能。先看在焦平面上接收。方向量准了，那一脚有多重就算得出来。
+
+      可是从不同地方出发、方向相同的光，都落在同一点，看这一点说不出电子在哪里。光子只能接收一次，收在这里，就不能再去成像，丢掉的正是像。
+
+      再看只收很窄的一束。像还有，方向也大致知道了，$\sin u$却很小，能分辨的距离$0.61\frac\lambda{\sin u}$就变大。
+
+      两种办法都是这样，那一脚知道得越准，电子的位置就看得越不清楚。位置和动量，一边准了，另一边就不准，和${\sigma_x\sigma_p\ge\frac\hbar2}$很像。是不是一回事，见第（3）问。
+
+      （3）不是同样的东西。在（1）里，一个是这次测量有多准，另一个是这次测量让动量多了多大的不确定。它们说的是一台仪器、一次操作。$\sigma_x$、$\sigma_p$说的是同一个状态里，位置和动量各自散开多少，粒子还没有碰过仪器。
+
+      （4）满足。定理的条件只说波函数，没有说要有人看。氢原子的大小就是证据。没有人看的时候，氢原子也没有塌下去。
+
+      例 1 里，动能随着电子挤紧而升高，才撑住了原子，这里没有光子去踢它。
+
+      （5）看过以后，状态变了，新的$\sigma_x$不超过能分辨的距离那么大。照定理，新的$\sigma_p$至少约是$\frac\hbar2$除以这个距离。如果看之前$\sigma_p$比这小得多，看一次就一定让它变大了。
+
+      所以动量原来散开得很小的电子，要看得这样清楚，又让动量的分布不变宽，是做不到的。海森伯的光子说明了，在显微镜里动量的分布是怎样变宽的。定理管每一个状态，也就管住了看过以后的那一个。反过来却不行：光子踢了一脚，推不出没人看的电子也满足这条关系。
+  reference: |
+    （1）$0.61h\approx3.8\hbar$，与$\lambda$、$u$无关。只要求量级。
+
+    （2）在焦平面上量方向，丢掉像；或者收窄光锥，分辨率变差。两种办法答清一种就算对。方向和位置不能都知道，这正是玻尔当年给海森伯指出的：要紧的不是踢一脚本身，是这一脚的大小不知道，因为镜头有一定的孔径。
+
+    （3）测量的精度和扰动，对照状态的两个分布。「测量误差和扰动」另有严格的不等式，形式和这一条不同，不要求提。
+
+    （4）满足。证据可以用例 1 的原子大小、例 2 的液氦（绝对零度附近仍有动能）。
+
+    （5）测后的状态也受定理约束，所以高精度的位置测量必然使动量分布变宽（若原来很窄）。若原来$\sigma_p$已经很大，不必变大，答出这一点更好。
+
+    史实：海森伯的论文 1927 年 3 月，肯纳德的证明同年 7 月。
+
+- id: p8
+  tier: thinking
+  statement: |
+    例 1 用$\frac{\hbar^2}{2mr^2}$估计动能，说明了电子为什么不落到质子上。现在换一换条件，还用同样的估计。
+
+    （1）把吸引势能换成$-\frac C{r^2}$，再换成$-\frac C{r^3}$，$C$是正的常数。$r$趋于 0 时，$E(r)$各怎样？还撑得住吗？
+
+    （2）对吸引势能$-\frac C{r^n}$，${n>0}$，分界在哪里？正好在分界上时，由什么决定？算出的那个界线能信到什么程度？
+
+    （3）$-\frac C{r^3}$的情形，$r$很大时$E(r)$是正的，中间有一个最高点。有人说，电子从远处来，翻不过这个最高点，所以不会塌。这能不能说明能量有下限？
+
+    （4）例 1 还有一个漏洞。电子挤得很紧时，速率接近光速，动能不再是$\frac{p^2}{2m}$，约是$cp$。用${p\sim\frac\hbar r}$重新估计${r\to0}$时的$E(r)$。
+
+    氢原子还撑得住吗？核电荷是$Ze$时呢？取${\hbar c\approx197\,\mathrm{eV\cdot nm}}$，${\frac{e^2}{4\pi\varepsilon_0}\approx1.44\,\mathrm{eV\cdot nm}}$。
+  hints:
+    - |
+      比较$r$很小时，动能和势能哪一个大。（4）里，动能对$r$的依赖变了，分界也就变了。
+    - |
+      （1）（2）看${\frac{\hbar^2}{2mr^2}-\frac C{r^n}}$，$r$很小时次数高的一项说了算。
+
+      （3）把一个状态整个放在很小的$r$里，它的能量是多少？（4）${E(r)\sim\frac{\hbar c}r-\frac{Ze^2}{4\pi\varepsilon_0r}}$，两项都是$\frac1r$。
+    - |
+      （1）换成$-\frac C{r^2}$，${E(r)=\frac1{r^2}\bigl(\frac{\hbar^2}{2m}-C\bigr)}$。${C<\frac{\hbar^2}{2m}}$时，$r$越小能量越高，撑得住。${C>\frac{\hbar^2}{2m}}$时，$r$越小能量越低，没有下限。
+
+      换成$-\frac C{r^3}$，$r$很小时，势能的大小总会超过动能。$E(r)$趋于$-\infty$，不管$C$多小都撑不住。
+
+      （2）分界是${n=2}$。${n<2}$时，$r$很小时动能说了算，撑得住，质子的$\frac1r$就是这样。${n>2}$时撑不住。
+
+      ${n=2}$时两项一样快，由$C$和$\frac{\hbar^2}m$的比决定。分界上的$C$是$\frac{\hbar^2}m$的量级，这可以信。前面的$\frac12$不能信，它来自${p\sim\frac\hbar r}$这个随手取的系数。
+
+      （3）不能。那个最高点只说明，从远处来的电子不容易进去。能量有没有下限，要看一切可能的状态。照这个估计，把电子整个放在很小的$r$里，能量是负的，$r$越小越低，没有下限。
+
+      （4）这时
+
+      $$
+      E(r)\sim\frac1r\Bigl(\hbar c-\frac{Ze^2}{4\pi\varepsilon_0}\Bigr) .
+      $$
+
+      对氢，$197$比$1.44$大得多，动能仍然占上风，撑得住。例 1 的结论不用改。原子大小的范围里，电子的动能约$13.6\,\mathrm{eV}$，远小于静能$0.511\,\mathrm{MeV}$，本来就可以用$\frac{p^2}{2m}$。
+
+      核电荷大到${Z\sim\frac{197}{1.44}\approx137}$时，两项差不多，再大就撑不住了。这个界线也只能信到数量级。挤得很紧时，动能只按$\frac1r$增长，分界就从${n=2}$挪到了${n=1}$。库仑吸引正好站在新的分界上。
+  reference: |
+    （1）（2）分界$n=2$。三维里$-\frac C{r^2}$的准确界线是$C=\frac{\hbar^2}{8m}$，是估计的四分之一，量级对，系数不对。经典力学里的对照：离心项也是$\frac1{r^2}$，见 `central-forces` 第 5 题。
+
+    （3）能量的下限要对一切状态取。$E(r)$有一个局部的极大，不妨碍$r\to0$时趋于$-\infty$。量子力学里粒子还可以穿过去，见以后的隧穿，不要求提。
+
+    （4）$Z\sim137$。用相对论的方程解点电荷，$Z$超过 137 时基态的解也出毛病；真实的核有大小，界线移到约 170。自然界的元素$Z$都比 137 小。能说出「两项同次，由系数的比决定」就算完整。

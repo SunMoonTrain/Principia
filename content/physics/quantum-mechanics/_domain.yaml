@@ -414,3 +414,30 @@ glossary:
       把波函数$\psi$写成归一化、两两正交的$\psi_n$之和时，$\psi_n$前面的复常数${c_n=\int\psi_n^*\psi\,\dd x}$；$\psi_n$常取各个定态的波函数。
     definedIn: physics.quantum-mechanics.stationary-states
     anchor: def-expansion-coefficient
+  - id: physics.quantum-mechanics.wave-packet
+    zh: |
+      波包
+    en: |
+      wave packet
+    brief: |
+      只在有限的一段里明显不为零的波函数，由许多波数不同的平面波叠加成；不要求里面有快速的振荡。
+    definedIn: physics.quantum-mechanics.uncertainty-wave-packets
+    anchor: def-wave-packet
+  - id: physics.quantum-mechanics.gaussian-wave-packet
+    zh: |
+      高斯波包
+    en: |
+      Gaussian wave packet
+    brief: |
+      钟形的$e^{-(x-x_0)^2/(4\sigma^2)}$乘上$e^{ik_0x}$，再归一化；$|\psi|^2$是正态分布，标准差是$\sigma$。
+    definedIn: physics.quantum-mechanics.uncertainty-wave-packets
+    anchor: def-gaussian-packet
+  - id: physics.quantum-mechanics.uncertainty-principle
+    zh: |
+      不确定关系
+    en: |
+      uncertainty principle
+    brief: |
+      同一个状态里，位置和动量的标准差满足$\sigma_x\sigma_p\ge\frac\hbar2$；它说的是两个分布的宽窄，不是仪器的误差。
+    definedIn: physics.quantum-mechanics.uncertainty-wave-packets
+    anchor: thm-uncertainty
