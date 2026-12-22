@@ -72,7 +72,7 @@
 - id: p4
   tier: medium
   statement: |
-    空腔里的热辐射（thermal radiation）可以看成一种特别的「气体」，热力学基本方程对它也成立，它的亥姆霍兹自由能是$F(T,V)=-\frac13aVT^4$，$a=7.566\times10^{-16}\,\mathrm{J/(m^3\cdot K^4)}$；这个式子的来历见以后的[黑体辐射与普朗克定律](lesson:physics.thermal-physics.blackbody-radiation)。体积为$1.0\,\mathrm{m^3}$、温度为$3000\,\mathrm K$时，依次求它的压强（单位$\mathrm{Pa}$）和内能（单位$\mathrm J$），结果都保留三位有效数字。
+    空腔里的热辐射（thermal radiation）可以看成一种特别的「气体」，热力学基本方程对它也成立，它的亥姆霍兹自由能是$F(T,V)=-\frac13aVT^4$，$a=7.566\times10^{-16}\,\mathrm{J/(m^3\cdot K^4)}$；这个式子的来历见以后的[光子气体与斯特藩-玻尔兹曼定律](lesson:physics.thermal-physics.photon-gas#thm-photon-thermodynamics)。体积为$1.0\,\mathrm{m^3}$、温度为$3000\,\mathrm K$时，依次求它的压强（单位$\mathrm{Pa}$）和内能（单位$\mathrm J$），结果都保留三位有效数字。
   answer:
     type: tuple
     value: [7.566e-16*3000^4/3, 7.566e-16*3000^4]

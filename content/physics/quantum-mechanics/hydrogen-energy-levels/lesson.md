@@ -390,7 +390,7 @@ sliders:
 
 砷化镓（gallium arsenide）是一种半导体。把晶体里的一个镓原子换成硅原子，外层电子就多出一个。成键用不着它，它却被硅多出的一个正电荷拉着。这样的杂质叫作施主（donor）。
 
-四周的原子会被电荷微微拉偏，把吸引力减弱到真空里的$\frac1{12.9}$。电子在晶体里又像换了一个质量，约是$0.067m_{\mathrm e}$，叫作有效质量（effective mass）。这两个数当已知。
+四周的原子会被电荷微微拉偏，把吸引力减弱到真空里的$\frac1{12.9}$。电子在晶体里又像换了一个质量，约是$0.067m_{\mathrm e}$，叫作:term[有效质量]{id="physics.quantum-mechanics.effective-mass"}（effective mass）。这两个数当已知。
 
 把这个电子从:term[基态]{id="physics.quantum-mechanics.ground-state"}拉走，要多少能量？它的$a_\mu$有多长？
 

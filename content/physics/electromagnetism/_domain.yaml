@@ -1167,3 +1167,21 @@ glossary:
       正弦量写成$\operatorname{Re}\bigl(\tilde Xe^{i\omega t}\bigr)$时的复数$\tilde X$：模是振幅，辐角是初相位，对时间求导就是乘以$i\omega$。
     definedIn: physics.electromagnetism.ac-circuits
     anchor: def-complex-amplitude
+  - id: physics.electromagnetism.exchange-interaction
+    zh: |
+      交换作用
+    en: |
+      exchange interaction
+    brief: |
+      量子力学里的一种作用，让相邻原子的磁矩倾向于同向，或者反向。铁磁体里磁矩自发排齐靠的是它，它比磁矩之间的磁力强得多。
+    definedIn: physics.electromagnetism.magnetization
+    anchor: def-exchange-interaction
+  - id: physics.electromagnetism.curie-temperature
+    zh: |
+      居里温度
+    en: |
+      Curie temperature
+    brief: |
+      铁磁性消失、变成顺磁性的温度；高于它，热运动就把磁矩自发的排列打乱。铁的约是$1043\,\mathrm K$。
+    definedIn: physics.electromagnetism.magnetization
+    anchor: def-ferromagnetism

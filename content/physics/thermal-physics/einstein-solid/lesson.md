@@ -21,7 +21,7 @@ status: reviewed
 
 ### 一份能量有多大
 
-1900 年，普朗克（Max Planck）研究热辐射（thermal radiation）时，设想振子（oscillator）的能量只能一份一份地变。频率为$\nu$的振子，一份是$h\nu$，$h$是普朗克常量（Planck constant）。1905 年，爱因斯坦（Albert Einstein）把光也看成一份一份的，频率为$\nu$的[光子](lesson:physics.quantum-mechanics.photons#def-photon)（photon）能量正是$h\nu$。
+1900 年，普朗克（Max Planck）研究:term[热辐射]{id="physics.thermal-physics.thermal-radiation"}（thermal radiation）时，设想振子（oscillator）的能量只能一份一份地变。频率为$\nu$的振子，一份是$h\nu$，$h$是普朗克常量（Planck constant）。1905 年，爱因斯坦（Albert Einstein）把光也看成一份一份的，频率为$\nu$的[光子](lesson:physics.quantum-mechanics.photons#def-photon)（photon）能量正是$h\nu$。
 
 1907 年，他又往前走了一步：固体里原子的振动，也该这样算。
 
@@ -31,7 +31,7 @@ status: reviewed
 
 能级（energy level）间隔相等，每一级只有一个:term[微观态]{id="physics.thermal-physics.microstate"}（microstate），这是量子力学的结论，见[量子谐振子：升降算符](lesson:physics.quantum-mechanics.oscillator-ladder)。这里当作模型的设定。
 
-那里还会得到，最低一级的能量不是 0，是$\frac12h\nu$，叫作零点能（zero-point energy）。每个微观态的能量都加上同一个常数，[热容和熵都不变](lesson:physics.thermal-physics.partition-function#thm-energy-shift)。所以下面从最低一级算起，把它当作 0。
+那里还会得到，最低一级的能量不是 0，是$\frac12h\nu$，叫作:term[零点能]{id="physics.quantum-mechanics.zero-point-energy"}（zero-point energy）。每个微观态的能量都加上同一个常数，[热容和熵都不变](lesson:physics.thermal-physics.partition-function#thm-energy-shift)。所以下面从最低一级算起，把它当作 0。
 
 ### 一个振子平均有多少能量
 
@@ -280,5 +280,5 @@ $300\,\mathrm K$时，不在最低一级的只占${e^{-11.3}\approx1.2\times10^{
 
 ## 常见误区
 
-- 「:term[温度]{id="physics.thermal-physics.temperature"}趋于:term[绝对零度]{id="physics.thermal-physics.absolute-zero"}（absolute zero）时，原子就停在平衡位置不动了。」不对，振子停在最低一级，那一级仍有$\frac12h\nu$的能量。这样的能量拿不走，原子仍在平衡位置附近晃动。:term[热容]{id="physics.thermal-physics.heat-capacity"}趋于零，说的是它几乎不再多收能量，不是它没有能量。
+- 「:term[温度]{id="physics.thermal-physics.temperature"}趋于:term[绝对零度]{id="physics.thermal-physics.absolute-zero"}（absolute zero）时，原子就停在平衡位置不动了。」不对，振子停在最低一级，那一级仍有$\frac12h\nu$的能量。这样的能量拿不走，原子的位置仍旧散开，平均动能也不是 0。:term[热容]{id="physics.thermal-physics.heat-capacity"}趋于零，说的是它几乎不再多收能量，不是它没有能量。
 - 「到了$\theta_{\mathrm E}$，固体会忽然变样。」不对，热容在$\theta_{\mathrm E}$附近变得很平缓，没有哪个量跳一下。$\theta_{\mathrm E}$只告诉我们，温度比它高得多还是低得多时，该用哪一头的近似。

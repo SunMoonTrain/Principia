@@ -117,10 +117,10 @@ $$
 
 ### 把三个方向分开
 
-最简单的三维势能，是把[无限深方势阱](lesson:physics.quantum-mechanics.infinite-well#def-infinite-well)（infinite square well）在三个方向各用一次。
+最简单的三维势能，是把:term[无限深方势阱]{id="physics.quantum-mechanics.infinite-square-well"}（infinite square well）在三个方向各用一次。
 
 ::anchor{id="def-three-dimensional-box"}
-势能$V$在长方体${0<x<a}$、${0<y<b}$、${0<z<c}$里是 0，在别处是$+\infty$，这样的势能叫作三维势箱（three-dimensional box）。三条边相等时，叫立方盒子。
+势能$V$在长方体${0<x<a}$、${0<y<b}$、${0<z<c}$里是 0，在别处是$+\infty$，这样的势能叫作:term[三维势箱]{id="physics.quantum-mechanics.three-dimensional-box"}（three-dimensional box）。三条边相等时，叫立方盒子。
 
 读法：盒子里粒子不受力，六面墙都翻不过去。
 
@@ -224,7 +224,7 @@ $$
 边界情况：$\psi$和$i\psi$只差一个常数倍，线性相关，只算一个。简并度也不是粒子数，盒子里只有一个电子，$6E_0$的简并度照样是 3。
 
 ::anchor{id="thm-box-degeneracy"}
-定理：在三维势箱里，能级$E$的简并度，等于满足${E_{n_xn_yn_z}=E}$的正整数组$(n_x,n_y,n_z)$的个数。三个数相同、次序不同的，算不同的组。
+定理：在:term[三维势箱]{id="physics.quantum-mechanics.three-dimensional-box"}里，能级$E$的简并度，等于满足${E_{n_xn_yn_z}=E}$的正整数组$(n_x,n_y,n_z)$的个数。三个数相同、次序不同的，算不同的组。
 
 :::proof
 **证明**：这些$\psi_{n_xn_yn_z}$两两正交，所以[线性无关](lesson:math.linear-algebra.gram-schmidt#thm-orthogonal-independent)。由势箱能级的定理，能量为$E$的定态都是它们的线性组合，再也挑不出更多。
@@ -254,7 +254,7 @@ $\psi_{211}$和$\psi_{121}$的能量为什么相等？把立方盒子的$x$轴�
 也有的相等不是这样来的。
 
 ::anchor{id="def-accidental-degeneracy"}
-在势箱里，两组编号的能量相等，却不能靠对调相等的边把一组变成另一组，这样的简并叫作偶然简并（accidental degeneracy）。
+在:term[势箱]{id="physics.quantum-mechanics.three-dimensional-box"}里，两组编号的能量相等，却不能靠对调相等的边把一组变成另一组，这样的简并叫作偶然简并（accidental degeneracy）。
 
 例如立方盒子的$27E_0$。$(5,1,1)$和它的排列有 3 个，$(3,3,3)$也是 27，合起来简并度是 4：
 
@@ -310,13 +310,13 @@ $$
 
 开头的问题就有了答案。颜色来自困在空位里的电子，格子的大小定下它的能级。没有照过的晶体里没有这样的电子，可见光都透过去，所以无色。
 
-1931 年，莫尔沃（Erich Mollwo）比较了许多种这类晶体。他发现，色心吸收的频率近似反比于晶格常数的平方，势箱的能量正是这样变的。
+1931 年，莫尔沃（Erich Mollwo）比较了许多种这类晶体。他发现，色心吸收的频率近似反比于晶格常数的平方，:term[势箱]{id="physics.quantum-mechanics.three-dimensional-box"}的能量正是这样变的。
 
 ### 例 2　长歪了的纳米晶体
 
 有的半导体能长成几纳米到十几纳米大的小立方体，电子被关在里面，可以当作在盒子里。设有一粒没有长匀，$z$方向的边长是${c=1.05a}$，另两条边都是$a$。
 
-立方体的第二个:term[能级]{id="physics.quantum-mechanics.energy-level"}是$6E_0$。在这一粒里，它分成几个能级，各是多少，:term[简并度]{id="physics.quantum-mechanics.degeneracy"}是多少？这里${E_0=\frac{\pi^2\hbar^2}{2ma^2}}$。晶体里的电子像是换了一个质量，$m$取这个有效质量（effective mass）。
+立方体的第二个:term[能级]{id="physics.quantum-mechanics.energy-level"}是$6E_0$。在这一粒里，它分成几个能级，各是多少，:term[简并度]{id="physics.quantum-mechanics.degeneracy"}是多少？这里${E_0=\frac{\pi^2\hbar^2}{2ma^2}}$。晶体里的电子像是换了一个质量，$m$取这个:term[有效质量]{id="physics.quantum-mechanics.effective-mass"}（effective mass）。
 
 **为什么想到这么做**：原来相等的三个能量，$n_z$不同，受拉长的影响就不同。把三组编号逐个代进去。
 

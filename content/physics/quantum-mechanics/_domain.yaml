@@ -197,7 +197,7 @@ glossary:
     en: |
       energy level
     brief: |
-      原子各个定态的能量，只能取一些分立的值；按玻尔模型，氢原子的能级是$E_n\approx-\frac{13.6\,\mathrm{eV}}{n^2}$。
+      定态的能量，被束缚的粒子只能取一些分立的值；氢原子的能级是$E_n\approx-\frac{13.6\,\mathrm{eV}}{n^2}$，$n$是正整数。
     definedIn: physics.quantum-mechanics.bohr-model
     anchor: def-energy-level
   - id: physics.quantum-mechanics.ground-state
@@ -224,7 +224,7 @@ glossary:
     en: |
       quantum number
     brief: |
-      给定态编号的数，玻尔模型里是正整数$n=1,2,3,\dots$，它决定定态的能量和轨道半径。
+      给定态编号的数。玻尔模型里只有一个正整数$n$；氢原子按薛定谔方程要用$n$、$l$、$m$三个。
     definedIn: physics.quantum-mechanics.bohr-model
     anchor: def-energy-level
   - id: physics.quantum-mechanics.transition
@@ -251,7 +251,7 @@ glossary:
     en: |
       matter wave
     brief: |
-      能量为$E$、动量为$p$的实物粒子伴随的波，频率$\nu=\frac Eh$、波长$\lambda=\frac hp$，也叫德布罗意波；电子衍射证实了它。
+      能量为$E$、动量为$p$的实物粒子伴随的波，频率$\nu=\frac Eh$、波长$\lambda=\frac hp$，也叫德布罗意波；电子衍射证实了它。它的意义由波函数的玻恩规则给出。
     definedIn: physics.quantum-mechanics.matter-waves
     anchor: def-de-broglie
   - id: physics.quantum-mechanics.de-broglie-wavelength
@@ -767,3 +767,66 @@ glossary:
       把原子里的一个电子看作在一个中心势里运动时，它的三维定态的波函数$\psi(\vb r)$。
     definedIn: physics.quantum-mechanics.hydrogen-wavefunctions
     anchor: def-atomic-orbital
+  - id: physics.quantum-mechanics.potential-barrier
+    zh: |
+      势垒
+    en: |
+      potential barrier
+    brief: |
+      中间高、两边低的一段势能，简称垒。方势垒在宽$a$的一段里是正的常数$V_0$，两边是 0。
+    definedIn: physics.quantum-mechanics.tunneling
+    anchor: def-potential-barrier
+  - id: physics.quantum-mechanics.potential-step
+    zh: |
+      势阶
+    en: |
+      potential step
+    brief: |
+      只有一级台阶的势能：分界的左边是 0，右边是不为 0 的常数$V_0$。$V_0$为正是往上的台阶，为负是往下的。
+    definedIn: physics.quantum-mechanics.scattering-states
+    anchor: def-potential-step
+  - id: physics.quantum-mechanics.penetration-depth
+    zh: |
+      穿透深度
+    en: |
+      penetration depth
+    brief: |
+      经典禁区里势能是常数$V_0$时的长度$\frac\hbar{\sqrt{2m(V_0-E)}}$，$m$、$E$是粒子的质量、能量。墙无限厚时，每深入这么多，$\psi$变为原来的$\frac1e$。
+    definedIn: physics.quantum-mechanics.finite-well
+    anchor: def-penetration-depth
+  - id: physics.quantum-mechanics.free-particle
+    zh: |
+      自由粒子
+    en: |
+      free particle
+    brief: |
+      处处不受力的粒子，势能处处一样，取作 0。关在盒子里的不算，它碰到墙时受力。
+    definedIn: physics.quantum-mechanics.free-particle
+    anchor: def-free-particle
+  - id: physics.quantum-mechanics.quantization-rule
+    zh: |
+      量子化规则
+    en: |
+      quantization rule
+    brief: |
+      把经典力学里由位置、动量算出的量写成算符的办法：式子里的$x$换成$\hat x$，$p$换成${\hat p=-i\hbar\pdv{}x}$。$x$和$p$相乘时，先后要另作规定。
+    definedIn: physics.quantum-mechanics.momentum-operator
+    anchor: def-quantization-rule
+  - id: physics.quantum-mechanics.three-dimensional-box
+    zh: |
+      三维势箱
+    en: |
+      three-dimensional box
+    brief: |
+      在一个长方体里是 0、在别处是$+\infty$的势能。粒子在里面不受力，六面墙都翻不过去。
+    definedIn: physics.quantum-mechanics.three-dimensional-box
+    anchor: def-three-dimensional-box
+  - id: physics.quantum-mechanics.well-behaved-wave-function
+    zh: |
+      够好的波函数
+    en: |
+      well-behaved wave function
+    brief: |
+      归一化、处处连续，导数除有限个点外连续、在这些点左右极限都存在，远处$|\psi|$、$|\psi'|$都不超过$\frac C{x^2}$的$\psi(x)$，$C$是常数。
+    definedIn: physics.quantum-mechanics.momentum-operator
+    anchor: def-well-behaved

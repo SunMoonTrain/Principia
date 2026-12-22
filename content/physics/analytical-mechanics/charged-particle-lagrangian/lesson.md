@@ -61,7 +61,7 @@ $$
 ::anchor{id="def-minimal-coupling"}
 $m\dot{\vb{r}}$叫作机械动量（mechanical momentum），它和正则动量差$q\vb{A}$：$\vb{p}-q\vb{A}=m\dot{\vb{r}}$。从自由粒子（free particle）的$\frac{|\vb{p}|^2}{2m}$出发，把$\vb{p}$换成$\vb{p}-q\vb{A}$、再加上$q\varphi$，就得到带电粒子的$H$，这种引入电磁场的办法叫作最小耦合（minimal coupling）。
 
-为什么这样定义：电磁场只通过「正则动量换成机械动量」和势能$q\varphi$两处进入，不另加别的相互作用项，是最简单的办法；量子力学（quantum mechanics）里也这样把电磁场放进薛定谔方程（Schrödinger equation）。边界情况：粒子本身还有磁矩（magnetic moment）时，磁矩和磁场的相互作用要另加一项，不包含在最小耦合里。
+为什么这样定义：电磁场只通过「正则动量换成机械动量」和势能$q\varphi$两处进入，不另加别的相互作用项，是最简单的办法；量子力学（quantum mechanics）里也这样把电磁场放进:term[薛定谔方程]{id="physics.quantum-mechanics.schrodinger-equation"}（Schrödinger equation）。边界情况：粒子本身还有磁矩（magnetic moment）时，磁矩和磁场的相互作用要另加一项，不包含在最小耦合里。
 
 ### 规范变换
 
@@ -135,6 +135,6 @@ $\vb{A}_2-\vb{A}_1=\frac B2(y,x,0)=\nabla\bigl(\frac B2xy\bigr)$，两者差一�
 ## 常见误区
 
 - 「磁力不做功，所以:term[拉格朗日量]{id="physics.analytical-mechanics.lagrangian"}里用不着$\vb{A}$。」磁力和速度有关，必须由$q\dot{\vb{r}}\cdot\vb{A}$产生；不做功体现在能量$\frac12m|\dot{\vb{r}}|^2+q\varphi$里没有$\vb{A}$。
-- 「正则动量就是$m\vb{v}$。」正则动量是$m\vb{v}+q\vb{A}$，它依赖规范；守恒定律（conservation law）、量子力学里的动量算符（momentum operator）说的都是它。
+- 「正则动量就是$m\vb{v}$。」正则动量是$m\vb{v}+q\vb{A}$，它依赖规范；守恒定律（conservation law）、量子力学里的:term[动量算符]{id="physics.quantum-mechanics.momentum-operator"}（momentum operator）说的都是它。
 - 「电磁势的选法会改变粒子的运动。」规范变换只给拉格朗日量加上$q\frac{\dd\chi}{\dd t}$，运动方程不变。
 - 「带电粒子的能量是$T+U=\frac12m|\dot{\vb{r}}|^2+q\varphi-q\dot{\vb{r}}\cdot\vb{A}$。」能量是$H=\vb{p}\cdot\dot{\vb{r}}-L=\frac12m|\dot{\vb{r}}|^2+q\varphi$，:term[广义势]{id="physics.analytical-mechanics.generalized-potential"}里速度的一次项不进入能量。

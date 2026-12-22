@@ -23,7 +23,7 @@ status: reviewed
 
 [两能级系统与顺磁性](lesson:physics.thermal-physics.paramagnetism)里，磁矩互不理会。外加的磁场一撤，它们就散了。铁不一样，相邻的磁矩会互相拉齐，这就是铁磁性（ferromagnetism）的来历。
 
-拉齐它们的不是磁力，是量子力学的[交换作用](lesson:physics.electromagnetism.magnetization#def-ferromagnetism)（exchange interaction）。它只在挨得很近的原子之间才强。一个磁矩只管得到身边的几个邻居，一整块铁怎么会朝同一边？
+拉齐它们的不是磁力，是量子力学的[交换作用](lesson:physics.electromagnetism.magnetization#def-exchange-interaction)（exchange interaction）。它只在挨得很近的原子之间才强。一个磁矩只管得到身边的几个邻居，一整块铁怎么会朝同一边？
 
 为了看清这件事，把别的细节都丢掉，只留下一个最简单的模型。
 
@@ -167,7 +167,7 @@ $F$是偶函数，左边照样。到了$\pm1$，$F$仍是连续的，不会突�
 ### 自发磁化
 
 ::anchor{id="def-spontaneous-magnetization"}
-没有外磁场时，磁矩靠彼此的影响自己排齐，一片里的磁矩再多，平均磁矩也能长时间不为零，这叫作:term[自发磁化]{id="physics.thermal-physics.spontaneous-magnetization"}（spontaneous magnetization）。在伊辛模型里，它说的是没有外场时，自旋再多，平均自旋也能长时间停在一个不为零的值附近。
+没有外磁场时，磁矩靠彼此的影响自己排齐，一片里的磁矩再多，平均磁矩也能长时间不为零，这叫作:term[自发磁化]{id="physics.thermal-physics.spontaneous-magnetization"}（spontaneous magnetization）。在:term[伊辛模型]{id="physics.thermal-physics.ising-model"}里，它说的是没有外场时，自旋再多，平均自旋也能长时间停在一个不为零的值附近。
 
 为什么这样定义：顺磁的盐在磁场里也有磁化，那是外面拉出来的，磁场一撤就没有了。要分开这两种，就得说「没有外磁场」。
 

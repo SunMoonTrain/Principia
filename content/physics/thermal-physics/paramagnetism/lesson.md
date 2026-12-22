@@ -58,7 +58,7 @@ $$
 
 铜离子的磁矩沿磁场的分量，实际比$\mu_{\mathrm B}$大一成左右，随磁场的方向也有些不同。把式子里的$\mu_{\mathrm B}$都换成实际的值，定理照用。
 
-普通的蓝色硫酸铜晶体，上面第一条就过不了关。约一半铜离子和相邻的铜离子有交换作用（exchange interaction），它在这里让相邻的磁矩反着排。交换作用比磁矩之间的磁力强得多，见[磁化与束缚电流](lesson:physics.electromagnetism.magnetization#def-ferromagnetism)。$1\,\mathrm T$的磁场里，冷到$4.2\,\mathrm K$，换上实际的分量，磁化强度也比定理算的约小一成多，再冷差得更多。
+普通的蓝色硫酸铜晶体，上面第一条就过不了关。约一半铜离子和相邻的铜离子有交换作用（exchange interaction），它在这里让相邻的磁矩反着排。交换作用比磁矩之间的磁力强得多，见[磁化与束缚电流](lesson:physics.electromagnetism.magnetization#def-exchange-interaction)。$1\,\mathrm T$的磁场里，冷到$4.2\,\mathrm K$，换上实际的分量，磁化强度也比定理算的约小一成多，再冷差得更多。
 
 ### 居里定律
 

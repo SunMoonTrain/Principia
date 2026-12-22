@@ -21,7 +21,7 @@ status: reviewed
 
 ### 给电子的波找一个方程
 
-取一束动能确定的电子，沿$x$轴向右飞，不受力。由[德布罗意关系](lesson:physics.quantum-mechanics.matter-waves#def-de-broglie)，${E=h\nu}$，${p=\frac h\lambda}$。换成角频率（angular frequency）${\omega=2\pi\nu}$和波数（wave number）${k=\frac{2\pi}\lambda}$，就是
+取一束动能确定的电子，沿$x$轴向右飞，不受力。由:term[德布罗意关系]{id="physics.quantum-mechanics.de-broglie-relations"}（de Broglie relations），${E=h\nu}$，${p=\frac h\lambda}$。换成角频率（angular frequency）${\omega=2\pi\nu}$和波数（wave number）${k=\frac{2\pi}\lambda}$，就是
 
 $$
 E=\hbar\omega,\qquad p=\hbar k .
@@ -57,7 +57,7 @@ $$
 
 读法：右边第一项对应动能，来自$\psi$沿$x$弯曲的程度。第二项对应势能。两项加起来，定下每一处的$\psi$此刻变得多快、往哪个方向变。
 
-为什么这样规定：德布罗意关系和${E=\frac{p^2}{2m}+V}$是借来的。方程是照着它们凑出来的，不是推导出来的。
+为什么这样规定：:term[德布罗意关系]{id="physics.quantum-mechanics.de-broglie-relations"}和${E=\frac{p^2}{2m}+V}$是借来的。方程是照着它们凑出来的，不是推导出来的。
 
 它对不对，要由实验检验。1926 年，薛定谔用它三维的、不含时间的形式，算出了氢原子的:term[能级]{id="physics.quantum-mechanics.energy-level"}（energy level）。结果和[玻尔模型](lesson:physics.quantum-mechanics.bohr-model#thm-bohr-levels)的一样（见[氢原子的能级](lesson:physics.quantum-mechanics.hydrogen-energy-levels)），后来的大量实验也和它相符。所以它和:term[玻恩规则]{id="physics.quantum-mechanics.born-rule"}（Born rule）一样，是量子力学的一条基本假设。
 
@@ -76,7 +76,7 @@ $$
 [波函数与概率诠释](lesson:physics.quantum-mechanics.wavefunction#def-wave-function)留下了这个问题。先看方程本身。
 
 ::anchor{id="thm-real-solution"}
-定理：设$V$取实数值，$\psi$在一段时间里满足薛定谔方程，又始终取实数值。那么在这段时间里，$\psi$不随时间变。
+定理：设$V$取实数值，$\psi$在一段时间里满足:term[薛定谔方程]{id="physics.quantum-mechanics.schrodinger-equation"}，又始终取实数值。那么在这段时间里，$\psi$不随时间变。
 
 :::proof
 **证明**：方程左边是$i$乘一个实数，右边是实数。两者相等，只能都是 0，所以${\pdv\psi t=0}$。
@@ -110,11 +110,11 @@ $$
 
 读法：几列波各变各的，再加起来，和先加起来再变，结果一样。
 
-波函数那一节的[假设二](lesson:physics.quantum-mechanics.wavefunction#def-two-paths)说，两条路都开着、又没有留下痕迹时，波函数正比于${\psi_1+\psi_2}$。这句话要在每一刻都成立。$\psi_1$、$\psi_2$各自照方程变，它们的和也就照方程变，两条假设不打架。[一般的叠加](lesson:physics.quantum-mechanics.wavefunction#def-superposition)也一样。
+波函数那一节的[假设二](lesson:physics.quantum-mechanics.wavefunction#def-two-paths)说，两条路都开着、又没有留下痕迹时，:term[波函数]{id="physics.quantum-mechanics.wave-function"}正比于${\psi_1+\psi_2}$。这句话要在每一刻都成立。$\psi_1$、$\psi_2$各自照方程变，它们的和也就照方程变，两条假设不打架。[一般的叠加](lesson:physics.quantum-mechanics.wavefunction#def-superposition)也一样。
 
 要是方程里有$\psi^2$这样的项，两个解的和一般不再是解，假设二就不能每一刻都对。
 
-边界情况：只有一项时，$c\psi$也是解。所以乘上归一化用的常数，或者乘上[常数相位](lesson:physics.quantum-mechanics.wavefunction#def-relative-phase)$e^{i\alpha}$，仍旧是解。
+边界情况：只有一项时，$c\psi$也是解。所以乘上:term[归一化]{id="physics.quantum-mechanics.normalization"}（normalization）用的常数，或者乘上[常数相位](lesson:physics.quantum-mechanics.wavefunction#def-relative-phase)$e^{i\alpha}$，仍旧是解。
 
 ### 概率流
 
@@ -123,7 +123,7 @@ $$
 一个电子的概率也这样流动吗？概率密度（probability density）是$|\psi|^2$，还缺一个量，说每秒流过某一处的概率有多少。
 
 ::anchor{id="def-probability-current"}
-对:term[波函数]{id="physics.quantum-mechanics.wave-function"}$\psi(x,t)$，${j=\frac{\hbar}{2mi}\Bigl(\psi^*\pdv{\psi}{x}-\psi\pdv{\psi^*}{x}\Bigr)=\frac\hbar m\Im\Bigl(\psi^*\pdv{\psi}{x}\Bigr)}$叫作:term[概率流]{id="physics.quantum-mechanics.probability-current"}（probability current）。$V$取实数值、$\psi$已经:term[归一化]{id="physics.quantum-mechanics.normalization"}（normalization）时，$j(x,t)$就是时刻$t$每秒净流过$x$处的概率，向右为正。
+对:term[波函数]{id="physics.quantum-mechanics.wave-function"}$\psi(x,t)$，${j=\frac{\hbar}{2mi}\Bigl(\psi^*\pdv{\psi}{x}-\psi\pdv{\psi^*}{x}\Bigr)=\frac\hbar m\Im\Bigl(\psi^*\pdv{\psi}{x}\Bigr)}$叫作:term[概率流]{id="physics.quantum-mechanics.probability-current"}（probability current）。$V$取实数值、$\psi$已经:term[归一化]{id="physics.quantum-mechanics.normalization"}时，$j(x,t)$就是时刻$t$每秒净流过$x$处的概率，向右为正。
 
 读法：${j>0}$，概率在这一处向右流。${j<0}$，向左流。两个写法相等，因为一个复数减去它的共轭，等于$2i$乘它的虚部。$j$以$\mathrm{s^{-1}}$为单位，正是每秒多少概率。
 
@@ -221,7 +221,7 @@ $V$像上面那样有跳跃时，这条定理照样成立，因为证明只用�
 $e^{i(kx-\omega t)}$就是一维的[平面波](lesson:physics.oscillations-waves.waves-in-3d#def-wavefront)（plane wave）。它不能:term[归一化]{id="physics.quantum-mechanics.normalization"}，$|\psi|^2$当不了概率密度，$j$也要另外解释。
 
 ::anchor{id="thm-two-wave-current"}
-定理（两列平面波的概率流）：设$k$是正数，$A$、$B$是复常数，${\psi=Ae^{i(kx-\omega t)}+Be^{i(-kx-\omega t)}}$。那么在每一处、每一时刻，:term[概率流]{id="physics.quantum-mechanics.probability-current"}都是${j=\frac{\hbar k}m\bigl(|A|^2-|B|^2\bigr)}$。
+定理（两列平面波的:term[概率流]{id="physics.quantum-mechanics.probability-current"}）：设$k$是正数，$A$、$B$是复常数，${\psi=Ae^{i(kx-\omega t)}+Be^{i(-kx-\omega t)}}$。那么在每一处、每一时刻，概率流都是${j=\frac{\hbar k}m\bigl(|A|^2-|B|^2\bigr)}$。
 
 :::proof
 **证明**：时间因子$e^{-i\omega t}$的模是 1，和它的共轭相乘就消去了。所以

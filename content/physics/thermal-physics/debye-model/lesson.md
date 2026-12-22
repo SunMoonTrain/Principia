@@ -224,7 +224,7 @@ $$
 
 再和爱因斯坦模型比。那里只有一种频率，冷到一定程度，全部振子一起冻住，热容就按$e^{-\theta_{\mathrm E}/T}$往下掉。晶体里却还有长得多的波，一份能量小得多，冷到几开仍给得起。频率越低的越少，所以热容仍在减小，只是慢得多。
 
-[两能级系统与顺磁性](lesson:physics.thermal-physics.paramagnetism)说过，晶体振动的热容在$1\,\mathrm K$上下，每摩尔约千分之几焦每开。照$T^3$定律，$\theta_{\mathrm D}$是一百来开的软晶体约给$0.002\,\mathrm{J/(mol\cdot K)}$，对得上。铜硬一些，热容只有它的约四十分之一。
+[两能级系统与顺磁性](lesson:physics.thermal-physics.paramagnetism)说过，晶体振动的热容在$1\,\mathrm K$上下，每摩尔约千分之几焦每开。照:term[$T^3$定律]{id="physics.thermal-physics.t-cubed-law"}，$\theta_{\mathrm D}$是一百来开的软晶体约给$0.002\,\mathrm{J/(mol\cdot K)}$，对得上。铜硬一些，热容只有它的约四十分之一。
 
 ## 几何图像
 
@@ -261,7 +261,7 @@ sliders:
 
 量得铜里纵波的:term[声速]{id="physics.oscillations-waves.speed-of-sound"}是$4760\,\mathrm{m/s}$，横波的是$2325\,\mathrm{m/s}$。由密度和摩尔质量（molar mass），每立方米有$8.49\times10^{28}$个铜原子。求它的:term[德拜温度]{id="physics.thermal-physics.debye-temperature"}，再求$10\,\mathrm K$时原子振动的:term[定容摩尔热容]{id="physics.thermal-physics.constant-volume-heat-capacity"}。
 
-**为什么想到这么做**：:term[德拜模型]{id="physics.thermal-physics.debye-model"}里的$\theta_{\mathrm D}$不必由:term[热容]{id="physics.thermal-physics.heat-capacity"}去凑，有声速和$\frac NV$就能算。有了它，先看$10\,\mathrm K$够不够冷，再决定用完整的积分还是$T^3$定律。
+**为什么想到这么做**：:term[德拜模型]{id="physics.thermal-physics.debye-model"}里的$\theta_{\mathrm D}$不必由:term[热容]{id="physics.thermal-physics.heat-capacity"}去凑，有声速和$\frac NV$就能算。有了它，先看$10\,\mathrm K$够不够冷，再决定用完整的积分还是:term[$T^3$定律]{id="physics.thermal-physics.t-cubed-law"}。
 
 **推导**：平均声速由${\frac3{v^3}=\frac1{4760^3}+\frac2{2325^3}}$定出，是${v\approx2612\,\mathrm{m/s}}$。要平均的是三次方的倒数，三个数直接平均会得到 3137，那就错了。于是
 
@@ -291,7 +291,7 @@ $$
 
 [热力学第三定律](lesson:physics.thermal-physics.third-law)例 1 有一块晶体，$10\,\mathrm K$以下的:term[摩尔热容]{id="physics.thermal-physics.molar-heat-capacity"}（molar heat capacity）是${C_{\mathrm m}=aT^3}$，${a=4.8\times10^{-5}\,\mathrm{J/(mol\cdot K^4)}}$。把它当作一种原子组成的晶体，它的:term[德拜温度]{id="physics.thermal-physics.debye-temperature"}是多少？能不能断定它是铜？
 
-**为什么想到这么做**：$T^3$定律里只有$\theta_{\mathrm D}$一个数不知道，系数$a$正好把它定下来。压强不变和体积不变的:term[热容]{id="physics.thermal-physics.heat-capacity"}，在这样低的:term[温度]{id="physics.thermal-physics.temperature"}几乎没有差别，不去分。
+**为什么想到这么做**：:term[$T^3$定律]{id="physics.thermal-physics.t-cubed-law"}里只有$\theta_{\mathrm D}$一个数不知道，系数$a$正好把它定下来。压强不变和体积不变的:term[热容]{id="physics.thermal-physics.heat-capacity"}，在这样低的:term[温度]{id="physics.thermal-physics.temperature"}几乎没有差别，不去分。
 
 **推导**：由${a=\frac{12\pi^4R}{5\theta_{\mathrm D}^3}}$，
 

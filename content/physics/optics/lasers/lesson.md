@@ -19,7 +19,7 @@ status: reviewed
 
 ### 受激辐射和光的放大
 
-原子有能量为$E_1$、$E_2$（$E_1<E_2$）的两个能级，频率$\nu=\frac{E_2-E_1}h$的光子（photon）和它打交道的方式有三种（见[原子的辐射跃迁与选择定则](lesson:physics.quantum-mechanics.radiative-transitions)）：低能级的原子吸收一个光子跃迁到高能级；高能级的原子自己跳下来，放出一个方向、相位都随机的光子，即自发辐射（spontaneous emission）；高能级的原子被一个路过的光子「诱发」跳下来，放出一个和它一模一样的光子，频率、方向、相位、偏振（polarization）都相同，即受激辐射（stimulated emission）。爱因斯坦在 1917 年指出，两个能级的简并度相同时，吸收和受激辐射的爱因斯坦系数（Einstein coefficients）相等，一个光子引起吸收和引起受激辐射的机会一样大。
+原子有能量为$E_1$、$E_2$（$E_1<E_2$）的两个能级，频率$\nu=\frac{E_2-E_1}h$的光子（photon）和它打交道的方式有三种（见[原子的辐射跃迁与选择定则](lesson:physics.quantum-mechanics.radiative-transitions)）：低能级的原子吸收一个光子跃迁到高能级；高能级的原子自己跳下来，放出一个方向、相位都随机的光子，即自发辐射（spontaneous emission）；高能级的原子被一个路过的光子「诱发」跳下来，放出一个和它一模一样的光子，频率、方向、相位、偏振（polarization）都相同，即受激辐射（stimulated emission）。爱因斯坦在 1917 年指出，两个能级的简并度（degeneracy）相同时，吸收和受激辐射的爱因斯坦系数（Einstein coefficients）相等，一个光子引起吸收和引起受激辐射的机会一样大。
 
 所以一束光穿过一群原子时，受激辐射给它添光子，吸收从它那里拿走光子，两者的速率分别正比于高能级、低能级上的原子数$N_2$、$N_1$。受激辐射添进来的光子和原来的光同频率、同方向、同相位，相干地叠加上去，光就被放大了；可吸收同样多时，净效果取决于$N_2-N_1$的正负。
 

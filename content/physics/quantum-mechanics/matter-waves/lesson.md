@@ -22,7 +22,7 @@ status: reviewed
 [光子与光电效应](lesson:physics.quantum-mechanics.photons)说，频率为$\nu$的光由能量$E=h\nu$的:term[光子]{id="physics.quantum-mechanics.photon"}组成；光子还带有动量（momentum），大小$p=\frac h\lambda$（见[康普顿散射](lesson:physics.quantum-mechanics.compton-scattering#thm-photon-momentum)）。描述波的$\nu$、$\lambda$和描述粒子的$E$、$p$，由:term[普朗克常量]{id="physics.quantum-mechanics.planck-constant"}（Planck constant）$h$连在一起。
 
 ::anchor{id="def-de-broglie"}
-1924 年，德布罗意（Louis de Broglie）在博士论文里反过来设想：能量为$E$、动量为$p$的实物粒子（material particle）也伴随着一列频率$\nu=\frac Eh$、波长$\lambda=\frac hp$的波。这两个关系叫作德布罗意关系（de Broglie relations），这种波叫作:term[物质波]{id="physics.quantum-mechanics.matter-wave"}（matter wave），也叫德布罗意波（de Broglie wave），$\lambda$叫作:term[德布罗意波长]{id="physics.quantum-mechanics.de-broglie-wavelength"}（de Broglie wavelength）。
+1924 年，德布罗意（Louis de Broglie）在博士论文里反过来设想：能量为$E$、动量为$p$的实物粒子（material particle）也伴随着一列频率$\nu=\frac Eh$、波长$\lambda=\frac hp$的波。这两个关系叫作:term[德布罗意关系]{id="physics.quantum-mechanics.de-broglie-relations"}（de Broglie relations），这种波叫作:term[物质波]{id="physics.quantum-mechanics.matter-wave"}（matter wave），也叫德布罗意波（de Broglie wave），$\lambda$叫作:term[德布罗意波长]{id="physics.quantum-mechanics.de-broglie-wavelength"}（de Broglie wavelength）。
 
 为什么这样定义：光子正好满足这两个关系，德布罗意让实物粒子和光一视同仁。边界情况：宏观物体的波长短得测不出，质量$0.145\,\mathrm{kg}$的棒球以$40\,\mathrm{m/s}$飞行，$\lambda\approx1.1\times10^{-34}\,\mathrm m$，比原子核（nucleus，约$10^{-15}\,\mathrm m$）还小十九个数量级。
 

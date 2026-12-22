@@ -1402,3 +1402,12 @@ glossary:
       以波矢的三个分量$k_x$、$k_y$、$k_z$为坐标的空间。盒子里的波，每一种样子是其中的一个点，它到原点的距离就是波数$k$。
     definedIn: physics.thermal-physics.density-of-states
     anchor: def-k-space
+  - id: physics.thermal-physics.effusion
+    zh: |
+      泻流
+    en: |
+      effusion
+    brief: |
+      器壁薄，外面是真空，小孔又比分子的平均自由程小得多时，分子一个一个各自穿过孔飞出去。孔大得多、气体成股喷出的不是。
+    definedIn: physics.thermal-physics.maxwell-speed-distribution
+    anchor: def-effusion

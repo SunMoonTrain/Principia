@@ -27,7 +27,7 @@ status: reviewed
 
 设一个粒子关在长方体盒子里，质量是$m$。盒子的边长是$a$、$b$、$c$。体积记作$V$，墙无限高，里面势能处处是 0。粒子的速率远小于光速，内部只算一个状态。
 
-[三维势箱的定理](lesson:physics.quantum-mechanics.three-dimensional-box#thm-box-levels)给出了全部定态（stationary state）。每一组正整数$(n_x,n_y,n_z)$定下一个，它的波矢（wave vector）和能量是
+[三维势箱](lesson:physics.quantum-mechanics.three-dimensional-box#thm-box-levels)（three-dimensional box）的定理给出了全部定态（stationary state）。每一组正整数$(n_x,n_y,n_z)$定下一个，它的波矢（wave vector）和能量是
 
 $$
 \vb k=\Bigl(\frac{n_x\pi}a,\ \frac{n_y\pi}b,\ \frac{n_z\pi}c\Bigr),\qquad\varepsilon=\frac{\hbar^2k^2}{2m},\qquad k=|\vb k| .
@@ -38,7 +38,7 @@ $$
 能量相同的定态还可以叠加出别的定态，要数的是线性无关（linearly independent）的有几个。[它正好等于正整数组的个数](lesson:physics.quantum-mechanics.three-dimensional-box#thm-box-degeneracy)。所以下面说一个状态，指的就是一组编号。
 
 ::anchor{id="def-k-space"}
-以波矢的三个分量$k_x$、$k_y$、$k_z$为坐标的空间，叫作波数空间（k-space）。盒子里粒子的每个状态，是其中的一个点。
+以波矢的三个分量$k_x$、$k_y$、$k_z$为坐标的空间，叫作:term[波数空间]{id="physics.thermal-physics.k-space"}（k-space）。盒子里粒子的每个状态，是其中的一个点。
 
 为什么这样定义：能量只和$k$有关，而$k$就是这个点到原点的距离。「能量不超过某个值的状态有几个」，就变成了「球里有几个点」。
 
@@ -77,7 +77,7 @@ $$
 最后，三条边都不比$L$短，${D\le\frac{\sqrt3\,\pi}L}$。于是${3t\le\frac{3\sqrt3\,\pi}{KL}}$，而$3\sqrt3\,\pi$约是 16.3，小于 17。
 :::
 
-读法：每个状态在波数空间里占一格，体积是$\frac{\pi^3}V$。球的八分之一里装得下几格，就约有几个状态。
+读法：每个状态在:term[波数空间]{id="physics.thermal-physics.k-space"}里占一格，体积是$\frac{\pi^3}V$。球的八分之一里装得下几格，就约有几个状态。
 
 误差从哪里来，证明里也看得见：数漏的地方都在球面下边，是厚度不超过$D$的一层，来自球面切到的方格。球比方格大得多时，这样的方格，个数大致和球面积成正比，也就是和$K^2$成正比。状态的总数却大致和$K^3$成正比。所以球越大，误差占的比例大致越小。
 
@@ -163,7 +163,7 @@ $$
 
 把$\cos\omega t$换成$\sin\omega t$，方程照样成立。那只是起振早晚差了四分之一个周期，空间的样子没有变，不另算一种。所以数驻波，数的是空间的样子，几种样子频率相同时，只数线性无关的。对空气里的声音，一种样子就是一个振子（oscillator）。
 
-粒子那边不用另作这个规定。定态的时间因子由能量定死了。把计时的起点挪一挪，整个波函数只多乘一个常数，本来就是同一个状态。
+粒子那边不用另作这个规定。定态的时间因子由能量定死了。把计时的起点挪一挪，整个波函数（wave function）只多乘一个常数，本来就是同一个状态。
 
 $k_x$取哪些值，由墙来定。墙是硬的，贴着墙的空气不能朝墙里动，也不能离开。那里的压强要是沿垂直于墙的方向还在变，空气就会被推动。所以在墙上，$\psi$沿法向的偏导数（partial derivative）是 0。
 

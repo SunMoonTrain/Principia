@@ -27,7 +27,7 @@ status: reviewed
 
 取一条轴，穿过氮原子，垂直于三个氢原子的平面。氮离平面多远记作$x$，平面在${x=0}$处。氮和三个氢沿这条轴相对运动，像一个粒子在直线上动，质量约是氢原子的两倍半。这是一维的模型，分子的转动和别的振动都没有算。
 
-$V(x)$有两个谷，在${x=0}$的两侧，中间隔着一道约$0.25\,\mathrm{eV}$高的垒。把分子照一下镜子，氮就换到了另一侧，能量不变。所以${V(-x)=V(x)}$，$V$是偶函数（even function）。
+$V(x)$有两个谷，在${x=0}$的两侧，中间隔着一道约$0.25\,\mathrm{eV}$高的:term[垒]{id="physics.quantum-mechanics.potential-barrier"}（potential barrier）。把分子照一下镜子，氮就换到了另一侧，能量不变。所以${V(-x)=V(x)}$，$V$是偶函数（even function）。
 
 :term[波函数]{id="physics.quantum-mechanics.wave-function"}（wave function）也可以照镜子，由$\psi(x)$得到$\psi(-x)$。有的波函数照出来和原来一样，有的只多一个负号。多数波函数，两样都不是。
 
@@ -67,7 +67,7 @@ $V$跳跃的点上，$\phi$和$\phi'$也连续。墙上$\phi$也是 0。$|\phi|^
 
 读法：翻转以后还是同一个能量的状态。一个能量又只有一个状态，所以翻出来的只能是它自己。
 
-不简并的定理只要求一头合条件。这里$V$左右对称，一头合，另一头也就合。
+不:term[简并]{id="physics.quantum-mechanics.degeneracy"}（degeneracy）的定理只要求一头合条件。这里$V$左右对称，一头合，另一头也就合。
 
 开头的问题答了一半。氨分子最低的两个状态，每一个都是偶的或奇的，没有别的可能。
 
@@ -87,7 +87,7 @@ $V$跳跃的点上，$\phi$和$\phi'$也连续。墙上$\phi$也是 0。$|\phi|^
 
 读法：节点是曲线在半路上碰到横轴的地方。那一点的概率密度是 0。
 
-为什么可以取实函数：不简并的定理条件满足时，束缚态的波函数是一个实函数[乘一个复常数](lesson:physics.quantum-mechanics.bound-states#thm-nondegenerate)。这个常数不是 0，零点还在原处。取成实函数，才说得上正负，才画得出曲线。
+为什么可以取实函数：不:term[简并]{id="physics.quantum-mechanics.degeneracy"}的定理条件满足时，束缚态的波函数是一个实函数[乘一个复常数](lesson:physics.quantum-mechanics.bound-states#thm-nondegenerate)。这个常数不是 0，零点还在原处。取成实函数，才说得上正负，才画得出曲线。
 
 为什么两头不算：每个束缚态在两头都要收住。人人都有的 0，分不出谁是谁。
 
@@ -174,7 +174,7 @@ $V$跳跃的地方，$\psi$和$\psi'$[都连续](lesson:physics.quantum-mechanic
 
 最低的两个状态，$\psi_1$是偶的，$\psi_2$是奇的，只在正中间有一个:term[节点]{id="physics.quantum-mechanics.node"}。单看右边一个谷，两条曲线都是一个峰，几乎一样。左边也几乎一样，只差一个负号。
 
-两者真正的不同，在正中间的垒里，那里$\psi$很小。下面把这句话写成一个等式。
+两者真正的不同，在正中间的:term[垒]{id="physics.quantum-mechanics.potential-barrier"}里，那里$\psi$很小。下面把这句话写成一个等式。
 
 ::anchor{id="thm-doublet"}
 定理：设$V$同时满足[宇称的定理](lesson:physics.quantum-mechanics.parity-and-nodes#thm-parity)和[节点定理](lesson:physics.quantum-mechanics.parity-and-nodes#thm-nodes)的条件，最低的两个能级${E_1<E_2}$都低于$V_\infty$。$\psi_1$、$\psi_2$取成实函数，在${x>0}$处都取正值。那么${E_2-E_1=\frac{\hbar^2}{2m}\cdot\frac{\psi_1(0)\,\psi_2'(0)}I}$，这里$I$是$\psi_1\psi_2$从正中间到右头的积分。
@@ -205,7 +205,7 @@ $$
 
 垒一点点加厚，剩到正中间的$\psi$大致按指数变小，见[势垒与隧穿](lesson:physics.quantum-mechanics.tunneling)。
 
-边界情况：把垒换成一堵无限高的墙，墙上${\psi_1(0)=0}$，差就变成 0。两个能级合成一个，有两个状态。不简并的定理恰好在这时候失效，前后对得上。只要墙不是无限高，差就不是 0，只是可以小得惊人，见第 7、8 题。
+边界情况：把垒换成一堵无限高的墙，墙上${\psi_1(0)=0}$，差就变成 0。两个能级合成一个，有两个状态。不:term[简并]{id="physics.quantum-mechanics.degeneracy"}的定理恰好在这时候失效，前后对得上。只要墙不是无限高，差就不是 0，只是可以小得惊人，见第 7、8 题。
 
 ## 几何图像
 
@@ -215,7 +215,7 @@ $$
 
 右边是最低的四个:term[束缚态]{id="physics.quantum-mechanics.bound-state"}，圆点是:term[节点]{id="physics.quantum-mechanics.node"}。从下往上数，节点是 0、1、2、3 个，:term[宇称]{id="physics.quantum-mechanics.parity"}是偶、奇、偶、奇。
 
-再两条两条地看。$\psi_1$和$\psi_2$的右半边几乎重合，左半边正好相反。$\psi_3$和$\psi_4$也是一对，在每个谷里各变号一次。它们离垒顶近，$\psi$在垒里没有变得那么小，所以$E_3$、$E_4$分得开一些。
+再两条两条地看。$\psi_1$和$\psi_2$的右半边几乎重合，左半边正好相反。$\psi_3$和$\psi_4$也是一对，在每个谷里各变号一次。它们离垒顶近，$\psi$在:term[垒]{id="physics.quantum-mechanics.potential-barrier"}里没有变得那么小，所以$E_3$、$E_4$分得开一些。
 
 ## 例题
 
@@ -247,7 +247,7 @@ $$
 
 （3）能级差大约正比于$\frac1m\psi_1(0)\psi_2'(0)$。氨的$m$约是$2.5\,\mathrm u$，重氨约是$4.2\,\mathrm u$。单靠前面的$\frac1m$，只会小到约六成。
 
-其余的来自$\psi$。在垒里${\psi''=\frac{2m}{\hbar^2}(V-E)\psi}$，$m$大了，曲线弯离横轴更厉害，剩到正中间的更少。
+其余的来自$\psi$。在:term[垒]{id="physics.quantum-mechanics.potential-barrier"}里${\psi''=\frac{2m}{\hbar^2}(V-E)\psi}$，$m$大了，曲线弯离横轴更厉害，剩到正中间的更少。
 
 拿几何图像里那个模型去算，只改质量，别的都不动。正中间的$\psi_1$和峰高之比，氨约是$\frac1{25}$，重氨约是$\frac1{100}$。频率由$23.6\,\mathrm{GHz}$降到$1.4\,\mathrm{GHz}$。
 
@@ -255,7 +255,7 @@ $$
 
 ### 例 2　把冰压紧，两个谷并成一个
 
-冰里，每个氢原子核都夹在两个氧原子之间，靠近其中一个。换到靠近另一个的位置，也一样待得住，所以它的势能也有两个谷。把冰越压越紧，两个氧越来越近，中间的垒越来越矮。
+冰里，每个氢原子核都夹在两个氧原子之间，靠近其中一个。换到靠近另一个的位置，也一样待得住，所以它的势能也有两个谷。把冰越压越紧，两个氧越来越近，中间的:term[垒]{id="physics.quantum-mechanics.potential-barrier"}越来越矮。
 
 1996 年前后，有人用红外光照高压下的冰。从约$60\,\mathrm{GPa}$起，看到了氢停在正中间的迹象。那是大气压的六十万倍。
 

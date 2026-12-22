@@ -35,7 +35,7 @@ status: reviewed
 为什么这样定义：$\hbar$和角动量的单位相同，这样选才对得上:term[里德伯公式]{id="physics.quantum-mechanics.rydberg-formula"}（下面）。边界情况：$n$不能取 0，$L=0$时电子沿直线穿过原子核，没有圆轨道。
 
 ::anchor{id="def-transition"}
-假设三：原子从一个定态变到另一个定态，叫作:term[跃迁]{id="physics.quantum-mechanics.transition"}（transition）。把$L=n\hbar$的定态的能量记作$E_n$，从$E_{n_2}$跃迁到较低的$E_{n_1}$时放出一个:term[光子]{id="physics.quantum-mechanics.photon"}（photon），反过来吸收一个，光子的频率满足$h\nu=E_{n_2}-E_{n_1}$，这叫作频率条件（frequency condition）。
+假设三：原子从一个定态变到另一个定态，叫作:term[跃迁]{id="physics.quantum-mechanics.transition"}（transition）。把$L=n\hbar$的定态的能量记作$E_n$，从$E_{n_2}$跃迁到较低的$E_{n_1}$时放出一个:term[光子]{id="physics.quantum-mechanics.photon"}（photon），反过来吸收一个，光子的频率满足$h\nu=E_{n_2}-E_{n_1}$，这叫作:term[频率条件]{id="physics.quantum-mechanics.frequency-condition"}（frequency condition）。
 
 为什么这样定义：这就是能量守恒，也是[氢原子光谱](lesson:physics.quantum-mechanics.hydrogen-spectrum)里光子能量为两项之差的原因，[激光](lesson:physics.optics.lasers)用的也是它。边界情况：光子的频率一般不等于电子绕核转动的频率，经典理论却以为两者相等（第 5 题）。
 
@@ -59,13 +59,13 @@ $a_0\approx5.29\times10^{-11}\,\mathrm m$叫作:term[玻尔半径]{id="physics.q
 由$m_{\mathrm e}v_nr_n=n\hbar$，电子的速率$v_n=\frac{v_1}n$，$v_1\approx2.19\times10^6\,\mathrm{m/s}$，约为光速的$\frac1{137}$，不考虑相对论是合理的。
 
 ::anchor{id="def-ionization-energy"}
-把电子从基态移到无穷远处至少要给的能量，叫作氢原子的电离能（ionization energy），按定理是$-E_1\approx13.606\,\mathrm{eV}$。
+把电子从基态移到无穷远处至少要给的能量，叫作氢原子的:term[电离能]{id="physics.quantum-mechanics.ionization-energy"}（ionization energy），按定理是$-E_1\approx13.606\,\mathrm{eV}$。
 
 为什么这样定义：它能直接测量，计入原子核的运动（见下面）算出$13.598\,\mathrm{eV}$，和实测相符；[质能关系](lesson:physics.special-relativity.mass-energy)那一节说的氢原子的$13.6\,\mathrm{eV}$，就是这个实测的约$13.598\,\mathrm{eV}$。边界情况：给的能量更多时，多出的部分成为电子离开后的动能。
 
 ### 里德伯常量的由来
 
-由频率条件和$E_n$，
+由:term[频率条件]{id="physics.quantum-mechanics.frequency-condition"}和$E_n$，
 
 $$
 \frac1\lambda=\frac{E_{n_2}-E_{n_1}}{hc}=R_\infty\Bigl(\frac1{n_1^2}-\frac1{n_2^2}\Bigr),\qquad R_\infty=\frac{m_{\mathrm e}e^4}{8\varepsilon_0^2h^3c}.
@@ -91,7 +91,7 @@ $$
 
 按原子核不动的:term[玻尔模型]{id="physics.quantum-mechanics.bohr-model"}，求氢原子从$n=3$:term[跃迁]{id="physics.quantum-mechanics.transition"}到$n=2$时放出的:term[光子]{id="physics.quantum-mechanics.photon"}在真空中的波长。计入原子核的运动呢？
 
-**为什么想到这么做**：由频率条件，$\frac1\lambda=R_\infty\bigl(\frac14-\frac19\bigr)=\frac5{36}R_\infty$。$R_\infty$和电子的质量成正比，计入原子核的运动，就是把$m_{\mathrm e}$换成$\mu$，也就是把$R_\infty$换成$R_{\mathrm H}$。
+**为什么想到这么做**：由:term[频率条件]{id="physics.quantum-mechanics.frequency-condition"}，$\frac1\lambda=R_\infty\bigl(\frac14-\frac19\bigr)=\frac5{36}R_\infty$。$R_\infty$和电子的质量成正比，计入原子核的运动，就是把$m_{\mathrm e}$换成$\mu$，也就是把$R_\infty$换成$R_{\mathrm H}$。
 
 **推导**：$\lambda=\frac{36}{5R_\infty}=\frac{36}{5\times1.097\,373\times10^7}\,\mathrm m\approx656.11\,\mathrm{nm}$。换成$R_{\mathrm H}$，波长乘上$1+\frac{m_{\mathrm e}}{m_{\mathrm p}}\approx1.000\,545$，得$656.47\,\mathrm{nm}$；换到空气中是$656.29\,\mathrm{nm}$，实测空气中是$656.28\,\mathrm{nm}$，第五位的差来自精细结构等修正。
 

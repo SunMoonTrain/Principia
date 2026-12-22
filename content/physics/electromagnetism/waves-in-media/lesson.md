@@ -48,7 +48,7 @@ status: reviewed
 
 ### 静电的介电常量和光的折射率
 
-水的:term[相对介电常量]{id="physics.electromagnetism.relative-permittivity"}约为$80$（见[电位移与线性电介质](lesson:physics.electromagnetism.electric-displacement#def-permittivity)），按上面的式子，水的:term[折射率]{id="physics.electromagnetism.refractive-index"}该是$\sqrt{80}\approx8.9$，可光在水里的折射率只有$1.33$，对应的相对介电常量只有约$1.8$。毛病出在频率上：$80$是:term[电场]{id="physics.electromagnetism.electric-field"}不变或变化很慢时的值，那时极性的水分子来得及跟着电场转向；可见光的频率约$5\times10^{14}\,\mathrm{Hz}$，分子转不过来，只有电子云还能跟着电场振动，极化弱得多（见[电介质与极化](lesson:physics.electromagnetism.polarization)第 7 题）。
+水的:term[相对介电常量]{id="physics.electromagnetism.relative-permittivity"}约为$80$（见[电位移与线性电介质](lesson:physics.electromagnetism.electric-displacement#def-permittivity)），按上面的式子，水的:term[折射率]{id="physics.electromagnetism.refractive-index"}该是$\sqrt{80}\approx8.9$，可光在水里的折射率只有$1.33$，对应的相对介电常量只有约$1.8$。毛病出在频率上：$80$是:term[电场]{id="physics.electromagnetism.electric-field"}不变或变化很慢时的值，那时极性的水分子来得及跟着电场转向；可见光的频率约$5\times10^{14}\,\mathrm{Hz}$，分子转不过来，只有:term[电子云]{id="physics.quantum-mechanics.electron-cloud"}（electron cloud）还能跟着电场振动，极化弱得多（见[电介质与极化](lesson:physics.electromagnetism.polarization)第 7 题）。
 
 所以:term[介电常量]{id="physics.electromagnetism.permittivity"}（permittivity）和折射率都随频率变，即:term[色散]{id="physics.electromagnetism.dispersion"}（dispersion），[介质的色散](lesson:physics.electromagnetism.dispersion)专门讲这件事。对一列单一频率的波，前面波速和折射率的式子照样成立，只是$\varepsilon$、$\mu$要用这个频率下的值；说一种物质的折射率，总是对某个频率而言的。
 
@@ -97,7 +97,7 @@ sliders:
 
 **为什么想到这么做**：水不显磁性，$\mu_{\mathrm r}=1$，$\varepsilon_{\mathrm r}=n^2$；差别要从极化跟不跟得上:term[电场]{id="physics.electromagnetism.electric-field"}的变化去想。
 
-**推导**：（1）$\varepsilon_{\mathrm r}=1.333^2\approx1.78$。（2）静电场里，水分子本身有很大的:term[电偶极矩]{id="physics.electromagnetism.dipole-moment"}（electric dipole moment），会顺着电场转过来，这部分极化占了大头；黄光的电场每秒变向约$10^{15}$次，水分子要碰着周围的分子转动，根本跟不上，只剩电子云的极化，相对介电常量只有$1.78$左右。:term[介电常量]{id="physics.electromagnetism.permittivity"}随频率变，在[介质的色散](lesson:physics.electromagnetism.dispersion)里会用一个振子模型来算。
+**推导**：（1）$\varepsilon_{\mathrm r}=1.333^2\approx1.78$。（2）静电场里，水分子本身有很大的:term[电偶极矩]{id="physics.electromagnetism.dipole-moment"}（electric dipole moment），会顺着电场转过来，这部分极化占了大头；黄光的电场每秒变向约$10^{15}$次，水分子要碰着周围的分子转动，根本跟不上，只剩:term[电子云]{id="physics.quantum-mechanics.electron-cloud"}的极化，相对介电常量只有$1.78$左右。:term[介电常量]{id="physics.electromagnetism.permittivity"}随频率变，在[介质的色散](lesson:physics.electromagnetism.dispersion)里会用一个振子模型来算。
 
 ## 常见误区
 

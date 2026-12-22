@@ -19,7 +19,7 @@ status: reviewed
 
 ### 电介质和极化
 
-原子里的电子云（electron cloud）和原子核受到方向相反的电力，:term[电场]{id="physics.electromagnetism.electric-field"}会把两者稍微拉开，原子就有了一个顺着电场的:term[电偶极矩]{id="physics.electromagnetism.dipole-moment"}（electric dipole moment）。水分子这类极性分子（polar molecule）本来就有电偶极矩（约$6.2\times10^{-30}\,\mathrm{C\,m}$，见[电偶极子](lesson:physics.electromagnetism.electric-dipole)），没有电场时方向杂乱，电场的力矩让它们倾向于转到顺着电场的方向。两种情形，结果都是一块物质里出现了顺着电场的电偶极矩。
+原子里的:term[电子云]{id="physics.quantum-mechanics.electron-cloud"}（electron cloud）和原子核受到方向相反的电力，:term[电场]{id="physics.electromagnetism.electric-field"}会把两者稍微拉开，原子就有了一个顺着电场的:term[电偶极矩]{id="physics.electromagnetism.dipole-moment"}（electric dipole moment）。水分子这类极性分子（polar molecule）本来就有电偶极矩（约$6.2\times10^{-30}\,\mathrm{C\,m}$，见[电偶极子](lesson:physics.electromagnetism.electric-dipole)），没有电场时方向杂乱，电场的力矩让它们倾向于转到顺着电场的方向。两种情形，结果都是一块物质里出现了顺着电场的电偶极矩。
 
 ::anchor{id="def-dielectric"}
 :term[绝缘体]{id="physics.electromagnetism.insulator"}（insulator）放进电场里，分子产生电偶极矩或者电偶极矩转向电场，这种现象叫作极化（polarization）；从极化的角度看，绝缘体叫作:term[电介质]{id="physics.electromagnetism.dielectric"}（dielectric）。

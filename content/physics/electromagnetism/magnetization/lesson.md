@@ -59,9 +59,14 @@ status: reviewed
 抗磁的物质在不均匀的磁场里被推向磁场弱的地方，和顺磁的物质相反（磁矩和磁场同向时被拉向磁场强的地方，见[磁偶极子](lesson:physics.electromagnetism.magnetic-dipole)）。1845 年，法拉第（Michael Faraday）发现一块重玻璃（heavy glass）挂在强电磁铁的两极之间会被推开，铋也一样。磁场足够强时，这个推力能托住整个物体：1997 年，盖姆（Andre Geim）等人在约$16\,\mathrm T$的磁场里让一只活青蛙悬浮了起来。
 
 ::anchor{id="def-ferromagnetism"}
-铁、钴、镍和它们的许多合金里，相邻原子的磁矩会自发地排成同一个方向，在不太强的磁场里就磁化到接近饱和，撤去磁场后还能保留很强的磁化，这种性质叫作:term[铁磁性]{id="physics.electromagnetism.ferromagnetism"}（ferromagnetism）。磁矩排齐的一个个小区域叫作:term[磁畴]{id="physics.electromagnetism.magnetic-domain"}（magnetic domain）；温度超过一定值，热运动把自发的排列打乱，铁磁性消失、变成顺磁性，这个温度叫作居里温度（Curie temperature）。
+铁、钴、镍和它们的许多合金里，相邻原子的磁矩会自发地排成同一个方向，在不太强的磁场里就磁化到接近饱和，撤去磁场后还能保留很强的磁化，这种性质叫作:term[铁磁性]{id="physics.electromagnetism.ferromagnetism"}（ferromagnetism）。磁矩排齐的一个个小区域叫作:term[磁畴]{id="physics.electromagnetism.magnetic-domain"}（magnetic domain）；温度超过一定值，热运动把自发的排列打乱，铁磁性消失、变成顺磁性，这个温度叫作:term[居里温度]{id="physics.electromagnetism.curie-temperature"}（Curie temperature）。
 
-为什么这样定义：铁磁性的磁化比顺磁性强得多，铁磁化到饱和时$M\approx1.7\times10^6\,\mathrm{A/m}$，大约是上面铝的十万倍。相邻磁矩排齐的原因不是它们之间的磁力（那太弱了），而是量子力学的交换作用（exchange interaction）。1907 年，外斯（Pierre Weiss）提出：没有磁化的铁分成许多磁畴，方向各不相同，平均起来抵消；加上磁场时，顺着磁场的磁畴长大，别的磁畴转向。边界情况：铁的居里温度约为$1043\,\mathrm K$（$770\,^\circ\mathrm C$），加热到这个温度以上的铁不再被磁铁吸引。
+为什么这样定义：铁磁性的磁化比顺磁性强得多，铁磁化到饱和时$M\approx1.7\times10^6\,\mathrm{A/m}$，大约是上面铝的十万倍。
+
+::anchor{id="def-exchange-interaction"}
+相邻磁矩排齐的原因不是它们之间的磁力（那太弱了），而是量子力学的:term[交换作用]{id="physics.electromagnetism.exchange-interaction"}（exchange interaction）。
+
+1907 年，外斯（Pierre Weiss）提出：没有磁化的铁分成许多磁畴，方向各不相同，平均起来抵消；加上磁场时，顺着磁场的磁畴长大，别的磁畴转向。边界情况：铁的居里温度约为$1043\,\mathrm K$（$770\,^\circ\mathrm C$），加热到这个温度以上的铁不再被磁铁吸引。
 
 铁磁性物质的磁化不只取决于现在的磁场，还和它以前经历过的磁场有关，所以能做成永磁铁；怎样描述这种「记忆」，见[磁场强度与线性磁介质](lesson:physics.electromagnetism.magnetic-intensity)。
 

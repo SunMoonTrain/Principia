@@ -19,7 +19,7 @@ status: reviewed
 
 ### 振荡的电偶极子
 
-两个小金属球相距$d$，用细导线连起来，:term[电荷]{id="physics.electromagnetism.electric-charge"}（electric charge）在两球之间来回流动，一个球带$q(t)=q_0\cos\omega t$，另一个带$-q(t)$。这一对电荷是一个随时间振荡的:term[电偶极子]{id="physics.electromagnetism.electric-dipole"}：:term[电偶极矩]{id="physics.electromagnetism.dipole-moment"}（electric dipole moment）$\vb p(t)=p_0\cos\omega t\,\uv z$，振幅$p_0=q_0d$；导线里的:term[电流]{id="physics.electromagnetism.electric-current"}（electric current）$I=\dv qt$满足$Id\,\uv z=\dot{\vb p}$。天线里来回振动的电子、被光照射的分子里来回振动的电子云，都可以这样看。
+两个小金属球相距$d$，用细导线连起来，:term[电荷]{id="physics.electromagnetism.electric-charge"}（electric charge）在两球之间来回流动，一个球带$q(t)=q_0\cos\omega t$，另一个带$-q(t)$。这一对电荷是一个随时间振荡的:term[电偶极子]{id="physics.electromagnetism.electric-dipole"}：:term[电偶极矩]{id="physics.electromagnetism.dipole-moment"}（electric dipole moment）$\vb p(t)=p_0\cos\omega t\,\uv z$，振幅$p_0=q_0d$；导线里的:term[电流]{id="physics.electromagnetism.electric-current"}（electric current）$I=\dv qt$满足$Id\,\uv z=\dot{\vb p}$。天线里来回振动的电子、被光照射的分子里来回振动的:term[电子云]{id="physics.quantum-mechanics.electron-cloud"}（electron cloud），都可以这样看。
 
 下面设偶极子的大小远小于波长，$d\ll\lambda=\frac{2\pi c}{\omega}$：光走过偶极子的时间远小于周期，偶极子上各处的:term[推迟时间]{id="physics.electromagnetism.retarded-time"}（retarded time）可以当作相同。
 
@@ -49,7 +49,7 @@ status: reviewed
 
 为什么这样定义：对电源来说，天线把能量辐射出去，和:term[电阻]{id="physics.electromagnetism.resistance"}把能量变成热一样，都要消耗功率，$R_{\mathrm{rad}}$就是这个等效的电阻（例 1）。上面的模型里电流沿天线处处相同，$p_0=\frac{I_0d}{\omega}$，$R_{\mathrm{rad}}=\frac{\mu_0d^2\omega^2}{6\pi c}=\frac{2\pi}{3}\sqrt{\frac{\mu_0}{\varepsilon_0}}\Bigl(\frac d\lambda\Bigr)^2\approx789\Bigl(\frac d\lambda\Bigr)^2\,\Omega$。边界情况：真实的短天线两端电流为零，电流沿天线近似线性减小，辐射电阻约为这个值的$\frac14$；天线比波长短得多时辐射电阻很小，电源的功率大多耗在导线的电阻上，所以实用的天线常取半个波长左右的长度。
 
-阳光照到空气分子上，分子里的电子云被阳光的:term[电场]{id="physics.electromagnetism.electric-field"}（electric field）推着振动，每个分子都成了一个小的振荡:term[电偶极子]{id="physics.electromagnetism.electric-dipole"}，把一部分光向四面八方辐射出去，也就是散射（scattering）。可见光的频率远低于分子里电子的共振频率（resonance frequency），:term[电偶极矩]{id="physics.electromagnetism.dipole-moment"}的振幅和频率无关，:term[色散]{id="physics.electromagnetism.dispersion"}（dispersion）很弱（见[介质的色散](lesson:physics.electromagnetism.dispersion)里的振子模型），散射的功率正比于$\omega^4$：蓝光（$450\,\mathrm{nm}$）的散射约是红光（$700\,\mathrm{nm}$）的$6$倍（例 2），所以晴天的天空是蓝的；太阳落山时阳光斜着穿过很厚的大气，蓝光沿途被散射掉，剩下的光偏红。瑞利（Lord Rayleigh）在 1871 年给出了这个解释。
+阳光照到空气分子上，分子里的:term[电子云]{id="physics.quantum-mechanics.electron-cloud"}被阳光的:term[电场]{id="physics.electromagnetism.electric-field"}（electric field）推着振动，每个分子都成了一个小的振荡:term[电偶极子]{id="physics.electromagnetism.electric-dipole"}，把一部分光向四面八方辐射出去，也就是散射（scattering）。可见光的频率远低于分子里电子的共振频率（resonance frequency），:term[电偶极矩]{id="physics.electromagnetism.dipole-moment"}的振幅和频率无关，:term[色散]{id="physics.electromagnetism.dispersion"}（dispersion）很弱（见[介质的色散](lesson:physics.electromagnetism.dispersion)里的振子模型），散射的功率正比于$\omega^4$：蓝光（$450\,\mathrm{nm}$）的散射约是红光（$700\,\mathrm{nm}$）的$6$倍（例 2），所以晴天的天空是蓝的；太阳落山时阳光斜着穿过很厚的大气，蓝光沿途被散射掉，剩下的光偏红。瑞利（Lord Rayleigh）在 1871 年给出了这个解释。
 
 ## 几何图像
 

@@ -68,7 +68,7 @@ $$
 
 为什么这样定义：压强不变、两相处于:term[相平衡]{id="physics.thermal-physics.phase-equilibrium"}时吸热而温度不变，所以叫「潜」；:term[热容]{id="physics.thermal-physics.heat-capacity"}（heat capacity）说不出是多少（见[热容与焓](lesson:physics.thermal-physics.heat-capacity#def-heat-capacity)的定义和第 7 题），该问变一定量物质吸多少热。只做体积变化的功时，吸的热等于:term[焓]{id="physics.thermal-physics.enthalpy"}（enthalpy）的增加，$L=\Delta H$；两相:term[化学势]{id="physics.thermal-physics.chemical-potential"}相等，按$G=\mu N$把分子从一相挪到另一相，$G$不变，$\Delta H-T\Delta S=0$，所以$L=T\Delta S$。
 
-边界情况：也有没有潜热的:term[相变]{id="physics.thermal-physics.phase-transition"}，如铁升温到约$1043\,\mathrm K$时失去:term[铁磁性]{id="physics.electromagnetism.ferromagnetism"}（ferromagnetism），见[伊辛模型与平均场近似](lesson:physics.thermal-physics.ising-model)。
+边界情况：也有没有潜热的:term[相变]{id="physics.thermal-physics.phase-transition"}，如铁升温到约$1043\,\mathrm K$时失去:term[铁磁性]{id="physics.electromagnetism.ferromagnetism"}（ferromagnetism），见[伊辛模型与平均场近似](lesson:physics.thermal-physics.ising-model#def-continuous-transition)。
 
 ::anchor{id="thm-clapeyron"}
 定理：只做体积变化的功，一种物质的两相沿相平衡曲线共存，一定量的物质从乙相变成甲相时吸收潜热$L$、体积增加$\Delta V\ne0$，则曲线的斜率$\dv pT=\frac L{T\Delta V}$。这叫作:term[克拉珀龙方程]{id="physics.thermal-physics.clapeyron-equation"}（Clapeyron equation）。

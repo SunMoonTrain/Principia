@@ -37,7 +37,7 @@ status: reviewed
 (3) 由[分布函数](lesson:math.probability.distribution-functions#thm-interval-probability)定理 1，$P(a<X\le b)=F(b)-F(a)=\int_a^bf(x)\,\dd x$；两个端点的概率都是$0$，取不取都一样。(4) $f$在$x$附近的一小段上连续，在这一段上用[微积分基本定理](lesson:math.calculus.fundamental-theorem#thm-ftc)（fundamental theorem of calculus）。
 :::
 
-反过来，不取负值、总积分是$1$的$f$，总是某个随机变量的密度：$F(x)=\int_{-\infty}^xf(t)\,\dd t$满足[分布函数](lesson:math.probability.distribution-functions#thm-cdf-properties)定理 3 的四条，那一节说过，这样的$F$一定是某个随机变量的分布函数。由 (4)，在$f$的连续点$x$处，$\frac{P(x<X\le x+\Delta x)}{\Delta x}=\frac{F(x+\Delta x)-F(x)}{\Delta x}$在$\Delta x\to0^+$时趋于$f(x)$，所以$\Delta x$很小时$P(x<X\le x+\Delta x)\approx f(x)\Delta x$：密度大的地方，同样长的一小段更容易落进去。
+反过来，不取负值、总积分是$1$的$f$，总是某个随机变量的密度：$F(x)=\int_{-\infty}^xf(t)\,\dd t$满足[分布函数](lesson:math.probability.distribution-functions#thm-cdf-properties)定理 3 的四条，[那一节说过](lesson:math.probability.distribution-functions#thm-cdf-converse)，这样的$F$一定是某个随机变量的分布函数。由 (4)，在$f$的连续点$x$处，$\frac{P(x<X\le x+\Delta x)}{\Delta x}=\frac{F(x+\Delta x)-F(x)}{\Delta x}$在$\Delta x\to0^+$时趋于$f(x)$，所以$\Delta x$很小时$P(x<X\le x+\Delta x)\approx f(x)\Delta x$：密度大的地方，同样长的一小段更容易落进去。
 
 ### 均匀分布
 

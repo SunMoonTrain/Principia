@@ -26,7 +26,7 @@ status: reviewed
 沿着薄层的两个方向，电子照样自由地跑。那两个方向可以分开来算，这里当已知。下面只看垂直于薄层的方向。
 
 ::anchor{id="def-effective-mass"}
-晶体里能量不太高的电子，常常像一个换了质量的自由粒子那样运动。这个质量叫作:term[有效质量]{id="physics.quantum-mechanics.effective-mass"}（effective mass）。
+晶体里能量不太高的电子，常常像一个换了质量的:term[自由粒子]{id="physics.quantum-mechanics.free-particle"}（free particle）那样运动。这个质量叫作:term[有效质量]{id="physics.quantum-mechanics.effective-mass"}（effective mass）。
 
 砷化镓里的电子，有效质量约是$0.067m_{\mathrm e}$，$m_{\mathrm e}$是电子原来的质量。
 
@@ -79,7 +79,7 @@ $$
 - 几个能量不同的定态:term[叠加]{id="physics.quantum-mechanics.superposition"}（superposition）起来，没有一个确定的$E$，就说不上哪里是经典禁区。
 
 ::anchor{id="def-penetration-depth"}
-设粒子的质量是$m$，能量是$E$，在经典禁区的一段里，$V$是常数$V_0$。这时${\frac1\kappa=\frac\hbar{\sqrt{2m(V_0-E)}}}$叫作穿透深度（penetration depth）。
+设粒子的质量是$m$，能量是$E$，在经典禁区的一段里，$V$是常数$V_0$。这时${\frac1\kappa=\frac\hbar{\sqrt{2m(V_0-E)}}}$叫作:term[穿透深度]{id="physics.quantum-mechanics.penetration-depth"}（penetration depth）。
 
 读法：设墙一直延伸到无穷远。往里每走一个穿透深度，$\psi$就变为原来的$\frac1e$，$|\psi|^2$只剩一成多。
 
@@ -171,7 +171,7 @@ $z_0$正好是$\frac\pi2$的整数倍时，要单独看。比如${z_0=\pi}$，�
 
 可是那里${E=V_0}$。墙里的$\psi$是一个不为 0 的常数，处处有界，却不能:term[归一化]{id="physics.quantum-mechanics.normalization"}，不算束缚态。所以还是 2 个，式子没有错。
 
-墙再加高一点点，第 3 段里就有了交点。它的能量紧贴墙顶，穿透深度极长，:term[波函数]{id="physics.quantum-mechanics.wave-function"}铺得很远。所以阱变深时，新的:term[能级]{id="physics.quantum-mechanics.energy-level"}是从阱口添进来的。
+墙再加高一点点，第 3 段里就有了交点。它的能量紧贴墙顶，:term[穿透深度]{id="physics.quantum-mechanics.penetration-depth"}极长，:term[波函数]{id="physics.quantum-mechanics.wave-function"}铺得很远。所以阱变深时，新的:term[能级]{id="physics.quantum-mechanics.energy-level"}是从阱口添进来的。
 
 偶、奇、偶、奇的次序，和[宇称与节点](lesson:physics.quantum-mechanics.parity-and-nodes#thm-parity-alternation)那一节对得上。那里管的是能量低于远处势能的束缚态，这里就是全部。第$n$个有$n-1$个:term[节点]{id="physics.quantum-mechanics.node"}（node），也由那一节给出。
 
@@ -200,7 +200,7 @@ $z$总小于$\frac{n\pi}2$，$z_0$趋于无穷大，所以右边趋于 0。在�
 墙里的概率，两边合起来是${2\bigl|\psi\bigl(\frac a2\bigr)\bigr|^2\int_0^\infty e^{-2\kappa s}\,\dd s=\frac1\kappa\bigl|\psi\bigl(\frac a2\bigr)\bigr|^2}$。$\kappa$趋于无穷大，它也趋于 0。
 :::
 
-读法：墙越高，穿透深度越短，墙边的$\psi$也越小。到了极限，墙里什么也不剩。当初的规定，现在有了来历。
+读法：墙越高，:term[穿透深度]{id="physics.quantum-mechanics.penetration-depth"}越短，墙边的$\psi$也越小。到了极限，墙里什么也不剩。当初的规定，现在有了来历。
 
 墙上的$\psi'$为什么可以跳？墙边内侧的斜率，大小是$k|A|$乘$|\sin z|$或$|\cos z|$。${z\to\frac{n\pi}2}$，后面这个因子趋于 1。$k$和$|A|$也趋于不是 0 的数，所以斜率不趋于 0。
 
@@ -218,7 +218,7 @@ $V_0$有限时，$\psi'$是连续的，墙里一侧也从这个斜率开始。�
 
 另一头是$z_0$很小。阱够窄时只看面积，这在[δ 势阱](lesson:physics.quantum-mechanics.delta-potential)那一节估过。那里还说，相对的误差约是$\frac23\kappa w$，$w$是阱宽，没有证。现在补上。
 
-把强度$\alpha$取成阱的面积$V_0a$。那个$\delta$势阱的$\kappa$，换成这里的字母，记作$\kappa_\delta$。
+把强度$\alpha$取成阱的面积$V_0a$。那个:term[$\delta$势阱]{id="physics.quantum-mechanics.delta-potential-well"}的$\kappa$，换成这里的字母，记作$\kappa_\delta$。
 
 ::anchor{id="thm-shallow-well"}
 定理：设有限深方势阱宽$a$、深$V_0$，粒子的质量$m$里外相同，${\kappa_\delta=\frac{mV_0a}{\hbar^2}}$，${s=\kappa_\delta a}$。${s\le\frac{\pi^2}2}$时，恰有一个:term[束缚态]{id="physics.quantum-mechanics.bound-state"}。${s\to0}$时，它的能量从阱口往下量是${V_0-E=\frac{\hbar^2\kappa_\delta^2}{2m}\bigl(1-\frac23s+r\bigr)}$，其中${\frac rs\to0}$。
@@ -252,7 +252,7 @@ $$
 
 为什么是松一点：面积摊开以后，阱边上的$\psi$比正中间矮，吸引打了折扣。
 
-边界情况：条件是${\kappa_\delta a\ll1}$，也就是阱宽远小于穿透深度。单说「阱很窄」或「阱很浅」都不够，要看$V_0a^2$。
+边界情况：条件是${\kappa_\delta a\ll1}$，也就是阱宽远小于:term[穿透深度]{id="physics.quantum-mechanics.penetration-depth"}。单说「阱很窄」或「阱很浅」都不够，要看$V_0a^2$。
 
 ## 几何图像
 

@@ -30,7 +30,7 @@ status: reviewed
 
 读法：在以原点为心的球面上随便走，势能不变。
 
-为什么单独讲它：[三维势箱](lesson:physics.quantum-mechanics.three-dimensional-box)里，每面墙只和一个直角坐标有关，方程能拆成三个方向。$V(r)$里的${r=\sqrt{x^2+y^2+z^2}}$把三个坐标缠在一起，那样拆不开。改用球坐标，$V$又只含一个坐标了。
+为什么单独讲它：:term[三维势箱]{id="physics.quantum-mechanics.three-dimensional-box"}（three-dimensional box）里，每面墙只和一个直角坐标有关，方程能拆成三个方向。$V(r)$里的${r=\sqrt{x^2+y^2+z^2}}$把三个坐标缠在一起，那样拆不开。改用球坐标，$V$又只含一个坐标了。
 
 边界情况有三个：
 
@@ -214,7 +214,7 @@ ${l=0}$时却不是。$u_2$趋于一个数，$|u_2|^2$在原点附近的积分�
 
 - [不简并](lesson:physics.quantum-mechanics.bound-states#thm-nondegenerate)：能用。那条定理只要一头合条件，看$r$大的那一头就行。有墙时，方括号在${r=a}$旁边有界，没有墙时，要$V$在远处不低于某个数。取定$l$，一个能量就只对应一个$u$，不计常数倍，它还可以取成实函数。
 - [能量高于势能的下界](lesson:physics.quantum-mechanics.bound-states#thm-energy-above-minimum)：有效势有下界时能用。例如处处${V\ge V_{\min}}$，离心项又不为负，就有${E>V_{\min}}$。${V=-\frac Cr}$、${l=0}$时没有下界，这条定理什么也没说。
-- [够好的波函数](lesson:physics.quantum-mechanics.momentum-operator#def-well-behaved)：[束缚态的一般性质](lesson:physics.quantum-mechanics.bound-states#thm-far-decay)里说过，远处两头的$V$都比$E$高出一截时，能:term[归一化]{id="physics.quantum-mechanics.normalization"}的解就够好。径向方程有一头是${r=0}$，这句话不能照搬。要用到它时，得另查$u$在原点附近的样子。
+- :term[够好的波函数]{id="physics.quantum-mechanics.well-behaved-wave-function"}（well-behaved wave function）：[束缚态的一般性质](lesson:physics.quantum-mechanics.bound-states#thm-far-decay)里说过，远处两头的$V$都比$E$高出一截时，能:term[归一化]{id="physics.quantum-mechanics.normalization"}的解就够好。径向方程有一头是${r=0}$，这句话不能照搬。要用到它时，得另查$u$在原点附近的样子。
 
 能量为什么一级一级的，道理也相同。${r\to0}$的一头，$u$要收到 0。另一头，它要收在墙上，或者在远处收住。两头都要合，只有特别的$E$才凑得上。
 

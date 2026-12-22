@@ -204,7 +204,7 @@ ${x\to1}$时，它趋于$\frac kN$，正是定理 1 的结果。
 
 第 1 问的 100 局，是很多人没想到的。输赢常常抵消，钱数老在 10 元附近来回。用计算机算，30 局之内就走的机会只有约 14%。
 
-不设边界时，对称的随机游走走$n$步，[均方根距离](lesson:math.probability.random-walks#def-rms-distance)（root-mean-square distance）是$\sqrt n$。它长到 10 格时，正好是${n=100}$。
+不设边界时，对称的随机游走走$n$步，:term[均方根距离]{id="math.probability.rms-distance"}（root-mean-square distance）是$\sqrt n$。它长到 10 格时，正好是${n=100}$。
 
 第 2 问里，十一次有十次是输光了走的，平均却要赌 1000 局。平均数是被少数拖得很长的赌局拉高的：用计算机算，有一半的机会在 220 局之内就走了。
 

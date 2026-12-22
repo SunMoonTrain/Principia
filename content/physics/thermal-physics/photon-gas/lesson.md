@@ -177,7 +177,7 @@ $$
 再看黑体。在每个频率上，[黑体和同温的小孔发得一样多](lesson:physics.thermal-physics.blackbody-radiation#thm-blackbody-emission)，否则违反:term[热力学第二定律]{id="physics.thermal-physics.second-law"}（second law of thermodynamics）。所以黑体也发出$\frac14caT^4$。
 :::
 
-读法：$\frac14$和泻流（effusion）里的一样。一半的光子背着孔飞，另一半里，斜着飞的靠近得慢。
+读法：$\frac14$和:term[泻流]{id="physics.thermal-physics.effusion"}（effusion）里的一样。一半的光子背着孔飞，另一半里，斜着飞的靠近得慢。
 
 $300\,\mathrm K$的墙，当作黑体，每平方米每秒发出约$459\,\mathrm J$，像一只小电炉。我们不觉得，因为身体、家具也在朝墙发，来去差不多相抵。
 

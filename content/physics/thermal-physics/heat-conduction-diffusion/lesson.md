@@ -26,7 +26,7 @@ status: reviewed
 
 为什么这样定义：温差不大时，两板之间$\dv Tz\approx\frac{T_2-T_1}h$，傅里叶定律正好概括了实验，负号表示热量流向低温处；写成变化率，温度不均匀时也能逐层用（第 5 题）。铜的$\kappa$约为$400\,\mathrm{W/(m\cdot K)}$，空气只有约$0.026\,\mathrm{W/(m\cdot K)}$。
 
-边界情况：气体稀薄到:term[平均自由程]{id="physics.thermal-physics.mean-free-path"}（mean free path）和板距差不多时，傅里叶定律不再成立（第 7 题）；热辐射（thermal radiation）也不归它管。三维的情形见[热方程的推导](lesson:math.pde.heat-equation)。
+边界情况：气体稀薄到:term[平均自由程]{id="physics.thermal-physics.mean-free-path"}（mean free path）和板距差不多时，傅里叶定律不再成立（第 7 题）；:term[热辐射]{id="physics.thermal-physics.thermal-radiation"}（thermal radiation）也不归它管。三维的情形见[热方程的推导](lesson:math.pde.heat-equation)。
 
 ### 扩散与菲克定律
 

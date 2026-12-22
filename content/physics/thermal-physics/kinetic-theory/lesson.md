@@ -19,7 +19,7 @@ status: reviewed
 
 ### 分子的热运动
 
-往清水里滴一滴墨水，不搅也会慢慢散开。显微镜下的布朗运动（Brownian motion，见[布朗运动与扩散](lesson:physics.thermal-physics.brownian-motion)）更直接：悬浮在水里的小颗粒被水分子撞得不停地乱抖。
+往清水里滴一滴墨水，不搅也会慢慢散开。显微镜下的:term[布朗运动]{id="physics.thermal-physics.brownian-motion"}（Brownian motion，见[布朗运动与扩散](lesson:physics.thermal-physics.brownian-motion)）更直接：悬浮在水里的小颗粒被水分子撞得不停地乱抖。
 
 ::anchor{id="def-thermal-motion"}
 大量分子永不停息的无规则运动叫作:term[热运动]{id="physics.thermal-physics.thermal-motion"}（thermal motion）；:term[温度]{id="physics.thermal-physics.temperature"}越高，热运动越剧烈。

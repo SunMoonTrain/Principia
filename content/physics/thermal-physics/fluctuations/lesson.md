@@ -110,10 +110,10 @@ $$
 
 ### 大系统为什么几乎不晃
 
-由能量涨落的定理，:term[温度]{id="physics.thermal-physics.temperature"}一样时，:term[热容]{id="physics.thermal-physics.heat-capacity"}变为 100 倍，$\sigma_E$变为 10 倍。可是粒子多到 100 倍时，平均能量也多到 100 倍左右。
+由能量:term[涨落]{id="physics.thermal-physics.fluctuation"}的定理，:term[温度]{id="physics.thermal-physics.temperature"}一样时，:term[热容]{id="physics.thermal-physics.heat-capacity"}变为 100 倍，$\sigma_E$变为 10 倍。可是粒子多到 100 倍时，平均能量也多到 100 倍左右。
 
 ::anchor{id="thm-relative-fluctuation"}
-**定理**　设系统满足能量:term[涨落]{id="physics.thermal-physics.fluctuation"}那条定理的条件，有$N$个粒子，平均能量是$U$。温度和平均每个粒子占的体积取定，$N$改变时，设${U=Nu}$，${C_V=Nc}$，$u$、$c$都和$N$无关，${u\ne0}$。那么能量的相对涨落${\frac{\sigma_E}{|U|}=\frac1{\sqrt N}\cdot\frac{\sqrt{\kB T^2c}}{|u|}}$，和$\frac1{\sqrt N}$成正比。
+**定理**　设系统满足能量涨落那条定理的条件，有$N$个粒子，平均能量是$U$。温度和平均每个粒子占的体积取定，$N$改变时，设${U=Nu}$，${C_V=Nc}$，$u$、$c$都和$N$无关，${u\ne0}$。那么能量的相对涨落${\frac{\sigma_E}{|U|}=\frac1{\sqrt N}\cdot\frac{\sqrt{\kB T^2c}}{|u|}}$，和$\frac1{\sqrt N}$成正比。
 
 :::proof
 **证明**：${\sigma_E=\sqrt{\kB T^2\cdot Nc}}$，除以$N|u|$就是。

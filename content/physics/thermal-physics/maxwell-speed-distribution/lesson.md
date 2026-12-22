@@ -37,7 +37,7 @@ status: reviewed
 边界情况：$f_{\vb v}$的值不是概率，单位是$\mathrm{(m/s)^{-3}}$。区域换成球，概率也是$f_{\vb v}$在上面的三重积分，这里不证。
 
 ::anchor{id="thm-velocity-distribution"}
-**定理（:term[麦克斯韦速度分布]{id="physics.thermal-physics.maxwell-velocity-distribution"}，Maxwell velocity distribution）**　设许多分子组成一个系统，整体不流动，和:term[温度]{id="physics.thermal-physics.temperature"}（temperature）为$T$的:term[热库]{id="physics.thermal-physics.heat-reservoir"}（heat reservoir）处在:term[平衡态]{id="physics.thermal-physics.equilibrium-state"}（equilibrium state），合[玻尔兹曼分布](lesson:physics.thermal-physics.boltzmann-distribution#thm-boltzmann-distribution)（Boltzmann distribution）的条件。经典力学（classical mechanics）适用，势能只由各个原子的位置定，和速度无关。那么其中质量为$m$的一个分子，质心（center of mass）速度的概率密度是${f_{\vb v}=\bigl(\frac m{2\pi\kB T}\bigr)^{3/2}e^{-mv^2/2\kB T}}$，${v^2=v_x^2+v_y^2+v_z^2}$。$v_x$、$v_y$、$v_z$都服从期望为 0、方差为$\frac{\kB T}m$的正态分布（normal distribution），并且[相互独立](lesson:math.probability.joint-distributions#def-independent-rv)（independent）。
+**定理（:term[麦克斯韦速度分布]{id="physics.thermal-physics.maxwell-velocity-distribution"}，Maxwell velocity distribution）**　设许多分子组成一个系统，整体不流动，和:term[温度]{id="physics.thermal-physics.temperature"}（temperature）为$T$的:term[热库]{id="physics.thermal-physics.heat-reservoir"}（heat reservoir）处在:term[平衡态]{id="physics.thermal-physics.equilibrium-state"}（equilibrium state），合:term[玻尔兹曼分布]{id="physics.thermal-physics.boltzmann-distribution"}（Boltzmann distribution）的条件。经典力学（classical mechanics）适用，势能只由各个原子的位置定，和速度无关。那么其中质量为$m$的一个分子，质心（center of mass）速度的概率密度是${f_{\vb v}=\bigl(\frac m{2\pi\kB T}\bigr)^{3/2}e^{-mv^2/2\kB T}}$，${v^2=v_x^2+v_y^2+v_z^2}$。$v_x$、$v_y$、$v_z$都服从期望为 0、方差为$\frac{\kB T}m$的正态分布（normal distribution），并且[相互独立](lesson:math.probability.joint-distributions#def-independent-rv)（independent）。
 
 :::proof
 **证明**：第一步，把全部分子当作一个系统，状态由各个原子的位置和动量（momentum）说清。由[连续状态的玻尔兹曼分布](lesson:physics.thermal-physics.boltzmann-distribution#thm-boltzmann-density)，格子在这些量上均匀。概率密度和$e^{-E/\kB T}$成正比，$E$是全部分子的总能量。
@@ -179,14 +179,14 @@ $$
 
 速率怎样分布都行，哪怕全都相同，例如:term[光子]{id="physics.quantum-mechanics.photon"}（photon）。[光子气体与斯特藩-玻尔兹曼定律](lesson:physics.thermal-physics.photon-gas)算小孔漏出多少光，用的也是这个$\frac14$。
 
-服从麦克斯韦分布时，$\frac14\langle v\rangle$约是$0.230\,v_{\mathrm{rms}}$，$v_{\mathrm{rms}}$是:term[方均根速率]{id="physics.thermal-physics.rms-speed"}。粗估用的是$\frac16v_{\mathrm{rms}}$，少了将近三成。差的只是一个系数，那两节的结论怎样随:term[温度]{id="physics.thermal-physics.temperature"}、压强变，不受影响。
+服从:term[麦克斯韦分布]{id="physics.thermal-physics.maxwell-speed-distribution"}时，$\frac14\langle v\rangle$约是$0.230\,v_{\mathrm{rms}}$，$v_{\mathrm{rms}}$是:term[方均根速率]{id="physics.thermal-physics.rms-speed"}。粗估用的是$\frac16v_{\mathrm{rms}}$，少了将近三成。差的只是一个系数，那两节的结论怎样随:term[温度]{id="physics.thermal-physics.temperature"}、压强变，不受影响。
 
 ::anchor{id="def-effusion"}
-器壁上开一个小孔，外面是真空。孔比分子的:term[平均自由程]{id="physics.thermal-physics.mean-free-path"}（mean free path，相邻两次碰撞之间平均飞过的路程）小得多，壁又很薄时，分子一个一个各自穿过孔飞出去，这叫作泻流（effusion）。
+器壁上开一个小孔，外面是真空。孔比分子的:term[平均自由程]{id="physics.thermal-physics.mean-free-path"}（mean free path，相邻两次碰撞之间平均飞过的路程）小得多，壁又很薄时，分子一个一个各自穿过孔飞出去，这叫作:term[泻流]{id="physics.thermal-physics.effusion"}（effusion）。
 
 读法：每秒漏出的个数，就是本来要撞在这块面积上的个数，每单位面积是$\frac14\cdot\frac NV\langle v\rangle$。为什么要求孔小：分子在孔附近几乎不相撞，少了这几个，别的分子的方向仍然均匀。
 
-:term[理想气体]{id="physics.thermal-physics.ideal-gas"}（ideal gas）服从:term[麦克斯韦速率分布]{id="physics.thermal-physics.maxwell-speed-distribution"}时，每单位面积每秒漏出${\frac p{\sqrt{2\pi m\kB T}}}$个，$p$是压强。推导见例 2。
+:term[理想气体]{id="physics.thermal-physics.ideal-gas"}（ideal gas）服从麦克斯韦速率分布时，每单位面积每秒漏出${\frac p{\sqrt{2\pi m\kB T}}}$个，$p$是压强。推导见例 2。
 
 边界情况：孔比平均自由程大得多时，气体成股地喷出来，定理不能用。车胎扎了洞漏气是这一种，不是泻流。
 

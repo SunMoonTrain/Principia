@@ -79,7 +79,7 @@ ${S_n=k}$就是${U_n=\frac{n+k}2}$。奇偶相同并且${|k|\le n}$时，$\frac{
 对称时平均位置总是 0，说不出离起点多远。得换一个量。
 
 ::anchor{id="def-rms-distance"}
-走了$n$步以后离起点的距离是一个随机变量。它的平方的期望再开平方，叫作均方根距离（root-mean-square distance）。
+走了$n$步以后离起点的距离是一个随机变量。它的平方的期望再开平方，叫作:term[均方根距离]{id="math.probability.rms-distance"}（root-mean-square distance）。
 
 读法：先平方，再求平均，再开方。由定理 2，对称的随机游走走$n$步，均方根距离是$\sqrt n$。
 
@@ -126,7 +126,7 @@ $\Phi$是:term[标准正态分布]{id="math.probability.standard-normal-distribu
 ::anchor{id="thm-rw-vector"}
 **定理 3**　设空间里的$\vb r_1,\dots,\vb r_n$是随机的向量，长都是$\ell$，每一个的三个坐标都是:term[离散型随机变量]{id="math.probability.discrete-random-variable"}（discrete random variable），:term[期望]{id="math.probability.expectation"}都是 0。设各步的第一个坐标:term[相互独立]{id="math.probability.independent-random-variables"}，第二个坐标、第三个坐标也分别相互独立。记${\vb R_n=\vb r_1+\cdots+\vb r_n}$，则${\E(|\vb R_n|^2)=n\ell^2}$。
 
-读法：每一步的方向没有偏向，各步又互不相干时，$n$步以后的均方根距离是$\ell\sqrt n$。在直线上、在空间里都一样。
+读法：每一步的方向没有偏向，各步又互不相干时，$n$步以后的:term[均方根距离]{id="math.probability.rms-distance"}是$\ell\sqrt n$。在直线上、在空间里都一样。
 
 :::proof
 **证明**：$\vb R_n$的第一个坐标是$n$个独立的量之和，期望是 0。它的平方的期望就是:term[方差]{id="math.probability.variance"}，等于各步第一个坐标的平方的期望之和。第二个、第三个坐标也一样。
@@ -146,7 +146,7 @@ $\Phi$是:term[标准正态分布]{id="math.probability.standard-normal-distribu
 
 ### 和扩散的联系
 
-悬在水里的细小颗粒，在显微镜下不停地乱动，这叫布朗运动（Brownian motion）。水分子从四面八方撞它，一次撞击只让它挪动极小的一点。每一步多长、隔多久，都看不清，看得见的是很多步以后的结果。
+悬在水里的细小颗粒，在显微镜下不停地乱动，这叫:term[布朗运动]{id="physics.thermal-physics.brownian-motion"}（Brownian motion）。水分子从四面八方撞它，一次撞击只让它挪动极小的一点。每一步多长、隔多久，都看不清，看得见的是很多步以后的结果。
 
 ::anchor{id="thm-rw-diffusion"}
 **定理 4**　设${a>0}$，${\tau>0}$，$S_n$是对称的:term[随机游走]{id="math.probability.random-walk"}。每隔时间$\tau$走一步，步长是$a$，走$n$步用时${t=n\tau}$，这时的位置是${x_t=aS_n}$。记${D=\frac{a^2}{2\tau}}$，则 (1) ${\E(x_t)=0}$，${\E(x_t^2)=2Dt}$。(2) 对每个实数$z$，${n\to\infty}$时${P\Bigl(\frac{x_t}{\sqrt{2Dt}}\le z\Bigr)\to\Phi(z)}$，$\Phi$是:term[标准正态分布]{id="math.probability.standard-normal-distribution"}的:term[分布函数]{id="math.probability.cumulative-distribution-function"}。
@@ -159,7 +159,7 @@ $\Phi$是:term[标准正态分布]{id="math.probability.standard-normal-distribu
 
 (1) 是等式，步数不论多少都成立。(2) 说的是极限。步数很多时，$x_t$近似服从:term[正态分布]{id="math.probability.normal-distribution"}（normal distribution）$N(0,2Dt)$。
 
-读法：均方根距离是$\sqrt{2Dt}$，按时间的平方根长。时间变成 4 倍，它只变成 2 倍。反过来，它要长到$L$，用时和$L^2$成正比。热学[热传导与扩散](lesson:physics.thermal-physics.heat-conduction-diffusion)例 2 说香味散开时$t\propto L^2$，越远越慢，就是这个道理。
+读法：:term[均方根距离]{id="math.probability.rms-distance"}是$\sqrt{2Dt}$，按时间的平方根长。时间变成 4 倍，它只变成 2 倍。反过来，它要长到$L$，用时和$L^2$成正比。热学[热传导与扩散](lesson:physics.thermal-physics.heat-conduction-diffusion)例 2 说香味散开时$t\propto L^2$，越远越慢，就是这个道理。
 
 $a$和$\tau$单独都不出现，出现的只有$D$。步长减半、每步的时间变成$\frac14$，$D$不变，很多步以后的样子也几乎不变。所以一步一步看不清也不要紧。
 
@@ -199,7 +199,7 @@ $D$正是:term[扩散系数]{id="math.pde.diffusion-coefficient"}（diffusion co
 
 塑料、橡胶里的长分子，由许多小节首尾相连。设一条链有$10^4$节，每节长 0.5 nm，数是设的。用一个很粗的模型：每节朝空间里各个方向的机会都一样，各节互不影响。
 
-1. 两端的均方根距离是多少？和把链拉直相比呢？
+1. 两端的:term[均方根距离]{id="math.probability.rms-distance"}是多少？和把链拉直相比呢？
 2. 取定一个方向，只看两端在这个方向上错开多少。错开不超过多少的概率约是 95%？给${\Phi(2)\approx0.977}$。
 
 **为什么想到这么做**：从一端沿着链走到另一端，每节就是方向随机的一步。两端之间的位移是$10^4$步之和。第 1 问用讲解里的定理 3。第 2 问只看一个坐标，它是许多:term[独立同分布]{id="math.probability.independent-identically-distributed"}的量之和，用:term[中心极限定理]{id="math.probability.central-limit-theorem"}。
@@ -218,7 +218,7 @@ $D$正是:term[扩散系数]{id="math.pde.diffusion-coefficient"}（diffusion co
 
 ### 例 2　天天看盘，看得出股票在涨吗
 
-1900 年，法国的巴舍利耶（Louis Bachelier）写了博士论文《投机理论》（Théorie de la spéculation）。他把证券价格的变动看成乱走，比爱因斯坦解释布朗运动还早五年。
+1900 年，法国的巴舍利耶（Louis Bachelier）写了博士论文《投机理论》（Théorie de la spéculation）。他把证券价格的变动看成乱走，比爱因斯坦解释:term[布朗运动]{id="physics.thermal-physics.brownian-motion"}还早五年。
 
 照这个想法做一个很粗的模型，数是设的。把一只股票的价格取自然对数。每个交易日，它要么加 0.01，要么减 0.01，也就是涨或跌约 1%。
 
@@ -245,4 +245,4 @@ $D$正是:term[扩散系数]{id="math.pde.diffusion-coefficient"}（diffusion co
 
 ## 常见误区
 
-- 「平均位置总是 0，所以对称的:term[随机游走]{id="math.probability.random-walk"}走得再久，人也就在起点附近。」平均位置是 0，只说明往左往右抵消了。取定一个范围，比如离起点 100 格以内。走一百万步以后，均方根距离是 1000 格，人还在这个范围里的概率只有约 8%。
+- 「平均位置总是 0，所以对称的:term[随机游走]{id="math.probability.random-walk"}走得再久，人也就在起点附近。」平均位置是 0，只说明往左往右抵消了。取定一个范围，比如离起点 100 格以内。走一百万步以后，:term[均方根距离]{id="math.probability.rms-distance"}是 1000 格，人还在这个范围里的概率只有约 8%。

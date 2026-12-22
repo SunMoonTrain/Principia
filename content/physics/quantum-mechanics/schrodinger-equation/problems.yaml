@@ -79,7 +79,7 @@
 
     C 对：${|e^{i\kappa x}|=1}$，概率密度不变。对$x$求导，多出一项$i\kappa e^{i\kappa x}\psi$。所以$j$多出$\frac{\hbar\kappa}m|\psi|^2$，在$\psi$不为零的地方是正的。
 
-    D 错：$j(a)-j(b)$是这一刻的变化率，管不到以后。取自由粒子，${V=0}$。记${\tau=\frac{\hbar t}{md^2}}$，$d$、$C$是正的常数。下面的$\psi$满足方程（代进去可以验证）：
+    D 错：$j(a)-j(b)$是这一刻的变化率，管不到以后。取自由粒子（free particle），${V=0}$。记${\tau=\frac{\hbar t}{md^2}}$，$d$、$C$是正的常数。下面的$\psi$满足方程（代进去可以验证）：
 
     $$
     \psi=\frac C{\sqrt{1+i\tau}}\,e^{-x^2/[2d^2(1+i\tau)]},\qquad

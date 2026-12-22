@@ -92,7 +92,7 @@ status: reviewed
 反过来，小孔也往外漏光。各种频率的光跑得一样快，漏走的快慢也就一样。所以每秒漏出来的光，在每个频率上都和腔里的$u(\nu,T)$成正比，比例和频率无关。比例是多大，到[光子气体与斯特藩-玻尔兹曼定律](lesson:physics.thermal-physics.photon-gas)再算。
 
 ::anchor{id="thm-blackbody-emission"}
-**定理**　设黑体四周是真空，表面处处比所说的光的波长大得多，:term[温度]{id="physics.thermal-physics.temperature"}是$T$。它每秒、每单位面积、每单位频率发出的能量，在每个频率上都和$u(\nu,T)$成正比，$u$是温度为$T$的空腔里的:term[谱能量密度]{id="physics.thermal-physics.spectral-energy-density"}，比例和频率、温度、材料都无关。黑体这样发出的光叫作黑体辐射（blackbody radiation）。
+**定理**　设黑体四周是真空，表面处处比所说的光的波长大得多，:term[温度]{id="physics.thermal-physics.temperature"}是$T$。它每秒、每单位面积、每单位频率发出的能量，在每个频率上都和$u(\nu,T)$成正比，$u$是温度为$T$的空腔里的:term[谱能量密度]{id="physics.thermal-physics.spectral-energy-density"}，比例和频率、温度、材料都无关。黑体这样发出的光叫作:term[黑体辐射]{id="physics.thermal-physics.blackbody-radiation"}（blackbody radiation）。
 
 :::proof
 **证明思路**：拿一块黑体，面对面紧挨着一个小孔。两者温度相同，一样大，中间隔着刚才那种窗口。两边都把对方来的光全部吸收，每秒各自发出多少，就交给对方多少。

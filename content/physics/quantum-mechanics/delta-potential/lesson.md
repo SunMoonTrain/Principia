@@ -169,10 +169,10 @@ $|E|$比$V_0$小得多时，它可以略去，得${\kappa\approx\frac{mV_0w}{\hb
 
 ### 前面的定理还能用吗
 
-前面几节的定理，大多要求$V$分段连续，有的还要有下界。$\delta$势阱两样都不满足。好在只要算一次跳跃，多数定理就又能用了。
+前面几节的定理，大多要求$V$分段连续，有的还要有下界。:term[$\delta$势阱]{id="physics.quantum-mechanics.delta-potential-well"}两样都不满足。好在只要算一次跳跃，多数定理就又能用了。
 
 ::anchor{id="thm-delta-cancel"}
-定理：设${V(x)=U(x)-\sum_i\alpha_i\,\delta(x-x_i)}$，$\delta$的个数有限，$\alpha_i$都是实数，$U$取实数值，分段连续。粒子能到的地方是一整段区间，两头各是无穷远或无限高的墙，$U$在墙边有界，$x_i$不在墙上。那么：（1）:term[定态]{id="physics.quantum-mechanics.stationary-state"}的:term[概率流]{id="physics.quantum-mechanics.probability-current"}（probability current）$j$处处相等；（2）能量不同的两个定态，:term[波函数]{id="physics.quantum-mechanics.wave-function"}都是[够好的](lesson:physics.quantum-mechanics.momentum-operator#def-well-behaved)时，两者正交；（3）两头里至少有一头是墙，或者在足够远处$U$不低于某个数时，能量相同的:term[束缚态]{id="physics.quantum-mechanics.bound-state"}只差一个常数倍，总可以取成实函数。
+定理：设${V(x)=U(x)-\sum_i\alpha_i\,\delta(x-x_i)}$，$\delta$的个数有限，$\alpha_i$都是实数，$U$取实数值，分段连续。粒子能到的地方是一整段区间，两头各是无穷远或无限高的墙，$U$在墙边有界，$x_i$不在墙上。那么：（1）:term[定态]{id="physics.quantum-mechanics.stationary-state"}的:term[概率流]{id="physics.quantum-mechanics.probability-current"}（probability current）$j$处处相等；（2）能量不同的两个定态，:term[波函数]{id="physics.quantum-mechanics.wave-function"}都是:term[够好的]{id="physics.quantum-mechanics.well-behaved-wave-function"}（well-behaved）时，两者正交；（3）两头里至少有一头是墙，或者在足够远处$U$不低于某个数时，能量相同的:term[束缚态]{id="physics.quantum-mechanics.bound-state"}只差一个常数倍，总可以取成实函数。
 
 :::proof
 **证明**：记${c_i=-\frac{2m\alpha_i}{\hbar^2}}$，它是实数。设$f$、$g$在每一个接头处都连续，导数的跳跃都是函数值的$c_i$倍。那么${fg'-f'g}$的跳跃是
@@ -232,7 +232,7 @@ $$
 
 ![三栏，每栏上面是势能，下面是波函数。左栏的方阱宽 1.2、深 1.67，中栏的宽 0.4、深 5.00，右栏画成一支从 0 向下的箭头，写着宽趋于 0。每栏有一条水平虚线标着 E，依次在 −0.574、−0.795、−1，越往右越低。左栏的波函数中间是圆顶，中栏的圆顶窄得多，右栏在正中间折成一个尖角。三条曲线都向两边贴近横轴](narrowing.svg)
 
-三个阱的面积相同，都是$\alpha$。长度以$\frac1\kappa$为单位，${\kappa=\frac{m\alpha}{\hbar^2}}$。能量以$\delta$势阱的$|E|$为单位。
+三个阱的面积相同，都是$\alpha$。长度以$\frac1\kappa$为单位，${\kappa=\frac{m\alpha}{\hbar^2}}$。能量以:term[$\delta$势阱]{id="physics.quantum-mechanics.delta-potential-well"}的$|E|$为单位。
 
 前两栏由方阱的方程数值解出，阱深和能量按比例画。右栏的箭头表示深度没有限度，它的长短没有意思。
 
@@ -356,5 +356,5 @@ $$
 
 ## 常见误区
 
-- 「$V$在一点上是$-\infty$，能量就可以要多低有多低。」拿${\sqrt q\,e^{-q|x|}}$去试，:term[波函数]{id="physics.quantum-mechanics.wave-function"}越挤，$q$越大，${\expval K+\expval V=\frac{\hbar^2q^2}{2m}-\alpha q}$里的动能迟早盖过势能。平均能量在${q=\frac{m\alpha}{\hbar^2}}$处最低，正是那个:term[束缚态]{id="physics.quantum-mechanics.bound-state"}的能量。换成别的够好的$\psi$，也不会更低（这里不证）。
+- 「$V$在一点上是$-\infty$，能量就可以要多低有多低。」拿${\sqrt q\,e^{-q|x|}}$去试，:term[波函数]{id="physics.quantum-mechanics.wave-function"}越挤，$q$越大，${\expval K+\expval V=\frac{\hbar^2q^2}{2m}-\alpha q}$里的动能迟早盖过势能。平均能量在${q=\frac{m\alpha}{\hbar^2}}$处最低，正是那个:term[束缚态]{id="physics.quantum-mechanics.bound-state"}的能量。换成别的:term[够好的]{id="physics.quantum-mechanics.well-behaved-wave-function"}$\psi$，也不会更低（这里不证）。
 - 「0 的两边${V=0}$，在那里分别算$-\frac{\hbar^2}{2m}\int\psi^*\psi''\,\dd x$，加起来就是动能。」两边都有${\psi''=\kappa^2\psi}$，这样算出的动能是$-|E|$，成了负数。漏掉的是尖角，它那一份是$2|E|$，补上以后才是$|E|$。

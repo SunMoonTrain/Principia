@@ -28,7 +28,7 @@ status: reviewed
 针尖和样品都是金属，中间一条缝是真空。从左到右，势能先低，再高，又低。最省事的模型是一个方块。
 
 ::anchor{id="def-potential-barrier"}
-设$a$、$V_0$是正的常数。势能在${0<x<a}$里是$V_0$，在别处是 0。这样的势能叫作高$V_0$、宽$a$的方势垒（rectangular barrier）。一般地，中间高、两边低的一段势能，都叫作势垒（potential barrier）。
+设$a$、$V_0$是正的常数。势能在${0<x<a}$里是$V_0$，在别处是 0。这样的势能叫作高$V_0$、宽$a$的方势垒（rectangular barrier）。一般地，中间高、两边低的一段势能，都叫作:term[势垒]{id="physics.quantum-mechanics.potential-barrier"}（potential barrier）。
 
 读法：平地上立着一堵有厚度的墙，墙两边的地一样低。下面把势垒简称垒。
 
@@ -36,7 +36,7 @@ status: reviewed
 
 边界情况有三个：
 
-- $a$趋于无穷大，墙就没有了尽头。它变成往上的[势阶](lesson:physics.quantum-mechanics.scattering-states#def-potential-step)（potential step）。
+- $a$趋于无穷大，墙就没有了尽头。它变成往上的:term[势阶]{id="physics.quantum-mechanics.potential-step"}（potential step）。
 - 面积$V_0a$取定，让$a$趋于 0，得到[极高又极薄的墙](lesson:physics.quantum-mechanics.delta-potential#def-delta-well)，也就是$\delta$势。那里写成$-\alpha\,\delta(x)$，墙的$\alpha$是负数，${\alpha=-V_0a}$。
 - $V_0$换成负数，中间是一个坑，不叫势垒。可是算法一样，后面顺带得到它的结果。
 
@@ -64,7 +64,7 @@ $$
 
 ### 算出透射系数
 
-过去多少，用:term[透射系数]{id="physics.quantum-mechanics.transmission-coefficient"}（transmission coefficient）$T$来说。方势垒两边远处${V=0}$，中间只有有限的跳跃，没有无限高的墙。所以[从左边射来的状态](lesson:physics.quantum-mechanics.scattering-states#def-incident-state)、[$R$和$T$的定义](lesson:physics.quantum-mechanics.scattering-states#def-reflection-transmission)、[${R+T=1}$](lesson:physics.quantum-mechanics.scattering-states#thm-flux-conservation)，在这里都能用。
+过去多少，用:term[透射系数]{id="physics.quantum-mechanics.transmission-coefficient"}（transmission coefficient）$T$来说。:term[方势垒]{id="physics.quantum-mechanics.potential-barrier"}两边远处${V=0}$，中间只有有限的跳跃，没有无限高的墙。所以[从左边射来的状态](lesson:physics.quantum-mechanics.scattering-states#def-incident-state)、[$R$和$T$的定义](lesson:physics.quantum-mechanics.scattering-states#def-reflection-transmission)、[${R+T=1}$](lesson:physics.quantum-mechanics.scattering-states#thm-flux-conservation)，在这里都能用。
 
 ::anchor{id="thm-barrier-transmission"}
 定理（方势垒的透射系数）：方势垒高$V_0$、宽$a$，质量为$m$的粒子从左边射来，质量在垒里垒外一样，能量${0<E<V_0}$。记${\kappa=\frac{\sqrt{2m(V_0-E)}}\hbar}$。那么${T=\Bigl[1+\frac{V_0^2\sinh^2\kappa a}{4E(V_0-E)}\Bigr]^{-1}}$，:term[反射系数]{id="physics.quantum-mechanics.reflection-coefficient"}（reflection coefficient）是${R=1-T}$。
@@ -83,12 +83,12 @@ $$
 两边的波数（wave number）都是$k$，所以${T=\frac{|C|^2}{|A|^2}}$。再把$k$、$\kappa$换成能量，就是要证的。一步一步的推导在第 5 题。
 :::
 
-读法：分母里 1 后面的一项越大，越难过去。它是两个因子的积。$\sinh^2\kappa a$管墙有多厚，厚度要和[穿透深度](lesson:physics.quantum-mechanics.finite-well#def-penetration-depth)（penetration depth）$\frac1\kappa$比。$\frac{V_0^2}{4E(V_0-E)}$管能量在垒里的高低，它最小是 1，在${E=\frac{V_0}2}$处取到。
+读法：分母里 1 后面的一项越大，越难过去。它是两个因子的积。$\sinh^2\kappa a$管墙有多厚，厚度要和:term[穿透深度]{id="physics.quantum-mechanics.penetration-depth"}（penetration depth）$\frac1\kappa$比。$\frac{V_0^2}{4E(V_0-E)}$管能量在垒里的高低，它最小是 1，在${E=\frac{V_0}2}$处取到。
 
 边界情况有四个：
 
 - ${0<E<V_0}$时，后一项是有限的正数。所以$T$大于 0，也总小于 1，一定有一部分弹回。能量高于垒顶时不一定这样，见后面。
-- $a$趋于无穷大，$\sinh\kappa a$也趋于无穷大，$T$趋于 0。这就回到势阶：全部弹回。
+- $a$趋于无穷大，$\sinh\kappa a$也趋于无穷大，$T$趋于 0。这就回到:term[势阶]{id="physics.quantum-mechanics.potential-step"}：全部弹回。
 - 垒取定，$E$趋于 0，$T$也趋于 0。再矮再薄的垒，也几乎把极慢的粒子全部弹回。
 - $E$正好等于$V_0$时，式子成了$\frac00$的样子。这时的$T$既不是 0，也不是 1，见第 6 题。
 
@@ -117,7 +117,7 @@ $$
 针尖和样品之间，$\kappa a$在 6 上下。这时$\sinh\kappa a$几乎就是$\frac12e^{\kappa a}$，式子可以大大化简。
 
 ::anchor{id="thm-thick-barrier"}
-定理（厚垒的近似）：方势垒高$V_0$、宽$a$，质量为$m$的粒子从左边射来，质量在垒里垒外一样，能量${0<E<V_0}$，${\kappa=\frac{\sqrt{2m(V_0-E)}}\hbar}$。记${T_0=\frac{16E(V_0-E)}{V_0^2}\,e^{-2\kappa a}}$。那么${\frac1{(1+e^{-2\kappa a})^2}\le\frac T{T_0}\le\frac1{(1-e^{-2\kappa a})^2}}$。所以${\kappa a\gg1}$时${T\approx T_0}$，相对误差至多约$2e^{-2\kappa a}$。
+定理（厚垒的近似）：:term[方势垒]{id="physics.quantum-mechanics.potential-barrier"}高$V_0$、宽$a$，质量为$m$的粒子从左边射来，质量在垒里垒外一样，能量${0<E<V_0}$，${\kappa=\frac{\sqrt{2m(V_0-E)}}\hbar}$。记${T_0=\frac{16E(V_0-E)}{V_0^2}\,e^{-2\kappa a}}$。那么${\frac1{(1+e^{-2\kappa a})^2}\le\frac T{T_0}\le\frac1{(1-e^{-2\kappa a})^2}}$。所以${\kappa a\gg1}$时${T\approx T_0}$，相对误差至多约$2e^{-2\kappa a}$。
 
 :::proof
 **证明**：记${\varepsilon=e^{-2\kappa a}}$，${g=\frac{16E(V_0-E)}{V_0^2}}$，那么${T_0=g\varepsilon}$。由${\sinh^2\kappa a=\frac{(1-\varepsilon)^2}{4\varepsilon}}$，:term[透射系数]{id="physics.quantum-mechanics.transmission-coefficient"}的式子成为
@@ -138,7 +138,7 @@ $E(V_0-E)$在 0 和$\frac{V_0^2}4$之间，所以${0<g\le4}$。把 0 和 4 代�
 
 - 宽度$a$直接在指数上，不在根号里。按同样的百分比变，它对指数的影响比另外两样大。
 - 垒顶高出能量多少，在根号里。
-- 质量也在根号里。粒子越重，$\kappa$越大。日常的物体，$\kappa a$大得惊人，看不到隧穿。
+- 质量也在根号里。粒子越重，$\kappa$越大。日常的物体，$\kappa a$大得惊人，看不到:term[隧穿]{id="physics.quantum-mechanics.quantum-tunneling"}。
 
 边界情况：条件是$\kappa a$大，不是$a$大。$E$贴近垒顶时$\kappa$很小，再宽的垒也未必算厚。
 
@@ -152,7 +152,7 @@ $T$极小时，这个条件很苛刻。设算出${T=10^{-17}}$。波包里只要
 
 ### 两个谷之间的隧穿
 
-:term[隧穿效应]{id="physics.quantum-mechanics.quantum-tunneling"}不只发生在射来的粒子身上。氨分子的势能有两个谷，中间隔着一道垒。[宇称与节点](lesson:physics.quantum-mechanics.parity-and-nodes#thm-doublet)那一节证过，最低两个:term[能级]{id="physics.quantum-mechanics.energy-level"}（energy level）的差是
+:term[隧穿效应]{id="physics.quantum-mechanics.quantum-tunneling"}不只发生在射来的粒子身上。氨分子的势能有两个谷，中间隔着一道:term[垒]{id="physics.quantum-mechanics.potential-barrier"}。[宇称与节点](lesson:physics.quantum-mechanics.parity-and-nodes#thm-doublet)那一节证过，最低两个:term[能级]{id="physics.quantum-mechanics.energy-level"}（energy level）的差是
 
 $$
 E_2-E_1=\frac{\hbar^2}{2m}\cdot\frac{\psi_1(0)\,\psi_2'(0)}I .
@@ -191,7 +191,7 @@ $t$不长时，它约是$\bigl(\frac{(E_2-E_1)t}{2\hbar}\bigr)^2$，正比于能
 
 ### 能量高于垒顶
 
-最后看${E>V_0}$。照经典力学，粒子在垒上慢一些，但一定过得去。这里墙里的解不再是指数函数，是正弦和余弦。
+最后看${E>V_0}$。照经典力学，粒子在:term[垒]{id="physics.quantum-mechanics.potential-barrier"}上慢一些，但一定过得去。这里墙里的解不再是指数函数，是正弦和余弦。
 
 ::anchor{id="thm-above-barrier"}
 定理：设${a>0}$，$V_0$是不为 0 的实数，可正可负。势能在${0<x<a}$里是$V_0$，在别处是 0。质量为$m$的粒子从左边射来，质量处处一样，能量${E>0}$，而且${E>V_0}$。记${k_2=\frac{\sqrt{2m(E-V_0)}}\hbar}$，那么${T=\Bigl[1+\frac{V_0^2\sin^2k_2a}{4E(E-V_0)}\Bigr]^{-1}}$，${R=1-T}$。
@@ -225,7 +225,7 @@ $V_0$是负数时，中间是一个坑，两边没有墙。粒子从坑上面飞
 
 能量是垒高的$\frac45$，${T\approx0.17}$。能量、宽度、振幅和波长都按比例画。粗线是:term[波函数]{id="physics.quantum-mechanics.wave-function"}的实部在某一刻的样子。
 
-左边的$|\Psi|$有起伏，是射来的和弹回的在干涉（interference）。右边只有一列波，所以是平的。垒里没有波纹，$|\Psi|$一路变小，可是走到头还没有变成 0。
+左边的$|\Psi|$有起伏，是射来的和弹回的在干涉（interference）。右边只有一列波，所以是平的。:term[垒]{id="physics.quantum-mechanics.potential-barrier"}里没有波纹，$|\Psi|$一路变小，可是走到头还没有变成 0。
 
 比较左右两边：起伏小了，波长却一样。波长由能量定，所以过去的粒子能量和原来一样，少的只是机会。
 
@@ -286,7 +286,7 @@ $$
 
 距离差一点点，电流就差好几倍。所以高低差百分之几纳米，也量得出来。电流又几乎全走针尖最前面的那一个原子，左右也就分得开。原子之间隔着零点几纳米，这样就一个个看得见了。
 
-这里只用了指数。真实的针尖是立体的，电子也不只沿一条线走，系数和一维的方势垒不同。垒顶也因为电压有一点斜。这些都没有算。
+这里只用了指数。真实的针尖是立体的，电子也不只沿一条线走，系数和一维的:term[方势垒]{id="physics.quantum-mechanics.potential-barrier"}不同。垒顶也因为电压有一点斜。这些都没有算。
 
 ### 例 2　绝缘层能做多薄
 
@@ -327,9 +327,9 @@ $$
 
 照同样的估算，做到$5\,\mathrm{nm}$也够了。真的绝缘层里有缺陷，电子可以借着缺陷分几步过去，漏得比算出的多得多。反复写入又会添新的缺陷。所以厂家要多留一些厚度。
 
-那么电子当初是怎样放进去的？写入时加上高电压，把垒压得又斜又薄，隧穿就快了。撤掉电压，垒又变厚。同一件事，一时要它快，一时要它慢，靠的都是指数。
+那么电子当初是怎样放进去的？写入时加上高电压，把:term[垒]{id="physics.quantum-mechanics.potential-barrier"}压得又斜又薄，:term[隧穿]{id="physics.quantum-mechanics.quantum-tunneling"}就快了。撤掉电压，垒又变厚。同一件事，一时要它快，一时要它慢，靠的都是指数。
 
 ## 常见误区
 
-- 「粒子先向真空借一点能量，翻过墙，出来再还。」这一节的状态，能量从头到尾是同一个确定的$E$，没有哪一步高过垒顶。$T$是由方程和衔接条件算出来的，用不着借。也有人问，粒子在垒里花了多少时间，这没有公认的答案，这里不讲。
+- 「粒子先向真空借一点能量，翻过墙，出来再还。」这一节的状态，能量从头到尾是同一个确定的$E$，没有哪一步高过垒顶。$T$是由方程和衔接条件算出来的，用不着借。也有人问，粒子在:term[垒]{id="physics.quantum-mechanics.potential-barrier"}里花了多少时间，这没有公认的答案，这里不讲。
 - 「$T$很小，就可以当作 0。」要看撞了多少次。设${T=10^{-9}}$，电子每秒撞墙$10^{13}$次，每秒就有约一万次过去的机会，它一秒也待不住。例 2 的$8\,\mathrm{nm}$能当作 0，是因为乘上撞墙的次数以后，仍旧小得可以不计。

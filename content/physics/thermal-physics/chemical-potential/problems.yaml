@@ -206,7 +206,7 @@
 
       （2）$p=-\pdvc FVT=\frac13aT^4$，所以$G=F+pV=-\frac13aVT^4+\frac13aVT^4=0$。由（1），$\mu=0$，$G=\mu N$也给出$G=0$，两者对得上：热辐射的吉布斯自由能是零。
 
-      （3）容器里的气体分子不会由腔壁造出来，也不会被腔壁吸收掉，$\dd N$只能是零，总熵里没有$\mu\,\dd N$这一项，也就推不出$\mu=0$。它的化学势由温度和压强决定（例 1），可以是别的值。光子气体的更多性质见以后的[黑体辐射与普朗克定律](lesson:physics.thermal-physics.blackbody-radiation)。
+      （3）容器里的气体分子不会由腔壁造出来，也不会被腔壁吸收掉，$\dd N$只能是零，总熵里没有$\mu\,\dd N$这一项，也就推不出$\mu=0$。它的化学势由温度和压强决定（例 1），可以是别的值。光子气体的更多性质见以后的[光子气体与斯特藩-玻尔兹曼定律](lesson:physics.thermal-physics.photon-gas)。
   reference: |
     （1）$\dd S_{\text{总}}=\frac{\dd U-\mu\dd N}T-\frac{\dd U}T=-\frac{\mu\dd N}T$，$N$可在$U$不变时独立变化（吸收一个高能光子、发射两个低能光子），$\mu\ne0$时总有使总熵增加的变化，所以平衡时$\mu=0$。
 

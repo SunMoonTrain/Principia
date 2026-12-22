@@ -22,7 +22,7 @@ status: reviewed
 ### 能量确定的状态
 
 ::anchor{id="def-free-particle"}
-处处不受力的粒子，叫作自由粒子（free particle）。这时势能处处一样，取作 0。
+处处不受力的粒子，叫作:term[自由粒子]{id="physics.quantum-mechanics.free-particle"}（free particle）。这时势能处处一样，取作 0。
 
 太空里的这个电子就可以当作自由粒子。关在盒子里的不是，它碰到墙时受力。先找自由粒子的:term[定态]{id="physics.quantum-mechanics.stationary-state"}（stationary state）。
 
@@ -68,7 +68,7 @@ ${E>0}$时，解就是定理里的式子。它的模不超过${|A|+|B|}$，有�
 
 边界情况：问题牵涉到波包的两头时，平面波答不了。例如问粒子什么时候到：平面波处处一样，无所谓到没到。
 
-平面波不是唯一要这样小心的地方。往后凡是给得出条件的，都写明条件，例如设:term[波函数]{id="physics.quantum-mechanics.wave-function"}（wave function）是[够好的](lesson:physics.quantum-mechanics.momentum-operator#def-well-behaved)。给不出的，只说一句：这里照物理的办法用，严格的说法要泛函分析（functional analysis），这里不讲。这句话管的是下面几件事：
+平面波不是唯一要这样小心的地方。往后凡是给得出条件的，都写明条件，例如设:term[波函数]{id="physics.quantum-mechanics.wave-function"}（wave function）是:term[够好的]{id="physics.quantum-mechanics.well-behaved-wave-function"}（well-behaved）。给不出的，只说一句：这里照物理的办法用，严格的说法要泛函分析（functional analysis），这里不讲。这句话管的是下面几件事：
 
 - 平面波不能归一化，却拿来叠加，拿来算流的比值。
 - 无穷求和、积分和求导，没有逐一验证条件，就交换了次序。
@@ -82,7 +82,7 @@ ${E>0}$时，解就是定理里的式子。它的模不超过${|A|+|B|}$，有�
 一列平面波怎样随时间变，已经知道了：乘上$e^{-iEt/\hbar}$，${E=\frac{\hbar^2k^2}{2m}}$。把开始时的:term[波函数]{id="physics.quantum-mechanics.wave-function"}拆成平面波，让每一列各自乘上时间因子，再加起来。
 
 ::anchor{id="thm-free-solution"}
-定理（自由粒子的解）：设处处${V=0}$，开始时的波函数$\Psi(x,0)$是够好的，$\tilde\psi(k)$是它的[波数成分](lesson:physics.quantum-mechanics.uncertainty-wave-packets#def-wavenumber-components)。又设$\tilde\psi$的二阶导数连续，并且有正数$K$、$C$，使${|k|\ge K}$时$|\tilde\psi|$、$|\tilde\psi'|$、$|\tilde\psi''|$都不超过$\frac C{|k|^5}$。那么${\Psi(x,t)=\frac1{\sqrt{2\pi}}\int\tilde\psi(k)\,e^{i(kx-\hbar k^2t/2m)}\,\dd k}$满足:term[薛定谔方程]{id="physics.quantum-mechanics.schrodinger-equation"}（Schrödinger equation），${t=0}$时就是$\Psi(x,0)$。在任意一段有限的时间里，满足[总概率不变的条件](lesson:physics.quantum-mechanics.schrodinger-equation#thm-total-probability)、开始时又等于$\Psi(x,0)$的解，只有它一个。
+定理（:term[自由粒子]{id="physics.quantum-mechanics.free-particle"}的解）：设处处${V=0}$，开始时的波函数$\Psi(x,0)$是:term[够好的]{id="physics.quantum-mechanics.well-behaved-wave-function"}，$\tilde\psi(k)$是它的[波数成分](lesson:physics.quantum-mechanics.uncertainty-wave-packets#def-wavenumber-components)。又设$\tilde\psi$的二阶导数连续，并且有正数$K$、$C$，使${|k|\ge K}$时$|\tilde\psi|$、$|\tilde\psi'|$、$|\tilde\psi''|$都不超过$\frac C{|k|^5}$。那么${\Psi(x,t)=\frac1{\sqrt{2\pi}}\int\tilde\psi(k)\,e^{i(kx-\hbar k^2t/2m)}\,\dd k}$满足:term[薛定谔方程]{id="physics.quantum-mechanics.schrodinger-equation"}（Schrödinger equation），${t=0}$时就是$\Psi(x,0)$。在任意一段有限的时间里，满足[总概率不变的条件](lesson:physics.quantum-mechanics.schrodinger-equation#thm-total-probability)、开始时又等于$\Psi(x,0)$的解，只有它一个。
 
 不写上下限的积分，都是从$-\infty$到$+\infty$。
 
@@ -115,7 +115,7 @@ ${E>0}$时，解就是定理里的式子。它的模不超过${|A|+|B|}$，有�
 ### 动量的分布不变
 
 ::anchor{id="thm-free-momentum"}
-定理：在自由粒子的解那条定理的条件下，每一时刻的$\Psi$都是够好的，它的波数成分是${\tilde\psi(k)\,e^{-i\hbar k^2t/2m}}$。所以$|\tilde\psi|^2$不随时间变，$\expval p$、$\sigma_p$和平均动能$\expval K$也都不变，$\expval x$以速度$\frac{\expval p}m$匀速前进。
+定理：在:term[自由粒子]{id="physics.quantum-mechanics.free-particle"}的解那条定理的条件下，每一时刻的$\Psi$都是:term[够好的]{id="physics.quantum-mechanics.well-behaved-wave-function"}，它的波数成分是${\tilde\psi(k)\,e^{-i\hbar k^2t/2m}}$。所以$|\tilde\psi|^2$不随时间变，$\expval p$、$\sigma_p$和平均动能$\expval K$也都不变，$\expval x$以速度$\frac{\expval p}m$匀速前进。
 
 :::proof
 **证明思路**：上一个证明已经给出$\frac{C'}{x^2}$的界，$\Psi$和$\pdv\Psi x$又连续，总概率是 1。所以每一时刻的:term[波函数]{id="physics.quantum-mechanics.wave-function"}都是够好的。对$k$的函数${\tilde\psi\,e^{-i\hbar k^2t/2m}}$用一次[反演公式](lesson:math.pde.fourier-inversion#thm-inversion)（Fourier inversion formula），就知道它正是此刻$\Psi$的成分。
@@ -130,7 +130,7 @@ ${E>0}$时，解就是定理里的式子。它的模不超过${|A|+|B|}$，有�
 ### 高斯波包怎样展宽
 
 ::anchor{id="thm-gaussian-spreading"}
-定理（高斯波包的展宽）：设处处${V=0}$，开始时的$\Psi$是[高斯波包](lesson:physics.quantum-mechanics.uncertainty-wave-packets#def-gaussian-packet)，中心在$x_0$，中心的波数是$k_0$，标准差是$\sigma_0$。那么每一时刻的$|\Psi|^2$都是正态分布（normal distribution）的密度，平均是${x_0+\frac{\hbar k_0}mt}$，标准差是${\sigma(t)=\sigma_0\sqrt{1+\bigl(\frac{\hbar t}{2m\sigma_0^2}\bigr)^2}}$。
+定理（:term[高斯波包]{id="physics.quantum-mechanics.gaussian-wave-packet"}的展宽）：设处处${V=0}$，开始时的$\Psi$是[高斯波包](lesson:physics.quantum-mechanics.uncertainty-wave-packets#def-gaussian-packet)，中心在$x_0$，中心的波数是$k_0$，标准差是$\sigma_0$。那么每一时刻的$|\Psi|^2$都是正态分布（normal distribution）的密度，平均是${x_0+\frac{\hbar k_0}mt}$，标准差是${\sigma(t)=\sigma_0\sqrt{1+\bigl(\frac{\hbar t}{2m\sigma_0^2}\bigr)^2}}$。
 
 :::proof
 **证明思路**：先设${x_0=0}$。$\tilde\psi$正比于${e^{-\sigma_0^2(k-k_0)^2}}$，在远处比$|k|$的任何负幂都降得快，前面的条件满足。
@@ -160,7 +160,7 @@ $\frac1{1+i\tau}$的实部是$\frac1{1+\tau^2}$。所以$|\Psi|^2$正比于${e^{
 三维里，开始时是三个方向上的高斯波包相乘，三个方向就各自照这个式子展宽。
 
 ::anchor{id="def-spreading-time"}
-质量为$m$的自由粒子，开始时是标准差为$\sigma_0$的:term[高斯波包]{id="physics.quantum-mechanics.gaussian-wave-packet"}。${t_{\mathrm s}=\frac{2m\sigma_0^2}\hbar}$叫作它的展宽时间（spreading time）。
+质量为$m$的:term[自由粒子]{id="physics.quantum-mechanics.free-particle"}，开始时是标准差为$\sigma_0$的高斯波包。${t_{\mathrm s}=\frac{2m\sigma_0^2}\hbar}$叫作它的展宽时间（spreading time）。
 
 读法：${\sigma(t)=\sigma_0\sqrt{1+(t/t_{\mathrm s})^2}}$。过了$t_{\mathrm s}$，标准差是开始时的$\sqrt2$倍。
 
@@ -191,7 +191,7 @@ $\frac{\sigma_p}m$是速度的标准差。快的成分跑到前面，慢的落�
 :term[高斯波包]{id="physics.quantum-mechanics.gaussian-wave-packet"}本来就有很长的尾巴。换一个开始时在一段以外全是 0 的:term[波函数]{id="physics.quantum-mechanics.wave-function"}，过一会儿，它还会在一段以外全是 0 吗？
 
 ::anchor{id="thm-unbounded-wavenumbers"}
-定理：设$\psi$是够好的波函数，在某一段以外处处是 0。那么不管$K$多大，$\tilde\psi$都不会在${|k|>K}$处全是 0。
+定理：设$\psi$是:term[够好的]{id="physics.quantum-mechanics.well-behaved-wave-function"}波函数，在某一段以外处处是 0。那么不管$K$多大，$\tilde\psi$都不会在${|k|>K}$处全是 0。
 
 :::proof
 **证明思路**：假设${|k|>K}$处$\tilde\psi$全是 0。那么$\psi$只要在$[-K,K]$上积分就能拼回来。$\psi$连续，在一段以外又是 0，所以$\tilde\psi$是$k$的[连续函数](lesson:math.analysis.parameter-integrals#thm-parameter-continuous)。
@@ -279,7 +279,7 @@ $\mathrm{C_{60}}$的质量约$1.20\times10^{-24}\,\mathrm{kg}$，${t_{\mathrm s}
 
 $100\,\mathrm{ms}$以后，水平方向上多宽？要是开始时${\sigma_0=5.0\,\mu\mathrm m}$呢？
 
-**为什么想到这么做**：重力只管竖直方向，水平方向上是自由粒子。先看速度散开多少，再看这些时间里拉开多远。
+**为什么想到这么做**：重力只管竖直方向，水平方向上是:term[自由粒子]{id="physics.quantum-mechanics.free-particle"}。先看速度散开多少，再看这些时间里拉开多远。
 
 **推导**：${m\approx2.21\times10^{-25}\,\mathrm{kg}}$。${\sigma_0=1.0\,\mu\mathrm m}$时，速度的标准差是
 

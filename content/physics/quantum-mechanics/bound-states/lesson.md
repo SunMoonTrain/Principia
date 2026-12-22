@@ -144,7 +144,7 @@ $-u'$也不增。同样的办法用在前一段上，${x\ge L+1}$时${-u'(x)\le 
 
 读法：远处的$V$始终比$E$高出一截时，曲线要么越飞越远，要么恰好贴着横轴收下去。没有第三种。
 
-两头都满足这个条件时，能归一化的$\psi$就是[够好的波函数](lesson:physics.quantum-mechanics.momentum-operator#def-well-behaved)。有无限高的墙时，$V$在每堵墙边都要有界，是墙的那一头就不必查。因为$\psi$在墙上是 0，$\psi''$在墙边有界，$\psi'$就有极限。[定态](lesson:physics.quantum-mechanics.stationary-states#thm-stationary)那一节的几条定理，对它都能用。
+两头都满足这个条件时，能归一化的$\psi$就是:term[够好的波函数]{id="physics.quantum-mechanics.well-behaved-wave-function"}（well-behaved wave function）。有无限高的墙时，$V$在每堵墙边都要有界，是墙的那一头就不必查。因为$\psi$在墙上是 0，$\psi''$在墙边有界，$\psi'$就有极限。[定态](lesson:physics.quantum-mechanics.stationary-states#thm-stationary)那一节的几条定理，对它都能用。
 
 $V$在两头都趋于$+\infty$时，例如弹簧的势能，不论$E$多大，足够远处总满足这个条件。:term[定态]{id="physics.quantum-mechanics.stationary-state"}能归一化或有界，所以两头都属于（乙），全是:term[束缚态]{id="physics.quantum-mechanics.bound-state"}。
 
@@ -280,7 +280,7 @@ $$
 （2）$V$、$E$都是实数，$\psi$的实部、虚部也满足同一个方程，也都能:term[归一化]{id="physics.quantum-mechanics.normalization"}，或者恒为零。取不恒为零的一个，由（1），$\psi$是它的常数倍。
 :::
 
-读法：在一条直线上，中间又没有墙，说出能量，束缚态就定了。这叫作不简并（nondegenerate）。几个互不成比例的状态能量相同，叫简并（degeneracy），见[三维势箱与简并](lesson:physics.quantum-mechanics.three-dimensional-box)。
+读法：在一条直线上，中间又没有墙，说出能量，束缚态就定了。这叫作不简并（nondegenerate）。几个互不成比例的状态能量相同，叫:term[简并]{id="physics.quantum-mechanics.degeneracy"}（degeneracy），见[三维势箱与简并](lesson:physics.quantum-mechanics.three-dimensional-box)。
 
 证明只用了满足条件的那一头。所以在那一头收得住的解，本身就只差常数倍，不管它在另一头怎样。前面画图时，左边用的正是这一句。
 
@@ -344,7 +344,7 @@ $$
 
 想让处在:term[基态]{id="physics.quantum-mechanics.ground-state"}（ground state）的电子多待在左半段。$V_1$至少要多高，基态的$\psi$在右半段才处处弯离横轴？在刚好够高的时候，电子在右半段的概率有多大？
 
-晶体里的电子像是换了一个质量，叫有效质量（effective mass），取$0.023m_{\mathrm e}$，两段一样。这时${\frac{\hbar^2}{2m}\approx1.66\,\mathrm{eV\cdot nm^2}}$。
+晶体里的电子像是换了一个质量，叫:term[有效质量]{id="physics.quantum-mechanics.effective-mass"}（effective mass），取$0.023m_{\mathrm e}$，两段一样。这时${\frac{\hbar^2}{2m}\approx1.66\,\mathrm{eV\cdot nm^2}}$。
 
 **为什么想到这么做**：弯离横轴，就是${E<V_1}$。分界在${E=V_1}$，这时右半段${\psi''=0}$，$\psi$是一条直线，最容易衔接。
 

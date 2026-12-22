@@ -26,7 +26,7 @@ status: reviewed
 把许多列波数（wave number）不同的平面波:term[叠加]{id="physics.quantum-mechanics.superposition"}（superposition）起来，就能拼出只占一小段的波。它们在这一段里步调一致，到了远处互相抵消。每一列要用多少，由[傅里叶变换](lesson:math.pde.fourier-transform#def-fourier-transform)（Fourier transform）给出。
 
 ::anchor{id="def-wavenumber-components"}
-设:term[归一化]{id="physics.quantum-mechanics.normalization"}（normalization）的:term[波函数]{id="physics.quantum-mechanics.wave-function"}$\psi(x)$绝对可积（absolutely integrable）。记${\tilde\psi(k)=\frac1{\sqrt{2\pi}}\int\psi(x)e^{-ikx}\,\dd x}$，它说的是$\psi$里波数为$k$的成分有多强、相位是多少。$\psi$是[够好的](lesson:physics.quantum-mechanics.momentum-operator#def-well-behaved)波函数时，处处有${\psi(x)=\frac1{\sqrt{2\pi}}\int\tilde\psi(k)e^{ikx}\,\dd k}$。
+设:term[归一化]{id="physics.quantum-mechanics.normalization"}（normalization）的:term[波函数]{id="physics.quantum-mechanics.wave-function"}$\psi(x)$绝对可积（absolutely integrable）。记${\tilde\psi(k)=\frac1{\sqrt{2\pi}}\int\psi(x)e^{-ikx}\,\dd x}$，它说的是$\psi$里波数为$k$的成分有多强、相位是多少。$\psi$是:term[够好的]{id="physics.quantum-mechanics.well-behaved-wave-function"}（well-behaved）波函数时，处处有${\psi(x)=\frac1{\sqrt{2\pi}}\int\tilde\psi(k)e^{ikx}\,\dd k}$。
 
 读法：后一个式子把$\psi$写成许多平面波之和，$\tilde\psi(k)$管每一列的强弱和相位。不写上下限的积分，都是从$-\infty$到$+\infty$。
 
@@ -43,12 +43,12 @@ status: reviewed
 
 边界情况：这里不要求波包里面有快速的振荡。一个取实数值的钟形$\psi$，波数集中在 0 附近，也是波包。[振动与波](lesson:physics.oscillations-waves.group-velocity#def-wave-packet)里波包的定义更严，还要求波数散开的范围远小于中心的波数。「明显」也没有定出界线，它只用来描述，下面的定理都不靠它。
 
-波数散开得不多时，波包整体前进的速度是[群速度](lesson:physics.oscillations-waves.group-velocity#def-group-velocity)（group velocity）$\dv\omega k$。由德布罗意关系，它也就是$\dv Ep$。自由粒子的波包走多快、怎样变宽，见[自由粒子](lesson:physics.quantum-mechanics.free-particle)。
+波数散开得不多时，波包整体前进的速度是[群速度](lesson:physics.oscillations-waves.group-velocity#def-group-velocity)（group velocity）$\dv\omega k$。由德布罗意关系，它也就是$\dv Ep$。:term[自由粒子]{id="physics.quantum-mechanics.free-particle"}（free particle）的波包走多快、怎样变宽，见[自由粒子](lesson:physics.quantum-mechanics.free-particle)。
 
 ### $|\tilde\psi|^2$像什么
 
 ::anchor{id="thm-wavenumber-distribution"}
-定理：设$\psi$是够好的:term[波函数]{id="physics.quantum-mechanics.wave-function"}。那么（1）${\int|\tilde\psi|^2\,\dd k=1}$；（2）${\expval{p^2}=\hbar^2\int k^2|\tilde\psi|^2\,\dd k}$；（3）${\expval p=\hbar\int k|\tilde\psi|^2\,\dd k}$。右边的积分都收敛。
+定理：设$\psi$是:term[够好的]{id="physics.quantum-mechanics.well-behaved-wave-function"}:term[波函数]{id="physics.quantum-mechanics.wave-function"}。那么（1）${\int|\tilde\psi|^2\,\dd k=1}$；（2）${\expval{p^2}=\hbar^2\int k^2|\tilde\psi|^2\,\dd k}$；（3）${\expval p=\hbar\int k|\tilde\psi|^2\,\dd k}$。右边的积分都收敛。
 
 :::proof
 **证明思路**：够好的$\psi$和它的$\psi'$在有限的一段上都有界，在远处都不超过$\frac C{x^2}$。所以两者都绝对可积，也都:term[平方可积]{id="physics.quantum-mechanics.square-integrable"}（square-integrable）。[普朗歇尔定理](lesson:math.pde.fourier-inversion#thm-plancherel)（Plancherel theorem）对两者都能用。
@@ -121,7 +121,7 @@ ${|k|\le\frac{1+k^2}2}$，由（1）（2），$\int k|\tilde\psi|^2\,\dd k$收�
 
 读法：准备许多个同样状态的粒子。一半各测一次位置，另一半各测一次动量。两组数各自散开多少，就是$\sigma_x$和$\sigma_p$。
 
-为什么这样定义：它们就是概率论里的[标准差](lesson:math.probability.continuous-distributions#def-continuous-expectation)，$\sigma_p$是$|\tilde\psi|^2$的标准差乘$\hbar$。$\psi$够好时，$\expval p$、$\expval{p^2}$和原来算的一样，两个标准差都有限。
+为什么这样定义：它们就是概率论里的[标准差](lesson:math.probability.continuous-distributions#def-continuous-expectation)，$\sigma_p$是$|\tilde\psi|^2$的标准差乘$\hbar$。$\psi$:term[够好]{id="physics.quantum-mechanics.well-behaved-wave-function"}时，$\expval p$、$\expval{p^2}$和原来算的一样，两个标准差都有限。
 
 $\psi$不够好时，例如有跳跃，原来的算法不一定能用。这时仍说$\sigma_p$是测出来的散开程度，就是先把$|\tilde\psi|^2$当成了波数的概率密度。理由同样留到动量表象。
 
@@ -165,7 +165,7 @@ $$
 ### 用来估算
 
 ::anchor{id="thm-confinement-energy"}
-推论：设粒子的质量是$m$，$\psi$是够好的:term[波函数]{id="physics.quantum-mechanics.wave-function"}。那么平均动能${\expval K\ge\frac{\hbar^2}{8m\sigma_x^2}}$。
+推论：设粒子的质量是$m$，$\psi$是:term[够好的]{id="physics.quantum-mechanics.well-behaved-wave-function"}:term[波函数]{id="physics.quantum-mechanics.wave-function"}。那么平均动能${\expval K\ge\frac{\hbar^2}{8m\sigma_x^2}}$。
 
 :::proof
 **证明**：由:term[不确定关系]{id="physics.quantum-mechanics.uncertainty-principle"}，${\expval{p^2}=\sigma_p^2+\expval p^2\ge\sigma_p^2\ge\frac{\hbar^2}{4\sigma_x^2}}$。各项除以$2m$就行。
@@ -240,7 +240,7 @@ $$
 
 这也不是证明。${\sigma_x\sigma_p\ge\frac\hbar2}$只管整个分布的宽窄。单靠它，排除不了有一小份概率离质子极近，把平均势能压得很低。
 
-要证明能量有下限，得用更强的不等式，这里不讲。准确的能量见[氢原子的能级](lesson:physics.quantum-mechanics.hydrogen-energy-levels)。
+要证明能量有下限，得用更强的不等式，证明见[氢原子的能级](lesson:physics.quantum-mechanics.hydrogen-energy-levels#thm-hydrogen-lower-bound)。准确的能量也在那一节。
 
 ### 例 2　液氦为什么不结冰
 

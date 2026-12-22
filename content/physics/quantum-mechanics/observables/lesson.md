@@ -43,7 +43,7 @@ $$
 - 这批矢量要够多。只取一个零矢量，式子总成立，却什么也没有说明。
 - 状态空间是有限维时，定义域就是全部矢量。这时没有上面的麻烦。
 
-直线上的粒子，最常用的三个算符都合格。先说清管哪些函数。[够好的波函数](lesson:physics.quantum-mechanics.momentum-operator#def-well-behaved)要求:term[归一化]{id="physics.quantum-mechanics.normalization"}（normalization），乘上 2 就不合要求了。
+直线上的粒子，最常用的三个算符都合格。先说清管哪些函数。:term[够好的波函数]{id="physics.quantum-mechanics.well-behaved-wave-function"}（well-behaved wave function）要求:term[归一化]{id="physics.quantum-mechanics.normalization"}（normalization），乘上 2 就不合要求了。
 
 这里把归一化这一条去掉。连续、导数分段连续、在远处降得够快，这几条都满足的，简称够好的函数。两个够好的函数相加，仍旧够好。
 
@@ -122,7 +122,7 @@ $$
 
 承认的这一条，本身推不出来，要靠算出的结果和实验相符。$A^2$怎样算，这里也没有推导。所以它们都是假设。
 
-这条假设把前面几节的规则推广了。[量子化规则](lesson:physics.quantum-mechanics.momentum-operator#def-quantization-rule)（quantization rule）把经典的式子改写成算符，位置、动量、能量的算符都是这样来的。式子里$x$和$p$相乘、先后不好定时，不厄米的写法现在可以先去掉。
+这条假设把前面几节的规则推广了。:term[量子化规则]{id="physics.quantum-mechanics.quantization-rule"}（quantization rule）把经典的式子改写成算符，位置、动量、能量的算符都是这样来的。式子里$x$和$p$相乘、先后不好定时，不厄米的写法现在可以先去掉。
 
 有的系统没有$x$和$p$可写，例如电子的自旋（spin）。这时算符就是有限维空间里的一个矩阵，照样合用。
 
@@ -190,7 +190,7 @@ $$
 
 读法：$\hat A$作用上去，矢量只多出一个倍数，描述的还是同一个状态。数学里把这两样叫作[特征值、特征向量](lesson:math.linear-algebra.eigenvalues#def-eigen)（eigenvector），特征函数也是同一个意思。物理里习惯说「本征」。
 
-为什么单独起名：:term[定态]{id="physics.quantum-mechanics.stationary-state"}（stationary state）满足${\hat H\psi=E\psi}$。$\psi$够好时，它就是$\hat H$的本征态，能量是本征值。别的可观测量，也可以有这样的状态。
+为什么单独起名：:term[定态]{id="physics.quantum-mechanics.stationary-state"}（stationary state）满足${\hat H\psi=E\psi}$。$\psi$:term[够好]{id="physics.quantum-mechanics.well-behaved-wave-function"}时，它就是$\hat H$的本征态，能量是本征值。别的可观测量，也可以有这样的状态。
 
 边界情况：零矢量不算，本征值却可以是 0。$a$在定义里没有要求是实数，$\hat A$厄米时才推得出来。
 
@@ -219,7 +219,7 @@ $$
 定理：设$\hat A$是:term[厄米算符]{id="physics.quantum-mechanics.hermitian-operator"}。（1）它的:term[本征值]{id="physics.quantum-mechanics.eigenvalue"}都是实数。（2）属于不同本征值的:term[本征态]{id="physics.quantum-mechanics.eigenstate"}两两正交。（3）设$k$个本征态线性无关，都属于同一个本征值$a$，那么它们的线性组合只要不是零矢量，也是属于$a$的本征态，从中可以选出$k$个两两正交、长度是 1 的。
 
 :::proof
-**证明**：（1）设${\hat A\ket a=a\ket a}$。除以长度，归一化以后仍是本征态。这时${a=\expval A}$，是实数。
+**证明**：（1）设${\hat A\ket a=a\ket a}$。除以长度，:term[归一化]{id="physics.quantum-mechanics.normalization"}以后仍是本征态。这时${a=\expval A}$，是实数。
 
 （2）设${\hat A\ket a=a\ket a}$，${\hat A\ket b=b\ket b}$，${a\ne b}$。把$\hat A$从右边挪到左边，再用$a$是实数：
 
@@ -349,7 +349,7 @@ $$
 
 够不够展开，看[傅里叶级数](lesson:math.analysis.fourier-series#def-fourier-series-2l)（Fourier series）。周期是$C$的正弦、余弦，都是$\psi_n$和$\psi_{-n}$的组合。照[势阱那里的论证](lesson:physics.quantum-mechanics.hilbert-space#thm-orthonormal-expansion)，环上每个:term[平方可积]{id="physics.quantum-mechanics.square-integrable"}的函数，傅里叶级数都按长度收敛。
 
-所以$\psi_n$组成正交规范基。这里「本征态够用」是定理，不必假设。
+所以$\psi_n$组成正交规范基。这里「:term[本征态]{id="physics.quantum-mechanics.eigenstate"}够用」是定理，不必假设。
 
 最后代入${C=100\,\mathrm{nm}}$，相邻两个本征值相差
 
@@ -387,7 +387,7 @@ $$
 
 **推导**：（1）本征值$E$满足${(E_0-E)^2-A^2=0}$，所以${E=E_0\mp A}$。
 
-${E=E_0-A}$时，第一行给出${Ac_1-Ac_2=0}$，两个分量相等。${E=E_0+A}$时，两个分量相反。归一化以后，
+${E=E_0-A}$时，第一行给出${Ac_1-Ac_2=0}$，两个分量相等。${E=E_0+A}$时，两个分量相反。:term[归一化]{id="physics.quantum-mechanics.normalization"}以后，
 
 $$
 E_0-A:\ \frac{\ket1+\ket2}{\sqrt2},\qquad E_0+A:\ \frac{\ket1-\ket2}{\sqrt2} .

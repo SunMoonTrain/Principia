@@ -44,7 +44,7 @@ status: reviewed
 ### 热量
 
 ::anchor{id="def-heat"}
-:term[温度]{id="physics.thermal-physics.temperature"}不同的两个系统，只要没被:term[绝热壁]{id="physics.thermal-physics.adiabatic-wall"}隔开，即使不做功，:term[内能]{id="physics.thermal-physics.internal-energy"}也会从温度高的一方转到低的一方，这样转移的能量叫作:term[热量]{id="physics.thermal-physics.heat"}（heat），记作$Q$，系统吸热时$Q>0$。热量在直接接触的物体之间或物体内部由高温处传到低温处、物质本身并不流动，这种方式叫作:term[热传导]{id="physics.thermal-physics.heat-conduction"}（heat conduction），如铁勺的柄在热汤里变烫；传热的方式还有靠液体、气体的流动把热量带走的对流（convection）和热辐射（thermal radiation）。
+:term[温度]{id="physics.thermal-physics.temperature"}不同的两个系统，只要没被:term[绝热壁]{id="physics.thermal-physics.adiabatic-wall"}隔开，即使不做功，:term[内能]{id="physics.thermal-physics.internal-energy"}也会从温度高的一方转到低的一方，这样转移的能量叫作:term[热量]{id="physics.thermal-physics.heat"}（heat），记作$Q$，系统吸热时$Q>0$。热量在直接接触的物体之间或物体内部由高温处传到低温处、物质本身并不流动，这种方式叫作:term[热传导]{id="physics.thermal-physics.heat-conduction"}（heat conduction），如铁勺的柄在热汤里变烫；传热的方式还有靠液体、气体的流动把热量带走的对流（convection）和:term[热辐射]{id="physics.thermal-physics.thermal-radiation"}（thermal radiation）。
 
 为什么这样定义：传热靠温度差，做功靠力推着物体移动，两者要分开记账；热传导单独起名，是因为以后要讲导热的快慢。边界情况：物体并不「含有」热量；热辐射隔着真空也能传，保温瓶的真空夹层挡住的是热传导和对流。
 

@@ -136,7 +136,7 @@ ${\hat p=-i\hbar\pdv{}x}$叫作:term[动量算符]{id="physics.quantum-mechanics
 ### 别的物理量
 
 ::anchor{id="def-quantization-rule"}
-假设：$Q(x,p)$是经典力学里由位置、动量算出的一个量。把式子里的$x$换成$\hat x$，$p$换成$\hat p$，就得到它的:term[算符]{id="physics.quantum-mechanics.operator"}$\hat Q$。对:term[归一化]{id="physics.quantum-mechanics.normalization"}、处处连续的$\psi$，这个量的:term[期望值]{id="physics.quantum-mechanics.expectation-value"}是${\expval Q=\int\psi^*\hat Q\psi\,\dd x}$，这里要求积分收敛。这个换法叫作量子化规则（quantization rule）。
+假设：$Q(x,p)$是经典力学里由位置、动量算出的一个量。把式子里的$x$换成$\hat x$，$p$换成$\hat p$，就得到它的:term[算符]{id="physics.quantum-mechanics.operator"}$\hat Q$。对:term[归一化]{id="physics.quantum-mechanics.normalization"}、处处连续的$\psi$，这个量的:term[期望值]{id="physics.quantum-mechanics.expectation-value"}是${\expval Q=\int\psi^*\hat Q\psi\,\dd x}$，这里要求积分收敛。这个换法叫作:term[量子化规则]{id="physics.quantum-mechanics.quantization-rule"}（quantization rule）。
 
 读法：经典的式子照抄，凡是动量，一律换成求导再乘$-i\hbar$。最常用的两个是
 
@@ -159,7 +159,7 @@ $\hat p^2$是把$\hat p$连着作用两次。$K$表示动能（kinetic energy）
 $\hat p$里有一个$i$，$\psi$又是复数。$\expval p$是测量结果的平均，却必须是实数。这要证明，先说清对$\psi$有什么要求。
 
 ::anchor{id="def-well-behaved"}
-设某一时刻的:term[波函数]{id="physics.quantum-mechanics.wave-function"}$\psi(x)$已经:term[归一化]{id="physics.quantum-mechanics.normalization"}，处处连续，导数$\psi'$除有限个点外连续，在这些点处左、右极限都存在。又设有正数$L$、$C$，使${|x|\ge L}$时$|\psi|$和$|\psi'|$都不超过$\frac C{x^2}$。这时说$\psi$是够好的（well-behaved）波函数。
+设某一时刻的:term[波函数]{id="physics.quantum-mechanics.wave-function"}$\psi(x)$已经:term[归一化]{id="physics.quantum-mechanics.normalization"}，处处连续，导数$\psi'$除有限个点外连续，在这些点处左、右极限都存在。又设有正数$L$、$C$，使${|x|\ge L}$时$|\psi|$和$|\psi'|$都不超过$\frac C{x^2}$。这时说$\psi$是:term[够好的]{id="physics.quantum-mechanics.well-behaved-wave-function"}（well-behaved）波函数。
 
 读法：可以有尖角，不能有跳跃，在远处要降得够快。
 
@@ -236,7 +236,7 @@ $$
 
 读法：先后一换，差的总是原来的函数乘上$i\hbar$，和$f$是什么形状无关。
 
-量子化规则留下的问题，现在可以说清了。经典力学里$xp$和$px$是一回事，换成算符以后，却有两种写法，差$i\hbar$。这样的量该用哪一种，要另作规定（第 6 题）。以后常用的能量${\frac{p^2}{2m}+V}$里，$x$和$p$不相乘，没有这个问题。
+:term[量子化规则]{id="physics.quantum-mechanics.quantization-rule"}留下的问题，现在可以说清了。经典力学里$xp$和$px$是一回事，换成算符以后，却有两种写法，差$i\hbar$。这样的量该用哪一种，要另作规定（第 6 题）。以后常用的能量${\frac{p^2}{2m}+V}$里，$x$和$p$不相乘，没有这个问题。
 
 经典力学里也有长得很像的式子。分析力学的:term[泊松括号]{id="physics.analytical-mechanics.poisson-bracket"}（Poisson bracket），$x$和$p$的正好是 1，见[泊松括号](lesson:physics.analytical-mechanics.poisson-brackets)第 7 题。
 
@@ -351,4 +351,4 @@ $$
 
 - 「把$\hat p$作用在$\psi$上，就是测了一次动量。」$\hat p\psi$只是算$\expval p$的中间一步，得到的是另一个函数。测一次得到的是一个数，测过以后状态怎样变，见[测量与统计诠释](lesson:physics.quantum-mechanics.measurement)。
 - 「$\expval p$就是这个粒子此刻的动量。」它是许多次测量的平均，单独一次可以大，可以小。$\psi$取实数值时平均是 0，动能却大于 0，可见单独一次的结果不会都是 0。
-- 「${\hat p}$写在$\psi^*\psi$的前面也一样。」那样算的是$-i\hbar\int(|\psi|^2)'\,\dd x$，对每个够好的$\psi$都是 0。$\hat p$只作用在$\psi$上，要夹在中间。
+- 「${\hat p}$写在$\psi^*\psi$的前面也一样。」那样算的是$-i\hbar\int(|\psi|^2)'\,\dd x$，对每个:term[够好的]{id="physics.quantum-mechanics.well-behaved-wave-function"}$\psi$都是 0。$\hat p$只作用在$\psi$上，要夹在中间。

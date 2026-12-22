@@ -52,7 +52,7 @@ $$
 
 为什么单独记它：问题里只有$\hbar$、$m$、$\omega$三个常数。不计前面的倍数，由它们只拼得出这一个长度。用它作单位，式子就干净了。
 
-边界情况：弹簧越来越软，$\omega$趋于 0，$\ell$就趋于无穷大。没有弹簧的自由粒子，没有这样一个长度。
+边界情况：弹簧越来越软，$\omega$趋于 0，$\ell$就趋于无穷大。没有弹簧的:term[自由粒子]{id="physics.quantum-mechanics.free-particle"}（free particle），没有这样一个长度。
 
 ### 把哈密顿算符拆成两个因子
 
@@ -128,7 +128,7 @@ $$
 边界情况：这条定理只说方程仍旧成立。得到的函数会不会恒为 0，能不能:term[归一化]{id="physics.quantum-mechanics.normalization"}（normalization），它都没有说。两件事要另外查，不然不知道得到的算不算一个状态。
 
 ::anchor{id="thm-ladder-bound-state"}
-定理：谐振子的:term[定态]{id="physics.quantum-mechanics.stationary-state"}（stationary state）全是:term[束缚态]{id="physics.quantum-mechanics.bound-state"}（bound state），归一化以后都是[够好的](lesson:physics.quantum-mechanics.momentum-operator#def-well-behaved):term[波函数]{id="physics.quantum-mechanics.wave-function"}（wave function）。设$\psi$是能量为$E$的定态。那么（1）$\hat a_+\psi$不恒为 0，是能量为$E+\hbar\omega$的束缚态。（2）$\hat a_-\psi$或者恒为 0，或者是能量为$E-\hbar\omega$的束缚态。
+定理：谐振子的:term[定态]{id="physics.quantum-mechanics.stationary-state"}（stationary state）全是:term[束缚态]{id="physics.quantum-mechanics.bound-state"}（bound state），归一化以后都是:term[够好的]{id="physics.quantum-mechanics.well-behaved-wave-function"}（well-behaved）:term[波函数]{id="physics.quantum-mechanics.wave-function"}（wave function）。设$\psi$是能量为$E$的定态。那么（1）$\hat a_+\psi$不恒为 0，是能量为$E+\hbar\omega$的束缚态。（2）$\hat a_-\psi$或者恒为 0，或者是能量为$E-\hbar\omega$的束缚态。
 
 :::proof
 **证明**：先看远处。${V=\frac12m\omega^2x^2}$在两头都趋于$+\infty$。不论能量$E$多大，走得足够远，$V$都会高过它。取$L$足够大，${|x|\ge L}$时，$V-E$就不小于某个正的常数。
@@ -273,7 +273,7 @@ $$
 再换一条路，直接看能量由哪两部分组成。这一次不限于定态。
 
 ::anchor{id="thm-oscillator-minimum"}
-定理：设$\psi$是任意一个[够好的波函数](lesson:physics.quantum-mechanics.momentum-operator#def-well-behaved)，$\expval K$、$\expval V$是它的动能和谐振子势能的:term[期望值]{id="physics.quantum-mechanics.expectation-value"}（expectation value）。那么${\expval K+\expval V=\frac12\hbar\omega+\frac12\hbar\omega\int\Bigl|\ell\psi'+\frac x\ell\psi\Bigr|^2\dd x\ge\frac12\hbar\omega}$。取等号，当且仅当$\psi$是$\psi_0$乘一个常数相位。
+定理：设$\psi$是任意一个:term[够好的波函数]{id="physics.quantum-mechanics.well-behaved-wave-function"}，$\expval K$、$\expval V$是它的动能和谐振子势能的:term[期望值]{id="physics.quantum-mechanics.expectation-value"}（expectation value）。那么${\expval K+\expval V=\frac12\hbar\omega+\frac12\hbar\omega\int\Bigl|\ell\psi'+\frac x\ell\psi\Bigr|^2\dd x\ge\frac12\hbar\omega}$。取等号，当且仅当$\psi$是$\psi_0$乘一个常数相位。
 
 :::proof
 **证明**：把势能写成${\frac12\hbar\omega\cdot\frac{x^2}{\ell^2}}$，把$\frac{\hbar^2}{2m}$写成$\frac12\hbar\omega\,\ell^2$，就有

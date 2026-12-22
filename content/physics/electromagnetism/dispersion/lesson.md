@@ -50,7 +50,7 @@ status: reviewed
 
 ### 水的介电常量随频率的变化
 
-[电介质与极化](lesson:physics.electromagnetism.polarization)第 7 题说过，:term[电场]{id="physics.electromagnetism.electric-field"}变得快了，取向极化先跟不上，再快连电子云也跟不上。水正是这样：静电时:term[相对介电常量]{id="physics.electromagnetism.relative-permittivity"}约为$80$；频率升到约$20\,\mathrm{GHz}$附近，水分子的转动受周围分子牵制，跟不上电场，取向极化渐渐消失，这一带吸收很强，微波炉用的$2.45\,\mathrm{GHz}$就在这个吸收带的低频一侧。红外有分子振动的共振，水对红外很不透明；到了可见光只剩电子云的极化，$\varepsilon_{\mathrm r}\approx1.8$，吸收很弱，水是透明的（见[介质中的电磁波](lesson:physics.electromagnetism.waves-in-media)）；紫外又遇上电子的共振，吸收再次变强。
+[电介质与极化](lesson:physics.electromagnetism.polarization)第 7 题说过，:term[电场]{id="physics.electromagnetism.electric-field"}变得快了，取向极化先跟不上，再快连:term[电子云]{id="physics.quantum-mechanics.electron-cloud"}（electron cloud）也跟不上。水正是这样：静电时:term[相对介电常量]{id="physics.electromagnetism.relative-permittivity"}约为$80$；频率升到约$20\,\mathrm{GHz}$附近，水分子的转动受周围分子牵制，跟不上电场，取向极化渐渐消失，这一带吸收很强，微波炉用的$2.45\,\mathrm{GHz}$就在这个吸收带的低频一侧。红外有分子振动的共振，水对红外很不透明；到了可见光只剩电子云的极化，$\varepsilon_{\mathrm r}\approx1.8$，吸收很弱，水是透明的（见[介质中的电磁波](lesson:physics.electromagnetism.waves-in-media)）；紫外又遇上电子的共振，吸收再次变强。
 
 ## 几何图像
 

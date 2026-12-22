@@ -58,7 +58,7 @@ $$
 
 读法：把函数求两次导数，乘上${-\frac{\hbar^2}{2m}}$，再加上$V$乘这个函数。作用在$\Psi(x,t)$上时，对$x$求的是偏导数。
 
-为什么这样定义：照[量子化规则](lesson:physics.quantum-mechanics.momentum-operator#def-quantization-rule)（quantization rule），把经典的能量${\frac{p^2}{2m}+V}$里的$p$换成$\hat p$，就得到它。:term[薛定谔方程]{id="physics.quantum-mechanics.schrodinger-equation"}从此可以写成${i\hbar\pdv\Psi t=\hat H\Psi}$。名字来自分析力学，那里的能量函数叫:term[哈密顿量]{id="physics.analytical-mechanics.hamiltonian"}（Hamiltonian）。
+为什么这样定义：照:term[量子化规则]{id="physics.quantum-mechanics.quantization-rule"}（quantization rule），把经典的能量${\frac{p^2}{2m}+V}$里的$p$换成$\hat p$，就得到它。:term[薛定谔方程]{id="physics.quantum-mechanics.schrodinger-equation"}从此可以写成${i\hbar\pdv\Psi t=\hat H\Psi}$。名字来自分析力学，那里的能量函数叫:term[哈密顿量]{id="physics.analytical-mechanics.hamiltonian"}（Hamiltonian）。
 
 边界情况：$V$也随时间变时，$\hat H$照样写得出来。可是在不同的$x_0$处算出的$E$，一般随$t$变得不一样。同一个$f(t)$没法都满足，时间和位置就分不开了。
 
@@ -82,7 +82,7 @@ $$
 
 读法：把各处的复数画成箭头，所有的箭头一齐转，转得一样快。前后两个时刻的$\Psi$只差一个[常数相位](lesson:physics.quantum-mechanics.wavefunction#def-relative-phase)（overall phase），而它是看不出来的。开头的第一个问题有了答案：$\Psi$一般在动，动的只是这个看不出来的因子。
 
-为什么要求$E$是实数：不然，时间因子的模会按指数变大或变小。$\psi$是[够好的波函数](lesson:physics.quantum-mechanics.momentum-operator#def-well-behaved)时，不必另外要求，下面的定理会证出来。别的情形，就把它当作条件。
+为什么要求$E$是实数：不然，时间因子的模会按指数变大或变小。$\psi$是:term[够好的波函数]{id="physics.quantum-mechanics.well-behaved-wave-function"}（well-behaved wave function）时，不必另外要求，下面的定理会证出来。别的情形，就把它当作条件。
 
 为什么要求能归一化或有界：有的解在远处越来越大，没有止境，描述不了任何状态。例如${V=0}$时，$e^{\kappa x}$（${\kappa>0}$）也满足方程，能量是负的。它往右无限变大，不是定态。
 
@@ -91,11 +91,11 @@ $$
 边界情况：${V=0}$、$k$是实数时，$e^{ikx}$满足方程。它的能量是$\frac{\hbar^2k^2}{2m}$，模处处是 1，所以也是定态。可是它不能归一化，只能当理想化来用，见[自由粒子](lesson:physics.quantum-mechanics.free-particle)。下面要求$\psi$够好的那几条定理管不到它，它带着动量$\hbar k$。
 
 ::anchor{id="thm-stationary"}
-定理：设$V(x)$取实数值，$\psi$是[够好的波函数](lesson:physics.quantum-mechanics.momentum-operator#def-well-behaved)，满足定态薛定谔方程，先不假定$E$是实数。那么：（1）$E$一定是实数，${\Psi=\psi e^{-iEt/\hbar}}$是定态，${\expval H=E}$，能量的标准差（standard deviation）${\sigma_H=\sqrt{\expval{H^2}-\expval H^2}}$是 0，这里$H^2$的算符取$\hat H$连着作用两次。（2）$|\Psi|^2$不随时间变，:term[算符]{id="physics.quantum-mechanics.operator"}$\hat Q$不含时间、$\expval Q$有定义时，$\expval Q$也不随时间变。（3）${\expval p=0}$。
+定理：设$V(x)$取实数值，$\psi$是[够好的波函数](lesson:physics.quantum-mechanics.momentum-operator#def-well-behaved)，满足定态薛定谔方程，先不假定$E$是实数。那么：（1）$E$一定是实数，${\Psi=\psi e^{-iEt/\hbar}}$是定态，${\expval H=E}$，能量的标准差（standard deviation）${\sigma_H=\sqrt{\expval{H^2}-\expval H^2}}$是 0，这里$H^2$的:term[算符]{id="physics.quantum-mechanics.operator"}取$\hat H$连着作用两次。（2）$|\Psi|^2$不随时间变，算符$\hat Q$不含时间、$\expval Q$有定义时，$\expval Q$也不随时间变。（3）${\expval p=0}$。
 
 读法：定态里，每个不含时间的物理量，平均值都停在原处。能量不但平均是$E$，散布也是 0。
 
-$\sigma_H$照概率论的[方差公式](lesson:math.probability.variance#thm-variance-formula)来写：平方的平均，减去平均的平方，再开方。$H^2$展开以后，有$x$和$p$相乘的项。量子化规则定不下它们的先后，所以要写明取哪一种。
+$\sigma_H$照概率论的[方差公式](lesson:math.probability.variance#thm-variance-formula)来写：平方的平均，减去平均的平方，再开方。$H^2$展开以后，有$x$和$p$相乘的项。:term[量子化规则]{id="physics.quantum-mechanics.quantization-rule"}定不下它们的先后，所以要写明取哪一种。
 
 :::proof
 **证明**：（1）方程两边乘$\psi^*$，在$[a,b]$上积分，对$\psi''$那一项分部积分（integration by parts）：
@@ -122,7 +122,7 @@ $V$有跳跃时逐段做。$\psi$、$\psi'$连续，中间各点的端点项抵�
 ### 不同能量的定态正交
 
 ::anchor{id="thm-stationary-orthogonal"}
-定理：设$V(x)$取实数值，$\psi_m$、$\psi_n$都是够好的:term[波函数]{id="physics.quantum-mechanics.wave-function"}，各自满足:term[定态薛定谔方程]{id="physics.quantum-mechanics.time-independent-schrodinger-equation"}，能量${E_m\ne E_n}$。那么${\int\psi_m^*\psi_n\,\dd x=0}$，这时说两者正交（orthogonal）。
+定理：设$V(x)$取实数值，$\psi_m$、$\psi_n$都是:term[够好的]{id="physics.quantum-mechanics.well-behaved-wave-function"}:term[波函数]{id="physics.quantum-mechanics.wave-function"}，各自满足:term[定态薛定谔方程]{id="physics.quantum-mechanics.time-independent-schrodinger-equation"}，能量${E_m\ne E_n}$。那么${\int\psi_m^*\psi_n\,\dd x=0}$，这时说两者正交（orthogonal）。
 
 :::proof
 **证明**：$V$和$E_m$都是实数，方程取共轭，$\psi_m^*$也满足它。把$\psi_n$的方程乘上$\psi_m^*$。再把$\psi_m^*$的方程乘上$\psi_n$。两式相减，含$V$的项抵消：
@@ -143,7 +143,7 @@ $$
 粒子不一定处在:term[定态]{id="physics.quantum-mechanics.stationary-state"}里。可是:term[薛定谔方程]{id="physics.quantum-mechanics.schrodinger-equation"}是线性的，把几个定态:term[叠加]{id="physics.quantum-mechanics.superposition"}（superposition）起来，仍然是解。
 
 ::anchor{id="thm-general-solution"}
-定理（定态的叠加）：设$V(x)$取实数值，$\psi_1,\dots,\psi_N$都是够好的:term[波函数]{id="physics.quantum-mechanics.wave-function"}，满足:term[定态薛定谔方程]{id="physics.quantum-mechanics.time-independent-schrodinger-equation"}，能量依次是$E_1,\dots,E_N$，两两正交，又设开始时的波函数已经:term[归一化]{id="physics.quantum-mechanics.normalization"}，并且${\Psi(x,0)=\sum_{n=1}^Nc_n\psi_n(x)}$。那么：（1）薛定谔方程的解里，满足[总概率不变的条件](lesson:physics.quantum-mechanics.schrodinger-equation#thm-total-probability)、开始时又处处等于$\Psi(x,0)$的，有且只有一个，就是${\Psi(x,t)=\sum_{n=1}^Nc_n\psi_n(x)e^{-iE_nt/\hbar}}$。（2）${c_n=\int\psi_n^*\,\Psi(x,0)\,\dd x}$，${\sum_{n=1}^N|c_n|^2=1}$。（3）${\expval H=\sum_{n=1}^N|c_n|^2E_n}$，不随时间变。
+定理（定态的叠加）：设$V(x)$取实数值，$\psi_1,\dots,\psi_N$都是:term[够好的]{id="physics.quantum-mechanics.well-behaved-wave-function"}:term[波函数]{id="physics.quantum-mechanics.wave-function"}，满足:term[定态薛定谔方程]{id="physics.quantum-mechanics.time-independent-schrodinger-equation"}，能量依次是$E_1,\dots,E_N$，两两正交，又设开始时的波函数已经:term[归一化]{id="physics.quantum-mechanics.normalization"}，并且${\Psi(x,0)=\sum_{n=1}^Nc_n\psi_n(x)}$。那么：（1）薛定谔方程的解里，满足[总概率不变的条件](lesson:physics.quantum-mechanics.schrodinger-equation#thm-total-probability)、开始时又处处等于$\Psi(x,0)$的，有且只有一个，就是${\Psi(x,t)=\sum_{n=1}^Nc_n\psi_n(x)e^{-iE_nt/\hbar}}$。（2）${c_n=\int\psi_n^*\,\Psi(x,0)\,\dd x}$，${\sum_{n=1}^N|c_n|^2=1}$。（3）${\expval H=\sum_{n=1}^N|c_n|^2E_n}$，不随时间变。
 
 读法：先把开始时的波函数拆成定态，再让每一项乘上自己的时间因子，最后加起来。能量不同的项，转得快慢不同，提不出一个共同的因子。能量互不相同时，两两正交自动成立。
 
@@ -286,5 +286,5 @@ $$
 
 ## 常见误区
 
-- 「:term[定态]{id="physics.quantum-mechanics.stationary-state"}就是电子静止不动。」[平均动能大于 0](lesson:physics.quantum-mechanics.momentum-operator#thm-real-wave-momentum)，够好的定态也不例外。有墙时，$\psi$在墙上有尖角，动能[照样大于 0](lesson:physics.quantum-mechanics.momentum-operator#def-kinetic-with-corners)。不变的是概率密度和各个平均值，${\expval p=0}$只说向左、向右的平均起来抵消。
+- 「:term[定态]{id="physics.quantum-mechanics.stationary-state"}就是电子静止不动。」[平均动能大于 0](lesson:physics.quantum-mechanics.momentum-operator#thm-real-wave-momentum)，:term[够好的]{id="physics.quantum-mechanics.well-behaved-wave-function"}定态也不例外。有墙时，$\psi$在墙上有尖角，动能[照样大于 0](lesson:physics.quantum-mechanics.momentum-operator#def-kinetic-with-corners)。不变的是概率密度和各个平均值，${\expval p=0}$只说向左、向右的平均起来抵消。
 - 「处在两个定态的:term[叠加]{id="physics.quantum-mechanics.superposition"}里，就是一会儿在这一个，一会儿在那一个。」拿例 2 来看，$\psi_1$、$\psi_2$里的电子都是左右各一半。照这种说法，左层的概率该一直是一半，实际上它从 1 变到 0。两项同时都在，差别就出在干涉项。
