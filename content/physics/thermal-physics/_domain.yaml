@@ -1195,3 +1195,12 @@ glossary:
       固定在格点上、大小不变、互不影响的磁矩，磁能比$\kB T$小得多时，磁化强度和磁场成正比，和热力学温度成反比。
     definedIn: physics.thermal-physics.paramagnetism
     anchor: thm-curie-law
+  - id: physics.thermal-physics.einstein-temperature
+    zh: |
+      爱因斯坦温度
+    en: |
+      Einstein temperature
+    brief: |
+      爱因斯坦固体里每个振子的频率都是$\nu$时，${\theta_{\mathrm E}=\frac{h\nu}{\kB}}$，$h$是普朗克常量。温度比它低得多时，热容接近零。
+    definedIn: physics.thermal-physics.einstein-solid
+    anchor: def-einstein-temperature

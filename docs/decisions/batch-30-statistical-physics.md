@@ -8,6 +8,11 @@
 - **篇幅上限 2026-12-22 放宽到 80 分钟（4160 字）**，用户当天定的（先放到 75，第二波写完再放到 80），上面一条里的 68 分钟以这里为准：80 分钟以内写足就留着，不再问；再长才由写代码的会话去问拆不拆。原因是第 1 波实写比估的长：`wavefunction` 估 46、写成 74，`microstates` 估 52、写成 68，`brownian-motion` 估 58、写成 70（修订后、复核前的数）；第 2、3 波 `schrodinger-equation` 估 48、写成 77，`stirling-approximation` 估 58、写成 70，`statistical-entropy` 估 60、写成 78。审查以后的修订会让一节再长 2 到 7 分钟，初稿写到 73 分钟上下就要留意。后面各节的估计也按偏低看待。
 - 大纲已落盘（全站 718 节）。在第 2.3 节以外另加两条（第 9.2 节的建议）：`fluctuations` 加 `phase-transitions`（24→25），`debye-model` 加 `third-law`。`ideal-gas-partition-function` 不加 `third-law`，那句旁白照旁白写。量子力学那边改了前置，`density-of-states` 是第 30 层，`blackbody-radiation` 31，`photon-gas`、`debye-model` 32；分波不变。
 - 第 9.2 节「题目撞了，写稿时要换的」各条全部采纳：写那一节的会话照着换，换成什么自己定，在汇报里写明。「情境照严口径不足 4 道的」五节（`microstates`、`stirling-approximation`、`paramagnetism`、`ising-model`、`fluctuations`）要补够 4 道。
+- 第六波审查留给后面的（2026-12-22）：
+  - `ising-model`：引 `paramagnetism#thm-two-level-partition`、`#thm-curie-law`，要换掉的条件是「互不影响」。那一节的$m$是平均自旋，`paramagnetism` 第 6 题的$m$是磁矩大小，第一次用时说一句。熵只由$x$决定这一条，有自发磁化时不能照搬。普通硫酸铜是反铁磁的，三个分量都起作用，不是$J>0$的伊辛链，要当例子得说清。`paramagnetism` 许诺了：铁不合居里定律，高温下是另一个样子（居里-外斯定律），要兑现。「团块越长越大」`fluctuations` 只当作已知，可以回指。
+  - `blackbody-radiation`：引 `einstein-solid#thm-oscillator-mean-energy` 不用补条件，低频一头引 `#thm-oscillator-limits`，第二项$-\frac12h\nu$来自零点取在最低一级。腔里的频率没有上限，`einstein-solid` 第 7 题「振子个数有限，总有一份最小的」不能照搬。
+  - `debye-model`：`einstein-solid` 第 7 题问过「能量连续为什么不行」「频率有高有低，热容为什么仍趋于零」，思考题别再问；直接从「各种频率各有多少」讲起。$T^3$管的是温度远高于最小那一份能量的一段，要说一句。`paramagnetism` 说了晶体振动的热容在 1 K 上下每摩尔约千分之几焦每开，数要对得上。
+  - `photon-gas`：第 7 题引 `fluctuations#thm-energy-fluctuation` 可以，条件都满足；记号那里是$\sigma_E^2$，说一句是同一个量。
 - 和量子力学同名的词：「简并」「两能级系统」两边各进各的表，各标各的 id。
 - `three-dimensional-box` 的锚点（`thm-box-levels`、`def-degeneracy`）以那一节写成以后的正文为准。
 - 写下来以后查出的稿子的毛病，接着记在这里：
