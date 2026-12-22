@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" font-family="sans-serif" font-size="14" fill="currentColor">
+  <defs><marker id="bwah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+  <rect x="56" y="52" width="200" height="200" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="56" y1="252" x2="256" y2="52" stroke="currentColor" stroke-width="1.2" opacity="0.5"/>
+  <text x="188" y="80" text-anchor="middle">y = x</text>
+  <path d="M56.0 102.0 L61.0 100.6 L66.0 99.4 L71.0 98.5 L76.0 97.8 L81.0 97.3 L86.0 97.0 L91.0 97.0 L96.0 97.2 L101.0 97.6 L106.0 98.3 L111.0 99.1 L116.0 100.2 L121.0 101.5 L126.0 103.0 L131.0 104.8 L136.0 106.8 L141.0 109.0 L146.0 111.4 L151.0 114.1 L156.0 117.0 L161.0 120.1 L166.0 123.5 L171.0 127.0 L176.0 130.8 L181.0 134.8 L186.0 139.1 L191.0 143.5 L196.0 148.2 L201.0 153.1 L206.0 158.3 L211.0 163.6 L216.0 169.2 L221.0 175.0 L226.0 181.1 L231.0 187.3 L236.0 193.8 L241.0 200.5 L246.0 207.4 L251.0 214.6 L256.0 222.0" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.5"/>
+  <circle cx="176.7" cy="131.3" r="4" fill="currentColor"/>
+  <text x="68" y="88">y = f(x)</text>
+  <text x="56" y="270" text-anchor="middle">0</text>
+  <text x="256" y="270" text-anchor="middle">1</text>
+  <text x="46" y="257" text-anchor="end">0</text>
+  <text x="46" y="57" text-anchor="end">1</text>
+  <text x="156" y="304" text-anchor="middle">线段：总要穿过对角线</text>
+  <circle cx="470" cy="152" r="112" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="419.6" y1="185.6" x2="594.4" y2="90.3" stroke="currentColor" stroke-width="1.5" marker-end="url(#bwah)"/>
+  <circle cx="419.6" cy="185.6" r="3.5" fill="currentColor"/>
+  <text x="419" y="207" text-anchor="middle">f(x)</text>
+  <circle cx="481.2" cy="152" r="3.5" fill="currentColor"/>
+  <text x="488" y="172" text-anchor="middle">x</text>
+  <circle cx="570.8" cy="103.1" r="4.5" fill="var(--accent, #2563eb)"/>
+  <text x="586" y="124">r(x)</text>
+  <line x1="456.6" y1="116.2" x2="381.5" y2="45.3" stroke="currentColor" stroke-width="1.5" marker-end="url(#bwah)"/>
+  <circle cx="456.6" cy="116.2" r="3.5" fill="currentColor"/>
+  <text x="466" y="112">f(y)</text>
+  <circle cx="401" cy="63.7" r="4.5" fill="var(--accent, #2563eb)"/>
+  <text x="376" y="74" text-anchor="end">r(y) = y</text>
+  <text x="470" y="304" text-anchor="middle">圆盘：把 x 推到圆周上</text>
+</svg>

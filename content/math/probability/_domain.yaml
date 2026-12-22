@@ -815,3 +815,21 @@ glossary:
       $(X,Y)$服从二元正态分布（均值$\mu_i$、标准差$\sigma_i$、相关系数${|\rho|<1}$）时的直线${y=\mu_2+\rho\frac{\sigma_2}{\sigma_1}(x-\mu_1)}$。用$a+bX$猜$Y$时它的平方误差的期望最小，${\E(Y\mid X=x)}$也落在它上面。
     definedIn: math.probability.bivariate-normal
     anchor: def-regression-line
+  - id: math.probability.central-limit-theorem
+    zh: |
+      中心极限定理
+    en: |
+      central limit theorem
+    brief: |
+      $X_1,X_2,\dots$相互独立、分布相同，方差有限且大于$0$时，前$n$个之和标准化以后，分布函数在每个$x$处趋于标准正态分布的$\Phi(x)$。
+    definedIn: math.probability.central-limit-theorem
+    anchor: thm-clt
+  - id: math.probability.de-moivre-laplace-theorem
+    zh: |
+      棣莫弗-拉普拉斯定理
+    en: |
+      de Moivre–Laplace theorem
+    brief: |
+      取定${0<p<1}$，$S_n$服从二项分布$B(n,p)$时，$\frac{S_n-np}{\sqrt{np(1-p)}}$的分布函数在每个$x$处趋于标准正态分布的$\Phi(x)$。
+    definedIn: math.probability.central-limit-theorem
+    anchor: thm-de-moivre-laplace

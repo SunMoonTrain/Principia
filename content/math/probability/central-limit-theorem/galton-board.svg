@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 530" width="600" height="530" font-size="13">
+  <!-- 12 排钉子：第 r 排（r = 0 到 11）有 r + 1 颗，横向间距 36，排距 21。槽 k（0 到 12）的中心在 x = 84 + 36k。柱高 = 个数 × 0.6 像素，底边 y = 470，1000 个小球是程序模拟的：0、4、17、62、119、189、227、184、131、48、17、2、0。曲线是 1000·φ((k − 6)/√3)/√3，同一比例。 -->
+  <g fill="currentColor">
+    <circle cx="300" cy="48" r="2.6" />
+    <circle cx="282" cy="69" r="2.6" /><circle cx="318" cy="69" r="2.6" />
+    <circle cx="264" cy="90" r="2.6" /><circle cx="300" cy="90" r="2.6" /><circle cx="336" cy="90" r="2.6" />
+    <circle cx="246" cy="111" r="2.6" /><circle cx="282" cy="111" r="2.6" /><circle cx="318" cy="111" r="2.6" /><circle cx="354" cy="111" r="2.6" />
+    <circle cx="228" cy="132" r="2.6" /><circle cx="264" cy="132" r="2.6" /><circle cx="300" cy="132" r="2.6" /><circle cx="336" cy="132" r="2.6" /><circle cx="372" cy="132" r="2.6" />
+    <circle cx="210" cy="153" r="2.6" /><circle cx="246" cy="153" r="2.6" /><circle cx="282" cy="153" r="2.6" /><circle cx="318" cy="153" r="2.6" /><circle cx="354" cy="153" r="2.6" /><circle cx="390" cy="153" r="2.6" />
+    <circle cx="192" cy="174" r="2.6" /><circle cx="228" cy="174" r="2.6" /><circle cx="264" cy="174" r="2.6" /><circle cx="300" cy="174" r="2.6" /><circle cx="336" cy="174" r="2.6" /><circle cx="372" cy="174" r="2.6" /><circle cx="408" cy="174" r="2.6" />
+    <circle cx="174" cy="195" r="2.6" /><circle cx="210" cy="195" r="2.6" /><circle cx="246" cy="195" r="2.6" /><circle cx="282" cy="195" r="2.6" /><circle cx="318" cy="195" r="2.6" /><circle cx="354" cy="195" r="2.6" /><circle cx="390" cy="195" r="2.6" /><circle cx="426" cy="195" r="2.6" />
+    <circle cx="156" cy="216" r="2.6" /><circle cx="192" cy="216" r="2.6" /><circle cx="228" cy="216" r="2.6" /><circle cx="264" cy="216" r="2.6" /><circle cx="300" cy="216" r="2.6" /><circle cx="336" cy="216" r="2.6" /><circle cx="372" cy="216" r="2.6" /><circle cx="408" cy="216" r="2.6" /><circle cx="444" cy="216" r="2.6" />
+    <circle cx="138" cy="237" r="2.6" /><circle cx="174" cy="237" r="2.6" /><circle cx="210" cy="237" r="2.6" /><circle cx="246" cy="237" r="2.6" /><circle cx="282" cy="237" r="2.6" /><circle cx="318" cy="237" r="2.6" /><circle cx="354" cy="237" r="2.6" /><circle cx="390" cy="237" r="2.6" /><circle cx="426" cy="237" r="2.6" /><circle cx="462" cy="237" r="2.6" />
+    <circle cx="120" cy="258" r="2.6" /><circle cx="156" cy="258" r="2.6" /><circle cx="192" cy="258" r="2.6" /><circle cx="228" cy="258" r="2.6" /><circle cx="264" cy="258" r="2.6" /><circle cx="300" cy="258" r="2.6" /><circle cx="336" cy="258" r="2.6" /><circle cx="372" cy="258" r="2.6" /><circle cx="408" cy="258" r="2.6" /><circle cx="444" cy="258" r="2.6" /><circle cx="480" cy="258" r="2.6" />
+    <circle cx="102" cy="279" r="2.6" /><circle cx="138" cy="279" r="2.6" /><circle cx="174" cy="279" r="2.6" /><circle cx="210" cy="279" r="2.6" /><circle cx="246" cy="279" r="2.6" /><circle cx="282" cy="279" r="2.6" /><circle cx="318" cy="279" r="2.6" /><circle cx="354" cy="279" r="2.6" /><circle cx="390" cy="279" r="2.6" /><circle cx="426" cy="279" r="2.6" /><circle cx="462" cy="279" r="2.6" /><circle cx="498" cy="279" r="2.6" />
+  </g>
+  <!-- 一个小球的路线：右左右右左右左右右左右右，向右 8 次，落进 8 号槽 -->
+  <polyline points="300,18 300,41 318,62 300,83 318,104 336,125 318,146 336,167 318,188 336,209 354,230 336,251 354,272 372,304" style="stroke: var(--accent, #2563eb)" stroke-width="2" fill="none" stroke-linejoin="round" />
+  <circle cx="300" cy="18" r="5" style="fill: var(--accent, #2563eb)" />
+  <g fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1">
+    <rect x="102" y="467.6" width="36" height="2.4" /><rect x="138" y="459.8" width="36" height="10.2" /><rect x="174" y="432.8" width="36" height="37.2" /><rect x="210" y="398.6" width="36" height="71.4" /><rect x="246" y="356.6" width="36" height="113.4" /><rect x="282" y="333.8" width="36" height="136.2" /><rect x="318" y="359.6" width="36" height="110.4" /><rect x="354" y="391.4" width="36" height="78.6" /><rect x="390" y="441.2" width="36" height="28.8" /><rect x="426" y="459.8" width="36" height="10.2" /><rect x="462" y="468.8" width="36" height="1.2" />
+  </g>
+  <line x1="60" y1="470" x2="540" y2="470" stroke="currentColor" stroke-width="1.2" />
+  <polyline points="66,469.9 75,469.8 84,469.7 93,469.4 102,469.1 111,468.6 120,467.9 129,466.8 138,465.3 147,463.2 156,460.4 165,456.7 174,452.1 183,446.2 192,439.2 201,430.8 210,421.2 219,410.6 228,399 237,387 246,375 255,363.5 264,353 273,344.2 282,337.4 291,333.2 300,331.8 309,333.2 318,337.4 327,344.2 336,353 345,363.5 354,375 363,387 372,399 381,410.6 390,421.2 399,430.8 408,439.2 417,446.2 426,452.1 435,456.7 444,460.4 453,463.2 462,465.3 471,466.8 480,467.9 489,468.6 498,469.1 507,469.4 516,469.7 525,469.8 534,469.9" style="stroke: var(--good, #16a34a)" stroke-width="2.2" fill="none" />
+  <g fill="currentColor" text-anchor="middle">
+    <text x="84" y="488">0</text><text x="120" y="488">1</text><text x="156" y="488">2</text><text x="192" y="488">3</text><text x="228" y="488">4</text><text x="264" y="488">5</text><text x="300" y="488">6</text><text x="336" y="488">7</text><text x="372" y="488">8</text><text x="408" y="488">9</text><text x="444" y="488">10</text><text x="480" y="488">11</text><text x="516" y="488">12</text>
+    <text x="300" y="514">落进第几号槽，也就是向右的次数</text>
+  </g>
+  <text x="316" y="22" fill="currentColor">小球从这里落下</text>
+</svg>

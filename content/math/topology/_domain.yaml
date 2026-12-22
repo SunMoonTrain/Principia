@@ -767,3 +767,30 @@ glossary:
       定理：每个闭曲面恰与球面、若干个环面或若干个射影平面的连通和之一同胚，由可定向性和$\chi$定下。
     definedIn: math.topology.surface-classification
     anchor: thm-classification
+  - id: math.topology.induced-homomorphism
+    zh: |
+      诱导同态
+    en: |
+      induced homomorphism
+    brief: |
+      连续映射$f:X\to Y$给出的同态$f_*:\pi_1(X,x_0)\to\pi_1(Y,f(x_0))$，把环路$\gamma$的道路类送到$f\circ\gamma$的道路类。
+    definedIn: math.topology.brouwer-fixed-point
+    anchor: def-induced-homomorphism
+  - id: math.topology.retraction
+    zh: |
+      收缩
+    en: |
+      retraction
+    brief: |
+      从拓扑空间$X$到它的子空间$A$的连续映射$r$，对每个$a\in A$都有$r(a)=a$。
+    definedIn: math.topology.brouwer-fixed-point
+    anchor: def-retraction
+  - id: math.topology.brouwer-fixed-point-theorem
+    zh: |
+      布劳威尔不动点定理
+    en: |
+      Brouwer fixed-point theorem
+    brief: |
+      定理：闭圆盘$\{x\in\R^2:|x|\le1\}$到自己的连续映射都有不动点；各维的闭球也是这样。
+    definedIn: math.topology.brouwer-fixed-point
+    anchor: thm-brouwer
