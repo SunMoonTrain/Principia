@@ -27,18 +27,22 @@
   - 热学 `maxwell-speed-distribution`（大纲）：`multivariate-normal` 第 7 题已经用麦克斯韦 1860 年的两条假设推出正态，写时回指或换角度。
   - 微分几何 `gauss-bonnet`（大纲）：引 `euler-characteristic` 的 `def-triangulation`、`def-euler-characteristic`、`thm-chi-invariant`（只有思路）、`thm-rado`、`def-surface-chi`、`thm-surface-chi`；亏格和 2 − 2g 在 `surface-classification`，只能当旁白，要拿它推理就改挂那一节。
 
-### 批次 30：量子力学 22 节、热学统计力学 18 节（在写）
+### 批次 30：量子力学 22 节、热学统计力学 18 节（做完了）
 
 - 范围是你 2026-12-22 定的 35 节，起草时拆出 5 节，共 40 节，分九波，列在 plan.md「- 批次 30（」一项。两份决定稿当天批了：`docs/decisions/batch-30-quantum-mechanics.md`、`batch-30-statistical-physics.md`，开头「批准和补充」为准。
-- 这一批不写、留给以后的：量子力学角动量和自旋、微扰论、散射、多粒子那 27 节；热学 `quantum-statistics`、`fermi-gas`、`bose-einstein-condensation` 3 节（要等 `identical-particles`）。
+- 这一批没写的 30 节（量子力学 27、热学 3）归批次 31。给后面各节的提醒在两份决定稿开头「批准和补充」里。
 - 概率论会按名字引的定理、锚点，见 `docs/decisions/batch-29-probability.md` 第 4.5 节的表（拆节以后的归属以开头「批准和补充」为准）。
-- 前三波写完（`wavefunction`、`microstates`、`brownian-motion`；`schrodinger-equation`、`stirling-approximation`；`momentum-operator`、`statistical-entropy`），第四波 `negative-temperature`、`boltzmann-distribution`、`stationary-states`、`uncertainty-wave-packets`，第五波量子力学的 `infinite-well`、`free-particle`、热学的 `partition-function`、`maxwell-speed-distribution`、`grand-canonical` 也写完，第六波热学的 `paramagnetism`、`einstein-solid`、`fluctuations`、`ideal-gas-partition-function` 写完，第六波量子力学的 `bound-states`、`three-dimensional-box`、`hilbert-space`（第六波到此写完）、第七波（热学 `ising-model`、`density-of-states`，量子力学 `parity-and-nodes`、`delta-potential`、`oscillator-ladder`、`central-potentials`、`observables`）、第八波（量子力学 `finite-well`、`scattering-states`、`oscillator-series`、`hydrogen-energy-levels`、`measurement`，热学 `blackbody-radiation`）、第九波（量子力学 `tunneling`、`hydrogen-wavefunctions`，热学 `photon-gas`、`debye-model`）写完。40 节都写完、审完，剩下面的收尾。
-- 收尾时补标：「均方根距离」在 `random-walks`、`gamblers-ruin`；「布朗运动」在 `random-walks`、`kinetic-theory`；「斯特林公式」在 `microstates/lesson.md:170`；「德布罗意关系」在 `matter-waves/lesson.md:25`、`schrodinger-equation`；「期望值」在概率论 `expectation/lesson.md:142`、「动量算符」在分析力学 `charged-particle-lagrangian/lesson.md:138`、「对易子」在 `poisson-brackets` 第 7 题（这三处按规矩 C 判）；「频率条件」在 `bohr-model/lesson.md:94`。「交换作用」第二节用到了（`magnetization`、`paramagnetism`），进电磁学术语表，两节补标。「能级」「量子数」的简介换成量子力学决定稿第 4.4 节备好的（「能级」现在写「只能取一些分立的值」，和「$e^{ikx}$也是定态」不合）。
-- 收尾时改一句：`einstein-solid` 误区 1「原子仍在平衡位置附近晃动」，和 `oscillator-ladder` 误区 2（停不下来，可是并不在来回跑）字面顶着，改成「原子的位置仍旧散开，平均动能也不是 0」。
-- 收尾时考虑：`\dv[`、`\pdv[` 的写法显示成乱码，构建不报，要不要让内容检查拦下来。
-- 收尾时改两处链接：`chemical-potential` 第 8 题第 3 级提示、`thermodynamic-potentials` 第 4 题题干，由 `blackbody-radiation` 改指 `photon-gas`（改后的全文在 `docs/reviews/batch-30-thermal-physics-photon-gas.md`）。补标：「黑体辐射」在 `blackbody-radiation:95`、「波数空间」在 `density-of-states:41`、`:80`（改后的话在 `debye-model` 的审查报告里）。
-- 收尾时补标：「有效质量」（`infinite-well` 第 1 题、`bound-states` 例题和第 3 题、`density-of-states` 第 4 题、`hydrogen-energy-levels` 例 1）、「电离能」（`bohr-model`）、`einstein-solid:34` 的「零点能」；`uncertainty-wave-packets:243` 可以指到 `hydrogen-energy-levels#thm-hydrogen-lower-bound`。
-- 选择题正确项的字母已经数过，两个领域都匀，不用调：量子力学 27 道 A13 B12 C13 D12 E12，热学 44 道 A20 B20 C21 D20 E20。
+- 2026-12-23 写完、审完、收尾完。记录见 plan.md「- 批次 30（」一项，收尾的复核报告是 `docs/reviews/batch-30-closeout.md`。
+
+### 批次 31：量子力学剩下的 27 节、热学剩下的 3 节（起草决定稿）
+
+- 范围是你 2026-12-23 定的，写完这两个领域就齐了。决定稿分两份：`docs/decisions/batch-31-spin-many-body.md`（角动量、自旋、多粒子，连同热学 3 节，共 17 节）、`batch-31-approximation-scattering.md`（近似方法、跃迁、散射，13 节）。核完给你批，批了才改大纲、写正文。
+- 随这一批做：「衔接条件」（先在 `bound-states#thm-matching` 一带定锚点）、「有限深方势阱」（锚点现成）进表，`bound-states`、`delta-potential`、`finite-well`、`tunneling` 补标；补标的扫描脚本带上名字里有公式的词和简称。
+
+### 批次 32：微分几何剩下的 15 节、广义相对论剩下的 18 节（起草决定稿）
+
+- 范围是你 2026-12-23 定的，写完这两个领域就齐了。决定稿分两份：`docs/decisions/batch-32-differential-geometry.md`、`batch-32-general-relativity.md`。和批次 31 互不依赖，可以同时写。
+- 两批写完，全站还剩抽象代数 23 节、群表示论 19 节（`su2-representations`、`clebsch-gordan` 要等批次 31 的角动量两节）。
 
 ### 计算机（另一条线，见 `docs/cs-plan.md`）
 
@@ -101,7 +105,6 @@
 
 - `content/math/probability/bayes/problems.yaml:90`（第 3 题，出租车问题）：和讲解开头的检测例子、例 1 是同一个结构，代一次贝叶斯公式就出答案，不够中等题；审查建议保留情境，改问「目击者认对颜色的概率至少要多大，肇事车是蓝色的概率才超过一半」（答案 0.85，正好等于绿车的比例）。改题要连提示、解答、`tools/verify/math.probability.bayes.ts` 一起改，这一节退回 `written` 复核；记在 `docs/reviews/batch-27-model-test-bayes.md` 的「新发现的问题」第 1 条
 - `content/math/probability/bayes/problems.yaml:93`（第 3 题题干）：「多数人答 $80\%$」可能说过头，文献里说的是最常见的答案、答案的中位数是 80%；改成「最常见的答案是 $80\%$」；记在同一份报告「新发现的问题」第 2 条
-- `content/math/probability/continuous-distributions/lesson.md:40`：「那一节说过，这样的$F$一定是某个随机变量的分布函数」没有链到那条定理，可以给「那一节说过」加链接，指 `distribution-functions#thm-cdf-converse`（2026-12-22 新加的锚点）；记在 plan.md「- 批次 29（」一项的收尾
 
 #### 拓扑
 
@@ -169,6 +172,8 @@
 
 ## 写代码的待办
 
+- 内容检查拦下 `\dv[`、`\pdv[`：这种写法在页面上显示成乱码，构建和 `check:page` 都不报（批次 30 的 `central-potentials` 出过）；要不要做由用户定（2026-12-23）
+- 早期小节的 `minutes` 是照旧尺子估的，和现在的字数对不上：`magnetization` 写 35、该是 47，另有 `hermitian-unitary`、`dipole-radiation`、`dispersion`、`polarization`、`waves-in-media`、`charged-particle-lagrangian`、`lasers`；全站一起重数，不单改一节；记在 `docs/reviews/batch-30-closeout.md`
 - 页面检查的压线检查：排除被后画的、不透明填充的图形盖住的采样点（现在会误报，如 `content/physics/electromagnetism/larmor-formula/stopped-charge.svg`）；工具不在仓库里，主脚本是备份目录的 `pagecheck.mjs`，只排除 clip-path；写代码的会话以后改工具时做；记在 plan.md:1750（批次 24），2401（批次 26）
 - 页面检查加一项：行内公式的右边界超过所在块的内容右边界时报出来；把备份目录的 `b25/run-ph/wrap2/pagecheck2.mjs:130` 起的 `inlineOver` 并进主脚本 `pagecheck.mjs`；写代码的会话以后改工具时做；记在 plan.md:272（排版规范，批次 25 写的），1750（批次 24），2002（批次 25）
 - 「公式和紧贴的标点不拆行」（`src/styles/global.css:962` 的 `.nobr`，`shared/cjk-spacing.ts:161`）：太长的会撑出卡片，手机宽度下正文也有（如 `content/physics/analytical-mechanics/hamiltons-principle/lesson.md:113`）；以后要支持手机时改，所有领域一起解决；记在 plan.md:272（排版规范，批次 8 写的），3931（批次 19 期间）
@@ -201,16 +206,10 @@
 
 ### 热学统计力学
 
-- `statistical-entropy`：接 `entropy#thm-fundamental-relation`，兑现已写的四道题指向统计熵的话；写这一节时做；记在 plan.md:2024（批次 25）
-- `partition-function`：F=U−TS，自然变量 (T,V)，「自由能」按亥姆霍兹自由能的别名标；U 由 F/T 对 T 的偏导得到，对上 `thermodynamic-potentials` 第 5 题；接多变量微积分两道题对配分函数的预告；写这一节时做；记在 plan.md:1719（批次 24），2024（批次 25）
-- `maxwell-speed-distribution`：接 `cylindrical-spherical` 第 8 题、`polar-double-integrals` 第 7 题对麦克斯韦速率分布的预告；写这一节时做；记在 plan.md:1719（批次 24）
-- `grand-canonical`：吉布斯因子另起 id；巨势别写 Ω；μ 按每个粒子算，开放系统链 `chemical-potential#def-open-system`；写这一节时做；记在 plan.md:1871、2024（批次 25）
-- `brownian-motion`：加前置 `heat-conduction-diffusion`（试算层级不变）；自己交代 b=6πηr（`viscosity` 删了斯托克斯定律的旁白），记号对齐 b、η，接 `heat-conduction-diffusion` 的 D 和 t≈L²/D；写这一节时做；记在 plan.md:1713、1744、1779（批次 24）
 - 「量子数」「德布罗意波长」现在按中学基础词：热学统计部分要用到时按课本核一次；记在 plan.md:2401（批次 26）
 - 密部、疏部现在只在图注里起名：第二节要用时，先把起名挪进 `sound-waves` 的讲解、加锚点；记在 plan.md:2025（批次 25）
 - 「热接触」「导热壁」：`temperature` 没起名，以后要用的节自己交代或起名；记在 plan.md:1765（批次 24）
 - `heat-kernel:57`（引 `heat-conduction-diffusion:115`、`mean-free-path:64`）和 `content/math/pde/heat-kernel/problems.yaml:156`（第 7 题题干，引 `temperature:51` 的「铁导热快」）引了热学原话：热学改到那几句时一起核；记在 plan.md:2360（批次 26）
-- `microstates`：`classical-probability` 没写等概率假设的旁白，这一节自己起头，可以链 `classical-probability#def-classical-model`；`classical-probability` 第 8 题第 3 级提示已经链了量子力学「全同粒子」（`identical-particles`），别重复同一道题；写这一节时做；记在 plan.md:2897（批次 27）
 
 ### 量子力学
 
@@ -218,12 +217,7 @@
 - `spin-precession`：「拉莫尔进动」和「拉莫尔公式」是两回事，不要标成 `larmor-formula` 那个 id；写这一节时做；记在 plan.md:1059（批次 14）
 - `heisenberg-picture`：用到 (e^A)†=e^{A†} 时交代一句（`matrix-exponential` 没讲）；写这一节时做；记在 plan.md:791（批次 8）
 - `aharonov-bohm`：接住 `gauge-potentials` 第 7 题，相位变换的正负号和 φ→φ−∂χ/∂t、A→A+∇χ 配套；写这一节时做；记在 plan.md:1025（批次 13）
-- `stationary-states`：接 `separation-of-variables:58`、`:105` 的时间因子和按特征函数展开，`infinite-well` 经它接上；写这一节时做；记在 plan.md:2296、2312、2399（批次 26）
-- `wavefunction`：概率诠释、电子一个个积成条纹、强度按合振幅平方算的理由；接 `matter-waves:53` 和误区 1「物质波描述的是什么」；写这一节时做；记在 plan.md:2218、2395、2399（批次 26）
-- `uncertainty-wave-packets`、`free-particle`：接 `hamilton-jacobi` 第 7 题留下的群速度；$k_0=0$ 的波包在自己的表里定义或当场说一句；半宽按 1/e 量、乘积 2，说一句和标准差的换算；写群速度时别说那两句有反例的话；写这两节时做；记在 plan.md:2288、2399（批次 26），2682、2846（批次 27）
-- `infinite-well`：接 `matter-waves` 第 6 题「能量和这里的一样」；写这一节时做；记在 plan.md:2399（批次 26）
 - `fine-structure`：起名精细结构常数，对上 `bohr-model:59` 的 1/137；写这一节时做；记在 plan.md:2297、2399（批次 26）
-- `momentum-operator`、`free-particle` 用 p=ħk 时：「德布罗意关系」进表，补标 `matter-waves:25`，`matter-waves` 随那一批复核；记在 plan.md:2297、2399（批次 26）
 - `cross-sections`、`born-approximation`、`partial-waves` 用到「散射角」时：进表，`definedIn` 写 `compton-scattering`；引「约八千分之一」时写铂板；记在 plan.md:2393、2399（批次 26）
 - `radiative-transitions` 用到「频率条件」时：进表；记在 plan.md:2399（批次 26）（「电离能」已由 `hydrogen-energy-levels` 进表）
 - 量子力学 `angular-momentum`：泛称「角动量的量子化」不当玻尔量子化条件的别名，留给这一节处理；写这一节时做；记在 plan.md:2311（批次 26）
@@ -285,8 +279,6 @@
 - GLSL 清单怎么查：C11 细化时定（打算构建时用 `@shaderfrog/glsl-parser` 查语法，浏览器里用 `shader` 组件真编译）；记在 plan.md:320（代码清单），另见 `docs/cs-plan.md:270`
 - 不解微分方程的带时间演化组件（ComplexMap、Distribution 这类插值、抽样组件）的速度参数：属于数据格式，实现时先问用户；记在 plan.md:506（动画组件），3184（附录）
 - 整体法、隔离法的英文：写的是「暂写」whole-system method、isolation method（`content/physics/newtonian-mechanics/_domain.yaml:361`、`:424`），后文没再定；原话没说谁定、什么时候定；记在 plan.md:1273（批次 18）
-- 定态 `stationary-state` 的 `definedIn` 要不要从 `bohr-model` 挪到 `stationary-states`（`content/physics/quantum-mechanics/_domain.yaml:165`）：写 `stationary-states` 时定；记在 plan.md:2297、2312、2399（批次 26）
-- 热学 `einstein-solid` 挂 `photons` 还是 `bohr-model`：只用 hν 就挂 `photons`，要用 ħω、量子化、能级就挂 `bohr-model`；写热学统计部分时定；记在 plan.md:2297（批次 26）
 - 积分里微分号前写不写 `\,` 各节不一（批次 26、27 都是），没统一；原话只说「没统一」，没说谁定、什么时候定；记在 plan.md:2797（批次 27）
 - 「最大公约数」还是「最大公因数」（2026-12-13 定了用「最大公因数」，画廊两处待改，见「接下来的批次」批次 28）：画廊 `packages/sim/src/GalleryDemo.tsx:33`、`:43` 写「最大公约数」，内容里（`content/math/logic-sets/maximal-elements/lesson.md`、`problems.yaml`，大纲 `content/math/abstract-algebra/divisibility/lesson.md`）写「最大公因数」；统一成哪个由写代码的会话定，最晚在批次 28 写 `divisibility` 之前；记在备份目录 `b28/decisions-scope.md:275`（plan.md 里没有）
 - `~/.npm/_npx/fd45a72a545557e9` 删不删：里面是 tsx 4.23.15（带 esbuild），批次 27 拓扑 `closure-interior` 的写稿员在仓库以外的临时目录（scratchpad，不是备份目录）里跑 `npx tsx` 时 npx 从网上装的，没动仓库和 `package.json`；已告诉用户，写代码的会话不删，由用户定；记在 plan.md:2886（批次 27，拓扑决定第 6 条）
