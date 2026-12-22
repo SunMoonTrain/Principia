@@ -3092,6 +3092,8 @@ math.analysis.completeness:
       - 交代改了：审查把三级提示当正文审（第五、第六波的 8 条重要问题有 4 条在第 3 级提示里）；写稿写完把每道题从题干到参考解答连着读一遍。
       - 没做的：`continuous-distributions:40`「那一节说过」可以链到 `distribution-functions#thm-cdf-converse`，记在 TODO.md「原有问题」。
 - 批次 30（2026-12-22 你定的范围）：量子力学 19 节、热学统计力学 16 节，共 35 节。写完以后热学还剩 3 节（`quantum-statistics`、`fermi-gas`、`bose-einstein-condensation`），要等量子力学的 `identical-particles`；量子力学还剩角动量和自旋、微扰论、散射、多粒子各节。决定稿在起草：`docs/decisions/batch-30-quantum-mechanics.md`、`batch-30-statistical-physics.md`，写完先由另一个会话核一遍数和引用，再给你批。
+  - 量子力学 19 节：`wavefunction`、`schrodinger-equation`、`momentum-operator`、`stationary-states`、`infinite-well`、`delta-potential`、`finite-well`、`oscillator-ladder`、`oscillator-series`、`uncertainty-wave-packets`、`free-particle`、`tunneling`、`central-potentials`、`three-dimensional-box`、`hydrogen-energy-levels`、`hydrogen-wavefunctions`、`hilbert-space`、`observables`、`measurement`。
+  - 热学统计力学 16 节：`brownian-motion`、`microstates`、`stirling-approximation`、`statistical-entropy`、`boltzmann-distribution`、`partition-function`、`grand-canonical`、`maxwell-speed-distribution`、`einstein-solid`、`fluctuations`、`ideal-gas-partition-function`、`paramagnetism`、`density-of-states`、`ising-model`、`blackbody-radiation`、`debye-model`。
 
 **分工**：一共三个 agent：写代码、写内容、审内容。开发台阶 8、9 由写内容 agent 和审内容 agent 执行。写内容和审内容必须是两个独立会话。
 
