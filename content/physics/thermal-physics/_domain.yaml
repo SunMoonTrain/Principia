@@ -1096,3 +1096,12 @@ glossary:
       系统的能量同为$E_j$的微观态的个数，记作$g_j$，叫作这个能级的简并度。
     definedIn: physics.thermal-physics.boltzmann-distribution
     anchor: def-degeneracy
+  - id: physics.thermal-physics.gibbs-entropy
+    zh: |
+      吉布斯熵
+    en: |
+      Gibbs entropy
+    brief: |
+      系统处在第$i$个微观态的概率是$P_i$时，${S=-\kB\sum_iP_i\ln P_i}$。$\Omega$个微观态机会相等时，它等于$\kB\ln\Omega$。
+    definedIn: physics.thermal-physics.partition-function
+    anchor: def-gibbs-entropy
