@@ -1,0 +1,484 @@
+- id: p1
+  tier: easy
+  statement: |
+    能量$3.0\,\mathrm{eV}$的电子从左边射向一道方势垒，垒高$5.0\,\mathrm{eV}$，宽$0.500\,\mathrm{nm}$，两边势能是 0。
+
+    用厚垒的近似求$T$，以$10^{-3}$为单位，保留三位有效数字。取${\frac{\hbar^2}{2m_{\mathrm e}}=0.0381\,\mathrm{eV\cdot nm^2}}$。
+  answer:
+    type: number
+    value: 1000*16*3*2/25*exp(-2*0.5*sqrt(2/0.0381))
+    unit: |
+      $\times10^{-3}$
+  tolerance: { rel: 5.0e-3 }
+  hints:
+    - |
+      近似式是一个系数乘一个指数。先由${V_0-E}$求$\kappa$。
+    - |
+      ${\kappa=\sqrt{\frac{2.0}{0.0381}}\,\mathrm{nm^{-1}}}$，指数是$-2\kappa a$，别忘了 2。系数是$\frac{16E(V_0-E)}{V_0^2}$。
+    - |
+      ${\kappa\approx7.245\,\mathrm{nm^{-1}}}$，${2\kappa a\approx7.245}$，${e^{-7.245}\approx7.135\times10^{-4}}$。
+
+      系数是${\frac{16\times3.0\times2.0}{5.0^2}=3.84}$。所以${T\approx3.84\times7.135\times10^{-4}\approx2.74\times10^{-3}}$。填 2.74。
+  solution: |
+    ${V_0-E=2.0\,\mathrm{eV}}$，所以
+
+    $$
+    \kappa=\sqrt{\frac{2.0}{0.0381}}\,\mathrm{nm^{-1}}\approx7.245\,\mathrm{nm^{-1}},\qquad 2\kappa a\approx7.245 .
+    $$
+
+    $$
+    T\approx\frac{16\times3.0\times2.0}{5.0^2}\,e^{-7.245}\approx3.84\times7.135\times10^{-4}\approx2.74\times10^{-3} .
+    $$
+
+    大约三百六十多个电子里过去一个。用没有近似的式子算，也是$2.74\times10^{-3}$，两者只差千分之一多一点。
+
+- id: p2
+  tier: easy
+  statement: |
+    粒子从左边射向高$V_0$、宽$a$的方势垒，两边势能是 0，能量${E>0}$，质量在垒里垒外一样。${E<V_0}$时，记${\kappa=\frac{\sqrt{2m(V_0-E)}}\hbar}$。
+
+    哪些说法正确？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        射来许多个同种粒子，每个的能量都是确定的，有高有低，但都低于垒顶。过去的那些粒子，平均能量比射来的高
+      - |
+        ${E<V_0}$，${\kappa a=10}$。粒子、能量、垒高都不变，只把宽度减半，$T$就变为原来的约$2\times10^4$倍
+      - |
+        ${E=4V_0}$。不论垒有多宽，弹回的机会都不到 3%
+      - |
+        ${E<V_0}$，电子的${\kappa a=5}$。换成能量相同的质子，垒也不变。质子的质量约是电子的 1836 倍，所以它的$T$约是电子的$\frac1{1836}$
+      - |
+        ${E<V_0}$，量得${T=10^{-6}}$。所以射来一百万个粒子，约有一个过去，其余的大多停在垒里
+    value: [1, 2, 3]
+  hints:
+    - |
+      A 看$T$随能量怎样变。B 看指数变了多少。C 用能量高于垒顶时的式子。
+
+      D 看质量在式子的什么地方。E 想一想粒子有几个去处。
+    - |
+      A 里每个粒子的能量都不变，变的是谁过得去。B 里系数不变，只比较两个$e^{-2\kappa a}$。
+
+      C 里${\sin^2k_2a}$最大是 1。D 里$\kappa$正比于$\sqrt m$。E 用${R+T=1}$。
+    - |
+      A 对：能量越高，$\kappa$越小，$T$越大。高能的过去得多，所以过去的那些平均能量高，虽然没有哪一个得到了能量。
+
+      B 对：$2\kappa a$由 20 变成 10，$T$变为${e^{10}\approx2.2\times10^4}$倍。
+
+      C 对：${\frac{V_0^2}{4E(E-V_0)}=\frac1{48}}$，所以${T\ge\frac{48}{49}}$，${R\le\frac1{49}\approx2\%}$。
+
+      D 错：质子的$\kappa a$约是${5\times\sqrt{1836}\approx214}$，$T$小了一百八十多个数量级。E 错：${R=1-T}$，其余的几乎全弹回了。选 A、B、C。
+  solution: |
+    选 A、B、C。
+
+    A 对。先看$T$怎样随$E$变。${\frac1T-1=\frac{V_0^2}{4E}\cdot\frac{\sinh^2\kappa a}{V_0-E}}$，后一个分式正比于$\bigl(\frac{\sinh\kappa a}\kappa\bigr)^2$。
+
+    能量变大时，$\frac1E$变小，$\kappa$也变小，$\frac{\sinh\kappa a}\kappa$跟着变小。所以$T$变大。
+
+    高能的过去得多，低能的过去得少，过去的那些平均能量就高。每个粒子自己的能量没有变。
+
+    B 对。垒减半以后${\kappa a=5}$，仍算厚。系数不变，$T$变为${e^{20-10}\approx2.2\times10^4}$倍。
+
+    C 对。${T=\bigl[1+\frac{\sin^2k_2a}{48}\bigr]^{-1}}$，正弦的平方不超过 1，所以${R\le\frac1{49}\approx2.0\%}$。
+
+    D 错。质量在指数的根号里，不是一个系数。质子的$2\kappa a$约是 428，电子的是 10，两个指数差了四百多。
+
+    E 错。${R=1-T}$，其余的几乎全部弹回。波包到来时垒里有一截波，过后就没有了。
+
+- id: p3
+  tier: medium
+  statement: |
+    1921 年，冉绍尔（Carl Ramsauer）让慢电子穿过氩气。照当时的想法，电子越慢，越容易被原子挡开。可是在某个能量附近，氩原子对电子几乎像不存在一样。
+
+    用一维的模型来看：氩原子对电子是一个方阱，深$10.0\,\mathrm{eV}$，宽$0.500\,\mathrm{nm}$，两边势能是 0。电子从远处射来，要使${T=1}$，动能最小是多少 eV？
+
+    保留三位有效数字，取${\frac{\hbar^2}{2m_{\mathrm e}}=0.0381\,\mathrm{eV\cdot nm^2}}$。
+  answer:
+    type: number
+    value: 9*0.0381*(pi/0.5)^2-10
+    unit: |
+      $\mathrm{eV}$
+  tolerance: { rel: 5.0e-3 }
+  hints:
+    - |
+      方阱就是$V_0$取负数。${T=1}$对阱里的波长有什么要求？
+    - |
+      ${k_2a=n\pi}$，所以阱里的动能${E+10.0\,\mathrm{eV}}$等于$n^2$乘一个数。
+
+      $n$能不能取 1？电子是从远处射来的，$E$得是正数。
+    - |
+      阱里的动能是${n^2\times0.0381\times\bigl(\frac\pi{0.500}\bigr)^2\approx1.504\,n^2}$，以 eV 为单位。它要大于 10.0。
+
+      ${n=1}$是 1.5，${n=2}$是 6.0，都不够。${n=3}$是 13.54，所以${E\approx13.54-10.0=3.54}$。填 3.54。
+  solution: |
+    ${V_0=-10.0\,\mathrm{eV}}$，${T=1}$要${k_2a=n\pi}$，也就是
+
+    $$
+    E+10.0\,\mathrm{eV}=n^2\times0.0381\times\Bigl(\frac\pi{0.500}\Bigr)^2\,\mathrm{eV}\approx1.504\,n^2\,\mathrm{eV} .
+    $$
+
+    电子从远处来，${E>0}$，所以右边要大于$10.0\,\mathrm{eV}$。$n$取 1 和 2，只有$1.5$和$6.0\,\mathrm{eV}$，不够。最小的是${n=3}$，
+
+    $$
+    E\approx13.54\,\mathrm{eV}-10.0\,\mathrm{eV}=3.54\,\mathrm{eV} .
+    $$
+
+    电子在原子里加快，波长变短。正好放得下三个半波长时，从前后两边弹回的波抵消，原子就像不在那里。把电子当成小球，看不出这件事，这在当时是个难解的谜。
+
+    一维的方阱只是个比方。真的原子是三维的，势能也没有平的底。实测的能量在$1\,\mathrm{eV}$以下，要到三维的散射里才算得出来。
+
+- id: p4
+  tier: medium
+  statement: |
+    用扫描隧道显微镜看一块表面。在甲处，针尖每退后$0.100\,\mathrm{nm}$，电流的自然对数减小 2.20。在乙处，同样退后$0.100\,\mathrm{nm}$，只减小 2.00。
+
+    照例 1 的模型，间隙是一道方势垒，电流只看$e^{-2\kappa a}$，系数在两处当作一样。
+
+    （1）甲处的垒顶高出电子的能量多少 eV？
+
+    （2）仪器常这样工作：针尖横着扫，自动升降，使电流保持不变。针尖走过的高低画成图，就是看到的样子。设表面其实是平的，在甲处间隙是$0.600\,\mathrm{nm}$。针尖移到乙处，间隙是多少 nm？
+
+    依次填写，保留三位有效数字。取${\frac{\hbar^2}{2m_{\mathrm e}}=0.0381\,\mathrm{eV\cdot nm^2}}$。
+  answer:
+    type: tuple
+    value: [0.0381*121, 0.6*2.2/2]
+  tolerance: { rel: 5.0e-3 }
+  hints:
+    - |
+      ${\ln I}$随间隙怎样变？由退后一段时减小的数，直接得到$\kappa$。电流不变，说明两处的什么相等？
+    - |
+      ${2\kappa\times0.100\,\mathrm{nm}}$就是减小的数。垒顶高出的能量是$\frac{\hbar^2\kappa^2}{2m_{\mathrm e}}$。
+
+      电流不变，要两处的$\kappa a$相等。
+    - |
+      （1）${2\kappa_{\text{甲}}=22.0\,\mathrm{nm^{-1}}}$，${\kappa_{\text{甲}}=11.0\,\mathrm{nm^{-1}}}$。高出的能量是${0.0381\times11.0^2\approx4.61}$，以 eV 为单位。
+
+      （2）${\kappa_{\text{乙}}=10.0\,\mathrm{nm^{-1}}}$。由${11.0\times0.600=10.0\,a}$，得${a=0.660}$，以 nm 为单位。依次填 4.61、0.660。
+  solution: |
+    （1）${\ln I=\text{常数}-2\kappa a}$，所以${2\kappa_{\text{甲}}=\frac{2.20}{0.100\,\mathrm{nm}}=22.0\,\mathrm{nm^{-1}}}$，
+
+    $$
+    V_0-E=\frac{\hbar^2\kappa_{\text{甲}}^2}{2m_{\mathrm e}}=0.0381\times11.0^2\,\mathrm{eV}\approx4.61\,\mathrm{eV} .
+    $$
+
+    不用知道间隙是多少，只要知道电流变得多快，就量得出垒顶高出电子的能量多少。
+
+    它不一定就是样品的逸出功。针尖和样品的逸出功不同时，垒顶是斜的。电压很小时，量到的大约是两边逸出功的平均。
+
+    （2）电流不变，要${\kappa_{\text{甲}}a_{\text{甲}}=\kappa_{\text{乙}}a_{\text{乙}}}$。${\kappa_{\text{乙}}=10.0\,\mathrm{nm^{-1}}}$，所以
+
+    $$
+    a_{\text{乙}}=0.600\,\mathrm{nm}\times\frac{11.0}{10.0}=0.660\,\mathrm{nm} .
+    $$
+
+    针尖升高了$0.060\,\mathrm{nm}$，图上乙处就鼓起一块。表面其实是平的，只是那里的电子容易出来。所以这种图画的不单是高低，也有电子的情形。
+
+- id: p5
+  tier: hard
+  statement: |
+    把讲解里的思路做完整。方势垒高$V_0$、宽$a$，两边势能是 0。质量为$m$的粒子从左边射来，质量处处一样，${0<E<V_0}$。
+
+    记${k=\frac{\sqrt{2mE}}\hbar}$，${\kappa=\frac{\sqrt{2m(V_0-E)}}\hbar}$。左边${\psi=Ae^{ikx}+Be^{-ikx}}$，右边${\psi=Ce^{ikx}}$。
+
+    （1）写出${x=0}$和${x=a}$处的四个衔接条件。证明在垒里
+
+    $$
+    \psi=Ce^{ika}\Bigl[\cosh\kappa(x-a)+\frac{ik}\kappa\sinh\kappa(x-a)\Bigr] .
+    $$
+
+    （2）求$\frac AC$，再推出讲解里的$T$。
+
+    （3）把垒里的$\psi$写成${Fe^{-\kappa x}+Ge^{\kappa x}}$。证明${\frac{|G|}{|F|}=e^{-2\kappa a}}$。
+
+    （4）垒很厚时，$\frac{|G|}{|F|}$极小。有人说：「那就把$Ge^{\kappa x}$略去，只留$Fe^{-\kappa x}$，误差很小。」用$F$、$G$写出垒里的概率流（probability current），再看略去以后流是多少。在${x=a}$处，两项各有多大？
+  hints:
+    - |
+      （1）右边最简单，从右往左推。垒里的函数由$a$处的值和导数定死，只要核对给出的式子在$a$处对不对。
+
+      （4）概率流是${j=\frac\hbar m\Im(\psi^*\psi')}$。一个实函数乘常数，流是多少？
+    - |
+      （2）由 0 处的两个条件，${2A=\psi(0)+\frac{\psi'(0)}{ik}}$。算${|\frac AC|^2}$时，用${\cosh^2u=1+\sinh^2u}$，再凑出${\bigl(\frac k\kappa+\frac\kappa k\bigr)^2}$。
+
+      （3）把双曲函数换回指数函数，$\frac{ik}\kappa$前面一个是加号，一个是减号。
+    - |
+      （1）0 处：${A+B=\psi(0)}$，${ik(A-B)=\psi'(0)}$，右边用垒里的式子算。$a$处：垒里的${\psi(a)=Ce^{ika}}$，${\psi'(a)=ikCe^{ika}}$。
+
+      给出的式子满足${\psi''=\kappa^2\psi}$。${x=a}$时方括号等于 1，它的导数等于${\kappa\cdot\frac{ik}\kappa=ik}$，两个条件都对。二阶方程的解由一点上的值和导数定死，所以垒里就是它。
+
+      （2）记${S=\sinh\kappa a}$，${H=\cosh\kappa a}$。于是
+
+      $$
+      \psi(0)=Ce^{ika}\Bigl(H-\frac{ik}\kappa S\Bigr),\qquad
+      \psi'(0)=Ce^{ika}(-\kappa S+ikH) .
+      $$
+
+      代进${2A=\psi(0)+\frac{\psi'(0)}{ik}}$，得
+
+      $$
+      \frac AC=e^{ika}\Bigl[H+\frac i2\Bigl(\frac\kappa k-\frac k\kappa\Bigr)S\Bigr] .
+      $$
+
+      取模的平方，用${H^2=1+S^2}$，
+
+      $$
+      \Bigl|\frac AC\Bigr|^2=1+S^2\Bigl[1+\frac14\Bigl(\frac\kappa k-\frac k\kappa\Bigr)^2\Bigr]
+      =1+\frac{(k^2+\kappa^2)^2}{4k^2\kappa^2}\,S^2 .
+      $$
+
+      再换成能量，
+
+      $$
+      k^2=\frac{2mE}{\hbar^2},\qquad \kappa^2=\frac{2m(V_0-E)}{\hbar^2},\qquad k^2+\kappa^2=\frac{2mV_0}{\hbar^2} .
+      $$
+
+      所以前面的分式是$\frac{V_0^2}{4E(V_0-E)}$。两边波数相同，${T=\frac{|C|^2}{|A|^2}}$，就是讲解里的式子。
+
+      （3）${\cosh u=\frac{e^u+e^{-u}}2}$，${\sinh u=\frac{e^u-e^{-u}}2}$，所以
+
+      $$
+      F=\frac{Ce^{ika}}2\Bigl(1-\frac{ik}\kappa\Bigr)e^{\kappa a},\qquad
+      G=\frac{Ce^{ika}}2\Bigl(1+\frac{ik}\kappa\Bigr)e^{-\kappa a} .
+      $$
+
+      两个括号互为共轭，模相等，所以${\frac{|G|}{|F|}=e^{-2\kappa a}}$。
+
+      （4）${\psi'=\kappa(-Fe^{-\kappa x}+Ge^{\kappa x})}$。$\psi^*\psi'$里，$|F|^2$和$|G|^2$两项是实数，只有交叉的两项有虚部。得
+
+      $$
+      j=\frac{2\hbar\kappa}m\,\Im(F^*G) .
+      $$
+
+      把（3）代进去，${F^*G=\frac{|C|^2}4\bigl(1+\frac{ik}\kappa\bigr)^2}$，虚部是${\frac{|C|^2k}{2\kappa}}$。所以${j=\frac{\hbar k}m|C|^2}$，正是右边的流。
+
+      略去$G$，流就是 0，隧穿整个没有了。不管$G$多小，过去的那一份全靠它和$F$合在一起。
+
+      在${x=a}$处，两项的模都是${\frac{|C|}2\sqrt{1+\frac{k^2}{\kappa^2}}}$，一样大。往里退到$x$处，$G$那一项就比$F$那一项小了。两者的模之比是$e^{-2\kappa(a-x)}$。
+
+      所以只看$\psi$的大概样子时，离出口有好几个$\frac1\kappa$的地方，略去$Ge^{\kappa x}$差得不多。到了出口，它一点也不能略。
+  reference: |
+    （1）四个条件：${A+B=\psi(0)}$，${ik(A-B)=\psi'(0)}$，${\psi(a)=Ce^{ika}}$，${\psi'(a)=ikCe^{ika}}$。用$F$、$G$写也算对。证明垒里的式子，要说到它满足方程、在$a$处值和导数都对、解唯一。
+
+    （2）${\frac AC=e^{ika}\bigl[\cosh\kappa a+\frac i2\bigl(\frac\kappa k-\frac k\kappa\bigr)\sinh\kappa a\bigr]}$。关键一步是${1+\frac14\bigl(\frac\kappa k-\frac k\kappa\bigr)^2=\frac14\bigl(\frac\kappa k+\frac k\kappa\bigr)^2}$。
+
+    （3）$F$、$G$的模之比是$e^{-2\kappa a}$，不是近似。
+
+    （4）${j=\frac{2\hbar\kappa}m\Im(F^*G)=\frac{\hbar k}m|C|^2}$。只算$|\psi|^2$在垒里的大概样子，离出口有好几个$\frac1\kappa$的地方略去$G$没有问题；算流就不行。能说到「出口处两项一样大」才算答全。
+
+- id: p6
+  tier: hard
+  statement: |
+    势垒高$V_0$、宽$a$，两边势能是 0，粒子质量是$m$，从左边射来。
+
+    （1）能量正好是${E=V_0}$。直接解方程，求$T$。再验证：讲解里${E<V_0}$的式子，让$E$趋于$V_0$，得到同一个数。
+
+    照经典力学，粒子到了垒边动能正好用完，说不清过不过得去。量子力学怎样答？
+
+    （2）取定$E$和${\lambda=V_0a}$，让$a$趋于 0。证明$T$趋于
+
+    $$
+    \frac1{1+\frac{m\lambda^2}{2\hbar^2E}} ,
+    $$
+
+    并和[δ 势的结果](lesson:physics.quantum-mechanics.scattering-states#thm-delta-scattering)比较。那里的$\alpha$和这里的$\lambda$是什么关系？
+
+    （3）取电子，${E=1.0\,\mathrm{eV}}$，${\lambda=0.50\,\mathrm{eV\cdot nm}}$，${\frac{\hbar^2}{2m_{\mathrm e}}=0.0381\,\mathrm{eV\cdot nm^2}}$。用$\delta$势的式子算$T$。再算宽$0.010\,\mathrm{nm}$和宽$0.10\,\mathrm{nm}$的方势垒，它们的$T$各是多少？
+
+    （4）$1.0\,\mathrm{eV}$的电子，波长约$1.2\,\mathrm{nm}$。有人说：「$0.10\,\mathrm{nm}$比波长小得多，所以可以当作$\delta$势。」由（3），这话错在哪里？宽度该和什么长度比？
+  hints:
+    - |
+      （1）${E=V_0}$时，垒里${\psi''=0}$，解是什么函数？（2）$V_0$越来越大，$\kappa$也越来越大，可是$\kappa a$呢？
+
+      （4）$\delta$势代替薄墙，要求$\psi$在墙里几乎不变。垒里$\psi$在多长的距离里变得明显？
+    - |
+      （1）右边只有$Ce^{ikx}$，所以垒里${\psi=Ce^{ika}\bigl[1+ik(x-a)\bigr]}$。再用${2A=\psi(0)+\frac{\psi'(0)}{ik}}$。
+
+      （2）${\kappa^2a^2=\frac{2m(\lambda-Ea)a}{\hbar^2}}$。$u$趋于 0 时，$\frac{\sinh u}u$趋于 1。
+
+      （3）${E<V_0}$时直接用$T$的式子，先算${\kappa a}$。
+    - |
+      （1）${E=V_0}$时，垒里${\psi''=0}$，$\psi$是一次函数。在$a$处接上$Ce^{ikx}$，得${\psi=Ce^{ika}\bigl[1+ik(x-a)\bigr]}$。
+
+      所以${\psi(0)=Ce^{ika}(1-ika)}$，${\psi'(0)=ikCe^{ika}}$，${2A=Ce^{ika}(2-ika)}$。于是
+
+      $$
+      T=\frac{|C|^2}{|A|^2}=\frac1{1+\frac{k^2a^2}4}=\frac1{1+\frac{mV_0a^2}{2\hbar^2}} .
+      $$
+
+      最后一步用了${k^2=\frac{2mV_0}{\hbar^2}}$。
+
+      再看极限。能量趋于垒顶时，$\kappa$趋于 0，$\sinh^2\kappa a$和$\kappa^2a^2$之比趋于 1。又有${\kappa^2a^2=\frac{2m(V_0-E)a^2}{\hbar^2}}$，所以
+
+      $$
+      \frac{V_0^2\sinh^2\kappa a}{4E(V_0-E)}\to\frac{V_0^2}{4V_0}\cdot\frac{2ma^2}{\hbar^2}=\frac{mV_0a^2}{2\hbar^2} ,
+      $$
+
+      和直接算的一样。量子力学说：一部分过去，一部分弹回。垒越宽，过去的越少。
+
+      （2）垒足够薄时，${V_0=\frac\lambda a}$高过$E$，用能量低于垒顶的式子。${\kappa^2a^2=\frac{2m(\lambda-Ea)a}{\hbar^2}}$趋于 0，所以$\sinh^2\kappa a$可以换成$\kappa^2a^2$，两者之比趋于 1。于是
+
+      $$
+      \frac{V_0^2\,\kappa^2a^2}{4E(V_0-E)}=\frac{V_0^2a^2}{4E}\cdot\frac{2m}{\hbar^2}=\frac{m\lambda^2}{2\hbar^2E} .
+      $$
+
+      那里的势能写成$-\alpha\,\delta(x)$，墙的$\alpha$是负数，所以${\alpha=-\lambda}$。那里的式子只含$\alpha$的平方，两边完全一样。
+
+      （3）$\delta$势：${\frac{\lambda^2}{4\times0.0381\times E}\approx1.640}$，${T\approx0.379}$。
+
+      宽$0.010\,\mathrm{nm}$时，${V_0=50\,\mathrm{eV}}$，${\kappa a=0.010\sqrt{\frac{49}{0.0381}}\approx0.359}$。代进去，${T\approx0.369}$。
+
+      宽$0.10\,\mathrm{nm}$时，${V_0=5.0\,\mathrm{eV}}$，${\kappa a\approx1.02}$。代进去，${T\approx0.303}$。
+
+      （4）前一个只差不到 3%，后一个差了两成。墙里的$\psi$不按外面的波长变，它在$\frac1\kappa$那么长的距离里就变得明显。墙越高，$\frac1\kappa$越短。所以要${\kappa a\ll1}$，不只是$a$比波长小得多。
+
+      要$\psi$在墙里几乎不变，严格说$ka$也得远小于 1。这里两道垒都有${V_0>2E}$，所以${\kappa>k}$。管住$\kappa a$，$ka$也就管住了。
+
+      ${\kappa^2a^2\approx\frac{2m\lambda a}{\hbar^2}}$，条件可以写成$a$远小于${\frac{\hbar^2}{2m\lambda}=\frac{0.0381}{0.50}\,\mathrm{nm}\approx0.076\,\mathrm{nm}}$。$0.10\,\mathrm{nm}$已经超过它了。
+  reference: |
+    （1）${T=\bigl(1+\frac{mV_0a^2}{2\hbar^2}\bigr)^{-1}}$。直接解和取极限都要做。从${E>V_0}$的一边取极限也得到它，$T$在垒顶处是连续的，没有什么突变。
+
+    （2）关键是$\kappa a$趋于 0，虽然$\kappa$趋于无穷大。只写「$a$趋于 0，所以$\sinh\kappa a$约是$\kappa a$」、没有说$\kappa a$趋于 0 的，要补上。
+
+    （3）依次是 0.3787、0.3687、0.3029。
+
+    （4）要点是垒里的尺度是$\frac1\kappa$。严格说两条都要：$ka$和$\kappa a$都远小于 1。这里${ka\approx0.51}$，也不算很小，指出这一点也算对，可是起主要作用的是$\kappa a$，它更大。${V_0>2E}$时，$\kappa$就比$k$大。
+
+    只问$T$时，$ka$这一条用不着。${E<V_0}$时，$\frac1T-1$正好是$\delta$势的$\bigl(\frac{\sinh\kappa a}{\kappa a}\bigr)^2$倍，只看$\kappa a$。学生指出这一点也算对。
+
+- id: p7
+  tier: thinking
+  statement: |
+    1897 年，伍德（Robert Wood）看到，不加热的金属放在很强的电场里，也会放出电子。后来有人发现，把金属从室温加热到七八百摄氏度，这样放出的电流几乎不变。
+
+    起先有人想：电场把垒压低了，电子靠热运动翻了过来。1928 年，福勒（Ralph Fowler）和诺德海姆（Lothar Nordheim）给出了另一种解释。
+
+    （1）不加电场时，电子的能量在垒顶下面$W_0$，${W_0=4.5\,\mathrm{eV}}$是逸出功。热运动通常能给一个电子的能量，室温时约$0.026\,\mathrm{eV}$，$1000\,\mathrm K$时约$0.086\,\mathrm{eV}$。
+
+    退一步说，设电场已经把垒压低到只比电子高出$1\,\mathrm{eV}$。加热后电流几乎不变，这对「翻过来」的想法说明了什么？
+
+    （2）加上场强为$F$的电场，表面外的势能不再是平的。只算电场这一项，离表面$x$处，势能比电子的能量高${W_0-eFx}$，$e$是电子电荷的大小。画出这个垒，它在电子的能量处有多厚？要让厚度降到$1.0\,\mathrm{nm}$，$F$要多大？
+
+    两块相距$1\,\mathrm{mm}$的平板，得加多大的电压？电势为$U$、半径为$r$的带电小球，表面的场强约是$\frac Ur$，这里当已知。为什么实际用的是极尖的针？
+
+    （3）把垒切成薄片，把指数沿途加起来，估出电流怎样随$F$变。$F$由（2）里的值加大一成，电流大约变几倍？取${\frac{\hbar^2}{2m_{\mathrm e}}=0.0381\,\mathrm{eV\cdot nm^2}}$。
+
+    （4）做实验的人怎样画图，可以一眼看出电子是不是这样出来的？
+  hints:
+    - |
+      （1）要是靠热运动，温度升到三倍多，够得着垒顶的电子会多出多少？
+
+      （2）垒在哪里降到和电子的能量一样高？（3）每一片的$\kappa$由那里高出多少来定。（4）找两个量，画出来应当是一条直线。
+    - |
+      （1）$1\,\mathrm{eV}$是$0.026\,\mathrm{eV}$的多少倍，又是$0.086\,\mathrm{eV}$的多少倍？碰巧得到这么多能量的电子多不多，升温以后呢？
+
+      （2）${W_0-eFx=0}$的地方是出口。
+
+      （3）指数是${-2\int_0^{d}\sqrt{\frac{2m_{\mathrm e}(W_0-eFx)}{\hbar^2}}\,\dd x}$，$d$是（2）里的厚度。换元${s=1-\frac xd}$。
+
+      （4）指数和$F$成正比，还是和$\frac1F$成正比？
+    - |
+      （1）就算只剩$1\,\mathrm{eV}$，靠热运动翻过去，也要一个电子碰巧得到这么多能量。室温时，它约是通常的 38 倍，$1000\,\mathrm K$时约是 12 倍。这样的电子极少。温度升到三倍多，它们会猛增许多个数量级。
+
+      电流几乎不变，说明电子不是靠热运动翻过来的。垒顶还比它们高出这么多，所以它们是从垒顶下面出来的，用不着热运动。
+
+      （2）垒在表面处高出$W_0$，往外直线下降，是一个三角形。它在${x=\frac{W_0}{eF}}$处降到电子的能量，这就是厚度$d$。要${d=1.0\,\mathrm{nm}}$，
+
+      $$
+      F=\frac{4.5\,\mathrm V}{1.0\times10^{-9}\,\mathrm m}=4.5\times10^9\,\mathrm{V/m} .
+      $$
+
+      平板相距$1\,\mathrm{mm}$，电压要四百五十万伏，做不到。针尖附近，场强约是$\frac Ur$。加$1000\,\mathrm V$，只要${r=\frac{1000}{4.5\times10^9}\,\mathrm m\approx2\times10^{-7}\,\mathrm m}$，也就是$0.2\,\mu\mathrm m$，磨得出来。
+
+      （3）记${\kappa_0=\sqrt{\frac{4.5}{0.0381}}\,\mathrm{nm^{-1}}\approx10.9\,\mathrm{nm^{-1}}}$。离表面$x$处，${\kappa=\kappa_0\sqrt{1-\frac xd}}$。所以指数是
+
+      $$
+      -2\kappa_0\int_0^d\sqrt{1-\frac xd}\,\dd x=-\frac43\kappa_0d=-\frac{4\kappa_0W_0}{3eF} .
+      $$
+
+      ${d=1.0\,\mathrm{nm}}$时它约是$-14.5$。场强加大一成，$d$变为原来的$\frac1{1.1}$，指数变成$-13.2$。电流约变为${\exp(1.3)\approx3.7}$倍。
+
+      （4）电流大致正比于$\exp(-b/F)$，$b$是常数。以$\frac1F$为横轴，以$\ln I$为纵轴，差不多是一条向下的直线，斜率还能给出逸出功。加热以后线几乎不动。要是靠热运动翻过来，线会随温度大大移动。
+  reference: |
+    （1）拿$1\,\mathrm{eV}$和$0.026$、$0.086\,\mathrm{eV}$比。按$\exp\bigl(-\frac{1\,\mathrm{eV}}{\text{热运动能量}}\bigr)$估，从室温到$1000\,\mathrm K$，够得着垒顶的电子会多出约十二个数量级。垒一点没有压低时，按$4.5\,\mathrm{eV}$估，是五十多个。
+
+    这条规律在热学里讲，不要求写出。能说出「够得着的极少，而且对温度极敏感」就行。
+
+    学生问「垒要是整个压平了呢」，问得好。那时不靠热运动也出得来，电流不随温度变，就推不出电子从垒顶下面出来。
+
+    可是压平要的场强很大。连同金属对电子的吸引一起算，压平$4.5\,\mathrm{eV}$约要$1.4\times10^{10}\,\mathrm{V/m}$，压到只剩$1\,\mathrm{eV}$约要$8.5\times10^9\,\mathrm{V/m}$。（2）里的场强只有$4.5\times10^9\,\mathrm{V/m}$，垒顶还剩约$2\,\mathrm{eV}$。
+
+    （2）厚度$\frac{W_0}{eF}$，${F=4.5\times10^9\,\mathrm{V/m}}$，平板要$4.5\times10^6\,\mathrm V$。针尖用$\frac Ur$估，$U$、$r$取别的合理的数也算对。早先的实验里，算出的平均场强远小于这个数也有电流，因为表面上有许多小的尖刺。
+
+    （3）指数是${-\frac43\kappa_0d\approx-14.5}$，正比于$\frac{W_0^{3/2}}F$。直接用方垒的$-2\kappa_0d$，得$-21.7$，厚度变成$\frac1{1.1}$，电流变为 7 倍多，指出三角形比方的薄就行。
+
+    （4）$\ln I$对$\frac1F$作图。1928 年劳里森和密立根的实验已经得到近似的直线。更准的式子里前面还有一个$F^2$，所以现在画$\ln\frac I{F^2}$对$\frac1F$。
+
+    没有算的：电子离开时，金属对它还有吸引，会把垒顶削圆、压低。所以真实的电流比这样估的大。
+
+- id: p8
+  tier: thinking
+  statement: |
+    光从玻璃射向空气，入射角够大时全部反射回来，叫作全反射。这时空气里并非没有光场，只是离开玻璃越远越弱。牛顿就注意到，把另一块玻璃凑得极近，不用碰上，光就会穿过空气隙，进到第二块玻璃里去。这叫受抑全反射（frustrated total internal reflection）。
+
+    下面几条来自[界面上的反射与折射：菲涅耳公式](lesson:physics.electromagnetism.fresnel-equations)第 6 题，这里当已知。$z$垂直于界面，空气里场的大小$f(z)$满足
+
+    $$
+    f''=\Bigl(k_x^2-\frac{\omega^2}{c^2}\Bigr)f,\qquad k_x=\frac{n_1\omega}c\sin\theta_{\mathrm I} .
+    $$
+
+    $n_1$是玻璃的折射率，$\theta_{\mathrm I}$是入射角，$\omega$是光的角频率。全反射时括号是正数，记作$\kappa^2$。
+
+    取${n_1=1.50}$，${\theta_{\mathrm I}=45^\circ}$，真空中的波长是$500\,\mathrm{nm}$。这时${\frac1\kappa\approx225\,\mathrm{nm}}$。
+
+    （1）把$f$的方程和垒里的定态薛定谔方程并排写出来。什么对应$V_0$，什么对应$E$，什么对应$a$？只看指数，空气隙多厚时，穿过去的约剩百分之一？
+
+    （2）有一种指纹仪，手指按在玻璃上，光从玻璃里面斜着射来，全反射以后进镜头。指纹的脊离玻璃不到几十纳米，谷离玻璃有几十微米。皮肤的折射率约 1.4，不比玻璃小多少。照片上，脊和谷哪个亮，哪个暗？
+
+    （3）入射角不变，把光的频率加大，$\kappa$变大还是变小？把电子的能量加大呢？有人说「光子（photon）的能量不够，翻不过空气这道垒，只好隧穿」，这话对不对？
+
+    （4）牛顿的时代就看见了受抑全反射，势垒隧穿却要等到 20 世纪 20 年代。光穿过空气隙，要用量子力学才解释得了吗？再找出一处这两件事对应不上的地方。
+  hints:
+    - |
+      （1）把薛定谔方程写成${\psi''=(\cdots)\psi}$的样子，逐项对。（2）算一算两种距离各是几个$\frac1\kappa$。
+
+      （3）$k_x$也随$\omega$变。（4）$\kappa$的式子里有没有$\hbar$？
+    - |
+      （1）${\psi''=\bigl(\frac{2mV_0}{\hbar^2}-\frac{2mE}{\hbar^2}\bigr)\psi}$。穿过去的比例按$e^{-2\kappa d}$变，$d$是空气隙的厚度。
+
+      （3）${\kappa=\frac\omega c\sqrt{n_1^2\sin^2\theta_{\mathrm I}-1}}$。（4）想一想，光的方程是哪一套理论给的，$|\psi|^2$和光场的平方各是什么意思。
+    - |
+      （1）两个方程是
+
+      $$
+      f''=\Bigl(k_x^2-\frac{\omega^2}{c^2}\Bigr)f,\qquad
+      \psi''=\Bigl(\frac{2mV_0}{\hbar^2}-\frac{2mE}{\hbar^2}\Bigr)\psi .
+      $$
+
+      所以$k_x^2$对应$\frac{2mV_0}{\hbar^2}$。$\frac{\omega^2}{c^2}$对应$\frac{2mE}{\hbar^2}$。空气隙的厚度$d$对应$a$。
+
+      ${e^{-2\kappa d}=0.01}$，得${d=\frac{4.6}2\times225\,\mathrm{nm}\approx520\,\mathrm{nm}}$，差不多一个波长。
+
+      （2）脊的空气隙不到几十纳米，远小于$\frac1\kappa$，光大多穿进皮肤，反射回来的少，所以脊暗。谷的空气隙是$\frac1\kappa$的上百倍，光几乎全部反射，所以谷亮。不必按得毫无缝隙，离得够近就行。
+
+      （3）${\kappa=\frac\omega c\sqrt{n_1^2\sin^2\theta_{\mathrm I}-1}}$，频率加大，$\kappa$变大，更难穿过。电子正好反过来，能量加大，$\kappa$变小，更容易穿过。
+
+      所以那句话不对。光的频率变了，相当于$V_0$和$E$一起变。频率再高，入射角不变，也变不成「翻过去」。
+
+      挡住光的是入射的方向太斜，不是光子的能量不够。换成垂直射来，同样的光大部分就过得去。
+
+      （4）不用。$\kappa$里没有$\hbar$，方程来自电磁场的理论，那里的光本来就是波。它奇怪的地方，只是违反「光走直线」的几何光学。
+
+      电子的隧穿违反的是经典力学，在那里电子是粒子。要先承认电子由波函数描述，$|\psi|^2$是概率密度，才说得上隧穿。
+
+      别的对应不上的地方：光场的平方说的是能量有多密。光有两种偏振，穿过去的比例还不一样。电子的垒来自力，光的「垒」不来自力，只来自方向和折射率。说出其中一处就行。
+  reference: |
+    （1）对应：${k_x^2\leftrightarrow\frac{2mV_0}{\hbar^2}}$，${\frac{\omega^2}{c^2}\leftrightarrow\frac{2mE}{\hbar^2}}$，${d\leftrightarrow a}$。合起来说${\kappa^2\leftrightarrow\frac{2m(V_0-E)}{\hbar^2}}$也对。${d\approx518\,\mathrm{nm}}$，只管指数，前面的系数随偏振变，也是几。
+
+    玻璃里垂直方向的波数是${k_z^2=\frac{n_1^2\omega^2}{c^2}-k_x^2}$，和电子在垒外的$k^2$对应，可是它不等于$\frac{\omega^2}{c^2}$。所以对应只在空气隙这一段是逐项的，玻璃里要另写。能看出这一点很好，不要求。
+
+    （2）脊暗、谷亮。脊处真正进到皮肤里的条件：皮肤的折射率 1.4，大于${n_1\sin\theta_{\mathrm I}\approx1.06}$，所以光在皮肤里是往前走的波。
+
+    （3）关键是$k_x$也正比于$\omega$。固定$k_x$、只加大$\omega$时，$\kappa$才变小，那相当于同时把入射角改小。学生说清「固定什么」也算对。
+
+    （4）开放。要点：受抑全反射是经典电磁学的结果，没有$\hbar$；单个光子穿过的机会，和强度算出的比例一样，说到这一点也算对。别的不对应：偏振、能量密度和概率密度、没有力。牛顿是在《光学》里讲到这件事的，他自己不是用波来解释的。

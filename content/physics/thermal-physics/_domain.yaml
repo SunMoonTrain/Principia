@@ -1339,3 +1339,66 @@ glossary:
       黑体辐射按波长画的峰，波长和温度成反比，${\lambda_{\max}T\approx2.898\times10^{-3}\,\mathrm{m\cdot K}}$。按频率画，峰的频率和温度成正比，但那是另一种光。
     definedIn: physics.thermal-physics.blackbody-radiation
     anchor: thm-wien
+  - id: physics.thermal-physics.blackbody-radiation
+    zh: |
+      黑体辐射
+    en: |
+      blackbody radiation
+    brief: |
+      黑体因为有温度而发出的光。四周是真空、表面处处比波长大得多时，各种频率各有多少只由温度定，和材料无关。
+    definedIn: physics.thermal-physics.blackbody-radiation
+    anchor: thm-blackbody-emission
+  - id: physics.thermal-physics.photon-gas
+    zh: |
+      光子气体
+    en: |
+      photon gas
+    brief: |
+      真空的空腔里和腔壁平衡的热辐射，看成许多光子组成的气体。光子不断被腔壁吸收、发出，个数不守恒。
+    definedIn: physics.thermal-physics.photon-gas
+    anchor: def-photon-gas
+  - id: physics.thermal-physics.stefan-boltzmann-law
+    zh: |
+      斯特藩-玻尔兹曼定律
+    en: |
+      Stefan–Boltzmann law
+    brief: |
+      四周是真空、表面处处比波长大得多的黑体，每秒、每单位面积发出的能量是$\sigma T^4$，$\sigma\approx5.670\times10^{-8}\,\mathrm{W/(m^2\cdot K^4)}$。
+    definedIn: physics.thermal-physics.photon-gas
+    anchor: thm-stefan-boltzmann
+  - id: physics.thermal-physics.debye-model
+    zh: |
+      德拜模型
+    en: |
+      Debye model
+    brief: |
+      把一种原子组成的晶体的振动都当作波速不变的声波，频率只算到一个上限，使振动方式正好有$3N$种的模型，$N$是原子个数。
+    definedIn: physics.thermal-physics.debye-model
+    anchor: def-debye-model
+  - id: physics.thermal-physics.debye-temperature
+    zh: |
+      德拜温度
+    en: |
+      Debye temperature
+    brief: |
+      ${\theta_{\mathrm D}=\frac{\hbar\omega_{\mathrm D}}{\kB}}$，$\omega_{\mathrm D}$是德拜模型里最高的角频率。铜约$343\,\mathrm K$。比它冷得多时，只有频率低的振动还醒着。
+    definedIn: physics.thermal-physics.debye-model
+    anchor: def-debye-temperature
+  - id: physics.thermal-physics.t-cubed-law
+    zh: |
+      $T^3$定律
+    en: |
+      Debye $T^3$ law
+    brief: |
+      温度比德拜温度低得多、又没有低到样品大小要紧时，晶体里原子振动的热容和$T^3$成正比。电子、磁矩的热容另算。
+    definedIn: physics.thermal-physics.debye-model
+    anchor: thm-t-cubed
+  - id: physics.thermal-physics.k-space
+    zh: |
+      波数空间
+    en: |
+      k-space
+    brief: |
+      以波矢的三个分量$k_x$、$k_y$、$k_z$为坐标的空间。盒子里的波，每一种样子是其中的一个点，它到原点的距离就是波数$k$。
+    definedIn: physics.thermal-physics.density-of-states
+    anchor: def-k-space

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 264" width="640" height="264" fill="currentColor" font-size="14">
+  <circle cx="34" cy="110" r="18" fill="#d97706"/>
+  <text x="34" y="148" text-anchor="middle">太阳</text>
+  <path d="M174.3 29A162 162 0 0 1 174.3 191" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="5 4"/>
+  <circle cx="196" cy="110" r="28" fill="var(--bg, #ffffff)" stroke="currentColor" stroke-width="1.6"/>
+  <text x="197" y="115" text-anchor="middle">地球</text>
+  <path d="M86 88L170.2 88M86 99L161.8 99M86 110L159.5 110M86 121L161.8 121M86 132L170.2 132" fill="none" stroke="#d97706" stroke-width="1.8"/>
+  <path d="M177.2 88L169.2 91.6L169.2 84.4ZM168.8 99L160.8 102.6L160.8 95.4ZM166.5 110L158.5 113.6L158.5 106.4ZM168.8 121L160.8 124.6L160.8 117.4ZM177.2 132L169.2 135.6L169.2 128.4Z" fill="#d97706"/>
+  <path d="M86 54L245 54M86 166L245 166" fill="none" stroke="#d97706" stroke-width="1.8"/>
+  <path d="M252 54L244 57.6L244 50.4ZM252 166L244 169.6L244 162.4Z" fill="#d97706"/>
+  <path d="M126 82V138" fill="none" stroke="currentColor" stroke-width="3"/>
+  <text x="126" y="75" text-anchor="middle">截面 π<tspan font-style="italic">R</tspan>²</text>
+  <text x="130" y="224" text-anchor="middle">收：只有截面这么大的</text>
+  <text x="130" y="247" text-anchor="middle">一片阳光被挡下</text>
+
+  <circle cx="350" cy="110" r="28" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <text x="351" y="115" text-anchor="middle">地球</text>
+  <path d="M380.9 118.3L403.1 124.2M372.6 132.6L388.9 148.9M358.3 140.9L364.2 163.1M341.7 140.9L335.8 163.1M327.4 132.6L311.1 148.9M319.1 118.3L296.9 124.2M319.1 101.7L296.9 95.8M327.4 87.4L311.1 71.1M341.7 79.1L335.8 56.9M358.3 79.1L364.2 56.9M372.6 87.4L388.9 71.1M380.9 101.7L403.1 95.8" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2"/>
+  <path d="M409.9 126L401.2 127.5L403.1 120.5ZM393.8 153.8L385.6 150.7L390.7 145.6ZM366 169.9L360.5 163.1L367.5 161.2ZM334 169.9L332.5 161.2L339.5 163.1ZM306.2 153.8L309.3 145.6L314.4 150.7ZM290.1 126L296.9 120.5L298.8 127.5ZM290.1 94L298.8 92.5L296.9 99.5ZM306.2 66.2L314.4 69.3L309.3 74.4ZM334 50.1L339.5 56.9L332.5 58.8ZM366 50.1L367.5 58.8L360.5 56.9ZM393.8 66.2L390.7 74.4L385.6 69.3ZM409.9 94L403.1 99.5L401.2 92.5Z" fill="var(--accent, #2563eb)"/>
+  <text x="350" y="224" text-anchor="middle">发：整个球面 4π<tspan font-style="italic">R</tspan>²</text>
+  <text x="350" y="247" text-anchor="middle">都在发红外线</text>
+
+  <rect x="426" y="22" width="80" height="176" fill="currentColor" fill-opacity="0.07"/>
+  <path d="M510 22V94M510 126V198" fill="none" stroke="currentColor" stroke-width="7"/>
+  <text x="464" y="192" text-anchor="middle">空腔</text>
+  <path d="M452 60L471.2 74.4M488 146L470.2 163.8M444 122L464.4 114.2M486 52L474.2 40.2M458 156L444.7 145.7" fill="none" stroke="#d97706" stroke-width="1.4"/>
+  <path d="M476 78L468.5 76.4L472.3 71.2ZM466 168L468.7 160.8L473.2 165.3ZM470 112L464.6 117.5L462.3 111.5ZM470 36L477.2 38.7L472.7 43.2ZM440 142L447.5 143.8L443.6 148.8Z" fill="#d97706"/>
+  <circle cx="562" cy="110" r="52" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="5 4"/>
+  <path d="M510 110L608 110M510 110L590 72.7M510 110L590 147.3M510 110L549.1 63.4M510 110L549.1 156.6M510 110L515.4 89.8M510 110L515.4 130.2" fill="none" stroke="#d97706" stroke-width="2"/>
+  <path d="M614 110L607 113.2L607 106.8ZM595.4 70.2L590.4 76L587.7 70.2ZM595.4 149.8L587.7 149.8L590.4 144ZM553 58.8L550.9 66.2L546 62.1ZM553 161.2L546 157.9L550.9 153.8ZM517 84L518.2 91.6L512.1 89.9ZM517 136L512.1 130.1L518.2 128.4Z" fill="#d97706"/>
+  <path d="M572 110A62 62 0 0 0 566.2 83.8" fill="none" stroke="currentColor" stroke-width="1.1"/>
+  <text x="583" y="101" text-anchor="middle" font-style="italic">θ</text>
+  <text x="532" y="224" text-anchor="middle">漏：斜着看，孔变窄，</text>
+  <text x="532" y="247" text-anchor="middle">漏出的能量和 cos<tspan font-style="italic" dx="2">θ</tspan> 成正比</text>
+</svg>

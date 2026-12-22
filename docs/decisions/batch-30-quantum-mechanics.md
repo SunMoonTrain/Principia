@@ -75,6 +75,14 @@
     - `tunneling`：伸进墙里多深引 `finite-well#def-penetration-depth`（那一段$V$是常数）、`#def-forbidden-region`（先取定$E$）。`finite-well` 许诺在这里讲「墙厚有限时$e^{\kappa x}$那一项不一定是 0」和「墙外面还有势能低的地方」；`scattering-states` 只问了「真实的墙总有厚度，有厚度时还能不能过去」。
     - `hydrogen-wavefunctions`：引 `hydrogen-energy-levels#thm-hydrogen-levels`、`#def-principal-quantum-number`、`#thm-hydrogen-degeneracy`、`#def-spectroscopic-letters`。那里的长度是$a_\mu$（计约化质量），核不动时才是$a_0$；${\rho=\frac r{na_\mu}}$，和拉盖尔多项式常用的${\frac{2r}{na}}$差一倍，要说一句。归一化常数那里没有写。1s 的尖角、4p 的节点、离核 0.05 nm 以内的概率（3d 是$4.5\times10^{-6}$）用过；「2p 的${m=0}$转到沿$x$轴，成了${m=\pm1}$的组合」「转动换不了$l$」也说过，可以回指，别当新结论再问。
     - 再往后：引 `finite-well#thm-finite-well-levels` 时两边的墙一样高、里外质量相同，一头是墙或两边不一样高时「至少一个」不成立（第 5 题）；`#thm-shallow-well` 分两半，${s\le\frac{\pi^2}2}$时恰有一个束缚态，${s\to0}$只管能量；`band-structure` 要讲有效质量为什么能并进一个数，那里不能引${R+T=1}$的定理（周期势）；`cross-sections`：散射态那一节只管一维。微扰、跃迁各节引 `oscillator-series#thm-oscillator-wavefunctions`（$n$从 0 起，最高次项为正）；`perturbation-theory` 可回指它第 8 题（3），`wkb-approximation` 可以给第 8 题（2）补理由。自旋、纠缠引 `measurement#def-measurement-rule`、`#def-collapse`（理想的测量、没有被吸收、${P(a)>0}$），只测两个粒子中的一个时本征值必有重复，用投影的写法；`measurement` 许诺了：更周到的「本来就有确定的值」在 `entanglement`，动量的概率密度在 `momentum-space`，哪两个量可以换着测在 `generalized-uncertainty`。「本征空间」只有锚点，再有一节当名词用时进表。`radiative-transitions`：自发跃迁有多快、哪些会发生，`hydrogen-energy-levels` 许诺在那里讲。
+  - **第九波审查、复核留的**（2026-12-23），给以后各批，条件照抄：
+    - `wkb-approximation`：引 `tunneling#thm-thick-barrier`，条件是方势垒、里外质量一样、${0<E<V_0}$，误差至多约$2e^{-2\kappa a}$，前面的系数只对方势垒成立。切薄片加指数的估计已讲，许诺在那里讲「势能变得够缓」的条件。三角形垒的指数在第 7 题（3）算过，可以回指；垒顶压低多少只写在读者看不到的参考解答里。「每撞一次墙约有$T$的机会漏出去」只当估计，要用它算寿命得在那里交代。第 4 题当结论用了「斜的垒顶量到的约是两边逸出功的平均」，沿途积$\kappa$可以补上。$\alpha$衰变没有提。
+    - `band-structure`：共振透射引 `tunneling#def-resonant-transmission`，只管单独一道方势垒或方阱、$E$比中间和两边都高。两道垒低于垒顶也能${T=1}$，那里只提了一句，没有证。
+    - `cross-sections`：冉绍尔效应在 `tunneling` 第 3 题用一维方阱比方过，写了要到三维散射才算得出来，要接上。引隧穿用 `#def-tunneling`，它要求垒两边各有势能低于$E$的地方。
+    - 微扰、斯塔克效应、跃迁：引 `hydrogen-wavefunctions#thm-hydrogen-radial-functions`，长度是$a_\mu$，点电荷，不计自旋和相对论；$\psi_{2,1,\pm1}$带$\mp$号，$R_{20}$在原点取正、节面外为负。节面定理（`#thm-nodal-surfaces`）只管乘$Y_l^m$实部、虚部的状态。讲斯塔克效应时：第 8 题提示说了沿两个坐标变号的次数加$|m|$等于$n-1$，只说不证。
+    - `fine-structure`：${\expval{\frac1r}=\frac1{n^2a_\mu}}$在 `hydrogen-wavefunctions` 第 6 题（2）证过，是难题，引时写明出处；$\expval{\frac1{r^2}}$、$\expval{\frac1{r^3}}$没有。`variational-method`：1s 的${\expval V=2E_1}$、${\expval K=-E_1}$在第 6 题（1）。
+    - `atoms`：别说「$l$小的离得近，所以能量低」。氢里同一个$n$，$l$小的平均更远；钠里 3s 近，是能量低的结果，平均距离约 0.2、0.3、0.55 nm，例 2 已写。
+    - `radiative-transitions`、`angular-momentum`：1s 和 2p、${m=\pm1}$等量叠加，云绕$z$轴转、方向相反、一圈约 0.4 飞秒，第 8 题（2）已写，别再问同一件事。自旋、超精细：21 厘米线在第 1 题当已知用过，没有讲磁矩。
 
 约定：
 

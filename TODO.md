@@ -32,11 +32,13 @@
 - 范围是你 2026-12-22 定的 35 节，起草时拆出 5 节，共 40 节，分九波，列在 plan.md「- 批次 30（」一项。两份决定稿当天批了：`docs/decisions/batch-30-quantum-mechanics.md`、`batch-30-statistical-physics.md`，开头「批准和补充」为准。
 - 这一批不写、留给以后的：量子力学角动量和自旋、微扰论、散射、多粒子那 27 节；热学 `quantum-statistics`、`fermi-gas`、`bose-einstein-condensation` 3 节（要等 `identical-particles`）。
 - 概率论会按名字引的定理、锚点，见 `docs/decisions/batch-29-probability.md` 第 4.5 节的表（拆节以后的归属以开头「批准和补充」为准）。
-- 前三波写完（`wavefunction`、`microstates`、`brownian-motion`；`schrodinger-equation`、`stirling-approximation`；`momentum-operator`、`statistical-entropy`），第四波 `negative-temperature`、`boltzmann-distribution`、`stationary-states`、`uncertainty-wave-packets`，第五波量子力学的 `infinite-well`、`free-particle`、热学的 `partition-function`、`maxwell-speed-distribution`、`grand-canonical` 也写完，第六波热学的 `paramagnetism`、`einstein-solid`、`fluctuations`、`ideal-gas-partition-function` 写完，第六波量子力学的 `bound-states`、`three-dimensional-box`、`hilbert-space`（第六波到此写完）、第七波（热学 `ising-model`、`density-of-states`，量子力学 `parity-and-nodes`、`delta-potential`、`oscillator-ladder`、`central-potentials`、`observables`）、第八波（量子力学 `finite-well`、`scattering-states`、`oscillator-series`、`hydrogen-energy-levels`、`measurement`，热学 `blackbody-radiation`）写完。哪一节的前置审完就接着发下一节，不等整波。
+- 前三波写完（`wavefunction`、`microstates`、`brownian-motion`；`schrodinger-equation`、`stirling-approximation`；`momentum-operator`、`statistical-entropy`），第四波 `negative-temperature`、`boltzmann-distribution`、`stationary-states`、`uncertainty-wave-packets`，第五波量子力学的 `infinite-well`、`free-particle`、热学的 `partition-function`、`maxwell-speed-distribution`、`grand-canonical` 也写完，第六波热学的 `paramagnetism`、`einstein-solid`、`fluctuations`、`ideal-gas-partition-function` 写完，第六波量子力学的 `bound-states`、`three-dimensional-box`、`hilbert-space`（第六波到此写完）、第七波（热学 `ising-model`、`density-of-states`，量子力学 `parity-and-nodes`、`delta-potential`、`oscillator-ladder`、`central-potentials`、`observables`）、第八波（量子力学 `finite-well`、`scattering-states`、`oscillator-series`、`hydrogen-energy-levels`、`measurement`，热学 `blackbody-radiation`）、第九波（量子力学 `tunneling`、`hydrogen-wavefunctions`，热学 `photon-gas`、`debye-model`）写完。40 节都写完、审完，剩下面的收尾。
 - 收尾时补标：「均方根距离」在 `random-walks`、`gamblers-ruin`；「布朗运动」在 `random-walks`、`kinetic-theory`；「斯特林公式」在 `microstates/lesson.md:170`；「德布罗意关系」在 `matter-waves/lesson.md:25`、`schrodinger-equation`；「期望值」在概率论 `expectation/lesson.md:142`、「动量算符」在分析力学 `charged-particle-lagrangian/lesson.md:138`、「对易子」在 `poisson-brackets` 第 7 题（这三处按规矩 C 判）；「频率条件」在 `bohr-model/lesson.md:94`。「交换作用」第二节用到了（`magnetization`、`paramagnetism`），进电磁学术语表，两节补标。「能级」「量子数」的简介换成量子力学决定稿第 4.4 节备好的（「能级」现在写「只能取一些分立的值」，和「$e^{ikx}$也是定态」不合）。
 - 收尾时改一句：`einstein-solid` 误区 1「原子仍在平衡位置附近晃动」，和 `oscillator-ladder` 误区 2（停不下来，可是并不在来回跑）字面顶着，改成「原子的位置仍旧散开，平均动能也不是 0」。
 - 收尾时考虑：`\dv[`、`\pdv[` 的写法显示成乱码，构建不报，要不要让内容检查拦下来。
-- 收尾时补标：「有效质量」（`infinite-well` 第 1 题、`bound-states` 例题和第 3 题、`density-of-states` 第 4 题、`hydrogen-energy-levels` 例 1）、「电离能」（`bohr-model`）、`einstein-solid:34` 的「零点能」；`uncertainty-wave-packets:243` 可以指到 `hydrogen-energy-levels#thm-hydrogen-lower-bound`；选择题正确项现在是 A9 B9 C8 D9 E12，和热学的一起调匀。
+- 收尾时改两处链接：`chemical-potential` 第 8 题第 3 级提示、`thermodynamic-potentials` 第 4 题题干，由 `blackbody-radiation` 改指 `photon-gas`（改后的全文在 `docs/reviews/batch-30-thermal-physics-photon-gas.md`）。补标：「黑体辐射」在 `blackbody-radiation:95`、「波数空间」在 `density-of-states:41`、`:80`（改后的话在 `debye-model` 的审查报告里）。
+- 收尾时补标：「有效质量」（`infinite-well` 第 1 题、`bound-states` 例题和第 3 题、`density-of-states` 第 4 题、`hydrogen-energy-levels` 例 1）、「电离能」（`bohr-model`）、`einstein-solid:34` 的「零点能」；`uncertainty-wave-packets:243` 可以指到 `hydrogen-energy-levels#thm-hydrogen-lower-bound`。
+- 选择题正确项的字母已经数过，两个领域都匀，不用调：量子力学 27 道 A13 B12 C13 D12 E12，热学 44 道 A20 B20 C21 D20 E20。
 
 ### 计算机（另一条线，见 `docs/cs-plan.md`）
 
@@ -202,8 +204,6 @@
 - `statistical-entropy`：接 `entropy#thm-fundamental-relation`，兑现已写的四道题指向统计熵的话；写这一节时做；记在 plan.md:2024（批次 25）
 - `partition-function`：F=U−TS，自然变量 (T,V)，「自由能」按亥姆霍兹自由能的别名标；U 由 F/T 对 T 的偏导得到，对上 `thermodynamic-potentials` 第 5 题；接多变量微积分两道题对配分函数的预告；写这一节时做；记在 plan.md:1719（批次 24），2024（批次 25）
 - `maxwell-speed-distribution`：接 `cylindrical-spherical` 第 8 题、`polar-double-integrals` 第 7 题对麦克斯韦速率分布的预告；写这一节时做；记在 plan.md:1719（批次 24）
-- `photon-gas`：兑现 F=−aVT⁴/3（`thermodynamic-potentials` 第 4 题、`chemical-potential` 第 8 题），写好以后把那两处的链接由 `blackbody-radiation` 改指它（接 `em-wave-energy` 第 8 题那一半，`blackbody-radiation` 已经做了）；写这一节时做；记在 plan.md:1719（批次 24），2024（批次 25）
-- `einstein-solid`、`debye-model`：兑现低温热容 C≈aT³（`third-law:36` 链了这两节）；写这两节时做；记在 plan.md:2024（批次 25）
 - `grand-canonical`：吉布斯因子另起 id；巨势别写 Ω；μ 按每个粒子算，开放系统链 `chemical-potential#def-open-system`；写这一节时做；记在 plan.md:1871、2024（批次 25）
 - `brownian-motion`：加前置 `heat-conduction-diffusion`（试算层级不变）；自己交代 b=6πηr（`viscosity` 删了斯托克斯定律的旁白），记号对齐 b、η，接 `heat-conduction-diffusion` 的 D 和 t≈L²/D；写这一节时做；记在 plan.md:1713、1744、1779（批次 24）
 - 「量子数」「德布罗意波长」现在按中学基础词：热学统计部分要用到时按课本核一次；记在 plan.md:2401（批次 26）
@@ -220,7 +220,6 @@
 - `aharonov-bohm`：接住 `gauge-potentials` 第 7 题，相位变换的正负号和 φ→φ−∂χ/∂t、A→A+∇χ 配套；写这一节时做；记在 plan.md:1025（批次 13）
 - `stationary-states`：接 `separation-of-variables:58`、`:105` 的时间因子和按特征函数展开，`infinite-well` 经它接上；写这一节时做；记在 plan.md:2296、2312、2399（批次 26）
 - `wavefunction`：概率诠释、电子一个个积成条纹、强度按合振幅平方算的理由；接 `matter-waves:53` 和误区 1「物质波描述的是什么」；写这一节时做；记在 plan.md:2218、2395、2399（批次 26）
-- `hydrogen-wavefunctions`：接 `matter-waves:71`「电子并不沿轨道走」和 `bohr-model` 指向它的题；写这一节时做；记在 plan.md:2399（批次 26）
 - `uncertainty-wave-packets`、`free-particle`：接 `hamilton-jacobi` 第 7 题留下的群速度；$k_0=0$ 的波包在自己的表里定义或当场说一句；半宽按 1/e 量、乘积 2，说一句和标准差的换算；写群速度时别说那两句有反例的话；写这两节时做；记在 plan.md:2288、2399（批次 26），2682、2846（批次 27）
 - `infinite-well`：接 `matter-waves` 第 6 题「能量和这里的一样」；写这一节时做；记在 plan.md:2399（批次 26）
 - `fine-structure`：起名精细结构常数，对上 `bohr-model:59` 的 1/137；写这一节时做；记在 plan.md:2297、2399（批次 26）

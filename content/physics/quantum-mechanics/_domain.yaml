@@ -731,3 +731,39 @@ glossary:
       理想的测量得到读数$a$、系统又没有被吸收时，状态突然变成原状态在$a$的本征空间上的投影，再归一化。
     definedIn: physics.quantum-mechanics.measurement
     anchor: def-collapse
+  - id: physics.quantum-mechanics.quantum-tunneling
+    zh: |
+      隧穿效应
+    en: |
+      quantum tunneling
+    brief: |
+      能量$E$低于势垒的顶、两边又各有势能低于$E$的地方时，粒子仍有机会从一边到另一边去的现象；经典的粒子做不到。
+    definedIn: physics.quantum-mechanics.tunneling
+    anchor: def-tunneling
+  - id: physics.quantum-mechanics.radial-probability-density
+    zh: |
+      径向概率密度
+    en: |
+      radial probability density
+    brief: |
+      粒子到中心的距离$r$的概率密度，等于$r^2$乘$|\psi|^2$对所有方向的积分；定态是$\frac urY_l^m$时就是$|u|^2$。
+    definedIn: physics.quantum-mechanics.hydrogen-wavefunctions
+    anchor: def-radial-probability-density
+  - id: physics.quantum-mechanics.electron-cloud
+    zh: |
+      电子云
+    en: |
+      electron cloud
+    brief: |
+      电子的概率密度$|\psi|^2$在空间里的分布，也指用点的疏密或颜色的浓淡把它画出来的图。
+    definedIn: physics.quantum-mechanics.hydrogen-wavefunctions
+    anchor: def-electron-cloud
+  - id: physics.quantum-mechanics.atomic-orbital
+    zh: |
+      原子轨道
+    en: |
+      atomic orbital
+    brief: |
+      把原子里的一个电子看作在一个中心势里运动时，它的三维定态的波函数$\psi(\vb r)$。
+    definedIn: physics.quantum-mechanics.hydrogen-wavefunctions
+    anchor: def-atomic-orbital
