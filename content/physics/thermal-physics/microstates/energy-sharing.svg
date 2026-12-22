@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 326" width="640" height="326" font-size="14" fill="currentColor">
+  <!-- 两块晶体各 3 个振子，一共 6 份能量。每个圆点是一个微观态，按 A 分到的份数 0 到 6 排成七列，每行 5 个，各列依次是 28、63、90、100、90、63、28 个，合计 462 个。圆点用圆头虚线画：线长 10(m-1)+0.5，每隔 10 一个点，共 m 个。 -->
+  <text x="320" y="22" text-anchor="middle">一个圆点是一个微观态，一共 462 个，出现的机会都相等</text>
+
+  <g fill="none" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 10">
+    <path d="M48 262v-50.5M58 262v-50.5M68 262v-50.5M78 262v-40.5M88 262v-40.5" style="stroke: currentColor" stroke-opacity="0.55" />
+    <path d="M132 262v-120.5M142 262v-120.5M152 262v-120.5M162 262v-110.5M172 262v-110.5" style="stroke: currentColor" stroke-opacity="0.55" />
+    <path d="M216 262v-170.5M226 262v-170.5M236 262v-170.5M246 262v-170.5M256 262v-170.5" style="stroke: var(--accent, #2563eb)" />
+    <path d="M300 262v-190.5M310 262v-190.5M320 262v-190.5M330 262v-190.5M340 262v-190.5" style="stroke: var(--accent, #2563eb)" />
+    <path d="M384 262v-170.5M394 262v-170.5M404 262v-170.5M414 262v-170.5M424 262v-170.5" style="stroke: var(--accent, #2563eb)" />
+    <path d="M468 262v-120.5M478 262v-120.5M488 262v-120.5M498 262v-110.5M508 262v-110.5" style="stroke: currentColor" stroke-opacity="0.55" />
+    <path d="M552 262v-50.5M562 262v-50.5M572 262v-50.5M582 262v-40.5M592 262v-40.5" style="stroke: currentColor" stroke-opacity="0.55" />
+  </g>
+
+  <text x="68" y="197" text-anchor="middle">28 个</text>
+  <text x="152" y="127" text-anchor="middle">63 个</text>
+  <text x="236" y="77" text-anchor="middle">90 个</text>
+  <text x="320" y="57" text-anchor="middle">100 个</text>
+  <text x="404" y="77" text-anchor="middle">90 个</text>
+  <text x="488" y="127" text-anchor="middle">63 个</text>
+  <text x="572" y="197" text-anchor="middle">28 个</text>
+
+  <line x1="30" y1="272" x2="610" y2="272" style="stroke: currentColor" stroke-opacity="0.6" stroke-width="1.2" />
+  <text x="68" y="291" text-anchor="middle">0</text>
+  <text x="152" y="291" text-anchor="middle">1</text>
+  <text x="236" y="291" text-anchor="middle">2</text>
+  <text x="320" y="291" text-anchor="middle">3</text>
+  <text x="404" y="291" text-anchor="middle">4</text>
+  <text x="488" y="291" text-anchor="middle">5</text>
+  <text x="572" y="291" text-anchor="middle">6</text>
+  <text x="320" y="315" text-anchor="middle">晶体 A 分到几份能量</text>
+</svg>

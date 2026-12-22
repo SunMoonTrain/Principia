@@ -869,3 +869,12 @@ glossary:
       往后怎样只看现在在哪个位置时，给每个位置设未知数（概率或平均步数），按第一步走到哪里列方程，连同停下处的值一起解。
     definedIn: math.probability.gamblers-ruin
     anchor: def-first-step-analysis
+  - id: math.probability.rms-distance
+    zh: |
+      均方根距离
+    en: |
+      root-mean-square distance
+    brief: |
+      离起点的距离是随机变量时，它的平方的期望再开平方。对称的一维简单随机游走走$n$步，它是$\sqrt n$。
+    definedIn: math.probability.random-walks
+    anchor: def-rms-distance

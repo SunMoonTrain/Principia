@@ -943,3 +943,84 @@ glossary:
       泡里气体的体积保持不变、由压强定读数的温度计；读数和压强成正比，规定水的三相点的读数为$273.16$开尔文。
     definedIn: physics.thermal-physics.temperature
     anchor: def-gas-thermometer
+  - id: physics.thermal-physics.microstate
+    zh: |
+      微观态
+    en: |
+      microstate
+    brief: |
+      把系统的每个组成部分各处在什么状态都说清楚，这样的一种情形，例如一串小磁针里每一个朝上还是朝下。
+    definedIn: physics.thermal-physics.microstates
+    anchor: def-microstate
+  - id: physics.thermal-physics.macrostate
+    zh: |
+      宏观态
+    en: |
+      macrostate
+    brief: |
+      选定要看的几个宏观量以后，由它们的一组取值说出的状态；选的量不同，分出的宏观态也不同。每个微观态恰好属于一个宏观态。
+    definedIn: physics.thermal-physics.microstates
+    anchor: def-macrostate
+  - id: physics.thermal-physics.multiplicity
+    zh: |
+      多重性
+    en: |
+      multiplicity
+    brief: |
+      一个宏观态包含的微观态的个数，记作$\Omega$，也叫微观态数。
+    definedIn: physics.thermal-physics.microstates
+    anchor: def-multiplicity
+  - id: physics.thermal-physics.equal-probability-postulate
+    zh: |
+      等概率假设
+    en: |
+      fundamental postulate of statistical mechanics
+    brief: |
+      和外界隔开、总能量给定的系统，等久了到平衡态以后，它能到达的每个微观态出现的机会相等。它是假设，不是定理。
+    definedIn: physics.thermal-physics.microstates
+    anchor: def-equal-probability
+  - id: physics.thermal-physics.two-level-system
+    zh: |
+      两能级系统
+    en: |
+      two-level system
+    brief: |
+      由$N$个一样的部分组成、每个部分只有两种状态可处、各部分之间牵连的能量不计的系统，一共有$2^N$个微观态。
+    definedIn: physics.thermal-physics.microstates
+    anchor: def-two-level-system
+  - id: physics.thermal-physics.einstein-solid
+    zh: |
+      爱因斯坦固体
+    en: |
+      Einstein solid
+    brief: |
+      把固体当作许多一样的振子的模型：一个原子算三个振子，每个振子的能量从最低算起是$\varepsilon$的非负整数倍，振子间牵连的能量不计。
+    definedIn: physics.thermal-physics.microstates
+    anchor: def-einstein-solid
+  - id: physics.thermal-physics.brownian-motion
+    zh: |
+      布朗运动
+    en: |
+      Brownian motion
+    brief: |
+      悬浮在液体或气体里的微小颗粒，被周围的分子不停地撞击而做的无规则运动。看见在动的是颗粒，不是分子。
+    definedIn: physics.thermal-physics.brownian-motion
+    anchor: def-brownian-motion
+  - id: physics.thermal-physics.mean-square-displacement
+    zh: |
+      均方位移
+    en: |
+      mean square displacement
+    brief: |
+      许多同样的颗粒在同一段时间里的位移，先平方再求平均。没有哪个方向特殊时，空间里的是一个方向上的 3 倍。
+    definedIn: physics.thermal-physics.brownian-motion
+    anchor: def-mean-square-displacement
+  - id: physics.thermal-physics.einstein-relation
+    zh: |
+      爱因斯坦关系
+    en: |
+      Einstein relation
+    brief: |
+      颗粒悬浮在温度为$T$的流体里，处在平衡态，受系数为$b$的线性阻力时，扩散系数${D=\frac{\kB T}b}$。
+    definedIn: physics.thermal-physics.brownian-motion
+    anchor: thm-einstein-relation

@@ -3097,6 +3097,11 @@ math.analysis.completeness:
   - 新建五节（撤不回），这一批变成 40 节，全站 718 节：量子力学 `bound-states`「束缚态的一般性质」、`parity-and-nodes`「宇称与节点」、`scattering-states`「散射态：反射与透射」，热学 `negative-temperature`「负温度」、`photon-gas`「光子气体与斯特藩-玻尔兹曼定律」。都是起草时按实测的篇幅估出来装不下、先拆再写的。另改标题 1 节、goal 2 节、前置 24 节；已写的小节只有光学 `lasers` 的层级 36→37。
   - 篇幅：这一批 75 分钟以内写足就留着、不再问你；再长或者新概念有三个以上才问。起先定的是 68 分钟，第一波写出来是 74、68、70 分钟（起草时估 46、52、58），你 2026-12-22 放宽到 75。60 分钟这条线没有改。
   - 分九波：1 `wavefunction`、`microstates`、`brownian-motion`；2 `schrodinger-equation`、`stirling-approximation`；3 `momentum-operator`、`statistical-entropy`；4 `stationary-states`、`uncertainty-wave-packets`、`negative-temperature`、`boltzmann-distribution`；5 `infinite-well`、`free-particle`、`partition-function`、`maxwell-speed-distribution`、`grand-canonical`；6 `bound-states`、`three-dimensional-box`、`hilbert-space`、`einstein-solid`、`fluctuations`、`ideal-gas-partition-function`、`paramagnetism`；7 `parity-and-nodes`、`delta-potential`、`oscillator-ladder`、`central-potentials`、`observables`、`ising-model`、`density-of-states`；8 `finite-well`、`scattering-states`、`oscillator-series`、`hydrogen-energy-levels`、`measurement`、`blackbody-radiation`；9 `tunneling`、`hydrogen-wavefunctions`、`photon-gas`、`debye-model`。
+  - 第一波三节 2026-12-22 写完、审完、并回：`wavefunction` 74 分钟（重要 6、小问题 11），`microstates` 68 分钟（重要 2、小问题 9），`brownian-motion` 70 分钟（重要 1、小问题 13），都改了，各由新开的会话复核通过。标准答案没有错的。报告 `docs/reviews/batch-30-<领域>-<小节>.md`。
+    - `wavefunction` 把三条假设（状态由波函数描述；分不清的几条路的波相加；玻恩规则）和由它们推出来的分开列。锚点：一般的线性组合引 `#def-superposition`，双缝那种情形引 `#def-two-paths`；「叠加」「相对相位」进了术语表，第三项统一叫「干涉项」。叠加只说有限多个，`stationary-states`、`infinite-well` 用到无穷多项时要另说收敛。
+    - `microstates` 第 6 题：合起来的多重性不一定先增后减，最大值可以落在两头，分三种情形写。`boltzmann-distribution` 第 6 题草案引的「第 3 题」已经换了，写到时重新对。
+    - `brownian-motion`：略去开头一段的误差只是朗之万模型自己的；真实的水有惯性，1 秒时小万分之几，正文写明、不证。第 8 题换成氧的扩散（原稿和 `random-walks` 第 3 题撞）。
+    - 收尾要补标：「均方根距离」在 `random-walks`、`gamblers-ruin`；「布朗运动」在 `random-walks`、`kinetic-theory`。
 
 **分工**：一共三个 agent：写代码、写内容、审内容。开发台阶 8、9 由写内容 agent 和审内容 agent 执行。写内容和审内容必须是两个独立会话。
 

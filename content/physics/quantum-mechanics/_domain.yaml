@@ -261,3 +261,57 @@ glossary:
       动量为$p$的实物粒子的物质波的波长$\lambda=\frac hp$；经几十伏电势差加速的电子，波长约为$0.1\,\mathrm{nm}$的量级。
     definedIn: physics.quantum-mechanics.matter-waves
     anchor: def-de-broglie
+  - id: physics.quantum-mechanics.wave-function
+    zh: |
+      波函数
+    en: |
+      wave function
+    brief: |
+      描述粒子状态的、取复数值的函数，一维时写$\psi(x,t)$；归一化以后，$|\psi|^2$是测量位置时的概率密度。
+    definedIn: physics.quantum-mechanics.wavefunction
+    anchor: def-wave-function
+  - id: physics.quantum-mechanics.born-rule
+    zh: |
+      玻恩规则
+    en: |
+      Born rule
+    brief: |
+      测量位置，粒子落在${a\le x\le b}$里的概率是${\int_a^b|\psi|^2\,\dd x}$，$\psi$是归一化的波函数；它是基本假设。
+    definedIn: physics.quantum-mechanics.wavefunction
+    anchor: def-born-rule
+  - id: physics.quantum-mechanics.normalization
+    zh: |
+      归一化
+    en: |
+      normalization
+    brief: |
+      给波函数乘上适当的常数，使在各处找到粒子的总概率是 1；一维时就是${\int_{-\infty}^{+\infty}|\psi|^2\,\dd x=1}$。
+    definedIn: physics.quantum-mechanics.wavefunction
+    anchor: def-normalization
+  - id: physics.quantum-mechanics.square-integrable
+    zh: |
+      平方可积
+    en: |
+      square-integrable
+    brief: |
+      函数的模的平方在整个空间上的积分收敛；不恒为 0 的波函数要平方可积，才能归一化。
+    definedIn: physics.quantum-mechanics.wavefunction
+    anchor: def-square-integrable
+  - id: physics.quantum-mechanics.superposition
+    zh: |
+      叠加
+    en: |
+      superposition
+    brief: |
+      把有限多个波函数各乘一个复常数再相加；结果不恒为 0 时，归一化以后也是粒子可以处在的状态。
+    definedIn: physics.quantum-mechanics.wavefunction
+    anchor: def-superposition
+  - id: physics.quantum-mechanics.relative-phase
+    zh: |
+      相对相位
+    en: |
+      relative phase
+    brief: |
+      叠加的两项在同一处的辐角之差，两项在那里都不为零时才有；概率密度里的干涉项随它变。
+    definedIn: physics.quantum-mechanics.wavefunction
+    anchor: def-relative-phase
