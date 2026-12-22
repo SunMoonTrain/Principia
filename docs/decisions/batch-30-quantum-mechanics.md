@@ -28,6 +28,10 @@
   - `free-particle` 第 6 题：$\dv{}t\expval{x^2}$在 `momentum-operator` 第 6 题（3）证过，从那里接着做。`bound-states`：$\expval K>0$引 `#thm-real-wave-momentum`（3）（$\psi'$连续），$\delta$势有尖角，引 `#def-kinetic-with-corners`。
   - `measurement` 要讲「测过以后状态变成什么样」（`momentum-operator` 第 7 题许诺的）。
   - `free-particle` 要讲清「开头在一段以外都是 0 的$\psi$，为什么会铺到远处」，第 3.7 节的「为什么散开」可以接上（`momentum-operator` 平均速度定理后面有链接指过去）。
+  - **「定态」的定义**（`stationary-states`，2026-12-22）：满足$\hat H\psi=E\psi$、$E$是实数，而且$\psi$能归一化、或在整条直线上有界。$V=0$的$e^{\kappa x}$、谐振势里$E=0.49\hbar\omega$在远处飞涨的解都不算；`free-particle`、`scattering-states`、`oscillator-series` 用词和它对上。「有界的解$E$自动是实数」不成立（复核独立算过反例），别写。唯一性、两条定理都只证了$V$至多有有限跳跃、有墙的一维情形。
+  - 「展开系数」进了术语表（`#def-expansion-coefficient`，我定的），$\lvert c_n\rvert^2$是概率仍留给 `measurement`。「能级」的简介收尾时换成第 4.4 节备好的那一句。
+  - `infinite-well`：无穷多项时，求和式和$\sum\lvert c_n\rvert^2E_n$都要另说收敛，`#thm-general-solution` 只管有限项。基态的$\sigma_x\sigma_p\approx0.568\hbar$，三角形是$0.548\hbar$：三角形动能更高，乘积却更小，别写成「基态的乘积最小」。
+  - `free-particle`：用$\lvert\tilde\psi\rvert^2$的三条结论只对够好的$\psi$证过；$\sigma$是$\lvert\psi\rvert^2$的标准差，${w=2\sigma_0}$，`schrodinger-equation` 第 2 题的${d=\sqrt2\,\sigma_0}$。`delta-potential`：$\psi'$的跳跃是实数乘$\psi$，自己补一句，`stationary-states` 的定理管不到它。`hydrogen-energy-levels`：引 `#thm-stationary` 要说一句三维照样；例 1 估出$-13.6\,\mathrm{eV}$是系数取得巧。
 
 约定：
 

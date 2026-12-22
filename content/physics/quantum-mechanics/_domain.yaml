@@ -168,8 +168,8 @@ glossary:
     en: |
       stationary state
     brief: |
-      原子能量确定、不辐射的状态；玻尔模型里，电子这时在某个特定的圆轨道上绕核运动。
-    definedIn: physics.quantum-mechanics.bohr-model
+      能量确定的状态，概率密度和各物理量的期望值都不随时间变；玻尔最早提出时，指电子在特定的圆轨道上运动而不辐射。
+    definedIn: physics.quantum-mechanics.stationary-states
     anchor: def-stationary-state
   - id: physics.quantum-mechanics.bohr-quantization-condition
     zh: |
@@ -378,3 +378,39 @@ glossary:
       能量为$E$、动量为$p$的实物粒子，伴随的波频率是$\nu=\frac Eh$，波长是$\lambda=\frac hp$；写成$E=\hbar\omega$、$p=\hbar k$是一回事。
     definedIn: physics.quantum-mechanics.matter-waves
     anchor: def-de-broglie
+  - id: physics.quantum-mechanics.hamiltonian-operator
+    zh: |
+      哈密顿算符
+    en: |
+      Hamiltonian operator
+    brief: |
+      总能量的算符，一维时是${\hat H=-\frac{\hbar^2}{2m}\dv{^2}{x^2}+V}$，$V$是势能；薛定谔方程可以写成${i\hbar\pdv\Psi t=\hat H\Psi}$。
+    definedIn: physics.quantum-mechanics.stationary-states
+    anchor: def-hamiltonian-operator
+  - id: physics.quantum-mechanics.time-independent-schrodinger-equation
+    zh: |
+      定态薛定谔方程
+    en: |
+      time-independent Schrödinger equation
+    brief: |
+      ${\hat H\psi=E\psi}$，$E$是常数，$\psi$不恒为零、只含位置；$E$是实数、$\psi$能归一化或在整条直线上有界时，$\psi e^{-iEt/\hbar}$就描述能量为$E$的定态。
+    definedIn: physics.quantum-mechanics.stationary-states
+    anchor: def-stationary-schrodinger
+  - id: physics.quantum-mechanics.frequency-condition
+    zh: |
+      频率条件
+    en: |
+      frequency condition
+    brief: |
+      原子在能量为$E_1$、$E_2$的两个定态之间跃迁时，放出或吸收的光子的频率满足${h\nu=E_2-E_1}$，这里${E_2>E_1}$。
+    definedIn: physics.quantum-mechanics.bohr-model
+    anchor: def-transition
+  - id: physics.quantum-mechanics.expansion-coefficient
+    zh: |
+      展开系数
+    en: |
+      expansion coefficient
+    brief: |
+      把波函数$\psi$写成归一化、两两正交的$\psi_n$之和时，$\psi_n$前面的复常数${c_n=\int\psi_n^*\psi\,\dd x}$；$\psi_n$常取各个定态的波函数。
+    definedIn: physics.quantum-mechanics.stationary-states
+    anchor: def-expansion-coefficient

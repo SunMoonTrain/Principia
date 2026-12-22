@@ -23,6 +23,12 @@
   - `boltzmann-distribution` 审查（2026-12-22）查出第 3.6 节的错：「等可能的小格」和热库的情形矛盾，要说「一格算一个微观态，格子均匀」；配分函数读作「够得着的微观态有多少」还缺一个条件，高处的微观态不能多得惊人（它第 4 题的蛋白质、`partition-function` 第 5 题的拉链都是反例）。第 3.0 节的情境单子漏了两处：二氧化碳弯曲振动（`equipartition` 例 1）、太阳的巴耳末线（`bohr-model` 第 8 题）。
   - `partition-function`：简并度带下标$g_j$，不带下标的$g$是重力加速度（第 3.7 节第 5 步写的$g$要改）；「够得着的微观态」带上条件引，拉链模型回指 `boltzmann-distribution` 第 4 题一句，别重讲。`density-of-states` 的$g(\varepsilon)$带括号，第一次用时说一句和$g_j$不是一回事。
   - `maxwell-speed-distribution` 引 `boltzmann-distribution#thm-boltzmann-density`（液体里要把整块液体当系统，势能才只和位置有关）。`grand-canonical` 的近似和误差指到 `#thm-boltzmann-distribution` 的证明。`ideal-gas-partition-function` 讲萨哈时可以兑现它第 7 题的$2\times10^7$（$10^4\,\mathrm K$、电子数密度$10^{20}\,\mathrm{m^{-3}}$）。
+  - 第 3.8 节第 4 步的错：「六分之一」的粗估不在 `kinetic-theory`，在 `viscosity`、`heat-conduction-diffusion`。第 3.9 节草案的两处毛病：第 2 题 B 有两种读法，第 6 题题干露出第 3 题的 81（审查时已换）。
+  - `einstein-solid`：零点能引 `partition-function#thm-energy-shift`，$3N$个振子引 `#thm-independent-product`。偏振、纵横波是振子个数乘 2、乘 3，不是 `#thm-degeneracy-factor`（`density-of-states`、`photon-gas`、`debye-model` 同）。
+  - `fluctuations`：说清「大系统的能量通常在平均值附近」，带上例外（拉链在$T_{\mathrm c}$时能量从头到尾机会相等），$\frac1{\sqrt N}$要热容和$N$成正比；密度起伏的后果 `grand-canonical` 第 5 题（4）指着它，但 `grand-canonical` 不在它的链上，只能链接。
+  - `ideal-gas-partition-function`：`partition-function#thm-gibbs-entropy-agrees` 的常数可以和$N$有关，要接住；讲$N!$时说清重复计数整个落在平动那一份里，兑现「分子内部运动可以逐个分子相乘」；${Z_N=\frac{Z_1^N}{N!}}$的来历 `grand-canonical` 第 5 题指着它；怎样判断经典力学适不适用（$\frac NV\lambda_{\mathrm{th}}^3\ll1$）`maxwell-speed-distribution` 指着它，拿金属里的电子算一次。
+  - `paramagnetism`：两能级热容的峰 `partition-function` 没有说，留给这一节；磁场代替体积时，`#thm-gibbs-entropy-agrees` 只管体积变化的功，要自己说一句。`photon-gas`：引 `maxwell-speed-distribution#thm-effusion` 得$\frac14uc$。
+  - 又用掉的情境：正丁烷、二氯乙烷、铜的空位、DNA 拉链、铁 57、氢分子的正仲氢；铀浓缩、银的蒸气压、大气逃逸、太阳中心、出汗；一氧化碳中毒、高压氧、肌红蛋白、抽烟的人、多孔粉末的表面积。「粒子库」进了术语表（`grand-canonical#def-particle-reservoir`，我定的）。
 
 约定：
 
