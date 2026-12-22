@@ -263,6 +263,12 @@
     let overlap = 0;
     let onLine = 0;
 
+    // 没写颜色的文字是纯黑，暗色主题下看不清。亮色主题下也报：页面的正文颜色不是纯黑，不会误报
+    const black = units.filter((u) => getComputedStyle(u.el).fill === 'rgb(0, 0, 0)');
+    if (black.length && getComputedStyle(svg).color !== 'rgb(0, 0, 0)') {
+      add('svg-text-color', 'error', svg, `${name}：${black.length} 处文字没写颜色（是纯黑，暗色主题下看不清），在 <svg> 上加 fill="currentColor"：「${black[0].label}」等`, textRect(black[0], 12));
+    }
+
     for (const u of units) {
       const g = u.g;
       const over = Math.max(canvas.left - g.left, g.right - canvas.right, canvas.top - g.top, g.bottom - canvas.bottom);

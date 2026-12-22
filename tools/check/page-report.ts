@@ -104,6 +104,7 @@ export const KIND_LABELS: Record<string, string> = {
   'svg-text-out': 'SVG 文字出界',
   'svg-text-overlap': 'SVG 文字重叠',
   'svg-text-line': 'SVG 文字压线',
+  'svg-text-color': 'SVG 文字没写颜色',
   console: '控制台报错',
   network: '资源加载失败',
   expand: '没展开完',

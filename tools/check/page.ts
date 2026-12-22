@@ -301,8 +301,14 @@ async function check(o: PageCheckOptions, log: (s: string) => void): Promise<Pag
       fs.writeFileSync(file, Buffer.from(r.data, 'base64'));
       shots.push(file);
     };
-    const full = path.join(dir, `${o.lesson}-${o.width}-${o.theme}.png`);
-    await shoot(full, { x: 0, y: 0, width: probed.page.viewportWidth, height: Math.min(probed.page.height, 60000) });
+    // 一张截图太高时（约 16384 像素以上），浏览器从那里起重画页首，所以整页分成几张
+    const pageHeight = Math.min(probed.page.height, 120000);
+    const pieces = Math.max(1, Math.ceil(pageHeight / 12000));
+    for (let i = 0; i < pieces; i++) {
+      const y = i * 12000;
+      const file = path.join(dir, `${o.lesson}-${o.width}-${o.theme}${pieces > 1 ? `-第${i + 1}张` : ''}.png`);
+      await shoot(file, { x: 0, y, width: probed.page.viewportWidth, height: Math.min(12000, pageHeight - y) });
+    }
     let n = 0;
     for (const issue of all) {
       if (!issue.rect || n >= 60) continue;
