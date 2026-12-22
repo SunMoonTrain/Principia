@@ -35,6 +35,8 @@ macros:
     \nabla^2
   \kB: |
     k_{\mathrm{B}}
+  \C: |
+    \mathbb{C}
 glossary:
   - id: physics.quantum-mechanics.photon
     zh: |

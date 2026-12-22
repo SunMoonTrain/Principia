@@ -1240,3 +1240,48 @@ glossary:
       同温同压的两瓶理想气体合并，不同种多出混合熵，再像也一样；同种不增加。给粒子编号，又认定每瓶是哪几号，却得不出后一半。
     definedIn: physics.thermal-physics.ideal-gas-partition-function
     anchor: def-gibbs-paradox
+  - id: physics.thermal-physics.ising-model
+    zh: |
+      伊辛模型
+    en: |
+      Ising model
+    brief: |
+      每个格点上有一个自旋，只取$+1$或$-1$。相邻的一对同向时能量是$-J$，反向时是$+J$，每对只算一次，${J>0}$。
+    definedIn: physics.thermal-physics.ising-model
+    anchor: def-ising-model
+  - id: physics.thermal-physics.mean-field-approximation
+    zh: |
+      平均场近似
+    en: |
+      mean-field approximation
+    brief: |
+      算一个部分时，把别的部分对它的影响换成平均值，丢掉彼此的关联。
+    definedIn: physics.thermal-physics.ising-model
+    anchor: def-mean-field
+  - id: physics.thermal-physics.spontaneous-magnetization
+    zh: |
+      自发磁化
+    en: |
+      spontaneous magnetization
+    brief: |
+      没有外磁场时，磁矩靠彼此的影响自己排齐，一片（如一个磁畴）里的磁矩再多，平均磁矩也能长时间不为零。
+    definedIn: physics.thermal-physics.ising-model
+    anchor: def-spontaneous-magnetization
+  - id: physics.thermal-physics.first-order-phase-transition
+    zh: |
+      一级相变
+    en: |
+      first-order phase transition
+    brief: |
+      越过时，熵、体积或磁化强度这样的量跳一下的相变，如冰熔化。熵跳了，就有潜热。
+    definedIn: physics.thermal-physics.ising-model
+    anchor: def-continuous-transition
+  - id: physics.thermal-physics.continuous-phase-transition
+    zh: |
+      连续相变
+    en: |
+      continuous phase transition
+    brief: |
+      越过时，熵、体积、磁化强度都连续地变，磁化强度随磁场变的快慢、热容这类量里却有的跳一下或趋于无穷大。没有潜热。
+    definedIn: physics.thermal-physics.ising-model
+    anchor: def-continuous-transition

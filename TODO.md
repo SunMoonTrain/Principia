@@ -32,7 +32,7 @@
 - 范围是你 2026-12-22 定的 35 节，起草时拆出 5 节，共 40 节，分九波，列在 plan.md「- 批次 30（」一项。两份决定稿当天批了：`docs/decisions/batch-30-quantum-mechanics.md`、`batch-30-statistical-physics.md`，开头「批准和补充」为准。
 - 这一批不写、留给以后的：量子力学角动量和自旋、微扰论、散射、多粒子那 27 节；热学 `quantum-statistics`、`fermi-gas`、`bose-einstein-condensation` 3 节（要等 `identical-particles`）。
 - 概率论会按名字引的定理、锚点，见 `docs/decisions/batch-29-probability.md` 第 4.5 节的表（拆节以后的归属以开头「批准和补充」为准）。
-- 前三波写完（`wavefunction`、`microstates`、`brownian-motion`；`schrodinger-equation`、`stirling-approximation`；`momentum-operator`、`statistical-entropy`），第四波 `negative-temperature`、`boltzmann-distribution`、`stationary-states`、`uncertainty-wave-packets`，第五波量子力学的 `infinite-well`、`free-particle`、热学的 `partition-function`、`maxwell-speed-distribution`、`grand-canonical` 也写完，第六波热学的 `paramagnetism`、`einstein-solid`、`fluctuations`、`ideal-gas-partition-function` 写完。哪一节的前置审完就接着发下一节，不等整波。
+- 前三波写完（`wavefunction`、`microstates`、`brownian-motion`；`schrodinger-equation`、`stirling-approximation`；`momentum-operator`、`statistical-entropy`），第四波 `negative-temperature`、`boltzmann-distribution`、`stationary-states`、`uncertainty-wave-packets`，第五波量子力学的 `infinite-well`、`free-particle`、热学的 `partition-function`、`maxwell-speed-distribution`、`grand-canonical` 也写完，第六波热学的 `paramagnetism`、`einstein-solid`、`fluctuations`、`ideal-gas-partition-function` 写完，第七波热学的 `ising-model` 写完。哪一节的前置审完就接着发下一节，不等整波。
 - 收尾时补标：「均方根距离」在 `random-walks`、`gamblers-ruin`；「布朗运动」在 `random-walks`、`kinetic-theory`；「斯特林公式」在 `microstates/lesson.md:170`；「德布罗意关系」在 `matter-waves/lesson.md:25`、`schrodinger-equation`；「期望值」在概率论 `expectation/lesson.md:142`、「动量算符」在分析力学 `charged-particle-lagrangian/lesson.md:138`、「对易子」在 `poisson-brackets` 第 7 题（这三处按规矩 C 判）；「频率条件」在 `bohr-model/lesson.md:94`。「交换作用」第二节用到了（`magnetization`、`paramagnetism`），进电磁学术语表，两节补标。「能级」「量子数」的简介换成量子力学决定稿第 4.4 节备好的（「能级」现在写「只能取一些分立的值」，和「$e^{ikx}$也是定态」不合）。
 
 ### 计算机（另一条线，见 `docs/cs-plan.md`）
@@ -202,7 +202,6 @@
 - `maxwell-speed-distribution`：接 `cylindrical-spherical` 第 8 题、`polar-double-integrals` 第 7 题对麦克斯韦速率分布的预告；写这一节时做；记在 plan.md:1719（批次 24）
 - `blackbody-radiation`：兑现 F=−aVT⁴/3（`thermodynamic-potentials` 第 4 题等两道题），接 `em-wave-energy` 第 8 题链过来的那句；写这一节时做；记在 plan.md:1719（批次 24），2024（批次 25）
 - `einstein-solid`、`debye-model`：兑现低温热容 C≈aT³（`third-law:36` 链了这两节）；写这两节时做；记在 plan.md:2024（批次 25）
-- `ising-model`：一级相变、连续相变要用时进表；兑现 `phase-transitions:71` 和 `van-der-waals` 指向它的话，可用亚稳态、公切线、不稳定段；写这一节时做；记在 plan.md:1871、2024（批次 25）
 - `grand-canonical`：吉布斯因子另起 id；巨势别写 Ω；μ 按每个粒子算，开放系统链 `chemical-potential#def-open-system`；写这一节时做；记在 plan.md:1871、2024（批次 25）
 - `brownian-motion`：加前置 `heat-conduction-diffusion`（试算层级不变）；自己交代 b=6πηr（`viscosity` 删了斯托克斯定律的旁白），记号对齐 b、η，接 `heat-conduction-diffusion` 的 D 和 t≈L²/D；写这一节时做；记在 plan.md:1713、1744、1779（批次 24）
 - 「量子数」「德布罗意波长」现在按中学基础词：热学统计部分要用到时按课本核一次；记在 plan.md:2401（批次 26）
@@ -287,7 +286,6 @@
 - GLSL 清单怎么查：C11 细化时定（打算构建时用 `@shaderfrog/glsl-parser` 查语法，浏览器里用 `shader` 组件真编译）；记在 plan.md:320（代码清单），另见 `docs/cs-plan.md:270`
 - 不解微分方程的带时间演化组件（ComplexMap、Distribution 这类插值、抽样组件）的速度参数：属于数据格式，实现时先问用户；记在 plan.md:506（动画组件），3184（附录）
 - 整体法、隔离法的英文：写的是「暂写」whole-system method、isolation method（`content/physics/newtonian-mechanics/_domain.yaml:361`、`:424`），后文没再定；原话没说谁定、什么时候定；记在 plan.md:1273（批次 18）
-- 热学 `ising-model` 加不加前置 `free-energy-criteria`：写那一批时定；记在 plan.md:1871、2024（批次 25）
 - 定态 `stationary-state` 的 `definedIn` 要不要从 `bohr-model` 挪到 `stationary-states`（`content/physics/quantum-mechanics/_domain.yaml:165`）：写 `stationary-states` 时定；记在 plan.md:2297、2312、2399（批次 26）
 - 热学 `einstein-solid` 挂 `photons` 还是 `bohr-model`：只用 hν 就挂 `photons`，要用 ħω、量子化、能级就挂 `bohr-model`；写热学统计部分时定；记在 plan.md:2297（批次 26）
 - 积分里微分号前写不写 `\,` 各节不一（批次 26、27 都是），没统一；原话只说「没统一」，没说谁定、什么时候定；记在 plan.md:2797（批次 27）

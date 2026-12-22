@@ -33,6 +33,18 @@
   - `infinite-well` 给后面的（复核，2026-12-22）：`bound-states` 要自己证能量下界、不简并、$V$有有限跳跃时$\psi'$连续，衔接条件把无限高的墙除外（墙上$\psi'$可以跳）。`three-dimensional-box` 可直接用一维的$E_n$、$\psi_n$和展开；正弦的乘积能展开三维的形状，那里没有证。`hilbert-space` 引 `infinite-well#thm-well-expansion` 要带条件（连续、分段光滑、两端为 0），有跳跃时只有平方平均收敛；第 3 题的常数波函数正是有跳跃的，要引它后面的边界情况；无穷多项的和不一定严格满足薛定谔方程，$\sum\lvert c_n\rvert^2E_n$也可能发散。
   - `free-particle` 给后面的：`hilbert-space`、`observables` 用「这里照物理的办法用……」那句话时，自己说明管的是「函数空间的完备」「厄米和自伴」，那一节的清单里没有列这两件。`measurement` 可用第 5 题（3）：很久以后局部波数约是$\frac{mx}{\hbar t}$，让粒子自由飞很久、看它飞到哪里，就是测动量。`oscillator-ladder` 可回指第 7 题（3）的「谐振子里任何波包过一个周期都复原」，不必重问。
   - `free-particle` 复核留的（2026-12-22）：`scattering-states` 引 `#def-plane-wave-idealization` 时，理由可以接着写成式子，波包过去的比例是$\int T(k)|\tilde\psi|^2\,\dd k$，$T$在用到的那一段里几乎不变，就约是$T(k_0)$；两边速度不同时，用流的比值正好把速度算进去。`tunneling`：共振附近，波数的散布要远小于共振的宽度；$T$极小（如$10^{-17}$）时，波包里很弱的高能成分有可能盖过主要的成分，写明是能量足够单一的理想情形。情境「飞行时间法」用在它的第 3 题了。
+  - `bound-states` 审查留的（2026-12-22），引它的定理时条件照抄：
+    - 第 3.8 节第 5 步「墙处两个解都是 0，朗斯基行列式是 0」不够，还要$V$在墙边有界。反例：区间$(0,1)$两头是墙，$V=-\frac1{x^2}-\frac1{(1-x)^2}$（取$\frac{\hbar^2}{2m}=1$），任何$E$都有两个独立的束缚态。
+    - `parity-and-nodes`：宇称的证明引 `#thm-nondegenerate`（1）；中间有无限高的墙的偶势不满足条件，那里可以有既不偶也不奇的束缚态。`bound-states` 例 1 由正交说明第二个状态要变号，例 2 用了「基态是一个拱」当看图的结论，都指到这一节，要接上。
+    - `delta-potential`：`#thm-matching`、`#thm-nondegenerate`、`#thm-energy-above-minimum` 都管不到$\delta$势。不简并自己补：两个解的$\psi^\prime$的跳跃和各自的$\psi(0)$成同一个比例，朗斯基行列式过 0 不变。$E<0$才是束缚态可以引 `#thm-bound-below-far`，它只看远处。
+    - `oscillator-ladder`：两头$V\to+\infty$，引 `#thm-far-decay`、`#thm-nondegenerate`、`#thm-energy-above-minimum`（$V_{\min}=0$），条件都满足；对$\hat a_-\psi$再用一次时，先说它能归一化。
+    - `central-potentials`：径向方程在$r=0$处像一堵墙，可那里$V$可以趋于无穷大，不能从墙那一头证；从$r\to\infty$那一头引 `#thm-nondegenerate`，条件就满足。`#thm-energy-above-minimum` 只在有效势有下界时能用，$l=0$的库仑势没有。
+    - `finite-well`：引 `#thm-matching`（1）、`#thm-bound-below-far`，两段的有效质量要一样。`scattering-states`：$E$夹在两边中间也算散射态；收得住的那一头朗斯基行列式是 0，所以全反射时只有一个状态。`hydrogen-energy-levels`：库仑势远处不是常数，不能引 `#thm-bound-below-far`，$E<0$引 `#thm-far-decay`，$E\ge0$没有束缚态要另说。
+  - `three-dimensional-box` 审查留的（2026-12-22）：三维的定态不包括不能归一化的，比一维的定义窄；三维定态可以有绕圈的概率流，一维的结论不能直接搬。`central-potentials` 第 6 题讲为什么丢掉$\frac Cr$，要和 `#def-stationary-3d` 的条件对上。`hydrogen-energy-levels` 的「偶然简并」和势箱的不同，不是数字碰巧，换哪个$n$都有，别直接链 `#def-accidental-degeneracy`。氯化钠的晶格常数改用 0.564 nm。
+  - `hilbert-space` 审查留的（2026-12-22）：
+    - `measurement` 要补两条，第 3.19 节没有排：不成倍数的两个状态，原则上总有一种测量能显出差别（取「是不是$\ket\psi$」这个测量就行）；正交的状态一次就分得清。$\lvert\braket{e_n}\psi\rvert^2$的物理意义留在那一节讲。能量期望值无穷大的矢量也算状态，写期望值的公式要带条件。第 5 题讲了互相无偏的基，可以回指。
+    - `observables`：正交规范基只管有限个或排成一列的，动量的本征函数不在内；无穷和按长度收敛，算符不能由它搬进去，要另说；换基时分量用$U$、基矢用$U^*$，算符的矩阵怎样变（$UAU^{-1}$）那里没有讲。
+    - 量子力学的术语表加了宏`\C`（同线性代数），后面各节写复数集用它。
   - **「定态」的定义**（`stationary-states`，2026-12-22）：满足$\hat H\psi=E\psi$、$E$是实数，而且$\psi$能归一化、或在整条直线上有界。$V=0$的$e^{\kappa x}$、谐振势里$E=0.49\hbar\omega$在远处飞涨的解都不算；`free-particle`、`scattering-states`、`oscillator-series` 用词和它对上。「有界的解$E$自动是实数」不成立（复核独立算过反例），别写。唯一性、两条定理都只证了$V$至多有有限跳跃、有墙的一维情形。
   - 「展开系数」进了术语表（`#def-expansion-coefficient`，我定的），$\lvert c_n\rvert^2$是概率仍留给 `measurement`。「能级」的简介收尾时换成第 4.4 节备好的那一句。
   - `infinite-well`：无穷多项时，求和式和$\sum\lvert c_n\rvert^2E_n$都要另说收敛，`#thm-general-solution` 只管有限项。基态的$\sigma_x\sigma_p\approx0.568\hbar$，三角形是$0.548\hbar$：三角形动能更高，乘积却更小，别写成「基态的乘积最小」。
@@ -176,7 +188,8 @@
 | `uncertainty-wave-packets` | 氢原子为什么有这么大；液氦为什么不结冰 | 电子脉冲的动量散布、核里没有电子、单缝衍射、海森伯显微镜 |
 | `infinite-well` | 丁二烯和胡萝卜素的颜色；盒形光阱突然加长 | 金原子链、塔尔博特效应、胡萝卜素变红的极限、墙受的力 |
 | `free-particle` | 电子和 $\mathrm{C_{60}}$ 的展宽；放开的铯原子 | 电子枪、铷原子团、洛伦兹 1926 年的信、54 V 电子束有多长 |
-| `bound-states` | 氨分子的两个最低能级；中子在重力场里 | 原子链上的亮斑、苯环、手性分子、相距一米的两个质子 |
+| `bound-states` | 中子在重力场里；半导体纳米线 | 电子云的条纹、苯环、$J/\psi$、能量高于势能的束缚态 |
+| `parity-and-nodes` | 氨分子的两个最低能级 | 原子链上的亮斑、手性分子、相距一米的两个质子 |
 | `three-dimensional-box` | 晒黑的食盐（色心）；拉长的纳米晶体 | 金属小颗粒、$\mathrm{KBr}$ 的色心、加压变色、单轴压力下的谱线 |
 | `hilbert-space` | 双量子点里的一个电子；按定态展开 | 盒形光阱、图片压缩、矩阵力学和波动力学是一回事 |
 | `delta-potential` | 两个质子共用一个电子；$\mathrm{H^-}$ 离子 | 砷化铟单层、$\mathrm{H_2^+}$ 的激发态和平衡距离 |

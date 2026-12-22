@@ -10,6 +10,7 @@
 - **`ideal-gas-partition-function` 修订后 86 分钟（4471 字），用户 2026-12-22 定：留着不拆。** 多出来的主要是「为什么可以除以$N!$」的证明，原稿那一句推不出来，由 38 字补成 245 字。
 - 大纲已落盘（全站 718 节）。在第 2.3 节以外另加两条（第 9.2 节的建议）：`fluctuations` 加 `phase-transitions`（24→25），`debye-model` 加 `third-law`。`ideal-gas-partition-function` 不加 `third-law`，那句旁白照旁白写。量子力学那边改了前置，`density-of-states` 是第 30 层，`blackbody-radiation` 31，`photon-gas`、`debye-model` 32；分波不变。
 - 第 9.2 节「题目撞了，写稿时要换的」各条全部采纳：写那一节的会话照着换，换成什么自己定，在汇报里写明。「情境照严口径不足 4 道的」五节（`microstates`、`stirling-approximation`、`paramagnetism`、`ising-model`、`fluctuations`）要补够 4 道。
+- `ising-model` 复核留的（2026-12-22）：引「自发磁化」时，定义说的是「一片」，不是整块，短链、几条链并排都不算；说到铁的热容，尖峰是有限高的。它的讲解回指 `fluctuations` 的临界乳光，那一节不用改。
 - 第六波审查留给后面的（2026-12-22）：
   - `ising-model`：引 `paramagnetism#thm-two-level-partition`、`#thm-curie-law`，要换掉的条件是「互不影响」。那一节的$m$是平均自旋，`paramagnetism` 第 6 题的$m$是磁矩大小，第一次用时说一句。熵只由$x$决定这一条，有自发磁化时不能照搬。普通硫酸铜是反铁磁的，三个分量都起作用，不是$J>0$的伊辛链，要当例子得说清。`paramagnetism` 许诺了：铁不合居里定律，高温下是另一个样子（居里-外斯定律），要兑现。「团块越长越大」`fluctuations` 只当作已知，可以回指；涨落大的原因分清两种：冰水那样能量差得开，是因为自由能相等，居里点附近是因为热容、磁化率大。`fluctuations` 不在这一节的前置链上，只能链过去。
   - `blackbody-radiation`：引 `einstein-solid#thm-oscillator-mean-energy` 不用补条件，低频一头引 `#thm-oscillator-limits`，第二项$-\frac12h\nu$来自零点取在最低一级。腔里的频率没有上限，`einstein-solid` 第 7 题「振子个数有限，总有一份最小的」不能照搬。
