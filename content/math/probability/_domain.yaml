@@ -833,3 +833,39 @@ glossary:
       取定${0<p<1}$，$S_n$服从二项分布$B(n,p)$时，$\frac{S_n-np}{\sqrt{np(1-p)}}$的分布函数在每个$x$处趋于标准正态分布的$\Phi(x)$。
     definedIn: math.probability.central-limit-theorem
     anchor: thm-de-moivre-laplace
+  - id: math.probability.independent-identically-distributed
+    zh: |
+      独立同分布
+    en: |
+      independent and identically distributed
+    brief: |
+      几个或一列随机变量，分布函数都相同，并且其中任意有限个都相互独立。
+    definedIn: math.probability.central-limit-theorem
+    anchor: def-iid
+  - id: math.probability.random-walk
+    zh: |
+      随机游走
+    en: |
+      random walk
+    brief: |
+      每一步照同一规则随机走，和以前各步无关。一维简单的从整数出发，每步往右、往左走一格的概率是$p$、$1-p$（${0<p<1}$），${p=\frac12}$时叫对称的。
+    definedIn: math.probability.random-walks
+    anchor: def-random-walk
+  - id: math.probability.gamblers-ruin
+    zh: |
+      赌徒破产问题
+    en: |
+      gambler's ruin problem
+    brief: |
+      一维简单随机游走从$k$出发（${0<k<N}$），到 0 或$N$就停，问停在哪头、平均走几步。对称时停在$N$的概率是$\frac kN$，不对称时是另一个式子。
+    definedIn: math.probability.gamblers-ruin
+    anchor: thm-gamblers-ruin
+  - id: math.probability.first-step-analysis
+    zh: |
+      分第一步讨论
+    en: |
+      first-step analysis
+    brief: |
+      往后怎样只看现在在哪个位置时，给每个位置设未知数（概率或平均步数），按第一步走到哪里列方程，连同停下处的值一起解。
+    definedIn: math.probability.gamblers-ruin
+    anchor: def-first-step-analysis
