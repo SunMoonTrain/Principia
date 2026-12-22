@@ -1285,3 +1285,12 @@ glossary:
       越过时，熵、体积、磁化强度都连续地变，磁化强度随磁场变的快慢、热容这类量里却有的跳一下或趋于无穷大。没有潜热。
     definedIn: physics.thermal-physics.ising-model
     anchor: def-continuous-transition
+  - id: physics.thermal-physics.density-of-states
+    zh: |
+      态密度
+    en: |
+      density of states
+    brief: |
+      每单位能量（或波数、频率）里有多少个状态。能量在$\varepsilon$到${\varepsilon+\dd\varepsilon}$之间的约有$g(\varepsilon)\,\dd\varepsilon$个，这一段里要有很多个才能用。
+    definedIn: physics.thermal-physics.density-of-states
+    anchor: def-density-of-states

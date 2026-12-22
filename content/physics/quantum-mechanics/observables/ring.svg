@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 216" width="640" height="216" font-size="14" fill="currentColor">
+  <!-- 四个圆环，半径 54。环上每隔 30° 取一点，画出那里的 ψ_n：箭头长 22，方向角是 n 乘位置角（实轴朝右，逆时针为正）。
+       蓝箭头在 x = 0 处。里面的小圆点标出起点，细弧线指出 x 增加的方向（逆时针）。 -->
+  <!-- n = 0，圆心 (84, 84) -->
+  <circle cx="84" cy="84" r="54" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.35"/>
+  <path d="M119.8 57L135.8 57M100 37.2L116 37.2M73 30L89 30M46 37.2L62 37.2M26.2 57L42.2 57M19 84L35 84M26.2 111L42.2 111M46 130.8L62 130.8M73 138L89 138M100 130.8L116 130.8M119.8 111L135.8 111" fill="none" stroke="currentColor" stroke-width="2"/>
+  <path d="M141.8 57L134.8 60.5L134.8 53.5ZM122 37.2L115 40.7L115 33.7ZM95 30L88 33.5L88 26.5ZM68 37.2L61 40.7L61 33.7ZM48.2 57L41.2 60.5L41.2 53.5ZM41 84L34 87.5L34 80.5ZM48.2 111L41.2 114.5L41.2 107.5ZM68 130.8L61 134.3L61 127.3ZM95 138L88 141.5L88 134.5ZM122 130.8L115 134.3L115 127.3ZM141.8 111L134.8 114.5L134.8 107.5Z"/>
+  <path d="M127 84L143 84" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.5"/>
+  <path d="M149 84L142 87.5L142 80.5Z" fill="var(--accent, #2563eb)"/>
+  <circle cx="117" cy="84" r="3"/>
+  <path d="M117 84A33 33 0 0 0 95.3 53" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.7"/>
+  <path d="M87.8 50.3L96.3 50.2L94.3 55.8Z" fill-opacity="0.8"/>
+  <text x="80" y="93" text-anchor="middle" font-style="italic">x</text>
+  <text x="84" y="178" text-anchor="middle"><tspan font-style="italic">n</tspan> = 0</text>
+  <text x="84" y="202" text-anchor="middle"><tspan font-style="italic">p</tspan> = 0</text>
+  <!-- n = 1，圆心 (241, 84) -->
+  <circle cx="241" cy="84" r="54" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.35"/>
+  <path d="M278.2 62.5L292.1 54.5M262.5 46.8L270.5 32.9M241 41L241 25M219.5 46.8L211.5 32.9M203.8 62.5L189.9 54.5M198 84L182 84M203.8 105.5L189.9 113.5M219.5 121.2L211.5 135.1M241 127L241 143M262.5 121.2L270.5 135.1M278.2 105.5L292.1 113.5" fill="none" stroke="currentColor" stroke-width="2"/>
+  <path d="M297.3 51.5L293 58L289.5 52ZM273.5 27.7L273 35.5L267 32ZM241 19L244.5 26L237.5 26ZM208.5 27.7L215 32L209 35.5ZM184.7 51.5L192.5 52L189 58ZM176 84L183 80.5L183 87.5ZM184.7 116.5L189 110L192.5 116ZM208.5 140.3L209 132.5L215 136ZM241 149L237.5 142L244.5 142ZM273.5 140.3L267 136L273 132.5ZM297.3 116.5L289.5 116L293 110Z"/>
+  <path d="M284 84L300 84" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.5"/>
+  <path d="M306 84L299 87.5L299 80.5Z" fill="var(--accent, #2563eb)"/>
+  <circle cx="274" cy="84" r="3"/>
+  <path d="M274 84A33 33 0 0 0 252.3 53" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.7"/>
+  <path d="M244.8 50.3L253.3 50.2L251.3 55.8Z" fill-opacity="0.8"/>
+  <text x="237" y="93" text-anchor="middle" font-style="italic">x</text>
+  <text x="241" y="178" text-anchor="middle"><tspan font-style="italic">n</tspan> = 1</text>
+  <text x="241" y="202" text-anchor="middle"><tspan font-style="italic">p</tspan> = <tspan font-style="italic">h</tspan>/<tspan font-style="italic">C</tspan></text>
+  <!-- n = -1，圆心 (399, 84) -->
+  <circle cx="399" cy="84" r="54" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.35"/>
+  <path d="M436.2 51.5L450.1 59.5M420.5 27.7L428.5 41.6M399 19L399 35M377.5 27.7L369.5 41.6M361.8 51.5L347.9 59.5M356 84L340 84M361.8 116.5L347.9 108.5M377.5 140.3L369.5 126.4M399 149L399 133M420.5 140.3L428.5 126.4M436.2 116.5L450.1 108.5" fill="none" stroke="currentColor" stroke-width="2"/>
+  <path d="M455.3 62.5L447.5 62L451 56ZM431.5 46.8L425 42.4L431 38.9ZM399 41L395.5 34L402.5 34ZM366.5 46.8L367 38.9L373 42.4ZM342.7 62.5L347 56L350.5 62ZM334 84L341 80.5L341 87.5ZM342.7 105.5L350.5 106L347 112ZM366.5 121.2L373 125.6L367 129.1ZM399 127L402.5 134L395.5 134ZM431.5 121.2L431 129.1L425 125.6ZM455.3 105.5L451 112L447.5 106Z"/>
+  <path d="M442 84L458 84" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.5"/>
+  <path d="M464 84L457 87.5L457 80.5Z" fill="var(--accent, #2563eb)"/>
+  <circle cx="432" cy="84" r="3"/>
+  <path d="M432 84A33 33 0 0 0 410.3 53" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.7"/>
+  <path d="M402.8 50.3L411.3 50.2L409.3 55.8Z" fill-opacity="0.8"/>
+  <text x="395" y="93" text-anchor="middle" font-style="italic">x</text>
+  <text x="399" y="178" text-anchor="middle"><tspan font-style="italic">n</tspan> = −1</text>
+  <text x="399" y="202" text-anchor="middle"><tspan font-style="italic">p</tspan> = −<tspan font-style="italic">h</tspan>/<tspan font-style="italic">C</tspan></text>
+  <!-- n = 2，圆心 (556, 84) -->
+  <circle cx="556" cy="84" r="54" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.35"/>
+  <path d="M597.3 66.5L605.3 52.7M588.5 46.8L580.5 32.9M567 30L551 30M534.5 27.7L526.5 41.6M503.7 47.5L511.7 61.3M491 84L507 84M503.7 120.5L511.7 106.7M534.5 140.3L526.5 126.4M567 138L551 138M588.5 121.2L580.5 135.1M597.3 101.5L605.3 115.3" fill="none" stroke="currentColor" stroke-width="2"/>
+  <path d="M608.3 47.5L607.8 55.3L601.7 51.8ZM577.5 27.7L584 32L578 35.5ZM545 30L552 26.5L552 33.5ZM523.5 46.8L524 38.9L530 42.4ZM514.7 66.5L508.2 62.2L514.3 58.7ZM513 84L506 87.5L506 80.5ZM514.7 101.5L514.3 109.3L508.2 105.8ZM523.5 121.2L530 125.6L524 129.1ZM545 138L552 134.5L552 141.5ZM577.5 140.3L578 132.5L584 136ZM608.3 120.5L601.7 116.2L607.8 112.7Z"/>
+  <path d="M599 84L615 84" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.5"/>
+  <path d="M621 84L614 87.5L614 80.5Z" fill="var(--accent, #2563eb)"/>
+  <circle cx="589" cy="84" r="3"/>
+  <path d="M589 84A33 33 0 0 0 567.3 53" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.7"/>
+  <path d="M559.8 50.3L568.3 50.2L566.3 55.8Z" fill-opacity="0.8"/>
+  <text x="552" y="93" text-anchor="middle" font-style="italic">x</text>
+  <text x="556" y="178" text-anchor="middle"><tspan font-style="italic">n</tspan> = 2</text>
+  <text x="556" y="202" text-anchor="middle"><tspan font-style="italic">p</tspan> = 2<tspan font-style="italic">h</tspan>/<tspan font-style="italic">C</tspan></text>
+</svg>

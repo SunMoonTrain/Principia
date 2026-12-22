@@ -18,6 +18,11 @@
   - `photon-gas`：第 7 题引 `fluctuations#thm-energy-fluctuation` 可以，条件都满足；记号那里是$\sigma_E^2$，说一句是同一个量。光子数不守恒，不能套$\frac{Z_1^N}{N!}$；$\mu=0$和 `ideal-gas-partition-function` 的「$\mu$是负的」来历不同，别混。
   - `density-of-states`：$Z_1=\frac V{\lambda_{\mathrm{th}}^3}$在 `ideal-gas-partition-function` 讲解「格子有多大」里，那一式没有锚点，链到小节就行。那里例 1 数的态数和「格数」不是同一个数，要说一句；不能说「没有两个分子处在同一个态」。
   - `fermi-gas`（这一批不写）：`ideal-gas-partition-function` 表里铜的$6.8\times10^3$没有计自旋的 2；「平均每有一对，$\ln Z$约差 1」只在稀薄时成立。`quantum-statistics` 可以回来给准确的系数$\frac{N^2\lambda_{\mathrm{th}}^3}{2^{5/2}V}$。
+- `density-of-states` 审查、复核留的（2026-12-22）：
+  - `blackbody-radiation`：引 `#thm-dos-wave`（按频率的一式，$v$换成$c$）和 `#thm-dos-multiplicity`（${w=2}$），条件照抄：盒子处处比波长宽得多，波速和频率无关。种数按空间的样子数，乘的 2 是偏振，不是$\cos$和$\sin$；光的一个振子要连偏振一起说。金属壁上电场的条件和剩几种偏振，写在 `#thm-dos-multiplicity` 后面的边界情况里，没有单独的锚点，链到那条定理。按频率和按波长换变量要带导数，波长取绝对值，回指「换成能量」一段。
+  - `photon-gas`：乘 2 是振子的个数乘 2，自由能、内能跟着乘 2，不是 `partition-function#thm-degeneracy-factor`。
+  - `debye-model`：引 `#thm-dos-multiplicity` 的后一式，三种波速不同就分别数再相加；纵横波在表面互相转化，改动的个数至多和表面积、频率的平方成正比，那里写了，回指。式子要求波速和频率无关，接近$\omega_{\mathrm D}$时真实的晶体不满足，写明是德拜的近似。二维、一维的数法在它第 4、6 题，周期性边界条件（玻恩、冯·卡门）在第 8 题讲过。
+  - 以后：`fermi-gas` 自旋乘 2 在它的表里，二维是常数见第 4 题，用「波数空间」时进表（锚点 `#def-k-space`）并补标；`bose-einstein-condensation` 要用的「积分看不见能量最低的那个状态」它说过，可以回指；`fermi-golden-rule` 引 `#def-density-of-states`，条件是那一小段里有很多个状态。
 - 和量子力学同名的词：「简并」「两能级系统」两边各进各的表，各标各的 id。
 - `three-dimensional-box` 的锚点（`thm-box-levels`、`def-degeneracy`）以那一节写成以后的正文为准。
   - 已写成（2026-12-22）。`density-of-states` 引 `#thm-box-levels`：长方体、墙无限高、里面$V=0$、编号是正整数，（2）说定态已经查全。引 `#thm-box-degeneracy`：状态的个数等于正整数组的个数，次序不同的算不同的组，不计自旋，要乘 2 时另说。$E=\frac{\hbar^2|\vb k|^2}{2m}$和「分量只取正数」在它后面的正文里，没有锚点，链到小节；为什么只取正数那里说过，不必重讲。

@@ -1,0 +1,482 @@
+- id: p1
+  tier: easy
+  statement: |
+    有一种激光雷达，夜里向天空射出$532.0\,\mathrm{nm}$的绿光，再收从空气里散射回来的光。其中有一条很弱的$607.3\,\mathrm{nm}$的橙红光。
+
+    它来自处在振动基态的氮分子。绿色的光子撞上去，出来时能量小了一些。少掉的那一份，让分子的振动升了一级。
+
+    把氮分子的振动当作谐振子，它的零点能是多少 eV？保留三位有效数字，取${hc=1240\,\mathrm{eV\cdot nm}}$。
+  answer:
+    type: number
+    value: 1240*(1/532.0 - 1/607.3)/2
+    unit: |
+      $\mathrm{eV}$
+  tolerance: { abs: 0.002 }
+  hints:
+    - |
+      光子少掉的能量，是哪两级之差？它和零点能是什么关系？
+    - |
+      光子的能量是$\frac{hc}\lambda$。少掉的能量等于$\hbar\omega$，零点能是它的一半。
+    - |
+      少掉的能量是
+
+      $$
+      \frac{1240}{532.0}\,\mathrm{eV}-\frac{1240}{607.3}\,\mathrm{eV}\approx2.331\,\mathrm{eV}-2.042\,\mathrm{eV}=0.289\,\mathrm{eV} .
+      $$
+
+      它是相邻两级之差$\hbar\omega$。零点能是${\frac12\hbar\omega\approx0.145\,\mathrm{eV}}$，填 0.145。
+  solution: |
+    能量守恒：光子少掉多少，分子的振动就多出多少。升一级要$\hbar\omega$，所以
+
+    $$
+    \hbar\omega=hc\Bigl(\frac1{532.0\,\mathrm{nm}}-\frac1{607.3\,\mathrm{nm}}\Bigr)\approx0.289\,\mathrm{eV} .
+    $$
+
+    零点能是它的一半，约$0.145\,\mathrm{eV}$。
+
+    光谱直接给出的是两级之差，最低一级离谷底有多高，是由谐振子的能级推出来的。
+
+    这种散射叫拉曼散射（Raman scattering）。例 1 里的光子整个被吸收，这里的光子只交出一部分能量。
+
+- id: p2
+  tier: easy
+  statement: |
+    一个谐振子的质量是$m$，角频率是$\omega$。$\psi_n$是讲解里规定的那套归一化的波函数，$n$从 0 起。哪些说法正确？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        ${\hat a_-\psi_0=0}$说的是：从基态再降一级，得到一个能量为 0 的定态
+      - |
+        对每个$\psi_n$，先降一级再升一级，得到它自己的某个倍数。反过来先升后降，也得到它自己的倍数。两个倍数总是差 1
+      - |
+        对每个$n$，$\hat a_+\psi_n$都已经归一化
+      - |
+        质量不变，弹簧变硬，$\omega$变为原来的 2 倍。基态里位置的标准差就变为原来的一半
+      - |
+        不论$n$是多少，在定态$\psi_n$里都有${\expval x=0}$
+    value: [2, 5]
+  hints:
+    - |
+      A 想一想恒为 0 的函数能不能描述粒子。B 看两个乘积式，C 看升的时候前面的倍数。D 看$\ell$怎样依赖$\omega$。E 把$\hat x$用升降算符写出来。
+    - |
+      B：${\hat a_+\hat a_-=\frac{\hat H}{\hbar\omega}-\frac12}$，${\hat a_-\hat a_+=\frac{\hat H}{\hbar\omega}+\frac12}$，都作用在$\psi_n$上。
+
+      E：${\hat x=\frac\ell{\sqrt2}(\hat a_++\hat a_-)}$，$\hat x\psi_n$里有哪几个$\psi$？
+    - |
+      A 错：恒为 0 的函数不能归一化，不描述任何状态。B 对：两个倍数是$n$和$n+1$，${n=0}$时是 0 和 1。C 错：${\hat a_+\psi_n=\sqrt{n+1}\,\psi_{n+1}}$，${n\ge1}$时就不是归一化的。
+
+      D 错：$\sigma_x$正比于$\frac1{\sqrt\omega}$，变为原来的$\frac1{\sqrt2}$。E 对：$\hat x\psi_n$里只有上、下相邻两级的函数，都和$\psi_n$正交。所以选 B、E。
+  solution: |
+    选 B、E。
+
+    A 错：右边的 0 是处处为 0 的函数，不是能量为 0 的状态。它的$|\psi|^2$处处是 0，总概率不是 1，不描述粒子。谐振子没有能量为 0 的定态。
+
+    B 对：${\hat H\psi_n=\bigl(n+\frac12\bigr)\hbar\omega\,\psi_n}$，所以${\hat a_+\hat a_-\psi_n=n\,\psi_n}$，${\hat a_-\hat a_+\psi_n=(n+1)\,\psi_n}$。${n=0}$时，前一个倍数是 0，也合这句话。差的 1 就是${\comm{\hat a_-}{\hat a_+}}$。
+
+    C 错：${\hat a_+\psi_n=\sqrt{n+1}\,\psi_{n+1}}$，它的模的平方的积分是$n+1$。只有${n=0}$时正好是 1。
+
+    D 错：基态里${\sigma_x=\sqrt{\frac\hbar{2m\omega}}}$，$\omega$变为 2 倍，它变为原来的${\frac1{\sqrt2}\approx0.71}$。
+
+    E 对：${\hat x\psi_n=\frac\ell{\sqrt2}\bigl(\sqrt{n+1}\,\psi_{n+1}+\sqrt n\,\psi_{n-1}\bigr)}$，${n=0}$时没有后一项。乘$\psi_n$积分，由正交，得 0。
+
+- id: p3
+  tier: medium
+  statement: |
+    把一个氢分子$\mathrm{H_2}$从基态拆成两个相距很远、都不动的氢原子，要$4.478\,\mathrm{eV}$。它的零点能是$0.270\,\mathrm{eV}$。
+
+    把两个原子核都换成氘核（deuteron），就是$\mathrm{D_2}$。氘核带的电和质子一样多，质量取作质子的 2 倍。原子之间的势能由电子和核的电荷定，和核的质量无关。所以两种分子的势能曲线相同。
+
+    把振动当作谐振子，电子的质量不计。从基态拆开一个$\mathrm{D_2}$要多少 eV？保留四位有效数字。
+  answer:
+    type: number
+    value: 4.478 + 0.270 - 0.270/sqrt(2)
+    unit: |
+      $\mathrm{eV}$
+  tolerance: { rel: 5.0e-4 }
+  hints:
+    - |
+      两种分子的势能曲线相同，什么相同，什么不同？画一条谷，标出谷底、最低一级和拆开以后的高度。
+    - |
+      从谷底到拆开以后的高度，两种分子一样，都是${4.478\,\mathrm{eV}+0.270\,\mathrm{eV}}$。$k$相同，约化质量变成 2 倍，$\omega$变成几倍？
+    - |
+      谷的深度是$4.748\,\mathrm{eV}$。约化质量变成 2 倍，由${\omega=\sqrt{\frac k\mu}}$，$\omega$变成$\frac1{\sqrt2}$倍，零点能也是。
+
+      $\mathrm{D_2}$的零点能是${\frac{0.270}{\sqrt2}\,\mathrm{eV}\approx0.1909\,\mathrm{eV}}$。所以要${4.748-0.1909\approx4.557}$，填 4.557。
+  solution: |
+    从谷底量到拆开以后的高度，是势能曲线自己的深度。它不随核的质量变：
+
+    $$
+    4.478\,\mathrm{eV}+0.270\,\mathrm{eV}=4.748\,\mathrm{eV} .
+    $$
+
+    两个核相同，约化质量是一个核的一半。核的质量变为 2 倍，它也变为 2 倍。$k$是谷底的弯曲程度，没有变。所以${\omega=\sqrt{\frac k\mu}}$变为原来的$\frac1{\sqrt2}$，零点能变为${0.270\,\mathrm{eV}\times\frac1{\sqrt2}\approx0.191\,\mathrm{eV}}$。
+
+    $\mathrm{D_2}$停在谷里更低的地方，拆开它要${4.748\,\mathrm{eV}-0.191\,\mathrm{eV}\approx4.557\,\mathrm{eV}}$。实测约$4.556\,\mathrm{eV}$。
+
+    化学性质几乎一样的两种分子，重的那种更难拆开，差别就来自零点能。要是没有零点能，两个数该相同。
+
+- id: p4
+  tier: medium
+  statement: |
+    一个经典的振子，能量定了，就只在两个转折点（turning point）之间来回，外面一步也去不了。
+
+    质量为$m$、角频率为$\omega$的量子谐振子处在基态。拿一个$m$、$\omega$相同，能量也相同的经典振子和它比。
+
+    测一次量子谐振子的位置，它落在经典振子去不了的地方，概率是多少？保留三位有效数字。
+
+    下面是标准正态分布的分布函数值，有的用得上：
+
+    $$
+    \Phi(0.707)\approx0.7602,\quad \Phi(1)\approx0.8413,\quad \Phi(1.414)\approx0.9213,\quad \Phi(2)\approx0.9772 .
+    $$
+  answer:
+    type: number
+    value: "0.1572992"
+  tolerance: { rel: 5.0e-3 }
+  hints:
+    - |
+      先求经典振子的转折点。再想$|\psi_0|^2$是什么分布，标准差是多少。
+    - |
+      转折点处动能是 0，${\frac12m\omega^2x^2=\frac12\hbar\omega}$。$|\psi_0|^2$是正态分布，标准差是$\frac\ell{\sqrt2}$，不是$\ell$。
+    - |
+      转折点是${x=\pm\sqrt{\frac\hbar{m\omega}}=\pm\ell}$。它离中心${\ell\div\frac\ell{\sqrt2}=\sqrt2\approx1.414}$个标准差。
+
+      两边合起来，概率是${2\bigl(1-\Phi(1.414)\bigr)\approx2\times0.0787\approx0.157}$，填 0.157。
+  solution: |
+    基态的能量是$\frac12\hbar\omega$。能量相同的经典振子，在${\frac12m\omega^2x^2=\frac12\hbar\omega}$处掉头，所以转折点是${x=\pm\ell}$。
+
+    $|\psi_0|^2$是$N\bigl(0,\frac{\ell^2}2\bigr)$的密度，标准差是$\frac\ell{\sqrt2}$。把$\ell$标准化，${z=\sqrt2}$。
+
+    $$
+    P(|x|>\ell)=2\bigl(1-\Phi(\sqrt2)\bigr)\approx2\times(1-0.9213)\approx0.157 .
+    $$
+
+    大约六次里有一次，粒子出现在经典振子到不了的地方。这个数和$m$、$\omega$都无关。
+
+    把标准差误当成$\ell$，会得到约 0.317，约是正确值的 2 倍。
+
+- id: p5
+  tier: hard
+  statement: |
+    （1）设$f$、$g$都是多项式乘$e^{-x^2/(2\ell^2)}$，多项式的系数可以是复数。证明
+
+    $$
+    \int(\hat a_+f)^*g\,\dd x=\int f^*(\hat a_-g)\,\dd x,\qquad
+    \int(\hat a_-f)^*g\,\dd x=\int f^*(\hat a_+g)\,\dd x .
+    $$
+
+    （2）补全讲解里归一化的证明：$\psi_0$已经归一化，由此证明每个${\psi_n=\frac1{\sqrt{n!}}\hat a_+^n\psi_0}$都已归一化。
+
+    （3）记${x_{mn}=\int\psi_m\,x\,\psi_n\,\dd x}$。求出所有的$x_{mn}$。它们什么时候不为 0？
+
+    （4）分子里正、负电荷的中心常常错开，错开的程度记作$d$，叫作电偶极矩（electric dipole moment）。两个原子的距离变了$x$，$d$也跟着变。振动的幅度很小时，$d$近似随$x$按直线变，${d=d_0+d_1x}$。
+
+    很弱的红外光照着分子，使它从$\psi_n$变到$\psi_m$的机会，正比于$\bigl|\int\psi_m\,d\,\psi_n\,\dd x\bigr|^2$，这里当已知。由此推出例 1 用的选择定则。
+
+    氮分子的两个原子一样，$d$始终是 0。空气里的氮吸收红外光吗？真实的$d$里还有很小的$d_2x^2$一项，它会带来什么？
+  hints:
+    - |
+      （1）写成求导的样子，用分部积分。（2）对$n$用归纳法，把一个$\hat a_+$搬到另一边。
+
+      （3）把$\hat x$用$\hat a_+$、$\hat a_-$写出来。（4）$d_0$是常数，它那一项等于多少？
+    - |
+      （1）端点项是$\mp\frac\ell{\sqrt2}f^*g$，在远处趋于 0。
+
+      （2）${\int|\hat a_+\psi_n|^2\,\dd x=\int\psi_n\,\hat a_-\hat a_+\psi_n\,\dd x}$。
+
+      （3）${\hat x\psi_n=\frac\ell{\sqrt2}\bigl(\sqrt{n+1}\,\psi_{n+1}+\sqrt n\,\psi_{n-1}\bigr)}$。（4）对$x^2$，再作用一次$\hat x$。
+    - |
+      （1）$\hat a_\pm$里没有$i$，取共轭只要对$f$取。分部积分：
+
+      $$
+      \int\Bigl(\frac x\ell f^*-\ell(f^*)'\Bigr)g\,\dd x=\Bigl[-\ell f^*g\Bigr]_{-\infty}^{+\infty}+\int f^*\Bigl(\frac x\ell g+\ell g'\Bigr)\dd x .
+      $$
+
+      $f^*g$是多项式乘$e^{-x^2/\ell^2}$，在两头趋于 0，端点项是 0。两边乘$\frac1{\sqrt2}$，就是第一个式子。把$f$、$g$对调再取共轭，就是第二个。
+
+      （2）$\psi_n$是多项式乘$\psi_0$，$\hat a_+\psi_n$也是，（1）用得上。设$\psi_n$已经归一化。由${\hat a_-\hat a_+\psi_n=(n+1)\psi_n}$，
+
+      $$
+      \int|\hat a_+\psi_n|^2\,\dd x=\int\psi_n\,\hat a_-\hat a_+\psi_n\,\dd x=n+1 .
+      $$
+
+      ${\psi_{n+1}=\frac1{\sqrt{n+1}}\hat a_+\psi_n}$，所以${\int|\psi_{n+1}|^2\,\dd x=1}$。$\psi_0$已经归一化，一级一级推上去，每个都是。
+
+      （3）由${\hat x=\frac\ell{\sqrt2}(\hat a_++\hat a_-)}$，
+
+      $$
+      \hat x\psi_n=\frac\ell{\sqrt2}\bigl(\sqrt{n+1}\,\psi_{n+1}+\sqrt n\,\psi_{n-1}\bigr),
+      $$
+
+      ${n=0}$时没有后一项。乘$\psi_m$积分，由正交，只剩两种情形不为 0：
+
+      $$
+      x_{n+1,\,n}=\ell\sqrt{\frac{n+1}2},\qquad x_{n-1,\,n}=\ell\sqrt{\frac n2}\quad(n\ge1) .
+      $$
+
+      所以$x_{mn}$不为 0，当且仅当$m$、$n$正好差 1。
+
+      （4）换了一级，就是${m\ne n}$。由正交，${d_0\int\psi_m\psi_n\,\dd x=0}$，剩下$d_1x_{mn}$。由（3），$d_1$不为 0 时，它只在${m=n\pm1}$时不为 0。所以一次只会升一级或降一级，这就是选择定则。
+
+      例 1 列的三个条件都用到了。光很弱，机会才能这样算。$d$按直线变，才只剩$x_{mn}$。势能是抛物线，$x_{mn}$才由（3）给出。
+
+      氮分子的$d$始终是 0，$d_0$、$d_1$都是 0，机会也是 0。所以在这个近似里，氮的振动不吸收红外光。
+
+      多出$d_2x^2$一项时，要看$\int\psi_mx^2\psi_n\,\dd x$。把$\hat x$连着作用两次，得到的是$\psi_n$自己，和上、下各差两级的函数的组合。$\psi_{n+2}$前面的系数是${\frac{\ell^2}2\sqrt{(n+1)(n+2)}}$，不是 0。
+
+      所以一次升两级也有了机会，只是$d_2$很小，机会也很小。这是例 1 里说的弱吸收的来源之一，另一个来源是势能本身不正好是抛物线。
+  reference: |
+    （1）分部积分，端点项$f^*g\to0$。两个式子互为共轭、对调。
+
+    （2）归纳。必须用$\hat a_-\hat a_+\psi_n=(n+1)\psi_n$和（1）。先说（1）的条件满足。
+
+    （3）$x_{n+1,n}=x_{n,n+1}=\ell\sqrt{\frac{n+1}2}$，其余为 0。数值核过$n=0,1,2$：$0.7071\ell$、$1.0000\ell$、$1.2247\ell$。
+
+    （4）$d_0$项由正交为 0；$d_1$项给出$m=n\pm1$。氮：$d\equiv0$，不吸收（只就单个分子、电偶极而言；高压下分子碰撞时有很弱的吸收）。$d_2$项给出$m=n\pm2$，也给出$m=n$，后者不改变能级。能说出非谐势能也会带来升两级更好，不要求。
+
+- id: p6
+  tier: hard
+  statement: |
+    2010 年，有人把一片微型振子冷到基态，它每秒振动约六十亿次。他们又把它放进基态和上一级的叠加里。设${t=0}$时
+
+    $$
+    \Psi(x,0)=\frac1{\sqrt2}\bigl(\psi_0(x)+\psi_1(x)\bigr) .
+    $$
+
+    （1）求以后每一时刻的$\expval x$和$\expval p$。它们合不合经典振子的规律？
+
+    （2）换成任意有限个$\psi_n$的叠加，前面的系数$c_n$取复数。证明$\expval x$总是按$\cos\omega t$、$\sin\omega t$的组合变化，和用到哪几级无关。
+
+    （3）取${\Psi(x,0)=\frac1{\sqrt2}(\psi_0+\psi_2)}$，求$\expval x$和$\expval{x^2}$怎样随时间变。这时中心不动，能说这是定态吗？
+
+    （4）回到（1）。求位置的标准差$\sigma_x$怎样随时间变，和中心摆动的幅度比一比。能把它看成一个来回摆的小球吗？
+  hints:
+    - |
+      每一项乘上自己的时间因子。把$\hat x$写成${\frac\ell{\sqrt2}(\hat a_++\hat a_-)}$，再用正交，不必算积分。
+
+      （2）$\hat x$只把相邻的两级连起来，相邻两级的能量差是多少？
+    - |
+      （1）交叉的两项里有${\int\psi_0x\psi_1\,\dd x=\frac\ell{\sqrt2}}$。$\expval p$用平均位置的速度那条定理。
+
+      （3）${\int\psi_0x^2\psi_2\,\dd x=\frac{\ell^2}{\sqrt2}}$。（4）${\sigma_x^2=\expval{x^2}-\expval x^2}$。
+    - |
+      （1）[一般的解](lesson:physics.quantum-mechanics.stationary-states#thm-general-solution)是${\Psi=\frac1{\sqrt2}\bigl(\psi_0e^{-i\omega t/2}+\psi_1e^{-3i\omega t/2}\bigr)}$。
+
+      由${\hat x\psi_0=\frac\ell{\sqrt2}\psi_1}$，得${\int\psi_1x\psi_0\,\dd x=\frac\ell{\sqrt2}}$。同一级的两项，$\hat x$把$\psi_n$变成了相邻的级，由正交得 0。所以
+
+      $$
+      \expval x=\frac12\cdot\frac\ell{\sqrt2}\bigl(e^{-i\omega t}+e^{i\omega t}\bigr)=\frac\ell{\sqrt2}\cos\omega t .
+      $$
+
+      $\Psi$是多项式乘钟形，时间只在两个相位因子里，所以它的各阶偏导数都连续。它和它对$x$的导数，在远处降得比$\frac1{x^2}$快，而且有不随时间变的界。[平均位置的速度](lesson:physics.quantum-mechanics.momentum-operator#thm-mean-velocity)那条定理用得上：
+
+      $$
+      \expval p=m\dv{\expval x}t=-\frac{m\omega\ell}{\sqrt2}\sin\omega t .
+      $$
+
+      经典振子的位置按$A\cos\omega t$变，动量按$-m\omega A\sin\omega t$变。这里取${A=\frac\ell{\sqrt2}}$，完全相合。
+
+      （2）设${\Psi=\sum c_n\psi_ne^{-iE_nt/\hbar}}$。$\hat x$只连起相邻的两级，${E_{n+1}-E_n=\hbar\omega}$，对每个$n$都一样。所以
+
+      $$
+      \expval x=\sum_n\ell\sqrt{\frac{n+1}2}\bigl(c_n^*c_{n+1}e^{-i\omega t}+c_{n+1}^*c_ne^{i\omega t}\bigr) .
+      $$
+
+      记${\sum_n\ell\sqrt{\frac{n+1}2}\,c_n^*c_{n+1}=\frac A2e^{-i\varphi}}$，${A\ge0}$。括号里的两项互为共轭，加起来就是${\expval x=A\cos(\omega t+\varphi)}$。
+
+      用到哪几级，只影响$A$和$\varphi$，频率总是经典的那一个。没有相邻的两级时，${A=0}$，中心不动。
+
+      （3）$\psi_0$和$\psi_2$不相邻，由（2），$\expval x$一直是 0。
+
+      由例 2，这两级里的$\expval{x^2}$分别是$\frac12\ell^2$和$\frac52\ell^2$。再看交叉的两项。$\hat x^2$含有$\frac{\ell^2}2\hat a_-^2$，而${\hat a_-^2\psi_2=\sqrt2\,\psi_0}$。
+
+      所以${\int\psi_0x^2\psi_2\,\dd x=\frac{\ell^2}{\sqrt2}}$。能量差是$2\hbar\omega$，于是
+
+      $$
+      \expval{x^2}=\frac12\Bigl(\frac12+\frac52\Bigr)\ell^2+\frac{\ell^2}{\sqrt2}\cos2\omega t=\ell^2\Bigl(\frac32+\frac1{\sqrt2}\cos2\omega t\Bigr) .
+      $$
+
+      这不是定态。定态里每个不含时间的量，期望值都不变，这里$\expval{x^2}$在变。概率密度不左右摆，却一胀一缩，每个周期${\frac{2\pi}\omega}$里胀缩两次。
+
+      （4）最低两级里的$\expval{x^2}$是$\frac12\ell^2$和$\frac32\ell^2$。$\hat x^2$只连起同一级，或者差两级的，所以交叉项是 0，${\expval{x^2}=\ell^2}$。
+
+      $$
+      \sigma_x^2=\ell^2-\frac{\ell^2}2\cos^2\omega t .
+      $$
+
+      $\sigma_x$最小是$\frac\ell{\sqrt2}$，最大是$\ell$。而中心摆动的幅度只有$\frac\ell{\sqrt2}$。铺开的宽度从来不比摆幅小。
+
+      所以只有平均值像小球。单独测一次，落点散开的范围不比中心的摆幅小，从一个落点看不出它摆到了哪里。要更像小球，得把编号大的、相邻的许多级按合适的系数叠加起来，使摆幅远大于宽度。
+  reference: |
+    （1）$\expval x=\frac\ell{\sqrt2}\cos\omega t$，$\expval p=-\frac\hbar{\sqrt2\,\ell}\sin\omega t$（$m\omega\ell=\frac\hbar\ell$）。也可以直接用$\hat p=\frac{i\hbar}{\sqrt2\,\ell}(\hat a_+-\hat a_-)$。
+
+    （2）关键：$x_{mn}$只连相邻级，能级等间隔。
+
+    （3）$\ell^2\bigl(\frac32+\frac{\cos2\omega t}{\sqrt2}\bigr)$，最小约$0.79\ell^2$，大于 0。不是定态。
+
+    （4）$\sigma_x$在$0.707\ell$到$\ell$之间，摆幅$0.707\ell$。
+
+    史实：奥康奈尔（O'Connell）等，《自然》2010 年，约$6\,\mathrm{GHz}$的压电振子，用超导量子比特把一份能量放进去。题干「放进基态和上一级的叠加里」照他们的报告说。
+
+- id: p7
+  tier: thinking
+  statement: |
+    1924 年，量子力学还没有建立，振子的能级当时多半写成$n\hbar\omega$。马利肯（Robert Mulliken）比较了两种一氧化硼（$\mathrm{BO}$）分子发的光。一种里的硼是硼-10，另一种是硼-11。他得出结论，应当写成$\bigl(n+\frac12\bigr)\hbar\omega$。
+
+    这种分子的电子有两个状态，各有一条势能曲线，各是一个谐振子。上面一条的角频率是$\omega'$，下面一条是$\omega''$。两条曲线谷底的高度差是$T$，它和核的质量无关，这里当已知。
+
+    发光时，分子从上面的第$n'$级落到下面的第$n''$级。势能曲线换了一条，例 1 的选择定则在这里不管用，$n'$、$n''$可以差几级。转动不计。
+
+    （1）能级写成$n\hbar\omega$，和写成$\bigl(n+\frac12\bigr)\hbar\omega$，各写出光子的能量。只量一种分子，$T$事先不知道，两种写法分得出来吗？
+
+    （2）把硼-11 换成硼-10，两个角频率都变为$\rho$倍，${\rho\approx1.029}$。为什么两个倍数相同？从上面的第 0 级落到下面的第 0 级，发出的光，两种写法各预言什么？
+
+    硼-11 的能级间隔用波数表示，上面一条约是$1261\,\mathrm{cm^{-1}}$，下面一条约是$1886\,\mathrm{cm^{-1}}$。算出这条谱线错开多少。
+
+    （3）有人不服气：也许$T$也随同位素变一点点，正好错开这么多。怎样用别的$n'$、$n''$的谱线来判断？
+
+    （4）「给每一级加上同一个常数，什么也看不出来。」这句话对一种分子成立，为什么到了两种分子就不成立了？想从这样的谱线看见零点能，实验里非得有什么在变？
+  hints:
+    - |
+      （1）光子的能量是两级之差，还要加上$T$。看多出的那一部分能不能并进$T$里。
+
+      （2）${\omega=\sqrt{\frac k\mu}}$，两条曲线的$k$不同，$\mu$呢？
+    - |
+      （1）两种写法差$\frac12\hbar(\omega'-\omega'')$，它和$n'$、$n''$无关。
+
+      （2）写成$n\hbar\omega$时，${n'=n''=0}$的光子能量就是$T$。
+
+      （3）写出两种分子同一条谱线之差，看它怎样依赖$n'$、$n''$。要是$T$也变，会多出什么样的一项？
+    - |
+      （1）写成$n\hbar\omega$时，光子的能量是
+
+      $$
+      h\nu=T+n'\hbar\omega'-n''\hbar\omega'' .
+      $$
+
+      写成$\bigl(n+\frac12\bigr)\hbar\omega$时，多出一项$\frac12\hbar(\omega'-\omega'')$。它对每一条谱线都一样，可以并进$T$里。$T$事先不知道，所以只量一种分子，两种写法都对得上，分不出来。
+
+      （2）换了同位素，$k$都不变，变的是约化质量。上、下两个状态是同一个分子，约化质量是同一个。所以倍数都是$\sqrt{\frac{\mu_{11}}{\mu_{10}}}$，下标是硼的那一种。
+
+      写成$n\hbar\omega$，从 0 落到 0 的光子能量就是$T$，两种分子的这条谱线该重合。写成$\bigl(n+\frac12\bigr)\hbar\omega$，硼-10 的比硼-11 的多
+
+      $$
+      \frac12(\rho-1)(\hbar\omega'-\hbar\omega'')\approx\frac12\times0.029\times(1261-1886)\,\mathrm{cm^{-1}}\approx-9\,\mathrm{cm^{-1}} .
+      $$
+
+      负号表示硼-10 的波数小一些。错开虽小，光谱仪分得清。
+
+      （3）照$\bigl(n+\frac12\bigr)\hbar\omega$，同一条谱线，硼-10 减去硼-11 是
+
+      $$
+      (\rho-1)\Bigl[\Bigl(n'+\frac12\Bigr)\hbar\omega'-\Bigl(n''+\frac12\Bigr)\hbar\omega''\Bigr] .
+      $$
+
+      错开多少，随两个编号按直线变，斜率由$\rho$和两个角频率定死。把直线往回延长，两个编号都到$-\frac12$时，错开正好是 0。这里没有可调的数。
+
+      所以先拿别的谱线来对斜率。斜率对得上，说明错开的确来自振动，$\rho$也没有弄错。
+
+      要是写成$n\hbar\omega$，再许$T$随同位素变，直线的斜率相同，也能对上。只是$T$的变化要正好等于$\frac12(\rho-1)\hbar(\omega'-\omega'')$，得另找一个理由来说明这个巧合。
+
+      所以单看$\mathrm{BO}$，严格说排除不了它。再量几种别的分子，看$T$的变化是不是每次都正好等于这个数。每次都对得上，再说是碰巧就很勉强了。
+
+      （4）加上的是$\frac12\hbar\omega$，上、下两条曲线各加各的。对一种分子，这是两个常数，两者之差也是常数，并进$T$里就看不出来。换一种同位素，$\omega'$、$\omega''$都变了，加上的两个数就跟着变，不再是原来的常数。
+
+      所以想从这样的谱线看见零点能，实验里得有一个能改变$\omega$的东西，同时让谷底的高度不变。同位素正合用：换了质量，不换电荷。
+
+      上、下两个状态的$\omega$还得不同，不然${\omega'=\omega''}$，两边的零点能仍旧抵消。
+  reference: |
+    （1）差$\frac12\hbar(\omega'-\omega'')$，并进$T$。
+
+    （2）$\rho=\sqrt{\mu_{11}/\mu_{10}}=1.02905$（硼-10 是 10.013 u，硼-11 是 11.009 u，氧-16 是 15.995 u）。0–0 的错开约$-9.1\,\mathrm{cm^{-1}}$。
+
+    （3）开放。要点：错开随$n'$、$n''$的变化没有可调的数；截距的巧合要靠多种分子来排除。真实的$T$确实随核质量变一点（玻恩-奥本海默近似的修正），比$9\,\mathrm{cm^{-1}}$小得多。只说「$T$不可能变」而不给理由的，不算完整。
+
+    （4）常数不变时才看不出。答「质量」「$\omega$」都对。能联系第 3 题的$\mathrm{H_2}$、$\mathrm{D_2}$更好。
+
+    史实：马利肯 1924 年在《自然》上、1925 年在《物理评论》上的文章，谱带在可见光区。那时他由数据得出振动的编号要取半整数，约一年以后，量子力学推出了同样的结果。
+
+- id: p8
+  tier: thinking
+  statement: |
+    量子力学建立以前，有一条「旧量子论」的规则。1915 年前后，威尔逊（William Wilson）、索末菲（Arnold Sommerfeld）等人各自写出了它。粒子来回运动时，在以位置$x$、动量$p$为坐标的平面上走一条闭合的曲线。规则说：曲线围住的面积只能是$nh$，$n$是整数。
+
+    [作用量-角变量](lesson:physics.analytical-mechanics.action-angle-variables)第 7 题用过它。对谐振子，它给出${E=n\hbar\omega}$，级与级的间隔全对。
+
+    （1）用这条规则推出${E=n\hbar\omega}$。${n=0}$时，它说振子处在什么状态？这一节的哪条结果说，没有这样的状态？
+
+    （2）有人补救：把能量的零点抬高$\frac12\hbar\omega$，两种理论就一样了。你同意吗？
+
+    （3）又有人补救：把规则改成面积等于$\bigl(n+\frac12\bigr)h$，${n=0,1,2,\dots}$。把原来的规则和改过的规则，都用到宽$a$的无限深方势阱上，和正确的能级比一比。改过的规则是不是更好的普遍规则？
+
+    对谐振子，两条规则给出的间隔一样。对势阱呢？设$a$事先不知道，只由光谱量出最低三级之间的两个间隔。这样看得出该用哪一条吗？
+
+    （4）一个 1 克的小球挂在弹簧上，每秒振动一次，振幅 1 厘米。$n$约是多少？对它和对一氧化碳分子，旧规则漏掉$\frac12$，各要不要紧？
+
+    取${h=6.63\times10^{-34}\,\mathrm{J\cdot s}}$。
+  hints:
+    - |
+      （1）${\frac{p^2}{2m}+\frac12m\omega^2x^2=E}$是椭圆，面积是$\pi$乘两个半轴。面积是 0 时，曲线是什么？
+
+      （2）能量的零点怎样选，会不会改变粒子的位置和动量？
+    - |
+      （1）半轴是$\sqrt{2mE}$和$\sqrt{\frac{2E}{m\omega^2}}$。
+
+      （3）势阱里，粒子以$p$往右、以$-p$往左，曲线是长方形，面积是$2ap$。$a$不知道时，看两个间隔之比。
+
+      （4）经典的能量是$\frac12m\omega^2A^2$，$A$是振幅，拿它和$\hbar\omega$比。
+    - |
+      （1）椭圆的面积是
+
+      $$
+      \pi\sqrt{2mE}\sqrt{\frac{2E}{m\omega^2}}=\frac{2\pi E}\omega .
+      $$
+
+      令它等于$nh$，得${E=\frac{nh\omega}{2\pi}=n\hbar\omega}$。
+
+      ${n=0}$时，椭圆缩成一点，${x=0}$，${p=0}$。它说振子静止在谷底，位置和动量都准确知道。
+
+      讲解里证过，任何够好的波函数，动能和势能的期望值加起来不小于$\frac12\hbar\omega$。所以没有哪个状态能让动能、势能都是 0。
+
+      （2）不同意。抬高零点，只把每个能量的读数加上同一个数，状态还是原来的状态。振子仍旧静止在谷底，$x$、$p$都没有散开。
+
+      量子力学说的不止是读数不同。基态里${\sigma_x=\frac\ell{\sqrt2}}$，位置真的散开。从谷底量，动能、势能的平均值各有$\frac14\hbar\omega$。这些和能量的零点选在哪里无关。
+
+      （3）原来的规则：${2ap=nh}$，${p=\frac{nh}{2a}}$，${E=\frac{n^2h^2}{8ma^2}}$。这正是势阱的能级，一点不差，只是要另外规定不取${n=0}$。
+
+      改过的规则：${E=\bigl(n+\frac12\bigr)^2\frac{h^2}{8ma^2}}$，最低的只有$E_1$的四分之一，全错了。所以$\frac12$不能照搬到每一种势能上，改过的规则不是更好的普遍规则。
+
+      [作用量-角变量](lesson:physics.analytical-mechanics.action-angle-variables)第 7 题的提示末尾，也写到量子力学里要添$\frac12$。那个$\frac12$，管的是两头都平缓升高的势能。粒子到了两头，慢下来，停住，再掉头。
+
+      谐振子正是这样，添上$\frac12$就准确。别的这种势能，添上它一般也只是近似。势阱的两头是硬墙，粒子一碰就弹回来。这种情形不添$\frac12$（这里不证）。
+
+      再看间隔。以$E_1$为单位，原来的规则不取${n=0}$，给出 1、4、9，两个间隔是 3 和 5。改过的给出$\frac14$、$\frac94$、$\frac{25}4$，两个间隔是 2 和 4。
+
+      $a$不知道，$E_1$就不知道，可是两个间隔之比和$a$无关。原来的规则给出${\frac53\approx1.67}$，改过的给出 2。量出来是前一个，所以看得出。
+
+      谐振子的能量随$n$按直线变，编号挪半格，每一级都移动同样多，间隔不变。势阱的能量正比于编号的平方，挪半格，各级移动得不一样多，间隔就变了。
+
+      （4）${\omega=2\pi\,\mathrm{s^{-1}}}$，
+
+      $$
+      E=\frac12m\omega^2A^2\approx2.0\times10^{-6}\,\mathrm J,\qquad
+      n\approx\frac E{h\nu}=\frac{2.0\times10^{-6}}{6.63\times10^{-34}}\approx3\times10^{27} .
+      $$
+
+      对小球，$n$加不加$\frac12$，什么也量不出来，旧规则和经典力学都够用。
+
+      一氧化碳在室温下几乎都在${n=0}$，旧规则说它不振动、能量是 0。它漏掉的$\frac12\hbar\omega$就是全部的振动能量。所以$n$很大时，旧规则是好的近似。$n$小时，它对得上间隔，却说错了状态。
+  reference: |
+    （1）面积$\frac{2\pi E}\omega$。$n=0$是相平面上的一点。和`thm-oscillator-minimum`矛盾；引`bound-states`的$E>V_{\min}$也对。
+
+    （2）不同意。零点只改读数，$\sigma_x$、$\expval K$、从谷底量的$\expval V$都不随零点变。
+
+    （3）阱：原规则给出准确的$E_n$（$n\ge1$），改过的给出$\bigl(n+\frac12\bigr)^2E_1$。最低三级的两个间隔，原规则之比是$\frac53$，改过的是 2，与$a$无关，分得出。只说「间隔不同」、没有说$a$不知道时怎么比的，不算完整。
+
+    以后的 WKB 近似说明，零头由曲线在两头怎样掉头定：平滑的转折点各添$\frac14$，硬墙不添。学生不必知道。
+
+    （4）$E=1.97\times10^{-6}\,\mathrm J$，$n\approx3.0\times10^{27}$。开放部分：能说出「大$n$时相对误差约$\frac1{2n}$」即可。
+
+    史实：规则由石原纯、威尔逊（1915）和索末菲（1915–1916）各自写出。

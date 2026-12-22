@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 326" width="680" height="326" font-size="14" fill="currentColor">
+  <!-- 波数平面的第一象限，只画 k_x、k_y 两个方向。左：一格 22 像素，是 π/L，圆的半径 K 是 8.37 格，虚线圆的半径少一条对角线（根号 2 格）。右：盒子边长加倍，一格 11 像素，是 π/(2L)，圆环从 14.2 小格到 17.2 小格。每个小方格的状态点在它离原点最远的角上。点用圆头的虚线画，每段虚线长 0、间隔一格。 -->
+
+  <!-- 左 -->
+  <text x="154" y="22" text-anchor="middle">波数不超过 <tspan font-style="italic">K</tspan> 的状态</text>
+  <path d="M 44 290 H 220 V 268 V 246 H 198 V 224 V 202 H 176 V 180 H 154 V 158 H 132 V 136 H 88 V 114 H 44 Z" style="fill: var(--accent, #2563eb)" fill-opacity="0.16" stroke="none" />
+  <rect x="44" y="268" width="22" height="22" fill="none" style="stroke: currentColor" stroke-width="1.5" />
+  <path d="M 228.1 290 A 184.1 184.1 0 0 0 44 105.9" fill="none" style="stroke: var(--accent, #2563eb)" stroke-width="1.8" />
+  <path d="M 197 290 A 153 153 0 0 0 44 137" fill="none" style="stroke: currentColor" stroke-width="1.1" stroke-dasharray="5 4" />
+  <path d="M66 268H221 M66 246H221 M66 224H199 M66 202H199 M66 180H177 M66 158H155 M66 136H133 M66 114H89" fill="none" style="stroke: var(--accent, #2563eb)" stroke-width="5.6" stroke-linecap="round" stroke-dasharray="0 22" />
+  <path d="M242 268H265 M242 246H265 M220 224H265 M220 202H265 M198 180H265 M176 158H265 M154 136H265 M110 114H265 M66 92H265 M66 70H265" fill="none" style="stroke: currentColor" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 22" />
+  <line x1="44" y1="290" x2="286" y2="290" style="stroke: currentColor" stroke-width="1.3" />
+  <path d="M 294 290 l -9 -4 v 8 Z" />
+  <line x1="44" y1="290" x2="44" y2="54" style="stroke: currentColor" stroke-width="1.3" />
+  <path d="M 44 46 l -4 9 h 8 Z" />
+  <text x="300" y="295"><tspan font-style="italic">k</tspan><tspan font-style="italic" font-size="10" dy="4">x</tspan></text>
+  <text x="22" y="56"><tspan font-style="italic">k</tspan><tspan font-style="italic" font-size="10" dy="4">y</tspan></text>
+  <text x="55" y="310" text-anchor="middle">π/<tspan font-style="italic">L</tspan></text>
+  <text x="228" y="310" text-anchor="middle" font-style="italic">K</text>
+
+  <!-- 右 -->
+  <text x="510" y="22" text-anchor="middle">盒子边长加倍，波数在 <tspan font-style="italic">k</tspan> 到 <tspan font-style="italic">k</tspan> + d<tspan font-style="italic">k</tspan> 之间的状态</text>
+  <path d="M 556.2 290 A 156.2 156.2 0 0 0 400 133.8 V 100.8 A 189.2 189.2 0 0 1 589.2 290 Z" style="fill: var(--accent, #2563eb)" fill-opacity="0.16" stroke="none" />
+  <path d="M 556.2 290 A 156.2 156.2 0 0 0 400 133.8 M 589.2 290 A 189.2 189.2 0 0 0 400 100.8" fill="none" style="stroke: var(--accent, #2563eb)" stroke-width="1.5" />
+  <path d="M565 279H588 M565 268H588 M554 257H577 M554 246H577 M554 235H577 M543 224H577 M543 213H566 M532 202H566 M521 191H555 M521 180H544 M499 169H544 M488 158H533 M466 147H522 M433 136H500 M411 125H489 M411 114H467 M411 103H423" fill="none" style="stroke: var(--accent, #2563eb)" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 11" />
+  <path d="M411 279H555 M598 279H621 M411 268H555 M598 268H621 M411 257H544 M587 257H621 M411 246H544 M587 246H621 M411 235H544 M587 235H621 M411 224H533 M587 224H621 M411 213H533 M576 213H621 M411 202H522 M576 202H621 M411 191H511 M565 191H621 M411 180H511 M554 180H621 M411 169H489 M554 169H621 M411 158H478 M543 158H621 M411 147H456 M532 147H621 M411 136H423 M510 136H621 M499 125H621 M477 114H621 M433 103H621 M411 92H621 M411 81H621 M411 70H621" fill="none" style="stroke: currentColor" stroke-opacity="0.45" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0 11" />
+  <line x1="400" y1="290" x2="642" y2="290" style="stroke: currentColor" stroke-width="1.3" />
+  <path d="M 650 290 l -9 -4 v 8 Z" />
+  <line x1="400" y1="290" x2="400" y2="54" style="stroke: currentColor" stroke-width="1.3" />
+  <path d="M 400 46 l -4 9 h 8 Z" />
+  <text x="656" y="295"><tspan font-style="italic">k</tspan><tspan font-style="italic" font-size="10" dy="4">x</tspan></text>
+  <text x="378" y="56"><tspan font-style="italic">k</tspan><tspan font-style="italic" font-size="10" dy="4">y</tspan></text>
+  <text x="406" y="310" text-anchor="middle">π/(2<tspan font-style="italic">L</tspan>)</text>
+  <text x="553" y="310" text-anchor="middle" font-style="italic">k</text>
+  <text x="592" y="310" text-anchor="middle"><tspan font-style="italic">k</tspan> + d<tspan font-style="italic">k</tspan></text>
+</svg>

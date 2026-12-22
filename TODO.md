@@ -32,8 +32,10 @@
 - 范围是你 2026-12-22 定的 35 节，起草时拆出 5 节，共 40 节，分九波，列在 plan.md「- 批次 30（」一项。两份决定稿当天批了：`docs/decisions/batch-30-quantum-mechanics.md`、`batch-30-statistical-physics.md`，开头「批准和补充」为准。
 - 这一批不写、留给以后的：量子力学角动量和自旋、微扰论、散射、多粒子那 27 节；热学 `quantum-statistics`、`fermi-gas`、`bose-einstein-condensation` 3 节（要等 `identical-particles`）。
 - 概率论会按名字引的定理、锚点，见 `docs/decisions/batch-29-probability.md` 第 4.5 节的表（拆节以后的归属以开头「批准和补充」为准）。
-- 前三波写完（`wavefunction`、`microstates`、`brownian-motion`；`schrodinger-equation`、`stirling-approximation`；`momentum-operator`、`statistical-entropy`），第四波 `negative-temperature`、`boltzmann-distribution`、`stationary-states`、`uncertainty-wave-packets`，第五波量子力学的 `infinite-well`、`free-particle`、热学的 `partition-function`、`maxwell-speed-distribution`、`grand-canonical` 也写完，第六波热学的 `paramagnetism`、`einstein-solid`、`fluctuations`、`ideal-gas-partition-function` 写完，第六波量子力学的 `bound-states`、`three-dimensional-box`、`hilbert-space`（第六波到此写完）、第七波热学的 `ising-model` 写完。哪一节的前置审完就接着发下一节，不等整波。
+- 前三波写完（`wavefunction`、`microstates`、`brownian-motion`；`schrodinger-equation`、`stirling-approximation`；`momentum-operator`、`statistical-entropy`），第四波 `negative-temperature`、`boltzmann-distribution`、`stationary-states`、`uncertainty-wave-packets`，第五波量子力学的 `infinite-well`、`free-particle`、热学的 `partition-function`、`maxwell-speed-distribution`、`grand-canonical` 也写完，第六波热学的 `paramagnetism`、`einstein-solid`、`fluctuations`、`ideal-gas-partition-function` 写完，第六波量子力学的 `bound-states`、`three-dimensional-box`、`hilbert-space`（第六波到此写完）、第七波（热学 `ising-model`、`density-of-states`，量子力学 `parity-and-nodes`、`delta-potential`、`oscillator-ladder`、`central-potentials`、`observables`）写完。哪一节的前置审完就接着发下一节，不等整波。
 - 收尾时补标：「均方根距离」在 `random-walks`、`gamblers-ruin`；「布朗运动」在 `random-walks`、`kinetic-theory`；「斯特林公式」在 `microstates/lesson.md:170`；「德布罗意关系」在 `matter-waves/lesson.md:25`、`schrodinger-equation`；「期望值」在概率论 `expectation/lesson.md:142`、「动量算符」在分析力学 `charged-particle-lagrangian/lesson.md:138`、「对易子」在 `poisson-brackets` 第 7 题（这三处按规矩 C 判）；「频率条件」在 `bohr-model/lesson.md:94`。「交换作用」第二节用到了（`magnetization`、`paramagnetism`），进电磁学术语表，两节补标。「能级」「量子数」的简介换成量子力学决定稿第 4.4 节备好的（「能级」现在写「只能取一些分立的值」，和「$e^{ikx}$也是定态」不合）。
+- 收尾时改一句：`einstein-solid` 误区 1「原子仍在平衡位置附近晃动」，和 `oscillator-ladder` 误区 2（停不下来，可是并不在来回跑）字面顶着，改成「原子的位置仍旧散开，平均动能也不是 0」。
+- 收尾时考虑：`\dv[`、`\pdv[` 的写法显示成乱码，构建不报，要不要让内容检查拦下来。
 
 ### 计算机（另一条线，见 `docs/cs-plan.md`）
 
@@ -192,7 +194,6 @@
 
 ### 概率论
 
-- 量子力学 `delta-potential`：以 `taylor-series`、`dirac-delta` 为前置，记号照批次 21（同批的复分析 `complex-exponential` 已写）；写这一节时做；记在 plan.md:1527（批次 21）
 - 概率论的 $p$、$f$、$\mu$、$F$、$\Omega$、$P$ 和热学、量子力学的记号相撞时：由那一批在节首说明；记在 plan.md:2685（批次 27）
 
 ### 热学统计力学
@@ -228,7 +229,6 @@
 - `radiative-transitions`、`hydrogen-energy-levels` 用到「频率条件」「电离能」时：进表；记在 plan.md:2399（批次 26）
 - 量子力学 `angular-momentum`：泛称「角动量的量子化」不当玻尔量子化条件的别名，留给这一节处理；写这一节时做；记在 plan.md:2311（批次 26）
 - `born-approximation` ← `greens-functions`：讲成「点源的响应乘源再积分」；那边只验证 e^{±ikr}/(4πr) 都满足方程，取哪个往外走由量子力学定；写这一节时做；记在 plan.md:2680、2845（批次 27）
-- `central-potentials` ← `spherical-harmonics`：要 Δ_S Y_l^m=−l(l+1)Y_l^m、复数形式、m 从 −l 到 l、正交规范、l≤2 的表，接 `#thm-sh-eigen`、`#thm-sh-orthonormal`、`#def-spherical-harmonic` 的约定；写这一节时做；记在 plan.md:2680、2844（批次 27）
 - 玻尔磁子进表时：回头补标 `magnetic-force-on-currents:101`、`magnetization:22`（照 plan.md:250）；记在 plan.md:2320（批次 26）
 
 ### 广义相对论

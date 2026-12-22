@@ -533,3 +533,138 @@ glossary:
       两个正交规范的矢量就能展开每个状态的系统，取定基以后，状态由两个复数给出；多半是略去了其他状态的近似。
     definedIn: physics.quantum-mechanics.hilbert-space
     anchor: def-two-level-system
+  - id: physics.quantum-mechanics.parity
+    zh: |
+      宇称
+    en: |
+      parity
+    brief: |
+      左右翻转时，波函数处处不变叫偶宇称，处处只变号叫奇宇称；势能左右对称、又不简并时，束缚态必居其一。
+    definedIn: physics.quantum-mechanics.parity-and-nodes
+    anchor: def-parity
+  - id: physics.quantum-mechanics.node
+    zh: |
+      节点
+    en: |
+      node
+    brief: |
+      粒子能到的地方是一整段区间时，一维束缚态的实波函数在区间内部的零点，墙上和无穷远处的不算；波函数在节点两侧变号。
+    definedIn: physics.quantum-mechanics.parity-and-nodes
+    anchor: def-node
+  - id: physics.quantum-mechanics.delta-potential-well
+    zh: |
+      $\delta$势阱
+    en: |
+      delta potential well
+    brief: |
+      ${V(x)=-\alpha\,\delta(x)}$，$\alpha>0$，是面积保持为$\alpha$、宽趋于 0 的方阱的极限；一维里恰有一个束缚态，能量是$-\frac{m\alpha^2}{2\hbar^2}$。
+    definedIn: physics.quantum-mechanics.delta-potential
+    anchor: def-delta-well
+  - id: physics.quantum-mechanics.quantum-harmonic-oscillator
+    zh: |
+      量子谐振子
+    en: |
+      quantum harmonic oscillator
+    brief: |
+      势能是$\frac12m\omega^2x^2$的一维量子系统，能级是$\bigl(n+\frac12\bigr)\hbar\omega$，$n$从 0 起；稳定平衡附近的微小振动多半近似是它。
+    definedIn: physics.quantum-mechanics.oscillator-ladder
+    anchor: def-quantum-oscillator
+  - id: physics.quantum-mechanics.ladder-operators
+    zh: |
+      升降算符
+    en: |
+      ladder operators
+    brief: |
+      $\hat a_+$和$\hat a_-$，由$\hat x$、$\hat p$组合成；作用在谐振子的定态上，能量升高或降低一份$\hbar\omega$，在最低一级上再降就得 0。
+    definedIn: physics.quantum-mechanics.oscillator-ladder
+    anchor: def-ladder-operators
+  - id: physics.quantum-mechanics.zero-point-energy
+    zh: |
+      零点能
+    en: |
+      zero-point energy
+    brief: |
+      能量最低的束缚态，比势能最小值高出的那一份能量；谐振子的是$\frac12\hbar\omega$，冷到绝对零度也拿不走。
+    definedIn: physics.quantum-mechanics.oscillator-ladder
+    anchor: def-zero-point-energy
+  - id: physics.quantum-mechanics.hermitian-operator
+    zh: |
+      厄米算符
+    en: |
+      Hermitian operator
+    brief: |
+      能在内积里从一边挪到另一边的算符：对它的定义域里任意的$\ket\phi$、$\ket\psi$，${\braket\phi{\hat A\psi}=\braket{\hat A\phi}\psi}$；有限维时就是厄米矩阵。
+    definedIn: physics.quantum-mechanics.observables
+    anchor: def-hermitian-operator
+  - id: physics.quantum-mechanics.observable
+    zh: |
+      可观测量
+    en: |
+      observable
+    brief: |
+      测得出实数读数的物理量，如位置、动量、能量。假设它对应一个厄米算符$\hat A$。$\ket\psi$归一化、又在$\hat A$的定义域里时，平均是$\mel\psi{\hat A}\psi$。
+    definedIn: physics.quantum-mechanics.observables
+    anchor: def-observable
+  - id: physics.quantum-mechanics.matrix-element
+    zh: |
+      矩阵元
+    en: |
+      matrix element
+    brief: |
+      $\mel{e_m}{\hat A}{e_n}$，算符在正交规范基$\ket{e_n}$下的矩阵里，第$m$行第$n$列的数；算符厄米时，它和第$n$行第$m$列的数互为共轭。
+    definedIn: physics.quantum-mechanics.observables
+    anchor: def-matrix-element
+  - id: physics.quantum-mechanics.eigenstate
+    zh: |
+      本征态
+    en: |
+      eigenstate
+    brief: |
+      算符作用以后只多出一个倍数的状态，${\hat A\ket a=a\ket a}$；数学里叫特征向量。算符属于某个可观测量时，处在里面测它，每次都得$a$。
+    definedIn: physics.quantum-mechanics.observables
+    anchor: def-eigenstate
+  - id: physics.quantum-mechanics.eigenvalue
+    zh: |
+      本征值
+    en: |
+      eigenvalue
+    brief: |
+      ${\hat A\ket a=a\ket a}$里的数$a$，其中$\ket a$不是零矢量；数学里叫特征值。$\hat A$是厄米算符时，它是实数。
+    definedIn: physics.quantum-mechanics.observables
+    anchor: def-eigenstate
+  - id: physics.quantum-mechanics.central-potential
+    zh: |
+      中心势
+    en: |
+      central potential
+    brief: |
+      取实数值、不随时间变、只和粒子到原点的距离有关的势能$V(r)$。
+    definedIn: physics.quantum-mechanics.central-potentials
+    anchor: def-central-potential
+  - id: physics.quantum-mechanics.radial-equation
+    zh: |
+      径向方程
+    en: |
+      radial equation
+    brief: |
+      中心势里${u=rR}$满足的方程，样子和一维定态薛定谔方程一样，势能换成$V$加上离心项$\frac{\hbar^2l(l+1)}{2\mu r^2}$。
+    definedIn: physics.quantum-mechanics.central-potentials
+    anchor: def-radial-equation
+  - id: physics.quantum-mechanics.azimuthal-quantum-number
+    zh: |
+      角量子数
+    en: |
+      azimuthal quantum number
+    brief: |
+      中心势里的定态写成${R(r)Y_l^m}$时的$l$，取${0,1,2,\dots}$；$l$越大，波函数随方向起伏越密。
+    definedIn: physics.quantum-mechanics.central-potentials
+    anchor: def-angular-quantum-numbers
+  - id: physics.quantum-mechanics.magnetic-quantum-number
+    zh: |
+      磁量子数
+    en: |
+      magnetic quantum number
+    brief: |
+      中心势里的定态写成${R(r)Y_l^m}$时的整数$m$，从$-l$取到$l$；绕$z$轴一圈，相位转$m$圈。
+    definedIn: physics.quantum-mechanics.central-potentials
+    anchor: def-angular-quantum-numbers

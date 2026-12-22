@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-size="14" fill="currentColor">
+  <!-- 两堵墙相距 L，正中间一道厚度不计的垒，强弱记作 S：偶的能级 z cot z = −S，E = ε(2z/π)²；奇的不变。
+       横坐标 480 − 320u，u = S/(S+4)：左端垒极强，右端没有垒。纵坐标 330 − 17.5E/ε。 -->
+  <g stroke="currentColor" stroke-opacity="0.5" stroke-width="1">
+    <path d="M160 36L160 330M480 36L480 330M160 330L480 330"/>
+  </g>
+  <g fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.4">
+    <path d="M160.0 260.0C173.3 261.5 186.7 263.0 200.0 264.7C213.3 266.4 226.7 268.2 240.0 270.2C253.3 272.1 266.7 274.2 280.0 276.4C293.3 278.5 306.7 280.8 320.0 283.1C333.3 285.5 346.7 287.9 360.0 290.4C373.3 292.8 386.7 295.3 400.0 297.8C413.3 300.3 426.7 302.8 440.0 305.3C453.3 307.7 466.7 310.1 480.0 312.5"/>
+    <path d="M160.0 50.0C173.3 55.8 186.7 62.1 200.0 68.7C213.3 75.3 226.7 82.1 240.0 88.9C253.3 95.6 266.7 102.3 280.0 108.7C293.3 115.1 306.7 121.1 320.0 126.7C333.3 132.3 346.7 137.4 360.0 142.0C373.3 146.6 386.7 150.8 400.0 154.5C413.3 158.2 426.7 161.6 440.0 164.5C453.3 167.5 466.7 170.1 480.0 172.5"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="8 4">
+    <path d="M160 260L480 260M160 50L480 50"/>
+  </g>
+  <g>
+    <text x="490" y="317"><tspan font-style="italic">E</tspan>₁，偶，没有节点</text>
+    <text x="490" y="265"><tspan font-style="italic">E</tspan>₂，奇，1 个节点</text>
+    <text x="490" y="177"><tspan font-style="italic">E</tspan>₃，偶，2 个节点</text>
+    <text x="490" y="55"><tspan font-style="italic">E</tspan>₄，奇，3 个节点</text>
+  </g>
+  <g text-anchor="end">
+    <text x="150" y="265"><tspan font-style="italic">E</tspan>₁、<tspan font-style="italic">E</tspan>₂ 靠在一起</text>
+    <text x="150" y="55"><tspan font-style="italic">E</tspan>₃、<tspan font-style="italic">E</tspan>₄ 靠在一起</text>
+    <text x="150" y="335">能量 0</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="160" y="354">垒极高</text>
+    <text x="480" y="354">没有垒</text>
+    <text x="320" y="354">垒越来越矮 →</text>
+    <text x="110" y="384">两个谷</text>
+    <text x="530" y="384">并成一个谷</text>
+  </g>
+</svg>
