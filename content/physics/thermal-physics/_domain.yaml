@@ -1051,3 +1051,12 @@ glossary:
       体积、粒子数不变时，由${\frac1T=\pdvc SU{V,N}}$规定的$T$，$S$是玻尔兹曼熵。$T$为正的大系统，它就是热力学温度。
     definedIn: physics.thermal-physics.statistical-entropy
     anchor: def-statistical-temperature
+  - id: physics.thermal-physics.negative-temperature
+    zh: |
+      负温度
+    en: |
+      negative temperature
+    brief: |
+      体积、粒子数不变时，能量增加、玻尔兹曼熵反而减少的系统，统计温度小于 0。和正温度的系统接触时，净放热的几乎总是它。
+    definedIn: physics.thermal-physics.negative-temperature
+    anchor: def-negative-temperature

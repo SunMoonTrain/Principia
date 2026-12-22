@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 190" width="640" height="190" font-size="14" fill="currentColor">
+  <!-- 横轴是 -1/T，0 在 x=320，1/(300 K) 合 110 像素。T=150、300、600 K 在 100、210、265；T=-600、-300、-150 K 在 375、430、540。 -->
+  <path d="M20 110H320" fill="none" style="stroke: var(--accent, #2563eb)" stroke-width="3" />
+  <path d="M320 110H608" fill="none" style="stroke: var(--good, #15803d)" stroke-width="3" />
+  <path d="M606 104L620 110L606 116Z" style="fill: var(--good, #15803d)" />
+  <path d="M100 103V117M210 103V117M265 103V117M320 98V122M375 103V117M430 103V117M540 103V117" fill="none" stroke="currentColor" stroke-width="1.5" />
+
+  <text x="100" y="138" text-anchor="middle">150 K</text>
+  <text x="210" y="138" text-anchor="middle">300 K</text>
+  <text x="265" y="138" text-anchor="middle">600 K</text>
+  <text x="320" y="138" text-anchor="middle">无穷大</text>
+  <text x="375" y="138" text-anchor="middle">−600 K</text>
+  <text x="430" y="138" text-anchor="middle">−300 K</text>
+  <text x="540" y="138" text-anchor="middle">−150 K</text>
+
+  <path d="M430 92C410 48 230 48 213 84" fill="none" stroke="currentColor" stroke-width="1.5" />
+  <path d="M210 94L207.500 81L218 83.500Z" />
+  <text x="320" y="46" text-anchor="middle">接触时热量往左流</text>
+
+  <text x="20" y="92">冷</text>
+  <text x="620" y="92" text-anchor="end">热</text>
+  <text x="20" y="172">正的 0 K 在左边无穷远处</text>
+  <text x="620" y="172" text-anchor="end">负的 0 K 在右边无穷远处</text>
+</svg>

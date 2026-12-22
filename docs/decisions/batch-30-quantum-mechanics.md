@@ -21,6 +21,12 @@
   - `momentum-operator` 推$\dv{\expval x}t$时边界项是$xj$，`schrodinger-equation` 那里的$g(x)\to0$管不住它，要另写条件；例 2 的三角形有尖角，只能当某一刻的状态。
   - `stationary-states`：归一化的一维定态$j$处处是 0；第 5 题由总概率守恒证$\Gamma=0$引 `#thm-total-probability`，$\Gamma$是同一个记号。叠加到无穷多项时另说收敛。`wavefunction`、`schrodinger-equation` 里「第三项」都叫「干涉项」，不叫「交叉项」。
   - 第 3.2 节例 2 的$-0.65\,\mathrm{meV}$是理论值，实验量的是能级之差（约$126\,\mathrm{GHz}$）。
+  - `momentum-operator` 审查（2026-12-22）查出第 3.3 节的错：第 1 题草案的$\psi$在一端有跳跃（写稿时已换掉）；$\expval p$的定义没有写$\psi$要连续；第 5、6 题说「$\hat x\hat p$的期望值一般不是实数」，其实虚部总是$\hbar/2$，从来不是实数。
+  - 「够好的波函数」由 `momentum-operator#def-well-behaved` 定义（归一化、连续、$\pdv\psi x$分段连续、远处不超过$C/x^2$），后面各节引它，不另造说法；`free-particle` 写全领域的统一说法时和它对上。
+  - `infinite-well`：第 3.6 节漏了一句，要写上「两端为 0 的一切形状里，基态的动能最低」，`momentum-operator` 例 2 说三角形比最低的「高出不到两成」（17.8%）指着它。突然加长以后的状态有尖角，不满足 `#thm-mean-velocity` 的条件，别对它引那条定理。
+  - `uncertainty-wave-packets`：有尖角时$\expval{p^2}=\hbar^2\int\lvert\psi'\rvert^2\dd x$已由 `#def-kinetic-with-corners` 规定；第 6 题的三角形直接引 `momentum-operator` 例 2（$\frac{12\hbar^2}{a^2}$），矩形有跳跃，不能用这个式子。
+  - `free-particle` 第 6 题：$\dv{}t\expval{x^2}$在 `momentum-operator` 第 6 题（3）证过，从那里接着做。`bound-states`：$\expval K>0$引 `#thm-real-wave-momentum`（3）（$\psi'$连续），$\delta$势有尖角，引 `#def-kinetic-with-corners`。
+  - `measurement` 要讲「测过以后状态变成什么样」（`momentum-operator` 第 7 题许诺的）。
 
 约定：
 

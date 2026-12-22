@@ -969,7 +969,7 @@ glossary:
     en: |
       population inversion
     brief: |
-      高能级上的原子数多于低能级上的原子数；这时受激辐射多于吸收，光穿过介质被放大，热平衡时不可能出现。
+      高能级上的原子数多于低能级上的原子数；这时受激辐射多于吸收，光穿过介质被放大，温度为正的热平衡时不可能出现。
     definedIn: physics.optics.lasers
     anchor: def-population-inversion
   - id: physics.optics.pumping

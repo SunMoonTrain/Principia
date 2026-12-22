@@ -18,6 +18,11 @@
   - `stirling-approximation#thm-energy-sharing-peak` 只管两块一样大的爱因斯坦固体；`statistical-entropy` 要一般的情形，自己推一句。
   - `statistical-entropy#thm-entropies-agree` 只管统计温度为正的系统。`negative-temperature` 的$T$直接用 `#def-statistical-temperature`，不能说「就是热力学温度」；`boltzmann-distribution` 里热库的$T$由它等于热力学温度，引一句。
   - `statistical-entropy` 用掉的情境和数：硅里掺磷、1 TB 硬盘、橡皮筋和高分子链、黑洞、西拉德热机和兰道尔、冰的剩余熵、铅块（$\varepsilon=1.0\times10^{-21}\,\mathrm J$，`einstein-solid` 别用同一组数）。格子多大、同种分子怎样数，留给 `ideal-gas-partition-function`。
+  - `negative-temperature` 审查（2026-12-22）查出第 3.5 节的错：开头的实验不是在强磁场里突然反向，是「强磁场 → 弱磁场里突然反向 → 放回强磁场」；理想气体没有负温度，要数能量在$U$附近那一层的微观态，不能数「能量不超过$U$」的累计个数。
+  - `paramagnetism`：`negative-temperature` 已写了「室温下低能级上的质子只多百万分之几」和极化靶（高能级 85%），那一节的超极化情境换一个角度问。两能级热容公式在它第 6 题推过，热容的峰没有提，留给 `paramagnetism`。
+  - `boltzmann-distribution` 审查（2026-12-22）查出第 3.6 节的错：「等可能的小格」和热库的情形矛盾，要说「一格算一个微观态，格子均匀」；配分函数读作「够得着的微观态有多少」还缺一个条件，高处的微观态不能多得惊人（它第 4 题的蛋白质、`partition-function` 第 5 题的拉链都是反例）。第 3.0 节的情境单子漏了两处：二氧化碳弯曲振动（`equipartition` 例 1）、太阳的巴耳末线（`bohr-model` 第 8 题）。
+  - `partition-function`：简并度带下标$g_j$，不带下标的$g$是重力加速度（第 3.7 节第 5 步写的$g$要改）；「够得着的微观态」带上条件引，拉链模型回指 `boltzmann-distribution` 第 4 题一句，别重讲。`density-of-states` 的$g(\varepsilon)$带括号，第一次用时说一句和$g_j$不是一回事。
+  - `maxwell-speed-distribution` 引 `boltzmann-distribution#thm-boltzmann-density`（液体里要把整块液体当系统，势能才只和位置有关）。`grand-canonical` 的近似和误差指到 `#thm-boltzmann-distribution` 的证明。`ideal-gas-partition-function` 讲萨哈时可以兑现它第 7 题的$2\times10^7$（$10^4\,\mathrm K$、电子数密度$10^{20}\,\mathrm{m^{-3}}$）。
 
 约定：
 
