@@ -169,6 +169,9 @@ async function startServer(dataDir: string): Promise<number> {
 async function startBrowser(profile: string, width: number): Promise<Cdp> {
   const exe = BROWSERS.find((b) => fs.existsSync(b));
   if (!exe) throw new ToolError(`找不到 Edge 或 Chrome：${BROWSERS.join('、')}`);
+  // Windows 有时给父进程带上 __COMPAT_LAYER（兼容层），子进程会继承。Edge 见到它就换一个新进程、自己退出，
+  // 这里便以为浏览器没起来，新进程也没人停。所以启动前去掉。
+  const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => k.toUpperCase() !== '__COMPAT_LAYER'));
   const child = spawn(
     exe,
     [
@@ -188,7 +191,7 @@ async function startBrowser(profile: string, width: number): Promise<Cdp> {
       '--hide-scrollbars',
       'about:blank',
     ],
-    { stdio: 'ignore', windowsHide: true },
+    { stdio: 'ignore', windowsHide: true, env },
   );
   live.browser = child;
   const portFile = path.join(profile, 'DevToolsActivePort');
