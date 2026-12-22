@@ -1,0 +1,457 @@
+- id: p1
+  tier: easy
+  statement: |
+    某一时刻，一个粒子归一化的波函数在${0\le x\le a}$上是
+
+    $$
+    \psi(x)=\sqrt{\frac{105}{a^7}}\;x^2(a-x)\,e^{iqx},
+    $$
+
+    在别处是 0。这里${a=4.0\,\mathrm{nm}}$，${q=5.0\,\mathrm{nm^{-1}}}$。求$\expval x$，以 nm 为单位。
+  answer:
+    type: number
+    value: 5/2
+    unit: |
+      $\mathrm{nm}$
+  tolerance: { rel: 5.0e-3 }
+  hints:
+    - |
+      位置的期望值是${\int x|\psi|^2\,\dd x}$。先写出$|\psi|^2$，看$e^{iqx}$起不起作用。
+    - |
+      ${|e^{iqx}|=1}$，所以${|\psi|^2=\frac{105}{a^7}x^4(a-x)^2}$。被积函数是${x^5(a^2-2ax+x^2)}$，逐项积分。
+    - |
+      $$
+      \int_0^ax^5(a-x)^2\,\dd x=a^8\Bigl(\frac16-\frac27+\frac18\Bigr)=\frac{a^8}{168} .
+      $$
+
+      所以${\expval x=\frac{105}{168}a=\frac58a=2.5\,\mathrm{nm}}$。填 2.5。
+  solution: |
+    $e^{iqx}$的模是 1，对位置的概率没有影响，${|\psi|^2=\frac{105}{a^7}x^4(a-x)^2}$。于是
+
+    $$
+    \expval x=\frac{105}{a^7}\int_0^ax^5(a-x)^2\,\dd x=\frac{105}{a^7}\cdot\frac{a^8}{168}=\frac58a=2.5\,\mathrm{nm} .
+    $$
+
+    最容易找到粒子的地方，是$x^2(a-x)$最大处，${x=\frac23a\approx2.67\,\mathrm{nm}}$。两者不是一回事。平均值偏左一点，因为左边拖得长。
+
+- id: p2
+  tier: easy
+  statement: |
+    下面的波函数都是够好的，波函数随时间变时，都满足平均位置的速度那条定理的条件。哪些说法总是成立？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        如果在一段时间里$\expval p$一直是 0，那么在这段时间里，各处的$|\psi|^2$都不变
+      - |
+        设$g$取实数值，$c$是复常数，${\psi=c\,g(x)}$已经归一化。那么${\expval p=0}$
+      - |
+        两个状态的$\expval p$相同，它们的$\expval K$也就相同，因为${K=\frac{p^2}{2m}}$
+      - |
+        设$\beta$是实常数。那么${(\hat p+\beta\hat x)^2=\hat p^2+2\beta\hat x\hat p+\beta^2\hat x^2}$
+      - |
+        动量算符和动能的算符对易：对每个三阶导数连续的函数$f$，都有${\hat p\hat Kf=\hat K\hat pf}$
+    value: [2, 5]
+  hints:
+    - |
+      A 想想平均值不动时，分布还能不能变。B 把$c$提到积分外面。C 拿例 1 里不同长度的脉冲来比。D、E 把算符逐个作用上去，留心次序。
+    - |
+      A 里${\expval p=0}$只说$\expval x$不动。B 里${\psi^*\psi'=|c|^2gg'}$。
+
+      D 的左边是$\hat p+\beta\hat x$连着作用两次，展开以后两个交叉的项次序不同。E 的两边都是求三次导数。
+    - |
+      A 错：分布可以左右对称地变宽，平均位置不动。B 对：$\expval p$等于$-i\hbar|c|^2$乘一个实数，又必须是实数，只能是 0。C 错：例 1 里包络越短，$\expval K$越大，$\expval p$却不变。
+
+      D 错：展开得到的是${\beta(\hat x\hat p+\hat p\hat x)}$，和$2\beta\hat x\hat p$差一个常数。E 对：两边都是$\frac{i\hbar^3}{2m}f'''$。所以选 B、E。
+  solution: |
+    选 B、E。
+
+    A 错：由${\expval p=m\dv{\expval x}t}$，只能推出$\expval x$不动。[薛定谔方程](lesson:physics.quantum-mechanics.schrodinger-equation)第 2 题 D 的钟形波函数就是反例。它左右对称，$\expval x$和$\expval p$一直是 0，形状却越来越宽。
+
+    B 对：${\expval p=-i\hbar|c|^2\int gg'\,\dd x}$，实部是 0。它又是实数，所以是 0。写成复数的$\psi$，也可以没有平均动量。
+
+    C 错：${K=\frac{p^2}{2m}}$对单次测得的数成立，对平均值不成立，平方的平均不等于平均的平方。例 1 里把脉冲缩短，$\expval p$不变，$\expval K$变大。
+
+    D 错：展开是${\hat p^2+\beta(\hat x\hat p+\hat p\hat x)+\beta^2\hat x^2}$。由${\hat p\hat x=\hat x\hat p-i\hbar}$，它比题里的右边多出$-i\hbar\beta$。$\beta$不为 0 时，两边不相等。
+
+    E 对：两边都是对$f$求三次导数，再乘$\frac{i\hbar^3}{2m}$。$\hat K$是由$\hat p$自己连乘得来的，没有次序的问题。
+
+- id: p3
+  tier: medium
+  statement: |
+    原子干涉仪用激光把原子的波函数分成两部分。原子从激光里取走一个光子（photon），又被迫发出一个朝反方向飞的光子，前后一共得到两个光子的动量，$2\hbar k$。
+
+    一个铷-87 原子本来的波函数$\varphi(x)$是够好的，取实数值，铺开几十微米。激光照过以后，它成了
+
+    $$
+    \psi(x)=c_1\varphi(x)+c_2\varphi(x)\,e^{2ikx},\qquad |c_1|^2=0.70,\quad |c_2|^2=0.30 .
+    $$
+
+    $k$是这种光的波数，光的波长是$780.2\,\mathrm{nm}$。$\varphi$在这么短的一段里几乎不变。所以含$e^{2ikx}$或$e^{-2ikx}$的积分，正负相抵，都当作 0。
+
+    求这个原子的平均速度$\frac{\expval p}m$，以 mm/s 为单位，保留三位有效数字。取${h=6.626\times10^{-34}\,\mathrm{J\cdot s}}$，原子的质量${m=1.443\times10^{-25}\,\mathrm{kg}}$。
+  answer:
+    type: number
+    value: 0.30*2*6.626e-34/(780.2e-9*1.443e-25)*1000
+    unit: |
+      $\mathrm{mm/s}$
+  tolerance: { rel: 5.0e-3 }
+  hints:
+    - |
+      写出$\hat p\psi$，乘上$\psi^*$，看四项里哪几项积分以后留得下来。
+    - |
+      ${\hat p\bigl(\varphi e^{2ikx}\bigr)=2\hbar k\,\varphi e^{2ikx}-i\hbar\varphi'e^{2ikx}}$。干涉项都带着$e^{\pm2ikx}$，当作 0。$\varphi$取实数值，${\int\varphi\varphi'\,\dd x=0}$。
+    - |
+      留下的只有${\expval p=|c_2|^2\cdot2\hbar k=0.60\,\hbar k}$。而${\hbar k=\frac h\lambda}$，所以
+
+      $$
+      \frac{\expval p}m=\frac{0.60\times6.626\times10^{-34}}{780.2\times10^{-9}\times1.443\times10^{-25}}\,\mathrm{m/s}\approx3.53\times10^{-3}\,\mathrm{m/s} .
+      $$
+
+      填 3.53。
+  solution: |
+    先看归一化。$|\psi|^2$里的干涉项带着$e^{\pm2ikx}$，积分当作 0。所以两部分的积分各是 0.70 和 0.30，加起来是 1。
+
+    再算动量。两部分各自的贡献是
+
+    $$
+    |c_1|^2\int\varphi\,(-i\hbar\varphi')\,\dd x=0,
+    $$
+
+    $$
+    |c_2|^2\int\varphi\,\bigl(2\hbar k\varphi-i\hbar\varphi'\bigr)\,\dd x=0.30\times2\hbar k .
+    $$
+
+    两个干涉项也带着$e^{\pm2ikx}$，当作 0。所以${\expval p=0.60\,\hbar k}$，平均速度约$3.53\,\mathrm{mm/s}$。
+
+    可是没有哪个原子以这个速度飞。过一会儿，波函数分成两团，一团停在原地，一团以约$11.8\,\mathrm{mm/s}$走开。每次测量，原子整个地在其中一团里。设平均位置的速度那条定理的条件满足，平均速度说的就是两团合起来的平均位置移动得多快。
+
+- id: p4
+  tier: medium
+  statement: |
+    玻色-爱因斯坦凝聚体（Bose–Einstein condensate）里，几乎所有原子处在同一个状态。一团拉长的铷-87 凝聚体，沿长轴方向，一个原子的波函数近似正比于
+
+    $$
+    1-\frac{x^2}{b^2}\quad(|x|\le b),\qquad b=20\,\mu\mathrm m,
+    $$
+
+    在别处是 0。
+
+    求一个原子沿长轴方向的平均动能$\expval K$，再除以玻尔兹曼常量（Boltzmann constant）$k_{\mathrm B}$，折合成温度。以 pK（$10^{-12}\,\mathrm K$）为单位，保留三位有效数字。
+
+    取${\hbar=1.0546\times10^{-34}\,\mathrm{J\cdot s}}$，${m=1.443\times10^{-25}\,\mathrm{kg}}$，${k_{\mathrm B}=1.381\times10^{-23}\,\mathrm{J/K}}$。
+  answer:
+    type: number
+    value: 5*(1.0546e-34)^2/(4*1.443e-25*(20e-6)^2*1.381e-23)*1e12
+    unit: |
+      $\mathrm{pK}$
+  tolerance: { rel: 5.0e-3 }
+  hints:
+    - |
+      题里给的波函数还没有归一化。动能由$|\psi'|^2$的积分得到。
+    - |
+      令${u=\frac xb}$，${\phi=1-u^2}$，${\phi'=-\frac{2u}b}$。不必单独求归一化常数，用比值就行：
+
+      $$
+      \expval K=\frac{\hbar^2}{2m}\cdot\frac{\int(\phi')^2\,\dd x}{\int\phi^2\,\dd x} .
+      $$
+    - |
+      ${\int(\phi')^2\,\dd x=\frac{8}{3b}}$，${\int\phi^2\,\dd x=\frac{16}{15}b}$，比值是$\frac5{2b^2}$。所以
+
+      $$
+      \expval K=\frac{5\hbar^2}{4mb^2}\approx2.41\times10^{-34}\,\mathrm J .
+      $$
+
+      除以$k_{\mathrm B}$，约$1.74\times10^{-11}\,\mathrm K$。填 17.4。
+  solution: |
+    令${\phi=1-\frac{x^2}{b^2}}$，${\psi=C\phi}$。归一化要求${C^2\int\phi^2\,\dd x=1}$，所以动能里出现的是两个积分之比。用${u=\frac xb}$当变量：
+
+    $$
+    \int(\phi')^2\,\dd x=\frac1b\int_{-1}^14u^2\,\dd u=\frac8{3b},\qquad
+    \int\phi^2\,\dd x=b\int_{-1}^1(1-u^2)^2\,\dd u=\frac{16}{15}b .
+    $$
+
+    比值是$\frac5{2b^2}$，${\expval K=\frac{5\hbar^2}{4mb^2}\approx2.41\times10^{-34}\,\mathrm J}$，折合约$17.4\,\mathrm{pK}$。
+
+    波函数取实数值，平均动量是 0，动能却不是 0。它来自$\psi$从中间到两头的缓慢起伏，小得惊人。做这类实验时，气体的温度常在$100\,\mathrm{nK}$上下，是它的几千倍。凝聚体的波函数铺得很宽，沿长轴几乎没有动能。
+
+    ${x=\pm b}$处有尖角，不过那里${\psi=0}$，用$\psi''$逐段算，结果一样。真实的波函数在两头是平滑地降到 0 的，这个数只是估计。
+
+- id: p5
+  tier: hard
+  statement: |
+    1999 年前后，几个实验组学会了用激光在凝聚体的波函数上「刻」相位（phase）。激光极短地照一下，光的强弱沿$x$变化。
+
+    照的这段时间$\tau$里，一个原子多了势能$V(x)$。$\tau$极短，方程里别的项都可以略去，只留下${i\hbar\pdv\psi t=V(x)\psi}$。照之前的波函数$\psi_0$是够好的。$V$取实数值，连续、有界，$V'$有界，除有限个点外连续，在这些点处左、右极限都存在。
+
+    （1）求刚照完时的波函数$\psi$。如果这时拍照，原子的疏密变了吗？
+
+    （2）证明：$\expval p$增加了${-\tau\int V'|\psi_0|^2\,\dd x}$。它和经典力学里的哪条定理对应？
+
+    （3）设$\psi_0$取实数值。证明：$\expval K$增加了${\frac{\tau^2}{2m}\int(V')^2|\psi_0|^2\,\dd x}$。用经典的话怎样解释？
+
+    （4）$\psi_0$仍取实数值。有一种做法是只照半边。0 的左边${V=V_0}$，$w$的右边${V=0}$，中间均匀地降下来。照的强弱取成${\frac{V_0\tau}\hbar=\pi}$。
+
+    $w$很小，这一段里可以认为$\psi_0$处处等于$\psi_0(0)$，它不是 0。$\expval p$和$\expval K$增加的量，各怎样随$w$变？能不能让$w$直接等于 0？
+  hints:
+    - |
+      （1）在每个取定的$x$处，这是一个关于$t$的一阶方程。
+
+      （2）（3）对${\psi=\psi_0e^{i\theta(x)}}$求导，再算两个积分。（4）只有${0<x<w}$处的$V'$不为 0。
+    - |
+      （1）${\psi=\psi_0e^{i\theta}}$，${\theta=-\frac{V(x)\tau}\hbar}$。
+
+      （2）${\psi^*\hat p\psi=\psi_0^*\hat p\psi_0+\hbar\theta'|\psi_0|^2}$。（3）$\psi_0$取实数值时，${|\psi'|^2=(\psi_0')^2+(\theta')^2\psi_0^2}$。
+
+      （4）在${0<x<w}$里，${V'=-\frac{V_0}w}$。
+    - |
+      （1）取定$x$，方程的解是${\psi=\psi_0(x)\,e^{i\theta(x)}}$，${\theta(x)=-\frac{V(x)\tau}\hbar}$。$\theta$是实数，所以${|\psi|^2=|\psi_0|^2}$。刚照完就拍照，疏密没有变。
+
+      （2）求导得${\psi'=(\psi_0'+i\theta'\psi_0)\,e^{i\theta}}$，所以${\psi^*\hat p\psi=\psi_0^*\hat p\psi_0+\hbar\theta'|\psi_0|^2}$。对$x$积分，$\expval p$增加的是
+
+      $$
+      \hbar\int\theta'|\psi_0|^2\,\dd x=-\tau\int V'|\psi_0|^2\,\dd x .
+      $$
+
+      $-V'$是原子在$x$处受的力，乘上时间$\tau$就是冲量（impulse）。这正是[动量定理](lesson:physics.newtonian-mechanics.momentum-impulse#thm-impulse-momentum)：平均动量的增加，等于平均的冲量。
+
+      （3）$V$连续，$V'$有界，所以$\psi$仍是够好的。动能可以用$|\psi'|^2$来算。$\psi_0$取实数值时，$\psi_0'$和$i\theta'\psi_0$一个是实数，一个是纯虚数或 0，于是
+
+      $$
+      |\psi'|^2=(\psi_0')^2+(\theta')^2\psi_0^2 .
+      $$
+
+      第一项就是原来的动能。第二项乘$\frac{\hbar^2}{2m}$再积分，得到${\frac{\tau^2}{2m}\int(V')^2|\psi_0|^2\,\dd x}$。
+
+      经典的说法是，在$x$处的原子原来平均不动，得到动量$-V'(x)\tau$。动能多出它的平方除以$2m$，再按$|\psi_0|^2$平均。
+
+      （4）在${0<x<w}$里，${V'=-\frac{V_0}w}$，别处是 0。所以
+
+      $$
+      \Delta\expval p=\tau\cdot\frac{V_0}w\cdot w\,\psi_0(0)^2=\pi\hbar\,\psi_0(0)^2,
+      $$
+
+      $$
+      \Delta\expval K=\frac{\tau^2}{2m}\cdot\frac{V_0^2}{w^2}\cdot w\,\psi_0(0)^2=\frac{\pi^2\hbar^2}{2mw}\,\psi_0(0)^2 .
+      $$
+
+      平均动量增加多少和$w$无关。$w$减半，受力的原子少了一半，每个受的力却大了一倍。动能的增加和$w$成反比。
+
+      $w$不能等于 0。那时$\psi$在${x=0}$处有跳跃，从$-\psi_0(0)$变成相反的数，不再是够好的波函数。$w$趋于 0 时，平均动能趋于无穷大。况且动能太大时，略去动能项这一步也不再成立。
+  reference: |
+    （1）$\psi=\psi_0e^{-iV\tau/\hbar}$，$|\psi|^2$不变。
+
+    （2）$\Delta\expval p=\hbar\int\theta'|\psi_0|^2=-\tau\int V'|\psi_0|^2$，对应动量定理（力乘时间）。不要求$\psi_0$取实数值。
+
+    （3）交叉项$2\Re(\psi_0'\cdot(-i)\theta'\psi_0)=0$用到$\psi_0$取实数值；否则多一项$\frac\hbar m\int\theta'\,\psi_0^*\hat p\psi_0$的实部。经典解释：各处得到的冲量的平方除以$2m$再平均。
+
+    （4）$\Delta\expval p=\pi\hbar\psi_0(0)^2$，与$w$无关；$\Delta\expval K=\frac{\pi^2\hbar^2}{2mw}\psi_0(0)^2\propto\frac1w$。$w\to0$时$\psi$有跳跃，动能发散，略去动能项的近似也不成立。两条理由答出一条就算对，能说出「跳跃不是够好的波函数」最好。
+
+    实验：1999 年汉诺威、2000 年前后美国国家标准与技术研究院的两组人用这个办法在凝聚体里做出暗孤子。不要求答出。
+
+- id: p6
+  tier: hard
+  statement: |
+    （1）设$f(x)$有连续的导数，$f(\hat x)$表示乘上$f(x)$。证明${\comm{f(\hat x)}{\hat p}=i\hbar f'(\hat x)}$。再证明${\comm{\hat x}{\hat p^2}=2i\hbar\hat p}$。
+
+    （2）设某一时刻的$\psi$是够好的。证明：${\int\psi^*\hat x\hat p\psi\,\dd x}$的虚部总是$\frac\hbar2$，所以它不能当作一个物理量的平均值。把$\hat x\hat p$换成${\frac12(\hat x\hat p+\hat p\hat x)}$，算出的就是实数。
+
+    （3）设$\psi(x,t)$满足平均位置的速度那条定理的条件。证明
+
+    $$
+    \dv{}t\expval{x^2}=\frac1m\int\psi^*(\hat x\hat p+\hat p\hat x)\psi\,\dd x .
+    $$
+
+    它和经典粒子的哪个式子对应？
+
+    （4）在（3）里，设某一时刻$\psi$取实数值。这一刻$\expval{x^2}$变化得多快？
+  hints:
+    - |
+      （1）让两边作用在一个函数上。（2）一个复数减去它的共轭，等于$2i$乘它的虚部。
+
+      （3）照平均位置的速度那条定理的证明，把$x$换成$x^2$。（4）用（3）和（2）。
+    - |
+      （1）第二个式子可以用${\hat x\hat p^2-\hat p^2\hat x=(\hat x\hat p-\hat p\hat x)\hat p+\hat p(\hat x\hat p-\hat p\hat x)}$。
+
+      （2）相减以后，被积函数是${-i\hbar x\bigl(|\psi|^2\bigr)'}$，再分部积分。
+
+      （3）先得到${\dv{}t\expval{x^2}=2\int xj\,\dd x}$，再把$j$写开。
+    - |
+      （1）对可导的函数$g$，
+
+      $$
+      f\hat pg-\hat p(fg)=-i\hbar fg'+i\hbar(f'g+fg')=i\hbar f'g .
+      $$
+
+      所以${\comm{f(\hat x)}{\hat p}=i\hbar f'(\hat x)}$。再看第二个。中间加上又减去$\hat p\hat x\hat p$，得
+
+      $$
+      \hat x\hat p^2-\hat p^2\hat x=\comm{\hat x}{\hat p}\hat p+\hat p\comm{\hat x}{\hat p}=2i\hbar\hat p .
+      $$
+
+      （2）记${A=\int\psi^*\hat x\hat p\psi\,\dd x=-i\hbar\int x\psi^*\psi'\,\dd x}$。远处${|x\psi^*\psi'|\le\frac{C^2}{|x|^3}}$，积分收敛。减去它的共轭：
+
+      $$
+      A-A^*=-i\hbar\int x\bigl(|\psi|^2\bigr)'\,\dd x=-i\hbar\Bigl(\Bigl[x|\psi|^2\Bigr]_{-\infty}^{+\infty}-\int|\psi|^2\,\dd x\Bigr)=i\hbar .
+      $$
+
+      端点项趋于 0，因为${|x||\psi|^2\le\frac{C^2}{|x|^3}}$。所以$A$的虚部是$\frac\hbar2$，不管$\psi$是什么样。实数的测量结果，平均起来不会是这样一个数。
+
+      再看另一种写法。由${\hat p\hat x=\hat x\hat p-i\hbar}$，
+
+      $$
+      \frac12(\hat x\hat p+\hat p\hat x)=\hat x\hat p-\frac{i\hbar}2 .
+      $$
+
+      算出的数是${A-\frac{i\hbar}2}$，正好是$A$的实部。
+
+      （3）远处${x^2|\psi|^2\le\frac{C^2}{x^2}}$，$\expval{x^2}$存在。在$[a,b]$上，
+
+      $$
+      \dv{}t\int_a^bx^2|\psi|^2\,\dd x=-\int_a^bx^2\pdv jx\,\dd x=-x^2j\Big|_a^b+2\int_a^bxj\,\dd x .
+      $$
+
+      ${|x^2j|\le\frac\hbar m\cdot\frac{C^2}{x^2}}$趋于 0，${|xj|\le\frac\hbar m\cdot\frac{C^2}{|x|^3}}$，积分收敛。这些界都和$t$无关。照那条定理的办法，先对时间积分再取极限，得到${\dv{}t\expval{x^2}=2\int xj\,\dd x}$。
+
+      $mj$是$\psi^*\hat p\psi$的实部，因为${j=\frac\hbar m\Im\bigl(\psi^*\pdv\psi x\bigr)}$。所以${2m\int xj\,\dd x}$是$2A$的实部，由（2），它等于${\int\psi^*(\hat x\hat p+\hat p\hat x)\psi\,\dd x}$。
+
+      经典粒子有${\dv{}t(x^2)=2x\dv xt=\frac{2xp}m}$。量子力学里，$2xp$换成了${\hat x\hat p+\hat p\hat x}$。
+
+      （4）$\psi$取实数值时，$A$是$-i\hbar$乘一个实数，实部是 0。所以这一刻$\expval{x^2}$的变化率是 0。这只是一瞬间的事，以后一般会变。
+  reference: |
+    （1）作用在试验函数上直接算。第二式也可以用第一式类似的办法直接求两次导数。
+
+    （2）$A-A^*=i\hbar$，$\Im A=\frac\hbar2$，和$\psi$无关。要写出端点项$x|\psi|^2\to0$。有尖角时逐段分部积分，$x|\psi|^2$连续，中间各点抵消。
+
+    （3）$\dv{}t\expval{x^2}=2\int xj\,\dd x=\frac1m\int\psi^*(\hat x\hat p+\hat p\hat x)\psi\,\dd x$；边界项是$x^2j$。对应$\dv{}t(x^2)=\frac{2xp}m$。交换极限和求导的说明和讲解里一样即可。
+
+    （4）0。答成「以后一直不变」不对。
+
+- id: p7
+  tier: thinking
+  statement: |
+    1980 年，有人发表了单独一个离子的照片。阱里只有一个钡离子，激光照着它，它不停地吸收光子再放出来，相机曝光很久，得到一个亮斑。真实的亮斑主要是镜头造成的，离子自己铺开的范围比它小得多。
+
+    设想镜头好到每收到一个光子，就准确地知道离子这一刻在哪里。照片上的亮斑就是许多次位置测量攒出来的，测的都是这一个离子。讲解里却说，$\expval x$是许多个同样状态的粒子各测一次的平均。
+
+    （1）实验告诉我们：测过一次位置，紧接着再测，结果几乎和刚才一样。设测量以前的状态是$\psi$。在极短的时间里连着测一万次，取平均，得到的是$\psi$的$\expval x$吗？$\psi$里的信息用上了几次？
+
+    （2）由（1）里的实验事实，说明测过一次以后，离子的状态一般不再是$\psi$。
+
+    （3）激光还有一个作用，它不断地把离子冷却。设想每次测量以后，隔一段时间，离子又回到同一个状态$\psi$。这时照片上的亮斑说的是什么？它和讲解里的说法矛盾吗？
+
+    （4）一团凝聚体里有一百万个原子，只拍一张照片，为什么就能读出$|\psi|^2$？和（3）里的照片比，两种做法各自重复了什么？
+  hints:
+    - |
+      （1）第一次测量的结果由$|\psi|^2$定。后面的九千九百九十九次呢？
+
+      （3）讲解里的说法，要紧的是「许多个粒子」，还是「同样的状态」？
+    - |
+      （1）后面的结果都和第一次差不多，平均值也就和第一次差不多。
+
+      （2）假设状态还是$\psi$，那么紧接着再测，结果应该照什么分布？和实验比一比。
+
+      （3）每测一次以前，离子都处在什么状态？
+    - |
+      （1）不是。第一次的结果照$|\psi|^2$随机出现，后面的几乎都和它一样。取平均得到的，差不多就是第一次的那个数。
+
+      把离子重新备好，从头再来，这个数又会不同。$\psi$里的信息只用上了一次，测一万次和测一次没有多少差别。
+
+      （2）假设测过以后状态仍是$\psi$。那么再测一次，结果又该照$|\psi|^2$分布，可以落在离刚才很远的地方。实验里却总在刚才那个位置附近。所以测过以后，状态一般已经不是$\psi$，它的概率密度集中在刚才的位置附近。
+
+      只有一种情形看不出差别：$\psi$本来就集中在比测量误差还小的范围里。状态到底变成什么样，见[测量与统计诠释](lesson:physics.quantum-mechanics.measurement)。
+
+      （3）这时每次测量以前，离子都重新处在$\psi$。测许多次，每次的结果都照$|\psi|^2$分布，彼此没有关系。亮斑的疏密说的就是$|\psi|^2$，亮斑的平均位置就是$\expval x$。
+
+      它和讲解的说法不矛盾。要紧的不是有许多个粒子，是每次测量以前状态都是同一个$\psi$。一个离子重新准备一万次，和一万个同样准备的离子各测一次，得到的分布一样。
+
+      真实的激光冷却只做到大致如此。离子回到的不是一个完全确定的$\psi$，相邻两次散射之间，它也不一定来得及回去。
+
+      （4）凝聚体里，一百万个原子几乎都处在同一个状态。拍一张照片，就是一百万个粒子各测一次。它重复的是粒子，同一时刻有许多份。
+
+      第（3）问里只有一个粒子，重复的是准备，一次接一次。两种做法的共同点，是每次测量面对的都是刚备好的$\psi$。
+  reference: |
+    （1）不是$\expval x$，约等于第一次的结果。独立的样本只有一个。
+
+    （2）反证：若状态仍是$\psi$，第二次的结果应独立地按$|\psi|^2$分布，和「紧接着再测几乎一样」矛盾。能指出$\psi$本来就很窄时看不出差别更好。不要求说状态变成什么，不要求「坍缩」这个词。
+
+    （3）不矛盾。关键是每次测量前都重新准备成$\psi$。亮斑给出$|\psi|^2$，中心给出$\expval x$。能说出真实冷却后的离子一般不能用单独一个波函数描述的，更好。
+
+    （4）凝聚体：许多个粒子同时各测一次。离子：同一个粒子，重新准备许多次。两者都满足「同样的状态、各测一次」。
+
+    史实：诺伊豪泽、霍恩施塔特、托舍克、德默尔特，1980 年，钡离子。
+
+- id: p8
+  tier: thinking
+  statement: |
+    玻恩（Max Born）的墓在哥廷根，墓碑上刻着一个式子：
+
+    $$
+    pq-qp=\frac h{2\pi i} .
+    $$
+
+    $q$是位置，$p$是动量。1925 年夏天，他看出海森伯（Werner Heisenberg）刚写出的那种古怪乘法就是矩阵的乘法，然后得到了这个式子。那时还没有薛定谔方程，$q$和$p$是两张数表，也就是矩阵。
+
+    （1）这个式子和${\comm{\hat x}{\hat p}=i\hbar}$是一回事吗？
+
+    （2）设$P$、$Q$是两个$n$阶方阵。先证明$PQ$和$QP$的[迹](lesson:math.linear-algebra.eigenvalues#def-trace)（trace，主对角元之和）相等。再说明：不管两个方阵怎样取，$PQ-QP$都不会等于$\frac h{2\pi i}$乘单位矩阵。
+
+    （3）把多项式${c_0+c_1x+c_2x^2+\cdots}$的系数从上到下排成一列。写出「求导」的矩阵$D$和「乘$x$」的矩阵$X$，它们都有无穷多行、无穷多列。验证${DX-XD}$是单位矩阵。（2）的证明为什么管不到它们？
+
+    （4）计算机只存得下有限的表。两个矩阵都只留下左上角的$N$阶方阵，字母不改。这时${DX-XD}$成了什么？还能不能放心地用它？
+  hints:
+    - |
+      （1）用${\frac1i=-i}$。（2）把两个迹都写成二重求和。
+
+      （3）看$x^k$求导、乘$x$以后各变成什么。（4）先拿${N=3}$算一算，再看主对角元之和。
+    - |
+      （2）${\tr(PQ)=\sum_i\sum_jP_{ij}Q_{ji}}$，两个求和可以交换次序。单位矩阵的迹是$n$。
+
+      （3）$x^k$求导得$kx^{k-1}$，乘$x$以后次数加 1。写出两个乘积的主对角元，它们各自加起来是多少？
+
+      （4）最后一行会出问题：$x^{N-1}$乘$x$以后，结果存不下了。
+    - |
+      （1）是一回事。${\frac h{2\pi i}=\frac\hbar i=-i\hbar}$。换成这一节的记号，它说的是${\hat p\hat x-\hat x\hat p=-i\hbar}$。两边变号，就是${\comm{\hat x}{\hat p}=i\hbar}$。
+
+      （2）由矩阵乘法，
+
+      $$
+      \tr(PQ)=\sum_{i=1}^n\sum_{j=1}^nP_{ij}Q_{ji}=\sum_{j=1}^n\sum_{i=1}^nQ_{ji}P_{ij}=\tr(QP) .
+      $$
+
+      所以$PQ-QP$的迹总是 0。可是$\frac h{2\pi i}$乘$n$阶单位矩阵，迹是$\frac{nh}{2\pi i}$，不是 0。两者不可能相等，不管$n$多大。
+
+      （3）$x^k$的系数排在第$k+1$行，$k$从 0 起。求导把它变成$kx^{k-1}$，乘$x$把它变成$x^{k+1}$，所以
+
+      $$
+      D=\begin{pmatrix}0&1&0&\cdots\\0&0&2&\cdots\\0&0&0&\cdots\\\vdots&\vdots&\vdots&\end{pmatrix},\qquad
+      X=\begin{pmatrix}0&0&0&\cdots\\1&0&0&\cdots\\0&1&0&\cdots\\\vdots&\vdots&\vdots&\end{pmatrix} .
+      $$
+
+      先乘$x$再求导，$x^k$变成$(k+1)x^k$。先求导再乘$x$，变成$kx^k$。相减正好是$x^k$，所以${DX-XD}$是单位矩阵。
+
+      第（2）问的证明要把主对角元加起来。这里两个乘积的主对角元分别是$1,2,3,\dots$和$0,1,2,\dots$，加起来都是无穷大。两个无穷大相减没有意义，证明就停在这里。
+
+      所以，要让位置和动量的矩阵满足玻恩的式子，表就必须有无穷多行、无穷多列。记下粒子的状态，有限个数也就不够。波函数正是这样，它在无穷多个位置上各有一个值。
+
+      （4）${N=3}$时，
+
+      $$
+      DX=\begin{pmatrix}1&0&0\\0&2&0\\0&0&0\end{pmatrix},\qquad
+      XD=\begin{pmatrix}0&0&0\\0&1&0\\0&0&2\end{pmatrix} .
+      $$
+
+      相减，主对角线上是$1,1,-2$。一般的$N$，前面$N-1$个是 1，最后一个是$-(N-1)$，加起来正好是 0，和（2）相符。
+
+      所以毛病全挤在最后一行。多项式的次数低于$N-1$时，用不到最后一行，算出的仍然对。次数到了$N-1$，结果就错了。用有限的表算量子力学也是这样：表要取得足够大，让状态几乎用不到边上的几行。
+  reference: |
+    （1）$\frac h{2\pi i}=-i\hbar$，同一个式子，两边差一个负号。
+
+    （2）$\tr(PQ)=\tr(QP)$，左边迹为 0，右边迹为$\frac{nh}{2\pi i}\ne0$。
+
+    （3）$D$在主对角线上方一排是$1,2,3,\dots$，$X$在主对角线下方一排都是 1。$DX-XD=I$。迹发散，（2）的论证失效。结论：表必须是无穷的。注意「迹的论证失效」只说明不矛盾，存在性由具体的$D$、$X$给出。
+
+    （4）对角线是$1,\dots,1,-(N-1)$。截断的误差集中在最后一行；状态用不到边上时仍可用。能说出「有限的表里永远不能处处满足」的算完整。
+
+    史实：玻恩先得到对角元的部分，猜其余为 0，由约当证明。不要求答出。

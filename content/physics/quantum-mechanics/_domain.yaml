@@ -333,3 +333,48 @@ glossary:
       $j=\frac\hbar m\Im\bigl(\psi^*\pdv\psi x\bigr)$；势能取实数值、$\psi$归一化时，它是每秒净流过$x$处的概率，向右为正。
     definedIn: physics.quantum-mechanics.schrodinger-equation
     anchor: def-probability-current
+  - id: physics.quantum-mechanics.expectation-value
+    zh: |
+      期望值
+    en: |
+      expectation value
+    brief: |
+      许多个处在同样状态的粒子，各测一次同一个量，结果的平均值；位置的期望值是${\int x|\psi|^2\,\dd x}$，$\psi$是归一化的波函数。
+    definedIn: physics.quantum-mechanics.momentum-operator
+    anchor: def-expectation-value
+  - id: physics.quantum-mechanics.operator
+    zh: |
+      算符
+    en: |
+      operator
+    brief: |
+      把函数变成函数的线性规则，写作$\hat A$；位置、动量、动能各有自己的算符，用来由波函数算期望值。
+    definedIn: physics.quantum-mechanics.momentum-operator
+    anchor: def-operator
+  - id: physics.quantum-mechanics.momentum-operator
+    zh: |
+      动量算符
+    en: |
+      momentum operator
+    brief: |
+      一维时是$\hat p=-i\hbar\pdv{}x$；$\psi$归一化、处处连续时，动量的期望值是${\int\psi^*\hat p\psi\,\dd x}$。它作用在平面波$e^{ikx}$上，等于乘上动量$\hbar k$。
+    definedIn: physics.quantum-mechanics.momentum-operator
+    anchor: def-momentum-operator
+  - id: physics.quantum-mechanics.commutator
+    zh: |
+      对易子
+    en: |
+      commutator
+    brief: |
+      ${\comm{\hat A}{\hat B}=\hat A\hat B-\hat B\hat A}$，说两个算符换了先后，结果差多少；位置和动量的是${\comm{\hat x}{\hat p}=i\hbar}$。
+    definedIn: physics.quantum-mechanics.momentum-operator
+    anchor: def-commutator
+  - id: physics.quantum-mechanics.de-broglie-relations
+    zh: |
+      德布罗意关系
+    en: |
+      de Broglie relations
+    brief: |
+      能量为$E$、动量为$p$的实物粒子，伴随的波频率是$\nu=\frac Eh$，波长是$\lambda=\frac hp$；写成$E=\hbar\omega$、$p=\hbar k$是一回事。
+    definedIn: physics.quantum-mechanics.matter-waves
+    anchor: def-de-broglie

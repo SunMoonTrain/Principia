@@ -27,6 +27,7 @@
   - `uncertainty-wave-packets`：有尖角时$\expval{p^2}=\hbar^2\int\lvert\psi'\rvert^2\dd x$已由 `#def-kinetic-with-corners` 规定；第 6 题的三角形直接引 `momentum-operator` 例 2（$\frac{12\hbar^2}{a^2}$），矩形有跳跃，不能用这个式子。
   - `free-particle` 第 6 题：$\dv{}t\expval{x^2}$在 `momentum-operator` 第 6 题（3）证过，从那里接着做。`bound-states`：$\expval K>0$引 `#thm-real-wave-momentum`（3）（$\psi'$连续），$\delta$势有尖角，引 `#def-kinetic-with-corners`。
   - `measurement` 要讲「测过以后状态变成什么样」（`momentum-operator` 第 7 题许诺的）。
+  - `free-particle` 要讲清「开头在一段以外都是 0 的$\psi$，为什么会铺到远处」，第 3.7 节的「为什么散开」可以接上（`momentum-operator` 平均速度定理后面有链接指过去）。
 
 约定：
 

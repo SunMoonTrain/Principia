@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 450" width="620" height="450" font-size="14" fill="currentColor">
+  <!-- 尖角在 x = 280。蓝色实线：圆角宽 80（240 到 320）；虚线：圆角宽 40（260 到 300）。
+       第一行斜率 0.5：y = 45 + 0.5|d|，圆角里 y = 45 + 0.5(d²/(2ε) + ε/2)，ε = 40、20。
+       第二行 0 在 y = 215，两侧高 35。第三行 0 在 y = 290，方块深 70、140，面积都是 5600。 -->
+  <text x="280" y="32" text-anchor="middle">圆角</text>
+  <text x="40" y="100" font-style="italic">ψ</text>
+  <path d="M80 145L240 65Q280 45 320 65L480 145" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2"/>
+  <path d="M240 65L260 55Q280 45 300 55L320 65" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+  <text x="36" y="220" font-style="italic">ψ′</text>
+  <line x1="80" y1="215" x2="480" y2="215" stroke="currentColor" stroke-width="1" stroke-opacity="0.5"/>
+  <text x="492" y="220">0</text>
+  <path d="M80 180L240 180L320 250L480 250" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2"/>
+  <path d="M240 180L260 180L300 250L320 250" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+  <text x="34" y="295" font-style="italic">ψ″</text>
+  <line x1="80" y1="290" x2="480" y2="290" stroke="currentColor" stroke-width="1" stroke-opacity="0.5"/>
+  <text x="492" y="295">0</text>
+  <path d="M240 290L240 360L320 360L320 290Z" fill="var(--accent, #2563eb)" fill-opacity="0.18"/>
+  <path d="M80 290L240 290L240 360L320 360L320 290L480 290" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2"/>
+  <path d="M260 290L260 430L300 430L300 290" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="335" y="385">圆角窄一半，方块深一倍，</text>
+  <text x="335" y="408">两个方块的面积相等</text>
+</svg>

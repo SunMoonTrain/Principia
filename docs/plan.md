@@ -3102,6 +3102,13 @@ math.analysis.completeness:
     - `microstates` 第 6 题：合起来的多重性不一定先增后减，最大值可以落在两头，分三种情形写。`boltzmann-distribution` 第 6 题草案引的「第 3 题」已经换了，写到时重新对。
     - `brownian-motion`：略去开头一段的误差只是朗之万模型自己的；真实的水有惯性，1 秒时小万分之几，正文写明、不证。第 8 题换成氧的扩散（原稿和 `random-walks` 第 3 题撞）。
     - 收尾要补标：「均方根距离」在 `random-walks`、`gamblers-ruin`；「布朗运动」在 `random-walks`、`kinetic-theory`。
+  - 第二波两节 2026-12-22 写完、审完、并回：`schrodinger-equation` 77 分钟（重要 3、小问题 14），`stirling-approximation` 70 分钟（重要 2、小问题 10），都改了，各由新开的会话复核通过。标准答案没有错的。
+    - `schrodinger-equation`：初始波函数定下以后各刻的波函数，唯一性在 `#thm-initial-state` 证了，后面不用再写「这里不证」。概率守恒的条件是有一个趋于 0 的$g(x)$整段时间管住波函数和它的导数，管不住平均位置要的$xj$。
+    - `stirling-approximation`：两能级的多重性引 `#thm-binary-multiplicity`，误差有上界。原稿和已写的题撞了两处（洗牌、条件期望第 8 题），换成替换密码和分子。
+  - 第三波两节 2026-12-22 写完、审完、并回：`statistical-entropy` 78 分钟（重要 2、小问题 14），`momentum-operator` 79 分钟（重要 1、小问题 11），都改了，各由新开的会话复核通过。标准答案没有错的。
+    - `statistical-entropy`：由等概率假设只推得出「等得够久几乎总在总熵最大处附近」，沿途每一刻往哪边挪它不管，两件事分开写。统计温度等于热力学温度的那条定理只管温度为正的系统。
+    - `momentum-operator`：平均速度定理的条件管的是整段时间，只查开头一刻不够；有尖角的波函数过一会儿就不满足。「够好的波函数」在 `#def-well-behaved` 有准确的定义，后面各节引它。有尖角时动能另作规定（`#def-kinetic-with-corners`）。
+    - 修订让每节长 2 到 8 分钟，多的是条件和误差；写稿的交代里已经写明留余地。
 
 **分工**：一共三个 agent：写代码、写内容、审内容。开发台阶 8、9 由写内容 agent 和审内容 agent 执行。写内容和审内容必须是两个独立会话。
 
