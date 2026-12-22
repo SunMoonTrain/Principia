@@ -23,11 +23,14 @@
   - 第 3.2 节例 2 的$-0.65\,\mathrm{meV}$是理论值，实验量的是能级之差（约$126\,\mathrm{GHz}$）。
   - `momentum-operator` 审查（2026-12-22）查出第 3.3 节的错：第 1 题草案的$\psi$在一端有跳跃（写稿时已换掉）；$\expval p$的定义没有写$\psi$要连续；第 5、6 题说「$\hat x\hat p$的期望值一般不是实数」，其实虚部总是$\hbar/2$，从来不是实数。
   - 「够好的波函数」由 `momentum-operator#def-well-behaved` 定义（归一化、连续、$\pdv\psi x$分段连续、远处不超过$C/x^2$），后面各节引它，不另造说法；`free-particle` 写全领域的统一说法时和它对上。
-  - `infinite-well`：第 3.6 节漏了一句，要写上「两端为 0 的一切形状里，基态的动能最低」，`momentum-operator` 例 2 说三角形比最低的「高出不到两成」（17.8%）指着它。突然加长以后的状态有尖角，不满足 `#thm-mean-velocity` 的条件，别对它引那条定理。
+  - `infinite-well`：第 3.6 节漏了一句，要写上「两端为 0 的一切形状里，基态的动能最低」，`momentum-operator` 例 2 的话指着它：最低的只比三角形小不到两成（17.8%）；反过来说，三角形比最低的高 21.6%（$\frac{12}{\pi^2}$），两个百分数别混。突然加长以后的状态有尖角，不满足 `#thm-mean-velocity` 的条件，别对它引那条定理。
   - `uncertainty-wave-packets`：有尖角时$\expval{p^2}=\hbar^2\int\lvert\psi'\rvert^2\dd x$已由 `#def-kinetic-with-corners` 规定；第 6 题的三角形直接引 `momentum-operator` 例 2（$\frac{12\hbar^2}{a^2}$），矩形有跳跃，不能用这个式子。
   - `free-particle` 第 6 题：$\dv{}t\expval{x^2}$在 `momentum-operator` 第 6 题（3）证过，从那里接着做。`bound-states`：$\expval K>0$引 `#thm-real-wave-momentum`（3）（$\psi'$连续），$\delta$势有尖角，引 `#def-kinetic-with-corners`。
   - `measurement` 要讲「测过以后状态变成什么样」（`momentum-operator` 第 7 题许诺的）。
   - `free-particle` 要讲清「开头在一段以外都是 0 的$\psi$，为什么会铺到远处」，第 3.7 节的「为什么散开」可以接上（`momentum-operator` 平均速度定理后面有链接指过去）。
+  - **平面波代替波包的条件**（`free-particle` 审查，2026-12-22）：要的是波数的散布够小，不是「波包够长」。散开了很久的波包很长，波数却散得很开，没有哪一列平面波能代替它；反过来，波数散布小，波包一定长。第 3.7 节第 1 步、第 8 题和第 4.3 节第 1 条没有写这一点。`scattering-states`、`tunneling` 引 `free-particle#def-plane-wave-idealization` 时，条件写成「波数散布小到$T(k)$在这一段里几乎不变」；共振透射$T$变得快，单独说。
+  - `infinite-well` 给后面的（复核，2026-12-22）：`bound-states` 要自己证能量下界、不简并、$V$有有限跳跃时$\psi'$连续，衔接条件把无限高的墙除外（墙上$\psi'$可以跳）。`three-dimensional-box` 可直接用一维的$E_n$、$\psi_n$和展开；正弦的乘积能展开三维的形状，那里没有证。`hilbert-space` 引 `infinite-well#thm-well-expansion` 要带条件（连续、分段光滑、两端为 0），有跳跃时只有平方平均收敛；第 3 题的常数波函数正是有跳跃的，要引它后面的边界情况；无穷多项的和不一定严格满足薛定谔方程，$\sum\lvert c_n\rvert^2E_n$也可能发散。
+  - `free-particle` 给后面的：`hilbert-space`、`observables` 用「这里照物理的办法用……」那句话时，自己说明管的是「函数空间的完备」「厄米和自伴」，那一节的清单里没有列这两件。`measurement` 可用第 5 题（3）：很久以后局部波数约是$\frac{mx}{\hbar t}$，让粒子自由飞很久、看它飞到哪里，就是测动量。`oscillator-ladder` 可回指第 7 题（3）的「谐振子里任何波包过一个周期都复原」，不必重问。
   - **「定态」的定义**（`stationary-states`，2026-12-22）：满足$\hat H\psi=E\psi$、$E$是实数，而且$\psi$能归一化、或在整条直线上有界。$V=0$的$e^{\kappa x}$、谐振势里$E=0.49\hbar\omega$在远处飞涨的解都不算；`free-particle`、`scattering-states`、`oscillator-series` 用词和它对上。「有界的解$E$自动是实数」不成立（复核独立算过反例），别写。唯一性、两条定理都只证了$V$至多有有限跳跃、有墙的一维情形。
   - 「展开系数」进了术语表（`#def-expansion-coefficient`，我定的），$\lvert c_n\rvert^2$是概率仍留给 `measurement`。「能级」的简介收尾时换成第 4.4 节备好的那一句。
   - `infinite-well`：无穷多项时，求和式和$\sum\lvert c_n\rvert^2E_n$都要另说收敛，`#thm-general-solution` 只管有限项。基态的$\sigma_x\sigma_p\approx0.568\hbar$，三角形是$0.548\hbar$：三角形动能更高，乘积却更小，别写成「基态的乘积最小」。

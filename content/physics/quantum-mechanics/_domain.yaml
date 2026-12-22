@@ -441,3 +441,12 @@ glossary:
       同一个状态里，位置和动量的标准差满足$\sigma_x\sigma_p\ge\frac\hbar2$；它说的是两个分布的宽窄，不是仪器的误差。
     definedIn: physics.quantum-mechanics.uncertainty-wave-packets
     anchor: thm-uncertainty
+  - id: physics.quantum-mechanics.infinite-square-well
+    zh: |
+      无限深方势阱
+    en: |
+      infinite square well
+    brief: |
+      一维里宽$a$的一段势能为 0、两边势能为$+\infty$的模型；质量$m$的粒子，定态的能量是$\frac{n^2\pi^2\hbar^2}{2ma^2}$，$n=1,2,3,\dots$。
+    definedIn: physics.quantum-mechanics.infinite-well
+    anchor: def-infinite-well

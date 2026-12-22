@@ -3117,6 +3117,7 @@ math.analysis.completeness:
     - `partition-function`：「不等概率时的熵就是热力学的熵，只差一个常数」写成了定理（`#thm-gibbs-entropy-agrees`），常数可以和粒子数有关。丢开一种内部运动要两条都合：和别的运动互不影响；激发态的份量加起来很小（激发态极多时还要更小）。反例是氢分子的正氢、仲氢。
     - `maxwell-speed-distribution`、`grand-canonical` 只差 20 字、9 字到 80 分钟，以后往正文加话要先省出来。
     - 修订会话照例先自己推一遍再改，审查给的改法有几处没有照抄（定态「多数解」、水的原子核里「多半有中子」、「和库到不了平衡」），复核另推一遍，都是修订的对。
+    - 量子力学的 `infinite-well` 2026-12-22 审完、并回：72 分钟（重要 2、小问题 10），都改了，由新开的会话复核通过。标准答案没有错的。展开、随时间变、能量分成三条定理（`#thm-well-expansion`、`#thm-well-evolution`、`#thm-well-energy`），各写各的收敛条件；后面用到无穷多个定态相加，引这里，不引只管有限多项的 `stationary-states#thm-general-solution`。第 3 题原来数错能级也会判对，改成链长、波长都要填。
 
 **分工**：一共三个 agent：写代码、写内容、审内容。开发台阶 8、9 由写内容 agent 和审内容 agent 执行。写内容和审内容必须是两个独立会话。
 
