@@ -220,7 +220,7 @@
 
     可以承认实数的这条性质：有下界的非空实数集有最大的下界。它叫作:term[下确界]{id="math.analysis.infimum"}（infimum），见[实数的完备性](lesson:math.analysis.completeness#def-infimum)。
 
-    这里用到了右连续的哪一点？这和[分布函数](lesson:math.probability.distribution-functions)一节那条不证的定理是什么关系？
+    这里用到了右连续的哪一点？这和[分布函数](lesson:math.probability.distribution-functions#thm-cdf-converse)一节那条不证的定理是什么关系？
   hints:
     - |
       （1）${\lfloor6U\rfloor+1=k}$是$U$落在哪一段里？四舍五入时，$5U$落在哪一段会舍成$0$，哪一段会入成$5$？

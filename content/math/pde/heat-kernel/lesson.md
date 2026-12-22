@@ -52,7 +52,7 @@ $$
 ::anchor{id="def-heat-kernel"}
 设$D>0$。函数$K(x,t)=\frac1{\sqrt{4\pi Dt}}e^{-x^2/(4Dt)}$（$t>0$）叫作:term[热方程]{id="math.pde.heat-equation"}$u_t=Du_{xx}$的热核（heat kernel）。
 
-为什么这样定义：上面的$u(x,t)$是各处的初温$\varphi(y)$按权重$K(x-y,t)\dd y$加起来的，「核」指的就是积分里的这个权重，和[傅里叶级数的收敛](lesson:math.analysis.fourier-convergence#def-dirichlet-kernel)一节的狄利克雷核（Dirichlet kernel）、那一节第 7 题提示里的费耶尔核（Fejér kernel）是同一种叫法。固定$t$，$K$是取$\sigma=\sqrt{2Dt}$的正态分布（normal distribution）的密度：$K>0$，$\int_{-\infty}^{+\infty}K\dd x=1$（见[极坐标下的二重积分](lesson:math.vector-calculus.polar-double-integrals)第 7 题）。所以$u$是初温的加权平均，$\inf\varphi\le u\le\sup\varphi$。
+为什么这样定义：上面的$u(x,t)$是各处的初温$\varphi(y)$按权重$K(x-y,t)\dd y$加起来的，「核」指的就是积分里的这个权重，和[傅里叶级数的收敛](lesson:math.analysis.fourier-convergence#def-dirichlet-kernel)一节的狄利克雷核（Dirichlet kernel）、那一节第 7 题提示里的费耶尔核（Fejér kernel）是同一种叫法。固定$t$，$K$是取$\sigma=\sqrt{2Dt}$的:term[正态分布]{id="math.probability.normal-distribution"}（normal distribution）的密度：$K>0$，$\int_{-\infty}^{+\infty}K\dd x=1$（见[极坐标下的二重积分](lesson:math.vector-calculus.polar-double-integrals)第 7 题）。所以$u$是初温的加权平均，$\inf\varphi\le u\le\sup\varphi$。
 
 由[极坐标下的二重积分](lesson:math.vector-calculus.polar-double-integrals)第 5 题的$\int_{-\infty}^{+\infty}x^2e^{-x^2}\dd x=\frac{\sqrt\pi}2$换元（先在有限区间上换元，再取极限），得$\int_{-\infty}^{+\infty}x^2K\dd x=2Dt$，所以拿$\sqrt{2Dt}$来量热核的宽度。它和$\sqrt t$成正比：散开的距离加倍，时间要变成$4$倍。热学[热传导与扩散](lesson:physics.thermal-physics.heat-conduction-diffusion)一节说香水分子「走$1\,\mathrm{cm}$只要十秒左右」，取那里的$D\approx1.2\times10^{-5}\,\mathrm{m^2/s}$，宽度长到$L=1\,\mathrm{cm}$要$t=\frac{L^2}{2D}\approx4\,\mathrm s$（那里按$t\approx\frac{L^2}D$只估量级）；[平均自由程](lesson:physics.thermal-physics.mean-free-path)一节说它们「离开瓶口的距离增加得极慢」，也是这件事。
 

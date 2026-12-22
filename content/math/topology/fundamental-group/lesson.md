@@ -157,7 +157,7 @@ $$
 
 边界情况：$X$不道路连通时，连不起来的两个基点之间没有$h$，这条定理什么也不说。这时两处的基本群可以不同构。
 
-例如圆周$S^1$再添上远处的一点$p$，两块各自既开又闭，是这个空间的一个分离（separation）。$[0,1]$和正方形$[0,1]^2$都是:term[凸集]{id="math.topology.convex-set"}，道路连通，也就:term[连通]{id="math.topology.connected"}（connected），环路和:term[道路同伦]{id="math.topology.path-homotopy"}的像也连通，只能落在一块里。所以在$p$处基本群只有单位元，在圆周上的点处就是圆周的基本群。后者不只有单位元，这要等[圆周的基本群](lesson:math.topology.circle-fundamental-group)一节才证。
+例如圆周$S^1$再添上远处的一点$p$，两块各自既开又闭，是这个空间的一个:term[分离]{id="math.topology.separation"}（separation）。$[0,1]$和正方形$[0,1]^2$都是:term[凸集]{id="math.topology.convex-set"}，道路连通，也就:term[连通]{id="math.topology.connected"}（connected），环路和:term[道路同伦]{id="math.topology.path-homotopy"}的像也连通，只能落在一块里。所以在$p$处基本群只有单位元，在圆周上的点处就是圆周的基本群。后者不只有单位元，这要等[圆周的基本群](lesson:math.topology.circle-fundamental-group)一节才证。
 
 ### 单连通
 

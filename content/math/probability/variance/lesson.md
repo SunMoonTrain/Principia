@@ -58,7 +58,7 @@ $X$取$499$、$501$的概率（probability）各是$\frac12$，$Y$取$480$、$52
 一次考试，数学平均$70$分、标准差$10$分，语文平均$80$分、标准差$4$分，某人两门都考了$84$分，哪一门更突出？数学高出平均$\frac{84-70}{10}=1.4$个标准差，语文只高出$\frac{84-80}4=1$个。
 
 ::anchor{id="def-standardization"}
-设离散型随机变量$X$有方差，$\mu=\E(X)$，标准差$\sigma>0$。$\frac{X-\mu}\sigma$叫作$X$的标准化（standardization）；由$\E(aX+b)=a\E(X)+b$和$\Var(aX+b)=a^2\Var(X)$，它的期望是$0$，方差是$1$。
+设离散型随机变量$X$有方差，$\mu=\E(X)$，标准差$\sigma>0$。$\frac{X-\mu}\sigma$叫作$X$的:term[标准化]{id="math.probability.standardization"}（standardization）；由$\E(aX+b)=a\E(X)+b$和$\Var(aX+b)=a^2\Var(X)$，它的期望是$0$，方差是$1$。
 
 为什么这样定义：以期望为零点、标准差为单位来量，不同的随机变量就能放在一起比，上面的$1.4$和$1$就是标准化以后的值。标准化只换了零点和单位，$\frac{X-\mu}\sigma$取$\frac{x_k-\mu}\sigma$的概率仍是$p_k$。边界情况：$\sigma=0$时$X$以概率$1$是常数，不能标准化。
 
@@ -118,7 +118,7 @@ $p$很小时，标准差$\frac{\sqrt{1-p}}p$和:term[期望]{id="math.probabilit
 
 一枚均匀的硬币:term[独立]{id="math.probability.independent-events"}（independent）地抛$100$次，出现$60$次正面，离:term[期望]{id="math.probability.expectation"}有几个:term[标准差]{id="math.probability.standard-deviation"}？抛$10000$次，出现$6000$次正面呢？
 
-**为什么想到这么做**：正面次数服从:term[二项分布]{id="math.probability.binomial-distribution"}，$\mu=np$，$\sigma=\sqrt{np(1-p)}$；「离期望有几个标准差」就是标准化以后的值$\frac{X-\mu}\sigma$。
+**为什么想到这么做**：正面次数服从:term[二项分布]{id="math.probability.binomial-distribution"}，$\mu=np$，$\sigma=\sqrt{np(1-p)}$；「离期望有几个标准差」就是:term[标准化]{id="math.probability.standardization"}以后的值$\frac{X-\mu}\sigma$。
 
 **推导**：$n=100$时$\mu=50$，$\sigma=\sqrt{100\times\frac14}=5$，偏离$\frac{60-50}5=2$个标准差。$n=10000$时$\mu=5000$，$\sigma=50$，偏离$\frac{6000-5000}{50}=20$个标准差。同样是六成正面，偏离和$n$成正比，标准差只按$\sqrt n$增长，所以后者偏离的标准差个数是前者的$10$倍。这样的偏离有多大可能，见[马尔可夫不等式与切比雪夫不等式](lesson:math.probability.inequalities)。
 

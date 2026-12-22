@@ -52,7 +52,7 @@ status: reviewed
 :::proof
 **证明思路**：记多边形为$P$，$q$是:term[自然映射]{id="math.topology.natural-map"}（natural map），粘出来的空间为${S=q(P)}$。$P$有界、是:term[闭集]{id="math.topology.closed-set"}，由:term[海涅-博雷尔定理]{id="math.topology.heine-borel-theorem"}（Heine–Borel theorem）:term[紧致]{id="math.topology.compact"}，所以$S$紧致（[连续像紧致](lesson:math.topology.compactness#thm-compact-image)）。
 
-从中心出发的线段是区间的连续像，:term[连通]{id="math.topology.connected"}。$P$若有分离，由[连通集落在分离一边的定理](lesson:math.topology.connectedness#thm-connected-one-side)，线段都在含中心的那一边，另一边就空了。所以$P$连通，$S$也连通（[连续像连通](lesson:math.topology.connectedness#thm-connected-image)）。
+从中心出发的线段是区间的连续像，:term[连通]{id="math.topology.connected"}。$P$若有:term[分离]{id="math.topology.separation"}（separation），由[连通集落在分离一边的定理](lesson:math.topology.connectedness#thm-connected-one-side)，线段都在含中心的那一边，另一边就空了。所以$P$连通，$S$也连通（[连续像连通](lesson:math.topology.connectedness#thm-connected-image)）。
 
 内部的点取一个不碰边的开圆盘$U$，$U$里每一点自成一类。其中的:term[开集]{id="math.topology.open-set"}$V$满足${q^{-1}(q(V))=V}$，所以像$q(V)$是开集。于是$q$限制在$U$上，是到开集$q(U)$的:term[同胚]{id="math.topology.homeomorphism"}。这一步是完整的。
 

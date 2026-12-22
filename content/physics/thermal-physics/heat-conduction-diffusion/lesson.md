@@ -112,7 +112,7 @@ $$
 t\approx\frac{\Delta\rho_1L}{D\Delta\rho_1/L}=\frac{L^2}D\approx7.5\times10^5\,\mathrm s ,
 $$
 
-约 9 天。$t\propto L^2$：分子东一步、西一步地乱走，是一种随机游走（random walk，见[布朗运动与扩散](lesson:physics.thermal-physics.brownian-motion)），走$1\,\mathrm{cm}$只要十秒左右，越远越慢。香味几分钟就到，靠的是空气的流动。
+约 9 天。$t\propto L^2$：分子东一步、西一步地乱走，是一种:term[随机游走]{id="math.probability.random-walk"}（random walk，见[布朗运动与扩散](lesson:physics.thermal-physics.brownian-motion)），走$1\,\mathrm{cm}$只要十秒左右，越远越慢。香味几分钟就到，靠的是空气的流动。
 
 ## 常见误区
 

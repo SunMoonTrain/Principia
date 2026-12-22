@@ -19,7 +19,7 @@ status: reviewed
 
 ### 高斯函数的变换
 
-钟形曲线$y=e^{-x^2}$下的面积由高斯积分（Gaussian integral）给出：$\int_{-\infty}^{+\infty}e^{-x^2}\dd x=\sqrt\pi$（见[极坐标下的二重积分](lesson:math.vector-calculus.polar-double-integrals#thm-gaussian)）。正态分布的密度也是这个形状。
+钟形曲线$y=e^{-x^2}$下的面积由高斯积分（Gaussian integral）给出：$\int_{-\infty}^{+\infty}e^{-x^2}\dd x=\sqrt\pi$（见[极坐标下的二重积分](lesson:math.vector-calculus.polar-double-integrals#thm-gaussian)）。:term[正态分布]{id="math.probability.normal-distribution"}（normal distribution）的密度也是这个形状。
 
 ::anchor{id="def-gaussian"}
 设$a>0$，$A$、$x_0$是实数，$A\ne0$。函数$Ae^{-a(x-x_0)^2}$叫作:term[高斯函数]{id="math.pde.gaussian-function"}（Gaussian function），最简单的是$e^{-ax^2}$。

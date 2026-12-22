@@ -5,7 +5,7 @@ title: |
 goal: |
   会写出随机变量的分布函数，并用它单调不减、右连续、两端趋于$0$和$1$的性质求随机变量落在区间里的概率。
 prerequisites: [math.probability.random-variables, math.calculus.continuity]
-minutes: 25
+minutes: 26
 summary: |
   随机变量$X$的分布函数$F(x)=P(X\le x)$单调不减、右连续，两端趋于$0$和$1$。
 status: reviewed
@@ -40,7 +40,7 @@ status: reviewed
 $x$变大，$\{X\le x\}$跟着变大。要看$F$往两头、在一点左右怎样变，先看越来越大的一串事件，概率趋于什么。
 
 ::anchor{id="thm-continuity-of-probability"}
-**定理 2（概率的连续性，continuity of probability）**　设$A_1,A_2,A_3,\dots$是事件。如果$A_1\subseteq A_2\subseteq A_3\subseteq\cdots$，那么$P\bigl(\bigcup_{n=1}^{\infty}A_n\bigr)=\lim_{n\to\infty}P(A_n)$；如果$A_1\supseteq A_2\supseteq A_3\supseteq\cdots$，那么$P\bigl(\bigcap_{n=1}^{\infty}A_n\bigr)=\lim_{n\to\infty}P(A_n)$。
+**定理 2（:term[概率的连续性]{id="math.probability.continuity-of-probability"}，continuity of probability）**　设$A_1,A_2,A_3,\dots$是事件。如果$A_1\subseteq A_2\subseteq A_3\subseteq\cdots$，那么$P\bigl(\bigcup_{n=1}^{\infty}A_n\bigr)=\lim_{n\to\infty}P(A_n)$；如果$A_1\supseteq A_2\supseteq A_3\supseteq\cdots$，那么$P\bigl(\bigcap_{n=1}^{\infty}A_n\bigr)=\lim_{n\to\infty}P(A_n)$。
 
 :::proof
 **证明**：先看越来越大的情形。令$C_1=A_1$，$n\ge2$时$C_n=A_n\setminus A_{n-1}$，即$A_n$新添的部分，也是事件。$A_1\cup\cdots\cup A_{n-1}$就是$A_{n-1}$，这正是[集族的并与交](lesson:math.logic-sets.indexed-families)例 2 里的$C_n$：各个$C_n$:term[两两互斥]{id="math.probability.pairwise-exclusive"}（pairwise mutually exclusive），并起来是$\bigcup_{n=1}^{\infty}A_n$；同样的道理，前$n$个并起来是$A_n$。
@@ -58,12 +58,15 @@ $x$变大，$\{X\le x\}$跟着变大。要看$F$往两头、在一点左右怎�
 **定理 3**　设$X$是随机变量，$F$是它的:term[分布函数]{id="math.probability.cumulative-distribution-function"}，则：(1) $F$单调不减，即$a<b$时$F(a)\le F(b)$；(2) $\lim_{x\to-\infty}F(x)=0$；(3) $\lim_{x\to+\infty}F(x)=1$；(4) $F$在每一点右连续（right-continuous），即对每个实数$a$，$\lim_{x\to a^+}F(x)=F(a)$。
 
 :::proof
-**证明**：(1) 定理 1 的证明里已有$\{X\le a\}\subseteq\{X\le b\}$，用:term[概率的单调性]{id="math.probability.monotonicity-of-probability"}（monotonicity of probability）。(2)、(3) 每个$X(\omega)$都大于某个$-n$，也不超过某个$n$，所以一个包含下一个的$\{X\le-n\}$（$n=1,2,3,\dots$）交是$\varnothing$，一个包含于下一个的$\{X\le n\}$并是$\Omega$。由概率的连续性，$F(-n)\to0$，$F(n)\to1$；再由 (1)，$x\le-n$时$0\le F(x)\le F(-n)$，$x\ge n$时$F(n)\le F(x)\le1$，所以$x\to-\infty$时$F(x)\to0$，$x\to+\infty$时$F(x)\to1$。
+**证明**：(1) 定理 1 的证明里已有$\{X\le a\}\subseteq\{X\le b\}$，用:term[概率的单调性]{id="math.probability.monotonicity-of-probability"}（monotonicity of probability）。(2)、(3) 每个$X(\omega)$都大于某个$-n$，也不超过某个$n$，所以一个包含下一个的$\{X\le-n\}$（$n=1,2,3,\dots$）交是$\varnothing$，一个包含于下一个的$\{X\le n\}$并是$\Omega$。由:term[概率的连续性]{id="math.probability.continuity-of-probability"}，$F(-n)\to0$，$F(n)\to1$；再由 (1)，$x\le-n$时$0\le F(x)\le F(-n)$，$x\ge n$时$F(n)\le F(x)\le1$，所以$x\to-\infty$时$F(x)\to0$，$x\to+\infty$时$F(x)\to1$。
 
 (4) $\{X\le a+\frac1n\}$一个包含下一个，不超过每个$a+\frac1n$的数就不超过$a$，所以交是$\{X\le a\}$，$F\bigl(a+\frac1n\bigr)\to F(a)$；$a<x\le a+\frac1n$时$F(a)\le F(x)\le F\bigl(a+\frac1n\bigr)$，于是${x\to a^+}$时$F(x)\to F(a)$。
 :::
 
-反过来，满足这四条的函数都是某个随机变量的分布函数，这是定理，这里不证；判断一个函数是不是分布函数，查这四条就够了。
+::anchor{id="thm-cdf-converse"}
+**定理**　设函数$F:\R\to\R$满足：(1) $F$单调不减，即$a<b$时$F(a)\le F(b)$；(2) $\lim_{x\to-\infty}F(x)=0$；(3) $\lim_{x\to+\infty}F(x)=1$；(4) $F$在每一点右连续，即对每个实数$a$，$\lim_{x\to a^+}F(x)=F(a)$。则$F$是某个随机变量的分布函数。
+
+读法：定理 3 反过来也成立。这是定理，这里不证。判断一个函数是不是分布函数，查这四条就够了。
 
 ::anchor{id="thm-point-probability"}
 **定理 4**　设$X$是随机变量，$F$是它的分布函数，$a$是实数，则左极限（left-hand limit）$\lim_{x\to a^-}F(x)$存在，等于$P(X<a)$，并且$P(X=a)=F(a)-\lim_{x\to a^-}F(x)$。特别地，$F$在$a$处连续，当且仅当$P(X=a)=0$。

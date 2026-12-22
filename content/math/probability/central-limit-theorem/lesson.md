@@ -73,7 +73,7 @@ ${n=1}$时，两种分布都和最后一行对不上。${n=10000}$时，六个�
 ### 中心极限定理
 
 ::anchor{id="def-iid"}
-设$X_1,X_2,\dots$是同一个:term[样本空间]{id="math.probability.sample-space"}（sample space）上的随机变量。如果对每个正整数$n$，$X_1,\dots,X_n$都:term[相互独立]{id="math.probability.independent-random-variables"}，并且各个$X_i$的:term[分布函数]{id="math.probability.cumulative-distribution-function"}都相同，就说$X_1,X_2,\dots$独立同分布（independent and identically distributed，常缩写成 i.i.d.）。有限个随机变量相互独立、分布函数也都相同时，同样说它们独立同分布。
+设$X_1,X_2,\dots$是同一个:term[样本空间]{id="math.probability.sample-space"}（sample space）上的随机变量。如果对每个正整数$n$，$X_1,\dots,X_n$都:term[相互独立]{id="math.probability.independent-random-variables"}，并且各个$X_i$的:term[分布函数]{id="math.probability.cumulative-distribution-function"}都相同，就说$X_1,X_2,\dots$:term[独立同分布]{id="math.probability.independent-identically-distributed"}（independent and identically distributed，常缩写成 i.i.d.）。有限个随机变量相互独立、分布函数也都相同时，同样说它们独立同分布。
 
 读法：同一件事互不相干地重复，每次量出一个数。为什么这样定义：独立让偏差能互相抵消，同分布让一个$\mu$、一个$\sigma$管住所有的$X_i$。
 
@@ -156,7 +156,7 @@ $X_i$只取 0 和 1 时，$S_n$数的是成功的次数。
 :::proof
 **证明**：把一次成功概率为$p$的试验独立地一直重复下去。这样的模型造得出来，见[指数分布](lesson:math.probability.exponential-distribution)「无穷次重复」一块。这是一条定理，那里没有证，这里也不证。
 
-第$i$次成功时${X_i=1}$，不成功时${X_i=0}$。这些$X_i$独立同分布，:term[期望]{id="math.probability.expectation"}是$p$。:term[方差]{id="math.probability.variance"}是$p(1-p)$，由${0<p<1}$，它大于 0。
+第$i$次成功时${X_i=1}$，不成功时${X_i=0}$。这些$X_i$:term[独立同分布]{id="math.probability.independent-identically-distributed"}，:term[期望]{id="math.probability.expectation"}是$p$。:term[方差]{id="math.probability.variance"}是$p(1-p)$，由${0<p<1}$，它大于 0。
 
 由[二项分布与几何分布](lesson:math.probability.discrete-distributions#def-binomial-distribution)，前$n$次里成功的次数服从$B(n,p)$，和$S_n$的分布相同。定理 2 里的概率只由$S_n$的分布定，所以对这些$X_i$用定理 1 就行。
 :::
@@ -191,7 +191,7 @@ $$
 
 ### 和大数定律对照
 
-:term[大数定律]{id="math.probability.law-of-large-numbers"}说，独立同分布、有:term[方差]{id="math.probability.variance"}时，$\bar X_n$依概率收敛到$\mu$。:term[离散型]{id="math.probability.discrete-random-variable"}的见那一节的[定理 1](lesson:math.probability.law-of-large-numbers#thm-weak-lln)，:term[连续型]{id="math.probability.continuous-random-variable"}的见[定理 2](lesson:math.probability.law-of-large-numbers#thm-weak-lln-general)。
+:term[大数定律]{id="math.probability.law-of-large-numbers"}说，:term[独立同分布]{id="math.probability.independent-identically-distributed"}、有:term[方差]{id="math.probability.variance"}时，$\bar X_n$依概率收敛到$\mu$。:term[离散型]{id="math.probability.discrete-random-variable"}的见那一节的[定理 1](lesson:math.probability.law-of-large-numbers#thm-weak-lln)，:term[连续型]{id="math.probability.continuous-random-variable"}的见[定理 2](lesson:math.probability.law-of-large-numbers#thm-weak-lln-general)。
 
 :term[中心极限定理]{id="math.probability.central-limit-theorem"}说的是偏离本身。由$Z_n$的定义，
 

@@ -794,3 +794,12 @@ glossary:
       定理：闭圆盘$\{x\in\R^2:|x|\le1\}$到自己的连续映射都有不动点；各维的闭球也是这样。
     definedIn: math.topology.brouwer-fixed-point
     anchor: thm-brouwer
+  - id: math.topology.separation
+    zh: |
+      分离
+    en: |
+      separation
+    brief: |
+      拓扑空间$X$的两个不相交的非空开集$U$、$V$，满足$U\cup V=X$，就叫$X$的一个分离。连通就是没有分离。
+    definedIn: math.topology.connectedness
+    anchor: def-separation

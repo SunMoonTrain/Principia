@@ -22,7 +22,7 @@ status: reviewed
 $[0,1]\cup(2,3)$当作$\R$的:term[子空间]{id="math.topology.subspace"}（subspace）时，$[0,1]$和$(2,3)$都是它的:term[开集]{id="math.topology.open-set"}（见[开集与闭集](lesson:math.topology.open-closed-sets)例 2）。这样的两块，就是「断开」。
 
 ::anchor{id="def-separation"}
-设$X$是:term[拓扑空间]{id="math.topology.topological-space"}（topological space）。如果$X$的两个不相交（disjoint）的非空开集$U$、$V$满足$U\cup V=X$，就说$U$、$V$是$X$的一个分离（separation）。
+设$X$是:term[拓扑空间]{id="math.topology.topological-space"}（topological space）。如果$X$的两个不相交（disjoint）的非空开集$U$、$V$满足$U\cup V=X$，就说$U$、$V$是$X$的一个:term[分离]{id="math.topology.separation"}（separation）。
 
 ::anchor{id="def-connected"}
 拓扑空间$X$没有分离，也就是不能写成两个不相交的非空开集的并时，叫作:term[连通]{id="math.topology.connected"}的（connected）。$X$的子集作为子空间连通时，叫作$X$的连通集（connected set）。
@@ -53,7 +53,7 @@ $\Q$也不连通：$\{x\in\Q:x<\sqrt2\}$、$\{x\in\Q:x>\sqrt2\}$是$\R$的开集
 **定理**　$\R$的区间（其中任意两个数之间的数都在里面的子集）都是:term[连通]{id="math.topology.connected"}的。
 
 :::proof
-**证明**：设区间$I$有分离$U$、$V$。取$a\in U$，$b\in V$，不妨设$a<b$（否则把$U$、$V$对调），则$[a,b]\subseteq I$。令$S=U\cap[a,b]$，它含$a$，以$b$为上界（upper bound），由确界原理（least-upper-bound property）有上确界（supremum）$s$。$a\le s\le b$，所以$s\in I$，$s$属于$U$或$V$。
+**证明**：设区间$I$有:term[分离]{id="math.topology.separation"}$U$、$V$。取$a\in U$，$b\in V$，不妨设$a<b$（否则把$U$、$V$对调），则$[a,b]\subseteq I$。令$S=U\cap[a,b]$，它含$a$，以$b$为上界（upper bound），由确界原理（least-upper-bound property）有上确界（supremum）$s$。$a\le s\le b$，所以$s\in I$，$s$属于$U$或$V$。
 
 若$s\in U$：$U$是$I$的:term[开集]{id="math.topology.open-set"}，所以有$\varepsilon>0$，使$I$中离$s$不到$\varepsilon$的点都在$U$里。又$b\in V$，所以$s\ne b$；取$t=\min\{s+\frac\varepsilon2,b\}$，则$t\in[a,b]$，$t>s$，$t\in U$，即$t\in S$，和$s$是上界矛盾。
 
@@ -77,7 +77,7 @@ $\Q$也不连通：$\{x\in\Q:x<\sqrt2\}$、$\{x\in\Q:x>\sqrt2\}$是$\R$的开集
 **定理**　设$X$、$Y$是:term[拓扑空间]{id="math.topology.topological-space"}，$f:X\to Y$是:term[连续映射]{id="math.topology.continuous-map"}（continuous map），$X$:term[连通]{id="math.topology.connected"}，则$f(X)$是$Y$的连通集。
 
 :::proof
-**证明**：假如:term[子空间]{id="math.topology.subspace"}$f(X)$有分离，两块写成$f(X)\cap W_1$、$f(X)\cap W_2$，$W_1$、$W_2$是$Y$的:term[开集]{id="math.topology.open-set"}。它们的原像（preimage）$f^{-1}(W_1)$、$f^{-1}(W_2)$是$X$的开集；每个$f(x)$都在其中一块里，所以两个原像并起来是$X$。两块都不空，原像也都不空；$x$同属两个原像的话，$f(x)$就同属两块。所以两个原像是$X$的分离，和$X$连通矛盾。
+**证明**：假如:term[子空间]{id="math.topology.subspace"}$f(X)$有:term[分离]{id="math.topology.separation"}，两块写成$f(X)\cap W_1$、$f(X)\cap W_2$，$W_1$、$W_2$是$Y$的:term[开集]{id="math.topology.open-set"}。它们的原像（preimage）$f^{-1}(W_1)$、$f^{-1}(W_2)$是$X$的开集；每个$f(x)$都在其中一块里，所以两个原像并起来是$X$。两块都不空，原像也都不空；$x$同属两个原像的话，$f(x)$就同属两块。所以两个原像是$X$的分离，和$X$连通矛盾。
 :::
 
 ::anchor{id="thm-intermediate-value"}
@@ -91,7 +91,7 @@ $\Q$也不连通：$\{x\in\Q:x<\sqrt2\}$、$\{x\in\Q:x>\sqrt2\}$是$\R$的开集
 
 由连续像的定理，连通是:term[拓扑性质]{id="math.topology.topological-property"}（topological property）：两个空间:term[同胚]{id="math.topology.homeomorphism"}（homeomorphic）时，一个连通，另一个也连通。$\R^n$的开集连通，当且仅当其中任意两点能用落在里面的折线连起来（证明见第 6 题），所以复分析的:term[区域]{id="math.complex-analysis.domain"}（domain）正是连通的开集。[方向导数与梯度](lesson:math.vector-calculus.gradient)第 6 题问的「区域分成两块互不相连的部分」，就是不连通的情形。
 
-边界情况：连通不是单连通。圆环$\{(x,y):1<x^2+y^2<4\}$连通（任意两点能用折线连起来），却不是:term[单连通区域]{id="math.vector-calculus.simply-connected-region"}（simply connected region）。「任意两点之间有一条连续的路」是更强的要求，见[道路连通](lesson:math.topology.path-connectedness)（path connectedness）。
+边界情况：连通不是:term[单连通]{id="math.topology.simply-connected"}（simply connected）。圆环$\{(x,y):1<x^2+y^2<4\}$连通（任意两点能用折线连起来），却不是:term[单连通区域]{id="math.vector-calculus.simply-connected-region"}（simply connected region）。「任意两点之间有一条连续的路」是更强的要求，见[道路连通](lesson:math.topology.path-connectedness)（path connectedness）。
 
 ## 几何图像
 

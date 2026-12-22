@@ -73,7 +73,7 @@ status: reviewed
 
 ![双摆和它的位形空间：正方形的对边粘起来是环面](configuration-space.svg)
 
-左边是双摆，两个摆角$\theta_1$、$\theta_2$确定了两个摆球的位置。右边是它的:term[位形空间]{id="physics.analytical-mechanics.configuration-space"}：横轴是$\theta_1$、纵轴是$\theta_2$，都从$-\pi$到$\pi$，左图的位置就是右图里的那个点。$\theta=-\pi$和$\theta=\pi$是同一个角度，所以正方形左右两边要粘在一起，上下两边也要粘在一起（箭头一样的两条边粘起来），粘出来是一个环面：右图的曲线从右边出去，又从左边进来。
+左边是双摆，两个摆角$\theta_1$、$\theta_2$确定了两个摆球的位置。右边是它的:term[位形空间]{id="physics.analytical-mechanics.configuration-space"}：横轴是$\theta_1$、纵轴是$\theta_2$，都从$-\pi$到$\pi$，左图的位置就是右图里的那个点。$\theta=-\pi$和$\theta=\pi$是同一个角度，所以正方形左右两边要粘在一起，上下两边也要粘在一起（箭头一样的两条边粘起来），粘出来是一个:term[环面]{id="math.topology.torus"}（torus）：右图的曲线从右边出去，又从左边进来。
 
 ## 例题
 

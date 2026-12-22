@@ -40,7 +40,7 @@ $$
 
 为什么这样定义：曲面怎样弯，看它的朝向怎样变。法向量平移到同一个球面上，朝向就能直接比较。高斯 1827 年的《关于曲面的一般研究》就是这样做的。平面的球面像只是一个点。
 
-边界情况：莫比乌斯带（Möbius strip）选不出处处连续的$\vb n$（[曲面积分与通量](lesson:math.vector-calculus.surface-integrals)第 7 题），没有整个的高斯映射。可每个:term[局部参数化]{id="math.differential-geometry.local-parametrization"}（local parametrization）都自带一个$\vb n$，在它铺满的那一块上总有高斯映射。
+边界情况：:term[莫比乌斯带]{id="math.topology.mobius-strip"}（Möbius strip）选不出处处连续的$\vb n$（[曲面积分与通量](lesson:math.vector-calculus.surface-integrals)第 7 题），没有整个的高斯映射。可每个:term[局部参数化]{id="math.differential-geometry.local-parametrization"}（local parametrization）都自带一个$\vb n$，在它铺满的那一块上总有高斯映射。
 
 ### 法向量转得多快
 

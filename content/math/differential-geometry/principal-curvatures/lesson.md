@@ -103,7 +103,7 @@ ${K\ne0}$时，$|K|$是球面像（spherical image）和曲面的面积之比的
 
 ![从斜上方看的一个环面，像一个甜甜圈。外圈那一半涂成浅的强调色，右边的引线标着「K > 0（外半圈）」；中间的洞周围露出来的内圈部分涂成浅绿色，标着「K < 0（内半圈）」。两块颜色的分界是顶上的一圈，画成粗实线，引线标着「K = 0（顶上一圈）」；底下的一圈在背面，画成虚线，引线标着「K = 0（底下一圈，在背面）」。几条细线是几处绕管子一周的圆，只画看得见的部分。环面正前方、稍高于最外圈的地方有一个圆点，从它画出两支粗箭头：一支沿着绕管子的圆往上，标着「绕管子」；一支水平向右，标着「沿纬线」。](torus-curvature.svg)
 
-环面按例 2 算出的$K$涂成两色。外半圈${K>0}$，往两个:term[主方向]{id="math.differential-geometry.principal-direction"}都弯向管子里面，像球面。内半圈${K<0}$，像马鞍。
+:term[环面]{id="math.topology.torus"}（torus）按例 2 算出的$K$涂成两色。外半圈${K>0}$，往两个:term[主方向]{id="math.differential-geometry.principal-direction"}都弯向管子里面，像球面。内半圈${K<0}$，像马鞍。
 
 分界是顶上和底下的两圈，那里${K=0}$，底下那圈在背面。圆点处画出两个主方向，一个绕着管子转，一个沿着纬线，两者互相垂直。
 
@@ -137,7 +137,7 @@ ${\kappa=\frac12}$时，方程${(\mathrm{II}-\kappa\,\mathrm I)\binom\xi\eta=\vb
 
 ### 例 2　轮胎的外圈和内圈
 
-把自行车的内胎看成环面（torus）：半径为$a$的圆，圆心绕$z$轴走一个半径为$R$的圆。这里${0<a<R}$，参数取
+把自行车的内胎看成:term[环面]{id="math.topology.torus"}：半径为$a$的圆，圆心绕$z$轴走一个半径为$R$的圆。这里${0<a<R}$，参数取
 
 $$
 \vb r(\theta,\varphi)=\bigl((R+a\cos\theta)\cos\varphi,\ (R+a\cos\theta)\sin\varphi,\ a\sin\theta\bigr).

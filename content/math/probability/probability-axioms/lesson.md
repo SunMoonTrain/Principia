@@ -40,7 +40,7 @@ status: reviewed
 
 边界情况：公理不说每个数是多少，不均匀的硬币取$P(\{0\})=0.4$、$P(\{1\})=0.6$也满足。
 
-哪些子集（subset）算事件：样本点只有有限个，或能排成一列时，每个子集都算；像区间那样排不成一列时，不一定能都要。例如$\Omega=[0,1)$，如果要求像长度那样，把事件平移一段、超出的从另一头接上，概率不变，就没法给每个子集都规定概率（这是定理，这里不证，见[维塔利集](lesson:math.probability.vitali-set)）。这时只取我们关心的那些子集当事件，它们的补集（complement）、可数并、可数交（countable intersection）也在其中，确切的说法是$\sigma$代数（σ-algebra，见[σ 代数与概率空间](lesson:math.probability.sigma-algebras)）。
+哪些子集（subset）算事件：样本点只有有限个，或能排成一列时，每个子集都算；像区间那样排不成一列时，不一定能都要。例如$\Omega=[0,1)$，如果要求像长度那样，把事件平移一段、超出的从另一头接上，概率不变，就没法给每个子集都规定概率（这是定理，这里不证，见[维塔利集](lesson:math.probability.vitali-set)）。这时只取我们关心的那些子集当事件，它们的补集（complement）、可数并、可数交（countable intersection）也在其中，确切的说法是:term[$\sigma$代数]{id="math.probability.sigma-algebra"}（σ-algebra，见[σ 代数与概率空间](lesson:math.probability.sigma-algebras)）。
 
 ### 由公理推出的公式
 

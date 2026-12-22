@@ -93,7 +93,7 @@ $\bar\gamma$是原路倒着走。它头上的短横和:term[闭包]{id="math.top
 **定理**　:term[道路连通]{id="math.topology.path-connected"}的:term[拓扑空间]{id="math.topology.topological-space"}是:term[连通]{id="math.topology.connected"}的。
 
 :::proof
-**证明**：设$X$道路连通，假如它有分离（separation）$U$、$V$。取$a\in U$、$b\in V$，用:term[道路]{id="math.topology.path"}$\gamma$把它们连起来。$[0,1]$连通（[区间连通](lesson:math.topology.connectedness#thm-interval-connected)），所以$\gamma([0,1])$是连通集（[连续像](lesson:math.topology.connectedness#thm-connected-image)）。由[连通集落在分离的一边](lesson:math.topology.connectedness#thm-connected-one-side)，它不能既含$a$又含$b$，矛盾。
+**证明**：设$X$道路连通，假如它有:term[分离]{id="math.topology.separation"}（separation）$U$、$V$。取$a\in U$、$b\in V$，用:term[道路]{id="math.topology.path"}$\gamma$把它们连起来。$[0,1]$连通（[区间连通](lesson:math.topology.connectedness#thm-interval-connected)），所以$\gamma([0,1])$是连通集（[连续像](lesson:math.topology.connectedness#thm-connected-image)）。由[连通集落在分离的一边](lesson:math.topology.connectedness#thm-connected-one-side)，它不能既含$a$又含$b$，矛盾。
 :::
 
 在$\R^n$的:term[开集]{id="math.topology.open-set"}（open set）里，两者是一回事。连通的开集里任意两点能用折线连起来，这在[连通性](lesson:math.topology.connectedness)第 6 题（2）证过。折线就是几段线段接成的道路，所以$\R^n$里连通的开集都道路连通。
@@ -108,7 +108,7 @@ $\bar\gamma$是原路倒着走。它头上的短横和:term[闭包]{id="math.top
 **定理**　设$A$是:term[拓扑空间]{id="math.topology.topological-space"}$X$的连通集，${A\subseteq B\subseteq\overline A}$，则$B$也是$X$的连通集。
 
 :::proof
-**证明**：假如$B$有分离$U$、$V$。$A$也是:term[子空间]{id="math.topology.subspace"}$B$的连通集（[子空间的子空间](lesson:math.topology.bases-subspaces#thm-subspace-transitive)），由[连通集落在分离的一边](lesson:math.topology.connectedness#thm-connected-one-side)，不妨设$A\subseteq U$。取$b\in V$。由:term[子空间拓扑]{id="math.topology.subspace-topology"}的定义，有$X$的:term[开集]{id="math.topology.open-set"}$W$使$V=W\cap B$。
+**证明**：假如$B$有:term[分离]{id="math.topology.separation"}$U$、$V$。$A$也是:term[子空间]{id="math.topology.subspace"}$B$的连通集（[子空间的子空间](lesson:math.topology.bases-subspaces#thm-subspace-transitive)），由[连通集落在分离的一边](lesson:math.topology.connectedness#thm-connected-one-side)，不妨设$A\subseteq U$。取$b\in V$。由:term[子空间拓扑]{id="math.topology.subspace-topology"}的定义，有$X$的:term[开集]{id="math.topology.open-set"}$W$使$V=W\cap B$。
 
 $W$是$b$的:term[邻域]{id="math.topology.neighborhood"}（neighborhood）。$b\in\overline A$，它的邻域$W$就与$A$相交（见[闭包、内部与边界](lesson:math.topology.closure-interior#thm-closure-neighborhood)）。可${W\cap A\subseteq W\cap B=V}$，这些点又在$U$里，和分离的两块不相交矛盾。
 :::

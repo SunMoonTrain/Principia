@@ -106,7 +106,7 @@ $c=0$时右边是$0$。$c>0$时通项不趋于$0$，级数（series）发散（�
 - $\Q\cap[0,1)$能排成一列，拷贝只有可数个，(iii) 才用得上。
 - 选择公理用来取$V$。定理 1 的「$V$里有和它同类的数」和「每一类只取了一个数」都靠它。
 
-这就是[概率的公理](lesson:math.probability.probability-axioms)一节说「这是定理，这里不证」的那件事。概率论的出路是只把一部分子集当作事件，它们对补集（complement）、可数并（countable union）封闭。均匀转盘的概率在这样的集族上定得下来（这里不证），确切的说法是$\sigma$代数（σ-algebra，见[σ 代数与概率空间](lesson:math.probability.sigma-algebras)）。照定理 2 的证明，这样的集族要是对首尾相接的平移也封闭，里面就不能有$V$。
+这就是[概率的公理](lesson:math.probability.probability-axioms)一节说「这是定理，这里不证」的那件事。概率论的出路是只把一部分子集当作事件，它们对补集（complement）、可数并（countable union）封闭。均匀转盘的概率在这样的集族上定得下来（这里不证），确切的说法是:term[$\sigma$代数]{id="math.probability.sigma-algebra"}（σ-algebra，见[σ 代数与概率空间](lesson:math.probability.sigma-algebras)）。照定理 2 的证明，这样的集族要是对首尾相接的平移也封闭，里面就不能有$V$。
 
 选择公理不能省：不用它，就证不出$V$这样的集合存在。条件是集合论其余的公理加上一条更强的假设不矛盾。这是索洛维（Robert Solovay）1970 年发表的结果，这里不证。
 

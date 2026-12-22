@@ -5,7 +5,7 @@ title: |
 goal: |
   会用开覆盖判断紧致性，并证明紧致集的连续像是紧致的。
 prerequisites: [math.topology.continuous-maps, math.topology.bases-subspaces, math.analysis.extreme-value]
-minutes: 30
+minutes: 31
 summary: |
   紧致：开覆盖都有有限子覆盖；紧致集的连续像、闭子集都紧致。
 status: reviewed
@@ -62,7 +62,7 @@ $f(x)=\frac1x$在$(0,1)$的每一点附近都有上界（upper bound），比如
 **证明**：设$X$的一族开集$\{U_i\}_{i\in I}$盖住$F$。添上开集$X\setminus F$，就盖住了整个$X$，所以其中有限个已经盖住$X$。这有限个里要是有$X\setminus F$，把它去掉，剩下的有限个$U_i$仍盖住$F$，因为$X\setminus F$里没有$F$的点。
 :::
 
-反过来，紧致集不一定是闭集：无限集（infinite set）$X$取:term[余有限拓扑]{id="math.topology.cofinite-topology"}时，每个子集都紧致，闭集却只有$X$和有限集。在:term[豪斯多夫空间]{id="math.topology.hausdorff-space"}（Hausdorff space，见[豪斯多夫空间](lesson:math.topology.hausdorff)）里，紧致集都是闭集，:term[度量空间]{id="math.topology.metric-space"}（metric space）都是豪斯多夫空间，这里不证。
+反过来，紧致集不一定是闭集：无限集（infinite set）$X$取:term[余有限拓扑]{id="math.topology.cofinite-topology"}时，每个子集都紧致，闭集却只有$X$和有限集。在:term[豪斯多夫空间]{id="math.topology.hausdorff-space"}（Hausdorff space，见[豪斯多夫空间](lesson:math.topology.hausdorff)）里，紧致集都是闭集，:term[度量空间]{id="math.topology.metric-space"}（metric space）都是豪斯多夫空间。证明分别见[海涅-博雷尔定理](lesson:math.topology.heine-borel#thm-compact-closed)和[豪斯多夫空间](lesson:math.topology.hausdorff#thm-metric-hausdorff)。
 
 ### 最值
 

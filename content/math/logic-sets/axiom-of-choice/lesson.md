@@ -5,7 +5,7 @@ title: |
 goal: |
   知道选择公理和佐恩引理说的是什么，能读懂用佐恩引理证明「极大的对象存在」的论证。
 prerequisites: [math.logic-sets.functions, math.logic-sets.indexed-families, math.logic-sets.maximal-elements]
-minutes: 28
+minutes: 29
 summary: |
   选择公理：非空集合的集族都有选择函数；与佐恩引理互相推出。
 status: reviewed
@@ -97,7 +97,7 @@ proofPolicy: sketch
 
 **推导**：$P$由满足前一条的所有子集组成，按$\subseteq$排，$\{0\}\in P$。设$C$是$P$的非空的:term[链]{id="math.logic-sets.chain"}，$U$是$C$中各集合的:term[并]{id="math.logic-sets.family-union"}；$U$中任意两个不同的数各在$C$的某个集合里，两个集合一个包含另一个，所以它们同在大的那个里，差是无理数。于是$U\in P$，是$C$的:term[上界]{id="math.logic-sets.upper-bound"}。
 
-由佐恩引理，$P$有:term[极大元]{id="math.logic-sets.maximal-element"}$M$。任取实数$x$：$x\in M$时$x-x=0$是有理数；$x\notin M$时${M\cup\{x\}}$不在$P$里，而$M$中不同的数之差都是无理数，所以有$m\in M$使$x-m$是有理数。概率论的[维塔利集](lesson:math.probability.vitali-set)（Vitali set）就是$[0,1)$里这样的集合。
+由佐恩引理，$P$有:term[极大元]{id="math.logic-sets.maximal-element"}$M$。任取实数$x$：$x\in M$时$x-x=0$是有理数；$x\notin M$时${M\cup\{x\}}$不在$P$里，而$M$中不同的数之差都是无理数，所以有$m\in M$使$x-m$是有理数。概率论的:term[维塔利集]{id="math.probability.vitali-set"}（Vitali set）就是$[0,1)$里这样的集合（见[维塔利集](lesson:math.probability.vitali-set)）。
 
 ## 常见误区
 

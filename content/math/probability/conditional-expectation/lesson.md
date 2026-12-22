@@ -147,7 +147,7 @@ $$
 
 接开头的问题：26 个字母，每一下等可能，各下之间互不影响。等打出相连的「AB」、「AA」，平均各要敲多少下？
 
-**为什么想到这么做**：等待下数的:term[分布列]{id="math.probability.probability-mass-function"}很难写。可是往后还要敲多少下，只看眼下的进展：还没有进展，或者最后一下是 A。按下一下敲了什么分情况，用:term[全期望公式]{id="math.probability.law-of-total-expectation"}的 (1)，各种进展下的平均下数就连成方程组。这就是按第一步分情况讨论（first-step analysis）。
+**为什么想到这么做**：等待下数的:term[分布列]{id="math.probability.probability-mass-function"}很难写。可是往后还要敲多少下，只看眼下的进展：还没有进展，或者最后一下是 A。按下一下敲了什么分情况，用:term[全期望公式]{id="math.probability.law-of-total-expectation"}的 (1)，各种进展下的平均下数就连成方程组。这就是:term[分第一步讨论]{id="math.probability.first-step-analysis"}（first-step analysis）。
 
 **推导**：先看「AB」。记$m_0$为从头开始平均要敲的下数，$m_1$为最后一下已是 A 时平均还要敲的下数。下一下和以前互不影响，所以敲完这一下，往后就像从新的进展重新开始。
 

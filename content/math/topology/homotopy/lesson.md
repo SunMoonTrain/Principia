@@ -165,7 +165,7 @@ $$
 由那三条性质的 (2)，$\gamma'\simeq_p\gamma$，同理$[\gamma']\subseteq[\gamma]$，两者相等。反过来，设$[\gamma]=[\gamma']$。由那三条性质的 (1)，$\gamma\in[\gamma]$，也就在$[\gamma']$里，即$\gamma\simeq_p\gamma'$。
 :::
 
-读法：两条道路的道路类相同，就是它们能钉住两头互相变过去。以后的基本群（fundamental group）把道路类当成元素来算，见[基本群](lesson:math.topology.fundamental-group)。
+读法：两条道路的道路类相同，就是它们能钉住两头互相变过去。以后的:term[基本群]{id="math.topology.fundamental-group"}（fundamental group）把道路类当成元素来算，见[基本群](lesson:math.topology.fundamental-group)。
 
 ### 换参数
 
@@ -186,7 +186,7 @@ $$
 所以$H$是:term[道路同伦]{id="math.topology.path-homotopy"}。
 :::
 
-读法：同一条路走快走慢，:term[道路类]{id="math.topology.path-class"}不变。例如$\varphi(s)=s^2$是开头走得慢、后来走得快。$\varphi$在一小段上取常数，就是中途停了一会儿。以后证[基本群](lesson:math.topology.fundamental-group)的结合律，用的就是这一条。
+读法：同一条路走快走慢，:term[道路类]{id="math.topology.path-class"}不变。例如$\varphi(s)=s^2$是开头走得慢、后来走得快。$\varphi$在一小段上取常数，就是中途停了一会儿。以后证:term[基本群]{id="math.topology.fundamental-group"}的结合律（见[基本群](lesson:math.topology.fundamental-group)），用的就是这一条。
 
 ## 几何图像
 

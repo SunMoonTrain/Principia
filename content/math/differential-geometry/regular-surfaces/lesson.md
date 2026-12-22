@@ -25,7 +25,7 @@ status: reviewed
 
 圆锥面$\vb r(s,\varphi)=(s\cos\varphi,\ s\sin\varphi,\ s)$在尖上也有$\vb r_s\times\vb r_\varphi=\vb 0$。换参数救不救得回来，见例 2。
 
-玻璃吹制的克莱因瓶（Klein bottle），瓶颈穿过了瓶壁。穿过处附近，像这根「8」字截面的管子：
+玻璃吹制的:term[克莱因瓶]{id="math.topology.klein-bottle"}（Klein bottle），瓶颈穿过了瓶壁。穿过处附近，像这根「8」字截面的管子：
 
 $$
 \vb r(u,v)=(v,\ \sin u\cos u,\ \sin u).
