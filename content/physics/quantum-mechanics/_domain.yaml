@@ -668,3 +668,66 @@ glossary:
       中心势里的定态写成${R(r)Y_l^m}$时的整数$m$，从$-l$取到$l$；绕$z$轴一圈，相位转$m$圈。
     definedIn: physics.quantum-mechanics.central-potentials
     anchor: def-angular-quantum-numbers
+  - id: physics.quantum-mechanics.classically-forbidden-region
+    zh: |
+      经典禁区
+    en: |
+      classically forbidden region
+    brief: |
+      能量取定为$E$时，势能$V>E$的地方；经典的粒子到不了。墙不是无限高时，量子的粒子在那里一般也找得到。
+    definedIn: physics.quantum-mechanics.finite-well
+    anchor: def-forbidden-region
+  - id: physics.quantum-mechanics.effective-mass
+    zh: |
+      有效质量
+    en: |
+      effective mass
+    brief: |
+      晶体里能量不太高的电子，常常像换了一个质量的自由粒子那样运动；换上的这个质量就是有效质量，一般随材料而变。
+    definedIn: physics.quantum-mechanics.finite-well
+    anchor: def-effective-mass
+  - id: physics.quantum-mechanics.reflection-coefficient
+    zh: |
+      反射系数
+    en: |
+      reflection coefficient
+    brief: |
+      两边远处势能各是常数，粒子从一边射来，反射波与入射波的概率流大小之比$R$，也就是弹回的机会。
+    definedIn: physics.quantum-mechanics.scattering-states
+    anchor: def-reflection-transmission
+  - id: physics.quantum-mechanics.transmission-coefficient
+    zh: |
+      透射系数
+    en: |
+      transmission coefficient
+    brief: |
+      两边远处势能各是常数，粒子从一边射来，透射波与入射波的概率流之比$T$；能量不高于另一边的势能时是 0。
+    definedIn: physics.quantum-mechanics.scattering-states
+    anchor: def-reflection-transmission
+  - id: physics.quantum-mechanics.principal-quantum-number
+    zh: |
+      主量子数
+    en: |
+      principal quantum number
+    brief: |
+      氢原子的定态写成$\frac urY_l^m$时，$u$在${r>0}$处的节点数加$l$再加 1，记作$n$；能量约是$-\frac{13.6\,\mathrm{eV}}{n^2}$，$l$从 0 取到$n-1$。
+    definedIn: physics.quantum-mechanics.hydrogen-energy-levels
+    anchor: def-principal-quantum-number
+  - id: physics.quantum-mechanics.ionization-energy
+    zh: |
+      电离能
+    en: |
+      ionization energy
+    brief: |
+      把一个电子从基态的原子里移到无穷远处，至少要给的能量；氢原子的约是$13.6\,\mathrm{eV}$。
+    definedIn: physics.quantum-mechanics.bohr-model
+    anchor: def-ionization-energy
+  - id: physics.quantum-mechanics.wave-function-collapse
+    zh: |
+      波函数的坍缩
+    en: |
+      wave function collapse
+    brief: |
+      理想的测量得到读数$a$、系统又没有被吸收时，状态突然变成原状态在$a$的本征空间上的投影，再归一化。
+    definedIn: physics.quantum-mechanics.measurement
+    anchor: def-collapse

@@ -1294,3 +1294,48 @@ glossary:
       每单位能量（或波数、频率）里有多少个状态。能量在$\varepsilon$到${\varepsilon+\dd\varepsilon}$之间的约有$g(\varepsilon)\,\dd\varepsilon$个，这一段里要有很多个才能用。
     definedIn: physics.thermal-physics.density-of-states
     anchor: def-density-of-states
+  - id: physics.thermal-physics.thermal-radiation
+    zh: |
+      热辐射
+    en: |
+      thermal radiation
+    brief: |
+      物体因为有温度而发出的电磁波。室温下几乎全是红外线，烧红的铁还发可见光。反射来的光、激光不算。
+    definedIn: physics.thermal-physics.blackbody-radiation
+    anchor: def-thermal-radiation
+  - id: physics.thermal-physics.spectral-energy-density
+    zh: |
+      谱能量密度
+    en: |
+      spectral energy density
+    brief: |
+      真空空腔处处比波长宽得多，光和腔壁平衡，温度是$T$时，每单位体积、每单位频率里光的能量，记作$u(\nu,T)$。也可以按波长算，记作$u_\lambda$。
+    definedIn: physics.thermal-physics.blackbody-radiation
+    anchor: def-spectral-energy-density
+  - id: physics.thermal-physics.blackbody
+    zh: |
+      黑体
+    en: |
+      blackbody
+    brief: |
+      把射到它上面的各种频率的光全部吸收、一点不反射也不透过的物体。空腔壁上的小孔近似是黑体。它热了照样发光，不一定看着黑。
+    definedIn: physics.thermal-physics.blackbody-radiation
+    anchor: def-blackbody
+  - id: physics.thermal-physics.planck-law
+    zh: |
+      普朗克定律
+    en: |
+      Planck's law
+    brief: |
+      真空空腔处处比波长宽得多，光和腔壁平衡，温度是$T$时，${u(\nu,T)=\frac{8\pi h\nu^3}{c^3}\cdot\frac1{e^{h\nu/\kB T}-1}}$，不含零点能。
+    definedIn: physics.thermal-physics.blackbody-radiation
+    anchor: thm-planck-law
+  - id: physics.thermal-physics.wien-displacement-law
+    zh: |
+      维恩位移定律
+    en: |
+      Wien's displacement law
+    brief: |
+      黑体辐射按波长画的峰，波长和温度成反比，${\lambda_{\max}T\approx2.898\times10^{-3}\,\mathrm{m\cdot K}}$。按频率画，峰的频率和温度成正比，但那是另一种光。
+    definedIn: physics.thermal-physics.blackbody-radiation
+    anchor: thm-wien

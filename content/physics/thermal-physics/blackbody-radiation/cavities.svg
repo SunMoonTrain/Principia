@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260" fill="currentColor" font-size="14">
+  <path d="M215 102 L162.6 102 A70 70 0 1 0 162.6 138 L215 138 L215 185 L345 185 L345 55 L215 55 L215 102" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="184" y="104.5" width="8" height="31" fill="var(--good, #15803d)"/>
+  <line x1="140" y1="112" x2="239" y2="112" stroke="var(--accent, #2563eb)" stroke-width="2"/>
+  <path d="M245 112 L236 116.5 L236 107.5 Z" fill="var(--accent, #2563eb)"/>
+  <line x1="222" y1="128" x2="168" y2="128" stroke="var(--accent, #2563eb)" stroke-width="2"/>
+  <path d="M162 128 L171 123.5 L171 132.5 Z" fill="var(--accent, #2563eb)"/>
+  <text x="88" y="112" text-anchor="middle">甲</text>
+  <text x="88" y="136" text-anchor="middle">温度 T</text>
+  <text x="290" y="112" text-anchor="middle">乙</text>
+  <text x="290" y="136" text-anchor="middle">温度 T</text>
+  <text x="188" y="212" text-anchor="middle">窗口只透过频率在 ν 附近的光</text>
+  <text x="188" y="236" text-anchor="middle">假如两边漏过去的不一样多</text>
+  <path d="M450.4 111.6 A80 80 0 1 1 450.4 128.4" fill="none" stroke="currentColor" stroke-width="5"/>
+  <line x1="391.7" y1="98.8" x2="450.0" y2="120.0" stroke="var(--accent, #2563eb)" stroke-width="2"/>
+  <path d="M423.8 110.5 L413.8 111.6 L416.9 103.2 Z" fill="var(--accent, #2563eb)"/>
+  <line x1="450.0" y1="120.0" x2="591.3" y2="171.4" stroke="var(--accent, #2563eb)" stroke-width="2"/>
+  <path d="M527.7 148.3 L517.7 149.4 L520.8 141.0 Z" fill="var(--accent, #2563eb)"/>
+  <line x1="591.3" y1="171.4" x2="516.1" y2="41.2" stroke="var(--accent, #2563eb)" stroke-width="2" stroke-opacity="0.75"/>
+  <path d="M549.9 99.8 L558.3 105.4 L550.5 109.9 Z" fill="var(--accent, #2563eb)" fill-opacity="0.75"/>
+  <line x1="516.1" y1="41.2" x2="490.0" y2="189.3" stroke="var(--accent, #2563eb)" stroke-width="2" stroke-opacity="0.55"/>
+  <path d="M501.7 122.7 L498.9 113.0 L507.7 114.6 Z" fill="var(--accent, #2563eb)" fill-opacity="0.55"/>
+  <line x1="490.0" y1="189.3" x2="605.2" y2="92.6" stroke="var(--accent, #2563eb)" stroke-width="2" stroke-opacity="0.4"/>
+  <path d="M553.3 136.1 L549.3 145.4 L543.6 138.5 Z" fill="var(--accent, #2563eb)" fill-opacity="0.4"/>
+  <line x1="605.2" y1="92.6" x2="454.8" y2="92.6" stroke="var(--accent, #2563eb)" stroke-width="2" stroke-opacity="0.28"/>
+  <path d="M522.5 92.6 L531.5 88.1 L531.5 97.1 Z" fill="var(--accent, #2563eb)" fill-opacity="0.28"/>
+  <text x="404" y="150" text-anchor="middle">小孔</text>
+  <text x="530" y="236" text-anchor="middle">射进来的光，碰一次壁弱一些</text>
+</svg>

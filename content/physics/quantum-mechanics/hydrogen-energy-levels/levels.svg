@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 440" width="660" height="440" font-size="14" fill="currentColor">
+  <!-- 能量每 1 eV 画 62，0 在 y = 50。氢：n = 2 在 −3.40（260.8），n = 3 在 −1.51（143.7），n = 4 在 −0.85（102.7）。
+       钠（实测，从拿走最外层电子的能量量起）：3s −5.139（368.6）、3p −3.035（238.2，两条靠得很近的取平均）、3d −1.522（144.4）、
+       4s −1.948（170.8）、4p −1.386（135.9）、4d −0.856（103.1）、4f −0.851（102.8）。
+       列：氢 l = 0 到 3 的左端 70、134、198、262，钠的 372、436、500、564，每条线长 50。 -->
+  <g stroke="currentColor" stroke-width="1" stroke-opacity="0.45" stroke-dasharray="4 4" fill="none">
+    <path d="M50 50L630 50M312 143.7L500 143.7M312 102.7L620 102.7"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.2">
+    <path d="M50 40L50 391M45 50L50 50M45 112L50 112M45 174L50 174M45 236L50 236M45 298L50 298M45 360L50 360"/>
+  </g>
+  <g text-anchor="end">
+    <text x="41" y="55">0</text>
+    <text x="41" y="117">−1</text>
+    <text x="41" y="179">−2</text>
+    <text x="41" y="241">−3</text>
+    <text x="41" y="303">−4</text>
+    <text x="41" y="365">−5</text>
+  </g>
+  <text x="8" y="22">能量（eV）</text>
+  <text x="191" y="22" text-anchor="middle">氢</text>
+  <text x="493" y="22" text-anchor="middle" style="fill: var(--accent, #2563eb)">钠的最外层电子</text>
+  <g fill="none" stroke="currentColor" stroke-width="2.4">
+    <path d="M70 260.8L120 260.8M134 260.8L184 260.8"/>
+    <path d="M70 143.7L120 143.7M134 143.7L184 143.7M198 143.7L248 143.7"/>
+    <path d="M70 102.7L120 102.7M134 102.7L184 102.7M198 102.7L248 102.7M262 102.7L312 102.7"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="95" y="254">2s</text>
+    <text x="159" y="254">2p</text>
+    <text x="95" y="137">3s</text>
+    <text x="159" y="137">3p</text>
+    <text x="223" y="137">3d</text>
+    <text x="95" y="96">4s</text>
+    <text x="159" y="96">4p</text>
+    <text x="223" y="96">4d</text>
+    <text x="287" y="96">4f</text>
+  </g>
+  <path d="M95 320L95 378" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <path d="M95 388L90.5 377L99.5 377Z"/>
+  <text x="108" y="346">1s 在 −13.6 eV，</text>
+  <text x="108" y="368">画到图外面去了</text>
+  <g fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.4">
+    <path d="M372 368.6L422 368.6M372 170.8L422 170.8"/>
+    <path d="M436 238.2L486 238.2M436 135.9L486 135.9"/>
+    <path d="M500 144.4L550 144.4M500 103.1L550 103.1"/>
+    <path d="M564 102.8L614 102.8"/>
+  </g>
+  <g text-anchor="middle" style="fill: var(--accent, #2563eb)">
+    <text x="389" y="362">3s</text>
+    <text x="397" y="165">4s</text>
+    <text x="461" y="231">3p</text>
+    <text x="461" y="129">4p</text>
+    <text x="525" y="137">3d</text>
+    <text x="525" y="96">4d</text>
+    <text x="589" y="96">4f</text>
+  </g>
+  <path d="M450 240L414.9 356.6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <path d="M411.7 367.2L410.6 355.3L419.2 357.9Z"/>
+  <text x="444" y="318">黄光，590 nm</text>
+  <g text-anchor="middle">
+    <text x="95" y="410"><tspan font-style="italic">l</tspan> = 0</text>
+    <text x="159" y="410"><tspan font-style="italic">l</tspan> = 1</text>
+    <text x="223" y="410"><tspan font-style="italic">l</tspan> = 2</text>
+    <text x="287" y="410"><tspan font-style="italic">l</tspan> = 3</text>
+    <text x="397" y="410"><tspan font-style="italic">l</tspan> = 0</text>
+    <text x="461" y="410"><tspan font-style="italic">l</tspan> = 1</text>
+    <text x="525" y="410"><tspan font-style="italic">l</tspan> = 2</text>
+    <text x="589" y="410"><tspan font-style="italic">l</tspan> = 3</text>
+  </g>
+  <g text-anchor="middle" font-size="13" style="fill: var(--muted, #6b7280)">
+    <text x="95" y="430">1 个 m</text>
+    <text x="159" y="430">3 个 m</text>
+    <text x="223" y="430">5 个 m</text>
+    <text x="287" y="430">7 个 m</text>
+    <text x="397" y="430">1 个 m</text>
+    <text x="461" y="430">3 个 m</text>
+    <text x="525" y="430">5 个 m</text>
+    <text x="589" y="430">7 个 m</text>
+  </g>
+</svg>

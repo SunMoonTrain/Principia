@@ -23,6 +23,10 @@
   - `photon-gas`：乘 2 是振子的个数乘 2，自由能、内能跟着乘 2，不是 `partition-function#thm-degeneracy-factor`。
   - `debye-model`：引 `#thm-dos-multiplicity` 的后一式，三种波速不同就分别数再相加；纵横波在表面互相转化，改动的个数至多和表面积、频率的平方成正比，那里写了，回指。式子要求波速和频率无关，接近$\omega_{\mathrm D}$时真实的晶体不满足，写明是德拜的近似。二维、一维的数法在它第 4、6 题，周期性边界条件（玻恩、冯·卡门）在第 8 题讲过。
   - 以后：`fermi-gas` 自旋乘 2 在它的表里，二维是常数见第 4 题，用「波数空间」时进表（锚点 `#def-k-space`）并补标；`bose-einstein-condensation` 要用的「积分看不见能量最低的那个状态」它说过，可以回指；`fermi-golden-rule` 引 `#def-density-of-states`，条件是那一小段里有很多个状态。
+- `blackbody-radiation` 审查、复核留的（2026-12-22）：
+  - `photon-gas`：总能量由 `#thm-planck-law` 对$\nu$积分，条件照抄（真空、空腔处处比波长宽得多、光和腔壁平衡、不含最低一级的能量）；积到低频时说一句，波长和空腔差不多的那一段只占极小的一份。漏光的比例$\frac c4$在这里算，乘在 `#thm-blackbody-emission` 上，它现在写明「四周是真空」「每秒、每单位面积、每单位频率」。发射率接「不是黑体的东西」那一段。积分的数值 6.494 在那里没有给来历，$\frac{\pi^4}{15}$归这里。「黑体辐射」当名词用时进表。每个模式的平均光子数那里只说「以后还会看到」。`chemical-potential` 第 8 题、`thermodynamic-potentials` 第 4 题的链接，这一节写好以后改指它。
+  - `debye-model`：一个模式是一个振子，引 `#def-cavity-mode`。光的模式没有上限，晶体有，正好对照；腔里零点能加起来是无穷大、那里绕开了，这里晶体有上限，加起来有限。德拜 1910 年的做法在「年份」一段提过。
+  - `radiative-transitions` 引 `#thm-planck-law` 时，$u$是每单位体积、每赫兹，换成角频率要除以$2\pi$。
 - 和量子力学同名的词：「简并」「两能级系统」两边各进各的表，各标各的 id。
 - `three-dimensional-box` 的锚点（`thm-box-levels`、`def-degeneracy`）以那一节写成以后的正文为准。
   - 已写成（2026-12-22）。`density-of-states` 引 `#thm-box-levels`：长方体、墙无限高、里面$V=0$、编号是正整数，（2）说定态已经查全。引 `#thm-box-degeneracy`：状态的个数等于正整数组的个数，次序不同的算不同的组，不计自旋，要乘 2 时另说。$E=\frac{\hbar^2|\vb k|^2}{2m}$和「分量只取正数」在它后面的正文里，没有锚点，链到小节；为什么只取正数那里说过，不必重讲。
