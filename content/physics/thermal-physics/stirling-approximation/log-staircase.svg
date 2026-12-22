@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" font-size="14" fill="currentColor">
+  <!-- 横轴 x 从 1 到 8，每 1 合 70 像素，x=1 在 80。纵轴每 1 合 110 像素，0 在 y=280。第 k 根柱（k=2..8）占 [k-1,k]，高 ln k；灰的部分高 ln(k-1)，强调色的一截高 ln k - ln(k-1)。 -->
+  <g fill="currentColor" fill-opacity="0.14">
+    <rect x="150" y="203.8" width="70" height="76.2" />
+    <rect x="220" y="159.2" width="70" height="120.8" />
+    <rect x="290" y="127.5" width="70" height="152.5" />
+    <rect x="360" y="103" width="70" height="177" />
+    <rect x="430" y="82.9" width="70" height="197.1" />
+    <rect x="500" y="65.9" width="70" height="214.1" />
+  </g>
+  <g fill-opacity="0.38" style="fill: var(--accent, #2563eb)">
+    <rect x="80" y="203.8" width="70" height="76.2" />
+    <rect x="150" y="159.2" width="70" height="44.6" />
+    <rect x="220" y="127.5" width="70" height="31.7" />
+    <rect x="290" y="103" width="70" height="24.5" />
+    <rect x="360" y="82.9" width="70" height="20.1" />
+    <rect x="430" y="65.9" width="70" height="17" />
+    <rect x="500" y="51.3" width="70" height="14.6" />
+  </g>
+  <path d="M80 280V203.8H150V159.2H220V127.5H290V103H360V82.9H430V65.9H500V51.3H570V280M150 203.8V280M220 159.2V280M290 127.5V280M360 103V280M430 82.9V280M500 65.9V280" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1" />
+  <path d="M80 280L94 259.9L108 243L122 228.3L136 215.3L150 203.8L164 193.3L178 183.7L192 174.9L206 166.7L220 159.2L234 152.1L248 145.4L262 139.1L276 133.1L290 127.5L304 122.1L318 117L332 112.1L346 107.5L360 103L374 98.6L388 94.5L402 90.5L416 86.6L430 82.9L444 79.3L458 75.8L472 72.4L486 69.1L500 65.9L514 62.9L528 59.8L542 56.9L556 54L570 51.3" fill="none" style="stroke: var(--good, #15803d)" stroke-width="2.5" stroke-linejoin="round" />
+  <path d="M60 280H605" fill="none" stroke="currentColor" stroke-width="1.5" />
+
+  <text x="80" y="300" text-anchor="middle">1</text>
+  <text x="150" y="300" text-anchor="middle">2</text>
+  <text x="220" y="300" text-anchor="middle">3</text>
+  <text x="290" y="300" text-anchor="middle">4</text>
+  <text x="360" y="300" text-anchor="middle">5</text>
+  <text x="430" y="300" text-anchor="middle">6</text>
+  <text x="500" y="300" text-anchor="middle">7</text>
+  <text x="570" y="300" text-anchor="middle">8</text>
+  <text x="600" y="300" text-anchor="middle" font-style="italic">x</text>
+
+  <text x="115" y="272" text-anchor="middle">ln 2</text>
+  <text x="185" y="272" text-anchor="middle">ln 3</text>
+  <text x="255" y="272" text-anchor="middle">ln 4</text>
+  <text x="325" y="272" text-anchor="middle">ln 5</text>
+  <text x="395" y="272" text-anchor="middle">ln 6</text>
+  <text x="465" y="272" text-anchor="middle">ln 7</text>
+  <text x="535" y="272" text-anchor="middle">ln 8</text>
+
+  <text x="578" y="50">ln <tspan font-style="italic">x</tspan></text>
+
+  <text x="40" y="28">每根柱宽 1，柱高写在柱底</text>
+  <rect x="40" y="44" width="16" height="14" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-opacity="0.45" />
+  <text x="64" y="56">和左边那根柱一样高的部分</text>
+  <rect x="40" y="68" width="16" height="14" fill-opacity="0.38" stroke="currentColor" stroke-opacity="0.45" style="fill: var(--accent, #2563eb)" />
+  <text x="64" y="80">比左边那根柱高出的一截</text>
+</svg>

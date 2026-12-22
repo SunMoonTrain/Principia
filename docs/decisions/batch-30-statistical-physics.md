@@ -13,6 +13,9 @@
 - 写下来以后查出的稿子的毛病，接着记在这里：
   - 第 3.6 节 `boltzmann-distribution` 第 6 题写「`microstates` 第 3 题的一般情形」：`microstates` 的第 3 题换成了分子自己断键（问至少 6 份能量集中在指定振动上），这句话不能照写，写那一节时打开 `microstates` 的正文重新对。
   - 第 3.2 节 `brownian-motion` 第 8 题的神经轴突和 `random-walks` 第 3 题是同一道，已换成氧的扩散（血液循环、组织能有多厚、昆虫的气管）；后面各节别再用这几个。
+  - 第 3.0 节的情境单子漏了概率论 `conditional-expectation` 第 8 题（猴子敲书）。`stirling-approximation` 用掉的情境：替换密码、弗吉尼亚选举平票、巴黎的男女婴数、相机像素的光子数、扫描页编号、爱丁顿的猴子；洗牌归 `microstates` 第 8 题。
+  - 第 3.11 节 `fluctuations` 草案的图用的一组数（100 和 10000）和 `stirling-approximation` 第 6 题相同，写那一节时换掉。
+  - `stirling-approximation#thm-energy-sharing-peak` 只管两块一样大的爱因斯坦固体；`statistical-entropy` 要一般的情形，自己推一句。
 
 约定：
 

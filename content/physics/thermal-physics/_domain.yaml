@@ -1024,3 +1024,12 @@ glossary:
       颗粒悬浮在温度为$T$的流体里，处在平衡态，受系数为$b$的线性阻力时，扩散系数${D=\frac{\kB T}b}$。
     definedIn: physics.thermal-physics.brownian-motion
     anchor: thm-einstein-relation
+  - id: physics.thermal-physics.stirling-approximation
+    zh: |
+      斯特林公式
+    en: |
+      Stirling's formula
+    brief: |
+      $N$很大时${N!\approx\sqrt{2\pi N}\,N^Ne^{-N}}$，相对误差约$\frac1{12N}$。只要对数时，常用较粗的${\ln N!\approx N\ln N-N}$。
+    definedIn: physics.thermal-physics.stirling-approximation
+    anchor: thm-stirling
