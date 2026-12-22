@@ -1186,3 +1186,12 @@ glossary:
       和系统交换能量、粒子以后，温度和化学势都几乎不变的大物体，如固体表面上方的一大团气体。它同时也是热库。
     definedIn: physics.thermal-physics.grand-canonical
     anchor: def-particle-reservoir
+  - id: physics.thermal-physics.curies-law
+    zh: |
+      居里定律
+    en: |
+      Curie's law
+    brief: |
+      固定在格点上、大小不变、互不影响的磁矩，磁能比$\kB T$小得多时，磁化强度和磁场成正比，和热力学温度成反比。
+    definedIn: physics.thermal-physics.paramagnetism
+    anchor: thm-curie-law

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 315" width="640" height="315" font-size="14" fill="currentColor">
+  <!-- 横：温度 0 到 5 K，每 1 K 合 104 像素，0 在 70。纵：每个磁矩的熵除以玻尔兹曼常量，每 1 合 290 像素，0 在 260，ln 2 在 59。 -->
+  <path d="M70 34V260H604" fill="none" stroke="currentColor" stroke-width="1.5" />
+  <path d="M66.500 40L70 30L73.500 40ZM600 256.500L610 260L600 263.500Z" />
+  <path d="M174 260V265M278 260V265M382 260V265M486 260V265M590 260V265M65 59H70" fill="none" stroke="currentColor" stroke-width="1.5" />
+
+  <path d="M70 59H590" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="7 4" />
+  <path d="M70 260L74.2 260L78.3 260L82.5 260L86.6 259.4L90.8 257.3L95 252.9L99.1 246.2L103.3 237.7L107.4 227.8L111.6 217.3L115.8 206.7L119.9 196.3L124.1 186.3L128.2 176.9L132.4 168.1L136.6 160L140.7 152.6L144.9 145.8L149 139.5L153.2 133.9L157.4 128.7L161.5 124L165.7 119.7L169.8 115.7L174 112.1L187 102.7L200 95.5L213 89.9L226 85.4L239 81.8L252 78.9L265 76.5L278 74.5L291 72.8L304 71.4L317 70.1L330 69.1L343 68.2L356 67.4L369 66.7L382 66.1L395 65.5L408 65.1L421 64.6L434 64.2L447 63.9L460 63.6L473 63.3L486 63L499 62.8L512 62.6L525 62.4L538 62.2L551 62L564 61.9L577 61.7L590 61.6" fill="none" stroke="currentColor" stroke-width="2" />
+  <path d="M70 260L80.4 260L90.8 260L101.2 260L111.6 260L122 260L132.4 260L142.8 259.8L153.2 259.4L163.6 258.6L174 257.3L184.4 255.4L194.8 252.9L205.2 249.9L215.6 246.2L226 242.1L236.4 237.7L246.8 232.9L257.2 227.8L267.6 222.6L278 217.3L288.4 212L298.8 206.7L309.2 201.5L319.6 196.3L330 191.2L340.4 186.3L350.8 181.5L361.2 176.9L371.6 172.4L382 168.1L392.4 164L402.8 160L413.2 156.2L423.6 152.6L434 149.1L444.4 145.8L454.8 142.6L465.2 139.5L475.6 136.6L486 133.9L496.4 131.2L506.8 128.7L517.2 126.3L527.6 124L538 121.8L548.4 119.7L558.8 117.6L569.2 115.7L579.6 113.9L590 112.1" fill="none" stroke="currentColor" stroke-width="2" />
+
+  <path d="M506.800 59V118" fill="none" style="stroke: var(--accent, #2563eb)" stroke-width="3" />
+  <path d="M501.300 116L506.800 128.700L512.300 116Z" style="fill: var(--accent, #2563eb)" />
+  <path d="M506.800 128.700H169" fill="none" style="stroke: var(--good, #15803d)" stroke-width="3" />
+  <path d="M170 123.200L157.400 128.700L170 134.200Z" style="fill: var(--good, #15803d)" />
+  <circle cx="506.800" cy="59" r="4" style="fill: var(--accent, #2563eb)" />
+
+  <text x="70" y="22">熵</text>
+  <text x="620" y="304" text-anchor="end">温度（K）</text>
+  <text x="70" y="281" text-anchor="middle">0</text>
+  <text x="174" y="281" text-anchor="middle">1</text>
+  <text x="278" y="281" text-anchor="middle">2</text>
+  <text x="382" y="281" text-anchor="middle">3</text>
+  <text x="486" y="281" text-anchor="middle">4</text>
+  <text x="590" y="281" text-anchor="middle">5</text>
+  <text x="58" y="64" text-anchor="end">ln 2</text>
+  <text x="120" y="49">没有磁场</text>
+  <text x="262" y="100">1 T</text>
+  <text x="392" y="186">5 T</text>
+  <text x="518" y="92">等温加磁场</text>
+  <text x="300" y="148">隔热撤磁场</text>
+</svg>

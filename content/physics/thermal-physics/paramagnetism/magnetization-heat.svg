@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290" width="640" height="290" font-size="14" fill="currentColor">
+  <!-- 左：横 x 从 0 到 3，每 1 合 75 像素，x=0 在 50；纵每 1 合 160 像素，0 在 230。右：横 1/x 从 0 到 5，每 1 合 48 像素，0 在 370；纵每 1 合 320 像素，0 在 230。 -->
+  <path d="M50 40V230H285M370 40V230H622" fill="none" stroke="currentColor" stroke-width="1.5" />
+  <path d="M46.500 46L50 36L53.500 46ZM366.500 46L370 36L373.500 46ZM280 226.500L290 230L280 233.500ZM617 226.500L627 230L617 233.500Z" />
+  <path d="M125 230V235M200 230V235M275 230V235M45 70H50M418 230V235M466 230V235M514 230V235M562 230V235M610 230V235" fill="none" stroke="currentColor" stroke-width="1.5" />
+
+  <path d="M50 70H280" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4" />
+  <path d="M50 230L136.300 46" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="7 4" />
+  <path d="M50 230L56.3 216.7L62.5 203.6L68.8 190.8L75 178.6L81.3 166.9L87.5 156.1L93.8 146L100 136.8L106.3 128.4L112.5 120.8L118.8 114.1L125 108.1L131.3 102.9L137.5 98.3L143.8 94.3L150 90.8L156.3 87.8L162.5 85.2L168.8 82.9L175 81L181.3 79.4L187.5 78L193.8 76.8L200 75.8L206.3 74.9L212.5 74.1L218.8 73.5L225 73L231.3 72.5L237.5 72.1L243.8 71.8L250 71.5L256.3 71.3L262.5 71.1L268.8 70.9L275 70.8" fill="none" style="stroke: var(--accent, #2563eb)" stroke-width="2.5" />
+
+  <path d="M370 230L374 230L378 229.7L382 223.1L386 201.6L390 170.3L394 139.6L398 115.5L402 99.9L406 91.8L410 89.4L414 91.2L418 95.6L422 101.6L426 108.4L430 115.5L434 122.6L438 129.5L442 136.1L446 142.3L450 148L454 153.4L458 158.3L462 162.9L466 167.1L470 171L474 174.5L478 177.8L482 180.8L486 183.6L490 186.2L494 188.6L498 190.8L502 192.8L506 194.7L510 196.5L514 198.1L518 199.6L522 201.1L526 202.4L530 203.6L534 204.8L538 205.9L542 206.9L546 207.9L550 208.8L554 209.6L558 210.4L562 211.2L566 211.9L570 212.6L574 213.2L578 213.8L582 214.4L586 215L590 215.5L594 216L598 216.4L602 216.9L606 217.3L610 217.7" fill="none" style="stroke: var(--good, #15803d)" stroke-width="2.5" />
+
+  <text x="50" y="250" text-anchor="middle">0</text>
+  <text x="125" y="250" text-anchor="middle">1</text>
+  <text x="200" y="250" text-anchor="middle">2</text>
+  <text x="275" y="250" text-anchor="middle">3</text>
+  <text x="40" y="75" text-anchor="end">1</text>
+  <text x="370" y="250" text-anchor="middle">0</text>
+  <text x="418" y="250" text-anchor="middle">1</text>
+  <text x="466" y="250" text-anchor="middle">2</text>
+  <text x="514" y="250" text-anchor="middle">3</text>
+  <text x="562" y="250" text-anchor="middle">4</text>
+  <text x="610" y="250" text-anchor="middle">5</text>
+
+  <text x="50" y="22">磁化强度（全排齐时算 1）</text>
+  <text x="370" y="22">热容</text>
+  <text x="146" y="52">居里定律</text>
+  <text x="168" y="108">实际的曲线</text>
+  <text x="167" y="276" text-anchor="middle">x，磁能比热能</text>
+  <text x="496" y="276" text-anchor="middle">x 的倒数，和温度成正比</text>
+</svg>
