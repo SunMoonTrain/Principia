@@ -17,13 +17,21 @@
 - 这一批留给以后的（都记在 plan.md「- 批次 28：」一项的「收尾」里）：交给下游小节的话（`gauss-bonnet`、`riemannian-metrics`、`quotient-topology`、`direct-products`、`finite-fields`、`sylow`、`rings` 等）；原有问题 2 条（复分析 `complex-logarithm:73` 的「互素」；全站旧节同一块里同一术语标两次的 177 处）；没改的小处（`first-fundamental-form` 正文「照罗盘」开船、`number-constructions:119` 的长句、`regular-surfaces` 的局部参数化定义没有改宽）。
 - 下面各段里写着「见备份目录 `b28/…`」的地方，那些文件已经没有了，以 `docs/decisions/` 下重做的两份为准。
 
-### 批次 29：量子力学、热学统计力学、概率论和拓扑第二批、振动与波 `membrane-modes`
+### 批次 29：概率论和拓扑第二批、振动与波 `membrane-modes`（做完了）
 
-- 2026-12-13 你定了范围：先数学。概率论剩下的 21 节、拓扑剩下的 13 节、振动与波 `membrane-modes`，共 35 节；量子力学、热学统计力学顺延到批次 30。
-- 2026-12-14 你批了三份决定稿（各条全照推荐）：`docs/decisions/batch-29-probability.md`、`batch-29-topology.md`、`batch-29-membrane-modes.md`。大纲改动已落盘（前置 16 处、goal 2 处，不新建小节）。安排见 plan.md「- 批次 29（」一项。2026-12-22 写完，共 39 节（振动与波 23 节、拓扑 27 节、概率论 37 节全部写完）；还差收尾：旧小节补标、加锚点、改链接，退回复核，整批写回。拆过四次节：`surfaces` 拆出 `orientability`，`euler-characteristic` 拆出 `surface-classification`，`multivariate-normal` 拆出 `bivariate-normal`（你 2026-12-21 定的），`random-walks` 拆出 `gamblers-ruin`（2026-12-22 定的）。`circle-fundamental-group`、`moment-generating-functions` 两节你定了留 61 分钟，`central-limit-theorem` 留 65 分钟，`npm run check` 对它们报「超过 60」是这个决定留下的。
-- 下面这几条是起草以前留的，原来的决定稿（备份目录的 `b27/decisions-probability.md`、`b27/decisions-topology.md`）已经丢了，以仓库里重做的三份为准；「批次 29 的起草」那一段各条，重做的决定稿第 7 节逐条对照过。
-- 要重新调研的：概率论第 14–18 层另外 13 节；拓扑 `heine-borel` 等 6 节。拓扑 `fundamental-group` 起 4 节，等抽象代数 `groups` 写完再写；批次 28 大纲落盘时它的前置由 `groups` 换成 `homomorphisms`，那以后要等批次 28 的抽象代数审完、至少审到 `homomorphisms`（抽象代数决定稿第 13 条甲，见备份目录 `b28/decisions-abstract-algebra.md:152`、`:373`，`b28/decisions-scope.md:270`；plan.md:2890 只记了条号，没写换成什么）。
-- 各节要接住的交接，见下面「以后写到时做」。
+- 范围是你 2026-12-13 定的（先数学，原定 35 节）；三份决定稿在 `docs/decisions/batch-29-*.md`，2026-12-14 批的。2026-12-22 写完、审完、收尾完，共 39 节：概率论 23 节、拓扑 15 节、振动与波 1 节。概率论（37 节）、拓扑（27 节）、振动与波（23 节）三个领域都写完了。记录见 plan.md「- 批次 29（」一项，收尾的复核报告是 `docs/reviews/batch-29-closeout.md`。
+- 写的时候拆过四次节（都是你定的）：`surfaces` 拆出 `orientability`，`euler-characteristic` 拆出 `surface-classification`，`multivariate-normal` 拆出 `bivariate-normal`，`random-walks` 拆出 `gamblers-ruin`。
+- 三节超过 60 分钟、你定了留着：`circle-fundamental-group` 61、`moment-generating-functions` 61、`central-limit-theorem` 65。`npm run check` 对它们报「超过 60」是这个决定留下的，60 分钟的上限没有改。
+- 这一批留给以后的（细的都记在 plan.md「- 批次 29（」一项各波的「给后面的节的提醒」里）：
+  - 热学 `brownian-motion`（现在是大纲）：引 `random-walks` 的 `def-random-walk`、`def-rms-distance`、`thm-rw-moments`、`thm-rw-vector`、`thm-rw-diffusion`；E(x²) = 2Dt 是一个方向上的，空间里是 6Dt；「均方根距离」用到就进表、回头在 `random-walks` 补标。
+  - 热学 `maxwell-speed-distribution`（大纲）：`multivariate-normal` 第 7 题已经用麦克斯韦 1860 年的两条假设推出正态，写时回指或换角度。
+  - 微分几何 `gauss-bonnet`（大纲）：引 `euler-characteristic` 的 `def-triangulation`、`def-euler-characteristic`、`thm-chi-invariant`（只有思路）、`thm-rado`、`def-surface-chi`、`thm-surface-chi`；亏格和 2 − 2g 在 `surface-classification`，只能当旁白，要拿它推理就改挂那一节。
+
+### 批次 30：量子力学 19 节、热学统计力学 16 节（起草中）
+
+- 范围是你 2026-12-22 定的，共 35 节，列在 plan.md「- 批次 30（」一项。两份决定稿在起草：`docs/decisions/batch-30-quantum-mechanics.md`、`batch-30-statistical-physics.md`；写完由另一个会话核一遍，再给你批，批了以后落大纲改动、发第一波。
+- 这一批不写、留给以后的：量子力学角动量和自旋、微扰论、散射、多粒子那 27 节；热学 `quantum-statistics`、`fermi-gas`、`bose-einstein-condensation` 3 节（要等 `identical-particles`）。
+- 概率论会按名字引的定理、锚点，见 `docs/decisions/batch-29-probability.md` 第 4.5 节的表（拆节以后的归属以开头「批准和补充」为准）。
 
 ### 计算机（另一条线，见 `docs/cs-plan.md`）
 
@@ -86,6 +94,7 @@
 
 - `content/math/probability/bayes/problems.yaml:90`（第 3 题，出租车问题）：和讲解开头的检测例子、例 1 是同一个结构，代一次贝叶斯公式就出答案，不够中等题；审查建议保留情境，改问「目击者认对颜色的概率至少要多大，肇事车是蓝色的概率才超过一半」（答案 0.85，正好等于绿车的比例）。改题要连提示、解答、`tools/verify/math.probability.bayes.ts` 一起改，这一节退回 `written` 复核；记在 `docs/reviews/batch-27-model-test-bayes.md` 的「新发现的问题」第 1 条
 - `content/math/probability/bayes/problems.yaml:93`（第 3 题题干）：「多数人答 $80\%$」可能说过头，文献里说的是最常见的答案、答案的中位数是 80%；改成「最常见的答案是 $80\%$」；记在同一份报告「新发现的问题」第 2 条
+- `content/math/probability/continuous-distributions/lesson.md:40`：「那一节说过，这样的$F$一定是某个随机变量的分布函数」没有链到那条定理，可以给「那一节说过」加链接，指 `distribution-functions#thm-cdf-converse`（2026-12-22 新加的锚点）；记在 plan.md「- 批次 29（」一项的收尾
 
 #### 拓扑
 
@@ -179,33 +188,10 @@
 
 ## 以后写到时做
 
-### 批次 29 的起草
-
-- 概率论第二批 8 节（`entropy`、`linearity-of-expectation`、`markov-chains`、`vitali-set`、`sigma-algebras`、`stationary-distributions`、`exponential-distribution`、`inequalities`；原来 9 节里的 `bayes` 已在 2026-12-13 由模型测试的稿子并进来）：起草时照决定稿再核讲什么、退路，再进术语（原定 9 节共 15 条，其中全概率公式、贝叶斯公式两条已随 `bayes` 进表）；决定稿在备份目录的 `b27/decisions-probability.md`；批次 29 起草时做（原写批次 28）；记在 plan.md:2478、2738、2760、2842（批次 27）
-- 概率论「讨论过、不加的前置」（`joint-distributions`、`functions-of-random-variables`、`sums-of-random-variables`）：起草时再试算；记在 plan.md:2590（批次 27）
-- 已写的小节指向概率论第二批 9 节的各处：起草时再核；记在 plan.md:2662（批次 27）
-- 概率论第二批的词，扫补标用的排除表：到那一批再列；记在 plan.md:2753（批次 27）
-- 概率论第 14–18 层另外 13 节（`functions-of-random-variables` 到 `random-walks`）：批次 29 再调研（原写批次 28）；记在 plan.md:2478、2842（批次 27）
-- √N 那几处（量子力学 `hydrogen-spectrum` 第 5 题第 2 级提示、分析力学 `hamiltonian-chaos:123`、热学 `heat-conduction-diffusion:115`）：概率论第二批兑现（批次 29，原写批次 28）；记在 plan.md:2660、2842（批次 27）
-- 拓扑第二批 3 节（`product-topology`、`quotient-spaces`、`quotient-topology`）：批次 29 起草时（原写批次 28）照拓扑决定稿重核讲什么、退路，再进 8 条术语（plan.md:2762 列的 9 条里，有界集 `bounded-set` 归 `heine-borel`）；决定稿在备份目录的 `b27/decisions-topology.md`；记在 plan.md:2482、2663、2676、2762、2842（批次 27）
-- 拓扑 `heine-borel`、`sequential-compactness`、`path-connectedness`、`homotopy`、`surfaces`、`euler-characteristic`：批次 29 再调研（原写批次 28）；`fundamental-group` 起 4 节要等什么，见上面「接下来的批次」批次 29；记在 plan.md:2482、2842、2890（批次 27）
-- 拓扑第二批的前置改动：`heine-borel` 起名有界集、不挂回 `nested-intervals`；`sequential-compactness` 挂 `metric-convergence`（要有界集就改挂 `heine-borel`、去掉 `compactness`）；`path-connectedness` 挂 `closure-interior`；`surfaces` 挂 `hausdorff`、`heine-borel`，去掉 `compactness`；`quotient-topology` 说「由泛性质」就进表 `universal-property`；写那几节时做；记在 plan.md:2688（批次 27）
-- 振动与波 `membrane-modes`：起草时再核定下的写法，照写回交接的锚点、零点表、频率比、别再用的数写；矩形膜、同频的模、定音鼓留给它；批次 29 做；记在 plan.md:2511、2679、2843（批次 27）
-
 ### 概率论
 
-- 概率论 `entropy`：信息熵另起 id，和热学的熵分开；写这一节时做；记在 plan.md:1865、1994（批次 25），2662（批次 27）
-- `sigma-algebras`：写清同一节里的 Pow(Ω) 和概率 P；说开集时按规矩 C 标 `math.topology.open-set`；挂 `uncountable-sets`（plan.md:2467）；兑现 `random-variables:36`（事件经过补、可数并、可数交还是事件；现在没有锚点，只链 `probability-axioms` 整节）和 `:38`（$g$ 连续时 $g(X)$ 也是随机变量，这里不证），给出可链的定理；σ 代数进表后补标 `probability-axioms:43`（现在只括注）；概率的连续性（`distribution-functions#thm-continuity-of-probability`，只加了锚点）在这一节第二次用到，就进表、补标；写这一节时做（批次 29）；记在 plan.md:2112、2467（批次 26），2689、2888、2895（批次 27）
-- `vitali-set`：链 `axiom-of-choice`、`countable-subsets` 的锚点；写这一节时做（批次 29；plan.md:2467 交给它的照旧有效）；记在 plan.md:2467（批次 26），2888、2895（批次 27）
-- `poisson-distribution`、`moment-generating-functions`、量子力学 `delta-potential`：以 `taylor-series`、`dirac-delta` 为前置，记号照批次 21（同批的复分析 `complex-exponential` 已写）；写这几节时做；记在 plan.md:1527（批次 21）
+- 量子力学 `delta-potential`：以 `taylor-series`、`dirac-delta` 为前置，记号照批次 21（同批的复分析 `complex-exponential` 已写）；写这一节时做；记在 plan.md:1527（批次 21）
 - 概率论的 $p$、$f$、$\mu$、$F$、$\Omega$、$P$ 和热学、量子力学的记号相撞时：由那一批在节首说明；记在 plan.md:2685（批次 27）
-- `markov-chains`：要把 $P(A\mid B\cap C)$（分两次缩小和一次缩到 $B\cap C$ 一样，设计稿的退路删掉了）当已知用时，引 `bayes` 第 5 题（1）（那里当场证了）或当场说明；写这一节时做。原来同一条里 `bayes` 的两件（回指 `conditional-probability#def-tree-diagram`、当场说明）已随 2026-12-13 并进来的稿子做了；记在 plan.md:2892（批次 27）
-- `linearity-of-expectation`、`functions-of-random-variables`：`continuous-distributions:56` 的 $\E\bigl(g(X)\bigr)=\int_{-\infty}^{+\infty}g(x)f(x)\,\dd x$ 只叙述、不证，$g(X)$ 既不是离散型也不是连续型时，这个积分就是期望的定义；回指那里，别另立不一致的定义；`expectation` 只以链接提到期望的线性性，没当名词用；写这两节时做；记在 plan.md:2854、2893（批次 27）
-- `functions-of-random-variables`、`exponential-distribution`、`normal-distribution`：`continuous-distributions` 的密度约定是除有限个点外连续、在这些点处左右极限都存在（`:27`、`:32`），定理 1 带着这个条件；用到无界的密度（如 $X^2$ 的）时重述条件，或说明结论照样成立；写这几节时做；记在 plan.md:2854、2894（批次 27）
-- `normal-distribution`、`central-limit-theorem` 要用 `:term` 标「标准化」：先给 `variance#def-standardization`（现在只加了锚点）进表；写这两节时做；记在 plan.md:2894（批次 27）
-- `exponential-distribution`：`discrete-distributions:59` 起的几何分布只在前 $k$ 次上算概率，没有给无穷次重复的样本空间，这一节要说清；`continuous-distributions` 例 2 已说均匀分布没有无记忆性；写这一节时做；记在 plan.md:2896（批次 27）
-- `inequalities`：`variance:113`（例 2）算完偏离几个标准差后说「这样的偏离有多大可能，见[马尔可夫不等式与切比雪夫不等式]」，两个不等式在那里只当节名（链接文字），没当名词用；这一节兑现那一问，可以回指例 2；写这一节时做；记在 plan.md:2896（批次 27）
-- `distribution-functions:60`「满足这四条的函数都是某个随机变量的分布函数」（定理，这里不证）没有锚点：以后哪一节要直接链这一句，先加锚点；记在 plan.md:2855、2896（批次 27）
 
 ### 热学统计力学
 
@@ -268,16 +254,6 @@
 
 ### 拓扑、群表示论
 
-- 拓扑以后用「环绕数」指 winding number 时：和电磁学 `ampere-law` 第 7 题的「环绕数（linking number）」分开；记在 plan.md:1726（批次 24）
-- `heine-borel`：「有限个紧致集的并紧致」只在 `compactness` 第 3 题 B（中等题）里，后面要当已知用，就当场一行证完；要补进 `compactness` 的讲解，就同时换掉那道题（`compactness` 已是 30 分钟，再加 14 字就超上限，见 plan.md:2871）；「有界闭推出紧致」在 `compactness:68` 只是旁白、链到这一节；写这一节时做；记在 plan.md:2898（批次 27）
-- `sequential-compactness`：`compactness:70` 的旁白说度量空间里紧致等价于列紧（每个点列都有收敛的子列），「列紧」只括注、链到这一节；这一节照 goal 证这条等价、给「列紧」起名，回指 `compactness:70`；写这一节时做；记在 plan.md:2898（批次 27）
-- `path-connectedness`：`connectedness:82` 的「道路连通」只括注、链到这一节；`connectedness` 第 6 题已证 $\R^n$ 的开集连通 ⇔ 折线连通，第 7 题问过 $\R$ 连通 ⇒ 确界原理和 $[0,1]\cup[2,3]$，第 8 题用过单摆的等值集，回指、别再问；`closure-interior#thm-open-neighborhood` 可以按名字引；写这一节时做；记在 plan.md:2899（批次 27）
-- `product-topology`：按名字引 `bases-subspaces#thm-subspace-transitive`；包含映射的连续照安排留给它；`metric-convergence` 第 6 题的参考解答提到了乘积拓扑（网页不显示）；写这一节时做；记在 plan.md:2899（批次 27）
-- `quotient-spaces`：给自然映射起名，照 plan.md:2468 交给它的做（照旧有效，见 plan.md:2888）。这一节要用良定义，可它的前置是 `continuous-maps`、`equivalence-relations`，链上没有 `number-constructions`；规矩 C 的标记只给旁白（plan.md:249），拿来推理不能只标。批次 29 起草时定：把前置 `equivalence-relations` 换成 `number-constructions`（试算层级不变，换了就能直接用 `math.logic-sets.well-defined`），还是本节自己定义；抽象代数那边定的是自己起名，两边各定各的（备份目录 `b28/decisions-abstract-algebra.md:280`、`b28/decisions-scope.md:223`）；写这一节时做（批次 29）；记在 plan.md:1870（批次 25），2109、2131、2468（批次 26），2888、2901（批次 27）
-- `quotient-topology`（批次 29，原写批次 28）让莫比乌斯带（`mobius-strip`）进表后：补标多变量微积分 `surface-integrals:32`、`:75`，连同批次 28 微分几何正文用到的（照微分几何的决定稿）；记在 plan.md:2766、2883、2901（批次 27）
-- 连续映射限制到子空间仍连续：`continuous-maps` 没有这条定理，后面的节要用就当场证（`connectedness` 例 1 就是这样写的）；写到要用的节时做；记在 plan.md:2900（批次 27）
-- `brouwer-fixed-point`：`contraction-mapping` 第 8 题第 3 级提示已经链过去，这一节可以回指第 8 题（3）的橡皮地图，它是把地图画的整块长方形当空间的例子；写这一节时做；记在 plan.md:2901（批次 27）
-- `surfaces`：给「曲面」起名时，和批次 28 微分几何的正则曲面分开；写这一节时做；记在备份目录 `b28/decisions-scope.md:272`（plan.md 里没有）
 - 群表示论 `so3-su2`：「二重覆盖」用拓扑第二批的「覆叠」；写这一节时做；记在 plan.md:2689（批次 27）
 - 群表示论 14 节（`representations` 起，最长的链 8 节）：批次 28 的抽象代数审完就能写，挂 `homomorphisms`、`class-equation`、`permutation-parity`、`isomorphism-theorems`（抽象代数决定稿第 3 条甲）；抽象代数那边 `class-equation` 要写「$S_n$ 里共轭当且仅当轮换型相同」，`symmetric-groups` 要写 $\sigma(a_1\ \dots\ a_k)\sigma^{-1}$ 那条式子（抽象代数稿已定）；$D_4$ 是 8 个元素，「对称群」只指 $S_n$，`projection-operators` 的「对称分子」到时不叫对称群；排群表示论那一批时做；记在备份目录 `b28/decisions-scope.md:273`（plan.md 里没有）
 
@@ -314,7 +290,6 @@
 - 热学 `ising-model` 加不加前置 `free-energy-criteria`：写那一批时定；记在 plan.md:1871、2024（批次 25）
 - 定态 `stationary-state` 的 `definedIn` 要不要从 `bohr-model` 挪到 `stationary-states`（`content/physics/quantum-mechanics/_domain.yaml:165`）：写 `stationary-states` 时定；记在 plan.md:2297、2312、2399（批次 26）
 - 热学 `einstein-solid` 挂 `photons` 还是 `bohr-model`：只用 hν 就挂 `photons`，要用 ħω、量子化、能级就挂 `bohr-model`；写热学统计部分时定；记在 plan.md:2297（批次 26）
-- 「紧致集在豪斯多夫空间里是闭集」「紧致空间到豪斯多夫空间的连续双射是同胚」放哪一节：现在前一条在 `content/math/topology/compactness/lesson.md:59` 写「这里不证」，后一条在 `content/math/topology/continuous-maps/problems.yaml:193`（第 7 题第 3 级提示）写是以后的定理、这里不证；批次 29 调研拓扑第二批时给它们找一节（原写批次 28），哪一节证了，就在这两处加链接；记在 plan.md:2688、2842、2900（批次 27）
 - 积分里微分号前写不写 `\,` 各节不一（批次 26、27 都是），没统一；原话只说「没统一」，没说谁定、什么时候定；记在 plan.md:2797（批次 27）
 - 「最大公约数」还是「最大公因数」（2026-12-13 定了用「最大公因数」，画廊两处待改，见「接下来的批次」批次 28）：画廊 `packages/sim/src/GalleryDemo.tsx:33`、`:43` 写「最大公约数」，内容里（`content/math/logic-sets/maximal-elements/lesson.md`、`problems.yaml`，大纲 `content/math/abstract-algebra/divisibility/lesson.md`）写「最大公因数」；统一成哪个由写代码的会话定，最晚在批次 28 写 `divisibility` 之前；记在备份目录 `b28/decisions-scope.md:275`（plan.md 里没有）
 - `~/.npm/_npx/fd45a72a545557e9` 删不删：里面是 tsx 4.23.15（带 esbuild），批次 27 拓扑 `closure-interior` 的写稿员在仓库以外的临时目录（scratchpad，不是备份目录）里跑 `npx tsx` 时 npx 从网上装的，没动仓库和 `package.json`；已告诉用户，写代码的会话不删，由用户定；记在 plan.md:2886（批次 27，拓扑决定第 6 条）
