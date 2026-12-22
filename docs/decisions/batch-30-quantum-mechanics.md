@@ -10,6 +10,7 @@
   - `parity-and-nodes`：第 6、7 步，开头用氨分子，例 2（照第 9.2 节第 3 条，翻转时间放进第 7 题当已知），再新写一道例题；题目草案第 3、6、7、8 题；要新写 4 道。术语进表「宇称」「节点」。图画双谷势那一半。
   - 锚点归属：`def-bound-state`、`def-scattering-state`、`thm-matching`、`thm-energy-above-minimum`、`thm-nondegenerate` 在前一节；`def-parity`、`thm-parity`、`thm-nodes` 在后一节。正文别处写 `bound-states#thm-parity` 的，照改。
   - 前置跟着改：`finite-well`、`oscillator-series`、`hydrogen-energy-levels` 加挂 `parity-and-nodes`（层级都不变）。`delta-potential`、`oscillator-ladder`、`central-potentials` 仍只挂 `bound-states`，宇称和节点不在它们的链上：`delta-potential` 第 3 步不用宇称，两边各取衰减的解、在原点接上，自动是偶函数；`central-potentials` 不引节点数。
+- **篇幅上限 2026-12-22 再放宽到 120 分钟（6240 字）**，用户当天定的，原话：「长度到120分钟前 你觉得不拆好那就不拆 不用问我 超过了再说」。下面写 80、75、68 分钟的都以这里为准，「新概念有三个以上就问」也不再单独问。120 分钟以内由写代码的会话判断，觉得不拆好就留着；觉得该拆的仍要先问，因为新建的小节 id 撤不回。照旧不注水。
 - **篇幅上限 2026-12-22 放宽到 80 分钟（4160 字）**，用户当天定的（先放到 75，第二波写完再放到 80），上面一条里的 68 分钟以这里为准：80 分钟以内写足就留着，不再问；再长才由写代码的会话去问拆不拆。原因是第 1 波实写比估的长：`wavefunction` 估 46、写成 74，`microstates` 估 52、写成 68，`brownian-motion` 估 58、写成 70（修订后、复核前的数）；第 2、3 波 `schrodinger-equation` 估 48、写成 77，`stirling-approximation` 估 58、写成 70，`statistical-entropy` 估 60、写成 78。审查以后的修订会让一节再长 2 到 7 分钟，初稿写到 73 分钟上下就要留意。后面各节的估计也按偏低看待。
 - 大纲已落盘（全站 718 节）。
 - 第 9.2 节第 2 到 14 条全部采纳：写那一节的会话照着换题、换图的范围、换选项，换成什么自己定，在汇报里写明。第 11 条的体积元全领域写 $\dd^3r$。第 8 条点名的 `wavefunction`、`hilbert-space`、`central-potentials`、`delta-potential`、`oscillator-series` 五节，有情境的题要补够 4 道。
