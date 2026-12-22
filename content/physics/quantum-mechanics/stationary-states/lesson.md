@@ -4,6 +4,6 @@ title: |
   定态
 goal: |
   会用分离变量得到定态薛定谔方程，并把一般的解写成定态的叠加。
-prerequisites: [physics.quantum-mechanics.schrodinger-equation, math.pde.separation-of-variables]
+prerequisites: [physics.quantum-mechanics.momentum-operator, math.pde.separation-of-variables]
 status: outline
 ---
