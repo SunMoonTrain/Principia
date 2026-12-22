@@ -3068,6 +3068,15 @@ math.analysis.completeness:
     - 给后面的节的提醒：`moment-generating-functions` 新加了 `thm-mgf-affine`（M_{aX+b}(t) = e^{bt}M_X(at)），`central-limit-theorem` 要用；它的定理 3（独立和的矩母函数是乘积）只管「都取整数值」和「有密度并合卷积公式的条件」两种情形，不够 `central-limit-theorem` 对一般的随机变量用，那一节要另行交代；决定稿 3.20、4.1 说标准正态的矩母函数在「例 1」，正文是定理 1（`#thm-normal-mgf`）。`law-of-large-numbers` 例 2 的 0.01 是频率的误差、不是面积的误差；独立同分布但不是离散型时引 `#thm-weak-lln-general`，不引 `#thm-weak-lln`。`multivariate-normal` 第 7 题用了麦克斯韦 1860 年的两条假设推出正态的论证，物理 `maxwell-speed-distribution`（批次 30）可能要用同一个论证，写时回指或换角度；它的第 6 题（前后相关的读数取平均）和 `law-of-large-numbers` 的「带系统误差的读数」挨得近，是两件事。`euler-characteristic` 给 `gauss-bonnet` 备好的：`def-triangulation`、`def-euler-characteristic`、`thm-chi-invariant`（只有思路）、`thm-rado`、`def-surface-chi`、`thm-surface-chi`；亏格和 2 − 2g 在 `surface-classification#def-genus`，`gauss-bonnet` 只能当旁白链过去，要拿亏格推理就得改挂后一节。
     - 第四波的实测（每个会话结束时的上下文和调用次数）：写稿 100 到 149 次、43 到 50 万；初审 50 到 72 次、27 到 37 万；新会话修订 55 到 82 次、20 到 28 万；新会话复核 27 到 48 次、18 到 25 万。拆节的写稿 62 到 131 次、32 到 44 万。和第三波差不多。
     - 留给收尾的又添：概率论选择题字母现在 A17、B17、C18、D18、E17，拓扑 A26、B26、C25、D25、E27，都合规矩，剩下 3 节写完再看；`distribution-functions` 加 `thm-cdf-converse` 锚点以后，`functions-of-random-variables` 讲解和第 7 题题干里两处链接改成带锚点的；`poisson-process`、`law-of-large-numbers` 规矩检查里「独立」「伯努利试验」的几条提示是误报（更长的词的一部分、同一块里已标过）。
+    - 第五波 2 节在 2026-12-22 写完审过：概率论 `central-limit-theorem`（65 分钟）、拓扑 `brouwer-fixed-point`（60 分钟）。拓扑 27 节写完。从这一波起写稿、审查、修订、复核都用 Opus 5.6，思考强度高（你定的）。两节初审合计重要 2 条、小问题 16 条，都改了、复核通过。
+      - `central-limit-theorem` 不拆、篇幅超出 60 分钟留着（2026-12-22 你定的）：写稿会话由 66 分钟删到 60，删的三处审查判都删得对；可证明思路还跳了四小步，补全以后 3337 字、65 分钟。不拆的理由：goal「会近似计算」会整个归后一节，前一节没有例题。`npm run check` 对它报「超过 60」是这个决定留下的，60 分钟的上限没有改。
+      - `brouwer-fixed-point` 修订到 3134 字、61 分钟，复核只把修订新写的 5 句写短，回到 3120 字、60 分钟，正好在上限上。
+      - 重要问题两条都在 `brouwer-fixed-point`：图上的字没写颜色，暗色主题下是黑字压深底；第 8 题提示从「挨着的两滴分得很开」推出「离连续映射很远」（连续的拉伸也能做到）。
+      - 决定稿的错：拓扑 3.13 例 1 的同胚方向写反；概率论 3.20 第 2 步没说随机变量的类型、第 4 步没说 `#thm-mgf-sum` 只管两种情形，第 1、2、4 题草案是代公式或照搬讲解，都换了。
+      - 给 `random-walks`：`#def-iid`、`#thm-clt`、`#thm-de-moivre-laplace` 三处照字面的陈述抄在 `central-limit-theorem` 审查报告「复核」一节，另看它的「给后面的节的提醒」。
+    - 检查工具（2026-12-22）：Windows 给应用带上环境变量 `__COMPAT_LAYER` 时，Edge 换新进程、原进程退出，`check:page` 以为浏览器没起来，还留下没人停的 Edge；启动浏览器前去掉这个变量。`check:page` 加了「SVG 文字没写颜色」一条，亮色主题下也报；整页截图每 12000 像素一张（一张超过约 16384 像素会从页首重画，几个会话因此看不到第 5 题以后）。全站 416 张图里已发布的有三张文字没写颜色（`circle-fundamental-group`、`first-fundamental-form`、`homomorphisms`），都修了，亮、暗各查过。
+    - 第五波的实测（两节，样本小，只看个大概；括号里是第四波没拆的 6 节）：写稿 94、110 次，43、45 万，20、21 分钟（100 到 149 次、43 到 50 万，有记录的 4 节 29 到 36 分钟）；初审 50、64 次，33、32 万，12、14 分钟（17 到 28 分钟）；修订 50、55 次，19、23 万，6 分钟（8 到 21 分钟）；复核 37、33 次，19、19 万，5、6 分钟（8 到 12 分钟）。每节初审查出重要 1 条、小问题 8 条（重要 1 条、小问题 10 条）。上下文大小差不多，做得更快，质量看不出明显差别；第四波是 8 节同时跑、这一波 2 节，快慢不全是型号的事。
+    - 收尾时概率论选择题字母正好各 18，拓扑 A27、B27、C26、D27、E27。
 
 **分工**：一共三个 agent：写代码、写内容、审内容。开发台阶 8、9 由写内容 agent 和审内容 agent 执行。写内容和审内容必须是两个独立会话。
 
