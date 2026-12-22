@@ -452,3 +452,84 @@ glossary:
       一维里宽$a$的一段势能为 0、两边势能为$+\infty$的模型；质量$m$的粒子，定态的能量是$\frac{n^2\pi^2\hbar^2}{2ma^2}$，$n=1,2,3,\dots$。
     definedIn: physics.quantum-mechanics.infinite-well
     anchor: def-infinite-well
+  - id: physics.quantum-mechanics.bound-state
+    zh: |
+      束缚态
+    en: |
+      bound state
+    brief: |
+      波函数能归一化的定态，粒子一直待在一段范围里；势能在两边远处是常数、中间又没有无限高的墙时，就是能量比两边都低的定态。
+    definedIn: physics.quantum-mechanics.bound-states
+    anchor: def-bound-state
+  - id: physics.quantum-mechanics.scattering-state
+    zh: |
+      散射态
+    en: |
+      scattering state
+    brief: |
+      势能在某一头趋于一个有限的数，能量高于这个数，又不能归一化的定态；粒子可以从那一头的远处来，也可以往那里去。
+    definedIn: physics.quantum-mechanics.bound-states
+    anchor: def-scattering-state
+  - id: physics.quantum-mechanics.degeneracy
+    zh: |
+      简并
+    en: |
+      degeneracy
+    brief: |
+      同一个能级有两个以上线性无关的定态，叫作简并；最多能挑出几个线性无关的，简并度就是几，是 1 时不简并。
+    definedIn: physics.quantum-mechanics.three-dimensional-box
+    anchor: def-degeneracy
+  - id: physics.quantum-mechanics.hilbert-space
+    zh: |
+      希尔伯特空间
+    en: |
+      Hilbert space
+    brief: |
+      完备的复内积空间：能相加、乘复数、作内积，相互距离趋于 0 的一列矢量总有极限。系统的状态由其中的非零矢量描述。
+    definedIn: physics.quantum-mechanics.hilbert-space
+    anchor: def-hilbert-space
+  - id: physics.quantum-mechanics.ket
+    zh: |
+      右矢
+    en: |
+      ket
+    brief: |
+      希尔伯特空间里的矢量，写成$\ket\psi$，尖括号里是它的名字；$\psi(x)$只是它的一种坐标。
+    definedIn: physics.quantum-mechanics.hilbert-space
+    anchor: def-ket-bra
+  - id: physics.quantum-mechanics.bra
+    zh: |
+      左矢
+    en: |
+      bra
+    brief: |
+      「拿$\ket\phi$放在前面，和别的矢量作内积」这条规则，写成$\bra\phi$；它是线性的，$c\ket\phi$对应的左矢是$c^*\bra\phi$。
+    definedIn: physics.quantum-mechanics.hilbert-space
+    anchor: def-ket-bra
+  - id: physics.quantum-mechanics.dirac-notation
+    zh: |
+      狄拉克符号
+    en: |
+      Dirac notation
+    brief: |
+      矢量写成右矢$\ket\psi$，和它作内积的规则写成左矢$\bra\psi$，两半接起来的$\braket\phi\psi$是内积。
+    definedIn: physics.quantum-mechanics.hilbert-space
+    anchor: def-ket-bra
+  - id: physics.quantum-mechanics.completeness-relation
+    zh: |
+      完备性关系
+    en: |
+      completeness relation
+    brief: |
+      ${\sum_n\ket{e_n}\bra{e_n}=1}$，各个$\ket{e_n}$两两正交、长度是 1，又能展开每个矢量；右边是把每个矢量变成它自己的算符。
+    definedIn: physics.quantum-mechanics.hilbert-space
+    anchor: def-completeness-relation
+  - id: physics.quantum-mechanics.two-level-system
+    zh: |
+      两能级系统
+    en: |
+      two-level system
+    brief: |
+      两个正交规范的矢量就能展开每个状态的系统，取定基以后，状态由两个复数给出；多半是略去了其他状态的近似。
+    definedIn: physics.quantum-mechanics.hilbert-space
+    anchor: def-two-level-system

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 424" width="640" height="424" font-size="14" fill="currentColor">
+  <!-- 单位长画成 170。两栏里的矢量是同一支：和水平方向成 20°，长 170。
+       左栏原点 (80, 230)，L 轴水平、R 轴竖直；右栏原点 (390, 230)，+ 轴向上斜 45°、− 轴向下斜 45°。
+       分量：cos20° = 0.940，sin20° = 0.342，cos25° = 0.906，cos65° = 0.423，乘 170 得 159.7、58.1、154.1、71.8。 -->
+  <g fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.35">
+    <path d="M250 230A170 170 0 0 0 80 60"/>
+    <path d="M510.2 350.2A170 170 0 0 0 510.2 109.8"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.5">
+    <path d="M80 230L276 230M80 230L80 34"/>
+    <path d="M390 230L528 92M390 230L528 368"/>
+  </g>
+  <path d="M284 230L274 226L274 234Z"/>
+  <path d="M80 26L76 36L84 36Z"/>
+  <path d="M534 86L529.7 95.9L524.1 90.3Z"/>
+  <path d="M534 374L529.7 364.1L524.1 369.7Z"/>
+  <g fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.7" stroke-dasharray="4 4">
+    <path d="M239.7 171.9L239.7 230M239.7 171.9L80 171.9"/>
+    <path d="M549.7 171.9L498.9 121.1M549.7 171.9L440.8 280.8"/>
+  </g>
+  <g fill="none" stroke="var(--accent, #2563eb)" stroke-width="4" stroke-opacity="0.6">
+    <path d="M80 230L239.7 230M80 230L80 171.9"/>
+    <path d="M390 230L498.9 121.1M390 230L440.8 280.8"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="2.5">
+    <path d="M80 230L228.5 176"/>
+    <path d="M390 230L538.5 176"/>
+  </g>
+  <path d="M239.7 171.9L230 180.2L226.9 171.7Z"/>
+  <path d="M549.7 171.9L540 180.2L536.9 171.7Z"/>
+  <text x="248" y="166">|<tspan font-style="italic">ψ</tspan><tspan dx="2">⟩</tspan></text>
+  <text x="558" y="166">|<tspan font-style="italic">ψ</tspan><tspan dx="2">⟩</tspan></text>
+  <text x="290" y="235">|<tspan font-style="italic">L</tspan><tspan dx="2">⟩</tspan></text>
+  <text x="80" y="18" text-anchor="middle">|<tspan font-style="italic">R</tspan><tspan dx="2">⟩</tspan></text>
+  <text x="542" y="84">|+⟩</text>
+  <text x="542" y="384">|−⟩</text>
+  <text x="160" y="252" text-anchor="middle">0.94</text>
+  <text x="70" y="206" text-anchor="end">0.34</text>
+  <text x="432" y="166" text-anchor="end">0.91</text>
+  <text x="404" y="278" text-anchor="end">0.42</text>
+  <text x="180" y="412" text-anchor="middle">沿 L、R 两根轴量</text>
+  <text x="460" y="412" text-anchor="middle">沿 +、− 两根轴量</text>
+</svg>

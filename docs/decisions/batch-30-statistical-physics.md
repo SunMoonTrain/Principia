@@ -20,6 +20,7 @@
   - `fermi-gas`（这一批不写）：`ideal-gas-partition-function` 表里铜的$6.8\times10^3$没有计自旋的 2；「平均每有一对，$\ln Z$约差 1」只在稀薄时成立。`quantum-statistics` 可以回来给准确的系数$\frac{N^2\lambda_{\mathrm{th}}^3}{2^{5/2}V}$。
 - 和量子力学同名的词：「简并」「两能级系统」两边各进各的表，各标各的 id。
 - `three-dimensional-box` 的锚点（`thm-box-levels`、`def-degeneracy`）以那一节写成以后的正文为准。
+  - 已写成（2026-12-22）。`density-of-states` 引 `#thm-box-levels`：长方体、墙无限高、里面$V=0$、编号是正整数，（2）说定态已经查全。引 `#thm-box-degeneracy`：状态的个数等于正整数组的个数，次序不同的算不同的组，不计自旋，要乘 2 时另说。$E=\frac{\hbar^2|\vb k|^2}{2m}$和「分量只取正数」在它后面的正文里，没有锚点，链到小节；为什么只取正数那里说过，不必重讲。
 - 写下来以后查出的稿子的毛病，接着记在这里：
   - 第 3.6 节 `boltzmann-distribution` 第 6 题写「`microstates` 第 3 题的一般情形」：`microstates` 的第 3 题换成了分子自己断键（问至少 6 份能量集中在指定振动上），这句话不能照写，写那一节时打开 `microstates` 的正文重新对。
   - 第 3.2 节 `brownian-motion` 第 8 题的神经轴突和 `random-walks` 第 3 题是同一道，已换成氧的扩散（血液循环、组织能有多厚、昆虫的气管）；后面各节别再用这几个。

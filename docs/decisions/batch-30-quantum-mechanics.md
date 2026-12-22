@@ -40,7 +40,18 @@
     - `oscillator-ladder`：两头$V\to+\infty$，引 `#thm-far-decay`、`#thm-nondegenerate`、`#thm-energy-above-minimum`（$V_{\min}=0$），条件都满足；对$\hat a_-\psi$再用一次时，先说它能归一化。
     - `central-potentials`：径向方程在$r=0$处像一堵墙，可那里$V$可以趋于无穷大，不能从墙那一头证；从$r\to\infty$那一头引 `#thm-nondegenerate`，条件就满足。`#thm-energy-above-minimum` 只在有效势有下界时能用，$l=0$的库仑势没有。
     - `finite-well`：引 `#thm-matching`（1）、`#thm-bound-below-far`，两段的有效质量要一样。`scattering-states`：$E$夹在两边中间也算散射态；收得住的那一头朗斯基行列式是 0，所以全反射时只有一个状态。`hydrogen-energy-levels`：库仑势远处不是常数，不能引 `#thm-bound-below-far`，$E<0$引 `#thm-far-decay`，$E\ge0$没有束缚态要另说。
+  - `bound-states` 复核留的（2026-12-22），和上面审查留的一起看：
+    - `#def-scattering-state`：$V$至少在一头趋于一个有限的数，$E$高于它，又不能归一化。$E$等于较低的一头、匀强电场、周期势不叫散射态。
+    - `#thm-bound-below-far`：两边远处$V$是常数，中间没有无限高的墙；是墙或$V\to+\infty$的一头不查。`delta-potential` 引它要补一句：过$\delta$处，解仍由一点上的值和导数定死。
+    - 「够好的波函数」：两头都满足 `#thm-far-decay` 的条件（$V-E\ge c>0$）时，能归一化的$\psi$就是；有墙时，$V$在每堵墙边都要有界。径向方程在$r=0$处方括号没有界，不能照引，要用正交得自己查$r\to0$的端点项。
+    - `#thm-energy-above-minimum`：墙边$V$可以趋于$+\infty$，`central-potentials` 在有效势有下界时能直接引。电子泡是无限深的球，没有$r\to\infty$那一头，不简并改看$r=a$的墙，那里有效势有界。
+    - 苯环也是一维的，能级却简并；「一维不简并」都要说清是直线上。
   - `three-dimensional-box` 审查留的（2026-12-22）：三维的定态不包括不能归一化的，比一维的定义窄；三维定态可以有绕圈的概率流，一维的结论不能直接搬。`central-potentials` 第 6 题讲为什么丢掉$\frac Cr$，要和 `#def-stationary-3d` 的条件对上。`hydrogen-energy-levels` 的「偶然简并」和势箱的不同，不是数字碰巧，换哪个$n$都有，别直接链 `#def-accidental-degeneracy`。氯化钠的晶格常数改用 0.564 nm。
+  - `three-dimensional-box` 复核留的（2026-12-22），引它的定义、定理时条件照抄：
+    - `#def-stationary-3d`：能归一化；三种例外以外二阶偏导数连续、满足方程；跳跃的面上$\psi$、$\nabla\psi$连续；$|V|$趋于无穷大的点（个数有限）附近$\psi$有界；无限高的墙上$\psi=0$、处处连续、墙边偏导数有界。丢掉$\frac Cr$有两个不同的理由：$V$在原点连续时，是方程在原点不成立；$V$在原点趋于无穷大时，是「有界」这一条。第 3.13 节第 6 题写「在原点有界」，要改成「连续」。
+    - `#thm-stationary-3d`：能量不同；有界的区域被墙围住、边界分片光滑，或者没有墙、$\psi$和梯度在远处不超过$\frac C{r^2}$；跳跃的面分片光滑；$|V|$趋于无穷大的点附近$s^2|\nabla\psi|\to0$。能量相同、$l$或$m$不同的状态，正交要引球谐函数，不能引它。
+    - `#def-degeneracy`：数的是线性无关的个数，「至少$2l+1$」要用不同的$m$线性无关。`hydrogen-energy-levels` 第 6 题的$b>0$不能去掉，$l=0$的梯度在原点无界，不能说「梯度有界」。
+  - `hilbert-space` 复核留的（2026-12-22）：可引 `#def-ket-bra`、`#def-quantum-state`、`#def-orthonormal-basis`、`#thm-orthonormal-expansion`、`#def-completeness-relation`、`#thm-basis-change`、`#def-two-level-system`。`observables`：「任何状态里期望值是实数」要加「算得出来时」。`measurement`：$|c_n|^2$加起来是 1 要先归一化，$\sum|c_n|^2E_n$可能是无穷大。
   - `hilbert-space` 审查留的（2026-12-22）：
     - `measurement` 要补两条，第 3.19 节没有排：不成倍数的两个状态，原则上总有一种测量能显出差别（取「是不是$\ket\psi$」这个测量就行）；正交的状态一次就分得清。$\lvert\braket{e_n}\psi\rvert^2$的物理意义留在那一节讲。能量期望值无穷大的矢量也算状态，写期望值的公式要带条件。第 5 题讲了互相无偏的基，可以回指。
     - `observables`：正交规范基只管有限个或排成一列的，动量的本征函数不在内；无穷和按长度收敛，算符不能由它搬进去，要另说；换基时分量用$U$、基矢用$U^*$，算符的矩阵怎样变（$UAU^{-1}$）那里没有讲。

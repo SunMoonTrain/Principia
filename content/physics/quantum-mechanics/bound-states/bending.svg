@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" width="640" height="280" font-size="14" fill="currentColor">
+  <!-- 横轴在 y = 150。左栏是正弦形的弧；右栏上面是 90e^(−(x−370)/90)，下面是 −30cosh((x−485)/60)。
+       虚线是切线：左栏在弧顶，右栏上面在 x = 440（斜率 0.459），下面在 x = 485。 -->
+  <g fill="none" stroke="currentColor" stroke-width="1.5">
+    <path d="M50 150L300 150M360 150L610 150"/>
+  </g>
+  <g fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.5">
+    <path d="M65 115Q175 15 285 115"/>
+    <path d="M65 185Q175 285 285 185"/>
+    <path d="M370 60C385 75 400 86.3 415 95.4C430 104.5 445 111.4 460 116.9C480 124.2 500 129.2 520 133C546.7 138 573.3 140.9 600 143"/>
+    <path d="M385 232.3C401.7 211 418.3 198.8 435 191C451.7 183.3 468.3 180 485 180C501.7 180 518.3 183.3 535 191C551.7 198.8 568.3 211 585 232.3"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4">
+    <path d="M95 65L255 65M95 235L255 235"/>
+    <path d="M385 83.4L505 138.5M405 180L565 180"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="175" y="24"><tspan font-style="italic">E</tspan> &gt; <tspan font-style="italic">V</tspan>，弯向横轴</text>
+    <text x="485" y="24"><tspan font-style="italic">E</tspan> &lt; <tspan font-style="italic">V</tspan>，弯离横轴</text>
+    <text x="175" y="118"><tspan font-style="italic">ψ</tspan> &gt; 0</text>
+    <text x="175" y="196"><tspan font-style="italic">ψ</tspan> &lt; 0</text>
+    <text x="540" y="100"><tspan font-style="italic">ψ</tspan> &gt; 0</text>
+    <text x="485" y="222"><tspan font-style="italic">ψ</tspan> &lt; 0</text>
+  </g>
+</svg>
