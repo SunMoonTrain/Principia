@@ -27,9 +27,9 @@
   - 热学 `maxwell-speed-distribution`（大纲）：`multivariate-normal` 第 7 题已经用麦克斯韦 1860 年的两条假设推出正态，写时回指或换角度。
   - 微分几何 `gauss-bonnet`（大纲）：引 `euler-characteristic` 的 `def-triangulation`、`def-euler-characteristic`、`thm-chi-invariant`（只有思路）、`thm-rado`、`def-surface-chi`、`thm-surface-chi`；亏格和 2 − 2g 在 `surface-classification`，只能当旁白，要拿它推理就改挂那一节。
 
-### 批次 30：量子力学 19 节、热学统计力学 16 节（起草中）
+### 批次 30：量子力学 22 节、热学统计力学 18 节（在写）
 
-- 范围是你 2026-12-22 定的，共 35 节，列在 plan.md「- 批次 30（」一项。两份决定稿在起草：`docs/decisions/batch-30-quantum-mechanics.md`、`batch-30-statistical-physics.md`；写完由另一个会话核一遍，再给你批，批了以后落大纲改动、发第一波。
+- 范围是你 2026-12-22 定的 35 节，起草时拆出 5 节，共 40 节，分九波，列在 plan.md「- 批次 30（」一项。两份决定稿当天批了：`docs/decisions/batch-30-quantum-mechanics.md`、`batch-30-statistical-physics.md`，开头「批准和补充」为准。
 - 这一批不写、留给以后的：量子力学角动量和自旋、微扰论、散射、多粒子那 27 节；热学 `quantum-statistics`、`fermi-gas`、`bose-einstein-condensation` 3 节（要等 `identical-particles`）。
 - 概率论会按名字引的定理、锚点，见 `docs/decisions/batch-29-probability.md` 第 4.5 节的表（拆节以后的归属以开头「批准和补充」为准）。
 

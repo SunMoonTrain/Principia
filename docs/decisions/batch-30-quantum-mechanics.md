@@ -1,6 +1,19 @@
 # 批次 30 · 量子力学第二批（从波函数到氢原子、测量）：决定稿
 
-2026-12-22 起草，**待用户过目批准**。范围是用户 2026-12-22 定的 19 节。只写了这一份稿子，没有改 `content/`、plan.md、TODO.md、代码，没有碰 `progress/`。
+2026-12-22 起草、由另一个会话核过（第 9 节），当天用户批准。范围是用户 2026-12-22 定的 19 节。只写了这一份稿子，没有改 `content/`、plan.md、TODO.md、代码，没有碰 `progress/`。
+
+**批准和补充**（写代码的会话记；正文原话不改，以这里为准）：
+
+- 2026-12-22 用户批了：第 6 节各条照推荐，都取甲（建 `bound-states`、`scattering-states`；「定态」的 `definedIn` 挪到 `stationary-states`，由写那一节的会话改；前置照第 2.3 节全改；不做新的动画组件）。第 3 条照核稿的意见放宽：这一批 68 分钟以内写足就留着，不再问；超过 68 分钟，或者新概念有三个以上，照实报，由写代码的会话去问用户。60 分钟这条线本身没有改，`npm run check` 照旧会报，写进审查报告就行。
+- **`bound-states` 现在就再拆一节**（用户同一天批的，第 9.2 节第 1 条）：新建 `physics.quantum-mechanics.parity-and-nodes`「宇称与节点」，goal「会用宇称和节点数，不解方程就说出一维束缚态的样子和先后次序。」，挂 `bound-states`。这一批量子力学变成 22 节，还是 9 波（`parity-and-nodes` 在第 7 波）。第 3.8 节的安排这样分：
+  - `bound-states`（goal 改成「会用衔接条件和能量的下界判断一维束缚态的样子，并说明能级为什么分立、为什么不简并。」）：第 1 到 5 步，例 1（照第 9.2 节第 10 条用实验的高度反推能量），再新写一道例题；题目草案第 1、4、5 题，第 2 题的 B、C、D、E 改成一道选择题；要新写 4 道。术语进表「束缚态」「散射态」。图画不对称势阱那一半。开头另想一个不靠宇称的问题。
+  - `parity-and-nodes`：第 6、7 步，开头用氨分子，例 2（照第 9.2 节第 3 条，翻转时间放进第 7 题当已知），再新写一道例题；题目草案第 3、6、7、8 题；要新写 4 道。术语进表「宇称」「节点」。图画双谷势那一半。
+  - 锚点归属：`def-bound-state`、`def-scattering-state`、`thm-matching`、`thm-energy-above-minimum`、`thm-nondegenerate` 在前一节；`def-parity`、`thm-parity`、`thm-nodes` 在后一节。正文别处写 `bound-states#thm-parity` 的，照改。
+  - 前置跟着改：`finite-well`、`oscillator-series`、`hydrogen-energy-levels` 加挂 `parity-and-nodes`（层级都不变）。`delta-potential`、`oscillator-ladder`、`central-potentials` 仍只挂 `bound-states`，宇称和节点不在它们的链上：`delta-potential` 第 3 步不用宇称，两边各取衰减的解、在原点接上，自动是偶函数；`central-potentials` 不引节点数。
+- 大纲已落盘（全站 718 节）。
+- 第 9.2 节第 2 到 14 条全部采纳：写那一节的会话照着换题、换图的范围、换选项，换成什么自己定，在汇报里写明。第 11 条的体积元全领域写 $\dd^3r$。第 8 条点名的 `wavefunction`、`hilbert-space`、`central-potentials`、`delta-potential`、`oscillator-series` 五节，有情境的题要补够 4 道。
+- `oscillator-ladder` 例 1 要用「一次只升一级」这条很后面才讲的选择定则：当已知写进题面，注明「这是定理，这里不证」。
+- 写下来以后查出的稿子的毛病，接着记在这里。
 
 约定：
 

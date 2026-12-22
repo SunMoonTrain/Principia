@@ -1,10 +1,15 @@
 # 批次 30 · 热学统计力学：决定稿
 
-2026-12-22 起草，**待用户过目批准**。范围是用户当天定的 16 节；量子力学 19 节由另一个会话同时起草，两边互相看不到，接口只有一处：热学 `density-of-states` 挂量子力学 `three-dimensional-box`。没有改 `content/`、plan.md、TODO.md、代码，没有碰 `progress/`。
+2026-12-22 起草、由另一个会话核过（第 9 节），当天用户批准。范围是用户当天定的 16 节；量子力学 19 节由另一个会话同时起草，两边互相看不到，接口只有一处：热学 `density-of-states` 挂量子力学 `three-dimensional-box`。没有改 `content/`、plan.md、TODO.md、代码，没有碰 `progress/`。
 
 **批准和补充**（写代码的会话记；正文原话不改，以这里为准）：
 
-- （还没有）
+- 2026-12-22 用户批了：第 6 节各条照推荐，都取甲（负温度、光子气体各单独成节；挂中心极限定理；用 `matter-waves` 的驻波数态）。第 5 条照核稿的意见放宽：这一批 68 分钟以内写足就留着，不再问；超过 68 分钟，或者新概念有三个以上，照实报，由写代码的会话去问用户。60 分钟这条线本身没有改，`npm run check` 照旧会报，写进审查报告就行。
+- 大纲已落盘（全站 718 节）。在第 2.3 节以外另加两条（第 9.2 节的建议）：`fluctuations` 加 `phase-transitions`（24→25），`debye-model` 加 `third-law`。`ideal-gas-partition-function` 不加 `third-law`，那句旁白照旁白写。量子力学那边改了前置，`density-of-states` 是第 30 层，`blackbody-radiation` 31，`photon-gas`、`debye-model` 32；分波不变。
+- 第 9.2 节「题目撞了，写稿时要换的」各条全部采纳：写那一节的会话照着换，换成什么自己定，在汇报里写明。「情境照严口径不足 4 道的」五节（`microstates`、`stirling-approximation`、`paramagnetism`、`ising-model`、`fluctuations`）要补够 4 道。
+- 和量子力学同名的词：「简并」「两能级系统」两边各进各的表，各标各的 id。
+- `three-dimensional-box` 的锚点（`thm-box-levels`、`def-degeneracy`）以那一节写成以后的正文为准。
+- 写下来以后查出的稿子的毛病，接着记在这里。
 
 约定：
 
