@@ -10,11 +10,17 @@
   - `parity-and-nodes`：第 6、7 步，开头用氨分子，例 2（照第 9.2 节第 3 条，翻转时间放进第 7 题当已知），再新写一道例题；题目草案第 3、6、7、8 题；要新写 4 道。术语进表「宇称」「节点」。图画双谷势那一半。
   - 锚点归属：`def-bound-state`、`def-scattering-state`、`thm-matching`、`thm-energy-above-minimum`、`thm-nondegenerate` 在前一节；`def-parity`、`thm-parity`、`thm-nodes` 在后一节。正文别处写 `bound-states#thm-parity` 的，照改。
   - 前置跟着改：`finite-well`、`oscillator-series`、`hydrogen-energy-levels` 加挂 `parity-and-nodes`（层级都不变）。`delta-potential`、`oscillator-ladder`、`central-potentials` 仍只挂 `bound-states`，宇称和节点不在它们的链上：`delta-potential` 第 3 步不用宇称，两边各取衰减的解、在原点接上，自动是偶函数；`central-potentials` 不引节点数。
-- **篇幅上限 2026-12-22 放宽到 75 分钟（3900 字）**，用户当天定的，上面一条里的 68 分钟以这里为准：75 分钟以内写足就留着，不再问；再长才由写代码的会话去问拆不拆。原因是第 1 波实写比估的长：`wavefunction` 估 46、写成 74，`microstates` 估 52、写成 68，`brownian-motion` 估 58、写成 70（修订后、复核前的数）。后面各节的估计也按偏低看待。
+- **篇幅上限 2026-12-22 放宽到 80 分钟（4160 字）**，用户当天定的（先放到 75，第二波写完再放到 80），上面一条里的 68 分钟以这里为准：80 分钟以内写足就留着，不再问；再长才由写代码的会话去问拆不拆。原因是第 1 波实写比估的长：`wavefunction` 估 46、写成 74，`microstates` 估 52、写成 68，`brownian-motion` 估 58、写成 70（修订后、复核前的数）；第 2、3 波 `schrodinger-equation` 估 48、写成 77，`stirling-approximation` 估 58、写成 70，`statistical-entropy` 估 60、写成 78。审查以后的修订会让一节再长 2 到 7 分钟，初稿写到 73 分钟上下就要留意。后面各节的估计也按偏低看待。
 - 大纲已落盘（全站 718 节）。
 - 第 9.2 节第 2 到 14 条全部采纳：写那一节的会话照着换题、换图的范围、换选项，换成什么自己定，在汇报里写明。第 11 条的体积元全领域写 $\dd^3r$。第 8 条点名的 `wavefunction`、`hilbert-space`、`central-potentials`、`delta-potential`、`oscillator-series` 五节，有情境的题要补够 4 道。
 - `oscillator-ladder` 例 1 要用「一次只升一级」这条很后面才讲的选择定则：当已知写进题面，注明「这是定理，这里不证」。
-- 写下来以后查出的稿子的毛病，接着记在这里。
+- 写下来以后查出的稿子的毛病和前面各节留下的提醒，接着记在这里（全文在各节审查报告「给后面的节的提醒」）：
+  - 第 4.3 节第 1 条「给定初始波函数以后的$\psi$唯一，不证」：`schrodinger-equation` 已经在写明的条件下证了（`#thm-initial-state`），后面直接引；存在性仍不证。
+  - `schrodinger-equation` 的守恒定理管到$V$有有限跳跃、有无限高的墙的情形，管不到$\delta$势。`delta-potential` 要自己补一句：$\pdv\psi x$的跳跃是实数乘$\psi$，$j$仍连续。
+  - `bound-states` 的 `thm-matching` 只证定态的方程；用到一般的$\psi(x,t)$时要加「$\pdv\psi t$有界」。
+  - `momentum-operator` 推$\dv{\expval x}t$时边界项是$xj$，`schrodinger-equation` 那里的$g(x)\to0$管不住它，要另写条件；例 2 的三角形有尖角，只能当某一刻的状态。
+  - `stationary-states`：归一化的一维定态$j$处处是 0；第 5 题由总概率守恒证$\Gamma=0$引 `#thm-total-probability`，$\Gamma$是同一个记号。叠加到无穷多项时另说收敛。`wavefunction`、`schrodinger-equation` 里「第三项」都叫「干涉项」，不叫「交叉项」。
+  - 第 3.2 节例 2 的$-0.65\,\mathrm{meV}$是理论值，实验量的是能级之差（约$126\,\mathrm{GHz}$）。
 
 约定：
 

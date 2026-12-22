@@ -315,3 +315,21 @@ glossary:
       叠加的两项在同一处的辐角之差，两项在那里都不为零时才有；概率密度里的干涉项随它变。
     definedIn: physics.quantum-mechanics.wavefunction
     anchor: def-relative-phase
+  - id: physics.quantum-mechanics.schrodinger-equation
+    zh: |
+      薛定谔方程
+    en: |
+      Schrödinger equation
+    brief: |
+      波函数随时间变化的方程，一维时是$i\hbar\pdv\psi t=-\frac{\hbar^2}{2m}\pdv{^2\psi}{x^2}+V\psi$，$V$是势能；它是基本假设，用于速率远小于光速的粒子。
+    definedIn: physics.quantum-mechanics.schrodinger-equation
+    anchor: def-schrodinger-equation
+  - id: physics.quantum-mechanics.probability-current
+    zh: |
+      概率流
+    en: |
+      probability current
+    brief: |
+      $j=\frac\hbar m\Im\bigl(\psi^*\pdv\psi x\bigr)$；势能取实数值、$\psi$归一化时，它是每秒净流过$x$处的概率，向右为正。
+    definedIn: physics.quantum-mechanics.schrodinger-equation
+    anchor: def-probability-current

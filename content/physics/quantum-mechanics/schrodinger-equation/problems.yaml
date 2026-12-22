@@ -1,0 +1,425 @@
+- id: p1
+  tier: easy
+  statement: |
+    某一时刻，一个电子归一化的波函数在${x=0}$附近是
+
+    $$
+    \psi(x)=(0.30+0.40i)\bigl[1+(2+6i)x\bigr],
+    $$
+
+    $x$以 nm 为单位，$\psi$以$\mathrm{nm^{-1/2}}$为单位。这一时刻，每秒净流过${x=0}$处的概率是多少？以$10^{14}\,\mathrm{s^{-1}}$为单位，保留三位有效数字。取${\frac\hbar{m_{\mathrm e}}=1.158\times10^{-4}\,\mathrm{m^2/s}}$。
+  answer:
+    type: number
+    value: 0.25*6*1.158
+    unit: |
+      $10^{14}\,\mathrm{s^{-1}}$
+  tolerance: { rel: 5.0e-3 }
+  hints:
+    - |
+      每秒净流过一处的概率，就是那里的概率流$j$。
+    - |
+      ${j=\frac\hbar{m_{\mathrm e}}\Im\bigl(\psi^*\pdv\psi x\bigr)}$。在${x=0}$处，${\pdv\psi x=(2+6i)\psi}$，所以${\psi^*\pdv\psi x=(2+6i)|\psi|^2}$。
+    - |
+      ${|\psi(0)|^2=0.30^2+0.40^2=0.25\,\mathrm{nm^{-1}}}$。虚部是${0.25\times6=1.5\,\mathrm{nm^{-2}}}$，即$1.5\times10^{18}\,\mathrm{m^{-2}}$。乘$1.158\times10^{-4}\,\mathrm{m^2/s}$，得${j\approx1.74\times10^{14}\,\mathrm{s^{-1}}}$，向右。填 1.74。
+  solution: |
+    记${C=0.30+0.40i}$。在${x=0}$处，${\psi=C}$，${\pdv\psi x=C(2+6i)}$，所以
+
+    $$
+    \psi^*\pdv\psi x=|C|^2(2+6i)=0.25\,(2+6i)=0.5+1.5i\quad(\mathrm{nm^{-2}}) .
+    $$
+
+    概率流只要虚部。$1.5\,\mathrm{nm^{-2}}$是$1.5\times10^{18}\,\mathrm{m^{-2}}$，所以
+
+    $$
+    j=1.158\times10^{-4}\times1.5\times10^{18}\,\mathrm{s^{-1}}\approx1.74\times10^{14}\,\mathrm{s^{-1}} .
+    $$
+
+    它是正的，概率向右流。这个数远大于 1，并不奇怪，它是每秒的变化快慢。照这样流$10^{-16}\,\mathrm s$，流过去的概率只有百分之一点七左右。
+
+    实部 2 说的是$|\psi|$沿$x$变大得多快，和流动无关。
+
+- id: p2
+  tier: easy
+  statement: |
+    势能$V(x)$取实数值，不随时间变。下面的$\psi$、$\psi_1$、$\psi_2$都不恒为零，在一切时刻都满足这个势能的薛定谔方程。讲解里总概率不变的定理，条件它们也都满足。
+
+    哪些说法对所有这样的波函数都成立？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        如果${t=0}$时处处有${\psi_2=i\psi_1}$，那么以后处处仍有${\psi_2=i\psi_1}$
+      - |
+        $\psi$的共轭$\psi^*(x,t)$也满足同一个薛定谔方程
+      - |
+        取定一个时刻，把$\psi$换成$e^{i\kappa x}\psi$，$\kappa$是正数。这一刻各处的概率密度不变，$\psi$不为零的地方，概率流变大
+      - |
+        如果某一时刻${j(a)=j(b)=0}$，${a<b}$，那么从这一刻起，${[a,b]}$里的概率不再变
+      - |
+        把$\psi$取共轭，再把时间倒过来，得到的${\phi(x,t)=\psi^*(x,-t)}$也满足同一个薛定谔方程
+    value: [1, 3, 5]
+  hints:
+    - |
+      A 用线性，再用讲解里的定理：开始时相等，以后就相等。B、E 把方程两边取共轭，看$i$怎样变号。C 用概率流的定义。D 想想${j(a)-j(b)}$说的是哪一刻的事。
+    - |
+      A 里$i\psi_1$也是一个解。B 取共轭以后，左边成了${-i\hbar\pdv{\psi^*}t}$。C 里乘上的因子，模是 1，求导会多出$i\kappa$。
+
+      D 只说了一个时刻。E 比 B 多倒了一次时间，对$t$求导又多出一个负号。
+    - |
+      A 对：$i\psi_1$也是解，和$\psi_2$开始时相等，以后也相等。B 错：共轭满足的方程左边差一个负号。C 对：$j$多出${\frac{\hbar\kappa}m|\psi|^2}$。
+
+      D 错：${j(a)=j(b)=0}$只说明这一刻的变化率是 0。E 对：两个负号抵消，$V$又不随时间变。所以选 A、C、E。
+  solution: |
+    选 A、C、E。
+
+    A 对：由线性，$i\psi_1$也是解。它和$\psi_2$在${t=0}$时处处相等，所以以后也处处相等。
+
+    B 错：把方程取共轭，$V$是实数，得${-i\hbar\pdv{\psi^*}t=-\frac{\hbar^2}{2m}\pdv{^2\psi^*}{x^2}+V\psi^*}$。左边多了一个负号。要是$\psi^*$也满足原来的方程，两式相比，$\pdv{\psi^*}t$就得处处是 0。所以只要$\psi$随时间变，$\psi^*$就不是解。
+
+    C 对：${|e^{i\kappa x}|=1}$，概率密度不变。对$x$求导，多出一项$i\kappa e^{i\kappa x}\psi$。所以$j$多出$\frac{\hbar\kappa}m|\psi|^2$，在$\psi$不为零的地方是正的。
+
+    D 错：$j(a)-j(b)$是这一刻的变化率，管不到以后。取自由粒子，${V=0}$。记${\tau=\frac{\hbar t}{md^2}}$，$d$、$C$是正的常数。下面的$\psi$满足方程（代进去可以验证）：
+
+    $$
+    \psi=\frac C{\sqrt{1+i\tau}}\,e^{-x^2/[2d^2(1+i\tau)]},\qquad
+    |\psi|^2=\frac{C^2}{\sqrt{1+\tau^2}}\,e^{-x^2/[d^2(1+\tau^2)]} .
+    $$
+
+    在任意一段有限的时间里，$|\psi|$和$\bigl|\pdv\psi x\bigr|$都不超过同一个在远处趋于 0 的函数。所以定理的条件它也满足。
+
+    ${t=0}$时$\psi$取实数值，各处的$j$都是 0。以后，概率密度这个钟形越来越宽、越来越矮，总积分不变。所以${[-d,d]}$里的概率在变小。
+
+    E 对：$\phi$对$t$求导，比 B 又多一个负号，两个负号抵消。$V$不随时间变，倒过来还是它，所以$\phi$满足原来的方程。这好比把录像倒着放。向右飞的电子倒着放，成了向左飞的，仍然是可能发生的事。
+
+- id: p3
+  tier: medium
+  statement: |
+    设想一个电子干涉仪。电子的波分成左右两路，各穿过一只长的金属筒，再合到一起，在屏上形成条纹。电子的波完全在两只筒里时，给左边的筒加一个电压脉冲，右边的筒不加。
+
+    脉冲历时$2.0\,\mathrm{ns}$，电压先均匀地从 0 升到最大值，再均匀地降回 0，然后电子才出来。筒里各处的电势一样，电子始终不受力。
+
+    把脉冲从零慢慢加强，屏上的条纹跟着慢慢挪动。挪到条纹间距的$0.30$倍时，脉冲的最大值是多少微伏？保留三位有效数字。取${h=6.626\times10^{-34}\,\mathrm{J\cdot s}}$，${e=1.602\times10^{-19}\,\mathrm C}$。
+  answer:
+    type: number
+    value: 2*0.30*6.626e-34/(1.602e-19*2.0e-9)*1e6
+    unit: |
+      $\mu\mathrm V$
+  tolerance: { rel: 5.0e-3 }
+  hints:
+    - |
+      左边那一路多了一个只随时间变、不随位置变的势能$V_1(t)$。先看它怎样改变这一路的波函数，再看条纹。
+    - |
+      设$\psi$是不加脉冲时左边那一路的波。试一试${\psi e^{-i\theta(t)}}$，代进方程，看$\theta$要满足什么。得到${\hbar\dv\theta t=V_1(t)}$。
+
+      电压是$U(t)$时，电子的势能是${V_1=-eU(t)}$。相对相位（relative phase）变$2\pi$，条纹挪一个间距。
+    - |
+      $\theta$的大小是${\frac e\hbar\int U\,\dd t}$。电压先均匀升、再均匀降，积分是三角形的面积${\frac12U_{\max}T}$，${T=2.0\,\mathrm{ns}}$。
+
+      条纹挪 0.30 个间距，相位差是${0.30\times2\pi}$。所以${\frac{eU_{\max}T}{2\hbar}=0.60\pi}$，得
+
+      $$
+      U_{\max}=\frac{0.60h}{eT}=\frac{0.60\times6.626\times10^{-34}}{1.602\times10^{-19}\times2.0\times10^{-9}}\,\mathrm V\approx1.24\times10^{-6}\,\mathrm V .
+      $$
+
+      填 1.24。
+  solution: |
+    不加脉冲时，左边那一路的波$\psi$满足势能为$V$的方程。加了脉冲，势能成为${V+V_1(t)}$。令${\chi=\psi e^{-i\theta(t)}}$，因子不含$x$，所以
+
+    $$
+    i\hbar\pdv\chi t=\Bigl(i\hbar\pdv\psi t+\hbar\dv\theta t\,\psi\Bigr)e^{-i\theta},
+    $$
+
+    对$x$求导的那一项只是乘上$e^{-i\theta}$。只要${\hbar\dv\theta t=V_1(t)}$，$\chi$就满足新的方程。脉冲只让这一路整体多转一个角
+
+    $$
+    \theta=\frac1\hbar\int V_1\,\dd t=-\frac e\hbar\int U\,\dd t=-\frac{eU_{\max}T}{2\hbar} .
+    $$
+
+    这个角就是两路的相对相位的变化。它的大小是$2\pi$时，条纹挪一个间距。由${\frac{eU_{\max}T}{2\hbar}=0.30\times2\pi}$，得${U_{\max}=\frac{0.60h}{eT}\approx1.24\,\mu\mathrm V}$。
+
+    左边的电子没有受过力，动能没有变，每一路自己的概率密度也没有变。条纹还是挪了。单独一路的整体相位看不出来，两路合在一起，它就成了相对相位。
+
+- id: p4
+  tier: medium
+  statement: |
+    液氦表面外的电子（例 2）有一串能级。${x>0}$处的势能是${V(x)=-\frac{\hbar^2}{m_{\mathrm e}bx}}$，${b=7.6\,\mathrm{nm}}$。第二低的那个能级，对应的波函数是
+
+    $$
+    \psi_2(x,t)=B\,x\Bigl(1-\frac x{2b}\Bigr)e^{-x/(2b)}e^{-iE_2t/\hbar}\quad(x\ge0),
+    $$
+
+    $B$是常数。最低的能级是例 2 的$E$。
+
+    1970 年代，有人用微波照射这样的电子。电子吸收一个微波光子（photon），从最低的能级跳到第二低的能级。
+
+    按这个模型，微波的频率是多少 GHz？保留三位有效数字。取${\frac{\hbar^2}{2m_{\mathrm e}}=0.0381\,\mathrm{eV\cdot nm^2}}$，${h=4.136\times10^{-15}\,\mathrm{eV\cdot s}}$。
+  answer:
+    type: number
+    value: 0.75*0.0381/7.6^2/4.136e-15/1e9
+    unit: |
+      $\mathrm{GHz}$
+  tolerance: { rel: 5.0e-3 }
+  hints:
+    - |
+      把$\psi_2$代进薛定谔方程求$E_2$，再求两个能级之差对应的光子频率。
+    - |
+      记${\phi=x\bigl(1-\frac x{2b}\bigr)e^{-x/(2b)}}$。求两次导数，整理成$\phi$乘一个式子：${\phi''=\bigl(\frac1{4b^2}-\frac2{bx}\bigr)\phi}$。
+    - |
+      代进方程，${E_2\phi=-\frac{\hbar^2}{2m_{\mathrm e}}\bigl(\frac1{4b^2}-\frac2{bx}\bigr)\phi+V\phi}$。含$\frac1x$的两项抵消，${E_2=-\frac{\hbar^2}{8m_{\mathrm e}b^2}}$，是最低能级的$\frac14$。
+
+      能级差是${\frac34\cdot\frac{0.0381}{7.6^2}\,\mathrm{eV}\approx4.95\times10^{-4}\,\mathrm{eV}}$。除以$h$，得${\nu\approx1.20\times10^{11}\,\mathrm{Hz}}$。填 120。
+  solution: |
+    记${\phi=\bigl(x-\frac{x^2}{2b}\bigr)e^{-x/(2b)}}$。求两次导数：
+
+    $$
+    \phi'=\Bigl(1-\frac{3x}{2b}+\frac{x^2}{4b^2}\Bigr)e^{-x/(2b)},
+    $$
+
+    $$
+    \phi''=\Bigl(-\frac2b+\frac{5x}{4b^2}-\frac{x^2}{8b^3}\Bigr)e^{-x/(2b)} .
+    $$
+
+    把${\bigl(\frac1{4b^2}-\frac2{bx}\bigr)\bigl(x-\frac{x^2}{2b}\bigr)}$展开，正好是括号里的式子。所以${\phi''=\bigl(\frac1{4b^2}-\frac2{bx}\bigr)\phi}$。
+
+    代进薛定谔方程，左边是$E_2\psi_2$。右边含$\frac1x$的一项和势能那一项抵消。所以${E_2=-\frac{\hbar^2}{8m_{\mathrm e}b^2}\approx-0.165\,\mathrm{meV}}$，是最低能级$-0.660\,\mathrm{meV}$的四分之一。
+
+    由${h\nu=E_2-E}$，
+
+    $$
+    \nu=\frac{0.4947\times10^{-3}\,\mathrm{eV}}{4.136\times10^{-15}\,\mathrm{eV\cdot s}}\approx1.20\times10^{11}\,\mathrm{Hz}=120\,\mathrm{GHz} .
+    $$
+
+    实验测得约$126\,\mathrm{GHz}$，只差百分之五左右。液面不是一堵绝对陡的墙，紧贴液面处的势能也和模型不同，差别就从这里来。
+
+- id: p5
+  tier: hard
+  statement: |
+    有的粒子会衰变，变成别的粒子。要用一个粒子的波函数描述它，可以在薛定谔方程里把势能$V$换成${V-\frac{i\Gamma}2}$。$V(x,t)$仍取实数值，$\Gamma$是正的常数。
+
+    （1）设$\psi_0$满足原来的方程。证明${\psi=\psi_0e^{-\Gamma t/(2\hbar)}}$满足新的方程。如果${\psi_0=\varphi(x)e^{-iE_0t/\hbar}}$，$\psi$相当于把$E_0$换成了什么？
+
+    （2）回到概率守恒的证明。哪一步不再成立？写出$\pdv\rho t+\pdv jx$现在等于什么，说明它的意思。
+
+    （3）设$\psi_0$归一化，并且一直保持归一化。$|\psi|^2$的总积分现在读作粒子到时刻$t$还没有衰变的概率。求平均寿命。
+
+    （4）停在材料里的$\pi^+$介子平均活$26.0\,\mathrm{ns}$。它的$\Gamma$是多少 eV？
+  hints:
+    - |
+      （1）对$t$求导，因子$e^{-\Gamma t/(2\hbar)}$会多出一项。
+
+      （2）原来两个含$V$的项为什么抵消？
+
+      （3）先写出还没有衰变的概率怎样随$t$变，再求衰变时刻的概率密度。（4）用（3）的结果。
+    - |
+      （1）多出的一项是${i\hbar\cdot\bigl(-\frac\Gamma{2\hbar}\bigr)\psi=-\frac{i\Gamma}2\psi}$。
+
+      （2）${V-\frac{i\Gamma}2}$的共轭是${V+\frac{i\Gamma}2}$，两项不再抵消干净。
+
+      （3）还没有衰变的概率是$e^{-\Gamma t/\hbar}$。衰变时刻的概率密度是它的导数的相反数。令${\tau=\frac\hbar\Gamma}$，$\frac t\tau e^{-t/\tau}$的原函数是${-(t+\tau)e^{-t/\tau}}$。
+    - |
+      （1）$e^{-\Gamma t/(2\hbar)}$不含$x$，所以
+
+      $$
+      i\hbar\pdv\psi t=\Bigl(i\hbar\pdv{\psi_0}t\Bigr)e^{-\Gamma t/(2\hbar)}-\frac{i\Gamma}2\psi
+      =-\frac{\hbar^2}{2m}\pdv{^2\psi}{x^2}+\Bigl(V-\frac{i\Gamma}2\Bigr)\psi .
+      $$
+
+      这就是新的方程。${\psi_0=\varphi e^{-iE_0t/\hbar}}$时，时间因子合成${e^{-i(E_0-i\Gamma/2)t/\hbar}}$。这相当于把$E_0$换成${E_0-\frac{i\Gamma}2}$。
+
+      （2）不成立的，是两个含势能的项互相抵消那一步。现在$\psi^*\pdv\psi t$里含势能的一项是${-\frac i\hbar\bigl(V-\frac{i\Gamma}2\bigr)\rho}$，它的共轭是${\frac i\hbar\bigl(V+\frac{i\Gamma}2\bigr)\rho}$。两项相加，$V$仍然抵消，剩下${-\frac\Gamma\hbar\rho}$。其余各步照旧，所以
+
+      $$
+      \pdv\rho t+\pdv jx=-\frac\Gamma\hbar\rho .
+      $$
+
+      右边是负的。一段里的概率，除了从两端流进流出，还在每一处按同样的比例减少。这一部分没有流到别处去，是粒子衰变了。
+
+      （3）${|\psi|^2=|\psi_0|^2e^{-\Gamma t/\hbar}}$，对$x$积分，得到还没有衰变的概率$e^{-\Gamma t/\hbar}$。令${\tau=\frac\hbar\Gamma}$，在时刻$t$以前衰变的概率是${1-e^{-t/\tau}}$。对$t$求导，衰变时刻的概率密度是$\frac1\tau e^{-t/\tau}$。平均寿命是它的期望：
+
+      $$
+      \int_0^{+\infty}\frac t\tau e^{-t/\tau}\,\dd t=\Bigl[-(t+\tau)e^{-t/\tau}\Bigr]_0^{+\infty}=\tau=\frac\hbar\Gamma .
+      $$
+
+      （4）${\Gamma=\frac\hbar\tau=\frac{6.58\times10^{-16}\,\mathrm{eV\cdot s}}{2.60\times10^{-8}\,\mathrm s}\approx2.5\times10^{-8}\,\mathrm{eV}}$。它极小。只要考虑的时间远短于$26\,\mathrm{ns}$，这一项就可以不管。
+  reference: |
+    （1）直接代入。时间因子$e^{-iE_0t/\hbar}e^{-\Gamma t/(2\hbar)}=e^{-i(E_0-i\Gamma/2)t/\hbar}$，即$E_0\to E_0-\frac{i\Gamma}2$。
+
+    （2）$V$取实数值才有$V^*=V$，两项才抵消。现在多出$-\frac\Gamma\hbar\rho$。要说出概率不是流走的，是就地减少的。
+
+    （3）$P(\text{未衰变})=e^{-\Gamma t/\hbar}$，平均寿命$\frac\hbar\Gamma$。忘记模的平方、写成$\frac{2\hbar}\Gamma$的要指出。
+
+    （4）$\frac{6.582\times10^{-16}}{2.60\times10^{-8}}=2.53\times10^{-8}\,\mathrm{eV}$。
+
+- id: p6
+  tier: hard
+  statement: |
+    自由粒子的${V=0}$。设$\psi(x,t)$满足它的薛定谔方程，所需的偏导数都连续。$v$是实常数，令
+
+    $$
+    \chi(x,t)=\psi(x-vt,t)\,e^{i\left(mvx-\frac12mv^2t\right)/\hbar} .
+    $$
+
+    （1）证明$\chi$也满足自由粒子的薛定谔方程。
+
+    （2）只挪位置的$\psi(x-vt,t)$，什么时候也满足这个方程？
+
+    （3）记$\psi$的概率密度、概率流是$\rho$、$j$。用它们写出$\chi$的概率密度和概率流，说明结果的意思。
+
+    （4）在一个以速度$v$向左运动的参考系里看，同一个粒子的波函数就是$\chi$。取${\psi=e^{i(kx-\omega t)}}$，$\chi$的波长是多少？弦上的一列波，站着看和跑着看，同一时刻量出的波长相同。物质波（matter wave）为什么不同？
+  hints:
+    - |
+      （1）令${\xi=x-vt}$，用多元函数的链式法则求$\pdv\chi t$、$\pdv{^2\chi}{x^2}$。
+
+      （3）用${j=\frac\hbar m\Im\bigl(\chi^*\pdv\chi x\bigr)}$。（4）看$x$前面的系数。
+    - |
+      （1）记指数因子是$e^{i\theta}$，${\pdv\theta x=\frac{mv}\hbar}$，${\pdv\theta t=-\frac{mv^2}{2\hbar}}$。$\psi(x-vt,t)$里有两处$t$，对它求偏导数，会多出${-v\pdv\psi\xi}$。
+
+      （2）把$e^{i\theta}$换成 1，看剩下哪一项。
+    - |
+      （1）$\psi$的各个偏导数都在$(\xi,t)$处取值，${\xi=x-vt}$。由链式法则，
+
+      $$
+      i\hbar\pdv\chi t=\Bigl(i\hbar\pdv\psi t-i\hbar v\pdv\psi\xi+\frac{mv^2}2\psi\Bigr)e^{i\theta},
+      $$
+
+      $$
+      \pdv{^2\chi}{x^2}=\Bigl(\pdv{^2\psi}{\xi^2}+\frac{2imv}\hbar\pdv\psi\xi-\frac{m^2v^2}{\hbar^2}\psi\Bigr)e^{i\theta} .
+      $$
+
+      后一式乘${-\frac{\hbar^2}{2m}}$，括号里的三项变成
+
+      $$
+      -\frac{\hbar^2}{2m}\pdv{^2\psi}{\xi^2}-i\hbar v\pdv\psi\xi+\frac{mv^2}2\psi .
+      $$
+
+      后两项和前一式的后两项相同，第一项由$\psi$的方程等于${i\hbar\pdv\psi t}$。所以$\chi$满足方程。
+
+      （2）没有$e^{i\theta}$时，方程左边比右边多出${-i\hbar v\pdv\psi\xi}$。${v=0}$时它自动是 0。${v\ne0}$时，就要$\pdv\psi\xi$处处是 0，即$\psi$和位置无关。
+
+      和位置无关的波函数不能归一化。所以除了${v=0}$，归一化的波函数光挪位置都不行。
+
+      （3）${|e^{i\theta}|=1}$，所以$\chi$的概率密度是$\rho(x-vt,t)$。又有${\chi^*\pdv\chi x=\psi^*\pdv\psi\xi+\frac{imv}\hbar\rho}$，取虚部再乘$\frac\hbar m$，$\chi$的概率流是
+
+      $$
+      j(x-vt,t)+v\,\rho(x-vt,t) .
+      $$
+
+      同样的分布整个以速度$v$向右挪，每秒流过的概率也多出密度乘$v$。这正是[伽利略变换](lesson:physics.newtonian-mechanics.relative-motion#thm-galilean)里速度相加的样子。多出的相位，就是把这份速度记进波函数里。
+
+      （4）指数里$x$前面的系数成了${k+\frac{mv}\hbar}$，动量是${\hbar k+mv}$。波长是$\frac h{|\hbar k+mv|}$（分母不为零时）。
+
+      弦的位移是谁看都一样的数，波形上哪里是峰，站着看和跑着看相同。$\psi$的相位不能单独测出来，换参考系时可以、也必须跟着变。两个参考系里动量不同，由${\lambda=\frac hp}$，波长也就不同。
+  reference: |
+    （1）逐项代入，两边都多出$-i\hbar v\psi_\xi+\frac12mv^2\psi$。
+
+    （2）$v\psi_\xi=0$：$v=0$，或$\psi$不依赖位置。要答到$v=0$和不能归一化。
+
+    （3）$\rho'(x,t)=\rho(x-vt,t)$，$j'=j+v\rho$（都在$x-vt$处）。
+
+    （4）$\lambda'=\frac h{|\hbar k+mv|}$。要点：德布罗意波长依赖参考系，因为动量依赖参考系；能这样，是因为$\psi$的相位不能直接测量。可测的概率密度在两个参考系里一致。
+
+- id: p7
+  tier: thinking
+  statement: |
+    薛定谔 1925 年底先写出的，其实是一个合相对论的方程。用它算氢原子，光谱线的细微分裂和实验对不上，他就先搁下了。这个方程是
+
+    $$
+    \pdv{^2\psi}{t^2}=c^2\pdv{^2\psi}{x^2}-\frac{m^2c^4}{\hbar^2}\psi .
+    $$
+
+    它对时间求两次导数，和弦的波动方程一样。开始时的$\psi$和$\pdv\psi t$可以各自随便给，只要光滑、在远处趋于 0 够快（这里不证）。
+
+    （1）代入${\psi=e^{i(kx-\omega t)}}$，$\omega$和$k$满足什么？换成$E$、$p$是什么关系？
+
+    （2）还把$|\psi|^2$当作概率密度，总概率能一直是 1 吗？给出一个开始时的状态来说明。
+
+    （3）令${Q=i\bigl(\psi^*\pdv\psi t-\psi\pdv{\psi^*}t\bigr)}$。证明$Q$的总量是守恒的（设边界上的项都趋于 0）。能不能改用$Q$当概率密度？
+
+    （4）照假设一，某一时刻的$\psi$就说全了这一刻的状态。这条假设和这个方程合得来吗？
+  hints:
+    - |
+      （2）总概率的变化率里有$\pdv\psi t$。在薛定谔方程里，它由$\psi$定下。这里呢？
+
+      （3）仿照概率守恒的证明。概率密度还要满足什么条件？
+    - |
+      （2）变化率是${2\int\Re\bigl(\psi^*\pdv\psi t\bigr)\dd x}$。取$\psi$是实函数$f$，再挑一个$\pdv\psi t$，使它是正的。
+
+      （3）求$\pdv Qt$时，用方程换掉对时间的二阶导数。再分别取${\pdv\psi t=-i\omega f}$和${\pdv\psi t=i\omega f}$，看$Q$的正负。
+    - |
+      （1）代入得${-\omega^2=-c^2k^2-\frac{m^2c^4}{\hbar^2}}$。两边乘${-\hbar^2}$，得${(\hbar\omega)^2=(\hbar k)^2c^2+m^2c^4}$，就是相对论里的${E^2=p^2c^2+m^2c^4}$。
+
+      （2）不能。取一个归一化的实函数$f(x)$，$t_0$是正的常数。开始时给${\psi=f}$，${\pdv\psi t=\frac f{t_0}}$。这一刻，$|\psi|^2$总积分的变化率是
+
+      $$
+      2\int_{-\infty}^{+\infty}\Re\Bigl(\psi^*\pdv\psi t\Bigr)\dd x=\frac2{t_0}\int_{-\infty}^{+\infty}f^2\,\dd x=\frac2{t_0} .
+      $$
+
+      它不是 0，总概率马上就超过 1。薛定谔方程里没有这种事，因为$\pdv\psi t$由$\psi$定下，不能另外给。
+
+      （3）求导，含一阶导数乘积的两项抵消。再用方程换掉二阶导数，含$m^2c^4$的两项也抵消：
+
+      $$
+      \pdv Qt=i\Bigl(\psi^*\pdv{^2\psi}{t^2}-\psi\pdv{^2\psi^*}{t^2}\Bigr)
+      =\pdv{}x\Bigl[ic^2\Bigl(\psi^*\pdv\psi x-\psi\pdv{\psi^*}x\Bigr)\Bigr].
+      $$
+
+      对整条直线积分，方括号在两头趋于 0，所以$Q$的总量不变。
+
+      但$Q$当不了概率密度。开始时取${\psi=f}$，${\pdv\psi t=-i\omega f}$，得${Q=2\omega f^2}$，不为负。换成${\pdv\psi t=i\omega f}$，得${Q=-2\omega f^2}$，在$f$不为零的地方是负的。两种开始都允许，概率却不能是负数。
+
+      （4）合不来。只给$\psi$，不给$\pdv\psi t$，以后就定不下来。（2）里换一个$t_0$，开始时的$\psi$一样，以后就不同。要留住这条假设，方程对时间就只能求一次导数。
+
+      1928 年，狄拉克（Paul Dirac）找到了这样一个方程。它合相对论，对时间只求一次导数，波函数有四个分量。后来人们对上面这个方程也换了读法，不再把$\psi$当作一个粒子的概率振幅。
+  reference: |
+    （1）$E^2=p^2c^2+m^2c^4$。
+
+    （2）不守恒。任何让$\int\Re(\psi^*\psi_t)\,\dd x\ne0$的初始条件都行。只说「证明走不通」而没有例子，算部分。
+
+    （3）$\pdv Qt=ic^2\pdv{}x(\psi^*\psi_x-\psi\psi^*_x)$，守恒；但$Q$可正可负，不能当概率密度。
+
+    （4）不合：状态还要包括$\psi_t$。能把（2）（3）（4）归到「对时间求两次导数」上最好。后来泡利和韦斯科普夫（1934 年）把$Q$读作电荷密度，不要求答出。
+
+- id: p8
+  tier: thinking
+  statement: |
+    1926 年，薛定谔起初想把$e|\psi|^2$读成真的铺开的电荷（这里只看大小，不管正负）。一个电子就是一团电荷云，$|\psi|^2$大的地方电荷密。玻恩则把$|\psi|^2$读成找到整个电子的概率密度。
+
+    （1）在两种读法里，${\pdv\rho t+\pdv jx=0}$各说什么？单凭这个式子，能不能判定谁对？
+
+    （2）一个电子射向一片薄膜，波函数分成一样强的两团，一团透过，一团弹回。等两团离得很远，在两边各放一个灵敏的探测器。两种读法各预言什么？
+
+    （3）把氢原子能量最低时的$e|\psi|^2$当成真的电荷云。照静电学算，云的各部分互相排斥，能量约$8.5\,\mathrm{eV}$。薛定谔方程里没有这一项，算出把电子拉走要约$13.6\,\mathrm{eV}$，和实验相符。这对电荷云的读法说明什么？
+
+    （4）电子显像管这样的仪器里，一秒钟飞过的电子极多。用$ej$去算电流，结果是对的。这是不是说明薛定谔的读法也对？
+  hints:
+    - |
+      （1）守恒的是什么东西？（2）一团里的$|\psi|^2$总积分是多少？（3）真的电荷云该不该有这份能量？（4）许多个电子的平均，和一个电子的情形，分开想。
+    - |
+      （2）每一团的总积分是$\frac12$。想想各测一次时，每个探测器收到多少电荷。
+
+      （3）$8.5\,\mathrm{eV}$和$13.6\,\mathrm{eV}$相比，小到能忽略吗？
+
+      （4）每秒来$N$个互不影响的电子，每个越过某处的概率是$P$，平均每秒越过几个？
+    - |
+      （1）照薛定谔的读法，式子两边乘$e$，说的是电荷守恒。一处的电荷少了，是流到旁边去了。照玻恩的读法，说的是概率守恒。在一处找到电子的机会少了，在旁边找到它的机会就多了。
+
+      式子完全一样，单凭它判定不了。
+
+      （2）两团的$|\psi|^2$总积分各是$\frac12$。照电荷云的读法，每次两边的探测器都该收到半个电子的电荷。照概率的读法，每次只有一边响，收到整整一个电子，两边的机会各一半。实验里从来没有收到过半个电子，电子总是整个地在一边。
+
+      概率守恒这时仍然成立，它管的是两个机会之和是 1。它没有说每一边各有半个电子。
+
+      （3）要是云真的带电，$8.5\,\mathrm{eV}$的排斥能就该算进去。它和$13.6\,\mathrm{eV}$是同一个量级，不能忽略，算出的能量会和实验差得很远。不加这一项，反而和实验相符。可见电子没有自己排斥自己，它不是一团各部分互相作用的电荷。
+
+      （4）不能说明。每秒来$N$个互不影响的电子，每个越过某处的概率是$P$。平均每秒越过$NP$个，电荷是$eNP$。所以电子极多时，按概率算出的平均电流，和按电荷云算出的一样。
+
+      两种读法差在一个一个地数的时候。（2）里只有一个电子，差别就露出来了。薛定谔的读法对许多个电子的平均是好用的，用到一个电子身上就错了。
+  reference: |
+    （1）电荷守恒对概率守恒，同一个式子，不能区分。
+
+    （2）电荷云：两边各$\frac e2$；概率：一边$e$、一边 0，各一半机会。实验支持后者。要点是「概率守恒不等于每处各有一份电子」。
+
+    （3）自排斥能$\frac5{16}\times27.2\,\mathrm{eV}\approx8.5\,\mathrm{eV}$，和 13.6 eV 同量级，加进去就和实验不符。
+
+    （4）大量电子的平均电流相同，所以宏观的电流分不出两种读法。答「所以薛定谔也对」不对，答「$ej$没有用」也不对。
