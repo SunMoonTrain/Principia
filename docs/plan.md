@@ -3076,7 +3076,13 @@ math.analysis.completeness:
       - 给 `random-walks`：`#def-iid`、`#thm-clt`、`#thm-de-moivre-laplace` 三处照字面的陈述抄在 `central-limit-theorem` 审查报告「复核」一节，另看它的「给后面的节的提醒」。
     - 检查工具（2026-12-22）：Windows 给应用带上环境变量 `__COMPAT_LAYER` 时，Edge 换新进程、原进程退出，`check:page` 以为浏览器没起来，还留下没人停的 Edge；启动浏览器前去掉这个变量。`check:page` 加了「SVG 文字没写颜色」一条，亮色主题下也报；整页截图每 12000 像素一张（一张超过约 16384 像素会从页首重画，几个会话因此看不到第 5 题以后）。全站 416 张图里已发布的有三张文字没写颜色（`circle-fundamental-group`、`first-fundamental-form`、`homomorphisms`），都修了，亮、暗各查过。
     - 第五波的实测（两节，样本小，只看个大概；括号里是第四波没拆的 6 节）：写稿 94、110 次，43、45 万，20、21 分钟（100 到 149 次、43 到 50 万，有记录的 4 节 29 到 36 分钟）；初审 50、64 次，33、32 万，12、14 分钟（17 到 28 分钟）；修订 50、55 次，19、23 万，6 分钟（8 到 21 分钟）；复核 37、33 次，19、19 万，5、6 分钟（8 到 12 分钟）。每节初审查出重要 1 条、小问题 8 条（重要 1 条、小问题 10 条）。上下文大小差不多，做得更快，质量看不出明显差别；第四波是 8 节同时跑、这一波 2 节，快慢不全是型号的事。
-    - 收尾时概率论选择题字母正好各 18，拓扑 A27、B27、C26、D27、E27。
+    - 第六波 1 节在 2026-12-22 发出，写完变成 2 节，都写完审过：`random-walks`「随机游走」（60 分钟）、新建的 `math.probability.gamblers-ruin`「赌徒破产问题」（60 分钟）。概率论 37 节写完。批次 29 写完，共 39 节，全站 713 节。
+      - 拆节（2026-12-22 你定的，新建的小节 id 撤不回）：初稿 68 分钟，审查算出补删相抵后约 67 分钟。起草时定的不拆，理由是「破产问题要用位移的分布」；写出来只用到随机游走的定义，这条理由不成立了。`random-walks` 的 goal 改成「会求一维简单随机游走的位移分布，并看出它和扩散的联系。」，前置去掉 `conditional-expectation`；`gamblers-ruin` 挂 `random-walks` 和 `conditional-expectation`，把「分第一步讨论」当成一个办法讲，p ≠ q 的公式由题目挪进讲解证了（`thm-gamblers-ruin-biased`）。做法照第四波的拆节，交代在 scratchpad 的 `b29-wave6-split.md`。
+      - 没拆的初稿初审重要 3 条、小问题 8 条；拆开以后两节初审合计重要 3 条、小问题 12 条，都改了、复核通过。重要的：平均距离不超过 √n 只在对称时成立，稿子写成一般情形；「同一步的三个坐标不可能相互独立」是错的；另外 3 条都在题目的提示里，一句话和同一道题的另一问矛盾，或者推论不成立。
+      - 锚点：`random-walks` 的 `def-random-walk`、`thm-rw-distribution`、`thm-rw-moments`、`def-rms-distance`、`thm-rw-vector`（空间里 n 步的均方距离）、`thm-rw-diffusion`；`gamblers-ruin` 的 `def-first-step-analysis`、`thm-gamblers-ruin`、`thm-gamblers-ruin-biased`。术语表加 4 条：独立同分布（`definedIn` 是 `central-limit-theorem`）、随机游走、赌徒破产问题、分第一步讨论。
+      - 给热学 `brownian-motion`：E(x²) = 2Dt 是一个方向上的，空间里三个坐标加起来是 6Dt；`thm-rw-vector` 只证了坐标是离散型的情形；「均方根距离」只有锚点，那一节用到要进表、回头补标；D 和温度、阻力的关系这里没讲；`random-walks` 第 5 题（有惯性的游走）说到短时间里位移和时间成正比，别重讲。
+      - 复核提到一句没补回：`gamblers-ruin` 删重复时带掉了旁白「手里的钱离目标越近，多一元添的机会越大」。
+      - 选择题字母：概率论 A 到 E 各 19，拓扑 A27、B27、C26、D27、E27，收尾不用再调。
 
 **分工**：一共三个 agent：写代码、写内容、审内容。开发台阶 8、9 由写内容 agent 和审内容 agent 执行。写内容和审内容必须是两个独立会话。
 
