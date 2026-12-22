@@ -1033,3 +1033,21 @@ glossary:
       $N$很大时${N!\approx\sqrt{2\pi N}\,N^Ne^{-N}}$，相对误差约$\frac1{12N}$。只要对数时，常用较粗的${\ln N!\approx N\ln N-N}$。
     definedIn: physics.thermal-physics.stirling-approximation
     anchor: thm-stirling
+  - id: physics.thermal-physics.boltzmann-entropy
+    zh: |
+      玻尔兹曼熵
+    en: |
+      Boltzmann entropy
+    brief: |
+      平衡态的系统，能量、体积、粒子数给定，符合条件又能到达的微观态有$\Omega$个时，${S=\kB\ln\Omega}$。也叫统计熵。
+    definedIn: physics.thermal-physics.statistical-entropy
+    anchor: def-boltzmann-entropy
+  - id: physics.thermal-physics.statistical-temperature
+    zh: |
+      统计温度
+    en: |
+      statistical temperature
+    brief: |
+      体积、粒子数不变时，由${\frac1T=\pdvc SU{V,N}}$规定的$T$，$S$是玻尔兹曼熵。$T$为正的大系统，它就是热力学温度。
+    definedIn: physics.thermal-physics.statistical-entropy
+    anchor: def-statistical-temperature

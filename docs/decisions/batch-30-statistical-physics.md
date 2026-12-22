@@ -16,6 +16,8 @@
   - 第 3.0 节的情境单子漏了概率论 `conditional-expectation` 第 8 题（猴子敲书）。`stirling-approximation` 用掉的情境：替换密码、弗吉尼亚选举平票、巴黎的男女婴数、相机像素的光子数、扫描页编号、爱丁顿的猴子；洗牌归 `microstates` 第 8 题。
   - 第 3.11 节 `fluctuations` 草案的图用的一组数（100 和 10000）和 `stirling-approximation` 第 6 题相同，写那一节时换掉。
   - `stirling-approximation#thm-energy-sharing-peak` 只管两块一样大的爱因斯坦固体；`statistical-entropy` 要一般的情形，自己推一句。
+  - `statistical-entropy#thm-entropies-agree` 只管统计温度为正的系统。`negative-temperature` 的$T$直接用 `#def-statistical-temperature`，不能说「就是热力学温度」；`boltzmann-distribution` 里热库的$T$由它等于热力学温度，引一句。
+  - `statistical-entropy` 用掉的情境和数：硅里掺磷、1 TB 硬盘、橡皮筋和高分子链、黑洞、西拉德热机和兰道尔、冰的剩余熵、铅块（$\varepsilon=1.0\times10^{-21}\,\mathrm J$，`einstein-solid` 别用同一组数）。格子多大、同种分子怎样数，留给 `ideal-gas-partition-function`。
 
 约定：
 
