@@ -1478,3 +1478,66 @@ glossary:
       粒子的速度方向在变时，跟着它走、自己不另外加转动的参考系，在惯性系看来也会转。这是相对论的效应，和磁矩无关。
     definedIn: physics.quantum-mechanics.spin-orbit-coupling
     anchor: def-thomas-precession
+  - id: physics.quantum-mechanics.identical-particles
+    zh: |
+      全同粒子
+    en: |
+      identical particles
+    brief: |
+      质量、电荷、自旋的大小这些固有的性质全都相同，没有哪种测量分得出谁是谁的粒子，如两个电子。处在不同的状态，不算不同种。
+    definedIn: physics.quantum-mechanics.identical-particles
+    anchor: def-identical-particles
+  - id: physics.quantum-mechanics.boson
+    zh: |
+      玻色子
+    en: |
+      boson
+    brief: |
+      对调任意两个同种粒子的编号，位置连同自旋一起换，右矢总不变的粒子，如光子。自旋是整数。同一个状态里放多少个都行。
+    definedIn: physics.quantum-mechanics.identical-particles
+    anchor: def-boson-fermion
+  - id: physics.quantum-mechanics.fermion
+    zh: |
+      费米子
+    en: |
+      fermion
+    brief: |
+      对调任意两个同种粒子的编号，位置连同自旋一起换，右矢总变号的粒子，如电子、质子、中子。自旋是整数加一半。
+    definedIn: physics.quantum-mechanics.identical-particles
+    anchor: def-boson-fermion
+  - id: physics.quantum-mechanics.pauli-exclusion-principle
+    zh: |
+      泡利不相容原理
+    en: |
+      Pauli exclusion principle
+    brief: |
+      两个同种的费米子，不会处在同一个单粒子状态里，自旋也算在状态之内。所以同一个空间状态至多放两个电子。它不是一种力。
+    definedIn: physics.quantum-mechanics.identical-particles
+    anchor: thm-pauli
+  - id: physics.quantum-mechanics.slater-determinant
+    zh: |
+      斯莱特行列式
+    en: |
+      Slater determinant
+    brief: |
+      $N$个同种费米子占$N$个正交归一的单粒子状态时的波函数${\frac1{\sqrt{N!}}\det\bigl(\psi_j(\xi_i)\bigr)}$，$\xi_i$是第$i$个粒子的位置和自旋。
+    definedIn: physics.quantum-mechanics.identical-particles
+    anchor: def-slater-determinant
+  - id: physics.quantum-mechanics.occupation-number
+    zh: |
+      占据数
+    en: |
+      occupation number
+    brief: |
+      取定单粒子状态的一组正交规范基，其中某一个状态里有几个粒子。玻色子可以是任意非负整数，费米子只能是 0 或 1。
+    definedIn: physics.quantum-mechanics.identical-particles
+    anchor: def-occupation-number
+  - id: physics.quantum-mechanics.exchange-energy
+    zh: |
+      交换能
+    en: |
+      exchange energy
+    brief: |
+      两个电子各占一个空间状态时，平均排斥能里随对称性变号的一份$\mathcal K$。空间对称时加上，反对称时减去。它来自静电力，不是磁力。
+    definedIn: physics.quantum-mechanics.identical-particles
+    anchor: def-exchange-energy
