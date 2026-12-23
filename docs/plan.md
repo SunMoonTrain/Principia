@@ -3205,6 +3205,9 @@ math.analysis.completeness:
   - 批次 32 第 4 波（2026-12-23）：`tensor-fields` 120 分钟（重要 2、小问题 9），都改了，复核一轮通过。
     - 第一基本形式在自己那一节是长度的平方$\mathrm I(w)$，这里改用两个入口的$\mathrm I(v,w)$，补一句接上；$2F\,\dd u\,\dd v$是给两个入口喂同一个向量时的样子，$\dd u\otimes\dd v$和$\dd v\otimes\dd u$不相等。
     - 「张量」单独进表（锚点 `def-tensor`），旧条目「拉回」的简介放宽到$(0,s)$型张量。截断函数、判别法（`thm-cutoff`、`thm-tensoriality`）在这里证。
+  - 批次 31 第 4 波（2026-12-23）：`spin-precession` 90 分钟（重要 2、小问题 7）、`adding-angular-momenta` 119 分钟（2、12），都改了，复核各一轮通过。
+    - `spin-precession`：第二路转的不是整圈时，带来的状态既不是$\frac12\ket\chi$也不是$-\frac12\ket\chi$，和朝向变没变无关；负 μ 子的自旋往另一边转，可电子多半逆着自旋飞，计数并不对调。
+    - `adding-angular-momenta`：角动量那一节只有靠对易关系推出的结论搬得过来；单态对换变号不能说「没有后果」（电子偶素的两种寿命就由它定），分得清时只是没有规定。「总自旋」进表（锚点 `def-total-spin`），「$\hat{\vb L}\cdot\hat{\vb S}$的两个值」有了锚点 `thm-orbital-spin-product`。
 
 **分工**：一共三个 agent：写代码、写内容、审内容。开发台阶 8、9 由写内容 agent 和审内容 agent 执行。写内容和审内容必须是两个独立会话。
 

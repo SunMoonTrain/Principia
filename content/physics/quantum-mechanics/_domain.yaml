@@ -1361,3 +1361,66 @@ glossary:
       超导环的壁够厚，环里有一圈没有电流时，穿过这一圈的磁通量只能是$\frac h{2e}$的整数倍，$2e$是每对电子电荷的大小。
     definedIn: physics.quantum-mechanics.aharonov-bohm
     anchor: thm-flux-quantization
+  - id: physics.quantum-mechanics.gyromagnetic-ratio
+    zh: |
+      旋磁比
+    en: |
+      gyromagnetic ratio
+    brief: |
+      粒子的磁矩来自自旋时，磁矩和自旋的比例常数$\gamma$，${\hat{\boldsymbol\mu}=\gamma\hat{\vb S}}$，带正负号。质子的是正的，电子、中子的是负的。
+    definedIn: physics.quantum-mechanics.spin-precession
+    anchor: def-gyromagnetic-ratio
+  - id: physics.quantum-mechanics.larmor-precession
+    zh: |
+      拉莫尔进动
+    en: |
+      Larmor precession
+    brief: |
+      匀强静磁场里，磁矩和自旋成正比时，平均自旋绕着磁场匀速转，角频率是旋磁比的大小乘磁场，夹角不变，顺着磁场时不动。
+    definedIn: physics.quantum-mechanics.spin-precession
+    anchor: def-larmor-frequency
+  - id: physics.quantum-mechanics.total-angular-momentum
+    zh: |
+      总角动量
+    en: |
+      total angular momentum
+    brief: |
+      几份角动量按分量加起来，例如${\hat{\vb J}=\hat{\vb L}+\hat{\vb S}}$。各份的分量互相对易时，总和仍守角动量的对易关系。
+    definedIn: physics.quantum-mechanics.adding-angular-momenta
+    anchor: def-total-angular-momentum
+  - id: physics.quantum-mechanics.triplet-state
+    zh: |
+      三重态
+    en: |
+      triplet state
+    brief: |
+      两个自旋$\frac12$合起来，总自旋是 1 的状态。$S_z$也确定的有三个，读数是$\hbar$、0、$-\hbar$，别的由它们叠加。
+    definedIn: physics.quantum-mechanics.adding-angular-momenta
+    anchor: def-singlet-triplet
+  - id: physics.quantum-mechanics.singlet-state
+    zh: |
+      单态
+    en: |
+      singlet state
+    brief: |
+      两个自旋$\frac12$合起来，总自旋是 0 的状态，只有一个：${\frac1{\sqrt2}(\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow})}$。沿哪个方向测总自旋，都读到 0。
+    definedIn: physics.quantum-mechanics.adding-angular-momenta
+    anchor: def-singlet-triplet
+  - id: physics.quantum-mechanics.clebsch-gordan-coefficient
+    zh: |
+      克莱布什-戈尔丹系数
+    en: |
+      Clebsch–Gordan coefficient
+    brief: |
+      两份角动量合起来时，$\ket{j,m}$按各自的$\ket{j_1m_1;j_2m_2}$展开的系数。照通行的相位约定都是实数，平方是概率。
+    definedIn: physics.quantum-mechanics.adding-angular-momenta
+    anchor: def-clebsch-gordan
+  - id: physics.quantum-mechanics.total-spin
+    zh: |
+      总自旋
+    en: |
+      total spin
+    brief: |
+      几份自旋按分量加起来，${\hat{\vb S}=\hat{\vb S}_1+\hat{\vb S}_2+\cdots}$，不含轨道角动量。轨道角动量不是 0 时，它只是总角动量的一份。
+    definedIn: physics.quantum-mechanics.adding-angular-momenta
+    anchor: def-total-spin

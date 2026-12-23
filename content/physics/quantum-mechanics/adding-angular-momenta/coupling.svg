@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 365" width="640" height="365" font-size="15" fill="currentColor">
+  <!-- 高度按 S_z 排：ħ 在 y = 70，0 是 y = 150 和 250 两行，负 ħ 在 y = 330。
+       左列框 x 110–190，右列框 x 420–500。蓝色实线通到三重态，黑色虚线通到单态。 -->
+  <text x="150" y="28" text-anchor="middle">两份各自</text>
+  <text x="460" y="28" text-anchor="middle">合在一起</text>
+  <text x="34" y="28" font-style="italic">S<tspan font-size="11" dy="4">z</tspan></text>
+  <g text-anchor="middle">
+    <text x="40" y="75" font-style="italic">ħ</text>
+    <text x="40" y="205">0</text>
+    <text x="40" y="335">−<tspan font-style="italic">ħ</tspan></text>
+  </g>
+  <path d="M76 150L68 150L68 250L76 250" fill="none" stroke="currentColor" stroke-width="1.2"/>
+
+  <g fill="none" stroke="currentColor" stroke-width="1.5">
+    <rect x="110" y="52" width="80" height="36" rx="6"/>
+    <rect x="110" y="132" width="80" height="36" rx="6"/>
+    <rect x="110" y="232" width="80" height="36" rx="6"/>
+    <rect x="110" y="312" width="80" height="36" rx="6"/>
+  </g>
+  <g fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.8">
+    <path d="M190 70L420 70"/>
+    <path d="M190 150L420 150"/>
+    <path d="M190 250L420 150"/>
+    <path d="M190 330L420 330"/>
+    <rect x="420" y="52" width="80" height="36" rx="6"/>
+    <rect x="420" y="132" width="80" height="36" rx="6"/>
+    <rect x="420" y="312" width="80" height="36" rx="6"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4">
+    <path d="M190 150L420 250"/>
+    <path d="M190 250L420 250"/>
+    <rect x="420" y="232" width="80" height="36" rx="6"/>
+  </g>
+
+  <g text-anchor="middle">
+    <text x="150" y="75">|↑↑⟩</text>
+    <text x="150" y="155">|↑↓⟩</text>
+    <text x="150" y="255">|↓↑⟩</text>
+    <text x="150" y="335">|↓↓⟩</text>
+    <text x="460" y="75">|1, 1⟩</text>
+    <text x="460" y="155">|1, 0⟩</text>
+    <text x="460" y="255">|0, 0⟩</text>
+    <text x="460" y="335">|1, −1⟩</text>
+    <text x="305" y="270">−1/√2</text>
+    <text x="394" y="223">1/√2</text>
+  </g>
+  <g text-anchor="middle" fill="var(--accent, #2563eb)">
+    <text x="305" y="62">1</text>
+    <text x="305" y="322">1</text>
+    <text x="305" y="142">1/√2</text>
+    <text x="394" y="187">1/√2</text>
+  </g>
+  <g fill="var(--accent, #2563eb)">
+    <text x="516" y="75">三重态</text>
+    <text x="516" y="155">三重态</text>
+    <text x="516" y="335">三重态</text>
+  </g>
+  <text x="516" y="255">单态</text>
+</svg>

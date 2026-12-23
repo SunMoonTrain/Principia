@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 375" width="680" height="375" font-size="14" fill="currentColor">
+  <!-- 左：点阵，1 个单位 = 90。m_l = −1、0、1 在 x = 110、200、290；m_s = 1/2、−1/2 在 y = 135、225。
+       斜线 m_l + m_s = m，图上往右下 45°，各自穿过和是 3/2、1/2、−1/2、−3/2 的点。
+       右：高度 y = 180 − 80·m：m = 3/2、1/2、−1/2、−3/2 在 y = 60、140、220、300。 -->
+  <g fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.45">
+    <path d="M60 180L345 180M200 80L200 285"/>
+  </g>
+  <g fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.8">
+    <path d="M255 100L325 170"/>
+    <path d="M165 100L325 260"/>
+    <path d="M75 100L235 260"/>
+    <path d="M75 190L145 260"/>
+  </g>
+  <g>
+    <circle cx="110" cy="135" r="5.5"/>
+    <circle cx="200" cy="135" r="5.5"/>
+    <circle cx="290" cy="135" r="5.5"/>
+    <circle cx="110" cy="225" r="5.5"/>
+    <circle cx="200" cy="225" r="5.5"/>
+    <circle cx="290" cy="225" r="5.5"/>
+  </g>
+  <g fill="var(--accent, #2563eb)" text-anchor="middle">
+    <text x="248" y="92"><tspan font-style="italic">m</tspan> = 3/2</text>
+    <text x="158" y="92">1/2</text>
+    <text x="68" y="92">−1/2</text>
+    <text x="152" y="280">−3/2</text>
+  </g>
+  <text x="352" y="185" font-style="italic">m<tspan font-size="10" dy="4">l</tspan></text>
+  <text x="194" y="70" font-style="italic">m<tspan font-size="10" dy="4">s</tspan></text>
+  <g text-anchor="middle">
+    <text x="110" y="312">−1</text>
+    <text x="200" y="312">0</text>
+    <text x="290" y="312">1</text>
+    <text x="30" y="140">1/2</text>
+    <text x="30" y="230">−1/2</text>
+  </g>
+  <text x="200" y="358" text-anchor="middle">乘积：3 × 2 = 6 个</text>
+
+  <g fill="none" stroke="var(--accent, #2563eb)" stroke-width="4">
+    <path d="M450 60L520 60M450 140L520 140M450 220L520 220M450 300L520 300"/>
+    <path d="M580 140L650 140M580 220L650 220"/>
+  </g>
+  <g text-anchor="end">
+    <text x="436" y="65"><tspan font-style="italic">m</tspan> = 3/2</text>
+    <text x="436" y="145">1/2</text>
+    <text x="436" y="225">−1/2</text>
+    <text x="436" y="305">−3/2</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="485" y="332"><tspan font-style="italic">j</tspan> = 3/2</text>
+    <text x="615" y="332"><tspan font-style="italic">j</tspan> = 1/2</text>
+    <text x="550" y="358">合成：4 + 2 = 6 个</text>
+  </g>
+</svg>

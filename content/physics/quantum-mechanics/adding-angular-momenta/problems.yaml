@@ -1,0 +1,461 @@
+- id: p1
+  tier: easy
+  statement: |
+    冷氢气会发出波长 21 厘米的无线电波，频率是$1420.4\,\mathrm{MHz}$。[氢原子的波函数](lesson:physics.quantum-mechanics.hydrogen-wavefunctions)第 1 题只说它来自两个靠得极近的能级，没有说能级为什么分开。
+
+    来历是这样的。氢原子能量最低时，电子和质子的自旋之间有一项作用${A\,\hat{\vb S}_1\cdot\hat{\vb S}_2}$，$A$是正的常数。没有这项作用时，四种自旋状态同在一个能级上。
+
+    加上这项作用以后，单态比原来的能级低多少？把能量除以$h$，以$\mathrm{MHz}$为单位，保留四位有效数字。
+  answer:
+    type: number
+    value: 1420.4*3/4
+    unit: |
+      $\mathrm{MHz}$
+  tolerance: { rel: 1.0e-3 }
+  hints:
+    - |
+      频率给出的是两级之差。原来的能级在它们中间，是不是正中间？
+    - |
+      三重态和单态里，$\hat{\vb S}_1\cdot\hat{\vb S}_2$各是多少？先由两级之差定出$A\hbar^2$。
+    - |
+      三重态移动$\frac{A\hbar^2}4$，单态移动$-\frac{3A\hbar^2}4$，相差$A\hbar^2$。所以${\frac{A\hbar^2}h=1420.4\,\mathrm{MHz}}$。
+
+      单态低了它的四分之三，${\frac34\times1420.4\approx1065}$。填 1065。
+  solution: |
+    点积在三重态里是$\frac{\hbar^2}4$，在单态里是$-\frac{3\hbar^2}4$。两级之差是$A\hbar^2$，除以$h$就是$1420.4\,\mathrm{MHz}$。
+
+    单态比原来的能级低${\frac34\times1420.4\,\mathrm{MHz}=1065.3\,\mathrm{MHz}}$，三重态只高$355.1\,\mathrm{MHz}$。
+
+    想当然地各分一半，会得到$710\,\mathrm{MHz}$。三重态有三个状态，单态只有一个。这项作用不改变四个状态的平均能量，所以那一个得降三份，去抵三个各升的一份。
+
+- id: p2
+  tier: easy
+  statement: |
+    前四个说法里，都是两个分得清的自旋$\frac12$，只看自旋，状态已经归一化（normalization）。$\hat{\vb S}$是总自旋，测量都是理想的，粒子没有被吸收。哪些说法正确？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        两个自旋处在三重态里，就一定没有纠缠
+      - |
+        处在${\frac12\bigl(\ket{\uparrow\uparrow}+\ket{\uparrow\downarrow}+\ket{\downarrow\uparrow}+\ket{\downarrow\downarrow}\bigr)}$里，测$S^2$必定读到$2\hbar^2$
+      - |
+        $\hat{\vb S}_1\cdot\hat{\vb S}_2$和$\hat S_x$对易
+      - |
+        处在单态里，先测$S_{1z}$，紧接着测$S^2$，一定还读到 0
+      - |
+        两份角动量合起来，${j_1=\frac32}$，${j_2=1}$。这时$J^2$有三种读数，最小的是$\frac34\hbar^2$
+    value: [2, 3, 5]
+  hints:
+    - |
+      A 逐个看三重态的三个代表。B 把四项按三重态、单态收拾。C 把点积用总自旋写出来。
+
+      D 先问第一次测完，状态变成了什么。E 用耦合的定理数$j$。
+    - |
+      A 里，看${\frac1{\sqrt2}(\ket{\uparrow\downarrow}+\ket{\downarrow\uparrow})}$合不合直积态（product state）的判据。B 里，中间两项合成$\ket{1,0}$的多少倍？
+
+      D 里，测完$S_{1z}$，只剩一个乘积。E 里，$j$从${j_1-j_2}$数到${j_1+j_2}$。
+    - |
+      A 错：$\ket{1,0}$的两个乘积是 0 和$\frac12$，不相等，它是纠缠态。
+
+      B 对：四项合成${\frac12(\ket{1,1}+\sqrt2\ket{1,0}+\ket{1,-1})}$，没有单态的份。C 对：点积由$\hat S^2$和两个常数拼成，$\hat S_x$和它们都对易。
+
+      D 错：测完就是一上一下的一个乘积，再测$S^2$，有一半机会读到$2\hbar^2$。
+
+      E 对：$j$从$\frac12$到$\frac52$，隔 1 取一个，共三个。最小的给出$\frac34\hbar^2$。选 B、C、E。
+  solution: |
+    选 B、C、E。
+
+    A 错：$\ket{\uparrow\uparrow}$、$\ket{\downarrow\downarrow}$是直积态，$\ket{1,0}$却不是。它的四个系数里，两个乘积是 0 和$\frac12$，不相等。
+
+    B 对：中间两项之和是$\sqrt2\ket{1,0}$，所以全是三重态的份。换个看法，这个状态是${\frac1{\sqrt2}(\ket\uparrow+\ket\downarrow)}$乘上同样一个，两个自旋都朝$x$轴，等于换了一根轴的$\ket{\uparrow\uparrow}$。
+
+    C 对：${\hat{\vb S}_1\cdot\hat{\vb S}_2=\frac12(\hat S^2-\hat S_1^2-\hat S_2^2)}$。$\hat S_x$是总自旋的分量，和$\hat S^2$对易。后两项对自旋$\frac12$是常数。
+
+    D 错：读到 1 朝上，状态就成了$\ket{\uparrow\downarrow}$。它一半是三重态，一半是单态，再测$S^2$，读到 0 的机会只有$\frac12$。另一种读数一样。
+
+    E 对：$j$从${\frac32-1=\frac12}$到${\frac32+1=\frac52}$，隔 1 取一个，共三个。最小的是${\frac12\cdot\frac32\hbar^2=\frac34\hbar^2}$。
+
+- id: p3
+  tier: medium
+  statement: |
+    宇宙早期留下了一些氘（deuterium）。天文学家想在银河系里收到氘原子的无线电波，得先知道接收机该调到哪个频率。
+
+    氢原子能量最低的能级，因为电子和原子核的自旋互相作用，分成两级，间隔对应的频率是$1420.4\,\mathrm{MHz}$。氘原子也这样，只是原子核换成了氘核（deuteron），它的自旋是 1。
+
+    两种原子里，作用都写成${A\,\hat{\vb S}\cdot\hat{\vb I}}$，$\hat{\vb S}$是电子的自旋，$\hat{\vb I}$是原子核的。$A$是正的，和原子核的 g 因子（g-factor）成正比。质子的 g 因子是 5.586，氘核的是 0.857。别的差别都不计。
+
+    （1）氘的两级，间隔对应多少$\mathrm{MHz}$？
+
+    （2）比起没有这项作用，高的一级高多少$\mathrm{MHz}$？
+
+    依次填写，保留三位有效数字。
+  answer:
+    type: tuple
+    value: [1420.4*0.857/5.586*3/2, 1420.4*0.857/5.586/2]
+  tolerance: { rel: 5.0e-3 }
+  hints:
+    - |
+      间隔不只看$A$，还要看点积的两个值差多少。原子核的自旋从$\frac12$变成 1，这个差变了没有？
+    - |
+      氢的间隔就是$A\hbar^2$，所以氘的${\frac{A\hbar^2}h=1420.4\times\frac{0.857}{5.586}\,\mathrm{MHz}}$。
+
+      氘核的自旋是 1，和${l=1}$的轨道地位一样。算点积的两个值，只用到各自的大小和总角动量的大小。
+    - |
+      氘的${\frac{A\hbar^2}h\approx217.9\,\mathrm{MHz}}$。
+
+      一份是 1，一份是$\frac12$，总角动量是$\frac32$或$\frac12$。点积依次是$\frac12\hbar^2$和$-\hbar^2$，相差$\frac32\hbar^2$。
+
+      间隔是${\frac32\times217.9\approx327}$，高的一级高${\frac12\times217.9\approx109}$。依次填 327、109。
+  solution: |
+    氢原子里，两个自旋都是$\frac12$，点积的两个值相差$\hbar^2$，所以间隔就是$A\hbar^2$。换成氘，$A$按 g 因子缩小，
+
+    $$
+    \frac{A\hbar^2}h=1420.4\times\frac{0.857}{5.586}\,\mathrm{MHz}\approx217.9\,\mathrm{MHz} .
+    $$
+
+    自旋 1 和自旋$\frac12$合起来，总的是$\frac32$或$\frac12$。用${\hat{\vb S}\cdot\hat{\vb I}=\frac12(\hat J^2-\hat S^2-\hat I^2)}$去算，两个值是
+
+    $$
+    \tfrac12\bigl(\tfrac{15}4-\tfrac34-2\bigr)\hbar^2=\tfrac12\hbar^2,\qquad \tfrac12\bigl(\tfrac34-\tfrac34-2\bigr)\hbar^2=-\hbar^2 .
+    $$
+
+    间隔是${\frac32\times217.9\,\mathrm{MHz}\approx327\,\mathrm{MHz}}$。高的一级高$109\,\mathrm{MHz}$，低的一级低$218\,\mathrm{MHz}$。
+
+    实测是$327.4\,\mathrm{MHz}$，波长约 92 厘米。只按 g 因子去缩，会把接收机调到$218\,\mathrm{MHz}$，什么也收不到。漏掉的$\frac32$，来自自旋 1 和自旋$\frac12$合法的不同。
+
+- id: p4
+  tier: medium
+  statement: |
+    原子里的一个电子，径向部分取定，处在${l=2}$、${m_l=2}$的轨道上，自旋朝下。$\hat{\vb J}$是轨道加自旋的总角动量。
+
+    对$J^2$作一次理想的测量，仪器读了数，你却没有去看。紧接着测$S_z$。读到朝上的概率是多少？保留三位小数。
+  answer:
+    type: number
+    value: 8/25
+  tolerance: { abs: 0.0005 }
+  hints:
+    - |
+      测$J^2$会把状态变成别的。先按$j$分两种情形，再各自问自旋。
+    - |
+      ${m=\frac32}$的状态只有两维，由$\ket{2,2}\ket\downarrow$和$\ket{2,1}\ket\uparrow$展开。从最高的$\ket{2,2}\ket\uparrow$降一次，就得到${j=\frac52}$的那一个，另一个和它正交。
+    - |
+      ${\hat L_-\ket{2,2}=2\hbar\ket{2,1}}$，${\hat S_-\ket\uparrow=\hbar\ket\downarrow}$。归一化以后，
+
+      $$
+      \begin{aligned}
+      \ket{\tfrac52,\tfrac32}&=\tfrac1{\sqrt5}\bigl(2\ket{2,1}\ket\uparrow+\ket{2,2}\ket\downarrow\bigr),\\
+      \ket{\tfrac32,\tfrac32}&=\tfrac1{\sqrt5}\bigl(2\ket{2,2}\ket\downarrow-\ket{2,1}\ket\uparrow\bigr) .
+      \end{aligned}
+      $$
+
+      开始是$\ket{2,2}\ket\downarrow$。得${j=\frac52}$的概率是$\frac15$，这时朝上占$\frac45$。得${j=\frac32}$的概率是$\frac45$，这时朝上占$\frac15$。
+
+      合起来是${\frac15\cdot\frac45+\frac45\cdot\frac15=\frac8{25}}$，填 0.320。
+  solution: |
+    总的$m$是${2-\frac12=\frac32}$，这样的$\ket{j,m}$有两个。先由$\ket{2,2}\ket\uparrow$降一次，得到${j=\frac52}$的。和它正交的，就是${j=\frac32}$的。
+
+    $$
+    \begin{aligned}
+    \ket{\tfrac52,\tfrac32}&=\tfrac1{\sqrt5}\bigl(2\ket{2,1}\ket\uparrow+\ket{2,2}\ket\downarrow\bigr),\\
+    \ket{\tfrac32,\tfrac32}&=\tfrac1{\sqrt5}\bigl(2\ket{2,2}\ket\downarrow-\ket{2,1}\ket\uparrow\bigr) .
+    \end{aligned}
+    $$
+
+    开始的状态是$\ket{2,2}\ket\downarrow$。它在两个状态上的系数依次是$\frac1{\sqrt5}$和$\frac2{\sqrt5}$。所以测$J^2$，两种读数的概率依次是 0.200 和 0.800。
+
+    读到${j=\frac52}$以后，自旋朝上的概率是 0.800。读到${j=\frac32}$以后，是 0.200。你没有看读数，就把两种情形加起来：
+
+    $$
+    0.200\times0.800+0.800\times0.200=0.320 .
+    $$
+
+    不测$J^2$，自旋必定朝下，朝上的概率是 0。只是中间插了一次测量，连读数都没有看，就有三成多翻了上来。$J^2$和$S_z$不相容，测前一个，后一个就不能指望照旧。
+
+- id: p5
+  tier: hard
+  statement: |
+    一个电子的径向部分取定，轨道的$l$也取定，${l\ge1}$。${\hat{\vb J}=\hat{\vb L}+\hat{\vb S}}$。讲解里说$j$只有${l+\frac12}$和${l-\frac12}$，靠的是一条没有证的定理。这一题不许用那条定理，直接把它证出来，顺便求出系数。
+
+    （1）取定$m$。证明满足${\hat J_z\ket\psi=m\hbar\ket\psi}$的状态，至多两个线性无关。哪些$m$只有一个？
+
+    （2）用两个$z$分量和升降算符（ladder operators）写出$\hat{\vb L}\cdot\hat{\vb S}$，证明它不改变$m$。$m$取定、有两个状态时，写出它在这两个状态里的矩阵，求本征值。
+
+    （3）由此证明$J^2$的读数只对应${j=l+\frac12}$和${j=l-\frac12}$，两种各有几个状态？
+
+    （4）求$\ket{l+\frac12,m}$按乘积展开的两个系数，相位照讲解的约定。
+  hints:
+    - |
+      （1）自旋只有两种，$m_l$就跟着定了。（2）${\hat L_x\hat S_x+\hat L_y\hat S_y}$换成升降算符。
+
+      （3）$\hat J^2$和点积只差常数。（4）矩阵的本征矢就是系数，正负号由梯子往下降来定。
+    - |
+      （1）${m_l=m-\frac12}$配朝上，${m_l=m+\frac12}$配朝下。$m_l$都不能超出$-l$到$l$的范围。
+
+      （2）${\hat{\vb L}\cdot\hat{\vb S}=\hat L_z\hat S_z+\frac12(\hat L_+\hat S_-+\hat L_-\hat S_+)}$。连接两个状态的系数里，${l(l+1)-(m-\frac12)(m+\frac12)}$可以写成平方差。
+
+      （3）数状态时，别忘了只有一个状态的那两个$m$。
+    - |
+      （1）自旋朝上的，$m_l$只能是${m-\frac12}$。朝下的，只能是${m+\frac12}$。所以至多两个：
+
+      $$
+      \ket a=\ket{l,m-\tfrac12}\ket\uparrow,\qquad \ket b=\ket{l,m+\tfrac12}\ket\downarrow .
+      $$
+
+      ${m=l+\frac12}$时，$\ket b$要的$m_l$太大，不存在。这时只有$\ket a$。同样，${m=-l-\frac12}$时只有$\ket b$。中间的$2l$个$m$，两个都有。
+
+      （2）${\hat L_\pm=\hat L_x\pm i\hat L_y}$，$\hat S_\pm$同样，展开就验得
+
+      $$
+      \hat{\vb L}\cdot\hat{\vb S}=\hat L_z\hat S_z+\tfrac12\bigl(\hat L_+\hat S_-+\hat L_-\hat S_+\bigr) .
+      $$
+
+      第一项不改什么。后两项一个升、一个降，总的$m$不变。
+
+      记${N=l+\frac12}$。连接$\ket a$、$\ket b$的系数是${\frac{\hbar^2}2\sqrt{l(l+1)-(m-\frac12)(m+\frac12)}=\frac{\hbar^2}2\sqrt{N^2-m^2}}$。所以按$\ket a$、$\ket b$的次序，矩阵是
+
+      $$
+      \frac{\hbar^2}2\begin{pmatrix}m-\frac12&\sqrt{N^2-m^2}\\\sqrt{N^2-m^2}&-m-\frac12\end{pmatrix} .
+      $$
+
+      括号里的矩阵，两个本征值之和是$-1$，积是${-(m^2-\frac14)-(N^2-m^2)=\frac14-N^2=-l(l+1)}$。所以本征值是$l$和${-l-1}$。点积的两个值就是$\frac l2\hbar^2$和$-\frac{l+1}2\hbar^2$，和$m$无关。
+
+      （3）用${\hat J^2=\hat L^2+\hat S^2+2\,\hat{\vb L}\cdot\hat{\vb S}}$，前两项加起来是${\bigl[l(l+1)+\frac34\bigr]\hbar^2}$。点积取两个值时，依次得到
+
+      $$
+      \begin{aligned}
+      \bigl[l(l+1)+\tfrac34+l\bigr]\hbar^2&=\bigl(l+\tfrac12\bigr)\bigl(l+\tfrac32\bigr)\hbar^2,\\
+      \bigl[l(l+1)+\tfrac34-l-1\bigr]\hbar^2&=\bigl(l-\tfrac12\bigr)\bigl(l+\tfrac12\bigr)\hbar^2 .
+      \end{aligned}
+      $$
+
+      前一个就是${j=l+\frac12}$，后一个就是${j=l-\frac12}$。
+
+      再数个数。两头的两个$m$，带升降的两项作用上去都得 0，点积是$\frac l2\hbar^2$，属于${j=l+\frac12}$。中间的$2l$个$m$，两种$j$各有一个。
+
+      所以前一种$j$有${2l+2}$个状态，后一种有$2l$个。加起来是${2(2l+1)}$，正好占满。
+
+      （4）设${\ket{l+\frac12,m}=\alpha\ket a+\beta\ket b}$。由矩阵的第一行，${(m-\frac12)\alpha+\sqrt{N^2-m^2}\,\beta=l\alpha}$，所以
+
+      $$
+      \beta=\frac{N-m}{\sqrt{N^2-m^2}}\,\alpha=\sqrt{\frac{N-m}{N+m}}\,\alpha .
+      $$
+
+      再定符号。最高一级是$\ket{l,l}\ket\uparrow$，照约定系数取正。往下降，$\hat L_-$、$\hat S_-$乘的都是正数，所以每一级的系数都不是负的。归一化，
+
+      $$
+      \alpha=\sqrt{\frac{l+m+\frac12}{2l+1}},\qquad \beta=\sqrt{\frac{l-m+\frac12}{2l+1}} .
+      $$
+
+      ${m=\pm(l+\frac12)}$时，一个是 1，一个是 0，和只有一个状态合得上。$m$越大，自旋朝上的份越多，它是随$m$均匀地增加的。
+  reference: |
+    （1）$m=\pm(l+\frac12)$只有一个。只说「自旋有两种所以两个」而没有说两头，扣一点。
+
+    （2）矩阵元：$\bra a\hat{\vb L}\cdot\hat{\vb S}\ket a=\frac{\hbar^2}2(m-\frac12)$，$\bra b\cdots\ket b=-\frac{\hbar^2}2(m+\frac12)$，非对角$\frac{\hbar^2}2\sqrt{(l+\frac12)^2-m^2}$。本征值$\frac{l}{2}\hbar^2$、$-\frac{l+1}2\hbar^2$。
+
+    （3）$j=l+\frac12$：$2l+2$个；$j=l-\frac12$：$2l$个。要把两头的$m$算进去。
+
+    （4）自旋朝上$\sqrt{\frac{l+m+\frac12}{2l+1}}$，朝下$\sqrt{\frac{l-m+\frac12}{2l+1}}$，都取正。$j=l-\frac12$的（不要求）：照约定$m_l$大的取正，朝下$\sqrt{\frac{l+m+\frac12}{2l+1}}$，朝上$-\sqrt{\frac{l-m+\frac12}{2l+1}}$。用梯子归纳也行：$\ket{l+\frac12,m}$降一次，系数的递推成立。符号没有理由，只说「取正」，扣一点。
+
+- id: p6
+  tier: hard
+  statement: |
+    有一种分子叫$\mathrm V_{15}$，里面有 15 个钒离子，各带一个自旋$\frac12$。很冷的时候，上下两层的 12 个合起来，总自旋是 0。中间剩下 3 个，排成正三角形。每个自旋守在自己的离子上，按位置分得清。
+
+    把这 3 个单独拿出来看。设两两之间的作用一样，能量的算符是
+
+    $$
+    \hat H=\mathcal J\bigl(\hat{\vb S}_1\cdot\hat{\vb S}_2+\hat{\vb S}_2\cdot\hat{\vb S}_3+\hat{\vb S}_3\cdot\hat{\vb S}_1\bigr),\qquad \mathcal J>0 .
+    $$
+
+    （1）用三个的总自旋把$\hat H$写出来，求各个能级，和每级有几个状态。讲解里角动量耦合的定理可以用。
+
+    （2）单看一对，这项作用最低能到多少？三对能不能同时都这么低？
+
+    （3）设 1、2 处在单态，3 处在任意一个状态。证明$\hat{\vb S}_1\cdot\hat{\vb S}_3$、$\hat{\vb S}_2\cdot\hat{\vb S}_3$的平均都是 0，而且整个状态已经属于最低的能级。
+
+    人们把这样的三个自旋叫作受阻挫的（frustrated），意思是互相拧着。它们拧在哪里？和最低能级的状态个数有什么关系？
+
+    （4）加上沿$z$轴的磁场，强度是$B$。$\mu_{\mathrm B}$是玻尔磁子（Bohr magneton），$S_z$是总自旋的分量。磁矩（magnetic dipole moment）的$z$分量是${-2\mu_{\mathrm B}\frac{S_z}\hbar}$，能量因此多出${2\mu_{\mathrm B}B\frac{S_z}\hbar}$。
+
+    极冷时，分子总处在能量最低的状态。实验看到，磁场加到约$2.8\,\mathrm T$时，分子沿磁场的磁矩跳了一步。跳以前、跳以后各是几个$\mu_{\mathrm B}$？由此求$\mathcal J\hbar^2$，用$\mathrm{eV}$表示，取${\mu_{\mathrm B}=5.79\times10^{-5}\,\mathrm{eV/T}}$。
+  hints:
+    - |
+      （1）把${(\hat{\vb S}_1+\hat{\vb S}_2+\hat{\vb S}_3)^2}$展开。总自旋取哪些值，一个一个加。
+
+      （2）三对加起来，和最低的能级比一比。（3）单态里，单独一个自旋的平均是多少？
+
+      （4）每个能级里，哪个状态在磁场里最低？
+    - |
+      （1）${\hat H=\frac{\mathcal J}2\bigl(\hat S^2-\frac94\hbar^2\bigr)}$。先把 1、2 合成 1 或 0，再配上 3。
+
+      （3）1、2 是一个系统，3 是另一个，两者处在直积态里，乘积的平均可以拆开。换别的两个配成单态，也得到最低的状态。
+
+      （4）最低的状态，总自旋从$\frac12$换成$\frac32$时，磁矩才跳。让两个能量相等。
+    - |
+      （1）三个$\hat S_i^2$都是$\frac34\hbar^2$，所以${\hat H=\frac{\mathcal J}2\bigl(\hat S^2-\frac94\hbar^2\bigr)}$。
+
+      1、2 合成 1，再配$\frac12$，得$\frac32$和$\frac12$。1、2 合成 0，再配$\frac12$，得$\frac12$。所以总自旋$\frac32$有一架梯子，4 个状态，总自旋$\frac12$有两架，也是 4 个状态。加起来是 8。
+
+      总自旋$\frac32$时，能量是${\frac{\mathcal J}2\bigl(\frac{15}4-\frac94\bigr)\hbar^2=\frac34\mathcal J\hbar^2}$。总自旋$\frac12$时，是${\frac{\mathcal J}2\bigl(\frac34-\frac94\bigr)\hbar^2=-\frac34\mathcal J\hbar^2}$。
+
+      （2）单看一对，最低是单态，$-\frac34\mathcal J\hbar^2$。三对要是同时都是单态，能量就是$-\frac94\mathcal J\hbar^2$。可是最低的能级只有$-\frac34\mathcal J\hbar^2$，所以不可能。
+
+      （3）1、2 和 3 处在直积态里，所以${\expval{\hat{\vb S}_1\cdot\hat{\vb S}_3}}$等于两边各个分量的平均相乘再相加。单态里，$\hat{\vb S}_1$三个分量的平均都是 0，所以它是 0。2 和 3 也一样。
+
+      于是能量的平均是${-\frac34\mathcal J\hbar^2}$，正好等于最低的能级。平均要等于最低的读数，就每次都得读到它，所以整个状态属于这个能级。
+
+      拧在这里：每一对都想配成单态，可是 1 和 2 配成了，它们和 3 之间就什么也得不到。配 1、2，还是配 2、3，还是配 3、1，能量一样低，哪一种也不比别的好。
+
+      所以最低的能级不止一架梯子。三种配法只算出两架，因为它们不是线性无关的，第三种是前两种的叠加。每架两级，一共 4 个状态。两个自旋的时候没有这种事，最低的只有一个单态。
+
+      （4）总自旋$\frac12$的一级里，在磁场中最低的是$S_z$读到$-\frac\hbar2$的。它的能量是${-\frac34\mathcal J\hbar^2-\mu_{\mathrm B}B}$，磁矩是 1 个$\mu_{\mathrm B}$。
+
+      总自旋$\frac32$的一级里，最低的是$S_z$读到$-\frac{3\hbar}2$的。它的能量是${\frac34\mathcal J\hbar^2-3\mu_{\mathrm B}B}$，磁矩是 3 个$\mu_{\mathrm B}$。
+
+      磁场小时前一个低，磁场大时后一个低。磁矩从 1 个跳到 3 个，发生在两者相等的时候：
+
+      $$
+      \tfrac32\mathcal J\hbar^2=2\mu_{\mathrm B}B,\qquad \mathcal J\hbar^2=\tfrac43\times5.79\times10^{-5}\times2.8\,\mathrm{eV}\approx2.2\times10^{-4}\,\mathrm{eV} .
+      $$
+  reference: |
+    （1）$S=\frac32$：$+\frac34\mathcal J\hbar^2$，4 个；$S=\frac12$：$-\frac34\mathcal J\hbar^2$，4 个（两架）。只说 2 个，漏了第二架，扣分。
+
+    （2）不能，$-\frac94<-\frac34$。
+
+    （3）平均为 0：直积态拆开，单态里$\expval{\hat{\vb S}_1}=0$。属于最低级：平均等于最小的本征值（或直接看总自旋：0 配$\frac12$只有$\frac12$）。三个单态配法满足一个线性关系：$[12]\chi_3+[23]\chi_1+[31]\chi_2=0$。
+
+    （4）1 个到 3 个，$\mathcal J\hbar^2=\frac43\mu_{\mathrm B}B\approx2.16\times10^{-4}\,\mathrm{eV}$，除以$k_{\mathrm B}$约 2.5 K。文献值约 2.45 K，两级相差约 3.7 K。
+
+    事实：$\mathrm V_{15}$指$\mathrm{K_6[V^{IV}_{15}As_6O_{42}(H_2O)]\cdot8H_2O}$，两个六边形夹一个三角形，g 因子接近 2。真的分子里，最低的四个状态还有极小的分裂，这里略去。
+
+- id: p7
+  tier: thinking
+  statement: |
+    质子的自旋是$\frac12$。它里面有三个夸克（quark），自旋也都是$\frac12$。有过一幅简单的图像：三个夸克都没有轨道角动量，质子里别的东西也不带角动量。照它说，质子的自旋全由夸克的自旋合成。
+
+    1987 年，欧洲核子研究中心的一个实验组用高能的$\mu$子（muon）打质子。他们量出，夸克的自旋只占质子自旋的一小部分。后来量得更准，约是三成。这件事有个名字，叫「质子自旋危机」。
+
+    「占几成」是这样算的。让质子处在$J_z$必定读到$\frac\hbar2$的状态，把全部夸克自旋的$z$分量加起来，求平均。这个平均再除以$\frac\hbar2$。
+
+    （1）照那幅图像，应当占几成？三个$\frac12$合成$\frac12$的办法不止一种，见第 6 题。换一种合法，答案变不变？
+
+    （2）三成说明错的是什么：是实验，是角动量相加的规则，还是那幅图像？质子里还有什么能带角动量？
+
+    （3）在这一节里找一个状态：总角动量是$\frac12$，$J_z$必定读到$\frac\hbar2$，自旋占的份额却是负的。算出它占几成。
+
+    （4）有人说：「夸克自旋的份额不固定，去测它，时多时少。所以质子的自旋也该时多时少。」怎样回答他？
+  hints:
+    - |
+      （1）没有别的角动量时，总角动量就是什么？（2）规则说的是哪些东西相加？
+
+      （3）自旋以外还要有一份轨道的。（4）两份各自不确定，总和能不能确定？
+    - |
+      （1）这时${\hat J_z}$就是三个自旋的$z$分量之和。（2）把$\hat{\vb J}$完整地写出来。
+
+      （3）看例 2 的$\ket{\frac12,\frac12}$。（4）看单态，或者看例 2。
+    - |
+      （1）十成。没有别的角动量时，$\hat J_z$就是三个自旋的$z$分量之和。它必定读到$\frac\hbar2$，平均当然是$\frac\hbar2$，除以$\frac\hbar2$是 1。
+
+      用哪一种合法都不变。这里只用到了「总的$z$分量必定读到$\frac\hbar2$」，没有用到三个自旋怎样配。
+
+      （2）实验后来一再重做，约三成是站得住的。相加的规则也没有错，它说的是把全部的角动量加起来。
+
+      错的是图像，它漏掉了东西。三成不等于十成，所以图像里「没有别的角动量」这一条不成立。
+
+      夸克的轨道运动可以带角动量，把夸克粘在一起的胶子（gluon）也可以。各占多少，至今还在量。
+
+      （3）例 2 的$\ket{\frac12,\frac12}$就是。${l=1}$的轨道配上自旋$\frac12$，合成$\frac12$。自旋朝上的概率是$\frac13$，朝下的是$\frac23$，所以
+
+      $$
+      \expval{S_z}=\tfrac\hbar2\bigl(\tfrac13-\tfrac23\bigr)=-\tfrac\hbar6 .
+      $$
+
+      除以$\frac\hbar2$，份额是$-\frac13$，自旋平均起来反着。轨道的平均是$\frac23\hbar$，两者相加正好$\frac\hbar2$。规则一点没有破，份额却可以小，也可以是负的。所以单凭「份额小」，推不出规则错了。
+
+      （4）各份不确定，总和可以确定。例 2 里，测自旋有时朝上，有时朝下。朝上时轨道的$z$分量必定是 0，朝下时必定是$\hbar$。两份的起伏正好互相补上，总的每次都是$\frac\hbar2$。
+
+      道理是$\hat J^2$和$\hat S_z$不对易。总的大小、总的$z$分量都确定时，自旋那一份一般就不确定。质子的总角动量每次都量得$\frac12$，三成说的是其中一份的平均，两件事不矛盾。
+  reference: |
+    （1）100%，和配法无关。学生若说「一个朝上一个朝下抵消，剩一个」，结论对，理由要补：$\ket{\frac12,\frac12}$里三个自旋并没有固定的朝向。
+
+    （2）要点：规则是对全部角动量说的；图像的前提不成立。说「还有海夸克」也对，它们的自旋已经算在「夸克自旋」里，也算在份额里。实际的定义要用相对论的场论，这里只照非相对论的想法说。
+
+    （3）$-\frac13$。$\expval{L_z}=\frac23\hbar$。
+
+    （4）要点：$\hat S_z$和$\hat J^2$不相容，$\hat J_z$的读数仍确定，两份的读数有关联。用单态（每个自旋都不定，总自旋必定是 0）回答也很好。
+
+    史实：欧洲 μ 子合作组（EMC），1987 年报告、1988 年发表，当时的值约$0.12$，误差不小。今天约$0.3$。
+
+- id: p8
+  tier: thinking
+  statement: |
+    氢分子有两种。正氢（orthohydrogen）里，两个质子的自旋处在三重态。仲氢（parahydrogen）里，处在单态。把很慢的中子射进很冷的氢里，仲氢散射得很弱，正氢强几十倍（暂找不到来源）。
+
+    1937 年，施温格（Julian Schwinger）和特勒（Edward Teller）指出了这种比法的用处。由它能看出，中子和质子之间的力有什么特点。
+
+    中子和质子的自旋都是$\frac12$，下面几件事当已知。单个质子散射的波，用一个长度$b$来量，可正可负，这里叫它振幅。中子和这个质子的自旋处在三重态时，${b=b_3}$。处在单态时，${b=b_1}$。
+
+    很慢的中子，波长比两个质子的距离长得多。两个质子散射的波处处合拍，振幅直接相加。散射的强弱，正比于振幅平方的平均。
+
+    中子的自旋记作$\hat{\vb s}$，两个质子的记作$\hat{\vb S}_1$、$\hat{\vb S}_2$，三个粒子当作分得清。中子的自旋是杂乱的，正氢的三个状态也机会均等。
+
+    （1）对中子和质子 1，把振幅写成${\hat b=c_0+c_1\frac{\hat{\vb s}\cdot\hat{\vb S}_1}{\hbar^2}}$。求$c_0$和$c_1$，使它在三重态里正好是$b_3$。在单态里，它又要正好是$b_1$。
+
+    （2）两个质子的振幅加起来，只和质子的总自旋有关。仲氢的振幅是多少？正氢的振幅有哪两个值，平方的平均是多少？
+
+    （3）假如力和自旋的配法无关，正氢和仲氢会差多少？反过来，仲氢很弱、正氢很强，说明了什么？
+
+    （4）质子和中子能结成氘核（deuteron）。实验只见到三重态的，单态的一个也没有，见[有限深方势阱](lesson:physics.quantum-mechanics.finite-well)例 2。这和（3）的结论合不合？
+
+    后来量得${b_3=5.42\,\mathrm{fm}}$，${b_1=-23.7\,\mathrm{fm}}$。代进去，正氢是仲氢的多少倍？
+  hints:
+    - |
+      （1）两个未知数，两个条件。（2）两个质子的自旋先加起来。单态作用上去得什么？
+
+      （3）力和自旋无关，$b_3$和$b_1$就怎样？（4）同一个力，会不会只让一种配法结成核？
+    - |
+      （1）点积在三重态里是$\frac{\hbar^2}4$，在单态里是$-\frac{3\hbar^2}4$。
+
+      （2）总的振幅是${2c_0+c_1\frac{\hat{\vb s}\cdot\hat{\vb S}}{\hbar^2}}$，${\hat{\vb S}=\hat{\vb S}_1+\hat{\vb S}_2}$。正氢里，自旋 1 配上中子的$\frac12$，总角动量是$\frac32$或$\frac12$，各有几个状态？
+    - |
+      （1）${c_0+\frac{c_1}4=b_3}$，${c_0-\frac{3c_1}4=b_1}$，解得
+
+      $$
+      c_1=b_3-b_1,\qquad c_0=\tfrac14(3b_3+b_1) .
+      $$
+
+      （2）相加得${2c_0+c_1\frac{\hat{\vb s}\cdot\hat{\vb S}}{\hbar^2}}$。仲氢里，两个质子的总自旋作用在单态上得 0。所以振幅是${2c_0=\frac12(3b_3+b_1)}$，和中子的自旋朝哪边无关。
+
+      正氢里，自旋 1 配$\frac12$。总角动量是$\frac32$的有 4 个状态，点积是$\frac12\hbar^2$，振幅是${2c_0+\frac{c_1}2}$。总角动量是$\frac12$的有 2 个，点积是$-\hbar^2$，振幅是${2c_0-c_1}$。
+
+      六个状态机会均等，平方的平均是
+
+      $$
+      \tfrac46\Bigl(2c_0+\tfrac{c_1}2\Bigr)^2+\tfrac26\bigl(2c_0-c_1\bigr)^2=(2c_0)^2+\tfrac12c_1^2 .
+      $$
+
+      交叉的项正好抵消。
+
+      （3）力和自旋的配法无关，就有${b_3=b_1}$，${c_1=0}$。这时正氢和仲氢一样强。现在正氢强得多，$c_1$就不会是 0，所以$b_3$和$b_1$不同，力和配法有关。
+
+      仲氢很弱还多说了一点。${3b_3+b_1}$要比${b_3-b_1}$小得多，前一个式子里的两项就得抵消掉一大半。所以两个振幅一正一负，$b_1$的大小还要超过$b_3$的。照几十倍去算，前者是后者的两倍到五倍。
+
+      单个质子的实验看不出这一点。那里平均的是${\frac34b_3^2+\frac14b_1^2}$，平方以后，正负号就丢了。两个质子的振幅先相加、再平方，符号才露出来。
+
+      （4）合得上。力和配法无关的话，三重态能结成氘核，单态也能，而且能量一样。实验只见到三重态的，说明两种配法的力不同。一个看散射，一个看结合，说的是同一件事。
+
+      代进数，${2c_0=\frac12(3\times5.42-23.7)\,\mathrm{fm}=-3.72\,\mathrm{fm}}$，${c_1=29.12\,\mathrm{fm}}$。平方以后，仲氢是$13.8\,\mathrm{fm^2}$，正氢是${(13.8+424.0)\,\mathrm{fm^2}}$，约是仲氢的 32 倍。
+
+      这里略去了中子把一种氢变成另一种的可能。氢冷到最低的转动状态，中子又很慢时，仲氢变不过去，因为能量不够。
+  reference: |
+    （1）$c_0=\frac14(3b_3+b_1)$，$c_1=b_3-b_1$。
+
+    （2）仲：$\frac12(3b_3+b_1)$。正：$2c_0+\frac12c_1$（4 个）、$2c_0-c_1$（2 个），平方平均$4c_0^2+\frac12c_1^2$。
+
+    （3）$c_1=0$时相等。反过来要有逻辑：若$b_3=b_1$则两者相等，与实验不合，所以$b_3\ne b_1$。再说到$3b_3$和$b_1$大半抵消、异号，更好。倍数是$1+\frac{2(b_3-b_1)^2}{(3b_3+b_1)^2}$，取 30 时$\frac{b_1}{b_3}\approx-2.2$或$-4.4$，取 20 时约$-2.0$或$-4.9$。实际是$-4.37$。
+
+    （4）合。约 31.6 倍（$437.8/13.84$）。只说「都和自旋有关」要补上理由：假如无关，应当也有单态的氘核。反过来，由散射长度的符号断定单态没有束缚态，要用低能散射的结论，不要求。
+
+    史实：施温格、特勒，1937 年，《物理评论》52 卷 286 页。之前 1935 年维格纳由中子-质子截面已经猜到力和自旋有关。真实的截面还要计入质子被束缚在分子里、中子的能量，比值随能量变。
