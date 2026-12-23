@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 316" width="680" height="316" font-size="14" fill="currentColor">
+  <!-- 三幅的单位长都是 40。左：原点 (60,212)；中：原点 (290,212)；右：原点 (520,212)。
+       过 (1,2) 的直线：① y=x+1，② y=2x，③ x=1，④ y=2。中图 b=2−m，右图 c=1−2n -->
+  <text x="110" y="26" text-anchor="middle">平面上的四条直线</text>
+  <text x="338" y="26" text-anchor="middle">(m, b) 卡</text>
+  <text x="568" y="26" text-anchor="middle">(n, c) 卡</text>
+
+  <!-- 左 -->
+  <line x1="16" y1="212" x2="196" y2="212" stroke="currentColor" stroke-width="0.8" />
+  <line x1="60" y1="256" x2="60" y2="68" stroke="currentColor" stroke-width="0.8" />
+  <text x="200" y="217">x</text>
+  <text x="50" y="66">y</text>
+  <line x1="20" y1="212" x2="140" y2="92" stroke="currentColor" stroke-width="1.6" />
+  <line x1="40" y1="252" x2="120" y2="92" stroke="currentColor" stroke-width="1.6" />
+  <line x1="100" y1="252" x2="100" y2="92" stroke="var(--accent, #2563eb)" stroke-width="2.2" />
+  <line x1="20" y1="132" x2="180" y2="132" stroke="var(--accent, #2563eb)" stroke-width="2.2" />
+  <circle cx="100" cy="132" r="4" />
+  <text x="97" y="82" text-anchor="middle">③</text>
+  <text x="121" y="82" text-anchor="middle">②</text>
+  <text x="147" y="88" text-anchor="middle">①</text>
+  <text x="194" y="137" text-anchor="middle">④</text>
+
+  <!-- 中 -->
+  <rect x="242" y="76" width="44" height="180" fill="var(--accent, #2563eb)" fill-opacity="0.13" />
+  <rect x="294" y="76" width="112" height="180" fill="var(--accent, #2563eb)" fill-opacity="0.13" />
+  <line x1="242" y1="212" x2="410" y2="212" stroke="currentColor" stroke-width="0.8" />
+  <line x1="290" y1="256" x2="290" y2="68" stroke="currentColor" stroke-width="0.8" />
+  <text x="414" y="217">m</text>
+  <text x="280" y="66">b</text>
+  <line x1="250" y1="92" x2="402" y2="244" stroke="currentColor" stroke-width="1.1" />
+  <circle cx="330" cy="172" r="4.5" />
+  <circle cx="370" cy="212" r="4.5" />
+  <circle cx="290" cy="132" r="5" fill="var(--accent, #2563eb)" />
+  <text x="338" y="168">①</text>
+  <text x="378" y="206">②</text>
+  <text x="298" y="128">④</text>
+
+  <!-- 右 -->
+  <rect x="472" y="76" width="44" height="180" fill="var(--accent, #2563eb)" fill-opacity="0.13" />
+  <rect x="524" y="76" width="112" height="180" fill="var(--accent, #2563eb)" fill-opacity="0.13" />
+  <line x1="472" y1="212" x2="640" y2="212" stroke="currentColor" stroke-width="0.8" />
+  <line x1="520" y1="256" x2="520" y2="68" stroke="currentColor" stroke-width="0.8" />
+  <text x="644" y="217">n</text>
+  <text x="510" y="66">c</text>
+  <line x1="480" y1="92" x2="562" y2="256" stroke="currentColor" stroke-width="1.1" />
+  <circle cx="560" cy="252" r="4.5" />
+  <circle cx="540" cy="212" r="4.5" />
+  <circle cx="520" cy="172" r="5" fill="var(--accent, #2563eb)" />
+  <text x="568" y="250">①</text>
+  <text x="548" y="206">②</text>
+  <text x="528" y="168">③</text>
+
+  <text x="110" y="284" text-anchor="middle">都过点 (1, 2)</text>
+  <text x="338" y="284" text-anchor="middle">竖直的 ③ 不在这张卡里</text>
+  <text x="568" y="284" text-anchor="middle">水平的 ④ 不在这张卡里</text>
+  <text x="340" y="308" text-anchor="middle">涂色的是两张卡都管得到的直线，中间的竖轴除外</text>
+</svg>

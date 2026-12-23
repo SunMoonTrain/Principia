@@ -17,6 +17,9 @@
 - **篇幅**：120 分钟以内写足就留着，由写代码的会话判断；超过 120 分钟才去问用户拆不拆。不为压篇幅省略，也不注水。
 - 第 9.1 节是已经改在正文里的错，别再照旧写。
 - 写下来以后查出的稿子的毛病、前面各节留下的提醒，接着记在这里（全文在各节审查报告「给后面的节的提醒」）：
+  - 情境归属另补给 `manifolds`：星盘、扫地机器人、色觉（写稿时换进去的）。
+  - `manifolds`（2026-12-23）：第 3.1 节说两条相交直线「严格的证明要用连通性」，不用，零点定理就够，正文证全了；第 8 题只要求同胚时要靠区域不变性，正文收窄成光滑又可逆的坐标卡。统一叫「球极投影」。「坐标式」进表（锚点 `def-smooth-map`）。微分同胚的流形维数相同那一节没说，`tangent-spaces` 由切映射可逆来证；整块可逆引 `#thm-smooth-injective-inverse`（单射、雅可比行列式处处不为 0），只管一点附近引 `#thm-smooth-inverse`；高维等值面引 `#thm-regular-preimage`。那里没有给流形的「边」下定义，$n$是正整数，`stokes-on-manifolds` 要从头讲。
+  - `gauss-bonnet`（2026-12-23）：第 3.2 节第 8 条「处处的$K$都变」说满了。局部公式的条件：每段连同两端二阶导数连续、速度不为 0、接头不是尖点；一张参数化放不下引 `#thm-gauss-bonnet-patches`（「带边界的公式」专指它）。箭转过的角只定到$2\pi$的整数倍。转角定理、好的三角剖分、$F=0$的参数化存在，那里都没有证。整体形式只管$\R^3$里紧致、连通的正则曲面。
 
 文中约定：
 
@@ -496,7 +499,7 @@
   5. `def-form-integral` 定向流形上紧支集 $n$ 形式的积分 $\int_M\omega=\sum_a\int\rho_a\omega$；`thm-form-integral` 和图册、单位分解的取法都无关（全证，三行）。实际计算不用单位分解：挖掉「薄」的集合（几条曲线、几个点，体积为零），用一张大卡算，写成一条说明并给理由。
   6. `thm-volume-form` 处处不为零的 $n$ 形式存在当且仅当可定向（用单位分解拼）；定向流形上有黎曼度量时，在合乎定向的坐标卡里取 $\mathrm{vol}=\sqrt{\lvert g\rvert}\,\dd x^1\wedge\dots\wedge\dd x^n$（换到反向的卡要添负号），叫体积形式。函数的积分 $\int_Mf\sqrt{\lvert g\rvert}\,\dd x$ 取绝对值，不用定向：莫比乌斯带照样有面积，只是没有「总通量」。
   7. `thm-low-dim-forms` 低维对照：1 形式沿曲线的积分（拉回到参数区间）就是曲线积分（`line-integrals#def-line-integral`），2 形式在曲面上的积分就是通量（`surface-integrals#def-flux`）。$k$ 形式只能在 $k$ 维的东西上积分。
-- **例题**：例 1 全球降水：用一张极射投影卡（挖去一个点）算 $\int_{S^2}\mathrm{vol}=4\pi a^2$，$\sqrt{\lvert g\rvert}=\frac{4a^4}{(a^2+u^2+v^2)^2}$（投影到赤道面），再按平均每年约 $1$ 米的降水算出约 $5\times10^5\,\mathrm{km}^3$；和用经纬度算的一致。例 2 全体直线的集合（`manifolds` 例 2）不能定向：两张卡重叠处 $\frac{\partial(n,c)}{\partial(m,b)}=\frac1{m^3}$，$m>0$ 和 $m<0$ 两片上一正一负，换哪一张卡的方向都治不好。可它有一个不随平移、转动变的「面积」$\lvert\dd\rho\,\dd\theta\rvert$，只是没有正负。
+- **例题**：例 1 全球降水：用一张球极投影卡（挖去一个点）算 $\int_{S^2}\mathrm{vol}=4\pi a^2$，$\sqrt{\lvert g\rvert}=\frac{4a^4}{(a^2+u^2+v^2)^2}$（投影到赤道面），再按平均每年约 $1$ 米的降水算出约 $5\times10^5\,\mathrm{km}^3$；和用经纬度算的一致。例 2 全体直线的集合（`manifolds` 例 2）不能定向：两张卡重叠处 $\frac{\partial(n,c)}{\partial(m,b)}=\frac1{m^3}$，$m>0$ 和 $m<0$ 两片上一正一负，换哪一张卡的方向都治不好。可它有一个不随平移、转动变的「面积」$\lvert\dd\rho\,\dd\theta\rvert$，只是没有正负。
 - **图**：SVG：两页有重叠的地图，各涂上单位分解的权重，重叠处两个权重相加是 1。
 - **术语**：进表 `manifold-orientation` 定向 orientation、`orientable-manifold` 可定向 orientable（拓扑已有 `math.topology.orientable`，两个领域各自定义各标自己的）、`partition-of-unity` 单位分解 partition of unity、`volume-form` 体积形式 volume form。只加锚点：支集、鼓包函数。
 - **题目草案**：

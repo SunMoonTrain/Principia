@@ -311,3 +311,84 @@ glossary:
       正则曲面上以弧长为参数的曲线，由$\frac{D\vb T}{\dd s}=\kappa_g\,\vb n\times\vb T$定出的数$\kappa_g$，$\vb T$、$\vb n$是单位切向量和单位法向量；相对$\vb n$左拐为正，测地线处处为$0$。
     definedIn: math.differential-geometry.geodesics
     anchor: def-geodesic-curvature
+  - id: math.differential-geometry.chart
+    zh: |
+      坐标卡
+    en: |
+      coordinate chart
+    brief: |
+      拓扑空间$M$的开集$U$，配上$U$到$\R^n$某个开集的同胚$\varphi$，把$U$里每点记成$n$个数$x^1,\dots,x^n$；如去掉北极的球面配上球极投影。
+    definedIn: math.differential-geometry.manifolds
+    anchor: def-chart
+  - id: math.differential-geometry.atlas
+    zh: |
+      图册
+    en: |
+      atlas
+    brief: |
+      拓扑空间的一族$n$维坐标卡：合起来盖住整个空间，任意两张在重叠处的换算和它的逆都有各阶连续的偏导数。
+    definedIn: math.differential-geometry.manifolds
+    anchor: def-atlas
+  - id: math.differential-geometry.second-countable
+    zh: |
+      第二可数
+    en: |
+      second countable
+    brief: |
+      拓扑空间能取出一列开集$B_1,B_2,\dots$组成拓扑基，即每个开集都是其中一些的并；$\R^n$和它的子空间都是。
+    definedIn: math.differential-geometry.manifolds
+    anchor: def-second-countable
+  - id: math.differential-geometry.smooth-manifold
+    zh: |
+      光滑流形
+    en: |
+      smooth manifold
+    brief: |
+      豪斯多夫、第二可数的拓扑空间，配上一个$n$维图册（盖住全体、换算光滑的一族坐标卡），$n$是维数；如球面、平面上的全体直线。
+    definedIn: math.differential-geometry.manifolds
+    anchor: def-smooth-manifold
+  - id: math.differential-geometry.smooth-map
+    zh: |
+      光滑映射
+    en: |
+      smooth map
+    brief: |
+      光滑流形之间的连续映射，在每一点附近用两边的坐标卡写成坐标到坐标的函数后，各阶偏导数都存在并且连续；和选哪张卡无关。
+    definedIn: math.differential-geometry.manifolds
+    anchor: def-smooth-map
+  - id: math.differential-geometry.diffeomorphism
+    zh: |
+      微分同胚
+    en: |
+      diffeomorphism
+    brief: |
+      光滑流形之间的双射，它和逆映射都光滑；$x\mapsto x^3$是$\R$到自己的光滑双射，逆映射在$0$处不可导，所以不是。
+    definedIn: math.differential-geometry.manifolds
+    anchor: def-diffeomorphism
+  - id: math.differential-geometry.coordinate-representation
+    zh: |
+      坐标式
+    en: |
+      coordinate representation
+    brief: |
+      流形之间的映射$F$用两张坐标卡$\varphi$、$\psi$写成的函数$\psi\circ F\circ\varphi^{-1}$：由一点的坐标算出像的坐标。
+    definedIn: math.differential-geometry.manifolds
+    anchor: def-smooth-map
+  - id: math.differential-geometry.total-curvature
+    zh: |
+      总曲率
+    en: |
+      total curvature
+    brief: |
+      紧致的正则曲面上，高斯曲率$K$对面积的积分$\iint_SK\,\dd a$；曲面上带边界的一块也这样叫。$K$有正有负时会互相抵消。
+    definedIn: math.differential-geometry.gauss-bonnet
+    anchor: def-total-curvature
+  - id: math.differential-geometry.gauss-bonnet-theorem
+    zh: |
+      高斯-博内定理
+    en: |
+      Gauss–Bonnet theorem
+    brief: |
+      $\R^3$里非空、紧致、连通的正则曲面$S$，高斯曲率对面积的积分等于$2\pi\chi(S)$，$\chi(S)$是它的欧拉示性数。
+    definedIn: math.differential-geometry.gauss-bonnet
+    anchor: thm-gauss-bonnet
