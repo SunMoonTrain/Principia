@@ -1,36 +1,56 @@
 - id: p1
   tier: easy
   statement: |
-    求$\int_0^{\pi/2}\sin^3x\cos^2x\,\dd x$。
+    求$\int_0^{\pi/2}\sin^3x\cos^2x\,\dd x$。（可以填分数，也可以保留三位小数）
   answer:
     type: number
     value: 2/15
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      $\sin x$的次数是奇数，分出一个$\sin x$，令$u=\cos x$。
+      哪一个的次数是奇数？从它那里分出一个因子。
     - |
-      $\sin^3x\cos^2x=\bigl(1-\cos^2x\bigr)\cos^2x\sin x$，$\dd u=-\sin x\,\dd x$。
+      分出一个$\sin x$，令${u=\cos x}$，则${\dd u=-\sin x\,\dd x}$。剩下的$\sin^2x$写成$1-u^2$。
     - |
-      $x$从$0$到$\frac\pi2$时，$u$从$1$到$0$，原式等于$\int_0^1\bigl(u^2-u^4\bigr)\dd u$。
+      $x$从 0 走到$\frac\pi2$时，$u$从 1 走到 0。负号正好把上下限对调过来：
+
+      $$
+      \int_0^1\bigl(1-u^2\bigr)u^2\,\dd u=\frac13-\frac15=\frac2{15}\approx0.133.
+      $$
   solution: |
-    令$u=\cos x$，原式等于$\int_0^1\bigl(u^2-u^4\bigr)\dd u=\frac13-\frac15=\frac2{15}$。
+    $\sin x$的次数是奇数，从它那里分出一个因子。令${u=\cos x}$，则${\dd u=-\sin x\,\dd x}$。$x$从 0 走到$\frac\pi2$时，$u$从 1 走到 0。所以
+
+    $$
+    \begin{aligned}
+    \int_0^{\pi/2}\sin^3x\cos^2x\,\dd x&=-\int_1^0\bigl(1-u^2\bigr)u^2\,\dd u\\
+    &=\int_0^1\bigl(u^2-u^4\bigr)\dd u=\frac13-\frac15=\frac2{15}\approx0.133.
+    \end{aligned}
+    $$
 
 - id: p2
   tier: easy
   statement: |
-    求$\int_0^{\pi/3}\cos^2x\,\dd x$。
+    求$\int_0^{\pi/3}\cos^2x\,\dd x$。（可以填精确的式子，也可以保留三位小数）
   answer:
     type: number
     value: pi/6 + sqrt(3)/8
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      偶次幂，先降幂。
+      这是偶次幂，先降幂。
     - |
-      $\cos^2x=\frac{1+\cos2x}2$。
+      ${\cos^2x=\frac{1+\cos2x}2}$，它的一个原函数（antiderivative）是$\frac x2+\frac{\sin2x}4$。
     - |
-      一个原函数（antiderivative）是$\frac x2+\frac{\sin2x}4$。
+      原函数在$0$处是$0$。在$\frac\pi3$处，${\sin\frac{2\pi}3=\frac{\sqrt3}2}$，所以积分是${\frac\pi6+\frac{\sqrt3}8\approx0.740}$。
   solution: |
-    $\int_0^{\pi/3}\frac{1+\cos2x}2\,\dd x=\Bigl(\frac x2+\frac{\sin2x}4\Bigr)\Big|_0^{\pi/3}=\frac\pi6+\frac{\sqrt3}8\approx0.740$。
+    先降幂，再积：
+
+    $$
+    \begin{aligned}
+    \int_0^{\pi/3}\cos^2x\,\dd x&=\int_0^{\pi/3}\frac{1+\cos2x}2\,\dd x=\Bigl(\frac x2+\frac{\sin2x}4\Bigr)\Big|_0^{\pi/3}\\
+    &=\frac\pi6+\frac{\sqrt3}8\approx0.740.
+    \end{aligned}
+    $$
 
 - id: p3
   tier: medium
@@ -41,54 +61,125 @@
     value: 1/2
   hints:
     - |
-      用积化和差把乘积写成和。
+      两个角度不同，把乘积写成和。
     - |
-      $\sin3x\cos x=\frac{\sin4x+\sin2x}2$。
+      由积化和差，${\sin3x\cos x=\frac{\sin4x+\sin2x}2}$。
     - |
-      一个原函数是$-\frac{\cos4x}8-\frac{\cos2x}4$。
+      一个原函数是$-\frac{\cos4x}8-\frac{\cos2x}4$。它在上端$\frac\pi2$处是${-\frac18+\frac14=\frac18}$，在下端是$-\frac38$。相减，积分是$\frac12$。
   solution: |
-    原函数$-\frac{\cos4x}8-\frac{\cos2x}4$在$\frac\pi2$处是$-\frac18+\frac14=\frac18$，在$0$处是$-\frac38$，所以积分是$\frac18+\frac38=\frac12$。
+    由积化和差，${\sin3x\cos x=\frac{\sin4x+\sin2x}2}$，所以
+
+    $$
+    \int_0^{\pi/2}\sin3x\cos x\,\dd x=\Bigl(-\frac{\cos4x}8-\frac{\cos2x}4\Bigr)\Big|_0^{\pi/2}.
+    $$
+
+    括号里的式子在上端是${-\frac18+\frac14=\frac18}$，在下端是${-\frac18-\frac14=-\frac38}$。积分是${\frac18+\frac38=\frac12}$。
 
 - id: p4
   tier: medium
   statement: |
-    求$\int_0^{\pi/2}\frac{\dd x}{2+\sin x}$。
+    求$\int_0^{\pi/2}\frac{\dd x}{2+\sin x}$。（可以填精确的式子，也可以保留三位小数）
   answer:
     type: number
     value: pi/(3*sqrt(3))
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      用万能代换（universal substitution）$t=\tan\frac x2$；$x$从$0$到$\frac\pi2$时，$t$从$0$到$1$。
+      用万能代换（universal substitution）${t=\tan\frac x2}$，上下限也要换。
     - |
-      $2+\sin x=\frac{2(t^2+t+1)}{1+t^2}$，被积函数（integrand）化成$\frac1{t^2+t+1}$。
+      $x$从 0 走到$\frac\pi2$时，$t$从 0 走到 1。分母成为${2+\sin x=\frac{2(t^2+t+1)}{1+t^2}}$，原式化成$\int_0^1\frac{\dd t}{t^2+t+1}$。再配方。
     - |
-      配方：$t^2+t+1=\bigl(t+\frac12\bigr)^2+\frac34$。
+      配方得${t^2+t+1=\bigl(t+\frac12\bigr)^2+\frac34}$，一个原函数是$\frac2{\sqrt3}\arctan\frac{2t+1}{\sqrt3}$。
+
+      ${t=1}$时，$\arctan\sqrt3=\frac\pi3$。${t=0}$时，$\arctan\frac1{\sqrt3}=\frac\pi6$。所以积分是
+
+      $$
+      \frac2{\sqrt3}\Bigl(\frac\pi3-\frac\pi6\Bigr)=\frac\pi{3\sqrt3}\approx0.605.
+      $$
   solution: |
-    原式等于$\int_0^1\frac{\dd t}{t^2+t+1}=\frac2{\sqrt3}\arctan\frac{2t+1}{\sqrt3}\Big|_0^1=\frac2{\sqrt3}\Bigl(\frac\pi3-\frac\pi6\Bigr)$，即$\frac\pi{3\sqrt3}\approx0.605$。
+    令${t=\tan\frac x2}$。$x$从 0 走到$\frac\pi2$，中间没有跨过$\pi$。$t$从 0 走到 1。分母是
+
+    $$
+    2+\frac{2t}{1+t^2}=\frac{2(t^2+t+1)}{1+t^2}.
+    $$
+
+    乘上${\dd x=\frac{2\,\dd t}{1+t^2}}$，再配方${t^2+t+1=\bigl(t+\frac12\bigr)^2+\frac34}$：
+
+    $$
+    \begin{aligned}
+    \int_0^{\pi/2}\frac{\dd x}{2+\sin x}&=\int_0^1\frac{\dd t}{t^2+t+1}=\frac2{\sqrt3}\arctan\frac{2t+1}{\sqrt3}\Big|_0^1\\
+    &=\frac2{\sqrt3}\Bigl(\frac\pi3-\frac\pi6\Bigr)=\frac\pi{3\sqrt3}\approx0.605.
+    \end{aligned}
+    $$
+
+    估一估大小：被积函数从$\frac12$降到$\frac13$，区间长约 1.571。所以积分在 0.523 和 0.786 之间，对得上。
 
 - id: p5
   tier: hard
   statement: |
-    （1）验证：$n\ge2$时，$\bigl(\sin^{n-1}x\cos x\bigr)'=(n-1)\sin^{n-2}x-n\sin^nx$。
+    （1）验证：${n\ge2}$时，
 
-    （2）记$I_n=\int_0^{\pi/2}\sin^nx\,\dd x$，证明$n\ge2$时$I_n=\frac{n-1}nI_{n-2}$。
+    $$
+    \bigl(\sin^{n-1}x\cos x\bigr)'=(n-1)\sin^{n-2}x-n\sin^nx.
+    $$
+
+    （2）记${I_n=\int_0^{\pi/2}\sin^nx\,\dd x}$，证明${n\ge2}$时${I_n=\frac{n-1}nI_{n-2}}$。
 
     （3）求$I_4$和$I_5$。
   hints:
     - |
-      （1）用乘积法则（product rule），再把$\cos^2x$换成$1-\sin^2x$。
-    - |
-      （2）把（1）的两边从$0$积到$\frac\pi2$；$\sin^{n-1}x\cos x$在两端都是$0$。（3）$I_0=\frac\pi2$，$I_1=1$。
-    - |
-      （1）$\bigl(\sin^{n-1}x\cos x\bigr)'=(n-1)\sin^{n-2}x\cos^2x-\sin^nx$，把$\cos^2x$换成$1-\sin^2x$，整理即得。
+      （1）用乘积法则（product rule），右边没有$\cos x$，要把它消掉。
 
-      （2）左边积分是$\sin^{n-1}x\cos x\Big|_0^{\pi/2}=0$，所以$0=(n-1)I_{n-2}-nI_n$。
+      （2）第（1）问的两边都能积分。
 
-      （3）$I_2=\frac12\cdot\frac\pi2=\frac\pi4$，$I_4=\frac34I_2=\frac{3\pi}{16}$；$I_3=\frac23I_1=\frac23$，$I_5=\frac45I_3=\frac8{15}$。
+      （3）每次降两次，一直降到能直接算的。
+    - |
+      （1）把$\cos^2x$换成$1-\sin^2x$。
+
+      （2）从$0$积到$\frac\pi2$，看看$\sin^{n-1}x\cos x$在两端是多少。
+
+      （3）先算出$I_0$和$I_1$。
+    - |
+      （1）由乘积法则和链式法则（chain rule），
+
+      $$
+      \bigl(\sin^{n-1}x\cos x\bigr)'=(n-1)\sin^{n-2}x\cos^2x-\sin^nx.
+      $$
+
+      把$\cos^2x$换成$1-\sin^2x$，右边成为
+
+      $$
+      (n-1)\sin^{n-2}x-(n-1)\sin^nx-\sin^nx.
+      $$
+
+      后两项合并，得$-n\sin^nx$，就是要验证的式子。
+
+      （2）把第（1）问的两边从$0$积到$\frac\pi2$。左边积出来是
+
+      $$
+      \sin^{n-1}x\cos x\Big|_0^{\pi/2}.
+      $$
+
+      上端${\cos\frac\pi2=0}$。下端${\sin0=0}$，而${n-1\ge1}$，所以也是$0$。于是
+
+      $$
+      0=(n-1)I_{n-2}-nI_n,\qquad I_n=\frac{n-1}nI_{n-2}.
+      $$
+
+      （3）${I_0=\int_0^{\pi/2}\dd x=\frac\pi2}$，${I_1=\int_0^{\pi/2}\sin x\,\dd x=1}$。偶数的从$I_0$推起，奇数的从$I_1$推起：
+
+      $$
+      \begin{aligned}
+      I_2&=\frac12I_0=\frac\pi4,& I_4&=\frac34I_2=\frac{3\pi}{16},\\
+      I_3&=\frac23I_1=\frac23,& I_5&=\frac45I_3=\frac8{15}.
+      \end{aligned}
+      $$
+
+      开头问的那件事在这里看得更清楚。每一步只乘一个分数，所以$n$是偶数时，$I_n$是$\pi$的有理数倍。$n$是奇数时，$I_n$是有理数。
   reference: |
     （1）乘积法则，$\cos^2x=1-\sin^2x$。
 
-    （2）积分后端点项为$0$。
+    （2）从$0$积到$\frac\pi2$，$\sin^{n-1}x\cos x$在两端都是$0$（下端要用$n\ge2$）。
 
     （3）$I_4=\frac{3\pi}{16}$，$I_5=\frac8{15}$。
 
@@ -97,73 +188,207 @@
   statement: |
     （1）用万能代换求$\frac1{2+\cos x}$在$(-\pi,\pi)$上的一个原函数$F(x)$。
 
-    （2）$x\to\pi^-$时$F(x)$趋于多少？在$(\pi,3\pi)$上，$F(x-2\pi)$也是$\frac1{2+\cos x}$的原函数。怎样把两段接成$[0,2\pi]$上一个连续的原函数？
+    （2）$x\to\pi^-$时，$F(x)$趋于多少？在$(\pi,3\pi)$上，$F(x-2\pi)$也是$\frac1{2+\cos x}$的原函数。怎样把两段接成$[0,2\pi]$上一个连续的原函数？
 
-    （3）求$\int_0^{2\pi}\frac{\dd x}{2+\cos x}$，并说明直接把上下限换成$t=0$、$t=0$为什么错。
+    （3）求$\int_0^{2\pi}\frac{\dd x}{2+\cos x}$。有人直接换上下限，两端都是${t=0}$，于是得到$0$。为什么错？
   hints:
     - |
-      （1）$2+\cos x=\frac{3+t^2}{1+t^2}$，被积函数化成$\frac2{3+t^2}$。
-    - |
-      （1）$F(x)=\frac2{\sqrt3}\arctan\Bigl(\frac1{\sqrt3}\tan\frac x2\Bigr)$。（2）$x\to\pi^-$时$\tan\frac x2\to+\infty$；$x\to\pi^+$时$F(x-2\pi)$里的$\tan\frac{x-2\pi}2\to-\infty$。
-    - |
-      （2）$x\to\pi^-$时$F(x)\to\frac2{\sqrt3}\cdot\frac\pi2=\frac\pi{\sqrt3}$；$x\to\pi^+$时$F(x-2\pi)\to-\frac\pi{\sqrt3}$。令$G=F$（$0\le x<\pi$），$G(\pi)=\frac\pi{\sqrt3}$，$G(x)=F(x-2\pi)+\frac{2\pi}{\sqrt3}$（$\pi<x\le2\pi$），$G$在$\pi$处连续，两侧的导数都趋于$\frac1{2+\cos\pi}=1$，是$[0,2\pi]$上的原函数。
+      （1）先把$2+\cos x$写成$t$的式子。
 
-      （3）$\int_0^{2\pi}\frac{\dd x}{2+\cos x}=G(2\pi)-G(0)=\frac{2\pi}{\sqrt3}\approx3.628$。$t=\tan\frac x2$在$x=\pi$处从$+\infty$跳到$-\infty$，$F$在那里跳下$\frac{2\pi}{\sqrt3}$；直接换限得到$F(2\pi)-F(0)=0$，正好漏掉了这一跳。
+      （2）看$\tan\frac x2$在$\pi$的两侧各趋于什么。两段的端点对不上，可以给其中一段加一个常数。
+
+      （3）用第（2）问接好的原函数。再想想$x$从 0 走到$2\pi$时，$t$实际上怎么走。
+    - |
+      （1）${2+\cos x=\frac{3+t^2}{1+t^2}}$，被积函数连同$\dd x$化成$\frac{2\,\dd t}{3+t^2}$。
+
+      （2）${x\to\pi^-}$时，$\tan\frac x2\to+\infty$。${x\to\pi^+}$时，$\tan\frac{x-2\pi}2\to-\infty$。所以右边那一段低了一截。
+
+      （3）${2+\cos x\ge1}$，被积函数处处为正，积分不可能是$0$。
+    - |
+      （1）令${t=\tan\frac x2}$，
+
+      $$
+      2+\cos x=2+\frac{1-t^2}{1+t^2}=\frac{3+t^2}{1+t^2}.
+      $$
+
+      乘上${\dd x=\frac{2\,\dd t}{1+t^2}}$，得
+
+      $$
+      \int\frac{\dd x}{2+\cos x}=\int\frac{2\,\dd t}{3+t^2}=\frac2{\sqrt3}\arctan\frac t{\sqrt3}+C.
+      $$
+
+      取${C=0}$，${F(x)=\frac2{\sqrt3}\arctan\Bigl(\frac1{\sqrt3}\tan\frac x2\Bigr)}$。
+
+      （2）${x\to\pi^-}$时，$\tan\frac x2\to+\infty$，反正切（arctangent）趋于$\frac\pi2$。所以$F(x)\to\frac\pi{\sqrt3}$。${x\to\pi^+}$时，$\tan\frac{x-2\pi}2\to-\infty$，所以$F(x-2\pi)\to-\frac\pi{\sqrt3}$。
+
+      右边一段低了$\frac{2\pi}{\sqrt3}$，把它抬高这么多，就接上了。定义
+
+      $$
+      G(x)=
+      \begin{cases}
+      F(x),&0\le x<\pi,\\
+      \frac\pi{\sqrt3},&x=\pi,\\
+      F(x-2\pi)+\frac{2\pi}{\sqrt3},&\pi<x\le2\pi.
+      \end{cases}
+      $$
+
+      $G$在$[0,2\pi]$上连续。${x\ne\pi}$时${G'(x)=\frac1{2+\cos x}}$，还要看${x=\pi}$这一点。由微分中值定理（mean value theorem），
+
+      $$
+      \frac{G(x)-G(\pi)}{x-\pi}=G'(\xi)=\frac1{2+\cos\xi},
+      $$
+
+      $\xi$在$x$和$\pi$之间。${x\to\pi}$时，$\xi\to\pi$，右边趋于${\frac1{2+\cos\pi}=1}$。所以$G'(\pi)$存在，正好等于被积函数在$\pi$处的值。$G$是$[0,2\pi]$上的原函数。
+
+      （3）由牛顿-莱布尼茨公式（Newton-Leibniz formula），
+
+      $$
+      \int_0^{2\pi}\frac{\dd x}{2+\cos x}=G(2\pi)-G(0)=\frac{2\pi}{\sqrt3}-0\approx3.628.
+      $$
+
+      $x$从 0 走到$2\pi$时，$t$并没有停在 0。它先从 0 走到$+\infty$，在${x=\pi}$处没有定义，又从$-\infty$回到 0，走遍了整条数轴。
+
+      直接换限，等于拿$F$这个式子在两端相减。可它在${x=\pi}$处跳下$\frac{2\pi}{\sqrt3}$，不是$[0,2\pi]$上的原函数。漏掉的正是这一跳。
   reference: |
     （1）$F(x)=\frac2{\sqrt3}\arctan\Bigl(\frac1{\sqrt3}\tan\frac x2\Bigr)$。
 
-    （2）$\frac\pi{\sqrt3}$；$\pi$右边那一段加上$\frac{2\pi}{\sqrt3}$。
+    （2）$\frac\pi{\sqrt3}$。$\pi$右边那一段加上$\frac{2\pi}{\sqrt3}$，$\pi$处补上$\frac\pi{\sqrt3}$。在$\pi$处可导要说明，用微分中值定理。
 
-    （3）$\frac{2\pi}{\sqrt3}$；$t$在$x=\pi$处跳过了整条数轴。
+    （3）$\frac{2\pi}{\sqrt3}\approx3.628$。$t$在$x=\pi$处从$+\infty$跳到$-\infty$，换元的条件不满足。
 
 - id: p7
   tier: thinking
   statement: |
-    （1）$m$、$n$是不同的正整数，证明$\int_{-\pi}^\pi\sin mx\sin nx\,\dd x=0$。$m=n$时这个积分是多少？
+    （1）$m$、$n$是不同的正整数，证明${\int_{-\pi}^\pi\sin mx\sin nx\,\dd x=0}$。${m=n}$时这个积分是多少？
 
     （2）对任何正整数$m$、$n$，$\int_{-\pi}^\pi\sin mx\cos nx\,\dd x$是多少？为什么不用积化和差也知道？
 
-    （3）设$f(x)=b_1\sin x+b_2\sin2x+b_3\sin3x$，怎样用一个积分求出$b_2$？
+    （3）设${f(x)=b_1\sin x+b_2\sin2x+b_3\sin3x}$，怎样用一个积分求出$b_2$？
   hints:
     - |
-      （1）积化和差，再用：$k$是不为$0$的整数时$\int_{-\pi}^\pi\cos kx\,\dd x=0$。
-    - |
-      （2）$\sin mx\cos nx$是奇函数（odd function）。（3）两边乘以$\sin2x$，在$[-\pi,\pi]$上积分。
-    - |
-      （1）$\sin mx\sin nx=\frac{\cos(m-n)x-\cos(m+n)x}2$，$m-n$、$m+n$都不为$0$，积分是$0$。${m=n}$时被积函数是$\sin^2mx=\frac{1-\cos2mx}2$，积分是$\pi$。
+      （1）把乘积写成和，再一项一项地积。
 
-      （2）是$0$：被积函数是奇函数，区间关于$0$对称。
+      （2）看被积函数是奇函数（odd function）还是偶函数（even function）。
 
-      （3）由（1），$\int_{-\pi}^\pi f(x)\sin2x\,\dd x=b_2\pi$，别的项都积成$0$，所以$b_2=\frac1\pi\int_{-\pi}^\pi f(x)\sin2x\,\dd x$。
+      （3）用第（1）问，想办法让另外两项积成$0$。
+    - |
+      （1）$k$是不为$0$的整数时，${\int_{-\pi}^\pi\cos kx\,\dd x=0}$。${m=n}$时，有一项不是余弦，是常数。
+
+      （2）把$x$换成$-x$，正弦变号，余弦不变。
+
+      （3）两边乘以$\sin2x$。
+    - |
+      （1）$k$是不为$0$的整数时，
+
+      $$
+      \int_{-\pi}^\pi\cos kx\,\dd x=\frac{\sin kx}k\Big|_{-\pi}^\pi=0.
+      $$
+
+      由积化和差，
+
+      $$
+      \sin mx\sin nx=\frac{\cos(m-n)x-\cos(m+n)x}2.
+      $$
+
+      两个正整数不同，所以$m-n$、$m+n$都是不为$0$的整数。两项都积成 0。
+
+      ${m=n}$时，${\cos(m-n)x=1}$，不再积成$0$。这时
+
+      $$
+      \int_{-\pi}^\pi\sin^2mx\,\dd x=\int_{-\pi}^\pi\frac{1-\cos2mx}2\,\dd x=\pi.
+      $$
+
+      （2）是$0$。$\sin mx$是奇函数，$\cos nx$是偶函数，乘积是奇函数。积分区间关于$0$对称，左右两半正负相消。$m$、$n$相同或不同都一样。
+
+      （3）两边乘以$\sin2x$，在$[-\pi,\pi]$上积分：
+
+      $$
+      \begin{aligned}
+      \int_{-\pi}^\pi f(x)\sin2x\,\dd x&=b_1\int_{-\pi}^\pi\sin x\sin2x\,\dd x+b_2\int_{-\pi}^\pi\sin^22x\,\dd x\\
+      &\quad+b_3\int_{-\pi}^\pi\sin3x\sin2x\,\dd x.
+      \end{aligned}
+      $$
+
+      由第（1）问，第一项和第三项是$0$，中间一项是$b_2\pi$。所以
+
+      $$
+      b_2=\frac1\pi\int_{-\pi}^\pi f(x)\sin2x\,\dd x.
+      $$
+
+      乘以$\sin2x$再积分，像一个筛子，只留下角度和它相同的那一项。一段声音里某个频率占多少，就可以这样算出来，见[傅里叶级数](lesson:math.analysis.fourier-series)。
   reference: |
-    （1）$0$；$m=n$时是$\pi$。
+    （1）$0$。要说明$m-n$、$m+n$都不为$0$。$m=n$时是$\pi$。
 
-    （2）$0$，奇函数。
+    （2）$0$，奇函数在对称区间上的积分。
 
     （3）$b_2=\frac1\pi\int_{-\pi}^\pi f(x)\sin2x\,\dd x$。这正是傅里叶系数（Fourier coefficient）的算法，见[傅里叶级数](lesson:math.analysis.fourier-series)。
 
 - id: p8
   tier: thinking
   statement: |
-    （1）分别令$u=\sin x$、令$u=\cos x$、用$\sin x\cos x=\frac12\sin2x$，求$\int\sin x\cos x\,\dd x$。三个结果一样吗？
+    （1）用三种办法求$\int\sin x\cos x\,\dd x$。三个结果一样吗？
+
+    - 令${u=\sin x}$。
+    - 令${u=\cos x}$。
+    - 用${\sin x\cos x=\frac12\sin2x}$。
 
     （2）它们为什么都对？
 
     （3）用万能代换求$\int\frac{\dd x}{\sin x}$（$0<x<\pi$），再说明结果和$\frac12\ln\frac{1-\cos x}{1+\cos x}$是同一个函数。
   hints:
     - |
-      （1）三个结果是$\frac{\sin^2x}2$、$-\frac{\cos^2x}2$、$-\frac{\cos2x}4$，各加$C$。
-    - |
-      （2）两两相减看看。（3）$\frac1{\sin x}$化成$\frac1t$；再用$\tan^2\frac x2=\frac{1-\cos x}{1+\cos x}$。
-    - |
-      （1）三个式子看上去不同。
+      （1）三种办法各做一遍，把结果写在一起比。
 
-      （2）$\frac{\sin^2x}2-\Bigl(-\frac{\cos^2x}2\Bigr)=\frac12$，$\frac{\sin^2x}2-\Bigl(-\frac{\cos2x}4\Bigr)=\frac14$，都是常数。同一个函数的原函数只差常数，三个都对，差别被$C$吸收了。
+      （2）同一个函数的两个原函数之间，差的是什么？
 
-      （3）$\sin x=\frac{2t}{1+t^2}$，$\dd x=\frac{2\,\dd t}{1+t^2}$，原式等于$\int\frac{\dd t}t=\ln\tan\frac x2+C$（$0<x<\pi$时$t>0$）。由$\tan^2\frac x2=\frac{\sin^2\frac x2}{\cos^2\frac x2}=\frac{1-\cos x}{1+\cos x}$，$\ln\tan\frac x2=\frac12\ln\frac{1-\cos x}{1+\cos x}$。
+      （3）先换成$t$的式子。要比较两个结果，就把$\tan\frac x2$用$\cos x$写出来。
+    - |
+      （1）三种办法化成的积分分别是$\int u\,\dd u$、$-\int u\,\dd u$、$\frac12\int\sin2x\,\dd x$。
+
+      （2）把结果两两相减。
+
+      （3）$\frac{\dd x}{\sin x}$化成$\frac{\dd t}t$。由降幂公式，${\sin^2\frac x2=\frac{1-\cos x}2}$，${\cos^2\frac x2=\frac{1+\cos x}2}$。
+    - |
+      （1）三个结果分别是
+
+      $$
+      \frac{\sin^2x}2+C,\qquad-\frac{\cos^2x}2+C,\qquad-\frac{\cos2x}4+C.
+      $$
+
+      样子不同，去掉$C$以后，是三个不同的函数。
+
+      （2）用第一个减另外两个。由${\sin^2x+\cos^2x=1}$，
+
+      $$
+      \frac{\sin^2x}2-\Bigl(-\frac{\cos^2x}2\Bigr)=\frac12.
+      $$
+
+      由${\cos2x=1-2\sin^2x}$，
+
+      $$
+      \frac{\sin^2x}2-\Bigl(-\frac{\cos2x}4\Bigr)=\frac{2\sin^2x+1-2\sin^2x}4=\frac14.
+      $$
+
+      差都是常数，所以求导以后都是$\sin x\cos x$，三个都对。三个式子里的$C$都取遍所有常数，写出来的是同一批函数。
+
+      （3）令${t=\tan\frac x2}$，则${\sin x=\frac{2t}{1+t^2}}$，${\dd x=\frac{2\,\dd t}{1+t^2}}$，所以
+
+      $$
+      \int\frac{\dd x}{\sin x}=\int\frac{1+t^2}{2t}\cdot\frac{2\,\dd t}{1+t^2}=\int\frac{\dd t}t=\ln\tan\frac x2+C.
+      $$
+
+      ${0<x<\pi}$时${t>0}$，不用写绝对值。再由降幂公式，
+
+      $$
+      \tan^2\frac x2=\frac{\sin^2\frac x2}{\cos^2\frac x2}=\frac{1-\cos x}{1+\cos x}.
+      $$
+
+      $\tan\frac x2$是正的，两边取对数，得${2\ln\tan\frac x2=\ln\frac{1-\cos x}{1+\cos x}}$。除以$2$，两个函数就完全相等，连常数都不差。
+
+      积分的结果样子不同，不一定有哪个错了。相减看看是不是常数，或者求导验算，就能判断。
   reference: |
-    （1）$\frac{\sin^2x}2$、$-\frac{\cos^2x}2$、$-\frac{\cos2x}4$，各加$C$。
+    （1）$\frac{\sin^2x}2$、$-\frac{\cos^2x}2$、$-\frac{\cos2x}4$，各加$C$。样子不同。
 
-    （2）两两只差常数。
+    （2）两两只差常数，被$C$吸收。
 
-    （3）$\ln\tan\frac x2+C$，和$\frac12\ln\frac{1-\cos x}{1+\cos x}$相等。
+    （3）$\ln\tan\frac x2+C$，和$\frac12\ln\frac{1-\cos x}{1+\cos x}$相等（用到$\tan\frac x2>0$）。

@@ -137,7 +137,7 @@ glossary:
     en: |
       critically damped
     brief: |
-      $\gamma=2\omega_0$的阻尼振动：不来回振动，长时间后偏离减小得最快。
+      $\gamma=2\omega_0$的阻尼振动：不来回振动。$\omega_0$取定时，长时间后偏离一般减小得最快。
     definedIn: physics.oscillations-waves.damped-oscillations
     anchor: def-damping-cases
   - id: physics.oscillations-waves.overdamped
@@ -146,7 +146,7 @@ glossary:
     en: |
       overdamped
     brief: |
-      $\gamma>2\omega_0$的阻尼振动：不来回振动，阻尼越大，回到平衡位置越慢。
+      $\gamma>2\omega_0$的阻尼振动：不来回振动。$\omega_0$取定时，阻尼越大，一般回到平衡位置越慢。
     definedIn: physics.oscillations-waves.damped-oscillations
     anchor: def-damping-cases
   - id: physics.oscillations-waves.coupled-oscillators
@@ -173,7 +173,7 @@ glossary:
     en: |
       normal frequency
     brief: |
-      简正模的角频率；由$K\vb a=m\omega^2\vb a$，$m\omega^2$是矩阵$K$的特征值。
+      简正模的角频率。各振子质量都是$m$时，由$K\vb a=m\omega^2\vb a$，$m\omega^2$是矩阵$K$的特征值。
     definedIn: physics.oscillations-waves.normal-modes
     anchor: def-normal-mode
   - id: physics.oscillations-waves.complex-amplitude
@@ -263,7 +263,7 @@ glossary:
     en: |
       beaded string
     brief: |
-      等间距串在绷紧的绳上、两端固定、只做横向小振动的一串小球，也叫小球链；$N$个小球有$N$个简正模。
+      等间距串在绷紧的绳上、两端固定、只在一个横向上做小振动的一串小球，也叫小球链；$N$个小球有$N$个简正模。
     definedIn: physics.oscillations-waves.beaded-string
     anchor: def-beaded-string
   - id: physics.oscillations-waves.wave-equation

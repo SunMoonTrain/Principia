@@ -1032,7 +1032,7 @@ glossary:
     en: |
       trigonometric substitution
     brief: |
-      含$\sqrt{a^2-x^2}$、$\sqrt{a^2+x^2}$、$\sqrt{x^2-a^2}$时分别令$x=a\sin t$、$a\tan t$、$\frac a{\cos t}$，用平方关系去掉根号。
+      含$\sqrt{a^2-x^2}$、$\sqrt{a^2+x^2}$、$\sqrt{x^2-a^2}$（$a>0$）时分别令$x=a\sin t$、$a\tan t$、$\frac a{\cos t}$，并限定$t$的范围，用平方关系去掉根号。
     definedIn: math.calculus.trig-substitution
     anchor: def-trig-substitution
   - id: math.calculus.arc-length

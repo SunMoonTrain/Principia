@@ -640,7 +640,7 @@ glossary:
     en: |
       Green's theorem
     brief: |
-      $\oint_{\partial D}P\,\dd x+Q\,\dd y=\iint_D(Q_x-P_y)\dd A$（边界取正向）：沿边界的环量等于区域里平面旋度之和。
+      边界取正向，$P$、$Q$在区域和边界上有连续的偏导数时，$\oint_{\partial D}P\,\dd x+Q\,\dd y=\iint_D(Q_x-P_y)\dd A$：沿边界的环量等于区域里平面旋度之和。
     definedIn: math.vector-calculus.greens-theorem
     anchor: thm-green
   - id: math.vector-calculus.surface-integral-area
@@ -649,7 +649,7 @@ glossary:
     en: |
       surface integral with respect to area
     brief: |
-      $\iint_Sf\,\dd a=\iint_Df\bigl(\vb r(u,v)\bigr)|\vb r_u\times\vb r_v|\,\dd u\dd v$：在曲面上一小块一小块地累加$f\Delta a$，例如由面密度求质量。
+      $\iint_Sf\,\dd a=\iint_Df\bigl(\vb r(u,v)\bigr)|\vb r_u\times\vb r_v|\,\dd u\dd v$（参数一一对应）：在曲面上一小块一小块地累加$f\Delta a$，例如由面密度求质量。
     definedIn: math.vector-calculus.surface-integrals
     anchor: def-surface-integral-area
   - id: math.vector-calculus.oriented-surface
@@ -658,7 +658,7 @@ glossary:
     en: |
       oriented surface
     brief: |
-      处处选定一个随点连续变化的单位法向量$\vb n$的曲面，说清了哪一面是「正面」；莫比乌斯带选不出来。
+      处处选定一个随点连续变化的单位法向量$\vb n$的光滑曲面。分片光滑时，跨过棱$\vb n$仍在同一侧。莫比乌斯带选不出来。
     definedIn: math.vector-calculus.surface-integrals
     anchor: def-oriented-surface
   - id: math.vector-calculus.closed-surface
@@ -703,7 +703,7 @@ glossary:
     en: |
       divergence theorem
     brief: |
-      也叫高斯公式：$\oint_{\partial V}\vb F\cdot\dd\vb a=\iiint_V\divg\vb F\,\dd V$（外法向）；闭曲面上净流出的量等于里面各处散度之和。
+      也叫高斯公式。$\vb F$在$V$和边界上有连续的偏导数、取外法向时，$\oint_{\partial V}\vb F\cdot\dd\vb a=\iiint_V\divg\vb F\,\dd V$：净流出的量等于里面各处散度之和。
     definedIn: math.vector-calculus.divergence-theorem
     anchor: thm-divergence
   - id: math.vector-calculus.continuity-equation
@@ -730,7 +730,7 @@ glossary:
     en: |
       three-dimensional delta function
     brief: |
-      $\delta^3(\vb r)=\delta(x)\delta(y)\delta(z)$：原点以外为零，在包住原点的区域上积分为$1$；$\iiint f\,\delta^3(\vb r-\vb a)\dd V=f(\vb a)$。
+      $\delta^3(\vb r)=\delta(x)\delta(y)\delta(z)$：原点以外为零，在包住原点的区域上积分为$1$。$f$在$\vb a$附近连续时，$\iiint f\,\delta^3(\vb r-\vb a)\dd V=f(\vb a)$。
     definedIn: math.vector-calculus.delta-3d
     anchor: def-delta-3d
   - id: math.vector-calculus.point-source
@@ -748,7 +748,7 @@ glossary:
     en: |
       scalar potential
     brief: |
-      满足$\vb F=-\nabla U$的函数$U$，和势函数只差一个负号；单连通区域上，无旋场都有标量势。
+      满足$\vb F=-\nabla U$的函数$U$，和势函数只差一个负号。单连通区域上，偏导数连续的无旋场都有标量势。
     definedIn: math.vector-calculus.potentials
     anchor: def-scalar-potential
   - id: math.vector-calculus.vector-potential
@@ -757,6 +757,6 @@ glossary:
     en: |
       vector potential
     brief: |
-      满足$\vb G=\curl\vb A$的向量场$\vb A$；只有无散场才有，加上任何梯度场仍然是矢量势。
+      满足$\vb G=\curl\vb A$的向量场$\vb A$。只有无散场才可能有。加上$\nabla\chi$（$\chi$的二阶偏导数连续），仍然是矢量势。
     definedIn: math.vector-calculus.potentials
     anchor: def-vector-potential

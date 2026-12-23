@@ -1,7 +1,7 @@
 - id: p1
   tier: easy
   statement: |
-    简谐运动$x=5\sin\omega t$（单位$\mathrm{cm}$）的复振幅是多少？按「实部, 虚部」的顺序写出两个数。
+    用$e^{i\omega t}$的约定，简谐运动${x=5\sin\omega t}$（单位$\mathrm{cm}$）的复振幅是多少？按「实部, 虚部」的顺序写出两个数。
   answer:
     type: tuple
     value: [0, -5]
@@ -9,11 +9,15 @@
     - |
       先把正弦写成余弦，读出振幅和初相。
     - |
-      $\sin\omega t=\cos\bigl(\omega t-\frac\pi2\bigr)$，复振幅是$Ae^{i\varphi}$。
+      ${\sin\omega t=\cos\bigl(\omega t-\frac\pi2\bigr)}$，复振幅是$Ae^{i\varphi}$。
     - |
-      $A=5$，$\varphi=-\frac\pi2$，$\tilde x=5e^{-i\pi/2}=-5i$，实部$0$、虚部$-5$。
+      振幅是$5$，初相是$-\frac\pi2$，所以${\tilde x=5e^{-i\pi/2}=-5i}$。实部是$0$，虚部是$-5$，依次填 0、−5。
   solution: |
-    $x=5\cos\bigl(\omega t-\frac\pi2\bigr)$，振幅$5\,\mathrm{cm}$、初相$-\frac\pi2$，复振幅$\tilde x=5e^{-i\pi/2}=-5i$。验算：$\Re\bigl(-5ie^{i\omega t}\bigr)=\Re\bigl(-5i\cos\omega t+5\sin\omega t\bigr)=5\sin\omega t$。正弦比同频率的余弦落后$\frac\pi2$，所以复振幅指向负虚轴方向。
+    ${x=5\cos\bigl(\omega t-\frac\pi2\bigr)}$，振幅是$5\,\mathrm{cm}$，初相是$-\frac\pi2$。所以复振幅${\tilde x=5e^{-i\pi/2}=-5i}$，实部是$0$，虚部是$-5$。
+
+    验算：${-5ie^{i\omega t}=-5i\cos\omega t+5\sin\omega t}$，实部正是$5\sin\omega t$。
+
+    正弦比同频率的余弦落后$\frac\pi2$，所以复振幅指向负虚轴方向。
 
 - id: p2
   tier: easy
@@ -36,18 +40,36 @@
     value: [2, 5]
   hints:
     - |
-      求导乘$i\omega$，$i=e^{i\pi/2}$；乘$e^{-i\delta}$让辐角减小$\delta$。
+      求导乘$i\omega$，而${i=e^{i\pi/2}}$。乘$e^{-i\delta}$让辐角减小$\delta$。
     - |
       初相差$\frac\pi2$的两个等长旋转矢量首尾相接，组成什么三角形？复振幅相加的前提是什么？
     - |
-      A 错：乘$e^{-i\pi/3}$是落后$\frac\pi3$；B 对：速度的复振幅是$i\omega\tilde x$，辐角大$\frac\pi2$。C 错：两条直角边都是$A$，斜边是$\sqrt2A$；D 错：复振幅只对同一个角频率有意义，频率不同的振动之和一般不是简谐运动。E 对：加速度的复振幅是$-\omega^2\tilde x$。
+      A 错：乘$e^{-i\pi/3}$让初相减小$\frac\pi3$，是落后。
+
+      B 对：速度的复振幅是$i\omega\tilde x$，辐角大$\frac\pi2$。
+
+      C 错：两个矢量互相垂直，两条直角边都是$A$，斜边是$\sqrt2A$。
+
+      D 错：复振幅相加，要两个振动共有同一个$e^{i\omega t}$。频率不同时没有这个公共因子。
+
+      E 对：加速度的复振幅是$-\omega^2\tilde x$，方向相反。所以选 B、E。
   solution: |
-    选 B、E。乘$e^{-i\pi/3}$让初相减小$\frac\pi3$，是落后，A 错；速度的复振幅$i\omega\tilde x$比位移超前$\frac\pi2$，B 对；初相差$\frac\pi2$时合振幅的平方是$A^2+A^2+0=2A^2$，合振幅$\sqrt2A$，C 错；复振幅都默认乘同一个$e^{i\omega t}$，频率不同就不能只加复振幅，D 错；加速度的复振幅$-\omega^2\tilde x$和位移反相，E 对。
+    选 B、E。
+
+    A 错：乘$e^{-i\pi/3}$让初相减小$\frac\pi3$，是落后，不是提前。
+
+    B 对：速度的复振幅是$i\omega\tilde x$，乘$i$就是辐角加$\frac\pi2$。
+
+    C 错：合振幅的平方是${A^2+A^2+2A^2\cos\frac\pi2=2A^2}$，合振幅是$\sqrt2A$。
+
+    D 错：复振幅都默认乘同一个$e^{i\omega t}$。频率不同的两个简谐运动之和，也不再是简谐运动，谈不上复振幅。
+
+    E 对：加速度的复振幅是$-\omega^2\tilde x$，和位移反相。
 
 - id: p3
   tier: medium
   statement: |
-    $x_1=4\cos\omega t$，$x_2=3\cos\bigl(\omega t+\frac\pi3\bigr)$（单位$\mathrm{cm}$）。求合振动的振幅，结果保留三位有效数字。
+    ${x_1=4\cos\omega t}$，${x_2=3\cos\bigl(\omega t+\frac\pi3\bigr)}$，单位都是$\mathrm{cm}$。求合振动的振幅，结果保留三位有效数字。
   answer:
     type: number
     value: sqrt(37)
@@ -56,18 +78,26 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      同频率，合振幅由$A_1$、$A_2$和初相差决定。
+      同频率，合振幅由两个振幅和初相差决定。
     - |
-      $A^2=A_1^2+A_2^2+2A_1A_2\cos(\varphi_2-\varphi_1)$，这里$\varphi_2-\varphi_1=\frac\pi3$。
+      ${A^2=A_1^2+A_2^2+2A_1A_2\cos(\varphi_2-\varphi_1)}$，这里${\varphi_2-\varphi_1=\frac\pi3}$。
     - |
-      $A^2=16+9+2\times4\times3\times\frac12=37$，$A=\sqrt{37}\approx6.08\,\mathrm{cm}$。
+      ${A^2=16+9+2\times4\times3\times\frac12=37}$，所以${A=\sqrt{37}\,\mathrm{cm}\approx6.08\,\mathrm{cm}}$，填 6.08。
   solution: |
-    $A^2=4^2+3^2+2\times4\times3\cos\frac\pi3=37$，$A=\sqrt{37}\approx6.08\,\mathrm{cm}$。也可以直接加复振幅：$\tilde x=4+3e^{i\pi/3}=5.5+\frac{3\sqrt3}2i$，模的平方是$30.25+6.75=37$；它的辐角$\arctan\frac{3\sqrt3}{11}\approx0.441$就是合振动的初相。
+    ${A^2=4^2+3^2+2\times4\times3\cos\frac\pi3=37}$，所以${A=\sqrt{37}\,\mathrm{cm}\approx6.08\,\mathrm{cm}}$。
+
+    也可以直接加复振幅：
+
+    $$
+    \tilde x=4+3e^{i\pi/3}=5.5+\frac{3\sqrt3}2i .
+    $$
+
+    模的平方是${30.25+6.75=37}$，一样。它的辐角是${\arctan\frac{3\sqrt3}{11}\approx0.441}$，就是合振动的初相。
 
 - id: p4
   tier: medium
   statement: |
-    振动$x_1=4\cos\omega t$和另一个同频率的振动$x_2$叠加，合振动是$x=6\cos\bigl(\omega t+\frac\pi3\bigr)$（单位$\mathrm{cm}$）。求$x_2$的振幅，结果保留三位有效数字。
+    振动${x_1=4\cos\omega t}$和另一个同频率的振动$x_2$叠加。合振动是${x=6\cos\bigl(\omega t+\frac\pi3\bigr)}$，单位都是$\mathrm{cm}$。求$x_2$的振幅，结果保留三位有效数字。
   answer:
     type: number
     value: sqrt(28)
@@ -76,42 +106,90 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      $\tilde x_2=\tilde x-\tilde x_1$。
+      ${\tilde x_2=\tilde x-\tilde x_1}$。
     - |
-      $\tilde x=6e^{i\pi/3}=3+3\sqrt3\,i$，$\tilde x_1=4$，相减后求模。
+      ${\tilde x=6e^{i\pi/3}=3+3\sqrt3\,i}$，${\tilde x_1=4}$，相减后求模。
     - |
-      $\tilde x_2=-1+3\sqrt3\,i$，模$\sqrt{1+27}=\sqrt{28}\approx5.29\,\mathrm{cm}$；辐角$\pi-\arctan3\sqrt3\approx1.76$，所以$x_2\approx5.29\cos(\omega t+1.76)\,\mathrm{cm}$。
+      ${\tilde x_2=-1+3\sqrt3\,i}$，模是${\sqrt{1+27}=\sqrt{28}\approx5.29}$，填 5.29。
   solution: |
-    $\tilde x_2=\tilde x-\tilde x_1=6e^{i\pi/3}-4=-1+3\sqrt3\,i$，振幅$|\tilde x_2|=\sqrt{28}=2\sqrt7\approx5.29\,\mathrm{cm}$，初相$\pi-\arctan3\sqrt3\approx1.76$。在图上，$\tilde x_1$和$\tilde x$的夹角是$60^\circ$，$\tilde x_2$是从$\tilde x_1$的终点指向$\tilde x$的终点的那一边，由余弦定理，$|\tilde x_2|^2=6^2+4^2-2\times6\times4\cos60^\circ=28$。
+    复振幅相减：
+
+    $$
+    \tilde x_2=\tilde x-\tilde x_1=6e^{i\pi/3}-4=-1+3\sqrt3\,i .
+    $$
+
+    振幅是${\sqrt{1+27}\,\mathrm{cm}=\sqrt{28}\,\mathrm{cm}\approx5.29\,\mathrm{cm}}$。它的初相是${\pi-\arctan3\sqrt3\approx1.76}$。
+
+    也可以看图。$\tilde x_1$和$\tilde x$都从原点画起，夹角是$60^\circ$。$\tilde x_2$就是从前一个的终点指向后一个的终点的那一边。由余弦定理，
+
+    $$
+    |\tilde x_2|^2=6^2+4^2-2\times6\times4\cos60^\circ=28 .
+    $$
 
 - id: p5
   tier: hard
   statement: |
-    两个同频率的量$x=\Re\bigl(\tilde xe^{i\omega t}\bigr)$、$y=\Re\bigl(\tilde ye^{i\omega t}\bigr)$。
+    两个同频率的量${x=\Re\bigl(\tilde xe^{i\omega t}\bigr)}$、${y=\Re\bigl(\tilde ye^{i\omega t}\bigr)}$。
 
     （1）证明$xy$在一个周期里的平均值是$\frac12\Re\bigl(\tilde x\tilde y^*\bigr)$。
 
     （2）用它求$x^2$的平均值和$x\dot x$的平均值，并检查是否合理。
 
-    （3）力$F=F_0\cos\omega t$作用在速度为$v=v_0\cos(\omega t-\alpha)$的物体上，求一个周期里的平均功率。
+    （3）力${F=F_0\cos\omega t}$作用在速度为${v=v_0\cos(\omega t-\alpha)}$的物体上，求一个周期里的平均功率。
   hints:
     - |
-      $\Re z=\frac12(z+z^*)$。把$xy$写成四项，看哪些项含$e^{\pm2i\omega t}$。
+      ${\Re z=\frac12(z+z^*)}$。把$xy$写成四项，看哪些项含$e^{\pm2i\omega t}$。
     - |
-      $xy=\frac14\bigl(\tilde x\tilde ye^{2i\omega t}+\tilde x^*\tilde y^*e^{-2i\omega t}+\tilde x\tilde y^*+\tilde x^*\tilde y\bigr)$，含$e^{\pm2i\omega t}$的项在一个周期里平均为零。
+      展开得
+
+      $$
+      xy=\frac14\bigl(\tilde x\tilde ye^{2i\omega t}+\tilde x^*\tilde y^*e^{-2i\omega t}+\tilde x\tilde y^*+\tilde x^*\tilde y\bigr) .
+      $$
+
+      含$e^{\pm2i\omega t}$的项，在一个周期里平均是多少？
     - |
-      （1）剩下$\frac14(\tilde x\tilde y^*+\tilde x^*\tilde y)=\frac12\Re(\tilde x\tilde y^*)$。（2）$\overline{x^2}=\frac12|\tilde x|^2=\frac{A^2}2$；$\dot x$的复振幅是$i\omega\tilde x$，$\overline{x\dot x}=\frac12\Re\bigl(\tilde x(i\omega\tilde x)^*\bigr)=\frac12\Re\bigl(-i\omega|\tilde x|^2\bigr)=0$，合理：$x\dot x=\frac12\dv{}t(x^2)$，周期函数导数的平均是零。（3）$\bar P=\frac12\Re\bigl(F_0\,v_0e^{i\alpha}\bigr)=\frac12F_0v_0\cos\alpha$。
+      （1）由${\Re z=\frac12(z+z^*)}$，${x=\frac12\bigl(\tilde xe^{i\omega t}+\tilde x^*e^{-i\omega t}\bigr)}$，$y$也这样写。相乘，把四项分成两组：
+
+      $$
+      xy=\frac14\bigl(\tilde x\tilde ye^{2i\omega t}+\tilde x^*\tilde y^*e^{-2i\omega t}\bigr)+\frac14\bigl(\tilde x\tilde y^*+\tilde x^*\tilde y\bigr) .
+      $$
+
+      一个周期$\frac{2\pi}\omega$里，$e^{\pm2i\omega t}$各转两整圈，平均是零，第一组就没有了。第二组不随时间变。$\tilde x^*\tilde y$是$\tilde x\tilde y^*$的共轭，两者之和是$2\Re(\tilde x\tilde y^*)$。所以
+
+      $$
+      \overline{xy}=\frac12\Re(\tilde x\tilde y^*) .
+      $$
+
+      （2）取${y=x}$，${\overline{x^2}=\frac12\tilde x\tilde x^*=\frac{A^2}2}$，$A$是振幅。这和$\cos^2$的平均值是$\frac12$一致。
+
+      再取${y=\dot x}$，它的复振幅是$i\omega\tilde x$，共轭是$-i\omega\tilde x^*$。所以
+
+      $$
+      \overline{x\dot x}=\frac12\Re\bigl(-i\omega\tilde x\tilde x^*\bigr)=\frac12\Re(-i\omega A^2)=0 .
+      $$
+
+      这也合理。$x\dot x$是$\frac12x^2$的导数，而$x^2$过了一个周期回到原来的值，导数的平均就是零。
+
+      （3）${\tilde F=F_0}$，${\tilde v=v_0e^{-i\alpha}}$，共轭是$v_0e^{i\alpha}$。功率是$Fv$，所以
+
+      $$
+      \bar P=\frac12\Re\bigl(F_0v_0e^{i\alpha}\bigr)=\frac12F_0v_0\cos\alpha .
+      $$
+
+      力和速度同相时，平均功率最大。相差$\frac\pi2$时平均功率是零，一个周期里做的正功和负功抵消。
+
+      注意不能先把两个复数相乘再取实部。那样得到的是含$e^{2i\omega t}$的一项，平均总是零。
   reference: |
-    （1）$x=\frac12\bigl(\tilde xe^{i\omega t}+\tilde x^*e^{-i\omega t}\bigr)$，$y$同样。$xy=\frac14\bigl(\tilde x\tilde ye^{2i\omega t}+\tilde x^*\tilde y^*e^{-2i\omega t}\bigr)+\frac14\bigl(\tilde x\tilde y^*+\tilde x^*\tilde y\bigr)$。$e^{\pm2i\omega t}$在一个周期$\frac{2\pi}\omega$里转两整圈，实部、虚部的平均都是零；后一项不随时间变，等于$\frac12\Re(\tilde x\tilde y^*)$，因为$\tilde x^*\tilde y=(\tilde x\tilde y^*)^*$。
+    （1）$x=\frac12\bigl(\tilde xe^{i\omega t}+\tilde x^*e^{-i\omega t}\bigr)$，$y$同样。$xy=\frac14\bigl(\tilde x\tilde ye^{2i\omega t}+\tilde x^*\tilde y^*e^{-2i\omega t}\bigr)+\frac14\bigl(\tilde x\tilde y^*+\tilde x^*\tilde y\bigr)$。$e^{\pm2i\omega t}$在一个周期里转两整圈，实部、虚部的平均都是零。后一项不随时间变，等于$\frac12\Re(\tilde x\tilde y^*)$，因为$\tilde x^*\tilde y=(\tilde x\tilde y^*)^*$。
 
-    （2）$\overline{x^2}=\frac12\tilde x\tilde x^*=\frac{A^2}2$，和$\cos^2$的平均是$\frac12$一致。$\dot x$的复振幅是$i\omega\tilde x$，$\overline{x\dot x}=\frac12\Re\bigl(\tilde x\cdot(-i\omega)\tilde x^*\bigr)=\frac12\Re(-i\omega A^2)=0$；直接看，$x\dot x=\frac12\dv{}t(x^2)$，周期函数的导数在一个周期里平均为零。
+    （2）$\overline{x^2}=\frac12\tilde x\tilde x^*=\frac{A^2}2$，和$\cos^2$的平均是$\frac12$一致。$\overline{x\dot x}=\frac12\Re\bigl(\tilde x\cdot(-i\omega)\tilde x^*\bigr)=0$。直接看，$x\dot x=\frac12\dv{}t(x^2)$，周期函数的导数在一个周期里平均为零。
 
-    （3）$\tilde F=F_0$，$\tilde v=v_0e^{-i\alpha}$，$\bar P=\overline{Fv}=\frac12\Re\bigl(F_0v_0e^{i\alpha}\bigr)=\frac12F_0v_0\cos\alpha$。力和速度同相时平均功率最大；相差$\frac\pi2$时为零，力在一个周期里做的功正负抵消。注意不能先把两个复数相乘再取实部：$\Re\bigl(\tilde F\tilde ve^{2i\omega t}\bigr)$的平均是零，算错了。
+    （3）$\tilde F=F_0$，$\tilde v=v_0e^{-i\alpha}$，$\bar P=\frac12\Re\bigl(F_0v_0e^{i\alpha}\bigr)=\frac12F_0v_0\cos\alpha$。同相时最大，相差$\frac\pi2$时为零，相差超过$\frac\pi2$时为负，力总的来说在从物体取走能量。先把两个复数相乘再取实部，$\Re\bigl(\tilde F\tilde ve^{2i\omega t}\bigr)$的平均是零，算错。
 
 - id: p6
   tier: hard
   statement: |
-    例 2 的$N$个旋转矢量，长度都是$a$，每个比前一个多转$\delta$（$0<\delta<\frac{2\pi}N$）。
+    例 2 的$N$个旋转矢量，长度都是$a$，每个比前一个多转$\delta$。设${0<\delta<\frac{2\pi}N}$，把它们首尾相接。
 
     （1）证明它们的顶点都在同一个圆上，求这个圆的半径。
 
@@ -120,22 +198,52 @@
     （3）合振动的初相是多少？
   hints:
     - |
-      首尾相接的等长矢量，每一段都比前一段转过同一个角度：它们是一个正多边形的边。正多边形的每条边对外接圆的圆心张多大的角？
+      首尾相接的等长矢量，每一段都比前一段转过同一个角度，很像一个正多边形的边。正多边形的每条边对外接圆的圆心张多大的角？
+
+      也可以用复数：把每个顶点写成等比数列的和，看它们离哪一点一样远。
     - |
-      边长$a$、圆心角$\delta$的弦，所在圆的半径$R$满足$a=2R\sin\frac\delta2$。合成矢量是从第一段起点到最后一段终点的弦，圆心角是多少？
+      圆心角是$\delta$的弦长$a$，由此${a=2R\sin\frac\delta2}$定出圆的半径。合成矢量是从第一段起点到最后一段终点的弦，它的圆心角是多少？
+
+      用复数写，从原点出发，走完$k$段到达${z_k=a\frac{e^{ik\delta}-1}{e^{i\delta}-1}}$。
     - |
-      （1）$N$段都是同一个圆里圆心角为$\delta$的弦，$R=\frac a{2\sin(\delta/2)}$。（2）合成矢量是圆心角$N\delta$的弦，长$2R\sin\frac{N\delta}2=a\frac{\sin(N\delta/2)}{\sin(\delta/2)}$，和例 2 一致。（3）合成矢量的方向是第一段和最后一段方向的平均：第一段的辐角是$0$，最后一段是$(N-1)\delta$，所以初相是$\frac{(N-1)\delta}2$。
+      （1）从原点出发，走完$k$段到达的顶点是
+
+      $$
+      z_k=a\bigl(1+e^{i\delta}+\dots+e^{i(k-1)\delta}\bigr)=a\frac{e^{ik\delta}-1}{e^{i\delta}-1} .
+      $$
+
+      记${c=\frac a{1-e^{i\delta}}}$，上式就是${z_k=c-ce^{ik\delta}}$。所以${|z_k-c|=|c|}$，和$k$无关。每个顶点到$c$的距离都相同，都在以$c$为圆心的圆上。例 2 里算过${|e^{i\delta}-1|=2\sin\frac\delta2}$，所以半径是
+
+      $$
+      R=|c|=\frac a{2\sin(\delta/2)} .
+      $$
+
+      （2）${z_k-c=-ce^{ik\delta}}$说明，每走一段，就绕圆心转过$\delta$。从起点到终点一共转过$N\delta$，不到一圈。合成矢量是圆心角为$N\delta$的弦，长
+
+      $$
+      2R\sin\frac{N\delta}2=a\frac{\sin(N\delta/2)}{\sin(\delta/2)} .
+      $$
+
+      和例 2 一致。这里$\frac{N\delta}2$小于$\pi$，两个正弦都是正的，不用加绝对值。
+
+      （3）把例 2 的化简用到分子和分母上，
+
+      $$
+      \tilde x=z_N=a\frac{\sin(N\delta/2)}{\sin(\delta/2)}\,e^{i(N-1)\delta/2} .
+      $$
+
+      前面的因子是正数，所以初相是$\frac{(N-1)\delta}2$。它正好是第一个矢量和最后一个矢量的初相的平均。
   reference: |
-    （1）相邻两段等长、方向转过$\delta$，过每段的两个端点作垂直平分线，相邻两条交于同一点$C$（把整个图形绕$C$转$\delta$，第$j$段就变成第$j+1$段）。所以所有顶点到$C$的距离相同，都在以$C$为圆心的圆上，每段是圆心角$\delta$的弦，$a=2R\sin\frac\delta2$，$R=\frac a{2\sin(\delta/2)}$。
+    （1）复数的写法见第 3 级提示。几何的写法：相邻两段等长、方向转过$\delta$，过每段中点作垂直平分线，相邻两条交于同一点$C$（把整个图形绕$C$转$\delta$，第$j$段就变成第$j+1$段）。所以所有顶点到$C$的距离相同，每段是圆心角$\delta$的弦，$a=2R\sin\frac\delta2$，$R=\frac a{2\sin(\delta/2)}$。
 
-    （2）从第一段的起点到最后一段的终点，绕$C$转过$N\delta$（$<2\pi$），合成矢量是圆心角$N\delta$的弦，长$2R\sin\frac{N\delta}2=a\frac{\sin(N\delta/2)}{\sin(\delta/2)}$，和例 2 用等比数列求出的相同（这里两个正弦都是正的）。
+    （2）从第一段的起点到最后一段的终点，绕$C$转过$N\delta$（$<2\pi$），合成矢量是圆心角$N\delta$的弦，长$2R\sin\frac{N\delta}2=a\frac{\sin(N\delta/2)}{\sin(\delta/2)}$，和例 2 相同（这里两个正弦都是正的）。
 
-    （3）弦的方向是两端切线方向的平均；按复数算，$\tilde x=a\frac{e^{iN\delta}-1}{e^{i\delta}-1}=a\frac{e^{iN\delta/2}\sin(N\delta/2)}{e^{i\delta/2}\sin(\delta/2)}$，辐角$\frac{(N-1)\delta}2$。合振动的初相是各分振动初相的平均。
+    （3）$\tilde x=a\frac{e^{iN\delta}-1}{e^{i\delta}-1}=a\frac{e^{iN\delta/2}\sin(N\delta/2)}{e^{i\delta/2}\sin(\delta/2)}$，辐角$\frac{(N-1)\delta}2$。合振动的初相是各分振动初相的平均。
 
 - id: p7
   tier: thinking
   statement: |
-    有的书约定$x=\Re\bigl(\tilde xe^{-i\omega t}\bigr)$。
+    有的书约定${x=\Re\bigl(\tilde xe^{-i\omega t}\bigr)}$。
 
     （1）这时$A\cos(\omega t+\varphi)$的复振幅是什么？
 
@@ -144,38 +252,72 @@
     （3）两种约定算出的位移、振幅、初相会不会不同？换书看的时候要注意什么？
   hints:
     - |
-      $A\cos(\omega t+\varphi)=\Re\bigl(Ae^{-i(\omega t+\varphi)}\bigr)$。
+      ${A\cos(\omega t+\varphi)=\Re\bigl(Ae^{-i(\omega t+\varphi)}\bigr)}$。
     - |
-      $\bigl(e^{-i\omega t}\bigr)'=-i\omega e^{-i\omega t}$；在复平面上，$e^{-i\omega t}$随时间往哪边转？
+      ${\bigl(e^{-i\omega t}\bigr)'=-i\omega e^{-i\omega t}}$。在复平面上，$e^{-i\omega t}$随时间往哪边转？
     - |
-      （1）$\tilde x=Ae^{-i\varphi}$，是我们的约定下复振幅的共轭。（2）求导乘$-i\omega$，落后$\delta$乘$e^{i\delta}$，旋转矢量顺时针转。（3）实际的位移、振幅、初相都一样，因为$\Re z=\Re z^*$；只是中间的复数互为共轭。换书时先看它用哪个约定，公式里所有的$i$都要换成$-i$，复数结果的虚部符号、「乘$e^{\pm i\delta}$是超前还是落后」都会反过来。
+      （1）余弦是偶函数，所以
+
+      $$
+      A\cos(\omega t+\varphi)=\Re\bigl(Ae^{-i(\omega t+\varphi)}\bigr)=\Re\bigl(Ae^{-i\varphi}e^{-i\omega t}\bigr) .
+      $$
+
+      复振幅是$Ae^{-i\varphi}$，正好是我们的约定下那个复振幅的共轭。
+
+      （2）${\bigl(e^{-i\omega t}\bigr)'=-i\omega e^{-i\omega t}}$，所以求一次导数，复振幅乘$-i\omega$。
+
+      振动落后$\delta$，就是$\varphi$换成$\varphi-\delta$。复振幅变成${Ae^{-i(\varphi-\delta)}=Ae^{-i\varphi}e^{i\delta}}$，所以乘$e^{i\delta}$。
+
+      $e^{-i\omega t}$的辐角是$-\omega t$，一直在减小，所以旋转矢量顺时针转。
+
+      （3）不会不同。两种约定下，每一步的复数都互为共轭，而${\Re z=\Re z^*}$，取实部以后完全一样。位移、振幅、初相都是实际的量，和用哪种记法无关。
+
+      换书看时，先认清它用哪种约定。换一种约定，公式里的$i$都要换成$-i$。复数结果虚部的正负号，还有「乘$e^{i\delta}$是超前还是落后」，都会反过来。
   reference: |
     （1）$A\cos(\omega t+\varphi)=\Re\bigl(Ae^{-i\varphi}e^{-i\omega t}\bigr)$，复振幅$Ae^{-i\varphi}$，正好是$e^{i\omega t}$约定下的共轭。
 
-    （2）求导乘$-i\omega$；落后$\delta$即初相减$\delta$，复振幅$Ae^{-i(\varphi-\delta)}=Ae^{-i\varphi}e^{i\delta}$，乘$e^{i\delta}$；$e^{-i\omega t}$在复平面上顺时针转。
+    （2）求导乘$-i\omega$。落后$\delta$即初相减$\delta$，复振幅$Ae^{-i(\varphi-\delta)}=Ae^{-i\varphi}e^{i\delta}$，乘$e^{i\delta}$。$e^{-i\omega t}$在复平面上顺时针转。
 
-    （3）$\Re z=\Re z^*$，所以两种约定给出的实际运动完全一样，振幅、初相都相同；所有复数中间量互为共轭，公式里的$i$全部换成$-i$。物理、光学里常用$e^{-i\omega t}$，电路、工程里常用$e^{i\omega t}$（写成$e^{j\omega t}$）。看别的书时要先认约定，否则「相位超前还是落后」「阻抗的虚部是正是负」都会读反。本领域和电磁学的交流电路一样用$e^{i\omega t}$。
+    （3）$\Re z=\Re z^*$，所以两种约定给出的实际运动完全一样，振幅、初相都相同。所有复数中间量互为共轭，公式里的$i$全部换成$-i$。物理、光学里常用$e^{-i\omega t}$，电路、工程里常用$e^{i\omega t}$（写成$e^{j\omega t}$）。看别的书时要先认约定，否则「相位超前还是落后」「阻抗的虚部是正是负」都会读反。本领域和电磁学的交流电路一样用$e^{i\omega t}$。
 
 - id: p8
   tier: thinking
   statement: |
-    同一点上叠加两个同频率的振动，振幅$A_1$、$A_2$，可是它们的初相差$\Delta\varphi$不固定，在$0$到$2\pi$之间随时间毫无规律地变化（变得比振动本身慢得多）。
+    同一点上叠加两个同频率的振动，振幅是$A_1$、$A_2$。它们的初相差$\Delta\varphi$不固定，随时间毫无规律地变化，取$0$到$2\pi$之间各个值的机会均等。这种变化比振动本身慢得多。
 
     （1）合振动的振幅平方$A^2$在长时间里的平均是多少？
 
-    （2）两个独立的人同时哼同一个音，和同一个喇叭发出、分成两路的同一个音，叠加起来的效果有什么不同？
+    （2）一种情形是两个独立的人同时哼同一个音。另一种是同一个喇叭发出一个音，分成两路。两个声音叠加起来，效果有什么不同？
 
     （3）这说明「能量相加」和「振幅相加」各在什么情况下成立？
   hints:
     - |
-      $A^2=A_1^2+A_2^2+2A_1A_2\cos\Delta\varphi$。$\Delta\varphi$在$0$到$2\pi$里均匀乱变时，$\cos\Delta\varphi$的平均是多少？
+      ${A^2=A_1^2+A_2^2+2A_1A_2\cos\Delta\varphi}$。$\Delta\varphi$取各个值的机会均等，$\cos\Delta\varphi$的平均是多少？
     - |
-      两个人哼的音，初相差固定吗？同一个喇叭分出的两路呢？
+      两个人哼的音，初相差固定吗？同一个喇叭分出的两路呢？振动的能量和振幅的平方成正比，见[简谐运动的能量与小振动](lesson:physics.oscillations-waves.oscillation-energy#thm-shm-energy)。
     - |
-      （1）$\overline{\cos\Delta\varphi}=0$，$\overline{A^2}=A_1^2+A_2^2$。（2）两个人的初相差乱变，叠加后平均起来只是能量相加，听不出时强时弱的花样；同一个音源分成两路，初相差固定，有的地方同相加强、有的地方反相减弱。（3）初相差固定时复振幅相加，$A^2$里有交叉项；初相差乱变时交叉项平均掉，$A^2$（正比于能量）直接相加。
+      （1）初相差变得慢，每一小段时间里都有
+
+      $$
+      A^2=A_1^2+A_2^2+2A_1A_2\cos\Delta\varphi .
+      $$
+
+      $\Delta\varphi$取各个值的机会均等，$\cos\Delta\varphi$有正有负，长时间平均是零。所以$A^2$的平均是$A_1^2+A_2^2$。
+
+      （2）两个人各哼各的，初相差乱变。在任何一处听，声音都会忽强忽弱，两个声音差不多响时最明显。接近同相时加强，接近反相时减弱，没有哪一处一直加强或一直减弱。长时间平均下来，能量就是两个人的能量之和。
+
+      同一个喇叭分成两路，两路是一起变的。到了某一处，初相差只由两路走过的路程之差决定，不随时间变。所以同相的地方一直加强，反相的地方一直减弱，强弱的分布是固定的。
+
+      （3）振动的能量和振幅的平方成正比，所以看$A^2$就行。
+
+      初相差固定时，要先把复振幅相加，再算能量，$A^2$里有交叉项$2A_1A_2\cos\Delta\varphi$。两个振幅直接相加，还要正好同相。
+
+      初相差乱变时，交叉项平均掉了，平均的能量等于两份能量相加。
+
+      初相差固定在$\pm\frac\pi2$时，交叉项也恰好是零，能量也能直接相加。这只是两个特别的值，稍微一改就不成立。
   reference: |
     （1）$A^2=A_1^2+A_2^2+2A_1A_2\cos\Delta\varphi$。$\Delta\varphi$在$[0,2\pi)$里均匀乱变，$\cos\Delta\varphi$平均为零，$\overline{A^2}=A_1^2+A_2^2$。$A_1=A_2$时，固定同相是$4A_1^2$，固定反相是$0$，乱变的平均是$2A_1^2$。
 
-    （2）两个人的声带各自振动，初相差随时间乱变，叠加的效果只是能量相加，处处差不多一样响。同一个喇叭的声音分成两路，初相差由两路的路程差决定、不随时间变，在路程差合适的地方同相加强、在别的地方反相减弱。
+    （2）两个人的声带各自振动，初相差随时间乱变。每一处的响度都随时间起伏，长时间平均只是能量相加，没有哪一处一直加强或一直减弱。同一个喇叭的声音分成两路，初相差由两路的路程差决定、不随时间变，在路程差合适的地方同相加强、在别的地方反相减弱。
 
-    （3）初相差固定时，按复振幅相加（振幅相加，有交叉项，能产生加强和抵消）；初相差乱变时，交叉项平均为零，振幅的平方（能量）相加。这就是以后讲干涉时的「相干」与「不相干」。
+    （3）初相差固定时，按复振幅相加（有交叉项，能产生加强和抵消）。初相差乱变时，交叉项平均为零，振幅的平方（能量）相加。这就是以后讲干涉时的「相干」与「不相干」。说到这两种情形就算对，$\Delta\varphi=\pm\frac\pi2$的特例不要求。

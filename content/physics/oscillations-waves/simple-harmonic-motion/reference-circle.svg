@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" width="440" height="300" font-size="14">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-84 0 580 300" width="580" height="300" font-size="14">
   <!-- 参考圆：P 绕圆心 O 逆时针匀速转动，OP 和 x 轴正方向的夹角是相位 ωt+φ，P 在 x 轴上的投影 Q 做简谐运动。P 的速度 v、加速度 a 沿竖直的虚线投影到 x 轴上，就是 Q 的速度和加速度。速度和加速度各按各的比例画。 -->
   <line x1="48.0" y1="168.0" x2="357.0" y2="168.0" style="stroke: currentColor" stroke-width="1.2" />
   <path d="M 364.0 168.0 L 356.0 171.7 L 356.0 164.3 Z" style="fill: currentColor" />

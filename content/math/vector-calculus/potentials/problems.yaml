@@ -1,102 +1,199 @@
 - id: p1
   tier: easy
   statement: |
-    $\vb F=(2x,\ 2y,\ 2z)$。求它的标量势$U$（$\vb F=-\nabla U$，$U(\vb 0)=0$）在点$(1,2,2)$处的值。
+    设${\vb F=(2x,\ 2y,\ 2z)}$，它的标量势$U$满足${\vb F=-\nabla U}$。取${U(\vb 0)=0}$，求$U$在点$(1,2,2)$处的值。
   answer:
     type: number
     value: -9
   hints:
     - |
-      $\vb F$是$x^2+y^2+z^2$的梯度，可以直接看出来，也可以用沿线段积分的式子。
+      $\vb F$是哪个函数的梯度？可以直接看出来，也可以用沿线段积分的式子。别忘了标量势带负号。
     - |
-      $\vb F=-\nabla U$，所以$U=-(x^2+y^2+z^2)+C$。
+      ${\vb F=\nabla(x^2+y^2+z^2)}$，而${\vb F=-\nabla U}$，所以${U=-(x^2+y^2+z^2)+C}$。
     - |
-      $U(\vb 0)=0$给出$C=0$，$U(1,2,2)=-(1+4+4)=-9$。
+      由${U(\vb 0)=0}$，得${C=0}$。所以${U(1,2,2)=-(1+4+4)=-9}$。
   solution: |
-    $\vb F=\nabla(x^2+y^2+z^2)$，所以$U=-(x^2+y^2+z^2)$，$U(1,2,2)=-9$。用式子算也一样：$\vb F(t\vb r)\cdot\vb r=2t(x^2+y^2+z^2)$，$U=-\int_0^12t\,\dd t\cdot(x^2+y^2+z^2)=-(x^2+y^2+z^2)$。
+    ${\vb F=\nabla(x^2+y^2+z^2)}$，又${U(\vb 0)=0}$，所以${U=-(x^2+y^2+z^2)}$。代入得${U(1,2,2)=-9}$。
+
+    用沿线段积分的式子算也一样。${\vb F(t\vb r)\cdot\vb r=2t(x^2+y^2+z^2)}$，而${\int_0^12t\,\dd t=1}$。取负号，就是$-(x^2+y^2+z^2)$。
+
+    得到$9$的话，求出来的是势函数，不是标量势。两者差一个负号。
 
 - id: p2
   tier: easy
   statement: |
-    $\vb A=(0,\ xz,\ 0)$。求$\curl\vb A$在点$(1,2,3)$处的值，按分量填写。
+    设${\vb A=(0,\ xz,\ 0)}$。它是哪个场的矢量势？写出这个场在点$(1,2,3)$处的值，也就是${\curl\vb A}$在那里的三个分量，按分量填写。
   answer:
     type: tuple
     value: [-1, 0, 3]
   hints:
     - |
-      $\curl\vb A=\Bigl(\pdv{A_3}y-\pdv{A_2}z,\ \pdv{A_1}z-\pdv{A_3}x,\ \pdv{A_2}x-\pdv{A_1}y\Bigr)$。
+      $\vb A$是${\curl\vb A}$的矢量势。三个分量里只有$A_2$不为零，先看哪几个偏导数会留下。
     - |
-      只有$A_2=xz$不为零：$\pdv{A_2}z=x$，$\pdv{A_2}x=z$。
+      旋度的三个分量依次剩下$-\pdv{A_2}z$、$0$、$\pdv{A_2}x$。这里${\pdv{A_2}z=x}$，${\pdv{A_2}x=z}$。
     - |
-      $\curl\vb A=(-x,\ 0,\ z)$，在$(1,2,3)$处是$(-1,0,3)$。
+      ${\curl\vb A=(-x,\ 0,\ z)}$，在$(1,2,3)$处是$(-1,0,3)$。
   solution: |
-    $\curl\vb A=(-x,\ 0,\ z)$，在$(1,2,3)$处是$(-1,0,3)$。它的散度是$-1+0+1=0$，和「旋度的散度恒为零」一致：$\vb A$是无散场$(-x,0,z)$的一个矢量势。
+    ${\curl\vb A=(-x,\ 0,\ z)}$，在$(1,2,3)$处是$(-1,0,3)$。
+
+    它的散度是${-1+0+1=0}$，和「旋度的散度恒为零」一致。$\vb A$就是无散场$(-x,0,z)$的一个矢量势。
 
 - id: p3
   tier: medium
   statement: |
-    $\vb F=(y+z,\ x+z,\ x+y)$。验证它在全空间上有标量势，用沿线段积分的式子求出$U$（取$U(\vb 0)=0$），填写$U(1,2,3)$。
+    设${\vb F=(y+z,\ x+z,\ x+y)}$。验证它在全空间上有标量势，用沿线段积分的式子求出$U$，取${U(\vb 0)=0}$。填写$U(1,2,3)$。
   answer:
     type: number
     value: -11
   hints:
     - |
-      $\curl\vb F=(1-1,\ 1-1,\ 1-1)=\vb 0$；全空间是以原点为中心的星形区域，用$U(\vb r)=-\int_0^1\vb F(t\vb r)\cdot\vb r\,\dd t$。
+      先看旋度是不是处处为零。全空间是以原点为中心的星形区域，可以沿从原点出发的线段积分。
     - |
-      $\vb F(t\vb r)=t(y+z,\ x+z,\ x+y)$，和$\vb r$的点积是$t(2xy+2xz+2yz)$。
+      ${\curl\vb F=(1-1,\ 1-1,\ 1-1)=\vb 0}$。线段上${\vb F(t\vb r)=t(y+z,\ x+z,\ x+y)}$，它和$\vb r$的点积是$t(2xy+2xz+2yz)$。
     - |
-      $\int_0^1t\,\dd t=\frac12$，$U=-(xy+xz+yz)$，$U(1,2,3)=-(2+3+6)=-11$。
+      ${\int_0^1t\,\dd t=\frac12}$，再取负号，得${U=-(xy+xz+yz)}$。
+
+      所以${U(1,2,3)=-(2+3+6)=-11}$。
   solution: |
-    $\curl\vb F=\vb 0$。$U(\vb r)=-\int_0^1t(2xy+2xz+2yz)\dd t=-(xy+xz+yz)$，$U(1,2,3)=-11$。验算：$-\nabla U=(y+z,\ x+z,\ x+y)=\vb F$。
+    ${\curl\vb F=\vb 0}$，全空间单连通，所以有标量势。沿线段积分，
+
+    $$
+    U(\vb r)=-\int_0^1t(2xy+2xz+2yz)\,\dd t=-(xy+xz+yz) ,
+    $$
+
+    ${U(1,2,3)=-11}$。验算：${-\nabla U=(y+z,\ x+z,\ x+y)=\vb F}$。
 
 - id: p4
   tier: medium
   statement: |
-    $\vb G=(0,0,2)$。按讲解的构造（$x_0=y_0=0$）求出它的一个矢量势$\vb A_1$；$\vb A_2=\frac12\vb G\times\vb r$是另一个。求函数$\chi$使$\vb A_1-\vb A_2=\nabla\chi$、$\chi(\vb 0)=0$，填写$\chi(2,3,1)$。
+    设${\vb G=(0,0,2)}$。它的一个矢量势$\vb A_1$按讲解的构造求，取${x_0=y_0=0}$。另一个是${\vb A_2=\frac12\vb G\times\vb r}$。
+
+    求函数$\chi$，使${\vb A_1-\vb A_2=\nabla\chi}$，并且${\chi(\vb 0)=0}$。填写$\chi(2,3,1)$。
   answer:
     type: number
     value: 6
   hints:
     - |
-      讲解的构造：$A_2=\int_0^xG_3\,\dd t=2x$，$A_3=-\int_0^xG_2\,\dd t+\int_0^yG_1(0,s,z)\dd s=0$，所以$\vb A_1=(0,\ 2x,\ 0)$。
+      先把两个矢量势都算出来，相减，再看差是哪个函数的梯度。
     - |
-      $\vb A_2=\frac12(0,0,2)\times(x,y,z)=(-y,\ x,\ 0)$；两个的旋度都是$(0,0,2)$。
+      讲解的构造里，第二个分量是${\int_0^x2\,\dd t=2x}$，第三个分量里$G_1$、$G_2$都是零。所以${\vb A_1=(0,\ 2x,\ 0)}$。
+
+      另一个是${\vb A_2=\frac12(0,0,2)\times(x,y,z)=(-y,\ x,\ 0)}$。
     - |
-      $\vb A_1-\vb A_2=(y,\ x,\ 0)=\nabla(xy)$，$\chi=xy$，$\chi(2,3,1)=6$。
+      ${\vb A_1-\vb A_2=(y,\ x,\ 0)=\nabla(xy)}$，所以${\chi=xy}$，${\chi(2,3,1)=6}$。
   solution: |
-    $\vb A_1=(0,2x,0)$，$\vb A_2=(-y,x,0)$，旋度都是$(0,0,2)$。差$(y,x,0)=\nabla(xy)$，所以$\chi=xy$，$\chi(2,3,1)=6$。两个矢量势差一个梯度，正是「矢量势不唯一」的样子。
+    ${\vb A_1=(0,2x,0)}$，${\vb A_2=(-y,x,0)}$，两个的旋度都是$(0,0,2)$。
+
+    它们的差是${(y,x,0)=\nabla(xy)}$，又${\chi(\vb 0)=0}$，所以${\chi=xy}$。代入得${\chi(2,3,1)=6}$。
+
+    两个矢量势看上去很不一样：一个的箭头全朝$y$方向，另一个绕着$z$轴转。它们只差一个梯度，描述的是同一个$\vb G$。
 
 - id: p5
   tier: hard
   statement: |
-    以原点为中心的星形区域上，$\divg\vb G=0$时，$\vb A(\vb r)=\int_0^1t\,\vb G(t\vb r)\times\vb r\,\dd t$是$\vb G$的一个矢量势。
+    在以原点为中心的星形区域上，$\vb G$有连续的偏导数，${\divg\vb G=0}$。这时$\vb G$有一个矢量势是
 
-    （1）$\vb G$是常向量$\vb B$时，用这个式子求$\vb A$，并验证$\curl\vb A=\vb B$。（2）$\vb G=(y,\ z,\ x)$时，求$\vb A$并验证$\curl\vb A=\vb G$。（3）它和例 1 求出的矢量势差一个梯度吗？
+    $$
+    \vb A(\vb r)=\int_0^1t\,\vb G(t\vb r)\times\vb r\,\dd t .
+    $$
+
+    （1）$\vb G$是常向量$\vb B$时，用这个式子求$\vb A$。再验证它的旋度是$\vb B$。
+
+    （2）${\vb G=(y,\ z,\ x)}$时，求$\vb A$，并验证${\curl\vb A=\vb G}$。
+
+    （3）第（2）问求出的矢量势，和例 1 求出的差一个梯度吗？
   hints:
     - |
-      （1）$\int_0^1t\,\dd t=\frac12$，$\vb A=\frac12\vb B\times\vb r$；用$\curl(\vb B\times\vb r)=2\vb B$，或者按分量算。
+      （1）常向量可以提到积分号外面，剩下的只对$t$积分。
+
+      （2）先写出$\vb G(t\vb r)$，把$t$提出来。
+
+      （3）两个矢量势相减，差的旋度是什么？全空间是单连通的。
     - |
-      （2）$\vb G(t\vb r)=t(y,z,x)$，$t\vb G(t\vb r)\times\vb r=t^2\,(y,z,x)\times(x,y,z)=t^2(z^2-xy,\ x^2-yz,\ y^2-zx)$。
+      （1）${\vb A=\frac12\vb B\times\vb r}$，按分量写出来再求旋度。
+
+      （2）${\vb G(t\vb r)=t(y,z,x)}$。叉积是${(y,z,x)\times(x,y,z)=(z^2-xy,\ x^2-yz,\ y^2-zx)}$。
+
+      （3）差是某个函数的梯度。可以沿线段积分，把这个函数求出来。
     - |
-      （3）两个矢量势的差旋度为零，全空间单连通，所以差是某个函数的梯度；可以把这个函数求出来。
+      （1）$\vb B$是常向量，所以${\vb A=\int_0^1t\,\dd t\;\vb B\times\vb r=\frac12\vb B\times\vb r}$。设${\vb B=(B_1,B_2,B_3)}$，
+
+      $$
+      \vb B\times\vb r=(B_2z-B_3y,\ B_3x-B_1z,\ B_1y-B_2x) .
+      $$
+
+      它的旋度的第一个分量是第三个分量对$y$求导，减去第二个分量对$z$求导，得${B_1-(-B_1)=2B_1}$。轮换字母，另两个是$2B_2$、$2B_3$。乘上$\frac12$，就是${\curl\vb A=\vb B}$。
+
+      （2）${\vb G(t\vb r)=t(y,z,x)}$，被积式是$t^2$乘上叉积。${\int_0^1t^2\,\dd t=\frac13}$，所以
+
+      $$
+      \vb A=\frac13(z^2-xy,\ x^2-yz,\ y^2-zx) .
+      $$
+
+      验证，旋度的三个分量依次是
+
+      $$
+      \frac13\bigl(2y-(-y)\bigr)=y,\quad\frac13\bigl(2z-(-z)\bigr)=z,\quad\frac13\bigl(2x-(-x)\bigr)=x ,
+      $$
+
+      正是$\vb G$。
+
+      （3）差一个梯度。两个矢量势的旋度都是$\vb G$，所以差的旋度处处为零。差的各分量都是多项式，偏导数连续，全空间又单连通。由讲解里标量势的定理，差是某个函数的梯度。
+
+      也可以直接求出来。第（2）问的$\vb A$减去例 1 的$\bigl(0,\ \frac{x^2}2,\ \frac{y^2}2-xz\bigr)$，得
+
+      $$
+      \Bigl(\frac{z^2-xy}3,\ -\frac{x^2}6-\frac{yz}3,\ -\frac{y^2}6+\frac{2xz}3\Bigr)=\nabla\chi ,
+      $$
+
+      其中
+
+      $$
+      \chi=\frac{xz^2}3-\frac{x^2y}6-\frac{y^2z}6 .
+      $$
+
+      对$x$、$y$、$z$各求一次偏导数，就能核对。
   reference: |
     （1）$\vb A=\int_0^1t\,\dd t\cdot\vb B\times\vb r=\frac12\vb B\times\vb r$。$\vb B=(B_1,B_2,B_3)$时$\vb B\times\vb r=(B_2z-B_3y,\ B_3x-B_1z,\ B_1y-B_2x)$，它的旋度的第一个分量是$B_1-(-B_1)=2B_1$，其余同理，所以$\curl\vb A=\vb B$。
 
-    （2）$\vb A=\frac13(z^2-xy,\ x^2-yz,\ y^2-zx)$。$\curl\vb A$的三个分量是$\frac13\bigl(2y-(-y)\bigr)=y$、$\frac13\bigl(2z-(-z)\bigr)=z$、$\frac13\bigl(2x-(-x)\bigr)=x$，正是$\vb G$。
+    （2）$\vb A=\frac13(z^2-xy,\ x^2-yz,\ y^2-zx)$。${\curl\vb A}$的三个分量是$\frac13\bigl(2y-(-y)\bigr)=y$、$\frac13\bigl(2z-(-z)\bigr)=z$、$\frac13\bigl(2x-(-x)\bigr)=x$，正是$\vb G$。
 
-    （3）例 1 的是$\bigl(0,\ \frac{x^2}2,\ \frac{y^2}2-xz\bigr)$。两者旋度相同，差的旋度为零，全空间单连通，所以差是梯度：差是$\bigl(\frac{z^2-xy}3,\ -\frac{x^2}6-\frac{yz}3,\ -\frac{y^2}6+\frac{2xz}3\bigr)=\nabla\chi$，$\chi=\frac{xz^2}3-\frac{x^2y}6-\frac{y^2z}6$。
+    （3）例 1 的是$\bigl(0,\ \frac{x^2}2,\ \frac{y^2}2-xz\bigr)$。两者旋度相同，差的旋度为零，全空间单连通，所以差是梯度：（2）的减去例 1 的，是$\bigl(\frac{z^2-xy}3,\ -\frac{x^2}6-\frac{yz}3,\ -\frac{y^2}6+\frac{2xz}3\bigr)=\nabla\chi$，$\chi=\frac{xz^2}3-\frac{x^2y}6-\frac{y^2z}6$。只说理由、没有求出$\chi$，也算对。
 
 - id: p6
   tier: hard
   statement: |
-    $\vb F=\frac{\uv r}{r^2}$，定义在去掉原点的空间里。（1）求它的标量势$U$，要求$r\to\infty$时$U\to0$；为什么在这个区域上它一定有标量势？（2）证明它在这个区域上没有矢量势。
+    ${\vb F=\frac{\uv r}{r^2}}$，定义在去掉原点的空间里。
+
+    （1）求它的标量势$U$，要求${r\to\infty}$时${U\to0}$。为什么在这个区域上，它一定有标量势？
+
+    （2）证明它在这个区域上没有矢量势。这里说的矢量势，要求有连续的偏导数。
   hints:
     - |
-      （1）$\nabla\frac1r=-\frac{\uv r}{r^2}$。去掉一个点的空间是单连通的。
+      （1）哪个只依赖$r$的函数，梯度是$-\frac{\uv r}{r^2}$？再看这个区域是不是单连通的。
+
+      （2）用反证法。假设有矢量势，去算$\vb F$穿过一张闭曲面的通量（flux）。
     - |
-      （2）假设有$\vb A$在去掉原点的空间里有连续的偏导数，$\curl\vb A=\vb F$。算$\vb F$穿过单位球面的通量，取外法向（outward normal）。
+      （1）${\nabla\frac1r=-\frac{\uv r}{r^2}}$。
+
+      （2）取单位球面，外法向（outward normal）。沿赤道把它切成上下两半，各用一次斯托克斯公式。两半的边界都是赤道，走向一样吗？
     - |
-      沿赤道把单位球面切成上下两半，各用斯托克斯公式（Stokes' theorem）：两半的边界都是赤道，走向相反。
+      （1）${\pdv{}x\frac1r=-\frac x{r^3}}$，另两个分量同理，所以${\nabla\frac1r=-\frac{\vb r}{r^3}=-\frac{\uv r}{r^2}}$。取${U=\frac1r}$，就有${-\nabla U=\vb F}$，而且它在无穷远趋于零。
+
+      一定有的理由：去掉一个点的空间是单连通的，$\vb F$在那里有连续的偏导数。它的旋度处处为零：${\vb F=-\nabla\frac1r}$，梯度的旋度恒为零。由讲解的定理，标量势一定存在。
+
+      就算不先写出$\frac1r$，直接求$\frac{\vb r}{r^3}$的旋度，也得到零。例如第一个分量是${-\frac{3zy}{r^5}+\frac{3yz}{r^5}=0}$，另两个同理。
+
+      （2）假设有矢量势$\vb A$，在去掉原点的空间里${\curl\vb A=\vb F}$。单位球面整个在这个区域里，取外法向。球面上${\vb F\cdot\vb n=1}$，面积是$4\pi$，所以通量是$4\pi$。
+
+      再用另一种办法算这个通量。沿赤道把球面切成上半$S_1$、下半$S_2$，法向量仍朝外。由斯托克斯公式，每一半的通量等于$\vb A$沿它的边界的环量：
+
+      - $S_1$的边界正向（positive orientation），从上往下看是逆时针。
+      - $S_2$的边界正向，从上往下看是顺时针。
+
+      两条是同一个赤道，走向相反，环量互为相反数，加起来是零。可通量是$4\pi$，矛盾。
+
+      所以$\vb F$在这个区域上没有矢量势，尽管它的散度处处为零。问题出在原点：球面包着一个洞，在区域里缩不成一点。
   reference: |
     （1）$-\nabla\frac1r=\frac{\uv r}{r^2}$，所以$U=\frac1r$，它在无穷远趋于零。去掉一个点的空间是单连通的，$\curl\vb F=\vb 0$，由讲解的定理，标量势一定存在；这里直接写出来了。
 
@@ -107,41 +204,130 @@
 - id: p7
   tier: thinking
   statement: |
-    去掉$z$轴的空间里，$\vb G=\frac{(-y,\ x,\ 0)}{x^2+y^2}$。（1）为什么它在这个区域上没有标量势？（2）再去掉半平面$\{y=0,\ x\le0\}$，剩下的区域上，$U=-\varphi$（$\varphi$是方位角，取值在$-\pi$到$\pi$之间）是不是它的标量势？
+    去掉$z$轴的空间里，${\vb G=\frac{(-y,\ x,\ 0)}{x^2+y^2}}$。
 
-    （3）电磁学里，无限长螺线管外的磁矢势是$\frac\Phi{2\pi}\vb G$，$\Phi$是管里的磁通量（见[磁矢势](lesson:physics.electromagnetism.vector-potential)第 6 题）。用（1）（2）说明：在不绕管一圈的区域里，它是一个梯度；在绕管一圈的区域里，它不是。
+    （1）为什么它在这个区域上没有标量势？
+
+    （2）再去掉半平面$\{y=0,\ x\le0\}$。剩下的区域上，方位角$\varphi$取$-\pi$到$\pi$之间的值。${U=-\varphi}$是不是$\vb G$的标量势？
+
+    （3）电磁学里，无限长螺线管外的磁矢势是$\frac\Phi{2\pi}\vb G$，$\Phi$是管里的磁通量，不为零（见[磁矢势](lesson:physics.electromagnetism.vector-potential)第 6 题）。在管外取一块区域。用（1）（2）说明：区域里没有绕着管子转的闭曲线时，它是一个梯度。有这样的闭曲线时，它不是。
   hints:
     - |
-      （1）绕$z$轴一圈的环量是$2\pi$；有标量势的话，沿闭曲线的环量是零。
+      （1）有标量势的话，沿闭曲线的环量应当是多少？挑一条闭曲线算一算。
+
+      （2）要验证的是${\nabla\varphi=\vb G}$，还要看$\varphi$在剩下的区域上是不是处处连续。
+
+      （3）沿一条闭曲线走一圈，方位角总共变了多少？
     - |
-      （2）柱坐标（cylindrical coordinates）里$\nabla\varphi=\frac1s\uv\varphi$（见[柱坐标与球坐标下的梯度、散度和旋度](lesson:math.vector-calculus.curvilinear-coordinates#thm-curvilinear-gradient)），而$\vb G=\frac1s\uv\varphi$。去掉半平面以后，$\varphi$在剩下的区域上是单值、光滑的。
+      （1）绕$z$轴一圈的环量是$2\pi$。
+
+      （2）在${x>0}$处，${\varphi=\arctan\frac yx}$。别处可以改用$-\arctan\frac xy$加一个常数。
+
+      （3）沿一条曲线，$\vb G$的积分就是方位角的总增量。
     - |
-      （3）不绕管一圈的区域里，$\frac\Phi{2\pi}\vb G=\nabla\bigl(\frac\Phi{2\pi}\varphi\bigr)$；绕管一圈，环量是$\Phi\ne0$。
+      （1）有标量势$U$的话，沿任何闭曲线的环量是${U(A)-U(A)=0}$。可是沿单位圆${\vb r=(\cos t,\sin t,0)}$走一圈，${\vb G\cdot\vb r'=1}$，环量是$2\pi$，矛盾。
+
+      这和讲解的定理不冲突。去掉$z$轴的空间不是单连通的，旋度为零推不出有标量势。
+
+      （2）是。先看${\nabla\varphi=\vb G}$。${x>0}$处${\varphi=\arctan\frac yx}$，求偏导数得
+
+      $$
+      \pdv\varphi x=\frac{-y}{x^2+y^2},\qquad\pdv\varphi y=\frac x{x^2+y^2},\qquad\pdv\varphi z=0 .
+      $$
+
+      另外两块，求出来一样：
+
+      - ${y>0}$处，${\varphi=\frac\pi2-\arctan\frac xy}$。
+      - ${y<0}$处，${\varphi=-\frac\pi2-\arctan\frac xy}$。
+
+      这三块合起来，正好是剩下的整个区域。
+
+      再看$\varphi$。去掉半平面以后，每一点的$\varphi$只有一个值，在$-\pi$和$\pi$之间，偏导数处处连续。所以${-\nabla(-\varphi)=\vb G}$，$-\varphi$是标量势。
+
+      这和第（1）问也不矛盾。绕$z$轴的圈都要穿过那张半平面，已经不在剩下的区域里了。
+
+      （3）沿管外的一条曲线走，$\vb G$的积分是方位角的总增量：由第（2）问，在每一小段上，$\vb G$都是方位角的梯度。走一圈闭曲线，方位角回到同一个方向，总增量是$2\pi$的整数倍$2\pi n$，$n$就是绕管子的净圈数。所以$\frac\Phi{2\pi}\vb G$的环量是$n\Phi$。
+
+      区域里有绕着管子转的闭曲线，就有一条${n\ne0}$，环量不是零。照第（1）问的理由，它在这块区域上不是任何函数的梯度。
+
+      区域里没有这样的闭曲线，每条闭曲线都有${n=0}$，环量都是零。这时它是保守场，所以是一个梯度。去掉第（2）问的半平面就是一例，那里它是$\frac\Phi{2\pi}\varphi$的梯度。
+
+      电磁学那一题说的就是这件事：规范变换只能在切开的区域里把管外的磁矢势变成零，在整个管外做不到。
   reference: |
     （1）沿单位圆$x^2+y^2=1$、$z=0$逆时针一圈，$\vb G\cdot\dd\vb r=\dd t$，环量是$2\pi$。如果$\vb G=-\nabla U$，沿闭曲线的环量是$U(A)-U(A)=0$，矛盾。区域不单连通，旋度为零推不出有标量势。
 
-    （2）是。去掉半平面$\{y=0,x\le0\}$以后，方位角$\varphi\in(-\pi,\pi)$在剩下的区域上单值、光滑，$\nabla\varphi=\frac1s\uv\varphi=\frac{(-y,x,0)}{x^2+y^2}=\vb G$（柱坐标下的梯度公式见[柱坐标与球坐标下的梯度、散度和旋度](lesson:math.vector-calculus.curvilinear-coordinates#thm-curvilinear-gradient)），所以$\vb G=-\nabla(-\varphi)$。剩下的区域里没有绕$z$轴一圈的曲线，（1）的矛盾不出现。
+    （2）是。去掉半平面$\{y=0,x\le0\}$以后，方位角$\varphi\in(-\pi,\pi)$在剩下的区域上单值、光滑，$\nabla\varphi=\frac1s\uv\varphi=\frac{(-y,x,0)}{x^2+y^2}=\vb G$（可以直接对$\arctan\frac yx$、$-\arctan\frac xy$求偏导数，柱坐标下的梯度公式见[柱坐标与球坐标下的梯度、散度和旋度](lesson:math.vector-calculus.curvilinear-coordinates#thm-curvilinear-gradient)），所以$\vb G=-\nabla(-\varphi)$。剩下的区域里没有绕$z$轴一圈的曲线，（1）的矛盾不出现。
 
-    （3）管外$\frac\Phi{2\pi}\vb G$的旋度为零（管外没有磁场）。在去掉半平面的区域里，它是$\nabla\bigl(\frac\Phi{2\pi}\varphi\bigr)$，是一个梯度；绕管一圈，环量是$\frac\Phi{2\pi}\cdot2\pi=\Phi\ne0$，所以在绕管一圈的区域上它不是任何单值函数的梯度。这就是电磁学那一题里规范变换只能在局部把它变成零的原因。
+    （3）管外$\frac\Phi{2\pi}\vb G$的旋度为零（管外没有磁场）。沿闭曲线的环量是$\frac\Phi{2\pi}$乘方位角的总增量，即$n\Phi$，$n$是绕管的净圈数。没有绕管的闭曲线时环量都是零，它是梯度；去掉半平面的区域里它是$\nabla\bigl(\frac\Phi{2\pi}\varphi\bigr)$。有绕管的闭曲线时环量不为零，它不是任何单值函数的梯度。只用去掉半平面的区域和绕一圈的闭曲线说明，也算对。这就是电磁学那一题里规范变换只能在局部把它变成零的原因。
 
 - id: p8
   tier: thinking
   statement: |
-    去掉$z$轴的负半轴$\{(0,0,z):z\le0\}$（包括原点），剩下的区域上，$\vb A=\frac{1-\cos\theta}{r\sin\theta}\uv\varphi$，这里用的是球坐标（spherical coordinates）。
+    从空间里去掉$z$轴的负半轴$\{(0,0,z):z\le0\}$，原点也去掉。剩下的区域上，用球坐标（spherical coordinates）写出
 
-    （1）用球坐标下的旋度公式（见[柱坐标与球坐标下的梯度、散度和旋度](lesson:math.vector-calculus.curvilinear-coordinates)）验证$\curl\vb A=\frac{\uv r}{r^2}$。（2）$\vb A$在哪里出问题？这和第 6 题矛盾吗？
+    $$
+    \vb A=\frac{1-\cos\theta}{r\sin\theta}\uv\varphi .
+    $$
 
-    （3）$\vb A'=-\frac{1+\cos\theta}{r\sin\theta}\uv\varphi$呢？$\vb A-\vb A'$是什么？
+    （1）场只有$\uv\varphi$分量$A_\varphi$，它又不含$\varphi$时，球坐标的旋度公式是（见[柱坐标与球坐标下的梯度、散度和旋度](lesson:math.vector-calculus.curvilinear-coordinates#thm-curvilinear-curl)）
+
+    $$
+    \curl\vb A=\frac1{r\sin\theta}\pdv{}\theta(\sin\theta\,A_\varphi)\,\uv r-\frac1r\pdv{}r(rA_\varphi)\,\uv\theta .
+    $$
+
+    用它验证${\curl\vb A=\frac{\uv r}{r^2}}$。
+
+    （2）$\vb A$在哪里出问题？这和第 6 题矛盾吗？
+
+    （3）换成${\vb A'=-\frac{1+\cos\theta}{r\sin\theta}\uv\varphi}$呢？$\vb A-\vb A'$是什么？
   hints:
     - |
-      （1）只有$A_\varphi$不为零。$\uv r$分量是$\frac1{r\sin\theta}\pdv{}\theta(\sin\theta\,A_\varphi)=\frac1{r\sin\theta}\pdv{}\theta\frac{1-\cos\theta}r$；$\uv\theta$分量是$-\frac1r\pdv{}r(rA_\varphi)$，而$rA_\varphi$不含$r$。
+      （1）先写出$\sin\theta\,A_\varphi$和$rA_\varphi$，各化简一下。
+
+      （2）分别看靠近$z$轴的正半轴（$\theta$趋于$0$）和负半轴的地方。再看第 6 题用到的球面还在不在区域里。
+
+      （3）照第（1）（2）问做。差是第 7 题见过的场。
     - |
-      （2）$\theta\to0$时$\frac{1-\cos\theta}{\sin\theta}\to0$，$\theta\to\pi$时它趋于无穷：$\vb A$只在负半轴上出问题。去掉负半轴以后，单位球面不在区域里。
+      （1）${\sin\theta\,A_\varphi=\frac{1-\cos\theta}r}$。$rA_\varphi$不含$r$。
+
+      （2）${\frac{1-\cos\theta}{\sin\theta}=\tan\frac\theta2}$，看它在两头的极限。
+
+      （3）${\vb A-\vb A'=\frac2{r\sin\theta}\uv\varphi}$。$r\sin\theta$是到$z$轴的距离。
     - |
-      （3）$\vb A'$只在正半轴上出问题。$\vb A-\vb A'=\frac2{r\sin\theta}\uv\varphi$，球坐标里$\nabla\varphi=\frac1{r\sin\theta}\uv\varphi$。
+      （1）${\sin\theta\,A_\varphi=\frac{1-\cos\theta}r}$，对$\theta$求导得$\frac{\sin\theta}r$。所以$\uv r$分量是${\frac1{r\sin\theta}\cdot\frac{\sin\theta}r=\frac1{r^2}}$。
+
+      ${rA_\varphi=\frac{1-\cos\theta}{\sin\theta}}$不含$r$，所以$\uv\theta$分量是零。合起来，在$z$轴以外${\curl\vb A=\frac{\uv r}{r^2}}$。
+
+      正半轴也在区域里，球坐标的公式在那里不能用，换回直角坐标看。${\uv\varphi=\frac{(-y,x,0)}{r\sin\theta}}$，${1-\cos^2\theta=\sin^2\theta}$，代进去化简，得
+
+      $$
+      \vb A=\frac{(-y,\ x,\ 0)}{r^2(1+\cos\theta)}=\frac{(-y,\ x,\ 0)}{r(r+z)} .
+      $$
+
+      正半轴上${r+z=2z>0}$，式子有意义，连同偏导数都连续。等式两边都连续，所以在正半轴上也成立。
+
+      （2）只在负半轴上出问题。${\frac{1-\cos\theta}{\sin\theta}=\tan\frac\theta2}$。$\theta$趋于$0$时它趋于零，正半轴附近没有毛病。$\theta$趋于$\pi$时它趋于无穷，负半轴上没有定义。
+
+      和第 6 题不矛盾。那里的区域只去掉了原点，这里去掉了整条负半轴。包住原点的球面都要碰到负半轴，不整个在这里的区域里。第 6 题的矛盾来自这样一张球面的通量，在这里就用不上。
+
+      这和讲解也对得上。这个区域是以$(0,0,1)$为中心的星形区域，把原点挪到那里，第 5 题的式子也给出一个矢量势。
+
+      （3）$\vb A'$同样验证。${\sin\theta\,A'_\varphi=-\frac{1+\cos\theta}r}$，对$\theta$求导还是$\frac{\sin\theta}r$。$rA'_\varphi$也不含$r$。所以旋度也是$\frac{\uv r}{r^2}$。
+
+      它在负半轴附近没有毛病，只在正半轴上出问题。
+
+      两个都有定义的地方，是去掉整条$z$轴的空间。那里
+
+      $$
+      \vb A-\vb A'=\frac{(1-\cos\theta)+(1+\cos\theta)}{r\sin\theta}\uv\varphi=\frac2{r\sin\theta}\uv\varphi=\frac{2(-y,\ x,\ 0)}{x^2+y^2} .
+      $$
+
+      它是第 7 题那个场的两倍。在没有绕$z$轴的圈的区域里，它是$2\varphi$的梯度，两个矢量势只差一个规范变换。绕$z$轴一圈，它的环量是$4\pi$，所以在去掉整条$z$轴的空间上，它不是一个梯度。这个$4\pi$，正是$\frac{\uv r}{r^2}$穿过整个球面的通量。
+
+      合起来看：一个磁单极的磁场，用一个矢量势盖不住整个外面，用两个就可以。狄拉克 1931 年讨论磁单极时，用的就是这类矢量势。
   reference: |
-    （1）$\sin\theta\,A_\varphi=\frac{1-\cos\theta}r$，$\uv r$分量$=\frac1{r\sin\theta}\cdot\frac{\sin\theta}r=\frac1{r^2}$；$rA_\varphi=\frac{1-\cos\theta}{\sin\theta}$不含$r$，$\uv\theta$分量为零；$\uv\varphi$分量要用$A_r$、$A_\theta$，都是零。所以$\curl\vb A=\frac{\uv r}{r^2}$。
+    （1）$\sin\theta\,A_\varphi=\frac{1-\cos\theta}r$，$\uv r$分量$=\frac1{r\sin\theta}\cdot\frac{\sin\theta}r=\frac1{r^2}$；$rA_\varphi=\frac{1-\cos\theta}{\sin\theta}$不含$r$，$\uv\theta$分量为零；$\uv\varphi$分量要用$A_r$、$A_\theta$，都是零。所以$\curl\vb A=\frac{\uv r}{r^2}$。正半轴上由连续性得到，不提不扣分。
 
-    （2）$\frac{1-\cos\theta}{\sin\theta}=\tan\frac\theta2$：$\theta\to0$时趋于零，正半轴附近$\vb A$光滑（在正半轴上补成零向量）；$\theta\to\pi$时趋于无穷，负半轴上没有定义。不矛盾：第 6 题的区域是去掉原点的空间，包含负半轴；这里的区域去掉了整条负半轴，每个包住原点的球面都碰到它，不在区域里，「穿过包住原点的球面的通量是$4\pi$」用不上。这个区域以$(0,0,1)$为中心是星形区域，和讲解的结论一致。
+    （2）$\frac{1-\cos\theta}{\sin\theta}=\tan\frac\theta2$：$\theta\to0$时趋于零，正半轴附近$\vb A$光滑（在正半轴上补成零向量，$\vb A=\frac{(-y,x,0)}{r(r+z)}$）；$\theta\to\pi$时趋于无穷，负半轴上没有定义。不矛盾：第 6 题的区域是去掉原点的空间，包含负半轴（原点除外）；这里的区域去掉了整条负半轴，每个包住原点的球面都碰到它，不在区域里，「穿过包住原点的球面的通量是$4\pi$」用不上。这个区域以$(0,0,1)$为中心是星形区域，和讲解的结论一致。
 
-    （3）$\vb A'$只在正半轴上出问题，在去掉正半轴（包括原点）的区域上$\curl\vb A'=\frac{\uv r}{r^2}$。两个区域都有的地方（去掉整条$z$轴），$\vb A-\vb A'=\frac{(1-\cos\theta)+(1+\cos\theta)}{r\sin\theta}\uv\varphi=2\nabla\varphi$：在不绕$z$轴一圈的地方是梯度，正好是一个规范变换。这个矢量势是狄拉克（Dirac）1931 年讨论磁单极（magnetic monopole）时用的。
+    （3）$\vb A'$只在正半轴上出问题，在去掉正半轴（包括原点）的区域上$\curl\vb A'=\frac{\uv r}{r^2}$。两个区域都有的地方（去掉整条$z$轴），$\vb A-\vb A'=\frac{(1-\cos\theta)+(1+\cos\theta)}{r\sin\theta}\uv\varphi=\frac2{r\sin\theta}\uv\varphi$：在没有绕$z$轴的圈的区域里是$\nabla(2\varphi)$，正好是一个规范变换；绕一圈的环量是$4\pi$。这类矢量势是狄拉克（Dirac）1931 年讨论磁单极（magnetic monopole）时用的。

@@ -1,82 +1,135 @@
 - id: p1
   tier: easy
   statement: |
-    求$\iiint_{\R^3}(x+y^2+z^3)\,\delta^3(\vb r-\vb a)\dd V$，$\vb a=(2,-1,1)$。
+    设${\vb a=(2,-1,1)}$。求$\iiint_{\R^3}(x+y^2+z^3)\,\delta^3(\vb r-\vb a)\,\dd V$。
   answer:
     type: number
     value: 4
   hints:
     - |
-      被积函数连续，积分区域是全空间，一定包住$\vb a$，用筛选性质。
+      被积函数处处连续，积分区域是全空间，一定包住$\vb a$。用哪条性质？
     - |
-      结果就是被积函数在$\vb a=(2,-1,1)$处的值。
+      由筛选性质，结果就是${x+y^2+z^3}$在$\vb a$处的值。
     - |
-      $2+(-1)^2+1^3=4$。
+      把$(2,-1,1)$代进去，${2+(-1)^2+1^3=4}$。
   solution: |
-    由筛选性质，积分等于$x+y^2+z^3$在$(2,-1,1)$处的值：$2+1+1=4$。
+    由筛选性质，积分等于${x+y^2+z^3}$在$(2,-1,1)$处的值，也就是${2+1+1=4}$。
 
 - id: p2
   tier: easy
   statement: |
-    $V$是以原点为球心、半径为$2$的球。求$\iiint_V(x^2+y^2+z^2)\,\delta^3(\vb r-\vb a)\dd V$，$\vb a=(1,1,1)$。
+    $V$是以原点为球心、半径为$2$的球，${\vb a=(1,1,1)}$。求$\iiint_V(x^2+y^2+z^2)\,\delta^3(\vb r-\vb a)\,\dd V$。
   answer:
     type: number
     value: 3
   hints:
     - |
-      先看$\vb a$在不在$V$里：$|\vb a|=\sqrt3$。
+      先看$\vb a$在不在$V$里。
     - |
-      $\sqrt3<2$，$\vb a$在球里面，可以用筛选性质。
+      ${|\vb a|=\sqrt3<2}$，$\vb a$在球里面，可以用筛选性质。
     - |
-      结果是$x^2+y^2+z^2$在$(1,1,1)$处的值$3$。
+      结果是${x^2+y^2+z^2}$在$(1,1,1)$处的值，${1+1+1=3}$。
   solution: |
-    $|\vb a|=\sqrt3<2$，$\vb a$在$V$里面，由筛选性质，积分等于$1+1+1=3$。
+    ${|\vb a|=\sqrt3<2}$，所以$\vb a$在$V$里面。由筛选性质，积分等于${1+1+1=3}$。
 
 - id: p3
   tier: medium
   statement: |
-    $\vb a=\bigl(\frac\pi6,\frac\pi6,0\bigr)$。求$\iiint_{\R^3}\cos(x+y+z)\,\lap\frac1{|\vb r-\vb a|}\dd V$。
+    设${\vb a=\bigl(\frac\pi6,\frac\pi6,0\bigr)}$。求
+
+    $$
+    \iiint_{\R^3}\cos(x+y+z)\,\lap\frac1{|\vb r-\vb a|}\,\dd V .
+    $$
+
+    （保留两位小数）
   answer:
     type: number
     value: -2*pi
+  tolerance: { abs: 0.005 }
   hints:
     - |
-      $\lap\frac1{|\vb r-\vb a|}=-4\pi\delta^3(\vb r-\vb a)$（对$\vb r$求导）。
+      $\lap\frac1{|\vb r-\vb a|}$是一个点源。它在哪里，系数是多少，正还是负？
     - |
-      积分变成$-4\pi\iiint\cos(x+y+z)\,\delta^3(\vb r-\vb a)\dd V$，用筛选性质。
+      ${\lap\frac1{|\vb r-\vb a|}=-4\pi\delta^3(\vb r-\vb a)}$，代进去再用筛选性质。
     - |
-      $\cos\bigl(\frac\pi6+\frac\pi6+0\bigr)=\cos\frac\pi3=\frac12$，结果是$-2\pi$。
+      积分是$-4\pi$乘$\cos(x+y+z)$在$\vb a$处的值。${\cos\bigl(\frac\pi6+\frac\pi6+0\bigr)=\cos\frac\pi3=\frac12}$，所以结果是${-2\pi\approx-6.28}$。
   solution: |
-    由$\lap\frac1{|\vb r-\vb a|}=-4\pi\delta^3(\vb r-\vb a)$和筛选性质，积分$=-4\pi\cos\frac\pi3=-2\pi$。
+    由${\lap\frac1{|\vb r-\vb a|}=-4\pi\delta^3(\vb r-\vb a)}$和筛选性质，积分是
+
+    $$
+    -4\pi\cos\Bigl(\frac\pi6+\frac\pi6+0\Bigr)=-4\pi\cdot\frac12=-2\pi\approx-6.28 .
+    $$
+
+    要是只看$\vb a$以外，$\lap\frac1{|\vb r-\vb a|}$处处为零，就会错答成$0$。整个积分都来自$\vb a$这一点。
 
 - id: p4
   tier: medium
   statement: |
-    $\vb b=(0,0,5)$，$\vb F=3\frac{\uv r}{r^2}+\frac{\vb r-\vb b}{|\vb r-\vb b|^3}$。求$\vb F$穿过以原点为球心、半径为$2$的球面（外法向）的通量。
+    设${\vb b=(0,0,5)}$，
+
+    $$
+    \vb F=3\,\frac{\uv r}{r^2}+\frac{\vb r-\vb b}{|\vb r-\vb b|^3} .
+    $$
+
+    求$\vb F$穿过以原点为球心、半径为$2$的球面的通量，取外法向。（保留两位小数）
   answer:
     type: number
     value: 12*pi
+  tolerance: { abs: 0.005 }
   hints:
     - |
-      $\divg\vb F=3\cdot4\pi\delta^3(\vb r)+4\pi\delta^3(\vb r-\vb b)$：两个点源，一个在原点，一个在$\vb b$。
+      $\vb F$是两个点源的场加起来。两个点源各在哪里？哪一个被球面包住？
     - |
-      由散度定理，通量等于$\divg\vb F$在球里的积分，只有包在球里的点源算数。
+      ${\divg\vb F=12\pi\,\delta^3(\vb r)+4\pi\,\delta^3(\vb r-\vb b)}$。通量等于它在球里的积分，只有包在球里的点源算数。
     - |
-      原点在球里，$\vb b$离原点$5>2$，在球外；结果是$3\cdot4\pi=12\pi$。
+      原点在球里。$\vb b$离原点$5$，在球外。所以只剩第一项，通量是${12\pi\approx37.70}$。
   solution: |
-    由散度定理，通量$=\iiint_V\divg\vb F\,\dd V=12\pi\iiint_V\delta^3(\vb r)\dd V+4\pi\iiint_V\delta^3(\vb r-\vb b)\dd V=12\pi+0=12\pi$。第二项的场在球上处处光滑、散度为零，穿过球面的通量是零。
+    两项分别是在原点和在$\vb b$的点源。通量等于${\divg\vb F}$在球$V$里的积分：
+
+    $$
+    \begin{aligned}
+    &12\pi\iiint_V\delta^3(\vb r)\,\dd V+4\pi\iiint_V\delta^3(\vb r-\vb b)\,\dd V\\
+    &=12\pi+0=12\pi\approx37.70 .
+    \end{aligned}
+    $$
+
+    第二个点源在球外。它的场穿过球面，从一侧进，从另一侧出，净通量是零。
 
 - id: p5
   tier: hard
   statement: |
-    平面上记$\delta^2(\vb r)=\delta(x)\delta(y)$，它在原点以外为零，在包住原点的区域上积分为$1$。证明$\divg\frac{(x,y)}{x^2+y^2}=2\pi\delta^2(\vb r)$：对平面上原点不在边界上的区域$D$，往外的通量$\oint_{\partial D}\vb F\cdot\vb n\,\dd s$在原点属于$D$时是$2\pi$，不属于时是$0$。
+    平面上记${\delta^2(\vb r)=\delta(x)\delta(y)}$。它在原点以外为零，在包住原点的区域上积分为$1$。设
+
+    $$
+    \vb F=\frac{(x,y)}{x^2+y^2} .
+    $$
+
+    证明${\divg\vb F=2\pi\delta^2(\vb r)}$，意思如下。
+
+    在平面上任取一个有界区域$D$，它的边界分段光滑（piecewise smooth），不经过原点。往外的通量是$\oint_{\partial D}\vb F\cdot\vb n\,\dd s$。原点在$D$里时，它等于$2\pi$，不在时等于$0$。
   hints:
     - |
-      原点不在$D$里时，$\vb F$在$D$上光滑；算一下$\vb F$的散度，再用格林公式（Green's theorem）的通量形式。
+      照讲解里三维的证明做，把散度定理换成格林公式（Green's theorem）的通量形式。分原点在$D$外、在$D$里两种情形。
     - |
-      原点在$D$里时，挖掉以原点为圆心、半径为$\varepsilon$的小圆盘，剩下的区域里散度为零。
+      原点以外，$\vb F$的散度是零，先算出来。原点在$D$里时，挖掉以原点为圆心、半径为$\varepsilon$的小圆盘。
     - |
-      小圆上往外的单位法向量（unit normal vector）是$\frac{(x,y)}\varepsilon$，$\vb F\cdot\vb n=\frac1\varepsilon$，周长$2\pi\varepsilon$。
+      先算原点以外的散度。记${\vb F=(P,Q)}$，
+
+      $$
+      P_x+Q_y=\frac{y^2-x^2}{(x^2+y^2)^2}+\frac{x^2-y^2}{(x^2+y^2)^2}=0 .
+      $$
+
+      **原点不在$D$里**。$\vb F$在$D$和它的边界上有连续的偏导数。由[格林公式](lesson:math.vector-calculus.greens-theorem#thm-green-flux)的通量形式，往外的通量等于散度在$D$上的积分，所以是$0$。
+
+      **原点在$D$里**。取$\varepsilon$足够小，使以原点为圆心、半径为$\varepsilon$的圆盘整个在$D$里。把它挖掉，剩下的区域不含原点，散度处处为零。
+
+      对剩下的区域用通量形式。它的边界有两部分：$\partial D$，和小圆。在小圆上，剩下区域的朝外方向是指着原点的。所以，穿过$\partial D$往外的通量，减去穿过小圆背离原点的通量，等于零。
+
+      小圆上背离原点的单位法向量（unit normal vector）是$\frac{(x,y)}\varepsilon$，所以${\vb F\cdot\vb n=\frac{x^2+y^2}{\varepsilon\cdot\varepsilon^2}=\frac1\varepsilon}$。周长是$2\pi\varepsilon$，通量是$2\pi$。于是穿过$\partial D$的通量也是$2\pi$。
+
+      两种情形合起来，通量总等于${2\pi\iint_D\delta^2(\vb r)\,\dd A}$。这就是${\divg\vb F=2\pi\delta^2(\vb r)}$的意思。
+
+      和三维比一比：$2\pi$是单位圆的周长，$4\pi$是单位球面的面积。平面上圆周长和$r$成正比，所以场要按$\frac1r$减小，通量才不随圆的大小变。
   reference: |
     $\vb F=\frac{(x,y)}{x^2+y^2}$在原点以外$P_x+Q_y=\frac{y^2-x^2}{(x^2+y^2)^2}+\frac{x^2-y^2}{(x^2+y^2)^2}=0$。原点不在$D$里时，由[格林公式](lesson:math.vector-calculus.greens-theorem)的通量形式，通量$=\iint_D0\,\dd A=0$。
 
@@ -89,14 +142,36 @@
   statement: |
     $\delta_\varepsilon$在以原点为球心、半径为$\varepsilon$的球里等于$\frac3{4\pi\varepsilon^3}$，球外为零。
 
-    （1）$f$在原点附近连续，证明$\lim_{\varepsilon\to0}\iiint_{\R^3}f\,\delta_\varepsilon\dd V=f(\vb 0)$。（2）$V$是上半空间$z>0$，原点在它的边界上，求$\lim_{\varepsilon\to0}\iiint_V\delta_\varepsilon\dd V$。
+    （1）$f$在原点附近连续。证明${\lim_{\varepsilon\to0}\iiint_{\R^3}f\,\delta_\varepsilon\,\dd V=f(\vb 0)}$。
+
+    （2）$V$是上半空间${z>0}$，原点在它的边界上。求$\lim_{\varepsilon\to0}\iiint_V\delta_\varepsilon\,\dd V$。
   hints:
     - |
-      （1）$\iiint f\delta_\varepsilon\dd V$是$f$在小球上的平均值，它和$f(\vb 0)$的差不超过$f$在小球上和$f(\vb 0)$的最大偏差。
+      （1）$\frac3{4\pi\varepsilon^3}$是球的体积的倒数。这个积分是$f$的什么？
+
+      （2）上半空间切走小球的哪一部分？
     - |
-      $f$在原点连续，小球缩小时，这个最大偏差趋于零。
+      （1）积分是$f$在小球上的平均值。它和$f(\vb 0)$的差，不超过$f$在小球上偏离$f(\vb 0)$的最大值。
+
+      （2）积分是半个小球的体积乘$\frac3{4\pi\varepsilon^3}$。
     - |
-      （2）上半空间正好切走半个小球，积分是半个小球的体积乘$\frac3{4\pi\varepsilon^3}$。
+      （1）记小球为$B_\varepsilon$，它的体积是$\frac43\pi\varepsilon^3$，正好是$\delta_\varepsilon$在球里的值的倒数。所以这个积分是$f$在$B_\varepsilon$上的平均值。常数$f(\vb 0)$的平均值就是它自己，于是两者的差是
+
+      $$
+      \iiint_{\R^3}f\,\delta_\varepsilon\,\dd V-f(\vb 0)=\frac3{4\pi\varepsilon^3}\iiint_{B_\varepsilon}\bigl(f-f(\vb 0)\bigr)\,\dd V .
+      $$
+
+      任给一个正数$\eta$。$f$在原点连续，所以小球足够小时，球里处处有${|f-f(\vb 0)|<\eta}$。平均以后，右边的绝对值也不超过$\eta$。$\eta$可以任意小，所以极限是$f(\vb 0)$。
+
+      （2）平面${z=0}$过球心，上半空间正好切走半个小球，体积是$\frac23\pi\varepsilon^3$。所以积分是
+
+      $$
+      \frac23\pi\varepsilon^3\cdot\frac3{4\pi\varepsilon^3}=\frac12 .
+      $$
+
+      它和$\varepsilon$无关，极限就是$\frac12$。
+
+      原点在区域的边界上时，结果要看边界在原点附近的形状。换成三个坐标都为正的八分之一空间，同样算得$\frac18$。换一种不对称的尖峰，数还会变。所以积分区域的边界总是避开点源。
   reference: |
     （1）$\delta_\varepsilon$在小球$B_\varepsilon$里是常数，球的体积是$\frac43\pi\varepsilon^3$，所以$\iiint f\delta_\varepsilon\dd V=\frac1{|B_\varepsilon|}\iiint_{B_\varepsilon}f\,\dd V$是$f$在小球上的平均值。于是$\bigl|\iiint f\delta_\varepsilon\dd V-f(\vb 0)\bigr|\le\max_{B_\varepsilon}|f-f(\vb 0)|$，$f$在原点连续，右边趋于零。
 
@@ -105,38 +180,107 @@
 - id: p7
   tier: thinking
   statement: |
-    $\rho$是连续分布的密度，$f(\vb r)=\frac1{4\pi}\iiint\frac{\rho(\vb r')}{|\vb r-\vb r'|}\dd V'$。
+    密度$\rho$在一个有界区域外为零。记
 
-    （1）形式地推导$\lap f=-\rho$。
+    $$
+    f(\vb r)=\frac1{4\pi}\iiint\frac{\rho(\vb r')}{|\vb r-\vb r'|}\,\dd V' .
+    $$
 
-    （2）$\rho$在单位球里是$1$、外面是$0$。验证$f=\frac{3-r^2}6$（$r\le1$）、$f=\frac1{3r}$（$r\ge1$）在球里满足$\lap f=-1$、在球外满足$\lap f=0$，并且$f$和$f'$在$r=1$处都连续。
+    （1）形式地推导${\lap f=-\rho}$，允许把求导移进积分号。
 
-    （3）远处$f$像总量$Q$的点源，$f\approx\frac Q{4\pi r}$。对（2）核对这一点。
+    （2）取$\rho$在单位球里是$1$、外面是$0$。这时$f$只依赖$r$，分两段写：
+
+    - ${r\le1}$时，${f=\frac{3-r^2}6}$。
+    - ${r\ge1}$时，${f=\frac1{3r}}$。
+
+    验证在球里${\lap f=-1}$，在球外${\lap f=0}$。再验证$f$和$f'$在${r=1}$处都连续。
+
+    （3）离得很远时，$f$像总量为$Q$的点源，${f\approx\frac Q{4\pi r}}$。对第（2）问核对这一点。
   hints:
     - |
-      （1）对$\vb r$求拉普拉斯算子，移进积分号，$\lap\frac1{|\vb r-\vb r'|}=-4\pi\delta^3(\vb r-\vb r')$，再对$\vb r'$用筛选性质。
+      （1）对$\vb r$求拉普拉斯算子时，$\vb r'$当成常数。
+
+      （2）先求梯度，再求散度。球里的$f$可以写成直角坐标的多项式。
+
+      （3）总量就是密度的积分。
     - |
-      （2）只依赖$r$的函数$\lap f=f''+\frac2rf'$（见[柱坐标与球坐标下的梯度、散度和旋度](lesson:math.vector-calculus.curvilinear-coordinates)）。球里$f''+\frac2rf'=-\frac13-\frac23=-1$；球外$\lap\frac1r=0$。
+      （1）${\lap\frac1{|\vb r-\vb r'|}=-4\pi\delta^3(\vb r-\vb r')}$，再对$\vb r'$用筛选性质。
+
+      （2）球里${\nabla f=-\frac{\vb r}3}$，球外${\nabla f=-\frac{\uv r}{3r^2}}$。
+
+      （3）${Q=\frac43\pi}$。
     - |
-      （3）总量$Q=\frac43\pi$，$\frac Q{4\pi r}=\frac1{3r}$。
+      （1）求导是对$\vb r$的，移进积分号，$\rho(\vb r')$当成常数：
+
+      $$
+      \begin{aligned}
+      \lap f(\vb r)&=\frac1{4\pi}\iiint\rho(\vb r')\,\lap\frac1{|\vb r-\vb r'|}\,\dd V'\\
+      &=\frac1{4\pi}\iiint\rho(\vb r')\bigl(-4\pi\delta^3(\vb r-\vb r')\bigr)\,\dd V'=-\rho(\vb r) .
+      \end{aligned}
+      $$
+
+      最后一步是对$\vb r'$用筛选性质，把$\rho$在${\vb r'=\vb r}$处的值筛出来。
+
+      这里把$\delta^3$当普通函数移进了积分号，所以只是形式上的推导。$\rho$有连续的偏导数时，结论成立，严格的证明这里不给。只知道$\rho$连续还不够，$f$的二阶偏导数（second-order partial derivative）可能不存在。
+
+      （2）球里${f=\frac{3-x^2-y^2-z^2}6}$，所以${\nabla f=-\frac{\vb r}3}$，${\lap f=\divg\bigl(-\frac{\vb r}3\bigr)=-1}$。
+
+      球外${f=\frac1{3r}}$，所以${\nabla f=-\frac{\uv r}{3r^2}}$。原点以外$\frac{\uv r}{r^2}$的散度是零，所以${\lap f=0}$。
+
+      再看${r=1}$处：
+
+      - $f$：里面的式子给出${\frac{3-1}6=\frac13}$，外面的给出$\frac13$。
+      - 导数：里面是$-\frac r3$，外面是$-\frac1{3r^2}$，都给出$-\frac13$。
+
+      两边都接得上。二阶导数接不上：密度在球面处从$1$跳到$0$，$\lap f$也就跟着跳。
+
+      （3）总量是单位球的体积，${Q=\frac43\pi}$。于是${\frac Q{4\pi r}=\frac1{3r}}$，正是球外的$f$。
+
+      这里不只是近似，球外处处严格相等。从外面看，一个均匀的球和把它全部挤到球心的点源一样。换成形状不规则的一团，一般只在远处近似如此。
   reference: |
-    （1）$\lap f=\frac1{4\pi}\iiint\rho(\vb r')\lap\frac1{|\vb r-\vb r'|}\dd V'=\frac1{4\pi}\iiint\rho(\vb r')\bigl(-4\pi\delta^3(\vb r-\vb r')\bigr)\dd V'=-\rho(\vb r)$。这里把$\delta^3$当普通函数移进积分号，是形式推导；$\rho$连续时结论成立，严格的证明这里不给。
+    （1）$\lap f=\frac1{4\pi}\iiint\rho(\vb r')\lap\frac1{|\vb r-\vb r'|}\dd V'=\frac1{4\pi}\iiint\rho(\vb r')\bigl(-4\pi\delta^3(\vb r-\vb r')\bigr)\dd V'=-\rho(\vb r)$。这里把$\delta^3$当普通函数移进积分号，是形式推导；$\rho$有连续的偏导数、在有界区域外为零时结论成立，严格的证明这里不给。（$\rho$只是连续时，$f$未必有二阶偏导数。）
 
-    （2）球里$f=\frac{3-r^2}6$，$f'=-\frac r3$，$f''=-\frac13$，$\lap f=-\frac13+\frac2r\bigl(-\frac r3\bigr)=-1$；球外$f=\frac1{3r}$，在原点以外调和。$r=1$处，球里$f=\frac13$、$f'=-\frac13$，球外$f=\frac13$、$f'=-\frac1{3r^2}=-\frac13$，两边接上。
+    （2）球里$f=\frac{3-r^2}6$，$f'=-\frac r3$，$f''=-\frac13$，$\lap f=-\frac13+\frac2r\bigl(-\frac r3\bigr)=-1$（或直接$\divg(-\frac{\vb r}3)=-1$）；球外$f=\frac1{3r}$，在原点以外调和。$r=1$处，球里$f=\frac13$、$f'=-\frac13$，球外$f=\frac13$、$f'=-\frac1{3r^2}=-\frac13$，两边接上。
 
-    （3）$Q=\iiint\rho\,\dd V=\frac43\pi$，$\frac Q{4\pi r}=\frac1{3r}$，正是球外的$f$：从外面看，一团分布和把它全部挤到球心的点源一样。
+    （3）$Q=\iiint\rho\,\dd V=\frac43\pi$，$\frac Q{4\pi r}=\frac1{3r}$，正是球外的$f$：从外面看，均匀的球和把它全部挤到球心的点源一样。
 
 - id: p8
   tier: thinking
   statement: |
-    （1）$\lambda\ne0$，证明在积分的意义下$\delta^3(\lambda\vb r)=\frac1{|\lambda|^3}\delta^3(\vb r)$。（2）长度用米作单位时，$\delta^3(\vb r)$的单位是什么？点电荷的电荷密度（charge density）$q\,\delta^3(\vb r-\vb a)$的单位对不对？（3）一维的$\delta(\lambda x)$是$\delta(x)$的几倍？
+    （1）$\lambda$是不为零的常数。证明在积分的意义下，${\delta^3(\lambda\vb r)=\frac1{|\lambda|^3}\delta^3(\vb r)}$。
+
+    （2）长度用米作单位时，$\delta^3(\vb r)$的单位是什么？点电荷的电荷密度写成$q\,\delta^3(\vb r-\vb a)$，它的单位对不对？
+
+    （3）一维的$\delta(\lambda x)$是$\delta(x)$的几倍？它和第（1）问对得上吗？
   hints:
     - |
-      （1）在$\iiint f(\vb r)\,\delta^3(\lambda\vb r)\dd V$里换元$\vb u=\lambda\vb r$，体积元（volume element）$\dd V=\frac{\dd V_u}{|\lambda|^3}$。
+      （1）「在积分的意义下」是说：两边各乘一个连续函数再积分，结果一样。
+
+      （2）从${\iiint\delta^3\,\dd V=1}$看单位。
+
+      （3）和第（1）问同样做，再看$\delta^3$是怎样由三个一维的$\delta$乘出来的。
     - |
-      （2）$\iiint\delta^3\dd V=1$没有单位，$\dd V$的单位是$\mathrm m^3$。
+      （1）换元${\vb u=\lambda\vb r}$。每个方向伸缩$|\lambda|$倍，体积元（volume element）差$|\lambda|^3$倍。
+
+      （2）$1$是纯数，$\dd V$的单位是$\mathrm m^3$。
+
+      （3）一维换元只除一次$|\lambda|$。
     - |
-      （3）同样换元，一维只除一次$|\lambda|$。
+      （1）取一个在原点附近连续的$f$。换元${\vb u=\lambda\vb r}$，每个方向的长度变成原来的$|\lambda|$倍，体积变成$|\lambda|^3$倍。所以${\dd V=\frac{\dd V_u}{|\lambda|^3}}$，于是
+
+      $$
+      \iiint f(\vb r)\,\delta^3(\lambda\vb r)\,\dd V=\frac1{|\lambda|^3}\iiint f\Bigl(\frac{\vb u}\lambda\Bigr)\delta^3(\vb u)\,\dd V_u=\frac{f(\vb 0)}{|\lambda|^3} .
+      $$
+
+      $\frac1{|\lambda|^3}\delta^3(\vb r)$乘$f$再积分，得到的也是$\frac{f(\vb 0)}{|\lambda|^3}$。对每个这样的$f$都一样，所以两者在积分的意义下相等。
+
+      （2）$\iiint\delta^3(\vb r)\,\dd V$是纯数，$\dd V$的单位是$\mathrm m^3$。所以$\delta^3$的单位是$\mathrm m^{-3}$。电荷$q$的单位是库仑，$q\,\delta^3$的单位就是$\mathrm{C/m^3}$，正是电荷密度的单位，对得上。
+
+      （3）一维只有一个方向伸缩，同样换元，得${\delta(\lambda x)=\frac1{|\lambda|}\delta(x)}$，是$\delta(x)$的$\frac1{|\lambda|}$倍。
+
+      而${\delta^3(\lambda\vb r)=\delta(\lambda x)\,\delta(\lambda y)\,\delta(\lambda z)}$。三个因子各出一个$\frac1{|\lambda|}$，乘起来是$\frac1{|\lambda|^3}$，和第（1）问对得上。
+
+      单位也说明同一件事。米换成厘米，坐标的数值变成$100$倍，$\delta^3$的数值就变成原来的$\frac1{100^3}$。
   reference: |
     （1）换元$\vb u=\lambda\vb r$，$\dd V=\frac{\dd V_u}{|\lambda|^3}$（每个方向伸缩$|\lambda|$倍，雅可比行列式的绝对值是$|\lambda|^3$），$\iiint f(\vb r)\delta^3(\lambda\vb r)\dd V=\frac1{|\lambda|^3}\iiint f\bigl(\frac{\vb u}\lambda\bigr)\delta^3(\vb u)\dd V_u=\frac{f(\vb 0)}{|\lambda|^3}$，和$\frac1{|\lambda|^3}\delta^3(\vb r)$积出来一样。
 

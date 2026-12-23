@@ -58,11 +58,6 @@
 - `content/math/analysis/integrable-functions/problems.yaml:139`：第 7 题第 3 级提示「单调函数的间断点只有可数个」；改成「至多可数个」，同时给本题 `:137` 和 `content/math/analysis/nested-intervals/lesson.md:80` 的两条整节链接加锚点（`countable-sets#def-countable`、`uncountable-sets#def-uncountable`）；记在 plan.md:2105、2169、2454、2461（批次 26）
 - `content/math/analysis/nested-intervals/problems.yaml:154`：第 8 题题干用了「巴比伦算法（Babylonian method）」，这个名字只在 `bounded-monotone:109` 例 2 的标题里起过、没有锚点；照「术语规范」锚点那一条（plan.md:248），下次改到时换说法，或把定义写进讲解、加锚点、进表；记在 plan.md:2889（批次 27）
 
-#### 多变量微积分
-
-- `content/math/vector-calculus/delta-3d/problems.yaml:123`：第 7 题参考解答「$\rho$连续时结论成立」，条件比 `greens-functions` 定理 1 弱，不够；记在 plan.md:2310、2385（批次 26），2707、2824（批次 27）
-- `content/math/vector-calculus/divergence-theorem/lesson.md:8`：`minutes` 是 35，照现在的尺子约 17；等统一重估旧节时再改；记在 plan.md:2371、2378（批次 26）
-
 #### 复分析
 
 - `content/math/complex-analysis/power-series/lesson.md:67`：全节第一次出现的「像」没括注 image；记在 plan.md:1883、1891、1971、1974（批次 25），2461（批次 26）

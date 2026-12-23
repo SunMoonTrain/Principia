@@ -123,7 +123,7 @@ $f$的像是$S^1\times[0,1]$。正方形是闭长方体（closed box），由[�
 ::anchor{id="def-mobius-strip"}
 正方形$[0,1]^2$把每个$(0,y)$和$(1,1-y)$:term[粘合]{id="math.topology.gluing"}得到的空间，叫作:term[莫比乌斯带]{id="math.topology.mobius-strip"}（Möbius strip），也叫默比乌斯带。
 
-为什么这样定义：把纸条看成正方形，扭半圈以后，右端高$1-y$的地方贴上左端高$y$的地方。左右两边上的每一点都恰好在一对里，所以每个$\{(0,y),(1,1-y)\}$是一类，其余各点自成一类。[曲面积分与通量](lesson:math.vector-calculus.surface-integrals)说过它只有一面：沿中线绕一圈回来，法向量（normal vector）反了过来。例 2 把它放进$\R^3$，正是纸条的样子。
+为什么这样定义：把纸条看成正方形，扭半圈以后，右端高$1-y$的地方贴上左端高$y$的地方。左右两边上的每一点都恰好在一对里，所以每个$\{(0,y),(1,1-y)\}$是一类，其余各点自成一类。[曲面积分与通量](lesson:math.vector-calculus.surface-integrals)第 7 题说过它只有一面：沿中线绕一圈回来，法向量（normal vector）反了过来。例 2 把它放进$\R^3$，正是纸条的样子。
 
 反例：$(0,y)$改和$(1,y)$粘合，就是圆柱面。方向要不要紧，见常见误区。
 

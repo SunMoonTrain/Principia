@@ -7,133 +7,310 @@
     value: 6
   hints:
     - |
-      用格林公式，$P=0$，$Q=x$。
+      用格林公式，${P=0}$，${Q=x}$。
     - |
-      $Q_x-P_y=1$，积分等于矩形的面积。
+      ${Q_x-P_y=1}$，积分等于矩形的面积。
     - |
-      面积是$2\times3=6$。
+      面积是${2\times3=6}$，所以积分是$6$。
   solution: |
-    由格林公式，$\oint_Cx\,\dd y=\iint_D1\,\dd A=6$。直接算：只有右边$x=2$、$y$从$0$到$3$有贡献，$2\times3=6$，一致。
+    由格林公式，${\oint_Cx\,\dd y=\iint_D1\,\dd A=6}$。
+
+    也可以直接算，三条边都没有贡献：
+
+    - 上下两条边上${\dd y=0}$。
+    - 左边上${x=0}$。
+
+    只剩右边。那里${x=2}$，从下往上走了$3$，积分是${2\times3=6}$。两种算法一致。
 
 - id: p2
   tier: easy
   statement: |
-    $C$是以原点为圆心、半径为$2$的圆，逆时针。求$\oint_C(-y\,\dd x+3x\,\dd y)$。
+    $C$是以原点为圆心、半径为$2$的圆，逆时针。求$\oint_C(-y\,\dd x+3x\,\dd y)$。（可以填含$\pi$的式子，填小数时保留两位小数）
   answer:
     type: number
     value: 16*pi
+  tolerance: { abs: 0.005 }
   hints:
     - |
-      用格林公式，$P=-y$，$Q=3x$。
+      用格林公式，${P=-y}$，${Q=3x}$。
     - |
-      $Q_x-P_y=3-(-1)=4$，是常数。
+      ${Q_x-P_y=3-(-1)=4}$，是常数。
     - |
-      积分$=4\times$圆盘面积$=4\cdot4\pi=16\pi$。
+      圆盘的面积是${\pi\cdot2^2=4\pi}$，积分是${4\cdot4\pi=16\pi\approx50.27}$。
   solution: |
-    $Q_x-P_y=3+1=4$，由格林公式，积分$=\iint_D4\,\dd A=4\cdot\pi\cdot2^2=16\pi$。
+    ${Q_x-P_y=3-(-1)=4}$，是常数。由格林公式，积分是
+
+    $$
+    \iint_D4\,\dd A=4\cdot\pi\cdot2^2=16\pi\approx50.27 .
+    $$
+
+    旋度处处是$4$，所以环量就是$4$乘圆盘的面积。把圆移到别处，只要半径不变，答案也不变。
 
 - id: p3
   tier: medium
   statement: |
-    $C$是以$(0,0)$、$(1,0)$、$(0,1)$为顶点的三角形的边界，逆时针。求$\oint_Cxy\,\dd x+x^2\,\dd y$。
+    三角形的三个顶点是$(0,0)$、$(1,0)$、$(0,1)$。$C$是它的边界，逆时针。求$\oint_Cxy\,\dd x+x^2\,\dd y$。（可以填分数，也可以保留三位小数）
   answer:
     type: number
     value: 1/6
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      用格林公式：$P=xy$，$Q=x^2$，$Q_x-P_y=2x-x=x$。
+      用格林公式，${P=xy}$，${Q=x^2}$。
     - |
-      积分$=\iint_Tx\,\dd A$，$T$是$0\le x\le1$、$0\le y\le1-x$。
+      ${Q_x-P_y=2x-x=x}$。三角形是${0\le x\le1}$、${0\le y\le1-x}$，在它上面积$x$。
     - |
-      $\int_0^1x(1-x)\dd x=\frac12-\frac13=\frac16$。
+      ${\int_0^1\int_0^{1-x}x\,\dd y\dd x=\int_0^1x(1-x)\,\dd x=\frac12-\frac13=\frac16\approx0.167}$。
   solution: |
-    $Q_x-P_y=2x-x=x$，积分$=\int_0^1\int_0^{1-x}x\,\dd y\dd x=\int_0^1x(1-x)\dd x=\frac16$。
+    ${Q_x-P_y=2x-x=x}$。由格林公式，积分是
+
+    $$
+    \int_0^1\int_0^{1-x}x\,\dd y\dd x=\int_0^1x(1-x)\,\dd x=\frac12-\frac13=\frac16\approx0.167 .
+    $$
+
+    也可以逐边验算。底边上${y=0}$、${\dd y=0}$，左边上${x=0}$，都没有贡献。斜边从$(1,0)$走到$(0,1)$。在它上面${y=1-x}$，${\dd y=-\dd x}$，积分是
+
+    $$
+    \int_1^0\bigl[x(1-x)-x^2\bigr]\dd x=\int_0^1(2x^2-x)\,\dd x=\frac23-\frac12=\frac16 ,
+    $$
+
+    两种算法一致。
 
 - id: p4
   tier: medium
   statement: |
-    求$\vb F=(xy^2,\ x^2y)$穿过单位正方形$[0,1]\times[0,1]$的边界、往外的通量$\oint\vb F\cdot\vb n\,\dd s$。
+    求${\vb F=(xy^2,\ x^2y)}$穿过单位正方形$[0,1]\times[0,1]$的边界、往外的通量$\oint\vb F\cdot\vb n\,\dd s$。（可以填分数，也可以保留三位小数）
   answer:
     type: number
     value: 2/3
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      用通量形式：往外的通量等于$\iint_D(P_x+Q_y)\dd A$。
+      用通量形式，往外的通量等于散度的二重积分$\iint_D(P_x+Q_y)\,\dd A$。
     - |
-      $P_x+Q_y=y^2+x^2$。
+      ${P_x+Q_y=y^2+x^2}$。
     - |
-      $\int_0^1\int_0^1(x^2+y^2)\dd y\dd x=\frac13+\frac13=\frac23$。
+      ${\int_0^1\int_0^1(x^2+y^2)\,\dd y\dd x=\frac13+\frac13=\frac23\approx0.667}$。
   solution: |
-    由通量形式，通量$=\iint_D(y^2+x^2)\dd A=\frac13+\frac13=\frac23$。
+    由通量形式，通量是
+
+    $$
+    \iint_D(x^2+y^2)\,\dd A=\frac13+\frac13=\frac23\approx0.667 .
+    $$
+
+    也可以逐边验算。左边和下边上${\vb F=\vb0}$，没有通量。右边上${x=1}$，${\vb F\cdot\vb n=y^2}$，积出$\frac13$。上边上${y=1}$，${\vb F\cdot\vb n=x^2}$，也是$\frac13$。
 
 - id: p5
   tier: hard
   statement: |
-    $D$是矩形$[a,b]\times[c,d]$，$P$、$Q$在$D$上有连续的偏导数。不用一般的定理，直接证明$\oint_{\partial D}P\,\dd x+Q\,\dd y=\iint_D(Q_x-P_y)\dd A$（边界逆时针）。
+    $D$是矩形$[a,b]\times[c,d]$，边界取逆时针方向。$P$、$Q$在$D$上有连续的偏导数。不用一般的定理，直接证明
+
+    $$
+    \oint_{\partial D}P\,\dd x+Q\,\dd y=\iint_D(Q_x-P_y)\,\dd A .
+    $$
   hints:
     - |
-      分开证$\oint P\,\dd x=-\iint P_y\,\dd A$和$\oint Q\,\dd y=\iint Q_x\,\dd A$。
+      分开证两件事：${\oint P\,\dd x=-\iint P_y\,\dd A}$，${\oint Q\,\dd y=\iint Q_x\,\dd A}$。每一件里，四条边只有两条有贡献。
     - |
-      逆时针走：下边从$(a,c)$到$(b,c)$，上边从$(b,d)$到$(a,d)$；左右两条竖边上$\dd x=0$。所以$\oint P\,\dd x=\int_a^bP(x,c)\dd x-\int_a^bP(x,d)\dd x$。
+      先看$\oint P\,\dd x$。左右两条竖边上${\dd x=0}$。下边从左往右走，上边从右往左走，所以
+
+      $$
+      \oint_{\partial D}P\,\dd x=\int_a^bP(x,c)\,\dd x-\int_a^bP(x,d)\,\dd x .
+      $$
+
+      再用牛顿-莱布尼茨公式（Newton–Leibniz formula），把$P(x,d)-P(x,c)$写成$P_y$的积分。
     - |
-      由牛顿-莱布尼茨公式（Newton–Leibniz formula），$P(x,d)-P(x,c)=\int_c^dP_y(x,y)\dd y$，所以$\oint P\,\dd x=-\int_a^b\int_c^dP_y\,\dd y\dd x$；$Q$的那一半同理，竖边上$\dd y\ne0$、横边上$\dd y=0$。
+      先算$\oint P\,\dd x$。竖边上${\dd x=0}$，没有贡献。横边有两条：
+
+      - 下边在${y=c}$处，从左往右走。
+      - 上边在${y=d}$处，从右往左走，积分反号。
+
+      所以
+
+      $$
+      \begin{aligned}
+      \oint_{\partial D}P\,\dd x&=\int_a^bP(x,c)\,\dd x-\int_a^bP(x,d)\,\dd x\\
+      &=-\int_a^b\bigl[P(x,d)-P(x,c)\bigr]\dd x .
+      \end{aligned}
+      $$
+
+      固定$x$，由牛顿-莱布尼茨公式，方括号里等于$\int_c^dP_y(x,y)\,\dd y$。$P_y$连续，由富比尼定理（Fubini's theorem），
+
+      $$
+      \oint_{\partial D}P\,\dd x=-\int_a^b\int_c^dP_y\,\dd y\dd x=-\iint_DP_y\,\dd A .
+      $$
+
+      再算$\oint Q\,\dd y$。横边上${\dd y=0}$，没有贡献。竖边有两条：
+
+      - 右边在${x=b}$处，从下往上走。
+      - 左边在${x=a}$处，从上往下走，积分反号。
+
+      所以
+
+      $$
+      \begin{aligned}
+      \oint_{\partial D}Q\,\dd y&=\int_c^d\bigl[Q(b,y)-Q(a,y)\bigr]\dd y\\
+      &=\int_c^d\int_a^bQ_x\,\dd x\dd y=\iint_DQ_x\,\dd A .
+      \end{aligned}
+      $$
+
+      这里固定$y$，对$x$用了牛顿-莱布尼茨公式。两式相加，就是要证的等式。
   reference: |
     横边上$\dd y=0$，竖边上$\dd x=0$。逆时针走，$\oint P\,\dd x$只有下边（$y=c$，$x$从$a$到$b$）和上边（$y=d$，$x$从$b$到$a$）有贡献：$\int_a^bP(x,c)\dd x-\int_a^bP(x,d)\dd x=-\int_a^b\int_c^dP_y\,\dd y\dd x$。
 
     同理，$\oint Q\,\dd y$只有右边（$x=b$，$y$从$c$到$d$）和左边（$x=a$，$y$从$d$到$c$）：$\int_c^d\bigl[Q(b,y)-Q(a,y)\bigr]\dd y=\int_c^d\int_a^bQ_x\,\dd x\dd y$。
 
-    两式相加，并把二重积分写成同一个次序（偏导数连续，由富比尼定理可以交换），得$\oint_{\partial D}P\,\dd x+Q\,\dd y=\iint_D(Q_x-P_y)\dd A$。
+    偏导数连续，由富比尼定理，两个累次积分都等于矩形上的二重积分。两式相加，得$\oint_{\partial D}P\,\dd x+Q\,\dd y=\iint_D(Q_x-P_y)\dd A$。
 
 - id: p6
   tier: hard
   statement: |
-    $\vb G=\frac{(-y,x)}{x^2+y^2}$。$D$是圆环$1\le x^2+y^2\le4$。对$D$用格林公式，说明沿半径为$2$和半径为$1$的圆（都逆时针）的环量相等；再说明：沿任何一条绕原点逆时针一圈、不经过原点的简单闭曲线，环量都是$2\pi$。
+    ${\vb G=\frac{(-y,x)}{x^2+y^2}}$。$D$是圆环${1\le x^2+y^2\le4}$。
+
+    圆环的边界是半径为 2 和 1 的两个圆。两个圆都取逆时针方向，对$D$用格林公式，说明$\vb G$沿它们的环量相等。
+
+    再说明一般的情形。设$C$是一条分段光滑的简单闭曲线，不经过原点，绕原点逆时针一圈。证明$\vb G$沿$C$的环量是$2\pi$。
   hints:
     - |
-      圆环不含原点，$\vb G$在上面有连续的偏导数，平面旋度处处为零。圆环的正向边界是：外圆逆时针，内圆顺时针。
+      圆环不含原点，$\vb G$在上面有连续的偏导数，平面旋度处处为零。想一想圆环边界的正向：两个圆各往哪边走？
     - |
-      $0=\iint_D0\,\dd A=\oint_{\text{外圆，逆时针}}-\oint_{\text{内圆，逆时针}}$，所以两个环量相等，都等于单位圆上的$2\pi$。
+      正向是外圆逆时针，内圆顺时针。把内圆改成逆时针，积分变号，所以格林公式给出「外圆的环量减去内圆的环量等于零」。
+
+      一般的$C$围住了原点，不能直接用格林公式。在原点周围挖掉一个很小的圆盘再用。
     - |
-      任意一条绕原点的简单闭曲线$C$，取一个很小的圆把原点圈在$C$里面，对$C$和小圆之间的区域用同样的论证，得$\oint_C=\oint_{\text{小圆}}=2\pi$。
+      先看旋度。在原点以外，
+
+      $$
+      \pdv{}x\frac x{x^2+y^2}-\pdv{}y\frac{-y}{x^2+y^2}=\frac{y^2-x^2}{(x^2+y^2)^2}+\frac{x^2-y^2}{(x^2+y^2)^2}=0 .
+      $$
+
+      圆环$D$不含原点，$\vb G$在$D$和它的边界上有连续的偏导数，可以用格林公式。$D$的正向边界是外圆逆时针、内圆顺时针。把内圆也改成逆时针来写，就要变号：
+
+      $$
+      \oint_{\text{外圆}}\vb G\cdot\dd\vb r-\oint_{\text{内圆}}\vb G\cdot\dd\vb r=\iint_D0\,\dd A=0 .
+      $$
+
+      所以两个圆上的环量相等。内圆是单位圆，取${\vb r=(\cos t,\sin t)}$，${\vb G\cdot\vb r'=\sin^2t+\cos^2t=1}$，环量是$2\pi$。外圆上也是$2\pi$。
+
+      再看一般的$C$。原点在$C$围住的区域里面，$\vb G$在那里没有定义。所以不能直接对这块区域用格林公式，要先把原点挖掉。
+
+      原点不在$C$上，所以能以原点为圆心画一个很小的圆，整个落在这个区域里，不碰到$C$。这个圆记作$C_\varepsilon$，半径是$\varepsilon$。
+
+      $C$和$C_\varepsilon$之间的区域不含原点。它的正向边界是$C$逆时针、$C_\varepsilon$顺时针。和上面一样用格林公式，两者都改成逆时针来写，得
+
+      $$
+      \oint_C\vb G\cdot\dd\vb r=\oint_{C_\varepsilon}\vb G\cdot\dd\vb r .
+      $$
+
+      在$C_\varepsilon$上取${\vb r=(\varepsilon\cos t,\varepsilon\sin t)}$，
+
+      $$
+      \vb G\cdot\vb r'=\frac{\varepsilon^2\sin^2t+\varepsilon^2\cos^2t}{\varepsilon^2}=1 ,
+      $$
+
+      环量是$2\pi$，和$\varepsilon$无关。所以$\vb G$沿$C$的环量是$2\pi$。
+
+      $C$是方是圆、是大是小都不要紧。只要绕着原点逆时针走一圈，它和小圆之间的旋度处处为零，环量就和小圆上的一样。
   reference: |
     圆环$D$不含原点，$\vb G$在$D$上有连续的偏导数，$Q_x-P_y=0$。$D$的正向边界是外圆逆时针加上内圆顺时针，由格林公式$\oint_{\text{外}}-\oint_{\text{内}}=\iint_D0\,\dd A=0$（两个都按逆时针算）。内圆上$\vb G\cdot\dd\vb r=\dd t$，环量是$2\pi$，所以外圆上也是$2\pi$。
 
-    一般地，$C$是绕原点逆时针一圈的简单闭曲线，取半径$\varepsilon$足够小的圆$C_\varepsilon$，使它整个落在$C$围住的区域里。$C$和$C_\varepsilon$之间的区域不含原点，同样得$\oint_C=\oint_{C_\varepsilon}=2\pi$。
+    一般地，$C$是绕原点逆时针一圈的简单闭曲线，取半径$\varepsilon$足够小的圆$C_\varepsilon$，使它整个落在$C$围住的区域里。$C$和$C_\varepsilon$之间的区域不含原点，同样得$\oint_C=\oint_{C_\varepsilon}=2\pi$。要说明为什么不能直接对$C$围住的区域用格林公式（原点处没有定义）。
 
-    这说明$\vb G$的环量只看曲线绕不绕原点：旋度为零的地方，曲线可以随便变形而环量不变，只有绕过「洞」时才有贡献。
+    这说明只要变形时不碰到原点，曲线随便变，环量都不变。
 
 - id: p7
   tier: thinking
   statement: |
-    $\vb F=(P,Q)$有连续的偏导数，$D_\varepsilon$是以点$\vb p$为圆心、半径为$\varepsilon$的圆盘。证明$\lim_{\varepsilon\to0}\frac1{\pi\varepsilon^2}\oint_{\partial D_\varepsilon}\vb F\cdot\dd\vb r=(Q_x-P_y)(\vb p)$。这和「旋度是小块转动角速度（angular velocity）的两倍」有什么关系？
+    ${\vb F=(P,Q)}$有连续的偏导数。以点$\vb p$为圆心、$\varepsilon$为半径的圆盘记作$D_\varepsilon$，边界逆时针。证明
+
+    $$
+    \lim_{\varepsilon\to0}\frac1{\pi\varepsilon^2}\oint_{\partial D_\varepsilon}\vb F\cdot\dd\vb r=(Q_x-P_y)(\vb p) .
+    $$
+
+    这和「旋度是小块转动角速度（angular velocity）的两倍」有什么关系？
   hints:
     - |
-      用格林公式把环量写成$\iint_{D_\varepsilon}(Q_x-P_y)\dd A$。
+      用格林公式，把环量写成$\iint_{D_\varepsilon}(Q_x-P_y)\,\dd A$。
+
+      第二问把$\vb F$当成水的速度场（velocity field），看水绕小圆周平均走得多快。
     - |
-      记$g=Q_x-P_y$，它连续，在小圆盘上和$g(\vb p)$相差很小：$\bigl|\iint_{D_\varepsilon}g\,\dd A-g(\vb p)\pi\varepsilon^2\bigr|\le\max_{D_\varepsilon}|g-g(\vb p)|\cdot\pi\varepsilon^2$。
+      记${g=Q_x-P_y}$，它连续，在小圆盘上和$g(\vb p)$相差很小。把$g$换成常数$g(\vb p)$，积分的误差不超过${\max_{D_\varepsilon}|g-g(\vb p)|\cdot\pi\varepsilon^2}$。
+
+      平均的切向速度是环量除以周长$2\pi\varepsilon$，角速度还要再除以半径$\varepsilon$。
     - |
-      除以$\pi\varepsilon^2$，右边趋于零。所以平面旋度是单位面积上的环量。速度场（velocity field）$\vb v$绕小圆的平均切向速度是$\frac{\oint\vb v\cdot\dd\vb r}{2\pi\varepsilon}$，除以半径$\varepsilon$得平均角速度，正好是旋度的一半。
+      记${g=Q_x-P_y}$，它连续。由格林公式，${\oint_{\partial D_\varepsilon}\vb F\cdot\dd\vb r=\iint_{D_\varepsilon}g\,\dd A}$。常数$g(\vb p)$在圆盘上的积分是$g(\vb p)\,\pi\varepsilon^2$。所以
+
+      $$
+      \begin{aligned}
+      \Bigl|\frac1{\pi\varepsilon^2}\oint_{\partial D_\varepsilon}\vb F\cdot\dd\vb r-g(\vb p)\Bigr|
+      &=\frac1{\pi\varepsilon^2}\Bigl|\iint_{D_\varepsilon}\bigl(g-g(\vb p)\bigr)\dd A\Bigr|\\
+      &\le\max_{D_\varepsilon}|g-g(\vb p)| .
+      \end{aligned}
+      $$
+
+      ${\varepsilon\to0}$时，圆盘缩到$\vb p$这一点。$g$连续，右边趋于零。所以极限是$g(\vb p)$，这就是要证的。它说：平面旋度是单位面积上的环量。
+
+      再看转动。把$\vb F$当成水的速度场。沿圆周的切向速度，平均值是环量除以周长，即$\frac1{2\pi\varepsilon}\oint\vb F\cdot\dd\vb r$。再除以半径$\varepsilon$，就是这一圈水绕$\vb p$转动的平均角速度：
+
+      $$
+      \frac1{2\pi\varepsilon^2}\oint_{\partial D_\varepsilon}\vb F\cdot\dd\vb r=\frac12\cdot\frac1{\pi\varepsilon^2}\oint_{\partial D_\varepsilon}\vb F\cdot\dd\vb r\to\frac12g(\vb p) .
+      $$
+
+      小块水还可能整个往前漂。漂的速度是一个常向量，沿一圈的环量是零，不影响这个平均值。
+
+      所以小块转动的角速度是平面旋度的一半，旋度是角速度的两倍。[散度与旋度](lesson:math.vector-calculus.curl-divergence)里用小十字的两根得到过同样的话，这里换成一整圈水来平均，结论一样。
   reference: |
     由格林公式，$\oint_{\partial D_\varepsilon}\vb F\cdot\dd\vb r=\iint_{D_\varepsilon}g\,\dd A$，$g=Q_x-P_y$连续。$\Bigl|\frac1{\pi\varepsilon^2}\iint_{D_\varepsilon}g\,\dd A-g(\vb p)\Bigr|\le\max_{D_\varepsilon}|g-g(\vb p)|\to0$，所以极限是$g(\vb p)$。
 
-    这给了平面旋度一个不依赖坐标的说法：单位面积上的环量。速度场里，小圆周上的平均切向速度是$\frac1{2\pi\varepsilon}\oint\vb v\cdot\dd\vb r\approx\frac{\pi\varepsilon^2g}{2\pi\varepsilon}=\frac{\varepsilon g}2$，平均角速度是它除以$\varepsilon$，即$\frac g2$。
+    这给了平面旋度一个不依赖坐标的说法：单位面积上的环量。速度场里，小圆周上的平均切向速度是$\frac1{2\pi\varepsilon}\oint\vb v\cdot\dd\vb r\approx\frac{\pi\varepsilon^2g}{2\pi\varepsilon}=\frac{\varepsilon g}2$，平均角速度是它除以$\varepsilon$，极限是$\frac g2$。
 
     这和[散度与旋度](lesson:math.vector-calculus.curl-divergence)里小十字的说法一致：旋度是当地小块转动角速度的两倍。
 
 - id: p8
   tier: thinking
   statement: |
-    多边形的顶点按逆时针依次是$(x_1,y_1),(x_2,y_2),\dots,(x_n,y_n)$。用面积公式${\frac12\oint(x\,\dd y-y\,\dd x)}$证明它的面积是$\frac12\sum_{k=1}^n(x_ky_{k+1}-x_{k+1}y_k)$（$x_{n+1}=x_1$，$y_{n+1}=y_1$）。为什么只要知道顶点的坐标就够了？
+    多边形（polygon）的顶点按逆时针依次是$(x_1,y_1),(x_2,y_2),\dots,(x_n,y_n)$。再记${x_{n+1}=x_1}$，${y_{n+1}=y_1}$。
+
+    用面积公式${\frac12\oint(x\,\dd y-y\,\dd x)}$，证明它的面积是
+
+    $$
+    \frac12\sum_{k=1}^n(x_ky_{k+1}-x_{k+1}y_k) .
+    $$
+
+    为什么只要知道顶点的坐标就够了？
   hints:
     - |
-      边界由$n$条线段组成，积分按段相加。第$k$段从$(x_k,y_k)$到$(x_{k+1},y_{k+1})$。
+      边界由$n$条线段组成，积分按段相加。第$k$段从$(x_k,y_k)$走到$(x_{k+1},y_{k+1})$。给它取一个从$0$到$1$的参数$t$。
     - |
-      在第$k$段上取$x=x_k+t(x_{k+1}-x_k)$、$y=y_k+t(y_{k+1}-y_k)$，$0\le t\le1$，算$x\,\dd y-y\,\dd x$。
+      记${\Delta x_k=x_{k+1}-x_k}$，${\Delta y_k=y_{k+1}-y_k}$。第$k$段上${x=x_k+t\Delta x_k}$，${y=y_k+t\Delta y_k}$。代进$x\,\dd y-y\,\dd x$，含$t$的项会相消。
+
+      想第二问时，画出原点和一条边组成的三角形。
     - |
-      $x\,\dd y-y\,\dd x=\bigl[x_k(y_{k+1}-y_k)-y_k(x_{k+1}-x_k)\bigr]\dd t=(x_ky_{k+1}-x_{k+1}y_k)\dd t$，含$t$的项相消，积分就是这个常数。相加再乘$\frac12$得面积公式。
+      记${\Delta x_k=x_{k+1}-x_k}$，${\Delta y_k=y_{k+1}-y_k}$。第$k$段取${x=x_k+t\Delta x_k}$、${y=y_k+t\Delta y_k}$。参数$t$从$0$到$1$。在这一段上，
+
+      $$
+      \begin{aligned}
+      x\,\dd y-y\,\dd x&=\bigl[(x_k+t\Delta x_k)\Delta y_k-(y_k+t\Delta y_k)\Delta x_k\bigr]\dd t\\
+      &=(x_k\Delta y_k-y_k\Delta x_k)\,\dd t .
+      \end{aligned}
+      $$
+
+      含$t$的两项相消了。再把$\Delta x_k$、$\Delta y_k$代回去，
+
+      $$
+      x_k(y_{k+1}-y_k)-y_k(x_{k+1}-x_k)=x_ky_{k+1}-x_{k+1}y_k .
+      $$
+
+      它是常数，$t$从$0$积到$1$，得到的还是它。各段相加，再乘$\frac12$，就是要证的公式。拿单位正方形$[0,1]\times[0,1]$试一下，从原点开始逆时针数顶点。四项依次是 0、1、1、0，面积是${\frac12\times2=1}$，对了。
+
+      为什么顶点就够了？边是直线段，两个端点定了，整条边就定了，边界上再没有别的东西要量。
+
+      从几何上看，$\frac12(x_ky_{k+1}-x_{k+1}y_k)$是一个三角形的面积，它的三个顶点是原点和第$k$条边的两端。从原点看过去，这条边逆时针走，面积算正的，顺时针走算负的。绕一圈加起来，多边形外面的部分正负抵消，只剩多边形本身。
+
+      所以测量员绕地块走一圈，记下每个拐点的坐标，就能算出面积。边界是弯的时候，隔一小段记一个点，算出的是这些点连成的多边形的面积。点取得足够密，它和真正的面积就可以相差很小。
   reference: |
     第$k$段参数化为$\bigl(x_k+t\Delta x_k,\ y_k+t\Delta y_k\bigr)$，$\Delta x_k=x_{k+1}-x_k$，$\Delta y_k=y_{k+1}-y_k$。$x\,\dd y-y\,\dd x=\bigl[(x_k+t\Delta x_k)\Delta y_k-(y_k+t\Delta y_k)\Delta x_k\bigr]\dd t=(x_k\Delta y_k-y_k\Delta x_k)\dd t$，含$t$的项相消。
 
     $x_k\Delta y_k-y_k\Delta x_k=x_ky_{k+1}-x_{k+1}y_k$，在$[0,1]$上积分不变。各段相加，面积$=\frac12\sum_{k=1}^n(x_ky_{k+1}-x_{k+1}y_k)$。
 
-    每一项是原点和第$k$条边组成的三角形的有向面积的两倍：沿边界走一圈，把这些三角形按正负加起来，多出的部分正好抵消，只剩多边形本身。所以只要顶点坐标，测量员绕地块走一圈记下拐点，就能算出面积。
+    每一项是原点和第$k$条边组成的三角形的有向面积的两倍：沿边界走一圈，把这些三角形按正负加起来，多出的部分正好抵消，只剩多边形本身。答出「边是直线段，由两个端点定下，每段上的积分只含端点坐标」就算答到；能说出三角形的有向面积更好。
