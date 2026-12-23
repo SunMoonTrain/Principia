@@ -64,7 +64,7 @@ $$
 
 为什么这样定义：少数$\alpha$粒子被大角度弹回，只有很集中的正电荷给得出这么大的力；[电势](lesson:physics.electromagnetism.electric-potential)第 3 题里，几 MeV 的$\alpha$粒子正对金核能靠近到$10^{-14}\,\mathrm m$的量级。边界情况：核的半径不到原子的万分之一，原子里几乎是空的。
 
-可按经典电磁学，绕核电子有向心加速度（centripetal acceleration），会不断辐射电磁波（electromagnetic wave），约$1.6\times10^{-11}\,\mathrm s$就落到核上，辐射的频率连续升高，该得到连续谱（见[拉莫尔公式](lesson:physics.electromagnetism.larmor-formula)例 2）。实际上原子是稳定的，发出的是:term[线状谱]{id="physics.quantum-mechanics.line-spectrum"}；怎样解决，见[原子光谱与玻尔模型](lesson:physics.quantum-mechanics.bohr-model)。
+可按经典电磁学，绕核电子有向心加速度（centripetal acceleration），会不断辐射电磁波（electromagnetic wave），约$1.6\times10^{-11}\,\mathrm s$就落到核上（见[拉莫尔公式](lesson:physics.electromagnetism.larmor-formula)例 2），辐射的频率连续升高，该得到连续谱（见那一节第 8 题）。实际上原子是稳定的，发出的是:term[线状谱]{id="physics.quantum-mechanics.line-spectrum"}；怎样解决，见[原子光谱与玻尔模型](lesson:physics.quantum-mechanics.bohr-model)。
 
 ## 几何图像
 

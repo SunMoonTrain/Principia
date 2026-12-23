@@ -8,13 +8,21 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      $\langle P\rangle=\frac{\mu_0p_0^2\omega^4}{12\pi c}$。
+      总的平均辐射功率的式子里，哪些量变了，哪些没变？
     - |
-      $p_0$不变时$\langle P\rangle$正比于$\omega^4$，频率变成$3$倍。
+      ${\langle P\rangle=\frac{\mu_0p_0^2\omega^4}{12\pi c}}$。$p_0$不变，$\omega$变成 3 倍。
     - |
-      $3^4=81$。
+      功率正比于$\omega^4$，所以变成${3^4=81}$倍。填 81。
   solution: |
-    $\langle P\rangle=\frac{\mu_0p_0^2\omega^4}{12\pi c}$，$p_0$不变时正比于$\omega^4$，频率变成$3$倍，功率变成$3^4=81$倍。
+    平均辐射功率是
+
+    $$
+    \langle P\rangle=\frac{\mu_0p_0^2\omega^4}{12\pi c} .
+    $$
+
+    $p_0$不变时，它正比于$\omega^4$。频率变成 3 倍，功率变成${3^4=81}$倍。
+
+    频率只提高到 3 倍，功率却几乎多了两个数量级。
 
 - id: p2
   tier: easy
@@ -37,20 +45,28 @@
     value: [1, 2, 3]
   hints:
     - |
-      辐射区的电场正比于$\frac{\sin\theta}{r}$，$\vb B=\frac{E_\theta}{c}\uv\psi$。
+      A、B、C 看辐射区的场的式子。D 看总功率的式子。E 想一想几何图像里的动画，靠近偶极子的地方是哪一部分大。
     - |
-      $\langle P\rangle$正比于$p_0^2\omega^4$；近区里按$\frac1{r^3}$变化的项最大。
+      辐射区的电场正比于$\frac{\sin\theta}{r}$，${\vb B=\frac{E_\theta}{c}\,\uv\psi}$。$\langle P\rangle$正比于$p_0^2\omega^4$。近区里，按$\frac1{r^3}$变的项最大。
     - |
-      A、B、C 对；D、E 错。
-  solution: |
-    A 对：$\sin\theta=0$的方向上辐射场为零。B 对：$E$正比于$\frac{\sin\theta}{r}$。C 对：$\vb B=\frac{E_\theta}{c}\uv\psi$，和$\vb E$垂直，同时达到最大。
+      A 对：轴线上${\sin\theta=0}$。B 对：电场正比于$\frac1r$。C 对：两者一个沿$\uv\theta$，一个沿$\uv\psi$，又带着同一个余弦。
 
-    D 错：$p_0$不变时正比于$\omega^4$；电流振幅不变时才正比于$\omega^2$。E 错：近区里按$\frac1{r^3}$变化的准静态项最大，就是静电偶极子的场。
+      D 错：是四次方。E 错：近区里最大的，是按$\frac1{r^3}$变的静电偶极子的场。所以选 A、B、C。
+  solution: |
+    选 A、B、C。
+
+    A 对：${\sin\theta=0}$的方向上，辐射场为零。B 对：$E$正比于$\frac{\sin\theta}{r}$。C 对：${\vb B=\frac{E_\theta}{c}\,\uv\psi}$，和$\vb E$垂直，同时达到最大。
+
+    D 错：$p_0$不变时，功率正比于$\omega^4$。电流的振幅不变时，才正比于$\omega^2$。
+
+    E 错：近区里，按$\frac1{r^3}$变的准静态项最大，它就是静电偶极子的场。
 
 - id: p3
   tier: medium
   statement: |
-    一根长$1.0\,\mathrm m$的天线，频率$30\,\mathrm{MHz}$，电流沿天线处处相同。要平均辐射$1.0\,\mathrm{kW}$，电流的振幅要多大？以$\mathrm A$为单位，保留三位有效数字。取$\mu_0=4\pi\times10^{-7}\,\mathrm{H/m}$，$c=3.00\times10^8\,\mathrm{m/s}$。
+    一根长$1.0\,\mathrm m$的天线，频率$30\,\mathrm{MHz}$，电流沿天线处处相同。要平均辐射$1.0\,\mathrm{kW}$，电流的振幅要多大？
+
+    以$\mathrm A$为单位，保留三位有效数字。取${\mu_0=4\pi\times10^{-7}\,\mathrm{H/m}}$，${c=3.00\times10^8\,\mathrm{m/s}}$。
   answer:
     type: number
     value: sqrt(2*1.0e3/(4*pi*1e-7*1.0^2*(2*pi*30e6)^2/(6*pi*3.00e8)))
@@ -59,18 +75,46 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      $\langle P\rangle=\frac12R_{\mathrm{rad}}I_0^2$，$R_{\mathrm{rad}}=\frac{\mu_0d^2\omega^2}{6\pi c}$。
+      先看波长和天线谁长，再想功率和电流的振幅靠哪个量联系起来。
     - |
-      $R_{\mathrm{rad}}=\frac{4\pi\times10^{-7}\times1.0^2\times(2\pi\times3.0\times10^7)^2}{6\pi\times3.00\times10^8}\,\Omega\approx7.90\,\Omega$。
+      ${\langle P\rangle=\frac12R_{\mathrm{rad}}I_0^2}$，${R_{\mathrm{rad}}=\frac{\mu_0d^2\omega^2}{6\pi c}}$。先算$R_{\mathrm{rad}}$，再解出$I_0$。
     - |
-      $I_0=\sqrt{\frac{2\times1.0\times10^3}{7.90}}\,\mathrm A\approx15.9\,\mathrm A$。
+      辐射电阻是
+
+      $$
+      R_{\mathrm{rad}}=\frac{4\pi\times10^{-7}\times1.0^2\times(2\pi\times3.0\times10^7)^2}{6\pi\times3.00\times10^8}\,\Omega\approx7.896\,\Omega .
+      $$
+
+      所以
+
+      $$
+      I_0=\sqrt{\frac{2\times1.0\times10^3}{7.896}}\,\mathrm A\approx15.9\,\mathrm A .
+      $$
+
+      填 15.9。
   solution: |
-    $\lambda=10\,\mathrm m$，比天线长得多，按振荡电偶极子算。$R_{\mathrm{rad}}=\frac{\mu_0d^2\omega^2}{6\pi c}\approx7.90\,\Omega$，由$\langle P\rangle=\frac12R_{\mathrm{rad}}I_0^2$，$I_0=\sqrt{\frac{2\langle P\rangle}{R_{\mathrm{rad}}}}\approx15.9\,\mathrm A$。辐射电阻小，要辐射一千瓦就得通十几安的电流。
+    波长是$10\,\mathrm m$，比天线长得多，可以按振荡电偶极子算。辐射电阻是
+
+    $$
+    R_{\mathrm{rad}}=\frac{\mu_0d^2\omega^2}{6\pi c}\approx7.896\,\Omega .
+    $$
+
+    由${\langle P\rangle=\frac12R_{\mathrm{rad}}I_0^2}$，
+
+    $$
+    I_0=\sqrt{\frac{2\langle P\rangle}{R_{\mathrm{rad}}}}\approx15.9\,\mathrm A .
+    $$
+
+    辐射电阻小，要辐射一千瓦，就得通十几安的电流。
 
 - id: p4
   tier: medium
   statement: |
-    一根长$1.0\,\mathrm m$的天线竖直放置，频率$30\,\mathrm{MHz}$，电流的振幅是$10\,\mathrm A$，沿天线处处相同。离天线$10\,\mathrm{km}$、在水平方向上（$\theta=90^\circ$），辐射电场的振幅是多少？以$\mathrm{mV/m}$为单位，保留三位有效数字。取$\mu_0=4\pi\times10^{-7}\,\mathrm{H/m}$。
+    一根长$1.0\,\mathrm m$的天线竖直放置，频率$30\,\mathrm{MHz}$，电流的振幅是$10\,\mathrm A$，沿天线处处相同。
+
+    不计地面的影响。在水平方向上（${\theta=90^\circ}$），离天线$10\,\mathrm{km}$处，辐射电场的振幅是多少？
+
+    以$\mathrm{mV/m}$为单位，保留三位有效数字。取${\mu_0=4\pi\times10^{-7}\,\mathrm{H/m}}$。
   answer:
     type: number
     value: 1e-7*10*1.0*2*pi*30e6/1.0e4*1e3
@@ -79,27 +123,122 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      辐射区电场的振幅是$\frac{\mu_0p_0\omega^2}{4\pi}\cdot\frac{\sin\theta}{r}$，$p_0=\frac{I_0d}{\omega}$。
+      $10\,\mathrm{km}$在哪个区？定理里用的是电偶极矩的振幅，题目给的是电流，先把两者联系起来。
     - |
-      代入得$E_0=\frac{\mu_0I_0d\omega\sin\theta}{4\pi r}$。
+      辐射区电场的振幅是$\frac{\mu_0p_0\omega^2}{4\pi}\cdot\frac{\sin\theta}{r}$。代入${p_0=\frac{I_0d}{\omega}}$，得${E_0=\frac{\mu_0I_0d\omega\sin\theta}{4\pi r}}$。
     - |
-      $E_0=10^{-7}\times\frac{10\times1.0\times2\pi\times3.0\times10^7}{1.0\times10^4}\,\mathrm{V/m}\approx1.88\times10^{-2}\,\mathrm{V/m}=18.8\,\mathrm{mV/m}$。
+      ${\frac{\mu_0}{4\pi}=10^{-7}\,\mathrm{H/m}}$，${\sin\theta=1}$，所以
+
+      $$
+      E_0=10^{-7}\times\frac{10\times1.0\times2\pi\times3.0\times10^7}{1.0\times10^4}\,\mathrm{V/m}\approx1.88\times10^{-2}\,\mathrm{V/m} .
+      $$
+
+      换成$\mathrm{mV/m}$，填 18.8。
   solution: |
-    $10\,\mathrm{km}$远大于波长$10\,\mathrm m$，在辐射区。$p_0=\frac{I_0d}{\omega}$，$E_0=\frac{\mu_0p_0\omega^2}{4\pi r}=\frac{\mu_0I_0d\omega}{4\pi r}=10^{-7}\times\frac{10\times1.0\times1.885\times10^8}{1.0\times10^4}\,\mathrm{V/m}\approx18.8\,\mathrm{mV/m}$。辐射场按$\frac1r$减小，距离加倍，电场的振幅减半。
+    $10\,\mathrm{km}$远大于波长$10\,\mathrm m$，在辐射区。用${p_0=\frac{I_0d}{\omega}}$，
+
+    $$
+    E_0=\frac{\mu_0p_0\omega^2}{4\pi r}=\frac{\mu_0I_0d\omega}{4\pi r} .
+    $$
+
+    代入数，
+
+    $$
+    E_0=10^{-7}\times\frac{10\times1.0\times1.885\times10^8}{1.0\times10^4}\,\mathrm{V/m}\approx18.8\,\mathrm{mV/m} .
+    $$
+
+    辐射场按$\frac1r$减小。再走远一倍，电场的振幅只减半，所以十千米外照样收得到。
 
 - id: p5
   tier: hard
   statement: |
-    不做$r\gg\lambda$的近似。点偶极子$\vb p(t)=p_0\cos\omega t\,\uv z$的推迟势是$\vb A=\frac{\mu_0}{4\pi r}\dot{\vb p}\bigl(t-\frac rc\bigr)$，$\varphi=\frac{\cos\theta}{4\pi\varepsilon_0}\Bigl[\frac{p(t_{\mathrm r})}{r^2}+\frac{\dot p(t_{\mathrm r})}{cr}\Bigr]$，$t_{\mathrm r}=t-\frac rc$。
+    这道题不做${r\gg\lambda}$的近似。点偶极子${\vb p(t)=p_0\cos\omega t\,\uv z}$的推迟势是
 
-    （1）验证它们满足洛伦茨规范条件。（2）求赤道面（$\theta=90^\circ$）上的电场。（3）说明近区和辐射区里分别是哪一项起主要作用。
+    $$
+    \vb A=\frac{\mu_0}{4\pi r}\,\dot{\vb p}(t_{\mathrm r}),\qquad
+    \varphi=\frac{\cos\theta}{4\pi\varepsilon_0}\Bigl[\frac{p(t_{\mathrm r})}{r^2}+\frac{\dot p(t_{\mathrm r})}{cr}\Bigr],
+    $$
+
+    其中${t_{\mathrm r}=t-\frac rc}$。
+
+    （1）验证它们满足洛伦茨规范条件。
+
+    （2）求赤道面（${\theta=90^\circ}$）上的电场。
+
+    （3）说明近区和辐射区里分别是哪一项起主要作用。
   hints:
     - |
-      $\divg\vb A=\pdv{A_z}z=\cos\theta\,\pdv{A_z}r$；$A_z$通过$t_{\mathrm r}$依赖$r$。
+      （1）$\vb A$只有$z$分量，散度只剩一项。$A_z$怎样依赖位置？
+
+      （2）${\vb E=-\nabla\varphi-\pdv{\vb A}t}$，梯度用球坐标写。赤道面上，$\varphi$的哪些导数是零？
+
+      （3）把各项的大小比一比，比值只和$kr$有关，${k=\frac\omega c}$。
     - |
-      赤道面上$\cos\theta=0$，$\varphi$对$r$的导数为零，只剩$-\frac1r\pdv\varphi\theta$和$-\pdv{\vb A}t$。
+      （1）${\divg\vb A=\pdv{A_z}z=\cos\theta\,\pdv{A_z}r}$。别忘了推迟时间也随$r$变，${\pdv{t_{\mathrm r}}r=-\frac1c}$。
+
+      （2）赤道面上${\cos\theta=0}$，所以${\pdv\varphi r=0}$。只剩$-\frac1r\pdv\varphi\theta\,\uv\theta$和$-\pdv{\vb A}t$两项。那里的$\uv\theta$就是$-\uv z$。
     - |
-      记$k=\frac\omega c$，结果是$E_z=\frac{p_0}{4\pi\varepsilon_0}\Bigl[\Bigl(\frac{k^2}{r}-\frac1{r^3}\Bigr)\cos(\omega t-kr)+\frac{k}{r^2}\sin(\omega t-kr)\Bigr]$。
+      下面$p$和它对时间的导数，都取$t_{\mathrm r}$时刻的值。
+
+      （1）$A_z$随位置只通过$r$变，而${\pdv rz=\cos\theta}$。对$r$求导时，既要对分母求导，也要对$t_{\mathrm r}$求导：
+
+      $$
+      \divg\vb A=\cos\theta\,\pdv{}{r}\Bigl[\frac{\mu_0\dot p}{4\pi r}\Bigr]=-\frac{\mu_0\cos\theta}{4\pi}\Bigl[\frac{\dot p}{r^2}+\frac{\ddot p}{cr}\Bigr] .
+      $$
+
+      另一边，用${\frac1{\varepsilon_0c^2}=\mu_0}$，
+
+      $$
+      \frac1{c^2}\pdv\varphi t=\frac{\mu_0\cos\theta}{4\pi}\Bigl[\frac{\dot p}{r^2}+\frac{\ddot p}{cr}\Bigr] .
+      $$
+
+      两者相加是零，条件满足。
+
+      （2）赤道面上${\pdv\varphi r=0}$，${\pdv{\cos\theta}\theta=-\sin\theta=-1}$。所以
+
+      $$
+      -\frac1r\pdv\varphi\theta\,\uv\theta=\frac{1}{4\pi\varepsilon_0}\Bigl[\frac{p}{r^3}+\frac{\dot p}{cr^2}\Bigr]\uv\theta .
+      $$
+
+      那里${\uv\theta=-\uv z}$。矢势的一项是
+
+      $$
+      -\pdv{\vb A}t=-\frac{\mu_0\ddot p}{4\pi r}\,\uv z=-\frac{\ddot p}{4\pi\varepsilon_0c^2r}\,\uv z .
+      $$
+
+      加起来，电场只有$z$分量：
+
+      $$
+      E_z=-\frac{1}{4\pi\varepsilon_0}\Bigl[\frac{p}{r^3}+\frac{\dot p}{cr^2}+\frac{\ddot p}{c^2r}\Bigr] .
+      $$
+
+      记${k=\frac\omega c}$，代入${p=p_0\cos(\omega t-kr)}$，得
+
+      $$
+      E_z=\frac{p_0}{4\pi\varepsilon_0}\Bigl[\Bigl(\frac{k^2}{r}-\frac1{r^3}\Bigr)\cos(\omega t-kr)+\frac{k}{r^2}\sin(\omega t-kr)\Bigr] .
+      $$
+
+      （3）$\frac1{r^3}$、$\frac k{r^2}$、$\frac{k^2}r$三项的大小之比是
+
+      $$
+      1:kr:(kr)^2 .
+      $$
+
+      近区${kr\ll1}$，$\frac1{r^3}$那一项最大，推迟也可以不计：
+
+      $$
+      E_z\approx-\frac{p(t)}{4\pi\varepsilon_0r^3} .
+      $$
+
+      这正是静电偶极子在赤道面上的场，跟着偶极矩同步变化。
+
+      辐射区${kr\gg1}$，$\frac{k^2}r$那一项最大：
+
+      $$
+      E_z\approx\frac{p_0k^2}{4\pi\varepsilon_0r}\cos(\omega t-kr)=\frac{\mu_0p_0\omega^2}{4\pi r}\cos(\omega t-kr) .
+      $$
+
+      它和辐射区的定理一致，差一个负号是因为${\uv\theta=-\uv z}$。$kr$在 1 附近时三项差不多大，就是两个区之间的过渡。
   reference: |
     （1）$\divg\vb A=\cos\theta\,\pdv{}{r}\Bigl[\frac{\mu_0\dot p(t_{\mathrm r})}{4\pi r}\Bigr]=-\frac{\mu_0\cos\theta}{4\pi}\Bigl[\frac{\dot p}{r^2}+\frac{\ddot p}{cr}\Bigr]$，而$\frac1{c^2}\pdv\varphi t=\frac{\mu_0\cos\theta}{4\pi}\Bigl[\frac{\dot p}{r^2}+\frac{\ddot p}{cr}\Bigr]$（用了$\frac1{\varepsilon_0c^2}=\mu_0$），两者相加为零。
 
@@ -110,16 +249,70 @@
 - id: p6
   tier: hard
   statement: |
-    两个互相垂直的振荡电偶极子，振幅相同、相位差$\frac\pi2$，合成$\vb p(t)=p_0(\cos\omega t\,\uv x+\sin\omega t\,\uv y)$，即一个在$xy$平面里匀速转动的电偶极矩。
+    两个互相垂直的振荡电偶极子放在同一处，振幅相同，相位差$\frac\pi2$。它们合成
 
-    （1）求单位立体角的平均辐射功率随$\theta$（和$z$轴的夹角）的变化。（2）求总的平均辐射功率，和单个振荡电偶极子比较。（3）沿$z$轴方向的辐射是什么偏振（polarization）？
+    $$
+    \vb p(t)=p_0(\cos\omega t\,\uv x+\sin\omega t\,\uv y),
+    $$
+
+    即一个在$xy$平面里匀速转动的电偶极矩。
+
+    （1）求单位立体角的平均辐射功率随$\theta$（和$z$轴的夹角）的变化。
+
+    （2）求总的平均辐射功率，和单个振荡电偶极子比较。
+
+    （3）沿$z$轴方向的辐射是什么偏振（polarization）？
   hints:
     - |
-      辐射场正比于$\ddot{\vb p}$垂直于$\uv r$的分量，单位立体角的功率正比于这个分量的平方。
+      （1）讲解里的辐射场，只用到$\ddot{\vb p}$垂直于$\uv r$的那部分。这句话对任意方向的$\ddot{\vb p}$都成立。
+
+      （3）从$z$轴上往回看，$\ddot{\vb p}$在怎样动？
     - |
-      $|\ddot{\vb p}_\perp|^2=|\ddot{\vb p}|^2-(\uv r\cdot\ddot{\vb p})^2$，对时间平均，$(\uv r\cdot\ddot{\vb p})^2$的平均是$\frac12\omega^4p_0^2\sin^2\theta$。
+      （1）单位立体角的功率是$\frac{\mu_0}{16\pi^2c}|\ddot{\vb p}_\perp|^2$，而${|\ddot{\vb p}_\perp|^2=|\ddot{\vb p}|^2-(\uv r\cdot\ddot{\vb p})^2}$。
+
+      （2）对球面积分时，${\int\cos^2\theta\,\dd\Omega=\frac{4\pi}3}$。
     - |
-      沿$z$轴看，电场跟着$\ddot{\vb p}$在$xy$平面里匀速转动。
+      （1）一个沿$z$轴的偶极子，辐射场的大小正比于$|\ddot p|\sin\theta$。这就是$\ddot{\vb p}$垂直于$\uv r$的分量。场可以相加，所以任意的$\ddot{\vb p}$都有
+
+      $$
+      \vb E=-\frac{\mu_0}{4\pi r}\,\ddot{\vb p}_\perp,\qquad \ddot{\vb p}_\perp=\ddot{\vb p}-(\uv r\cdot\ddot{\vb p})\,\uv r ,
+      $$
+
+      $\ddot{\vb p}$取推迟时间的值。单位立体角的功率是${\frac{E^2r^2}{\mu_0c}=\frac{\mu_0}{16\pi^2c}|\ddot{\vb p}_\perp|^2}$。
+
+      这里${\ddot{\vb p}=-\omega^2\vb p}$，大小不变，${|\ddot{\vb p}|^2=\omega^4p_0^2}$。设$\uv r$的方位角是$\psi$，那么
+
+      $$
+      \uv r\cdot\ddot{\vb p}=-\omega^2p_0\sin\theta\cos(\omega t-\psi) .
+      $$
+
+      它的平方，平均是$\frac12\omega^4p_0^2\sin^2\theta$。所以单位立体角的平均功率是
+
+      $$
+      \frac{\mu_0\omega^4p_0^2}{16\pi^2c}\Bigl(1-\frac12\sin^2\theta\Bigr)=\frac{\mu_0\omega^4p_0^2}{32\pi^2c}(1+\cos^2\theta) .
+      $$
+
+      沿$z$轴最强。在$xy$平面里最弱，是沿轴方向的一半。没有哪个方向是零。
+
+      （2）对球面积分，
+
+      $$
+      \int(1+\cos^2\theta)\,\dd\Omega=4\pi+\frac{4\pi}{3}=\frac{16\pi}{3} ,
+      $$
+
+      所以
+
+      $$
+      \langle P\rangle=\frac{\mu_0\omega^4p_0^2}{6\pi c} .
+      $$
+
+      它是单个振荡电偶极子的 2 倍。两个偶极子的场相位差$\frac\pi2$，乘积的平均是零，所以两份功率直接相加。
+
+      （3）沿$z$轴，$\ddot{\vb p}$整个垂直于传播方向。电场跟着它，大小不变，在$xy$平面里匀速转动。这是圆偏振（circular polarization，见[偏振](lesson:physics.optics.polarization#def-circular)）。
+
+      别的方向也可以这样看。从$xy$平面里看，转动的电偶极矩只剩下来回振动的一条线，是线偏振。斜着看是椭圆偏振。
+
+      转动的电偶极矩，可以看作一个绕圈的电荷。经典的图像里，绕核转动的电子辐射的就是这样的波。
   reference: |
     （1）辐射场$\vb E=\frac{\mu_0}{4\pi r}\uv r\times(\uv r\times\ddot{\vb p})$，单位立体角的功率是$\frac{\mu_0}{16\pi^2c}|\ddot{\vb p}_\perp|^2$。$|\ddot{\vb p}|^2=\omega^4p_0^2$不变；$\uv r\cdot\ddot{\vb p}=-\omega^2p_0\sin\theta\cos(\omega t-\psi)$，平方的平均是$\frac12\omega^4p_0^2\sin^2\theta$。所以平均值是$\frac{\mu_0\omega^4p_0^2}{16\pi^2c}\Bigl(1-\frac12\sin^2\theta\Bigr)=\frac{\mu_0\omega^4p_0^2}{32\pi^2c}(1+\cos^2\theta)$，沿$z$轴最强，在$xy$平面里是沿轴方向的一半，各个方向都有辐射。
 
@@ -130,33 +323,75 @@
 - id: p7
   tier: thinking
   statement: |
-    （1）太阳在你的正东方时，看头顶正上方的天空，散射光是什么偏振？（2）为什么摄影师在镜头前加一片偏振片，转到合适的角度，蓝天会变得更暗？（3）对着太阳附近的天空，加偏振片还有这个效果吗？
+    偏振片（polarizer）只让电场沿某一个方向的光通过，这个方向叫作它的透振方向（transmission axis）。
+
+    （1）太阳刚从正东方升起时，看头顶正上方的天空，散射光是什么偏振？
+
+    （2）为什么摄影师在镜头前加一片偏振片，转到合适的角度，蓝天会变得更暗？
+
+    （3）对着太阳附近的天空，加偏振片还有这个效果吗？
   hints:
     - |
-      阳光从东边射来，它的电场垂直于传播方向，只有南北和上下两个方向；分子里的电子云沿这两个方向振动。
+      （1）阳光从东边水平地射来，它的电场垂直于传播方向。分子里的电子云可以沿哪些方向振动？你在正下方，看得到其中哪一种发出的光？
     - |
-      往正上方看时，沿竖直方向振动的那个偶极子正对着你，沿它的轴线不辐射。
+      （1）电场可以沿南北，也可以沿上下。沿上下振动的那个偶极子，轴线正对着你。
+
+      （2）偏振片挡掉的，是电场垂直于透振方向的光。（3）这时你差不多迎着阳光看，两种振动的轴线朝哪里？
     - |
-      散射方向和阳光方向夹角越接近$90^\circ$，散射光的偏振越接近线偏振。
+      （1）阳光自东向西传播。它的电场垂直于传播方向，只有南北方向和上下方向的分量。分子里的电子云，也就只沿这两个方向振动。
+
+      你往正上方看，散射光是从上往下来的。沿上下振动的偶极子，轴线正对着你，沿轴线不辐射。只有沿南北振动的偶极子把光送过来。
+
+      所以头顶的散射光，是电场沿南北方向的线偏振光。
+
+      （2）这个道理不只管头顶。凡是散射方向和阳光成$90^\circ$左右的地方，散射光都接近线偏振。那是天上的一圈。
+
+      把偏振片的透振方向，转到和这个电场垂直，这部分天光就被挡掉大半，天空变暗。白云不一样：云里的水滴大，光又在水滴之间散射了许多次，出来的光几乎不偏振。偏振片只挡掉它一半左右，所以蓝天衬着的白云更显眼。
+
+      实际的天光不是完全的线偏振。一部分光在大气里散射了不止一次，方向就乱了。所以转动偏振片，天空只变暗，不会全黑。
+
+      （3）几乎没有。看太阳附近的天空，散射方向和阳光方向几乎相同。两种振动的轴线都垂直于视线，两种偶极子都把光送过来，而且一样强。
+
+      这样的散射光几乎不偏振。偏振片转到哪个角度，透过的都差不多。关于偏振的更多内容见[偏振](lesson:physics.optics.polarization)。
   reference: |
     （1）阳光自东向西传播，它的电场只有南北方向和上下方向的分量，分子里的电子云也只沿这两个方向振动。往正上方看时，沿上下方向振动的偶极子正对着你，沿它的轴线不辐射；只有沿南北方向振动的偶极子把光散射过来。所以头顶的散射光是电场沿南北方向的线偏振光。
 
-    （2）散射方向和阳光方向成$90^\circ$左右的那一圈天空，散射光接近线偏振。偏振片的透振方向转到和这个电场垂直时，这部分天光被挡掉大半，天空变暗，白云（云里的水滴大，散射光不偏振）就显得更白。
+    （2）散射方向和阳光方向成$90^\circ$左右的那一圈天空，散射光接近线偏振。偏振片的透振方向转到和这个电场垂直时，这部分天光被挡掉大半，天空变暗，白云（云里的水滴大，又经过多次散射，散射光几乎不偏振）就显得更白。实际的天光因为多次散射，偏振不完全。
 
     （3）太阳附近的天空，散射方向和阳光方向几乎相同，两个方向振动的偶极子都能把光散射过来，散射光几乎不偏振，偏振片就没有这个效果（关于偏振的更多内容见[偏振](lesson:physics.optics.polarization)）。
 
 - id: p8
   tier: thinking
   statement: |
-    （1）中波广播的频率约为$1\,\mathrm{MHz}$，它的发射天线往往是几十米到上百米高的铁塔；手机的频率在吉赫兹，天线藏在机身里。为什么？（2）如果中波电台用一根$1\,\mathrm m$长的天线，会怎样？
+    （1）中波广播的频率约为$1\,\mathrm{MHz}$，它的发射天线往往是几十米到上百米高的铁塔。手机的频率在吉赫兹上下，天线却藏在机身里。为什么？
+
+    （2）如果中波电台用一根$1\,\mathrm m$长的天线，会怎样？
   hints:
     - |
-      $1\,\mathrm{MHz}$的波长是$300\,\mathrm m$。
+      两种电波的波长各是多少？和天线的长度比一比。
     - |
-      辐射电阻正比于$\Bigl(\frac d\lambda\Bigr)^2$。
+      $1\,\mathrm{MHz}$的波长是$300\,\mathrm m$。天线比波长短得多时，辐射电阻正比于$\bigl(\frac d\lambda\bigr)^2$。
+
+      电源的功率分成两份，一份辐射出去，一份在导线和接地的电阻里变成热。这两份之比由什么定？
     - |
-      和天线导线自身的电阻、接地的电阻比一比。
+      （1）同一个电流流过辐射电阻，也流过导线和接地的电阻。两份功率之比，就是两个电阻之比。所以辐射电阻要够大，功率才主要辐射出去。
+
+      辐射电阻正比于$\bigl(\frac d\lambda\bigr)^2$，天线的长度就得和波长差得不太远。四分之一波长的铁塔已经很好用。
+
+      $1\,\mathrm{MHz}$的波长是$300\,\mathrm m$，四分之一就有$75\,\mathrm m$，所以中波的天线是高大的铁塔。手机电波的波长在几厘米到几十厘米之间，几厘米长的天线就够了。
+
+      （2）这时${\frac d\lambda=\frac1{300}}$。先按电流处处相同算，
+
+      $$
+      R_{\mathrm{rad}}\approx789\times\Bigl(\frac1{300}\Bigr)^2\,\Omega\approx0.009\,\Omega .
+      $$
+
+      真实的短天线两端电流是零，辐射电阻只有它的$\frac14$，约$0.002\,\Omega$。
+
+      导线和接地的电阻，至少也有零点几欧，是它的一百倍以上。电源的功率几乎全变成了热，辐射出去的不到百分之一。
+
+      硬要辐射出去也不行。例如平均辐射$10\,\mathrm{kW}$，由${\langle P\rangle=\frac12R_{\mathrm{rad}}I_0^2}$，电流的振幅要有三千安左右。所以低频的发射天线只能做得很大。
   reference: |
     （1）天线的长度要和波长可比，辐射电阻才够大，功率才主要辐射出去。$1\,\mathrm{MHz}$的波长是$300\,\mathrm m$，四分之一波长就有$75\,\mathrm m$，所以中波电台的天线是高大的铁塔；手机的频率在吉赫兹，波长在几厘米到几十厘米之间，几厘米长的天线就够了。
 
-    （2）$\frac d\lambda=\frac{1}{300}$，按处处相同的电流，$R_{\mathrm{rad}}\approx789\times\Bigl(\frac1{300}\Bigr)^2\,\Omega\approx0.009\,\Omega$，真实天线的电流两端为零，还要再小。导线和接地的电阻至少也有零点几欧，电源的功率几乎全变成了热，辐射出去的极少；要辐射同样的功率，电流得非常大。所以低频的发射天线只能做得很大。
+    （2）$\frac d\lambda=\frac{1}{300}$，按处处相同的电流，$R_{\mathrm{rad}}\approx789\times\Bigl(\frac1{300}\Bigr)^2\,\Omega\approx0.009\,\Omega$，真实天线的电流两端为零，只有约$0.002\,\Omega$。导线和接地的电阻至少也有零点几欧，电源的功率几乎全变成了热，辐射出去的极少；要辐射同样的功率，电流得非常大（$10\,\mathrm{kW}$约要$3\times10^3\,\mathrm A$）。所以低频的发射天线只能做得很大。

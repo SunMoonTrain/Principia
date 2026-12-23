@@ -12,11 +12,21 @@
     - |
       电荷变化的消息以光速传开。
     - |
-      要等的时间是距离除以光速，$t-t_{\mathrm r}=\frac{|\vb r-\vb r'|}{c}$。
+      要等的时间是距离除以光速，也就是此刻和推迟时间之差：
+
+      $$
+      t-t_{\mathrm r}=\frac{|\vb r-\vb r'|}{c} .
+      $$
     - |
-      $\frac{3.84\times10^8}{3.00\times10^8}\,\mathrm s=1.28\,\mathrm s$。
+      ${\frac{3.84\times10^8}{3.00\times10^8}\,\mathrm s=1.28\,\mathrm s}$，填 1.28。
   solution: |
-    地球上$t$时刻的场只由月球上推迟时间$t_{\mathrm r}=t-\frac{|\vb r-\vb r'|}{c}$以前的电荷决定，所以要等$\frac{3.84\times10^8}{3.00\times10^8}\,\mathrm s=1.28\,\mathrm s$。在此之前，地球上的场还是电荷挪动以前的样子。
+    地球上此刻的场，只由月球上的电荷在推迟时间的状态决定，和它在那以后的情形无关。所以要等
+
+    $$
+    \frac{3.84\times10^8}{3.00\times10^8}\,\mathrm s=1.28\,\mathrm s .
+    $$
+
+    在此之前，地球上的场还是电荷挪动以前的样子。
 
 - id: p2
   tier: easy
@@ -31,28 +41,40 @@
       - |
         源不随时间变时，推迟势就是静电学的电势和恒定电流的矢势
       - |
-        把库仑定律里的电荷密度换成推迟时间的值，就能求出随时间变化的电荷产生的电场
+        把库仑定律里的电荷密度（charge density）换成推迟时间的值，就能求出随时间变化的电荷产生的电场
       - |
-        推迟势满足库仑规范条件$\divg\vb A=0$
+        推迟势满足库仑规范条件${\divg\vb A=0}$
       - |
         源的尺寸远小于波长时，同一场点对各个源点的推迟时间之差远小于源变化的周期
     value: [1, 2, 5]
   hints:
     - |
-      $t_{\mathrm r}=t-\frac{|\vb r-\vb r'|}{c}$。
+      ${t_{\mathrm r}=t-\frac{|\vb r-\vb r'|}{c}}$。
     - |
-      推迟势是洛伦茨规范下的解；电场要由$-\nabla\varphi-\pdv{\vb A}t$求，求导时推迟时间也随场点变。
+      推迟势是洛伦茨规范下的解。电场要由$-\nabla\varphi-\pdv{\vb A}t$求，求导时推迟时间也随场点变。
     - |
-      A、B、E 对；C、D 错。
-  solution: |
-    A 对：距离越大，$t_{\mathrm r}=t-\frac{|\vb r-\vb r'|}{c}$越早。B 对：$\rho$、$\vb J$不随时间变时，取哪个时刻的值都一样，推迟势就是静电势和恒定电流的矢势。C 错：电场由$-\nabla\varphi-\pdv{\vb A}t$求，推迟时间随场点变，会多出含$\pdv\rho t$、$\pdv{\vb J}t$的项。
+      A、B、E 对，C、D 错。
 
-    D 错：推迟势满足的是洛伦茨规范条件$\divg\vb A+\frac1{c^2}\pdv\varphi t=0$。E 对：各源点到场点的距离之差不超过源的尺寸$l$，推迟时间之差不超过$\frac lc$，$l\ll\lambda$时它远小于周期$\frac\lambda c$。
+      A：距离越大，减去的越多。B：源不变，取哪个时刻的值都一样。C：漏掉了含$\pdv\rho t$、$\pdv{\vb J}t$的项。
+
+      D：推迟势满足的是洛伦茨规范条件。E：推迟时间之差至多是光走过源的时间，它远小于周期。
+  solution: |
+    A 对：距离越大，${t_{\mathrm r}=t-\frac{|\vb r-\vb r'|}{c}}$越早。
+
+    B 对：$\rho$、$\vb J$不随时间变时，取哪个时刻的值都一样。推迟势就是静电势和恒定电流的矢势。
+
+    C 错：电场由$-\nabla\varphi-\pdv{\vb A}t$求，推迟时间随场点变，会多出含$\pdv\rho t$、$\pdv{\vb J}t$的项。
+
+    D 错：推迟势满足的是洛伦茨规范条件${\divg\vb A+\frac1{c^2}\pdv\varphi t=0}$。$\varphi$随时间变时，$\divg\vb A$就不是零。
+
+    E 对：各源点到场点的距离之差，不超过源的尺寸$l$。推迟时间之差就不超过$\frac lc$。${l\ll\lambda}$时，它远小于周期$\frac\lambda c$。
 
 - id: p3
   tier: medium
   statement: |
-    一根很长的直导线，$t<0$时没有电流，$t\ge0$时电流是恒定的$10\,\mathrm A$。离导线$3.0\,\mathrm m$处，接通以后$20\,\mathrm{ns}$时的磁场是多少？以$\mu\mathrm T$为单位，保留三位有效数字。取$\mu_0=4\pi\times10^{-7}\,\mathrm{H/m}$，$c=3.00\times10^8\,\mathrm{m/s}$。
+    一根很长的直导线，${t<0}$时没有电流。从${t=0}$起，整根导线里的电流同时变成恒定的$10\,\mathrm A$。
+
+    离导线$3.0\,\mathrm m$处，接通以后$20\,\mathrm{ns}$时的磁场是多少？以$\mu\mathrm T$为单位，保留三位有效数字。取$\mu_0=4\pi\times10^{-7}\,\mathrm{H/m}$，$c=3.00\times10^8\,\mathrm{m/s}$。
   answer:
     type: number
     value: 2e-7*10/3.0*(3.00e8*20e-9)/sqrt((3.00e8*20e-9)^2 - 3.0^2)*1e6
@@ -61,13 +83,29 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      $ct=6.0\,\mathrm m>s$，消息已经到达；用例 1 的结果$B=\frac{\mu_0I_0}{2\pi s}\cdot\frac{ct}{\sqrt{c^2t^2-s^2}}$。
+      先看消息到了没有。到了的话，用例 1 的结果。
     - |
-      $\frac{\mu_0I_0}{2\pi s}=\frac{2\times10^{-7}\times10}{3.0}\,\mathrm T\approx6.67\times10^{-7}\,\mathrm T$，$\frac{ct}{\sqrt{c^2t^2-s^2}}=\frac{6.0}{\sqrt{36-9}}\approx1.155$。
+      ${ct=6.0\,\mathrm m}$，比${s=3.0\,\mathrm m}$大，消息已经到了。由例 1，
+
+      $$
+      B=\frac{\mu_0I_0}{2\pi s}\cdot\frac{ct}{\sqrt{c^2t^2-s^2}} .
+      $$
     - |
-      $B\approx6.67\times10^{-7}\times1.155\,\mathrm T\approx7.70\times10^{-7}\,\mathrm T=0.770\,\mu\mathrm T$。
+      恒定电流的磁场是
+
+      $$
+      \frac{\mu_0I_0}{2\pi s}=\frac{2\times10^{-7}\times10}{3.0}\,\mathrm T\approx0.667\,\mu\mathrm T .
+      $$
+
+      再乘上${\frac{6.0}{\sqrt{36-9}}\approx1.155}$，得${B\approx0.770\,\mu\mathrm T}$，填 0.770。
   solution: |
-    $ct=3.00\times10^8\times20\times10^{-9}\,\mathrm m=6.0\,\mathrm m$，比$s=3.0\,\mathrm m$大，消息已经到达。由例 1，$B=\frac{\mu_0I_0}{2\pi s}\cdot\frac{ct}{\sqrt{c^2t^2-s^2}}=6.67\times10^{-7}\times\frac{6.0}{\sqrt{27}}\,\mathrm T\approx0.770\,\mu\mathrm T$，比恒定电流的$0.667\,\mu\mathrm T$大约$15\%$。
+    ${ct=3.00\times10^8\times20\times10^{-9}\,\mathrm m=6.0\,\mathrm m}$，比${s=3.0\,\mathrm m}$大，消息已经到达。由例 1，
+
+    $$
+    B=\frac{\mu_0I_0}{2\pi s}\cdot\frac{ct}{\sqrt{c^2t^2-s^2}}=6.67\times10^{-7}\times\frac{6.0}{\sqrt{27}}\,\mathrm T\approx0.770\,\mu\mathrm T .
+    $$
+
+    恒定电流的磁场是$0.667\,\mu\mathrm T$，这时还比它大约$15\%$。
 
 - id: p4
   tier: medium
@@ -81,25 +119,83 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      光走过一条边的时间是$\frac lc$。
+      光走过一条边的时间是$\frac lc$，周期是$\frac1f$。
     - |
-      令$\frac lc=\frac{1}{10}\cdot\frac1f$，得$f=\frac{c}{10l}$。
+      令${\frac lc=\frac{1}{10}\cdot\frac1f}$，得${f=\frac{c}{10l}}$。
     - |
-      $f=\frac{3.00\times10^8}{10\times0.15}\,\mathrm{Hz}=2.00\times10^8\,\mathrm{Hz}=200\,\mathrm{MHz}$。
+      $$
+      f=\frac{3.00\times10^8}{10\times0.15}\,\mathrm{Hz}=2.00\times10^8\,\mathrm{Hz}=200\,\mathrm{MHz} .
+      $$
+
+      填 200。
   solution: |
-    $\frac lc=\frac{1}{10f}$，$f=\frac{c}{10l}=\frac{3.00\times10^8}{1.5}\,\mathrm{Hz}=200\,\mathrm{MHz}$，这时波长$\lambda=\frac cf=1.5\,\mathrm m$，正好是边长的$10$倍。频率比这低得多时，线圈上各处的电流可以当作同时变化；频率接近或超过它，就要考虑推迟。
+    由${\frac lc=\frac{1}{10f}}$，
+
+    $$
+    f=\frac{c}{10l}=\frac{3.00\times10^8}{1.5}\,\mathrm{Hz}=200\,\mathrm{MHz} .
+    $$
+
+    这时波长${\lambda=\frac cf=1.5\,\mathrm m}$，正好是边长的$10$倍。
+
+    频率比这低得多时，线圈上各处的电流可以当作同时变化。频率接近或超过它，就要考虑推迟。
 
 - id: p5
   tier: hard
   statement: |
-    电荷和电流满足连续性方程（continuity equation）$\divg\vb J+\pdv\rho t=0$，分布在有限的区域里。证明推迟势满足洛伦茨规范条件$\divg\vb A+\frac{1}{c^2}\pdv\varphi t=0$。
+    电荷和电流满足连续性方程（continuity equation）${\divg\vb J+\pdv\rho t=0}$，分布在有限的区域里。证明推迟势满足洛伦茨规范条件${\divg\vb A+\frac{1}{c^2}\pdv\varphi t=0}$。
   hints:
     - |
-      记$R=|\vb r-\vb r'|$。$\vb J(\vb r',t_{\mathrm r})$通过$t_{\mathrm r}$依赖场点$\vb r$，对$\vb r$求散度时$\nabla t_{\mathrm r}=-\frac1c\nabla R$。
+      记${R=|\vb r-\vb r'|}$。被积函数是$\frac{\vb J(\vb r',t_{\mathrm r})}R$，先求它对场点$\vb r$的散度。
+
+      推迟时间$t_{\mathrm r}$里也含着场点，${\nabla t_{\mathrm r}=-\frac1c\nabla R}$。
     - |
-      再把它和对源点$\vb r'$求导比较：$\nabla'\cdot\vb J(\vb r',t_{\mathrm r})$既有对$\vb r'$的显式依赖，也有通过$t_{\mathrm r}$的依赖，$\nabla'R=-\nabla R$。
+      再求同一个量对源点$\vb r'$的散度，和刚才的比较。
+
+      这时$\vb J(\vb r',t_{\mathrm r})$对$\vb r'$有两重依赖：一重是直接的，一重通过$t_{\mathrm r}$。直接的那一重可以用连续性方程。另外，${\nabla'R=-\nabla R}$。
     - |
-      整理成$\nabla'\cdot\Bigl(\frac{\vb J}{R}\Bigr)$加上含$\frac{1}{R}\pdv\rho t$的项；前者积分后变成面积分，区域外没有电流，为零。
+      记${R=|\vb r-\vb r'|}$，${t_{\mathrm r}=t-\frac Rc}$。字母上的点，表示对时间求导以后取$t_{\mathrm r}$时刻的值。
+
+      第一步，对场点求散度。${\nabla t_{\mathrm r}=-\frac1c\nabla R}$，所以
+
+      $$
+      \nabla\cdot\frac{\vb J(\vb r',t_{\mathrm r})}{R}=-\frac{1}{cR}\dot{\vb J}\cdot\nabla R+\vb J\cdot\nabla\frac1R .
+      $$
+
+      第二步，对源点求散度。先看$\vb J$自己。把时间固定在$t_{\mathrm r}$时，由连续性方程，散度是$-\dot\rho$。再加上通过$t_{\mathrm r}$的一份，这里${\nabla't_{\mathrm r}=-\frac1c\nabla'R=\frac1c\nabla R}$：
+
+      $$
+      \nabla'\cdot\vb J(\vb r',t_{\mathrm r})=-\dot\rho+\frac1c\dot{\vb J}\cdot\nabla R .
+      $$
+
+      又有${\nabla'\frac1R=-\nabla\frac1R}$，所以
+
+      $$
+      \nabla'\cdot\frac{\vb J}{R}=-\frac{\dot\rho}R+\frac1{cR}\dot{\vb J}\cdot\nabla R-\vb J\cdot\nabla\frac1R .
+      $$
+
+      第三步，两式相加。右边只剩下一项：
+
+      $$
+      \nabla\cdot\frac{\vb J}{R}=-\nabla'\cdot\frac{\vb J}{R}-\frac{\dot\rho}{R} .
+      $$
+
+      第四步，对源点积分。含$\nabla'$的一项，由高斯公式变成包住全部电流的曲面上的积分。曲面上没有电流，它是零。所以
+
+      $$
+      \divg\vb A=\frac{\mu_0}{4\pi}\int\nabla\cdot\frac{\vb J}{R}\,\dd V'=-\frac{\mu_0}{4\pi}\int\frac{\dot\rho}{R}\,\dd V' .
+      $$
+
+      另一边，场点、源点都固定时，$t_{\mathrm r}$和$t$只差一个常数，所以
+
+      $$
+      \pdv\varphi t=\frac{1}{4\pi\varepsilon_0}\int\frac{\dot\rho}{R}\,\dd V' .
+      $$
+
+      由${\mu_0=\frac1{c^2\varepsilon_0}}$，${\divg\vb A=-\frac1{c^2}\pdv\varphi t}$，得证。
+
+      场点落在源里面时，被积函数在${R=0}$处有奇点，但奇点可积，结论照样成立，这里不细证。
+
+      关键的一步用了连续性方程，也就是电荷守恒。电荷要是不守恒，这组势就不满足洛伦茨条件，也就不是麦克斯韦方程组（Maxwell's equations）的解。
   reference: |
     记$R=|\vb r-\vb r'|$，$t_{\mathrm r}=t-\frac Rc$，$\dot{\vb J}$表示$\pdv{\vb J}t$在$t_{\mathrm r}$的值。对场点求散度：$\nabla\cdot\frac{\vb J(\vb r',t_{\mathrm r})}{R}=\frac{1}{R}\dot{\vb J}\cdot\nabla t_{\mathrm r}+\vb J\cdot\nabla\frac1R=-\frac{1}{cR}\dot{\vb J}\cdot\nabla R+\vb J\cdot\nabla\frac1R$。
 
@@ -110,59 +206,165 @@
 - id: p6
   tier: hard
   statement: |
-    例 1 的长直导线在$t=0$时突然通上恒定的电流$I_0$。
+    例 1 的长直导线，在${t=0}$时整根突然通上恒定的电流$I_0$。
 
-    （1）有人把毕奥-萨伐尔定律直接「推迟」：只对已经收到消息的那一段导线（$|z|\le\sqrt{c^2t^2-s^2}$）积分，用的仍是恒定电流的公式。求这样算出的离导线$s$处的磁场。
+    （1）有人把毕奥-萨伐尔定律直接「推迟」。他用的仍是恒定电流的公式，不过只对消息已经传到场点的那一段导线（${|z|\le\sqrt{c^2t^2-s^2}}$）积分。求这样算出的离导线$s$处的磁场。
 
     （2）和例 1 的结果比较。哪一个对？怎样检验？
   hints:
     - |
-      $B=\frac{\mu_0I_0}{4\pi}\int_{-z_0}^{z_0}\frac{s\,\dd z}{(s^2+z^2)^{3/2}}$，$z_0=\sqrt{c^2t^2-s^2}$。
+      （1）照恒定电流的长直导线那样积分，只是上下限换成$\pm\sqrt{c^2t^2-s^2}$。
+
+      （2）真的场要满足麦克斯韦方程组。例 1 已经给出电场，挑一个把电场和磁场连起来的方程去试。
     - |
-      $\int_{-z_0}^{z_0}\frac{s\,\dd z}{(s^2+z^2)^{3/2}}=\frac{2z_0}{s\sqrt{s^2+z_0^2}}=\frac{2z_0}{s\,ct}$。
+      （1）记${z_0=\sqrt{c^2t^2-s^2}}$。要用的积分是
+
+      $$
+      \int_{-z_0}^{z_0}\frac{s\,\dd z}{(s^2+z^2)^{3/2}}=\frac{2z_0}{s\sqrt{s^2+z_0^2}}=\frac{2z_0}{s\,ct} .
+      $$
+
+      （2）用法拉第定律${\curl\vb E=-\pdv{\vb B}t}$。例 1 的电场只有$z$分量，所以${(\curl\vb E)_\psi=-\pdv{E_z}s}$。
     - |
-      检验法拉第定律$\curl\vb E=-\pdv{\vb B}t$：例 1 的电场只有$z$分量，$(\curl\vb E)_\psi=-\pdv{E_z}s$。
+      （1）记${z_0=\sqrt{c^2t^2-s^2}}$，${s^2+z_0^2=c^2t^2}$。毕奥-萨伐尔定律给出
+
+      $$
+      B_{\text{推}}=\frac{\mu_0I_0}{4\pi}\int_{-z_0}^{z_0}\frac{s\,\dd z}{(s^2+z^2)^{3/2}}=\frac{\mu_0I_0}{2\pi s}\cdot\frac{\sqrt{c^2t^2-s^2}}{ct} .
+      $$
+
+      消息到达时它是零，以后单调增大到$\frac{\mu_0I_0}{2\pi s}$。这正是「一段一段积起来」的直觉。
+
+      （2）例 1 的磁场是
+
+      $$
+      B=\frac{\mu_0I_0}{2\pi s}\cdot\frac{ct}{\sqrt{c^2t^2-s^2}} .
+      $$
+
+      它是$B_{\text{推}}$的$\frac{c^2t^2}{c^2t^2-s^2}$倍，只在${t\to\infty}$时两者才一致。
+
+      例 1 的对。它由推迟势求导得来，推迟势满足势的方程和规范条件，场就满足麦克斯韦方程组。直接检验，用法拉第定律。例 1 的电场给出
+
+      $$
+      (\curl\vb E)_\psi=-\pdv{E_z}s=\frac{\mu_0I_0cs}{2\pi(c^2t^2-s^2)^{3/2}} .
+      $$
+
+      再看两个磁场的$-\pdv Bt$：
+
+      $$
+      -\pdv Bt=\frac{\mu_0I_0cs}{2\pi(c^2t^2-s^2)^{3/2}},\qquad
+      -\pdv{B_{\text{推}}}t=-\frac{\mu_0I_0s}{2\pi ct^2\sqrt{c^2t^2-s^2}} .
+      $$
+
+      例 1 的正好相等，$B_{\text{推}}$的连正负号都不对。
+
+      给$B_{\text{推}}$另配一个电场也不行。由对称性，管着它的只有电场的$z$分量。导线外面没有电流，法拉第定律和安培-麦克斯韦定律（Ampère–Maxwell law）分别要求
+
+      $$
+      \begin{aligned}
+      \pdv{E_z}s&=\pdv{B_{\text{推}}}t=\frac{\mu_0I_0}{2\pi}\cdot\frac{s}{ct^2\sqrt{c^2t^2-s^2}},\\
+      \pdv{E_z}t&=\frac{c^2}s\pdv{(sB_{\text{推}})}s=-\frac{\mu_0I_0}{2\pi}\cdot\frac{c}{t\sqrt{c^2t^2-s^2}} .
+      \end{aligned}
+      $$
+
+      前一个再对$t$求导，后一个再对$s$求导，本该相等。算出来却差了$\frac{\mu_0I_0}{2\pi}\cdot\frac{2s}{ct^3\sqrt{c^2t^2-s^2}}$，所以这样的电场不存在。
+
+      差在哪里？差的是
+
+      $$
+      B-B_{\text{推}}=\frac{\mu_0I_0}{2\pi}\cdot\frac{s}{ct\sqrt{c^2t^2-s^2}} .
+      $$
+
+      这是含$\pdv{\vb J}t$的那一项。电流是突变的，所以这一项集中在导线上${z=\pm z_0}$的两点。它们「接通」的消息，恰好此刻传到。前沿附近，这一项把磁场推得很大。
+
+      所以电流在变时，不能把静电、静磁的场的公式简单地推迟。要推迟的是势，场由势求导得到。
   reference: |
     （1）$B_{\text{推}}=\frac{\mu_0I_0}{4\pi}\cdot\frac{2z_0}{s\,ct}=\frac{\mu_0I_0}{2\pi s}\cdot\frac{\sqrt{c^2t^2-s^2}}{ct}$，消息到达时为零，以后单调增大到$\frac{\mu_0I_0}{2\pi s}$。
 
-    （2）例 1 的结果是$\frac{\mu_0I_0}{2\pi s}\cdot\frac{ct}{\sqrt{c^2t^2-s^2}}$，两者之比是$\frac{c^2t^2}{c^2t^2-s^2}$，只在$t\to\infty$时一致。例 1 的对：它由推迟势求导得来，满足麦克斯韦方程组。检验法拉第定律：例 1 的$E_z=-\frac{\mu_0I_0c}{2\pi\sqrt{c^2t^2-s^2}}$，$(\curl\vb E)_\psi=-\pdv{E_z}s=\frac{\mu_0I_0cs}{2\pi(c^2t^2-s^2)^{3/2}}$；而$-\pdv{B}t$对例 1 的$B$正好等于它，对直接推迟的$B_{\text{推}}$却不等。
+    （2）例 1 的结果是$\frac{\mu_0I_0}{2\pi s}\cdot\frac{ct}{\sqrt{c^2t^2-s^2}}$，两者之比是$\frac{c^2t^2}{c^2t^2-s^2}$，只在$t\to\infty$时一致。例 1 的对：它由推迟势求导得来，满足麦克斯韦方程组。检验法拉第定律：例 1 的$E_z=-\frac{\mu_0I_0c}{2\pi\sqrt{c^2t^2-s^2}}$，$(\curl\vb E)_\psi=-\pdv{E_z}s=\frac{\mu_0I_0cs}{2\pi(c^2t^2-s^2)^{3/2}}$；而$-\pdv{B}t$对例 1 的$B$正好等于它，对$B_{\text{推}}$是$-\frac{\mu_0I_0s}{2\pi ct^2\sqrt{c^2t^2-s^2}}$，不等。
 
-    直接推迟的算法漏掉了含$\pdv{\vb J}t$的项：电流在$t=0$时突变，这一项集中在恰好此刻收到「接通」消息的那两点上，它在前沿附近把磁场推得很大。这说明不能把静电、静磁的场的公式简单地推迟，要推迟的是势，场由势求导得到。
+    给$B_{\text{推}}$另配电场也不行：记$K=\frac{\mu_0I_0}{2\pi}$，法拉第定律给出$\pdv{E_z}s=\pdv{B_{\text{推}}}t$，安培-麦克斯韦定律给出$\pdv{E_z}t=\frac{c^2}s\pdv{(sB_{\text{推}})}s=-\frac{Kc}{t\sqrt{c^2t^2-s^2}}$，两个交叉的二阶导数相差$\frac{2Ks}{ct^3\sqrt{c^2t^2-s^2}}$，不为零。只用例 1 的电场检验，就算对。
+
+    直接推迟的算法漏掉了含$\pdv{\vb J}t$的项，$\frac{\mu_0}{4\pi}\int\frac{\dot{\vb J}\times\uv R}{cR}\dd V'$：电流在$t=0$时突变，这一项集中在恰好此刻收到「接通」消息的那两点上，合起来是$K\frac{s}{ct\sqrt{c^2t^2-s^2}}$，加上$B_{\text{推}}$正好是例 1 的结果。
 
 - id: p7
   tier: thinking
   statement: |
     把推迟时间$t-\frac{|\vb r-\vb r'|}{c}$换成$t+\frac{|\vb r-\vb r'|}{c}$，得到的超前势也满足同样的有源波动方程。
 
-    （1）超前势描述的是什么样的波？（2）为什么物理上只用推迟势？（3）推迟势定理里的哪个条件把超前势排除了？
+    （1）超前势描述的是什么样的波？
+
+    （2）为什么物理上只用推迟势？
+
+    （3）推迟势定理里的哪个条件把超前势排除了？
   hints:
     - |
-      看点源的情形：$\frac{q(t+r/c)}{4\pi\varepsilon_0r}$随时间怎样传播？
+      看放在原点的一小块源。$\frac{q(t+r/c)}{4\pi\varepsilon_0r}$随时间怎样传播？
     - |
-      超前势在$t$时刻的值由源在将来的状态决定。
+      （2）场点$t$时刻的超前势，由源在哪个时刻的状态决定？
+
+      （3）远处要先有什么样的波，才会正好汇聚到源上？
     - |
-      想一想：远处要有什么样的波，才会正好汇聚到源上？
+      （1）是向内收缩的波。取原点处的一小块源，超前势是$\frac{q(t+r/c)}{4\pi\varepsilon_0r}$。$t$增大时，要$t+\frac rc$不变，$r$就得减小。所以这个球面波从远处出发，以光速向源汇聚，在源变化的那一刻恰好到达。
+
+      （2）离源$r$处此刻的超前势，由源在将来的$t+\frac rc$时刻的状态决定。场要「预先知道」源将来怎样变。实际看到的总是源先变，远处后变，例如电台先发射，收音机后收到。结果不能先于原因，这叫因果性（causality）。
+
+      要让超前势成立，远处就得恰好有一列精心安排的波，从四面八方向源汇聚。这样的波不会自发出现。好比往池塘里扔石子，水波向外散开。没有人见过一圈水波自己缩拢来，把石子抛出水面。
+
+      （3）是「除了它们自己发出的波，没有从远处射来的电磁波」这一条。用超前势，源变化以前，远处就已经有波在往里走。用推迟势，源变化以前远处的场不变，变化只从源向外传开。
+
+      波动方程本身不分时间的先后，两种解都有。选哪一种，由远处、由开始时有没有波来定，不由方程来定。
   reference: |
     （1）点源的超前势$\frac{q(t+r/c)}{4\pi\varepsilon_0r}$是一个向内收缩的球面波：它从远处出发，以光速向源汇聚，在源变化的那一刻恰好到达。$t$时刻$\vb r$处的值，由源在将来的$t+\frac rc$时刻的状态决定。
 
     （2）原因是因果性：结果不能先于原因。用超前势，场要「预先知道」源将来怎样变化；实际看到的总是源先变、远处后变，例如电台先发射、收音机后收到。要让超前势成立，远处必须恰好有一列精心安排的向内汇聚的波，这在自然界里不会自发出现。
 
-    （3）条件是「除了它们自己发出的波，没有从远处射来的电磁波」。超前势里的场是从远处来的；推迟势里，源变化以前远处的场是静止的，变化只从源向外传开。数学上波动方程两种解都有，选哪一种由这类「初始条件」决定，而不是由方程本身决定。
+    （3）条件是「除了它们自己发出的波，没有从远处射来的电磁波」。超前势里的场是从远处来的；推迟势里，源变化以前远处的场不变，变化只从源向外传开。数学上波动方程两种解都有，选哪一种由这类「初始条件」决定，而不是由方程本身决定。
 
 - id: p8
   tier: thinking
   statement: |
-    （1）一根很长的直导线里，电流只在很短的一段时间里通一下，形成一个脉冲。离导线$s$处的磁场是不是也只在$t\approx\frac sc$附近闪一下就恢复为零？
+    （1）一根很长的直导线，整根导线里的电流同时在很短的一段时间里通一下，形成一个脉冲。离导线$s$处的磁场，是不是也只在${t\approx\frac sc}$附近闪一下，就恢复为零？
 
-    （2）换成一小段导线里通一个同样的电流脉冲，远处的矢势又怎样？两者为什么不同？
+    （2）换成一小段导线，里面通一个同样的电流脉冲。远处的矢势又怎样？两者为什么不同？
   hints:
     - |
-      长导线上离场点越远的部分，信号到得越晚。
-    - |
-      一小段导线的矢势$\vb A=\frac{\mu_0}{4\pi}\frac{I(t-r/c)\,\vb l}{r}$。
-    - |
-      长直导线相当于二维的问题，一小段导线相当于三维的点源。
-  reference: |
-    （1）不是。导线上$z$处的部分，信号在$t=\frac{\sqrt{s^2+z^2}}{c}$才到；$t\approx\frac sc$时到达的只是离场点最近的那一部分的贡献，更远的部分接着陆续到达，所以磁场在前沿过后不会立刻回到零，而是拖着一条慢慢变弱的「尾巴」。
+      （1）长导线上离场点越远的部分，信号到得越晚。
 
-    （2）一小段导线的矢势是$\frac{\mu_0}{4\pi}\frac{I(t-r/c)\,\vb l}{r}$，电流脉冲过去以后，远处的矢势跟着回到零，脉冲干干净净地传过去。区别在于维数：无限长的直导线让问题变成二维的，二维的波在前沿过后会留下尾巴；一小段导线是三维的点源，波前过后什么也不留。这正是[三维波动方程与惠更斯原理](lesson:math.pde.wave-3d)里说的，惠更斯原理在三维成立、在二维不成立。我们能听清别人说话、看清闪光，靠的正是三维空间里波的这个性质。
+      （2）一小段导线上各处到场点的距离，几乎一样。
+    - |
+      （1）脉冲可以看成先接通$I_0$，过了很短的时间$\tau$，再叠上一个$-I_0$。两次都能用例 1 的结果。
+
+      （2）长$l$的一小段导线，矢势是${\vb A=\frac{\mu_0}{4\pi}\frac{I(t-r/c)\,\vb l}{r}}$。
+    - |
+      （1）不是。导线上高$z$处的信号，在${t=\frac{\sqrt{s^2+z^2}}{c}}$才到。${t\approx\frac sc}$时到达的，只是离场点最近的那一部分。更远的部分接着陆续到达，没有尽头。
+
+      用例 1 可以算出来。脉冲等于先接通$I_0$，过了很短的时间$\tau$，再叠上$-I_0$。前沿过去一阵以后，矢势约是例 1 的$\pdv{A_z}t$乘上$\tau$：
+
+      $$
+      A_z\approx\frac{\mu_0I_0c\tau}{2\pi\sqrt{c^2t^2-s^2}} .
+      $$
+
+      再对$s$求导，
+
+      $$
+      B=-\pdv{A_z}s\approx-\frac{\mu_0I_0c\tau}{2\pi}\cdot\frac{s}{(c^2t^2-s^2)^{3/2}} .
+      $$
+
+      它不是零。前沿过后，磁场还反了向，拖着一条慢慢变弱的「尾巴」。时间很长以后，尾巴大约按$\frac1{t^3}$变弱。
+
+      （2）一小段导线上各处到场点的距离几乎一样，信号一齐到达。矢势是
+
+      $$
+      \vb A=\frac{\mu_0}{4\pi}\frac{I(t-r/c)\,\vb l}{r} .
+      $$
+
+      电流的脉冲过去，矢势跟着回到零。脉冲干干净净地传过去，没有尾巴。
+
+      区别在维数。无限长的直导线，各个高度都一样，问题变成二维的，二维的波在前沿过后会留下尾巴。一小段导线是三维的点源，波前过后什么也不留。
+
+      这正是[三维波动方程与惠更斯原理](lesson:math.pde.wave-3d)里说的：惠更斯原理在三维成立，在二维不成立。我们能听清别人说话，靠的正是三维空间里波的这个性质。
+
+      补一句：脉冲过后，小段导线两端要是积着电荷，附近还有静电场。那是电荷留下的，不是波的尾巴。
+  reference: |
+    （1）不是。导线上$z$处的部分，信号在$t=\frac{\sqrt{s^2+z^2}}{c}$才到；$t\approx\frac sc$时到达的只是离场点最近的那一部分的贡献，更远的部分接着陆续到达，所以磁场在前沿过后不会立刻回到零，而是拖着一条慢慢变弱的「尾巴」。脉冲宽$\tau$很短时，前沿过后$A_z\approx\tau\pdv{A_z^{\text{例 1}}}t=\frac{\mu_0I_0c\tau}{2\pi\sqrt{c^2t^2-s^2}}$，$B\approx-\frac{\mu_0I_0c\tau s}{2\pi(c^2t^2-s^2)^{3/2}}$，和脉冲里的磁场反向，晚期约按$\frac1{t^3}$变弱。不要求算出式子和反向，说出「不为零、慢慢变弱」就算对。
+
+    （2）一小段导线的矢势是$\frac{\mu_0}{4\pi}\frac{I(t-r/c)\,\vb l}{r}$，电流脉冲过去以后，远处的矢势跟着回到零，脉冲干干净净地传过去。区别在于维数：无限长的直导线让问题变成二维的，二维的波在前沿过后会留下尾巴；一小段导线是三维的点源，波前过后什么也不留。这正是[三维波动方程与惠更斯原理](lesson:math.pde.wave-3d)里说的，惠更斯原理在三维成立、在二维不成立。导线两端积的电荷另外留下静电偶极子的场，不算尾巴。

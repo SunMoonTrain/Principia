@@ -1029,7 +1029,7 @@ glossary:
     en: |
       intensity
     brief: |
-      坡印亭矢量大小的时间平均，即单位时间垂直穿过单位面积的平均能量；简谐平面波的强度是$\frac12c\varepsilon_0E_0^2$。
+      电磁波的坡印亭矢量对时间取平均，平均矢量的大小；即单位时间垂直穿过单位面积的平均能量。真空中线偏振简谐平面波的强度是$\frac12c\varepsilon_0E_0^2$。
     definedIn: physics.electromagnetism.em-wave-energy
     anchor: def-intensity
   - id: physics.electromagnetism.radiation-pressure
@@ -1038,7 +1038,7 @@ glossary:
     en: |
       radiation pressure
     brief: |
-      电磁波照在表面上时单位面积受的力；垂直照射时，完全吸收的表面是$\frac Ic$，完全反射的是$\frac{2I}c$。
+      电磁波照在表面上时，单位面积受到的垂直于表面的力；平面波垂直照射时，完全吸收的表面是$\frac Ic$，完全反射的是$\frac{2I}c$。
     definedIn: physics.electromagnetism.field-momentum
     anchor: def-radiation-pressure
   - id: physics.electromagnetism.momentum-density
@@ -1128,7 +1128,7 @@ glossary:
     en: |
       radiation field
     brief: |
-      运动点电荷的电场里正比于加速度的部分；在远处按$\frac1R$减小，能把能量带到无穷远。
+      电磁场里在远处按$\frac1R$减小、能把能量带到无穷远的部分；运动点电荷的辐射场正比于加速度。
     definedIn: physics.electromagnetism.lienard-wiechert
     anchor: def-radiation-field
   - id: physics.electromagnetism.larmor-formula
@@ -1155,7 +1155,7 @@ glossary:
     en: |
       quasi-static
     brief: |
-      源的尺寸和到场点的距离都远小于波长、推迟可以不计时的近似：各处的场由此刻的电荷、电流决定，静电学、静磁学的结果照样适用。
+      源的尺寸和到场点的距离都远小于波长、推迟可以不计的近似。各时刻照静电学、静磁学求场，磁场变化时再加感生电场。
     definedIn: physics.electromagnetism.retarded-potentials
     anchor: def-quasi-static
   - id: physics.electromagnetism.complex-amplitude

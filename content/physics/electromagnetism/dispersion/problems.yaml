@@ -1,20 +1,34 @@
 - id: p1
   tier: easy
   statement: |
-    一种玻璃在可见光范围内的折射率可以写成$n=A+\frac{B}{\lambda^2}$，$B=4.22\times10^3\,\mathrm{nm^2}$，$\lambda$是真空中的波长。求它对$400\,\mathrm{nm}$的紫光和$700\,\mathrm{nm}$的红光的折射率之差，保留三位有效数字。
+    一种玻璃在可见光范围内的折射率可以写成${n=A+\frac{B}{\lambda^2}}$，其中${B=4.22\times10^3\,\mathrm{nm^2}}$，$\lambda$是真空中的波长。
+
+    求它对$400\,\mathrm{nm}$的紫光和$700\,\mathrm{nm}$的红光的折射率之差，保留三位有效数字。
   answer:
     type: number
     value: 4.22e3*(1/400^2 - 1/700^2)
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      $A$在相减时消掉了。
+      题目没有给$A$。求折射率之差，用得着它吗？
     - |
-      $n_{400}-n_{700}=B\Bigl(\frac{1}{400^2}-\frac{1}{700^2}\Bigr)$，波长以$\mathrm{nm}$为单位。
+      ${n_{400}-n_{700}=B\Bigl(\frac{1}{400^2}-\frac{1}{700^2}\Bigr)}$，波长以$\mathrm{nm}$为单位。
     - |
-      $4.22\times10^3\times(6.25\times10^{-6}-2.04\times10^{-6})\approx0.0178$。
+      $A$在相减时消掉了，所以
+
+      $$
+      n_{400}-n_{700}=4.22\times10^3\times(6.250-2.041)\times10^{-6}\approx0.0178 .
+      $$
+
+      填 0.0178。
   solution: |
-    $n_{400}-n_{700}=B\Bigl(\frac1{400^2}-\frac1{700^2}\Bigr)=4.22\times10^3\times(6.250-2.041)\times10^{-6}\approx0.0178$。紫光的折射率比红光的大，是正常色散，经过棱镜时紫光偏折得多。
+    两个折射率相减，$A$消掉：
+
+    $$
+    n_{400}-n_{700}=B\Bigl(\frac1{400^2}-\frac1{700^2}\Bigr)=4.22\times10^3\times(6.250-2.041)\times10^{-6}\approx0.0178 .
+    $$
+
+    紫光的折射率比红光的大，是正常色散。经过棱镜时，紫光偏折得多。
 
 - id: p2
   tier: easy
@@ -37,20 +51,34 @@
     value: [1, 2, 4]
   hints:
     - |
-      玻璃的电子共振在紫外，可见光在共振频率以下。
+      A、B 看几何图像里的两条曲线。C 想一想，相速度是什么东西移动的速度。D 看相对介电常量的正负。E 想一想，水分子转得有多快。
     - |
-      $\omega<\omega_{\mathrm p}$时$\tilde\varepsilon_{\mathrm r}<0$；相速度不传递信号。
+      A：玻璃的电子共振在紫外，可见光在共振频率以下。D：${\omega<\omega_{\mathrm p}}$时${\tilde\varepsilon_{\mathrm r}<0}$，$\tilde k$是什么样的数？
     - |
-      A、B、D 对；C、E 错。
-  solution: |
-    A 对：可见光的频率低于玻璃的电子共振频率，折射率随频率增大。B 对：吸收由$\tilde\varepsilon_{\mathrm r}$的虚部决定，它在$\omega\approx\omega_0$处最大。C 错：$n<1$只说明相速度大于$c$，信号不会比$c$快。
+      A 对：离共振远，折射率随频率增大。B 对：吸收峰就在共振处。C 错：大于$c$的是相速度，它不传递信号。
 
-    D 对：$\omega<\omega_{\mathrm p}$时$\tilde\varepsilon_{\mathrm r}=1-\frac{\omega_{\mathrm p}^2}{\omega^2}<0$，$\tilde k$是纯虚数，场按指数衰减，波被反射。E 错：$80$是静电的值，可见光频率下水的相对介电常量只有约$1.8$。
+      D 对：$\tilde k$是纯虚数，场按指数衰减。E 错：80 是静电时的值，可见光频率下只有约 1.8。所以选 A、B、D。
+  solution: |
+    选 A、B、D。
+
+    A 对：可见光的频率低于玻璃的电子共振频率，折射率随频率增大。
+
+    B 对：吸收由$\tilde\varepsilon_{\mathrm r}$的虚部决定，它在${\omega\approx\omega_0}$处最大。
+
+    C 错：${n<1}$只说明相速度大于$c$，信号不会比$c$快。
+
+    D 对：${\omega<\omega_{\mathrm p}}$时${\tilde\varepsilon_{\mathrm r}=1-\frac{\omega_{\mathrm p}^2}{\omega^2}<0}$，$\tilde k$是纯虚数。场按指数衰减，波被反射。
+
+    E 错：80 是静电时的值。可见光频率下，水的相对介电常量只有约 1.8。
 
 - id: p3
   tier: medium
   statement: |
-    用垂直向上发射的无线电波探测电离层：频率低于$7.0\,\mathrm{MHz}$的波都被反射回来，高于它的就穿了过去。把电离层里的电子看成自由的，阻尼不计，求电离层里电子密度的最大值，以$10^{11}\,\mathrm{m^{-3}}$为单位，保留三位有效数字。取$e=1.602\times10^{-19}\,\mathrm C$，$m=9.109\times10^{-31}\,\mathrm{kg}$，$\varepsilon_0=8.854\times10^{-12}\,\mathrm{F/m}$。
+    用垂直向上发射的无线电波探测电离层。频率低于$7.0\,\mathrm{MHz}$的波都被反射回来，高于它的就穿了过去。
+
+    把电离层里的电子看成自由的，阻尼不计，求电离层里电子密度的最大值。以$10^{11}\,\mathrm{m^{-3}}$为单位，保留三位有效数字。
+
+    取${e=1.602\times10^{-19}\,\mathrm C}$，${m=9.109\times10^{-31}\,\mathrm{kg}}$，${\varepsilon_0=8.854\times10^{-12}\,\mathrm{F/m}}$。
   answer:
     type: number
     value: (2*pi*7.0e6)^2*9.109e-31*8.854e-12/(1.602e-19)^2/1e11
@@ -59,18 +87,30 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      刚好能穿过的频率就是电子密度最大处的等离子体频率。
+      波往上走，电子密度先变大、后变小。刚好能穿过去的那个频率，等于哪一处的等离子体频率？
     - |
-      $\omega_{\mathrm p}^2=\frac{Ne^2}{m\varepsilon_0}$，所以$N=\frac{m\varepsilon_0(2\pi f_{\mathrm p})^2}{e^2}$。
+      等于电子密度最大处的等离子体频率。由${\omega_{\mathrm p}^2=\frac{Ne^2}{m\varepsilon_0}}$，得${N=\frac{m\varepsilon_0(2\pi f_{\mathrm p})^2}{e^2}}$。
     - |
-      $N=\frac{9.109\times10^{-31}\times8.854\times10^{-12}\times(2\pi\times7.0\times10^6)^2}{(1.602\times10^{-19})^2}\,\mathrm{m^{-3}}\approx6.08\times10^{11}\,\mathrm{m^{-3}}$。
+      $$
+      N=\frac{9.109\times10^{-31}\times8.854\times10^{-12}\times(2\pi\times7.0\times10^6)^2}{(1.602\times10^{-19})^2}\,\mathrm{m^{-3}}\approx6.08\times10^{11}\,\mathrm{m^{-3}} .
+      $$
+
+      以$10^{11}\,\mathrm{m^{-3}}$为单位，填 6.08。
   solution: |
-    波往上走，遇到的电子密度越来越大，频率低于当地等离子体频率时就被反射。能穿过整个电离层的最低频率，就是电子密度最大处的等离子体频率：$f_{\mathrm p}=7.0\,\mathrm{MHz}$，$N=\frac{m\varepsilon_0(2\pi f_{\mathrm p})^2}{e^2}\approx6.08\times10^{11}\,\mathrm{m^{-3}}$。电离层测高仪就是这样，从不同频率的回波测出各高度的电子密度。
+    波往上走，遇到的电子密度越来越大。频率低于当地的等离子体频率时，它就被反射。所以能穿过整个电离层的最低频率，就是电子密度最大处的等离子体频率，${f_{\mathrm p}=7.0\,\mathrm{MHz}}$。
+
+    $$
+    N=\frac{m\varepsilon_0(2\pi f_{\mathrm p})^2}{e^2}\approx6.08\times10^{11}\,\mathrm{m^{-3}} .
+    $$
+
+    电离层测高仪就是这样，从不同频率的回波测出各高度的电子密度。
 
 - id: p4
   tier: medium
   statement: |
-    钠里每立方米约有$2.65\times10^{28}$个自由电子。把它们看成自由电子气，阻尼不计，求钠的等离子体频率对应的真空中的波长$\lambda_{\mathrm p}=\frac{2\pi c}{\omega_{\mathrm p}}$，以$\mathrm{nm}$为单位，保留三位有效数字。取$e=1.602\times10^{-19}\,\mathrm C$，$m=9.109\times10^{-31}\,\mathrm{kg}$，$\varepsilon_0=8.854\times10^{-12}\,\mathrm{F/m}$，$c=3.00\times10^8\,\mathrm{m/s}$。
+    钠里每立方米约有$2.65\times10^{28}$个自由电子。把它们看成自由电子气，阻尼不计，求钠的等离子体频率对应的真空中的波长${\lambda_{\mathrm p}=\frac{2\pi c}{\omega_{\mathrm p}}}$。以$\mathrm{nm}$为单位，保留三位有效数字。
+
+    取${e=1.602\times10^{-19}\,\mathrm C}$，${m=9.109\times10^{-31}\,\mathrm{kg}}$。再取${\varepsilon_0=8.854\times10^{-12}\,\mathrm{F/m}}$，${c=3.00\times10^8\,\mathrm{m/s}}$。
   answer:
     type: number
     value: 2*pi*3.00e8/sqrt(2.65e28*(1.602e-19)^2/(9.109e-31*8.854e-12))*1e9
@@ -79,51 +119,169 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      $\omega_{\mathrm p}=\sqrt{\frac{Ne^2}{m\varepsilon_0}}$。
+      先由自由电子的密度求等离子体频率，再换成波长。
     - |
-      $\omega_{\mathrm p}\approx9.18\times10^{15}\,\mathrm{rad/s}$。
+      ${\omega_{\mathrm p}=\sqrt{\frac{Ne^2}{m\varepsilon_0}}}$。它的单位是$\mathrm{rad/s}$，换成波长时别漏了$2\pi$。
     - |
-      $\lambda_{\mathrm p}=\frac{2\pi\times3.00\times10^8}{9.18\times10^{15}}\,\mathrm m\approx2.05\times10^{-7}\,\mathrm m=205\,\mathrm{nm}$。
+      等离子体频率是
+
+      $$
+      \omega_{\mathrm p}=\sqrt{\frac{2.65\times10^{28}\times(1.602\times10^{-19})^2}{9.109\times10^{-31}\times8.854\times10^{-12}}}\,\mathrm{rad/s}\approx9.183\times10^{15}\,\mathrm{rad/s} .
+      $$
+
+      波长是
+
+      $$
+      \lambda_{\mathrm p}=\frac{2\pi\times3.00\times10^8}{9.183\times10^{15}}\,\mathrm m\approx2.05\times10^{-7}\,\mathrm m .
+      $$
+
+      换成纳米，填 205。
   solution: |
-    $\omega_{\mathrm p}=\sqrt{\frac{2.65\times10^{28}\times(1.602\times10^{-19})^2}{9.109\times10^{-31}\times8.854\times10^{-12}}}\,\mathrm{rad/s}\approx9.18\times10^{15}\,\mathrm{rad/s}$，$\lambda_{\mathrm p}=\frac{2\pi c}{\omega_{\mathrm p}}\approx205\,\mathrm{nm}$，在紫外。波长比它长的光（包括全部可见光）被钠反射，所以钠有金属光泽；波长比它短的紫外线能透过钠的薄膜。伍德在 1933 年观察到，钠膜大约从$210\,\mathrm{nm}$开始透明，和这个简单的估计很接近。
+    等离子体频率是
+
+    $$
+    \omega_{\mathrm p}=\sqrt{\frac{2.65\times10^{28}\times(1.602\times10^{-19})^2}{9.109\times10^{-31}\times8.854\times10^{-12}}}\,\mathrm{rad/s}\approx9.183\times10^{15}\,\mathrm{rad/s} ,
+    $$
+
+    所以${\lambda_{\mathrm p}=\frac{2\pi c}{\omega_{\mathrm p}}\approx205\,\mathrm{nm}}$，在紫外。
+
+    波长比它长的光被钠反射，全部可见光都在内，所以钠有金属光泽。波长比它短的紫外线，能透过钠的薄膜。
+
+    伍德在 1933 年观察到，钠膜大约从$210\,\mathrm{nm}$开始透明，和这个简单的估计很接近。
 
 - id: p5
   tier: hard
   statement: |
-    稀薄介质只有一个共振频率$\omega_0$，阻尼不计，$n-1\ll1$。
+    稀薄介质只有一个共振频率$\omega_0$，阻尼不计，${n-1\ll1}$。
 
-    （1）证明$\omega\ll\omega_0$时$n\approx A+\frac{B}{\lambda^2}$，$\lambda$是真空中的波长，并用$N$、$\omega_0$等表示$A$、$B$。（2）证明$B=(A-1)\lambda_0^2$，$\lambda_0=\frac{2\pi c}{\omega_0}$是共振频率对应的真空中的波长。
+    （1）证明${\omega\ll\omega_0}$时${n\approx A+\frac{B}{\lambda^2}}$，$\lambda$是真空中的波长。用$N$、$\omega_0$等量写出这两个常数。
 
-    （3）用这一节例 1 拟合出的$A\approx1.5045$、$B\approx4.22\times10^3\,\mathrm{nm^2}$估计玻璃的$\lambda_0$。这个估计可靠吗？
+    （2）证明${B=(A-1)\lambda_0^2}$，${\lambda_0=\frac{2\pi c}{\omega_0}}$是共振频率对应的真空中的波长。
+
+    （3）用这一节例 1 拟合出的${A\approx1.5045}$、${B\approx4.22\times10^3\,\mathrm{nm^2}}$，估计玻璃的$\lambda_0$。这个估计可靠吗？
   hints:
     - |
-      $n-1\ll1$时$n=\sqrt{\varepsilon_{\mathrm r}}\approx1+\frac{\varepsilon_{\mathrm r}-1}{2}$。
+      （1）有两个小量可以用：$n-1$很小，$\frac\omega{\omega_0}$也很小。先用哪一个？
+
+      （3）看玻璃满不满足推导时用到的条件。
     - |
-      $\frac{1}{\omega_0^2-\omega^2}=\frac{1}{\omega_0^2}\cdot\frac{1}{1-\omega^2/\omega_0^2}\approx\frac{1}{\omega_0^2}\Bigl(1+\frac{\omega^2}{\omega_0^2}\Bigr)$，$\omega=\frac{2\pi c}{\lambda}$。
+      （1）${n=\sqrt{\varepsilon_{\mathrm r}}\approx1+\frac{\varepsilon_{\mathrm r}-1}{2}}$。再把$\frac{1}{\omega_0^2-\omega^2}$按$\frac{\omega^2}{\omega_0^2}$展开，只留到一次项。
+
+      （2）把（1）得到的$B$和$A-1$相除。
     - |
-      $\lambda_0=\sqrt{\frac{B}{A-1}}$。
+      （1）不计阻尼，相对介电常量是实数：
+
+      $$
+      \varepsilon_{\mathrm r}=1+\frac{Ne^2}{m\varepsilon_0}\cdot\frac{1}{\omega_0^2-\omega^2} .
+      $$
+
+      ${n-1\ll1}$时，${n=\sqrt{\varepsilon_{\mathrm r}}\approx1+\frac{\varepsilon_{\mathrm r}-1}2}$。${\omega\ll\omega_0}$时，
+
+      $$
+      \frac{1}{\omega_0^2-\omega^2}=\frac{1}{\omega_0^2}\cdot\frac{1}{1-\omega^2/\omega_0^2}\approx\frac{1}{\omega_0^2}\Bigl(1+\frac{\omega^2}{\omega_0^2}\Bigr) .
+      $$
+
+      两步合起来，
+
+      $$
+      n\approx1+\frac{Ne^2}{2m\varepsilon_0\omega_0^2}\Bigl(1+\frac{\omega^2}{\omega_0^2}\Bigr) .
+      $$
+
+      代入${\omega=\frac{2\pi c}{\lambda}}$，就是${A+\frac B{\lambda^2}}$的样子，其中
+
+      $$
+      A=1+\frac{Ne^2}{2m\varepsilon_0\omega_0^2},\qquad B=\frac{Ne^2}{2m\varepsilon_0\omega_0^2}\cdot\frac{(2\pi c)^2}{\omega_0^2} .
+      $$
+
+      （2）$B$的前一个因子正是$A-1$，后一个因子是$\lambda_0^2$：
+
+      $$
+      B=(A-1)\Bigl(\frac{2\pi c}{\omega_0}\Bigr)^2=(A-1)\lambda_0^2 .
+      $$
+
+      （3）把第（2）问的式子倒过来用：
+
+      $$
+      \lambda_0=\sqrt{\frac{B}{A-1}}=\sqrt{\frac{4.22\times10^3}{0.5045}}\,\mathrm{nm}\approx91\,\mathrm{nm} .
+      $$
+
+      它在紫外，和「玻璃的电子共振在紫外」一致。
+
+      这个数只能说明数量级。推导要求${n-1\ll1}$，玻璃的$n-1$约是 0.5，并不远小于 1。玻璃里的共振又不止一个，91 纳米只是把它们混在一起的一个代表。
+
+      要拟合得准，就不取${n-1\ll1}$的近似，也不展开，把几个共振都留下：
+
+      $$
+      n^2-1=\sum_j\frac{C_j\lambda^2}{\lambda^2-\lambda_j^2} .
+      $$
+
+      这叫塞尔迈耶尔公式（Sellmeier equation），$C_j$、$\lambda_j$由测量定。它的样子就是几个不计阻尼的振子加起来。
   reference: |
     （1）不计阻尼，$\varepsilon_{\mathrm r}=1+\frac{Ne^2}{m\varepsilon_0}\cdot\frac{1}{\omega_0^2-\omega^2}$。$n-1\ll1$时$n\approx1+\frac{Ne^2}{2m\varepsilon_0}\cdot\frac{1}{\omega_0^2-\omega^2}$；$\omega\ll\omega_0$时展开，$n\approx1+\frac{Ne^2}{2m\varepsilon_0\omega_0^2}\Bigl(1+\frac{\omega^2}{\omega_0^2}\Bigr)$。代入$\omega=\frac{2\pi c}{\lambda}$，$A=1+\frac{Ne^2}{2m\varepsilon_0\omega_0^2}$，$B=\frac{Ne^2}{2m\varepsilon_0\omega_0^2}\cdot\frac{(2\pi c)^2}{\omega_0^2}$。
 
     （2）由（1），$B=(A-1)\Bigl(\frac{2\pi c}{\omega_0}\Bigr)^2=(A-1)\lambda_0^2$。
 
-    （3）$\lambda_0=\sqrt{\frac{B}{A-1}}=\sqrt{\frac{4.22\times10^3}{0.5045}}\,\mathrm{nm}\approx91\,\mathrm{nm}$，在紫外，和「玻璃的电子共振在紫外」一致。但玻璃不稀薄，$n-1\approx0.5$并不远小于$1$，又不止一个共振，这个数只能说明数量级。精确的拟合要用$n^2-1$写成几项$\frac{C_j\lambda^2}{\lambda^2-\lambda_j^2}$之和的形式（塞尔迈耶尔公式，Sellmeier equation），它正是振子模型不取稀薄近似的结果。
+    （3）$\lambda_0=\sqrt{\frac{B}{A-1}}=\sqrt{\frac{4.22\times10^3}{0.5045}}\,\mathrm{nm}\approx91\,\mathrm{nm}$，在紫外，和「玻璃的电子共振在紫外」一致。但玻璃不稀薄，$n-1\approx0.5$并不远小于$1$，又不止一个共振，这个数只能说明数量级。精确的拟合要用$n^2-1$写成几项$\frac{C_j\lambda^2}{\lambda^2-\lambda_j^2}$之和的形式（塞尔迈耶尔公式，Sellmeier equation），它就是几个不计阻尼的振子加起来、不取$n-1\ll1$近似的样子。
 
 - id: p6
   tier: hard
   statement: |
-    自由电子气的等离子体频率是$\omega_{\mathrm p}$，阻尼不计，$\tilde\varepsilon_{\mathrm r}=1-\frac{\omega_{\mathrm p}^2}{\omega^2}$。
+    自由电子气的等离子体频率是$\omega_{\mathrm p}$，阻尼不计，${\tilde\varepsilon_{\mathrm r}=1-\frac{\omega_{\mathrm p}^2}{\omega^2}}$。
 
-    （1）$\omega<\omega_{\mathrm p}$时，电磁波从真空垂直射到它的平面上，用$\tilde r=\frac{1-\tilde n}{1+\tilde n}$（$\tilde n=\frac{c\tilde k}{\omega}$）证明$|\tilde r|=1$。
+    （1）${\omega<\omega_{\mathrm p}}$时，电磁波从真空垂直射到它的平面上，电子气很厚。已知反射波和入射波的复振幅（complex amplitude）之比是
 
-    （2）$\omega>\omega_{\mathrm p}$时，求相速度$v_{\mathrm p}=\frac{\omega}{k}$和群速度$v_{\mathrm g}=\dv{\omega}{k}$，证明$v_{\mathrm p}>c$，$v_{\mathrm g}<c$，$v_{\mathrm p}v_{\mathrm g}=c^2$。
+    $$
+    \tilde r=\frac{1-\tilde n}{1+\tilde n},\qquad \tilde n=\frac{c\tilde k}{\omega} .
+    $$
+
+    证明${|\tilde r|=1}$。
+
+    （2）${\omega>\omega_{\mathrm p}}$时，求相速度${v_{\mathrm p}=\frac{\omega}{k}}$和群速度${v_{\mathrm g}=\dv{\omega}{k}}$。群速度是一群频率相近的波整体前进的速度（见[波包与群速度](lesson:physics.oscillations-waves.group-velocity)）。
+
+    证明${v_{\mathrm p}>c}$，${v_{\mathrm g}<c}$，${v_{\mathrm p}v_{\mathrm g}=c^2}$。
   hints:
     - |
-      $\omega<\omega_{\mathrm p}$时$\tilde k^2=\frac{\omega^2-\omega_{\mathrm p}^2}{c^2}<0$，按约定取$\tilde k=-i\kappa$，$\kappa>0$。
+      （1）这时$\tilde k^2$是负的，$\tilde n$是什么样的数？
+
+      （2）先写出$\omega$和$k$的关系，再求导。
     - |
-      $\tilde n=-i\beta$，$\beta>0$；$\tilde r=\frac{1+i\beta}{1-i\beta}$。
+      （1）按约定取${\tilde k=-i\kappa}$，${\kappa>0}$。于是${\tilde n=-i\beta}$，$\beta$是正数。
+
+      （2）${c^2k^2=\omega^2-\omega_{\mathrm p}^2}$，两边对$k$求导，不必先解出$\omega$。
     - |
-      $\omega>\omega_{\mathrm p}$时$c^2k^2=\omega^2-\omega_{\mathrm p}^2$，两边对$k$求导。
+      （1）由${\tilde k^2=\frac{\omega^2}{c^2}\tilde\varepsilon_{\mathrm r}}$，
+
+      $$
+      \tilde k^2=\frac{\omega^2-\omega_{\mathrm p}^2}{c^2}<0 .
+      $$
+
+      取${\tilde k=-i\kappa}$，${\kappa=\frac{\sqrt{\omega_{\mathrm p}^2-\omega^2}}{c}}$，场才按$e^{-\kappa z}$往里衰减。另一个根会越往里越大，不合理。
+
+      于是${\tilde n=-i\beta}$，${\beta=\frac{c\kappa}{\omega}>0}$，
+
+      $$
+      \tilde r=\frac{1+i\beta}{1-i\beta} .
+      $$
+
+      分子和分母互为共轭复数，模相等，所以${|\tilde r|=1}$。电磁波全部被反射，只是相位变了。
+
+      （2）${\omega>\omega_{\mathrm p}}$时，$k$是实数：
+
+      $$
+      k=\frac{\sqrt{\omega^2-\omega_{\mathrm p}^2}}{c},\qquad n=\frac{ck}{\omega}=\sqrt{1-\frac{\omega_{\mathrm p}^2}{\omega^2}}<1 .
+      $$
+
+      所以${v_{\mathrm p}=\frac{\omega}{k}=\frac cn>c}$。
+
+      ${c^2k^2=\omega^2-\omega_{\mathrm p}^2}$两边对$k$求导，得${2c^2k=2\omega\dv{\omega}{k}}$。所以
+
+      $$
+      v_{\mathrm g}=\dv\omega k=\frac{c^2k}{\omega}=cn<c .
+      $$
+
+      两者相乘，${v_{\mathrm p}v_{\mathrm g}=\frac cn\cdot cn=c^2}$。
+
+      没有吸收时，能量和信号以$v_{\mathrm g}$传播，不超过$c$，和相对论不矛盾。$\omega$从上面趋近$\omega_{\mathrm p}$时，$v_{\mathrm g}$趋于零，波几乎停下来。${\omega\gg\omega_{\mathrm p}}$时，两个速度都趋于$c$。
   reference: |
     （1）$\tilde k^2=\frac{\omega^2}{c^2}\tilde\varepsilon_{\mathrm r}=\frac{\omega^2-\omega_{\mathrm p}^2}{c^2}<0$，$\tilde k=-i\kappa$，$\kappa=\frac{\sqrt{\omega_{\mathrm p}^2-\omega^2}}{c}$，场按$e^{-\kappa z}$衰减，不能传播。$\tilde n=\frac{c\tilde k}{\omega}=-i\beta$，$\beta=\frac{c\kappa}{\omega}$，$\tilde r=\frac{1+i\beta}{1-i\beta}$，分子和分母互为共轭复数，$|\tilde r|=1$：电磁波全部被反射，只是相位变了。
 
@@ -132,18 +290,35 @@
 - id: p7
   tier: thinking
   statement: |
-    （1）水的相对介电常量从静电的约$80$降到可见光频率下的约$1.8$，频率从低到高，中间经过了哪几个阶段？
+    （1）水的相对介电常量从静电的约$80$降到可见光频率下的约$1.8$。频率从低到高，中间经过了哪几个阶段？
 
-    （2）水对红外和紫外都很不透明，对可见光却很透明，为什么？（3）微波炉加热食物利用了哪一段的什么效应？
+    （2）水对红外和紫外都很不透明，对可见光却很透明，为什么？
+
+    （3）微波炉加热食物利用了哪一段的什么效应？
   hints:
     - |
-      取向极化、分子振动、电子云的极化，各在什么频率范围跟不上电场？
+      （1）水的极化有几种来源？取向极化、分子振动、电子云的极化，各在什么频率范围跟不上电场？
+
+      （3）微波炉的频率是$2.45\,\mathrm{GHz}$。它落在（1）的哪一段？
     - |
-      吸收集中在共振或极化「跟不上」的频率附近。
+      （1）取向极化在约$20\,\mathrm{GHz}$附近消失得最快。分子振动的共振在红外，电子的共振在紫外。
+
+      （2）吸收集中在共振，或极化渐渐跟不上的频率附近。可见光附近有没有这样的地方？
     - |
-      微波炉的频率是$2.45\,\mathrm{GHz}$。
+      （1）从低频往高频走，有这样几段：
+
+      - 频率很低时，水分子来得及跟着电场转向。取向极化很强，$\varepsilon_{\mathrm r}$约为 80。
+      - 到了吉赫兹，水分子的转动受周围分子牵制，渐渐跟不上。约$20\,\mathrm{GHz}$附近，取向极化消失得最快，吸收很强。到太赫兹以上，$\varepsilon_{\mathrm r}$已经降到个位数。
+      - 红外有分子振动的共振。水分子被邻近的分子夹住，还会来回小幅摆动，这叫受阻转动，也有共振。每越过一个共振，就少一份极化。
+      - 到了可见光，只剩电子云的极化，$\varepsilon_{\mathrm r}$约为 1.8。再往上，到紫外遇上电子的共振。
+
+      （2）红外有分子振动的共振，紫外有电子的共振，所以两头都吸收得厉害。可见光正好落在两者之间，离各个共振都远，取向极化也早已不起作用，吸收就很弱。
+
+      （3）利用的是取向极化渐渐跟不上时的吸收。$2.45\,\mathrm{GHz}$在这个吸收带的低频一侧。水分子跟着电场转，又总落后一截。电场不断对它做功，这些功经过分子间的碰撞，变成热。
+
+      为什么不用吸收最强的$20\,\mathrm{GHz}$？吸收太强，微波只能进入表面很浅的一层，里面热不透。$2.45\,\mathrm{GHz}$的微波，能进入含水的食物一到几厘米，加热比较均匀。
   reference: |
-    （1）频率很低时，水分子来得及跟着电场转向，取向极化很强，$\varepsilon_{\mathrm r}\approx80$。频率升到吉赫兹，水分子的转动受周围分子的牵制渐渐跟不上，在约$20\,\mathrm{GHz}$附近取向极化消失得最快，这里吸收很强；到太赫兹以上，$\varepsilon_{\mathrm r}$已经降到个位数。红外有分子振动和转动的共振，经过这些共振，到可见光只剩电子云的极化，$\varepsilon_{\mathrm r}\approx1.8$。
+    （1）频率很低时，水分子来得及跟着电场转向，取向极化很强，$\varepsilon_{\mathrm r}\approx80$。频率升到吉赫兹，水分子的转动受周围分子的牵制渐渐跟不上，在约$20\,\mathrm{GHz}$附近取向极化消失得最快，这里吸收很强；到太赫兹以上，$\varepsilon_{\mathrm r}$已经降到个位数。红外有分子振动和受阻转动的共振，经过这些共振，到可见光只剩电子云的极化，$\varepsilon_{\mathrm r}\approx1.8$。
 
     （2）吸收集中在共振和「跟不上」的频率附近：红外有分子振动的共振，紫外有电子的共振，所以都吸收得厉害；可见光正好落在两者之间，离各个共振都远，吸收很弱。
 
@@ -152,17 +327,35 @@
 - id: p8
   tier: thinking
   statement: |
-    （1）1672 年，牛顿发表了他用三棱镜做的实验：从白光里分出的某一种颜色的光，再经过一块棱镜就不再分色。这说明了什么？如果玻璃没有色散，这些实验会看到什么？
+    （1）1672 年，牛顿发表了他用三棱镜做的实验。从白光里分出某一种颜色的光，让它再经过一块棱镜，就不再分色。这说明了什么？如果玻璃没有色散，这些实验会看到什么？
 
-    （2）光纤通信里，一个短的光脉冲包含一小段频率。石英光纤里各频率成分的群速度（见[波包与群速度](lesson:physics.oscillations-waves.group-velocity)）不同时，脉冲在长距离传播以后会怎样？为什么早期的光纤通信选在波长$1.3\,\mu\mathrm m$附近？那里各频率成分的群速度几乎相同，光纤通信叫它零色散波长（zero-dispersion wavelength）。
+    （2）光纤通信里，一个短的光脉冲包含一小段频率。石英光纤里各频率成分的群速度（见[波包与群速度](lesson:physics.oscillations-waves.group-velocity)）不同时，脉冲在长距离传播以后会怎样？
+
+    石英在波长$1.3\,\mu\mathrm m$附近，各频率成分的群速度几乎相同。光纤通信叫它零色散波长（zero-dispersion wavelength）。二十世纪八十年代的长途光纤通信，为什么选在这附近？
   hints:
     - |
-      棱镜按折射率把不同颜色的光分开。
+      （1）如果颜色是棱镜加上去的，第二块棱镜会做什么？
+
+      （2）群速度是各个频率成分前进的速度。走同样的距离，谁先到？
     - |
-      不同频率的成分群速度不同，走同样的距离用时不同。
+      （1）棱镜分开颜色，靠的是折射率不同。没有色散，各种颜色的折射率就相同。
+
+      （2）各成分先后到达，脉冲变宽。变宽以后，相邻的两个脉冲会怎样？
     - |
-      脉冲变宽以后，相邻的脉冲会重叠。
+      （1）白光经过棱镜分成各种颜色，是因为玻璃对不同颜色的折射率不同。某一种颜色的光再过棱镜，不再分色，说明它已经是单纯的。
+
+      如果颜色是棱镜加上去的，第二块棱镜就该再加一次。它没有，所以白光本来就是各种颜色的光混成的，棱镜只是把它们分开。
+
+      如果玻璃没有色散，所有颜色的光偏折相同。白光经过棱镜只改变方向，出来还是白光，看不到彩带。牛顿也就没法用棱镜发现白光的组成。
+
+      （2）脉冲里各频率成分的群速度不同。走了很长的距离以后，有的先到，有的后到，脉冲就被拉宽了。
+
+      发信号靠的是一串脉冲。脉冲宽到和相邻脉冲的间隔差不多，接收端就分不清一个个脉冲。要分得清，只好把脉冲隔开些，每秒能传的信息量就小了。
+
+      在$1.3\,\mu\mathrm m$附近，各成分的群速度几乎相同，差不多一起到，脉冲几乎不展宽。所以那时的长途光纤系统用这个波段。石英在这里的损耗，也比更早用的$0.85\,\mu\mathrm m$小。
+
+      石英损耗最小的地方在$1.55\,\mu\mathrm m$附近，那里却有色散。后来人们设计了零色散波长移到那里的光纤，又用色散补偿的办法把脉冲重新压窄。长途通信就改用这个波段了。
   reference: |
     （1）白光经过棱镜分成各种颜色，是因为玻璃对不同颜色的折射率不同；某一种颜色的光再经过棱镜不再分色，说明它已经是「单纯」的，白光是各种颜色的光混合成的，颜色不是棱镜加上去的。如果玻璃没有色散，所有颜色的光偏折相同，白光经过棱镜只改变方向，不会分成彩带，牛顿也就无从发现白光的组成。
 
-    （2）脉冲里不同频率的成分群速度不同，走了很长的距离以后先后到达，脉冲就被拉宽了。拉宽到和相邻脉冲的间隔差不多时，接收端分不清一个个脉冲，每秒能传的信息量就受到限制。石英在$1.3\,\mu\mathrm m$附近各频率成分的群速度几乎相同，光纤通信叫它零色散波长，脉冲在那里几乎不展宽，所以早期的长途光纤系统用这个波段。后来为了利用石英在$1.55\,\mu\mathrm m$附近更低的损耗，人们又设计了零色散波长移到那里的光纤，并用色散补偿的办法。
+    （2）脉冲里不同频率的成分群速度不同，走了很长的距离以后先后到达，脉冲就被拉宽了。拉宽到和相邻脉冲的间隔差不多时，接收端分不清一个个脉冲，每秒能传的信息量就受到限制。石英在$1.3\,\mu\mathrm m$附近各频率成分的群速度几乎相同，光纤通信叫它零色散波长，脉冲在那里几乎不展宽，所以八十年代的长途光纤系统用这个波段（最早的系统用$0.85\,\mu\mathrm m$）。后来为了利用石英在$1.55\,\mu\mathrm m$附近更低的损耗，人们又设计了零色散波长移到那里的光纤，并用色散补偿的办法。

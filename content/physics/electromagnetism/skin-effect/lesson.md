@@ -5,7 +5,7 @@ title: |
 goal: |
   会求电磁波在导体中的衰减，并估计趋肤深度。
 prerequisites: [physics.electromagnetism.waves-in-media]
-minutes: 45
+minutes: 43
 summary: |
   电磁波进入导体后迅速衰减，高频电流只在导体表面一薄层里流。
 status: reviewed
@@ -13,54 +13,130 @@ status: reviewed
 
 ## 这一节要回答的问题
 
-金属外壳的电梯里手机信号常常变差，潜艇潜到深处就很难收到岸上的无线电，频率很高的:term[交流电]{id="physics.electromagnetism.alternating-current"}（alternating current）在导线里只走表面一薄层。:term[电磁波]{id="physics.electromagnetism.em-wave"}（electromagnetic wave）进入:term[导体]{id="physics.electromagnetism.conductor"}（conductor）会怎样？能进去多深？深度和频率、导体的:term[电导率]{id="physics.electromagnetism.conductivity"}（electrical conductivity）有什么关系？
+美国海军曾经在森林里架起天线，加起来有一百多千米长，只为了向深潜的潜艇发信号。它慢得出奇，一刻钟左右才能传三个字母。
+
+普通的电台，天线不过几十米到一百多米高，说话、音乐都能传。海军为什么不用？海水对:term[电磁波]{id="physics.electromagnetism.em-wave"}（electromagnetic wave）做了什么？
 
 ## 讲解
 
 ### 导体中的平面电磁波
 
-这一节的$\sigma$都是:term[电导率]{id="physics.electromagnetism.conductivity"}（见[电流与欧姆定律](lesson:physics.electromagnetism.current-density#def-ohm)），不是:term[面电荷密度]{id="physics.electromagnetism.charge-density"}（surface charge density）。设:term[导体]{id="physics.electromagnetism.conductor"}是均匀的线性介质，$\vb D=\varepsilon\vb E$，$\vb B=\mu\vb H$，:term[自由电流]{id="physics.electromagnetism.free-current"}（free current）服从:term[欧姆定律]{id="physics.electromagnetism.ohms-law"}（Ohm's law）$\vb J_{\mathrm f}=\sigma\vb E$；导体里原有的:term[自由电荷]{id="physics.electromagnetism.free-charge"}（free charge）会很快散到表面上去（第 4 题），下面设导体内部$\rho_{\mathrm f}=0$。复数表示的约定和[交流电路与阻抗](lesson:physics.electromagnetism.ac-circuits)一样，场是$\operatorname{Re}\bigl(\tilde{\vb E}e^{i\omega t}\bigr)$的形式。
+海水、金属这样的:term[导体]{id="physics.electromagnetism.conductor"}（conductor），和玻璃的差别在于，里面有:term[自由电荷]{id="physics.electromagnetism.free-charge"}（free charge）可以流动。波的:term[电场]{id="physics.electromagnetism.electric-field"}（electric field）一来，就推出:term[电流]{id="physics.electromagnetism.electric-current"}（electric current）。电流发热，:term[电磁波]{id="physics.electromagnetism.em-wave"}的能量就少下去。
+
+设导体是均匀的线性介质，电流服从:term[欧姆定律]{id="physics.electromagnetism.ohms-law"}（Ohm's law）：
+
+$$
+\vb D=\varepsilon\vb E,\qquad \vb B=\mu\vb H,\qquad \vb J_{\mathrm f}=\sigma\vb E .
+$$
+
+这一节的$\sigma$都是:term[电导率]{id="physics.electromagnetism.conductivity"}（electrical conductivity），见[电流与欧姆定律](lesson:physics.electromagnetism.current-density#def-ohm)。它不是:term[面电荷密度]{id="physics.electromagnetism.charge-density"}（surface charge density）。
+
+导体里原有的自由电荷，会很快散到表面上去（第 4 题）。所以下面设导体内部${\rho_{\mathrm f}=0}$。
+
+复数的约定和[复数表示与旋转矢量](lesson:physics.oscillations-waves.phasors)一样，场写成$\operatorname{Re}\bigl(\tilde{\vb E}e^{i\omega t}\bigr)$的形式。
 
 ::anchor{id="thm-conductor-wave"}
-定理（导体中的:term[平面电磁波]{id="physics.electromagnetism.em-wave"}）：均匀线性导体的$\varepsilon$、$\mu$、$\sigma$都是常量、内部没有自由电荷时，沿$z$方向传播的平面电磁波可以写成$\vb E=\operatorname{Re}\bigl(\tilde{\vb E}_0e^{i(\omega t-\tilde kz)}\bigr)$，$\tilde{\vb E}_0$垂直于$z$轴，:term[复波数]{id="physics.electromagnetism.complex-wave-number"}（complex wave number）$\tilde k=k-i\kappa$满足$\tilde k^2=\mu\varepsilon\omega^2-i\mu\sigma\omega$，$k>0$，$\kappa>0$；:term[电场]{id="physics.electromagnetism.electric-field"}（electric field）是$E_0e^{-\kappa z}\cos(\omega t-kz+\xi)$，振幅随深度按指数衰减。
+定理（导体中的平面电磁波）：均匀线性导体的$\varepsilon$、$\mu$、$\sigma$都是正的常量，内部没有自由电荷。沿$z$方向传播、角频率为$\omega$的平面电磁波可以写成${\vb E=\operatorname{Re}\bigl(\tilde{\vb E}_0e^{i(\omega t-\tilde kz)}\bigr)}$，$\tilde{\vb E}_0$垂直于$z$轴。:term[复波数]{id="physics.electromagnetism.complex-wave-number"}（complex wave number）${\tilde k=k-i\kappa}$满足${\tilde k^2=\mu\varepsilon\omega^2-i\mu\sigma\omega}$，${k>0}$，${\kappa>0}$。:term[线偏振]{id="physics.electromagnetism.wave-polarization"}（linear polarization）时，电场是$E_0e^{-\kappa z}\cos(\omega t-kz+\xi)$，$\xi$是初相，振幅随深度按指数衰减。
 
-证明思路：介质中的:term[麦克斯韦方程组]{id="physics.electromagnetism.maxwell-equations"}（Maxwell's equations）里代入$\vb J_{\mathrm f}=\sigma\vb E$，对:term[法拉第定律]{id="physics.electromagnetism.faraday-law"}（Faraday's law）取旋度，用$\divg\vb E=0$得$\lap\vb E=\mu\varepsilon\frac{\partial^2\vb E}{\partial t^2}+\mu\sigma\pdv{\vb E}t$，比:term[绝缘体]{id="physics.electromagnetism.insulator"}（insulator）里多了最后一项。代入复数形式的平面波，对$t$求导是乘以$i\omega$，对$z$求导是乘以$-i\tilde k$，得$\tilde k^2=\mu\varepsilon\omega^2-i\mu\sigma\omega$。它的虚部为负，两个平方根里取实部为正的那个，虚部也为负，记作$-\kappa$；$e^{-i\tilde kz}=e^{-\kappa z}e^{-ikz}$，取实部即得。
+读法：波照样往前走，只是越走越弱。$k$管波长，$\kappa$管衰减得多快。
 
-右边两项分别来自:term[位移电流]{id="physics.electromagnetism.displacement-current"}（displacement current）和:term[传导电流]{id="physics.electromagnetism.electric-current"}（conduction current），两者之比是$\frac{\sigma}{\varepsilon\omega}$。比值远小于$1$时，导体和[介质中的电磁波](lesson:physics.electromagnetism.waves-in-media)里的绝缘体差不多，波只是慢慢衰减（第 5 题）；比值远大于$1$时，传导电流占绝对优势。
+:::proof
+**证明思路**：在介质中的:term[麦克斯韦方程组]{id="physics.electromagnetism.maxwell-equations"}（Maxwell's equations）里代入${\vb J_{\mathrm f}=\sigma\vb E}$。对:term[法拉第定律]{id="physics.electromagnetism.faraday-law"}（Faraday's law of induction）取旋度，用${\divg\vb E=0}$，得
+
+$$
+\lap\vb E=\mu\varepsilon\frac{\partial^2\vb E}{\partial t^2}+\mu\sigma\pdv{\vb E}t .
+$$
+
+比:term[绝缘体]{id="physics.electromagnetism.insulator"}（insulator）里多了最后一项。代入复数形式的平面波，对时间求导是乘以$i\omega$，对$z$求导是乘以$-i\tilde k$，所以
+
+$$
+\tilde k^2=\mu\varepsilon\omega^2-i\mu\sigma\omega .
+$$
+
+它的虚部为负。两个平方根里，取实部为正的那个，虚部也为负，记作$-\kappa$。于是
+
+$$
+e^{-i\tilde kz}=e^{-\kappa z}e^{-ikz} .
+$$
+
+乘上$e^{i\omega t}$，取实部，就是要证的。
+:::
+
+边界情况：真实材料的$\varepsilon$、$\sigma$随频率变。只看一个频率时，式子照样能用，取这个频率下的值就行。
+
+$\tilde k^2$的两项，分别来自:term[位移电流]{id="physics.electromagnetism.displacement-current"}（displacement current）和传导电流（conduction current）。传导电流和位移电流之比是$\frac{\sigma}{\varepsilon\omega}$。
+
+比值远小于 1 时，导体和[介质中的电磁波](lesson:physics.electromagnetism.waves-in-media)里的绝缘体差不多，走过一个波长，波只弱了一点点（第 5 题）。比值远大于 1 时，传导电流占绝对优势。
 
 ::anchor{id="def-good-conductor"}
-在所讨论的频率下$\sigma\gg\varepsilon\omega$，即传导电流远大于位移电流的导体，叫作良导体（good conductor）。
+在所讨论的频率下${\sigma\gg\varepsilon\omega}$，即传导电流远大于位移电流的导体，叫作良导体（good conductor）。
 
-为什么这样定义：一种材料是不是良导体，要看频率。铜的$\varepsilon\approx\varepsilon_0$，从直流到微波都是良导体；到了红外和可见光，频率高到电子在两次碰撞之间就感到电场方向的变化，欧姆定律本身不再适用。边界情况：约$900\,\mathrm{MHz}$是海水里传导电流和位移电流相等的频率（见[位移电流与麦克斯韦方程组](lesson:physics.electromagnetism.maxwell-equations)第 4 题），海水要在比它低得多的频率下才算良导体，例如$1\,\mathrm{MHz}$时$\frac{\sigma}{\varepsilon\omega}\approx900$（第 5 题）；频率比它高得多时，海水更像绝缘体。
+读法：电场一变，导体里主要是自由电荷在流，场的变化本身可以不计。
+
+为什么这样定义：一种材料是不是良导体，要看频率。铜的$\varepsilon$和$\varepsilon_0$差不多，从直流到微波都是良导体。到了红外和可见光，电子在两次碰撞之间，就感到电场方向的变化，欧姆定律本身不再适用。
+
+边界情况：海水的两种电流在约$900\,\mathrm{MHz}$时一样大，见[位移电流与麦克斯韦方程组](lesson:physics.electromagnetism.maxwell-equations)第 4 题。频率比它低得多时，海水是良导体。比它高得多时，海水更像绝缘体。
 
 ::anchor{id="thm-good-conductor"}
-定理（良导体中的电磁波）：$\sigma\gg\varepsilon\omega$时，$k\approx\kappa\approx\sqrt{\frac{\mu\sigma\omega}2}$；:term[磁场]{id="physics.electromagnetism.magnetic-field"}（magnetic field）的相位比电场落后$45^\circ$，振幅之比$\frac{B_0}{E_0}=\sqrt{\frac{\mu\sigma}{\omega}}$。
+定理（良导体中的电磁波）：${\sigma\gg\varepsilon\omega}$时，${k\approx\kappa\approx\sqrt{\frac{\mu\sigma\omega}2}}$。:term[磁场]{id="physics.electromagnetism.magnetic-field"}（magnetic field）的相位比电场落后约$45^\circ$，振幅之比${\frac{B_0}{E_0}\approx\sqrt{\frac{\mu\sigma}{\omega}}}$。
 
-证明思路：$\tilde k^2\approx-i\mu\sigma\omega=\mu\sigma\omega e^{-i\pi/2}$，所以$\tilde k=\sqrt{\mu\sigma\omega}\,e^{-i\pi/4}=\sqrt{\frac{\mu\sigma\omega}{2}}(1-i)$。由法拉第定律，平面波里$\tilde{\vb B}_0=\frac{\tilde k}{\omega}\uv z\times\tilde{\vb E}_0$，推导和真空里一样，只是$k$换成$\tilde k$（见[真空中的电磁波](lesson:physics.electromagnetism.em-waves#thm-plane-wave)）。$\frac{\tilde k}{\omega}=\sqrt{\frac{\mu\sigma}\omega}\,e^{-i\pi/4}$，乘以$e^{-i\pi/4}$就是相位落后$45^\circ$。
+读法：波往前走多快、衰减多快，由同一个数定。磁场的起伏总比电场晚八分之一个周期。
 
-真空里$\frac{B_0}{E_0}=\frac1c$；良导体里$\frac{B_0}{E_0}$大得多，磁场的:term[能量密度]{id="physics.electromagnetism.energy-density"}（energy density）和电场的之比是$\frac{\sigma}{\varepsilon\omega}$，场的能量几乎都在磁场里。
+:::proof
+**证明思路**：略去$\tilde k^2$里小的一项，
+
+$$
+\tilde k^2\approx-i\mu\sigma\omega=\mu\sigma\omega e^{-i\pi/2},\qquad \tilde k\approx\sqrt{\mu\sigma\omega}\,e^{-i\pi/4}=\sqrt{\frac{\mu\sigma\omega}{2}}(1-i) .
+$$
+
+由法拉第定律，平面波里${\tilde{\vb B}_0=\frac{\tilde k}{\omega}\uv z\times\tilde{\vb E}_0}$。推导和真空里一样，只是$k$换成了$\tilde k$，见[真空中的电磁波](lesson:physics.electromagnetism.em-waves#thm-plane-wave)。这里
+
+$$
+\frac{\tilde k}{\omega}\approx\sqrt{\frac{\mu\sigma}\omega}\,e^{-i\pi/4} ,
+$$
+
+乘以$e^{-i\pi/4}$，就是相位落后$45^\circ$。
+:::
+
+真空里的平面波，$\frac{B_0}{E_0}$是$\frac1c$。良导体里，这个比值要大得多。波的能量主要在哪一种场里，第 2 题来判断。
 
 ### 趋肤深度
 
 ::anchor{id="def-skin-depth"}
-:term[电磁波]{id="physics.electromagnetism.em-wave"}在:term[导体]{id="physics.electromagnetism.conductor"}里振幅衰减到$\frac1e$所走的距离$\delta=\frac1\kappa$叫作:term[趋肤深度]{id="physics.electromagnetism.skin-depth"}（skin depth）；良导体里$\delta=\sqrt{\frac{2}{\mu\sigma\omega}}$。
+:term[电磁波]{id="physics.electromagnetism.em-wave"}在:term[导体]{id="physics.electromagnetism.conductor"}里振幅衰减到$\frac1e$所走的距离${\delta=\frac1\kappa}$，叫作:term[趋肤深度]{id="physics.electromagnetism.skin-depth"}（skin depth）。良导体里${\delta=\sqrt{\frac{2}{\mu\sigma\omega}}}$。
 
-为什么这样定义：$\delta$说的是电磁场能进入导体多深，深度为$3\delta$处振幅只剩约$5\%$，$5\delta$处不到$1\%$。良导体里的波长是$\frac{2\pi}{k}=2\pi\delta$，波还没走完一个波长，振幅就衰减到原来的$e^{-2\pi}\approx\frac1{535}$。边界情况：频率越高、:term[电导率]{id="physics.electromagnetism.conductivity"}越大，$\delta$越小；$\omega\to0$时$\delta\to\infty$，恒定的场能进入整个导体。
+读法：每深入一个$\delta$，波就只剩下三分之一多一点。
 
-铜（$\sigma=5.96\times10^7\,\mathrm{S/m}$，$\mu\approx\mu_0$）在$50\,\mathrm{Hz}$时$\delta\approx9.2\,\mathrm{mm}$，在$1\,\mathrm{GHz}$时只有约$2\,\mu\mathrm m$（例 1）。导体壳挡住电磁波就靠这个：电梯的钢板厚一两毫米，手机信号的频率是吉赫兹量级，钢的趋肤深度只有几微米，穿过钢板的波微乎其微，信号主要从门缝等缝隙里漏进来（见[导体与静电平衡](lesson:physics.electromagnetism.conductors)第 7 题）。
+为什么这样定义：$\delta$说的是，波大致能进入导体多深。深度为$3\delta$处，振幅只剩约$5\%$。到了$5\delta$，不到$1\%$。
 
-海水的电导率约$4\,\mathrm{S/m}$，比铜小一千多万倍，趋肤深度大得多，可对无线电通信来说仍然太浅：频率为$1\,\mathrm{MHz}$时约$0.25\,\mathrm m$。所以潜艇只能用频率很低的电磁波和岸上联络；美国海军的极低频发射台（Project ELF）在 2004 年关闭以前，就用$76\,\mathrm{Hz}$的电磁波向深潜的潜艇发简短的信号（例 2）。
+良导体里，波还没走完一个波长，就几乎没有了。走完时，振幅只剩原来的五百多分之一。
+
+边界情况：频率越高、:term[电导率]{id="physics.electromagnetism.conductivity"}越大，$\delta$越小。${\omega\to0}$时${\delta\to\infty}$，恒定的:term[磁场]{id="physics.electromagnetism.magnetic-field"}能进入整个导体，直流电在整根导线里流。
+
+:term[静电场]{id="physics.electromagnetism.electric-field"}（electrostatic field）是另一回事。它进不去，是因为导体表面积累的:term[电荷]{id="physics.electromagnetism.electric-charge"}（electric charge）把它抵消了，和趋肤深度无关。
+
+铜的趋肤深度，在$50\,\mathrm{Hz}$时将近 1 厘米，在$1\,\mathrm{GHz}$时只有约$2\,\mu\mathrm m$（例 1）。
+
+金属壳挡住电磁波，就靠这个。电梯的钢板厚一两毫米。手机信号的频率是吉赫兹量级，钢的趋肤深度只有几微米。穿过钢板的波微乎其微，信号主要从门缝等缝隙里漏进来（见[导体与静电平衡](lesson:physics.electromagnetism.conductors)第 7 题）。
+
+海水的电导率约$4\,\mathrm{S/m}$，只有铜的一千五百万分之一，趋肤深度大得多。可是对无线电通信来说，这仍然太浅。频率要低到什么程度，信号才够得着深潜的潜艇，例 2 来算。
 
 ### 趋肤效应
 
 ::anchor{id="def-skin-effect"}
-:term[交流电流]{id="physics.electromagnetism.alternating-current"}集中在:term[导体]{id="physics.electromagnetism.conductor"}表面附近、越往里越弱的现象叫作趋肤效应（skin effect）。
+:term[交流电流]{id="physics.electromagnetism.alternating-current"}（alternating current）集中在:term[导体]{id="physics.electromagnetism.conductor"}表面附近、越往里越弱的现象，叫作趋肤效应（skin effect）。
 
-为什么这样定义：导线里的:term[电场]{id="physics.electromagnetism.electric-field"}和:term[电流]{id="physics.electromagnetism.electric-current"}也满足上面的方程，场从导线表面向里传，频率高时电流集中在表面约$\delta$厚的一层里，导线中间的部分几乎不导电，:term[交流电阻]{id="physics.electromagnetism.resistance"}（AC resistance）比直流电阻大（第 3 题）。所以高频电路的导线常在表面镀银，大功率的高频线圈干脆用空心铜管绕成（第 8 题）。边界情况：导体的尺寸比$\delta$小得多时，电流在整个截面上近似均匀，趋肤效应可以不计，家里的电线通$50\,\mathrm{Hz}$的交流电就是这样。
+读法：频率高了，:term[电流]{id="physics.electromagnetism.electric-current"}就贴着导线的皮走。
 
-[感生电场](lesson:physics.electromagnetism.induced-electric-field)第 5 题算金属圆盘里的:term[涡电流]{id="physics.electromagnetism.eddy-current"}（eddy current）时，忽略了涡电流自己的:term[磁场]{id="physics.electromagnetism.magnetic-field"}，这只有在导体的尺寸比:term[趋肤深度]{id="physics.electromagnetism.skin-depth"}小得多时才合理。频率高了，涡电流的磁场把外加磁场的变化抵消在导体表面的一薄层里，里面的导体不再起作用，这正是趋肤效应（第 7 题）。
+为什么这样定义：导线里的:term[电场]{id="physics.electromagnetism.electric-field"}和电流也满足上面的方程，场从导线表面向里传。频率高时，电流集中在表面约$\delta$厚的一层里，导线中间几乎没有电流。
 
-1883 年，兰姆（Horace Lamb）对球形导体算出了这种效应；1885 年，亥维赛（Oliver Heaviside）把它推广到任意形状的导体。
+导电的截面变小了，所以:term[交流电阻]{id="physics.electromagnetism.resistance"}（AC resistance）比直流电阻大，第 3 题来估计大多少。高频电路怎样对付它，第 8 题再讲。
+
+边界情况：导体的尺寸比$\delta$小得多时，电流在整个截面上近似均匀，趋肤效应可以不计。家里的电线通$50\,\mathrm{Hz}$的交流电，就是这样。
+
+放在变化的:term[磁场]{id="physics.electromagnetism.magnetic-field"}里的导体，也有同样的事。[感生电场](lesson:physics.electromagnetism.induced-electric-field)第 5 题算金属圆盘里的:term[涡电流]{id="physics.electromagnetism.eddy-current"}（eddy current）时，忽略了涡电流自己的磁场。什么时候可以忽略，忽略不了时又怎样，第 7 题来想。
+
+1883 年，兰姆（Horace Lamb）对球形导体算出了趋肤效应。1885 年，亥维赛（Oliver Heaviside）把它推广到任意形状的导体。
 
 ## 几何图像
 
@@ -89,28 +165,62 @@ sliders:
       时间，以周期为单位
 :::
 
-横轴是进入:term[良导体]{id="physics.electromagnetism.conductor"}的深度$z$，以:term[趋肤深度]{id="physics.electromagnetism.skin-depth"}$\delta$为单位。拖动时间，波形向导体里移动，振幅却按$e^{-z/\delta}$迅速变小：$z=\delta$处剩约$37\%$，还没走完一个波长（$2\pi\delta$）就几乎看不见了。:term[磁场]{id="physics.electromagnetism.magnetic-field"}的波形比:term[电场]{id="physics.electromagnetism.electric-field"}落后八分之一个周期，即$45^\circ$的相位。
+横轴是进入:term[良导体]{id="physics.electromagnetism.conductor"}的深度$z$，以:term[趋肤深度]{id="physics.electromagnetism.skin-depth"}$\delta$为单位。
+
+拖动时间，波形向导体里移动，振幅却迅速变小。${z=\delta}$处剩约$37\%$，还没走完一个波长，就几乎看不见了。
+
+:term[磁场]{id="physics.electromagnetism.magnetic-field"}的波形比:term[电场]{id="physics.electromagnetism.electric-field"}落后八分之一个周期，即$45^\circ$的相位。
 
 ## 例题
 
 ### 例 1　铜的趋肤深度
 
-求铜（$\sigma=5.96\times10^7\,\mathrm{S/m}$，$\mu=\mu_0$）在$50\,\mathrm{Hz}$、$1\,\mathrm{MHz}$和$1\,\mathrm{GHz}$时的:term[趋肤深度]{id="physics.electromagnetism.skin-depth"}。
+铜的:term[电导率]{id="physics.electromagnetism.conductivity"}是$5.96\times10^7\,\mathrm{S/m}$，不显磁性，${\mu=\mu_0}$。求下面三个频率的:term[趋肤深度]{id="physics.electromagnetism.skin-depth"}：
 
-**为什么想到这么做**：先确认是:term[良导体]{id="physics.electromagnetism.conductor"}：$\varepsilon\approx\varepsilon_0$，即使在$1\,\mathrm{GHz}$，$\frac{\sigma}{\varepsilon_0\omega}\approx10^9$，远大于$1$。然后用$\delta=\sqrt{\frac2{\mu\sigma\omega}}$，它和$\frac1{\sqrt\omega}$成正比。
+- 市电，$50\,\mathrm{Hz}$。
+- 人耳听得见的最高音，$20\,\mathrm{kHz}$。
+- 手机信号，取$1\,\mathrm{GHz}$。
 
-**推导**：$50\,\mathrm{Hz}$时$\delta=\sqrt{\frac{2}{4\pi\times10^{-7}\times5.96\times10^7\times2\pi\times50}}\,\mathrm m\approx9.2\,\mathrm{mm}$。频率变成$2\times10^4$倍，$\delta$变成$\frac{1}{\sqrt{2\times10^4}}$，$1\,\mathrm{MHz}$时约$65\,\mu\mathrm m$；频率再变成$1000$倍，$1\,\mathrm{GHz}$时约$2.1\,\mu\mathrm m$。家用电线的铜芯半径不到$1\,\mathrm{mm}$，$50\,\mathrm{Hz}$的:term[电流]{id="physics.electromagnetism.electric-current"}在里面是均匀的；电路板上的铜箔厚约$35\,\mu\mathrm m$，对吉赫兹的信号已经是十几个趋肤深度。
+**为什么想到这么做**：先确认铜是:term[良导体]{id="physics.electromagnetism.conductor"}。它的$\varepsilon$和真空的差不多。即使在$1\,\mathrm{GHz}$，$\frac{\sigma}{\varepsilon_0\omega}$也约是$10^9$，远大于 1。然后用良导体的式子，$\delta$和$\frac1{\sqrt\omega}$成正比。
+
+**推导**：$50\,\mathrm{Hz}$时
+
+$$
+\delta=\sqrt{\frac{2}{4\pi\times10^{-7}\times5.96\times10^7\times2\pi\times50}}\,\mathrm m\approx9.2\,\mathrm{mm} .
+$$
+
+$20\,\mathrm{kHz}$是它的 400 倍，$\delta$就变成二十分之一，约$0.46\,\mathrm{mm}$。手机信号的频率又是它的$5\times10^4$倍，$\delta$约$2.1\,\mu\mathrm m$。
+
+常用的家用电线，铜芯半径在$1\,\mathrm{mm}$上下，比$9.2\,\mathrm{mm}$小得多。所以$50\,\mathrm{Hz}$的:term[电流]{id="physics.electromagnetism.electric-current"}在里面几乎是均匀的。
+
+电路板上的铜箔，厚约$35\,\mu\mathrm m$，比头发丝还细。可是对吉赫兹的信号，它已经有十几个趋肤深度厚，里面大部分的铜都闲着。
 
 ### 例 2　向潜艇发信号
 
-把海水看成$\sigma=4.0\,\mathrm{S/m}$、$\mu=\mu_0$的:term[良导体]{id="physics.electromagnetism.conductor"}。（1）求$76\,\mathrm{Hz}$和$20\,\mathrm{kHz}$的:term[电磁波]{id="physics.electromagnetism.em-wave"}在海水里的:term[趋肤深度]{id="physics.electromagnetism.skin-depth"}。（2）潜艇在水下$100\,\mathrm m$，$76\,\mathrm{Hz}$的信号到那里时振幅剩下海面处的多少？
+把海水看成${\sigma=4.0\,\mathrm{S/m}}$、${\mu=\mu_0}$的:term[良导体]{id="physics.electromagnetism.conductor"}。
 
-**为什么想到这么做**：先检查是不是良导体：海水的$\varepsilon\approx80\varepsilon_0$，$20\,\mathrm{kHz}$时$\frac{\sigma}{\varepsilon\omega}\approx4.5\times10^4$，频率更低时更大。振幅按$e^{-z/\delta}$衰减。
+（1）求$76\,\mathrm{Hz}$和$20\,\mathrm{kHz}$的:term[电磁波]{id="physics.electromagnetism.em-wave"}在海水里的:term[趋肤深度]{id="physics.electromagnetism.skin-depth"}。
 
-**推导**：（1）$76\,\mathrm{Hz}$时$\delta=\sqrt{\frac{2}{4\pi\times10^{-7}\times4.0\times2\pi\times76}}\,\mathrm m\approx28.9\,\mathrm m$，$20\,\mathrm{kHz}$时约$1.78\,\mathrm m$。（2）$e^{-100/28.9}\approx0.031$，振幅剩约$3\%$；换成$20\,\mathrm{kHz}$，同样深度只剩$e^{-56}\approx4\times10^{-25}$，根本收不到。所以要和深潜的潜艇联络只能用极低的频率，代价是发射天线长达几十千米、传信息极慢。
+（2）潜艇在水下$100\,\mathrm m$，这两种信号到那里时，振幅各剩下海面处的多少？
+
+**为什么想到这么做**：先检查是不是良导体。海水的:term[相对介电常量]{id="physics.electromagnetism.relative-permittivity"}（relative permittivity）约是 80，$20\,\mathrm{kHz}$时${\frac{\sigma}{\varepsilon\omega}\approx4.5\times10^4}$，频率更低时更大。振幅按$e^{-z/\delta}$衰减。
+
+**推导**：（1）$76\,\mathrm{Hz}$时
+
+$$
+\delta=\sqrt{\frac{2}{4\pi\times10^{-7}\times4.0\times2\pi\times76}}\,\mathrm m\approx28.9\,\mathrm m .
+$$
+
+同样算出$20\,\mathrm{kHz}$时约$1.78\,\mathrm m$。
+
+（2）$76\,\mathrm{Hz}$时，剩${e^{-100/28.9}\approx0.031}$，约$3\%$，还收得到。$20\,\mathrm{kHz}$时，剩${e^{-100/1.78}\approx4\times10^{-25}}$，根本收不到。
+
+普通广播的频率比$20\,\mathrm{kHz}$还要高得多，进海水更浅。所以要把信号直接送到这么深的地方，只能用极低的频率。开头那套天线，发的就是$76\,\mathrm{Hz}$的波。
+
+代价也从这里来。这个频率的波，在空气里的波长约四千千米，天线要长达几十千米才发得动。:term[电场]{id="physics.electromagnetism.electric-field"}每秒只来回 76 次，装不下多少信息。这个系统（Project ELF）已在 2004 年关闭。
 
 ## 常见误区
 
-- 「:term[导体]{id="physics.electromagnetism.conductor"}把照到它上面的:term[电磁波]{id="physics.electromagnetism.em-wave"}都吸收了。」良导体主要把电磁波反射回去，透进去的一小部分在几个:term[趋肤深度]{id="physics.electromagnetism.skin-depth"}里被吸收（第 6 题）。
-- 「趋肤深度是电磁波能到达的最大深度。」振幅按指数衰减，没有截止的深度；深度为$\delta$处振幅还剩$37\%$。
-- 「直流电也只在导线表面流。」$\omega\to0$时$\delta\to\infty$，:term[直流电流]{id="physics.electromagnetism.steady-current"}（direct current）在导线截面上是均匀的；趋肤效应只在频率足够高、导体比$\delta$粗时才明显。
+- 「:term[导体]{id="physics.electromagnetism.conductor"}把照到它上面的:term[电磁波]{id="physics.electromagnetism.em-wave"}都吸收了。」良导体主要把电磁波反射回去。透进去的那一小部分，才在几个:term[趋肤深度]{id="physics.electromagnetism.skin-depth"}里被吸收（第 6 题）。
+- 「趋肤深度是电磁波能到达的最大深度。」振幅按指数衰减，没有截止的深度。深度为$\delta$处，振幅还剩$37\%$。
+- 「直流电也只在导线表面流。」${\omega\to0}$时${\delta\to\infty}$，:term[直流电流]{id="physics.electromagnetism.steady-current"}（direct current）在均匀导线的截面上是均匀的。频率足够高，导体又比$\delta$粗，趋肤效应才明显。
