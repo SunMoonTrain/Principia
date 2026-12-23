@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 440" width="620" height="440" font-size="14" font-family="sans-serif" fill="currentColor">
+  <polygon points="108,253.6 113.5,230.1 119.8,206.5 126.7,182.9 134.3,159.4 142.4,135.8 151.1,112.3 268.9,112.3 277.6,135.8 285.7,159.4 293.3,182.9 300.2,206.5 306.5,230.1 312,253.6" fill="var(--muted, #888888)" fill-opacity="0.2" stroke="none"/>
+  <polyline points="92.2,395 92.6,371.4 94,347.9 96.2,324.3 99.3,300.8 103.2,277.2 108,253.6 113.5,230.1 119.8,206.5 126.7,182.9 134.3,159.4 142.4,135.8 151.1,112.3 160.2,88.7 169.7,65.1 179.5,41.6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <polyline points="327.8,395 327.4,371.4 326,347.9 323.8,324.3 320.7,300.8 316.8,277.2 312,253.6 306.5,230.1 300.2,206.5 293.3,182.9 285.7,159.4 277.6,135.8 268.9,112.3 259.8,88.7 250.3,65.1 240.5,41.6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="92.2" y1="395" x2="327.8" y2="395" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="108" y1="253.6" x2="312" y2="253.6" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+  <line x1="151.1" y1="112.3" x2="268.9" y2="112.3" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+  <g stroke="var(--accent, #2563eb)" stroke-width="2.2">
+    <line x1="139.3" y1="395" x2="139.3" y2="363"/>
+    <line x1="210" y1="395" x2="210" y2="363"/>
+    <line x1="280.7" y1="395" x2="280.7" y2="363"/>
+    <line x1="148.8" y1="253.6" x2="152.9" y2="221.9"/>
+    <line x1="210" y1="253.6" x2="210" y2="221.6"/>
+    <line x1="271.2" y1="253.6" x2="267.1" y2="221.9"/>
+    <line x1="174.7" y1="112.3" x2="181.7" y2="81"/>
+    <line x1="210" y1="112.3" x2="210" y2="80.3"/>
+    <line x1="245.3" y1="112.3" x2="238.3" y2="81"/>
+  </g>
+  <g fill="var(--accent, #2563eb)">
+    <polygon points="139.3,355 143.3,363 135.3,363"/>
+    <polygon points="210,355 214,363 206,363"/>
+    <polygon points="280.7,355 284.7,363 276.7,363"/>
+    <polygon points="154,214 156.9,222.4 149,221.4"/>
+    <polygon points="210,213.6 214,221.6 206,221.6"/>
+    <polygon points="266,214 271,221.4 263.1,222.4"/>
+    <polygon points="183.5,73.2 185.6,81.9 177.8,80.2"/>
+    <polygon points="210,72.3 214,80.3 206,80.3"/>
+    <polygon points="236.5,73.2 242.2,80.2 234.4,81.9"/>
+  </g>
+  <circle cx="139.3" cy="395" r="2.4"/>
+  <circle cx="210" cy="395" r="2.4"/>
+  <circle cx="280.7" cy="395" r="2.4"/>
+  <circle cx="148.8" cy="253.6" r="2.4"/>
+  <circle cx="210" cy="253.6" r="2.4"/>
+  <circle cx="271.2" cy="253.6" r="2.4"/>
+  <circle cx="174.7" cy="112.3" r="2.4"/>
+  <circle cx="210" cy="112.3" r="2.4"/>
+  <circle cx="245.3" cy="112.3" r="2.4"/>
+  <text x="350" y="400">赤道，路宽 1</text>
+  <text x="350" y="258">北纬 30°，路宽约 0.87</text>
+  <text x="350" y="117">北纬 60°，路宽 0.5</text>
+  <text x="350" y="178">灰色的一段：从南边流进的多，</text>
+  <text x="350" y="202">从北边流出的少</text>
+  <text x="210" y="28" text-anchor="middle">北</text>
+  <text x="210" y="424" text-anchor="middle">两条经线相隔 50°</text>
+</svg>

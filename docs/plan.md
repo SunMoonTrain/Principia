@@ -3235,6 +3235,9 @@ math.analysis.completeness:
     - `atoms`：第 6 题的星云绿线和 `radiative-transitions` 第 7 题撞了，换成碳原子的 492、809 GHz。两份决定稿的情境表要合起来看。
     - `band-structure`：「满带不载流」改成几个满带一起说，证明重写；原来的条件把硅、金刚石占满的几个带排除在外。「满带」进术语表，锚点 `#def-filled-band`。
     - `quantum-statistics`：温度升高时能量高的状态占得更多，低的更少，不是「每个状态都占得更少」。
+  - 批次 32 第 7 波（一）（2026-12-23）：`tensor-covariant-derivative` 100 分钟（重要 2、小问题 9）、`geodesics-on-manifolds` 122 分钟（2、11），都改了，复核各一轮通过。
+    - `tensor-covariant-derivative`：「度规的协变导数是零」要联络和度规相容，一句话总结也写明。第 6 题里有挠的联络另记$\nabla'$。
+    - `geodesics-on-manifolds`：圆柱面没有共轭点，过半圈不再最短，输给的是离得很远的一条路。「度规乘一个正函数，测地线走的路不变」一般不对，是第 2 题的错误选项。
 
 **分工**：一共三个 agent：写代码、写内容、审内容。开发台阶 8、9 由写内容 agent 和审内容 agent 执行。写内容和审内容必须是两个独立会话。
 

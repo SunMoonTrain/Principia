@@ -1,0 +1,481 @@
+- id: p1
+  tier: easy
+  statement: |
+    平面去掉原点，用极坐标（polar coordinates）$(\rho,\psi)$，度量是${\dd\rho^2+\rho^2\,\dd\psi^2}$。取 1 形式（one-form）${\omega=\rho^3\,\dd\psi}$，协变导数（covariant derivative）用这个度量的列维-奇维塔联络（Levi-Civita connection）。
+
+    求$\nabla_\rho\omega_\psi$和$\nabla_\psi\omega_\rho$在${\rho=2}$处的值。依次填两个整数。
+  answer:
+    type: tuple
+    value: [8, -4]
+    exact: true
+  hints:
+    - |
+      $\omega$的分量是${\omega_\rho=0}$，${\omega_\psi=\rho^3}$。每个下标减一项，$\Gamma$的第一个下标是求导的方向。
+    - |
+      极坐标里不为零的克里斯托费尔符号（Christoffel symbols）是${\Gamma^\rho_{\psi\psi}=-\rho}$，${\Gamma^\psi_{\rho\psi}=\Gamma^\psi_{\psi\rho}=\frac1\rho}$。
+
+      两个分量里都只剩含$\omega_\psi$的一项要减。
+    - |
+      $$
+      \begin{aligned}
+      \nabla_\rho\omega_\psi&=\partial_\rho(\rho^3)-\Gamma^\psi_{\rho\psi}\,\omega_\psi=3\rho^2-\rho^2=2\rho^2,\\
+      \nabla_\psi\omega_\rho&=0-\Gamma^\psi_{\psi\rho}\,\omega_\psi=-\rho^2 .
+      \end{aligned}
+      $$
+
+      ${\rho=2}$时依次是$8$和$-4$，照这个次序填。
+  solution: |
+    ${\nabla_\rho\omega_\psi=\partial_\rho\omega_\psi-\Gamma^\psi_{\rho\psi}\,\omega_\psi=3\rho^2-\rho^2=2\rho^2=8}$。
+
+    ${\nabla_\psi\omega_\rho=\partial_\psi\omega_\rho-\Gamma^\psi_{\psi\rho}\,\omega_\psi=-\rho^2=-4}$。$\omega_\rho$处处是零，它的协变导数却不是零。
+
+    验算：两个数相减是$12$，和偏导数相减${\partial_\rho\omega_\psi-\partial_\psi\omega_\rho=3\rho^2=12}$相同。
+
+- id: p2
+  tier: easy
+  statement: |
+    $g$是光滑流形（smooth manifold）$M$上的度规（metric tensor），正定不正定都行。$\nabla$是$g$的列维-奇维塔联络（Levi-Civita connection）。$V$是任意的向量场（vector field），$\omega$是任意的 1 形式（one-form）。$T_{ij}$是任意的$(0,2)$型张量场（tensor field）的分量。
+
+    下面哪些说法对？「对」是说，对$V$、$\omega$、$T_{ij}$的每一种取法，在每张坐标卡里都成立。
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        ${\partial_k(g^{ij}T_{ij})=g^{ij}\,\nabla_kT_{ij}}$
+      - |
+        若${\nabla_kV^i=0}$处处成立，则在每张连成一片的坐标卡里，$V_iV^i$是常数。
+      - |
+        ${\nabla_i\omega_j+\nabla_j\omega_i=\partial_i\omega_j+\partial_j\omega_i}$
+      - |
+        度规处处乘上$5$，$\nabla_i\omega_j$和$\nabla_iV^i$都不变。
+      - |
+        $\nabla^iV_i$和$\nabla_iV^i$，只在$g$正定时才保证相等。
+    value: [1, 2, 4]
+  hints:
+    - |
+      三件工具够用了：$g$的协变导数为零，函数的协变导数就是偏导数，下标减一项$\Gamma$。逐个看用不用得上。
+    - |
+      A、B：$g^{ij}T_{ij}$和$V_iV^i$都是函数。C：把减去的$\Gamma$项写出来，是抵消还是加倍？
+
+      D：度规乘一个常数，$\Gamma^k_{ij}$变不变？E：把$\nabla^i$的指标降下来，$V_i$的指标升上去，用了正定没有？
+    - |
+      A 对。左边是函数的导数。照乘积的法则求导，$g^{ij}$的那一项是零，就是右边。
+
+      B 对。$V_iV^i$的导数是${(\nabla_kV_i)V^i+V_i\,\nabla_kV^i}$。降指标和求导可以交换，所以${\nabla_kV_i=0}$，两项都是零。
+
+      C 错。左边是右边再减去${2\,\Gamma^k_{ij}\,\omega_k}$，一般不是零。相减时才抵消。
+
+      D 对。度规乘$5$，逆矩阵就除以$5$，所以$\Gamma^k_{ij}$不变。$\nabla_i\omega_j$和$\nabla_iV^i$只用到$\Gamma^k_{ij}$。
+
+      E 错。一升一降，用的是${g^{ij}g_{jk}=\delta^i_k}$，只要逆矩阵存在。不正定时也相等。
+
+      所以选 A、B、D。
+  solution: |
+    - 选项 A 对。$g^{ij}$的协变导数为零，可以提到求导外面。缩并完是函数，求导就是偏导数。
+    - 选项 B 对。导数处处为零，坐标卡又连成一片，所以是常数。
+    - 选项 C 错。例如平面的极坐标（polar coordinates）里取${\omega=\dd\rho}$，${i=j=\psi}$。右边是零，左边是${-2\,\Gamma^\rho_{\psi\psi}=2\rho}$。
+    - 选项 D 对。度规乘不为零的常数，联络不变。式子里没有另外用到$g$去升降指标，所以结果也不变。
+    - 选项 E 错。${\nabla^iV_i=g^{ij}\,\nabla_jV_i=\nabla_jV^j}$，这一步只要度规非退化。
+
+    所以选 A、B、D。
+
+- id: p3
+  tier: medium
+  statement: |
+    设想一个简化的高空大气。空气贴着球面从赤道流向北极，没有东西方向的风。纬度$\lambda$处，往北的风速是${V\sin2\lambda}$。$V$是正的常数，纬度从$0^\circ$取到$90^\circ$。
+
+    赤道和北极处没有风，北纬$45^\circ$处最大。空气层的厚度、密度都当作不变。
+
+    靠近赤道的一侧，这层空气在散开，要由下面升上来的空气补充。靠近北极的一侧，它在挤拢，要沉下去。两边以哪个纬度为界？单位用度，保留一位小数。
+  answer:
+    type: number
+    value: asin(1/sqrt(3))*180/pi
+    unit: |
+      $^\circ$
+  tolerance: { abs: 0.06 }
+  hints:
+    - |
+      散开还是挤拢，看散度（divergence）的正负。先把风速换成分量$v^\lambda$，再用带$\sqrt{\lvert g\rvert}$的公式。
+    - |
+      球面上${\sqrt{\lvert g\rvert}=a^2\cos\lambda}$，${v^\lambda=\frac{V\sin2\lambda}a}$，另一个分量是零。所以要看${\cos\lambda\sin2\lambda}$随$\lambda$是增还是减。
+    - |
+      ${\cos\lambda\sin2\lambda=2\sin\lambda\cos^2\lambda}$。对$\lambda$求导：
+
+      $$
+      2\cos^3\lambda-4\sin^2\lambda\cos\lambda=2\cos\lambda\,(1-3\sin^2\lambda).
+      $$
+
+      ${\sin^2\lambda<\frac13}$时它是正的，空气散开。${\sin^2\lambda>\frac13}$时是负的，空气挤拢。
+
+      分界在${\sin\lambda=\frac1{\sqrt3}}$，${\lambda\approx35.3^\circ}$，填$35.3$。
+  solution: |
+    散度是
+
+    $$
+    \nabla_iv^i=\frac1{\cos\lambda}\,\partial_\lambda\Bigl(\cos\lambda\cdot\frac{V\sin2\lambda}a\Bigr)=\frac{2V}a\,(1-3\sin^2\lambda).
+    $$
+
+    ${\sin\lambda=\frac1{\sqrt3}}$时变号，约是北纬$35.3^\circ$。
+
+    只看风速的话，要到$45^\circ$以北风才开始减弱，会以为分界在$45^\circ$。可是路早就在变窄。在$35.3^\circ$和$45^\circ$之间，风还在加快，却已经追不上路变窄的速度。
+
+    这个风速是编出来的，真实大气的上升、下沉在哪里，不能由它来定。
+
+- id: p4
+  tier: medium
+  statement: |
+    有的工厂生产聚乙烯，要让气体在很厚的长钢管里反应，压强在一千个大气压以上。取这种管子的一个截面，用以管轴为中心的极坐标（polar coordinates）$(\rho,\psi)$。以内半径为长度单位，管的内壁是${\rho=1}$，外壁是${\rho=2}$。
+
+    钢里一点处，单位面积上的拉力叫作正应力（normal stress），拉为正，压为负。沿半径方向的记作$\sigma_\rho$，沿圆周方向的记作$\sigma_\psi$，两个都只随$\rho$变。截面里的应力合成一个对称的$(2,0)$型张量场（tensor field）：
+
+    $$
+    T^{\rho\rho}=\sigma_\rho,\qquad T^{\psi\psi}=\frac{\sigma_\psi}{\rho^2},\qquad T^{\rho\psi}=T^{\psi\rho}=0 .
+    $$
+
+    设管子又长又直，各个截面的情形相同。钢处处一样，也没有哪个方向特别。它只有弹性的形变，管里不加压时没有应力，冷热也均匀。
+
+    沿管轴也可能有应力。它给小块钢料的力顺着管轴，不进截面里的平衡，这里不用管。
+
+    钢管静止，重力不计，截面里平衡的条件是${\nabla_iT^{ij}=0}$。$\nabla$是平面平常的度量的列维-奇维塔联络（Levi-Civita connection）。由弹性力学（theory of elasticity）算得，当作已知：
+
+    $$
+    \sigma_\rho=50\Bigl(1-\frac4{\rho^2}\Bigr)\ \text{MPa}.
+    $$
+
+    内壁处${\sigma_\rho=-150}$，管里的压强正是$150$兆帕。外面的大气压不计，外壁处是零。
+
+    有人想，管壁里每单位面积受的力，沿半径也好，沿圆周也好，都不会超过管里的压强。求内壁处的$\sigma_\psi$，看这句话对不对。以兆帕计，填整数。
+  answer:
+    type: number
+    value: 250
+    exact: true
+    unit: |
+      MPa
+  hints:
+    - |
+      自由指标取${j=\rho}$，写出平衡条件。$T$是对称的，两个上标各要补一项。
+    - |
+      ${\sqrt{\lvert g\rvert}=\rho}$，${\Gamma^\rho_{\psi\psi}=-\rho}$。所以
+
+      $$
+      \frac1\rho\,\partial_\rho(\rho\,T^{\rho\rho})+\Gamma^\rho_{\psi\psi}\,T^{\psi\psi}=0 .
+      $$
+    - |
+      代进应力，得${\frac1\rho\,(\rho\,\sigma_\rho)'-\frac{\sigma_\psi}\rho=0}$，撇表示对$\rho$求导。所以
+
+      $$
+      \sigma_\psi=(\rho\,\sigma_\rho)'=50\Bigl(\rho-\frac4\rho\Bigr)'=50\Bigl(1+\frac4{\rho^2}\Bigr).
+      $$
+
+      内壁处${\rho=1}$，得$250$，填$250$。它比$150$大，所以那句话不对。
+  solution: |
+    ${j=\rho}$的平衡条件是${\frac1\rho\,(\rho\,\sigma_\rho)'-\frac{\sigma_\psi}\rho=0}$，所以${\sigma_\psi=(\rho\,\sigma_\rho)'=50\bigl(1+\frac4{\rho^2}\bigr)}$。内壁处是$250$兆帕，外壁处是$100$兆帕，都是拉力。
+
+    那句话不对。内壁沿圆周方向受的拉力，每单位面积上比管里的压强还大。压强加过了头，这种管子是内壁先撑不住。
+
+    漏掉$\Gamma^\rho_{\psi\psi}T^{\psi\psi}$，方程里就没有$\sigma_\psi$了。小块钢料受的周向拉力，两头方向不同，合起来朝着管轴，正好顶住径向的推力。带$\Gamma$的一项说的就是它。
+
+    把沿管轴的坐标$z$也算进来，上标是$\rho$的系数里，不为零的仍只有$\Gamma^\rho_{\psi\psi}$。所以沿管轴的应力$T^{zz}$不进这条方程。各个截面的情形相同，对$z$求导的一项也是零。
+
+- id: p5
+  tier: hard
+  statement: |
+    $M$是$n$维光滑流形（smooth manifold）。$\nabla$是$M$上的联络（connection），$X$是向量场（vector field）。
+
+    讲解用乘积的求导法则，把$\nabla_X$推到了各型的张量场（tensor field）上。这一题把道理补完整。
+
+    （1）设$T$是$(1,1)$型张量场。由定义证明，规则${(\omega,Y)\mapsto(\nabla_XT)(\omega,Y)}$从两个入口都能提出函数，所以$\nabla_XT$也是$(1,1)$型张量场。再说明一般的$(r,s)$型张量场在坐标卡里的式子怎样来：每个上标加一项，每个下标减一项。
+
+    （2）证明${\nabla_X(S\otimes T)=(\nabla_XS)\otimes T+S\otimes\nabla_XT}$。再设$T$是$(1,2)$型张量场，令${S_j=T^i{}_{ij}}$。证明${\nabla_kS_j=\nabla_kT^i{}_{ij}}$，右边是先求导，再对$i$缩并（contraction）。
+
+    （3）设规则$D_X$把每个张量场变成同型的张量场，并且满足下面五条。证明${D_X=\nabla_X}$。
+
+    - 在函数上${D_Xf=Xf}$。
+    - 在向量场上${D_XY=\nabla_XY}$。
+    - 对同型的张量场可加。
+    - 对张量积合乎乘积的求导法则。
+    - 和缩并可交换。
+
+    （4）五条里去掉「和缩并可交换」。取一个不恒为零的 1 形式（one-form）$\theta$，对$(r,s)$型张量场令${D_XT=\nabla_XT+s\,\theta(X)\,T}$。证明它合乎其余四条。它在哪一步和缩并合不来？
+  hints:
+    - |
+      （1）换成$f\omega$、$fY$，看多出来的项。要写成分量，就把$\partial_k$、$\dd x^i$、$\partial_j$代进定义。
+
+      （3）先由$\omega(Y)$把 1 形式的情形定下来，再把一般的张量场喂满。（4）数一数缩并前后各有几个下标。
+    - |
+      （1）${\nabla_{\partial_k}\dd x^i=-\Gamma^i_{kl}\,\dd x^l}$，由 1 形式的定义算出。
+
+      （2）缩并时，$i$的上标、下标各带一项，把哑指标改名再比。
+
+      （3）$\omega(Y)$是${\omega\otimes Y}$的缩并。$(1,1)$型的$T(\omega,Y)$，是${T\otimes\omega\otimes Y}$缩并两次。
+    - |
+      （1）把$Y$换成$fY$。${X(T(\omega,fY))}$多出${(Xf)\,T(\omega,Y)}$。${T(\omega,\nabla_X(fY))}$也多出${(Xf)\,T(\omega,Y)}$，它前面是减号，抵消了。
+
+      把$\omega$换成$f\omega$。由定义，${\nabla_X(f\omega)=(Xf)\,\omega+f\,\nabla_X\omega}$，同样抵消一对。可加看得出来。由张量判别法，$\nabla_XT$是$(1,1)$型张量场。
+
+      定义的每一项对$X$都能提出函数，所以${\nabla_XT=X^k\,\nabla_{\partial_k}T}$。取${X=\partial_k}$就够了。
+
+      一般的型，把$\dd x^i$、$\partial_j$逐个喂进去。第一项是分量的偏导数。
+
+      上标$i$所在的入口，喂的是$\dd x^i$。它的导数是${-\Gamma^i_{kl}\,\dd x^l}$，前面又有减号。负负得正，成了${+\Gamma^i_{kl}T^{\cdots l\cdots}}$。
+
+      下标$j$所在的入口，喂的是$\partial_j$。它的导数是$\Gamma^l_{kj}\,\partial_l$，前面有减号，成了${-\Gamma^l_{kj}T_{\cdots l\cdots}}$。
+
+      （2）$S\otimes T$报的数，是两边报的数相乘。$X$作用在乘积上，得两份。要扣掉的各项，每一项只动一个入口。这个入口属于$S$或者属于$T$，归到各自的一份里，就是右边。
+
+      对缩并，把求导以后的分量写出来，再令前两个指标相同：
+
+      $$
+      \nabla_kT^i{}_{ij}=\partial_kT^i{}_{ij}+\Gamma^i_{kl}\,T^l{}_{ij}-\Gamma^l_{ki}\,T^i{}_{lj}-\Gamma^l_{kj}\,T^i{}_{il}.
+      $$
+
+      第三项里$i$、$l$改名互换，变成${-\Gamma^i_{kl}\,T^l{}_{ij}}$，和第二项抵消。剩下的是${\partial_kS_j-\Gamma^l_{kj}\,S_l=\nabla_kS_j}$。
+
+      （3）先看 1 形式。$\omega(Y)$是${\omega\otimes Y}$的缩并。用后两条，再用函数和向量场上的样子，
+
+      $$
+      X\bigl(\omega(Y)\bigr)=(D_X\omega)(Y)+\omega(\nabla_XY).
+      $$
+
+      $Y$是任意的，所以${D_X\omega=\nabla_X\omega}$。
+
+      再看一般的$T$。喂满得到的函数，是$T$和喂进去的各个 1 形式、向量场作张量积，再逐对缩并。对它求导，用同样的两条，得到一个等式。
+
+      等式里除了${(D_XT)(\dots)}$，别的项都已经知道，和$\nabla_XT$的定义逐项相同。所以${D_XT=\nabla_XT}$。
+
+      （4）函数和向量场的${s=0}$，头两条成立。同型的张量场$s$相同，所以可加。
+
+      设两个张量场各有$s$、$s'$个下标，它们的张量积就有${s+s'}$个。多出的项带着倍数${s+s'}$，正好分给两个因子，所以乘积的法则成立。
+
+      缩并去掉一个下标。先求导再缩并，多出$s$份。先缩并再求导，只多出${s-1}$份。差${\theta(X)}$乘以缩并的结果，一般不是零。
+
+      所以这一条不能省。没有它，1 形式的求导可以和向量场的求导各走各的，${\omega(Y)}$的变化率就拆不开了。
+  reference: |
+    （1）两个入口各抵消一对$(Xf)T(\omega,Y)$。坐标式由$\nabla_{\partial_k}\dd x^i=-\Gamma^i_{kl}\dd x^l$、$\nabla_{\partial_k}\partial_j=\Gamma^l_{kj}\partial_l$。没写「对$X$能提出函数」扣一点。
+
+    （2）用无坐标定义或坐标式都行。缩并的关键是哑指标改名。
+
+    （3）关键是把$T(\omega,Y)$写成$T\otimes\omega\otimes Y$的完全缩并。不需要局部性：等式对整个$M$上的1形式、向量场成立，已经定下张量场。
+
+    （4）$D_X(CT)-C(D_XT)=-\theta(X)\,CT$。函数$\omega(Y)$上：$D_X\omega=\nabla_X\omega+\theta(X)\omega$，于是$(D_X\omega)(Y)+\omega(\nabla_XY)=X(\omega(Y))+\theta(X)\omega(Y)$。
+
+- id: p6
+  tier: hard
+  statement: |
+    $g$是$n$维光滑流形（smooth manifold）$M$上的度规（metric tensor），正定不正定都行。$\nabla$是$g$的列维-奇维塔联络（Levi-Civita connection）。它的系数$\Gamma^k_{ij}$就是$g$的克里斯托费尔符号（Christoffel symbols）。取一点${p\in M}$和含$p$的坐标卡，使$p$的坐标全是零。
+
+    （1）令${\bar x^k=x^k+\frac12\,\Gamma^k_{ij}(p)\,x^ix^j}$。证明在$p$附近的一个开集（open set）上，$\bar x^1,\dots,\bar x^n$也是坐标，并且新的系数满足${\bar\Gamma^k_{ij}(p)=0}$。
+
+    只在这一问里，再看另一个联络（connection）$\nabla'$，它的挠率张量（torsion tensor）在$p$处不为零。能不能找到坐标，使$\nabla'$的系数在$p$处全是零？
+
+    （2）再作一次换元，得到讲解里「一点处${\Gamma=0}$的坐标」定理说的全部三条。
+
+    （3）设$\omega$是 1 形式（one-form）。[张量场与指标记号](lesson:math.differential-geometry.tensor-fields)第 6 题证过，${\partial_i\omega_j-\partial_j\omega_i}$是张量的分量。用（2）的坐标，不写带$\Gamma$的项，证明在每张卡里${\nabla_i\omega_j-\nabla_j\omega_i=\partial_i\omega_j-\partial_j\omega_i}$。
+
+    （4）有人照（3）的办法说：「在$p$处$\Gamma$全是零，所以${\nabla_i\nabla_jV^k=\partial_i\partial_jV^k}$。偏导数可以换次序，所以$\nabla_i$、$\nabla_j$作用在向量场上也可以换次序。」
+
+    常见误区里的例子说明结论不对。错在哪一步？在$p$处，两种次序实际上差多少？
+
+    把向量场换成函数$f$，这个办法得出${\nabla_i\nabla_jf=\nabla_j\nabla_if}$，为什么又不出错？
+  hints:
+    - |
+      （1）用光滑的反函数定理，再用联络系数的换法。对$\nabla'$，想想挠率张量的分量怎样由系数写出。（2）线性换元的二阶偏导数是零。
+
+      （3）等式两边都是张量，一点一点地证。（4）$\nabla_jV^k$在$p$附近的式子里有没有$\Gamma$？再求一次导呢？
+    - |
+      （1）换法里要的是旧坐标对新坐标的二阶偏导数。把${x^k(\bar x(x))=x^k}$求导两次，在$p$处得到它和$\pdv{^2\bar x^k}{x^i\partial x^j}$的关系。
+
+      （2）用${\partial_kg_{ij}=\Gamma^l_{ki}\,g_{lj}+\Gamma^l_{kj}\,g_{il}}$。
+
+      （4）一个函数在$p$处是零，它的偏导数在$p$处不必是零。
+    - |
+      （1）在$p$处坐标是零，所以${\pdv{\bar x^k}{x^i}(p)=\delta^k_i}$，行列式是$1$。由[光滑的反函数定理](lesson:math.differential-geometry.manifolds#thm-smooth-inverse)，在$p$附近它可以光滑地反解，所以$\bar x^k$是坐标。
+
+      再求二阶偏导数，${\pdv{^2\bar x^k}{x^i\partial x^j}=\frac12\bigl(\Gamma^k_{ij}(p)+\Gamma^k_{ji}(p)\bigr)}$。$\nabla$无挠，两个下标对称，所以它就是$\Gamma^k_{ij}(p)$。
+
+      把${x^k(\bar x(x))=x^k}$对$x$求导两次，在$p$处取值。一阶偏导数都是单位矩阵，得
+
+      $$
+      \pdv{^2x^k}{\bar x^i\partial\bar x^j}(p)+\pdv{^2\bar x^k}{x^i\partial x^j}(p)=0 .
+      $$
+
+      所以前一个是$-\Gamma^k_{ij}(p)$。代进[联络系数的换法](lesson:math.differential-geometry.levi-civita-connection#thm-connection-change)，${\bar\Gamma^k_{ij}(p)=\Gamma^k_{ij}(p)-\Gamma^k_{ij}(p)=0}$。
+
+      对$\nabla'$不能。把它的系数记作$\Gamma'^k_{ij}$，挠率张量的分量是${\Gamma'^k_{ij}-\Gamma'^k_{ji}}$。假如有一张卡，使这些系数在$p$处全是零，挠率张量的分量在$p$处也就全是零。
+
+      张量在一点处的分量，在一张卡里全是零，它在这一点就是零。这和「挠率张量在$p$处不为零」不合。
+
+      （2）由[一点处的标准形](lesson:math.differential-geometry.riemannian-metrics#thm-orthonormal-frame)的证明，有可逆的常数矩阵$A$，用${\bar x^i=A^i{}_a\,y^a}$换到新坐标$y^a$。这样$g$在$p$处的矩阵就是标准的对角样子。
+
+      这次换元的二阶偏导数是零，系数像张量那样换，所以在$p$处仍全是零。最后，${\partial_kg_{ij}(p)}$的式子里每一项都含$\Gamma(p)$，所以它也是零。
+
+      （3）左边是张量$\nabla\omega$对调两个入口再相减，所以是张量。右边由已知也是。任取一点$p$，用（2）的坐标。在$p$处${\nabla_i\omega_j=\partial_i\omega_j}$，所以两边的分量相同。
+
+      张量在一张卡里相等，在每张卡里就都相等。$p$是任意的，所以等式处处成立。
+
+      （4）错在第一句。$\Gamma$只在$p$这一点是零。在$p$附近，${\nabla_jV^k=\partial_jV^k+\Gamma^k_{jl}V^l}$，后一项还在。外面的$\nabla_i$要对它求导，求完再令点等于$p$：
+
+      $$
+      \nabla_i\nabla_jV^k=\partial_i\partial_jV^k+(\partial_i\Gamma^k_{jl})\,V^l .
+      $$
+
+      外面那次求导自己带的$\Gamma$，在$p$处确实是零。可是$\Gamma^k_{jl}$的偏导数在$p$处不必是零。两种次序相减，差的是
+
+      $$
+      \bigl(\partial_i\Gamma^k_{jl}-\partial_j\Gamma^k_{il}\bigr)V^l .
+      $$
+
+      换成函数$f$，里面一次求导是${\nabla_jf=\partial_jf}$，没有$\Gamma$。外面一次带的$\Gamma$没有再被求导，在$p$处就是零。所以${\nabla_i\nabla_jf=\partial_i\partial_jf}$在$p$处成立，可以对调。
+
+      总的说来，用这种坐标，每个式子要先在$p$附近写全，求完导再代$p$。
+  reference: |
+    （1）反函数定理；$\frac{\partial^2x^k}{\partial\bar x^i\partial\bar x^j}(p)=-\Gamma^k_{ij}(p)$。无挠用在二阶偏导数等于$\Gamma^k_{ij}$而不是对称部分。$\nabla'$在$p$处有挠，不能：挠率是张量。除了这半问，全题的$\nabla$都是$g$的列维-奇维塔联络，（3）的等式、（4）里对函数的结论，都靠它无挠。
+
+    （2）线性换元。$\partial g(p)=0$由相容。
+
+    （3）两边都要先是张量，才能只在一张卡里比。这一条没说清的扣分。
+
+    （4）差$(\partial_i\Gamma^k_{jl}-\partial_j\Gamma^k_{il})V^l$，就是以后的$R^k{}_{lij}V^l$在这种坐标里的样子。不要求说出曲率。单位球面、$V=\partial_\lambda$、赤道上的点：$\partial_\lambda\Gamma^\varphi_{\varphi\lambda}=-\sec^2\lambda=-1$，$\partial_\varphi\Gamma^\varphi_{\lambda\lambda}=0$，差$-1$，和误区一致。
+
+- id: p7
+  tier: thinking
+  statement: |
+    天气和气候的计算机模型，都要管「守恒」。模型一算就是几百年，每一步漏掉一点点空气，日子长了就不成样子。
+
+    把大气看成贴着球面的一薄层，用纬度$\lambda$、经度$\varphi$作坐标，度量是${a^2\,\dd\lambda^2+a^2\cos^2\lambda\,\dd\varphi^2}$。$\nabla$是它的列维-奇维塔联络（Levi-Civita connection）。从不随地球转的参考系看，设流动不随时间变，水平方向没有外力。
+
+    $J^i$是空气质量的流，$T^{ij}$是对称的张量场，记着动量的流。质量守恒写成${\nabla_iJ^i=0}$，动量守恒写成${\nabla_iT^{ij}=0}$。
+
+    （1）取两条纬线、两条经线围成的一块地区。由${\nabla_iJ^i=0}$证明，每秒流进这块地区的空气，等于流出的。
+
+    （2）对$T^{ij}$照样做，能不能得出「流进的动量等于流出的动量」？平面上用直角坐标时可以。球面上，先从式子看，多出哪一项？
+
+    再看意思。[切向量与切空间](lesson:math.differential-geometry.tangent-spaces)第 7 题说过，不同点的切向量没有现成的减法。要先搬到同一点，走的路不同，结果可以不同。这怎样妨碍「流进的动量」这句话，换成质量又为什么没有妨碍？
+
+    （3）令${K^i=T^{ij}\,g_{j\varphi}}$，$\varphi$是取定的指标。证明${\nabla_iK^i=0}$，并指出哪一步用到了球面绕轴转动不变。$K^i$是哪一个物理量的流？只要看出这一个例子，一般的道理以后在[李导数与基灵向量场](lesson:math.differential-geometry.lie-derivative)里讲。
+
+    （4）真实的地面有山，还有摩擦。这时（3）的那个量，在大气里还守不守恒？少掉的去了哪里？说一个从大气以外能看到的迹象。
+  hints:
+    - |
+      （1）用带$\sqrt{\lvert g\rvert}$的散度公式，积分。（2）用两个上标时的散度公式。再问：质量和动量，哪一个是数，哪一个是箭？
+
+      （3）$K^i$是向量场，用（1）的公式，或者用乘积的求导法则。（4）山和摩擦给大气的力，是谁给的，反过来呢？
+    - |
+      （1）${\partial_\lambda\bigl(\sqrt{\lvert g\rvert}\,J^\lambda\bigr)+\partial_\varphi\bigl(\sqrt{\lvert g\rvert}\,J^\varphi\bigr)=0}$，在坐标的矩形上积分。
+
+      （3）把$g_{j\varphi}$看成一个 1 形式（one-form）的分量，记作$\xi_j$。它是$\partial_\varphi$降下指标得来的。求导以后，剩下的是${T^{ij}\,\nabla_i\xi_j}$。$T$对称，所以只用到${\nabla_i\xi_j+\nabla_j\xi_i}$。
+
+      看物理意思，取一团以速度$u^i$一起走的空气，${T^{ij}=\mu\,u^iu^j}$，$\mu$是单位面积上的质量。
+    - |
+      （1）地区是${\lambda_1\le\lambda\le\lambda_2}$，${\varphi_1\le\varphi\le\varphi_2}$。${\sqrt{\lvert g\rvert}=a^2\cos\lambda}$乘进去，${\nabla_iJ^i=0}$变成两个偏导数之和为零。积分，
+
+      $$
+      \int_{\varphi_1}^{\varphi_2}\Bigl[a^2\cos\lambda\,J^\lambda\Bigr]_{\lambda_1}^{\lambda_2}\dd\varphi+\int_{\lambda_1}^{\lambda_2}\Bigl[a^2\cos\lambda\,J^\varphi\Bigr]_{\varphi_1}^{\varphi_2}\dd\lambda=0 .
+      $$
+
+      往北的流量，单位长度上是$aJ^\lambda$，纬线上一小段长$a\cos\lambda\,\dd\varphi$，相乘正是第一个积分里的数。往东的流量单位长度上是${a\cos\lambda\,J^\varphi}$，经线上一小段长$a\,\dd\lambda$，相乘是第二个积分里的数。所以四条边上流出的减去流进的，总和是零。
+
+      （2）两个上标时，
+
+      $$
+      \frac1{\sqrt{\lvert g\rvert}}\,\partial_i\bigl(\sqrt{\lvert g\rvert}\,T^{ij}\bigr)=-\Gamma^j_{il}\,T^{il}.
+      $$
+
+      右边一般不是零，积分以后留在里面，成不了边界上的账。平面的直角坐标里$\Gamma$全是零，才能照（1）做。
+
+      更根本的是，$j$是切向量的指标。「流进的动量」要把边界上各处流进的加起来。那些动量属于不同的切空间（tangent space），和相减一样，没有现成的加法。
+
+      要加，得先沿某条路搬到一处。搬的路不同，结果可以不同，总和也就没有定下来。平面上平行移动（parallel transport）和路无关，就没有这个麻烦。
+
+      质量是数，不是箭，各处流进的直接相加就行。
+
+      （3）记${\xi_j=g_{j\varphi}}$，它是$\partial_\varphi$降下指标得到的 1 形式。由乘积的求导法则和${\nabla_iT^{ij}=0}$，
+
+      $$
+      \nabla_iK^i=T^{ij}\,\nabla_i\xi_j=\tfrac12\,T^{ij}\,(\nabla_i\xi_j+\nabla_j\xi_i),
+      $$
+
+      后一步用了$T$对称。
+
+      列维-奇维塔联络相容，降指标和求导可以交换，所以${\nabla_i\xi_j=g_{jk}\,\nabla_i(\partial_\varphi)^k=g_{jk}\,\Gamma^k_{i\varphi}}$。把$\Gamma$的公式代进去，
+
+      $$
+      \nabla_i\xi_j=\tfrac12\,(\partial_ig_{\varphi j}+\partial_\varphi g_{ij}-\partial_jg_{i\varphi}).
+      $$
+
+      对调$i$、$j$相加，头尾两项抵消，得${\nabla_i\xi_j+\nabla_j\xi_i=\partial_\varphi g_{ij}}$。度量的分量里没有$\varphi$，所以它是零。这一步用的，正是绕轴转一个角、球面不变。
+
+      取${T^{ij}=\mu\,u^iu^j}$，则${K^i=\mu\,u^i\,(a^2\cos^2\lambda\;u^\varphi)}$。$a\cos\lambda$是到地轴的距离，$u^\varphi$是绕轴的角速度。括号里是单位质量绕地轴的角动量（angular momentum），$K^i$就是它的流。它是数，不是箭，所以各处的能相加，（1）的账对它又能算了。
+
+      （4）不守恒了。风吹在山上，山的两侧气压不同，加上地面的摩擦，都给大气绕地轴的力矩（torque）。反过来，大气也给地球同样大、方向相反的力矩。
+
+      大气少掉的角动量，给了固体的地球，合起来的总量仍不变（月亮、太阳的作用另算）。所以西风整体加强时，大气往东转的角动量变多，地球就转得慢一点，一天变长一点。这种变化每年都有，大约是千分之一秒的量级，用原子钟和天文观测测得出来。
+  reference: |
+    （1）散度公式乘$\sqrt{|g|}$积分，写清边界上的长度和单位向量分量的换算。
+
+    （2）两层：多出$\Gamma^j_{il}T^{il}$；动量是切向量，不同切空间的不能直接加，质量是数，可以加。只答前一层算大半。「没有现成的减法」题干已当已知给出，只复述它不算答到。
+
+    （3）$\nabla_i\xi_j+\nabla_j\xi_i=\partial_\varphi g_{ij}=0$。也可直接验算：$\nabla_iK^i=\frac1{\sqrt{|g|}}\partial_i(\sqrt{|g|}T^{ij}g_{j\varphi})$，$j=\varphi$的式子是$\partial_i(\sqrt{|g|}T^{i\varphi})/\sqrt{|g|}+2\Gamma^\varphi_{\lambda\varphi}T^{\lambda\varphi}=0$，而$\partial_\lambda(\cos^2\lambda)=-2\tan\lambda\cos^2\lambda$，正好对消。答「绕地轴的角动量」。
+
+    （4）不守恒，和固体地球交换；日长的变化。季节变化约$1$毫秒。答「信风区和西风带的地面摩擦力矩方向相反」也算说到点上。没有外力、稳定都是理想化，真实大气还有科里奥利力（在随地球转的参考系里），从惯性系看它不是外力。
+
+- id: p8
+  tier: thinking
+  statement: |
+    测绘城市时，图上用平面直角坐标$(x,y)$，单位是千米，路长、面积都照平面几何算。可是地面是弯的。把地球看成半径${a=6371}$千米的球。
+
+    常用的是高斯-克吕格投影（Gauss–Krüger projection）。它选一条经线画成${x=0}$，叫中央经线（central meridian）。$x$大致是到这条经线的东西距离。
+
+    当作已知：$\lvert x\rvert$比$a$小得多时，图上的长度约是地面长度的${1+\frac{x^2}{2a^2}}$倍，各个方向一样。所以在这张图里，地面的度量近似是
+
+    $$
+    \dd s^2=\Bigl(1-\frac{x^2}{a^2}\Bigr)(\dd x^2+\dd y^2).
+    $$
+
+    （1）一座城市的中心离国家统一的中央经线$100$千米。城里$1$千米的路，图上多出多少厘米？在那里，$g_{ij}$的一阶偏导数是不是零？
+
+    （2）许多城市改用自己的坐标系，把中央经线移到穿过市中心。这样做以后，$g_{ij}$和它的一阶偏导数在市中心怎样？城市的边缘离市中心$30$千米，那里每千米差多少？这和讲解里「一点处${\Gamma=0}$的坐标」定理是什么关系？
+
+    （3）一个省东西、南北都约$400$千米，照样把中央经线放在正中，东西两边每千米差多少？有人说，投影选得更巧，就能把全省的误差都压到每千米$1$厘米以下。讲解说，二阶偏导数一般消不掉。由此估计误差怎样随范围的大小变，说说他办不办得到。
+
+    （4）国家的办法是分带：每隔几度经度取一条中央经线，各画各的图。这和流形的哪个概念对得上？在两带的交界处，工程上会遇到什么麻烦，数学上又要求什么？
+  hints:
+    - |
+      （1）代进已知的式子，再对$x$求偏导数。（2）${x=0}$处，函数$x^2$的值和一阶导数各是多少？
+
+      （3）一阶的差别消掉以后，剩下的误差和距离的几次方成正比？（4）一张图盖不住，用几张来盖。
+    - |
+      （1）${\frac{x^2}{2a^2}}$乘上$1$千米，换成厘米。${\partial_xg_{xx}=-\frac{2x}{a^2}}$。
+
+      （3）离中心$L$处，误差的比例大约是$\frac{L^2}{a^2}$的某个倍数。不同的投影只改变前面的倍数。拿球面和平面比，这个倍数能不能处处是零？
+    - |
+      （1）${\frac{100^2}{2\times6371^2}\approx1.23\times10^{-4}}$，每千米多出约$12.3$厘米。一阶偏导数${\partial_xg_{xx}=-\frac{2x}{a^2}}$在${x=100}$处不是零。所以城东、城西差得还不一样多。
+
+      （2）市中心处${x=0}$，$g_{ij}$恰好是$\delta_{ij}$，一阶偏导数都是零。于是$\Gamma^k_{ij}$在那里也是零。离开$30$千米，${\frac{30^2}{2\times6371^2}\approx1.11\times10^{-5}}$，每千米约差$1.1$厘米。
+
+      原来的坐标在市中心不是标准的样子，值和一阶偏导数都不对。移动中央经线，就是换一张坐标卡，把市中心这一点的值和一阶偏导数都调好。定理说的正是这件事。
+
+      剩下的误差从二阶开始，所以在小范围里很小。
+
+      （3）边上离中央$200$千米，${\frac{200^2}{2\times6371^2}\approx4.93\times10^{-4}}$，每千米约差$49$厘米。范围大了，误差照平方涨。
+
+      换别的投影，能把误差摊匀一些。例如把整张图统一缩小一点，让中间偏短、边上偏长。也可以换一种画法，把前面的倍数改小。可是只要地面是弯的，二阶的那一份就消不干净，误差仍旧是$\frac{L^2}{a^2}$的量级。
+
+      ${L=200}$千米时，$\frac{L^2}{a^2}$约是千分之一，每千米就是一米上下。前面的倍数，这种投影是$\frac12$。要压到每千米$1$厘米，倍数得降到约$\frac1{100}$。
+
+      巧妙的投影能把倍数降到十分之一左右，再往下就做不到了。这是定理，这里不证，只要求估出误差和$L^2$成正比。
+
+      （4）对得上坐标卡和图册（atlas）。地球一张图画不好，就用许多张来盖，每张只管一小片。
+
+      交界处，同一个界桩在两张图里有两组坐标。一条路、一块地跨过去，长度、方位在两边写法不同。施工图要接得上，就得把一边的坐标换算到另一边。
+
+      数学上，这就是要求两张卡相交的地方，来回的换算都光滑。换算公式公开、统一，两边量的才是同一块地面。
+  reference: |
+    （1）$12.3$ cm。$\partial_xg_{ij}\ne0$，一公里尺子的误差在城东城西不同（每再往外10 km约多2.5 cm/km）。
+
+    （2）$1.1$ cm/km。关系：选卡使$g(p)=\delta$、$\partial g(p)=0$。中央经线上整条线都这样。
+
+    （3）$49$ cm/km。平方增长。半径为$L$的球冠，最好的保角投影比例起伏约$\frac{L^2}{4a^2}$（球极投影），对半分是$\pm\frac{L^2}{8a^2}$；不要求保角时，米尔诺 1969 年证明等距方位投影最好，最大比例除以最小比例是$\frac\alpha{\sin\alpha}\approx1+\frac{L^2}{6a^2}$，对半分是$\pm\frac{L^2}{12a^2}$，$L=200$ km时约$\pm8$ cm/km。省的范围包含这样的球冠，所以压不到$1$ cm/km。不要求知道，答「按平方涨、量级压不掉」即可。
+
+    （4）坐标卡、图册、相容的换算。中国的规范一般把长度变形限在每千米$2.5$ cm以内，对应离中央经线约$45$ km；有把握，但不要求。实际还要改正高程：地面比参考面高出$H$，长度约多$\frac Ha$，每高$1$ km约$15.7$ cm/km，题里没有计。

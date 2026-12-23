@@ -779,3 +779,57 @@ glossary:
       $n$维定向流形上由度规$g$定出的$n$形式，在合乎定向的坐标卡里是$\sqrt{\lvert g\rvert}\,\dd x^1\wedge\dots\wedge\dd x^n$，$\lvert g\rvert$是$\det(g_{ij})$的绝对值。
     definedIn: math.differential-geometry.integration-on-manifolds
     anchor: def-volume-form
+  - id: math.differential-geometry.tensor-covariant-derivative
+    zh: |
+      张量的协变导数
+    en: |
+      covariant derivative of a tensor field
+    brief: |
+      联络在张量场上的推广：函数取沿$X$的变化率，合乎乘积的求导法则，和缩并可交换。坐标里上标各加一项、下标各减一项联络系数。
+    definedIn: math.differential-geometry.tensor-covariant-derivative
+    anchor: def-covariant-derivative-tensor
+  - id: math.differential-geometry.covariant-divergence
+    zh: |
+      散度
+    en: |
+      divergence
+    brief: |
+      度规的列维-奇维塔联络下，向量场协变导数的缩并$\nabla_iV^i$，坐标里是$\frac1{\sqrt{\lvert g\rvert}}\partial_i(\sqrt{\lvert g\rvert}\,V^i)$。$V$是流速时，它是每单位体积里每秒净流出的体积。
+    definedIn: math.differential-geometry.tensor-covariant-derivative
+    anchor: def-covariant-divergence
+  - id: math.differential-geometry.null-geodesic
+    zh: |
+      零测地线
+    en: |
+      null geodesic
+    brief: |
+      不定度规$g$的测地线$\gamma$，速度处处不为零，却一路上${g(\gamma',\gamma')=0}$，按$g$量的路长是零；如${\dd t^2-\dd x^2}$里的${x=t}$。
+    definedIn: math.differential-geometry.geodesics-on-manifolds
+    anchor: def-null-geodesic
+  - id: math.differential-geometry.affine-parameter
+    zh: |
+      仿射参数
+    en: |
+      affine parameter
+    brief: |
+      使一条路成为测地线的参数：照它走，速度沿自己平行，又处处不为零。任意两个只差换单位、换起点，${t=au+b}$，${a\ne0}$。
+    definedIn: math.differential-geometry.geodesics-on-manifolds
+    anchor: def-affine-parameter
+  - id: math.differential-geometry.exponential-map
+    zh: |
+      指数映射
+    en: |
+      exponential map
+    brief: |
+      流形上一点$p$处的映射$\exp_p$：把切向量$v$送到从$p$出发、初速度是$v$的测地线在${t=1}$时的位置；走不到那么久的$v$没有定义。
+    definedIn: math.differential-geometry.geodesics-on-manifolds
+    anchor: def-exponential-map
+  - id: math.differential-geometry.normal-coordinates
+    zh: |
+      法坐标
+    en: |
+      normal coordinates
+    brief: |
+      取$p$处的正交规范基$e_i$，把$p$附近的点$\exp_p(x^ie_i)$记作$(x^1,\dots,x^n)$。从$p$直走出去的测地线是${x^i=v^it}$，在$p$处${\Gamma^k_{ij}=0}$。
+    definedIn: math.differential-geometry.geodesics-on-manifolds
+    anchor: def-normal-coordinates
