@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 352" width="640" height="352" font-size="14" fill="currentColor">
+  <!-- 横轴高度，竖轴时间。方框宽 140、高 160。左：世界线 x = x0。右：x = x0 - 35 s²，s = (250 - y)/160，s 小于 0 时不动。 -->
+  <!-- 箭头是一颗尘粒的四维动量，竖直分量都画 34，水平分量按世界线的斜率：上边 14.9，侧边 10.5。 -->
+  <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.6">
+    <path d="M40 282 H262" />
+    <path d="M40 282 V44" />
+    <path d="M340 282 H602" />
+    <path d="M340 282 V44" />
+  </g>
+  <g fill-opacity="0.6">
+    <path d="M272 282 L261 277.5 V286.5 Z" />
+    <path d="M40 34 L35.5 45 H44.5 Z" />
+    <path d="M612 282 L601 277.5 V286.5 Z" />
+    <path d="M340 34 L335.5 45 H344.5 Z" />
+  </g>
+  <!-- 左：小舱 -->
+  <rect x="80" y="90" width="140" height="160" fill="currentColor" fill-opacity="0.07" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4" />
+  <g fill="none" stroke="currentColor" stroke-width="1.6">
+    <path d="M97.5 274 V44" />
+    <path d="M132.5 274 V44" />
+    <path d="M167.5 274 V44" />
+    <path d="M202.5 274 V44" />
+  </g>
+  <g fill="none" stroke="var(--accent, #2563eb)" stroke-width="3">
+    <path d="M97.5 250 V224" /><path d="M132.5 250 V224" /><path d="M167.5 250 V224" /><path d="M202.5 250 V224" />
+    <path d="M97.5 90 V64" /><path d="M132.5 90 V64" /><path d="M167.5 90 V64" /><path d="M202.5 90 V64" />
+  </g>
+  <g fill="var(--accent, #2563eb)">
+    <path d="M97.5 216 L92.5 226 H102.5 Z" /><path d="M132.5 216 L127.5 226 H137.5 Z" /><path d="M167.5 216 L162.5 226 H172.5 Z" /><path d="M202.5 216 L197.5 226 H207.5 Z" />
+    <path d="M97.5 56 L92.5 66 H102.5 Z" /><path d="M132.5 56 L127.5 66 H137.5 Z" /><path d="M167.5 56 L162.5 66 H172.5 Z" /><path d="M202.5 56 L197.5 66 H207.5 Z" />
+  </g>
+  <!-- 右：地面 -->
+  <rect x="400" y="90" width="140" height="160" fill="currentColor" fill-opacity="0.07" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4" />
+  <g fill="none" stroke="currentColor" stroke-width="1.6">
+    <path d="M417.5 274 V250 Q417.5 170 382.5 90 Q372.4 67 359.5 44" />
+    <path d="M452.5 274 V250 Q452.5 170 417.5 90 Q407.4 67 394.5 44" />
+    <path d="M487.5 274 V250 Q487.5 170 452.5 90 Q442.4 67 429.5 44" />
+    <path d="M522.5 274 V250 Q522.5 170 487.5 90 Q477.4 67 464.5 44" />
+    <path d="M557.5 274 V250 Q557.5 170 522.5 90 Q512.4 67 499.5 44" />
+  </g>
+  <g fill="none" stroke="var(--accent, #2563eb)" stroke-width="3">
+    <path d="M417.5 250 V224" /><path d="M452.5 250 V224" /><path d="M487.5 250 V224" /><path d="M522.5 250 V224" />
+    <path d="M417.5 90 L406.1 64" /><path d="M452.5 90 L441.1 64" /><path d="M487.5 90 L476.1 64" /><path d="M522.5 90 L511.1 64" />
+    <path d="M400 136.9 L392 110.9" /><path d="M540 136.9 L532 110.9" />
+  </g>
+  <g fill="var(--accent, #2563eb)">
+    <path d="M417.5 216 L412.5 226 H422.5 Z" /><path d="M452.5 216 L447.5 226 H457.5 Z" /><path d="M487.5 216 L482.5 226 H492.5 Z" /><path d="M522.5 216 L517.5 226 H527.5 Z" />
+    <path d="M402.6 56 L402 67.2 L411.2 63.2 Z" /><path d="M437.6 56 L437 67.2 L446.2 63.2 Z" /><path d="M472.6 56 L472 67.2 L481.2 63.2 Z" /><path d="M507.6 56 L507 67.2 L516.2 63.2 Z" />
+    <path d="M389.5 102.9 L387.8 114 L397.4 111 Z" /><path d="M529.5 102.9 L527.8 114 L537.4 111 Z" />
+  </g>
+  <g>
+    <text x="50" y="30">时间</text>
+    <text x="350" y="30">时间</text>
+    <text x="268" y="304" text-anchor="end">高处</text>
+    <text x="606" y="304" text-anchor="end">高处</text>
+    <text x="44" y="304">低处</text>
+    <text x="344" y="304">低处</text>
+    <text x="150" y="336" text-anchor="middle">自由下落的小舱里看</text>
+    <text x="470" y="336" text-anchor="middle">地面上看</text>
+  </g>
+</svg>

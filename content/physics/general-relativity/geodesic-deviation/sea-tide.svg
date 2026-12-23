@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 58 600 216" width="600" height="216" font-size="14" fill="currentColor">
+  <!-- 地球：圆心 (250,160)，半径 62。箭头：沿月亮方向的分量 48cosθ，垂直的分量 24sinθ 指向中线 -->
+  <circle cx="250" cy="160" r="62" fill="none" stroke="currentColor" stroke-width="1.6" />
+  <ellipse cx="250" cy="160" rx="76" ry="55" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3" stroke-opacity="0.7" />
+  <g stroke="var(--accent, #2563eb)">
+    <path d="M312.0 160.0 L352.0 160.0" stroke-width="2" /><path d="M360.0 160.0 L352.0 163.5 L352.0 156.5 Z" stroke="none" fill="var(--accent, #2563eb)" />
+    <path d="M303.7 129.0 L337.6 138.8" stroke-width="2" /><path d="M345.3 141.0 L336.6 142.1 L338.5 135.4 Z" stroke="none" fill="var(--accent, #2563eb)" />
+    <path d="M281.0 106.3 L299.0 121.9" stroke-width="2" /><path d="M305.0 127.1 L296.7 124.5 L301.2 119.2 Z" stroke="none" fill="var(--accent, #2563eb)" />
+    <path d="M250.0 98.0 L250.0 114.0" stroke-width="2" /><path d="M250.0 122.0 L246.5 114.0 L253.5 114.0 Z" stroke="none" fill="var(--accent, #2563eb)" />
+    <path d="M219.0 106.3 L201.0 121.9" stroke-width="2" /><path d="M195.0 127.1 L198.8 119.2 L203.3 124.5 Z" stroke="none" fill="var(--accent, #2563eb)" />
+    <path d="M196.3 129.0 L162.4 138.8" stroke-width="2" /><path d="M154.7 141.0 L161.5 135.4 L163.4 142.1 Z" stroke="none" fill="var(--accent, #2563eb)" />
+    <path d="M188.0 160.0 L148.0 160.0" stroke-width="2" /><path d="M140.0 160.0 L148.0 156.5 L148.0 163.5 Z" stroke="none" fill="var(--accent, #2563eb)" />
+    <path d="M196.3 191.0 L162.4 181.2" stroke-width="2" /><path d="M154.7 179.0 L163.4 177.9 L161.5 184.6 Z" stroke="none" fill="var(--accent, #2563eb)" />
+    <path d="M219.0 213.7 L201.0 198.1" stroke-width="2" /><path d="M195.0 192.9 L203.3 195.5 L198.8 200.8 Z" stroke="none" fill="var(--accent, #2563eb)" />
+    <path d="M250.0 222.0 L250.0 206.0" stroke-width="2" /><path d="M250.0 198.0 L253.5 206.0 L246.5 206.0 Z" stroke="none" fill="var(--accent, #2563eb)" />
+    <path d="M281.0 213.7 L299.0 198.1" stroke-width="2" /><path d="M305.0 192.9 L301.2 200.8 L296.7 195.5 Z" stroke="none" fill="var(--accent, #2563eb)" />
+    <path d="M303.7 191.0 L337.6 181.2" stroke-width="2" /><path d="M345.3 179.0 L338.5 184.6 L336.6 177.9 Z" stroke="none" fill="var(--accent, #2563eb)" />
+  </g>
+  <path d="M440 160 H548" stroke="currentColor" stroke-width="1.6" />
+  <path d="M560 160 L549 155.5 V164.5 Z" />
+  <g text-anchor="middle">
+    <text x="250" y="165">地球</text>
+    <text x="500" y="146">往月亮</text>
+    <text x="250" y="82">两侧：往里压，1 份</text>
+    <text x="250" y="262">虚线：水面（起伏夸大了很多）</text>
+  </g>
+  <text x="352" y="108">近的一面：往外拉，2 份</text>
+  <text x="14" y="108">远的一面：往外拉，2 份</text>
+</svg>

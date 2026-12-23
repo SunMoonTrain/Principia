@@ -174,3 +174,138 @@ glossary:
       照牛顿引力，引力场穿出闭曲面的通量是$-4\pi G$乘面里的总质量，曲面不经过质点。负号表示面里有质量时，穿进来的比穿出去的多。
     definedIn: physics.general-relativity.newtonian-limit
     anchor: thm-gravity-flux
+  - id: physics.general-relativity.minimal-coupling
+    zh: |
+      最小耦合
+    en: |
+      minimal coupling
+    brief: |
+      把狭义相对论的张量等式里的$\eta_{\mu\nu}$换成$g_{\mu\nu}$，$\partial_\mu$换成$\nabla_\mu$，别的不添，当作弯曲时空里的定律。这是假设。
+    definedIn: physics.general-relativity.stress-energy-curved
+    anchor: def-minimal-coupling
+  - id: physics.general-relativity.covariant-conservation
+    zh: |
+      协变守恒
+    en: |
+      covariant conservation
+    brief: |
+      ${\nabla_\mu T^{\mu\nu}=0}$，$T^{\mu\nu}$是全部物质和光的能量-动量张量。它说每处近旁没有能量、动量凭空出现，一般得不出不变的总量。
+    definedIn: physics.general-relativity.stress-energy-curved
+    anchor: thm-covariant-conservation
+  - id: physics.general-relativity.tidal-tensor
+    zh: |
+      潮汐张量
+    en: |
+      tidal tensor
+    brief: |
+      引力势对直角坐标的二阶偏导数$\partial_i\partial_j\Phi$，共九个数。自由下落、不转动的小舱里，隔开很小的$\boldsymbol{\xi}$的两个自由小球，相对加速度约是$-\partial_i\partial_j\Phi\,\xi^j$。
+    definedIn: physics.general-relativity.geodesic-deviation
+    anchor: def-tidal-tensor
+  - id: physics.general-relativity.geodesic-deviation-equation
+    zh: |
+      测地偏离方程
+    en: |
+      geodesic deviation equation
+    brief: |
+      相邻测地线隔开$\xi$时，$\xi$沿路的二阶协变导数等于黎曼曲率张量喂进两次速度、一次$\xi$，所以正比于$\xi$。
+    definedIn: physics.general-relativity.geodesic-deviation
+    anchor: thm-geodesic-deviation
+  - id: physics.general-relativity.spacetime-curvature
+    zh: |
+      时空弯曲
+    en: |
+      spacetime curvature
+    brief: |
+      一块时空里有一点，附近怎样取坐标都不能使${g_{\mu\nu}=\eta_{\mu\nu}}$处处成立。这恰好就是黎曼曲率张量在其中不处处为零。
+    definedIn: physics.general-relativity.geodesic-deviation
+    anchor: def-true-gravity
+  - id: physics.general-relativity.cosmological-principle
+    zh: |
+      宇宙学原理
+    en: |
+      cosmological principle
+    brief: |
+      一条假设：把几亿光年以内的起伏抹平以后，同一宇宙时的空间处处一样，随物质平均运动走的人朝各个方向看也一样。
+    definedIn: physics.general-relativity.flrw-metric
+    anchor: def-cosmological-principle
+  - id: physics.general-relativity.comoving-coordinates
+    zh: |
+      共动坐标
+    en: |
+      comoving coordinates
+    brief: |
+      宇宙学里的一种空间坐标：跟着当地物质的平均运动走的东西，坐标一直不变。坐标不变的星系、钟和人叫共动的。
+    definedIn: physics.general-relativity.flrw-metric
+    anchor: def-comoving-coordinates
+  - id: physics.general-relativity.peculiar-velocity
+    zh: |
+      本动速度
+    en: |
+      peculiar velocity
+    brief: |
+      星系相对当地共动的人的速度，也就是扣掉宇宙膨胀以后，它自己的运动。多在每秒几百千米。
+    definedIn: physics.general-relativity.flrw-metric
+    anchor: def-peculiar-velocity
+  - id: physics.general-relativity.cosmic-time
+    zh: |
+      宇宙时
+    en: |
+      cosmic time
+    brief: |
+      跟着宇宙物质平均运动走的钟，对好以后共用的读数$t$。对好，指同一$t$的空间均匀、各向同性，近旁的钟拨得怎样也算在内。
+    definedIn: physics.general-relativity.flrw-metric
+    anchor: def-cosmic-time
+  - id: physics.general-relativity.cosmic-scale-factor
+    zh: |
+      尺度因子
+    en: |
+      scale factor
+    brief: |
+      均匀、各向同性的宇宙里，两个共动星系在宇宙时$t$的距离是今天的$a(t)$倍，$a(t)$叫尺度因子，今天是$1$。
+    definedIn: physics.general-relativity.flrw-metric
+    anchor: def-scale-factor
+  - id: physics.general-relativity.flrw-metric
+    zh: |
+      FLRW 度规
+    en: |
+      Friedmann–Lemaître–Robertson–Walker metric
+    brief: |
+      合乎宇宙学原理的时空度规。它由尺度因子$a(t)$和常数$k$定下，$k$是今天的空间的曲率。
+    definedIn: physics.general-relativity.flrw-metric
+    anchor: thm-flrw-metric
+  - id: physics.general-relativity.hubble-parameter
+    zh: |
+      哈勃参数
+    en: |
+      Hubble parameter
+    brief: |
+      ${H(t)=\frac{\dot a}a}$，$a$是尺度因子，点表示对宇宙时求导。它是单位时间里大距离增长的比例。
+    definedIn: physics.general-relativity.flrw-metric
+    anchor: def-hubble-parameter
+  - id: physics.general-relativity.hubble-law
+    zh: |
+      哈勃定律
+    en: |
+      Hubble's law
+    brief: |
+      两个共动星系在同一宇宙时的固有距离$D$满足${\dv Dt=HD}$，$H$是那一刻的哈勃参数，和看哪两个星系无关。
+    definedIn: physics.general-relativity.flrw-metric
+    anchor: thm-hubble-law
+  - id: physics.general-relativity.hubble-constant
+    zh: |
+      哈勃常数
+    en: |
+      Hubble constant
+    brief: |
+      哈勃参数今天的值$H_0$，约每秒每百万秒差距$70$千米。它不随地点变，却不是不随时间变。
+    definedIn: physics.general-relativity.flrw-metric
+    anchor: def-hubble-constant
+  - id: physics.general-relativity.recession-velocity
+    zh: |
+      退行速度
+    en: |
+      recession velocity
+    brief: |
+      两个共动星系在同一宇宙时的固有距离$D$随宇宙时变化的快慢，$\dv Dt$。它不是在哪个惯性系里量出的速度，可以超过光速。
+    definedIn: physics.general-relativity.flrw-metric
+    anchor: thm-hubble-law
