@@ -199,7 +199,7 @@ glossary:
     en: |
       nth root
     brief: |
-      满足$z^n=w$的复数$z$；$w\ne0$时恰有$n$个，排成以原点为圆心的圆的内接正$n$边形。
+      满足$z^n=w$的复数$z$；$w\ne0$时恰有$n$个，在以原点为圆心的圆上均匀分布，$n\ge3$时是正$n$边形的顶点。
     definedIn: math.complex-analysis.complex-roots
     anchor: def-nth-root
   - id: math.complex-analysis.root-of-unity
@@ -244,7 +244,7 @@ glossary:
     en: |
       domain
     brief: |
-      连成一片的开集：其中任意两点都能用一条落在里面的折线连起来，例如去掉原点的平面。
+      连成一片的非空开集：其中任意两点都能用一条落在里面的折线连起来，例如去掉原点的平面。
     definedIn: math.complex-analysis.complex-derivative
     anchor: def-open-set
   - id: math.complex-analysis.complex-derivative
@@ -370,7 +370,7 @@ glossary:
     en: |
       power function
     brief: |
-      $z\mapsto z^a=e^{a\log z}$（$z\ne0$）；$a$是整数时只有一个值，$a=\frac pq$时有$q$个，$a$是无理数或不是实数时有无穷多个；主值是$e^{a\Log z}$。
+      $z\mapsto z^a=e^{a\log z}$（$z\ne0$）；$a$是整数时只有一个值，是最简分数$\frac pq$时有$q$个，是无理数或不是实数时有无穷多个；主值是$e^{a\Log z}$。
     definedIn: math.complex-analysis.complex-logarithm
     anchor: def-power
   - id: math.complex-analysis.conformal-map
@@ -388,7 +388,7 @@ glossary:
     en: |
       disc of convergence
     brief: |
-      复幂级数$\sum a_n(z-a)^n$在圆盘$|z-a|<R$里绝对收敛、在圆盘外发散，这个圆盘叫收敛圆盘，$R=\frac1{\limsup\sqrt[n]{|a_n|}}$；圆周上收敛不收敛要逐点看。
+      复幂级数$\sum a_n(z-a)^n$在圆盘$|z-a|<R$里绝对收敛、在圆周以外发散，这个圆盘叫收敛圆盘，$R=\frac1{\limsup\sqrt[n]{|a_n|}}$；圆周上收敛不收敛要逐点看。
     definedIn: math.complex-analysis.complex-power-series
     anchor: def-disc-of-convergence
   - id: math.complex-analysis.extended-complex-plane

@@ -65,13 +65,7 @@
 
 #### 复分析
 
-- `content/math/complex-analysis/complex-power-series/lesson.md:93`：误区里的「收敛圆周」没括注英文；记在 plan.md:1774（批次 24）
-- `content/math/complex-analysis/holomorphic/lesson.md:84`：全节第一次出现的「像」没括注 image；记在 plan.md:1883、1891、1971、1974（批次 25），2461（批次 26）
-- `content/math/complex-analysis/complex-logarithm/lesson.md:79`：全节第一次出现的「像」没括注 image；记在 plan.md:1883、1891、1971、1974（批次 25），2461（批次 26）
-- `content/math/complex-analysis/conformal-maps/lesson.md:16`：全节第一次出现的「像」没括注 image；记在 plan.md:1883、1891、1971、1974（批次 25），2461（批次 26）
 - `content/math/complex-analysis/power-series/lesson.md:67`：全节第一次出现的「像」没括注 image；记在 plan.md:1883、1891、1971、1974（批次 25），2461（批次 26）
-- `content/math/complex-analysis/conformal-maps/problems.yaml:134`：第 7 题「逆映射」没括注英文；改时顺手补同一节 `lesson.md:16` 的「像」；记在 plan.md:2145、2461（批次 26）
-- `content/math/complex-analysis/complex-functions/problems.yaml:41`：第 2 题第 3 级提示「原像」没括注英文；记在 plan.md:2461（批次 26）
 
 #### 常微分方程
 

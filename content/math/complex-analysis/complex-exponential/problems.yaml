@@ -1,19 +1,28 @@
 - id: p1
   tier: easy
   statement: |
-    把$e^{2+i\pi/3}$写成$a+bi$的形式，答案依次写$a$、$b$。
+    把$e^{2+i\pi/3}$写成$a+bi$的形式，答案依次写实部、虚部。（可以填精确的式子，也可以保留三位小数）
   answer:
     type: tuple
     value: ["exp(2)/2", "exp(2)*sqrt(3)/2"]
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      按定义，$e^{x+iy}=e^x(\cos y+i\sin y)$。
+      按定义，把指数的实部和虚部分开，各管一件事。
     - |
-      $\cos\frac\pi3=\frac12$，$\sin\frac\pi3=\frac{\sqrt3}2$。
+      ${e^{x+iy}=e^x(\cos y+i\sin y)}$，这里${x=2}$，${y=\frac\pi3}$。
     - |
-      所以$e^{2+i\pi/3}=e^2\bigl(\frac12+\frac{\sqrt3}2i\bigr)$。
+      ${\cos\frac\pi3=\frac12}$，${\sin\frac\pi3=\frac{\sqrt3}2}$，所以${e^{2+i\pi/3}=e^2\bigl(\frac12+\frac{\sqrt3}2i\bigr)}$。
+
+      ${a=\frac{e^2}2\approx3.695}$，${b=\frac{\sqrt3e^2}2\approx6.399}$。
   solution: |
-    $e^{2+i\pi/3}=e^2\bigl(\cos\frac\pi3+i\sin\frac\pi3\bigr)=\frac{e^2}2+\frac{\sqrt3e^2}2i$，所以$a=\frac{e^2}2\approx3.695$，$b=\frac{\sqrt3e^2}2\approx6.399$。
+    按定义，
+
+    $$
+    e^{2+i\pi/3}=e^2\Bigl(\cos\frac\pi3+i\sin\frac\pi3\Bigr)=\frac{e^2}2+\frac{\sqrt3e^2}2i .
+    $$
+
+    所以${a=\frac{e^2}2\approx3.695}$，${b=\frac{\sqrt3e^2}2\approx6.399}$。
 
 - id: p2
   tier: easy
@@ -24,23 +33,35 @@
     multiple: true
     options:
       - |
-        $e^{1+2\pi i}=e+1$
+        ${e^{1+2\pi i}=e+1}$
       - |
-        $e^{i\pi/2}=i$
+        ${e^{i\pi/2}=i}$
       - |
-        对一切复数$z$，$\overline{e^z}=e^{-z}$
+        对一切复数$z$，${\overline{e^z}=e^{-z}}$
       - |
-        $e^{\ln2+i\pi}=-2$
+        ${e^{\ln2+i\pi}=-2}$
     value: [2, 4]
   hints:
     - |
-      用$e^{x+iy}=e^x(\cos y+i\sin y)$逐个算。
+      用${e^{x+iy}=e^x(\cos y+i\sin y)}$逐个算。
     - |
-      A：$e^{2\pi i}$等于多少？C：取$z=1$试一试。
+      选项 A 看$e^{2\pi i}$等于多少。选项 C 取$z$为$1$试一试。选项 D 把指数拆成$\ln2$和$i\pi$两部分。
     - |
-      D：$e^{\ln2}=2$，$e^{i\pi}=-1$。
+      选项 A 不对：$e^{2\pi i}$是$1$，所以左边是$e$。选项 B 对：${\cos\frac\pi2=0}$，${\sin\frac\pi2=1}$。
+
+      选项 C 不对：取${z=1}$，左边是$e$，右边是$e^{-1}$。选项 D 对：${e^{\ln2}=2}$，${e^{i\pi}=-1}$，乘起来是$-2$。所以选 B、D。
   solution: |
-    A：$e^{1+2\pi i}=e\cdot e^{2\pi i}=e$，不成立；B：$\cos\frac\pi2+i\sin\frac\pi2=i$，成立；C：$z=1$时左边是$e$，右边是$e^{-1}$，不成立，对的是$\overline{e^z}=e^{\bar z}$；D：$e^{\ln2}e^{i\pi}=2\cdot(-1)=-2$，成立。选 B、D。
+    选项 A 不对。${e^{1+2\pi i}=e\cdot e^{2\pi i}=e}$，不是$e+1$。指数相加，对应的是函数值相乘。
+
+    选项 B 对，${\cos\frac\pi2+i\sin\frac\pi2=i}$。
+
+    选项 C 不对。取${z=1}$，左边是$e$，右边是$e^{-1}$。对一切复数都成立的是${\overline{e^z}=e^{\bar z}}$。
+
+    要是只拿$e^{i\theta}$去试，看不出选项 C 错在哪里。这时${z=i\theta}$，它的共轭恰好就是$-z$。
+
+    选项 D 对，${e^{\ln2}e^{i\pi}=2\cdot(-1)=-2}$。
+
+    所以选 B、D。
 
 - id: p3
   tier: medium
@@ -51,30 +72,46 @@
     value: [1, 1]
   hints:
     - |
-      用积分公式$\int_a^be^{\lambda t}\dd t=\frac{e^{\lambda b}-e^{\lambda a}}\lambda$，这里$\lambda=i$。
+      用$e^{\lambda t}$的积分公式，看清这里的$\lambda$是什么。
     - |
-      $e^{i\pi/2}=i$。
+      ${\lambda=i}$，积分是$\frac{e^{i\pi/2}-1}i$。再用${e^{i\pi/2}=i}$。
     - |
-      $\frac{i-1}i$的分子、分母同乘$-i$。
+      积分是$\frac{i-1}i$。分子、分母同乘$-i$，分母变成$1$，分子变成${-i\cdot i+i=1+i}$。所以实部是$1$，虚部是$1$。
   solution: |
-    $\int_0^{\pi/2}e^{it}\dd t=\frac{e^{i\pi/2}-1}i$，而$\frac{i-1}i=1+i$。也可以分开算：$\int_0^{\pi/2}\cos t\,\dd t+i\int_0^{\pi/2}\sin t\,\dd t=1+i$。实部、虚部都是$1$。
+    $\lambda$取$i$，由积分公式，
+
+    $$
+    \int_0^{\pi/2}e^{it}\,\dd t=\frac{e^{i\pi/2}-1}i=\frac{i-1}i=1+i .
+    $$
+
+    也可以分开算来核对：$\int_0^{\pi/2}\cos t\,\dd t$和$\int_0^{\pi/2}\sin t\,\dd t$都是$1$。所以实部、虚部都是$1$。
 
 - id: p4
   tier: medium
   statement: |
-    设$a$、$b$是实数，$y=e^{(-1+2i)t}$满足$y''+ay'+by=0$。求$a$、$b$（依次填写）。
+    函数${y=e^{(-1+2i)t}}$满足${y''+ay'+by=0}$，两个系数都是实数。求$a$和$b$（依次填写）。
   answer:
     type: tuple
     value: [2, 5]
   hints:
     - |
-      记$\lambda=-1+2i$。由$(e^{\lambda t})'=\lambda e^{\lambda t}$，代入方程得$(\lambda^2+a\lambda+b)e^{\lambda t}=0$。
+      记$\lambda$为$-1+2i$。求一次导就乘一次$\lambda$，把方程变成$\lambda$的代数方程。
     - |
-      $e^{\lambda t}$永不为$0$，所以$\lambda^2+a\lambda+b=0$。
+      代入得${(\lambda^2+a\lambda+b)e^{\lambda t}=0}$。$e^{\lambda t}$永远不是$0$，所以括号里是$0$。再把实部、虚部分开。
     - |
-      $\lambda^2=-3-4i$；把实部、虚部分别令为$0$。
+      $\lambda^2$是$-3-4i$，所以${(-3-4i)+a(-1+2i)+b=0}$。
+
+      虚部是$0$：${-4+2a=0}$，得${a=2}$。
+
+      实部是$0$：${-3-a+b=0}$，得${b=5}$。
   solution: |
-    $e^{\lambda t}$永不为$0$，所以$\lambda^2+a\lambda+b=0$，即$(-3-4i)+a(-1+2i)+b=0$。虚部$-4+2a=0$，得$a=2$；实部$-3-a+b=0$，得$b=5$。
+    记$\lambda$为$-1+2i$，代入得${(\lambda^2+a\lambda+b)e^{\lambda t}=0}$。$e^{\lambda t}$永远不是$0$，所以${\lambda^2+a\lambda+b=0}$，即
+
+    $$
+    (-3-4i)+a(-1+2i)+b=0 .
+    $$
+
+    $a$、$b$是实数，可以分开比较。虚部${-4+2a=0}$，得${a=2}$。实部${-3-a+b=0}$，得${b=5}$。
 
 - id: p5
   tier: hard
@@ -86,11 +123,33 @@
     $$
   hints:
     - |
-      公比$e^{i\theta}\ne1$，所以$\sum_{k=0}^ne^{ik\theta}=\frac{e^{i(n+1)\theta}-1}{e^{i\theta}-1}$。
+      左边是$\sum_{k=0}^ne^{ik\theta}$的实部。后者是等比数列的和，公比$e^{i\theta}$不等于$1$。
     - |
-      分子提出$e^{i(n+1)\theta/2}$，分母提出$e^{i\theta/2}$，再用$e^{i\varphi}-e^{-i\varphi}=2i\sin\varphi$。
+      求和得$\frac{e^{i(n+1)\theta}-1}{e^{i\theta}-1}$。分子提出$e^{i(n+1)\theta/2}$，分母提出$e^{i\theta/2}$，再用${e^{i\varphi}-e^{-i\varphi}=2i\sin\varphi}$。
     - |
-      化简得$\sum_{k=0}^ne^{ik\theta}=e^{in\theta/2}\frac{\sin\frac{(n+1)\theta}2}{\sin\frac\theta2}$，两边取实部。
+      记$q$为$e^{i\theta}$。由指数法则，$q^k$就是$e^{ik\theta}$。题目里$\theta$不是$2\pi$的整数倍，所以${q\ne1}$。
+
+      把${1+q+\cdots+q^n}$乘以$q-1$，中间的项两两抵消，剩下$q^{n+1}-1$。这一步只用到四则运算，对复数照样成立。所以
+
+      $$
+      \sum_{k=0}^ne^{ik\theta}=\frac{e^{i(n+1)\theta}-1}{e^{i\theta}-1}.
+      $$
+
+      对任意实数$\varphi$，${e^{i\varphi}-e^{-i\varphi}=2i\sin\varphi}$，两边乘以$e^{i\varphi}$，得
+
+      $$
+      e^{2i\varphi}-1=e^{i\varphi}\cdot2i\sin\varphi .
+      $$
+
+      分子取${\varphi=\frac{(n+1)\theta}2}$，分母取${\varphi=\frac\theta2}$。同样因为$\theta$不是$2\pi$的整数倍，${\sin\frac\theta2\ne0}$，可以相除。$2i$约掉，两个指数相除得$e^{in\theta/2}$：
+
+      $$
+      \sum_{k=0}^ne^{ik\theta}=e^{in\theta/2}\,\frac{\sin\frac{(n+1)\theta}2}{\sin\frac\theta2}.
+      $$
+
+      两边取实部。左边是$\sum_{k=0}^n\cos k\theta$。右边的分式是实数，$e^{in\theta/2}$的实部是$\cos\frac{n\theta}2$，正好是要证的式子。
+
+      取虚部，还顺带得到$\sum_{k=0}^n\sin k\theta$的公式。
   reference: |
     公比$e^{i\theta}\ne1$，所以$\sum_{k=0}^ne^{ik\theta}=\frac{e^{i(n+1)\theta}-1}{e^{i\theta}-1}$。由$e^{i\varphi}-e^{-i\varphi}=2i\sin\varphi$，分子是$e^{i(n+1)\theta/2}\cdot2i\sin\frac{(n+1)\theta}2$，分母是$e^{i\theta/2}\cdot2i\sin\frac\theta2$，相除得$e^{in\theta/2}\frac{\sin\frac{(n+1)\theta}2}{\sin\frac\theta2}$。
 
@@ -99,34 +158,64 @@
 - id: p6
   tier: hard
   statement: |
-    （1）求所有满足$e^z=-2$的复数$z$。
+    （1）求所有满足${e^z=-2}$的复数$z$。
 
-    （2）证明$|e^z|\le e^{|z|}$，并说明等号什么时候成立。
+    （2）证明${|e^z|\le e^{|z|}}$，并说明等号什么时候成立。
   hints:
     - |
-      （1）设$z=x+iy$，比较两边的模和辐角：$e^x=2$，$e^{iy}=-1$。
+      （1）设$z$是$x+iy$，比较两边的模和辐角。
+
+      （2）左边只和$z$的实部有关。
     - |
-      （1）$e^{iy}=-1$当且仅当$y$是$\pi$的奇数倍。（2）$|e^z|=e^x$，而$x\le|z|$。
+      （1）模给出${e^x=2}$，剩下${e^{iy}=-1}$。
+
+      （2）左边是$e^x$，所以只要比较$x$和$|z|$。
     - |
-      （2）$x=|z|$当且仅当$y=0$且$x\ge0$。
+      （1）设${z=x+iy}$，$x$、$y$是实数。两边取模，得${e^x=2}$，所以${x=\ln2}$。
+
+      代回去，剩下${e^{iy}=-1}$，即${\cos y=-1}$，${\sin y=0}$。这当且仅当$y$是$\pi$的奇数倍。所以全部的解是
+
+      $$
+      z=\ln2+(2k+1)\pi i,\qquad k\text{ 取一切整数}.
+      $$
+
+      解有无穷多个，排在一条竖直的线上，相邻两个差$2\pi i$。
+
+      （2）左边$|e^z|$就是$e^x$。又${x\le|x|\le\sqrt{x^2+y^2}=|z|}$。实数的指数函数严格递增，所以${|e^z|=e^x\le e^{|z|}}$。
+
+      等号成立，当且仅当${x=|z|}$。这要求两个不等号都取等号，即${x\ge0}$，并且${y=0}$。也就是说，$z$是非负实数。
   reference: |
     （1）$|e^z|=e^x=2$，所以$x=\ln2$；$e^{iy}=-1$，所以$y=(2k+1)\pi$。于是$z=\ln2+(2k+1)\pi i$，$k$取一切整数。
 
-    （2）$|e^z|=e^x$，而$x\le\sqrt{x^2+y^2}=|z|$，$e^t$递增，所以$|e^z|\le e^{|z|}$。等号成立当且仅当$x=|z|$，即$y=0$且$x\ge0$：$z$是非负实数。
+    （2）$|e^z|=e^x$，而$x\le\sqrt{x^2+y^2}=|z|$，$e^t$严格递增，所以$|e^z|\le e^{|z|}$。等号成立当且仅当$x=|z|$，即$y=0$且$x\ge0$：$z$是非负实数。
 
 - id: p7
   tier: thinking
   statement: |
-    （1）对实数$x$，$e^x=\sum\frac{x^n}{n!}$是证过的定理。把$x$换成$i\theta$以后，等式右边是什么意思？左边的$e^{i\theta}$在这之前有意思吗？
+    （1）对实数$x$，${e^x=\sum\frac{x^n}{n!}}$是证过的定理。把$x$换成$i\theta$以后，等式右边是什么意思？左边的$e^{i\theta}$在这之前有意思吗？
 
     （2）本节是怎样避免「用$e^{i\theta}$来证明关于$e^{i\theta}$的等式」的？
   hints:
     - |
-      （1）右边是复数项级数，按实部、虚部分别收敛来理解。
+      （1）右边是复数项级数，看本节怎样规定它的和。左边先想想，实数次方的意思是一步一步怎样来的。
+
+      （2）按先后次序，列出本节和[复数与复平面](lesson:math.complex-analysis.complex-numbers#def-exponential-form)一节里，跟$e^{i\theta}$有关的每一步。
     - |
-      （1）「$e$的$i\theta$次方」能不能理解成$e$自乘若干次？
+      （1）$e$的$3$次方是三个$e$相乘。「$e$的$i\theta$次方」能不能也这样理解？
+
+      （2）找出哪一步是规定，哪一步是要证的。
     - |
-      （2）先有记号$\cos\theta+i\sin\theta$，再证级数的和等于它。
+      （1）右边是复数项级数。它的和是这样规定的：实部、虚部各成一个实数级数，分别求和。本节先证明了它收敛，所以它是一个确定的复数。
+
+      左边原来没有意思。实数次方是一步一步推广来的：正整数次方是自乘，再推到有理数次方、实数次方。这些办法都用不到$i\theta$上，「$e$自乘$i\theta$次」说不通。所以在规定之前，谈不上等式对不对。
+
+      （2）次序是这样的：
+
+      - 先规定记号：$e^{i\theta}$就是$\cos\theta+i\sin\theta$的简写。这是[复数与复平面](lesson:math.complex-analysis.complex-numbers#def-exponential-form)一节做的，用的只是实数的正弦、余弦。
+      - 再证明定理：级数$\sum\frac{(i\theta)^n}{n!}$收敛到$\cos\theta+i\sin\theta$。证明只用到$i$的乘方和正弦、余弦的泰勒级数，没有用到$e^{i\theta}$这个记号。
+      - 最后才用$e^x$乘以$e^{iy}$，规定一般的$e^z$。
+
+      每一步都只用前面已经有意思的东西，所以不循环。倒过来，先用级数规定$e^{i\theta}$，再证明它等于$\cos\theta+i\sin\theta$，也可以。要紧的是规定只有一个，另一个是定理。
   reference: |
     （1）右边是复数项级数，它的和按实部、虚部分别取极限来定义，本节证了它收敛。左边原来没有意思：实数的乘方从正整数次方推到有理数、实数次方，「$e$自乘$i\theta$次」说不通。
 
@@ -135,23 +224,54 @@
 - id: p8
   tier: thinking
   statement: |
-    设$g(t)=e^{it}$，$0\le t\le2\pi$。
+    设$g(t)=e^{it}$，${0\le t\le2\pi}$。
 
-    （1）$g(0)=g(2\pi)$，可是$g'(t)$处处不为$0$。这和罗尔定理（Rolle's theorem）矛盾吗？
+    （1）${g(0)=g(2\pi)}$，可是$g'(t)$处处不为$0$。这和罗尔定理（Rolle's theorem）矛盾吗？
 
     （2）$\Re g$、$\Im g$的导数分别在哪里为$0$？
 
-    （3）不等式$|g(b)-g(a)|\le(b-a)\max|g'|$对复值函数还对不对？用$g(t)=e^{it}$在$[0,\pi]$上试一试。
+    （3）一般地，设$g$是$[a,b]$上的复值函数，$g'$连续。不等式${|g(b)-g(a)|\le(b-a)\max|g'|}$还对不对？先用${g(t)=e^{it}}$在$[0,\pi]$上试一试。
   hints:
     - |
       （1）罗尔定理说的是什么样的函数？
+
+      （2）先把$g$的实部、虚部写出来。
+
+      （3）左边是起点到终点的直线距离。把$g'$看成速度，右边是什么？
     - |
-      （2）$\Re g=\cos t$，$\Im g=\sin t$。
+      （1）罗尔定理可以对$\Re g$、$\Im g$分别用，得到的点是同一个吗？
+
+      （2）${\Re g=\cos t}$，${\Im g=\sin t}$。
+
+      （3）一般的情形，想办法化成实函数。把$g(t)$投影到从$g(a)$指向$g(b)$的方向上，再用拉格朗日中值定理（mean value theorem）。
     - |
-      （3）$|g(\pi)-g(0)|=2$，$\max|g'|=1$。
+      （1）不矛盾。罗尔定理管的是实函数，$g$的值是复数。对$\Re g$、$\Im g$分别用罗尔定理，各自都有导数为$0$的点，但两个点可以不同。$g'$为$0$要两个导数在同一处都是$0$，凑不到一起。
+
+      （2）实部是$\cos t$，虚部是$\sin t$，分别求导：
+
+      - 实部的导数是$-\sin t$，零点是$\pi$和区间的两个端点。
+      - 虚部的导数是$\cos t$，零点是$\frac\pi2$和$\frac{3\pi}2$。
+
+      果然没有公共的点。
+
+      （3）先试。左边是${|g(\pi)-g(0)|=|-1-1|=2}$。$|g'|$恒等于$1$，所以右边是$\pi$，不等式成立。动点绕了半个圆，路程比直径长。
+
+      一般的情形也对。$g(a)$和$g(b)$相等时，左边是$0$，显然成立。不相等时，设${g(b)-g(a)}$的辐角是$\varphi$，取实函数${h(t)=\Re\bigl(e^{-i\varphi}g(t)\bigr)}$。乘以$e^{-i\varphi}$，把${g(b)-g(a)}$正好转到正实轴上，所以
+
+      $$
+      h(b)-h(a)=|g(b)-g(a)| .
+      $$
+
+      对$h$用[拉格朗日中值定理](lesson:math.calculus.mean-value-theorem#thm-mean-value)，有$\xi$使左边等于$h'(\xi)(b-a)$。实部不超过模，所以
+
+      $$
+      h'(\xi)=\Re\bigl(e^{-i\varphi}g'(\xi)\bigr)\le|g'(\xi)|\le\max|g'| .
+      $$
+
+      合起来就是要证的。中值定理的等式搬不到复值函数上，由它推出的这个不等式却留了下来。
   reference: |
     （1）不矛盾。罗尔定理只管实函数；对实部、虚部分别用，得到的导数零点可以不在同一处，凑不成$g'=0$的一点。
 
-    （2）$\Re g=\cos t$的导数在$t=\pi$处为$0$；$\Im g=\sin t$的导数在$t=\frac\pi2$、$\frac{3\pi}2$处为$0$，地方不同。
+    （2）$\Re g=\cos t$的导数在$t=0$、$\pi$、$2\pi$处为$0$（只答区间内部的$\pi$也算对）；$\Im g=\sin t$的导数在$t=\frac\pi2$、$\frac{3\pi}2$处为$0$，地方不同。
 
-    （3）$|g(\pi)-g(0)|=|-1-1|=2$，而$(b-a)\max|g'|=\pi$，不等式成立。它对复值函数一般也成立：$g(b)-g(a)=\int_a^bg'(t)\dd t$，再用以后在[复积分](lesson:math.complex-analysis.contour-integrals#thm-integral-modulus)一节证明的$\bigl|\int_a^bh\bigr|\le\int_a^b|h|$。
+    （3）$|g(\pi)-g(0)|=|-1-1|=2$，而$(b-a)\max|g'|=\pi$，不等式成立。它对复值函数一般也成立：设$g(b)-g(a)$的辐角是$\varphi$，对实函数$\Re(e^{-i\varphi}g(t))$用拉格朗日中值定理。也可以由$g(b)-g(a)=\int_a^bg'(t)\dd t$，再用以后在[复积分](lesson:math.complex-analysis.contour-integrals#thm-integral-modulus)一节证明的$\bigl|\int_a^bh\bigr|\le\int_a^b|h|$。只举出这个例子、说不出一般的理由，算部分。

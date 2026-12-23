@@ -1,19 +1,25 @@
 - id: p1
   tier: easy
   statement: |
-    沿从$0$到$1+2i$的线段$C$，求$\int_Cz\,\dd z$，答案依次写实部、虚部。
+    设$C$是从$0$到$1+2i$的线段。求$\int_Cz\,\dd z$，答案依次写实部、虚部。
   answer:
     type: tuple
     value: [-3/2, 2]
   hints:
     - |
-      线段写成$z(t)=t(1+2i)$，$0\le t\le1$，$z'(t)=1+2i$。
+      先写出线段的参数，再照复积分的定义代进去。
     - |
-      被积式是$t(1+2i)\cdot(1+2i)$。
+      线段写成${z(t)=t(1+2i)}$，${0\le t\le1}$，这时${z'(t)=1+2i}$。所以被积式是$t(1+2i)\cdot(1+2i)$。
     - |
-      $\int_0^1t\,\dd t=\frac12$，$(1+2i)^2=-3+4i$。
+      ${\int_0^1t\,\dd t=\frac12}$，${(1+2i)^2=-3+4i}$。所以积分是$\frac{-3+4i}2$：实部$-\frac32$，虚部$2$。
   solution: |
-    $\int_Cz\,\dd z=(1+2i)^2\int_0^1t\,\dd t=\frac{-3+4i}2$：实部$-\frac32$，虚部$2$。
+    线段写成${z(t)=t(1+2i)}$，${0\le t\le1}$，这时${z'(t)=1+2i}$。
+
+    $$
+    \int_Cz\,\dd z=(1+2i)^2\int_0^1t\,\dd t=\frac{-3+4i}2 .
+    $$
+
+    实部$-\frac32$，虚部$2$。
 
 - id: p2
   tier: easy
@@ -34,75 +40,136 @@
     value: 2
   hints:
     - |
-      逆时针走一圈时积分是$2\pi i$，和半径无关。
+      和讲解里那个最重要的例子比，半径和方向各有什么不同？
     - |
-      顺时针走，就是把逆时针的圆周反过来走。
+      积分的大小和半径无关。顺时针走，就是把逆时针的圆周反过来走。
     - |
-      $\int_{-C}f\,\dd z=-\int_Cf\,\dd z$。
+      逆时针走一圈是$2\pi i$。由${\int_{-C}f\,\dd z=-\int_Cf\,\dd z}$，顺时针走一圈是$-2\pi i$，选 B。
   solution: |
-    逆时针走一圈的积分是$2\pi i$；顺时针是反方向，积分变号，得$-2\pi i$，选 B。半径是$2$不影响结果。
+    逆时针走一圈，积分是$2\pi i$，和半径无关，所以半径是$2$不影响结果。顺时针是反方向，积分变号，得$-2\pi i$，选 B。
 
 - id: p3
   tier: medium
   statement: |
-    沿上半单位圆从$1$逆时针走到$-1$，求$\int_C\bar z\,\dd z$，答案依次写实部、虚部。
+    沿上半单位圆从$1$逆时针走到$-1$，求$\int_C\bar z\,\dd z$，答案依次写实部、虚部。可以填精确的式子，也可以保留两位小数。
   answer:
     type: tuple
     value: [0, pi]
+  tolerance: { abs: 0.005 }
   hints:
     - |
-      $z(t)=e^{it}$，$0\le t\le\pi$。
+      先写出半圆周的参数。在单位圆上，$\bar z$和$z$是什么关系？
     - |
-      在单位圆上$\bar z=e^{-it}$，$z'(t)=ie^{it}$。
+      ${z(t)=e^{it}}$，${0\le t\le\pi}$。这时${\bar z=e^{-it}}$，${z'(t)=ie^{it}}$。
     - |
-      被积式化成常数。
+      被积式是${e^{-it}\cdot ie^{it}=i}$，是常数。在$[0,\pi]$上积分，得$\pi i$。实部是$0$，虚部是${\pi\approx3.14}$。
   solution: |
-    $\int_C\bar z\,\dd z=\int_0^\pi e^{-it}\cdot ie^{it}\,\dd t$，被积式是常数$i$，积分是$\pi i$：实部$0$，虚部$\pi$。
+    半圆周写成${z(t)=e^{it}}$，${0\le t\le\pi}$。这时${\bar z=e^{-it}}$，${z'(t)=ie^{it}}$。
+
+    $$
+    \int_C\bar z\,\dd z=\int_0^\pi e^{-it}\cdot ie^{it}\,\dd t=\int_0^\pi i\,\dd t=\pi i .
+    $$
+
+    实部$0$，虚部${\pi\approx3.14}$。
 
 - id: p4
   tier: medium
   statement: |
-    沿抛物线$y=x^2$从$0$走到$2+4i$，求$\int_Cz^2\,\dd z$，答案依次写实部、虚部。
+    曲线$C$沿抛物线$y=x^2$，从原点走到点$2+4i$。求$\int_Cz^2\,\dd z$，答案依次写实部、虚部。可以填精确的分数，也可以保留两位小数。
   answer:
     type: tuple
     value: [-88/3, -16/3]
+  tolerance: { abs: 0.005 }
   hints:
     - |
-      $z(t)=t+it^2$，$0\le t\le2$，$z'(t)=1+2it$。
+      用$x$作参数，写出$z(t)$和$z'(t)$，代进定义以后把实部、虚部分开。
     - |
-      $(t+it^2)^2(1+2it)=(t^2-5t^4)+i(4t^3-2t^5)$。
+      ${z(t)=t+it^2}$，${0\le t\le2}$，${z'(t)=1+2it}$。展开得${(t+it^2)^2(1+2it)=(t^2-5t^4)+i(4t^3-2t^5)}$。
     - |
-      实部、虚部分别在$[0,2]$上积分。
+      实部是${\int_0^2(t^2-5t^4)\,\dd t=\frac83-32=-\frac{88}3\approx-29.33}$。
+
+      虚部是${\int_0^2(4t^3-2t^5)\,\dd t=16-\frac{64}3=-\frac{16}3\approx-5.33}$。
   solution: |
-    $\int_0^2(t^2-5t^4)\,\dd t=\frac83-32=-\frac{88}3$，$\int_0^2(4t^3-2t^5)\,\dd t=16-\frac{64}3=-\frac{16}3$。所以积分是$-\frac{88}3-\frac{16}3i$。它恰好等于$\frac{(2+4i)^3}3$，以后会看到这不是巧合。
+    抛物线写成${z(t)=t+it^2}$，${0\le t\le2}$，这时${z'(t)=1+2it}$。先展开，${(t+it^2)^2=t^2-t^4+2it^3}$，再乘$1+2it$，
+
+    $$
+    (t+it^2)^2(1+2it)=(t^2-5t^4)+i(4t^3-2t^5).
+    $$
+
+    实部、虚部分别积分：
+
+    $$
+    \begin{aligned}
+    \int_0^2(t^2-5t^4)\,\dd t&=\frac83-32=-\frac{88}3\approx-29.33,\\
+    \int_0^2(4t^3-2t^5)\,\dd t&=16-\frac{64}3=-\frac{16}3\approx-5.33 .
+    \end{aligned}
+    $$
+
+    这个结果恰好等于$\frac{(2+4i)^3}3$，以后会看到这不是巧合。
 
 - id: p5
   tier: hard
   statement: |
-    设$R>1$，$C_R$是上半圆周$z=Re^{it}$，$0\le t\le\pi$。证明$R\to\infty$时$\int_{C_R}\frac{e^{iz}}{z^2+1}\,\dd z\to0$。
+    设$R>1$。$C_R$是上半圆周$z=Re^{it}$，$0\le t\le\pi$。证明：$R\to\infty$时，
+
+    $$
+    \int_{C_R}\frac{e^{iz}}{z^2+1}\,\dd z\to0 .
+    $$
   hints:
     - |
-      在$C_R$上写$z=x+iy$，这时$y\ge0$。
+      不必算出积分，用 ML 不等式（ML inequality）。难办的是分子：$e^{iz}$在$C_R$上有多大？
     - |
-      $|e^{iz}|=|e^{ix}e^{-y}|=e^{-y}\le1$。
+      写${z=x+iy}$，则${|e^{iz}|=|e^{ix}e^{-y}|=e^{-y}}$。在上半圆周上，$y$是正的还是负的？
     - |
-      $|z^2+1|\ge R^2-1$，再用 ML 不等式（ML inequality）。
-  reference: |
-    在$C_R$上$y\ge0$，$|e^{iz}|=e^{-y}\le1$；又$|z^2+1|\ge|z|^2-1=R^2-1$，所以被积函数的模不超过$\frac1{R^2-1}$。$C_R$长$\pi R$，由 ML 不等式，积分的模不超过$\frac{\pi R}{R^2-1}$，$R\to\infty$时趋于$0$。
+      在$C_R$上写${z=x+iy}$，则${iz=-y+ix}$。所以${|e^{iz}|=e^{-y}}$。上半圆周上${y\ge0}$，所以${|e^{iz}|\le1}$。
 
-    在下半圆周上$|e^{iz}|=e^{-y}$可以非常大，这个估计就不成立了，所以要选上半圆。以后用复积分算$\int_{-\infty}^{+\infty}\frac{\cos x}{x^2+1}\,\dd x$，正是靠这个估计。
+      由三角不等式（triangle inequality），${|z^2+1|\ge|z|^2-1=R^2-1>0}$。所以在$C_R$上，
+
+      $$
+      \Bigl|\frac{e^{iz}}{z^2+1}\Bigr|\le\frac1{R^2-1}.
+      $$
+
+      $C_R$的长度是$\pi R$。由 ML 不等式，
+
+      $$
+      \Bigl|\int_{C_R}\frac{e^{iz}}{z^2+1}\,\dd z\Bigr|\le\frac{\pi R}{R^2-1}\to0\qquad(R\to\infty).
+      $$
+
+      换成下半圆周，这个估计就不成立了：那里${y\le0}$，在最低点${|e^{iz}|=e^R}$，非常大。所以要选上半圆周。
+
+      以后在[用留数计算实积分](lesson:math.complex-analysis.real-integrals)里计算$\int_{-\infty}^{+\infty}\frac{\cos x}{x^2+1}\,\dd x$，靠的正是这个估计。
+  reference: |
+    在$C_R$上$y\ge0$，$|e^{iz}|=e^{-y}\le1$。又$|z^2+1|\ge|z|^2-1=R^2-1$，所以被积函数的模不超过$\frac1{R^2-1}$。$C_R$长$\pi R$，由 ML 不等式，积分的模不超过$\frac{\pi R}{R^2-1}$，$R\to\infty$时趋于$0$。
+
+    在下半圆周上$|e^{iz}|=e^{-y}$可以非常大，这个估计就不成立了，所以要选上半圆。
 
 - id: p6
   tier: hard
   statement: |
-    设$f$在$a$附近连续，$C_r$是圆周$|z-a|=r$，逆时针走一圈。证明$\lim_{r\to0^+}\oint_{C_r}\frac{f(z)}{z-a}\,\dd z=2\pi if(a)$。
+    设$f$在$a$附近连续。$C_r$是圆周$|z-a|=r$，逆时针走一圈。证明：
+
+    $$
+    \lim_{r\to0^+}\oint_{C_r}\frac{f(z)}{z-a}\,\dd z=2\pi if(a).
+    $$
   hints:
     - |
-      $2\pi if(a)=\oint_{C_r}\frac{f(a)}{z-a}\,\dd z$。
+      $f$是常数时，这就是讲解里最重要的那个例子。一般的$f$在很小的圆周上，和常数$f(a)$差得很少。
     - |
-      所以要估计$\oint_{C_r}\frac{f(z)-f(a)}{z-a}\,\dd z$。
+      ${2\pi if(a)=\oint_{C_r}\frac{f(a)}{z-a}\,\dd z}$。所以要证$\oint_{C_r}\frac{f(z)-f(a)}{z-a}\,\dd z$趋于$0$。用 ML 不等式。
     - |
-      在$C_r$上$|z-a|=r$。用 ML 不等式，再用$f$在$a$处连续。
+      由${\oint_{C_r}\frac{\dd z}{z-a}=2\pi i}$，${2\pi if(a)=\oint_{C_r}\frac{f(a)}{z-a}\,\dd z}$。两个积分相减，
+
+      $$
+      \oint_{C_r}\frac{f(z)}{z-a}\,\dd z-2\pi if(a)=\oint_{C_r}\frac{f(z)-f(a)}{z-a}\,\dd z.
+      $$
+
+      任给${\varepsilon>0}$。$f$在$a$处连续。所以$r$足够小时，$C_r$上处处${|f(z)-f(a)|<\varepsilon}$。在$C_r$上${|z-a|=r}$，所以右边被积函数的模小于$\frac\varepsilon r$。
+
+      $C_r$的长度是$2\pi r$。由 ML 不等式，右边的模不超过${\frac\varepsilon r\cdot2\pi r=2\pi\varepsilon}$。
+
+      $\varepsilon$可以取得任意小，所以${r\to0^+}$时，左边的差趋于$0$。这就是要证的极限。
+
+      注意$\frac1{z-a}$在小圆周上很大，可圆周也很短，它的模乘周长总是$2\pi$。所以只要$f$的值和$f(a)$差得很少，右边的积分就很小。以后证明[柯西积分公式](lesson:math.complex-analysis.cauchy-integral-formula)时要用这一步。
   reference: |
     由$\oint_{C_r}\frac{\dd z}{z-a}=2\pi i$，
 
@@ -115,26 +182,46 @@
 - id: p7
   tier: thinking
   statement: |
-    设$f=u+iv$。
+    设$f=u+iv$连续。
 
     （1）把$\int_Cf(z)\,\dd z$写成两个实的曲线积分。
 
     （2）这两个曲线积分分别是哪两个向量场的曲线积分？
 
-    （3）在某个区域里，复积分和路径无关，相当于这两个向量场怎样？
+    （3）在某个区域（domain）里，复积分和路径无关，相当于这两个向量场怎样？
   hints:
     - |
-      （1）$f\,\dd z=(u+iv)(\dd x+i\,\dd y)$。
+      （1）把$f$和$\dd z$都写成实部、虚部，再乘开。
+
+      （2）平面上，$\int_C(P\,\dd x+Q\,\dd y)$是向量场$(P,Q)$的曲线积分。
+
+      （3）两个复数相等，要实部、虚部分别相等。
     - |
-      （2）$\int_C(P\,\dd x+Q\,\dd y)$是向量场$(P,Q)$的曲线积分。
+      （1）${f\,\dd z=(u+iv)(\dd x+i\,\dd y)}$，乘开时${i^2=-1}$。
+
+      （2）从第（1）问的两个积分里读出$P$和$Q$。
+
+      （3）复积分只由起点和终点决定，当且仅当它的实部、虚部都只由起点和终点决定。
     - |
-      （3）复积分的实部、虚部都要和路径无关。
+      （1）${(u+iv)(\dd x+i\,\dd y)=(u\,\dd x-v\,\dd y)+i(v\,\dd x+u\,\dd y)}$，所以
+
+      $$
+      \int_Cf\,\dd z=\int_C(u\,\dd x-v\,\dd y)+i\int_C(v\,\dd x+u\,\dd y).
+      $$
+
+      （2）实部是向量场$(u,-v)$的曲线积分，虚部是向量场$(v,u)$的曲线积分。
+
+      （3）复积分和路径无关，就是沿起点、终点相同的任意两条路，积分相等。两个复数相等，当且仅当实部、虚部分别相等。所以它相当于：两个向量场的曲线积分，在这个区域里都和路径无关。这样的场叫作保守场（conservative field，见[保守场与路径无关](lesson:math.vector-calculus.conservative-fields#def-conservative)）。
+
+      只有一个场保守还不够。例如例 1 的$\bar z$，${u=x}$，${v=-y}$。第一个场是$(x,y)$，它是保守场，两条路的实部都是$1$。第二个场是$(-y,x)$，它不是保守场，所以虚部一个是$0$，一个是$1$。
+
+      什么样的$f$使两个场都保守，[柯西积分定理](lesson:math.complex-analysis.cauchy-theorem)一节回答。$f$在一个没有洞的区域里处处复可导时，正是这样。有洞时就不一定：$\frac1z$在去掉原点的平面上处处复可导，可它沿单位圆周的积分是$2\pi i$，不是$0$。
   reference: |
     （1）$\int_Cf\,\dd z=\int_C(u\,\dd x-v\,\dd y)+i\int_C(v\,\dd x+u\,\dd y)$。
 
     （2）分别是向量场$(u,-v)$和$(v,u)$的曲线积分。
 
-    （3）两个向量场的曲线积分在这个区域里都和路径无关，即两个场都是保守场（conservative field，见[保守场与路径无关](lesson:math.vector-calculus.conservative-fields#def-conservative)）。[柯西积分定理](lesson:math.complex-analysis.cauchy-theorem)一节会看到，$f$复可导时正是这样：两个场的「旋度」为零，恰好就是柯西-黎曼方程。
+    （3）两个向量场的曲线积分在这个区域里都和路径无关，即两个场都是保守场（conservative field，见[保守场与路径无关](lesson:math.vector-calculus.conservative-fields#def-conservative)）。答到这里就够。补充：$f$复可导时，两个场的「旋度」为零，恰好就是柯西-黎曼方程。区域没有洞时，旋度为零推出保守。有洞时推不出，例如$\frac1z$在去掉原点的平面上。
 
 - id: p8
   tier: thinking
@@ -146,14 +233,47 @@
     （3）ML 不等式什么时候取等号？
   hints:
     - |
-      （1）界是$\frac1r\cdot2\pi r$。
+      （1）在圆周上，被积函数的模是多少？周长是多少？
+
+      （2）把积分看成很多小复数相加。它们什么时候会互相抵消？
+
+      （3）ML 不等式的证明用了两次「不超过」，逐个看什么时候相等。
     - |
-      （2）看$f(z(t))z'(t)$的辐角沿曲线变不变。
+      （1）界是$\frac1r\cdot2\pi r$。再写出${z=re^{it}}$时的$f(z(t))z'(t)$。
+
+      （2）看$f(z(t))z'(t)$的辐角（argument）沿曲线变不变。再看$|f|$是不是在整条曲线上都接近$M$。
+
+      （3）引理里的等号，要求${\Re\bigl(e^{-i\theta}g(t)\bigr)=|g(t)|}$处处成立。
     - |
-      （3）引理的证明里，等号要求$\Re\bigl(e^{-i\theta}g(t)\bigr)=|g(t)|$处处成立。
+      （1）被积函数的模是$\frac1r$，周长是$2\pi r$。所以界是$2\pi$，正是$|2\pi i|$。取到等号，是因为
+
+      $$
+      f(z(t))z'(t)=\frac1{re^{it}}\cdot ire^{it}=i
+      $$
+
+      是常数。各小段的贡献方向相同，没有抵消。
+
+      （2）对$\frac1{z^2}$，${f(z(t))z'(t)=\frac ire^{-it}}$。走一圈，它的方向也转了一整圈，各段互相抵消，积分是$0$。ML 不等式只量大小，不管方向，所以抵消得厉害时，界就很不准。
+
+      还有一种情形：$|f|$只在一小段上接近$M$，在别处小得多。这时用$M$乘全长，也估得太大。
+
+      （3）设$C$光滑，${M>0}$。证明里有两步：
+
+      $$
+      \Bigl|\int_Cf\,\dd z\Bigr|\le\int_a^b|f(z(t))|\,|z'(t)|\,\dd t\le M\int_a^b|z'(t)|\,\dd t .
+      $$
+
+      取等号，就是两步都取等号。
+
+      - 第二步取等号，就是${\int_a^b\bigl(M-|f(z(t))|\bigr)|z'(t)|\,\dd t=0}$。被积函数连续，又不小于$0$，所以处处是$0$。${|z'(t)|>0}$，所以沿曲线处处${|f(z(t))|=M}$。
+      - 第一步是引理。同样的道理，等号要求${\Re\bigl(e^{-i\theta}g(t)\bigr)=|g(t)|}$处处成立，其中${g(t)=f(z(t))z'(t)}$。一个复数的实部等于它的模，只能是非负实数。所以$g(t)$的辐角处处是同一个$\theta$。
+
+      反过来，这两条都成立时，两步都是等号。所以取等号当且仅当：$|f|$沿曲线处处等于$M$，而且$f(z(t))z'(t)$的方向不变，所有小段的贡献都指向同一边。第（1）问的$\frac1z$正是这样。
+
+      $C$分段光滑时，结论一样，各段的方向也要相同。${M=0}$时，$f$在曲线上处处是$0$，两边当然相等。
   reference: |
     （1）界是$2\pi$，正是$|2\pi i|$。因为$f(z(t))z'(t)=\frac1{re^{it}}\cdot ire^{it}=i$是常数，各小段的贡献方向相同，没有抵消。
 
-    （2）对$\frac1{z^2}$，$f(z(t))z'(t)=\frac ire^{-it}$，方向转了一整圈，各段互相抵消，积分为$0$；ML 不等式只量大小，不管方向，所以抵消越厉害，界越不准。
+    （2）对$\frac1{z^2}$，$f(z(t))z'(t)=\frac ire^{-it}$，方向转了一整圈，各段互相抵消，积分为$0$。ML 不等式只量大小，不管方向，所以抵消得厉害时，界很不准。$|f|$只在一小段上接近$M$时也不准，答出其中一种即可。
 
-    （3）要两件事同时成立：沿曲线$|f(z(t))|$处处等于$M$，而且$f(z(t))z'(t)$的辐角不变，所有小段的贡献都指向同一个方向。
+    （3）要两件事同时成立：沿曲线$|f(z(t))|$处处等于$M$，而且$f(z(t))z'(t)$的辐角不变，所有小段的贡献都指向同一个方向。$M=0$时两边都是$0$，也取等号，不要求答出。

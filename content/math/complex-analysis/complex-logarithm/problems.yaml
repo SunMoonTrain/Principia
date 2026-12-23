@@ -1,19 +1,24 @@
 - id: p1
   tier: easy
   statement: |
-    求$\Log(-2i)$，答案依次写实部、虚部。
+    求$\Log(-2i)$，答案依次写实部、虚部。（可以填式子，填小数时保留三位）
   answer:
     type: tuple
     value: [log(2), -pi/2]
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      先求模：$|-2i|=2$。
+      对数主值的实部、虚部各由什么决定？先求$-2i$的模。
     - |
-      $-2i$在负虚轴上，辐角主值是$-\frac\pi2$。
+      $\Log z=\ln|z|+i\Arg z$。$-2i$在负虚轴上，辐角主值是多少？
     - |
-      $\Log z=\ln|z|+i\Arg z$。
+      ${|-2i|=2}$，辐角主值是$-\frac\pi2$，所以${\Log(-2i)=\ln2-\frac{\pi i}2}$。
+
+      实部是${\ln2\approx0.693}$，虚部是${-\frac\pi2\approx-1.571}$。
   solution: |
-    $|-2i|=2$，$\Arg(-2i)=-\frac\pi2$，所以$\Log(-2i)=\ln2-\frac{\pi i}2$。实部$\ln2$，虚部$-\frac\pi2$。
+    ${|-2i|=2}$。$-2i$在负虚轴上，辐角主值要在$(-\pi,\pi]$里取，是$-\frac\pi2$。所以${\Log(-2i)=\ln2-\frac{\pi i}2}$。
+
+    实部是${\ln2\approx0.693}$，虚部是${-\frac\pi2\approx-1.571}$。
 
 - id: p2
   tier: easy
@@ -24,11 +29,11 @@
     multiple: true
     options:
       - |
-        $\Log(-1)=-\pi i$
+        ${\Log(-1)=-\pi i}$
       - |
-        对一切$z\ne0$，$e^{\Log z}=z$
+        对一切${z\ne0}$，${e^{\Log z}=z}$
       - |
-        $\Log e^{3\pi i}=3\pi i$
+        ${\Log e^{3\pi i}=3\pi i}$
       - |
         $\log1$的全部值是$2k\pi i$（$k$是整数）
     value: [2, 4]
@@ -36,57 +41,109 @@
     - |
       辐角主值在$(-\pi,\pi]$里。
     - |
-      $e^{\Log z}=z$由复对数的定义；$\Log e^w=w$要$w$落在带形$-\pi<\Im w\le\pi$里。
+      B 看复对数的定义。C 里的$3\pi i$，虚部在不在$(-\pi,\pi]$里？D 要解${e^w=1}$。
     - |
-      $e^w=1$当且仅当$w$是$2\pi i$的整数倍。
+      A 不对：${\Log(-1)=\pi i}$。B 对：$\Log z$是$z$的一个对数。
+
+      C 不对：${e^{3\pi i}=-1}$，它的对数主值是$\pi i$。D 对：${e^w=1}$当且仅当$w$是$2\pi i$的整数倍。选 B、D。
   solution: |
-    A：$\Arg(-1)=\pi$，$\Log(-1)=\pi i$，不对；B：$\Log z$是$z$的一个复对数，所以$e^{\Log z}=z$，对；C：$e^{3\pi i}=-1$，$\Log(-1)=\pi i\ne3\pi i$，不对；D：$e^w=1$当且仅当$w=2k\pi i$，对。选 B、D。
+    A 不对。${\Arg(-1)=\pi}$，所以${\Log(-1)=\pi i}$。
+
+    B 对。$\Log z$是$z$的一个复对数，照定义就有${e^{\Log z}=z}$。
+
+    C 不对。${e^{3\pi i}=-1}$，而${\Log(-1)=\pi i}$，不是$3\pi i$。
+
+    D 对。${e^w=1}$当且仅当${w=2k\pi i}$。
+
+    选 B、D。
 
 - id: p3
   tier: medium
   statement: |
-    求$i^i$的主值。
+    求$i^i$的主值。（可以填式子，填小数时保留三位）
   answer:
     type: number
     value: exp(-pi/2)
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      主值是$e^{i\Log i}$。
+      照定义，$z^a$的主值是$e^{a\Log z}$。这里$z$、$a$各是什么？
     - |
-      $\Log i=\frac{\pi i}2$。
+      主值是$e^{i\Log i}$。先求$\Log i$。
     - |
-      $i\cdot\frac{\pi i}2=-\frac\pi2$。
+      ${\Log i=\frac{\pi i}2}$，${i\cdot\frac{\pi i}2=-\frac\pi2}$。所以主值是${e^{-\pi/2}\approx0.208}$。
   solution: |
-    $\Log i=\ln1+i\cdot\frac\pi2=\frac{\pi i}2$，所以主值$i^i=e^{i\Log i}=e^{-\pi/2}\approx0.2079$，是正实数。
+    ${\Log i=\ln1+i\cdot\frac\pi2=\frac{\pi i}2}$，所以
+
+    $$
+    e^{i\Log i}=e^{i\cdot\pi i/2}=e^{-\pi/2}\approx0.208.
+    $$
+
+    底数和指数都是虚数，主值却是一个正实数。
 
 - id: p4
   tier: medium
   statement: |
-    求$2^i$的主值，答案依次写实部、虚部。
+    求$2^i$的主值，答案依次写实部、虚部。（可以填式子，填小数时保留三位）
   answer:
     type: tuple
     value: [cos(log(2)), sin(log(2))]
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      主值是$e^{i\Log2}$。
+      照定义，主值是$e^{i\Log2}$。
     - |
-      $\Log2=\ln2$，是实数。
+      ${\Log2=\ln2}$，是实数。再用欧拉公式（Euler's formula）${e^{i\theta}=\cos\theta+i\sin\theta}$。
     - |
-      用欧拉公式$e^{i\theta}=\cos\theta+i\sin\theta$。
+      主值是${e^{i\ln2}=\cos(\ln2)+i\sin(\ln2)}$。
+
+      实部是${\cos(\ln2)\approx0.769}$，虚部是${\sin(\ln2)\approx0.639}$。
   solution: |
-    $2^i=e^{i\Log2}=e^{i\ln2}$，由欧拉公式，它等于$\cos(\ln2)+i\sin(\ln2)\approx0.769+0.639i$。实部$\cos(\ln2)$，虚部$\sin(\ln2)$。
+    $2$是正实数，${\Log2=\ln2}$。由欧拉公式，
+
+    $$
+    2^i=e^{i\ln2}=\cos(\ln2)+i\sin(\ln2).
+    $$
+
+    实部是${\cos(\ln2)\approx0.769}$，虚部是${\sin(\ln2)\approx0.639}$。这个数的模是$1$，在单位圆上。
 
 - id: p5
   tier: hard
   statement: |
-    求所有满足$\cos z=i$的复数$z$。
+    求所有满足${\cos z=i}$的复数$z$。
   hints:
     - |
-      记$t=e^{iz}$，则$\cos z=\frac{t+t^{-1}}2$。
+      照定义把$\cos z$写成$e^{iz}$的式子，先求$e^{iz}$。
     - |
-      $t^2-2it+1=0$，$t=i(1\pm\sqrt2)$。
+      记${t=e^{iz}}$，得${t^2-2it+1=0}$，${t=i(1\pm\sqrt2)}$。再由${e^{iz}=t}$，${iz=\log t}$，对数要取全部的值。
     - |
-      $e^{iz}=t$即$iz=\log t$，也就是$z=-i\log t$。
+      记${t=e^{iz}}$，则${\cos z=\frac{t+t^{-1}}2}$。方程化成${t+\frac1t=2i}$，即${t^2-2it+1=0}$。
+
+      判别式是${(-2i)^2-4=-8}$，它的一个平方根是$2\sqrt2i$。所以${t=\frac{2i\pm2\sqrt2i}2=i(1\pm\sqrt2)}$，两个根都不是$0$。
+
+      ${e^{iz}=t}$说明$iz$是$t$的一个对数。所以${z=-i\log t}$。记${a=\ln(1+\sqrt2)}$。
+
+      第一个根${t=(1+\sqrt2)i}$，模是$1+\sqrt2$，辐角是$\frac\pi2+2k\pi$。所以
+
+      $$
+      z=-i\Bigl(a+i\Bigl(\frac\pi2+2k\pi\Bigr)\Bigr)=\frac\pi2+2k\pi-ia.
+      $$
+
+      第二个根${t=(1-\sqrt2)i=-(\sqrt2-1)i}$，模是$\sqrt2-1$，辐角是$-\frac\pi2+2k\pi$。因为${(\sqrt2-1)(\sqrt2+1)=1}$，所以${\ln(\sqrt2-1)=-a}$，
+
+      $$
+      z=-i\Bigl(-a+i\Bigl(-\frac\pi2+2k\pi\Bigr)\Bigr)=-\frac\pi2+2k\pi+ia.
+      $$
+
+      合起来，全部的解是
+
+      $$
+      z=\pm\Bigl(\frac\pi2-i\ln(1+\sqrt2)\Bigr)+2k\pi,
+      $$
+
+      $k$取一切整数。
+
+      验算${z=\frac\pi2-ia}$。由加法公式，${\cos(x+iy)=\cos x\cosh y-i\sin x\sinh y}$，所以${\cos z=-i\sinh(-a)=i\sinh a}$。而${\sinh a=\frac{(1+\sqrt2)-(\sqrt2-1)}2=1}$，所以${\cos z=i}$。余弦是偶函数，又以$2\pi$为周期，别的解也就都对。
   reference: |
     记$t=e^{iz}$，方程化成$t+\frac1t=2i$，即$t^2-2it+1=0$。判别式是$-4-4=-8$，所以$t=\frac{2i\pm2\sqrt2i}2$，即$t=i(1\pm\sqrt2)$。
 
@@ -101,20 +158,40 @@
 - id: p6
   tier: hard
   statement: |
-    主值$z^{1/2}=e^{\frac12\Log z}$。
+    主值${z^{1/2}=e^{\frac12\Log z}}$。
 
     （1）证明它在去掉原点和负实轴的平面$D$上全纯，平方等于$z$，导数是$\frac1{2z^{1/2}}$。
 
-    （2）设$a>0$。$\varepsilon\to0^+$时，$(-a+i\varepsilon)^{1/2}$和$(-a-i\varepsilon)^{1/2}$（都取主值）分别趋于什么？
+    （2）设${a>0}$。${\varepsilon\to0^+}$时，$(-a+i\varepsilon)^{1/2}$和$(-a-i\varepsilon)^{1/2}$（都取主值）分别趋于什么？
 
-    （3）证明：去掉原点的整个平面上，没有连续函数$s$满足$s(z)^2=z$。
+    （3）证明：去掉原点的整个平面上，没有连续函数$s$满足${s(z)^2=z}$。
   hints:
     - |
-      （1）$\Log$在$D$上全纯，$e^w$处处全纯，用复合函数的求导法则；$\bigl(e^{\frac12\Log z}\bigr)^2=e^{\Log z}$。
+      （1）它由哪两个全纯函数复合而成？
+
+      （2）看辐角主值趋于什么。
+
+      （3）仿照「去掉原点的平面上没有$\log z$的分支」的证法。
     - |
+      （1）用复合函数的求导法则，$\frac12\Log z$的导数是$\frac1{2z}$。
+
       （2）$\Arg(-a\pm i\varepsilon)$分别趋于$\pm\pi$。
+
+      （3）看${h(t)=s(e^{it})e^{-it/2}}$，${0\le t\le2\pi}$。它的平方是多少？
     - |
-      （3）仿照「去掉原点的平面上没有$\log z$的分支」的证法，看$h(t)=s(e^{it})e^{-it/2}$。
+      （1）$\Log$在$D$上全纯，指数函数处处全纯，所以复合以后在$D$上全纯。导数是
+
+      $$
+      e^{\frac12\Log z}\cdot\frac1{2z}=\frac{z^{1/2}}{2z}.
+      $$
+
+      又由指数法则，${\bigl(e^{\frac12\Log z}\bigr)^2=e^{\Log z}=z}$，平方等于$z$。把分母里的$z$写成$\bigl(z^{1/2}\bigr)^2$，约掉一个因子，导数就是$\frac1{2z^{1/2}}$。
+
+      （2）模趋于$a$。$-a+i\varepsilon$在负实轴上方，辐角主值趋于$\pi$，所以主值趋于${\sqrt a\,e^{i\pi/2}=i\sqrt a}$。$-a-i\varepsilon$在下方，辐角主值趋于$-\pi$，所以主值趋于${\sqrt a\,e^{-i\pi/2}=-i\sqrt a}$。从负实轴两侧趋近，极限差一个负号。
+
+      （3）用反证法。设有这样的$s$，令${h(t)=s(e^{it})e^{-it/2}}$，${0\le t\le2\pi}$。则${h(t)^2=e^{it}e^{-it}=1}$，所以$h$只取$\pm1$两个值。它又连续，由介值定理，它是常数。
+
+      可${h(0)=s(1)}$，而${h(2\pi)=s(1)e^{-i\pi}=-s(1)}$。两者相等就要${s(1)=0}$，这和${s(1)^2=1}$矛盾。所以没有这样的$s$。
   reference: |
     （1）$\Log$在$D$上全纯，$e^w$处处全纯，复合以后仍全纯，导数是$e^{\frac12\Log z}\cdot\frac1{2z}=\frac{z^{1/2}}{2z}$，即$\frac1{2z^{1/2}}$。又$\bigl(e^{\frac12\Log z}\bigr)^2=e^{\Log z}=z$。
 
@@ -125,20 +202,42 @@
 - id: p7
   tier: thinking
   statement: |
-    沿单位圆$z(t)=e^{it}$（$0\le t\le2\pi$）从$1$出发走一圈，让$\log z$的值随$t$连续地变，从$\log1=0$开始。
+    沿单位圆${z(t)=e^{it}}$（${0\le t\le2\pi}$）从$1$出发走一圈。让$\log z$的值随$t$连续地变，从${\log1=0}$开始。
 
     （1）走到$t$时，这个值是多少？回到$1$时变成了多少？
 
-    （2）这和$\oint_{|z|=1}\frac{\dd z}z=2\pi i$（见[复积分](lesson:math.complex-analysis.contour-integrals#thm-power-integral)）有什么关系？
+    （2）这和${\oint_{|z|=1}\frac{\dd z}z=2\pi i}$（见[复积分](lesson:math.complex-analysis.contour-integrals#thm-power-integral)）有什么关系？
 
     （3）为什么说「去掉原点的平面上没有$\log z$的分支」和这件事是一回事？
   hints:
     - |
-      （1）$e^{it}$的模是$1$，连续地取的辐角是$t$。
+      （1）$e^{it}$的模是$1$，连续地取的辐角是多少？
+
+      （2）对数的值随$t$变，它的导数和积分里的被积式比一比。
+
+      （3）要是有分支，沿圆走一圈，值会怎样？
     - |
-      （2）$\frac{\dd}{\dd t}(it)=i$，而$\frac{z'(t)}{z(t)}$也是$i$。
+      （1）连续地取的辐角是$t$，从$0$开始。
+
+      （2）${\frac{\dd}{\dd t}(it)=i}$，而$\frac{z'(t)}{z(t)}$也是$i$。
+
+      （3）分支在每一点只取一个值，走回原处，值不变。
     - |
-      （3）分支在每一点只取一个值，沿圆走一圈回到原处，值不变。
+      （1）${|e^{it}|=1}$，${\ln1=0}$，所以值的实部一直是$0$。虚部是$e^{it}$的辐角，从$0$开始连续地变，只能是$t$。所以走到$t$时，值是$it$。回到$1$时，值变成$2\pi i$，不是出发时的$0$。
+
+      （2）沿这条曲线，${\frac{z'(t)}{z(t)}=\frac{ie^{it}}{e^{it}}=i}$，正是$it$对$t$的导数。所以
+
+      $$
+      \oint_{|z|=1}\frac{\dd z}z=\int_0^{2\pi}\frac{z'(t)}{z(t)}\,\dd t=2\pi i,
+      $$
+
+      它等于走完一圈，对数的值增加了多少。
+
+      （3）先看沿单位圆连续地取对数，有几种取法。任意两种取法的差，除以$2\pi i$以后连续，又只取整数，所以是常数。于是不管从$\log1$的哪个值开始，走一圈都增加$2\pi i$。
+
+      要是去掉原点的平面上有分支$F$，$F(e^{it})$就是一种连续的取法。可它走回$1$时，值还是$F(1)$，增加了$0$。这和增加$2\pi i$矛盾，所以没有分支。
+
+      反过来看也一样。走一圈的增量不是$0$，说的正是：对数的值沿圆连续地变，就没法在每一点只取一个值。这个增量，就是积分$\oint\frac{\dd z}z$算出来的$2\pi i$。
   reference: |
     （1）$|e^{it}|=1$，$\ln1=0$，辐角连续地取$t$，所以值是$it$；回到$1$时变成$2\pi i$，而不是出发时的$0$。
 
@@ -149,17 +248,31 @@
 - id: p8
   tier: thinking
   statement: |
-    （1）设$F$、$G$都是$\log z$在同一个区域$U$上的分支。证明$F-G$在$U$上是常数，而且是$2\pi i$的整数倍。
+    （1）设$F$、$G$是$\log z$在同一个区域上的分支。证明$F-G$在这个区域上是常数，而且是$2\pi i$的整数倍。
 
-    （2）在有分支的区域上，$\log z$有多少个分支？满足$s(z)^2=z$的连续函数$s$有多少个？
+    （2）在有分支的区域上，$\log z$有多少个分支？满足${s(z)^2=z}$的连续函数$s$有多少个？
   hints:
     - |
-      （1）$e^{F-G}=1$，所以$\frac{F-G}{2\pi i}$只取整数值。
+      （1）同一点的两个对数差多少？差能不能从一个值跳到另一个值？
+
+      （2）先用（1）。再把$s(z)$和$e^{F(z)/2}$比一比。
     - |
-      （1）区域里任意两点能用落在里面的折线连起来，在折线上用介值定理。
-    - |
+      （1）${e^{F-G}=1}$，所以$\frac{F-G}{2\pi i}$只取整数值。区域里任意两点能用落在里面的折线连起来，在折线上用介值定理。
+
       （2）看$s(z)e^{-F(z)/2}$的平方。
+    - |
+      （1）记这个区域为$U$。${e^{F(z)}=e^{G(z)}=z}$，所以${e^{F(z)-G(z)}=1}$。于是${F(z)-G(z)=2\pi in(z)}$，其中$n(z)$是整数。两个分支都连续，所以$n(z)$在$U$上连续。
+
+      任取$U$里两点，用落在里面的折线$\gamma(t)$（${0\le t\le1}$）连起来。$n(\gamma(t))$随$t$连续地变，又只取整数。由介值定理，它是常数，所以两点处的$n$相等。于是$n(z)$处处是同一个整数，$F-G$是$2\pi i$的整数倍。
+
+      （2）设$F$是一个分支。对每个整数$k$，$F+2k\pi i$也是分支。由（1），任何分支都是这样的。所以分支有无穷多个，恰好是${F+2k\pi i}$。
+
+      再看平方等于$z$的连续函数。$e^{F/2}$是一个，因为${\bigl(e^{F(z)/2}\bigr)^2=e^{F(z)}=z}$。$-e^{F/2}$也是一个。它们处处不为$0$，所以是两个不同的函数。
+
+      设$s$是任意一个，令${g(z)=s(z)e^{-F(z)/2}}$。则${g(z)^2=ze^{-F(z)}=1}$，所以$g$只取$\pm1$。它连续，照（1）沿折线用介值定理，它是常数。所以${s=e^{F/2}}$或者${s=-e^{F/2}}$，恰有两个。
+
+      对数的分支有无穷多个，平方根的只有两个。这是因为分支加上$2k\pi i$时，$e^{F/2}$只多了一个因子$(-1)^k$。
   reference: |
-    （1）$e^{F(z)}=e^{G(z)}=z$，所以$e^{F(z)-G(z)}=1$，$F(z)-G(z)=2\pi in(z)$，$n(z)$是整数。$n$在$U$上连续。任取$U$里两点$p$、$q$，用落在$U$里的折线$\gamma(t)$（$0\le t\le1$）连起来，$n(\gamma(t))$连续、只取整数，由介值定理是常数，所以$n(p)=n(q)$。
+    （1）记这个区域为$U$。$e^{F(z)}=e^{G(z)}=z$，所以$e^{F(z)-G(z)}=1$，$F(z)-G(z)=2\pi in(z)$，$n(z)$是整数。$n$在$U$上连续。任取$U$里两点$p$、$q$，用落在$U$里的折线$\gamma(t)$（$0\le t\le1$）连起来，$n(\gamma(t))$连续、只取整数，由介值定理是常数，所以$n(p)=n(q)$。
 
     （2）设$F$是一个分支。$F+2k\pi i$都是分支，由（1），分支恰好是这些，有无穷多个。满足$s^2=z$的连续$s$：$\bigl(s(z)e^{-F(z)/2}\bigr)^2=ze^{-F(z)}=1$，所以$s(z)e^{-F(z)/2}$只取$\pm1$，同（1）的道理是常数，$s=\pm e^{F/2}$，恰有两个。
