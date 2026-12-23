@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 400" width="660" height="400" font-size="14" fill="currentColor">
+  <!-- 高度：总数 N 对应 100。架子高 = 100·(T/Tc)^1.5，底边 y = 236。最低的状态底边 y = 360。 -->
+  <!-- T/Tc = 1.5：容量 183.7，装 100，基态 0。T/Tc = 1：100，100，0。T/Tc = 0.4：25.3，25.3，74.7。 -->
+
+  <!-- 列标题 -->
+  <text x="190" y="24" text-anchor="middle"><tspan font-style="italic">T</tspan> = 1.5<tspan font-style="italic" dx="2">T</tspan><tspan font-size="10" dy="3">c</tspan></text>
+  <text x="370" y="24" text-anchor="middle"><tspan font-style="italic">T</tspan> = <tspan font-style="italic">T</tspan><tspan font-size="10" dy="3">c</tspan></text>
+  <text x="550" y="24" text-anchor="middle"><tspan font-style="italic">T</tspan> = 0.4<tspan font-style="italic" dx="2">T</tspan><tspan font-size="10" dy="3">c</tspan></text>
+
+  <!-- 行标题 -->
+  <text x="20" y="190">激发态</text>
+  <text x="20" y="212" font-size="12">（架子）</text>
+  <text x="20" y="330">最低的</text>
+  <text x="20" y="352">状态</text>
+
+  <!-- 装着的原子 -->
+  <rect x="130" y="136" width="120" height="100" style="fill: var(--accent, #2563eb)" fill-opacity="0.35" />
+  <rect x="310" y="136" width="120" height="100" style="fill: var(--accent, #2563eb)" fill-opacity="0.35" />
+  <rect x="490" y="210.7" width="120" height="25.3" style="fill: var(--accent, #2563eb)" fill-opacity="0.35" />
+  <rect x="490" y="285.3" width="120" height="74.7" style="fill: var(--accent, #2563eb)" fill-opacity="0.35" />
+
+  <!-- 架子的外框，高是容量 -->
+  <rect x="130" y="52.3" width="120" height="183.7" fill="none" style="stroke: currentColor" stroke-width="1.6" />
+  <rect x="310" y="136" width="120" height="100" fill="none" style="stroke: currentColor" stroke-width="1.6" />
+  <rect x="490" y="210.7" width="120" height="25.3" fill="none" style="stroke: currentColor" stroke-width="1.6" />
+
+  <!-- 最低的状态，上面敞口 -->
+  <path d="M 130 268 L 130 360 L 250 360 L 250 268" fill="none" style="stroke: currentColor" stroke-width="1.6" />
+  <path d="M 310 268 L 310 360 L 430 360 L 430 268" fill="none" style="stroke: currentColor" stroke-width="1.6" />
+  <path d="M 490 268 L 490 360 L 610 360 L 610 268" fill="none" style="stroke: currentColor" stroke-width="1.6" />
+
+  <!-- 说明 -->
+  <text x="190" y="99" text-anchor="middle">还有空位</text>
+  <text x="370" y="122" text-anchor="middle">正好装满</text>
+  <text x="550" y="197" text-anchor="middle">只剩这么高</text>
+  <text x="550" y="320" text-anchor="middle">装不下的</text>
+  <text x="550" y="342" text-anchor="middle">落到这里</text>
+
+  <text x="370" y="388" text-anchor="middle">越往右越冷，原子总数不变</text>
+</svg>

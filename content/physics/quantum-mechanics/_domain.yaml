@@ -683,7 +683,7 @@ glossary:
     en: |
       effective mass
     brief: |
-      晶体里能量不太高的电子，常常像换了一个质量的自由粒子那样运动；换上的这个质量就是有效质量，一般随材料而变。
+      晶体里的电子，或者缺了电子的空位，常像换了一个质量的自由粒子那样运动；换上的质量就是有效质量，一般随材料而变。
     definedIn: physics.quantum-mechanics.finite-well
     anchor: def-effective-mass
   - id: physics.quantum-mechanics.reflection-coefficient
@@ -1829,3 +1829,21 @@ glossary:
       磁场的作用远大于自旋-轨道耦合、又远小于$n$不同的能级之差时，好量子数由$j$、$m_j$换成$m_l$、$m_s$，能级和谱线的样子也跟着换掉。
     definedIn: physics.quantum-mechanics.zeeman-effect
     anchor: def-paschen-back
+  - id: physics.quantum-mechanics.hole
+    zh: |
+      空穴
+    en: |
+      hole
+    brief: |
+      能带只缺一个电子就满时，把那个空位当作一个粒子来记账：它带电$+e$，速度是空着的那个状态的。它不是真的粒子。
+    definedIn: physics.quantum-mechanics.bloch-electrons
+    anchor: def-hole
+  - id: physics.quantum-mechanics.bloch-oscillation
+    zh: |
+      布洛赫振荡
+    en: |
+      Bloch oscillation
+    brief: |
+      周期势里的粒子，标号集中在一处，受匀强、不为 0 的力$F$，不碰撞、不换能带时，平均位置来回运动，周期是$\frac h{|F|a}$，$a$是一格的长。
+    definedIn: physics.quantum-mechanics.bloch-electrons
+    anchor: def-bloch-oscillation

@@ -1,0 +1,476 @@
+- id: p1
+  tier: easy
+  statement: |
+    银和铜在元素周期表里排在同一列，每个原子都大约交出一个能跑的电子。银原子大一些，每立方米只有$5.86\times10^{28}$个，铜有$8.50\times10^{28}$个。
+
+    照自由电子模型，银的费米能是铜的几倍？保留三位有效数字。
+  answer:
+    type: number
+    value: (5.86/8.50)^(2/3)
+  tolerance: { abs: 0.0005 }
+  hints:
+    - |
+      两种金属里跑的都是电子，质量相同。费米能的式子里，不同的只剩下哪一个量？
+    - |
+      费米能和数密度的$\frac23$次方成正比，常数全约掉。
+    - |
+      ${\bigl(\frac{5.86}{8.50}\bigr)^{2/3}=0.6894^{2/3}\approx0.780}$。填 0.780。
+  solution: |
+    电子的质量相同，${\varepsilon_{\mathrm F}\propto\bigl(\frac NV\bigr)^{2/3}}$，所以
+
+    $$
+    \Bigl(\frac{5.86}{8.50}\Bigr)^{2/3}\approx0.780 .
+    $$
+
+    银里的电子稀了三成，费米能低了两成多。波数和密度的三次方根成正比，能量和波数的平方成正比，合起来是$\frac23$次方，所以密度的差别到费米能上打了折扣。
+
+- id: p2
+  tier: easy
+  statement: |
+    下面每盒气体里，都是自旋$\frac12$的全同费米子，处在平衡态。彼此的作用不计，没有外力，速率远小于光速，盒子很大。除了选项 E，两种自旋各占一半。铜里的电子也照自由电子模型看。
+
+    哪些说法正确？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        两盒气体是同一种粒子，数密度相同，大盒的体积是小盒的 2 倍。温度都趋于 0 时，两盒的费米能相同，大盒的总能量是小盒的 2 倍
+      - |
+        体积不变，把铜从$300\,\mathrm K$加热到$600\,\mathrm K$，电子的平均动能约变为原来的 2 倍
+      - |
+        两盒气体的粒子质量相同，数密度相同，一种带电，一种不带电。温度都趋于 0 时，带电的那一盒压强大得多，因为电荷互相推
+      - |
+        两盒电子气体的粒子数相同，温度相同，都比各自的费米温度冷得多。体积都不变，密的那一盒，热容反而小
+      - |
+        一盒气体，体积和粒子数不变，自旋由两个方向各占一半，改成全朝一个方向，不再翻转。温度趋于 0 时，费米能和原来一样，因为数密度没有变
+    value: [1, 4]
+  hints:
+    - |
+      每一项都先问：它说的量由哪几样决定？除了密度、质量、温度，还有没有别的？
+    - |
+      A：费米能看数密度，总能量还看粒子数。B：绝对零度时的平均动能和$300\,\mathrm K$的$\kB T$比，哪个大？
+
+      C：题干说作用不计，式子里有没有电荷？D：热容里的$T_{\mathrm F}$随密度怎样变？E：自旋全朝一边以后，波数空间里的一个点还放得下几个粒子？
+    - |
+      A 对：数密度相同，费米能就相同，粒子数是 2 倍，总能量也是 2 倍。
+
+      B 错：平均动能约是$\frac35\varepsilon_{\mathrm F}$，几个电子伏特。升 300 开，每个电子平均只多出万分之几电子伏特。
+
+      C 错：作用不计时，压强的式子里没有电荷，两盒一样大。
+
+      D 对：密的那一盒$T_{\mathrm F}$高，$N\kB\frac T{T_{\mathrm F}}$就小。
+
+      E 错：波数空间里的一个点原来放两个粒子，现在只放得下一个。同样多的粒子要填到更大的波数，费米能变为原来的$2^{2/3}$倍，约 1.59 倍。所以选 A、D。
+  solution: |
+    选 A、D。
+
+    A 对：两盒的质量、数密度都相同，自旋又都各占一半，费米能就相同。总能量是$\frac35N\varepsilon_{\mathrm F}$，粒子数是 2 倍，总能量也是 2 倍。
+
+    B 错：铜的电子平均动能约$4.2\,\mathrm{eV}$，几乎全是绝对零度时就有的。体积不变，由$300\,\mathrm K$升到$600\,\mathrm K$，每个电子平均只多出约$7\times10^{-4}\,\mathrm{eV}$，约是万分之二。平均动能和温度成正比，是经典气体的事。
+
+    C 错：题干说作用不计，压强是$\frac25\frac NV\varepsilon_{\mathrm F}$，里面没有电荷。两盒的质量、数密度相同，压强也相同。
+
+    D 对：定容热容约是$\frac{\pi^2}2N\kB\frac T{T_{\mathrm F}}$。密的那一盒$T_{\mathrm F}$高，水面附近能挪动的电子占的比例小，热容就小。
+
+    E 错：波数空间里的一个点原来配两种自旋，放两个粒子。自旋全朝一边，又翻不了，就只放得下一个。
+
+    填到波数$K$，放得下的由$\frac{VK^3}{3\pi^2}$个减为$\frac{VK^3}{6\pi^2}$个。粒子数没有变，所以$k_{\mathrm F}^3$变为 2 倍，费米能变为${2^{2/3}\approx1.59}$倍。可见光看数密度不够，还要看自旋怎样配。
+
+- id: p3
+  tier: medium
+  statement: |
+    氦-3 在约$3.2\,\mathrm K$液化。这种液体很轻，刚过绝对零度时密度也只有$81.9\,\mathrm{kg/m^3}$。
+
+    氦-3 原子是自旋$\frac12$的费米子，质量取$3.016\,\mathrm u$，${1\,\mathrm u=1.661\times10^{-27}\,\mathrm{kg}}$。把液体里的原子当作彼此没有作用的费米气体，它的费米温度是多少开？取${\hbar=1.055\times10^{-34}\,\mathrm{J\cdot s}}$，${\kB=1.381\times10^{-23}\,\mathrm{J/K}}$，保留三位有效数字。
+  answer:
+    type: number
+    value: (1.055*10^(-34))^2/(2*3.016*1.661*10^(-27)*1.381*10^(-23))*(3*pi^2*81.9/(3.016*1.661*10^(-27)))^(2/3)
+    unit: |
+      $\mathrm K$
+  tolerance: { rel: 5.0e-3 }
+  hints:
+    - |
+      先由质量密度求每立方米有多少个原子。费米能的式子里，质量用谁的？
+    - |
+      ${\frac NV=\frac{81.9}{3.016\times1.661\times10^{-27}}\,\mathrm{m^{-3}}}$。${T_{\mathrm F}=\frac{\hbar^2}{2m\kB}\Bigl(3\pi^2\frac NV\Bigr)^{2/3}}$，$m$是氦-3 原子的质量。
+    - |
+      ${m\approx5.010\times10^{-27}\,\mathrm{kg}}$，${\frac NV\approx1.635\times10^{28}\,\mathrm{m^{-3}}}$，${k_{\mathrm F}\approx7.85\times10^9\,\mathrm{m^{-1}}}$。
+
+      ${\varepsilon_{\mathrm F}=\frac{\hbar^2k_{\mathrm F}^2}{2m}\approx6.85\times10^{-23}\,\mathrm J}$，除以$\kB$，约是$4.96\,\mathrm K$。填 4.96。
+  solution: |
+    一个原子的质量约是$5.010\times10^{-27}\,\mathrm{kg}$，每立方米约有$1.635\times10^{28}$个原子。它和金属里电子的密度相差不多，质量却是电子的五千多倍。
+
+    $$
+    k_{\mathrm F}=\bigl(3\pi^2\times1.635\times10^{28}\bigr)^{1/3}\,\mathrm{m^{-1}}\approx7.85\times10^9\,\mathrm{m^{-1}} ,
+    $$
+
+    $$
+    T_{\mathrm F}=\frac{\hbar^2k_{\mathrm F}^2}{2m\kB}\approx4.96\,\mathrm K .
+    $$
+
+    刚液化时，温度和$T_{\mathrm F}$差不多，还算不上简并。要冷到零点几开以下，它才像简并的费米气体。
+
+    真实的液氦-3，原子挨得很紧，作用不能不计。很冷时，它的热容果然和$T$成正比，大小却是这个模型给的约 2.8 倍，好像每个原子重了 2.8 倍。照实测的热容倒推，合用的费米温度只有不到$2\,\mathrm K$。
+
+- id: p4
+  tier: medium
+  statement: |
+    二十世纪八十年代起，人们用极短的激光脉冲照金属薄膜。脉冲不到一皮秒，能量先交给电子。电子之间很快分匀，离子还没来得及收热。
+
+    一片金膜原来是$300\,\mathrm K$，脉冲使每立方米的电子多得$3.0\times10^7\,\mathrm J$。照自由电子模型，每立方米有$5.90\times10^{28}$个电子，费米能是$5.53\,\mathrm{eV}$。体积不变，能量还没有传给离子。
+
+    电子的温度升到多少开？热容照本节的定理算，取${\kB=1.381\times10^{-23}\,\mathrm{J/K}}$，${1\,\mathrm{eV}=1.602\times10^{-19}\,\mathrm J}$，保留三位有效数字。
+  answer:
+    type: number
+    value: sqrt(300^2+2*3.0*10^7*2*5.53*1.602*10^(-19)/(pi^2*5.90*10^28*(1.381*10^(-23))^2))
+    unit: |
+      $\mathrm K$
+  tolerance: { rel: 5.0e-3 }
+  hints:
+    - |
+      升温的时候，电子的热容一直不变吗？不变的话可以直接除，变的话该怎么办？
+    - |
+      每立方米的热容是$\gamma T$，${\gamma=\frac{\pi^2}2\cdot\frac NV\cdot\frac{\kB^2}{\varepsilon_{\mathrm F}}}$。从$T_1$升到$T_2$，要收${\int_{T_1}^{T_2}\gamma T\,\dd T=\frac\gamma2(T_2^2-T_1^2)}$。
+    - |
+      ${\gamma\approx62.7\,\mathrm{J/(m^3\cdot K^2)}}$。由${\frac\gamma2(T_2^2-T_1^2)=3.0\times10^7\,\mathrm{J/m^3}}$，
+
+      $$
+      T_2^2\approx300^2+\frac{2\times3.0\times10^7}{62.7}\approx9.0\times10^4+9.57\times10^5=1.047\times10^6 ,
+      $$
+
+      ${T_2\approx1.02\times10^3\,\mathrm K}$。填 1020。
+  solution: |
+    电子的热容和$T$成正比，每立方米是$\gamma T$，
+
+    $$
+    \gamma=\frac{\pi^2}2\cdot\frac NV\cdot\frac{\kB^2}{\varepsilon_{\mathrm F}}\approx62.7\,\mathrm{J/(m^3\cdot K^2)} .
+    $$
+
+    升温时热容跟着变大，要积分：${\frac\gamma2(T_2^2-T_1^2)=3.0\times10^7\,\mathrm{J/m^3}}$，所以${T_2\approx1.02\times10^3\,\mathrm K}$。
+
+    把热容当作$300\,\mathrm K$时的值不变，会算出约$1900\,\mathrm K$，差得很远。
+
+    费米温度约是$6.4\times10^4\,\mathrm K$，$1020\,\mathrm K$只有它的百分之一点六，定理可以用。
+
+    同样的能量分给离子，它们只升约 12 开。所以有那么一皮秒上下，薄膜里的电子热了几百开，离子还差不多是室温。随后两边慢慢拉平，最后整片膜只比原来热十来开。
+
+- id: p5
+  tier: hard
+  statement: |
+    金属有多硬，可以用体积模量（bulk modulus）来量：${B=-V\pdvc pV{T,N}}$。$B$越大，越难压缩。室温下三种金属的数据如下，电子的密度照每个原子交出 1、3、1 个来算。
+
+    | 金属 | $\frac NV$（$10^{28}\,\mathrm{m^{-3}}$） | $\varepsilon_{\mathrm F}$（$\mathrm{eV}$） | 实测的$B$（$\mathrm{GPa}$） |
+    | --- | --- | --- | --- |
+    | 钠 | 2.54 | 3.15 | 6.3 |
+    | 铝 | 18.1 | 11.7 | 76 |
+    | 铜 | 8.50 | 7.05 | 140 |
+
+    （1）照自由电子模型，温度趋于 0。证明${B=\frac53p=\frac23\cdot\frac NV\varepsilon_{\mathrm F}}$。算出三种金属的$B$，和实测的比。
+
+    （2）自由电子模型漏了静电。设金属压缩时，里面各处的间距都按同一个倍数缩短，静电能的总和是$W$，是负的。说明${W=-bV^{-1/3}}$，$b$是正的常数。
+
+    金属放在桌上，外面的压强几乎是 0。能量只算电子的动能和$W$。证明这时$B$只剩第（1）问的$\frac15$。
+
+    （3）拿第（2）问的结果再和实测比。还缺了什么？为什么铜缺得最多？铜的离子，外层有十个 d 电子，填满了一个支壳层（subshell），钠、铝的离子没有这样的一层。
+  hints:
+    - |
+      （1）绝对零度的压强和$V$的几次方成正比？（2）库仑能和间距是什么关系，间距和$V$是什么关系？外面的压强是 0，给出两份压强之间的一个等式。
+
+      （3）离子本身是一个点吗？
+    - |
+      （1）${p\propto V^{-5/3}}$。（2）静电的一份压强是${-\dv WV}$，和$V^{-4/3}$成正比，方向是往里拉。
+
+      （3）两个离子靠近，它们的电子云（electron cloud）碰到一起会怎样？
+    - |
+      （1）温度趋于 0，压强是$\frac25\frac NV\varepsilon_{\mathrm F}$。粒子数不变时，$\varepsilon_{\mathrm F}$和$V^{-2/3}$成正比，压强就和$V^{-5/3}$成正比。求导时，次数到了前面：
+
+      $$
+      B=-V\pdvc pV{T,N}=\frac53p=\frac23\cdot\frac NV\,\varepsilon_{\mathrm F} .
+      $$
+
+      代进数，钠、铝、铜依次约是$8.5$、$226$、$64\,\mathrm{GPa}$。实测的是$6.3$、$76$、$140\,\mathrm{GPa}$。每一种都没有差过一个量级，可是钠、铝偏高，铜偏低，凑不出一个统一的倍数。
+
+      （2）两份电荷之间的静电能和间距成反比。间距都按同一个倍数变，和$V^{1/3}$成正比，所以每一对的静电能都和$V^{-1/3}$成正比，加起来仍是这样。$W$是负的，写成$-bV^{-1/3}$，$b$是正数。
+
+      记电子动能给的压强是$p_{\mathrm k}$，也就是第（1）问的$p$。静电给的一份是
+
+      $$
+      p_{\mathrm e}=-\dv WV=-\frac b3V^{-4/3} ,
+      $$
+
+      是负的，往里拉。外面的压强是 0，所以${p_{\mathrm k}+p_{\mathrm e}=0}$。
+
+      体积模量也是两份相加。$p_{\mathrm k}$和$V^{-5/3}$成正比，给$\frac53p_{\mathrm k}$。$p_{\mathrm e}$和$V^{-4/3}$成正比，给$\frac43p_{\mathrm e}$。所以
+
+      $$
+      B=\frac53p_{\mathrm k}+\frac43p_{\mathrm e}=\Bigl(\frac53-\frac43\Bigr)p_{\mathrm k}=\frac13p_{\mathrm k} .
+      $$
+
+      第（1）问的是$\frac53p_{\mathrm k}$，这里只剩它的$\frac15$。
+
+      道理是：压缩时，往外推的长得快，往里拉的也在长，两样抵掉了大半。
+
+      （3）除以 5，三种依次约是$1.7$、$45$、$13\,\mathrm{GPa}$。实测的分别是它的约 3.7 倍、1.7 倍、11 倍，三种都偏小了。
+
+      缺的主要是离子的个头。离子不是一个点，外面裹着电子云。两个离子靠近，电子云开始重叠，里面的电子受不相容原理管，只好挤到能量高的状态上去。
+
+      能跑的电子也不容易钻进离子里面，那里的低处已经有人。这两样都往外推。
+
+      外面的压强仍是 0，多出的推要由静电的拉来抵。压缩时，它们长得比静电的拉还快，净剩往外的推，所以金属变硬。
+
+      铜的离子裹着一层填满的 d 电子，个头大，相邻的几乎碰到一起，这样的推挤最强。所以铜缺得最多。钠、铝的离子相对间距来说小得多，缺得少些。
+
+      可见第（1）问的数和实测量级相同，有运气的成分：漏掉的拉使它偏高，漏掉的挤使它偏低。两样并不正好相消。
+  reference: |
+    （1）$8.55$、$226$、$64.0$ GPa。
+
+    （2）关键是平衡条件 $p_{\mathrm k}=|p_{\mathrm e}|$，和两份各自的幂。交换能（电子互相躲开带来的）也按间距的倒数变，可以并进 $W$。另一种写法：$E=aV^{-2/3}-bV^{-1/3}$，$B=V E''$，用 $E'=0$ 消去 $b$。
+
+    （3）$1.71$、$45.2$、$12.8$ GPa，实测除以它们是 3.7、1.7、10.9。加一项短程推挤 $p_{\mathrm c}\propto V^{-s}$：$B=\frac13p_{\mathrm k}+\bigl(s-\frac43\bigr)p_{\mathrm c}$，$s>\frac43$ 时使 $B$ 变大。真实的铜里 d 电子还和能跑的电子混在一起，参与成键，学生不必提。体积模量的实测值凭记忆，误差在百分之几以内。
+
+    只答「模型粗糙」不够，要说出拉（使 $B$ 减小）和挤（使 $B$ 增大）两样的方向。
+
+- id: p6
+  tier: hard
+  statement: |
+    讲解里证热容时，把$g(\varepsilon)$在费米能附近当作常数，又说$\mu$和$\varepsilon_{\mathrm F}$只差一点。这里把斜率和$\mu$的变化都算进来，用另一条路重证一遍。条件和[热容的定理](lesson:physics.thermal-physics.fermi-gas#thm-electron-heat-capacity)相同，$T$比$T_{\mathrm F}$低得多。
+
+    已知${\int_0^\infty\frac x{e^x+1}\,\dd x=\frac{\pi^2}{12}}$。占据数是${f=\frac1{e^{(\varepsilon-\mu)/\kB T}+1}}$。
+
+    （1）设$G$是$g(\varepsilon)$或$\varepsilon g(\varepsilon)$。它在$\mu$附近是光滑的。证明
+
+    $$
+    \int_0^\infty G(\varepsilon)f\,\dd\varepsilon\approx\int_0^\mu G(\varepsilon)\,\dd\varepsilon+\frac{\pi^2}6(\kB T)^2G'(\mu) .
+    $$
+
+    （2）粒子数和体积不变，$g(\varepsilon)$和$\sqrt\varepsilon$成正比。证明${\mu\approx\varepsilon_{\mathrm F}\Bigl[1-\frac{\pi^2}{12}\Bigl(\frac T{T_{\mathrm F}}\Bigr)^2\Bigr]}$。
+
+    （3）求内能，再求定容热容。$g$的斜率留下来了吗？为什么？
+
+    （4）换成二维：电子夹在很薄的一层里，$g(\varepsilon)$是常数，见[态密度](lesson:physics.thermal-physics.density-of-states)第 4 题。能量从最低的状态算起，不求近似，写出$\mu$。它随温度怎样变？和三维比，差别从哪里来？
+  hints:
+    - |
+      （1）先看$f$和一级台阶差多少，$\mu$的左边和右边各差多少？（2）绝对零度时，粒子数怎样用$g$写？
+
+      （3）内能里的$G$是哪一个？（4）${\int\frac{\dd\varepsilon}{e^{(\varepsilon-\mu)/\kB T}+1}}$这时积得出来。
+    - |
+      （1）${\frac1{e^{-x}+1}=1-\frac1{e^x+1}}$。左边少的，按$x$配到右边多的，差是$G(\mu+\kB Tx)-G(\mu-\kB Tx)$。
+
+      （2）${\int_0^\mu g\,\dd\varepsilon-\int_0^{\varepsilon_{\mathrm F}}g\,\dd\varepsilon\approx g(\varepsilon_{\mathrm F})(\mu-\varepsilon_{\mathrm F})}$，${\frac{g'(\varepsilon_{\mathrm F})}{g(\varepsilon_{\mathrm F})}=\frac1{2\varepsilon_{\mathrm F}}}$。
+
+      （4）${\frac1{e^y+1}=\frac{e^{-y}}{1+e^{-y}}}$，它是$-\ln(1+e^{-y})$的导数。
+    - |
+      （1）记${\varepsilon=\mu+\kB Tx}$。在$\mu$的右边，台阶是 0，$f$是$\frac1{e^x+1}$。在左边，写${\varepsilon=\mu-\kB Tx}$，${x>0}$，台阶是 1，${f=1-\frac1{e^x+1}}$。所以
+
+      $$
+      \int_0^\infty Gf\,\dd\varepsilon-\int_0^\mu G\,\dd\varepsilon=\kB T\int_0^\infty\frac{G(\mu+\kB Tx)-G(\mu-\kB Tx)}{e^x+1}\,\dd x .
+      $$
+
+      左边一份本来只积到${x=\frac\mu{\kB T}}$。延长到无穷，能量是负的地方，$G$就当作 0，所以这个等式是准确的。
+
+      要紧的$x$在十以内，$\kB Tx$比$\mu$小得多。分子约是${2\kB Tx\,G'(\mu)}$。$x$超过$\frac\mu{\kB T}$的地方不能这样换，可是那里只占$e^{-T_{\mathrm F}/T}$的量级，换错了也不要紧。
+
+      代进去，用已知的积分，就是${2(\kB T)^2G'(\mu)\cdot\frac{\pi^2}{12}}$，正是要证的一项。
+
+      分子里$x^2$的项消掉了，下一项是$x^3$的，所以略去的是$T^4$的量级。
+
+      （2）取${G=g}$。粒子数不变，绝对零度时它是$\int_0^{\varepsilon_{\mathrm F}}g\,\dd\varepsilon$，所以
+
+      $$
+      \int_0^{\varepsilon_{\mathrm F}}g\,\dd\varepsilon\approx\int_0^\mu g\,\dd\varepsilon+\frac{\pi^2}6(\kB T)^2g'(\mu) .
+      $$
+
+      两个积分之差约是$g(\varepsilon_{\mathrm F})(\mu-\varepsilon_{\mathrm F})$。后一项已经很小，$g'(\mu)$换成$g'(\varepsilon_{\mathrm F})$，错的更小。于是
+
+      $$
+      \mu-\varepsilon_{\mathrm F}\approx-\frac{\pi^2}6(\kB T)^2\frac{g'(\varepsilon_{\mathrm F})}{g(\varepsilon_{\mathrm F})}=-\frac{\pi^2}{12}\cdot\frac{(\kB T)^2}{\varepsilon_{\mathrm F}} .
+      $$
+
+      除以$\varepsilon_{\mathrm F}$，就是要证的式子。铜在室温时，$\mu$只低十万分之一。
+
+      （3）取${G=\varepsilon g}$，${G'=g+\varepsilon g'}$。和绝对零度的$U_0$比，
+
+      $$
+      U-U_0\approx\varepsilon_{\mathrm F}\,g(\varepsilon_{\mathrm F})(\mu-\varepsilon_{\mathrm F})+\frac{\pi^2}6(\kB T)^2\bigl[g(\varepsilon_{\mathrm F})+\varepsilon_{\mathrm F}g'(\varepsilon_{\mathrm F})\bigr] .
+      $$
+
+      由（2），第一项正好是$-\frac{\pi^2}6(\kB T)^2\varepsilon_{\mathrm F}g'(\varepsilon_{\mathrm F})$，和最后一项抵消。剩下
+
+      $$
+      U\approx U_0+\frac{\pi^2}6(\kB T)^2g(\varepsilon_{\mathrm F}),\qquad C_V\approx\frac{\pi^2}3\kB^2T\,g(\varepsilon_{\mathrm F}) .
+      $$
+
+      斜率在这一阶没有留下来。$g$往上斜，高处状态多，挪上去的粒子就多。要粒子数不变，$\mu$只好降一点。两样改动都发生在费米能处，每个粒子都值$\varepsilon_{\mathrm F}$那么多能量，所以能量上正好抵消。
+
+      （4）$g$是常数$g_0$，绝对零度时${N=g_0\varepsilon_{\mathrm F}}$。温度是$T$时，
+
+      $$
+      N=g_0\int_0^\infty\frac{\dd\varepsilon}{e^{(\varepsilon-\mu)/\kB T}+1}=g_0\kB T\ln\bigl(1+e^{\mu/\kB T}\bigr) .
+      $$
+
+      令两式相等，解出
+
+      $$
+      \mu=\kB T\ln\bigl(e^{\varepsilon_{\mathrm F}/\kB T}-1\bigr) .
+      $$
+
+      它随温度升高一直下降。冷的时候，${\mu\approx\varepsilon_{\mathrm F}-\kB Te^{-\varepsilon_{\mathrm F}/\kB T}}$，降得极少，没有$T^2$的项。
+
+      差别从$g$的斜率来。二维的$g$是平的，$\mu$两边少的和多的正好一样多，$\mu$不必挪。唯一的破绽在底下：左边只到能量 0 为止，配不齐，所以留下一个指数小的数。
+
+      温度高到${T=\frac{T_{\mathrm F}}{\ln2}}$时，$\mu$降到 0，再高就是负的，气体走向经典的一头。
+  reference: |
+    （1）余项 $\frac{7\pi^4}{360}(\kB T)^4G'''(\mu)$。要点是奇偶配对，和 $\int\frac{x}{e^x+1}=\frac{\pi^2}{12}$。
+
+    （2）、（3）下一阶：$\mu/\varepsilon_{\mathrm F}=1-\frac{\pi^2}{12}t^2-\frac{\pi^4}{80}t^4$，$C_V=\frac{\pi^2}2N\kB t\bigl(1-\frac{3\pi^2}{10}t^2\bigr)$，$t=\frac T{T_{\mathrm F}}$。数值积分核过：$t=0.1$ 时 $\mu=0.99164$，$C_V=0.4772N\kB$，第一项给 $0.4935$。
+
+    （4）单调下降：$\dv\mu T=\ln(e^y-1)-\frac{ye^y}{e^y-1}<0$，$y=\varepsilon_{\mathrm F}/\kB T$，因为 $\ln(e^y-1)<y<\frac{ye^y}{e^y-1}$。二维的热容也以 $\frac{\pi^2}3\kB^2Tg_0$ 开头，只差指数小的数。
+
+- id: p7
+  tier: thinking
+  statement: |
+    1853 年，维德曼（Gustav Wiedemann）和弗兰茨（Rudolph Franz）发现，导电好的金属，导热也好。同一温度下，两者之比在许多金属里差不多一样。1900 年，德鲁德（Paul Drude）把电子当作经典的气体，解释了这件事。
+
+    照他的图像，电子平均每隔时间$\tau$碰撞一次。电导率（electrical conductivity）是${\sigma=\frac{ne^2\tau}m}$，$n$是数密度，见[电流与欧姆定律](lesson:physics.electromagnetism.current-density)。这个式子对简并的电子也成立，这里当作已知。
+
+    热导率（thermal conductivity）$\kappa$由气体动理论（kinetic theory of gases）给出，见[热传导与扩散](lesson:physics.thermal-physics.heat-conduction-diffusion)。那里的平均自由程（mean free path）换成$v\tau$，就是${\kappa\approx\frac13c\,v^2\tau}$，也当作已知。这里$c$是每立方米电子的热容，$v^2$取运送热量（heat）的那些电子的速率平方的平均。两处的$\tau$当作同一个。
+
+    （1）照经典的气体，求$\frac\kappa{\sigma T}$，以$\bigl(\frac{\kB}e\bigr)^2$为单位。再换成简并的费米气体求一遍，$v$该取哪些电子的？
+
+    （2）铜在$293\,\mathrm K$时，${\kappa=401\,\mathrm{W/(m\cdot K)}}$，${\sigma=5.96\times10^7\,\mathrm{S/m}}$。${\frac{\kB}e=8.617\times10^{-5}\,\mathrm{V/K}}$。实测的比值离哪一个近？
+
+    （3）由经典换到简并，铜的热容变为约八十分之一，比值却只变为两倍多。少掉的八十倍，去了哪里？这是碰巧吗？
+
+    （4）假如你在 1900 年，只看到德鲁德的比值和实验是同一个量级。这能不能说明，把电子当作经典气体是对的？还该去量什么？
+  hints:
+    - |
+      （1）经典时，每个电子的热容是多少，速率平方的平均是多少？简并时，是哪些电子在收热、送热？
+
+      （3）把$c$和$v^2$各自变成了几倍写出来，再相乘。
+    - |
+      （1）经典：${c=\frac32n\kB}$，${v^2=\frac{3\kB T}m}$。简并：${c=\frac{\pi^2}2n\kB\frac T{T_{\mathrm F}}}$，${v\approx v_{\mathrm F}}$，${\frac12mv_{\mathrm F}^2=\kB T_{\mathrm F}}$。
+
+      （4）比值里约掉了什么？哪些量没有约掉？
+    - |
+      （1）经典的气体，
+
+      $$
+      \kappa\approx\frac13\cdot\frac32n\kB\cdot\frac{3\kB T}m\,\tau=\frac32\cdot\frac{n\kB^2T\tau}m .
+      $$
+
+      除以$\sigma T$，数密度、质量、$\tau$全约掉，得${\frac\kappa{\sigma T}=\frac32\bigl(\frac{\kB}e\bigr)^2}$。
+
+      简并时，收热、送热的是费米面附近的一层，它们的速率都约是$v_{\mathrm F}$，${v_{\mathrm F}^2=\frac{2\kB T_{\mathrm F}}m}$。所以
+
+      $$
+      \kappa\approx\frac13\cdot\frac{\pi^2}2n\kB\frac T{T_{\mathrm F}}\cdot\frac{2\kB T_{\mathrm F}}m\,\tau=\frac{\pi^2}3\cdot\frac{n\kB^2T\tau}m .
+      $$
+
+      $T_{\mathrm F}$也约掉了，${\frac\kappa{\sigma T}=\frac{\pi^2}3\bigl(\frac{\kB}e\bigr)^2\approx3.29\bigl(\frac{\kB}e\bigr)^2}$。
+
+      （2）${\frac\kappa{\sigma T}\approx\frac{401}{5.96\times10^7\times293}\approx2.30\times10^{-8}\,\mathrm{V^2/K^2}}$。${\bigl(\frac{\kB}e\bigr)^2\approx7.43\times10^{-9}\,\mathrm{V^2/K^2}}$，所以实测约是 3.09 个单位。它离 3.29 只差百分之几，离 1.5 差一倍。
+
+      （3）去了速率里。热容变为${\frac{\pi^2}3\cdot\frac T{T_{\mathrm F}}}$倍，约是八十分之一。速率的平方变为${\frac23\cdot\frac{T_{\mathrm F}}T}$倍，约一百八十倍。乘起来是$\frac{2\pi^2}9$，约 2.2。
+
+      两处都很离谱，乘起来只差两倍多。这不全是碰巧。
+
+      由经典换到简并，热容多乘了$\frac T{T_{\mathrm F}}$，速率的平方多乘了$\frac{T_{\mathrm F}}T$，另外是两个不大的数。乘起来，$T_{\mathrm F}$正好约掉。
+
+      收热的电子少，它们却都是最快的，两样出自同一件事：能动的只有费米面附近的一层。
+
+      所以在这个模型里，$T_{\mathrm F}$约掉不是碰巧。剩下的数是 2.2，不是 20，才说得上运气。
+
+      （4）不能。比值里数密度、质量、$\tau$都约掉了。热容和速率各错多少也看不出来，露出来的只是两个错的乘积。
+
+      该去量没有约掉的东西。最直接的是电子的热容，经典的气体要它是常数$\frac32n\kB$。那时已经知道，室温下金属的热容并不比绝缘体多出这一大份。
+
+      几开以下再量，还会看到它和$T$成正比。单独量电子有多快，或者平均自由程有多长，也行。
+
+      一个比值的量级对得上，说明两种量里有共同的来历，电子既导电又导热，这一条德鲁德是对的。它不说明每个环节都对。
+  reference: |
+    （1）$\frac32$ 和 $\frac{\pi^2}3$。粗的动理论式子在简并时恰好给出严格的系数。
+
+    （2）$L=2.296\times10^{-8}$，除以 $7.426\times10^{-9}$ 得 3.09。
+
+    （3）$T=300$ K：$1/82.9$ 和 $181.8$，乘积 2.193，和 $T$、$T_{\mathrm F}$ 无关。293 K 也一样。
+
+    （4）开放。史实：德鲁德当年算电导率时少了一个 2 倍，比值成了 $3$，和实验更像，后人才查出来；洛伦兹 1905 年改用麦克斯韦分布，反而更差。索末菲 1928 年换成费米分布。提到两种 $\tau$ 不一定相同（几十开时比值明显偏低）更好。
+
+    「一定约掉」依赖两处 $\tau$ 相同，和 $\sigma$ 的式子在简并时照旧成立（题目给的）。
+
+- id: p8
+  tier: thinking
+  statement: |
+    电子的自旋带着磁矩（magnetic dipole moment），沿磁场的分量约是$\pm\mu_{\mathrm B}$，$\mu_{\mathrm B}$是[玻尔磁子](lesson:physics.quantum-mechanics.spin#def-bohr-magneton)（Bohr magneton）。设$N$个这样的磁矩各占一个格点，互不影响。磁场$B$很弱时，[居里定律](lesson:physics.thermal-physics.paramagnetism#thm-curie-law)（Curie's law）说磁化强度（magnetization）是${M=\frac NV\cdot\frac{\mu_{\mathrm B}^2B}{\kB T}}$，越冷越强。
+
+    钠里能跑的电子也近似互不影响。可是钠的磁化比这个式子给的弱得多，从几十开到室温又几乎不变。1927 年，泡利（Wolfgang Pauli）解释了它，这是费米-狄拉克分布最早的用处之一。
+
+    磁化率（magnetic susceptibility）是${\chi=\frac{\mu_0M}B}$，${\mu_0=4\pi\times10^{-7}\,\mathrm{T\cdot m/A}}$。钠每立方米有$2.54\times10^{28}$个能跑的电子，费米能是$3.15\,\mathrm{eV}$。取${\mu_{\mathrm B}=9.27\times10^{-24}\,\mathrm{J/T}}$，${1\,\mathrm{eV}=1.602\times10^{-19}\,\mathrm J}$。只算自旋的磁矩，用自由电子模型。
+
+    （1）加上磁场，磁矩顺着磁场的电子能量低$\mu_{\mathrm B}B$，逆着的高$\mu_{\mathrm B}B$。温度趋于 0 时，两种电子各多了、少了几个？求$\chi$，和居里定律在$300\,\mathrm K$给的比。
+
+    （2）为什么它几乎不随温度变？
+
+    （3）热容和这份磁化是不是同一件事？说说哪里相同，哪里不同。两个都量，再相除，能知道什么？
+
+    （4）居里定律的条件里写着「各占一个格点」。设想把钠的电子加热到比费米温度还高得多，仍当作自由的气体，它们并没有格点可占。这时居里定律成立吗？那个条件真正要保证的是什么？
+  hints:
+    - |
+      （1）把磁矩朝两边的电子当作两种气体，装在同一个盒子里，能互相转变。平衡时，两边的水面该怎样？
+
+      （2）哪些电子翻得了身？（4）稀薄的时候，一个电子翻身，会不会碰上位子已经有人？
+    - |
+      （1）一种电子的态密度是$\frac12g(\varepsilon_{\mathrm F})$。所有顺着磁场的状态都降$\mu_{\mathrm B}B$，水面要拉平，约有$\frac12g(\varepsilon_{\mathrm F})\mu_{\mathrm B}B$个电子从逆着的一边翻过来。
+
+      （3）写出两个式子，看它们共有哪个因子。
+
+      （4）费米温度比$T$低得多时，每个状态平均占得很少，朝两边的个数之比是什么？
+    - |
+      （1）把磁矩顺着、逆着磁场的电子当作两种气体，每种的态密度是总的一半，在费米能处是$\frac12g(\varepsilon_{\mathrm F})$。没有磁场时，两边一样多，水面一样高。
+
+      加上磁场，顺着的整体降$\mu_{\mathrm B}B$，逆着的整体升$\mu_{\mathrm B}B$。电子从高的一边翻到低的一边，直到两边的水面又一样高。磁能比$\varepsilon_{\mathrm F}$小得多，$g$当作不变，所以翻过来的约有$\frac12g(\varepsilon_{\mathrm F})\mu_{\mathrm B}B$个。
+
+      顺着的多了这么多，逆着的少了这么多，个数之差是$g(\varepsilon_{\mathrm F})\mu_{\mathrm B}B$。每个的磁矩是$\mu_{\mathrm B}$，所以
+
+      $$
+      M=\frac{\mu_{\mathrm B}^2B\,g(\varepsilon_{\mathrm F})}V,\qquad\chi=\frac{\mu_0\mu_{\mathrm B}^2g(\varepsilon_{\mathrm F})}V=\frac32\cdot\frac NV\cdot\frac{\mu_0\mu_{\mathrm B}^2}{\varepsilon_{\mathrm F}} .
+      $$
+
+      代进数，约是$8.2\times10^{-6}$。居里定律在$300\,\mathrm K$给出约$6.6\times10^{-4}$，约是它的八十倍。
+
+      （2）深处的状态，顺着的、逆着的两个都有人占着。那里的一个电子想翻身，位子已经有人，翻不了。翻得了的只有水面附近的一层。
+
+      照居里定律，每个能翻的电子的磁化和$\frac1T$成正比。能翻的个数却和$T$成正比，两样乘起来，$T$约掉了。温度变的只是水面附近的一层，改动是$\bigl(\frac T{T_{\mathrm F}}\bigr)^2$的量级，所以几乎看不出来。
+
+      （3）有一半是同一件事。两样都由费米能附近的一层电子出力，都和$g(\varepsilon_{\mathrm F})$成正比，深处的都不参加。
+
+      不同的是推动它们的东西。收热，是电子往高处挪，能挪的个数和$T$成正比，所以热容和$T$成正比，冷到零开就没有了。磁化，是磁场把两边的水面错开，和$T$无关，冷到零开还在。
+
+      拿热容除以$T$，再和$\chi$相比，$g(\varepsilon_{\mathrm F})$约掉，
+
+      $$
+      \frac{\chi}{C_V/(VT)}=\frac{3\mu_0\mu_{\mathrm B}^2}{\pi^2\kB^2} ,
+      $$
+
+      对哪种自由电子的气体都一样，和密度、质量都没有关系。
+
+      拿实测的来除，要先扣掉别的份。量出的热容里有原子振动的一份，磁化率里有电子绕行运动的一份和离子的一份。
+
+      扣过以后比值还不同，就不能只怪态密度算错了，得有别的东西对两样的影响不一样大。电子之间的作用就是这样：它帮着自旋排齐，却不同样地改热容。
+
+      （4）成立。温度比费米温度高得多，每个状态平均占得极少，费米气体回到经典的样子。一个电子翻不翻身，几乎不会碰上位子有人，也和它在哪里跑无关。所以朝两边的个数之比就是$e^{2\mu_{\mathrm B}B/\kB T}$，和占着格点的磁矩一样，磁场弱时得到同一个$M$。
+
+      那个条件要保证的，是每个磁矩朝哪边只由自己的磁能决定，不受别的磁矩牵制。各占一个格点是一个稳妥的办法：电子分得清，也没有人来抢位子。气体很稀时，不占格点也办得到。
+
+      冷而密的电子气体办不到：不计静电，也不计磁矩之间的作用，它们仍被不相容原理牵制着。所以「互不影响」说的是没有力，还不够。
+  reference: |
+    （1）$\chi=8.16\times10^{-6}$，居里 $6.62\times10^{-4}$（300 K），比值 $\frac{2T_{\mathrm F}}{3T}=81$。电子的磁矩和自旋反向，题目直接按磁矩朝哪边来分，不影响结果。
+
+    （2）「能翻的个数 $\propto T$、每个 $\propto\frac1T$」是粗说法，也可以直接指出（1）的结果里没有 $T$。下一阶 $-\frac{\pi^2}{12}\bigl(\frac T{T_{\mathrm F}}\bigr)^2$。
+
+    （3）比值的倒数形式叫威尔逊比（Wilson ratio）。真实的钠还有轨道运动带来的抗磁（自由电子时是自旋这份的 $-\frac13$）和离子的抗磁，量出来的总和仍是 $10^{-5}$ 的量级。铜的离子抗磁更强，整块铜是抗磁的，所以题目用钠。
+
+    （4）$T\gg T_{\mathrm F}$ 时 $N_\uparrow/N_\downarrow=e^{2\mu_{\mathrm B}B/\kB T}$，$M=\frac NV\mu_{\mathrm B}\tanh x$。要点：条件是充分的，不是必要的；真正要的是朝向的统计独立。两种磁矩当两种气体，照 `quantum-statistics` 第 6 题（3）。
+
+    史实：泡利的文章 1926 年底寄出，1927 年发表。

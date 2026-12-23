@@ -1429,3 +1429,66 @@ glossary:
       作用不计的全同玻色子处在平衡态，温度$T$、化学势$\mu$时，能量是$\varepsilon$的单粒子状态平均占${\frac1{e^{(\varepsilon-\mu)/\kB T}-1}}$个。$\mu$低于最低的能级。
     definedIn: physics.thermal-physics.quantum-statistics
     anchor: thm-bose-einstein
+  - id: physics.thermal-physics.fermi-energy
+    zh: |
+      费米能
+    en: |
+      Fermi energy
+    brief: |
+      作用不计的全同费米子，整个系统能量最低时，占着的单粒子状态里最高的能量，从静止的粒子算起，记作$\varepsilon_{\mathrm F}$。它不随温度变。
+    definedIn: physics.thermal-physics.fermi-gas
+    anchor: def-fermi-energy
+  - id: physics.thermal-physics.fermi-temperature
+    zh: |
+      费米温度
+    en: |
+      Fermi temperature
+    brief: |
+      ${T_{\mathrm F}=\frac{\varepsilon_{\mathrm F}}{\kB}}$，$\varepsilon_{\mathrm F}$是费米能。它是拿来和真实温度比的一把尺，不是哪样东西的温度。
+    definedIn: physics.thermal-physics.fermi-gas
+    anchor: def-fermi-temperature
+  - id: physics.thermal-physics.degenerate-fermi-gas
+    zh: |
+      简并费米气体
+    en: |
+      degenerate Fermi gas
+    brief: |
+      作用不计、处在平衡态、温度比费米温度低得多的费米子气体，占据数和绝对零度时差不多。和能级的简并度是两回事。
+    definedIn: physics.thermal-physics.fermi-gas
+    anchor: def-degenerate-gas
+  - id: physics.thermal-physics.degeneracy-pressure
+    zh: |
+      简并压
+    en: |
+      degeneracy pressure
+    brief: |
+      作用不计的费米气体在温度趋于 0 时仍有的压强，速率远小于光速时约是$\frac25\frac NV\varepsilon_{\mathrm F}$。它不来自热，也不来自静电的排斥。
+    definedIn: physics.thermal-physics.fermi-gas
+    anchor: thm-degeneracy-pressure
+  - id: physics.thermal-physics.fermi-wavenumber
+    zh: |
+      费米波数
+    en: |
+      Fermi wavenumber
+    brief: |
+      作用不计的全同费米子关在很大的盒子里，整个系统能量最低时，占着的状态里最大的波数，记作$k_{\mathrm F}$。自旋$\frac12$、两种自旋各半时约是$\bigl(3\pi^2\frac NV\bigr)^{1/3}$。
+    definedIn: physics.thermal-physics.fermi-gas
+    anchor: thm-fermi-wavenumber
+  - id: physics.thermal-physics.bose-einstein-condensation
+    zh: |
+      玻色-爱因斯坦凝聚
+    en: |
+      Bose–Einstein condensation
+    brief: |
+      大量全同玻色子处在平衡态时，有一个单粒子状态平均占的个数和总数同一个量级。温度、密度不变，粒子再多，这个比例也不趋于 0。
+    definedIn: physics.thermal-physics.bose-einstein-condensation
+    anchor: def-bose-einstein-condensation
+  - id: physics.thermal-physics.condensation-temperature
+    zh: |
+      凝聚温度
+    en: |
+      condensation temperature
+    brief: |
+      作用不计的玻色气体冷到它以下就凝聚。三维匀强的大箱、内部只有一个状态时，它由${\frac NV\lambda_{\mathrm{th}}^3\approx2.612}$定，谐振子阱里另有式子。
+    definedIn: physics.thermal-physics.bose-einstein-condensation
+    anchor: thm-condensation-temperature

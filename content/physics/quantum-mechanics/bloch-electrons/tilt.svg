@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" width="640" height="330" font-size="14" fill="currentColor">
+  <!-- 左：能带随 −Fx 往右下斜，坡度 0.5，带的竖直宽度 90，所以水平线在带里长 180。右：k(t) 锯齿，x(t)=(W/2F)(1−cos 2πt/T) -->
+  <defs><marker id="ti-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0.8L7.4 4L0 7.2Z" fill="currentColor"/></marker></defs>
+  <path d="M40 70L330 215L330 305L40 160Z" fill="var(--accent, #2563eb)" fill-opacity="0.13"/>
+  <line x1="40" y1="70" x2="330" y2="215" stroke="currentColor" stroke-width="1.2"/>
+  <line x1="40" y1="160" x2="330" y2="305" stroke="currentColor" stroke-width="1.2"/>
+  <line x1="90" y1="185" x2="270" y2="185" stroke="var(--accent, #2563eb)" stroke-width="2.4"/>
+  <circle cx="90" cy="185" r="4.5" fill="var(--accent, #2563eb)"/>
+  <circle cx="270" cy="185" r="4.5" fill="var(--accent, #2563eb)"/>
+  <line x1="90" y1="262" x2="270" y2="262" stroke="currentColor" marker-start="url(#ti-a)" marker-end="url(#ti-a)"/>
+  <line x1="90" y1="193" x2="90" y2="268" stroke="currentColor" stroke-opacity="0.5" stroke-dasharray="3 3"/>
+  <line x1="270" y1="193" x2="270" y2="268" stroke="currentColor" stroke-opacity="0.5" stroke-dasharray="3 3"/>
+  <text x="180" y="282" text-anchor="middle">来回的范围 W/F</text>
+  <line x1="62" y1="84" x2="62" y2="168" stroke="currentColor" marker-start="url(#ti-a)" marker-end="url(#ti-a)"/>
+  <text x="69" y="131" font-style="italic">W</text>
+  <text x="215" y="226" font-size="13" text-anchor="middle">能带</text>
+  <text x="230" y="112" font-size="13">能隙</text>
+  <text x="150" y="116" font-size="13" text-anchor="start">带顶</text>
+  <text x="54" y="199" font-size="13">带底</text>
+  <line x1="24" y1="306" x2="24" y2="34" stroke="currentColor" marker-end="url(#ti-a)"/>
+  <text x="12" y="22">能量</text>
+  <line x1="24" y1="306" x2="334" y2="306" stroke="currentColor" marker-end="url(#ti-a)"/>
+  <text x="320" y="324" font-style="italic">x</text>
+  <line x1="420" y1="88" x2="626" y2="88" stroke="currentColor" marker-end="url(#ti-a)"/>
+  <line x1="420" y1="146" x2="420" y2="26" stroke="currentColor" marker-end="url(#ti-a)"/>
+  <text x="408" y="24" font-style="italic" text-anchor="middle">k</text>
+  <text x="412" y="47" text-anchor="end" font-size="13">π/a</text>
+  <text x="412" y="93" text-anchor="end" font-size="13">0</text>
+  <text x="412" y="139" text-anchor="end" font-size="13">−π/a</text>
+  <line x1="420" y1="88" x2="467.5" y2="42" stroke="var(--accent, #2563eb)" stroke-width="2.2"/>
+  <line x1="467.5" y1="134" x2="562.5" y2="42" stroke="var(--accent, #2563eb)" stroke-width="2.2"/>
+  <line x1="562.5" y1="134" x2="610" y2="88" stroke="var(--accent, #2563eb)" stroke-width="2.2"/>
+  <line x1="467.5" y1="42" x2="467.5" y2="134" stroke="currentColor" stroke-opacity="0.45" stroke-dasharray="3 3"/>
+  <line x1="562.5" y1="42" x2="562.5" y2="134" stroke="currentColor" stroke-opacity="0.45" stroke-dasharray="3 3"/>
+  <line x1="420" y1="290" x2="626" y2="290" stroke="currentColor" marker-end="url(#ti-a)"/>
+  <line x1="420" y1="290" x2="420" y2="180" stroke="currentColor" marker-end="url(#ti-a)"/>
+  <path d="M420 290L422.4 289.5L424.8 287.9L427.1 285.4L429.5 282L431.9 277.7L434.3 272.7L436.6 267.1L439 261L441.4 254.6L443.8 248L446.1 241.4L448.5 235L450.9 228.9L453.3 223.3L455.6 218.3L458 214L460.4 210.6L462.8 208.1L465.1 206.5L467.5 206L469.9 206.5L472.3 208.1L474.6 210.6L477 214L479.4 218.3L481.8 223.3L484.1 228.9L486.5 235L488.9 241.4L491.3 248L493.6 254.6L496 261L498.4 267.1L500.8 272.7L503.1 277.7L505.5 282L507.9 285.4L510.3 287.9L512.6 289.5L515 290L517.4 289.5L519.8 287.9L522.1 285.4L524.5 282L526.9 277.7L529.3 272.7L531.6 267.1L534 261L536.4 254.6L538.8 248L541.1 241.4L543.5 235L545.9 228.9L548.3 223.3L550.6 218.3L553 214L555.4 210.6L557.8 208.1L560.1 206.5L562.5 206L564.9 206.5L567.3 208.1L569.6 210.6L572 214L574.4 218.3L576.8 223.3L579.1 228.9L581.5 235L583.9 241.4L586.3 248L588.6 254.6L591 261L593.4 267.1L595.8 272.7L598.1 277.7L600.5 282L602.9 285.4L605.3 287.9L607.6 289.5L610 290" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.2"/>
+  <text x="408" y="182" font-style="italic" text-anchor="middle">x</text>
+  <line x1="416" y1="206" x2="424" y2="206" stroke="currentColor"/>
+  <text x="412" y="211" text-anchor="end" font-size="13">W/F</text>
+  <text x="412" y="295" text-anchor="end" font-size="13">0</text>
+  <line x1="515" y1="286" x2="515" y2="294" stroke="currentColor"/>
+  <text x="515" y="310" text-anchor="middle" font-size="13" font-style="italic">T</text>
+  <line x1="610" y1="286" x2="610" y2="294" stroke="currentColor"/>
+  <text x="610" y="310" text-anchor="middle" font-size="13" font-style="italic">2T</text>
+  <text x="630" y="108" text-anchor="end" font-size="13">时间</text>
+  <text x="630" y="280" text-anchor="end" font-size="13">时间</text>
+</svg>

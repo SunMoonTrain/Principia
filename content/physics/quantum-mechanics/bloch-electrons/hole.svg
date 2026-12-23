@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 372" width="640" height="372" font-size="14" fill="currentColor">
+  <!-- 上：标号的图，带顶在 k=0，E 正比于 cos ka，15 个状态，每个标号左移三格。下：位置的示意 -->
+  <defs><marker id="ho-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0.8L7.4 4L0 7.2Z" fill="var(--accent, #2563eb)"/></marker><marker id="ho-b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0.8L7.4 4L0 7.2Z" fill="currentColor"/></marker></defs>
+  <text x="162" y="18" text-anchor="middle">开始</text>
+  <path d="M32 174L36.3 173.8L40.7 173.1L45 171.9L49.3 170.4L53.7 168.4L58 166L62.3 163.2L66.7 160.1L71 156.7L75.3 153L79.7 149.1L84 145L88.3 140.7L92.7 136.4L97 132L101.3 127.6L105.7 123.3L110 119L114.3 114.9L118.7 111L123 107.3L127.3 103.9L131.7 100.8L136 98L140.3 95.6L144.7 93.6L149 92.1L153.3 90.9L157.7 90.2L162 90L166.3 90.2L170.7 90.9L175 92.1L179.3 93.6L183.7 95.6L188 98L192.3 100.8L196.7 103.9L201 107.3L205.3 111L209.7 114.9L214 119L218.3 123.3L222.7 127.6L227 132L231.3 136.4L235.7 140.7L240 145L244.3 149.1L248.7 153L253 156.7L257.3 160.1L261.7 163.2L266 166L270.3 168.4L274.7 170.4L279 171.9L283.3 173.1L287.7 173.8L292 174" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2"/>
+  <circle cx="40.7" cy="173.1" r="4"/>
+  <circle cx="58" cy="166" r="4"/>
+  <circle cx="75.3" cy="153" r="4"/>
+  <circle cx="92.7" cy="136.4" r="4"/>
+  <circle cx="110" cy="119" r="4"/>
+  <circle cx="127.3" cy="103.9" r="4"/>
+  <circle cx="144.7" cy="93.6" r="4"/>
+  <circle cx="162" cy="90" r="5" fill="var(--bg, #ffffff)" stroke="var(--accent, #2563eb)" stroke-width="2"/>
+  <circle cx="179.3" cy="93.6" r="4"/>
+  <circle cx="196.7" cy="103.9" r="4"/>
+  <circle cx="214" cy="119" r="4"/>
+  <circle cx="231.3" cy="136.4" r="4"/>
+  <circle cx="248.7" cy="153" r="4"/>
+  <circle cx="266" cy="166" r="4"/>
+  <circle cx="283.3" cy="173.1" r="4"/>
+  <line x1="32" y1="196" x2="304" y2="196" stroke="currentColor" stroke-width="1" marker-end="url(#ho-b)"/>
+  <line x1="32" y1="192" x2="32" y2="200" stroke="currentColor"/>
+  <text x="32" y="215" text-anchor="middle" font-size="13">−π/a</text>
+  <line x1="162" y1="192" x2="162" y2="200" stroke="currentColor"/>
+  <text x="162" y="215" text-anchor="middle" font-size="13">0</text>
+  <line x1="292" y1="192" x2="292" y2="200" stroke="currentColor"/>
+  <text x="292" y="215" text-anchor="middle" font-size="13">π/a</text>
+  <text x="306" y="188" font-style="italic" text-anchor="middle">k</text>
+  <text x="472" y="18" text-anchor="middle">过了一会儿</text>
+  <path d="M342 174L346.3 173.8L350.7 173.1L355 171.9L359.3 170.4L363.7 168.4L368 166L372.3 163.2L376.7 160.1L381 156.7L385.3 153L389.7 149.1L394 145L398.3 140.7L402.7 136.4L407 132L411.3 127.6L415.7 123.3L420 119L424.3 114.9L428.7 111L433 107.3L437.3 103.9L441.7 100.8L446 98L450.3 95.6L454.7 93.6L459 92.1L463.3 90.9L467.7 90.2L472 90L476.3 90.2L480.7 90.9L485 92.1L489.3 93.6L493.7 95.6L498 98L502.3 100.8L506.7 103.9L511 107.3L515.3 111L519.7 114.9L524 119L528.3 123.3L532.7 127.6L537 132L541.3 136.4L545.7 140.7L550 145L554.3 149.1L558.7 153L563 156.7L567.3 160.1L571.7 163.2L576 166L580.3 168.4L584.7 170.4L589 171.9L593.3 173.1L597.7 173.8L602 174" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2"/>
+  <circle cx="350.7" cy="173.1" r="4"/>
+  <circle cx="368" cy="166" r="4"/>
+  <circle cx="385.3" cy="153" r="4"/>
+  <circle cx="402.7" cy="136.4" r="4"/>
+  <circle cx="420" cy="119" r="5" fill="var(--bg, #ffffff)" stroke="var(--accent, #2563eb)" stroke-width="2"/>
+  <circle cx="437.3" cy="103.9" r="4"/>
+  <circle cx="454.7" cy="93.6" r="4"/>
+  <circle cx="472" cy="90" r="4"/>
+  <circle cx="489.3" cy="93.6" r="4"/>
+  <circle cx="506.7" cy="103.9" r="4"/>
+  <circle cx="524" cy="119" r="4"/>
+  <circle cx="541.3" cy="136.4" r="4"/>
+  <circle cx="558.7" cy="153" r="4"/>
+  <circle cx="576" cy="166" r="4"/>
+  <circle cx="593.3" cy="173.1" r="4"/>
+  <line x1="342" y1="196" x2="614" y2="196" stroke="currentColor" stroke-width="1" marker-end="url(#ho-b)"/>
+  <line x1="342" y1="192" x2="342" y2="200" stroke="currentColor"/>
+  <text x="342" y="215" text-anchor="middle" font-size="13">−π/a</text>
+  <line x1="472" y1="192" x2="472" y2="200" stroke="currentColor"/>
+  <text x="472" y="215" text-anchor="middle" font-size="13">0</text>
+  <line x1="602" y1="192" x2="602" y2="200" stroke="currentColor"/>
+  <text x="602" y="215" text-anchor="middle" font-size="13">π/a</text>
+  <text x="616" y="188" font-style="italic" text-anchor="middle">k</text>
+  <line x1="214" y1="40" x2="110" y2="40" stroke="currentColor" stroke-width="1.4" marker-end="url(#ho-b)"/>
+  <text x="162" y="58" text-anchor="middle" font-size="13">每个 k 都往左挪</text>
+  <line x1="524" y1="40" x2="420" y2="40" stroke="currentColor" stroke-width="1.4" marker-end="url(#ho-b)"/>
+  <text x="472" y="58" text-anchor="middle" font-size="13">每个 k 都往左挪</text>
+  <text x="162" y="146" text-anchor="middle" font-size="13" fill="var(--accent, #2563eb)">空位的速度是 0</text>
+  <line x1="358" y1="113" x2="400" y2="113" stroke="var(--accent, #2563eb)" stroke-width="2" marker-end="url(#ho-a)"/>
+  <text x="352" y="117.5" text-anchor="end" font-size="13" fill="var(--accent, #2563eb)">速度朝右</text>
+  <line x1="20" y1="232" x2="620" y2="232" stroke="currentColor" stroke-opacity="0.25"/>
+  <text x="20" y="269" font-size="13">开始</text>
+  <circle cx="150" cy="264" r="13" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+  <circle cx="150" cy="264" r="4"/>
+  <circle cx="200" cy="264" r="13" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+  <circle cx="200" cy="264" r="4"/>
+  <circle cx="250" cy="264" r="13" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+  <circle cx="250" cy="264" r="4"/>
+  <circle cx="300" cy="264" r="13" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+  <circle cx="300" cy="264" r="4"/>
+  <circle cx="350" cy="264" r="13" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+  <circle cx="350" cy="264" r="5" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2"/>
+  <circle cx="400" cy="264" r="13" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+  <circle cx="400" cy="264" r="4"/>
+  <circle cx="450" cy="264" r="13" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+  <circle cx="450" cy="264" r="4"/>
+  <circle cx="500" cy="264" r="13" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+  <circle cx="500" cy="264" r="4"/>
+  <circle cx="550" cy="264" r="13" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+  <circle cx="550" cy="264" r="4"/>
+  <text x="20" y="335" font-size="13">过了一会儿</text>
+  <circle cx="150" cy="330" r="13" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+  <circle cx="150" cy="330" r="4"/>
+  <circle cx="200" cy="330" r="13" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+  <circle cx="200" cy="330" r="4"/>
+  <circle cx="250" cy="330" r="13" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+  <circle cx="250" cy="330" r="4"/>
+  <circle cx="300" cy="330" r="13" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+  <circle cx="300" cy="330" r="4"/>
+  <circle cx="350" cy="330" r="13" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+  <circle cx="350" cy="330" r="4"/>
+  <circle cx="400" cy="330" r="13" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+  <circle cx="400" cy="330" r="4"/>
+  <circle cx="450" cy="330" r="13" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+  <circle cx="450" cy="330" r="5" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2"/>
+  <circle cx="500" cy="330" r="13" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+  <circle cx="500" cy="330" r="4"/>
+  <circle cx="550" cy="330" r="13" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+  <circle cx="550" cy="330" r="4"/>
+  <line x1="356" y1="290" x2="444" y2="290" stroke="var(--accent, #2563eb)" stroke-width="2" marker-end="url(#ho-a)"/>
+  <text x="452" y="295" font-size="13" fill="var(--accent, #2563eb)">空位往右</text>
+  <line x1="444" y1="306" x2="356" y2="306" stroke="currentColor" stroke-width="1.4" marker-end="url(#ho-b)"/>
+  <text x="348" y="303" text-anchor="end" font-size="13">电子往左补</text>
+  <text x="20" y="362" font-size="13">位置（示意，大圈是离子）</text>
+  <line x1="556" y1="358" x2="612" y2="358" stroke="currentColor" stroke-width="1.4" marker-end="url(#ho-b)"/>
+  <text x="548" y="362" text-anchor="end" font-size="13">电场</text>
+</svg>
