@@ -83,7 +83,7 @@ export const verification: Verification = {
     const vAir = vrms(293, 0.029);
     check(Math.abs(vAir - 502) < 0.5, `例 2 v_rms = ${vAir}`);
     const sigmaAir = (mAir * vAir) / (3 * Math.SQRT2 * 1.81e-5);
-    check(Math.abs(sigmaAir - 3.1e-19) < 0.05e-19, `例 2 σ = ${sigmaAir}`);
+    check(Math.abs(sigmaAir - 3.15e-19) < 0.005e-19, `例 2 σ = ${sigmaAir}`);
     const dAir = Math.sqrt(sigmaAir / Math.PI);
     check(Math.abs(dAir - 3.2e-10) < 0.05e-10, `例 2 d = ${dAir}`);
     // 「硬球仔细地算，黏度约是这个估算的 1.4 倍」：查普曼-恩斯科格一级近似与讲解的估算之比，与 m、T、d 无关

@@ -31,7 +31,7 @@ glossary:
     en: |
       equilibrium state
     brief: |
-      没有外界影响时，系统的宏观性质长时间不变的状态；只有这时，压强、温度才对整个系统有确定的值。
+      没有外界影响时，系统的宏观性质长时间不变的状态。内部没有隔热的壁时，处在平衡态的系统各处温度相同。
     definedIn: physics.thermal-physics.temperature
     anchor: def-equilibrium-state
   - id: physics.thermal-physics.thermal-equilibrium
@@ -40,7 +40,7 @@ glossary:
     en: |
       thermal equilibrium
     brief: |
-      两个系统接触（或隔着能导热的壁），各自的状态参量都不再变化时，说它们达到了热平衡；没接触的，让它们接触时都不变也算。
+      两个系统接触，只许冷热传过去，状态参量都不再变化时，说它们达到了热平衡。没接触的，这样接触时不会变也算。
     definedIn: physics.thermal-physics.temperature
     anchor: def-thermal-equilibrium
   - id: physics.thermal-physics.zeroth-law
@@ -157,7 +157,7 @@ glossary:
     en: |
       equation of state
     brief: |
-      一定量的物质处在平衡态时，压强、体积、温度之间的关系；知道其中两个，就能定出第三个。
+      一定量的物质处在平衡态时，压强、体积、温度之间的关系；三个量里至多两个能自由取值。
     definedIn: physics.thermal-physics.ideal-gas-law
     anchor: def-equation-of-state
   - id: physics.thermal-physics.ideal-gas-law
@@ -346,7 +346,7 @@ glossary:
     en: |
       first law of thermodynamics
     brief: |
-      系统整体不动、从一个平衡态变到另一个平衡态时，吸收的热量等于内能的增加加上对外做的功，$Q=\Delta U+W$；实质是能量守恒。
+      系统整体不动、不和外界交换物质，始末是平衡态时，吸收的热量等于内能的增加加上对外做的功，$Q=\Delta U+W$；实质是能量守恒。
     definedIn: physics.thermal-physics.first-law
     anchor: thm-first-law
   - id: physics.thermal-physics.free-expansion

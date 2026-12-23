@@ -145,9 +145,9 @@ export const verification: Verification = {
     // 平均自由程例 1 用取整后的 σ ≈ 4.30e-19、N/V ≈ 2.45e25 算得 6.71e-8，不取整是 6.72e-8
     check(Math.abs(n2.lambda - 6.71e-8) < 0.02e-8, `例 2 λ ≈ 6.71e-8 m（算得 ${n2.lambda}）`);
     check(Math.abs(n2.vrms - 517) < 0.5, `例 2 v_rms ≈ 517 m/s（算得 ${n2.vrms}）`);
-    const Dex2 = (517 * 6.71e-8) / 3;
+    const Dex2 = (517 * 6.72e-8) / 3;
     check(Math.abs(Dex2 - 1.2e-5) < 0.05e-5, `例 2 D ≈ 1.2e-5 m²/s（算得 ${Dex2}）`);
-    // 例 2 的时间：用未取整的 D（1.156e-5）得 7.78e5 s ≈ 9.0 天；讲解写的 7.5e5 s 是用取整后的 1.2e-5 算的（8.7 天），都约 9 天
+    // 例 2 的时间：用未取整的 D（1.158e-5）得 7.77e5 s ≈ 9.0 天，讲解写 8e5 s；用取整后的 1.2e-5 算是 7.5e5 s（8.7 天），都约 9 天
     const tEx2 = 3.0 ** 2 / Dex2;
     const tEx2Rounded = 3.0 ** 2 / 1.2e-5;
     check(Math.abs(tEx2 - 7.8e5) < 0.05e5, `例 2 t ≈ 7.8e5 s（算得 ${tEx2}）`);
