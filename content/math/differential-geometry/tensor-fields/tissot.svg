@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 428" width="680" height="428" font-size="14" fill="currentColor">
+  <defs>
+    <marker id="ts-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--accent, #2563eb)" />
+    </marker>
+  </defs>
+  <!-- 上排：1 弧度 = 97 像素。左图点 (φ,λ)，右图点 (φcosλ,λ)。椭圆是 g_ij v^i v^j = ε²，ε 对应 13 像素。下排同一个椭圆，ε 对应 42 像素 -->
+  <text x="200.97" y="28" text-anchor="middle">经纬度画成方格</text>
+  <text x="524.97" y="28" text-anchor="middle">正弦投影</text>
+  <g fill="none" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.45">
+    <path d="M74 192 L74 65.03" />
+    <path d="M124.79 192 L124.79 65.03" />
+    <path d="M175.58 192 L175.58 65.03" />
+    <path d="M226.37 192 L226.37 65.03" />
+    <path d="M277.16 192 L277.16 65.03" />
+    <path d="M327.95 192 L327.95 65.03" />
+    <path d="M74 192 L327.95 192" />
+    <path d="M74 166.61 L327.95 166.61" />
+    <path d="M74 141.21 L327.95 141.21" />
+    <path d="M74 115.82 L327.95 115.82" />
+    <path d="M74 90.42 L327.95 90.42" />
+    <path d="M74 65.03 L327.95 65.03" />
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.6">
+    <ellipse cx="74" cy="192" rx="13" ry="13" transform="rotate(0 74 192)" />
+    <ellipse cx="175.58" cy="192" rx="13" ry="13" transform="rotate(0 175.58 192)" />
+    <ellipse cx="277.16" cy="192" rx="13" ry="13" transform="rotate(0 277.16 192)" />
+    <ellipse cx="74" cy="141.21" rx="15.01" ry="13" transform="rotate(0 74 141.21)" />
+    <ellipse cx="175.58" cy="141.21" rx="15.01" ry="13" transform="rotate(0 175.58 141.21)" />
+    <ellipse cx="74" cy="90.42" rx="26" ry="13" transform="rotate(0 74 90.42)" />
+    <ellipse cx="175.58" cy="90.42" rx="26" ry="13" transform="rotate(0 175.58 90.42)" />
+    <ellipse cx="277.16" cy="90.42" rx="26" ry="13" transform="rotate(0 277.16 90.42)" />
+  </g>
+  <ellipse cx="268" cy="141.21" rx="15.01" ry="13" transform="rotate(0 268 141.21)" fill="var(--accent, #2563eb)" fill-opacity="0.25" stroke="var(--accent, #2563eb)" stroke-width="2.2" />
+  <g font-size="12">
+    <text x="39" y="196" text-anchor="end">0°</text>
+    <text x="39" y="145.21" text-anchor="end">30°</text>
+    <text x="39" y="94.42" text-anchor="end">60°</text>
+    <text x="74" y="223" text-anchor="middle">0°</text>
+    <text x="175.58" y="223" text-anchor="middle">60°</text>
+    <text x="277.16" y="223" text-anchor="middle">120°</text>
+  </g>
+  <g stroke="currentColor" stroke-width="0.8" stroke-opacity="0.45"><path d="M120.97 326 H280.97" /><path d="M200.97 272 V380" /></g>
+  <ellipse cx="200.97" cy="326" rx="48.5" ry="42" transform="rotate(0 200.97 326)" fill="var(--accent, #2563eb)" fill-opacity="0.12" stroke="var(--accent, #2563eb)" stroke-width="2.2" />
+  <line x1="200.97" y1="326" x2="235.27" y2="296.3" stroke="var(--accent, #2563eb)" stroke-width="2.6" marker-end="url(#ts-arrow)" />
+  <text x="248.97" y="292">往东北</text>
+  <g fill="none" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.45">
+    <path d="M398 192 L398 183.54 L398 175.07 L398 166.61 L398 158.14 L398 149.68 L398 141.21 L398 132.75 L398 124.28 L398 115.82 L398 107.35 L398 98.89 L398 90.42 L398 81.96 L398 73.49 L398 65.03" />
+    <path d="M448.79 192 L448.6 183.54 L448.02 175.07 L447.06 166.61 L445.73 158.14 L444.03 149.68 L441.98 141.21 L439.6 132.75 L436.91 124.28 L433.91 115.82 L430.65 107.35 L427.13 98.89 L423.39 90.42 L419.46 81.96 L415.37 73.49 L411.15 65.03" />
+    <path d="M499.58 192 L499.19 183.54 L498.03 175.07 L496.12 166.61 L493.45 158.14 L490.06 149.68 L485.97 141.21 L481.21 132.75 L475.81 124.28 L469.83 115.82 L463.29 107.35 L456.26 98.89 L448.79 90.42 L440.93 81.96 L432.74 73.49 L424.29 65.03" />
+    <path d="M550.37 192 L549.79 183.54 L548.05 175.07 L545.18 166.61 L541.18 158.14 L536.09 149.68 L529.95 141.21 L522.81 132.75 L514.72 124.28 L505.74 115.82 L495.94 107.35 L485.39 98.89 L474.18 90.42 L462.39 81.96 L450.11 73.49 L437.44 65.03" />
+    <path d="M601.16 192 L600.38 183.54 L598.07 175.07 L594.23 166.61 L588.9 158.14 L582.12 149.68 L573.94 141.21 L564.42 132.75 L553.63 124.28 L541.65 115.82 L528.59 107.35 L514.53 98.89 L499.58 90.42 L483.86 81.96 L467.48 73.49 L450.58 65.03" />
+    <path d="M651.95 192 L650.98 183.54 L648.09 175.07 L643.29 166.61 L636.63 158.14 L628.15 149.68 L617.92 141.21 L606.02 132.75 L592.53 124.28 L577.57 115.82 L561.23 107.35 L543.66 98.89 L524.97 90.42 L505.32 81.96 L484.85 73.49 L463.73 65.03" />
+    <path d="M398 192 L651.95 192" />
+    <path d="M398 166.61 L643.29 166.61" />
+    <path d="M398 141.21 L617.92 141.21" />
+    <path d="M398 115.82 L577.57 115.82" />
+    <path d="M398 90.42 L524.97 90.42" />
+    <path d="M398 65.03 L463.73 65.03" />
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.6">
+    <ellipse cx="398" cy="192" rx="13" ry="13" transform="rotate(0 398 192)" />
+    <ellipse cx="499.58" cy="192" rx="13" ry="13" transform="rotate(0 499.58 192)" />
+    <ellipse cx="601.16" cy="192" rx="13" ry="13" transform="rotate(0 601.16 192)" />
+    <ellipse cx="398" cy="141.21" rx="13" ry="13" transform="rotate(0 398 141.21)" />
+    <ellipse cx="485.97" cy="141.21" rx="16.84" ry="10.03" transform="rotate(37.66 485.97 141.21)" />
+    <ellipse cx="398" cy="90.42" rx="13" ry="13" transform="rotate(0 398 90.42)" />
+    <ellipse cx="448.79" cy="90.42" rx="20.17" ry="8.38" transform="rotate(32.8 448.79 90.42)" />
+    <ellipse cx="499.58" cy="90.42" rx="29.34" ry="5.76" transform="rotate(23.9 499.58 90.42)" />
+  </g>
+  <ellipse cx="566.01" cy="141.21" rx="21.03" ry="8.03" transform="rotate(31.72 566.01 141.21)" fill="var(--accent, #2563eb)" fill-opacity="0.25" stroke="var(--accent, #2563eb)" stroke-width="2.2" />
+  <g font-size="12">
+    <text x="363" y="196" text-anchor="end">0°</text>
+    <text x="363" y="145.21" text-anchor="end">30°</text>
+    <text x="363" y="94.42" text-anchor="end">60°</text>
+    <text x="398" y="223" text-anchor="middle">0°</text>
+    <text x="499.58" y="223" text-anchor="middle">60°</text>
+    <text x="601.16" y="223" text-anchor="middle">120°</text>
+  </g>
+  <g stroke="currentColor" stroke-width="0.8" stroke-opacity="0.45"><path d="M444.97 326 H604.97" /><path d="M524.97 272 V380" /></g>
+  <ellipse cx="524.97" cy="326" rx="67.96" ry="25.96" transform="rotate(31.72 524.97 326)" fill="var(--accent, #2563eb)" fill-opacity="0.12" stroke="var(--accent, #2563eb)" stroke-width="2.2" />
+  <line x1="524.97" y1="326" x2="524.97" y2="296.3" stroke="var(--accent, #2563eb)" stroke-width="2.6" marker-end="url(#ts-arrow)" />
+  <text x="534.97" y="282">往东北</text>
+  <text x="340" y="262" text-anchor="middle" font-size="12">下面是强调色的那一个（武汉附近），放大了画</text>
+  <text x="340" y="410" text-anchor="middle">两支箭是地面上的同一段位移，在两张图里都恰好够到自己的椭圆</text>
+</svg>

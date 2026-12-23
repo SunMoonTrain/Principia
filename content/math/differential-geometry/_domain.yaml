@@ -470,7 +470,7 @@ glossary:
     en: |
       pullback
     brief: |
-      光滑映射$F:M\to N$把$N$上的 1 形式$\omega$变成$M$上的$F^*\omega$：先用切映射把$v$送到$N$，再让$\omega$报数；函数$g$变成$g\circ F$。
+      光滑映射$F:M\to N$把$N$上只吃切向量的量（如 1 形式$\omega$）搬到$M$上，记作$F^*\omega$：先用切映射把切向量送到$N$，再让$\omega$报数；函数$g$变成$g\circ F$。
     definedIn: math.differential-geometry.cotangent-spaces
     anchor: def-pullback-form
   - id: math.differential-geometry.cotangent-vector
@@ -518,3 +518,39 @@ glossary:
       光滑流形上两个向量场$X$、$Y$给出的向量场$[X,Y]$：$[X,Y]f=X(Yf)-Y(Xf)$，$f$是任意光滑函数；处处为零时两个流在小范围里可换次序。
     definedIn: math.differential-geometry.vector-fields-flows
     anchor: def-lie-bracket
+  - id: math.differential-geometry.summation-convention
+    zh: |
+      爱因斯坦求和约定
+    en: |
+      Einstein summation convention
+    brief: |
+      同一项里，同一个指标在上、在下恰好各出现一次，就对它从$1$到$n$求和，求和号省去不写，$n$是流形的维数；如$\omega_iv^i$。
+    definedIn: math.differential-geometry.tensor-fields
+    anchor: def-summation
+  - id: math.differential-geometry.tensor-field
+    zh: |
+      张量场
+    en: |
+      tensor field
+    brief: |
+      给光滑流形每一点配一个多重线性函数，吃进$r$个余切向量、$s$个切向量，报出一个数；在每张坐标卡里，分量都是光滑函数。
+    definedIn: math.differential-geometry.tensor-fields
+    anchor: def-tensor-field
+  - id: math.differential-geometry.contraction
+    zh: |
+      缩并
+    en: |
+      contraction
+    brief: |
+      选定张量的一个上标和一个下标，令两者取同一个值，从$1$到$n$求和，得到上下各少一个指标的张量；如线性算子的迹$A^i{}_i$。
+    definedIn: math.differential-geometry.tensor-fields
+    anchor: def-contraction
+  - id: math.differential-geometry.tensor
+    zh: |
+      张量
+    en: |
+      tensor
+    brief: |
+      光滑流形一点处的多重线性函数：吃进$r$个余切向量、$s$个切向量，报出一个数。每点配一个、分量都光滑，就是张量场，也简称张量。
+    definedIn: math.differential-geometry.tensor-fields
+    anchor: def-tensor
