@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 356" width="620" height="356" font-size="14" fill="currentColor">
+  <!-- 横轴 4 像素 = 1 秒，竖轴 9 像素 = 1 千米。原点 (100, 320)。α = 9.8，T = 100 秒 -->
+  <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.6">
+    <path d="M100 320 H540" />
+    <path d="M100 320 V40" />
+    <path d="M95 209.75 H100" />
+    <path d="M95 50 H100" />
+    <path d="M100 209.75 H300" stroke-dasharray="3 5" />
+    <path d="M100 50 H300" stroke-dasharray="3 5" />
+  </g>
+  <g fill-opacity="0.6">
+    <path d="M550 320 L539 315.5 V324.5 Z" />
+    <path d="M100 30 L95.5 41 H104.5 Z" />
+  </g>
+  <path d="M100 320 H500" stroke="currentColor" stroke-width="3.6" />
+  <path d="M100 320 L300 50 L500 320" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="8 5" />
+  <path d="M100 320 L300 209.75 L500 320" fill="none" stroke="currentColor" stroke-width="1.6" />
+  <path d="M100 320 Q300 99.5 500 320" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.8" />
+  <circle cx="100" cy="320" r="4.5" />
+  <circle cx="500" cy="320" r="4.5" />
+  <text x="328" y="62">匀速升降，少走 36.7 皮秒</text>
+  <text x="300" y="196" text-anchor="middle">竖直上抛，多走 44.5 皮秒</text>
+  <text x="300" y="288" text-anchor="middle">匀速升降，多走 33.4 皮秒</text>
+  <text x="300" y="344" text-anchor="middle">放在地上</text>
+  <g text-anchor="middle">
+    <text x="100" y="344">0</text>
+    <text x="500" y="344">100 秒</text>
+    <text x="100" y="20">高度</text>
+  </g>
+  <text x="556" y="325">时间</text>
+  <g text-anchor="end">
+    <text x="90" y="55">30 千米</text>
+    <text x="90" y="214.75">12.25 千米</text>
+  </g>
+</svg>

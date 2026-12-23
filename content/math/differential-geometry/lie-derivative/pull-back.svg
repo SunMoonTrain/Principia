@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 325" width="640" height="325" font-size="14" font-family="sans-serif" fill="currentColor">
+  <path d="M 304.4 258.6 A 235 235 0 0 0 176.7 65.6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <circle cx="70" cy="275" r="3.5"/>
+  <text x="60" y="295">转动的中心</text>
+  <line x1="224.2" y1="97.6" x2="344.2" y2="97.6" stroke="currentColor" stroke-width="2.2"/>
+  <polygon points="354.2,97.6 344.2,101.8 344.2,93.4" fill="currentColor"/>
+  <line x1="298" y1="218.1" x2="418" y2="218.1" stroke="currentColor" stroke-width="2.2"/>
+  <polygon points="428,218.1 418,222.3 418,213.9" fill="currentColor"/>
+  <line x1="298" y1="218.1" x2="395.5" y2="286.4" stroke="var(--accent, #2563eb)" stroke-width="2.6"/>
+  <polygon points="404.5,292.7 392.8,290.2 398.1,282.6" fill="var(--accent, #2563eb)"/>
+  <line x1="428" y1="218.1" x2="404.5" y2="292.7" stroke="var(--accent, #2563eb)" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <line x1="276.1" y1="162.1" x2="265.6" y2="145.5" stroke="currentColor" stroke-width="2"/>
+  <polygon points="260.8,137.9 268.8,143.5 262.4,147.5" fill="currentColor"/>
+  <circle cx="298" cy="218.1" r="4"/>
+  <circle cx="224.2" cy="97.6" r="4"/>
+  <text x="286" y="223.1" text-anchor="end" font-style="italic">p</text>
+  <text x="214.2" y="115.6" text-anchor="end"><tspan font-style="italic">φ</tspan><tspan font-size="10" dy="4" font-style="italic">t</tspan><tspan dy="-4" dx="1">(</tspan><tspan font-style="italic" dx="1">p</tspan><tspan dx="2">)</tspan></text>
+  <text x="246.8" y="167.9" text-anchor="end">沿 X 流走 t</text>
+  <text x="364.2" y="102.6">那里的 Y</text>
+  <text x="438" y="223.1">p 处的 Y</text>
+  <text x="416.5" y="294.7" fill="var(--accent, #2563eb)">从那里搬回来的 Y</text>
+</svg>

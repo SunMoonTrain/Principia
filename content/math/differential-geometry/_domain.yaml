@@ -869,3 +869,66 @@ glossary:
       $M$是$n$维定向带边流形，$\omega$是有紧支集的光滑$n-1$形式，边界取诱导定向，则$\int_M\dd\omega=\int_{\partial M}\omega$。
     definedIn: math.differential-geometry.stokes-on-manifolds
     anchor: thm-stokes-general
+  - id: math.differential-geometry.lie-derivative
+    zh: |
+      李导数
+    en: |
+      Lie derivative
+    brief: |
+      沿向量场$X$的流走一小段，把那里的张量场搬回原处，再对时间求导。函数$f$得$Xf$，向量场$Y$得李括号$[X,Y]$。
+    definedIn: math.differential-geometry.lie-derivative
+    anchor: def-lie-derivative
+  - id: math.differential-geometry.killing-field
+    zh: |
+      基灵向量场
+    en: |
+      Killing vector field
+    brief: |
+      使度规$g$的李导数处处为零的向量场，也就是流保持$g$的向量场，如平面上的平移、转动。它和测地线速度的内积沿测地线不变。
+    definedIn: math.differential-geometry.lie-derivative
+    anchor: def-killing-field
+  - id: math.differential-geometry.killing-equation
+    zh: |
+      基灵方程
+    en: |
+      Killing equation
+    brief: |
+      $\nabla_i\xi_j+\nabla_j\xi_i=0$，$\nabla$是度规的列维-奇维塔联络。处处满足它，恰好就是$\xi$为基灵向量场。
+    definedIn: math.differential-geometry.lie-derivative
+    anchor: def-killing-field
+  - id: math.differential-geometry.maximally-symmetric
+    zh: |
+      最大对称
+    en: |
+      maximally symmetric
+    brief: |
+      $n$维连通流形连同度规，线性无关（常系数）的基灵向量场取到最多的$\frac{n(n+1)}2$个，如平面、球面各有$3$个。
+    definedIn: math.differential-geometry.lie-derivative
+    anchor: def-maximally-symmetric
+  - id: math.differential-geometry.riemann-tensor
+    zh: |
+      黎曼曲率张量
+    en: |
+      Riemann curvature tensor
+    brief: |
+      联络的$(1,3)$型张量场，记作$R$：量的是求协变导数换个次序差多少，也就是箭沿小回路搬一圈变多少；度规平坦，恰好就是它处处为零。
+    definedIn: math.differential-geometry.riemann-curvature
+    anchor: def-riemann-tensor
+  - id: math.differential-geometry.sectional-curvature
+    zh: |
+      截面曲率
+    en: |
+      sectional curvature
+    brief: |
+      切空间里每张平面配的一个数$\frac{g(R(X,Y)Y,X)}{g(X,X)g(Y,Y)-g(X,Y)^2}$，$X$、$Y$张成这张平面，分母不为零；曲面上就是高斯曲率。
+    definedIn: math.differential-geometry.riemann-curvature
+    anchor: def-sectional-curvature
+  - id: math.differential-geometry.flat-metric
+    zh: |
+      平坦
+    en: |
+      flat
+    brief: |
+      度规平坦，指每一点附近都有坐标，使$g_{ij}$在一整片上都是$\pm\delta_{ij}$。圆柱面平坦，所以整体不一定就是$\R^n$。
+    definedIn: math.differential-geometry.riemann-curvature
+    anchor: def-flat

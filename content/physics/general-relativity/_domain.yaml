@@ -138,3 +138,12 @@ glossary:
       球对称的时空里，一层球面的大圆周长除以$2\pi$，球面面积是$4\pi r^2$。它一般不是到中心的距离。
     definedIn: physics.general-relativity.spacetime-metric
     anchor: def-areal-radius
+  - id: physics.general-relativity.geodesic-principle
+    zh: |
+      测地线假设
+    en: |
+      geodesic principle
+    brief: |
+      只受引力、不自转、小到潮汐力和自身的引力场都可以不计的物体，世界线是时空度规的类时测地线。它是假设，由等效原理引出。
+    definedIn: physics.general-relativity.geodesic-equation
+    anchor: def-geodesic-postulate

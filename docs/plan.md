@@ -3248,6 +3248,10 @@ math.analysis.completeness:
     - `bloch-electrons`：空穴的晶体动量是$-\hbar k_0$，外力方程要用$-k_0$，速度和质量仍照$k_0$处的斜率、弯度算。决定稿说霍尔电压「看谁多」不对，纯净的锌电子和空穴一样多，要看谁跑得更顺。旧条目「有效质量」的简介改成也管空穴。
     - `fermi-gas`：热容定理的误差有温度、盒壁两份；又长又细的丝很冷时偏差更大，写进边界情况（写代码的会话补的，没有再经别人复核）。「费米波数」进术语表。
     - `bose-einstein-condensation`：编了号的原子不凝聚，差错在基态的那一份，不在激发态。热波长要到间距的约 1.4 倍才凝聚，不是「追上」就行。
+  - 批次 32 第 8 波（2026-12-23）：`lie-derivative` 122 分钟（重要 1、小问题 9）、`riemann-curvature` 124 分钟（2、8）、广义相对论 `geodesic-equation` 100 分钟（3、12），都改了，复核各一轮通过。
+    - `lie-derivative`：基灵向量场给出守恒流写成有锚点的定理 `#thm-killing-current`。最大对称只查向量场，去掉边的圆盘也算，平的环面不算。
+    - `riemann-curvature`：加锚点 `#thm-sectional-determines`、`#def-gaussian-curvature-2d`，由二阶导数写出$R$的式子单独成 `#thm-riemann-at-point`。
+    - `geodesic-equation`：光的四维动量沿路平行是假设，不是推出来的；零测地线和仿射参数才是结论。
 
 **分工**：一共三个 agent：写代码、写内容、审内容。开发台阶 8、9 由写内容 agent 和审内容 agent 执行。写内容和审内容必须是两个独立会话。
 
