@@ -725,3 +725,57 @@ glossary:
       联络$\nabla$的$(1,2)$型张量场${T(X,Y)=\nabla_XY-\nabla_YX-[X,Y]}$；处处为零，就是坐标系数${\Gamma^k_{ij}=\Gamma^k_{ji}}$。和曲线的挠率是两回事。
     definedIn: math.differential-geometry.levi-civita-connection
     anchor: def-torsion-free
+  - id: math.differential-geometry.support
+    zh: |
+      支集
+    en: |
+      support
+    brief: |
+      使函数或微分形式不为零的点的全体，在流形中取闭包得到的集合。支集以外的每一点，附近处处是零。
+    definedIn: math.differential-geometry.integration-on-manifolds
+    anchor: def-support
+  - id: math.differential-geometry.orientable-manifold
+    zh: |
+      可定向
+    en: |
+      orientable
+    brief: |
+      光滑流形能用一族坐标卡盖住，任意两张在重叠处换算的雅可比行列式都处处为正。球面可定向，平面上全体直线不可定向。
+    definedIn: math.differential-geometry.integration-on-manifolds
+    anchor: def-orientable-manifold
+  - id: math.differential-geometry.manifold-orientation
+    zh: |
+      定向
+    en: |
+      orientation
+    brief: |
+      取定一族盖住流形的坐标卡，重叠处换算的雅可比行列式都处处为正；两族合起来仍是这样，就算同一个定向。
+    definedIn: math.differential-geometry.integration-on-manifolds
+    anchor: def-orientation
+  - id: math.differential-geometry.partition-of-unity
+    zh: |
+      单位分解
+    en: |
+      partition of unity
+    brief: |
+      几个光滑的权重函数，处处不小于零，在指定的紧致集上加起来是$1$，每个的支集紧致，含于给它指定的开集。
+    definedIn: math.differential-geometry.integration-on-manifolds
+    anchor: def-partition-of-unity
+  - id: math.differential-geometry.cutoff-function
+    zh: |
+      截断函数
+    en: |
+      cutoff function
+    brief: |
+      流形上的光滑函数，在一点或一个紧致集上恒为$1$，在含它的某个开集以外处处是$0$；用来把只在局部有定义的量补到整个流形。
+    definedIn: math.differential-geometry.tensor-fields
+    anchor: thm-cutoff
+  - id: math.differential-geometry.volume-form
+    zh: |
+      体积形式
+    en: |
+      volume form
+    brief: |
+      $n$维定向流形上由度规$g$定出的$n$形式，在合乎定向的坐标卡里是$\sqrt{\lvert g\rvert}\,\dd x^1\wedge\dots\wedge\dd x^n$，$\lvert g\rvert$是$\det(g_{ij})$的绝对值。
+    definedIn: math.differential-geometry.integration-on-manifolds
+    anchor: def-volume-form
