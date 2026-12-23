@@ -1694,3 +1694,111 @@ glossary:
       原子核有自旋时一般带磁矩，它和电子作用，使原子的一级再分成靠得更近的几级，这样的分裂叫作超精细结构。
     definedIn: physics.quantum-mechanics.fine-structure
     anchor: def-hyperfine
+  - id: physics.quantum-mechanics.central-field-approximation
+    zh: |
+      中心场近似
+    en: |
+      central field approximation
+    brief: |
+      让原子里每个电子各在同一个中心势里，它是核的吸引加上其余电子云的平均排斥。电子怎样互相躲让，就略去了。
+    definedIn: physics.quantum-mechanics.atoms
+    anchor: def-central-field-approximation
+  - id: physics.quantum-mechanics.screening
+    zh: |
+      屏蔽
+    en: |
+      screening
+    brief: |
+      原子里，其余电子的负电荷抵消掉核的一部分吸引，使一个电子受的拉力变弱。挡掉多少，随它离核的远近变。
+    definedIn: physics.quantum-mechanics.atoms
+    anchor: def-screening
+  - id: physics.quantum-mechanics.effective-nuclear-charge
+    zh: |
+      有效核电荷
+    en: |
+      effective nuclear charge
+    brief: |
+      从基态的中性原子或正离子里，拿走主量子数为$n$的电子，最少要能量$I$。由${I=13.6\,\mathrm{eV}\times\frac{Z_{\text{eff}}^2}{n^2}}$折算出的正数$Z_{\text{eff}}$。
+    definedIn: physics.quantum-mechanics.atoms
+    anchor: def-effective-nuclear-charge
+  - id: physics.quantum-mechanics.electron-shell
+    zh: |
+      壳层
+    en: |
+      electron shell
+    brief: |
+      中心场近似里，主量子数$n$相同的全部单电子状态。其中$l$也相同的叫支壳层，至多放$2(2l+1)$个电子。
+    definedIn: physics.quantum-mechanics.atoms
+    anchor: def-electron-shell
+  - id: physics.quantum-mechanics.electron-configuration
+    zh: |
+      电子组态
+    en: |
+      electron configuration
+    brief: |
+      原子的每个支壳层里各有几个电子，如碳的$1s^22s^22p^2$。它是中心场近似里的说法，一般还定不下原子的状态。
+    definedIn: physics.quantum-mechanics.atoms
+    anchor: def-electron-configuration
+  - id: physics.quantum-mechanics.bloch-theorem
+    zh: |
+      布洛赫定理
+    en: |
+      Bloch's theorem
+    brief: |
+      周期势里，能量确定的状态都能由满足$\psi(x+a)=e^{ika}\psi(x)$的定态叠加而成。$a$是一格的长，挪一格只多一个相位。
+    definedIn: physics.quantum-mechanics.band-structure
+    anchor: thm-bloch
+  - id: physics.quantum-mechanics.bloch-state
+    zh: |
+      布洛赫态
+    en: |
+      Bloch state
+    brief: |
+      势能每隔$a$重复一次时，满足$\psi(x+a)=e^{ika}\psi(x)$的定态，$k$是实数。概率密度每一格都一样。
+    definedIn: physics.quantum-mechanics.band-structure
+    anchor: def-bloch-state
+  - id: physics.quantum-mechanics.crystal-momentum
+    zh: |
+      晶体动量
+    en: |
+      crystal momentum
+    brief: |
+      布洛赫态每过一格$a$多一个相位$e^{ika}$，$\hbar k$就是它的晶体动量，只确定到差$\frac ha$的整数倍。一般不是动量的平均值。
+    definedIn: physics.quantum-mechanics.band-structure
+    anchor: def-crystal-momentum
+  - id: physics.quantum-mechanics.brillouin-zone
+    zh: |
+      布里渊区
+    en: |
+      Brillouin zone
+    brief: |
+      一维晶体里是$-\frac\pi a<k\le\frac\pi a$这一段，$a$是一格的长。每种相位$e^{ika}$在里面恰好有一个$k$。
+    definedIn: physics.quantum-mechanics.band-structure
+    anchor: def-brillouin-zone
+  - id: physics.quantum-mechanics.energy-band
+    zh: |
+      能带
+    en: |
+      energy band
+    brief: |
+      晶体里，把每个$k$的布洛赫态按能量从低到高排，排在第$n$的合起来叫第$n$个能带。它们的能量密密地占满一段。
+    definedIn: physics.quantum-mechanics.band-structure
+    anchor: def-energy-band
+  - id: physics.quantum-mechanics.band-gap
+    zh: |
+      能隙
+    en: |
+      band gap
+    brief: |
+      晶体里两个能带之间空着的一段能量，没有一个布洛赫态的能量落在里面。它的宽度也叫能隙，记作$E_{\mathrm g}$。
+    definedIn: physics.quantum-mechanics.band-structure
+    anchor: def-band-gap
+  - id: physics.quantum-mechanics.filled-band
+    zh: |
+      满带
+    en: |
+      filled band
+    brief: |
+      晶体里，每个状态都占着电子的能带，自旋算在状态之内。带里一个空位也没有，差一个电子就不算满带。
+    definedIn: physics.quantum-mechanics.band-structure
+    anchor: def-filled-band

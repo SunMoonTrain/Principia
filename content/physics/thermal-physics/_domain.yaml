@@ -1411,3 +1411,21 @@ glossary:
       器壁薄，外面是真空，小孔又比分子的平均自由程小得多时，分子一个一个各自穿过孔飞出去。孔大得多、气体成股喷出的不是。
     definedIn: physics.thermal-physics.maxwell-speed-distribution
     anchor: def-effusion
+  - id: physics.thermal-physics.fermi-dirac-distribution
+    zh: |
+      费米-狄拉克分布
+    en: |
+      Fermi–Dirac distribution
+    brief: |
+      作用不计的全同费米子处在平衡态，温度$T$、化学势$\mu$时，能量是$\varepsilon$的单粒子状态平均占${\frac1{e^{(\varepsilon-\mu)/\kB T}+1}}$个，在 0 和 1 之间。
+    definedIn: physics.thermal-physics.quantum-statistics
+    anchor: thm-fermi-dirac
+  - id: physics.thermal-physics.bose-einstein-distribution
+    zh: |
+      玻色-爱因斯坦分布
+    en: |
+      Bose–Einstein distribution
+    brief: |
+      作用不计的全同玻色子处在平衡态，温度$T$、化学势$\mu$时，能量是$\varepsilon$的单粒子状态平均占${\frac1{e^{(\varepsilon-\mu)/\kB T}-1}}$个。$\mu$低于最低的能级。
+    definedIn: physics.thermal-physics.quantum-statistics
+    anchor: thm-bose-einstein

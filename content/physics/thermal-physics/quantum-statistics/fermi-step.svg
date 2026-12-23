@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 296" width="640" height="296" font-size="14" fill="currentColor">
+  <!-- 横轴 x = 90 + 250·ε/μ，纵轴 y = 240 - 180·⟨n⟩。三条线：T→0 的台阶，kT = 0.05μ，kT = 0.15μ。 -->
+
+  <!-- 坐标轴 -->
+  <line x1="90" y1="240" x2="612" y2="240" style="stroke: currentColor" stroke-width="1.2" />
+  <path d="M 608 235.5 L 618 240 L 608 244.5 Z" />
+  <line x1="90" y1="240" x2="90" y2="36" style="stroke: currentColor" stroke-width="1.2" />
+  <path d="M 85.5 40 L 90 30 L 94.5 40 Z" />
+  <text x="90" y="20" text-anchor="middle">平均占几个</text>
+
+  <line x1="84" y1="60" x2="90" y2="60" style="stroke: currentColor" stroke-width="1.2" />
+  <line x1="84" y1="150" x2="90" y2="150" style="stroke: currentColor" stroke-width="1.2" />
+  <line x1="340" y1="240" x2="340" y2="246" style="stroke: currentColor" stroke-width="1.2" />
+  <line x1="590" y1="240" x2="590" y2="246" style="stroke: currentColor" stroke-width="1.2" />
+  <text x="76" y="65" text-anchor="end">1</text>
+  <text x="76" y="155" text-anchor="end">0.5</text>
+  <text x="76" y="245" text-anchor="end">0</text>
+  <text x="90" y="262" text-anchor="middle">0</text>
+  <text x="340" y="262" text-anchor="middle" font-style="italic">μ</text>
+  <text x="590" y="262" text-anchor="middle">2<tspan font-style="italic">μ</tspan></text>
+  <text x="340" y="286" text-anchor="middle">状态的能量</text>
+
+  <!-- 台阶 -->
+  <path d="M 90 60 L 340 60 L 340 240 L 590 240" fill="none" style="stroke: currentColor" stroke-width="1.8" />
+
+  <!-- kT = 0.05μ -->
+  <path d="M 90 60.0 L 140 60.0 L 190 60.0 L 240 60.1 L 265 60.4 L 270 60.7 L 275 61.0 L 280 61.5 L 285 62.2 L 290 63.2 L 295 64.8 L 300 67.0 L 305 70.3 L 310 75.0 L 315 81.5 L 320 90.2 L 325 101.7 L 330 115.8 L 335 132.2 L 340 150.0 L 345 167.8 L 350 184.2 L 355 198.3 L 360 209.8 L 365 218.5 L 370 225.0 L 375 229.7 L 380 233.0 L 385 235.2 L 390 236.8 L 395 237.8 L 400 238.5 L 405 239.0 L 410 239.3 L 415 239.6 L 440 239.9 L 490 240.0 L 540 240.0 L 590 240.0" fill="none" style="stroke: var(--accent, #2563eb)" stroke-width="2.2" />
+
+  <!-- kT = 0.15μ -->
+  <path d="M 90 60.2 L 100 60.3 L 110 60.4 L 120 60.5 L 130 60.7 L 140 60.9 L 150 61.1 L 160 61.5 L 170 61.9 L 180 62.5 L 190 63.2 L 200 64.2 L 210 65.4 L 220 67.0 L 230 69.1 L 240 71.7 L 250 75.0 L 260 79.1 L 270 84.1 L 280 90.2 L 290 97.5 L 300 106.1 L 310 115.8 L 320 126.6 L 330 138.1 L 340 150.0 L 350 161.9 L 360 173.4 L 370 184.2 L 380 193.9 L 390 202.5 L 400 209.8 L 410 215.9 L 420 220.9 L 430 225.0 L 440 228.3 L 450 230.9 L 460 233.0 L 470 234.6 L 480 235.8 L 490 236.8 L 500 237.5 L 510 238.1 L 520 238.5 L 530 238.9 L 540 239.1 L 550 239.3 L 560 239.5 L 570 239.6 L 580 239.7 L 590 239.8" fill="none" style="stroke: var(--accent, #2563eb)" stroke-width="2.2" stroke-dasharray="7 4" />
+
+  <circle cx="340" cy="150" r="4.5" />
+
+  <!-- 图例 -->
+  <line x1="432" y1="73" x2="468" y2="73" style="stroke: currentColor" stroke-width="1.8" />
+  <text x="478" y="78"><tspan font-style="italic">T</tspan> 趋于 0</text>
+  <line x1="432" y1="99" x2="468" y2="99" style="stroke: var(--accent, #2563eb)" stroke-width="2.2" />
+  <text x="478" y="104"><tspan font-style="italic">k</tspan><tspan font-size="10" dy="3">B</tspan><tspan font-style="italic" dy="-3">T</tspan> = 0.05<tspan font-style="italic">μ</tspan></text>
+  <line x1="432" y1="125" x2="468" y2="125" style="stroke: var(--accent, #2563eb)" stroke-width="2.2" stroke-dasharray="7 4" />
+  <text x="478" y="130"><tspan font-style="italic">k</tspan><tspan font-size="10" dy="3">B</tspan><tspan font-style="italic" dy="-3">T</tspan> = 0.15<tspan font-style="italic">μ</tspan></text>
+</svg>

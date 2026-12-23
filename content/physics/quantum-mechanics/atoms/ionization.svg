@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 356" width="680" height="356" font-size="14" fill="currentColor">
+  <!-- 横轴：第 Z 号元素在 x = 56 + 31(Z − 1)。纵轴：0 在 y = 300，每 1 eV 画 10。
+       实测第一电离能（eV）：H 13.60、He 24.59、Li 5.39、Be 9.32、B 8.30、C 11.26、N 14.53、O 13.62、F 17.42、Ne 21.56、
+       Na 5.14、Mg 7.65、Al 5.99、Si 8.15、P 10.49、S 10.36、Cl 12.97、Ar 15.76、K 4.34、Ca 6.11。
+       竖虚线在稀有气体和下一个碱金属的正中：x = 102.5、350.5、598.5。 -->
+  <g fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.4" stroke-dasharray="4 4">
+    <path d="M102.5 40V300M350.5 40V300M598.5 40V300"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.2">
+    <path d="M40 34V300H664M35 250H40M35 200H40M35 150H40M35 100H40M35 50H40"/>
+  </g>
+  <g text-anchor="end">
+    <text x="31" y="305">0</text>
+    <text x="31" y="255">5</text>
+    <text x="31" y="205">10</text>
+    <text x="31" y="155">15</text>
+    <text x="31" y="105">20</text>
+    <text x="31" y="55">25</text>
+  </g>
+  <text x="8" y="22">拿走第一个电子要的能量（eV）</text>
+  <path d="M56 164L87 54.1L118 246.1L149 206.8L180 217L211 187.4L242 154.7L273 163.8L304 125.8L335 84.4L366 248.6L397 223.5L428 240.1L459 218.5L490 195.1L521 196.4L552 170.3L583 142.4L614 256.6L645 238.9" fill="none" stroke-width="2" style="stroke: var(--accent, #2563eb)"/>
+  <g stroke="none" style="fill: var(--accent, #2563eb)">
+    <circle cx="56" cy="164" r="4"/>
+    <circle cx="87" cy="54.1" r="4"/>
+    <circle cx="118" cy="246.1" r="4"/>
+    <circle cx="149" cy="206.8" r="4"/>
+    <circle cx="211" cy="187.4" r="4"/>
+    <circle cx="242" cy="154.7" r="4"/>
+    <circle cx="304" cy="125.8" r="4"/>
+    <circle cx="335" cy="84.4" r="4"/>
+    <circle cx="366" cy="248.6" r="4"/>
+    <circle cx="397" cy="223.5" r="4"/>
+    <circle cx="459" cy="218.5" r="4"/>
+    <circle cx="490" cy="195.1" r="4"/>
+    <circle cx="552" cy="170.3" r="4"/>
+    <circle cx="583" cy="142.4" r="4"/>
+    <circle cx="614" cy="256.6" r="4"/>
+    <circle cx="645" cy="238.9" r="4"/>
+  </g>
+  <g stroke-width="2.2" style="stroke: var(--accent, #2563eb); fill: var(--bg, #ffffff)">
+    <circle cx="180" cy="217" r="5"/>
+    <circle cx="273" cy="163.8" r="5"/>
+    <circle cx="428" cy="240.1" r="5"/>
+    <circle cx="521" cy="196.4" r="5"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="85" y="42">24.6</text>
+    <text x="118" y="269">5.4</text>
+    <text x="327" y="74">21.6</text>
+    <text x="368" y="271">5.1</text>
+    <text x="575" y="132">15.8</text>
+    <text x="620" y="279">4.3</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="56" y="320">H</text>
+    <text x="87" y="320">He</text>
+    <text x="118" y="320">Li</text>
+    <text x="149" y="320">Be</text>
+    <text x="180" y="320">B</text>
+    <text x="211" y="320">C</text>
+    <text x="242" y="320">N</text>
+    <text x="273" y="320">O</text>
+    <text x="304" y="320">F</text>
+    <text x="335" y="320">Ne</text>
+    <text x="366" y="320">Na</text>
+    <text x="397" y="320">Mg</text>
+    <text x="428" y="320">Al</text>
+    <text x="459" y="320">Si</text>
+    <text x="490" y="320">P</text>
+    <text x="521" y="320">S</text>
+    <text x="552" y="320">Cl</text>
+    <text x="583" y="320">Ar</text>
+    <text x="614" y="320">K</text>
+    <text x="645" y="320">Ca</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="71.5" y="344">第 1 行</text>
+    <text x="226.5" y="344">第 2 行</text>
+    <text x="474.5" y="344">第 3 行</text>
+    <text x="630" y="344">第 4 行</text>
+  </g>
+</svg>
