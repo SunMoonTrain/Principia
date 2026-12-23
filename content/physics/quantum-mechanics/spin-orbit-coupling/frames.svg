@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" font-size="15" fill="currentColor">
+  <!-- 两幅的圆半径都是 85。左圆心 (165,150) 是原子核，右圆心 (475,150) 是电子。
+       左：电子在 (250,150)，速度向上；右：原子核在 (390,150)，速度向下。两边都是逆时针。 -->
+  <text x="165" y="28" text-anchor="middle">在原子核看来</text>
+  <text x="475" y="28" text-anchor="middle">在电子看来</text>
+  <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4">
+    <circle cx="165" cy="150" r="85"/>
+    <circle cx="475" cy="150" r="85"/>
+  </g>
+  <!-- 圆周上的转向箭头：左圆顶端向左，右圆底端向右 -->
+  <path d="M171 59L159 65L171 71Z"/>
+  <path d="M469 229L481 235L469 241Z"/>
+  <!-- 左：原子核 -->
+  <circle cx="165" cy="150" r="13" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  <path d="M158 150L172 150M165 143L165 157" stroke="currentColor" stroke-width="1.8" fill="none"/>
+  <text x="165" y="186" text-anchor="middle">原子核</text>
+  <circle cx="250" cy="150" r="7"/>
+  <text x="264" y="172">电子</text>
+  <!-- 右：电子 -->
+  <circle cx="475" cy="150" r="7"/>
+  <text x="475" y="180" text-anchor="middle">电子</text>
+  <circle cx="390" cy="150" r="13" fill="var(--bg, #fff)" stroke="currentColor" stroke-width="1.8"/>
+  <path d="M383 150L397 150M390 143L390 157" stroke="currentColor" stroke-width="1.8" fill="none"/>
+  <text x="370" y="142" text-anchor="end">原子核</text>
+  <!-- 速度 -->
+  <g stroke="var(--accent, #2563eb)" stroke-width="2.2" fill="none">
+    <path d="M250 143L250 95"/>
+    <path d="M390 163L390 205"/>
+  </g>
+  <g fill="var(--accent, #2563eb)">
+    <path d="M244 97L250 83L256 97Z"/>
+    <path d="M384 203L390 217L396 203Z"/>
+    <text x="262" y="98" font-weight="bold">v</text>
+    <text x="378" y="212" text-anchor="end">−<tspan font-weight="bold">v</tspan></text>
+  </g>
+  <!-- 指向眼睛的记号 -->
+  <g fill="none" stroke="currentColor" stroke-width="1.6">
+    <circle cx="150" cy="112" r="8"/>
+    <circle cx="462" cy="112" r="8"/>
+  </g>
+  <circle cx="150" cy="112" r="2.4"/>
+  <circle cx="462" cy="112" r="2.4"/>
+  <text x="165" y="118" font-weight="bold">L</text>
+  <text x="477" y="118" font-weight="bold">B</text>
+  <g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="228" cy="277" r="8"/></g>
+  <circle cx="228" cy="277" r="2.4"/>
+  <text x="244" y="282">表示垂直纸面，指向你</text>
+</svg>

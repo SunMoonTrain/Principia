@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-size="14" fill="currentColor">
+  <!-- 横轴：θ 从 0 到 180°，x = 90 + θ/180×500。竖轴：E 从 -1 到 1，y = 190 - 140E。
+       45° 处 x = 215，135° 处 x = 465，90° 处 x = 340。 -->
+  <g fill="none" stroke="currentColor" stroke-width="1">
+    <path d="M90 344L90 36M90 190L612 190"/>
+    <path d="M85 50L90 50M85 330L90 330M215 186L215 194M340 186L340 194M465 186L465 194M590 186L590 194"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.35" stroke-dasharray="2 4">
+    <path d="M215 194L215 330M465 186L465 50M90 330L590 330M90 50L590 50"/>
+  </g>
+  <path d="M90 330L590 50" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="8 5"/>
+  <path d="M90.0 330.0L98.3 329.8L106.7 329.2L115.0 328.3L123.3 326.9L131.7 325.2L140.0 323.1L148.3 320.7L156.7 317.9L165.0 314.7L173.3 311.2L181.7 307.4L190.0 303.3L198.3 298.8L206.7 294.0L215.0 289.0L223.3 283.7L231.7 278.1L240.0 272.3L248.3 266.2L256.7 260.0L265.0 253.6L273.3 246.9L281.7 240.2L290.0 233.3L298.3 226.2L306.7 219.1L315.0 211.9L323.3 204.6L331.7 197.3L340.0 190.0L348.3 182.7L356.7 175.4L365.0 168.1L373.3 160.9L381.7 153.8L390.0 146.7L398.3 139.8L406.7 133.1L415.0 126.4L423.3 120.0L431.7 113.8L440.0 107.7L448.3 101.9L456.7 96.3L465.0 91.0L473.3 86.0L481.7 81.2L490.0 76.7L498.3 72.6L506.7 68.8L515.0 65.3L523.3 62.1L531.7 59.3L540.0 56.9L548.3 54.8L556.7 53.1L565.0 51.7L573.3 50.8L581.7 50.2L590.0 50.0" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.5"/>
+  <circle cx="215" cy="288.99" r="4.5" fill="var(--accent, #2563eb)"/>
+  <circle cx="465" cy="91.01" r="4.5" fill="var(--accent, #2563eb)"/>
+  <circle cx="215" cy="260" r="4.5"/>
+  <circle cx="465" cy="120" r="4.5"/>
+  <text x="78" y="55" text-anchor="end">1</text>
+  <text x="78" y="195" text-anchor="end">0</text>
+  <text x="78" y="335" text-anchor="end">−1</text>
+  <text x="90" y="26" text-anchor="middle" font-style="italic">E</text>
+  <text x="620" y="195" font-style="italic">θ</text>
+  <text x="215" y="178" text-anchor="middle">45°</text>
+  <text x="352" y="212">90°</text>
+  <text x="465" y="212" text-anchor="middle">135°</text>
+  <text x="590" y="212" text-anchor="middle">180°</text>
+  <text x="228" y="306">−0.71</text>
+  <text x="204" y="253" text-anchor="end">−0.50</text>
+  <text x="452" y="84" text-anchor="end">0.71</text>
+  <text x="476" y="139">0.50</text>
+  <g>
+    <path d="M330 362L370 362" stroke="var(--accent, #2563eb)" stroke-width="2.5"/>
+    <text x="380" y="367">单态，E = −cos θ</text>
+    <path d="M110 362L150 362" stroke="currentColor" stroke-width="2" stroke-dasharray="8 5"/>
+    <text x="160" y="367">一种指令卡</text>
+  </g>
+</svg>

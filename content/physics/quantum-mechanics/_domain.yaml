@@ -1442,3 +1442,39 @@ glossary:
       一个状态按$e^{-t/\tau}$衰变时，$\Gamma=\frac\hbar\tau$是它的能级宽度，$\tau$是平均寿命。它是能量，衰变以后末态的能量大约散开这么宽。
     definedIn: physics.quantum-mechanics.fermi-golden-rule
     anchor: def-level-width
+  - id: physics.quantum-mechanics.local-hidden-variables
+    zh: |
+      局域隐变量
+    en: |
+      local hidden variables
+    brief: |
+      设想每对粒子出发时带着的一份资料。它和本边选的方向定死本边的读数，不管另一边选什么。各种资料占的比例也和选法无关。
+    definedIn: physics.quantum-mechanics.entanglement
+    anchor: def-local-hidden-variables
+  - id: physics.quantum-mechanics.bell-inequality
+    zh: |
+      贝尔不等式
+    en: |
+      Bell inequality
+    brief: |
+      由局域隐变量的几条假设推出、对两边读数的关联或概率所作的限制。量子力学的有些纠缠态会违反它，实验也看到了违反。
+    definedIn: physics.quantum-mechanics.entanglement
+    anchor: def-bell-inequality
+  - id: physics.quantum-mechanics.spin-orbit-coupling
+    zh: |
+      自旋-轨道耦合
+    en: |
+      spin–orbit coupling
+    brief: |
+      电场给出的中心势$V(r)$里，电子的自旋和轨道角动量之间的作用，能量正比于$\frac1r\dv Vr\,\hat{\vb L}\cdot\hat{\vb S}$。它把${l\ge1}$的能级分成两级。
+    definedIn: physics.quantum-mechanics.spin-orbit-coupling
+    anchor: def-spin-orbit
+  - id: physics.quantum-mechanics.thomas-precession
+    zh: |
+      托马斯进动
+    en: |
+      Thomas precession
+    brief: |
+      粒子的速度方向在变时，跟着它走、自己不另外加转动的参考系，在惯性系看来也会转。这是相对论的效应，和磁矩无关。
+    definedIn: physics.quantum-mechanics.spin-orbit-coupling
+    anchor: def-thomas-precession
