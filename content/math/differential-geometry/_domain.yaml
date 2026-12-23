@@ -662,3 +662,66 @@ glossary:
       度规$g$（对称、非退化），在每一点都既有使${g(v,v)>0}$的切向量$v$，又有使${g(v,v)<0}$的；如$\R^2$上的${\dd t^2-\dd x^2}$。也叫不定度量。
     definedIn: math.differential-geometry.riemannian-metrics
     anchor: def-pseudo-metric
+  - id: math.differential-geometry.exterior-derivative
+    zh: |
+      外微分
+    en: |
+      exterior derivative
+    brief: |
+      把$k$形式变成${(k+1)}$形式的求导$\dd$：在坐标卡里，每个系数换成它的微分，放在最前面作外积；结果和坐标卡无关。作两次得零。
+    definedIn: math.differential-geometry.exterior-derivative
+    anchor: def-exterior-derivative
+  - id: math.differential-geometry.closed-form
+    zh: |
+      闭形式
+    en: |
+      closed form
+    brief: |
+      外微分处处是零的微分形式，${\dd\omega=0}$。恰当形式都是闭的；闭的不一定恰当，要看它定义在什么样的区域上。
+    definedIn: math.differential-geometry.exterior-derivative
+    anchor: def-closed-exact
+  - id: math.differential-geometry.exact-form
+    zh: |
+      恰当形式
+    en: |
+      exact form
+    brief: |
+      能写成${\omega=\dd\eta}$的微分形式，$\eta$和$\omega$定义在同一片区域上，次数少一。1 形式恰当，就是它等于某个光滑函数的微分。
+    definedIn: math.differential-geometry.exterior-derivative
+    anchor: def-closed-exact
+  - id: math.differential-geometry.poincare-lemma
+    zh: |
+      庞加莱引理
+    en: |
+      Poincaré lemma
+    brief: |
+      在$\R^n$的星形开集上，次数至少是$1$的闭形式都恰当。星形是说：有一个中心，每一点和它的连线段都在开集里。
+    definedIn: math.differential-geometry.exterior-derivative
+    anchor: thm-poincare-lemma
+  - id: math.differential-geometry.connection
+    zh: |
+      联络
+    en: |
+      connection
+    brief: |
+      光滑流形上的规则$\nabla$，由向量场$X$、$Y$得向量场$\nabla_XY$：对$X$可加、能提出函数，对$Y$可加、合乎乘积的求导法则。它约定箭怎样沿曲线搬。
+    definedIn: math.differential-geometry.levi-civita-connection
+    anchor: def-connection
+  - id: math.differential-geometry.levi-civita-connection
+    zh: |
+      列维-奇维塔联络
+    en: |
+      Levi-Civita connection
+    brief: |
+      度规$g$定下的那个联络：无挠，并且平行移动保持$g$。这样的恰有一个，不要求$g$正定；曲面上就是求导再投影。
+    definedIn: math.differential-geometry.levi-civita-connection
+    anchor: thm-levi-civita
+  - id: math.differential-geometry.torsion-tensor
+    zh: |
+      挠率张量
+    en: |
+      torsion tensor
+    brief: |
+      联络$\nabla$的$(1,2)$型张量场${T(X,Y)=\nabla_XY-\nabla_YX-[X,Y]}$；处处为零，就是坐标系数${\Gamma^k_{ij}=\Gamma^k_{ji}}$。和曲线的挠率是两回事。
+    definedIn: math.differential-geometry.levi-civita-connection
+    anchor: def-torsion-free

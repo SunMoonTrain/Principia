@@ -93,3 +93,48 @@ glossary:
       单位质量的引力势能，记作$\Phi$，满足$\vb g=-\nabla\Phi$；取无穷远处为零时，质量为$M$的质点外$\Phi=-\frac{GM}r$。
     definedIn: physics.general-relativity.gravitational-redshift
     anchor: def-gravitational-potential
+  - id: physics.general-relativity.spacetime-metric
+    zh: |
+      时空度规
+    en: |
+      spacetime metric
+    brief: |
+      四维时空上号差处处是$(+,-,-,-)$的度规。${\dd s^2=g_{\mu\nu}\,\dd x^\mu\,\dd x^\nu}$是相邻两个事件的间隔。
+    definedIn: physics.general-relativity.spacetime-metric
+    anchor: def-spacetime-metric
+  - id: physics.general-relativity.coordinate-time
+    zh: |
+      坐标时
+    en: |
+      coordinate time
+    brief: |
+      一套时空坐标里用来标时刻的坐标${t=\frac{x^0}c}$。它是事件的标签，不一定是哪只钟的读数。
+    definedIn: physics.general-relativity.spacetime-metric
+    anchor: def-coordinate-time
+  - id: physics.general-relativity.static-spacetime
+    zh: |
+      静态时空
+    en: |
+      static spacetime
+    brief: |
+      每一点附近都能给同一个$t$配上空间坐标，使${g_{00}>0}$，${g_{0i}=0}$，全部$g_{\mu\nu}$都不含$t$的时空。这样的坐标叫静态坐标。
+    definedIn: physics.general-relativity.spacetime-metric
+    anchor: def-static-spacetime
+  - id: physics.general-relativity.proper-distance
+    zh: |
+      固有距离
+    en: |
+      proper distance
+    brief: |
+      静态坐标里，$t$相同的相邻两点相距$\sqrt{-g_{ij}\,\dd x^i\,\dd x^j}$，沿曲线加起来。它是相对坐标静止的尺一把把接起来量到的。
+    definedIn: physics.general-relativity.spacetime-metric
+    anchor: def-proper-distance
+  - id: physics.general-relativity.areal-radius
+    zh: |
+      面积半径
+    en: |
+      areal radius
+    brief: |
+      球对称的时空里，一层球面的大圆周长除以$2\pi$，球面面积是$4\pi r^2$。它一般不是到中心的距离。
+    definedIn: physics.general-relativity.spacetime-metric
+    anchor: def-areal-radius

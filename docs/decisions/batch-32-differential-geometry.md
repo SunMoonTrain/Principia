@@ -23,6 +23,8 @@
   - `tensor-fields` 留的（2026-12-23）：情境另归它：正弦投影、斜锯的木板、转盘的速度场、屏幕上的飞机航向。换法、由分量造张量、一张卡里全为零就处处为零，引 `#thm-tensor-change`、`#thm-tensor-by-components`、`#thm-tensor-equation`；`#thm-cutoff` 只保证在一点为 1、在卡内一个闭集外为 0，单位分解要在一片上恒为 1，得另造。`riemann-curvature` 引 `#def-vector-valued-tensor` 时，$R(\partial_i,\partial_j)\partial_k=R^l{}_{kij}\partial_l$要按$Z$、$X$、$Y$的次序喂，写明一句。`levi-civita-connection`：第 8 题（4）已在极坐标里凑出修正，回指，别再当思考题问。
   - 情境归属另补：`differential-forms`：地球内部分格；`riemannian-metrics`：河滩、省油墨、CIELAB 和 2022 年的灰色实验、伽利略变换下的$\dd t^2$。球面上距离圈的周长$2\pi\sin r$、「要找由度规算出、换坐标不变的量」，`riemannian-metrics` 第 7 题已得出，`riemann-curvature`、`ricci-curvature` 从那里接；双曲半平面的平移、放大、反演是等距，在它第 6 题，`lie-derivative` 回指。
   - `gauss-bonnet`（2026-12-23）：第 3.2 节第 8 条「处处的$K$都变」说满了。局部公式的条件：每段连同两端二阶导数连续、速度不为 0、接头不是尖点；一张参数化放不下引 `#thm-gauss-bonnet-patches`（「带边界的公式」专指它）。箭转过的角只定到$2\pi$的整数倍。转角定理、好的三角剖分、$F=0$的参数化存在，那里都没有证。整体形式只管$\R^3$里紧致、连通的正则曲面。
+  - 第 6 波初审留的（2026-12-23）：第 3.9 节、第 9.1 节第 6 条「$\omega$是奇数次、或者维数不超过 4 时$\dd(\omega\wedge\omega)=0$」漏了 0 次，要写「次数至少是 1」。第 3.11 节没有说区域的面积怎么来，`integration-on-manifolds` 正文补定义；单位分解对紧致集$K$陈述。第 5 节第 2 条给「平行移动」拟的简介「保持内积」只对与度规相容的联络成立，收尾时改。
+  - 情境归属另补：`exterior-derivative`：蓄电池的电动势、跟着地球转的空气、埃舍尔的楼梯、货币兑换；`integration-on-manifolds`：断层扫描、扭半圈的滤布。
 
 文中约定：
 

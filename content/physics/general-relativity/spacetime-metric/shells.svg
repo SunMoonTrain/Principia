@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 286" width="600" height="286" font-size="14" fill="currentColor">
+  <!-- 两层球面的切面，照面积半径 r 画：1 千米 = 60 像素。圆心 (160, 143) 不画点，那里不在这块时空里 -->
+  <g fill="none" stroke="currentColor" stroke-width="2">
+    <circle cx="160" cy="143" r="60" />
+    <circle cx="160" cy="143" r="120" />
+  </g>
+  <path d="M220 143 H280" stroke="var(--accent, #2563eb)" stroke-width="3.6" />
+  <g fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.6">
+    <path d="M239.8 53.4 H330" />
+    <path d="M250 149 V163 H330" />
+    <path d="M202.4 185.4 L236 233 H330" />
+  </g>
+  <text x="336" y="50">外层：周长 12.57 千米</text>
+  <text x="336" y="72">除以 2π，<tspan font-style="italic">r</tspan> 是 2 千米</text>
+  <text x="336" y="160">沿半径用尺量</text>
+  <text x="336" y="182">两层相隔 1.69 千米</text>
+  <text x="336" y="230">内层：周长 6.28 千米</text>
+  <text x="336" y="252">除以 2π，<tspan font-style="italic">r</tspan> 是 1 千米</text>
+</svg>
