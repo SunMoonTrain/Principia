@@ -423,7 +423,7 @@ glossary:
     en: |
       chain rule
     brief: |
-      $\bigl(f(g(x))\bigr)'=f'(g(x))\,g'(x)$：复合函数的导数是外层导数（在$g(x)$处取值）乘里层导数。
+      里外两层都可导时，$\bigl(f(g(x))\bigr)'=f'(g(x))\,g'(x)$：复合函数的导数是外层导数（在$g(x)$处取值）乘里层导数。
     definedIn: math.calculus.chain-rule
     anchor: thm-chain-rule
   - id: math.calculus.local-maximum
@@ -504,7 +504,7 @@ glossary:
     en: |
       Leibniz rule
     brief: |
-      乘积的$n$阶导数$(uv)^{(n)}=\sum_{k=0}^n\binom nku^{(n-k)}v^{(k)}$，系数是二项式系数。
+      $u$、$v$都$n$阶可导时，$(uv)^{(n)}=\sum_{k=0}^n\binom nku^{(n-k)}v^{(k)}$，系数是二项式系数。
     definedIn: math.calculus.higher-derivatives
     anchor: thm-leibniz
   - id: math.calculus.hyperbolic-sine
@@ -573,7 +573,7 @@ glossary:
     en: |
       mean value theorem
     brief: |
-      $f$在$[a,b]$上连续、在$(a,b)$内可导时，有$\xi\in(a,b)$使$f(b)-f(a)=f'(\xi)(b-a)$：某处切线平行于弦。
+      $f$在$[a,b]$上连续、在$(a,b)$内可导时，有$\xi\in(a,b)$使$f(b)-f(a)=f'(\xi)(b-a)$：中间某处切线的斜率等于弦的斜率。
     definedIn: math.calculus.mean-value-theorem
     anchor: thm-mean-value
   - id: math.calculus.antiderivative
@@ -744,7 +744,7 @@ glossary:
     en: |
       additivity over intervals
     brief: |
-      $\int_a^bf(x)\,\dd x=\int_a^cf(x)\,\dd x+\int_c^bf(x)\,\dd x$，对$a$、$b$、$c$的任何顺序都成立。
+      $f$在含有$a$、$b$、$c$的闭区间上可积时，$\int_a^bf(x)\,\dd x=\int_a^cf(x)\,\dd x+\int_c^bf(x)\,\dd x$，三个数的次序不限。
     definedIn: math.calculus.integral-properties
     anchor: thm-additivity
   - id: math.calculus.integral-monotonicity
@@ -753,7 +753,7 @@ glossary:
     en: |
       monotonicity of the integral
     brief: |
-      $a<b$、处处$f\le g$时，$\int_a^bf(x)\,\dd x\le\int_a^bg(x)\,\dd x$；由它得到估值$m(b-a)\le\int_a^bf(x)\,\dd x\le M(b-a)$。
+      $a<b$，$f$、$g$可积且处处$f\le g$时，$\int_a^bf(x)\,\dd x\le\int_a^bg(x)\,\dd x$；由它得到积分的估值。
     definedIn: math.calculus.integral-properties
     anchor: thm-monotone-integral
   - id: math.calculus.integral-mean-value-theorem
@@ -771,7 +771,7 @@ glossary:
     en: |
       average value
     brief: |
-      $f$在$[a,b]$上的平均值是$\frac1{b-a}\int_a^bf(x)\,\dd x$；连续函数在区间上取得到它。
+      $f$在$[a,b]$上可积时，平均值是$\frac1{b-a}\int_a^bf(x)\,\dd x$；$f$连续时，在区间上取得到它。
     definedIn: math.calculus.integral-properties
     anchor: def-average-value
   - id: math.calculus.variable-upper-limit-integral
@@ -834,7 +834,7 @@ glossary:
     en: |
       L'Hôpital's rule
     brief: |
-      $\frac fg$是$\frac00$型或$\frac\infty\infty$型，$\frac{f'}{g'}$的极限是$L$时，$\frac fg$的极限也是$L$。
+      $\frac fg$是$\frac00$或$\frac\infty\infty$型，附近可导且$g'\ne0$；$\frac{f'}{g'}$的极限是$L$时，$\frac fg$的极限也是$L$。
     definedIn: math.calculus.lhopital
     anchor: thm-lhopital
   - id: math.calculus.first-derivative-test

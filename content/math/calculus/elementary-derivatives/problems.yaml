@@ -1,108 +1,240 @@
 - id: p1
   tier: easy
   statement: |
-    $f(x)=3^x$，求$f'(2)$。
+    $f(x)=3^x$，求$f'(2)$。（可以填精确的式子，也可以保留两位小数）
   answer:
     type: number
     value: 9*ln(3)
+  tolerance: { abs: 0.005 }
   hints:
     - |
-      $(a^x)'=a^x\ln a$。
+      这是指数函数，变量在指数上。用${(a^x)'=a^x\ln a}$。
     - |
-      $f'(x)=3^x\ln3$。
+      ${f'(x)=3^x\ln3}$。
     - |
-      $f'(2)=9\ln3\approx9.888$。
+      代入${x=2}$，得${f'(2)=9\ln3\approx9.89}$。
   solution: |
-    $f'(x)=3^x\ln3$，所以$f'(2)=9\ln3\approx9.888$。
+    ${f'(x)=3^x\ln3}$，所以${f'(2)=9\ln3\approx9.89}$。
+
+    错写成${x\cdot3^{x-1}}$，会得到$6$。
 
 - id: p2
   tier: easy
   statement: |
-    $f(x)=\sqrt[3]{x^2}$（$x>0$），求$f'(8)$。
+    $f(x)=\sqrt[3]{x^2}$（${x>0}$），求$f'(8)$。（除不尽的写成分数）
   answer:
     type: number
     value: 1/3
   hints:
     - |
-      把$f$写成实数次幂$x^{\frac23}$，用$(x^a)'=ax^{a-1}$。
+      把$f$写成实数次幂$x^{\frac23}$，用${(x^a)'=ax^{a-1}}$。
     - |
-      $f'(x)=\frac23x^{-\frac13}$。
+      ${f'(x)=\frac23x^{-\frac13}}$。
     - |
-      $8^{-\frac13}=\frac12$，所以$f'(8)=\frac23\cdot\frac12=\frac13$。
+      ${8^{-\frac13}=\frac12}$，所以${f'(8)=\frac23\cdot\frac12=\frac13}$。
   solution: |
-    $f(x)=x^{\frac23}$，$f'(x)=\frac23x^{-\frac13}$，所以$f'(8)=\frac23\cdot\frac12=\frac13$。
+    ${f(x)=x^{\frac23}}$，所以${f'(x)=\frac23x^{-\frac13}}$。
+
+    $8$的立方根是$2$，${8^{-\frac13}=\frac12}$。所以${f'(8)=\frac23\cdot\frac12=\frac13}$。
 
 - id: p3
   tier: medium
   statement: |
-    $f(x)=\frac{\sin x}{1+\cos x}$，求$f'\bigl(\frac\pi3\bigr)$。
+    $f(x)=\frac{\sin x}{1+\cos x}$，求$f'\bigl(\frac\pi3\bigr)$。（除不尽的写成分数）
   answer:
     type: number
     value: 2/3
   hints:
     - |
-      用商法则（quotient rule），分子里用$\sin^2x+\cos^2x=1$化简。
+      用商法则（quotient rule），再用${\sin^2x+\cos^2x=1}$化简分子。
     - |
-      $f'(x)=\frac{\cos x(1+\cos x)+\sin^2x}{(1+\cos x)^2}=\frac{1+\cos x}{(1+\cos x)^2}$。
+      由商法则，
+
+      $$
+      f'(x)=\frac{\cos x(1+\cos x)+\sin^2x}{(1+\cos x)^2}=\frac{1+\cos x}{(1+\cos x)^2}.
+      $$
     - |
-      $f'(x)=\frac1{1+\cos x}$，$f'\bigl(\frac\pi3\bigr)=\frac1{1+\frac12}=\frac23$。
+      约分得${f'(x)=\frac1{1+\cos x}}$。${\cos\frac\pi3=\frac12}$，所以
+
+      $$
+      f'\Bigl(\frac\pi3\Bigr)=\frac1{1+\frac12}=\frac23 .
+      $$
   solution: |
-    $f'(x)=\frac{\cos x(1+\cos x)-\sin x\cdot(-\sin x)}{(1+\cos x)^2}=\frac{\cos x+1}{(1+\cos x)^2}=\frac1{1+\cos x}$，所以$f'\bigl(\frac\pi3\bigr)=\frac23$。
+    由商法则，分子是
+
+    $$
+    \cos x(1+\cos x)-\sin x\cdot(-\sin x)=\cos x+\cos^2x+\sin^2x=1+\cos x .
+    $$
+
+    分母是$(1+\cos x)^2$，约分得${f'(x)=\frac1{1+\cos x}}$。
+
+    ${\cos\frac\pi3=\frac12}$，所以${f'\bigl(\frac\pi3\bigr)=\frac23}$。
 
 - id: p4
   tier: medium
   statement: |
-    常数$a>1$取什么值时，曲线$y=a^x$和直线$y=x$相切？
+    常数${a>1}$取什么值时，曲线$y=a^x$和直线${y=x}$相切？（可以填精确的式子，也可以保留三位小数）
   answer:
     type: number
     value: e^(1/e)
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      设切点的横坐标是$t$：切点在直线上，并且曲线在那里的切线斜率是$1$。
+      设切点的横坐标是$t$。切点在直线上，曲线在那里的切线斜率是$1$。
     - |
-      $a^t=t$，$a^t\ln a=1$。两式相除得$t\ln a=1$。
+      两个条件是${a^t=t}$和${a^t\ln a=1}$。把第一个代进第二个，得${t\ln a=1}$。
     - |
-      $a^t=e^{t\ln a}=e$，所以$t=e$，$\ln a=\frac1e$，$a=e^{\frac1e}\approx1.4447$。
+      由${t\ln a=1}$，${a^t=e^{t\ln a}=e}$。而${a^t=t}$，所以${t=e}$。于是${\ln a=\frac1e}$，${a=e^{\frac1e}\approx1.445}$。
   solution: |
-    设切点为$(t,t)$，则$a^t=t$，并且$(a^x)'=a^x\ln a$在$t$处等于$1$：$a^t\ln a=1$。所以$t\ln a=1$，$a^t=e^{t\ln a}=e$，于是$t=e$，$\ln a=\frac1e$，$a=e^{\frac1e}\approx1.4447$。
+    设切点为$(t,t)$。相切要求两件事：
+
+    - 切点在曲线上：${a^t=t}$。
+    - 曲线在那里的斜率等于直线的斜率：${a^t\ln a=1}$。
+
+    把第一个代进第二个，得${t\ln a=1}$。于是${a^t=e^{t\ln a}=e}$。
+
+    再由${a^t=t}$，得${t=e}$。所以${\ln a=\frac1e}$，${a=e^{\frac1e}\approx1.445}$，切点是$(e,e)$。
 
 - id: p5
   tier: hard
   statement: |
-    （1）用和差化积公式$\sin(x+h)-\sin x=2\cos\bigl(x+\frac h2\bigr)\sin\frac h2$，重新推导$(\sin x)'=\cos x$。（2）用类似的公式推导$(\cos x)'=-\sin x$。（3）求$(\cot x)'$，这里$\cot x=\frac{\cos x}{\sin x}$。
+    （1）用和差化积公式
+
+    $$
+    \sin(x+h)-\sin x=2\cos\Bigl(x+\frac h2\Bigr)\sin\frac h2 ,
+    $$
+
+    重新推导${(\sin x)'=\cos x}$。
+
+    （2）用类似的公式推导${(\cos x)'=-\sin x}$。
+
+    （3）求$(\cot x)'$，这里${\cot x=\frac{\cos x}{\sin x}}$。
   hints:
     - |
-      （1）差商是$\cos\bigl(x+\frac h2\bigr)\cdot\frac{\sin(h/2)}{h/2}$，两个因子分别求极限。（2）$\cos(x+h)-\cos x=-2\sin\bigl(x+\frac h2\bigr)\sin\frac h2$。
-    - |
-      $\cos$连续，$\cos\bigl(x+\frac h2\bigr)\to\cos x$；令$u=\frac h2$，$\frac{\sin u}u\to1$。（3）用商法则。
-    - |
-      （1）$\frac{\sin(x+h)-\sin x}h=\cos\bigl(x+\frac h2\bigr)\cdot\frac{\sin(h/2)}{h/2}$。$h\to0$时第一个因子趋于$\cos x$（$\cos$连续），第二个因子由第一个重要极限和换元趋于$1$，所以导数是$\cos x$。
+      （1）写出差商（difference quotient），把它拆成两个因子的乘积，分别求极限（limit）。
 
-      （2）$\frac{\cos(x+h)-\cos x}h=-\sin\bigl(x+\frac h2\bigr)\cdot\frac{\sin(h/2)}{h/2}\to-\sin x$。
+      （2）余弦的和差化积公式是
 
-      （3）$(\cot x)'=\frac{-\sin x\cdot\sin x-\cos x\cdot\cos x}{\sin^2x}=-\frac1{\sin^2x}$，在$\sin x\ne0$的点成立。
+      $$
+      \cos(x+h)-\cos x=-2\sin\Bigl(x+\frac h2\Bigr)\sin\frac h2 .
+      $$
+
+      （3）用商法则。
+    - |
+      （1）差商是
+
+      $$
+      \cos\Bigl(x+\frac h2\Bigr)\cdot\frac{\sin(h/2)}{h/2}.
+      $$
+
+      余弦处处连续（continuous），第一个因子用这一点。第二个因子令${u=\frac h2}$。
+
+      （2）差商拆开以后，和第（1）问只差第一个因子。
+
+      （3）分子是${-\sin^2x-\cos^2x}$。
+    - |
+      （1）代入和差化积公式，差商是
+
+      $$
+      \frac{\sin(x+h)-\sin x}h=\frac{2\cos\bigl(x+\frac h2\bigr)\sin\frac h2}h=\cos\Bigl(x+\frac h2\Bigr)\cdot\frac{\sin(h/2)}{h/2}.
+      $$
+
+      让${h\to0}$：
+
+      - ${x+\frac h2\to x}$，余弦处处连续，所以第一个因子趋于$\cos x$。
+      - 令${u=\frac h2}$，则${u\to0}$且${u\ne0}$。由第一个重要极限，第二个因子${\frac{\sin u}u\to1}$。
+
+      所以${(\sin x)'=\cos x\cdot1=\cos x}$。
+
+      （2）由余弦的和差化积公式，
+
+      $$
+      \frac{\cos(x+h)-\cos x}h=-\sin\Bigl(x+\frac h2\Bigr)\cdot\frac{\sin(h/2)}{h/2}.
+      $$
+
+      正弦也处处连续，第一个因子趋于$-\sin x$，第二个因子趋于$1$。所以${(\cos x)'=-\sin x}$。
+
+      （3）在${\sin x\ne0}$的点，由商法则，
+
+      $$
+      (\cot x)'=\frac{(-\sin x)\cdot\sin x-\cos x\cdot\cos x}{\sin^2x}=-\frac{\sin^2x+\cos^2x}{\sin^2x}=-\frac1{\sin^2x}.
+      $$
+
+      和讲解里的推导比，第（1）问的办法只用到第一个重要极限，不用另外求${\frac{\cos h-1}h}$的极限。
   reference: |
     （1）差商$=\cos(x+\frac h2)\frac{\sin(h/2)}{h/2}\to\cos x$。这样不用$\frac{1-\cos h}{h}\to0$。
 
     （2）$-\sin(x+\frac h2)\frac{\sin(h/2)}{h/2}\to-\sin x$。
 
-    （3）$-\frac1{\sin^2x}$。
+    （3）$-\frac1{\sin^2x}$，在$\sin x\ne0$处。
 
 - id: p6
   tier: hard
   statement: |
-    （1）找一个多项式$P(x)$，使$\bigl(P(x)e^x\bigr)'=x^2e^x$。（2）证明满足（1）的多项式只有一个。（3）再找一个多项式$Q(x)$，使$\bigl(Q(x)e^x\bigr)'=x^3e^x$。
+    （1）找一个多项式$P(x)$，使${\bigl(P(x)e^x\bigr)'=x^2e^x}$。
+
+    （2）证明满足（1）的多项式只有一个。
+
+    （3）再找一个多项式$Q(x)$，使${\bigl(Q(x)e^x\bigr)'=x^3e^x}$。
   hints:
     - |
-      由乘积法则，$\bigl(Pe^x\bigr)'=(P'+P)e^x$，所以要求$P'+P=x^2$。$P$应当是几次多项式？
-    - |
-      设$P=ax^2+bx+c$，比较$P'+P$和$x^2$的系数。（2）两个解之差$R$满足$R'+R=0$；$R\ne0$时比较最高次项。
-    - |
-      （1）$P'+P=ax^2+(2a+b)x+(b+c)=x^2$，得$a=1$，$b=-2$，$c=2$，$P=x^2-2x+2$。
+      （1）用乘积法则（product rule）求出$(Pe^x)'$，两边约掉$e^x$。$P$应当是几次多项式？
 
-      （2）若$P_1$、$P_2$都满足，$R=P_1-P_2$满足$R'+R=0$。$R$不是零多项式时，$R'$的次数比$R$低（常数的导数是$0$），$R'+R$的最高次项就是$R$的最高次项，不为零，矛盾。所以$R=0$。
+      （2）设有两个，看它们的差满足什么等式。
 
-      （3）$Q'+Q=x^3$，同样比较系数得$Q=x^3-3x^2+6x-6$。验证：$Q'=3x^2-6x+6$，$Q'+Q=x^3$。
+      （3）照第（1）问的办法做。
+    - |
+      （1）要求${P'+P=x^2}$。设${P=ax^2+bx+c}$，比较两边的系数。
+
+      （2）两个解之差$R$满足${R'+R=0}$。如果$R$不是零多项式，比较最高次项。
+
+      （3）要求${Q'+Q=x^3}$，设$Q$是三次多项式。
+    - |
+      （1）由乘积法则，${(Pe^x)'=P'e^x+Pe^x=(P'+P)e^x}$。$e^x$不为$0$，所以要求${P'+P=x^2}$。
+
+      求导以后次数降低，所以$P$和右边一样，是二次的。设${P=ax^2+bx+c}$，则
+
+      $$
+      P'+P=ax^2+(2a+b)x+(b+c).
+      $$
+
+      它要等于$x^2$，比较各次项的系数，得
+
+      $$
+      a=1,\qquad 2a+b=0,\qquad b+c=0 .
+      $$
+
+      依次解得${b=-2}$，${c=2}$，即
+
+      $$
+      P(x)=x^2-2x+2 .
+      $$
+
+      （2）设$P_1$、$P_2$都满足（1）。照第（1）问，它们各自加上自己的导数，都等于$x^2$。两式相减，令${R=P_1-P_2}$，得${R'+R=0}$。
+
+      假设$R$不是零多项式，它的最高次项是$rx^n$，${r\ne0}$。求导以后，次数降低。如果$R$是常数，导数就是$0$。所以$R'+R$的最高次项仍是$rx^n$，不会是零多项式，矛盾。
+
+      所以$R$是零多项式，即${P_1=P_2}$，满足（1）的多项式只有一个。
+
+      （3）要求${Q'+Q=x^3}$。设${Q=ax^3+bx^2+cx+d}$，则
+
+      $$
+      Q'+Q=ax^3+(3a+b)x^2+(2b+c)x+(c+d).
+      $$
+
+      它要等于$x^3$，依次得
+
+      $$
+      a=1,\qquad b=-3,\qquad c=6,\qquad d=-6 ,
+      $$
+
+      即
+
+      $$
+      Q(x)=x^3-3x^2+6x-6 .
+      $$
+
+      验证一下：${Q'=3x^2-6x+6}$，和$Q$相加，正好剩下$x^3$。
   reference: |
     （1）$P=x^2-2x+2$。
 
@@ -115,22 +247,52 @@
   statement: |
     （1）$x$用角度时，$\sin x$的导数是什么？为什么微积分宁愿用弧度？
 
-    （2）在所有底数$a>0$里，为什么偏偏挑$e$当作「自然」的底？从$(a^x)'$和曲线$y=a^x$在$x=0$处的切线斜率说明。
+    （2）在所有底数${a>0}$里，为什么偏偏挑$e$当作「自然」的底？从$(a^x)'$和曲线$y=a^x$在${x=0}$处的切线斜率说明。
 
     （3）自然对数的「自然」又体现在哪里？看看$(\log_ax)'$。
   hints:
     - |
-      （1）角度制下第一个重要极限变成$\frac{\sin h^\circ}{h}\to\frac\pi{180}$。（2）$(a^x)'=a^x\ln a$，什么时候这个系数是$1$？
-    - |
-      （3）$(\log_ax)'=\frac1{x\ln a}$，什么时候没有多余的常数？
-    - |
-      （1）角度制下$(\sin x^\circ)'=\frac\pi{180}\cos x^\circ$，每求一次导就多一个$\frac\pi{180}$，求两次导就是$\bigl(\frac\pi{180}\bigr)^2$。弧度制让这个因子变成$1$，「弧长等于半径乘角」本身就是弧度制最自然的地方。
+      （1）先把$x$度换成弧度，再写差商。
 
-      （2）$(a^x)'=a^x\ln a$，只有$a=e$时系数$\ln a=1$，函数等于自己的导数；几何上，只有$y=e^x$在$x=0$处的切线斜率是$1$（和$y=x+1$相切）。别的底数都可以写成$a^x=e^{x\ln a}$，归到$e$。
+      （2）看定理 2 里$a^x$的导数，系数什么时候最简单？
 
-      （3）$(\log_ax)'=\frac1{x\ln a}$，只有以$e$为底时导数是干净的$\frac1x$。$\ln x$也是$\frac1x$「从$1$开始累积」的结果，这一点以后讲定积分时会看到。
+      （3）看定理 3 里$\log_ax$的导数，问同样的问题。
+    - |
+      （1）$x$度是$\frac{\pi x}{180}$弧度。记${t=\frac{\pi x}{180}}$，${k=\frac{\pi h}{180}}$，差商是
+
+      $$
+      \frac{\sin(t+k)-\sin t}{h},\qquad h=\frac{180}\pi k .
+      $$
+
+      （2）${(a^x)'=a^x\ln a}$，什么时候这个系数是$1$？${x=0}$处的斜率又是多少？
+
+      （3）${(\log_ax)'=\frac1{x\ln a}}$，什么时候没有多余的常数？
+    - |
+      （1）记$\sin x^\circ$为$x$度角的正弦。令${t=\frac{\pi x}{180}}$，${k=\frac{\pi h}{180}}$。于是${\sin x^\circ=\sin t}$，${h=\frac{180}\pi k}$，差商是
+
+      $$
+      \frac{\sin(x+h)^\circ-\sin x^\circ}h=\frac\pi{180}\cdot\frac{\sin(t+k)-\sin t}k .
+      $$
+
+      ${h\to0}$时${k\to0}$，后一个因子趋于${\cos t=\cos x^\circ}$。所以用角度时，
+
+      $$
+      (\sin x^\circ)'=\frac\pi{180}\cos x^\circ .
+      $$
+
+      每求一次导，就多出一个因子$\frac\pi{180}$。求两次，就是$\bigl(\frac\pi{180}\bigr)^2$，越积越多。用弧度时，这个因子是$1$，公式里不带多余的常数。
+
+      （2）${(a^x)'=a^x\ln a}$，系数是$\ln a$。它等于$1$，当且仅当${a=e}$。所以在所有$a^x$里，只有$e^x$的导数等于它自己。
+
+      几何上，${x=0}$处的高度都是$1$，切线斜率是$\ln a$。例如底数是$2$时约是$0.693$，不到$1$。底数是$3$时约是$1.099$，超过了$1$。只有${a=e}$时斜率正好是$1$，切线是${y=x+1}$。
+
+      别的底数都可以写成${a^x=e^{x\ln a}}$，归到$e$上来。
+
+      （3）${(\log_ax)'=\frac1{x\ln a}}$，只有以$e$为底时，导数才是干净的$\frac1x$。换成别的底，比如$10$，导数里就总带着一个常数${\frac1{\ln10}\approx0.434}$。
+
+      三问说的是同一件事：弧度和$e$，都是让求导公式里的常数变成$1$的那种选法。
   reference: |
-    （1）多出$\frac\pi{180}$，高阶导数里越积越多。
+    （1）多出$\frac\pi{180}$，再求一次导又多一个。
 
     （2）$\ln a=1\iff a=e$；$e^x$是自己的导数，在$0$处斜率为$1$。
 
@@ -146,15 +308,41 @@
     （3）反过来，是不是每个初等函数都是某个初等函数的导数？说说你的猜测。
   hints:
     - |
-      （1）乘积法则、商法则把导数写成了原来的函数和它们的导数的加减乘除。（2）看看$\sqrt x$在$0$处、$\sqrt[3]x$在$0$处。
-    - |
-      （3）试着找一个函数，它的导数是$\frac1x$；再试试$e^{-x^2}$，好找吗？
-    - |
-      （1）还是初等函数：乘积法则、商法则给出的式子只用到原来的函数、它们的导数和加减乘除。
+      （1）看看求导的四则运算法则，右边的式子里有什么。
 
-      （2）不一定。$\sqrt x$的定义域是$[0,+\infty)$，在$0$处差商是$\frac1{\sqrt h}$，不可导；$|x|=\sqrt{x^2}$在$0$处也不可导。初等函数在定义区间的内部大多可导，但可以有个别不可导的点。
+      （2）在带根号的函数里找。
 
-      （3）不是。$\frac1x$的原函数$\ln|x|$还是初等函数，可$e^{-x^2}$、$\frac{\sin x}{x}$找不到初等的原函数（这个事实的证明超出了微积分，这里不证）。求导把初等函数变成初等函数，倒过来就不一定。
+      （3）给几个初等函数，试着找出导数等于它的函数。
+    - |
+      （1）乘积法则、商法则的右边，只有原来的函数、它们的导数和加减乘除。
+
+      （2）看看$\sqrt x$和$\sqrt[3]x$在$0$处的差商。
+
+      （3）先试$\frac1x$，再试$e^{-x^2}$。后一个好找吗？
+    - |
+      （1）还是初等函数。设$u$、$v$和它们的导数都是初等函数。和、差、积、商的求导公式里，只出现这四个函数和加减乘除，得到的仍是初等函数。一步步加减乘除下去，每一步都是这样。
+
+      （2）不一定。看$\sqrt x$，定义域是$[0,+\infty)$。在$0$处只有右边，差商是
+
+      $$
+      \frac{\sqrt h-0}h=\frac1{\sqrt h},
+      $$
+
+      ${h\to0^+}$时它是无穷大（infinity），所以不可导。
+
+      不可导的点也可以在定义域的中间。$\sqrt{x^2}$是初等函数，它就是$|x|$。它在$0$处左导数是$-1$，右导数是$1$，所以不可导。
+
+      $\sqrt[3]x$在$0$处也不可导，差商${\frac{\sqrt[3]h}h=\frac1{\sqrt[3]{h^2}}}$是无穷大。
+
+      连续却是有保证的：初等函数在定义域里的每个区间上都连续。可导没有这样的保证。
+
+      （3）不是。
+
+      有的找得到。$\frac1x$是$\ln|x|$的导数，而${\ln|x|=\ln\sqrt{x^2}}$是初等函数。
+
+      有的找不到。$e^{-x^2}$和$\frac{\sin x}x$都是初等函数，可是没有哪个初等函数的导数等于它们。这是定理，证明超出了微积分，这里不证。猜到「有些初等函数怎么也找不到」，就算答对了。
+
+      所以表里的函数怎样加减乘除，求导以后都还是初等函数。倒过来走，却不一定走得通。
   reference: |
     （1）是。
 

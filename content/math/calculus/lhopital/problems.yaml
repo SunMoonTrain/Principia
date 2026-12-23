@@ -7,13 +7,19 @@
     value: 1/2
   hints:
     - |
-      $x\to0$时分子、分母都趋于$0$，是$\frac00$型（indeterminate form 0/0）。
+      ${x\to0}$时分子、分母都趋于$0$，是$\frac00$型（indeterminate form 0/0）。
     - |
       分子、分母各自求导，得$\frac{e^x-1}{2x}$，它还是$\frac00$型。
     - |
-      再求一次导得$\frac{e^x}2$，分母不再趋于$0$，直接代入$x=0$。
+      再求一次导得$\frac{e^x}2$，分母不再趋于$0$，直接代入${x=0}$。所以极限是$\frac12$。
   solution: |
-    $\frac{e^x-1-x}{x^2}$是$\frac00$型，分子、分母各自求导得$\frac{e^x-1}{2x}$，仍是$\frac00$型；再求一次导得$\frac{e^x}2\to\frac12$。所以极限是$\frac12$。
+    $\frac{e^x-1-x}{x^2}$是$\frac00$型，分子、分母各自求导得$\frac{e^x-1}{2x}$。它仍是$\frac00$型，再求一次导：
+
+    $$
+    \lim_{x\to0}\frac{e^x-1-x}{x^2}=\lim_{x\to0}\frac{e^x-1}{2x}=\lim_{x\to0}\frac{e^x}2=\frac12 .
+    $$
+
+    这说明在 0 附近，$e^x$比$1+x$大约多出$\frac{x^2}2$。
 
 - id: p2
   tier: easy
@@ -24,13 +30,19 @@
     value: 3
   hints:
     - |
-      $x\to1$时$x^3-1\to0$，$\ln x\to0$，是$\frac00$型。
+      先看${x\to1}$时分子、分母各趋于什么。它是$\frac00$型。
     - |
       分子的导数（derivative）是$3x^2$，分母的导数是$\frac1x$。
     - |
-      $\frac{3x^2}{1/x}=3x^3$，$x\to1$时趋于$3$。
+      ${\frac{3x^2}{1/x}=3x^3}$，${x\to1}$时趋于$3$。所以极限是$3$。
   solution: |
-    是$\frac00$型。由洛必达法则，极限等于$\lim_{x\to1}\frac{3x^2}{1/x}=\lim_{x\to1}3x^3=3$。
+    ${x\to1}$时分子、分母都趋于 0，是$\frac00$型。由洛必达法则，
+
+    $$
+    \lim_{x\to1}\frac{x^3-1}{\ln x}=\lim_{x\to1}\frac{3x^2}{1/x}=\lim_{x\to1}3x^3=3 .
+    $$
+
+    两条曲线在${x=1}$处都穿过横轴，斜率是$3$和$1$，极限就是斜率之比。
 
 - id: p3
   tier: medium
@@ -41,36 +53,54 @@
     value: -1/2
   hints:
     - |
-      这是$\infty-\infty$型，先通分：$\frac{x-e^x+1}{x(e^x-1)}$，变成$\frac00$型。
+      这是$\infty-\infty$型，先通分，变成$\frac00$型。
     - |
-      分子、分母各自求导，得$\frac{1-e^x}{e^x-1+xe^x}$，还是$\frac00$型。
+      通分得$\frac{x-e^x+1}{x(e^x-1)}$。分子、分母各自求导，得$\frac{1-e^x}{e^x-1+xe^x}$，还是$\frac00$型。
     - |
-      再求一次导，得$\frac{-e^x}{2e^x+xe^x}$，$x\to0$时趋于$-\frac12$。
+      再求一次导，得$\frac{-e^x}{2e^x+xe^x}$。${x\to0}$时分子趋于$-1$，分母趋于 2，所以极限是$-\frac12$。
   solution: |
-    通分后是$\frac00$型：
+    通分后是$\frac00$型。用两次洛必达法则，第二个分式仍是$\frac00$型：
 
     $$
-    \lim_{x\to0}\frac{x-e^x+1}{x(e^x-1)}=\lim_{x\to0}\frac{1-e^x}{e^x-1+xe^x}=\lim_{x\to0}\frac{-e^x}{2e^x+xe^x}=-\frac12.
+    \begin{aligned}
+    \lim_{x\to0}\frac{x-e^x+1}{x(e^x-1)}&=\lim_{x\to0}\frac{1-e^x}{e^x-1+xe^x}\\
+    &=\lim_{x\to0}\frac{-e^x}{2e^x+xe^x}=-\frac12 .
+    \end{aligned}
     $$
 
-    第二个分式仍是$\frac00$型，所以用了两次洛必达法则。
+    两项各自都冲向无穷大，相减却只剩下$-\frac12$。
 
 - id: p4
   tier: medium
   statement: |
-    求$\lim_{x\to0}(\cos x)^{\frac1{x^2}}$。
+    求$\lim_{x\to0}(\cos x)^{\frac1{x^2}}$。（可以填精确的式子，也可以保留三位小数）
   answer:
     type: number
     value: e^(-1/2)
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      这是$1^\infty$型。写成$(\cos x)^{\frac1{x^2}}=e^{\frac{\ln\cos x}{x^2}}$，先求指数的极限。
+      这是$1^\infty$型。写成${(\cos x)^{\frac1{x^2}}=e^{\frac{\ln\cos x}{x^2}}}$，先求指数的极限。
     - |
-      $\frac{\ln\cos x}{x^2}$是$\frac00$型，分子的导数是$\frac{-\sin x}{\cos x}$（链式法则，chain rule）。
+      $\frac{\ln\cos x}{x^2}$是$\frac00$型。由链式法则（chain rule），分子的导数是$\frac{-\sin x}{\cos x}$。
     - |
-      $\lim_{x\to0}\frac{-\sin x/\cos x}{2x}=-\frac12\lim_{x\to0}\frac{\sin x}{x}\cdot\frac1{\cos x}=-\frac12$。
+      指数的极限是
+
+      $$
+      \lim_{x\to0}\frac{-\sin x}{2x\cos x}=-\frac12\lim_{x\to0}\frac{\sin x}{x}\cdot\frac1{\cos x}=-\frac12 .
+      $$
+
+      所以原式趋于${e^{-\frac12}\approx0.607}$，可以填`e^(-1/2)`。
   solution: |
-    $(\cos x)^{\frac1{x^2}}=e^{\frac{\ln\cos x}{x^2}}$。指数是$\frac00$型，由洛必达法则，$\lim_{x\to0}\frac{\ln\cos x}{x^2}=\lim_{x\to0}\frac{-\sin x}{2x\cos x}=-\frac12$。由$e^x$的连续性，原式等于$e^{-\frac12}\approx0.607$。
+    底数$\cos x$趋于 1，指数$\frac1{x^2}$是无穷大（infinity），这是$1^\infty$型。写成${(\cos x)^{\frac1{x^2}}=e^{\frac{\ln\cos x}{x^2}}}$。
+
+    指数是$\frac00$型，由洛必达法则，
+
+    $$
+    \lim_{x\to0}\frac{\ln\cos x}{x^2}=\lim_{x\to0}\frac{-\sin x}{2x\cos x}=-\frac12 .
+    $$
+
+    由$e^x$的连续性，原式趋于${e^{-\frac12}\approx0.607}$。底数趋于$1$，极限却不是$1$。
 
 - id: p5
   tier: hard
@@ -78,13 +108,39 @@
     求$\lim_{x\to0}\frac{(1+x)^{\frac1x}-e}{x}$。
   hints:
     - |
-      $(1+x)^{\frac1x}\to e$（见[两个重要极限](lesson:math.calculus.special-limits)），所以是$\frac00$型。分子的导数要先把$(1+x)^{\frac1x}$写成$e^{\frac{\ln(1+x)}x}$。
+      ${x\to0}$时${(1+x)^{\frac1x}\to e}$（见[两个重要极限](lesson:math.calculus.special-limits)），所以是$\frac00$型。求分子的导数以前，先把$(1+x)^{\frac1x}$写成$e^{\frac{\ln(1+x)}x}$。
     - |
-      记$u(x)=(1+x)^{\frac1x}$。由链式法则和商法则（quotient rule），$u'(x)=u(x)\cdot\frac{\frac x{1+x}-\ln(1+x)}{x^2}$，所以原式等于$e\cdot\lim_{x\to0}\frac{\frac x{1+x}-\ln(1+x)}{x^2}$。
+      记${u(x)=(1+x)^{\frac1x}}$。由链式法则和商法则（quotient rule），
+
+      $$
+      u'(x)=u(x)\cdot\frac{\frac x{1+x}-\ln(1+x)}{x^2}.
+      $$
+
+      第一个因子趋于$e$，剩下的分式还是$\frac00$型。
     - |
-      后一个极限还是$\frac00$型。分子的导数是$\frac1{(1+x)^2}-\frac1{1+x}=-\frac{x}{(1+x)^2}$，分母的导数是$2x$，比值是$-\frac1{2(1+x)^2}\to-\frac12$。所以原式等于$-\frac e2\approx-1.359$。
+      **第一步，用一次洛必达法则。** 记${u(x)=(1+x)^{\frac1x}=e^{\frac{\ln(1+x)}x}}$。${x\to0}$时它趋于$e$，所以原式是$\frac00$型。
+
+      分母的导数是 1。由链式法则，$u'(x)$等于$u(x)$乘指数的导数。指数的导数用商法则求：
+
+      $$
+      \Bigl(\frac{\ln(1+x)}x\Bigr)'=\frac{\frac x{1+x}-\ln(1+x)}{x^2}.
+      $$
+
+      所以只要求出$u'(x)$的极限。它是两个因子之积，$u(x)$趋于$e$，剩下要求上面这个分式的极限。
+
+      **第二步，再用一次。** 这个分式的分子、分母都趋于$0$，还是$\frac00$型。分子的导数是
+
+      $$
+      \frac1{(1+x)^2}-\frac1{1+x}=-\frac{x}{(1+x)^2}.
+      $$
+
+      分母的导数是$2x$，两者之比是${-\frac1{2(1+x)^2}\to-\frac12}$。
+
+      **合起来。** ${u'(x)\to e\cdot\bigl(-\frac12\bigr)}$，由洛必达法则，原式的极限是${-\frac e2\approx-1.359}$。
+
+      这说明$x$是很小的正数时，$(1+x)^{\frac1x}$比$e$小。小的那一点大约是$\frac e2x$。
   reference: |
-    $-\frac e2$。用一次洛必达法则，分子的导数是$u(x)\cdot\frac{x/(1+x)-\ln(1+x)}{x^2}$；后一个因子再用一次，趋于$-\frac12$。
+    $-\frac e2$。用一次洛必达法则，分子的导数是$u(x)\cdot\frac{x/(1+x)-\ln(1+x)}{x^2}$。后一个因子还是$\frac00$型，再用一次，趋于$-\frac12$。要说明两次用之前都是$\frac00$型。
 
 - id: p6
   tier: hard
@@ -96,19 +152,45 @@
     （3）$\lim_{x\to+\infty}\frac{\sqrt{x^2+1}}{x}$呢？
   hints:
     - |
-      （1）两个都是$\frac\infty\infty$型（indeterminate form ∞/∞）。$(e^{-x})'=-e^{-x}$，看看求一次导、求两次导各得到什么。
-    - |
-      （2）分子、分母同除以$e^x$。（3）先对它用一次洛必达法则，再用一次。
-    - |
-      （1）求一次导得$\frac{e^x-e^{-x}}{e^x+e^{-x}}$，分子、分母正好对调；再求一次又回到原式，永远转圈，什么也求不出来。
+      （1）它是$\frac\infty\infty$型（indeterminate form ∞/∞）。看看求一次导、求两次导各得到什么。
 
-      （2）$\frac{e^x+e^{-x}}{e^x-e^{-x}}=\frac{1+e^{-2x}}{1-e^{-2x}}\to\frac{1+0}{1-0}=1$。
+      （2）哪一项最大？分子、分母同除以它。
 
-      （3）求一次导得$\frac{x/\sqrt{x^2+1}}{1}=\frac{x}{\sqrt{x^2+1}}$，再求一次又得$\frac{\sqrt{x^2+1}}x$，也转圈。直接化简：$x>0$时$\frac{\sqrt{x^2+1}}x=\sqrt{1+\frac1{x^2}}\to1$。
+      （3）先对它用一次洛必达法则，再用一次。
+    - |
+      （1）${(e^{-x})'=-e^{-x}}$，求一次导，分子、分母正好对调。
+
+      （2）分子、分母同除以$e^x$。
+
+      （3）分子的导数是$\frac x{\sqrt{x^2+1}}$。不求导，把$x$放进根号里试试。
+    - |
+      （1）它是$\frac\infty\infty$型。${(e^{-x})'=-e^{-x}}$，所以分子、分母各自求导，得
+
+      $$
+      \frac{e^x-e^{-x}}{e^x+e^{-x}},
+      $$
+
+      分子、分母正好对调。它还是$\frac\infty\infty$型，再求一次导又回到原式。这样一直转圈，法则给不出结果。
+
+      （2）分子、分母同除以$e^x$。${x\to+\infty}$时${e^{-2x}\to0}$，所以
+
+      $$
+      \frac{e^x+e^{-x}}{e^x-e^{-x}}=\frac{1+e^{-2x}}{1-e^{-2x}}\to\frac{1+0}{1-0}=1 .
+      $$
+
+      （3）它也是$\frac\infty\infty$型。由链式法则，分子的导数是$\frac x{\sqrt{x^2+1}}$，分母的导数是$1$，两者之比就是$\frac x{\sqrt{x^2+1}}$。再求一次导，分子变成$1$，分母变成$\frac x{\sqrt{x^2+1}}$，比值又是$\frac{\sqrt{x^2+1}}x$，也转圈。
+
+      直接化简就行。${x>0}$时，
+
+      $$
+      \frac{\sqrt{x^2+1}}x=\sqrt{\frac{x^2+1}{x^2}}=\sqrt{1+\frac1{x^2}}\to1 .
+      $$
+
+      两个极限都是$1$。条件都满足，法则也可能帮不上忙，这时回头去找分子、分母里最大的那一项。
   reference: |
     （1）分子、分母来回对调，法则用不出结果。
 
-    （2）$1$。
+    （2）$1$，分子、分母同除以$e^x$。
 
     （3）$1$，同样转圈，直接化简。
 
@@ -117,26 +199,47 @@
   statement: |
     （1）求$\lim_{x\to0}\frac{x^2\sin\frac1x}{\sin x}$。
 
-    （2）分子、分母各自求导后的比，在$x\to0$时有极限吗？
+    （2）分子、分母各自求导后的比，在${x\to0}$时有极限吗？
 
     （3）这和洛必达法则矛盾吗？
   hints:
     - |
+      （1）不用求导，拆成两个因子之积。
+
+      （2）把分子的导数写出来，看哪一项在摆动。
+
+      （3）重读法则的「如果……那么……」。
+    - |
       （1）拆成$\frac{x}{\sin x}\cdot x\sin\frac1x$，后一个因子用夹逼定理（squeeze theorem）。
-    - |
+
       （2）分子的导数是$2x\sin\frac1x-\cos\frac1x$，分母的导数是$\cos x$。
+
+      （3）「如果」的部分不成立时，这句话对结论说了什么？
     - |
-      （1）$\frac{x}{\sin x}\to1$，$\bigl|x\sin\frac1x\bigr|\le|x|\to0$，所以极限是$0$。
+      （1）写成${\frac{x}{\sin x}\cdot x\sin\frac1x}$。第一个因子趋于$1$。第二个因子满足${\bigl|x\sin\frac1x\bigr|\le|x|}$，由夹逼定理趋于$0$。所以极限是${1\cdot0=0}$。
 
-      （2）$\frac{2x\sin\frac1x-\cos\frac1x}{\cos x}$里$2x\sin\frac1x\to0$，$\cos x\to1$，可$\cos\frac1x$在$-1$和$1$之间来回摆动，所以这个比没有极限。
+      （2）没有。由乘积法则（product rule）和链式法则，分子的导数是
 
-      （3）不矛盾。法则说的是「求导后的比有极限，原来的比就有同样的极限」，没有说反过来也成立；求导后的比没有极限时，要换别的办法，原来的比仍可能有极限。
+      $$
+      2x\sin\frac1x+x^2\cos\frac1x\cdot\Bigl(-\frac1{x^2}\Bigr)=2x\sin\frac1x-\cos\frac1x .
+      $$
+
+      分母的导数是$\cos x$，在${x\to0}$时趋于$1$。取两串趋于$0$的点来看，$n$是正整数：
+
+      - 在${x=\frac1{2n\pi}}$处，$\sin\frac1x$是 0，$\cos\frac1x$是 1。比值是$-\frac1{\cos x}$，趋于$-1$。
+      - 在${x=\frac1{(2n+1)\pi}}$处，$\sin\frac1x$还是 0，余弦变成$-1$。比值是$\frac1{\cos x}$，趋于 1。
+
+      同一个比沿两串点趋于不同的数，所以它没有极限。它也不是无穷大，因为在$0$附近它是有界的。
+
+      （3）不矛盾。法则说的是：如果求导后的比有极限（或是无穷大），原来的比就趋于同一个结果。它没有说反过来也成立。
+
+      这里「如果」的部分不满足，法则什么也没有说，原来的比可以有极限，也可以没有。所以求导后的比没有极限时，不能断定原来的极限不存在。要像第（1）问那样，换别的办法。
   reference: |
     （1）$0$。
 
-    （2）没有，$\cos\frac1x$摆动。
+    （2）没有，$\cos\frac1x$摆动。最好取两串点说明。
 
-    （3）不矛盾：法则只有一个方向。
+    （3）不矛盾：法则只有一个方向，求导后的比没有极限时，对原来的比没有下结论。
 
 - id: p8
   tier: thinking
@@ -148,18 +251,30 @@
     （3）$\lim_{x\to0}\frac{e^x-1}x$也这样「求」，有同样的问题吗？
   hints:
     - |
-      （1）分子、分母各自求导得$\frac{\cos x}1$。
-    - |
-      （2）回忆$(\sin x)'=\cos x$是怎样推出来的（见[初等函数的导数](lesson:math.calculus.elementary-derivatives)）。
-    - |
-      （1）要用$(\sin x)'=\cos x$，于是$\frac{\cos x}1\to1$。
+      （1）照法则求一次导，看用了哪个公式。
 
-      （2）推$(\sin x)'=\cos x$时，正要用$\frac{\sin x}x\to1$，这样「求」是循环论证。其实$\lim_{x\to0}\frac{\sin x}x$就是$\sin x$在$0$处的导数，法则只是把定义换了个说法。
+      （2）这个公式当初是怎样推出来的？
 
-      （3）有。$(e^x)'=e^x$是由$\frac{e^h-1}h\to1$推出来的，同样循环。这两个极限只能像[两个重要极限](lesson:math.calculus.special-limits)那样，从定义出发直接求。
+      （3）对$e^x$的导数问同样的问题。
+    - |
+      （1）分子、分母各自求导，得$\frac{\cos x}1$。
+
+      （2）回忆$\sin x$的差商（difference quotient），见[初等函数的导数](lesson:math.calculus.elementary-derivatives#thm-sin-cos)。推导里用到了哪个极限？
+
+      （3）见[同一节](lesson:math.calculus.elementary-derivatives#thm-exp)里$e^x$的导数。
+    - |
+      （1）分子、分母各自求导，得${\frac{\cos x}1\to1}$。用到的是${(\sin x)'=\cos x}$。
+
+      （2）数没有错，但这是循环论证。[初等函数的导数](lesson:math.calculus.elementary-derivatives#thm-sin-cos)推${(\sin x)'=\cos x}$时，差商里出现了$\frac{\sin h}h$，正要用${\frac{\sin h}h\to1}$。先靠这个极限得到导数，再靠导数去「求」这个极限，等于什么也没证明。
+
+      其实${\frac{\sin x}x=\frac{\sin x-\sin0}{x-0}}$，它的极限照定义就是$\sin x$在$0$处的导数。法则只是把定义换了个说法。
+
+      （3）有。[初等函数的导数](lesson:math.calculus.elementary-derivatives#thm-exp)推${(e^x)'=e^x}$时，用的正是${\frac{e^h-1}h\to1}$，同样是循环。
+
+      所以这两个极限要另外求，[两个重要极限](lesson:math.calculus.special-limits)就没有用到导数。记住了${(\sin x)'=\cos x}$，拿法则来核对这个极限没有问题，只是不能当证明。
   reference: |
     （1）$(\sin x)'=\cos x$。
 
-    （2）循环论证：那个导数正是由这个极限推出的。
+    （2）循环论证：本站的推导里，那个导数正是由这个极限推出的。如果换一种定义（比如用幂级数定义$\sin x$），导数不靠这个极限得到，就不循环，答到这一层更好。
 
     （3）一样循环。
