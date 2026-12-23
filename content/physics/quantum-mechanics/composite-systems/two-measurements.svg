@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" width="680" height="390" font-size="14" fill="currentColor">
+  <!-- 单位长画成 240，两栏一样。
+       左栏原点 (70, 300)。沿 y 的箭头长 0.8660，尖端 (70, 92.15)；沿 x 的箭头长 0.5，尖端 (190, 300)。
+       30° 的轴画到长 0.9，端点 (257.06, 192)。两支箭头在轴上的垂足是同一点，离原点 0.4330，即 (160, 248.04)。
+       右栏原点 (440, 300)。沿 60° 的箭头长 0.7071，尖端 (524.85, 153.03)；沿 120° 的箭头长 0.7071，尖端 (355.15, 153.03)。
+       30° 的轴端点 (627.06, 192)。60° 那支的垂足离原点 0.6124，即 (567.28, 226.51)；120° 那支的垂足就是原点。 -->
+  <g fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.5">
+    <path d="M70 300L270 300M70 300L70 66M70 300L257.06 192"/>
+    <path d="M440 300L640 300M440 300L440 66M440 300L627.06 192"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.8" stroke-dasharray="4 4">
+    <path d="M70 92.15L160 248.04M190 300L160 248.04"/>
+    <path d="M524.85 153.03L567.28 226.51"/>
+    <!-- 120° 那支的投影线和箭头自己重合，往左下平移 11 画出来 -->
+    <path d="M345.62 158.53L418.47 284.71"/>
+  </g>
+  <path d="M423.97 294.23L415 288.71L421.93 284.71Z"/>
+  <g fill="none" stroke="currentColor" stroke-width="2.5">
+    <path d="M70 300L70 102"/>
+    <path d="M70 300L180 300"/>
+    <path d="M440 300L519.85 161.69"/>
+    <path d="M440 300L360.15 161.69"/>
+  </g>
+  <path d="M70 92.15L65.5 103.15L74.5 103.15Z"/>
+  <path d="M190 300L179 295.5L179 304.5Z"/>
+  <path d="M524.85 153.03L515.45 160.31L523.25 164.81Z"/>
+  <path d="M355.15 153.03L364.55 160.31L356.75 164.81Z"/>
+  <g fill="none" stroke="var(--accent, #2563eb)" stroke-width="3.5">
+    <path d="M70 300L160 248.04"/>
+    <path d="M440 300L567.28 226.51"/>
+  </g>
+  <circle cx="160" cy="248.04" r="4.5" fill="var(--accent, #2563eb)"/>
+  <circle cx="567.28" cy="226.51" r="4.5" fill="var(--accent, #2563eb)"/>
+  <circle cx="440" cy="300" r="5" fill="var(--accent, #2563eb)"/>
+  <text x="278" y="305">|<tspan font-style="italic">x</tspan><tspan dx="2">⟩</tspan></text>
+  <text x="70" y="56" text-anchor="middle">|<tspan font-style="italic">y</tspan><tspan dx="2">⟩</tspan></text>
+  <text x="264" y="191">30°</text>
+  <text x="648" y="305">|<tspan font-style="italic">x</tspan><tspan dx="2">⟩</tspan></text>
+  <text x="440" y="56" text-anchor="middle">|<tspan font-style="italic">y</tspan><tspan dx="2">⟩</tspan></text>
+  <text x="634" y="191">30°</text>
+  <text x="58" y="200" text-anchor="end">0.87</text>
+  <text x="130" y="322" text-anchor="middle">0.50</text>
+  <text x="172" y="256">0.43</text>
+  <text x="532" y="146">0.71</text>
+  <text x="348" y="146" text-anchor="end">0.71</text>
+  <text x="532" y="270">0.61</text>
+  <text x="440" y="324" text-anchor="middle">0</text>
+  <text x="170" y="350" text-anchor="middle">德令哈沿 <tspan font-style="italic">x</tspan> 测</text>
+  <text x="170" y="374" text-anchor="middle">0.1875 + 0.1875 = 0.375</text>
+  <text x="510" y="350" text-anchor="middle">德令哈沿 45° 测</text>
+  <text x="510" y="374" text-anchor="middle">0.375 + 0 = 0.375</text>
+</svg>

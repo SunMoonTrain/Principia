@@ -830,3 +830,30 @@ glossary:
       归一化、处处连续，导数除有限个点外连续、在这些点左右极限都存在，远处$|\psi|$、$|\psi'|$都不超过$\frac C{x^2}$的$\psi(x)$，$C$是常数。
     definedIn: physics.quantum-mechanics.momentum-operator
     anchor: def-well-behaved
+  - id: physics.quantum-mechanics.composite-system
+    zh: |
+      复合系统
+    en: |
+      composite system
+    brief: |
+      把分得清的两个（或更多）系统合在一起看。它的状态空间是各个状态空间的张量积，$\ket a\ket b$表示 1 处在$\ket a$、2 处在$\ket b$。
+    definedIn: physics.quantum-mechanics.composite-systems
+    anchor: def-composite-system
+  - id: physics.quantum-mechanics.product-state
+    zh: |
+      直积态
+    en: |
+      product state
+    brief: |
+      复合系统的一种状态：合起来的右矢写得成一个乘积$\ket a\ket b$，两边各有各的状态。
+    definedIn: physics.quantum-mechanics.composite-systems
+    anchor: def-entangled-state
+  - id: physics.quantum-mechanics.entanglement
+    zh: |
+      纠缠
+    en: |
+      entanglement
+    brief: |
+      两个系统合起来处在一个右矢里，它却写不成任何一个乘积$\ket a\ket b$，就说两者纠缠。先要说清分成哪两个系统。
+    definedIn: physics.quantum-mechanics.composite-systems
+    anchor: def-entangled-state
