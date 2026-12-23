@@ -1802,3 +1802,30 @@ glossary:
       晶体里，每个状态都占着电子的能带，自旋算在状态之内。带里一个空位也没有，差一个电子就不算满带。
     definedIn: physics.quantum-mechanics.band-structure
     anchor: def-filled-band
+  - id: physics.quantum-mechanics.zeeman-effect
+    zh: |
+      塞曼效应
+    en: |
+      Zeeman effect
+    brief: |
+      把原子放进磁场，原来能量相同的几个状态能量分开，一条谱线也跟着分成靠得很近的几条。由分开多少，可以推出磁场有多强。
+    definedIn: physics.quantum-mechanics.zeeman-effect
+    anchor: def-zeeman-effect
+  - id: physics.quantum-mechanics.lande-g-factor
+    zh: |
+      朗德 g 因子
+    en: |
+      Landé g-factor
+    brief: |
+      磁场$B$弱到各能级不混起来，只算一阶，总角动量编号是$j$的一级，$J_z$读到$m_j\hbar$的状态移动$g_J\mu_{\mathrm B}m_jB$，$g_J$就是它。可以是 0 或负数。
+    definedIn: physics.quantum-mechanics.zeeman-effect
+    anchor: def-lande-g-factor
+  - id: physics.quantum-mechanics.paschen-back-effect
+    zh: |
+      帕邢-巴克效应
+    en: |
+      Paschen–Back effect
+    brief: |
+      磁场的作用远大于自旋-轨道耦合、又远小于$n$不同的能级之差时，好量子数由$j$、$m_j$换成$m_l$、$m_s$，能级和谱线的样子也跟着换掉。
+    definedIn: physics.quantum-mechanics.zeeman-effect
+    anchor: def-paschen-back

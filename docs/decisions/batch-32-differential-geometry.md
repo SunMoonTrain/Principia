@@ -25,6 +25,8 @@
   - `gauss-bonnet`（2026-12-23）：第 3.2 节第 8 条「处处的$K$都变」说满了。局部公式的条件：每段连同两端二阶导数连续、速度不为 0、接头不是尖点；一张参数化放不下引 `#thm-gauss-bonnet-patches`（「带边界的公式」专指它）。箭转过的角只定到$2\pi$的整数倍。转角定理、好的三角剖分、$F=0$的参数化存在，那里都没有证。整体形式只管$\R^3$里紧致、连通的正则曲面。
   - 第 6 波初审留的（2026-12-23）：第 3.9 节、第 9.1 节第 6 条「$\omega$是奇数次、或者维数不超过 4 时$\dd(\omega\wedge\omega)=0$」漏了 0 次，要写「次数至少是 1」。第 3.11 节没有说区域的面积怎么来，`integration-on-manifolds` 正文补定义；单位分解对紧致集$K$陈述。第 5 节第 2 条给「平行移动」拟的简介「保持内积」只对与度规相容的联络成立，收尾时改。
   - 情境归属另补：`exterior-derivative`：蓄电池的电动势、跟着地球转的空气、埃舍尔的楼梯、货币兑换；`integration-on-manifolds`：断层扫描、扭半圈的滤布。
+  - 第 8 波初审留的（2026-12-23）：由二阶导数写出$R$的式子（只在一阶偏导数全是零的那一点成立）正文单独成了 `riemann-curvature#thm-riemann-at-point`，第 4.5 节和丁稿第 2.4 节、3.14 节引 `#thm-riemann-symmetries` 的地方改引它；另加 `#thm-sectional-determines`（截面曲率定下整个曲率）、`#def-gaussian-curvature-2d`，`ricci-curvature` 讲常曲率时引。证第二比安基恒等式不能拿一点处的式子去求导，要从分量全式求完导再代点。
+  - 情境归属另补：`lie-derivative`：冰面标杆、海洋锋、鹅卵石的对称性；`tensor-covariant-derivative`：火车从身边开过；`stokes-on-manifolds`：由经纬度算面积和《南极条约》。
 
 文中约定：
 

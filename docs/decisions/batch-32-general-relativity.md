@@ -21,6 +21,7 @@
   - `spacetime-metric`（2026-12-23）：静态、稳态的定义都不要求一套坐标盖住整块时空；稳态另加「两片重叠处，空间坐标之间的换算不含 $t$」，引它照这个条件。度规含 $t$ 时不能直接引 `#def-proper-distance`。均匀加速的系里 $x=-c^2/\alpha$（$\alpha$ 照 `four-force`，不写 $g$）。
   - `spacetime-metric` 复核留的：`kerr-black-holes` 不要写「能层不是稳态的」（能层里窄窄一圈换用随着转的角 $\varphi-\omega t$ 又合格），写「相对远处静止的那批钟，伸不进能层」。「光速随地点变」里站得住的是来回的时间和尺量的长度之比，坐标速度要看用哪套坐标，`newtonian-limit`、`light-deflection` 照这个说法接。
   - `levi-civita-connection` 的例子 $x^2\dd t^2-\dd x^2$ 是平坦的，就是匀加速参考系看到的闵可夫斯基平面，别当弯曲的例子。
+  - `geodesic-equation` 初审留的（2026-12-23）：第 3.2 节第 8 条没有说「$P$沿路平行」也是假设，正文写成假设，零测地线和仿射参数作结论。它第 6 题已经说了「往钟走得慢的地方掉」「光有空间的几何不够」，`newtonian-limit` 的误区要避开。
 
 文中约定：
 
