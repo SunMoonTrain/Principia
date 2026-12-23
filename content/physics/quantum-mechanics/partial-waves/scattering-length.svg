@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260" font-size="14" fill="currentColor">
+  <!-- 三幅的 r = 0 在 x = 95、285、445，R 都是 52 个单位，u 在阱里是 80·sin(γr/R)，出了阱是切线。
+       γ = 1.1、π/2、2.1。交点 R(1 - tanγ/γ) 是 -0.786R、没有、1.814R，落在 x = 54.1 和 539.3。 -->
+  <g fill="var(--good, #16a34a)" fill-opacity="0.16">
+    <rect x="95" y="50" width="52" height="120"/>
+    <rect x="285" y="50" width="52" height="120"/>
+    <rect x="445" y="50" width="52" height="120"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.5">
+    <path d="M30 170H205M95 50V170M250 170H395M285 50V170M432 170H620M445 50V170"/>
+  </g>
+  <g fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.6">
+    <path d="M95 170L97 166.6L99 163.2L101 159.9L103 156.5L105 153.2L107 149.9L109 146.7L111 143.4L113 140.3L115 137.2L117 134.1L119 131.1L121 128.2L123 125.3L125 122.6L127 119.9L129 117.3L131 114.8L133 112.4L135 110.1L137 107.9L139 105.8L141 103.9L143 102L145 100.3L147 98.7L195 61.9"/>
+    <path d="M285 170L287 165.2L289 160.4L291 155.6L293 150.9L295 146.2L297 141.6L299 137.2L301 132.8L303 128.6L305 124.6L307 120.7L309 117L311 113.4L313 110.1L315 107L317 104.2L319 101.5L321 99.2L323 97L325 95.2L327 93.6L329 92.3L331 91.3L333 90.6L335 90.1L337 90L390 90"/>
+    <path d="M445 170L447 163.5L449 157.1L451 150.8L453 144.6L455 138.6L457 132.7L459 127.1L461 121.8L463 116.8L465 112.2L467 107.9L469 104L471 100.6L473 97.6L475 95.1L477 93.1L479 91.6L481 90.5L483 90.1L485 90.1L487 90.6L489 91.7L491 93.3L493 95.3L495 97.9L497 100.9L562 207"/>
+  </g>
+  <g fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.6" stroke-dasharray="5 4">
+    <path d="M147 98.700L54.100 170M337 90H252"/>
+  </g>
+  <circle cx="54.100" cy="170" r="4.500"/>
+  <circle cx="539.300" cy="170" r="4.500"/>
+  <g text-anchor="middle">
+    <text x="95" y="190">0</text>
+    <text x="147" y="190" font-style="italic">R</text>
+    <text x="285" y="190">0</text>
+    <text x="337" y="190" font-style="italic">R</text>
+    <text x="445" y="190">0</text>
+    <text x="497" y="190" font-style="italic">R</text>
+    <text x="42" y="158"><tspan font-style="italic">a</tspan><tspan font-size="10" dy="4">s</tspan></text>
+    <text x="556" y="158"><tspan font-style="italic">a</tspan><tspan font-size="10" dy="4">s</tspan></text>
+    <text x="120" y="30">阱浅</text>
+    <text x="322" y="30">刚好走平</text>
+    <text x="525" y="30">再深一些</text>
+    <text x="110" y="240"><tspan font-style="italic">a</tspan><tspan font-size="10" dy="4">s</tspan><tspan dy="-4"> 是负的</tspan></text>
+    <text x="322" y="240">没有交点</text>
+    <text x="525" y="240"><tspan font-style="italic">a</tspan><tspan font-size="10" dy="4">s</tspan><tspan dy="-4"> 是正的，比 </tspan><tspan font-style="italic">R</tspan> 大</text>
+  </g>
+</svg>

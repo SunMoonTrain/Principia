@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" width="660" height="300" font-size="14" fill="currentColor">
+  <!-- 左幅：k0 长 200，水平向右；k 等长，转过 40°；q = k - k0 从 k0 的箭头尖指到 k 的箭头尖，长 2*200*sin20° = 136.8。
+       右幅：原点处的一小块 O (430, 225)，r' = (45, 向上 85) 处的一小块 (475, 140)。散射方向也是 40°。
+       射来的波先到 (430, 140)，多走 45 才到 r'；飞走时从 O 出来的多走 89.1 到 (498.3, 167.7)，才和 r' 那一份并齐。
+       45 是 k0 方向的单位矢量点乘 r'，89.1 是 k 方向的单位矢量点乘 r'。 -->
+  <g fill="none" stroke="currentColor" stroke-width="2.2">
+    <path d="M40 220H238M229 215L238 220L229 225"/>
+    <path d="M40 220L191.7 92.700M181.600 94.700L191.7 92.700L188 102.300"/>
+  </g>
+  <path d="M240 220L194.600 95.100M193.200 105.300L194.600 95.100L202.600 101.800" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.6"/>
+  <path d="M90 220A50 50 0 0 0 78.300 187.900" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <text x="100" y="205" font-style="italic">θ</text>
+  <text x="140" y="243" text-anchor="middle" font-weight="bold">k<tspan font-size="10" dy="4">0</tspan></text>
+  <text x="100" y="148" text-anchor="middle" font-weight="bold">k</text>
+  <text x="230" y="152" font-weight="bold" fill="var(--accent, #2563eb)">q</text>
+  <text x="140" y="284" text-anchor="middle">三支箭头组成等腰三角形</text>
+
+  <g fill="none" stroke="currentColor" stroke-width="1.5">
+    <path d="M330 225H424M330 140H430"/>
+    <path d="M498.300 167.700L560 115.900M550.300 118.200L560 115.900L556.100 125.100"/>
+    <path d="M480 135.800L586 46.900M576.300 49.200L586 46.900L582.100 56.100"/>
+    <path d="M362 220L371 225L362 230M362 135L371 140L362 145"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4" stroke-opacity="0.7">
+    <path d="M430 219V140"/>
+    <path d="M478.800 144.600L498.300 167.700"/>
+  </g>
+  <path d="M430 140H469" fill="none" stroke="var(--accent, #2563eb)" stroke-width="3.6"/>
+  <path d="M434.600 221.100L498.300 167.700" fill="none" stroke="var(--good, #16a34a)" stroke-width="3.6"/>
+  <circle cx="430" cy="225" r="6"/>
+  <circle cx="475" cy="140" r="6"/>
+  <text x="430" y="250" text-anchor="middle">原点处的一小块</text>
+  <text x="468" y="118" text-anchor="end"><tspan font-weight="bold">r</tspan>′ 处的一小块</text>
+  <text x="490" y="212" fill="var(--good, #16a34a)">离开时多走的</text>
+  <text x="422" y="172" text-anchor="end" fill="var(--accent, #2563eb)">射来时多走的</text>
+  <text x="470" y="284" text-anchor="middle">两小块的波，走的路不一样长</text>
+</svg>

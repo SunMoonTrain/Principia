@@ -1091,3 +1091,75 @@ glossary:
       粒子对原点的是${\hat{\vb L}=\hat{\vb r}\times\hat{\vb p}}$。三个厄米算符满足${\comm{\hat J_x}{\hat J_y}=i\hbar\hat J_z}$和轮换得到的两式，也叫一组角动量算符。
     definedIn: physics.quantum-mechanics.angular-momentum
     anchor: def-angular-momentum-operator
+  - id: physics.quantum-mechanics.born-approximation
+    zh: |
+      玻恩近似
+    en: |
+      Born approximation
+    brief: |
+      把靶里的波当成入射的平面波来算散射振幅，结果正比于势能的傅里叶变换。靶里的散射波比入射波小得多时，用它才有把握。
+    definedIn: physics.quantum-mechanics.born-approximation
+    anchor: def-born-approximation
+  - id: physics.quantum-mechanics.momentum-transfer
+    zh: |
+      动量转移
+    en: |
+      momentum transfer
+    brief: |
+      粒子散射以后的波矢减去射来的波矢，记作$\vb q$，乘上$\hbar$就是动量的改变。靶不动、弹性散射时，${q=2k\sin\frac\theta2}$。
+    definedIn: physics.quantum-mechanics.born-approximation
+    anchor: def-momentum-transfer
+  - id: physics.quantum-mechanics.yukawa-potential
+    zh: |
+      汤川势
+    en: |
+      Yukawa potential
+    brief: |
+      势能$\frac Cre^{-\kappa r}$，${\kappa>0}$，也叫屏蔽库仑势。离中心比$\frac1\kappa$近得多时像库仑势，远得多时几乎是 0。
+    definedIn: physics.quantum-mechanics.born-approximation
+    anchor: def-yukawa-potential
+  - id: physics.quantum-mechanics.form-factor
+    zh: |
+      形状因子
+    en: |
+      form factor
+    brief: |
+      靶的总电荷不是 0 时，电荷密度的傅里叶变换除以总电荷。玻恩近似里，点靶的散射振幅乘上它，就是这个靶的。
+    definedIn: physics.quantum-mechanics.born-approximation
+    anchor: def-form-factor
+  - id: physics.quantum-mechanics.partial-wave
+    zh: |
+      分波
+    en: |
+      partial wave
+    brief: |
+      中心势里绕$z$轴对称的波，按勒让德多项式$P_l(\cos\theta)$拆开，第$l$项就是第$l$个分波。各个$l$各自满足径向方程。
+    definedIn: physics.quantum-mechanics.partial-waves
+    anchor: def-partial-wave
+  - id: physics.quantum-mechanics.phase-shift
+    zh: |
+      相移
+    en: |
+      phase shift
+    brief: |
+      中心势取实数值、在远处比$\frac1r$降得快时，第$l$个分波在远处的正弦，比没有势能时多出的相位$\delta_l$。差$\pi$的整数倍不算差别。
+    definedIn: physics.quantum-mechanics.partial-waves
+    anchor: def-phase-shift
+  - id: physics.quantum-mechanics.optical-theorem
+    zh: |
+      光学定理
+    en: |
+      optical theorem
+    brief: |
+      势能在远处比$\frac1{r^3}$降得快时，总截面${\sigma=\frac{4\pi}k\Im f(0)}$，$f(0)$是正前方的散射振幅。有吸收时，$\sigma$把吸收也算在内。
+    definedIn: physics.quantum-mechanics.partial-waves
+    anchor: thm-optical
+  - id: physics.quantum-mechanics.scattering-length
+    zh: |
+      散射长度
+    en: |
+      scattering length
+    brief: |
+      势能在远处比$\frac1{r^3}$降得快时，${k\to0}$时$-\frac{\tan\delta_0}k$的极限$a_{\mathrm s}$，$\delta_0$是${l=0}$的相移。半径$a$的硬球，它就是$a$。
+    definedIn: physics.quantum-mechanics.partial-waves
+    anchor: def-scattering-length
