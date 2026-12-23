@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 344" width="540" height="344" font-size="14">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 0 580 344" width="580" height="344" font-size="14">
   <!-- 从侧面看匀强磁场（向右）里的矩形线圈：线圈平面垂直纸面，画成一条线段；磁矩 m 垂直于线圈平面，和磁场夹角 50°。左上那条边里电流垂直纸面向外（⊙），右下那条边向里（⊗）；两条边受的磁力一上一下，大小相同，组成力偶，使 m 顺时针转向 B。另外两条边受的力大小相等、方向相反，在同一条直线上，图里不画。 -->
   <line x1="40.0" y1="26.0" x2="492.8" y2="26.0" style="stroke: var(--muted, #6b7280)" stroke-width="1.2" />
   <path d="M 500.0 26.0 L 491.8 29.7 L 491.8 22.3 Z" style="fill: var(--muted, #6b7280)" />

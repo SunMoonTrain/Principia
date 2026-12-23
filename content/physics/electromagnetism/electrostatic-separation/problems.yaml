@@ -1,78 +1,122 @@
 - id: p1
   tier: easy
   statement: |
-    半径$5.0\,\mathrm{cm}$、不带电的导体球放进$1.0\times10^5\,\mathrm{V/m}$的匀强电场里。球上的感应电荷相当于一个多大的电偶极矩？保留三位有效数字。取$\varepsilon_0=8.8541878188\times10^{-12}\,\mathrm{F/m}$。
+    半径$5.0\,\mathrm{cm}$、不带电的导体球，放进$1.0\times10^5\,\mathrm{V/m}$的匀强电场里。球上的感应电荷相当于一个多大的电偶极矩？保留三位有效数字。取${\varepsilon_0=8.8541878188\times10^{-12}\,\mathrm{F/m}}$。
   answer:
     type: number
     value: 4*pi*8.8541878188e-12*0.050^3*1.0e5
     unit: |
       $\mathrm{C\,m}$
-  tolerance: { rel: 5.0e-3 }
+  tolerance: { rel: 5.0e-3, abs: 0 }
   hints:
     - |
-      球外的电势里，$\frac{E_0R^3}{r^2}\cos\theta$这一项就是一个电偶极子的电势。
+      球外的电势由两项组成。哪一项属于原来的电场，哪一项是由感应电荷产生的？
     - |
-      和$\frac{1}{4\pi\varepsilon_0}\frac{p\cos\theta}{r^2}$比较，$p=4\pi\varepsilon_0R^3E_0$。
+      感应电荷的一项是$\frac{E_0R^3}{r^2}\cos\theta$。把它和电偶极子的电势$\frac{1}{4\pi\varepsilon_0}\frac{p\cos\theta}{r^2}$比较，读出$p$。
     - |
-      $p=4\pi\times8.854\times10^{-12}\times(0.050)^3\times1.0\times10^5\,\mathrm{C\,m}\approx1.39\times10^{-9}\,\mathrm{C\,m}$。
+      比较得${p=4\pi\varepsilon_0R^3E_0}$。代入数值：
+
+      $$
+      p=4\pi\times8.854\times10^{-12}\times(0.050)^3\times1.0\times10^5\,\mathrm{C\,m}\approx1.39\times10^{-9}\,\mathrm{C\,m} ,
+      $$
+
+      填 1.39e-9。
   solution: |
-    感应电荷在球外的电势是$\frac{E_0R^3}{r^2}\cos\theta$，和电偶极子的$\frac{1}{4\pi\varepsilon_0}\frac{p\cos\theta}{r^2}$比较，$p=4\pi\varepsilon_0R^3E_0$。代入数值，$p=4\pi\times8.854\times10^{-12}\times1.25\times10^{-4}\times1.0\times10^5\,\mathrm{C\,m}$，约为$1.39\times10^{-9}\,\mathrm{C\,m}$，方向沿电场。
+    感应电荷在球外的电势是$\frac{E_0R^3}{r^2}\cos\theta$。和电偶极子的$\frac{1}{4\pi\varepsilon_0}\frac{p\cos\theta}{r^2}$比较，${p=4\pi\varepsilon_0R^3E_0}$。代入数值：
+
+    $$
+    p=4\pi\times8.854\times10^{-12}\times1.25\times10^{-4}\times1.0\times10^5\,\mathrm{C\,m}\approx1.39\times10^{-9}\,\mathrm{C\,m} .
+    $$
+
+    方向沿电场。它和半径的三次方成正比，半径加倍，电偶极矩变为原来的 8 倍。
 
 - id: p2
   tier: easy
   statement: |
-    关于轴对称的通解$\varphi=\sum_l\Bigl(A_lr^l+\frac{B_l}{r^{l+1}}\Bigr)P_l(\cos\theta)$，下面哪些说法对？
+    关于轴对称的通解
+
+    $$
+    \varphi=\sum_l\Bigl(A_lr^l+\frac{B_l}{r^{l+1}}\Bigr)P_l(\cos\theta) ,
+    $$
+
+    下面哪些说法对？
   answer:
     type: choice
     multiple: true
     options:
       - |
-        对每个$l$都有$P_l(1)=1$，即在$z$轴正方向上，每个$P_l(\cos\theta)$都等于$1$。
+        对每个$l$都有${P_l(1)=1}$。也就是说，在$z$轴正方向上，每个$P_l(\cos\theta)$都等于 1。
       - |
         在包含原点、没有电荷的区域里，所有的$B_l$都是零。
       - |
         在球外、没有电荷、无穷远处电势趋于零的区域里，可以有$A_2r^2P_2(\cos\theta)$这一项。
       - |
-        一个球面上电势处处相同，球外没有电荷，无穷远处电势为零，那么球外的电势只有$l=0$那一项。
+        一个以原点为心的球面上，电势处处相同。球外没有电荷，无穷远处电势为零。那么球外的电势只有${l=0}$那一项。
       - |
-        $P_2(\cos\theta)=\cos^2\theta$。
+        ${P_2(\cos\theta)=\cos^2\theta}$。
     value: [1, 2, 4]
   hints:
     - |
-      看每一项在原点、在无穷远处的行为；勒让德多项式有确定的写法。
+      看每一项在原点、在无穷远处怎样变。选项 E 可以拿一个特殊的$\theta$去试。
     - |
-      $r^l$在无穷远处发散（$l\ge1$），$\frac{1}{r^{l+1}}$在原点发散；球面上电势是常数，只含$P_0$。
-    - |
-      A、B、D 对。C 错：$r^2$在无穷远处发散。E 错：$P_2(\cos\theta)=\frac{3\cos^2\theta-1}{2}$。
-  solution: |
-    A 对：勒让德多项式满足$P_l(1)=1$。B 对：$\frac{B_l}{r^{l+1}}$在原点发散，区域包含原点时只能取$B_l=0$。C 错：$A_2r^2$在无穷远处发散，和电势趋于零矛盾。
+      ${l\ge1}$的$r^l$在无穷远处发散，$\frac{1}{r^{l+1}}$在原点发散。
 
-    D 对：球面上的电势是常数，只含$P_0$；球外只能有$\frac{B_l}{r^{l+1}}$，比较球面上的系数，$l\ge1$的都是零，剩下$\frac{B_0}{r}$。E 错：$P_2(\cos\theta)=\frac{3\cos^2\theta-1}{2}$。
+      选项 D 里，球面上的电势是常数。常数是哪一个$P_l$的倍数？
+    - |
+      选项 A、B、D 对。C 错，$r^2$在无穷远处发散，和电势趋于零矛盾。E 错，${P_2(\cos\theta)=\frac{3\cos^2\theta-1}{2}}$，在${\theta=\frac\pi2}$处是$-\frac12$，不是零。
+
+      D 里，球面上的电势只含$P_0$，所以球外只剩$\frac{B_0}{r}$。所以选 A、B、D。
+  solution: |
+    选 A、B、D。
+
+    A 对：勒让德多项式满足${P_l(1)=1}$。
+
+    B 对：$\frac{B_l}{r^{l+1}}$在原点发散。区域包含原点时，只能取${B_l=0}$。
+
+    C 错：$A_2r^2$在无穷远处发散，和电势趋于零矛盾。
+
+    D 对：球外只能有$\frac{B_l}{r^{l+1}}$。球面上的电势是常数，只含$P_0$。比较球面上的系数，${l\ge1}$的都是零，剩下$\frac{B_0}{r}$，和一个点电荷的电势一样。
+
+    E 错：${P_2(\cos\theta)=\frac{3\cos^2\theta-1}{2}}$。它在有的方向上是负的，$\cos^2\theta$处处不小于零。
 
 - id: p3
   tier: medium
   statement: |
-    半径$10\,\mathrm{cm}$、不带电的导体球放进$2.0\times10^4\,\mathrm{V/m}$的匀强电场里。求顺着电场方向那一半球面（$\theta<\frac\pi2$）上的感应电荷，保留三位有效数字。取$\varepsilon_0=8.8541878188\times10^{-12}\,\mathrm{F/m}$。
+    半径$10\,\mathrm{cm}$、不带电的导体球，放进$2.0\times10^4\,\mathrm{V/m}$的匀强电场里。求顺着电场方向那一半球面（${\theta<\frac\pi2}$）上的感应电荷，保留三位有效数字。取${\varepsilon_0=8.8541878188\times10^{-12}\,\mathrm{F/m}}$。
   answer:
     type: number
     value: 3*8.8541878188e-12*2.0e4*pi*0.10^2
     unit: |
       $\mathrm C$
-  tolerance: { rel: 5.0e-3 }
+  tolerance: { rel: 5.0e-3, abs: 0 }
   hints:
     - |
-      面电荷密度是$\sigma=3\varepsilon_0E_0\cos\theta$，对半个球面积分。
+      面电荷密度随$\theta$变，不能直接乘面积。把半个球面切成一圈一圈的窄环，再积分。
     - |
-      面元是$2\pi R^2\sin\theta\,\dd\theta$，$\int_0^{\pi/2}\cos\theta\sin\theta\,\dd\theta=\frac12$。
+      面电荷密度是${\sigma=3\varepsilon_0E_0\cos\theta}$。从$\theta$到$\theta+\dd\theta$的一圈，面积是$2\pi R^2\sin\theta\,\dd\theta$。
     - |
-      $Q=3\pi\varepsilon_0E_0R^2\approx1.67\times10^{-8}\,\mathrm C$。
+      积分里${\int_0^{\pi/2}\cos\theta\sin\theta\,\dd\theta=\frac12}$，所以
+
+      $$
+      Q=3\varepsilon_0E_0\cdot2\pi R^2\cdot\frac12=3\pi\varepsilon_0E_0R^2\approx1.67\times10^{-8}\,\mathrm C ,
+      $$
+
+      填 1.67e-8。
   solution: |
-    $Q=\int_0^{\pi/2}3\varepsilon_0E_0\cos\theta\cdot2\pi R^2\sin\theta\,\dd\theta=3\pi\varepsilon_0E_0R^2$。代入数值，$Q=3\pi\times8.854\times10^{-12}\times2.0\times10^4\times0.010\,\mathrm C$，约为$1.67\times10^{-8}\,\mathrm C$。另一半球面上是等量的负电荷。
+    把半个球面切成窄环，再积分：
+
+    $$
+    Q=\int_0^{\pi/2}3\varepsilon_0E_0\cos\theta\cdot2\pi R^2\sin\theta\,\dd\theta=3\pi\varepsilon_0E_0R^2 .
+    $$
+
+    代入数值，${Q=3\pi\times8.854\times10^{-12}\times2.0\times10^4\times0.010\,\mathrm C\approx1.67\times10^{-8}\,\mathrm C}$。另一半球面上是等量的负电荷。
+
+    用电通量看，它正好等于原来的匀强电场穿过面积$3\pi R^2$的电通量，再乘$\varepsilon_0$。球的截面只有$\pi R^2$，它却把三倍这么大一束电场线都引到了自己身上。
 
 - id: p4
   tier: medium
   statement: |
-    半径为$R$的球面上的电势是$\varphi(R,\theta)=V_0\cos^2\theta$，$V_0=30\,\mathrm V$，球外没有电荷，无穷远处电势为零。求球外$r=2R$、$\theta=0$处的电势。
+    半径为$R$的球面上，电势是${\varphi(R,\theta)=V_0\cos^2\theta}$，${V_0=30\,\mathrm V}$。球外没有电荷，无穷远处电势为零。求球外${r=2R}$、${\theta=0}$处的电势。
   answer:
     type: number
     value: 7.5
@@ -80,45 +124,135 @@
       $\mathrm V$
   hints:
     - |
-      先把$\cos^2\theta$写成$P_0$和$P_2(\cos\theta)$的组合。
+      球面上的$\cos^2\theta$不是单独一个$P_l(\cos\theta)$。先把它写成几个$P_l$的组合。
     - |
-      $\cos^2\theta=\frac13+\frac23P_2(\cos\theta)$；球外每一项写成$\frac{B_l}{r^{l+1}}P_l$，在$r=R$处和边界值比较。
+      由$P_2$的式子解出${\cos^2\theta=\frac13+\frac23P_2(\cos\theta)}$。球外每一项是$\frac{B_l}{r^{l+1}}P_l$，不同的$l$衰减的快慢不同，要分开算。
     - |
-      $\varphi=V_0\Bigl[\frac13\cdot\frac Rr+\frac23\Bigl(\frac Rr\Bigr)^3P_2(\cos\theta)\Bigr]$，在$r=2R$、$\theta=0$处是$V_0\Bigl(\frac16+\frac{1}{12}\Bigr)=7.5\,\mathrm V$。
+      在${r=R}$处比较系数，得
+
+      $$
+      \varphi=V_0\Bigl[\frac13\cdot\frac Rr+\frac23\Bigl(\frac Rr\Bigr)^3P_2(\cos\theta)\Bigr] .
+      $$
+
+      ${r=2R}$、${\theta=0}$处${P_2=1}$。所以${\varphi=30\times\Bigl(\frac16+\frac{1}{12}\Bigr)\,\mathrm V=7.5\,\mathrm V}$，填 7.5。
   solution: |
-    $P_2(\cos\theta)=\frac{3\cos^2\theta-1}{2}$，所以$\cos^2\theta=\frac13+\frac23P_2(\cos\theta)$。球外的电势只能含$\frac{B_l}{r^{l+1}}P_l$，在$r=R$处比较系数：$\varphi=V_0\Bigl[\frac13\cdot\frac Rr+\frac23\Bigl(\frac Rr\Bigr)^3P_2(\cos\theta)\Bigr]$。在$r=2R$、$\theta=0$处，$P_2=1$，$\varphi=30\times\Bigl(\frac16+\frac{1}{12}\Bigr)\,\mathrm V=7.5\,\mathrm V$。
+    ${P_2(\cos\theta)=\frac{3\cos^2\theta-1}{2}}$，所以${\cos^2\theta=\frac13+\frac23P_2(\cos\theta)}$。球外的电势只能含$\frac{B_l}{r^{l+1}}P_l$，在${r=R}$处比较系数：
+
+    $$
+    \varphi=V_0\Bigl[\frac13\cdot\frac Rr+\frac23\Bigl(\frac Rr\Bigr)^3P_2(\cos\theta)\Bigr] .
+    $$
+
+    在${r=2R}$、${\theta=0}$处，${P_2=1}$。所以${\varphi=30\times\Bigl(\frac16+\frac{1}{12}\Bigr)\,\mathrm V=7.5\,\mathrm V}$。
+
+    沿${\theta=0}$的方向看，在球面上，不随角度变的一份占三分之一。到了$2R$处，它已经占三分之二。随角度变的一份衰减得快，越远越看不出球面上的电势有高有低。
 
 - id: p5
   tier: hard
   statement: |
-    两块接地的无穷大导体平面在$y=0$和$y=a$，在$x=0$处用一条和它们绝缘的导体片封住，导体片的电势保持为$V_0$，整个装置在$z$方向上无限长。求$x>0$、$0<y<a$里的电势（可以写成无穷级数）。
+    两块接地的无穷大导体平面在${y=0}$和${y=a}$。在${x=0}$处，用一条和它们绝缘的导体片封住，导体片的电势保持为$V_0$。整个装置在$z$方向上无限长。
+
+    槽里没有电荷，$x$很大处电势趋于零。求${x>0}$、${0<y<a}$里的电势，可以写成无穷级数。
   hints:
     - |
-      电势不依赖$z$，满足$\pdv{^2\varphi}{x^2}+\pdv{^2\varphi}{y^2}=0$；设$\varphi=X(x)Y(y)$分离变量。边界条件：$y=0$、$y=a$上$\varphi=0$，$x\to\infty$时$\varphi\to0$，$x=0$上$\varphi=V_0$。
+      电势不依赖$z$，在直角坐标里也可以分离变量。先把四条边界条件写全，再看哪几条能让每一项单独满足。
     - |
-      $Y=\sin\frac{n\pi y}{a}$满足$y$方向的边界条件，对应的$X=e^{-n\pi x/a}$在远处衰减；$\varphi=\sum_nC_ne^{-n\pi x/a}\sin\frac{n\pi y}{a}$。
+      设${\varphi=X(x)Y(y)}$，代进$\pdv{^2\varphi}{x^2}+\pdv{^2\varphi}{y^2}=0$。上下两块接地平面定出$Y$，远处趋于零定出$X$。
+
+      最后只剩${x=0}$处的条件。把每一项乘上系数加起来，用傅里叶正弦级数（Fourier sine series）去凑常数$V_0$。
     - |
-      $x=0$处要求$\sum_nC_n\sin\frac{n\pi y}{a}=V_0$，按傅里叶正弦级数（Fourier sine series），${C_n=\frac{4V_0}{n\pi}}$（$n$为奇数），偶数项为零。
+      电势满足${\pdv{^2\varphi}{x^2}+\pdv{^2\varphi}{y^2}=0}$。边界条件有四条：
+
+      - ${y=0}$和${y=a}$上，${\varphi=0}$。
+      - ${x\to\infty}$时，${\varphi\to0}$。
+      - ${x=0}$上，${\varphi=V_0}$。
+
+      设${\varphi=X(x)Y(y)}$，代入后除以$XY$：
+
+      $$
+      \frac{X''}{X}=-\frac{Y''}{Y} .
+      $$
+
+      左边只含$x$，右边只含$y$，所以都等于同一个常数。$Y$要在两端都为零，又不能处处为零，这个常数只能是正的，记作$k^2$。于是${Y''=-k^2Y}$，${Y=\sin ky}$，还要${ka=n\pi}$：
+
+      $$
+      Y=\sin\frac{n\pi y}{a},\qquad k=\frac{n\pi}{a},\qquad n=1,2,3,\dots
+      $$
+
+      $X$是$e^{n\pi x/a}$和$e^{-n\pi x/a}$的组合。远处要趋于零，只能取后一个。把各项加起来：
+
+      $$
+      \varphi=\sum_{n=1}^\infty C_ne^{-n\pi x/a}\sin\frac{n\pi y}{a} .
+      $$
+
+      ${x=0}$处，它要等于$V_0$。这就是把常数$V_0$在${0<y<a}$上展开成正弦级数，系数是
+
+      $$
+      C_n=\frac2a\int_0^aV_0\sin\frac{n\pi y}{a}\,\dd y=\frac{2V_0}{n\pi}(1-\cos n\pi) .
+      $$
+
+      $n$是奇数时，${C_n=\frac{4V_0}{n\pi}}$。$n$是偶数时，${C_n=0}$。所以
+
+      $$
+      \varphi=\frac{4V_0}{\pi}\sum_{n=1,3,5,\dots}\frac1n\,e^{-n\pi x/a}\sin\frac{n\pi y}{a} .
+      $$
+
+      它满足方程和全部边界条件，由唯一性定理，这就是答案。
+
+      每一项都衰减，$n$越大衰减得越快。离开端口有一个$a$那么远时，几乎只剩第一项，电势按$e^{-\pi x/a}$减小。槽里很快就感觉不到端口上的$V_0$了。
   reference: |
     电势不依赖$z$，拉普拉斯方程是$\pdv{^2\varphi}{x^2}+\pdv{^2\varphi}{y^2}=0$。设$\varphi=X(x)Y(y)$，代入得$\frac{X''}{X}=-\frac{Y''}{Y}=k^2$。$y=0$和$y=a$处$\varphi=0$，要求$Y=\sin\frac{n\pi y}{a}$，$k=\frac{n\pi}{a}$，$n=1,2,\dots$；$X$是$e^{\pm n\pi x/a}$，远处衰减只能取$e^{-n\pi x/a}$。
 
     所以$\varphi=\sum_{n=1}^\infty C_ne^{-n\pi x/a}\sin\frac{n\pi y}{a}$。在$x=0$处它要等于$V_0$：把常数$V_0$在$(0,a)$上展开成正弦级数，$C_n=\frac2a\int_0^aV_0\sin\frac{n\pi y}{a}\dd y=\frac{2V_0}{n\pi}\bigl(1-\cos n\pi\bigr)$，$n$为奇数时是$\frac{4V_0}{n\pi}$，偶数时是零（见[矩形与圆盘上的拉普拉斯方程](lesson:math.pde.laplace-separation)）。
 
-    合起来，$\varphi=\frac{4V_0}{\pi}\sum_{n=1,3,5,\dots}\frac1ne^{-n\pi x/a}\sin\frac{n\pi y}{a}$。它满足方程和全部边界条件，按唯一性定理就是答案；离开端口远一些，第一项就占绝对优势，电势按$e^{-\pi x/a}$衰减。
+    合起来，$\varphi=\frac{4V_0}{\pi}\sum_{n=1,3,5,\dots}\frac1ne^{-n\pi x/a}\sin\frac{n\pi y}{a}$。它满足方程和全部边界条件，按唯一性定理就是答案；离开端口远一些，第一项就占绝对优势，电势按$e^{-\pi x/a}$衰减。（两个角上边界值跳跃，级数在那里是零，不要求讨论。）
 
 - id: p6
   tier: hard
   statement: |
-    半径为$R$的球面上分布着面电荷，面电荷密度是$\sigma=\sigma_0\cos\theta$，别处没有电荷。
+    半径为$R$的球面上分布着面电荷，面电荷密度是${\sigma=\sigma_0\cos\theta}$，别处没有电荷。
 
-    （1）求球里和球外的电势。（2）证明球里的电场是匀强的，求它的大小和方向。（3）球外的电场像一个什么样的电荷分布产生的？
+    （1）求球里和球外的电势，取无穷远处电势为零。
+
+    （2）证明球里的电场是匀强的，求它的大小和方向。
+
+    （3）球外的电场像一个什么样的电荷分布产生的？
   hints:
     - |
-      球里$\varphi_{\text{内}}=A_1r\cos\theta$，球外$\varphi_{\text{外}}=\frac{B_1}{r^2}\cos\theta$；球面上电势连续，电场的径向分量跳$\frac{\sigma}{\varepsilon_0}$。
+      这回球面上给的是电荷，不是电势。球里、球外各设一个解，再想两边在球面上怎样接起来，有两个条件。
     - |
-      $A_1R=\frac{B_1}{R^2}$，$\frac{2B_1}{R^3}+A_1=\frac{\sigma_0}{\varepsilon_0}$，解得$A_1=\frac{\sigma_0}{3\varepsilon_0}$，$B_1=\frac{\sigma_0R^3}{3\varepsilon_0}$。
+      球里取$A_1r\cos\theta$，球外取$\frac{B_1}{r^2}\cos\theta$。接起来的两个条件是：电势连续，电场的径向分量从里到外跳$\frac{\sigma}{\varepsilon_0}$。
     - |
-      球里$\varphi=\frac{\sigma_0}{3\varepsilon_0}z$，$\vb E=-\frac{\sigma_0}{3\varepsilon_0}\uv z$；球外是电偶极矩为$\frac43\pi R^3\sigma_0\uv z$的电偶极子的电场。
+      （1）球里、球外都没有电荷，都满足拉普拉斯方程。球面上的电荷只含$\cos\theta$，所以试
+
+      $$
+      \varphi_{\text{内}}=A_1r\cos\theta,\qquad \varphi_{\text{外}}=\frac{B_1}{r^2}\cos\theta .
+      $$
+
+      球面上电势连续，给出${A_1R=\frac{B_1}{R^2}}$。电场的径向分量是${-\pdv{\varphi}{r}}$，从里到外跳$\frac{\sigma}{\varepsilon_0}$，给出
+
+      $$
+      \frac{2B_1}{R^3}+A_1=\frac{\sigma_0}{\varepsilon_0} .
+      $$
+
+      解得${A_1=\frac{\sigma_0}{3\varepsilon_0}}$，${B_1=\frac{\sigma_0R^3}{3\varepsilon_0}}$。所以
+
+      $$
+      \varphi_{\text{内}}=\frac{\sigma_0}{3\varepsilon_0}r\cos\theta,\qquad \varphi_{\text{外}}=\frac{\sigma_0R^3}{3\varepsilon_0}\frac{\cos\theta}{r^2} .
+      $$
+
+      它们满足全部条件，由唯一性定理，这就是答案。
+
+      （2）${r\cos\theta=z}$，所以球里${\varphi=\frac{\sigma_0}{3\varepsilon_0}z}$，只依赖$z$，而且是一次的。于是
+
+      $$
+      \vb E=-\nabla\varphi=-\frac{\sigma_0}{3\varepsilon_0}\uv z .
+      $$
+
+      它处处相同，大小是$\frac{|\sigma_0|}{3\varepsilon_0}$。${\sigma_0>0}$时，它沿$-z$方向，从带正电的上半球面指向带负电的下半球面。
+
+      （3）把$\varphi_{\text{外}}$和电偶极子的电势$\frac{1}{4\pi\varepsilon_0}\frac{p\cos\theta}{r^2}$比较，得${p=\frac43\pi R^3\sigma_0}$。所以球外的电场，和球心处一个电偶极矩为$\frac43\pi R^3\sigma_0\uv z$的理想电偶极子一模一样，不只是在远处像。
+
+      以后会看到，均匀极化的球，表面上正好是这样的电荷，见[电介质与极化](lesson:physics.electromagnetism.polarization)。
   reference: |
     （1）没有别的电荷，球里、球外都满足拉普拉斯方程。球面上的电荷只含$\cos\theta$，试$\varphi_{\text{内}}=A_1r\cos\theta$、$\varphi_{\text{外}}=\frac{B_1}{r^2}\cos\theta$。球面上电势连续：$A_1R=\frac{B_1}{R^2}$；电场的径向分量从里到外跳$\frac{\sigma}{\varepsilon_0}$：$\frac{2B_1}{R^3}\cos\theta+A_1\cos\theta=\frac{\sigma_0}{\varepsilon_0}\cos\theta$。解得$A_1=\frac{\sigma_0}{3\varepsilon_0}$，$B_1=\frac{\sigma_0R^3}{3\varepsilon_0}$，满足一切条件，由唯一性定理就是答案。
 
@@ -131,37 +265,99 @@
   statement: |
     回头看匀强电场里的导体球。
 
-    （1）为什么解里只出现$l=1$的项？（2）为什么球的电势是零？（3）把球接地，感应电荷会不会变？如果球不接地、事先带了电荷，又会怎样？
+    （1）为什么解里只出现${l=1}$的项？
+
+    （2）为什么球的电势是零？
+
+    （3）把球接地，感应电荷会不会变？如果球不接地、事先带了电荷，又会怎样？
   hints:
     - |
-      边界条件（远处和球面上）只含$\cos\theta$，而各个$P_l$的系数要一项一项相等。
+      （1）把通解里的项全留着，逐个$l$去看远处和球面上的条件。
+
+      （2）把外电场反过来，问题变成什么样？球本身有没有变化？
     - |
-      把$z$换成$-z$，外电场反向，整个问题的电势变成它的相反数；球面上的电势是一个常数，只能是零。
+      （1）${l\ge2}$时，远处的条件管住$A_l$，球面上电势处处相同管住$B_l$。${l=0}$要单独看，$B_0$和什么有关？
+
+      （2）把$z$换成$-z$，再看球的电势，它前后应该满足什么关系？（3）接地，就是让球和地的电势相同。
     - |
-      球的电势本来就是零，接地以后没有电荷流动；带了电荷，要加上$l=0$的项（例 2）。
+      （1）把通解里的项全留着，逐个$l$看：
+
+      - ${l\ge2}$：远处的电势只含$\cos\theta$，所以${A_l=0}$。球面上电势处处相同，不能含$P_l$，所以$\frac{B_l}{R^{l+1}}$也是零。
+      - ${l=0}$：远处的电势是$-E_0r\cos\theta$，没有多出来的常数，所以${A_0=0}$。$\frac{B_0}r$是总电荷的电势，球不带电，所以${B_0=0}$。
+      - ${l=1}$：远处的条件给出${A_1=-E_0}$，不是零。它在球面上也含$\cos\theta$，要靠$B_1$来抵消。
+
+      所以只剩${l=1}$。说到底，匀强电场的电势只含$\cos\theta$，球面又不会添进别的角度变化。换一个形状不是球的导体，就没有这样简单。
+
+      （2）远处的电势取作$-E_0z$，这就已经选好了电势的零点。把$z$换成$-z$，外电场反向，导体球却没有变。
+
+      从电势这一边看，外电场反向，整个问题的电势就变成原来的相反数，球的电势从$V$变成$-V$。从图形这一边看，这只是把整个图上下翻转，球的电势仍是$V$。两者是同一件事，所以${V=-V}$，${V=0}$。
+
+      （3）球的电势本来就是零，和地一样。这里把远处电势的那个零点当作地的电势。接地以后，没有电荷流进流出，感应电荷不变。
+
+      球不接地、事先带了电荷$Q$，要在解上加一项$\frac{1}{4\pi\varepsilon_0}\frac Qr$，也就是例 2。这时：
+
+      - 球的电势变成$\frac{1}{4\pi\varepsilon_0}\frac QR$，不再是零。
+      - 球面上多出均匀分布的一份电荷，感应出来的那一份不变。
+
+      这时再把球接地，$Q$就会全部流走，又回到不带电的情形。
   reference: |
     （1）远处的电势$-E_0r\cos\theta$和球面上的条件（常数，按（2）就是零）都只含$P_0$、$P_1$。通解里$l\ge2$的项在两个边界上的系数都要是零，两个系数$A_l$、$B_l$只能都是零；$l=0$的项也一样（球不带电，$B_0=0$；远处的常数取零）。所以只剩$l=1$。
 
-    （2）取远处的电势为$-E_0z$，就是规定了过球心、垂直于电场的平面在远处的电势为零。把$z$换成$-z$，外电场反向，导体球不变，整个问题的电势变成原来的相反数；球的电势是一个常数$V$，于是$V=-V$，$V=0$。
+    （2）取远处的电势为$-E_0z$，就是规定了过球心、垂直于电场的平面在远处的电势为零。把$z$换成$-z$，外电场反向，导体球不变，整个问题的电势变成原来的相反数；球的电势是一个常数$V$，于是$V=-V$，$V=0$。也可以由（1）直接读出：只剩$l=1$的项，球面上又要是常数，这个常数只能是零。两种说法都算对。
 
     （3）球的电势本来就是零，和地一样，接地以后不会有电荷流进流出，感应电荷不变。球事先带了电荷$Q$，就要在解上加上$\frac{1}{4\pi\varepsilon_0}\frac Qr$，球面上多出均匀分布的电荷（例 2）；球的电势变成$\frac{1}{4\pi\varepsilon_0}\frac QR$，感应的那部分不变。
 
 - id: p8
   tier: thinking
   statement: |
-    匀强电场可以看成两个离得很远的点电荷（point charge）产生的：$+Q$在$z=-D$、$-Q$在$z=+D$，$D\gg R$。
+    匀强电场可以看成两个离得很远的点电荷（point charge）产生的。两个都在$z$轴上，离原点$D$。$+Q$在负的一侧，$-Q$在正的一侧。
 
-    （1）在球心附近，它们产生的电场近似是多少？（2）用接地导体球的镜像电荷（image charge），求两个点电荷各自在球里的像；（3）$D\to\infty$、保持球心的电场不变时，这一对像变成什么？和分离变量的结果对得上吗？
+    半径为$R$的导体球，球心在原点，${D\gg R}$。
+
+    （1）在球心附近，它们产生的电场近似是多少？
+
+    （2）用接地导体球的镜像电荷（image charge），求两个点电荷各自在球里的像。
+
+    （3）让${D\to\infty}$，保持球心的电场不变，这一对像变成什么？和分离变量的结果对得上吗？
   hints:
     - |
-      两个电荷在球心处的电场都沿$+z$，各为$\frac{1}{4\pi\varepsilon_0}\frac{Q}{D^2}$。
+      （1）两个电荷在球心处的电场，是相加还是抵消？
+
+      （2）用[唯一性定理与镜像法](lesson:physics.electromagnetism.images-uniqueness)例 2，两个电荷分别来做。（3）两个像的电荷是什么关系？
     - |
-      $+Q$在$z=-D$的像是$-\frac RDQ$，在$z=-\frac{R^2}{D}$；$-Q$的像是$+\frac RDQ$，在$z=+\frac{R^2}{D}$。两个像的总电荷为零，所以接地与否都一样。
+      （2）离球心$a$处的点电荷$q$，像是$-\frac Raq$。它在球心和$q$的连线上，离球心$\frac{R^2}a$。这里${a=D}$，注意两个电荷在球心的两侧。
+
+      （3）两个像等量异号，算出它们的电偶极矩，再用（1）把$\frac Q{D^2}$换成$E_0$。
     - |
-      两个像组成电偶极子，$p=\frac RDQ\cdot\frac{2R^2}{D}=4\pi\varepsilon_0R^3\cdot\frac{1}{4\pi\varepsilon_0}\frac{2Q}{D^2}=4\pi\varepsilon_0R^3E_0$，和分离变量的结果一样。
+      （1）$+Q$在下方，它在球心的电场向上。$-Q$在上方，它的电场也向上。两者相加：
+
+      $$
+      E_0=\frac{1}{4\pi\varepsilon_0}\frac{2Q}{D^2},\qquad\text{沿}+z .
+      $$
+
+      ${R\ll D}$，在球的范围里，它几乎处处一样，可以当作匀强的。
+
+      （2）逐个用接地导体球的镜像：
+
+      - 下方的$+Q$，像是$-\frac RDQ$，在${z=-\frac{R^2}{D}}$处。
+      - 上方的$-Q$，像是$+\frac RDQ$，在${z=\frac{R^2}{D}}$处。
+
+      两个像的总电荷是零。所以球不带电、不接地时，也不用再加别的像。
+
+      （3）两个像等量异号，相距$\frac{2R^2}{D}$，组成一个电偶极子。负的在下，正的在上，电偶极矩沿$+z$，大小是
+
+      $$
+      p=\frac RDQ\cdot\frac{2R^2}{D}=\frac{2QR^3}{D^2}=4\pi\varepsilon_0R^3E_0 .
+      $$
+
+      最后一步用了（1）。
+
+      让$D$趋于无穷。要$E_0$不变，$Q$就要按$D^2$增大。于是像的电荷$\frac RDQ$越来越大，两个像的间隔$\frac{2R^2}D$却趋于零，乘积始终不变。这正好是理想的电偶极子。
+
+      它的电偶极矩，和分离变量求出的完全一样。两种办法走的路不同，答案相同，这正是唯一性定理保证的。
   reference: |
     （1）$+Q$在$z=-D$，它在球心的电场沿$+z$；$-Q$在$z=+D$，电场也沿$+z$。合起来$E_0=\frac{1}{4\pi\varepsilon_0}\frac{2Q}{D^2}$，在球的尺度上（$R\ll D$）近似是匀强的。
 
     （2）按[唯一性定理与镜像法](lesson:physics.electromagnetism.images-uniqueness)例 2，$+Q$的像是$-\frac RDQ$，在$z=-\frac{R^2}{D}$；$-Q$的像是$+\frac RDQ$，在$z=+\frac{R^2}{D}$。两个像的总电荷为零，球不带电时也不用再加别的像。
 
-    （3）两个像等量异号，相距$\frac{2R^2}{D}$，组成电偶极子，$p=\frac RDQ\cdot\frac{2R^2}{D}=\frac{2QR^3}{D^2}=4\pi\varepsilon_0R^3E_0$，方向沿$+z$（负的像在下、正的像在上）。$D\to\infty$而$E_0$不变时，像的间距趋于零、电荷趋于零，乘积不变，正好是理想电偶极子，和分离变量求出的偶极矩一样。两种办法给出同一个答案，这也是唯一性定理的一个例子。
+    （3）两个像等量异号，相距$\frac{2R^2}{D}$，组成电偶极子，$p=\frac RDQ\cdot\frac{2R^2}{D}=\frac{2QR^3}{D^2}=4\pi\varepsilon_0R^3E_0$，方向沿$+z$（负的像在下、正的像在上）。$E_0$不变时$Q\propto D^2$，像的电荷$\frac RDQ\propto D$，趋于无穷；像的间距$\propto\frac1D$，趋于零。乘积不变，正好是理想电偶极子，和分离变量求出的偶极矩一样。两种办法给出同一个答案，这也是唯一性定理的一个例子。

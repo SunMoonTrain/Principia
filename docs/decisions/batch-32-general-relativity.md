@@ -199,7 +199,7 @@
 
 - 本领域四节：下落的落塔和 MICROSCOPE、厄缶扭秤、失重飞机、加速舱里横穿的光、落向中子星的宇航员、洛希极限、自由下落舱里的卡文迪什扭秤、庞德-雷布卡、哈费尔-基廷、引力探测器 A、天狼星 B、太阳谱线的引力红移、永动机思想实验、GPS 卫星、同步卫星的钟、月球上的钟、海平面上的钟和测高。
 - 狭义相对论：缪子、双生子、车库、爱伦费斯特圆盘（`length-contraction` p8）、贝尔飞船、仙女座的「此刻」、光压、箱子里的光脉冲。
-- 别的领域：LIGO 的臂为什么长、怎样量小于一个条纹（`michelson-interferometer` p7）；事件视界望远镜的分辨率（`resolving-power` p7）；米切尔的暗星（`gravitational-potential` p6）；水星轨道长期会不会失稳（`hamiltonian-chaos`）；光子红移和能量守恒（`noether-theorem` p8）；黑洞的温度（`statistical-entropy` p4）；微波背景的温度、每立方厘米 410 个光子（`blackbody-radiation` p4、`photon-gas` 例 2）；微波背景早就在加热星际的分子（量子力学 `central-potentials` 的题）；人造重力的圆环空间站（`rotating-frames` 例 1、p1，现在是 `geodesic-equation` 的直接前置）；飞船后方那条光追不上的界线（`four-force` p6）；卷起来的宇宙（`first-fundamental-form` p7、`surfaces` p7）；白矮星的质量上限（批次 31 `white-dwarfs`）。
+- 别的领域：LIGO 的臂为什么长、怎样量小于一个条纹（`michelson-interferometer` p7）；事件视界望远镜的分辨率（`resolving-power` p7）；米切尔的暗星（`gravitational-potential` p6）；水星轨道长期会不会失稳（`hamiltonian-chaos`）；光子红移和能量守恒（`noether-theorem` p8）；黑洞的温度（`statistical-entropy` p4）；微波背景的温度、每立方厘米 410 个光子（`blackbody-radiation` p4、`photon-gas` 例 2）；微波背景早就在加热星际的分子（量子力学 `central-potentials` 的题）；人造重力的圆环空间站（`rotating-frames` 例 1、p1，现在是 `geodesic-equation` 的直接前置）；飞船后方那条光追不上的界线（`four-force` p6）；卷起来的宇宙（`first-fundamental-form` p8、`surfaces` p7）；白矮星的质量上限（批次 31 `white-dwarfs`）。
 - 稿子丙占了的：海啸、星系计数、虫洞的截面、三维球面宇宙的体积、板块、两本教材号差相反、1915 年 11 月的两版方程、诺特 1918 年。
 
 **情境归属**（一个情境只归一节；没列的先报写代码的会话）：
@@ -719,7 +719,7 @@
   2. `def-cosmological-principle` 宇宙学原理：在几亿光年以上的尺度上，宇宙处处一样（均匀）、朝各方向一样（各向同性）。身份：假设。各向同性有观测（微波背景各方向只差十万分之一），均匀由「我们不特殊」加各处的计数支持。反例：均匀而不各向同性（处处同方向的磁场）；绕一点各向同性而不均匀（以我们为中心的壳）。
   3. `def-comoving-coordinates` 共动坐标、宇宙时：让每个星系的坐标不变，用星系上的钟定 $t$。为什么交叉项 $g_{0i}$ 没有（否则有一个特殊方向）、$g_{00}=1$（处处一样，就能取成固有时）。真实的星系另有每秒几百千米的本动速度。
   4. `thm-flrw-metric` $\dd s^2=c^2\dd t^2-a(t)^2\Bigl[\frac{\dd r^2}{1-kr^2}+r^2(\dd\theta^2+\sin^2\theta\,\dd\varphi^2)\Bigr]$。推导：各向同性使三维的里奇张量处处是度规的倍数，均匀使倍数是常数 $2k$；用球对称的写法 $\frac{\dd r^2}{f(r)}+r^2\dd\Omega^2$ 解出 $f=1-kr^2$（p6）。单说标量曲率是常数不够，会多出 $\frac Cr$。引 `ricci-curvature#def-constant-curvature`、`#thm-constant-curvature-ricci`。
-  5. 三种空间：$k=0$ 平直；$k>0$ 像球面，总体积有限、没有边；$k<0$ 是双曲空间，二维的样子就是 `riemannian-metrics` 的双曲半平面（不是解析几何里的双曲面）。局部只有这三种，整体还可以卷起来（`first-fundamental-form` p7，不重讲）。观测：$k$ 和零分不开，曲率半径若有，至少约两千亿光年。
+  5. 三种空间：$k=0$ 平直；$k>0$ 像球面，总体积有限、没有边；$k<0$ 是双曲空间，二维的样子就是 `riemannian-metrics` 的双曲半平面（不是解析几何里的双曲面）。局部只有这三种，整体还可以卷起来（`first-fundamental-form` p8，不重讲）。观测：$k$ 和零分不开，曲率半径若有，至少约两千亿光年。
   6. `def-scale-factor` 尺度因子 $a(t)$，今天取 $1$（$k$ 因此带单位）。提醒：多变量微积分把曲线坐标的 $h$ 也叫尺度因子，是两回事。
   7. `thm-comoving-geodesic` 坐标不变的星系在自由下落（$\Gamma^i_{00}=0$），没有东西推它们。
   8. `thm-hubble-law` 同一宇宙时量的固有距离 $D=a\chi$，$\dv Dt=HD$，$H=\frac{\dot a}a$（`def-hubble-parameter`，今天的叫哈勃常数，约 $70\ \mathrm{km/(s\cdot Mpc)}$，两种量法不一致，见 `cosmic-expansion-history`）。对任何一个星系上的人都一样，没有中心。$D>\frac cH$（约 $140$ 亿光年）时 $\dv Dt>c$，不违反相对论：它不是谁从谁旁边飞过的速度。

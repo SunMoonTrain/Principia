@@ -316,7 +316,7 @@ glossary:
     en: |
       uniqueness theorem
     brief: |
-      区域里的电荷和边界上的电势（或各导体的总电荷）给定时，静电问题的解只有一个。
+      区域里的电荷和边界上的电势给定（区域无限时，电势在无穷远处为零），电势就只有一个；给定各导体的总电荷时，电场只有一个。
     definedIn: physics.electromagnetism.images-uniqueness
     anchor: thm-uniqueness
   - id: physics.electromagnetism.image-charge
@@ -460,7 +460,7 @@ glossary:
     en: |
       current density
     brief: |
-      方向是正电荷流动方向、大小是单位垂直面积上电流的矢量$\vb J$；只在薄层里流动的电流用面电流密度$\vb K$描述。
+      方向是那里电流的方向、大小是单位垂直面积上电流的矢量$\vb J$；只在薄层里流动的电流用面电流密度$\vb K$描述。
     definedIn: physics.electromagnetism.current-density
     anchor: def-current-density
   - id: physics.electromagnetism.charge-carrier
@@ -579,7 +579,7 @@ glossary:
     en: |
       time constant
     brief: |
-      按$e^{-t/\tau}$衰减的量里的$\tau$：每过时间$\tau$，它变成原来的$\frac1e$；RC 电路的时间常数是$RC$。
+      按$e^{-t/\tau}$衰减的量里的$\tau$：每过时间$\tau$，它变成原来的$\frac1e$；RC 电路是$RC$，RL 电路是$\frac LR$。
     definedIn: physics.electromagnetism.rc-circuits
     anchor: def-time-constant
   - id: physics.electromagnetism.magnetic-field
@@ -597,7 +597,7 @@ glossary:
     en: |
       magnetic field line
     brief: |
-      处处和磁场方向相切的曲线，也叫磁感线；磁场强的地方画得密，它不会在任何地方开始或终止。
+      处处和磁场方向相切的曲线，也叫磁感线；磁场强的地方画得密，没有像正电荷那样只发出磁场线的源头。
     definedIn: physics.electromagnetism.lorentz-force
     anchor: def-magnetic-field-line
   - id: physics.electromagnetism.lorentz-force
@@ -615,7 +615,7 @@ glossary:
     en: |
       cyclotron frequency
     brief: |
-      带电粒子在匀强磁场里绕圈的频率$f_{\mathrm c}=\frac{|q|B}{2\pi m}$，和速率无关；角频率是$\omega_{\mathrm c}=\frac{|q|B}{m}$。
+      带电粒子在匀强磁场里绕圈的频率$f_{\mathrm c}=\frac{|q|B}{2\pi m}$，速率远小于光速时和速率无关；角频率是$\omega_{\mathrm c}=\frac{|q|B}{m}$。
     definedIn: physics.electromagnetism.lorentz-force
     anchor: thm-cyclotron
   - id: physics.electromagnetism.current-element
@@ -642,7 +642,7 @@ glossary:
     en: |
       Hall effect
     brief: |
-      载流导体放在垂直于电流的磁场里，两侧出现电势差$\frac{IB}{nqt}$，正负随载流子电荷$q$变；$n$是单位体积里的载流子数，$t$是沿磁场的厚度。
+      载流导体在横向磁场里，两侧出现电势差。只有一种载流子时大小是$\frac{IB}{n|q|t}$，正负随电荷$q$变；$n$是载流子数密度，$t$是沿磁场的厚度。
     definedIn: physics.electromagnetism.magnetic-force-on-currents
     anchor: thm-hall
   - id: physics.electromagnetism.biot-savart-law
@@ -651,7 +651,7 @@ glossary:
     en: |
       Biot–Savart law
     brief: |
-      恒定电流的磁场是各电流元贡献之和，$\vb B=\frac{\mu_0}{4\pi}\oint\frac{I\,\dd\vb l'\times(\vb r-\vb r')}{|\vb r-\vb r'|^3}$；长直导线外$B=\frac{\mu_0I}{2\pi s}$。
+      真空里，恒定电流的磁场是各电流元贡献之和，$\vb B=\frac{\mu_0}{4\pi}\oint\frac{I\,\dd\vb l'\times(\vb r-\vb r')}{|\vb r-\vb r'|^3}$；长直导线外$B=\frac{\mu_0I}{2\pi s}$。
     definedIn: physics.electromagnetism.biot-savart
     anchor: def-biot-savart
   - id: physics.electromagnetism.ampere-law
@@ -660,7 +660,7 @@ glossary:
     en: |
       Ampère's circuital law
     brief: |
-      恒定电流的磁场沿闭合回路的积分等于$\mu_0$乘穿过回路的电流，$\oint\vb B\cdot\dd\vb l=\mu_0I$；微分形式是$\curl\vb B=\mu_0\vb J$。
+      真空里，恒定电流的磁场沿闭合回路的积分等于$\mu_0$乘穿过回路的电流，$\oint\vb B\cdot\dd\vb l=\mu_0I$；微分形式是$\curl\vb B=\mu_0\vb J$。
     definedIn: physics.electromagnetism.ampere-law
     anchor: thm-ampere
   - id: physics.electromagnetism.magnetic-flux
@@ -696,7 +696,7 @@ glossary:
     en: |
       magnetic vector potential
     brief: |
-      旋度等于磁场的矢量场$\vb A$，$\vb B=\curl\vb A$；恒定电流的磁矢势可取$\frac{\mu_0}{4\pi}\int\frac{\vb J(\vb r')}{|\vb r-\vb r'|}\dd V'$。
+      旋度等于磁场的矢量场$\vb A$，可以差一个梯度。真空里，恒定电流分布在有限区域里时，可取$\frac{\mu_0}{4\pi}\int\frac{\vb J(\vb r')}{|\vb r-\vb r'|}\dd V'$。
     definedIn: physics.electromagnetism.vector-potential
     anchor: def-vector-potential
   - id: physics.electromagnetism.gauge-transformation
@@ -759,7 +759,7 @@ glossary:
     en: |
       paramagnetism
     brief: |
-      磁化强度和磁场同向、磁场撤去后随即消失的性质，来自原子磁矩转向磁场；很弱，温度越高越弱。
+      磁化强度和磁场同向、磁场撤去后随即消失的性质，通常很弱。多半来自原子磁矩转向磁场，这时温度越高越弱。
     definedIn: physics.electromagnetism.magnetization
     anchor: def-para-dia
   - id: physics.electromagnetism.diamagnetism
@@ -768,7 +768,7 @@ glossary:
     en: |
       diamagnetism
     brief: |
-      磁化强度和磁场反向的性质，来自磁场改变电子的轨道运动；每种物质都有，极弱。
+      磁化强度和磁场反向的性质，来自磁场改变电子的轨道运动。每种物质都有，通常极弱，超导体除外。
     definedIn: physics.electromagnetism.magnetization
     anchor: def-para-dia
   - id: physics.electromagnetism.ferromagnetism
@@ -777,7 +777,7 @@ glossary:
     en: |
       ferromagnetism
     brief: |
-      铁、钴、镍等物质里相邻原子的磁矩自发排齐的性质：磁化很强，撤去磁场后还能保留。
+      铁、钴、镍等物质里相邻原子的磁矩自发排齐的性质。磁化很强，撤去磁场后还会留下一部分。
     definedIn: physics.electromagnetism.magnetization
     anchor: def-ferromagnetism
   - id: physics.electromagnetism.magnetic-domain
@@ -813,7 +813,7 @@ glossary:
     en: |
       magnetic susceptibility
     brief: |
-      线性磁介质里$\vb M=\chi_{\mathrm m}\vb H$的比例系数$\chi_{\mathrm m}$，无量纲；顺磁性的为正，抗磁性的为负，都很小。
+      线性磁介质里$\vb M=\chi_{\mathrm m}\vb H$的比例系数$\chi_{\mathrm m}$，无量纲；顺磁性的为正，抗磁性的为负，通常都很小。
     definedIn: physics.electromagnetism.magnetic-intensity
     anchor: def-linear-magnetic
   - id: physics.electromagnetism.permeability
@@ -831,7 +831,7 @@ glossary:
     en: |
       relative permeability
     brief: |
-      磁导率和真空磁导率之比$\mu_{\mathrm r}=\frac{\mu}{\mu_0}=1+\chi_{\mathrm m}$；填满线性磁介质的螺线管里，磁场是真空时的$\mu_{\mathrm r}$倍。
+      磁导率和真空磁导率之比$\mu_{\mathrm r}=\frac{\mu}{\mu_0}=1+\chi_{\mathrm m}$；从头到尾填满线性磁介质的长螺线管里，磁场是真空时的$\mu_{\mathrm r}$倍。
     definedIn: physics.electromagnetism.magnetic-intensity
     anchor: def-permeability
   - id: physics.electromagnetism.hysteresis
@@ -867,7 +867,7 @@ glossary:
     en: |
       Faraday's law of induction
     brief: |
-      闭合回路里的感应电动势等于穿过它的磁通量的变化率的负值，$\mathcal E=-\dv{\Phi}{t}$；回路运动、磁场变化都适用。
+      闭合回路里的感应电动势等于穿过它的磁通量的变化率的负值，$\mathcal E=-\dv{\Phi}{t}$；回路动、磁场变都适用，回路要跟着导体一起动。
     definedIn: physics.electromagnetism.faraday-law
     anchor: thm-faraday
   - id: physics.electromagnetism.lenz-law
@@ -885,7 +885,7 @@ glossary:
     en: |
       induced electric field
     brief: |
-      变化的磁场在周围产生的电场；它的旋度是$-\pdv{\vb B}t$，沿闭合曲线的积分不为零，没有电势。
+      变化的磁场在周围产生的电场；它的旋度是$-\pdv{\vb B}t$，沿闭合曲线的积分可以不为零，所以没有电势。
     definedIn: physics.electromagnetism.induced-electric-field
     anchor: def-induced-field
   - id: physics.electromagnetism.eddy-current
@@ -894,7 +894,7 @@ glossary:
     en: |
       eddy current
     brief: |
-      大块导体里由感生电场推动、沿闭合路径绕圈的电流；会发热，也会阻碍导体和磁场的相对运动。
+      大块导体里的磁通量变化时，沿闭合路径绕圈的电流；磁场在变、导体在动都能引起。它会发热，也阻碍导体和磁场的相对运动。
     definedIn: physics.electromagnetism.induced-electric-field
     anchor: def-eddy
   - id: physics.electromagnetism.mutual-inductance
@@ -903,7 +903,7 @@ glossary:
     en: |
       mutual inductance
     brief: |
-      一个线圈的电流在另一个线圈里产生的磁通量与这个电流之比$M$，单位是亨利；两个线圈的互感相等，$M_{12}=M_{21}$。
+      一个线圈的电流在另一个线圈里产生的磁通量与这个电流之比$M$，单位是亨利；周围没有铁磁材料时是常数，且$M_{12}=M_{21}$。
     definedIn: physics.electromagnetism.inductance
     anchor: def-mutual
   - id: physics.electromagnetism.self-inductance
@@ -912,7 +912,7 @@ glossary:
     en: |
       self-inductance
     brief: |
-      线圈自己的电流产生的穿过它自己的磁通量与电流之比$L=\frac{\Phi}{I}$，也叫电感；自感电动势是$-L\dv It$。
+      线圈自己的电流产生的穿过它自己的磁通量与电流之比$L=\frac{\Phi}{I}$，也叫电感；它是常数时，自感电动势是$-L\dv It$。
     definedIn: physics.electromagnetism.inductance
     anchor: def-self
   - id: physics.electromagnetism.alternating-current
@@ -957,7 +957,7 @@ glossary:
     en: |
       Maxwell's equations
     brief: |
-      电场和磁场满足的两个散度方程和两个旋度方程；加上洛伦兹力，经典电磁学的现象都可以由它们推出。
+      电场和磁场满足的两个散度方程和两个旋度方程；加上洛伦兹力和材料的性质，可以推出经典电磁学的现象。
     definedIn: physics.electromagnetism.maxwell-equations
     anchor: def-maxwell-equations
   - id: physics.electromagnetism.toroid
@@ -1011,7 +1011,7 @@ glossary:
     en: |
       electromagnetic wave
     brief: |
-      电场和磁场互相维持、以光速在空间传播的振荡；真空中是横波，$\vb E$、$\vb B$和传播方向两两垂直，$B=\frac Ec$。
+      电场和磁场互相维持、在真空里以光速传播的振荡；真空中的平面波是横波，$\vb E$、$\vb B$和传播方向两两垂直，$B=\frac Ec$。
     definedIn: physics.electromagnetism.em-waves
     anchor: def-em-wave
   - id: physics.electromagnetism.wave-polarization

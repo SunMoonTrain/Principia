@@ -10,13 +10,25 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      $6.0\,\mathrm{cm}$在管外；以轴为心的圆上$2\pi sE=\dv{\Phi}{t}$，$\Phi$是整个管里的磁通量。
+      先看$6.0\,\mathrm{cm}$在管内还是管外。取以轴为心、过这一点的圆，它围住多少磁通量？
     - |
-      $E=\frac{R^2}{2s}\dv Bt$。
+      圆在管外，围住整个管里的磁通量，所以${2\pi sE=\pi R^2\dv Bt}$，也就是${E=\frac{R^2}{2s}\dv Bt}$。
     - |
-      $E=\frac{(0.030)^2}{2\times0.060}\times0.20\,\mathrm{V/m}=1.50\times10^{-3}\,\mathrm{V/m}=1.50\,\mathrm{mV/m}$。
+      代入数字：
+
+      $$
+      E=\frac{(0.030)^2}{2\times0.060}\times0.20\,\mathrm{V/m}=1.50\times10^{-3}\,\mathrm{V/m} .
+      $$
+
+      就是$1.50\,\mathrm{mV/m}$，填 1.50。
   solution: |
-    管外以轴为心的圆包住整个管里的磁通量$\pi R^2B$，$2\pi sE=\pi R^2\dv Bt$，$E=\frac{R^2}{2s}\dv Bt=\frac{(0.030)^2}{2\times0.060}\times0.20\,\mathrm{V/m}=1.50\,\mathrm{mV/m}$。这里没有磁场，电场是管里的磁场变化产生的。
+    管外以轴为心的圆，围住整个管里的磁通量$\pi R^2B$。所以${2\pi sE=\pi R^2\dv Bt}$，
+
+    $$
+    E=\frac{R^2}{2s}\dv Bt=\frac{(0.030)^2}{2\times0.060}\times0.20\,\mathrm{V/m}=1.50\,\mathrm{mV/m} .
+    $$
+
+    这里没有磁场，电场是管里的磁场变化产生的。
 
 - id: p2
   tier: easy
@@ -39,20 +51,34 @@
     value: [1, 3, 5]
   hints:
     - |
-      没有电荷时$\divg\vb E=0$；感生电场沿闭合曲线的积分等于$-\dv{\Phi}{t}$。
+      A 看散度，B 看沿闭合曲线的积分等于什么。C、D 里，管外没有磁场，可是穿过管外一圈的磁通量呢？
     - |
-      长螺线管外没有磁场，穿过管外任一圈的磁通量都是管里的磁通量；磁场减小时$\dv Bt<0$，$E_\psi=-\frac s2\dv Bt>0$。
-    - |
-      A、C、E 对；B、D 错。
-  solution: |
-    A 对：没有电荷时$\divg\vb E=0$，电场线不会开始或终止，螺线管周围的电场线是一个个圆。B 错：它的积分等于穿过曲线的磁通量变化率的负值，一般不为零。C 对：管外磁场为零，感生电场却不为零，静止的电子受力$-e\vb E$。
+      没有电荷时${\divg\vb E=0}$。感生电场沿闭合曲线的积分等于$-\dv{\Phi}{t}$。
 
-    D 错：圈套在管外时，穿过它的磁通量就是管里的$\pi R^2B$，和圈多大无关，电动势（electromotive force）也一样。E 对：$\dv Bt<0$时$E_\psi=-\frac s2\dv Bt>0$，沿$\uv\psi$，从磁场指向的一侧看是逆时针，它驱动的电流要补上减少的磁通量。
+      套在管外的圈，不管多大，围住的磁通量都是管里的那些。E 里${\dv Bt<0}$，$E_\psi$是正还是负？
+    - |
+      A 对：散度为零，电场线没有起点和终点。B 错：积分等于$-\dv{\Phi}{t}$，一般不是零。C 对：管外有感生电场，电子受力。
+
+      D 错：磁通量和圈的大小无关，感应电动势也一样大。E 对：${\dv Bt<0}$时，$E_\psi$为正，是逆时针。所以选 A、C、E。
+  solution: |
+    选 A、C、E。
+
+    A 对：没有电荷时${\divg\vb E=0}$，电场线不会开始或终止。螺线管周围的电场线是一个个圆。
+
+    B 错：它的积分等于穿过曲线的磁通量变化率的负值，一般不为零。
+
+    C 对：管外磁场为零，感生电场却不为零，静止的电子受力$-e\vb E$。
+
+    D 错：圈套在管外时，穿过它的磁通量就是管里的$\pi R^2B$，和圈多大无关，电动势（electromotive force）也一样。
+
+    E 对：${\dv Bt<0}$时，${E_\psi=-\frac s2\dv Bt>0}$。它沿$\uv\psi$，从磁场指向的一侧看是逆时针。放一圈导线，它驱动的电流正好补上减少的磁通量。
 
 - id: p3
   tier: medium
   statement: |
-    电子感应加速器里，电子在半径$0.10\,\mathrm m$的圆形轨道上运动。轨道围住的区域里，平均磁场在$4.0\,\mathrm{ms}$内从零均匀地增加到$0.80\,\mathrm T$。电子每转一圈，从感生电场得到多少能量？以电子伏特（electron volt）为单位，保留三位有效数字。
+    电子感应加速器里，电子在半径$0.10\,\mathrm m$的圆形轨道上运动。轨道围住的区域里，平均磁场在$4.0\,\mathrm{ms}$内从零均匀地增加到$0.80\,\mathrm T$。
+
+    电子每转一圈，从感生电场得到多少能量？以电子伏特（electron volt）为单位，保留三位有效数字。
   answer:
     type: number
     value: pi*0.10^2*0.80/4.0e-3
@@ -61,18 +87,34 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      电子每转一圈，感生电场对它做的功是$e\oint\vb E\cdot\dd\vb l$，大小是$e\dv{\Phi}{t}$。
+      电子转一圈，感生电场对它做的功是电荷乘上电场沿轨道一圈的积分。这个积分等于什么？
     - |
-      $\dv{\Phi}{t}=\pi r^2\dv{\bar B}t=\pi\times(0.10)^2\times\frac{0.80}{4.0\times10^{-3}}\,\mathrm{V}$。
+      一圈的积分，大小是${\dv{\Phi}{t}=\pi r^2\dv{\bar B}t}$，$\bar B$是轨道围住的平均磁场。它每秒增加$200\,\mathrm T$。
     - |
-      $\dv{\Phi}{t}\approx6.28\,\mathrm V$，每圈得到约$6.28\,\mathrm{eV}$。
+      一圈的感应电动势是
+
+      $$
+      \dv{\Phi}{t}=\pi\times(0.10)^2\times200\,\mathrm V\approx6.28\,\mathrm V .
+      $$
+
+      电子的电荷大小是$e$，所以每圈得到$6.28\,\mathrm{eV}$，填 6.28。
   solution: |
-    轨道围住的磁通量的变化率$\dv{\Phi}{t}=\pi r^2\dv{\bar B}t=\pi\times(0.10)^2\times200\,\mathrm{V}\approx6.28\,\mathrm V$，这就是沿轨道一圈的感应电动势。电子每转一圈，电场对它做功$e\times6.28\,\mathrm V$，即$6.28\,\mathrm{eV}$。每圈得到的能量很少，可电子在几毫秒里能转上百万圈，加起来就到了$\mathrm{MeV}$量级。
+    沿轨道一圈的感应电动势，等于轨道围住的磁通量的变化率：
+
+    $$
+    \dv{\Phi}{t}=\pi r^2\dv{\bar B}t=\pi\times(0.10)^2\times200\,\mathrm{V}\approx6.28\,\mathrm V .
+    $$
+
+    电子每转一圈，电场对它做功$e\times6.28\,\mathrm V$，就是$6.28\,\mathrm{eV}$。
+
+    每圈得到的能量很少。可是电子在几毫秒里能转上百万圈，加起来就到了$\mathrm{MeV}$量级。
 
 - id: p4
   tier: medium
   statement: |
-    半径$1.0\,\mathrm{cm}$的长螺线管每米绕$2000$匝，管里的电流在$0.10\,\mathrm s$内从零均匀地增加到$3.0\,\mathrm A$。求离轴$5.0\,\mathrm{cm}$处感生电场的大小，以$\mu\mathrm{V/m}$为单位，保留三位有效数字。取$\mu_0=4\pi\times10^{-7}\,\mathrm{N/A^2}$。
+    半径$1.0\,\mathrm{cm}$的长螺线管每米绕 2000 匝。管里的电流在$0.10\,\mathrm s$内从零均匀地增加到$3.0\,\mathrm A$。
+
+    求离轴$5.0\,\mathrm{cm}$处感生电场的大小，以$\mu\mathrm{V/m}$为单位，保留三位有效数字。取${\mu_0=4\pi\times10^{-7}\,\mathrm{N/A^2}}$。
   answer:
     type: number
     value: 0.010^2/(2*0.050)*4*pi*1e-7*2000*3.0/0.10*1e6
@@ -81,47 +123,137 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      管里的磁场是$\mu_0nI$，它的变化率是$\mu_0n\dv It$。
+      分两步：先由电流的变化率求管里磁场的变化率，再求管外的感生电场。
     - |
-      离轴$5.0\,\mathrm{cm}$在管外，$E=\frac{R^2}{2s}\dv Bt$。
+      管里的磁场是$\mu_0nI$，电流每秒增加$30\,\mathrm A$。离轴$5.0\,\mathrm{cm}$在管外，用${E=\frac{R^2}{2s}\dv Bt}$。
     - |
-      $\dv Bt=4\pi\times10^{-7}\times2000\times30\,\mathrm{T/s}\approx7.54\times10^{-2}\,\mathrm{T/s}$，$E\approx\frac{(0.010)^2}{0.10}\times7.54\times10^{-2}\,\mathrm{V/m}\approx75.4\,\mu\mathrm{V/m}$。
+      磁场的变化率是
+
+      $$
+      \dv Bt=\mu_0n\dv It=4\pi\times10^{-7}\times2000\times30\,\mathrm{T/s}\approx7.54\times10^{-2}\,\mathrm{T/s} .
+      $$
+
+      所以
+
+      $$
+      E\approx\frac{(0.010)^2}{2\times0.050}\times7.54\times10^{-2}\,\mathrm{V/m}\approx7.54\times10^{-5}\,\mathrm{V/m} .
+      $$
+
+      就是$75.4\,\mu\mathrm{V/m}$，填 75.4。
   solution: |
-    $\dv Bt=\mu_0n\dv It=4\pi\times10^{-7}\times2000\times30\,\mathrm{T/s}\approx7.54\times10^{-2}\,\mathrm{T/s}$。管外$E=\frac{R^2}{2s}\dv Bt=\frac{(0.010)^2}{2\times0.050}\times7.54\times10^{-2}\,\mathrm{V/m}\approx7.54\times10^{-5}\,\mathrm{V/m}=75.4\,\mu\mathrm{V/m}$。
+    管里的磁场是$\mu_0nI$，它的变化率是
+
+    $$
+    \dv Bt=\mu_0n\dv It=4\pi\times10^{-7}\times2000\times30\,\mathrm{T/s}\approx7.54\times10^{-2}\,\mathrm{T/s} .
+    $$
+
+    离轴$5.0\,\mathrm{cm}$在管外，
+
+    $$
+    E=\frac{R^2}{2s}\dv Bt=\frac{(0.010)^2}{2\times0.050}\times7.54\times10^{-2}\,\mathrm{V/m}\approx75.4\,\mu\mathrm{V/m} .
+    $$
+
+    螺线管里几安的电流，花十分之一秒升上来，在管外只产生不到万分之一伏每米的电场。要让感生电场强，就得让电流变得快。
 
 - id: p5
   tier: hard
   statement: |
-    半径为$a$、厚为$h$（$h\ll a$）的金属圆盘，电导率（electrical conductivity）为$\sigma$，放在垂直于盘面的匀强磁场$B(t)=B_0\sin\omega t$里，磁场在盘里引起的涡电流本身产生的磁场可以忽略。
+    一块薄金属圆盘，半径为$a$，厚为$h$，${h\ll a}$。它的电导率（electrical conductivity）是$\sigma$。它放在垂直于盘面的匀强磁场${B(t)=B_0\sin\omega t}$里。涡电流本身产生的磁场可以忽略。
 
-    （1）求盘里离中心$r$处的感生电场和电流密度。（2）求涡电流放出的平均焦耳功率。（3）把同样的一块盘换成$N^2$个半径为$\frac aN$、彼此绝缘的小盘，总面积大致不变，平均功率变成多少？这说明了什么？
+    （1）求盘里离中心$r$处的感生电场和电流密度。
+
+    （2）求涡电流放出的平均焦耳功率。
+
+    （3）把这块盘换成$N^2$个半径为$\frac aN$、彼此绝缘的小盘，厚度和材料不变，总面积也不变。平均功率变成多少？这说明了什么？
   hints:
     - |
-      盘里的感生电场和长螺线管里的一样：沿圆周，大小$\frac r2\left|\dv Bt\right|$；电流密度$J=\sigma E$。
+      （1）问题有轴对称，和长螺线管里的感生电场一样算。（2）单位体积每秒放多少热？越靠外，电场越强，要积分。
+
+      （3）平均功率和半径的几次方成正比？
     - |
-      单位体积的焦耳热是$\sigma E^2$，在盘上积分：$\int_0^a\sigma\frac{r^2}{4}\Bigl(\dv Bt\Bigr)^2\cdot2\pi rh\,\dd r$；$\Bigl(\dv Bt\Bigr)^2$的时间平均是$\frac12B_0^2\omega^2$。
+      （1）沿圆周，大小是$\frac r2\bigl|\dv Bt\bigr|$，电流密度是${\vb J=\sigma\vb E}$。
+
+      （2）单位体积的焦耳热是$\sigma E^2$。半径$r$处宽$\dd r$的环，体积是$2\pi rh\,\dd r$。$\cos^2\omega t$在一个周期里的平均是$\frac12$。
     - |
-      平均功率$\frac{\pi\sigma h\omega^2B_0^2a^4}{16}$，和$a^4$成正比；$N^2$个小盘总共是$N^2\cdot\frac{a^4}{N^4}$，变成原来的$\frac{1}{N^2}$。所以铁芯要切成薄片。
+      （1）取以盘心为心、半径为$r$的圆，${2\pi rE_\psi=-\pi r^2\dv Bt}$，所以
+
+      $$
+      E_\psi=-\frac r2\dv Bt=-\frac{r}{2}B_0\omega\cos\omega t .
+      $$
+
+      电流密度是${J_\psi=\sigma E_\psi}$，也沿着圆周，越往外越大。
+
+      （2）单位体积每秒放热$\sigma E^2$。在盘上积分，
+
+      $$
+      P=\int_0^a\sigma\frac{r^2}{4}\Bigl(\dv Bt\Bigr)^2\,2\pi rh\,\dd r=\frac{\pi\sigma ha^4}{8}\Bigl(\dv Bt\Bigr)^2 .
+      $$
+
+      $\bigl(\dv Bt\bigr)^2$在一个周期里的平均是$\frac12B_0^2\omega^2$，所以
+
+      $$
+      \bar P=\frac{\pi\sigma h\omega^2B_0^2a^4}{16} .
+      $$
+
+      它和频率的平方成正比，频率越高，发热越厉害。
+
+      （3）小盘不管放在哪里，都能照（1）、（2）算，圆心取它自己的盘心。电流流不出盘边，盘边积累的电荷使盘里的电场绕着自己的盘心转。
+
+      平均功率和$a^4$成正比。每个小盘是原来的$\frac1{N^4}$，一共$N^2$个，合起来是原来的$\frac1{N^2}$。
+
+      道理是：电流绕的圈越大，围住的磁通量越多，电动势越大。切成彼此绝缘的小块，电流只能绕小圈，损耗就大大减小。变压器（transformer）的铁芯用许多片彼此绝缘的薄片叠成，就是为了这个。
   reference: |
     （1）磁场均匀、垂直于盘面，问题有轴对称。离中心$r$的圆上$2\pi rE=-\pi r^2\dv Bt$，$E_\psi=-\frac r2\dv Bt=-\frac{r}{2}B_0\omega\cos\omega t$，电流密度$\vb J=\sigma\vb E$，沿圆周绕圈，越往外越大。
 
-    （2）单位体积每秒放热$\sigma E^2$，瞬时总功率$P=\int_0^a\sigma\frac{r^2}{4}\Bigl(\dv Bt\Bigr)^2\,2\pi rh\,\dd r=\frac{\pi\sigma h a^4}{8}\Bigl(\dv Bt\Bigr)^2$。$\Bigl(\dv Bt\Bigr)^2=B_0^2\omega^2\cos^2\omega t$，一个周期的平均是$\frac12B_0^2\omega^2$，所以平均功率是$\frac{\pi\sigma h\omega^2B_0^2a^4}{16}$。它和频率的平方成正比，频率高时涡电流发热很厉害，电磁炉就是这样加热锅底的。
+    （2）单位体积每秒放热$\sigma E^2$，瞬时总功率$P=\int_0^a\sigma\frac{r^2}{4}\Bigl(\dv Bt\Bigr)^2\,2\pi rh\,\dd r=\frac{\pi\sigma h a^4}{8}\Bigl(\dv Bt\Bigr)^2$。$\Bigl(\dv Bt\Bigr)^2=B_0^2\omega^2\cos^2\omega t$，一个周期的平均是$\frac12B_0^2\omega^2$，所以平均功率是$\frac{\pi\sigma h\omega^2B_0^2a^4}{16}$。它和频率的平方成正比。电磁炉用几万赫兹的频率，也是因为频率高发热强；不过那时涡电流自己的磁场不能忽略，这个式子不能直接用。
 
-    （3）每个小盘的平均功率是$\frac{\pi\sigma h\omega^2B_0^2}{16}\frac{a^4}{N^4}$，$N^2$个一共是原来的$\frac{1}{N^2}$。涡电流要绕着变化的磁场转大圈才能大，把导体分成彼此绝缘的小块（变压器（transformer）的铁芯叠成薄片也是这个道理），电流只能绕小圈，损耗就大大减小。
+    （3）小盘不在整个磁场的对称轴上，也能照（1）、（2）算：电流流不出盘边，盘边积累的电荷把盘里的电场调整成绕着自己的盘心转。每个小盘的平均功率是$\frac{\pi\sigma h\omega^2B_0^2}{16}\frac{a^4}{N^4}$，$N^2$个一共是原来的$\frac{1}{N^2}$。涡电流要绕着变化的磁场转大圈才能大，把导体分成彼此绝缘的小块（变压器（transformer）的铁芯叠成薄片也是这个道理），电流只能绕小圈，损耗就大大减小。
 
 - id: p6
   tier: hard
   statement: |
-    长螺线管外套着一个圆环，画在纸面上：$P$在环的最上端，$Q$在最下端，左半圈的电阻（resistance）是$R_1$，右半圈是$R_2$。环里的感应电动势是$\mathcal E$，沿逆时针方向。两只理想电压表都接在$P$、$Q$之间：一只的导线在环的左边，另一只在环的右边，导线都在纸面里，不套住螺线管。
+    长螺线管外套着一个圆环，画在纸面上。$P$在环的最上端，$Q$在最下端。左半圈的电阻（resistance）是$R_1$，右半圈是$R_2$。环里的感应电动势是$\mathcal E$，沿逆时针方向。
 
-    （1）环里的电流是多少？（2）两只电压表的读数各是多少？它们一样吗？（3）「$P$、$Q$之间的电势差」还有意义吗？
+    两只理想电压表都接在$P$、$Q$之间，正接线柱都接$P$。一只的导线在环的左边，另一只在环的右边。导线都在纸面里，不套住螺线管。
+
+    （1）环里的电流是多少？
+
+    （2）两只电压表的读数各是多少？它们一样吗？
+
+    （3）「$P$、$Q$之间的电势差」（potential difference）还有意义吗？
   hints:
     - |
-      环里只有一个闭合回路，套住整个螺线管：$I=\frac{\mathcal E}{R_1+R_2}$。
+      （1）环套住整个螺线管，整圈的电动势是多少？
+
+      （2）电压表读的是电场沿哪条路径的积分？左边的表和环的左半圈组成一个回路，它套不套住螺线管？
     - |
-      理想电压表的读数是$\vb E$沿它的导线和表内部那条路径的积分；那条路径和环的哪一段组成的回路不套住螺线管，那个回路里没有电动势，读数就等于那一段上的$IR$。
+      （2）理想电压表的读数，是$\vb E$从$P$到$Q$沿「表的导线加表的内部」的积分。
+
+      左边的表和左半圈组成的回路，不套住螺线管，沿它一圈的积分是零。所以沿表的路径积分，等于沿左半圈积分。右边同理。再看两个半圈里，电流是从$P$流到$Q$，还是反过来。
     - |
-      都按从$P$到$Q$积分：左边的电压表读$IR_1$，右边的读$-IR_2$，两者相差$\mathcal E$；有感生电场时，两点之间的电压和路径有关。
+      （1）环套住螺线管，沿环一圈的电动势是$\mathcal E$，所以
+
+      $$
+      I=\frac{\mathcal E}{R_1+R_2} ,
+      $$
+
+      沿逆时针方向。它在左半圈里从$P$流到$Q$，在右半圈里反过来。
+
+      （2）理想电压表里几乎没有电流。它的读数，是$\vb E$从$P$到$Q$沿表的导线和表的内部的积分。
+
+      左边的表和左半圈组成的回路，不套住螺线管，里面的磁通量不变。沿这个回路一圈，电场的积分是零。所以表的读数，等于$\vb E$沿左半圈从$P$到$Q$的积分。电流正是这个方向，读数是$IR_1$。
+
+      右边的表和右半圈也组成这样的回路，读数等于沿右半圈从$P$到$Q$的积分。那里的电流从$Q$流到$P$，方向相反，读数是$-IR_2$。
+
+      $$
+      V_{\text{左}}=\frac{R_1}{R_1+R_2}\mathcal E,\qquad V_{\text{右}}=-\frac{R_2}{R_1+R_2}\mathcal E .
+      $$
+
+      两只表接在同样两点上，读数却不一样，正好相差$\mathcal E$。
+
+      （3）单说「$P$、$Q$之间的电势差」，没有确定的值。没有感生电场时，电场从$P$到$Q$的积分只由两个端点决定，才叫作电势差。现在沿不同的路径，积分不同，要说清沿哪条路径量。
+
+      所以用电压表测带线圈的电路时，导线怎样走，会影响读数。
   reference: |
     （1）环套住螺线管，沿环一圈的电动势是$\mathcal E$，电流$I=\frac{\mathcal E}{R_1+R_2}$，沿逆时针方向。
 
@@ -134,22 +266,56 @@
 - id: p7
   tier: thinking
   statement: |
-    把原子里的电子看成以速率$v$绕核做半径为$r$的圆周运动。现在慢慢加上一个垂直于轨道平面的磁场，从零增加到$B$，设轨道半径不变。
+    把原子里的电子看成以速率$v$绕核做半径为$r$的圆周运动。现在慢慢加上一个垂直于轨道平面的匀强磁场，从零增加到$B$。设轨道半径不变。
 
-    （1）加磁场的过程中，感生电场使电子加速还是减速？（2）电子的磁矩（magnetic dipole moment）改变了多少？方向和磁场同向还是反向？和电子原来绕哪个方向转有没有关系？
+    （1）加磁场的过程中，感生电场使电子加速还是减速？
+
+    （2）电子的磁矩（magnetic dipole moment）改变了多少？方向和磁场同向还是反向？和电子原来绕哪个方向转有没有关系？
 
     （3）为什么说这就是抗磁性（diamagnetism）的来源？
   hints:
     - |
-      轨道上的感生电场大小是$\frac r2\dv Bt$；电子带负电，切向的力是$m_{\mathrm e}\dv{v_\psi}t=-eE_\psi=\frac{er}{2}\dv Bt$（取$\vb B$沿$+z$，$v_\psi$是沿$\uv\psi$的速度分量）。
+      （1）轨道围住的磁通量在变，轨道上就有感生电场。电子带负电，受力朝哪边？电子原来可以顺着转，也可以逆着转。
+
+      （2）磁矩和速度成正比，先求速度变了多少。
     - |
-      积分得$\Delta v_\psi=\frac{erB}{2m_{\mathrm e}}$；电子的磁矩$\vb m=-\frac{e}{2m_{\mathrm e}}\vb L$（见[电流受到的磁力](lesson:physics.electromagnetism.magnetic-force-on-currents)例 2），$\Delta L_z=m_{\mathrm e}r\Delta v_\psi$。
+      取$\vb B$沿$+z$方向。$v_\psi$是速度沿$\uv\psi$的分量。轨道上${E_\psi=-\frac r2\dv Bt}$，切向的运动方程是
+
+      $$
+      m_{\mathrm e}\dv{v_\psi}t=-eE_\psi=\frac{er}{2}\dv Bt .
+      $$
+
+      磁矩和角动量的关系是${\vb m=-\frac{e}{2m_{\mathrm e}}\vb L}$，见[电流受到的磁力](lesson:physics.electromagnetism.magnetic-force-on-currents)例 2。
     - |
-      $\Delta m_z=-\frac{e^2r^2B}{4m_{\mathrm e}}$，总和磁场反向，和电子原来的转向无关；每个原子都有绕核的电子，所以每种物质都有这样一个和磁场反向的磁化。
+      （1）取$\vb B$沿$+z$方向。$v_\psi$是速度沿$\uv\psi$的分量。磁场增强时，轨道上的感生电场是${E_\psi=-\frac r2\dv Bt}$。电子带负电，受的切向力沿$+\uv\psi$：
+
+      $$
+      m_{\mathrm e}\dv{v_\psi}t=-eE_\psi=\frac{er}{2}\dv Bt .
+      $$
+
+      所以，原来沿$+\uv\psi$转的电子被加速，沿$-\uv\psi$转的被减速。两种情况下，$v_\psi$都增加同样多：
+
+      $$
+      \Delta v_\psi=\frac{erB}{2m_{\mathrm e}} .
+      $$
+
+      （2）角动量改变了${\Delta L_z=m_{\mathrm e}r\,\Delta v_\psi=\frac{er^2B}{2}}$。由${\vb m=-\frac{e}{2m_{\mathrm e}}\vb L}$，
+
+      $$
+      \Delta m_z=-\frac{e}{2m_{\mathrm e}}\Delta L_z=-\frac{e^2r^2B}{4m_{\mathrm e}} .
+      $$
+
+      它和磁场反向。式子里没有$v$，所以和电子原来往哪边转、转多快都没有关系。
+
+      （3）原子里成对的电子朝相反方向转，原来的轨道磁矩互相抵消。加上磁场以后，每个电子都多出一个和磁场反向的$\Delta\vb m$，方向都一样，不会抵消。
+
+      所以每种物质放进磁场，都会多出一份和磁场反向的磁化。这就是抗磁性，见[磁化与束缚电流](lesson:physics.electromagnetism.magnetization)。它很弱。原子本来就有磁矩的物质里，它被顺磁性（paramagnetism）盖过。
+
+      这个图像是经典的，只能给出量级。严格的理论要用量子力学。
   reference: |
     （1）取$\vb B=B\uv z$。增加磁场时，轨道上的感生电场$E_\psi=-\frac r2\dv Bt$。电子带负电，受的切向力$-eE_\psi=\frac{er}{2}\dv Bt$，沿$+\uv\psi$。所以沿$+\uv\psi$转的电子被加速，沿$-\uv\psi$转的被减速；两种情况下$v_\psi$都增加了$\Delta v_\psi=\frac{erB}{2m_{\mathrm e}}$。
 
-    （2）$\Delta L_z=m_{\mathrm e}r\Delta v_\psi=\frac{er^2B}{2}$，$\Delta m_z=-\frac{e}{2m_{\mathrm e}}\Delta L_z=-\frac{e^2r^2B}{4m_{\mathrm e}}$，和$\vb B$反向，大小和电子原来往哪个方向转无关。（轨道半径能保持不变，是因为速度改变后，新出现的磁力$-e\vb v\times\vb B$正好补上所需的向心力的变化，近似成立。）
+    （2）$\Delta L_z=m_{\mathrm e}r\Delta v_\psi=\frac{er^2B}{2}$，$\Delta m_z=-\frac{e}{2m_{\mathrm e}}\Delta L_z=-\frac{e^2r^2B}{4m_{\mathrm e}}$，和$\vb B$反向，大小和电子原来往哪个方向转无关。（轨道半径能保持不变，是因为速度改变后，新出现的磁力$-e\vb v\times\vb B$正好补上所需的向心力的变化，$B$不太强时近似成立。）
 
     （3）原子里成对的电子沿相反方向转，原来的轨道磁矩互相抵消，可每个电子都多出一个和磁场反向的$\Delta\vb m$，加起来不抵消。所以每种物质被磁场磁化时都多出一个和磁场反向的磁化，这就是[磁化与束缚电流](lesson:physics.electromagnetism.magnetization)里说的抗磁性；它极弱，在有原子磁矩的物质里被顺磁性（paramagnetism）盖过。严格的理论要用量子力学，经典的推导只能给出量级（这样算出的磁化率（magnetic susceptibility）和实验同一个量级）。
 
@@ -158,14 +324,46 @@
   statement: |
     长螺线管外没有磁场，感生电场却不为零。
 
-    （1）用[磁矢势](lesson:physics.electromagnetism.vector-potential)一节例 2 的结果（管外$A_\psi=\frac{B_0R^2}{2s}$），算一算$-\pdv{\vb A}t$，和本节的感生电场比较。（2）这说明感生电场和磁矢势（magnetic vector potential）有什么关系？（3）这个电场是不是「从远处的磁场变化瞬间传过来」的？
+    磁矢势（magnetic vector potential）$\vb A$是满足${\vb B=\curl\vb A}$的矢量场。[磁矢势](lesson:physics.electromagnetism.vector-potential)一节例 2 算出，管里的磁场是$B_0$时，$\vb A$沿$\uv\psi$方向。管外${A_\psi=\frac{B_0R^2}{2s}}$，管内${A_\psi=\frac{B_0s}{2}}$。
+
+    （1）管里的磁场$B_0$随时间变。算一算$-\pdv{\vb A}t$，和本节的感生电场比较。
+
+    （2）这说明感生电场和磁矢势有什么关系？
+
+    （3）管外的这个电场，是管里的磁场一变，就瞬间传到远处的吗？
   hints:
     - |
-      $-\pdv{A_\psi}t=-\frac{R^2}{2s}\dv{B_0}t$，和本节管外的$E_\psi$完全相同；管内$A_\psi=\frac{B_0s}{2}$，也一样。
+      （2）把${\vb B=\curl\vb A}$代进法拉第定律的微分形式，看能得到什么。
+
+      （3）长螺线管的定理里，对磁场变化的快慢有一个要求。为什么要有？
     - |
-      $\vb B=\curl\vb A$，所以$\curl\Bigl(\vb E+\pdv{\vb A}t\Bigr)=\vb 0$；没有电荷时，可以取$\vb E=-\pdv{\vb A}t$。
+      （1）只有$B_0$随时间变，$s$、$R$都不变。
+
+      （2）代进去得到${\curl\bigl(\vb E+\pdv{\vb A}t\bigr)=\vb 0}$。旋度处处为零的场可以写成什么？
+
+      （3）电磁的变化传到离轴$s$处，至少要多少时间？
     - |
-      这一节的结果都假定磁场变化得足够慢；变化的磁场和电场以光速传播，远处的电场要等一会儿才「知道」管里的变化。
+      （1）管外、管内分别是
+
+      $$
+      -\pdv{A_\psi}t=-\frac{R^2}{2s}\dv{B_0}t,\qquad -\pdv{A_\psi}t=-\frac s2\dv{B_0}t .
+      $$
+
+      和本节定理给出的$E_\psi$完全相同。
+
+      （2）把${\vb B=\curl\vb A}$代进${\curl\vb E=-\pdv{\vb B}t}$，得
+
+      $$
+      \curl\Bigl(\vb E+\pdv{\vb A}t\Bigr)=\vb 0 .
+      $$
+
+      旋度处处为零的场，是某个函数的负梯度。周围没有电荷时，对例 2 的$\vb A$，这个函数可以取零，于是${\vb E=-\pdv{\vb A}t}$。
+
+      所以感生电场就是磁矢势随时间的变化率的负值。管外磁场为零，磁矢势却不为零。磁矢势一变，那里就有电场，能推动电子。有电荷时还要加上负梯度那一项，见[电磁势与规范变换](lesson:physics.electromagnetism.gauge-potentials)。
+
+      （3）不是瞬间的。电磁的变化以光速$c$传播，离轴$s$处至少要过$\frac sc$才感到管里的变化。本节的结果，都假定磁场变得足够慢。慢到在$\frac sc$这么短的时间里，磁场的变化率几乎不变，延迟就可以忽略。
+
+      磁场变得很快，或者离得很远时，本节的式子就不够用了。变化的电场自己还会产生磁场，见[位移电流与麦克斯韦方程组](lesson:physics.electromagnetism.maxwell-equations)。
   reference: |
     （1）管外$\vb A=\frac{B_0R^2}{2s}\uv\psi$，$-\pdv{\vb A}t=-\frac{R^2}{2s}\dv{B_0}t\uv\psi$，正是本节定理给出的管外感生电场；管内$\vb A=\frac{B_0s}{2}\uv\psi$，$-\pdv{\vb A}t=-\frac s2\dv{B_0}t\uv\psi$，也一致。
 

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 290" width="540" height="290" font-size="14">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-25 0 590 290" width="590" height="290" font-size="14">
   <!-- 平行导轨上向右滑动的金属杆。磁场 B 垂直纸面向外（⊙）；杆里的正电荷受磁力 q v × B 沿杆向下，电流在回路里顺时针流动；杆受的磁力 I L × B 向左，阻碍杆的运动。 -->
   <circle cx="20.0" cy="34.0" r="5.0" style="stroke: var(--muted, #6b7280)" fill="none" stroke-width="1.0" />
   <circle cx="20.0" cy="34.0" r="1.5" style="fill: var(--muted, #6b7280)" />

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 555 264" width="555" height="264" font-size="14">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12.5 0 580 264" width="580" height="264" font-size="14">
   <!-- 左：点电荷 q 在接地导体平面上方 d 处；右：换成平面下方 d 处的镜像电荷 -q。1 单位 = d = 48 像素，每幅图 |x|<=2.6、|y|<=2.3。q 发出 16 条电场线（起始方向每隔 22.5°，错开 11.25°），RK4 沿 q 和 -q 的合电场积分；左图积到平面为止（出框的线落在框外远处的平面上，不画回来），右图出框的线按平面镜像、反向画回来，平面下方画成虚线。 -->
   <rect x="10.0" y="120.4" width="249.6" height="110.4" style="fill: var(--muted, #6b7280)" fill-opacity="0.12" />
   <line x1="16.0" y1="122.4" x2="24.0" y2="130.4" style="stroke: var(--muted, #6b7280)" stroke-width="1.0" />

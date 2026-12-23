@@ -1,7 +1,13 @@
 - id: p1
   tier: easy
   statement: |
-    某个区域里标势为零，矢势是$\vb A=\frac{B_0}{2}\cos\omega t\,(-y,x,0)$，$B_0=0.50\,\mathrm T$，$\omega=100\pi\,\mathrm{rad/s}$。求$t=\frac{1}{200}\,\mathrm s$时离$z$轴$0.10\,\mathrm m$处电场的大小，以$\mathrm{V/m}$为单位，保留三位有效数字。
+    某个区域里标势为零，矢势是
+
+    $$
+    \vb A=\frac{B_0}{2}\cos\omega t\,(-y,x,0),\qquad B_0=0.50\,\mathrm T,\quad \omega=100\pi\,\mathrm{rad/s} .
+    $$
+
+    求${t=\frac{1}{200}\,\mathrm s}$时，离$z$轴$0.10\,\mathrm m$处电场的大小。以$\mathrm{V/m}$为单位，保留三位有效数字。
   answer:
     type: number
     value: 0.50*100*pi*0.10/2
@@ -10,13 +16,37 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      标势为零时$\vb E=-\pdv{\vb A}t$。
+      标势为零时，电场只剩下哪一项？
     - |
-      $-\pdv{\vb A}t=\frac{B_0\omega}{2}\sin\omega t\,(-y,x,0)$，$(-y,x,0)$的大小是离$z$轴的距离$s$。
+      对时间求导，
+
+      $$
+      \vb E=-\pdv{\vb A}t=\frac{B_0\omega}{2}\sin\omega t\,(-y,x,0) .
+      $$
+
+      矢量$(-y,x,0)$的大小，就是离$z$轴的距离$s$。
     - |
-      $\omega t=\frac\pi2$，$E=\frac{B_0\omega s}{2}=\frac{0.50\times100\pi\times0.10}{2}\,\mathrm{V/m}\approx7.85\,\mathrm{V/m}$。
+      这时${\omega t=\frac\pi2}$，${\sin\omega t=1}$，所以
+
+      $$
+      E=\frac{B_0\omega s}{2}=\frac{0.50\times100\pi\times0.10}{2}\,\mathrm{V/m}\approx7.85\,\mathrm{V/m} .
+      $$
+
+      填 7.85。
   solution: |
-    $\vb E=-\pdv{\vb A}t=\frac{B_0\omega}{2}\sin\omega t\,(-y,x,0)$，离$z$轴$s$处大小是$\frac{B_0\omega s}{2}|\sin\omega t|$。$t=\frac1{200}\,\mathrm s$时$\omega t=\frac\pi2$，$E=\frac{0.50\times100\pi\times0.10}{2}\,\mathrm{V/m}\approx7.85\,\mathrm{V/m}$。这组势给出的磁场是$\curl\vb A=B_0\cos\omega t\,\uv z$，正是变化的匀强磁场和它的感生电场（induced electric field）。
+    标势为零，电场全来自矢势的变化：
+
+    $$
+    \vb E=-\pdv{\vb A}t=\frac{B_0\omega}{2}\sin\omega t\,(-y,x,0) .
+    $$
+
+    离$z$轴$s$处，大小是$\frac{B_0\omega s}{2}|\sin\omega t|$。这时${\omega t=\frac\pi2}$，
+
+    $$
+    E=\frac{0.50\times100\pi\times0.10}{2}\,\mathrm{V/m}\approx7.85\,\mathrm{V/m} .
+    $$
+
+    这组势给出的磁场是${\curl\vb A=B_0\cos\omega t\,\uv z}$。所以它描述的，就是变化的匀强磁场和它的感生电场（induced electric field）。
 
 - id: p2
   tier: easy
@@ -39,20 +69,40 @@
     value: [1, 2, 4]
   hints:
     - |
-      规范变换取$\chi=-Ct$是什么效果？场由势唯一确定，反过来呢？
+      A、B 从规范变换的式子想，B 是反过来问。C 把两个规范条件写在一起比。D、E 看${\vb B=\curl\vb A}$。
     - |
-      两组势的差：$\curl(\vb A'-\vb A)=\vb 0$，所以$\vb A'-\vb A$是某个梯度$\nabla\chi$；再看标势的差。库仑规范和洛伦茨规范差一项$\frac1{c^2}\pdv\varphi t$。
-    - |
-      A、B、D 对；C、E 错。
-  solution: |
-    A 对：取$\chi=-Ct$，$\varphi'=\varphi+C$，$\vb A'=\vb A$。B 对：$\curl(\vb A'-\vb A)=\vb 0$，全空间里$\vb A'-\vb A=\nabla\chi$；电场相同又给出$\nabla\Bigl(\varphi'-\varphi+\pdv\chi t\Bigr)=\vb 0$，括号里只和$t$有关，把它对$t$的积分并进$\chi$，就正好是一个规范变换。
+      A 取${\chi=-Ct}$试一试。B 先看$\vb A'-\vb A$的旋度，再看标势的差。
 
-    C 错：库仑规范$\divg\vb A=0$，标势随时间变时$\divg\vb A+\frac1{c^2}\pdv\varphi t\ne0$。D 对：磁场和规范无关，那个规范下$\curl\vb A=\vb 0$。E 错：恒定电流的磁场不随时间变，电场可以是零，可磁场不为零，矢势不可能处处为零。
+      C 的两个条件差一项$\frac1{c^2}\pdv\varphi t$。E 想一想，电场为零时，磁场能不能不为零？
+    - |
+      A 对：取${\chi=-Ct}$，标势加上$C$，矢势不变。B 对：矢势的差旋度为零，是某个$\nabla\chi$，标势的差也就跟着定了。
+
+      C 错：标势随时间变时，$\frac1{c^2}\pdv\varphi t$不为零。D 对：磁场和规范无关，在这个规范下算出来是零。E 错：恒定电流的磁场不为零，矢势不能处处为零。所以选 A、B、D。
+  solution: |
+    选 A、B、D。
+
+    A 对：取${\chi=-Ct}$，得${\varphi'=\varphi+C}$，${\vb A'=\vb A}$。
+
+    B 对：磁场相同，${\curl(\vb A'-\vb A)=\vb 0}$，全空间里可以写成${\vb A'-\vb A=\nabla\chi}$。电场也相同，这又给出
+
+    $$
+    \nabla\Bigl(\varphi'-\varphi+\pdv\chi t\Bigr)=\vb 0 .
+    $$
+
+    括号里的量只和$t$有关。把它对$t$的积分从$\chi$里减去，$\nabla\chi$不变，两组势就正好差一个规范变换。
+
+    C 错：库仑规范只要求${\divg\vb A=0}$。标势随时间变时，$\divg\vb A+\frac1{c^2}\pdv\varphi t$就不为零。
+
+    D 对：磁场和规范无关。在那个规范下，${\vb B=\curl\vb A=\vb 0}$。
+
+    E 错：恒定电流的磁场不随时间变，电场可以是零，也不随时间变。可是磁场不为零，矢势就不可能处处为零。
 
 - id: p3
   tier: medium
   statement: |
-    一组电磁势是$\varphi=\alpha xt$、$\vb A=\vb 0$，$\alpha=5.0\,\mathrm{V/(m\,s)}$。做一个规范变换，使新的标势处处为零，并且$t=0$时新的矢势也为零。求$t=2.0\,\mathrm s$时新的矢势的大小，以$\mathrm{T\,m}$为单位，保留三位有效数字。
+    一组电磁势是${\varphi=\alpha xt}$、${\vb A=\vb 0}$，其中${\alpha=5.0\,\mathrm{V/(m\,s)}}$。做一个规范变换，使新的标势处处为零，并且${t=0}$时新的矢势也为零。
+
+    求${t=2.0\,\mathrm s}$时新的矢势的大小，以$\mathrm{T\,m}$为单位，保留三位有效数字。
   answer:
     type: number
     value: 5.0*2.0^2/2
@@ -61,18 +111,36 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      要$\varphi'=\varphi-\pdv\chi t=0$，即$\pdv\chi t=\alpha xt$。
+      做法和例 1 一样，只是这里的标势还随时间变。
     - |
-      取$\chi=\frac12\alpha xt^2$（它在$t=0$时为零），新的矢势是$\nabla\chi$。
+      要${\varphi'=\varphi-\pdv\chi t=0}$，即${\pdv\chi t=\alpha xt}$。对$t$积分得到$\chi$，再求它的梯度。
     - |
-      $\vb A'=\frac12\alpha t^2\,\uv x$，$t=2.0\,\mathrm s$时大小是$\frac12\times5.0\times2.0^2\,\mathrm{T\,m}=10.0\,\mathrm{T\,m}$。
+      取${\chi=\frac12\alpha xt^2}$，它在${t=0}$时为零。新的矢势是
+
+      $$
+      \vb A'=\nabla\chi=\frac12\alpha t^2\,\uv x .
+      $$
+
+      ${t=2.0\,\mathrm s}$时，大小是${\frac12\times5.0\times2.0^2\,\mathrm{T\,m}=10.0\,\mathrm{T\,m}}$，填 10.0。
   solution: |
-    要$\pdv\chi t=\alpha xt$，取$\chi=\frac12\alpha xt^2$，它在$t=0$时为零，新的矢势$\vb A'=\nabla\chi=\frac12\alpha t^2\,\uv x$在$t=0$时也为零。$t=2.0\,\mathrm s$时$A'=\frac12\times5.0\times2.0^2\,\mathrm{T\,m}=10.0\,\mathrm{T\,m}$。核对：原来的电场是$-\nabla\varphi=-\alpha t\,\uv x$，新的是$-\pdv{\vb A'}t=-\alpha t\,\uv x$，一样；两组势的旋度都是零，没有磁场。
+    要${\pdv\chi t=\alpha xt}$，取${\chi=\frac12\alpha xt^2}$。它在${t=0}$时为零，新的矢势也就从零开始：
+
+    $$
+    \vb A'=\nabla\chi=\frac12\alpha t^2\,\uv x .
+    $$
+
+    ${t=2.0\,\mathrm s}$时，${A'=\frac12\times5.0\times2.0^2\,\mathrm{T\,m}=10.0\,\mathrm{T\,m}}$。
+
+    核对：原来的电场是${-\nabla\varphi=-\alpha t\,\uv x}$，新的是${-\pdv{\vb A'}t=-\alpha t\,\uv x}$，一样。两组矢势的旋度都是零，都没有磁场。
+
+    电场随时间均匀增大，矢势就按时间的平方增大。例 1 的电场不变，矢势只按时间的一次方增大。
 
 - id: p4
   tier: medium
   statement: |
-    矢势$\vb A=\beta t\,(x,y,z)$，$\beta=1.0\times10^{-3}\,\mathrm{T/s}$。要让电磁势满足洛伦茨规范，并且$t=0$时标势处处为零。求$t=1.0\times10^{-6}\,\mathrm s$时的标势，以$\mathrm V$为单位，保留三位有效数字。取$c=3.00\times10^8\,\mathrm{m/s}$。
+    矢势是${\vb A=\beta t\,(x,y,z)}$，${\beta=1.0\times10^{-3}\,\mathrm{T/s}}$。要让电磁势满足洛伦茨规范，并且${t=0}$时标势处处为零。
+
+    求${t=1.0\times10^{-6}\,\mathrm s}$时的标势，以$\mathrm V$为单位，保留三位有效数字。取${c=3.00\times10^8\,\mathrm{m/s}}$。
   answer:
     type: number
     value: -1.5*1.0e-3*(3.00e8)^2*(1.0e-6)^2
@@ -81,27 +149,89 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      洛伦茨规范：$\divg\vb A+\frac1{c^2}\pdv\varphi t=0$。
+      规范条件把$\divg\vb A$和$\pdv\varphi t$联系起来。先求$\divg\vb A$。
     - |
-      $\divg\vb A=3\beta t$，所以$\pdv\varphi t=-3\beta c^2t$。
+      ${\divg\vb A=3\beta t}$，所以${\pdv\varphi t=-3\beta c^2t}$。
     - |
-      $\varphi=-\frac32\beta c^2t^2=-1.5\times1.0\times10^{-3}\times(3.00\times10^8)^2\times(1.0\times10^{-6})^2\,\mathrm V=-135\,\mathrm V$。
+      从${t=0}$积分，${\varphi=-\frac32\beta c^2t^2}$，所以
+
+      $$
+      \varphi=-1.5\times1.0\times10^{-3}\times9.00\times10^{16}\times1.0\times10^{-12}\,\mathrm V=-135\,\mathrm V .
+      $$
+
+      填 −135。
   solution: |
-    $\divg\vb A=3\beta t$，洛伦茨规范要求$\pdv\varphi t=-3\beta c^2t$，加上$t=0$时为零，$\varphi=-\frac32\beta c^2t^2$。$t=1.0\times10^{-6}\,\mathrm s$时$\varphi=-1.5\times1.0\times10^{-3}\times9.00\times10^{16}\times1.0\times10^{-12}\,\mathrm V=-135\,\mathrm V$。这组势给出$\vb B=\curl\vb A=\vb 0$、$\vb E=-\pdv{\vb A}t=-\beta\vb r$，是均匀分布的电荷$\rho=-3\varepsilon_0\beta$产生的静电场：场不变，势却在变。
+    ${\divg\vb A=3\beta t}$，洛伦茨规范要求${\pdv\varphi t=-3\beta c^2t}$。加上${t=0}$时为零，${\varphi=-\frac32\beta c^2t^2}$：
+
+    $$
+    \varphi=-1.5\times1.0\times10^{-3}\times9.00\times10^{16}\times1.0\times10^{-12}\,\mathrm V=-135\,\mathrm V .
+    $$
+
+    标势处处一样，不产生电场。这组势给出${\vb B=\curl\vb A=\vb 0}$，${\vb E=-\pdv{\vb A}t=-\beta\vb r}$，是均匀分布的电荷${\rho=-3\varepsilon_0\beta}$的静电场。场不变，势却在变。
 
 - id: p5
   tier: hard
   statement: |
-    （1）任给一组电磁势$(\varphi,\vb A)$，证明总能找到$\chi$，使变换后的势满足洛伦茨规范。（2）满足洛伦茨规范的势还能再做哪些规范变换而不破坏这个条件？举一个例子。（3）证明：洛伦茨规范下势的两个方程和规范条件要同时成立，电荷必须守恒。
+    （1）任给一组电磁势$(\varphi,\vb A)$，证明总能找到$\chi$，使变换后的势满足洛伦茨规范。
+
+    （2）满足洛伦茨规范的势，还能再做哪些规范变换而不破坏这个条件？举一个例子。
+
+    （3）证明：洛伦茨规范下势的两个方程和规范条件要同时成立，电荷必须守恒（conservation of charge）。
   hints:
     - |
-      （1）变换后$\divg\vb A'+\frac1{c^2}\pdv{\varphi'}t=\divg\vb A+\frac1{c^2}\pdv\varphi t+\lap\chi-\frac1{c^2}\frac{\partial^2\chi}{\partial t^2}$。
+      （1）记${\Lambda=\divg\vb A+\frac1{c^2}\pdv\varphi t}$，看它在规范变换下怎样变。
+
+      （3）把势的两个方程合起来，凑出一个只含$\Lambda$的方程。
     - |
-      （1）要它为零，$\chi$满足以$c$传播的有源波动方程，源是已知的$-\Bigl(\divg\vb A+\frac1{c^2}\pdv\varphi t\Bigr)$，这样的方程有解。（2）$\chi$满足没有源的波动方程时，条件不变。
+      （1）变换后的$\Lambda$多出$\lap\chi-\frac1{c^2}\frac{\partial^2\chi}{\partial t^2}$。要它变成零，$\chi$得满足什么方程？
+
+      （2）$\Lambda$已经是零，多出的那一项也要是零。
+
+      （3）对$\vb A$的方程取散度，对$\varphi$的方程求$\frac1{c^2}\pdv{}{t}$，相加。
     - |
-      （3）对$\vb A$的方程取散度、对$\varphi$的方程对$t$求导乘以$\frac1{c^2}$，两式相加：左边是规范条件那个量的波动方程算子，右边是$-\mu_0\Bigl(\divg\vb J+\pdv\rho t\Bigr)$。
+      （1）记${\Lambda=\divg\vb A+\frac1{c^2}\pdv\varphi t}$，它是已知的函数。把${\vb A'=\vb A+\nabla\chi}$、${\varphi'=\varphi-\pdv\chi t}$代进去：
+
+      $$
+      \divg\vb A'+\frac1{c^2}\pdv{\varphi'}t=\Lambda+\lap\chi-\frac1{c^2}\frac{\partial^2\chi}{\partial t^2} .
+      $$
+
+      要它为零，$\chi$就得满足
+
+      $$
+      \lap\chi-\frac1{c^2}\frac{\partial^2\chi}{\partial t^2}=-\Lambda .
+      $$
+
+      这是以$c$传播的有源波动方程，和洛伦茨规范下$\varphi$的方程形式一样，只是源换成了$\Lambda$。这样的方程总有解，这里当已知。例如从${t=0}$算起，开始时让$\chi$和$\pdv\chi t$都是零，解是
+
+      $$
+      \chi(\vb r,t)=\frac1{4\pi}\int_{|\vb r-\vb r'|<ct}\frac{\Lambda\bigl(\vb r',\,t-\frac{|\vb r-\vb r'|}c\bigr)}{|\vb r-\vb r'|}\,\dd V' .
+      $$
+
+      积分只管光来得及走到的范围，总是有限的。这个式子的来历见[推迟势](lesson:physics.electromagnetism.retarded-potentials)。用这个$\chi$做变换，就到了洛伦茨规范。
+
+      （2）原来${\Lambda=0}$。再做一次变换，条件仍成立，当且仅当
+
+      $$
+      \lap\chi-\frac1{c^2}\frac{\partial^2\chi}{\partial t^2}=0 ,
+      $$
+
+      也就是$\chi$满足没有源的波动方程。例如${\chi=\chi_0\cos(kx-\omega t)}$，${\omega=ck}$。例 1 里的${\chi=-E_0xt}$也满足，它的$\lap\chi$和$\frac{\partial^2\chi}{\partial t^2}$都是零。所以洛伦茨规范没有把势完全定下来。
+
+      （3）对$\vb A$的方程取散度，对$\varphi$的方程求$\frac1{c^2}\pdv{}{t}$，两式相加。左边正好合成$\Lambda$：
+
+      $$
+      \lap\Lambda-\frac1{c^2}\frac{\partial^2\Lambda}{\partial t^2}=-\mu_0\divg\vb J-\frac{1}{c^2\varepsilon_0}\pdv\rho t .
+      $$
+
+      由${c^2=\frac1{\mu_0\varepsilon_0}}$，${\frac1{c^2\varepsilon_0}=\mu_0}$，右边是$-\mu_0\bigl(\divg\vb J+\pdv\rho t\bigr)$。规范条件要求$\Lambda$处处为零，左边就是零，所以
+
+      $$
+      \divg\vb J+\pdv\rho t=0 .
+      $$
+
+      这就是电荷守恒。反过来说，给定的$\rho$、$\vb J$要是不守恒，就找不到同时满足这三个条件的势。麦克斯韦方程组本身也蕴含电荷守恒，两者一致。
   reference: |
-    （1）变换后$\divg\vb A'+\frac1{c^2}\pdv{\varphi'}t=\Lambda+\lap\chi-\frac1{c^2}\frac{\partial^2\chi}{\partial t^2}$，$\Lambda=\divg\vb A+\frac1{c^2}\pdv\varphi t$是已知的函数。要它为零，$\chi$须满足$\lap\chi-\frac1{c^2}\frac{\partial^2\chi}{\partial t^2}=-\Lambda$：这是以$c$传播的有源波动方程，和洛伦茨规范下$\varphi$的方程形式一样，总有解（推迟势一节会写出解），所以总能变到洛伦茨规范。
+    （1）变换后$\divg\vb A'+\frac1{c^2}\pdv{\varphi'}t=\Lambda+\lap\chi-\frac1{c^2}\frac{\partial^2\chi}{\partial t^2}$，$\Lambda=\divg\vb A+\frac1{c^2}\pdv\varphi t$是已知的函数。要它为零，$\chi$须满足$\lap\chi-\frac1{c^2}\frac{\partial^2\chi}{\partial t^2}=-\Lambda$：这是以$c$传播的有源波动方程，和洛伦茨规范下$\varphi$的方程形式一样，总有解（推迟势一节会写出解），所以总能变到洛伦茨规范。写出方程并说明它有解即可，不要求写出解。
 
     （2）若$\chi$满足$\lap\chi-\frac1{c^2}\frac{\partial^2\chi}{\partial t^2}=0$，$\Lambda$不变，规范条件仍成立。例如$\chi=\chi_0\cos(kx-\omega t)$，$\omega=ck$；例 1 里那个$\chi=-E_0xt$也满足（它的$\lap\chi$和$\frac{\partial^2\chi}{\partial t^2}$都是零）。所以洛伦茨规范没有把势完全定下来。
 
@@ -110,57 +240,150 @@
 - id: p6
   tier: hard
   statement: |
-    匀强磁场$\vb B=B(t)\uv z$充满空间，感生电场关于$z$轴对称，就像长螺线管里那样。
+    匀强磁场${\vb B=B(t)\uv z}$充满空间，随时间均匀地变化，${\dot B=\dv Bt}$是常量。空间里没有电荷和电流，感生电场关于$z$轴对称，就像长螺线管里那样。
 
-    （1）取$\vb A_1=\frac{B}{2}(-y,x,0)$、$\varphi_1=0$，求电场。（2）换成$\vb A_2=(-By,0,0)$，它给出同样的磁场；要描述同一个电场，标势$\varphi_2$应当是什么？（3）如果在第二种矢势下仍取$\varphi_2=0$，得到的电场是什么？它满足麦克斯韦方程组吗？
+    （1）取${\vb A_1=\frac{B}{2}(-y,x,0)}$、${\varphi_1=0}$，求电场。
+
+    （2）换成${\vb A_2=(-By,0,0)}$，它给出同样的磁场。要描述同一个电场，标势$\varphi_2$应当是什么？
+
+    （3）如果在第二种矢势下仍取${\varphi_2=0}$，得到的电场是什么？它满足麦克斯韦方程组吗？
   hints:
     - |
-      （1）$\vb E_1=-\pdv{\vb A_1}t$。（2）先找$\chi$使$\vb A_2=\vb A_1+\nabla\chi$。
+      （1）标势为零，电场只来自矢势的变化。
+
+      （2）两个矢势差一个梯度，标势也要跟着改。
     - |
-      （2）$\chi=-\frac12Bxy$，$\varphi_2=\varphi_1-\pdv\chi t$。（3）算$-\pdv{\vb A_2}t$的散度和旋度。
+      （2）先找$\chi$，使${\vb A_2=\vb A_1+\nabla\chi}$，再用${\varphi_2=\varphi_1-\pdv\chi t}$。
+
+      （3）算出$-\pdv{\vb A_2}t$，把四个方程逐个代一遍，再和（1）的电场比。
     - |
-      （1）$\vb E_1=\frac{\dot B}{2}(y,-x,0)$；（2）$\varphi_2=\frac12\dot Bxy$；（3）$\vb E=(\dot By,0,0)$，散度为零、旋度是$-\dot B\uv z$，也满足方程组，可它和$\vb E_1$不同。
+      （1）电场是
+
+      $$
+      \vb E_1=-\pdv{\vb A_1}t=\frac{\dot B}{2}(y,-x,0) .
+      $$
+
+      它绕着$z$轴转，离轴$s$处大小是$\frac{|\dot B|}{2}s$，和长螺线管里的感生电场一样。
+
+      （2）两个矢势的差是${\vb A_2-\vb A_1=\bigl(-\frac12By,-\frac12Bx,0\bigr)}$，正好是$\nabla\bigl(-\frac12Bxy\bigr)$。所以${\chi=-\frac12Bxy}$，
+
+      $$
+      \varphi_2=\varphi_1-\pdv\chi t=\frac12\dot Bxy .
+      $$
+
+      核对一下：
+
+      $$
+      -\nabla\varphi_2-\pdv{\vb A_2}t=-\frac{\dot B}{2}(y,x,0)+(\dot By,0,0)=\frac{\dot B}{2}(y,-x,0)=\vb E_1 .
+      $$
+
+      （3）这时${\vb E_2=-\pdv{\vb A_2}t=(\dot By,0,0)}$。逐个查方程：
+
+      - ${\divg\vb E_2=0}$，和没有电荷相符。
+      - ${\divg\vb B=0}$。
+      - $\curl\vb E_2$只有$z$分量，是${-\pdv{(\dot By)}y=-\dot B}$。它正是$-\pdv{\vb B}t$。
+      - ${\curl\vb B=\vb 0}$。$\dot B$是常量，$\vb E_2$不随时间变，所以右边也是零。
+
+      四个都满足。可是它处处沿$x$方向，不关于$z$轴对称，和$\vb E_1$不是同一个电场。两者的差是
+
+      $$
+      \vb E_2-\vb E_1=\frac{\dot B}{2}(y,x,0)=\nabla\Bigl(\frac12\dot Bxy\Bigr) .
+      $$
+
+      这个差的散度、旋度都是零，方程组管不着它。它要由远处的条件来定，例如对称性、螺线管有多大、远处的电荷怎样分布。所以只给出磁场的变化，感生电场并没有完全确定。
   reference: |
-    记$\dot B=\dv Bt$。（1）$\vb E_1=-\pdv{\vb A_1}t=\frac{\dot B}{2}(y,-x,0)$：绕$z$轴转，大小$\frac{\dot B}{2}s$，和长螺线管里的感生电场一样。
+    记$\dot B=\dv Bt$（常量）。（1）$\vb E_1=-\pdv{\vb A_1}t=\frac{\dot B}{2}(y,-x,0)$：绕$z$轴转，大小$\frac{|\dot B|}{2}s$，和长螺线管里的感生电场一样。
 
     （2）$\nabla\bigl(-\frac12Bxy\bigr)=\bigl(-\frac12By,-\frac12Bx,0\bigr)$，所以$\vb A_2=\vb A_1+\nabla\chi$，$\chi=-\frac12Bxy$。要电场不变，$\varphi_2=\varphi_1-\pdv\chi t=\frac12\dot Bxy$。核对：$-\nabla\varphi_2-\pdv{\vb A_2}t=-\frac{\dot B}{2}(y,x,0)+(\dot By,0,0)=\frac{\dot B}{2}(y,-x,0)=\vb E_1$。
 
-    （3）$\varphi_2=0$时$\vb E=-\pdv{\vb A_2}t=(\dot By,0,0)$。它的散度是零，旋度是$\bigl(0,0,-\pdv{(\dot By)}y\bigr)=-\dot B\uv z$，满足没有电荷时的方程组，可它不关于$z$轴对称，和$\vb E_1$差$\frac{\dot B}{2}(y,x,0)=\nabla\bigl(\frac12\dot Bxy\bigr)$。这个差的散度和旋度都是零，方程组管不着它，要由远处的条件（例如对称性、螺线管有多大、电荷怎样分布）来定：只给出磁场的变化，感生电场并没有完全确定。
+    （3）$\varphi_2=0$时$\vb E=-\pdv{\vb A_2}t=(\dot By,0,0)$。它的散度是零，旋度是$\bigl(0,0,-\pdv{(\dot By)}y\bigr)=-\dot B\uv z$；$\dot B$是常量，$\pdv{\vb E}t=\vb 0$，安培-麦克斯韦定律两边都是零。所以满足没有电荷和电流时的方程组，可它不关于$z$轴对称，和$\vb E_1$差$\frac{\dot B}{2}(y,x,0)=\nabla\bigl(\frac12\dot Bxy\bigr)$。这个差的散度和旋度都是零，方程组管不着它，要由远处的条件来定。$\dot B$不是常量时，两个电场都要有电流配合才满足第四个方程，所以题面取常量。
 
 - id: p7
   tier: thinking
   statement: |
-    （1）经典电磁学里，能不能直接测出电磁势？（2）长螺线管外面磁场为零，矢势却不为零（见[感生电场](lesson:physics.electromagnetism.induced-electric-field)第 8 题），管里的电流变化时管外的电荷会受力。这说明矢势「实实在在」吗？（3）量子力学里有什么不同？
+    （1）经典电磁学里，能不能直接测出电磁势？
+
+    （2）长螺线管外面磁场为零，矢势却不为零（见[感生电场](lesson:physics.electromagnetism.induced-electric-field)第 8 题）。管里的电流变化时，管外的电荷会受力。这说明矢势「实实在在」吗？
+
+    （3）量子力学里有什么不同？
   hints:
     - |
-      电荷受的力是$q(\vb E+\vb v\times\vb B)$，只和场有关；规范变换不改变场。
+      （1）电荷受的力由什么决定？规范变换改不改变它？
+
+      （2）管外推动电荷的，到底是矢势还是电场？
     - |
-      管外的力来自$\vb E=-\pdv{\vb A}t$，它是电场，规范变换下不变；要测的是$\vb A$沿一圈的积分，也就是穿过的磁通量（magnetic flux）。
+      （1）力是$q(\vb E+\vb v\times\vb B)$，只和场有关。（2）电场由$-\nabla\varphi$和$-\pdv{\vb A}t$合起来。换一个规范，哪一份会变，总和变不变？
+
+      （3）电子有波动性。让它分两路，从螺线管两侧绕过再汇合，会怎样？
     - |
-      量子力学里电子的相位和$\oint\vb A\cdot\dd\vb l$有关：电子绕着螺线管两边走，在磁场为零的地方也会感到管里的磁通量（阿哈罗诺夫-玻姆效应）。
+      （1）不能。电荷的运动只由洛伦兹力（Lorentz force）$q(\vb E+\vb v\times\vb B)$决定，它只和场有关。同一组场对应无穷多组势，彼此差一个规范变换。经典的实验量的都是力和运动，分辨不出用的是哪一组。
+
+      能测的是和规范无关的量。场是这样，矢势沿闭合曲线的积分$\oint\vb A\cdot\dd\vb l$也是这样，它等于穿过这条曲线的磁通量（magnetic flux）。
+
+      （2）还不能这样说。取库仑规范和${\varphi=0}$，管外的电场是$-\pdv{\vb A}t$，它确实推动电荷。可是推电荷的是电场。换一个规范，同一个电场会分成另一种$-\nabla\varphi$和$-\pdv{\vb A}t$，总和不变。
+
+      所以这只说明管外有电场，不说明某一个规范下的$\vb A$可以测。管里的电流不变时，管外静止的、运动的电荷都不受力，经典物理感觉不到管外的矢势。
+
+      （3）量子力学里，电子的波函数有相位，矢势会改变这个相位。让电子分成两束，从螺线管两侧绕过再汇合，两束的相位差里有一份正比于$\oint\vb A\cdot\dd\vb l$，也就是管里的磁通量。
+
+      于是干涉条纹会随管里的磁通量移动，尽管电子走过的地方磁场为零。1959 年，阿哈罗诺夫（Yakir Aharonov）和玻姆（David Bohm）提出了这个效应。1986 年，外村彰（Akira Tonomura）等人用超导屏蔽的小环形磁体做实验，证实了它（见[电磁势与阿哈罗诺夫-玻姆效应](lesson:physics.quantum-mechanics.aharonov-bohm)）。
+
+      这里起作用的，仍是和规范无关的$\oint\vb A\cdot\dd\vb l$，某一点的$\vb A$还是测不出来。不过只知道电子所到之处的电场和磁场，已经说不清条纹怎样移动。在这个意义上，电磁势不只是算场的工具。
   reference: |
-    （1）不能。经典电磁学里，电荷的运动只由洛伦兹力$q(\vb E+\vb v\times\vb B)$决定，力只和场有关；同一组场对应无穷多组势，彼此差一个规范变换，没有哪个实验能分辨它们。能测的是和规范无关的量，例如场，或者矢势沿闭合曲线的积分$\oint\vb A\cdot\dd\vb l$（等于穿过的磁通量）。
+    （1）不能。经典电磁学里，电荷的运动只由洛伦兹力$q(\vb E+\vb v\times\vb B)$决定，力只和场有关；同一组场对应无穷多组势，彼此差一个规范变换，经典实验分辨不了它们。能测的是和规范无关的量，例如场，或者矢势沿闭合曲线的积分$\oint\vb A\cdot\dd\vb l$（等于穿过的磁通量）。
 
     （2）管里电流变化时，管外的电场$\vb E=-\pdv{\vb A}t$（库仑规范、取$\varphi=0$）确实推动电荷，可它是电场：换一个规范，它可以分成$-\nabla\varphi$和$-\pdv{\vb A}t$的不同组合，总和不变。所以这只说明管外有电场，不说明某一个规范下的$\vb A$可以测。电流不变时，管外的电荷不受力，经典物理感觉不到管外的矢势。
 
-    （3）量子力学里，电子的波函数在绕螺线管一圈后多出一个相位，正比于$\oint\vb A\cdot\dd\vb l$，也就是管里的磁通量。让电子分成两束从螺线管两侧绕过再汇合，干涉条纹会随管里的磁通量移动，尽管电子走过的地方磁场为零：这就是阿哈罗诺夫（Yakir Aharonov）和玻姆（David Bohm）1959 年提出的效应，1986 年外村彰（Akira Tonomura）等人用超导屏蔽的小环形磁体做实验证实了它（见[电磁势与阿哈罗诺夫-玻姆效应](lesson:physics.quantum-mechanics.aharonov-bohm)）。起作用的仍是和规范无关的$\oint\vb A\cdot\dd\vb l$，但它说明电磁势比「算场的工具」更基本。
+    （3）量子力学里，两束电子的相位差有一份正比于$\oint\vb A\cdot\dd\vb l$，也就是管里的磁通量。让电子分成两束从螺线管两侧绕过再汇合，干涉条纹会随管里的磁通量移动，尽管电子走过的地方磁场为零：这就是阿哈罗诺夫（Yakir Aharonov）和玻姆（David Bohm）1959 年提出的效应，1986 年外村彰（Akira Tonomura）等人用超导屏蔽的小环形磁体做实验证实了它（见[电磁势与阿哈罗诺夫-玻姆效应](lesson:physics.quantum-mechanics.aharonov-bohm)）。起作用的仍是和规范无关的$\oint\vb A\cdot\dd\vb l$。对「电磁势更基本」的看法不要求一致，说清「所到之处的场不够用」即可。
 
 - id: p8
   tier: thinking
   statement: |
-    库仑规范下标势满足$\lap\varphi=-\frac{\rho}{\varepsilon_0}$，每一时刻由这一时刻的电荷分布决定。
+    库仑规范下标势满足${\lap\varphi=-\frac{\rho}{\varepsilon_0}}$，每一时刻由这一时刻的电荷分布决定。
 
-    （1）一个电荷突然挪动，远处的标势是不是立刻变化？（2）这是不是说电场的变化能比光传得快？为什么？（3）想看清变化怎样以有限的速度传开，哪一种规范更方便？
+    （1）一个电荷突然挪动，远处的标势是不是立刻变化？
+
+    （2）这是不是说电场的变化能比光传得快？为什么？
+
+    （3）想看清变化怎样以有限的速度传开，哪一种规范更方便？
   hints:
     - |
-      泊松方程的解是$\varphi(\vb r,t)=\frac{1}{4\pi\varepsilon_0}\int\frac{\rho(\vb r',t)}{|\vb r-\vb r'|}\dd V'$，里面是同一时刻的$\rho$。
+      （1）写出泊松方程的解，看里面的$\rho$取什么时刻的值。
+
+      （2）能测的是电场，不是标势。电场里除了标势，还有什么？
     - |
-      能测的是$\vb E$和$\vb B$；$\vb E$里还有$-\pdv{\vb A}t$，库仑规范下$\vb A$的方程右边有一项$\frac1{c^2}\nabla\pdv\varphi t$，正好对付标势瞬时的变化。
+      （1）解是
+
+      $$
+      \varphi(\vb r,t)=\frac{1}{4\pi\varepsilon_0}\int\frac{\rho(\vb r',t)}{|\vb r-\vb r'|}\,\dd V' .
+      $$
+
+      （2）场和规范无关。同一个电场，换一种规范来算，会看到什么？再看库仑规范下，$\vb A$的方程右边多了哪一项。
     - |
-      洛伦茨规范下四个方程都是以$c$传播的波动方程，源在哪里变，变化就从那里以$c$传开。
+      （1）是。取电荷都在有限的范围里、无穷远处标势为零，
+
+      $$
+      \varphi(\vb r,t)=\frac{1}{4\pi\varepsilon_0}\int\frac{\rho(\vb r',t)}{|\vb r-\vb r'|}\,\dd V' .
+      $$
+
+      里面是同一时刻$t$的电荷分布。电荷一挪，再远处的标势也立刻跟着变。
+
+      （2）不是。标势不能直接测量，能测的是电场和磁场，而它们和规范无关。同一个电场，换到洛伦茨规范来算，$\varphi$和$\vb A$都满足以$c$传播的有源波动方程。变化从电荷那里出发，以光速传开，由它们算出的电场也就不会更早变化。
+
+      那么库仑规范里，瞬时的那一份到哪里去了？电场是$-\nabla\varphi-\pdv{\vb A}t$。$\vb A$满足
+
+      $$
+      \lap\vb A-\frac1{c^2}\frac{\partial^2\vb A}{\partial t^2}=-\mu_0\vb J+\frac1{c^2}\nabla\pdv\varphi t .
+      $$
+
+      右边第二项来自标势，它在远处也立刻不为零，所以远处的$\vb A$也马上开始变。光还没走到的地方，$-\pdv{\vb A}t$的变化和$-\nabla\varphi$的变化正好抵消，电场一点没变。
+
+      瞬时变化的只是一个依赖规范的辅助量。远处的人量不到它，也就不能靠它传递信号。
+
+      （3）洛伦茨规范更方便。四个方程都是以$c$传播的有源波动方程，解是推迟势。某处、某时刻的势，只由更早时刻的源决定，早多少，正好是光从源走到这里所需的时间（见[推迟势](lesson:physics.electromagnetism.retarded-potentials)）。有限的传播速度一眼可见，不用再等两份抵消。
   reference: |
     （1）是的。库仑规范下$\varphi(\vb r,t)=\frac{1}{4\pi\varepsilon_0}\int\frac{\rho(\vb r',t)}{|\vb r-\vb r'|}\dd V'$，用的是同一时刻的电荷分布，电荷一挪，远处的$\varphi$立刻跟着变。
 
-    （2）不是。标势不能直接测量，能测的是电场和磁场。库仑规范下$\vb A$满足$\lap\vb A-\frac1{c^2}\frac{\partial^2\vb A}{\partial t^2}=-\mu_0\vb J+\frac1{c^2}\nabla\pdv\varphi t$，右边多出的这一项正是由标势的瞬时变化来的；解出$\vb A$以后，$-\pdv{\vb A}t$里瞬时的那部分恰好和$-\nabla\varphi$里瞬时的那部分抵消，电场的变化仍以光速传开。瞬时变化的只是一个依赖规范的辅助量，不传递任何信号。
+    （2）不是。标势不能直接测量，能测的是电场和磁场。库仑规范下$\vb A$满足$\lap\vb A-\frac1{c^2}\frac{\partial^2\vb A}{\partial t^2}=-\mu_0\vb J+\frac1{c^2}\nabla\pdv\varphi t$，右边多出的这一项正是由标势的瞬时变化来的；解出$\vb A$以后，$-\pdv{\vb A}t$里瞬时的那部分恰好和$-\nabla\varphi$里瞬时的那部分抵消，电场的变化仍以光速传开。最省事的理由：场和规范无关，换到洛伦茨规范，势都以$c$传开。也可以直接由麦克斯韦方程组推出$\lap\vb E-\frac1{c^2}\frac{\partial^2\vb E}{\partial t^2}=\frac1{\varepsilon_0}\nabla\rho+\mu_0\pdv{\vb J}t$，源只在有电荷、电流的地方。
 
     （3）洛伦茨规范方便。那里$\varphi$和$\vb A$都满足以$c$传播的有源波动方程，解是推迟势：某处、某时刻的势只由「光从源走到这里所需的时间以前」的源决定（见[推迟势](lesson:physics.electromagnetism.retarded-potentials)），有限的传播速度一眼可见。

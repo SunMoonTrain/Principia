@@ -1,7 +1,7 @@
 - id: p1
   tier: easy
   statement: |
-    一段长$0.20\,\mathrm m$的直导线通有$5.0\,\mathrm A$的电流，放在$0.30\,\mathrm T$的匀强磁场里，导线和磁场的夹角是$60^\circ$。导线受的磁力是多大？保留三位有效数字。
+    一段长$0.20\,\mathrm m$的直导线通有$5.0\,\mathrm A$的电流。它放在$0.30\,\mathrm T$的匀强磁场里，和磁场的夹角是$60^\circ$。导线受的磁力是多大？保留三位有效数字。
   answer:
     type: number
     value: 0.20*5.0*0.30*sin(pi/3)
@@ -16,12 +16,16 @@
     - |
       $F=5.0\times0.20\times0.30\times0.866\,\mathrm N\approx0.260\,\mathrm N$。
   solution: |
-    $F=ILB\sin60^\circ=5.0\times0.20\times0.30\times0.866\,\mathrm N\approx0.260\,\mathrm N$，方向垂直于导线和磁场所在的平面。
+    $$
+    F=ILB\sin60^\circ=5.0\times0.20\times0.30\times0.866\,\mathrm N\approx0.260\,\mathrm N .
+    $$
+
+    力的方向垂直于导线和磁场所在的平面。
 
 - id: p2
   tier: easy
   statement: |
-    一个$100$匝的圆形线圈，半径$2.0\,\mathrm{cm}$，通有$0.50\,\mathrm A$的电流，放在$0.20\,\mathrm T$的匀强磁场里，线圈平面和磁场平行。线圈受的磁力矩是多大？保留三位有效数字。
+    一个圆形线圈有$100$匝，半径$2.0\,\mathrm{cm}$，通有$0.50\,\mathrm A$的电流。把它放在$0.20\,\mathrm T$的匀强磁场里，线圈平面和磁场平行。线圈受的磁力矩是多大？保留三位有效数字。
   answer:
     type: number
     value: 100*0.50*pi*0.020^2*0.20
@@ -30,13 +34,19 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      先求磁矩（magnetic dipole moment）$m=NI\pi r^2$；线圈平面和磁场平行时，磁矩和磁场垂直。
+      先求磁矩（magnetic dipole moment）$m=NI\pi r^2$。再想一想，线圈平面和磁场平行时，磁矩和磁场成多大的角。
     - |
-      $m=100\times0.50\times\pi\times(0.020)^2\,\mathrm{A\,m^2}\approx6.28\times10^{-2}\,\mathrm{A\,m^2}$，$\tau=mB\sin90^\circ$。
+      磁矩垂直于线圈平面，所以和磁场垂直，$\tau=mB\sin90^\circ$。磁矩的大小是
+
+      $$
+      m=100\times0.50\times\pi\times(0.020)^2\,\mathrm{A\,m^2}\approx6.28\times10^{-2}\,\mathrm{A\,m^2} .
+      $$
     - |
-      $\tau=6.28\times10^{-2}\times0.20\,\mathrm{N\,m}\approx1.26\times10^{-2}\,\mathrm{N\,m}$。
+      $\tau=6.28\times10^{-2}\times0.20\,\mathrm{N\,m}\approx1.26\times10^{-2}\,\mathrm{N\,m}$，填 0.0126。
   solution: |
-    磁矩$m=NI\pi r^2\approx6.28\times10^{-2}\,\mathrm{A\,m^2}$，方向垂直于线圈平面，和磁场垂直，力矩最大：$\tau=mB\approx1.26\times10^{-2}\,\mathrm{N\,m}$。
+    磁矩$m=NI\pi r^2\approx6.28\times10^{-2}\,\mathrm{A\,m^2}$，方向垂直于线圈平面，和磁场垂直。
+
+    这时力矩最大：$\tau=mB\approx1.26\times10^{-2}\,\mathrm{N\,m}$。
 
 - id: p3
   tier: medium
@@ -50,18 +60,32 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      霍尔效应（Hall effect）的电势差是$\frac{IB}{nqt}$，$t$是沿磁场方向的厚度，和铜片的宽度无关。
+      用霍尔效应（Hall effect）的式子。$t$是沿磁场方向的厚度，式子里没有铜片的宽度。
     - |
-      $nqt=8.5\times10^{28}\times1.602\times10^{-19}\times1.0\times10^{-4}\,\mathrm{C/m^2}\approx1.36\times10^6\,\mathrm{C/m^2}$。
+      电势差的大小是$\frac{IB}{net}$，其中
+
+      $$
+      net=8.5\times10^{28}\times1.602\times10^{-19}\times1.0\times10^{-4}\,\mathrm{C/m^2}\approx1.36\times10^6\,\mathrm{C/m^2} .
+      $$
     - |
-      电势差$\frac{10\times1.0}{1.36\times10^6}\,\mathrm V\approx7.34\times10^{-6}\,\mathrm V=7.34\,\mu\mathrm V$。
+      电势差是
+
+      $$
+      \frac{10\times1.0}{1.362\times10^6}\,\mathrm V\approx7.34\times10^{-6}\,\mathrm V=7.34\,\mu\mathrm V .
+      $$
   solution: |
-    电势差是$\frac{IB}{net}=\frac{10\times1.0}{8.5\times10^{28}\times1.602\times10^{-19}\times1.0\times10^{-4}}\,\mathrm V\approx7.34\,\mu\mathrm V$。金属里载流子多，霍尔电势差很小；半导体里$n$小得多，电势差大得多，所以霍尔元件用半导体做。
+    电势差是
+
+    $$
+    \frac{IB}{net}=\frac{10\times1.0}{8.5\times10^{28}\times1.602\times10^{-19}\times1.0\times10^{-4}}\,\mathrm V\approx7.34\,\mu\mathrm V .
+    $$
+
+    金属里载流子多，霍尔电势差很小。半导体里$n$小得多，电势差大得多，所以霍尔元件用半导体做。
 
 - id: p4
   tier: medium
   statement: |
-    一个$50$匝的线圈，面积$4.0\,\mathrm{cm^2}$，通有$2.0\,\mathrm A$的电流，放在$0.50\,\mathrm T$的匀强磁场里，开始时磁矩和磁场同向。把它慢慢转到磁矩和磁场反向，外力至少要做多少功？保留三位有效数字。
+    一个$50$匝的线圈，面积$4.0\,\mathrm{cm^2}$，通有$2.0\,\mathrm A$的电流，电流一直保持不变。它放在$0.50\,\mathrm T$的匀强磁场里，开始时磁矩和磁场同向。把它慢慢转到磁矩和磁场反向，外力至少要做多少功？保留三位有效数字。
   answer:
     type: number
     value: 2*50*2.0*4.0e-4*0.50
@@ -70,65 +94,142 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      磁矩在磁场里的势能是$U=-\vb m\cdot\vb B$；慢慢转动，外力做的功等于势能的增加。
+      磁矩在磁场里的势能是$U=-\vb m\cdot\vb B$。慢慢转动时，外力做的功等于势能的增加。
     - |
-      $m=NIa=50\times2.0\times4.0\times10^{-4}\,\mathrm{A\,m^2}=4.0\times10^{-2}\,\mathrm{A\,m^2}$；势能从$-mB$变成$+mB$。
+      势能从$-mB$变成$+mB$，磁矩的大小是
+
+      $$
+      m=NIa=50\times2.0\times4.0\times10^{-4}\,\mathrm{A\,m^2}=4.0\times10^{-2}\,\mathrm{A\,m^2} .
+      $$
     - |
-      外力做功$2mB=2\times4.0\times10^{-2}\times0.50\,\mathrm J=4.00\times10^{-2}\,\mathrm J$。
+      外力做功$2mB=2\times4.0\times10^{-2}\times0.50\,\mathrm J=4.00\times10^{-2}\,\mathrm J$，填 0.0400。
   solution: |
-    $m=NIa=4.0\times10^{-2}\,\mathrm{A\,m^2}$。势能从$-mB$变成$mB$，增加$2mB$；慢慢转动时动能不变，外力做的功就是$2mB=4.00\times10^{-2}\,\mathrm J$。
+    $m=NIa=4.0\times10^{-2}\,\mathrm{A\,m^2}$。势能从$-mB$变成$mB$，增加$2mB$。
+
+    慢慢转动时动能可以略去，外力做的功就是$2mB=4.00\times10^{-2}\,\mathrm J$。
 
 - id: p5
   tier: hard
   statement: |
-    半径为$R$、质量为$M$的薄圆盘均匀带电$Q$，电荷和质量都均匀分布在盘面上，绕通过盘心、垂直于盘面的轴以角速度$\omega$转动。
+    半径为$R$、质量为$M$的薄圆盘均匀带电$Q$，电荷和质量都均匀分布在盘面上。它绕通过盘心、垂直于盘面的轴以角速度$\omega$转动。
 
-    （1）求它的磁矩。（2）求它的角动量。（3）磁矩和角动量之比是多少？和例 2 里电子轨道的比值比较。
+    （1）求它的磁矩。
+
+    （2）求它的角动量。
+
+    （3）磁矩和角动量之比是多少？和例 2 里电子轨道的比值比较。
   hints:
     - |
-      把圆盘分成半径为$r$、宽$\dd r$的细圆环：每个圆环的电荷随圆盘转动，相当于一个圆形电流。
+      把圆盘分成半径为$r$、宽$\dd r$的细圆环。每个圆环的电荷随圆盘转动，相当于一个圆形电流。
     - |
-      圆环的电荷是$\frac{Q}{\pi R^2}2\pi r\,\dd r$，转一圈的时间$\frac{2\pi}{\omega}$，电流$\dd I=\frac{Q\omega r\,\dd r}{\pi R^2}$，磁矩$\pi r^2\dd I$。
+      圆环的电荷是$\frac{Q}{\pi R^2}\cdot2\pi r\,\dd r$，转一圈的时间是$\frac{2\pi}{\omega}$。两者相除得电流，再乘面积$\pi r^2$得磁矩。
+
+      角动量也这样分：圆环上每一点的速率都是$\omega r$，速度和半径垂直。
     - |
-      $m=\frac14Q\omega R^2$，$L=\frac12M\omega R^2$，比值$\frac{Q}{2M}$，和电子轨道的$\frac{e}{2m_{\mathrm e}}$形式相同。
+      （1）取半径为$r$、宽$\dd r$的圆环，它带电$\dd q=\frac{2Qr\,\dd r}{R^2}$。它每$\frac{2\pi}{\omega}$转一圈，相当于电流
+
+      $$
+      \dd I=\frac{\omega\,\dd q}{2\pi}=\frac{Q\omega r\,\dd r}{\pi R^2} .
+      $$
+
+      它的磁矩是$\pi r^2\,\dd I=\frac{Q\omega r^3\,\dd r}{R^2}$。各个圆环的磁矩都沿转轴，直接相加：
+
+      $$
+      m=\frac{Q\omega}{R^2}\int_0^Rr^3\,\dd r=\frac14Q\omega R^2 .
+      $$
+
+      ${Q>0}$时，它和角速度同向。${Q<0}$时反向。
+
+      （2）圆环的质量是$\dd M=\frac{2Mr\,\dd r}{R^2}$，速率是$\omega r$，速度和半径垂直。它的角动量是$r\cdot\omega r\cdot\dd M$，积分得
+
+      $$
+      L=\frac{2M\omega}{R^2}\int_0^Rr^3\,\dd r=\frac12M\omega R^2 ,
+      $$
+
+      方向沿转轴，和角速度同向。
+
+      （3）两式相除，$\frac mL=\frac{Q}{2M}$，半径和角速度都消掉了。例 2 里电子轨道的比值大小是$\frac{e}{2m_{\mathrm e}}$，同样是电荷除以两倍的质量。
+
+      道理也一样：磁矩和角动量都是把$r^2$乘上电荷或质量再加起来。只要电荷和质量按同样的方式分布，$r^2$的那部分就一样，相除时消掉。
   reference: |
     （1）把圆盘分成半径为$r$、宽$\dd r$的细圆环。圆环带电$\dd q=\frac{Q}{\pi R^2}\cdot2\pi r\,\dd r$，每$\frac{2\pi}{\omega}$转一圈，相当于电流$\dd I=\frac{\omega\,\dd q}{2\pi}=\frac{Q\omega r\,\dd r}{\pi R^2}$，磁矩$\pi r^2\dd I=\frac{Q\omega r^3\dd r}{R^2}$。从$0$积到$R$，$m=\frac14Q\omega R^2$，方向沿转轴：$Q>0$时和角速度同向。
 
     （2）圆环的质量$\dd M=\frac{M}{\pi R^2}2\pi r\,\dd r$，每一点的速度都和半径垂直，大小$\omega r$，角动量$r\cdot\omega r\cdot\dd M=\frac{2M\omega r^3\dd r}{R^2}$，积分得$L=\frac12M\omega R^2$，方向也沿转轴。
 
-    （3）$\frac mL=\frac{Q}{2M}$，和半径、角速度都无关；电荷和质量的分布相同时，任何转动的物体都是这样，例 2 的电子轨道$\frac{e}{2m_{\mathrm e}}$是同一个规律。这个比值叫作回转磁比（gyromagnetic ratio）。电子本身的自旋（spin）磁矩和自旋角动量之比却约是$\frac{e}{m_{\mathrm e}}$，是这个经典值的$2$倍，说明自旋不能想象成带电小球的自转，要用量子力学理解。
+    （3）$\frac mL=\frac{Q}{2M}$，和半径、角速度都无关。电荷和质量按同样的方式分布时，绕固定轴转动的物体都是这样，例 2 的电子轨道$\frac{e}{2m_{\mathrm e}}$是同一个规律。这个比值叫作回转磁比（gyromagnetic ratio）。电子本身的自旋（spin）磁矩和自旋角动量之比却约是$\frac{e}{m_{\mathrm e}}$，是这个经典值的$2$倍，所以把自旋想成一个电荷、质量同样分布的小球在自转，是对不上的，要用量子力学理解。
 
 - id: p6
   tier: hard
   statement: |
-    简单的直流电动机：$N$匝矩形线圈，边长$a$、$b$，绕平行于$b$边的轴在匀强磁场$B$里转动，轴垂直于磁场；线圈里的电流$I$不变，换向器在线圈平面转到和磁场垂直时把电流反向。
+    一台简单的直流电动机，有$N$匝矩形线圈，边长$a$、$b$。线圈在匀强磁场$B$里绕平行于$b$边的轴转动，轴垂直于磁场。线圈里电流的大小$I$不变。线圈平面转到和磁场垂直时，换向器把电流反向。
 
-    （1）力矩怎样随转角变化？没有换向器会怎样？（2）转一圈的平均力矩是多少？（3）取$N=50$，$a=b=0.10\,\mathrm m$，$I=2.0\,\mathrm A$，$B=0.40\,\mathrm T$，线圈每分钟转$3000$圈，求平均的机械功率。
+    （1）力矩怎样随转角变化？没有换向器会怎样？
+
+    （2）转一圈的平均力矩是多少？
+
+    （3）线圈有$50$匝，两条边都长$0.10\,\mathrm m$，电流$2.0\,\mathrm A$。磁场是$0.40\,\mathrm T$，线圈匀速转动，每分钟$3000$圈。求平均的机械功率。
   hints:
     - |
-      力矩是$NIabB\sin\theta$，$\theta$是磁矩和磁场的夹角；换向器让力矩始终朝同一个方向转。
+      先写出力矩的大小和$\theta$的关系，$\theta$是磁矩和磁场的夹角。再看$\theta$转过$\pi$以后，力矩朝哪边。
     - |
-      有换向器时力矩是$NIabB|\sin\theta|$，$|\sin\theta|$在一圈里的平均值是$\frac2\pi$。
+      有换向器时，力矩始终朝同一个方向，大小正比于$|\sin\theta|$。求$|\sin\theta|$在一圈里的平均值。
+
+      功率等于力矩乘以角速度。
     - |
-      平均力矩$\frac2\pi NIabB\approx0.255\,\mathrm{N\,m}$，角速度$100\pi\,\mathrm{rad/s}$，功率约$80\,\mathrm W$。
+      （1）线圈的磁矩是$NIab$，力矩的大小是$NIabB|\sin\theta|$。
+
+      没有换向器时，$\theta$在前半圈（$0$到$\pi$）和后半圈，力矩的方向相反。半圈推、半圈拉，一圈的平均是零，不能持续带动别的东西。从静止放开，线圈只会在磁矩和磁场同向的位置附近来回摆，有摩擦时最后停在那里。
+
+      有换向器时，每到${\theta=0}$或$\pi$，电流反向，磁矩跟着反向。力矩就始终朝同一个方向，在一圈里两次升到最大，两次降到零。
+
+      （2）$|\sin\theta|$在一圈里的平均值是
+
+      $$
+      \frac{1}{2\pi}\int_0^{2\pi}|\sin\theta|\,\dd\theta=\frac{4}{2\pi}=\frac2\pi ,
+      $$
+
+      所以平均力矩是$\frac2\pi NIabB$。
+
+      （3）先算最大的力矩：
+
+      $$
+      NIabB=50\times2.0\times0.10\times0.10\times0.40\,\mathrm{N\,m}=0.40\,\mathrm{N\,m} .
+      $$
+
+      平均力矩约$0.255\,\mathrm{N\,m}$。每分钟$3000$圈就是每秒$50$圈，角速度$\omega=100\pi\,\mathrm{rad/s}$。平均功率是
+
+      $$
+      \frac2\pi\times0.40\times100\pi\,\mathrm W=80\,\mathrm W .
+      $$
+
+      线圈转动时还会产生反向的感应电动势（induced electromotive force）。电源的电压得更高，才能维持$I$不变。这里已经把$I$当作给定，见[法拉第电磁感应定律](lesson:physics.electromagnetism.faraday-law)。
   reference: |
-    （1）力矩的大小是$NIabB\sin\theta$。没有换向器时，$\theta$从$0$到$\pi$和从$\pi$到$2\pi$，力矩的方向相反：线圈转过和磁场垂直的位置后被往回拉，只能在磁矩和磁场同向的位置附近来回摆动，最后停在那里。有换向器时，每到$\theta=0$或$\pi$电流反向，磁矩跟着反向，力矩始终朝同一个方向，大小是$NIabB|\sin\theta|$。
+    （1）力矩的大小是$NIabB|\sin\theta|$。没有换向器时，$\theta$从$0$到$\pi$和从$\pi$到$2\pi$，力矩的方向相反，一圈的平均是零：从静止放开，线圈转过和磁场垂直的位置后被往回拉，只能在磁矩和磁场同向的位置附近来回摆动，有摩擦时最后停在那里。有换向器时，每到$\theta=0$或$\pi$电流反向，磁矩跟着反向，力矩始终朝同一个方向，大小是$NIabB|\sin\theta|$。
 
     （2）$|\sin\theta|$在一圈里的平均值是$\frac{1}{2\pi}\int_0^{2\pi}|\sin\theta|\,\dd\theta=\frac2\pi$，平均力矩是$\frac2\pi NIabB$。力矩在$\theta=0$、$\pi$附近接近零，实用的电动机用多组线圈错开角度，让力矩更平稳。
 
-    （3）$NIabB=50\times2.0\times0.10\times0.10\times0.40\,\mathrm{N\,m}=0.40\,\mathrm{N\,m}$，平均力矩约$0.255\,\mathrm{N\,m}$。每分钟$3000$圈，角速度$\omega=100\pi\,\mathrm{rad/s}$，平均功率$\bar\tau\omega\approx0.255\times314\,\mathrm W\approx80\,\mathrm W$。线圈转动时还会产生反向的感应电动势（induced electromotive force），电流不会一直保持不变（见[法拉第电磁感应定律](lesson:physics.electromagnetism.faraday-law)），这里先不考虑。
+    （3）$NIabB=50\times2.0\times0.10\times0.10\times0.40\,\mathrm{N\,m}=0.40\,\mathrm{N\,m}$，平均力矩约$0.255\,\mathrm{N\,m}$。每分钟$3000$圈，角速度$\omega=100\pi\,\mathrm{rad/s}$，平均功率$\bar\tau\omega=\frac2\pi\times0.40\times100\pi\,\mathrm W=80\,\mathrm W$。线圈转动时还会产生反向的感应电动势（induced electromotive force），要维持电流不变，电源的电压得更高（见[法拉第电磁感应定律](lesson:physics.electromagnetism.faraday-law)），这里把电流当作给定。
 
 - id: p7
   tier: thinking
   statement: |
-    磁力作用在导线里运动的电子上，可导线里的正离子（晶格）并不随电流运动，不受磁力。为什么整根导线会被推动？
+    磁力作用在导线里运动的电子上。可是导线里的正离子（晶格）并不随电流运动，不受磁力。为什么整根导线会被推动？
   hints:
     - |
       想想霍尔效应：电子被推到导线的一侧以后会怎样？
     - |
-      积累在一侧的电荷产生横向电场；稳定以后，电子受的横向电力和磁力抵消。
+      积累在一侧的电荷产生横向电场。稳定以后，电子受的横向电力和磁力是什么关系？这个电场对正离子有没有作用？
     - |
-      这个横向电场同样作用在正离子上，正离子受的电力就是传给导线的力；算一算它的总和。
+      磁力把电子推向导线的一侧。那一侧积累负电荷，另一侧留下正电荷，两侧之间就有了横向的霍尔电场$\vb E_{\mathrm H}$。很快就稳定下来：电子受的横向电力和磁力抵消，电子不再往旁边偏，只沿导线漂移。
+
+      这个横向电场也作用在正离子上。设单位体积里有$n$个电子，正离子的总电荷就是$ne$，和电子的大小相同、符号相反。在单位体积里算账：
+
+      - 电子受磁力$\vb J\times\vb B$，受电力$-ne\vb E_{\mathrm H}$。两者抵消，所以${ne\vb E_{\mathrm H}=\vb J\times\vb B}$。
+      - 正离子不受磁力，受电力$ne\vb E_{\mathrm H}$，正好等于$\vb J\times\vb B$。
+
+      所以电子受的磁力，经过霍尔电场，一点不少地交给了晶格。长为$L$的导线受的力就是$I\vb L\times\vb B$，和把力直接算在导线上一样。
+
+      这好比用手推车门，整辆车跟着动。力最先作用在哪里是一回事，它会由内部的相互作用传给整个物体。
   reference: |
     磁力$q\vb v_{\mathrm d}\times\vb B$把电子推向导线的一侧，那一侧积累负电荷，另一侧留下正电荷，产生横向的霍尔电场$\vb E_{\mathrm H}$。电子很快达到稳定：横向的电力和磁力抵消，电子不再偏移，沿导线漂移。
 
@@ -137,14 +238,30 @@
 - id: p8
   tier: thinking
   statement: |
-    磁电式电流表（moving-coil ammeter）里，线圈装在磁铁两极之间，可以绕轴转动，一根细的螺旋弹簧产生和转角成正比的回复力矩，指针的偏转角表示电流的大小。磁极和中间的铁芯做成弧形，使线圈转到哪里，它的两条边都处在大小相同、沿半径方向的磁场里。为什么要这样设计？
+    磁电式电流表（moving-coil ammeter）里，线圈装在磁铁两极之间，可以绕轴转动。一根细的螺旋弹簧产生回复力矩，和转角成正比。指针的偏转角表示电流的大小。
+
+    磁极和中间的铁芯做成弧形。线圈转到哪里，它的两条边都处在大小相同、沿半径方向的磁场里。为什么要这样设计？
   hints:
     - |
-      在匀强磁场里，线圈受的力矩是$NIabB\sin\theta$，和转角有关。
+      先看不这样设计会怎样。在匀强磁场里，线圈受的力矩和转角有什么关系？
     - |
-      沿半径方向的磁场里，线圈的两条边总和磁场垂直，力矩是多少？
+      沿半径方向的磁场里，线圈的两条边总和磁场垂直。这时力矩是多少，和转角有没有关系？再让它和弹簧的力矩平衡。
     - |
-      力矩$NIabB$和转角无关，和弹簧的回复力矩$\kappa\alpha$（$\alpha$是偏转角）平衡时，偏转角和电流成正比，刻度是均匀的。
+      设线圈有$N$匝，两条有效边长$b$，相距$a$。偏转角是$\alpha$时，弹簧的回复力矩是$\kappa\alpha$，$\kappa$由弹簧决定。
+
+      先看匀强磁场。力矩是$NIabB\sin\theta$，$\theta$是磁矩和磁场的夹角，随转角变。电流加倍，偏转角一般不会正好加倍，表盘的刻度就不均匀。磁矩转到和磁场同向时，力矩还会变成零，再大的电流也不能让指针越过那里。
+
+      再看沿半径方向的磁场。两条有效边无论转到哪里，都和磁场垂直，每条边受的力都是$NIbB$。磁场在这里顺着线圈平面，所以力垂直于线圈平面。两个力相距$a$，力矩总是$NIabB$，和转角无关。
+
+      指针停下时，两个力矩平衡：
+
+      $$
+      NIabB=\kappa\alpha,\qquad \alpha=\frac{NabB}{\kappa}I .
+      $$
+
+      偏转角和电流成正比，刻度是均匀的，读数方便。
+
+      $\frac{NabB}{\kappa}$越大，同样的电流让指针偏得越多，电流表越灵敏。所以要多绕几匝、用强磁铁、用软的弹簧。
   reference: |
     在匀强磁场里，线圈受的力矩$NIabB\sin\theta$随转角变化，偏转角和电流不成正比，表盘的刻度不均匀，转到磁矩和磁场同向时力矩还会变成零。
 

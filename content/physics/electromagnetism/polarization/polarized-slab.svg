@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 236" width="540" height="236" font-size="14">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 0 580 236" width="580" height="236" font-size="14">
   <!-- 示意图（不按比例）。左：向右的匀强外电场里的电介质板，小箭头是各小块的电偶极矩；右：等效的束缚电荷只在左右两个表面上（左负右正），板里的虚线箭头是它们的电场，方向向左。 -->
   <path d="M 50.0 46.0 L 240.0 46.0 L 240.0 166.0 L 50.0 166.0 Z" style="stroke: currentColor" fill="none" stroke-width="1.4" stroke-linejoin="round" />
   <path d="M 318.0 46.0 L 508.0 46.0 L 508.0 166.0 L 318.0 166.0 Z" style="stroke: currentColor" fill="none" stroke-width="1.4" stroke-linejoin="round" />

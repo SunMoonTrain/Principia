@@ -1,7 +1,7 @@
 - id: p1
   tier: easy
   statement: |
-    微波炉里电磁波的频率是$2.45\,\mathrm{GHz}$。求它在空气中的波长（空气当作真空），以$\mathrm{cm}$为单位，保留三位有效数字。取$c=3.00\times10^8\,\mathrm{m/s}$。
+    微波炉里电磁波的频率是$2.45\,\mathrm{GHz}$。求它在空气中的波长（空气当作真空），以$\mathrm{cm}$为单位，保留三位有效数字。取${c=3.00\times10^8\,\mathrm{m/s}}$。
   answer:
     type: number
     value: 3.00e8/2.45e9*100
@@ -10,13 +10,25 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      真空中$\lambda f=c$。
+      真空中，波长、频率和$c$有什么关系？
     - |
-      $\lambda=\frac{c}{f}=\frac{3.00\times10^8}{2.45\times10^9}\,\mathrm m$。
+      ${\lambda f=c}$，${1\,\mathrm{GHz}=10^9\,\mathrm{Hz}}$。
     - |
-      $\lambda\approx0.122\,\mathrm m=12.2\,\mathrm{cm}$。
+      波长是
+
+      $$
+      \lambda=\frac{c}{f}=\frac{3.00\times10^8}{2.45\times10^9}\,\mathrm m\approx0.122\,\mathrm m .
+      $$
+
+      换成厘米，填 12.2。
   solution: |
-    $\lambda=\frac cf=\frac{3.00\times10^8}{2.45\times10^9}\,\mathrm m\approx0.122\,\mathrm m=12.2\,\mathrm{cm}$，和炉腔的大小差不多，所以炉里会形成驻波。
+    波长是
+
+    $$
+    \lambda=\frac cf=\frac{3.00\times10^8}{2.45\times10^9}\,\mathrm m\approx0.122\,\mathrm m=12.2\,\mathrm{cm} .
+    $$
+
+    炉腔的宽只有两三个波长。炉壁是金属，波在里面来回反射，叠成驻波，第 6 题就靠它。
 
 - id: p2
   tier: easy
@@ -27,7 +39,7 @@
     multiple: true
     options:
       - |
-        一列平面电磁波的电场沿$x$方向、沿$z$方向传播，那么它的磁场沿$y$方向或$-y$方向
+        一列平面电磁波沿$z$方向传播，电场沿$x$方向，那么它的磁场沿$y$方向或反方向
       - |
         频率越高的电磁波在真空中传播得越快
       - |
@@ -39,20 +51,32 @@
     value: [1, 3, 4]
   hints:
     - |
-      平面电磁波里$\vb E$、$\vb B$、$\vb k$两两垂直，$\vb B_0=\frac1c\uv n\times\vb E_0$。
+      A、C 看电场、磁场和传播方向之间的关系。B、D 看速度、频率和波长。E 想一想几何图像里的那张图。
     - |
-      真空中所有频率的电磁波速度都是$c$；$f=\frac c\lambda$。
+      平面电磁波里，电场、磁场和传播方向两两垂直，${\vb B=\frac1c\uv n\times\vb E}$。D 用${f=\frac c\lambda}$。
     - |
-      A、C、D 对；B、E 错。
-  solution: |
-    A 对：磁场垂直于电场和传播方向，$\vb B_0=\frac1c\uv z\times E_0\uv x=\frac{E_0}{c}\uv y$，$E_0$为负时指向$-y$。B 错：真空中速度都是$c$。C 对：$\divg\vb E=0$要求$\vb k\cdot\vb E_0=0$。
+      A 对：磁场同时垂直于$x$方向和$z$方向。B 错：真空中速度都是$c$。C 对：电场垂直于传播方向。
 
-    D 对：$f=\frac c\lambda=\frac{3.0\times10^8}{5.0\times10^{-7}}\,\mathrm{Hz}=6.0\times10^{14}\,\mathrm{Hz}$。E 错：单独一列行波里$\vb B=\frac1c\uv n\times\vb E$，两者同相，同时达到最大、同时为零。
+      D 对：${f=\frac{3.0\times10^8}{5.0\times10^{-7}}\,\mathrm{Hz}=6.0\times10^{14}\,\mathrm{Hz}}$。E 错：两者同相。所以选 A、C、D。
+  solution: |
+    选 A、C、D。
+
+    A 对：磁场垂直于电场和传播方向。${\vb B_0=\frac1c\uv z\times E_0\uv x=\frac{E_0}{c}\uv y}$，$E_0$为负时指向$-y$。
+
+    B 错：真空中，各种频率的速度都是$c$。
+
+    C 对：${\divg\vb E=0}$要求${\vb k\cdot\vb E_0=0}$。
+
+    D 对：${f=\frac c\lambda=\frac{3.0\times10^8}{5.0\times10^{-7}}\,\mathrm{Hz}=6.0\times10^{14}\,\mathrm{Hz}}$。
+
+    E 错：单独一列行波里${\vb B=\frac1c\uv n\times\vb E}$，两者同相，同时达到最大、同时为零。
 
 - id: p3
   tier: medium
   statement: |
-    真空中一列平面电磁波的电场是$\vb E=E_0\cos(kz-\omega t)\,\uv y$，$E_0=6.0\,\mathrm{V/m}$。求$t=0$时$z=\frac\lambda8$处磁场的$x$分量，以$\mathrm{nT}$为单位，保留三位有效数字。取$c=3.00\times10^8\,\mathrm{m/s}$。
+    真空中一列平面电磁波的电场是${\vb E=E_0\cos(kz-\omega t)\,\uv y}$，${E_0=6.0\,\mathrm{V/m}}$，$\lambda$是波长。
+
+    求${t=0}$时，${z=\frac\lambda8}$处磁场的$x$分量。以$\mathrm{nT}$为单位，保留三位有效数字，取${c=3.00\times10^8\,\mathrm{m/s}}$。
   answer:
     type: number
     value: -6.0/3.00e8*cos(pi/4)*1e9
@@ -61,47 +85,117 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      $\vb B=\frac1c\uv n\times\vb E$，传播方向$\uv n=\uv z$。
+      先定磁场的方向。${\vb B=\frac1c\uv n\times\vb E}$，这列波往哪边传？
     - |
-      $\uv z\times\uv y=-\uv x$，所以$B_x=-\frac{E_0}{c}\cos(kz-\omega t)$。
+      ${\uv z\times\uv y=-\uv x}$，所以${B_x=-\frac{E_0}{c}\cos(kz-\omega t)}$。
     - |
-      $kz=\frac{2\pi}{\lambda}\cdot\frac\lambda8=\frac\pi4$，$B_x=-\frac{6.0}{3.00\times10^8}\cos\frac\pi4\,\mathrm T\approx-1.41\times10^{-8}\,\mathrm T=-14.1\,\mathrm{nT}$。
+      相位是${kz=\frac{2\pi}{\lambda}\cdot\frac\lambda8=\frac\pi4}$，所以
+
+      $$
+      B_x=-\frac{6.0}{3.00\times10^8}\cos\frac\pi4\,\mathrm T\approx-1.41\times10^{-8}\,\mathrm T .
+      $$
+
+      换成$\mathrm{nT}$，填 −14.1。
   solution: |
-    $\vb B=\frac1c\uv z\times\vb E=-\frac{E_0}{c}\cos(kz-\omega t)\,\uv x$。$t=0$、$z=\frac\lambda8$时$kz=\frac\pi4$，$B_x=-\frac{6.0}{3.00\times10^8}\times0.707\,\mathrm T\approx-14.1\,\mathrm{nT}$：磁场沿$-x$，这样$\vb E\times\vb B$才沿$+z$。
+    波沿$+z$传播，磁场是
+
+    $$
+    \vb B=\frac1c\uv z\times\vb E=-\frac{E_0}{c}\cos(kz-\omega t)\,\uv x .
+    $$
+
+    在这一处、这一刻，相位是${kz=\frac\pi4}$，所以
+
+    $$
+    B_x=-\frac{6.0}{3.00\times10^8}\times0.7071\,\mathrm T\approx-14.1\,\mathrm{nT} .
+    $$
+
+    负号说明磁场沿$-x$。这样$\vb E\times\vb B$才沿$+z$，和传播方向一致。
 
 - id: p4
   tier: medium
   statement: |
-    真空中一列平面电磁波的电场是$\vb E=E_0\cos(kz-\omega t)\,\uv x$，波数$k=5.0\,\mathrm{rad/m}$。求它的波长（以$\mathrm m$为单位）和频率（以$\mathrm{MHz}$为单位），依次填写，保留三位有效数字。取$c=3.00\times10^8\,\mathrm{m/s}$。
+    真空中一列平面电磁波的电场是${\vb E=E_0\cos(kz-\omega t)\,\uv x}$，波数${k=5.0\,\mathrm{rad/m}}$。
+
+    求它的波长（以$\mathrm m$为单位）和频率（以$\mathrm{MHz}$为单位），依次填写，保留三位有效数字。取${c=3.00\times10^8\,\mathrm{m/s}}$。
   answer:
     type: tuple
     value: [2*pi/5.0, 3.00e8*5.0/(2*pi)/1e6]
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      $\lambda=\frac{2\pi}{k}$，$\omega=ck$，$f=\frac{\omega}{2\pi}$。
+      波数管空间里的起伏，角频率管时间上的起伏，两者由$c$联系。
     - |
-      $\lambda=\frac{2\pi}{5.0}\,\mathrm m$，$\omega=1.5\times10^9\,\mathrm{rad/s}$。
+      ${\lambda=\frac{2\pi}{k}}$，${\omega=ck}$，${f=\frac{\omega}{2\pi}}$。
     - |
-      $\lambda\approx1.26\,\mathrm m$，$f=\frac{1.5\times10^9}{2\pi}\,\mathrm{Hz}\approx2.39\times10^8\,\mathrm{Hz}=239\,\mathrm{MHz}$。
+      波长是${\lambda=\frac{2\pi}{5.0}\,\mathrm m\approx1.26\,\mathrm m}$。
+
+      角频率是${\omega=1.5\times10^9\,\mathrm{rad/s}}$，所以
+
+      $$
+      f=\frac{1.5\times10^9}{2\pi}\,\mathrm{Hz}\approx2.39\times10^8\,\mathrm{Hz} .
+      $$
+
+      依次填 1.26、239。
   solution: |
-    $\lambda=\frac{2\pi}{k}=\frac{2\pi}{5.0}\,\mathrm m\approx1.26\,\mathrm m$；$\omega=ck=1.5\times10^9\,\mathrm{rad/s}$，$f=\frac{\omega}{2\pi}\approx239\,\mathrm{MHz}$。核对：$\lambda f\approx1.26\times2.39\times10^8\,\mathrm{m/s}\approx3.0\times10^8\,\mathrm{m/s}$。
+    波长是${\lambda=\frac{2\pi}{k}=\frac{2\pi}{5.0}\,\mathrm m\approx1.26\,\mathrm m}$。
+
+    角频率是${\omega=ck=1.5\times10^9\,\mathrm{rad/s}}$，频率是${f=\frac{\omega}{2\pi}\approx239\,\mathrm{MHz}}$。
+
+    核对：两个数相乘，${1.26\times2.39\times10^8\,\mathrm{m/s}\approx3.0\times10^8\,\mathrm{m/s}}$，正是光速。这个频率是调频广播的两倍多，波长就不到它的一半。
 
 - id: p5
   tier: hard
   statement: |
-    真空中两列沿$z$方向传播、频率和振幅都相同的线偏振平面波叠加：$\vb E=E_0\cos(kz-\omega t)\,\uv x+E_0\sin(kz-\omega t)\,\uv y$。
+    真空中，两列沿$z$方向传播、频率和振幅都相同的线偏振平面波叠加：
 
-    （1）在$z=0$处看，电场的大小和方向怎样随时间变？（2）求磁场，说明它的大小和方向。（3）任一时刻、任一点，电场和磁场的夹角是多少？
+    $$
+    \vb E=E_0\cos(kz-\omega t)\,\uv x+E_0\sin(kz-\omega t)\,\uv y .
+    $$
+
+    （1）在${z=0}$处看，电场的大小和方向怎样随时间变？
+
+    （2）求磁场，说明它的大小和方向。
+
+    （3）任一时刻、任一点，电场和磁场的夹角是多少？
   hints:
     - |
-      （1）$z=0$时$\vb E=E_0(\cos\omega t,-\sin\omega t,0)$。
+      （1）把${z=0}$代进去，写出电场的两个分量，看它的端点怎样走。
+
+      （2）两列波各自的磁场都知道，磁场也可以相加。
     - |
-      （1）大小始终是$E_0$，方向以角速度$\omega$转圈。（2）两列波各自用$\vb B=\frac1c\uv z\times\vb E$。
+      （1）${z=0}$时，两个分量是$E_0\cos\omega t$和$-E_0\sin\omega t$。
+
+      （2）每一列都有${\vb B=\frac1c\uv z\times\vb E}$，加起来仍是这个关系。
     - |
-      （2）$\vb B=\frac{E_0}{c}\bigl(-\sin(kz-\omega t),\cos(kz-\omega t),0\bigr)$，大小始终是$\frac{E_0}{c}$；（3）$\vb E\cdot\vb B=0$，夹角$90^\circ$。
+      （1）${z=0}$时，
+
+      $$
+      \vb E=E_0(\cos\omega t,\,-\sin\omega t,\,0) .
+      $$
+
+      大小是${E_0\sqrt{\cos^2\omega t+\sin^2\omega t}=E_0}$，不随时间变。方向匀速转圈，角速度是$\omega$。
+
+      ${t=0}$时电场沿$+x$，过四分之一周期，它沿$-y$。迎着波看，也就是从$+z$往回看，$x$轴向右，$y$轴向上，电场顺时针转。这叫圆偏振（circular polarization），见[偏振](lesson:physics.optics.polarization)。
+
+      （2）每一列波都满足${\vb B=\frac1c\uv z\times\vb E}$，相加以后也满足。用${\uv z\times\uv x=\uv y}$和${\uv z\times\uv y=-\uv x}$：
+
+      $$
+      \vb B=\frac{E_0}{c}\bigl(-\sin(kz-\omega t),\,\cos(kz-\omega t),\,0\bigr) .
+      $$
+
+      大小始终是$\frac{E_0}{c}$。方向在$xy$平面里，和电场一起以角速度$\omega$转圈。
+
+      （3）记${\xi=kz-\omega t}$，
+
+      $$
+      \vb E\cdot\vb B=\frac{E_0^2}{c}\bigl(-\cos\xi\sin\xi+\sin\xi\cos\xi\bigr)=0 .
+      $$
+
+      两者的大小都不为零，所以夹角在任一时刻、任一点都是$90^\circ$。$\vb E\times\vb B$始终沿$+z$。
+
+      线偏振的波里，电场和磁场的大小一会儿大、一会儿是零。圆偏振的波里，两者的大小都不变，只是方向在转。
   reference: |
-    （1）$z=0$时$\vb E=E_0(\cos\omega t,-\sin\omega t,0)$，大小始终是$E_0$，方向以角速度$\omega$转圈：$t=0$时沿$+x$，四分之一周期后沿$-y$。迎着波看（从$+z$往回看），电场顺时针转。这叫圆偏振（circular polarization，见[偏振](lesson:physics.optics.polarization)）；两列的相位差不是$90^\circ$或振幅不等时，电场的端点画出椭圆。
+    （1）$z=0$时$\vb E=E_0(\cos\omega t,-\sin\omega t,0)$，大小始终是$E_0$，方向以角速度$\omega$转圈：$t=0$时沿$+x$，四分之一周期后沿$-y$。迎着波看（从$+z$往回看），电场顺时针转。这叫圆偏振（circular polarization，见[偏振](lesson:physics.optics.polarization)）；两列的相位差不是$90^\circ$或振幅不等时，电场的端点一般画出椭圆。
 
     （2）每一列都满足$\vb B=\frac1c\uv z\times\vb E$，叠加也满足：$\uv z\times\uv x=\uv y$，$\uv z\times\uv y=-\uv x$，所以$\vb B=\frac{E_0}{c}\bigl(-\sin(kz-\omega t),\cos(kz-\omega t),0\bigr)$，大小始终是$\frac{E_0}{c}$，跟着电场一起转。
 
@@ -110,57 +204,135 @@
 - id: p6
   tier: hard
   statement: |
-    把一盘巧克力放进拆掉转盘的微波炉里加热一小会儿，巧克力只在一些点上化了。把炉腔里的场简化成两块平行的金属壁之间的驻波：电场在金属壁上为零。
+    把一盘巧克力放进拆掉转盘的微波炉里，加热一小会儿，巧克力只在一些点上化了。把炉腔里的场简化成两块平行的金属壁之间的驻波，电场在金属壁上为零。
 
-    （1）相邻两个化得最厉害的点相距多远？和波长有什么关系？（2）量得这个距离是$6.1\,\mathrm{cm}$，炉子标的频率是$2.45\,\mathrm{GHz}$，由此算出的光速是多少？（3）实际的炉腔里情况比这复杂，为什么？
+    （1）相邻两个化得最厉害的点相距多远？和波长有什么关系？
+
+    （2）量得这个距离是$6.1\,\mathrm{cm}$，炉子标的频率是$2.45\,\mathrm{GHz}$，由此算出的光速是多少？
+
+    （3）实际的炉腔里，情况比这复杂，为什么？
   hints:
     - |
-      驻波的电场$2E_0\sin kz\sin\omega t$，加热快慢和电场振幅的平方成正比。
+      （1）例 2 里已经有这样的驻波。加热的快慢和电场振幅的平方成正比，哪些点的振幅最大？
+
+      （3）真实的炉腔是几维的？里面放的东西对波有没有影响？
     - |
-      电场振幅最大的点（波腹）相距半个波长，$\lambda=2\times6.1\,\mathrm{cm}$。
+      （1）电场是$2E_0\sin kz\sin\omega t$，各点的振幅是$|2E_0\sin kz|$。求相邻两个最大点的$z$之差，再用${k=\frac{2\pi}\lambda}$。
+
+      （2）由距离得到波长，再乘以频率。
     - |
-      $c=\lambda f=0.122\times2.45\times10^9\,\mathrm{m/s}\approx2.99\times10^8\,\mathrm{m/s}$；炉腔是三维的，驻波有好几种花样叠在一起。
+      （1）驻波的电场是$2E_0\sin kz\sin\omega t$，在$z$处的振幅是$|2E_0\sin kz|$。它在${kz=\frac\pi2,\frac{3\pi}2,\cdots}$处最大，相邻两处的$kz$相差$\pi$，所以距离是
+
+      $$
+      \frac\pi k=\frac\lambda2 .
+      $$
+
+      加热的快慢和振幅的平方成正比，所以化得最厉害的点相距半个波长。两个热点的正中间，电场总是零，那里几乎不热。微波炉要用转盘，就是为了让食物轮流经过热点。
+
+      （2）波长是${\lambda=2\times6.1\,\mathrm{cm}=0.122\,\mathrm m}$，所以
+
+      $$
+      c=\lambda f=0.122\times2.45\times10^9\,\mathrm{m/s}\approx2.99\times10^8\,\mathrm{m/s} .
+      $$
+
+      和光速相差不到$1\%$。
+
+      （3）炉腔是三维的金属盒子，波在三个方向上都来回反射。里面的驻波在三个方向上都有花样，几种花样还叠在一起。巧克力本身也吸收微波，会改变场的分布。
+
+      所以化的点不一定排成整齐的一行，相邻的距离也不一定都是半个波长。量的时候，要在同一个方向上找相邻的点，多量几对，结果也只能准到百分之几。上面那样准，有运气的成分。
   reference: |
     （1）驻波的电场是$2E_0\sin kz\sin\omega t$，振幅$|2E_0\sin kz|$在$kz=\frac\pi2,\frac{3\pi}2,\cdots$处最大，相邻两个最大点相距$\frac\pi k=\frac\lambda2$。巧克力吸收的功率和电场振幅的平方成正比，所以化得最厉害的点相距半个波长；中间电场为零的点几乎不热，这正是微波炉要用转盘的原因。
 
     （2）$\lambda=2\times6.1\,\mathrm{cm}=0.122\,\mathrm m$，$c=\lambda f=0.122\times2.45\times10^9\,\mathrm{m/s}\approx2.99\times10^8\,\mathrm{m/s}$，和光速相差不到$1\%$。这是课堂上常做的演示，用棉花糖也行（Stauffer 在 1997 年的《物理教师》上介绍过）。
 
-    （3）炉腔是一个三维的金属盒子，里面的驻波在三个方向上都有花样，几种花样还叠在一起；巧克力本身也吸收、改变场的分布。所以化的点不一定排成一条整齐的直线，量的时候要找沿同一个方向相邻的点，结果也只能准到百分之几。另外，炉子的频率本身是按光速设计、标出来的，这个实验更像是用光速和频率来「看见」驻波。
+    （3）炉腔是一个三维的金属盒子，里面的驻波在三个方向上都有花样，几种花样还叠在一起；巧克力本身也吸收、改变场的分布。所以化的点不一定排成一条整齐的直线，量的时候要找沿同一个方向相邻的点，结果也只能准到百分之几。
 
 - id: p7
   tier: thinking
   statement: |
-    （1）声波要靠空气振动传播，电磁波在真空里靠什么传播？（2）19 世纪的人为什么设想有「以太」？（3）如果电磁波相对于以太以$c$传播，在地球上测光速，会测出什么？实验的结果怎样？
+    （1）声波要靠空气振动传播，电磁波在真空里靠什么传播？
+
+    （2）19 世纪的人为什么设想有「以太」（aether）？
+
+    （3）如果电磁波相对于以太以$c$传播，在地球上测光速，会测出什么？实验的结果怎样？
   hints:
     - |
-      电磁波里振动的是电场和磁场本身，两个旋度方程让它们互相维持。
+      （1）电磁波里，在振动的是什么？
+
+      （2）当时人们见过的波，都有什么共同点？
+
+      （3）地球绕着太阳跑，它相对以太是静止的吗？
     - |
-      当时已知的波都是某种介质的振动；麦克斯韦自己也用以太的力学模型来想位移电流（displacement current）。
+      （1）看两个旋度方程：一个场变化，另一个场就怎样？
+
+      （2）光的干涉、衍射说明了什么？麦克斯韦自己怎样想位移电流（displacement current）？
+
+      （3）地球绕太阳的速度约$30\,\mathrm{km/s}$。逆着、顺着它的运动方向，光相对地球的速度该一样吗？
     - |
-      地球绕太阳的速度约$30\,\mathrm{km/s}$，以太里的光速对地球就该随方向变化；迈克耳孙和莫雷 1887 年的实验没有测出这种变化。
+      （1）不靠任何介质。在振动的就是电场和磁场本身。变化的磁场产生绕圈的电场，变化的电场产生绕圈的磁场。两者在真空里互相维持，一起往前传，能量也由场带着走。
+
+      （2）当时已知的波，声波、水波、弦上的波，都是某种介质的振动。光的干涉、衍射又说明光是波。人们自然会想，也该有一种充满空间的介质在振动，它就叫以太。
+
+      麦克斯韦自己也这样想。他设想，以太里的电荷在电场作用下发生位移，由此得到位移电流（见[位移电流与麦克斯韦方程组](lesson:physics.electromagnetism.maxwell-equations)）。
+
+      （3）地球在以太里运动，速度$v$大约是$30\,\mathrm{km/s}$。光相对以太的速度是$c$，相对地球的速度就该随方向变化。逆着地球的运动方向传来的光快一点，同方向的慢一点。
+
+      当时的实验，测的是光来回一趟的平均速度。一去一回大部分抵消，剩下的差别只有${\frac{v^2}{c^2}\approx10^{-8}}$左右，要用干涉仪才看得出。
+
+      1887 年，迈克耳孙（Albert Michelson）和莫雷（Edward Morley）做了这个实验，没有找到预期的变化。1905 年，爱因斯坦把「光速在每个惯性系里都是$c$」当作基本假设，建立了狭义相对论，以太就用不着了（见[相对性原理与光速不变](lesson:physics.special-relativity.postulates)）。
   reference: |
     （1）不靠任何介质。电磁波里振动的就是电场和磁场：变化的磁场产生绕圈的电场，变化的电场产生绕圈的磁场，两者在真空里互相维持、一起传播，能量和动量也由场带着走。
 
     （2）当时已知的波，声波、水波、弦上的波，都是某种介质的振动；光的干涉、衍射又说明它是波，人们自然设想有一种充满空间的介质，叫以太。麦克斯韦自己也用以太里电荷的位移来想位移电流（见[位移电流与麦克斯韦方程组](lesson:physics.electromagnetism.maxwell-equations)）。
 
-    （3）地球绕太阳运动的速度约$30\,\mathrm{km/s}$，如果光相对于以太以$c$传播，在地球上测得的光速就该随方向变化，变化的比例约是$\frac{v^2}{c^2}\sim10^{-8}$。迈克耳孙（Albert Michelson）和莫雷（Edward Morley）1887 年用干涉仪测量，没有发现这种变化。爱因斯坦 1905 年的狭义相对论把光速在每个惯性系里都是$c$当作基本假设，以太就用不着了（见[相对性原理与光速不变](lesson:physics.special-relativity.postulates)）。
+    （3）地球绕太阳运动的速度约$30\,\mathrm{km/s}$，如果光相对于以太以$c$传播，在地球上测得的光速就该随方向变化：单程的变化约是$\frac vc\sim10^{-4}$，来回平均以后约是$\frac{v^2}{c^2}\sim10^{-8}$。迈克耳孙（Albert Michelson）和莫雷（Edward Morley）1887 年用干涉仪测量后一种，没有发现预期的变化。爱因斯坦 1905 年的狭义相对论把光速在每个惯性系里都是$c$当作基本假设，以太就用不着了（见[相对性原理与光速不变](lesson:physics.special-relativity.postulates)）。
 
 - id: p8
   tier: thinking
   statement: |
     一列平面电磁波照到一个速度很小的电子上。
 
-    （1）电子受的磁力和电力之比大约是多少？（2）只看电力，电子在波的电场里来回振动，平均下来受不受沿传播方向的推力？（3）加上磁力呢？由此你猜电磁波带不带动量？
+    （1）电子受的磁力和电力之比，大约是多少？
+
+    （2）只看电力，电子在波的电场里来回振动，平均下来受不受沿传播方向的推力？
+
+    （3）加上磁力呢？由此你猜，电磁波带不带动量？
   hints:
     - |
-      $|q\vb v\times\vb B|\le qvB=qv\frac Ec$，和$qE$之比不超过$\frac vc$。
+      （1）平面波里，$B$和$E$的大小有什么关系？
+
+      （2）电力沿哪个方向，波又往哪个方向传？
+
+      （3）只看电力时，电子的速度沿电场的方向。用右手定则看，磁力朝哪边？
     - |
-      电力沿$\vb E$方向，和传播方向垂直；电子的速度也在这个方向上来回振动。
+      （1）磁力的大小不超过$qvB$，电力是$qE$。
+
+      （3）把${\vb B=\frac1c\uv n\times\vb E}$代进$q\vb v\times\vb B$，算它沿$\uv n$的分量，再和电力做功的功率比一比。
     - |
-      $\vb v\times\vb B$沿$\pm\vb k$方向；电子吸收能量时，速度和电场同向的时候多一些，平均下来磁力沿$+\vb k$。
+      （1）电子的电荷大小记作$q$。磁力的大小不超过$qvB$，平面波里${B=\frac Ec}$，所以磁力和电力之比不超过
+
+      $$
+      \frac{qvB}{qE}=\frac vc .
+      $$
+
+      电子很慢，这个比很小，头一步可以只看电力。
+
+      （2）不受。电力沿着电场，电场垂直于传播方向，所以电力每时每刻都没有沿传播方向的分量。它只让电子在垂直于传播方向的平面里来回振动。
+
+      （3）记传播方向为$\uv n$，$q$改记带正负号的电荷。用${\vb a\times(\vb b\times\vb c)=\vb b(\vb a\cdot\vb c)-\vb c(\vb a\cdot\vb b)}$，磁力是
+
+      $$
+      q\vb v\times\vb B=\frac qc\,\vb v\times(\uv n\times\vb E)=\frac qc\bigl[(\vb v\cdot\vb E)\uv n-(\vb v\cdot\uv n)\vb E\bigr] .
+      $$
+
+      电场垂直于传播方向，所以磁力沿$\uv n$的分量是$\frac{q\vb v\cdot\vb E}{c}$。它正好是电力做功的功率除以$c$。
+
+      电子只是跟着振动、不净吸收能量时，这个功率一会儿正、一会儿负，平均是零，平均的推力也是零。电子从波里净吸收能量时，例如它受到阻尼，平均的功率是正的。这时平均的推力沿着传播方向，等于吸收的功率除以$c$。
+
+      电子得到了沿传播方向的动量。总动量要守恒，这些动量只能来自波。所以电磁波带着动量。物体吸收了能量$W$，就同时得到大小为$\frac Wc$的动量，这就是光能推东西的原因（见[电磁场的动量](lesson:physics.electromagnetism.field-momentum)）。
   reference: |
-    （1）磁力$|q\vb v\times\vb B|\le qvB$，$B=\frac Ec$，所以和电力$qE$之比不超过$\frac vc$。电子很慢时磁力很小，前面讨论电子在波里的运动时只看电力，这就是原因。
+    （1）磁力$|q\vb v\times\vb B|\le qvB$，$B=\frac Ec$，所以和电力$qE$之比不超过$\frac vc$。电子很慢时磁力很小，讨论电子在波里的运动时，头一步只看电力。
 
     （2）电力沿$\vb E$的方向，和传播方向垂直，所以电力从不沿传播方向推电子：只看电力，电子只在垂直于传播方向的平面里来回振动，平均下来没有沿传播方向的推力。
 
-    （3）电子的速度在$\vb E$的方向上，$\vb B$垂直于它和传播方向，$\vb v\times\vb B$沿传播方向或它的反方向。电子不吸收能量时，速度和电场的相位差$90^\circ$，一个周期里正负抵消；电子吸收能量（例如有阻尼）时，速度和电场同向的时候多一些，平均的磁力沿传播方向，而且算出来平均推力正好是吸收的功率除以$c$。所以电磁波带着动量，被吸收时把动量交给物体，形成辐射压强（见[电磁场的动量](lesson:physics.electromagnetism.field-momentum)）。
+    （3）磁力沿传播方向的分量是$\frac{q\vb v\cdot\vb E}{c}$，每时每刻都等于电力的功率除以$c$。电子不吸收能量时，速度和电场的相位差$90^\circ$，一个周期里正负抵消；电子吸收能量（例如有阻尼）时，平均的磁力沿传播方向，等于吸收的功率除以$c$。所以电磁波带着动量，被吸收时把动量交给物体，形成辐射压强（见[电磁场的动量](lesson:physics.electromagnetism.field-momentum)）。只用「速度和电场同向的时候多一些」定性说明也算对。

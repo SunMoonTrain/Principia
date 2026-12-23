@@ -1,7 +1,9 @@
 - id: p1
   tier: easy
   statement: |
-    某种顺磁性的盐可以看成磁化率为$1.5\times10^{-3}$的线性磁介质。它里面的磁场是$1.2\,\mathrm T$，求它的磁化强度，以$10^3\,\mathrm{A/m}$为单位，保留三位有效数字。取$\mu_0=4\pi\times10^{-7}\,\mathrm{N/A^2}$。
+    某种顺磁性的盐，可以看成磁化率为$1.5\times10^{-3}$的线性磁介质。它里面的磁场是$1.2\,\mathrm T$。
+
+    求它的磁化强度，以$10^3\,\mathrm{A/m}$为单位，保留三位有效数字。取${\mu_0=4\pi\times10^{-7}\,\mathrm{N/A^2}}$。
   answer:
     type: number
     value: 1.5e-3*1.2/(4*pi*1e-7*(1+1.5e-3))/1e3
@@ -10,13 +12,27 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      $\vb M=\chi_{\mathrm m}\vb H$，而$\vb H=\frac{\vb B}{\mu}=\frac{\vb B}{\mu_0(1+\chi_{\mathrm m})}$。
+      磁化强度和$\vb H$成正比，题目给的却是$\vb B$。先由$\vb B$求$\vb H$。
     - |
-      $H=\frac{1.2}{4\pi\times10^{-7}\times1.0015}\,\mathrm{A/m}\approx9.54\times10^5\,\mathrm{A/m}$。
+      ${H=\frac{B}{\mu_0(1+\chi_{\mathrm m})}}$，${M=\chi_{\mathrm m}H}$。
     - |
-      $M=1.5\times10^{-3}\times9.54\times10^5\,\mathrm{A/m}\approx1.43\times10^3\,\mathrm{A/m}$。
+      先求磁场强度：
+
+      $$
+      H=\frac{1.2}{4\pi\times10^{-7}\times1.0015}\,\mathrm{A/m}\approx9.535\times10^5\,\mathrm{A/m} .
+      $$
+
+      所以${M=1.5\times10^{-3}H\approx1.43\times10^3\,\mathrm{A/m}}$，填 1.43。
   solution: |
-    $H=\frac{B}{\mu_0(1+\chi_{\mathrm m})}=\frac{1.2}{4\pi\times10^{-7}\times1.0015}\,\mathrm{A/m}\approx9.54\times10^5\,\mathrm{A/m}$，$M=\chi_{\mathrm m}H\approx1.43\times10^3\,\mathrm{A/m}$。$\chi_{\mathrm m}$很小，用$\frac{B}{\mu_0}$代替$H$，差别只有千分之一点五。
+    先由磁场求磁场强度：
+
+    $$
+    H=\frac{B}{\mu_0(1+\chi_{\mathrm m})}=\frac{1.2}{4\pi\times10^{-7}\times1.0015}\,\mathrm{A/m}\approx9.535\times10^5\,\mathrm{A/m} .
+    $$
+
+    再乘以磁化率，${M=\chi_{\mathrm m}H\approx1.43\times10^3\,\mathrm{A/m}}$。
+
+    $\chi_{\mathrm m}$很小，用$\frac{B}{\mu_0}$代替$H$，只差千分之一点五。铁磁化到饱和时，磁化强度是它的一千多倍。
 
 - id: p2
   tier: easy
@@ -27,7 +43,7 @@
     multiple: true
     options:
       - |
-        一种线性磁介质的相对磁导率小于$1$，说明它是抗磁性的
+        一种线性磁介质的相对磁导率小于 1，说明它是抗磁性的
       - |
         没有自由电流的地方，磁场强度$\vb H$一定为零
       - |
@@ -39,20 +55,32 @@
     value: [1, 4, 5]
   hints:
     - |
-      $\mu_{\mathrm r}=1+\chi_{\mathrm m}$；$\oint\vb H\cdot\dd\vb l$只由自由电流决定，可$\divg\vb H=-\divg\vb M$不一定为零。
+      A 看${\mu_{\mathrm r}=1+\chi_{\mathrm m}}$。B 问的是$\vb H$本身，不是它的旋度。C、E 想一想磁滞回线的样子。
     - |
-      螺绕环有足够的对称性，$H$可以由线圈的电流直接求出；软铁的矫顽力小，剩磁容易消失。
+      B 里不妨看通电直导线的外面。D 里螺绕环有足够的对称性，$H$由线圈的电流直接求出。E 比较两种材料的矫顽力。
     - |
-      A、D、E 对；B、C 错。
-  solution: |
-    A 对：$\mu_{\mathrm r}<1$即$\chi_{\mathrm m}<0$，磁化和磁场反向。B 错：永磁铁周围没有自由电流，$\vb H$不为零，因为$\divg\vb H=-\divg\vb M$。C 错：铁磁性物质不是线性的，比值随$H$变，还和以前的磁化有关。
+      A 对：${\mu_{\mathrm r}<1}$就是${\chi_{\mathrm m}<0}$。B 错：通电直导线外面没有自由电流，$\vb H$却不为零。
 
-    D 对：以对称轴为心的圆上$2\pi sH=NI$，和环里有没有磁介质无关；变的是$B=\mu H$。E 对：钢的矫顽力大，擦过以后留下较强的剩磁；软铁的矫顽力小，磁化很容易消失。
+      C 错：铁磁性物质不是线性的，比值随$H$变。D 对：${H=\frac{NI}{2\pi s}}$，和填什么无关。E 对：软铁的矫顽力小，剩下的磁性容易消失。所以选 A、D、E。
+  solution: |
+    选 A、D、E。
+
+    A 对：${\mu_{\mathrm r}<1}$就是${\chi_{\mathrm m}<0}$，磁化和磁场反向。
+
+    B 错：通电直导线外面没有自由电流，那里${H=\frac{I}{2\pi s}}$。整个空间里都没有自由电流时也不一定，永磁铁周围的$\vb H$就不为零，因为它的散度是$-\divg\vb M$。
+
+    C 错：铁磁性物质不是线性的，比值随$H$变，还和以前的磁化有关。
+
+    D 对：在以对称轴为心的圆上，${2\pi sH=NI}$，和环里有没有磁介质无关。变的是${B=\mu H}$。
+
+    E 对：钢的矫顽力大，擦过以后留下较强的剩磁。软铁的矫顽力小，磁化很容易消失。
 
 - id: p3
   tier: medium
   statement: |
-    铁和空气的平面交界面上没有自由电流。把铁当作相对磁导率为$1000$的线性磁介质，铁里紧贴界面处的磁场和界面的法线成$80^\circ$。求空气里紧贴界面处的磁场和法线的夹角，以度为单位，保留三位有效数字。
+    铁和空气的平面交界面上没有自由电流。把铁当作相对磁导率为 1000 的线性磁介质。铁里紧贴界面处的磁场，和界面的法线成$80^\circ$。
+
+    求空气里紧贴界面处的磁场和法线的夹角，以度为单位，保留三位有效数字。
   answer:
     type: number
     value: atan(tan(80*pi/180)/1000)*180/pi
@@ -61,20 +89,38 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      法向：$\vb B$连续；切向：$\vb H$连续，而$\vb H=\frac{\vb B}{\mu}$。
+      跨过界面时，$\vb B$的法向分量和$\vb H$的切向分量不变。把两条都换成$\vb B$的分量来写。
     - |
-      和法线的夹角满足$\tan\theta=\frac{B_t}{B_n}$；从铁到空气，$B_n$不变，$B_t$变成铁里的$\frac{1}{\mu_{\mathrm r}}$。
+      夹角满足${\tan\theta=\frac{B_t}{B_n}}$。从铁到空气，$B_n$不变，$B_t$变成铁里的$\frac{1}{\mu_{\mathrm r}}$。
     - |
-      $\tan\theta_{\text{空气}}=\frac{\tan80^\circ}{1000}\approx5.67\times10^{-3}$，$\theta_{\text{空气}}\approx0.325^\circ$。
-  solution: |
-    $B_n$连续；$H_t$连续，铁里$H_t=\frac{B_t}{\mu_{\mathrm r}\mu_0}$，空气里$H_t=\frac{B_t'}{\mu_0}$，所以$B_t'=\frac{B_t}{\mu_{\mathrm r}}$。于是$\tan\theta_{\text{空气}}=\frac{\tan\theta_{\text{铁}}}{\mu_{\mathrm r}}=\frac{5.671}{1000}$，$\theta_{\text{空气}}\approx0.325^\circ$。
+      两边的正切之比是$\mu_{\mathrm r}$，所以
 
-    铁里的磁场几乎贴着界面走，出到空气里却几乎垂直于界面：从铁的表面出来的磁场线都近似垂直于表面，就像从导体（conductor）表面出来的电场线（electric field line）一样。
+      $$
+      \tan\theta_{\text{空气}}=\frac{\tan80^\circ}{1000}\approx5.67\times10^{-3} .
+      $$
+
+      ${\theta_{\text{空气}}\approx0.325^\circ}$，填 0.325。
+  solution: |
+    法向分量$B_n$连续，切向分量$H_t$也连续。记铁里、空气里磁场的切向分量为$B_t$、$B_t'$。两边的$H_t$相等，就是
+
+    $$
+    \frac{B_t}{\mu_{\mathrm r}\mu_0}=\frac{B_t'}{\mu_0},\qquad B_t'=\frac{B_t}{\mu_{\mathrm r}} .
+    $$
+
+    于是
+
+    $$
+    \tan\theta_{\text{空气}}=\frac{\tan\theta_{\text{铁}}}{\mu_{\mathrm r}}=\frac{5.671}{1000},\qquad \theta_{\text{空气}}\approx0.325^\circ .
+    $$
+
+    铁里的磁场和法线成$80^\circ$，几乎躺在界面上。出到空气里，却几乎垂直于界面。静电学里，导体（conductor）表面外的电场线（electric field line）也垂直于表面，样子很像。
 
 - id: p4
   tier: medium
   statement: |
-    平均半径$10\,\mathrm{cm}$的铁环上均匀地绕着$500$匝导线，通有$1.0\,\mathrm A$的电流；铁环上切开一道宽$2.0\,\mathrm{mm}$的缝。把铁当作相对磁导率为$2000$的线性磁介质，铁环的截面比半径小得多，缝里的磁场不向外散开。求缝里的磁场，以$\mathrm T$为单位，保留三位有效数字。取$\mu_0=4\pi\times10^{-7}\,\mathrm{N/A^2}$。
+    平均半径$10\,\mathrm{cm}$的铁环上，均匀地绕着 500 匝导线，通有$1.0\,\mathrm A$的电流。铁环上切开一道宽$2.0\,\mathrm{mm}$的缝。
+
+    把铁当作相对磁导率为 2000 的线性磁介质。铁环的截面比半径小得多，缝里的磁场不向外散开。求缝里的磁场，以$\mathrm T$为单位，保留三位有效数字。取${\mu_0=4\pi\times10^{-7}\,\mathrm{N/A^2}}$。
   answer:
     type: number
     value: 4*pi*1e-7*500*1.0/((2*pi*0.10-0.0020)/2000+0.0020)
@@ -83,49 +129,137 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      磁场沿环的方向，垂直于缝的两个面，法向分量连续：铁里和缝里的$B$相同。$H$在铁里是$\frac{B}{\mu_{\mathrm r}\mu_0}$，在缝里是$\frac{B}{\mu_0}$。
+      磁场沿着环，垂直于缝的两个面。铁里和缝里，$B$和$H$哪一个相同？
     - |
-      沿环的平均圆周用有磁介质时的安培环路定理：$\frac{B}{\mu_{\mathrm r}\mu_0}(2\pi R-g)+\frac{B}{\mu_0}g=NI$。
-    - |
-      $B=\frac{\mu_0NI}{(2\pi R-g)/\mu_{\mathrm r}+g}\approx0.272\,\mathrm T$。
-  solution: |
-    缝的两个面垂直于磁场，$B$的法向分量连续，铁里和缝里$B$相同。沿平均圆周积分：$\frac{B}{\mu_{\mathrm r}\mu_0}(2\pi R-g)+\frac{B}{\mu_0}g=NI$，所以$B=\frac{\mu_0NI}{(2\pi R-g)/\mu_{\mathrm r}+g}=\frac{4\pi\times10^{-7}\times500\times1.0}{3.13\times10^{-4}+2.0\times10^{-3}}\,\mathrm T\approx0.272\,\mathrm T$。
+      法向分量连续，两处的$B$相同，$H$却不同。沿平均圆周用有磁介质时的安培环路定理，铁和缝两段分开算：
 
-    没有缝时$B=\frac{\mu_{\mathrm r}\mu_0NI}{2\pi R}=2.0\,\mathrm T$。一道$2\,\mathrm{mm}$的缝里的$H$是铁里的$2000$倍，$\oint\vb H\cdot\dd\vb l$大部分「花」在缝上，磁场减小到不到原来的七分之一。
+      $$
+      \frac{B}{\mu_{\mathrm r}\mu_0}(2\pi R-g)+\frac{B}{\mu_0}g=NI .
+      $$
+    - |
+      $R$是平均半径，$g$是缝宽。解出
+
+      $$
+      B=\frac{\mu_0NI}{(2\pi R-g)/\mu_{\mathrm r}+g} .
+      $$
+
+      分子是$6.283\times10^{-4}\,\mathrm{T\,m}$。分母是${3.13\times10^{-4}\,\mathrm m+2.0\times10^{-3}\,\mathrm m}$。所以${B\approx0.272\,\mathrm T}$，填 0.272。
+  solution: |
+    缝的两个面垂直于磁场，$\vb B$的法向分量连续，所以铁里和缝里的$B$相同。记平均半径为$R$，缝宽为$g$。沿平均圆周积分：
+
+    $$
+    \frac{B}{\mu_{\mathrm r}\mu_0}(2\pi R-g)+\frac{B}{\mu_0}g=NI .
+    $$
+
+    解出
+
+    $$
+    B=\frac{\mu_0NI}{(2\pi R-g)/\mu_{\mathrm r}+g}=\frac{4\pi\times10^{-7}\times500\times1.0}{3.13\times10^{-4}+2.0\times10^{-3}}\,\mathrm T\approx0.272\,\mathrm T .
+    $$
+
+    没有缝时，照同样的模型${B=\frac{\mu_{\mathrm r}\mu_0NI}{2\pi R}=2.0\,\mathrm T}$。缝只占一圈的三百分之一，缝里的$H$却是铁里的 2000 倍。绕一圈的$\oint\vb H\cdot\dd\vb l$大部分「花」在缝上，磁场就降到不足原来的七分之一。
 
 - id: p5
   tier: hard
   statement: |
-    半径为$R$、相对磁导率为$\mu_{\mathrm r}$的线性磁介质球，放进原来匀强的磁场$\vb B_0$里，产生$\vb B_0$的电流离球很远。
+    半径为$R$的线性磁介质球，相对磁导率是$\mu_{\mathrm r}$，放进原来匀强的磁场$\vb B_0$里。产生$\vb B_0$的电流离球很远，不受球的影响。
 
-    （1）设球被均匀磁化，磁化强度为$\vb M$，用[磁化与束缚电流](lesson:physics.electromagnetism.magnetization)第 5 题的结果写出球里的$\vb B$和$\vb H$。（2）由$\vb M=\chi_{\mathrm m}\vb H$定出$\vb M$，求球里的磁场。（3）为什么「均匀磁化」这个猜测是对的？（4）$\mu_{\mathrm r}<1$、$\mu_{\mathrm r}>1$和$\mu_{\mathrm r}\to\infty$时，球里的磁场各怎样？
+    （1）设球被均匀磁化，磁化强度为$\vb M$。用[磁化与束缚电流](lesson:physics.electromagnetism.magnetization)第 5 题的结果，写出球里的$\vb B$和$\vb H$。
+
+    （2）由${\vb M=\chi_{\mathrm m}\vb H}$定出$\vb M$，求球里的磁场。
+
+    （3）为什么「均匀磁化」这个猜测是对的？
+
+    （4）${\mu_{\mathrm r}<1}$、${\mu_{\mathrm r}>1}$和${\mu_{\mathrm r}\to\infty}$时，球里的磁场各怎样？
   hints:
     - |
-      均匀磁化的球自己在球里产生$\frac23\mu_0\vb M$，所以球里$\vb B=\vb B_0+\frac23\mu_0\vb M$，$\vb H=\frac{\vb B}{\mu_0}-\vb M=\frac{\vb B_0}{\mu_0}-\frac13\vb M$。
+      （1）球里的磁场有两份：原来的$\vb B_0$，加上球自己的磁化产生的一份。
+
+      （3）一个猜出来的解，要满足哪些条件才算数？
     - |
-      $\vb M=\chi_{\mathrm m}\Bigl(\frac{\vb B_0}{\mu_0}-\frac13\vb M\Bigr)$，解出$\vb M=\frac{3\chi_{\mathrm m}}{3+\chi_{\mathrm m}}\frac{\vb B_0}{\mu_0}$。
+      （1）均匀磁化的球，自己在球里产生$\frac23\mu_0\vb M$。
+
+      （2）把（1）里的$\vb H$代进${\vb M=\chi_{\mathrm m}\vb H}$，解出$\vb M$。
+
+      （3）查一查：方程、球面上的条件、球里的正比关系、很远处的场，是不是都满足。
     - |
-      球里$\vb B=\frac{3\mu_{\mathrm r}}{\mu_{\mathrm r}+2}\vb B_0$，处处相同，所以$\vb H$也处处相同，$\vb M=\chi_{\mathrm m}\vb H$确实均匀；$\mu_{\mathrm r}<1$时比$\vb B_0$弱，$\mu_{\mathrm r}>1$时比$\vb B_0$强，$\mu_{\mathrm r}\to\infty$时趋于$3\vb B_0$。
+      （1）那道题说，均匀磁化的球自己在球里产生匀强的$\frac23\mu_0\vb M$，在球外产生磁偶极子（magnetic dipole）的磁场。叠加上$\vb B_0$，球里是
+
+      $$
+      \vb B=\vb B_0+\frac23\mu_0\vb M,\qquad \vb H=\frac{\vb B}{\mu_0}-\vb M=\frac{\vb B_0}{\mu_0}-\frac13\vb M .
+      $$
+
+      （2）代进${\vb M=\chi_{\mathrm m}\vb H}$，得${\vb M\bigl(1+\frac{\chi_{\mathrm m}}3\bigr)=\chi_{\mathrm m}\frac{\vb B_0}{\mu_0}}$，所以
+
+      $$
+      \vb M=\frac{3\chi_{\mathrm m}}{3+\chi_{\mathrm m}}\cdot\frac{\vb B_0}{\mu_0} .
+      $$
+
+      代回$\vb B$的式子，再用${\chi_{\mathrm m}=\mu_{\mathrm r}-1}$：
+
+      $$
+      \vb B=\Bigl(1+\frac{2\chi_{\mathrm m}}{3+\chi_{\mathrm m}}\Bigr)\vb B_0=\frac{3\mu_{\mathrm r}}{\mu_{\mathrm r}+2}\vb B_0 .
+      $$
+
+      （3）逐条检查：
+
+      - 总的场是$\vb B_0$加上球的束缚电流产生的磁场，两份都是真实的磁场。所以处处${\divg\vb B=0}$，没有自由电流的地方${\curl\vb H=\vb 0}$，球面上的两个界面条件也满足。
+      - 球里$\vb H$处处相同，$\vb M$也处处相同，${\vb M=\chi_{\mathrm m}\vb H}$在每一点成立。
+      - 很远处，球的磁场趋于零，只剩$\vb B_0$。
+
+      条件都满足，它就是一个解。这样的解又只有一个。设有两个解，它们的差是一个没有自由电流、远处趋于零的场。
+
+      这个差的$\vb H$旋度处处为零，可以像静电场那样写成${\vb H=-\nabla u}$。再用${\divg\vb B=0}$，得${\vb B\cdot\vb H=-\divg(u\vb B)}$。所以${\int\vb B\cdot\vb H\,\dd V}$能化成很远的球面上的积分，等于零。
+
+      可是${\vb B\cdot\vb H=\mu H^2}$处处不是负的，积分为零，差就处处是零。所以猜出来的就是真正的场。
+
+      （4）系数是$\frac{3\mu_{\mathrm r}}{\mu_{\mathrm r}+2}$：
+
+      - ${\mu_{\mathrm r}<1}$时它小于 1，抗磁性的球里磁场比$\vb B_0$弱。普通物质只弱一点点。
+      - ${\mu_{\mathrm r}>1}$时它大于 1，球里磁场比$\vb B_0$强。
+      - ${\mu_{\mathrm r}\to\infty}$时它趋于 3。$\mu_{\mathrm r}$再大，球里的磁场也不超过$3\vb B_0$。这和闭合的铁环很不一样，球的磁场线要从空气里绕回去。
   reference: |
-    （1）均匀磁化的球在球里产生匀强的$\frac23\mu_0\vb M$，在球外产生磁矩为$\frac43\pi R^3\vb M$的磁偶极子（magnetic dipole）的磁场。叠加原来的$\vb B_0$，球里$\vb B=\vb B_0+\frac23\mu_0\vb M$，$\vb H=\frac{\vb B}{\mu_0}-\vb M=\frac{\vb B_0}{\mu_0}-\frac13\vb M$。
+    （1）均匀磁化的球在球里产生匀强的$\frac23\mu_0\vb M$，在球外产生磁矩为$\frac43\pi R^3\vb M$的磁偶极子的磁场。叠加原来的$\vb B_0$，球里$\vb B=\vb B_0+\frac23\mu_0\vb M$，$\vb H=\frac{\vb B}{\mu_0}-\vb M=\frac{\vb B_0}{\mu_0}-\frac13\vb M$。
 
-    （2）$\vb M=\chi_{\mathrm m}\vb H$给出$\vb M\bigl(1+\frac{\chi_{\mathrm m}}{3}\bigr)=\chi_{\mathrm m}\frac{\vb B_0}{\mu_0}$，$\vb M=\frac{3\chi_{\mathrm m}}{3+\chi_{\mathrm m}}\frac{\vb B_0}{\mu_0}$。代回，$\vb B=\vb B_0\Bigl(1+\frac{2\chi_{\mathrm m}}{3+\chi_{\mathrm m}}\Bigr)=\frac{3(1+\chi_{\mathrm m})}{3+\chi_{\mathrm m}}\vb B_0=\frac{3\mu_{\mathrm r}}{\mu_{\mathrm r}+2}\vb B_0$。
+    （2）$\vb M=\chi_{\mathrm m}\vb H$给出$\vb M\bigl(1+\frac{\chi_{\mathrm m}}{3}\bigr)=\chi_{\mathrm m}\frac{\vb B_0}{\mu_0}$，$\vb M=\frac{3\chi_{\mathrm m}}{3+\chi_{\mathrm m}}\frac{\vb B_0}{\mu_0}$。代回，$\vb B=\frac{3(1+\chi_{\mathrm m})}{3+\chi_{\mathrm m}}\vb B_0=\frac{3\mu_{\mathrm r}}{\mu_{\mathrm r}+2}\vb B_0$。
 
-    （3）这样得到的场在球里、球外都满足$\divg\vb B=0$、$\curl\vb H=\vb 0$（没有自由电流），球面上满足两个界面条件（它就是叠加出来的真实场），球里又处处满足$\vb M=\chi_{\mathrm m}\vb H$，远处趋于$\vb B_0$。所有条件都满足，它就是要找的解；这样的问题的解是唯一的，和静电学里唯一性定理（uniqueness theorem）的道理一样。
+    （3）场满足$\divg\vb B=0$、$\curl\vb H=\vb 0$、两个界面条件、球里处处$\vb M=\chi_{\mathrm m}\vb H$、远处趋于$\vb B_0$。唯一性：两解之差$\vb H=-\nabla\psi$，$\int\vb B\cdot\vb H\,\dd V=-\oint\psi\vb B\cdot\dd\vb a\to0$，而$\mu>0$。只说「和静电学的唯一性定理一样」也算对。
 
-    （4）抗磁性的球$\mu_{\mathrm r}<1$，球里的磁场比$\vb B_0$稍弱；顺磁性的稍强；$\mu_{\mathrm r}\to\infty$时趋于$3\vb B_0$，磁场线被吸进球里。电介质（dielectric）球在匀强电场里的结果$\vb E=\frac{3}{\varepsilon_{\mathrm r}+2}\vb E_0$形式相似，但那里球里的电场总是变弱，因为对应的是$\vb E$，不是$\vb D$。
+    （4）抗磁性的球$\mu_{\mathrm r}<1$，球里的磁场比$\vb B_0$稍弱；顺磁性的稍强；$\mu_{\mathrm r}\to\infty$时趋于$3\vb B_0$，磁场线被吸进球里。电介质球在匀强电场里的结果$\vb E=\frac{3}{\varepsilon_{\mathrm r}+2}\vb E_0$形式相似，但那里球里的电场总是变弱，因为对应的是$\vb E$和$\vb H$，不是$\vb E$和$\vb B$。
 
 - id: p6
   tier: hard
   statement: |
-    一大块磁介质均匀磁化，里面的$\vb B_0$、$\vb H_0$、$\vb M_0$处处相同，互相平行，没有自由电流。在里面挖两个空腔：（1）沿磁场方向的细长针形空腔；（2）垂直于磁场的薄饼形空腔。分别求两个空腔中间的磁场。（3）由此说明怎样在磁介质里「测」出$\vb B$和$\vb H$。
+    一大块磁介质均匀磁化，没有自由电流。里面的$\vb B_0$、$\vb H_0$、$\vb M_0$处处相同，互相平行。在里面挖一个小空腔，别处的磁化保持不变。
+
+    （1）空腔是沿磁场方向的细长针形，求空腔中间的磁场。
+
+    （2）空腔是垂直于磁场的薄饼形，求空腔中间的磁场。
+
+    （3）由此说明，怎样在磁介质里「测」出$\vb B$和$\vb H$。
   hints:
     - |
-      挖掉一块磁介质，等于在原来的场上叠加一块磁化强度为$-\vb M_0$、形状和空腔一样的磁介质的场；它只有空腔表面上的束缚电流。
+      挖掉一块磁介质，等于在原来的场上再叠加一块「负」的磁介质。它的磁化强度是多少，形状怎样？
     - |
-      针形：侧面上的束缚电流像一个细长的螺线管，每单位长度是$M_0$，方向和原来磁介质的表面电流相反；两端极小。饼形：大表面和$\vb M_0$垂直，$\vb M\times\uv n=\vb 0$，侧面极窄。
+      叠加的那一块，磁化强度是$-\vb M_0$，形状和空腔一样，只有表面上有束缚电流。
+
+      针形的侧面像一个细长的螺线管。薄饼的大表面垂直于$\vb M_0$，那里的$\vb M\times\uv n$是多少？
     - |
-      针形空腔里$\vb B=\vb B_0-\mu_0\vb M_0=\mu_0\vb H_0$；饼形空腔里$\vb B=\vb B_0$。也可以用界面条件：针形的长侧面平行于磁场，$\vb H$的切向连续；饼形的大表面垂直于磁场，$\vb B$的法向连续。
+      挖掉一块磁介质，等于在原来均匀的场上，叠加一块磁化强度为$-\vb M_0$、形状和空腔一样的磁介质的场。它的磁化是均匀的，只在表面上有束缚电流$(-\vb M_0)\times\uv n$。
+
+      （1）针形的侧面平行于$\vb M_0$，侧面上的电流绕着轴流，每单位长度是$M_0$，像一个细长的螺线管。它在中间产生$-\mu_0\vb M_0$。两端的截面极小，影响可以忽略。所以
+
+      $$
+      \vb B=\vb B_0-\mu_0\vb M_0=\mu_0\vb H_0 .
+      $$
+
+      （2）薄饼的两个大表面垂直于$\vb M_0$，${\vb M_0\times\uv n=\vb 0}$，没有束缚电流。侧面极窄，又离中间很远，它的电流在中间产生的磁场可以忽略。所以${\vb B=\vb B_0}$。
+
+      两个结果也可以由界面条件核对。针形的长侧面平行于磁场，$\vb H$的切向分量连续，空腔里${\vb H=\vb H_0}$。空腔里是真空，${\vb B=\mu_0\vb H_0}$。薄饼的大表面垂直于磁场，$\vb B$的法向分量连续，空腔里${\vb B=\vb B_0}$。
+
+      （3）把量磁场的小探头放进薄饼形空腔，读数就是$\vb B_0$。放进针形空腔，读数除以$\mu_0$，就是$\vb H_0$。
+
+      所以说磁介质「里面」的磁场是多少，得讲清楚是在什么形状的空腔里量的。空腔要比原子大得多，量到的$\vb B_0$、$\vb H_0$都是许多原子平均以后的场。
   reference: |
     （1）挖掉空腔里的磁介质，相当于在原来处处均匀的场上，再叠加一块磁化强度为$-\vb M_0$、形状和空腔一样的磁介质产生的场。针形空腔沿磁场方向，这块「负磁介质」的侧面上有束缚电流$(-\vb M_0)\times\uv n$，像一个细长的螺线管，在中间产生$-\mu_0\vb M_0$；两端的截面极小，它们的影响可以忽略。所以针形空腔里$\vb B=\vb B_0-\mu_0\vb M_0=\mu_0\vb H_0$。
 
@@ -138,37 +272,87 @@
   statement: |
     一个均匀磁化的永磁铁球，磁化强度为$\vb M$，周围没有自由电流。
 
-    （1）球里的$\vb B$和$\vb H$各是什么方向？（2）球里$\vb H$和$\vb B$方向相反，这和$\vb B=\mu\vb H$矛盾吗？（3）为什么常说$\vb H$的「源」可以看成磁荷？
+    （1）球里的$\vb B$和$\vb H$各是什么方向？
+
+    （2）球里$\vb H$和$\vb B$方向相反，这和${\vb B=\mu\vb H}$矛盾吗？
+
+    （3）为什么常说$\vb H$的「源」可以看成磁荷？
   hints:
     - |
-      用[磁化与束缚电流](lesson:physics.electromagnetism.magnetization)第 5 题：球里$\vb B=\frac23\mu_0\vb M$，再由$\vb H=\frac{\vb B}{\mu_0}-\vb M$求$\vb H$。
+      （1）用[磁化与束缚电流](lesson:physics.electromagnetism.magnetization)第 5 题求出的球里的$\vb B$，再由$\vb H$的定义算。
+
+      （3）把$\vb H$满足的方程，和静电场的两个方程并排写出来。
     - |
-      永磁铁不是线性磁介质：撤去外磁场后它停在磁滞回线上$B>0$、$H<0$的那一段。
+      （1）球里${\vb B=\frac23\mu_0\vb M}$。（2）${\vb B=\mu\vb H}$是对哪一类磁介质说的？永磁铁停在磁滞回线的哪一段上？
+
+      （3）没有自由电流时${\curl\vb H=\vb 0}$，而$\divg\vb H$不为零。球面上，$\vb H$的法向分量跳变多少？
     - |
-      $\curl\vb H=\vb 0$，$\divg\vb H=-\divg\vb M$，球面上$\vb H$的法向分量跳变$\vb M\cdot\uv n$：$\vb H$满足的方程和静电场一样，「电荷」（electric charge）换成了$-\divg\vb M$和$\vb M\cdot\uv n$。
+      （1）球里${\vb B=\frac23\mu_0\vb M}$，沿着$\vb M$。磁场强度是
+
+      $$
+      \vb H=\frac{\vb B}{\mu_0}-\vb M=-\frac13\vb M ,
+      $$
+
+      和$\vb M$、$\vb B$都反向。
+
+      （2）不矛盾。${\vb B=\mu\vb H}$只对线性磁介质成立，永磁铁是铁磁性物质。撤去磁化它的外磁场以后，它停在磁滞回线上${B>0}$、${H<0}$的那一段，靠剩磁维持磁化。
+
+      这里的$\vb H$逆着$\vb M$，会使磁化减弱，叫作退磁场（demagnetizing field）。矫顽力大的材料才经得起它。
+
+      （3）没有自由电流时，$\vb H$满足的方程，和静电场的方程形式一样：
+
+      $$
+      \curl\vb H=\vb 0,\quad \divg\vb H=-\divg\vb M ;\qquad \curl\vb E=\vb 0,\quad \divg\vb E=\frac{\rho}{\varepsilon_0} .
+      $$
+
+      所以$-\divg\vb M$好比电荷密度（charge density），可以叫作体「磁荷」密度。球面上，$\vb B$的法向分量连续，$\vb M$却突然变成零。于是$\vb H$的法向分量跳变$\vb M\cdot\uv n$，它好比面电荷密度。$\vb H$就像这些磁荷按库仑定律（Coulomb's law）产生的场。
+
+      均匀磁化的球里${\divg\vb M=0}$，只有面磁荷${\vb M\cdot\uv n}$。朝着$\vb M$的半个球面是正的，另一半是负的。里面的$\vb H$从正磁荷指向负磁荷，所以和$\vb M$反向，和（1）一致。
+
+      磁荷只是计算$\vb H$的工具。处处仍有${\divg\vb B=0}$，真正的磁单极子（magnetic monopole）没有找到过。
   reference: |
     （1）球里$\vb B=\frac23\mu_0\vb M$，沿$\vb M$；$\vb H=\frac{\vb B}{\mu_0}-\vb M=-\frac13\vb M$，和$\vb M$、$\vb B$反向。
 
     （2）不矛盾。$\vb B=\mu\vb H$只对线性磁介质成立，永磁铁是铁磁性物质，撤去磁化它的外磁场以后，它停在磁滞回线上$B>0$、$H<0$的一段，靠剩磁维持磁化。这里的$\vb H$反着$\vb M$，会使磁化减弱，叫作退磁场；矫顽力大的材料才经得起它，做成永磁铁。
 
-    （3）没有自由电流时$\curl\vb H=\vb 0$，而$\divg\vb H=-\divg\vb M$，表面上$\vb H$的法向分量跳变$\vb M\cdot\uv n$。这和静电场$\curl\vb E=\vb 0$、$\divg\vb E=\frac\rho{\varepsilon_0}$的形式一样，把$-\divg\vb M$看成体「磁荷」密度、$\vb M\cdot\uv n$看成面「磁荷」密度，$\vb H$就是它们按库仑定律（Coulomb's law）产生的场。均匀磁化的球只有面磁荷$M\cos\theta$，北半球正、南半球负，像两个错开一点的均匀带电球，里面的场均匀、从正磁荷指向负磁荷，也就是和$\vb M$反向。磁荷只是计算$\vb H$的工具，$\divg\vb B=0$，真正的磁单极子（magnetic monopole）并不存在。
+    （3）没有自由电流时$\curl\vb H=\vb 0$，而$\divg\vb H=-\divg\vb M$，表面上$\vb H$的法向分量跳变$\vb M\cdot\uv n$。这和静电场$\curl\vb E=\vb 0$、$\divg\vb E=\frac\rho{\varepsilon_0}$的形式一样，把$-\divg\vb M$看成体「磁荷」密度、$\vb M\cdot\uv n$看成面「磁荷」密度，$\vb H$就是它们按库仑定律（Coulomb's law）产生的场。均匀磁化的球只有面磁荷$M\cos\theta$，北半球正、南半球负，像两个错开一点的均匀带电球，里面的场均匀、从正磁荷指向负磁荷，也就是和$\vb M$反向。磁荷只是计算$\vb H$的工具，$\divg\vb B=0$，真正的磁单极子（magnetic monopole）至今没有找到。
 
 - id: p8
   tier: thinking
   statement: |
     变压器和电磁铁的铁芯用软铁、硅钢，永磁铁用钢、钕铁硼这类材料。
 
-    （1）从磁滞回线看，这两类用途各要什么样的材料？（2）交流电（alternating current）里铁芯每秒被反复磁化几十次，磁滞会带来什么后果？（3）硬盘、磁带为什么能把数据长期保存下来？
+    （1）从磁滞回线看，这两类用途各要什么样的材料？
+
+    （2）交流电（alternating current）里，铁芯每秒被反复磁化几十次。磁滞会带来什么后果？
+
+    （3）硬盘、磁带为什么能把数据长期保存下来？
   hints:
     - |
-      铁芯要的是：很小的电流就能产生很强的磁化，电流撤去后磁化随即消失。永磁铁要的是：撤去外磁场后磁化留得多，反向的磁场也不容易把它退掉。
+      （1）铁芯的磁化要跟着电流走，永磁铁的磁化要赖着不走。各要剩磁、矫顽力怎样？
+
+      （2）磁畴的边界越过障碍时，要付出什么？
     - |
-      沿磁滞回线走一圈，磁畴的边界反复越过障碍，每一圈都有一部分能量变成热；回线越宽，损失越多。
+      （2）沿磁滞回线走一圈，磁畴的边界反复越过障碍，外面做的功有一部分收不回来。回线的宽窄说明什么？
+
+      （3）写数据是把一小块材料磁化到一个方向。写完以后，靠什么保持，又怎样不被改写？
     - |
-      记录时用磁头的磁场把一小块材料磁化到一个方向，撤去后靠剩磁保持；矫顽力要足够大，才不会被周围的杂散磁场改写。
+      （1）铁芯要「软」。磁滞回线窄，矫顽力小，$\frac{B}{\mu_0H}$大。小电流就能磁化得很强，电流反向时磁化跟着反向，电流撤去后也不留多少剩磁。
+
+      永磁铁要「硬」。剩磁大，矫顽力大，回线又高又宽。撤去外磁场后，它留下很强的磁化。它自己的退磁场（第 7 题）和外界杂乱的磁场，也不容易把它退掉。
+
+      （2）每磁化一圈，磁畴的边界都要反复越过杂质、缺陷造成的障碍。这部分功变成热，铁芯发烫，浪费电能。
+
+      浪费多少，可以从回线上读出来。学了[法拉第电磁感应定律](lesson:physics.electromagnetism.faraday-law)就能证明，每磁化一圈，单位体积里变成热的功等于磁滞回线围成的面积$\oint H\,\dd B$。
+
+      所以交流电用的铁芯，要选回线窄的软磁材料。铁芯还要叠成彼此绝缘的薄片，那是为了减少另一种损耗，即感应出来的涡电流（eddy current）。
+
+      （3）写数据时，磁头的磁场把磁层里很小的一块磁化到一个方向。磁化的方向一块块排下去，就能记下一串 0 和 1。磁头走开后，靠剩磁保持这个方向，不用一直供电。
+
+      材料的矫顽力足够大，日常的杂乱磁场改写不了它，所以数据能保存很多年。要抹掉它，得用很强的磁场。
   reference: |
-    （1）铁芯要「软」：磁滞回线窄、矫顽力小，$\frac{B}{\mu_0H}$大，小电流就能磁化得很强，电流反向时磁化跟着反向，没有多余的剩磁。永磁铁要「硬」：剩磁大、矫顽力大，回线又高又宽，撤去外磁场后留下很强的磁化，退磁场和外界的杂散磁场也退不掉它。
+    （1）铁芯要「软」：磁滞回线窄、矫顽力小，$\frac{B}{\mu_0H}$大，小电流就能磁化得很强，电流反向时磁化跟着反向，没有多少剩磁。永磁铁要「硬」：剩磁大、矫顽力大，回线又高又宽，撤去外磁场后留下很强的磁化，退磁场和外界的杂散磁场也不容易退掉它。
 
-    （2）每磁化一圈，磁畴的边界都要反复越过杂质和缺陷造成的障碍，这部分功变成热，铁芯发热、浪费电能。以后学了电磁感应（electromagnetic induction）可以证明：电源要克服线圈里的感应电动势（induced electromotive force）做功，每磁化一圈，单位体积上做的功等于磁滞回线围成的面积（感应电动势见[法拉第电磁感应定律](lesson:physics.electromagnetism.faraday-law)）。所以交流电用的铁芯要选回线窄的软磁材料；铁芯还要叠成彼此绝缘的薄片，减少另一种损耗，即感应出的涡电流（eddy current）。
+    （2）每磁化一圈，磁畴的边界都要反复越过杂质和缺陷造成的障碍，这部分功变成热，铁芯发热、浪费电能。以后学了电磁感应（electromagnetic induction）可以证明：电源要克服线圈里的感应电动势（induced electromotive force）做功，每磁化一圈，单位体积上做的功等于磁滞回线围成的面积$\oint H\,\dd B$（感应电动势见[法拉第电磁感应定律](lesson:physics.electromagnetism.faraday-law)）。所以交流电用的铁芯要选回线窄的软磁材料；铁芯还要叠成彼此绝缘的薄片，减少另一种损耗，即感应出的涡电流（eddy current）。不要求说出面积。
 
-    （3）记录时磁头的磁场把磁层里很小的一块磁化到一个方向，代表 0 或 1；磁头走开后，靠剩磁保持这个方向。材料的矫顽力足够大，日常环境里的杂散磁场就改写不了它，数据可以保存很多年；用很强的交变磁场才能把它抹掉。
+    （3）记录时磁头的磁场把磁层里很小的一块磁化到一个方向；磁头走开后，靠剩磁保持这个方向。材料的矫顽力足够大，日常环境里的杂散磁场就改写不了它，数据可以保存很多年；用很强的磁场才能把它抹掉。实际的编码更复杂，常用磁化方向变不变来记 0 和 1。

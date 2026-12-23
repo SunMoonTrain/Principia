@@ -1,19 +1,31 @@
 - id: p1
   tier: easy
   statement: |
-    点电荷$+2q$在$z$轴上$z=2.0\,\mathrm{cm}$处，$-q$在$z=-2.0\,\mathrm{cm}$处。在$z$轴上离原点$1.0\,\mathrm m$处，电势的偶极项和单极项之比是多少？
+    $z$轴上有两个点电荷，各离原点$2.0\,\mathrm{cm}$。$+2q$在正的一侧，$-q$在负的一侧。在$z$轴正方向上离原点$1.0\,\mathrm m$处，电势的偶极项和单极项之比是多少？
   answer:
     type: number
     value: 3*0.020/1.0
   hints:
     - |
-      单极项由总电荷$Q$决定，偶极项由电偶极矩$\vb p=\sum_iq_i\vb r_i$决定；在$z$轴上$\cos\theta=1$。
+      单极项、偶极项各由哪个量决定？先把这两个量算出来。算电偶极矩时，留意电荷和位置都带着正负号。
     - |
-      $Q=q$，$p=2q\times0.020+(-q)\times(-0.020)=3q\times0.020$（单位$\mathrm{C\,m}$）。
+      总电荷是${Q=2q-q=q}$。电偶极矩是${p=\sum_iq_iz_i}$，两项同号，沿$+z$。
+
+      在$z$轴正方向上${\cos\theta=1}$，偶极项是$\frac{1}{4\pi\varepsilon_0}\frac{p}{r^2}$。
     - |
-      两项之比是$\frac{p/r^2}{Q/r}=\frac{p}{Qr}=\frac{3\times0.020}{1.0}=0.06$。
+      ${p=2q\times0.020\,\mathrm m+(-q)\times(-0.020\,\mathrm m)=0.060\,\mathrm m\times q}$。两项之比是
+
+      $$
+      \frac{p/r^2}{Q/r}=\frac{p}{Qr}=\frac{0.060}{1.0}=0.06 ,
+      $$
+
+      填 0.06。
   solution: |
-    总电荷$Q=2q-q=q$，电偶极矩$p=2q\times0.020\,\mathrm m+(-q)\times(-0.020\,\mathrm m)=0.060q\,\mathrm m$，沿$+z$。在$z$轴上，单极项$\frac{1}{4\pi\varepsilon_0}\frac Qr$，偶极项$\frac{1}{4\pi\varepsilon_0}\frac{p}{r^2}$，之比$\frac{p}{Qr}=\frac{0.060}{1.0}=0.06$。
+    总电荷是${Q=2q-q=q}$。电偶极矩是${p=2q\times0.020\,\mathrm m+(-q)\times(-0.020\,\mathrm m)=0.060\,\mathrm m\times q}$，沿$+z$。
+
+    在$z$轴正方向上，单极项是$\frac{1}{4\pi\varepsilon_0}\frac Qr$，偶极项是$\frac{1}{4\pi\varepsilon_0}\frac{p}{r^2}$。两者之比是${\frac{p}{Qr}=\frac{0.060}{1.0}=0.06}$。
+
+    只当它是一个点电荷，在这里要差百分之六。
 
 - id: p2
   tier: easy
@@ -36,37 +48,84 @@
     value: [1, 3]
   hints:
     - |
-      电偶极矩$\sum_iq_i\vb r_i$、电四极矩$\int(3x_ix_j-r^2\delta_{ij})\rho\,\dd V$都和原点有关；想想均匀带电球面外面的电势是什么样的。
+      电偶极矩、电四极矩都和原点有关，照定义算一算。选项 C 不必积分，想想均匀带电的球面外面，电势是什么样的。
     - |
-      点电荷不在原点时，$Q_{zz}=q(3z^2-r^2)$一般不为零；总电荷和偶极矩都为零时，远处由更高阶的项决定。
-    - |
-      A、C 对。B 错（点电荷不在原点时有电四极矩）；D 错（偶极矩也为零时衰减得更快）；E 错（直线四极子就是反例）。
-  solution: |
-    A 对：$q\vb d+q(-\vb d)=\vb 0$。B 错：点电荷$q$在$z$轴上$z=d$处，$Q_{zz}=q(3d^2-d^2)=2qd^2\ne0$，只有原点取在它所在的地方才为零。C 对：均匀带电球面外的电势正好是$\frac{1}{4\pi\varepsilon_0}\frac Qr$，更高阶的项都为零。
+      选项 B：把点电荷放在$z$轴上离原点$d$处，算$Q_{zz}$。
 
-    D 错：电偶极矩也为零时，远处由四极项决定，随$\frac{1}{r^3}$衰减，甚至更快。E 错：例 1 的直线四极子，电偶极矩为零，电四极矩不为零。
+      选项 D、E：讲解的例题里，有没有总电荷、电偶极矩都为零的分布？
+    - |
+      A 对：${q\vb d+q(-\vb d)=\vb 0}$。B 错：点电荷在${z=d}$处，${Q_{zz}=q(3d^2-d^2)=2qd^2}$，不是零。
+
+      C 对：球面外的电势正好是$\frac{1}{4\pi\varepsilon_0}\frac Qr$，没有别的项。D 错：电偶极矩也为零时，衰减得更快。
+
+      E 错：例 1 的直线四极子就是反例。所以选 A、C。
+  solution: |
+    选 A、C。
+
+    A 对：${q\vb d+q(-\vb d)=\vb 0}$。
+
+    B 错：把点电荷放在$z$轴上离原点$d$处，${Q_{zz}=q(3d^2-d^2)=2qd^2}$，不是零。只有原点取在它所在的地方，电四极矩才为零。
+
+    C 对：均匀带电球面外的电势正好是$\frac{1}{4\pi\varepsilon_0}\frac Qr$，更高阶的项都为零。
+
+    D 错：电偶极矩也为零、电四极矩不为零时，电势随$\frac{1}{r^3}$衰减。更高阶的分布，衰减得还要快。
+
+    E 错：例 1 的直线四极子，电偶极矩为零，电四极矩不为零。
 
 - id: p3
   tier: medium
   statement: |
-    长为$L$的细棒沿$z$轴放置，中点在原点，均匀带电$Q$。在$z$轴上离原点$2L$处，电势的四极项和单极项之比是多少？
+    长为$L$的细棒沿$z$轴放置，中点在原点，均匀带电$Q$。在$z$轴上离原点$2L$处，电势的四极项和单极项之比是多少？写成小数时，保留三位有效数字。
   answer:
     type: number
     value: 1/48
+  tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      细棒绕$z$轴对称，只要算$Q_{zz}=\int(3z'^2-r'^2)\,\dd q$；棒上$r'=|z'|$。
+      细棒绕$z$轴对称，四极项只要一个数$Q_{zz}$。把棒切成小段，每一段的$r'$和$z'$是什么关系？
     - |
-      $Q_{zz}=\int_{-L/2}^{L/2}2z'^2\frac QL\dd z'=\frac{QL^2}{6}$；轴上四极项是$\frac{1}{4\pi\varepsilon_0}\frac{Q_{zz}}{2r^3}$。
+      棒上${r'=|z'|}$，长$\dd z'$的一小段带电$\frac QL\,\dd z'$。所以
+
+      $$
+      Q_{zz}=\int_{-L/2}^{L/2}(3z'^2-z'^2)\,\frac QL\,\dd z' .
+      $$
+
+      轴上的四极项是$\frac{1}{4\pi\varepsilon_0}\frac{Q_{zz}}{2r^3}$。
     - |
-      之比是$\frac{Q_{zz}}{2Qr^2}=\frac{L^2}{12r^2}$，在$r=2L$处是$\frac{1}{48}\approx0.0208$。
+      先算电四极矩：
+
+      $$
+      Q_{zz}=\int_{-L/2}^{L/2}2z'^2\,\frac QL\,\dd z'=\frac{QL^2}{6} .
+      $$
+
+      两项之比是
+
+      $$
+      \frac{Q_{zz}/(2r^3)}{Q/r}=\frac{Q_{zz}}{2Qr^2}=\frac{L^2}{12r^2} .
+      $$
+
+      在${r=2L}$处，它是${\frac{1}{48}\approx0.0208}$，填 1/48 或 0.0208。
   solution: |
-    棒上$r'=|z'|$，$Q_{zz}=\int_{-L/2}^{L/2}(3z'^2-z'^2)\frac QL\dd z'=\frac{2Q}{L}\cdot\frac{2}{3}\Bigl(\frac L2\Bigr)^3=\frac{QL^2}{6}$。轴上$P_2=1$，四极项是$\frac{1}{4\pi\varepsilon_0}\frac{Q_{zz}}{2r^3}$，单极项是$\frac{1}{4\pi\varepsilon_0}\frac Qr$，之比$\frac{Q_{zz}}{2Qr^2}=\frac{L^2}{12r^2}=\frac{1}{48}\approx0.0208$。电偶极矩为零（棒关于原点对称），所以这就是第一个修正。
+    棒上${r'=|z'|}$，所以
+
+    $$
+    Q_{zz}=\int_{-L/2}^{L/2}(3z'^2-z'^2)\,\frac QL\,\dd z'=\frac{2Q}{L}\cdot\frac{2}{3}\Bigl(\frac L2\Bigr)^3=\frac{QL^2}{6} .
+    $$
+
+    轴上${P_2=1}$，四极项是$\frac{1}{4\pi\varepsilon_0}\frac{Q_{zz}}{2r^3}$，单极项是$\frac{1}{4\pi\varepsilon_0}\frac Qr$。两者之比是
+
+    $$
+    \frac{Q_{zz}}{2Qr^2}=\frac{L^2}{12r^2}=\frac{1}{48}\approx0.0208 .
+    $$
+
+    棒关于原点对称，电偶极矩为零，所以这就是第一个修正。只离开两倍棒长，把棒当作点电荷，误差已经只有百分之二。
 
 - id: p4
   tier: medium
   statement: |
-    边长为$\sqrt2a$的正方形的四个顶点上，$+q$在$(\pm a,0,0)$，$-q$在$(0,\pm a,0)$，$q=1.0\,\mathrm{nC}$，$a=1.0\,\mathrm{cm}$。求$x$轴上离原点$1.0\,\mathrm m$处的电势，只保留多极展开里第一个不为零的项，保留三位有效数字。取$\frac{1}{4\pi\varepsilon_0}=8.988\times10^9\,\mathrm{N\,m^2/C^2}$。
+    四个点电荷放在一个正方形的四个顶点上。两个$+q$在$(\pm a,0,0)$，${q=1.0\,\mathrm{nC}}$。两个$-q$在$(0,\pm a,0)$，${a=1.0\,\mathrm{cm}}$。正方形的边长是$\sqrt2a$。
+
+    求$x$轴上离原点$1.0\,\mathrm m$处的电势。只保留多极展开里第一个不为零的项，答案保留三位有效数字。取${\frac{1}{4\pi\varepsilon_0}=8.988\times10^9\,\mathrm{N\,m^2/C^2}}$。
   answer:
     type: number
     value: 3*8.988e9*1.0e-9*0.010^2/1.0^3
@@ -75,47 +134,160 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      总电荷和电偶极矩都为零，第一个不为零的是四极项；$x$轴上$\uv r=\uv x$，四极项只用到$Q_{xx}$。
+      依次看总电荷、电偶极矩、电四极矩，找到第一个不为零的。这个分布并不绕$x$轴对称，场点在$x$轴上时，$Q_{ij}$里用得到哪几个？
     - |
-      $Q_{xx}=\sum_iq_i(3x_i^2-r_i^2)$：两个$+q$各贡献$q(3a^2-a^2)$，两个$-q$各贡献$-q(0-a^2)$。
+      总电荷和电偶极矩都为零，要算四极项。$x$轴上${\uv r=\uv x}$，只用到${Q_{xx}=\sum_kq_k(3x_k^2-r_k^2)}$。
+
+      两个$-q$不在$x$轴上，也有贡献。它们的$x_k$是零，$r_k$却不是零。
     - |
-      $Q_{xx}=6qa^2$，$\varphi\approx\frac{1}{4\pi\varepsilon_0}\frac{Q_{xx}}{2r^3}=\frac{1}{4\pi\varepsilon_0}\frac{3qa^2}{r^3}\approx2.70\times10^{-3}\,\mathrm V$。
+      两个$+q$各贡献${q(3a^2-a^2)=2qa^2}$。两个$-q$各贡献${-q(0-a^2)=qa^2}$。加起来${Q_{xx}=6qa^2}$，所以
+
+      $$
+      \varphi\approx\frac{1}{4\pi\varepsilon_0}\frac{Q_{xx}}{2r^3}=\frac{1}{4\pi\varepsilon_0}\frac{3qa^2}{r^3}\approx2.70\times10^{-3}\,\mathrm V ,
+      $$
+
+      填 2.70e-3。
   solution: |
-    总电荷为零；电偶极矩$q(a,0,0)+q(-a,0,0)-q(0,a,0)-q(0,-a,0)=\vb 0$。四极项在$x$轴上是$\frac{1}{4\pi\varepsilon_0}\frac{Q_{xx}}{2r^3}$，$Q_{xx}=2q(3a^2-a^2)-2q(0-a^2)=6qa^2$。所以$\varphi\approx\frac{1}{4\pi\varepsilon_0}\frac{3qa^2}{r^3}=\frac{3\times8.988\times10^9\times1.0\times10^{-9}\times(0.010)^2}{1.0^3}\,\mathrm V\approx2.70\times10^{-3}\,\mathrm V$。
+    总电荷为零。电偶极矩是${q(a,0,0)+q(-a,0,0)-q(0,a,0)-q(0,-a,0)=\vb 0}$。
+
+    四极项在$x$轴上是$\frac{1}{4\pi\varepsilon_0}\frac{Q_{xx}}{2r^3}$，其中
+
+    $$
+    Q_{xx}=2q(3a^2-a^2)-2q(0-a^2)=6qa^2 .
+    $$
+
+    所以
+
+    $$
+    \varphi\approx\frac{1}{4\pi\varepsilon_0}\frac{3qa^2}{r^3}=\frac{3\times8.988\times10^9\times1.0\times10^{-9}\times(0.010)^2}{1.0^3}\,\mathrm V\approx2.70\times10^{-3}\,\mathrm V .
+    $$
+
+    同样远处，单独一个$1.0\,\mathrm{nC}$的点电荷，电势约是$9\,\mathrm V$。四个电荷互相抵消以后，只剩它的三千分之一左右。
 
 - id: p5
   tier: hard
   statement: |
-    把原点从$O$挪到$\vb a$处，新的坐标是$\vb r-\vb a$。
+    把原点从$O$挪到$\vb a$处。原来在$\vb r$的点，位置矢量变成$\vb r-\vb a$。原来的总电荷是$Q$，电偶极矩是$\vb p$，电四极矩是$Q_{ij}$。
 
-    （1）证明新的电四极矩是$Q'_{ij}=Q_{ij}-3(p_ia_j+a_ip_j)+2(\vb p\cdot\vb a)\delta_{ij}+Q\bigl(3a_ia_j-a^2\delta_{ij}\bigr)$，$Q$、$\vb p$是原来的总电荷和电偶极矩。（2）由此说明：什么条件下电四极矩和原点的选取无关？（3）一般地，为什么说「第一个不为零的那一阶矩和原点无关」？
+    （1）证明新的电四极矩是
+
+    $$
+    Q'_{ij}=Q_{ij}-3(p_ia_j+a_ip_j)+2(\vb p\cdot\vb a)\delta_{ij}+Q\bigl(3a_ia_j-a^2\delta_{ij}\bigr) .
+    $$
+
+    （2）由此说明：什么条件下，电四极矩和原点的选取无关？
+
+    （3）一般地，为什么说「第一个不为零的那一阶，和原点无关」？
   hints:
     - |
-      把$Q'_{ij}=\int\bigl[3(x_i-a_i)(x_j-a_j)-|\vb r-\vb a|^2\delta_{ij}\bigr]\rho\,\dd V$展开，逐项积分。
+      （1）照定义写出新的$Q'_{ij}$，把括号乘开。
+
+      （3）不必去算每一阶怎样变。电势本身和原点有关吗？
     - |
-      $|\vb r-\vb a|^2=r^2-2\vb r\cdot\vb a+a^2$；含一个$x_i$的项积出来是$p_i$，不含$x$的项积出来是$Q$。
+      （1）${|\vb r-\vb a|^2=r^2-2\vb r\cdot\vb a+a^2}$。乘开以后，按含有几个$x$的分量来分类，积出来各是什么？
+
+      （3）沿一个固定的方向走得很远，看$r^{l+1}\varphi$趋于什么。原点挪动一小段，这个极限变不变？
     - |
-      $Q=0$、$\vb p=\vb 0$时$Q'_{ij}=Q_{ij}$。挪原点时，第$l$阶矩只会混进比它低的各阶矩，低阶的都为零，它就不变。
+      （1）照定义，${Q'_{ij}=\int\bigl[3(x_i-a_i)(x_j-a_j)-|\vb r-\vb a|^2\delta_{ij}\bigr]\rho\,\dd V}$。把方括号乘开，按含$\vb r$的次数分成三类：
+
+      - 二次的：$3x_ix_j-r^2\delta_{ij}$，积分是$Q_{ij}$。
+      - 一次的：$-3x_ia_j-3a_ix_j+2(\vb r\cdot\vb a)\delta_{ij}$。因为${\int x_i\rho\,\dd V=p_i}$，积分是$-3(p_ia_j+a_ip_j)+2(\vb p\cdot\vb a)\delta_{ij}$。
+      - 不含$\vb r$的：$3a_ia_j-a^2\delta_{ij}$，积分是它乘$Q$。
+
+      三类加起来，就是要证的式子。
+
+      （2）${Q=0}$并且${\vb p=\vb 0}$时，多出来的项全是零，${Q'_{ij}=Q_{ij}}$，和原点无关。
+
+      缺一条都不行：
+
+      - 只有${Q=0}$，$\vb p$不是零。取$z$轴沿$\vb p$，把原点沿这条轴挪一段$a$。代进（1），$Q_{zz}$变了${-6pa+2pa=-4pa}$，不是零。
+      - $Q$不是零。先把原点挪到$\frac{\vb p}Q$处，电偶极矩就变成零。再沿$z$轴挪一段$a$。代进（1），$Q_{zz}$多出$2Qa^2$，也不是零。
+
+      （3）远处的电势是空间里一个确定的函数，和原点放在哪里无关。设以$O$为原点时，低于$l$阶的各项都是零，第$l$阶的一项不为零。把$\frac{1}{4\pi\varepsilon_0}$以外的部分写成$\frac{M(\uv r)}{r^{l+1}}$，$M$只和方向有关。
+
+      沿方向$\uv n$走远，更高阶的项衰减得更快，所以
+
+      $$
+      4\pi\varepsilon_0\,r^{l+1}\varphi\to M(\uv n) .
+      $$
+
+      现在从新原点出发，沿同一个方向$\uv n$走远，走了$s$。这一点到$O$的距离是$r$。$r$和$s$相差不超过原点挪动的距离，所以$\frac rs$趋于 1。从$O$看它的方向，也趋于$\uv n$。
+
+      于是$4\pi\varepsilon_0\,s^{l+1}\varphi$也趋于$M(\uv n)$，和原来的极限相同。
+
+      在新原点的展开里，低于$l$阶的项要是有一个不为零，沿某些方向，$s^{l+1}\varphi$就会趋于无穷大。它没有，所以这些项仍都是零。剩下的极限就是新的第$l$阶系数，等于原来的$M(\uv n)$。
+
+      所以第一个不为零的那一阶，是电荷分布本身的性质。${l=1}$时，就是[电偶极子](lesson:physics.electromagnetism.electric-dipole)第 5 题说的：总电荷为零，电偶极矩和原点无关。${l=2}$时，就是（2）。
   reference: |
     （1）$3(x_i-a_i)(x_j-a_j)-|\vb r-\vb a|^2\delta_{ij}=3x_ix_j-3x_ia_j-3a_ix_j+3a_ia_j-\bigl(r^2-2\vb r\cdot\vb a+a^2\bigr)\delta_{ij}$。乘以$\rho$积分：$\int(3x_ix_j-r^2\delta_{ij})\rho\,\dd V=Q_{ij}$；$\int x_i\rho\,\dd V=p_i$，所以中间两项给出$-3(p_ia_j+a_ip_j)$，$\int2\vb r\cdot\vb a\,\rho\,\dd V\,\delta_{ij}=2(\vb p\cdot\vb a)\delta_{ij}$；不含$x$的项给出$Q\bigl(3a_ia_j-a^2\delta_{ij}\bigr)$。合起来就是要证的式子。
 
     （2）总电荷和电偶极矩都为零时，$Q'_{ij}=Q_{ij}$，和原点的选取无关。否则挪原点一般会改变电四极矩：即使$Q=0$，只要$\vb p\ne\vb 0$，就多出$-3(p_ia_j+a_ip_j)+2(\vb p\cdot\vb a)\delta_{ij}$；$Q\ne0$时还多出$Q\bigl(3a_ia_j-a^2\delta_{ij}\bigr)$。
 
-    （3）$\frac{1}{|\vb r-\vb r'|}$按$r'$的幂展开，第$l$阶矩是$r'$的$l$次多项式的积分；把$\vb r'$换成$\vb r'-\vb a$，$l$次多项式展开成$\vb r'$的$l$次、$l-1$次……各项，所以新的第$l$阶矩等于原来的第$l$阶矩加上低阶矩的组合。低于它的各阶都为零时，它就不变。例如$Q=0$时$\vb p'=\vb p$（[电偶极子](lesson:physics.electromagnetism.electric-dipole)第 5 题），$Q=0$、$\vb p=\vb 0$时$Q'_{ij}=Q_{ij}$。
+    （3）两种说法都算对。一是比较远处：$\lim r^{l+1}\varphi$沿每个方向都和原点无关，写在第 3 级提示里。二是代数的：$r'^lP_l(\uv r\cdot\uv r')$是$\vb r'$的$l$次齐次调和多项式，把$\vb r'$换成$\vb r'-\vb a$以后仍调和，它的$k$次部分（$k<l$）各自也调和，所以积分只含第$k$阶的多极矩；低阶的都为零，第$l$阶就不变。只说「混进来的是低次项，低阶矩都为零」而没说到调和，漏了一步：一般的低次积分（如$\int r'^2\rho\,\dd V'$）不是多极矩，低阶矩都为零时它可以不为零。批改时指出即可，不算错。
+
+    例如$Q=0$时$\vb p'=\vb p$（[电偶极子](lesson:physics.electromagnetism.electric-dipole)第 5 题），$Q=0$、$\vb p=\vb 0$时$Q'_{ij}=Q_{ij}$。
 
 - id: p6
   tier: hard
   statement: |
-    原点附近的一团电荷放在一个外电场（electric field）里，外电场的电势$\varphi_{\text{外}}$在电荷所在的地方没有源（满足$\nabla^2\varphi_{\text{外}}=0$），而且变化得很慢。
+    原点附近的一团电荷，放在一个外电场（electric field）里。外电场的电势是$\varphi_{\text{外}}$。产生外电场的电荷都在别处，所以在这团电荷所在的地方，${\nabla^2\varphi_{\text{外}}=0}$。外电场在这团电荷的范围里变化得很慢。
 
-    （1）把$\varphi_{\text{外}}$在原点泰勒展开到二阶，证明这团电荷在外电场里的电势能（electric potential energy）$U=\int\rho\varphi_{\text{外}}\,\dd V\approx Q\varphi_{\text{外}}(0)-\vb p\cdot\vb E_{\text{外}}(0)-\frac16\sum_{i,j}Q_{ij}\pdv{E_j}{x_i}(0)$。（2）匀强电场里，四极项起不起作用？（3）为什么二阶项可以用电四极矩，而不必用$\int x_ix_j\rho\,\dd V$？
+    （1）把$\varphi_{\text{外}}$在原点泰勒展开到二阶，证明这团电荷在外电场里的电势能（electric potential energy）${U=\int\rho\varphi_{\text{外}}\,\dd V}$近似是
+
+    $$
+    U\approx Q\varphi_{\text{外}}(0)-\vb p\cdot\vb E_{\text{外}}(0)-\frac16\sum_{i,j}Q_{ij}\pdv{E_j}{x_i}(0) ,
+    $$
+
+    $E_j$是$\vb E_{\text{外}}$的分量。
+
+    （2）匀强电场里，四极项起不起作用？
+
+    （3）为什么二阶项可以用电四极矩来写，而不必用$\int x_ix_j\rho\,\dd V$？
   hints:
     - |
-      $\varphi_{\text{外}}(\vb r)\approx\varphi_{\text{外}}(0)+\sum_ix_i\pdv{\varphi_{\text{外}}}{x_i}+\frac12\sum_{i,j}x_ix_j\pdv{^2\varphi_{\text{外}}}{x_i\partial x_j}$，导数都在原点取值，$\pdv{\varphi_{\text{外}}}{x_i}=-E_i$。
+      （1）展开后逐项乘$\rho$积分。电势的一阶导数、二阶导数，用电场怎样表示？
+
+      （3）$\int x_ix_j\rho\,\dd V$和$Q_{ij}$差在哪里？题目给的哪个条件还没有用上？
     - |
-      $\int x_ix_j\rho\,\dd V=\frac13\Bigl(Q_{ij}+\delta_{ij}\int r^2\rho\,\dd V\Bigr)$；含$\delta_{ij}$的那部分乘出来是$\nabla^2\varphi_{\text{外}}=0$。
+      展开式是（导数都在原点取值）
+
+      $$
+      \varphi_{\text{外}}(\vb r)\approx\varphi_{\text{外}}(0)+\sum_ix_i\pdv{\varphi_{\text{外}}}{x_i}+\frac12\sum_{i,j}x_ix_j\pdv{^2\varphi_{\text{外}}}{x_i\partial x_j} .
+      $$
+
+      把$\int x_ix_j\rho\,\dd V$写成$\frac13Q_{ij}$加一个和$\delta_{ij}$成正比的部分。
     - |
-      二阶项是$\frac16\sum Q_{ij}\pdv{^2\varphi_{\text{外}}}{x_i\partial x_j}=-\frac16\sum Q_{ij}\pdv{E_j}{x_i}$。匀强电场的导数为零，四极项不起作用，只有电场不均匀时才「看得见」电四极矩。
+      （1）在原点把$\varphi_{\text{外}}$展开到二阶（第 2 级提示里的式子），乘$\rho$积分。
+
+      - 第一项给出$Q\varphi_{\text{外}}(0)$。
+      - 第二项里${\int x_i\rho\,\dd V=p_i}$，${\pdv{\varphi_{\text{外}}}{x_i}=-E_i}$，给出$-\vb p\cdot\vb E_{\text{外}}(0)$。
+      - 第三项要用到$\int x_ix_j\rho\,\dd V$。
+
+      由$Q_{ij}$的定义，
+
+      $$
+      \int x_ix_j\rho\,\dd V=\frac13\Bigl(Q_{ij}+\delta_{ij}\int r^2\rho\,\dd V\Bigr) .
+      $$
+
+      代进第三项。含$\delta_{ij}$的部分只留下${i=j}$，得到
+
+      $$
+      \frac16\Bigl(\int r^2\rho\,\dd V\Bigr)\sum_i\pdv{^2\varphi_{\text{外}}}{x_i^2}=\frac16\Bigl(\int r^2\rho\,\dd V\Bigr)\nabla^2\varphi_{\text{外}}=0 .
+      $$
+
+      剩下含$Q_{ij}$的部分。用${\pdv{^2\varphi_{\text{外}}}{x_i\partial x_j}=-\pdv{E_j}{x_i}}$，它是
+
+      $$
+      \frac16\sum_{i,j}Q_{ij}\pdv{^2\varphi_{\text{外}}}{x_i\partial x_j}=-\frac16\sum_{i,j}Q_{ij}\pdv{E_j}{x_i} .
+      $$
+
+      三项加起来，就是要证的式子。
+
+      （2）不起作用。匀强电场处处一样，各个导数都是零，四极项就是零。能量里只剩$Q\varphi_{\text{外}}(0)$和$-\vb p\cdot\vb E_{\text{外}}$。电场不均匀时，才「看得见」电四极矩。
+
+      （3）$\int x_ix_j\rho\,\dd V$比$\frac13Q_{ij}$多出一个和$\delta_{ij}$成正比的部分。（1）里已经看到，这一部分乘的是$\nabla^2\varphi_{\text{外}}$，而外电场在这里没有源，它是零。所以多出来的部分对能量没有贡献，知道$Q_{ij}$就够了。
+
+      这也说明了电四极矩的定义为什么要减去$r^2\delta_{ij}$。减掉的那一部分，在远处的电势里没有贡献，在外电场里也没有贡献，本来就看不见。
   reference: |
     （1）在原点泰勒展开，$\varphi_{\text{外}}(\vb r)\approx\varphi_{\text{外}}(0)+\sum_ix_i\pdv{\varphi_{\text{外}}}{x_i}+\frac12\sum_{i,j}x_ix_j\pdv{^2\varphi_{\text{外}}}{x_i\partial x_j}$，导数都在原点取值。乘以$\rho$积分：第一项给出$Q\varphi_{\text{外}}(0)$；第二项里$\int x_i\rho\,\dd V=p_i$，$\pdv{\varphi_{\text{外}}}{x_i}=-E_i$，给出$-\vb p\cdot\vb E_{\text{外}}(0)$。第三项里$\int x_ix_j\rho\,\dd V=\frac13\Bigl(Q_{ij}+\delta_{ij}\int r^2\rho\,\dd V\Bigr)$，含$\delta_{ij}$的部分乘出来是$\frac16\int r^2\rho\,\dd V\cdot\nabla^2\varphi_{\text{外}}=0$，剩下$\frac16\sum Q_{ij}\pdv{^2\varphi_{\text{外}}}{x_i\partial x_j}=-\frac16\sum Q_{ij}\pdv{E_j}{x_i}$。
 
@@ -130,14 +302,35 @@
 
     （1）以地球的质心为原点，引力势展开里的「偶极项」是多少？
 
-    （2）地球自转，赤道略向外鼓。引力势里最先偏离$-\frac{GM}{r}$的是哪一项？它在赤道上方和两极上方的符号有什么不同？（3）这和电荷的多极展开有什么不同？
+    （2）地球自转，赤道略向外鼓。引力势里最先偏离$-\frac{GM}{r}$的是哪一项？它在赤道上方和两极上方的符号有什么不同？
+
+    （3）这和电荷的多极展开有什么不同？
   hints:
     - |
-      质量的「偶极矩」是$\int\vb r'\rho_m\,\dd V'$，以质心为原点，按质心的定义它是零。
+      把电荷密度（charge density）换成质量密度$\rho_m$，$\frac1{4\pi\varepsilon_0}$换成$-G$。
+
+      （1）质量的「偶极矩」是哪个积分？它和质心的定义是什么关系？（2）鼓出来的那一圈，像讲解里的哪个例子？
     - |
-      扁的地球绕自转轴对称，质量更多地分布在赤道附近，像例 2 的圆环，$Q_{zz}<0$。
+      （1）「偶极矩」是$\int\vb r'\rho_m\,\dd V'$。（2）取$z$轴沿自转轴，先定$Q_{zz}$的符号。再看$P_2(\cos\theta)$在两极和赤道各是多少，别忘了前面有个负号。
+
+      （3）质量能不能是负的？
     - |
-      质量没有负的，单极项永远不为零；电荷可以正负抵消，所以电荷分布可以从任何一阶开始。
+      （1）是零。质量的「偶极矩」是$\int\vb r'\rho_m\,\dd V'$，也就是总质量乘质心的位置。质心就是原点，所以它是零。
+
+      （2）最先出现的是四极项。取$z$轴沿自转轴，地球绕它对称。质量在赤道附近多出一圈，像例 2 的圆环，所以${Q_{zz}=\int(3z'^2-r'^2)\rho_m\,\dd V'}$是负的。引力势近似是
+
+      $$
+      -\frac{GM}{r}-\frac{G}{2r^3}Q_{zz}P_2(\cos\theta) .
+      $$
+
+      - 两极上方，${P_2=1}$，第二项是正的。引力势比$-\frac{GM}r$高，同样远处的引力弱一些。
+      - 赤道上方，${P_2=-\frac12}$，第二项是负的。引力势更低，同样远处的引力强一些。
+
+      道理很直接：赤道上方离鼓出来的那一圈近，拉力就大。这里比的是离地心同样远的两点。站在地面上就不同了。两极离地心更近，又不像赤道那样因自转而减轻，所以那里的重力反而比赤道大。
+
+      （3）质量没有负的，不会互相抵消。所以单极项$-\frac{GM}{r}$永远在，在远处总是最主要的一项。偶极项只要把原点取在质心，就消掉了。
+
+      电荷有正有负。总电荷可以是零，电偶极矩也可以是零，远处的电势可以从任何一阶开始。总电荷不为零时，也能挪原点消掉偶极项。总电荷为零时，电偶极矩和原点无关，就消不掉了。
   reference: |
     （1）质量的「偶极矩」是$\int\vb r'\rho_m\,\dd V'$，按质心的定义，以质心为原点时它是零。所以引力势里没有偶极项，取质心为原点总能做到这一点。
 
@@ -150,16 +343,41 @@
   statement: |
     多极展开要求场点比所有电荷都离原点远。
 
-    （1）几何图像的动画里，场点比电荷离原点近时，为什么项数越多偏得越远？（2）一个分子大小约为$a$，在离它$r$处，$r$是$a$的$10$倍时，大致保留到哪一阶就够了？$r$只比$a$大一点呢？（3）为什么实际问题里常常只算前一两项？
+    （1）几何图像的动画里，场点比电荷离原点近时，为什么项数多了以后，越加偏得越远？
+
+    （2）一个分子里的电荷，离原点最远的约是$a$。在离原点$r$处算电势，要准到百分之一左右。$r$是$a$的 10 倍时，大致保留到哪一阶就够了？$r$只比$a$大一点呢？
+
+    （3）为什么实际问题里常常只算前一两项？
   hints:
     - |
-      第$l$项按$\bigl(\frac{r'}{r}\bigr)^l$变化；$r'>r$时，这个比值大于$1$，越往后越大。
+      每往后一项，大小大约乘上什么？拿这个比值和 1 比较。
     - |
-      $r=10a$时，每多一阶大约小一个数量级；$r$只比$a$大一点时，各项相差不大，要很多项。
+      第$l$项和$\bigl(\frac{r'}{r}\bigr)^l$成正比，$r'$是电荷离原点的距离。
+
+      （2）可以拿动画里的点电荷来试，那里能算出准确的误差。取前$N+1$项，余下的是一个几何级数（geometric series）。
     - |
-      远处第一个不为零的项起主要作用，更高阶的修正按$\frac ar$的幂次变小。
+      （1）第$l$项和$\frac1r\bigl(\frac{r'}{r}\bigr)^l$成正比。场点比电荷离原点近时，${\frac{r'}r>1}$，越往后的项越大，级数发散。
+
+      动画里各项都是正的，每多加一项，就多加进一个更大的数。加出来的和没有上限，迟早超过精确值，此后越加偏得越远。场点离电荷很近时，精确值很大，头几项加上去反而先靠近它一些，再超过去。
+
+      这时该换一种展开。把两个距离对调，按$\frac{r}{r'}$的幂来展开，比值又小于 1，就收敛了。
+
+      （2）每往后一阶，大约乘上$\frac ar$。拿动画里的点电荷算准确的误差。它在${z=a}$处，场点在轴上$r$处，展开到${l=N}$为止，
+
+      $$
+      \sum_{l=0}^N\frac{a^l}{r^{l+1}}=\frac{1}{r-a}\Bigl[1-\Bigl(\frac ar\Bigr)^{N+1}\Bigr] ,
+      $$
+
+      所以相对误差正好是$\bigl(\frac ar\bigr)^{N+1}$。
+
+      - ${r=10a}$时，${N=1}$，误差就是百分之一。单极项、偶极项两项就够了。分子要是不带电，从第一个不为零的那一阶数起，再往后多留一两阶。
+      - ${r=1.1a}$时，要到${N=48}$，误差才降到百分之一以下。各项大小差不多，要加几十项，还不如直接积分。
+
+      （3）实际问题里，$r$往往比$a$大得多。分子、原子核、天体都是这样，我们关心的距离比它们自己的尺度大得多。每往后一阶，就小一大截，第一个不为零的那一阶几乎就是全部，再添一项已经是修正。
+
+      这也是多极展开有用的地方。一团电荷再复杂，从远处看，几个数就把它说清了。分子贴着分子时，$r$和$a$差不多，这样做就不准了。
   reference: |
-    （1）第$l$项里有$\bigl(\frac{r'}{r}\bigr)^l$，场点比电荷近时这个比值大于$1$，项越往后越大，级数发散，加的项越多越离谱。这时要换一种展开，按$\frac{r}{r'}$的幂展开（电荷在场点外面）。
+    （1）第$l$项里有$\bigl(\frac{r'}{r}\bigr)^l$，场点比电荷近时这个比值大于$1$，项越往后越大，级数发散，和迟早超过精确值，此后加的项越多越离谱（$r$接近$r'$时，头几项会先靠近精确值）。这时要换一种展开，按$\frac{r}{r'}$的幂展开（电荷在场点外面）。
 
     （2）$r=10a$时，后一阶比前一阶大约小$\frac ar=\frac{1}{10}$，要百分之一的精度，保留到第一个不为零的项再往后一两阶就够了。$r$只比$a$大一点时，各项相差不多，要很多项，多极展开就不划算了，不如直接积分。
 
