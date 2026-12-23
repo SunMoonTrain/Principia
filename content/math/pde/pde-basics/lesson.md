@@ -4,7 +4,7 @@ title: |
   偏微分方程与分类
 goal: |
   会判断偏微分方程的阶和线性性，并把二阶线性偏微分方程分成椭圆型、抛物型和双曲型。
-prerequisites: [math.vector-calculus.partial-derivatives, math.ode.what-is-ode, math.calculus.higher-derivatives]
+prerequisites: [math.vector-calculus.partial-derivatives, math.ode.what-is-ode]
 minutes: 29
 summary: |
   $Au_{xx}+2Bu_{xy}+Cu_{yy}+\cdots=f$在$B^2-AC<0$、$=0$、$>0$的点分别是椭圆、抛物、双曲型。

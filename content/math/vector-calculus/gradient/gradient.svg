@@ -40,7 +40,7 @@
   <line x1="440" y1="140" x2="466" y2="140" style="stroke: var(--accent, #2563eb)" stroke-width="2" />
   <text x="474" y="144" style="fill: var(--accent, #2563eb)" fill="currentColor">梯度 ∇<tspan font-style="italic">f</tspan> = (2<tspan font-style="italic">x</tspan>, 4<tspan font-style="italic">y</tspan>)</text>
   <line x1="440" y1="172" x2="466" y2="172" style="stroke: var(--good, #0f8a5f)" stroke-width="2.4" />
-  <text x="474" y="176" style="fill: var(--good, #0f8a5f)" fill="currentColor">最陡上升路线 <tspan font-style="italic">y</tspan> = <tspan font-style="italic">x</tspan>²</text>
+  <text x="474" y="176" style="fill: var(--good, #0f8a5f)" fill="currentColor">沿梯度走的一条路线</text>
   <text x="320" y="330" text-anchor="middle" fill="currentColor">梯度和等值线垂直，指向 <tspan font-style="italic">f</tspan> 增大的一侧；椭圆窄的方向上等值线密，梯度也长</text>
   <text x="320" y="358" text-anchor="middle" fill="currentColor">沿梯度走的路线处处穿过等值线、和它们垂直</text>
 </svg>

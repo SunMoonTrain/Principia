@@ -9,11 +9,11 @@
     - |
       对$x$求偏导数时，把$y$当常数。
     - |
-      $f_x=3x^2y-2y^2$，最后一项$y$对$x$求导是$0$。
+      ${f_x=3x^2y-2y^2}$。最后一项$y$不含$x$，求导得 0。
     - |
-      $f_x(1,2)=3\cdot1\cdot2-2\cdot4=6-8=-2$。
+      代入得${f_x(1,2)=3\cdot1\cdot2-2\cdot4=6-8=-2}$。
   solution: |
-    $f_x=3x^2y-2y^2$，$f_x(1,2)=6-8=-2$。
+    ${f_x=3x^2y-2y^2}$，所以${f_x(1,2)=6-8=-2}$。
 
 - id: p2
   tier: easy
@@ -24,35 +24,40 @@
     value: [1/2, 3/4]
   hints:
     - |
-      $\ln u$对$u$求导是$\frac1u$，再乘以$u=x^2+3y$对相应变量的偏导数（一元的链式法则）。
+      令${u=x^2+3y}$，外层是$\ln u$，导数是$\frac1u$。再乘以$u$对相应变量的偏导数，这就是一元的链式法则。
     - |
       $f_x=\frac{2x}{x^2+3y}$，$f_y=\frac{3}{x^2+3y}$。
     - |
-      在$(1,1)$处$x^2+3y=4$，$f_x=\frac24=\frac12$，$f_y=\frac34$。
+      在$(1,1)$处，${x^2+3y=4}$。所以${f_x=\frac24=\frac12}$，${f_y=\frac34}$，填 `1/2, 3/4`。
   solution: |
-    $f_x=\frac{2x}{x^2+3y}$，$f_y=\frac{3}{x^2+3y}$，在$(1,1)$处分别是$\frac12$、$\frac34$，填 `1/2, 3/4`。
+    两个偏导数是${f_x=\frac{2x}{x^2+3y}}$，${f_y=\frac{3}{x^2+3y}}$。在$(1,1)$处分母是 4，它们分别是$\frac12$、$\frac34$，填 `1/2, 3/4`。
 
 - id: p3
   tier: medium
   statement: |
-    $f(x,y)=\sin(xy)+x^2y^3$。求$f_{xy}(\pi,1)$。
+    $f(x,y)=\sin(xy)+x^2y^3$。求$f_{xy}(\pi,1)$。可以填含$\pi$的式子，填小数时保留两位小数。
   answer:
     type: number
     value: 6*pi - 1
+  tolerance: { abs: 0.005 }
   hints:
     - |
       $f_{xy}$是先对$x$、再对$y$求偏导数。
     - |
-      $f_x=y\cos(xy)+2xy^3$。对$y$求导时，$y\cos(xy)$要用乘积法则。
+      ${f_x=y\cos(xy)+2xy^3}$。对$y$求导时，$y\cos(xy)$要用乘积法则。
     - |
-      $f_{xy}=\cos(xy)-xy\sin(xy)+6xy^2$。在$(\pi,1)$处是$\cos\pi-\pi\sin\pi+6\pi=6\pi-1\approx17.85$。
+      对$y$求导得${f_{xy}=\cos(xy)-xy\sin(xy)+6xy^2}$。
+
+      在$(\pi,1)$处是${\cos\pi-\pi\sin\pi+6\pi=6\pi-1\approx17.85}$。
   solution: |
-    $f_{xy}=\cos(xy)-xy\sin(xy)+6xy^2$，代入得$6\pi-1$。
+    先对$x$求，${f_x=y\cos(xy)+2xy^3}$。再对$y$求，${f_{xy}=\cos(xy)-xy\sin(xy)+6xy^2}$。
+
+    在$(\pi,1)$处，余弦值是$-1$，正弦值是 0。所以${f_{xy}(\pi,1)=6\pi-1\approx17.85}$。
 
 - id: p4
   tier: medium
   statement: |
-    $a$取多少时，$u(x,y)=x^3+axy^2$满足$u_{xx}+u_{yy}=0$？
+    $a$取多少时，$u(x,y)=x^3+axy^2$处处满足${u_{xx}+u_{yy}=0}$？
   answer:
     type: number
     value: -3
@@ -60,57 +65,117 @@
     - |
       分别求$u_{xx}$和$u_{yy}$。
     - |
-      $u_{xx}=6x$，$u_{yy}=2ax$。
+      ${u_{xx}=6x}$，${u_{yy}=2ax}$。
     - |
-      $u_{xx}+u_{yy}=(6+2a)x$对所有$x$都为$0$，所以$6+2a=0$，$a=-3$。
+      ${u_{xx}+u_{yy}=(6+2a)x}$。它要对所有的$x$都为 0，所以${6+2a=0}$，${a=-3}$。
   solution: |
-    $u_{xx}+u_{yy}=6x+2ax=0$对所有$x$成立，$a=-3$。
+    ${u_{xx}+u_{yy}=6x+2ax=(6+2a)x}$。它要对所有的$x$都为 0，所以${a=-3}$。
 
 - id: p5
   tier: hard
   statement: |
-    设$F$、$G$是二阶可导的一元函数，$c$是常数。证明$u(x,t)=F(x-ct)+G(x+ct)$满足$u_{tt}=c^2u_{xx}$。
+    设$F$、$G$是二阶可导的一元函数，即它们的导数也可导。$c$是常数。证明${u(x,t)=F(x-ct)+G(x+ct)}$满足${u_{tt}=c^2u_{xx}}$。
   hints:
     - |
-      对$t$求偏导数时$x$是常数，$F(x-ct)$对$t$求导要用一元的链式法则，里面的函数$x-ct$对$t$的导数是$-c$。
+      对$t$求偏导数时$x$是常数。$F(x-ct)$要用一元的链式法则求导，里层$x-ct$的导数是$-c$。
     - |
-      $u_t=-cF'(x-ct)+cG'(x+ct)$，$u_x=F'(x-ct)+G'(x+ct)$。
+      ${u_t=-cF'(x-ct)+cG'(x+ct)}$，${u_x=F'(x-ct)+G'(x+ct)}$。
     - |
-      再求一次：$u_{tt}=c^2F''(x-ct)+c^2G''(x+ct)$，$u_{xx}=F''(x-ct)+G''(x+ct)$，所以$u_{tt}=c^2u_{xx}$。
+      先固定$x$，对$t$求导。里层$x-ct$的导数是$-c$。另一个里层$x+ct$的导数是$c$。由一元的链式法则，
+
+      $$
+      u_t=-cF'(x-ct)+cG'(x+ct) .
+      $$
+
+      再对$t$求一次，每一项又多出一个因子。第一项多出$-c$，第二项多出$c$：
+
+      $$
+      u_{tt}=c^2F''(x-ct)+c^2G''(x+ct) .
+      $$
+
+      再固定$t$，对$x$求导。两个里层对$x$的导数都是$1$，所以
+
+      $$
+      u_x=F'(x-ct)+G'(x+ct),\qquad u_{xx}=F''(x-ct)+G''(x+ct) .
+      $$
+
+      比较两个二阶偏导数，前者正好是后者的$c^2$倍，即${u_{tt}=c^2u_{xx}}$。证明里没有用到$F$、$G$的具体样子，所以它们可以是任何二阶可导的函数。
   reference: |
     固定$x$，$F(x-ct)$是$F$和一次函数$t\mapsto x-ct$的复合，由一元的链式法则，对$t$的导数是$-cF'(x-ct)$；同理$G(x+ct)$对$t$的导数是$cG'(x+ct)$。所以$u_t=-cF'(x-ct)+cG'(x+ct)$，再求一次得$u_{tt}=c^2F''(x-ct)+c^2G''(x+ct)$。
 
-    固定$t$，同样得$u_x=F'(x-ct)+G'(x+ct)$，$u_{xx}=F''(x-ct)+G''(x+ct)$。比较两式，$u_{tt}=c^2u_{xx}$。这个方程描述弦的振动，$F(x-ct)$、$G(x+ct)$分别是以速度$c$向右、向左传播的波形，以后在[偏微分方程与分类](lesson:math.pde.pde-basics)里还会遇到。
+    固定$t$，同样得$u_x=F'(x-ct)+G'(x+ct)$，$u_{xx}=F''(x-ct)+G''(x+ct)$。比较两式，$u_{tt}=c^2u_{xx}$。$c>0$时，这个方程描述弦的振动，$F(x-ct)$、$G(x+ct)$分别是以速度$c$向右、向左传播的波形，以后在[偏微分方程与分类](lesson:math.pde.pde-basics)里还会遇到。
 
 - id: p6
   tier: hard
   statement: |
-    $(x,y)\ne(0,0)$时$f(x,y)=\frac{xy(x^2-y^2)}{x^2+y^2}$，$f(0,0)=0$。求$f_{xy}(0,0)$和$f_{yx}(0,0)$，并说明施瓦茨定理的哪个条件不满足。
+    ${(x,y)\ne(0,0)}$时$f(x,y)=\frac{xy(x^2-y^2)}{x^2+y^2}$，而${f(0,0)=0}$。求$f_{xy}(0,0)$和$f_{yx}(0,0)$，并说明施瓦茨定理的哪个条件不满足。
   hints:
     - |
-      $f_{xy}(0,0)$是$f_x(0,y)$在$y=0$处对$y$的导数。先求$f_x(0,y)$：$y\ne0$时可以用求导法则，$y=0$时用定义。
+      $f_{xy}(0,0)$就是一元函数$f_x(0,y)$在${y=0}$处的导数。所以先求$f_x(0,y)$，直接用偏导数的定义，${y\ne0}$和${y=0}$分开算。
     - |
-      $f_x(0,0)=\lim_{h\to0}\frac{f(h,0)}{h}=0$；$y\ne0$时，$f_x(0,y)=\lim_{h\to0}\frac{f(h,y)-f(0,y)}{h}=\lim_{h\to0}\frac{y(h^2-y^2)}{h^2+y^2}=-y$。另外$f(x,y)=-f(y,x)$。
+      坐标轴上${f=0}$。${y\ne0}$时，
+
+      $$
+      f_x(0,y)=\lim_{h\to0}\frac{f(h,y)}{h}=\lim_{h\to0}\frac{y(h^2-y^2)}{h^2+y^2} .
+      $$
+
+      另外，交换两个变量，函数只变号：${f(y,x)=-f(x,y)}$。
     - |
-      $f_x(0,y)=-y$对所有$y$成立，所以$f_{xy}(0,0)=-1$。由$f(x,y)=-f(y,x)$，$f_y(x,0)=x$，所以$f_{yx}(0,0)=1$。两者不等，说明混合偏导数在原点不连续：例如$y\ne0$时$f_{xy}(0,y)=-1$，可沿直线$y=x$趋近原点时$f_{xy}$一直是$0$。
+      先求$f_x(0,y)$。坐标轴上${f=0}$，所以${f(0,y)=0}$。${y\ne0}$时，
+
+      $$
+      f_x(0,y)=\lim_{h\to0}\frac{f(h,y)-0}{h}=\lim_{h\to0}\frac{y(h^2-y^2)}{h^2+y^2}=-y .
+      $$
+
+      ${y=0}$时，${f(h,0)=0}$，所以${f_x(0,0)=0}$，也符合这个式子。于是${f_x(0,y)=-y}$对所有的$y$成立，求导得${f_{xy}(0,0)=-1}$。
+
+      再求$f_y(x,0)$。${x\ne0}$时，
+
+      $$
+      f_y(x,0)=\lim_{k\to0}\frac{f(x,k)-0}{k}=\lim_{k\to0}\frac{x(x^2-k^2)}{x^2+k^2}=x .
+      $$
+
+      ${x=0}$时${f(0,k)=0}$，所以${f_y(0,0)=0}$，也符合。于是${f_y(x,0)=x}$对所有的$x$成立，求导得${f_{yx}(0,0)=1}$。
+
+      两者不相等。施瓦茨定理有两个条件：混合偏导数在原点附近都存在，并且在原点连续。
+
+      原点以外$f$是有理分式，分母不为零，混合偏导数存在。原点处刚才已经求出。所以第一个条件满足，不满足的只能是「在原点连续」。
+
+      直接看也看得出来。由${f_x(0,y)=-y}$，$y$轴上处处有${f_{xy}(0,y)=-1}$。由${f_y(x,0)=x}$，$x$轴上处处有${f_{yx}(x,0)=1}$。原点以外的二阶偏导数都连续，两个混合偏导数相等，所以$x$轴上除原点外也有${f_{xy}(x,0)=1}$。
+
+      沿$y$轴走向原点，$f_{xy}$一直是$-1$。沿$x$轴走，它一直是$1$。所以它在原点没有极限，不连续，$f_{yx}$也一样。
   reference: |
     $f(h,0)=0$，所以$f_x(0,0)=0$。$y\ne0$时，$f_x(0,y)=\lim_{h\to0}\frac{f(h,y)-0}{h}=\lim_{h\to0}\frac{y(h^2-y^2)}{h^2+y^2}=-y$。于是$f_x(0,y)=-y$对所有$y$成立，$f_{xy}(0,0)=\dv{}{y}(-y)\big|_{y=0}=-1$。
 
     $f(x,y)=-f(y,x)$，所以$f_y(x,0)=\lim_{k\to0}\frac{f(x,k)}{k}=-\lim_{k\to0}\frac{f(k,x)}{k}=-f_x(0,x)=x$，于是$f_{yx}(0,0)=1$。
 
-    $f_{xy}(0,0)\ne f_{yx}(0,0)$，所以施瓦茨定理的条件不满足：混合偏导数在原点不连续。在原点以外求导可算出$f_{xy}=f_{yx}=\frac{x^2-y^2}{x^2+y^2}\cdot\frac{x^4+10x^2y^2+y^4}{(x^2+y^2)^2}$，沿$y$轴趋近原点时是$-1$，沿直线$y=x$时是$0$，在原点没有极限。
+    $f_{xy}(0,0)\ne f_{yx}(0,0)$，所以施瓦茨定理的条件不满足：混合偏导数在原点附近都存在，但在原点不连续。在原点以外求导可算出$f_{xy}=f_{yx}=\frac{x^2-y^2}{x^2+y^2}\cdot\frac{x^4+10x^2y^2+y^4}{(x^2+y^2)^2}$，沿$y$轴趋近原点时是$-1$，沿$x$轴时是$1$，沿直线$y=x$时是$0$，在原点没有极限。
 
 - id: p7
   tier: thinking
   statement: |
-    $f(x,y)=x+y$。换一组自变量$u=x$、$v=x+y$，把同一个量写成$g(u,v)$。$\pdv fx$和$\pdv gu$都是「对$x$（也就是$u$）求偏导数」，它们相等吗？为什么？
+    $f(x,y)=x+y$。换一组自变量${u=x}$、${v=x+y}$，把同一个量写成$g(u,v)$。
+
+    看$\pdv fx$和$\pdv gu$。$u$就是$x$，所以两个都是「对$x$求偏导数」。它们相等吗？为什么？
   hints:
     - |
-      先把$g(u,v)$写出来：$f=x+y$用$u$、$v$表示是什么？
+      先把$g(u,v)$写出来：$x+y$用新的自变量表示是什么？
     - |
-      $g(u,v)=v$。求偏导数时，另一个变量保持不变：$\pdv fx$里保持不变的是哪个量？$\pdv gu$里呢？
+      ${g(u,v)=v}$。求偏导数时，另一个变量保持不变。$\pdv fx$里保持不变的是哪个量？$\pdv gu$里呢？
     - |
-      $\pdv fx=1$，$\pdv gu=0$，不相等。$\pdv fx$是固定$y$、让$x$增加时$f$的变化率；$\pdv gu$是固定$v=x+y$、让$x$增加时的变化率，这时$y$跟着减少，$f$不变。偏导数的值取决于另外哪些变量保持不变。
+      不相等。${v=x+y}$就是这个量本身，所以${g(u,v)=v}$。于是
+
+      $$
+      \pdv fx=1,\qquad \pdv gu=0 .
+      $$
+
+      $x$和$u$是同一个量，差别在另一个变量。
+
+      求$\pdv fx$时，保持不变的是$y$。$x$增加 1，$y$不动，$x+y$就增加 1。
+
+      求$\pdv gu$时，保持不变的是${v=x+y}$。$x$增加 1，$y$就得减少 1，$x+y$不变，所以变化率是 0。
+
+      可见「对$x$求偏导数」这句话没有说完。偏导数的值还取决于哪些变量保持不变，换了一组自变量，就要重新说清楚。
   reference: |
     $g(u,v)=v$，因为$f=x+y=v$。$\pdv fx=1$，$\pdv gu=0$，不相等。
 
@@ -121,17 +186,43 @@
 - id: p8
   tier: thinking
   statement: |
-    $f_x(a,b)$、$f_y(a,b)$是沿两个坐标方向的变化率。沿任意一个单位向量（unit vector）$(\cos\alpha,\sin\alpha)$的方向，变化率$\lim_{t\to0}\frac{f(a+t\cos\alpha,\,b+t\sin\alpha)-f(a,b)}{t}$能不能由这两个偏导数算出来？用$(x,y)\ne(0,0)$时$f(x,y)=\frac{x^2y}{x^2+y^2}$、$f(0,0)=0$在原点试一试。
+    $f_x(a,b)$、$f_y(a,b)$是沿两个坐标方向的变化率。沿任意一个单位向量（unit vector）$(\cos\alpha,\sin\alpha)$的方向，变化率是
+
+    $$
+    \lim_{t\to0}\frac{f(a+t\cos\alpha,\,b+t\sin\alpha)-f(a,b)}{t} .
+    $$
+
+    它能不能由这两个偏导数算出来？用下面的函数在原点试一试：${(x,y)\ne(0,0)}$时$f(x,y)=\frac{x^2y}{x^2+y^2}$，而${f(0,0)=0}$。
   hints:
     - |
-      先求$f_x(0,0)$、$f_y(0,0)$；再沿$(\cos\alpha,\sin\alpha)$按定义算变化率。
+      先求$f_x(0,0)$、$f_y(0,0)$。再沿$(\cos\alpha,\sin\alpha)$按定义算变化率。
     - |
-      $f(h,0)=f(0,k)=0$，两个偏导数都是$0$；$f(t\cos\alpha,t\sin\alpha)=t\cos^2\alpha\sin\alpha$。
+      ${f(h,0)=f(0,k)=0}$，两个偏导数都是$0$。沿斜的方向，${f(t\cos\alpha,t\sin\alpha)=t\cos^2\alpha\sin\alpha}$。
+
+      找一个更简单的函数，它在原点的两个偏导数也都是$0$，和这个$f$比一比。
     - |
-      沿$(\cos\alpha,\sin\alpha)$的变化率是$\cos^2\alpha\sin\alpha$，例如$\alpha=\frac\pi4$时是$\frac{\sqrt2}4\ne0$，而只用两个偏导数，无论怎样组合都只能得到$0$。所以一般不能。这个$f$在原点还是连续的（$|f|\le|y|$），可它在原点附近不像一个平面，下一节的「可微（differentiable）」正是要排除这种情形。
+      一般不能。
+
+      先算两个偏导数。${f(h,0)=0}$，${f(0,k)=0}$，所以${f_x(0,0)=f_y(0,0)=0}$。
+
+      再算沿$(\cos\alpha,\sin\alpha)$的变化率。${t\ne0}$时，
+
+      $$
+      f(t\cos\alpha,t\sin\alpha)=\frac{t^3\cos^2\alpha\sin\alpha}{t^2}=t\cos^2\alpha\sin\alpha .
+      $$
+
+      除以$t$，得变化率$\cos^2\alpha\sin\alpha$。例如${\alpha=\frac\pi4}$时，它是$\frac{\sqrt2}4$，不是$0$。
+
+      拿恒等于$0$的函数来比。它在原点的两个偏导数也都是$0$，沿每个方向的变化率全是$0$。两个函数的偏导数完全相同，沿${\alpha=\frac\pi4}$的变化率却不同。所以没有哪个公式能只凭这两个偏导数，对每个函数都算出沿斜方向的变化率。
+
+      毛病不在断开：${|f|\le|y|}$，所以这个$f$在原点连续。毛病在于它在原点附近不像一个平面。
+
+      过原点的平面${z=Ax+By}$，沿$(\cos\alpha,\sin\alpha)$的变化率是$A\cos\alpha+B\sin\alpha$。要它处处等于$\cos^2\alpha\sin\alpha$，取${\alpha=0}$得${A=0}$。取${\alpha=\frac\pi2}$得${B=0}$。可这样$\frac\pi4$的方向就对不上了。
+
+      [全微分与切平面](lesson:math.vector-calculus.differentiability)里的「可微（differentiable）」，正是要求函数在这一点附近像一个平面。可微时，这个变化率就等于$f_x\cos\alpha+f_y\sin\alpha$，由两个偏导数就能算出来。
   reference: |
     $f(h,0)=0$、$f(0,k)=0$，所以$f_x(0,0)=f_y(0,0)=0$。沿$(\cos\alpha,\sin\alpha)$，$f(t\cos\alpha,t\sin\alpha)=\frac{t^3\cos^2\alpha\sin\alpha}{t^2}=t\cos^2\alpha\sin\alpha$，变化率是$\cos^2\alpha\sin\alpha$。
 
-    如果这个变化率能由偏导数算出来，最自然的猜测是$f_x\cos\alpha+f_y\sin\alpha$，这里是$0$；可$\alpha=\frac\pi4$时实际是$\frac{\sqrt2}4$。只知道沿两个坐标方向的情况，推不出别的方向。
+    如果这个变化率能由偏导数算出来，最自然的猜测是$f_x\cos\alpha+f_y\sin\alpha$，这里是$0$；可$\alpha=\frac\pi4$时实际是$\frac{\sqrt2}4$。换别的公式也不行：恒为$0$的函数在原点的两个偏导数也都是$0$，沿每个方向的变化率却是$0$，所以变化率不是两个偏导数和$\alpha$的函数。
 
-    这个$f$在原点连续（$|f|\le|y|$），沿每个方向的变化率也都存在，但它在原点附近的图像不是一张「近似平面」：沿不同方向的斜率$\cos^2\alpha\sin\alpha$不是$\alpha$的一次组合。下一节[全微分与切平面](lesson:math.vector-calculus.differentiability)用「能用一次函数近似」来定义可微，可微时沿任意方向的变化率才等于$f_x\cos\alpha+f_y\sin\alpha$。
+    这个$f$在原点连续（$|f|\le|y|$），沿每个方向的变化率也都存在，但它在原点附近的图像不是一张「近似平面」：沿不同方向的斜率$\cos^2\alpha\sin\alpha$写不成$A\cos\alpha+B\sin\alpha$。[全微分与切平面](lesson:math.vector-calculus.differentiability)用「能用一次函数近似」来定义可微，可微时沿任意方向的变化率等于$f_x\cos\alpha+f_y\sin\alpha$。

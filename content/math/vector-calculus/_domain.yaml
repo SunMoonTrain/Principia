@@ -37,7 +37,7 @@ glossary:
     en: |
       level curve
     brief: |
-      二元函数$f$取同一个值$c$的点组成的曲线$f(x,y)=c$；地图上的等高线就是海拔的等值线。
+      二元函数$f$取同一个值$c$的点的全体，一般是曲线$f(x,y)=c$；地图上的等高线就是海拔的等值线。
     definedIn: math.vector-calculus.functions-of-several-variables
     anchor: def-level-curve
   - id: math.vector-calculus.level-surface
@@ -46,7 +46,7 @@ glossary:
     en: |
       level surface
     brief: |
-      三元函数$f$取同一个值$c$的点组成的曲面$f(x,y,z)=c$，例如空间里温度相同的点组成的面。
+      三元函数$f$取同一个值$c$的点的全体，一般是曲面$f(x,y,z)=c$，例如空间里温度相同的点组成的面。
     definedIn: math.vector-calculus.functions-of-several-variables
     anchor: def-level-surface
   - id: math.vector-calculus.double-limit
@@ -154,7 +154,7 @@ glossary:
     en: |
       total derivative
     brief: |
-      $z=f(x,y,t)$而$x$、$y$又随$t$变时，$z$对$t$的导数$f_x\dv xt+f_y\dv yt+\pdv ft$，不只是$\pdv ft$。
+      $f(x,y,t)$可微，$x$、$y$又随$t$变时，$z=f$对$t$的导数$f_x\dv xt+f_y\dv yt+\pdv ft$，不只是$\pdv ft$。
     definedIn: math.vector-calculus.multivariable-chain-rule
     anchor: def-total-derivative
   - id: math.vector-calculus.directional-derivative
@@ -172,7 +172,7 @@ glossary:
     en: |
       gradient
     brief: |
-      由偏导数组成的向量$\nabla f=(f_x,f_y)$：指向函数增长最快的方向，长度是最大变化率，垂直于等值线。
+      由偏导数组成的向量$\nabla f=(f_x,f_y)$。$f$可微、梯度不为零时，它指向函数增长最快的方向，长度是最大变化率，垂直于等值线。
     definedIn: math.vector-calculus.gradient
     anchor: def-gradient
   - id: math.vector-calculus.stationary-point
@@ -235,7 +235,7 @@ glossary:
     en: |
       Hessian matrix
     brief: |
-      第$i$行第$j$列是先对$x_i$、再对$x_j$求的二阶偏导数$f_{x_ix_j}$的矩阵$H_f$，给出泰勒公式的二次项；驻点处它决定附近的形状。
+      第$i$行第$j$列是先对$x_i$、再对$x_j$求的二阶偏导数$f_{x_ix_j}$的矩阵$H_f$，给出泰勒公式的二次项；驻点的类型常能由它判断。
     definedIn: math.vector-calculus.taylor-multivariable
     anchor: def-hessian
   - id: math.vector-calculus.legendre-transform
@@ -370,7 +370,7 @@ glossary:
     en: |
       implicit function theorem
     brief: |
-      $F(a,b)=0$、$F_y(a,b)\ne0$、偏导数连续时，$a$附近由$F(x,y)=0$能唯一地解出有连续导数的$y(x)$，并且$y'=-\frac{F_x}{F_y}$。
+      $F(a,b)=0$、$F_y(a,b)\ne0$、偏导数连续时，$(a,b)$附近的曲线$F=0$恰好是一个函数$y(x)$的图像，它有连续的导数，并且$y'=-\frac{F_x}{F_y}$。
     definedIn: math.vector-calculus.inverse-implicit
     anchor: thm-implicit-function
   - id: math.vector-calculus.lagrange-multipliers

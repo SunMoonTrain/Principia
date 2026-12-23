@@ -18,53 +18,68 @@
 - id: p2
   tier: easy
   statement: |
-    用二重积分求抛物线$y=x^2$和直线$y=2x$围成的区域的面积。
+    用二重积分求抛物线$y=x^2$和直线$y=2x$围成的区域的面积。（可以填分数，也可以保留三位小数）
   answer:
     type: number
     value: 4/3
+  tolerance: { abs: 0.0005 }
   hints:
     - |
       面积是$\iint_D1\,\dd A$。先求两条线的交点，再看哪条在上面。
     - |
-      交点在$x=0$和$x=2$；$0\le x\le2$时$x^2\le y\le2x$。
+      交点在${x=0}$和${x=2}$。两个交点之间，直线在上，${x^2\le y\le2x}$。
     - |
-      $\int_0^2\int_{x^2}^{2x}\dd y\dd x=\int_0^2(2x-x^2)\dd x=4-\frac83=\frac43$。
+      里层积分是$\int_{x^2}^{2x}\dd y=2x-x^2$，再对$x$积：
+
+      $$
+      \int_0^2(2x-x^2)\dd x=4-\frac83=\frac43\approx1.333 .
+      $$
   solution: |
-    区域是$0\le x\le2$、$x^2\le y\le2x$，面积$=\int_0^2(2x-x^2)\dd x=\frac43$。
+    区域是$0\le x\le2$、$x^2\le y\le2x$，面积是$\int_0^2(2x-x^2)\dd x=\frac43\approx1.333$。
 
 - id: p3
   tier: medium
   statement: |
-    $D$是抛物线$y=x^2$和直线$y=1$围成的区域。求$\iint_Dx^2y\,\dd A$。
+    $D$是抛物线$y=x^2$和直线$y=1$围成的区域。求$\iint_Dx^2y\,\dd A$。（可以填分数，也可以保留三位小数）
   answer:
     type: number
     value: 4/21
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      先画出区域：$-1\le x\le1$，$x^2\le y\le1$。
+      先画出区域，看$x$从哪里到哪里，每个$x$处$y$又从哪里到哪里。
     - |
-      里层$\int_{x^2}^1x^2y\dd y=\frac{x^2(1-x^4)}2$。
+      区域是${-1\le x\le1}$，${x^2\le y\le1}$。里层$\int_{x^2}^1x^2y\dd y=\frac{x^2(1-x^4)}2$。
     - |
-      $\int_{-1}^1\frac{x^2-x^6}2\dd x=\frac13-\frac17=\frac4{21}\approx0.190$。
+      再对$x$积：$\int_{-1}^1\frac{x^2-x^6}2\dd x=\frac13-\frac17=\frac4{21}\approx0.190$。
   solution: |
-    $\iint_Dx^2y\,\dd A=\int_{-1}^1\int_{x^2}^1x^2y\dd y\dd x=\int_{-1}^1\frac{x^2-x^6}2\dd x=\frac4{21}$。
+    区域是$-1\le x\le1$、$x^2\le y\le1$，里层$\int_{x^2}^1x^2y\dd y=\frac{x^2-x^6}2$。所以
+
+    $$
+    \iint_Dx^2y\,\dd A=\int_{-1}^1\frac{x^2-x^6}2\dd x=\frac13-\frac17=\frac4{21}\approx0.190 .
+    $$
 
 - id: p4
   tier: medium
   statement: |
-    求$\int_0^1\int_{\sqrt x}^1e^{y^3}\dd y\dd x$。
+    求$\int_0^1\int_{\sqrt x}^1e^{y^3}\dd y\dd x$。（可以填精确的式子，也可以保留三位小数）
   answer:
     type: number
     value: (e - 1)/3
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      $e^{y^3}$对$y$积不出来。把积分区域画出来，换成先对$x$积。
+      $e^{y^3}$的原函数不能用初等函数表示，里层积不出来。把积分区域画出来，换成先对$x$积。
     - |
-      区域是$0\le x\le1$、$\sqrt x\le y\le1$，也就是$0\le y\le1$、$0\le x\le y^2$。
+      区域是${0\le x\le1}$、${\sqrt x\le y\le1}$。横着切，它也就是${0\le y\le1}$、${0\le x\le y^2}$。
     - |
-      $\int_0^1\int_0^{y^2}e^{y^3}\dd x\dd y=\int_0^1y^2e^{y^3}\dd y=\frac13(e-1)\approx0.573$。
+      里层对$x$积，$\int_0^{y^2}e^{y^3}\dd x=y^2e^{y^3}$，正好是$\frac13e^{y^3}$的导数。所以原式是$\frac13(e-1)\approx0.573$。
   solution: |
-    换次序：$\int_0^1\int_0^{y^2}e^{y^3}\dd x\dd y=\int_0^1y^2e^{y^3}\dd y=\frac{e-1}3\approx0.573$。
+    换成先对$x$积：
+
+    $$
+    \int_0^1\int_0^{y^2}e^{y^3}\dd x\dd y=\int_0^1y^2e^{y^3}\dd y=\frac{e-1}3\approx0.573 .
+    $$
 
 - id: p5
   tier: hard
@@ -72,11 +87,26 @@
     $f$在$[0,+\infty)$上连续。证明对$x>0$，$\int_0^x\Bigl(\int_0^tf(s)\dd s\Bigr)\dd t=\int_0^x(x-s)f(s)\dd s$，并用$f(s)=s$验证。
   hints:
     - |
-      左边是一个累次积分：$t$从$0$到$x$，$s$从$0$到$t$。它对应哪个区域上$f(s)$的二重积分？
+      左边是一个累次积分，里层对$s$积，外层对$t$积。它对应哪个区域上$f(s)$的二重积分？
     - |
-      区域是三角形$0\le s\le t\le x$。换成先对$t$积：$s$从$0$到$x$，$t$从$s$到$x$。
+      区域是三角形${0\le s\le t\le x}$。换成先对$t$积，从$s$积到$x$。外层再对$s$积，从$0$到$x$。
     - |
-      $\int_0^x\int_s^xf(s)\dd t\dd s=\int_0^x(x-s)f(s)\dd s$。$f(s)=s$时，左边$\int_0^x\frac{t^2}2\dd t=\frac{x^3}6$，右边$\int_0^x(xs-s^2)\dd s=\frac{x^3}2-\frac{x^3}3=\frac{x^3}6$。
+      取定$x>0$。满足${0\le s\le t\le x}$的点$(t,s)$组成一个三角形$T$。左边的里层是${0\le s\le t}$，外层是${0\le t\le x}$，合起来正好扫遍$T$。
+
+      $f(s)$在$T$上连续。由一般区域上化成累次积分的定理，左边等于$\iint_Tf(s)\,\dd A$。
+
+      $T$也可以写成${0\le s\le x}$、${s\le t\le x}$。换成先对$t$积，$f(s)$和$t$无关，可以提出来：
+
+      $$
+      \begin{aligned}
+      \iint_Tf(s)\,\dd A&=\int_0^x\Bigl(\int_s^xf(s)\dd t\Bigr)\dd s\\
+      &=\int_0^x(x-s)f(s)\dd s .
+      \end{aligned}
+      $$
+
+      这就是右边。
+
+      验证：${f(s)=s}$时，左边是$\int_0^x\frac{t^2}2\dd t=\frac{x^3}6$。右边是$\int_0^x(xs-s^2)\dd s=\frac{x^3}2-\frac{x^3}3=\frac{x^3}6$，两边相等。
   reference: |
     左边的积分区域是三角形$T=\{(t,s):0\le t\le x,\ 0\le s\le t\}$，被积函数$f(s)$在$T$上连续，由一般区域上化成累次积分的定理，左边等于$\iint_Tf(s)\,\dd A$。$T$也可以写成$0\le s\le x$、$s\le t\le x$，换成先对$t$积：$\iint_Tf(s)\,\dd A=\int_0^x\Bigl(\int_s^xf(s)\dd t\Bigr)\dd s=\int_0^x(x-s)f(s)\dd s$。
 
@@ -92,9 +122,33 @@
     - |
       把$\bigl(f(x)-f(y)\bigr)^2$展开成三项，每一项都是$x$的函数乘以$y$的函数。
     - |
-      $\iint_Rf(x)^2\dd A=(b-a)\int_a^bf^2$，$\iint_Rf(y)^2\dd A$也一样，$\iint_Rf(x)f(y)\dd A=\Bigl(\int_a^bf\Bigr)^2$。
+      $\iint_Rf(x)^2\dd A=(b-a)\int_a^bf(x)^2\dd x$，$f(y)^2$的积分也一样。交叉项的积分是$\iint_Rf(x)f(y)\dd A=\Bigl(\int_a^bf(x)\dd x\Bigr)^2$。
     - |
-      所以$0\le2(b-a)\int_a^bf^2-2\Bigl(\int_a^bf\Bigr)^2$。等号成立时，连续、非负的$\bigl(f(x)-f(y)\bigr)^2$积分为$0$，只能处处为$0$，即$f$是常数。
+      记$I=\int_a^bf(x)\dd x$，$J=\int_a^bf(x)^2\dd x$。展开，
+
+      $$
+      \bigl(f(x)-f(y)\bigr)^2=f(x)^2-2f(x)f(y)+f(y)^2 .
+      $$
+
+      每一项都是$x$的函数乘以$y$的函数，在矩形上可以拆成两个一元积分的乘积。$f(x)^2$可以看成$f(x)^2\cdot1$，所以
+
+      $$
+      \iint_Rf(x)^2\dd A=\int_a^bf(x)^2\dd x\cdot\int_a^b1\,\dd y=(b-a)J .
+      $$
+
+      同理$\iint_Rf(y)^2\dd A=(b-a)J$，而$\iint_Rf(x)f(y)\dd A=I\cdot I=I^2$。合起来，
+
+      $$
+      0\le\iint_R\bigl(f(x)-f(y)\bigr)^2\dd A=2(b-a)J-2I^2 .
+      $$
+
+      所以${I^2\le(b-a)J}$，就是要证的不等式。
+
+      等号：由上式，等号成立，就是$\bigl(f(x)-f(y)\bigr)^2$在$R$上的积分为$0$。
+
+      这个函数连续、非负。假如它在某一点大于$0$，由连续性，它在这点附近的一个小矩形上都大于某个正数。这样积分就大于$0$，矛盾。所以它处处是$0$，$f(x)=f(y)$总成立，$f$是常数。
+
+      反过来，$f$是常数时，$\bigl(f(x)-f(y)\bigr)^2$恒为$0$，等号成立。所以等号当且仅当$f$在$[a,b]$上是常数时成立。
   reference: |
     展开：$\bigl(f(x)-f(y)\bigr)^2=f(x)^2-2f(x)f(y)+f(y)^2$。每一项都是$x$的函数乘以$y$的函数，在矩形上积分可以拆成乘积：$\iint_Rf(x)^2\dd A=\int_a^bf(x)^2\dd x\cdot\int_a^b\dd y=(b-a)\int_a^bf^2$，$\iint_Rf(y)^2\dd A$同样；$\iint_Rf(x)f(y)\dd A=\Bigl(\int_a^bf\Bigr)^2$。所以$0\le2(b-a)\int_a^bf^2-2\Bigl(\int_a^bf\Bigr)^2$，即要证的不等式。
 
@@ -105,14 +159,30 @@
 - id: p7
   tier: thinking
   statement: |
-    两个立体夹在同样两个平行平面之间，被每一个和它们平行的平面截出的截面面积都相等，体积一定相等吗？用「把截面面积沿高度积起来」解释。再用它求半径为$R$的半球的体积：拿来比较的是底面半径为$R$、高为$R$的圆柱，挖去一个圆锥，圆锥的顶点在圆柱下底的中心，底面就是圆柱的上底。
+    两个立体夹在同样两个平行平面之间。每一个和它们平行的平面，在两个立体上截出的截面面积都相等。两个立体的体积一定相等吗？用「把截面面积沿高度积起来」解释。
+
+    再用它求半径为$R$的半球的体积。拿来比较的是底面半径为$R$、高为$R$的圆柱，挖去一个圆锥。圆锥的顶点在圆柱下底的中心，底面就是圆柱的上底。
   hints:
     - |
-      体积是截面面积$A(z)$沿高度$z$的积分；两个立体的$A(z)$处处相等，积分就相等。
+      体积是截面面积$A(z)$沿高度$z$的积分。两个立体的$A(z)$处处相等，说明什么？
     - |
-      高度$z$处（$0\le z\le R$），半球的截面是半径$\sqrt{R^2-z^2}$的圆；圆柱挖去圆锥后的截面是圆环，外半径$R$，内半径$z$。
+      在高度$z$处（${0\le z\le R}$），半球的截面是半径$\sqrt{R^2-z^2}$的圆。圆柱挖去圆锥后，截面是圆环，外半径$R$，内半径$z$。
     - |
-      两个截面的面积都是$\pi(R^2-z^2)$，所以半球的体积$=\pi R^2\cdot R-\frac13\pi R^2\cdot R=\frac23\pi R^3$。
+      一定相等。把和两个平面垂直的方向取作$z$轴，两个平面的高度分别是$p$、$q$。
+
+      在高度$z$处切下薄薄的一片，厚$\dd z$，体积约是$A(z)\dd z$。所以整个体积是$\int_p^qA(z)\dd z$。两个立体的$A(z)$处处相等，积分的上下限也相同，体积就相等。截面的形状和位置都可以不同。
+
+      半球：把半球的平底放在$z=0$处。在高度$z$处，截面是圆，由勾股定理，半径是$\sqrt{R^2-z^2}$，面积是$\pi(R^2-z^2)$。
+
+      圆柱挖去圆锥：圆锥的顶点在${z=0}$，底面在${z=R}$，底面半径也是$R$。所以高度$z$处圆锥的半径就是$z$。圆柱的截面挖去这个圆，剩下圆环，面积是$\pi R^2-\pi z^2$。
+
+      在每个高度，两个截面的面积都相等，所以体积相等。圆柱的体积减去圆锥的体积，得半球的体积
+
+      $$
+      \pi R^2\cdot R-\frac13\pi R^2\cdot R=\frac23\pi R^3 .
+      $$
+
+      这个道理叫祖暅原理，西方叫卡瓦列里原理（Cavalieri's principle）。中国南北朝时，祖暅就用同样的道理求出了球的体积。
   reference: |
     一定相等。把公共的方向取作$z$轴，体积是截面面积沿高度的积分$\int A(z)\dd z$，这正是讲解里「先积出截面面积、再积起来」的做法；两个立体的$A(z)$处处相等，积分就相等。截面的形状、位置都可以不一样。
 
@@ -123,17 +193,37 @@
 - id: p8
   tier: thinking
   statement: |
-    $g$在$[0,1]$上连续，$D$是三角形$0\le y\le x\le1$。证明$\iint_Dg(x-y)\,\dd A=\int_0^1(1-u)g(u)\dd u$。左边是二元的积分，右边却只剩一个变量，还多出一个权重$1-u$，这个权重是从哪里来的？
+    $g$在$[0,1]$上连续。$D$是三角形$0\le y\le x\le1$。证明$\iint_Dg(x-y)\,\dd A=\int_0^1(1-u)g(u)\dd u$。
+
+    左边是二元的积分，右边却只剩一个变量，还多出一个权重$1-u$，这个权重是从哪里来的？
   hints:
     - |
-      先对$x$积：$\int_0^1\Bigl(\int_y^1g(x-y)\dd x\Bigr)\dd y$。里层令$u=x-y$（平移换元，见[换元积分法](lesson:math.calculus.substitution)）。
+      先对$x$积：$\int_0^1\Bigl(\int_y^1g(x-y)\dd x\Bigr)\dd y$。里层令${u=x-y}$（平移换元，见[换元积分法](lesson:math.calculus.substitution)）。
     - |
-      里层变成$\int_0^{1-y}g(u)\dd u$。再把$(y,u)$看成新的两个变量，区域是$0\le y\le1$、$0\le u\le1-y$，换一次次序。
+      里层变成$\int_0^{1-y}g(u)\dd u$。再把$(y,u)$看成新的两个变量，区域是${0\le y\le1}$、${0\le u\le1-y}$，换一次次序。
     - |
-      换次序后$u$从$0$到$1$，$y$从$0$到$1-u$，得$\int_0^1(1-u)g(u)\dd u$。三角形里$x-y=u$的点，$y$可以从$0$取到$1-u$；权重就是这一段的长短。
+      证明：三角形$D$可以写成${0\le y\le1}$、${y\le x\le1}$。$g(x-y)$在$D$上连续，所以左边可以先对$x$积。
+
+      里层固定$y$，令${u=x-y}$，则$\dd u=\dd x$。$x$从$y$走到$1$。这时$u$从$0$走到$1-y$，所以
+
+      $$
+      \iint_Dg(x-y)\,\dd A=\int_0^1\Bigl(\int_0^{1-y}g(u)\dd u\Bigr)\dd y .
+      $$
+
+      右边是$g(u)$在另一个三角形上的累次积分，这个三角形是${0\le y\le1}$、${0\le u\le1-y}$。它也可以写成${0\le u\le1}$、${0\le y\le1-u}$。换成先对$y$积，$g(u)$可以提出来，里层只给出长度$1-u$：
+
+      $$
+      \int_0^1\Bigl(\int_0^{1-u}g(u)\dd y\Bigr)\dd u=\int_0^1(1-u)g(u)\dd u .
+      $$
+
+      权重的来历：$g(x-y)$的值只由差${u=x-y}$决定。在$D$里，差等于$u$的点排成一条斜线段，和直线${y=x}$平行。
+
+      这条线段上，$y$从$0$变到$1-u$。$u$接近$0$时，线段靠着对角线，最长。$u$接近$1$时，只剩角上很短的一段。
+
+      差在$u$到$u+\dd u$之间的点，合成一条窄带，面积约是$(1-u)\dd u$。在这条窄带上被积函数差不多都是$g(u)$，它的贡献就是$(1-u)g(u)\dd u$。把所有窄带加起来，就是右边。所以权重$1-u$就是从这些窄带的面积来的。
   reference: |
     先对$x$积，里层令$u=x-y$：$\int_y^1g(x-y)\dd x=\int_0^{1-y}g(u)\dd u$。于是左边$=\int_0^1\int_0^{1-y}g(u)\dd u\dd y$，这是三角形$\{(y,u):0\le y\le1,\ 0\le u\le1-y\}$上$g(u)$的累次积分；换成先对$y$积，$u$从$0$到$1$、$y$从$0$到$1-u$，得$\int_0^1(1-u)g(u)\dd u$。
 
-    权重的来历：$g(x-y)$只依赖差$u=x-y$，三角形里差等于$u$的点排成一条斜线段，$y$从$0$变到$1-u$。差接近$0$的点很多（对角线附近的长线段），差接近$1$的点很少（只有角上一小段），所以把二元积分压成一元积分时，每个$u$要按「有多少点差等于$u$」来加权。
+    权重的来历：$g(x-y)$只依赖差$u=x-y$，三角形里差等于$u$的点排成一条斜线段，$y$从$0$变到$1-u$。差在$u$到$u+\dd u$之间的窄带，面积约是$(1-u)\dd u$：差接近$0$的窄带长（靠着对角线），差接近$1$的窄带短（只有角上一小段）。把二元积分压成一元积分时，每个$u$按这条窄带的面积加权。
 
     概率论里两个独立的、在$[0,1]$上均匀分布的随机变量，它们的差的分布正是这样算出来的；常微分方程里的[卷积](lesson:math.ode.convolution-impulse)$\int_0^tf(\tau)g(t-\tau)\dd\tau$也是在三角形区域上换次序得到的。

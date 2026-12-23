@@ -3222,6 +3222,10 @@ math.analysis.completeness:
     - 交代 `docs/briefs/old-revise.md` 补了一条：提示里讲道理的句子每句代一个最不顺手的例子，复核把新加的句子逐句过一遍。
     - 术语简介改了 7 条。双曲函数的前置改成`higher-derivatives`（讲解用到二阶导数），层级由 7 变 8。
     - 换不定积分第 8 题时，要留住「$e^{-x^2}$、$\frac{\sin x}x$的原函数写不成初等函数」；换凹凸第 6 题（2）时要留住$\ln x\le x-1$：别的小节引用它们。
+  - 第十三轮（2026-12-24）：多变量微积分前 12 节（vc01 到 vc04），都改了、复核通过。改掉重要的错 7 条、小问题 78 条，复核又找到 30 条（没有重要的）；标准答案没有改动。换题单子 27 条，在各组报告里。
+    - 二重积分化成累次积分漏了$\varphi_1\le\varphi_2$；反函数的开头「导数不为零就在附近单调」不成立，要导数连续；普查时没评成的`multivariable-chain-rule`从头读过。
+    - 前置：偏导数加`higher-derivatives`、`mean-value-theorem`（正文本来就用），去掉因此多余的两条；`pde-basics`去掉多余的`higher-derivatives`。后面 17 节层级各后移 1。
+    - 术语简介改了 6 条。
 - 批次 31、32（2026-12-23 你定的范围，两批同时写）：
   - 批次 31：量子力学剩下的 27 节、热学剩下的 3 节；批次 32：微分几何剩下的 15 节、广义相对论剩下的 18 节。四份决定稿在 `docs/decisions/batch-31-*.md`、`batch-32-*.md`，各由没参与起草的会话核过一遍，共改了 74 处；你当天都照推荐批了。
   - 新建八节（写成 `written` 以后撤不回），全站 726 节：量子力学 `composite-systems`「两个系统合起来」、`bloch-electrons`「能带中的电子与有效质量」、`spin-orbit-coupling`「自旋-轨道耦合」，热学 `white-dwarfs`「白矮星与钱德拉塞卡极限」，微分几何 `tensor-covariant-derivative`「张量的协变导数」、`integration-on-manifolds`「定向与流形上的积分」，广义相对论 `gravitational-wave-sources`「引力波的产生与双星并合」、`gravitational-lensing`「引力透镜」。批次 31 变成 34 节、8 波，批次 32 变成 37 节、14 波。
