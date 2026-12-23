@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 230" fill="currentColor" font-size="14" font-family="sans-serif">
+  <!-- 三格，各宽 220。能级：上面一级 y=70，下面一级 y=160。能级线从 x0+70 到 x0+150。波长都是 20 -->
+  <g stroke="currentColor" stroke-width="2" fill="none">
+    <path d="M70 70H150 M70 160H150"/>
+    <path d="M290 70H370 M290 160H370"/>
+    <path d="M510 70H590 M510 160H590"/>
+  </g>
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <path d="M220 20V210 M440 20V210" stroke-dasharray="3 5" opacity="0.5"/>
+  </g>
+  <!-- 原子的跳动 -->
+  <g stroke="currentColor" stroke-width="1.6" fill="none">
+    <path d="M110 150V84 M105 92L110 82L115 92"/>
+    <path d="M330 80V146 M325 138L330 148L335 138"/>
+    <path d="M550 80V146 M545 138L550 148L555 138"/>
+  </g>
+  <circle cx="110" cy="160" r="5" fill="var(--bg, #ffffff)" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="110" cy="70" r="5"/>
+  <circle cx="330" cy="70" r="5" fill="var(--bg, #ffffff)" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="330" cy="160" r="5"/>
+  <circle cx="550" cy="70" r="5" fill="var(--bg, #ffffff)" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="550" cy="160" r="5"/>
+  <!-- 光 -->
+  <g stroke="var(--accent, #2563eb)" stroke-width="2" fill="none">
+    <path d="M22 115q5 -12 10 0t10 0t10 0t10 0t10 0t10 0H92 M86 110L94 115L86 120"/>
+    <path d="M242 115q5 -12 10 0t10 0t10 0t10 0t10 0t10 0H312 M306 110L314 115L306 120"/>
+    <path d="M346 104q5 -12 10 0t10 0t10 0t10 0t10 0t10 0H416 M410 99L418 104L410 109"/>
+    <path d="M346 126q5 -12 10 0t10 0t10 0t10 0t10 0t10 0H416 M410 121L418 126L410 131"/>
+    <path transform="translate(562 112) rotate(-28)" d="M0 0q5 -12 10 0t10 0t10 0t10 0t10 0t10 0H70 M64 -5L72 0L64 5"/>
+  </g>
+  <text x="110" y="34" text-anchor="middle">吸收</text>
+  <text x="330" y="34" text-anchor="middle">受激辐射</text>
+  <text x="550" y="34" text-anchor="middle">自发辐射</text>
+  <text x="60" y="75" text-anchor="end">2</text>
+  <text x="60" y="165" text-anchor="end">1</text>
+  <text x="280" y="75" text-anchor="end">2</text>
+  <text x="280" y="165" text-anchor="end">1</text>
+  <text x="500" y="75" text-anchor="end">2</text>
+  <text x="500" y="165" text-anchor="end">1</text>
+  <text x="110" y="200" text-anchor="middle">速率 <tspan font-style="italic">B</tspan><tspan font-size="10" dy="4">12</tspan><tspan font-style="italic" dy="-4" dx="2">u</tspan></text>
+  <text x="330" y="200" text-anchor="middle">速率 <tspan font-style="italic">B</tspan><tspan font-size="10" dy="4">21</tspan><tspan font-style="italic" dy="-4" dx="2">u</tspan></text>
+  <text x="550" y="200" text-anchor="middle">速率 <tspan font-style="italic">A</tspan><tspan font-size="10" dy="4">21</tspan></text>
+</svg>

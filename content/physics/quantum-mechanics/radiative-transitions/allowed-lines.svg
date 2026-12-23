@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 362" fill="currentColor" font-size="14" font-family="sans-serif">
+  <!-- 四栏：s、p、d、f，中心 x=130、270、410、550，能级线半宽 35。n=1、2、3、4 在 y=340、220、130、60。上下间隔不按比例 -->
+  <g stroke="currentColor" stroke-width="2.4" fill="none">
+    <path d="M95 340H165 M95 220H165 M95 130H165 M95 60H165"/>
+    <path d="M235 220H305 M235 130H305 M235 60H305"/>
+    <path d="M375 130H445 M375 60H445"/>
+    <path d="M515 60H585"/>
+  </g>
+  <!-- l 减 1：实线 -->
+  <g stroke="var(--accent, #2563eb)" stroke-width="1.5" fill="none">
+    <!-- 2p、3p、4p 到 1s -->
+    <path d="M242 222L160 336"/>
+    <path d="M245 132L149 336"/>
+    <path d="M247 62L138 336"/>
+    <!-- 3p、4p 到 2s，4p 到 3s -->
+    <path d="M239 132L158 216"/>
+    <path d="M241 62L145 216"/>
+    <path d="M236 62L157 126"/>
+    <!-- 3d、4d 到 2p，4d 到 3p -->
+    <path d="M380 132L297 216"/>
+    <path d="M382 62L286 216"/>
+    <path d="M376 62L297 126"/>
+    <!-- 4f 到 3d -->
+    <path d="M516 62L438 126"/>
+  </g>
+  <!-- l 加 1：虚线 -->
+  <g stroke="var(--accent, #2563eb)" stroke-width="1.5" stroke-dasharray="6 4" fill="none">
+    <path d="M160 132L240 216"/>
+    <path d="M158 62L252 216"/>
+    <path d="M164 62L242 126"/>
+    <path d="M304 62L382 126"/>
+  </g>
+  <g>
+    <text x="84" y="345" text-anchor="end">1s</text>
+    <text x="84" y="225" text-anchor="end">2s</text>
+    <text x="84" y="135" text-anchor="end">3s</text>
+    <text x="84" y="65" text-anchor="end">4s</text>
+    <text x="272" y="238" text-anchor="middle">2p</text>
+    <text x="272" y="148" text-anchor="middle">3p</text>
+    <text x="272" y="78" text-anchor="middle">4p</text>
+    <text x="414" y="148" text-anchor="middle">3d</text>
+    <text x="414" y="78" text-anchor="middle">4d</text>
+    <text x="552" y="78" text-anchor="middle">4f</text>
+  </g>
+  <text x="112" y="244" text-anchor="middle">走不了</text>
+  <text x="130" y="26" text-anchor="middle"><tspan font-style="italic">l</tspan> = 0</text>
+  <text x="270" y="26" text-anchor="middle"><tspan font-style="italic">l</tspan> = 1</text>
+  <text x="410" y="26" text-anchor="middle"><tspan font-style="italic">l</tspan> = 2</text>
+  <text x="550" y="26" text-anchor="middle"><tspan font-style="italic">l</tspan> = 3</text>
+  <!-- 图例 -->
+  <path d="M400 270H450" stroke="var(--accent, #2563eb)" stroke-width="1.5" fill="none"/>
+  <text x="462" y="275">落下时 <tspan font-style="italic">l</tspan> 减 1</text>
+  <path d="M400 300H450" stroke="var(--accent, #2563eb)" stroke-width="1.5" stroke-dasharray="6 4" fill="none"/>
+  <text x="462" y="305">落下时 <tspan font-style="italic">l</tspan> 加 1</text>
+</svg>

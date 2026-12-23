@@ -1541,3 +1541,57 @@ glossary:
       两个电子各占一个空间状态时，平均排斥能里随对称性变号的一份$\mathcal K$。空间对称时加上，反对称时减去。它来自静电力，不是磁力。
     definedIn: physics.quantum-mechanics.identical-particles
     anchor: def-exchange-energy
+  - id: physics.quantum-mechanics.electric-dipole-approximation
+    zh: |
+      电偶极近似
+    en: |
+      electric dipole approximation
+    brief: |
+      光的波长比原子大得多时，把光对原子的作用只写成$-\hat{\vb d}\cdot\boldsymbol{\mathcal E}$，$\hat{\vb d}$是电偶极矩，$\boldsymbol{\mathcal E}$是原子核处的电场。
+    definedIn: physics.quantum-mechanics.radiative-transitions
+    anchor: def-electric-dipole-approximation
+  - id: physics.quantum-mechanics.stimulated-emission
+    zh: |
+      受激辐射
+    en: |
+      stimulated emission
+    brief: |
+      高能级的原子被频率合适的光推到低能级，光里多出一个同样的光子。速率和光在这个频率处的能量密度成正比，没有光就没有它。
+    definedIn: physics.quantum-mechanics.radiative-transitions
+    anchor: def-stimulated-emission
+  - id: physics.quantum-mechanics.spontaneous-emission
+    zh: |
+      自发辐射
+    en: |
+      spontaneous emission
+    brief: |
+      高能级的原子，四周没有光时也会放出光子，落到低能级。四周空旷时，它的速率只看原子自己，有没有光照着都一样。
+    definedIn: physics.quantum-mechanics.radiative-transitions
+    anchor: def-spontaneous-emission
+  - id: physics.quantum-mechanics.einstein-coefficients
+    zh: |
+      爱因斯坦系数
+    en: |
+      Einstein coefficients
+    brief: |
+      一对能级的$A_{21}$、$B_{12}$、$B_{21}$。每个原子自发辐射的速率是$A_{21}$，吸收、受激辐射的速率是$B_{12}u$、$B_{21}u$，$u$是光在那个频率处每赫兹的能量密度。
+    definedIn: physics.quantum-mechanics.radiative-transitions
+    anchor: def-einstein-coefficients
+  - id: physics.quantum-mechanics.selection-rule
+    zh: |
+      选择定则
+    en: |
+      selection rule
+    brief: |
+      在取定的一种近似下，只看初态、末态的量子数，就能断定跃迁的矩阵元是 0 的规则。被它拦住的，换一种作用仍可能发生。
+    definedIn: physics.quantum-mechanics.radiative-transitions
+    anchor: def-selection-rule
+  - id: physics.quantum-mechanics.metastable-state
+    zh: |
+      亚稳态
+    en: |
+      metastable state
+    brief: |
+      原子的激发态，孤立时靠电偶极辐射落不下去或落得极慢，平均寿命比能量差不多的普通激发态长许多数量级。
+    definedIn: physics.quantum-mechanics.radiative-transitions
+    anchor: def-metastable-state
