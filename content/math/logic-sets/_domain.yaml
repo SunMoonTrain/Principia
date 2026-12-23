@@ -58,7 +58,7 @@ glossary:
     en: |
       logical connective
     brief: |
-      「非」「且」「或」这样由命题造出新命题的词，分别记作$\neg$、$\land$、$\lor$，简称联结词。
+      由命题造出新命题的词，如「非」「且」「或」，分别记作$\neg$、$\land$、$\lor$。新命题的真假只由原来各命题的真假决定。简称联结词。
     definedIn: math.logic-sets.propositions
     anchor: def-connective
   - id: math.logic-sets.compound-proposition
