@@ -220,7 +220,7 @@ $$
 \dd s^2=\Bigl(1-\frac{r_{\mathrm s}}r\Bigr)c^2\,\dd t^2-\dd r^2-r^2\,\dd\varphi^2 .
 $$
 
-行星照旧走测地线（geodesic），$\tau$是它自己的固有时（proper time）。度规里仍然不含$t$和$\varphi$，也没有交叉项。照[史瓦西解](lesson:physics.general-relativity.schwarzschild-solution#thm-schwarzschild-conserved)里同样的证明，${\mathcal E=\bigl(1-\frac{r_{\mathrm s}}r\bigr)\dv t\tau}$和${\ell=r^2\dv\varphi\tau}$沿路不变。
+行星照旧走测地线（geodesic），$\tau$是它自己的固有时（proper time）。:term[度规]{id="physics.general-relativity.spacetime-metric"}（metric）里仍然不含$t$和$\varphi$，也没有交叉项。照[史瓦西解](lesson:physics.general-relativity.schwarzschild-solution#thm-schwarzschild-conserved)里同样的证明，${\mathcal E=\bigl(1-\frac{r_{\mathrm s}}r\bigr)\dv t\tau}$和${\ell=r^2\dv\varphi\tau}$沿路不变。
 
 四维速度（four-velocity）和自己的[内积是$c^2$](lesson:physics.general-relativity.geodesic-equation#thm-timelike-geodesic)，写出来是
 
@@ -246,7 +246,7 @@ $$
 \frac{2\pi}{\sqrt{1-\frac{2r_{\mathrm s}}p}}\approx2\pi+\frac{2\pi r_{\mathrm s}}p=2\pi+\frac{4\pi GM}{c^2p} .
 $$
 
-| 留下的 | 每圈进动 | 占全部的 |
+| 留下的 | 每圈:term[进动]{id="physics.general-relativity.apsidal-precession"} | 占全部的 |
 | --- | --- | --- |
 | 钟变慢，空间是平的 | $\frac{4\pi GM}{c^2p}$ | $\frac23$ |
 | 空间弯曲再添上的 | $\frac{2\pi GM}{c^2p}$ | $\frac13$ |
@@ -264,7 +264,7 @@ $\frac23$和$\frac13$是用:term[面积半径]{id="physics.general-relativity.ar
 
 下面只比:term[史瓦西度规]{id="physics.general-relativity.schwarzschild-metric"}带来的这一份，别的行星的牵引不算在内。每圈的角要乘上圈数。照开普勒第三定律（Kepler's third law），每世纪的圈数正比于$a^{-3/2}$。所以$e$差不多时，离太阳近的占两重便宜：每圈转得多，圈数也多。
 
-伊卡洛斯（Icarus）是一颗小行星（asteroid），轨道极扁，近日点比水星还近。表里的末一栏，是进动的角再乘上$e$。
+伊卡洛斯（Icarus）是一颗小行星（asteroid），轨道极扁，近日点比水星还近。表里的末一栏，是:term[进动]{id="physics.general-relativity.apsidal-precession"}的角再乘上$e$。
 
 $a$的单位是天文单位（astronomical unit），也就是日地的平均距离，记作$\mathrm{AU}$。$''$是角秒的记号。
 
@@ -281,7 +281,7 @@ $a$的单位是天文单位（astronomical unit），也就是日地的平均距
 
 ### 没有一个数可以调
 
-1915 年 11 月 18 日，爱因斯坦（Albert Einstein）在普鲁士科学院报告了水星的计算，得到每世纪$43$角秒。:term[场方程]{id="physics.general-relativity.einstein-field-equations"}（field equations）那时还差一个星期才定稿，史瓦西的准确解也没有出来。他用的是近似的度规，算到了刚好够用的那一阶。
+1915 年 11 月 18 日，爱因斯坦（Albert Einstein）在普鲁士科学院报告了水星的计算，得到每世纪$43$角秒。:term[场方程]{id="physics.general-relativity.einstein-field-equations"}（field equations）那时还差一个星期才定稿，史瓦西的准确解也没有出来。他用的是近似的:term[度规]{id="physics.general-relativity.spacetime-metric"}，算到了刚好够用的那一阶。
 
 一星期以后方程改了，这个数却不用重算，道理见[里奇张量与标量曲率](lesson:math.differential-geometry.ricci-curvature)第 7 题。
 
@@ -291,7 +291,7 @@ $a$的单位是天文单位（astronomical unit），也就是日地的平均距
 
 现在可以回答开头的问题。水星的椭圆多转$43$角秒，是因为太阳旁边的引力不再是准确的平方反比。钟变慢，空间又弯，两样加起来，使$r$来回一次要转过比一圈稍多的角。每圈只多$0.1$角秒，一百年转四百多圈，就攒成了藏不住的零头。
 
-分析力学里，[作用量-角变量](lesson:physics.analytical-mechanics.action-angle-variables)第 8 题给势能多添过一项$\frac\varepsilon{r^2}$，椭圆也就转了起来。它说水星的进动，一部分来自广义相对论的类似修正。读这一节不需要先学它。
+分析力学里，[作用量-角变量](lesson:physics.analytical-mechanics.action-angle-variables)第 8 题给势能多添过一项$\frac\varepsilon{r^2}$，椭圆也就转了起来。它说水星的:term[进动]{id="physics.general-relativity.apsidal-precession"}，一部分来自广义相对论的类似修正。读这一节不需要先学它。
 
 这里多出的一项，在有效势里是$-\frac{GM\ell^2}{c^2r^3}$，道理相同。那「一部分」，就是$574$角秒里的$43$角秒。
 
@@ -379,7 +379,7 @@ $$
 
 (2) 它的近心点（pericenter）每圈挪多少角分？是例 1 算出的水星每圈的几倍？
 
-(3) 2020 年，GRAVITY 合作组公布了观测结果。他们量到的进动，是广义相对论算得的$1.10$倍，误差$0.19$倍。这说明了什么？
+(3) 2020 年，GRAVITY 合作组公布了观测结果。他们量到的:term[进动]{id="physics.general-relativity.apsidal-precession"}，是广义相对论算得的$1.10$倍，误差$0.19$倍。这说明了什么？
 
 **为什么想到这么做**：要用$p$，先要$a$。周期和中心的质量都有了，由开普勒第三定律就能求$a$。和地球比较，常数全都约掉。
 

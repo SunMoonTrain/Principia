@@ -91,7 +91,7 @@ $$
 ### 一点处总能化成标准样子
 
 ::anchor{id="thm-metric-at-point"}
-**定理（一点处的度规）**　设$p$是时空里的一个事件。则有含$p$的坐标卡（coordinate chart），使:term[度规]{id="physics.general-relativity.spacetime-metric"}在$p$处的分量是${g_{\mu\nu}(p)=\eta_{\mu\nu}}$。
+**定理（一点处的:term[度规]{id="physics.general-relativity.spacetime-metric"}）**　设$p$是时空里的一个事件。则有含$p$的坐标卡（coordinate chart），使度规在$p$处的分量是${g_{\mu\nu}(p)=\eta_{\mu\nu}}$。
 
 读法：单看一个事件，任何时空都和狭义相对论的一样。
 

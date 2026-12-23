@@ -213,11 +213,11 @@ ${z=0.5}$不算小，不能用二阶式子，要直接算积分，见例 2。能
 
 - 远处和近处的超新星，一样标准。
 - 光没有在路上被尘埃挡掉。
-- 宇宙用得上 FLRW 度规。
+- 宇宙用得上:term[FLRW 度规]{id="physics.general-relativity.flrw-metric"}。
 
 这些前提后来都查过。例如，要是尘埃在作怪，越远就该暗得越多。更远的、$z$超过$1$的超新星，却没有照这样继续变暗。它们和「从前减速、后来加速」的历史合得上。
 
-另有一条不靠超新星的路。微波背景说空间几乎平直，星系团说物质只够三成，缺的七成也要这一份来补。
+另有一条不靠超新星的路。:term[微波背景]{id="physics.general-relativity.cosmic-microwave-background"}说空间几乎平直，星系团说物质只够三成，缺的七成也要这一份来补。
 
 ::anchor{id="def-dark-energy"}
 用:term[弗里德曼方程]{id="physics.general-relativity.friedmann-equations"}（Friedmann equations）说今天的膨胀在变快，物质以外，就还得有一份密度为正、压强${p<-\frac13\rho c^2}$、又不聚成团的东西。不管它究竟是什么，这一份叫作:term[暗能量]{id="physics.general-relativity.dark-energy"}（dark energy）。
@@ -232,7 +232,7 @@ ${z=0.5}$不算小，不能用二阶式子，要直接算积分，见例 2。能
 
 2024 年起，DESI 巡天（Dark Energy Spectroscopic Instrument）陆续公布了量出的距离。用到的星系和类星体（quasar），先是几百万个，后来是一千多万个。把这些距离和微波背景、超新星合起来看，有迹象说暗能量的密度在随时间变。把握还不够，没有定论。
 
-边界情况：也可能根本没有这样一份东西，要改的是大尺度上的场方程。那时，这个名字指的就只是一笔差额。
+边界情况：也可能根本没有这样一份东西，要改的是大尺度上的:term[场方程]{id="physics.general-relativity.einstein-field-equations"}。那时，这个名字指的就只是一笔差额。
 
 ### 暗物质：六分之五看不见
 
@@ -247,7 +247,7 @@ ${z=0.5}$不算小，不能用二阶式子，要直接算积分，见例 2。能
 | 星系外围转得太快 | 有许多看不见的质量 |
 | 星系团里的星系跑得太快，照看得见的质量早该散了（茨维基，Fritz Zwicky，1933 年） | 同上 |
 | 星系团使背后来的光偏折得太多，见[引力透镜](lesson:physics.general-relativity.gravitational-lensing) | 同上，而且不靠星系跑多快 |
-| 微波背景的起伏、早期合成的氘有多少 | 普通物质只占全部物质的约六分之一 |
+| :term[微波背景]{id="physics.general-relativity.cosmic-microwave-background"}的起伏、早期合成的氘有多少 | 普通物质只占全部物质的约六分之一 |
 
 ::anchor{id="def-dark-matter"}
 不发光、不吸收也不散射光，只由引力显出来的物质，又聚得成团、压强可以不计，并且既不是普通物质，也不是由普通物质塌成的，叫作:term[暗物质]{id="physics.general-relativity.dark-matter"}（dark matter）。普通物质指质子、中子、电子，和由它们组成的东西。
@@ -416,7 +416,7 @@ $$
 ## 常见误区
 
 - 「膨胀在变快，是因为当初炸开的劲还没有用完。」剩下的劲，只说得通为什么还在胀。里面要是只有物质和光，:term[弗里德曼方程]{id="physics.general-relativity.friedmann-equations"}的第二条给出的${\ddot a}$总是负的，$\dot a$只会减小。要它增大，得有压强足够负的东西。
-- 「:term[暗物质]{id="physics.general-relativity.dark-matter"}就是:term[黑洞]{id="physics.general-relativity.black-hole"}和没有点亮的星。」这样的天体要是撑满银河系外围，就会不时挡到远处恒星的前面，靠引力使它暂时变亮。这叫微引力透镜（microlensing），见[引力透镜](lesson:physics.general-relativity.gravitational-lensing)。
+- 「:term[暗物质]{id="physics.general-relativity.dark-matter"}就是:term[黑洞]{id="physics.general-relativity.black-hole"}和没有点亮的星。」这样的天体要是撑满银河系外围，就会不时挡到远处恒星的前面，靠引力使它暂时变亮。这叫:term[微引力透镜]{id="physics.general-relativity.microlensing"}（microlensing），见[引力透镜](lesson:physics.general-relativity.gravitational-lensing)。
 
   90 年代起，几个小组盯着邻近星系里的上千万颗星看了许多年，看到的次数远远不够。从比地球还轻的到几个太阳重的，都当不了主角。何况由星变来的黑洞，原先也是普通物质，早已算在那六分之一里，填不了缺的一份。
 - 「暗物质和:term[暗能量]{id="physics.general-relativity.dark-energy"}都看不见，质量和能量又是一回事，所以它们是同一样东西。」两者对膨胀的作用相反。暗物质聚成团，越胀越稀，使膨胀变慢。暗能量不成团，几乎不变稀，压强是负的，使膨胀变快。

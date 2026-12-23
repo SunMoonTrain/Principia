@@ -45,7 +45,7 @@ status: reviewed
 边界情况：
 
 - 中子星（neutron star）表面，$|h_{\mu\nu}|$有十分之几，只能粗估。
-- 任何时空里，只取一小块，总能使$h_{\mu\nu}$很小，用那里的:term[局部惯性系]{id="physics.general-relativity.local-inertial-frame"}（local inertial frame）就行。所以在足够小的一块里，哪里都可以用这些式子，黑洞旁边也行。
+- 任何时空里，只取一小块，总能使$h_{\mu\nu}$很小，用那里的:term[局部惯性系]{id="physics.general-relativity.local-inertial-frame"}（local inertial frame）就行。所以在足够小的一块里，哪里都可以用这些式子，:term[黑洞]{id="physics.general-relativity.black-hole"}（black hole）旁边也行。
 - 用这些式子，由一个天体的物质算出它周围的场，一小块就不够了。这时要一套坐标，既盖住天体、又盖住远处，$h_{\mu\nu}$还处处很小。天体是黑洞时，取不到这样的坐标。
 
 ### 弯曲只剩二阶导数
@@ -78,7 +78,7 @@ $$
 - 那里要求一阶偏导数在那一点全是零，所以$\Gamma\Gamma$恰好是零。式子是精确的，却只管一个点。
 - 这里一阶偏导数不必是零，$\Gamma\Gamma$只是很小。式子是近似的，却管整整一片。
 
-拿静态的场核一遍正负号。只留$h_{00}$，它不含时间，得${R_{i0j0}\approx-\frac12\partial_i\partial_jh_{00}}$。升起$i$，添一个负号。代进${h_{00}=\frac{2\Phi}{c^2}}$，$\Phi$是:term[引力势]{id="physics.general-relativity.gravitational-potential"}（gravitational potential），就是
+拿:term[静态]{id="physics.general-relativity.static-spacetime"}（static）的场核一遍正负号。只留$h_{00}$，它不含时间，得${R_{i0j0}\approx-\frac12\partial_i\partial_jh_{00}}$。升起$i$，添一个负号。代进${h_{00}=\frac{2\Phi}{c^2}}$，$\Phi$是:term[引力势]{id="physics.general-relativity.gravitational-potential"}（gravitational potential），就是
 
 $$
 c^2R^i{}_{0j0}\approx\partial_i\partial_j\Phi ,
@@ -140,7 +140,7 @@ $$
 
 ### 迹反转和洛伦茨规范
 
-场方程的左边要里奇张量（Ricci tensor）。把线性化的黎曼张量的第一、第三个指标缩并，得
+:term[场方程]{id="physics.general-relativity.einstein-field-equations"}的左边要里奇张量（Ricci tensor）。把线性化的黎曼张量的第一、第三个指标缩并，得
 
 $$
 R_{\mu\nu}\approx\tfrac12\bigl(\partial^\rho\partial_\mu h_{\rho\nu}+\partial^\rho\partial_\nu h_{\rho\mu}-\Box h_{\mu\nu}-\partial_\mu\partial_\nu h\bigr) .
@@ -294,7 +294,7 @@ $\eta_{0i}$是零，所以$h_{0i}$就是$\bar h_{0i}$。和${\nabla^2h_{00}=\fra
 
 读法：源里$\frac{v^2}{c^2}$那么大的修正不计时，转动不改变$h_{00}$，静止的钟照旧。转动写在时间和$\varphi$的交叉项里，由角动量定，不由质量定。
 
-线元里就多出$2h_{0\varphi}\,c\,\dd t\,\dd\varphi$一项。在这样的星体旁边，「不转」要重新想过，见第 4 题。转得极快的黑洞，见[旋转黑洞](lesson:physics.general-relativity.kerr-black-holes)。
+线元里就多出$2h_{0\varphi}\,c\,\dd t\,\dd\varphi$一项。在这样的星体旁边，「不转」要重新想过，见第 4 题。转得极快的:term[黑洞]{id="physics.general-relativity.black-hole"}，见[旋转黑洞](lesson:physics.general-relativity.kerr-black-holes)。
 
 定理写的是密度均匀的球，其实密度不必处处一样。球仍整个一起转，密度只随到球心的距离变时，式子照样成立。第 6 题的推导，对密度只用到了球对称。
 
@@ -371,7 +371,7 @@ $$
 
 (3) 石头呢？把光束换成能量密度也是$\varepsilon$的静止尘埃，三个答案各是多少？
 
-**为什么想到这么做**：光的能量、动量、应力一样大，不能只看$T_{00}$。先写全$T_{\mu\nu}$，由线性化的场方程得出$h_{\mu\nu}$，再用测地线方程看旁边的东西往哪边偏。
+**为什么想到这么做**：光的能量、动量、应力一样大，不能只看$T_{00}$。先写全$T_{\mu\nu}$，由线性化的:term[场方程]{id="physics.general-relativity.einstein-field-equations"}得出$h_{\mu\nu}$，再用测地线方程看旁边的东西往哪边偏。
 
 **推导**：(1) 光束的能流密度是$c\varepsilon$，沿$z$的应力也是$\varepsilon$。所以${T^{00}=T^{03}=T^{33}=\varepsilon}$。降指标，
 

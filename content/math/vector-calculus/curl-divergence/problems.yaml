@@ -1,7 +1,7 @@
 - id: p1
   tier: easy
   statement: |
-    求$\vb F=(x^2y,\ yz^2,\ xz)$在点$(1,2,3)$处的散度。
+    求${\vb F=(x^2y,\ yz^2,\ xz)}$在点$(1,2,3)$处的散度。
   answer:
     type: number
     value: 14
@@ -9,16 +9,18 @@
     - |
       散度是三个偏导数之和：$P_x+Q_y+R_z$。
     - |
-      $P_x=2xy$，$Q_y=z^2$，$R_z=x$。
+      ${P_x=2xy}$，${Q_y=z^2}$，${R_z=x}$。
     - |
-      在$(1,2,3)$处是$4+9+1=14$。
+      在$(1,2,3)$处，散度是${4+9+1=14}$。
   solution: |
-    $\divg\vb F=2xy+z^2+x$，在$(1,2,3)$处是$4+9+1=14$。
+    ${\divg\vb F=2xy+z^2+x}$，在$(1,2,3)$处是${4+9+1=14}$。
+
+    它是正的：把$\vb F$当成速度场，这一点附近的一小块水正在胀大。
 
 - id: p2
   tier: easy
   statement: |
-    求$\vb F=(y^2,\ z^2,\ x^2)$在点$(1,2,3)$处的旋度，按分量填写。
+    求${\vb F=(y^2,\ z^2,\ x^2)}$在点$(1,2,3)$处的旋度，按分量填写。
   answer:
     type: tuple
     value: [-6, -2, -4]
@@ -26,57 +28,126 @@
     - |
       旋度是$(R_y-Q_z,\ P_z-R_x,\ Q_x-P_y)$。
     - |
-      $R_y=0$，$Q_z=2z$；$P_z=0$，$R_x=2x$；$Q_x=0$，$P_y=2y$。
+      三个分量各只含一个变量。不恒为零的偏导数只有$P_y$、$Q_z$、$R_x$，它们在旋度里都带负号。
     - |
-      $\curl\vb F=(-2z,-2x,-2y)$，在$(1,2,3)$处是$(-6,-2,-4)$，填 `-6, -2, -4`。
+      ${\curl\vb F=(-2z,\ -2x,\ -2y)}$，在$(1,2,3)$处是$(-6,-2,-4)$，填 `-6, -2, -4`。
   solution: |
-    $\curl\vb F=(0-2z,\ 0-2x,\ 0-2y)=(-2z,-2x,-2y)$，在$(1,2,3)$处是$(-6,-2,-4)$。
+    不恒为零的偏导数只有${P_y=2y}$、${Q_z=2z}$、${R_x=2x}$。所以
+
+    $$
+    \curl\vb F=(0-2z,\ 0-2x,\ 0-2y)=(-2z,\ -2x,\ -2y),
+    $$
+
+    在$(1,2,3)$处是$(-6,-2,-4)$。
 
 - id: p3
   tier: medium
   statement: |
-    常数$a$取多少时，$\vb F=(ax+3y,\ 2x-4y+z,\ y+5z)$是无散场？
+    常数$a$取多少时，${\vb F=(ax+3y,\ 2x-4y+z,\ y+5z)}$是无散场？
   answer:
     type: number
     value: -1
   hints:
     - |
-      无散场的散度处处为零。
+      无散场的散度处处为零。先算散度。
     - |
-      $\divg\vb F=a-4+5$，和$x$、$y$、$z$无关。
+      ${\divg\vb F=a-4+5}$，它和点的位置无关。
     - |
-      $a+1=0$，所以$a=-1$。
+      散度是$a+1$，要处处为零，就要${a=-1}$。
   solution: |
-    $\divg\vb F=\pdv{}x(ax+3y)+\pdv{}y(2x-4y+z)+\pdv{}z(y+5z)=a-4+5=a+1$，要处处为零，$a=-1$。
+    三个分量各对自己的变量求导，得$a$、$-4$、$5$。所以${\divg\vb F=a-4+5=a+1}$，和点的位置无关。
+
+    要处处为零，就要${a=-1}$。$3y$、$2x$这样的项不影响散度，只让小块变歪、转动。
 
 - id: p4
   tier: medium
   statement: |
-    常数$k$取多少时，$\vb F=(yz,\ kxz,\ xy)$是无旋场？
+    常数$k$取多少时，${\vb F=(yz,\ kxz,\ xy)}$是无旋场？
   answer:
     type: number
     value: 1
   hints:
     - |
-      无旋场的旋度三个分量都要处处为零。
+      无旋场的旋度，三个分量都要处处为零。
     - |
-      $R_y-Q_z=x-kx$，$P_z-R_x=y-y$，$Q_x-P_y=kz-z$。
+      ${R_y-Q_z=x-kx}$，${P_z-R_x=y-y}$，${Q_x-P_y=kz-z}$。
     - |
-      $\curl\vb F=\bigl((1-k)x,\ 0,\ (k-1)z\bigr)$，对所有$x$、$z$都为零要$k=1$。
+      ${\curl\vb F=\bigl((1-k)x,\ 0,\ (k-1)z\bigr)}$。要对所有的$x$、$z$都为零，就要${k=1}$。
   solution: |
-    $\curl\vb F=\bigl((1-k)x,\ 0,\ (k-1)z\bigr)$，处处为零当且仅当$k=1$。这时$\vb F=(yz,xz,xy)$正是$xyz$的梯度（gradient）。
+    按定义求旋度，
+
+    $$
+    \curl\vb F=(x-kx,\ y-y,\ kz-z)=\bigl((1-k)x,\ 0,\ (k-1)z\bigr).
+    $$
+
+    它处处为零当且仅当${k=1}$。这时${\vb F=(yz,\ xz,\ xy)}$正是$xyz$的梯度（gradient）。
 
 - id: p5
   tier: hard
   statement: |
-    速度场$\vb F=(P,Q)$的分量有连续（continuous）的偏导数。点$(x,y)$处边长为$\Delta x$、$\Delta y$的小矩形随流动，经过很短的时间$\Delta t$，每个顶点$\vb p$移到$\vb p+\vb F(\vb p)\Delta t$。只保留$\Delta x$、$\Delta y$的一次项，证明新的四边形是平行四边形，面积是$\Delta x\Delta y\bigl[1+(P_x+Q_y)\Delta t\bigr]$加上含$\Delta t^2$的项；由此说明面积的相对变化率是$\divg\vb F$。
+    速度场${\vb F=(P,Q)}$的分量有连续（continuous）的偏导数。一个小矩形的左下角在点$(x,y)$，两条边沿坐标轴方向，长$\Delta x$、$\Delta y$。它随流动，经过很短的时间$\Delta t$，每个顶点$\vb p$移到${\vb p+\vb F(\vb p)\Delta t}$。
+
+    算各顶点的速度时，只保留$\Delta x$、$\Delta y$的一次项。证明新的四边形是平行四边形，面积是
+
+    $$
+    \Delta x\Delta y\bigl[1+(P_x+Q_y)\Delta t\bigr]
+    $$
+
+    再加上含$\Delta t^2$的项。由此说明面积的相对变化率是$\divg\vb F$。
   hints:
     - |
-      以$(x,y)$为原点看另外两个顶点：它们相对于$(x,y)$的位移，分别是$(\Delta x,0)$和$(0,\Delta y)$各自加上两端速度之差乘$\Delta t$。
+      跟着左下角看另外三个顶点。相邻顶点的相对位移，等于原来的边，加上两端速度之差乘$\Delta t$。
     - |
-      两条边变成$\vb u=\bigl(\Delta x(1+P_x\Delta t),\ \Delta x\,Q_x\Delta t\bigr)$和$\vb v=\bigl(\Delta y\,P_y\Delta t,\ \Delta y(1+Q_y\Delta t)\bigr)$；对面的顶点同理，所以是平行四边形，面积是$|\vb u\times\vb v|$。
+      原来横着的边变成$\vb u$，竖着的边变成$\vb v$：
+
+      $$
+      \begin{aligned}
+      \vb u&=\bigl(\Delta x(1+P_x\Delta t),\ \Delta x\,Q_x\Delta t\bigr),\\
+      \vb v&=\bigl(\Delta y\,P_y\Delta t,\ \Delta y(1+Q_y\Delta t)\bigr).
+      \end{aligned}
+      $$
+
+      第四个顶点相对左下角的位移是什么？平行四边形的面积用叉积算。
     - |
-      $|\vb u\times\vb v|=\Delta x\Delta y\bigl[(1+P_x\Delta t)(1+Q_y\Delta t)-P_yQ_x\Delta t^2\bigr]$，展开是$\Delta x\Delta y\bigl[1+(P_x+Q_y)\Delta t+(P_xQ_y-P_yQ_x)\Delta t^2\bigr]$。面积的改变量除以$A\Delta t$，令$\Delta t\to0$，得$P_x+Q_y$。
+      偏导数都取在左下角$(x,y)$。只保留一次项，右下角的速度是${\vb F+\Delta x(P_x,Q_x)}$，左上角的是${\vb F+\Delta y(P_y,Q_y)}$。右上角的把两份改变加在一起，是
+
+      $$
+      \vb F+\Delta x(P_x,Q_x)+\Delta y(P_y,Q_y).
+      $$
+
+      经过$\Delta t$，右下角相对左下角的位移变成
+
+      $$
+      \vb u=(\Delta x,0)+\Delta x(P_x,Q_x)\Delta t=\bigl(\Delta x(1+P_x\Delta t),\ \Delta x\,Q_x\Delta t\bigr).
+      $$
+
+      左上角相对左下角的位移变成
+
+      $$
+      \vb v=(0,\Delta y)+\Delta y(P_y,Q_y)\Delta t=\bigl(\Delta y\,P_y\Delta t,\ \Delta y(1+Q_y\Delta t)\bigr).
+      $$
+
+      右上角的位移正好是$\vb u+\vb v$，所以新的四边形是以$\vb u$、$\vb v$为边的平行四边形。
+
+      把$\vb u$、$\vb v$看成$z$分量为零的空间向量。面积是${A(\Delta t)=|\vb u\times\vb v|}$。叉积只有$z$分量，即
+
+      $$
+      \Delta x\Delta y\bigl[(1+P_x\Delta t)(1+Q_y\Delta t)-P_yQ_x\Delta t^2\bigr].
+      $$
+
+      $\Delta t$很小时，方括号接近$1$，是正的，所以它就是面积。展开得
+
+      $$
+      A(\Delta t)=\Delta x\Delta y\bigl[1+(P_x+Q_y)\Delta t+(P_xQ_y-P_yQ_x)\Delta t^2\bigr].
+      $$
+
+      原来的面积是${A(0)=\Delta x\Delta y}$。所以
+
+      $$
+      \frac{A(\Delta t)-A(0)}{A(0)\,\Delta t}=P_x+Q_y+(P_xQ_y-P_yQ_x)\Delta t .
+      $$
+
+      令${\Delta t\to0}$，得面积的相对变化率$P_x+Q_y$，就是$\divg\vb F$。$P_y$、$Q_x$只让矩形变歪、转动，对面积的影响是$\Delta t^2$量级。
   reference: |
     顶点$(x+\Delta x,y)$的速度约为$\vb F+\Delta x(P_x,Q_x)$，所以它相对于$(x,y)$的位移从$(\Delta x,0)$变成$\vb u=(\Delta x,0)+\Delta x(P_x,Q_x)\Delta t$。同理第三个顶点给出$\vb v=(0,\Delta y)+\Delta y(P_y,Q_y)\Delta t$，第四个顶点给出$\vb u+\vb v$，所以四边形是以$\vb u$、$\vb v$为边的平行四边形。
 
@@ -87,32 +158,92 @@
 - id: p6
   tier: hard
   statement: |
-    在原点以外，设$\vb F=\frac{(x,y)}{x^2+y^2}$，$\vb G=\frac{(-y,x)}{x^2+y^2}$。证明$\vb F$、$\vb G$都既是无散场又是无旋场；再说明它们的流线各是什么样子。
+    在原点以外，设
+
+    $$
+    \vb F=\frac{(x,y)}{x^2+y^2},\qquad\vb G=\frac{(-y,x)}{x^2+y^2} .
+    $$
+
+    证明$\vb F$、$\vb G$都既是无散场又是无旋场。再说明它们的流线各是什么样子。
   hints:
     - |
-      记$\rho=x^2+y^2$。对$\frac x\rho$求$x$的偏导数要用商的求导法则，$\rho_x=2x$。
+      记${\rho=x^2+y^2}$。对$\frac x\rho$求$x$的偏导数，要用商的求导法则，${\rho_x=2x}$。
     - |
-      $\pdv{}x\frac x\rho=\frac{y^2-x^2}{\rho^2}$，$\pdv{}y\frac y\rho=\frac{x^2-y^2}{\rho^2}$，$\pdv{}x\frac y\rho=\pdv{}y\frac x\rho=-\frac{2xy}{\rho^2}$。
+      四个偏导数是
+
+      $$
+      \pdv{}x\frac x\rho=\frac{y^2-x^2}{\rho^2},\quad\pdv{}y\frac y\rho=\frac{x^2-y^2}{\rho^2},\quad\pdv{}x\frac y\rho=\pdv{}y\frac x\rho=-\frac{2xy}{\rho^2} .
+      $$
+
+      $\vb G$的两个分量也是用$\frac x\rho$、$\frac y\rho$拼成的。流线看箭头指着什么方向。
     - |
-      $\vb F$：散度$\frac{y^2-x^2}{\rho^2}+\frac{x^2-y^2}{\rho^2}=0$，平面旋度$-\frac{2xy}{\rho^2}+\frac{2xy}{\rho^2}=0$。$\vb G$的两个分量就是$\vb F$的分量换位、变号，同样算得两个都是零。$\vb F$的流线是从原点出发的射线，$\vb G$的流线是以原点为圆心的圆。
+      记${\rho=x^2+y^2}$，${\rho_x=2x}$，${\rho_y=2y}$。由商的求导法则，
+
+      $$
+      \pdv{}x\frac x\rho=\frac{\rho-2x^2}{\rho^2}=\frac{y^2-x^2}{\rho^2} .
+      $$
+
+      对调$x$和$y$，得${\pdv{}y\frac y\rho=\frac{x^2-y^2}{\rho^2}}$。另外两个是${\pdv{}x\frac y\rho=\pdv{}y\frac x\rho=-\frac{2xy}{\rho^2}}$。
+
+      先看${\vb F=\bigl(\frac x\rho,\frac y\rho\bigr)}$。散度和平面旋度是
+
+      $$
+      \begin{aligned}
+      \pdv{}x\frac x\rho+\pdv{}y\frac y\rho&=\frac{y^2-x^2}{\rho^2}+\frac{x^2-y^2}{\rho^2}=0,\\
+      \pdv{}x\frac y\rho-\pdv{}y\frac x\rho&=-\frac{2xy}{\rho^2}+\frac{2xy}{\rho^2}=0 .
+      \end{aligned}
+      $$
+
+      再看${\vb G=\bigl(-\frac y\rho,\frac x\rho\bigr)}$。散度和平面旋度是
+
+      $$
+      \begin{aligned}
+      -\pdv{}x\frac y\rho+\pdv{}y\frac x\rho&=\frac{2xy}{\rho^2}-\frac{2xy}{\rho^2}=0,\\
+      \pdv{}x\frac x\rho+\pdv{}y\frac y\rho&=0 .
+      \end{aligned}
+      $$
+
+      所以在原点以外，两个场都既无散又无旋。
+
+      $\vb F$处处背离原点，流线是从原点往外的射线，原点自己不算在内。$\vb G$处处和$(x,y)$垂直、指向逆时针方向，流线是以原点为圆心的圆。
+
+      两个场的箭头长度都是到原点距离的倒数，越往外越短。$\vb F$里的小块沿圆周方向被撑宽，沿半径方向缩短同样的比例，面积不变。
+
+      再看$\vb G$，把小十字的两根沿圆周方向和半径方向放。沿圆周的那根跟着圆拐弯，逆时针转。外圈比内圈慢，沿半径的那根就顺时针转。两根一样快，正好抵消。
   reference: |
     记$\rho=x^2+y^2$。由商的求导法则，$\pdv{}x\frac x\rho=\frac{\rho-2x^2}{\rho^2}=\frac{y^2-x^2}{\rho^2}$，$\pdv{}y\frac y\rho=\frac{x^2-y^2}{\rho^2}$，$\pdv{}y\frac x\rho=\pdv{}x\frac y\rho=-\frac{2xy}{\rho^2}$。
 
     $\vb F=\bigl(\frac x\rho,\frac y\rho\bigr)$：$\divg\vb F=\frac{y^2-x^2}{\rho^2}+\frac{x^2-y^2}{\rho^2}=0$，平面旋度$\pdv{}x\frac y\rho-\pdv{}y\frac x\rho=0$。$\vb G=\bigl(-\frac y\rho,\frac x\rho\bigr)$：$\divg\vb G=\frac{2xy}{\rho^2}-\frac{2xy}{\rho^2}=0$，平面旋度$\pdv{}x\frac x\rho+\pdv{}y\frac y\rho=0$。
 
-    $\vb F$处处沿半径向外，流线是从原点出发的射线；$\vb G$处处沿圆周逆时针，流线是以原点为圆心的圆。两个场的箭头长度都是$\frac1r$：$\vb F$里一小块沿半径被拉长，沿圆周正好被压扁同样的比例；$\vb G$里外圈比内圈慢，小十字一根要逆时针转、一根要顺时针转，正好抵消。
+    $\vb F$处处沿半径向外，流线是从原点出发的射线；$\vb G$处处沿圆周逆时针，流线是以原点为圆心的圆。两个场的箭头长度都是$\frac1r$：$\vb F$里一小块沿圆周方向被撑宽，沿半径方向正好缩短同样的比例（前端比后端慢）；$\vb G$里把小十字的两根沿圆周和半径方向放，沿圆周的逆时针转，沿半径的因为外圈比内圈慢而顺时针转，正好抵消。
 
 - id: p7
   tier: thinking
   statement: |
-    一条直河宽$2w$，河岸是$y=\pm w$。设水的速度是$\vb v=\Bigl(v_0\bigl(1-\frac{y^2}{w^2}\bigr),\ 0\Bigr)$：中间最快，岸边为零，流线都是平行于河岸的直线。在$y=\frac w2$、$y=0$、$y=-\frac w2$处各放一片小树叶，它们怎样转？流线是直的，为什么树叶会转？
+    一条直河宽$2w$，河岸是${y=\pm w}$。从上往下看，设水的速度是${\vb v=\Bigl(v_0\bigl(1-\frac{y^2}{w^2}\bigr),\ 0\Bigr)}$，${v_0>0}$。中间最快，岸边为零，流线都是平行于河岸的直线。
+
+    在${y=\frac w2}$、${y=0}$、${y=-\frac w2}$处各放一片小树叶，它们怎样转？流线是直的，为什么树叶会转？
   hints:
     - |
-      树叶转动的角速度是平面旋度的一半，平面旋度是$Q_x-P_y$。
+      把小树叶当成讲解里的小十字，它转动的角速度是平面旋度的一半。先算平面旋度$Q_x-P_y$。
     - |
-      $Q=0$，$P_y=-\frac{2v_0y}{w^2}$，所以平面旋度是$\frac{2v_0y}{w^2}$。
+      ${Q=0}$，${P_y=-\frac{2v_0y}{w^2}}$。把三个$y$代进去看正负。再比较树叶靠岸的一边和靠河中间的一边，哪边的水快。
     - |
-      $y=\frac w2$处平面旋度为正，树叶逆时针转；$y=0$处不转；$y=-\frac w2$处顺时针转。树叶靠岸的一边比靠中间的一边慢，两边被水推着走的快慢不同，就转起来了。
+      速度的$y$分量是零，所以平面旋度是
+
+      $$
+      Q_x-P_y=0-\pdv{}y\Bigl(v_0-\frac{v_0y^2}{w^2}\Bigr)=\frac{2v_0y}{w^2} .
+      $$
+
+      小树叶转动的角速度约是它的一半，即$\frac{v_0y}{w^2}$。三片树叶分别是：
+
+      - ${y=\frac w2}$处，角速度是$\frac{v_0}{2w}$，为正，逆时针转。
+      - ${y=0}$处，角速度是零，不转。
+      - ${y=-\frac w2}$处，角速度是$-\frac{v_0}{2w}$，顺时针转，和第一片一样快。
+
+      流线是直的，只说明每一点的水都往同一个方向流。在这条河里，树叶转不转，要看它靠两岸的两边，水的快慢一不一样。
+
+      ${y=\frac w2}$的那片树叶，靠岸的一边水慢，靠河中间的一边水快。水往右流，树叶的下边被推得更快，于是逆时针转起来。另一岸的那片上下正好反过来，所以顺时针转。河中间的那片，上下两边的水一样快，只往前漂，不转。
   reference: |
     平面旋度$Q_x-P_y=0-\pdv{}y\Bigl(v_0\bigl(1-\frac{y^2}{w^2}\bigr)\Bigr)=\frac{2v_0y}{w^2}$，树叶转动的角速度是它的一半$\frac{v_0y}{w^2}$。$y=\frac w2$处是$\frac{v_0}{2w}>0$，逆时针转；$y=0$处为零，不转；$y=-\frac w2$处是$-\frac{v_0}{2w}$，顺时针转。
 
@@ -121,14 +252,32 @@
 - id: p8
   tier: thinking
   statement: |
-    在空间里，记$\vb r=(x,y,z)$，$r=|\vb r|$。常数$n$取多少时，$\frac{\vb r}{r^n}$在原点以外是无散场？质点的引力场、点电荷的电场都和距离的平方成反比，这和你求出的$n$有什么关系？
+    在空间里，记${\vb r=(x,y,z)}$，${r=|\vb r|}$。常数$n$取多少时，$\frac{\vb r}{r^n}$在原点以外是无散场？
+
+    质点的引力场、点电荷的电场都和距离的平方成反比，这和你求出的$n$有什么关系？
   hints:
     - |
-      $\pdv rx=\frac xr$，所以$\pdv{}x\frac{x}{r^n}=\frac1{r^n}-\frac{nx^2}{r^{n+2}}$。
+      ${r=(x^2+y^2+z^2)^{1/2}}$，先算$\pdv rx$。再对$\frac x{r^n}$求$x$的偏导数，另外两项同理。
     - |
-      三项加起来，$\divg\frac{\vb r}{r^n}=\frac3{r^n}-\frac{n(x^2+y^2+z^2)}{r^{n+2}}=\frac{3-n}{r^n}$。
+      ${\pdv rx=\frac xr}$，所以${\pdv{}x\frac x{r^n}=\frac1{r^n}-\frac{nx^2}{r^{n+2}}}$。三项加起来，$x^2+y^2+z^2$可以换成$r^2$。
     - |
-      $n=3$时在原点以外处处无散，这时$\frac{\vb r}{r^3}$的大小是$\frac1{r^2}$，正是平方反比。平方反比的场在空着的地方不冒也不吸，「源」只在质点、点电荷所在的那一点。
+      由链式法则（chain rule），${\pdv rx=\frac{2x}{2r}=\frac xr}$。再用乘积的求导法则，
+
+      $$
+      \pdv{}x\bigl(x\,r^{-n}\bigr)=r^{-n}-n\,x\,r^{-n-1}\cdot\frac xr=\frac1{r^n}-\frac{nx^2}{r^{n+2}} .
+      $$
+
+      对$y$、$z$的两项同理。加起来，
+
+      $$
+      \divg\frac{\vb r}{r^n}=\frac3{r^n}-\frac{n(x^2+y^2+z^2)}{r^{n+2}}=\frac{3-n}{r^n} .
+      $$
+
+      $\frac1{r^n}$在原点以外不为零。所以散度处处为零，当且仅当${n=3}$。
+
+      再看它的大小。$\frac{\vb r}{r^3}$的大小是${\frac r{r^3}=\frac1{r^2}}$，正是和距离的平方成反比。质点的引力场、点电荷的电场都沿着$\vb r$或$-\vb r$的方向，是$\frac{\vb r}{r^3}$乘一个常数。所以它们在原点以外都是无散场。
+
+      意思是：在没有质量、没有电荷的地方，这样的场不往外冒，也不往里吸。「源」只在质点、点电荷所在的那一点。反比的次数换成别的，空着的地方散度就不是零。
   reference: |
     由$\pdv rx=\frac xr$，$\pdv{}x\frac x{r^n}=\frac1{r^n}-\frac{nx^2}{r^{n+2}}$，$y$、$z$同理，相加得$\divg\frac{\vb r}{r^n}=\frac{3-n}{r^n}$。所以只有$n=3$时它在原点以外处处无散。
 

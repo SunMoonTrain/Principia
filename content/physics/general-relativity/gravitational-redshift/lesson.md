@@ -94,4 +94,4 @@ functions:
 ## 常见误区
 
 - 「摆钟搬到高山上走得慢，可见高处的钟走得慢。」摆钟变慢是$g$变小、受力变了（[单摆与复摆](lesson:physics.oscillations-waves.pendulums)第 2 题），高处的原子钟其实走得快。
-- 「天体光谱的红移都是:term[引力红移]{id="physics.general-relativity.gravitational-redshift"}。」远离的天体有多普勒红移（[相对论多普勒效应](lesson:physics.special-relativity.relativistic-doppler)第 3 题），远方星系的红移主要是[宇宙学红移](lesson:physics.general-relativity.cosmological-redshift)（cosmological redshift），[诺特定理](lesson:physics.analytical-mechanics.noether-theorem)第 8 题说的就是它。
+- 「天体光谱的红移都是:term[引力红移]{id="physics.general-relativity.gravitational-redshift"}。」远离的天体有多普勒红移（[相对论多普勒效应](lesson:physics.special-relativity.relativistic-doppler)第 3 题），远方星系的红移主要是:term[宇宙学红移]{id="physics.general-relativity.cosmological-redshift"}（cosmological redshift），见[那一节](lesson:physics.general-relativity.cosmological-redshift)，[诺特定理](lesson:physics.analytical-mechanics.noether-theorem)第 8 题说的就是它。

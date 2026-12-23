@@ -56,7 +56,7 @@ status: reviewed
 ::anchor{id="def-tidal-force"}
 :term[引力场]{id="physics.general-relativity.gravitational-field"}不均匀时，自由下落的参考系里抵消不掉、使各处物体有相对加速度的那部分引力，叫作:term[潮汐力]{id="physics.general-relativity.tidal-force"}（tidal force）。
 
-为什么这样定义：一个平动的参考系只能给各处的物体同一个加速度，抵消不了加速度的差别。名字来自海水的潮汐（tide）。边界情况：均匀引力场里没有潮汐力；真实的引力场里，范围够小、时间够短，潮汐力的效应才测不出来，所以:term[等效原理]{id="physics.general-relativity.equivalence-principle"}只在局部成立。潮汐力和时空弯曲（spacetime curvature）的关系见[潮汐力与测地偏离](lesson:physics.general-relativity.geodesic-deviation)。
+为什么这样定义：一个平动的参考系只能给各处的物体同一个加速度，抵消不了加速度的差别。名字来自海水的潮汐（tide）。边界情况：均匀引力场里没有潮汐力；真实的引力场里，范围够小、时间够短，潮汐力的效应才测不出来，所以:term[等效原理]{id="physics.general-relativity.equivalence-principle"}只在局部成立。潮汐力和:term[时空弯曲]{id="physics.general-relativity.spacetime-curvature"}（spacetime curvature）的关系见[潮汐力与测地偏离](lesson:physics.general-relativity.geodesic-deviation)。
 
 ## 几何图像
 

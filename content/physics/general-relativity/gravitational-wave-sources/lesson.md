@@ -17,7 +17,7 @@ status: reviewed
 
 往后几十年，绕一圈的时间一直在变短，轨道每年缩小约$3.5$米。周围没有什么东西拖住它们。轨道的能量去了哪里？
 
-由场方程能推出一条公式，算这对星该缩得多快。算出的和量到的，只差千分之几。这条公式是怎样来的？
+由:term[场方程]{id="physics.general-relativity.einstein-field-equations"}（field equations）能推出一条公式，算这对星该缩得多快。算出的和量到的，只差千分之几。这条公式是怎样来的？
 
 ## 讲解
 
@@ -142,7 +142,7 @@ ${\partial_\mu T^{\mu\nu}=0}$里是平常的偏导数。[线性化引力](lesson
 
 补上它，等式又平了。源走得慢，比波长小得多，彼此的引力也弱时，远处的波仍由$\ddot I_{ij}$定。$\rho$照旧只算星的质量。
 
-这是定理，这里不证。要证，得把场方程算到二次项。
+这是定理，这里不证。要证，得把:term[场方程]{id="physics.general-relativity.einstein-field-equations"}算到二次项。
 
 于是对双星分两头走。轨道怎样走，由牛顿引力另外给出。波有多强，再由这条轨道的$\ddot I_{ij}$算。
 
@@ -187,7 +187,7 @@ $$
 
 由它看出，有两类东西不发:term[引力波]{id="physics.general-relativity.gravitational-wave"}：
 
-- 球对称地一胀一缩的天体。${\ddot I_{11}=\ddot I_{22}}$，${\ddot I_{12}=0}$，哪个方向都是零。旁白：不用近似也一样。这样的天体再怎样胀缩，外面的度规都不变，见:term[伯克霍夫定理]{id="physics.general-relativity.birkhoff-theorem"}（Birkhoff's theorem）[那一节](lesson:physics.general-relativity.schwarzschild-solution#thm-birkhoff)。
+- 球对称地一胀一缩的天体。${\ddot I_{11}=\ddot I_{22}}$，${\ddot I_{12}=0}$，哪个方向都是零。旁白：不用近似也一样。这样的天体再怎样胀缩，外面的:term[度规]{id="physics.general-relativity.spacetime-metric"}（metric）都不变，见:term[伯克霍夫定理]{id="physics.general-relativity.birkhoff-theorem"}（Birkhoff's theorem）[那一节](lesson:physics.general-relativity.schwarzschild-solution#thm-birkhoff)。
 - 绕对称轴匀速转的圆盘。每一块都在加速，可是走了一块，后一块就补上来。$I_{ij}$一直不变。
 
 系数$\frac{2G}{c^4}$只有$1.65\times10^{-44}\ \mathrm{s^2/(kg\cdot m)}$。$\ddot I_{ij}$的大小，又大致是源里动能的几倍。所以要让地面上的干涉仪听见，得有天体那么重的东西，以光速的几成挪动。

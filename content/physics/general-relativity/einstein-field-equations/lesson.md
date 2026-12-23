@@ -170,10 +170,10 @@ $$
 第 7 步还欠着。先把系数写成未知的$\kappa$，看弱场里会得到什么。
 
 ::anchor{id="thm-field-newtonian"}
-**定理（场方程的:term[牛顿极限]{id="physics.general-relativity.newtonian-limit"}，Newtonian limit）**　设${G_{\mu\nu}=\kappa T_{\mu\nu}}$，$\kappa$是常数，并且在:term[静态坐标]{id="physics.general-relativity.static-spacetime"}（static coordinates）里${g_{\mu\nu}=\eta_{\mu\nu}+h_{\mu\nu}}$，${|h_{\mu\nu}|\ll1}$，$h_{ij}$和它的头两阶导数都不比$h_{00}$的大出许多。又设物质比光慢得多，各个应力都远小于$\rho c^2$，${T_{00}\approx\rho c^2}$，$\rho$连续，记${\Phi=\frac{c^2}2h_{00}}$。则${\nabla^2\Phi\approx\frac{\kappa c^4}2\,\rho}$。它在有物质的地方和${\nabla^2\Phi=4\pi G\rho}$一致，当且仅当${\kappa=\frac{8\pi G}{c^4}}$。
+**定理（:term[场方程]{id="physics.general-relativity.einstein-field-equations"}的:term[牛顿极限]{id="physics.general-relativity.newtonian-limit"}，Newtonian limit）**　设${G_{\mu\nu}=\kappa T_{\mu\nu}}$，$\kappa$是常数，并且在:term[静态坐标]{id="physics.general-relativity.static-spacetime"}（static coordinates）里${g_{\mu\nu}=\eta_{\mu\nu}+h_{\mu\nu}}$，${|h_{\mu\nu}|\ll1}$，$h_{ij}$和它的头两阶导数都不比$h_{00}$的大出许多。又设物质比光慢得多，各个应力都远小于$\rho c^2$，${T_{00}\approx\rho c^2}$，$\rho$连续，记${\Phi=\frac{c^2}2h_{00}}$。则${\nabla^2\Phi\approx\frac{\kappa c^4}2\,\rho}$。它在有物质的地方和${\nabla^2\Phi=4\pi G\rho}$一致，当且仅当${\kappa=\frac{8\pi G}{c^4}}$。
 
 :::proof
-**证明**：先算左边的$R_{00}$。用[由$\Gamma$算里奇张量的式子](lesson:math.differential-geometry.ricci-curvature#thm-ricci-formula)，两个下标都取$0$。度规不含时间，对$x^0$的偏导数全是零，
+**证明**：先算左边的$R_{00}$。用[由$\Gamma$算里奇张量的式子](lesson:math.differential-geometry.ricci-curvature#thm-ricci-formula)，两个下标都取$0$。:term[度规]{id="physics.general-relativity.spacetime-metric"}不含时间，对$x^0$的偏导数全是零，
 
 $$
 R_{00}=\partial_i\Gamma^i_{00}+\Gamma^i_{00}\,\partial_i\ln\sqrt{\lvert g\rvert}-\Gamma^\alpha_{0\beta}\,\Gamma^\beta_{\alpha0} .
@@ -216,10 +216,10 @@ $h_{ij}$也由场方程定，这里没有算，见[线性化引力](lesson:physi
 
 ### 压强也产生引力
 
-泊松方程的右边只有$\rho$。场方程的右边，多了什么？
+泊松方程的右边只有$\rho$。:term[场方程]{id="physics.general-relativity.einstein-field-equations"}的右边，多了什么？
 
 ::anchor{id="thm-pressure-gravitates"}
-**定理（压强也产生引力）**　设:term[爱因斯坦场方程]{id="physics.general-relativity.einstein-field-equations"}成立，某个事件处的物质是理想流体，能量密度$\varepsilon$、压强$p$都随流体去量。(1) 在那里随流体一起运动的:term[局部惯性系]{id="physics.general-relativity.local-inertial-frame"}里${c^2R_{00}=\frac{4\pi G}{c^2}(\varepsilon+3p)-\Lambda c^2}$。(2) 设那里有一小团自由下落的小球，起初在这个局部惯性系里全都静止，只受外来的引力，$V$是它们占的体积，点表示对团心的固有时（proper time）求导。这一团很小时，起初那一刻${\frac{\ddot V}V=-c^2R_{00}=-\frac{4\pi G}{c^2}(\varepsilon+3p)+\Lambda c^2}$。
+**定理（压强也产生引力）**　设爱因斯坦场方程成立，某个事件处的物质是理想流体，能量密度$\varepsilon$、压强$p$都随流体去量。(1) 在那里随流体一起运动的:term[局部惯性系]{id="physics.general-relativity.local-inertial-frame"}里${c^2R_{00}=\frac{4\pi G}{c^2}(\varepsilon+3p)-\Lambda c^2}$。(2) 设那里有一小团自由下落的小球，起初在这个局部惯性系里全都静止，只受外来的引力，$V$是它们占的体积，点表示对团心的固有时（proper time）求导。这一团很小时，起初那一刻${\frac{\ddot V}V=-c^2R_{00}=-\frac{4\pi G}{c^2}(\varepsilon+3p)+\Lambda c^2}$。
 
 :::proof
 **证明**：(1) 在那个事件处${g_{\mu\nu}=\eta_{\mu\nu}}$，${T_{00}=\varepsilon}$，${T=\varepsilon-3p}$。代进取迹以后的写法，
@@ -247,7 +247,7 @@ $$
 
 所以一个能量为$E$的粒子，出力的是${E+\vb p\cdot\vb u}$。粒子慢，后一项可以不计。粒子快到接近光速，后一项和$E$一样大。例 1 就来比这两头。
 
-拿一个老例子核一遍。[潮汐力与测地偏离](lesson:physics.general-relativity.geodesic-deviation)第 2 题里，有一个设想的度规，
+拿一个老例子核一遍。[潮汐力与测地偏离](lesson:physics.general-relativity.geodesic-deviation)第 2 题里，有一个设想的:term[度规]{id="physics.general-relativity.spacetime-metric"}，
 
 $$
 \dd s^2=c^2\,\dd t^2-a^2(\dd\theta^2+\sin^2\theta\,\dd\varphi^2)-\dd z^2 .
@@ -274,10 +274,10 @@ $\Lambda$的作用相反。真空里${\varepsilon=p=0}$，剩下${\frac{\ddot V}
 
 ### 空间多出多少
 
-现在可以回答开头。看场方程的$00$分量，这次不求里奇张量，直接看$G_{00}$。
+现在可以回答开头。看:term[场方程]{id="physics.general-relativity.einstein-field-equations"}的$00$分量，这次不求里奇张量，直接看$G_{00}$。
 
 ::anchor{id="thm-space-curvature"}
-**定理（能量密度和空间的弯曲）**　设:term[爱因斯坦场方程]{id="physics.general-relativity.einstein-field-equations"}成立，${\Lambda=0}$，时空是:term[静态]{id="physics.general-relativity.static-spacetime"}的，取静态坐标。相对坐标静止的人量到能量密度是$\varepsilon$。空间配上正定的度量$-g_{ij}$，它的标量曲率记作$R^{(3)}$。则${R^{(3)}=\frac{16\pi G}{c^4}\,\varepsilon}$。
+**定理（能量密度和空间的弯曲）**　设爱因斯坦场方程成立，${\Lambda=0}$，时空是:term[静态]{id="physics.general-relativity.static-spacetime"}的，取静态坐标。相对坐标静止的人量到能量密度是$\varepsilon$。空间配上正定的度量$-g_{ij}$，它的标量曲率记作$R^{(3)}$。则${R^{(3)}=\frac{16\pi G}{c^4}\,\varepsilon}$。
 
 :::proof
 **证明思路**：静态时，指标全是空间的$\Gamma^i_{jk}$，就是空间度量自己的。由此算出${G_{00}=\frac12\,g_{00}\,R^{(3)}}$，带时间的曲率在相减时抵消了。
@@ -311,9 +311,9 @@ $\Phi$在一片上是直角坐标的一次函数或常数时，右边是零。�
 
 ### 守恒成了推论
 
-[协变守恒](lesson:physics.general-relativity.stress-energy-curved#thm-covariant-conservation)那里留过一句话：有了场方程，它会自动成立。现在兑现。
+[协变守恒](lesson:physics.general-relativity.stress-energy-curved#thm-covariant-conservation)那里留过一句话：有了:term[场方程]{id="physics.general-relativity.einstein-field-equations"}，它会自动成立。现在兑现。
 
-左边${G_{\mu\nu}-\Lambda g_{\mu\nu}}$的散度，对每个度规都是零。所以凡是满足:term[爱因斯坦场方程]{id="physics.general-relativity.einstein-field-equations"}的，一定有${\nabla^\mu T_{\mu\nu}=0}$，不用另外假设。
+左边${G_{\mu\nu}-\Lambda g_{\mu\nu}}$的散度，对每个:term[度规]{id="physics.general-relativity.spacetime-metric"}都是零。所以凡是满足爱因斯坦场方程的，一定有${\nabla^\mu T_{\mu\nu}=0}$，不用另外假设。
 
 这是不是兜了一个圈子？猜的时候，守恒是线索，靠它定下$b$。方程定下以后，方程是前提，守恒成了推论。猜的理由不算证明，两头也就没有循环。
 
@@ -321,11 +321,11 @@ $\Phi$在一片上是直角坐标的一次函数或常数时，右边是零。�
 
 ### 十个方程，十个未知的函数
 
-$g_{\mu\nu}$是对称的，四维里有十个分量。场方程也是十个。数目正好，是不是就把十个函数全定死了？
+$g_{\mu\nu}$是对称的，四维里有十个分量。:term[场方程]{id="physics.general-relativity.einstein-field-equations"}也是十个。数目正好，是不是就把十个函数全定死了？
 
 不会，也不应该。同一个时空换一套坐标，$g_{\mu\nu}$就变成另外十个函数，仍旧满足方程。换坐标是四个任意的函数${\bar x^\mu(x)}$，这四份自由，方程管不着。
 
-方程那边也正好少四个。${\nabla^\mu G_{\mu\nu}=0}$对每个度规成立，是四条恒等的关系，所以十个方程不是互不相干的。
+方程那边也正好少四个。${\nabla^\mu G_{\mu\nu}=0}$对每个:term[度规]{id="physics.general-relativity.spacetime-metric"}成立，是四条恒等的关系，所以十个方程不是互不相干的。
 
 少在哪里也看得见。把恒等式写开，$\partial_0G^{0\nu}$等于${-\partial_iG^{i\nu}}$再加上带$\Gamma$的项。右边对时间的偏导数，至多是二阶的。所以$G^{0\nu}$里至多有一阶的，不然左边就有三阶。
 
@@ -339,9 +339,9 @@ $g_{\mu\nu}$是对称的，四维里有十个分量。场方程也是十个。�
 
 ### 两个解不能相加
 
-牛顿引力里，两颗星的$\Phi$加起来，就是两颗星一起的$\Phi$。场方程做不到。
+牛顿引力里，两颗星的$\Phi$加起来，就是两颗星一起的$\Phi$。:term[场方程]{id="physics.general-relativity.einstein-field-equations"}做不到。
 
-$\Gamma$里有度规的逆矩阵乘度规的偏导数，曲率里又有$\Gamma\Gamma$的项。左边对度规不是一次的，两个解之和一般不再是解。这叫非线性（nonlinear）。
+$\Gamma$里有:term[度规]{id="physics.general-relativity.spacetime-metric"}的逆矩阵乘度规的偏导数，曲率里又有$\Gamma\Gamma$的项。左边对度规不是一次的，两个解之和一般不再是解。这叫非线性（nonlinear）。
 
 人们常说，:term[引力场]{id="physics.general-relativity.gravitational-field"}（gravitational field）自己也是引力的源。它的意思是：把$h_{\mu\nu}$的二次项从左边搬到右边，这些项的位置，就和物质的一样。这是记账的说法，那些项换一套坐标就变了，不是一个张量。
 
@@ -444,7 +444,7 @@ $$
 
 (3) 同一个式子，太阳多出$\frac{1.477}3$千米，约$492$米。
 
-所以那条定律就是场方程的$00$分量。井多出来的长度，和地球的质量成正比，和它有多大没有关系。
+所以那条定律就是:term[场方程]{id="physics.general-relativity.einstein-field-equations"}的$00$分量。井多出来的长度，和地球的质量成正比，和它有多大没有关系。
 
 没有人真的量过这$1.5$毫米。真的地球越往里越密，井多出的也不是正好这么多，见第 6 题。
 

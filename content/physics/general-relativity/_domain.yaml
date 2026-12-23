@@ -752,3 +752,12 @@ glossary:
       不发光、不吸收也不散射光，只由引力显出来的物质。它聚得成团，压强可以不计，既不由质子、中子、电子组成，也不由它们塌成。
     definedIn: physics.general-relativity.cosmic-expansion-history
     anchor: def-dark-matter
+  - id: physics.general-relativity.geocentric-frame
+    zh: |
+      地心参考系
+    en: |
+      Earth-centered inertial frame
+    brief: |
+      原点在地心、坐标轴指向遥远的恒星、不随地球转动的参考系。算附近的钟时，只对速度那一项近似当作惯性系，地球的引力另外计入。
+    definedIn: physics.general-relativity.gps-clocks
+    anchor: def-geocentric-frame

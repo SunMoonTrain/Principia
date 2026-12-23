@@ -56,7 +56,7 @@ $$
 分得清两者的，是黎曼曲率张量（Riemann curvature tensor）。坐标怎样挪，线性化的黎曼张量都不变。[线性化引力](lesson:physics.general-relativity.linearized-gravity)第 5 题还证过，真空里它自己也满足波动方程，${\Box R_{\rho\sigma\mu\nu}=0}$。所以拿它来定义。
 
 ::anchor{id="def-gravitational-wave"}
-时空的弯曲有了起伏，在真空里以光速$c$传开，这种起伏叫作:term[引力波]{id="physics.general-relativity.gravitational-wave"}（gravitational wave）。弱场里最简单的一种，是平面引力波（plane gravitational wave）：在一片真空里取得到坐标，使${g_{\mu\nu}=\eta_{\mu\nu}+h_{\mu\nu}}$，${|h_{\mu\nu}|\ll1}$，各个$h_{\mu\nu}$只随${u=ct-z}$变，而线性化的黎曼张量不处处为零。它朝$+z$方向走。
+:term[时空的弯曲]{id="physics.general-relativity.spacetime-curvature"}（spacetime curvature）有了起伏，在真空里以光速$c$传开，这种起伏叫作:term[引力波]{id="physics.general-relativity.gravitational-wave"}（gravitational wave）。弱场里最简单的一种，是平面引力波（plane gravitational wave）：在一片真空里取得到坐标，使${g_{\mu\nu}=\eta_{\mu\nu}+h_{\mu\nu}}$，${|h_{\mu\nu}|\ll1}$，各个$h_{\mu\nu}$只随${u=ct-z}$变，而线性化的黎曼张量不处处为零。它朝$+z$方向走。
 
 读法：传过来的是弯曲，不是坐标格子的抖动。
 
@@ -134,7 +134,7 @@ $$
 \dd s^2=c^2\,\dd t^2-(1+h_+)\,\dd x^2-(1-h_+)\,\dd y^2-2h_\times\,\dd x\,\dd y-\dd z^2 .
 $$
 
-拿$x$方向的一对粒子核一遍。同一$t$时，它们的距离是${\sqrt{1+h_+}\,\dd x\approx(1+\frac12h_+)\,\dd x}$。$h_+$为正，确实变长。变长的比例是$h_+$的一半，因为度规管的是距离的平方。
+拿$x$方向的一对粒子核一遍。同一$t$时，它们的距离是${\sqrt{1+h_+}\,\dd x\approx(1+\frac12h_+)\,\dd x}$。$h_+$为正，确实变长。变长的比例是$h_+$的一半，因为:term[度规]{id="physics.general-relativity.spacetime-metric"}（metric）管的是距离的平方。
 
 应变没有单位。2015 年的那一列，最大时约$10^{-21}$。
 
@@ -168,7 +168,7 @@ ${g_{00}=1}$，${g_{0i}=0}$，都是常数，所以$\Gamma^\mu_{00}$全是零。
 
 读法：标签一动不动，尺量出来的距离却在变。
 
-[固有距离](lesson:physics.general-relativity.spacetime-metric#def-proper-distance)原来是在静态坐标里说的，这里的度规随$t$变。好在${g_{00}=1}$，${g_{0i}=0}$。每一处静止的钟都照$t$走，相邻两处$t$相同，在当地看来就是同时。所以同一$t$时，仍可以用短尺一段段接过去。
+[固有距离](lesson:physics.general-relativity.spacetime-metric#def-proper-distance)原来是在:term[静态坐标]{id="physics.general-relativity.static-spacetime"}（static coordinates）里说的，这里的:term[度规]{id="physics.general-relativity.spacetime-metric"}随$t$变。好在${g_{00}=1}$，${g_{0i}=0}$。每一处静止的钟都照$t$走，相邻两处$t$相同，在当地看来就是同时。所以同一$t$时，仍可以用短尺一段段接过去。
 
 坐标不动，不等于没有事。换一样谁都赖不掉的读数来看：让光走一个来回，用一只钟计时。
 
@@ -221,7 +221,7 @@ $$
 - 只有$h_\times$时，最厉害的是${\varphi=\pm45^\circ}$的方向，像一个叉号。样子和加号的一样，只是整个转了$45^\circ$。
 - $\varphi$加上$180^\circ$，什么都不变。
 
-末一条值得记住。旁白：:term[电磁波]{id="physics.electromagnetism.em-wave"}（electromagnetic wave）的:term[偏振]{id="physics.electromagnetism.wave-polarization"}（polarization）由电场的方向说。电场是一支箭，转$180^\circ$就反了，转满$360^\circ$才复原，两种偏振相差$90^\circ$。引力波的「箭」有两头，转$180^\circ$就复原，两种偏振只差$45^\circ$。
+末一条值得记住。旁白：:term[电磁波]{id="physics.electromagnetism.em-wave"}（electromagnetic wave）的:term[偏振]{id="physics.electromagnetism.wave-polarization"}（polarization）由电场的方向说。电场是一支箭，转$180^\circ$就反了，转满$360^\circ$才复原，两种偏振相差$90^\circ$。引力波的「箭」有两头，转$180^\circ$就复原，两种:term[偏振]{id="physics.general-relativity.gravitational-wave-polarization"}只差$45^\circ$。
 
 ### 和潮汐对一遍
 
@@ -231,7 +231,7 @@ $$
 \ddot\xi^i=-c^2R^i{}_{0j0}\,\xi^j ,
 $$
 
-见[潮汐就是曲率](lesson:physics.general-relativity.geodesic-deviation#thm-tidal-riemann)的 (1)。那条定理的 (2) 只管静态的场，这里不能用。
+见[潮汐就是曲率](lesson:physics.general-relativity.geodesic-deviation#thm-tidal-riemann)的 (1)。那条定理的 (2) 只管:term[静态]{id="physics.general-relativity.static-spacetime"}的场，这里不能用。
 
 (1) 要一组沿路平行、和自己内积为负一的基。取坐标轴的方向作基，和它只差:term[应变]{id="physics.general-relativity.gravitational-wave-strain"}的一次项。黎曼张量本身已经是一次的，所以差别不计。照前面的分量和${H_{ij}=-h_{ij}}$，
 
@@ -304,16 +304,16 @@ $T_{\text s}$远小于周期时，它约是$h_+T_{\text s}$，趟数加倍，信
 
 波给了多少？难就难在「这里有多少」问不出答案。[弯曲时空中的能量-动量张量](lesson:physics.general-relativity.stress-energy-curved)第 8 题说过，引力自己的能量没有当地的密度。
 
-平常的波，一处的能量由一阶导数的平方算。可是取一间自由下落的小舱，舱心处的度规就和平直的一样，一阶导数也是零。照这样算，那一处的能量就成了零。舱里剩下的只有潮汐，舱越小它越弱。
+平常的波，一处的能量由一阶导数的平方算。可是取一间自由下落的小舱，舱心处的:term[度规]{id="physics.general-relativity.spacetime-metric"}就和平直的一样，一阶导数也是零。照这样算，那一处的能量就成了零。舱里剩下的只有潮汐，舱越小它越弱。
 
 一处可以这样抹掉，好几个波长宽的一片却不行。没有哪套坐标，能使度规的一阶导数在整列波里处处是零。要是处处是零，$\Gamma$就处处是零，黎曼张量也处处是零，那里就没有波了。对几个波长取平均，得到的数才有意义。
 
 ::anchor{id="thm-gw-flux"}
 **定理（能流的式子）**　真空里，背景平直，一列弱平面:term[引力波]{id="physics.general-relativity.gravitational-wave"}取:term[横向无迹规范]{id="physics.general-relativity.transverse-traceless-gauge"}，:term[应变]{id="physics.general-relativity.gravitational-wave-strain"}是$h_+$、$h_\times$，波长远小于这片地方的长宽。则单位时间里垂直穿过单位面积的能量，也就是能流（energy flux），是${F=\frac{c^3}{16\pi G}\,\bigl\langle\dot h_+^2+\dot h_\times^2\bigr\rangle}$，点表示对$t$求导，尖括号表示对几个波长（或几个周期）取平均。
 
-读法：能量看应变变得多快，两种偏振各算各的，再加起来。
+读法：能量看应变变得多快，两种:term[偏振]{id="physics.general-relativity.gravitational-wave-polarization"}各算各的，再加起来。
 
-这是定理，这里不证。能量在应变里是二次的，而[线性化引力](lesson:physics.general-relativity.linearized-gravity)一开头就把二次项丢掉了。要推出它，得把场方程算到二次项，再说清平均怎样取。
+这是定理，这里不证。能量在应变里是二次的，而[线性化引力](lesson:physics.general-relativity.linearized-gravity)一开头就把二次项丢掉了。要推出它，得把:term[场方程]{id="physics.general-relativity.einstein-field-equations"}（field equations）算到二次项，再说清平均怎样取。
 
 它的样子倒不奇怪。平常的波，能流也是正比于振动速度的平方。系数的单位也对得上：$\frac{c^3}G$是每秒若干千克，乘上$\dot h^2$的每二次方秒，就是瓦每平方米。
 
@@ -343,7 +343,7 @@ $x$轴朝右，$y$轴朝上，波朝着读者射来。长轴和短轴一个长�
 
 ![左右两幅俯视图，画的是同一台干涉仪。激光从左边射到分束器上，分成两路，一路朝右，一路朝上，各由一面镜子反射回来，再到下面的探测器。左图标着「应变为正的一刻」：右边的镜子在虚线外侧，沿 x 的臂变长；上面的镜子在虚线内侧，沿 y 的臂变短。右图标着「半个周期以后」：右边的镜子在虚线内侧，沿 x 的臂变短；上面的镜子在虚线外侧，沿 y 的臂变长。](interferometer.svg)
 
-波也是朝着读者射来的，只有加号偏振。虚线是镜子原来的地方，挪动夸大了许多倍。图上的位置是用尺从分束器（beam splitter）量出的，照坐标说，镜子一直没有动。
+波也是朝着读者射来的，只有:term[加号偏振]{id="physics.general-relativity.gravitational-wave-polarization"}。虚线是镜子原来的地方，挪动夸大了许多倍。图上的位置是用尺从分束器（beam splitter）量出的，照坐标说，镜子一直没有动。
 
 真的 LIGO 在每条臂靠近分束器的一头还有一面镜子，好让光反复来回，图里没有画。
 

@@ -116,7 +116,7 @@ $s$不变，$\tau$变，走的是一条世界线（world line）。照[沿曲线
 指标的次序和正负号，照[黎曼张量的分量式](lesson:math.differential-geometry.riemann-curvature#thm-riemann-components)，指标换成了希腊字母。
 
 :::proof
-**证明**：分三步。第一步，换$\xi$和$U$。照沿曲线求导的坐标式，
+**证明**：分三步。第一步，换$\xi$和$U$。照沿曲线求导的坐标公式，
 
 $$
 \Bigl(\frac{D\xi}{\dd\tau}\Bigr)^\rho=\frac{\partial^2x^\rho}{\partial\tau\,\partial s}+\Gamma^\rho_{\mu\nu}\,U^\mu\xi^\nu,\qquad
@@ -181,7 +181,7 @@ $$
 再说$\xi$。$g(U,\xi)$沿世界线不变，因为它的导数是${g\bigl(U,\frac{DU}{\dd s}\bigr)=\frac12\,\partial_s(c^2)=0}$。所以$\xi$起初和$U$正交，就一直正交，可以写成${\xi=\xi^1e_1+\xi^2e_2+\xi^3e_3}$。这三个数，就是舱里用尺量出的位移。
 
 ::anchor{id="thm-tidal-riemann"}
-**定理（潮汐就是曲率）**　设小舱沿类时测地线自由下落，$U$是它的四维速度，沿路取一组互相正交、沿路平行的基，${e_0=\frac Uc}$，另外三支$e_i$和自己的内积都是$-1$。$\xi$从小舱的世界线指向相邻的测地线，和$U$正交，$\xi^i$是$\xi$在这组基里的空间分量，黎曼张量的分量也在这组基里取。(1) ${\ddot\xi^i=-c^2R^i{}_{0j0}\,\xi^j}$，点表示对舱里的固有时求导。(2) 设时空是静态的弱场，取静态坐标，${g_{\mu\nu}=\eta_{\mu\nu}+h_{\mu\nu}}$，${g_{00}\approx1+\frac{2\Phi}{c^2}}$，$\Phi$是:term[引力势]{id="physics.general-relativity.gravitational-potential"}，$h_{ij}$和它的头两阶导数都不比$h_{00}$的大出许多，舱的速率${v\ll c}$，$e_i$和坐标轴同向，则${c^2R^i{}_{0j0}\approx\partial_i\partial_j\Phi}$，略去的项约有$\frac{|\nabla\Phi|^2}{c^2}$那么大，还有$|h_{\mu\nu}|$、$\frac{v^2}{c^2}$乘上$\Phi$的二阶导数那么大。
+**定理（潮汐就是曲率）**　设小舱沿类时测地线自由下落，$U$是它的四维速度，沿路取一组互相正交、沿路平行的基，${e_0=\frac Uc}$，另外三支$e_i$和自己的内积都是$-1$。$\xi$从小舱的世界线指向相邻的测地线，和$U$正交，$\xi^i$是$\xi$在这组基里的空间分量，黎曼张量的分量也在这组基里取。(1) ${\ddot\xi^i=-c^2R^i{}_{0j0}\,\xi^j}$，点表示对舱里的固有时求导。(2) 设时空是:term[静态]{id="physics.general-relativity.static-spacetime"}（static）的弱场，取静态坐标，${g_{\mu\nu}=\eta_{\mu\nu}+h_{\mu\nu}}$，${g_{00}\approx1+\frac{2\Phi}{c^2}}$，$\Phi$是:term[引力势]{id="physics.general-relativity.gravitational-potential"}，$h_{ij}$和它的头两阶导数都不比$h_{00}$的大出许多，舱的速率${v\ll c}$，$e_i$和坐标轴同向，则${c^2R^i{}_{0j0}\approx\partial_i\partial_j\Phi}$，略去的项约有$\frac{|\nabla\Phi|^2}{c^2}$那么大，还有$|h_{\mu\nu}|$、$\frac{v^2}{c^2}$乘上$\Phi$的二阶导数那么大。
 
 读法：弱场里，牛顿的:term[潮汐张量]{id="physics.general-relativity.tidal-tensor"}，就是时空曲率的六个数。
 
@@ -210,7 +210,7 @@ $$
 :term[潮汐张量]{id="physics.general-relativity.tidal-tensor"}的三个对角元，在球形天体旁边加起来是零。这不是凑巧。
 
 ::anchor{id="thm-tidal-trace"}
-**定理（潮汐张量的对角元之和）**　设弱的静态:term[引力场]{id="physics.general-relativity.gravitational-field"}满足:term[牛顿极限]{id="physics.general-relativity.newtonian-limit"}（Newtonian limit）的条件，密度$\rho$连续，:term[引力势]{id="physics.general-relativity.gravitational-potential"}$\Phi$有连续的二阶偏导数，$\mathcal E_{ij}$是潮汐张量。则${\mathcal E_{11}+\mathcal E_{22}+\mathcal E_{33}=\nabla^2\Phi=4\pi G\rho}$。再设「潮汐就是曲率」那条定理 (2) 的条件成立，则${c^2\bigl(R^1{}_{010}+R^2{}_{020}+R^3{}_{030}\bigr)\approx4\pi G\rho}$。特别地，真空里三个对角元之和是零。
+**定理（潮汐张量的对角元之和）**　设弱的:term[静态]{id="physics.general-relativity.static-spacetime"}:term[引力场]{id="physics.general-relativity.gravitational-field"}满足:term[牛顿极限]{id="physics.general-relativity.newtonian-limit"}（Newtonian limit）的条件，密度$\rho$连续，:term[引力势]{id="physics.general-relativity.gravitational-potential"}$\Phi$有连续的二阶偏导数，$\mathcal E_{ij}$是潮汐张量。则${\mathcal E_{11}+\mathcal E_{22}+\mathcal E_{33}=\nabla^2\Phi=4\pi G\rho}$。再设「潮汐就是曲率」那条定理 (2) 的条件成立，则${c^2\bigl(R^1{}_{010}+R^2{}_{020}+R^3{}_{030}\bigr)\approx4\pi G\rho}$。特别地，真空里三个对角元之和是零。
 
 前一个等号是$\nabla^2$的定义，后一个是[牛顿引力的场方程](lesson:physics.general-relativity.newtonian-limit#thm-poisson-gravity)。含曲率的那条，把曲率的三个分量换成$\mathcal E_{ij}$的，就得到。
 
@@ -261,7 +261,7 @@ $\rho$是这团小球所在处的密度，不是小球自己的。可以设想�
 
 用它看三个例子。
 
-- [转台](lesson:physics.general-relativity.spacetime-metric)的度规有交叉项，$\Gamma$也不全是零。它是从惯性系换来的，黎曼张量在惯性系里是零，在转台的坐标里也就是零。
+- [转台](lesson:physics.general-relativity.spacetime-metric)的:term[度规]{id="physics.general-relativity.spacetime-metric"}有交叉项，$\Gamma$也不全是零。它是从惯性系换来的，黎曼张量在惯性系里是零，在转台的坐标里也就是零。
 - 加速的火箭，度规里只有$(ct,x)$那一块不是常数。把$x$从另一处量起，时间换个单位，那一块就是${x^2\,\dd t^2-\dd x^2}$。[黎曼曲率张量](lesson:math.differential-geometry.riemann-curvature#thm-flat)那一节算过，它的黎曼张量处处是零。
 - 地球旁边，${c^2R^r{}_{0r0}\approx-\frac{2GM}{r^3}}$，不是零。怎样换坐标都没有用，那里有真正的引力。
 
@@ -282,7 +282,7 @@ GOCE 正是这样做的，它量的是时空弯曲的几个分量，见例 1。
 
 在舱心处取局部惯性系的坐标，黎曼张量在那里的分量，大小写成$\frac1{L^2}$。$L$是一个长度，可以叫作时空的曲率半径，弯得越厉害它越短。
 
-度规在舱心等于$\eta_{\mu\nu}$，一阶导数是零。挑得合适时，二阶导数和黎曼张量同量级。所以离舱心$\ell$处，度规和$\eta_{\mu\nu}$的差，至多和$\bigl(\frac\ell L\bigr)^2$同量级。这里设曲率在舱的范围里变化不大。
+:term[度规]{id="physics.general-relativity.spacetime-metric"}在舱心等于$\eta_{\mu\nu}$，一阶导数是零。挑得合适时，二阶导数和黎曼张量同量级。所以离舱心$\ell$处，度规和$\eta_{\mu\nu}$的差，至多和$\bigl(\frac\ell L\bigr)^2$同量级。这里设曲率在舱的范围里变化不大。
 
 时间也有限制。由${\ddot\xi^i=-c^2R^i{}_{0j0}\,\xi^j}$，过了时间$T$，两球距离的相对变化约和$\bigl(\frac{cT}L\bigr)^2$同量级。
 

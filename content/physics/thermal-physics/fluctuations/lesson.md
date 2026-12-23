@@ -102,7 +102,7 @@ $$
 
 读法：体积、粒子数不变，又和热库平衡时，温度高一点，平均能量不会反而变少。
 
-有的东西却是负热容。像太阳这样靠炽热的气体撑住自己的恒星，总能量少了就收缩，里面反而更热。[玻尔兹曼熵与统计温度](lesson:physics.thermal-physics.statistical-entropy)第 4 题的黑洞也这样，越吸收能量越冷。这和${C_V\ge0}$矛盾吗？
+有的东西却是负热容。像太阳这样靠炽热的气体撑住自己的恒星，总能量少了就收缩，里面反而更热。[玻尔兹曼熵与统计温度](lesson:physics.thermal-physics.statistical-entropy)第 4 题的:term[黑洞]{id="physics.general-relativity.black-hole"}（black hole）也这样，越吸收能量越冷。这和${C_V\ge0}$矛盾吗？
 
 不矛盾，它们不能和大热库稳定地接触。设想一颗这样的恒星和热库温度一样。它碰巧多得一点能量，就变冷一点，热库便接着给它能量，它更冷。碰巧少一点，就一路丢下去。
 

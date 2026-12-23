@@ -1,70 +1,90 @@
 - id: p1
   tier: easy
   statement: |
-    用柱坐标下的三重积分求圆柱$x^2+y^2\le4$、$0\le z\le3$的体积。
+    用柱坐标下的三重积分求圆柱${x^2+y^2\le4}$、${0\le z\le3}$的体积。（可以填精确的式子，也可以保留两位小数）
   answer:
     type: number
     value: 12*pi
+  tolerance: { abs: 0.005 }
   hints:
     - |
-      柱坐标下圆柱是$0\le s\le2$、$0\le\varphi<2\pi$、$0\le z\le3$，体积元$s\,\dd s\dd\varphi\dd z$。
+      在柱坐标下，这个圆柱是一个长方体。三个坐标各从多少到多少？求体积时，被积函数取$1$。
     - |
-      $V=\int_0^3\int_0^{2\pi}\int_0^2s\,\dd s\dd\varphi\dd z$，三层各自独立。
+      体积元是$s\,\dd s\dd\varphi\dd z$，所以${V=\int_0^3\int_0^{2\pi}\int_0^2s\,\dd s\dd\varphi\dd z}$。三层积分各自独立。
     - |
-      $\int_0^2s\,\dd s=2$，乘以$2\pi$、再乘以$3$，$V=12\pi\approx37.70$。
+      最里层是${\int_0^2s\,\dd s=2}$，另外两层是$2\pi$和$3$。所以${V=2\cdot2\pi\cdot3=12\pi\approx37.70}$。
   solution: |
-    $V=\int_0^3\int_0^{2\pi}\int_0^2s\,\dd s\dd\varphi\dd z=2\cdot2\pi\cdot3=12\pi$，和底面积乘高$4\pi\cdot3$一致。
+    $$
+    V=\int_0^3\int_0^{2\pi}\int_0^2s\,\dd s\dd\varphi\dd z=2\cdot2\pi\cdot3=12\pi\approx37.70 .
+    $$
+
+    底面积乘高是${4\pi\cdot3=12\pi}$，一致。
 
 - id: p2
   tier: easy
   statement: |
-    $\Omega$是单位球$x^2+y^2+z^2\le1$。求$\iiint_\Omega(x^2+y^2+z^2)\,\dd V$。
+    $\Omega$是单位球${x^2+y^2+z^2\le1}$。求$\iiint_\Omega(x^2+y^2+z^2)\,\dd V$。（可以填精确的式子，也可以保留三位小数）
   answer:
     type: number
     value: 4*pi/5
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      换成球坐标：$x^2+y^2+z^2=r^2$，$\dd V=r^2\sin\theta\,\dd r\dd\theta\dd\varphi$。
+      换成球坐标。被积函数变成什么？别忘了体积元里的因子。
     - |
-      $\int_0^{2\pi}\int_0^\pi\int_0^1r^2\cdot r^2\sin\theta\,\dd r\dd\theta\dd\varphi$，三层各自独立：$\int_0^1r^4\dd r=\frac15$，$\int_0^\pi\sin\theta\dd\theta=2$。
+      被积函数是$r^2$，体积元是$r^2\sin\theta\,\dd r\dd\theta\dd\varphi$。三层积分各自独立，分别算$\int_0^1r^4\dd r$、$\int_0^\pi\sin\theta\,\dd\theta$和$\int_0^{2\pi}\dd\varphi$。
     - |
-      $2\pi\cdot2\cdot\frac15=\frac{4\pi}5\approx2.513$。
+      三个积分依次是$\frac15$、$2$、$2\pi$。相乘得${\frac{4\pi}5\approx2.513}$。
   solution: |
-    $\iiint_\Omega r^2\,\dd V=\int_0^{2\pi}\dd\varphi\int_0^\pi\sin\theta\dd\theta\int_0^1r^4\dd r=2\pi\cdot2\cdot\frac15=\frac{4\pi}5$。
+    换成球坐标，
+
+    $$
+    \int_0^{2\pi}\int_0^\pi\int_0^1r^2\cdot r^2\sin\theta\,\dd r\dd\theta\dd\varphi=2\pi\cdot2\cdot\frac15=\frac{4\pi}5\approx2.513 .
+    $$
 
 - id: p3
   tier: medium
   statement: |
-    半径为$1$的球，离球心距离为$r$处的密度是$1+r$。求它的质量。
+    半径为$1$的球，离球心距离为$r$处的密度是$1+r$。求它的质量。（可以填精确的式子，也可以保留三位小数）
   answer:
     type: number
     value: 7*pi/3
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      密度只和$r$有关，用球坐标，角度部分积出$\int_0^{2\pi}\int_0^\pi\sin\theta\,\dd\theta\dd\varphi=4\pi$。
+      质量是密度的三重积分。密度只和$r$有关，用球坐标，先把两个角的积分算出来。
     - |
-      质量$=4\pi\int_0^1(1+r)r^2\dd r$。
+      两个角的积分合起来是${2\pi\cdot2=4\pi}$，所以质量是$4\pi\int_0^1(1+r)r^2\,\dd r$。
     - |
-      $4\pi\Bigl(\frac13+\frac14\Bigr)=4\pi\cdot\frac7{12}=\frac{7\pi}3\approx7.330$。
+      ${\int_0^1(r^2+r^3)\,\dd r=\frac13+\frac14=\frac7{12}}$，质量是${4\pi\cdot\frac7{12}=\frac{7\pi}3\approx7.330}$。
   solution: |
-    $m=\int_0^{2\pi}\int_0^\pi\int_0^1(1+r)r^2\sin\theta\,\dd r\dd\theta\dd\varphi=4\pi\Bigl(\frac13+\frac14\Bigr)=\frac{7\pi}3$。
+    $$
+    m=\int_0^{2\pi}\int_0^\pi\int_0^1(1+r)r^2\sin\theta\,\dd r\dd\theta\dd\varphi=4\pi\Bigl(\frac13+\frac14\Bigr)=\frac{7\pi}3\approx7.330 .
+    $$
+
+    除以体积$\frac43\pi$，平均密度是$1.75$。它比球心和球面密度的平均值$1.5$大，因为靠外的球壳体积大，那里的密度也大。
 
 - id: p4
   tier: medium
   statement: |
-    求圆柱$x^2+y^2\le1$里、平面$z=0$和曲面$z=2-x^2-y^2$之间的立体的体积。
+    一个立体在圆柱${x^2+y^2\le1}$里，下底是平面${z=0}$，顶面是曲面${z=2-x^2-y^2}$。求它的体积。（可以填精确的式子，也可以保留三位小数）
   answer:
     type: number
     value: 3*pi/2
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      柱坐标下曲面是$z=2-s^2$；立体是$0\le s\le1$、$0\le\varphi<2\pi$、$0\le z\le2-s^2$。
+      用柱坐标。曲面的方程变成什么？取定$s$、$\varphi$时，$z$从多少到多少？
     - |
-      先对$z$积：$V=\int_0^{2\pi}\int_0^1(2-s^2)\,s\,\dd s\dd\varphi$。
+      曲面是${z=2-s^2}$，它就是$z$的上限，下限是$0$。先对$z$积，得${V=\int_0^{2\pi}\int_0^1(2-s^2)\,s\,\dd s\dd\varphi}$。
     - |
-      $\int_0^1(2s-s^3)\dd s=1-\frac14=\frac34$，$V=2\pi\cdot\frac34=\frac{3\pi}2\approx4.712$。
+      里层是${\int_0^1(2s-s^3)\,\dd s=1-\frac14=\frac34}$，外层乘上$2\pi$，得${V=\frac{3\pi}2\approx4.712}$。
   solution: |
-    $V=\int_0^{2\pi}\int_0^1\int_0^{2-s^2}s\,\dd z\dd s\dd\varphi=2\pi\int_0^1(2s-s^3)\dd s=\frac{3\pi}2$。
+    在柱坐标下，立体是${0\le s\le1}$、${0\le z\le2-s^2}$，$\varphi$转一圈。所以
+
+    $$
+    V=\int_0^{2\pi}\int_0^1\int_0^{2-s^2}s\,\dd z\dd s\dd\varphi=2\pi\int_0^1(2s-s^3)\,\dd s=\frac{3\pi}2\approx4.712 .
+    $$
 
 - id: p5
   tier: hard
@@ -72,17 +92,35 @@
     密度均匀的实心球，半径$R$、质量$M$。证明它绕一条直径的转动惯量（moment of inertia）是$\frac25MR^2$。
   hints:
     - |
-      取这条直径为$z$轴，$I=\iiint\rho\,(x^2+y^2)\,\dd V$，$x^2+y^2$是到$z$轴距离的平方，球坐标下是$r^2\sin^2\theta$。
+      取这条直径为$z$轴，球心为原点。转动惯量是$\iiint\rho\,(x^2+y^2)\,\dd V$，其中$\rho$是密度。$x^2+y^2$在球坐标下是什么？
     - |
-      $I=\rho\int_0^{2\pi}\int_0^\pi\int_0^Rr^2\sin^2\theta\cdot r^2\sin\theta\,\dd r\dd\theta\dd\varphi=\rho\cdot2\pi\cdot\int_0^\pi\sin^3\theta\dd\theta\cdot\frac{R^5}5$。
+      ${x^2+y^2=r^2\sin^2\theta}$，再乘上体积元里的$r^2\sin\theta$。三层积分各自独立，难办的只是$\int_0^\pi\sin^3\theta\,\dd\theta$。把$\sin^3\theta$写成${(1-\cos^2\theta)\sin\theta}$。
     - |
-      $\int_0^\pi\sin^3\theta\dd\theta=\frac43$（令$u=\cos\theta$，$\sin^3\theta=(1-u^2)\sin\theta$），所以$I=\frac{8\pi}{15}\rho R^5$；再用$M=\frac43\pi R^3\rho$，$I=\frac25MR^2$。
+      取这条直径为$z$轴，球心为原点，密度记作$\rho$。照例 1，${I=\iiint\rho\,(x^2+y^2)\,\dd V}$。点到$z$轴的距离是$r\sin\theta$，所以${x^2+y^2=r^2\sin^2\theta}$。再乘上体积元里的$r^2\sin\theta$，
+
+      $$
+      I=\rho\int_0^{2\pi}\int_0^\pi\int_0^Rr^4\sin^3\theta\,\dd r\dd\theta\dd\varphi=\rho\cdot2\pi\cdot\frac{R^5}5\cdot\int_0^\pi\sin^3\theta\,\dd\theta .
+      $$
+
+      ${\sin^3\theta=\sin\theta-\cos^2\theta\sin\theta}$，它的一个原函数是${-\cos\theta+\frac13\cos^3\theta}$（求导就能核对）。所以
+
+      $$
+      \int_0^\pi\sin^3\theta\,\dd\theta=\Bigl[-\cos\theta+\frac13\cos^3\theta\Bigr]_0^\pi=\frac23+\frac23=\frac43 .
+      $$
+
+      代回去，${I=\frac{8\pi}{15}\rho R^5}$。密度均匀，${M=\frac43\pi R^3\rho}$，所以
+
+      $$
+      I=\frac25\cdot\frac43\pi R^3\rho\cdot R^2=\frac25MR^2 .
+      $$
+
+      同样质量、同样半径的圆柱绕自己的轴是$\frac12MR^2$。球的要小一些，因为球在两极那边收拢，质量离轴更近。
   reference: |
     取直径为$z$轴。到$z$轴的距离是$s=r\sin\theta$，所以$I=\rho\iiint(x^2+y^2)\,\dd V=\rho\int_0^{2\pi}\int_0^\pi\int_0^Rr^4\sin^3\theta\,\dd r\dd\theta\dd\varphi=\rho\cdot2\pi\cdot\frac43\cdot\frac{R^5}5=\frac{8\pi}{15}\rho R^5$，其中$\int_0^\pi\sin^3\theta\dd\theta=\int_{-1}^1(1-u^2)\dd u=\frac43$。
 
     $M=\rho\cdot\frac43\pi R^3$，所以$I=\frac{8\pi}{15}\rho R^5=\frac25\cdot\frac43\pi R^3\rho\cdot R^2=\frac25MR^2$。
 
-    另一个算法：由对称性$\iiint x^2=\iiint y^2=\iiint z^2=\frac13\iiint r^2\,\dd V$，$I=\frac23\rho\iiint r^2\,\dd V=\frac23\rho\cdot4\pi\frac{R^5}5$，结果一样，还省掉了$\sin^3\theta$的积分。
+    另一个算法：由对称性$\iiint x^2\,\dd V=\iiint y^2\,\dd V=\iiint z^2\,\dd V=\frac13\iiint r^2\,\dd V$，$I=\frac23\rho\iiint r^2\,\dd V=\frac23\rho\cdot4\pi\frac{R^5}5$，结果一样，还省掉了$\sin^3\theta$的积分。
 
 - id: p6
   tier: hard
@@ -90,27 +128,63 @@
     球心在$(0,0,1)$、半径为$1$的球，在球坐标下怎样描述？用球坐标下的三重积分算出它的体积，验证是$\frac43\pi$。
   hints:
     - |
-      球面方程$x^2+y^2+(z-1)^2=1$展开是$x^2+y^2+z^2=2z$，代入球坐标。
+      写出这个球的不等式，展开，再代入球坐标。$x^2+y^2+z^2$和$z$各变成什么？
     - |
-      $r^2=2r\cos\theta$，即$r=2\cos\theta$；球在$z\ge0$一侧，$\theta$从$0$到$\frac\pi2$，每个方向上$r$从$0$到$2\cos\theta$。
+      不等式变成${r^2\le2r\cos\theta}$，也就是${r\le2\cos\theta}$（${r=0}$是原点，也在球上）。$\theta$最大能到多少？
     - |
-      $V=\int_0^{2\pi}\int_0^{\pi/2}\int_0^{2\cos\theta}r^2\sin\theta\,\dd r\dd\theta\dd\varphi=2\pi\int_0^{\pi/2}\frac{8\cos^3\theta}3\sin\theta\dd\theta=2\pi\cdot\frac83\cdot\frac14=\frac43\pi$。
+      球是${x^2+y^2+(z-1)^2\le1}$，展开得${x^2+y^2+z^2\le2z}$。代入球坐标，${r^2\le2r\cos\theta}$。原点满足它，别的点${r>0}$，两边约去$r$，得${r\le2\cos\theta}$。
+
+      $r$不能是负的，所以${\cos\theta\ge0}$，也就是${0\le\theta\le\frac\pi2}$。这和图形相符：球整个在${z\ge0}$一侧，在原点和$xy$平面相切。所以球坐标下的描述是
+
+      $$
+      0\le\varphi<2\pi,\qquad0\le\theta\le\frac\pi2,\qquad0\le r\le2\cos\theta .
+      $$
+
+      里层对$r$积，上限和$\theta$有关：
+
+      $$
+      V=\int_0^{2\pi}\int_0^{\pi/2}\int_0^{2\cos\theta}r^2\sin\theta\,\dd r\dd\theta\dd\varphi=2\pi\cdot\frac83\int_0^{\pi/2}\cos^3\theta\sin\theta\,\dd\theta .
+      $$
+
+      ${-\frac14\cos^4\theta}$求导正是$\cos^3\theta\sin\theta$，所以最后的积分是${0-\bigl(-\frac14\bigr)=\frac14}$。于是
+
+      $$
+      V=2\pi\cdot\frac83\cdot\frac14=\frac43\pi ,
+      $$
+
+      正是半径为$1$的球的体积。
   reference: |
-    球面$x^2+y^2+(z-1)^2=1$即$x^2+y^2+z^2=2z$，球坐标下$r^2=2r\cos\theta$，除去原点就是$r=2\cos\theta$。球整个在$z\ge0$一侧，和原点相切，所以$0\le\theta\le\frac\pi2$，方向$\theta$上$r$从$0$到$2\cos\theta$，$\varphi$绕一圈。
+    球面$x^2+y^2+(z-1)^2=1$即$x^2+y^2+z^2=2z$，球坐标下$r^2=2r\cos\theta$，除去原点就是$r=2\cos\theta$。球整个在$z\ge0$一侧，和$xy$平面在原点相切，所以$0\le\theta\le\frac\pi2$，方向$\theta$上$r$从$0$到$2\cos\theta$，$\varphi$绕一圈。
 
     $V=\int_0^{2\pi}\int_0^{\pi/2}\int_0^{2\cos\theta}r^2\sin\theta\,\dd r\dd\theta\dd\varphi=2\pi\int_0^{\pi/2}\frac{8\cos^3\theta}3\sin\theta\dd\theta$。令$u=\cos\theta$，$\int_0^{\pi/2}\cos^3\theta\sin\theta\dd\theta=\int_0^1u^3\dd u=\frac14$，所以$V=2\pi\cdot\frac83\cdot\frac14=\frac43\pi$，正是半径$1$的球的体积。这和[极坐标下的二重积分](lesson:math.vector-calculus.polar-double-integrals)例 2 的圆$r=2\cos\theta$是同一个道理。
 
 - id: p7
   tier: thinking
   statement: |
-    半径为$R$的球体积是$\frac43\pi R^3$，它对$R$求导得$4\pi R^2$，正是球面的面积。为什么？用球坐标的体积元解释，再说说圆的面积$\pi R^2$对$R$求导为什么是周长。
+    半径为$R$的球体积是$\frac43\pi R^3$。它对$R$求导得$4\pi R^2$，正是球面的面积。为什么？用球坐标的体积元解释，再说说圆的面积$\pi R^2$对$R$求导为什么是周长。
   hints:
     - |
-      半径从$R$增加到$R+\Delta R$，体积增加的是一层薄球壳。
+      半径从$R$增加到$R+\Delta R$，体积增加的是哪一块？
     - |
-      球坐标下这层壳的体积是$\int_0^{2\pi}\int_0^\pi\int_R^{R+\Delta R}r^2\sin\theta\,\dd r\dd\theta\dd\varphi\approx4\pi R^2\Delta R$。
+      多出的是一层薄球壳。用球坐标写出它的体积，先把两个角积出来，再除以$\Delta R$。体积元里去掉$\dd r$，剩下的$r^2\sin\theta\,\dd\theta\dd\varphi$是什么？
     - |
-      薄壳的体积约等于面积乘厚度，所以体积的变化率是面积。平面上同理：圆半径增加$\Delta R$，多出一圈细环，面积约周长乘$\Delta R$，这正是极坐标的面积元（area element）$r\,\dd r\dd\theta$对$\theta$积一圈。
+      半径从$R$增加到$R+\Delta R$（${\Delta R>0}$），多出的是一层薄球壳。在球坐标下，
+
+      $$
+      V(R+\Delta R)-V(R)=\int_0^{2\pi}\int_0^\pi\int_R^{R+\Delta R}r^2\sin\theta\,\dd r\dd\theta\dd\varphi=4\pi\int_R^{R+\Delta R}r^2\dd r .
+      $$
+
+      壳里$r^2$在$R^2$和$(R+\Delta R)^2$之间。除以$\Delta R$，再令${\Delta R\to0}$，得$4\pi R^2$。半径减小时同样算，所以${V'(R)=4\pi R^2}$。
+
+      它为什么是球面的面积？小盒子有三条棱，沿半径的一条是$\dd r$。另外两条$r\,\dd\theta$和$r\sin\theta\,\dd\varphi$贴着球面，围成球面上的一小块，面积是$r^2\sin\theta\,\dd\theta\dd\varphi$。取${r=R}$，让两个角走遍，合起来就是整个球面的面积，
+
+      $$
+      \int_0^{2\pi}\int_0^\pi R^2\sin\theta\,\dd\theta\dd\varphi=4\pi R^2 .
+      $$
+
+      所以薄壳的体积约等于球面的面积乘上厚度$\Delta R$，体积的变化率就是面积。
+
+      圆也一样。半径从$R$增加到$R+\Delta R$，多出一圈细环。极坐标的面积元（area element）$r\,\dd r\dd\theta$，沿$\theta$积满一圈是$2\pi r\,\dd r$，也就是周长乘宽度。所以细环的面积约是$2\pi R\,\Delta R$，面积$\pi R^2$的变化率是周长$2\pi R$。
   reference: |
     $V(R+\Delta R)-V(R)$是半径在$R$和$R+\Delta R$之间的球壳，球坐标下$=4\pi\int_R^{R+\Delta R}r^2\dd r$。$\Delta R\to0$时除以$\Delta R$趋于$4\pi R^2$，所以$V'(R)=4\pi R^2$。几何上，薄壳近似一张厚度$\Delta R$的球面，体积约面积乘厚度；球坐标体积元里的$r^2\sin\theta\,\dd\theta\dd\varphi$，对角度积满就是半径$r$的球面面积$4\pi r^2$。
 
@@ -119,17 +193,39 @@
 - id: p8
   tier: thinking
   statement: |
-    分别用直角坐标和球坐标计算$\iiint_{\R^3}e^{-(x^2+y^2+z^2)}\dd V$（整个空间上，像平面上的反常二重积分（improper double integral）那样用越来越大的球或立方体去逼近）。只和$r$有关的函数，三重积分可以化成怎样的一元积分？
+    用直角坐标和球坐标各算一次$\iiint_{\R^3}e^{-(x^2+y^2+z^2)}\dd V$。整个空间上的积分，意思和平面上的反常二重积分（improper double integral）一样。用越来越大的球或立方体去逼近，再取极限。
+
+    只和$r$有关的函数，三重积分可以化成怎样的一元积分？
   hints:
     - |
-      直角坐标下被积函数是$e^{-x^2}e^{-y^2}e^{-z^2}$，立方体$[-R,R]^3$上拆成三个一元积分的乘积。
+      直角坐标下，被积函数是$e^{-x^2}e^{-y^2}e^{-z^2}$，在立方体上可以拆开。球坐标下，它是$e^{-r^2}$，在球上先把两个角积出来。
     - |
-      球坐标下角度部分积出$4\pi$，剩下$4\pi\int_0^\infty r^2e^{-r^2}\dd r$；$\int_0^\infty r^2e^{-r^2}\dd r=\frac{\sqrt\pi}4$（见[极坐标下的二重积分](lesson:math.vector-calculus.polar-double-integrals)第 5 题）。
+      立方体$[-R,R]^3$上，积分是${\Bigl(\int_{-R}^Re^{-x^2}\dd x\Bigr)^3}$。半径为$R$的球上，积分是$4\pi\int_0^Rr^2e^{-r^2}\dd r$。后一个的极限，可以用[极坐标下的二重积分](lesson:math.vector-calculus.polar-double-integrals)第 5 题的结果。
     - |
-      两种算法都得$\pi^{3/2}\approx5.568$。一般地，$f$只依赖$r$时，$\iiint f\,\dd V=\int_0^\infty4\pi r^2f(r)\dd r$：把空间切成同心球壳，半径$r$的壳面积是$4\pi r^2$。
+      直角坐标：在立方体$[-R,R]^3$上，三个变量拆开，积分是${\Bigl(\int_{-R}^Re^{-x^2}\dd x\Bigr)^3}$。由[高斯积分](lesson:math.vector-calculus.polar-double-integrals#thm-gaussian)，${R\to\infty}$时它趋于${(\sqrt\pi)^3=\pi^{3/2}}$。
+
+      球坐标：在半径为$R$的球上，积分是
+
+      $$
+      \int_0^{2\pi}\int_0^\pi\int_0^Re^{-r^2}r^2\sin\theta\,\dd r\dd\theta\dd\varphi=4\pi\int_0^Rr^2e^{-r^2}\dd r .
+      $$
+
+      [极坐标下的二重积分](lesson:math.vector-calculus.polar-double-integrals)第 5 题算出${\int_{-\infty}^\infty x^2e^{-x^2}\dd x=\frac{\sqrt\pi}2}$。被积函数是偶函数，所以从$0$积到$\infty$是一半，即$\frac{\sqrt\pi}4$。于是${R\to\infty}$时，球上的积分趋于${4\pi\cdot\frac{\sqrt\pi}4=\pi^{3/2}}$。
+
+      两种算法都得${\pi^{3/2}\approx5.568}$。这是应当的。被积函数为正，立方体$[-R,R]^3$又夹在半径为$R$和$\sqrt3R$的两个球之间，所以两种极限一样。
+
+      一般地，设$f(r)$连续，只和到原点的距离有关。在半径为$R$的球上，两个角的积分总是给出$4\pi$，
+
+      $$
+      \iiint_{r\le R}f(r)\,\dd V=\int_0^R4\pi r^2f(r)\,\dd r .
+      $$
+
+      ${f\ge0}$、右边在${R\to\infty}$时有有限的极限时，整个空间上的积分就是$\int_0^\infty4\pi r^2f(r)\,\dd r$。
+
+      意思是把空间切成一层层同心的薄球壳。半径为$r$的球面，面积是$4\pi r^2$。厚$\dd r$的一层壳，体积就约是$4\pi r^2\,\dd r$，在这一层上$f$的值差不多处处一样。
   reference: |
     直角坐标：立方体$[-R,R]^3$上积分是$\Bigl(\int_{-R}^Re^{-x^2}\dd x\Bigr)^3$，由[高斯积分](lesson:math.vector-calculus.polar-double-integrals)，$R\to\infty$时趋于$(\sqrt\pi)^3=\pi^{3/2}$。
 
     球坐标：半径$R$的球上积分是$\int_0^{2\pi}\int_0^\pi\int_0^Re^{-r^2}r^2\sin\theta\,\dd r\dd\theta\dd\varphi=4\pi\int_0^Rr^2e^{-r^2}\dd r$，$R\to\infty$时趋于$4\pi\cdot\frac{\sqrt\pi}4=\pi^{3/2}$。被积函数为正，球和立方体互相夹住，两种逼近的极限一样，结果一致。
 
-    $f$只依赖到原点的距离时，角度部分总是积出$4\pi$，$\iiint f(r)\,\dd V=\int_0^\infty4\pi r^2f(r)\dd r$：把空间切成同心球壳，半径$r$、厚$\dd r$的壳体积是$4\pi r^2\dd r$。热学里的麦克斯韦速率分布就是这样把速度空间里的三重积分化成对速率的一元积分，多出的$4\pi v^2$正是这个因子。
+    $f$只依赖到原点的距离时，角度部分总是积出$4\pi$，$\iiint f(r)\,\dd V=\int_0^\infty4\pi r^2f(r)\dd r$（要$f\ge0$、右边收敛）：把空间切成同心球壳，半径$r$、厚$\dd r$的壳体积是$4\pi r^2\dd r$。热学里的麦克斯韦速率分布就是这样把速度空间里的三重积分化成对速率的一元积分，多出的$4\pi v^2$正是这个因子。

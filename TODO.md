@@ -1,6 +1,6 @@
 # 待办
 
-截至 2026-12-08，内容批次 27 写完、提交以后。`docs/plan.md` 仍是唯一依据。这里把散在各批记录里、还没做的事集中列出来，每条注明记在 `plan.md` 哪一行。行号是当天的行号；文件改过以后，按原话找。后四段每条末尾的「记在」后面是 plan.md 的行号，同一条记了几处的都列出，括号里是批次或章节。文件路径从仓库根起；`小节:行号` 指那一节的 `lesson.md`，`小节#锚点` 指那一节的锚点，单写的 `:行号`、`#锚点` 指前面刚提到的那个文件或小节。不在仓库里的材料写「备份目录」下的路径，备份目录指 `~/.claude/projects/-Users-sunmoontrain-Principia/c208bdf3-d0ba-40c6-b884-1564d13ba51b/work/`。当天「接下来的批次」以后的四段共 195 条：原有问题 65 条，写代码的待办 23 条，以后写到时做 96 条，待定的决定 11 条。同一天稍后做了模型测试，写回 `plan.md` 以后「待定的决定」多了 1 条（共 196 条、12 条）；2026-12-13 把模型测试的 `bayes` 并进来，这 1 条又去掉了，「原有问题」多了 2 条（现在共 197 条：原有问题 67 条，写代码的待办 23 条，以后写到时做 96 条，待定的决定 11 条），`plan.md` 的行号也变了：这里记的行号，原来在 286 到 338 行的加 19，340 到 2903 行的加 21，2905 到 2921 行的加 26，2922 行以后的加 29；285 行以前的不变。2026-12-13 `plan.md` 又加了批次 28 起用的两段提示词模板：照上面算完以后，落在 3145 到 3179 行的再加 34，3180 行以后的再加 59。
+截至 2026-12-24，内容批次 32 写完、收尾以后。`docs/plan.md` 仍是唯一依据。这里把散在各批记录里、还没做的事集中列出来，每条注明记在 `plan.md` 哪一行。行号是当天的行号；文件改过以后，按原话找。后四段每条末尾的「记在」后面是 plan.md 的行号，同一条记了几处的都列出，括号里是批次或章节。文件路径从仓库根起；`小节:行号` 指那一节的 `lesson.md`，`小节#锚点` 指那一节的锚点，单写的 `:行号`、`#锚点` 指前面刚提到的那个文件或小节。不在仓库里的材料写「备份目录」下的路径，备份目录指 `~/.claude/projects/-Users-sunmoontrain-Principia/c208bdf3-d0ba-40c6-b884-1564d13ba51b/work/`。当天「接下来的批次」以后的四段共 195 条：原有问题 65 条，写代码的待办 23 条，以后写到时做 96 条，待定的决定 11 条。同一天稍后做了模型测试，写回 `plan.md` 以后「待定的决定」多了 1 条（共 196 条、12 条）；2026-12-13 把模型测试的 `bayes` 并进来，这 1 条又去掉了，「原有问题」多了 2 条（现在共 197 条：原有问题 67 条，写代码的待办 23 条，以后写到时做 96 条，待定的决定 11 条），`plan.md` 的行号也变了：这里记的行号，原来在 286 到 338 行的加 19，340 到 2903 行的加 21，2905 到 2921 行的加 26，2922 行以后的加 29；285 行以前的不变。2026-12-13 `plan.md` 又加了批次 28 起用的两段提示词模板：照上面算完以后，落在 3145 到 3179 行的再加 34，3180 行以后的再加 59。
 
 ## 接下来的批次
 
@@ -22,28 +22,23 @@
 - 范围是你 2026-12-13 定的（先数学，原定 35 节）；三份决定稿在 `docs/decisions/batch-29-*.md`，2026-12-14 批的。2026-12-22 写完、审完、收尾完，共 39 节：概率论 23 节、拓扑 15 节、振动与波 1 节。概率论（37 节）、拓扑（27 节）、振动与波（23 节）三个领域都写完了。记录见 plan.md「- 批次 29（」一项，收尾的复核报告是 `docs/reviews/batch-29-closeout.md`。
 - 写的时候拆过四次节（都是你定的）：`surfaces` 拆出 `orientability`，`euler-characteristic` 拆出 `surface-classification`，`multivariate-normal` 拆出 `bivariate-normal`，`random-walks` 拆出 `gamblers-ruin`。
 - 三节超过 60 分钟、你定了留着：`circle-fundamental-group` 61、`moment-generating-functions` 61、`central-limit-theorem` 65。`npm run check` 对它们报「超过 60」是这个决定留下的，60 分钟的上限没有改。
-- 这一批留给以后的（细的都记在 plan.md「- 批次 29（」一项各波的「给后面的节的提醒」里）：
-  - 热学 `brownian-motion`（现在是大纲）：引 `random-walks` 的 `def-random-walk`、`def-rms-distance`、`thm-rw-moments`、`thm-rw-vector`、`thm-rw-diffusion`；E(x²) = 2Dt 是一个方向上的，空间里是 6Dt；「均方根距离」用到就进表、回头在 `random-walks` 补标。
-  - 热学 `maxwell-speed-distribution`（大纲）：`multivariate-normal` 第 7 题已经用麦克斯韦 1860 年的两条假设推出正态，写时回指或换角度。
-  - 微分几何 `gauss-bonnet`（大纲）：引 `euler-characteristic` 的 `def-triangulation`、`def-euler-characteristic`、`thm-chi-invariant`（只有思路）、`thm-rado`、`def-surface-chi`、`thm-surface-chi`；亏格和 2 − 2g 在 `surface-classification`，只能当旁白，要拿它推理就改挂那一节。
 
 ### 批次 30：量子力学 22 节、热学统计力学 18 节（做完了）
 
 - 范围是你 2026-12-22 定的 35 节，起草时拆出 5 节，共 40 节，分九波，列在 plan.md「- 批次 30（」一项。两份决定稿当天批了：`docs/decisions/batch-30-quantum-mechanics.md`、`batch-30-statistical-physics.md`，开头「批准和补充」为准。
-- 这一批没写的 30 节（量子力学 27、热学 3）归批次 31。给后面各节的提醒在两份决定稿开头「批准和补充」里。
 - 概率论会按名字引的定理、锚点，见 `docs/decisions/batch-29-probability.md` 第 4.5 节的表（拆节以后的归属以开头「批准和补充」为准）。
 - 2026-12-23 写完、审完、收尾完。记录见 plan.md「- 批次 30（」一项，收尾的复核报告是 `docs/reviews/batch-30-closeout.md`。
 
-### 批次 31：量子力学剩下的 30 节、热学剩下的 4 节（在写）
+### 批次 31、32：量子力学、热学、微分几何、广义相对论剩下的 71 节（做完了）
 
-- 范围是你 2026-12-23 定的，写完这两个领域就齐了。决定稿分两份：`docs/decisions/batch-31-spin-many-body.md`（角动量、自旋、多粒子，连同热学 3 节，共 17 节）、`batch-31-approximation-scattering.md`（近似方法、跃迁、散射，13 节）。你 2026-12-23 都照推荐批了，另外新建 4 节，共 34 节、8 波：`composite-systems`、`bloch-electrons`、`spin-orbit-coupling`，热学 `white-dwarfs`。大纲已落盘。
-- 随这一批做：「衔接条件」（先在 `bound-states#thm-matching` 一带定锚点）、「有限深方势阱」（锚点现成）进表，`bound-states`、`delta-potential`、`finite-well`、`tunneling` 补标；补标的扫描脚本带上名字里有公式的词和简称。
+- 范围是你 2026-12-23 定的，两批同时写，2026-12-24 写完、审完、收尾完：批次 31 共 34 节（量子力学 30、热学 4），批次 32 共 37 节（微分几何 17、广义相对论 20）。四个领域都齐了。决定稿 `docs/decisions/batch-31-*.md`、`batch-32-*.md`，开头「批准和补充」为准；经过见 plan.md「批次 31、32」一项。
+- 篇幅的线是 130 分钟（你 2026-12-23 定的）：过了才问拆不拆。过线而你定了留着的：`radiative-transitions` 135、`stokes-on-manifolds` 136。贴着线的：`black-holes` 6758 字、`kerr-black-holes` 6759 字，再加一两个字就要重数。
+- 全站还剩抽象代数 23 节、群表示论 19 节（`su2-representations`、`clebsch-gordan` 等的角动量两节已写好，可以写了）。
 
-### 批次 32：微分几何剩下的 17 节、广义相对论剩下的 20 节（在写）
+### 旧小节修订（在做）
 
-- 范围是你 2026-12-23 定的，写完这两个领域就齐了。决定稿分两份：`docs/decisions/batch-32-differential-geometry.md`、`batch-32-general-relativity.md`。和批次 31 互不依赖，同时写。你 2026-12-23 都照推荐批了，另外新建 4 节，共 37 节、14 波：微分几何 `tensor-covariant-derivative`、`integration-on-manifolds`，广义相对论 `gravitational-wave-sources`、`gravitational-lensing`。大纲已落盘，波次以 `batch-32-general-relativity.md` 第 1.2 节的总表为准。
-- 写过 130 分钟要来问你拆不拆的，最可能是 `riemann-curvature`、`black-holes`。
-- 两批写完，全站还剩抽象代数 23 节、群表示论 19 节（`su2-representations`、`clebsch-gordan` 要等批次 31 的角动量两节）。
+- 批次 1 到 27 的 507 节，你 2026-12-23 定「一次改到位」。交代 `docs/briefs/old-revise.md`，各组报告 `docs/reviews/old-<组名>.md`，进度记在 plan.md「旧小节修订」一项。
+- 换题单子写在各组报告里，题目都没有动，全部改完以后攒齐了一起问你。选择题正确字母不均的领域（牛顿力学、光学、狭义相对论等）也留到那时一起调。
 
 ### 计算机（另一条线，见 `docs/cs-plan.md`）
 
@@ -124,10 +119,6 @@
 - `content/physics/oscillations-waves/gas-sound-speed/lesson.md:51`：「一般物质的两种体积模量之比也是比热容比，这里不证」；可加「证明见[麦克斯韦关系]第 5 题」；记在 plan.md:2008（批次 25）
 - `content/physics/oscillations-waves/standing-waves/lesson.md:34`：「射来的波」没写「简谐」；改成「射来的简谐波」，`minutes` 不变；记在 plan.md:2840（批次 27）
 
-#### 广义相对论
-
-- `content/physics/general-relativity/gps-clocks/lesson.md:29`：「地心参考系」只加了锚点，没进表；进表、补标，名字和英文照狭义相对论 `twin-paradox` 第 8 题；记在 plan.md:2413（批次 26）
-
 ## 写代码的待办
 
 - 内容检查拦下 `\dv[`、`\pdv[`：这种写法在页面上显示成乱码，构建和 `check:page` 都不报（批次 30 的 `central-potentials` 出过）；要不要做由用户定（2026-12-23）
@@ -168,39 +159,6 @@
 - 密部、疏部现在只在图注里起名：第二节要用时，先把起名挪进 `sound-waves` 的讲解、加锚点；记在 plan.md:2025（批次 25）
 - 「热接触」「导热壁」：`temperature` 没起名，以后要用的节自己交代或起名；记在 plan.md:1765（批次 24）
 - `heat-kernel:57`（引 `heat-conduction-diffusion:115`、`mean-free-path:64`）和 `content/math/pde/heat-kernel/problems.yaml:156`（第 7 题题干，引 `temperature:51` 的「铁导热快」）引了热学原话：热学改到那几句时一起核；记在 plan.md:2360（批次 26）
-
-### 量子力学
-
-- `radiative-transitions`：接 `larmor-formula`、`dipole-radiation` 的结论，p₀ 是振幅，半经典时 p₀=2|⟨f|qr|i⟩|，数要一致；讲爱因斯坦系数、「简并度相同时吸收和受激辐射的系数相等」和 A/B∝ν³（光学 `lasers` 靠它）；写这一节时做；记在 plan.md:1059（批次 14），1218（批次 17）
-- `spin-precession`：「拉莫尔进动」和「拉莫尔公式」是两回事，不要标成 `larmor-formula` 那个 id；写这一节时做；记在 plan.md:1059（批次 14）
-- `heisenberg-picture`：用到 (e^A)†=e^{A†} 时交代一句（`matrix-exponential` 没讲）；写这一节时做；记在 plan.md:791（批次 8）
-- `aharonov-bohm`：接住 `gauge-potentials` 第 7 题，相位变换的正负号和 φ→φ−∂χ/∂t、A→A+∇χ 配套；写这一节时做；记在 plan.md:1025（批次 13）
-- `fine-structure`：起名精细结构常数，对上 `bohr-model:59` 的 1/137；写这一节时做；记在 plan.md:2297、2399（批次 26）
-- `cross-sections`、`born-approximation`、`partial-waves` 用到「散射角」时：进表，`definedIn` 写 `compton-scattering`；引「约八千分之一」时写铂板；记在 plan.md:2393、2399（批次 26）
-- `radiative-transitions` 用到「频率条件」时：进表；记在 plan.md:2399（批次 26）（「电离能」已由 `hydrogen-energy-levels` 进表）
-- 量子力学 `angular-momentum`：泛称「角动量的量子化」不当玻尔量子化条件的别名，留给这一节处理；写这一节时做；记在 plan.md:2311（批次 26）
-- `born-approximation` ← `greens-functions`：讲成「点源的响应乘源再积分」；那边只验证 e^{±ikr}/(4πr) 都满足方程，取哪个往外走由量子力学定；写这一节时做；记在 plan.md:2680、2845（批次 27）
-- 玻尔磁子进表时：回头补标 `magnetic-force-on-currents:101`、`magnetization:22`（照 plan.md:250）；记在 plan.md:2320（批次 26）
-
-### 广义相对论
-
-- `spacetime-metric`：起名「坐标时」，接局部惯性系，线元是闵可夫斯基的；写这一节时做；记在 plan.md:2225、2298、2416（批次 26）
-- `newtonian-limit`：接 `gravitational-redshift` 的 `#def-gravitational-potential`、引力时间延缓、红移公式；写这一节时做；记在 plan.md:2298、2416（批次 26）
-- `geodesic-deviation`：潮汐力的定量留给它，接 `einstein-equivalence-principle:59`；写这一节时做；记在 plan.md:2292、2416（批次 26）
-- `light-deflection`：偏折角留给它，接新节例 1、误区 2；写这一节时做；记在 plan.md:2292、2416（批次 26）
-- `schwarzschild-solution`：接 `gravitational-redshift` 第 8 题第 3 级提示；写这一节时做；记在 plan.md:2416（批次 26）
-- `cosmological-redshift`：接红移误区 2 和 `noether-theorem` 第 8 题；写这一节时做；记在 plan.md:2416（批次 26）
-- `einstein-field-equations`：「泊松方程」按意思标 `math.pde.poisson-equation`，不标电磁学那条；写这一节时做；记在 plan.md:2681、2847（批次 27）
-
-### 微分几何
-
-- `principal-curvatures`：形状算子对第一基本形式自伴，坐标下的矩阵一般不对称，不能直接套实对称矩阵的谱定理；先取正交规范基，或用 `quadratic-forms` 第 7 题的同时对角化（要用就写进讲解或加前置）；写这一节时做（批次 28）；记在 plan.md:955（批次 12）
-- `stokes-on-manifolds`：「格林公式」「斯托克斯公式」是术语，「高斯公式」是「散度定理」的别名，边界走向照记录；写这一节时照这几条选术语和例子；记在 plan.md:1156（批次 16）
-- `regular-curves`、`regular-surfaces`：说清「正则」和本领域「光滑曲线」「光滑曲面」（一阶正则）的关系，按意思选 id；写这两节时做（批次 28）；记在 plan.md:1157（批次 16）
-- `exterior-derivative`：接住 curl grad = 0、div curl = 0 对应 d²=0，和 `potentials` 那一处；写这一节时做；记在 plan.md:1158（批次 16）
-- `manifolds`：讲「第二可数」时挂 `bases-subspaces`；「黎曼度量」不标拓扑的 `metric`；流形的边界不是 `closure-interior` 的边界；写这一节时做；记在 plan.md:2687（批次 27）
-- 批次 28 写微分几何时：正文用到拓扑的度量、同胚、开集、连续映射，照规矩 C 当旁白标（`math.topology.metric`、`homeomorphism`、`open-set`、`continuous-map` 表里都有），不用再照 plan.md:1919 只括注、列进汇报等以后补；局部等距自己定义，不链拓扑（拓扑这一批没给等距映射起名、加锚点）；黎曼度量、度规不标 `math.topology.metric`（plan.md:2767）；记在 plan.md:2890（批次 27）
-- 「傅科摆」（批次 28）：`covariant-derivative` 的旁白要提傅科摆，由微分几何收尾的写稿员把它进牛顿力学的表（`physics.newtonian-mechanics.foucault-pendulum`），标 `content/physics/newtonian-mechanics/earth-rotation/lesson.md:43` 的定义段（`:42` 是已有的锚点 `def-foucault-pendulum`），补标 `:74`、`:84`；`earth-rotation` 退回 `written`、随批次 28 复核（见上面「接下来的批次」批次 28；微分几何决定稿第 15 条甲）；记在 plan.md:1462（批次 20）
 
 ### 拓扑、群表示论
 

@@ -76,7 +76,7 @@ $$
 
 一个周期里，$a$改变的比例约是:term[哈勃参数]{id="physics.general-relativity.hubble-parameter"}（Hubble parameter）$H$乘上周期。今天的$\frac1H$约是$4\times10^{17}$秒，可见光的周期约$10^{-15}$秒。误差因此只有$10^{-33}$上下。早期的$H$大得多，误差照样小得不必管。
 
-拿它和静态的:term[引力场]{id="physics.general-relativity.gravitational-field"}（gravitational field）对照，差别就清楚了。
+拿它和:term[静态]{id="physics.general-relativity.static-spacetime"}（static）的:term[引力场]{id="physics.general-relativity.gravitational-field"}（gravitational field）对照，差别就清楚了。
 
 | | 两个波峰相隔的$t$ | 两头的钟 | 频率为什么变 |
 | --- | --- | --- | --- |
@@ -405,7 +405,7 @@ $$
 
 一段段加起来，$92$亿年走出了$208$亿光年，平均每走一光年，今天合两光年多。光始终没有超过$c$。
 
-真的宇宙膨胀得不一样。取今天的能量里三成是物质、七成归宇宙学常数（cosmological constant），$H_0$仍取$70$，空间仍取平直的。数值积分得，它今天离我们约$330$亿光年，光走了约$132$亿年。发光时，它离我们约$22$亿光年。
+真的宇宙膨胀得不一样。取今天的能量里三成是物质、七成归:term[宇宙学常数]{id="physics.general-relativity.cosmological-constant"}（cosmological constant），$H_0$仍取$70$，空间仍取平直的。数值积分得，它今天离我们约$330$亿光年，光走了约$132$亿年。发光时，它离我们约$22$亿光年。
 
 这几个参数都是取整的，差一点，得数也差百分之几。算法见[弗里德曼方程](lesson:physics.general-relativity.friedmann-equations)。
 

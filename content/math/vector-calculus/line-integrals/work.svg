@@ -67,6 +67,6 @@
   <path d="M 559.66 183.6 L 552.9 177.74 L 560.29 174.68 Z" style="fill: var(--accent, #2563eb)" />
   <line x1="576.19" y1="131.13" x2="594.21" y2="138.6" style="stroke: var(--accent, #2563eb)" stroke-width="2" />
   <path d="M 601.6 141.66 L 592.68 142.29 L 595.74 134.9 Z" style="fill: var(--accent, #2563eb)" />
-  <text x="530" y="224" text-anchor="middle" fill="currentColor">(<tspan font-style="italic">x</tspan>, <tspan font-style="italic">y</tspan>)：处处垂直，</text>
-  <text x="530" y="242" text-anchor="middle" fill="currentColor">环量为零</text>
+  <text x="530" y="224" text-anchor="middle" fill="currentColor">(<tspan font-style="italic">x</tspan>, <tspan font-style="italic">y</tspan>)：箭头处处</text>
+  <text x="530" y="242" text-anchor="middle" fill="currentColor">和圆垂直</text>
 </svg>

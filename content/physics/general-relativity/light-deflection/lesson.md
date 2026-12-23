@@ -149,7 +149,7 @@ ${b>b_{\mathrm c}}$时，水平线在光子球外面和墙交于一点。光走�
 ${b=b_{\mathrm c}}$时，水平线正好碰到墙顶。墙顶附近，$\frac1{b^2}-W$近似正比于$\bigl(r-\frac32r_{\mathrm s}\bigr)^2$。所以$\dv r\lambda$的大小近似正比于剩下的距离，剩下的距离就按$\lambda$的指数减小，不会成为零。这时$\dv\varphi\lambda$接近一个常数，光也就转了无穷多圈。
 :::
 
-读法：黑洞（black hole）好比一个靶子。靶子的半径不是$r_{\mathrm s}$，是$b_{\mathrm c}$，约$2.6\,r_{\mathrm s}$。光瞄在靶子以内，就回不来了。
+读法：:term[黑洞]{id="physics.general-relativity.black-hole"}（black hole）好比一个靶子。靶子的半径不是$r_{\mathrm s}$，是$b_{\mathrm c}$，约$2.6\,r_{\mathrm s}$。光瞄在靶子以内，就回不来了。
 
 ${b=b_{\mathrm c}}$的光越来越靠近光子球，前面又说光子球上的圆不稳定，这并不矛盾。前面说的光，是在外面一点横着射出的，这里的光斜着往里来。它还要正好瞄在$b_{\mathrm c}$上，多一点就绕出去，少一点就掉进去，不稳定就显在这里。
 
@@ -157,7 +157,7 @@ ${b=b_{\mathrm c}}$的光越来越靠近光子球，前面又说光子球上的�
 
 ### 远处看见的黑影
 
-再问一件看得见的事。黑洞自己不发光，远处的人朝它看去，会看见什么？
+再问一件看得见的事。:term[黑洞]{id="physics.general-relativity.black-hole"}自己不发光，远处的人朝它看去，会看见什么？
 
 :term[度规]{id="physics.general-relativity.spacetime-metric"}里没有$t$，也没有$\dd t$和别的坐标的交叉项。把$t$换成$-t$，度规不变。所以一条光路倒着走，也是光走得通的路。远处的人想知道某个方向上看见什么，就沿这个方向把光路倒着追回去。
 
@@ -431,13 +431,13 @@ $$
 
 一秒差距（parsec）是$3.086\times10^{16}$米。一微角秒是一角秒的百万分之一。都当作不转动。
 
-(1) 两个影子的角直径各是多少？
+(1) 两个:term[影子]{id="physics.general-relativity.black-hole-shadow"}的角直径各是多少？
 
 (2) M87 的质量$6.5\times10^9M_\odot$，就是由这张照片定出来的。那么第（1）问的符合，能不能算检验？
 
 (3) 如果看见的暗斑就是${r=r_{\mathrm s}}$那么大，银河系的那个该张多大的角？
 
-**为什么想到这么做**：:term[黑洞的影子]{id="physics.general-relativity.black-hole-shadow"}只由$\frac{r_{\mathrm s}}D$定。质量和距离都知道，就算得出它。核对的时候要问，质量是从哪里来的。
+**为什么想到这么做**：黑洞的影子只由$\frac{r_{\mathrm s}}D$定。质量和距离都知道，就算得出它。核对的时候要问，质量是从哪里来的。
 
 **推导**：(1) 角直径是$\frac{2b_{\mathrm c}}D$，${b_{\mathrm c}\approx2.598\,r_{\mathrm s}}$。M87 的
 
@@ -463,5 +463,5 @@ M87 的黑洞是银河系那个的一千五百倍重，也在两千倍远的地�
 ## 常见误区
 
 - 「光有质量，所以被太阳吸过去。」[爱因斯坦等效原理与局部惯性系](lesson:physics.general-relativity.einstein-equivalence-principle)那一节说过，光没有质量，照样会弯。退一步，就当光是以$c$飞的小球，照牛顿的引力去算，也只得$\frac{2GM}{c^2b}$，还少一半。
-- 「照片中间的黑影，就是黑洞的视界。」视界（event horizon）在${r=r_{\mathrm s}}$处，影子的半径是$b_{\mathrm c}$，是它的两倍半还多。瞄在两者之间的光，照直线走碰不到视界，却也掉了进去。
+- 「照片中间的黑影，就是:term[黑洞]{id="physics.general-relativity.black-hole"}的:term[视界]{id="physics.general-relativity.event-horizon"}（event horizon）。」视界在${r=r_{\mathrm s}}$处，:term[影子]{id="physics.general-relativity.black-hole-shadow"}的半径是$b_{\mathrm c}$，是它的两倍半还多。瞄在两者之间的光，照直线走碰不到视界，却也掉了进去。
 - 「光一到:term[光子球]{id="physics.general-relativity.photon-sphere"}就会绕圈。」到了那一层，正好垂直于半径走的光，才留在上面转圈。从外面正对着射进来的，一下就穿过去了。:term[瞄准距离]{id="physics.general-relativity.impact-parameter"}比$b_{\mathrm c}$大的，根本到不了那一层。

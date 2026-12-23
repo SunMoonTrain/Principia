@@ -15,7 +15,7 @@ status: reviewed
 
 照牛顿引力，一样东西只要绕着中心转，就掉不进中心去。角动量（angular momentum）筑起一堵墙，越往里越高。彗星贴着太阳急转一个弯又飞走，靠的就是它。
 
-黑洞（black hole）旁边，这堵墙不是越往里越高。它到某一处就到了顶，再往里反而塌下去。
+:term[黑洞]{id="physics.general-relativity.black-hole"}（black hole）旁边，这堵墙不是越往里越高。它到某一处就到了顶，再往里反而塌下去。
 
 塌在哪里？挨着塌口转圈的东西会怎样？
 
@@ -37,7 +37,7 @@ $\frac{\ell^2}{2r^2}$就是那堵墙。绕着转也要用掉动能（kinetic ene
 
 ### 重新算这堵墙
 
-物体在一颗球形天体的外面，或者在不转动的黑洞外面。那里的时空是:term[史瓦西度规]{id="physics.general-relativity.schwarzschild-metric"}（Schwarzschild metric），${r>r_{\mathrm s}}$，$r_{\mathrm s}$是:term[史瓦西半径]{id="physics.general-relativity.schwarzschild-radius"}（Schwarzschild radius）。$r$是:term[面积半径]{id="physics.general-relativity.areal-radius"}（areal radius），也就是一圈的周长除以$2\pi$，不是到中心的距离。
+物体在一颗球形天体的外面，或者在不转动的:term[黑洞]{id="physics.general-relativity.black-hole"}外面。那里的时空是:term[史瓦西度规]{id="physics.general-relativity.schwarzschild-metric"}（Schwarzschild metric），${r>r_{\mathrm s}}$，$r_{\mathrm s}$是:term[史瓦西半径]{id="physics.general-relativity.schwarzschild-radius"}（Schwarzschild radius）。$r$是:term[面积半径]{id="physics.general-relativity.areal-radius"}（areal radius），也就是一圈的周长除以$2\pi$，不是到中心的距离。
 
 设物体合乎:term[测地线假设]{id="physics.general-relativity.geodesic-principle"}（geodesic principle）的条件，自由下落，四周是真空。它的路[总在一张过中心的平面里](lesson:physics.general-relativity.schwarzschild-solution#thm-orbit-plane)，取作${\theta=\frac\pi2}$。沿路又有[两个量不变](lesson:physics.general-relativity.schwarzschild-solution#thm-schwarzschild-conserved)，$\mathcal E$和$\ell$。所以
 
@@ -193,7 +193,7 @@ $\ell$再往上增大，它就连续地增大，要多大有多大。所以$r_+$
 边界情况：
 
 - 天体比$\frac{6GM}{c^2}$大，外面就没有这一条。:term[白矮星]{id="physics.thermal-physics.white-dwarf"}（white dwarf）、太阳都是这样。中子星（neutron star）差不多就在边上。$1.4$个太阳那么重的，算出来是$12.4$千米，星自己的半径约$12$千米。
-- 黑洞转动时，度规不是史瓦西的，这个半径要重算，见[旋转黑洞](lesson:physics.general-relativity.kerr-black-holes)。
+- 黑洞转动时，:term[度规]{id="physics.general-relativity.spacetime-metric"}（metric）不是史瓦西的，这个半径要重算，见[旋转黑洞](lesson:physics.general-relativity.kerr-black-holes)。
 
 ### 圆轨道上的快慢
 
@@ -243,7 +243,7 @@ $$
 
 - 一颗彗星直着撞上中子星，也算。落下的不必是气体，也不必有盘。
 - 从旁边掠过又飞走的，不算。
-- 两颗差不多重的星撞成一颗，不算，那叫并合（merger）。
+- 两颗差不多重的星撞成一颗，不算，那叫:term[并合]{id="physics.general-relativity.merger"}（merger）。
 - 定义里没有说一定发光。不声不响地掉进去，也算。
 
 黑洞没有表面，气体能放出多少？先设它自由下落，$\mathcal E$不变，一点也没有放出。
@@ -304,7 +304,7 @@ ${\ell>\frac{4GM}c}$时有两个根。把${r=\frac{4GM}{c^2}}$代进括号，得
 边界情况：
 
 - 正好${\ell=\frac{4GM}c}$时，物体越来越慢地靠近${r=\frac{4GM}{c^2}}$的圆，绕上无数圈，永远不到。
-- 真的东西在远处总有一点速度$v$，分界就挪动一点点，挪动的比例约是$\frac{v^2}{c^2}$。由它可以算出，黑洞能直接吞掉多宽的一束尘埃，见第 6 题。
+- 真的东西在远处总有一点速度$v$，分界就挪动一点点，挪动的比例约是$\frac{v^2}{c^2}$。由它可以算出，:term[黑洞]{id="physics.general-relativity.black-hole"}能直接吞掉多宽的一束尘埃，见第 6 题。
 - ${\mathcal E<1}$的物体到不了极远处。水平线夹在谷底和墙顶之间，物体又在墙外，$r$就在两个转折点（turning point）之间来回。这和椭圆轨道相仿。
 
 ### 轨道是什么形状
@@ -385,7 +385,7 @@ sliders:
 
 取${c=2.998\times10^8\,\mathrm{m/s}}$。太阳的质量${M_\odot=1.989\times10^{30}\,\mathrm{kg}}$，${\frac{GM_\odot}{c^2}=1.477}$千米。一年是$3.156\times10^7$秒。
 
-(1) 靠:term[吸积]{id="physics.general-relativity.accretion"}供能时，物质转到不转动的黑洞的:term[最内稳定圆轨道]{id="physics.general-relativity.isco"}为止。途中丢掉的能量全都变成光，传到极远处。一年要落进多少？靠氢聚变成氦，一年要烧掉多少？
+(1) 靠:term[吸积]{id="physics.general-relativity.accretion"}供能时，物质转到不转动的:term[黑洞]{id="physics.general-relativity.black-hole"}的:term[最内稳定圆轨道]{id="physics.general-relativity.isco"}为止。途中丢掉的能量全都变成光，传到极远处。一年要落进多少？靠氢聚变成氦，一年要烧掉多少？
 
 (2) 一天之内就变，说明发光的地方有多大？放得下吗？
 
@@ -451,7 +451,7 @@ $$
 
 ## 常见误区
 
-- 「黑洞旁边，什么都会被吸进去。」离得远，两条曲线几乎重合，照样稳稳地转圈。太阳换成一样重的黑洞，地球的轨道一点不变。
+- 「:term[黑洞]{id="physics.general-relativity.black-hole"}旁边，什么都会被吸进去。」离得远，两条曲线几乎重合，照样稳稳地转圈。太阳换成一样重的黑洞，地球的轨道一点不变。
 
   要当心的有两种。一种是正在往里走、角动量又太小的，不管从多远处来，墙都挡不住。一种是挨得太近的，没有稳定的圆轨道可走。
 - 「:term[最内稳定圆轨道]{id="physics.general-relativity.isco"}就是黑洞的边缘。」它在$3r_{\mathrm s}$处，那里没有面，也没有墙。飞船到了它里面，只要还在$r_{\mathrm s}$外面，发动机够强，照样出得来。往外飞得够快的石头，不用发动机也出得来。

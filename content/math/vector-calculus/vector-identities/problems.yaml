@@ -1,82 +1,137 @@
 - id: p1
   tier: easy
   statement: |
-    求$f=x^2y^2+z^4$在点$(1,1,1)$处的$\lap f$。
+    求${f=x^2y^2+z^4}$在点$(1,1,1)$处的$\lap f$。
   answer:
     type: number
     value: 16
   hints:
     - |
-      $\lap f=f_{xx}+f_{yy}+f_{zz}$。
+      ${\lap f=f_{xx}+f_{yy}+f_{zz}}$。
     - |
-      $f_{xx}=2y^2$，$f_{yy}=2x^2$，$f_{zz}=12z^2$。
+      ${f_{xx}=2y^2}$，${f_{yy}=2x^2}$，${f_{zz}=12z^2}$。代入$(1,1,1)$再相加。
     - |
-      在$(1,1,1)$处是$2+2+12=16$。
+      在$(1,1,1)$处，${\lap f=2+2+12=16}$。
   solution: |
-    $\lap f=2y^2+2x^2+12z^2$，在$(1,1,1)$处是$16$。
+    ${\lap f=2y^2+2x^2+12z^2}$，在$(1,1,1)$处是${2+2+12=16}$。
 
 - id: p2
   tier: easy
   statement: |
-    $f=xyz$，$\vb F=(x,y,z)$。求$\divg(f\vb F)$在点$(1,1,2)$处的值。
+    ${f=xyz}$，${\vb F=(x,y,z)}$。求$\divg(f\vb F)$在点$(1,1,2)$处的值。
   answer:
     type: number
     value: 12
   hints:
     - |
-      用乘积法则$\divg(f\vb F)=f\,\divg\vb F+\nabla f\cdot\vb F$，或者直接写出$f\vb F$再求散度。
+      用乘积法则${\divg(f\vb F)=f\,\divg\vb F+\nabla f\cdot\vb F}$。也可以直接写出$f\vb F$再求散度。
     - |
-      $\divg\vb F=3$，$\nabla f=(yz,xz,xy)$，$\nabla f\cdot\vb F=3xyz$。
+      ${\divg\vb F=3}$，${\nabla f=(yz,xz,xy)}$。再求$\nabla f\cdot\vb F$。
     - |
-      $\divg(f\vb F)=3xyz+3xyz=6xyz$，在$(1,1,2)$处是$12$。
+      ${\nabla f\cdot\vb F=3xyz}$，所以${\divg(f\vb F)=3xyz+3xyz=6xyz}$。在$(1,1,2)$处是$12$。
   solution: |
-    $\divg(f\vb F)=f\,\divg\vb F+\nabla f\cdot\vb F=3xyz+(yz\cdot x+xz\cdot y+xy\cdot z)=6xyz$，在$(1,1,2)$处是$12$。
+    由乘积法则，
+
+    $$
+    \begin{aligned}
+    \divg(f\vb F)&=f\,\divg\vb F+\nabla f\cdot\vb F\\
+    &=3xyz+(yz\cdot x+xz\cdot y+xy\cdot z)=6xyz ,
+    \end{aligned}
+    $$
+
+    在$(1,1,2)$处是$12$。
+
+    直接算也一样：${f\vb F=(x^2yz,\ xy^2z,\ xyz^2)}$，三项偏导数都是$2xyz$，加起来是$6xyz$。
 
 - id: p3
   tier: medium
   statement: |
-    常数$a$取多少时，$f=x^3+axy^2$是平面上的调和函数？
+    常数$a$取多少时，${f=x^3+axy^2}$是整个平面上的调和函数？
   answer:
     type: number
     value: -3
   hints:
     - |
-      调和函数满足$\lap f=f_{xx}+f_{yy}=0$。
+      平面上的调和函数处处满足${\lap f=f_{xx}+f_{yy}=0}$。
     - |
-      $f_{xx}=6x$，$f_{yy}=2ax$。
+      ${f_{xx}=6x}$，${f_{yy}=2ax}$。它们的和要对所有$x$都是零。
     - |
-      $(6+2a)x=0$对所有$x$成立，$a=-3$。
+      要${(6+2a)x=0}$对所有$x$成立，只有${6+2a=0}$。所以${a=-3}$。
   solution: |
-    $\lap f=6x+2ax=(6+2a)x$，处处为零当且仅当$a=-3$。
+    ${\lap f=6x+2ax=(6+2a)x}$，它处处为零当且仅当${a=-3}$。
 
 - id: p4
   tier: medium
   statement: |
-    $\vb F=(z,x,y)$，$\vb G=(x,y,z)$。求$\divg(\vb F\times\vb G)$在点$(1,2,3)$处的值。
+    ${\vb F=(z,x,y)}$，${\vb G=(x,y,z)}$。求$\divg(\vb F\times\vb G)$在点$(1,2,3)$处的值。
   answer:
     type: number
     value: 6
   hints:
     - |
-      可以用乘积法则$\divg(\vb F\times\vb G)=\vb G\cdot(\curl\vb F)-\vb F\cdot(\curl\vb G)$，也可以先求叉积再求散度。
+      可以用乘积法则${\divg(\vb F\times\vb G)=\vb G\cdot(\curl\vb F)-\vb F\cdot(\curl\vb G)}$，也可以先求叉积再求散度。
     - |
-      $\curl\vb F=(1,1,1)$，$\curl\vb G=\vb 0$。
+      先求两个旋度：${\curl\vb F=(1,1,1)}$，${\curl\vb G=\vb 0}$。
     - |
-      $\divg(\vb F\times\vb G)=x+y+z$，在$(1,2,3)$处是$6$。
+      ${\divg(\vb F\times\vb G)=(x,y,z)\cdot(1,1,1)-0=x+y+z}$，在$(1,2,3)$处是$6$。
   solution: |
-    $\curl\vb F=(1,1,1)$，$\curl\vb G=\vb 0$，所以$\divg(\vb F\times\vb G)=(x,y,z)\cdot(1,1,1)-0=x+y+z=6$。直接算：$\vb F\times\vb G=(xz-y^2,\ xy-z^2,\ yz-x^2)$，散度是$z+x+y$，一致。
+    ${\curl\vb F=(1,1,1)}$，${\curl\vb G=\vb 0}$，所以
+
+    $$
+    \divg(\vb F\times\vb G)=(x,y,z)\cdot(1,1,1)-0=x+y+z ,
+    $$
+
+    在$(1,2,3)$处是$6$。
+
+    直接算：${\vb F\times\vb G=(xz-y^2,\ xy-z^2,\ yz-x^2)}$，散度是${z+x+y}$，一致。
 
 - id: p5
   tier: hard
   statement: |
-    $f$在点$\vb p$附近有连续的二阶偏导数。用二阶泰勒公式（Taylor's formula，见[多元泰勒公式与黑塞矩阵](lesson:math.vector-calculus.taylor-multivariable)）证明：以$\vb p$为圆心、$r$为半径的圆上$f$的平均值${\frac1{2\pi}\int_0^{2\pi}f\bigl(\vb p+r(\cos\theta,\sin\theta)\bigr)\dd\theta}$等于$f(\vb p)+\frac{r^2}4\lap f(\vb p)$，误差比$r^2$小得多。
+    $f$在点$\vb p$附近有连续的二阶偏导数。以$\vb p$为圆心、$r$为半径的圆上，$f$的平均值是
+
+    $$
+    \frac1{2\pi}\int_0^{2\pi}f\bigl(\vb p+r(\cos\theta,\sin\theta)\bigr)\dd\theta .
+    $$
+
+    用二阶泰勒公式（Taylor's formula，见[多元泰勒公式与黑塞矩阵](lesson:math.vector-calculus.taylor-multivariable#thm-taylor)）证明：它等于$f(\vb p)+\frac{r^2}4\lap f(\vb p)$，误差比$r^2$小得多。
   hints:
     - |
-      记$h=r\cos\theta$、$k=r\sin\theta$，在$\vb p$处展开：$f\approx f+f_xh+f_yk+\frac12(f_{xx}h^2+2f_{xy}hk+f_{yy}k^2)$。
+      记${h=r\cos\theta}$、${k=r\sin\theta}$，展开到二次项。再逐项对$\theta$求平均。
     - |
-      对$\theta$平均：$\cos\theta$、$\sin\theta$、$\cos\theta\sin\theta$的平均值都是$0$，$\cos^2\theta$、$\sin^2\theta$的平均值都是$\frac12$。
+      平均以后：
+
+      - $\cos\theta$、$\sin\theta$和$\cos\theta\sin\theta$都变成零；
+      - $\cos^2\theta$和$\sin^2\theta$都变成$\frac12$。
+
+      最后要说明余项平均以后仍比$r^2$小得多。
     - |
-      平均值是$f(\vb p)+\frac12\bigl(f_{xx}\frac{r^2}2+f_{yy}\frac{r^2}2\bigr)=f(\vb p)+\frac{r^2}4(f_{xx}+f_{yy})$。泰勒公式的余项比${h^2+k^2=r^2}$小得多，平均以后仍然比$r^2$小得多。
+      记${h=r\cos\theta}$、${k=r\sin\theta}$。由二阶泰勒公式，
+
+      $$
+      \begin{aligned}
+      f\bigl(\vb p+(h,k)\bigr)&=f+f_xh+f_yk\\
+      &\quad+\frac12\bigl(f_{xx}h^2+2f_{xy}hk+f_{yy}k^2\bigr)+\rho(h,k),
+      \end{aligned}
+      $$
+
+      右边的$f$和各偏导数都在$\vb p$处取值，是常数。余项满足：${(h,k)\to(0,0)}$时${\frac{\rho(h,k)}{h^2+k^2}\to0}$。
+
+      让$\theta$转一整圈，逐项算平均值：
+
+      - $\cos\theta$和$\sin\theta$的积分是零，所以两个一次项的平均值是零。
+      - ${\cos\theta\sin\theta=\frac12\sin2\theta}$，积分也是零，所以$hk$的平均值是零。
+      - ${\cos^2\theta=\frac{1+\cos2\theta}2}$，${\sin^2\theta=\frac{1-\cos2\theta}2}$，平均值都是$\frac12$。所以$h^2$、$k^2$的平均值都是$\frac{r^2}2$。
+
+      于是除了余项，圆上的平均值是
+
+      $$
+      f(\vb p)+\frac12\Bigl(f_{xx}\frac{r^2}2+f_{yy}\frac{r^2}2\Bigr)=f(\vb p)+\frac{r^2}4\lap f(\vb p) .
+      $$
+
+      再看余项。在圆上${h^2+k^2=r^2}$。任给${\varepsilon>0}$，照余项的性质，只要$r$足够小，圆上每一点都有${|\rho|\le\varepsilon r^2}$。
+
+      平均以后，它的绝对值仍不超过$\varepsilon r^2$。$\varepsilon$可以任意小，所以误差比$r^2$小得多。
   reference: |
     由二阶泰勒公式，$f(\vb p+(h,k))=f+f_xh+f_yk+\frac12(f_{xx}h^2+2f_{xy}hk+f_{yy}k^2)+o(h^2+k^2)$，各导数在$\vb p$处取值。代入$h=r\cos\theta$、$k=r\sin\theta$，对$\theta$从$0$到$2\pi$积分再除以$2\pi$。
 
@@ -87,14 +142,46 @@
 - id: p6
   tier: hard
   statement: |
-    向量场$\vb F$的各分量有连续的二阶偏导数。证明$\curl(\curl\vb F)=\nabla(\divg\vb F)-\lap\vb F$；由此说明，无散场的旋度的旋度等于$-\lap\vb F$。
+    向量场$\vb F$的各分量有连续的二阶偏导数。证明${\curl(\curl\vb F)=\nabla(\divg\vb F)-\lap\vb F}$。
+
+    由此说明，无散场的旋度的旋度等于$-\lap\vb F$。
   hints:
     - |
-      两边的三个分量地位相同，只证第一个分量。$\curl\vb F=(R_y-Q_z,\ P_z-R_x,\ Q_x-P_y)$。
+      两边都是向量，逐个分量比。记${\vb F=(P,Q,R)}$，三个分量地位相同，先证第一个。
     - |
-      $\curl(\curl\vb F)$的第一个分量是$\pdv{}y(Q_x-P_y)-\pdv{}z(P_z-R_x)=Q_{xy}+R_{xz}-P_{yy}-P_{zz}$。
+      ${\curl\vb F=(R_y-Q_z,\ P_z-R_x,\ Q_x-P_y)}$。对它再求一次旋度，第一个分量是
+
+      $$
+      \pdv{}y(Q_x-P_y)-\pdv{}z(P_z-R_x) .
+      $$
+
+      右边的第一个分量也展开，两边比较。
     - |
-      右边第一个分量是$\pdv{}x(P_x+Q_y+R_z)-(P_{xx}+P_{yy}+P_{zz})=Q_{yx}+R_{zx}-P_{yy}-P_{zz}$，由施瓦茨定理和左边相等。$\divg\vb F=0$时第一项消失，只剩$-\lap\vb F$。
+      记${\vb F=(P,Q,R)}$，则${\curl\vb F=(R_y-Q_z,\ P_z-R_x,\ Q_x-P_y)}$。
+
+      左边的第一个分量，是第三个分量对$y$求导，减去第二个分量对$z$求导：
+
+      $$
+      \begin{aligned}
+      \pdv{}y(Q_x-P_y)-\pdv{}z(P_z-R_x)
+      =Q_{xy}-P_{yy}-P_{zz}+R_{xz} .
+      \end{aligned}
+      $$
+
+      右边的第一个分量是
+
+      $$
+      \begin{aligned}
+      &\pdv{}x(P_x+Q_y+R_z)-(P_{xx}+P_{yy}+P_{zz})\\
+      &=Q_{yx}+R_{zx}-P_{yy}-P_{zz} ,
+      \end{aligned}
+      $$
+
+      两个$P_{xx}$抵消了。二阶偏导数连续，由施瓦茨定理（Schwarz's theorem），${Q_{xy}=Q_{yx}}$，${R_{xz}=R_{zx}}$，所以两边相等。
+
+      另两个分量，把${x\to y\to z\to x}$、${P\to Q\to R\to P}$同时轮换一位。旋度、散度、拉普拉斯算子的式子轮换以后都不变样，所以证法完全相同。
+
+      无散场处处有${\divg\vb F=0}$。常数的梯度是零向量，所以${\nabla(\divg\vb F)=\vb 0}$，恒等式只剩${\curl(\curl\vb F)=-\lap\vb F}$。
   reference: |
     记$\vb G=\curl\vb F=(R_y-Q_z,\ P_z-R_x,\ Q_x-P_y)$。$\curl\vb G$的第一个分量是$\pdv{}y G_3-\pdv{}z G_2=(Q_x-P_y)_y-(P_z-R_x)_z=Q_{xy}-P_{yy}-P_{zz}+R_{xz}$。
 
@@ -105,32 +192,92 @@
 - id: p7
   tier: thinking
   statement: |
-    不去硬找，先判断：(1) 有没有函数$f$使$\nabla f=(y,-x,0)$？(2) 有没有向量场$\vb G$使$\curl\vb G=(x,y,z)$？(3) 有没有向量场$\vb G$使$\curl\vb G=(y,z,x)$？能判断的说出理由；判断不了的，试着找一个。
+    不去硬找，先判断下面三问。能判断的说出理由，判断不了的，试着找一个。
+
+    （1）有没有函数$f$，使${\nabla f=(y,-x,0)}$？
+
+    （2）有没有各分量有连续的二阶偏导数的向量场$\vb G$，使${\curl\vb G=(x,y,z)}$？
+
+    （3）有没有这样的向量场$\vb G$，使${\curl\vb G=(y,z,x)}$？
   hints:
     - |
-      梯度场一定是无旋场，旋度场一定是无散场：先算旋度、散度，看必要条件满不满足。
+      讲解里有两个恒等式。它们给出的都是必要条件，先看条件满不满足。
     - |
-      $(y,-x,0)$的旋度是$(0,0,-2)\ne\vb 0$；$(x,y,z)$的散度是$3\ne0$；$(y,z,x)$的散度是$0$，必要条件满足，但还要找出$\vb G$才能下结论。
-    - |
-      (1)、(2) 都没有。(3) 试$\vb G=(0,\ Q,\ R)$：要$Q_x-0=x$、$0-R_x=z$、$R_y-Q_z=y$，可以取$Q=\frac{x^2}2$、$R=\frac{y^2}2-xz$。
-  reference: |
-    (1) 没有：梯度场是无旋场，而$(y,-x,0)$的旋度是$(0,0,-1-1)=(0,0,-2)\ne\vb 0$。(2) 没有：旋度场是无散场，而$\divg(x,y,z)=3\ne0$。
+      （1）求$(y,-x,0)$的旋度。
 
-    (3) $\divg(y,z,x)=0$，必要条件满足，可这只是必要条件，要找出来才算数。试$\vb G=(0,Q,R)$：$\curl\vb G=(R_y-Q_z,\ -R_x,\ Q_x)$，要它等于$(y,z,x)$，就要$Q_x=x$、$R_x=-z$、$R_y-Q_z=y$。取$Q=\frac{x^2}2$、$R=\frac{y^2}2-xz$，验算$R_y-Q_z=y$，成立，所以$\vb G=\bigl(0,\frac{x^2}2,\frac{y^2}2-xz\bigr)$满足要求。
+      （2）（3）求$(x,y,z)$和$(y,z,x)$的散度。
+
+      条件满足，还不能说就有。这时可以先设$\vb G$的第一个分量是零，再去凑另外两个。
+    - |
+      （1）没有。假如有这样的$f$，它的一阶偏导数就是$(y,-x,0)$的三个分量，二阶偏导数都是常数，当然连续。由梯度的旋度为零，$(y,-x,0)$的旋度应当是零向量。可它的旋度是${(0,0,-1-1)=(0,0,-2)}$，矛盾。
+
+      （2）没有。假如有这样的$\vb G$，由旋度的散度为零，$(x,y,z)$的散度应当处处为零。可它是${1+1+1=3}$，矛盾。
+
+      （3）有。$(y,z,x)$的散度是${0+0+0=0}$，没有矛盾。但这只是必要条件，要真的找出一个才算数。
+
+      设${\vb G=(0,Q,R)}$，则${\curl\vb G=(R_y-Q_z,\ -R_x,\ Q_x)}$。它要等于$(y,z,x)$，就是
+
+      $$
+      R_y-Q_z=y,\qquad -R_x=z,\qquad Q_x=x .
+      $$
+
+      由第三式，取${Q=\frac{x^2}2}$，它不含$z$，所以${Q_z=0}$。由第二式，$R$是$-xz$加上一个不含$x$的函数。第一式成了${R_y=y}$，所以取${R=\frac{y^2}2-xz}$。
+
+      三个式子都满足，${\vb G=\bigl(0,\ \frac{x^2}2,\ \frac{y^2}2-xz\bigr)}$就是一个。它不是唯一的：再加上任何一个（二阶偏导数连续的）函数的梯度，旋度不变。
+
+      两种判断不一样。说「没有」，一个必要条件不满足就够了。说「有」，要么找出一个来，要么另有定理保证。
+  reference: |
+    （1）没有：梯度场是无旋场，而$(y,-x,0)$的旋度是$(0,0,-1-1)=(0,0,-2)\ne\vb 0$。（2）没有：旋度场是无散场，而$\divg(x,y,z)=3\ne0$。
+
+    （3）$\divg(y,z,x)=0$，必要条件满足，可这只是必要条件，要找出来才算数。试$\vb G=(0,Q,R)$：$\curl\vb G=(R_y-Q_z,\ -R_x,\ Q_x)$，要它等于$(y,z,x)$，就要$Q_x=x$、$R_x=-z$、$R_y-Q_z=y$。取$Q=\frac{x^2}2$、$R=\frac{y^2}2-xz$，验算$R_y-Q_z=y$，成立，所以$\vb G=\bigl(0,\frac{x^2}2,\frac{y^2}2-xz\bigr)$满足要求。
 
     恒等式给出的是「不可能」的判据，判断「可能」要么构造出来，要么用以后讲的定理（在合适的区域上，无旋场是梯度场，无散场是旋度场）。
 
 - id: p8
   tier: thinking
   statement: |
-    只依赖到原点距离$r$的函数$f(r)$，在原点以外什么时候是调和函数？分别在平面上和空间里回答，并说说$\frac1r$和平方反比的引力有什么关系。
+    函数$f(r)$只依赖到原点的距离$r$，${r>0}$时有连续的二阶导数。它在原点以外什么时候是调和函数？分别在平面上和空间里回答。
+
+    再说说$\frac1r$和平方反比的引力有什么关系。
   hints:
     - |
-      由链式法则（chain rule），$\pdv{}xf(r)=f'(r)\frac xr$；再对$x$求一次导，三个（或两个）方向加起来。
+      用一元的链式法则（chain rule）求$\pdv{}xf(r)$，再对$x$求一次导。把两个或三个方向加起来，$\lap f$就只含$r$。
     - |
-      空间里$\lap f=f''+\frac2rf'$，平面上$\lap f=f''+\frac1rf'$。
+      ${\pdv{}xf(r)=f'(r)\frac xr}$。加起来以后，平面上${\lap f=f''+\frac1rf'}$，空间里${\lap f=f''+\frac2rf'}$。
+
+      令它为零。两边乘以$r$或$r^2$，左边就成了某个式子的导数。
     - |
-      空间里$f''+\frac2rf'=0$，即$(r^2f')'=0$，解是$f=a+\frac br$；平面上$(rf')'=0$，解是$f=a+b\ln r$。$\nabla\frac1r=-\frac{\vb r}{r^3}$正是平方反比的场，它在原点以外无散，所以$\frac1r$在那里调和。
+      先求导。${r=\sqrt{x^2+y^2+z^2}}$，所以${\pdv rx=\frac xr}$，平面上也是这样。于是${\pdv{}xf(r)=f'\frac xr}$。再对$x$求一次导：
+
+      $$
+      \pdv{^2}{x^2}f(r)=f''\frac{x^2}{r^2}+f'\Bigl(\frac1r-\frac{x^2}{r^3}\Bigr) .
+      $$
+
+      另外的方向同样。加起来时，平方和正好是$r^2$。
+
+      平面上有两个方向：
+
+      $$
+      \lap f=f''+f'\Bigl(\frac2r-\frac1r\Bigr)=f''+\frac1rf'=\frac1r(rf')' .
+      $$
+
+      它为零，就是$rf'$等于一个常数$b$。这时${f'=\frac br}$，所以${f=a+b\ln r}$。
+
+      空间里有三个方向：
+
+      $$
+      \lap f=f''+f'\Bigl(\frac3r-\frac1r\Bigr)=f''+\frac2rf'=\frac1{r^2}(r^2f')' .
+      $$
+
+      它为零，就是$r^2f'$等于一个常数，把它记作$-b$。这时${f'=-\frac b{r^2}}$，所以${f=a+\frac br}$。
+
+      这里$a$、$b$是任意常数。每一步都可以倒推，所以在原点以外调和的$f(r)$恰好是这些。
+
+      和引力的关系：由例 2（取${\vb r'=\vb 0}$），${\nabla\frac1r=-\frac{\vb r}{r^3}}$。它处处指着原点，大小是$\frac1{r^2}$，正是放在原点的质点的引力场的样子，只差一个正的常数倍。
+
+      $\frac1r$在原点以外调和，就是${\divg\bigl(\nabla\frac1r\bigr)=0}$。所以平方反比的场在空着的地方是无散场，既不冒也不吸。源只在原点，$\frac1r$在那里没有定义。
+
+      换成平面，对应的是${\nabla\ln r=\frac{\vb r}{r^2}}$，大小是$\frac1r$。平面上原点以外无散、又沿半径方向只依赖$r$的场，是一次方反比，不是平方反比。
   reference: |
     $\pdv{}x f(r)=f'\frac xr$，$\pdv{^2}{x^2}f(r)=f''\frac{x^2}{r^2}+f'\bigl(\frac1r-\frac{x^2}{r^3}\bigr)$。空间里三个方向相加，$\lap f=f''+f'\bigl(\frac3r-\frac1r\bigr)=f''+\frac2rf'$；平面上两个方向相加，$\lap f=f''+\frac1rf'$。
 

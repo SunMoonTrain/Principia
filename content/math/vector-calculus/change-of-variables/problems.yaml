@@ -1,82 +1,141 @@
 - id: p1
   tier: easy
   statement: |
-    $x=2u+v$，$y=u-3v$。求雅可比行列式$\frac{\partial(x,y)}{\partial(u,v)}$。
+    ${x=2u+v}$，${y=u-3v}$。求雅可比行列式$\frac{\partial(x,y)}{\partial(u,v)}$。
   answer:
     type: number
     value: -7
   hints:
     - |
-      $\frac{\partial(x,y)}{\partial(u,v)}=\det\begin{pmatrix}x_u&x_v\\y_u&y_v\end{pmatrix}$。
+      照定义，${\frac{\partial(x,y)}{\partial(u,v)}=\det\begin{pmatrix}x_u&x_v\\y_u&y_v\end{pmatrix}}$。
     - |
-      $x_u=2$，$x_v=1$，$y_u=1$，$y_v=-3$。
+      求四个偏导数，第一行是$(2,\ 1)$，第二行是$(1,\ -3)$。
     - |
-      $2\cdot(-3)-1\cdot1=-7$。
+      行列式是${2\cdot(-3)-1\cdot1=-7}$。
   solution: |
-    $\det\begin{pmatrix}2&1\\1&-3\end{pmatrix}=-6-1=-7$。
+    ${\frac{\partial(x,y)}{\partial(u,v)}=\det\begin{pmatrix}2&1\\1&-3\end{pmatrix}=-6-1=-7}$。
+
+    这个变换把面积处处放大$7$倍，负号说明它还把图形翻了个面。
 
 - id: p2
   tier: easy
   statement: |
-    用换元$x=3u$、$y=2v$求椭圆$\frac{x^2}9+\frac{y^2}4\le1$的面积。
+    用换元${x=3u}$、${y=2v}$，求椭圆${\frac{x^2}9+\frac{y^2}4\le1}$的面积。（可以填精确的式子，也可以保留两位小数）
   answer:
     type: number
     value: 6*pi
+  tolerance: { abs: 0.005 }
   hints:
     - |
-      换元后区域变成单位圆盘$u^2+v^2\le1$。
+      换元以后，区域变成$uv$平面上的什么图形？面积放大多少倍？
     - |
-      $\frac{\partial(x,y)}{\partial(u,v)}=\det\begin{pmatrix}3&0\\0&2\end{pmatrix}=6$。
+      区域变成单位圆盘${u^2+v^2\le1}$。雅可比行列式是${\frac{\partial(x,y)}{\partial(u,v)}=\det\begin{pmatrix}3&0\\0&2\end{pmatrix}=6}$。
     - |
-      面积$=\iint_{u^2+v^2\le1}6\,\dd u\dd v=6\pi\approx18.85$。
+      面积是${\iint_{u^2+v^2\le1}6\,\dd u\dd v=6\pi\approx18.85}$。
   solution: |
-    $\frac{\partial(x,y)}{\partial(u,v)}=6$，面积$=6\cdot\pi=6\pi$。一般地，半轴为$a$、$b$的椭圆面积是$\pi ab$。
+    代入以后，${\frac{x^2}9+\frac{y^2}4=u^2+v^2}$，所以椭圆是单位圆盘的像。${\frac{\partial(x,y)}{\partial(u,v)}=6}$，面积是${6\cdot\pi=6\pi\approx18.85}$。
+
+    一般地，半轴为$a$、$b$的椭圆面积是$\pi ab$。
 
 - id: p3
   tier: medium
   statement: |
-    $D$是第一象限里由曲线$xy=1$、$xy=2$和直线$y=x$、$y=3x$围成的区域。用换元$u=xy$、$v=\frac yx$求$D$的面积。
+    $D$是第一象限里的一块区域，由两条曲线和两条直线围成。曲线是${xy=1}$和${xy=2}$。直线是${y=x}$和${y=3x}$。
+
+    用换元${u=xy}$、${v=\frac yx}$求$D$的面积。（可以填精确的式子，也可以保留三位小数）
   answer:
     type: number
     value: ln(3)/2
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      新区域是矩形$1\le u\le2$、$1\le v\le3$。手里只有$u$、$v$用$x$、$y$表示的式子，先算$\frac{\partial(u,v)}{\partial(x,y)}$。
+      新区域是一个矩形。手里只有用$x$、$y$表示新变量的式子，先算$\frac{\partial(u,v)}{\partial(x,y)}$。
     - |
-      $\frac{\partial(u,v)}{\partial(x,y)}=\det\begin{pmatrix}y&x\\-\frac y{x^2}&\frac1x\end{pmatrix}=\frac yx+\frac yx=2v$，所以$\left|\frac{\partial(x,y)}{\partial(u,v)}\right|=\frac1{2v}$。
+      新区域是${1\le u\le2}$、${1\le v\le3}$。
+
+      $$
+      \frac{\partial(u,v)}{\partial(x,y)}=\det\begin{pmatrix}y&x\\-\frac y{x^2}&\frac1x\end{pmatrix}=\frac yx+\frac yx=2v .
+      $$
+
+      换元公式里要的是它的倒数。
     - |
-      面积$=\int_1^2\int_1^3\frac1{2v}\dd v\dd u=1\cdot\frac12\ln3=\frac{\ln3}2\approx0.549$。
+      ${\left|\frac{\partial(x,y)}{\partial(u,v)}\right|=\frac1{2v}}$，面积是
+
+      $$
+      \int_1^2\int_1^3\frac1{2v}\dd v\dd u=1\cdot\frac12\ln3=\frac{\ln3}2\approx0.549 .
+      $$
   solution: |
-    $\frac{\partial(u,v)}{\partial(x,y)}=2v$，面积$=\int_1^2\int_1^3\frac{\dd v}{2v}\dd u=\frac{\ln3}2\approx0.549$。
+    换到新变量，两条曲线是${u=1}$和${u=2}$。两条直线是${v=1}$和${v=3}$。所以新区域是矩形。
+
+    第一象限里${x=\sqrt{u/v}}$、${y=\sqrt{uv}}$，所以换元是一对一的。
+
+    ${\frac{\partial(u,v)}{\partial(x,y)}=2v}$，取倒数得$\frac1{2v}$。面积是
+
+    $$
+    \int_1^2\int_1^3\frac{\dd v}{2v}\dd u=\frac{\ln3}2\approx0.549 .
+    $$
 
 - id: p4
   tier: medium
   statement: |
-    $D$是三角形$x\ge0$、$y\ge0$、$x+y\le1$。求$\iint_De^{\frac{x-y}{x+y}}\,\dd A$（被积函数在原点没有定义，但在原点附近有界，不影响积分）。
+    三角形$D$是第一象限里${x+y\le1}$的部分，两条直角边在坐标轴上。求$\iint_De^{\frac{x-y}{x+y}}\,\dd A$。
+
+    被积函数在原点没有定义。它在别处的值都在$0$和$e$之间，一个点不影响积分。（可以填精确的式子，也可以保留三位小数）
   answer:
     type: number
     value: (e - exp(-1))/4
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      令$u=x-y$、$v=x+y$；三角形变成$0\le v\le1$、$-v\le u\le v$。
+      让指数变简单：令${u=x-y}$、${v=x+y}$。三角形的三条边各变成什么？
     - |
-      $\frac{\partial(u,v)}{\partial(x,y)}=\det\begin{pmatrix}1&-1\\1&1\end{pmatrix}=2$，所以$\left|\frac{\partial(x,y)}{\partial(u,v)}\right|=\frac12$。
+      三角形变成${0\le v\le1}$、${-v\le u\le v}$。${\frac{\partial(u,v)}{\partial(x,y)}=\det\begin{pmatrix}1&-1\\1&1\end{pmatrix}=2}$，取倒数就是放大倍数。
     - |
-      $\int_0^1\int_{-v}^ve^{u/v}\cdot\frac12\dd u\dd v=\int_0^1\frac v2\bigl(e-e^{-1}\bigr)\dd v=\frac{e-e^{-1}}4\approx0.588$。
+      放大倍数是$\frac12$。先对$u$积分，把$v$当常数。$e^{u/v}$的原函数是$ve^{u/v}$：
+
+      $$
+      \int_0^1\int_{-v}^v\frac12e^{u/v}\dd u\dd v=\int_0^1\frac v2\bigl(e-e^{-1}\bigr)\dd v=\frac{e-e^{-1}}4\approx0.588 .
+      $$
   solution: |
-    换元$u=x-y$、$v=x+y$，$|J|=\frac12$：$\int_0^1\int_{-v}^v\frac12e^{u/v}\dd u\dd v=\int_0^1\frac{v(e-e^{-1})}2\dd v=\frac{e-e^{-1}}4\approx0.588$。
+    令${u=x-y}$、${v=x+y}$。解得${x=\frac{v+u}2}$，${y=\frac{v-u}2}$。它们都不为负，就是${-v\le u\le v}$。斜边以内，就是${v\le1}$。
+
+    ${\frac{\partial(u,v)}{\partial(x,y)}=2}$，所以${\left|\frac{\partial(x,y)}{\partial(u,v)}\right|=\frac12}$。原式是
+
+    $$
+    \int_0^1\int_{-v}^v\frac12e^{u/v}\dd u\dd v=\int_0^1\frac{v(e-e^{-1})}2\dd v=\frac{e-e^{-1}}4\approx0.588 .
+    $$
 
 - id: p5
   tier: hard
   statement: |
-    证明椭球$\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}\le1$的体积是$\frac43\pi abc$。
+    设$a$、$b$、$c$都是正数。证明椭球${\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}\le1}$的体积是$\frac43\pi abc$。
   hints:
     - |
-      令$x=au$、$y=bv$、$z=cw$，椭球变成单位球$u^2+v^2+w^2\le1$。
+      找一个换元，把椭球变成单位球。单位球的体积已经知道是$\frac43\pi$。
     - |
-      $\frac{\partial(x,y,z)}{\partial(u,v,w)}=\det\begin{pmatrix}a&0&0\\0&b&0\\0&0&c\end{pmatrix}=abc$。
+      令${x=au}$、${y=bv}$、${z=cw}$。写出$3\times3$的雅可比矩阵，求它的行列式。
     - |
-      $V=\iiint_{\text{单位球}}abc\,\dd u\dd v\dd w=abc\cdot\frac43\pi$。
+      令${x=au}$、${y=bv}$、${z=cw}$。代入得
+
+      $$
+      \frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=u^2+v^2+w^2 ,
+      $$
+
+      所以$(x,y,z)$在椭球里，当且仅当$(u,v,w)$在单位球${u^2+v^2+w^2\le1}$里。每个$(x,y,z)$只对应一个${\bigl(\frac xa,\frac yb,\frac zc\bigr)}$，变换是一对一的。它的偏导数都是常数，当然连续。
+
+      雅可比行列式是
+
+      $$
+      \frac{\partial(x,y,z)}{\partial(u,v,w)}=\det\begin{pmatrix}a&0&0\\0&b&0\\0&0&c\end{pmatrix}=abc ,
+      $$
+
+      它是正数，不为零。换元公式的条件都满足。取被积函数为$1$，积分就是体积：
+
+      $$
+      V=\iiint_{u^2+v^2+w^2\le1}abc\,\dd u\dd v\dd w=abc\cdot\frac43\pi=\frac43\pi abc .
+      $$
+
+      几何上，这个变换沿三个坐标方向各拉伸一次，体积处处放大$abc$倍。${a=b=c=R}$时，它变回球的体积$\frac43\pi R^3$。
   reference: |
     令$x=au$、$y=bv$、$z=cw$（$a,b,c>0$），它把单位球$u^2+v^2+w^2\le1$一对一地变成椭球。雅可比矩阵是对角矩阵，行列式$abc$，所以$V=\iiint_{u^2+v^2+w^2\le1}abc\,\dd u\dd v\dd w=abc\cdot\frac43\pi$。
 
@@ -85,48 +144,128 @@
 - id: p6
   tier: hard
   statement: |
-    证明$\iint_{\R^2}e^{-(x^2+xy+y^2)}\dd A=\frac{2\pi}{\sqrt3}$。提示：先配方，把$x^2+xy+y^2$写成两个平方之和。
+    证明${\iint_{\R^2}e^{-(x^2+xy+y^2)}\dd A=\frac{2\pi}{\sqrt3}}$。提示：先配方，把$x^2+xy+y^2$写成两个平方之和。
   hints:
     - |
-      $x^2+xy+y^2=\Bigl(x+\frac y2\Bigr)^2+\frac34y^2$。令$u=x+\frac y2$、$v=\frac{\sqrt3}2y$，指数变成$-(u^2+v^2)$。
+      对$x$配方，${x^2+xy+y^2=\Bigl(x+\frac y2\Bigr)^2+\frac34y^2}$。两个平方各取一个新变量。
     - |
-      $\frac{\partial(u,v)}{\partial(x,y)}=\det\begin{pmatrix}1&\frac12\\0&\frac{\sqrt3}2\end{pmatrix}=\frac{\sqrt3}2$，所以$\left|\frac{\partial(x,y)}{\partial(u,v)}\right|=\frac2{\sqrt3}$。
+      令${u=x+\frac y2}$、${v=\frac{\sqrt3}2y}$，指数变成$-(u^2+v^2)$。求$\frac{\partial(u,v)}{\partial(x,y)}$，再取倒数。
+
+      换元公式只管有界的区域。整个平面上的积分，先在有界的区域上换元，再取极限。
     - |
-      $\iint_{\R^2}e^{-(u^2+v^2)}\dd u\dd v=\pi$，乘以$\frac2{\sqrt3}$得$\frac{2\pi}{\sqrt3}\approx3.628$。
+      配方得${x^2+xy+y^2=\Bigl(x+\frac y2\Bigr)^2+\frac34y^2}$。令${u=x+\frac y2}$、${v=\frac{\sqrt3}2y}$，右边就是$u^2+v^2$。解得${y=\frac{2v}{\sqrt3}}$、${x=u-\frac v{\sqrt3}}$，所以这是平面到平面的一对一的线性变换。
+
+      $$
+      \frac{\partial(u,v)}{\partial(x,y)}=\det\begin{pmatrix}1&\frac12\\0&\frac{\sqrt3}2\end{pmatrix}=\frac{\sqrt3}2,\qquad
+      \left|\frac{\partial(x,y)}{\partial(u,v)}\right|=\frac2{\sqrt3}.
+      $$
+
+      先在有界的区域上换元。记$E_\rho$为椭圆${x^2+xy+y^2\le\rho^2}$，它对应圆盘${u^2+v^2\le\rho^2}$。由换元公式，再在$uv$平面上用极坐标，
+
+      $$
+      \begin{aligned}
+      \iint_{E_\rho}e^{-(x^2+xy+y^2)}\dd A&=\frac2{\sqrt3}\iint_{u^2+v^2\le\rho^2}e^{-(u^2+v^2)}\dd u\dd v\\
+      &=\frac{2\pi}{\sqrt3}\bigl(1-e^{-\rho^2}\bigr).
+      \end{aligned}
+      $$
+
+      再取极限。整个平面上的积分，是用圆盘${x^2+y^2\le R^2}$逼近来定义的，见[极坐标下的二重积分](lesson:math.vector-calculus.polar-double-integrals#def-improper-double)。这里用的却是椭圆，要说明两种逼近结果一样。
+
+      由${|xy|\le\frac12(x^2+y^2)}$，
+
+      $$
+      \frac12(x^2+y^2)\le x^2+xy+y^2\le\frac32(x^2+y^2).
+      $$
+
+      所以半径为$R$的圆盘装在${\rho=\sqrt{\frac32}R}$的椭圆里，又装得下${\rho=\frac R{\sqrt2}}$的椭圆。被积函数为正，圆盘上的积分就夹在两个椭圆上的积分之间。
+
+      ${R\to\infty}$时，两个椭圆上的积分都趋于$\frac{2\pi}{\sqrt3}$。所以圆盘上的积分也趋于它，
+
+      $$
+      \iint_{\R^2}e^{-(x^2+xy+y^2)}\dd A=\frac{2\pi}{\sqrt3}\approx3.628 .
+      $$
   reference: |
     配方：$x^2+xy+y^2=\Bigl(x+\frac y2\Bigr)^2+\frac34y^2$。令$u=x+\frac y2$、$v=\frac{\sqrt3}2y$，这是平面到平面的一对一线性变换，$\frac{\partial(u,v)}{\partial(x,y)}=\frac{\sqrt3}2$，所以$\left|\frac{\partial(x,y)}{\partial(u,v)}\right|=\frac2{\sqrt3}$。
 
-    被积函数为正，整个平面上的积分可以用越来越大的区域逼近，换元后$\iint_{\R^2}e^{-(x^2+xy+y^2)}\dd A=\frac2{\sqrt3}\iint_{\R^2}e^{-(u^2+v^2)}\dd u\dd v=\frac2{\sqrt3}\cdot\pi=\frac{2\pi}{\sqrt3}$，其中$\iint_{\R^2}e^{-(u^2+v^2)}\dd u\dd v=\pi$由[高斯积分](lesson:math.vector-calculus.polar-double-integrals)得到。
+    被积函数为正，整个平面上的积分可以用越来越大的区域逼近，换元后$\iint_{\R^2}e^{-(x^2+xy+y^2)}\dd A=\frac2{\sqrt3}\iint_{\R^2}e^{-(u^2+v^2)}\dd u\dd v=\frac2{\sqrt3}\cdot\pi=\frac{2\pi}{\sqrt3}$，其中$\iint_{\R^2}e^{-(u^2+v^2)}\dd u\dd v=\pi$由[高斯积分](lesson:math.vector-calculus.polar-double-integrals)得到。圆盘和椭圆两种逼近一样，因为$\frac12(x^2+y^2)\le x^2+xy+y^2\le\frac32(x^2+y^2)$，互相夹住；只说「被积函数为正，可以用椭圆逼近」也算对。
 
     指数是一个正定的二次型，换元把它化成平方和，代价是乘上雅可比行列式。概率论里多元正态分布的归一化常数就是这样算出来的，二次型的矩阵是$\begin{pmatrix}1&\frac12\\\frac12&1\end{pmatrix}$，行列式$\frac34$，结果$\frac\pi{\sqrt{3/4}}$正是$\frac{2\pi}{\sqrt3}$。
 
 - id: p7
   tier: thinking
   statement: |
-    用$x=r\cos\theta$、$y=r\sin\theta$算半径为$1$的圆盘的面积，如果让$\theta$从$0$积到$4\pi$，会得到什么？换元公式的哪个条件被破坏了？再看换元$x=r\sin\theta$、$y=r\cos\theta$：它的雅可比行列式是多少，公式里为什么要取绝对值？
+    用${x=r\cos\theta}$、${y=r\sin\theta}$算半径为$1$的圆盘的面积。如果让$\theta$从$0$积到$4\pi$，会得到什么？换元公式的哪个条件被破坏了？
+
+    再看换元${x=r\sin\theta}$、${y=r\cos\theta}$。它的雅可比行列式是多少？公式里为什么要取绝对值？
   hints:
     - |
-      $\int_0^{4\pi}\int_0^1r\,\dd r\dd\theta=2\pi$，是面积的两倍。
+      先照着算出积分，和圆盘的面积比一比。再看圆盘里的一点，对应几组$(r,\theta)$。
+
+      后一问直接照定义算行列式，留意符号。
     - |
-      $\theta$走两圈，同一块区域被覆盖了两次，$T$不是一对一的。
+      $\theta$从$0$走到$4\pi$，走了两圈。
+
+      后一问的行列式是${\det\begin{pmatrix}\sin\theta&r\cos\theta\\\cos\theta&-r\sin\theta\end{pmatrix}}$。要是不取绝对值，圆盘的面积会算成多少？
     - |
-      $x=r\sin\theta$、$y=r\cos\theta$时$\frac{\partial(x,y)}{\partial(r,\theta)}=\sin\theta\cdot(-r\sin\theta)-r\cos\theta\cdot\cos\theta=-r$。它把小块的朝向翻了过来，面积仍是$r\,\dd r\dd\theta$，所以要取绝对值。
+      前一问：
+
+      $$
+      \int_0^{4\pi}\int_0^1r\,\dd r\dd\theta=4\pi\cdot\frac12=2\pi ,
+      $$
+
+      是圆盘面积$\pi$的两倍。
+
+      被破坏的条件是「在$E$的内部一对一」。$E$是矩形${0\le r\le1}$、${0\le\theta\le4\pi}$。$(r,\theta)$和$(r,\theta+2\pi)$对应圆盘里的同一点。角度走两圈，圆盘被盖了两遍，右边的积分就把它算了两次。
+
+      偏导数连续、雅可比行列式在内部不为零，这两条都没有破坏。
+
+      后一问：
+
+      $$
+      \frac{\partial(x,y)}{\partial(r,\theta)}=\sin\theta\cdot(-r\sin\theta)-r\cos\theta\cdot\cos\theta=-r .
+      $$
+
+      这种取法从$y$轴正方向起、顺时针量角。${r>0}$时行列式是负的，说明它和通常的极坐标比，把小块翻了个面。可小块的面积没有变，仍约是$r\,\Delta r\Delta\theta$。
+
+      不取绝对值，圆盘的面积会算成${\int_0^{2\pi}\int_0^1(-r)\,\dd r\dd\theta=-\pi}$，面积成了负数。左边的积分只问每一小块有多大，不问它朝哪一面，所以乘的是放大倍数，也就是绝对值。
   reference: |
-    $\int_0^{4\pi}\int_0^1r\,\dd r\dd\theta=4\pi\cdot\frac12=2\pi$，是圆盘面积$\pi$的两倍。换元公式要求$T$把$E$一对一地变成$D$；$\theta$跑两圈时每一点都被覆盖两次，右边的积分把$D$算了两遍。
+    $\int_0^{4\pi}\int_0^1r\,\dd r\dd\theta=4\pi\cdot\frac12=2\pi$，是圆盘面积$\pi$的两倍。换元公式要求$T$在$E$的内部一对一；$\theta$跑两圈时圆盘被盖两遍，右边的积分把$D$算了两遍。
 
     $x=r\sin\theta$、$y=r\cos\theta$是从$y$轴正方向起、顺时针量角，$\frac{\partial(x,y)}{\partial(r,\theta)}=\det\begin{pmatrix}\sin\theta&r\cos\theta\\\cos\theta&-r\sin\theta\end{pmatrix}=-r$。负号说明从$(r,\theta)$到$(x,y)$的小块被翻了个面（朝向反了），面积仍是$r\,\Delta r\Delta\theta$。不取绝对值，圆盘的面积会算成$-\pi$。所以公式里用的是$\left|\frac{\partial(x,y)}{\partial(u,v)}\right|$：积分要的是面积，不是有向面积。
 
 - id: p8
   tier: thinking
   statement: |
-    线性代数里，线性变换把每一块区域的面积都放大同样的$|\det A|$倍。非线性的${T(u,v)=(u^2,v)}$把矩形$[1,2]\times[0,1]$变成什么区域？它在各处把面积放大多少倍？用换元公式算出像的面积，和直接看出来的比较。
+    线性代数里，线性变换把每一块区域的面积都放大同样的$|\det A|$倍。非线性的${T(u,v)=(u^2,v)}$呢？
+
+    它把矩形$[1,2]\times[0,1]$变成什么区域？它在各处把面积放大多少倍？用换元公式算出像的面积，和直接看出来的比较。
   hints:
     - |
-      $x=u^2$从$1$变到$4$，$y=v$从$0$变到$1$，像是矩形$[1,4]\times[0,1]$，面积是$3$。
+      两个坐标各自变化，互不相干，像的形状可以直接看出来。放大倍数看雅可比行列式。
     - |
-      $\frac{\partial(x,y)}{\partial(u,v)}=\det\begin{pmatrix}2u&0\\0&1\end{pmatrix}=2u$：靠近$u=1$的地方放大$2$倍，靠近$u=2$的地方放大$4$倍。
+      $u$从 1 到 2 时，$x$从 1 增大到 4。雅可比行列式是${\det\begin{pmatrix}2u&0\\0&1\end{pmatrix}=2u}$，各处不一样。
     - |
-      $\int_0^1\int_1^22u\,\dd u\dd v=4-1=3$，和直接看出来的一致。放大倍数逐点不同，要把每一小块的放大倍数积起来。
+      像：$u$从 1 增大到 2 时，${x=u^2}$从 1 一直增大到 4。${y=v}$从 0 到 1。所以像是矩形$[1,4]\times[0,1]$，变换是一对一的，面积是$3$。
+
+      放大倍数：雅可比行列式是
+
+      $$
+      \frac{\partial(x,y)}{\partial(u,v)}=\det\begin{pmatrix}2u&0\\0&1\end{pmatrix}=2u .
+      $$
+
+      ${u=1}$附近放大约 2 倍，${u=2}$附近放大约 4 倍。越往右，拉得越开。
+
+      用换元公式，像的面积是
+
+      $$
+      \int_0^1\int_1^22u\,\dd u\dd v=\Bigl[u^2\Bigr]_1^2=4-1=3 ,
+      $$
+
+      和直接看出来的一致。原来的面积是 1，所以整体放大了 3 倍，介于 2 倍和 4 倍之间。
+
+      和线性变换比：线性变换的雅可比矩阵处处是同一个$A$，放大倍数处处是$|\det A|$。所以像的面积等于原面积乘上它。
+
+      非线性的变换，只在每一点附近像一个线性变换，倍数逐点不同。整体的面积要把每一小块的倍数积起来。换元公式做的就是这件事。
   reference: |
     $T(u,v)=(u^2,v)$把$[1,2]\times[0,1]$一对一地变成$[1,4]\times[0,1]$，面积$3$。雅可比行列式是$2u$，在$u=1$附近面积放大$2$倍，在$u=2$附近放大$4$倍；原来的面积是$1$，像的面积却是$3$，介于$2$和$4$之间。
 

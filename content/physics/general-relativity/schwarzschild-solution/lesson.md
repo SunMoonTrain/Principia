@@ -30,7 +30,7 @@ status: reviewed
 提三条要求。
 
 - 球对称（spherically symmetric）：绕中心怎样转，时空都和原来一样。
-- 静态：取得到:term[静态坐标]{id="physics.general-relativity.static-spacetime"}（static coordinates），并且转动不改变其中的:term[坐标时]{id="physics.general-relativity.coordinate-time"}（coordinate time）$t$。
+- :term[静态]{id="physics.general-relativity.static-spacetime"}（static）：取得到静态坐标（static coordinates），并且转动不改变其中的:term[坐标时]{id="physics.general-relativity.coordinate-time"}（coordinate time）$t$。
 - 从里往外，各层球面的大小一直在变，凭大小就分得清是哪一层。
 
 一条一条地用。静态坐标里没有$\dd t$和空间坐标的交叉项，系数都不含$t$。剩下的是同一个$t$的空间，它由一层层球面组成。
@@ -87,7 +87,7 @@ $$
 ### 解出来
 
 ::anchor{id="thm-schwarzschild-metric"}
-**定理（球对称、静态的真空）**　设一块时空的线元是${\dd s^2=A(r)\,c^2\,\dd t^2-B(r)\,\dd r^2-r^2(\dd\theta^2+\sin^2\theta\,\dd\varphi^2)}$，${A>0}$，${B>0}$，$r$从某个数一直取到无穷大，处处满足:term[真空场方程]{id="physics.general-relativity.vacuum-field-equations"}，并且$t$是极远处静止的钟的读数。则有一个常数$r_{\mathrm s}$，使${\dd s^2=\Bigl(1-\frac{r_{\mathrm s}}r\Bigr)c^2\,\dd t^2-\frac{\dd r^2}{1-\frac{r_{\mathrm s}}r}-r^2(\dd\theta^2+\sin^2\theta\,\dd\varphi^2)}$，${r>r_{\mathrm s}}$。这个度规叫作:term[史瓦西度规]{id="physics.general-relativity.schwarzschild-metric"}（Schwarzschild metric），也叫史瓦西解（Schwarzschild solution）。
+**定理（球对称、:term[静态]{id="physics.general-relativity.static-spacetime"}的真空）**　设一块时空的线元是${\dd s^2=A(r)\,c^2\,\dd t^2-B(r)\,\dd r^2-r^2(\dd\theta^2+\sin^2\theta\,\dd\varphi^2)}$，${A>0}$，${B>0}$，$r$从某个数一直取到无穷大，处处满足:term[真空场方程]{id="physics.general-relativity.vacuum-field-equations"}，并且$t$是极远处静止的钟的读数。则有一个常数$r_{\mathrm s}$，使${\dd s^2=\Bigl(1-\frac{r_{\mathrm s}}r\Bigr)c^2\,\dd t^2-\frac{\dd r^2}{1-\frac{r_{\mathrm s}}r}-r^2(\dd\theta^2+\sin^2\theta\,\dd\varphi^2)}$，${r>r_{\mathrm s}}$。这个:term[度规]{id="physics.general-relativity.spacetime-metric"}叫作:term[史瓦西度规]{id="physics.general-relativity.schwarzschild-metric"}（Schwarzschild metric），也叫史瓦西解（Schwarzschild solution）。
 
 :::proof
 **证明**：$R_{00}$和$R_{rr}$里，含$A''$和含括号的项只差一个倍数。所以取一个组合，把它们消掉：
@@ -133,7 +133,7 @@ $$
 
 三个加起来是零，[静态的真空里正应如此](lesson:physics.general-relativity.einstein-field-equations#thm-space-curvature)。[里奇张量与标量曲率](lesson:math.differential-geometry.ricci-curvature)第 1 题说，贴近地面处三张平面各弯$-q$、$-q$、$2q$。那三个数就是从这里来的，${q=\frac{r_{\mathrm s}}{2r^3}}$，$r$取地球的半径。
 
-这个解来得很快。1915 年 11 月底，爱因斯坦（Albert Einstein）刚把场方程定下来。他自己算水星的轨道，用的还是近似。
+这个解来得很快。1915 年 11 月底，爱因斯坦（Albert Einstein）刚把:term[场方程]{id="physics.general-relativity.einstein-field-equations"}（field equations）定下来。他自己算水星的轨道，用的还是近似。
 
 不到一个月，史瓦西（Karl Schwarzschild）就从俄国前线的炮兵部队寄来了准确的解。论文 1916 年刊出，他在当年 5 月病逝。他用的坐标和今天的不同，现在的写法出自同一年德罗斯特（Johannes Droste）的论文。
 
@@ -157,7 +157,7 @@ $r_{\mathrm s}$由什么定？到很远处去看，那里场弱，慢的东西�
 | 地球 | $5.97\times10^{24}$千克 | $8.87$毫米 | $6371$千米 |
 | 太阳 | $1.99\times10^{30}$千克 | $2.95$千米 | $6.96\times10^5$千米 |
 | 一颗中子星（neutron star） | $1.4M_\odot$ | $4.14$千米 | 约$12$千米 |
-| 银河系中心的黑洞（black hole） | $4.3\times10^6M_\odot$ | $0.085$天文单位 | |
+| 银河系中心的:term[黑洞]{id="physics.general-relativity.black-hole"}（black hole） | $4.3\times10^6M_\odot$ | $0.085$天文单位 | |
 | 星系 M87 中心的黑洞 | $6.5\times10^9M_\odot$ | $128$天文单位 | |
 
 $M_\odot$是太阳的质量。M87 的那一个，$r_{\mathrm s}$是冥王星到太阳平均距离的三倍多。
@@ -185,7 +185,7 @@ $$
 
 ### 星体在动，外面照旧
 
-开头的太阳不是静态的，它在往下塌。静态的假设能不能去掉？
+开头的太阳不是:term[静态]{id="physics.general-relativity.static-spacetime"}的，它在往下塌。静态的假设能不能去掉？
 
 ::anchor{id="thm-birkhoff"}
 **定理（:term[伯克霍夫定理]{id="physics.general-relativity.birkhoff-theorem"}，Birkhoff's theorem）**　设一片时空球对称，是真空，也就是没有物质，没有光，也没有电场和:term[磁场]{id="physics.electromagnetism.magnetic-field"}，${T_{\mu\nu}=0}$，并且${\Lambda=0}$。又设:term[面积半径]{id="physics.general-relativity.areal-radius"}$r$能当空间坐标，线元写成${\dd s^2=A(t,r)\,c^2\,\dd t^2-B(t,r)\,\dd r^2-r^2(\dd\theta^2+\sin^2\theta\,\dd\varphi^2)}$，${A>0}$，${B>0}$，$t$、$r$各取遍一个区间。则$B$不随$t$变，并且只要换一个:term[坐标时]{id="physics.general-relativity.coordinate-time"}，线元就成为${r>r_{\mathrm s}}$的:term[史瓦西度规]{id="physics.general-relativity.schwarzschild-metric"}，$r_{\mathrm s}$是常数。
@@ -436,7 +436,7 @@ $$
 
 ## 常见误区
 
-- 「太阳变成黑洞，引力就变强了。」同一个$r$处，$\frac{r_{\mathrm s}}r$一点没有变。变的是可以走得更近。
+- 「太阳变成:term[黑洞]{id="physics.general-relativity.black-hole"}，引力就变强了。」同一个$r$处，$\frac{r_{\mathrm s}}r$一点没有变。变的是可以走得更近。
 
   从前走到$69.6$万千米就碰上太阳表面，再往里，头顶上的那些层不再往下拉。塌了以后，走到哪里，全部的质量都还在脚下，离中心越近引力就越强。
 - 「$M$就是组成星体的原子，一个个称好加起来。」把原子拆开，摆到极远处，加起来比$M$大。它们聚成星的时候放出过能量，那份能量带着质量走掉了。单算引力束缚的这一份，太阳只有百万分之几，中子星却有一成上下。

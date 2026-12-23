@@ -290,7 +290,7 @@ $0.70$是对阳光说的，发射率取 1 是对红外线说的。两种光颜�
 
 ### 例 2　每立方厘米四百多个光子
 
-宇宙微波背景（cosmic microwave background）的谱合$2.725\,\mathrm K$的:term[普朗克定律]{id="physics.thermal-physics.planck-law"}。每立方厘米的空间里有多少个这样的光子？平均每个光子的能量是$\kB T$的几倍？
+:term[宇宙微波背景]{id="physics.general-relativity.cosmic-microwave-background"}（cosmic microwave background）的谱合$2.725\,\mathrm K$的:term[普朗克定律]{id="physics.thermal-physics.planck-law"}。每立方厘米的空间里有多少个这样的光子？平均每个光子的能量是$\kB T$的几倍？
 
 **为什么想到这么做**：今天它和物质早已不再平衡，谱的样子却没有变。数光子只用到谱。每个模式里平均有几个光子已经知道，乘上模式的个数，对频率积分就行。
 

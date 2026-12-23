@@ -58,7 +58,7 @@ $$
 
 新的写法又是张量等式，[在一套坐标里成立，在每套坐标里就都成立](lesson:math.differential-geometry.tensor-fields#thm-tensor-equation)。$p$是任取的。所以这样的定律，旧的写法要是在每间小舱里都一点不差，新的写法就处处都对。
 
-它的身份要说清：「一点不差」是假设，不是定理。上面那条原理只管足够小的范围，和时空弯曲成正比的小项，它看不出来。这样的项添进去，在小舱里也不会露出大的破绽。
+它的身份要说清：「一点不差」是假设，不是定理。上面那条原理只管足够小的范围，和:term[时空弯曲]{id="physics.general-relativity.spacetime-curvature"}（spacetime curvature）成正比的小项，它看不出来。这样的项添进去，在小舱里也不会露出大的破绽。
 
 「别的什么也不添」，就是假设没有这样的项。立:term[测地线假设]{id="physics.general-relativity.geodesic-principle"}（geodesic principle）的时候，也[留过同样的一步](lesson:physics.general-relativity.geodesic-equation#def-geodesic-postulate)。
 

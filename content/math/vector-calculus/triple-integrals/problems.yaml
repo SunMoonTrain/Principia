@@ -1,82 +1,129 @@
 - id: p1
   tier: easy
   statement: |
-    $B$是长方体$0\le x\le1$、$0\le y\le2$、$0\le z\le3$。求$\iiint_Bxyz\,\dd V$。
+    $B$是长方体${[0,1]\times[0,2]\times[0,3]}$。求$\iiint_Bxyz\,\dd V$。
   answer:
     type: number
     value: 9/2
   hints:
     - |
-      长方体上，被积函数是三个一元函数的乘积，可以拆成三个一元积分相乘。
+      化成三层的累次积分，每一层的积分限都是常数。积$z$的时候，$x$、$y$当常数。
     - |
-      $\int_0^1x\dd x=\frac12$，$\int_0^2y\dd y=2$，$\int_0^3z\dd z=\frac92$。
+      里层积出常数以后可以提到外面。所以整个积分等于$\int_0^1x\dd x$、$\int_0^2y\dd y$、$\int_0^3z\dd z$三个数相乘。
     - |
-      $\frac12\cdot2\cdot\frac92=\frac92$。
+      把三个积分算出来相乘，得${\frac12\cdot2\cdot\frac92=\frac92}$。
   solution: |
-    $\iiint_Bxyz\,\dd V=\int_0^1x\dd x\int_0^2y\dd y\int_0^3z\dd z=\frac12\cdot2\cdot\frac92=\frac92$。
+    长方体上，每一层的积分限都是常数。$xyz$又是三个一元函数的乘积，里层积出的常数可以提到外面：
+
+    $$
+    \iiint_Bxyz\,\dd V=\int_0^1x\dd x\cdot\int_0^2y\dd y\cdot\int_0^3z\dd z=\frac12\cdot2\cdot\frac92=\frac92 .
+    $$
 
 - id: p2
   tier: easy
   statement: |
-    用三重积分求立体$0\le x\le1$、$0\le y\le2$、$0\le z\le xy$的体积。
+    用三重积分求立体${0\le x\le1}$、${0\le y\le2}$、${0\le z\le xy}$的体积。
   answer:
     type: number
     value: 1
   hints:
     - |
-      体积是$\iiint_\Omega1\,\dd V$。先穿线：每一点$(x,y)$上方，$z$从$0$到$xy$。
+      体积是$\iiint_\Omega1\,\dd V$。先穿线：固定$x$、$y$，竖线从哪里进、从哪里出？
     - |
-      里层$\int_0^{xy}\dd z=xy$，剩下矩形上的二重积分$\iint xy\,\dd A$。
+      里层是${\int_0^{xy}\dd z=xy}$，剩下矩形上的二重积分$\iint xy\,\dd A$。
     - |
-      $\int_0^1x\dd x\cdot\int_0^2y\dd y=\frac12\cdot2=1$。
+      ${\int_0^1x\dd x\cdot\int_0^2y\dd y=\frac12\cdot2=1}$，体积是$1$。
   solution: |
-    $V=\int_0^1\int_0^2\int_0^{xy}\dd z\dd y\dd x=\int_0^1\int_0^2xy\dd y\dd x=\frac12\cdot2=1$。
+    竖线从平面${z=0}$进，从曲面${z=xy}$出，用先穿线的办法：
+
+    $$
+    V=\int_0^1\int_0^2\int_0^{xy}\dd z\dd y\dd x=\int_0^1\int_0^2xy\dd y\dd x=\frac12\cdot2=1 .
+    $$
 
 - id: p3
   tier: medium
   statement: |
-    正方体$0\le x,y,z\le1$的密度是$\rho=x+y^2+z^3$。求它的质量。
+    正方体${0\le x,y,z\le1}$的密度是${\rho=x+y^2+z^3}$。求它的质量。（可以填分数，也可以保留三位小数）
   answer:
     type: number
     value: 13/12
+  tolerance: { abs: 0.0005 }
   hints:
     - |
       质量是$\iiint\rho\,\dd V$，把三项分开积。
     - |
-      $\iiint x\,\dd V=\int_0^1x\dd x\cdot1\cdot1=\frac12$；同样$\iiint y^2\,\dd V=\frac13$，$\iiint z^3\,\dd V=\frac14$。
+      每一项只含一个变量，另外两个方向各积出$1$。例如${\iiint x\,\dd V=\int_0^1x\dd x\cdot1\cdot1}$。
     - |
-      $\frac12+\frac13+\frac14=\frac{13}{12}\approx1.083$。
+      三项积出来相加，质量是${\frac12+\frac13+\frac14=\frac{13}{12}\approx1.083}$。
   solution: |
-    $m=\iiint(x+y^2+z^3)\,\dd V=\frac12+\frac13+\frac14=\frac{13}{12}$。
+    三项分开积。每一项只含一个变量，另外两个方向各积出$1$：
+
+    $$
+    m=\int_0^1x\dd x+\int_0^1y^2\dd y+\int_0^1z^3\dd z=\frac12+\frac13+\frac14=\frac{13}{12}\approx1.083 .
+    $$
 
 - id: p4
   tier: medium
   statement: |
-    $\Omega$是第一卦限里平面$x+\frac y2+\frac z3=1$和三个坐标平面围成的四面体。求$\iiint_\Omega x\,\dd V$。
+    $\Omega$是第一卦限里平面${x+\frac y2+\frac z3=1}$和三个坐标平面围成的四面体。求$\iiint_\Omega x\,\dd V$。
   answer:
     type: number
     value: 1/4
   hints:
     - |
-      被积函数只和$x$有关，用平面$x=$常数切片，先求截面面积。
+      被积函数只和$x$有关。用垂直于$x$轴的平面切片，先求截面面积。
     - |
-      $x$处的截面是$\frac y2+\frac z3\le1-x$（$y,z\ge0$），是直角边为$2(1-x)$、$3(1-x)$的直角三角形，面积$3(1-x)^2$。
+      $x$处的截面，是第一象限里满足${\frac y2+\frac z3\le1-x}$的部分。它是直角三角形，直角边长$2(1-x)$和$3(1-x)$。
     - |
-      $\int_0^1x\cdot3(1-x)^2\dd x=3\Bigl(\frac12-\frac23+\frac14\Bigr)=\frac14$。
+      截面面积是$3(1-x)^2$，所以积分是${\int_0^13x(1-x)^2\dd x=3\Bigl(\frac12-\frac23+\frac14\Bigr)=\frac14}$。
   solution: |
-    切片：$x$处截面面积$3(1-x)^2$，所以$\iiint_\Omega x\,\dd V=\int_0^13x(1-x)^2\dd x=\frac14$。
+    用垂直于$x$轴的平面切片。$x$处的截面，是第一象限里满足${\frac y2+\frac z3\le1-x}$的部分。它是直角边长$2(1-x)$、$3(1-x)$的直角三角形，面积是$3(1-x)^2$。所以
+
+    $$
+    \iiint_\Omega x\,\dd V=\int_0^1x\cdot3(1-x)^2\dd x=3\Bigl(\frac12-\frac23+\frac14\Bigr)=\frac14 .
+    $$
 
 - id: p5
   tier: hard
   statement: |
-    把例 1 四面体上的累次积分$\int_0^1\int_0^{1-x}\int_0^{1-x-y}f\,\dd z\dd y\dd x$改写成先对$x$、再对$y$、最后对$z$积的次序，并取$f=x$，用两种次序各算一次。
+    $f$在例 1 的四面体上连续。把累次积分
+
+    $$
+    \int_0^1\int_0^{1-x}\int_0^{1-x-y}f\,\dd z\dd y\dd x
+    $$
+
+    改写成先对$x$、再对$y$、最后对$z$积的次序。再取${f=x}$，用两种次序各算一次。
   hints:
     - |
-      最外层是$z$：四面体里$z$从$0$到$1$。固定$z$，截面是什么？
+      最外层是$z$，四面体里$z$的范围是什么？固定$z$以后，截面又是什么？
     - |
-      截面是$x\ge0$、$y\ge0$、$x+y\le1-z$。在截面里$y$从$0$到$1-z$，固定$y$后$x$从$0$到$1-y-z$。
+      截面是第一象限里的三角形${x+y\le1-z}$。先看$y$在截面里的范围，再固定$y$，看$x$从哪里到哪里。
     - |
-      新次序是$\int_0^1\int_0^{1-z}\int_0^{1-y-z}f\,\dd x\dd y\dd z$。$f=x$时两种次序都得$\frac1{24}$：原次序里层积出$x(1-x-y)$，再积出$\frac{x(1-x)^2}2$；新次序里层积出$\frac{(1-y-z)^2}2$，再积出$\frac{(1-z)^3}6$。
+      四面体由第一卦限里满足${x+y+z\le1}$的点组成。最外层是$z$，它从$0$到$1$。
+
+      固定$z$，截面是第一象限里的三角形${x+y\le1-z}$。在截面里，$y$从$0$到$1-z$。再固定$y$，剩下的条件是${0\le x\le1-y-z}$。所以新的次序是
+
+      $$
+      \int_0^1\int_0^{1-z}\int_0^{1-y-z}f\,\dd x\dd y\dd z .
+      $$
+
+      $f$连续，两种次序都等于四面体上的三重积分，所以相等。
+
+      取${f=x}$。原来的次序，里层对$z$积出$x(1-x-y)$。中间一层是
+
+      $$
+      \int_0^{1-x}x(1-x-y)\dd y=\frac{x(1-x)^2}2 .
+      $$
+
+      最外层是
+
+      $$
+      \int_0^1\frac{x(1-x)^2}2\dd x=\frac12\Bigl(\frac12-\frac23+\frac14\Bigr)=\frac1{24} .
+      $$
+
+      新的次序，里层对$x$积出$\frac{(1-y-z)^2}2$。中间一层对$y$积出$\frac{(1-z)^3}6$。最外层是${\int_0^1\frac{(1-z)^3}6\dd z=\frac1{24}}$。
+
+      两种次序的结果一样。
   reference: |
     四面体是$x,y,z\ge0$、$x+y+z\le1$。最外层对$z$：$z$从$0$到$1$。固定$z$，截面是三角形$x,y\ge0$、$x+y\le1-z$；在它上面$y$从$0$到$1-z$，固定$y$后$x$从$0$到$1-y-z$。所以原积分$=\int_0^1\int_0^{1-z}\int_0^{1-y-z}f\,\dd x\dd y\dd z$。
 
@@ -85,14 +132,26 @@
 - id: p6
   tier: hard
   statement: |
-    密度均匀的立体，质心（center of mass）的坐标是$\bar x=\frac1V\iiint_\Omega x\,\dd V$，$\bar y$、$\bar z$同样。证明例 1 的四面体的质心在$\bigl(\frac14,\frac14,\frac14\bigr)$，并说明三个坐标为什么一定相等。
+    密度均匀的立体，质心（center of mass）的坐标是${\bar x=\frac1V\iiint_\Omega x\,\dd V}$，$V$是体积。$\bar y$、$\bar z$同样。证明例 1 的四面体的质心在$\bigl(\frac14,\frac14,\frac14\bigr)$，并说明三个坐标为什么一定相等。
   hints:
     - |
-      体积在例 1 里算过，是$\frac16$；只需算$\iiint_\Omega x\,\dd V$。
+      体积在例 1 里算过，是$\frac16$。只需算一个坐标，另外两个看对称。
     - |
-      先穿线：$\iiint_\Omega x\,\dd V=\int_0^1\int_0^{1-x}x(1-x-y)\dd y\dd x=\int_0^1\frac{x(1-x)^2}2\dd x$。
+      先穿线，对$z$积出$x(1-x-y)$，再在三角形$D$上积。对称指的是：交换两个坐标，四面体变成什么？
     - |
-      $\int_0^1\frac{x(1-x)^2}2\dd x=\frac1{24}$，$\bar x=\frac{1/24}{1/6}=\frac14$。把$x$、$y$、$z$任意交换，四面体不变，所以$\bar y=\bar z=\bar x$。
+      由例 1，${V=\frac16}$。先穿线：
+
+      $$
+      \iiint_\Omega x\,\dd V=\int_0^1\int_0^{1-x}x(1-x-y)\dd y\dd x=\int_0^1\frac{x(1-x)^2}2\dd x .
+      $$
+
+      右边是${\frac12\bigl(\frac12-\frac23+\frac14\bigr)=\frac1{24}}$，所以${\bar x=\frac{1/24}{1/6}=\frac14}$。
+
+      再看另外两个坐标。四面体的条件是三个坐标都不小于$0$，并且${x+y+z\le1}$。把$x$和$y$对调，条件还是这几条，所以四面体变成它自己。
+
+      对调时，每一小块变成体积相同的一小块，原来的$x$坐标成了新的$y$坐标。黎曼和一项项对上，所以${\iiint_\Omega x\,\dd V=\iiint_\Omega y\,\dd V}$，即${\bar x=\bar y}$。对调$x$和$z$，同样得${\bar x=\bar z}$。
+
+      所以质心在$\bigl(\frac14,\frac14,\frac14\bigr)$。三个坐标相等，靠的是立体的对称，不必等积分算出来。
   reference: |
     $V=\frac16$（例 1）。$\iiint_\Omega x\,\dd V=\int_0^1\int_0^{1-x}x(1-x-y)\dd y\dd x=\int_0^1\frac{x(1-x)^2}2\dd x=\frac12\Bigl(\frac12-\frac23+\frac14\Bigr)=\frac1{24}$，所以$\bar x=\frac{1/24}{1/6}=\frac14$。
 
@@ -101,20 +160,40 @@
 - id: p7
   tier: thinking
   statement: |
-    不算积分，说明$\iiint_{[-1,1]^3}\bigl(x+y^2z+\sin(xyz)\bigr)\dd V=0$。再用对称性求$\iiint_{[-1,1]^3}(x^2+y^2+z^2)\,\dd V$。积分区域（region of integration）换成$[0,1]^3$，前一个结论还成立吗？
+    不算积分，说明
+
+    $$
+    \iiint_{[-1,1]^3}\bigl(x+y^2z+\sin(xyz)\bigr)\dd V=0 .
+    $$
+
+    再用对称性求$\iiint_{[-1,1]^3}(x^2+y^2+z^2)\,\dd V$。第一个积分的积分区域（region of integration）换成$[0,1]^3$，它还等于$0$吗？
   hints:
     - |
-      把$x$换成$-x$，立方体$[-1,1]^3$不变；哪些项变号？
+      把$x$换成$-x$，立方体$[-1,1]^3$不变。这时哪些项变号？剩下的一项，换哪个变量会变号？
     - |
-      $x$、$\sin(xyz)$对$x$是奇的，$y^2z$对$z$是奇的。立方体关于$x=0$对称，奇的部分正负抵消。
+      $x$换成$-x$，第一项和第三项变号。$z$换成$-z$，中间一项变号。第二个积分里，三项的积分相等，算一项就够。
     - |
-      $\iiint x^2\,\dd V=\iiint y^2\,\dd V=\iiint z^2\,\dd V=\frac23\cdot2\cdot2=\frac83$，所以第二个积分是$8$。$[0,1]^3$不关于坐标平面对称，正负不再抵消，第一个积分是正的。
+      平面${x=0}$把立方体$[-1,1]^3$分成左右对称的两半。把每个小长方体和它的镜像配成一对，两块体积相同。在互为镜像的两点上，$x$的值相反，$\sin(xyz)$的值也相反。所以黎曼和里两两抵消，这两项的积分都是$0$。
+
+      $y^2z$在$z$换成$-z$时变号。改用平面${z=0}$配对，同样抵消。三项的积分都是$0$，第一个积分就是$0$。
+
+      再看第二个积分。对调两个坐标，立方体不变，所以$x^2$、$y^2$、$z^2$三项的积分相等。算一项：
+
+      $$
+      \iiint_{[-1,1]^3}x^2\,\dd V=\int_{-1}^1x^2\dd x\cdot2\cdot2=\frac23\cdot4=\frac83 .
+      $$
+
+      所以第二个积分是${3\cdot\frac83=8}$。
+
+      换成$[0,1]^3$，第一个积分不再是$0$。这个立方体关于平面${x=0}$、${z=0}$都不对称，没有镜像可以抵消。在它上面${0\le xyz\le1}$，所以${\sin(xyz)\ge0}$，另外两项也不小于$0$。光是$x$一项就积出$\frac12$，积分是正的。
+
+      可见能不能抵消，要看区域和被积函数两样：区域对称，被积函数在对称点上的值又相反。
   reference: |
     把每个小长方体和它关于平面$x=0$的镜像配对：被积函数里关于$x$是奇函数的部分（$x$和$\sin(xyz)$）在这一对上的值相反，黎曼和里两两抵消，积分为$0$；$y^2z$关于$z$是奇的，用平面$z=0$配对同样抵消。所以第一个积分是$0$。
 
     交换坐标不改变立方体，所以$\iiint x^2\,\dd V=\iiint y^2\,\dd V=\iiint z^2\,\dd V$，而$\iiint x^2\,\dd V=\int_{-1}^1x^2\dd x\cdot2\cdot2=\frac83$，第二个积分是$3\cdot\frac83=8$。
 
-    对称性要区域和被积函数一起配合：$[0,1]^3$不关于坐标平面对称，$x$在上面处处非负，$\iiint_{[0,1]^3}x\,\dd V=\frac12$，第一个积分就不为$0$了。分析力学算惯性张量时，对称的刚体许多积分不用算就是$0$，用的正是这个道理。
+    对称性要区域和被积函数一起配合：$[0,1]^3$不关于坐标平面对称，三项在上面都不小于$0$，而$\iiint_{[0,1]^3}x\,\dd V=\frac12$，第一个积分就是正的，不为$0$。分析力学算惯性张量时，对称的刚体许多积分不用算就是$0$，用的正是这个道理。
 
 - id: p8
   tier: thinking
@@ -122,11 +201,23 @@
     锥体的底面积为$S$、高为$h$，底面可以是任何形状。用先切片的办法说明它的体积总是$\frac13Sh$。例 1 的四面体符合这个公式吗？
   hints:
     - |
-      把顶点放在上方、底面放在$z=0$，高度$z$处的截面和底面是什么关系？
+      把底面放在平面${z=0}$上，顶点在高度$h$。高度$z$处的截面和底面是什么关系？
     - |
-      截面和底面相似，相似比是$\frac{h-z}h$，面积是$S\Bigl(1-\frac zh\Bigr)^2$。
+      截面和底面相似，相似比是$\frac{h-z}h$。面积按相似比的平方变。
     - |
-      $V=\int_0^hS\Bigl(1-\frac zh\Bigr)^2\dd z=\frac13Sh$。例 1 的四面体以直角三角形为底，$S=\frac12$，$h=1$，$V=\frac16$，相符。
+      把底面放在平面${z=0}$上，顶点在高度$h$。锥体由顶点到底面各点的线段组成。
+
+      看高度$z$处的平面截在每条线段的哪里。从顶点到截点的长度，都是整条线段的$\frac{h-z}h$。所以截面就是底面朝顶点缩小得到的，形状和底面相似，相似比是$\frac{h-z}h$。面积按相似比的平方变，是$S\bigl(\frac{h-z}h\bigr)^2$。
+
+      由先切片的办法，令${u=h-z}$，
+
+      $$
+      V=\int_0^hS\Bigl(\frac{h-z}h\Bigr)^2\dd z=\frac S{h^2}\int_0^hu^2\dd u=\frac S{h^2}\cdot\frac{h^3}3=\frac13Sh .
+      $$
+
+      推导里只用到底面的面积，没有用到它的形状，也没有用到顶点在哪一点的上方。圆锥、棱锥、斜的锥体都是$\frac13Sh$。
+
+      例 1 的四面体可以看成锥体。底面是$xy$平面上的直角三角形，面积${S=\frac12}$。顶点是$(0,0,1)$，高${h=1}$。公式给出${\frac13\cdot\frac12\cdot1=\frac16}$，和例 1 一样，所以符合。
   reference: |
     底面在$z=0$，顶点在高度$h$。高度$z$处的截面是底面以顶点为中心缩小得到的，相似比$\frac{h-z}h$，面积是$S\Bigl(1-\frac zh\Bigr)^2$。由先切片的办法，$V=\int_0^hS\Bigl(1-\frac zh\Bigr)^2\dd z=S\cdot\frac h3$。
 

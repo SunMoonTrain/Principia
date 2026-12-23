@@ -1,7 +1,7 @@
 - id: p1
   tier: easy
   statement: |
-    质点的位置是$\vb r(t)=(t^2,\ 2t,\ \ln t)$（$t>0$）。求$t=1$时的速率。
+    质点的位置是${\vb r(t)=(t^2,\ 2t,\ \ln t)}$（${t>0}$，$t$是时间）。求${t=1}$时的速率。
   answer:
     type: number
     value: 3
@@ -9,92 +9,166 @@
     - |
       速率是速度向量$\vb r'(t)$的长度。
     - |
-      $\vb r'(t)=\bigl(2t,\ 2,\ \frac1t\bigr)$，$t=1$时是$(2,2,1)$。
+      对三个分量分别求导，${\vb r'(t)=\bigl(2t,\ 2,\ \frac1t\bigr)}$。代入${t=1}$，再求长度。
     - |
-      $|(2,2,1)|=\sqrt{4+4+1}=3$。
+      ${\vb r'(1)=(2,2,1)}$，速率是${\sqrt{4+4+1}=3}$。
   solution: |
-    $\vb r'(1)=(2,2,1)$，速率$\sqrt{4+4+1}=3$。
+    速度向量是${\vb r'(t)=\bigl(2t,\ 2,\ \frac1t\bigr)}$，${\vb r'(1)=(2,2,1)}$。速率是它的长度，${\sqrt{4+4+1}=3}$。
 
 - id: p2
   tier: easy
   statement: |
-    求曲线$\vb r(t)=\bigl(t,\ t^2,\ \frac23t^3\bigr)$从$t=0$到$t=1$的弧长。
+    求曲线${\vb r(t)=\bigl(t,\ t^2,\ \frac23t^3\bigr)}$从${t=0}$到${t=1}$的弧长。（可以填分数，也可以保留三位小数）
   answer:
     type: number
     value: 5/3
+  tolerance: { abs: 0.0005 }
   hints:
     - |
       弧长是$\int_0^1|\vb r'(t)|\dd t$。
     - |
-      $\vb r'(t)=(1,2t,2t^2)$，$|\vb r'(t)|^2=1+4t^2+4t^4=(1+2t^2)^2$。
+      ${\vb r'(t)=(1,2t,2t^2)}$，${|\vb r'(t)|^2=1+4t^2+4t^4}$。它正好是一个平方。
     - |
-      $\int_0^1(1+2t^2)\dd t=1+\frac23=\frac53$。
+      ${1+4t^2+4t^4=(1+2t^2)^2}$，所以${|\vb r'(t)|=1+2t^2}$。弧长是${\int_0^1(1+2t^2)\dd t=1+\frac23=\frac53\approx1.667}$。
   solution: |
-    $|\vb r'(t)|=\sqrt{(1+2t^2)^2}=1+2t^2$，弧长$\int_0^1(1+2t^2)\dd t=\frac53$。
+    ${|\vb r'(t)|=\sqrt{1+4t^2+4t^4}=\sqrt{(1+2t^2)^2}=1+2t^2}$，弧长是
+
+    $$
+    \int_0^1(1+2t^2)\dd t=1+\frac23=\frac53\approx1.667 .
+    $$
+
+    两个端点$(0,0,0)$和$\bigl(1,1,\frac23\bigr)$的直线距离是${\frac{\sqrt{22}}3\approx1.56}$，弧长比它长一点，合乎情理。
 
 - id: p3
   tier: medium
   statement: |
-    求曲线$\vb r(t)=(t,\ t^2,\ t^3)$在$t=1$处的单位切向量，按分量填写。
+    求曲线${\vb r(t)=(t,\ t^2,\ t^3)}$在${t=1}$处的单位切向量$\frac{\vb r'(1)}{|\vb r'(1)|}$，按分量填写。（可以填精确的式子，也可以保留三位小数）
   answer:
     type: tuple
     value: [1/sqrt(14), 2/sqrt(14), 3/sqrt(14)]
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      单位切向量是$\frac{\vb r'(t)}{|\vb r'(t)|}$。
+      先求$\vb r'(1)$，再除以它的长度。
     - |
-      $\vb r'(1)=(1,2,3)$，长度$\sqrt{14}$。
+      ${\vb r'(t)=(1,2t,3t^2)}$，所以${\vb r'(1)=(1,2,3)}$。
     - |
-      $\vb T=\bigl(\frac1{\sqrt{14}},\frac2{\sqrt{14}},\frac3{\sqrt{14}}\bigr)$，填 `1/sqrt(14), 2/sqrt(14), 3/sqrt(14)`。
+      长度是${\sqrt{1+4+9}=\sqrt{14}}$，所以${\vb T=\bigl(\frac1{\sqrt{14}},\frac2{\sqrt{14}},\frac3{\sqrt{14}}\bigr)}$。填 `1/sqrt(14), 2/sqrt(14), 3/sqrt(14)`，或者 `0.267, 0.535, 0.802`。
   solution: |
-    $\vb r'(t)=(1,2t,3t^2)$，$\vb r'(1)=(1,2,3)$，$|\vb r'(1)|=\sqrt{14}$，单位切向量是$\frac1{\sqrt{14}}(1,2,3)$。
+    ${\vb r'(t)=(1,2t,3t^2)}$，${\vb r'(1)=(1,2,3)}$，长度是$\sqrt{14}$。
+
+    单位切向量是${\frac1{\sqrt{14}}(1,2,3)\approx(0.267,\ 0.535,\ 0.802)}$。
 
 - id: p4
   tier: medium
   statement: |
-    质点的位置是$\vb r(t)=(t,\ t^2,\ 1)$。求$t=1$时它到原点的距离$|\vb r(t)|$的变化率。
+    质点的位置是${\vb r(t)=(t,\ t^2,\ 1)}$，$t$是时间。求${t=1}$时它到原点的距离$|\vb r(t)|$的变化率。（可以填精确的式子，也可以保留三位小数）
   answer:
     type: number
     value: sqrt(3)
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      对$|\vb r|^2=\vb r\cdot\vb r$求导：$2|\vb r|\,\frac{\dd}{\dd t}|\vb r|=2\,\vb r\cdot\vb r'$。
+      距离不好直接求导，先对它的平方${|\vb r|^2=\vb r\cdot\vb r}$求导。
     - |
-      $t=1$时$\vb r=(1,1,1)$，$\vb r'=(1,2t,0)=(1,2,0)$，$|\vb r|=\sqrt3$。
+      两边求导得${2|\vb r|\,\frac{\dd}{\dd t}|\vb r|=2\,\vb r\cdot\vb r'}$。再求${t=1}$时的$\vb r$和$\vb r'$。
     - |
-      $\frac{\dd}{\dd t}|\vb r|=\frac{\vb r\cdot\vb r'}{|\vb r|}=\frac{3}{\sqrt3}=\sqrt3$。
+      ${t=1}$时，${\vb r=(1,1,1)}$，${\vb r'=(1,2t,0)=(1,2,0)}$。所以${|\vb r|=\sqrt3}$，${\vb r\cdot\vb r'=3}$。变化率是
+
+      $$
+      \frac{\dd}{\dd t}|\vb r|=\frac{\vb r\cdot\vb r'}{|\vb r|}=\frac3{\sqrt3}=\sqrt3\approx1.732 .
+      $$
   solution: |
-    $\frac{\dd}{\dd t}|\vb r|=\frac{\vb r\cdot\vb r'}{|\vb r|}$。$t=1$时$\vb r\cdot\vb r'=(1,1,1)\cdot(1,2,0)=3$，$|\vb r|=\sqrt3$，变化率是$\sqrt3$。
+    对${|\vb r|^2=\vb r\cdot\vb r}$求导，得${\frac{\dd}{\dd t}|\vb r|=\frac{\vb r\cdot\vb r'}{|\vb r|}}$。
+
+    ${t=1}$时，${\vb r\cdot\vb r'=(1,1,1)\cdot(1,2,0)=3}$，${|\vb r|=\sqrt3}$。变化率是${\frac3{\sqrt3}=\sqrt3\approx1.732}$。
+
+    这时的速率是${|(1,2,0)|=\sqrt5}$，比它大：速度里只有沿半径方向的那一部分改变距离。
 
 - id: p5
   tier: hard
   statement: |
-    曲线$\vb r(t)$（$a\le t\le b$）的导数连续。换一个参数$t=\varphi(u)$（$c\le u\le d$），$\varphi$有连续的导数且$\varphi'(u)>0$，$\varphi(c)=a$，$\varphi(d)=b$，记$\vb q(u)=\vb r\bigl(\varphi(u)\bigr)$。证明两种参数算出的弧长相等。如果$\varphi'<0$，结论还对吗？
+    曲线$\vb r(t)$（${a\le t\le b}$）的导数连续。
+
+    换一个参数${t=\varphi(u)}$，${c\le u\le d}$。$\varphi$有连续的导数，并且${\varphi'(u)>0}$。两端对应：${\varphi(c)=a}$，${\varphi(d)=b}$。记${\vb q(u)=\vb r\bigl(\varphi(u)\bigr)}$。
+
+    证明两种参数算出的弧长相等。如果${\varphi'(u)<0}$，这时${\varphi(c)=b}$，${\varphi(d)=a}$，结论还对吗？
   hints:
     - |
-      按新参数算的弧长是$\int_c^d|\vb q'(u)|\dd u$。由链式法则（chain rule），$\vb q'(u)=\vb r'\bigl(\varphi(u)\bigr)\varphi'(u)$。
+      按新参数算的弧长是$\int_c^d|\vb q'(u)|\dd u$。$\vb q'(u)$可以用链式法则（chain rule）求。
     - |
-      $\varphi'>0$时$|\vb q'(u)|=\bigl|\vb r'\bigl(\varphi(u)\bigr)\bigr|\varphi'(u)$，再对$\int_c^d$作换元$t=\varphi(u)$。
+      ${\vb q'(u)=\vb r'\bigl(\varphi(u)\bigr)\varphi'(u)}$。取长度时，$\varphi'$要取绝对值。再对$\int_c^d$作换元${t=\varphi(u)}$。
     - |
-      $\int_c^d|\vb r'(\varphi(u))|\varphi'(u)\dd u=\int_a^b|\vb r'(t)|\dd t$，两者相等。$\varphi'<0$时曲线反着走一遍，$|\vb q'|=|\vb r'|\cdot(-\varphi')$，换元后上下限对调，弧长仍然相等：弧长只看走过的路，不看方向。
+      对每个分量用一元的链式法则，得${\vb q'(u)=\vb r'\bigl(\varphi(u)\bigr)\varphi'(u)}$，所以
+
+      $$
+      |\vb q'(u)|=\bigl|\vb r'\bigl(\varphi(u)\bigr)\bigr|\,|\varphi'(u)| .
+      $$
+
+      情形一：${\varphi'>0}$。这时${|\varphi'|=\varphi'}$。$|\vb r'|$和$\varphi'$都连续，可以换元${t=\varphi(u)}$。$t$的上下限是${\varphi(c)=a}$和${\varphi(d)=b}$：
+
+      $$
+      \int_c^d\bigl|\vb r'\bigl(\varphi(u)\bigr)\bigr|\varphi'(u)\dd u=\int_a^b|\vb r'(t)|\dd t .
+      $$
+
+      左边是按$u$算的弧长，右边是按$t$算的，两者相等。
+
+      情形二：${\varphi'<0}$。这时${|\varphi'|=-\varphi'}$，多出一个负号。同样换元，下限成了${\varphi(c)=b}$，上限成了${\varphi(d)=a}$：
+
+      $$
+      \int_c^d|\vb q'(u)|\dd u=-\int_b^a|\vb r'(t)|\dd t=\int_a^b|\vb r'(t)|\dd t .
+      $$
+
+      结论仍然对。这时曲线是反着走一遍，从$\vb r(b)$走到$\vb r(a)$。弧长只看走过的路，不看方向。
+
+      要紧的是$\varphi$单调。要是$\varphi$先增后减，有一段曲线就被来回走过，算出的是来回的路程，比曲线本身长。
   reference: |
     $\vb q'(u)=\vb r'\bigl(\varphi(u)\bigr)\varphi'(u)$，$\varphi'>0$时$|\vb q'(u)|=|\vb r'(\varphi(u))|\,\varphi'(u)$。由换元积分法，令$t=\varphi(u)$，$\int_c^d|\vb r'(\varphi(u))|\varphi'(u)\dd u=\int_a^b|\vb r'(t)|\dd t$，两种参数算出的弧长相等。
 
-    $\varphi'<0$时$\varphi(c)=b$、$\varphi(d)=a$，曲线从$\vb r(b)$走到$\vb r(a)$，反着走一遍。$|\vb q'(u)|=|\vb r'(\varphi(u))|\,(-\varphi'(u))$，换元后$\int_c^d=-\int_b^a=\int_a^b$，弧长仍然相等。
+    $\varphi'<0$时$\varphi(c)=b$、$\varphi(d)=a$，曲线从$\vb r(b)$走到$\vb r(a)$，反着走一遍。$|\vb q'(u)|=|\vb r'(\varphi(u))|\,(-\varphi'(u))$，换元后$\int_c^d|\vb q'(u)|\dd u=-\int_b^a|\vb r'(t)|\dd t=\int_a^b|\vb r'(t)|\dd t$，弧长仍然相等。
 
-    要紧的是$\varphi$单调：每一点只走一遍。若$\varphi$先增后减，曲线被来回走了两遍，算出的就是来回的路程，比曲线本身长。
+    要紧的是$\varphi$单调：每一段只走一遍。若$\varphi$先增后减，有一段曲线被来回走过，算出的就是来回的路程，比曲线本身长。
 
 - id: p6
   tier: hard
   statement: |
-    曲线$\vb r(t)=(e^t\cos t,\ e^t\sin t,\ e^t)$（$t\ge0$）在一个圆锥面上盘旋。从$t=0$开始量路程$s$，把曲线改写成按弧长取参数的形式$\vb r(s)$，并验证$\bigl|\dv{\vb r}s\bigr|=1$。
+    曲线${\vb r(t)=(e^t\cos t,\ e^t\sin t,\ e^t)}$（${t\ge0}$）在一个圆锥面上盘旋。
+
+    从${t=0}$开始量路程$s$。把曲线改写成以$s$为参数的形式$\vb r(s)$，并验证${\bigl|\dv{\vb r}s\bigr|=1}$。
   hints:
     - |
-      先求速率：$\vb r'(t)=e^t(\cos t-\sin t,\ \sin t+\cos t,\ 1)$。
+      先求速率$|\vb r'(t)|$，再积分求出$s(t)$，最后反解出$t$。
     - |
-      $|\vb r'(t)|^2=e^{2t}\bigl[(\cos t-\sin t)^2+(\sin t+\cos t)^2+1\bigr]=3e^{2t}$，所以$s(t)=\int_0^t\sqrt3e^u\dd u=\sqrt3(e^t-1)$。
+      ${\vb r'(t)=e^t(\cos t-\sin t,\ \sin t+\cos t,\ 1)}$。求长度的平方时，$\sin t\cos t$的两项抵消。
     - |
-      反解得$e^t=1+\frac s{\sqrt3}$，$t=\ln\bigl(1+\frac s{\sqrt3}\bigr)$，$\vb r(s)=\bigl(1+\frac s{\sqrt3}\bigr)\bigl(\cos t,\ \sin t,\ 1\bigr)$。由链式法则$\dv{\vb r}s=\vb r'(t)\dv ts=\frac{\vb r'(t)}{|\vb r'(t)|}$，长度是$1$。
+      先求速率：
+
+      $$
+      \begin{aligned}
+      |\vb r'(t)|^2&=e^{2t}\bigl[(\cos t-\sin t)^2+(\sin t+\cos t)^2+1\bigr]\\
+      &=e^{2t}(2\cos^2t+2\sin^2t+1)=3e^{2t},
+      \end{aligned}
+      $$
+
+      所以${|\vb r'(t)|=\sqrt3e^t}$。
+
+      再求路程：${s(t)=\int_0^t\sqrt3e^u\dd u=\sqrt3(e^t-1)}$。反解得${e^t=1+\frac s{\sqrt3}}$，${t=\ln\bigl(1+\frac s{\sqrt3}\bigr)}$。
+
+      记${w=1+\frac s{\sqrt3}}$，代回去就是
+
+      $$
+      \vb r(s)=\bigl(w\cos(\ln w),\ w\sin(\ln w),\ w\bigr),\qquad s\ge0 .
+      $$
+
+      最后验证。对$s$求导，${\dv ws=\frac1{\sqrt3}}$，由链式法则，
+
+      $$
+      \dv{\vb r}s=\frac1{\sqrt3}\bigl(\cos(\ln w)-\sin(\ln w),\ \sin(\ln w)+\cos(\ln w),\ 1\bigr).
+      $$
+
+      括号里向量的长度平方是${2+1=3}$，所以${\bigl|\dv{\vb r}s\bigr|=\frac{\sqrt3}{\sqrt3}=1}$。
+
+      顺带看圆锥面：曲线上每一点的高度是$e^t$，到$z$轴的距离也是$e^t$。所以曲线在${z=\sqrt{x^2+y^2}}$上。
   reference: |
     $\vb r'(t)=e^t(\cos t-\sin t,\ \sin t+\cos t,\ 1)$，$|\vb r'(t)|=\sqrt3e^t$，$s(t)=\int_0^t\sqrt3e^u\dd u=\sqrt3(e^t-1)$。
 
@@ -105,32 +179,74 @@
 - id: p7
   tier: thinking
   statement: |
-    $\vb r(t)=(t^3,\ t^2,\ 0)$处处可导。它描出的曲线在原点附近是什么样子？为什么光滑曲线要求$\vb r'(t)$处处不为零？换一个参数能不能把原点处的尖角消掉？
+    ${\vb r(t)=(t^3,\ t^2,\ 0)}$处处可导。它描出的曲线在原点附近是什么样子？
+
+    为什么光滑曲线要求$\vb r'(t)$处处不为零？换一个参数，能不能把原点处的尖角消掉？
   hints:
     - |
-      消去$t$：$y=x^{2/3}$。看$t=0$时的速度。
+      消去$t$，看曲线的形状。再看${t=0}$时的速度。
     - |
-      $\vb r'(t)=(3t^2,2t,0)$，$t=0$时是零向量；$t<0$时曲线从左上方来，$t>0$时往右上方去。
+      消去$t$得${y=x^{2/3}}$。${\vb r'(t)=(3t^2,2t,0)}$，${t=0}$时是零向量。
+
+      后一问：设另有一个参数化$\bigl(x(u),y(u)\bigr)$，在${u=u_0}$时经过原点。曲线上处处${y\ge0}$，这对$y'(u_0)$说明什么？再比一比$|x|$和$y$的大小。
     - |
-      曲线在原点有一个朝下的尖角，两边的切线方向都竖直向上。参数$t$在这里「停了一下」才拐过去，所以可导的参数化也能描出尖角；要求$\vb r'\ne\vb 0$，正是排除这种停下来再拐弯的情形。尖角是曲线的形状决定的，换参数消不掉。
+      样子：消去$t$得${y=x^{2/3}}$。${t<0}$时${x<0}$，质点从左上方下来。${t>0}$时${x>0}$，它往右上方去。原点处斜率$\frac23x^{-1/3}$从左右两边分别趋于$-\infty$和$+\infty$，两支都贴着竖直方向，合成一个朝下的尖角。
+
+      为什么要求${\vb r'\ne\vb 0}$：${\vb r'(0)=(0,0,0)}$，质点在原点的速率是零。它竖直向下进来，速率减到零，再竖直向上出去。速度向量一直连续变化，没有跳跃，走向却掉了头。
+
+      速度处处连续、又不为零时，单位切向量$\frac{\vb r'}{|\vb r'|}$也连续变化，走向就不能这样突然掉头。所以光滑曲线要加上这个要求。
+
+      换参数能不能消掉：不能。设$\bigl(x(u),y(u)\bigr)$是这条曲线的另一种参数化，$u_0$在参数区间的内部，那一刻经过原点，并且在$u_0$处可导。
+
+      - 曲线上${y\ge0}$，而${y(u_0)=0}$。所以$y$在$u_0$取到最小值，${y'(u_0)=0}$。
+      - 曲线上${|x|=y^{3/2}}$，所以
+
+        $$
+        \left|\frac{x(u)}{u-u_0}\right|=\left|\frac{y(u)}{u-u_0}\right|\sqrt{y(u)} .
+        $$
+
+        ${u\to u_0}$时，右边第一个因子趋于${|y'(u_0)|=0}$，第二个也趋于$0$。所以${x'(u_0)=0}$。
+
+      可见不论怎样换参数，只要在原点可导，那里的速度就一定是零向量，不合光滑曲线的要求。尖角是曲线本身的形状，不是参数取得不好。
+
+      反过来，速度为零的地方不一定有尖角。$(t^3,t^3,0)$描出一条直线，${t=0}$时速度也是零，它只是在原点停了一下，又照原来的方向走。
   reference: |
     消去$t$得$y=x^{2/3}$：$t<0$时$x<0$，曲线从左上方下来；$t>0$时往右上方去，在原点形成一个尖角，两边的切线都竖直。
 
-    $\vb r'(t)=(3t^2,2t,0)$在$t=0$时为零：质点到原点时停了一下，掉头后沿另一个方向出去，所以分量都可导，曲线却不光滑。光滑曲线要求$\vb r'$处处不为零，这样每一点都有确定的切线方向，单位切向量连续变化，不会突然拐弯。
+    $\vb r'(t)=(3t^2,2t,0)$在$t=0$时为零：质点到原点时停了一下，掉头后沿另一个方向出去，所以分量都可导，曲线却不光滑。光滑曲线要求$\vb r'$连续且处处不为零，这样每一点都有确定的切线方向，单位切向量连续变化，不会突然拐弯。
 
-    尖角是这条曲线本身的形状。任何参数化在原点处，单位切向量从「竖直向下」跳到「竖直向上」，不可能连续，所以换参数也消不掉；反过来，速度为零也不一定有尖角，例如$(t^3,t^3,0)$只是在原点停了一下的直线。
+    换参数消不掉尖角。设$(x(u),y(u))$是另一种参数化，在参数区间内部的$u_0$经过原点并可导。$y\ge0=y(u_0)$，所以$y'(u_0)=0$；$|x|=y^{3/2}$，所以$\bigl|\frac{x(u)}{u-u_0}\bigr|=\bigl|\frac{y(u)}{u-u_0}\bigr|\sqrt{y(u)}\to0$，$x'(u_0)=0$。速度在原点一定是零，不可能是光滑的参数化。只说「单位切向量从竖直向下跳到竖直向上，不可能连续」也算对。反过来，速度为零也不一定有尖角，例如$(t^3,t^3,0)$只是在原点停了一下的直线。
 
 - id: p8
   tier: thinking
   statement: |
-    质点做匀速圆周运动，$\vb r(t)=R(\cos\omega t,\ \sin\omega t,\ 0)$。不展开计算，用「长度不变的向量和它的导数垂直」说明：速度和半径垂直，加速度和速度垂直；再算出加速度，说明做匀速圆周运动的物体为什么要受指向圆心的力。
+    质点做匀速圆周运动，${\vb r(t)=R(\cos\omega t,\ \sin\omega t,\ 0)}$。$t$是时间，${R>0}$、${\omega>0}$是常数。
+
+    先不展开计算，只用「长度不变的向量和它的导数垂直」说明两件事：速度和半径垂直，加速度和速度垂直。
+
+    再算出加速度。说明做匀速圆周运动的物体为什么要受指向圆心的力。
   hints:
     - |
-      $|\vb r|=R$不变，$|\vb r'|=R\omega$也不变，两次用例 2 的结论。
+      $|\vb r|$不变，$|\vb r'|$也不变。例 2 的结论可以用两次。
     - |
-      $\vb r\cdot\vb r'=0$：速度和半径垂直；$\vb r'\cdot\vb r''=0$：加速度和速度垂直。
+      第一次对$\vb r$用，第二次对$\vb r'$用。加速度是$\vb r''$，对分量求两次导，再和$\vb r$比一比。
     - |
-      $\vb r''(t)=-R\omega^2(\cos\omega t,\sin\omega t,0)=-\omega^2\vb r$，指向圆心，大小$R\omega^2$。由牛顿第二定律，要有大小$mR\omega^2$、指向圆心的力。
+      第一次用：${|\vb r(t)|=R}$是常数，由例 2，${\vb r\cdot\vb r'=0}$。$\vb r$沿半径方向，所以速度和半径垂直。
+
+      第二次用：匀速就是速率$|\vb r'(t)|$不变。$\vb r'$也是一个长度不变的可导向量，所以${\vb r'\cdot\vb r''=0}$，加速度和速度垂直。
+
+      在圆所在的平面里，和速度垂直的方向只有沿半径的两个。加速度的$z$分量是零，所以它沿着半径，要么朝外，要么朝里。单凭垂直还定不下是哪一个，要算出来：
+
+      $$
+      \begin{aligned}
+      \vb r'(t)&=R\omega(-\sin\omega t,\ \cos\omega t,\ 0),\\
+      \vb r''(t)&=-R\omega^2(\cos\omega t,\ \sin\omega t,\ 0)=-\omega^2\vb r(t).
+      \end{aligned}
+      $$
+
+      负号说明加速度和$\vb r$反向，指向圆心，大小是$R\omega^2$。速率${|\vb r'|=R\omega}$，确实是常数。
+
+      由牛顿第二定律，合力等于质量乘以加速度。质量为$m$的物体要这样运动，受的合力一定指向圆心，大小是$mR\omega^2$，这叫作向心力（centripetal force）。它和速度垂直，不改变速率，只不断改变速度的方向。没有这个力，物体就会沿直线飞出去。
   reference: |
     $|\vb r(t)|=R$是常数，由例 2，$\vb r\cdot\vb r'=0$，速度和半径垂直。速率$|\vb r'(t)|=R\omega$也是常数，对$\vb r'$用同一个结论，$\vb r'\cdot\vb r''=0$，加速度和速度垂直。
 

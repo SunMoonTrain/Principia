@@ -90,7 +90,7 @@ $$
 
 ### 一个环，两个像
 
-先看最简单的透镜：质量集中在一个小天体里，光都从它外面过。人离透镜很远，光经过时离中心${b=D_{\mathrm L}\theta}$。把$\delta$代进:term[透镜方程]{id="physics.general-relativity.lens-equation"}，得
+先看最简单的:term[透镜]{id="physics.general-relativity.gravitational-lens"}：质量集中在一个小天体里，光都从它外面过。人离透镜很远，光经过时离中心${b=D_{\mathrm L}\theta}$。把$\delta$代进:term[透镜方程]{id="physics.general-relativity.lens-equation"}，得
 
 $$
 \beta=\theta-\frac{4GM}{c^2}\,\frac{D_{\mathrm{LS}}}{D_{\mathrm L}D_{\mathrm S}}\,\frac1\theta .
@@ -99,7 +99,7 @@ $$
 $\theta$前面的一堆常数，单位是角的平方。给它的平方根起个名字。
 
 ::anchor{id="def-einstein-radius"}
-设:term[引力透镜]{id="physics.general-relativity.gravitational-lens"}是质量为$M$的球形天体，光都从它外面的真空里经过，${b\gg r_{\mathrm s}}$，薄透镜近似的条件都满足。角${\theta_{\mathrm E}=\sqrt{\frac{4GM}{c^2}\,\frac{D_{\mathrm{LS}}}{D_{\mathrm L}D_{\mathrm S}}}}$叫作它的爱因斯坦角半径（Einstein radius），透镜方程就是${\beta=\theta-\frac{\theta_{\mathrm E}^2}\theta}$。一个很小的源正在透镜中心背后时，它的像是一整个圆环，角半径是$\theta_{\mathrm E}$，叫作:term[爱因斯坦环]{id="physics.general-relativity.einstein-ring"}（Einstein ring）。别的圆对称的透镜，源在正背后时也会有这样的环，名字相同。
+设引力透镜是质量为$M$的球形天体，光都从它外面的真空里经过，${b\gg r_{\mathrm s}}$，薄透镜近似的条件都满足。角${\theta_{\mathrm E}=\sqrt{\frac{4GM}{c^2}\,\frac{D_{\mathrm{LS}}}{D_{\mathrm L}D_{\mathrm S}}}}$叫作它的爱因斯坦角半径（Einstein radius），透镜方程就是${\beta=\theta-\frac{\theta_{\mathrm E}^2}\theta}$。一个很小的源正在透镜中心背后时，它的像是一整个圆环，角半径是$\theta_{\mathrm E}$，叫作:term[爱因斯坦环]{id="physics.general-relativity.einstein-ring"}（Einstein ring）。别的圆对称的透镜，源在正背后时也会有这样的环，名字相同。
 
 为什么是环：${\beta=0}$时，方程给出${\theta=\pm\theta_{\mathrm E}}$。人、透镜、源排成一条线，过这条线的每一个平面都一样，每个平面里都有这样两个方向，合起来就是一圈。
 
@@ -132,14 +132,14 @@ $\theta$前面的一堆常数，单位是角的平方。给它的平方根起个
 
 ### 变亮多少
 
-透镜还会让源变亮。一小块天空送来的:term[能流]{id="physics.oscillations-waves.energy-flux"}（energy flux），就是它的光在单位时间里，落在正对着它的单位面积上的能量。能流除以这一小块在天上占的角面积，叫作它的面亮度（surface brightness）。
+:term[透镜]{id="physics.general-relativity.gravitational-lens"}还会让源变亮。一小块天空送来的:term[能流]{id="physics.oscillations-waves.energy-flux"}（energy flux），就是它的光在单位时间里，落在正对着它的单位面积上的能量。能流除以这一小块在天上占的角面积，叫作它的面亮度（surface brightness）。
 
 透镜不动，光路上没有吸收和散射，透镜就不改变面亮度。这是定理，这里不证：要把一束光里每条光线的位置和方向一起追着走，超出了这一节。它的意思是，透过透镜看去，源的表面还是那么亮，不会更耀眼。
 
 那为什么会变亮？因为像占的角面积变了。面积是原来的几倍，送来的光就是原来的几倍。
 
 ::anchor{id="def-lensing-magnification"}
-有:term[引力透镜]{id="physics.general-relativity.gravitational-lens"}时，源的一个像送来的能流，除以没有透镜时这个源送来的能流，叫作这个像的放大率（magnification）。各个像的放大率加起来，叫作总放大率，记作$\mu$。
+有引力透镜时，源的一个像送来的能流，除以没有透镜时这个源送来的能流，叫作这个像的放大率（magnification）。各个像的放大率加起来，叫作总放大率，记作$\mu$。
 
 读法：$\mu$说的是亮了几倍，不是长了几倍。
 
@@ -170,10 +170,10 @@ $\mu$总大于$1$，因为${(u^2+2)^2=u^2(u^2+4)+4}$，分子总比分母大些�
 
 ### 分不开的像
 
-拿一颗星给另一颗星当透镜，$\theta_{\mathrm E}$常常只有千分之几角秒以下，望远镜分不开两个像。可是总亮度量得到。人、透镜、源都在动，$\beta$就在变，亮度也跟着变。
+拿一颗星给另一颗星当:term[透镜]{id="physics.general-relativity.gravitational-lens"}，$\theta_{\mathrm E}$常常只有千分之几角秒以下，望远镜分不开两个像。可是总亮度量得到。人、透镜、源都在动，$\beta$就在变，亮度也跟着变。
 
 ::anchor{id="def-microlensing"}
-:term[引力透镜]{id="physics.general-relativity.gravitational-lens"}把源分成几个像，像靠得太近，望远镜分不开，人只看到源的总亮度随人、透镜和源的相对运动而变。这叫作:term[微引力透镜]{id="physics.general-relativity.microlensing"}（microlensing）。
+引力透镜把源分成几个像，像靠得太近，望远镜分不开，人只看到源的总亮度随人、透镜和源的相对运动而变。这叫作:term[微引力透镜]{id="physics.general-relativity.microlensing"}（microlensing）。
 
 最简单的情形，透镜是一个质点，源相对它在天上匀速走过。设最近时${u=u_0}$，时间从那一刻算起，走过一个$\theta_{\mathrm E}$要用$t_{\mathrm E}$。由勾股定理，
 
@@ -199,12 +199,12 @@ $$
 
 真的星系不是一个点，光还从它里面穿过。[弱偏折的定理](lesson:physics.general-relativity.light-deflection#thm-light-deflection)只管球形天体外面的真空，这里用不上，要另找理由。
 
-有一条当作已知。设透镜各处的引力都弱，物质走得比光慢得多，压强比$\rho c^2$小得多。这时每一小份质量使光偏的角可以直接相加，方向也算进去。
+有一条当作已知。设:term[透镜]{id="physics.general-relativity.gravitational-lens"}各处的引力都弱，物质走得比光慢得多，压强比$\rho c^2$小得多。这时每一小份质量使光偏的角可以直接相加，方向也算进去。
 
 它的来头是，场很弱时，[爱因斯坦场方程](lesson:physics.general-relativity.einstein-field-equations)只留下一次项，几份源的效果就互不干扰。细致的说法见[线性化引力](lesson:physics.general-relativity.linearized-gravity)，它也不在前置里。
 
 ::anchor{id="thm-lens-mass"}
-**定理（环里的质量）**　设:term[引力透镜]{id="physics.general-relativity.gravitational-lens"}各处引力都弱，物质的速度远小于$c$，压强远小于$\rho c^2$。它在天上的投影绕中心圆对称，薄透镜近似的条件都满足，光路上没有别的透镜。则离中心$b$处经过的光偏${\delta=\frac{4GM(b)}{c^2b}}$，$M(b)$是以过中心的视线为轴、半径为$b$的圆柱里的质量。一个很小的源正在中心背后，看到的:term[爱因斯坦环]{id="physics.general-relativity.einstein-ring"}角半径是$\theta_{\mathrm E}$时，环里的质量是${M(D_{\mathrm L}\theta_{\mathrm E})=\frac{c^2}{4G}\,\frac{D_{\mathrm L}D_{\mathrm S}}{D_{\mathrm{LS}}}\,\theta_{\mathrm E}^2}$。
+**定理（环里的质量）**　设引力透镜各处引力都弱，物质的速度远小于$c$，压强远小于$\rho c^2$。它在天上的投影绕中心圆对称，薄透镜近似的条件都满足，光路上没有别的透镜。则离中心$b$处经过的光偏${\delta=\frac{4GM(b)}{c^2b}}$，$M(b)$是以过中心的视线为轴、半径为$b$的圆柱里的质量。一个很小的源正在中心背后，看到的:term[爱因斯坦环]{id="physics.general-relativity.einstein-ring"}角半径是$\theta_{\mathrm E}$时，环里的质量是${M(D_{\mathrm L}\theta_{\mathrm E})=\frac{c^2}{4G}\,\frac{D_{\mathrm L}D_{\mathrm S}}{D_{\mathrm{LS}}}\,\theta_{\mathrm E}^2}$。
 
 :::proof
 **证明**：先看一小份质量$m$，光从离它$s$处经过。光线偏折那一节算过，沿整条路，把:term[引力场]{id="physics.general-relativity.gravitational-field"}（gravitational field）横着的一份加起来，
@@ -240,13 +240,13 @@ $$
 
 结果是，这份质量往往是里面的星和气体加起来的好几倍。照看得见的物质算，光不该偏这么多。
 
-这里要把两句话分开。观测要求的是：照广义相对论，那里的引力配得上这么多质量，看得见的东西却远远不够。说缺的是一种看不见的新物质，既不是普通物质，也不是由普通物质塌成的，这是再往前推的一步。这种物质叫暗物质（dark matter）。
+这里要把两句话分开。观测要求的是：照广义相对论，那里的引力配得上这么多质量，看得见的东西却远远不够。说缺的是一种看不见的新物质，既不是普通物质，也不是由普通物质塌成的，这是再往前推的一步。这种物质叫:term[暗物质]{id="physics.general-relativity.dark-matter"}（dark matter）。
 
 单凭透镜还定不下它是什么。几方面的证据合起来看，见[宇宙的膨胀历史](lesson:physics.general-relativity.cosmic-expansion-history)。
 
 ### 一先一后的闪光
 
-真的星系多半不圆，像就可以不止两个。四个像也常见，有时一个背景星系被拉成一段弧。像的样子越细，对透镜里质量的分布就知道得越多。
+真的星系多半不圆，像就可以不止两个。四个像也常见，有时一个背景星系被拉成一段弧。像的样子越细，对:term[透镜]{id="physics.general-relativity.gravitational-lens"}里质量的分布就知道得越多。
 
 两条光路还不一样长，经过的:term[引力场]{id="physics.general-relativity.gravitational-field"}深浅也不同。[光线偏折](lesson:physics.general-relativity.light-deflection)第 6 题说过，光贴着天体过，还会迟到一点。所以源忽然亮一下，几个像一般不会同时亮，要一个接一个地亮。
 
@@ -266,7 +266,7 @@ $$
 
 ![三幅图并排，都是天上的样子。每幅正中的圆点是透镜，点线的圆是爱因斯坦环的位置，空心小圆是源的真位置，强调色的斑是看到的像。左图标着「源偏得远」：源在环外的右边，它右侧有一个略大的像，透镜左边、环里有一个很小的像。中图标着「源偏得近」：源在环里，两边的像都拉成弯弯的弧，右边的在环外，左边的在环里。右图标着「源在正背后」：像是一整个圆环，骑在点线上。](images.svg)
 
-同一个源，从偏得远走到正背后。像绕着透镜越拉越长，后来两段弧接成了一个环。三幅里源的表面一样亮，像的面积越大，送来的光越多。
+同一个源，从偏得远走到正背后。像绕着:term[透镜]{id="physics.general-relativity.gravitational-lens"}越拉越长，后来两段弧接成了一个环。三幅里源的表面一样亮，像的面积越大，送来的光越多。
 
 :::anim{component="function-plot"}
 range: { x: [-2.5, 2.5], y: [0, 6] }
@@ -321,7 +321,7 @@ $$
 
 一百六十亿个太阳，挤在星系中央半径两千多光年的一根长筒里。那里本来就满是星，这个数和星的数目配得上，还不必请别的东西来补。
 
-四个像摆成十字，没有都落在过中心的一条线上，说明这个透镜不圆。透镜不圆，很小的源就算正在中心背后，一般也只成几个像，不成一整圈。四个像离中心差不多远，倒说明源离正背后不远。
+四个像摆成十字，没有都落在过中心的一条线上，说明这个:term[透镜]{id="physics.general-relativity.gravitational-lens"}不圆。透镜不圆，很小的源就算正在中心背后，一般也只成几个像，不成一整圈。四个像离中心差不多远，倒说明源离正背后不远。
 
 拿这一圈当环，结果只是近似的。$\frac{D_{\mathrm{LS}}}{D_{\mathrm S}}$其实约是$0.96$，算上它，质量只多百分之四。
 
@@ -349,7 +349,7 @@ $$
 
 合$1.0$毫角秒。两个像相隔约$2$毫角秒，望远镜分辨不出。
 
-(2) 在透镜那里，一个$\theta_{\mathrm E}$是${D_{\mathrm L}\theta_{\mathrm E}\approx6.04\times10^{11}}$米，约是地球到太阳的四倍。除以$2\times10^5$米每秒，得$3.02\times10^6$秒，约$35$天。
+(2) 在:term[透镜]{id="physics.general-relativity.gravitational-lens"}那里，一个$\theta_{\mathrm E}$是${D_{\mathrm L}\theta_{\mathrm E}\approx6.04\times10^{11}}$米，约是地球到太阳的四倍。除以$2\times10^5$米每秒，得$3.02\times10^6$秒，约$35$天。
 
 (3) ${u=0.5}$时，
 

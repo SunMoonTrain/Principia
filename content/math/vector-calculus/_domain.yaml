@@ -352,7 +352,7 @@ glossary:
     en: |
       change of variables formula
     brief: |
-      $\iint_Df\,\dd x\dd y=\iint_Ef\bigl(x(u,v),y(u,v)\bigr)\left|\frac{\partial(x,y)}{\partial(u,v)}\right|\dd u\dd v$：换元时乘上雅可比行列式的绝对值。
+      变换$T$的偏导数连续，在$E$内部一对一、雅可比行列式不为$0$，把$E$变成$D$时，$\iint_Df\,\dd x\dd y=\iint_Ef\bigl(x(u,v),y(u,v)\bigr)\left|\frac{\partial(x,y)}{\partial(u,v)}\right|\dd u\dd v$。
     definedIn: math.vector-calculus.change-of-variables
     anchor: thm-change-of-variables
   - id: math.vector-calculus.inverse-function-theorem
@@ -397,7 +397,7 @@ glossary:
     en: |
       gradient field
     brief: |
-      某个函数的梯度$\nabla f$组成的向量场；箭头处处和$f$的等值线垂直，指向$f$增大的一侧。
+      某个函数的梯度$\nabla f$组成的向量场；梯度不为零的地方，箭头和$f$的等值线垂直，指向$f$增大的一侧。
     definedIn: math.vector-calculus.vector-fields
     anchor: def-gradient-field
   - id: math.vector-calculus.flow-line
@@ -442,7 +442,7 @@ glossary:
     en: |
       irrotational field
     brief: |
-      旋度处处为零的向量场；当成速度场时，每一小块都只被拉伸、不转动。
+      旋度处处为零的向量场；当成速度场时，每一小块会被带着走、拉长或压扁，平均起来不转。
     definedIn: math.vector-calculus.curl-divergence
     anchor: def-irrotational
   - id: math.vector-calculus.laplacian
@@ -460,7 +460,7 @@ glossary:
     en: |
       harmonic function
     brief: |
-      满足$\lap f=0$的函数：它在每一点都等于周围的平均值，没有比周围都低的坑，也没有比周围都高的包。
+      有连续的二阶偏导数、满足$\lap f=0$的函数：它在每一点都等于周围的平均值，没有比周围都低的坑，也没有比周围都高的包。
     definedIn: math.vector-calculus.vector-identities
     anchor: def-harmonic
   - id: math.vector-calculus.velocity-vector
@@ -532,7 +532,7 @@ glossary:
     en: |
       oriented curve
     brief: |
-      规定了从哪一端走到哪一端的曲线；反着走记作$-C$，向量场沿它的积分变号。
+      规定了沿哪个方向走的曲线；反着走记作$-C$，向量场沿它的积分变号。
     definedIn: math.vector-calculus.line-integrals
     anchor: def-oriented-curve
   - id: math.vector-calculus.closed-curve
@@ -559,7 +559,7 @@ glossary:
     en: |
       fundamental theorem for line integrals
     brief: |
-      $\int_C\nabla f\cdot\dd\vb r=f(B)-f(A)$：梯度场的曲线积分只由起点$A$和终点$B$决定，沿闭曲线为零。
+      $f$的偏导数连续时，$\int_C\nabla f\cdot\dd\vb r=f(B)-f(A)$：梯度场的曲线积分只由起点$A$和终点$B$决定，沿闭曲线为零。
     definedIn: math.vector-calculus.conservative-fields
     anchor: thm-fundamental
   - id: math.vector-calculus.conservative-field
@@ -586,7 +586,7 @@ glossary:
     en: |
       simply connected region
     brief: |
-      每一条闭曲线都能在区域里连续缩成一点的区域；平面上就是没有洞的区域，在它上面无旋场都是保守场。
+      每一条闭曲线都能在区域里连续缩成一点的区域；平面上就是没有洞的区域。在它上面，偏导数连续的无旋场都是保守场。
     definedIn: math.vector-calculus.conservative-fields
     anchor: def-simply-connected
   - id: math.vector-calculus.parametric-surface

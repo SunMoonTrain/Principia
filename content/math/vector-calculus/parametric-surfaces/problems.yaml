@@ -1,82 +1,137 @@
 - id: p1
   tier: easy
   statement: |
-    求参数曲面$\vb r(u,v)=(u+v,\ u-v,\ 2u)$，$0\le u\le1$，$0\le v\le1$的面积。
+    求参数曲面${\vb r(u,v)=(u+v,\ u-v,\ 2u)}$的面积，其中${0\le u\le1}$，${0\le v\le1}$。（可以填含根号的式子，也可以保留两位小数）
   answer:
     type: number
     value: 2*sqrt(3)
+  tolerance: { abs: 0.005 }
   hints:
     - |
       面积是$\iint|\vb r_u\times\vb r_v|\,\dd u\dd v$。
     - |
-      $\vb r_u=(1,1,2)$，$\vb r_v=(1,-1,0)$，$\vb r_u\times\vb r_v=(2,2,-2)$。
+      ${\vb r_u=(1,1,2)}$，${\vb r_v=(1,-1,0)}$，${\vb r_u\times\vb r_v=(2,2,-2)}$。
     - |
-      $|\vb r_u\times\vb r_v|=2\sqrt3$是常数，参数区域面积是$1$，曲面面积是$2\sqrt3$。
+      ${|\vb r_u\times\vb r_v|=2\sqrt3}$是常数，参数区域的面积是$1$，所以曲面的面积是${2\sqrt3\approx3.46}$。
   solution: |
-    $\vb r_u\times\vb r_v=(1,1,2)\times(1,-1,0)=(2,2,-2)$，长度$2\sqrt3$，面积$\int_0^1\int_0^12\sqrt3\,\dd u\dd v=2\sqrt3$。
+    ${\vb r_u\times\vb r_v=(1,1,2)\times(1,-1,0)=(2,2,-2)}$，长度是$2\sqrt3$。所以面积是
+
+    $$
+    \int_0^1\int_0^12\sqrt3\,\dd u\dd v=2\sqrt3\approx3.46 .
+    $$
+
+    这张曲面其实是一个平行四边形，两条边就是$\vb r_u$和$\vb r_v$。
 
 - id: p2
   tier: easy
   statement: |
-    求圆柱面$\vb r(\varphi,z)=(2\cos\varphi,\ 2\sin\varphi,\ z)$，$0\le\varphi\le2\pi$，$0\le z\le3$的面积。
+    求圆柱面${\vb r(\varphi,z)=(2\cos\varphi,\ 2\sin\varphi,\ z)}$的面积，其中${0\le\varphi\le2\pi}$，${0\le z\le3}$。（可以填含$\pi$的式子，填小数时保留两位小数）
   answer:
     type: number
     value: 12*pi
+  tolerance: { abs: 0.005 }
   hints:
     - |
-      求$\vb r_\varphi\times\vb r_z$的长度。
+      先求$\vb r_\varphi\times\vb r_z$的长度。
     - |
-      $\vb r_\varphi=(-2\sin\varphi,2\cos\varphi,0)$，$\vb r_z=(0,0,1)$，叉积是$(2\cos\varphi,2\sin\varphi,0)$，长度$2$。
+      ${\vb r_\varphi=(-2\sin\varphi,\ 2\cos\varphi,\ 0)}$，${\vb r_z=(0,0,1)}$，叉积是${(2\cos\varphi,\ 2\sin\varphi,\ 0)}$。
     - |
-      面积$\int_0^3\int_0^{2\pi}2\,\dd\varphi\dd z=12\pi$。
+      叉积的长度是$2$，面积是${\int_0^3\int_0^{2\pi}2\,\dd\varphi\dd z=12\pi\approx37.70}$。
   solution: |
-    $|\vb r_\varphi\times\vb r_z|=|(2\cos\varphi,2\sin\varphi,0)|=2$，面积$\int_0^3\int_0^{2\pi}2\,\dd\varphi\dd z=12\pi$，正是周长$4\pi$乘高$3$。
+    ${|\vb r_\varphi\times\vb r_z|=|(2\cos\varphi,\ 2\sin\varphi,\ 0)|=2}$，所以面积是
+
+    $$
+    \int_0^3\int_0^{2\pi}2\,\dd\varphi\dd z=12\pi\approx37.70 .
+    $$
+
+    它正是周长$4\pi$乘高$3$。把圆柱面剪开铺平，得到的长方形就是这样大。
 
 - id: p3
   tier: medium
   statement: |
-    圆锥面$\vb r(s,\varphi)=(s\cos\varphi,\ s\sin\varphi,\ s)$。求它在$s=2$、$\varphi=0$处的法向量$\vb r_s\times\vb r_\varphi$，按分量填写。
+    圆锥面${\vb r(s,\varphi)=(s\cos\varphi,\ s\sin\varphi,\ s)}$。求它在${s=2}$、${\varphi=0}$处的法向量$\vb r_s\times\vb r_\varphi$，按分量填写。
   answer:
     type: tuple
     value: [-2, 0, 2]
   hints:
     - |
-      $\vb r_s=(\cos\varphi,\sin\varphi,1)$，$\vb r_\varphi=(-s\sin\varphi,\ s\cos\varphi,\ 0)$。
+      先求${\vb r_s=(\cos\varphi,\ \sin\varphi,\ 1)}$和${\vb r_\varphi=(-s\sin\varphi,\ s\cos\varphi,\ 0)}$。
     - |
-      在$s=2$、$\varphi=0$处，$\vb r_s=(1,0,1)$，$\vb r_\varphi=(0,2,0)$。
+      代入${s=2}$、${\varphi=0}$，两个切向量都算成数。求叉积时注意次序，${\vb r_s}$在前。
     - |
-      $(1,0,1)\times(0,2,0)=(0\cdot0-1\cdot2,\ 1\cdot0-1\cdot0,\ 1\cdot2-0\cdot0)=(-2,0,2)$，填 `-2, 0, 2`。
+      叉积是
+
+      $$
+      (1,0,1)\times(0,2,0)=(0\cdot0-1\cdot2,\ 1\cdot0-1\cdot0,\ 1\cdot2-0\cdot0) ,
+      $$
+
+      即$(-2,0,2)$，填 `-2, 0, 2`。
   solution: |
-    $\vb r_s\times\vb r_\varphi=(-s\cos\varphi,\ -s\sin\varphi,\ s)$，在$s=2$、$\varphi=0$处是$(-2,0,2)$。
+    代入${s=2}$、${\varphi=0}$，得${\vb r_s=(1,0,1)}$。同样得${\vb r_\varphi=(0,2,0)}$，所以${\vb r_s\times\vb r_\varphi=(-2,0,2)}$。
+
+    这一点是$(2,0,2)$。法向量朝着$z$轴、往斜上方指，和圆锥面的母线方向$(1,0,1)$垂直。次序反过来写成$\vb r_\varphi\times\vb r_s$，方向就反了。
 
 - id: p4
   tier: medium
   statement: |
-    求圆锥面$z=\sqrt{x^2+y^2}$在$z\le2$的那一部分的面积。
+    求圆锥面${z=\sqrt{x^2+y^2}}$在${z\le2}$的那一部分的面积。（可以填精确的式子，也可以保留两位小数）
   answer:
     type: number
     value: 4*sqrt(2)*pi
+  tolerance: { abs: 0.005 }
   hints:
     - |
-      用参数$\vb r(s,\varphi)=(s\cos\varphi,\ s\sin\varphi,\ s)$，$0\le s\le2$，$0\le\varphi\le2\pi$。
+      用参数${\vb r(s,\varphi)=(s\cos\varphi,\ s\sin\varphi,\ s)}$，${0\le s\le2}$，${0\le\varphi\le2\pi}$。
     - |
-      $|\vb r_s\times\vb r_\varphi|=|(-s\cos\varphi,-s\sin\varphi,s)|=\sqrt2\,s$。
+      ${|\vb r_s\times\vb r_\varphi|=|(-s\cos\varphi,\ -s\sin\varphi,\ s)|=\sqrt2\,s}$。
     - |
-      面积$\int_0^{2\pi}\int_0^2\sqrt2\,s\,\dd s\dd\varphi=2\pi\cdot\sqrt2\cdot2=4\sqrt2\pi$。
+      面积是${\int_0^{2\pi}\int_0^2\sqrt2\,s\,\dd s\dd\varphi=2\pi\cdot2\sqrt2=4\sqrt2\,\pi\approx17.77}$。
   solution: |
-    $|\vb r_s\times\vb r_\varphi|=\sqrt2\,s$，面积$\int_0^{2\pi}\int_0^2\sqrt2\,s\,\dd s\dd\varphi=4\sqrt2\pi$。也可以把圆锥面剪开铺平成扇形：母线长$2\sqrt2$，弧长$4\pi$，面积$\frac12\cdot2\sqrt2\cdot4\pi$，一致。
+    ${|\vb r_s\times\vb r_\varphi|=\sqrt2\,s}$，所以面积是
+
+    $$
+    \int_0^{2\pi}\int_0^2\sqrt2\,s\,\dd s\dd\varphi=4\sqrt2\,\pi\approx17.77 .
+    $$
+
+    也可以把圆锥面剪开，铺平成扇形。扇形的半径是母线长$2\sqrt2$，弧长是$4\pi$，面积是${\frac12\cdot2\sqrt2\cdot4\pi}$，结果一致。
 
 - id: p5
   tier: hard
   statement: |
-    $f(x,y)$在区域$D$上有连续的偏导数（partial derivative）。证明它的图像的面积是$\iint_D\sqrt{1+f_x^2+f_y^2}\,\dd x\dd y$；再证明图像的面积不小于$D$的面积，并说明什么时候相等。
+    $f(x,y)$在有界区域$D$上有连续的偏导数（partial derivative）。证明它的图像的面积是
+
+    $$
+    \iint_D\sqrt{1+f_x^2+f_y^2}\,\dd x\dd y .
+    $$
+
+    再证明图像的面积不小于$D$的面积，并说明什么时候相等。
   hints:
     - |
-      用$x$、$y$作参数：$\vb r(x,y)=\bigl(x,y,f(x,y)\bigr)$。
+      用$x$、$y$本身作参数：${\vb r(x,y)=\bigl(x,y,f(x,y)\bigr)}$。
     - |
-      $\vb r_x=(1,0,f_x)$，$\vb r_y=(0,1,f_y)$，$\vb r_x\times\vb r_y=(-f_x,-f_y,1)$，长度$\sqrt{1+f_x^2+f_y^2}$。
+      ${\vb r_x=(1,0,f_x)}$，${\vb r_y=(0,1,f_y)}$，求它们叉积的长度。
+
+      比较面积时，看被积函数和$1$哪个大。
     - |
-      被积函数$\ge1$，所以图像的面积$\ge\iint_D1\,\dd x\dd y$。相等要求$f_x=f_y=0$处处成立，也就是图像是一块水平的平面。
+      取${\vb r(x,y)=\bigl(x,y,f(x,y)\bigr)}$，${(x,y)\in D}$。不同的$(x,y)$给出不同的点。按叉积的定义，
+
+      $$
+      \vb r_x\times\vb r_y=(1,0,f_x)\times(0,1,f_y)=(-f_x,\ -f_y,\ 1) .
+      $$
+
+      第三个分量是$1$，所以它从不为零，图像是光滑曲面。叉积的长度是$\sqrt{1+f_x^2+f_y^2}$，代进面积公式，就是要证的式子。
+
+      再比较面积。${f_x^2+f_y^2\ge0}$，被积函数处处不小于$1$，所以
+
+      $$
+      \iint_D\sqrt{1+f_x^2+f_y^2}\,\dd x\dd y\ge\iint_D1\,\dd x\dd y ,
+      $$
+
+      右边就是$D$的面积。
+
+      什么时候相等？两边之差是$\sqrt{1+f_x^2+f_y^2}-1$的积分，这个函数连续，又处处不小于零。只要它在一点大于零，附近一小片上都大于零，积分就大于零。所以相等时它处处是零，即${f_x=f_y=0}$。
+
+      $D$连成一片，偏导数处处为零的函数在它上面是常数。所以相等当且仅当图像是一块水平的平面。
   reference: |
     $\vb r(x,y)=\bigl(x,y,f(x,y)\bigr)$，$\vb r_x=(1,0,f_x)$，$\vb r_y=(0,1,f_y)$，$\vb r_x\times\vb r_y=(0\cdot f_y-f_x\cdot1,\ f_x\cdot0-1\cdot f_y,\ 1\cdot1-0\cdot0)=(-f_x,-f_y,1)$。它从不为零，所以图像是光滑曲面，面积$\iint_D\sqrt{1+f_x^2+f_y^2}\,\dd x\dd y$。
 
@@ -87,50 +142,126 @@
 - id: p6
   tier: hard
   statement: |
-    把半径为$a$的圆绕$z$轴转一圈（圆心到$z$轴的距离是$R>a$），得到游泳圈形的环面$\vb r(\theta,\varphi)=\bigl((R+a\cos\theta)\cos\varphi,\ (R+a\cos\theta)\sin\varphi,\ a\sin\theta\bigr)$，$0\le\theta,\varphi\le2\pi$。求它的面积。
+    一个半径为$a$的圆，和$z$轴在同一个平面里。圆心到$z$轴的距离是$R$，${R>a}$。把圆绕$z$轴转一圈，得到游泳圈形的环面
+
+    $$
+    \vb r(\theta,\varphi)=\bigl((R+a\cos\theta)\cos\varphi,\ (R+a\cos\theta)\sin\varphi,\ a\sin\theta\bigr),
+    $$
+
+    其中${0\le\theta\le2\pi}$，${0\le\varphi\le2\pi}$。求它的面积。
   hints:
     - |
-      先算$\vb r_\theta$、$\vb r_\varphi$。$\vb r_\varphi=(R+a\cos\theta)(-\sin\varphi,\cos\varphi,0)$。
+      先求$\vb r_\theta$、$\vb r_\varphi$，看看它们垂不垂直。
     - |
-      $\vb r_\theta=a(-\sin\theta\cos\varphi,-\sin\theta\sin\varphi,\cos\theta)$，它和$\vb r_\varphi$垂直，两个长度分别是$a$和$R+a\cos\theta$，所以$|\vb r_\theta\times\vb r_\varphi|=a(R+a\cos\theta)$。
+      两个切向量是
+
+      $$
+      \begin{aligned}
+      \vb r_\theta&=a(-\sin\theta\cos\varphi,\ -\sin\theta\sin\varphi,\ \cos\theta),\\
+      \vb r_\varphi&=(R+a\cos\theta)(-\sin\varphi,\ \cos\varphi,\ 0).
+      \end{aligned}
+      $$
+
+      它们互相垂直时，叉积的长度就是两个长度之积。
     - |
-      面积$\int_0^{2\pi}\int_0^{2\pi}a(R+a\cos\theta)\,\dd\theta\dd\varphi=2\pi\cdot2\pi aR=4\pi^2aR$，正是管子的周长$2\pi a$乘中心线的长度$2\pi R$。
+      两个切向量是
+
+      $$
+      \begin{aligned}
+      \vb r_\theta&=a(-\sin\theta\cos\varphi,\ -\sin\theta\sin\varphi,\ \cos\theta),\\
+      \vb r_\varphi&=(R+a\cos\theta)(-\sin\varphi,\ \cos\varphi,\ 0).
+      \end{aligned}
+      $$
+
+      点积里只有前两项，是${\sin\theta\cos\varphi\sin\varphi-\sin\theta\sin\varphi\cos\varphi=0}$的倍数，所以两者垂直。它们的长度分别是$a$和${R+a\cos\theta}$，${R>a}$保证后者是正的。于是
+
+      $$
+      |\vb r_\theta\times\vb r_\varphi|=a(R+a\cos\theta) .
+      $$
+
+      面积是
+
+      $$
+      \int_0^{2\pi}\int_0^{2\pi}a(R+a\cos\theta)\,\dd\theta\dd\varphi=2\pi\bigl(2\pi aR+0\bigr)=4\pi^2aR .
+      $$
+
+      $\cos\theta$转一圈的积分是零：外圈的小块大一些，内圈的小块小一些，正好补上。结果是${2\pi a\cdot2\pi R}$，即管子的周长乘中心线的长度。它和同样粗、长$2\pi R$的直管子，侧面积一样大。
   reference: |
     $\vb r_\theta=a(-\sin\theta\cos\varphi,\ -\sin\theta\sin\varphi,\ \cos\theta)$，$\vb r_\varphi=(R+a\cos\theta)(-\sin\varphi,\ \cos\varphi,\ 0)$。两者的点积是$a(R+a\cos\theta)(\sin\theta\cos\varphi\sin\varphi-\sin\theta\sin\varphi\cos\varphi)=0$，互相垂直，所以叉积的长度等于两个长度之积$a(R+a\cos\theta)$；$R>a$保证它是正的。
 
     面积$\int_0^{2\pi}\int_0^{2\pi}a(R+a\cos\theta)\,\dd\theta\dd\varphi=2\pi\bigl(2\pi aR+a^2\cdot0\bigr)=4\pi^2aR$。
 
-    外圈（$\cos\theta>0$）的面积元比内圈大，正负两部分相互抵消后，结果和「把管子剪开拉直成长$2\pi R$、周长$2\pi a$的圆柱面」一样。
+    外圈（$\cos\theta>0$）的面积元比内圈大，正负两部分相互抵消后，结果和长$2\pi R$、周长$2\pi a$的圆柱面一样。
 
 - id: p7
   tier: thinking
   statement: |
-    半径为$a$的球面，被两个水平平面$z=z_1$、$z=z_2$（$-a\le z_1<z_2\le a$）截出一条带子。证明这条带子的面积只和两个平面的距离$h=z_2-z_1$有关，和它们在什么高度无关。地球上同样宽（按高度差算）的两条纬线带，靠近赤道的那一条为什么不比靠近两极的大？
+    以原点为球心、半径为$a$的球面，被两个水平平面${z=z_1}$、${z=z_2}$截出一条带子。这里${-a\le z_1<z_2\le a}$。证明这条带子的面积只和两个平面的距离${h=z_2-z_1}$有关，和它们在什么高度无关。
+
+    把地球看成球。取两条纬线带，按高度差算一样宽。靠近赤道的那一条，为什么不比靠近两极的大？
   hints:
     - |
-      用例 1 的参数，$\dd a=a^2\sin\theta\,\dd\theta\dd\varphi$；$z=a\cos\theta$，带子对应$\theta$的一段区间。
+      用例 1 的参数，${\dd a=a^2\sin\theta\,\dd\theta\dd\varphi}$。球面上${z=a\cos\theta}$，带子对应$\theta$的一段区间。
     - |
-      面积$=2\pi a^2\int\sin\theta\,\dd\theta$，而$\dd z=-a\sin\theta\,\dd\theta$，所以$a^2\sin\theta\,\dd\theta$换成$a\,\dd z$（取正号）。
+      先对$\varphi$积分，得$2\pi$。再把${\int a^2\sin\theta\,\dd\theta}$换成对$z$的积分：${\dd z=-a\sin\theta\,\dd\theta}$。
+
+      地球那一问，比较两条带子的周长，和它们沿经线方向的宽度。
     - |
-      面积$=2\pi a\int_{z_1}^{z_2}\dd z=2\pi ah$。靠近赤道的带子窄而长（周长大），靠近两极的带子短而宽（球面在那里倾斜，同样的高度差对应更长的经线弧），两种效果正好抵消。
+      用例 1 的参数，${z=a\cos\theta}$。带子的下边在${\theta=\theta_1}$，满足${a\cos\theta_1=z_1}$。上边在${\theta=\theta_2}$，满足${a\cos\theta_2=z_2}$。
+
+      角越大，位置越低，所以带子对应${\theta_2\le\theta\le\theta_1}$。面积是
+
+      $$
+      \int_0^{2\pi}\int_{\theta_2}^{\theta_1}a^2\sin\theta\,\dd\theta\dd\varphi=2\pi a^2(\cos\theta_2-\cos\theta_1)=2\pi a(z_2-z_1)=2\pi ah .
+      $$
+
+      式子里只剩$h$，所以面积和带子的高度无关。取${h=2a}$，得到整个球面的$4\pi a^2$，和例 1 一致。
+
+      再看为什么。取很窄的一条带子，高度差是$\dd z$，它在$\theta$处。它的周长是$2\pi a\sin\theta$，越靠近两极越短。
+
+      可球面在那里越来越接近水平，同样的高度差，要沿经线走更远。经线上的宽度是$\frac{\dd z}{\sin\theta}$，越靠近两极越宽。
+
+      两者相乘，$\sin\theta$正好消掉，得$2\pi a\,\dd z$。所以赤道附近的带子又长又窄，两极附近的又短又宽，面积却一样大。
+
+      $2\pi ah$还等于半径为$a$、高为$h$的圆柱面的侧面积。把球面上的点沿水平方向、背着$z$轴投到外切的圆柱面上，每条带子的面积都不变。
   reference: |
     带子对应$\theta_2\le\theta\le\theta_1$，其中$a\cos\theta_1=z_1$、$a\cos\theta_2=z_2$。面积$\int_0^{2\pi}\int_{\theta_2}^{\theta_1}a^2\sin\theta\,\dd\theta\dd\varphi=2\pi a^2(\cos\theta_2-\cos\theta_1)=2\pi a(z_2-z_1)=2\pi ah$，只和$h$有关。
 
-    取$h=2a$得整个球面$4\pi a^2$，和例 1 一致。它也等于半径$a$、高$h$的圆柱面的侧面积$2\pi ah$：把球面上的点沿水平方向投到外接圆柱上，面积不变。
+    取$h=2a$得整个球面$4\pi a^2$，和例 1 一致。它也等于半径$a$、高$h$的圆柱面的侧面积$2\pi ah$：把球面上的点沿水平方向投到外切圆柱上，面积不变。
 
     直观上，赤道附近的带子周长大，但球面几乎竖直，同样的高度差只对应很短的一段经线；靠近两极，周长变小，球面变平，同样的高度差对应长得多的经线弧。两者的乘积处处一样，所以面积只看高度差。
 
 - id: p8
   tier: thinking
   statement: |
-    同一张曲面换一组参数，面积会不会变？设$(u,v)=T(s,t)$是参数区域之间的一一对应，有连续的偏导数，雅可比行列式不为零。用链式法则（chain rule）把$\vb r_s\times\vb r_t$写成$\vb r_u\times\vb r_v$乘一个因子，再说明面积不变。
+    同一张曲面换一组参数，面积会不会变？
+
+    设${(u,v)=T(s,t)}$是参数区域之间的一一对应，有连续的偏导数，雅可比行列式（Jacobian determinant）处处不为零。用链式法则（chain rule）把${\vb r_s\times\vb r_t}$写成${\vb r_u\times\vb r_v}$乘一个因子，再说明面积变不变。
   hints:
     - |
-      $\vb r_s=\vb r_uu_s+\vb r_vv_s$，$\vb r_t=\vb r_uu_t+\vb r_vv_t$。
+      新参数先决定旧参数，旧参数再决定$\vb r$，所以${\vb r_s=\vb r_uu_s+\vb r_vv_s}$，$\vb r_t$同理。
     - |
-      展开叉积，$\vb r_u\times\vb r_u=\vb r_v\times\vb r_v=\vb 0$，$\vb r_v\times\vb r_u=-\vb r_u\times\vb r_v$，得$\vb r_s\times\vb r_t=(u_sv_t-u_tv_s)(\vb r_u\times\vb r_v)$。
+      展开叉积时，${\vb r_u\times\vb r_u=\vb 0}$，${\vb r_v\times\vb r_v=\vb 0}$，${\vb r_v\times\vb r_u=-\vb r_u\times\vb r_v}$。
+
+      看看多出来的因子是不是见过，再用重积分的换元公式（change of variables formula）。
     - |
-      $u_sv_t-u_tv_s$正是$T$的雅可比行列式，所以$|\vb r_s\times\vb r_t|\,\dd s\dd t=|\vb r_u\times\vb r_v|\,\Bigl|\frac{\partial(u,v)}{\partial(s,t)}\Bigr|\dd s\dd t$。由重积分的换元公式，它的积分等于$\iint|\vb r_u\times\vb r_v|\,\dd u\dd v$。
+      由链式法则，${\vb r_s=\vb r_uu_s+\vb r_vv_s}$，${\vb r_t=\vb r_uu_t+\vb r_vv_t}$。展开叉积，向量和自己的叉积是零，只剩两项：
+
+      $$
+      \vb r_s\times\vb r_t=u_sv_t\,\vb r_u\times\vb r_v+v_su_t\,\vb r_v\times\vb r_u=(u_sv_t-u_tv_s)\,\vb r_u\times\vb r_v .
+      $$
+
+      括号里的因子，正是$T$的雅可比行列式$\frac{\partial(u,v)}{\partial(s,t)}$。取长度，按$(s,t)$算的面积是
+
+      $$
+      \iint|\vb r_s\times\vb r_t|\,\dd s\dd t=\iint|\vb r_u\times\vb r_v|\,\Bigl|\frac{\partial(u,v)}{\partial(s,t)}\Bigr|\,\dd s\dd t .
+      $$
+
+      由[重积分的换元公式](lesson:math.vector-calculus.change-of-variables#thm-change-of-variables)，右边等于${\iint|\vb r_u\times\vb r_v|\,\dd u\dd v}$。所以面积不变。
+
+      换参数会改变每一小块的大小，叉积的长度也跟着变，两样正好抵消。面积是曲面本身的，和怎样描它无关，只要每一点只描一遍。
+
+      雅可比行列式为负时，叉积反向，法向量指到了曲面的另一侧。面积只用叉积的长度，不受影响。以后求通量（flux，见[曲面积分与通量](lesson:math.vector-calculus.surface-integrals)）时，这个方向就要紧了。
   reference: |
     由链式法则，$\vb r_s=\vb r_uu_s+\vb r_vv_s$，$\vb r_t=\vb r_uu_t+\vb r_vv_t$。叉积对两个因子都是线性的，$\vb r_u\times\vb r_u=\vb 0$，$\vb r_v\times\vb r_u=-\vb r_u\times\vb r_v$，所以$\vb r_s\times\vb r_t=(u_sv_t-v_su_t)\,\vb r_u\times\vb r_v=\frac{\partial(u,v)}{\partial(s,t)}\,\vb r_u\times\vb r_v$。
 

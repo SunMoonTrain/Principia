@@ -47,7 +47,7 @@ $$
 - 球里要是装满光，压强怎么算？
 - 宇宙没有球心，也没有球外，凭什么划一个球？
 
-要回答，得用场方程。
+要回答，得用:term[场方程]{id="physics.general-relativity.einstein-field-equations"}（field equations）。
 
 ### 把度规代进去
 
@@ -210,7 +210,7 @@ $$
 
 第三种情形要当心${\dot a=0}$。只在个别时刻是零，不要紧。式子里的量都随$t$连续地变，那一刻的第二条由邻近的时刻补上。要是有一段时间一直是零，约不掉，就少了一个条件。
 
-例如${\Lambda=0}$，尘埃不动，${k=\frac{8\pi G\rho}{3c^2}}$，${\dot a=0}$。第一条成立，流体方程是${0=0}$，也成立。第二条要求${\rho=0}$，不成立。所以它不是场方程的解。
+例如${\Lambda=0}$，尘埃不动，${k=\frac{8\pi G\rho}{3c^2}}$，${\dot a=0}$。第一条成立，流体方程是${0=0}$，也成立。第二条要求${\rho=0}$，不成立。所以它不是:term[场方程]{id="physics.general-relativity.einstein-field-equations"}的解。
 
 总之，三条里只有两条独立。要求的却有三样：$a$、$\rho$、$p$。还差一条，要由装的是什么来给。
 
@@ -260,7 +260,7 @@ $$
 表里的第三行还没有交代。
 
 ::anchor{id="def-vacuum-density"}
-设$\Lambda$是:term[宇宙学常数]{id="physics.general-relativity.cosmological-constant"}。${\rho_\Lambda=\frac{\Lambda c^2}{8\pi G}}$叫作它的真空密度（vacuum density）。把场方程里的$-\Lambda g_{\mu\nu}$搬到右边，它就和一种铺满时空的理想流体一样，密度是$\rho_\Lambda$，压强是${p_\Lambda=-\rho_\Lambda c^2}$，${\Lambda\ne0}$时${w=-1}$。
+设$\Lambda$是:term[宇宙学常数]{id="physics.general-relativity.cosmological-constant"}。${\rho_\Lambda=\frac{\Lambda c^2}{8\pi G}}$叫作它的真空密度（vacuum density）。把:term[场方程]{id="physics.general-relativity.einstein-field-equations"}里的$-\Lambda g_{\mu\nu}$搬到右边，它就和一种铺满时空的理想流体一样，密度是$\rho_\Lambda$，压强是${p_\Lambda=-\rho_\Lambda c^2}$，${\Lambda\ne0}$时${w=-1}$。
 
 读法：取${\Lambda>0}$，空的空间里每立方米也有一份能量，还带着大小相等的负压强，像处处绷紧了一样。${\Lambda<0}$时，两个的符号都倒过来。
 
@@ -324,7 +324,7 @@ $$
 
 后面的算题都用这一组。前三个加起来比$1$多出万分之一不到，在取整的误差里。真的空间，$\lvert\Omega_k\rvert$不到百分之一，和零分不开。
 
-$\Omega_{\mathrm r}$包括微波背景的光和中微子。中微子仍当作接近光速来算，这对早期才准，今天它们的一份反正很小。
+$\Omega_{\mathrm r}$包括:term[微波背景]{id="physics.general-relativity.cosmic-microwave-background"}（cosmic microwave background）的光和中微子。中微子仍当作接近光速来算，这对早期才准，今天它们的一份反正很小。
 
 把它们代进第二弗里德曼方程，今天的
 
@@ -380,7 +380,7 @@ $$
 
   改用[牛顿引力的场方程](lesson:physics.general-relativity.newtonian-limit#thm-poisson-gravity)${\nabla^2\Phi=4\pi G\rho}$也躲不开，$\Phi$是:term[引力势]{id="physics.general-relativity.gravitational-potential"}（gravitational potential）。$\Phi$要是处处一样，它对地点的偏导数全是零，左边就是零，右边却不是。就算只要引力$-\nabla\Phi$处处一样，左边也还是零。所以密度处处一样，牛顿引力却不能处处一样。
 
-  爱因斯坦的场方程容得下。空间处处弯得一样，物质处处一样密，前面就是这样代进去的。各处得到同样的两条方程，不用挑出一个心来。
+  爱因斯坦的:term[场方程]{id="physics.general-relativity.einstein-field-equations"}容得下。空间处处弯得一样，物质处处一样密，前面就是这样代进去的。各处得到同样的两条方程，不用挑出一个心来。
 - 大小。$D$大到和$\frac cH$差不多，${v=HD}$就和光速差不多。每千克的动能就不是$\frac12v^2$了。
 
 所以球的账要管用，物质得走得慢，压强比$\rho c^2$小得多，球比$\frac cH$小得多。第一条没有$D$，小球里得到的式子，对整个宇宙正好也对。这是场方程保证的，不是牛顿力学保证的。

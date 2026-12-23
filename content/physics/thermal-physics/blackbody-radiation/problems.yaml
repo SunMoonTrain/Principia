@@ -130,7 +130,7 @@
 - id: p4
   tier: medium
   statement: |
-    宇宙各处都有微弱的微波辐射，从天空的每个方向来。它的谱和普朗克定律合得极好，叫作宇宙微波背景（cosmic microwave background）。
+    宇宙各处都有微弱的微波辐射，从天空的每个方向来。它的谱和普朗克定律合得极好，叫作:term[宇宙微波背景]{id="physics.general-relativity.cosmic-microwave-background"}（cosmic microwave background）。
 
     按频率画，峰在$160.2\,\mathrm{GHz}$。它的温度是多少$\mathrm K$？按波长画，峰在多少$\mathrm{mm}$？
 

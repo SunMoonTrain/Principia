@@ -26,7 +26,7 @@ GPS 的约 30 颗卫星在离地面约两万千米的轨道上，各带几台原
 [时间延缓](lesson:physics.special-relativity.time-dilation)例 2 里不计地球自转的「地面参考系」，说清楚就是：
 
 ::anchor{id="def-geocentric-frame"}
-原点在地心、坐标轴指向遥远的恒星、不随地球转动的参考系，叫作地心参考系（Earth-centered inertial frame）。
+原点在地心、坐标轴指向遥远的恒星、不随地球转动的参考系，叫作:term[地心参考系]{id="physics.general-relativity.geocentric-frame"}（Earth-centered inertial frame）。
 
 为什么这样定义：它跟着地球一起绕太阳自由下落，日、月给地球和它附近的东西的加速度几乎一样（太阳的见[万有引力定律](lesson:physics.newtonian-mechanics.gravitation)第 7 题），它们的引力在这里只剩:term[潮汐力]{id="physics.general-relativity.tidal-force"}（tidal force），对钟的影响在 GPS 轨道处不超过约$10^{-15}$，比要修正的量小五个数量级以上，可以不计。地球自己的引力却抵消不掉，要用:term[引力势]{id="physics.general-relativity.gravitational-potential"}（gravitational potential）算进去；说它近似是惯性系（inertial frame），只是对钟的速度那一项说的。边界情况：它不是:term[局部惯性系]{id="physics.general-relativity.local-inertial-frame"}（local inertial frame），只受引力的卫星在里面绕地球转，不做匀速直线运动。
 
@@ -35,7 +35,7 @@ GPS 的约 30 颗卫星在离地面约两万千米的轨道上，各带几台原
 ### 两种效应合起来
 
 ::anchor{id="thm-clock-rate"}
-定理：在地心参考系里，把地球的:term[引力场]{id="physics.general-relativity.gravitational-field"}（gravitational field）看作静态（static）的，不计日、月的:term[潮汐力]{id="physics.general-relativity.tidal-force"}；在:term[引力势]{id="physics.general-relativity.gravitational-potential"}为$\Phi$处以速率$u$运动的钟（取离地球很远处$\Phi=0$，$|\Phi|\ll c^2$，$u\ll c$），快慢满足$\dv{\tau}{t}\approx1+\frac{\Phi}{c^2}-\frac{u^2}{2c^2}$，$t$是这个参考系里离地球很远处静止的钟的读数。
+定理：在:term[地心参考系]{id="physics.general-relativity.geocentric-frame"}里，把地球的:term[引力场]{id="physics.general-relativity.gravitational-field"}（gravitational field）看作静态（static）的，不计日、月的:term[潮汐力]{id="physics.general-relativity.tidal-force"}；在:term[引力势]{id="physics.general-relativity.gravitational-potential"}为$\Phi$处以速率$u$运动的钟（取离地球很远处$\Phi=0$，$|\Phi|\ll c^2$，$u\ll c$），快慢满足$\dv{\tau}{t}\approx1+\frac{\Phi}{c^2}-\frac{u^2}{2c^2}$，$t$是这个参考系里离地球很远处静止的钟的读数。
 
 证明思路：每一时刻在钟所在处放一只静止的钟作对照，由[引力红移](lesson:physics.general-relativity.gravitational-redshift#thm-redshift-potential)一节的定理，对照的钟和远处的钟快慢之比约为$1+\frac{\Phi}{c^2}$。在和对照的钟此刻同速的:term[局部惯性系]{id="physics.general-relativity.local-inertial-frame"}里，运动的钟以约$u$运动；按时钟假设（clock hypothesis），快慢只看此刻的速度，由固有时（proper time）的算法（见[时空间隔与固有时](lesson:physics.special-relativity.spacetime-interval#def-proper-time-worldline)），它和对照的钟快慢之比约为$\sqrt{1-\frac{u^2}{c^2}}\approx1-\frac{u^2}{2c^2}$。两个比相乘，略去两个小量的乘积，就是上式。
 
@@ -73,7 +73,7 @@ functions:
 
 ### 例 1　GPS 卫星的钟每天快多少
 
-[时间延缓](lesson:physics.special-relativity.time-dilation)例 2 把 GPS 卫星当作以$v=3.87\,\mathrm{km/s}$运动的参考系，这个$v$就是卫星在地心参考系里沿圆轨道运动的速率$u_{\text{星}}$。卫星的钟每天比地面的钟快多少？出厂时要把标称$10.23\,\mathrm{MHz}$的钟的频率调低多少？$G$取$6.674\times10^{-11}\,\mathrm{N\,m^2/kg^2}$，地球的质量$M=5.97\times10^{24}\,\mathrm{kg}$、半径$R=6.37\times10^6\,\mathrm m$，$c$取$3.00\times10^8\,\mathrm{m/s}$，不计地球自转。
+[时间延缓](lesson:physics.special-relativity.time-dilation)例 2 把 GPS 卫星当作以$v=3.87\,\mathrm{km/s}$运动的参考系，这个$v$就是卫星在:term[地心参考系]{id="physics.general-relativity.geocentric-frame"}里沿圆轨道运动的速率$u_{\text{星}}$。卫星的钟每天比地面的钟快多少？出厂时要把标称$10.23\,\mathrm{MHz}$的钟的频率调低多少？$G$取$6.674\times10^{-11}\,\mathrm{N\,m^2/kg^2}$，地球的质量$M=5.97\times10^{24}\,\mathrm{kg}$、半径$R=6.37\times10^6\,\mathrm m$，$c$取$3.00\times10^8\,\mathrm{m/s}$，不计地球自转。
 
 **为什么想到这么做**：由圆轨道的速率求出半径，再代进上面卫星的钟减地面的钟的式子；频率按同样的相对量调低。
 

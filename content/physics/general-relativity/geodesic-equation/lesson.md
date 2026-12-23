@@ -86,7 +86,7 @@ $$
 
 读法：没有别的东西推它，它就一直往前走，不拐弯。引力不再是推它的力，已经写进了度规里。
 
-它是假设，不是证明出来的。由:term[爱因斯坦等效原理]{id="physics.general-relativity.einstein-equivalence-principle"}（Einstein equivalence principle），在每个事件处取:term[局部惯性系]{id="physics.general-relativity.local-inertial-frame"}，范围足够小时，看不出物体有加速度。会不会还剩一点点，和时空弯曲的程度成正比？原理管不到这么细，假设说没有。
+它是假设，不是证明出来的。由:term[爱因斯坦等效原理]{id="physics.general-relativity.einstein-equivalence-principle"}（Einstein equivalence principle），在每个事件处取:term[局部惯性系]{id="physics.general-relativity.local-inertial-frame"}，范围足够小时，看不出物体有加速度。会不会还剩一点点，和:term[时空弯曲]{id="physics.general-relativity.spacetime-curvature"}（spacetime curvature）的程度成正比？原理管不到这么细，假设说没有。
 
 一团只受引力的:term[尘埃]{id="physics.special-relativity.dust"}（dust），以后能由能量和动量的守恒推出它走测地线，见[弯曲时空中的能量-动量张量](lesson:physics.general-relativity.stress-energy-curved)。
 
@@ -175,7 +175,7 @@ $$
 ### 光
 
 ::anchor{id="thm-light-geodesic"}
-**定理（光走零测地线）**　设光在真空里传播，途中不碰东西，波长远小于时空弯曲显出来的尺度。照:term[爱因斯坦等效原理]{id="physics.general-relativity.einstein-equivalence-principle"}的意思，假设它的四维动量（four-momentum）$P^\mu$处处沿着世界线、指向将来，满足${g_{\mu\nu}P^\mu P^\nu=0}$，并且沿路平行。则它的世界线是零测地线（null geodesic），并且可以选一个朝将来增加的仿射参数（affine parameter）$\lambda$，使${P^\mu=\dv{x^\mu}\lambda}$，这时测地线方程就是${\frac{DP^\mu}{\dd\lambda}=0}$。
+**定理（光走零测地线）**　设光在真空里传播，途中不碰东西，波长远小于:term[时空弯曲]{id="physics.general-relativity.spacetime-curvature"}显出来的尺度。照:term[爱因斯坦等效原理]{id="physics.general-relativity.einstein-equivalence-principle"}的意思，假设它的四维动量（four-momentum）$P^\mu$处处沿着世界线、指向将来，满足${g_{\mu\nu}P^\mu P^\nu=0}$，并且沿路平行。则它的世界线是零测地线（null geodesic），并且可以选一个朝将来增加的仿射参数（affine parameter）$\lambda$，使${P^\mu=\dv{x^\mu}\lambda}$，这时测地线方程就是${\frac{DP^\mu}{\dd\lambda}=0}$。
 
 读法：光直着走，带着自己的四维动量，沿路平行移动（parallel transport）。
 

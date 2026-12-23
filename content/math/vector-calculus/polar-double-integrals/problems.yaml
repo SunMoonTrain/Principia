@@ -1,70 +1,96 @@
 - id: p1
   tier: easy
   statement: |
-    $D$是单位圆盘$x^2+y^2\le1$。求$\iint_D(x^2+y^2)\,\dd A$。
+    $D$是单位圆盘${x^2+y^2\le1}$。求$\iint_D(x^2+y^2)\,\dd A$。（可以填精确的式子，也可以保留三位小数）
   answer:
     type: number
     value: pi/2
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      换成极坐标：$x^2+y^2=r^2$，$\dd A=r\,\dd r\dd\theta$，$0\le r\le1$，$0\le\theta\le2\pi$。
+      换成极坐标。被积函数变成什么？$\dd A$变成什么？$r$、$\theta$各从多少到多少？
     - |
-      $\int_0^{2\pi}\int_0^1r^2\cdot r\,\dd r\dd\theta$，里层$\int_0^1r^3\dd r=\frac14$。
+      原式是$\int_0^{2\pi}\int_0^1r^2\cdot r\,\dd r\dd\theta$。先算里层的$\int_0^1r^3\dd r$。
     - |
-      $2\pi\cdot\frac14=\frac\pi2\approx1.571$。
+      里层是$\frac14$，外层乘上$2\pi$，得${2\pi\cdot\frac14=\frac\pi2\approx1.571}$。
   solution: |
-    $\iint_D(x^2+y^2)\,\dd A=\int_0^{2\pi}\int_0^1r^3\dd r\dd\theta=2\pi\cdot\frac14=\frac\pi2$。
+    换成极坐标，${x^2+y^2=r^2}$，$\dd A$换成$r\,\dd r\dd\theta$，
+
+    $$
+    \iint_D(x^2+y^2)\,\dd A=\int_0^{2\pi}\int_0^1r^3\,\dd r\dd\theta=2\pi\cdot\frac14=\frac\pi2\approx1.571 .
+    $$
 
 - id: p2
   tier: easy
   statement: |
-    用极坐标下的二重积分求区域$1\le x^2+y^2\le4$、$x\ge0$、$y\ge0$的面积。
+    一块区域由第一象限里（含坐标轴上）满足${1\le x^2+y^2\le4}$的点组成。用极坐标下的二重积分求它的面积。（可以填精确的式子，也可以保留三位小数）
   answer:
     type: number
     value: 3*pi/4
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      区域是第一象限里的四分之一圆环：$1\le r\le2$，$0\le\theta\le\frac\pi2$。
+      区域是四分之一个圆环。$r$、$\theta$各从多少到多少？求面积时，被积函数取$1$。
     - |
-      面积$=\int_0^{\pi/2}\int_1^2r\,\dd r\dd\theta$，里层$\int_1^2r\,\dd r=\frac{4-1}2=\frac32$。
+      面积是$\int_0^{\pi/2}\int_1^2r\,\dd r\dd\theta$。先算里层。
     - |
-      $\frac\pi2\cdot\frac32=\frac{3\pi}4\approx2.356$。
+      里层是${\frac{4-1}2=\frac32}$，外层乘上$\frac\pi2$，面积是${\frac\pi2\cdot\frac32=\frac{3\pi}4\approx2.356}$。
   solution: |
-    面积$=\int_0^{\pi/2}\int_1^2r\,\dd r\dd\theta=\frac\pi2\cdot\frac32=\frac{3\pi}4$。
+    区域在极坐标下是${1\le r\le2}$、${0\le\theta\le\frac\pi2}$，面积是
+
+    $$
+    \int_0^{\pi/2}\int_1^2r\,\dd r\dd\theta=\frac\pi2\cdot\frac32=\frac{3\pi}4\approx2.356 .
+    $$
+
+    它正是整个圆环面积${\pi(4-1)=3\pi}$的四分之一。
 
 - id: p3
   tier: medium
   statement: |
-    $D$是圆盘$x^2+y^2\le4$。求$\iint_De^{-(x^2+y^2)}\,\dd A$。
+    $D$是圆盘${x^2+y^2\le4}$。求$\iint_De^{-(x^2+y^2)}\,\dd A$。（可以填精确的式子，也可以保留三位小数）
   answer:
     type: number
     value: pi*(1 - exp(-4))
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      被积函数只依赖$r^2$，换成极坐标：$\int_0^{2\pi}\int_0^2e^{-r^2}r\,\dd r\dd\theta$。
+      被积函数只和$r$有关，换成极坐标。圆盘的半径是多少？
     - |
-      $\int_0^2e^{-r^2}r\,\dd r=\Bigl[-\frac12e^{-r^2}\Bigr]_0^2=\frac12\bigl(1-e^{-4}\bigr)$。
+      原式是$\int_0^{2\pi}\int_0^2e^{-r^2}r\,\dd r\dd\theta$。${-\frac12e^{-r^2}}$是里层的一个原函数。
     - |
-      $2\pi\cdot\frac12\bigl(1-e^{-4}\bigr)=\pi\bigl(1-e^{-4}\bigr)\approx3.084$。
+      里层是${\bigl[-\frac12e^{-r^2}\bigr]_0^2=\frac12\bigl(1-e^{-4}\bigr)}$。外层乘上$2\pi$，得${\pi\bigl(1-e^{-4}\bigr)\approx3.084}$。
   solution: |
-    $\int_0^{2\pi}\int_0^2e^{-r^2}r\,\dd r\dd\theta=\pi\bigl(1-e^{-4}\bigr)\approx3.084$。
+    换成极坐标，
+
+    $$
+    \int_0^{2\pi}\int_0^2e^{-r^2}r\,\dd r\dd\theta=2\pi\cdot\frac12\bigl(1-e^{-4}\bigr)=\pi\bigl(1-e^{-4}\bigr)\approx3.084 .
+    $$
+
+    整个平面上的积分是${\pi\approx3.142}$，半径为$2$的圆盘已经占去约$98\%$。
 
 - id: p4
   tier: medium
   statement: |
-    $D$是区域$1\le x^2+y^2\le4$、$x\ge0$、$y\ge0$。求$\iint_D\sqrt{x^2+y^2}\,\dd A$。
+    $D$由第一象限里（含坐标轴上）满足${1\le x^2+y^2\le4}$的点组成。求$\iint_D\sqrt{x^2+y^2}\,\dd A$。（可以填精确的式子，也可以保留三位小数）
   answer:
     type: number
     value: 7*pi/6
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      $\sqrt{x^2+y^2}=r$，面积元是$r\,\dd r\dd\theta$，被积的是$r\cdot r$。
+      换成极坐标，$\sqrt{x^2+y^2}$就是$r$。别忘了面积元里还有一个$r$。
     - |
-      $\int_0^{\pi/2}\int_1^2r^2\,\dd r\dd\theta$，里层$\int_1^2r^2\dd r=\frac{8-1}3=\frac73$。
+      原式是$\int_0^{\pi/2}\int_1^2r\cdot r\,\dd r\dd\theta$。先算里层的$\int_1^2r^2\dd r$。
     - |
-      $\frac\pi2\cdot\frac73=\frac{7\pi}6\approx3.665$。
+      里层是${\frac{8-1}3=\frac73}$，外层乘上$\frac\pi2$，得${\frac\pi2\cdot\frac73=\frac{7\pi}6\approx3.665}$。
   solution: |
-    $\int_0^{\pi/2}\int_1^2r\cdot r\,\dd r\dd\theta=\frac\pi2\cdot\frac73=\frac{7\pi}6\approx3.665$。
+    区域在极坐标下是${1\le r\le2}$、${0\le\theta\le\frac\pi2}$，被积函数是$r$，
+
+    $$
+    \int_0^{\pi/2}\int_1^2r\cdot r\,\dd r\dd\theta=\frac\pi2\cdot\frac73=\frac{7\pi}6\approx3.665 .
+    $$
+
+    除以区域的面积$\frac{3\pi}4$，得到离原点的平均距离${\frac{14}9\approx1.56}$。它比$1.5$大一点，因为外圈占的面积更多。
 
 - id: p5
   tier: hard
@@ -72,11 +98,39 @@
     用高斯积分的办法求$\int_{-\infty}^{\infty}x^2e^{-x^2}\dd x$：把$\iint_{\R^2}x^2e^{-x^2-y^2}\dd A$分别在直角坐标和极坐标下算一次。
   hints:
     - |
-      直角坐标下被积函数是$x^2e^{-x^2}$乘以$e^{-y^2}$，平面上的积分等于$\int_{-\infty}^{\infty}x^2e^{-x^2}\dd x\cdot\sqrt\pi$。
+      被积函数不小于零，所以用正方形、用圆盘去逼近整个平面，结果一样。在正方形上，$x$和$y$可以拆开。在圆盘上，换成极坐标。
     - |
-      极坐标下$x^2=r^2\cos^2\theta$，积分是$\int_0^{2\pi}\cos^2\theta\dd\theta\cdot\int_0^\infty r^3e^{-r^2}\dd r$。对$-\frac12(r^2+1)e^{-r^2}$求导得$r^3e^{-r^2}$。
+      设所求的积分是$J$。正方形上的积分趋于$J\sqrt\pi$。
+
+      圆盘上，${x^2=r^2\cos^2\theta}$，积分拆成$\theta$的积分和$\int_0^Rr^3e^{-r^2}\dd r$的乘积。试着对${-\frac12(r^2+1)e^{-r^2}}$求导。
     - |
-      $\int_0^{2\pi}\cos^2\theta\dd\theta=\pi$，$\int_0^\infty r^3e^{-r^2}\dd r=\frac12$，所以平面上的积分是$\frac\pi2$，$\int_{-\infty}^{\infty}x^2e^{-x^2}\dd x=\frac{\pi/2}{\sqrt\pi}=\frac{\sqrt\pi}2$。
+      记${f(x,y)=x^2e^{-x^2-y^2}}$，${J=\int_{-\infty}^{\infty}x^2e^{-x^2}\dd x}$。先看$J$收敛。${|x|\ge2}$时，${x^2\le e^{|x|}}$，又${e^{-x^2}\le e^{-2|x|}}$。所以${x^2e^{-x^2}\le e^{-|x|}}$，由比较判别法，$J$收敛。
+
+      在正方形$S_R=[-R,R]^2$上，
+
+      $$
+      \iint_{S_R}f\,\dd A=\int_{-R}^Rx^2e^{-x^2}\dd x\cdot\int_{-R}^Re^{-y^2}\dd y .
+      $$
+
+      ${R\to\infty}$时，第一个因子趋于$J$，第二个因子由高斯积分趋于$\sqrt\pi$。所以正方形上的积分趋于$J\sqrt\pi$。
+
+      在圆盘$D_R$上换成极坐标，${x^2=r^2\cos^2\theta}$，面积元再给出一个$r$，
+
+      $$
+      \iint_{D_R}f\,\dd A=\int_0^{2\pi}\cos^2\theta\,\dd\theta\cdot\int_0^Rr^3e^{-r^2}\dd r .
+      $$
+
+      ${\cos^2\theta=\frac{1+\cos2\theta}2}$，所以第一个因子是$\pi$。对${-\frac12(r^2+1)e^{-r^2}}$求导，得${-re^{-r^2}+r(r^2+1)e^{-r^2}=r^3e^{-r^2}}$，所以第二个因子是
+
+      $$
+      \Bigl[-\frac12(r^2+1)e^{-r^2}\Bigr]_0^R=\frac12-\frac12(R^2+1)e^{-R^2}\to\frac12 .
+      $$
+
+      圆盘上的积分趋于$\frac\pi2$。$f$连续，又处处不小于零，两种逼近的极限相等：${J\sqrt\pi=\frac\pi2}$。所以
+
+      $$
+      \int_{-\infty}^{\infty}x^2e^{-x^2}\dd x=\frac{\sqrt\pi}2\approx0.886 .
+      $$
   reference: |
     $f(x,y)=x^2e^{-x^2-y^2}\ge0$且连续，平面上的反常二重积分可以用正方形或圆盘逼近，结果一样。
 
@@ -92,44 +146,101 @@
     用极坐标下的二重积分证明半径为$R$的球的体积是$\frac43\pi R^3$。
   hints:
     - |
-      球$x^2+y^2+z^2\le R^2$在圆盘$x^2+y^2\le R^2$上方和下方各占一半，上半球的高度是$\sqrt{R^2-x^2-y^2}$。
+      把球心放在原点。球关于$xy$平面对称，先算上半球。它在哪个圆盘的上方，$(x,y)$处的高度是多少？
     - |
-      $V=2\iint_{x^2+y^2\le R^2}\sqrt{R^2-x^2-y^2}\,\dd A=2\int_0^{2\pi}\int_0^R\sqrt{R^2-r^2}\,r\,\dd r\dd\theta$。
+      上半球在圆盘${x^2+y^2\le R^2}$上方，高度是$\sqrt{R^2-x^2-y^2}$。换成极坐标，再试着对${-\frac13(R^2-r^2)^{3/2}}$求导。
     - |
-      对$-\frac13(R^2-r^2)^{3/2}$求导得$\sqrt{R^2-r^2}\,r$，所以里层是$\frac13R^3$，$V=2\cdot2\pi\cdot\frac13R^3=\frac43\pi R^3$。
+      把球心放在原点，球是${x^2+y^2+z^2\le R^2}$。它关于$xy$平面对称，体积是上半球的两倍。
+
+      上半球在圆盘${D:x^2+y^2\le R^2}$上方，在$(x,y)$处的高度是$\sqrt{R^2-x^2-y^2}$。所以
+
+      $$
+      V=2\iint_D\sqrt{R^2-x^2-y^2}\,\dd A .
+      $$
+
+      换成极坐标，根号里是$R^2-r^2$，面积元多给一个$r$，$\theta$积满一圈：
+
+      $$
+      V=2\int_0^{2\pi}\int_0^R\sqrt{R^2-r^2}\,r\,\dd r\dd\theta .
+      $$
+
+      对${-\frac13(R^2-r^2)^{3/2}}$求导，得${-\frac13\cdot\frac32(R^2-r^2)^{1/2}\cdot(-2r)=r\sqrt{R^2-r^2}}$，正是里层的被积函数。所以里层是
+
+      $$
+      \Bigl[-\frac13(R^2-r^2)^{3/2}\Bigr]_0^R=\frac13R^3 .
+      $$
+
+      外层乘上$2\pi$，最后得${V=2\cdot2\pi\cdot\frac13R^3=\frac43\pi R^3}$。
+
+      用直角坐标写，里层只有根号，没有外面那个$r$，要难积得多。
   reference: |
     球关于$xy$平面对称，体积是上半球的两倍；上半球是圆盘$D:x^2+y^2\le R^2$上方、高度$\sqrt{R^2-x^2-y^2}$的立体。所以$V=2\iint_D\sqrt{R^2-x^2-y^2}\,\dd A$。
 
-    换成极坐标：$V=2\int_0^{2\pi}\int_0^R\sqrt{R^2-r^2}\,r\,\dd r\dd\theta$。由$\dv{}{r}\Bigl[-\frac13(R^2-r^2)^{3/2}\Bigr]=r\sqrt{R^2-r^2}$，里层$=\frac13R^3$，所以$V=2\cdot2\pi\cdot\frac{R^3}3=\frac43\pi R^3$。用直角坐标写，里层是$\int\sqrt{R^2-x^2-y^2}\dd y$，要用三角代换才积得出来；极坐标下区域和被积函数都只和$r$有关，一步就积完了。
+    换成极坐标：$V=2\int_0^{2\pi}\int_0^R\sqrt{R^2-r^2}\,r\,\dd r\dd\theta$。由$\dv{}{r}\Bigl[-\frac13(R^2-r^2)^{3/2}\Bigr]=r\sqrt{R^2-r^2}$，里层$=\frac13R^3$，所以$V=2\cdot2\pi\cdot\frac{R^3}3=\frac43\pi R^3$。用直角坐标写，里层是$\int\sqrt{R^2-x^2-y^2}\dd y$，通常要用三角代换；极坐标下区域和被积函数都只和$r$有关，一步就积完了。
 
 - id: p7
   tier: thinking
   statement: |
-    正态分布（normal distribution）的密度是$\frac1{\sqrt{2\pi}\,\sigma}e^{-x^2/(2\sigma^2)}$。由高斯积分说明它在整条数轴上的积分是$1$。前面的$\frac1{\sqrt{2\pi}\,\sigma}$是从哪里来的？如果换成$e^{-ax^2}$（$a>0$），积分是多少？
+    正态分布（normal distribution）的密度是$\frac1{\sqrt{2\pi}\,\sigma}e^{-x^2/(2\sigma^2)}$，${\sigma>0}$。由高斯积分说明它在整条数轴上的积分是$1$。前面的$\frac1{\sqrt{2\pi}\,\sigma}$是从哪里来的？如果换成$e^{-ax^2}$（${a>0}$），积分是多少？
   hints:
     - |
-      令$x=\sqrt2\,\sigma u$（换元，见[换元积分法](lesson:math.calculus.substitution)），把$e^{-x^2/(2\sigma^2)}$变成$e^{-u^2}$。
+      先不管前面的系数，只看$e^{-x^2/(2\sigma^2)}$。怎样把$x$拉长或压短，能把它变成$e^{-u^2}$？
     - |
-      $\int_{-\infty}^{\infty}e^{-x^2/(2\sigma^2)}\dd x=\sqrt2\,\sigma\int_{-\infty}^{\infty}e^{-u^2}\dd u=\sqrt{2\pi}\,\sigma$。
+      令${x=\sqrt2\,\sigma u}$（换元，见[换元积分法](lesson:math.calculus.substitution)）。这时${\frac{x^2}{2\sigma^2}=u^2}$，$\dd x$换成$\sqrt2\,\sigma\,\dd u$。
     - |
-      所以除以$\sqrt{2\pi}\,\sigma$正好使总积分为$1$。同样$\int_{-\infty}^{\infty}e^{-ax^2}\dd x=\sqrt{\frac\pi a}$：$a$越大，钟形越窄，面积越小。
+      令${x=\sqrt2\,\sigma u}$，则${\frac{x^2}{2\sigma^2}=u^2}$，${\dd x=\sqrt2\,\sigma\,\dd u}$。${\sigma>0}$，所以$x$从左到右走遍整条数轴时，$u$也一样。由高斯积分，
+
+      $$
+      \int_{-\infty}^{\infty}e^{-x^2/(2\sigma^2)}\dd x=\sqrt2\,\sigma\int_{-\infty}^{\infty}e^{-u^2}\dd u=\sqrt{2\pi}\,\sigma .
+      $$
+
+      （换元这一步见[换元积分法](lesson:math.calculus.substitution)。）两边除以$\sqrt{2\pi}\,\sigma$，密度的总积分就是$1$。
+
+      系数就是这样来的：$e^{-x^2/(2\sigma^2)}$下面的面积是$\sqrt{2\pi}\,\sigma$，要让总概率是$1$，就得除以它。其中$\sqrt\pi$来自高斯积分，$\sqrt2\,\sigma$是把钟形$e^{-u^2}$横向伸缩的倍数。倍数大于$1$是拉宽，小于$1$是压窄。
+
+      对$e^{-ax^2}$，令${x=\frac u{\sqrt a}}$，同样得到
+
+      $$
+      \int_{-\infty}^{\infty}e^{-ax^2}\dd x=\frac1{\sqrt a}\int_{-\infty}^{\infty}e^{-u^2}\dd u=\sqrt{\frac\pi a}.
+      $$
+
+      ${a=1}$就回到高斯积分，${a=\frac1{2\sigma^2}}$就是上面的$\sqrt{2\pi}\,\sigma$。$a$越大，钟形越窄，最高处仍是$1$，所以面积越小。
   reference: |
-    令$x=\sqrt2\,\sigma u$，$\dd x=\sqrt2\,\sigma\dd u$，$\int_{-\infty}^{\infty}e^{-x^2/(2\sigma^2)}\dd x=\sqrt2\,\sigma\int_{-\infty}^{\infty}e^{-u^2}\dd u=\sqrt{2\pi}\,\sigma$。所以$\frac1{\sqrt{2\pi}\,\sigma}e^{-x^2/(2\sigma^2)}$的总积分是$1$，可以当概率密度；系数里的$\sqrt\pi$就是高斯积分，$\sqrt2\,\sigma$是把钟形拉宽的倍数。
+    令$x=\sqrt2\,\sigma u$，$\dd x=\sqrt2\,\sigma\dd u$，$\int_{-\infty}^{\infty}e^{-x^2/(2\sigma^2)}\dd x=\sqrt2\,\sigma\int_{-\infty}^{\infty}e^{-u^2}\dd u=\sqrt{2\pi}\,\sigma$。所以$\frac1{\sqrt{2\pi}\,\sigma}e^{-x^2/(2\sigma^2)}$的总积分是$1$，可以当概率密度；系数里的$\sqrt\pi$就是高斯积分，$\sqrt2\,\sigma$是把钟形横向伸缩的倍数。
 
     一般地，令$x=\frac u{\sqrt a}$，$\int_{-\infty}^{\infty}e^{-ax^2}\dd x=\frac1{\sqrt a}\sqrt\pi=\sqrt{\frac\pi a}$。钟形的宽度和$\frac1{\sqrt a}$成正比，高度总是$1$，面积随宽度变化。这个式子在概率论的[正态分布](lesson:math.probability.normal-distribution)、热学的配分函数里都会用到。
 
 - id: p8
   tier: thinking
   statement: |
-    求圆盘$x^2+y^2\le R^2$上的$\iint\sin(x^2+y^2)\,\dd A$。$R\to\infty$时它有没有极限？讲解里为什么要求$f\ge0$才用圆盘的极限定义整个平面上的积分？
+    求圆盘${x^2+y^2\le R^2}$上的$\iint\sin(x^2+y^2)\,\dd A$。${R\to\infty}$时它有没有极限？讲解里为什么要求${f\ge0}$，才用圆盘的极限定义整个平面上的积分？
   hints:
     - |
-      换成极坐标，$\sin(x^2+y^2)=\sin r^2$。
+      换成极坐标，把圆盘上的积分算成$R$的函数，再看$R$很大时它怎样变。
     - |
-      $\int_0^R\sin(r^2)\,r\,\dd r=\Bigl[-\frac12\cos r^2\Bigr]_0^R=\frac12\bigl(1-\cos R^2\bigr)$，整个积分是$\pi\bigl(1-\cos R^2\bigr)$。
+      里层是$\int_0^R\sin(r^2)\,r\,\dd r$，${-\frac12\cos r^2}$是它的一个原函数。算完以后，回头看讲解里哪两步用到了${f\ge0}$。
     - |
-      $\pi(1-\cos R^2)$在$0$和$2\pi$之间来回摆，没有极限。被积函数正负交替，圆盘一圈圈加大时，新加进来的圆环时正时负；$f\ge0$时积分随区域增大单调不减，才能放心地取极限、换一族区域去逼近。
+      换成极坐标，${x^2+y^2=r^2}$，
+
+      $$
+      \int_0^{2\pi}\int_0^R\sin(r^2)\,r\,\dd r\dd\theta=2\pi\Bigl[-\frac12\cos r^2\Bigr]_0^R=\pi\bigl(1-\cos R^2\bigr).
+      $$
+
+      它没有极限。$R^2$等于$2\pi$的整数倍时，它是$0$。$R^2$再加上$\pi$，它就是$2\pi$。$R$越来越大，它一直在$0$和$2\pi$之间来回摆。
+
+      原因是被积函数正负交替。圆盘一圈圈加大，新加进来的圆环有时贡献正的，有时贡献负的。圆环离原点越远，$\sin(r^2)$变号越密，可是圆环也越长，所以摆动的幅度始终不减。
+
+      ${f\ge0}$在讲解里用了两次：
+
+      - 区域变大，积分不会变小。所以圆盘上的积分随$R$只增不减，只要有上界，就一定有极限。
+      - 正方形夹在两个圆盘之间，它上面的积分也就夹在两个积分之间。所以换成正方形，极限不变。
+
+      $f$有正有负时，这两条都不再有保证。这里第一条已经不成立。
+
+      第二条也不成立：用正方形$[-R,R]^2$去逼近时，$\sin(x^2+y^2)$的积分趋于$\pi$。证明见[若尔当引理与傅里叶型积分](lesson:math.complex-analysis.jordan-lemma)第 6 题。圆盘没有极限，正方形却有。
+
+      所以对变号的函数，说「整个平面上的积分」以前，要先说清用什么区域去逼近。要是$|f|$在整个平面上的积分有限，结果就和逼近的方式无关（这里不证）。
   reference: |
     极坐标下，$\iint_{x^2+y^2\le R^2}\sin(x^2+y^2)\,\dd A=\int_0^{2\pi}\int_0^R\sin(r^2)\,r\,\dd r\dd\theta=\pi\bigl(1-\cos R^2\bigr)$。$R^2$跑过$2k\pi$和$(2k+1)\pi$时它分别是$0$和$2\pi$，所以没有极限。
 
-    $f\ge0$时，区域越大积分越大，积分随$R$单调不减，有界就有极限；正方形被两个圆盘夹住，极限也一样。$f$变号时这两条都不成立：加进来的圆环一会儿贡献正的、一会儿贡献负的。事实上，用正方形$[-R,R]^2$去逼近，这个积分趋于$\pi$（要用到$\int_{-\infty}^\infty\sin x^2\dd x=\int_{-\infty}^\infty\cos x^2\dd x=\sqrt{\frac\pi2}$，这里不证），而用圆盘逼近却没有极限。所以对变号的函数，「整个平面上的积分」要先说清用什么区域去逼近，一般要求$|f|$的积分有限，结果才和逼近的方式无关。
+    $f\ge0$时，区域越大积分越大，积分随$R$单调不减，有界就有极限；正方形被两个圆盘夹住，极限也一样。$f$变号时这两条都没有保证：加进来的圆环一会儿贡献正的、一会儿贡献负的。事实上，用正方形$[-R,R]^2$去逼近，这个积分趋于$\pi$（要用到$\int_{-\infty}^\infty\sin x^2\dd x=\int_{-\infty}^\infty\cos x^2\dd x=\sqrt{\frac\pi2}$，这里不证），而用圆盘逼近却没有极限。所以对变号的函数，「整个平面上的积分」要先说清用什么区域去逼近。$|f|$的积分有限时，结果和逼近的方式无关。
