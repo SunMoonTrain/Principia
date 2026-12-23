@@ -1,0 +1,488 @@
+- id: p1
+  tier: easy
+  statement: |
+    在$\R^3$上取 2 形式（2-form）
+
+    $$
+    \omega=\dd x\wedge\dd y+3\,\dd y\wedge\dd z .
+    $$
+
+    同一点处有两个切向量，分量是${v=(1,0,2)}$和${w=(3,1,1)}$。求$\omega(v,w)$。
+  answer:
+    type: number
+    value: -5
+    exact: true
+  hints:
+    - |
+      两项分开算。每一项只用到两个分量，也就是一个影子。
+    - |
+      ${(\dd y\wedge\dd z)(v,w)=v^2w^3-v^3w^2}$。注意先后，次序错了正负号就反了。
+    - |
+      $$
+      (\dd x\wedge\dd y)(v,w)=1\cdot1-0\cdot3=1,\qquad
+      (\dd y\wedge\dd z)(v,w)=0\cdot1-2\cdot1=-2 .
+      $$
+
+      所以${\omega(v,w)=1+3\cdot(-2)=-5}$。
+  solution: |
+    $\dd x\wedge\dd y$报$xy$平面上影子的有向面积，是${1\cdot1-0\cdot3=1}$。
+
+    $\dd y\wedge\dd z$报$yz$平面上影子的有向面积，是${0\cdot1-2\cdot1=-2}$。
+
+    合起来是${1+3\cdot(-2)=-5}$。
+
+- id: p2
+  tier: easy
+  statement: |
+    在$\R^3$上，下面的式子对哪个数$c$成立？
+
+    $$
+    (\dd x+2\,\dd y)\wedge(\dd x\wedge\dd z-\dd y\wedge\dd z)=c\,\dd x\wedge\dd y\wedge\dd z
+    $$
+  answer:
+    type: number
+    value: -3
+    exact: true
+  hints:
+    - |
+      像多项式那样展开，有重复因子的项是零。
+    - |
+      展开得四项，两项有重复的因子。剩下的两项里，有一项的次序要理一理。
+    - |
+      剩下的是$-\dd x\wedge\dd y\wedge\dd z$和$2\,\dd y\wedge\dd x\wedge\dd z$。后一项对调前两个因子，等于$-2\,\dd x\wedge\dd y\wedge\dd z$。所以${c=-1-2=-3}$。
+  solution: |
+    展开，丢掉有重复因子的两项：
+
+    $$
+    -\dd x\wedge\dd y\wedge\dd z+2\,\dd y\wedge\dd x\wedge\dd z=-\dd x\wedge\dd y\wedge\dd z-2\,\dd x\wedge\dd y\wedge\dd z .
+    $$
+
+    所以${c=-3}$。
+
+- id: p3
+  tier: medium
+  statement: |
+    帆板在海面上走。取$x$朝东，$y$朝北，$z$朝上，单位是米和秒。海面上的风速是$(6,0,0)$，帆板自己的速度是$(3,-4,0)$。
+
+    桅杆竖直，帆近似是一个平行四边形，两条边是高$3$米的桅杆和长$2$米的帆杆。帆杆水平，从桅杆伸出去。它的方向从正东往正北量，成$\alpha$角，${0^\circ\le\alpha<180^\circ}$。
+
+    设想帆不挡风，只问每秒有多少空气穿过帆所在的这一片。帆跟着板一起走。
+
+    $\alpha$是多少度时，没有空气穿过？穿过最多时，每秒是多少立方米，不分从哪一面来？依次填两个数，角保留三位有效数字。
+  answer:
+    type: tuple
+    value: [53.13010235, 30]
+  tolerance: { rel: 2.0e-3 }
+  hints:
+    - |
+      帆在动，该用哪个速度？用站在帆板上的人感到的风。
+    - |
+      相对帆板的风速是风速减去帆板的速度，等于$(3,4,0)$。它给出 2 形式（2-form）${3\,\dd y\wedge\dd z+4\,\dd z\wedge\dd x}$。把帆杆和桅杆两条边喂进去。
+    - |
+      两条边是${v=(2\cos\alpha,2\sin\alpha,0)}$和${w=(0,0,3)}$。
+
+      $$
+      (\dd y\wedge\dd z)(v,w)=6\sin\alpha,\qquad (\dd z\wedge\dd x)(v,w)=-6\cos\alpha .
+      $$
+
+      所以每秒穿过的量是${18\sin\alpha-24\cos\alpha}$。它为零时${\tan\alpha=\frac43}$，${\alpha\approx53.1^\circ}$。
+
+      它等于${30\sin(\alpha-\alpha_0)}$，$\alpha_0$就是刚才的角。所以绝对值最大是$30$，在${\alpha\approx143.1^\circ}$时取到。依次填$53.1$、$30$。
+  solution: |
+    帆跟着板走，每秒穿过它的空气由相对帆板的风决定，是${(6,0,0)-(3,-4,0)=(3,4,0)}$。
+
+    把帆杆${v=(2\cos\alpha,2\sin\alpha,0)}$和桅杆${w=(0,0,3)}$喂给${3\,\dd y\wedge\dd z+4\,\dd z\wedge\dd x}$，得
+
+    $$
+    3\cdot6\sin\alpha+4\cdot(-6\cos\alpha)=18\sin\alpha-24\cos\alpha .
+    $$
+
+    ${\tan\alpha=\frac43}$时它是零，${\alpha\approx53.1^\circ}$，帆杆正好顺着人感到的风。它的绝对值最大是${\sqrt{18^2+24^2}=30}$，这时帆杆和风垂直，也就是帆的面积$6$平方米乘风速$5$米每秒。
+
+    直接用海面上的风$(6,0,0)$来算，会得到$0^\circ$和$36$。玩帆板的人是照身上感到的风来调帆的。
+
+- id: p4
+  tier: medium
+  statement: |
+    比较各国面积的地图，要求图上面积和地面面积之比处处相同，这叫等面积地图（equal-area map）。
+
+    把地球当作球面，取半径为长度单位。$\varphi$是经度，$\lambda$是纬度，都以弧度计。范围是${-\pi<\varphi<\pi}$，${-\frac\pi2<\lambda<\frac\pi2}$。地面上的一小片，有向面积（signed area）是${\cos\lambda\,\dd\varphi\wedge\dd\lambda}$报的数。
+
+    下面五种画法，把$(\varphi,\lambda)$画在图上的$(x,y)$。哪些是等面积的？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        ${x=\varphi}$，${y=\lambda}$
+      - |
+        ${x=\rho\cos\varphi}$，${y=\rho\sin\varphi}$，其中${\rho=\sqrt{2-2\sin\lambda}}$
+      - |
+        ${x=\rho\cos\varphi}$，${y=\rho\sin\varphi}$，其中${\rho=\frac\pi2-\lambda}$
+      - |
+        ${x=\varphi}$，${y=\ln\tan\bigl(\frac\pi4+\frac\lambda2\bigr)}$
+      - |
+        ${x=\varphi\sqrt{1-\sin\lambda}}$，${y=-2\sqrt{1-\sin\lambda}}$
+    value: [2, 5]
+  hints:
+    - |
+      图上的有向面积是$\dd x\wedge\dd y$报的数。把它用$\dd\varphi\wedge\dd\lambda$写出来，和地面的比。
+    - |
+      每种画法都得到一个系数乘$\dd\varphi\wedge\dd\lambda$。系数除以$\cos\lambda$，要处处是同一个不为零的数。选项 B、C 先用极坐标（polar coordinates）的结果。
+    - |
+      选项 A 的系数是$1$，除以$\cos\lambda$随纬度变。
+
+      选项 B、C 都有${\dd x\wedge\dd y=\rho\,\dd\rho\wedge\dd\varphi}$。选项 B 由${\rho^2=2-2\sin\lambda}$，得${\rho\,\dd\rho=-\cos\lambda\,\dd\lambda}$。再把$\dd\lambda\wedge\dd\varphi$对调次序，又变一次号，所以系数正好是$\cos\lambda$。
+
+      选项 C 有${\dd\rho=-\dd\lambda}$，同样对调次序以后，系数是$\frac\pi2-\lambda$，和$\cos\lambda$不成固定的比。
+
+      选项 D 有${\dd y=\frac{\dd\lambda}{\cos\lambda}}$，系数是$\frac1{\cos\lambda}$，和$\cos\lambda$也不成固定的比。
+
+      选项 E 的$\dd x$有两项，$\dd y$只含$\dd\lambda$。所以$\dd x$里含$\dd\lambda$的一项和$\dd y$相乘是零。剩下
+
+      $$
+      \sqrt{1-\sin\lambda}\,\dd\varphi\wedge\frac{\cos\lambda}{\sqrt{1-\sin\lambda}}\,\dd\lambda=\cos\lambda\,\dd\varphi\wedge\dd\lambda .
+      $$
+
+      所以选 B、E。
+  solution: |
+    把$\dd x\wedge\dd y$用$\dd\varphi\wedge\dd\lambda$写出来，看系数和$\cos\lambda$的比。
+
+    - 选项 A：系数是$1$，比是$\frac1{\cos\lambda}$。越靠近两极，画得越大。
+    - 选项 B：${\rho\,\dd\rho\wedge\dd\varphi=-\cos\lambda\,\dd\lambda\wedge\dd\varphi=\cos\lambda\,\dd\varphi\wedge\dd\lambda}$，比处处是$1$。
+    - 选项 C：${\rho\,\dd\rho\wedge\dd\varphi=\bigl(\frac\pi2-\lambda\bigr)\,\dd\varphi\wedge\dd\lambda}$。比在北极附近接近$1$，在赤道是$\frac\pi2$，往南越来越大。
+    - 选项 D：比是$\frac1{\cos^2\lambda}$。
+    - 选项 E：${\dd y=\frac{\cos\lambda}{\sqrt{1-\sin\lambda}}\,\dd\lambda}$。$\dd x$里含$\dd\lambda$的一项和它相乘是零，另一项是$\sqrt{1-\sin\lambda}\,\dd\varphi$。所以系数是$\cos\lambda$，比处处是$1$。
+
+    所以选 B、E。
+
+    选项 B、E 的样子差得很远，一个是圆的，一个是尖朝上的三角形，面积却都没有走样。选项 C 是联合国会徽上那种画法，从北极量出去的距离是准的，面积不准。
+
+- id: p5
+  tier: hard
+  statement: |
+    把讲解里关于外积（wedge product）的几处补完整。设$\alpha$、$\beta$、$\gamma$都是同一个光滑流形上的形式。它们的次数依次是$k$、$l$、$m$，都是正整数。
+
+    照定义，${(\alpha\wedge\beta)(v_1,\dots,v_{k+l})}$是对所有的挑法求和。挑中的喂给$\alpha$，其余的喂给$\beta$，都照原来的先后。正负号看有多少对向量，前面的没挑中而后面的挑中。
+
+    （1）证明$\alpha\wedge\beta$是${(k+l)}$形式，也就是反对称、分量光滑。可以先证：相邻的两个向量相同时，它报$0$。
+
+    （2）证明${(\alpha\wedge\beta)\wedge\gamma=\alpha\wedge(\beta\wedge\gamma)}$。
+
+    （3）证明${\beta\wedge\alpha=(-1)^{kl}\,\alpha\wedge\beta}$。
+
+    （4）设$\alpha^1,\dots,\alpha^k$是一点$p$处的余切向量（cotangent vector）。证明它们线性无关，当且仅当${\alpha^1\wedge\dots\wedge\alpha^k\ne0}$。
+  hints:
+    - |
+      （1）设第$i$、第${i+1}$个相同，把挑法按这两个各归谁来分类。（2）把两边都看成把向量分成三堆。
+
+      （3）同一种分堆，两边的正负号各数的是哪些对子？（4）一个方向用展开，另一个方向挑合适的切向量喂进去。
+    - |
+      （1）两个相同的向量一个归$\alpha$、一个归$\beta$时，把它们对调归属，得到另一种挑法。（2）数「前面的分到靠后的堆、后面的分到靠前的堆」的对子。
+
+      （3）$\alpha$堆里取一个、$\beta$堆里取一个，共$kl$对。（4）线性无关时，把它们扩充成余切空间（cotangent space）的一组基，取对偶的切向量。
+    - |
+      （1）和式的每一项对每个$v_j$都是线性的，所以和也是。
+
+      设${v_i=v_{i+1}}$。两个都归$\alpha$时，$\alpha$的两个入口喂了同一个向量。它反对称，所以报$0$。两个都归$\beta$时也一样。
+
+      两个分归两边时，挑法两两配对。前一个归$\alpha$、后一个归$\beta$的一种，配上把这两个对调归属的一种。两种挑法里，每个形式吃到的向量都相同，先后也相同，所以乘积相同。
+
+      正负号却相反。对调归属以后，$v_i$没挑中而$v_{i+1}$挑中，多出这一对。它们和别的向量组成的对子，个数不变，因为这两个是相邻的。所以每一对挑法都抵消，和是$0$。
+
+      再设$v_i$、$v_{i+1}$任意，在这两个位置都喂${v_i+v_{i+1}}$，得到零。用线性拆成四项，两项里相邻的向量相同，也是零。剩下的两项相加为零。所以对调相邻的两个向量，报的数变号。
+
+      任意两个位置，相隔$d$位，可以做${2d-1}$次相邻的对调来换过来。次数是奇数，所以也变号。
+
+      在坐标卡里，$\alpha\wedge\beta$的分量是$\alpha$、$\beta$的分量乘积的和差，所以光滑。它是${(k+l)}$形式。
+
+      （2）左边先把向量分给$\alpha\wedge\beta$和$\gamma$，再把前一份分成两堆。两步合起来，就是把向量分成三堆，每种分法出现一次，乘积是三个数相乘。右边也一样。
+
+      左边的正负号数两种对子。第一种，前面的归$\gamma$，后面的归$\alpha$或$\beta$。第二种，前面的归$\beta$，后面的归$\alpha$。
+
+      右边也数两种。第一种，前面的归$\beta$或$\gamma$，后面的归$\alpha$。第二种，前面的归$\gamma$，后面的归$\beta$。
+
+      两边数的都是「前面的归靠后的堆，后面的归靠前的堆」。对子的总数相同，每一项的正负号就相同，所以两边相等。
+
+      （3）左右两边都是把向量分成$\alpha$堆和$\beta$堆，同一种分法给出同样的乘积。
+
+      在$\alpha\wedge\beta$里，数的是前面的归$\beta$、后面的归$\alpha$的对子。在$\beta\wedge\alpha$里，数的是前面的归$\alpha$、后面的归$\beta$的对子。
+
+      从两堆里各取一个，共有$kl$对，每一对恰好属于两种里的一种。所以两个个数加起来是$kl$，两边的正负号差$(-1)^{kl}$。
+
+      （4）设它们线性相关。${k=1}$时${\alpha^1=0}$。${k\ge2}$时，有一个是其余几个的线性组合（linear combination），代进去展开，每一项都有重复的 1 形式。把重复的两个换到相邻，由（3）它们的外积是$0$，所以整个外积是$0$。
+
+      设它们线性无关。把它们扩充成$T_p^*M$的一组基$\alpha^1,\dots,\alpha^n$。
+
+      由[对偶空间与对偶基](lesson:math.linear-algebra.dual-space)第 8 题，$T_pM$和$T_p^*M$的对偶空间（dual space）可以看成一样。所以取这组基的对偶基（dual basis），得到切向量$e_1,\dots,e_n$，满足${\alpha^i(e_j)=\delta^i_j}$。
+
+      由外积和行列式的定理，${(\alpha^1\wedge\dots\wedge\alpha^k)(e_1,\dots,e_k)}$是单位矩阵的行列式，等于$1$。所以外积不是零。
+  reference: |
+    （1）相邻相同时：同堆的项为零，异堆的项两两配对，正负号恰好差一对$(i,i+1)$。由此得相邻对调变号，一般对调是奇数次相邻对调。光滑由分量看出。要点：配对时别的对子的总数不变，因为两个位置相邻。
+
+    （2）三堆，正负号都是「前面的归靠后的堆、后面的归靠前的堆」的对数。
+
+    （3）两种对子互补，总数$kl$。
+
+    （4）相关：代入展开，重复因子为零。无关：扩充成基，取对偶的切向量，行列式是$1$。
+
+- id: p6
+  tier: hard
+  statement: |
+    两个 1 形式的外积（wedge product）是最简单的 2 形式。哪些 2 形式能写成这样一个外积？
+
+    下面的形式都在$\R^n$上，${n\ge2}$，系数都是常数，也就是说，在坐标$x^1,\dots,x^n$下分量处处不变。
+
+    （1）取${n=4}$，设${\omega=\sum_{i<j}\omega_{ij}\,\dd x^i\wedge\dd x^j}$。求$\omega\wedge\omega$。
+
+    （2）设$\omega$是常系数的 2 形式。证明：它能写成两个常系数的 1 形式的外积${\alpha\wedge\beta}$，当且仅当${\omega\wedge\omega=0}$。
+
+    充分性先看${\omega\ne0}$的情形。可以取两个分量是常数的向量场$a$、$b$，使${\omega(a,b)\ne0}$，再用内乘（interior product）。
+
+    （3）由此说明，$\R^3$上每个常系数的 2 形式都能写成${\alpha\wedge\beta}$。设$\omega$在对照表里对应不为零的常向量$\vb F$，也就是${\omega=\Phi_{\vb F}}$。$\alpha$、$\beta$对应的两个向量和$\vb F$在几何上是什么关系？
+  hints:
+    - |
+      （1）展开以后，只剩四个编号各出现一次的项。（2）一个方向很短。另一个方向，从${\omega\wedge\omega=0}$出发，把$a$喂进去，再把$b$喂进去。
+
+      （3）$\R^3$上的 4 形式是什么？再用外积和叉积（cross product）的对应。
+    - |
+      （1）$\omega_{12}$只能和$\omega_{34}$配。另外两种搭配也这样找，再把次序理顺。
+
+      （2）${\iota_a(\omega\wedge\omega)=2\,(\iota_a\omega)\wedge\omega}$。再作$\iota_b$，用内乘的乘积法则，算出${\iota_b(\iota_a\omega)}$。（3）${\theta_{\vb G}\wedge\theta_{\vb H}=\Phi_{\vb G\times\vb H}}$。
+    - |
+      （1）2 形式换次序不变号，所以每种搭配出现两次。${\dd x^1\wedge\dd x^3\wedge\dd x^2\wedge\dd x^4}$对调一次变号，${\dd x^1\wedge\dd x^4\wedge\dd x^2\wedge\dd x^3}$变两次号。所以
+
+      $$
+      \omega\wedge\omega=2\,(\omega_{12}\omega_{34}-\omega_{13}\omega_{24}+\omega_{14}\omega_{23})\,\dd x^1\wedge\dd x^2\wedge\dd x^3\wedge\dd x^4 .
+      $$
+
+      （2）设${\omega=\alpha\wedge\beta}$。${\omega\wedge\omega=\alpha\wedge\beta\wedge\alpha\wedge\beta}$里$\alpha$出现两次，所以是$0$。
+
+      反过来，设${\omega\wedge\omega=0}$。要是${\omega=0}$，取${\alpha=0}$就行。
+
+      要是${\omega\ne0}$，它有一个分量不是零。所以可以从坐标基（coordinate basis）里取两个向量场$a$、$b$，使${c=\omega(a,b)\ne0}$。这个$c$是常数。由内乘的乘积法则，
+
+      $$
+      0=\iota_a(\omega\wedge\omega)=(\iota_a\omega)\wedge\omega+\omega\wedge(\iota_a\omega)=2\,(\iota_a\omega)\wedge\omega .
+      $$
+
+      最后一步，是因为$\omega$的次数是偶数，换次序不变号。
+
+      再作$\iota_b$。$\iota_a\omega$是 1 形式，${\iota_b(\iota_a\omega)=\omega(a,b)=c}$，所以
+
+      $$
+      0=\iota_b\bigl((\iota_a\omega)\wedge\omega\bigr)=c\,\omega-(\iota_a\omega)\wedge(\iota_b\omega).
+      $$
+
+      于是${\omega=\frac1c\,(\iota_a\omega)\wedge(\iota_b\omega)}$。两个因子都是常系数的 1 形式。
+
+      （3）$\R^3$上的 4 形式只有零，所以${\omega\wedge\omega=0}$总成立，由（2）都能写成$\alpha\wedge\beta$。
+
+      设两个 1 形式依次对应$\vb G$、$\vb H$。由外积和叉积的对应，${\vb F=\vb G\times\vb H}$。
+
+      所以两个向量都和$\vb F$垂直，张成的平行四边形面积是$\vb F$的长度。照$\vb G$、$\vb H$、$\vb F$的次序，三个成右手系。
+
+      这样的两个向量不止一对。在垂直于$\vb F$的平面里一起转一个角，还是一对。
+
+      四维起，条件才真的有用。以后在相对论里会遇到四维的 2 形式，就是:term[电磁场张量]{id="physics.special-relativity.field-tensor"}（electromagnetic field tensor）$F$。那里$F\wedge F$的系数是${\vb E\cdot\vb B}$的一个常数倍，这里不推导。所以在一点处，电场和磁场垂直（或者有一个是零）时，$F$才写得成一个外积。
+  reference: |
+    （1）$\omega\wedge\omega=2(\omega_{12}\omega_{34}-\omega_{13}\omega_{24}+\omega_{14}\omega_{23})\,\dd x^{1234}$。
+
+    （2）必要：重复因子。充分：$c\,\omega=\iota_a\omega\wedge\iota_b\omega$。也可以在四维里设$\omega_{12}\ne0$，直接凑系数：$\alpha=\omega_{12}\dd x^2+\omega_{13}\dd x^3+\omega_{14}\dd x^4$，$\beta=-\omega_{12}\dd x^1+\omega_{23}\dd x^3+\omega_{24}\dd x^4$，$\omega_{12}\,\omega=\alpha\wedge\beta$，$\dd x^3\wedge\dd x^4$的系数要用条件。但只做四维不算证完$\R^n$。
+
+    （3）4 形式为零。$\vb F=\vb G\times\vb H$，$\vb G$、$\vb H$在垂直于$\vb F$的平面里，面积$\lvert\vb F\rvert$，右手系。不唯一：行列式为$1$的线性组合都行。
+
+    题干限定常系数：对一片区域上的 2 形式，逐点写得成，不等于有处处光滑的$\alpha$、$\beta$。
+
+- id: p7
+  tier: thinking
+  statement: |
+    1844 年，中学教师格拉斯曼（Hermann Grassmann）出版了《扩张论》（Ausdehnungslehre）。他想在任意维的空间里把两条线段相乘，得到它们张成的那一片。当时几乎没有人读得懂。
+
+    [叉积](lesson:math.linear-algebra.cross-product)第 7 题说过，在四维空间里，和两个不平行的向量都垂直的向量组成一个平面。这里当作已知。下面的长度、垂直都照$\R^n$标准的内积（inner product）。
+
+    （1）三维里常用一支箭$n$来记过原点的一个平面，就是和$n$垂直的那一个。在四维里取一支不为零的箭$n$，和它垂直的平面有多少个？所以，用箭来记平面，在四维里两头各出什么毛病？
+
+    （2）在$\R^n$里，让前两个坐标像平面上那样转过一个角，别的坐标都不动。这个角不是$360^\circ$的整数倍。${n=2,3,4}$时，不动的点各组成什么？
+
+    $n$取哪个数时，这个转动才说得上「绕一根轴转」？换成哪一种说法，$n$是几都说得通？
+
+    （3）在$\R^4$里，前两个坐标以角速度$a$转，同时后两个坐标以角速度$b$转，两个角速度都不是零。写出点$x$的速度$V(x)$。证明对任意向量$w$，
+
+    $$
+    V(x)\cdot w=\bigl(a\,\dd x^1\wedge\dd x^2+b\,\dd x^3\wedge\dd x^4\bigr)(x,w),
+    $$
+
+    右边把位置$x$也当作一支箭喂进去。这种转动，能不能说成是「在某一个平面里转」？
+
+    （4）在$\R^3$里，设转动也由一个 2 形式$\omega$这样给出，也就是${V(x)\cdot w=\omega(x,w)}$。$\omega$不为零，系数都是常数。用对照表说明，为什么三维里总有一根轴，角速度可以画成一支箭。画成箭，方便在哪里，又多用了什么约定？
+  hints:
+    - |
+      （1）和$n$垂直的向量全体是几维的？里面有多少个平面？（2）解出不动的点。
+
+      （3）平面上以角速度$a$转，速度是$(-ax^2,ax^1)$。（4）把$\omega$写成$\Phi_{\vb F}$，再用混合积（scalar triple product）的轮换。
+    - |
+      （1）全体是三维的。（2）只有前两个坐标都是$0$的点不动。
+
+      （3）「只在一个平面里转」时，2 形式是一个外积（wedge product）$\alpha\wedge\beta$，它自乘得零。这里自乘得什么？（4）${\vb F\cdot(\vb x\times\vb w)=(\vb F\times\vb x)\cdot\vb w}$。
+    - |
+      （1）和$n$垂直的向量组成一个三维的空间，里面过原点的平面有无穷多个。例如$n$沿第四个坐标轴时，前三个坐标张成的空间里，任何一个过原点的平面都和它垂直。
+
+      所以两头都有毛病。给定平面，不知道该画哪一支箭。给定箭，不知道说的是哪一个平面。
+
+      三维里就没有这个麻烦。给定箭，平面恰好有一个。给定平面，箭只差正负号和长短。
+
+      格拉斯曼的办法是不找箭，让乘积自己成为一种新的量。把两条边喂给各个$\dd x^i\wedge\dd x^j$，报的数就是这种量的分量，四维里有六个。
+
+      （2）平面上转过一个角，不动的只有原点。所以不动的点满足${x^1=x^2=0}$。
+
+      ${n=2}$时只有原点，平面里没有轴。${n=3}$时是一条直线，就是轴。${n=4}$时是一整个平面。
+
+      一般地，不动的点有${n-2}$个坐标可以任意取，只有${n=3}$时排成一条直线。所以${n=3}$时才说得上「绕一根轴转」。
+
+      $n$是几都说得通的，是「在哪个平面里转」。这个转动总是在前两个坐标的平面里转。
+
+      （3）速度是
+
+      $$
+      V(x)=(-a\,x^2,\ a\,x^1,\ -b\,x^4,\ b\,x^3).
+      $$
+
+      和$w$点乘，
+
+      $$
+      V(x)\cdot w=a\,(x^1w^2-x^2w^1)+b\,(x^3w^4-x^4w^3),
+      $$
+
+      两个括号正是$\dd x^1\wedge\dd x^2$和$\dd x^3\wedge\dd x^4$对$(x,w)$报的数。
+
+      要是它只在某一个平面里转，取这个平面的两个互相垂直的单位向量$e$、$f$。设它从$e$往$f$转，角速度是$c$。这时
+
+      $$
+      V(x)=c\,\bigl((x\cdot e)\,f-(x\cdot f)\,e\bigr).
+      $$
+
+      令${\alpha(w)=e\cdot w}$，${\beta(w)=f\cdot w}$。和$w$点乘，得到$c\,\alpha\wedge\beta$对$(x,w)$报的数。这个 2 形式自乘是零。
+
+      可是${a\,\dd x^1\wedge\dd x^2+b\,\dd x^3\wedge\dd x^4}$自乘，得${2ab\,\dd x^1\wedge\dd x^2\wedge\dd x^3\wedge\dd x^4}$，不是零。所以不能。四维里可以在两个平面里同时各转各的，不动的点只有原点。
+
+      （4）由对照表，有恰好一个$\vb F$使${\omega=\Phi_{\vb F}}$。$\omega$的系数是不全为零的常数，所以$\vb F$是不为零的常向量。把$x$、$w$、$V$照三维的习惯写成粗体，
+
+      $$
+      \vb V\cdot\vb w=\vb F\cdot(\vb x\times\vb w)=(\vb F\times\vb x)\cdot\vb w .
+      $$
+
+      $\vb w$任意，所以${\vb V=\vb F\times\vb x}$。速度是零的点，恰好是$\vb F$的各个倍数，合起来是过原点的一条直线，就是轴。$\vb F$就是角速度的箭头。
+
+      道理在于三维的 2 形式恰好有三个系数，能翻译成一个向量。四维有六个，一个向量只有四个分量，记不下。
+
+      画成箭头的好处是直观：一眼看得出轴，两个转动的角速度可以照箭头相加。
+
+      代价是要用到右手的约定，还只在三维行得通。换成左手，同一个转动的箭头就反过来，而「在哪个平面里、从哪边往哪边转」没有变。
+  reference: |
+    史实：《Die lineale Ausdehnungslehre》1844 年在莱比锡出版，格拉斯曼在什切青（Stettin）教中学，书几乎没有反响。
+
+    （1）垂直于$n$的是三维空间，含无穷多个平面。给定平面，垂直的箭不唯一（已知）；给定箭，平面也不唯一。
+
+    （2）不动点依次是原点、直线、平面。说这一种转动时，「在一个平面里转」对每个$n$都行。第（3）问的转动不属于这一种。
+
+    （3）$V$如上。单平面转动的 2 形式可分解，自乘为零；这里自乘是$2ab$乘体积形式。也可以由不动点来答：只在一个平面里转时，不动的是一整个垂直的平面，这里只有原点。两种答法都行。
+
+    （4）$\vb V=\vb F\times\vb x$。零转动时没有特定的轴。箭头要右手约定，只在三维。答到「三个系数」和「约定」即可。
+
+- id: p8
+  tier: thinking
+  statement: |
+    三维游戏里的模型由许多小三角形拼成。每个三角形另外存一支法向量（normal vector），计算明暗时要用。它和三角形垂直，指向模型的外面。
+
+    模型要压扁、拉长、转动时，三角形的每条边都乘同一个可逆矩阵$A$。初写图形程序的人容易犯一个错：把法向量也乘$A$。下面的点积（dot product）、叉积（cross product）都是$\R^3$里标准的。
+
+    （1）取$x$轴水平，$z$轴朝上，三根轴成右手系（right-handed coordinate system）。把模型沿$x$轴压扁一半，$A$是对角线上为$\frac12,1,1$的对角矩阵。一个三角形的两条边是${a=(1,0,-1)}$、${b=(0,1,0)}$，法向量是${n=(1,0,1)}$。
+
+    把三支箭都乘$A$，还垂直吗？压扁以后，真正的法向量朝哪个方向？错的那一支往哪边歪？
+
+    （2）把法向量看成 1 形式（one-form）$\nu$，它对向量$u$报${n\cdot u}$，所以对三角形的两条边都报零。变形以后的记作$\nu'$，要求它对$Au$报的数，总等于$\nu$对$u$报的数。
+
+    求$\nu'$的三个分量排成的列。用（1）来验证。这和 1 形式的拉回（pullback）有什么关系？
+
+    （3）另一种办法是由边算法向量，变形以后重新算$(Aa)\times(Ab)$。证明
+
+    $$
+    (Aa)\times(Ab)=(\det A)\,(A^{-1})^{\mathsf T}(a\times b).
+    $$
+
+    它比（2）多出一个$\det A$，这个因子说的是什么？
+
+    （4）软件常把左手的模型照镜子变成右手，$A$是对角线上为$-1,1,1$的对角矩阵。仍用（1）的三角形，两种办法得到的法向量各是什么，哪一支指向外面？要是软件用第二种办法，不改程序会看到什么，该怎样补救？
+
+    最后，什么样的$A$，偷懒把法向量直接乘$A$，对任意的法向量，方向也总是对的？
+  hints:
+    - |
+      （1）先算$(Aa)\cdot(An)$。（2）${\nu'(Au)=\nu(u)}$对每个$u$成立，把$Au$记作一个新的向量。
+
+      （3）两边和任意的$Au$作点积，用行列式的乘积公式。（4）照镜子时，三角形的两条边谁先谁后，转向变没变？
+    - |
+      （2）把 1 形式的分量写成一行，喂向量就是一行乘一列。$\nu$的一行是$n^{\mathsf T}$。（3）${\bigl((Aa)\times(Ab)\bigr)\cdot(Au)}$是一个三阶行列式。
+
+      （4）${\det A=-1}$。最后一问：要${(A^{-1})^{\mathsf T}n}$总是$An$的正数倍，把它改写成关于$A^{\mathsf T}A$的条件。
+    - |
+      （1）${Aa=(\frac12,0,-1)}$，${Ab=(0,1,0)}$，${An=(\frac12,0,1)}$。${(Aa)\cdot(An)=\frac14-1=-\frac34}$，不垂直了。
+
+      和$Aa$、$Ab$都垂直、朝着原来那一侧的，是$(2,0,1)$的方向。
+
+      沿$x$轴压扁，斜面变陡，法向量应当更靠近水平。乘$A$却让它更靠近竖直，正好歪到相反的一边。
+
+      （2）记${u'=Au}$，则${u=A^{-1}u'}$，
+
+      $$
+      \nu'(u')=\nu(A^{-1}u')=n^{\mathsf T}A^{-1}u' .
+      $$
+
+      所以$\nu'$的分量排成一列，是${(A^{-1})^{\mathsf T}n}$。在（1）里，${(A^{-1})^{\mathsf T}}$的对角线是$2,1,1$，得到$(2,0,1)$，正是对的方向。
+
+      它对变形后的边报${\nu'(Aa)=\nu(a)=0}$，所以总和三角形垂直。
+
+      位移顺着映射${u\mapsto Au}$走。1 形式是反着走的，$\nu'$就是$\nu$沿反过来的映射${u'\mapsto A^{-1}u'}$的拉回。法向量的正经身份是 1 形式，画成箭头只是借用了内积（inner product）。
+
+      （3）任取一个向量$u$。混合积（scalar triple product）${(a\times b)\cdot u}$，是以这三个向量为各列的行列式。所以
+
+      $$
+      \begin{aligned}
+      \bigl((Aa)\times(Ab)\bigr)\cdot(Au)&=\det(Aa,Ab,Au)=\det A\cdot\det(a,b,u)\\
+      &=\det A\,(a\times b)\cdot u .
+      \end{aligned}
+      $$
+
+      另一方面，由（2）的算法，${\bigl((A^{-1})^{\mathsf T}(a\times b)\bigr)\cdot(Au)=(a\times b)\cdot u}$。所以要证的两边和$Au$的点积相同。$A$可逆，$Au$取遍所有向量，两边相等。
+
+      $a\times b$不单是一个垂直的方向。它的长度是平行四边形的面积，指哪一侧还记着两条边的先后。
+
+      取$n$为单位向量，看两个平行平面${n\cdot u=0}$和${n\cdot u=1}$。它们原来相距$1$。变形以后，$\nu'$在上面仍然依次报零和一，所以相距${(A^{-1})^{\mathsf T}n}$长度的倒数。这个倒数就是厚度的倍数。
+
+      体积的倍数是面积的倍数乘厚度的倍数。$\lvert\det A\rvert$是体积的倍数，乘上${(A^{-1})^{\mathsf T}n}$的长度，正好是三角形所在平面里面积的倍数。$\det A$为负时，还多翻一次面。
+
+      （4）${(A^{-1})^{\mathsf T}n=(-1,0,1)}$。因为${a\times b=(1,0,1)=n}$，第二种办法得到
+
+      $$
+      (Aa)\times(Ab)=(\det A)\,(-1,0,1)=(1,0,-1).
+      $$
+
+      两支相反。镜像把原来指向外面的箭变成$(-1,0,1)$，它还指向外面。第二种办法得到的朝里。
+
+      原因是照镜子改变了转向。变形前后都画在（1）的右手系里。从外面看，$a$、$b$原来是逆时针的次序，镜像以后变成顺时针。
+
+      不改程序，软件会把每个三角形的里外弄反，该亮的地方暗。许多软件不画背对镜头的面，那样看到的就是模型的内壁。补救的办法是，${\det A<0}$时把每个三角形两条边的次序对调。
+
+      最后一问。要对每个不为零的$n$，${(A^{-1})^{\mathsf T}n}$都是$An$的正数倍。两边左乘$A^{\mathsf T}$，就是$n$是$A^{\mathsf T}An$的正数倍。所以每个非零向量都是$A^{\mathsf T}A$的特征向量（eigenvector）。
+
+      这时各个特征值（eigenvalue）只能相同。要是$e_1$、$e_2$对应的特征值不同，$e_1+e_2$就不是特征向量。所以${A^{\mathsf T}A=cI}$，${c>0}$。反过来，这时${(A^{-1})^{\mathsf T}=\frac1cA}$，确实是正数倍。
+
+      这样的$A$是转动、照镜子，再加上各方向一样的放大缩小。只有压扁、拉长、斜推这类各方向不一样的变形，才会露出毛病。
+  reference: |
+    （1）$-\frac34$；正确方向$(2,0,1)$，错的$(\frac12,0,1)$偏竖直。
+
+    （2）$\nu'=\nu\circ A^{-1}$，列是$(A^{-1})^{\mathsf T}n$，是沿$A^{-1}$的拉回。
+
+    （3）用$\det(AB)=\det A\det B$。$(A^{-1})^{\mathsf T}$保证垂直，$\det A$带来面积和朝向。面积的倍数是$\lvert\det A\rvert\,\lvert(A^{-1})^{\mathsf T}\hat n\rvert$。
+
+    （4）$(-1,0,1)$朝外，$(1,0,-1)$朝里。实际的图形程序按顶点的绕向判正反面，缩放为负时要翻转绕向。直接乘$A$对，当且仅当$A^{\mathsf T}A=cI$。只乘正交矩阵的正数倍时可以偷懒，这也是错误常常藏得住的原因。

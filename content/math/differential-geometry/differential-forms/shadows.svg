@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" width="680" height="420" font-size="14" fill="currentColor">
+  <defs>
+    <marker id="df-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker>
+  </defs>
+  <!-- 左：正投影，视线方向 (2, 0.75, 1.5)，1 单位 = 33 像素（未缩短时）。v = (3,1,0)，w = (1,2,2)，角在 (2.2, 2.2, 2.4)。
+       右：三个影子按 1 单位 = 25 像素平放，面积 5、2、-6 -->
+  <g fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.35" stroke-width="0.8">
+    <path d="M118 208 L41.5 325.2 L220.7 363.8 L297.2 246.6 Z"/>
+    <path d="M118 208 L297.2 246.6 L297.2 114.3 L118 75.7 Z"/>
+    <path d="M118 208 L41.5 325.2 L41.5 192.9 L118 75.7 Z"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.2">
+    <path d="M118 208 L35.7 334.1" marker-end="url(#df-c)"/>
+    <path d="M118 208 L312.7 250" marker-end="url(#df-c)"/>
+    <path d="M118 208 L118 62.2" marker-end="url(#df-c)"/>
+  </g>
+  <text x="25" y="347">x</text>
+  <text x="318" y="256">y</text>
+  <text x="114" y="54">z</text>
+  <g stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 3" stroke-opacity="0.7">
+    <path d="M160.5 196.9 L186 157.8"/>
+    <path d="M160.5 196.9 L92.5 182.3"/>
+    <path d="M160.5 196.9 L160.5 261.7"/>
+  </g>
+  <path d="M186 157.8 L216.9 164.5 L278.7 123.8 L247.8 117.1 Z" fill="var(--accent, #2563eb)" fill-opacity="0.3" stroke="var(--accent, #2563eb)" stroke-width="1.2"/>
+  <path d="M160.5 261.7 L156.6 321.6 L206.8 352.7 L210.7 292.8 Z" fill="var(--accent, #2563eb)" fill-opacity="0.3" stroke="var(--accent, #2563eb)" stroke-width="1.2"/>
+  <path d="M92.5 182.3 L57.7 235.5 L46.2 199.3 L80.9 146 Z" fill="var(--good, #15803d)" fill-opacity="0.3" stroke="var(--good, #15803d)" stroke-width="1.2"/>
+  <path d="M160.5 196.9 L156.6 256.8 L206.8 233.9 L210.7 174 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1"/>
+  <g fill="none" stroke="currentColor" stroke-width="2.2">
+    <path d="M160.5 196.9 L156.6 256.8" marker-end="url(#df-c)"/>
+    <path d="M160.5 196.9 L210.7 174" marker-end="url(#df-c)"/>
+  </g>
+  <text x="140" y="238" font-style="italic">v</text>
+  <text x="217" y="184" font-style="italic">w</text>
+  <text x="177" y="312">5</text>
+  <text x="228" y="146">2</text>
+  <text x="60" y="195">−6</text>
+
+  <g fill="none" stroke="currentColor" stroke-width="1">
+    <path d="M420 112 L540 112" marker-end="url(#df-c)"/>
+    <path d="M420 112 L420 26" marker-end="url(#df-c)"/>
+    <path d="M420 226 L525 226" marker-end="url(#df-c)"/>
+    <path d="M420 226 L420 160" marker-end="url(#df-c)"/>
+    <path d="M420 384 L500 384" marker-end="url(#df-c)"/>
+    <path d="M420 384 L420 274" marker-end="url(#df-c)"/>
+  </g>
+  <path d="M420 112 L495 87 L520 37 L445 62 Z" fill="var(--accent, #2563eb)" fill-opacity="0.3" stroke="var(--accent, #2563eb)" stroke-width="1.2"/>
+  <path d="M420 226 L445 226 L495 176 L470 176 Z" fill="var(--accent, #2563eb)" fill-opacity="0.3" stroke="var(--accent, #2563eb)" stroke-width="1.2"/>
+  <path d="M420 384 L420 309 L470 284 L470 359 Z" fill="var(--good, #15803d)" fill-opacity="0.3" stroke="var(--good, #15803d)" stroke-width="1.2"/>
+  <g fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M420 112 L495 87" marker-end="url(#df-c)"/>
+    <path d="M420 112 L445 62" marker-end="url(#df-c)"/>
+    <path d="M420 226 L445 226" marker-end="url(#df-c)"/>
+    <path d="M420 226 L470 176" marker-end="url(#df-c)"/>
+    <path d="M420 384 L420 309" marker-end="url(#df-c)"/>
+    <path d="M420 384 L470 359" marker-end="url(#df-c)"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.1">
+    <path d="M446.6 103.1 A28 28 0 0 0 432.5 87" marker-end="url(#df-c)"/>
+    <path d="M450 226 A30 30 0 0 0 441.2 204.8" marker-end="url(#df-c)"/>
+    <path d="M420 356 A28 28 0 0 1 445 371.5" marker-end="url(#df-c)"/>
+  </g>
+  <g font-style="italic">
+    <text x="484" y="107">v</text>
+    <text x="428" y="58">w</text>
+    <text x="436" y="243">v</text>
+    <text x="444" y="180">w</text>
+    <text x="405" y="322">v</text>
+    <text x="466" y="377">w</text>
+  </g>
+  <text x="546" y="117">x</text>
+  <text x="416" y="18">y</text>
+  <text x="531" y="231">y</text>
+  <text x="416" y="152">z</text>
+  <text x="506" y="389">z</text>
+  <text x="416" y="266">x</text>
+  <text x="562" y="66">dx∧dy 报 5</text>
+  <text x="562" y="200">dy∧dz 报 2</text>
+  <text x="562" y="330">dz∧dx 报 −6</text>
+</svg>

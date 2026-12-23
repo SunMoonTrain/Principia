@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 304" width="680" height="304" font-size="14" fill="currentColor">
+  <!-- 1 千米 = 36 像素，水边在 y = 268，原点在 x = 346。左边的圆：中心离水边 h，半径 h/4。右边的刻度：高度逐个减半 -->
+  <line x1="36.4" y1="268" x2="655.6" y2="268" stroke="currentColor" stroke-width="2.6" />
+  <text x="346" y="291" text-anchor="middle">水边（x 轴）</text>
+  <g stroke="currentColor" stroke-width="1" stroke-opacity="0.7">
+    <path d="M36.4 268 V74" />
+    <path d="M31.4 232 H36.4" />
+    <path d="M31.4 196 H36.4" />
+    <path d="M31.4 160 H36.4" />
+    <path d="M31.4 124 H36.4" />
+    <path d="M31.4 88 H36.4" />
+  </g>
+  <g font-size="12" text-anchor="end">
+    <text x="27" y="236">1</text>
+    <text x="27" y="200">2</text>
+    <text x="27" y="164">3</text>
+    <text x="27" y="128">4</text>
+    <text x="27" y="92">5</text>
+  </g>
+  <text x="36.4" y="64" font-size="12" text-anchor="middle">千米</text>
+  <text x="115.6" y="36" text-anchor="middle">一样大的圆</text>
+  <g fill="var(--accent, #2563eb)" fill-opacity="0.15" stroke="currentColor" stroke-width="1.6">
+    <circle cx="115.6" cy="95.2" r="43.2" />
+    <circle cx="115.6" cy="181.6" r="21.6" />
+    <circle cx="115.6" cy="224.8" r="10.8" />
+    <circle cx="115.6" cy="246.4" r="5.4" />
+    <circle cx="115.6" cy="257.2" r="2.7" />
+  </g>
+  <g>
+    <circle cx="115.6" cy="95.2" r="1.8" />
+    <circle cx="115.6" cy="181.6" r="1.8" />
+    <circle cx="115.6" cy="224.8" r="1.5" />
+  </g>
+  <path d="M202 160 H490" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="7 5" />
+  <path d="M202 160 A180 180 0 0 1 490 160" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.6" />
+  <circle cx="202" cy="160" r="4.5" />
+  <circle cx="490" cy="160" r="4.5" />
+  <text x="188" y="165" text-anchor="end">A</text>
+  <text x="504" y="165">B</text>
+  <text x="346" y="182" text-anchor="middle">直走</text>
+  <text x="346" y="76" text-anchor="middle">绕上去</text>
+  <text x="590.8" y="70" text-anchor="middle">每格一样长</text>
+  <g stroke="currentColor" stroke-width="1.6">
+    <path d="M590.8 88 V265" />
+    <path d="M582.8 88 H598.8" />
+    <path d="M582.8 178 H598.8" />
+    <path d="M582.8 223 H598.8" />
+    <path d="M582.8 245.5 H598.8" />
+    <path d="M582.8 256.75 H598.8" />
+  </g>
+</svg>

@@ -554,3 +554,111 @@ glossary:
       光滑流形一点处的多重线性函数：吃进$r$个余切向量、$s$个切向量，报出一个数。每点配一个、分量都光滑，就是张量场，也简称张量。
     definedIn: math.differential-geometry.tensor-fields
     anchor: def-tensor
+  - id: math.differential-geometry.differential-form
+    zh: |
+      微分形式
+    en: |
+      differential form
+    brief: |
+      $k$形式是光滑流形上的$(0,k)$型张量场：每点吃$k$个切向量，${k\ge2}$时对调任意两个就变号。0 形式是光滑函数。
+    definedIn: math.differential-geometry.differential-forms
+    anchor: def-k-form
+  - id: math.differential-geometry.wedge-product
+    zh: |
+      外积
+    en: |
+      wedge product
+    brief: |
+      把$k$形式$\alpha$、$l$形式$\beta$乘成$k+l$形式$\alpha\wedge\beta$；对 1 形式是$\alpha(v)\beta(w)-\alpha(w)\beta(v)$。可结合，换次序要乘$(-1)^{kl}$。
+    definedIn: math.differential-geometry.differential-forms
+    anchor: def-wedge
+  - id: math.differential-geometry.interior-product
+    zh: |
+      内乘
+    en: |
+      interior product
+    brief: |
+      把向量场$X$喂进$k$形式$\omega$的第一个入口（$k\ge1$），得到$k-1$形式$\iota_X\omega$；光滑函数的内乘规定为零。
+    definedIn: math.differential-geometry.differential-forms
+    anchor: def-interior-product
+  - id: math.differential-geometry.riemannian-metric
+    zh: |
+      黎曼度量
+    en: |
+      Riemannian metric
+    brief: |
+      给光滑流形每一点的切空间配一个内积，在每张坐标卡里分量$g_{ij}$都是光滑函数；由它算切向量的长度和夹角。也叫度规张量、度规。
+    definedIn: math.differential-geometry.riemannian-metrics
+    anchor: def-riemannian-metric
+  - id: math.differential-geometry.hyperbolic-half-plane
+    zh: |
+      双曲半平面
+    en: |
+      hyperbolic half-plane
+    brief: |
+      平面上${y>0}$的点组成的流形，配上黎曼度量${\dd s^2=\frac{\dd x^2+\dd y^2}{y^2}}$；同样一支箭，画得离$x$轴越近，算得越长。
+    definedIn: math.differential-geometry.riemannian-metrics
+    anchor: def-hyperbolic-half-plane
+  - id: math.differential-geometry.pseudo-riemannian-metric
+    zh: |
+      伪黎曼度量
+    en: |
+      pseudo-Riemannian metric
+    brief: |
+      光滑流形上对称的$(0,2)$型张量场，每一点都有${\det(g_{ij})\ne0}$，不要求正定；黎曼度量是正定的一种。也简称度规。
+    definedIn: math.differential-geometry.riemannian-metrics
+    anchor: def-pseudo-metric
+  - id: math.differential-geometry.metric-signature
+    zh: |
+      号差
+    en: |
+      signature
+    brief: |
+      度规在一点处化成平方和以后，正项、负项的个数$(n_+,n_-)$，和基的取法无关；也写成一排正负号，如$(+,-,-,-)$。
+    definedIn: math.differential-geometry.riemannian-metrics
+    anchor: def-signature
+  - id: math.differential-geometry.lorentzian-metric
+    zh: |
+      洛伦兹度规
+    en: |
+      Lorentzian metric
+    brief: |
+      ${n\ge2}$维光滑流形上，号差处处是$(1,n-1)$或处处是$(n-1,1)$的度规：化成平方和，有一项和其余各项正负相反。
+    definedIn: math.differential-geometry.riemannian-metrics
+    anchor: def-lorentzian-metric
+  - id: math.differential-geometry.raising-lowering
+    zh: |
+      升降指标
+    en: |
+      raising and lowering indices
+    brief: |
+      取定度规$g$，用${v_i=g_{ij}v^j}$把上标降下来，用${\omega^i=g^{ij}\omega_j}$把下标升上去，$g^{ij}$是逆矩阵的元素；换度规，结果一般也变。
+    definedIn: math.differential-geometry.riemannian-metrics
+    anchor: def-raise-lower
+  - id: math.differential-geometry.isometry
+    zh: |
+      等距
+    en: |
+      isometry
+    brief: |
+      配了度规的光滑流形之间的微分同胚，切映射把切向量送过去，两两的内积都不变，即${F^*h=g}$；如平面的平移、转动。
+    definedIn: math.differential-geometry.riemannian-metrics
+    anchor: def-isometry
+  - id: math.differential-geometry.volume-element
+    zh: |
+      体积元
+    en: |
+      volume element
+    brief: |
+      坐标卡里的$\sqrt{\lvert g\rvert}\,\dd x^1\cdots\dd x^n$，$\lvert g\rvert$是$\det(g_{ij})$的绝对值；对它积分，结果和选哪张卡无关。二维时就是面积元。
+    definedIn: math.differential-geometry.riemannian-metrics
+    anchor: thm-volume-element
+  - id: math.differential-geometry.indefinite-metric
+    zh: |
+      不定度规
+    en: |
+      indefinite metric
+    brief: |
+      度规$g$（对称、非退化），在每一点都既有使${g(v,v)>0}$的切向量$v$，又有使${g(v,v)<0}$的；如$\R^2$上的${\dd t^2-\dd x^2}$。也叫不定度量。
+    definedIn: math.differential-geometry.riemannian-metrics
+    anchor: def-pseudo-metric
