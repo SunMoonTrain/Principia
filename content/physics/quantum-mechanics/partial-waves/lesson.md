@@ -228,7 +228,7 @@ $f(0)$有限，要${q>3}$，这一条照用[那一节](lesson:physics.quantum-me
 [散射截面](lesson:physics.quantum-mechanics.cross-sections)那一节问过，截面最大能到多少。看一份就够了。
 
 ::anchor{id="thm-unitarity-limit"}
-定理（幺正极限，unitarity limit）：设靶是球对称的，它的作用在远处比$\frac1{r^2}$降得快，能量${E>0}$，自旋（spin）不计。（1）势能合乎[分波式](lesson:physics.quantum-mechanics.partial-waves#thm-partial-wave-amplitude)的条件、粒子不会被吸收时，第$l$个:term[分波]{id="physics.quantum-mechanics.partial-wave"}给出的弹性截面${\sigma_l=\frac{4\pi(2l+1)}{k^2}\sin^2\delta_l}$，至多是$\frac{4\pi(2l+1)}{k^2}$。（2）粒子还能被靶吸收时，往外走的一列乘上的不再是$e^{2i\delta_l}$，而是一个复数$S_l$，${|S_l|\le1}$，这一份的吸收截面是${\frac{\pi(2l+1)}{k^2}\bigl(1-|S_l|^2\bigr)}$，至多是$\frac{\pi(2l+1)}{k^2}$，弹性截面是${\frac{\pi(2l+1)}{k^2}|S_l-1|^2}$，仍旧至多是$\frac{4\pi(2l+1)}{k^2}$。
+定理（幺正极限，unitarity limit）：设靶是球对称的，它的作用在远处比$\frac1{r^2}$降得快，能量${E>0}$，:term[自旋]{id="physics.quantum-mechanics.spin"}（spin）不计。（1）势能合乎[分波式](lesson:physics.quantum-mechanics.partial-waves#thm-partial-wave-amplitude)的条件、粒子不会被吸收时，第$l$个:term[分波]{id="physics.quantum-mechanics.partial-wave"}给出的弹性截面${\sigma_l=\frac{4\pi(2l+1)}{k^2}\sin^2\delta_l}$，至多是$\frac{4\pi(2l+1)}{k^2}$。（2）粒子还能被靶吸收时，往外走的一列乘上的不再是$e^{2i\delta_l}$，而是一个复数$S_l$，${|S_l|\le1}$，这一份的吸收截面是${\frac{\pi(2l+1)}{k^2}\bigl(1-|S_l|^2\bigr)}$，至多是$\frac{\pi(2l+1)}{k^2}$，弹性截面是${\frac{\pi(2l+1)}{k^2}|S_l-1|^2}$，仍旧至多是$\frac{4\pi(2l+1)}{k^2}$。
 
 :::proof
 **证明**：（1）就是${\sin^2\delta_l\le1}$。

@@ -154,7 +154,7 @@ $$
 
 读法：角动量的三个分量不能换次序，因为空间里的转动不能换次序。
 
-这里没有用到${\comm{\hat x}{\hat p}=i\hbar}$，也没有问$\hat{\vb L}$长什么样，只用了「它们生成转动」。自旋（spin）写不成$\hat{\vb r}\times\hat{\vb p}$，却守同样的规矩，道理就在这里，见[自旋与泡利矩阵](lesson:physics.quantum-mechanics.spin)。
+这里没有用到${\comm{\hat x}{\hat p}=i\hbar}$，也没有问$\hat{\vb L}$长什么样，只用了「它们生成转动」。:term[自旋]{id="physics.quantum-mechanics.spin"}（spin）写不成$\hat{\vb r}\times\hat{\vb p}$，却守同样的规矩，道理就在这里，见[自旋与泡利矩阵](lesson:physics.quantum-mechanics.spin)。
 
 ### 对着原点翻转
 
@@ -323,7 +323,7 @@ $L^2$也不守恒，[角动量算符](lesson:physics.quantum-mechanics.angular-m
 ### 翻转变号的量
 
 ::anchor{id="thm-parity-selection"}
-**定理（:term[宇称]{id="physics.quantum-mechanics.parity"}的选择定则）**　设:term[算符]{id="physics.quantum-mechanics.operator"}$\hat Q$满足${\hat\Pi\hat Q\hat\Pi=-\hat Q}$，$\ket m$、$\ket n$是两个状态，$\hat Q$能作用在$\ket n$上。如果两者都有确定的宇称，而且相同，那么${\mel m{\hat Q}n=0}$。
+**定理（:term[宇称]{id="physics.quantum-mechanics.parity"}的:term[选择定则]{id="physics.quantum-mechanics.selection-rule"}，selection rule）**　设:term[算符]{id="physics.quantum-mechanics.operator"}$\hat Q$满足${\hat\Pi\hat Q\hat\Pi=-\hat Q}$，$\ket m$、$\ket n$是两个状态，$\hat Q$能作用在$\ket n$上。如果两者都有确定的宇称，而且相同，那么${\mel m{\hat Q}n=0}$。
 
 :::proof
 **证明**：两者翻转以后多出同一个因子$\eta$，${\eta=\pm1}$，${\eta^2=1}$。所以
@@ -389,7 +389,7 @@ $$
 
 ### 例 2　氢分子离子的四种标记
 
-两个质子共用一个电子，叫作氢分子离子（hydrogen molecular ion）。把两个质子当作不动，放在$z$轴上，正中间是原点。不计自旋。光谱学家给电子的状态起名，例如$1\sigma_{\mathrm g}$、$1\pi_{\mathrm u}$。
+两个质子共用一个电子，叫作氢分子离子（hydrogen molecular ion）。把两个质子当作不动，放在$z$轴上，正中间是原点。不计:term[自旋]{id="physics.quantum-mechanics.spin"}。光谱学家给电子的状态起名，例如$1\sigma_{\mathrm g}$、$1\pi_{\mathrm u}$。
 
 希腊字母说的是$L_z$的读数$m\hbar$。σ 是${m=0}$，π 是${|m|=1}$。下标说的是:term[宇称]{id="physics.quantum-mechanics.parity"}，g 是偶（德文 gerade），u 是奇（ungerade）。前面的数，是同一种标记里按能量从低到高的编号。
 

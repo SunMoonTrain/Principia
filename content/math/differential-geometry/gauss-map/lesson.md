@@ -55,7 +55,7 @@ $$
 
 曲面上过$p$的可导曲线都能这样写（[正则曲面与切平面](lesson:math.differential-geometry.regular-surfaces)第 6 题）。所以换一个自带同一个$\vb n$的局部参数化，$W_p$不变。
 
-为什么取负号：和:term[第二基本形式]{id="math.differential-geometry.second-fundamental-form"}（second fundamental form）的符号对上，见下面的定理。球面取朝里的$\vb n$，$W_p$把每个切向量乘以$\frac1a$，球越小，数越大。取朝外的，就是乘以$-\frac1a$。
+为什么取负号：和:term[第二基本形式]{id="math.differential-geometry.second-fundamental-form"}（second fundamental form）的符号对上，见下面的定理。球面取朝里的$\vb n$，$W_p$把每个:term[切向量]{id="math.differential-geometry.tangent-vector"}（tangent vector）乘以$\frac1a$，球越小，数越大。取朝外的，就是乘以$-\frac1a$。
 
 边界情况：平面上${W_p=0}$。$\vb n$换成反方向，$W_p$整个变号。
 
@@ -103,7 +103,7 @@ $\mathrm I^{-1}\mathrm{II}$一般不对称。$\vb r_u$、$\vb r_v$正交规范�
 
 左图是椭球面过地轴的截面，扁的程度夸张了很多倍。五个箭头是:term[高斯映射]{id="math.differential-geometry.gauss-map"}在这条经线上取的值。只有赤道和北极的两个箭头沿着连地心的方向，$45^\circ$那一点的箭头和虚线明显不同。
 
-右图把它们平移到单位圆上，终点等距。加粗的两段弧上，法向量都转过$22.5^\circ$。在左图里，赤道附近那一段很短，北极附近那一段长得多。
+右图把它们平移到单位圆上，相邻终点的间隔都相同。加粗的两段弧上，法向量都转过$22.5^\circ$。在左图里，赤道附近那一段很短，北极附近那一段长得多。
 
 ## 例题
 

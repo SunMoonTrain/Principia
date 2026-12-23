@@ -27,7 +27,7 @@
     - |
       选项 B 是正则曲面：$xy$各阶偏导数连续，用判别法 (1)。选项 C 是正则曲面：$\nabla f=(2x,2y,0)$，在${x^2+y^2=1}$上不为零。选项 E 是正则曲面：${\nabla f=(2x,2y,4z^3)}$只在原点为零，原点不在曲面上。
 
-      选项 A 不是。三条坐标轴都在${xyz=0}$上，它们在原点的速度是$(1,0,0)$、$(0,1,0)$、$(0,0,1)$，不在一个平面里。这和例 2 (3) 是同一个办法。
+      选项 A 不是。三条坐标轴都在${xyz=0}$上。它们在原点的速度是$(1,0,0)$、$(0,1,0)$、$(0,0,1)$，不在一个平面里。这和例 2 (3) 是同一个办法。
 
       选项 D 不是。设$\bigl(x(t),y(t),z(t)\bigr)$是曲面上过原点的可导曲线，$t=0$时在原点。${z=\lvert x\rvert\ge0}$在$t=0$取最小值，所以$z'(0)=0$。又$\Bigl\lvert\frac{x(t)}t\Bigr\rvert=\frac{z(t)}{\lvert t\rvert}\to0$，所以$x'(0)=0$。
 
@@ -92,7 +92,13 @@
 - id: p4
   tier: medium
   statement: |
-    很多发电厂的冷却塔，塔壁是单叶双曲面（hyperboloid of one sheet）。设一座塔的塔壁是$x^2+y^2-\frac{z^2}4=25$，单位是$10\,\mathrm m$，$z$轴竖直向上，$z=0$是塔最细的一圈。
+    很多发电厂的冷却塔，塔壁是单叶双曲面（hyperboloid of one sheet）。设一座塔的塔壁是
+
+    $$
+    x^2+y^2-\frac{z^2}4=25,
+    $$
+
+    单位是$10\,\mathrm m$。$z$轴竖直向上，$z=0$是塔最细的一圈。
 
     在这一圈往上$100\,\mathrm m$处，塔壁的切平面和竖直的$z$轴成多少度？这里说的是直线和平面所成的角。保留两位小数。
   answer:
@@ -122,9 +128,15 @@
   statement: |
     把讲解里两条判别法的证明补完整。
 
-    （1）设$U\subseteq\R^2$的每一点周围都有小圆盘整个落在$U$里，$h$在$U$上各阶偏导数连续。证明图像$S$：$z=h(x,y)$是:term[正则曲面]{id="math.differential-geometry.regular-surface"}。
+    （1）设$U\subseteq\R^2$的每一点周围都有小圆盘整个落在$U$里。又设$h$在$U$上各阶偏导数连续。证明图像$S$：$z=h(x,y)$是:term[正则曲面]{id="math.differential-geometry.regular-surface"}。
 
-    （2）设$f$、$V$、$S$同判别法 (2)，$p=(x_0,y_0,z_0)\in S$，$f_z(p)\ne0$。令$G(x,y,z)=\bigl(x,y,f(x,y,z)\bigr)$。用反函数定理（inverse function theorem）证明：$p$附近的$S$恰好是某个$z=\varphi(x,y)$的图像，$\varphi$有连续的偏导数。
+    （2）设$f$、$V$、$S$同判别法 (2)。再设${p=(x_0,y_0,z_0)\in S}$，${f_z(p)\ne0}$。令
+
+    $$
+    G(x,y,z)=\bigl(x,y,f(x,y,z)\bigr).
+    $$
+
+    用反函数定理（inverse function theorem）证明：$p$附近的$S$恰好是某个${z=\varphi(x,y)}$的图像。还要证明$\varphi$有连续的偏导数。
 
     （3）证明$\varphi$的各阶偏导数都连续。再由第（1）问，完成判别法 (2) 的证明。
   hints:
@@ -133,19 +145,27 @@
 
       （2）$G$的雅可比矩阵（Jacobian matrix）的行列式是多少？$S$上的点被$G$送到哪里？（3）先求$\varphi_x$、$\varphi_y$，再看等式右边有几阶连续的偏导数。
     - |
-      （1）$S$落在$B$里的部分，是$\vb r$在$U'=\bigl\{(x,y)\in U:\vb r(x,y)\in B\bigr\}$上的像。$\vb r$连续，所以$U'$的每一点周围也有小圆盘在$U'$里。
+      （1）记
+
+      $$
+      U'=\bigl\{(x,y)\in U:\vb r(x,y)\in B\bigr\}.
+      $$
+
+      $S$落在$B$里的部分，就是$\vb r(U')$。$\vb r$连续，所以$U'$的每一点周围也有小圆盘在$U'$里。
 
       （2）$\det J_G=f_z(p)\ne0$。由反函数定理，$G$把$p$附近的一小块一一对应到$(x_0,y_0,c)$附近的一小块。$S$上的点被送到平面$\{(x,y,c)\}$上。
 
       （3）对$f\bigl(x,y,\varphi(x,y)\bigr)=c$求偏导数，得$\varphi_x=-\frac{f_x}{f_z}$、$\varphi_y=-\frac{f_y}{f_z}$。
     - |
-      （1）$\vb r$的分量是$x$、$y$、$h$，各阶偏导数都连续。$\vb r_x=(1,0,h_x)$，$\vb r_y=(0,1,h_y)$，叉积$(-h_x,-h_y,1)$不为零。$\vb r$是一一对应，$\vb r^{-1}(x,y,z)=(x,y)$连续。
+      （1）${\vb r=(x,y,h)}$的三个分量，各阶偏导数都连续。$\vb r_x=(1,0,h_x)$，$\vb r_y=(0,1,h_y)$，叉积$(-h_x,-h_y,1)$不为零。$\vb r$是一一对应，$\vb r^{-1}(x,y,z)=(x,y)$连续。
 
-      对$S$上任一点$p$，取以$p$为球心的小球$B$。$S$落在$B$里的部分是$\vb r(U')$，$U'$如第 2 级提示。
+      在$S$上任取一点$p$，再取以它为球心的小球$B$。照第 2 级提示定出$U'$。$S$落在$B$里的部分就是$\vb r(U')$。
 
       设$(x,y)\in U'$。$U$里有它周围的小圆盘，$\vb r$又连续。把圆盘取小，$\vb r$在上面的值都在$B$里，这个圆盘就在$U'$里。四条都满足，$S$是正则曲面。
 
-      （2）$G$的雅可比矩阵的行列式是$f_z(p)\ne0$。由反函数定理，$G$把$p$附近的一小块$W$一一对应到另一小块$W'$。$W'$在$(x_0,y_0,c)$附近，$G^{-1}$有连续的偏导数。缩小$W$，可以让$W$里处处$f_z\ne0$。
+      （2）$G$的雅可比矩阵的行列式在$p$处是${f_z(p)\ne0}$，可以用反函数定理。它给出两小块$W$和$W'$，$G$把前一块一一对应到后一块。前一块在$p$附近，后一块在$(x_0,y_0,c)$附近。
+
+      反函数定理还说，$G^{-1}$有连续的偏导数。缩小$W$，可以让$W$里处处$f_z\ne0$。
 
       $G$不改前两个坐标。所以$W$里的点在$S$上，当且仅当它被送到$(x,y,c)$。这样，$S$在$W$里的部分就是这些$G^{-1}(x,y,c)$的全体。这里$(x,y,c)$取遍$W'$里第三个坐标为$c$的点。
 
@@ -153,7 +173,7 @@
 
       （3）对$\varphi_x=-\frac{f_x}{f_z}$、$\varphi_y=-\frac{f_y}{f_z}$归纳，右边在$\bigl(x,y,\varphi(x,y)\bigr)$取值。设$\varphi$直到$k$阶的偏导数连续。右边就直到$k$阶连续，于是$\varphi$直到$k+1$阶连续。所以各阶都连续。
 
-      取以$p$为球心、落在$W$里的小球$B$。$S$落在$B$里的部分，是$\varphi$的图像在一块$U'$上的那部分。照第（1）问，就有局部参数化。$p$是$S$的任一点，判别法 (2) 得证。
+      取以$p$为球心、落在$W$里的小球$B$。小球里的$S$，是$\varphi$的图像在一块$U'$上的那部分。照第（1）问，就有局部参数化。$p$是$S$的任一点，判别法 (2) 得证。
   reference: |
     （1）$\vb r(x,y)=(x,y,h(x,y))$：各阶偏导数连续，$\vb r_x\times\vb r_y=(-h_x,-h_y,1)\ne\vb 0$，单射，$\vb r^{-1}=$投影连续。对任一球$B$，$S\cap B=\vb r(U')$，$U'=U\cap\vb r^{-1}(B)$由连续性满足「每点周围有小圆盘」。
 
@@ -164,9 +184,9 @@
 - id: p6
   tier: hard
   statement: |
-    把切平面定理的证明补完整。设$S$是:term[正则曲面]{id="math.differential-geometry.regular-surface"}，$\vb r$是$p$附近的:term[局部参数化]{id="math.differential-geometry.local-parametrization"}，$\vb r(u_0,v_0)=p$。下面的$\vb r_u$、$\vb r_v$都在$(u_0,v_0)$处取值。
+    把切平面定理的证明补完整。设$S$是:term[正则曲面]{id="math.differential-geometry.regular-surface"}，$p$是$S$上一点。$\vb r$是$p$附近的:term[局部参数化]{id="math.differential-geometry.local-parametrization"}，$\vb r(u_0,v_0)=p$。下面的$\vb r_u$、$\vb r_v$都在$(u_0,v_0)$处取值。
 
-    （1）证明：$\vb r_u$、$\vb r_v$张成的平面里，每个向量都是$S$上某条过$p$的曲线在$p$处的速度。
+    （1）$\vb r_u$、$\vb r_v$张成一个平面。证明：这个平面里的每个向量，都是$S$上某条过$p$的曲线在$p$处的速度。
 
     （2）设$\boldsymbol\gamma(t)$是$S$上的可导曲线，$\boldsymbol\gamma(0)=p$。再设$\vb r_u\times\vb r_v$的第三个分量不为零，别的情形同理。证明$\boldsymbol\gamma'(0)$落在这个平面里。
 
@@ -181,15 +201,17 @@
 
       $t$很小时，$\vb r^{-1}\bigl(\boldsymbol\gamma(t)\bigr)$落在$U_0$里吗？这里要用定义里的哪一条？
     - |
-      （1）$U$里有$(u_0,v_0)$周围的小圆盘，$t$很小时$(u_0+at,v_0+bt)$在$U$里。曲线$\vb r(u_0+at,\ v_0+bt)$在$S$上，过$p$。由链式法则，它在$t=0$的速度是$a\vb r_u+b\vb r_v$。
+      （1）$U$里有$(u_0,v_0)$周围的小圆盘。所以$t$很小时，$(u_0+at,v_0+bt)$在$U$里。曲线$\vb r(u_0+at,\ v_0+bt)$在$S$上，过$p$。由链式法则，它在$t=0$的速度是$a\vb r_u+b\vb r_v$。
 
       （2）记$\boldsymbol\gamma=(\gamma_1,\gamma_2,\gamma_3)$。由第 2 级提示，有$U_0\subseteq U$和反过来的对应$g$。
 
-      $\boldsymbol\gamma$连续，$t$很小时$\boldsymbol\gamma(t)$落在定义里的小球$B$里，于是是$\vb r$的像。记它的参数为$\bigl(u(t),v(t)\bigr)=\vb r^{-1}\bigl(\boldsymbol\gamma(t)\bigr)$。$\vb r^{-1}$连续，所以$t\to0$时参数趋于$(u_0,v_0)$。于是$t$很小时，参数落在$U_0$里。
+      $\boldsymbol\gamma$连续，所以$t$很小时，曲线上的点落在定义里的小球$B$里。这样，$\boldsymbol\gamma(t)$在$\vb r$的像里。记它的参数为$\bigl(u(t),v(t)\bigr)=\vb r^{-1}\bigl(\boldsymbol\gamma(t)\bigr)$。
+
+      $\vb r^{-1}$连续，所以$t\to0$时参数趋于$(u_0,v_0)$。于是$t$很小时，参数落在$U_0$里。
 
       比较前两个分量，$\bigl(x(u(t),v(t)),\ y(u(t),v(t))\bigr)=\bigl(\gamma_1(t),\gamma_2(t)\bigr)$。$g$在$U_0$上把它倒回去，所以$\bigl(u(t),v(t)\bigr)=g\bigl(\gamma_1(t),\gamma_2(t)\bigr)$。
 
-      $g$的偏导数连续，$\gamma_1$、$\gamma_2$可导，由链式法则$u(t)$、$v(t)$可导。对$\boldsymbol\gamma(t)=\vb r\bigl(u(t),v(t)\bigr)$求导，$\boldsymbol\gamma'(0)=u'(0)\vb r_u+v'(0)\vb r_v$，在平面里。
+      $g$的偏导数连续，$\gamma_1$、$\gamma_2$可导。由链式法则，$u(t)$、$v(t)$可导。对$\boldsymbol\gamma(t)=\vb r\bigl(u(t),v(t)\bigr)$求导，$\boldsymbol\gamma'(0)=u'(0)\vb r_u+v'(0)\vb r_v$，在平面里。
 
       （3）由（1）（2），这个平面就是$S$上过$p$的曲线的速度全体。这个说法里没有参数化，所以两个局部参数化张成的是同一个平面。
   reference: |
@@ -215,17 +237,31 @@
 
       （3）三维空间里两片曲面相交于一条线。多一个坐标，能不能让它们在那条线上的值不同？
     - |
-      （1）$\sin u'=\sin u$推出$u'=u$，或$u'=\pi-u$，或$u'=-\pi-u$。后两种都有$\cos u'=-\cos u$，代进第二个分量，要$\sin u\cos u=0$。
+      （1）由$\sin u'=\sin u$，$u'$只能是下面三个数之一：
 
-      （2）$x$轴上的点$(v_0,0,0)$只来自$u=0$。$u$从下面趋于$\pi$时，$\vb r(u,v_0)$也趋于$(v_0,0,0)$。
+      $$
+      u,\qquad \pi-u,\qquad -\pi-u.
+      $$
+
+      后两种都有$\cos u'=-\cos u$，代进第二个分量，要$\sin u\cos u=0$。
+
+      （2）$x$轴上的点$(v_0,0,0)$只来自$u=0$。让$u$从下面趋于$\pi$。这时$\vb r(u,v_0)$也趋于$(v_0,0,0)$。
 
       （3）把第四个坐标想成颜色。瓶颈穿过瓶壁的地方，两片涂上不同的颜色，算不算碰上？
     - |
-      （1）$\sin u'=\sin u$时，$u'=u$，或$u'=\pi-u$，或$u'=-\pi-u$。后两种都有$\cos u'=-\cos u$，第二个分量变成$-\sin u\cos u$。要和$\sin u\cos u$相等，只能$\sin u\cos u=0$，在$-\pi<u<\pi$里就是$u\in\bigl\{0,\pm\frac\pi2\bigr\}$。
+      （1）由$\sin u'=\sin u$，$u'$只能是下面三个数之一：
+
+      $$
+      u,\qquad \pi-u,\qquad -\pi-u.
+      $$
+
+      后两种都有$\cos u'=-\cos u$，第二个分量变成$-\sin u\cos u$。要和$\sin u\cos u$相等，只能$\sin u\cos u=0$。在${-\pi<u<\pi}$里，就是$u\in\bigl\{0,\pm\frac\pi2\bigr\}$。
 
       $u=\pm\frac\pi2$时，另一个解就是自己。$u=0$时另一个解是$\pm\pi$，已被去掉。所以$\vb r$是一一对应。$(-\pi,\pi)\times\R$里每点周围都有小圆盘，各阶偏导数连续，${\vb r_u\times\vb r_v=(0,\cos u,-\cos2u)}$处处不为零。
 
-      （2）坏在$\vb r^{-1}$不连续，坏在$x$轴上的每一点$(v_0,0,0)$。它的参数是$(0,v_0)$。可$u$从下面趋于$\pi$、或从上面趋于$-\pi$时，$\vb r(u,v_0)$也趋于这一点。这些点的参数却趋于$(\pm\pi,v_0)$，离$(0,v_0)$很远。
+      （2）坏在$\vb r^{-1}$不连续，坏在$x$轴上的每一点$(v_0,0,0)$。它的参数是$(0,v_0)$。
+
+      再让$u$从下面趋于$\pi$，或从上面趋于$-\pi$。这时$\vb r(u,v_0)$也趋于这一点。这些点的参数却趋于$(\pm\pi,v_0)$，离$(0,v_0)$很远。
 
       在这一点附近，$u$接近$0$的参数只铺满一片。另一片来自$u$接近$\pi$和接近$-\pi$的两小条，它们在参数平面上远远分开。一一对应躲开了自交，却把曲面上挨着的点，送到了参数平面上相距很远的地方。
 
@@ -269,7 +305,7 @@
 
       （2）$L_1$处两颗星的引力和离心力正好平衡，$-\nabla\Phi=\vb 0$，所以这个等值面的值不是正则值。沿连线往哪颗星走，势都越来越低。离开连线往旁边走，两颗星的引力都把它拉回来，势升高。
 
-      设连线是$X$方向，垂直的两个方向是$Y$、$Z$，坐标原点放在$L_1$。于是$L_1$附近
+      把坐标原点放在$L_1$。设连线是$X$方向，垂直的两个方向是$Y$、$Z$。于是$L_1$附近
 
       $$
       \Phi-\Phi(L_1)\approx-AX^2+BY^2+CZ^2,

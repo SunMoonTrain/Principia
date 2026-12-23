@@ -294,7 +294,7 @@ $$
 
 正前方不同。那里两份波一直叠在一起，$kr(1-\cos\theta)$是 0，相位差不随$r$变，平均也消不掉。
 
-这一处的干涉不能丢。偏开的粒子是从束里出来的，束往前走的部分就得少掉同样多。少掉的这份，正是靶投在前方的影子，靠的就是这个交叉项。账怎样算平，见[分波法](lesson:physics.quantum-mechanics.partial-waves)里的光学定理（optical theorem）。
+这一处的干涉不能丢。偏开的粒子是从束里出来的，束往前走的部分就得少掉同样多。少掉的这份，正是靶投在前方的影子，靠的就是这个交叉项。账怎样算平，见[分波法](lesson:physics.quantum-mechanics.partial-waves)里的:term[光学定理]{id="physics.quantum-mechanics.optical-theorem"}（optical theorem）。
 
 ### 从一维和一个靶搬过来时
 
@@ -378,7 +378,7 @@ $n\sigma x$远小于 1，薄靶的式子用得上。
 
 **推导**：$5.0\,\mathrm{eV}$的中子，波长约$1.28\times10^4\,\mathrm{fm}$，是碳核半径的四千多倍。
 
-核的各处散射出去的波，路程最多差几飞米，不到波长的千分之一，相位几乎一样。所以合起来的波，各个方向一样强，$f$近似是一个常数。照通常的约定，它写成$-a_{\mathrm s}$，$a_{\mathrm s}$叫作散射长度（scattering length），见[分波法](lesson:physics.quantum-mechanics.partial-waves)。碳的$a_{\mathrm s}$是正的，不过截面里只用到它的大小。
+核的各处散射出去的波，路程最多差几飞米，不到波长的千分之一，相位几乎一样。所以合起来的波，各个方向一样强，$f$近似是一个常数。照通常的约定，它写成$-a_{\mathrm s}$，$a_{\mathrm s}$叫作:term[散射长度]{id="physics.quantum-mechanics.scattering-length"}（scattering length），见[分波法](lesson:physics.quantum-mechanics.partial-waves)。碳的$a_{\mathrm s}$是正的，不过截面里只用到它的大小。
 
 再看碳核。石墨里碳原子的振动，能量一份至多$0.2\,\mathrm{eV}$上下。$5.0\,\mathrm{eV}$的中子撞上去，键拉不住，碳核会往后退，和自由的差不多。
 

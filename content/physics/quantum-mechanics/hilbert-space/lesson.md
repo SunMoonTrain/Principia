@@ -155,7 +155,7 @@ $$
 
 例如$\ket1$、$\ket2$正交（orthogonal），长度都是 1。${\ket1+i\ket2}$对应的左矢是${\bra1-i\bra2}$，两者接起来是${1+(-i)i=2}$，正是长度的平方。忘了取共轭，就会得到${1+i^2=0}$。
 
-$\ket\psi$不等于$\psi(x)$。前者是矢量，后者是它的一种坐标：位置$x$好比分量的编号，$\psi(x)$好比第$x$个分量。电子的自旋（spin），连这样的$\psi(x)$都没有。
+$\ket\psi$不等于$\psi(x)$。前者是矢量，后者是它的一种坐标：位置$x$好比分量的编号，$\psi(x)$好比第$x$个分量。电子的:term[自旋]{id="physics.quantum-mechanics.spin"}（spin），连这样的$\psi(x)$都没有。
 
 照这个意思，可以记${\braket x\psi=\psi(x)}$。不过$\ket x$不能:term[归一化]{id="physics.quantum-mechanics.normalization"}，不是这个空间里的矢量，怎样用见[动量表象](lesson:physics.quantum-mechanics.momentum-space)。
 
@@ -246,7 +246,7 @@ $$
 
 一行乘一列，正好是内积。箭头$\leftrightarrow$提醒：这两个数和基有关，换一组基就不同。
 
-为什么单独讲它：叠加、:term[相对相位]{id="physics.quantum-mechanics.relative-phase"}（relative phase）、换基，样样都有，算起来却只是二阶矩阵。以后最重要的例子是电子的自旋，见[自旋与泡利矩阵](lesson:physics.quantum-mechanics.spin)。
+为什么单独讲它：叠加、:term[相对相位]{id="physics.quantum-mechanics.relative-phase"}（relative phase）、换基，样样都有，算起来却只是二阶矩阵。以后最重要的例子是电子的:term[自旋]{id="physics.quantum-mechanics.spin"}，见[自旋与泡利矩阵](lesson:physics.quantum-mechanics.spin)。
 
 边界情况：真实的系统多半还有别的状态，只是能量高得多，略去了。例如两个紧挨着的量子点（quantum dot），是半导体里的两小块地方，都能关住电子。电子处在左边那一个的最低状态，记作$\ket L$，右边的记作$\ket R$。
 

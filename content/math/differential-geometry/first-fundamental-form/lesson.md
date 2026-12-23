@@ -42,7 +42,7 @@ $$
 ::anchor{id="def-first-fundamental-form"}
 设$\vb r(u,v)$是:term[正则曲面]{id="math.differential-geometry.regular-surface"}（regular surface）$S$的:term[局部参数化]{id="math.differential-geometry.local-parametrization"}，${E=\vb r_u\cdot\vb r_u}$，${F=\vb r_u\cdot\vb r_v}$，${G=\vb r_v\cdot\vb r_v}$。切平面（tangent plane）$T_pS$上的向量${\vb w=\xi\vb r_u+\eta\vb r_v}$，长度的平方${\mathrm I(\vb w)=E\xi^2+2F\xi\eta+G\eta^2}$叫作$S$的:term[第一基本形式]{id="math.differential-geometry.first-fundamental-form"}（first fundamental form），常写成${\mathrm I=E\,\dd u^2+2F\,\dd u\,\dd v+G\,\dd v^2}$，$E$、$F$、$G$是它的系数。
 
-读法：第一基本形式就是切向量（tangent vector）长度的平方，用坐标$\xi$、$\eta$写出来。
+读法：第一基本形式就是:term[切向量]{id="math.differential-geometry.tangent-vector"}（tangent vector）长度的平方，用坐标$\xi$、$\eta$写出来。
 
 为什么这样定义：长度、角度、面积都只由它算出（见下面的定理）。它是$\xi$、$\eta$的二次型（quadratic form），矩阵是$\begin{pmatrix}E&F\\F&G\end{pmatrix}$。$\vb r_u$、$\vb r_v$线性无关（linearly independent）。所以${(\xi,\eta)\ne(0,0)}$时${\mathrm I(\vb w)=|\vb w|^2>0}$，它正定（positive definite）。
 
@@ -53,7 +53,7 @@ $$
 ### 长度、夹角和面积
 
 ::anchor{id="thm-length-angle-area"}
-**定理**　设${\vb r:U\to\R^3}$是:term[正则曲面]{id="math.differential-geometry.regular-surface"}的:term[局部参数化]{id="math.differential-geometry.local-parametrization"}，:term[第一基本形式]{id="math.differential-geometry.first-fundamental-form"}的系数是$E$、$F$、$G$。(1) $u(t)$、$v(t)$导数连续时，曲线$\vb r\bigl(u(t),v(t)\bigr)$（${t_0\le t\le t_1}$）的长度是$\int_{t_0}^{t_1}\sqrt{Eu'^2+2Fu'v'+Gv'^2}\,\dd t$。(2) 非零切向量$\vb w_1$、$\vb w_2$的坐标是$(\xi_1,\eta_1)$、$(\xi_2,\eta_2)$，记${\mathrm I(\vb w_1,\vb w_2)=E\xi_1\xi_2+F(\xi_1\eta_2+\xi_2\eta_1)+G\eta_1\eta_2}$，它就是$\vb w_1\cdot\vb w_2$，两者的夹角$\beta$满足${\cos\beta=\frac{\mathrm I(\vb w_1,\vb w_2)}{\sqrt{\mathrm I(\vb w_1)\,\mathrm I(\vb w_2)}}}$。(3) 区域${D\subseteq U}$的像$\vb r(D)$，面积是$\iint_D\sqrt{EG-F^2}\,\dd u\,\dd v$。
+**定理**　设${\vb r:U\to\R^3}$是:term[正则曲面]{id="math.differential-geometry.regular-surface"}的:term[局部参数化]{id="math.differential-geometry.local-parametrization"}，:term[第一基本形式]{id="math.differential-geometry.first-fundamental-form"}的系数是$E$、$F$、$G$。(1) $u(t)$、$v(t)$导数连续时，曲线$\vb r\bigl(u(t),v(t)\bigr)$（${t_0\le t\le t_1}$）的长度是$\int_{t_0}^{t_1}\sqrt{Eu'^2+2Fu'v'+Gv'^2}\,\dd t$。(2) 非零:term[切向量]{id="math.differential-geometry.tangent-vector"}$\vb w_1$、$\vb w_2$的坐标是$(\xi_1,\eta_1)$、$(\xi_2,\eta_2)$，记${\mathrm I(\vb w_1,\vb w_2)=E\xi_1\xi_2+F(\xi_1\eta_2+\xi_2\eta_1)+G\eta_1\eta_2}$，它就是$\vb w_1\cdot\vb w_2$，两者的夹角$\beta$满足${\cos\beta=\frac{\mathrm I(\vb w_1,\vb w_2)}{\sqrt{\mathrm I(\vb w_1)\,\mathrm I(\vb w_2)}}}$。(3) 区域${D\subseteq U}$的像$\vb r(D)$，面积是$\iint_D\sqrt{EG-F^2}\,\dd u\,\dd v$。
 
 读法：知道$E$、$F$、$G$，长度、角度、面积就都算得出。
 
@@ -110,7 +110,7 @@ $\tilde{\vb r}_x$、$\tilde{\vb r}_y$是互相垂直的单位向量。所以这�
 ::anchor{id="def-conformal"}
 若:term[局部参数化]{id="math.differential-geometry.local-parametrization"}的:term[第一基本形式]{id="math.differential-geometry.first-fundamental-form"}是${\mathrm I=\mu\,(\dd u^2+\dd v^2)}$，$\mu$处处为正，就说这个参数化是等角的（conformal）。
 
-为什么这样定义：夹角公式里的$\mu$消掉了。切向量的夹角，等于坐标在$uv$平面上的夹角。把$(u,v)$画在纸上当地图，量出的角就是真实的角。
+为什么这样定义：夹角公式里的$\mu$消掉了。:term[切向量]{id="math.differential-geometry.tangent-vector"}的夹角，等于坐标在$uv$平面上的夹角。把$(u,v)$画在纸上当地图，量出的角就是真实的角。
 
 反例：记纬度${\lambda=\frac\pi2-\theta}$，球面的${\mathrm I=a^2(\dd\lambda^2+\cos^2\lambda\,\dd\varphi^2)}$。把$(a\varphi,a\lambda)$画成地图，东西方向放大成$\frac1{\cos\lambda}$倍，南北方向不变，不等角。
 

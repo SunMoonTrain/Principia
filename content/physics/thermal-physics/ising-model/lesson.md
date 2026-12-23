@@ -30,13 +30,13 @@ status: reviewed
 ::anchor{id="def-ising-model"}
 设晶体有$N$个格点，格点$i$上有一个自旋（spin）$s_i$，只能取$+1$或$-1$。相邻的两个自旋同向时能量是$-J$，反向时是$+J$，${J>0}$，每个自旋在外场里还有能量$-bs_i$。总能量是${E=-J\sum_{\text{相邻}}s_is_j-b\sum_is_i}$，前一个和里，相邻的每一对只算一次。这叫作:term[伊辛模型]{id="physics.thermal-physics.ising-model"}（Ising model）。
 
-读法：$+1$说成朝上，$-1$说成朝下。一对邻居由同向变成反向，能量多$2J$。$b$是一个自旋在外场里的磁能。磁矩是玻尔磁子$\mu_{\mathrm B}$、磁场是$B$时，${b=\mu_{\mathrm B}B}$。
+读法：$+1$说成朝上，$-1$说成朝下。一对邻居由同向变成反向，能量多$2J$。$b$是一个自旋在外场里的磁能。磁矩是:term[玻尔磁子]{id="physics.quantum-mechanics.bohr-magneton"}（Bohr magneton）$\mu_{\mathrm B}$、磁场是$B$时，${b=\mu_{\mathrm B}B}$。
 
 为什么这样定义：模型里只有两件事在争。邻居想朝同一边，:term[热运动]{id="physics.thermal-physics.thermal-motion"}（thermal motion）要把它们打乱。要是这样就能让一大块自己排齐，那么铁的磁性就不必靠别的细节来解释。
 
 边界情况：${J=0}$时，自旋互不影响，回到顺磁性的:term[两能级系统]{id="physics.thermal-physics.two-level-system"}（two-level system）。${J<0}$时，邻居想反着排，那是另一类磁性，这一节不讲。
 
-真的[自旋](lesson:physics.quantum-mechanics.spin)是量子力学的量，这里只借它「只有两个值」这一点。真的铁里，磁矩不止两个方向，带磁矩的电子还会在晶体里跑动。所以这是模型，不是铁本身。
+真的:term[自旋]{id="physics.quantum-mechanics.spin"}是[量子力学的量](lesson:physics.quantum-mechanics.spin#def-spin)，这里只借它「只有两个值」这一点。真的铁里，磁矩不止两个方向，带磁矩的电子还会在晶体里跑动。所以这是模型，不是铁本身。
 
 ### 把邻居换成平均值
 

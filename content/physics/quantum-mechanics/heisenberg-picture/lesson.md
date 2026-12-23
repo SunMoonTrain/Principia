@@ -99,7 +99,7 @@ $$
 边界情况：$\hat x$、$\hat p$不是对每个矢量都能作用，这里不给它们写$\dagger$。它们厄米，直接挪就行。
 
 ::anchor{id="def-unitary-operator"}
-设算符$\hat U$对状态空间的每个矢量都能作用，又有共轭转置$\hat U^\dagger$。如果${\hat U^\dagger\hat U=1}$，${\hat U\hat U^\dagger=1}$，$\hat U$就叫作酉算符（unitary operator），物理书上常叫幺正算符。
+设算符$\hat U$对状态空间的每个矢量都能作用，又有共轭转置$\hat U^\dagger$。如果${\hat U^\dagger\hat U=1}$，${\hat U\hat U^\dagger=1}$，$\hat U$就叫作:term[酉算符]{id="physics.quantum-mechanics.unitary-operator"}（unitary operator），物理书上常叫幺正算符。
 
 读法：$\hat U^\dagger$就是$\hat U$的逆，把它做的事倒着做一遍。
 
@@ -148,7 +148,7 @@ $$
 糖水的浓度要是一路在变，$\Omega$就随时间变。这时转过的总角度，是把每一小段转过的角加起来。
 
 ::anchor{id="def-evolution-varying"}
-设状态空间是有限维的，$\hat H(t)$是:term[厄米算符]{id="physics.quantum-mechanics.hermitian-operator"}，随时间连续地变。没有测量时，把每个$\ket{\psi(0)}$变成$\ket{\psi(t)}$的:term[算符]{id="physics.quantum-mechanics.operator"}，仍叫:term[时间演化算符]{id="physics.quantum-mechanics.time-evolution-operator"}，仍记作$\hat U(t)$。它是方程${i\hbar\dv{}t\hat U=\hat H(t)\hat U}$满足${\hat U(0)=1}$的那一个解，是酉算符。
+设状态空间是有限维的，$\hat H(t)$是:term[厄米算符]{id="physics.quantum-mechanics.hermitian-operator"}，随时间连续地变。没有测量时，把每个$\ket{\psi(0)}$变成$\ket{\psi(t)}$的:term[算符]{id="physics.quantum-mechanics.operator"}，仍叫:term[时间演化算符]{id="physics.quantum-mechanics.time-evolution-operator"}，仍记作$\hat U(t)$。它是方程${i\hbar\dv{}t\hat U=\hat H(t)\hat U}$满足${\hat U(0)=1}$的那一个解，是:term[酉算符]{id="physics.quantum-mechanics.unitary-operator"}。
 
 读法：让每个基矢各自照:term[薛定谔方程]{id="physics.quantum-mechanics.schrodinger-equation"}变，把得到的矢量排成各列，就是$\hat U(t)$。[这样的解总有，也只有一个](lesson:math.ode.first-order-systems#thm-linear-system-space)。内积不变，所以它是酉的。
 
@@ -180,7 +180,7 @@ $$
 读法：状态在动，问的问题不动。前面各节用的都是它。
 
 ::anchor{id="def-heisenberg-picture"}
-设系统的:term[时间演化算符]{id="physics.quantum-mechanics.time-evolution-operator"}$\hat U(t)$是酉算符。没有测量时，让状态停在$\ket{\psi(0)}$不动，把可观测量$A$在$t$时刻的算符取成${\hat A_{\mathrm H}(t)=\hat U(t)^\dagger\hat A\,\hat U(t)}$，右边的$\hat A$是薛定谔绘景里$t$时刻的算符。$\hat A_{\mathrm H}(t)$能作用在$\ket\phi$上，就是说$\hat U(t)\ket\phi$在$\hat A$的定义域里。这样的写法叫作:term[海森伯绘景]{id="physics.quantum-mechanics.heisenberg-picture"}（Heisenberg picture）。
+设系统的:term[时间演化算符]{id="physics.quantum-mechanics.time-evolution-operator"}$\hat U(t)$是:term[酉算符]{id="physics.quantum-mechanics.unitary-operator"}。没有测量时，让状态停在$\ket{\psi(0)}$不动，把可观测量$A$在$t$时刻的算符取成${\hat A_{\mathrm H}(t)=\hat U(t)^\dagger\hat A\,\hat U(t)}$，右边的$\hat A$是薛定谔绘景里$t$时刻的算符。$\hat A_{\mathrm H}(t)$能作用在$\ket\phi$上，就是说$\hat U(t)\ket\phi$在$\hat A$的定义域里。这样的写法叫作:term[海森伯绘景]{id="physics.quantum-mechanics.heisenberg-picture"}（Heisenberg picture）。
 
 读法：从右往左念。先让状态走到$t$，在那里用$\hat A$，再退回到开始。
 
@@ -264,7 +264,7 @@ $\hat H$和$\hat U$对易，中间一项里的$\hat H$可以挪到最右边。�
 要用这条方程，得会算$\hat A_{\mathrm H}$和$\hat H$的对易子。有一条规则使它很省事。
 
 ::anchor{id="thm-heisenberg-products"}
-定理：设$\hat U(t)$是酉算符，下标 H 都取同一时刻，$c$是数。那么${(\hat A+c\hat B)_{\mathrm H}=\hat A_{\mathrm H}+c\hat B_{\mathrm H}}$，${(\hat A\hat B)_{\mathrm H}=\hat A_{\mathrm H}\hat B_{\mathrm H}}$，${\comm{\hat A}{\hat B}_{\mathrm H}=\comm{\hat A_{\mathrm H}}{\hat B_{\mathrm H}}}$。每个等式都对左边能作用的那些状态成立。
+定理：设$\hat U(t)$是:term[酉算符]{id="physics.quantum-mechanics.unitary-operator"}，下标 H 都取同一时刻，$c$是数。那么${(\hat A+c\hat B)_{\mathrm H}=\hat A_{\mathrm H}+c\hat B_{\mathrm H}}$，${(\hat A\hat B)_{\mathrm H}=\hat A_{\mathrm H}\hat B_{\mathrm H}}$，${\comm{\hat A}{\hat B}_{\mathrm H}=\comm{\hat A_{\mathrm H}}{\hat B_{\mathrm H}}}$。每个等式都对左边能作用的那些状态成立。
 
 :::proof
 **证明**：第一式展开就是。第二式在中间插进${\hat U\hat U^\dagger=1}$：
@@ -473,7 +473,7 @@ $\frac{\omega_1}{\omega_2}=2$，余弦是 0 时最宽，是$\sigma_0$的 2 倍�
 
 ### 例 2　两次都量位置，能有多准
 
-LIGO 用激光盯着几面镜子，看引力波经过时它们挪动了多少。每面镜子重$40\,\mathrm{kg}$，用细丝吊着，每秒摆不到一次。
+LIGO 用激光盯着几面镜子，看:term[引力波]{id="physics.general-relativity.gravitational-wave"}（gravitational wave）经过时它们挪动了多少。每面镜子重$40\,\mathrm{kg}$，用细丝吊着，每秒摆不到一次。
 
 设想最简单的做法：先量一次位置，隔$10\,\mathrm{ms}$再量一次，看差了多少。这段时间比摆一次的时间短得多，细丝来不及把镜子拉回来，把镜子当作不受力的粒子。
 

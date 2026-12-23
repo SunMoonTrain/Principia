@@ -43,7 +43,7 @@ status: reviewed
 ::anchor{id="def-principal-curvature"}
 设$W_p$是正则曲面在$p$处的形状算子。它的两个实特征值${\kappa_1\le\kappa_2}$（相等时算两次）叫作$p$处的:term[主曲率]{id="math.differential-geometry.principal-curvature"}（principal curvature）。特征向量所在的切方向叫作:term[主方向]{id="math.differential-geometry.principal-direction"}（principal direction）。
 
-为什么这样定义：由下面法曲率的欧拉公式，主曲率是法曲率的最小值和最大值。边界情况：${\kappa_1=\kappa_2}$时，$W_p$把每个切向量都乘以$\kappa_1$，每个方向都是主方向。球面上处处这样。
+为什么这样定义：由下面法曲率的欧拉公式，主曲率是法曲率的最小值和最大值。边界情况：${\kappa_1=\kappa_2}$时，$W_p$把每个:term[切向量]{id="math.differential-geometry.tangent-vector"}（tangent vector）都乘以$\kappa_1$，每个方向都是主方向。球面上处处这样。
 
 计算时不必先换基：相似（similar）的矩阵特征多项式（characteristic polynomial）相同，见[对角化](lesson:math.linear-algebra.diagonalization#thm-similar-charpoly)。在基$(\vb r_u,\vb r_v)$下，$W_p$的矩阵是$\mathrm I^{-1}\mathrm{II}$。它减去$\kappa$倍单位矩阵（identity matrix），等于${\mathrm I^{-1}(\mathrm{II}-\kappa\,\mathrm I)}$。
 
@@ -87,7 +87,7 @@ $$
 K=\det W_p=\frac{LN-M^2}{EG-F^2}.
 $$
 
-$H$的坐标式见第 5 题。
+$H$的坐标公式见第 5 题。
 
 为什么要两个：$\vb n$反过来，$W_p$整个变号，两个主曲率都变号。所以$H$变号，$K$不变。
 

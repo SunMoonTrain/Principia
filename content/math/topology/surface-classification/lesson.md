@@ -61,7 +61,7 @@ $k$个:term[射影平面]{id="math.topology.projective-plane"}也一样依次作
 
 $M$、$N$里有一个不可定向，$M\#N$就不可定向。设不可定向的是$M$，照定义它有一个与:term[莫比乌斯带]{id="math.topology.mobius-strip"}（Möbius strip）同胚的:term[子空间]{id="math.topology.subspace"}$A$。由连通和与取法无关，挖去的圆盘可以取在$A$外面，这样的圆盘取得到，这里不细说。$A$不碰挖去的圆盘，也就不碰接缝，在$M\#N$里还是一条莫比乌斯带，细节这里不写。
 
-以后[高斯-博内定理](lesson:math.differential-geometry.gauss-bonnet)（Gauss–Bonnet theorem）会说，亏格为$g$的光滑闭曲面，总曲率（total curvature）是$4\pi(1-g)$。每多一个洞，总曲率就少$4\pi$，不管它怎样弯。
+以后:term[高斯-博内定理]{id="math.differential-geometry.gauss-bonnet-theorem"}（Gauss–Bonnet theorem）会说，亏格为$g$的光滑闭曲面，:term[总曲率]{id="math.differential-geometry.total-curvature"}（total curvature）是$4\pi(1-g)$。每多一个洞，总曲率就少$4\pi$，[不管它怎样弯](lesson:math.differential-geometry.gauss-bonnet#thm-gauss-bonnet)。
 
 ### 曲面分类定理
 

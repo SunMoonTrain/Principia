@@ -43,7 +43,7 @@ $\varphi$是标势（scalar potential），$\vb A$是矢势（vector potential�
 边界情况：
 
 - ${\varphi=0}$、${\vb A=0}$时，回到原来的三维方程。
-- 电子有自旋（spin），也就有磁矩，在磁场里要多一项，见[最小耦合](lesson:physics.analytical-mechanics.charged-particle-lagrangian#def-minimal-coupling)的边界情况。没有磁场的地方，这一项是 0。
+- 电子有:term[自旋]{id="physics.quantum-mechanics.spin"}（spin），也就有磁矩，在磁场里要多一项，见[最小耦合](lesson:physics.analytical-mechanics.charged-particle-lagrangian#def-minimal-coupling)的边界情况。没有磁场的地方，这一项是 0。
 
 展开平方时，次序要紧。$\hat{\vb p}$是求导，碰到乘积$\vb A\Psi$，两个因子都要导：
 

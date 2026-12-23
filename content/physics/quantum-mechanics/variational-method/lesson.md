@@ -32,7 +32,7 @@ status: reviewed
 这个办法叫变分法（variational method）。它不要求写出的波函数和真的很像。代价是只给得出一个上界（upper bound）。
 
 ::anchor{id="thm-variational-principle"}
-**定理（:term[变分原理]{id="physics.quantum-mechanics.variational-principle"}，variational principle）**　设:term[哈密顿算符]{id="physics.quantum-mechanics.hamiltonian-operator"}（Hamiltonian operator）$\hat H$是:term[厄米算符]{id="physics.quantum-mechanics.hermitian-operator"}（Hermitian operator），它的一组:term[本征态]{id="physics.quantum-mechanics.eigenstate"}（eigenstate）组成状态空间的正交规范基（orthonormal basis），所属的:term[本征值]{id="physics.quantum-mechanics.eigenvalue"}（eigenvalue）里有最小的一个，记作$E_1$。又设$\ket\psi$已经:term[归一化]{id="physics.quantum-mechanics.normalization"}（normalization），在$\hat H$的定义域里。那么${\expval H=\mel\psi{\hat H}\psi\ge E_1}$。取到等号，当且仅当$\ket\psi$在$E_1$的本征空间（eigenspace）里。
+**定理（:term[变分原理]{id="physics.quantum-mechanics.variational-principle"}，variational principle）**　设:term[哈密顿算符]{id="physics.quantum-mechanics.hamiltonian-operator"}（Hamiltonian operator）$\hat H$是:term[厄米算符]{id="physics.quantum-mechanics.hermitian-operator"}（Hermitian operator），它的一组:term[本征态]{id="physics.quantum-mechanics.eigenstate"}（eigenstate）组成状态空间的正交规范基（orthonormal basis），所属的:term[本征值]{id="physics.quantum-mechanics.eigenvalue"}（eigenvalue）里有最小的一个，记作$E_1$。又设$\ket\psi$已经:term[归一化]{id="physics.quantum-mechanics.normalization"}（normalization），在$\hat H$的定义域里。那么${\expval H=\mel\psi{\hat H}\psi\ge E_1}$。取到等号，当且仅当$\ket\psi$在$E_1$的:term[本征空间]{id="physics.quantum-mechanics.eigenspace"}（eigenspace）里。
 
 :::proof
 **证明**：把这组本征态记作$\ket{e_n}$，所属的本征值记作$\eta_n$，${c_n=\braket{e_n}\psi}$。由[概率和平均的定理](lesson:physics.quantum-mechanics.measurement#thm-measurement-average)，${\sum_n|c_n|^2=1}$，$\sum_n\eta_n|c_n|^2$绝对收敛，等于$\expval H$。所以
@@ -185,7 +185,7 @@ $Z'$的撇只是记号，不是求导。$\hat H$里的核电荷一直是 2，没
 
 两个电子放进同一个$\psi$，许不许？对算能量来说，不必先回答。:term[变分原理]{id="physics.quantum-mechanics.variational-principle"}对每一个满足前面给氦列的条件的$\Psi(\vb r_1,\vb r_2)$都成立。上面的这一个满足，所以算出的总是上界。
 
-真实的氦也合得上。对调$\vb r_1$和$\vb r_2$，上面的$\Psi$不变，氦最低的状态也是这样。电子还有自旋（spin），自旋要怎样配合才许这样放，见[全同粒子](lesson:physics.quantum-mechanics.identical-particles)。
+真实的氦也合得上。对调$\vb r_1$和$\vb r_2$，上面的$\Psi$不变，氦最低的状态也是这样。电子还有:term[自旋]{id="physics.quantum-mechanics.spin"}（spin），自旋要怎样配合才许这样放，见[全同粒子](lesson:physics.quantum-mechanics.identical-particles)。
 
 ### 两团电子云互相排斥多少
 

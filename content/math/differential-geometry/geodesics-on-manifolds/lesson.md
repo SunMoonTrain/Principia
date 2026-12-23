@@ -54,7 +54,7 @@ $$
 **定理（测地线方程，geodesic equation）**　设$g$是$n$维光滑流形$M$上的度规，$\Gamma^k_{ij}$是它在一张:term[坐标卡]{id="math.differential-geometry.chart"}（coordinate chart）里的:term[克里斯托费尔符号]{id="math.differential-geometry.christoffel-symbols"}（Christoffel symbols）。设光滑曲线$\gamma$整个在这张卡里，坐标是$x^1(t),\dots,x^n(t)$。则$\gamma$是测地线，当且仅当${(x^k)''+\Gamma^k_{ij}\,(x^i)'(x^j)'=0}$，${k=1,\dots,n}$。
 
 :::proof
-**证明**：左边正是$\frac{D\gamma'}{\dd t}$的第$k$个分量，见[沿曲线求导的坐标式](lesson:math.differential-geometry.levi-civita-connection#def-derivative-along-curve)。各个分量都是零，这个:term[切向量]{id="math.differential-geometry.tangent-vector"}（tangent vector）才是零。
+**证明**：左边正是$\frac{D\gamma'}{\dd t}$的第$k$个分量，见[沿曲线求导的坐标公式](lesson:math.differential-geometry.levi-civita-connection#def-derivative-along-curve)。各个分量都是零，这个:term[切向量]{id="math.differential-geometry.tangent-vector"}（tangent vector）才是零。
 :::
 
 读法：坐标自己的加速度，恰好抵消:term[坐标基]{id="math.differential-geometry.coordinate-basis"}（coordinate basis）沿路的变化。换一张卡，$\Gamma^k_{ij}$变了，坐标的加速度也跟着变，「合起来是零」不变。

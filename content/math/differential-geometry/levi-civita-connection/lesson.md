@@ -23,7 +23,7 @@ status: reviewed
 
 ### 投影留下了什么
 
-曲面上有现成的办法。[协变导数与平行移动](lesson:math.differential-geometry.covariant-derivative)那一节，先在空间里求导，再投影回切平面（tangent plane）。这要用到空间。可算出来的[坐标式](lesson:math.differential-geometry.covariant-derivative#thm-covariant-formula)里，没有空间的影子：
+曲面上有现成的办法。[协变导数与平行移动](lesson:math.differential-geometry.covariant-derivative)那一节，先在空间里求导，再投影回切平面（tangent plane）。这要用到空间。可算出来的[坐标公式](lesson:math.differential-geometry.covariant-derivative#thm-covariant-formula)里，没有空间的影子：
 
 $$
 \Bigl(\frac{D\vb w}{\dd t}\Bigr)^k=(w^k)'+\Gamma^k_{ij}\,(u^i)'\,w^j .
@@ -68,7 +68,7 @@ $$
 :::proof
 **证明思路**：先看$X$。固定$Y$，由 (1)，规则${X\mapsto\nabla_XY}$合乎[张量判别法](lesson:math.differential-geometry.tensor-fields#thm-tensoriality)的条件。所以它在$p$处的值只看$X_p$。
 
-再看$Y$。设$Y$在含$p$的一个开集上处处为零。取[截断函数](lesson:math.differential-geometry.tensor-fields#thm-cutoff)（cutoff function）$\chi$，使${\chi(p)=1}$，在这个开集里的一个闭集外为零。于是$\chi Y$在整个$M$上为零，
+再看$Y$。设$Y$在含$p$的一个开集上处处为零。取:term[截断函数]{id="math.differential-geometry.cutoff-function"}（cutoff function，见[张量场与指标记号](lesson:math.differential-geometry.tensor-fields#thm-cutoff)）$\chi$，使${\chi(p)=1}$，在这个开集里的一个闭集外为零。于是$\chi Y$在整个$M$上为零，
 
 $$
 0=\nabla_X(\chi Y)=(X\chi)\,Y+\chi\,\nabla_XY .
@@ -251,7 +251,7 @@ $$
 
 空间曲线也有:term[挠率]{id="math.differential-geometry.torsion"}（torsion），量的是曲线扭得多快。那是一个数，和这里的张量是两回事，只是名字相同。
 
-第二条：切向量场的点积求导，可以照乘积的法则，换成各自的:term[协变导数]{id="math.differential-geometry.covariant-derivative"}。因为投影去掉的法向部分，和切向量点乘是零。
+第二条：切向量场的点积求导，可以照乘积的法则，换成各自的:term[协变导数]{id="math.differential-geometry.covariant-derivative"}。因为投影去掉的法向部分，和:term[切向量]{id="math.differential-geometry.tangent-vector"}点乘是零。
 
 ::anchor{id="def-metric-compatible"}
 设$\nabla$是$M$上的联络，$g$是$M$上的度规。若对$M$上任意的向量场$X$、$Y$、$Z$都有${X\,g(Y,Z)=g(\nabla_XY,Z)+g(Y,\nabla_XZ)}$，就说$\nabla$与$g$相容（metric-compatible）。

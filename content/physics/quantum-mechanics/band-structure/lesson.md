@@ -39,7 +39,7 @@ status: reviewed
 真的晶体有尽头，到了表面，重复就断了。先不管表面。
 
 ::anchor{id="def-periodic-boundary"}
-设晶体有$N$格，每格长$a$。把它首尾接成一圈，$x$和${x+Na}$当作同一点，叫作周期性边界条件（periodic boundary condition）。
+设晶体有$N$格，每格长$a$。把它首尾接成一圈，$x$和${x+Na}$当作同一点，叫作:term[周期性边界条件]{id="physics.quantum-mechanics.periodic-boundary-condition"}（periodic boundary condition）。
 
 读法：走出一头，就从另一头接着进来。它就是[可观测量与厄米算符](lesson:physics.quantum-mechanics.observables)例 1 的圆环，只是环里现在有起伏的势能。
 

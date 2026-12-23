@@ -34,7 +34,7 @@ $$
 这是一个模型，略去了三样东西：
 
 - 质子有大小，半径约$0.84\,\mathrm{fm}$。这里把它当成一个点。:term[基态]{id="physics.quantum-mechanics.ground-state"}（ground state）的能量因此只差约$5\times10^{-9}\,\mathrm{eV}$。
-- 电子和质子有自旋（spin），带来磁的作用。电子又跑得很快，要有相对论的修正。两样合起来，约是能量的十万分之一，见[氢原子的精细结构](lesson:physics.quantum-mechanics.fine-structure)。
+- 电子和质子有:term[自旋]{id="physics.quantum-mechanics.spin"}（spin），带来磁的作用。电子又跑得很快，要有相对论的修正。两样合起来，约是能量的十万分之一，见[氢原子的精细结构](lesson:physics.quantum-mechanics.fine-structure)。
 - 电子还和电磁场打交道。由此来的能量移动更小，只有百万分之几。可是原子会发光，靠的正是这一样，最后再说它。
 
 由$\mu$、$\hbar$和$\frac{e^2}{4\pi\varepsilon_0}$，只凑得出一个长度，记作
@@ -252,7 +252,7 @@ ${l=0,1,2,3}$的状态，依次用字母 s、p、d、f 表示，前面写上主�
 ### 一个能级，$n^2$个状态
 
 ::anchor{id="thm-hydrogen-degeneracy"}
-**定理**　设质量为$\mu$的粒子在${V=-\frac{e^2}{4\pi\varepsilon_0r}}$里，不计自旋。:term[能级]{id="physics.quantum-mechanics.energy-level"}$E_n$的:term[简并度]{id="physics.quantum-mechanics.degeneracy"}（degeneracy）正好是$n^2$。
+**定理**　设质量为$\mu$的粒子在${V=-\frac{e^2}{4\pi\varepsilon_0r}}$里，不计:term[自旋]{id="physics.quantum-mechanics.spin"}。:term[能级]{id="physics.quantum-mechanics.energy-level"}$E_n$的:term[简并度]{id="physics.quantum-mechanics.degeneracy"}（degeneracy）正好是$n^2$。
 
 :::proof
 **证明**：${E_n<0}$，而$V$趋于 0，足够远处${V\ge E_n}$。所以[没有漏掉别的状态](lesson:physics.quantum-mechanics.central-potentials#thm-central-complete)那条定理能用：能量是$E_n$的:term[定态]{id="physics.quantum-mechanics.stationary-state"}，都是能量同样是$E_n$的$\frac urY_l^m$的线性组合。

@@ -21,12 +21,12 @@ status: reviewed
 
 ### 朝向转得多快
 
-过弯时，车头的朝向在转。把路写成:term[弧长参数化]{id="math.differential-geometry.arc-length-parametrization"}$\vb r(s)$，车头的朝向就是单位切向量（unit tangent vector）${\vb T(s)=\vb r'(s)}$。
+过弯时，车头的朝向在转。把路写成:term[弧长参数化]{id="math.differential-geometry.arc-length-parametrization"}（arc-length parametrization）$\vb r(s)$，车头的朝向就是单位切向量（unit tangent vector）${\vb T(s)=\vb r'(s)}$。
 
 量弯得多厉害，要看每走一米，朝向转过多少弧度。按每秒算不行：同一个弯，开得越快，每秒转得越多。半径$R$的圆，走一圈是$2\pi R$米，朝向转过$2\pi$。所以每米转$\frac1R$弧度。
 
 ::anchor{id="def-curvature"}
-设$\vb r(s)$是以弧长为参数的:term[正则曲线]{id="math.differential-geometry.regular-curve"}。${\kappa(s)=|\vb T'(s)|=|\vb r''(s)|}$叫作它在这一点的:term[曲率]{id="math.differential-geometry.curvature"}（curvature）。
+设$\vb r(s)$是以弧长为参数的:term[正则曲线]{id="math.differential-geometry.regular-curve"}（regular curve）。${\kappa(s)=|\vb T'(s)|=|\vb r''(s)|}$叫作它在这一点的:term[曲率]{id="math.differential-geometry.curvature"}（curvature）。
 
 读法：$\vb T$是单位向量，端点离原点总是$1$。平面曲线的$\vb T$在单位圆上走，空间曲线的在单位球面上走。$\vb T$转过小角$\Delta\theta$时，端点约挪动$\Delta\theta$。所以$|\vb T'(s)|$正是朝向每走单位长度转过的弧度。
 

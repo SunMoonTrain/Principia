@@ -77,7 +77,7 @@ $$
 
 ### 玻尔模型的局限
 
-:term[玻尔模型]{id="physics.quantum-mechanics.bohr-model"}算不出谱线的强弱，对氦这样有两个以上电子的原子也算不对。计入相对论效应和原子内部的强磁场（见[毕奥-萨伐尔定律](lesson:physics.electromagnetism.biot-savart)例 2），谱线还分成靠得很近的几条（精细结构，fine structure，见[氢原子的精细结构](lesson:physics.quantum-mechanics.fine-structure)），更细的还有超精细结构（hyperfine structure）。「轨道」只是一幅图像，:term[定态]{id="physics.quantum-mechanics.stationary-state"}为什么不辐射，到[氢原子的能级](lesson:physics.quantum-mechanics.hydrogen-energy-levels)以后才有解释。
+:term[玻尔模型]{id="physics.quantum-mechanics.bohr-model"}算不出谱线的强弱，对氦这样有两个以上电子的原子也算不对。计入相对论效应和原子内部的强磁场（见[毕奥-萨伐尔定律](lesson:physics.electromagnetism.biot-savart)例 2），谱线还分成靠得很近的几条（:term[精细结构]{id="physics.quantum-mechanics.fine-structure"}，fine structure，见[氢原子的精细结构](lesson:physics.quantum-mechanics.fine-structure)），更细的还有超精细结构（hyperfine structure）。「轨道」只是一幅图像，:term[定态]{id="physics.quantum-mechanics.stationary-state"}为什么不辐射，到[氢原子的能级](lesson:physics.quantum-mechanics.hydrogen-energy-levels)以后才有解释。
 
 ## 几何图像
 
@@ -93,7 +93,7 @@ $$
 
 **为什么想到这么做**：由:term[频率条件]{id="physics.quantum-mechanics.frequency-condition"}，$\frac1\lambda=R_\infty\bigl(\frac14-\frac19\bigr)=\frac5{36}R_\infty$。$R_\infty$和电子的质量成正比，计入原子核的运动，就是把$m_{\mathrm e}$换成$\mu$，也就是把$R_\infty$换成$R_{\mathrm H}$。
 
-**推导**：$\lambda=\frac{36}{5R_\infty}=\frac{36}{5\times1.097\,373\times10^7}\,\mathrm m\approx656.11\,\mathrm{nm}$。换成$R_{\mathrm H}$，波长乘上$1+\frac{m_{\mathrm e}}{m_{\mathrm p}}\approx1.000\,545$，得$656.47\,\mathrm{nm}$；换到空气中是$656.29\,\mathrm{nm}$，实测空气中是$656.28\,\mathrm{nm}$，第五位的差来自精细结构等修正。
+**推导**：$\lambda=\frac{36}{5R_\infty}=\frac{36}{5\times1.097\,373\times10^7}\,\mathrm m\approx656.11\,\mathrm{nm}$。换成$R_{\mathrm H}$，波长乘上$1+\frac{m_{\mathrm e}}{m_{\mathrm p}}\approx1.000\,545$，得$656.47\,\mathrm{nm}$；换到空气中是$656.29\,\mathrm{nm}$，实测空气中是$656.28\,\mathrm{nm}$，第五位的差来自:term[精细结构]{id="physics.quantum-mechanics.fine-structure"}等修正。
 
 ## 常见误区
 

@@ -21,7 +21,7 @@ status: reviewed
 
 ### 磁介质和磁化
 
-原子里的电子绕核运动，相当于一个小电流环。电子本身还有自旋（spin），也带着:term[磁矩]{id="physics.electromagnetism.magnetic-moment"}（magnetic dipole moment）。所以许多原子、分子带着一个磁矩。它的大小和玻尔磁子（Bohr magneton）${\mu_{\mathrm B}\approx9.27\times10^{-24}\,\mathrm{J/T}}$同一个量级，见[电流受到的磁力](lesson:physics.electromagnetism.magnetic-force-on-currents)例 2。
+原子里的电子绕核运动，相当于一个小电流环。电子本身还有:term[自旋]{id="physics.quantum-mechanics.spin"}（spin），也带着:term[磁矩]{id="physics.electromagnetism.magnetic-moment"}（magnetic dipole moment）。所以许多原子、分子带着一个磁矩。它的大小和:term[玻尔磁子]{id="physics.quantum-mechanics.bohr-magneton"}（Bohr magneton）${\mu_{\mathrm B}\approx9.27\times10^{-24}\,\mathrm{J/T}}$同一个量级，见[电流受到的磁力](lesson:physics.electromagnetism.magnetic-force-on-currents)例 2。
 
 在多数物质里，没有:term[外磁场]{id="physics.electromagnetism.magnetic-field"}时，这些磁矩的方向杂乱，平均起来抵消。放进磁场以后，会发生两件事：
 

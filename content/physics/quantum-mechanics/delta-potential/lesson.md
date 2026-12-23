@@ -23,7 +23,7 @@ status: reviewed
 
 一个中性的氢原子，还能再抓住一个电子，成为负离子（negative ion）$\mathrm{H^-}$。中性原子对外来电子的吸引，只在很近的地方才强，离远了很快就没有了。这个电子又抓得很松，:term[波函数]{id="physics.quantum-mechanics.wave-function"}铺开得比这个范围远。
 
-最省事的模型，是宽$w$、深$V_0$的方阱。$w$比波函数的尺度小得多时，$\psi$在阱里几乎不变。这时阱起多大作用，只看宽和深的乘积，也就是方阱的面积。这一点到后面再验证。
+最省事的模型，是宽$w$、深$V_0$的:term[方阱]{id="physics.quantum-mechanics.finite-square-well"}（finite square well）。$w$比波函数的尺度小得多时，$\psi$在阱里几乎不变。这时阱起多大作用，只看宽和深的乘积，也就是方阱的面积。这一点到后面再验证。
 
 既然只看面积，就干脆让$w$缩到 0，面积保持不变。
 
@@ -38,7 +38,7 @@ status: reviewed
 
 - 只说「在一点上是$-\infty$」，说不清是哪一个阱。$\alpha$加倍以后，那一点上还是$-\infty$，却是另一个阱。
 - $\alpha$是负数时，它不是阱，是一道极高又极薄的墙。它和[无限深方势阱](lesson:physics.quantum-mechanics.infinite-well)两头的墙不同，那种墙又高又厚，面积没有限度。
-- 有一个常数也习惯写$\alpha$，叫作精细结构常数（fine-structure constant）。它是纯数，和这里的强度没有关系。
+- 有一个常数也习惯写$\alpha$，叫作:term[精细结构常数]{id="physics.quantum-mechanics.fine-structure-constant"}（fine-structure constant）。它是纯数，和这里的强度没有关系。
 
 ### 斜率在那一点上跳多少
 
@@ -47,7 +47,7 @@ status: reviewed
 斜率一共变多少？弯的程度约是$-\frac{2m}{\hbar^2}\cdot\frac\alpha w\,\psi$，乘上长度$w$，$w$正好消掉。阱缩成一点以后，斜率就在这一点上跳一下。
 
 ::anchor{id="thm-derivative-jump"}
-定理（导数的跳跃）：设$x_0$附近的势能是${U(x)-\alpha\,\delta(x-x_0)}$。$U$取实数值，有界，分段连续；$\alpha$是实数，可正可负。把$\delta$照定义看成宽$w$的方阱（或方墙）的极限，$E$取定。那么在极限里，定态薛定谔方程的解$\psi$满足：（1）$\psi$在$x_0$连续；（2）$\psi'$在$x_0$有跳跃，${\psi'(x_0^+)-\psi'(x_0^-)=-\frac{2m\alpha}{\hbar^2}\,\psi(x_0)}$。
+定理（导数的跳跃）：设$x_0$附近的势能是${U(x)-\alpha\,\delta(x-x_0)}$。$U$取实数值，有界，分段连续；$\alpha$是实数，可正可负。把$\delta$照定义看成宽$w$的:term[方阱]{id="physics.quantum-mechanics.finite-square-well"}（或方墙）的极限，$E$取定。那么在极限里，定态薛定谔方程的解$\psi$满足：（1）$\psi$在$x_0$连续；（2）$\psi'$在$x_0$有跳跃，${\psi'(x_0^+)-\psi'(x_0^-)=-\frac{2m\alpha}{\hbar^2}\,\psi(x_0)}$。
 
 这里$x_0^+$、$x_0^-$表示从右边、从左边趋近$x_0$时的极限。
 
@@ -91,7 +91,7 @@ $$
 
 阱换成别的形状，结论也一样。要求是宽趋于 0，势能分段连续，积分趋于$-\alpha$，绝对值的积分不超过同一个数$A$。$G$里的$|\alpha|$换成$A$，仍旧有界，后面照样走。$\psi$在阱里几乎不变，势能乘$\psi$的积分便趋于$-\alpha\,\psi(x_0)$。
 
-[衔接条件](lesson:physics.quantum-mechanics.bound-states#thm-matching)（matching conditions）说$\psi'$连续，和这里不矛盾。那里要求$V$变的途中$|V|$不超过同一个数。这里的深度$\frac\alpha w$没有界，那条定理管不到。
+:term[衔接条件]{id="physics.quantum-mechanics.matching-condition"}（matching conditions）说$\psi'$[连续](lesson:physics.quantum-mechanics.bound-states#thm-matching)，和这里不矛盾。那里要求$V$变的途中$|V|$不超过同一个数。这里的深度$\frac\alpha w$没有界，那条定理管不到。
 
 极限里，$\psi''$在$x_0$处不存在，方程在这一点上就没有意思了。所以要另作规定。
 
@@ -153,7 +153,7 @@ $$
 
 ### 方阱多窄才算窄
 
-回头验证「只看面积」。设方阱宽$w$、深$V_0$，中点在 0。阱外的$\psi$按$e^{-\kappa|x|}$变小，$\kappa$现在由方阱的能量定。阱很窄时，$\psi$在阱里几乎不变。
+回头验证「只看面积」。设:term[方阱]{id="physics.quantum-mechanics.finite-square-well"}宽$w$、深$V_0$，中点在 0。阱外的$\psi$按$e^{-\kappa|x|}$变小，$\kappa$现在由方阱的能量定。阱很窄时，$\psi$在阱里几乎不变。
 
 把方程在阱里积分一次。阱两边的斜率是$\pm\kappa\psi(0)$，所以
 
@@ -234,7 +234,7 @@ $$
 
 三个阱的面积相同，都是$\alpha$。长度以$\frac1\kappa$为单位，${\kappa=\frac{m\alpha}{\hbar^2}}$。能量以:term[$\delta$势阱]{id="physics.quantum-mechanics.delta-potential-well"}的$|E|$为单位。
 
-前两栏由方阱的方程数值解出，阱深和能量按比例画。右栏的箭头表示深度没有限度，它的长短没有意思。
+前两栏由:term[方阱]{id="physics.quantum-mechanics.finite-square-well"}的方程数值解出，阱深和能量按比例画。右栏的箭头表示深度没有限度，它的长短没有意思。
 
 从左往右，圆顶越来越窄，最后缩成尖角。能量也趋于$-1$。中栏的${\kappa w=0.4}$，还不算很小，能量已经只差两成。
 
@@ -328,7 +328,7 @@ $$
 \Bigl(\frac\kappa{\kappa_0}-1\Bigr)C_2=e^{-\kappa d}\,C_1 .
 $$
 
-$C_1$、$C_2$只要有一个是 0，另一个也是 0。所以两个都不是 0，把两式相乘，得${\frac\kappa{\kappa_0}-1=\pm e^{-\kappa d}}$。取正号时${C_2=C_1}$，取负号时${C_2=-C_1}$。束缚态只有这两种，没有用到对称性，也没有漏掉别的。
+$C_1$、$C_2$只要有一个是 0，另一个也是 0。所以两个都不是 0，把两式相乘，得${\frac\kappa{\kappa_0}-1=\pm e^{-\kappa d}}$。取正号时${C_2=C_1}$，取负号时${C_2=-C_1}$。束缚态只有这两种，没有用到:term[对称性]{id="physics.quantum-mechanics.quantum-symmetry"}（symmetry），也没有漏掉别的。
 
 取负号时${\kappa<\kappa_0}$，取正号时${\kappa>\kappa_0}$，所以能量最低的是取正号的那一种：
 

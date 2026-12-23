@@ -71,7 +71,7 @@ status: reviewed
 
 在$\N$上取余有限拓扑，$x_n=n$:term[收敛]{id="math.topology.convergent-sequence"}于每一点：含$x$的开集只缺有限个数，从某一项起的$n$都在里面。所以这个:term[拓扑]{id="math.topology.topology"}（topology）不来自:term[度量]{id="math.topology.metric"}（metric）。
 
-为什么要在意：微分几何的[光滑流形](lesson:math.differential-geometry.manifolds)（smooth manifold）要求每一点附近都像$\R^n$，这保证不了豪斯多夫，例 2 就是反例，所以定义里另外写上这一条。
+为什么要在意：微分几何的:term[光滑流形]{id="math.differential-geometry.smooth-manifold"}（smooth manifold）要求[每一点附近都像$\R^n$](lesson:math.differential-geometry.manifolds#def-smooth-manifold)，这保证不了豪斯多夫，例 2 就是反例，所以定义里另外写上这一条。
 
 ## 几何图像
 

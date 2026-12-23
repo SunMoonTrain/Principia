@@ -116,7 +116,7 @@ $$
 
 实际移动的不到预期的二十分之一（第 5 题）。这个结果后来成了[狭义相对论](lesson:physics.special-relativity.postulates)光速不变的重要实验依据。
 
-同一类仪器现在用来听宇宙的动静。2015 年 9 月，激光干涉引力波天文台（LIGO）记录到两个黑洞合并发出的引力波（gravitational wave）。它的两臂各长$4\,\mathrm{km}$，两臂的长度差最多只变了约$4\times10^{-18}\,\mathrm m$，是质子直径的几百分之一。这么小的变化怎样量出来，见第 7 题。
+同一类仪器现在用来听宇宙的动静。2015 年 9 月，激光干涉引力波天文台（LIGO）记录到两个:term[黑洞]{id="physics.general-relativity.black-hole"}（black hole）合并发出的:term[引力波]{id="physics.general-relativity.gravitational-wave"}（gravitational wave）。它的两臂各长$4\,\mathrm{km}$，两臂的长度差最多只变了约$4\times10^{-18}\,\mathrm m$，是质子直径的几百分之一。这么小的变化怎样量出来，见第 7 题。
 
 ## 几何图像
 

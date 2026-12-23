@@ -78,7 +78,7 @@ status: reviewed
 
 边界情况：
 
-- 这里没有用到能量怎样随波数变，只要求越来越高。粒子的速率接近光速时，它照样能用，[白矮星](lesson:physics.thermal-physics.white-dwarfs)（white dwarf）里就要这样用。
+- 这里没有用到能量怎样随波数变，只要求越来越高。粒子的速率接近光速时，它照样能用，:term[白矮星]{id="physics.thermal-physics.white-dwarf"}（white dwarf）里[就要这样用](lesson:physics.thermal-physics.white-dwarfs)。
 - 粒子内部有$w$个能量相同的状态时，$3\pi^2$换成$\frac{6\pi^2}w$。两种自旋的个数不一样、又不能互相翻转时，要当作两种气体，各取${w=1}$，各填各的。
 
 ::anchor{id="def-fermi-surface"}
@@ -90,7 +90,7 @@ status: reviewed
 
 边界情况：
 
-- 墙无限高的盒子，点只出现在三个坐标都是正数的八分之一里，占着的是八分之一个球。改用[态密度](lesson:physics.thermal-physics.density-of-states)第 8 题的周期性边界条件（periodic boundary condition），点就散布到各个方向，间隔加倍。这时占着的才是整个球。两种数法的$k_{\mathrm F}$相同。
+- 墙无限高的盒子，点只出现在三个坐标都是正数的八分之一里，占着的是八分之一个球。改用[态密度](lesson:physics.thermal-physics.density-of-states)第 8 题的:term[周期性边界条件]{id="physics.quantum-mechanics.periodic-boundary-condition"}（periodic boundary condition），点就散布到各个方向，间隔加倍。这时占着的才是整个球。两种数法的$k_{\mathrm F}$相同。
 - 真实的金属里，离子的作用使能量还和方向有关，费米面就不是正圆的球面。铜的大体像球，有几处鼓出来，像短短的脖子。
 
 现在换成能量。速率远小于光速时，${\varepsilon=\frac{\hbar^2k^2}{2m}}$，把$k_{\mathrm F}$代进去。
@@ -209,7 +209,7 @@ $$
 
 - 温度不是 0 时，压强还要大一点。${T\ll T_{\mathrm F}}$时，大出的比例是$\bigl(\frac T{T_{\mathrm F}}\bigr)^2$的量级，由下面的:term[热容]{id="physics.thermal-physics.heat-capacity"}（heat capacity）和$\frac23U$就算得出来。铜在室温，它不到万分之一。
 - 电子压得越密，反而越像没有作用。间距缩短时，静电能大致和间距成反比，动能和间距的平方成反比，动能长得更快。普通的气体正相反，越稀才越像[理想气体](lesson:physics.thermal-physics.ideal-gas-law#def-ideal-gas)（ideal gas）。
-- 密到速率接近光速，$\frac53$这个幂不再成立。[白矮星](lesson:physics.thermal-physics.white-dwarfs)靠电子的简并压撑着，它能有多重，就看这时幂变成了几。
+- 密到速率接近光速，$\frac53$这个幂不再成立。:term[白矮星]{id="physics.thermal-physics.white-dwarf"}靠电子的简并压撑着，它[能有多重](lesson:physics.thermal-physics.white-dwarfs)，就看这时幂变成了几。
 
 ### 谁收得下一点热
 
@@ -310,7 +310,7 @@ $$
 
 ![两个圆盘，都画在波数平面上，横轴是 k_x，纵轴是 k_y。点排成方格，每个点是一个状态。左边写着温度趋于 0：半径 k_F 的圆里涂了浅色，圆里的点全是实心的，圆外的全是空心的。右边写着温度不是 0：圆边上有一圈涂了浅色的薄层，跨在圆的里外两侧。薄层围住的点仍全是实心的，薄层里，圆内有十二个点变成空心，圆外有十二个点变成实心，其余的和左边一样](fermi-sphere.svg)
 
-费米球的一个切面，用的是周期性边界条件，所以各个方向都有点。为了看得清，只画了一种自旋。实心的占着，空心的空着，两边占着的一样多。
+费米球的一个切面，用的是:term[周期性边界条件]{id="physics.quantum-mechanics.periodic-boundary-condition"}，所以各个方向都有点。为了看得清，只画了一种自旋。实心的占着，空心的空着，两边占着的一样多。
 
 右边是:term[温度]{id="physics.thermal-physics.temperature"}不是 0 的某一刻。有动静的只有边上的一圈，中间的点一个也没有动。这一圈画得比铜在室温时厚了许多倍。
 

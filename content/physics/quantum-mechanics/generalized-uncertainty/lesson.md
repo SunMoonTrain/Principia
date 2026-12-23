@@ -13,7 +13,7 @@ status: reviewed
 
 ## 这一节要回答的问题
 
-2019 年起，引力波探测器 LIGO 往干涉仪里送进一种特制的光。它把测量要用的那个量的起伏，压得比真空里的还小。
+2019 年起，:term[引力波]{id="physics.general-relativity.gravitational-wave"}（gravitational wave）探测器 LIGO 往干涉仪里送进一种特制的光。它把测量要用的那个量的起伏，压得比真空里的还小。
 
 代价是另一个量的起伏变大了。仪器做得再精，这笔账也免不掉。为什么非付不可？什么样的两个量，才不必付？
 

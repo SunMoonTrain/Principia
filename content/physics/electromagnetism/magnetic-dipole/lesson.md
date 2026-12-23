@@ -133,7 +133,7 @@ $$
 - :term[电偶极子]{id="physics.electromagnetism.electric-dipole"}的:term[电场线]{id="physics.electromagnetism.field-line"}（electric field line）从$+q$出发，终止在$-q$上。两个:term[电荷]{id="physics.electromagnetism.electric-charge"}中间的:term[电场]{id="physics.electromagnetism.electric-field"}和$\vb p$反向。
 - :term[磁偶极子]{id="physics.electromagnetism.magnetic-dipole"}里没有「:term[磁荷]{id="physics.electromagnetism.magnetic-monopole"}」（magnetic charge）。:term[磁场线]{id="physics.electromagnetism.magnetic-field-line"}（magnetic field line）从电流环中间穿过去，绕到外面再回来。环中间的:term[磁场]{id="physics.electromagnetism.magnetic-field"}和$\vb m$同向。
 
-安培在 1820 年代就猜想，磁铁的磁性来自物质内部大量微小的:term[环形电流]{id="physics.electromagnetism.electric-current"}。今天知道，原子的:term[磁矩]{id="physics.electromagnetism.magnetic-moment"}主要来自电子的轨道运动和自旋（spin）。原子、原子核这么小，怎么知道它们像电流环，不像一对磁荷？见第 7 题。
+安培在 1820 年代就猜想，磁铁的磁性来自物质内部大量微小的:term[环形电流]{id="physics.electromagnetism.electric-current"}。今天知道，原子的:term[磁矩]{id="physics.electromagnetism.magnetic-moment"}主要来自电子的轨道运动和:term[自旋]{id="physics.quantum-mechanics.spin"}（spin）。原子、原子核这么小，怎么知道它们像电流环，不像一对磁荷？见第 7 题。
 
 磁偶极子放在外磁场里，也和电偶极子对应：
 

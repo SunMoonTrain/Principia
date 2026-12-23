@@ -353,7 +353,7 @@ functions:
 
 另外有一条已知。设势能是一条抛物线，分子的:term[电偶极矩]{id="physics.electromagnetism.dipole-moment"}（electric dipole moment）又随两原子的距离按直线变。那么用很弱的红外光照它，一次只会升一级或降一级。
 
-这叫选择定则（selection rule），见[原子的辐射跃迁与选择定则](lesson:physics.quantum-mechanics.radiative-transitions)。例题里先当已知用，由来见第 5 题（4）。
+这叫:term[选择定则]{id="physics.quantum-mechanics.selection-rule"}（selection rule），见[原子的辐射跃迁与选择定则](lesson:physics.quantum-mechanics.radiative-transitions)。例题里先当已知用，由来见第 5 题（4）。
 
 **为什么想到这么做**：两个质点只受彼此的力，相对运动就像[一个质量为$\mu$的粒子](lesson:physics.newtonian-mechanics.two-body-problem#thm-two-body)。升一级要的能量是$\hbar\omega$。由:term[频率条件]{id="physics.quantum-mechanics.frequency-condition"}（frequency condition），它等于:term[光子]{id="physics.quantum-mechanics.photon"}（photon）的能量，所以光的频率就是分子振动的频率。有了$\omega$，别的都算得出。
 

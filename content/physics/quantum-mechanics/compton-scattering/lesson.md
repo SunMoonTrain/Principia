@@ -24,7 +24,7 @@ X 射线（X-ray）照到石墨上，散射（scattering）出去的 X 射线里
 经典的汤姆孙散射（Thomson scattering，见[拉莫尔公式](lesson:physics.electromagnetism.larmor-formula)第 5 题）只给出波长不变的峰。
 
 ::anchor{id="def-compton-scattering"}
-X 射线、$\gamma$射线（gamma ray）被物质散射时，散射出来的射线里出现波长变长的成分，这叫作:term[康普顿散射]{id="physics.quantum-mechanics.compton-scattering"}（Compton scattering），也叫康普顿效应（Compton effect）；散射方向和入射方向的夹角$\theta$叫作散射角（scattering angle）。
+X 射线、$\gamma$射线（gamma ray）被物质散射时，散射出来的射线里出现波长变长的成分，这叫作:term[康普顿散射]{id="physics.quantum-mechanics.compton-scattering"}（Compton scattering），也叫康普顿效应（Compton effect）；散射方向和入射方向的夹角$\theta$叫作:term[散射角]{id="physics.quantum-mechanics.scattering-angle"}（scattering angle）。
 
 为什么这样定义：经典理论给不出这种变长，要单独起名；下面会看到，它来自:term[光子]{id="physics.quantum-mechanics.photon"}（photon）和电子的碰撞。边界情况：同一方向上波长不变的那个峰不算康普顿散射。
 
@@ -44,7 +44,7 @@ X 射线、$\gamma$射线（gamma ray）被物质散射时，散射出来的射�
 ![左：波长为 λ 的入射光子打在静止的电子上，散射光子沿和入射方向成 θ 角的方向飞出，波长变为 λ′，波形比入射光子的疏；反冲电子在入射方向的另一侧，和入射方向成 θe 角，左图的长短不按比例。右：动量三角形，入射光子的动量 p 等于散射光子的动量 p′ 加反冲电子的动量 p′e，按入射光子的能量等于电子的静能、θ = 60° 画，长短按比例](compton.svg)
 
 ::anchor{id="thm-compton-shift"}
-定理（康普顿公式，Compton formula）：波长为$\lambda$的光子被静止的自由电子散射，散射角为$\theta$时，散射光子的波长$\lambda'$满足$\lambda'-\lambda=\frac h{m_{\mathrm e}c}(1-\cos\theta)$，$m_{\mathrm e}$是电子的质量。
+定理（康普顿公式，Compton formula）：波长为$\lambda$的光子被静止的自由电子散射，:term[散射角]{id="physics.quantum-mechanics.scattering-angle"}为$\theta$时，散射光子的波长$\lambda'$满足$\lambda'-\lambda=\frac h{m_{\mathrm e}c}(1-\cos\theta)$，$m_{\mathrm e}$是电子的质量。
 
 证明：四维动量守恒，$P_\gamma+P_{\mathrm e}=P_\gamma'+P_{\mathrm e}'$。先把不关心的$P_{\mathrm e}'$单独放在一边，再照[相对论碰撞与衰变](lesson:physics.special-relativity.relativistic-collisions)第 5 题的办法，两边平方：
 
@@ -97,7 +97,7 @@ sliders:
       入射光子的能量$E$（keV）
 :::
 
-横轴是散射角$\theta$（以度为单位，图上写作 x），纵轴是:term[光子]{id="physics.quantum-mechanics.photon"}散射后和散射前的能量之比（图上写作 y），由康普顿公式
+横轴是:term[散射角]{id="physics.quantum-mechanics.scattering-angle"}$\theta$（以度为单位，图上写作 x），纵轴是:term[光子]{id="physics.quantum-mechanics.photon"}散射后和散射前的能量之比（图上写作 y），由康普顿公式
 
 $$
 \frac{E'}E=\frac\lambda{\lambda'}=\frac1{1+(1-\cos\theta)E/(m_{\mathrm e}c^2)}.
@@ -124,4 +124,4 @@ $$
 ## 常见误区
 
 - 「:term[光子]{id="physics.quantum-mechanics.photon"}被散射后跑慢了，所以波长变长。」散射前后的光子在真空中都以$c$运动；光子交出一部分能量，频率变低，所以波长$\lambda=\frac c\nu$变长。
-- 「变长的峰是散射物质发出的荧光（fluorescence）。」荧光的波长由物质决定、和方向无关；变长的峰随散射角变，和散射物质无关。
+- 「变长的峰是散射物质发出的荧光（fluorescence）。」荧光的波长由物质决定、和方向无关；变长的峰随:term[散射角]{id="physics.quantum-mechanics.scattering-angle"}变，和散射物质无关。

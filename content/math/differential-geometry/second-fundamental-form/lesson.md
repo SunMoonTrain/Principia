@@ -44,7 +44,7 @@ $$
 ### 第二基本形式
 
 ::anchor{id="def-second-fundamental-form"}
-设$\vb r(u,v)$是:term[正则曲面]{id="math.differential-geometry.regular-surface"}（regular surface）$S$的:term[局部参数化]{id="math.differential-geometry.local-parametrization"}，单位法向量${\vb n=\frac{\vb r_u\times\vb r_v}{|\vb r_u\times\vb r_v|}}$。记${L=\vb r_{uu}\cdot\vb n}$，${M=\vb r_{uv}\cdot\vb n}$，${N=\vb r_{vv}\cdot\vb n}$。切向量${\vb w=\xi\vb r_u+\eta\vb r_v}$的二次式${\mathrm{II}(\vb w)=L\xi^2+2M\xi\eta+N\eta^2}$叫作$S$的:term[第二基本形式]{id="math.differential-geometry.second-fundamental-form"}（second fundamental form），常写成${\mathrm{II}=L\,\dd u^2+2M\,\dd u\,\dd v+N\,\dd v^2}$。
+设$\vb r(u,v)$是:term[正则曲面]{id="math.differential-geometry.regular-surface"}（regular surface）$S$的:term[局部参数化]{id="math.differential-geometry.local-parametrization"}，单位法向量${\vb n=\frac{\vb r_u\times\vb r_v}{|\vb r_u\times\vb r_v|}}$。记${L=\vb r_{uu}\cdot\vb n}$，${M=\vb r_{uv}\cdot\vb n}$，${N=\vb r_{vv}\cdot\vb n}$。:term[切向量]{id="math.differential-geometry.tangent-vector"}（tangent vector）${\vb w=\xi\vb r_u+\eta\vb r_v}$的二次式${\mathrm{II}(\vb w)=L\xi^2+2M\xi\eta+N\eta^2}$叫作$S$的:term[第二基本形式]{id="math.differential-geometry.second-fundamental-form"}（second fundamental form），常写成${\mathrm{II}=L\,\dd u^2+2M\,\dd u\,\dd v+N\,\dd v^2}$。
 
 读法：曲线以弧长为参数、切向量是$\vb w$时，$\mathrm{II}(\vb w)$就是$h''(0)$。它量的是曲面沿$\vb w$往$\vb n$那一侧弯了多少。
 
@@ -70,7 +70,7 @@ $$
 为什么要它：$\vb r''$的长度是:term[曲率]{id="math.differential-geometry.curvature"}（curvature）。曲线弯，一部分是曲面逼着它弯，一部分是它在曲面上自己拐弯，法曲率只取前一部分。边界情况：曲面上的直线${\vb r''=\vb 0}$，法曲率是$0$。平面上的曲线，法曲率也都是$0$。
 
 ::anchor{id="thm-normal-curvature"}
-**定理**　设$\vb w$是$T_pS$里的非零向量，$S$上过$p$的:term[正则曲线]{id="math.differential-geometry.regular-curve"}在$p$处的切向量和$\vb w$平行。它在$p$处的法曲率（按:term[局部参数化]{id="math.differential-geometry.local-parametrization"}$\vb r$自带的$\vb n$算）是${\kappa_n=\frac{\mathrm{II}(\vb w)}{\mathrm I(\vb w)}}$。
+**定理**　设$\vb w$是$T_pS$里的非零向量，$S$上过$p$的:term[正则曲线]{id="math.differential-geometry.regular-curve"}在$p$处的:term[切向量]{id="math.differential-geometry.tangent-vector"}和$\vb w$平行。它在$p$处的法曲率（按:term[局部参数化]{id="math.differential-geometry.local-parametrization"}$\vb r$自带的$\vb n$算）是${\kappa_n=\frac{\mathrm{II}(\vb w)}{\mathrm I(\vb w)}}$。
 
 读法：法曲率只看方向，不看是哪条曲线。所以$\vb n$取同一侧时，${\mathrm{II}(\vb w)=\kappa_n\mathrm I(\vb w)}$和参数的取法无关。
 
@@ -140,7 +140,7 @@ $$
 
 和轴成角$\gamma$的单位切向量是${\cos\gamma\,\vb r_z+\frac{\sin\gamma}a\vb r_\varphi}$，所以${\kappa_n=\frac{\sin^2\gamma}a}$。沿轴不弯，绕着轴的方向弯得最厉害。
 
-最尖处的切向量绕着轴，${\kappa_n=\frac1a}$。切口的主法向量$\vb N$在刀面里，指向椭圆中心。$\vb n$在横截面里指向轴，和$\vb N$的夹角就是刀面和横截面的夹角$60^\circ$。由默尼耶定理，
+最尖处的:term[切向量]{id="math.differential-geometry.tangent-vector"}绕着轴，${\kappa_n=\frac1a}$。切口的主法向量$\vb N$在刀面里，指向椭圆中心。$\vb n$在横截面里指向轴，和$\vb N$的夹角就是刀面和横截面的夹角$60^\circ$。由默尼耶定理，
 
 $$
 \kappa=\frac{\kappa_n}{\cos60^\circ}=\frac2a,

@@ -21,7 +21,7 @@ status: reviewed
 
 ### 一座拱
 
-许多原子核有自旋（spin），带着:term[磁矩]{id="physics.electromagnetism.magnetic-moment"}（magnetic dipole moment），像一个个小磁针。设每个核只有两种状态，磁矩顺着磁场，或者逆着磁场。这是模型的设定，来历见[自旋与泡利矩阵](lesson:physics.quantum-mechanics.spin)。
+许多原子核有:term[自旋]{id="physics.quantum-mechanics.spin"}（spin），带着:term[磁矩]{id="physics.electromagnetism.magnetic-moment"}（magnetic dipole moment），像一个个小磁针。设每个核只有两种状态，磁矩顺着磁场，或者逆着磁场。这是模型的设定，来历见[自旋与泡利矩阵](lesson:physics.quantum-mechanics.spin)。
 
 顺着磁场时[能量低](lesson:physics.electromagnetism.magnetic-force-on-currents#thm-magnetic-energy)，取作 0。逆着磁场时能量高，记作$\varepsilon$。核和核牵连的能量不计，这就是一个:term[两能级系统]{id="physics.thermal-physics.two-level-system"}（two-level system）。它有低、高两个能级（energy level）。
 
@@ -108,7 +108,7 @@ $$
 $\frac1{T_{\mathrm A}}$是负数、$\frac1{T_{\mathrm B}}$是正数时，前者总比后者小，这就是最后一句。
 :::
 
-读法：平时说谁更热，就是说接触时谁净放热。照这个意思，$\frac1T$小的更热，负温度比任何正温度都热。铁烧得再红，也是核自旋把:term[热量]{id="physics.thermal-physics.heat"}交给铁。
+读法：平时说谁更热，就是说接触时谁净放热。照这个意思，$\frac1T$小的更热，负温度比任何正温度都热。铁烧得再红，也是:term[核自旋]{id="physics.quantum-mechanics.spin"}把:term[热量]{id="physics.thermal-physics.heat"}交给铁。
 
 「只有一个峰」并不苛刻。上面的拱，还有气体、:term[爱因斯坦固体]{id="physics.thermal-physics.einstein-solid"}（Einstein solid）的熵，斜率都随能量增加而变小。两条这样的曲线合起来，总熵的斜率也一路变小，只能有一个峰。
 
@@ -120,7 +120,7 @@ $\frac1{T_{\mathrm A}}$是负数、$\frac1{T_{\mathrm B}}$是正数时，前者�
 
 ### 哪些系统能有负温度
 
-要有:term[负温度]{id="physics.thermal-physics.negative-temperature"}，得有一段能量，在那里加能量，:term[微观态]{id="physics.thermal-physics.microstate"}反而变少。核自旋做得到，因为每个核的能量到$\varepsilon$就封顶了，高能级上的多了，能往上送的就少了。
+要有:term[负温度]{id="physics.thermal-physics.negative-temperature"}，得有一段能量，在那里加能量，:term[微观态]{id="physics.thermal-physics.microstate"}反而变少。:term[核自旋]{id="physics.quantum-mechanics.spin"}做得到，因为每个核的能量到$\varepsilon$就封顶了，高能级上的多了，能往上送的就少了。
 
 这里数的是能量就在$U$附近的微观态。要是把能量不超过$U$的都算进来，$U$越大，个数只会越多。核自旋也这样，就看不出差别了。
 
@@ -135,7 +135,7 @@ $\frac1{T_{\mathrm A}}$是负数、$\frac1{T_{\mathrm B}}$是正数时，前者�
 
 ### 核自旋怎样做到
 
-氟化锂的实验里，核自旋可以暂时单独当作一个系统。靠的是两个快慢差得很远的过程。
+氟化锂的实验里，:term[核自旋]{id="physics.quantum-mechanics.spin"}可以暂时单独当作一个系统。靠的是两个快慢差得很远的过程。
 
 - 核自旋彼此交换能量很快，约十万分之一秒就够。所以它们自己很快到达:term[平衡态]{id="physics.thermal-physics.equilibrium-state"}，这才谈得上:term[温度]{id="physics.thermal-physics.temperature"}。
 - 核自旋和晶格（crystal lattice）交换能量很慢，室温下、强磁场里约要 5 分钟。晶格指排列整齐的原子，它的能量就是上面说的振动。几秒钟里漏掉的能量只有百分之几，可以不计。
@@ -172,7 +172,7 @@ $\varepsilon$却随磁场变小，约是原来的六十分之一。个数之比�
 
 这只是借用。激光介质靠外界不断供能，才维持得住反转，并没有到达:term[平衡态]{id="physics.thermal-physics.equilibrium-state"}。它的原子还有别的能级，拿另外两个能级的个数去换算，多半得到另一个数。没有哪一个温度管得住整个介质。
 
-那一节还说，:term[热平衡]{id="physics.thermal-physics.thermal-equilibrium"}（thermal equilibrium）时不会反转。那里说的是温度为正的热平衡。能单独当一个系统的核自旋，反转以后自己仍在平衡态里。
+那一节还说，:term[热平衡]{id="physics.thermal-physics.thermal-equilibrium"}（thermal equilibrium）时不会反转。那里说的是温度为正的热平衡。能单独当一个系统的:term[核自旋]{id="physics.quantum-mechanics.spin"}，反转以后自己仍在平衡态里。
 
 [卡诺定理与热力学温标](lesson:physics.thermal-physics.carnot-theorem)第 7 题说明，任何两个:term[热库]{id="physics.thermal-physics.heat-reservoir"}（heat reservoir）的:term[热力学温度]{id="physics.thermal-physics.thermodynamic-temperature"}同号，取正是规定。那里用到一步，:term[热机]{id="physics.thermal-physics.heat-engine"}（heat engine）一定要向低温热库放热。有了负温度的热库，这一步还成不成立，见第 7 题。
 
@@ -213,7 +213,7 @@ sliders:
 
 水里的氢原子核就是质子（proton）。在$1.0\,\mathrm T$的磁场里，它的两个能量相差${\varepsilon=2.82\times10^{-26}\,\mathrm J}$。
 
-1. 质子的自旋处在$300\,\mathrm K$时，两个能级上的个数相差多少？
+1. 质子的:term[自旋]{id="physics.quantum-mechanics.spin"}处在$300\,\mathrm K$时，两个能级上的个数相差多少？
 2. 设想磁场突然反向，大小不变，快得让质子来不及跟着转。反向以后，自旋的:term[温度]{id="physics.thermal-physics.temperature"}是多少？
 
 **为什么想到这么做**：温度和个数之比由:term[两能级系统]{id="physics.thermal-physics.two-level-system"}的那条定理连着。第 1 问由温度求比，第 2 问先看比怎样变，再求温度。
@@ -238,7 +238,7 @@ sliders:
 
 ### 例 2　两群核自旋混合
 
-氟化锂里有锂核和氟核。1958 年，阿布拉加姆（Anatole Abragam）和普罗克特（Warren Proctor）报告了一组实验。他们让这两群核自旋交换能量，看它们怎样到达同一个:term[温度]{id="physics.thermal-physics.temperature"}。
+氟化锂里有锂核和氟核。1958 年，阿布拉加姆（Anatole Abragam）和普罗克特（Warren Proctor）报告了一组实验。他们让这两群:term[核自旋]{id="physics.quantum-mechanics.spin"}交换能量，看它们怎样到达同一个:term[温度]{id="physics.thermal-physics.temperature"}。
 
 取一个简化的模型。两群自旋一样多，都是$N$个，$\varepsilon$也相同，和别的东西隔开。真的锂核大多是锂 7，有四个能级，$\varepsilon$也和氟核不同。
 
@@ -263,5 +263,5 @@ sliders:
 ## 常见误区
 
 - 「要到:term[负温度]{id="physics.thermal-physics.negative-temperature"}，得先冷到:term[绝对零度]{id="physics.thermal-physics.absolute-zero"}，再穿过去。」不对，正温度和负温度是在无穷大那里接上的。例 1 里，质子从$300\,\mathrm K$到$-300\,\mathrm K$，两个能级上的个数始终几乎一样多，离全在低能级的 0 K 远得很。
-- 「:term[温度]{id="physics.thermal-physics.temperature"}说的是分子平均动能的大小，动能不会是负的，所以没有负温度。」用平均动能说温度，管的是:term[理想气体]{id="physics.thermal-physics.ideal-gas"}这样的系统。核自旋的能量不是动能，它的温度由${\frac1T=\pdvc SU{V,N}}$来定，说的是加一份能量能换来多少熵。
+- 「:term[温度]{id="physics.thermal-physics.temperature"}说的是分子平均动能的大小，动能不会是负的，所以没有负温度。」用平均动能说温度，管的是:term[理想气体]{id="physics.thermal-physics.ideal-gas"}这样的系统。:term[核自旋]{id="physics.quantum-mechanics.spin"}的能量不是动能，它的温度由${\frac1T=\pdvc SU{V,N}}$来定，说的是加一份能量能换来多少熵。
 - 「拿温度计去碰那块氟化锂，会读出负的度数。」不会，处在负温度的只是核自旋。晶格仍在室温，温度计主要和晶格交换能量，读出的就是室温。

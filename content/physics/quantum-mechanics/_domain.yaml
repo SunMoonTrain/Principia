@@ -1847,3 +1847,30 @@ glossary:
       周期势里的粒子，标号集中在一处，受匀强、不为 0 的力$F$，不碰撞、不换能带时，平均位置来回运动，周期是$\frac h{|F|a}$，$a$是一格的长。
     definedIn: physics.quantum-mechanics.bloch-electrons
     anchor: def-bloch-oscillation
+  - id: physics.quantum-mechanics.matching-condition
+    zh: |
+      衔接条件
+    en: |
+      matching condition
+    brief: |
+      在势能跳跃的地方，把两边的定态波函数$\psi$接起来的条件。跳跃有限、两边质量一样时，$\psi$和$\psi'$都连续；在无限高的墙上，$\psi=0$。
+    definedIn: physics.quantum-mechanics.bound-states
+    anchor: thm-matching
+  - id: physics.quantum-mechanics.finite-square-well
+    zh: |
+      有限深方势阱
+    en: |
+      finite square well
+    brief: |
+      一维里，势能在宽$a$的一段里是一个常数，在两边都高出$V_0$的模型，$V_0>0$。粒子的质量里外一样时，至少有一个束缚态，个数有限。
+    definedIn: physics.quantum-mechanics.finite-well
+    anchor: def-finite-well
+  - id: physics.quantum-mechanics.periodic-boundary-condition
+    zh: |
+      周期性边界条件
+    en: |
+      periodic boundary condition
+    brief: |
+      把长$L$的一段首尾接成一圈，$x$和$x+L$当作同一点。晶体有$N$格、每格长$a$时，$L=Na$。只问内部的性质时，常用它代替真的边界。
+    definedIn: physics.quantum-mechanics.band-structure
+    anchor: def-periodic-boundary

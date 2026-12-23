@@ -75,7 +75,7 @@
   tolerance: { abs: 6.0e-5 }
   hints:
     - |
-      平面上平行移动是什么？也可以用:term[协变导数]{id="math.differential-geometry.covariant-derivative"}的坐标式列方程直接解。
+      平面上平行移动是什么？也可以用:term[协变导数]{id="math.differential-geometry.covariant-derivative"}的坐标公式列方程直接解。
     - |
       平面上平行移动就是平移，起点处${\vb r_\rho=(1,0)}$，终点处的向量还是$(1,0)$。在${\psi=\frac\pi3}$处，${\vb r_\rho=(\cos\psi,\sin\psi)}$，${\vb r_\psi=(-2\sin\psi,\ 2\cos\psi)}$。
     - |
@@ -85,7 +85,7 @@
       w^\rho=\cos\frac\pi3=\frac12,\qquad w^\psi=\frac{-2\sin\frac\pi3}{4}=-\frac{\sqrt3}4\approx-0.4330.
       $$
 
-      填$\bigl(\frac12,-\frac{\sqrt3}4\bigr)$。用坐标式也一样，方程是${(w^\rho)'-2w^\psi=0}$和${(w^\psi)'+\frac12w^\rho=0}$。解是${w^\rho=\cos t}$、${w^\psi=-\frac12\sin t}$。分量一直在变，向量在平面上却一点也没转。
+      填$\bigl(\frac12,-\frac{\sqrt3}4\bigr)$。用坐标公式也一样，方程是${(w^\rho)'-2w^\psi=0}$和${(w^\psi)'+\frac12w^\rho=0}$。解是${w^\rho=\cos t}$、${w^\psi=-\frac12\sin t}$。分量一直在变，向量在平面上却一点也没转。
   solution: |
     平面上平行移动就是平移，终点处的向量仍是$(1,0)$。终点处${\vb r_\rho=\bigl(\frac12,\frac{\sqrt3}2\bigr)}$，${\vb r_\psi=(-\sqrt3,\ 1)}$，两者垂直。所以
 
@@ -93,7 +93,7 @@
     w^\rho=\frac{(1,0)\cdot\vb r_\rho}{|\vb r_\rho|^2}=\frac12,\qquad w^\psi=\frac{(1,0)\cdot\vb r_\psi}{|\vb r_\psi|^2}=-\frac{\sqrt3}4\approx-0.4330.
     $$
 
-    分量变了，向量没变：变的是坐标方向。解坐标式的方程，得${w^\rho=\cos t}$、${w^\psi=-\frac12\sin t}$，结果一样。
+    分量变了，向量没变：变的是坐标方向。解坐标公式给出的方程，得${w^\rho=\cos t}$、${w^\psi=-\frac12\sin t}$，结果一样。
 
 - id: p4
   tier: medium
@@ -126,7 +126,7 @@
   statement: |
     设$\vb r(u^1,u^2)$是:term[局部参数化]{id="math.differential-geometry.local-parametrization"}，曲线是$\vb r\bigl(u^1(t),u^2(t)\bigr)$。沿它的两个切向量场记作${\vb v=\sum_iv^i\vb r_i}$、${\vb w=\sum_jw^j\vb r_j}$，各个函数导数连续。
 
-    （1）把讲解里:term[协变导数]{id="math.differential-geometry.covariant-derivative"}的坐标式证完整，每一步都写出来。
+    （1）把讲解里:term[协变导数]{id="math.differential-geometry.covariant-derivative"}的坐标公式证完整，每一步都写出来。
 
     （2）点积写成${\vb v\cdot\vb w=\sum_{i,j}g_{ij}v^iw^j}$。只用$g_{ij}$和:term[克里斯托费尔符号]{id="math.differential-geometry.christoffel-symbols"}的式子，不用$\vb n$，证明下式。
 
@@ -157,7 +157,7 @@
       \sum_k\Bigl((w^k)'+\sum_{i,j}\Gamma^k_{ij}(u^i)'w^j\Bigr)\vb r_k.
       $$
 
-      $\vb r_1$、$\vb r_2$、$\vb n$是一组基，投影到切平面就是只留切向部分，坐标式得证。
+      $\vb r_1$、$\vb r_2$、$\vb n$是一组基，投影到切平面就是只留切向部分，坐标公式得证。
 
       （2）由提示里的式子，$i$、$j$对调后相加，右边只剩$\partial_kg_{ij}$：
 
@@ -171,7 +171,7 @@
       (\vb v\cdot\vb w)'=\sum_{i,j,k}\partial_kg_{ij}\,(u^k)'v^iw^j+\sum_{i,j}g_{ij}\bigl((v^i)'w^j+v^i(w^j)'\bigr).
       $$
 
-      右边按坐标式展开，第一项是
+      右边按坐标公式展开，第一项是
 
       $$
       \frac{D\vb v}{\dd t}\cdot\vb w=\sum_{l,j}g_{lj}\Bigl((v^l)'+\sum_{k,i}\Gamma^l_{ki}(u^k)'v^i\Bigr)w^j,

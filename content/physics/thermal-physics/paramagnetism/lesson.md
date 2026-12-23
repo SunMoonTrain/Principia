@@ -21,7 +21,7 @@ status: reviewed
 
 ### 磁能和热能的比
 
-硫酸铜钾这类盐里，铜离子被别的离子和水分子隔开，每个带着一个磁矩（magnetic dipole moment）。磁矩的大小约是一个玻尔磁子（Bohr magneton），${\mu_{\mathrm B}\approx9.27\times10^{-24}\,\mathrm{J/T}}$。这一节的$\mu_{\mathrm B}$总是磁矩，不是:term[化学势]{id="physics.thermal-physics.chemical-potential"}（chemical potential）。
+硫酸铜钾这类盐里，铜离子被别的离子和水分子隔开，每个带着一个磁矩（magnetic dipole moment）。磁矩的大小约是一个:term[玻尔磁子]{id="physics.quantum-mechanics.bohr-magneton"}（Bohr magneton），${\mu_{\mathrm B}\approx9.27\times10^{-24}\,\mathrm{J/T}}$。这一节的$\mu_{\mathrm B}$总是磁矩，不是:term[化学势]{id="physics.thermal-physics.chemical-potential"}（chemical potential）。
 
 加上磁场$B$。设磁矩沿磁场方向的分量只能取两个值，$+\mu_{\mathrm B}$和$-\mu_{\mathrm B}$。这是量子力学的结论，见[自旋与泡利矩阵](lesson:physics.quantum-mechanics.spin)，这里当作模型的设定。磁矩可以指向任何方向的经典模型，见第 6 题。
 

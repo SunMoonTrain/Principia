@@ -23,7 +23,7 @@ status: reviewed
 
 [氢原子的能级](lesson:physics.quantum-mechanics.hydrogen-energy-levels)已经把:term[定态]{id="physics.quantum-mechanics.stationary-state"}（stationary state）写成了$\frac urY_l^m$。$u$也解出来了，只差前面的常数。这一节先给最低的两个:term[能级]{id="physics.quantum-mechanics.energy-level"}（energy level）补上常数，写出完整的:term[波函数]{id="physics.quantum-mechanics.wave-function"}（wave function），再看电子在哪里。
 
-模型照旧。质子当作一个点，只算静电吸引，不计自旋（spin）和相对论的修正。$r$是电子到质子的距离，$\mu$是两者的约化质量（reduced mass）。
+模型照旧。质子当作一个点，只算静电吸引，不计:term[自旋]{id="physics.quantum-mechanics.spin"}（spin）和相对论的修正。$r$是电子到质子的距离，$\mu$是两者的约化质量（reduced mass）。
 
 长度的单位也照旧用$a_\mu$。把质子当作不动时，它就是:term[玻尔半径]{id="physics.quantum-mechanics.bohr-radius"}（Bohr radius）$a_0$。两者只差约两千分之一，取三位有效数字都是$0.0529\,\mathrm{nm}$。这一节的式子里一律写$a_\mu$。
 
@@ -121,7 +121,7 @@ $$
 为什么要它：$D$铺在很宽的一段上，要有一个数说出它大致在哪里。边界情况：它不是平均距离，也不是「一半机会在里面」的那个半径。下面就看到，1s 的平均距离要大一半。
 
 ::anchor{id="thm-ground-state-radius"}
-**定理**　设氢原子处在:term[基态]{id="physics.quantum-mechanics.ground-state"}（ground state）1s，质子当作点电荷，不计自旋和相对论的修正。那么${D(r)=\frac{4r^2}{a_\mu^3}\,e^{-2r/a_\mu}}$。（1）$D$只在${r=a_\mu}$处取最大值。（2）${\expval r=\frac32a_\mu}$，${\expval{r^2}=3a_\mu^2}$，$r$的标准差（standard deviation）是${\sigma_r=\frac{\sqrt3}2a_\mu}$。
+**定理**　设氢原子处在:term[基态]{id="physics.quantum-mechanics.ground-state"}（ground state）1s，质子当作点电荷，不计:term[自旋]{id="physics.quantum-mechanics.spin"}和相对论的修正。那么${D(r)=\frac{4r^2}{a_\mu^3}\,e^{-2r/a_\mu}}$。（1）$D$只在${r=a_\mu}$处取最大值。（2）${\expval r=\frac32a_\mu}$，${\expval{r^2}=3a_\mu^2}$，$r$的标准差（standard deviation）是${\sigma_r=\frac{\sqrt3}2a_\mu}$。
 
 :::proof
 **证明**：${D=r^2R_{10}^2}$，代入$R_{10}$就是上面的式子。

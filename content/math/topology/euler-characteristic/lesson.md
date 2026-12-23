@@ -147,7 +147,7 @@ $S^2$是:term[豪斯多夫空间]{id="math.topology.hausdorff-space"}（Hausdorf
 
 环面和克莱因瓶的$\chi$都是$0$，要靠:term[可定向]{id="math.topology.orientable"}（orientable）分开。可定向是:term[拓扑性质]{id="math.topology.topological-property"}（topological property），克莱因瓶不可定向，环面可定向。这里用了两条没证全的定理：$\chi$与剖分无关只有思路，环面可定向是那一节不证的那一条。所以四种互不同胚，到这里也只有证明思路。
 
-以后[高斯-博内定理](lesson:math.differential-geometry.gauss-bonnet)（Gauss–Bonnet theorem）会说，$\chi$还管着光滑的闭曲面整体弯了多少。闭曲面除了这四种还有哪些，怎样用$\chi$和可定向性认出来，见[连通和与曲面分类](lesson:math.topology.surface-classification)。
+以后:term[高斯-博内定理]{id="math.differential-geometry.gauss-bonnet-theorem"}（Gauss–Bonnet theorem）会说，$\chi$还管着光滑的闭曲面[整体弯了多少](lesson:math.differential-geometry.gauss-bonnet#thm-gauss-bonnet)。闭曲面除了这四种还有哪些，怎样用$\chi$和可定向性认出来，见[连通和与曲面分类](lesson:math.topology.surface-classification)。
 
 ## 几何图像
 

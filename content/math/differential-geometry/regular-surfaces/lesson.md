@@ -38,7 +38,7 @@ $(\sin u\cos u,\sin u)$在$yz$平面上画出「8」字。$v$让它沿$x$轴平�
 ::anchor{id="def-regular-surface"}
 设$S\subseteq\R^3$。若对$S$的每一点$p$，都有以$p$为球心、不含球面的小球$B$，使$S$落在$B$里的部分恰好是某个$\vb r:U\to\R^3$（$U\subseteq\R^2$）的像，并且 (1) $U$的每一点周围都有小圆盘整个落在$U$里；(2) $\vb r$的各阶偏导数（partial derivative）都连续；(3) 处处$\vb r_u\times\vb r_v\ne\vb 0$；(4) $\vb r$是一一对应，把点送回参数的$\vb r^{-1}$也连续，就说$S$是:term[正则曲面]{id="math.differential-geometry.regular-surface"}（regular surface），$\vb r$是$S$在$p$附近的:term[局部参数化]{id="math.differential-geometry.local-parametrization"}（local parametrization）。
 
-白话说：$S$的每一点附近，都能用平面上的一块不折、不撕、不粘地铺满。就像地图册，一页只画一块地方，几页拼起来才是整个地球。
+白话说：$S$的每一点附近，都能用平面上的一块不折、不撕、不粘地铺满。就像地图集，一页只画一块地方，几页拼起来才是整个地球。
 
 为什么要这四条：
 

@@ -143,7 +143,7 @@ $$
 正、负载流子沿相反的方向漂移，受的磁力却朝同一侧。这一侧积累的电荷符号相反，电势差也就反号。
 :::
 
-1879 年，霍尔（Edwin Hall）在约翰斯·霍普金斯大学做研究生时，在金箔里发现了这个效应。后来的测量表明，多数金属里的载流子带负电。也有一些金属和许多半导体，电势差的符号像是正电荷在导电。这要用量子力学的能带理论（band theory）解释。
+1879 年，霍尔（Edwin Hall）在约翰斯·霍普金斯大学做研究生时，在金箔里发现了这个效应。后来的测量表明，多数金属里的载流子带负电。也有一些金属和许多半导体，电势差的符号像是正电荷在导电。这要用量子力学的:term[能带]{id="physics.quantum-mechanics.energy-band"}理论（band theory）[解释](lesson:physics.quantum-mechanics.bloch-electrons#def-hole)。
 
 半导体里的$n$比金属里小得多，电势差就大得多。所以用半导体做的霍尔元件（Hall sensor）能灵敏地测量磁场。
 
@@ -215,7 +215,7 @@ $$
 \frac{e\hbar}{2m_{\mathrm e}}\approx9.274\times10^{-24}\,\mathrm{J/T} .
 $$
 
-单位$\mathrm{J/T}$就是$\mathrm{A\,m^2}$。这个量叫作玻尔磁子（Bohr magneton），是原子磁矩的天然单位。
+单位$\mathrm{J/T}$就是$\mathrm{A\,m^2}$。这个量叫作:term[玻尔磁子]{id="physics.quantum-mechanics.bohr-magneton"}（Bohr magneton），是原子磁矩的天然单位。
 
 ## 常见误区
 

@@ -61,7 +61,7 @@ $$
 
 ### 过程能否自发进行
 
-参与过程的物体、:term[热库]{id="physics.thermal-physics.heat-reservoir"}合起来是一个:term[孤立系统]{id="physics.thermal-physics.isolated-system"}，它的:term[熵变]{id="physics.thermal-physics.entropy"}记作$\Delta S_{\text{总}}$。看总熵沿途怎样变：一路增加的过程能自发（spontaneous）进行，自己就能发生，快慢另说；一路不变的是:term[可逆过程]{id="physics.thermal-physics.reversible-process"}；有一段要减少的，不会发生。这和光学里的自发辐射（spontaneous emission）不是一回事。
+参与过程的物体、:term[热库]{id="physics.thermal-physics.heat-reservoir"}合起来是一个:term[孤立系统]{id="physics.thermal-physics.isolated-system"}，它的:term[熵变]{id="physics.thermal-physics.entropy"}记作$\Delta S_{\text{总}}$。看总熵沿途怎样变：一路增加的过程能自发（spontaneous）进行，自己就能发生，快慢另说；一路不变的是:term[可逆过程]{id="physics.thermal-physics.reversible-process"}；有一段要减少的，不会发生。这和光学里的:term[自发辐射]{id="physics.quantum-mechanics.spontaneous-emission"}（spontaneous emission）不是一回事。
 
 A、B 两个物体只和对方接触，各自:term[温度]{id="physics.thermal-physics.temperature"}均匀，A 的温度$T_{\mathrm A}$高于 B 的$T_{\mathrm B}$。A 把:term[热量]{id="physics.thermal-physics.heat"}$\delta Q$传给 B，两者的总熵变是
 

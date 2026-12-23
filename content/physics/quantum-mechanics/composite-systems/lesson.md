@@ -268,7 +268,7 @@ $$
 定理：设两个系统处在:term[纠缠]{id="physics.quantum-mechanics.entanglement"}（entanglement）的状态里，$\ket a$是 1 的任意一个归一化的矢量。那么测「1 是不是$\ket a$」，答「是」的概率小于 1。对 2 也一样。
 
 :::proof
-**证明**：「1 是不是$\ket a$」的算符是${\ket a\bra a\otimes1}$，「是」的本征值是 1。这个本征值的本征空间由$\ket a\ket\phi$这样的矢量组成，$\ket\phi$是 2 的任意矢量。
+**证明**：「1 是不是$\ket a$」的算符是${\ket a\bra a\otimes1}$，「是」的本征值是 1。这个本征值的:term[本征空间]{id="physics.quantum-mechanics.eigenspace"}（eigenspace）由$\ket a\ket\phi$这样的矢量组成，$\ket\phi$是 2 的任意矢量。
 
 假如答「是」的概率等于 1。由[读数确定的定理](lesson:physics.quantum-mechanics.measurement#thm-certain-reading)，整个状态就在这个本征空间里，是一个乘积。这和纠缠矛盾。1、2 对调，道理一样。
 :::

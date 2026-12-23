@@ -147,7 +147,7 @@ $$
 
 读法：不问它们从哪里来，只问交换起来守不守这三条规矩。
 
-为什么这样定义：由这三条推出的结论，凡是守规矩的都能用，不必一个一个重证。电子还有一种角动量，写不成$\hat{\vb r}\times\hat{\vb p}$，却守同样的规矩，叫作自旋（spin）。
+为什么这样定义：由这三条推出的结论，凡是守规矩的都能用，不必一个一个重证。电子还有一种角动量，写不成$\hat{\vb r}\times\hat{\vb p}$，却守同样的规矩，叫作:term[自旋]{id="physics.quantum-mechanics.spin"}（spin）。
 
 $\hat L^2$和各个分量对易，证明里也只用了这三条。所以$\hat J^2$和三个分量都对易。
 
@@ -449,7 +449,7 @@ $L^2$和$L_z$还不够。读到$l$、$m$，径向的函数仍可以随便。
 
 所以粒子被关在圆的势里，能级都分立、能量的本征态够用时，能量、$L^2$、$L_z$组成完全集。取定$l$，把能量从低到高编号，就有了第三个数$n$。氢原子的$n$另有编法，道理一样。
 
-边界情况：原子里的电子还可以被打飞，那时能量连续地变。所以$n$、$l$、$m$只给:term[束缚态]{id="physics.quantum-mechanics.bound-state"}（bound state）编号。电子又有自旋，还得添一个读数。
+边界情况：原子里的电子还可以被打飞，那时能量连续地变。所以$n$、$l$、$m$只给:term[束缚态]{id="physics.quantum-mechanics.bound-state"}（bound state）编号。电子又有:term[自旋]{id="physics.quantum-mechanics.spin"}，还得添一个读数。
 
 最后和 1913 年的玻尔（Niels Bohr）比一比。他[假设圆轨道的角动量是$n\hbar$](lesson:physics.quantum-mechanics.bohr-model)，$n$从 1 起，这叫:term[玻尔量子化条件]{id="physics.quantum-mechanics.bohr-quantization-condition"}（Bohr quantization condition）。照这一节，能量最低的状态${l=0}$，轨道角动量是 0，不是$\hbar$。
 

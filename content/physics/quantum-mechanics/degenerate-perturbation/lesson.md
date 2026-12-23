@@ -222,7 +222,7 @@ $$
 
 [中心势与径向方程](lesson:physics.quantum-mechanics.central-potentials)第 5 题把它写成$-q\mathcal Ez$，那里的$q$取$-e$，就是这里的式子。
 
-质子当作点电荷，不计自旋（spin）和相对论的修正。这时有四个状态，能量都是$-3.40\,\mathrm{eV}$，排成一列是
+质子当作点电荷，不计:term[自旋]{id="physics.quantum-mechanics.spin"}（spin）和相对论的修正。这时有四个状态，能量都是$-3.40\,\mathrm{eV}$，排成一列是
 
 $$
 \psi_{200},\quad\psi_{210},\quad\psi_{211},\quad\psi_{2,1,-1} .
@@ -296,7 +296,7 @@ ${r=2a_\mu}$以内，2s 的正负号相反，所以偏向另一边。这一份�
 
 :term[矩阵元]{id="physics.quantum-mechanics.matrix-element"}几乎不受影响，因为${n=2}$的状态到那里已经几乎是 0。
 
-第二，电场不能太弱。真实的 2s 和 2p 并不正好一样高。算上自旋和相对论的修正，${n=2}$分成靠得很近的几级，最多相差约$4.5\times10^{-5}\,\mathrm{eV}$，见[氢原子的精细结构](lesson:physics.quantum-mechanics.fine-structure)。
+第二，电场不能太弱。真实的 2s 和 2p 并不正好一样高。算上:term[自旋]{id="physics.quantum-mechanics.spin"}和相对论的修正，${n=2}$分成靠得很近的几级，最多相差约$4.5\times10^{-5}\,\mathrm{eV}$，见[氢原子的精细结构](lesson:physics.quantum-mechanics.fine-structure)。
 
 照「靠近」的办法，移动$3e\mathcal Ea_\mu$要远大于这个差，才能当作一样高。两者相等时，
 

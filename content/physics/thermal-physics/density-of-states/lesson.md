@@ -216,7 +216,7 @@ $$
 | 光 | 两个互相垂直的偏振 | 2 |
 | 固体里的声波 | 一个纵的，两个横的 | 3，波速不同要分别数 |
 | 空气里的声波 | 只有纵的 | 1 |
-| 电子 | 自旋（spin）的两个取向 | 2 |
+| 电子 | :term[自旋]{id="physics.quantum-mechanics.spin"}（spin）的两个取向 | 2 |
 | 氦-4 原子（内部能量最低） | 没有别的方式 | 1 |
 
 光为什么是两种，见[真空中的电磁波](lesson:physics.electromagnetism.em-waves)。电子为什么是两种，见[自旋](lesson:physics.quantum-mechanics.spin)。这里都当作已知。

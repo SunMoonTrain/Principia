@@ -81,7 +81,7 @@ $$
 
 这一条是假设，不是从${\hat{\vb L}=\hat{\vb r}\times\hat{\vb p}}$推出来的。自旋没有用位置和动量去拼。所以轨道运动里排除半整数的理由，管不到它。
 
-为什么这样假设：两条银线要一份${j=\frac12}$的角动量，轨道给不出，只好让粒子自己带着。它守的还是那三个对易关系，写出来是${\comm{\hat S_x}{\hat S_y}=i\hbar\hat S_z}$和轮换得到的两式。状态空间是有限维的，这三式对每个状态成立，就合[一般的定义](lesson:physics.quantum-mechanics.angular-momentum#def-general-angular-momentum)。那一节推出的结论，在这里都能用。
+为什么这样假设：两条银线要一份${j=\frac12}$的角动量，轨道给不出，只好让粒子自己带着。它守的还是那三个对易关系，写出来是${\comm{\hat S_x}{\hat S_y}=i\hbar\hat S_z}$和轮换得到的两式。状态空间是有限维的，这三式对每个状态成立，就合[一般的定义](lesson:physics.quantum-mechanics.angular-momentum#def-general-angular-momentum)。那一节里只靠厄米和对易关系推出的结论，在这里都能用。
 
 边界情况：
 
@@ -122,7 +122,7 @@ $$
 把$\ket\uparrow$排在第一，写成矩阵。每一列是一个基矢变成的样子。$\frac\hbar2$处处都有，提到外面去。
 
 ::anchor{id="def-pauli-matrices"}
-对自旋$\frac12$，写${\hat{\vb S}=\frac\hbar2\hat{\boldsymbol\sigma}}$。取自旋朝上、朝下的$\ket\uparrow$、$\ket\downarrow$作基，$\ket\uparrow$排第一，相位配成${(\hat S_x+i\hat S_y)\ket\downarrow=\hbar\ket\uparrow}$。这时$\hat{\boldsymbol\sigma}$的三个分量，矩阵是${\hat\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix}}$，${\hat\sigma_y=\begin{pmatrix}0&-i\\i&0\end{pmatrix}}$，${\hat\sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}}$，叫作:term[泡利矩阵]{id="physics.quantum-mechanics.pauli-matrices"}（Pauli matrices）。
+对:term[自旋]{id="physics.quantum-mechanics.spin"}$\frac12$，写${\hat{\vb S}=\frac\hbar2\hat{\boldsymbol\sigma}}$。取自旋朝上、朝下的$\ket\uparrow$、$\ket\downarrow$作基，$\ket\uparrow$排第一，相位配成${(\hat S_x+i\hat S_y)\ket\downarrow=\hbar\ket\uparrow}$。这时$\hat{\boldsymbol\sigma}$的三个分量，矩阵是${\hat\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix}}$，${\hat\sigma_y=\begin{pmatrix}0&-i\\i&0\end{pmatrix}}$，${\hat\sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}}$，叫作:term[泡利矩阵]{id="physics.quantum-mechanics.pauli-matrices"}（Pauli matrices）。
 
 读法：测$\hat\sigma_z$，就是问朝上还是朝下，读数是 1 或$-1$。另两个问的是沿$x$、沿$y$。
 

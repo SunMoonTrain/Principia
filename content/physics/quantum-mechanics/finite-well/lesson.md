@@ -37,7 +37,7 @@ status: reviewed
 这一节把墙里、墙外当作一样，这是近似。不一样时衔接的办法要改，能量差多少见例 1。
 
 ::anchor{id="def-finite-well"}
-设$a$、$V_0$是正的常数。质量为$m$的粒子沿直线运动，势能在${|x|<\frac a2}$里是 0，在别处是$V_0$。这样的势能叫作宽$a$、深$V_0$的有限深方势阱（finite square well）。
+设$a$、$V_0$是正的常数。质量为$m$的粒子沿直线运动，势能在${|x|<\frac a2}$里是 0，在别处是$V_0$。这样的势能叫作宽$a$、深$V_0$的:term[有限深方势阱]{id="physics.quantum-mechanics.finite-square-well"}（finite square well）。
 
 读法：中间一段平地，两边各上一级台阶，台阶一直平铺到无穷远。
 
@@ -110,10 +110,10 @@ $$
 $z$随能量变，它是正弦或余弦从正中间走到墙边，一共走过的角度。$z_0$不随能量变，它把阱的宽、深和粒子的质量合成了一个数。由$k$、$\kappa$的定义，${\frac{\kappa a}2=\sqrt{z_0^2-z^2}}$。
 
 ::anchor{id="thm-finite-well"}
-定理：设有限深方势阱宽$a$、深$V_0$，粒子的质量$m$里外相同，能量从阱底量起，${z_0=\frac a2\cdot\frac{\sqrt{2mV_0}}\hbar}$。对${z>0}$，${E=\frac{2\hbar^2z^2}{ma^2}}$是束缚态的能量，当且仅当${z<z_0}$，而且下面两式有一个成立。一个是${z\tan z=\sqrt{z_0^2-z^2}}$，这时宇称是偶的。另一个是${-z\cot z=\sqrt{z_0^2-z^2}}$，这时宇称是奇的。
+定理：设:term[有限深方势阱]{id="physics.quantum-mechanics.finite-square-well"}宽$a$、深$V_0$，粒子的质量$m$里外相同，能量从阱底量起，${z_0=\frac a2\cdot\frac{\sqrt{2mV_0}}\hbar}$。对${z>0}$，${E=\frac{2\hbar^2z^2}{ma^2}}$是束缚态的能量，当且仅当${z<z_0}$，而且下面两式有一个成立。一个是${z\tan z=\sqrt{z_0^2-z^2}}$，这时宇称是偶的。另一个是${-z\cot z=\sqrt{z_0^2-z^2}}$，这时宇称是奇的。
 
 :::proof
-**证明**：${0<E<V_0}$就是${0<z<z_0}$。$V$在${x=\frac a2}$的跳跃是有限的。由[衔接条件](lesson:physics.quantum-mechanics.bound-states#thm-matching)（matching conditions）（1），$\psi$和$\psi'$在那里都连续。
+**证明**：${0<E<V_0}$就是${0<z<z_0}$。$V$在${x=\frac a2}$的跳跃是有限的。由:term[衔接条件]{id="physics.quantum-mechanics.matching-condition"}（matching conditions）（1），$\psi$和$\psi'$在那里[都连续](lesson:physics.quantum-mechanics.bound-states#thm-matching)。
 
 偶的：阱里是$A\cos kx$，右边墙里是$Be^{-\kappa(x-a/2)}$。两个条件是
 
@@ -139,7 +139,7 @@ $\cos z$不会是 0。不然${B=0}$，由后一式$A$也得是 0，$\psi$就处�
 左边是$z\tan z$和$-z\cot z$，它们对每个阱都一样。右边是半径为$z_0$的一段圆弧，阱的宽、深和质量只管圆弧有多大，见几何图像。
 
 ::anchor{id="thm-finite-well-levels"}
-定理（一共有几个）：设有限深方势阱宽$a$、深$V_0$，两边的墙一样高，粒子的质量$m$里外相同，能量$E$从阱底量起，${k=\frac{\sqrt{2mE}}\hbar}$，${z_0=\frac a2\cdot\frac{\sqrt{2mV_0}}\hbar}$。:term[束缚态]{id="physics.quantum-mechanics.bound-state"}的个数，是不小于$\frac{2z_0}\pi$的最小整数，所以至少有一个。从低到高的第$n$个，${z=\frac{ka}2}$在$\frac{(n-1)\pi}2$和$\frac{n\pi}2$之间，两头都不取。$n$是奇数时:term[宇称]{id="physics.quantum-mechanics.parity"}是偶的，$n$是偶数时是奇的。
+定理（一共有几个）：设:term[有限深方势阱]{id="physics.quantum-mechanics.finite-square-well"}宽$a$、深$V_0$，两边的墙一样高，粒子的质量$m$里外相同，能量$E$从阱底量起，${k=\frac{\sqrt{2mE}}\hbar}$，${z_0=\frac a2\cdot\frac{\sqrt{2mV_0}}\hbar}$。:term[束缚态]{id="physics.quantum-mechanics.bound-state"}的个数，是不小于$\frac{2z_0}\pi$的最小整数，所以至少有一个。从低到高的第$n$个，${z=\frac{ka}2}$在$\frac{(n-1)\pi}2$和$\frac{n\pi}2$之间，两头都不取。$n$是奇数时:term[宇称]{id="physics.quantum-mechanics.parity"}是偶的，$n$是偶数时是奇的。
 
 :::proof
 **证明**：把正半轴每隔$\frac\pi2$分一段，第$n$段是${\frac{(n-1)\pi}2<z<\frac{n\pi}2}$。
@@ -184,7 +184,7 @@ $z_0$正好是$\frac\pi2$的整数倍时，要单独看。比如${z_0=\pi}$，�
 讲:term[无限深方势阱]{id="physics.quantum-mechanics.infinite-square-well"}时，规定了墙上和墙外${\psi=0}$，又允许$\psi'$在墙上跳。当时说，这是高墙的极限。现在可以算了。
 
 ::anchor{id="thm-high-wall"}
-定理：设有限深方势阱宽$a$、深$V_0$，正中间在${x=0}$，粒子的质量$m$里外相同，能量从阱底量起。$m$、$a$和编号$n$取定，让${V_0\to+\infty}$。$V_0$够大时，有第$n$个:term[束缚态]{id="physics.quantum-mechanics.bound-state"}，把它:term[归一化]{id="physics.quantum-mechanics.normalization"}。那么它的能量趋于$\frac{n^2\pi^2\hbar^2}{2ma^2}$，${\psi\bigl(\pm\frac a2\bigr)}$趋于 0，在墙里找到粒子的概率也趋于 0。
+定理：设:term[有限深方势阱]{id="physics.quantum-mechanics.finite-square-well"}宽$a$、深$V_0$，正中间在${x=0}$，粒子的质量$m$里外相同，能量从阱底量起。$m$、$a$和编号$n$取定，让${V_0\to+\infty}$。$V_0$够大时，有第$n$个:term[束缚态]{id="physics.quantum-mechanics.bound-state"}，把它:term[归一化]{id="physics.quantum-mechanics.normalization"}。那么它的能量趋于$\frac{n^2\pi^2\hbar^2}{2ma^2}$，${\psi\bigl(\pm\frac a2\bigr)}$趋于 0，在墙里找到粒子的概率也趋于 0。
 
 :::proof
 **证明**：$n$是奇数时，把${z\tan z=\sqrt{z_0^2-z^2}}$两边平方，用${1+\tan^2z=\frac1{\cos^2z}}$整理。$n$是偶数时同样做。得到
@@ -206,7 +206,7 @@ $z$总小于$\frac{n\pi}2$，$z_0$趋于无穷大，所以右边趋于 0。在�
 
 $V_0$有限时，$\psi'$是连续的，墙里一侧也从这个斜率开始。再往里走几个$\frac1\kappa$，它就几乎降到 0。墙越高，这一段变化挤在越短的距离里。到了极限，它就成了墙上的一个跳跃。
 
-[衔接条件](lesson:physics.quantum-mechanics.bound-states#thm-matching)并没有被推翻。它说$\psi'$连续，是有前提的：$|V|$不超过同一个数。$V_0$趋于无穷大时，没有这样的数。
+:term[衔接条件]{id="physics.quantum-mechanics.matching-condition"}并没有被推翻。它说$\psi'$连续，是[有前提的](lesson:physics.quantum-mechanics.bound-states#thm-matching)：$|V|$不超过同一个数。$V_0$趋于无穷大时，没有这样的数。
 
 ![三栏，都是基态波函数的右半边，从正中间画到墙里，墙里涂成浅灰。三条曲线在正中间一样高。左栏标 z₀ = 3，曲线到墙边还有峰高的四成，在墙里慢慢变小，画到边上还没有降到 0。中栏标 z₀ = 9，曲线到墙边只剩峰高的一成多，进墙以后很快贴近横轴。右栏标墙无限高，曲线斜着降到墙边正好是 0，在那里折成一个尖角，墙里一直是 0](walls.svg)
 
@@ -221,7 +221,7 @@ $V_0$有限时，$\psi'$是连续的，墙里一侧也从这个斜率开始。�
 把强度$\alpha$取成阱的面积$V_0a$。那个:term[$\delta$势阱]{id="physics.quantum-mechanics.delta-potential-well"}的$\kappa$，换成这里的字母，记作$\kappa_\delta$。
 
 ::anchor{id="thm-shallow-well"}
-定理：设有限深方势阱宽$a$、深$V_0$，粒子的质量$m$里外相同，${\kappa_\delta=\frac{mV_0a}{\hbar^2}}$，${s=\kappa_\delta a}$。${s\le\frac{\pi^2}2}$时，恰有一个:term[束缚态]{id="physics.quantum-mechanics.bound-state"}。${s\to0}$时，它的能量从阱口往下量是${V_0-E=\frac{\hbar^2\kappa_\delta^2}{2m}\bigl(1-\frac23s+r\bigr)}$，其中${\frac rs\to0}$。
+定理：设:term[有限深方势阱]{id="physics.quantum-mechanics.finite-square-well"}宽$a$、深$V_0$，粒子的质量$m$里外相同，${\kappa_\delta=\frac{mV_0a}{\hbar^2}}$，${s=\kappa_\delta a}$。${s\le\frac{\pi^2}2}$时，恰有一个:term[束缚态]{id="physics.quantum-mechanics.bound-state"}。${s\to0}$时，它的能量从阱口往下量是${V_0-E=\frac{\hbar^2\kappa_\delta^2}{2m}\bigl(1-\frac23s+r\bigr)}$，其中${\frac rs\to0}$。
 
 :::proof
 **证明**：由$z_0$的定义，${z_0^2=\frac s2}$。${s\le\frac{\pi^2}2}$就是${z_0\le\frac\pi2}$，所以只有第 1 段里有一个束缚态。
@@ -353,7 +353,7 @@ $$
 
 $V_0$有多大？两者相距超过$R$的概率是多少？为什么从没见过氘核的:term[激发态]{id="physics.quantum-mechanics.excited-state"}（excited state）？
 
-**为什么想到这么做**：${u(0)=0}$像是在 0 处立了一堵无限高的墙。宽$2R$的有限深方势阱里，奇的:term[束缚态]{id="physics.quantum-mechanics.bound-state"}在正中间本来就是 0。取它的右半边，正是这里的$u$。所以只要奇的那一族。
+**为什么想到这么做**：${u(0)=0}$像是在 0 处立了一堵无限高的墙。宽$2R$的:term[有限深方势阱]{id="physics.quantum-mechanics.finite-square-well"}里，奇的:term[束缚态]{id="physics.quantum-mechanics.bound-state"}在正中间本来就是 0。取它的右半边，正是这里的$u$。所以只要奇的那一族。
 
 **推导**：拆开要$2.22\,\mathrm{MeV}$，就是${V_0-E=2.22\,\mathrm{MeV}}$。阱宽是$2R$，所以${z=kR}$，
 
@@ -379,7 +379,7 @@ $$
 
 还剩两类。一类和方向有关。在同一个阱里，深度要超过约$93\,\mathrm{MeV}$，才有这样的束缚态（这里不证）。$34\,\mathrm{MeV}$也不够。
 
-另一类，是两个核子的自旋（spin）换一种配法。力和自旋的配法有关，$34\,\mathrm{MeV}$这个深度，只管氘核那一种配法。换了以后，吸引要弱一些。
+另一类，是两个核子的:term[自旋]{id="physics.quantum-mechanics.spin"}（spin）换一种配法。力和自旋的配法有关，$34\,\mathrm{MeV}$这个深度，只管氘核那一种配法。换了以后，吸引要弱一些。
 
 实验说，这时一个束缚态也没有，虽然只差一点就束缚得住。这一条这里当已知。
 

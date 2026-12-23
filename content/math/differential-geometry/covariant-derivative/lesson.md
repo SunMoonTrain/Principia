@@ -68,7 +68,7 @@ $$
 :::proof
 **证明思路**：(1) 在一个:term[局部参数化]{id="math.differential-geometry.local-parametrization"}里，平行的条件是$w^1$、$w^2$的线性方程组，系数连续。由[一阶线性方程组](lesson:math.ode.first-order-systems#thm-linear-system-space)一节「解的结构」那条定理，解在整个区间上唯一存在。跨几块参数化时分段接上。
 
-(2) 导数的法向部分和切向量垂直，点乘时可以去掉，所以
+(2) 导数的法向部分和:term[切向量]{id="math.differential-geometry.tangent-vector"}（tangent vector）垂直，点乘时可以去掉，所以
 
 $$
 (\vb v\cdot\vb w)'=\frac{D\vb v}{\dd t}\cdot\vb w+\vb v\cdot\frac{D\vb w}{\dd t}=0.
@@ -93,7 +93,7 @@ $$
 读法：:term[局部等距]{id="math.differential-geometry.local-isometry"}（local isometry）把一块曲面搬到另一块上，:term[平行移动]{id="math.differential-geometry.parallel-transport"}跟着搬过去。
 
 :::proof
-**证明思路**：两边的$\Gamma^k_{ij}$由同样的第一基本形式算出，坐标式一样。
+**证明思路**：两边的$\Gamma^k_{ij}$由同样的第一基本形式算出，坐标公式一样。
 :::
 
 圆柱面和平面局部等距，见[第一基本形式](lesson:math.differential-geometry.first-fundamental-form)一节。去掉一条母线（generatrix）的圆锥面和扇形也是，见那一节第 6 题。在它们上面，平行移动就是展开图上的平移。
@@ -124,7 +124,7 @@ $$
 
 把地球看成半径为$a$的球，用余纬（colatitude）$\theta$和经度$\varphi$作参数。设想你举着开头那支箭，沿纬线${\theta=\theta_0}$往东走，${\varphi=t}$。箭相对正南、正东怎样转？在北纬$60^\circ$呢？
 
-**为什么想到这么做**：用:term[协变导数]{id="math.differential-geometry.covariant-derivative"}的坐标式。$\Gamma^k_{ij}$在[曲面上的克里斯托费尔符号](lesson:math.differential-geometry.christoffel-symbols)例 2 里算过。
+**为什么想到这么做**：用:term[协变导数]{id="math.differential-geometry.covariant-derivative"}的坐标公式。$\Gamma^k_{ij}$在[曲面上的克里斯托费尔符号](lesson:math.differential-geometry.christoffel-symbols)例 2 里算过。
 
 **推导**：不为零的只有${\Gamma^\theta_{\varphi\varphi}=-\sin\theta\cos\theta}$和${\Gamma^\varphi_{\theta\varphi}=\Gamma^\varphi_{\varphi\theta}=\cot\theta}$。沿纬线${\theta'=0}$、${\varphi'=1}$，所以${\vb w=w^\theta\vb r_\theta+w^\varphi\vb r_\varphi}$平行的条件是
 

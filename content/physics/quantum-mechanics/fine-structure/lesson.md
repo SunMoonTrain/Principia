@@ -409,7 +409,7 @@ $$
 
 ### 例 2　$\mathrm H_\alpha$为什么是两条
 
-现在回答开头的问题。氢原子从${n=3}$落到${n=2}$，要守一条选择定则（selection rule）。它说$l$变化正好 1，$j$变化不超过 1，这里都当已知。
+现在回答开头的问题。氢原子从${n=3}$落到${n=2}$，要守一条:term[选择定则]{id="physics.quantum-mechanics.selection-rule"}（selection rule）。它说$l$变化正好 1，$j$变化不超过 1，这里都当已知。
 
 $l$的一条，来历见[原子的辐射跃迁与选择定则](lesson:physics.quantum-mechanics.radiative-transitions)。$j$的一条那里没有讲。它的道理是，这样发光时，光带走的角动量相当于${l=1}$的一份。照[角动量的耦合](lesson:physics.quantum-mechanics.adding-angular-momenta#thm-angular-momentum-addition)，$j$也就至多差 1。
 

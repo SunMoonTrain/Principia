@@ -327,7 +327,7 @@ $\rho$处处不变号时，$\sqrt{\expval{r^2}}$叫作这团电荷的方均根�
 
 势能处处反号，$f$也只是反号，$|f|^2$一点不变。所以光看玻恩近似的截面，分不出吸引和排斥。
 
-还有一笔账对不上。散射开的粒子，是从正前方的束里拿出来的。$f$在正前方的虚部应当记下这一笔，玻恩近似给出的却是 0。这笔账见[分波法](lesson:physics.quantum-mechanics.partial-waves)里的光学定理（optical theorem）。
+还有一笔账对不上。散射开的粒子，是从正前方的束里拿出来的。$f$在正前方的虚部应当记下这一笔，玻恩近似给出的却是 0。这笔账见[分波法](lesson:physics.quantum-mechanics.partial-waves)里的:term[光学定理]{id="physics.quantum-mechanics.optical-theorem"}（optical theorem）。
 
 ## 几何图像
 

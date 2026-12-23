@@ -187,7 +187,7 @@
     （3）船从赤道出发，沿${\alpha=45^\circ}$的恒向线一直开向北极。[第一基本形式](lesson:math.differential-geometry.first-fundamental-form)第 3 题算过，航程是有限的。把一路上的$\kappa_g$对弧长积分，累计往左拐了多少？
   hints:
     - |
-      （1）用:term[协变导数]{id="math.differential-geometry.covariant-derivative"}的坐标式，$\Gamma^k_{ij}$用[曲面上的克里斯托费尔符号](lesson:math.differential-geometry.christoffel-symbols)例 2 的。注意$\vb e_\varphi$的分量$\frac1{a\sin\theta}$沿曲线在变。
+      （1）用:term[协变导数]{id="math.differential-geometry.covariant-derivative"}的坐标公式，$\Gamma^k_{ij}$用[曲面上的克里斯托费尔符号](lesson:math.differential-geometry.christoffel-symbols)例 2 的。注意$\vb e_\varphi$的分量$\frac1{a\sin\theta}$沿曲线在变。
 
       （2）把单位切向量写成$\vb e_\theta$、$\vb e_\varphi$的组合，系数是常数。（3）把$\kappa_g\,\dd s$写成$\theta$的式子。
     - |
@@ -277,7 +277,7 @@
 
       （2）由例 1，余纬$\theta_0$的纬线有${\kappa_g=\frac{\cot\theta_0}a}$。取${\cot\theta_0=ac}$，把球转一转，让这样的一个小圆过出发点、和出发的方向相切，圆心在车的左手边。和测地线一样，给定起点和方向，测地曲率是常数的曲线只有一条，这里不证。所以车沿这个小圆跑，会回到出发点。
 
-      小圆的周长是${2\pi a\sin\theta_0=\frac{2\pi a}{\sqrt{1+a^2c^2}}}$。$c$很小时它接近大圆，周长接近$2\pi a$。平地上$c$很小时，圆会大得没边；在球上却不会超过一个大圆。$c$很大时，小圆的半径约$\frac1c$，和平地上差不多。
+      小圆的周长是${2\pi a\sin\theta_0=\frac{2\pi a}{\sqrt{1+a^2c^2}}}$。$c$很小时它接近大圆，周长接近$2\pi a$。平地上$c$很小时，圆会大得没边，在球上却不会超过一个大圆。$c$很大时，小圆的半径约$\frac1c$，和平地上差不多。
 
       （3）摊平后，测地曲率不变号的路线是平面上半径$\frac1c$的圆。卷回去是一条闭曲线，车会回到出发点。$c$很小时，这个圆比圆柱的周长大得多。卷回去，路线绕着圆柱转很多圈，先往上、再往下，上下跨度约$\frac2c$，还和自己交叉很多次。
   reference: |

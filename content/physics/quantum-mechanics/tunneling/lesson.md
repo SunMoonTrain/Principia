@@ -54,11 +54,11 @@ $$
 \psi=Fe^{-\kappa x}+Ge^{\kappa x},\qquad 0<x<a .
 $$
 
-[有限深方势阱](lesson:physics.quantum-mechanics.finite-well)里，右边的墙一直延伸到无穷远，$e^{\kappa x}$会涨到无穷大，只好丢掉。这里的墙到$a$为止。在有限的一段里，$e^{\kappa x}$总是有限的，没有理由丢掉它。
+:term[有限深方势阱]{id="physics.quantum-mechanics.finite-square-well"}（finite square well）里，右边的墙[一直延伸到无穷远](lesson:physics.quantum-mechanics.finite-well)，$e^{\kappa x}$会涨到无穷大，只好丢掉。这里的墙到$a$为止。在有限的一段里，$e^{\kappa x}$总是有限的，没有理由丢掉它。
 
 不但不必丢，而且丢不得。墙右边只有往右走的波$Ce^{ikx}$，所以那里${\frac{\psi'}\psi=ik}$，是虚数。墙里要是只有$e^{-\kappa x}$，这个比就是$-\kappa$，是实数。两边在$a$处接不上。
 
-能不能过去，这时已经看得出来了。在$a$处，:term[波函数]{id="physics.quantum-mechanics.wave-function"}（wave function）和它的导数都要连续，见[衔接条件](lesson:physics.quantum-mechanics.bound-states#thm-matching)（matching conditions）。
+能不能过去，这时已经看得出来了。在$a$处，:term[波函数]{id="physics.quantum-mechanics.wave-function"}（wave function）和它的导数[都要连续](lesson:physics.quantum-mechanics.bound-states#thm-matching)，这就是:term[衔接条件]{id="physics.quantum-mechanics.matching-condition"}（matching conditions）。
 
 要是${C=0}$，墙的右边缘上，$\psi$和$\psi'$就都是 0。往左解回去，$\psi$处处是 0，根本没有粒子射来。所以$C$不是 0，总有一份波到了墙的右边。
 
@@ -72,7 +72,7 @@ $$
 :::proof
 **证明思路**：$\sinh$是[双曲正弦](lesson:math.calculus.hyperbolic-functions#def-hyperbolic)（hyperbolic sine）。右边的波形式最简单，从那里往左推。
 
-右边是$Ce^{ikx}$，它在$a$处的值和斜率都由$C$定。墙里的两个系数，就由$a$处的两个衔接条件定出来。再走到 0 处，又有两个条件，定出左边的$A$和$B$。
+右边是$Ce^{ikx}$，它在$a$处的值和斜率都由$C$定。墙里的两个系数，就由$a$处的两个:term[衔接条件]{id="physics.quantum-mechanics.matching-condition"}定出来。再走到 0 处，又有两个条件，定出左边的$A$和$B$。
 
 四个条件，解四个未知数和$C$的比。得到
 
@@ -104,7 +104,7 @@ $$
 - 能量高于垒顶时，粒子也可能弹回一部分。过去的那一部分不叫隧穿。
 - 电子伸进墙里，墙外却再没有势能低于$E$的地方，也不叫隧穿。它没有另一边可去，只有伸进去的一截。
 
-第二条正是有限深方势阱里的:term[束缚态]{id="physics.quantum-mechanics.bound-state"}（bound state）。把它的墙改成有尽头的，墙外势能又降回阱底那么低，情形就变了。
+第二条正是:term[有限深方势阱]{id="physics.quantum-mechanics.finite-square-well"}里的:term[束缚态]{id="physics.quantum-mechanics.bound-state"}（bound state）。把它的墙改成有尽头的，墙外势能又降回阱底那么低，情形就变了。
 
 束缚态的能量[要高于势能的最低处](lesson:physics.quantum-mechanics.bound-states#thm-energy-above-minimum)，又[要低于远处的势能](lesson:physics.quantum-mechanics.bound-states#thm-bound-below-far)。现在两者一样低，一个束缚态也没有了。放在阱里的电子，等得够久总会跑掉。
 
@@ -205,7 +205,7 @@ $t$不长时，它约是$\bigl(\frac{(E_2-E_1)t}{2\hbar}\bigr)^2$，正比于能
 $V_0$是负数时，中间是一个坑，两边没有墙。粒子从坑上面飞过，照样可能弹回。
 
 ::anchor{id="def-resonant-transmission"}
-方势垒或方阱宽$a$，中间一段的势能是$V_0$，两边是 0。粒子的能量$E$比中间和两边都高，${k_2=\frac{\sqrt{2m(E-V_0)}}\hbar}$。$k_2a$正好是$\pi$的正整数倍时，${T=1}$，一点也不弹回。这叫作共振透射（resonant transmission）。
+方势垒或:term[方阱]{id="physics.quantum-mechanics.finite-square-well"}宽$a$，中间一段的势能是$V_0$，两边是 0。粒子的能量$E$比中间和两边都高，${k_2=\frac{\sqrt{2m(E-V_0)}}\hbar}$。$k_2a$正好是$\pi$的正整数倍时，${T=1}$，一点也不弹回。这叫作共振透射（resonant transmission）。
 
 读法：中间这一段，正好放得下整数个半波长。
 
@@ -298,7 +298,7 @@ $$
 
 （2）有一类闪存（flash memory），把电子关在一小块硅里，四周都是绝缘层。最薄的一面是二氧化硅，厚约$8\,\mathrm{nm}$。关得住十年吗？
 
-**为什么想到这么做**：里外质量不同，墙边的衔接条件要改，系数$\frac{16E(V_0-E)}{V_0^2}$就不能照用了。墙里的方程没有变，$\psi$仍旧按$e^{-\kappa x}$变小，$\kappa$用墙里的质量。所以只有指数能直接用，拿它看数量级。
+**为什么想到这么做**：里外质量不同，墙边的:term[衔接条件]{id="physics.quantum-mechanics.matching-condition"}要改，系数$\frac{16E(V_0-E)}{V_0^2}$就不能照用了。墙里的方程没有变，$\psi$仍旧按$e^{-\kappa x}$变小，$\kappa$用墙里的质量。所以只有指数能直接用，拿它看数量级。
 
 **推导**：（1）质量减半，$\frac{\hbar^2}{2m}$加倍，
 
@@ -331,5 +331,5 @@ $$
 
 ## 常见误区
 
-- 「粒子先向真空借一点能量，翻过墙，出来再还。」这一节的状态，能量从头到尾是同一个确定的$E$，没有哪一步高过垒顶。$T$是由方程和衔接条件算出来的，用不着借。也有人问，粒子在:term[垒]{id="physics.quantum-mechanics.potential-barrier"}里花了多少时间，这没有公认的答案，这里不讲。
+- 「粒子先向真空借一点能量，翻过墙，出来再还。」这一节的状态，能量从头到尾是同一个确定的$E$，没有哪一步高过垒顶。$T$是由方程和:term[衔接条件]{id="physics.quantum-mechanics.matching-condition"}算出来的，用不着借。也有人问，粒子在:term[垒]{id="physics.quantum-mechanics.potential-barrier"}里花了多少时间，这没有公认的答案，这里不讲。
 - 「$T$很小，就可以当作 0。」要看撞了多少次。设${T=10^{-9}}$，电子每秒撞墙$10^{13}$次，每秒就有约一万次过去的机会，它一秒也待不住。例 2 的$8\,\mathrm{nm}$能当作 0，是因为乘上撞墙的次数以后，仍旧小得可以不计。

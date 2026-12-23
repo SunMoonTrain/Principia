@@ -108,7 +108,7 @@ $$
 再看读数确定的状态。先给一个名字。
 
 ::anchor{id="def-eigenspace"}
-设厄米算符$\hat A$的一组本征态组成状态空间的正交规范基，$a$是一个本征值。这组基里属于$a$的那些本征态，它们展开出来的全部矢量（有无穷多个时，包括按长度收敛的无穷和），叫作$a$的本征空间（eigenspace）。
+设厄米算符$\hat A$的一组本征态组成状态空间的正交规范基，$a$是一个本征值。这组基里属于$a$的那些本征态，它们展开出来的全部矢量（有无穷多个时，包括按长度收敛的无穷和），叫作$a$的:term[本征空间]{id="physics.quantum-mechanics.eigenspace"}（eigenspace）。
 
 读法：本征空间收齐了「读数一定是$a$」的状态，外加零矢量。数学里叫[特征空间](lesson:math.linear-algebra.eigenvalues#def-characteristic-polynomial)（eigenspace）。
 
@@ -131,7 +131,7 @@ $$
 
 读法：处在本征态里，读数次次一样。[可观测量那一节](lesson:physics.quantum-mechanics.observables#thm-determinate-state)由标准差是 0 得到过它。那里要求状态在定义域里，这里不用。这里要求本征态够用，那里不用。
 
-于是:term[定态]{id="physics.quantum-mechanics.stationary-state"}能归一化、又是$\hat H$的本征态时，每次测能量都得到$E$。$\hat H$的本征态不够用时，例如在[有限深方势阱](lesson:physics.quantum-mechanics.finite-well)（finite square well）里，这一节的定理管不到。由标准差是 0 的那一条，结论照样成立。
+于是:term[定态]{id="physics.quantum-mechanics.stationary-state"}能归一化、又是$\hat H$的本征态时，每次测能量都得到$E$。$\hat H$的本征态不够用时，例如在:term[有限深方势阱]{id="physics.quantum-mechanics.finite-square-well"}（finite square well）里，这一节的定理管不到。由标准差是 0 的那一条，结论照样成立。
 
 属于$a$的基矢有无穷多个时，$\hat A$能不能搬进无穷和，要另外说。这里照物理的办法用，仍把本征空间里的非零矢量当作本征态。严格的说法要泛函分析（functional analysis），这里不讲。
 
@@ -140,7 +140,7 @@ $$
 过了一片:term[偏振片]{id="physics.optics.polarizer"}的:term[光子]{id="physics.quantum-mechanics.photon"}，状态换成了偏振片的方向。一般的规则如下。
 
 ::anchor{id="def-collapse"}
-假设（测后状态）：设:term[可观测量]{id="physics.quantum-mechanics.observable"}$A$的:term[算符]{id="physics.quantum-mechanics.operator"}$\hat A$有一组:term[本征态]{id="physics.quantum-mechanics.eigenstate"}$\ket{e_n}$组成状态空间的正交规范基，所属的:term[本征值]{id="physics.quantum-mechanics.eigenvalue"}是$a_n$，系统原来处在:term[归一化]{id="physics.quantum-mechanics.normalization"}的状态${\ket\psi=\sum_nc_n\ket{e_n}}$里。对它作一次理想的测量（ideal measurement）：紧接着再测，读数不变，读数相同的各项，仪器也不去搅乱。设系统没有被吸收，读数是$a$，${P(a)>0}$，那么刚测完时，系统处在状态${\frac1{\sqrt{P(a)}}\sum_{a_n=a}c_n\ket{e_n}}$里，也就是$\ket\psi$在$a$的本征空间上的投影，再归一化。状态在测量时这样突然改变，叫作:term[波函数的坍缩]{id="physics.quantum-mechanics.wave-function-collapse"}（wave function collapse）。
+假设（测后状态）：设:term[可观测量]{id="physics.quantum-mechanics.observable"}$A$的:term[算符]{id="physics.quantum-mechanics.operator"}$\hat A$有一组:term[本征态]{id="physics.quantum-mechanics.eigenstate"}$\ket{e_n}$组成状态空间的正交规范基，所属的:term[本征值]{id="physics.quantum-mechanics.eigenvalue"}是$a_n$，系统原来处在:term[归一化]{id="physics.quantum-mechanics.normalization"}的状态${\ket\psi=\sum_nc_n\ket{e_n}}$里。对它作一次理想的测量（ideal measurement）：紧接着再测，读数不变，读数相同的各项，仪器也不去搅乱。设系统没有被吸收，读数是$a$，${P(a)>0}$，那么刚测完时，系统处在状态${\frac1{\sqrt{P(a)}}\sum_{a_n=a}c_n\ket{e_n}}$里，也就是$\ket\psi$在$a$的:term[本征空间]{id="physics.quantum-mechanics.eigenspace"}上的投影，再归一化。状态在测量时这样突然改变，叫作:term[波函数的坍缩]{id="physics.quantum-mechanics.wave-function-collapse"}（wave function collapse）。
 
 读法：和读数相符的那些项留下，别的都去掉，再把长度调回 1。$P(a)$正好是投影的长度的平方。$a$没有重复时，只留下一项，测完就处在那个本征态里。
 
@@ -161,7 +161,7 @@ $a$有重复时，本征空间里状态很多，单靠「再测一样」还定�
 
 位置没有:term[本征态]{id="physics.quantum-mechanics.eigenstate"}，上面两条假设不能直接用。测位置的概率仍照:term[玻恩规则]{id="physics.quantum-mechanics.born-rule"}，概率密度是$|\psi(x)|^2$。
 
-不过真实的仪器只能分辨到一段一段。把问题改成「粒子在不在$[a,b]$这一段里」，读数就只有「在」和「不在」。「在」的本征空间，是在这一段以外都为 0 的函数。「不在」的，是在这一段里都为 0 的函数。
+不过真实的仪器只能分辨到一段一段。把问题改成「粒子在不在$[a,b]$这一段里」，读数就只有「在」和「不在」。「在」的:term[本征空间]{id="physics.quantum-mechanics.eigenspace"}，是在这一段以外都为 0 的函数。「不在」的，是在这一段里都为 0 的函数。
 
 两种函数互相正交，每个$\psi$都是两者之和。所以两边各取一组正交规范基，合起来就是整个空间的基。给「在」配上:term[本征值]{id="physics.quantum-mechanics.eigenvalue"} 1，给「不在」配上 0，这就是一个本征态够用的:term[可观测量]{id="physics.quantum-mechanics.observable"}。上面两条假设都用得上。
 
@@ -243,7 +243,7 @@ $$
 | --- | --- | --- |
 | 怎样变 | 连续地变 | 突然换一个 |
 | 变成什么 | 由开始的状态完全定下 | 有几种可能，各有概率 |
-| 照什么算 | :term[薛定谔方程]{id="physics.quantum-mechanics.schrodinger-equation"} | 投影到本征空间，再:term[归一化]{id="physics.quantum-mechanics.normalization"} |
+| 照什么算 | :term[薛定谔方程]{id="physics.quantum-mechanics.schrodinger-equation"} | 投影到:term[本征空间]{id="physics.quantum-mechanics.eigenspace"}，再:term[归一化]{id="physics.quantum-mechanics.normalization"} |
 
 仪器也是由原子组成的，为什么要单用一套规则？什么样的过程才算测量？这两个问题到今天还有争论，第 8 题从一个实验去看。哥本哈根诠释（Copenhagen interpretation）、多世界诠释（many-worlds interpretation）等等，回答各不相同。
 

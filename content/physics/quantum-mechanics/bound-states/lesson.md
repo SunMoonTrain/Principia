@@ -60,7 +60,7 @@ status: reviewed
 电子从一种材料走进另一种，势能在几个原子的距离里变了一截。:term[波函数]{id="physics.quantum-mechanics.wave-function"}要是在这么短的距离里几乎不变，就可以把这一截当成$V$在一点上的跳跃。跳跃两边各有各的解，怎样接起来？
 
 ::anchor{id="thm-matching"}
-定理（衔接条件，matching conditions）：设$\psi$满足:term[定态薛定谔方程]{id="physics.quantum-mechanics.time-independent-schrodinger-equation"}。（1）$V$在$x_0$有有限的跳跃，这个跳跃是一段越来越陡的变化的极限，变的途中$|V|$始终不超过同一个数。那么$\psi$和$\psi'$在$x_0$都连续。（2）$x_0$处是无限高的墙时，要求${\psi(x_0)=0}$，$\psi'$在墙上可以有跳跃。
+定理（:term[衔接条件]{id="physics.quantum-mechanics.matching-condition"}，matching conditions）：设$\psi$满足:term[定态薛定谔方程]{id="physics.quantum-mechanics.time-independent-schrodinger-equation"}。（1）$V$在$x_0$有有限的跳跃，这个跳跃是一段越来越陡的变化的极限，变的途中$|V|$始终不超过同一个数。那么$\psi$和$\psi'$在$x_0$都连续。（2）$x_0$处是无限高的墙时，要求${\psi(x_0)=0}$，$\psi'$在墙上可以有跳跃。
 
 :::proof
 **证明**：（1）设$V$在$[x_0,x_0+\varepsilon]$里由左边的值变到右边的值，${|V|\le M}$。取定左端的$\psi$、$\psi'$，往右解。这一小段里方程处处成立，两边积分：
@@ -221,7 +221,7 @@ $$
 E\int_a^b|\psi|^2\,\dd x=-\frac{\hbar^2}{2m}\psi^*\psi'\Big|_a^b+\int_a^b\Bigl(\frac{\hbar^2}{2m}|\psi'|^2+V|\psi|^2\Bigr)\dd x .
 $$
 
-由衔接条件，$\psi'$在$V$跳跃的点上连续，中间没有漏掉什么。${|\psi\psi'|\le\frac12(|\psi|^2+|\psi'|^2)}$，它的积分收敛，所以可以挑一列越来越远的$a$、$b$，使端点项趋于 0。
+由:term[衔接条件]{id="physics.quantum-mechanics.matching-condition"}，$\psi'$在$V$跳跃的点上连续，中间没有漏掉什么。${|\psi\psi'|\le\frac12(|\psi|^2+|\psi'|^2)}$，它的积分收敛，所以可以挑一列越来越远的$a$、$b$，使端点项趋于 0。
 
 沿着这一列，$\int_a^bV|\psi|^2\,\dd x$也就有极限。$(V-V_{\min})|\psi|^2$不为负，区间变长，它的积分只增不减。所以整个积分收敛，这就得到${E=\expval K+\expval V}$。
 

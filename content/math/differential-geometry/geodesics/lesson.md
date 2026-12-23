@@ -57,7 +57,7 @@ status: reviewed
 读法：曲面上的「直线」，由两个二阶方程定出。
 
 :::proof
-**证明思路**：速度是${\vb r'=\sum_j(u^j)'\vb r_j}$，分量是$(u^j)'$。代进:term[协变导数]{id="math.differential-geometry.covariant-derivative"}的[坐标式](lesson:math.differential-geometry.covariant-derivative#thm-covariant-formula)，就是方程的左边。
+**证明思路**：速度是${\vb r'=\sum_j(u^j)'\vb r_j}$，分量是$(u^j)'$。代进:term[协变导数]{id="math.differential-geometry.covariant-derivative"}的[坐标公式](lesson:math.differential-geometry.covariant-derivative#thm-covariant-formula)，就是方程的左边。
 :::
 
 ::anchor{id="thm-geodesic-existence"}
@@ -105,9 +105,9 @@ status: reviewed
 
 飞机沿北纬$49^\circ$的纬线从温哥华往东飞。把地球看成半径为$a$的球，用余纬（colatitude）$\theta$和经度$\varphi$作参数。求这条纬线的:term[测地曲率]{id="math.differential-geometry.geodesic-curvature"}，再求一路共拐了多少。
 
-**为什么想到这么做**：用:term[协变导数]{id="math.differential-geometry.covariant-derivative"}的坐标式。$\Gamma^k_{ij}$在[曲面上的克里斯托费尔符号](lesson:math.differential-geometry.christoffel-symbols)例 2 里算过。
+**为什么想到这么做**：用:term[协变导数]{id="math.differential-geometry.covariant-derivative"}的坐标公式。$\Gamma^k_{ij}$在[曲面上的克里斯托费尔符号](lesson:math.differential-geometry.christoffel-symbols)例 2 里算过。
 
-**推导**：纬线是${\theta=\theta_0}$，这里${\theta_0=41^\circ}$。以弧长为参数，${\varphi'=\frac1{a\sin\theta_0}}$，$\vb T$的分量是$(0,\varphi')$。坐标式里只剩一项：
+**推导**：纬线是${\theta=\theta_0}$，这里${\theta_0=41^\circ}$。以弧长为参数，${\varphi'=\frac1{a\sin\theta_0}}$，$\vb T$的分量是$(0,\varphi')$。坐标公式里只剩一项：
 
 $$
 \frac{D\vb T}{\dd s}=\Gamma^\theta_{\varphi\varphi}\,\varphi'^2\,\vb r_\theta=-\frac{\cot\theta_0}{a^2}\,\vb r_\theta.

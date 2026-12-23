@@ -225,7 +225,7 @@ sliders:
 
 丁二烯$\mathrm{C_4H_6}$的碳链上，三段键依次是双键、单键、双键。双键长$0.135\,\mathrm{nm}$，单键照通常的长度取$0.154\,\mathrm{nm}$。电子还能跑到两端碳原子的外侧，再各加一个碳原子的半径$0.077\,\mathrm{nm}$。这样把链当作宽${a=0.578\,\mathrm{nm}}$的:term[无限深方势阱]{id="physics.quantum-mechanics.infinite-square-well"}。
 
-链上有 4 个这样的电子，每个:term[能级]{id="physics.quantum-mechanics.energy-level"}至多放两个。这是泡利不相容原理（Pauli exclusion principle），见[全同粒子](lesson:physics.quantum-mechanics.identical-particles)，这里当已知。分子处在能量最低的状态时，它能吸收的光，最长的波长是多少？
+链上有 4 个这样的电子，每个:term[能级]{id="physics.quantum-mechanics.energy-level"}至多放两个。这是:term[泡利不相容原理]{id="physics.quantum-mechanics.pauli-exclusion-principle"}（Pauli exclusion principle），见[全同粒子](lesson:physics.quantum-mechanics.identical-particles)，这里当已知。分子处在能量最低的状态时，它能吸收的光，最长的波长是多少？
 
 **为什么想到这么做**：波长最长，就是:term[光子]{id="physics.quantum-mechanics.photon"}（photon）的能量最小。先把电子从低到高填好，再看把一个电子送到空的能级上，最少要多少能量。
 
