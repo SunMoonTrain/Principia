@@ -7,13 +7,15 @@
     value: [-5, 2]
   hints:
     - |
-      旋转$\frac\pi2$的:term[旋转矩阵]{id="math.linear-algebra.rotation-matrix"}（rotation matrix）是$R_{\pi/2}=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$。
+      转过$\frac\pi2$以后，$\vb e_1$、$\vb e_2$各到了哪里？把它们依次排成列，就是:term[旋转矩阵]{id="math.linear-algebra.rotation-matrix"}（rotation matrix）。
     - |
-      $R_{\pi/2}(x,y)=(-y,x)$。
+      $R_{\pi/2}=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$，它把$(x,y)$变成$(-y,x)$。
     - |
-      $R_{\pi/2}(2,5)=(-5,2)$。验算：$(2,5)$在第一象限，转$90^\circ$到了第二象限，横坐标变成负的。
+      ${R_{\pi/2}(2,5)=(-5,2)}$。验算：$(2,5)$在第一象限，转$90^\circ$到了第二象限，横坐标变成负的。
   solution: |
-    $R_{\pi/2}(2,5)=(-5,2)$，填 `-5, 2`。
+    两个标准基向量依次转到$(0,1)$、$(-1,0)$，所以$R_{\pi/2}=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$。
+
+    ${R_{\pi/2}(2,5)=(-5,2)}$，填 `-5, 2`。
 
 - id: p2
   tier: easy
@@ -26,11 +28,11 @@
     - |
       标准矩阵的第$j$列是$\vb e_j$的像。
     - |
-      $\vb e_1=(1,0)$变成$(-1,0)$，$\vb e_2=(0,1)$不动。
+      把${\vb e_1=(1,0)}$、${\vb e_2=(0,1)}$分别代进$(x,y)\mapsto(-x,y)$。
     - |
-      两列依次是$(-1,0)$、$(0,1)$，矩阵是$\begin{pmatrix}-1&0\\0&1\end{pmatrix}$。
+      $\vb e_1$变成$(-1,0)$，$\vb e_2$不动。两列依次是$(-1,0)$、$(0,1)$，矩阵是$\begin{pmatrix}-1&0\\0&1\end{pmatrix}$。
   solution: |
-    两列是$(-1,0)$、$(0,1)$，填 `-1, 0, 0, 1`。
+    两个标准基向量的像依次是$(-1,0)$、$(0,1)$。它们作两列，矩阵是$\begin{pmatrix}-1&0\\0&1\end{pmatrix}$，填 `-1, 0, 0, 1`。
 
 - id: p3
   tier: medium
@@ -41,93 +43,205 @@
     value: [0, 1, 1, 0]
   hints:
     - |
-      先做的变换的矩阵写在右边：复合的矩阵是$R_{\pi/2}F$，$F$是关于$x$轴反射的矩阵。
+      先做的变换，矩阵写在右边。复合的矩阵是$R_{\pi/2}F$，$F$是关于$x$轴反射的矩阵。
     - |
       $R_{\pi/2}=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$，$F=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$。
     - |
-      $R_{\pi/2}F=\begin{pmatrix}0&1\\1&0\end{pmatrix}$。检查$\vb e_1$：反射后不动，再转到$\vb e_2$，正是第一列$(0,1)$。这个复合原来就是关于直线$y=x$的反射。
+      $R_{\pi/2}F=\begin{pmatrix}0&1\\1&0\end{pmatrix}$。
+
+      检查$\vb e_1$：反射后不动，再转到$\vb e_2$，正是第一列$(0,1)$。这个复合把$(x,y)$变成$(y,x)$，原来就是关于直线${y=x}$的反射。
   solution: |
-    复合的矩阵是$R_{\pi/2}F=\begin{pmatrix}0&1\\1&0\end{pmatrix}$，填 `0, 1, 1, 0`。
+    先做的反射写在右边，复合的矩阵是
+
+    $$
+    R_{\pi/2}F=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\begin{pmatrix}1&0\\0&-1\end{pmatrix}=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+    $$
+
+    填 `0, 1, 1, 0`。次序写反了，得到的是$\begin{pmatrix}0&-1\\-1&0\end{pmatrix}$，那是先转、再反射。
 
 - id: p4
   tier: medium
   statement: |
-    一个:term[线性变换]{id="math.linear-algebra.linear-transformation"}（linear transformation）$T:\R^2\to\R^2$把$(1,1)$变成$(3,1)$，把$(1,-1)$变成$(1,3)$。求它的标准矩阵，按行依次填写四个数。
+    ${T:\R^2\to\R^2}$是一个:term[线性变换]{id="math.linear-algebra.linear-transformation"}（linear transformation）。已知${T(1,1)=(3,1)}$，${T(1,-1)=(1,3)}$。求它的标准矩阵，按行依次填写四个数。
   answer:
     type: tuple
     value: [2, 1, 2, -1]
   hints:
     - |
-      把$\vb e_1$、$\vb e_2$写成$(1,1)$、$(1,-1)$的线性组合。
+      标准矩阵的两列是$\vb e_1$、$\vb e_2$的像。能不能用题目给的两个向量，把它们组合出来？
     - |
-      $\vb e_1=\frac12(1,1)+\frac12(1,-1)$，$\vb e_2=\frac12(1,1)-\frac12(1,-1)$。
+      ${\vb e_1=\frac12(1,1)+\frac12(1,-1)}$，${\vb e_2=\frac12(1,1)-\frac12(1,-1)}$。
     - |
-      由线性，$T(\vb e_1)=\frac12(3,1)+\frac12(1,3)=(2,2)$，$T(\vb e_2)=\frac12(3,1)-\frac12(1,3)=(1,-1)$。两者依次作为两列，矩阵是$\begin{pmatrix}2&1\\2&-1\end{pmatrix}$；验算：它乘$(1,1)$得$(3,1)$。
+      由线性，
+
+      $$
+      \begin{aligned}
+      T(\vb e_1)&=\tfrac12(3,1)+\tfrac12(1,3)=(2,2),\\
+      T(\vb e_2)&=\tfrac12(3,1)-\tfrac12(1,3)=(1,-1).
+      \end{aligned}
+      $$
+
+      两者依次作两列，矩阵是$\begin{pmatrix}2&1\\2&-1\end{pmatrix}$。拿它乘$(1,1)$、$(1,-1)$验算，正好得题目给的两个像。
   solution: |
-    $T(\vb e_1)=(2,2)$，$T(\vb e_2)=(1,-1)$，矩阵$\begin{pmatrix}2&1\\2&-1\end{pmatrix}$，填 `2, 1, 2, -1`。
+    ${\vb e_1=\frac12(1,1)+\frac12(1,-1)}$，由线性，${T(\vb e_1)=\frac12(3,1)+\frac12(1,3)=(2,2)}$。
+
+    ${\vb e_2=\frac12(1,1)-\frac12(1,-1)}$，同样得${T(\vb e_2)=\frac12(3,1)-\frac12(1,3)=(1,-1)}$。
+
+    矩阵是$\begin{pmatrix}2&1\\2&-1\end{pmatrix}$，填 `2, 1, 2, -1`。知道的不必是$\vb e_1$、$\vb e_2$的像。只要给出像的那两个向量能组合出$\vb e_1$、$\vb e_2$，整个变换就定下来了。
 
 - id: p5
   tier: hard
   statement: |
-    设$T:\R^2\to\R^2$是线性变换。(1) 证明$T$把每条直线$\{\vb p+t\vb v\mid t\in\R\}$（$\vb v\ne\vb 0$）变成一条直线或一个点，并说明什么时候是一个点。(2) 证明$T$把以$\vb p$为一个顶点、以$\vb u$、$\vb v$为邻边的平行四边形，变成以$T(\vb p)$为顶点、以$T(\vb u)$、$T(\vb v)$为邻边的平行四边形（可能退化）。
+    设${T:\R^2\to\R^2}$是线性变换，${\vb v\ne\vb 0}$。
+
+    （1）证明$T$把直线${\{\vb p+t\vb v\mid t\in\R\}}$变成一条直线或一个点，并说明什么时候是一个点。
+
+    （2）取以$\vb p$为一个顶点、以$\vb u$、$\vb v$为邻边的平行四边形。证明它的像也是平行四边形（可能退化）：顶点是$T(\vb p)$，邻边是$T(\vb u)$、$T(\vb v)$。
   hints:
     - |
-      用线性：$T(\vb p+t\vb v)=T(\vb p)+tT(\vb v)$。
+      两问都先写出图形上每个点的式子，再用线性算它们的像。（2）里平行四边形的点，是从$\vb p$出发，沿两条邻边各走一部分。
     - |
-      平行四边形里的点是$\vb p+s\vb u+t\vb v$，$0\le s,t\le1$。
-    - |
-      (1) $T(\vb p+t\vb v)=T(\vb p)+tT(\vb v)$。$T(\vb v)\ne\vb 0$时，$t$取遍实数，这些点组成过$T(\vb p)$、方向为$T(\vb v)$的直线；$T(\vb v)=\vb 0$时，它们都是同一个点$T(\vb p)$，直线被压成一点。
+      （1）${T(\vb p+t\vb v)=T(\vb p)+tT(\vb v)}$，看$T(\vb v)$是不是$\vb 0$。
 
-      (2) 平行四边形是$\{\vb p+s\vb u+t\vb v\mid0\le s,t\le1\}$，它的像是$\{T(\vb p)+sT(\vb u)+tT(\vb v)\mid0\le s,t\le1\}$，正是以$T(\vb p)$为顶点、$T(\vb u)$、$T(\vb v)$为邻边的平行四边形。$T(\vb u)$、$T(\vb v)$平行（parallel）时，它退化成一条线段或一个点。
+      （2）平行四边形里的点是$\vb p+s\vb u+t\vb v$，其中${0\le s\le1}$，${0\le t\le1}$。
+    - |
+      （1）由线性，直线上的点$\vb p+t\vb v$的像是${T(\vb p)+tT(\vb v)}$。$t$取遍实数，分两种情形。
+
+      - ${T(\vb v)\ne\vb 0}$：这些像组成过$T(\vb p)$、方向为$T(\vb v)$的直线。
+      - ${T(\vb v)=\vb 0}$：每个像都是同一个点$T(\vb p)$，直线被压成一点。
+
+      所以像是一个点，当且仅当${T(\vb v)=\vb 0}$，也就是$T$把直线的方向压没了。和$\vb p$在哪里没有关系。
+
+      （2）平行四边形由所有$\vb p+s\vb u+t\vb v$组成，其中${0\le s\le1}$，${0\le t\le1}$。由线性，它的像由所有
+
+      $$
+      T(\vb p)+sT(\vb u)+tT(\vb v)
+      $$
+
+      组成，$s$、$t$的范围不变。这正是以$T(\vb p)$为顶点、以$T(\vb u)$、$T(\vb v)$为邻边的平行四边形。
+
+      $T(\vb u)$、$T(\vb v)$平行（parallel）时它退化了。两个都是$\vb 0$时缩成一个点，否则压成一条线段。
   reference: |
-    $T(\vb p+t\vb v)=T(\vb p)+tT(\vb v)$：$T(\vb v)\ne\vb 0$时是直线，$T(\vb v)=\vb 0$时是一点。平行四边形$\vb p+s\vb u+t\vb v$（$0\le s,t\le1$）的像是$T(\vb p)+sT(\vb u)+tT(\vb v)$，以$T(\vb u)$、$T(\vb v)$为邻边，二者平行时退化。
+    （1）${T(\vb p+t\vb v)=T(\vb p)+tT(\vb v)}$：${T(\vb v)\ne\vb 0}$时是直线，${T(\vb v)=\vb 0}$时是一点。
+
+    （2）平行四边形$\vb p+s\vb u+t\vb v$（${0\le s,t\le1}$）的像是$T(\vb p)+sT(\vb u)+tT(\vb v)$，以$T(\vb u)$、$T(\vb v)$为邻边。二者平行时退化成线段，都为$\vb 0$时退化成点。
 
 - id: p6
   tier: hard
   statement: |
-    设$F_\varphi$是关于过原点、和$x$轴正方向成角$\varphi$的直线的反射。(1) 证明$F_\varphi=\begin{pmatrix}\cos2\varphi&\sin2\varphi\\\sin2\varphi&-\cos2\varphi\end{pmatrix}$。(2) 证明先做$F_\beta$、再做$F_\alpha$，得到的是绕原点转过$2(\alpha-\beta)$的旋转。
+    过原点画一条直线，它和$x$轴正方向成角$\varphi$。设$F_\varphi$是关于这条直线的反射。
+
+    （1）证明$F_\varphi=\begin{pmatrix}\cos2\varphi&\sin2\varphi\\\sin2\varphi&-\cos2\varphi\end{pmatrix}$。
+
+    （2）证明先做$F_\beta$、再做$F_\alpha$，得到的是绕原点转过$2(\alpha-\beta)$的旋转。
   hints:
     - |
-      (1) 反射保持到直线的角度、改变侧向：和$x$轴成角$\theta$的向量，反射后和$x$轴成角$2\varphi-\theta$，长短不变。
-    - |
-      (2) 复合的矩阵是$F_\alpha F_\beta$，乘出来以后用和角公式化简。
-    - |
-      (1) 向量$(\cos\theta,\sin\theta)$和$x$轴成角$\theta$，关于这条直线反射后成角$2\varphi-\theta$、长短不变，所以像是$\bigl(\cos(2\varphi-\theta),\sin(2\varphi-\theta)\bigr)$。$\vb e_1$的$\theta=0$，像是$(\cos2\varphi,\sin2\varphi)$；$\vb e_2$的$\theta=\frac\pi2$，像是$\bigl(\cos(2\varphi-\frac\pi2),\sin(2\varphi-\frac\pi2)\bigr)=(\sin2\varphi,-\cos2\varphi)$。反射是线性变换（它把平行四边形变成平行四边形），两列就是这两个像。
+      （1）和$x$轴成角$\theta$的向量，反射以后和$x$轴成什么角？长短变不变？
 
-      (2) 记$a=2\alpha$、$b=2\beta$。$F_\alpha F_\beta$左上角是$\cos a\cos b+\sin a\sin b=\cos(a-b)$，右上角是$\cos a\sin b-\sin a\cos b=-\sin(a-b)$，左下角是$\sin a\cos b-\cos a\sin b=\sin(a-b)$，右下角是$\sin a\sin b+\cos a\cos b=\cos(a-b)$，所以$F_\alpha F_\beta=R_{a-b}=R_{2(\alpha-\beta)}$，正是旋转矩阵。从第二面镜子（和$x$轴成角$\beta$）转到第一面（成角$\alpha$）要转过$\alpha-\beta$，连续反射两次，相当于转过这个角的两倍。
+      （2）复合的矩阵是$F_\alpha F_\beta$，乘出来以后化简。
+    - |
+      （1）反射以后成角$2\varphi-\theta$，长短不变。用在$\vb e_1$、$\vb e_2$上。
+
+      （2）用两角差的公式，把四个数写成$2\alpha-2\beta$的余弦、正弦。
+    - |
+      （1）先看反射是不是线性变换。从原点先走$\vb u$、再走$\vb v$，把这条折线整个翻过去，终点$\vb u+\vb v$也跟着翻过去，所以加法保持。先伸缩再反射，和先反射再伸缩，结果相同，数乘也保持。所以只要求两个标准基向量的像。
+
+      向量$(\cos\theta,\sin\theta)$的角是$\theta$，比直线多转了$\theta-\varphi$。反射以后，它比直线少转同样的角。这时的角是${\varphi-(\theta-\varphi)=2\varphi-\theta}$，长短不变。所以它的像是$\bigl(\cos(2\varphi-\theta),\ \sin(2\varphi-\theta)\bigr)$。
+
+      - $\vb e_1$的${\theta=0}$，像是$(\cos2\varphi,\ \sin2\varphi)$。
+      - $\vb e_2$的${\theta=\frac\pi2}$，像的角是$2\varphi-\frac\pi2$。算出余弦、正弦，像是$(\sin2\varphi,\ -\cos2\varphi)$。
+
+      它们依次作两列，就是要证的矩阵。
+
+      （2）先做的$F_\beta$写在右边，复合的矩阵是$F_\alpha F_\beta$。记${a=2\alpha}$、${b=2\beta}$，四个数是：
+
+      - 左上角${\cos a\cos b+\sin a\sin b=\cos(a-b)}$；
+      - 右上角${\cos a\sin b-\sin a\cos b=-\sin(a-b)}$；
+      - 左下角${\sin a\cos b-\cos a\sin b=\sin(a-b)}$；
+      - 右下角${\sin a\sin b+\cos a\cos b=\cos(a-b)}$。
+
+      所以${F_\alpha F_\beta=R_{a-b}=R_{2(\alpha-\beta)}}$，正是旋转矩阵。
+
+      从第一次反射用的直线（成角$\beta$）转到第二次用的直线（成角$\alpha$），要转过$\alpha-\beta$。连续反射两次，就转过这个角的两倍。
   reference: |
-    (1) 向量$(\cos\theta,\sin\theta)$反射后成角$2\varphi-\theta$、长短不变，所以$\vb e_1\mapsto(\cos2\varphi,\sin2\varphi)$，$\vb e_2\mapsto(\sin2\varphi,-\cos2\varphi)$。(2) $F_\alpha F_\beta$乘出来用和角公式化简，得$R_{2(\alpha-\beta)}$。
+    （1）反射保持加法和数乘，是线性变换。向量$(\cos\theta,\sin\theta)$反射后成角$2\varphi-\theta$、长短不变，所以$\vb e_1\mapsto(\cos2\varphi,\sin2\varphi)$，$\vb e_2\mapsto(\sin2\varphi,-\cos2\varphi)$。漏了说明线性，扣一点即可。
+
+    （2）$F_\alpha F_\beta$乘出来用两角差的公式化简，得$R_{2(\alpha-\beta)}$。次序写反会得到$R_{2(\beta-\alpha)}$。
 
 - id: p7
   tier: thinking
   statement: |
-    平移$\vb x\mapsto\vb x+\vb b$（$\vb b\ne\vb 0$）不是线性变换，没有$2\times2$的标准矩阵。如果给平面上的点$(x,y)$添一个总是等于$1$的第三个坐标，写成$(x,y,1)$，能不能用一个$3\times3$矩阵表示平移？旋转呢？这样做的好处是什么？
+    平移${\vb x\mapsto\vb x+\vb b}$（${\vb b\ne\vb 0}$）不是线性变换，没有$2\times2$的标准矩阵。电脑画图时却常要把图形挪来挪去。
+
+    一个办法是给平面上的点$(x,y)$添一个坐标，写成$(x,y,1)$，第三个坐标总是$1$。这样能不能用一个$3\times3$矩阵表示平移？旋转呢？这样做的好处是什么？
   hints:
     - |
-      找一个$3\times3$矩阵$M$，使$M(x,y,1)=(x+b_1,\,y+b_2,\,1)$。
+      找一个$3\times3$矩阵$M$，使${M(x,y,1)=(x+b_1,\ y+b_2,\ 1)}$。
     - |
-      第三列负责加上$b_1$、$b_2$：因为第三个坐标总是$1$。
+      $M(x,y,1)$是三列的线性组合，第三列的系数总是$1$。所以让第三列负责加上$b_1$、$b_2$。旋转只动前两个坐标。
     - |
-      $M=\begin{pmatrix}1&0&b_1\\0&1&b_2\\0&0&1\end{pmatrix}$满足$M(x,y,1)=(x+b_1,\,y+b_2,\,1)$。旋转写成$\begin{pmatrix}R_\theta&\vb 0\\\vb 0&1\end{pmatrix}$（左上角是$2\times2$的旋转矩阵，第三行、第三列只有右下角是$1$）。
+      平移能表示。$M(x,y,1)$等于$x$乘第一列、$y$乘第二列，再加上第三列。所以取
 
-      好处是平移、旋转、伸缩都成了$3\times3$矩阵，先后做几次变换，就是把矩阵乘起来，可以先乘好再作用到所有的点上。代价是多了一个坐标：平移在$\R^2$里不是线性变换，在这个$\R^3$里却是一个保持$z=1$这个平面的线性变换。
+      $$
+      M=\begin{pmatrix}1&0&b_1\\0&1&b_2\\0&0&1\end{pmatrix},
+      $$
+
+      就有${M(x,y,1)=(x+b_1,\ y+b_2,\ 1)}$。
+
+      旋转也能。第三个坐标不动，前两个照旧转：
+
+      $$
+      \begin{pmatrix}\cos\theta&-\sin\theta&0\\\sin\theta&\cos\theta&0\\0&0&1\end{pmatrix}.
+      $$
+
+      伸缩、剪切同样把$2\times2$矩阵放在左上角。
+
+      好处是平移、旋转、伸缩都成了同一种东西。先后做几次变换，就是把几个$3\times3$矩阵乘起来，可以先乘好，再作用到所有的点上。例如绕点$\vb b$旋转，是先平移$-\vb b$，再绕原点转，再平移$\vb b$。三个矩阵乘成一个就行。
+
+      这和「平移不是线性变换」不矛盾。$M$在$\R^3$里是线性变换，原点$(0,0,0)$也没有动。我们的点都放在第三个坐标等于$1$的那个平面上，$\R^3$的原点不在这个平面里。
+
+      $M$把这个平面变成它自己，在平面上看就是平移。代价是多带一个坐标。
   reference: |
-    添第三个坐标$1$后，平移是$\begin{pmatrix}1&0&b_1\\0&1&b_2\\0&0&1\end{pmatrix}$，旋转是左上角放$R_\theta$、右下角为$1$的矩阵。所有这些变换的复合都化成矩阵乘法；平移在$\R^3$里成了保持$z=1$平面的线性变换。
+    添第三个坐标$1$后，平移是$\begin{pmatrix}1&0&b_1\\0&1&b_2\\0&0&1\end{pmatrix}$，旋转是左上角放$R_\theta$、右下角为$1$、其余为$0$的矩阵。好处：平移、旋转、伸缩的复合都化成矩阵乘法，可以先乘好。能说出「平移在$\R^3$里成了线性变换，保持第三个坐标等于$1$的平面」更好，不强求。
 
 - id: p8
   tier: thinking
   statement: |
-    下面两个平面变换看起来都很规整：(a) 每个点到原点的距离不变，和$x$轴正方向所成的角加倍；(b) 每个非零点沿着从原点出发的射线推到半径为$1$的圆上，原点不动。它们是线性变换吗？怎样快速判断一个变换不是线性的？
+    下面两个平面变换看起来都很规整。
+
+    （a）原点不动。别的点到原点的距离不变，和$x$轴正方向所成的角加倍。
+
+    （b）原点不动。别的点沿着从原点出发的射线，移到半径为$1$的圆上。
+
+    它们是线性变换吗？怎样快速判断一个变换不是线性的？
   hints:
     - |
-      (a) 看$\vb e_1$、$\vb e_2$和$(1,1)$的像。(b) 比较$T(2\vb e_1)$和$2T(\vb e_1)$。
-    - |
-      (a) 中$\vb e_2$的角度从$\frac\pi2$变成$\pi$，像是$-\vb e_1$。
-    - |
-      (a) 不是。$\vb e_1$的角度是$0$，不动；$\vb e_2$变成$(-1,0)$；所以$T(\vb e_1)+T(\vb e_2)=\vb 0$。可$(1,1)$的角度是$\frac\pi4$，变成$\frac\pi2$，像是$(0,\sqrt2)\ne\vb 0$，加法不保持。
+      （a）看$\vb e_1$、$\vb e_2$和$(1,1)$的像。
 
-      (b) 不是。$T(2\vb e_1)=\vb e_1$，而$2T(\vb e_1)=2\vb e_1$，数乘不保持。
+      （b）比较$T(2\vb e_1)$和$2T(\vb e_1)$。
+    - |
+      （a）$\vb e_1$的角度是$0$，不动。$\vb e_2$的角度从$\frac\pi2$变成$\pi$。$(1,1)$的角度从$\frac\pi4$变成$\frac\pi2$。
 
-      快速判断：看$T(\vb 0)$是不是$\vb 0$，看$T(2\vb x)$是不是$2T(\vb x)$，看两个向量的像相加是不是等于和的像。只要有一处不对，就不是线性变换；几何上，把网格变弯、变得不等距的变换都不是线性的。
+      （b）$\vb e_1$和$2\vb e_1$在同一条射线上。
+    - |
+      （a）不是。$\vb e_1$的角度是$0$，不动。$\vb e_2$变成$(-1,0)$，所以${T(\vb e_1)+T(\vb e_2)=\vb 0}$。
+
+      可是它们的和$(1,1)$，角度从$\frac\pi4$加倍成$\frac\pi2$。它的像是$(0,\sqrt2)$，不是$\vb 0$。加法不保持。
+
+      （b）不是。$\vb e_1$和$2\vb e_1$都移到$\vb e_1$。所以${T(2\vb e_1)=\vb e_1}$，而${2T(\vb e_1)=2\vb e_1}$，数乘不保持。
+
+      快速判断可以依次看三件事：
+
+      - $T(\vb 0)$是不是$\vb 0$；
+      - $T(2\vb x)$是不是$2T(\vb x)$；
+      - 两个向量的像相加，是不是它们的和的像。
+
+      只要在一处不对，就不是线性变换。几何上，把直线变弯，或者把等距的网格线变得不等距，也一定不是线性的。
+
+      反过来，试几处都对，还不能说它是线性的。（a）就过了前两关：$\vb x$换成$2\vb x$，角度不变，距离加倍，像也恰好加倍。要说是线性的，得对所有的向量和数证明，或者写出它的矩阵。
   reference: |
-    (a) $T(\vb e_1)+T(\vb e_2)=\vb 0$，而$T(1,1)=(0,\sqrt2)$，不线性。(b) $T(2\vb e_1)=\vb e_1\ne2T(\vb e_1)$，不线性。检查$T(\vb 0)=\vb 0$、$T(c\vb x)=cT(\vb x)$、$T(\vb x+\vb y)=T(\vb x)+T(\vb y)$即可。
+    （a）${T(\vb e_1)+T(\vb e_2)=\vb 0}$，而${T(1,1)=(0,\sqrt2)}$，不线性。
+
+    （b）${T(2\vb e_1)=\vb e_1\ne2T(\vb e_1)}$，不线性。
+
+    判断：检查${T(\vb 0)=\vb 0}$、${T(c\vb x)=cT(\vb x)}$、${T(\vb x+\vb y)=T(\vb x)+T(\vb y)}$，一处不对就不是。试几处都对不等于证明了线性。

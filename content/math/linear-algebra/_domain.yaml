@@ -95,7 +95,7 @@ glossary:
     en: |
       dot product
     brief: |
-      $\vb u\cdot\vb v=u_1v_1+\dots+u_nv_n$，结果是数；在平面和空间里等于$|\vb u||\vb v|\cos\theta$。
+      $\vb u\cdot\vb v=u_1v_1+\dots+u_nv_n$，结果是数；平面和空间里，两个非零向量的点积等于$|\vb u||\vb v|\cos\theta$。
     definedIn: math.linear-algebra.dot-product
     anchor: def-dot-product
   - id: math.linear-algebra.length
@@ -302,7 +302,7 @@ glossary:
     en: |
       diagonal matrix
     brief: |
-      主对角线以外的数都是$0$的方阵$\operatorname{diag}(d_1,\dots,d_n)$，它把第$i$个分量放大$d_i$倍。
+      主对角线以外的数都是$0$的方阵$\operatorname{diag}(d_1,\dots,d_n)$，它把向量的第$i$个分量乘以$d_i$。
     definedIn: math.linear-algebra.matrices
     anchor: def-identity
   - id: math.linear-algebra.identity-matrix
@@ -320,7 +320,7 @@ glossary:
     en: |
       free variable
     brief: |
-      化成行阶梯形后，系数部分没有主元的列对应的未知数；它可以任意取值，主变量随之确定。
+      化成行阶梯形后，系数部分没有主元的列对应的未知数；方程组有解时它可以任意取值，主变量随之确定。
     definedIn: math.linear-algebra.solution-sets
     anchor: def-free-variable
   - id: math.linear-algebra.general-solution
@@ -500,7 +500,7 @@ glossary:
     en: |
       linearly dependent
     brief: |
-      有系数不全为零的线性组合等于零向量；这时其中某个向量能用其余的线性表示。
+      有系数不全为零的线性组合等于零向量。向量不少于两个时，这就是说其中某个能用其余的线性表示。
     definedIn: math.linear-algebra.linear-independence
     anchor: def-linear-independence
   - id: math.linear-algebra.basis

@@ -22,7 +22,7 @@
   <path d="M 550 95 L 543 98.5 L 543 91.5 Z" style="fill: var(--good, #0f8a5f)" />
   <line x1="488" y1="95" x2="516.93" y2="60.53" style="stroke: var(--accent, #2563eb)" stroke-width="1.8" />
   <path d="M 521.42 55.17 L 519.61 62.78 L 514.24 58.28 Z" style="fill: var(--accent, #2563eb)" />
-  <text x="562" y="87" fill="currentColor"><tspan font-weight="bold">u</tspan> · <tspan font-weight="bold">v</tspan> > 0</text>
+  <text x="562" y="87" fill="currentColor"><tspan font-weight="bold">u</tspan> · <tspan font-weight="bold">v</tspan> &gt; 0</text>
   <text x="562" y="105" font-size="12" style="fill: var(--muted, #6b7280)" fill="currentColor">锐角</text>
   <line x1="488" y1="175" x2="543" y2="175" style="stroke: var(--good, #0f8a5f)" stroke-width="1.8" />
   <path d="M 550 175 L 543 178.5 L 543 171.5 Z" style="fill: var(--good, #0f8a5f)" />
@@ -34,6 +34,6 @@
   <path d="M 550 255 L 543 258.5 L 543 251.5 Z" style="fill: var(--good, #0f8a5f)" />
   <line x1="488" y1="255" x2="459.07" y2="220.53" style="stroke: var(--accent, #2563eb)" stroke-width="1.8" />
   <path d="M 454.58 215.17 L 461.76 218.28 L 456.39 222.78 Z" style="fill: var(--accent, #2563eb)" />
-  <text x="562" y="247" fill="currentColor"><tspan font-weight="bold">u</tspan> · <tspan font-weight="bold">v</tspan> < 0</text>
+  <text x="562" y="247" fill="currentColor"><tspan font-weight="bold">u</tspan> · <tspan font-weight="bold">v</tspan> &lt; 0</text>
   <text x="562" y="265" font-size="12" style="fill: var(--muted, #6b7280)" fill="currentColor">钝角</text>
 </svg>

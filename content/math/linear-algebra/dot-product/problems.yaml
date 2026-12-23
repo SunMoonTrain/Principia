@@ -1,24 +1,26 @@
 - id: p1
   tier: easy
   statement: |
-    求向量$\vb v=(2,-6,3)$的:term[长度]{id="math.linear-algebra.length"}（length）$|\vb v|$。
+    求向量${\vb v=(2,-6,3)}$的:term[长度]{id="math.linear-algebra.length"}（length）$|\vb v|$。
   answer:
     type: number
     value: 7
   hints:
     - |
-      $|\vb v|=\sqrt{\vb v\cdot\vb v}$，先算各分量的平方和。
+      ${|\vb v|=\sqrt{\vb v\cdot\vb v}}$，先算各分量的平方和。
     - |
-      $\vb v\cdot\vb v=2^2+(-6)^2+3^2$。
+      ${\vb v\cdot\vb v=2^2+(-6)^2+3^2}$。
     - |
-      $\vb v\cdot\vb v=4+36+9=49$，所以$|\vb v|=\sqrt{49}=7$。
+      ${\vb v\cdot\vb v=4+36+9=49}$，所以${|\vb v|=\sqrt{49}=7}$。
   solution: |
-    $|\vb v|=\sqrt{4+36+9}=7$，填 `7`。
+    各分量的平方和是${4+36+9=49}$，所以${|\vb v|=\sqrt{49}=7}$，填 `7`。
+
+    中间的分量是负数，平方以后照样是正的：反方向走 6 步，也是走了 6 步。
 
 - id: p2
   tier: easy
   statement: |
-    $k$取多少时，$\vb u=(k,2,-1)$与$\vb v=(3,k,4)$:term[正交]{id="math.linear-algebra.orthogonal"}（orthogonal）？
+    $k$取多少时，${\vb u=(k,2,-1)}$与${\vb v=(3,k,4)}$:term[正交]{id="math.linear-algebra.orthogonal"}（orthogonal）？
   answer:
     type: number
     value: 4/5
@@ -26,108 +28,262 @@
     - |
       正交就是:term[点积]{id="math.linear-algebra.dot-product"}（dot product）为零。
     - |
-      $\vb u\cdot\vb v=3k+2k-4$。
+      ${\vb u\cdot\vb v=3k+2k-4}$。
     - |
-      $5k-4=0$，所以$k=\frac45$。
+      令点积为零，${5k-4=0}$，所以${k=\frac45}$，也就是 0.8。
   solution: |
-    $\vb u\cdot\vb v=3k+2k-4=0$，$k=\frac45$，填 `4/5`。
+    正交就是点积为零：${\vb u\cdot\vb v=3k+2k-4=0}$，所以${k=\frac45}$。填 `4/5` 或 `0.8`。
 
 - id: p3
   tier: medium
   statement: |
-    求平面上$\vb u=(1,2)$与$\vb v=(3,1)$的:term[夹角]{id="math.linear-algebra.angle"}（angle），用弧度表示。
+    求平面上${\vb u=(1,2)}$与${\vb v=(3,1)}$的:term[夹角]{id="math.linear-algebra.angle"}（angle），用弧度表示。可以填含 pi 的式子，填小数时保留三位小数。
   answer:
     type: number
     value: pi/4
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      $\cos\theta=\frac{\vb u\cdot\vb v}{|\vb u||\vb v|}$。
+      先求夹角的余弦，它等于点积除以两个长度之积。
     - |
-      $\vb u\cdot\vb v=5$，$|\vb u|=\sqrt5$，$|\vb v|=\sqrt{10}$。
+      ${\vb u\cdot\vb v=5}$，${|\vb u|=\sqrt5}$，${|\vb v|=\sqrt{10}}$。
     - |
-      $\cos\theta=\frac{5}{\sqrt5\cdot\sqrt{10}}=\frac{5}{\sqrt{50}}=\frac{1}{\sqrt2}$，所以$\theta=\frac\pi4\approx0.7853982$。
+      两个长度之积是${\sqrt5\cdot\sqrt{10}=\sqrt{50}=5\sqrt2}$，所以
+
+      $$
+      \cos\theta=\frac{5}{5\sqrt2}=\frac{1}{\sqrt2}.
+      $$
+
+      ${\theta=\frac\pi4\approx0.785}$。
   solution: |
-    $\cos\theta=\frac{5}{\sqrt{50}}=\frac{\sqrt2}{2}$，$\theta=\frac\pi4$，填 `pi/4`。
+    点积是${1\times3+2\times1=5}$，两个长度是$\sqrt5$和$\sqrt{10}$，所以
+
+    $$
+    \cos\theta=\frac{5}{\sqrt5\cdot\sqrt{10}}=\frac{5}{5\sqrt2}=\frac{1}{\sqrt2}.
+    $$
+
+    ${0\le\theta\le\pi}$，只能是${\theta=\frac\pi4\approx0.785}$。填 `pi/4` 或 `0.785`。
 
 - id: p4
   tier: medium
   statement: |
-    把$\vb u=(3,1,2)$分解成与$\vb v=(1,1,1)$平行的部分和与$\vb v$正交的部分。求与$\vb v$正交的那部分，按顺序填写三个分量。
+    把${\vb u=(3,1,2)}$分解成两部分，一部分与${\vb v=(1,1,1)}$平行，另一部分与$\vb v$正交。求与$\vb v$正交的那部分，按顺序填写三个分量。
   answer:
     type: tuple
     value: [1, -1, 0]
   hints:
     - |
-      与$\vb v$平行的部分是:term[投影]{id="math.linear-algebra.projection"}（projection）$\frac{\vb u\cdot\vb v}{\vb v\cdot\vb v}\vb v$，与$\vb v$正交的部分是$\vb u$减去它。
+      与$\vb v$平行的部分是:term[投影]{id="math.linear-algebra.projection"}（projection）$\frac{\vb u\cdot\vb v}{\vb v\cdot\vb v}\vb v$。与$\vb v$正交的部分是$\vb u$减去它。
     - |
-      $\vb u\cdot\vb v=6$，$\vb v\cdot\vb v=3$，投影是$2\vb v=(2,2,2)$。
+      ${\vb u\cdot\vb v=6}$，${\vb v\cdot\vb v=3}$，所以投影是${2\vb v=(2,2,2)}$。
     - |
-      $\vb u-2\vb v=(3-2,\ 1-2,\ 2-2)=(1,-1,0)$。验算：$(1,-1,0)\cdot(1,1,1)=0$。
+      正交的部分是${(3-2,\ 1-2,\ 2-2)=(1,-1,0)}$。验算：${(1,-1,0)\cdot(1,1,1)=0}$。
   solution: |
-    投影是$\frac63\vb v=(2,2,2)$，正交的部分是$(3,1,2)-(2,2,2)=(1,-1,0)$，填 `1, -1, 0`。
+    投影是${\frac63\vb v=(2,2,2)}$，正交的部分是
+
+    $$
+    (3,1,2)-(2,2,2)=(1,-1,0).
+    $$
+
+    填 `1, -1, 0`。
+
+    投影的三个分量都是 2，正好是 3、1、2 的平均数。正交的部分是每个数和平均数的差，所以加起来是 0。
 
 - id: p5
   tier: hard
   statement: |
-    证明三角不等式（triangle inequality）：对$\R^n$中任意两个向量，$|\vb u+\vb v|\le|\vb u|+|\vb v|$。等号在什么时候成立？用它说明平面上三角形的两边之和大于第三边。
+    证明三角不等式（triangle inequality）：对$\R^n$中任意两个向量，${|\vb u+\vb v|\le|\vb u|+|\vb v|}$。
+
+    等号在什么时候成立？
+
+    用它说明平面上三角形的两边之和大于第三边。
   hints:
     - |
       两边都不是负数，比较它们的平方。
     - |
-      $|\vb u+\vb v|^2=|\vb u|^2+2\,\vb u\cdot\vb v+|\vb v|^2$，再对中间一项用:term[柯西-施瓦茨不等式]{id="math.linear-algebra.cauchy-schwarz-inequality"}（Cauchy-Schwarz inequality）。
-    - |
-      $|\vb u+\vb v|^2=|\vb u|^2+2\,\vb u\cdot\vb v+|\vb v|^2\le|\vb u|^2+2|\vb u||\vb v|+|\vb v|^2=(|\vb u|+|\vb v|)^2$，中间用了$\vb u\cdot\vb v\le|\vb u\cdot\vb v|\le|\vb u||\vb v|$。两边都不是负数，开平方即得。
+      ${|\vb u+\vb v|^2=|\vb u|^2+2\,\vb u\cdot\vb v+|\vb v|^2}$，再对中间一项用:term[柯西-施瓦茨不等式]{id="math.linear-algebra.cauchy-schwarz-inequality"}（Cauchy-Schwarz inequality）。
 
-      等号要求$\vb u\cdot\vb v=|\vb u||\vb v|$：由柯西-施瓦茨不等式的等号条件，$\vb u$、$\vb v$平行，并且点积不为负，即一个是另一个的非负倍数，两者同向（或有一个是零向量）。三角形$ABC$里取$\vb u=\overrightarrow{AB}$、$\vb v=\overrightarrow{BC}$，$\vb u+\vb v=\overrightarrow{AC}$；三个顶点不共线，两者不同向，等号不成立，所以$|AC|<|AB|+|BC|$。
+      等号要看哪一步把点积换大了。三角形的三条边，可以写成两个向量与它们的和。
+    - |
+      先证不等式。把左边的平方用点积展开：
+
+      $$
+      |\vb u+\vb v|^2=(\vb u+\vb v)\cdot(\vb u+\vb v)=|\vb u|^2+2\,\vb u\cdot\vb v+|\vb v|^2 .
+      $$
+
+      一个数不超过它的绝对值，再由柯西-施瓦茨不等式，
+
+      $$
+      \vb u\cdot\vb v\le|\vb u\cdot\vb v|\le|\vb u||\vb v| .
+      $$
+
+      代进去，
+
+      $$
+      |\vb u+\vb v|^2\le|\vb u|^2+2|\vb u||\vb v|+|\vb v|^2=\bigl(|\vb u|+|\vb v|\bigr)^2 .
+      $$
+
+      $|\vb u+\vb v|$和${|\vb u|+|\vb v|}$都不是负数，两边开平方，就得到三角不等式。
+
+      再看等号。等号成立，恰好是${\vb u\cdot\vb v=|\vb u||\vb v|}$。这要求上面两个不等号都取等号：
+
+      - ${|\vb u\cdot\vb v|=|\vb u||\vb v|}$，由柯西-施瓦茨不等式的等号条件，两个向量平行。
+      - ${\vb u\cdot\vb v=|\vb u\cdot\vb v|}$，也就是点积不是负数，所以两个非零向量不能反向。
+
+      所以等号成立，当且仅当$\vb u$、$\vb v$同向，或者其中有零向量。
+
+      最后看三角形$ABC$。取${\vb u=\overrightarrow{AB}}$，${\vb v=\overrightarrow{BC}}$，那么${\vb u+\vb v=\overrightarrow{AC}}$。三个顶点不在一条直线上，所以$\vb u$、$\vb v$都不是零向量，也不同向，等号不成立。于是
+
+      $$
+      |AC|<|AB|+|BC| .
+      $$
+
+      换另外两条边，道理一样。
   reference: |
-    $|\vb u+\vb v|^2=|\vb u|^2+2\vb u\cdot\vb v+|\vb v|^2\le(|\vb u|+|\vb v|)^2$，用了$\vb u\cdot\vb v\le|\vb u||\vb v|$。等号当且仅当$\vb u\cdot\vb v=|\vb u||\vb v|$，即两者同向（含零向量）。三角形的两边$\overrightarrow{AB}$、$\overrightarrow{BC}$不同向，所以严格不等。
+    $|\vb u+\vb v|^2=|\vb u|^2+2\vb u\cdot\vb v+|\vb v|^2\le(|\vb u|+|\vb v|)^2$，用了$\vb u\cdot\vb v\le|\vb u||\vb v|$。
+
+    等号当且仅当$\vb u\cdot\vb v=|\vb u||\vb v|$，即两者同向，或其中有零向量。漏了零向量扣一点。只说「平行」不对，反向时不成立。
+
+    三角形的两边$\overrightarrow{AB}$、$\overrightarrow{BC}$不同向，也不是零向量，所以严格不等。
 
 - id: p6
   tier: hard
   statement: |
-    平行四边形的两条邻边是$\vb u$、$\vb v$，两条对角线是$\vb u+\vb v$和$\vb u-\vb v$。(1) 证明$|\vb u+\vb v|^2+|\vb u-\vb v|^2=2|\vb u|^2+2|\vb v|^2$，即两条对角线的平方和等于四条边的平方和。(2) 证明两条对角线互相垂直，当且仅当这个平行四边形是菱形（$|\vb u|=|\vb v|$）。
+    平行四边形的两条邻边是$\vb u$、$\vb v$。两条对角线是$\vb u+\vb v$和$\vb u-\vb v$。
+
+    （1）证明两条对角线的平方和等于四条边的平方和，也就是
+
+    $$
+    |\vb u+\vb v|^2+|\vb u-\vb v|^2=2|\vb u|^2+2|\vb v|^2 .
+    $$
+
+    （2）证明两条对角线互相垂直，当且仅当这个平行四边形是菱形（${|\vb u|=|\vb v|}$）。
   hints:
     - |
-      用点积的运算律展开$(\vb u+\vb v)\cdot(\vb u+\vb v)$和$(\vb u-\vb v)\cdot(\vb u-\vb v)$。
-    - |
-      (2) 两条对角线垂直，就是$(\vb u+\vb v)\cdot(\vb u-\vb v)=0$，把它展开。
-    - |
-      (1) $|\vb u+\vb v|^2=|\vb u|^2+2\,\vb u\cdot\vb v+|\vb v|^2$，$|\vb u-\vb v|^2=|\vb u|^2-2\,\vb u\cdot\vb v+|\vb v|^2$，相加，交叉项抵消，得$2|\vb u|^2+2|\vb v|^2$。
+      （1）长度的平方是向量和自己的点积，用点积的运算律展开。
 
-      (2) $(\vb u+\vb v)\cdot(\vb u-\vb v)=\vb u\cdot\vb u-\vb u\cdot\vb v+\vb v\cdot\vb u-\vb v\cdot\vb v=|\vb u|^2-|\vb v|^2$，中间两项因为点积可交换而抵消。所以对角线正交，当且仅当$|\vb u|^2=|\vb v|^2$，即$|\vb u|=|\vb v|$，四条边一样长，是菱形。
+      （2）「互相垂直」怎样用点积写出来？
+    - |
+      （1）展开${(\vb u+\vb v)\cdot(\vb u+\vb v)}$和${(\vb u-\vb v)\cdot(\vb u-\vb v)}$，看交叉项的符号。
+
+      （2）两条对角线垂直，就是${(\vb u+\vb v)\cdot(\vb u-\vb v)=0}$，把它展开。
+    - |
+      （1）由点积的运算律，
+
+      $$
+      \begin{aligned}
+      |\vb u+\vb v|^2&=|\vb u|^2+2\,\vb u\cdot\vb v+|\vb v|^2,\\
+      |\vb u-\vb v|^2&=|\vb u|^2-2\,\vb u\cdot\vb v+|\vb v|^2 .
+      \end{aligned}
+      $$
+
+      相加，交叉项抵消，得${2|\vb u|^2+2|\vb v|^2}$。平行四边形的对边相等，四条边的平方和正是这个数。
+
+      （2）先说明垂直可以换成点积为零。平行四边形的两条邻边不平行，所以${\vb u+\vb v}$和${\vb u-\vb v}$都不是零向量。两个非零向量垂直，当且仅当点积为零。
+
+      再展开点积：
+
+      $$
+      \begin{aligned}
+      (\vb u+\vb v)\cdot(\vb u-\vb v)&=\vb u\cdot\vb u-\vb u\cdot\vb v+\vb v\cdot\vb u-\vb v\cdot\vb v\\
+      &=|\vb u|^2-|\vb v|^2 .
+      \end{aligned}
+      $$
+
+      点积可以交换次序，所以中间两项抵消。
+
+      于是两条对角线垂直，当且仅当${|\vb u|^2=|\vb v|^2}$。长度不是负数，这就是${|\vb u|=|\vb v|}$。邻边相等，对边又相等，四条边就一样长，也就是菱形。
   reference: |
-    (1) 展开$|\vb u\pm\vb v|^2=|\vb u|^2\pm2\vb u\cdot\vb v+|\vb v|^2$，相加得$2|\vb u|^2+2|\vb v|^2$。(2) $(\vb u+\vb v)\cdot(\vb u-\vb v)=|\vb u|^2-|\vb v|^2$，为零当且仅当$|\vb u|=|\vb v|$。
+    （1）展开$|\vb u\pm\vb v|^2=|\vb u|^2\pm2\vb u\cdot\vb v+|\vb v|^2$，相加得$2|\vb u|^2+2|\vb v|^2$。
+
+    （2）$(\vb u+\vb v)\cdot(\vb u-\vb v)=|\vb u|^2-|\vb v|^2$，为零当且仅当$|\vb u|=|\vb v|$。两个方向都由这一个等式得到。
 
 - id: p7
   tier: thinking
   statement: |
-    点积按分量定义，而分量依赖坐标系。(1) 在平面上把两条坐标轴绕原点转一个角度（仍互相垂直、单位长度不变），同一个向量的分量变了，两个向量的点积会变吗？(2) 如果两条坐标轴不垂直，或者两条轴上的单位长度不同，$u_1v_1+u_2v_2$还等于$|\vb u||\vb v|\cos\theta$吗？
+    点积按分量定义，而分量依赖坐标系。
+
+    （1）在平面上把两条坐标轴绕原点转一个角度，两轴仍互相垂直，单位长度不变。同一个向量的分量变了，两个向量的点积会变吗？
+
+    （2）如果两条坐标轴不垂直，或者两条轴上的单位长度不同，${u_1v_1+u_2v_2}$还等于${|\vb u||\vb v|\cos\theta}$吗？
   hints:
     - |
-      (1) 想想定理「点积与夹角」：右边只和什么有关？
-    - |
-      (2) 设两条轴的单位向量是$\vb a$、$\vb b$，$\vb u=u_1\vb a+u_2\vb b$、$\vb v=v_1\vb a+v_2\vb b$，用运算律展开$\vb u\cdot\vb v$，看多出了哪些项。
-    - |
-      (1) 不会变。点积等于$|\vb u||\vb v|\cos\theta$，长度和夹角都是图形本身的性质，坐标轴转过去，它们都不变；按新坐标算出的$u_1'v_1'+u_2'v_2'$也是同一个数。
+      （1）想想定理「点积与夹角」：右边只和什么有关？
 
-      (2) 一般不等。展开得$\vb u\cdot\vb v=u_1v_1\,\vb a\cdot\vb a+(u_1v_2+u_2v_1)\,\vb a\cdot\vb b+u_2v_2\,\vb b\cdot\vb b$，只有在$\vb a\cdot\vb a=\vb b\cdot\vb b=1$、$\vb a\cdot\vb b=0$时，才化成$u_1v_1+u_2v_2$。例如取$\vb a=(1,0)$、$\vb b=(1,1)$作斜坐标轴，$\vb a$、$\vb b$在这组轴下的坐标是$(1,0)$、$(0,1)$，按公式算得$0$，它们的点积却是$1$。所以「对应分量相乘再相加」要求坐标轴互相垂直、单位长度都是$1$，以后在[正交规范基与施密特正交化](lesson:math.linear-algebra.gram-schmidt)里会把这样的一组坐标轴方向叫作正交规范基（orthonormal basis）。
+      （2）用沿两条轴的单位箭头，把两个向量写成线性组合（linear combination），再算它们的点积。
+    - |
+      （1）转动坐标轴时，箭头本身没有动，它们的长度和夹角变不变？
+
+      （2）设沿两条轴走一个单位的向量是$\vb a$、$\vb b$。这时${\vb u=u_1\vb a+u_2\vb b}$，$\vb v$也这样写。用运算律展开$\vb u\cdot\vb v$，看多出了哪些项。
+    - |
+      （1）不会变。转动的是坐标轴，两个箭头本身没有动，它们的长度和夹角都不变。
+
+      新的两条轴仍互相垂直，单位长度也不变，所以勾股定理照样能用。定理「点积与夹角」在新坐标系里也成立。用新分量算出的${u_1'v_1'+u_2'v_2'}$，和用旧分量算出的${u_1v_1+u_2v_2}$，都等于${|\vb u||\vb v|\cos\theta}$，所以是同一个数。
+
+      （2）一般不等。设沿两条轴走一个单位的向量是$\vb a$、$\vb b$。分量的意思是${\vb u=u_1\vb a+u_2\vb b}$，${\vb v=v_1\vb a+v_2\vb b}$。用运算律展开：
+
+      $$
+      \begin{aligned}
+      \vb u\cdot\vb v&=u_1v_1\,\vb a\cdot\vb a+(u_1v_2+u_2v_1)\,\vb a\cdot\vb b\\
+      &\quad+u_2v_2\,\vb b\cdot\vb b .
+      \end{aligned}
+      $$
+
+      左边才等于${|\vb u||\vb v|\cos\theta}$。要让右边对所有的向量都是${u_1v_1+u_2v_2}$，必须有
+
+      $$
+      \vb a\cdot\vb a=\vb b\cdot\vb b=1,\qquad\vb a\cdot\vb b=0 .
+      $$
+
+      让两个向量各取$\vb a$或$\vb b$，就看得出这三条缺一不可。它们说的是两条轴互相垂直，单位长度都是 1。两个条件各缺一个，看看会怎样：
+
+      - 两轴不垂直。在原来的直角坐标里取${\vb a=(1,0)}$，${\vb b=(1,1)}$。这两个向量在斜坐标轴下的分量是$(1,0)$和$(0,1)$，对应相乘再相加得 0。可它们的点积是 1，夹角是 45 度，并不垂直。
+      - 单位长度不同。取${\vb a=(1,0)}$，${\vb b=(0,2)}$。$\vb b$在这组轴下的分量是$(0,1)$，自己和自己对应相乘再相加得 1。可它的长度是 2，点积${\vb b\cdot\vb b=4}$。
+
+      所以「对应分量相乘再相加」不是在随便什么坐标系里都管用。合用的这种坐标轴方向叫作正交规范基（orthonormal basis），以后在[正交规范基与施密特正交化](lesson:math.linear-algebra.gram-schmidt)里讲。
   reference: |
-    (1) 不变：点积等于$|\vb u||\vb v|\cos\theta$，只依赖长度和夹角。(2) 斜坐标下$\vb u\cdot\vb v=u_1v_1\vb a\cdot\vb a+(u_1v_2+u_2v_1)\vb a\cdot\vb b+u_2v_2\vb b\cdot\vb b$，只有$\vb a$、$\vb b$是互相垂直的单位向量时才等于$u_1v_1+u_2v_2$；$\vb a=(1,0)$、$\vb b=(1,1)$是反例。
+    （1）不变：点积等于$|\vb u||\vb v|\cos\theta$，只依赖长度和夹角。新坐标系仍是直角坐标系，定理照样成立。
+
+    （2）$\vb u\cdot\vb v=u_1v_1\vb a\cdot\vb a+(u_1v_2+u_2v_1)\vb a\cdot\vb b+u_2v_2\vb b\cdot\vb b$。要对所有向量都等于$u_1v_1+u_2v_2$，$\vb a$、$\vb b$须是互相垂直的单位向量。$\vb a=(1,0)$、$\vb b=(1,1)$，和$\vb a=(1,0)$、$\vb b=(0,2)$是两种情形的反例。
 
 - id: p8
   tier: thinking
   statement: |
-    设想把一段文字里各个词出现的次数排成$\R^n$中的一个向量（$n$是词表里的词数）。(1) 把一段文字原样重复两遍，它的向量变成什么？(2) 用两段文字的向量夹角的余弦$\cos\theta$比较它们的用词有多接近，和直接用点积比较，好在哪里？(3) 这些向量的分量都不是负数，$\theta$最大可能是多少，什么时候取到？
+    把一段文字里各个词出现的次数排成$\R^n$中的一个向量，$n$是词表里的词数。早期的文本检索就常用这类办法比较两段文字。下面的文字都不是空的，出现的词也都在词表里。
+
+    （1）把一段文字原样写两遍，它的向量变成什么？
+
+    （2）用两个向量夹角的余弦$\cos\theta$，来比较两段文字的用词有多接近。和直接用点积比较相比，它好在哪里？
+
+    （3）这些向量的分量都不是负数。$\theta$最大可能是多少，什么时候取到？
   hints:
     - |
-      (1) 每个词出现的次数都翻倍。
-    - |
-      (2) $\cos\theta=\frac{\vb u\cdot\vb v}{|\vb u||\vb v|}$在把$\vb u$换成$2\vb u$时怎样变？点积呢？
-    - |
-      (1) 变成原来的$2$倍，方向不变。
+      （1）每个词出现的次数变成原来的几倍？
 
-      (2) 把$\vb u$换成$c\vb u$（$c>0$），点积变成$c$倍，$\cos\theta$却不变。直接比点积，长文章占便宜；用夹角只比较各个词所占的比例，和篇幅无关。
+      （2）把其中一段文字写两遍，用词的比例没有变。两种比较办法的结果变不变？
 
-      (3) 分量都不是负数时，点积是非负数的和，不是负数，所以$\cos\theta\ge0$，$\theta\le\frac\pi2$。$\theta=\frac\pi2$当且仅当点积为零，即每个词都至多在其中一段里出现，两段文字没有一个共同的词。
+      （3）分量都不是负数时，点积能是负数吗？
+    - |
+      （2）在${\cos\theta=\frac{\vb u\cdot\vb v}{|\vb u||\vb v|}}$里把$\vb u$换成$2\vb u$，分子、分母各变成几倍？
+
+      （3）点积是一些不为负的数之和。它等于零时，每一项都是多少？
+    - |
+      （1）设这段文字的向量是$\vb u$。每个词出现的次数都变成原来的 2 倍，所以向量变成$2\vb u$。长度是原来的 2 倍，方向不变。
+
+      （2）设两段文字的向量是$\vb u$、$\vb v$。文字都不是空的，所以两个向量都不是零向量。设${c>0}$，把$\vb u$换成$c\vb u$。点积变成$c$倍，$\cos\theta$却不变，因为分子、分母都变成$c$倍：
+
+      $$
+      \frac{(c\vb u)\cdot\vb v}{|c\vb u||\vb v|}=\frac{c\,\vb u\cdot\vb v}{c\,|\vb u||\vb v|}=\cos\theta .
+      $$
+
+      直接比点积，长文章占便宜：哪怕用词不怎么像，次数多了，点积也可能很大。$\cos\theta$只看各个词所占的比例，和篇幅无关。两段文字用词的比例完全相同时，两个向量同向，$\cos\theta$取到最大值 1。
+
+      （3）点积是${u_1v_1+\dots+u_nv_n}$，每一项都不是负数，所以${\vb u\cdot\vb v\ge0}$。于是${\cos\theta\ge0}$，${\theta\le\frac\pi2}$，最大可能是$\frac\pi2$。
+
+      ${\theta=\frac\pi2}$，当且仅当点积为零。不为负的数加起来是零，每一项都得是零。也就是说，词表里的每个词，至少在其中一段里出现 0 次。这正是两段文字没有一个共同的词。
   reference: |
-    (1) 向量变成$2$倍。(2) 点积随篇幅成比例变大，$\cos\theta$对正的数乘不变，只反映用词的比例。(3) 分量非负，点积非负，$\theta\le\frac\pi2$，等号当且仅当没有共同的词。
+    （1）向量变成$2$倍，方向不变。
+
+    （2）点积随篇幅成比例变大，$\cos\theta$对正的数乘不变，只反映用词的比例。
+
+    （3）分量非负，点积非负，$\theta\le\frac\pi2$，等号当且仅当没有共同的词。
