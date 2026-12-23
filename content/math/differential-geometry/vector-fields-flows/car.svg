@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 330" width="660" height="330" font-size="14" fill="currentColor">
+  <defs><marker id="vf-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker><marker id="vf-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent, #2563eb)"/></marker></defs>
+  <!-- 左：后轮中点 (70,235)，θ=30°，δ=25°，L=150。右：O (420,250)，W 转 30°，D 走 170 -->
+  <g transform="translate(70 235) rotate(-30)">
+    <rect x="-30" y="-42" width="210" height="84" rx="10" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <line x1="-16.5" y1="0" x2="16.5" y2="0" stroke="currentColor" stroke-width="5"/>
+    <line x1="-16.5" y1="0" x2="16.5" y2="0" stroke="currentColor" stroke-width="5" transform="translate(150 0) rotate(-25)"/>
+  </g>
+  <line x1="70" y1="235" x2="210" y2="235" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+  <line x1="70" y1="235" x2="264.9" y2="122.5" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+  <line x1="199.9" y1="160" x2="242.9" y2="98.6" stroke="currentColor" stroke-width="1.4" marker-end="url(#vf-c)"/>
+  <polyline points="165,235 164.9,231.9 164.8,228.8 164.5,225.7 164.2,222.6 163.7,219.5 163.2,216.5 162.5,213.4 161.8,210.4 160.9,207.4 160,204.5 158.9,201.5 157.8,198.6 156.5,195.8 155.2,193 153.8,190.2 152.3,187.5" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <polyline points="247.5,132.5 246.8,131.2 246,129.9 245.1,128.7 244.3,127.5 243.4,126.3 242.4,125.1 241.5,124 240.5,122.8 239.4,121.8 238.4,120.7 237.3,119.7 236.2,118.6 235,117.7 233.9,116.7 232.7,115.8 231.5,114.9" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <text x="170.4" y="216.8" >θ</text>
+  <text x="245.1" y="121.8" >δ</text>
+  <text x="50" y="307" text-anchor="middle">(x, y)</text>
+  <line x1="54" y1="292" x2="68" y2="242" stroke="currentColor" stroke-width="0.8"/>
+  <line x1="41" y1="184.8" x2="170.9" y2="109.8" stroke="currentColor" stroke-width="1"/>
+  <line x1="44" y1="190" x2="38" y2="179.6" stroke="currentColor" />
+  <line x1="173.9" y1="115" x2="167.9" y2="104.6" stroke="currentColor" />
+  <text x="99" y="138.1" text-anchor="middle" font-style="italic">L</text>
+  <g transform="translate(420 250) rotate(0)">
+    <rect x="-16" y="-25.2" width="112" height="50.4" rx="10" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4"/>
+    <line x1="-8.8" y1="0" x2="8.8" y2="0" stroke="currentColor" stroke-width="5"/>
+    <line x1="-8.8" y1="0" x2="8.8" y2="0" stroke="currentColor" stroke-width="5" transform="translate(80 0) rotate(0)"/>
+  </g>
+  <g transform="translate(397.2 165) rotate(0)">
+    <rect x="-16" y="-25.2" width="112" height="50.4" rx="10" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <line x1="-8.8" y1="0" x2="8.8" y2="0" stroke="currentColor" stroke-width="5"/>
+    <line x1="-8.8" y1="0" x2="8.8" y2="0" stroke="currentColor" stroke-width="5" transform="translate(80 0) rotate(0)"/>
+  </g>
+  <line x1="420" y1="250" x2="567.2" y2="165" stroke="currentColor" stroke-width="1.6" marker-end="url(#vf-c)"/>
+  <line x1="567.2" y1="165" x2="403.2" y2="165" stroke="currentColor" stroke-width="1.6" marker-end="url(#vf-c)"/>
+  <line x1="420" y1="250" x2="397.2" y2="165" stroke="var(--accent, #2563eb)" stroke-width="3" marker-end="url(#vf-d)"/>
+  <polyline points="466,250 466,248.5 465.9,247 465.8,245.5 465.6,244 465.4,242.5 465.1,241 464.8,239.6 464.4,238.1 464,236.6 463.6,235.2 463.1,233.8 462.5,232.4 461.9,231 461.3,229.7 460.6,228.3 459.8,227" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <circle cx="420" cy="250" r="4"/>
+  <circle cx="397.2" cy="165" r="4" fill="var(--accent, #2563eb)"/>
+  <circle cx="567.2" cy="165" r="4"/>
+  <text x="414" y="298" text-anchor="middle">O</text>
+  <text x="577.2" y="170" >P</text>
+  <text x="391.2" y="131" text-anchor="middle">Q</text>
+  <text x="530" y="210" text-anchor="start">开出去</text>
+  <text x="532.2" y="155" text-anchor="middle">退回来</text>
+  <text x="150" y="24" text-anchor="middle">车的四个量</text>
+  <text x="490" y="24" text-anchor="middle">W、D、−W、−D</text>
+</svg>

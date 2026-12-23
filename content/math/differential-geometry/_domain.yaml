@@ -437,3 +437,84 @@ glossary:
       $n$维光滑流形$M$的全体$(p,v)$（$p\in M$，$v\in T_pM$）组成的$2n$维光滑流形$TM$，坐标是$p$的坐标和$v$的分量。
     definedIn: math.differential-geometry.tangent-spaces
     anchor: def-tangent-bundle
+  - id: math.differential-geometry.cotangent-space
+    zh: |
+      余切空间
+    en: |
+      cotangent space
+    brief: |
+      $n$维光滑流形$M$在$p$处切空间的对偶空间$T_p^*M$：把$p$处的切向量变成数的线性函数全体，也是$n$维向量空间。
+    definedIn: math.differential-geometry.cotangent-spaces
+    anchor: def-cotangent-space
+  - id: math.differential-geometry.differential-of-function
+    zh: |
+      函数的微分
+    en: |
+      differential of a function
+    brief: |
+      $p$附近的光滑函数$f$在$p$处给出的余切向量$\dd f_p$：把切向量$v$送到$f$沿$v$的变化率$v(f)$；用不着长度，不是梯度。
+    definedIn: math.differential-geometry.cotangent-spaces
+    anchor: def-df
+  - id: math.differential-geometry.one-form
+    zh: |
+      1 形式
+    en: |
+      one-form
+    brief: |
+      给光滑流形的每一点配一个余切向量，在每张坐标卡里写成$\sum_i\omega_i\,\dd x^i$，分量$\omega_i$都是光滑函数；如函数的微分。
+    definedIn: math.differential-geometry.cotangent-spaces
+    anchor: def-one-form
+  - id: math.differential-geometry.pullback
+    zh: |
+      拉回
+    en: |
+      pullback
+    brief: |
+      光滑映射$F:M\to N$把$N$上的 1 形式$\omega$变成$M$上的$F^*\omega$：先用切映射把$v$送到$N$，再让$\omega$报数；函数$g$变成$g\circ F$。
+    definedIn: math.differential-geometry.cotangent-spaces
+    anchor: def-pullback-form
+  - id: math.differential-geometry.cotangent-vector
+    zh: |
+      余切向量
+    en: |
+      cotangent vector
+    brief: |
+      光滑流形在一点处的切空间上的线性函数，吃进一个切向量，报出一个数；函数在一点的微分就是。也叫余向量。
+    definedIn: math.differential-geometry.cotangent-spaces
+    anchor: def-cotangent-space
+  - id: math.differential-geometry.vector-field
+    zh: |
+      向量场
+    en: |
+      vector field
+    brief: |
+      给光滑流形$M$的每点$p$配一个切向量$X_p$，在每张坐标卡里分量都是光滑函数；它作用在光滑函数$f$上，得到光滑函数$Xf$。
+    definedIn: math.differential-geometry.vector-fields-flows
+    anchor: def-vector-field
+  - id: math.differential-geometry.integral-curve
+    zh: |
+      积分曲线
+    en: |
+      integral curve
+    brief: |
+      向量场$X$的积分曲线：定义在开区间上的光滑曲线$\gamma$，每一刻的速度$\gamma'(t)$都等于$X$在$\gamma(t)$处的切向量。
+    definedIn: math.differential-geometry.vector-fields-flows
+    anchor: def-integral-curve
+  - id: math.differential-geometry.flow
+    zh: |
+      流
+    en: |
+      flow
+    brief: |
+      向量场的流$\phi_t$：把点$p$沿过它的积分曲线送$t$那么久，到达$\phi_t(p)$；走不到那么久的点，$\phi_t$在那里没有定义。
+    definedIn: math.differential-geometry.vector-fields-flows
+    anchor: def-flow
+  - id: math.differential-geometry.lie-bracket
+    zh: |
+      李括号
+    en: |
+      Lie bracket
+    brief: |
+      光滑流形上两个向量场$X$、$Y$给出的向量场$[X,Y]$：$[X,Y]f=X(Yf)-Y(Xf)$，$f$是任意光滑函数；处处为零时两个流在小范围里可换次序。
+    definedIn: math.differential-geometry.vector-fields-flows
+    anchor: def-lie-bracket
