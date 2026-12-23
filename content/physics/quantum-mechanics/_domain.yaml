@@ -857,3 +857,48 @@ glossary:
       两个系统合起来处在一个右矢里，它却写不成任何一个乘积$\ket a\ket b$，就说两者纠缠。先要说清分成哪两个系统。
     definedIn: physics.quantum-mechanics.composite-systems
     anchor: def-entangled-state
+  - id: physics.quantum-mechanics.perturbation-theory
+    zh: |
+      微扰论
+    en: |
+      perturbation theory
+    brief: |
+      把哈密顿算符分成解得出的$\hat H_0$和添上的$\lambda\hat H'$，从$\hat H_0$的本征态和能级出发，按$\lambda$的次数逐项求解的办法。
+    definedIn: physics.quantum-mechanics.perturbation-theory
+    anchor: def-perturbation
+  - id: physics.quantum-mechanics.level-repulsion
+    zh: |
+      能级排斥
+    en: |
+      level repulsion
+    brief: |
+      两能级系统里，两个状态之间的矩阵元不为 0，准确的两级就比原来隔得更开：低的更低，高的更高，不会相交。
+    definedIn: physics.quantum-mechanics.perturbation-theory
+    anchor: def-level-repulsion
+  - id: physics.quantum-mechanics.hellmann-feynman-theorem
+    zh: |
+      赫尔曼-费曼定理
+    en: |
+      Hellmann–Feynman theorem
+    brief: |
+      ${\dv E\lambda=\mel\psi{\pdv{\hat H}\lambda}\psi}$。厄米的$\hat H$随参数$\lambda$光滑地变，定义域不变，$\ket\psi$是归一化、对$\lambda$可导的本征态，$E$是它的能量。
+    definedIn: physics.quantum-mechanics.perturbation-theory
+    anchor: thm-hellmann-feynman
+  - id: physics.quantum-mechanics.variational-principle
+    zh: |
+      变分原理
+    en: |
+      variational principle
+    brief: |
+      能量有最低的读数$E_1$时，归一化、在$\hat H$定义域里的状态，都有${\expval H\ge E_1}$。
+    definedIn: physics.quantum-mechanics.variational-method
+    anchor: thm-variational-principle
+  - id: physics.quantum-mechanics.trial-wave-function
+    zh: |
+      试探波函数
+    en: |
+      trial wave function
+    brief: |
+      为了估计基态能量而挑来算$\expval H$、满足变分原理条件的归一化的波函数，常带可调的参数。算出的数不低于基态能量。
+    definedIn: physics.quantum-mechanics.variational-method
+    anchor: def-trial-wave-function
