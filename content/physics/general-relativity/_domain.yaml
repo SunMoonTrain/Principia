@@ -147,3 +147,30 @@ glossary:
       只受引力、不自转、小到潮汐力和自身的引力场都可以不计的物体，世界线是时空度规的类时测地线。它是假设，由等效原理引出。
     definedIn: physics.general-relativity.geodesic-equation
     anchor: def-geodesic-postulate
+  - id: physics.general-relativity.weak-field-approximation
+    zh: |
+      弱场近似
+    en: |
+      weak-field approximation
+    brief: |
+      取坐标使${g_{\mu\nu}=\eta_{\mu\nu}+h_{\mu\nu}}$，每个${|h_{\mu\nu}|\ll1}$，算式里只留$h_{\mu\nu}$和它的导数的一次项。
+    definedIn: physics.general-relativity.newtonian-limit
+    anchor: def-weak-field
+  - id: physics.general-relativity.newtonian-limit
+    zh: |
+      牛顿极限
+    en: |
+      Newtonian limit
+    brief: |
+      引力场弱、随时间不变或变得很慢、物体和物质里的粒子都比光慢得多时，广义相对论只留最低一阶，就回到牛顿引力。
+    definedIn: physics.general-relativity.newtonian-limit
+    anchor: def-newtonian-limit
+  - id: physics.general-relativity.gauss-law-gravity
+    zh: |
+      引力的高斯定律
+    en: |
+      Gauss's law for gravity
+    brief: |
+      照牛顿引力，引力场穿出闭曲面的通量是$-4\pi G$乘面里的总质量，曲面不经过质点。负号表示面里有质量时，穿进来的比穿出去的多。
+    definedIn: physics.general-relativity.newtonian-limit
+    anchor: thm-gravity-flux

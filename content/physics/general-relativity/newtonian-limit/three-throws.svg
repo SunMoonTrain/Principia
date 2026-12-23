@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 306" width="670" height="306" font-size="14" fill="currentColor">
+  <!-- 两幅竖向同一比例：24 像素 = 1 米。左图横向 24 像素 = 1 米；右图横向 240 像素 = 2 秒 × c。g = 9.8 -->
+  <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.6">
+    <path d="M44 240 H308" />
+    <path d="M44 240 V56" />
+    <path d="M56 236 V244" />
+    <path d="M296 236 V244" />
+    <path d="M370 240 H636" />
+    <path d="M370 240 V56" />
+    <path d="M382 236 V244" />
+    <path d="M622 236 V244" />
+  </g>
+  <g fill-opacity="0.6">
+    <path d="M318 240 L307 235.5 V244.5 Z" />
+    <path d="M44 46 L39.5 57 H48.5 Z" />
+    <path d="M646 240 L635 235.5 V244.5 Z" />
+    <path d="M370 46 L365.5 57 H374.5 Z" />
+  </g>
+  <!-- 左：空间里的路，出手点 (56, 210)，落点 (296, 210) -->
+  <path d="M56 210 Q176 -25.2 296 210" fill="none" stroke="currentColor" stroke-width="1.8" />
+  <path d="M56 210 Q176 195.3 296 210" fill="none" stroke="var(--accent, #2563eb)" stroke-width="3" />
+  <path d="M56 210 H296" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 4" />
+  <circle cx="56" cy="210" r="4" />
+  <circle cx="296" cy="210" r="4" />
+  <text x="176" y="82" text-anchor="middle">篮球</text>
+  <text x="176" y="192" text-anchor="middle">棒球</text>
+  <text x="176" y="229" text-anchor="middle">子弹</text>
+  <!-- 右：最高点都挪到 (502, 92.4) -->
+  <path d="M382 210 Q502 -25.2 622 210" fill="none" stroke="currentColor" stroke-width="1.8" />
+  <path d="M472 99.75 Q502 85.05 532 99.75" fill="none" stroke="var(--accent, #2563eb)" stroke-width="4" />
+  <circle cx="502" cy="92.4" r="3.6" />
+  <path d="M502 56 V86" stroke="currentColor" stroke-width="1" stroke-opacity="0.6" />
+  <text x="502" y="48" text-anchor="middle">子弹，0.02 秒</text>
+  <text x="544" y="88">棒球，0.5 秒</text>
+  <text x="502" y="190" text-anchor="middle">篮球，2 秒</text>
+  <g text-anchor="middle">
+    <text x="44" y="34">高度</text>
+    <text x="370" y="34">高度</text>
+    <text x="56" y="262">0</text>
+    <text x="296" y="262">10 米</text>
+    <text x="382" y="262">0</text>
+    <text x="616" y="262">60 万千米</text>
+    <text x="176" y="292">空间里的三条路</text>
+    <text x="502" y="292">画上时间，最高点挪到一起</text>
+  </g>
+  <text x="652" y="245" font-style="italic">ct</text>
+</svg>

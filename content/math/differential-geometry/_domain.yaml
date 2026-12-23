@@ -932,3 +932,48 @@ glossary:
       度规平坦，指每一点附近都有坐标，使$g_{ij}$在一整片上都是$\pm\delta_{ij}$。圆柱面平坦，所以整体不一定就是$\R^n$。
     definedIn: math.differential-geometry.riemann-curvature
     anchor: def-flat
+  - id: math.differential-geometry.ricci-tensor
+    zh: |
+      里奇张量
+    en: |
+      Ricci tensor
+    brief: |
+      度规的黎曼曲率张量缩并一次得到的对称张量，$R_{kj}=R^i{}_{kij}$。度规正定时，单位箭$v$喂两次，得含$v$、两两垂直的各平面截面曲率之和。
+    definedIn: math.differential-geometry.ricci-curvature
+    anchor: def-ricci-tensor
+  - id: math.differential-geometry.scalar-curvature
+    zh: |
+      标量曲率
+    en: |
+      scalar curvature
+    brief: |
+      里奇张量用度规再缩并一次，$R=g^{kj}R_{kj}$，每一点一个数。曲面上它是高斯曲率的$2$倍，半径为$a$的球面上是$\frac2{a^2}$。
+    definedIn: math.differential-geometry.ricci-curvature
+    anchor: def-scalar-curvature
+  - id: math.differential-geometry.constant-curvature
+    zh: |
+      常曲率
+    en: |
+      constant curvature
+    brief: |
+      度规在每一点、对每张有截面曲率的平面，截面曲率都是同一个数$k$。平面、球面、双曲半平面的$k$依次是零、正、负。
+    definedIn: math.differential-geometry.ricci-curvature
+    anchor: def-constant-curvature
+  - id: math.differential-geometry.bianchi-identity
+    zh: |
+      比安基恒等式
+    en: |
+      Bianchi identity
+    brief: |
+      度规的黎曼曲率张量求协变导数，求导的下标和后两个下标轮换三次相加，得零。也叫第二比安基恒等式，缩并两次给出$\nabla^iR_{ij}=\frac12\partial_jR$。
+    definedIn: math.differential-geometry.ricci-curvature
+    anchor: thm-second-bianchi
+  - id: math.differential-geometry.einstein-tensor
+    zh: |
+      爱因斯坦张量
+    en: |
+      Einstein tensor
+    brief: |
+      由度规算出的对称张量$G_{ij}=R_{ij}-\frac12R\,g_{ij}$，$R_{ij}$是里奇张量，$R$是标量曲率。对每个度规，它的散度$\nabla^iG_{ij}$都是零。
+    definedIn: math.differential-geometry.ricci-curvature
+    anchor: def-einstein-tensor
