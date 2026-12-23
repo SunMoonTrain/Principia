@@ -1163,3 +1163,102 @@ glossary:
       势能在远处比$\frac1{r^3}$降得快时，${k\to0}$时$-\frac{\tan\delta_0}k$的极限$a_{\mathrm s}$，$\delta_0$是${l=0}$的相移。半径$a$的硬球，它就是$a$。
     definedIn: physics.quantum-mechanics.partial-waves
     anchor: def-scattering-length
+  - id: physics.quantum-mechanics.translation-operator
+    zh: |
+      平移算符
+    en: |
+      translation operator
+    brief: |
+      把状态整个挪开$a$的算符，$(\hat T(a)\psi)(x)=\psi(x-a)$，也写成$e^{-ia\hat p/\hbar}$。粒子要能到整条直线或整个圆环。
+    definedIn: physics.quantum-mechanics.symmetries
+    anchor: def-translation-operator
+  - id: physics.quantum-mechanics.symmetry-generator
+    zh: |
+      生成元
+    en: |
+      generator
+    brief: |
+      一族算符写成$e^{-is\hat G/\hbar}$（$s$是实数）时，厄米算符$\hat G$叫它的生成元。平移的是动量，转动的是角动量。
+    definedIn: physics.quantum-mechanics.symmetries
+    anchor: def-generator
+  - id: physics.quantum-mechanics.rotation-operator
+    zh: |
+      转动算符
+    en: |
+      rotation operator
+    brief: |
+      把状态绕过原点的一根轴转过一个角的算符，转向按右手定。粒子没有自旋时，绕$z$轴转$\alpha$是$e^{-i\alpha\hat L_z/\hbar}$。
+    definedIn: physics.quantum-mechanics.symmetries
+    anchor: def-rotation-operator
+  - id: physics.quantum-mechanics.parity-operator
+    zh: |
+      宇称算符
+    en: |
+      parity operator
+    brief: |
+      把波函数对着原点翻转的算符，$(\hat\Pi\psi)(\vb r)=\psi(-\vb r)$。本征值是 1 的状态宇称为偶，是$-1$的为奇。
+    definedIn: physics.quantum-mechanics.symmetries
+    anchor: def-parity-operator
+  - id: physics.quantum-mechanics.quantum-symmetry
+    zh: |
+      对称性
+    en: |
+      symmetry
+    brief: |
+      和系统每一时刻的$\hat H$对易、自己不随时间变的酉算符。先用它变再等，和先等再用它变，得到同一个状态矢量。
+    definedIn: physics.quantum-mechanics.symmetries
+    anchor: def-symmetry
+  - id: physics.quantum-mechanics.unitary-operator
+    zh: |
+      酉算符
+    en: |
+      unitary operator
+    brief: |
+      状态空间里，不改变任何两个矢量的内积、又有逆的线性算符，也叫幺正算符。有限维时，它在正交规范基里的矩阵是酉矩阵。
+    definedIn: physics.quantum-mechanics.symmetries
+    anchor: def-unitary-operator
+  - id: physics.quantum-mechanics.spin
+    zh: |
+      自旋
+    en: |
+      spin
+    brief: |
+      粒子自己带着、不由位置和动量拼成的角动量，大小由粒子的种类定。电子、质子、中子的自旋是$\frac12$，沿任何方向的分量只读得到$\pm\frac\hbar2$。
+    definedIn: physics.quantum-mechanics.spin
+    anchor: def-spin
+  - id: physics.quantum-mechanics.pauli-matrices
+    zh: |
+      泡利矩阵
+    en: |
+      Pauli matrices
+    brief: |
+      描述自旋$\frac12$的三个$2\times2$矩阵，${\hat{\vb S}=\frac\hbar2\hat{\boldsymbol\sigma}}$。每个的平方是 1，不同的两个前后对换就变号。
+    definedIn: physics.quantum-mechanics.spin
+    anchor: def-pauli-matrices
+  - id: physics.quantum-mechanics.stern-gerlach-experiment
+    zh: |
+      施特恩-格拉赫实验
+    en: |
+      Stern–Gerlach experiment
+    brief: |
+      让一束不带电的粒子穿过不均匀的磁场，由偏开多少读出磁矩的分量。1922 年用银原子做，一束分成了两条。
+    definedIn: physics.quantum-mechanics.spin
+    anchor: def-stern-gerlach
+  - id: physics.quantum-mechanics.g-factor
+    zh: |
+      g 因子
+    en: |
+      g-factor
+    brief: |
+      磁矩以玻尔磁子为单位（原子核用核磁子），角动量以$\hbar$为单位，两者之比的大小。电子的轨道运动是 1，电子的自旋约是 2.0023。
+    definedIn: physics.quantum-mechanics.spin
+    anchor: def-g-factor
+  - id: physics.quantum-mechanics.bohr-magneton
+    zh: |
+      玻尔磁子
+    en: |
+      Bohr magneton
+    brief: |
+      原子磁矩的天然单位，${\mu_{\mathrm B}=\frac{e\hbar}{2m_{\mathrm e}}\approx9.274\times10^{-24}\,\mathrm{J/T}}$。电子有一个$\hbar$的轨道角动量，磁矩就是一个玻尔磁子。
+    definedIn: physics.quantum-mechanics.spin
+    anchor: def-bohr-magneton

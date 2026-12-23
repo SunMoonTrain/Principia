@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" font-size="14" fill="currentColor">
+  <!-- 束的高度 y = 135。磁极 x 从 180 到 330，里面是抛物线 14·((x − 180)/150)²，出口偏 14，
+       斜率 0.1867，直线走到屏 x = 440，偏 34.5。右边玻璃片上的高度和它相同：100.5、169.5。 -->
+  <g fill="none" stroke="currentColor" stroke-width="1.5">
+    <rect x="22" y="110" width="54" height="50"/>
+    <path d="M118 78L118 130M118 140L118 192"/>
+    <path d="M180 62L330 62L330 112L180 112Z"/>
+    <path d="M180 158L330 158L330 208L180 208Z"/>
+    <path d="M440 72L440 198" stroke-width="3"/>
+  </g>
+  <path d="M76 135L180 135" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2"/>
+  <g fill="none" stroke="var(--accent, #2563eb)" stroke-width="2">
+    <path d="M180 135Q255 135 330 121L438.5 100.75"/>
+    <path d="M180 135Q255 135 330 149L438.5 169.25"/>
+  </g>
+  <text x="49" y="140" text-anchor="middle">炉</text>
+  <text x="118" y="214" text-anchor="middle">狭缝</text>
+  <text x="255" y="92" text-anchor="middle">磁极</text>
+  <text x="255" y="188" text-anchor="middle">磁极</text>
+  <text x="255" y="48" text-anchor="middle">不均匀的磁场</text>
+  <text x="440" y="220" text-anchor="middle">屏</text>
+  <g fill="none" stroke="currentColor" stroke-width="1.2">
+    <path d="M30 272L30 240M30 272L62 272"/>
+  </g>
+  <path d="M30 230L26 241L34 241Z"/>
+  <path d="M72 272L61 268L61 276Z"/>
+  <text x="38" y="238" font-style="italic">z</text>
+  <text x="76" y="277" font-style="italic">x</text>
+  <g fill="none" stroke="currentColor" stroke-width="1.5">
+    <rect x="502" y="72" width="62" height="126"/>
+    <rect x="598" y="72" width="62" height="126"/>
+  </g>
+  <rect x="512" y="100.5" width="42" height="69" fill="var(--accent, #2563eb)" fill-opacity="0.45"/>
+  <path d="M608 100.5L650 100.5M608 169.5L650 169.5" fill="none" stroke="var(--accent, #2563eb)" stroke-width="4"/>
+  <text x="533" y="220" text-anchor="middle">经典的推想</text>
+  <text x="629" y="220" text-anchor="middle">看到的</text>
+  <text x="581" y="52" text-anchor="middle">正对着看玻璃片</text>
+</svg>

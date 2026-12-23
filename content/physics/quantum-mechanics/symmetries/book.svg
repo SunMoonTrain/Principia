@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 452" width="640" height="452" font-size="14" fill="currentColor">
+  <!-- 斜投影：x 向右，z 向上，y 指向纸里，画成右上方。书宽 1.44、厚 0.44、高 2，1 单位 44 像素。每次转 90°，按右手定转向。 -->
+  <g>
+    <path d="M76.3 139.3L139.6 139.3L139.6 51.3L76.3 51.3Z" fill="var(--accent, #2563eb)" fill-opacity="0.75" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M88.1 75.5L127.7 75.5L127.7 64.5L88.1 64.5Z" fill="var(--bg, #ffffff)" stroke="none"/>
+    <path d="M139.6 139.3L147.7 132.7L147.7 44.7L139.6 51.3Z" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M76.3 51.3L139.6 51.3L147.7 44.7L84.4 44.7Z" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M78.3 49.6L141.6 49.6" fill="none" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.6"/>
+    <path d="M80.3 48L143.7 48" fill="none" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.6"/>
+    <path d="M82.4 46.4L145.7 46.4" fill="none" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.6"/>
+  </g>
+  <text x="112" y="170" text-anchor="middle">封面朝前，书顶朝上</text>
+  <g>
+    <path d="M326.4 146.8L353 125.2L353 37.2L326.4 58.8Z" fill="var(--accent, #2563eb)" fill-opacity="0.75" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M331.4 78.9L348 65.5L348 54.5L331.4 67.9Z" fill="var(--bg, #ffffff)" stroke="none"/>
+    <path d="M326.4 146.8L307 146.8L307 58.8L326.4 58.8Z" fill="currentColor" fill-opacity="0.7" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M326.4 58.8L353 37.2L333.6 37.2L307 58.8Z" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M321.5 58.8L348.1 37.2" fill="none" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.6"/>
+    <path d="M316.7 58.8L343.3 37.2" fill="none" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.6"/>
+    <path d="M311.9 58.8L338.5 37.2" fill="none" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.6"/>
+  </g>
+  <text x="330" y="170" text-anchor="middle">封面朝右，书顶朝上</text>
+  <path d="M190 92L242 92" stroke="currentColor" stroke-width="1.5" fill="none"/>
+  <path d="M250 92L242 88L242 96Z"/>
+  <text x="220" y="82" text-anchor="middle">绕 <tspan font-style="italic">z</tspan></text>
+  <text x="220" y="112" text-anchor="middle">90°</text>
+  <g>
+    <path d="M576.2 108.7L576.2 45.4L539.2 75.3L539.2 138.6Z" fill="var(--accent, #2563eb)" fill-opacity="0.75" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M549.4 118.5L549.4 78.9L544.7 82.7L544.7 122.3Z" fill="var(--bg, #ffffff)" stroke="none"/>
+    <path d="M576.2 45.4L556.8 45.4L519.8 75.3L539.2 75.3Z" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M539.2 138.6L539.2 75.3L519.8 75.3L519.8 138.6Z" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M534.4 138.6L534.4 75.3" fill="none" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.6"/>
+    <path d="M529.5 138.6L529.5 75.3" fill="none" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.6"/>
+    <path d="M524.7 138.6L524.7 75.3" fill="none" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.6"/>
+  </g>
+  <text x="548" y="170" text-anchor="middle">封面朝右，书顶朝前</text>
+  <path d="M408 92L460 92" stroke="currentColor" stroke-width="1.5" fill="none"/>
+  <path d="M468 92L460 88L460 96Z"/>
+  <text x="438" y="82" text-anchor="middle">绕 <tspan font-style="italic">x</tspan></text>
+  <text x="438" y="112" text-anchor="middle">90°</text>
+  <g>
+    <path d="M76.3 341.3L139.6 341.3L139.6 253.3L76.3 253.3Z" fill="var(--accent, #2563eb)" fill-opacity="0.75" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M88.1 277.5L127.7 277.5L127.7 266.5L88.1 266.5Z" fill="var(--bg, #ffffff)" stroke="none"/>
+    <path d="M139.6 341.3L147.7 334.7L147.7 246.7L139.6 253.3Z" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M76.3 253.3L139.6 253.3L147.7 246.7L84.4 246.7Z" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M78.3 251.6L141.6 251.6" fill="none" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.6"/>
+    <path d="M80.3 250L143.7 250" fill="none" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.6"/>
+    <path d="M82.4 248.4L145.7 248.4" fill="none" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.6"/>
+  </g>
+  <text x="112" y="372" text-anchor="middle">封面朝前，书顶朝上</text>
+  <g>
+    <path d="M316.8 269.4L380.2 269.4L343.2 299.3L279.8 299.3Z" fill="var(--accent, #2563eb)" fill-opacity="0.25" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M380.2 288.7L380.2 269.4L343.2 299.3L343.2 318.6Z" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M279.8 318.6L343.2 318.6L343.2 299.3L279.8 299.3Z" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M279.8 313.8L343.2 313.8" fill="none" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.6"/>
+    <path d="M279.8 309L343.2 309" fill="none" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.6"/>
+    <path d="M279.8 304.1L343.2 304.1" fill="none" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.6"/>
+  </g>
+  <text x="330" y="372" text-anchor="middle">封面朝下，书顶朝前</text>
+  <path d="M190 294L242 294" stroke="currentColor" stroke-width="1.5" fill="none"/>
+  <path d="M250 294L242 290L242 298Z"/>
+  <text x="220" y="284" text-anchor="middle">绕 <tspan font-style="italic">x</tspan></text>
+  <text x="220" y="314" text-anchor="middle">90°</text>
+  <g>
+    <path d="M490.7 295.1L517.3 273.5L605.3 273.5L578.7 295.1Z" fill="var(--accent, #2563eb)" fill-opacity="0.25" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M490.7 314.5L490.7 295.1L578.7 295.1L578.7 314.5Z" fill="currentColor" fill-opacity="0.7" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M578.7 314.5L605.3 292.9L605.3 273.5L578.7 295.1Z" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M578.7 309.6L605.3 288.1" fill="none" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.6"/>
+    <path d="M578.7 304.8L605.3 283.2" fill="none" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.6"/>
+    <path d="M578.7 299.9L605.3 278.4" fill="none" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.6"/>
+  </g>
+  <text x="548" y="372" text-anchor="middle">封面朝下，书顶朝右</text>
+  <path d="M408 294L460 294" stroke="currentColor" stroke-width="1.5" fill="none"/>
+  <path d="M468 294L460 290L460 298Z"/>
+  <text x="438" y="284" text-anchor="middle">绕 <tspan font-style="italic">z</tspan></text>
+  <text x="438" y="314" text-anchor="middle">90°</text>
+  <path d="M72 436L108 436M72 436L72 406M72 436L95 417" stroke="currentColor" stroke-width="1.3" fill="none"/>
+  <path d="M116 436L108 432L108 440Z"/>
+  <path d="M72 398L68 406L76 406Z"/>
+  <path d="M102 411.5L93.3 413.4L98.3 419.6Z"/>
+  <text x="122" y="441" font-style="italic">x</text>
+  <text x="56" y="406" font-style="italic">z</text>
+  <text x="107" y="412" font-style="italic">y</text>
+  <text x="150" y="439">x 向右，z 向上，y 指向纸里</text>
+</svg>
