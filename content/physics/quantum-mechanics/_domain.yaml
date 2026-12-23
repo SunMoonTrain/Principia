@@ -1424,3 +1424,21 @@ glossary:
       几份自旋按分量加起来，${\hat{\vb S}=\hat{\vb S}_1+\hat{\vb S}_2+\cdots}$，不含轨道角动量。轨道角动量不是 0 时，它只是总角动量的一份。
     definedIn: physics.quantum-mechanics.adding-angular-momenta
     anchor: def-total-spin
+  - id: physics.quantum-mechanics.fermi-golden-rule
+    zh: |
+      费米黄金规则
+    en: |
+      Fermi's golden rule
+    brief: |
+      弱的恒定作用连着很密的末态，时间不太短也不太长时，离开的速率约是$\frac{2\pi}\hbar|W|^2g$，$W$是到一个末态的矩阵元，$g$是初态能量处的末态密度。
+    definedIn: physics.quantum-mechanics.fermi-golden-rule
+    anchor: thm-golden-rule
+  - id: physics.quantum-mechanics.level-width
+    zh: |
+      能级宽度
+    en: |
+      level width
+    brief: |
+      一个状态按$e^{-t/\tau}$衰变时，$\Gamma=\frac\hbar\tau$是它的能级宽度，$\tau$是平均寿命。它是能量，衰变以后末态的能量大约散开这么宽。
+    definedIn: physics.quantum-mechanics.fermi-golden-rule
+    anchor: def-level-width
