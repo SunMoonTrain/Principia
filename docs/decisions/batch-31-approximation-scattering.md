@@ -69,10 +69,10 @@
 | 波 | 甲（分钟） | 乙（分钟） | 节数 |
 | --- | --- | --- | --- |
 | 1 | `generalized-uncertainty` 95、`momentum-space` 100 | `perturbation-theory` 110、`variational-method` 100、`wkb-approximation` 118、`cross-sections` 105 | 6 |
-| 2 | `time-evolution` 95、`angular-momentum` 115 | `degenerate-perturbation` 98、`born-approximation` 92、`partial-waves` 110 | 5 |
+| 2 | `composite-systems` 85、`time-evolution` 95、`angular-momentum` 115 | `degenerate-perturbation` 98、`born-approximation` 92、`partial-waves` 110 | 6 |
 | 3 | `heisenberg-picture` 85、`symmetries` 105、`spin` 115 | `time-dependent-perturbation` 108、`aharonov-bohm` 102 | 5 |
-| 4 | `spin-precession` 95、`adding-angular-momenta` 112 | `fermi-golden-rule` 100 | 3 |
-| 5 | `entanglement` 118、`identical-particles` 118 | `radiative-transitions` 118、`spin-orbit-coupling` 98 | 4 |
+| 4 | `spin-precession` 95、`adding-angular-momenta` 98 | `fermi-golden-rule` 100 | 3 |
+| 5 | `entanglement` 100、`identical-particles` 118 | `radiative-transitions` 118、`spin-orbit-coupling` 98 | 4 |
 | 6 | `density-matrix` 112、`atoms` 105、`band-structure` 108、热学 `quantum-statistics` 100 | `fine-structure` 102 | 5 |
 | 7 | `bloch-electrons` 90、热学 `fermi-gas` 105、热学 `bose-einstein-condensation` 108 | `zeeman-effect` 95 | 4 |
 | 8 | 热学 `white-dwarfs` 85 | — | 1 |
@@ -177,7 +177,7 @@
 | $\dv\sigma\Omega=\lvert f\rvert^2$、卢瑟福公式的经典推导 | `cross-sections`；`born-approximation` 只比较 |
 | 光学定理、幺正极限、散射长度 | `partial-waves` |
 
-**选择题的字母。** 每节第 2 题是多选题，5 个选项。甲稿写完以后量子力学是 A20 B19 C19 D19 E19，加上这 14 道变成 **A25 B25 C26 D26 E26**。
+**选择题的字母。** 每节第 2 题是多选题，5 个选项。甲稿写完以后量子力学是 A21 B20 C19 D19 E19，加上这 14 道变成 **A26 B26 C26 D26 E26**。
 
 | 节 | 正确 | 节 | 正确 | 节 | 正确 |
 | --- | --- | --- | --- | --- | --- |
@@ -640,7 +640,7 @@
 | `central-potentials#def-radial-equation`、`#thm-near-origin`、`#thm-radial-equation` | `wkb-approximation`、`cross-sections`、`partial-waves`、`spin-orbit-coupling` | $rV$在原点附近是收敛的幂级数；定态的四条只管能归一化的，散射时只用「在原点收住」 |
 | `infinite-well#thm-infinite-well`、`hilbert-space#def-two-level-system`、`observables#thm-finite-eigenbasis` | `perturbation-theory`、`time-dependent-perturbation` | 有限维 |
 | `three-dimensional-box#def-degeneracy`、`#def-schrodinger-3d`、`#thm-same-energy-combination` | `degenerate-perturbation`、`aharonov-bohm`、`radiative-transitions` | 三维定态只指能归一化的 |
-| 甲稿 `adding-angular-momenta` 第 5、8 步，`angular-momentum#thm-angular-spectrum`，`spin#def-g-factor`、`#def-bohr-magneton`、`#def-pauli-matrices` | `spin-orbit-coupling`、`zeeman-effect` | 锚点照甲稿第 4.1 节末尾；$\hat{\vb L}\cdot\hat{\vb S}$的两个值在它第 8 步，没有锚点，写稿时按正文引 |
+| 甲稿 `adding-angular-momenta` 第 3、6 步，`angular-momentum#thm-angular-spectrum`，`spin#def-g-factor`、`#def-bohr-magneton`、`#def-pauli-matrices` | `spin-orbit-coupling`、`zeeman-effect` | 锚点照甲稿第 4.1 节末尾；$\hat{\vb L}\cdot\hat{\vb S}$的两个值在它第 6 步，没有锚点，写稿时按正文引 |
 | 甲稿 `time-evolution#def-general-schrodinger`、`#thm-energy-time` | `time-dependent-perturbation`、`aharonov-bohm` | $\hat H$厄米，可以含时间 |
 | 电磁学 `biot-savart#def-biot-savart`、例 2，`magnetic-force-on-currents#thm-magnetic-energy` | `spin-orbit-coupling` | 低速；匀强磁场里的势能 |
 | 狭义相对论 `four-momentum#thm-energy-momentum` | `fine-structure` | 自由质点；势能另加，说一句 |
@@ -791,7 +791,7 @@
 ## 8. 没查到、拿不准的地方
 
 1. **读到什么程度**（和交代不一样，请留意）：量子力学全文读了 11 节：`stationary-states`、`parity-and-nodes`（开头几段除外）、`oscillator-ladder`、`central-potentials`、`observables`、`measurement`、`scattering-states`、`tunneling`、`hydrogen-energy-levels`、`hydrogen-wavefunctions`、`bohr-model`，另有 `compton-scattering`。其余已写的只读了带锚点的段落或情境清单，和点到的题。跨领域的 `gauge-potentials`、`larmor-formula`、`dipole-radiation`、`lasers`、`blackbody-radiation`、`density-of-states`、`greens-functions`、`spherical-harmonics` 全读，`rayleigh-quotient` 读了讲解和例题，`legendre-polynomials`、`charged-particle-lagrangian`、`em-wave-energy` 读了要引的几块。交代要求领域里 27 节全读，没有做到。写稿的会话照规矩把直接前置读全，冲突时以正文为准。
-2. 起草时甲稿读的是核稿以前的样子。核稿时已经对过甲稿核后的一份：锚点名、步子的编号、波次、分钟数、字母底数（A20 B19 C19 D19 E19）都没有变，对得上。甲稿第 9.2 节还有几条没定的意见会动到这里引的地方，见第 9.2 节第 8 条。
+2. 起草时甲稿读的是核稿以前的样子。核稿时已经对过甲稿核后的一份：锚点名、步子的编号、波次、分钟数、字母底数（A20 B19 C19 D19 E19）都没有变，对得上。（2026-12-23 批准后甲稿加了 `composite-systems`：3.9、3.10 的步号、分钟数、字母底数变了，这份稿子里引到的几处已经跟着改，新旧对照见甲稿第 9.4 节。）甲稿第 9.2 节还有几条没定的意见会动到这里引的地方，见第 9.2 节第 8 条。
 3. 写稿时那一句末尾要括注「（暂找不到来源）」的（核得了就去掉）：氙二聚体用更准的势能有二十几级（3.2 例 1）；中微子质量的上限约$0.45\,\mathrm{eV}$（3.9 第 7 题）。
 4. 凭记忆、有八九成把握的数：氦$79.005\,\mathrm{eV}$；铀-238、钋各同位素的衰变能和半衰期；碘的$214.5$、$1.2\,\mathrm{cm^{-1}}$和谷深；二氧化碳的$102.8$、$16.7\,\mathrm{cm^{-1}}$；$B_s$的$17.77\,\mathrm{ps^{-1}}$；钾的双线$57.7\,\mathrm{cm^{-1}}$；氦的$37.3\,\mathrm{meV}$；1913 年的计数$51.9$、$1435$；氙-135 的$2.65\times10^6$靶恩；中子和质子的$20.4$靶恩、$5.42\,\mathrm{fm}$；碳的$6.65\,\mathrm{fm}$、$5.55$靶恩；1985 年金环的$7.6\,\mathrm{mT}$。
 5. 有把握、照写的史实：海勒拉斯 1929；伽莫夫、格尼和康登 1928；盖革-努塔尔 1911；斯塔克 1913；塞曼 1896；黑尔 1908；迈克耳孙和莫雷 1887；托马斯 1926；兰姆 1947；拉姆齐 1949；费米 1934 的$\beta$衰变；爱因斯坦 1917；鲍恩 1927；帕邢 1916；马克和维尔 1930；外村 1986；狄拉克 1931；冉绍尔 1921；霍夫斯塔特 1961 年得奖；汉福德 1944。

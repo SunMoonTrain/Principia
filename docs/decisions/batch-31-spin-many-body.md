@@ -11,6 +11,8 @@
   - 第 3 条：电子偶素、天狼星 B、21 厘米线留着；其余点名的旧情境能换就换。每节照严口径补够 4 道有情境的题。
   - 第 5 条：记录器在 `entanglement` 只写状态、式子和一句「两种记录正交，条纹全没」；对比度、许多个粒子、看起来像混合都放 `density-matrix`。`angular-momentum` 第 9、10 步并成一段。
   - 第 7 条：「半导体」不进术语表。
+  - `composite-systems` 核稿留的（2026-12-23）：写稿时照严口径补够 4 道有情境的题（第 1 题不算，第 4 题要写深）；第 3 题和例 2 后一半是同一个算法，第一片换个角度或者系数带$i$；误区第二条和第 8 步、图、例 2 重复，换掉；图的左半回指 `tensor-product` 的图，只画例 2 的投影。`entanglement` 第 2 题 A 是第 2 步的原话，换一个也对的说法；第 4 题的故事写深，凑够 4 道。
+  - 正文里「批准和补充」说的 3.9、3.10 的步号是旧号，新旧对照在第 9.4 节。
   - 第 8 条：拉比振荡在 `time-dependent-perturbation` 照一般的两能级系统讲，自旋只当旁白。
 - **篇幅**：120 分钟以内写足就留着，由写代码的会话判断；超过 120 分钟才去问用户拆不拆。不为压篇幅省略，也不注水。
 - 第 9.1 节是已经改在正文里的错，别再照旧写。
@@ -29,15 +31,15 @@
 
 ## 0. 一页摘要
 
-- 用户定 17 节，稿子建议写成 **19 节**：新建两个 id（**撤不回**），量子力学 `bloch-electrons`「能带中的电子与有效质量」，热学 `white-dwarfs`「白矮星与钱德拉塞卡极限」。不拆，`band-structure`、`fermi-gas` 各估 150 分钟上下，都超过 120。
-- 分 8 波，最长的链是 `generalized-uncertainty` → `angular-momentum` → `spin` → `adding-angular-momenta` → `identical-particles` → `quantum-statistics` → `fermi-gas` → `white-dwarfs`。估的合计约 1970 分钟，每节 85 到 118。
-- 前置改 8 节，层级一节不变，多余前置 0→0。最要紧的三条：`spin` 加电磁学 `magnetic-force-on-currents`（磁矩、磁矩的势能，现在的链上没有电磁学的磁场部分）；`symmetries` 加 `parity-and-nodes`；`band-structure` 加 `symmetries`（布洛赫定理就是平移算符和哈密顿量对易）。
+- 用户定 17 节，批了以后是 **20 节**：新建三个 id（写成 `written` 以后**撤不回**），量子力学 `bloch-electrons`「能带中的电子与有效质量」、`composite-systems`「两个系统合起来」，热学 `white-dwarfs`「白矮星与钱德拉塞卡极限」。不拆，`band-structure`、`fermi-gas` 各估 150 分钟上下，都超过 120；`composite-systems` 是从 `adding-angular-momenta`、`entanglement` 里分出来的，后面有四节引它。
+- 分 8 波，最长的链是 `generalized-uncertainty` → `angular-momentum` → `spin` → `adding-angular-momenta` → `identical-particles` → `quantum-statistics` → `fermi-gas` → `white-dwarfs`。估的合计约 2020 分钟，每节 85 到 118。
+- 前置改 9 节，已写的各节层级一节不变，多余前置 0→0。最要紧的三条：`spin` 加电磁学 `magnetic-force-on-currents`（磁矩、磁矩的势能，现在的链上没有电磁学的磁场部分）；`symmetries` 加 `parity-and-nodes`；`band-structure` 加 `symmetries`（布洛赫定理就是平移算符和哈密顿量对易）。
 - 分工：对易子推出的不等式和「能不能换着测」归 `generalized-uncertainty`；平均值怎样变、守恒量、能量和时间归 `time-evolution`；$e^{-i\hat Ht/\hbar}$归 `heisenberg-picture`；平移、转动、宇称算符和简并归 `symmetries`。
-- **两个系统合起来的状态空间在 `adding-angular-momenta` 第一次讲**，`entanglement`、`density-matrix`、`identical-particles` 都引它，不重讲。
+- **两个系统合起来的状态空间在 `composite-systems` 第一次讲**，连同直积态和纠缠的判据、只测其中一个、不能传信息（第 3.20 节）。`adding-angular-momenta`、`entanglement`、`density-matrix`、`identical-particles` 都引它，不重讲。
 - 「转一圈变号」归 `spin-precession`，不归 `spin`；拉比振荡归稿子乙的 `time-dependent-perturbation`。
 - 贝尔不等式取 CHSH 的形式。局域隐变量的前提写全三条，结论只说「满足这三条的理论」。
 - 不要新的动画组件，全部用 `function-plot` 和 SVG。
-- 进表：量子力学 61 条，热学 10 条（第 4.4 节）。收尾只有规矩 C 补标和两条简介；要不要为补标退回几节，见第 5 节第 2、3 条。
+- 进表：量子力学 60 条（「半导体」照批准不进），热学 10 条（第 4.4 节）。收尾只有规矩 C 补标和两条简介；要不要为补标退回几节，见第 5 节第 2、3 条。
 
 ---
 
@@ -49,14 +51,15 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | `generalized-uncertainty` | 一般的不确定关系 | `measurement`、`oscillator-ladder`、`uncertainty-wave-packets`（加） | 32 | 95 | 一般的不确定关系、相容的可观测量 |
 | 1 | `momentum-space` | 动量表象 | `measurement`、`free-particle`、`three-dimensional-box`（加）、单变量微积分 `dirac-delta`（加） | 32 | 100 | 动量空间的波函数、$\delta$函数归一化 |
+| 2 | `composite-systems`（新建） | 两个系统合起来 | `measurement`、线性代数 `tensor-product` | 32 | 85 | 复合系统的状态空间、纠缠态 |
 | 2 | `time-evolution` | 时间演化与守恒量 | `generalized-uncertainty` | 33 | 95 | 守恒量、埃伦费斯特定理 |
 | 2 | `angular-momentum` | 角动量算符 | `generalized-uncertainty`、`central-potentials` | 33 | 115 | 角动量算符、它的本征值 |
 | 3 | `heisenberg-picture` | 薛定谔绘景与海森伯绘景 | `time-evolution`、常微分方程 `matrix-exponential` | 34 | 85 | 时间演化算符、海森伯绘景 |
 | 3 | `symmetries` | 对称性与守恒量 | `time-evolution`、`angular-momentum`、`parity-and-nodes`（加） | 34 | 105 | 平移、转动、宇称算符，生成元 |
 | 3 | `spin` | 自旋与泡利矩阵 | `angular-momentum`、电磁学 `magnetic-force-on-currents`（加） | 34 | 115 | 自旋、泡利矩阵（g 因子顺带） |
 | 4 | `spin-precession` | 磁场中的自旋 | `spin`、`time-evolution` | 35 | 95 | 拉莫尔进动、转一圈变号 |
-| 4 | `adding-angular-momenta` | 角动量的耦合 | `spin`、线性代数 `tensor-product` | 35 | 112 | 复合系统的状态空间、单态和三重态 |
-| 5 | `entanglement` | 纠缠与贝尔不等式 | `adding-angular-momenta` | 36 | 118 | 纠缠、贝尔不等式 |
+| 4 | `adding-angular-momenta` | 角动量的耦合 | `spin`、`composite-systems`（换掉线性代数 `tensor-product`） | 35 | 98 | 单态和三重态、克莱布什-戈尔丹系数 |
+| 5 | `entanglement` | 纠缠与贝尔不等式 | `adding-angular-momenta` | 36 | 100 | 局域隐变量、贝尔不等式 |
 | 5 | `identical-particles` | 全同粒子 | `adding-angular-momenta` | 36 | 118 | 玻色子和费米子、泡利不相容原理 |
 | 6 | `density-matrix` | 密度矩阵与混合态 | `entanglement`、`time-evolution`（加）、概率论 `entropy`（加） | 37 | 112 | 密度算符、部分迹 |
 | 6 | `atoms` | 多电子原子与元素周期表 | `identical-particles`、`hydrogen-wavefunctions`、电磁学 `gauss-law`（加） | 37 | 105 | 中心场近似、电子组态 |
@@ -67,7 +70,8 @@
 | 7 | 热学 `bose-einstein-condensation` | 玻色-爱因斯坦凝聚 | 热学 `quantum-statistics`、热学 `density-of-states` | 38 | 108 | 玻色-爱因斯坦凝聚 |
 | 8 | 热学 `white-dwarfs`（新建） | 白矮星与钱德拉塞卡极限 | 热学 `fermi-gas`、牛顿力学 `shell-theorem`、狭义相对论 `four-momentum` | 39 | 85 | 钱德拉塞卡极限 |
 
-- 合计约 1966 分钟。同一波里的节互不为前置，稿里也不互相引；尤其 `heisenberg-picture` 和 `symmetries`、`entanglement` 和 `identical-particles`、`fermi-gas` 和 `bose-einstein-condensation`，只能当旁白链过去。
+- 合计约 2019 分钟，20 节。`composite-systems` 和第 1 波的两节同一层，排第 1、第 2 波都行；和稿子乙合排时第 1 波已经有 6 节，所以放第 2 波（加上它正好 6 节）。引它的最早在第 4 波，来得及。
+- 同一波里的节互不为前置，稿里也不互相引；尤其 `composite-systems` 和 `time-evolution`、`angular-momentum`，`heisenberg-picture` 和 `symmetries`、`entanglement` 和 `identical-particles`、`fermi-gas` 和 `bose-einstein-condensation`，只能当旁白链过去。
 - **和稿子乙的先后**：乙里只等批次 30 的节（`variational-method`、`wkb-approximation`、`perturbation-theory`、`cross-sections`）可以和第 1、2 波并排。`time-dependent-perturbation`、`aharonov-bohm` 等 `time-evolution`；`fine-structure` 等 `adding-angular-momenta`、`spin-precession`。
 - 跨领域前置都已 `reviewed`，不用等。
 
@@ -77,10 +81,11 @@
 
 一次落盘，单独一个提交。改完跑 `npm run content`，看没有多余前置的警告，再核层级和第 1 节的表一致。
 
-### 2.1 新建的节（撤不回，第 6 节第 1、2 条）
+### 2.1 新建的节（撤不回，第 6 节第 1、2 条，第 9.2 节第 6 条）
 
 1. `physics.quantum-mechanics.bloch-electrons`，标题「能带中的电子与有效质量」，goal「会由能带求电子的平均速度和有效质量，并说明电子和空穴在外力下怎样运动。」，前置 `[physics.quantum-mechanics.band-structure, physics.quantum-mechanics.finite-well]`，`status: outline`。
 2. `physics.thermal-physics.white-dwarfs`，标题「白矮星与钱德拉塞卡极限」，goal「会由简并压和引力的平衡求白矮星的大小，并说明它的质量为什么有上限。」，前置 `[physics.thermal-physics.fermi-gas, physics.newtonian-mechanics.shell-theorem, physics.special-relativity.four-momentum]`，`status: outline`。
+3. `physics.quantum-mechanics.composite-systems`，标题「两个系统合起来」，goal「会用张量积写出两个系统合起来的状态，并求只测其中一个时的概率和测后状态。」，前置 `[physics.quantum-mechanics.measurement, math.linear-algebra.tensor-product]`，`status: outline`。
 
 ### 2.2 标题、goal 改动
 
@@ -89,7 +94,14 @@
 | 热学 `fermi-gas` | goal | 会求费米能和简并压，并说明金属里的电子为什么几乎不分担热容。 | 白矮星归新节。不拆就不改 |
 | 热学 `bose-einstein-condensation` | goal | 会求理想玻色气体的凝聚温度，并说明为什么要把能量最低的状态单独拿出来。 | 原来写「说明凝聚是怎样发生的」，太宽，容易被读成讲凝聚的动力学 |
 
-其余各节的标题、goal 逐条对过。`time-evolution` 的 goal 里$\dv{}{t}\expval Q=\frac i\hbar\expval{\comm HQ}$，算符没有戴帽，正文戴；它只管$\hat Q$不显含时间的情形，正文写出多的一项，goal 不改。`band-structure` 的 goal 拆不拆都合用，不改。`spin` 的 goal 写「计算施特恩-格拉赫实验中各个结果的概率」，够用。
+`composite-systems` 分出来以后，还有两条 goal 要改（2026-12-23 都照建议落盘了，能撤）：「是不是纠缠」的判据挪走了，`entanglement` 的 goal 前一半落空。
+
+| 节 | 现在 | 建议 |
+| --- | --- | --- |
+| `entanglement` | 会判断两粒子的态是否纠缠，并说明贝尔不等式为什么能区分量子力学和局域隐变量理论。 | 会求单态里两边读数的关联，并说明贝尔不等式为什么能区分量子力学和局域隐变量理论。 |
+| `composite-systems` | 会用张量积写出两个系统合起来的状态，并求只测其中一个时的概率和测后状态。 | 会用张量积写出两个系统合起来的状态，判断它是不是纠缠态，并求只测其中一个时的概率和测后状态。 |
+
+其余各节的标题、goal 逐条对过。`adding-angular-momenta` 的 goal 只说单态、三重态和系数，挪走三步以后正合用，不改。`time-evolution` 的 goal 里$\dv{}{t}\expval Q=\frac i\hbar\expval{\comm HQ}$，算符没有戴帽，正文戴；它只管$\hat Q$不显含时间的情形，正文写出多的一项，goal 不改。`band-structure` 的 goal 拆不拆都合用，不改。`spin` 的 goal 写「计算施特恩-格拉赫实验中各个结果的概率」，够用。
 
 ### 2.3 前置改动：本领域
 
@@ -99,6 +111,7 @@
 | `momentum-space` | `measurement`、`free-particle` | 加 `three-dimensional-box`、单变量微积分 `dirac-delta` | 氢原子的动量分布要三维的动量算符；$\delta$函数归一化要$\delta$函数的定义 |
 | `symmetries` | `time-evolution`、`angular-momentum` | 加 `parity-and-nodes` | 「宇称」在那里起名，goal 又要讲宇称算符 |
 | `spin` | `angular-momentum` | 加电磁学 `magnetic-force-on-currents` | 磁矩、$U=-\vb m\cdot\vb B$、磁矩和角动量的比，goal 里的施特恩-格拉赫实验全靠它。现在 `spin` 往下的链上没有一节磁学 |
+| `adding-angular-momenta` | `spin`、线性代数 `tensor-product` | `tensor-product` 换成 `composite-systems` | 复合系统的状态空间、只管一个系统的算符挪到那一节；`tensor-product` 经它仍在链上，留着就多余 |
 | `density-matrix` | `entanglement` | 加 `time-evolution`、概率论 `entropy` | $\hat\rho$怎样随时间变，要一般的薛定谔方程；混合得多厉害用熵量。现在链上两样都没有 |
 | `atoms` | `identical-particles`、`hydrogen-wavefunctions` | 加电磁学 `gauss-law` | 屏蔽：球对称的电子云在外面像全在中心，在里面不起作用。链上只有库仑定律和电势 |
 | `band-structure` | `identical-particles`、`delta-potential` | 加 `symmetries` | 布洛赫定理由「平移一格」的算符和$\hat H$对易推出；`symmetries` 又带来 `time-evolution`，`bloch-electrons` 要用 |
@@ -120,7 +133,9 @@
 
 ### 2.6 试算
 
-`node trial.mjs`（全部改完）：已有各节的层级**一节也不变**，另有新建两节（38、39 层）；多余前置 0→0；没有成环。只取其中一部分改动，结果一样。两个新节都是叶子，不建也不影响别的节。
+`node trial.mjs`（全部改完）：已有各节的层级**一节也不变**，另有新建两节（38、39 层）；多余前置 0→0；没有成环。只取其中一部分改动，结果一样。`bloch-electrons`、`white-dwarfs` 是叶子，不建也不影响别的节。
+
+`composite-systems` 加进来以后，大纲已经落盘，照文件里现在的前置又算了一遍（`composite-draft/chain.mjs`）：它在 32 层，`adding-angular-momenta` 仍是 35，`entanglement`、`identical-particles` 仍是 36，全站 726 节多余前置 0，没有成环。直接引它的只有 `adding-angular-momenta`，别的经这一节拿到。
 
 ---
 
@@ -142,6 +157,7 @@
 | `symmetries` | 实验搬到隔壁；氢分子离子的四种标记 | 晶体里的 d 轨道、原子穿过光栅、吴健雄的钴-60、皮球撞墙 |
 | `spin` | 1922 年的银原子束；连着几台分析器 | 极化中子、量出一个自旋朝哪边、1927 年的氢原子束、泡利为什么反对「自转」、自由电子做不了 |
 | `spin-precession` | 中子转两圈才复原；μ 子停在铜里 | 质子磁强计、自旋回波、2021 年的 g−2 |
+| `composite-systems` | 墨子号 2017：德令哈和丽江各收一个光子；两块晶体叠成的光子对光源 | 250 PB 的硬盘存得下几个、读不出来的铝离子、1997 年的隐形传态、300 个比特存了多少东西、玻恩脚注里的平方 |
 | `adding-angular-momenta` | 电子偶素的两种寿命；碱金属的$j$ | 21 厘米线、氘原子的超精细分裂、三个互相拧着的自旋、质子里的三个夸克、正仲氢散射中子 |
 | `entanglement` | 贝特曼的袜子；三个方向的指令卡；代尔夫特 2015 | 不干净的光源、相隔很远接着测两次、赫伯特的超光速电报、贝尔实验的漏洞 |
 | `identical-particles` | 锂的第三个电子；重核里的核子；氦的两套谱线 | 盒形光阱里的两个冷原子、谱线强弱定核自旋、1929 年的氮分子、隔着银河系的两个电子 |
@@ -166,13 +182,14 @@
 | $j$、$m$的取值，升降的系数，轨道角动量只取整数 | `angular-momentum`；自旋只引 |
 | 磁矩、g 因子、玻尔磁子 | `spin` |
 | 转一圈变号、半角的物理后果、斜着的静磁场里翻转的概率 | `spin-precession` |
-| 复合系统、$\hat A\otimes1$、$\hat{\vb S}_1\cdot\hat{\vb S}_2$、$j$从哪取到哪 | `adding-angular-momenta` |
-| 只测一个粒子、不能传信息、CHSH | `entanglement` |
+| 复合系统的状态空间和内积、$\hat A\otimes1$、两边一起测的概率、直积态和纠缠态的判据、只测其中一个、不能传信息 | `composite-systems` |
+| $\hat{\vb S}_1\cdot\hat{\vb S}_2$、单态和三重态、$j$从哪取到哪 | `adding-angular-momenta` |
+| 单态里两边读数的关联、局域隐变量、CHSH、记录器使条纹消失的式子 | `entanglement` |
 | 部分迹、相干和退相干、冯·诺伊曼熵 | `density-matrix` |
 | 对称化假设、占据数、泡利不相容、交换能 | `identical-particles` |
 | 平均场、屏蔽、填充 | `atoms` |
 
-**选择题的字母。** 每节第 2 题是多选题，5 个选项。量子力学已写 27 道是 A13 B12 C13 D12 E12，加上这 15 道变成 A20 B19 C19 D19 E19；热学 44 道是 A20 B20 C21 D20 E20，加上这 4 道变成 A22 B22 C21 D22 E22。稿子乙在这个底上接着配。
+**选择题的字母。** 每节第 2 题是多选题，5 个选项。量子力学已写 27 道是 A13 B12 C13 D12 E12，加上这 16 道变成 A21 B20 C19 D19 E19；热学 44 道是 A20 B20 C21 D20 E20，加上这 4 道变成 A22 B22 C21 D22 E22。稿子乙原来在 A20 B19 C19 D19 E19 的底上配了 14 道，配完是 A25 B25 C26 D26 E26；`composite-systems` 取 A、B，两份合起来正好各 26 次，乙的字母不用动。
 
 | 节 | 正确 | 节 | 正确 | 节 | 正确 |
 | --- | --- | --- | --- | --- | --- |
@@ -182,7 +199,7 @@
 | `angular-momentum` | B、E | `entanglement` | A、C | `quantum-statistics` | B、E |
 | `heisenberg-picture` | A、C | `density-matrix` | B、D | `fermi-gas` | A、D |
 | `symmetries` | A、B、D | `identical-particles` | D、E | `bose-einstein-condensation` | A、B |
-| | | | | `white-dwarfs` | D、E |
+| `composite-systems` | A、B | | | `white-dwarfs` | D、E |
 
 **题目的共同要求。** 思考题是给写稿的方向，小问的措辞写稿时定。凡是「已知」两个字标出来的，题干里照写。稿里标「情境」的每节都有 4 道以上，写稿时照严口径自己再数；`momentum-space` 第 3 题、`band-structure` 第 6 题、`bloch-electrons` 第 6 题、`white-dwarfs` 第 3 题最容易算不上，故事要写到读者得多想一步，不然另换。两团凝聚体的条纹用了两处：`momentum-space` 第 4 题只算间隔，`bose-einstein-condensation` 第 8 题只问相位，后一题写稿时回指前一题。
 
@@ -432,72 +449,69 @@
 ### 3.9 `adding-angular-momenta` 角动量的耦合
 
 - **问题**：一个电子和一个正电子能绕着对方转，成一个原子，叫电子偶素。它有两种：一种平均活约$0.125\,\mathrm{ns}$，另一种活$142\,\mathrm{ns}$，长一千多倍；造出来的个数是 1 比 3。成分一模一样，差在哪里？
-- **链**：有 `spin`、`angular-momentum`、线性代数 `tensor-product`、`measurement`。没有 `time-evolution`、氢原子两节、`identical-particles`。电子和正电子不是同一种粒子，正好避开对称化。
+- **链**：有 `spin`、`angular-momentum`、`composite-systems`（又带来 `measurement`、线性代数 `tensor-product`）。没有 `time-evolution`、氢原子两节、`identical-particles`。电子和正电子不是同一种粒子，正好避开对称化。
 - **主线**：
-  1. **两个系统合起来**（全领域第一次）。`measurement` 第 7 题写过$\ket x\ket y$，`central-potentials` 第 5 题用过$\Psi(\vb r_1,\vb r_2)$，都是同一件事。假设（`def-composite-system`）：状态空间是$V_1\otimes V_2$，$\ket a\otimes\ket b$表示「1 在$\ket a$、2 在$\ket b$」，简写$\ket a\ket b$、$\ket{ab}$。维数相乘（`tensor-product` 误区 1）。为什么不是相加：每个基矢配每个基矢，叠加也算状态。写成「直积态」的只是一部分（误区 2），别的留给纠缠。先后有别：$\ket{\uparrow\downarrow}$和$\ket{\downarrow\uparrow}$是两个状态（误区 3）。
-  2. 内积规定成$(\bra a\bra b)(\ket c\ket d)=\braket ac\braket bd$，两边的正交规范基相乘，是合起来的正交规范基。`tensor-product` 是有限维、实数写的，这里换成复数、照样成立；无穷维（两个粒子的波函数）说「按长度收敛补全」，照物理的办法用。
-  3. 只管一个系统的算符（`def-operator-on-factor`）：$\hat A\otimes1$，简写$\hat A_1$。1 的算符和 2 的算符总对易。
-  4. 总角动量$\hat{\vb J}=\hat{\vb J}_1+\hat{\vb J}_2$，又满足对易关系，`angular-momentum#thm-angular-spectrum` 直接能用。相容的两套量：$\hat J_1^2,\hat J_2^2,\hat J_{1z},\hat J_{2z}$，和$\hat J_1^2,\hat J_2^2,\hat J^2,\hat J_z$。$\hat J^2$和$\hat J_{1z}$不对易。
-  5. 定理（`thm-singlet-triplet`）：两个自旋$\frac12$，$\hat S^2$的本征值只有$2\hbar^2$（三个，三重态，$\ket{\uparrow\uparrow}$、$\frac1{\sqrt2}(\ket{\uparrow\downarrow}+\ket{\downarrow\uparrow})$、$\ket{\downarrow\downarrow}$）和 0（一个，单态，$\frac1{\sqrt2}(\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow})$）。证明写完：从$\ket{\uparrow\uparrow}$往下降，剩下的一个和它正交。起名（`def-singlet-triplet`）。交换两个自旋，三重态不变，单态变号（留给全同粒子用）。
-  6. 定理（`thm-spin-dot-product`）：$\hat{\vb S}_1\cdot\hat{\vb S}_2=\frac12(\hat S^2-\hat S_1^2-\hat S_2^2)$，三重态里是$\frac{\hbar^2}4$，单态里是$-\frac{3\hbar^2}4$。按个数加权平均是 0。
-  7. 定义（`def-clebsch-gordan`）：$\braket{j_1m_1;j_2m_2}{jm}$，两组基之间的展开系数，取实数，相位照通行的约定（最高一级里$m_1=j_1$的系数为正）。定理（`thm-angular-momentum-addition`，**只叙述**）：$j$取$\lvert j_1-j_2\rvert$到$j_1+j_2$，隔 1 一个，每个恰好一次。验个数$\sum(2j+1)=(2j_1+1)(2j_2+1)$。「这是定理，这里不证」，证明归群表示论 `clebsch-gordan`。讲到两个$\frac12$、$l\otimes\frac12$为止，再大的查表。
-  8. $j=l\pm\frac12$，同样的办法得$\hat{\vb L}\cdot\hat{\vb S}$的两个值（$\frac{\hbar^2}2l$、$-\frac{\hbar^2}2(l+1)$）。给精细结构备好。光谱记号$\mathrm{^2P_{3/2}}$只加锚点（`def-term-symbol`）。
+  1. 两个自旋合起来的状态空间，引 `composite-systems#def-composite-system`、`#def-composite-inner-product`（第 3、5 步的正交和系数都用它）、`#def-operator-on-factor`，单测一个自旋（例 2、第 2 题 B、第 4 题）引 `#thm-partial-measurement`，不重讲。只写用到这里的样子：两个自旋$\frac12$有四个基矢$\ket{\uparrow\uparrow}$、$\ket{\uparrow\downarrow}$、$\ket{\downarrow\uparrow}$、$\ket{\downarrow\downarrow}$，先写的是 1；$\hat{\vb S}_1$只管 1，和$\hat{\vb S}_2$对易。
+  2. 定义（`def-total-angular-momentum`）：总角动量$\hat{\vb J}=\hat{\vb J}_1+\hat{\vb J}_2$。1 的分量和 2 的分量对易，所以它又满足对易关系，`angular-momentum#thm-angular-spectrum` 直接能用。相容的两套量：$\hat J_1^2,\hat J_2^2,\hat J_{1z},\hat J_{2z}$，和$\hat J_1^2,\hat J_2^2,\hat J^2,\hat J_z$。$\hat J^2$和$\hat J_{1z}$不对易。
+  3. 定理（`thm-singlet-triplet`）：两个自旋$\frac12$，$\hat S^2$的本征值只有$2\hbar^2$（三个，三重态，$\ket{\uparrow\uparrow}$、$\frac1{\sqrt2}(\ket{\uparrow\downarrow}+\ket{\downarrow\uparrow})$、$\ket{\downarrow\downarrow}$）和 0（一个，单态，$\frac1{\sqrt2}(\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow})$）。证明写完：从$\ket{\uparrow\uparrow}$往下降，剩下的一个和它正交。起名（`def-singlet-triplet`）。交换两个自旋，三重态不变，单态变号（留给全同粒子用）。
+  4. 定理（`thm-spin-dot-product`）：$\hat{\vb S}_1\cdot\hat{\vb S}_2=\frac12(\hat S^2-\hat S_1^2-\hat S_2^2)$，三重态里是$\frac{\hbar^2}4$，单态里是$-\frac{3\hbar^2}4$。按个数加权平均是 0。
+  5. 定义（`def-clebsch-gordan`）：$\braket{j_1m_1;j_2m_2}{jm}$，两组基之间的展开系数，取实数，相位照通行的约定（最高一级里$m_1=j_1$的系数为正）。定理（`thm-angular-momentum-addition`，**只叙述**）：$j$取$\lvert j_1-j_2\rvert$到$j_1+j_2$，隔 1 一个，每个恰好一次。验个数$\sum(2j+1)=(2j_1+1)(2j_2+1)$。「这是定理，这里不证」，证明归群表示论 `clebsch-gordan`。讲到两个$\frac12$、$l\otimes\frac12$为止，再大的查表。
+  6. $j=l\pm\frac12$，同样的办法得$\hat{\vb L}\cdot\hat{\vb S}$的两个值（$\frac{\hbar^2}2l$、$-\frac{\hbar^2}2(l+1)$）。给精细结构备好。光谱记号$\mathrm{^2P_{3/2}}$只加锚点（`def-term-symbol`）。
 - **例题**：
-  - 例 1（电子偶素）：两种就是单态（125 ps，放两个光子）和三重态（142 ns，至少三个光子；为什么这里当已知）。1 比 3 就是状态的个数。能量差$8.4\times10^{-4}\,\mathrm{eV}$（约$203\,\mathrm{GHz}$），写成$A\hat{\vb S}_1\cdot\hat{\vb S}_2$，两级各离平均多远？白话：没有「两个自旋一上一下就是单态」这回事，$\ket{\uparrow\downarrow}$里单态、三重态各半。
+  - 例 1（电子偶素）：两种就是单态（125 ps，放两个光子）和三重态（142 ns，至少三个光子；为什么这里当已知）。1 比 3 就是状态的个数。能量差$8.4\times10^{-4}\,\mathrm{eV}$（约$203\,\mathrm{GHz}$），作用写成$A\hat{\vb S}_1\cdot\hat{\vb S}_2$，求$A\hbar^2$，说出哪一种高；**两级各离平均多远不在这里说**，那是第 1 题问的。白话：没有「两个自旋一上一下就是单态」这回事，$\ket{\uparrow\downarrow}$里单态、三重态各半。
   - 例 2（$l=1$配$s=\frac12$）：碱金属的$p$电子。由$\ket{1,1}\ket\uparrow$往下降，得$\ket{\frac32,\frac12}=\sqrt{\frac23}\ket{1,0}\ket\uparrow+\sqrt{\frac13}\ket{1,1}\ket\downarrow$，再写出和它正交的$\ket{\frac12,\frac12}$（符号照约定）。处在后者，自旋朝上的概率是$\frac13$。
 - **图**：SVG：左四个格（$\uparrow\uparrow$、$\uparrow\downarrow$、$\downarrow\uparrow$、$\downarrow\downarrow$），右三加一，中间连线标系数；另一幅画$l=1$、$s=\frac12$的$m$表格，一斜线一斜线地分成 4 和 2。
-- **术语**：进表 `composite-system`、`total-angular-momentum`、`singlet-state`、`triplet-state`、`clebsch-gordan-coefficient`。「张量积」链上，只括注。
+- **术语**：进表 `total-angular-momentum`、`singlet-state`、`triplet-state`、`clebsch-gordan-coefficient`。「复合系统」「直积态」由 `composite-systems` 起名，照同领域的词标；「张量积」链上，只括注。
 - **题目**：
   1. 易（情境）：氢原子基态，电子和质子的自旋作用$A\hat{\vb S}_1\cdot\hat{\vb S}_2$，三重态比单态高$1420.4\,\mathrm{MHz}$（21 厘米线，`hydrogen-wavefunctions` 第 1 题用过，这里讲来历）。单态比没有这项作用时低多少 MHz？$1065$。
   2. 易，多选，选 B、C、E：A「$\ket{\uparrow\downarrow}$的总自旋是 0」；B「处在三重态的$m=0$，单测第一个自旋，朝上朝下各一半」；C「$\hat{\vb S}_1\cdot\hat{\vb S}_2$和$\hat S^2$对易」；D「$\hat S_{1z}$和$\hat S^2$对易」；E「$j_1=1$和$j_2=\frac12$合起来，一共 6 个线性无关的状态」。
   3. 中（情境）：氘核的自旋是 1。氘原子基态的两级相差$327.4\,\mathrm{MHz}$，作用的形式同上。高的、低的各比没有作用时高多少 MHz？$(109,\ -218)$。
-  4. 中：$l=1$、$m=1$的电子，自旋朝下。测$\hat J^2$，得$j=\frac32$的概率（写成分数或小数）？$\frac13$。
-  5. 难：$l$配$\frac12$。证明$m_j$取定时至多两个状态；在这二维里把$\hat{\vb L}\cdot\hat{\vb S}$写成矩阵，求本征值，得$j=l\pm\frac12$，并给出$j=l+\frac12$的系数$\sqrt{\frac{l+m_j+\frac12}{2l+1}}$。
+  4. 中：$l=2$、$m=2$的电子，自旋朝下。对$\hat J^2$作一次理想的测量，不看读数，马上测$\hat S_z$，朝上的概率？$0.320$（不测$\hat J^2$就是 0）。例 2 的展开式里读不出来，要自己由$\ket{2,2}\ket\uparrow$往下降一级：得$j=\frac52$的概率是$0.200$，这时朝上占$0.800$；得$j=\frac32$的是$0.800$，朝上占$0.200$。
+  5. 难：$l$配$\frac12$。证明$m_j$取定时至多两个状态；在这二维里把$\hat{\vb L}\cdot\hat{\vb S}$写成矩阵，求本征值，得$j=l\pm\frac12$，再求出$j=l+\frac12$的两个系数。题干不写出系数的式子；第 3 级提示、参考解答里写（提示网页上看得见，所以第 4 题不只问一个系数的平方）：自旋朝上的那一项是$\sqrt{\frac{l+m_j+\frac12}{2l+1}}$，朝下的是$\sqrt{\frac{l-m_j+\frac12}{2l+1}}$。
   6. 难（情境）：三个自旋$\frac12$两两之间都有$\mathcal J\hat{\vb S}_i\cdot\hat{\vb S}_k$，$\mathcal J>0$，摆成三角形。用总自旋求能级和各有几个状态；最低的一级有四重，为什么说它们「拧着」？
   7. 思考（情境）：质子由三个自旋$\frac12$的夸克组成，自旋是$\frac12$。三个$\frac12$能合成哪些？1987 年量出夸克的自旋只占质子自旋的一小部分，加起来的规则错了吗？
   8. 思考（情境）：慢中子射进低温的氢，仲氢（两个质子是单态）散射得很弱，正氢强几十倍。1937 年施温格和特勒指出，由此能断定中子和质子之间的力和自旋的配法有关。为什么？和氘核只有三重态（`finite-well` 例 2 当已知的那条）合不合？
 - **误区候选**：「自旋$\frac12$加自旋$\frac12$，等于 1」；「$m=0$的三重态就是单态」。
-- **留给后面**：直积态以外的状态有什么后果（`entanglement`）；交换对称（`identical-particles`）；精细结构、超精细结构的来历（稿子乙）。
-- **篇幅风险**：高（112）。第 1 到 3 步别省，后面五节都引。
+- **留给后面**：单态里两边读数的关联（`entanglement`）；交换对称（`identical-particles`）；精细结构、超精细结构的来历（稿子乙）。
+- **篇幅风险**：中（98）。原来估 112，三步挪去 `composite-systems`，这里只剩一段回指。
 
 ### 3.10 `entanglement` 纠缠与贝尔不等式
 
 - **问题**：物理学家贝特曼（Reinhold Bertlmann）两只脚的袜子颜色总不一样。看见一只是粉红的，立刻知道另一只不是，没有人觉得神秘。两个处在单态的电子，各沿同一方向测，结果也总相反。这和袜子是一回事吗？
-- **链**：有 `adding-angular-momenta`、`measurement`、概率论 `conditional-probability`、`expectation`。没有 `time-evolution`、`density-matrix`、`identical-particles`、相对论、概率论 `covariance`。
+- **链**：有 `adding-angular-momenta`、`composite-systems`、`measurement`、概率论 `conditional-probability`、`expectation`。没有 `time-evolution`、`density-matrix`、`identical-particles`、相对论、概率论 `covariance`。
 - **主线**：
-  1. 定义（`def-entangled-state`）：$V_1\otimes V_2$里写不成$\ket a\ket b$的状态叫纠缠态，写得成的叫直积态。定理（`thm-product-criterion`）：两个两能级系统，$\sum c_{jk}\ket j\ket k$是直积态，当且仅当$c_{11}c_{22}=c_{12}c_{21}$（系数矩阵的秩是 1）。「写成了两项之和」不说明什么，要看换基以后能不能并成一项。
-  2. 定理（`thm-partial-measurement`）：只测 1 的$\hat A$，就是测$\hat A\otimes1$，本征值必有重复，用 `measurement#def-measurement-rule`、`#def-collapse` 的投影写法：得$a$（$a$没有重复）的概率是$\lVert(\bra a\otimes1)\ket\psi\rVert^2$，测后是$\ket a\otimes$（剩下的那一截归一化）。条件照抄：理想的测量，粒子没有被吸收，概率大于 0。
-  3. 单态对每个方向都是同一个样子（`thm-singlet-rotation`）：$\frac1{\sqrt2}(\ket{\uv n+}\ket{\uv n-}-\ket{\uv n-}\ket{\uv n+})$，至多差一个常数相位。所以一边沿$\uv a$、一边沿$\uv b$测，单看哪边都是各半；两个读数（记$\pm1$）乘积的平均是$E(\uv a,\uv b)=-\cos\theta_{ab}$（`thm-singlet-correlation`）。
-  4. 定理（`thm-no-signalling`）：1 那边测不测、测哪个量，都不改变 2 那边每种读数的概率。证明写完：对 1 的各个结果求和，完备性关系把它消掉。所以不能传信息。读法：变的是「知道 1 的读数以后，2 的条件概率」，袜子也是这样。
-  5. 它和袜子的差别要拿一个能检验的说法来比。定义（`def-local-hidden-variables`，局域隐变量理论），**三条写全**：（甲）每一对粒子出发时带着$\lambda$，读数是$A(\uv a,\lambda)=\pm1$、$B(\uv b,\lambda)=\pm1$；（乙）局域：$A$不依赖$\uv b$，$B$不依赖$\uv a$；（丙）$\lambda$的分布和选哪个方向无关。读数由$\lambda$只定概率、不定死的，推广见第 6 题。
-  6. 定理（`thm-chsh`，克劳泽、霍恩、希莫尼、霍尔特 1969）：$\mathcal S=E(\uv a,\uv b)+E(\uv a,\uv b')+E(\uv a',\uv b)-E(\uv a',\uv b')$，满足上面三条的理论有$\lvert\mathcal S\rvert\le2$。证明两行：$A(B+B')+A'(B-B')=\pm2$，再平均。取 CHSH、不取贝尔 1964 年的原式：不要求完全反相关，实验直接用它。
-  7. 量子力学：$\uv a'$、$\uv b$、$\uv a$、$\uv b'$依次隔$45^\circ$（所以$\uv a'$和$\uv b'$隔$135^\circ$），$\lvert\mathcal S\rvert=2\sqrt2\approx2.83$。$2\sqrt2$是量子力学里的上限（齐列尔松，「这是定理，这里不证」）。
-  8. 实验史：弗里德曼和克劳泽 1972，阿斯佩 1981—1982（飞行中换方向），1998 年因斯布鲁克，2015 年代尔夫特、维也纳、博尔德三处同时堵上探测和局域两个漏洞；2022 年诺贝尔奖给克劳泽、阿斯佩、蔡林格。
-  9. **说准，别说满**：排除的是同时满足三条的理论。不排除放弃局域的（玻姆 1952 的理论给出和量子力学一样的概率），也不排除放弃（丙）的。没有说「客观实在不存在」，也没有说「超光速影响已被证实」。兑现 `measurement` 误区 1、`wavefunction` 第 8 题。
-  10. 记录器（兑现 `wavefunction` 第 7 题、`measurement` 第 8 题（4））：$\frac1{\sqrt2}(\ket{\psi_1}\ket{R_1}+\ket{\psi_2}\ket{R_2})$，只看电子，干涉项乘上$\braket{R_1}{R_2}$。两种记录正交，条纹全没。为什么每次只有一个结果，它没有回答。
+  1. 纠缠态、判据、只测其中一个、不能传信息，引 `composite-systems#def-entangled-state`、`#thm-product-criterion`、`#thm-partial-measurement`、`#thm-no-signalling`，不重讲，条件照抄（理想的测量，粒子没有被吸收，概率大于 0）。用在单态上：$0\cdot0\ne\frac1{\sqrt2}\cdot\bigl(-\frac1{\sqrt2}\bigr)$，所以是纠缠态；测了一边，变的只是「知道读数以后，另一边的条件概率」，袜子也是这样。所以单凭这些，还分不出它和袜子。
+  2. 单态对每个方向都是同一个样子（`thm-singlet-rotation`）：$\frac1{\sqrt2}(\ket{\uv n+}\ket{\uv n-}-\ket{\uv n-}\ket{\uv n+})$，至多差一个常数相位。所以一边沿$\uv a$、一边沿$\uv b$测，单看哪边都是各半；两个读数（记$\pm1$）乘积的平均是$E(\uv a,\uv b)=-\cos\theta_{ab}$（`thm-singlet-correlation`）。两边一起测的概率引 `composite-systems#thm-joint-probability`；第 5 题（3）用的「直积态里乘积的平均等于平均的乘积」也在那一条里。
+  3. 它和袜子的差别要拿一个能检验的说法来比。定义（`def-local-hidden-variables`，局域隐变量理论），**三条写全**：（甲）每一对粒子出发时带着$\lambda$，读数是$A(\uv a,\lambda)=\pm1$、$B(\uv b,\lambda)=\pm1$；（乙）局域：$A$不依赖$\uv b$，$B$不依赖$\uv a$；（丙）$\lambda$的分布和选哪个方向无关。读数由$\lambda$只定概率、不定死的，推广见第 6 题。
+  4. 定理（`thm-chsh`，克劳泽、霍恩、希莫尼、霍尔特 1969）：$\mathcal S=E(\uv a,\uv b)+E(\uv a,\uv b')+E(\uv a',\uv b)-E(\uv a',\uv b')$，满足上面三条的理论有$\lvert\mathcal S\rvert\le2$。证明两行：$A(B+B')+A'(B-B')=\pm2$，再平均。取 CHSH、不取贝尔 1964 年的原式：不要求完全反相关，实验直接用它。
+  5. 量子力学：$\uv a'$、$\uv b$、$\uv a$、$\uv b'$依次隔$45^\circ$（所以$\uv a'$和$\uv b'$隔$135^\circ$），$\lvert\mathcal S\rvert=2\sqrt2\approx2.83$。$2\sqrt2$是量子力学里的上限（齐列尔松，「这是定理，这里不证」）。
+  6. 实验史：弗里德曼和克劳泽 1972，阿斯佩 1981—1982（飞行中换方向），1998 年因斯布鲁克，2015 年代尔夫特、维也纳、博尔德三处同时堵上探测和局域两个漏洞；2022 年诺贝尔奖给克劳泽、阿斯佩、蔡林格。
+  7. **说准，别说满**：排除的是同时满足三条的理论。不排除放弃局域的（玻姆 1952 的理论给出和量子力学一样的概率），也不排除放弃（丙）的。没有说「客观实在不存在」，也没有说「超光速影响已被证实」。兑现 `measurement` 误区 1、`wavefunction` 第 8 题。
+  8. 记录器（兑现 `wavefunction` 第 7 题、`measurement` 第 8 题（4））。两个系统怎样写进一个状态、只看其中一个怎样算，`composite-systems` 讲过；这里把它用在电子和记录器上，只写三样：状态$\frac1{\sqrt2}(\ket{\psi_1}\ket{R_1}+\ket{\psi_2}\ket{R_2})$；只看电子，对记录器的一组基求和，干涉项乘上$\braket{R_1}{R_2}$（位置没有本征态，`thm-joint-probability` 直接管不到，照 `measurement`「位置这类连续的读数」把它读成「在不在这一小段里」，条件就满足了）；一句「两种记录正交，条纹全没」。对比度、许多个粒子、看起来像混合，见密度矩阵（`density-matrix`），那里也说「为什么每次只有一个结果，它没有回答」。
 - **例题**：
   - 例 1（指令卡）：三个方向互隔$120^\circ$，两边各随便选一个。想用「出发时带着指令卡」解释：同方向必相反，就得两张卡处处相反；三格$\pm$只有两类。方向不同时，读数相反的机会至少$\frac13$。单态给$\frac14$。白话：不是找不到好的卡，是哪种卡都不行。（默明的办法。）
   - 例 2（代尔夫特 2015）：两块金刚石里的电子相隔$1.3\,\mathrm{km}$，光走过去要$4.3\,\mu\mathrm s$，选方向和读数在这以内做完。245 次，$\mathcal S=2.42\pm0.20$，比 2 高两个标准差多一点。理想值$2.83$，差在状态不纯。照记录算一遍$\mathcal S$怎样由四种比例得来。
 - **图**：`function-plot`：$E(\theta)$两条，量子的$-\cos\theta$和一种指令卡模型的直线$-1+\frac{2\theta}\pi$，$0$、$90^\circ$、$180^\circ$处相同；SVG：四个方向的扇形和实验两端的时空示意。
-- **术语**：进表 `entanglement`、`product-state`、`local-hidden-variables`、`bell-inequality`。
+- **术语**：进表 `local-hidden-variables`、`bell-inequality`。「纠缠」「直积态」由 `composite-systems` 起名，照同领域的词标。
 - **题目**：
-  1. 易：$\frac13(\ket{\uparrow\uparrow}+2\ket{\uparrow\downarrow}+2i\ket{\downarrow\uparrow})$。先测第一个，朝上的概率？朝上以后再测第二个，朝上的概率？$\left(\frac59,\frac15\right)$。
-  2. 易，多选，选 A、C：A「单态里单看一个粒子，沿哪个方向测都是各一半」；B「1 那边选测哪个方向，会改变 2 那边各种读数的比例」；C「两个粒子处在直积态，$\lvert\mathcal S\rvert\le2$」；D「实验违反了不等式，所以一切带隐变量的理论都错了」；E「写成两项之和的两粒子状态都是纠缠态」。
+  1. 易：两个电子处在单态。两边各选一个方向，测了许多对，两个读数（记$\pm1$）乘积的平均是$-0.800$。读数相同的占几成？两个方向夹几度（取$0^\circ$到$180^\circ$）？依次填$(0.100,\ 36.9)$。
+  2. 易，多选，选 A、C：A「单态里单看一个粒子，沿哪个方向测都是各一半」；B「$\lvert\mathcal S\rvert\le2$是由量子力学推出来的」；C「测出$\lvert\mathcal S\rvert=1.5$，单凭这个数，不能断定两个粒子没有纠缠」；D「实验违反了不等式，所以一切带隐变量的理论都错了」；E「处在单态时，两边都沿$z$测，读数总相反；两边都沿$x$测，读数总相同」（后一半是三重态$m=0$的事）。
   3. 中（情境）：光源不干净，每个$E$都是理想值的$V$倍。要$\lvert\mathcal S\rvert=2.50$，$V$是多少？$0.884$；解答说$V\le\frac1{\sqrt2}$就看不出违反。
   4. 中（情境）：代尔夫特那样相隔很远的两个电子处在单态。一边沿$z$测得朝上。另一边先沿和$z$夹$50^\circ$的方向测，再沿$z$测，两次都朝上的概率？$0.147$。
-  5. 难：证明第 1 步的判据；再证直积态的$\lvert\mathcal S\rvert\le2$，反过来每个两粒子的纠缠态都能（换方向）违反它，只对$\cos\beta\ket{\uparrow\downarrow}-\sin\beta\ket{\downarrow\uparrow}$证。
+  5. 难：不是单态，也能违反吗？取$\cos\beta\ket{\uparrow\downarrow}-\sin\beta\ket{\downarrow\uparrow}$，两边的方向都在$x$—$z$平面里，和$z$轴的夹角是$\alpha_1$、$\alpha_2$。（1）证明$E=-\cos\alpha_1\cos\alpha_2-\sin2\beta\sin\alpha_1\sin\alpha_2$。（2）$\sin2\beta\ne0$时，选出四个方向使$\lvert\mathcal S\rvert=2\sqrt{1+\sin^22\beta}>2$（$\uv a$沿$z$，$\uv a'$沿$x$，$\uv b$、$\uv b'$在$z$轴两旁各偏$\chi$，$\tan\chi=\sin2\beta$）。（3）证明直积态总有$\lvert\mathcal S\rvert\le2$，由此说明这一族状态里，能违反不等式的正好是纠缠态。
   6. 难：读数由$\lambda$只定概率，写成平均值$\bar A(\uv a,\lambda)\in[-1,1]$，证明$\lvert\mathcal S\rvert\le2$照旧；再造一个满足三条的模型，让它在$0$、$90^\circ$、$180^\circ$和量子力学全一样（图里的直线），说明只测这三个角分不出来。
-  7. 思考（情境）：1982 年赫伯特提出一种电报：1 那边选测$z$还是$x$，2 那边把手里的粒子复制很多份，就看得出选的是哪个。照第 4 步它一定不行，毛病出在哪一步？（回指 `measurement` 第 7 题的不可克隆，这里问的是它和第 4 步的关系。）
+  7. 思考（情境）：1982 年赫伯特提出一种电报：1 那边选测$z$还是$x$，2 那边把手里的粒子复制很多份，就看得出选的是哪个。照「不能传信息」的定理（`composite-systems#thm-no-signalling`）它一定不行，毛病出在哪一步？（回指 `measurement` 第 7 题的不可克隆，一般的机器在 `composite-systems` 第 5 步补全了；这里问的是它和那条定理的关系：要是能克隆，定理就破了。）
   8. 思考（情境）：早年的实验留着两个漏洞：只探测到一小部分粒子；选方向太早，消息来得及传过去。各要怎样的「阴谋」，局域隐变量才混得过去？2016 年有十万人在网上随手按 0 和 1 来选方向，2018 年有人用类星体的光来选。它们想堵的是三条里的哪一条，能完全堵死吗？
-- **误区候选**：「测了这边，那边的粒子就感到了，所以有超光速的信号」；「两个粒子出发时已经约好了，只是我们不知道」。
-- **篇幅风险**：很高（118）。超过 120 照规矩报；先看第 10 步能不能只留式子，把解释推给密度矩阵。
+  - 备用（算过）：哈代 1993 年的办法，不用不等式。状态$\frac1{\sqrt3}(\ket{\uparrow\uparrow}+\ket{\uparrow\downarrow}+\ket{\downarrow\uparrow})$，两边各测$z$或$x$：「两边沿$z$都朝下」「一边沿$z$朝上、另一边沿$x$朝负」都从不出现，「两边沿$x$都朝负」却有$\frac1{12}$。带着指令卡的说法一次也不许它出现。写稿时可以拿它换第 6 题；`density-matrix` 第 3 题照第 9.2 节换的话用的是同一个状态，两处问的不是一件事，后一处回指一句。
+- **误区候选**：「实验违反了不等式，就证明有超光速的影响」；「两个粒子出发时已经约好了，只是我们不知道」。「测了这边，那边马上看得出来」归 `composite-systems` 的误区，这里不再写。
+- **篇幅风险**：中（100）。原来估 118，三步和半道难题挪去 `composite-systems`，记录器只留三样。
 
 ### 3.11 `identical-particles` 全同粒子
 
 - **问题**：锂有三个电子。两个在 1s，再来的一个也去 1s，能量会低得多。它却待在高得多的 2s，电离它只要$5.4\,\mathrm{eV}$。没有哪种力拦着它。为什么下不去？
-- **链**：有 `adding-angular-momenta`、`three-dimensional-box`、`central-potentials`、`infinite-well`、行列式的性质。没有 `entanglement`（同一波，别引）、`density-of-states`、氢原子两节（1s、2s 当已知用词，链过去）、对称群、热学。
+- **链**：有 `composite-systems`（两个粒子合起来的状态空间，两元的波函数$\Psi(x_1,x_2)$，只管一个粒子的算符）、`adding-angular-momenta`（只用单态、三重态）、`three-dimensional-box`、`central-potentials`、`infinite-well`、行列式的性质。没有 `entanglement`（同一波，别引）、`density-of-states`、氢原子两节（1s、2s 当已知用词，链过去）、对称群、热学。
 - **主线**：
-  1. 同种粒子的一切性质都相同，$\hat H$里对调编号不变。交换算符（`def-exchange-operator`）$\hat P_{12}$：对调两个粒子的全部坐标（位置连自旋），$\hat P_{12}^2=1$，本征值$\pm1$，和$\hat H$对易。**光凭这些推不出只有$\pm1$**：叠加也是状态，而且「换一下是同一个状态」只在一维空间里给$\pm1$。真要的是下面的假设。
+  1. 先接上 `composite-systems#def-composite-system`：那里的两个系统拿路或别的特征编了号，两个粒子挤在一起时编号没有依据，所以要另加规矩。同种粒子的一切性质都相同，$\hat H$里对调编号不变。交换算符（`def-exchange-operator`）$\hat P_{12}$：对调两个粒子的全部坐标（位置连自旋），$\hat P_{12}^2=1$，本征值$\pm1$，和$\hat H$对易。**光凭这些推不出只有$\pm1$**：叠加也是状态，而且「换一下是同一个状态」只在一维空间里给$\pm1$。真要的是下面的假设。
   2. 假设（`def-symmetrization-postulate`）：一种粒子，对调任意两个，波函数或者都不变，叫玻色子；或者都变号，叫费米子（`def-boson-fermion`）。自旋是整数的是玻色子，半整数的是费米子：这是相对论量子场论的定理，这里不证，当事实。复合的粒子看里面费米子的个数是偶是奇，条件是间距比自身大得多、里面不被激发：氦-4 是玻色子，氦-3 是费米子。
   3. 两个粒子，单粒子状态$a$、$b$正交：$\frac1{\sqrt2}\bigl(a(1)b(2)\pm b(1)a(2)\bigr)$。定理（`thm-pauli`，泡利不相容原理）：两个费米子不能处在同一个单粒子状态（含自旋）里。1925 年泡利先由光谱提出，那时没有波函数。
   4. $N$个：费米子写成行列式（`def-slater-determinant`），两列相同就是 0，两行对调就变号（`determinant-properties`）。玻色子把所有排列加起来，归一化要带各状态的个数。三个以上时，还有别的对称型（对调有的变号、有的不变、有的混在一起），数学上存在，假设把它们排除了；归群表示论 `young-diagrams`，旁白。
@@ -526,7 +540,7 @@
 ### 3.12 `density-matrix` 密度矩阵与混合态
 
 - **问题**：炉子里飞出的银原子，沿$z$测，朝上朝下各一半；换成$x$、换成任何方向，还是各一半。可是每个右矢都有一个方向，沿它测一定朝上。炉子里的原子处在哪个状态？
-- **链**：有 `entanglement`、`spin`、`time-evolution`（加）、线性代数 `eigenvalues#def-trace`、概率论 `entropy`（加）。没有 `heisenberg-picture`、热学、`identical-particles`、概率论 `covariance`。
+- **链**：有 `composite-systems`（合起来的状态空间、$\hat A\otimes1$、只测其中一个，第 7 步全靠它）、`entanglement`（第 8 步的记录器）、`spin`、`time-evolution`（加）、线性代数 `eigenvalues#def-trace`、概率论 `entropy`（加）。没有 `heisenberg-picture`、热学、`identical-particles`、概率论 `covariance`。
 - **主线**：
   1. 定义（`def-density-operator`）：以概率$p_k$准备成$\ket{\psi_k}$，$\hat\rho=\sum_kp_k\ket{\psi_k}\bra{\psi_k}$。定理（`thm-density-average`）：$\expval A=\tr(\hat\rho\hat A)$，读数$a$的概率是$\tr(\hat\rho\hat P_a)$。只讲有限维；迹和换基无关、$\tr(AB)=\tr(BA)$当场证。$\hat\rho$和概率密度$\rho$只在这一节同名，戴帽分开。
   2. 定理（`thm-density-properties`）：厄米，本征值不是负数，迹是 1；反过来满足三条的都是某个混合。定义（`def-pure-mixed`）：能写成一个$\ket\psi\bra\psi$的是纯态，当且仅当$\hat\rho^2=\hat\rho$，当且仅当$\tr\hat\rho^2=1$。
@@ -534,8 +548,8 @@
   4. 两能级（`def-bloch-vector`）：$\hat\rho=\frac12(1+\vb r\cdot\hat{\boldsymbol\sigma})$，$\lvert\vb r\rvert\le1$，球面上是纯态，球里是混合态，球心就是炉子里的银。回答开头。
   5. 混合和叠加：$\frac1{\sqrt2}(\ket\uparrow+\ket\downarrow)$和「各一半」主对角元相同，差在非对角元（相干，`def-coherence`）。非对角元要指明是哪组基。
   6. 随时间变：$i\hbar\dv{\hat\rho}t=\comm{\hat H}{\hat\rho}$（由各个$\ket{\psi_k}$的方程，`time-evolution#def-general-schrodinger`；和海森伯方程差一个负号，因为转的是状态），$\tr\hat\rho^2$不变：孤立的系统不会自己由纯变混。
-  7. 定义（`def-partial-trace`，部分迹）：$\hat\rho_1=\tr_2\hat\rho$，对 2 的一组基求和。定理（`thm-reduced-state`）：只测 1 的一切结果都由$\hat\rho_1$给出，$\hat\rho_1$和用哪组基无关；不能传信息重新得一遍。单态的$\hat\rho_1=\frac12$。定理（`thm-entangled-iff-mixed`）：整体是纯态时，它是纠缠的，当且仅当$\hat\rho_1$是混合态。读法：整体知道得不能再全，部分却一无所知。
-  8. 退相干（`def-decoherence`）：路和环境纠缠以后，$\hat\rho_1$的非对角元乘上$\braket{R_2}{R_1}$。环境有许多个粒子时，这个数很快趋于 0，于是「看起来像」混合。兑现 `measurement` 第 8 题。**没说的**：它没有解释为什么得到这一个结果；整体仍是纯的叠加。
+  7. 定义（`def-partial-trace`，部分迹）：$\hat\rho_1=\tr_2\hat\rho$，对 2 的一组基求和。`composite-systems` 第 7 步说过，纠缠态里单独一个系统写不出自己的右矢，这里给出代替它的东西。定理（`thm-reduced-state`）：只测 1 的一切结果（`composite-systems#def-operator-on-factor`）都由$\hat\rho_1$给出，$\hat\rho_1$和用哪组基无关；不能传信息（`composite-systems#thm-no-signalling`）重新得一遍。单态的$\hat\rho_1=\frac12$。定理（`thm-entangled-iff-mixed`）：整体是纯态时，它是纠缠的，当且仅当$\hat\rho_1$是混合态。读法：整体知道得不能再全，部分却一无所知。
+  8. 退相干（`def-decoherence`）：路和环境纠缠以后，$\hat\rho_1$的非对角元乘上$\braket{R_2}{R_1}$（记录器的状态、「正交就全没」在 `entanglement` 第 8 步写过，这里回指，接着讲对比度和许多个粒子）。环境有许多个粒子时，这个数很快趋于 0，于是「看起来像」混合。兑现 `measurement` 第 8 题。**没说的**：它没有解释为什么得到这一个结果；整体仍是纯的叠加。
   9. 冯·诺伊曼熵（`def-von-neumann-entropy`）：$S_{\mathrm{vN}}=-\kB\sum_i\lambda_i\ln\lambda_i$，$\lambda_i$是$\hat\rho$的本征值，换成$\log_2$、去掉$\kB$就是信息熵（`entropy#def-information-entropy`）。纯态 0，$N$维里最大$\kB\ln N$（`#thm-max-entropy`）。热平衡时$\hat\rho=\frac1Ze^{-\hat H/\kB T}$，它就是热学的吉布斯熵（旁白，标热学 `gibbs-entropy`，链外）。单态：整体 0，每一半$\kB\ln2$，经典的熵没有这种事。
 - **例题**：
   - 例 1（掺了两种来源的束）：$\frac34$沿$z$朝上、$\frac14$沿$x$朝上。写$\hat\rho$、$\vb r$，沿哪个方向测最偏？能不能再用一台分析器把两种分开（不能，不正交）？
@@ -763,6 +777,49 @@
 - **误区候选**：「不相容原理是一种力，所以可以无限大」；「冷了就该塌」。
 - **篇幅风险**：低到中（85）。
 
+### 3.20 `composite-systems` 两个系统合起来（新建，用户 2026-12-23 批的）
+
+内容是从第 3.9 节（原来的第 1 到 3 步）、第 3.10 节（原来的第 1、2、4 步）挪来的，锚点名沿用，另补一条内积的定义和一条「两边一起测」的定理。排在第 2 波。
+
+- **问题**：2017 年，卫星「墨子号」把成对的光子分开送，一个到青海德令哈，一个到云南丽江，两地相隔约 1200 千米。德令哈的人一测，丽江那个光子的状态马上变了。那么德令哈的人换一种测法，丽江的人看得出来吗？
+- **链**：有 `measurement`、`observables`、`hilbert-space`、`wavefunction`、`photons`、`infinite-well`、`momentum-operator`（对易子）、线性代数 `tensor-product`、概率论 `independence`、`conditional-probability`、`expectation`。没有自旋、角动量、`time-evolution`、`generalized-uncertainty`（同层，别引）、`central-potentials`、`three-dimensional-box`、`free-particle`、概率论 `linearity-of-expectation`、`covariance`、光学 `polarization`、`jones-calculus`。所以两能级系统只用光子的线偏振（`measurement` 第一段给的$\ket x$、$\ket y$、$\ket\theta$）和一般的两能级系统；圆偏振、波片、自旋都不用，连一句话的例子也不举。
+- **主线**：
+  1. 各写各的，够不够？两个互不相干的光子，偏振沿$\theta_1$、$\theta_2$，各遇一片沿$x$的偏振片，都过去的概率是$\cos^2\theta_1\cos^2\theta_2$。所以「1 在$\ket{\theta_1}$、2 在$\ket{\theta_2}$」写成$\ket{\theta_1}\ket{\theta_2}$，像括号相乘那样展开，系数正好也相乘。`measurement` 第 7 题当已知用过这种写法，这里说来历。再看墨子号那种光子对（理想化，两边都沿$x$测，总是一个过一个不过；都沿$45^\circ$测，总是同过同不过）。没有一个$\ket a\ket b$合得上：沿$x$从不同过，就有一个光子沿$y$；从不同不过，就有一个沿$x$；于是只能是$\ket x\ket y$或$\ket y\ket x$，沿$45^\circ$测却是四种读数各$\frac14$。状态空间得比「各写各的」大。
+  2. 假设（`def-composite-system`，复合系统）：系统 1、2 的状态空间是$V_1$、$V_2$，合起来的状态空间是$V_1\otimes V_2$（`tensor-product#def-tensor-product`），$\ket a\otimes\ket b$表示「1 在$\ket a$、2 在$\ket b$」，简写$\ket a\ket b$、$\ket{ab}$。为什么是乘不是加：每个基矢配每个基矢，都是可以处在的状态；叠加又都算状态（`hilbert-space#def-quantum-state`）。维数相乘，$n$个两能级系统是$2^n$维。边界情况四条：先后有别，$\ket{xy}$和$\ket{yx}$是两个状态（`tensor-product` 误区 3）；三个以上照样乘下去，也可以先把其中两个并成一个；「系统」不必是两个粒子，一个光子的偏振和它走哪条路也行；两个光子要有办法编号，这里拿走的路来编，两个同种粒子挤在一起时另有规矩，见全同粒子（旁白）。两个粒子在直线上，$V_1\otimes V_2$里的矢量就是两元函数$\Psi(x_1,x_2)$，$\ket a\ket b$是$\psi_a(x_1)\psi_b(x_2)$，$\lvert\Psi\rvert^2$是两个位置合在一起的概率密度（二重积分在链上，概率论 `joint-distributions` 不在，当场说一句：在一块区域上积分，就是两个位置落在那里的概率）；`central-potentials` 第 5 题当已知用的就是它（旁白，不在链上）。
+  3. 定义（`def-composite-inner-product`）：$(\bra a\bra b)(\ket c\ket d)=\braket ac\braket bd$，再按线性推广。为什么：两边各不相干时，「1 是不是$\ket a$、2 是不是$\ket b$」的概率该相乘。两边的正交规范基两两相乘，就是合起来的正交规范基，当场一行证完。顺带规定只和一边作内积：$(\bra a\otimes1)\ket c\ket d=\braket ac\ket d$，剩下的是 2 的一个矢量，$1\otimes\bra b$同样；第 7、8 步要用。`tensor-product` 是有限维、实数写的，这里换成复数、照样成立；无穷维说「按长度收敛补全」，照物理的办法用。
+  4. 定义（`def-operator-on-factor`）：$(\hat A\otimes1)\ket a\ket b=(\hat A\ket a)\ket b$，按线性推广，简写$\hat A_1$；只管 2 的写$\hat B_2$。仍是厄米的，本征值和$\hat A$的一样，每个的本征空间却大了$\dim V_2$倍，所以只测一个，本征值必有重复。$\hat A_1$和$\hat B_2$总对易。$\hat A_1\hat B_2$的读数是两边读数的乘积，$\hat A_1+\hat B_2$的是和（以后的总角动量就是后一种，旁白）。只对 1、只对 2 各做各的，直积态还是直积态；要变成别的，得有把两个连在一起的作用。
+  5. 定义（`def-entangled-state`）：写得成一个$\ket a\ket b$的叫直积态，写不成的叫纠缠态（薛定谔 1935 年起的名）。定理（`thm-product-criterion`）：两个两能级系统，$\sum c_{jk}\ket{e_j}\ket{f_k}$是直积态，当且仅当$c_{11}c_{22}=c_{12}c_{21}$，用哪组正交规范基都一样。讲解给思路：系数表的一行是另一行的倍数（秩是 1），完整证明是第 5 题（1）。维数更高时看秩是不是 1（`tensor-product` 第 6 题）。「写成了两项之和」不说明什么，$\ket x\ket x+\ket x\ket y$并得成一项。边界情况：纠缠不纠缠，要先说清分成哪两个系统。顺带补上 `measurement` 第 7 题「更一般的机器结论也一样，这里不证」：机器带着自己的状态，把$\ket x$、$\ket y$各抄成两份，放进$\ket{45^\circ}$，出来的里面没有$\ket x\ket y$这一项；两份$\ket{45^\circ}$却有，不管机器最后停在什么状态。
+  6. 定理（`thm-joint-probability`）：$\hat A$、$\hat B$各有一组本征态组成正交规范基，状态归一化，1 上测$A$、2 上测$B$，得到$a$、$b$的概率是$\bigl\lvert(\bra a\bra b)\ket\psi\bigr\rvert^2$，本征值有重复时把相应的项加起来。证明：两个读数一起记，就是按$\ket a\ket b$这组基作一次测量：给每一对读数配一个不同的数作本征值，用 `measurement#def-measurement-rule`。别拿$\hat A_1\hat B_2$当这个量：几对读数的乘积可能相同，那时测它比分别测两边知道得少，测后状态也可能不一样。直积态里，它等于两边各自的概率相乘，读数独立（`independence#def-independent`），$\expval{\hat A_1\hat B_2}=\expval{\hat A}\expval{\hat B}$（直接由内积拆开，不引概率论的定理，那条不在链上）。纠缠态里一般不相乘，开头那对就是。光子测完被吸收也不要紧，概率照算。
+  7. 定理（`thm-partial-measurement`）：把状态按 1 的本征态收拾成$\ket\psi=\sum_n\ket{a_n}\ket{\phi_n}$，$\ket{\phi_n}=(\bra{a_n}\otimes1)\ket\psi$，不归一化。只测$A$，得$a_n$（没有重复）的概率是$\lVert\phi_n\rVert^2$，测后是$\ket{a_n}\ket{\phi_n}$再归一化；有重复时留下所有读数相符的项。证明：就是测$\hat A\otimes1$，用 `measurement#def-measurement-rule`、`#def-collapse` 的投影写法。条件照抄：$\hat A$有一组本征态组成正交规范基，状态归一化，测量理想，系统没有被吸收，概率大于 0。读法：1 的每个读数后面，跟着 2 的一个状态。边界情况：直积态里各个$\ket{\phi_n}$成倍数，2 没有变；各个$\ket{\phi_n}$一般不正交；1 被吸收时测后状态那一条管不到，但是由第 6 步和乘法公式，2 的条件概率照旧由$\ket{\phi_n}$给出，所以用偏振片也能谈。纠缠态里，找不到一个$\ket a$，使「1 是不是$\ket a$」一定答「是」，否则整个状态就是$\ket a\ket\phi$：单独一个系统写不出自己的右矢。拿什么来代替，见密度矩阵（旁白）。
+  8. 定理（`thm-no-signalling`）：条件同第 6 步，1 那边测不测、测哪个量，都不改变 2 那边每种读数的概率。证明写完：对 1 的各个结果求和，由完备性关系（`hilbert-space#def-completeness-relation`），$\sum_n\bigl\lvert(\bra{a_n}\bra b)\ket\psi\bigr\rvert^2=\lVert(1\otimes\bra b)\ket\psi\rVert^2$，右边和测哪个量无关，正是 1 不测时的概率。读法：变的是「知道 1 的读数以后」的条件概率；丽江的人不知道德令哈的读数，看不出任何差别，要等两边用普通的办法对过记录才看得出关联。回答开头。
+- **例题**：
+  - 例 1（两块晶体叠成的光源，1999 年克维亚特（Paul Kwiat）等人）：两块很薄的晶体贴在一起。第一块把沿$y$偏振的紫外光子变成一对沿$x$的，第二块把沿$x$的变成一对沿$y$的，两种的相位已经调到相同（当已知）。紫外光的偏振和$x$轴成$\varphi$角（$0\le\varphi\le90^\circ$），出来的一对是$\sin\varphi\ket{xx}+\cos\varphi\ket{yy}$。什么时候是直积态？两边各放一片沿$45^\circ$的偏振片，都过去的概率？只有$\varphi=0$、$90^\circ$是直积态；概率是$\frac14(1+\sin2\varphi)$，$\varphi=45^\circ$时是$\frac12$。要是光源只是有时放一对$\ket{xx}$、有时放一对$\ket{yy}$，$\varphi$取什么都是$\frac14$。白话：转一转入射光的偏振，纠缠就能调；它不是两种光子对混在一起。
+  - 例 2（德令哈和丽江，把开头的问题算一遍）：源没有调匀，状态是$\frac12(\sqrt3\ket{xy}+\ket{yx})$，先写的是德令哈的。丽江放一片沿$30^\circ$的偏振片。德令哈测「沿$x$还是沿$y$」：有$\frac34$丽江处在$\ket y$，有$\frac14$处在$\ket x$，通过的占$\frac34\cdot\frac14+\frac14\cdot\frac34=0.375$。改测「沿$45^\circ$还是沿$135^\circ$」：各一半，丽江处在$\ket{60^\circ}$或$\ket{120^\circ}$，通过的占$\frac12\cdot\frac34+\frac12\cdot0=0.375$。白话：丽江那边每个光子落到的状态换了一套，合起来的比例一点没变。
+- **图**：SVG：左，两张$2\times2$的系数表，一张两行成倍数（直积态），一张只有对角线（纠缠态）；右，例 2 的丽江光子，两种测法各画两支箭头，长度是$\lVert\phi_n\rVert$（$0.87$、$0.50$；$0.71$、$0.71$），再垂直投到$30^\circ$的轴上，两边投影长度的平方加起来都是$0.375$。
+- **术语**：进表 `composite-system`（`def-composite-system`）、`product-state`、`entanglement`（两条都指 `def-entangled-state`）。「不能传信息」只加锚点，括注 no-signalling；「不可克隆」不进表，指 `measurement` 第 7 题。「张量积」链上，只括注。
+- **题目**：
+  1. 易（情境）：2019 年谷歌用 53 个两能级系统做了一次计算，IBM 说，把状态整个存进一台超级计算机的硬盘，也算得出来。那台机器的硬盘约 250 PB（$1\,\mathrm{PB}=10^{15}$字节）。每个复系数占 8 字节（两个单精度的数），系数一个不省，最多存得下几个两能级系统合起来的状态？$54$（exact；54 个要 144 PB，再加一个就要 288 PB）。别改成 16 字节：那样答案是 53，题干里已经写着。
+  2. 易，多选，选 A、B。题干写明：两个两能级系统，状态归一化，系数都对两边的正交规范基说。A「四个系数里恰好有一个是 0，这个状态一定是纠缠态」；B「对 1 作理想的测量，没有被吸收，读数$a$作为$\hat A$的本征值没有重复。刚测完时，两个系统处在直积态里」；C「四个系数的模都是$\frac12$，这个状态一定是直积态」；D「处在纠缠态里，那么不论两边各测哪个量，两个读数都不独立」；E「先测 1 的$A$、再测 2 的$B$，和倒过来先测 2、再测 1，得到同一对读数的概率一般不同」。反例：C 取$\frac12(1,1,1,-1)$；D 取$\frac1{\sqrt2}(\ket{xx}+\ket{yy})$，一边测$x$、$y$，一边测$45^\circ$、$135^\circ$。讲解、图里别举这两个。
+  3. 中：两个光子处在$\frac13(\ket{xx}+2\ket{xy}+2\ket{yx})$。第一个遇到沿$45^\circ$的偏振片，通过的概率？通过以后，第二个遇到沿$x$的，通过的概率？$(0.722,\ 0.692)$，即$\frac{13}{18}$、$\frac9{13}$。只拿第一个沿$x$、沿$y$的比例去算，会得$0.500$，丢了相对相位。
+  4. 中（情境）：有一种原子钟用铝离子，它的两个状态$\ket g$、$\ket e$没法直接看。2005 年起的办法是旁边放一个好读的离子，用激光把两个连起来做一步操作：铝处在$\ket g$时，辅助离子变成$\sqrt{0.9}\ket1+\sqrt{0.1}\ket2$，处在$\ket e$时变成$\sqrt{0.1}\ket1+\sqrt{0.9}\ket2$（$\ket1$会亮，$\ket2$不亮），铝的状态不动（对叠加照样叠加，当已知；数是为了好算编的）。然后只看辅助离子。铝原来在$\sqrt{0.6}\ket g+\sqrt{0.4}\ket e$。第一次读到「亮」的概率？把辅助离子重新备好再来一遍，两次都读到「亮」以后，铝处在$\ket g$的概率？$(0.580,\ 0.992)$（只读一次是$0.931$）。解答说：不直接去看铝离子，只读辅助离子，读几遍就把一个不太准的读法变准了。
+  5. 难。题干写明：两个两能级系统，状态归一化。（1）证明判据的两个方向。（2）设不论 1 测哪个量、2 测哪个量，两边的读数都独立，证明状态是直积态。关键：把第一行系数$(c_{11},c_{12})$当作 2 的一个矢量，拿它的方向作 2 的第一个基矢，于是新的$c_{12}=0$，由独立得$\lvert c_{11}\rvert^2\lvert c_{22}\rvert^2=0$；第一行是零矢量时直接就是直积态。
+  6. 难（情境）：1993 年本内特等人提出隐形传态，1997 年因斯布鲁克的实验组用光子做到。光子 1 处在归一化的$\alpha\ket x+\beta\ket y$，$\alpha$、$\beta$谁也不知道；光子 2、3 处在$\frac1{\sqrt2}(\ket{xx}+\ket{yy})$。对 1、2 一起测，分的是$\frac1{\sqrt2}(\ket{xx}\pm\ket{yy})$、$\frac1{\sqrt2}(\ket{xy}\pm\ket{yx})$这四个状态。（1）证明它们是正交规范基。（2）求每种读数的概率，和这时光子 3 的状态。（3）怎样由读数把光子 3 改成$\alpha\ket x+\beta\ket y$？为什么非得把读数告诉那边不可？（4）原来的状态有没有变成两份？概率里为什么不该出现$\alpha$、$\beta$？答：各$\frac14$；光子 3 依次是$\alpha\ket x\pm\beta\ket y$、$\beta\ket x\pm\alpha\ket y$（至多差一个常数相位），把$\ket y$的系数变号、或把$x$、$y$对调，或两样都做；光子 1 已经不在原来的状态里，和不可克隆合得上。1997 年的实验只认得四种里的一种，所以最多四次里成一次。
+  7. 思考（情境）：常听说「300 个量子比特，存下的数比宇宙里的原子还多」（$2^{300}\approx2.0\times10^{90}$，原子约$10^{80}$个）。1981 年费曼也说，用普通的计算机去模拟量子系统，会难到做不下去。（1）这句话对在哪里？要是 300 个都处在各自的状态里，互不纠缠，写下来只要几个数？（2）它误导在哪里？状态已经备好，你去测一遍，最多读出多少？一次测量保证分得清的状态最多有几个（用 `measurement#thm-distinguish-states`）？（3）那么多出来的系数是不是没有用？要点：一般的状态要$2^{300}$个复系数，互不纠缠的只要$2\times300$个实数；两两正交的状态至多$2^{300}$个，所以保证读得出的不过 300 个「是或否」；系数管着各种测法的比例和干涉，读不出来，却在起作用。
+  8. 思考（情境）：玻恩 1926 年先写概率由振幅决定，校样时才更正成平方（`wavefunction` 讲过）。能不能是别的次方？设想两边一起测时，概率正比于振幅的模的四次方，再除以总和。状态是$\frac12(\sqrt3\ket{xx}+\ket{yy})$，2 总是问「沿$30^\circ$还是沿$120^\circ$」。（1）1 问「沿$x$还是沿$y$」和问「沿$45^\circ$还是沿$135^\circ$」，2 得到$30^\circ$的概率各是多少？$0.820$和$0.654$。这样的世界里，能用它做什么？（2）换回平方，两个都是$0.625$。「不能传信息」的证明里，哪一步非用平方不可？（3）这算不算推出了平方？另外用到了什么？要点：一次方也不行（$0.536$、$0.634$）；关键是正交规范基下分量的模的平方加起来等于长度的平方，和选哪组基无关；它说的是平方和「不能传信息」合得上，前提里已经假定概率只由那一个振幅的模决定，平方本身仍靠实验。
+- **误区候选**：「两个系统合起来，状态就是两个状态摆在一起，各管各的」；「德令哈一测，丽江那个光子的状态就变了，所以丽江马上看得出来」。
+- **情境**：第 1、4、6、7、8 题五道。第 1、4 题去掉故事也算得出，写稿时照严口径再数；只算后三道不够 4 道，第 4 题的故事要写到读者得自己看出「重新备好」就是又乘进一个新的系统。
+- **两个粒子放进同一个状态，这笔许诺怎样分**（已写小节的链接都不改）：
+
+| 哪里说的 | 这一节兑现 | 留给 `entanglement` |
+| --- | --- | --- |
+| `measurement` 第 7 题（2）：$\ket x\ket y$的写法、四个组成基、括号相乘，当已知 | 全部：第 1 到 3 步给来历；带着机器状态的不可克隆在第 5 步补上 | 赫伯特的电报（第 7 题） |
+| `measurement` 第 8 题（4）：把两个粒子放进同一个状态 | 怎样写进一个状态、只看其中一个怎样算（第 2、6、7 步）。这里不拿气体分子、记录器当例子 | 用在记录器上：状态、干涉项乘上$\braket{R_1}{R_2}$、正交就全没（第 8 步）。对比度、许多个粒子再留给 `density-matrix` |
+| `wavefunction` 第 7 题（2）：把记录器和电子放进同一个波函数，「这是以后的事」 | 同上，两元的波函数$\Psi(x_1,x_2)$（第 2 步） | 同上，「不加波函数、改加概率」由式子得出 |
+| `wavefunction` 第 8 题（4）、`measurement` 误区 1：用两个粒子排除更大的一类想法 | 不兑现。第 8 步末尾写一句：单凭这一节，还说不出它和「出发时就约好」差在哪里 | 全部（第 3 到 7 步） |
+
+- **留给后面**：读数的关联和「出发时就约好」差在哪里（`entanglement`）；两个自旋（`adding-angular-momenta`）；同种粒子（`identical-particles`）；单独一个系统的状态怎样写（`density-matrix`）。第 6 题别用「纠缠能超光速」当小问，那是第 8 步的定理。
+- **篇幅风险**：中（85）。4 个定义、4 条定理，照第 9.2 节第 4 条的比法是 90 分钟上下。
+
 ---
 
 ## 4. 和已写小节的衔接
@@ -774,7 +831,9 @@
 | 引的 | 用在哪 | 条件要留意 |
 | --- | --- | --- |
 | `observables#def-hermitian-operator`、`#def-observable`、`#def-observable-deviation`、`#thm-determinate-state`、`#thm-hermitian-eigen`、`#thm-finite-eigenbasis`、`#thm-matrix-basis-change` | `generalized-uncertainty` 起各节 | 归一化、在定义域里；$\sigma_A$只要$\hat A$作用一次；无穷维时本征态够用是假设 `#def-complete-eigenstates` |
-| `measurement#def-measurement-rule`、`#def-collapse`、`#def-eigenspace`、`#thm-measurement-average`、`#thm-certain-reading` | `generalized-uncertainty`、`spin`、`entanglement`、`density-matrix` | 本征态组成基；理想的测量、没有被吸收、$P(a)>0$；重复的本征值用投影 |
+| `measurement#def-measurement-rule`、`#def-collapse`、`#def-eigenspace`、`#thm-measurement-average`、`#thm-certain-reading` | `generalized-uncertainty`、`composite-systems`、`spin`、`entanglement`、`density-matrix` | 本征态组成基；理想的测量、没有被吸收、$P(a)>0$；重复的本征值用投影 |
+| `measurement#thm-distinguish-states`、`hilbert-space#def-quantum-state`、`#def-completeness-relation`、`#def-two-level-system`、`momentum-operator#def-commutator` | `composite-systems` | 分得清那条只管本征态够用的可观测量；完备性关系在有无穷多项时按长度收敛 |
+| 线性代数 `tensor-product#def-tensor-product`，概率论 `independence#def-independent`、`conditional-probability#thm-multiplication-rule` | `composite-systems` | 张量积那一节写实数、有限维；独立是对事件说的，两个读数独立要写成「每一对读数都相乘」；乘法公式要前一个概率大于 0 |
 | `uncertainty-wave-packets#def-wavenumber-components`、`#thm-wavenumber-distribution`、`#thm-uncertainty`、`#def-gaussian-packet` | `generalized-uncertainty`、`momentum-space` | 三条分布只对够好的$\psi$证过；$\psi$要绝对可积 |
 | `free-particle#thm-free-solution`、`#thm-free-momentum`、`#def-plane-wave-idealization` | `momentum-space` | $\tilde\psi$二阶导数连续、降得够快 |
 | `momentum-operator#def-well-behaved`、`#thm-canonical-commutator`、`#thm-mean-velocity`、`#def-commutator` | 各节 | 平均速度那条要整段时间满足 |
@@ -786,7 +845,7 @@
 | `delta-potential#def-delta-equation`、`#thm-derivative-jump` | `band-structure` | $V=-\alpha\delta$，$\alpha=-\beta$；`#thm-delta-cancel` 只管有限个，不引 |
 | `finite-well#def-effective-mass` | `bloch-electrons` | 简介只说电子，要补空穴 |
 | `hydrogen-energy-levels#def-principal-quantum-number`、`#def-spectroscopic-letters`，`hydrogen-wavefunctions#thm-hydrogen-radial-functions`、`#def-atomic-orbital` | `atoms` | 长度是$a_\mu$ |
-| 线性代数 `hermitian-unitary#def-complex-inner-product`、`#def-hermitian`、`#def-unitary`、`#thm-hermitian-spectral`，`eigenvalues#def-trace`，`tensor-product#def-tensor-product`、`#thm-tensor-change` | 各节 | 张量积那一节写实数、有限维 |
+| 线性代数 `hermitian-unitary#def-complex-inner-product`、`#def-hermitian`、`#def-unitary`、`#thm-hermitian-spectral`，`eigenvalues#def-trace` | 各节 | 有限维；张量积的两条挪到上面 `composite-systems` 那一行 |
 | 常微分方程 `matrix-exponential#def-matrix-exponential`、`#thm-matrix-exponential` | `heisenberg-picture` | 有限维；$(e^A)^\dagger$那里没讲 |
 | 电磁学 `magnetic-force-on-currents#def-magnetic-moment`、`#thm-magnetic-energy`、`#thm-torque`、`#thm-hall`、例 2 | `spin`、`spin-precession`、`bloch-electrons` | 匀强磁场；那里磁矩写$\vb m$ |
 | 电磁学 `gauss-law#thm-gauss-law` | `atoms` | 球对称才能一步得场 |
@@ -798,7 +857,7 @@
 | 数学分析 `fourier-convergence#thm-dirichlet`（第 3 题） | `fermi-gas` | 周期、分段光滑；取$x^2$，延拓以后连续，在$x=0$处取值得$\sum\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}$ |
 | 牛顿力学 `shell-theorem#thm-shell`、`#thm-solid-sphere`，`gravitational-potential#def-gravitational-potential`；狭义相对论 `four-momentum#thm-energy-momentum` | `white-dwarfs` | 均匀球 |
 
-给后面的节备好的锚点（写稿时照这里起，改名要报）：`thm-generalized-uncertainty`、`thm-common-eigenbasis`、`def-general-schrodinger`、`thm-inner-product-preserved`、`thm-expectation-rate`、`thm-conserved-distribution`、`def-general-angular-momentum`、`thm-angular-spectrum`、`thm-angular-ladder-coefficients`、`def-time-evolution-operator`、`def-translation-operator`、`thm-parity-selection`、`def-spin`、`def-pauli-matrices`、`def-bohr-magneton`、`thm-spin-precession`、`thm-spin-flip-tilted`、`def-composite-system`、`thm-singlet-triplet`、`thm-angular-momentum-addition`、`def-symmetrization-postulate`、`thm-occupation-numbers`、`thm-partial-measurement`、`def-density-operator`、`thm-bloch`、`thm-fermi-dirac`、`thm-bose-einstein`、`thm-degeneracy-pressure`。
+给后面的节备好的锚点（写稿时照这里起，改名要报）：`thm-generalized-uncertainty`、`thm-common-eigenbasis`、`def-general-schrodinger`、`thm-inner-product-preserved`、`thm-expectation-rate`、`thm-conserved-distribution`、`def-general-angular-momentum`、`thm-angular-spectrum`、`thm-angular-ladder-coefficients`、`def-time-evolution-operator`、`def-translation-operator`、`thm-parity-selection`、`def-spin`、`def-pauli-matrices`、`def-bohr-magneton`、`thm-spin-precession`、`thm-spin-flip-tilted`、`composite-systems` 的 `def-composite-system`、`def-composite-inner-product`、`def-operator-on-factor`、`def-entangled-state`、`thm-product-criterion`、`thm-joint-probability`、`thm-partial-measurement`、`thm-no-signalling`，`def-total-angular-momentum`、`thm-singlet-triplet`、`thm-angular-momentum-addition`、`def-symmetrization-postulate`、`thm-occupation-numbers`、`def-density-operator`、`thm-bloch`、`thm-fermi-dirac`、`thm-bose-einstein`、`thm-degeneracy-pressure`。
 
 ### 4.2 已写小节里指向这一批的各处
 
@@ -812,7 +871,8 @@
 | `central-potentials:81`、`hydrogen-energy-levels:296` | $l$、$m$管着角动量 | 3.4 第 7、9 步 |
 | 常微分方程 `matrix-exponential:47` | 时间演化算符是矩阵指数 | 3.5 第 1 步 |
 | `hilbert-space:249`、`hydrogen-energy-levels:273`、热学 `density-of-states:222`、`microstates:22`、`negative-temperature:24`、`paramagnetism:26`、`ising-model:39` | 自旋是两能级系统；状态要算两份；磁矩只有两个值 | 3.7 第 1、2、6、7 步 |
-| `measurement:369`、`measurement` 第 8 题（`problems.yaml:458`）、`wavefunction` 第 7、8 题（`problems.yaml:350`） | 更周到的「本来就有确定的值」；把记录器放进同一个状态；用两个粒子排除更大的一类想法 | 3.10 第 5 到 10 步 |
+| `measurement:369`、`measurement` 第 8 题（`problems.yaml:458`）、`wavefunction` 第 7、8 题（`problems.yaml:350`） | 更周到的「本来就有确定的值」；把记录器放进同一个状态；用两个粒子排除更大的一类想法 | 3.10 第 3 到 8 步；两个系统怎样写进一个状态在 3.20，各兑现哪一半见那一节末尾的表 |
+| `measurement` 第 7 题（`problems.yaml:337`、`:380`）、`central-potentials` 第 5 题（`problems.yaml:189`） | $\ket x\ket y$的写法、两个粒子的波函数当已知；更一般的克隆机器「这里不证」 | 3.20 第 1 到 3 步、第 5 步 |
 | `infinite-well:228`、`momentum-operator:348`、`central-potentials` 第 7、8 题 | 每个能级至多两个电子；核子不能都挤在最低的状态 | 3.11 第 3、6 步、例 1 |
 | 概率论 `classical-probability` 第 8 题（`problems.yaml:195`）、热学 `ideal-gas-partition-function:79` | 三种数法哪种粒子合哪种；交换不算新的微观态 | 3.11 第 5 步 |
 | 电磁学 `magnetization:64`、热学 `ising-model:26`、`paramagnetism:61` | 交换作用拉齐磁矩 | 3.11 第 8 步 |
@@ -839,10 +899,11 @@
 8. 能带：$k$在布里渊区里，自由的波数写$q$；$P=\frac{m\beta a}{\hbar^2}$只在 `band-structure` 用，概率写$P(\cdots)$。
 9. 热学三节：单粒子能量$\varepsilon$，平均占据数$\langle n\rangle$，数密度写$\frac NV$（`white-dwarfs` 里$n_{\mathrm e}$说一句），费米波数$k_{\mathrm F}$，$\lambda_{\mathrm{th}}$带下标，态密度总带括号。$\zeta(\frac32)$不起名，写$\sum n^{-3/2}\approx2.612$。万有引力常量$G$和吉布斯自由能不在同一节。
 10. 用词：「酉」照线性代数，第一次说物理书常叫「幺正」；「简并」三个意思（能级简并、热学的简并度、简并气体）在 `fermi-gas` 说一次；「拉莫尔进动」和「拉莫尔公式」分开。
+11. 两个系统：编号 1、2，写在算符的下标（$\hat A_1=\hat A\otimes1$），状态按次序写，先写的是 1，不另加下标。$\ket1$、$\ket2$是两能级系统的基矢，和系统的编号会混：`composite-systems` 里两边的基矢写$\ket x$、$\ket y$或$\ket{e_j}$、$\ket{f_k}$，只有第 4 题的辅助离子用$\ket1$、$\ket2$。$\ket{\phi_n}$不归一化，第一次出现时说。偏振方向的角写$\theta$，例 1 里入射光的角写$\varphi$。
 
 ### 4.4 术语表
 
-量子力学新进表，`id` 前缀 `physics.quantum-mechanics.`，`definedIn` 是那一节：
+量子力学新进表，`id` 前缀 `physics.quantum-mechanics.`，`definedIn` 是那一节，共 60 条：
 
 | 节 | id（中文） |
 | --- | --- |
@@ -855,12 +916,13 @@
 | `symmetries` | `quantum-symmetry` 对称性；`translation-operator` 平移算符；`rotation-operator` 转动算符；`parity-operator` 宇称算符；`symmetry-generator` 生成元 |
 | `spin` | `spin` 自旋；`pauli-matrices` 泡利矩阵；`stern-gerlach-experiment` 施特恩-格拉赫实验；`g-factor` g 因子；`bohr-magneton` 玻尔磁子 |
 | `spin-precession` | `larmor-precession` 拉莫尔进动；`gyromagnetic-ratio` 旋磁比 |
-| `adding-angular-momenta` | `composite-system` 复合系统；`total-angular-momentum` 总角动量；`singlet-state` 单态；`triplet-state` 三重态；`clebsch-gordan-coefficient` 克莱布什-戈尔丹系数 |
-| `entanglement` | `entanglement` 纠缠；`product-state` 直积态；`local-hidden-variables` 局域隐变量；`bell-inequality` 贝尔不等式 |
+| `composite-systems` | `composite-system` 复合系统（`def-composite-system`）；`product-state` 直积态、`entanglement` 纠缠（都是 `def-entangled-state`） |
+| `adding-angular-momenta` | `total-angular-momentum` 总角动量（`def-total-angular-momentum`）；`singlet-state` 单态；`triplet-state` 三重态；`clebsch-gordan-coefficient` 克莱布什-戈尔丹系数 |
+| `entanglement` | `local-hidden-variables` 局域隐变量；`bell-inequality` 贝尔不等式 |
 | `density-matrix` | `density-operator` 密度算符；`pure-state` 纯态；`mixed-state` 混合态；`partial-trace` 部分迹；`decoherence` 退相干；`bloch-vector` 布洛赫矢量；`von-neumann-entropy` 冯·诺伊曼熵 |
 | `identical-particles` | `identical-particles` 全同粒子；`boson` 玻色子；`fermion` 费米子；`pauli-exclusion-principle` 泡利不相容原理；`slater-determinant` 斯莱特行列式；`occupation-number` 占据数；`exchange-energy` 交换能 |
 | `atoms` | `central-field-approximation` 中心场近似；`electron-shell` 壳层；`electron-configuration` 电子组态；`screening` 屏蔽；`effective-nuclear-charge` 有效核电荷 |
-| `band-structure` | `bloch-theorem` 布洛赫定理；`crystal-momentum` 晶体动量；`brillouin-zone` 布里渊区；`energy-band` 能带；`band-gap` 能隙；`semiconductor` 半导体 |
+| `band-structure` | `bloch-theorem` 布洛赫定理；`crystal-momentum` 晶体动量；`brillouin-zone` 布里渊区；`energy-band` 能带；`band-gap` 能隙（「半导体」照批准不进表，只在 `def-metal-insulator` 加锚点） |
 | `bloch-electrons` | `hole` 空穴；`bloch-oscillation` 布洛赫振荡 |
 
 热学新进表，前缀 `physics.thermal-physics.`：`fermi-dirac-distribution`、`bose-einstein-distribution`（`quantum-statistics`）；`fermi-energy`、`fermi-temperature`、`degenerate-fermi-gas`、`degeneracy-pressure`（`fermi-gas`）；`bose-einstein-condensation`、`condensation-temperature`（`bose-einstein-condensation`）；`white-dwarf`、`chandrasekhar-limit`（`white-dwarfs`）。
@@ -869,6 +931,7 @@
 - 「交换作用」收尾那边已打算进电磁学的表（`magnetization#def-ferromagnetism`）；这里另立「交换能」，讲清来历，两个词互相指。
 - 要改的简介（只动 `_domain.yaml`，不退回）：`effective-mass` 改成「晶体里能量不太高的电子，或它们留下的空缺，常常像换了质量的自由粒子那样运动；换上的质量就是有效质量，随材料而变。」（56 字。照 rules.md 3.4，简介只能用定义它的 `finite-well` 链上的概念，「能带」不在那条链上，不写。）`magnetic-quantum-number` 末尾可加「角动量在$z$轴上的分量是$m\hbar$」，数字数，超 60 就不加。
 - 只加锚点、括注英文：完全集、生成元以外的群词、核磁子、光谱记号、自洽场、支壳层、马德隆规则、洪德定则、费米球、索末菲展开、相互作用绘景、包络函数。写完按实际用法再数。
+- 「纠缠」「直积态」「复合系统」由 `composite-systems` 起名，`definedIn` 都指它；`entanglement` 这个 id 和小节 `entanglement` 同名，两回事，别因为名字指到那一节去。
 - 同名各标各的：「简并」；「两能级系统」；「平均场」（热学 `mean-field-approximation` 是伊辛模型的，`atoms` 写「中心场近似」「自洽场」，不标它）；「守恒量」（表里已有常微分方程 `math.ode.conserved-quantity`，说的是沿解不变的函数，和这里不是一回事，不标它；牛顿力学、分析力学没有这个 id）；「对称性」（`three-dimensional-box:252`「盒子的对称性」已经括注过 symmetry，说的是形状，抽象代数另有 `symmetry`；都不标 `quantum-symmetry`）；「生成元」（抽象代数循环群的 `generator` 是另一回事，不标）。
 
 扫补标时的排除：「自旋」当经典的转动（牛顿力学「自转」不算）；「纠缠」「屏蔽」（电磁学静电屏蔽、磁屏蔽不是）；「能带」作动词短语「能带动」「能带走」；「单态」；「空穴」；「壳层」（牛顿力学、静电学的「球壳」不是）。
@@ -907,7 +970,7 @@
 - 乙：不拆，白矮星只写成一道例题（非相对论，$R\propto M^{-1/3}$），上限放一道思考题。约 125 分钟，goal 不用改。
 - 丙：不拆，全写，约 150 分钟，破例。
 
-我替你定的（写在正文里，不同意就说）：前置照第 2.3 节改 8 节；`bose-einstein-condensation` 的 goal 收窄；复合系统的状态空间在 `adding-angular-momenta` 讲；自旋由施特恩-格拉赫实验引进；转一圈变号放 `spin-precession`；贝尔不等式用 CHSH；密度矩阵只讲有限维，冯·诺伊曼熵只留定义和两头的值；索末菲展开只证最低一阶；玻尔磁子进量子力学的表；`thm-hunds-rule` 用定理的锚点名但写明是经验规则；拉比振荡、相互作用绘景归稿子乙；估在 105 到 118 分钟的十一节不拆。
+我替你定的（写在正文里，不同意就说）：前置照第 2.3 节改 9 节；`bose-einstein-condensation` 的 goal 收窄；`composite-systems` 排第 2 波，另立内积的定义、两边一起测的定理两个锚点，开头用墨子号；自旋由施特恩-格拉赫实验引进；转一圈变号放 `spin-precession`；贝尔不等式用 CHSH；密度矩阵只讲有限维，冯·诺伊曼熵只留定义和两头的值；索末菲展开只证最低一阶；玻尔磁子进量子力学的表；`thm-hunds-rule` 用定理的锚点名但写明是经验规则；拉比振荡、相互作用绘景归稿子乙；估在 105 到 118 分钟的九节不拆。
 
 ---
 
@@ -925,7 +988,7 @@
 | 批次 30：`momentum-space` 接「直线上没有本征态，换成积分」，不引排成一列的基 | 3.2 第 5 步 | 照做 |
 | 批次 30：读数一部分连续时，测后状态那里没说 | 3.2 第 6 步 | 照做 |
 | 批次 30：`momentum-operator` 推过平均速度，别重做 | 3.3 第 6 步 | 照做，一行带过 |
-| 批次 30：自旋、纠缠引概率规则、投影写法，条件照抄 | 3.7、3.10 第 2 步 | 照做 |
+| 批次 30：自旋、纠缠引概率规则、投影写法，条件照抄 | 3.7、3.20 第 7 步；3.10 第 1 步只引 | 照做 |
 | 批次 30：`hilbert-space` 第 5 题三组互相无偏的基就是$x$、$y$、$z$，可以回指 | 3.7 第 4 步的图 | 写稿时回指一句 |
 | 批次 30：有限维厄米算符就是厄米矩阵；沿$y$的基带$i$，共轭留意 | 3.7 第 3、4 步 | 照做 |
 | 批次 30：21 厘米线没有讲磁矩 | 3.9 第 1 题 | 照做 |
@@ -946,14 +1009,14 @@
 | 批次 30（核稿补）：`hilbert-space`「内积相等的结论先对够好的$\psi$证，再说怎样推到补全的空间」 | 3.2 第 1 步 | 照做 |
 | 批次 30（核稿补）：`observables` 第 7 题（3）的$\hat N$就是降算符差一个常数，$f_d$是相干态 | 3.5 第 5 步 | 可以回指一句；相干态不起名 |
 | 批次 30（核稿补）：`grand-canonical` 第 1 题的样子就是费米分布 | 3.16 第 1 题 | **草案撞了**，见第 9.2 节第 1 条 |
-| 交代：群表示论的界线 | 3.6 第 9 步、3.9 第 7 步、3.11 第 4 步 | 只叙述，不证，证明归 `clebsch-gordan`、`young-diagrams` |
+| 交代：群表示论的界线 | 3.6 第 9 步、3.9 第 5 步、3.11 第 4 步 | 只叙述，不证，证明归 `clebsch-gordan`、`young-diagrams` |
 
 ---
 
 ## 8. 没查到、拿不准的地方
 
 1. **读到什么程度**（和交代不一样，请留意）：`observables`、`measurement`、`oscillator-ladder`、`central-potentials` 的 `lesson.md` 和题干全读了。量子力学其余 23 节读了全部带锚点的段落、误区和一部分题干，正文只读了要引的几块。热学和这三节有关的 8 节（`density-of-states`、`grand-canonical`、`ideal-gas-partition-function`、`photon-gas`、`debye-model`、`paramagnetism`、`einstein-solid`、`chemical-potential`）同样；其余热学节只看了情境清单。交代要求全读，没有做到。写稿的会话照规矩把直接前置读全，和这里冲突时以正文为准。
-2. **篇幅**仍是比着估的。最险的是 `entanglement`、`identical-particles`（118）、`angular-momentum`、`spin`（115）、`adding-angular-momenta`、`density-matrix`（112）。上一批审查以后又长 2 到 8 分钟，这六节可能过 120，到时照规矩问。
+2. **篇幅**仍是比着估的。最险的是 `identical-particles`（118）、`angular-momentum`、`spin`（115）、`density-matrix`（112）。上一批审查以后又长 2 到 8 分钟，这四节可能过 120，到时照规矩问。`adding-angular-momenta`、`entanglement` 原来也在里面，分出 `composite-systems` 以后是 98、100。
 3. 写稿时那一句末尾要括注「（暂找不到来源）」的（核得了就去掉）：
    - 用快电子打出氢原子里电子的实验是 1981 年、弗林德斯大学（3.2 开头）；
    - LIGO 2019 年压缩约 3 分贝（3.1 例 1）；2016 年的 15 分贝较有把握；
@@ -963,7 +1026,7 @@
    - 液氦-4 的基态占约一成（3.18 第 7 题）；
    - 正氢、仲氢散射慢中子差几十倍（3.9 第 8 题）；
    - 2006 年锶原子布洛赫振荡数了几千次（3.15 例 2）。
-4. 有把握、照写的：施特恩-格拉赫 1922；乌伦贝克、古德斯密特 1925；泡利 1925；埃伦费斯特 1927；罗伯逊 1929；拉塞蒂 1929；莫塞莱 1913；汤川 1935；EPR 和薛定谔的猫 1935；CHSH 1969；中子转$720^\circ$ 1975；阿斯佩 1981—1982；1995 年的凝聚体；2015 年三组无漏洞的贝尔实验；2021 年 μ 子 g−2；钱德拉塞卡 1930、爱丁顿 1935。
+4. 有把握、照写的：施特恩-格拉赫 1922；乌伦贝克、古德斯密特 1925；泡利 1925；埃伦费斯特 1927；罗伯逊 1929；拉塞蒂 1929；莫塞莱 1913；汤川 1935；EPR 和薛定谔的猫 1935；CHSH 1969；中子转$720^\circ$ 1975；阿斯佩 1981—1982；1995 年的凝聚体；2015 年三组无漏洞的贝尔实验；2021 年 μ 子 g−2；钱德拉塞卡 1930、爱丁顿 1935。第 3.20 节的：墨子号 2017 年德令哈和丽江约 1200 千米；克维亚特 1999 年的两块晶体；谷歌 2019 年 53 个、IBM 说的 250 PB 硬盘；铝离子的读法 2005 年；隐形传态 1993 年提出、1997 年因斯布鲁克；费曼 1981 年的讲演；玻恩 1926 年的脚注（`wavefunction` 已经写过）。第 3.10 节备用的哈代 1993。
 5. 实测的数凭记忆：钠、铜的$\gamma_{\mathrm e}$（1.38、0.69），体积模量（6.3、76、140 GPa），氦 1s2s 的 19.82、20.62 eV，铀-238 的 44.9、148.4 keV，木星氢线 28.22、17.03 μm，天狼星 B 的质量和半径。都有八九成把握。
 6. 选择题的错误选项只在脑子里过了反例。`atoms` 第 2 题 B「2s 比 2p 屏蔽得差」对碳成立，写稿时别改成对一切原子。`time-evolution` 第 2 题 D、`angular-momentum` 第 2 题 E 的条件（有限维、不是零矢量）别丢。
 7. 数都用脚本算过（`n1.mjs`、`n2.mjs`、`n3.mjs`），题面的常数和脚本里的 CODATA 值略有出入的，写稿时按题面重算。没有用脚本算的：3.12 例 1、3.8 第 7 题这类只要方向的。
@@ -995,6 +1058,18 @@
 16. **第 7 节**：补七条漏接的线索（三种数法、`photon-gas` 第 7 题的起伏、氢的隐藏守恒量、$W$过接头不变、内积相等先对够好的$\psi$证、`observables` 第 7 题的$\hat N$、`grand-canonical` 第 1 题），在相应的步里也写了一句。
 17. **3.0**：稿子说旧情境不再当主情境，自己却用了八处，列在情境那一段后面。
 
+**2026-12-23 补核 `composite-systems`**（没有参与起草第 3.20 节的会话核的，数另写脚本重算过，在 `C:\Users\sunmo\AppData\Local\Temp\claude\s\587376800599\scratchpad\composite-check`：`g.mjs`、`n.mjs`）。改了这些：
+
+1. **3.20 第 1 题**：答案 53 就写在题干里（「谷歌用 53 个」）。每个系数改成 8 字节，答案变成 54。
+2. **3.20 第 6 步**：证明没有说读数有重复时怎样归成一次测量。补上「每一对读数配一个不同的数」，并提醒不能拿$\hat A_1\hat B_2$代替。
+3. **3.20 第 3 步**：第 7、8 步用的$\bra a\otimes1$没有规定过（第 4 步只规定了$\hat A\otimes1$），补一句。
+4. **3.20 第 2 步**：两个位置合在一起的概率密度，概率论 `joint-distributions` 不在链上，补一句当场交代。
+5. **3.20 例 1、第 4 到 6 题**：补$\varphi$的范围；「不碰铝离子」不对（激光照过它），改成「不直接去看」；补「两个两能级系统，状态归一化」「归一化的」。
+6. **3.9 第 4 题**：第 5 题第 3 级提示写着系数的一般式子，网页上看得见，原来的问法一步代入就得$0.200$（rules.md 2.8）。改成先测$\hat J^2$再测$\hat S_z$，答案$0.320$。
+7. **漏引**：3.9 第 1 步补 `#def-composite-inner-product`、`#thm-partial-measurement`；3.10 第 2 步和第 5 题（3）补 `#thm-joint-probability`。
+8. **3.10 第 8 步**：电子的位置没有本征态，`thm-joint-probability` 的条件不满足，补一句怎样绕过去。
+9. **第 0 节**：引 `composite-systems` 的是四节，不是五节。**9.4**：稿子乙要跟着改的补两处。
+
 ### 9.2 设计上的意见（没有改，由写代码的会话定）
 
 1. **题目和例题、讲解或链上的题是同一个算式**，照 rules.md 2.8、4.3 要换。替换的草案都算过：
@@ -1023,3 +1098,19 @@
 - **引用**：4.1 表的锚点都存在，除 `parseval` 一条以外，说的都是要用的那件事；4.2 表的行号、题号都对得上，全站指向这 17 节的 32 处链接没有漏。
 - **选择题字母**：已写的 27 道、44 道重数过，加上稿子的 15 道、4 道，和稿子写的一样，两个领域都匀。
 - **核不了的**：史实只凭已有知识，没有查到有把握是错的。第 8 节第 3 条标的八处，我对 1981 年弗林德斯大学的实验、OCS 的约三分之一、2006 年锶原子的几千次也有八九成把握，照旧括注。没有核的：各题的提示和解答（稿子只有答案）；`_domain.yaml` 里新条目的英文名和简介（稿子没写）。
+
+### 9.4 批准以后补的：`composite-systems`
+
+2026-12-23，由另一个会话写第 3.20 节，并把 3.9、3.10 理顺。第 9.1 到 9.3 节是核稿时的记录（第 9.1 节末尾的补核除外），没有改，里面的步号、分钟数、「19 节」「61 条」都是旧的。脚本在 `C:\Users\sunmo\AppData\Local\Temp\claude\s\587376800599\scratchpad\composite-draft`：`chain.mjs` 算层级、多余前置和链，`n.mjs` 算数、分钟、字母，`refs.mjs` 核锚点。
+
+步号的新旧对照（开头「批准和补充」里说的也是旧号）：
+
+| 节 | 旧 → 新 |
+| --- | --- |
+| 3.9 | 1、2、3 → 3.20 第 2、3、4 步，原处留一段回指（新的第 1 步）；4→2，5→3，6→4，7→5，8→6 |
+| 3.10 | 1 → 3.20 第 5 步；2 → 3.20 第 7 步；4 → 3.20 第 8 步，原处留一段回指（新的第 1 步）；3→2，5→3，6→4，7→5，8→6，9→7，10→8 |
+
+- **题目**：3.9 第 4 题换成$l=2$（补核时又多加一步，见第 9.1 节末尾），第 5 题的题干不写系数，例 1 去掉「各离平均多远」。3.10 第 1 题换新（原题改了系数、改了测法，成了 3.20 第 3 题）；第 5 题前一半（判据）挪到 3.20 第 5 题，换成求$E$和$2\sqrt{1+\sin^22\beta}$；第 2 题 B、E 的内容挪走，换新；C 原来被第 5 题的题干说掉了，也换新。字母都没有变。第 9.2 节第 1 条对 3.10 第 3 题的意见是「可以留」，没有动。
+- **误区**：3.10 第一条和 3.20 的撞，换了一条。
+- **稿子乙里要跟着改的**（这次只许改这一份，没有动它）：第 1.2 节的波次表，第 2 波加 `composite-systems` 85，`adding-angular-momenta` 改 98，`entanglement` 改 100；第 3.0 节的字母，底改成 A21 B20 C19 D19 E19，合计改成各 26；第 4.1 节写着「$\hat{\vb L}\cdot\hat{\vb S}$的两个值在它第 8 步」，现在是第 6 步，同一行开头的「第 5、8 步」是现在的第 3、6 步；第 8 节第 2 条说分钟数、步号、字母底数「都没有变」，也过时了。引第 1 题、第 5 题的地方内容没有变，系数的式子现在写在第 5 题的第 3 级提示里。
+- **没有动的**：3.12 第 3 题等第 9.2 节第 1 条点名的别的题，照批准由写稿时换。
