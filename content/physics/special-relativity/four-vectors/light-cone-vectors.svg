@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" width="560" height="360" font-size="14">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 0 580 360" width="580" height="360" font-size="14">
   <!-- 光锥示意：上方椭圆是未来光锥的锥口，下方是过去光锥；锥面母线和 ct 轴成 45°。
        三个箭头从 O 出发：锥内的是类时矢量，沿母线的是类光矢量，锥外的是类空矢量。 -->
   <g style="stroke: var(--muted, #6b7280)" stroke-width="1.2" fill="none">

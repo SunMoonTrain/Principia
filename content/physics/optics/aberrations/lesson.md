@@ -180,7 +180,7 @@ sliders:
       火石玻璃透镜的光焦度（以消色差所需的为 1）
 :::
 
-横轴是真空中的波长，以$\mathrm{nm}$为单位。纵轴是焦距，以$\mathrm{mm}$为单位。对 d 线的总焦距都是$100\,\mathrm{mm}$。
+横轴是波长，以$\mathrm{nm}$为单位。纵轴是焦距，以$\mathrm{mm}$为单位。对 d 线的总焦距都是$100\,\mathrm{mm}$。
 
 两种玻璃的:term[折射率]{id="physics.optics.refractive-index"}都用${n=A+\frac{B}{\lambda^2}}$的形式拟合。:term[冕牌玻璃]{id="physics.optics.crown-glass"}用的是 N-BK7 的 C、F 线数据。:term[火石玻璃]{id="physics.optics.flint-glass"}用的是[棱镜与色散](lesson:physics.optics.prisms-dispersion)第 4 题的数据。
 

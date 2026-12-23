@@ -825,7 +825,7 @@ glossary:
     en: |
       Brewster's angle
     brief: |
-      p 偏振的反射光为零的入射角，$\tan\theta_{\mathrm B}=\frac{n_2}{n_1}$；这时反射光是线偏振光，和折射光互相垂直。
+      两种不显磁性、不吸收光的介质界面上，p 偏振反射光为零的入射角，$\tan\theta_{\mathrm B}=\frac{n_2}{n_1}$；这时反射方向和折射光垂直，自然光的反射光只剩 s 偏振。
     definedIn: physics.optics.brewster-angle
     anchor: thm-brewster
   - id: physics.optics.degree-of-polarization
@@ -834,7 +834,7 @@ glossary:
     en: |
       degree of polarization
     brief: |
-      转动偏振片时透过光强的最大值与最小值之差和两者之和的比；自然光为$0$，线偏振光为$1$。
+      自然光和线偏振光混合成的光，转动偏振片时，透过光强的最大值与最小值之差和两者之和的比；自然光为$0$，线偏振光为$1$。
     definedIn: physics.optics.brewster-angle
     anchor: def-degree
   - id: physics.optics.jones-vector
@@ -843,7 +843,7 @@ glossary:
     en: |
       Jones vector
     brief: |
-      把光的电场两个互相垂直的分量的复振幅排成的列向量；它确定光的偏振态，乘一个复数偏振态不变。
+      完全偏振的单色光，电场两个互相垂直的分量的复振幅排成的列向量；它确定偏振态，乘一个不为 0 的复数，偏振态不变。
     definedIn: physics.optics.jones-calculus
     anchor: def-jones-vector
   - id: physics.optics.jones-matrix
@@ -852,7 +852,7 @@ glossary:
     en: |
       Jones matrix
     brief: |
-      把偏振光通过元件前后的琼斯矢量联系起来的$2\times2$复矩阵；光依次通过几个元件，总矩阵是它们的乘积。
+      把完全偏振的光通过元件前后的琼斯矢量联系起来的$2\times2$复矩阵；光依次通过几个元件，总矩阵是它们的乘积，先通过的写在右边。
     definedIn: physics.optics.jones-calculus
     anchor: def-jones-matrix
   - id: physics.optics.fresnel-diffraction
@@ -969,7 +969,7 @@ glossary:
     en: |
       population inversion
     brief: |
-      高能级上的原子数多于低能级上的原子数；这时受激辐射多于吸收，光穿过介质被放大，温度为正的热平衡时不可能出现。
+      两个能级的状态一样多时，高能级上的原子数多于低能级上的；这时受激辐射多于吸收，光被放大。温度为正的热平衡时不可能出现。
     definedIn: physics.optics.lasers
     anchor: def-population-inversion
   - id: physics.optics.pumping

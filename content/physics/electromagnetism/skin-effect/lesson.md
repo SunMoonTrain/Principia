@@ -47,7 +47,7 @@ $$
 \lap\vb E=\mu\varepsilon\frac{\partial^2\vb E}{\partial t^2}+\mu\sigma\pdv{\vb E}t .
 $$
 
-比:term[绝缘体]{id="physics.electromagnetism.insulator"}（insulator）里多了最后一项。代入复数形式的平面波，对时间求导是乘以$i\omega$，对$z$求导是乘以$-i\tilde k$，所以
+比:term[绝缘体]{id="physics.electromagnetism.insulator"}（insulator）里多了最后一项。代入复数形式的平面波（plane wave），对时间求导是乘以$i\omega$，对$z$求导是乘以$-i\tilde k$，所以
 
 $$
 \tilde k^2=\mu\varepsilon\omega^2-i\mu\sigma\omega .

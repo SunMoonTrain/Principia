@@ -24,7 +24,7 @@ status: reviewed
 匀强的:term[电场]{id="physics.electromagnetism.electric-field"}$\vb E$垂直穿过面积为$A$的平面，穿过的:term[电场线]{id="physics.electromagnetism.field-line"}（electric field line）条数和$EA$成正比。平面转过一个角$\theta$，穿过的条数就只和$EA\cos\theta$成正比了。一般的曲面上，电场各处不同，要一小块一小块地加起来。
 
 ::anchor{id="def-electric-flux"}
-电场穿过曲面$S$的:term[电通量]{id="physics.electromagnetism.electric-flux"}（electric flux）是曲面积分（surface integral）$\Phi_E=\int_S\vb E\cdot\dd\vb a$。面元（area element）$\dd\vb a$的大小是这一小块的面积，方向沿这一小块的法线。闭合曲面上，法线一律取指向外面的方向。
+电场穿过曲面$S$的:term[电通量]{id="physics.electromagnetism.electric-flux"}（electric flux）是曲面积分（surface integral）$\Phi_E=\int_S\vb E\cdot\dd\vb a$。面元（vector area element）$\dd\vb a$的大小是这一小块的面积，方向沿这一小块的法线。闭合曲面上，法线一律取指向外面的方向。
 
 读法：电通量量的是穿过曲面的电场线的净条数。顺着法线穿过去的算正，逆着的算负。对闭合曲面，就是穿出为正，穿进为负。
 

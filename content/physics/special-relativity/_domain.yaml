@@ -330,7 +330,7 @@ glossary:
     en: |
       mass–energy equivalence
     brief: |
-      静止的物体放出或吸收能量$\Delta E$，质量就减少或增加$\Delta E/c^2$；物体静止时的能量是$mc^2$。
+      静止的物体放出或吸收能量$\Delta E$以后仍然静止，质量就减少或增加$\Delta E/c^2$；物体静止时的能量是$mc^2$。
     definedIn: physics.special-relativity.mass-energy
     anchor: thm-mass-energy
   - id: physics.special-relativity.binding-energy
@@ -393,7 +393,7 @@ glossary:
     en: |
       four-force
     brief: |
-      四维动量对固有时的导数$K^\mu=\dv{P^\mu}{\tau}=\gamma_u\bigl(\frac{\vb F\cdot\vb u}{c},\vb F\bigr)$；质量不变时$K\cdot U=0$。
+      四维动量对固有时的导数$K^\mu=\dv{P^\mu}{\tau}$。质量不变时，它等于$\gamma_u\bigl(\frac{\vb F\cdot\vb u}{c},\vb F\bigr)$，且$K\cdot U=0$。
     definedIn: physics.special-relativity.four-force
     anchor: def-four-force
   - id: physics.special-relativity.instantaneous-rest-frame
@@ -429,7 +429,7 @@ glossary:
     en: |
       hyperbolic motion
     brief: |
-      从静止出发、固有加速度不变的直线运动；世界线是双曲线，速度趋于光速，快度随固有时均匀增长。
+      从静止出发、始终朝一个方向加速、固有加速度不变的直线运动。世界线在双曲线上，速度趋于光速，快度随固有时均匀增长。
     definedIn: physics.special-relativity.four-force
     anchor: def-hyperbolic-motion
   - id: physics.special-relativity.four-wavevector

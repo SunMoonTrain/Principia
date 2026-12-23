@@ -70,7 +70,7 @@ $\varepsilon$、$\mu$处处相同，也不随场变化的快慢而变。
 这时方程组和真空里的形式完全一样，只是两个常量去掉了下标 0。
 
 ::anchor{id="thm-wave-speed-medium"}
-定理（介质中:term[电磁波]{id="physics.electromagnetism.em-wave"}（electromagnetic wave）的速度）：均匀线性介质的$\varepsilon$、$\mu$是正的常量，不随频率变，里面没有自由电荷和自由电流。那么:term[电场]{id="physics.electromagnetism.electric-field"}和:term[磁场]{id="physics.electromagnetism.magnetic-field"}的每个直角分量，都满足以速度${v=\frac{1}{\sqrt{\varepsilon\mu}}=\frac{c}{\sqrt{\varepsilon_{\mathrm r}\mu_{\mathrm r}}}}$传播的波动方程（wave equation）。单独一列平面波里，$\vb E$、$\vb B$和传播方向两两垂直，${B=\frac Ev}$。
+定理（介质中:term[电磁波]{id="physics.electromagnetism.em-wave"}（electromagnetic wave）的速度）：均匀线性介质的$\varepsilon$、$\mu$是正的常量，不随频率变，里面没有自由电荷和自由电流。那么:term[电场]{id="physics.electromagnetism.electric-field"}和:term[磁场]{id="physics.electromagnetism.magnetic-field"}的每个直角分量，都满足以速度${v=\frac{1}{\sqrt{\varepsilon\mu}}=\frac{c}{\sqrt{\varepsilon_{\mathrm r}\mu_{\mathrm r}}}}$传播的波动方程（wave equation）。单独一列平面波（plane wave）里，$\vb E$、$\vb B$和传播方向两两垂直，${B=\frac Ev}$。
 
 读法：介质里照样有电磁波，样子和真空里的一样，只是速度换了一个。
 

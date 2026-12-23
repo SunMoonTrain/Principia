@@ -33,7 +33,7 @@ status: reviewed
 :::proof
 **证明思路**：设$\varphi_1$、$\varphi_2$都满足要求，看它们的差${\varphi_3=\varphi_1-\varphi_2}$。两者的电荷分布一样，所以$\varphi_3$在$V$里满足:term[拉普拉斯方程]{id="physics.electromagnetism.laplace-equation"}（Laplace's equation）。它在边界上为零。区域伸到无穷远时，它在无穷远处也趋于零。
 
-假如$\varphi_3$在$V$里某处大于零，它就会在$V$内部的某一点取到最大值。按[平均值性质](lesson:physics.electromagnetism.poisson-equation#thm-mean-value)，没有电荷的地方不会有极大值点，除非它在那一点附近处处相等。
+假如$\varphi_3$在$V$里某处大于零，它就会在$V$内部的某一点取到最大值。按[平均值性质](lesson:physics.electromagnetism.poisson-equation#thm-mean-value)（mean value property），没有电荷的地方不会有极大值点，除非它在那一点附近处处相等。
 
 附近的点既然也都取到最大值，对它们又可以用同一条。这样一圈一圈推到边界或者无穷远处，$\varphi_3$都等于这个正数。可它在那里是零，矛盾。
 

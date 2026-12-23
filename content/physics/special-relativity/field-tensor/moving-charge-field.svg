@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" font-size="14">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 0 580 300" width="580" height="300" font-size="14">
   <!-- 左：静止的点电荷，24 条电场线每隔 15°；右：以 0.8c 向右运动，方向按 tan t = (5/3) tan t' 压缩。线段从半径 13 画到 100 像素。 -->
   <line x1="153.0" y1="150.0" x2="240.0" y2="150.0" stroke="currentColor" stroke-width="1.4" />
   <path d="M 212.0 150.0 L 206.5 152.4 L 206.5 147.6 z" style="fill: currentColor" />

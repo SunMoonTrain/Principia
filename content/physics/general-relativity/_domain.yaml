@@ -471,3 +471,140 @@ glossary:
       一种东西的密度和同一时刻的临界密度之比，记作$\Omega$加下标。没有写明时刻的，指今天的值。
     definedIn: physics.general-relativity.friedmann-equations
     anchor: def-density-parameter
+  - id: physics.general-relativity.isco
+    zh: |
+      最内稳定圆轨道
+    en: |
+      innermost stable circular orbit
+    abbr: |
+      ISCO
+    brief: |
+      黑洞外面，自由下落的稳定圆轨道，往里到它为止。黑洞不转动时，它的半径是$\frac{6GM}{c^2}$，也就是史瓦西半径的 3 倍。
+    definedIn: physics.general-relativity.schwarzschild-orbits
+    anchor: thm-isco
+  - id: physics.general-relativity.accretion
+    zh: |
+      吸积
+    en: |
+      accretion
+    brief: |
+      气体、尘埃、彗星这类零散的物质受天体的引力，落到天体上或落进黑洞，使它的质量增加。气体互相摩擦，常能放出大量能量。
+    definedIn: physics.general-relativity.schwarzschild-orbits
+    anchor: def-accretion
+  - id: physics.general-relativity.impact-parameter
+    zh: |
+      瞄准距离
+    en: |
+      impact parameter
+    brief: |
+      球形天体的中心，到光在极远处所走直线的垂直距离，记作$b$。它等于光的角动量除以光在极远处的动量，沿路不变。
+    definedIn: physics.general-relativity.light-deflection
+    anchor: def-impact-parameter
+  - id: physics.general-relativity.photon-sphere
+    zh: |
+      光子球
+    en: |
+      photon sphere
+    brief: |
+      史瓦西度规里，面积半径是$\frac32r_{\mathrm s}$的那层球面。光走的圆都在这一层上，但不稳定。天体的半径比它小，它才露在真空里。
+    definedIn: physics.general-relativity.light-deflection
+    anchor: thm-photon-sphere
+  - id: physics.general-relativity.gravitational-light-deflection
+    zh: |
+      引力偏折
+    en: |
+      gravitational deflection of light
+    brief: |
+      光经过天体时，被引力弄弯了路。球形天体外的真空里，瞄准距离${b\gg r_{\mathrm s}}$、来去都很远时，共偏约$\frac{4GM}{c^2b}$。
+    definedIn: physics.general-relativity.light-deflection
+    anchor: def-deflection-angle
+  - id: physics.general-relativity.black-hole-shadow
+    zh: |
+      黑洞的影子
+    en: |
+      black hole shadow
+    brief: |
+      远处的人朝黑洞看，四周都有光源，却没有光来的那一片天。黑洞不转动时，它的角半径约是$\frac{3\sqrt3}2r_{\mathrm s}$除以距离。
+    definedIn: physics.general-relativity.light-deflection
+    anchor: def-black-hole-shadow
+  - id: physics.general-relativity.black-hole
+    zh: |
+      黑洞
+    en: |
+      black hole
+    brief: |
+      时空里的一块：从中发出的光，不论朝哪边，都传不到任意远处。不转动、不带电的，塌缩完以后，边界在史瓦西半径处。
+    definedIn: physics.general-relativity.black-holes
+    anchor: def-black-hole
+  - id: physics.general-relativity.event-horizon
+    zh: |
+      事件视界
+    en: |
+      event horizon
+    brief: |
+      黑洞的边界，简称视界。外面发出的光，有一部分能传到任意远，里面发出的都不能。它由全部的将来决定，当地的实验断定不了。
+    definedIn: physics.general-relativity.black-holes
+    anchor: def-event-horizon
+  - id: physics.general-relativity.coordinate-singularity
+    zh: |
+      坐标奇点
+    en: |
+      coordinate singularity
+    brief: |
+      度规的分量在一套坐标里趋于无穷，或者行列式趋于零，换一套坐标却能光滑地接过去的地方。坏的是坐标，不是时空。
+    definedIn: physics.general-relativity.black-holes
+    anchor: def-coordinate-singularity
+  - id: physics.general-relativity.curvature-singularity
+    zh: |
+      曲率奇点
+    en: |
+      curvature singularity
+    brief: |
+      由曲率算出、不随坐标变的数沿测地线趋于无穷，走到那里又只用有限的固有时（光用有限的仿射参数）的地方。换坐标消不掉。
+    definedIn: physics.general-relativity.black-holes
+    anchor: def-curvature-singularity
+  - id: physics.general-relativity.eddington-finkelstein-coordinates
+    zh: |
+      爱丁顿-芬克尔斯坦坐标
+    en: |
+      Eddington–Finkelstein coordinates
+    brief: |
+      用沿半径走的光的编号代替$t$，写史瓦西时空的坐标。给向内的光编号时，它在史瓦西半径处没有毛病，一直盖到里面。
+    definedIn: physics.general-relativity.black-holes
+    anchor: def-eddington-finkelstein
+  - id: physics.general-relativity.gravitational-wave
+    zh: |
+      引力波
+    en: |
+      gravitational wave
+    brief: |
+      时空弯曲的起伏，在真空里以光速传开。离源很远处，它是一阵横着的潮汐：一个方向伸长时，和它垂直的方向缩短。
+    definedIn: physics.general-relativity.gravitational-waves
+    anchor: def-gravitational-wave
+  - id: physics.general-relativity.transverse-traceless-gauge
+    zh: |
+      横向无迹规范
+    en: |
+      transverse–traceless gauge
+    brief: |
+      真空里弱平面引力波取得到的一种坐标：$h_{\mu\nu}$沿时间、沿波前进方向的分量全是零，迹也是零，只剩两个独立的数。
+    definedIn: physics.general-relativity.gravitational-waves
+    anchor: thm-tt-gauge
+  - id: physics.general-relativity.gravitational-wave-strain
+    zh: |
+      应变
+    en: |
+      strain
+    brief: |
+      弱引力波在横向无迹规范里的$\eta_{ij}-g_{ij}$，记作$H_{ij}$，$i$、$j$是横着的两个方向，号差取$(+,-,-,-)$。$H_{11}$为正时，$x$方向的距离伸长$\frac12H_{11}$倍。
+    definedIn: physics.general-relativity.gravitational-waves
+    anchor: def-gw-strain
+  - id: physics.general-relativity.gravitational-wave-polarization
+    zh: |
+      引力波的偏振
+    en: |
+      polarization of gravitational waves
+    brief: |
+      弱平面引力波伸缩的两种样子：加号的沿$x$、$y$轴一伸一缩，叉号的是它转$45^\circ$。任何这样的波都是两者之和。
+    definedIn: physics.general-relativity.gravitational-waves
+    anchor: def-gw-polarization

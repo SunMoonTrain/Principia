@@ -27,7 +27,7 @@ status: reviewed
 定理（吸收电磁波得到的动量）：真空中单独一列平面电磁波照到物体上，物体从波里吸收能量$U$时，沿传播方向得到动量$\frac Uc$；这里设物体里电荷的速度远小于光速，并且垂直于传播方向。
 
 :::proof
-**证明思路**：单独一列平面波里${\vb B=\frac1c\uv n\times\vb E}$。电荷$q$的速度$\vb v$垂直于$\uv n$，所以
+**证明思路**：单独一列平面波（plane wave）里${\vb B=\frac1c\uv n\times\vb E}$。电荷$q$的速度$\vb v$垂直于$\uv n$，所以
 
 $$
 \vb v\times(\uv n\times\vb E)=\uv n(\vb v\cdot\vb E)-\vb E(\vb v\cdot\uv n)=\uv n(\vb v\cdot\vb E) .

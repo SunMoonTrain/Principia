@@ -5,7 +5,7 @@ title: |
 goal: |
   会用连续性方程和伯努利方程分析理想流体的定常流动。
 prerequisites: [physics.newtonian-mechanics.fluid-statics, physics.newtonian-mechanics.potential-energy]
-minutes: 40
+minutes: 41
 summary: |
   沿流线$p+\frac12\rho v^2+\rho gz$不变；管子细处流得快。
 status: reviewed
@@ -29,6 +29,8 @@ status: reviewed
 为什么这样定义：水很难压缩。空气的流速远小于声速时，体积也几乎不变。黏性小的流体，流动时因拖拽损失的能量很少。去掉这两样，流体的运动就只由:term[压强]{id="physics.newtonian-mechanics.pressure"}和:term[重力]{id="physics.newtonian-mechanics.weight"}（weight）决定。
 
 边界情况：蜂蜜在细管里缓缓流动，黏性不能略去。陨石冲进大气，空气被压得很紧。这两种都不能当作理想流体。
+
+相对论里也有「理想流体」（perfect fluid），见[能量-动量张量](lesson:physics.special-relativity.stress-energy-tensor)。它只要求没有黏性、不传热，可以压缩，和这里不是一回事。
 
 ::anchor{id="def-steady-flow"}
 流体里每一点的:term[速度]{id="physics.newtonian-mechanics.velocity"}（velocity），大小和方向都不随时间变化，这样的流动叫作定常流动（steady flow）。这时每一小块流体都沿着一条固定的曲线运动，这条曲线叫作流线（streamline）。流线上每一点的切线（tangent line）方向，就是那里的速度方向。

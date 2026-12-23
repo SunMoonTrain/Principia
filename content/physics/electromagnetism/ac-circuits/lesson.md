@@ -48,7 +48,7 @@ $$
 ### 复数表示和阻抗
 
 ::anchor{id="def-complex-amplitude"}
-有:term[电阻]{id="physics.electromagnetism.resistance"}的线性电路接上正弦电源，开头的暂态（transient）衰减完以后，各处的:term[电流]{id="physics.electromagnetism.electric-current"}、:term[电势差]{id="physics.electromagnetism.potential-difference"}都按电源的角频率$\omega$做正弦变化，只是振幅和相位各不相同。把电流写成${I(t)=\operatorname{Re}\bigl(\tilde Ie^{i\omega t}\bigr)}$，复数$\tilde I$叫作电流的:term[复振幅]{id="physics.electromagnetism.complex-amplitude"}（complex amplitude）：它的模是振幅，辐角是初相位，对时间求导就是乘以$i\omega$。电势差、:term[电动势]{id="physics.electromagnetism.electromotive-force"}也这样写。
+有:term[电阻]{id="physics.electromagnetism.resistance"}的线性电路接上正弦电源，开头的暂态（transient）衰减完以后，各处的:term[电流]{id="physics.electromagnetism.electric-current"}、:term[电势差]{id="physics.electromagnetism.potential-difference"}都按电源的角频率$\omega$做正弦变化，只是振幅和相位各不相同。把电流写成${I(t)=\operatorname{Re}\bigl(\tilde Ie^{i\omega t}\bigr)}$，复数$\tilde I$叫作电流的:term[复振幅]{id="physics.electromagnetism.complex-amplitude"}（complex amplitude）：它的模是振幅，辐角（argument）是初相位，对时间求导就是乘以$i\omega$。电势差、:term[电动势]{id="physics.electromagnetism.electromotive-force"}也这样写。
 
 读法：正弦量的频率一定，剩下的只有多大、早晚两件事，一个复数正好全记下来。
 

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 350" width="680" height="350" font-size="14" fill="currentColor">
+  <!-- 左：分束器 (110,250)，原臂长 150；沿 x 到 280，沿 y 到 120。右：分束器 (440,250)；沿 x 到 570，沿 y 到 80 -->
+  <g text-anchor="middle">
+    <text x="190" y="28">应变为正的一刻</text>
+    <text x="520" y="28">半个周期以后</text>
+  </g>
+  <g fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.4">
+    <path d="M58 250 H280" />
+    <path d="M110 120 V302" />
+    <path d="M388 250 H570" />
+    <path d="M440 80 V302" />
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="5">
+    <path d="M282.5 234 V266" />
+    <path d="M94 117.5 H126" />
+    <path d="M572.5 234 V266" />
+    <path d="M424 77.5 H456" />
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3" stroke-opacity="0.75">
+    <path d="M260 230 V270" />
+    <path d="M90 100 H130" />
+    <path d="M590 230 V270" />
+    <path d="M420 100 H460" />
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="3">
+    <path d="M99 261 L121 239" />
+    <path d="M429 261 L451 239" />
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.4">
+    <rect x="24" y="240" width="34" height="20" rx="3" />
+    <rect x="354" y="240" width="34" height="20" rx="3" />
+    <path d="M98 302 H122 A12 12 0 0 1 98 302 Z" />
+    <path d="M428 302 H452 A12 12 0 0 1 428 302 Z" />
+  </g>
+  <g text-anchor="middle">
+    <text x="41" y="282">激光</text>
+    <text x="371" y="282">激光</text>
+    <text x="110" y="338">探测器</text>
+    <text x="440" y="338">探测器</text>
+    <text x="200" y="288">沿 x 的臂变长</text>
+    <text x="526" y="288">沿 x 的臂变短</text>
+  </g>
+  <g>
+    <text x="126" y="172">沿 y 的臂</text>
+    <text x="126" y="194">变短</text>
+    <text x="456" y="172">沿 y 的臂</text>
+    <text x="456" y="194">变长</text>
+  </g>
+</svg>

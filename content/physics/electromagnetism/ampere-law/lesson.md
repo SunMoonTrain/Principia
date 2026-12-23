@@ -100,7 +100,7 @@ $$
 \partial_x(-gy)+\partial_y(gx)=-y\,g_s\frac xs+x\,g_s\frac ys=0 .
 $$
 
-场点在:term[电流]{id="physics.electromagnetism.electric-current"}外面时，被积函数光滑，散度可以移进积分号（[积分号下求导](lesson:math.analysis.parameter-integrals#thm-leibniz-rule)）。各个电流元的贡献相加，散度仍是零。场点在电流里面时，被积函数有奇点，但奇点可积，结论仍然成立，这里不证。
+场点在:term[电流]{id="physics.electromagnetism.electric-current"}外面时，被积函数光滑，散度可以移进积分号（[积分号下求导](lesson:math.analysis.parameter-integrals#thm-leibniz-rule)）。各个电流元的贡献相加，散度仍是零。场点在电流里面时，被积函数有奇点，散度不能这样移进去。结论仍然成立，要换一种办法证，这里不证。
 :::
 
 和:term[静电场]{id="physics.electromagnetism.electric-field"}对照：

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 296" width="640" height="296" font-size="14" fill="currentColor">
+  <!-- 一条光路的两头。1 个史瓦西半径 = 16 像素，中心 (320, 190)，瞄准距离取 6 个史瓦西半径。光路由形状方程数值积分得出，每头多出 12.97 度，共拐 25.93 度 -->
+  <!-- 过中心的水平线：φ = 0 和 φ = π -->
+  <path d="M20 190 H620" stroke="currentColor" stroke-width="1" stroke-opacity="0.55" fill="none" />
+  <!-- 从中心看，光来自、去向的方向 -->
+  <g stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4" fill="none">
+    <path d="M320 190 L606.9 256.1" />
+    <path d="M320 190 L33.1 256.1" />
+  </g>
+  <!-- 两条渐近线延长 -->
+  <g stroke="currentColor" stroke-width="1.1" stroke-dasharray="2 3" fill="none">
+    <path d="M624 161.5 L140 50.0" />
+    <path d="M16 161.5 L320 91.5" />
+  </g>
+  <!-- 光路 -->
+  <path fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.2" d="M623.9 161.5 C597.9 155.6 571.9 149.6 545.9 143.7 C519.9 137.7 493.9 131.8 467.9 126.1 C441.8 120.3 415.8 114.6 389.5 110.1 C363.4 105.6 337.0 102.7 310.6 103.5 C283.9 104.2 257.5 108.5 231.3 113.6 C205.1 118.7 179.1 124.5 153.1 130.3 C127.0 136.1 101.0 142.1 75.0 148.0 C55.4 152.5 35.7 157.0 16.1 161.5" />
+  <path fill="var(--accent, #2563eb)" d="M530 140.1 L542 138.7 L539.9 147.5 Z" />
+  <path fill="var(--accent, #2563eb)" d="M75 148 L85 141.6 L87 150.4 Z" />
+  <!-- 瞄准距离 -->
+  <path d="M320 190 L341.5 96.4" stroke="currentColor" stroke-width="1.6" fill="none" />
+  <path d="M349.3 98.2 L347.5 106 L339.7 104.2" stroke="currentColor" stroke-width="1" fill="none" />
+  <text x="341" y="158" font-style="italic">b</text>
+  <!-- 中心 -->
+  <circle cx="320" cy="190" r="4.5" />
+  <text x="320" y="215" text-anchor="middle">中心</text>
+  <!-- 每头多出的角，弧半径 150 -->
+  <path d="M470 190 A150 150 0 0 1 466.2 223.7" stroke="currentColor" stroke-width="1.6" fill="none" />
+  <path d="M170 190 A150 150 0 0 0 173.8 223.7" stroke="currentColor" stroke-width="1.6" fill="none" />
+  <text x="481" y="212">这一头多出的角</text>
+  <text x="159" y="212" text-anchor="end">这一头多出的角</text>
+  <!-- 偏折角，弧半径 130，顶点 (320, 91.5)，从左上的延长线到左边的光路 -->
+  <path d="M193.3 62.3 A130 130 0 0 0 193.3 120.7" stroke="currentColor" stroke-width="1.6" fill="none" />
+  <text x="180" y="97" font-style="italic" text-anchor="end">δ</text>
+  <text x="606" y="282" text-anchor="end">光从这个方向来</text>
+  <text x="34" y="282">光往这个方向去</text>
+</svg>

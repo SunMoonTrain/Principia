@@ -57,7 +57,7 @@ $$
 
 取界面为${z=0}$平面，$z$轴从介质 1 指向介质 2。两种介质的:term[折射率]{id="physics.electromagnetism.refractive-index"}（refractive index）分别是$n_1$、$n_2$。它们都不显磁性，${\mu=\mu_0}$。
 
-一列平面波从介质 1 射到界面上，分成两列。回到介质 1 的叫反射波（reflected wave），进入介质 2 的叫透射波（transmitted wave）。
+一列平面波（plane wave）从介质 1 射到界面上，分成两列。回到介质 1 的叫反射波（reflected wave），进入介质 2 的叫透射波（transmitted wave）。
 
 ::anchor{id="def-incidence"}
 入射波的传播方向和界面的法线确定的平面，叫作入射面（plane of incidence）。入射波、反射波、透射波的传播方向和法线的夹角，分别叫作入射角（angle of incidence）$\theta_{\mathrm I}$、反射角（angle of reflection）$\theta_{\mathrm R}$和折射角（angle of refraction）$\theta_{\mathrm T}$。

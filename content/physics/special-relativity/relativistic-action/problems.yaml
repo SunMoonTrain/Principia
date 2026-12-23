@@ -9,13 +9,15 @@
       $mc^2$
   hints:
     - |
-      直接代入$u=0.8c$。
+      直接代入${u=0.8c}$。
     - |
-      $\sqrt{1-0.64}=0.6$。
+      先算根号：$\sqrt{1-0.64}=0.6$。前面还有一个负号。
     - |
-      $L=-0.6\,mc^2$。
+      ${L=-0.6\,mc^2}$，填 −0.6。
   solution: |
-    $L=-mc^2\sqrt{1-0.64}=-0.6\,mc^2$。它等于$-\frac{mc^2}{\gamma_u}$：速度越大，$L$越接近$0$；低速近似$-mc^2+\frac12mu^2$在这里给出$-0.68\,mc^2$，已经差得不少。
+    $L=-mc^2\sqrt{1-0.64}=-0.6\,mc^2$。
+
+    它就是$-\frac{mc^2}{\gamma_u}$，速度越大，$L$越接近 0。低速近似$-mc^2+\frac12mu^2$在这里给出$-0.68\,mc^2$，已经差得不少。
 
 - id: p2
   tier: easy
@@ -38,120 +40,232 @@
     value: [1, 3, 4]
   hints:
     - |
-      $\mathcal S=-mc^2\int\dd\tau$；$L\,\dd t$和$L$哪个是洛伦兹标量？
+      ${\mathcal S=-mc^2\int\dd\tau}$。$L\,\dd t$和$L$，哪一个是洛伦兹标量？
     - |
-      整个拉格朗日量变号，运动方程不变，可$\pdv{L}{\vb u}$也跟着变号。
+      E 里整个拉格朗日量变号。运动方程不变，$\pdv{L}{\vb u}$呢？
     - |
-      A、C、D 对；B、E 错。
+      A 对，这就是作用量的定义。B 错，同一个粒子在不同的惯性系里速率不同，$L$也就不同。C 对，求一次导就得到。
+
+      D 对，常数求导是零。E 错，$L$变号，动量和能量也都变号。所以选 A、C、D。
   solution: |
-    A 对，$\mathcal S=-mc^2\int\dd\tau$。B 错，$L=-\frac{mc^2}{\gamma_u}$随惯性系变，不变的是$L\,\dd t$。C 对，这是讲解里的定理；D 对，加常数不改变拉格朗日方程。E 错：运动方程不变，可动量变成$-\gamma_um\vb u$、能量变成$-\gamma_umc^2$。
+    选 A、C、D。
+
+    A 对：$\mathcal S=-mc^2\int\dd\tau$。
+
+    B 错：$L=-\frac{mc^2}{\gamma_u}$，粒子的速率随惯性系变，$L$就跟着变。不变的是$L\,\dd t$。
+
+    C 对：这是讲解里的定理。D 对：加一个常数不改变拉格朗日方程。
+
+    E 错：运动方程不变，可是动量变成$-\gamma_um\vb u$，能量变成$-\gamma_umc^2$。
 
 - id: p3
   tier: medium
   statement: |
-    自由粒子以$0.96c$运动。由拉格朗日量$L=-mc^2\sqrt{1-u^2/c^2}$，先求动量$p=\pdv Lu$，再用$E=up-L$求能量。答案填能量，以$mc^2$为单位。
+    自由粒子以$0.96c$运动。由拉格朗日量$L=-mc^2\sqrt{1-u^2/c^2}$，先求动量$p=\pdv Lu$，再用$E=up-L$求能量。答案填能量，以$mc^2$为单位，保留三位小数。
   answer:
     type: number
     value: 25/7
     unit: |
       $mc^2$
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      $\sqrt{1-0.96^2}=0.28$，$L=-0.28\,mc^2$。
+      先算${\sqrt{1-0.96^2}=0.28}$。$L$和$p$里都用得到它。
     - |
-      $p=\frac{m\times0.96c}{0.28}=\frac{24}{7}mc$，$up=0.96c\times\frac{24}7mc$。
+      ${L=-0.28\,mc^2}$，${p=\frac{0.96}{0.28}mc=\frac{24}7mc}$。
     - |
-      $E=\frac{23.04}{7}mc^2+0.28\,mc^2=\frac{25}{7}mc^2\approx3.571\,mc^2$。
+      ${up=0.96\times\frac{24}7mc^2\approx3.291\,mc^2}$。再减去$L$，也就是加上$0.28\,mc^2$：
+
+      $$
+      E=\frac{23.04}{7}mc^2+0.28\,mc^2=\frac{25}{7}mc^2\approx3.571\,mc^2 .
+      $$
+
+      填 3.571。
   solution: |
-    $\sqrt{1-0.9216}=0.28$，$L=-0.28\,mc^2$，$p=\frac{0.96}{0.28}mc=\frac{24}7mc$，$E=up-L=\frac{23.04}{7}mc^2+\frac{1.96}{7}mc^2=\frac{25}{7}mc^2$。它等于$\gamma_umc^2=\frac{mc^2}{0.28}$，和讲解的定理一致。
+    ${\sqrt{1-0.9216}=0.28}$，所以$L=-0.28\,mc^2$，$p=\frac{0.96}{0.28}mc=\frac{24}7mc$。
+
+    $$
+    E=up-L=\frac{23.04}{7}mc^2+\frac{1.96}{7}mc^2=\frac{25}{7}mc^2\approx3.571\,mc^2 .
+    $$
+
+    它等于${\gamma_umc^2=\frac{mc^2}{0.28}}$，和讲解的定理一致。速度只差光速百分之四，能量已经是静止时的三倍半。
 
 - id: p4
   tier: medium
   statement: |
-    自由粒子的动量是$p=\pdv Lu=3mc$。它的能量是多少？以$mc^2$为单位。
+    自由粒子的动量是$p=\pdv Lu=3mc$。它的能量是多少？以$mc^2$为单位，保留三位小数。
   answer:
     type: number
     value: sqrt(10)
     unit: |
       $mc^2$
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      由$\gamma_umu=3mc$先求速度，或者直接用能量-动量关系。
+      由${\gamma_umu=3mc}$先求$\gamma_u$，或者直接用能量-动量关系。
     - |
-      $\gamma_u\frac uc=3$，所以$\gamma_u^2=1+\gamma_u^2\frac{u^2}{c^2}=10$。
+      ${\gamma_u\frac uc=3}$。再用${\gamma_u^2=1+\gamma_u^2\frac{u^2}{c^2}}$。
     - |
-      $E=\gamma_umc^2=\sqrt{10}\,mc^2\approx3.162\,mc^2$。
+      ${\gamma_u^2=1+9=10}$，所以${E=\gamma_umc^2=\sqrt{10}\,mc^2\approx3.162\,mc^2}$。填 3.162。
   solution: |
-    $\gamma_u^2=1+(\gamma_uu/c)^2=1+9=10$，$E=\gamma_umc^2=\sqrt{10}\,mc^2\approx3.162\,mc^2$；速度是$\frac{3}{\sqrt{10}}c\approx0.949c$。也可以直接用$E=\sqrt{p^2c^2+m^2c^4}$。
+    ${\gamma_u^2=1+(\gamma_uu/c)^2=1+9=10}$，所以${E=\gamma_umc^2=\sqrt{10}\,mc^2\approx3.162\,mc^2}$。
+
+    也可以直接用$E=\sqrt{p^2c^2+m^2c^4}$。速度是${\frac{3}{\sqrt{10}}c\approx0.949c}$。照牛顿力学，这个动量对应的速度是$3c$。
 
 - id: p5
   tier: hard
   statement: |
-    设自由粒子沿匀速直线世界线的作用量形如$\mathcal S=\int f(u^2)\,\dd t$，并要求：同一段世界线在任何惯性系里算，作用量都相同。证明$f(u^2)=f(0)\sqrt{1-u^2/c^2}$；再由低速时应回到$\frac12mu^2$（加一个常数），定出$f(0)=-mc^2$。
+    设自由粒子沿匀速直线世界线的作用量形如$\mathcal S=\int f(u^2)\,\dd t$。要求同一段世界线在任何惯性系里算，作用量都相同。
+
+    （1）证明$f(u^2)=f(0)\sqrt{1-u^2/c^2}$。
+
+    （2）低速时，$f(u^2)$应回到$\frac12mu^2$加一个常数。由此定出$f(0)=-mc^2$。
   hints:
     - |
-      取一段匀速世界线，在粒子静止的惯性系里算一次，在它以$u$运动的惯性系里算一次。
+      取一段匀速世界线，算两次。一次在粒子静止的惯性系里，一次在它以速率$u$运动的惯性系里。
     - |
-      静止系里作用量是$f(0)\Delta\tau$；运动的惯性系里是$f(u^2)\Delta t$，$\Delta t=\gamma_u\Delta\tau$。
+      （1）设这一段的固有时是$\Delta\tau$。静止系里作用量是$f(0)\Delta\tau$。另一个惯性系里是$f(u^2)\Delta t$，$\Delta t$和$\Delta\tau$差多少倍？
+
+      （2）把根号对小的$\frac{u^2}{c^2}$展开，比较$u^2$的系数。
     - |
-      低速时$f(0)\sqrt{1-u^2/c^2}\approx f(0)-\frac{f(0)}{2c^2}u^2$，要它等于常数加$\frac12mu^2$。
+      （1）取粒子的一段匀速世界线，它的固有时是$\Delta\tau$。在粒子静止的惯性系里，速率是零，这一段历时就是$\Delta\tau$，作用量是$f(0)\Delta\tau$。
+
+      换到粒子以速率$u$运动的惯性系。由时间延缓（time dilation），这一段历时${\Delta t=\gamma_u\Delta\tau}$，作用量是$f(u^2)\gamma_u\Delta\tau$。两个作用量要相等：
+
+      $$
+      f(u^2)\gamma_u\Delta\tau=f(0)\Delta\tau .
+      $$
+
+      所以${f(u^2)=\frac{f(0)}{\gamma_u}=f(0)\sqrt{1-u^2/c^2}}$。$u$可以取小于$c$的任何值，这就定出了整个函数。
+
+      （2）$u$比$c$小得多时，
+
+      $$
+      f(u^2)\approx f(0)-\frac{f(0)}{2c^2}u^2 .
+      $$
+
+      第一项是常数，不影响运动方程。第二项要等于$\frac12mu^2$，所以${-\frac{f(0)}{2c^2}=\frac m2}$，得${f(0)=-mc^2}$。
+
+      合起来，${\mathcal S=-mc^2\int\sqrt{1-u^2/c^2}\,\dd t=-mc^2\int\dd\tau}$。这里只用了匀速运动。变速的世界线可以分成许多近似匀速的小段，作用量又可以分段相加，结果仍是$-mc^2\int\dd\tau$。
   reference: |
-    取粒子的一段匀速世界线，两端的固有时间隔为$\Delta\tau$。在粒子静止的惯性系里，速度为零，作用量是$f(0)\Delta\tau$；在粒子以$u$运动的惯性系里，这段世界线经历$\Delta t=\gamma_u\Delta\tau$，作用量是$f(u^2)\gamma_u\Delta\tau$。两者相等，$f(u^2)=\frac{f(0)}{\gamma_u}=f(0)\sqrt{1-u^2/c^2}$。
+    （1）取粒子的一段匀速世界线，两端的固有时间隔为$\Delta\tau$。在粒子静止的惯性系里，速度为零，作用量是$f(0)\Delta\tau$。在粒子以$u$运动的惯性系里，这段世界线经历$\Delta t=\gamma_u\Delta\tau$，作用量是$f(u^2)\gamma_u\Delta\tau$。两者相等，$f(u^2)=\frac{f(0)}{\gamma_u}=f(0)\sqrt{1-u^2/c^2}$。
 
-    低速时$f(u^2)\approx f(0)-\frac{f(0)}{2c^2}u^2$。常数项不影响运动方程，$u^2$项要等于$\frac12mu^2$，所以$-\frac{f(0)}{2c^2}=\frac m2$，$f(0)=-mc^2$。
+    （2）低速时$f(u^2)\approx f(0)-\frac{f(0)}{2c^2}u^2$。常数项不影响运动方程，$u^2$项要等于$\frac12mu^2$，所以$-\frac{f(0)}{2c^2}=\frac m2$，$f(0)=-mc^2$。
 
-    所以$\mathcal S=-mc^2\int\sqrt{1-u^2/c^2}\,\dd t=-mc^2\int\dd\tau$。这里只用了匀速运动；变速的世界线可以分成许多近似匀速的小段，作用量可加，结果仍是$-mc^2\int\dd\tau$。
+    所以$\mathcal S=-mc^2\int\sqrt{1-u^2/c^2}\,\dd t=-mc^2\int\dd\tau$。这里只用了匀速运动。变速的世界线分成许多近似匀速的小段，$L$不含加速度，作用量可加，结果仍是$-mc^2\int\dd\tau$。
 
 - id: p6
   tier: hard
   statement: |
-    在讲解的四维写法$\mathcal S=-mc\int\sqrt{\eta_{\mu\nu}\dot x^\mu\dot x^\nu}\,\dd\lambda$里，取$\lambda=t$（某个惯性系的时间），证明它回到$\mathcal S=-mc^2\int\sqrt{1-u^2/c^2}\,\dd t$；再由$x^0$共轭的量是$-P_0$，说明为什么改用$\lambda=t$以后，$x^0$不再是要求解的未知函数，而能量$E=\vb u\cdot\pdv L{\vb u}-L$仍然出现。
+    讲解的四维写法是$\mathcal S=-mc\int\sqrt{\eta_{\mu\nu}\dot x^\mu\dot x^\nu}\,\dd\lambda$。
+
+    （1）取$\lambda=t$（某个惯性系的时间），证明它回到$\mathcal S=-mc^2\int\sqrt{1-u^2/c^2}\,\dd t$。
+
+    （2）和$x^0$共轭的量是$-P_0$。说明为什么改用$\lambda=t$以后，$x^0$不再是要求解的未知函数，而能量$E=\vb u\cdot\pdv L{\vb u}-L$仍然出现。
   hints:
     - |
-      $\lambda=t$时$\dot x^0=c$，$\dot x^i=u^i$。
+      ${\lambda=t}$时，${x^0=ct}$对参数求导是多少？三个空间坐标呢？
     - |
-      $\sqrt{\eta_{\mu\nu}\dot x^\mu\dot x^\nu}=\sqrt{c^2-u^2}$。
+      （1）${\dot x^0=c}$，${\dot x^i=u^i}$，代进根号。
+
+      （2）数一数两种写法里，各有几个未知函数、几个方程。少掉的那个方程说的是什么？
     - |
-      把$x^0$当成参数，「和$x^0$共轭的量」就变成了能量函数，它的守恒对应$L$不显含$t$。
+      （1）取${\lambda=t}$，${\dot x^0=\dv{(ct)}{t}=c}$，${\dot x^i=u^i}$。所以
+
+      $$
+      \eta_{\mu\nu}\dot x^\mu\dot x^\nu=c^2-u^2 ,
+      $$
+
+      $$
+      \mathcal S=-mc\int\sqrt{c^2-u^2}\,\dd t=-mc^2\int\sqrt{1-\frac{u^2}{c^2}}\,\dd t .
+      $$
+
+      （2）用一般的$\lambda$时，四个坐标都是$\lambda$的未知函数，方程有四个。和$x^0$共轭的量是${-P_0=-\frac Ec}$，它的方程${\dv{P_0}{\lambda}=0}$就是能量守恒。
+
+      取${\lambda=t}$，等于把${x^0=ct}$本身当作参数。它是$t$的已知函数，没有什么可求的。未知函数只剩三个空间坐标，方程也少了一个。
+
+      少掉的方程并没有丢。${\lambda=t}$时，$L$不显含参数$t$，由分析力学，能量函数守恒：
+
+      $$
+      \vb u\cdot\pdv{L}{\vb u}-L=\gamma_umc^2=E .
+      $$
+
+      它说的正是原来那个方程。所以两种写法给出同样的运动。四维写法的好处，是看得出四维动量的四个分量地位相同。
   reference: |
-    取$\lambda=t$，$\dot x^0=\dv{(ct)}{t}=c$，$\dot x^i=u^i$，$\eta_{\mu\nu}\dot x^\mu\dot x^\nu=c^2-u^2$，所以$\mathcal S=-mc\int\sqrt{c^2-u^2}\,\dd t=-mc^2\int\sqrt{1-u^2/c^2}\,\dd t$，正是讲解里的式子。
+    （1）取$\lambda=t$，$\dot x^0=\dv{(ct)}{t}=c$，$\dot x^i=u^i$，$\eta_{\mu\nu}\dot x^\mu\dot x^\nu=c^2-u^2$，所以$\mathcal S=-mc\int\sqrt{c^2-u^2}\,\dd t=-mc^2\int\sqrt{1-u^2/c^2}\,\dd t$，正是讲解里的式子。
 
-    在四维写法里，四个坐标都是参数$\lambda$的未知函数，欧拉-拉格朗日方程有四个；和$x^0$共轭的量$-P_0=-\frac Ec$，它的方程$\dv{P_0}{\lambda}=0$就是能量守恒。改用$\lambda=t$，等于把$x^0=ct$本身当作参数，只剩三个空间坐标是未知函数，方程少了一个。
+    （2）在四维写法里，四个坐标都是参数$\lambda$的未知函数，欧拉-拉格朗日方程有四个。和$x^0$共轭的量$-P_0=-\frac Ec$，它的方程$\dv{P_0}{\lambda}=0$就是能量守恒。改用$\lambda=t$，等于把$x^0=ct$本身当作参数，只剩三个空间坐标是未知函数，方程少了一个。
 
-    少掉的那个方程并没有丢：$L$不显含$t$，能量函数$\vb u\cdot\pdv{L}{\vb u}-L=\gamma_umc^2$守恒，这就是原来那个方程。两种写法给出同样的运动，四维写法的好处是看得出四维动量四个分量的地位相同。
+    少掉的那个方程并没有丢：$L$不显含$t$，能量函数$\vb u\cdot\pdv{L}{\vb u}-L=\gamma_umc^2$守恒，这就是原来那个方程。两种写法给出同样的运动。
 
 - id: p7
   tier: thinking
   statement: |
-    带电粒子在电磁场里的拉格朗日量可以写成$L=-mc^2\sqrt{1-u^2/c^2}-q\phi+q\vb u\cdot\vb A$（$\phi$、$\vb A$是电磁势（electromagnetic potentials），见[电磁场中带电粒子的拉格朗日量](lesson:physics.analytical-mechanics.charged-particle-lagrangian)的低速版本）。它的作用量是不是洛伦兹标量？这对电磁势提出了什么要求？
+    带电粒子在电磁场里的拉格朗日量可以写成
+
+    $$
+    L=-mc^2\sqrt{1-u^2/c^2}-q\phi+q\vb u\cdot\vb A .
+    $$
+
+    $\phi$是标势（scalar potential），$\vb A$是矢势（vector potential），合起来叫电磁势（electromagnetic potentials）。它的低速版本见[电磁场中带电粒子的拉格朗日量](lesson:physics.analytical-mechanics.charged-particle-lagrangian)。
+
+    （1）它的作用量是不是洛伦兹标量？
+
+    （2）这对电磁势提出了什么要求？
   hints:
     - |
-      把作用量写成$\int L\,\dd t=\int\bigl(-mc^2\,\dd\tau-q\phi\,\dd t+q\vb A\cdot\dd\vb r\bigr)$。
+      把作用量写成对世界线的积分，看每一项换惯性系时变不变：
+
+      $$
+      \int L\,\dd t=\int\bigl(-mc^2\,\dd\tau-q\phi\,\dd t+q\vb A\cdot\dd\vb r\bigr) .
+      $$
     - |
-      $-q\phi\,\dd t+q\vb A\cdot\dd\vb r$能不能写成某个四维矢量（four-vector）和$\dd x^\mu$的内积？
+      $-q\phi\,\dd t+q\vb A\cdot\dd\vb r$能不能写成某个四维矢量（four-vector）和$\dd x^\mu$的内积？时间那一项里，要先把$\dd t$换成${\dd x^0=c\,\dd t}$。
     - |
-      若$A^\mu=\bigl(\frac\phi c,\vb A\bigr)$是四维矢量，这一项就是$-qA_\mu\,\dd x^\mu$。
+      （1）第一项$-mc^2\,\dd\tau$是洛伦兹标量。后两项合起来是
+
+      $$
+      -q\Bigl(\frac\phi c\,\dd(ct)-\vb A\cdot\dd\vb r\Bigr)=-qA_\mu\,\dd x^\mu ,\qquad A^\mu=\Bigl(\frac\phi c,\vb A\Bigr) .
+      $$
+
+      所以只看式子还答不了。$A^\mu$要是四维矢量，这一项就是两个四维矢量的内积，整个作用量是洛伦兹标量。$\phi$和$\vb A$要是按别的规律变，它一般就不是。
+
+      （2）要求是：标势和矢势必须合成一个四维矢量。换惯性系时，$\bigl(\frac\phi c,\vb A\bigr)$要像$(ct,\vb r)$那样混合。一个惯性系里只有标势，换一个惯性系就会有矢势。这样合成的$A^\mu$叫四维势（four-potential），见[电磁场张量](lesson:physics.special-relativity.field-tensor#def-four-potential)。
+
+      反过来也对。要每条世界线的作用量都是洛伦兹标量，每一小段上的$A_\mu\,\dd x^\mu$就都要相同。小段的方向可以取遍一切比光慢的方向，$A^\mu$就只能按四维矢量变。
+
+      这个要求还可以放宽一点。作用量多出一个只和两端有关的量，运动方程不变。电磁势的规范变换（gauge transformation）加上的正是这样一项。所以$A^\mu$只要在差一个规范变换的意义下是四维矢量，就够了。
   reference: |
-    作用量$\mathcal S=\int\bigl(-mc^2\,\dd\tau-q\phi\,\dd t+q\vb A\cdot\dd\vb r\bigr)$。第一项是洛伦兹标量。第二、三项合起来是$-q\bigl(\frac\phi c\,\dd(ct)-\vb A\cdot\dd\vb r\bigr)=-q\,A\cdot\dd x$，其中$A^\mu=\bigl(\frac\phi c,\vb A\bigr)$；只要$A^\mu$是四维矢量，这一项就是两个四维矢量的内积，也是洛伦兹标量。
+    （1）作用量$\mathcal S=\int\bigl(-mc^2\,\dd\tau-q\phi\,\dd t+q\vb A\cdot\dd\vb r\bigr)$。第一项是洛伦兹标量。第二、三项合起来是$-q\bigl(\frac\phi c\,\dd(ct)-\vb A\cdot\dd\vb r\bigr)=-q\,A\cdot\dd x$，其中$A^\mu=\bigl(\frac\phi c,\vb A\bigr)$。只要$A^\mu$是四维矢量，这一项就是两个四维矢量的内积，也是洛伦兹标量。
 
-    所以要电磁学满足相对性原理（principle of relativity），标势和矢势必须合成一个四维矢量（四维势），它们在换惯性系时像$(ct,\vb r)$那样混合，合成的叫四维势（four-potential）；这正是后面讲电磁场张量（electromagnetic field tensor）时用到的。由这个拉格朗日量，正则动量（canonical momentum）是$\gamma_um\vb u+q\vb A$，运动方程是$\dv{}{t}(\gamma_um\vb u)=q(\vb E+\vb u\times\vb B)$：洛伦兹力（Lorentz force）改变的是相对论动量。
+    （2）所以要电磁学满足相对性原理（principle of relativity），标势和矢势必须合成一个四维矢量（可以差一个规范变换），换惯性系时像$(ct,\vb r)$那样混合。学生答出「合成四维矢量」就算对，提到规范变换更好。
 
-    另外，作用量只需要在相差一个全导数$\int\dv{F}{t}\dd t$的意义下相同，运动方程就不变；电磁势的规范变换（gauge transformation）正是给作用量加上这样一项。
+    由这个拉格朗日量，正则动量（canonical momentum）是$\gamma_um\vb u+q\vb A$，运动方程是$\dv{}{t}(\gamma_um\vb u)=q(\vb E+\vb u\times\vb B)$：洛伦兹力（Lorentz force）改变的是相对论动量。题目不要求。
 
 - id: p8
   tier: thinking
   statement: |
-    牛顿力学里，拉格朗日量加一个常数不影响运动方程，所以自由质点取$L=\frac12mu^2$就够了。相对论的$L=-mc^2\sqrt{1-u^2/c^2}$低速展开后多出一个常数$-mc^2$。能不能说这个常数没有物理意义？
+    牛顿力学里，拉格朗日量加一个常数不影响运动方程，所以自由质点取$L=\frac12mu^2$就够了。相对论的$L=-mc^2\sqrt{1-u^2/c^2}$低速展开后，多出一个常数$-mc^2$。能不能说这个常数没有物理意义？
   hints:
     - |
       常数对拉格朗日方程有没有影响？对能量函数$\vb u\cdot\pdv L{\vb u}-L$呢？
     - |
-      能量的零点在牛顿力学里可以随便选；相对论里，能量除以$c$是四维动量的时间分量，零点还能随便选吗？
+      牛顿力学里，能量的零点可以随便选。相对论里，能量除以$c$是四维动量的时间分量，零点还能随便选吗？
+
+      再想想质能关系（mass–energy equivalence）：物体内部的能量变了，它的质量会怎样？
     - |
-      想想质能关系（mass–energy equivalence）：物体内部能量变化时，它的质量会变。
+      不能。对运动方程，这个常数确实没有影响。可是它进了能量函数：${E=\vb u\cdot\pdv{L}{\vb u}-L}$里有一个$-L$，粒子静止时它贡献的正是$mc^2$。
+
+      牛顿力学里，给能量加一个常数，没有可以观测的后果。相对论里不行。能量除以$c$是四维动量的时间分量，要和动量一起按洛伦兹变换（Lorentz transformation）变。
+
+      假设给能量加上一个常数$E_0$，动量不变。$\bigl(\frac Ec,\vb p\bigr)$就不再是四维矢量，$E^2-p^2c^2$也不再是$m^2c^4$。所以零点没有选择的余地，静止时的能量只能是$mc^2$。
+
+      从作用量看也一样。给$L$加上常数$C$，作用量就多出$C\Delta t$。$\Delta t$随惯性系变，作用量也就不是洛伦兹标量了。
+
+      这个常数也有看得见的后果，就是质能关系。物体内部的能量变了，质量随之改变，见[质能关系](lesson:physics.special-relativity.mass-energy)。原子核的质量比拆开的质子、中子加起来小，差的那一份乘$c^2$，就是结合时放出的能量。
   reference: |
     对运动方程，常数确实没有影响。但它出现在能量函数里：$E=\vb u\cdot\pdv{L}{\vb u}-L$里的$-L$贡献了$mc^2$，正是粒子静止时的能量。
 
-    牛顿力学里能量的零点可以随便选，加一个常数没有可观测的后果。相对论里能量除以$c$是四维动量的时间分量，它必须和动量一起按洛伦兹变换（Lorentz transformation）变换：如果给能量加一个常数$E_0$而动量不变，$(E/c,\vb p)$就不再是四维矢量，$E^2-p^2c^2$也不再是$m^2c^4$。所以这个常数被相对性原理固定成了$mc^2$。
+    牛顿力学里能量的零点可以随便选，加一个常数没有可观测的后果。相对论里能量除以$c$是四维动量的时间分量，它必须和动量一起按洛伦兹变换变换：如果给能量加一个常数$E_0$而动量不变，$(E/c,\vb p)$就不再是四维矢量，$E^2-p^2c^2$也不再是$m^2c^4$。所以这个常数被相对性原理固定成了$mc^2$。
 
-    它的物理后果是质能关系：物体内部能量变化，质量随之变化（见[质能关系](lesson:physics.special-relativity.mass-energy)）。到了广义相对论，引力的源是能量，能量的绝对大小就更有意义了。
+    它的物理后果是质能关系：物体内部能量变化，质量随之变化。到了广义相对论，引力的源里有能量密度，能量的绝对大小就更有意义了。
