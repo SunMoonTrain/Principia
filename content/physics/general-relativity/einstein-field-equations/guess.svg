@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 366" width="680" height="366" font-size="14" fill="currentColor">
+  <!-- 虚线框：假设或观测；实线框：推理、恒等式、已经站住的式子 -->
+  <g fill="none" stroke="currentColor" stroke-width="1.3">
+    <g stroke-dasharray="5 4">
+      <rect x="196" y="18" width="206" height="54" rx="6" />
+      <rect x="430" y="18" width="206" height="54" rx="6" />
+      <rect x="40" y="196" width="180" height="54" rx="6" />
+      <rect x="590" y="296" width="82" height="54" rx="6" />
+    </g>
+    <rect x="276" y="112" width="280" height="54" rx="6" />
+    <rect x="296" y="204" width="240" height="38" rx="6" />
+    <rect x="566" y="196" width="108" height="54" rx="6" />
+    <rect x="10" y="296" width="170" height="54" rx="6" />
+  </g>
+  <rect x="266" y="296" width="300" height="54" rx="6" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.6" />
+  <g stroke="currentColor" stroke-width="1.4" fill="none">
+    <path d="M340 72 V102" />
+    <path d="M492 72 V102" />
+    <path d="M416 166 V194" />
+    <path d="M220 223 H286" />
+    <path d="M566 223 H546" />
+    <path d="M416 242 V285" />
+    <path d="M180 323 H255" />
+    <path d="M590 323 H577" />
+  </g>
+  <g>
+    <path d="M340 112 L335.5 101 H344.5 Z" />
+    <path d="M492 112 L487.5 101 H496.5 Z" />
+    <path d="M416 204 L411.5 193 H420.5 Z" />
+    <path d="M296 223 L285 218.5 V227.5 Z" />
+    <path d="M536 223 L547 218.5 V227.5 Z" />
+    <path d="M416 295 L411.5 284 H420.5 Z" />
+    <path d="M265 323 L254 318.5 V327.5 Z" />
+    <path d="M567 323 L578 318.5 V327.5 Z" />
+  </g>
+  <g text-anchor="middle">
+    <text x="299" y="41">假设：定律是张量等式，</text>
+    <text x="299" y="63">右边取整个 <tspan font-style="italic">T</tspan></text>
+    <text x="533" y="41">假设：左边只用度规，</text>
+    <text x="533" y="63">和它的头两阶偏导数</text>
+    <text x="416" y="134">引用的定理：左边只能是</text>
+    <text x="416" y="156"><tspan font-style="italic">a R</tspan><tspan font-size="10" dy="4">μν</tspan><tspan dy="-4"> + </tspan><tspan font-style="italic">b R g</tspan><tspan font-size="10" dy="4">μν</tspan><tspan dy="-4"> + </tspan><tspan font-style="italic">e g</tspan><tspan font-size="10" dy="4">μν</tspan></text>
+    <text x="130" y="219">要求：物质守恒，</text>
+    <text x="130" y="241"><tspan font-style="italic">T</tspan> 的散度是零</text>
+    <text x="620" y="219">比安基恒等式</text>
+    <text x="620" y="241">（已经证过）</text>
+    <text x="416" y="228"><tspan font-style="italic">b</tspan> = −<tspan font-style="italic">a</tspan>/2，左边剩 <tspan font-style="italic">G</tspan><tspan font-size="10" dy="4">μν</tspan><tspan dy="-4"> 和 </tspan><tspan font-style="italic">g</tspan><tspan font-size="10" dy="4">μν</tspan></text>
+    <text x="95" y="319">泊松方程</text>
+    <text x="95" y="341">∇²<tspan font-style="italic">Φ</tspan> = 4π<tspan font-style="italic">Gρ</tspan></text>
+    <text x="218" y="312">定系数</text>
+    <text x="631" y="319"><tspan font-style="italic">Λ</tspan> 由</text>
+    <text x="631" y="341">观测定</text>
+    <text x="416" y="329" font-size="17"><tspan font-style="italic">G</tspan><tspan font-size="11" dy="4">μν</tspan><tspan dy="-4"> − </tspan><tspan font-style="italic">Λ g</tspan><tspan font-size="11" dy="4">μν</tspan><tspan dy="-4"> = (8π</tspan><tspan font-style="italic">G</tspan>/<tspan font-style="italic">c</tspan><tspan font-size="11" dy="-6">4</tspan><tspan dy="6">) </tspan><tspan font-style="italic">T</tspan><tspan font-size="11" dy="4">μν</tspan></text>
+  </g>
+</svg>

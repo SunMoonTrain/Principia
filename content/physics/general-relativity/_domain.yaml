@@ -309,3 +309,66 @@ glossary:
       两个共动星系在同一宇宙时的固有距离$D$随宇宙时变化的快慢，$\dv Dt$。它不是在哪个惯性系里量出的速度，可以超过光速。
     definedIn: physics.general-relativity.flrw-metric
     anchor: thm-hubble-law
+  - id: physics.general-relativity.einstein-field-equations
+    zh: |
+      爱因斯坦场方程
+    en: |
+      Einstein field equations
+    brief: |
+      ${G_{\mu\nu}-\Lambda g_{\mu\nu}=\frac{8\pi G}{c^4}T_{\mu\nu}}$，号差取$(+,-,-,-)$。左边是时空的弯曲，右边是全部物质和光的能量、动量、应力。它是假设，靠观测支持。
+    definedIn: physics.general-relativity.einstein-field-equations
+    anchor: def-einstein-equations
+  - id: physics.general-relativity.cosmological-constant
+    zh: |
+      宇宙学常数
+    en: |
+      cosmological constant
+    brief: |
+      场方程左边$-\Lambda g_{\mu\nu}$一项里的常数$\Lambda$，号差取$(+,-,-,-)$，单位是每平方米。由宇宙的膨胀量出约$1.1\times10^{-52}\ \mathrm{m^{-2}}$，太阳系里可以不计。
+    definedIn: physics.general-relativity.einstein-field-equations
+    anchor: def-cosmological-constant
+  - id: physics.general-relativity.vacuum-field-equations
+    zh: |
+      真空场方程
+    en: |
+      vacuum field equations
+    brief: |
+      没有物质和光、宇宙学常数取零时的场方程，${R_{\mu\nu}=0}$。里奇张量是零，时空仍可以是弯的。
+    definedIn: physics.general-relativity.einstein-field-equations
+    anchor: def-vacuum-equations
+  - id: physics.general-relativity.cosmological-redshift
+    zh: |
+      宇宙学红移
+    en: |
+      cosmological redshift
+    brief: |
+      光源和接收者都共动时，光的波长因尺度因子$a$变大而拉长：波长变为原来的$\frac{a(t_{\text{收}})}{a(t_{\text{发}})}$倍。
+    definedIn: physics.general-relativity.cosmological-redshift
+    anchor: thm-cosmological-redshift
+  - id: physics.general-relativity.comoving-distance
+    zh: |
+      共动距离
+    en: |
+      comoving distance
+    brief: |
+      共动的光源今天离我们的固有距离，记作$\chi$，不随时间变。宇宙时$t$的固有距离是$a(t)\,\chi$，今天的$a$取$1$。
+    definedIn: physics.general-relativity.cosmological-redshift
+    anchor: def-comoving-distance
+  - id: physics.general-relativity.luminosity-distance
+    zh: |
+      光度距离
+    en: |
+      luminosity distance
+    brief: |
+      ${D_L=\sqrt{\frac L{4\pi F}}}$，$L$是光源每单位时间发出的总能量，$F$是收到的能流。要求光源朝各方向一样亮，路上没有吸收。
+    definedIn: physics.general-relativity.cosmological-redshift
+    anchor: def-luminosity-distance
+  - id: physics.general-relativity.angular-diameter-distance
+    zh: |
+      角直径距离
+    en: |
+      angular diameter distance
+    brief: |
+      光源横着量的真实大小，除以我们看它的张角（弧度，很小），记作$D_A$。大小由光源身边的人在发光时量。
+    definedIn: physics.general-relativity.cosmological-redshift
+    anchor: def-angular-diameter-distance

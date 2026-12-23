@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 372" width="640" height="372" font-size="14" fill="currentColor">
+  <!-- 横：共动距离，竖：光走的坐标时，两轴同一比例，1 个 c/H0 是 420 像素。我们在 x = 190，星系在 x = 436。a = 1、3/4、1/2 在 y = 64、176.5、310（k = 0，a 正比于 t 的 2/3 次方）-->
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="currentColor" />
+    </marker>
+    <marker id="tip-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--accent, #2563eb)" />
+    </marker>
+  </defs>
+  <g stroke="currentColor" stroke-width="1" stroke-opacity="0.45" fill="none">
+    <path d="M190 64 H436 M190 176.5 H436 M190 310 H436" />
+  </g>
+  <g stroke="currentColor" stroke-width="2.6" fill="none">
+    <path d="M190 328 V20" />
+    <path d="M436 328 V20" />
+  </g>
+  <g stroke="var(--accent, #2563eb)" stroke-width="2.4" fill="none">
+    <path d="M436 310 L191 65" marker-end="url(#tip-accent)" />
+    <path d="M436 276 L191 31" marker-end="url(#tip-accent)" />
+  </g>
+  <!-- 两头隔开的一段，都是 34 像素 -->
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <path d="M444 276 H452 M444 310 H452 M448 276 V310" />
+    <path d="M182 30 H174 M182 64 H174 M178 30 V64" />
+  </g>
+  <g>
+    <text x="460" y="280">发出的间隔</text>
+    <text x="460" y="302">钟走 1 份</text>
+    <text x="446" y="181"><tspan font-style="italic">a</tspan> = 3/4</text>
+    <text x="446" y="325"><tspan font-style="italic">a</tspan> = 1/2</text>
+    <text x="446" y="69"><tspan font-style="italic">a</tspan> = 1，今天</text>
+  </g>
+  <g text-anchor="end">
+    <text x="168" y="42">收到的间隔</text>
+    <text x="168" y="64">钟走 2 份</text>
+    <text x="168" y="206">越往上越晚，高度是</text>
+    <text x="168" y="230"><tspan font-style="italic">c</tspan> d<tspan font-style="italic">t</tspan> / <tspan font-style="italic">a</tspan> 加起来的数</text>
+  </g>
+  <path d="M110 184 V130" stroke="currentColor" stroke-width="1.4" fill="none" marker-end="url(#tip)" />
+  <g text-anchor="middle">
+    <text x="190" y="362">我们</text>
+    <text x="436" y="362">星系</text>
+    <text x="313" y="340">共动距离</text>
+  </g>
+</svg>

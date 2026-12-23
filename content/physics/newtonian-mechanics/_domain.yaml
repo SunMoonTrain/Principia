@@ -261,7 +261,7 @@ glossary:
     en: |
       conservation of angular momentum
     brief: |
-      在惯性系里，合力对固定点$O$的力矩一直为零时，质点对$O$的角动量不变。
+      在惯性系里，对固定点$O$的外力矩之和一直为零时，质点对$O$的角动量不变。质点系也一样，内力矩两两抵消。
     definedIn: physics.newtonian-mechanics.angular-momentum
     anchor: thm-conservation
   - id: physics.newtonian-mechanics.weight
@@ -432,7 +432,7 @@ glossary:
     en: |
       central force
     brief: |
-      作用线总通过一个固定点（力心）的力；它对力心的力矩为零，质点对力心的角动量守恒。
+      作用线总通过一个固定点（力心）的力。它对力心的力矩为零，只受它作用的质点对力心的角动量守恒。
     definedIn: physics.newtonian-mechanics.angular-momentum
     anchor: thm-conservation
   - id: physics.newtonian-mechanics.angular-acceleration
@@ -522,7 +522,7 @@ glossary:
     en: |
       center-of-mass theorem
     brief: |
-      惯性系里，质点系受的外力之和等于总质量乘质心的加速度，内力不影响质心的运动。
+      内力满足牛顿第三定律时，惯性系里质点系受的外力之和等于总质量乘质心的加速度，内力不影响质心的加速度。
     definedIn: physics.newtonian-mechanics.momentum-conservation
     anchor: thm-cm-motion
   - id: physics.newtonian-mechanics.conservation-of-momentum
@@ -531,7 +531,7 @@ glossary:
     en: |
       conservation of momentum
     brief: |
-      质点系受的外力之和为零时，总动量保持不变，质心静止或做匀速直线运动。
+      惯性系里，内力满足牛顿第三定律、外力之和一直为零的质点系，总动量保持不变，质心静止或做匀速直线运动。
     definedIn: physics.newtonian-mechanics.momentum-conservation
     anchor: thm-momentum-conservation
   - id: physics.newtonian-mechanics.work
@@ -576,7 +576,7 @@ glossary:
     en: |
       recoil
     brief: |
-      原来静止的物体在内力作用下分成两部分，总动量仍为零，两部分朝相反方向运动，速度和质量成反比。
+      原来静止的物体在内力作用下分成两部分，外力可以忽略时总动量仍为零，两部分朝相反方向运动，速度和质量成反比。
     definedIn: physics.newtonian-mechanics.rockets
     anchor: def-recoil
   - id: physics.newtonian-mechanics.variable-mass-system
@@ -657,7 +657,7 @@ glossary:
     en: |
       conservative force
     brief: |
-      做的功只取决于起点和终点、和路径无关的力，例如重力、弹簧的弹力；它有势能。
+      只随质点的位置变化，做的功又只取决于起点和终点、和路径无关的力，例如重力、弹簧的弹力。它有势能。
     definedIn: physics.newtonian-mechanics.potential-energy
     anchor: def-conservative-force
   - id: physics.newtonian-mechanics.nonconservative-force
@@ -666,7 +666,7 @@ glossary:
     en: |
       nonconservative force
     brief: |
-      做的功和路径有关的力，例如滑动摩擦力；它没有势能。
+      不是保守力的力，没有势能。例如滑动摩擦力，它做的功和路径有关。
     definedIn: physics.newtonian-mechanics.potential-energy
     anchor: def-conservative-force
   - id: physics.newtonian-mechanics.potential-energy
@@ -684,7 +684,7 @@ glossary:
     en: |
       gravitational potential energy
     brief: |
-      重力的势能$U=mgh$，$h$是比参考点高出的高度，可正可负。
+      地面附近重力的势能$U=mgh$，$h$是比参考点高出的高度，可正可负。
     definedIn: physics.newtonian-mechanics.potential-energy
     anchor: def-gravitational-pe
   - id: physics.newtonian-mechanics.elastic-potential-energy
@@ -747,7 +747,7 @@ glossary:
     en: |
       unstable equilibrium
     brief: |
-      质点稍稍离开后力把它推得更远的平衡位置，例如势能的极大值点；$U'=0$、$U''<0$处一定是。
+      只要往某一边稍稍离开，力就把质点推得更远的平衡位置，例如势能的极大值点。$U'=0$、$U''<0$处一定是。
     definedIn: physics.newtonian-mechanics.energy-diagrams
     anchor: def-equilibrium
   - id: physics.newtonian-mechanics.drag
@@ -1062,7 +1062,7 @@ glossary:
     en: |
       rotation about a fixed axis
     brief: |
-      刚体上一条直线（转轴）始终不动、其余各点都绕它做圆周运动的转动；一个转角就确定了刚体的位置。
+      有一条直线（转轴）始终不动，刚体上各点都绕它做圆周运动或停在它上面。转轴可以不穿过刚体，如圆环绕自己的中心轴。
     definedIn: physics.newtonian-mechanics.fixed-axis-rotation
     anchor: def-fixed-axis-rotation
   - id: physics.newtonian-mechanics.moment-of-inertia
@@ -1080,7 +1080,7 @@ glossary:
     en: |
       law of rotation
     brief: |
-      刚体绕固定轴转动时，外力对转轴的力矩之和等于转动惯量乘角加速度：$\tau_z=I\alpha$，和$F=ma$相对应。
+      在惯性系里，刚体绕固定轴转动时，外力对转轴的力矩之和等于转动惯量乘角加速度：$\tau_z=I\alpha$，和$F=ma$相对应。
     definedIn: physics.newtonian-mechanics.rotation-law
     anchor: thm-rotation-law
   - id: physics.newtonian-mechanics.rotational-kinetic-energy
