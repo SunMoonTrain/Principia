@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" width="680" height="400" font-size="14" fill="currentColor">
+  <!-- 左：布洛赫球的 xz 截面，圆心 (190, 205)，单位长 140。
+       朝上 (0,1) 在 (190, 65)；x 正 (1,0) 在 (330, 205)；例 1 的 r = (1/4, 3/4) 在 (225, 100)，正好在两点连线上靠上端四分之一处。
+       蓝箭头从 (330, 205) 指向圆心，箭头尖停在圆点边上 (197, 205)。
+       右：三张 2×2 的表，格子边长 38，颜色的不透明度等于数值。 -->
+  <circle cx="190" cy="205" r="140" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <g fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.5">
+    <path d="M30 205L372 205M190 365L190 40"/>
+  </g>
+  <path d="M190 65L330 205" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <path d="M330 205L208 205" fill="none" stroke="var(--accent, #2563eb)" stroke-width="3"/>
+  <path d="M197 205L210 199.5L210 210.5Z" fill="var(--accent, #2563eb)"/>
+  <circle cx="190" cy="65" r="5"/>
+  <circle cx="330" cy="205" r="5"/>
+  <circle cx="225" cy="100" r="5"/>
+  <circle cx="190" cy="205" r="5"/>
+  <text x="180" y="56" text-anchor="end">|↑⟩</text>
+  <text x="338" y="195">|<tspan font-style="italic">x</tspan><tspan dx="2">+⟩</tspan></text>
+  <text x="236" y="97">例 1</text>
+  <text x="180" y="226" text-anchor="end">炉子</text>
+  <text x="266" y="229" text-anchor="middle" fill="var(--accent, #2563eb)">退相干</text>
+  <text x="380" y="210" font-style="italic">x</text>
+  <text x="190" y="32" text-anchor="middle" font-style="italic">z</text>
+
+  <g stroke="currentColor" stroke-width="1" fill="none">
+    <path d="M470 40h76v76h-76zM508 40v76M470 78h76"/>
+    <path d="M470 162h76v76h-76zM508 162v76M470 200h76"/>
+    <path d="M470 284h76v76h-76zM508 284v76M470 322h76"/>
+  </g>
+  <g fill="var(--accent, #2563eb)">
+    <path d="M470 40h76v76h-76z" fill-opacity="0.5"/>
+    <path d="M470 162h38v38h-38zM508 200h38v38h-38z" fill-opacity="0.5"/>
+    <path d="M508 162h38v38h-38zM470 200h38v38h-38z" fill-opacity="0.25"/>
+    <path d="M470 284h38v38h-38zM508 322h38v38h-38z" fill-opacity="0.5"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="489" y="64">0.5</text><text x="527" y="64">0.5</text>
+    <text x="489" y="102">0.5</text><text x="527" y="102">0.5</text>
+    <text x="489" y="186">0.5</text><text x="527" y="186">0.25</text>
+    <text x="489" y="224">0.25</text><text x="527" y="224">0.5</text>
+    <text x="489" y="308">0.5</text><text x="527" y="308">0</text>
+    <text x="489" y="346">0</text><text x="527" y="346">0.5</text>
+    <text x="489" y="31">↑</text><text x="527" y="31">↓</text>
+  </g>
+  <text x="454" y="64" text-anchor="middle">↑</text>
+  <text x="454" y="102" text-anchor="middle">↓</text>
+  <text x="560" y="83">起点，纯态</text>
+  <text x="560" y="205">中点</text>
+  <text x="560" y="327">终点，在圆心</text>
+</svg>

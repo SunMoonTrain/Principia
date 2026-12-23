@@ -1595,3 +1595,102 @@ glossary:
       原子的激发态，孤立时靠电偶极辐射落不下去或落得极慢，平均寿命比能量差不多的普通激发态长许多数量级。
     definedIn: physics.quantum-mechanics.radiative-transitions
     anchor: def-metastable-state
+  - id: physics.quantum-mechanics.density-operator
+    zh: |
+      密度算符
+    en: |
+      density operator
+    brief: |
+      $\hat\rho=\sum_kp_k\ket{\psi_k}\bra{\psi_k}$，$p_k$是把系统准备在$\ket{\psi_k}$里的概率。$A$的平均是$\tr(\hat\rho\hat A)$。在一组基下写成的矩阵叫密度矩阵。
+    definedIn: physics.quantum-mechanics.density-matrix
+    anchor: def-density-operator
+  - id: physics.quantum-mechanics.pure-state
+    zh: |
+      纯态
+    en: |
+      pure state
+    brief: |
+      系统有自己的右矢$\ket\psi$，密度算符写得成单独一个$\ket\psi\bra\psi$。有限维时，这等价于$\tr\hat\rho^2=1$。
+    definedIn: physics.quantum-mechanics.density-matrix
+    anchor: def-pure-mixed
+  - id: physics.quantum-mechanics.mixed-state
+    zh: |
+      混合态
+    en: |
+      mixed state
+    brief: |
+      密度算符写不成单独一个$\ket\psi\bra\psi$的状态。可以由几种状态按比例混着准备得来，也可以由纠缠着的系统只看一半得来。
+    definedIn: physics.quantum-mechanics.density-matrix
+    anchor: def-pure-mixed
+  - id: physics.quantum-mechanics.bloch-vector
+    zh: |
+      布洛赫矢量
+    en: |
+      Bloch vector
+    brief: |
+      两能级系统的密度算符写成$\frac12(1+\vb r\cdot\hat{\boldsymbol\sigma})$时的矢量$\vb r$，长度不超过 1。长度是 1 时是纯态，小于 1 时是混合态。
+    definedIn: physics.quantum-mechanics.density-matrix
+    anchor: def-bloch-vector
+  - id: physics.quantum-mechanics.partial-trace
+    zh: |
+      部分迹
+    en: |
+      partial trace
+    brief: |
+      两个系统合起来的密度算符，对其中一个的正交规范基求和，得到另一个单独的密度算符。只在后者上测，概率都由它给出。
+    definedIn: physics.quantum-mechanics.density-matrix
+    anchor: def-partial-trace
+  - id: physics.quantum-mechanics.decoherence
+    zh: |
+      退相干
+    en: |
+      decoherence
+    brief: |
+      系统和环境纠缠，环境记下它处在一组基的哪个基矢里。只看系统，密度矩阵在这组基下的非对角元因此变小，干涉跟着变弱。
+    definedIn: physics.quantum-mechanics.density-matrix
+    anchor: def-decoherence
+  - id: physics.quantum-mechanics.von-neumann-entropy
+    zh: |
+      冯·诺伊曼熵
+    en: |
+      von Neumann entropy
+    brief: |
+      $S_{\mathrm{vN}}=-\kB\sum_i\lambda_i\ln\lambda_i$，$\lambda_i$是密度算符的本征值。纯态是 0，$N$维时最大是$\kB\ln N$。
+    definedIn: physics.quantum-mechanics.density-matrix
+    anchor: def-von-neumann-entropy
+  - id: physics.quantum-mechanics.fine-structure-constant
+    zh: |
+      精细结构常数
+    en: |
+      fine-structure constant
+    brief: |
+      没有单位的数${\alpha=\frac{e^2}{4\pi\varepsilon_0\hbar c}\approx\frac1{137}}$，$e$是电子电荷的大小。玻尔模型里，氢原子${n=1}$的电子，速率是光速的$\alpha$倍。
+    definedIn: physics.quantum-mechanics.fine-structure
+    anchor: def-fine-structure-constant
+  - id: physics.quantum-mechanics.fine-structure
+    zh: |
+      精细结构
+    en: |
+      fine structure
+    brief: |
+      计入电子的相对论修正和自旋-轨道耦合以后，原子的能级分成靠得很近的几级，谱线也跟着分成几条，这样的分裂叫作精细结构。
+    definedIn: physics.quantum-mechanics.fine-structure
+    anchor: def-fine-structure
+  - id: physics.quantum-mechanics.lamb-shift
+    zh: |
+      兰姆移位
+    en: |
+      Lamb shift
+    brief: |
+      把电磁场也照量子力学来处理，电子和它的作用使原子的能级偏离狄拉克方程给出的值。氢的$2s_{1/2}$因此比$2p_{1/2}$高约$1058\,\mathrm{MHz}$。
+    definedIn: physics.quantum-mechanics.fine-structure
+    anchor: def-lamb-shift
+  - id: physics.quantum-mechanics.hyperfine-structure
+    zh: |
+      超精细结构
+    en: |
+      hyperfine structure
+    brief: |
+      原子核有自旋时一般带磁矩，它和电子作用，使原子的一级再分成靠得更近的几级，这样的分裂叫作超精细结构。
+    definedIn: physics.quantum-mechanics.fine-structure
+    anchor: def-hyperfine
