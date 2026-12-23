@@ -1262,3 +1262,102 @@ glossary:
       原子磁矩的天然单位，${\mu_{\mathrm B}=\frac{e\hbar}{2m_{\mathrm e}}\approx9.274\times10^{-24}\,\mathrm{J/T}}$。电子有一个$\hbar$的轨道角动量，磁矩就是一个玻尔磁子。
     definedIn: physics.quantum-mechanics.spin
     anchor: def-bohr-magneton
+  - id: physics.quantum-mechanics.time-evolution-operator
+    zh: |
+      时间演化算符
+    en: |
+      time evolution operator
+    brief: |
+      没有测量时，把开始的状态变成$t$时刻状态的算符$\hat U(t)$，不改变长短和夹角。$\hat H$不随时间变时是$e^{-i\hat Ht/\hbar}$。
+    definedIn: physics.quantum-mechanics.heisenberg-picture
+    anchor: def-time-evolution-operator
+  - id: physics.quantum-mechanics.schrodinger-picture
+    zh: |
+      薛定谔绘景
+    en: |
+      Schrödinger picture
+    brief: |
+      没有测量时，让状态照薛定谔方程随时间变的写法。可观测量的算符不跟着变，只在问的量本身规定为随时间变时才变。
+    definedIn: physics.quantum-mechanics.heisenberg-picture
+    anchor: def-schrodinger-picture
+  - id: physics.quantum-mechanics.heisenberg-picture
+    zh: |
+      海森伯绘景
+    en: |
+      Heisenberg picture
+    brief: |
+      没有测量时，让状态停在开始时不动，把可观测量的算符换成$\hat U^\dagger\hat A\hat U$的写法，$\hat U$是时间演化算符。概率和薛定谔绘景里一样。
+    definedIn: physics.quantum-mechanics.heisenberg-picture
+    anchor: def-heisenberg-picture
+  - id: physics.quantum-mechanics.heisenberg-equation
+    zh: |
+      海森伯运动方程
+    en: |
+      Heisenberg equation of motion
+    brief: |
+      海森伯绘景里算符的方程。原来的$\hat A$和$\hat H$都不随时间变时，$\dv{}t\hat A_{\mathrm H}=\frac i\hbar\comm{\hat H}{\hat A_{\mathrm H}}$。无穷维时要留意定义域。
+    definedIn: physics.quantum-mechanics.heisenberg-picture
+    anchor: thm-heisenberg-equation
+  - id: physics.quantum-mechanics.transition-probability
+    zh: |
+      跃迁概率
+    en: |
+      transition probability
+    brief: |
+      没有外力时处在一个本征态，外力作用到时刻$t$，这时在另一个本征态里找到系统的概率。它是这一刻的，能涨能落，不是每秒的机会。
+    definedIn: physics.quantum-mechanics.time-dependent-perturbation
+    anchor: def-transition-probability
+  - id: physics.quantum-mechanics.rabi-oscillation
+    zh: |
+      拉比振荡
+    en: |
+      Rabi oscillation
+    brief: |
+      两能级系统受到周期变化的外力，处在高低两级的概率一趟一趟地来回变。能用旋转波近似时，频率正好对上才会全部翻过去。
+    definedIn: physics.quantum-mechanics.time-dependent-perturbation
+    anchor: def-rabi-oscillation
+  - id: physics.quantum-mechanics.rabi-frequency
+    zh: |
+      拉比频率
+    en: |
+      Rabi frequency
+    brief: |
+      外力的角频率是$\omega$，从低级到高级的矩阵元里，形如$e^{-i\omega t}$的那一份大小写成$\frac{\hbar\Omega}2$，$\Omega>0$就是它。外力弱、共振时，概率约以角频率$\Omega$来回变。
+    definedIn: physics.quantum-mechanics.time-dependent-perturbation
+    anchor: def-rabi-oscillation
+  - id: physics.quantum-mechanics.rotating-wave-approximation
+    zh: |
+      旋转波近似
+    en: |
+      rotating-wave approximation
+    brief: |
+      外力按余弦振荡，把它拆成反向转动的两半，只留和两级的相位差同向转的一半。失谐和拉比频率都要远小于两级的角频率差。
+    definedIn: physics.quantum-mechanics.time-dependent-perturbation
+    anchor: def-rotating-wave
+  - id: physics.quantum-mechanics.aharonov-bohm-effect
+    zh: |
+      阿哈罗诺夫-玻姆效应
+    en: |
+      Aharonov–Bohm effect
+    brief: |
+      带电粒子只经过没有电场和磁场的地方，干涉条纹、能级这类结果却随它绕过的磁通量$\Phi$改变的现象。改变只通过$e^{iq\Phi/\hbar}$，$q$是粒子的电荷。
+    definedIn: physics.quantum-mechanics.aharonov-bohm
+    anchor: def-aharonov-bohm-effect
+  - id: physics.quantum-mechanics.magnetic-flux-quantum
+    zh: |
+      磁通量子
+    en: |
+      magnetic flux quantum
+    brief: |
+      $\frac h{|q|}$，$q$是粒子的电荷：单个电子是$\frac he$，超导体里成对的电子是$\frac h{2e}$。粒子绕过的磁通量每多这么多，干涉条纹复原一次。
+    definedIn: physics.quantum-mechanics.aharonov-bohm
+    anchor: def-flux-quantum
+  - id: physics.quantum-mechanics.flux-quantization
+    zh: |
+      磁通量量子化
+    en: |
+      flux quantization
+    brief: |
+      超导环的壁够厚，环里有一圈没有电流时，穿过这一圈的磁通量只能是$\frac h{2e}$的整数倍，$2e$是每对电子电荷的大小。
+    definedIn: physics.quantum-mechanics.aharonov-bohm
+    anchor: thm-flux-quantization

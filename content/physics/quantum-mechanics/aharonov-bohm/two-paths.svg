@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 340" width="660" height="340" font-size="14" fill="currentColor">
+  <!-- 磁环竖着切开：两个截面的圆心 (270,150)、(270,290)，磁体半径 24，外裹超导体到半径 36。两路关于 y = 150 对称，中点在 y = 80 和 y = 220。
+       条纹间距 24，右列比左列高 8；浓淡都按 exp(−(y−150)²/(2·30²))。 -->
+  <g fill="none" stroke="currentColor" stroke-width="12" stroke-opacity="0.35">
+    <circle cx="270" cy="150" r="30"/>
+    <circle cx="270" cy="290" r="30"/>
+  </g>
+  <g fill="var(--accent, #2563eb)" fill-opacity="0.18" stroke="var(--accent, #2563eb)" stroke-width="1.5">
+    <circle cx="270" cy="150" r="24"/>
+    <circle cx="270" cy="290" r="24"/>
+  </g>
+  <circle cx="270" cy="150" r="4" fill="var(--accent, #2563eb)"/>
+  <path d="M261 281L279 299M279 281L261 299" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2"/>
+  <g fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M48 150Q274 10 500 150"/>
+    <path d="M48 150Q274 290 500 150"/>
+  </g>
+  <path d="M181.3 91.7L171.1 99.7L168.4 90ZM380.2 95.4L367.3 97.1L369.9 87.4ZM181.3 208.3L168.4 210L171.1 200.3ZM380.2 204.6L369.9 212.6L367.3 202.9Z"/>
+  <circle cx="48" cy="150" r="5"/>
+  <path d="M500 56L500 244" fill="none" stroke="currentColor" stroke-width="3"/>
+  <g fill="var(--accent, #2563eb)">
+    <rect x="520" y="72" width="36" height="12" fill-opacity="0.06"/>
+    <rect x="520" y="96" width="36" height="12" fill-opacity="0.28"/>
+    <rect x="520" y="120" width="36" height="12" fill-opacity="0.73"/>
+    <rect x="520" y="144" width="36" height="12" fill-opacity="1"/>
+    <rect x="520" y="168" width="36" height="12" fill-opacity="0.73"/>
+    <rect x="520" y="192" width="36" height="12" fill-opacity="0.28"/>
+    <rect x="520" y="216" width="36" height="12" fill-opacity="0.06"/>
+    <rect x="584" y="64" width="36" height="12" fill-opacity="0.03"/>
+    <rect x="584" y="88" width="36" height="12" fill-opacity="0.18"/>
+    <rect x="584" y="112" width="36" height="12" fill-opacity="0.57"/>
+    <rect x="584" y="136" width="36" height="12" fill-opacity="0.97"/>
+    <rect x="584" y="160" width="36" height="12" fill-opacity="0.87"/>
+    <rect x="584" y="184" width="36" height="12" fill-opacity="0.41"/>
+    <rect x="584" y="208" width="36" height="12" fill-opacity="0.1"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="48" y="180">源</text>
+    <text x="500" y="266">屏</text>
+    <text x="270" y="64">第一路</text>
+    <text x="124" y="236">第二路，穿过环心</text>
+    <text x="538" y="46">无磁通量</text>
+    <text x="602" y="46">有磁通量</text>
+    <text x="566" y="266">条纹</text>
+    <text x="422" y="72">路上没有磁场</text>
+  </g>
+  <text x="318" y="288">磁环的截面，</text>
+  <text x="318" y="312">外面裹着超导体</text>
+</svg>

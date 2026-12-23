@@ -1,0 +1,518 @@
+- id: p1
+  tier: easy
+  statement: |
+    两能级系统（two-level system）里，归一化的定态是$\ket1$和$\ket2$，前一个的能量高$\hbar\omega$。以它们为基，可观测量$A$的算符是
+
+    $$
+    \hat A=\begin{pmatrix}0&2\\2&0\end{pmatrix} ,
+    $$
+
+    不随时间变。开始时，系统处在${\frac1{\sqrt2}\bigl(\ket1+i\ket2\bigr)}$里。
+
+    用海森伯绘景（Heisenberg picture）来算。${\omega t=\frac\pi3}$时，$\hat A_{\mathrm H}(t)$第 1 行第 2 列的那个数，实部和虚部各是多少？这时$A$的平均是多少？依次填三个数，保留三位有效数字。
+  answer:
+    type: tuple
+    value: [1, sqrt(3), -sqrt(3)]
+  tolerance: { rel: 5.0e-3 }
+  hints:
+    - |
+      在定态这组基下，$\hat U(t)$是对角矩阵（diagonal matrix）。先算$\hat U^\dagger\hat A\hat U$，再在不动的状态里取平均。
+    - |
+      两个定态的能量记作$E_1$、$E_2$。第 1 行第 2 列多出的因子是$e^{i(E_1-E_2)t/\hbar}$，第 2 行第 1 列的是它的共轭。
+
+      状态的两个分量是$\frac1{\sqrt2}$和$\frac i{\sqrt2}$，写成左矢（bra）时，后一个要取共轭。
+    - |
+      ${E_1-E_2=\hbar\omega}$，所以第 1 行第 2 列的数是${2e^{i\pi/3}=1+i\sqrt3}$，实部是 1，虚部约是 1.73。
+
+      平均是两项之和：
+
+      $$
+      \frac12\cdot(1+i\sqrt3)\cdot i+\frac12\cdot(-i)(1-i\sqrt3)=-\sqrt3 .
+      $$
+
+      依次填 1.00、1.73、−1.73。
+  solution: |
+    两个能量记作$E_1$、$E_2$。$\hat U(t)$是对角矩阵，对角元是各自的$e^{-iE_nt/\hbar}$。$\hat U^\dagger$写在左边，对角元取共轭。乘出来，第 1 行第 2 列是
+
+    $$
+    2\,e^{i(E_1-E_2)t/\hbar}=2e^{i\pi/3}=1+i\sqrt3 .
+    $$
+
+    第 2 行第 1 列是${1-i\sqrt3}$，对角元仍是 0。
+
+    状态停在${\frac1{\sqrt2}(\ket1+i\ket2)}$。它的左矢（bra）的分量是$\frac1{\sqrt2}$、$-\frac i{\sqrt2}$。平均是
+
+    $$
+    \frac12\bigl[i(1+i\sqrt3)-i(1-i\sqrt3)\bigr]=-\sqrt3\approx-1.73 .
+    $$
+
+    让状态去变，算出来也是这个数。指数的正负号弄反，虚部和平均都会变号。
+
+- id: p2
+  tier: easy
+  statement: |
+    状态空间是有限维的。$\hat H$、$\hat A$、$\hat B$都是厄米算符，都不随时间变。时间演化算符（time evolution operator）是${\hat U(t)=e^{-i\hat Ht/\hbar}}$。
+
+    下标 H 表示海森伯绘景（Heisenberg picture）里的算符。提到的状态都已归一化，其间没有测量。
+
+    哪些说法总是成立？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        $\hat A$、$\hat B$不对易。那么在每一时刻$t$，$\hat A_{\mathrm H}(t)$和$\hat B_{\mathrm H}(t)$也不对易
+      - |
+        $\hat U(t)$由厄米算符$\hat H$得来。所以每一时刻，$\hat U(t)$自己也是厄米算符
+      - |
+        系统停在$\hat H$的一个本征态里。那么对每个$\hat A$，$\hat A_{\mathrm H}(t)$的平均都不随时间变，哪怕$\hat A_{\mathrm H}(t)$自己在变
+      - |
+        $\ket a$是$\hat A$的本征态。那么$\hat A_{\mathrm H}(t)$的本征态$\hat U(t)^\dagger\ket a$，和系统的状态满足同一个薛定谔方程
+      - |
+        给$\hat H$加上一个常数乘单位算符，也就是把能量的零点挪一下。那么海森伯绘景里的算符，一般会跟着变
+    value: [1, 3]
+  hints:
+    - |
+      A 把两个算符的对易子整个搬到海森伯绘景。B 看$\hat U(t)$的本征值是什么样的数。
+
+      C 换到薛定谔绘景里想。D 对$t$求一次导。E 看$\hat U^\dagger$和$\hat U$各多出什么因子。
+    - |
+      A：${\comm{\hat A_{\mathrm H}}{\hat B_{\mathrm H}}=\hat U^\dagger\comm{\hat A}{\hat B}\hat U}$。B：本征值是$e^{-iE_nt/\hbar}$。C：定态只差一个常数相位。
+
+      D：$\hat U(t)^\dagger$是$e^{+i\hat Ht/\hbar}$。E：常数记作$\varepsilon$，$\hat U$多出$e^{-i\varepsilon t/\hbar}$。
+    - |
+      A 对：酉算符有逆。$\hat U^\dagger\comm{\hat A}{\hat B}\hat U$要是 0，左右各乘回去，$\comm{\hat A}{\hat B}$就是 0，矛盾。
+
+      B 错：厄米算符的本征值是实数，$e^{-iE_nt/\hbar}$一般不是。
+
+      C 对：在薛定谔绘景里，状态只多出一个常数相位，平均不变。两种绘景的平均相同，所以这里也不变。
+
+      D 错：对$\hat U^\dagger\ket a$求导，得到的是${i\hbar\dv{}t(\hat U^\dagger\ket a)=-\hat H\hat U^\dagger\ket a}$，多一个负号。
+
+      E 错：$\hat U$多出的因子和$\hat U^\dagger$多出的互为共轭，乘起来是 1。所以选 A、C。
+  solution: |
+    选 A、C。
+
+    A 对：${\comm{\hat A_{\mathrm H}}{\hat B_{\mathrm H}}=\hat U^\dagger\comm{\hat A}{\hat B}\hat U}$。$\hat U$有逆，中间不是 0，整个就不是 0。
+
+    B 错：$\hat U(t)$是酉算符，本征值是$e^{-iE_nt/\hbar}$，模是 1，一般不是实数。例如${E_nt=\frac{\pi\hbar}2}$时，它是$-i$。
+
+    C 对：设能量是$E$，${\hat U\ket{\psi(0)}=e^{-iEt/\hbar}\ket{\psi(0)}}$。两边的相位抵消，
+
+    $$
+    \mel{\psi(0)}{\hat U^\dagger\hat A\hat U}{\psi(0)}=\mel{\psi(0)}{\hat A}{\psi(0)} .
+    $$
+
+    算符在变，它在这一个状态里的平均却不变。
+
+    D 错：${\hat U^\dagger=e^{i\hat Ht/\hbar}}$，求导得${i\hbar\dv{}t(\hat U^\dagger\ket a)=-\hat H\,\hat U^\dagger\ket a}$。状态往前走，算符的本征态往后走，差一个负号。
+
+    E 错：常数记作$\varepsilon$。它乘单位算符，和一切算符对易，$\hat U$只多出一个数$e^{-i\varepsilon t/\hbar}$。$\hat U^\dagger$多出它的共轭，乘起来是 1。挪动能量的零点，看得见的东西都不变。
+
+- id: p3
+  tier: medium
+  statement: |
+    LIGO 的一面镜子重$40.0\,\mathrm{kg}$，用细丝吊着，来回摆动，每秒$0.600$次。
+
+    有人想用它看变化很慢的信号：先量一次镜子的位置，隔$0.200\,\mathrm s$再量一次。他照例 2，把镜子当作不受力的，算出了两次的标准差至少是多少。可是这一次隔得久，细丝已经在往回拉。
+
+    把镜子的摆动当作谐振子，重新算。第一次量过以后，和第二次量之前，位置的两个标准差要是一样大，至少是多少？以$10^{-19}\,\mathrm m$为单位，保留三位有效数字。取${\hbar=1.0546\times10^{-34}\,\mathrm{J\cdot s}}$。
+  answer:
+    type: number
+    value: sqrt(1.0546e-34*sin(2*pi*0.600*0.200)/(2*40.0*2*pi*0.600))/1e-19
+    unit: |
+      $10^{-19}\,\mathrm m$
+  tolerance: { rel: 5.0e-3 }
+  hints:
+    - |
+      要比的仍是两个时刻的位置，仍旧先求它们的对易子。这一次$\hat x_{\mathrm H}(t)$用谐振子的那个式子。
+    - |
+      $\hat x$和自己对易，只剩$\hat p$那一项：
+
+      $$
+      \comm{\hat x}{\hat x\cos\omega t+\frac{\hat p}{m\omega}\sin\omega t}=\frac{i\hbar}{m\omega}\sin\omega t .
+      $$
+
+      ${\omega=2\pi\times0.600\,\mathrm{s^{-1}}}$，角度用弧度。
+    - |
+      ${\omega\approx3.770\,\mathrm{s^{-1}}}$，${\omega t\approx0.7540}$，正弦约是 0.6845。所以
+
+      $$
+      \sigma_x(0)\,\sigma_x(t)\ge\frac{\hbar\sin\omega t}{2m\omega}\approx2.394\times10^{-37}\,\mathrm{m^2} .
+      $$
+
+      两者相等时，开方得$4.89\times10^{-19}\,\mathrm m$。填 4.89。
+  solution: |
+    谐振子的${\hat x_{\mathrm H}(t)=\hat x\cos\omega t+\frac{\hat p}{m\omega}\sin\omega t}$，和${\hat x_{\mathrm H}(0)=\hat x}$的对易子是$\frac{i\hbar}{m\omega}\sin\omega t$。由一般的不确定关系，
+
+    $$
+    \sigma_x(0)\,\sigma_x(t)\ge\frac{\hbar|\sin\omega t|}{2m\omega} .
+    $$
+
+    代入数，${\omega\approx3.770\,\mathrm{s^{-1}}}$，${\sin\omega t\approx0.6845}$，右边约是$2.394\times10^{-37}\,\mathrm{m^2}$。两个标准差一样大时，至少约$4.89\times10^{-19}\,\mathrm m$。
+
+    当作不受力的，会得到 5.13，偏大。细丝往回拉，动量散开带来的位置差别被收回了一些。隔的时间比摆一次短得多时，正弦近似等于它的角度，两种算法就没有差别了。
+
+- id: p4
+  tier: medium
+  statement: |
+    把一个铷-87 原子放在光晶格（optical lattice）里。光晶格是激光叠成的一排小坑，每个坑近似是一个谐振子，每秒振动$6.00\times10^4$次。原子处在其中一个坑的基态，只看沿这一排的方向。
+
+    实验的人想让原子放开以后散得慢一些。他先把激光突然减弱，坑深剩下$\frac19$，振动的频率跟着剩下$\frac13$，坑的中心不动。等上新的周期的四分之一，再把激光突然全部关掉。原子飞$10.0\,\mathrm{ms}$，拍一张照片。
+
+    同样做许多次，照片上原子的位置，标准差是多少微米？保留三位有效数字。两次改变激光都当作一瞬间，飞的时候不受力。原子的质量取$1.443\times10^{-25}\,\mathrm{kg}$，${\hbar=1.0546\times10^{-34}\,\mathrm{J\cdot s}}$。
+  answer:
+    type: number
+    value: sqrt(1.0546e-34/(2*1.443e-25*2*pi*6.00e4))*sqrt(9+(2*pi*2.00e4*0.0100)^2)/1e-6
+    unit: |
+      $\mu\mathrm m$
+  tolerance: { rel: 5.0e-3 }
+  hints:
+    - |
+      状态一直停在旧坑的基态，要推的是算符。先在新坑里推四分之一周期，再不受力地推$10.0\,\mathrm{ms}$。
+    - |
+      新的角频率记作$\omega_2$。四分之一周期时余弦是 0，正弦是 1，这一刻的两个算符是
+
+      $$
+      \hat x_1=\frac{\hat p}{m\omega_2},\qquad \hat p_1=-m\omega_2\hat x .
+      $$
+
+      再飞时间$T$，位置的算符是${\hat x_1+\frac Tm\hat p_1}$。
+    - |
+      照片上的位置，算符是${\frac{\hat p}{m\omega_2}-\omega_2T\,\hat x}$，$\hat x$、$\hat p$是开始时的。旧坑的基态里，${\sigma_x=\sigma_0=\sqrt{\frac\hbar{2m\omega_1}}\approx31.13\,\mathrm{nm}}$，${\sigma_p=m\omega_1\sigma_0}$。
+
+      交叉的一项平均是 0，所以
+
+      $$
+      \sigma=\sigma_0\sqrt{\Bigl(\frac{\omega_1}{\omega_2}\Bigr)^2+(\omega_2T)^2} .
+      $$
+
+      ${\frac{\omega_1}{\omega_2}=3}$，${\omega_2T\approx1256.6}$，前一项可以不计。结果约$39.1\,\mu\mathrm m$，填 39.1。
+  solution: |
+    开始的状态是旧坑的基态，角频率${\omega_1=2\pi\times6.00\times10^4\,\mathrm{s^{-1}}}$，标准差${\sigma_0=\sqrt{\frac\hbar{2m\omega_1}}\approx31.13\,\mathrm{nm}}$，动量的标准差是$m\omega_1\sigma_0$。
+
+    新坑的角频率是${\omega_2=\frac{\omega_1}3}$。过了四分之一周期，
+
+    $$
+    \hat x_1=\frac{\hat p}{m\omega_2},\qquad \hat p_1=-m\omega_2\hat x .
+    $$
+
+    位置和动量对换了角色。原子的位置原来散得很窄，这时就成了动量散得很窄。
+
+    激光关掉以后不受力。飞了${T=10.0\,\mathrm{ms}}$，位置的算符是
+
+    $$
+    \hat x_1+\frac Tm\hat p_1=\frac{\hat p}{m\omega_2}-\omega_2T\,\hat x .
+    $$
+
+    基态的波函数取实数值，左右对称，两项的交叉没有贡献。所以
+
+    $$
+    \sigma=\sigma_0\sqrt{3^2+(\omega_2T)^2}\approx31.13\,\mathrm{nm}\times1256.6\approx39.1\,\mu\mathrm m .
+    $$
+
+    要是直接关掉激光，标准差约是${\sigma_0\omega_1T\approx117\,\mu\mathrm m}$，是现在的 3 倍。先松一松，等它胀开，再放手，原子就散得慢。
+
+    真实的坑不严格是抛物线。原子胀到近 0.1 微米宽时，已经碰到坑边不像抛物线的地方，效果会比算出的差一些。
+
+- id: p5
+  tier: hard
+  statement: |
+    （1）讲解说，$\hat H$厄米，$e^{-i\hat Ht/\hbar}$就是酉算符。现在反过来问。
+
+    $\hat K$是有限维空间里的一个算符，没有说它厄米。只知道对每个实数$t$，${\hat V(t)=e^{-i\hat Kt/\hbar}}$都是酉算符（unitary operator）。证明$\hat K$厄米。
+
+    （2）证明讲解里守恒量的那条定理。设$\hat H$、$\hat Q$都不随时间变，有一组正交规范基，每个基矢同时是两者的本征态。证明$\hat Q_{\mathrm H}(t)$和$\hat Q$作用在每个基矢上，结果相同。
+
+    再证明一句反过来的话：状态空间是有限维时，如果${\hat Q_{\mathrm H}(t)=\hat Q}$对每个$t$都成立，$Q$就是守恒量。
+
+    （3）宽$a$的无限深方势阱里，$\hat Q$问「粒子在不在左边四分之一」。[时间演化与守恒量](lesson:physics.quantum-mechanics.time-evolution)说过，凡是两种次序都能作用的状态，$\hat Q$和$\hat H$都交换。照海森伯运动方程的样子写，$\hat Q_{\mathrm H}$的变化率是 0。可是那一节又说，$\psi_1$、$\psi_2$各一半时，粒子落在左边四分之一的概率来回变。
+
+    求$\hat Q_{\mathrm H}(t)$在$\psi_1$、$\psi_2$之间的矩阵元（matrix element）。上面那句「变化率是 0」错在哪里？
+  hints:
+    - |
+      （1）把${\hat V^\dagger\hat V=1}$两边对$t$求导。（2）让$\hat U^\dagger\hat Q\hat U$一步一步作用在基矢上。反过来那句，也对$t$求导。
+
+      （3）$\hat U$作用在$\psi_1$、$\psi_2$上，只各乘一个相位。
+    - |
+      （1）${(e^A)^\dagger=e^{A^\dagger}}$对任意方阵都成立，不要求厄米。求导以后取${t=0}$。
+
+      （2）${\hat U\ket{e_n}=e^{-iE_nt/\hbar}\ket{e_n}}$，$\hat Q$再乘上$q_n$。
+
+      （3）要算${\int_0^{a/4}\psi_1\psi_2\,\dd x}$，用${\sin2u=2\sin u\cos u}$。再看$\hat Q\psi_2$在不在$\hat H$的定义域里。
+    - |
+      （1）${\hat V^\dagger=e^{i\hat K^\dagger t/\hbar}}$。把${\hat V^\dagger\hat V=1}$对$t$求导，再取${t=0}$。这时两个因子都是 1，得到
+
+      $$
+      \frac i\hbar\hat K^\dagger-\frac i\hbar\hat K=0 .
+      $$
+
+      所以${\hat K^\dagger=\hat K}$，$\hat K$厄米。
+
+      （2）设${\hat Q\ket{e_n}=q_n\ket{e_n}}$，${\hat H\ket{e_n}=E_n\ket{e_n}}$。依次作用，
+
+      $$
+      \hat U^\dagger\hat Q\hat U\ket{e_n}=\hat U^\dagger\hat Q\,e^{-iE_nt/\hbar}\ket{e_n}=q_n\,e^{-iE_nt/\hbar}\,\hat U^\dagger\ket{e_n}=q_n\ket{e_n} .
+      $$
+
+      最后一步，$\hat U^\dagger$乘上$e^{iE_nt/\hbar}$，相位抵消。右边就是$\hat Q\ket{e_n}$。
+
+      反过来，$\hat Q_{\mathrm H}(t)$不变，导数是 0。$\hat Q$不随时间变，所以由海森伯运动方程，${\comm{\hat H}{\hat Q_{\mathrm H}}=0}$。取${t=0}$，$\hat H$和$\hat Q$对易。有限维时，这就是说$Q$守恒。
+
+      （3）${\hat U\psi_n=e^{-iE_nt/\hbar}\psi_n}$，所以矩阵元是$Q_{12}\,e^{i(E_1-E_2)t/\hbar}$，$Q_{12}$是开始时的。令${u=\frac{\pi x}a}$，
+
+      $$
+      Q_{12}=\frac2a\int_0^{a/4}\sin\frac{\pi x}a\sin\frac{2\pi x}a\,\dd x=\frac4\pi\int_0^{\pi/4}\sin^2u\cos u\,\dd u=\frac{\sqrt2}{3\pi}\approx0.150 .
+      $$
+
+      它不是 0，${E_1\ne E_2}$，所以矩阵元一直在转，$\hat Q_{\mathrm H}(t)$在变。$Q$不是守恒量。
+
+      毛病在于，「变化率是 0」只在两种次序都能作用的状态上才能那样写。$\psi_2$在${x=\frac a4}$处正好最高，剪去右边，得到的$\hat Q\psi_2$在那里突然断开。它不在$\hat H$的定义域里，$\hat H\hat Q\psi_2$没有意义。
+
+      $\psi_1$在切口处也不是 0，一样不行。要问的正是$\psi_1$、$\psi_2$这样的状态，那句话却管不到它们。所以无穷维时，不能只看交换不交换。要去找共同的本征态作基，本征态不够用时，就把读数分段去问。
+  reference: |
+    （1）在$t=0$求导，$\hat K^\dagger=\hat K$。也可以用$\hat V(-t)=\hat V(t)^{-1}=\hat V(t)^\dagger$再比较指数的导数。只在一个$t$酉不够，例如$e^{-i\hat Kt/\hbar}$在某一刻恰好是 1 而$\hat K$不厄米（不要求答出）。
+
+    （2）作用在基矢上直接算。反过来：导数为 0，取$t=0$。用别的$t$也行，因为$\hat U^\dagger\comm{\hat H}{\hat Q}\hat U=0$。
+
+    （3）$Q_{12}=\frac{\sqrt2}{3\pi}\approx0.150$，矩阵元$Q_{12}e^{i(E_1-E_2)t/\hbar}$。$\psi_1$、$\psi_2$各一半时概率是$0.170+0.150\cos$，在 0.02 和 0.32 之间，和 time-evolution 说的一致。$\hat Q\psi_n$在切口处一般断开，不在$\hat H$的定义域里。能说出「式子只在两种次序都能作用的状态上成立，而那些状态不够用来判断」就算完整。
+
+- id: p6
+  tier: hard
+  statement: |
+    （1）设$\hat A$、$\hat B$是有限维空间里的两个算符。证明
+
+    $$
+    e^{\hat A}\hat B\,e^{-\hat A}=\hat B+\comm{\hat A}{\hat B}+\frac1{2!}\comm{\hat A}{\comm{\hat A}{\hat B}}+\frac1{3!}\comm{\hat A}{\comm{\hat A}{\comm{\hat A}{\hat B}}}+\cdots .
+    $$
+
+    下面把它形式地用到直线上的粒子，不管收敛和定义域。
+
+    （2）取${\hat A=\frac{i\hat Ht}\hbar}$，${\hat H=\frac{\hat p^2}{2m}}$。右边加到第几项就停了？得到什么？
+
+    （3）取${\hat H=\frac\kappa2(\hat x\hat p+\hat p\hat x)}$，$\kappa$是正的常数，单位是每秒。求$\hat x_{\mathrm H}(t)$、$\hat p_{\mathrm H}(t)$，并用两条办法检查：同一时刻的对易子对不对，满不满足海森伯运动方程。
+
+    （4）照（3）变化，开始时位置和动量的标准差是$\sigma_x$、$\sigma_p$。以后各是多少？乘积呢？要把动量的标准差压到原来的一半，得等多久？
+
+    换成（2）的粒子，设开始时的波函数取实数值。它的两个标准差以后怎样变，乘积呢？
+  hints:
+    - |
+      （1）在指数里放一个参数，${\hat f(s)=e^{s\hat A}\hat B\,e^{-s\hat A}}$，看它对$s$的各阶导数。
+
+      （2）（3）先算$\hat H$和$\hat x$、$\hat p$的对易子，再看继续套下去会怎样。（4）算符只乘了一个数时，标准差怎样变？
+    - |
+      （1）${\hat f'(s)=\comm{\hat A}{\hat f(s)}}$。
+
+      （2）第二层对易子里只剩$\hat p$和$\hat p^2$。（3）${\comm{\hat x\hat p+\hat p\hat x}{\hat x}=-2i\hbar\hat x}$，${\comm{\hat x\hat p+\hat p\hat x}{\hat p}=2i\hbar\hat p}$。
+
+      （4）实的波函数，${\hat x\hat p+\hat p\hat x}$的平均是 0。
+    - |
+      （1）令${\hat f(s)=e^{s\hat A}\hat B\,e^{-s\hat A}}$。$\hat A$和$e^{\pm s\hat A}$对易，求导得
+
+      $$
+      \hat f'(s)=\hat A\hat f(s)-\hat f(s)\hat A=\comm{\hat A}{\hat f(s)} .
+      $$
+
+      再求一次导，就再套一层$\hat A$。所以在${s=0}$处，求几阶导数，$\hat B$外面就套几层$\hat A$。
+
+      $e^{s\hat A}$、$e^{-s\hat A}$的每个矩阵元，都是$s$的处处收敛的幂级数（power series）。有限个相乘、相加以后仍是这样，所以$\hat f(s)$等于它自己在${s=0}$处的泰勒级数（Taylor series）。取${s=1}$，就是要证的式子。
+
+      （2）${\comm{\hat H}{\hat x}=-\frac{i\hbar}m\hat p}$，所以第一层是${\frac{it}\hbar\cdot\bigl(-\frac{i\hbar}m\hat p\bigr)=\frac tm\hat p}$。$\hat p$和$\hat H$对易，第二层起全是 0。
+
+      右边到第二项就停了，得${\hat x_{\mathrm H}(t)=\hat x+\frac tm\hat p}$，和讲解一样。
+
+      （3）先看$\hat x$。由${\comm{\hat p}{\hat x}=-i\hbar}$，
+
+      $$
+      \comm{\hat x\hat p+\hat p\hat x}{\hat x}=\hat x\comm{\hat p}{\hat x}+\comm{\hat p}{\hat x}\hat x=-2i\hbar\hat x .
+      $$
+
+      所以第一层是${\frac{it}\hbar\cdot\frac\kappa2\cdot(-2i\hbar)\hat x=\kappa t\,\hat x}$。每多套一层，就再乘一个$\kappa t$。各项加起来，
+
+      $$
+      \hat x_{\mathrm H}(t)=\Bigl(1+\kappa t+\frac{(\kappa t)^2}{2!}+\cdots\Bigr)\hat x=e^{\kappa t}\hat x .
+      $$
+
+      $\hat p$的对易子符号相反，每层乘$-\kappa t$，所以${\hat p_{\mathrm H}(t)=e^{-\kappa t}\hat p}$。
+
+      检查：两个倍数相乘是 1，${\comm{\hat x_{\mathrm H}}{\hat p_{\mathrm H}}=\comm{\hat x}{\hat p}=i\hbar}$。海森伯运动方程给出${\dv{}t\hat x_{\mathrm H}=\kappa\hat x_{\mathrm H}}$，${\dv{}t\hat p_{\mathrm H}=-\kappa\hat p_{\mathrm H}}$，两个式子都满足。
+
+      （4）状态不动，算符只乘了一个数，标准差就乘上同一个数。它们变成$e^{\kappa t}\sigma_x$、$e^{-\kappa t}\sigma_p$，乘积不变。要${e^{-\kappa t}=\frac12}$，等${t=\frac{\ln2}\kappa}$。动量压到一半，位置就放宽到 2 倍。
+
+      换成不受力的粒子，$\sigma_p$不变。实的波函数，交叉的一项是 0，所以
+
+      $$
+      \sigma_x(t)=\sqrt{\sigma_x^2+\frac{t^2}{m^2}\sigma_p^2} ,
+      $$
+
+      只增不减，乘积也越来越大。同样是让算符线性地变，前一种只伸缩，后一种把$\hat p$掺进了$\hat x$，多出来的宽度就从这里来。
+  reference: |
+    （1）$\hat f^{(k)}(0)$是$k$层对易子；要说明$\hat f$等于自己的泰勒级数（元素是整函数，或余项估计）。不提收敛扣一点。也可以对$\hat f$和右边的级数都验证同一个线性微分方程、同一个初值，用唯一性。
+
+    （2）停在第二项，$\hat x+\frac tm\hat p$。
+
+    （3）$e^{\kappa t}\hat x$、$e^{-\kappa t}\hat p$。
+
+    （4）乘积不变，$t=\frac{\ln2}\kappa$。自由粒子：$\sigma_p$不变，$\sigma_x$按双曲线涨。这个$\hat H$就是产生压缩状态的那一种（一般的不确定关系例 1 里的状态由真空这样变来），不要求答出。
+
+- id: p7
+  tier: thinking
+  statement: |
+    海森伯方程和牛顿方程长得一样。有人据此说：「量子力学就是经典力学，只是把字母换成不对易的算符。先照牛顿解出$x(t)$，它由开始时的$x_0$、$p_0$表出。再给这两个字母戴上帽子就行。」
+
+    （1）真实的离子阱不严格是抛物线。设${V=\frac12m\omega^2x^2+\beta x^4}$，${\beta\ne0}$。写出$\hat x_{\mathrm H}$、$\hat p_{\mathrm H}$的方程。
+
+    里面有$\hat x_{\mathrm H}^3$。求它的变化率，和经典的$\frac{3x^2p}m$比一比。照那个人的办法，直接把$x^2p$写成$\hat x^2\hat p$，行不行？
+
+    （2）再看理想的抛物线。这时算符的确解得和牛顿一样，那个人的办法总该没有毛病了吧。
+
+    [量子谐振子：级数解法](lesson:physics.quantum-mechanics.oscillator-series)开头那个阱里的铍离子，可以用激光送进第一激发态（first excited state）。设想用许多个经典的小球来冒充它。每个小球有确定的$x_0$、$p_0$，各照牛顿来回振动，谁也不碰谁。小球怎样撒，随你安排。
+
+    要求是，任何时刻去拍照，小球位置的分布，都和离子的$|\psi_1|^2$一样。已知${|\psi_1|^2=\frac{2x^2}{\sqrt\pi\,\ell^3}e^{-x^2/\ell^2}}$，$\ell$是特征长度。它在正中间是 0。
+
+    看正中间很窄的一段${|x|<\varepsilon\ell}$。离子落在里面的概率，约和$\varepsilon$的几次方成正比？
+
+    小球呢？每个小球要是在动，每个周期都要两次穿过中心。由此说明，怎样撒都不行。
+
+    （3）换成基态，小球冒充得了吗？
+
+    （4）那么量子力学比经典力学多了什么？只多在方程里吗？你会怎样改写那个人的话？
+  hints:
+    - |
+      （1）三个相乘的算符，照乘积的法则求导，次序不能动。再问$\hat x^2\hat p$厄米不厄米。
+
+      （2）一个小球在中间那一段里待多久，和$\varepsilon$是什么关系？（3）让$x_0$、$p_0$各自独立地照钟形撒。（4）把（2）和（3）比一比，方程换过没有？
+    - |
+      （1）得到${\frac1m(\hat x^2\hat p+\hat x\hat p\hat x+\hat p\hat x^2)}$，都带下标 H。
+
+      （2）振幅记作$R\ell$，先看${R\ge\varepsilon}$的小球。它待在中间那一段的时间，占整个周期的$\frac2\pi\arcsin\frac\varepsilon R$，不少于$\frac{2\varepsilon}{\pi R}$。
+
+      （3）两个独立的正态随机变量（normal random variable），乘常数再相加，仍是[正态的](lesson:math.probability.moment-generating-functions#thm-normal-sum)，方差相加。
+    - |
+      （1）方程是
+
+      $$
+      \dv{}t\hat x_{\mathrm H}=\frac{\hat p_{\mathrm H}}m,\qquad \dv{}t\hat p_{\mathrm H}=-m\omega^2\hat x_{\mathrm H}-4\beta\hat x_{\mathrm H}^3 .
+      $$
+
+      $\hat x_{\mathrm H}^3$是三个因子相乘，依次求导，变化率是${\frac1m(\hat x_{\mathrm H}^2\hat p_{\mathrm H}+\hat x_{\mathrm H}\hat p_{\mathrm H}\hat x_{\mathrm H}+\hat p_{\mathrm H}\hat x_{\mathrm H}^2)}$。
+
+      经典的三项相同，合成$3x^2p$。算符的三项次序不同，不能都写成$\hat x^2\hat p$。$\hat x^2\hat p$挪到内积左边，次序倒过来成了$\hat p\hat x^2$，两者差$2i\hbar\hat x$，所以它连厄米都不是。
+
+      可见「戴上帽子」不是一句说得清的话。经典的解里，$x_0$和$p_0$一乘起来，先写哪个就要另外交代。势能至多二次时，解是$x_0$、$p_0$的一次式，才没有这个麻烦。
+
+      （2）离子一边：中间那一段里，$|\psi_1|^2$不超过$\frac{2x^2}{\sqrt\pi\,\ell^3}$，积分得概率不超过$\frac4{3\sqrt\pi}\varepsilon^3$。$\varepsilon$很小时，它约和$\varepsilon^3$成正比。$\psi_1$是定态，所以每一时刻都是这个数。
+
+      小球一边：设振幅是$R\ell$。每个周期里，它在中间那一段的时间至少占$\frac{2\varepsilon}{\pi R}$，${R<\varepsilon}$的一直在里面，更不用说。
+
+      总能取一个够大的数$R_0$，使至少一半的小球${R\le R_0}$。题目要求，小球在中间那一段的比例，每一刻都等于离子的概率。所以对时间平均以后，两者也该相等。可是对时间平均，中间那一段里的小球，至少占${\frac12\cdot\frac{2\varepsilon}{\pi R_0}=\frac\varepsilon{\pi R_0}}$，和$\varepsilon$成正比。
+
+      $R_0$由怎样撒定下，和$\varepsilon$无关。$\varepsilon$取得很小时，$\varepsilon^3$的倍数比$\varepsilon$的倍数小，两边对不上。所以怎样撒都不行。
+
+      道理很简单。小球要来回振动，就得穿过中心，总有一些正在中心附近。离子在两边都找得到，在中心附近却几乎找不到。它不能想成一个来回穿过中心的小球。
+
+      （3）冒充得了。基态里，位置是标准差$\frac\ell{\sqrt2}$的钟形，动量是标准差$\frac\hbar{\sqrt2\,\ell}$的钟形。让每个小球的$x_0$、$p_0$互相独立，各照这两个钟形撒。
+
+      $t$时刻的位置是${x_0\cos\omega t+\frac{p_0}{m\omega}\sin\omega t}$，仍是钟形。$\frac{p_0}{m\omega}$的标准差也是$\frac\ell{\sqrt2}$，所以方差是
+
+      $$
+      \frac{\ell^2}2\cos^2\omega t+\frac{\ell^2}2\sin^2\omega t=\frac{\ell^2}2 ,
+      $$
+
+      每一刻都和基态的一样。只拍位置，分不出来。
+
+      （4）第（2）问和第（3）问用的是同一个方程，一个冒充不了，一个冒充得了。所以多出来的东西不只在方程里，还在状态里。
+
+      小球的$x_0$、$p_0$是两个同时有的数，只是我们不知道。$\hat x$、$\hat p$不对易。一般的状态，不能看成位置和动量各有定值、照某个分布撒开。基态恰好装得像，$\psi_1$就装不像。
+
+      可以这样改写：「势能至多二次时，算符走的路和牛顿的一样。更高次时，连次序都要另外小心。同样的方程，配上量子的状态，给出的分布，经典的小球不一定给得出。」说法不必和这里一样。
+  reference: |
+    （1）方程；$\dv{}t\hat x^3=\frac1m(x^2p+xpx+px^2)=\frac3m\hat x\hat p\hat x$。$\hat x^2\hat p-\hat p\hat x^2=2i\hbar\hat x$。「取平均以后$\expval{x^3}\ne\expval x^3$」在时间演化与守恒量讲过，答到也好，不能代替次序问题。
+
+    （2）量子$\le\frac4{3\sqrt\pi}\varepsilon^3$；经典至少$\frac\varepsilon{\pi R_0}$。具体一点：平均振幅平方是$3\ell^2$，由马尔可夫不等式至少一半小球$R\le\sqrt6$，$\varepsilon=0.3$时量子不超过 0.0203，经典至少 0.039。振幅为 0 的小球一直在中心，也算在内。要用到「每一时刻都一样，所以可以对时间平均」。另一条路：各时刻在$x=0$的密度都是 0，逼得相平面上过原点的每条直线上都没有小球。
+
+    （3）独立正态，方差不变。
+
+    （4）开放。要点是状态里$x$、$p$没有联合的分布可撒；方程相同不等于理论相同。「多了概率」不够，小球也有概率。
+
+    史实：1996 年美国国家标准与技术研究院的一组，用铍离子的第一激发态，量出的维格纳函数在原点是负的，正是（2）的定量说法。不要求答出。
+
+- id: p8
+  tier: thinking
+  statement: |
+    20 世纪 70 年代，物理学家想用很重的金属棒探测引力波，担心例 2 的极限会挡在前面。布拉金斯基（Vladimir Braginsky）等人指出，这个极限绕得过去，关键在于挑一个合适的量去量。
+
+    这里说的测量都是理想的。读出一个量以后，紧接着再读一次，读数不变。
+
+    （1）不受力的镜子，换成反复量动量。用不同时刻的对易子说明，第一次量得再准，也不会使以后动量的读数散开。位置为什么不行？
+
+    （2）引力波经过时，设镜子受到一个恒力$F$。两次量动量，看得出来吗？看得有多准，受不受例 2 那种限制？
+
+    （3）镜子挂在弹簧上，成了谐振子，动量还行吗？找出一个可以反复量的量。允许这个量的规定里含时间，例如$\cos\omega t$。
+
+    一般地说，在选定的几个时刻反复量$A$，要$\hat A_{\mathrm H}$满足什么，才不会自己打乱自己？它非得是守恒量不可吗？
+
+    （4）有人说，这样就违反了不确定关系（uncertainty principle）。你怎样回答？
+
+    （5）2015 年底上天的 LISA 探路者，舱里浮着两个$1.93\,\mathrm{kg}$的金铂方块，用激光盯着两者的距离。设想隔$1000\,\mathrm s$，给其中一块量两次位置。它的仪器大约分得清$10^{-14}\,\mathrm m$（暂找不到来源）。它需要先想办法绕开标准量子极限吗？
+  hints:
+    - |
+      （1）写出$\hat p_{\mathrm H}(0)$、$\hat p_{\mathrm H}(t)$。（2）受恒力时，$\hat p_{\mathrm H}(t)$里多出的是算符还是数？
+
+      （3）试着把$\hat x$和$\hat p$按时间变化地配起来，使它在海森伯绘景里停住。（4）量准了一个，另一个怎样了？（5）把数代进例 2 的式子。
+    - |
+      （1）${\hat p_{\mathrm H}(t)=\hat p}$。（2）${\hat p_{\mathrm H}(t)=\hat p+Ft}$。
+
+      （3）看${\hat X(t)=\hat x\cos\omega t-\frac{\hat p}{m\omega}\sin\omega t}$。能量也值得想一想。（4）不确定关系管的是同一时刻的哪两个量？
+    - |
+      （1）${\hat p_{\mathrm H}(t)=\hat p}$，各个时刻是同一个算符，彼此对易。第一次读过以后，动量落在很窄的一段里，状态就停在那里。下一次去问的又是同一个算符，读数还在这一段里。
+
+      位置不行。${\comm{\hat x_{\mathrm H}(0)}{\hat x_{\mathrm H}(t)}=\frac{i\hbar t}m}$，不是 0。第一次把位置量准，动量就散得很开，过一会儿，散开的动量又变成散开的位置。
+
+      （2）看得出来。${\hat p_{\mathrm H}(t)=\hat p+Ft}$，多出的$Ft$是一个数。它和$\hat p$照样对易，两次的读数正好差$Ft$。
+
+      两次读数都取得很准时，差也就很准，原则上没有例 2 那样的下限。位置的读数里混进了动量的散开，动量的读数里没有混进什么。这要仪器真的只读动量，做起来并不容易。
+
+      （3）谐振子的${\hat p_{\mathrm H}(t)=\hat p\cos\omega t-m\omega\hat x\sin\omega t}$，掺进了$\hat x$，一般的时刻不行。取
+
+      $$
+      \hat X(t)=\hat x\cos\omega t-\frac{\hat p}{m\omega}\sin\omega t ,
+      $$
+
+      把$\hat x$、$\hat p$都换成 H 的，代入讲解的式子，得${\hat X_{\mathrm H}(t)=\hat x(\cos^2\omega t+\sin^2\omega t)=\hat x}$，停住了。它的规定随钟在变，读数却可以反复去问。
+
+      能量也行，它是守恒量，${\hat H_{\mathrm H}=\hat H}$。
+
+      一般的条件是：在要量的那几个时刻，各个$\hat A_{\mathrm H}$两两对易（无穷维时照相容的办法判断）。这样，先前量的一次，不会把以后的读数打乱。不必是守恒量，$\hat X(t)$的规定里就含时间，算不上守恒量。
+
+      只在几个挑好的时刻量，也可能够。谐振子每隔半个周期，$\hat x_{\mathrm H}$只变一个符号，那几个时刻的位置彼此对易，也可以反复量。
+
+      （4）没有违反。不确定关系说的是同一时刻的$\hat x$和$\hat p$。把动量量得很准，位置就散得很开，乘积照样不小于$\frac\hbar2$。
+
+      账一分也没有少付，只是记在位置上。位置散得再开，也不会跑回动量的读数里来。谐振子也一样，付账的是和$\hat X$配对的那个量。
+
+      例 2 的极限，来自一种特定的量法。镜子当作自由的，隔一会儿量两次位置，两次要一样准。换一种量法，它就不一定挡在那里。所以它不是不确定关系本身。
+
+      （5）例 2 的式子给出
+
+      $$
+      \sqrt{\frac{\hbar t}{2m}}=\sqrt{\frac{1.0546\times10^{-34}\times1000}{2\times1.93}}\,\mathrm m\approx1.7\times10^{-16}\,\mathrm m .
+      $$
+
+      仪器分得清的，是它的几十倍。先挡在前面的是仪器和别的干扰，不是量子力学，不必急着绕。
+
+      LIGO 就不同了。它分得清的挪动，已经和例 2 的极限差不多大。
+
+      2024 年，LIGO 报告说，在一段频率上，量子的那一份起伏已经低于标准量子极限。它没有去量动量，读的仍是镜子的位置。办法是在不同的频率上，把光的不同的量压窄。
+  reference: |
+    （1）$\comm{\hat p_{\mathrm H}(0)}{\hat p_{\mathrm H}(t)}=0$。动量读数连续，照分段的说法。
+
+    （2）$\Delta p=Ft$，数不是算符。引力波对自由质量的作用严格说是潮汐力，这里当恒力是简化。
+
+    （3）$\hat X$（正交分量）或能量，或相隔半个周期的位置。条件：$\comm{\hat A_{\mathrm H}(t_1)}{\hat A_{\mathrm H}(t_2)}=0$对所选时刻成立。守恒量是充分的，不是必要的。$\hat X$的配对是$\hat p\cos\omega t+m\omega\hat x\sin\omega t$，海森伯绘景里停在$\hat p$。能量可以反复量，但是力改变它的方式和相位有关，不适合看弱力，不要求答出。
+
+    （4）同一时刻$\sigma_x\sigma_p\ge\frac\hbar2$照样成立；代价落在不去量的那个量上。
+
+    （5）$1.65\times10^{-16}$ m，约是仪器的六十分之一。
+
+    史实：布拉金斯基、沃龙佐夫 1974 年前后；「量子非破坏测量」（quantum nondemolition measurement）的名字在 70 年代末；凯夫斯、索恩等 1980 年的综述。LISA 探路者 2015 年 12 月 3 日发射。2024 年的结果用随频率变的压缩光，几十赫兹附近。LIGO 灵敏度用的是振幅谱密度，和这里两次读数的估法不能逐位比较。
