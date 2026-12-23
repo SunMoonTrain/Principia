@@ -3162,6 +3162,11 @@ math.analysis.completeness:
     - 句子和链接：`einstein-solid` 误区 1 改成「原子的位置仍旧散开，平均动能也不是 0」；`uncertainty-wave-packets` 的「能量有下限」指到 `hydrogen-energy-levels` 的证明；`chemical-potential` 第 8 题、`thermodynamic-potentials` 第 4 题改指 `photon-gas`；`phase-transitions` 改指「连续相变」的锚点；`continuous-distributions` 给「那一节说过」加了链接。
     - 「有效势」「离心项」不在量子力学的表里另立（我定的）：`central-potentials` 写明是从经典力学借来的名字，已经链到力学的定义。
     - 补标的扫描脚本原来先去掉公式再找，名字里带公式的词（$\delta$势阱、$T^3$定律）和简称（垒、势箱、够好）都漏掉；另写脚本补扫出 14 处。以后扫的时候带上这两样。
+- 批次 31、32（2026-12-23 你定的范围，两批同时写）：
+  - 批次 31：量子力学剩下的 27 节、热学剩下的 3 节；批次 32：微分几何剩下的 15 节、广义相对论剩下的 18 节。四份决定稿在 `docs/decisions/batch-31-*.md`、`batch-32-*.md`，各由没参与起草的会话核过一遍，共改了 74 处；你当天都照推荐批了。
+  - 新建八节（写成 `written` 以后撤不回），全站 726 节：量子力学 `composite-systems`「两个系统合起来」、`bloch-electrons`「能带中的电子与有效质量」、`spin-orbit-coupling`「自旋-轨道耦合」，热学 `white-dwarfs`「白矮星与钱德拉塞卡极限」，微分几何 `tensor-covariant-derivative`「张量的协变导数」、`integration-on-manifolds`「定向与流形上的积分」，广义相对论 `gravitational-wave-sources`「引力波的产生与双星并合」、`gravitational-lensing`「引力透镜」。批次 31 变成 34 节、8 波，批次 32 变成 37 节、14 波。
+  - 同一天落盘的还有：标题改 2 节，goal 改 21 节，前置改 39 节。已写的小节层级一节不变，没有多余前置。
+  - 篇幅照批次 30 的口径：120 分钟以内写足就留着，由写代码的会话判断；超过才来问你拆不拆。
 
 **分工**：一共三个 agent：写代码、写内容、审内容。开发台阶 8、9 由写内容 agent 和审内容 agent 执行。写内容和审内容必须是两个独立会话。
 

@@ -34,14 +34,16 @@
 - 概率论会按名字引的定理、锚点，见 `docs/decisions/batch-29-probability.md` 第 4.5 节的表（拆节以后的归属以开头「批准和补充」为准）。
 - 2026-12-23 写完、审完、收尾完。记录见 plan.md「- 批次 30（」一项，收尾的复核报告是 `docs/reviews/batch-30-closeout.md`。
 
-### 批次 31：量子力学剩下的 27 节、热学剩下的 3 节（起草决定稿）
+### 批次 31：量子力学剩下的 30 节、热学剩下的 4 节（在写）
 
-- 范围是你 2026-12-23 定的，写完这两个领域就齐了。决定稿分两份：`docs/decisions/batch-31-spin-many-body.md`（角动量、自旋、多粒子，连同热学 3 节，共 17 节）、`batch-31-approximation-scattering.md`（近似方法、跃迁、散射，13 节）。核完给你批，批了才改大纲、写正文。
+- 范围是你 2026-12-23 定的，写完这两个领域就齐了。决定稿分两份：`docs/decisions/batch-31-spin-many-body.md`（角动量、自旋、多粒子，连同热学 3 节，共 17 节）、`batch-31-approximation-scattering.md`（近似方法、跃迁、散射，13 节）。你 2026-12-23 都照推荐批了，另外新建 4 节，共 34 节、8 波：`composite-systems`、`bloch-electrons`、`spin-orbit-coupling`，热学 `white-dwarfs`。大纲已落盘。
+- 写过 120 分钟要来问你拆不拆的，最可能是 `radiative-transitions`、`wkb-approximation`。
 - 随这一批做：「衔接条件」（先在 `bound-states#thm-matching` 一带定锚点）、「有限深方势阱」（锚点现成）进表，`bound-states`、`delta-potential`、`finite-well`、`tunneling` 补标；补标的扫描脚本带上名字里有公式的词和简称。
 
-### 批次 32：微分几何剩下的 15 节、广义相对论剩下的 18 节（起草决定稿）
+### 批次 32：微分几何剩下的 17 节、广义相对论剩下的 20 节（在写）
 
-- 范围是你 2026-12-23 定的，写完这两个领域就齐了。决定稿分两份：`docs/decisions/batch-32-differential-geometry.md`、`batch-32-general-relativity.md`。和批次 31 互不依赖，可以同时写。
+- 范围是你 2026-12-23 定的，写完这两个领域就齐了。决定稿分两份：`docs/decisions/batch-32-differential-geometry.md`、`batch-32-general-relativity.md`。和批次 31 互不依赖，同时写。你 2026-12-23 都照推荐批了，另外新建 4 节，共 37 节、14 波：微分几何 `tensor-covariant-derivative`、`integration-on-manifolds`，广义相对论 `gravitational-wave-sources`、`gravitational-lensing`。大纲已落盘，波次以 `batch-32-general-relativity.md` 第 1.2 节的总表为准。
+- 写过 120 分钟要来问你拆不拆的，最可能是 `riemann-curvature`、`black-holes`。
 - 两批写完，全站还剩抽象代数 23 节、群表示论 19 节（`su2-representations`、`clebsch-gordan` 要等批次 31 的角动量两节）。
 
 ### 计算机（另一条线，见 `docs/cs-plan.md`）
