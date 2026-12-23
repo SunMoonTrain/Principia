@@ -470,7 +470,7 @@ glossary:
     en: |
       energy flux
     brief: |
-      单位时间传过某处（三维时是穿过单位面积）的能量；弦上是$j=-Ty_xy_t$，即左边的弦对右边的弦做功的功率，行波里等于波速乘能量密度。
+      单位时间传过某处（三维时是穿过单位面积）的能量；弦上是$j=-Ty_xy_t$，向右的行波里等于波速乘能量密度。
     definedIn: physics.oscillations-waves.wave-energy
     anchor: def-energy-flux
   - id: physics.oscillations-waves.wavefront

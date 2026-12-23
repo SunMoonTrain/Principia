@@ -83,10 +83,6 @@
 - `content/physics/analytical-mechanics/euler-equations/lesson.md:27`：锚点段以冒号结尾，后面的行间公式落在卡片外；记在 plan.md:1148（批次 16）
 - `content/physics/analytical-mechanics/virtual-work/problems.yaml:140`：第 6 题第 3 级提示的长行内公式把页面撑宽 13 像素；拆成行间公式；记在 plan.md:1367（批次 19）
 
-#### 振动与波
-
-- `content/physics/oscillations-waves/standing-waves/lesson.md:34`：「射来的波」没写「简谐」；改成「射来的简谐波」，`minutes` 不变；记在 plan.md:2840（批次 27）
-
 ## 写代码的待办
 
 - 内容检查拦下 `\dv[`、`\pdv[`：这种写法在页面上显示成乱码，构建和 `check:page` 都不报（批次 30 的 `central-potentials` 出过）；要不要做由用户定（2026-12-23）
