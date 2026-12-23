@@ -198,4 +198,4 @@
   reference: |
     若$\vb F=\nabla f$，沿流线$\vb r(t)=(\cos t,\sin t)$，由第 5 题，$\dv{}{t}f\bigl(\vb r(t)\bigr)=|\vb F|^2=1$，所以$f\bigl(\vb r(2\pi)\bigr)-f\bigl(\vb r(0)\bigr)=2\pi$。可$\vb r(2\pi)=\vb r(0)=(1,0)$，同一点的函数值不能相差$2\pi$，矛盾。所以$\vb F$不是梯度场。
 
-    道理是：梯度场的流线（缩成一点的除外）一直「往高处走」，永远不会绕回原处；闭合的流线说明场在转圈。常见误区里用施瓦茨定理给了另一个证明。以后在[曲线积分](lesson:math.vector-calculus.line-integrals)里，「沿闭曲线走一圈，场做的功是否为零」会成为判断梯度场的办法。
+    道理是：梯度场的流线（缩成一点的除外）一直「往高处走」，永远不会绕回原处；闭合的流线说明场在转圈。常见误区里用施瓦茨定理给了另一个证明。以后在[保守场与路径无关](lesson:math.vector-calculus.conservative-fields)里，「沿闭曲线走一圈，场做的功是否为零」会成为判断梯度场的办法。

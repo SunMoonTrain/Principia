@@ -969,7 +969,7 @@ glossary:
     en: |
       comparison test for improper integrals
     brief: |
-      $0\le f\le g$时，$\int_a^{+\infty}g\,\dd x$收敛则$\int_a^{+\infty}f\,\dd x$收敛，$\int_a^{+\infty}f\,\dd x$发散则$\int_a^{+\infty}g\,\dd x$发散。
+      $0\le f\le g$时，$g$的反常积分收敛，$f$的也收敛；$f$的发散，$g$的也发散。积分区间无穷、被积函数无界都适用。
     definedIn: math.calculus.improper-integrals
     anchor: thm-improper-comparison
   - id: math.calculus.absolutely-convergent-integral
@@ -978,7 +978,7 @@ glossary:
     en: |
       absolute convergence of improper integrals
     brief: |
-      $\int_a^{+\infty}|f(x)|\,\dd x$收敛时，说$\int_a^{+\infty}f(x)\,\dd x$绝对收敛；绝对收敛的反常积分一定收敛。
+      $|f|$的反常积分收敛时，说$f$的反常积分绝对收敛；绝对收敛的反常积分一定收敛。积分区间无穷、被积函数无界都适用。
     definedIn: math.calculus.improper-integrals
     anchor: def-absolute-convergence
   - id: math.calculus.integration-by-substitution
@@ -1212,7 +1212,7 @@ glossary:
     en: |
       parametric equations
     brief: |
-      用一个参数$t$写出曲线上点的坐标：$x=x(t)$、$y=y(t)$；切线斜率是$\frac{y'(t)}{x'(t)}$，弧长是$\int\sqrt{x'(t)^2+y'(t)^2}\,\dd t$。
+      用一个参数$t$写出曲线上点的坐标：$x=x(t)$、$y=y(t)$；$x'(t)\ne0$时切线斜率是$\frac{y'(t)}{x'(t)}$，不走回头路时弧长是$\int\sqrt{x'(t)^2+y'(t)^2}\,\dd t$。
     definedIn: math.calculus.parametric-curves
     anchor: def-parametric-equations
   - id: math.calculus.power-series

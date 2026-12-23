@@ -58,18 +58,8 @@
 - `content/math/analysis/integrable-functions/problems.yaml:139`：第 7 题第 3 级提示「单调函数的间断点只有可数个」；改成「至多可数个」，同时给本题 `:137` 和 `content/math/analysis/nested-intervals/lesson.md:80` 的两条整节链接加锚点（`countable-sets#def-countable`、`uncountable-sets#def-uncountable`）；记在 plan.md:2105、2169、2454、2461（批次 26）
 - `content/math/analysis/nested-intervals/problems.yaml:154`：第 8 题题干用了「巴比伦算法（Babylonian method）」，这个名字只在 `bounded-monotone:109` 例 2 的标题里起过、没有锚点；照「术语规范」锚点那一条（plan.md:248），下次改到时换说法，或把定义写进讲解、加锚点、进表；记在 plan.md:2889（批次 27）
 
-#### 单变量微积分
-
-- `content/math/calculus/special-limits/lesson.md:85`：第一个动画 `sin(x)/x` 在样点上取到 0/0；照附录 FunctionPlot 讲 0/0 的那条改；记在 plan.md:1279（批次 18）
-- `content/math/calculus/fundamental-theorem/lesson.md:38`：「变上限积分和求导是互逆的」只有一边成立；记在 plan.md:2101、2169、2461（批次 26）
-- `content/math/calculus/hyperbolic-functions/problems.yaml:159`：第 8 题第 3 级提示（2）「越往两边弯得越厉害」和曲率的意思相反；由批次 28 微分几何收尾的写稿员改，这一节退回 `written`，以批次 28 的安排为准（见上面「接下来的批次」批次 28）；记在 plan.md:2841（批次 27）
-
 #### 多变量微积分
 
-- `content/math/vector-calculus/vector-fields/problems.yaml:133`：第 8 题参考解答链到 `line-integrals`；改链 `conservative-fields`；记在 plan.md:1103（批次 15）
-- `content/math/vector-calculus/vector-identities/lesson.md:52`：替代文字写「黑点」；照 plan.md:232 改叫「圆点」，SVG 里点的颜色一并看；记在 plan.md:1459（批次 20）
-- `content/math/vector-calculus/jacobian/lesson.md:52`：替代文字写「黑点」；照 plan.md:232 改叫「圆点」，SVG 里点的颜色一并看；记在 plan.md:1459（批次 20）
-- `content/math/vector-calculus/differentiability/lesson.md:59`：替代文字写「黑点」；照 plan.md:232 改叫「圆点」，SVG 里点的颜色一并看；记在 plan.md:1459（批次 20）
 - `content/math/vector-calculus/delta-3d/problems.yaml:123`：第 7 题参考解答「$\rho$连续时结论成立」，条件比 `greens-functions` 定理 1 弱，不够；记在 plan.md:2310、2385（批次 26），2707、2824（批次 27）
 - `content/math/vector-calculus/divergence-theorem/lesson.md:8`：`minutes` 是 35，照现在的尺子约 17；等统一重估旧节时再改；记在 plan.md:2371、2378（批次 26）
 

@@ -1,7 +1,7 @@
 - id: p1
   tier: easy
   statement: |
-    弹簧的劲度系数是$200\,\mathrm{N/m}$，把它从伸长$0.1\,\mathrm m$拉到伸长$0.3\,\mathrm m$，拉力做多少功？以$\mathrm J$为单位。
+    弹簧的劲度系数是$200\,\mathrm{N/m}$。把它从伸长$0.1\,\mathrm m$慢慢拉到伸长$0.3\,\mathrm m$，拉力做多少功？以$\mathrm J$为单位。
   answer:
     type: number
     value: 8
@@ -9,54 +9,98 @@
       $\mathrm J$
   hints:
     - |
-      伸长$x$时拉力是$200x$，功是它对$x$的积分。
+      拉力随伸长变化，不能直接用力乘路程。伸长$x$时拉力是多少？
     - |
-      $W=\int_{0.1}^{0.3}200x\,\dd x$。
+      伸长$x$（以米为单位）时，拉力是$200x$牛。伸长从$0.1$变到$0.3$，不是从$0$开始。
     - |
-      $\int200x\,\dd x=100x^2+C$。
+      功是
+
+      $$
+      W=\int_{0.1}^{0.3}200x\,\dd x=100\bigl(0.3^2-0.1^2\bigr)=8 .
+      $$
+
+      所以拉力做功$8\,\mathrm J$。
   solution: |
-    $W=\int_{0.1}^{0.3}200x\,\dd x=100\bigl(0.3^2-0.1^2\bigr)$，即$8\,\mathrm J$。
+    伸长$x$时拉力是$200x$，所以
+
+    $$
+    W=\int_{0.1}^{0.3}200x\,\dd x=100\bigl(0.3^2-0.1^2\bigr)=8 ,
+    $$
+
+    即$8\,\mathrm J$。
+
+    从原长拉到$0.1\,\mathrm m$只要$1\,\mathrm J$。后面这一段的路程是它的 2 倍，功却是它的 8 倍，因为拉力越来越大。
 
 - id: p2
   tier: easy
   statement: |
-    细杆放在$x$轴上的$[0,2]$处（单位：$\mathrm m$），$x$处的线密度（linear density）是$1+x$（单位：$\mathrm{kg/m}$）。依次填杆的质量（$\mathrm{kg}$）和质心（center of mass）的坐标（$\mathrm m$）。
+    细杆放在$x$轴上的$[0,2]$处，长度以米为单位。$x$处的线密度（linear density）是$1+x$，以$\mathrm{kg/m}$为单位。依次填杆的质量（$\mathrm{kg}$）和质心（center of mass）的坐标（$\mathrm m$）。（可以填分数，也可以保留三位小数）
   answer:
     type: tuple
     value: [4, 7/6]
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      质量$m=\int_0^2(1+x)\,\dd x$。
+      质量是线密度的积分。质心是坐标按质量加权的平均。
     - |
-      质心$x_{\mathrm C}=\frac1m\int_0^2x(1+x)\,\dd x$。
+      ${m=\int_0^2(1+x)\,\dd x}$，${x_{\mathrm C}=\frac1m\int_0^2x(1+x)\,\dd x}$。
     - |
-      $\int_0^2(x+x^2)\,\dd x=2+\frac83$。
+      质量是${m=2+2=4}$。又
+
+      $$
+      \int_0^2(x+x^2)\,\dd x=2+\frac83=\frac{14}3 ,
+      $$
+
+      所以${x_{\mathrm C}=\frac{14}3\div4=\frac76\approx1.167}$。
   solution: |
-    $m=\int_0^2(1+x)\,\dd x=4\,\mathrm{kg}$；$\int_0^2x(1+x)\,\dd x=\frac{14}3$，所以$x_{\mathrm C}=\frac{14}3\div4=\frac76\approx1.17\,\mathrm m$，比中点$1$偏向重的一端。
+    质量是${m=\int_0^2(1+x)\,\dd x=2+2=4}$，单位是$\mathrm{kg}$。又
+
+    $$
+    \int_0^2x(1+x)\,\dd x=2+\frac83=\frac{14}3 ,
+    $$
+
+    所以${x_{\mathrm C}=\frac{14}3\div4=\frac76\approx1.167}$，单位是$\mathrm m$。它在中点$1$的右边，偏向重的一端。
 
 - id: p3
   tier: medium
   statement: |
-    半球形的碗，半径$1\,\mathrm m$，装满了水。把水全部抽到碗口，要做多少功？取$g=9.8\,\mathrm{m/s^2}$，水的密度$1000\,\mathrm{kg/m^3}$，以$\mathrm J$为单位。
+    半球形的碗，半径$1\,\mathrm m$，碗口水平，装满了水。把水全部抽到碗口，只算提升水的功，要做多少功？
+
+    取${g=9.8\,\mathrm{m/s^2}}$，水的密度是$1000\,\mathrm{kg/m^3}$。以$\mathrm J$为单位。（可以填精确的式子，也可以保留三位有效数字）
   answer:
     type: number
     value: 2450*pi
     unit: |
       $\mathrm J$
+  tolerance: { rel: 1.0e-3 }
   hints:
     - |
-      按深度分层：离碗口深$y$的一层水，截面是半径多大的圆？
+      按深度分层。离碗口深$y$的一层水，截面是半径多大的圆？它要提升多高？
     - |
-      半径是$\sqrt{1-y^2}$，这一层的体积约为$\pi\bigl(1-y^2\bigr)\dd y$，被提升$y$。
+      截面的半径是$\sqrt{1-y^2}$。这一层的体积约为$\pi\bigl(1-y^2\bigr)\dd y$，被提升$y$。
     - |
-      $W=1000\times9.8\times\pi\int_0^1y\bigl(1-y^2\bigr)\dd y$。
+      功是
+
+      $$
+      W=1000\times9.8\,\pi\int_0^1y\bigl(1-y^2\bigr)\dd y=9800\pi\Bigl(\frac12-\frac14\Bigr)=2450\pi .
+      $$
+
+      约$7.70\times10^3\,\mathrm J$。
   solution: |
-    $W=9800\pi\int_0^1\bigl(y-y^3\bigr)\dd y=9800\pi\Bigl(\frac12-\frac14\Bigr)$，即$2450\pi\,\mathrm J\approx7.70\times10^3\,\mathrm J$。
+    球心在碗口的中心。由勾股定理，离碗口深$y$处的截面是半径为$\sqrt{1-y^2}$的圆。这一层水的体积约为$\pi\bigl(1-y^2\bigr)\dd y$，被提升$y$。所以
+
+    $$
+    W=9800\pi\int_0^1\bigl(y-y^3\bigr)\dd y=9800\pi\Bigl(\frac12-\frac14\Bigr)=2450\pi ,
+    $$
+
+    约$7.70\times10^3\,\mathrm J$。
+
+    这一碗水约有$2.1\times10^3\,\mathrm{kg}$，抽干它的功，只够把一个$70\,\mathrm{kg}$的人提升约$11\,\mathrm m$。
 
 - id: p4
   tier: medium
   statement: |
-    一扇矩形闸门竖直放在水里，宽$2\,\mathrm m$，上边在水下$1\,\mathrm m$，下边在水下$3\,\mathrm m$。求水对闸门的压力。取$g=9.8\,\mathrm{m/s^2}$，水的密度$1000\,\mathrm{kg/m^3}$，以$\mathrm N$为单位。
+    一扇矩形闸门竖直放在水里，宽$2\,\mathrm m$，上边在水下$1\,\mathrm m$，下边在水下$3\,\mathrm m$。求水对闸门一面的压力，不计大气压。取${g=9.8\,\mathrm{m/s^2}}$，水的密度是$1000\,\mathrm{kg/m^3}$。以$\mathrm N$为单位。
   answer:
     type: number
     value: 78400
@@ -64,31 +108,61 @@
       $\mathrm N$
   hints:
     - |
-      深$h$处的窄带宽$2\,\mathrm m$，压强$1000\times9.8\times h$。
+      按深度切成水平的窄带。积分从哪个深度到哪个深度？
     - |
-      $F=\int_1^3 9800h\cdot2\,\dd h$。
+      深$h$处的压强是$9800h$，窄带的面积是$2\,\dd h$。深度从 1 到 3。
     - |
-      $\int_1^3h\,\dd h=4$。
+      压力是
+
+      $$
+      F=\int_1^39800h\cdot2\,\dd h=19600\cdot\frac{3^2-1^2}2=78400 .
+      $$
+
+      即$78400\,\mathrm N$。
   solution: |
-    $F=19600\int_1^3h\,\dd h=19600\times4$，即$78400\,\mathrm N$。它等于闸门中心（深$2\,\mathrm m$）处的压强乘面积$4\,\mathrm{m^2}$。
+    深$h$处的窄带，压强是$9800h$，面积是$2\,\dd h$。所以
+
+    $$
+    F=\int_1^39800h\cdot2\,\dd h=19600\int_1^3h\,\dd h=19600\times4=78400 ,
+    $$
+
+    即$78400\,\mathrm N$，相当于约 8 吨重的物体受的重力。
+
+    它等于闸门中心（深$2\,\mathrm m$）处的压强乘面积$4\,\mathrm{m^2}$。
 
 - id: p5
   tier: hard
   statement: |
-    曲线$y=x^2$、$x$轴和直线$x=1$围成的图形，看成一块均匀的薄板。
+    曲线${y=x^2}$、$x$轴和直线${x=1}$围成一块图形，把它看成一块均匀的薄板。
 
-    （1）竖着切成窄条，说明薄板质心的横坐标是$\bar x=\frac{\int_0^1x\cdot x^2\,\dd x}{\int_0^1x^2\,\dd x}$，并算出来。
+    （1）竖着切成窄条，说明薄板质心的横坐标是${\bar x=\frac{\int_0^1x\cdot x^2\,\dd x}{\int_0^1x^2\,\dd x}}$，并算出来。
 
-    （2）每一窄条的质心在它的中点，高$\frac{x^2}2$。由此写出质心的纵坐标$\bar y$并算出来。
+    （2）每一窄条的质心在它的中点，高$\frac{x^2}2$。由此写出质心的纵坐标$\bar y$，并算出来。
   hints:
     - |
-      （1）薄板均匀，每一窄条的质量和它的面积$x^2\,\dd x$成正比，位置在$x$处。
-    - |
-      （2）把每一窄条看成集中在它中点$\bigl(x,\frac{x^2}2\bigr)$的质点，质量和$x^2\,\dd x$成正比，纵坐标按质量加权平均。
-    - |
-      （1）和细杆一样按质量加权：分子$\int_0^1x^3\,\dd x=\frac14$，分母$\int_0^1x^2\,\dd x=\frac13$，所以$\bar x=\frac34$。
+      （1）和细杆一样，质心的横坐标是按质量加权的平均。每一窄条的质量和什么成正比？
 
-      （2）$\bar y=\frac{\int_0^1\frac{x^2}2\cdot x^2\,\dd x}{\int_0^1x^2\,\dd x}$，分子是$\frac1{10}$，所以$\bar y=\frac3{10}$。
+      （2）这回平均的是每一窄条中点的高度。
+    - |
+      （1）薄板均匀，$x$处的窄条质量和它的面积$x^2\,\dd x$成正比。
+
+      （2）把每一窄条看成集中在$\bigl(x,\frac{x^2}2\bigr)$的质点，加权的办法和第（1）问一样。
+    - |
+      （1）设薄板单位面积的质量是$\sigma$，是常数。$x$处的窄条面积约为$x^2\,\dd x$，质量约为$\sigma x^2\,\dd x$。条上各点的横坐标都约是$x$。所以薄板好比一根线密度为$\sigma x^2$的细杆，质心的横坐标是
+
+      $$
+      \bar x=\frac{\int_0^1x\cdot\sigma x^2\,\dd x}{\int_0^1\sigma x^2\,\dd x}=\frac{\int_0^1x^3\,\dd x}{\int_0^1x^2\,\dd x} .
+      $$
+
+      $\sigma$约掉了，正是要说明的式子。分子是$\frac14$，分母是$\frac13$，所以${\bar x=\frac34}$。
+
+      （2）$x$处的窄条是均匀的，质心在它的中点，高$\frac{x^2}2$。求整块薄板的质心时，可以把它看成集中在那里的质点。各条的高度按质量加权平均，
+
+      $$
+      \bar y=\frac{\int_0^1\frac{x^2}2\cdot x^2\,\dd x}{\int_0^1x^2\,\dd x}=\frac{1/10}{1/3}=\frac3{10} .
+      $$
+
+      质心是$\bigl(\frac34,\frac3{10}\bigr)$。这一处曲线的高度是$\frac9{16}$，所以质心在薄板里面。薄板右边高，所以质心偏右。
   reference: |
     （1）$\bar x=\frac34$。
 
@@ -97,20 +171,42 @@
 - id: p6
   tier: hard
   statement: |
-    一条长$L$、线密度$\lambda$的均匀链条从楼顶垂下，下端挂着质量$M$的桶。
+    一条长$L$、线密度$\lambda$的均匀链条从楼顶垂下，下端挂着质量$M$的桶。桶的大小不计。
 
     （1）把链条连同桶慢慢拉上楼顶，要做多少功？
 
-    （2）桶里原来装着质量$m_0$的水，拉的过程中水从桶底匀速漏出，到楼顶时正好漏完。这时要做多少功？
+    （2）桶里原来装着质量$m_0$的水。桶匀速上升，水从桶底匀速漏出，到楼顶时正好漏完。这时要做多少功？
   hints:
     - |
-      （1）链条离楼顶深$y$处的一小段，质量$\lambda\,\dd y$，被提升$y$；桶被提升$L$。
-    - |
-      （2）桶升高了$s$时，水还剩$m_0\Bigl(1-\frac sL\Bigr)$。提水的功按桶走过的路程分：$\dd W=m_0g\Bigl(1-\frac sL\Bigr)\dd s$。
-    - |
-      （1）链条：$\int_0^L\lambda gy\,\dd y=\frac12\lambda gL^2$；桶：$MgL$。共$\frac12\lambda gL^2+MgL$。
+      （1）链条和桶分开算。链条上各小段提升的高度一样吗？
 
-      （2）水：$\int_0^Lm_0g\Bigl(1-\frac sL\Bigr)\dd s=\frac12m_0gL$。共$\frac12\lambda gL^2+MgL+\frac12m_0gL$。
+      （2）链条和桶的功不变，只要加上提水的功。桶升高$s$时，水还剩多少？
+    - |
+      （1）离楼顶深$y$处的一小段链条，质量是$\lambda\,\dd y$，被提升$y$。桶被提升$L$。
+
+      （2）桶升高$s$时，水还剩${m_0\bigl(1-\frac sL\bigr)}$。提水的功按桶走过的路程来分。
+    - |
+      （1）链条上离楼顶深$y$处的一小段，重$\lambda g\,\dd y$，被提升$y$。所以提链条的功是
+
+      $$
+      \int_0^L\lambda gy\,\dd y=\frac12\lambda gL^2 .
+      $$
+
+      桶整个被提升$L$，功是$MgL$。一共要做功${\frac12\lambda gL^2+MgL}$。
+
+      （2）桶匀速上升，水匀速漏出，所以漏掉的水和桶升高的高度$s$成正比。升到楼顶时正好漏完，因此升高$s$时水还剩${m_0\bigl(1-\frac sL\bigr)}$。桶再升高$\dd s$，提水的功约为${m_0g\bigl(1-\frac sL\bigr)\dd s}$。积起来是
+
+      $$
+      \int_0^Lm_0g\Bigl(1-\frac sL\Bigr)\dd s=m_0g\Bigl(L-\frac L2\Bigr)=\frac12m_0gL .
+      $$
+
+      连同链条和桶，一共要做功
+
+      $$
+      \frac12\lambda gL^2+MgL+\frac12m_0gL .
+      $$
+
+      提水的功正好是水不漏时的一半，因为一路上平均只剩一半的水。
   reference: |
     （1）$\frac12\lambda gL^2+MgL$。
 
@@ -119,51 +215,99 @@
 - id: p7
   tier: thinking
   statement: |
-    （1）竖直放在水里的平板，面积$S$，质心（把平板看成均匀薄板）在水下$\bar h$处。证明水对它的压力是$\rho g\bar hS$。
+    （1）竖直放在水里的平板，面积是$S$。把平板看成均匀薄板，它的质心在水下$\bar h$处。证明水对它一面的压力是$\rho g\bar hS$，不计大气压。
 
-    （2）矩形闸门、三角形闸门（例 2）各验证一下。
+    （2）用讲解里的矩形闸门和例 2 的三角形闸门各验证一下。
 
     （3）这说明压力等于哪一点的压强乘面积？
   hints:
     - |
-      （1）$F=\rho g\int h\,w(h)\,\dd h$，而平板质心的深度是$\bar h=\frac1S\int h\,w(h)\,\dd h$。
-    - |
-      （2）三角形（顶点朝下、底边在水面）的质心在离底边$\frac13$高处。
-    - |
-      （1）两式一比，$F=\rho g\bar hS$。
+      （1）把压力和质心的深度都写成对深度$h$的积分，两个式子比一比。
 
-      （2）矩形：$\bar h=\frac H2$，$F=\frac12\rho gH\cdot LH$，和讲解一致。三角形：$\bar h=\frac H3$，$S=bH$，$F=\frac13\rho gbH^2$，和例 2 一致。
+      （2）先求两块闸门的质心各在多深处。
 
-      （3）压力等于平板质心处的压强乘面积。
+      （3）深$\bar h$处的压强是多少？
+    - |
+      （1）深$h$处的窄带面积是$w(h)\,\dd h$。质心的深度，是各条窄带的深度按面积加权的平均，${\bar h=\frac1S\int h\,w(h)\,\dd h}$。
+
+      （2）矩形的质心在正中间。三角形的用（1）里的式子算，${w(h)=2b\bigl(1-\frac hH\bigr)}$。
+    - |
+      （1）设平板从深$h_1$伸到深$h_2$。记深$h$处的宽是$w(h)$。均匀薄板的质量和面积成正比，同一条水平窄带上各点的深度都约是$h$。所以质心的深度是
+
+      $$
+      \bar h=\frac1S\int_{h_1}^{h_2}h\,w(h)\,\dd h ,
+      $$
+
+      也就是${\int_{h_1}^{h_2}h\,w(h)\,\dd h=\bar hS}$。压力是
+
+      $$
+      F=\int_{h_1}^{h_2}\rho gh\,w(h)\,\dd h=\rho g\int_{h_1}^{h_2}h\,w(h)\,\dd h=\rho g\bar hS .
+      $$
+
+      （2）矩形闸门：上边和水面齐平，质心在正中间，${\bar h=\frac H2}$，面积是$LH$。于是${F=\rho g\cdot\frac H2\cdot LH=\frac12\rho gLH^2}$，和讲解里一致。
+
+      三角形闸门：面积${S=bH}$，质心的深度是
+
+      $$
+      \bar h=\frac1{bH}\int_0^Hh\cdot2b\Bigl(1-\frac hH\Bigr)\dd h=\frac2H\Bigl(\frac{H^2}2-\frac{H^2}3\Bigr)=\frac H3 .
+      $$
+
+      于是${F=\rho g\cdot\frac H3\cdot bH=\frac13\rho gbH^2}$，和例 2 一致。
+
+      （3）深$\bar h$处的压强就是$\rho g\bar h$。所以压力等于平板质心处的压强乘面积。平板是什么形状没有关系，只看质心有多深、面积有多大。
   reference: |
     （1）$\bar h=\frac1S\int h\,w\,\dd h$，代入即得。
 
-    （2）都对得上。
+    （2）矩形$\bar h=\frac H2$，三角形$\bar h=\frac H3$，都对得上。
 
-    （3）质心处的压强乘面积。
+    （3）质心处的压强乘面积。这只说合力的大小，合力的作用点比质心更深。
 
 - id: p8
   tier: thinking
   statement: |
-    （1）把容器里的水全部抽到高度$H_0$处（高于水面），证明做的功等于水的总重乘上水的质心被提升的高度。
+    （1）把容器里的水全部抽到高度$H_0$处（高于水面），只算提升水的功。证明做的功等于水的总重，乘上水的质心被提升的高度。
 
     （2）用（1）验证例 1：锥形容器里水的质心在哪里？
 
     （3）抽水时为什么按深度分层，而不是按水被搬运的路程来分？
   hints:
     - |
-      （1）高$z$处厚$\dd z$的一层水，重$\rho gA(z)\,\dd z$，被提升$H_0-z$。
-    - |
-      （1）水的质心高度是$\bar z=\frac{\int zA(z)\,\dd z}{\int A(z)\,\dd z}$。（2）例 1 里功等于总重乘$\frac H4$。
-    - |
-      （1）记$V$为水的体积，$W=\int\rho gA(z)(H_0-z)\,\dd z=\rho g\bigl(H_0V-\bar zV\bigr)$，即$\rho gV\bigl(H_0-\bar z\bigr)$。
+      （1）把水按高度分层，写出功的积分。再写出水的质心高度，也是一个积分。
 
-      （2）抽到容器口，提升的高度是$\frac H4$，所以水的质心在口下$\frac H4$处，即离顶点$\frac34H$。
+      （2）先用积分求出锥形容器里水的质心，再看它离容器口多远。
 
-      （3）同一层的水被提升的高度相同，功的微元才写得出来；按路程分，同一段路上搬的是不同的水。
+      （3）写微元时，要求这一小份里的每一点都差不多。
+    - |
+      （1）高$z$处的薄薄一层水，重$\rho gA(z)\,\dd z$，被提升$H_0-z$。水的质心高度是${\bar z=\frac{\int zA(z)\,\dd z}{\int A(z)\,\dd z}}$。
+
+      （2）从顶点量起，高$z$处截面的半径是$\frac{Rz}H$。
+
+      （3）同一层水被提升的高度一样吗？同一段路上，经过的是哪些水？
+    - |
+      （1）取一个水平面作高度的零点，水从高$z_1$到高$z_2$。记高$z$处的截面面积是$A(z)$。水的体积是${V=\int_{z_1}^{z_2}A(z)\,\dd z}$，质心的高度满足${\int_{z_1}^{z_2}zA(z)\,\dd z=\bar zV}$。
+
+      高$z$处厚$\dd z$的一层水，重$\rho gA(z)\,\dd z$。它被提升$H_0-z$，所以
+
+      $$
+      W=\int_{z_1}^{z_2}\rho gA(z)(H_0-z)\,\dd z=\rho g\bigl(H_0V-\bar zV\bigr)=\rho gV\bigl(H_0-\bar z\bigr).
+      $$
+
+      $\rho gV$是水的总重，$H_0-\bar z$是质心被提升的高度。
+
+      （2）从顶点量高度。高$z$处的半径是$\frac{Rz}H$，截面面积和$z^2$成正比，所以
+
+      $$
+      \bar z=\frac{\int_0^Hz\cdot z^2\,\dd z}{\int_0^Hz^2\,\dd z}=\frac{H^4/4}{H^3/3}=\frac34H .
+      $$
+
+      质心离顶点$\frac34H$，在容器口下面$\frac H4$处。抽到容器口，质心被提升$\frac H4$。总重是$\frac13\rho g\pi R^2H$，乘上$\frac H4$，得$\frac1{12}\rho g\pi R^2H^2$，和例 1 一致。
+
+      （3）写微元时，要让这一小份里的量几乎不变。同一层水的深度相同，被提升的高度就相同，重力乘高度马上写得出。
+
+      按路程来分，同一小段路上经过的，是原来在它下面的所有水。要先积一次求出这些水有多重，再积一次才得到功。这样做也得到同一个数，只是绕了远路。
   reference: |
     （1）$W=\rho gV\bigl(H_0-\bar z\bigr)$。
 
     （2）离顶点$\frac34H$。
 
-    （3）同一层提升的高度相同。
+    （3）同一层提升的高度相同，微元马上写得出；按路程分，同一段路上经过的是它下面的所有水，要多积一次。

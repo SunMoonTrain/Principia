@@ -11,9 +11,11 @@
     - |
       用筛选性质（sifting property）：积分等于被乘的函数在尖峰处的值。
     - |
-      算$(-1)^2+3\cdot(-1)+1$。
+      尖峰在${x=-1}$处。积分等于${(-1)^2+3\cdot(-1)+1=-1}$。
   solution: |
-    $x^2+3x+1$处处连续，尖峰在$x=-1$，由筛选性质，积分等于$(-1)^2+3\cdot(-1)+1=-1$。
+    $x^2+3x+1$处处连续，尖峰在${x=-1}$处。由筛选性质，积分等于${(-1)^2+3\cdot(-1)+1=-1}$。
+
+    尖峰本身处处不小于$0$，积分却是负的。这是因为被乘的函数在尖峰处是负的。
 
 - id: p2
   tier: easy
@@ -38,9 +40,19 @@
     - |
       在里面就用筛选性质，算被乘的函数在尖峰处的值。
     - |
-      A 的尖峰在$-2$，不在$[1,5]$上；B、C、D 分别是$0$、$e^0$、$\sqrt4$。
+      选项 A 的尖峰在$-2$，不在$[1,5]$上，积分是$0$。
+
+      另外三个的尖峰都在积分区间里面。选项 B 是$0$，选项 C 是${e^0=1}$，选项 D 是${\sqrt4=2}$。所以选 A、B。
   solution: |
-    A：尖峰在$-2$，不在$[1,5]$上，积分为$0$；B：被乘的函数是$x$，在$0$处的值是$0$；C：$e^0=1$；D：$4$在$[0,5]$里面，积分是$\sqrt4=2$。值为$0$的是 A、B。
+    选项 A 的尖峰在$-2$，不在$[1,5]$上，积分是$0$。
+
+    另外三个用筛选性质：
+
+    - 选项 B：被乘的函数是$x$，它在 0 处的值是 0，积分是$0$。
+    - 选项 C：积分是${e^0=1}$。
+    - 选项 D：$4$在$[0,5]$里面，积分是${\sqrt4=2}$。
+
+    值为$0$的是 A、B。A 是尖峰没进区间，B 是尖峰进了区间，可被乘的函数正好在那里为$0$。
 
 - id: p3
   tier: medium
@@ -53,28 +65,38 @@
     - |
       把$3x-6$写成$\lambda(x-a)$的样子。
     - |
-      $\lambda=3$，$a=2$。在积分里$\delta\bigl(\lambda(x-a)\bigr)$可以换成$\frac1{|\lambda|}\delta(x-a)$。
+      ${3x-6=3(x-2)}$，所以${\lambda=3}$，${a=2}$。在积分里，$\delta\bigl(\lambda(x-a)\bigr)$可以换成$\frac1{|\lambda|}\delta(x-a)$。
     - |
-      算$\frac{2^3+1}3$。
+      积分等于${\frac{2^3+1}3=3}$。
   solution: |
-    $3x-6=3(x-2)$，$\lambda=3$，$a=2$，积分等于$\frac{2^3+1}{3}=3$。
+    ${3x-6=3(x-2)}$，所以${\lambda=3}$，${a=2}$。由伸缩的定理，积分等于${\frac{2^3+1}{3}=3}$。
+
+    $x^3+1$在尖峰处的值是$9$。尖峰的面积只有$\frac13$，所以筛出来的是$9$的三分之一。
 
 - id: p4
   tier: medium
   statement: |
-    $\delta_\varepsilon$是讲解里高$\frac1\varepsilon$、宽$\varepsilon$的矩形尖峰。取定$\varepsilon=0.6$，不取极限，求$\int_{-\infty}^{+\infty}x^2\,\delta_{0.6}(x-1)\,\dd x$。
+    $\delta_\varepsilon$是讲解里高$\frac1\varepsilon$、宽$\varepsilon$的矩形尖峰。取定${\varepsilon=0.6}$，不取极限，求$\int_{-\infty}^{+\infty}x^2\,\delta_{0.6}(x-1)\,\dd x$。
   answer:
     type: number
     value: 1.03
   hints:
     - |
-      $\delta_{0.6}(x-1)$只在$[0.7,1.3]$上不为$0$，在那里等于$\frac1{0.6}$。
+      $\delta_{0.6}(x-1)$在哪一段上不为$0$？在那里等于多少？
     - |
-      积分等于$\frac1{0.6}\int_{0.7}^{1.3}x^2\,\dd x$。
+      它只在$[0.7,1.3]$上不为$0$，在那里等于$\frac1{0.6}$。所以积分等于$\frac1{0.6}\int_{0.7}^{1.3}x^2\,\dd x$。
     - |
-      $\int_{0.7}^{1.3}x^2\,\dd x=\frac{1.3^3-0.7^3}3$，等于$0.618$。
+      ${\int_{0.7}^{1.3}x^2\,\dd x=\frac{1.3^3-0.7^3}3=0.618}$，所以积分等于${\frac{0.618}{0.6}=1.03}$。
   solution: |
-    积分等于$\frac1{0.6}\int_{0.7}^{1.3}x^2\,\dd x=\frac{0.618}{0.6}=1.03$，比筛选性质给的极限值$1^2=1$大$0.03$。一般地，这个积分等于$1+\frac{\varepsilon^2}{12}$，$\varepsilon\to0^+$时趋于$1$。
+    $\delta_{0.6}(x-1)$在$[0.7,1.3]$上等于$\frac1{0.6}$，别处是 0。所以
+
+    $$
+    \int_{-\infty}^{+\infty}x^2\,\delta_{0.6}(x-1)\,\dd x=\frac1{0.6}\int_{0.7}^{1.3}x^2\,\dd x=\frac{0.618}{0.6}=1.03 .
+    $$
+
+    筛选性质给的极限值是${1^2=1}$，这里多了$0.03$。尖峰还不够窄，旁边的值也混了进来。
+
+    一般地，同样的算法得到$1+\frac{\varepsilon^2}{12}$，$\varepsilon\to0^+$时趋于$1$。
 
 - id: p5
   tier: hard
@@ -86,11 +108,43 @@
     （2）求$\int_{-\infty}^{+\infty}e^x\,\delta(x^2-1)\,\dd x$。
   hints:
     - |
-      $|x^2-1|\le\frac\varepsilon2$即$1-\frac\varepsilon2\le x^2\le1+\frac\varepsilon2$，是$x=1$和$x=-1$附近的两小段。
+      （1）照$\delta_\varepsilon$的定义，${|x^2-1|\le\frac\varepsilon2}$时它才不为$0$。$\varepsilon$很小时，这样的$x$分成几段？每段有多长？
+
+      （2）用第（1）问的结论。
     - |
-      每段的长是$w=\sqrt{1+\frac\varepsilon2}-\sqrt{1-\frac\varepsilon2}$，分子有理化得$w=\frac{\varepsilon}{\sqrt{1+\varepsilon/2}+\sqrt{1-\varepsilon/2}}$，所以$\frac w\varepsilon\to\frac12$。
+      （1）${\varepsilon<2}$时是两小段，一段在$1$附近，一段在$-1$附近。每段的长是${w=\sqrt{1+\frac\varepsilon2}-\sqrt{1-\frac\varepsilon2}}$。
+
+      分子有理化，看$\frac w\varepsilon$趋于多少。再在每一段上用积分中值定理（mean value theorem for integrals）。
+
+      （2）取${f(x)=e^x}$。
     - |
-      在每一段上用积分中值定理（mean value theorem for integrals）：积分等于$\frac w\varepsilon\bigl[f(\xi_1)+f(\xi_2)\bigr]$，其中$\xi_1\to1$，$\xi_2\to-1$。
+      （1）${\delta_\varepsilon(x^2-1)\ne0}$就是${|x^2-1|\le\frac\varepsilon2}$，即${1-\frac\varepsilon2\le x^2\le1+\frac\varepsilon2}$。这里只看很小的$\varepsilon$，设${\varepsilon<2}$，这时$1-\frac\varepsilon2$是正的。于是
+
+      $$
+      \sqrt{1-\tfrac\varepsilon2}\le|x|\le\sqrt{1+\tfrac\varepsilon2}.
+      $$
+
+      这是关于$0$对称的两小段，一段含$1$，一段含$-1$。在这两段上$\delta_\varepsilon(x^2-1)$等于$\frac1\varepsilon$，别处是$0$。
+
+      每段的长记作$w$。分子有理化，
+
+      $$
+      w=\sqrt{1+\tfrac\varepsilon2}-\sqrt{1-\tfrac\varepsilon2}=\frac{\varepsilon}{\sqrt{1+\frac\varepsilon2}+\sqrt{1-\frac\varepsilon2}}.
+      $$
+
+      $\varepsilon\to0^+$时，分母趋于$2$，所以$\frac w\varepsilon\to\frac12$。
+
+      $f$连续，在两段上分别用积分中值定理。右边一段上有$\xi_1$，左边一段上有$\xi_2$，使
+
+      $$
+      \int_{-\infty}^{+\infty}f(x)\,\delta_\varepsilon(x^2-1)\,\dd x=\frac1\varepsilon\bigl[f(\xi_1)w+f(\xi_2)w\bigr]=\frac w\varepsilon\bigl[f(\xi_1)+f(\xi_2)\bigr].
+      $$
+
+      $\varepsilon\to0^+$时，两段分别向 1 和 -1 缩拢，所以$\xi_1\to1$，$\xi_2\to-1$。$f$连续，右边趋于$\frac{f(1)+f(-1)}2$。
+
+      这和伸缩的定理对得上。${x=1}$附近，$x^2-1$很像$2(x-1)$。${x=-1}$附近，它很像$-2(x+1)$。两处的尖峰，面积都是$\frac12$。
+
+      （2）$e^x$处处连续，由第（1）问，积分等于${\frac{e+e^{-1}}2\approx1.543}$。
   reference: |
     （1）$\varepsilon<2$时，$\delta_\varepsilon(x^2-1)$只在$\sqrt{1-\frac\varepsilon2}\le|x|\le\sqrt{1+\frac\varepsilon2}$的两段上不为$0$，在那里等于$\frac1\varepsilon$。每段长$w$，$\frac w\varepsilon=\frac1{\sqrt{1+\varepsilon/2}+\sqrt{1-\varepsilon/2}}\to\frac12$。由积分中值定理，积分等于$\frac w\varepsilon\bigl[f(\xi_1)+f(\xi_2)\bigr]\to\frac{f(1)+f(-1)}2$。所以在积分里$\delta(x^2-1)$可以换成$\frac12\bigl[\delta(x-1)+\delta(x+1)\bigr]$：$x=\pm1$附近$x^2-1$分别像$2(x-1)$和$-2(x+1)$，和伸缩的定理一致。
 
@@ -99,18 +153,46 @@
 - id: p6
   tier: hard
   statement: |
-    三角形尖峰$\tau_\varepsilon(x)$在$|x|\le\varepsilon$时等于$\frac{\varepsilon-|x|}{\varepsilon^2}$，在$|x|>\varepsilon$时等于$0$。
+    设${\varepsilon>0}$。三角形尖峰$\tau_\varepsilon$是这样的函数：
 
-    （1）证明$\tau_\varepsilon\ge0$，并且$\int_{-\infty}^{+\infty}\tau_\varepsilon(x)\,\dd x=1$。
+    $$
+    \tau_\varepsilon(x)=\begin{cases}\dfrac{\varepsilon-|x|}{\varepsilon^2}, & |x|\le\varepsilon,\\[4pt] 0, & |x|>\varepsilon.\end{cases}
+    $$
 
-    （2）设$f$在包含$0$的一个开区间上连续。证明$\varepsilon\to0^+$时$\int_{-\infty}^{+\infty}f(x)\,\tau_\varepsilon(x)\,\dd x\to f(0)$：换成三角形尖峰，得到的还是同一个$\delta$函数。
+    （1）证明${\tau_\varepsilon\ge0}$，并且${\int_{-\infty}^{+\infty}\tau_\varepsilon(x)\,\dd x=1}$。
+
+    （2）设$f$在包含$0$的一个开区间上连续。证明$\varepsilon\to0^+$时$\int_{-\infty}^{+\infty}f(x)\,\tau_\varepsilon(x)\,\dd x\to f(0)$。这说明换成三角形尖峰，得到的还是同一个$\delta$函数。
   hints:
     - |
+      （1）画出$\tau_\varepsilon$的图像，面积可以用几何公式算。
+
+      （2）尖峰的面积是$1$，所以$f(0)$也可以写成一个含$\tau_\varepsilon$的积分。
+    - |
       （1）图像是底宽$2\varepsilon$、高$\frac1\varepsilon$的三角形。
+
+      （2）${\int_{-\infty}^{+\infty}f(x)\,\tau_\varepsilon(x)\,\dd x-f(0)}$等于$\int_{-\varepsilon}^{\varepsilon}\bigl(f(x)-f(0)\bigr)\tau_\varepsilon(x)\,\dd x$。用$|f(x)-f(0)|$在$[-\varepsilon,\varepsilon]$上的最大值估计它。
     - |
-      （2）由（1），$\int_{-\infty}^{+\infty}f(x)\,\tau_\varepsilon(x)\,\dd x-f(0)$等于$\int_{-\varepsilon}^{\varepsilon}\bigl(f(x)-f(0)\bigr)\tau_\varepsilon(x)\,\dd x$。
-    - |
-      （2）记$M_\varepsilon$为$|f(x)-f(0)|$在$[-\varepsilon,\varepsilon]$上的最大值：由最值定理（extreme value theorem）它存在，由$f$在$0$处连续，$\varepsilon\to0^+$时它趋于$0$。再用保序性（monotonicity）。
+      （1）${|x|\le\varepsilon}$时，分子$\varepsilon-|x|$不会是负数，分母是正的，所以${\tau_\varepsilon(x)\ge0}$。别处${\tau_\varepsilon(x)=0}$。
+
+      它的图像是三角形，底边从$-\varepsilon$到$\varepsilon$。顶点在 0 处，高$\frac1\varepsilon$。面积是${\frac12\cdot2\varepsilon\cdot\frac1\varepsilon=1}$，这就是积分的值。
+
+      （2）取$\varepsilon$很小，使$[-\varepsilon,\varepsilon]$落在那个开区间里。由第（1）问，${f(0)=\int_{-\varepsilon}^{\varepsilon}f(0)\,\tau_\varepsilon(x)\,\dd x}$。所以
+
+      $$
+      \int_{-\infty}^{+\infty}f(x)\,\tau_\varepsilon(x)\,\dd x-f(0)=\int_{-\varepsilon}^{\varepsilon}\bigl(f(x)-f(0)\bigr)\tau_\varepsilon(x)\,\dd x .
+      $$
+
+      $|f(x)-f(0)|$在$[-\varepsilon,\varepsilon]$上连续。由最值定理（extreme value theorem），它有最大值，记作$M_\varepsilon$。${\tau_\varepsilon\ge0}$，由积分的保序性（monotonicity），
+
+      $$
+      \Bigl|\int_{-\varepsilon}^{\varepsilon}\bigl(f(x)-f(0)\bigr)\tau_\varepsilon(x)\,\dd x\Bigr|\le M_\varepsilon\int_{-\varepsilon}^{\varepsilon}\tau_\varepsilon(x)\,\dd x=M_\varepsilon .
+      $$
+
+      再说明$M_\varepsilon\to0$。设最大值在$x_\varepsilon$处取到，则${|x_\varepsilon|\le\varepsilon}$，所以$x_\varepsilon\to0$。$f$在$0$处连续，所以${M_\varepsilon=|f(x_\varepsilon)-f(0)|\to0}$。
+
+      于是$\int_{-\infty}^{+\infty}f(x)\,\tau_\varepsilon(x)\,\dd x\to f(0)$。
+
+      证明里用到尖峰的只有三点：不小于$0$，面积为$1$，落在$[-\varepsilon,\varepsilon]$里。所以凡是有这三条性质的尖峰，都筛出$f(0)$，形状不要紧。
   reference: |
     （1）$\tau_\varepsilon$的图像是底宽$2\varepsilon$、高$\frac1\varepsilon$的三角形，面积$\frac12\cdot2\varepsilon\cdot\frac1\varepsilon=1$。
 
@@ -121,43 +203,93 @@
   statement: |
     （1）求$\int_{-\infty}^{+\infty}\delta_\varepsilon(x)^2\,\dd x$。$\varepsilon\to0^+$时它怎样变化？「$\delta(x)^2$」能不能像$\delta(x)$那样规定意思？
 
-    （2）$\varepsilon<1$时，$\int_{-\infty}^{+\infty}\delta_\varepsilon(x)\,\delta_\varepsilon(x-1)\,\dd x$是多少？
+    （2）${\varepsilon<1}$时，$\int_{-\infty}^{+\infty}\delta_\varepsilon(x)\,\delta_\varepsilon(x-1)\,\dd x$是多少？
 
-    （3）筛选性质要求和$\delta$相乘的是一个连续函数。从（1）看，为什么这个条件少不了？
+    （3）筛选性质要求和$\delta$相乘的是一个取定的连续函数。从第（1）问看，为什么这个条件少不了？
   hints:
     - |
-      （1）$\delta_\varepsilon(x)^2$在$|x|\le\frac\varepsilon2$时等于$\frac1{\varepsilon^2}$，别处是$0$。
+      （1）$\delta_\varepsilon(x)^2$的图像也是矩形，它有多高、多宽？
+
+      （2）两个矩形各在哪里？它们重叠吗？
+
+      （3）第（1）问里，和$\delta_\varepsilon$相乘的是哪个函数？
     - |
-      （2）两个矩形分别在$0$和$1$附近，宽都是$\varepsilon$。它们重叠吗？
+      （1）$\delta_\varepsilon(x)^2$在${|x|\le\frac\varepsilon2}$时等于$\frac1{\varepsilon^2}$，别处是 0。
+
+      （2）两个矩形的中心分别是$0$和$1$，宽都是$\varepsilon$。
+
+      （3）和$\delta_\varepsilon$相乘的是$\delta_\varepsilon$本身。$\varepsilon$变小时，它在$0$处的值怎样变？
     - |
-      （3）（1）里和$\delta_\varepsilon$相乘的是$\delta_\varepsilon$本身，它不是一个固定的函数，随$\varepsilon$变小越来越高。
+      （1）$\delta_\varepsilon(x)^2$的图像是矩形，高$\frac1{\varepsilon^2}$，宽$\varepsilon$。积分是${\frac1{\varepsilon^2}\cdot\varepsilon=\frac1\varepsilon}$。
+
+      $\varepsilon\to0^+$时它趋于无穷大（infinity）。$\delta(x)$的意思，是由积分的极限规定的。这里没有有限的极限，所以「$\delta(x)^2$」不能照这个办法规定意思。
+
+      （2）两个矩形分别占着$\bigl[-\frac\varepsilon2,\frac\varepsilon2\bigr]$和$\bigl[1-\frac\varepsilon2,1+\frac\varepsilon2\bigr]$。${\varepsilon<1}$时${\frac\varepsilon2<1-\frac\varepsilon2}$，两段不重叠。每一点上至少有一个因子是$0$，乘积处处是$0$，积分是$0$。
+
+      （3）筛选性质靠的是这件事：$f$取定以后，尖峰越窄，它底下的函数值就越挤向同一个数$f(a)$。「取定」和「连续」都用到了。
+
+      在第（1）问里，和$\delta_\varepsilon$相乘的因子没有取定，它随$\varepsilon$一起变。它在尖峰底下的值是$\frac1\varepsilon$，越来越大，不趋于任何数。所以积分也不趋于一个数。
+
+      「连续」也不能去掉。换成在$a$处间断的函数，尖峰左右两半底下的值可以差得很远。这时结果可能随尖峰的形状变。
   reference: |
-    （1）积分是$\frac1\varepsilon$，趋于无穷大（infinity），没有有限的极限，所以「$\delta(x)^2$」没法规定意思：两个$\delta$函数一般不能相乘。
+    （1）积分是$\frac1\varepsilon$，趋于无穷大（infinity），没有有限的极限，所以「$\delta(x)^2$」没法照这个办法规定意思：两个$\delta$函数一般不能相乘。
 
     （2）$0$：$\varepsilon<1$时两个矩形不重叠，乘积处处为$0$。
 
-    （3）筛选性质靠的是另一个因子在尖峰那一小段上近似等于常数$f(a)$。把它换成同样随$\varepsilon$变高的$\delta_\varepsilon$，这一点不成立，积分就不再趋于一个数。
+    （3）筛选性质靠的是：另一个因子取定以后，它在尖峰那一小段上的值趋于一个固定的数$f(a)$。换成随$\varepsilon$变高的$\delta_\varepsilon$，它在那一小段上的值是$\frac1\varepsilon$，不趋于任何数，积分就不再趋于一个数。因子取定而在$a$处间断时，结果可能随尖峰的形状变。
 
 - id: p8
   tier: thinking
   statement: |
-    记$H_\varepsilon(x)=\int_{-\infty}^{x}\delta_\varepsilon(t)\,\dd t$。
+    记${H_\varepsilon(x)=\int_{-\infty}^{x}\delta_\varepsilon(t)\,\dd t}$。
 
     （1）写出$H_\varepsilon(x)$，画出它的图像。
 
     （2）$\varepsilon\to0^+$时，$H_\varepsilon(x)$趋于什么函数$H(x)$？$H(0)$是多少？
 
-    （3）在$|x|\ne\frac\varepsilon2$处，$H_\varepsilon'(x)$等于什么？由此怎样理解「$\delta$是$H$的导数」？
+    （3）在${|x|\ne\frac\varepsilon2}$处，$H_\varepsilon'(x)$等于什么？由此怎样理解「$\delta$是$H$的导数（derivative）」？
   hints:
     - |
-      （1）分$x\le-\frac\varepsilon2$、$|x|<\frac\varepsilon2$、$x\ge\frac\varepsilon2$三段算积分。
+      （1）$H_\varepsilon(x)$是尖峰在$x$左边的那部分面积。按$x$在尖峰左边、里面、右边，分三段算。
+
+      （2）取定$x$，再让$\varepsilon$变小。${x=0}$单独看。
+
+      （3）$\delta_\varepsilon$在${|x|\ne\frac\varepsilon2}$处连续，用微积分基本定理（fundamental theorem of calculus）。
     - |
-      （3）$\delta_\varepsilon$在$|x|\ne\frac\varepsilon2$处连续，用微积分基本定理（fundamental theorem of calculus）。
+      （1）${|x|<\frac\varepsilon2}$时，尖峰只有一部分在$x$左边。这一部分的宽是$x+\frac\varepsilon2$，高是$\frac1\varepsilon$。
+
+      （2）${x\ne0}$时，$\varepsilon$足够小以后，$x$就在尖峰的外面。
+
+      （3）看$H_\varepsilon$的图像：升高的总量是多少？升高在多宽的一段里完成？
     - |
-      （1）$x\le-\frac\varepsilon2$时为$0$，$|x|<\frac\varepsilon2$时为$\frac x\varepsilon+\frac12$，$x\ge\frac\varepsilon2$时为$1$。
+      （1）分三段：
+
+      - ${x\le-\frac\varepsilon2}$时，尖峰全在右边，${H_\varepsilon(x)=0}$。
+      - ${|x|<\frac\varepsilon2}$时，${H_\varepsilon(x)=\frac1\varepsilon\bigl(x+\frac\varepsilon2\bigr)=\frac x\varepsilon+\frac12}$。
+      - ${x\ge\frac\varepsilon2}$时，整个尖峰都在左边，${H_\varepsilon(x)=1}$。
+
+      图像是一条连着的折线。左边是高度为$0$的水平线，中间是斜率为$\frac1\varepsilon$的斜坡，右边是高度为$1$的水平线。
+
+      （2）取定${x<0}$。$\varepsilon$足够小以后，$x$在整个尖峰的左边，值是 0，所以${H(x)=0}$。取定${x>0}$，同样，$\varepsilon$足够小以后值是 1，所以${H(x)=1}$。$H$的图像是一个台阶。
+
+      ${H_\varepsilon(0)=\frac12}$对每个$\varepsilon$都成立，所以${H(0)=\frac12}$。这个数来自对称的尖峰。换成$[0,\varepsilon]$上的矩形，0 左边没有面积，得到的就是 0。
+
+      （3）由微积分基本定理，${H_\varepsilon'(x)=\delta_\varepsilon(x)}$。
+
+      $\varepsilon\to0^+$时，$H_\varepsilon$的斜坡越来越陡，变成高为$1$的台阶。它的导数是越来越窄的尖峰，变成$\delta$。
+
+      $H$在 0 处间断，在那里没有通常的导数。所以「$\delta$是$H$的导数」要放在积分里理解。取${p<q}$，两个都不是 0。照牛顿-莱布尼茨公式（Newton-Leibniz formula）的样子，应当有
+
+      $$
+      \int_p^q\delta(x)\,\dd x=H(q)-H(p).
+      $$
+
+      它确实成立。${p<0<q}$时，两边都是 1。$p$、$q$在 0 的同一侧时，两边都是 0。
+
+      台阶的高改成$c$，$\delta$前面就乘上$c$。跳多高，尖峰的面积就是多少。
   reference: |
     （1）$0$、$\frac x\varepsilon+\frac12$、$1$三段，中间一段是从$0$升到$1$、斜率为$\frac1\varepsilon$的斜坡。
 
     （2）$H(x)$在$x<0$时为$0$、$x>0$时为$1$；$H_\varepsilon(0)=\frac12$，所以$H(0)=\frac12$（用的是对称的尖峰）。
 
-    （3）$H_\varepsilon'(x)=\delta_\varepsilon(x)$。$\varepsilon\to0^+$时斜坡变成高为$1$的台阶，斜率变成尖峰：在积分的意义下，跳一下的函数的导数是$\delta$，跳多高，$\delta$前面就乘多少。
+    （3）$H_\varepsilon'(x)=\delta_\varepsilon(x)$。$\varepsilon\to0^+$时斜坡变成高为$1$的台阶，斜率变成尖峰：在积分的意义下，跳一下的函数的导数是$\delta$，跳多高，$\delta$前面就乘多少。具体说，$p<q$都不是$0$时，$\int_p^q\delta(x)\,\dd x=H(q)-H(p)$。

@@ -7,13 +7,19 @@
     value: 3/2
   hints:
     - |
-      被积函数是$x^{-1/3}$，$x=0$是瑕点（singular point），指数$\frac13<1$，应当收敛（converge）。
+      被积函数是$x^{-1/3}$，${x=0}$是瑕点（singular point）。指数${\frac13<1}$，应当收敛（converge）。
     - |
       $x^{-1/3}$的一个原函数（antiderivative）是$\frac32x^{2/3}$。
     - |
-      $\frac32x^{2/3}$在$0$处连续（continuous），可以照常代入。
+      $\frac32x^{2/3}$在$0$处连续（continuous），可以照常代入。积分的值是${\frac32-0=\frac32}$。
   solution: |
-    $\int_\varepsilon^1x^{-1/3}\,\dd x=\frac32\bigl(1-\varepsilon^{2/3}\bigr)\to\frac32$，所以这个反常积分（improper integral）收敛，值是$\frac32$。
+    先避开瑕点，从$\varepsilon$积起：
+
+    $$
+    \int_\varepsilon^1x^{-1/3}\,\dd x=\frac32\bigl(1-\varepsilon^{2/3}\bigr).
+    $$
+
+    $\varepsilon\to0^+$时它趋于$\frac32$，所以这个反常积分（improper integral）收敛，值是$\frac32$。
 
 - id: p2
   tier: easy
@@ -36,61 +42,129 @@
     - |
       先找出每个积分的瑕点，看它在端点还是在区间内部。
     - |
-      B 的瑕点是$1$，$-2\sqrt{1-x}$是一个原函数；C 的瑕点$1$在区间内部，要拆成两段，$3\sqrt[3]{x-1}$是一个原函数。
+      选项 A 可以写成$\int_0^1\frac{\dd x}{x^p}$，看$p$是否小于$1$。选项 D 和$\frac1{\sqrt x}$比较。
+
+      选项 B 的瑕点是$1$，$-2\sqrt{1-x}$是一个原函数。选项 C 的瑕点$1$在区间内部，要拆成两段，$3\sqrt[3]{x-1}$是一个原函数。
     - |
-      A 是$\int_0^1\frac{\dd x}{x^p}$，看$p$是否小于$1$；D 和$\frac1{\sqrt x}$比较。
+      选项 A 里${p=\frac32}$，发散（diverge）。
+
+      选项 B、C 的原函数在瑕点$1$处都连续，所以收敛。
+
+      选项 D 里${0<\frac1{\sqrt x+x^2}\le\frac1{\sqrt x}}$，由比较判别法（comparison test）收敛。所以选 B、C、D。
   solution: |
-    A 是$p=\frac32\ge1$，发散（diverge）。B 的原函数$-2\sqrt{1-x}$在$1$处连续，$\int_0^1\frac{\dd x}{\sqrt{1-x}}=2$，收敛；C 的原函数$3\sqrt[3]{x-1}$在$1$处连续，两段都收敛，积分是$3\sqrt[3]2+3$。D：$0<\frac1{\sqrt x+x^2}\le\frac1{\sqrt x}$，由比较判别法收敛。选 B、C、D。
+    选项 A 里${p=\frac32\ge1}$，发散（diverge）。
+
+    选项 B 收敛。原函数$-2\sqrt{1-x}$在瑕点$1$处连续，照常代入，积分是$2$。
+
+    选项 C 收敛。瑕点$1$在区间内部，要拆成两段。原函数$3\sqrt[3]{x-1}$在$1$处连续，两段都收敛：
+
+    $$
+    \int_0^1\frac{\dd x}{\sqrt[3]{(x-1)^2}}=3,\qquad\int_1^3\frac{\dd x}{\sqrt[3]{(x-1)^2}}=3\sqrt[3]2 .
+    $$
+
+    选项 D 收敛。在$(0,1]$上${0<\frac1{\sqrt x+x^2}\le\frac1{\sqrt x}}$，由比较判别法得到。
+
+    所以选 B、C、D。
 
 - id: p3
   tier: medium
   statement: |
-    求$\int_0^{+\infty}\frac{e^{-3\sqrt x}}{\sqrt x}\,\dd x$。
+    求$\int_0^{+\infty}\frac{e^{-3\sqrt x}}{\sqrt x}\,\dd x$。（可以填分数，也可以保留三位小数）
   answer:
     type: number
     value: 2/3
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      这个积分既有瑕点$x=0$，又是无穷区间。先找原函数，想想$e^{-3\sqrt x}$的导数。
+      这个积分既有瑕点${x=0}$，又是无穷区间。先找原函数，想想$e^{-3\sqrt x}$的导数（derivative）。
     - |
-      由链式法则（chain rule），$\bigl(e^{-3\sqrt x}\bigr)'=-\frac{3e^{-3\sqrt x}}{2\sqrt x}$，所以$-\frac23e^{-3\sqrt x}$是一个原函数。
+      由链式法则（chain rule），${\bigl(e^{-3\sqrt x}\bigr)'=-\frac{3e^{-3\sqrt x}}{2\sqrt x}}$，所以$-\frac23e^{-3\sqrt x}$是一个原函数。
     - |
-      $-\frac23e^{-3\sqrt x}$在$0$处连续，值是$-\frac23$；$x\to+\infty$时它趋于$0$。
+      $-\frac23e^{-3\sqrt x}$在$0$处连续，值是$-\frac23$。$x\to+\infty$时它趋于$0$。所以积分的值是${0-\bigl(-\frac23\bigr)=\frac23\approx0.667}$。
   solution: |
-    $-\frac23e^{-3\sqrt x}$是原函数，在$0$处连续，所以$\int_0^{+\infty}\frac{e^{-3\sqrt x}}{\sqrt x}\,\dd x=-\frac23e^{-3\sqrt x}\Big|_0^{+\infty}=\frac23$。在$x=1$处拆开看，两段都收敛，结果一样。
+    $-\frac23e^{-3\sqrt x}$是一个原函数。在${x=1}$处拆开，每一段只有一种毛病。
+
+    - 在$(0,1]$上，原函数在瑕点$0$处连续，积分是$\frac23\bigl(1-e^{-3}\bigr)$。
+    - 在$[1,+\infty)$上，$x\to+\infty$时原函数趋于 0，积分是$\frac23e^{-3}$。
+
+    两段都收敛，加起来是${\frac23\approx0.667}$。
+
+    也可以一次写完：${-\frac23e^{-3\sqrt x}\Big|_0^{+\infty}=\frac23}$。
 
 - id: p4
   tier: medium
   statement: |
-    求$\int_1^2\frac{x\,\dd x}{\sqrt{x-1}}$。
+    求$\int_1^2\frac{x\,\dd x}{\sqrt{x-1}}$。（可以填分数，也可以保留三位小数）
   answer:
     type: number
     value: 8/3
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      $x=1$是瑕点。把分子写成$x=(x-1)+1$，拆成两项。
+      ${x=1}$是瑕点。把分子写成${x=(x-1)+1}$，拆成两项。
     - |
-      $\frac x{\sqrt{x-1}}=\sqrt{x-1}+\frac1{\sqrt{x-1}}$，两项的原函数分别是$\frac23(x-1)^{3/2}$和$2(x-1)^{1/2}$（求导验证）。
+      ${\frac x{\sqrt{x-1}}=\sqrt{x-1}+\frac1{\sqrt{x-1}}}$。两项的原函数分别是$\frac23(x-1)^{3/2}$和$2(x-1)^{1/2}$，可以求导验证。
     - |
-      原函数在$x=1$处连续，值是$0$。
+      原函数在${x=1}$处连续，值是$0$。${x=2}$时它的值是${\frac23+2=\frac83}$，所以积分是${\frac83\approx2.667}$。
   solution: |
-    $\frac x{\sqrt{x-1}}=\sqrt{x-1}+\frac1{\sqrt{x-1}}$，原函数$\frac23(x-1)^{3/2}+2(x-1)^{1/2}$在$1$处连续，所以积分是$\frac23+2=\frac83$。
+    把分子写成$(x-1)+1$，拆成两项：
+
+    $$
+    \frac x{\sqrt{x-1}}=\sqrt{x-1}+\frac1{\sqrt{x-1}}.
+    $$
+
+    一个原函数是$\frac23(x-1)^{3/2}+2(x-1)^{1/2}$，它在瑕点$1$处连续，值是$0$。所以积分是${\frac23+2=\frac83\approx2.667}$。
+
+    第一项没有瑕点，只有第二项冲向无穷。它的指数是$\frac12$，所以收敛。
 
 - id: p5
   tier: hard
   statement: |
-    （1）设$f$、$g$在$(a,b]$上连续并且为正，$x\to a^+$时$\frac{f(x)}{g(x)}\to L$，$0<L<+\infty$。证明$\int_a^bf(x)\,\dd x$和$\int_a^bg(x)\,\dd x$同时收敛或同时发散。
+    （1）设$f$、$g$在$(a,b]$上连续，并且处处为正。又设$x\to a^+$时$\frac{f(x)}{g(x)}\to L$，$L$是正数。证明$\int_a^bf(x)\,\dd x$和$\int_a^bg(x)\,\dd x$同时收敛或同时发散。
 
     （2）判断$\int_0^1\frac{\dd x}{\sqrt{\sin x}}$和$\int_0^1\frac{\dd x}{1-\cos x}$是否收敛。
   hints:
     - |
-      （1）靠近$a$的一小段上，$\frac{f(x)}{g(x)}$夹在$\frac L2$和$2L$之间。
-    - |
-      （1）有$\delta>0$，使$a<x\le a+\delta$时$\frac L2g(x)\le f(x)\le2Lg(x)$；$[a+\delta,b]$上是普通的定积分。（2）$\frac{\sin x}x\to1$；$1-\cos x=2\sin^2\frac x2$。
-    - |
-      （1）在$(a,a+\delta]$上用两次比较判别法（comparison test）：$f\le2Lg$，$\int g$收敛则$\int f$收敛；$g\le\frac2Lf$，$\int f$收敛则$\int g$收敛。
+      （1）靠近$a$的一小段上，$\frac{f(x)}{g(x)}$离$L$很近。能不能把它夹在$L$的两个倍数之间？
 
-      （2）$\frac{1/\sqrt{\sin x}}{1/\sqrt x}=\sqrt{\frac x{\sin x}}\to1$，$\int_0^1\frac{\dd x}{\sqrt x}$收敛，所以第一个收敛。$\frac{1-\cos x}{x^2/2}=\Bigl(\frac{\sin(x/2)}{x/2}\Bigr)^2\to1$，所以$\frac1{1-\cos x}$和$\frac2{x^2}$之比趋于$1$，$\int_0^1\frac{2\,\dd x}{x^2}$发散，所以第二个发散。
+      （2）$x\to0^+$时，两个被积函数各像哪一个幂？
+    - |
+      （1）有${\delta>0}$，使${a<x\le a+\delta}$时${\frac L2g(x)\le f(x)\le2Lg(x)}$。$[a+\delta,b]$上是普通的定积分（definite integral）。
+
+      （2）$\frac{\sin x}x\to1$，而${1-\cos x=2\sin^2\frac x2}$。
+    - |
+      （1）${L>0}$，所以${\frac L2<L<2L}$。由极限（limit）的意思，在$a$的右侧附近，$\frac{f(x)}{g(x)}$就在这两个数之间。设在$(a,a+\delta]$上都是这样，并且${a+\delta\le b}$。两边乘正数$g(x)$，得
+
+      $$
+      \frac L2g(x)\le f(x)\le2Lg(x)\qquad(a<x\le a+\delta).
+      $$
+
+      $f$、$g$在$[a+\delta,b]$上连续，这一段上是普通的定积分，不影响收不收敛。所以只看$(a,a+\delta]$这一段，在这里用两次比较判别法（comparison test）。
+
+      - 设$g$的积分收敛。$2Lg$的积分也收敛，而${0<f\le2Lg}$，所以$f$的积分收敛。
+      - 设$f$的积分收敛。${0<g\le\frac2Lf}$，所以$g$的积分收敛。
+
+      一个收敛，另一个就收敛。所以一个发散时，另一个也只能发散。
+
+      （2）两个被积函数在$(0,1]$上都连续，都是正的。
+
+      第一个和$\frac1{\sqrt x}$比，两者之比是
+
+      $$
+      \frac{1/\sqrt{\sin x}}{1/\sqrt x}=\sqrt{\frac x{\sin x}}\to1 .
+      $$
+
+      $\int_0^1\frac{\dd x}{\sqrt x}$收敛，由第（1）问，$\int_0^1\frac{\dd x}{\sqrt{\sin x}}$收敛。
+
+      第二个和$\frac2{x^2}$比。${1-\cos x=2\sin^2\frac x2}$，所以
+
+      $$
+      \frac{1/(1-\cos x)}{2/x^2}=\frac{x^2/2}{2\sin^2\frac x2}=\Bigl(\frac{x/2}{\sin(x/2)}\Bigr)^2\to1 .
+      $$
+
+      $\int_0^1\frac{2\,\dd x}{x^2}$发散，所以$\int_0^1\frac{\dd x}{1-\cos x}$发散。
+
+      两个分母在$0$处都是$0$。第一个分母像$\sqrt x$，第二个像$\frac{x^2}2$。后者趋于$0$快得多，倒数就冲得太快。
   reference: |
     （1）$(a,a+\delta]$上$\frac L2g\le f\le2Lg$，用两次比较判别法。
 
@@ -99,22 +173,52 @@
 - id: p6
   tier: hard
   statement: |
-    （1）由$e^u\ge1+u$（[微分中值定理](lesson:math.calculus.mean-value-theorem)第 5 题）证明：$0<x\le1$时$|\ln x|<\frac2{\sqrt x}$。
+    （1）由${e^u\ge1+u}$（[微分中值定理](lesson:math.calculus.mean-value-theorem)第 5 题）证明：${0<x\le1}$时${|\ln x|<\frac2{\sqrt x}}$。
 
     （2）由此说明$\int_0^1\ln x\,\dd x$收敛，并且$x\to0^+$时$x\ln x\to0$。
 
     （3）验证$x\ln x-x$是$\ln x$的一个原函数，求$\int_0^1\ln x\,\dd x$。
   hints:
     - |
-      （1）取$u=-\frac12\ln x$，这时$e^u=\frac1{\sqrt x}$。
-    - |
-      （1）$\frac1{\sqrt x}\ge1-\frac12\ln x>\frac12|\ln x|$。（2）$|\ln x|<2x^{-1/2}$，指数$\frac12<1$；$|x\ln x|=x|\ln x|<2\sqrt x$。
-    - |
-      （1）$0<x\le1$时$u=-\frac12\ln x\ge0$，$e^u=\frac1{\sqrt x}\ge1+u>u=\frac12|\ln x|$，即$|\ln x|<\frac2{\sqrt x}$。
+      （1）选一个$u$，使$e^u$正好是$\frac1{\sqrt x}$。
 
-      （2）由比较判别法，$\int_0^1|\ln x|\,\dd x$收敛，$\int_0^1\ln x\,\dd x$绝对收敛（absolutely convergent），因而收敛。$|x\ln x|<2\sqrt x\to0$。
+      （2）第（1）问的右边是哪一个幂？它在$(0,1]$上的积分收敛吗？
 
-      （3）$(x\ln x-x)'=\ln x+1-1=\ln x$。$\int_\varepsilon^1\ln x\,\dd x=-1-(\varepsilon\ln\varepsilon-\varepsilon)\to-1$。
+      （3）先从$\varepsilon$积到$1$，再取极限。第（2）问的后一半正好用上。
+    - |
+      （1）取${u=-\frac12\ln x}$。${0<x\le1}$时${\ln x\le0}$，所以${u=\frac12|\ln x|}$。
+
+      （2）${|\ln x|<2x^{-1/2}}$，指数${\frac12<1}$。两边乘以$x$，得${|x\ln x|<2\sqrt x}$。
+
+      （3）${\int_\varepsilon^1\ln x\,\dd x=-1-(\varepsilon\ln\varepsilon-\varepsilon)}$。
+    - |
+      （1）取${u=-\frac12\ln x}$，则${e^u=\bigl(e^{\ln x}\bigr)^{-1/2}=\frac1{\sqrt x}}$。${0<x\le1}$时${\ln x\le0}$，所以${u=\frac12|\ln x|}$。于是
+
+      $$
+      \frac1{\sqrt x}=e^u\ge1+u>u=\frac12|\ln x| .
+      $$
+
+      两边乘以$2$，得${|\ln x|<\frac2{\sqrt x}}$。
+
+      （2）${0\le|\ln x|<\frac2{\sqrt x}}$，而$\int_0^1\frac{2\,\dd x}{\sqrt x}$收敛。由比较判别法（comparison test），$\int_0^1|\ln x|\,\dd x$收敛。所以$\int_0^1\ln x\,\dd x$绝对收敛（absolutely convergent），因而收敛。
+
+      再看$x\ln x$。${0<x\le1}$时，
+
+      $$
+      0\le|x\ln x|=x|\ln x|<x\cdot\frac2{\sqrt x}=2\sqrt x .
+      $$
+
+      $x\to0^+$时$2\sqrt x\to0$，由夹逼，$x\ln x\to0$。
+
+      （3）由乘积法则（product rule），${(x\ln x-x)'=\ln x+x\cdot\frac1x-1=\ln x}$。所以
+
+      $$
+      \int_\varepsilon^1\ln x\,\dd x=(x\ln x-x)\Big|_\varepsilon^1=-1-\varepsilon\ln\varepsilon+\varepsilon .
+      $$
+
+      $\varepsilon\to0^+$时，由第（2）问，$\varepsilon\ln\varepsilon\to0$。所以${\int_0^1\ln x\,\dd x=-1}$。
+
+      $\ln x$在 0 附近冲向$-\infty$，可它冲得不比$\frac2{\sqrt x}$快，所以面积有限。$x$轴下方的那块图形，面积正好是$1$。
   reference: |
     （1）$u=-\frac12\ln x$，$\frac1{\sqrt x}\ge1+u>\frac12|\ln x|$。
 
@@ -125,22 +229,53 @@
 - id: p7
   tier: thinking
   statement: |
-    （1）曲线$y=\frac1{\sqrt x}$（$0<x\le1$）和曲线$y=\frac1{x^2}$（$x\ge1$）有什么关系？
+    （1）曲线${y=\frac1{\sqrt x}}$只取${0<x\le1}$的一段。曲线${y=\frac1{x^2}}$只取${x\ge1}$的一段。这两段曲线有什么关系？
 
-    （2）把$\int_0^1\frac{\dd x}{\sqrt x}$表示的那块图形沿直线$y=x$翻折，得到什么图形？由此用$\int_1^{+\infty}\frac{\dd x}{x^2}=1$说明$\int_0^1\frac{\dd x}{\sqrt x}=2$。
+    （2）把$\int_0^1\frac{\dd x}{\sqrt x}$表示的那块图形沿直线${y=x}$翻折，得到什么图形？由此用${\int_1^{+\infty}\frac{\dd x}{x^2}=1}$说明${\int_0^1\frac{\dd x}{\sqrt x}=2}$。
 
-    （3）一般地，$0<p<1$时，说明$\int_0^1\frac{\dd x}{x^p}$收敛和$\int_1^{+\infty}\frac{\dd x}{x^{1/p}}$收敛是一回事，并验证两个值之间的关系。
+    （3）一般地，${0<p<1}$时，说明$\int_0^1\frac{\dd x}{x^p}$收敛和$\int_1^{+\infty}\frac{\dd x}{x^{1/p}}$收敛是一回事，并验证两个值之间的关系。
   hints:
     - |
-      （1）从$y=\frac1{\sqrt x}$解出$x$。沿直线$y=x$翻折，就是把每个点的横、纵坐标对调。
-    - |
-      （1）$x=\frac1{y^2}$，$0<x\le1$时$y\ge1$。（2）翻折后，图形由正方形$0\le x\le1$、${0<y\le1}$和曲线$y=\frac1{x^2}$（$x\ge1$）下面的部分拼成。
-    - |
-      （1）两条曲线关于直线$y=x$对称：$y=\frac1{\sqrt x}$上的点$(x,y)$翻过去是$(y,x)$，满足$x=\frac1{y^2}$，横坐标$y\ge1$。
+      （1）从${y=\frac1{\sqrt x}}$解出$x$。沿直线${y=x}$翻折，就是把每个点的横、纵坐标对调。
 
-      （2）翻折不改变面积，所以$\int_0^1\frac{\dd x}{\sqrt x}=1+\int_1^{+\infty}\frac{\dd x}{x^2}=2$。
+      （2）翻折以后，图形的左边一部分是什么形状？
 
-      （3）同样，$\int_0^1\frac{\dd x}{x^p}=1+\int_1^{+\infty}\frac{\dd x}{x^{1/p}}$，一个收敛另一个就收敛。$p<1$正是$\frac1p>1$。验证：$1+\frac1{1/p-1}=1+\frac p{1-p}=\frac1{1-p}$。
+      （3）照第（1）（2）问的办法，把${y=\frac1{x^p}}$翻过去。
+    - |
+      （1）${x=\frac1{y^2}}$，${0<x\le1}$时${y\ge1}$。
+
+      （2）翻折后的图形由两块拼成。${x\le1}$的一块是正方形，${x\ge1}$的一块在曲线${y=\frac1{x^2}}$下面。
+
+      （3）从${y=\frac1{x^p}}$解出${x=\frac1{y^{1/p}}}$。
+    - |
+      （1）两条曲线关于直线${y=x}$对称。
+
+      设点$(x,y)$在第一条曲线上。从${y=\frac1{\sqrt x}}$解出${x=\frac1{y^2}}$。${0<x\le1}$时${y\ge1}$。所以翻折后的点$(y,x)$在第二条曲线上，倒过来推也成立。
+
+      （2）原来的图形在曲线${y=\frac1{\sqrt x}}$和$x$轴之间，横坐标从 0 到 1。翻折以后，它在曲线和$y$轴之间，纵坐标从 0 到 1，向右伸到无穷远。它由两块拼成：
+
+      - ${x\le1}$的一块是边长为$1$的正方形。
+      - ${x\ge1}$的一块在曲线${y=\frac1{x^2}}$下面。
+
+      翻折不改变面积，所以${\int_0^1\frac{\dd x}{\sqrt x}=1+\int_1^{+\infty}\frac{\dd x}{x^2}=2}$。
+
+      （3）同样解出$x$，曲线${y=\frac1{x^p}}$从 0 到 1 的一段，翻过去是${y=\frac1{x^{1/p}}}$从 1 往右的一段。还不知道面积有没有限，所以先截掉尖端再翻。
+
+      取${0<\varepsilon<1}$，只留高度不超过${N=\varepsilon^{-p}}$的部分。它由两块组成：${x\ge\varepsilon}$的一块，和左边宽$\varepsilon$、高$N$的长方形。长方形的面积是$\varepsilon^{1-p}$。翻过去，就是正方形加上从 1 到$N$的一段尾巴：
+
+      $$
+      \int_\varepsilon^1\frac{\dd x}{x^p}+\varepsilon^{1-p}=1+\int_1^N\frac{\dd x}{x^{1/p}}.
+      $$
+
+      因为${p<1}$，$\varepsilon\to0^+$时$\varepsilon^{1-p}\to0$。同时$N\to+\infty$。左边有极限，右边就有极限，反过来也一样。所以两个反常积分同时收敛，同时发散，收敛时
+
+      $$
+      \int_0^1\frac{\dd x}{x^p}=1+\int_1^{+\infty}\frac{\dd x}{x^{1/p}}.
+      $$
+
+      ${0<p<1}$正是${\frac1p>1}$，所以两边的条件看上去相反，其实是同一个条件。
+
+      验证两个值：右边的反常积分等于${\frac1{\frac1p-1}=\frac p{1-p}}$。加上$1$，得${1+\frac p{1-p}=\frac1{1-p}}$，正是左边的值。
   reference: |
     （1）关于直线$y=x$对称。
 
@@ -158,15 +293,29 @@
     （3）由此说明：瑕点在区间内部时，为什么要求两侧各自收敛？
   hints:
     - |
-      $\frac1x$在$x<0$时的原函数是$\ln|x|$。
-    - |
-      （1）两项是$\ln\varepsilon$和$-\ln\varepsilon$。（2）第二项是$-\ln(2\varepsilon)$。
-    - |
-      （1）和对每个$\varepsilon$都是$0$，极限是$0$。
+      （1）${x<0}$时，$\frac1x$的原函数是$\ln|x|$。
 
-      （2）和是$\ln\varepsilon-\ln2-\ln\varepsilon=-\ln2$，极限是$-\ln2$。
+      （2）办法一样，只是第二项的下限换了。
 
-      （3）两侧按不同的比例挖，「极限」就不同；右侧挖掉$k\varepsilon$时得到$-\ln k$，什么数都可能。两侧各自收敛时，值才不依赖怎么挖。
+      （3）同一个函数，挖法不同，结果一样吗？
+    - |
+      （1）两项是$\ln\varepsilon$和$-\ln\varepsilon$。
+
+      （2）第二项是$-\ln(2\varepsilon)$。
+
+      （3）右侧挖掉的长度换成$k\varepsilon$，$k$是任一正数，结果是多少？
+    - |
+      （1）${x<0}$时，$\ln|x|$是$\frac1x$的原函数。所以${\int_{-1}^{-\varepsilon}\frac{\dd x}x=\ln\varepsilon-\ln1=\ln\varepsilon}$。又${\int_\varepsilon^1\frac{\dd x}x=-\ln\varepsilon}$。两项之和对每个$\varepsilon$都是$0$，极限是$0$。
+
+      （2）第一项还是$\ln\varepsilon$，第二项是${-\ln(2\varepsilon)=-\ln2-\ln\varepsilon}$。两项之和对每个$\varepsilon$都是$-\ln2$，极限是$-\ln2$。
+
+      （3）同一个函数、同一个区间，两侧挖法不同，得到的「极限」就不同。右侧挖掉$k\varepsilon$，$k$是正数，得到的是$-\ln k$。$k$取遍正数时，$-\ln k$取遍所有实数。
+
+      这样「算」出来的数由挖法定，不由函数定，不能当作积分的值。两侧等长地挖，只是许多种挖法里的一种。
+
+      两侧各自收敛时，就没有这个毛病。设左侧的积分趋于$A$，右侧的趋于$B$。两侧各按什么快慢缩到$0$都不要紧，和总是趋于${A+B}$。
+
+      两侧等长地挖得到的数也有名字，叫柯西主值（Cauchy principal value）。它是另一个概念，不是反常积分的值。
   reference: |
     （1）$0$。
 

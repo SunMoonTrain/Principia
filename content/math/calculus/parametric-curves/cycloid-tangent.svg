@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" width="560" height="250" font-size="14">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 0 580 250" width="580" height="250" font-size="14">
   <!-- 摆线 x = r(θ − sin θ)，y = r(1 − cos θ)，r = 50 像素，原点 (90,210)；滚动圆转过 θ = 2.2 弧度 -->
   <line x1="30" y1="210" x2="540" y2="210" stroke="currentColor" stroke-width="1.2" /><path d="M540 210 L533.76 213.18 M540 210 L533.76 206.82" fill="none" stroke="currentColor" stroke-width="1.2"/>
   <line x1="90" y1="232" x2="90" y2="88" stroke="currentColor" stroke-width="1.2" /><path d="M90 88 L86.82 94.24 M90 88 L93.18 94.24" fill="none" stroke="currentColor" stroke-width="1.2"/>

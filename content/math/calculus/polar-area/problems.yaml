@@ -1,88 +1,154 @@
 - id: p1
   tier: easy
   statement: |
-    极坐标（polar coordinates）为$\bigl(2,\frac{2\pi}3\bigr)$的点，直角坐标是多少？依次填$x$、$y$。
+    极坐标（polar coordinates）为$\bigl(2,\frac{2\pi}3\bigr)$的点，直角坐标是多少？依次填$x$、$y$。（可以填精确的式子，也可以保留三位小数）
   answer:
     type: tuple
     value: [-1, sqrt(3)]
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      $x=r\cos\theta$，$y=r\sin\theta$。
+      用两种坐标的换算关系。先想一想，这个点在第几象限？
     - |
-      $\cos\frac{2\pi}3=-\frac12$，$\sin\frac{2\pi}3=\frac{\sqrt3}2$。
+      ${x=r\cos\theta}$，${y=r\sin\theta}$。这里${\cos\frac{2\pi}3=-\frac12}$，${\sin\frac{2\pi}3=\frac{\sqrt3}2}$。
     - |
-      $x=2\cdot\Bigl(-\frac12\Bigr)$，$y=2\cdot\frac{\sqrt3}2$。
+      ${x=2\cdot\bigl(-\frac12\bigr)=-1}$，${y=2\cdot\frac{\sqrt3}2=\sqrt3\approx1.732}$。
   solution: |
-    $x=2\cos\frac{2\pi}3=-1$，$y=2\sin\frac{2\pi}3=\sqrt3$，点在第二象限。
+    ${x=2\cos\frac{2\pi}3=-1}$，${y=2\sin\frac{2\pi}3=\sqrt3\approx1.732}$。
+
+    极角在$\frac\pi2$和$\pi$之间，点在第二象限。横坐标是负的，纵坐标是正的，对得上。
 
 - id: p2
   tier: easy
   statement: |
-    阿基米德螺线$r=\theta$从$\theta=0$转到$\theta=\pi$，和极轴的反向延长线围成一块图形。求它的面积。
+    阿基米德螺线${r=\theta}$从${\theta=0}$转到${\theta=\pi}$，和极轴的反向延长线围成一块图形。求它的面积。（可以填精确的式子，也可以保留两位小数）
   answer:
     type: number
     value: pi^3/6
+  tolerance: { abs: 0.005 }
   hints:
     - |
-      图形由曲线$r=\theta$和射线$\theta=0$、$\theta=\pi$围成。
+      这块图形由曲线和哪两条射线围成？
     - |
-      $A=\frac12\int_0^\pi\theta^2\,\dd\theta$。
+      两条射线是${\theta=0}$和${\theta=\pi}$。细扇形的半径是$\theta$，面积是$\frac12\theta^2\,\dd\theta$。
     - |
-      $\int_0^\pi\theta^2\,\dd\theta=\frac{\pi^3}3$。
+      面积是
+
+      $$
+      A=\frac12\int_0^\pi\theta^2\,\dd\theta=\frac12\cdot\frac{\pi^3}3=\frac{\pi^3}6\approx5.17 .
+      $$
   solution: |
-    $A=\frac12\int_0^\pi\theta^2\,\dd\theta=\frac{\pi^3}6\approx5.17$。
+    图形由螺线和射线${\theta=0}$、${\theta=\pi}$围成，所以
+
+    $$
+    A=\frac12\int_0^\pi\theta^2\,\dd\theta=\frac12\cdot\frac{\pi^3}3=\frac{\pi^3}6\approx5.17 .
+    $$
+
+    以$\pi$为半径的上半圆，面积是$\frac{\pi^3}2$。螺线围成的正好是它的三分之一。
 
 - id: p3
   tier: medium
   statement: |
-    四叶玫瑰线$r=\cos2\theta$的一片叶子对应$-\frac\pi4\le\theta\le\frac\pi4$。求一片叶子的面积。
+    曲线${r=\cos2\theta}$叫作四叶玫瑰线（four-leaved rose）。它的一片叶子对应${-\frac\pi4\le\theta\le\frac\pi4}$。求这片叶子的面积。（可以填精确的式子，也可以保留三位小数）
   answer:
     type: number
     value: pi/8
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      $A=\frac12\int_{-\pi/4}^{\pi/4}\cos^22\theta\,\dd\theta$。
+      把细扇形的面积从一条射线积到另一条。$\cos2\theta$的平方怎么积？
     - |
-      $\cos^22\theta=\frac{1+\cos4\theta}2$。
+      ${\cos^22\theta=\frac{1+\cos4\theta}2}$。又${\bigl(\frac{\sin4\theta}4\bigr)'=\cos4\theta}$，所以$\cos4\theta$在这片叶子的范围里积分是$0$。
     - |
-      $\bigl(\frac{\sin4\theta}4\bigr)'=\cos4\theta$，所以$\cos4\theta$在$\bigl[-\frac\pi4,\frac\pi4\bigr]$上积分是$0$。
+      面积是
+
+      $$
+      A=\frac12\int_{-\pi/4}^{\pi/4}\frac{1+\cos4\theta}2\,\dd\theta=\frac14\cdot\frac\pi2=\frac\pi8\approx0.393 .
+      $$
   solution: |
-    $A=\frac12\int_{-\pi/4}^{\pi/4}\frac{1+\cos4\theta}2\,\dd\theta=\frac14\cdot\frac\pi2$，即$\frac\pi8\approx0.393$。
+    用${\cos^22\theta=\frac{1+\cos4\theta}2}$，
+
+    $$
+    A=\frac12\int_{-\pi/4}^{\pi/4}\cos^22\theta\,\dd\theta=\frac14\int_{-\pi/4}^{\pi/4}\bigl(1+\cos4\theta\bigr)\dd\theta .
+    $$
+
+    由${\bigl(\frac{\sin4\theta}4\bigr)'=\cos4\theta}$，$\cos4\theta$的积分是$0$。所以${A=\frac14\cdot\frac\pi2=\frac\pi8\approx0.393}$。
+
+    照讲解里${r\ge0}$的约定，这条曲线只有左右两片叶子。允许$r$取负值时才有四片，这种规定见第 7 题。
 
 - id: p4
   tier: medium
   statement: |
-    求在圆$r=1$里面、在心形线$r=1-\cos\theta$外面的那部分面积。
+    求在圆${r=1}$里面、在心形线${r=1-\cos\theta}$外面的那部分面积。（可以填精确的式子，也可以保留三位小数）
   answer:
     type: number
     value: 2 - pi/4
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      先求交点：$1=1-\cos\theta$。
+      先求交点，再看在哪个角度范围里圆在外面。
     - |
-      $\cos\theta=0$，$\theta=\pm\frac\pi2$；$-\frac\pi2<\theta<\frac\pi2$时$1-\cos\theta<1$，圆在外面。
+      由${1=1-\cos\theta}$得${\theta=\pm\frac\pi2}$。在两者之间${1-\cos\theta<1}$，圆在外面。细扇形之差是$\frac12\bigl[1-(1-\cos\theta)^2\bigr]\dd\theta$。
     - |
-      $A=\frac12\int_{-\pi/2}^{\pi/2}\bigl[1-(1-\cos\theta)^2\bigr]\dd\theta=\frac12\int_{-\pi/2}^{\pi/2}\bigl(2\cos\theta-\cos^2\theta\bigr)\dd\theta$。
+      方括号展开是${2\cos\theta-\cos^2\theta}$。$2\cos\theta$在$\bigl[-\frac\pi2,\frac\pi2\bigr]$上的积分是$4$。${\cos^2\theta=\frac{1+\cos2\theta}2}$，它的积分是$\frac\pi2$。所以
+
+      $$
+      A=\frac12\Bigl(4-\frac\pi2\Bigr)=2-\frac\pi4\approx1.215 .
+      $$
   solution: |
-    $\int_{-\pi/2}^{\pi/2}2\cos\theta\,\dd\theta=4$；$\int_{-\pi/2}^{\pi/2}\cos^2\theta\,\dd\theta=\int_{-\pi/2}^{\pi/2}\frac{1+\cos2\theta}2\,\dd\theta$，由$\bigl(\frac{\sin2\theta}2\bigr)'=\cos2\theta$，它等于$\frac\pi2$。所以$A=\frac12\Bigl(4-\frac\pi2\Bigr)=2-\frac\pi4\approx1.215$。
+    由${1=1-\cos\theta}$得${\cos\theta=0}$，即${\theta=\pm\frac\pi2}$。在两者之间圆在外面，所以
+
+    $$
+    A=\frac12\int_{-\pi/2}^{\pi/2}\bigl[1-(1-\cos\theta)^2\bigr]\dd\theta=\frac12\int_{-\pi/2}^{\pi/2}\bigl(2\cos\theta-\cos^2\theta\bigr)\dd\theta .
+    $$
+
+    第一项的积分是${2\sin\theta\Big|_{-\pi/2}^{\pi/2}=4}$。第二项用${\cos^2\theta=\frac{1+\cos2\theta}2}$和${\bigl(\frac{\sin2\theta}2\bigr)'=\cos2\theta}$，积分是$\frac\pi2$。所以
+
+    $$
+    A=\frac12\Bigl(4-\frac\pi2\Bigr)=2-\frac\pi4\approx1.215 .
+    $$
 
 - id: p5
   tier: hard
   statement: |
-    质点在平面上运动，极坐标是$r(t)$、$\theta(t)$，$\theta$随时间增加。记$A(t)$为从时刻$0$到$t$，质点和极点的连线扫过的面积。
+    质点在平面上运动，极坐标是$r(t)$、$\theta(t)$。设$r(t)$连续（continuous），$\theta(t)$可导（differentiable），并且$\theta$随时间严格增加。记$A(t)$为从时刻$0$到$t$，质点和极点的连线扫过的面积。
 
-    （1）证明$A'(t)=\frac12r^2\theta'(t)$。
+    （1）证明${A'(t)=\frac12r^2\theta'(t)}$。
 
-    （2）设$r^2\theta'(t)$是常数$h$，质点沿一条闭合曲线绕极点一周用时$T$，曲线围成的面积是$S$。证明$T=\frac{2S}h$。
+    （2）设$r^2\theta'(t)$是正的常数$h$。质点沿一条闭合曲线绕极点一周，用时$T$，曲线围成的面积是$S$。证明${T=\frac{2S}h}$。
   hints:
     - |
-      （1）$A(t)=\frac12\int_{\theta(0)}^{\theta(t)}r^2\,\dd\theta$，这里把$r$看成$\theta$的函数。
-    - |
-      （1）变上限积分（integral with variable upper limit）配上链式法则（chain rule）。（2）在$[0,T]$上积分$A'(t)$。
-    - |
-      （1）设$\Phi(u)=\frac12\int_{\theta(0)}^ur^2\,\dd\theta$，由微积分基本定理（fundamental theorem of calculus），$\Phi'(u)=\frac12r^2$；$A(t)=\Phi(\theta(t))$，所以$A'(t)=\frac12r^2\theta'(t)$。
+      （1）$\theta$随时间严格增加，所以$r$也可以看成$\theta$的函数。先把$A(t)$写成对$\theta$的积分。
 
-      （2）$A'(t)=\frac h2$，一周扫过的面积$S=A(T)=\frac h2T$，所以$T=\frac{2S}h$。
+      （2）知道了$A'(t)$，怎样求$A(T)$？
+    - |
+      （1）${A(t)=\frac12\int_{\theta(0)}^{\theta(t)}r^2\,\dd\theta}$。对变上限积分（integral with variable upper limit）求导，再配上链式法则（chain rule）。
+
+      （2）$A'(t)$是常数，在$[0,T]$上积分。
+    - |
+      （1）$\theta$随时间严格增加，每个$\theta$值只对应一个时刻。所以可以把$r$看成$\theta$的函数，它也是连续的。由极坐标的面积公式，扫过的面积是
+
+      $$
+      A(t)=\frac12\int_{\theta(0)}^{\theta(t)}r^2\,\dd\theta .
+      $$
+
+      转过不止一圈时，每扫过一次就算一次，这个式子仍然对。
+
+      设${\Phi(u)=\frac12\int_{\theta(0)}^ur^2\,\dd\theta}$。由微积分基本定理（fundamental theorem of calculus），$\Phi'(u)$等于$\frac12r^2$在角度$u$处的值。又${A(t)=\Phi(\theta(t))}$，由链式法则，
+
+      $$
+      A'(t)=\Phi'(\theta(t))\,\theta'(t)=\frac12r^2\theta'(t).
+      $$
+
+      （2）由第（1）问，${A'(t)=\frac h2}$，是常数。又${A(0)=0}$，所以
+
+      $$
+      A(T)=\int_0^T\frac h2\,\dd t=\frac{hT}2 .
+      $$
+
+      质点绕极点正好一周，连线把曲线围成的图形正好扫过一遍，所以${A(T)=S}$。于是${S=\frac{hT}2}$，即${T=\frac{2S}h}$。
+
+      行星绕太阳就是这样。连线扫过面积的快慢不变，离太阳近时$r$小，角度就转得快。
   reference: |
     （1）$A(t)=\Phi(\theta(t))$，$\Phi'=\frac12r^2$，再用链式法则。
 
@@ -91,73 +157,146 @@
 - id: p6
   tier: hard
   statement: |
-    双纽线的极坐标方程是$r^2=2a^2\cos2\theta$（$a>0$）。
+    双纽线（lemniscate）的极坐标方程是${r^2=2a^2\cos2\theta}$（${a>0}$）。
 
     （1）把它化成直角坐标方程。
 
     （2）$\theta$在什么范围里曲线有定义？求它围成的总面积。
   hints:
     - |
-      （1）$\cos2\theta=\cos^2\theta-\sin^2\theta$，两边乘以$r^2$。
-    - |
-      （2）要$\cos2\theta\ge0$。右边一圈是$-\frac\pi4\le\theta\le\frac\pi4$，左边一圈是$\frac{3\pi}4\le\theta\le\frac{5\pi}4$，两圈一样大。
-    - |
-      （1）$r^4=2a^2\bigl(r^2\cos^2\theta-r^2\sin^2\theta\bigr)$，即$\bigl(x^2+y^2\bigr)^2=2a^2\bigl(x^2-y^2\bigr)$。
+      （1）要凑出$r\cos\theta$和$r\sin\theta$。先用倍角公式。
 
-      （2）右边一圈的面积是$\frac12\int_{-\pi/4}^{\pi/4}2a^2\cos2\theta\,\dd\theta=a^2\cdot\frac{\sin2\theta}2\Big|_{-\pi/4}^{\pi/4}=a^2$（求导验证$\bigl(\frac{\sin2\theta}2\bigr)'=\cos2\theta$），两圈共$2a^2$。
+      （2）$r^2$不能是负数。
+    - |
+      （1）${\cos2\theta=\cos^2\theta-\sin^2\theta}$，两边再乘以$r^2$。
+
+      （2）要${\cos2\theta\ge0}$。在一圈里，这样的$\theta$有两段，曲线分成左右两个圈。
+    - |
+      （1）由${\cos2\theta=\cos^2\theta-\sin^2\theta}$，方程两边乘以$r^2$，
+
+      $$
+      r^4=2a^2\bigl(r^2\cos^2\theta-r^2\sin^2\theta\bigr).
+      $$
+
+      代入${r^2=x^2+y^2}$、${r\cos\theta=x}$、${r\sin\theta=y}$，得
+
+      $$
+      \bigl(x^2+y^2\bigr)^2=2a^2\bigl(x^2-y^2\bigr).
+      $$
+
+      乘以$r^2$只可能多出极点。极点本来就在曲线上（${\theta=\frac\pi4}$时${r=0}$），所以两个方程表示同一条曲线。
+
+      （2）要${\cos2\theta\ge0}$。在${-\frac\pi4\le\theta<\frac{7\pi}4}$这一圈里，它对应两段：
+
+      - ${-\frac\pi4\le\theta\le\frac\pi4}$，曲线在右边绕一圈。
+      - ${\frac{3\pi}4\le\theta\le\frac{5\pi}4}$，曲线在左边绕一圈。
+
+      每一段的两端都有${r=0}$，所以都从极点出发，回到极点。求导可以验证${\bigl(\frac{\sin2\theta}2\bigr)'=\cos2\theta}$，右边一圈的面积是
+
+      $$
+      \frac12\int_{-\pi/4}^{\pi/4}2a^2\cos2\theta\,\dd\theta=a^2\cdot\frac{\sin2\theta}2\Big|_{-\pi/4}^{\pi/4}=a^2 .
+      $$
+
+      把$\theta$换成$\theta+\pi$，$\cos2\theta$不变，所以左边一圈和右边一样大。总面积是$2a^2$。
   reference: |
     （1）$\bigl(x^2+y^2\bigr)^2=2a^2\bigl(x^2-y^2\bigr)$。
 
-    （2）$\cos2\theta\ge0$；总面积$2a^2$。
+    （2）$\cos2\theta\ge0$，即$-\frac\pi4\le\theta\le\frac\pi4$和$\frac{3\pi}4\le\theta\le\frac{5\pi}4$。总面积$2a^2$。从$0$积到$2\pi$得$0$，是把$\cos2\theta<0$的部分也算了进去，算错。
 
 - id: p7
   tier: thinking
   statement: |
-    （1）有的书允许$r$取负值，规定$(r,\theta)$和$(-r,\theta+\pi)$是同一个点。照这个规定，${r=2a\cos\theta}$在$\frac\pi2<\theta<\frac{3\pi}2$上画出的是哪一部分？
+    （1）有的书允许$r$取负值，规定$(r,\theta)$和$(-r,\theta+\pi)$是同一个点。照这个规定，曲线${r=2a\cos\theta}$（${a>0}$）在${\frac\pi2<\theta<\frac{3\pi}2}$上画出的是哪一部分？
 
     （2）由此解释常见误区里的$2\pi a^2$。
 
     （3）用面积公式时，$\theta$的范围该怎样选？
   hints:
     - |
-      （1）$\theta=\pi$时$r=-2a$，对应哪个点？
-    - |
-      （1）把$(r,\theta)$换成$(-r,\theta+\pi)$，再看$\theta+\pi$的范围。
-    - |
-      （1）$\theta=\pi$时$(-2a,\pi)$就是$(2a,0)$。一般地，$\frac\pi2<\theta<\frac{3\pi}2$时这些点和${\theta-\pi\in\bigl(-\frac\pi2,\frac\pi2\bigr)}$画出的点相同，又把整个圆画了一遍。
+      （1）先取一个角试试：${\theta=\pi}$时$r$是多少，对应哪个点？
 
-      （2）公式里是$r^2$，负的$r$也贡献正的面积，所以从$0$积到$2\pi$，得到的是圆面积的$2$倍。
+      （2）公式里用到的是$r$，还是$r^2$？
 
-      （3）选$\theta$的范围，使$r\ge0$，并且曲线围成的图形正好被扫过一遍。
+      （3）从前两问看，什么时候会算多？
+    - |
+      （1）${\theta=\pi}$时${r=-2a}$，这个点就是$(2a,0)$。对一般的$\theta$，把极径换成正的，极角加$\pi$或减$\pi$，再看新的极角在什么范围里。
+
+      （2）$r$是负的时候，$\frac12r^2\,\dd\theta$仍是正的。
+    - |
+      （1）${\theta=\pi}$时${r=-2a}$。照规定，$(-2a,\pi)$和$(2a,2\pi)$是同一个点，也就是直角坐标为$(2a,0)$的点。
+
+      对一般的$\theta$，记${\varphi=\theta-\pi}$。照规定，$(-r,\varphi)$和$(r,\varphi+\pi)$是同一个点，后者就是$(r,\theta)$。所以可以改用极径$-r$和极角$\varphi$。新的极径是
+
+      $$
+      -2a\cos\theta=-2a\cos(\varphi+\pi)=2a\cos\varphi .
+      $$
+
+      这正是原来的方程，而$\varphi$在$\bigl(-\frac\pi2,\frac\pi2\bigr)$里。所以画出的又是整个圆，只差极点这一个点。
+
+      （2）公式里是$r^2$，$r$取负值的地方也贡献正的面积。积一整圈，圆被扫过两遍。每遍算出$\pi a^2$，合起来是$2\pi a^2$。
+
+      （3）要让图形正好被扫过一遍。稳妥的选法是取${r\ge0}$的范围，再看$\theta$转过这个范围时，有没有哪一块地方被扫过两次。
+
+      允许$r$取负值时，也可以选别的范围。比如这个圆，从$0$积到$\pi$，得到的也是$\pi a^2$。前一半扫出上半个圆。后一半$r$是负的，扫出下半个圆，合起来正好一遍。
   reference: |
-    （1）又画了一遍整个圆。
+    （1）又画了一遍整个圆（只差极点）。
 
     （2）$r^2$不管正负，圆被算了两遍。
 
-    （3）$r\ge0$，图形只扫过一遍。
+    （3）取$r\ge0$的范围，并且图形只扫过一遍。答出「允许负的$r$时，只要正好扫一遍，例如$[0,\pi]$，也对」更好。
 
 - id: p8
   tier: thinking
   statement: |
-    （1）用三角形面积说明：圆心角为$\dd\theta$、半径为$r$的细扇形，面积约为$\frac12r^2\,\dd\theta$。
+    （1）不用现成的扇形面积公式，用三角形的面积说明：圆心角为$\dd\theta$、半径为$r$的细扇形，面积约为$\frac12r^2\,\dd\theta$。
 
-    （2）$r(\theta)$在$[\theta,\theta+\dd\theta]$上变化时，为什么用$\frac12r(\theta)^2\,\dd\theta$作微元（differential element）仍然可以？
+    （2）$r(\theta)$在$[\theta,\theta+\dd\theta]$上是变的。为什么仍可以用$\frac12r(\theta)^2\,\dd\theta$作微元（differential element）？
 
-    （3）圆$x^2+y^2\le a^2$用直角坐标求面积要积$\sqrt{a^2-x^2}$，用极坐标呢？哪个省事？
+    （3）圆${x^2+y^2\le a^2}$的面积，用直角坐标求要积$\sqrt{a^2-x^2}$，用极坐标呢？哪个省事？
   hints:
     - |
-      （1）两条半径夹的三角形，底约为弧长$r\,\dd\theta$。
-    - |
-      （2）这一片夹在两个扇形之间，半径是$r$在这一小段上的最小值和最大值。
-    - |
-      （1）三角形的两边是$r$、$r$，夹角$\dd\theta$，面积$\frac12r^2\sin\dd\theta$，和$\frac12r^2\,\dd\theta$之比趋于$1$。
+      （1）在扇形里面放一个三角形，外面再罩一个三角形。
 
-      （2）设$r$在这一小段上的最小值、最大值是$m$、$M$，这一片的面积在$\frac12m^2\,\dd\theta$和$\frac12M^2\,\dd\theta$之间；$r$连续，$m$、$M$都趋于$r(\theta)$，误差和$\dd\theta$相比趋于$0$。
+      （2）把这一片夹在两个真正的扇形之间。
 
-      （3）极坐标下$r=a$是常数，$A=\frac12\int_0^{2\pi}a^2\,\dd\theta=\pi a^2$，一步算完；直角坐标要用到半圆面积或三角代换。
+      （3）在极坐标里，圆的方程是什么？
+    - |
+      （1）里面的三角形，两边都是$r$，夹角是$\dd\theta$。外面的是直角三角形，一条直角边是$r$，另一条在圆的切线（tangent line）上，长$r\tan\dd\theta$。
+
+      （2）两个扇形的半径，取$r$在这一小段上的最小值和最大值。
+
+      （3）圆心放在极点，圆就是${r=a}$。
+    - |
+      （1）设$\dd\theta$是很小的正角。连接两条半径的外端，得到扇形里面的三角形。它的两边都是$r$，夹角是$\dd\theta$，面积是$\frac12r^2\sin\dd\theta$。
+
+      过一条半径的外端作圆的切线，和另一条半径的延长线相交，得到罩住扇形的直角三角形。它的两条直角边是$r$和$r\tan\dd\theta$，面积是$\frac12r^2\tan\dd\theta$。所以
+
+      $$
+      \frac12r^2\sin\dd\theta<\text{扇形的面积}<\frac12r^2\tan\dd\theta .
+      $$
+
+      角越来越小时，$\frac{\sin\dd\theta}{\dd\theta}$和$\frac{\tan\dd\theta}{\dd\theta}$都趋于$1$（见[两个重要极限](lesson:math.calculus.special-limits#thm-sin-limit)）。所以扇形的面积和$\frac12r^2\,\dd\theta$之比趋于$1$。
+
+      （2）设$r$在这一小段上的最小值是$m$，最大值是$M$。这一片包含半径为$m$的扇形，又包含在半径为$M$的扇形里，所以
+
+      $$
+      \frac12m^2\,\dd\theta\le\Delta A\le\frac12M^2\,\dd\theta .
+      $$
+
+      $\frac12r(\theta)^2\,\dd\theta$也在这两个数之间，所以误差不超过$\frac12\bigl(M^2-m^2\bigr)\dd\theta$。
+
+      $r$连续，这一小段缩短时，它的最小值和最大值都趋于$r(\theta)$，它们的平方之差也就趋于$0$。所以误差和$\dd\theta$相比趋于$0$，正是微元要求的。往$\theta$的另一侧切一片，道理一样。
+
+      （3）圆心放在极点，圆就是${r=a}$，被积函数（integrand）是常数：
+
+      $$
+      A=\frac12\int_0^{2\pi}a^2\,\dd\theta=\pi a^2 .
+      $$
+
+      一步就算完。直角坐标要积$\sqrt{a^2-x^2}$，得借用半圆的面积，或者用三角代换（trigonometric substitution）。这里极坐标省事，因为圆的边界在极坐标里就是${r=a}$。
   reference: |
-    （1）$\frac12r^2\sin\dd\theta\approx\frac12r^2\,\dd\theta$。
+    （1）$\frac12r^2\sin\dd\theta$和$\frac12r^2\,\dd\theta$之比趋于$1$。只用里面的三角形、说明多出的弓形可以不计，也算对。
 
-    （2）夹在半径为最小值、最大值的两个扇形之间。
+    （2）夹在半径为最小值、最大值的两个扇形之间，用$r$连续。
 
     （3）极坐标一步得$\pi a^2$。

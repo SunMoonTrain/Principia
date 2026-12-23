@@ -5,53 +5,105 @@ title: |
 goal: |
   会用截面面积、圆盘法和柱壳法求立体和旋转体的体积。
 prerequisites: [math.calculus.area-between-curves]
-minutes: 28
+minutes: 27
 summary: |
-  体积微元是截面面积乘$\dd x$；绕轴旋转时用圆盘$\pi f^2\,\dd x$或柱壳$2\pi xf\,\dd x$。
+  体积微元是截面面积乘$\dd x$；绕$x$轴用圆盘$\pi f^2\,\dd x$，绕$y$轴用柱壳$2\pi xf\,\dd x$。
 status: reviewed
 ---
 
 ## 这一节要回答的问题
 
-中学学过，锥体的体积是同底等高柱体的三分之一，球的体积是$\frac43\pi r^3$，这些公式是怎么来的？一个立体的每个截面都知道时，能不能把截面「叠」起来得到体积？一块平面图形绕一条直线转一圈，得到的立体体积又怎么求？
+想象两根一样粗的圆木，一横一竖，中轴线垂直相交。同时在两根圆木里的那一块，有多大？它的表面全是圆柱面的一部分，体积里该有$\pi$吗？
+
+三国时的刘徽研究过这一块，叫它「牟合方盖」。他知道，求出它就能求出球的体积。可是他算不出来，就如实写下，留给后人。二百多年以后，祖暅才把它算了出来。
+
+中学学过，锥体的体积是同底等高柱体的三分之一，球的体积是$\frac43\pi r^3$。这些公式又是怎么来的？一个立体的每个截面都知道了，能不能把截面「叠」起来，得到体积？
 
 ## 讲解
 
 ### 已知截面面积
 
 ::anchor{id="thm-volume-by-slices"}
-**定理**　立体夹在平面$x=a$和$x=b$之间，用垂直于$x$轴的平面去截，在$x$处截得的截面（cross-section）面积是$A(x)$，$A$:term[连续]{id="math.calculus.continuous"}（continuous），则立体的体积是$V=\int_a^bA(x)\,\dd x$。
+**定理**　立体夹在平面$x=a$和$x=b$之间（$a<b$），用垂直于$x$轴的平面去截，在$x$处截得的截面（cross-section）面积是$A(x)$，$A$:term[连续]{id="math.calculus.continuous"}（continuous），则立体的体积是$V=\int_a^bA(x)\,\dd x$。
 
-道理：用:term[微元法]{id="math.calculus.element-method"}（method of differential elements）。$[x,x+\dd x]$上的薄片近似是底面积$A(x)$、高$\dd x$的柱体，体积的:term[微元]{id="math.calculus.differential-element"}（differential element）是$\dd V=A(x)\,\dd x$，从$a$积到$b$就是$V$。薄片和柱体之差和$\dd x$相比趋于$0$，严格的证明要用多变量微积分的:term[二重积分]{id="math.vector-calculus.double-integral"}（double integral），这里不证。
+读法：把立体切成许多薄片。每一片的体积约是截面面积乘厚度，加起来就是整个体积。
 
-为什么有用：只要截面面积相同，体积就相同，形状可以不同，这就是祖暅原理（Cavalieri's principle）。锥体高$h$、底面积$S$，离顶点$x$处的截面和底面相似，相似比是$\frac xh$，面积$A(x)=S\frac{x^2}{h^2}$，所以$V=\int_0^hS\frac{x^2}{h^2}\,\dd x=\frac13Sh$。边界情况：截面要垂直于:term[积分变量]{id="math.calculus.integration-variable"}（variable of integration）所在的轴；斜着截，薄片的厚度就不是$\dd x$。
+道理：用:term[微元法]{id="math.calculus.element-method"}（method of differential elements）。$[x,x+\dd x]$上的薄片，近似是一个柱体，底面积是$A(x)$，高是$\dd x$。所以体积的:term[微元]{id="math.calculus.differential-element"}（differential element）是${\dd V=A(x)\,\dd x}$。从$a$积到$b$，就得到$V$。
+
+薄片和柱体的体积之差，和$\dd x$相比趋于$0$。严格的证明要用多变量微积分的:term[二重积分]{id="math.vector-calculus.double-integral"}（double integral），这里不证。
+
+为什么有用：体积只由截面面积决定，和截面的形状无关。设两个立体夹在同一对平行平面之间。如果在每个高度上，两个截面的面积都相等，两个立体的体积就相等。这就是祖暅原理（Cavalieri's principle）。
+
+现在可以看锥体的三分之一从哪里来。锥体高$h$，底面积$S$。离顶点$x$处的截面和底面相似，相似比是$\frac xh$，面积之比是它的平方。所以${A(x)=S\frac{x^2}{h^2}}$，
+
+$$
+V=\int_0^hS\frac{x^2}{h^2}\,\dd x=\frac S{h^2}\cdot\frac{h^3}3=\frac13Sh .
+$$
+
+三分之一来自$x^2$的积分。底面是圆还是多边形，没有关系。
+
+边界情况：截面要垂直于:term[积分变量]{id="math.calculus.integration-variable"}（variable of integration）所在的轴。斜着截，薄片的厚度就不是$\dd x$。
 
 ### 旋转体：圆盘法
 
 ::anchor{id="def-solid-of-revolution"}
 平面图形绕同一平面内的一条直线旋转一周，得到的立体叫作旋转体（solid of revolution），这条直线叫作旋转轴（axis of revolution）。
 
-为什么单独讲：圆柱、圆锥、球、碗都是旋转体，垂直于旋转轴的截面都是圆或圆环，面积马上写得出。边界情况：图形和旋转轴之间有空隙时，截面是圆环，中间是空的。
+读法：图形像门扇绕着门轴那样转一整圈，扫过的地方就是旋转体。
+
+为什么单独讲：圆柱、圆锥、球、碗都是旋转体。垂直于旋转轴去截它们，截面是圆或圆环，面积马上写得出。
+
+边界情况：图形和旋转轴之间有空隙时，截面是圆环，中间是空的。旋转轴从图形内部穿过时，两边转出来的部分会重叠。下面两条定理里，图形都在轴的一侧，最多挨着轴。
 
 ::anchor{id="thm-disk-method"}
-**定理（圆盘法，disk method）**　$f$在$[a,b]$上:term[连续]{id="math.calculus.continuous"}、$f\ge0$，曲线$y=f(x)$下面的图形绕$x$轴旋转，得到的旋转体体积是$V=\pi\int_a^bf(x)^2\,\dd x$；$f\ge g\ge0$时，两条曲线之间的图形绕$x$轴旋转，体积是$V=\pi\int_a^b\bigl[f(x)^2-g(x)^2\bigr]\dd x$。
+**定理（圆盘法，disk method）**　设$f$在$[a,b]$上:term[连续]{id="math.calculus.continuous"}、$f\ge0$，则曲线$y=f(x)$下面的图形绕$x$轴旋转，得到的旋转体体积是$V=\pi\int_a^bf(x)^2\,\dd x$。如果$g$也在$[a,b]$上连续，并且$f\ge g\ge0$，则两条曲线之间的图形绕$x$轴旋转，体积是$V=\pi\int_a^b\bigl[f(x)^2-g(x)^2\bigr]\dd x$。
 
-道理：$x$处的截面是半径$f(x)$的圆，$A(x)=\pi f(x)^2$；有空隙时是外半径$f(x)$、内半径$g(x)$的圆环，$A(x)=\pi\bigl(f^2-g^2\bigr)$。比如半圆$y=\sqrt{r^2-x^2}$绕$x$轴转出半径为$r$的球，$V=\pi\int_{-r}^r\bigl(r^2-x^2\bigr)\dd x=\frac43\pi r^3$。
+读法：在每一处量出半径，算出圆的面积，再沿着轴积起来。中间空着的，就减去里面那个圆。
+
+道理：$x$处的截面是半径为$f(x)$的圆，面积是${A(x)=\pi f(x)^2}$。有空隙时，截面是圆环，外半径是$f(x)$，内半径是$g(x)$。它的面积是${A(x)=\pi\bigl[f(x)^2-g(x)^2\bigr]}$。
+
+球的体积就这样求。半圆${y=\sqrt{r^2-x^2}}$绕$x$轴转一圈，得到半径为$r$的球，
+
+$$
+V=\pi\int_{-r}^r\bigl(r^2-x^2\bigr)\dd x=\pi\Bigl(2r^3-\frac23r^3\Bigr)=\frac43\pi r^3 .
+$$
 
 ### 柱壳法
 
 ::anchor{id="thm-shell-method"}
 **定理（柱壳法，shell method）**　$0\le a<b$，$f$在$[a,b]$上:term[连续]{id="math.calculus.continuous"}、$f\ge0$，曲线$y=f(x)$下面的图形绕$y$轴旋转，得到的旋转体体积是$V=2\pi\int_a^bxf(x)\,\dd x$。
 
-道理：$[x,x+\dd x]$上的那一窄条绕$y$轴转一圈，成为一层薄薄的圆柱壳，半径$x$、高约$f(x)$、厚$\dd x$。它的体积约为$\pi\bigl[(x+\dd x)^2-x^2\bigr]f(x)=2\pi xf(x)\,\dd x+\pi f(x)(\dd x)^2$，后一项和$\dd x$相比趋于$0$，所以$\dd V=2\pi xf(x)\,\dd x$。把柱壳沿竖直方向剪开、摊平，就是长$2\pi x$、高$f(x)$、厚$\dd x$的薄板。
+读法：把旋转体看成一层套一层的圆筒，像树的年轮。每一层的体积约是周长乘高乘厚，从里到外加起来。
 
-为什么有用：绕$y$轴旋转时用圆盘法，截面要按$y$来写，得先从$y=f(x)$解出$x$；柱壳法不用解。$y=x-x^2$（$0\le x\le1$）下面的图形绕$y$轴旋转，解出$x$有两支，柱壳法却只要$V=2\pi\int_0^1x\bigl(x-x^2\bigr)\dd x=\frac\pi6$。边界情况：半径是到旋转轴的距离，绕直线$x=c$旋转时，半径要换成$|x-c|$。
+道理：$[x,x+\dd x]$上的那一窄条绕$y$轴转一圈，成为一层薄薄的圆柱壳。它的内半径是$x$，高约$f(x)$，厚$\dd x$。体积约为
+
+$$
+\pi\bigl[(x+\dd x)^2-x^2\bigr]f(x)=2\pi xf(x)\,\dd x+\pi f(x)(\dd x)^2 .
+$$
+
+后一项和$\dd x$相比趋于$0$。$f$连续，窄条变窄时，顶边上各处的高都趋于$f(x)$，把高当成不变也没有问题。所以${\dd V=2\pi xf(x)\,\dd x}$。
+
+把柱壳沿竖直方向剪开、摊平，就近似是一块薄板。它长$2\pi x$，高$f(x)$，厚$\dd x$。
+
+为什么有用：绕$y$轴旋转时用圆盘法，截面要按$y$来写。这得先从${y=f(x)}$解出$x$，柱壳法不用解。
+
+拿${y=x-x^2}$（${0\le x\le1}$）下面的图形来说。解出$x$有两支，柱壳法却只要一个积分：
+
+$$
+V=2\pi\int_0^1x\bigl(x-x^2\bigr)\dd x=2\pi\Bigl(\frac13-\frac14\Bigr)=\frac\pi6 .
+$$
+
+边界情况：半径是到旋转轴的距离。绕直线${x=c}$旋转时，半径要换成$|x-c|$。这条直线也不能从图形内部穿过，要有${c\le a}$或${c\ge b}$。否则两边转出来的部分重叠，照公式算会算多。
 
 ## 几何图像
 
 ![左右两幅图。左图标题圆盘法：一条虚线是 x 轴，一个旋转体沿 x 轴从 a 伸到 b，越往右越粗；在 x 处切出一片厚 dx 的薄圆盘，涂成蓝色，从轴到圆盘边缘的半径标着 f(x)。右图标题柱壳法：一条竖直的虚线是 y 轴，绕着它有一层薄薄的圆柱壳，顶上是一个蓝色的圆环，环的宽度标着 dx；底面从轴到壳的半径标着 x，壳的高标着 f(x)，下方写着周长 2πx。](disk-shell.svg)
 
-左图：垂直于$x$轴切下一片，近似是半径$f(x)$、厚$\dd x$的圆盘，$\dd V=\pi f(x)^2\,\dd x$。右图：平行于旋转轴的一窄条转一圈，成为半径$x$、高$f(x)$、厚$\dd x$的柱壳，摊平以后长是周长$2\pi x$，$\dd V=2\pi xf(x)\,\dd x$。两种切法对应两种:term[微元]{id="math.calculus.differential-element"}，积出同一个体积。
+左图：垂直于$x$轴切下一片，近似是圆盘。它的半径是$f(x)$，厚是$\dd x$，所以${\dd V=\pi f(x)^2\,\dd x}$。
+
+右图：平行于$y$轴的一窄条绕$y$轴转一圈，成为一层柱壳。它的半径是$x$，高是$f(x)$，厚是$\dd x$。摊平以后，长是周长$2\pi x$，所以${\dd V=2\pi xf(x)\,\dd x}$。
+
+两幅图转的轴不同，得到的是两个不同的立体。对同一个旋转体，垂直于轴切成圆盘，平行于轴切成柱壳，积出的体积一样（第 6 题）。
 
 ## 例题
 
@@ -59,19 +111,25 @@ status: reviewed
 
 一个立体的底面是圆盘$x^2+y^2\le r^2$，垂直于$x$轴的截面都是正方形，正方形的一边落在底面的弦上。求它的体积。
 
-**为什么想到这么做**：截面面积知道：$x$处的弦长是$2\sqrt{r^2-x^2}$，正方形的面积是它的平方，直接积截面面积。
+**为什么想到这么做**：每个截面的面积都写得出，就直接积截面面积。$x$处的弦长是$2\sqrt{r^2-x^2}$，正方形的面积是它的平方。
 
-**推导**：$A(x)=4\bigl(r^2-x^2\bigr)$，所以
+**推导**：${A(x)=4\bigl(r^2-x^2\bigr)}$，所以
 
 $$
 V=\int_{-r}^r4\bigl(r^2-x^2\bigr)\dd x=4\Bigl(r^2x-\frac{x^3}3\Bigr)\Big|_{-r}^r=\frac{16}3r^3.
 $$
 
+开头那一块也是这么大。设圆木的半径是$r$，取$x$轴和两条中轴线都垂直。在$x$处用垂直于$x$轴的平面去截，每根圆木截出一条宽$2\sqrt{r^2-x^2}$的长条。两条长条互相垂直，公共的部分正是边长$2\sqrt{r^2-x^2}$的正方形。
+
+每一处的截面面积都和例题里的一样，所以牟合方盖的体积也是$\frac{16}3r^3$，里面没有$\pi$。它的表面虽然是弯的，垂直于$x$轴截出来却处处是方的。它正好放进边长$2r$的正方体，占正方体的三分之二。
+
 ### 例 2　圆环面围成的体积
 
 圆盘$(x-R)^2+y^2\le\rho^2$（$0<\rho<R$）绕$y$轴旋转，转出一个像救生圈的立体。求它的体积。
 
-**为什么想到这么做**：绕$y$轴旋转，用柱壳法。$x$处的竖条从$y=-\sqrt{\rho^2-(x-R)^2}$到$\sqrt{\rho^2-(x-R)^2}$，高$2\sqrt{\rho^2-(x-R)^2}$。把$x$写成$R+(x-R)$，一部分是圆盘的面积，另一部分关于$x=R$左右抵消。
+**为什么想到这么做**：绕$y$轴旋转，用柱壳法。$x$处的竖条，横轴的上下各有$\sqrt{\rho^2-(x-R)^2}$高，合起来高$2\sqrt{\rho^2-(x-R)^2}$。
+
+再把半径$x$写成$R+(x-R)$，积分就分成两部分。前一部分是圆盘的面积乘常数，后一部分关于${x=R}$左右抵消。
 
 **推导**：
 
@@ -83,10 +141,16 @@ V&=2\pi\int_{R-\rho}^{R+\rho}x\cdot2\sqrt{\rho^2-(x-R)^2}\,\dd x\\
 \end{aligned}
 $$
 
-第一个积分是圆盘的面积$\pi\rho^2$；第二个积分的:term[被积函数]{id="math.calculus.integrand"}（integrand）在$x=R$两侧互为相反数，积分是$0$。所以$V=2\pi R\cdot\pi\rho^2=2\pi^2R\rho^2$：圆盘的面积乘上圆心走过的路程$2\pi R$。
+第一个积分是圆盘的面积$\pi\rho^2$。第二个积分的:term[被积函数]{id="math.calculus.integrand"}（integrand），在${x=R}$两侧对称的点上互为相反数，积分是$0$。所以
+
+$$
+V=2\pi R\cdot\pi\rho^2=2\pi^2R\rho^2 .
+$$
+
+它等于圆盘的面积，乘上圆心走过的路程$2\pi R$。好比把救生圈剪断拉直，成了一根长$2\pi R$的圆柱：外圈压短，里圈拉长，体积正好不变。
 
 ## 常见误区
 
-- 「两条曲线之间的图形绕$x$轴旋转，体积是$\pi\int_a^b(f-g)^2\,\dd x$。」截面是圆环，面积是$\pi\bigl(f^2-g^2\bigr)$，不是$\pi(f-g)^2$。$f=2$、$g=1$时，在$[0,1]$上转出的是外半径$2$、内半径$1$的厚圆筒，体积$3\pi$，后者只给出$\pi$。
+- 「两条曲线之间的图形绕$x$轴旋转，体积是$\pi\int_a^b(f-g)^2\,\dd x$。」截面是圆环，面积是$\pi\bigl(f^2-g^2\bigr)$，不是$\pi(f-g)^2$。拿$[0,1]$上的${f=2}$、${g=1}$来说，转出的是厚圆筒，外半径 2，内半径 1。它的体积是$3\pi$，错的式子只给出$\pi$。
 - 「柱壳法里，半径是$f(x)$，高是$x$。」半径是这一窄条到旋转轴的距离$x$，高才是$f(x)$。
-- 「绕$y$轴旋转只能用柱壳法。」也可以用圆盘法，截面垂直于$y$轴，:term[积分变量]{id="math.calculus.integration-variable"}换成$y$，半径是从$y=f(x)$解出的$x$；只是解$x$常常麻烦。
+- 「绕$y$轴旋转只能用柱壳法。」也可以用圆盘法，截面垂直于旋转轴，:term[积分变量]{id="math.calculus.integration-variable"}换成$y$。半径由${y=f(x)}$解出的$x$给出，只是解起来常常麻烦。

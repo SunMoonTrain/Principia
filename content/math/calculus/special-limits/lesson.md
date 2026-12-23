@@ -148,7 +148,7 @@ functions:
   - expr: "cos(x)"
     label: |
       $\cos x$
-  - expr: "sin(x)/x"
+  - expr: "sum(j, 0, 47, cos(x*(j + 0.5)/48))/48"
     label: |
       $\frac{\sin x}{x}$
   - expr: "1"
@@ -156,7 +156,7 @@ functions:
       $y=1$
 :::
 
-橙色曲线$\frac{\sin x}{x}$夹在蓝色的$\cos x$和绿色的水平线${y=1}$之间。$x\to0$时，上下两条都趋于$1$，中间的也被挤到$1$。它在${x=0}$处没有定义，图上的曲线在那里只差一个点。
+橙色曲线$\frac{\sin x}{x}$夹在蓝色的$\cos x$和绿色的水平线${y=1}$之间。$x\to0$时，上下两条都趋于$1$，中间的也被挤到$1$。它在${x=0}$处没有定义，图上的曲线在那里本该空出一个点。
 
 :::anim{component="function-plot"}
 range: { x: [0, 31], y: [1.8, 4.2] }

@@ -17,64 +17,124 @@
     value: [1, 2]
   hints:
     - |
-      A、B、C 用比值判别法（ratio test），算$\frac{a_{n+1}}{a_n}$的极限。
+      选项 A、B、C 里有阶乘或指数，用哪个判别法？选项 D 是一个式子的$n$次方，又用哪个？
     - |
-      D 用根值判别法（root test）得到的极限是$1$，判断不了，看通项趋于几。
+      选项 A、B、C 用比值判别法（ratio test），算$\frac{a_{n+1}}{a_n}$的极限。
+
+      选项 D 用根值判别法（root test），得到的极限是$1$，判断不了。直接看通项趋于几。
     - |
-      $\Bigl(\frac n{n+1}\Bigr)^n=\frac1{(1+\frac1n)^n}$。
+      选项 A：比值是${\frac2{(2n+1)(2n+2)}\to0}$，收敛。
+
+      选项 B：比值是${\frac{(n+1)^3}{3n^3}\to\frac13}$，收敛。
+
+      选项 C：比值是${\frac{2n^2}{(n+1)^2}\to2}$，发散。
+
+      选项 D：${\Bigl(\frac n{n+1}\Bigr)^n=\frac1{(1+\frac1n)^n}\to\frac1e}$，通项不趋于$0$，发散。
+
+      选 A、B。
   solution: |
-    A：比值$\frac{2}{(2n+1)(2n+2)}\to0$，收敛；B：比值$\frac{(n+1)^3}{3n^3}\to\frac13$，收敛；C：比值$\frac{2n^2}{(n+1)^2}\to2$，发散。D：$\sqrt[n]{a_n}=\frac n{n+1}\to1$，判别法不能下结论，可通项$\frac1{(1+1/n)^n}\to\frac1e\ne0$，发散。选 A、B。
+    选项 A、B、C 用比值判别法。
+
+    - 选项 A 的比值是${\frac2{(2n+1)(2n+2)}\to0}$，收敛。
+    - 选项 B 的比值是${\frac{(n+1)^3}{3n^3}\to\frac13}$，收敛。
+    - 选项 C 的比值是${\frac{2n^2}{(n+1)^2}\to2}$，发散。
+
+    选项 D：${\sqrt[n]{a_n}=\frac n{n+1}\to1}$，根值判别法不能下结论。改看通项：
+
+    $$
+    \Bigl(\frac n{n+1}\Bigr)^n=\frac1{(1+\frac1n)^n}\to\frac1e .
+    $$
+
+    通项不趋于$0$，级数发散。
+
+    选 A、B。
 
 - id: p2
   tier: easy
   statement: |
-    对$\sum_{n=1}^\infty\Bigl(\frac{2n+1}{3n-1}\Bigr)^n$用根值判别法，$\sqrt[n]{a_n}$的极限$\rho$是多少？
+    对$\sum_{n=1}^\infty\Bigl(\frac{2n+1}{3n-1}\Bigr)^n$用根值判别法，$\sqrt[n]{a_n}$的极限$\rho$是多少？可以填分数，也可以保留三位小数。
   answer:
     type: number
     value: 2/3
+  tolerance: { abs: 0.0005 }
   hints:
     - |
       $a_n$是一个式子的$n$次方，开$n$次方就去掉了指数。
     - |
-      $\sqrt[n]{a_n}=\frac{2n+1}{3n-1}$。
+      ${\sqrt[n]{a_n}=\frac{2n+1}{3n-1}}$。分子分母同除以$n$，再令${n\to\infty}$。
     - |
-      分子分母同除以$n$，再令$n\to\infty$。
+      ${\frac{2n+1}{3n-1}=\frac{2+1/n}{3-1/n}\to\frac23\approx0.667}$。
   solution: |
-    $\sqrt[n]{a_n}=\frac{2n+1}{3n-1}=\frac{2+1/n}{3-1/n}\to\frac23$。$\rho<1$，级数收敛。
+    开$n$次方去掉指数，再把分子分母同除以$n$：
+
+    $$
+    \sqrt[n]{a_n}=\frac{2n+1}{3n-1}=\frac{2+1/n}{3-1/n}\to\frac23 .
+    $$
+
+    ${\rho=\frac23}$，小于$1$，级数收敛。第一项是$\frac32$，比$1$大，不影响这个结论。
 
 - id: p3
   tier: medium
   statement: |
-    设$c>0$。$\sum_{n=1}^\infty\frac{n!\,c^n}{n^n}$在$0<c<c_0$时收敛，在$c>c_0$时发散。求$c_0$。
+    设${c>0}$。级数$\sum_{n=1}^\infty\frac{n!\,c^n}{n^n}$在${0<c<c_0}$时收敛，在${c>c_0}$时发散。求$c_0$。可以填精确的式子，也可以保留三位小数。
   answer:
     type: number
     value: e
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      通项有阶乘，用比值判别法。
+      通项有阶乘，用比值判别法。比值的极限等于$1$时的$c$，就是分界。
     - |
-      $\frac{a_{n+1}}{a_n}=c\Bigl(\frac n{n+1}\Bigr)^n$。
+      化简以后，${\frac{a_{n+1}}{a_n}=c\Bigl(\frac n{n+1}\Bigr)^n}$。后一个因子趋于几？
     - |
-      $\Bigl(\frac n{n+1}\Bigr)^n=\frac1{(1+\frac1n)^n}\to\frac1e$，用第二个重要极限（limit defining $e$）。
+      ${\Bigl(\frac n{n+1}\Bigr)^n=\frac1{(1+\frac1n)^n}\to\frac1e}$，用的是第二个重要极限（limit defining $e$）。所以比值趋于$\frac ce$。
+
+      ${c<e}$时它小于$1$，收敛。${c>e}$时它大于$1$，发散。所以${c_0=e\approx2.718}$。
   solution: |
-    $\frac{a_{n+1}}{a_n}=\frac{(n+1)!\,c^{n+1}}{(n+1)^{n+1}}\cdot\frac{n^n}{n!\,c^n}$，化简得$c\Bigl(\frac n{n+1}\Bigr)^n$，它趋于$\frac ce$。$c<e$时收敛，$c>e$时发散，所以$c_0=e$。
+    相邻两项之比是
+
+    $$
+    \frac{a_{n+1}}{a_n}=\frac{(n+1)!\,c^{n+1}}{(n+1)^{n+1}}\cdot\frac{n^n}{n!\,c^n}=c\Bigl(\frac n{n+1}\Bigr)^n\to\frac ce .
+    $$
+
+    ${c<e}$时极限小于$1$，级数收敛。${c>e}$时极限大于$1$，级数发散。所以${c_0=e\approx2.718}$。
+
+    到后来，$\frac{n!}{n^n}$的每一项约是前一项的$\frac1e$。$c^n$的每一项是前一项的$c$倍。两者乘在一起，就看$c$和$e$谁大。
 
 - id: p4
   tier: medium
   statement: |
-    对$\sum_{n=1}^\infty\frac n{2^n}$，记$q$为$n\ge2$时比值$\frac{a_{n+1}}{a_n}$的最大值。照比值判别法的证明，$n\ge2$时$a_n\le a_2q^{n-2}$，由此得到级数的和的一个上界$a_1+\frac{a_2}{1-q}$。这个上界是多少？
+    看级数$\sum_{n=1}^\infty\frac n{2^n}$。${n\ge2}$时，比值$\frac{a_{n+1}}{a_n}$有最大值，记作$q$。照比值判别法的证明，${n\ge2}$时${a_n\le a_2q^{n-2}}$。由此得到级数的和的一个上界
+
+    $$
+    a_1+\frac{a_2}{1-q}.
+    $$
+
+    这个上界是多少？
   answer:
     type: number
     value: 5/2
   hints:
     - |
-      $\frac{a_{n+1}}{a_n}=\frac{n+1}{2n}=\frac12+\frac1{2n}$，随$n$增大而减小。
+      先写出比值，看它随$n$怎样变，在哪里最大。
     - |
-      $n\ge2$时最大值在$n=2$取到，$q=\frac34$。
+      ${\frac{a_{n+1}}{a_n}=\frac{n+1}{2n}=\frac12+\frac1{2n}}$，随$n$增大而减小。所以${n\ge2}$时，最大值在${n=2}$取到。
     - |
-      $a_1=\frac12$，$a_2=\frac12$。
+      ${q=\frac12+\frac14=\frac34}$，${a_1=\frac12}$，${a_2=\frac24=\frac12}$。上界是
+
+      $$
+      \frac12+\frac{1/2}{1-3/4}=\frac12+2=\frac52 .
+      $$
   solution: |
-    比值$\frac12+\frac1{2n}$递减，$n\ge2$时最大是$q=\frac34$。$a_1=a_2=\frac12$，上界是$\frac12+\frac{1/2}{1-3/4}=\frac52$。实际的和是$2$，这个上界不算太松。
+    比值是${\frac{n+1}{2n}=\frac12+\frac1{2n}}$，随$n$增大而减小。所以${n\ge2}$时，它在${n=2}$最大，${q=\frac34}$。
+
+    又${a_1=\frac12}$，${a_2=\frac24=\frac12}$，上界是
+
+    $$
+    \frac12+\frac{1/2}{1-3/4}=\frac12+2=\frac52 .
+    $$
+
+    实际的和是$2$，这个上界不算太松。判别法的证明不只说明收敛，还能给出和有多大。
 
 - id: p5
   tier: hard
@@ -82,71 +142,203 @@
     设$a_n>0$，$\frac{a_{n+1}}{a_n}\to\rho$，$0<\rho<+\infty$。证明$\sqrt[n]{a_n}\to\rho$。
   hints:
     - |
-      任给$\varepsilon$（$0<\varepsilon<\rho$），从某一项$N$起$(\rho-\varepsilon)a_n\le a_{n+1}\le(\rho+\varepsilon)a_n$。
+      比值最终夹在$\rho$两边很近的两个数之间。这对$a_n$本身说明什么？
     - |
-      一项一项推下去，$n\ge N$时$a_N(\rho-\varepsilon)^{n-N}\le a_n\le a_N(\rho+\varepsilon)^{n-N}$，再开$n$次方。
+      任给$\varepsilon$（${0<\varepsilon<\rho}$），从某一项$N$起
+
+      $$
+      (\rho-\varepsilon)a_n\le a_{n+1}\le(\rho+\varepsilon)a_n .
+      $$
+
+      一项一项推下去，再开$n$次方。还要用到：${c>0}$是常数时，${\sqrt[n]c\to1}$。
     - |
-      常数$c>0$时$\sqrt[n]c=e^{\frac{\ln c}n}\to1$。
+      任给$\varepsilon$，${0<\varepsilon<\rho}$。比值趋于$\rho$，所以有一个$N$，${n\ge N}$时
+
+      $$
+      (\rho-\varepsilon)a_n\le a_{n+1}\le(\rho+\varepsilon)a_n .
+      $$
+
+      $\rho-\varepsilon$是正的。从第$N$项一项一项推到第$n$项，每一步乘一次，共乘$n-N$次：
+
+      $$
+      a_N(\rho-\varepsilon)^{n-N}\le a_n\le a_N(\rho+\varepsilon)^{n-N}.
+      $$
+
+      把和$n$无关的因子放在一起，记
+
+      $$
+      c_1=a_N(\rho-\varepsilon)^{-N},\qquad c_2=a_N(\rho+\varepsilon)^{-N}.
+      $$
+
+      它们都是正的常数。上面的不等式成为${c_1(\rho-\varepsilon)^n\le a_n\le c_2(\rho+\varepsilon)^n}$。开$n$次方，得
+
+      $$
+      (\rho-\varepsilon)\sqrt[n]{c_1}\le\sqrt[n]{a_n}\le(\rho+\varepsilon)\sqrt[n]{c_2}.
+      $$
+
+      ${c>0}$是常数时，${\sqrt[n]c=e^{\frac{\ln c}n}}$。指数趋于$0$，所以${\sqrt[n]c\to1}$。于是左边趋于$\rho-\varepsilon$，右边趋于$\rho+\varepsilon$。
+
+      所以$n$足够大时，左边大于$\rho-2\varepsilon$，右边小于$\rho+2\varepsilon$，
+
+      $$
+      \rho-2\varepsilon<\sqrt[n]{a_n}<\rho+2\varepsilon .
+      $$
+
+      $\varepsilon$可以取得任意小，这就是${\sqrt[n]{a_n}\to\rho}$。
+
+      $a_N$多大多小都不要紧。它只进了那两个常数，而常数开$n$次方趋于$1$。
   reference: |
     记$c_1=a_N(\rho-\varepsilon)^{-N}$，$c_2=a_N(\rho+\varepsilon)^{-N}$，则$n\ge N$时$(\rho-\varepsilon)\sqrt[n]{c_1}\le\sqrt[n]{a_n}\le(\rho+\varepsilon)\sqrt[n]{c_2}$。左右两边分别趋于$\rho-\varepsilon$和$\rho+\varepsilon$，所以$n$足够大时$\rho-2\varepsilon<\sqrt[n]{a_n}<\rho+2\varepsilon$。$\varepsilon$可以任意小，所以$\sqrt[n]{a_n}\to\rho$。
 
 - id: p6
   tier: hard
   statement: |
-    级数$\frac12+\frac13+\frac14+\frac19+\frac18+\frac1{27}+\cdots$的第$2k-1$项是$\frac1{2^k}$，第$2k$项是$\frac1{3^k}$。
+    看级数
+
+    $$
+    \frac12+\frac13+\frac14+\frac19+\frac18+\frac1{27}+\cdots
+    $$
+
+    它的第$2k-1$项是$\frac1{2^k}$。它的第$2k$项是$\frac1{3^k}$。
 
     （1）相邻两项之比有极限吗？$\sqrt[n]{a_n}$有极限吗？
 
     （2）证明这个级数收敛，并求它的和。
   hints:
     - |
-      （1）分「偶数项比前一项」和「奇数项比前一项」两种情形算比值；开方也分奇偶。
-    - |
-      （2）各项为正，前$2K$项的和是$\sum_{k=1}^K\bigl(\frac1{2^k}+\frac1{3^k}\bigr)$。
-    - |
-      （2）两个几何级数（geometric series）的和分别是$1$和$\frac12$；前$2K-1$项的和只比前$2K$项的和少$\frac1{3^K}$。
-  reference: |
-    （1）$\frac{a_{2k}}{a_{2k-1}}=\bigl(\frac23\bigr)^k\to0$，$\frac{a_{2k+1}}{a_{2k}}=\frac{3^k}{2^{k+1}}\to+\infty$，比值没有极限；奇数项的$\sqrt[n]{a_n}=2^{-\frac k{2k-1}}\to\frac1{\sqrt2}$，偶数项的趋于$\frac1{\sqrt3}$，也没有极限。两个判别法都用不上。
+      （1）奇数项和偶数项的写法不同，要分开算。
 
-    （2）前$2K$项的和$\sum_{k=1}^K\bigl(\frac1{2^k}+\frac1{3^k}\bigr)\to1+\frac12=\frac32$，前$2K-1$项的和再减去趋于$0$的$\frac1{3^K}$，也趋于$\frac32$。所以级数收敛，和是$\frac32$。也可以看出$\sqrt[n]{a_n}$从某项起都不超过$0.75$，照根值判别法的证明和几何级数比较，同样得到收敛。
+      （2）把奇数项和偶数项分别加起来，各是什么级数？
+    - |
+      （1）比值分两种：偶数项比前一项，奇数项比前一项。开方也分${n=2k-1}$和${n=2k}$两种。
+
+      （2）各项为正，前$2K$项的和是${\sum_{k=1}^K\bigl(\frac1{2^k}+\frac1{3^k}\bigr)}$。前$2K-1$项的和比它只少$\frac1{3^K}$。
+    - |
+      （1）先看比值。
+
+      - 偶数项比前一项：${\frac{a_{2k}}{a_{2k-1}}=\frac{2^k}{3^k}=\Bigl(\frac23\Bigr)^k\to0}$。
+      - 奇数项比前一项：${\frac{a_{2k+1}}{a_{2k}}=\frac{3^k}{2^{k+1}}=\frac12\Bigl(\frac32\Bigr)^k\to+\infty}$。
+
+      两种走向不同，所以比值没有极限。再看根值。
+
+      - ${n=2k-1}$：${\sqrt[n]{a_n}=2^{-\frac k{2k-1}}\to2^{-\frac12}=\frac1{\sqrt2}}$。
+      - ${n=2k}$：${\sqrt[n]{a_n}=3^{-\frac k{2k}}=\frac1{\sqrt3}}$。
+
+      两个数不同，所以根值也没有极限。两个判别法都不能直接用。
+
+      （2）前$2K$项的和是
+
+      $$
+      S_{2K}=\sum_{k=1}^K\frac1{2^k}+\sum_{k=1}^K\frac1{3^k}.
+      $$
+
+      两部分都是几何级数（geometric series）的部分和（partial sum）。${K\to\infty}$时，它们分别趋于
+
+      $$
+      \frac{1/2}{1-1/2}=1,\qquad\frac{1/3}{1-1/3}=\frac12 .
+      $$
+
+      所以${S_{2K}\to\frac32}$。而${S_{2K-1}=S_{2K}-\frac1{3^K}}$，减去的一项趋于$0$，所以它也趋于$\frac32$。
+
+      部分和不论奇偶都趋于$\frac32$，所以级数收敛，和是$\frac32$。
+
+      根值虽然没有极限，却每一个都不超过$\frac1{\sqrt2}$，因为${\frac k{2k-1}>\frac12}$。照根值判别法的证明，${a_n\le\bigl(\frac1{\sqrt2}\bigr)^n}$，和几何级数比较，也得到收敛。要紧的是根值最终不超过一个小于$1$的数，有没有极限倒在其次。
+  reference: |
+    （1）$\frac{a_{2k}}{a_{2k-1}}=\bigl(\frac23\bigr)^k\to0$，$\frac{a_{2k+1}}{a_{2k}}=\frac{3^k}{2^{k+1}}\to+\infty$，比值没有极限；奇数项的$\sqrt[n]{a_n}=2^{-\frac k{2k-1}}\to\frac1{\sqrt2}$，偶数项的等于$\frac1{\sqrt3}$，也没有极限。两个判别法都不能直接用。
+
+    （2）前$2K$项的和$\sum_{k=1}^K\bigl(\frac1{2^k}+\frac1{3^k}\bigr)\to1+\frac12=\frac32$，前$2K-1$项的和再减去趋于$0$的$\frac1{3^K}$，也趋于$\frac32$。所以级数收敛，和是$\frac32$。也可以看出$\sqrt[n]{a_n}$都不超过$\frac1{\sqrt2}$，照根值判别法的证明和几何级数比较，同样得到收敛。
 
 - id: p7
   tier: thinking
   statement: |
     （1）对$\sum\frac1{n^p}$，比值$\frac{a_{n+1}}{a_n}$和根值$\sqrt[n]{a_n}$的极限各是多少？和$p$有关吗？
 
-    （2）比值判别法在$\rho<1$时，实际上证明了通项最终至少像哪一类数列那样变小？
+    （2）比值判别法在${\rho<1}$时，实际上证明了通项最终至少像哪一类数列那样变小？
 
     （3）为什么$\sum\frac1{n^2}$收敛，比值判别法却判断不了？
   hints:
     - |
-      （1）$\Bigl(\frac n{n+1}\Bigr)^p\to1$；$\sqrt[n]{n^{-p}}=\bigl(\sqrt[n]n\bigr)^{-p}$。
+      （1）把$p$次方提到外面，再取极限。
+
+      （2）回头看比值判别法的证明，它拿$a_n$和什么比？
+
+      （3）$\frac1{n^2}$能不能和（2）里的那类数列一样快地变小？
     - |
-      （2）证明里得到了$a_n\le a_Nq^{n-N}$。
+      （1）比值是$\Bigl(\frac n{n+1}\Bigr)^p$，根值是$\bigl(\sqrt[n]n\bigr)^{-p}$。
+
+      （2）证明里得到了${a_n\le a_Nq^{n-N}}$。
+
+      （3）设${0<q<1}$。对$\sum n^2q^n$用比值判别法，能知道$n^2q^n$趋于几？
     - |
-      （3）对任意$0<q<1$，$n^2q^n\to0$（对$\sum n^2q^n$用比值判别法），所以从某项起$\frac1{n^2}>q^n$。
+      （1）比值是${\frac{n^p}{(n+1)^p}=\Bigl(\frac n{n+1}\Bigr)^p\to1}$。根值是${\sqrt[n]{n^{-p}}=\bigl(\sqrt[n]n\bigr)^{-p}\to1}$，这里用了${\sqrt[n]n\to1}$。两个极限都是$1$，和$p$无关。
+
+      可$\sum\frac1{n^p}$收不收敛，偏偏全看$p$。${p=2}$时收敛，${p=1}$时发散，两个判别法看到的都是$1$，分不出来。
+
+      （2）证明里得到，从某一项$N$起${a_n\le a_Nq^{n-N}}$，其中${q<1}$。右边是公比小于$1$的等比数列。所以通项最终至少像这样的等比数列那样变小，也就是有常数$C$，使${a_n\le Cq^n}$。
+
+      （3）$\frac1{n^2}$变小得没有那么快。任取$q$，${0<q<1}$。级数$\sum n^2q^n$的比值是${\bigl(1+\frac1n\bigr)^2q\to q}$，极限小于 1。所以它收敛，通项${n^2q^n\to0}$。
+
+      所以不论$C$是多大的常数，$n$足够大时都有${Cn^2q^n<1}$，即
+
+      $$
+      \frac1{n^2}>Cq^n .
+      $$
+
+      不论取哪个等比数列，乘上多大的常数，$\frac1{n^2}$最终都在它上面。比值判别法判定收敛，靠的正是把通项压在一个等比数列下面。$\frac1{n^2}$压不下去，这个办法就用不上。
+
+      可收敛不一定要这么快。$\frac1{n^2}$比等比数列变小得慢，加起来照样有限，这由积分判别法（integral test）得到。比值判别法只认得出收敛得至少像几何级数一样快的级数。
   reference: |
     （1）都是$1$，和$p$无关，所以两个判别法对所有$p$都判断不了。
 
     （2）至少像公比小于$1$的等比数列那样变小：$a_n\le Cq^n$。
 
-    （3）$\frac1{n^2}$变小得比任何$q^n$（$0<q<1$）都慢，从某项起$\frac1{n^2}>q^n$。比值判别法只认得出「至少按几何级数的速度收敛」的级数，$\sum\frac1{n^2}$要靠积分判别法（integral test）。
+    （3）$\frac1{n^2}$变小得比任何$q^n$（$0<q<1$）都慢，从某项起$\frac1{n^2}>Cq^n$。比值判别法只认得出「至少按几何级数的速度收敛」的级数，$\sum\frac1{n^2}$要靠积分判别法（integral test）。
 
 - id: p8
   tier: thinking
   statement: |
-    （1）用比值判别法说明：对任意正整数$k$和$a>1$，$\frac{n^k}{a^n}\to0$，$\frac{a^n}{n!}\to0$，$\frac{n!}{n^n}\to0$。
+    （1）设$k$是正整数，${a>1}$。用比值判别法说明，${n\to\infty}$时
 
-    （2）$\frac{n^{10}}{1.1^n}$在$n=100$时大约是多少？它「最终」趋于$0$，这个「最终」大约要等到$n$多大？
+    $$
+    \frac{n^k}{a^n}\to0,\qquad\frac{a^n}{n!}\to0,\qquad\frac{n!}{n^n}\to0 .
+    $$
+
+    （2）$\frac{n^{10}}{1.1^n}$在${n=100}$时大约是多少？它「最终」趋于$0$，这个「最终」大约要等到$n$多大？
 
     （3）由此说说「判别法只看最终」是什么意思。
   hints:
     - |
-      （1）三个级数$\sum\frac{n^k}{a^n}$、$\sum\frac{a^n}{n!}$、$\sum\frac{n!}{n^n}$的比值分别趋于$\frac1a$、$0$、$\frac1e$。
+      （1）收敛的级数，通项趋于$0$。各拿哪个级数来看？
+
+      （2）数太大，先取对数。它是一路变小的，还是先变大再变小？
+
+      （3）改动前面有限项，会不会改变收敛与否？会不会改变和？
     - |
-      （2）取对数：$\ln\frac{n^{10}}{1.1^n}=10\ln n-n\ln1.1$。
+      （1）把三个式子各当成一个级数的通项。相邻两项之比分别趋于$\frac1a$、$0$、$\frac1e$。
+
+      （2）${\ln\frac{n^{10}}{1.1^n}=10\ln n-n\ln1.1}$。对$n$求导，看它在哪里最大，再看它什么时候变成负数。
+
+      （3）${n=100}$以前的项都很大，可它们只有有限个。
     - |
-      （2）它先增后减，在$n=\frac{10}{\ln1.1}\approx105$附近最大；对数变成负数，要到$n=686$。
+      （1）收敛的级数，通项趋于$0$。所以只要说明三个级数都收敛，用比值判别法。
+
+      - $\sum\frac{n^k}{a^n}$：比值是${\Bigl(\frac{n+1}n\Bigr)^k\cdot\frac1a\to\frac1a}$。${a>1}$，所以极限小于$1$。
+      - $\sum\frac{a^n}{n!}$：比值是${\frac a{n+1}\to0}$。
+      - $\sum\frac{n!}{n^n}$：比值是${\Bigl(\frac n{n+1}\Bigr)^n\to\frac1e}$，算法见例 1。
+
+      三个极限都小于$1$，级数都收敛，通项都趋于$0$。连起来看，$n$足够大时，幂函数、指数、阶乘、$n^n$，后一个总比前一个大得多。
+
+      （2）取对数：${\ln\frac{n^{10}}{1.1^n}=10\ln n-n\ln1.1}$。${n=100}$时，它约是${46.05-9.53=36.52}$。所以这个数约是${e^{36.52}\approx7.3\times10^{15}}$，一点也没有趋于$0$的样子。
+
+      把$n$换成实数，对数的导数（derivative）是${\frac{10}n-\ln1.1}$。它在${n=\frac{10}{\ln1.1}\approx105}$处是$0$，以前为正，以后为负。所以这个数一直增大到$n$约是 105，然后才开始减小。
+
+      什么时候小于$1$，要看对数什么时候变成负数。逐个试：${n=685}$时，对数约是$0.007$。${n=686}$时约是$-0.074$。所以要等到${n=686}$，它才小于$1$，以后继续减小，趋于$0$。
+
+      （3）收敛与否、通项趋不趋于$0$，只由$n$足够大以后的项决定。前面有限项多大，都不影响结论。比值判别法看的是比值的极限，所以它也只管「最终」。
+
+      「最终」是从哪一项开始，判别法没有说。这个例子要等几百项。只看前 100 项，会以为它越来越大。
+
+      反过来，知道级数收敛，也不等于知道和是多少。真要用部分和去算$\sum\frac{n^{10}}{1.1^n}$，前面那些很大的项一个也不能丢，还得加到很后面才停得下来。
   reference: |
     （1）三个级数的比值的极限都小于$1$，级数收敛，通项趋于$0$。
 
