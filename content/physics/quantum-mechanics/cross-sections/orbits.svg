@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 290" width="670" height="290" font-size="14" fill="currentColor">
+  <!-- 左幅（整体右移 62）：库仑斥力下的双曲线，力心 (250, 230)，d = 50。瞄准距离 b = d/4、d/2、d、2d，
+       由 tan(θ/2) = d/(2b)，散射角 126.9°、90°、53.1°、28.1°。渐近线只画 b = 2d 的一条：
+       射来的在 y = 130，和飞走的交于 (225, 130)。
+       右幅：半径 a = 60 的硬球，球心 (570, 165)，b = 0.866a，撞在 (540, 113)，散射角 60°。 -->
+  <g transform="translate(62 0)">
+    <path d="M16.7 203.5L38.8 203.3L61.0 203.1L83.3 202.8L105.5 202.4L127.6 201.8L149.7 200.9L165.3 199.8L171.3 199.2L177.3 198.5L183.2 197.5L189.1 196.3L194.9 194.6L200.4 192.3L205.5 189.0L209.6 184.7L212.7 179.5L214.9 173.9L216.5 168.1L217.7 162.2L218.6 156.3L219.3 150.3L220.9 128.3L221.8 106.3L222.4 84.1L222.8 61.8L223.1 39.5L223.2 30.5L333.1 30.3L321.4 45.2L307.6 62.7L293.9 79.9L279.9 96.8L265.5 113.5L250.4 129.6L234.1 144.4L229.3 148.1L224.4 151.6L219.2 154.7L213.9 157.6L208.5 160.1L202.9 162.3L197.2 164.2L191.4 165.9L185.5 167.3L171.3 169.8L149.3 172.3L127.3 173.9L105.3 174.9L83.3 175.7L61.2 176.2L39.0 176.7L16.5 177.0Z" fill="var(--accent, #2563eb)" fill-opacity="0.16"/>
+    <g fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4" stroke-opacity="0.6">
+      <path d="M16 230H400"/>
+      <path d="M16 130H330M225 130L395 39.200"/>
+    </g>
+    <path d="M285 130A60 60 0 0 0 277.900 101.700" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <g fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.2">
+      <path d="M16.0 216.8L38.7 216.7L61.2 216.5L83.6 216.4L105.7 216.2L127.9 215.9L149.9 215.4L161.3 215.0L167.3 214.7L173.4 214.3L179.4 213.9L185.4 213.2L191.3 212.3L197.1 210.6L202.0 207.3L203.3 201.6L201.6 195.9L198.9 190.5L196.0 185.2L192.8 180.1L189.5 175.1L186.1 170.1L173.4 151.9L160.5 134.0L147.4 116.1L134.1 98.0L121.0 80.3L107.6 62.3L94.0 44.0L84.0 30.6"/>
+      <path d="M16.7 203.5L38.8 203.3L61.0 203.1L83.3 202.8L105.5 202.4L127.6 201.8L149.7 200.9L165.3 199.8L171.3 199.2L177.3 198.5L183.2 197.5L189.1 196.3L194.9 194.6L200.4 192.3L205.5 189.0L209.6 184.7L212.7 179.5L214.9 173.9L216.5 168.1L217.7 162.2L218.6 156.3L219.3 150.3L220.9 128.3L221.8 106.3L222.4 84.1L222.8 61.8L223.1 39.5L223.2 30.5"/>
+      <path d="M16.5 177.0L39.0 176.7L61.2 176.2L83.3 175.7L105.3 174.9L127.3 173.9L149.3 172.3L171.3 169.8L185.5 167.3L191.4 165.9L197.2 164.2L202.9 162.3L208.5 160.1L213.9 157.6L219.2 154.7L224.4 151.6L229.3 148.1L234.1 144.4L250.4 129.6L265.5 113.5L279.9 96.8L293.9 79.9L307.6 62.7L321.4 45.2L333.1 30.3"/>
+      <path d="M16.0 124.3L38.3 123.7L60.3 123.0L82.4 122.1L104.4 120.9L126.4 119.4L148.3 117.5L170.2 114.9L192.0 111.5L213.6 107.0L234.9 101.4L255.9 94.7L276.6 87.0L297.0 78.6L317.3 69.7L337.3 60.5L357.3 51.0L377.1 41.4L397.0 31.5L399.9 30.0"/>
+    </g>
+    <circle cx="250" cy="230" r="6"/>
+    <text x="250" y="258" text-anchor="middle">原子核</text>
+    <text x="294" y="119" font-style="italic">θ</text>
+    <g text-anchor="middle">
+      <text x="84" y="22">127°</text>
+      <text x="223" y="22">90°</text>
+      <text x="333" y="22">53°</text>
+      <text x="404" y="22">28°</text>
+    </g>
+    <g text-anchor="end" font-size="13">
+      <text x="10" y="129"><tspan font-style="italic">b</tspan> = 2<tspan font-style="italic">d</tspan></text>
+      <text x="10" y="182"><tspan font-style="italic">b</tspan> = <tspan font-style="italic">d</tspan></text>
+      <text x="10" y="205"><tspan font-style="italic">d</tspan>/2</text>
+      <text x="10" y="223"><tspan font-style="italic">d</tspan>/4</text>
+    </g>
+  </g>
+  <circle cx="570" cy="165" r="60" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.5"/>
+  <g fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4" stroke-opacity="0.6">
+    <path d="M490 165H652M540 113H640M520 78.400L570 165"/>
+  </g>
+  <path d="M490 113H540L582 40.300" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.2"/>
+  <path d="M572 113A32 32 0 0 0 556 85.300" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <path d="M500 113V165M496 119L500 113L504 119M496 159L500 165L504 159" fill="none" stroke="currentColor" stroke-width="1.3"/>
+  <circle cx="570" cy="165" r="3"/>
+  <text x="478" y="144" font-style="italic">b</text>
+  <text x="576" y="98" font-style="italic">θ</text>
+  <text x="566" y="142" font-style="italic">a</text>
+  <text x="570" y="258" text-anchor="middle">硬球</text>
+</svg>

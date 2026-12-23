@@ -947,3 +947,84 @@ glossary:
       $\ket p$这样连续编号的右矢不能归一化，改为规定${\braket p{p'}=\delta(p-p')}$。它只在对$p$或$p'$积分时有意思，$\ket p$不描述粒子的状态。
     definedIn: physics.quantum-mechanics.momentum-space
     anchor: def-delta-normalization
+  - id: physics.quantum-mechanics.scattering-angle
+    zh: |
+      散射角
+    en: |
+      scattering angle
+    brief: |
+      粒子或射线散射以后的去向，和它射来的方向之间的夹角$\theta$，在 0 和$180^\circ$之间。往回弹的大于$90^\circ$。
+    definedIn: physics.quantum-mechanics.compton-scattering
+    anchor: def-compton-scattering
+  - id: physics.quantum-mechanics.scattering-cross-section
+    zh: |
+      散射截面
+    en: |
+      scattering cross section
+    brief: |
+      一个靶粒子每秒散射开的粒子数，除以每秒射到单位垂直面积上的粒子数。单位是面积，一般不等于靶的几何大小。
+    definedIn: physics.quantum-mechanics.cross-sections
+    anchor: def-scattering-cross-section
+  - id: physics.quantum-mechanics.differential-cross-section
+    zh: |
+      微分截面
+    en: |
+      differential cross section
+    brief: |
+      一个靶粒子每秒散射到某方向附近单位立体角里的粒子数，除以每秒射到单位垂直面积上的粒子数，记作$\dv\sigma\Omega$。
+    definedIn: physics.quantum-mechanics.cross-sections
+    anchor: def-differential-cross-section
+  - id: physics.quantum-mechanics.scattering-amplitude
+    zh: |
+      散射振幅
+    en: |
+      scattering amplitude
+    brief: |
+      入射波取$e^{ikz}$、势能在远处比$\frac1{r^2}$降得快时，远处的球面波$f\frac{e^{ikr}}r$里的$f$。它随方向变，单位是长度。
+    definedIn: physics.quantum-mechanics.cross-sections
+    anchor: def-scattering-amplitude
+  - id: physics.quantum-mechanics.impact-parameter
+    zh: |
+      瞄准距离
+    en: |
+      impact parameter
+    brief: |
+      力心到粒子射来时所沿的直线的垂直距离，记作$b$。假如一路不受力，粒子离力心最近时就是这么远。
+    definedIn: physics.quantum-mechanics.cross-sections
+    anchor: def-impact-parameter
+  - id: physics.quantum-mechanics.rutherford-formula
+    zh: |
+      卢瑟福公式
+    en: |
+      Rutherford formula
+    brief: |
+      靶不动、只受点电荷之间的库仑力时，微分截面是$\frac{(d/4)^2}{\sin^4(\theta/2)}$。电势能是$\frac\kappa r$、远处的动能是$E$时，${d=\frac{|\kappa|}E}$。
+    definedIn: physics.quantum-mechanics.cross-sections
+    anchor: thm-rutherford
+  - id: physics.quantum-mechanics.wkb-approximation
+    zh: |
+      WKB 近似
+    en: |
+      Wentzel–Kramers–Brillouin approximation
+    brief: |
+      势能变得缓时的近似：每一小段都当平面波，相位沿途累加，振幅正比于$\frac1{\sqrt p}$，$p$是当地的动量。转折点附近不能用。
+    definedIn: physics.quantum-mechanics.wkb-approximation
+    anchor: def-wkb
+  - id: physics.quantum-mechanics.connection-formula
+    zh: |
+      连接公式
+    en: |
+      connection formula
+    brief: |
+      把平缓的转折点两边的 WKB 式子对上的公式。禁区里的解收得住时，另一边是正弦，从转折点量起，相位先有$\frac\pi4$。
+    definedIn: physics.quantum-mechanics.wkb-approximation
+    anchor: thm-connection
+  - id: physics.quantum-mechanics.alpha-decay
+    zh: |
+      $\alpha$衰变
+    en: |
+      alpha decay
+    brief: |
+      原子核自发地放出一个氦-4 的原子核，自己的质子、中子各少两个。这个核靠隧穿从库仑斥力的势垒里出来。
+    definedIn: physics.quantum-mechanics.wkb-approximation
+    anchor: def-alpha-decay

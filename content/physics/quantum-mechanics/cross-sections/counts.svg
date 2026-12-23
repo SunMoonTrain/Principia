@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 390" width="640" height="390" font-size="14" fill="currentColor">
+  <!-- 横轴：x = 70 + 3θ（度）。纵轴对数：y = 330 − 52(lg N − 1)，每 52 是 10 倍。
+       曲线：31/sin⁴(θ/2)，从 12° 画到 180°。圆点是 1913 年盖革和马斯登打金箔的计数：
+       15° 132000，22.5° 27300，30° 7800，37.5° 3300，60° 477，75° 211，105° 69.5，135° 43.0，150° 33.1。
+       45° 和 120° 的点故意不画（第 3 题要算）。 -->
+  <g fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.22">
+    <path d="M70 278H610M70 226H610M70 174H610M70 122H610M70 70H610"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.5">
+    <path d="M70 50V330H610"/>
+    <path d="M160 330V336M250 330V336M340 330V336M430 330V336M520 330V336M610 330V336M70 330V336"/>
+  </g>
+  <path d="M106.0 100.4L115.0 120.5L124.0 136.9L133.0 150.7L142.0 162.6L151.0 173.0L160.0 182.4L169.0 190.7L178.0 198.4L187.0 205.3L196.0 211.7L214.0 223.2L232.0 233.1L250.0 241.8L268.0 249.6L286.0 256.4L304.0 262.6L322.0 268.2L340.0 273.1L385.0 283.5L430.0 291.5L475.0 297.3L520.0 301.3L565.0 303.7L610.0 304.4" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.2"/>
+  <g>
+    <circle cx="115" cy="115.700" r="4.500"/>
+    <circle cx="137.500" cy="151.300" r="4.500"/>
+    <circle cx="160" cy="179.600" r="4.500"/>
+    <circle cx="182.500" cy="199" r="4.500"/>
+    <circle cx="250" cy="242.700" r="4.500"/>
+    <circle cx="295" cy="261.100" r="4.500"/>
+    <circle cx="385" cy="286.200" r="4.500"/>
+    <circle cx="475" cy="297.100" r="4.500"/>
+    <circle cx="520" cy="303" r="4.500"/>
+  </g>
+  <g text-anchor="end">
+    <text x="60" y="335">10</text>
+    <text x="60" y="283">100</text>
+    <text x="60" y="231">1000</text>
+    <text x="60" y="179">1 万</text>
+    <text x="60" y="127">10 万</text>
+    <text x="60" y="75">100 万</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="70" y="354">0°</text>
+    <text x="160" y="354">30°</text>
+    <text x="250" y="354">60°</text>
+    <text x="340" y="354">90°</text>
+    <text x="430" y="354">120°</text>
+    <text x="520" y="354">150°</text>
+    <text x="610" y="354">180°</text>
+    <text x="340" y="378">散射角 <tspan font-style="italic">θ</tspan></text>
+  </g>
+  <text x="70" y="36">同样时间里数到的闪光个数（每格 10 倍）</text>
+  <text x="222" y="205">圆点：1913 年的计数</text>
+  <text x="222" y="163">曲线：和 1/sin⁴(<tspan font-style="italic" dx="1">θ</tspan><tspan dx="1">/2) 成正比</tspan></text>
+</svg>

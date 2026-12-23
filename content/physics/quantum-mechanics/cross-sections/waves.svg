@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" font-size="14" fill="currentColor">
+  <!-- 靶在 (230, 170)。波长 24：平面波的波峰每隔 24 一条，球面波的波峰半径是 24 的整数倍，从 24 到 384。
+       平面波只占 y = 122 到 218 这一条，宽 96，是 4 个波长。球面波的线越往外越淡，浓淡大致按 1/r。
+       探测器在偏开 40° 的方向，离靶 180，短线垂直于它到靶的连线。 -->
+  <rect x="230" y="122" width="390" height="96" fill="var(--good, #16a34a)" fill-opacity="0.14"/>
+  <g fill="none" stroke="currentColor" stroke-width="1.5">
+    <path d="M206 170a24 24 0 1 0 48 0a24 24 0 1 0 -48 0" stroke-opacity="0.95"/>
+    <path d="M182 170a48 48 0 1 0 96 0a48 48 0 1 0 -96 0" stroke-opacity="0.70"/>
+    <path d="M158 170a72 72 0 1 0 144 0a72 72 0 1 0 -144 0" stroke-opacity="0.50"/>
+    <path d="M134 170a96 96 0 1 0 192 0a96 96 0 1 0 -192 0" stroke-opacity="0.42"/>
+    <path d="M110 170a120 120 0 1 0 240 0a120 120 0 1 0 -240 0" stroke-opacity="0.37"/>
+    <path d="M177.2 36A144 144 0 0 0 177.2 304M282.8 304A144 144 0 0 0 282.8 36" stroke-opacity="0.33"/>
+    <path d="M128.7 36A168 168 0 0 0 128.7 304M331.3 304A168 168 0 0 0 331.3 36" stroke-opacity="0.30"/>
+    <path d="M92.5 36A192 192 0 0 0 92.5 304M367.5 304A192 192 0 0 0 367.5 36" stroke-opacity="0.28"/>
+    <path d="M60.5 36.1A216 216 0 0 0 20 119.4M20 220.6A216 216 0 0 0 60.5 303.9M399.5 303.9A216 216 0 0 0 399.5 36.1" stroke-opacity="0.26"/>
+    <path d="M30.8 36.1A240 240 0 0 0 20.1 53.6M20.1 286.4A240 240 0 0 0 30.8 303.9M429.2 303.9A240 240 0 0 0 429.2 36.1" stroke-opacity="0.25"/>
+    <path d="M457.5 304A264 264 0 0 0 457.5 36" stroke-opacity="0.24"/>
+    <path d="M485 303.9A288 288 0 0 0 485 36.1" stroke-opacity="0.23"/>
+    <path d="M511.8 303.8A312 312 0 0 0 511.8 36.2" stroke-opacity="0.22"/>
+    <path d="M538.1 304A336 336 0 0 0 538.1 36" stroke-opacity="0.21"/>
+    <path d="M564.1 304A360 360 0 0 0 564.1 36" stroke-opacity="0.20"/>
+    <path d="M589.9 303.9A384 384 0 0 0 589.9 36.1" stroke-opacity="0.19"/>
+  </g>
+  <path d="M38 122V218M62 122V218M86 122V218M110 122V218M134 122V218M158 122V218M182 122V218M206 122V218M230 122V218M254 122V218M278 122V218M302 122V218M326 122V218M350 122V218M374 122V218M398 122V218M422 122V218M446 122V218M470 122V218M494 122V218M518 122V218M542 122V218M566 122V218M590 122V218M614 122V218" fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.8" stroke-opacity="0.75"/>
+  <circle cx="230" cy="170" r="6"/>
+  <path d="M357.6 42L378.2 66.6" fill="none" stroke="var(--accent, #2563eb)" stroke-width="6"/>
+  <g fill="none" stroke="currentColor" stroke-width="1.8">
+    <path d="M60 322L112 322M105 317.500L112 322L105 326.500"/>
+  </g>
+  <text x="368" y="25" text-anchor="middle">探测器</text>
+  <text x="120" y="327">射来的平面波</text>
+  <text x="430" y="327" text-anchor="middle">正前方（θ = 0），两份波叠在一起</text>
+</svg>
