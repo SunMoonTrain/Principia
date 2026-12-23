@@ -1,7 +1,9 @@
 - id: p1
   tier: easy
   statement: |
-    边长$3.0\,\mathrm{cm}$的正三角形的三个顶点上，分别放着$+2.0\,\mathrm{nC}$、$+2.0\,\mathrm{nC}$、$-2.0\,\mathrm{nC}$的点电荷。求这组电荷的静电能，保留三位有效数字。取$\frac{1}{4\pi\varepsilon_0}=8.988\times10^9\,\mathrm{N\,m^2/C^2}$。
+    边长$3.0\,\mathrm{cm}$的正三角形，三个顶点上各放一个点电荷。两个是$+2.0\,\mathrm{nC}$，一个是$-2.0\,\mathrm{nC}$。
+
+    求这组电荷的静电能，保留三位有效数字。取${\frac{1}{4\pi\varepsilon_0}=8.988\times10^9\,\mathrm{N\,m^2/C^2}}$。
   answer:
     type: number
     value: -8.988e9*(2.0e-9)^2/0.030
@@ -10,38 +12,56 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      三对电荷各有一项相互作用能，加起来就是静电能。
+      三个电荷两两配对，一共几对？每一对各有一项，先看正负号。
     - |
-      记$k=\frac{1}{4\pi\varepsilon_0}$，$q=2.0\,\mathrm{nC}$。两个正电荷那一对是$+\frac{kq^2}{a}$，一正一负的两对各是$-\frac{kq^2}{a}$。
+      记${k=\frac{1}{4\pi\varepsilon_0}}$，${q=2.0\,\mathrm{nC}}$，边长是$a$。两个正电荷那一对是$+\frac{kq^2}{a}$，一正一负的两对各是$-\frac{kq^2}{a}$。
     - |
-      $U=-\frac{kq^2}{a}=-\frac{8.988\times10^9\times(2.0\times10^{-9})^2}{0.030}\,\mathrm J\approx-1.20\times10^{-6}\,\mathrm J$。
+      三项相加，一正一负抵消掉一对，剩下
+
+      $$
+      U=-\frac{kq^2}{a}=-\frac{8.988\times10^9\times(2.0\times10^{-9})^2}{0.030}\,\mathrm J\approx-1.20\times10^{-6}\,\mathrm J .
+      $$
   solution: |
-    三对电荷的距离都是$a$。记$k=\frac{1}{4\pi\varepsilon_0}$，两个正电荷那一对贡献$\frac{kq^2}{a}$，一正一负的两对各贡献$-\frac{kq^2}{a}$，合起来$U=-\frac{kq^2}{a}=-\frac{8.988\times10^9\times(2.0\times10^{-9})^2}{0.030}\,\mathrm J\approx-1.20\times10^{-6}\,\mathrm J$。负号说明把它们从无穷远搬到一起，外力总共做了负功。
+    三对电荷的距离都是边长$a$。记${k=\frac{1}{4\pi\varepsilon_0}}$，两个正电荷那一对贡献$\frac{kq^2}{a}$，一正一负的两对各贡献$-\frac{kq^2}{a}$。合起来是
+
+    $$
+    U=-\frac{kq^2}{a}=-\frac{8.988\times10^9\times(2.0\times10^{-9})^2}{0.030}\,\mathrm J\approx-1.20\times10^{-6}\,\mathrm J .
+    $$
+
+    负号说明，把它们从无穷远搬到一起，外力总共做了负功。
 
 - id: p2
   tier: easy
   statement: |
-    晴天时，地面附近的大气里约有$100\,\mathrm{V/m}$的电场。$1.0\,\mathrm{m^3}$的空气里，这个电场储存了多少能量？保留三位有效数字。取$\varepsilon_0=8.8541878188\times10^{-12}\,\mathrm{F/m}$。
+    晴天时，地面附近的大气里约有$100\,\mathrm{V/m}$的电场。$1.0\,\mathrm{m^3}$的空气里，这个电场储存了多少能量？把空气当作真空，保留三位有效数字。取${\varepsilon_0=8.8541878188\times10^{-12}\,\mathrm{F/m}}$。
   answer:
     type: number
     value: 0.5*8.8541878188e-12*100^2*1.0
     unit: |
       $\mathrm J$
-  tolerance: { rel: 5.0e-3 }
+  tolerance: { rel: 5.0e-3, abs: 1.0e-11 }
   hints:
     - |
-      电场的能量密度是$u=\frac{\varepsilon_0}{2}E^2$，电场均匀时乘以体积就行。
+      电场的能量密度是${u=\frac{\varepsilon_0}{2}E^2}$。电场均匀时，乘以体积就行。
     - |
-      $u=\frac12\times8.854\times10^{-12}\times100^2\,\mathrm{J/m^3}$。
+      ${u=\frac12\times8.854\times10^{-12}\times100^2\,\mathrm{J/m^3}}$。
     - |
-      $U=uV\approx4.43\times10^{-8}\,\mathrm J$。
+      ${u\approx4.43\times10^{-8}\,\mathrm{J/m^3}}$，体积是$1.0\,\mathrm{m^3}$，所以能量约$4.43\times10^{-8}\,\mathrm J$。
   solution: |
-    $u=\frac{\varepsilon_0}{2}E^2=\frac12\times8.854\times10^{-12}\times(100)^2\,\mathrm{J/m^3}\approx4.43\times10^{-8}\,\mathrm{J/m^3}$，乘以$1.0\,\mathrm{m^3}$，能量约为$4.43\times10^{-8}\,\mathrm J$。
+    能量密度是
+
+    $$
+    u=\frac{\varepsilon_0}{2}E^2=\frac12\times8.854\times10^{-12}\times100^2\,\mathrm{J/m^3}\approx4.43\times10^{-8}\,\mathrm{J/m^3} .
+    $$
+
+    乘以$1.0\,\mathrm{m^3}$，能量约为$4.43\times10^{-8}\,\mathrm J$。一立方米里只有这么一点，大气的电场不是现成的能源。
 
 - id: p3
   tier: medium
   statement: |
-    半径$10\,\mathrm{cm}$的球面上均匀分布着$5.0\,\mathrm{nC}$的电荷。保持电荷在球面上均匀分布，把球面慢慢收缩到半径$5.0\,\mathrm{cm}$，外力要做多少功？保留三位有效数字。取$\frac{1}{4\pi\varepsilon_0}=8.988\times10^9\,\mathrm{N\,m^2/C^2}$。
+    半径$10\,\mathrm{cm}$的球面上均匀分布着$5.0\,\mathrm{nC}$的电荷，球面里外都是真空。
+
+    保持电荷在球面上均匀分布，把球面慢慢收缩到半径$5.0\,\mathrm{cm}$，外力要做多少功？保留三位有效数字。取${\frac{1}{4\pi\varepsilon_0}=8.988\times10^9\,\mathrm{N\,m^2/C^2}}$。
   answer:
     type: number
     value: 8.988e9*(5.0e-9)^2/2*(1/0.050-1/0.10)
@@ -50,18 +70,40 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      慢慢收缩，外力做的功等于静电能的增加；均匀带电球面的电场只在球面外面，和点电荷的一样。
+      慢慢收缩，外力做的功等于静电能的增加。均匀带电的球面，电场只在外面，和点电荷的一样。
     - |
-      半径为$R$时静电能是$\frac{1}{8\pi\varepsilon_0}\frac{Q^2}{R}$（和例 2 的导体球一样）。
+      半径为$R$时，静电能是$\frac{1}{8\pi\varepsilon_0}\frac{Q^2}{R}$，和例 2 的导体球一样。算两个半径的差。
     - |
-      $W=\frac{Q^2}{8\pi\varepsilon_0}\Bigl(\frac{1}{0.050}-\frac{1}{0.10}\Bigr)\,\mathrm J\approx1.12\times10^{-6}\,\mathrm J$。
+      两个半径的倒数之差是${\frac{1}{0.050\,\mathrm m}-\frac{1}{0.10\,\mathrm m}=10\,\mathrm{m^{-1}}}$，所以
+
+      $$
+      W=\frac{8.988\times10^9\times(5.0\times10^{-9})^2}{2}\times10\,\mathrm J\approx1.12\times10^{-6}\,\mathrm J .
+      $$
   solution: |
-    均匀带电球面里面没有电场，外面的电场和点电荷的一样，所以静电能是$\int_R^\infty\frac{\varepsilon_0}{2}E^2\cdot4\pi r^2\,\dd r=\frac{1}{8\pi\varepsilon_0}\frac{Q^2}{R}$。收缩时外力做的功等于静电能的增加：$W=\frac{Q^2}{8\pi\varepsilon_0}\Bigl(\frac{1}{0.050}-\frac{1}{0.10}\Bigr)=\frac{8.988\times10^9\times(5.0\times10^{-9})^2}{2}\times10\,\mathrm J\approx1.12\times10^{-6}\,\mathrm J$。这正是$5\,\mathrm{cm}$到$10\,\mathrm{cm}$之间那一层球壳里原来没有、现在有了的电场的能量。
+    均匀带电的球面里面没有电场，外面的电场和点电荷的一样，所以静电能是
+
+    $$
+    \int_R^\infty\frac{\varepsilon_0}{2}E^2\cdot4\pi r^2\,\dd r=\frac{1}{8\pi\varepsilon_0}\frac{Q^2}{R} .
+    $$
+
+    收缩时，外力做的功等于静电能的增加：
+
+    $$
+    W=\frac{Q^2}{8\pi\varepsilon_0}\Bigl(\frac{1}{0.050\,\mathrm m}-\frac{1}{0.10\,\mathrm m}\Bigr) .
+    $$
+
+    括号里是$10\,\mathrm{m^{-1}}$，代入数值：
+
+    $$
+    W=\frac{8.988\times10^9\times(5.0\times10^{-9})^2}{2}\times10\,\mathrm J\approx1.12\times10^{-6}\,\mathrm J .
+    $$
+
+    半径$5.0\,\mathrm{cm}$到$10\,\mathrm{cm}$之间的那层空间，原来没有电场，现在有了。外力做的功，正是这层电场的能量。
 
 - id: p4
   tier: medium
   statement: |
-    边长$10\,\mathrm{cm}$的正方形的四个顶点上，各放一个$+1.0\,\mathrm{nC}$的点电荷。求这组电荷的静电能，保留三位有效数字。取$\frac{1}{4\pi\varepsilon_0}=8.988\times10^9\,\mathrm{N\,m^2/C^2}$。
+    边长$10\,\mathrm{cm}$的正方形的四个顶点上，各放一个$+1.0\,\mathrm{nC}$的点电荷。求这组电荷的静电能，保留三位有效数字。取${\frac{1}{4\pi\varepsilon_0}=8.988\times10^9\,\mathrm{N\,m^2/C^2}}$。
   answer:
     type: number
     value: 8.988e9*(1.0e-9)^2/0.10*(4+sqrt(2))
@@ -70,47 +112,125 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      四个电荷两两配对，一共$6$对：$4$对在边上，$2$对在对角线上。
+      四个电荷两两配对，一共几对？它们的距离都一样吗？
     - |
-      边上每对贡献$\frac{kq^2}{a}$，对角线上每对贡献$\frac{kq^2}{\sqrt2a}$，$k=\frac{1}{4\pi\varepsilon_0}$。
+      一共 6 对，4 对在边上，2 对在对角线上。记${k=\frac{1}{4\pi\varepsilon_0}}$，边上每对贡献$\frac{kq^2}{a}$，对角线上每对贡献$\frac{kq^2}{\sqrt2a}$。
     - |
-      $U=\bigl(4+\sqrt2\bigr)\frac{kq^2}{a}\approx4.87\times10^{-7}\,\mathrm J$。
+      四条边加两条对角线：
+
+      $$
+      U=\bigl(4+\sqrt2\bigr)\frac{kq^2}{a}=5.414\times\frac{8.988\times10^9\times(1.0\times10^{-9})^2}{0.10}\,\mathrm J\approx4.87\times10^{-7}\,\mathrm J .
+      $$
   solution: |
-    记$k=\frac{1}{4\pi\varepsilon_0}$。$4$对在边上，距离$a$；$2$对在对角线上，距离$\sqrt2a$。$U=4\frac{kq^2}{a}+2\frac{kq^2}{\sqrt2a}=\bigl(4+\sqrt2\bigr)\frac{kq^2}{a}=5.414\times\frac{8.988\times10^9\times(1.0\times10^{-9})^2}{0.10}\,\mathrm J\approx4.87\times10^{-7}\,\mathrm J$。
+    记${k=\frac{1}{4\pi\varepsilon_0}}$，边长是$a$。4 对在边上，距离是$a$。2 对在对角线上，距离是$\sqrt2a$。
+
+    $$
+    U=4\frac{kq^2}{a}+2\frac{kq^2}{\sqrt2a}=\bigl(4+\sqrt2\bigr)\frac{kq^2}{a} .
+    $$
+
+    代入数值：
+
+    $$
+    U=5.414\times\frac{8.988\times10^9\times(1.0\times10^{-9})^2}{0.10}\,\mathrm J\approx4.87\times10^{-7}\,\mathrm J .
+    $$
 
 - id: p5
   tier: hard
   statement: |
-    两个点电荷$q_1$、$q_2$相距$d$，各自的电场是$\vb E_1$、$\vb E_2$。
+    真空里，两个点电荷$q_1$、$q_2$相距$d$。它们各自的电场是$\vb E_1$、$\vb E_2$。
 
-    （1）把总电场的能量$\frac{\varepsilon_0}{2}\int(\vb E_1+\vb E_2)^2\,\dd V$拆成三项，哪两项和$d$无关？（2）证明交叉项$\varepsilon_0\int\vb E_1\cdot\vb E_2\,\dd V=\frac{1}{4\pi\varepsilon_0}\frac{q_1q_2}{d}$，积分遍及全空间。（3）这说明了什么？
+    （1）把总电场的能量$\frac{\varepsilon_0}{2}\int(\vb E_1+\vb E_2)^2\,\dd V$拆成三项，哪两项和$d$无关？
+
+    （2）证明交叉项${\varepsilon_0\int\vb E_1\cdot\vb E_2\,\dd V=\frac{1}{4\pi\varepsilon_0}\frac{q_1q_2}{d}}$，积分遍及全空间。
+
+    （3）这说明了什么？
   hints:
     - |
-      $(\vb E_1+\vb E_2)^2=E_1^2+E_2^2+2\vb E_1\cdot\vb E_2$；前两项是两个点电荷各自的自能。
+      （1）把平方展开，看哪两项只含一个电荷的电场。
+
+      （2）讲解里是怎样把电荷的积分化成电场的积分的？这里倒过来走一遍。
     - |
-      把$\vb E_2$写成$-\nabla\varphi_2$，用$\divg(\varphi_2\vb E_1)=\varphi_2\divg\vb E_1+\vb E_1\cdot\nabla\varphi_2$，再用散度定理和$\divg\vb E_1=\frac{q_1}{\varepsilon_0}\delta^3(\vb r-\vb r_1)$。
+      （2）把$\vb E_2$写成$-\nabla\varphi_2$，用${\divg(\varphi_2\vb E_1)=\varphi_2\divg\vb E_1+\vb E_1\cdot\nabla\varphi_2}$。
+
+      再用散度定理和${\divg\vb E_1=\frac{q_1}{\varepsilon_0}\delta^3(\vb r-\vb r_1)}$，这里$\vb r_1$是$q_1$的位置。
     - |
-      交叉项等于$q_1\varphi_2(\vb r_1)=\frac{1}{4\pi\varepsilon_0}\frac{q_1q_2}{d}$，正是两者的相互作用能；电荷挪动时只有它在变，所以两种写法给出同样的力。
+      （1）展开平方，
+
+      $$
+      \frac{\varepsilon_0}{2}\int(\vb E_1+\vb E_2)^2\,\dd V=\frac{\varepsilon_0}{2}\int E_1^2\,\dd V+\frac{\varepsilon_0}{2}\int E_2^2\,\dd V+\varepsilon_0\int\vb E_1\cdot\vb E_2\,\dd V .
+      $$
+
+      前两项是两个点电荷各自的自能。每一项只看一个电荷的电场，和两者相距多远无关。它们都是无穷大，把点电荷换成很小的带电球，就是有限的数，照样和$d$无关。
+
+      （2）用${\vb E_2=-\nabla\varphi_2}$和乘积的求导法则，
+
+      $$
+      \vb E_1\cdot\vb E_2=-\vb E_1\cdot\nabla\varphi_2=-\divg(\varphi_2\vb E_1)+\varphi_2\divg\vb E_1 .
+      $$
+
+      对一个很大的球积分。右边第一项由散度定理化成球面上的积分。球的半径$R$很大时，$\varphi_2\vb E_1$像$\frac1{R^3}$那样衰减。球面积只按$R^2$增大，所以它趋于零。
+
+      第二项里，${\divg\vb E_1=\frac{q_1}{\varepsilon_0}\delta^3(\vb r-\vb r_1)}$，积分只留下$\vb r_1$处的值：
+
+      $$
+      \varepsilon_0\int\vb E_1\cdot\vb E_2\,\dd V=q_1\varphi_2(\vb r_1)=\frac{1}{4\pi\varepsilon_0}\frac{q_1q_2}{d} .
+      $$
+
+      左边的积分是有限的。在每个点电荷附近，$\vb E_1\cdot\vb E_2$按距离的平方反比变大，薄球壳的体积却按距离的平方变小。
+
+      （3）用电场写的能量，比$\sum_{i<j}$的写法多出两份自能，交叉项正好是相互作用能。挪动电荷时，自能不变，能量的变化全在交叉项里。所以两种写法算出的力一样，都和库仑定律（Coulomb's law）一致。
   reference: |
     （1）$\frac{\varepsilon_0}{2}\int(\vb E_1+\vb E_2)^2\,\dd V=\frac{\varepsilon_0}{2}\int E_1^2\,\dd V+\frac{\varepsilon_0}{2}\int E_2^2\,\dd V+\varepsilon_0\int\vb E_1\cdot\vb E_2\,\dd V$。前两项是两个点电荷各自的自能，只看各自的电场，和两者相距多远无关（对点电荷来说它们还是无穷大）。
 
-    （2）$\vb E_2=-\nabla\varphi_2$，$\vb E_1\cdot\vb E_2=-\vb E_1\cdot\nabla\varphi_2=-\divg(\varphi_2\vb E_1)+\varphi_2\divg\vb E_1$。对一个很大的球积分，第一项由散度定理化成球面积分，$\varphi_2\sim\frac1R$、$E_1\sim\frac{1}{R^2}$，球面积分随$\frac1R$趋于零。第二项里$\divg\vb E_1=\frac{q_1}{\varepsilon_0}\delta^3(\vb r-\vb r_1)$，所以$\varepsilon_0\int\vb E_1\cdot\vb E_2\,\dd V=q_1\varphi_2(\vb r_1)=\frac{1}{4\pi\varepsilon_0}\frac{q_1q_2}{d}$。被积函数在$\vb r_2$附近像$\frac{1}{|\vb r-\vb r_2|^2}$，在三维空间里可积，这一步没有问题。
+    （2）$\vb E_2=-\nabla\varphi_2$，$\vb E_1\cdot\vb E_2=-\vb E_1\cdot\nabla\varphi_2=-\divg(\varphi_2\vb E_1)+\varphi_2\divg\vb E_1$。对一个很大的球积分，第一项由散度定理化成球面积分，$\varphi_2\sim\frac1R$、$E_1\sim\frac{1}{R^2}$，球面积分随$\frac1R$趋于零。第二项里$\divg\vb E_1=\frac{q_1}{\varepsilon_0}\delta^3(\vb r-\vb r_1)$，所以$\varepsilon_0\int\vb E_1\cdot\vb E_2\,\dd V=q_1\varphi_2(\vb r_1)=\frac{1}{4\pi\varepsilon_0}\frac{q_1q_2}{d}$。被积函数在$\vb r_2$附近像$\frac{1}{|\vb r-\vb r_2|^2}$，在$\vb r_1$附近像$\frac{1}{|\vb r-\vb r_1|^2}$，在三维空间里可积，这一步没有问题。
 
     （3）电场能量的写法比$\sum_{i<j}$的写法多出两个点电荷的自能，交叉项正是相互作用能。电荷挪动时自能不变，能量的变化全在交叉项里，所以用电场能量算出的力和用库仑定律（Coulomb's law）算的一样。
 
 - id: p6
   tier: hard
   statement: |
-    半径为$R$的导体球带电$Q$。
+    真空里，半径为$R$的导体球带电$Q$。
 
-    （1）保持$Q$不变，设想球的半径增大$\dd R$，静电能变了多少？（2）由此求面电荷受到的向外的压强（单位面积上的力），用面电荷密度$\sigma$表示。（3）和[导体与静电平衡](lesson:physics.electromagnetism.conductors)第 6 题的结果比较，并说明为什么压强正好等于紧贴表面外侧的电场能量密度。
+    （1）保持$Q$不变，设想球的半径增大$\dd R$，静电能变了多少？
+
+    （2）由此求面电荷受到的向外的压强（单位面积上的力），用面电荷密度$\sigma$表示。
+
+    （3）[导体与静电平衡](lesson:physics.electromagnetism.conductors)第 6 题用另一种办法求过它，比较两个结果。再说明，为什么压强正好等于紧贴表面外侧的电场能量密度。
   hints:
     - |
-      导体球的静电能是$\frac{1}{8\pi\varepsilon_0}\frac{Q^2}{R}$（例 2）。
+      （1）导体球的静电能见例 2，对$R$求微分。
+
+      （2）球胀大时，电场力对面电荷做了功。这些功从哪里来？
     - |
-      半径增大时电场力对面电荷做正功，做的功等于静电能的减少：$p\cdot4\pi R^2\,\dd R=-\dd U$。
+      （2）电场力做的功等于静电能的减少：${p\cdot4\pi R^2\,\dd R=-\dd U}$。
+
+      （3）球胀大以后，哪一块空间里的电场没有了？
     - |
-      $p=\frac{Q^2}{32\pi^2\varepsilon_0R^4}=\frac{\sigma^2}{2\varepsilon_0}$。球胀大$\dd R$，就少了厚$\dd R$的一层球壳里的电场，少掉的能量是$u\cdot4\pi R^2\,\dd R$，所以$p=u$。
+      （1）由例 2，${U=\frac{1}{8\pi\varepsilon_0}\frac{Q^2}{R}}$，所以
+
+      $$
+      \dd U=-\frac{1}{8\pi\varepsilon_0}\frac{Q^2}{R^2}\,\dd R .
+      $$
+
+      半径增大，静电能减少。
+
+      （2）电场力推着面电荷向外移动$\dd R$，做的功等于静电能的减少：
+
+      $$
+      p\cdot4\pi R^2\,\dd R=\frac{1}{8\pi\varepsilon_0}\frac{Q^2}{R^2}\,\dd R,\qquad p=\frac{Q^2}{32\pi^2\varepsilon_0R^4} .
+      $$
+
+      面电荷密度是${\sigma=\frac{Q}{4\pi R^2}}$，代进去得${p=\frac{\sigma^2}{2\varepsilon_0}}$。
+
+      （3）那道题说，作用在面电荷上的，只是紧贴表面外侧的电场的一半。所以单位面积的力是${\sigma\cdot\frac{\sigma}{2\varepsilon_0}}$。两个结果一样。
+
+      紧贴表面外侧的电场是${E=\frac{\sigma}{\varepsilon_0}}$，那里的能量密度是
+
+      $$
+      u=\frac{\varepsilon_0}{2}E^2=\frac{\sigma^2}{2\varepsilon_0}=p .
+      $$
+
+      这不是巧合。球胀大$\dd R$，外面更远处的电场不变。紧贴表面、厚$\dd R$的一层空间被导体占了，那里的电场没有了。少掉的能量是$u\cdot4\pi R^2\,\dd R$，它等于电场力做的功$p\cdot4\pi R^2\,\dd R$，所以${p=u}$。
   reference: |
     （1）$U=\frac{1}{8\pi\varepsilon_0}\frac{Q^2}{R}$，$\dd U=-\frac{1}{8\pi\varepsilon_0}\frac{Q^2}{R^2}\dd R$，静电能减少。
 
@@ -123,14 +243,30 @@
   statement: |
     电场的能量密度$\frac{\varepsilon_0}{2}E^2$处处不小于零，所以$\frac{\varepsilon_0}{2}\int E^2\,\dd V$永远不是负的。可是$+q$和$-q$两个点电荷的静电能$-\frac{1}{4\pi\varepsilon_0}\frac{q^2}{d}$是负的。
 
-    （1）这两件事矛盾吗？（2）把两个点电荷换成半径为$a$的小均匀带电球，$d>2a$，两种算法分别给出什么？（3）两个电荷靠近时，能量是放出来还是要输入？
+    （1）这两件事矛盾吗？
+
+    （2）把两个点电荷换成半径为$a$的小均匀带电球，球心相距$d$，${d>2a}$。用$\sum_{i<j}$的写法和用电场能量的写法，分别给出什么？
+
+    （3）两个电荷靠近时，能量是放出来还是要输入？
   hints:
     - |
-      $\sum_{i<j}$的写法只含相互作用能，电场能量的写法还含每个电荷的自能。
+      比一比两种写法各算进了哪些能量。讲解里的自能，哪一种写法有，哪一种没有？
     - |
-      小球的自能是有限的，各为$\frac35\cdot\frac{1}{4\pi\varepsilon_0}\frac{q^2}{a}$（例 1）；电场的总能量等于两份自能加上相互作用能。
+      （2）每个小球的自能见例 1。两个球不重叠时，它们的相互作用能和两个点电荷的一样。（3）两球靠近时，自能变不变？
     - |
-      $d>2a$时$\frac{1}{d}<\frac{1}{2a}$，相互作用能的大小小于自能之和，总数仍为正。靠近时相互作用能变得更负，能量放出来。
+      （1）不矛盾，两者算的不是同一份能量。电场能量的写法包含两份自能，再加上相互作用能。$\sum_{i<j}$的写法只有相互作用能，它可以是负的。点电荷的自能是无穷大，所以电场的总能量也是无穷大，不是负数。
+
+      （2）球外的电场和点电荷的一样，两球又不重叠，所以相互作用能仍是$-\frac{1}{4\pi\varepsilon_0}\frac{q^2}{d}$。这就是$\sum_{i<j}$的写法给出的数。
+
+      由例 1，每个小球的自能是$\frac35\cdot\frac{1}{4\pi\varepsilon_0}\frac{q^2}{a}$。加上两份自能，电场的总能量是
+
+      $$
+      \frac{q^2}{4\pi\varepsilon_0}\Bigl(\frac{6}{5a}-\frac1d\Bigr) .
+      $$
+
+      ${d>2a}$时，${\frac1d<\frac1{2a}<\frac6{5a}}$，所以总能量是正的，和「处处不小于零」对得上。
+
+      （3）放出来。两球靠近，$d$变小，相互作用能变得更负，自能不变，总能量减少。少掉的能量可以变成两球的动能。所以讲电荷之间的力和能量交换时，只用相互作用能就够了。
   reference: |
     （1）不矛盾。电场能量$\frac{\varepsilon_0}{2}\int(\vb E_1+\vb E_2)^2\,\dd V$包含两个电荷各自的自能，再加上交叉项；交叉项就是相互作用能$-\frac{1}{4\pi\varepsilon_0}\frac{q^2}{d}$，它可以是负的，但总数不会是负的。点电荷的自能是无穷大，总数就是无穷大。
 
@@ -141,19 +277,39 @@
 - id: p8
   tier: thinking
   statement: |
-    经典电子半径（classical electron radius）$r_e=\frac{e^2}{4\pi\varepsilon_0m_ec^2}$，CODATA 2022 的值是$2.8179403205\times10^{-15}\,\mathrm m$。
+    经典电子半径（classical electron radius）是${r_e=\frac{e^2}{4\pi\varepsilon_0m_ec^2}}$，CODATA 2022 的值是$2.8179403205\times10^{-15}\,\mathrm m$。
 
-    （1）把电子想成均匀带电的球面，假设它的静止能量$m_ec^2$全是静电能，球面的半径是多少？（2）点电荷的自能是无穷大，这对经典电磁学里把电子当成点电荷意味着什么？（3）由此可以说电子真的是一个这么大的球吗？
+    （1）把电子想成均匀带电的球面，假设它的静止能量$m_ec^2$全是静电能，球面的半径是多少？
+
+    （2）点电荷的自能是无穷大，这对经典电磁学里把电子当成点电荷意味着什么？
+
+    （3）由此可以说电子真的是一个这么大的球吗？
   hints:
     - |
-      均匀带电球面的静电能是$\frac{1}{8\pi\varepsilon_0}\frac{e^2}{R}$。
+      （1）均匀带电球面的静电能和例 2 的导体球一样，令它等于$m_ec^2$。
+
+      （2）半径取得越小，静电能怎样变？和$m_ec^2$比一比。
     - |
-      令它等于$m_ec^2$，得$R=\frac{r_e}{2}$。半径趋于零，静电能趋于无穷大，比电子的静止能量大得多。
+      （1）由${\frac{1}{8\pi\varepsilon_0}\frac{e^2}{R}=m_ec^2}$解出$R$，用$r_e$表示。
+
+      （3）这个推理用了一个假设。别的理论在多大的尺度上就要接手？
     - |
-      不能。这只说明经典电磁学用在这么小的尺度上会出问题；比这大得多的尺度上，量子效应就已经要考虑了。
+      （1）令${\frac{1}{8\pi\varepsilon_0}\frac{e^2}{R}=m_ec^2}$，得
+
+      $$
+      R=\frac{e^2}{8\pi\varepsilon_0m_ec^2}=\frac{r_e}{2}\approx1.41\times10^{-15}\,\mathrm m .
+      $$
+
+      换成均匀带电的球体，由例 1，系数从$\frac12$变成$\frac35$，半径是$\frac35r_e$，量级一样。
+
+      （2）半径比$\frac{r_e}2$小，光是静电能就超过了$m_ec^2$。半径趋于零，静电能趋于无穷大。这份能量如果也算进电子的质量，电子的质量就该是无穷大，和实际不符。所以在$r_e$这样的尺度上，把电子当成点电荷的经典电磁学自己就说不通了。
+
+      （3）不能。（1）里假设静止能量全是静电能，这没有根据。半径还随电荷怎样分布而变，球面和球体就不一样。$r_e$只是由几个常数拼出来的一个长度，标出经典理论到多小必然出问题。
+
+      实际上，在大得多的尺度上就要用量子力学了。例如电子的康普顿波长（Compton wavelength）$\frac{h}{m_ec}$约是$2.43\times10^{-12}\,\mathrm m$，是$r_e$的八百多倍。
   reference: |
     （1）$\frac{1}{8\pi\varepsilon_0}\frac{e^2}{R}=m_ec^2$，$R=\frac{e^2}{8\pi\varepsilon_0m_ec^2}=\frac{r_e}{2}\approx1.41\times10^{-15}\,\mathrm m$。换成均匀带电的球体，系数从$\frac12$变成$\frac35$，$R=\frac35r_e$，量级一样。
 
-    （2）把电子当成点电荷，它的电场能量是无穷大；如果这份能量对应质量，电子的质量也该是无穷大，显然不对。所以经典电磁学在电子这样的点粒子身上并不自洽：在$r_e$这样的尺度上，「电场的能量算在哪里」这个问题已经没有合理的经典答案。
+    （2）把电子当成点电荷，它的电场能量是无穷大；如果这份能量对应质量，电子的质量也该是无穷大，显然不对。所以经典电磁学在电子这样的点粒子身上并不自洽：在$r_e$这样的尺度上，它已经给不出合理的答案。
 
-    （3）不能。$r_e$只是用$e$、$m_e$、$c$凑出来的一个长度，标出经典理论在哪个尺度上必然出问题。实际上，在大得多的尺度上，例如电子的康普顿波长（Compton wavelength）$\frac{h}{m_ec}$，CODATA 2022 的值约为$2.43\times10^{-12}\,\mathrm m$，就已经要用量子力学了。
+    （3）不能。$r_e$只是用$e$、$m_e$、$c$、$\varepsilon_0$凑出来的一个长度，标出经典理论在哪个尺度上必然出问题。实际上，在大得多的尺度上，例如电子的康普顿波长（Compton wavelength）$\frac{h}{m_ec}$，CODATA 2022 的值约为$2.43\times10^{-12}\,\mathrm m$，就已经要用量子力学了。

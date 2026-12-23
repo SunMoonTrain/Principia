@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 290" width="520" height="290" font-size="14">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 0 580 290" width="580" height="290" font-size="14">
   <!-- 匀强电场向右（只画上下两条电场线）；偶极子中心 (250,150)，半长 80 像素，p 和 E 夹角 50°；+q、-q 受的力各画 70 像素。 -->
   <line x1="30.0" y1="22.0" x2="483.6" y2="22.0" style="stroke: var(--muted, #6b7280)" stroke-width="1.2" />
   <path d="M 490.0 22.0 L 482.7 25.3 L 482.7 18.7 Z" style="fill: var(--muted, #6b7280)" />

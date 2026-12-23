@@ -1,21 +1,32 @@
 - id: p1
   tier: easy
   statement: |
-    $q_1=+3.0\,\mathrm{nC}$在原点，$q_2=-2.0\,\mathrm{nC}$在$(0.40\,\mathrm m,\,0)$。取无穷远为参考点，求$(0,\,0.30\,\mathrm m)$处的电势，取$\frac{1}{4\pi\varepsilon_0}=8.988\times10^9\,\mathrm{N\,m^2/C^2}$。
+    点电荷$q_1=+3.0\,\mathrm{nC}$在原点，$q_2=-2.0\,\mathrm{nC}$在$(0.40\,\mathrm m,\,0)$。取无穷远为参考点，求$(0,\,0.30\,\mathrm m)$处的电势，保留三位有效数字。取$\frac{1}{4\pi\varepsilon_0}=8.988\times10^9\,\mathrm{N\,m^2/C^2}$。
   answer:
     type: number
     value: 8.988e9*(3.0e-9/0.30 - 2.0e-9/0.50)
     unit: |
       $\mathrm V$
+  tolerance: { rel: 5.0e-3 }
   hints:
     - |
       电势是标量，两个点电荷的电势直接相加，负电荷的电势是负的。
     - |
-      $(0,\,0.30\,\mathrm m)$到$q_1$的距离是$0.30\,\mathrm m$，到$q_2$的距离是$0.50\,\mathrm m$。
+      先求这一点到两个电荷的距离，依次是$0.30\,\mathrm m$和$0.50\,\mathrm m$。
     - |
-      $\varphi=8.988\times10^9\times\Bigl(\frac{3.0\times10^{-9}}{0.30}-\frac{2.0\times10^{-9}}{0.50}\Bigr)\,\mathrm V\approx53.9\,\mathrm V$。
+      两个电势带着正负号相加：
+
+      $$
+      \varphi=8.988\times10^9\times\Bigl(\frac{3.0\times10^{-9}}{0.30}-\frac{2.0\times10^{-9}}{0.50}\Bigr)\,\mathrm V\approx53.9\,\mathrm V .
+      $$
   solution: |
-    两个电荷到那一点的距离分别是$0.30\,\mathrm m$和$\sqrt{0.30^2+0.40^2}\,\mathrm m=0.50\,\mathrm m$。电势是代数和：$\varphi=8.988\times10^9\times\Bigl(\frac{3.0\times10^{-9}}{0.30}-\frac{2.0\times10^{-9}}{0.50}\Bigr)\,\mathrm V\approx53.9\,\mathrm V$。不用分解矢量，也不用管方向，这正是电势的方便之处。
+    那一点到$q_1$的距离是$0.30\,\mathrm m$。到$q_2$的距离是${\sqrt{0.30^2+0.40^2}\,\mathrm m=0.50\,\mathrm m}$。电势是代数和：
+
+    $$
+    \varphi=8.988\times10^9\times\Bigl(\frac{3.0\times10^{-9}}{0.30}-\frac{2.0\times10^{-9}}{0.50}\Bigr)\,\mathrm V\approx53.9\,\mathrm V .
+    $$
+
+    不用分解矢量，也不用管方向，这正是电势的方便之处。
 
 - id: p2
   tier: easy
@@ -26,9 +37,9 @@
     multiple: true
     options:
       - |
-        电荷为$-2e$的粒子从电势为$0$的地方移到电势为$+100\,\mathrm V$的地方，电场力对它做功$+200\,\mathrm{eV}$
+        电荷为$-2e$的粒子，从电势为 0 的地方移到电势为$+100\,\mathrm V$的地方，电场力对它做功$+200\,\mathrm{eV}$
       - |
-        一个点电荷的电场里，把参考点从无穷远改到离电荷$1\,\mathrm m$处，离电荷$2\,\mathrm m$和$3\,\mathrm m$两处的电势都变了，它们之间的电势差却不变
+        在一个点电荷的电场里，把参考点从无穷远改到离电荷$1\,\mathrm m$处。离电荷$2\,\mathrm m$和$3\,\mathrm m$两处的电势都变了，它们之间的电势差却不变
       - |
         某区域里电势随$x$增大而升高，那里电场的$x$分量为正
       - |
@@ -38,34 +49,71 @@
     value: [1, 2, 4]
   hints:
     - |
-      电场力做的功是$W_{AB}=q(\varphi_A-\varphi_B)$；电场是电势的负梯度。
+      电场力做的功是$W_{AB}=q(\varphi_A-\varphi_B)$。电场是电势的负梯度。
     - |
-      换参考点时，各处的电势都加上同一个常数；电势沿$x$升高，$\pdv{\varphi}{x}>0$。
-    - |
-      A、B、D 对；C、E 错。
-  solution: |
-    A 对：$W=q(\varphi_A-\varphi_B)=(-2e)\times(0-100\,\mathrm V)=+200\,\mathrm{eV}$。B 对：各处的电势加上同一个常数，差不变。C 错：$E_x=-\pdv{\varphi}{x}<0$。
+      A 里两个负号要都带上。换参考点时，各处的电势都加上同一个常数。电势沿$x$升高时，$\pdv{\varphi}{x}$是正的。
 
-    D 对：$\nabla\varphi=\vb 0$，所以$\vb E=\vb 0$。E 错：例如几何图像里两个电荷正中间的那条等势线，离电荷越远，电场越弱。
+      E 可以拿几何图像里的等势线来试。
+    - |
+      A 对：${(-2e)\times(0-100\,\mathrm V)=+200\,\mathrm{eV}}$。B 对：各处加上同一个常数，差不变。C 错：$E_x$是$\pdv{\varphi}{x}$的相反数，是负的。
+
+      D 对：电势处处相同，梯度为零。E 错：等量异号电荷正中间的那个等势面上，离电荷越远，电场越弱。所以选 A、B、D。
+  solution: |
+    选 A、B、D。
+
+    A 对：$W=q(\varphi_A-\varphi_B)=(-2e)\times(0-100\,\mathrm V)=+200\,\mathrm{eV}$。
+
+    B 对：各处的电势加上同一个常数，差不变。
+
+    C 错：$E_x=-\pdv{\varphi}{x}<0$。
+
+    D 对：$\nabla\varphi=\vb 0$，所以$\vb E=\vb 0$。
+
+    E 错：例如几何图像里两个电荷正中间的那条等势线，离电荷越远，电场越弱。
 
 - id: p3
   tier: medium
   statement: |
-    动能为$5.0\,\mathrm{MeV}$的$\alpha$粒子（alpha particle，电荷$2e$）正对着金原子核（电荷$79e$）射去。把金核看成固定不动的点电荷，$\alpha$粒子最近能到离金核多远？取$e=1.602176634\times10^{-19}\,\mathrm C$，$\varepsilon_0=8.8541878188\times10^{-12}\,\mathrm{C^2/(N\,m^2)}$。
+    动能为$5.0\,\mathrm{MeV}$的$\alpha$粒子（alpha particle，电荷$2e$），从很远处正对着金原子核射去。金核的电荷是$79e$，把它看成固定不动的点电荷。
+
+    $\alpha$粒子最近能到离金核多远？以米为单位，保留三位有效数字。取$e=1.602176634\times10^{-19}\,\mathrm C$，$\varepsilon_0=8.8541878188\times10^{-12}\,\mathrm{C^2/(N\,m^2)}$。
   answer:
     type: number
     value: 2*79*1.602176634e-19/(4*pi*8.8541878188e-12*5.0e6)
     unit: |
       $\mathrm m$
+  tolerance: { rel: 5.0e-3, abs: 1.0e-17 }
   hints:
     - |
-      只有电场力做功，动能和电势能之和不变；离得最近时$\alpha$粒子的速度为零。
+      只有电场力做功，动能和电势能之和不变。离得最近时，$\alpha$粒子的速度为零。
     - |
-      $K=\frac{1}{4\pi\varepsilon_0}\frac{(2e)(79e)}{d}$；$K=5.0\times10^6\,\mathrm{eV}=5.0\times10^6e\,\mathrm{J}$（$e$以库仑为单位的数值）。
+      设最近的距离是$d$，那里动能全部变成了电势能：
+
+      $$
+      K=\frac{1}{4\pi\varepsilon_0}\frac{(2e)(79e)}{d} .
+      $$
+
+      $K$等于$e$乘上$5.0\times10^6\,\mathrm V$。所以两边都能约掉一个$e$。
     - |
-      $d=\frac{1}{4\pi\varepsilon_0}\frac{158e}{5.0\times10^6}\approx4.55\times10^{-14}\,\mathrm m$。
+      约掉一个$e$以后，
+
+      $$
+      d=\frac{1}{4\pi\varepsilon_0}\frac{158e}{5.0\times10^6\,\mathrm V}\approx4.55\times10^{-14}\,\mathrm m .
+      $$
   solution: |
-    在无穷远处电势能为零、动能为$K$；最近点速度为零，动能全部变成电势能：$K=\frac{1}{4\pi\varepsilon_0}\frac{(2e)(79e)}{d}$。$K=5.0\times10^6\,\mathrm{eV}$，两边约掉一个$e$，$d=\frac{1}{4\pi\varepsilon_0}\frac{158e}{5.0\times10^6\,\mathrm V}\approx4.55\times10^{-14}\,\mathrm m$。原子的大小约$10^{-10}\,\mathrm m$，是这个距离的两千多倍，可见原子的正电荷集中在一个很小的核里。
+    在很远处，电势能为零，动能为$K$。到最近点时速度为零，动能全部变成电势能：
+
+    $$
+    K=\frac{1}{4\pi\varepsilon_0}\frac{(2e)(79e)}{d} .
+    $$
+
+    $K$等于$e$乘上$5.0\times10^6\,\mathrm V$。所以两边都能约掉一个$e$：
+
+    $$
+    d=\frac{1}{4\pi\varepsilon_0}\frac{158e}{5.0\times10^6\,\mathrm V}\approx4.55\times10^{-14}\,\mathrm m .
+    $$
+
+    原子的大小约$10^{-10}\,\mathrm m$，是这个距离的两千多倍。1909 年，盖革（Hans Geiger）和马斯登（Ernest Marsden）真的看到有少数$\alpha$粒子被金属箔弹了回来。要把它们弹回来，原子的正电荷就得集中在差不多这么小的一块地方。
 
 - id: p4
   tier: medium
@@ -82,43 +130,137 @@
     - |
       $\pdv{\varphi}{x}=6xy$，$\pdv{\varphi}{y}=3x^2-3y^2$。
     - |
-      在$(1,2)$处$\vb E=(-12,\,9)\,\mathrm{V/m}$，大小$15\,\mathrm{V/m}$。
+      在$(1,2)$处，$\vb E=(-12,\,9)\,\mathrm{V/m}$，大小是${\sqrt{12^2+9^2}\,\mathrm{V/m}=15\,\mathrm{V/m}}$。
   solution: |
-    $E_x=-\pdv{\varphi}{x}=-6xy$，$E_y=-\pdv{\varphi}{y}=3y^2-3x^2$。在$(1,2)$处$\vb E=(-12,\,9)\,\mathrm{V/m}$，大小$\sqrt{12^2+9^2}\,\mathrm{V/m}=15\,\mathrm{V/m}$。
+    两个分量是$E_x=-\pdv{\varphi}{x}=-6xy$，$E_y=-\pdv{\varphi}{y}=3y^2-3x^2$。
+
+    在$(1,2)$处，$\vb E=(-12,\,9)\,\mathrm{V/m}$，大小是${\sqrt{12^2+9^2}\,\mathrm{V/m}=15\,\mathrm{V/m}}$。
+
+    知道一个标量在附近怎样变，就知道了电场的大小和方向。
 
 - id: p5
   tier: hard
   statement: |
-    （1）长为$2L$、线电荷密度为$\lambda>0$的均匀带电细棒，取无穷远为参考点，求它的中垂线上离棒$s$处的电势。（2）$L\to\infty$时，这个电势怎样？中垂线上两点之间的电势差呢？
+    （1）均匀带电细棒长为$2L$，线电荷密度为$\lambda$，$\lambda>0$。取无穷远为参考点，求它的中垂线上离棒$s$处的电势。
 
-    （3）对无限长的均匀带电直线，改取离它$s_0$处为参考点，求离它$s$处的电势，并由电势求电场。
+    （2）$L\to\infty$时，这个电势怎样？中垂线上两点之间的电势差呢？
+
+    （3）对无限长的均匀带电直线，改取离它$s_0$处为参考点。求离它$s$处的电势，并由电势求电场。
   hints:
     - |
-      （1）$x$处的一小段到场点的距离是$\sqrt{s^2+x^2}$；$\ln\bigl(x+\sqrt{x^2+s^2}\bigr)$对$x$求导是$\frac{1}{\sqrt{x^2+s^2}}$。
+      （1）棒上$x$处的一小段到场点的距离是$\sqrt{s^2+x^2}$。要用到的原函数是$\ln\bigl(x+\sqrt{x^2+s^2}\bigr)$，求导验证一下。
+
+      （2）先写出两点的电势之差，再取极限。（3）从$s_0$沿径向积到$s$。
     - |
-      $\varphi=\frac{\lambda}{2\pi\varepsilon_0}\ln\frac{L+\sqrt{L^2+s^2}}{s}$，$L\to\infty$时趋于无穷大；两点之差$\varphi(s_1)-\varphi(s_2)$的极限是$\frac{\lambda}{2\pi\varepsilon_0}\ln\frac{s_2}{s_1}$。
+      （1）积出来是
+
+      $$
+      \varphi=\frac{\lambda}{2\pi\varepsilon_0}\ln\frac{L+\sqrt{L^2+s^2}}{s} .
+      $$
+
+      （2）$L$很大时，对数里的分子约是$2L$。两点的电势相减，$2L$就约掉了。
+
+      （3）无限长直线的电场是$\frac{\lambda}{2\pi\varepsilon_0s}$，沿径向。
     - |
-      （3）$\varphi(s)=-\int_{s_0}^{s}\frac{\lambda}{2\pi\varepsilon_0s'}\,\dd s'=-\frac{\lambda}{2\pi\varepsilon_0}\ln\frac{s}{s_0}$，$E=-\dv{\varphi}{s}=\frac{\lambda}{2\pi\varepsilon_0s}$。
+      （1）取棒的中点为原点，棒沿$x$轴。$\ln\bigl(x+\sqrt{x^2+s^2}\bigr)$对$x$求导是$\frac{1}{\sqrt{x^2+s^2}}$，所以
+
+      $$
+      \varphi=\frac{1}{4\pi\varepsilon_0}\int_{-L}^{L}\frac{\lambda\,\dd x}{\sqrt{s^2+x^2}}=\frac{\lambda}{4\pi\varepsilon_0}\ln\frac{\sqrt{L^2+s^2}+L}{\sqrt{L^2+s^2}-L} .
+      $$
+
+      分子、分母同乘$\sqrt{L^2+s^2}+L$，分母变成$s^2$，分子变成平方。平方从对数里提出来：
+
+      $$
+      \varphi=\frac{\lambda}{2\pi\varepsilon_0}\ln\frac{L+\sqrt{L^2+s^2}}{s} .
+      $$
+
+      （2）$L\to\infty$时，它像$\frac{\lambda}{2\pi\varepsilon_0}\ln\frac{2L}{s}$一样趋于无穷大，离棒多远都是这样。所以对无限长的均匀带电直线，不能取无穷远作参考点。
+
+      两点的电势之差是
+
+      $$
+      \varphi(s_1)-\varphi(s_2)=\frac{\lambda}{2\pi\varepsilon_0}\Bigl[\ln\frac{s_2}{s_1}+\ln\frac{L+\sqrt{L^2+s_1^2}}{L+\sqrt{L^2+s_2^2}}\Bigr] .
+      $$
+
+      $L\to\infty$时，后一个分数趋于 1，它的对数趋于 0。所以电势差趋于有限的$\frac{\lambda}{2\pi\varepsilon_0}\ln\frac{s_2}{s_1}$。以无穷远为参考点的电势没有了意义，电势差却还有。
+
+      （3）无限长直线的电场沿径向，大小是$\frac{\lambda}{2\pi\varepsilon_0s}$，见[连续分布电荷的电场](lesson:physics.electromagnetism.continuous-charge)例 1。从$s_0$沿径向积到$s$：
+
+      $$
+      \varphi(s)=-\int_{s_0}^{s}\frac{\lambda}{2\pi\varepsilon_0u}\,\dd u=-\frac{\lambda}{2\pi\varepsilon_0}\ln\frac{s}{s_0} .
+      $$
+
+      它在$s=s_0$处为零，比$s_0$近的地方为正，远的地方为负。
+
+      求导，$E=-\dv{\varphi}{s}=\frac{\lambda}{2\pi\varepsilon_0s}$，回到原来的电场。换一个$s_0$，电势只差一个常数，电场不变。
   reference: |
     （1）取棒的中点为原点，$\varphi=\frac{1}{4\pi\varepsilon_0}\int_{-L}^{L}\frac{\lambda\,\dd x}{\sqrt{s^2+x^2}}=\frac{\lambda}{4\pi\varepsilon_0}\Bigl[\ln\bigl(x+\sqrt{x^2+s^2}\bigr)\Bigr]_{-L}^{L}$。$\sqrt{L^2+s^2}-L=\frac{s^2}{\sqrt{L^2+s^2}+L}$，所以结果是$\frac{\lambda}{4\pi\varepsilon_0}\ln\frac{\bigl(L+\sqrt{L^2+s^2}\bigr)^2}{s^2}=\frac{\lambda}{2\pi\varepsilon_0}\ln\frac{L+\sqrt{L^2+s^2}}{s}$。
 
-    （2）$L\to\infty$时它像$\frac{\lambda}{2\pi\varepsilon_0}\ln\frac{2L}{s}$一样趋于无穷大：电荷一直分布到无穷远，以无穷远为参考点就没有意义。但两点之差$\varphi(s_1)-\varphi(s_2)=\frac{\lambda}{2\pi\varepsilon_0}\ln\frac{L+\sqrt{L^2+s_1^2}}{L+\sqrt{L^2+s_2^2}}\cdot\frac{s_2}{s_1}$，极限是有限的$\frac{\lambda}{2\pi\varepsilon_0}\ln\frac{s_2}{s_1}$。
+    （2）$L\to\infty$时它像$\frac{\lambda}{2\pi\varepsilon_0}\ln\frac{2L}{s}$一样趋于无穷大：无限长的均匀带电直线，以无穷远为参考点没有意义。但两点之差是$\frac{\lambda}{2\pi\varepsilon_0}\ln\Bigl[\frac{L+\sqrt{L^2+s_1^2}}{L+\sqrt{L^2+s_2^2}}\cdot\frac{s_2}{s_1}\Bigr]$，极限是有限的$\frac{\lambda}{2\pi\varepsilon_0}\ln\frac{s_2}{s_1}$。
 
-    （3）无限长直线的电场是$\frac{\lambda}{2\pi\varepsilon_0s}$，沿径向，所以$\varphi(s)=-\int_{s_0}^{s}\frac{\lambda}{2\pi\varepsilon_0s'}\,\dd s'=-\frac{\lambda}{2\pi\varepsilon_0}\ln\frac{s}{s_0}$，在$s=s_0$处为零。$E=-\dv{\varphi}{s}=\frac{\lambda}{2\pi\varepsilon_0s}$，回到原来的电场；换一个$s_0$，电势差一个常数，电场不变。
+    （3）无限长直线的电场是$\frac{\lambda}{2\pi\varepsilon_0s}$，沿径向，所以$\varphi(s)=-\int_{s_0}^{s}\frac{\lambda}{2\pi\varepsilon_0u}\,\dd u=-\frac{\lambda}{2\pi\varepsilon_0}\ln\frac{s}{s_0}$，在$s=s_0$处为零。$E=-\dv{\varphi}{s}=\frac{\lambda}{2\pi\varepsilon_0s}$，回到原来的电场。换一个$s_0$，电势差一个常数，电场不变。
 
 - id: p6
   tier: hard
   statement: |
     （1）半径为$R$的球面上均匀分布着电荷$Q$。把球面分成一圈圈细圆环，取无穷远为参考点，求离球心$r$处的电势，分$r>R$和$r<R$。
 
-    （2）半径为$R$的球体里均匀分布着电荷$Q$。把球体分成一层层同心球壳，用（1）的结果求球内离球心$r$处的电势。（3）由（2）的电势求球内的电场。
+    （2）半径为$R$的球体里均匀分布着电荷$Q$。把球体分成一层层同心球壳，用第（1）问的结果，求球内离球心$r$处的电势。
+
+    （3）由第（2）问的电势，求球内的电场。
   hints:
     - |
-      （1）极角$\theta$处的圆环带电$\dd q=\frac Q2\sin\theta\,\dd\theta$，到场点的距离$w$满足$w^2=r^2+R^2-2rR\cos\theta$，$w\,\dd w=rR\sin\theta\,\dd\theta$；圆环的电势是$\frac{1}{4\pi\varepsilon_0}\frac{\dd q}{w}$，所以$w$约掉了。
+      （1）以过球心和场点的直线为轴，同一个圆环上的电荷到场点的距离$w$相同。把积分变量从极角$\theta$换成$w$。
+
+      （2）球壳分两类：场点在它外面的，和场点在它里面的。
     - |
-      （1）外面$\varphi=\frac{1}{4\pi\varepsilon_0}\frac Qr$，里面处处$\frac{1}{4\pi\varepsilon_0}\frac QR$。（2）半径小于$r$的球壳像点电荷，大于$r$的球壳各贡献$\frac{1}{4\pi\varepsilon_0}\frac{\dd q}{s}$。
+      （1）极角$\theta$处的圆环带电$\dd q=\frac Q2\sin\theta\,\dd\theta$。由$w^2=r^2+R^2-2rR\cos\theta$，得$w\,\dd w=rR\sin\theta\,\dd\theta$。圆环的电势正比于$\frac{\dd q}{w}$，换成$w$以后，被积式是常数。
+
+      （2）半径小于$r$的球壳像点电荷。半径$s$大于$r$的球壳，各贡献$\frac{1}{4\pi\varepsilon_0}\frac{\dd q}{s}$。
     - |
-      $\varphi(r)=\frac{1}{4\pi\varepsilon_0}\frac{Q(3R^2-r^2)}{2R^3}$，$E=-\dv{\varphi}{r}=\frac{1}{4\pi\varepsilon_0}\frac{Qr}{R^3}$，沿径向。
+      （1）极角$\theta$到$\theta+\dd\theta$的圆环，面积占整个球面的$\frac12\sin\theta\,\dd\theta$。所以它带电$\dd q=\frac Q2\sin\theta\,\dd\theta$，到场点的距离满足
+
+      $$
+      w^2=r^2+R^2-2rR\cos\theta,\qquad w\,\dd w=rR\sin\theta\,\dd\theta .
+      $$
+
+      所以圆环的电势是
+
+      $$
+      \dd\varphi=\frac{1}{4\pi\varepsilon_0}\frac{\dd q}{w}=\frac{1}{4\pi\varepsilon_0}\frac{Q}{2rR}\,\dd w .
+      $$
+
+      被积式是常数，只要看$w$变了多少。
+
+      场点在外面时，$w$最小是$r-R$，最大是$r+R$。这一段长$2R$。场点在里面时，$w$最小是$R-r$，最大是$R+r$。这一段长$2r$。
+
+      乘上前面的常数，得
+
+      $$
+      \varphi=\frac{1}{4\pi\varepsilon_0}\frac Qr\quad(r>R),\qquad \varphi=\frac{1}{4\pi\varepsilon_0}\frac QR\quad(r<R) .
+      $$
+
+      外面像电荷集中在球心。里面电势处处相等，所以没有电场。
+
+      （2）半径小于$r$的部分带电$Q\frac{r^3}{R^3}$，对场点像点电荷，贡献$\frac{1}{4\pi\varepsilon_0}\frac{Qr^2}{R^3}$。
+
+      再看半径从$s$到$s+\dd s$的球壳，$s>r$。它的体积是$4\pi s^2\,\dd s$，体电荷密度是$\frac{3Q}{4\pi R^3}$，所以带电$\frac{3Q}{R^3}s^2\,\dd s$。场点在它里面，它贡献$\frac{1}{4\pi\varepsilon_0}\frac{3Q}{R^3}s\,\dd s$。从$r$积到$R$，得$\frac{1}{4\pi\varepsilon_0}\frac{3Q(R^2-r^2)}{2R^3}$。
+
+      两部分相加：
+
+      $$
+      \varphi(r)=\frac{1}{4\pi\varepsilon_0}\frac{Q(3R^2-r^2)}{2R^3} .
+      $$
+
+      $r=R$时它是$\frac{1}{4\pi\varepsilon_0}\frac QR$，和外面接得上。球心处的电势最高，是表面的 1.5 倍（$Q>0$）。
+
+      （3）电势只和$r$有关，电场沿径向：
+
+      $$
+      E=-\dv{\varphi}{r}=\frac{1}{4\pi\varepsilon_0}\frac{Qr}{R^3} .
+      $$
+
+      $Q>0$时它向外，在球心为零，和$r$成正比。
   reference: |
     （1）以过球心和场点的直线为轴，极角$\theta$到$\theta+\dd\theta$的圆环带电$\dd q=\frac{Q}{2}\sin\theta\,\dd\theta$，到场点的距离$w=\sqrt{r^2+R^2-2rR\cos\theta}$。$w\,\dd w=rR\sin\theta\,\dd\theta$，所以$\dd\varphi=\frac{1}{4\pi\varepsilon_0}\frac{\dd q}{w}=\frac{1}{4\pi\varepsilon_0}\frac{Q}{2rR}\,\dd w$，被积式是常数。$r>R$时$w$从$r-R$到$r+R$，差$2R$，$\varphi=\frac{1}{4\pi\varepsilon_0}\frac Qr$；$r<R$时$w$从$R-r$到$R+r$，差$2r$，$\varphi=\frac{1}{4\pi\varepsilon_0}\frac QR$，和$r$无关。
 
@@ -135,37 +277,77 @@
 
     （1）物理上有意义的是什么？换参考点时什么变、什么不变？
 
-    （2）为什么常选无穷远作参考点？什么时候不能这样选？（3）电子线路里常把「地」的电势定为零，这和选无穷远有什么异同？
+    （2）为什么常选无穷远作参考点？什么时候不能这样选？
+
+    （3）电子线路里常把「地」的电势定为零，这和选无穷远有什么异同？
   hints:
     - |
-      电场、电势差、电场力做的功都和参考点无关。
+      （1）哪些量是能用仪器量出来的？（2）回头看第 5 题。（3）想一想「地」方便在哪里，它的电势是不是真的等于无穷远处的电势。
     - |
-      电荷集中在有限的范围里时，离得很远处电场和电势都趋于零，选无穷远最自然；电荷一直分布到无穷远时不行（p5）。
+      （1）电场、电势差、电场力做的功，都和参考点无关。
+
+      （2）电荷集中在有限的范围里时，离得很远处电场衰减得够快，从无穷远积过来的积分收敛。电荷伸到无穷远时就不一定了。
+
+      （3）只要大家用同一个参考点，电势差就不受影响。
     - |
-      「地」是一个方便的、大家共用的参考点；它相对无穷远的电势并不一定是零，但只要大家都用它，电势差就不受影响。
+      （1）实验测得到的，是电场、电势差和电场力做的功，它们都和参考点无关。换参考点只让各处的电势都加上同一个常数，$\vb E=-\nabla\varphi$不变。所以电势的数值本身没有绝对的意义，像海拔一样，要说明从哪里量起。
+
+      （2）电荷集中在有限的范围里时，远处的电场衰减得不慢于$\frac{1}{r^2}$，从无穷远积过来是有限的。把那里定为零，点电荷的电势就写成最简单的$\frac{1}{4\pi\varepsilon_0}\frac Qr$，几个电荷的电势也能直接相加。
+
+      电荷一直伸到无穷远时，这个积分可能发散。无限长的均匀带电直线，电场只按$\frac1s$衰减。无穷大的均匀带电平面，电场根本不衰减。这时只能取一个有限远的点作参考。
+
+      电荷伸到无穷远，但越远越稀，稀得够快时，照样可以取无穷远。
+
+      （3）相同的是，两者都只是挑一个点当零点，挑哪一个都不影响电势差和电场。
+
+      不同的是方便在哪里。选无穷远，算式最简单，适合孤立的带电体。选「地」，实验最方便：地是一个很大的导体，各处电势近似相同，大家的仪器又都接着它。这样，电路里一点的电势，就是它和地之间的电压。
+
+      「地」相对无穷远的电势不一定是零，但这对电路没有影响。
   reference: |
     （1）测得到的是电场、电势差和电场力做的功，它们都和参考点无关；换参考点只是让各处的电势都加上同一个常数，电场$\vb E=-\nabla\varphi$不变。所以电势本身的数值没有绝对的意义，像海拔一样，要说明从哪里量起。
 
-    （2）电荷集中在有限的范围里时，远处的电场和电势都趋于零，取无穷远为零最自然，点电荷的电势也就写成$\frac{1}{4\pi\varepsilon_0}\frac Qr$。电荷一直分布到无穷远（无限长的直线、无穷大的平面）时，从无穷远积分会发散，只能取一个有限远的点作参考（p5）。
+    （2）电荷集中在有限的范围里时，远处的电场衰减得不慢于$\frac{1}{r^2}$，积分收敛，取无穷远为零最自然，点电荷的电势也就写成$\frac{1}{4\pi\varepsilon_0}\frac Qr$。无限长的均匀带电直线、无穷大的均匀带电平面，从无穷远积分会发散，只能取一个有限远的点作参考（p5）。不是凡是伸到无穷远都不行：电荷密度衰减得够快时（例如氢原子里电子的电荷分布），仍可取无穷远。
 
-    （3）「地」是一个大导体，各处电势相同，又是大家都接的，用它作参考点，电路里各点的电势就是相对于它的电压。它相对无穷远的电势是多少，对电路无关紧要；选无穷远是理论上方便，选地是实验上方便，本质都是挑一个点当零点。
+    （3）「地」是一个大导体，各处电势近似相同，又是大家都接的，用它作参考点，电路里各点的电势就是相对于它的电压。它相对无穷远的电势是多少，对电路无关紧要；选无穷远是理论上方便，选地是实验上方便，本质都是挑一个点当零点。
 
 - id: p8
   tier: thinking
   statement: |
     电荷$q$放在另一个电荷$Q$的电场里，它的电势能是$q\varphi$。
 
-    （1）这份能量算$q$的、$Q$的，还是两者共有的？（2）两个点电荷$q_1$、$q_2$组成的系统，总的电势能是$q_1\varphi_2(\vb r_1)+q_2\varphi_1(\vb r_2)$吗？（$\varphi_2$是$q_2$的电势，$\varphi_1$同理。）（3）这份能量存放在哪里？
+    （1）这份能量算$q$的、$Q$的，还是两者共有的？
+
+    （2）点电荷$q_1$在$\vb r_1$处，它的电势是$\varphi_1$。点电荷$q_2$在$\vb r_2$处，它的电势是$\varphi_2$。系统总的电势能，是$q_1\varphi_2(\vb r_1)+q_2\varphi_1(\vb r_2)$吗？
+
+    （3）这份能量存放在哪里？
   hints:
     - |
-      把$q$挪开到无穷远，或者把$Q$挪开到无穷远，电场力做的功一样多。
+      （1）让$q$不动，把$Q$挪开到无穷远，电场力做的功是多少？反过来呢？
+
+      （2）从两个电荷相距无穷远开始，一步步把它们搬到现在的位置，数一数一共做了多少功。
     - |
-      $q_1\varphi_2(\vb r_1)=q_2\varphi_1(\vb r_2)=\frac{1}{4\pi\varepsilon_0}\frac{q_1q_2}{r_{12}}$，两项是同一份能量算了两次。
+      （2）算一算题里的两项。两个电荷相距$r_{12}$，两项都等于$\frac{1}{4\pi\varepsilon_0}\frac{q_1q_2}{r_{12}}$。
+
+      （3）静止的电荷分不出能量在电荷上还是在场里。想一想已经离开了电荷的光。
     - |
-      以后会看到，这份能量可以看成储存在两个电荷合起来的电场里（见[静电场的能量](lesson:physics.electromagnetism.electrostatic-energy)）。
+      （1）是两者共有的。设它们原来相距$r$。把$q$挪到无穷远，电场力做的功是$\frac{1}{4\pi\varepsilon_0}\frac{qQ}{r}$。让$q$不动，把$Q$挪到无穷远，做的功也是这么多。
+
+      所以这是一份相互作用的能量，少了哪一个都没有。说「$q$的电势能」，只是在$Q$固定不动时的方便说法。
+
+      （2）不是，这样算了两次。先把$q_1$从无穷远搬到位，周围没有电场，不用做功。再把$q_2$搬来，要做的功是
+
+      $$
+      q_2\varphi_1(\vb r_2)=\frac{1}{4\pi\varepsilon_0}\frac{q_1q_2}{r_{12}} .
+      $$
+
+      搬完就到位了，这就是全部的电势能。先搬$q_2$、后搬$q_1$，得到的是$q_1\varphi_2(\vb r_1)$，和它相等。两种搬法算的是同一份能量，相加以后还要乘$\frac12$。
+
+      （3）只看静止的电荷，说能量在电荷上，或者说在场里，都讲得通。可是光这样的电磁波（electromagnetic wave）离开了电荷，照样带着能量。所以更好的说法是，能量储存在电场里。
+
+      每单位体积的电场存着$\frac{\varepsilon_0}{2}E^2$的能量，这里当已知，见[静电场的能量](lesson:physics.electromagnetism.electrostatic-energy)。这样算出的总能量，比（2）里多出每个电荷单独存在时的那一份。挪动两个电荷时，那两份不变，变的正好是（2）里的相互作用能。
   reference: |
     （1）它是两者共有的相互作用能：把$q$挪到无穷远，或者把$Q$挪到无穷远，电场力做的功都是$\frac{1}{4\pi\varepsilon_0}\frac{qQ}{r}$。说「$q$的电势能」只是在$Q$固定不动时的方便说法。
 
     （2）不是。$q_1\varphi_2(\vb r_1)$和$q_2\varphi_1(\vb r_2)$都等于$\frac{1}{4\pi\varepsilon_0}\frac{q_1q_2}{r_{12}}$，是同一份相互作用能，相加就算了两次；系统的电势能是$\frac{1}{4\pi\varepsilon_0}\frac{q_1q_2}{r_{12}}$，即$\frac12\bigl[q_1\varphi_2(\vb r_1)+q_2\varphi_1(\vb r_2)\bigr]$。
 
-    （3）在静电学里，说能量在电荷上还是在场里，算出来的总数一样。可是电磁波离开了电荷照样带着能量，所以更好的说法是能量储存在场里；静电的情形只有电场，能量密度（energy density）是$\frac{\varepsilon_0}{2}E^2$（见[静电场的能量](lesson:physics.electromagnetism.electrostatic-energy)）。
+    （3）在静电学里，说能量在电荷上还是在场里，算出来的能量变化一样。可是电磁波离开了电荷照样带着能量，所以更好的说法是能量储存在场里；静电的情形只有电场，能量密度（energy density）是$\frac{\varepsilon_0}{2}E^2$（见[静电场的能量](lesson:physics.electromagnetism.electrostatic-energy)）。注意：对点电荷，场能量的总数还含每个电荷的自能（无穷大），和（2）的总数不相等，相等的是挪动电荷时的变化。

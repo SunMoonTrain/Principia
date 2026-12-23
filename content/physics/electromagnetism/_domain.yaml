@@ -35,7 +35,7 @@ glossary:
     en: |
       elementary charge
     brief: |
-      质子电荷的大小$e=1.602176634\times10^{-19}\,\mathrm C$；任何带电体的电荷都是$e$的整数倍。
+      质子电荷的大小$e=1.602176634\times10^{-19}\,\mathrm C$；能单独存在的带电体，电荷都是$e$的整数倍。
     definedIn: physics.electromagnetism.coulomb-law
     anchor: def-elementary-charge
   - id: physics.electromagnetism.charge-conservation
@@ -80,7 +80,7 @@ glossary:
     en: |
       electric field
     brief: |
-      空间每一点上的矢量$\vb E$：静止的试探电荷在那里受的力除以它的电荷；电荷$q$受的力是$q\vb E$。
+      空间每一点上的矢量$\vb E$：静止的试探电荷在那里受的电力除以它的电荷；电荷$q$受的电力是$q\vb E$。
     definedIn: physics.electromagnetism.electric-field
     anchor: def-electric-field
   - id: physics.electromagnetism.test-charge
@@ -98,7 +98,7 @@ glossary:
     en: |
       electric field line
     brief: |
-      处处和电场方向相切、按电场方向标上箭头的曲线；从正电荷出发，终止在负电荷上或延伸到无穷远。
+      处处和电场方向相切、按电场方向标上箭头的曲线；从正电荷或无穷远来，到负电荷或无穷远去。
     definedIn: physics.electromagnetism.electric-field
     anchor: def-field-line
   - id: physics.electromagnetism.charge-density
@@ -154,7 +154,7 @@ glossary:
     en: |
       equipotential surface
     brief: |
-      电势相等的点组成的曲面；电场处处和它垂直，指向电势降低的一侧。
+      电势相等的点组成的曲面；电场不为零的地方，电场和它垂直，指向电势降低的一侧。
     definedIn: physics.electromagnetism.electric-potential
     anchor: def-equipotential
   - id: physics.electromagnetism.electric-flux
@@ -199,7 +199,7 @@ glossary:
     en: |
       electric dipole
     brief: |
-      相距$d$的一对等量异号点电荷，从比$d$远得多的地方看；那里的电场只由电偶极矩决定。
+      相距$d$的一对等量异号点电荷；在比$d$远得多的地方，它的电场只由电偶极矩决定。
     definedIn: physics.electromagnetism.electric-dipole
     anchor: def-electric-dipole
   - id: physics.electromagnetism.dipole-moment
@@ -271,7 +271,7 @@ glossary:
     en: |
       capacitor
     brief: |
-      两个彼此绝缘、带等量异号电荷的导体，用来储存电荷和电场的能量。
+      两个彼此绝缘的导体，使用时带等量异号的电荷，用来储存电荷和电场的能量。
     definedIn: physics.electromagnetism.capacitors
     anchor: def-capacitor
   - id: physics.electromagnetism.electrostatic-energy

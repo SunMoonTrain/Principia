@@ -1,27 +1,39 @@
 - id: p1
   tier: easy
   statement: |
-    某区域里的电势是$\varphi=k\,(x^2+2y^2-z^2)$，其中$k=30\,\mathrm{V/m^2}$，坐标以米为单位。求这个区域里的体电荷密度，保留三位有效数字。取$\varepsilon_0=8.8541878188\times10^{-12}\,\mathrm{F/m}$。
+    某区域里的电势是${\varphi=k\,(x^2+2y^2-z^2)}$，其中${k=30\,\mathrm{V/m^2}}$，坐标以米为单位。
+
+    求这个区域里的体电荷密度，保留三位有效数字。取${\varepsilon_0=8.8541878188\times10^{-12}\,\mathrm{F/m}}$。
   answer:
     type: number
     value: -4*8.8541878188e-12*30
     unit: |
       $\mathrm{C/m^3}$
-  tolerance: { rel: 5.0e-3 }
+  tolerance: { rel: 5.0e-3, abs: 1.0e-12 }
   hints:
     - |
-      由泊松方程，$\rho=-\varepsilon_0\nabla^2\varphi$。
+      由泊松方程，${\rho=-\varepsilon_0\nabla^2\varphi}$。先求三个二阶偏导数。
     - |
-      $\pdv{^2\varphi}{x^2}=2k$，$\pdv{^2\varphi}{y^2}=4k$，$\pdv{^2\varphi}{z^2}=-2k$。
+      ${\pdv{^2\varphi}{x^2}=2k}$，${\pdv{^2\varphi}{y^2}=4k}$，${\pdv{^2\varphi}{z^2}=-2k}$。把它们加起来。
     - |
-      $\nabla^2\varphi=4k$，$\rho=-4\varepsilon_0k\approx-1.06\times10^{-9}\,\mathrm{C/m^3}$。
+      ${\nabla^2\varphi=4k}$，所以
+
+      $$
+      \rho=-4\varepsilon_0k=-4\times8.8541878188\times10^{-12}\times30\,\mathrm{C/m^3}\approx-1.06\times10^{-9}\,\mathrm{C/m^3} .
+      $$
   solution: |
-    $\nabla^2\varphi=2k+4k-2k=4k$。由泊松方程，$\rho=-\varepsilon_0\nabla^2\varphi=-4\times8.8541878188\times10^{-12}\times30\,\mathrm{C/m^3}\approx-1.06\times10^{-9}\,\mathrm{C/m^3}$。
+    三个二阶偏导数相加，${\nabla^2\varphi=2k+4k-2k=4k}$。由泊松方程，
+
+    $$
+    \rho=-\varepsilon_0\nabla^2\varphi=-4\times8.8541878188\times10^{-12}\times30\,\mathrm{C/m^3}\approx-1.06\times10^{-9}\,\mathrm{C/m^3} .
+    $$
+
+    它和位置无关，这个区域里均匀地分布着负电荷。
 
 - id: p2
   tier: easy
   statement: |
-    下面这些函数，哪些在它有定义的地方满足拉普拉斯方程$\nabla^2\varphi=0$？$r=\sqrt{x^2+y^2+z^2}$。
+    下面这些函数，哪些在它有定义的地方满足拉普拉斯方程${\nabla^2\varphi=0}$？其中${r=\sqrt{x^2+y^2+z^2}}$。
   answer:
     type: choice
     multiple: true
@@ -39,105 +51,275 @@
     value: [1, 3, 4]
   hints:
     - |
-      逐项算$\pdv{^2}{x^2}+\pdv{^2}{y^2}+\pdv{^2}{z^2}$；只依赖$r$的函数可以用$\frac{1}{r^2}\dv{}{r}\Bigl(r^2\dv{\varphi}{r}\Bigr)$。
+      逐项算${\pdv{^2}{x^2}+\pdv{^2}{y^2}+\pdv{^2}{z^2}}$。只依赖$r$的函数，可以用$\frac{1}{r^2}\dv{}{r}\Bigl(r^2\dv{\varphi}{r}\Bigr)$。
     - |
-      A：$2+2-4$；B：$2+2+2$；C：$e^x\sin y-e^x\sin y$；D：$\pdv{^2}{x^2}\ln(x^2+y^2)=\frac{2(y^2-x^2)}{(x^2+y^2)^2}$，$y$那一项正好相反。
-    - |
-      A、C、D 满足。B 的拉普拉斯是$6$；E 的是$\frac{1}{r^2}\dv{}{r}\Bigl(r^2\cdot\frac{-2}{r^3}\Bigr)=\frac{2}{r^4}$，都不是零。
-  solution: |
-    A：$2+2-4=0$，满足。B：$2+2+2=6$，不满足。C：$\pdv{^2}{x^2}e^x\sin y=e^x\sin y$，$\pdv{^2}{y^2}e^x\sin y=-e^x\sin y$，和为零，满足。
+      A、B 的二阶偏导数都是常数，相加就行。C 对$x$、对$y$各求两次导，看符号。
 
-    D：$\pdv{^2}{x^2}\ln(x^2+y^2)=\frac{2(y^2-x^2)}{(x^2+y^2)^2}$，对$y$的二阶导数是$\frac{2(x^2-y^2)}{(x^2+y^2)^2}$，和为零，在$z$轴以外满足。E：$\nabla^2\frac{1}{r^2}=\frac{1}{r^2}\dv{}{r}\Bigl(r^2\cdot\frac{-2}{r^3}\Bigr)=\frac{2}{r^4}\ne0$，不满足。
+      D 先算${\pdv{}{x}\ln(x^2+y^2)=\frac{2x}{x^2+y^2}}$，再求一次导。对$y$的那一项把$x$、$y$对调。
+    - |
+      A：${2+2-4=0}$，满足。B：${2+2+2=6}$，不满足。C：${e^x\sin y-e^x\sin y=0}$，满足。
+
+      D：对$x$的二阶导数是$\frac{2(y^2-x^2)}{(x^2+y^2)^2}$，对$y$的正好是它的相反数，和为零，满足。
+
+      E：${\frac{1}{r^2}\dv{}{r}\Bigl(r^2\cdot\frac{-2}{r^3}\Bigr)=\frac{2}{r^4}}$，不是零，不满足。所以选 A、C、D。
+  solution: |
+    A：${2+2-4=0}$，满足。B：${2+2+2=6}$，不满足。
+
+    C：对$x$求两次导，函数不变。对$y$求两次导，得$-e^x\sin y$。两者和为零，满足。
+
+    D 对$x$、对$y$的二阶导数依次是
+
+    $$
+    \frac{2(y^2-x^2)}{(x^2+y^2)^2},\qquad \frac{2(x^2-y^2)}{(x^2+y^2)^2} .
+    $$
+
+    两者相加为零，所以它在$z$轴以外满足。
+
+    E 不满足：
+
+    $$
+    \nabla^2\frac{1}{r^2}=\frac{1}{r^2}\dv{}{r}\Bigl(r^2\cdot\frac{-2}{r^3}\Bigr)=\frac{2}{r^4}\ne0 .
+    $$
+
+    所以选 A、C、D。
 
 - id: p3
   tier: medium
   statement: |
-    两块接地的大导体板放在$x=0$和$x=d$，$d=2.0\,\mathrm{cm}$，中间均匀分布着体电荷密度${\rho_0=1.0\times10^{-6}\,\mathrm{C/m^3}}$的电荷。求$x=0$那块板朝向电荷的那一面上的面电荷密度。
+    两块接地的大导体板放在${x=0}$和${x=d}$，${d=2.0\,\mathrm{cm}}$。中间均匀分布着体电荷密度${\rho_0=1.0\times10^{-6}\,\mathrm{C/m^3}}$的电荷。
+
+    求${x=0}$那块板朝向电荷的那一面上的面电荷密度。
   answer:
     type: number
     value: -1.0e-6*0.020/2
     unit: |
       $\mathrm{C/m^2}$
+  tolerance: { rel: 5.0e-3, abs: 1.0e-11 }
   hints:
     - |
-      先由泊松方程和两个边界条件求出两板之间的电势，再求板面上的电场；导体表面的面电荷密度是$\varepsilon_0$乘以紧贴表面、指向导体外面的电场分量。
+      先求两板之间的电势，再求板面上的电场。
+
+      导体表面的面电荷密度，是$\varepsilon_0$乘以紧贴表面、指向导体外面的电场分量。
     - |
-      $\varphi=\frac{\rho_0}{2\varepsilon_0}x(d-x)$，$E_x=-\dv{\varphi}{x}=-\frac{\rho_0}{2\varepsilon_0}(d-2x)$，在$x=0$处是$-\frac{\rho_0d}{2\varepsilon_0}$，指向板。
+      由例 1，${\varphi=\frac{\rho_0}{2\varepsilon_0}x(d-x)}$，所以
+
+      $$
+      E_x=-\dv{\varphi}{x}=-\frac{\rho_0}{2\varepsilon_0}(d-2x) .
+      $$
+
+      看它在${x=0}$处是正是负，指向哪里。
     - |
-      这块板的外法线是$+x$方向，$\sigma=\varepsilon_0E_x=-\frac{\rho_0d}{2}=-1.0\times10^{-8}\,\mathrm{C/m^2}$。
+      在${x=0}$处，${E_x=-\frac{\rho_0d}{2\varepsilon_0}}$，指向这块板。板的外法线是$+x$方向，所以
+
+      $$
+      \sigma=\varepsilon_0E_x=-\frac{\rho_0d}{2}=-\frac{1.0\times10^{-6}\times0.020}{2}\,\mathrm{C/m^2}=-1.0\times10^{-8}\,\mathrm{C/m^2} .
+      $$
   solution: |
-    由$\dv{^2\varphi}{x^2}=-\frac{\rho_0}{\varepsilon_0}$和$\varphi(0)=\varphi(d)=0$，$\varphi=\frac{\rho_0}{2\varepsilon_0}x(d-x)$，$E_x=-\dv{\varphi}{x}=-\frac{\rho_0}{2\varepsilon_0}(d-2x)$。在$x=0$处$E_x=-\frac{\rho_0d}{2\varepsilon_0}$，指向这块板；板的外法线是$+x$方向，所以$\sigma=\varepsilon_0E_x=-\frac{\rho_0d}{2}=-\frac{1.0\times10^{-6}\times0.020}{2}\,\mathrm{C/m^2}=-1.0\times10^{-8}\,\mathrm{C/m^2}$。两块板上一共感应出$-\rho_0d$，和中间的电荷正好抵消。
+    由${\dv{^2\varphi}{x^2}=-\frac{\rho_0}{\varepsilon_0}}$和两板上电势为零，${\varphi=\frac{\rho_0}{2\varepsilon_0}x(d-x)}$。电场是
+
+    $$
+    E_x=-\dv{\varphi}{x}=-\frac{\rho_0}{2\varepsilon_0}(d-2x) .
+    $$
+
+    在${x=0}$处，${E_x=-\frac{\rho_0d}{2\varepsilon_0}}$，指向这块板。板的外法线是$+x$方向，所以
+
+    $$
+    \sigma=\varepsilon_0E_x=-\frac{\rho_0d}{2}=-\frac{1.0\times10^{-6}\times0.020}{2}\,\mathrm{C/m^2}=-1.0\times10^{-8}\,\mathrm{C/m^2} .
+    $$
+
+    两块板单位面积上一共感应出$-\rho_0d$，和中间的电荷正好抵消。
 
 - id: p4
   tier: medium
   statement: |
-    例 2 里被屏蔽的离子，电势是$\varphi=\frac{1}{4\pi\varepsilon_0}\frac{q\,e^{-r/\lambda}}{r}$。以离子为中心、半径为$\lambda$的球面里，总电荷（连同中心的离子）是$q$的多少倍？
+    例 2 里被屏蔽的离子，电势是${\varphi=\frac{1}{4\pi\varepsilon_0}\frac{q\,e^{-r/\lambda}}{r}}$。以离子为中心、半径为$\lambda$的球面里，总电荷（连同中心的离子）是$q$的多少倍？保留三位有效数字。
   answer:
     type: number
     value: 2*exp(-1)
+  tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      可以用高斯定律：先由电势求出$r=\lambda$处的电场，再乘以$4\pi\varepsilon_0\lambda^2$。
+      可以用高斯定律。先由电势求出${r=\lambda}$处的电场，再乘以$4\pi\varepsilon_0\lambda^2$。
     - |
-      $E_r=-\dv{\varphi}{r}=\frac{1}{4\pi\varepsilon_0}q\,e^{-r/\lambda}\Bigl(\frac{1}{r^2}+\frac{1}{\lambda r}\Bigr)$。
+      求导时，$e^{-r/\lambda}$和$\frac1r$都要求导：
+
+      $$
+      E_r=-\dv{\varphi}{r}=\frac{q}{4\pi\varepsilon_0}e^{-r/\lambda}\Bigl(\frac{1}{r^2}+\frac{1}{\lambda r}\Bigr) .
+      $$
     - |
-      $Q_{\text{内}}=4\pi\varepsilon_0r^2E_r=q\Bigl(1+\frac r\lambda\Bigr)e^{-r/\lambda}$，在$r=\lambda$处是$\frac{2q}{e}\approx0.736q$。
+      半径$r$的球面里的总电荷是
+
+      $$
+      4\pi\varepsilon_0r^2E_r=q\Bigl(1+\frac r\lambda\Bigr)e^{-r/\lambda} .
+      $$
+
+      在${r=\lambda}$处是${\frac{2q}{e}\approx0.736q}$，填 0.736。
   solution: |
-    $E_r=-\dv{\varphi}{r}=\frac{q}{4\pi\varepsilon_0}e^{-r/\lambda}\Bigl(\frac{1}{r^2}+\frac{1}{\lambda r}\Bigr)$。由高斯定律，半径$r$的球面里的总电荷是$4\pi\varepsilon_0r^2E_r=q\Bigl(1+\frac r\lambda\Bigr)e^{-r/\lambda}$，在$r=\lambda$处是$\frac{2q}{e}\approx0.736q$。也可以把例 2 求出的电荷密度从$0$积到$\lambda$，再加上$q$，结果一样。
+    先求电场：
+
+    $$
+    E_r=-\dv{\varphi}{r}=\frac{q}{4\pi\varepsilon_0}e^{-r/\lambda}\Bigl(\frac{1}{r^2}+\frac{1}{\lambda r}\Bigr) .
+    $$
+
+    由高斯定律，半径$r$的球面里的总电荷是
+
+    $$
+    4\pi\varepsilon_0r^2E_r=q\Bigl(1+\frac r\lambda\Bigr)e^{-r/\lambda} .
+    $$
+
+    在${r=\lambda}$处是${\frac{2q}{e}\approx0.736q}$。也可以把例 2 求出的电荷密度从零积到$\lambda$，再加上$q$，结果一样。
+
+    一个德拜长度以内，离子的电荷才抵消掉四分之一多一点。要走出好几个德拜长度，才算真的挡住了。
 
 - id: p5
   tier: hard
   statement: |
-    真空二极管（vacuum diode）：阴极（cathode）在$x=0$，电势为零；阳极（anode）在$x=d$，电势为$\varphi_d>0$；两个电极都很大。电子从阴极出来时速度为零，在电场里加速飞向阳极。稳定时，单位时间穿过单位面积的电荷量$J$处处相同，电子的电荷密度$\rho$和速度$v$满足$\rho v=-J$。
+    真空二极管（vacuum diode）有两个很大的平行电极。阴极（cathode）在${x=0}$，电势为零。阳极（anode）在${x=d}$，电势为${\varphi_d>0}$。
 
-    （1）由能量守恒和泊松方程，证明$\dv{^2\varphi}{x^2}=\frac{J}{\varepsilon_0}\sqrt{\frac{m_e}{2e\varphi}}$。（2）电子多到阴极表面的电场正好为零时，验证$\varphi=\varphi_d\Bigl(\frac xd\Bigr)^{4/3}$是解，并求$J$。（3）为什么$J$和$\varphi_d^{3/2}$成正比，而不是和$\varphi_d$成正比？
+    电子从阴极出来时速度为零，在电场里加速飞向阳极。稳定时，单位时间穿过单位面积的电荷量处处相同，大小记作$J$。电子的电荷密度$\rho$和速度$v$满足${\rho v=-J}$。
+
+    （1）由能量守恒和泊松方程，证明${\dv{^2\varphi}{x^2}=\frac{J}{\varepsilon_0}\sqrt{\frac{m_e}{2e\varphi}}}$。
+
+    （2）电子多到阴极表面的电场正好为零时，验证${\varphi=\varphi_d\Bigl(\frac xd\Bigr)^{4/3}}$是解，并求$J$。
+
+    （3）为什么$J$和$\varphi_d^{3/2}$成正比，而不是和$\varphi_d$成正比？
   hints:
     - |
-      电子在$x$处的速度由$\frac12m_ev^2=e\varphi$定出，$\rho=-\frac Jv$，代进$\dv{^2\varphi}{x^2}=-\frac{\rho}{\varepsilon_0}$。
+      （1）电子在$x$处有多快，由那里的电势定。知道了速度，电荷密度就能用$J$写出来。
+
+      （3）电势差（potential difference）加大时，间隙里的电子变多了，还是变快了？
     - |
-      $\varphi=Cx^{4/3}$时，$\dv{^2\varphi}{x^2}=\frac49Cx^{-2/3}$，右边也正比于$x^{-2/3}$，比较系数定出$C$；$x=0$处$\dv{\varphi}{x}=0$，电场为零。
+      （1）速度由${\frac12m_ev^2=e\varphi}$定出，再用${\rho=-\frac Jv}$。
+
+      （2）设${\varphi=Cx^{4/3}}$，算出左右两边，它们都正比于$x^{-2/3}$，比较系数。别忘了核对阴极表面的电场。
     - |
-      $J=\frac{4\varepsilon_0}{9}\sqrt{\frac{2e}{m_e}}\frac{\varphi_d^{3/2}}{d^2}$。电压加大，电子既更多又更快：电荷密度约和$\frac{\varepsilon_0\varphi_d}{d^2}$成正比，速度和$\sqrt{\varphi_d}$成正比。
+      （1）电子从阴极静止出发，到$x$处时${\frac12m_ev^2=e\varphi}$，所以${v=\sqrt{\frac{2e\varphi}{m_e}}}$。于是
+
+      $$
+      \rho=-\frac Jv=-J\sqrt{\frac{m_e}{2e\varphi}} .
+      $$
+
+      代进${\dv{^2\varphi}{x^2}=-\frac{\rho}{\varepsilon_0}}$，就是要证的式子。
+
+      （2）设${\varphi=Cx^{4/3}}$。左边是$\frac49Cx^{-2/3}$，右边是
+
+      $$
+      \frac{J}{\varepsilon_0}\sqrt{\frac{m_e}{2e}}\,C^{-1/2}x^{-2/3} .
+      $$
+
+      两边都正比于$x^{-2/3}$，所以只要系数相等，它在${x>0}$的每一点都满足方程：
+
+      $$
+      \frac49C^{3/2}=\frac{J}{\varepsilon_0}\sqrt{\frac{m_e}{2e}} .
+      $$
+
+      再核对边界条件。${\varphi(0)=0}$成立。${\dv{\varphi}{x}=\frac43Cx^{1/3}}$在${x=0}$处是零，阴极表面的电场为零，也成立。
+
+      由${\varphi(d)=\varphi_d}$，得${C=\varphi_d\,d^{-4/3}}$，正是题目给的式子。代回系数的等式：
+
+      $$
+      J=\frac{4\varepsilon_0}{9}\sqrt{\frac{2e}{m_e}}\,\frac{\varphi_d^{3/2}}{d^2} .
+      $$
+
+      这叫蔡尔德–朗缪尔定律（Child–Langmuir law）。
+
+      （3）$J$的大小是电荷密度乘速度，电势差加大时两样都变大。由泊松方程，间隙里的电荷密度和$\frac{\varepsilon_0\varphi_d}{d^2}$成正比。由能量守恒，速度和$\sqrt{\varphi_d}$成正比。相乘就是$\varphi_d^{3/2}$。
+
+      也可以直接看（1）的方程。把各处的$\varphi$都变为原来的$k$倍，左边也变为$k$倍。右边的$\frac1{\sqrt\varphi}$却变为$k^{-1/2}$倍。要两边仍旧相等，$J$就得变为$k^{3/2}$倍。
+
+      这种电流（electric current）受电子自己的电荷限制。电子越多，阴极附近的电场被削弱得越厉害。它不服从「电流和电势差成正比」。
   reference: |
     （1）电子从阴极静止出发，到$x$处时$\frac12m_ev^2=e\varphi(x)$，$v=\sqrt{\frac{2e\varphi}{m_e}}$。$\rho=-\frac Jv=-J\sqrt{\frac{m_e}{2e\varphi}}$，代进泊松方程$\dv{^2\varphi}{x^2}=-\frac{\rho}{\varepsilon_0}$，得$\dv{^2\varphi}{x^2}=\frac{J}{\varepsilon_0}\sqrt{\frac{m_e}{2e\varphi}}$。
 
     （2）设$\varphi=Cx^{4/3}$，左边是$\frac49Cx^{-2/3}$，右边是$\frac{J}{\varepsilon_0}\sqrt{\frac{m_e}{2e}}C^{-1/2}x^{-2/3}$，两边对所有$x$都相等要求$\frac49C^{3/2}=\frac{J}{\varepsilon_0}\sqrt{\frac{m_e}{2e}}$。它满足$\varphi(0)=0$和$\dv{\varphi}{x}\Big|_{x=0}=0$，即阴极表面的电场为零。由$\varphi(d)=\varphi_d$，$C=\varphi_dd^{-4/3}$，所以$J=\frac{4\varepsilon_0}{9}\sqrt{\frac{2e}{m_e}}\frac{\varphi_d^{3/2}}{d^2}$。这叫蔡尔德–朗缪尔定律（Child–Langmuir law）。
 
-    （3）电子自己的电荷削弱了阴极附近的电场，电流（electric current）由「空间里能容纳多少电荷」限制。粗略地看，间隙里的电荷密度要和$\frac{\varepsilon_0\varphi_d}{d^2}$同一量级才能改变电势的形状，电子的速度和$\sqrt{\varphi_d}$成正比，两者相乘，$J\propto\varphi_d^{3/2}$。所以这种电流不服从「电流和电压成正比」。
+    （3）电子自己的电荷削弱了阴极附近的电场，电流（electric current）由「空间里能容纳多少电荷」限制。粗略地看，间隙里的电荷密度要和$\frac{\varepsilon_0\varphi_d}{d^2}$同一量级才能改变电势的形状，电子的速度和$\sqrt{\varphi_d}$成正比，两者相乘，$J\propto\varphi_d^{3/2}$。所以这种电流不服从「电流和电压成正比」。用方程的缩放来答也算对。
 
 - id: p6
   tier: hard
   statement: |
-    两个同轴的长导体圆柱面，半径为$a<b$，内圆柱面的电势为$\varphi_a$，外圆柱面接地，两者之间没有电荷。
+    两个同轴的长导体圆柱面，半径为$a$和$b$，${a<b}$。内圆柱面的电势为$\varphi_a$，外圆柱面接地，两者之间是真空，没有电荷。
 
-    （1）仿照[高斯定律的微分形式](lesson:physics.electromagnetism.gauss-differential)例 1 的薄球壳，用一个薄圆柱壳证明：只依赖到轴的距离$s$的电势，$\nabla^2\varphi=\frac1s\dv{}{s}\Bigl(s\dv{\varphi}{s}\Bigr)$。（2）解拉普拉斯方程，求两者之间的电势和电场。（3）求内圆柱面单位长度的电荷和这一对导体单位长度的电容（capacitance），并和[电容器](lesson:physics.electromagnetism.capacitors)一节的结果比较。
+    （1）电势只依赖到轴的距离$s$时，证明${\nabla^2\varphi=\frac1s\dv{}{s}\Bigl(s\dv{\varphi}{s}\Bigr)}$。仿照[高斯定律的微分形式](lesson:physics.electromagnetism.gauss-differential)例 1 的薄球壳，用一个薄圆柱壳。
+
+    （2）解拉普拉斯方程，求两者之间的电势和电场。
+
+    （3）求内圆柱面单位长度的电荷，再除以两个圆柱面的电势差。这个比值叫作单位长度的电容（capacitance），和[电容器](lesson:physics.electromagnetism.capacitors#thm-cylindrical-capacitor)一节的结果比较。
   hints:
     - |
-      电场沿径向、大小只和$s$有关；长为$L$、半径从$s$到$s+\dd s$的薄圆柱壳，穿出的电通量（electric flux）之差是$\dd\bigl(2\pi sLE_s\bigr)$，体积是$2\pi sL\,\dd s$。
+      （1）电场沿径向，大小只和$s$有关。算穿出薄圆柱壳的电通量（electric flux），除以壳的体积，就是散度。
+
+      （2）方程说明哪一个量是常数？
     - |
-      $s\dv{\varphi}{s}$是常数，$\varphi=A\ln s+B$；由$\varphi(a)=\varphi_a$、$\varphi(b)=0$定出$A$、$B$。
+      （1）取长为$L$、半径从$s$到$s+\dd s$的薄圆柱壳。内外两面的电通量之差是$\dd\bigl(2\pi sLE_s\bigr)$，体积是$2\pi sL\,\dd s$。
+
+      （2）$s\dv{\varphi}{s}$是常数，所以${\varphi=A\ln s+B}$。两个待定的常数由边界条件定出。
+
+      （3）在内圆柱面外面取一个同轴的圆柱面，用高斯定律。
     - |
-      $\varphi=\varphi_a\frac{\ln(b/s)}{\ln(b/a)}$，$E_s=\frac{\varphi_a}{s\ln(b/a)}$；单位长度的电荷$\lambda=2\pi\varepsilon_0sE_s=\frac{2\pi\varepsilon_0\varphi_a}{\ln(b/a)}$，单位长度的电容$\frac{2\pi\varepsilon_0}{\ln(b/a)}$。
+      （1）电场是$E_s(s)\uv s$。取长为$L$、半径从$s$到$s+\dd s$的薄圆柱壳，两个底面和电场平行，没有电通量。内外两个侧面的电通量之差除以体积，就是散度：
+
+      $$
+      \divg\vb E=\frac{\dd(2\pi sLE_s)}{2\pi sL\,\dd s}=\frac1s\dv{(sE_s)}{s} .
+      $$
+
+      再用${E_s=-\dv{\varphi}{s}}$和${\nabla^2\varphi=-\divg\vb E}$，就得到要证的式子。
+
+      （2）两者之间没有电荷，所以${\dv{}{s}\Bigl(s\dv{\varphi}{s}\Bigr)=0}$，$s\dv{\varphi}{s}$是常数$A$。积分得${\varphi=A\ln s+B}$。
+
+      由${\varphi(b)=0}$得${B=-A\ln b}$。由${\varphi(a)=\varphi_a}$得${A=-\frac{\varphi_a}{\ln(b/a)}}$。所以
+
+      $$
+      \varphi=\varphi_a\frac{\ln(b/s)}{\ln(b/a)},\qquad E_s=-\dv{\varphi}{s}=\frac{\varphi_a}{s\ln(b/a)} .
+      $$
+
+      （3）取半径为$s$、长为$L$的同轴圆柱面作高斯面（Gaussian surface），${a<s<b}$。记内圆柱面单位长度的电荷为$\lambda$，${2\pi sLE_s=\frac{\lambda L}{\varepsilon_0}}$，所以
+
+      $$
+      \lambda=2\pi\varepsilon_0sE_s=\frac{2\pi\varepsilon_0\varphi_a}{\ln(b/a)} .
+      $$
+
+      两个圆柱面的电势差就是$\varphi_a$，单位长度的电容是${\frac{\lambda}{\varphi_a}=\frac{2\pi\varepsilon_0}{\ln(b/a)}}$。
+
+      [电容器](lesson:physics.electromagnetism.capacitors)一节先给定电荷，由高斯定律求电场，再积分得电势差，结果一样。这里反过来，先给定边界上的电势，解方程得电势，最后才求电荷。
   reference: |
     （1）电场是$E_s(s)\uv s$，取长为$L$、半径从$s$到$s+\dd s$的薄圆柱壳，两个底面上没有电通量，内外两个侧面的电通量之差是$\dd\bigl(2\pi sLE_s\bigr)$，壳的体积是$2\pi sL\,\dd s$，所以$\divg\vb E=\frac1s\dv{(sE_s)}{s}$。$E_s=-\dv{\varphi}{s}$，于是$\nabla^2\varphi=\divg\nabla\varphi=\frac1s\dv{}{s}\Bigl(s\dv{\varphi}{s}\Bigr)$。
 
     （2）两者之间没有电荷，$\frac1s\dv{}{s}\Bigl(s\dv{\varphi}{s}\Bigr)=0$，所以$s\dv{\varphi}{s}=A$，$\varphi=A\ln s+B$。由$\varphi(b)=0$得$B=-A\ln b$，由$\varphi(a)=\varphi_a$得$A=-\frac{\varphi_a}{\ln(b/a)}$。所以$\varphi=\varphi_a\frac{\ln(b/s)}{\ln(b/a)}$，$E_s=-\dv{\varphi}{s}=\frac{\varphi_a}{s\ln(b/a)}$。
 
-    （3）在内圆柱面外取半径为$s$、长为$L$的同轴圆柱面作高斯面（Gaussian surface），$2\pi sLE_s=\frac{\lambda L}{\varepsilon_0}$，所以$\lambda=2\pi\varepsilon_0sE_s=\frac{2\pi\varepsilon_0\varphi_a}{\ln(b/a)}$。单位长度的电容$\frac{\lambda}{\varphi_a}=\frac{2\pi\varepsilon_0}{\ln(b/a)}$，和[电容器](lesson:physics.electromagnetism.capacitors)一节用对称性和高斯定律求的一样；这里没有先假定电场的形状，只用了边界上的电势。
+    （3）在内圆柱面外取半径为$s$、长为$L$的同轴圆柱面作高斯面（Gaussian surface），$2\pi sLE_s=\frac{\lambda L}{\varepsilon_0}$，所以$\lambda=2\pi\varepsilon_0sE_s=\frac{2\pi\varepsilon_0\varphi_a}{\ln(b/a)}$。单位长度的电容$\frac{\lambda}{\varphi_a}=\frac{2\pi\varepsilon_0}{\ln(b/a)}$，和[电容器](lesson:physics.electromagnetism.capacitors)一节用对称性和高斯定律求的一样；这里用的是边界上的电势，那里用的是给定的电荷。
 
 - id: p7
   tier: thinking
   statement: |
-    牛顿的万有引力也有势：质点受的引力是$-m\nabla\Phi$，$\Phi$是引力势，它满足$\nabla^2\Phi=4\pi G\rho_m$，$\rho_m$是质量密度。
+    牛顿的万有引力也有势。质量为$m$的质点受的引力是$-m\nabla\Phi$，$\Phi$是引力势。它满足${\nabla^2\Phi=4\pi G\rho_m}$，$\rho_m$是质量密度。
 
-    （1）和静电学的泊松方程比较，右边的符号为什么相反？（2）没有物质的地方，引力势有没有极小值？这对用固定不动的星体「托住」一个物体意味着什么？（3）为什么能用导体壳挡住电场，却找不到挡住引力的东西？
+    （1）和静电学的泊松方程比较，右边的符号为什么相反？
+
+    （2）没有物质的地方，引力势有没有极小值？这对用固定不动的星体「托住」一个物体意味着什么？
+
+    （3）为什么能用导体壳挡住电场，却找不到挡住引力的东西？
   hints:
     - |
-      两个正电荷互相排斥，两个质量互相吸引；把$\rho$和$-4\pi\varepsilon_0G\rho_m$对应起来，两组方程就一样了。
+      （1）两个正电荷互相排斥，两个质量呢？（2）没有物质的地方，方程的右边是什么？
+
+      （3）导体挡住电场，靠的是里面的电荷做了什么？
     - |
-      没有物质的地方$\nabla^2\Phi=0$，平均值性质照样成立，引力势没有极小值。
+      （1）写出点电荷的电势和质点的引力势，比较符号。（2）平均值性质用到了${\nabla^2\varphi=0}$，这里也有。
+
+      （3）要抵消外面的场，得有异号的「荷」。质量有没有负的？
     - |
-      导体能挡住电场，靠的是正负电荷都能移动、重新分布；质量只有正的，造不出「引力的导体」。
+      （1）点电荷的电势是$\frac{q}{4\pi\varepsilon_0r}$，质点的引力势是$-\frac{Gm}{r}$，符号相反。原因是同号电荷互相排斥，质量却互相吸引。
+
+      在静电学的方程${\nabla^2\varphi=-\frac{\rho}{\varepsilon_0}}$里，把$\rho$换成$-4\pi\varepsilon_0G\rho_m$，两个负号正好消掉。得到的就是${\nabla^2\Phi=4\pi G\rho_m}$。
+
+      （2）没有物质的地方${\nabla^2\Phi=0}$，和没有电荷的地方的电势一样。引力势在球面上的平均值等于球心的值，所以没有一点比周围都低。
+
+      物体的势能是$m\Phi$，要稳定地停住，就得在引力势比周围都低的点。这样的点找不到，所以只靠几个固定不动的星体的引力，没法把物体稳稳地托在空中。这是引力版的恩肖定理。
+
+      （3）导体里的正负电荷能移动。外面有电场时，它们重新分布，表面上感应出电荷，把里面的电场抵消掉。这要有两种符号的电荷才办得到。
+
+      质量只有正的。物质在引力场里重新分布，挪来挪去的还是正的质量。没有负的质量，就抵消不掉里面的引力场。所以造不出「引力的导体」，引力挡不住。
   reference: |
     （1）点电荷的电势是$\frac{q}{4\pi\varepsilon_0r}$，点质量的引力势是$-\frac{Gm}{r}$，符号相反，因为同号电荷互相排斥，而质量互相吸引。把$\frac{q}{4\pi\varepsilon_0}$换成$-Gm$，也就是把$\rho$换成$-4\pi\varepsilon_0G\rho_m$，静电学的$\nabla^2\varphi=-\frac{\rho}{\varepsilon_0}$就变成$\nabla^2\Phi=4\pi G\rho_m$。
 
@@ -148,21 +330,41 @@
 - id: p8
   tier: thinking
   statement: |
-    静电场要同时满足$\divg\vb E=\frac{\rho}{\varepsilon_0}$和$\curl\vb E=\vb 0$。
+    静电场要同时满足${\divg\vb E=\frac{\rho}{\varepsilon_0}}$和${\curl\vb E=\vb 0}$。
 
-    （1）$\vb E=k(-y,\,x,\,0)$的散度是多少？它能不能是某组静止电荷产生的电场？
+    （1）${\vb E=k(-y,\,x,\,0)}$的散度是多少？$k$是不为零的常量。它能不能是某组静止电荷产生的电场？
 
-    （2）只知道一个电场的散度处处为零，能不能断定这个电场是零？还需要知道什么？（3）为什么用电势写，只要一个方程就够了？
+    （2）只知道一个电场的散度处处为零，能不能断定这个电场是零？还需要知道什么？
+
+    （3）为什么用电势写，只要一个方程就够了？
   hints:
     - |
-      $\divg\vb E=0$，但$\curl\vb E=2k\uv z\ne\vb 0$；静电场沿闭合曲线的积分是零，这个场沿一个圆积分不是零。
+      （1）散度、旋度都算一算。（2）举一个散度为零、本身却不为零的电场。
+
+      （3）写成${\vb E=-\nabla\varphi}$以后，两个方程里哪一个不用再管了？
     - |
-      散度为零的场很多，例如匀强电场、点电荷外面的电场；还要知道旋度，以及边界上或无穷远处的情况。
+      （1）旋度的$z$分量是${\pdv{E_y}{x}-\pdv{E_x}{y}}$。也可以沿以原点为中心的圆积分一圈。
+
+      （2）匀强电场就是一个例子。它的旋度也是零，那么还差哪方面的条件？
     - |
-      写成$\vb E=-\nabla\varphi$，旋度为零就自动满足了，剩下的散度方程变成关于$\varphi$的泊松方程。
+      （1）散度是${0+0+0=0}$。旋度却不是零：
+
+      $$
+      \curl\vb E=\Bigl(\pdv{E_y}{x}-\pdv{E_x}{y}\Bigr)\uv z=2k\,\uv z .
+      $$
+
+      静电场的旋度处处为零，所以它不是静止电荷产生的电场。也可以沿半径为$R$的圆积分，${\oint\vb E\cdot\dd\vb l=2\pi kR^2}$不是零，而静电场沿任意闭合曲线的积分都是零。以后会看到，变化的磁场（magnetic field）能产生绕圈的电场，见[感生电场](lesson:physics.electromagnetism.induced-electric-field)。
+
+      （2）不能。匀强电场的散度处处为零，本身却不是零。先要知道旋度，（1）的电场就是散度为零、旋度不为零。
+
+      旋度也为零还不够，匀强电场的旋度就是零。还要知道区域边界上，或者无穷远处的情况。例如全空间没有电荷，旋度处处为零，电场在无穷远处又趋于零，那么电场就处处是零。边界条件怎样把解定下来，见[唯一性定理与镜像法](lesson:physics.electromagnetism.images-uniqueness)。
+
+      （3）写成${\vb E=-\nabla\varphi}$，梯度的旋度总是零，${\curl\vb E=\vb 0}$就自动成立，不用再管。剩下的散度方程变成${\nabla^2\varphi=-\frac{\rho}{\varepsilon_0}}$，只含一个函数$\varphi$。
+
+      所以并没有丢掉条件。旋度为零这一条，已经包含在「电场是某个函数的负梯度」这种写法里了。
   reference: |
     （1）$\divg\vb E=0+0+0=0$，可$\curl\vb E=2k\uv z\ne\vb 0$。沿以原点为中心、半径为$R$的圆逆时针积分，$\oint\vb E\cdot\dd\vb l=2\pi kR^2\ne0$，而静电场沿任意闭合曲线的积分为零（见[电势](lesson:physics.electromagnetism.electric-potential#thm-conservative)），所以它不是静止电荷产生的电场。以后会看到，变化的磁场（magnetic field）能产生这种绕圈的电场（见[感生电场](lesson:physics.electromagnetism.induced-electric-field)）。
 
-    （2）不能。匀强电场、点电荷外面的电场，散度都为零，旋度也为零，可都不是零。要确定一个电场，除了散度和旋度，还要知道边界上（或者无穷远处）的情况，这正是下一节唯一性定理（uniqueness theorem）要说的事。
+    （2）不能。匀强电场、点电荷外面的电场，散度都为零，旋度也为零，可都不是零。要确定一个电场，除了散度和旋度，还要知道边界上（或者无穷远处）的情况，这正是[唯一性定理与镜像法](lesson:physics.electromagnetism.images-uniqueness)要说的事。
 
     （3）把电场写成$\vb E=-\nabla\varphi$，$\curl\vb E=-\curl\nabla\varphi=\vb 0$自动成立，只剩$\divg\vb E=\frac{\rho}{\varepsilon_0}$，变成一个标量函数$\varphi$的泊松方程。三个分量、两个方程换成一个函数、一个方程，这就是电势省事的地方。
