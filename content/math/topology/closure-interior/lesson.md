@@ -76,7 +76,7 @@ $\R$里的$[0,1)$既不是:term[开集]{id="math.topology.open-set"}，也不是
 
 于是$X$分成互不相交的三块：$\Int A$、$\partial A$、$\Int(X\setminus A)$，就是里面、边上、外面。反例：边界不一定是细细的一圈，例 1 里$\Q$的边界是整个$\R$。极端的情形：:term[离散拓扑]{id="math.topology.discrete-topology"}（discrete topology）里每个子集既开又闭，$\Int A=A=\overline A$，边界都是$\varnothing$；:term[平凡拓扑]{id="math.topology.trivial-topology"}（trivial topology）里，${\varnothing\ne A\ne X}$时$\Int A=\varnothing$，$\overline A=X$，边界是整个$X$。
 
-复分析证零点只有有限个时说：「以$z^*$为圆心的每个圆盘里都有$K$的点，$z^*$不在$K$里就在$K$的边界上」（见[零点的孤立性与唯一性定理](lesson:math.complex-analysis.identity-theorem#thm-finite-zeros)）。用这一节的话，前半句就是$z^*\in\overline K$，而$\overline K$里不属于$K$的点都不是内点，都在$\partial K$上。
+复分析证零点只有有限个时说：「以$z^*$为圆心的每个圆盘里都有$K$的点。$z^*$不在$K$里，就在$K$的边界上」（见[零点的孤立性与唯一性定理](lesson:math.complex-analysis.identity-theorem#thm-finite-zeros)）。用这一节的话，前半句就是$z^*\in\overline K$，而$\overline K$里不属于$K$的点都不是内点，都在$\partial K$上。
 
 ## 几何图像
 

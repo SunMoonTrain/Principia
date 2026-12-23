@@ -1,19 +1,26 @@
 - id: p1
   tier: easy
   statement: |
-    设$J[y]=\int_0^1\bigl(y'^2+xy\bigr)\,\dd x$，求$J[x^2]$。
+    设$J[y]=\int_0^1\bigl(y'^2+xy\bigr)\,\dd x$，求$J[x^2]$。（可以填分数，也可以保留三位小数）
   answer:
     type: number
     value: 19/12
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      把$y=x^2$、$y'=2x$代进被积函数，它就成了$x$的函数。
+      $J[x^2]$是函数${y=x^2}$对应的那个数。把$y$和$y'$代进被积函数，它就成了$x$的函数。
     - |
-      被积函数是$4x^2+x^3$。
+      ${y'=2x}$，被积函数是${4x^2+x^3}$。
     - |
-      $\int_0^1(4x^2+x^3)\,\dd x=\frac43+\frac14=\frac{19}{12}$。
+      $\int_0^1(4x^2+x^3)\,\dd x=\frac43+\frac14=\frac{19}{12}\approx1.583$。
   solution: |
-    $y=x^2$时$y'=2x$，被积函数是$4x^2+x\cdot x^2=4x^2+x^3$，所以$J[x^2]=\frac43+\frac14=\frac{19}{12}$。泛函把整个函数$x^2$对应到这一个数。
+    ${y=x^2}$时${y'=2x}$，被积函数是${4x^2+x\cdot x^2=4x^2+x^3}$。所以
+
+    $$
+    J[x^2]=\int_0^1(4x^2+x^3)\,\dd x=\frac43+\frac14=\frac{19}{12}\approx1.583 .
+    $$
+
+    泛函把整个函数$x^2$对应到了这一个数。
 
 - id: p2
   tier: easy
@@ -28,26 +35,30 @@
       - |
         $y(1)-y(0)$
       - |
-        函数$x\mapsto y(x)^2$
+        函数${x\mapsto y(x)^2}$
       - |
         $\int_0^1y\,\dd x\cdot\int_0^1y'\,\dd x$
       - |
-        函数$x\mapsto\int_0^xy(t)\,\dd t$
+        函数${x\mapsto\int_0^xy(t)\,\dd t}$
     value: [1, 2, 4]
   hints:
     - |
       看结果是一个数，还是一个仍随$x$变化的函数。
     - |
-      C、E 对每个$x$给出一个值，整体是一个函数；A、B、D 不管$y$是什么，算出来都是一个数。
+      拿一个具体的函数试，例如${y=x}$。把它代进每一个选项，看结果里还有没有$x$。
     - |
-      泛函是 A、B、D。B、D 不是积分型的，但同样是泛函；C、E 把函数变成另一个函数，不是泛函。
+      取${y=x}$。选项 A 得到${1-\cos1}$，选项 B 得到$1$，选项 D 得到$\frac12$，都是数。换成别的$y$，它们得到的也都是数。
+
+      选项 C、E 得到$x^2$和$\frac{x^2}2$，仍是$x$的函数。所以选 A、B、D。
   solution: |
-    A 是积分型的泛函，被积函数$F=\sin y$；B 只用到两个端点的值，D 是两个泛函的乘积，结果都是数，也是泛函。C、E 的结果仍是$x$的函数，不是泛函。
+    选项 A 是积分型的泛函，被积函数是${F=\sin y}$。选项 B 只用到两个端点的值，选项 D 是两个泛函的乘积。它们不是积分型的，但结果都是数，也是泛函。
+
+    选项 C、E 的结果仍是$x$的函数，不是一个数，所以不是泛函。选 A、B、D。
 
 - id: p3
   tier: medium
   statement: |
-    取$y$轴竖直向下，小球由静止从$A=(0,0)$沿直线轨道无摩擦地滑到$B=(2,1)$（单位 m），$g=9.8\,\mathrm{m/s^2}$。用讲解里的$T[y]$求所用的时间，结果保留三位有效数字。
+    取$y$轴竖直向下，长度的单位是 m。小球由静止从$A=(0,0)$沿直线轨道无摩擦地滑到$B=(2,1)$，取${g=9.8\,\mathrm{m/s^2}}$。用讲解里的$T[y]$求所用的时间，结果保留三位有效数字。
   answer:
     type: number
     value: sqrt(10/9.8)
@@ -56,60 +67,138 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      直线轨道是$y=\frac x2$，$y'=\frac12$，代进$T[y]$。
+      写出直线轨道的$y$和$y'$，代进$T[y]$。注意起点处被积函数没有上界。
     - |
-      被积函数是$\sqrt{\frac{1+1/4}{x/2}}=\sqrt{\frac52}\,x^{-1/2}$；$\int_0^2x^{-1/2}\,\dd x$是反常积分，等于$2\sqrt2$。
+      直线是${y=\frac x2}$，被积函数是$\sqrt{\frac{1+1/4}{x/2}}=\sqrt{\frac52}\,x^{-1/2}$。剩下的$\int_0^2x^{-1/2}\,\dd x$按反常积分算。
     - |
-      $T=\frac{1}{\sqrt{2g}}\cdot\sqrt{\frac52}\cdot2\sqrt2=\sqrt{\frac{10}{g}}\approx1.01\,\mathrm s$。
+      $\int_0^2x^{-1/2}\,\dd x=2\sqrt2$，所以
+
+      $$
+      T=\frac{1}{\sqrt{2g}}\cdot\sqrt{\frac52}\cdot2\sqrt2=\sqrt{\frac{10}{g}}\approx1.01\,\mathrm s .
+      $$
   solution: |
-    直线是$y=\frac x2$，$1+y'^2=\frac54$，所以$T=\frac{1}{\sqrt{2g}}\int_0^2\sqrt{\frac{5}{2x}}\,\dd x$。被积函数在$x=0$处无界，按反常积分算：$\int_\delta^2x^{-1/2}\,\dd x=2\sqrt2-2\sqrt\delta\to2\sqrt2$。于是$T=\frac{1}{\sqrt{2g}}\sqrt{\frac52}\cdot2\sqrt2=\sqrt{\frac{10}{g}}\approx1.01\,\mathrm s$。
+    直线是${y=\frac x2}$，${1+y'^2=\frac54}$，所以
+
+    $$
+    T=\frac{1}{\sqrt{2g}}\int_0^2\sqrt{\frac{5}{2x}}\,\dd x .
+    $$
+
+    被积函数在${x=0}$处没有上界，按反常积分算：${\delta\to0^+}$时，$\int_\delta^2x^{-1/2}\,\dd x=2\sqrt2-2\sqrt\delta\to2\sqrt2$。于是
+
+    $$
+    T=\frac{1}{\sqrt{2g}}\sqrt{\frac52}\cdot2\sqrt2=\sqrt{\frac{10}{g}}\approx1.01\,\mathrm s .
+    $$
+
+    照匀加速直线运动算，斜面长$\sqrt5\,\mathrm m$，加速度是$\frac g{\sqrt5}$，得到的是同一个数。
 
 - id: p4
   tier: medium
   statement: |
-    两个半径为$1$的圆环放在$x=\pm1$处。把曲线$y=1+\varepsilon\cos\frac{\pi x}{2}$绕$x$轴旋转，得到连接两环的曲面，记它的面积为$\Phi(\varepsilon)$。求$\Phi'(0)$。
+    两个半径为$1$的圆环放在${x=\pm1}$处。把曲线${y=1+\varepsilon\cos\frac{\pi x}{2}}$绕$x$轴旋转，得到连接两环的曲面，记它的面积为$\Phi(\varepsilon)$。求$\Phi'(0)$。
   answer:
     type: number
     value: 8
   hints:
     - |
-      记$\eta=\cos\frac{\pi x}2$，它在$x=\pm1$处为零。$\Phi(\varepsilon)=2\pi\int_{-1}^{1}(1+\varepsilon\eta)\sqrt{1+\varepsilon^2\eta'^2}\,\dd x$。
+      记${\eta=\cos\frac{\pi x}2}$，它在${x=\pm1}$处为零。写出$\Phi(\varepsilon)$，看哪一部分是$\varepsilon$的一次项。
     - |
-      由$0\le\sqrt{1+t}-1\le\frac t2$，$\Phi(\varepsilon)-\Phi(0)-2\pi\varepsilon\int_{-1}^{1}\eta\,\dd x$的绝对值不超过一个常数乘$\varepsilon^2$。除以$\varepsilon$再令$\varepsilon\to0$，得$\Phi'(0)=2\pi\int_{-1}^1\eta\,\dd x$。
+      $\Phi(\varepsilon)=2\pi\int_{-1}^{1}(1+\varepsilon\eta)\sqrt{1+\varepsilon^2\eta'^2}\,\dd x$。
+
+      ${t\ge0}$时${0\le\sqrt{1+t}-1\le\frac t2}$。所以把根号换成$1$，相差不超过一个常数乘$\varepsilon^2$，这对$\Phi'(0)$没有贡献。
     - |
-      $\int_{-1}^{1}\cos\frac{\pi x}{2}\,\dd x=\frac4\pi$，所以$\Phi'(0)=2\pi\cdot\frac4\pi=8$。
+      由上一级，${\Phi'(0)=2\pi\int_{-1}^1\eta\,\dd x}$。而$\int_{-1}^{1}\cos\frac{\pi x}{2}\,\dd x=\frac4\pi$，所以${\Phi'(0)=2\pi\cdot\frac4\pi=8}$。
   solution: |
-    记$\eta=\cos\frac{\pi x}2$，$\Phi(\varepsilon)-\Phi(0)-2\pi\varepsilon\int_{-1}^1\eta\,\dd x=2\pi\int_{-1}^{1}(1+\varepsilon\eta)\bigl(\sqrt{1+\varepsilon^2\eta'^2}-1\bigr)\dd x$。由$0\le\sqrt{1+t}-1\le\frac t2$，$|\varepsilon|\le1$时它的绝对值不超过$2\pi\int_{-1}^{1}(1+|\varepsilon|)\frac{\varepsilon^2\eta'^2}{2}\,\dd x$，是$\varepsilon^2$乘一个常数。所以$\Phi'(0)=2\pi\int_{-1}^{1}\cos\frac{\pi x}{2}\,\dd x=2\pi\cdot\frac4\pi=8$。导数是正的：把圆柱面往外鼓，面积变大，和例 1 往里收正好相反。
+    记${\eta=\cos\frac{\pi x}2}$，则${\Phi(\varepsilon)=2\pi\int_{-1}^{1}(1+\varepsilon\eta)\sqrt{1+\varepsilon^2\eta'^2}\,\dd x}$。把根号写成$1$加上余下的部分：
+
+    $$
+    \Phi(\varepsilon)=2\pi\int_{-1}^1(1+\varepsilon\eta)\,\dd x+2\pi\int_{-1}^{1}(1+\varepsilon\eta)\bigl(\sqrt{1+\varepsilon^2\eta'^2}-1\bigr)\dd x .
+    $$
+
+    ${t\ge0}$时${0\le\sqrt{1+t}-1\le\frac t2}$。${|\varepsilon|\le1}$时，后一项的绝对值就不超过${2\pi\varepsilon^2\int_{-1}^1\eta'^2\,\dd x}$。它除以$\varepsilon$以后趋于零，对$\Phi'(0)$没有贡献。
+
+    前一项里$\varepsilon$的系数是$2\pi\int_{-1}^1\eta\,\dd x$，所以
+
+    $$
+    \Phi'(0)=2\pi\int_{-1}^{1}\cos\frac{\pi x}{2}\,\dd x=2\pi\cdot\frac4\pi=8 .
+    $$
+
+    导数是正的：把圆柱面稍稍往外鼓，面积变大，和例 1 往里收正好相反。
 
 - id: p5
   tier: hard
   statement: |
-    证明：轨道在起点处水平时，小球永远到不了终点。具体地，设$y$在$[0,b]$上有连续导数，$y(0)=0$，并且有常数$c>0$使$0<y(x)\le cx^2$（$0<x\le b$），证明讲解里的反常积分$T[y]$发散。再说明直线、摆线这样在起点处斜率不为零或无界的轨道为什么没有这个问题。
+    轨道在起点附近贴得太平，小球就永远到不了终点。具体地，设$y$在$[0,b]$上有连续导数，${y(0)=0}$。又设有常数${c>0}$，使${0<y(x)\le cx^2}$对${0<x\le b}$都成立。
+
+    （1）证明讲解里的反常积分$T[y]$发散。
+
+    （2）直线轨道${y=\frac hbx}$（${b>0}$，${h>0}$）为什么没有这个问题？
+
+    （3）摆线（cycloid）${x=\theta-\sin\theta}$、${y=1-\cos\theta}$，取${0\le\theta\le\pi}$的一段作轨道。它为什么也没有这个问题？
   hints:
     - |
-      估计被积函数$\sqrt{\frac{1+y'^2}{y}}$的下界，分子、分母各用一个已知的不等式。
+      （1）估计被积函数$\sqrt{\frac{1+y'^2}{y}}$的下界，分子、分母各用一个已知的不等式。
+
+      （2）（3）把被积函数算出来，看它的积分是不是有限。
     - |
-      $\sqrt{1+y'^2}\ge1$，$\frac{1}{\sqrt y}\ge\frac{1}{\sqrt c\,x}$；而$\int_0^b\frac{\dd x}{x}$发散。
+      （1）${\sqrt{1+y'^2}\ge1}$，${\frac{1}{\sqrt y}\ge\frac{1}{\sqrt c\,x}}$。
+
+      （2）被积函数是一个常数乘$x^{-1/2}$。
+
+      （3）${y'=\frac{\sin\theta}{1-\cos\theta}}$，先化简$1+y'^2$。再看$\theta$作为$x$的函数，它的导数是什么。
     - |
-      被积函数不小于$\frac{1}{\sqrt c\,x}$，而$\int_\delta^b\frac{\dd x}{x}=\ln b-\ln\delta\to+\infty$（$\delta\to0^+$），由比较判别法（comparison test），$T[y]=+\infty$。直线$y=\frac hbx$的被积函数是常数乘$x^{-1/2}$，积分收敛。摆线$x=\theta-\sin\theta$、$y=1-\cos\theta$在起点附近$x\approx\frac{\theta^3}{6}$、$y\approx\frac{\theta^2}{2}$，所以$y\approx\frac12(6x)^{2/3}$，$y'$像$x^{-1/3}$那样增大，被积函数像$x^{-2/3}$，积分也收敛。起点越陡，小球一开始加速越快；起点水平时，沿轨道方向的力为零，小球停着不动。
+      （1）${\sqrt{1+y'^2}\ge1}$。又因为${0<y\le cx^2}$，所以${\frac{1}{\sqrt y}\ge\frac{1}{\sqrt c\,x}}$。两式相乘，被积函数不小于$\frac{1}{\sqrt c\,x}$。
+
+      而${\delta\to0^+}$时，$\int_\delta^b\frac{\dd x}{x}=\ln b-\ln\delta\to+\infty$。由比较判别法（comparison test），$T[y]$发散，时间没有上限。
+
+      （2）直线的${y'=\frac hb}$，被积函数是${\sqrt{\frac bh\bigl(1+\frac{h^2}{b^2}\bigr)}\,x^{-1/2}}$。而$\int_0^bx^{-1/2}\,\dd x=2\sqrt b$，所以$T[y]$有限。
+
+      （3）${0<\theta\le\pi}$时，${\dv x\theta=1-\cos\theta=y}$，${\dv y\theta=\sin\theta}$。两式相除，${y'=\frac{\sin\theta}{1-\cos\theta}}$。于是
+
+      $$
+      1+y'^2=\frac{(1-\cos\theta)^2+\sin^2\theta}{(1-\cos\theta)^2}=\frac{2}{1-\cos\theta}=\frac2y ,
+      $$
+
+      被积函数是${\sqrt{\frac2{y^2}}=\frac{\sqrt2}y}$。另一方面${\dv\theta x=\frac1y}$，所以被积函数正是$\sqrt2\,\theta$对$x$的导数。从${\theta=\delta}$处积到${\theta=\pi}$处，得${\sqrt2(\pi-\delta)}$。${\delta\to0^+}$时它趋于$\sqrt2\,\pi$，积分收敛。
+
+      这三种轨道的差别在起点附近。${y\le cx^2}$时，速率$\sqrt{2gy}$不超过一个常数乘$x$。照这样的速率，走完靠近$A$的那一小段，时间没有上限。在直线和摆线的起点附近，速率增加得快得多，那一小段用的时间是有限的。
+
+      只说「起点处水平」还不够。${y=x^{3/2}}$在起点处也水平，它的被积函数是$\sqrt{1+y'^2}\,x^{-3/4}$。根号有界，$x^{-3/4}$的积分收敛，所以$T[y]$有限。
   reference: |
-    因为$\sqrt{1+y'^2}\ge1$、$0<y\le cx^2$，被积函数满足$\sqrt{\frac{1+y'^2}{y}}\ge\frac{1}{\sqrt c\,x}$。而$\int_\delta^b\frac{\dd x}{x}=\ln b-\ln\delta\to+\infty$（$\delta\to0^+$），由比较判别法，$T[y]=+\infty$。
+    （1）因为$\sqrt{1+y'^2}\ge1$、$0<y\le cx^2$，被积函数满足$\sqrt{\frac{1+y'^2}{y}}\ge\frac{1}{\sqrt c\,x}$。而$\int_\delta^b\frac{\dd x}{x}=\ln b-\ln\delta\to+\infty$（$\delta\to0^+$），由比较判别法，$T[y]=+\infty$。
 
-    直线$y=\frac hbx$：被积函数是$\sqrt{\frac{b}{h}\bigl(1+\frac{h^2}{b^2}\bigr)}\,x^{-1/2}$，积分收敛。摆线（取$r=1$）在起点附近$x=\theta-\sin\theta\approx\frac{\theta^3}{6}$，$y=1-\cos\theta\approx\frac{\theta^2}{2}$，于是$\theta\approx(6x)^{1/3}$，$y\approx\frac12(6x)^{2/3}$；$y'=\frac{\sin\theta}{1-\cos\theta}\approx\frac2\theta$，像$x^{-1/3}$那样增大。被积函数约为$\frac{|y'|}{\sqrt y}$，像$x^{-2/3}$，指数小于$1$，积分收敛。
+    （2）直线$y=\frac hbx$：被积函数是$\sqrt{\frac{b}{h}\bigl(1+\frac{h^2}{b^2}\bigr)}\,x^{-1/2}$，积分收敛。
 
-    物理上：起点水平时，重力沿轨道方向的分量为零，小球处于平衡，不会开始运动。要尽快出发，起点处应当陡；但纯粹竖直下落又不前进，最速降线在两者之间取舍。
+    （3）摆线：$1+y'^2=\frac2{1-\cos\theta}=\frac2y$，被积函数是$\frac{\sqrt2}y=\sqrt2\,\dv\theta x$，积分是$\sqrt2\,\pi$，收敛。用起点附近的近似也可以：$x\approx\frac{\theta^3}{6}$，$y\approx\frac{\theta^2}{2}$，被积函数像$x^{-2/3}$，指数小于$1$，积分收敛。
+
+    条件是$y\le cx^2$，不是「起点水平」。$y=x^{3/2}$在起点处水平，积分却收敛。读者若把结论说成「起点水平就到不了」，要指出来。（2）（3）只要说明积分收敛并给出理由即可。
 
 - id: p6
   tier: hard
   statement: |
-    在$y(1)=0$、$y(2)=1$的容许函数中，求$J[y]=\int_1^2x^2y'^2\,\dd x$的最小值和取到最小值的函数，并证明它确实最小。不用下一节的方程，仿照例 2 构造一个不等式。
+    设$J[y]=\int_1^2x^2y'^2\,\dd x$，端点条件是${y(1)=0}$、${y(2)=1}$。在容许函数中求$J$的最小值和取到最小值的函数，并证明它确实最小。不用[第一变分与欧拉-拉格朗日方程](lesson:math.calculus-of-variations.euler-lagrange)里的方程，仿照例 2 构造一个不等式。
   hints:
     - |
       例 2 的关键是一个「平方非负」的不等式，积分以后只剩端点的值。试着在${\int_1^2\bigl(xy'-g(x)\bigr)^2\dd x\ge0}$里选一个合适的$g$。
     - |
-      展开后交叉项是$-2\int_1^2xy'g\,\dd x$。要它只依赖端点的值，取$xg$为常数，即$g=\frac cx$。
+      展开后交叉项是$-2\int_1^2xy'g\,\dd x$。要它只依赖端点的值，取$xg$为常数，即${g=\frac cx}$。再选$c$，使得到的下界最大。
     - |
-      对任意常数$c$，$0\le\int_1^2\bigl(xy'-\frac cx\bigr)^2\dd x=J[y]-2c\int_1^2y'\,\dd x+c^2\int_1^2\frac{\dd x}{x^2}=J[y]-2c+\frac{c^2}{2}$，所以$J[y]\ge2c-\frac{c^2}2$；取$c=2$得$J[y]\ge2$。等号要求$xy'=\frac2x$，即$y=2-\frac2x$，它满足端点条件，$J=\int_1^2\frac{4}{x^2}\,\dd x=2$。最小值是$2$。
+      对任意常数$c$，把平方展开：
+
+      $$
+      0\le\int_1^2\Bigl(xy'-\frac cx\Bigr)^2\dd x=J[y]-2c\int_1^2y'\,\dd x+c^2\int_1^2\frac{\dd x}{x^2} .
+      $$
+
+      由端点条件，$\int_1^2y'\,\dd x=y(2)-y(1)=1$。又$\int_1^2\frac{\dd x}{x^2}=\frac12$，所以
+
+      $$
+      J[y]\ge2c-\frac{c^2}2=2-\frac{(c-2)^2}2 .
+      $$
+
+      它对每个$c$都成立，取${c=2}$时下界最大，得${J[y]\ge2}$。
+
+      再看等号。被积函数连续、非负，积分为零就要处处为零，即${xy'=\frac2x}$，${y'=\frac2{x^2}}$。由${y(1)=0}$，得${y=2-\frac2x}$，它也满足${y(2)=1}$。代进去，$J=\int_1^2\frac{4}{x^2}\,\dd x=2$。
+
+      所以最小值是$2$，只有${y=2-\frac2x}$取到它。
   reference: |
     对任意常数$c$，
     $$
@@ -122,35 +211,72 @@
 - id: p7
   tier: thinking
   statement: |
-    讲解用$d(y,\hat y)=\max|y-\hat y|+\max|y'-\hat y'|$衡量远近。如果只用$\max|y-\hat y|$，「局部极小」的要求会变强还是变弱？以$y(0)=y(1)=0$时的$J[y]=\int_0^1\bigl(y'^2-y'^4\bigr)\,\dd x$和$y=0$为例：按讲解的定义，$y=0$是不是局部极小？只看函数值的远近呢？
+    讲解用${d(y,\hat y)=\max|y-\hat y|+\max|y'-\hat y'|}$衡量远近。如果只用$\max|y-\hat y|$，「局部极小」的要求会变强还是变弱？
+
+    以$J[y]=\int_0^1\bigl(y'^2-y'^4\bigr)\,\dd x$为例，端点条件是${y(0)=y(1)=0}$。按讲解的定义，${y=0}$是不是局部极小？只看函数值的远近呢？
   hints:
     - |
       「附近」的函数越多，要满足的不等式就越多。只看函数值时，哪些函数也算到「附近」里来了？
     - |
-      按讲解的定义，$d<1$时$|\hat y'|<1$，看被积函数的符号。只看函数值时，想想怎样让$|\hat y'|$大而$|\hat y|$小。
+      按讲解的定义，${d(\hat y,0)<1}$时处处${|\hat y'|<1}$，看被积函数的符号。只看函数值时，想想怎样让$|\hat y'|$大而$|\hat y|$小。
     - |
-      只看函数值时，函数值接近、导数差很多的函数也算「附近」，要求更强，满足的$y$更少。按讲解的定义，$d(\hat y,0)<1$推出$|\hat y'|<1$，于是$\hat y'^2-\hat y'^4=\hat y'^2(1-\hat y'^2)\ge0$，$J[\hat y]\ge0=J[0]$，$y=0$是局部极小。只看函数值时，取斜率在$2$和$-2$之间来回切换的密集锯齿（把尖角磨圆一点，使导数连续），$\max|\hat y|$可以任意小，而被积函数在绝大部分地方等于$4-16=-12$，$J[\hat y]$接近$-12$，所以$y=0$不是这个意义下的局部极小。前者叫弱极小（weak minimum），后者叫强极小（strong minimum）。
+      只看函数值时，函数值接近、导数差很多的函数也算「附近」。要满足的不等式更多，所以要求变强了，满足的$y$更少。
+
+      按讲解的定义，${y=0}$是局部极小。取${\delta=1}$，${d(\hat y,0)<1}$推出处处${|\hat y'|<1}$。于是${\hat y'^2-\hat y'^4=\hat y'^2(1-\hat y'^2)\ge0}$，${J[\hat y]\ge0=J[0]}$。
+
+      只看函数值时，它不是局部极小。取${\hat y=\frac{2}{n\pi}\sin n\pi x}$，$n$是正整数。它两端为零，$|\hat y|$不超过$\frac2{n\pi}$，$n$大时可以任意小。它的导数是$2\cos n\pi x$，并不小。
+
+      在$[0,1]$上，$\cos^2n\pi x$的平均值是$\frac12$。又由${\cos^4u=\frac38+\frac12\cos2u+\frac18\cos4u}$，$\cos^4n\pi x$的平均值是$\frac38$。所以
+
+      $$
+      J[\hat y]=\int_0^1\bigl(4\cos^2n\pi x-16\cos^4n\pi x\bigr)\dd x=2-6=-4<J[0] .
+      $$
+
+      函数值离$0$再近，也有这样的$\hat y$使$J$更小。
+
+      讲解里的意义叫弱极小（weak minimum），只看函数值的叫强极小（strong minimum）。强极小一定是弱极小，反过来不一定，这里的${y=0}$就是例子。
   reference: |
     只看函数值时，「附近」的函数更多：函数值接近、导数却可以差很多的函数也算进来。要对更多的函数满足$J[\hat y]\ge J[y]$，条件更强，满足的$y$更少。
 
     例子。按讲解的定义取$\delta=1$：$d(\hat y,0)<1$推出$|\hat y'|<1$，于是$\hat y'^2-\hat y'^4=\hat y'^2(1-\hat y'^2)\ge0$，$J[\hat y]\ge0=J[0]$，所以$y=0$是局部极小。
 
-    只看函数值：取锯齿形的函数，斜率在$2$和$-2$之间来回切换，把每个尖角在很短的一段上磨圆，使导数连续。齿越密，$\max|\hat y|$越小；被积函数除了磨圆的小段外都等于$4-16=-12$，所以$J[\hat y]$可以任意接近$-12$。因此$y=0$不是这个意义下的局部极小。
+    只看函数值：取$\hat y=\frac2{n\pi}\sin n\pi x$，函数值任意小，$J=2-6=-4<0$。也可以取斜率在$2$和$-2$之间来回切换的密集锯齿，把尖角磨圆。被积函数在绝大部分地方等于$4-16=-12$，$J$可以任意接近$-12$。因此$y=0$不是这个意义下的局部极小。
 
-    讲解里的意义叫弱极小（weak minimum），只看函数值的叫强极小（strong minimum）。强极小一定是弱极小，反过来不对，上面的$y=0$就是弱极小而不是强极小。下一节的必要条件只用到弱极小。
+    讲解里的意义叫弱极小（weak minimum），只看函数值的叫强极小（strong minimum）。强极小一定是弱极小，反过来不对，上面的$y=0$就是弱极小而不是强极小。欧拉-拉格朗日方程这个必要条件只用到弱极小。
 
 - id: p8
   tier: thinking
   statement: |
-    [贝尔特拉米恒等式与最速降线](lesson:math.calculus-of-variations.beltrami-identity)会求出最速降线是一段摆线。它在起点处是竖直的，斜率无界，按讲解的定义不是容许函数。如果坚持要求容许函数在$[0,b]$上有连续导数，最速降线问题还有没有解？放宽容许函数的条件，又可能带来什么麻烦？
+    [贝尔特拉米恒等式与最速降线](lesson:math.calculus-of-variations.beltrami-identity)会求出，最速降线是一段摆线（cycloid）。它在起点处是竖直的，斜率没有上界，按讲解的定义不是容许函数。可以直接用一条定理：从$A$到$B$的轨道里，只有这段摆线用时最少。
+
+    如果坚持要求容许函数在$[0,b]$上有连续导数，最速降线问题还有没有解？放宽容许函数的条件，又可能带来什么麻烦？
   hints:
     - |
       如果最速降线不在容许函数里，容许函数中能不能有一条和它一样快的曲线？
     - |
-      用起点处斜率有限、但很陡的曲线逼近摆线，时间可以任意接近摆线的时间。这和讲解里$\int_0^1y^2\,\dd x$取不到最小值是同一类现象。
+      把摆线在起点附近的一小段换成直线段，斜率就有限了。时间会多出多少？把结果和讲解里$\int_0^1y^2\,\dd x$的例子比一比。
     - |
-      没有解：导数连续的函数里，时间能任意接近摆线的时间，却取不到，因为只有摆线取到它。最小值不存在的原因是容许函数选得太窄。放宽条件，允许端点处导数无界，或者改用参数曲线（parametric curve），摆线就进来了；但要说明$T[y]$对新加进来的函数仍有意义，推导中用到的光滑性也要重新检查，例如分部积分（integration by parts）要求导数连续。在哪一类函数里找极值，本身就是问题的一部分。
-  reference: |
-    没有解。在导数连续的函数中，可以取起点处很陡但斜率有限的曲线逼近摆线，时间任意接近摆线的时间；而摆线的时间是所有曲线中最短的，并且只有摆线取到，它又不在这一类函数里，所以这一类函数中最小值取不到。这和讲解里$\int_0^1y^2\,\dd x$的例子是同一类现象：最小值不存在，原因是容许函数选得太窄。
+      没有解。记摆线用的时间是$T_0$。先说明容许函数用的时间可以任意接近$T_0$。
 
-    放宽条件，例如允许导数在端点处无界、只在开区间上连续，或者把曲线写成参数形式，摆线就进来了。代价是：要确认$T[y]$对新加进来的函数仍然有意义（反常积分收敛），推导必要条件时用到的光滑性（例如分部积分要求导数连续）也要重新检查。类太窄可能没有解，类太宽可能连泛函都没有定义；「在哪一类函数里找极值」本身就是问题的一部分，[直接方法与里茨近似](lesson:math.calculus-of-variations.direct-methods)还会遇到它。
+      在摆线上离$A$很近的地方取一点$P=(\delta,k)$。把$A$到$P$的一段换成直线段，其余不动。由机械能守恒，小球到$P$时的速率仍是$\sqrt{2gk}$，后面用的时间和原来一样。直线段上用的时间是
+
+      $$
+      \sqrt{\frac{2(\delta^2+k^2)}{gk}}=\sqrt{\frac{2k}g\Bigl(1+\frac{\delta^2}{k^2}\Bigr)} .
+      $$
+
+      让$P$趋于$A$。摆线在$A$处竖直，所以$\frac\delta k$趋于零，这段时间也趋于零。总时间至多比$T_0$多出这一点。再把$P$处的尖角磨圆，导数就连续了，时间也只改变一点点。
+
+      可是没有一个容许函数恰好用时$T_0$，因为只有摆线用时最少，它又不是容许函数。所以时间能任意接近$T_0$，却取不到，最小值不存在。讲解里的$\int_0^1y^2\,\dd x$也是这样。毛病不在小球，在于容许函数选得太窄。
+
+      放宽条件，摆线就进来了。例如允许导数在端点处没有上界，或者改用参数曲线（parametric curve）。代价有两条：
+
+      - 要先确认$T[y]$对新加进来的曲线有意义，即反常积分收敛。
+      - 推导必要条件时用到的光滑性要重新检查。例如分部积分（integration by parts）要求导数连续。
+
+      选得太窄，可能没有解。选得太宽，泛函可能没有定义。在哪一类函数里找极值，本身就是问题的一部分。
+  reference: |
+    没有解。在导数连续的函数中，可以取起点处很陡但斜率有限的曲线逼近摆线，时间任意接近摆线的时间（把起点附近的一小段换成直线段，再磨圆尖角）。摆线的时间是所有曲线中最短的，只有摆线取到，它又不在这一类函数里，所以这一类函数中最小值取不到。这和讲解里$\int_0^1y^2\,\dd x$的例子是同一类现象：最小值不存在，原因是容许函数选得太窄。
+
+    放宽条件，例如允许导数在端点处无界、只在开区间上连续，或者把曲线写成参数形式，摆线就进来了。代价是：要确认$T[y]$对新加进来的函数仍然有意义（反常积分收敛），推导必要条件时用到的光滑性（例如分部积分要求导数连续）也要重新检查。类太窄可能没有解，类太宽可能连泛函都没有定义。「在哪一类函数里找极值」本身就是问题的一部分，[直接方法与里茨近似](lesson:math.calculus-of-variations.direct-methods)还会遇到它。
+
+    只凭直觉说「可以取很陡的曲线逼近」、没有估计时间差的，算大部分。

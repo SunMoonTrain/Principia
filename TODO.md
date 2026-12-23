@@ -58,19 +58,10 @@
 - `content/math/analysis/integrable-functions/problems.yaml:139`：第 7 题第 3 级提示「单调函数的间断点只有可数个」；改成「至多可数个」，同时给本题 `:137` 和 `content/math/analysis/nested-intervals/lesson.md:80` 的两条整节链接加锚点（`countable-sets#def-countable`、`uncountable-sets#def-uncountable`）；记在 plan.md:2105、2169、2454、2461（批次 26）
 - `content/math/analysis/nested-intervals/problems.yaml:154`：第 8 题题干用了「巴比伦算法（Babylonian method）」，这个名字只在 `bounded-monotone:109` 例 2 的标题里起过、没有锚点；照「术语规范」锚点那一条（plan.md:248），下次改到时换说法，或把定义写进讲解、加锚点、进表；记在 plan.md:2889（批次 27）
 
-#### 复分析
-
-- `content/math/complex-analysis/power-series/lesson.md:67`：全节第一次出现的「像」没括注 image；记在 plan.md:1883、1891、1971、1974（批次 25），2461（批次 26）
-
 #### 常微分方程
 
 - `content/math/ode/series-solutions/lesson.md:32`：链接文字「复数」和目标节标题不一致；改成「复数与复平面」；记在 plan.md:1595（批次 22），1659（批次 23）
 - `content/math/ode/existence-uniqueness/problems.yaml:103`：第 6 题第 2 级提示「归纳假设」没括注英文；记在 plan.md:2461（批次 26）
-
-#### 变分法
-
-- `content/math/calculus-of-variations/direct-methods/lesson.md:55`：「特征值」没进变分法的表、没标；进表、补标，下次改到变分法时再定；记在 plan.md:2371、2378（批次 26）
-- `content/math/calculus-of-variations/beltrami-identity/problems.yaml:117`：第 6 题第 3 级提示「满射」没括注英文；记在 plan.md:2461（批次 26）
 
 #### 偏微分方程
 

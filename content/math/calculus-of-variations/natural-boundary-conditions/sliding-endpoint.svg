@@ -13,7 +13,7 @@
   <text x="321.0" y="153.9" style="fill: var(--accent, #2563eb)"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">φ</tspan>(<tspan font-style="italic">x</tspan>)</text>
   <line x1="60.0" y1="260.0" x2="77.6" y2="60.3" stroke-width="1.6" stroke-dasharray="6 4" style="stroke: var(--muted, #6b7280)" />
   <circle cx="77.6" cy="60.3" r="3" style="fill: var(--muted, #6b7280)" />
-  <text x="32.9" y="136.2" style="fill: var(--muted, #6b7280)">2.86</text>
+  <text x="26" y="136.2" style="fill: var(--muted, #6b7280)">2.86</text>
   <line x1="60.0" y1="260.0" x2="238.6" y2="134.4" stroke-width="1.6" stroke-dasharray="6 4" style="stroke: var(--muted, #6b7280)" />
   <circle cx="238.6" cy="134.4" r="3" style="fill: var(--muted, #6b7280)" />
   <text x="176.7" y="196.1" style="fill: var(--muted, #6b7280)">3.12</text>

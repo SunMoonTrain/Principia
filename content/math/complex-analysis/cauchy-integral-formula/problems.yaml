@@ -1,19 +1,24 @@
 - id: p1
   tier: easy
   statement: |
-    设$C$是圆周$|z|=2$，取逆时针方向。求$\frac1{2\pi i}\oint_C\frac{e^z}{z-1}\,\dd z$。
+    设$C$是圆周${|z|=2}$，取逆时针方向。求$\frac1{2\pi i}\oint_C\frac{e^z}{z-1}\,\dd z$。（可以填式子，填小数时保留三位）
   answer:
     type: number
     value: e
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      被积函数是$\frac{f(z)}{z-1}$的形状，$f(z)=e^z$。
+      被积函数是$\frac{f(z)}{z-z_0}$的形状。$f$是谁，$z_0$在不在$C$里面？
     - |
-      $f$是整函数，$1$在$C$里面。
+      ${f(z)=e^z}$是整函数，${z_0=1}$在$C$里面，可以用柯西积分公式。
     - |
-      由柯西积分公式，结果是$f(1)$。
+      由柯西积分公式，结果是${f(1)=e\approx2.718}$。
   solution: |
-    $f(z)=e^z$在整个平面上全纯，$|1|<2$，所以$1$在$C$里面。由柯西积分公式，$\frac1{2\pi i}\oint_C\frac{e^z}{z-1}\dd z=f(1)$，即$e$。
+    ${f(z)=e^z}$在整个平面上全纯，$1$在$C$里面。由柯西积分公式，
+
+    $$
+    \frac1{2\pi i}\oint_C\frac{e^z}{z-1}\,\dd z=f(1)=e\approx2.718 .
+    $$
 
 - id: p2
   tier: easy
@@ -36,61 +41,115 @@
     - |
       每个积分都写成$\frac{f(z)}{z-z_0}$的形状，先看$z_0$在不在圆周里面。
     - |
-      在里面时积分是$2\pi if(z_0)$，在外面时是$0$。
+      $z_0$在里面时，积分是$2\pi if(z_0)$。在外面时，积分是$0$。选项 B 里要留心，$\pi$比$3$大。
     - |
-      $\sin\pi=0$。
+      A：$2$在圆外，积分是$0$。
+
+      B：${\pi\approx3.14}$，在圆${|z|=3}$外面，积分也是$0$。
+
+      C：$\frac12$在圆里，积分是${2\pi i\cdot\frac14=\frac{\pi i}2}$。
+
+      D：$0$在圆里，积分是${2\pi i\cos0=2\pi i}$。选 D。
   solution: |
-    A：$2$在$|z|=1$外面，被积函数在$|z|<2$上全纯，积分是$0$；B：$\pi$在$|z|=3$里面，积分是$2\pi i\sin\pi$，即$0$；C：积分是$2\pi i\cdot\frac14$，即$\frac{\pi i}2$；D：积分是$2\pi i\cos0$，即$2\pi i$。选 D。
+    A：$2$在圆外，被积函数在开圆盘${|z|<2}$上全纯，积分是$0$。
+
+    B：${\pi\approx3.14}$，比$3$大，在圆外。被积函数在开圆盘${|z|<\pi}$上全纯，积分是$0$。圆再大一些，把$\pi$围进去，积分是$2\pi i\sin\pi$，仍是$0$。
+
+    C：$\frac12$在圆里，积分是${2\pi i\cdot\bigl(\frac12\bigr)^2=\frac{\pi i}2}$。
+
+    D：$0$在圆里，积分是${2\pi i\cos0=2\pi i}$。
+
+    选 D。
 
 - id: p3
   tier: medium
   statement: |
-    设$C$是圆周$|z|=2$，取逆时针方向。求$\frac1{2\pi i}\oint_C\frac{e^z}{z(z-1)}\,\dd z$。
+    设$C$是圆周${|z|=2}$，取逆时针方向。求$\frac1{2\pi i}\oint_C\frac{e^z}{z(z-1)}\,\dd z$。（可以填式子，填小数时保留三位）
   answer:
     type: number
     value: e - 1
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      $0$、$1$都在$C$里面，不能直接把一个因子当分母用公式。
+      $0$、$1$都在$C$里面，不能把其中一个因子并进分子就用公式。想办法拆成两项，每项只剩一个分母为$0$的点。
     - |
-      $\frac1{z(z-1)}=\frac1{z-1}-\frac1z$。
+      ${\frac1{z(z-1)}=\frac1{z-1}-\frac1z}$，拆开以后，两项分别用柯西积分公式。
     - |
-      拆开以后两项分别用柯西积分公式。
+      除以$2\pi i$以后，第一项是$e^1$，第二项是$e^0$。结果是${e-1\approx1.718}$。
   solution: |
-    $\frac1{z(z-1)}=\frac1{z-1}-\frac1z$，所以积分拆成$\oint_C\frac{e^z}{z-1}\dd z-\oint_C\frac{e^z}z\dd z$。$0$、$1$都在$C$里面，$e^z$是整函数，由柯西积分公式，两项分别是$2\pi ie$和$2\pi i$。除以$2\pi i$，结果是$e-1$。
+    因为${\frac1{z(z-1)}=\frac1{z-1}-\frac1z}$，所以
+
+    $$
+    \oint_C\frac{e^z}{z(z-1)}\,\dd z=\oint_C\frac{e^z}{z-1}\,\dd z-\oint_C\frac{e^z}z\,\dd z .
+    $$
+
+    $0$、$1$都在圆里，$e^z$是整函数。由柯西积分公式，右边两项分别是$2\pi ie$和$2\pi i$。
+
+    除以$2\pi i$，结果是${e-1\approx1.718}$。
 
 - id: p4
   tier: medium
   statement: |
-    求$\int_0^{2\pi}e^{1+\cos t}\cos(\sin t)\,\dd t$。
+    求$\int_0^{2\pi}e^{1+\cos t}\cos(\sin t)\,\dd t$。（可以填式子，填小数时保留三位）
   answer:
     type: number
     value: 2*pi*e
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      $e^{1+\cos t}\cos(\sin t)$是$e^{1+e^{it}}$的实部。
+      被积函数是哪个全纯函数沿某个圆周的值的实部？
     - |
-      $t$从$0$到$2\pi$时，$1+e^{it}$走遍以$1$为圆心、半径为$1$的圆周。
+      它是$e^{1+e^{it}}$的实部。积分区间正好让$1+e^{it}$走遍一个圆周，圆心是$1$，半径也是$1$。
     - |
-      圆心处的值是圆周上的平均值，$e^z$在$1$处的值是$e$。
+      $e^z$在这个圆周上的平均值，等于它在圆心$1$处的值$e$。平均值乘以$2\pi$就是积分，所以结果是${2\pi e\approx17.079}$。
   solution: |
-    $e^{1+e^{it}}=e^{1+\cos t}e^{i\sin t}$，实部是$e^{1+\cos t}\cos(\sin t)$。$e^z$是整函数，由圆心处的平均值公式（$a=1$，$r=1$），$\frac1{2\pi}\int_0^{2\pi}e^{1+e^{it}}\dd t=e$。取实部，积分是$2\pi e$。
+    ${e^{1+e^{it}}=e^{1+\cos t}e^{i\sin t}}$，它的实部是$e^{1+\cos t}\cos(\sin t)$。
+
+    $1+e^{it}$走遍一个圆周，圆心是$1$，半径也是$1$。$e^z$是整函数。由圆心处的平均值公式，
+
+    $$
+    \frac1{2\pi}\int_0^{2\pi}e^{1+e^{it}}\,\dd t=e .
+    $$
+
+    两边取实部，积分是${2\pi e\approx17.079}$。
 
 - id: p5
   tier: hard
   statement: |
     两个圆周都取逆时针方向。
 
-    （1）设$C_1$是圆周$|z-i|=1$，求$\oint_{C_1}\frac{e^z}{z^2+1}\,\dd z$。
+    （1）设$C_1$是圆周${|z-i|=1}$，求$\oint_{C_1}\frac{e^z}{z^2+1}\,\dd z$。
 
-    （2）设$C_2$是圆周$|z|=2$，求$\oint_{C_2}\frac{e^z}{z^2+1}\,\dd z$。
+    （2）设$C_2$是圆周${|z|=2}$，求$\oint_{C_2}\frac{e^z}{z^2+1}\,\dd z$。
   hints:
     - |
-      （1）只有$i$在$C_1$里面，把$\frac{e^z}{z+i}$当分子。
+      分母在$\pm i$处为$0$。先看它们各在不在圆里面。
+
+      （1）只有一个在里面。
+
+      （2）两个都在里面，要拆开。
     - |
-      （2）$\pm i$都在$C_2$里面，$\frac1{z^2+1}=\frac1{2i}\Bigl(\frac1{z-i}-\frac1{z+i}\Bigr)$。
+      （1）把$\frac{e^z}{z+i}$当分子。
+
+      （2）用${\frac1{z^2+1}=\frac1{2i}\Bigl(\frac1{z-i}-\frac1{z+i}\Bigr)}$。
     - |
-      （2）$e^i-e^{-i}=2i\sin1$。
+      （1）${z^2+1=(z-i)(z+i)}$。$-i$到圆心$i$的距离是$2$，在圆外。所以${f(z)=\frac{e^z}{z+i}}$在开圆盘${|z-i|<2}$上全纯。由柯西积分公式，
+
+      $$
+      \oint_{C_1}\frac{e^z}{z^2+1}\,\dd z=2\pi if(i)=2\pi i\cdot\frac{e^i}{2i}=\pi e^i .
+      $$
+
+      写开来是$\pi\cos1+i\pi\sin1$。
+
+      （2）$\pm i$到原点的距离都是$1$，都在$C_2$里面。拆开，
+
+      $$
+      \oint_{C_2}\frac{e^z}{z^2+1}\,\dd z=\frac1{2i}\Bigl(\oint_{C_2}\frac{e^z}{z-i}\,\dd z-\oint_{C_2}\frac{e^z}{z+i}\,\dd z\Bigr).
+      $$
+
+      $e^z$是整函数。由柯西积分公式，括号里的两项分别是$2\pi ie^i$和$2\pi ie^{-i}$。所以积分是${\pi(e^i-e^{-i})}$。
+
+      由欧拉公式（Euler's formula），${e^i-e^{-i}=2i\sin1}$，结果是$2\pi i\sin1$。
   reference: |
     （1）$-i$到$i$的距离是$2$，$f(z)=\frac{e^z}{z+i}$在开圆盘$|z-i|<2$上全纯。由柯西积分公式，积分是$2\pi if(i)=2\pi i\cdot\frac{e^i}{2i}$，即$\pi e^i=\pi\cos1+i\pi\sin1$。
 
@@ -99,20 +158,44 @@
 - id: p6
   tier: hard
   statement: |
-    设$f$在开圆盘$|z|<2$上全纯，在单位圆周$|z|=1$上处处$|f(z)|\le M$。
+    设$f$在开圆盘${|z|<2}$上全纯，在单位圆周上处处${|f(z)|\le M}$。
 
-    （1）证明：$|z|<1$时$|f(z)|\le\frac M{1-|z|}$。
+    （1）证明：${|z|<1}$时${|f(z)|\le\frac M{1-|z|}}$。
 
-    （2）证明$|f(0)|\le M$。
+    （2）证明${|f(0)|\le M}$。
 
-    （3）$f(z)=z^n$（$n\ge1$），$M$取$1$。（1）给出的$\bigl|f\bigl(\frac12\bigr)\bigr|$的界是多少？$\bigl|f\bigl(\frac12\bigr)\bigr|$实际是多少？
+    （3）取${f(z)=z^n}$（${n\ge1}$），${M=1}$。第（1）问给出的$\bigl|f\bigl(\frac12\bigr)\bigr|$的界是多少？它实际是多少？
   hints:
     - |
-      （1）用柯西积分公式写出$f(z)$，再用 ML 不等式。
+      （1）用柯西积分公式写出$f(z)$，再估计积分的大小。
+
+      （2）是第（1）问的特例。
+
+      （3）把${z=\frac12}$代进去，再直接算一次。
     - |
-      （1）单位圆周上$|\zeta-z|\ge|\zeta|-|z|$，即$|\zeta-z|\ge1-|z|$。
+      （1）用 ML 不等式。单位圆周上${|\zeta-z|\ge|\zeta|-|z|=1-|z|}$。
+
+      （2）取${z=0}$。
     - |
-      （2）在（1）里取$z=0$。
+      （1）设${|z|<1}$。由柯西积分公式，
+
+      $$
+      f(z)=\frac1{2\pi i}\oint_{|\zeta|=1}\frac{f(\zeta)}{\zeta-z}\,\dd\zeta .
+      $$
+
+      单位圆周上${|\zeta|=1}$，由三角不等式（triangle inequality），${|\zeta-z|\ge1-|z|}$，是正数。又${|f(\zeta)|\le M}$，所以被积函数的模不超过$\frac M{1-|z|}$。
+
+      圆周长$2\pi$。由 ML 不等式（ML inequality），
+
+      $$
+      |f(z)|\le\frac1{2\pi}\cdot\frac M{1-|z|}\cdot2\pi=\frac M{1-|z|}.
+      $$
+
+      （2）在第（1）问里取${z=0}$，得${|f(0)|\le M}$。
+
+      （3）界是${\frac1{1-\frac12}=2}$。实际上${\bigl|f\bigl(\frac12\bigr)\bigr|=2^{-n}}$，至多是$\frac12$，$n$越大越小。
+
+      这个界很粗，$z$靠近圆周时还会趋于无穷大。[平均值性质与最大模原理](lesson:math.complex-analysis.maximum-modulus)一节会证明，圆内处处${|f(z)|\le M}$。
   reference: |
     （1）由柯西积分公式，$f(z)=\frac1{2\pi i}\oint_{|\zeta|=1}\frac{f(\zeta)}{\zeta-z}\dd\zeta$。圆周上$|\zeta-z|\ge1-|z|>0$，被积函数的模不超过$\frac M{1-|z|}$；圆周长$2\pi$，由 ML 不等式，$|f(z)|\le\frac1{2\pi}\cdot\frac M{1-|z|}\cdot2\pi$，即$|f(z)|\le\frac M{1-|z|}$。
 
@@ -123,18 +206,46 @@
 - id: p7
   tier: thinking
   statement: |
-    （1）设$f$在开圆盘$|z|<2$上全纯，并且在单位圆周上$f(\zeta)=\bar\zeta$。用柯西积分公式求$f$在$|z|<1$里的值。
+    （1）设$f$在开圆盘${|z|<2}$上全纯，并且在单位圆周上${f(\zeta)=\bar\zeta}$。用柯西积分公式求$f$在${|z|<1}$里的值。
 
     （2）由此说明：这样的$f$不存在。
 
     （3）这说明全纯函数在圆周上的值有什么限制？
   hints:
     - |
-      （1）单位圆周上$\bar\zeta=\frac1\zeta$。
-    - |
-      （1）$z\ne0$时$\frac1{\zeta(\zeta-z)}=\frac1z\Bigl(\frac1{\zeta-z}-\frac1\zeta\Bigr)$；$z=0$时被积函数是$\frac1{\zeta^2}$。
-    - |
+      （1）单位圆周上，$\bar\zeta$可以换成什么？
+
       （2）$f$在圆周上的点处也连续。
+
+      （3）圆周上能不能随便给一个连续函数？
+    - |
+      （1）单位圆周上${\bar\zeta=\frac1\zeta}$。${z\ne0}$时，
+
+      $$
+      \frac1{\zeta(\zeta-z)}=\frac1z\Bigl(\frac1{\zeta-z}-\frac1\zeta\Bigr).
+      $$
+
+      ${z=0}$时要单独看，被积函数是$\frac1{\zeta^2}$。
+
+      （2）让$z$从圆内趋于$1$。
+    - |
+      （1）单位圆周上${\zeta\bar\zeta=1}$，所以${\bar\zeta=\frac1\zeta}$。由柯西积分公式，${|z|<1}$时
+
+      $$
+      f(z)=\frac1{2\pi i}\oint_{|\zeta|=1}\frac{\dd\zeta}{\zeta(\zeta-z)}.
+      $$
+
+      ${z\ne0}$时，把被积函数拆成$\frac1z\bigl(\frac1{\zeta-z}-\frac1\zeta\bigr)$。$z$和$0$都在圆内，两项的积分都是$2\pi i$，正好抵消。
+
+      ${z=0}$时，${\oint_{|\zeta|=1}\frac{\dd\zeta}{\zeta^2}=0}$。所以$f$在${|z|<1}$里恒为$0$。
+
+      （2）假如这样的$f$存在。它在$1$处全纯，所以连续。让$z$沿实轴（real axis）从圆内趋于$1$。函数值一直是$0$，所以${f(1)=0}$。
+
+      可按假设，${f(1)=\bar1=1}$。矛盾，所以这样的$f$不存在。
+
+      （3）圆周上的值不能随便给。用柯西积分公式，从圆周上的值可以算出圆内的值。圆内的值又要连续地接上圆周上给定的值，接不上，就没有这样的全纯函数。
+
+      $\bar\zeta$在圆周上连续，算出的圆内值却全是$0$，和圆周上的值接不上。所以光是连续还不够。
   reference: |
     （1）单位圆周上$\bar\zeta=\frac1\zeta$，所以$|z|<1$时$f(z)=\frac1{2\pi i}\oint_{|\zeta|=1}\frac{\dd\zeta}{\zeta(\zeta-z)}$。$z\ne0$时把被积函数拆成$\frac1z\Bigl(\frac1{\zeta-z}-\frac1\zeta\Bigr)$，$z$和$0$都在圆内，两项的积分都是$2\pi i$，相减为$0$；$z=0$时$\oint_{|\zeta|=1}\frac{\dd\zeta}{\zeta^2}=0$。所以$f$在$|z|<1$里恒为$0$。
 
@@ -145,18 +256,42 @@
 - id: p8
   tier: thinking
   statement: |
-    （1）实函数$u=0$和$v=1-x^2-y^2$在单位圆周上的值相同吗？在原点呢？
+    （1）看两个二元实函数：${u=0}$和${v=1-x^2-y^2}$。它们在单位圆周上的值相同吗？在原点呢？
 
-    （2）设$f$、$g$在开圆盘$|z|<2$上全纯，并且在单位圆周上$f=g$。证明$|z|<1$时$f(z)=g(z)$。
+    （2）设两个函数$f$、$g$都在开圆盘${|z|<2}$上全纯。它们在单位圆周上处处相等。证明：${|z|<1}$时${f(z)=g(z)}$。
 
     （3）把（1）里的$v$看成$z$的函数，柯西积分公式对它为什么不成立？
   hints:
     - |
-      （1）单位圆周上$x^2+y^2=1$。
+      （1）单位圆周上$x^2+y^2$是多少？
+
+      （2）考虑两个函数之差。
+
+      （3）看$v$是不是全纯。
     - |
+      （1）单位圆周上${x^2+y^2=1}$。
+
       （2）对$f-g$用柯西积分公式。
+
+      （3）${v=1-z\bar z}$。查柯西-黎曼方程（Cauchy-Riemann equations）在哪些点成立。
     - |
-      （3）$v=1-z\bar z$，看它是不是全纯。
+      （1）单位圆周上${x^2+y^2=1}$，所以${v=0}$，和$u$相同。原点处${u=0}$，${v=1}$，不同。
+
+      可见一般的二元实函数，圆里的值不由圆周上的值决定。这两个函数还可以任意次求偏导数，光滑也不管用。
+
+      （2）记${h=f-g}$，它在${|z|<2}$上全纯，在单位圆周上处处为$0$。由柯西积分公式，${|z|<1}$时
+
+      $$
+      h(z)=\frac1{2\pi i}\oint_{|\zeta|=1}\frac{h(\zeta)}{\zeta-z}\,\dd\zeta .
+      $$
+
+      右边的被积函数在圆周上处处为$0$，所以${h(z)=0}$，即${f(z)=g(z)}$。
+
+      （3）因为$v$不全纯。它的实部是$1-x^2-y^2$，虚部是$0$。柯西-黎曼方程要求${-2x=0}$、${-2y=0}$，只在原点成立。所以$v$在别的点都不复可导，在任何开集上都不全纯。
+
+      公式的证明从这里起就走不通。证明要$\frac{v(\zeta)-v(z)}{\zeta-z}$除一点外全纯，才能用[古尔萨定理](lesson:math.complex-analysis.goursat)一节的两个定理。
+
+      结论也确实不成立。$v$在单位圆周上是$0$，所以公式右边对圆内每一点都给出零。可${v(0)=1}$。
   reference: |
     （1）单位圆周上$x^2+y^2=1$，所以$v=0$，和$u$相同；原点处$u=0$，$v=1$，不同。实函数在圆内的值不由圆周上的值决定，即使它们可以任意次求偏导数。
 

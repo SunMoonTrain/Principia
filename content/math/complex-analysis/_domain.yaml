@@ -415,7 +415,7 @@ glossary:
     en: |
       cross-ratio
     brief: |
-      $(z,z_1,z_2,z_3)=\frac{(z-z_1)(z_2-z_3)}{(z-z_3)(z_2-z_1)}$；作为$z$的函数，它是把$z_1$、$z_2$、$z_3$映成$0$、$1$、$\infty$的分式线性变换。
+      $z_1$、$z_2$、$z_3$互不相同时，$(z,z_1,z_2,z_3)=\frac{(z-z_1)(z_2-z_3)}{(z-z_3)(z_2-z_1)}$；作为$z$的函数，它是把$z_1$、$z_2$、$z_3$映成$0$、$1$、$\infty$的分式线性变换。
     definedIn: math.complex-analysis.mobius
     anchor: def-cross-ratio
   - id: math.complex-analysis.cauchy-integral-formula
@@ -424,7 +424,7 @@ glossary:
     en: |
       Cauchy's integral formula
     brief: |
-      $f$在以$a$为圆心的开圆盘上全纯，$C_r$是其中的圆周$|\zeta-a|=r$，则对圆内的$z$，$f(z)=\frac1{2\pi i}\oint_{C_r}\frac{f(\zeta)}{\zeta-z}\dd\zeta$：圆内的值由圆周上的值决定。
+      $f$在以$a$为圆心的开圆盘上全纯，$C_r$是其中的圆周$|\zeta-a|=r$，取逆时针方向，则对圆内的$z$，$f(z)=\frac1{2\pi i}\oint_{C_r}\frac{f(\zeta)}{\zeta-z}\dd\zeta$：圆内的值由圆周上的值决定。
     definedIn: math.complex-analysis.cauchy-integral-formula
     anchor: thm-cauchy-formula
   - id: math.complex-analysis.morera-theorem
@@ -442,7 +442,7 @@ glossary:
     en: |
       Cauchy's integral formula for derivatives
     brief: |
-      $f$在以$a$为圆心的开圆盘上全纯，$C_r$是其中的圆周$|\zeta-a|=r$，则对圆内的$z$，$f^{(n)}(z)=\frac{n!}{2\pi i}\oint_{C_r}\frac{f(\zeta)}{(\zeta-z)^{n+1}}\dd\zeta$；全纯函数因此无穷次可导。
+      $f$在以$a$为圆心的开圆盘上全纯，$C_r$是其中的圆周$|\zeta-a|=r$，逆时针，则对圆内的$z$，$f^{(n)}(z)=\frac{n!}{2\pi i}\oint_{C_r}\frac{f(\zeta)}{(\zeta-z)^{n+1}}\dd\zeta$；$f$因此无穷次可导。
     definedIn: math.complex-analysis.higher-derivatives
     anchor: thm-higher-derivatives
   - id: math.complex-analysis.analytic-function
@@ -505,7 +505,7 @@ glossary:
     en: |
       maximum modulus principle
     brief: |
-      $f$在区域上全纯、$|f|$在区域里某点取到最大值，则$f$是常数；所以有界区域上$|f|$的最大值在边界上取到。
+      $f$在区域上全纯、$|f|$在区域里某点取到最大值，则$f$是常数；区域有界、$f$连同边界连续时，$|f|$的最大值在边界上取到。
     definedIn: math.complex-analysis.maximum-modulus
     anchor: thm-maximum-modulus
   - id: math.complex-analysis.order-of-zero

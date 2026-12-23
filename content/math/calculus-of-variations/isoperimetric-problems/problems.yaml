@@ -1,100 +1,161 @@
 - id: p1
   tier: easy
   statement: |
-    在$y(0)=y(1)=0$、$\int_0^1y\,\dd x=1$的条件下，求$J[y]=\int_0^1y'^2\,\dd x$的最小值。
+    在${y(0)=y(1)=0}$、${\int_0^1y\,\dd x=1}$的条件下，求${J[y]=\int_0^1y'^2\,\dd x}$的最小值。
   answer:
     type: number
     value: 12
   hints:
     - |
-      用乘子法则：$H=y'^2-\lambda y$，写出方程。
+      用乘子法则：${H=y'^2-\lambda y}$，写出方程。
     - |
-      方程是$-\lambda-2y''=0$，$y''=-\frac\lambda2$；用端点条件得$y=\frac\lambda4(x-x^2)$，再用约束定$\lambda$。
+      方程是${-\lambda-2y''=0}$，即${y''=-\frac\lambda2}$。用端点条件得${y=\frac\lambda4(x-x^2)}$，再用约束定$\lambda$。
     - |
-      $\int_0^1\frac\lambda4(x-x^2)\,\dd x=\frac{\lambda}{24}=1$，$\lambda=24$，$y=6(x-x^2)$，$J=\int_0^136(1-2x)^2\,\dd x=12$。
+      ${\int_0^1\frac\lambda4(x-x^2)\,\dd x=\frac{\lambda}{24}=1}$，所以${\lambda=24}$，${y=6(x-x^2)}$。最小值是${J=\int_0^136(1-2x)^2\,\dd x=12}$。
   solution: |
-    $H=y'^2-\lambda y$，方程$y''=-\frac\lambda2$，由$y(0)=y(1)=0$得$y=\frac\lambda4(x-x^2)$。约束给出$\frac{\lambda}{24}=1$，所以$y=6x(1-x)$，$J=\int_0^136(1-2x)^2\,\dd x=12$。像讲解例 1 那样展开，交叉项因约束而为零，可知这确实是最小值。
+    ${H=y'^2-\lambda y}$，方程是${y''=-\frac\lambda2}$。由${y(0)=y(1)=0}$得${y=\frac\lambda4(x-x^2)}$。约束给出${\frac{\lambda}{24}=1}$，所以${y=6x(1-x)}$，${J=\int_0^136(1-2x)^2\,\dd x=12}$。
+
+    像讲解例 1 那样展开$J[y+\eta]$，交叉项因约束而为零，所以这确实是最小值。
+
+    没有约束时，水平的直线使$J$为$0$。要围出面积$1$，曲线非鼓起来不可，$J$至少得升到$12$。
 
 - id: p2
   tier: easy
   statement: |
-    下面哪些是等周问题，即约束是一个积分？
+    下面哪些是等周问题，即约束是一个积分？只看约束的类型，要取极值的泛函含不含$y''$不管。
   answer:
     type: choice
     multiple: true
     options:
       - |
-        在$y(0)=y(1)=0$、$\int_0^1y^2\,\dd x=1$下，使$\int_0^1y'^2\,\dd x$最小
+        在${y(0)=y(1)=0}$、${\int_0^1y^2\,\dd x=1}$下，使$\int_0^1y'^2\,\dd x$最小
       - |
-        在$y(0)=0$、$y(1)=1$、$y(\frac12)=2$下，使$\int_0^1y'^2\,\dd x$最小
+        给定三个点上的值${y(0)=0}$、${y(1)=1}$、${y(\frac12)=2}$。在这些条件下，使$\int_0^1y'^2\,\dd x$最小
       - |
         曲线绕$x$轴转出的立体体积$\pi\int_a^by^2\,\dd x$固定，使旋转曲面（surface of revolution）的面积最小
       - |
-        在$y(x)\ge0$处处成立的条件下，使$\int_0^1\bigl(y'^2-y\bigr)\dd x$最小
+        在${y(x)\ge0}$处处成立的条件下，使$\int_0^1\bigl(y'^2-y\bigr)\dd x$最小
       - |
-        在$y(0)=y(1)=0$、$\int_0^1xy\,\dd x=1$下，使$\int_0^1y''^2\,\dd x$最小
+        在${y(0)=y(1)=0}$、${\int_0^1xy\,\dd x=1}$下，使$\int_0^1y''^2\,\dd x$最小
     value: [1, 3, 5]
   hints:
     - |
       看约束是不是「某个积分等于给定的值」。只在一个点上、或者在每一点上提的条件，不算积分约束。
     - |
-      B 是在$x=\frac12$这一个点上给定函数值；D 要求每一点都满足一个不等式。
+      选项 B 是在${x=\frac12}$这一个点上给定函数值。选项 D 要求每一点都满足一个不等式。
     - |
-      A（$\int y^2$）、C（体积是积分）、E（$\int xy$）是等周问题；B、D 不是。
+      选项 A 的约束是$\int_0^1y^2\,\dd x$，选项 C 的体积是积分，选项 E 的约束是$\int_0^1xy\,\dd x$，它们是等周问题。选项 B、D 不是。所以选 A、C、E。
   solution: |
-    A、C、E 的约束都形如$K[y]=\ell$，$K$是积分，是等周问题（E 的泛函含$y''$也一样，乘子法则照样用）。B 的条件只在一点上；D 的条件要在每一点上成立，是不等式形式的逐点约束，处理方法不同。
+    选项 A、C、E 的约束都是「某个积分等于给定的值」，是等周问题。选项 E 的泛函含$y''$，写出来的方程不同，约束仍配一个乘子。
+
+    选项 B 的条件只在一点上。选项 D 的条件要在每一点上成立，是不等式形式的逐点约束。两者的处理方法都不同。
+
+    所以选 A、C、E。
 
 - id: p3
   tier: medium
   statement: |
-    绳子两端在$(\pm1,0)$，长$\ell=\frac{\sqrt2}{2}\pi$，写成$y=y(x)\ge0$。求它和$x$轴围成的最大面积。
+    绳子两端在$(\pm1,0)$，长${\ell=\frac{\sqrt2}{2}\pi}$，写成${y=y(x)\ge0}$。求它和$x$轴围成的最大面积。（保留三位小数）
   answer:
     type: number
     value: pi/2-1
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      最优的曲线是过$(\pm1,0)$的圆弧。设圆心角为$2\alpha$、半径为$\lambda$，则$\lambda\sin\alpha=1$、$2\lambda\alpha=\ell$。
+      最优的曲线是过$(\pm1,0)$的圆弧。设圆心角为$2\alpha$、半径为$\lambda$。由弦长得${\lambda\sin\alpha=1}$，由弧长得${2\lambda\alpha=\ell}$。
     - |
-      试$\alpha=\frac\pi4$：$\lambda=\sqrt2$，$2\lambda\alpha=\frac{\sqrt2}{2}\pi$，正好。
+      试${\alpha=\frac\pi4}$：${\lambda=\sqrt2}$，${2\lambda\alpha=\frac{\sqrt2}{2}\pi}$，正好。
     - |
-      面积是扇形减去三角形：$\frac12\lambda^2(2\alpha-\sin2\alpha)=\frac\pi2-1\approx0.571$。
+      面积是扇形减去三角形：${\frac12\lambda^2(2\alpha-\sin2\alpha)=\frac\pi2-1\approx0.571}$。
   solution: |
-    最优曲线是圆弧。$\lambda\sin\alpha=1$、$2\lambda\alpha=\frac{\sqrt2}2\pi$的解是$\alpha=\frac\pi4$、$\lambda=\sqrt2$（$\frac{\alpha}{\sin\alpha}$递增，解唯一）。面积$\frac12\lambda^2(2\alpha-\sin2\alpha)=\frac\pi2-1$。
+    ${\ell\approx2.221}$小于$\pi$，绳子不到半圆那么长，最优的曲线是圆弧。
+
+    由弦长得${\lambda\sin\alpha=1}$，由弧长得${2\lambda\alpha=\frac{\sqrt2}2\pi}$。解是${\alpha=\frac\pi4}$，${\lambda=\sqrt2}$。$\frac{\alpha}{\sin\alpha}$递增，所以解只有这一个。
+
+    面积是${\frac12\lambda^2(2\alpha-\sin2\alpha)=\frac\pi2-1\approx0.571}$。
 
 - id: p4
   tier: medium
   statement: |
-    在$y(0)=y(1)=0$、$\int_0^1y\,\dd x=0$、$\int_0^1xy\,\dd x=1$的条件下，求$J[y]=\int_0^1y'^2\,\dd x$的最小值。
+    条件是${y(0)=y(1)=0}$、${\int_0^1y\,\dd x=0}$、${\int_0^1xy\,\dd x=1}$。求${J[y]=\int_0^1y'^2\,\dd x}$的最小值。
   answer:
     type: number
     value: 720
   hints:
     - |
-      两个积分约束，引入两个乘子：$H=y'^2-\lambda_1y-\lambda_2xy$。方程说明$y''$是$x$的一次函数，$y$是三次多项式。
+      两个积分约束，引入两个乘子：${H=y'^2-\lambda_1y-\lambda_2xy}$。方程说明$y''$是$x$的一次函数，$y$是次数不超过三的多项式。
     - |
-      满足$y(0)=y(1)=0$的三次多项式可以写成$y=x(1-x)(p+qx)$。用两个约束定出$p$、$q$。
+      满足${y(0)=y(1)=0}$、次数不超过三的多项式，可以写成${y=x(1-x)(p+qx)}$。用两个约束定出$p$、$q$。
     - |
-      $\int_0^1y\,\dd x=\frac p6+\frac q{12}=0$，所以$p=-\frac q2$，$y=q\,x(1-x)(x-\frac12)$；$\int_0^1xy\,\dd x=\frac{q}{120}=1$，$q=120$。$y'=120\bigl(-3x^2+3x-\frac12\bigr)$，$J=14400\int_0^1\bigl(-3x^2+3x-\frac12\bigr)^2\dd x=14400\cdot\frac1{20}=720$。
+      ${\int_0^1y\,\dd x=\frac p6+\frac q{12}=0}$，所以${p=-\frac q2}$，${y=q\,x(1-x)\bigl(x-\frac12\bigr)}$。再由${\int_0^1xy\,\dd x=\frac{q}{120}=1}$，得${q=120}$。
+
+      ${y'=120\bigl(-3x^2+3x-\frac12\bigr)}$，所以
+
+      $$
+      J=14400\int_0^1\Bigl(-3x^2+3x-\frac12\Bigr)^2\dd x=14400\cdot\frac1{20}=720 .
+      $$
   solution: |
-    $H=y'^2-\lambda_1y-\lambda_2xy$，方程$y''=-\frac{\lambda_1+\lambda_2x}{2}$，所以$y$是三次多项式，满足端点条件的写成$y=x(1-x)(p+qx)$。两个约束给出$p=-\frac q2$、$q=120$，即$y=120\,x(1-x)(x-\frac12)$，$J=720$。和例 1 一样展开，两个约束使交叉项为零，这是最小值。
+    ${H=y'^2-\lambda_1y-\lambda_2xy}$，方程是${y''=-\frac{\lambda_1+\lambda_2x}{2}}$，所以$y$是次数不超过三的多项式。满足端点条件的写成${y=x(1-x)(p+qx)}$。
+
+    两个约束给出${p=-\frac q2}$，${q=120}$。于是${y=120\,x(1-x)\bigl(x-\frac12\bigr)}$，算出${J=720}$。和例 1 一样展开，两个约束使交叉项为零，所以这是最小值。
+
+    例 1 只要求${\int_0^1xy\,\dd x=1}$，最小值是$45$。多了${\int_0^1y\,\dd x=0}$，曲线得先往下再往上，起伏大得多，最小值变成$45$的 16 倍。
 
 - id: p5
   tier: hard
   statement: |
-    把讲解里乘子法则的证明写完整。要说明：(1) 「$y$不是$K$的极值曲线」怎样保证能选出$\eta_2$；(2) 为什么可以用二元函数的拉格朗日乘数法，它要求什么条件；(3) $\lambda$为什么和$\eta_1$无关；(4) 怎样得到$H$的欧拉-拉格朗日方程。
+    把讲解里乘子法则的证明写完整。要说明：
+
+    （1）「$y$不是$K$的极值曲线」怎样保证能选出$\eta_2$。
+
+    （2）为什么可以用二元函数的拉格朗日乘数法，它要求什么条件。
+
+    （3）$\lambda$为什么和$\eta_1$无关。
+
+    （4）怎样得到$H$的欧拉-拉格朗日方程。
   hints:
     - |
-      (1) 若对所有$\eta$都有$\delta K[y;\eta]=0$，由基本引理，$y$就是$K$的极值曲线。
+      （1）要是对所有$\eta$都有${\delta K[y;\eta]=0}$，由基本引理能推出什么？
+
+      （2）拉格朗日乘数法要求约束函数的梯度在那一点不为零。这里的约束函数是$\psi$。
     - |
-      (2) $\varphi$、$\psi$关于$(\varepsilon_1,\varepsilon_2)$有连续的偏导数（在积分号下求导），$\psi(0,0)=0$，$\nabla\psi(0,0)\ne0$；$\varphi$限制在$\psi=0$上在原点取局部极值，因为这条曲线上的点对应满足约束、离$y$很近的容许函数。
+      （2）这两个函数在原点的偏导数，就是沿$\eta_1$、$\eta_2$的第一变分。还要说明，曲线${\psi=0}$上靠近原点的点，对应的正是满足约束、离$y$很近的容许函数。
+
+      （3）$\lambda$可以只由$\eta_2$那个方向定出来。
     - |
-      (3) $\lambda$由$\eta_2$那个方向定出：$\lambda=\frac{\delta J[y;\eta_2]}{\delta K[y;\eta_2]}$，选定$\eta_2$以后，对每个$\eta_1$都用同一个$\lambda$。(4) 于是$\delta J[y;\eta_1]-\lambda\delta K[y;\eta_1]=\int_a^b\bigl(H_y-\dv{}{x}H_{y'}\bigr)\eta_1\,\dd x=0$对所有$\eta_1$成立，由基本引理得方程。
+      （1）由第一变分的公式，对两端为零的$\eta$，
+
+      $$
+      \delta K[y;\eta]=\int_a^b\Bigl(G_y-\dv{}{x}G_{y'}\Bigr)\eta\,\dd x .
+      $$
+
+      假如它对每个$\eta$都为零，由基本引理，${G_y-\dv{}{x}G_{y'}\equiv0}$。这时$y$就是$K$的极值曲线，和假设矛盾。所以有$\eta_2$使${\delta K[y;\eta_2]\ne0}$。
+
+      （2）固定这个$\eta_2$，再任取两端为零的$\eta_1$。照讲解定义$\varphi$、$\psi$。$F$、$G$有连续的二阶偏导数，所以可以在积分号下求导，这两个函数有连续的偏导数。在原点处，
+
+      $$
+      \frac{\partial\varphi}{\partial\varepsilon_i}=\delta J[y;\eta_i] ,\qquad \frac{\partial\psi}{\partial\varepsilon_i}=\delta K[y;\eta_i] .
+      $$
+
+      $y$满足约束，所以${\psi(0,0)=0}$。又${\delta K[y;\eta_2]\ne0}$，$\psi$在原点的梯度不为零，这正是乘数法要求的条件。
+
+      曲线${\psi=0}$上的点，对应满足约束的容许函数。${(\varepsilon_1,\varepsilon_2)\to(0,0)}$时，它们连同导数一起趋于$y$。$y$是等周问题的局部极值，所以$\varphi$限制在这条曲线上，在原点取局部极值。乘数法给出$\lambda$，使${\nabla\varphi(0,0)=\lambda\nabla\psi(0,0)}$。
+
+      （3）看第二个分量：${\delta J[y;\eta_2]=\lambda\,\delta K[y;\eta_2]}$，所以${\lambda=\frac{\delta J[y;\eta_2]}{\delta K[y;\eta_2]}}$。右边没有$\eta_1$。$\eta_2$选定以后就不再动，所以对每个$\eta_1$，用的都是同一个$\lambda$。
+
+      （4）看第一个分量：${\delta J[y;\eta_1]-\lambda\,\delta K[y;\eta_1]=0}$。记${H=F-\lambda G}$，这就是
+
+      $$
+      \int_a^b\Bigl(H_y-\dv{}{x}H_{y'}\Bigr)\eta_1\,\dd x=0 .
+      $$
+
+      它对所有两端为零、导数连续的$\eta_1$成立，括号里是连续函数。由基本引理，${H_y-\dv{}{x}H_{y'}=0}$。
   reference: |
     (1) $\delta K[y;\eta]=\int_a^b\bigl(G_y-\dv{}{x}G_{y'}\bigr)\eta\,\dd x$。若它对所有两端为零的$\eta$都为零，由基本引理，$G_y-\dv{}{x}G_{y'}\equiv0$，$y$是$K$的极值曲线，与假设矛盾。所以有$\eta_2$使$\delta K[y;\eta_2]\ne0$。
 
     (2) 固定这个$\eta_2$，任取两端为零的$\eta_1$，令$\varphi(\varepsilon_1,\varepsilon_2)=J[y+\varepsilon_1\eta_1+\varepsilon_2\eta_2]$，$\psi(\varepsilon_1,\varepsilon_2)=K[y+\varepsilon_1\eta_1+\varepsilon_2\eta_2]-\ell$。$F$、$G$有连续的二阶偏导数，在积分号下求导可知$\varphi$、$\psi$有连续的偏导数，$\frac{\partial\varphi}{\partial\varepsilon_i}(0,0)=\delta J[y;\eta_i]$，$\frac{\partial\psi}{\partial\varepsilon_i}(0,0)=\delta K[y;\eta_i]$。$\psi(0,0)=0$，$\frac{\partial\psi}{\partial\varepsilon_2}(0,0)\ne0$，所以原点附近$\psi=0$是一条光滑曲线。
 
-    这条曲线上的点对应满足约束的容许函数，$(\varepsilon_1,\varepsilon_2)\to0$时它们离$y$越来越近（讲解的距离），所以$\varphi$限制在这条曲线上，在原点取局部极值。二元函数的拉格朗日乘数法（要求约束的梯度不为零）给出$\lambda$，使$\nabla\varphi(0,0)=\lambda\nabla\psi(0,0)$。
+    这条曲线上的点对应满足约束的容许函数，$(\varepsilon_1,\varepsilon_2)\to0$时它们离$y$越来越近（[泛函与变分问题](lesson:math.calculus-of-variations.functionals)里的距离），所以$\varphi$限制在这条曲线上，在原点取局部极值。二元函数的拉格朗日乘数法（要求约束的梯度不为零）给出$\lambda$，使$\nabla\varphi(0,0)=\lambda\nabla\psi(0,0)$。
 
     (3) 第二个分量给出$\lambda=\frac{\delta J[y;\eta_2]}{\delta K[y;\eta_2]}$，只依赖$\eta_2$，所以对所有$\eta_1$用的是同一个$\lambda$。
 
@@ -103,57 +164,151 @@
 - id: p6
   tier: hard
   statement: |
-    长为$\ell$的均匀链条两端挂在$(\pm a,0)$（$\ell>2a$，$y$轴向上），平衡时重力势能$\int y\sqrt{1+y'^2}\,\dd x$（差一个正的常数因子）最小。证明链条的形状是悬链线$y=\lambda+c\cosh\frac xc$，并写出确定$c$的方程。可以直接用[贝尔特拉米恒等式与最速降线](lesson:math.calculus-of-variations.beltrami-identity)里肥皂膜（soap film）问题的解法。
+    长为$\ell$的均匀链条，两端挂在$(\pm a,0)$，${\ell>2a}$。$y$轴向上，平衡时重力势能最小，它是$\int_{-a}^ay\sqrt{1+y'^2}\,\dd x$乘一个正的常数。
+
+    证明链条的形状是悬链线${y=\lambda+c\cosh\frac xc}$（${c>0}$），并写出确定$c$的方程。可以直接用[贝尔特拉米恒等式与最速降线](lesson:math.calculus-of-variations.beltrami-identity)里肥皂膜（soap film）问题的解法。
   hints:
     - |
-      这是等周问题：$F=y\sqrt{1+y'^2}$，$G=\sqrt{1+y'^2}$，$H=(y-\lambda)\sqrt{1+y'^2}$。
+      这是等周问题：${F=y\sqrt{1+y'^2}}$，${G=\sqrt{1+y'^2}}$，写出$H$。
     - |
-      令$u=y-\lambda$，$H=u\sqrt{1+u'^2}$，和肥皂膜问题的被积函数一模一样，而且不含$x$，可以用贝尔特拉米恒等式（Beltrami identity）。
+      令${u=y-\lambda}$，则${H=u\sqrt{1+u'^2}}$，和肥皂膜问题的被积函数一模一样。它不含$x$，可以用贝尔特拉米恒等式（Beltrami identity）。
     - |
-      $u=c\cosh\frac{x-x_0}{c}$，由对称$x_0=0$，所以$y=\lambda+c\cosh\frac xc$。链长${\int_{-a}^a\cosh\frac xc\,\dd x=2c\sinh\frac ac=\ell}$定出$c$，再由$y(a)=0$得$\lambda=-c\cosh\frac ac$。
-  reference: |
-    势能$J=\int y\sqrt{1+y'^2}\,\dd x$，约束$K=\int\sqrt{1+y'^2}\,\dd x=\ell$。$y$不是$K$的极值曲线（$\ell>2a$，曲线不是直线），由乘子法则，$y$满足$H=(y-\lambda)\sqrt{1+y'^2}$的方程。令$u=y-\lambda$，$u'=y'$，$H=u\sqrt{1+u'^2}$，正是肥皂膜问题的被积函数，它不含$x$。由贝尔特拉米恒等式，$\frac{u}{\sqrt{1+u'^2}}=c$，解得$u=c\cosh\frac{x-x_0}{c}$（常函数不是方程的解，见那一节）。
+      **列方程**：约束是${\int_{-a}^a\sqrt{1+y'^2}\,\dd x=\ell}$。${\ell>2a}$，所以曲线不是直线，不是长度的极值曲线，乘子法则适用。${H=(y-\lambda)\sqrt{1+y'^2}}$。
 
-    两端在同一高度，由对称$x_0=0$，$y=\lambda+c\cosh\frac xc$：一条悬链线，开口向上，最低点在$x=0$。约束：$\int_{-a}^{a}\sqrt{1+\sinh^2\frac xc}\,\dd x=\int_{-a}^{a}\cosh\frac xc\,\dd x=2c\sinh\frac ac=\ell$。$\frac{\sinh t}{t}$在$t>0$上从$1$严格增到无穷，所以$\ell>2a$时这个方程对$c$恰有一个正解。再由$y(\pm a)=0$得$\lambda=-c\cosh\frac ac$。
+      令${u=y-\lambda}$，则${u'=y'}$，${H=u\sqrt{1+u'^2}}$。它不含$x$，由贝尔特拉米恒等式，
+
+      $$
+      H-u'H_{u'}=\frac{u}{\sqrt{1+u'^2}}=c .
+      $$
+
+      **解方程**：$c$不会是$0$，否则${u\equiv0}$，曲线是直线。常函数${u\equiv c}$也满足上式，但它同样是直线，长度只有$2a$。排除这两种，照肥皂膜问题的解法，得${u=c\cosh\frac{x-x_0}{c}}$。
+
+      两端一样高，${y(-a)=y(a)}$，所以${\cosh\frac{a+x_0}{c}=\cosh\frac{a-x_0}{c}}$，只能${x_0=0}$。于是${y=\lambda+c\cosh\frac xc}$。
+
+      **定符号**：${c<0}$的曲线开口向下，中间拱起来。它是${c>0}$那一条对$x$轴的镜像，两端相同，也一样长。可拱起来的在$x$轴上方，势能是正的，垂下来的势能是负的。
+
+      所以取${c>0}$，最低点在${x=0}$。
+
+      **定常数**：${y'=\sinh\frac xc}$，${\sqrt{1+y'^2}=\cosh\frac xc}$，所以链长给出
+
+      $$
+      \int_{-a}^a\cosh\frac xc\,\dd x=2c\sinh\frac ac=\ell .
+      $$
+
+      这就是确定$c$的方程。令${t=\frac ac}$，它变成${\frac{\sinh t}{t}=\frac{\ell}{2a}}$。左边在${t>0}$上从$1$严格增到无穷，右边大于$1$，所以恰有一个正解。再由${y(a)=0}$，得${\lambda=-c\cosh\frac ac}$。
+  reference: |
+    势能$J=\int y\sqrt{1+y'^2}\,\dd x$，约束$K=\int\sqrt{1+y'^2}\,\dd x=\ell$。$y$不是$K$的极值曲线（$\ell>2a$，曲线不是直线），由乘子法则，$y$满足$H=(y-\lambda)\sqrt{1+y'^2}$的方程。令$u=y-\lambda$，$u'=y'$，$H=u\sqrt{1+u'^2}$，正是肥皂膜问题的被积函数，它不含$x$。由贝尔特拉米恒等式，$\frac{u}{\sqrt{1+u'^2}}=c$。$c=0$时$u\equiv0$是直线，不合。$c\ne0$时解得$u=c\cosh\frac{x-x_0}{c}$（常函数不是方程的解，见那一节）。
+
+    两端在同一高度，$\cosh$是偶函数，在$[0,+\infty)$上严格递增，所以$|a+x_0|=|a-x_0|$，$x_0=0$，$y=\lambda+c\cosh\frac xc$。$c<0$的一条是$c>0$那一条对$x$轴的镜像，势能是相反数，是最大不是最小，所以取$c>0$：一条悬链线，开口向上，最低点在$x=0$。
+
+    约束：$\int_{-a}^{a}\sqrt{1+\sinh^2\frac xc}\,\dd x=\int_{-a}^{a}\cosh\frac xc\,\dd x=2c\sinh\frac ac=\ell$。$\frac{\sinh t}{t}$在$t>0$上从$1$严格增到无穷，所以$\ell>2a$时这个方程对$c$恰有一个正解。再由$y(\pm a)=0$得$\lambda=-c\cosh\frac ac$。答案没有讨论$c$的符号，扣一点即可。
 
     乘子在这里的作用是把高度平移了$\lambda$：链条和肥皂膜的被积函数只差这一步平移，所以都是悬链线。
 
 - id: p7
   tier: thinking
   statement: |
-    讲解解决的是狄多问题：曲线两端在一条直线（海岸）上。怎样由它推出「周长一定的闭曲线中，圆围成的面积最大」？反过来，「面积一定的闭曲线中，圆的周长最短」和它是什么关系？这两个说法常合写成等周不等式（isoperimetric inequality）$L^2\ge4\pi A$，等号何时成立？
+    讲解解决的是狄多问题：曲线两端在一条直线（海岸）上。
+
+    （1）怎样由它推出「周长一定的闭曲线中，圆围成的面积最大」？
+
+    （2）反过来，「面积一定的闭曲线中，圆的周长最短」和它是什么关系？
+
+    （3）这两个说法常合写成等周不等式（isoperimetric inequality）${L^2\ge4\pi A}$，$L$是周长，$A$是面积。等号何时成立？
   hints:
     - |
       取一条把闭曲线的周长平分的直线，它把闭曲线分成两段，每一段和这条直线组成一个狄多问题。
     - |
-      若某一半围出的面积比另一半小，把大的那一半对这条直线作镜像，换掉小的那一半，周长不变、面积不减。所以只需考虑关于这条直线对称的情形，每一半是一个狄多问题，最优的是半圆。
-    - |
-      两半各是半圆时合起来是圆，所以周长$L$一定时面积不超过$\frac{L^2}{4\pi}$，即$L^2\ge4\pi A$。反过来，面积$A$一定时，周长不小于$2\sqrt{\pi A}$，同一个不等式换个方向读。等号只对圆成立。严格的证明还要说明最优的闭曲线存在，这一步不平凡（[直接方法与里茨近似](lesson:math.calculus-of-variations.direct-methods)）；上面的论证只说明「如果有最优的，它就是圆」。
-  reference: |
-    取一条把闭曲线周长平分的直线（这样的直线总存在）。它把闭曲线分成两段，每段长$\frac L2$，各和这条直线围成一块面积$A_1$、$A_2$。若$A_1\ge A_2$，把第一段对这条直线作镜像，代替第二段，得到一条周长仍为$L$、面积为$2A_1\ge A_1+A_2$的闭曲线。
+      每一段长${s=\frac L2}$，两端的距离没有限制，可以自由选。两端取定时最优的是圆弧，设圆心角是$2\alpha$，则半径是$\frac{s}{2\alpha}$，面积是
 
-    所以只需考虑关于这条直线对称的曲线，每一半都是一个两端在直线上、长$\frac L2$的狄多问题，而端点之间的距离也可以自由选：最优的是以端点连线为直径的半圆（端点距离自由时，取弦使圆弧恰为半圆，这和讲解的乘子法则一致：半径$\lambda$由弧长定）。两个半圆合成一个圆，所以$A\le\frac{L^2}{4\pi}$。
+      $$
+      \frac{s^2(2\alpha-\sin2\alpha)}{8\alpha^2} .
+      $$
+
+      哪个$\alpha$使它最大？
+    - |
+      （1）先看凸的闭曲线。有凹进去的地方时，用线段把凹口封上，周长不增，面积不减，所以只比较凸的就够了。
+
+      取曲线上的两点$P$、$Q$把周长平分，直线$PQ$把图形分成两块。每一块由一段长${s=\frac L2}$的曲线和线段$PQ$围成，正是一个狄多问题。$P$、$Q$的距离取定时，最好的是圆弧。
+
+      再比较不同的距离。圆心角为$2\alpha$的圆弧，半径是$\frac{s}{2\alpha}$。令${t=2\alpha}$，面积是${S(t)=\frac{s^2(t-\sin t)}{2t^2}}$，${0<t<2\pi}$。求导整理得
+
+      $$
+      S'(t)=\frac{s^2}{t^3}\cos\frac t2\Bigl(2\sin\frac t2-t\cos\frac t2\Bigr) .
+      $$
+
+      括号里是正的。${0<t<\pi}$时，用${\tan\frac t2>\frac t2}$。${\pi\le t<2\pi}$时，$\sin\frac t2$是正的，$\cos\frac t2$不是正的。
+
+      所以$S'$和$\cos\frac t2$同号，面积先增大，过了${t=\pi}$就减小。最好的是半圆，面积是$\frac{s^2}{2\pi}$。女王要是能挪动绳子的两端，也该围成半圆。
+
+      所以每一块的面积不超过${\frac{1}{2\pi}\bigl(\frac L2\bigr)^2=\frac{L^2}{8\pi}}$，两块合起来${A\le\frac{L^2}{4\pi}}$。周长为$L$的圆，面积正是$\frac{L^2}{4\pi}$。
+
+      （2）它们是同一个不等式${L^2\ge4\pi A}$，换个方向读。固定$L$，面积不超过$\frac{L^2}{4\pi}$。固定$A$，周长不小于$2\sqrt{\pi A}$。取到这两个界的都是圆。
+
+      （3）凸的曲线取等号，要求两块都是半圆，而且直径都是$PQ$，合起来就是圆。有凹口的曲线封上以后，面积变大，周长变短，所以它自己取不到等号。因此等号只对圆成立。
+
+      这个论证还有缺口。「两端取定时圆弧最好」这一步，讲解只对不到半圆、能写成${y=y(x)}$的曲线证过。别的情形只写了结论。
+
+      另一条路是先证明最优的闭曲线存在，再用必要条件认出它是圆。存在性这一步不平凡，见[直接方法与里茨近似](lesson:math.calculus-of-variations.direct-methods)。
+  reference: |
+    先把凹口封上（取凸包），周长不增、面积不减，所以只看凸的闭曲线。取曲线上把周长平分的两点，过它们的直线把图形分成两块，每块由长$s=\frac L2$的曲线和一条弦围成。
+
+    弦长取定时，由讲解，最优的是圆弧。弦长可以自由选：圆心角为$2\alpha$时半径是$\frac s{2\alpha}$，面积是$\frac{s^2(2\alpha-\sin2\alpha)}{8\alpha^2}$，在$\alpha=\frac\pi2$处最大，最大值$\frac{s^2}{2\pi}$，所以最优的是半圆。取$s=\frac L2$，两块合起来$A\le2\cdot\frac{1}{2\pi}\cdot\frac{L^2}{4}=\frac{L^2}{4\pi}$。用镜像说明「只需考虑对称的曲线」也对，但仍要比较不同的弦长。
 
     「面积一定、周长最短」是同一个不等式$L^2\ge4\pi A$换个方向读：固定$A$，周长不小于$2\sqrt{\pi A}$。两个问题的乘子互为倒数，最优曲线都是圆。等号只对圆成立。
 
-    这个论证的缺口：它默认最优的曲线存在。施泰纳（Jakob Steiner）当年的论证正缺了这一步，后来魏尔斯特拉斯（Karl Weierstrass）等人给出了严格的证明。变分法的必要条件只能告诉我们「如果有最优解，它是什么样」，存在性要另外证明，见[直接方法与里茨近似](lesson:math.calculus-of-variations.direct-methods)。
+    这个论证的缺口：两端取定时圆弧最优，讲解只对$\ell<\pi a$、能写成$y=y(x)$的曲线证明了。施泰纳（Jakob Steiner）当年用几何办法证明「不是圆就能改进」，默认了最优的曲线存在，后来魏尔斯特拉斯（Karl Weierstrass）等人给出了严格的证明。必要条件只能告诉我们「如果有最优解，它是什么样」，存在性要另外证明，见[直接方法与里茨近似](lesson:math.calculus-of-variations.direct-methods)。答案指出「存在性要另证」或「讲解没有证全」之一即可。
 
 - id: p8
   tier: thinking
   statement: |
-    乘子$\lambda$有没有意义？在 p1 里把约束换成$\int_0^1y\,\dd x=m$，算出最小值$J^*(m)$和乘子$\lambda(m)$，比较$\dv{J^*}{m}$和$\lambda$。狄多问题里$\lambda$是圆弧的半径，它和最大面积$A^*(\ell)$随绳长$\ell$的变化率有什么关系？为什么会这样？
+    乘子$\lambda$有没有意义？
+
+    （1）在第 1 题里把约束换成${\int_0^1y\,\dd x=m}$，算出最小值$J^*(m)$和乘子$\lambda(m)$。再比较$\dv{J^*}{m}$和$\lambda$。
+
+    （2）狄多问题里$\lambda$是圆弧的半径。它和最大面积$A^*(\ell)$随绳长$\ell$的变化率有什么关系？
+
+    （3）为什么会这样？
   hints:
     - |
-      p1 的解法对一般的$m$照样成立：$y=\frac\lambda4(x-x^2)$，约束给出$\lambda=24m$。
+      （1）第 1 题的解法对一般的$m$照样成立。
+
+      （2）把$A^*$和$\ell$都写成$\alpha$的函数。两端的距离$2a$不变。
     - |
-      $J^*(m)=\int_0^1(6m)^2(1-2x)^2\,\dd x=12m^2$，$\dv{J^*}{m}=24m=\lambda$。狄多问题里也有$\dv{A^*}{\ell}=\lambda$：绳子加长一点，面积的增加量约为半径乘加长的长度。
+      （1）${y=\frac\lambda4(x-x^2)}$。由约束得出$\lambda$和$m$的关系，再算$J^*(m)$。
+
+      （2）${A^*=\frac12\lambda^2(2\alpha-\sin2\alpha)}$，${\ell=2\lambda\alpha}$，${\lambda\sin\alpha=a}$。
+
+      （3）记约束值为$\ell$时的解为$y_\ell$。把$J[y_\ell]$和${K[y_\ell]=\ell}$都对$\ell$求导，再用乘子法则。
     - |
-      一般地，$J^*(\ell)=J[y_\ell]$，$y_\ell$是约束值为$\ell$时的解。对$\ell$求导：$\dv{J^*}{\ell}=\delta J[y_\ell;\dot y]$，$\dot y=\frac{\partial y_\ell}{\partial\ell}$；而对$K[y_\ell]=\ell$求导得$\delta K[y_\ell;\dot y]=1$。乘子法则说$\delta J=\lambda\,\delta K$（在$\dot y$方向也成立，它的端点条件是零），所以$\dv{J^*}{\ell}=\lambda$。乘子是最优值对约束的「价格」，经济学里叫影子价格（shadow price）。
+      （1）${y=\frac\lambda4(x-x^2)}$，约束给出${\frac\lambda{24}=m}$。所以${\lambda=24m}$，${y=6m(x-x^2)}$，
+
+      $$
+      J^*(m)=\int_0^136m^2(1-2x)^2\,\dd x=12m^2 ,\qquad \dv{J^*}{m}=24m=\lambda .
+      $$
+
+      两者相等。
+
+      （2）${\lambda=\frac a{\sin\alpha}}$，所以${\dv{\lambda}{\alpha}=-\lambda\cot\alpha}$。代进${\ell=2\lambda\alpha}$和${A^*=\lambda^2(\alpha-\sin\alpha\cos\alpha)}$，求导整理得
+
+      $$
+      \dv{\ell}{\alpha}=2\lambda(1-\alpha\cot\alpha) ,\qquad \dv{A^*}{\alpha}=2\lambda^2(1-\alpha\cot\alpha) .
+      $$
+
+      ${0<\alpha<\pi}$时${1-\alpha\cot\alpha>0}$，相除得${\dv{A^*}{\ell}=\lambda}$。绳子加长一点点，多围出的面积约是半径乘加长的长度。
+
+      （3）记约束值为$\ell$时的解为$y_\ell$，设它随约束值光滑地变。再记${\dot y=\frac{\partial y_\ell}{\partial\ell}}$。端点是固定的，所以$\dot y$在两端为零。
+
+      ${J^*(\ell)=J[y_\ell]}$，对$\ell$求导得${\dv{J^*}{\ell}=\delta J[y_\ell;\dot y]}$。约束${K[y_\ell]=\ell}$两边对$\ell$求导，得${\delta K[y_\ell;\dot y]=1}$。
+
+      乘子法则说，对每个两端为零的$\eta$都有${\delta J[y_\ell;\eta]=\lambda\,\delta K[y_\ell;\eta]}$。取${\eta=\dot y}$，就得${\dv{J^*}{\ell}=\lambda}$。
+
+      所以乘子是最优值对约束值的变化率：约束值改变一点点，最优值的改变约是它的$\lambda$倍。它像是约束的「价格」，经济学里叫影子价格（shadow price）。
   reference: |
-    p1 推广：$y=\frac\lambda4(x-x^2)$，约束$\frac{\lambda}{24}=m$，所以$\lambda=24m$，$y=6m(x-x^2)$，$J^*(m)=12m^2$，$\dv{J^*}{m}=24m=\lambda$。
+    第 1 题推广：$y=\frac\lambda4(x-x^2)$，约束$\frac{\lambda}{24}=m$，所以$\lambda=24m$，$y=6m(x-x^2)$，$J^*(m)=12m^2$，$\dv{J^*}{m}=24m=\lambda$。
 
-    狄多问题：$\dv{A^*}{\ell}=\lambda$，即最大面积对绳长的变化率等于圆弧的半径。这可以用$A^*=\frac12\lambda^2(2\alpha-\sin2\alpha)$、$\ell=2\lambda\alpha$、$\lambda\sin\alpha=a$直接求导验证。
+    狄多问题：$\dv{A^*}{\ell}=\lambda$，即最大面积对绳长的变化率等于圆弧的半径。这可以用$A^*=\frac12\lambda^2(2\alpha-\sin2\alpha)$、$\ell=2\lambda\alpha$、$\lambda\sin\alpha=a$直接求导验证：$\dv{\lambda}{\alpha}=-\lambda\cot\alpha$，$\dv{\ell}{\alpha}=2\lambda(1-\alpha\cot\alpha)$，$\dv{A^*}{\alpha}=2\lambda^2(1-\alpha\cot\alpha)$。
 
-    一般的理由：设约束值为$\ell$时的解$y_\ell$光滑地依赖$\ell$，记$\dot y=\frac{\partial y_\ell}{\partial\ell}$，它在两端为零（端点固定）。$J^*(\ell)=J[y_\ell]$，所以$\dv{J^*}{\ell}=\delta J[y_\ell;\dot y]$；对$K[y_\ell]=\ell$求导得$\delta K[y_\ell;\dot y]=1$。乘子法则给出$\delta J[y_\ell;\eta]=\lambda\,\delta K[y_\ell;\eta]$对所有两端为零的$\eta$成立，取$\eta=\dot y$，得$\dv{J^*}{\ell}=\lambda$。
+    一般的理由：设约束值为$\ell$时的解$y_\ell$光滑地依赖$\ell$，记$\dot y=\frac{\partial y_\ell}{\partial\ell}$，它在两端为零（端点固定）。$J^*(\ell)=J[y_\ell]$，所以$\dv{J^*}{\ell}=\delta J[y_\ell;\dot y]$。对$K[y_\ell]=\ell$求导得$\delta K[y_\ell;\dot y]=1$。乘子法则给出$\delta J[y_\ell;\eta]=\lambda\,\delta K[y_\ell;\eta]$对所有两端为零的$\eta$成立，取$\eta=\dot y$，得$\dv{J^*}{\ell}=\lambda$。
 
-    这就是乘子的意义：约束放松一个单位，最优值改变$\lambda$。有限维的拉格朗日乘数法里乘子也有同样的意义，经济学里称为影子价格（shadow price）。
+    这就是乘子的意义：约束值改变一点点，最优值的改变约是它的$\lambda$倍。有限维的拉格朗日乘数法里乘子也有同样的意义，经济学里称为影子价格（shadow price）。

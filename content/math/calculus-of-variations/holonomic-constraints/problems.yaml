@@ -1,19 +1,22 @@
 - id: p1
   tier: easy
   statement: |
-    在半径为$1$的圆柱面$x^2+y^2=1$上，求从$(1,0,0)$到$(-1,0,2)$的最短路径的长度。
+    在圆柱面${x^2+y^2=1}$上，求从$(1,0,0)$到$(-1,0,2)$的最短路径的长度。（保留三位小数）
   answer:
     type: number
     value: sqrt(pi^2+4)
+  tolerance: { abs: 0.0005 }
   hints:
     - |
       把圆柱面沿一条母线剪开展平，长度不变，最短路径变成平面上的直线段。
     - |
-      两点在圆柱上相差半圈，展开后横向相差弧长$\pi\cdot1=\pi$（往哪边绕都一样），纵向相差$2$。
+      两点在圆柱上相差半圈，展开后横向相差半圈的弧长$\pi$，往哪边绕都一样。纵向相差$2$。
     - |
-      长度$\sqrt{\pi^2+2^2}=\sqrt{\pi^2+4}\approx3.724$。
+      长度是${\sqrt{\pi^2+2^2}=\sqrt{\pi^2+4}\approx3.724}$。
   solution: |
-    展开以后，横向距离是半圈的弧长$\pi$，纵向距离是$2$，最短路径长$\sqrt{\pi^2+4}\approx3.724$。往左、往右绕半圈的两条螺旋线一样长，都是最短的；绕得更多的螺旋线也是测地线，但更长。
+    展开以后，横向距离是半圈的弧长$\pi$，纵向距离是$2$。最短路径展开后是直线段，长${\sqrt{\pi^2+4}\approx3.724}$。
+
+    往左、往右绕半圈的两条螺旋线一样长，都是最短的。
 
 - id: p2
   tier: easy
@@ -38,57 +41,125 @@
     - |
       :term[完整约束]{id="math.calculus-of-variations.holonomic-constraint"}是每一点都要成立、不含导数的方程。
     - |
-      B 是一个积分等于定值，整条曲线只有一个条件；D 含导数$y'$。
+      B 是一个积分等于定值，整条曲线只有一个条件。D 含导数$y'$。
     - |
-      A、C、E 不含导数、每一点都要满足，是:term[完整约束]{id="math.calculus-of-variations.holonomic-constraint"}；B 是积分约束，D 含导数，都不是。
+      A、C、E 不含导数，每一点都要满足，是:term[完整约束]{id="math.calculus-of-variations.holonomic-constraint"}。B 是积分约束，D 含导数，都不是。选 A、C、E。
   solution: |
-    A、C、E 只涉及$x,y,z$本身，每一点各有一个条件，是:term[完整约束]{id="math.calculus-of-variations.holonomic-constraint"}（曲线落在一张曲面上）。B 是积分约束，整条曲线只有一个条件；D 含导数，限制的是方向而不是位置，也不是完整约束。
+    A、C、E 只涉及$x$、$y$、$z$本身，每一点各有一个条件，是:term[完整约束]{id="math.calculus-of-variations.holonomic-constraint"}。它们说的都是曲线落在一张曲面上。
+
+    B 是积分约束，整条曲线只有一个条件。D 含导数，限制的是方向，不是位置。两个都不是完整约束。所以选 A、C、E。
 
 - id: p3
   tier: medium
   statement: |
-    圆锥面（cone）$z=\sqrt{x^2+y^2}$上，$A$、$B$两点都在高度$z=1$的那一圈上，位置正好相对（从上往下看相差$180^\circ$）。求圆锥面上连接它们的最短路径的长度。
+    圆锥面（cone）${z=\sqrt{x^2+y^2}}$上有两点$A$、$B$。它们都在高度${z=1}$的那一圈上，位置正好相对，从上往下看相差$180^\circ$。求圆锥面上连接它们的最短路径的长度。（保留三位小数）
   answer:
     type: number
     value: 2*sqrt(2)*sin(pi/(2*sqrt(2)))
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      圆锥面也可以沿一条母线剪开展平，得到一个扇形（circular sector），长度不变。最短路径展开后是直线段（在扇形里放得下的话）。
+      圆锥面也可以沿一条母线剪开展平，得到一个扇形（circular sector），长度不变。只要直线段在扇形里放得下，最短路径展开后就是直线段。
     - |
-      顶点到$A$的母线长$\rho=\sqrt2$。高度$1$的那一圈周长$2\pi$，展开后是半径$\sqrt2$的圆弧，所以那一圈上相差半圈（弧长$\pi$）的两点，展开后对顶点张的角是$\frac{\pi}{\sqrt2}$。
+      顶点到$A$的母线长$\sqrt2$，展开后那一圈是半径$\sqrt2$的圆弧。
+
+      那一圈原来的半径是$1$，两点相差半圈，弧长是$\pi$。所以展开后，两点对顶点张的角是$\frac{\pi}{\sqrt2}$。
     - |
-      张角$\frac{\pi}{\sqrt2}\approx2.22$小于$\pi$，线段在扇形里。它是半径$\sqrt2$、圆心角$\frac{\pi}{\sqrt2}$的弦（chord），长$2\sqrt2\sin\frac{\pi}{2\sqrt2}\approx2.534$，比沿那一圈走的$\pi$短。
+      张角${\frac{\pi}{\sqrt2}\approx2.22}$小于$\pi$，直线段在扇形里。它是半径$\sqrt2$的圆里对着这个圆心角的弦（chord），长
+
+      $$
+      2\sqrt2\,\sin\frac{\pi}{2\sqrt2}\approx2.534 .
+      $$
+
+      它比沿那一圈走的$\pi$短。
   solution: |
-    沿一条母线剪开，圆锥面展成一个扇形，母线长$\rho=\sqrt2$。$A$、$B$所在那一圈的半径是$1$，相差半圈的弧长是$\pi$，展开后对顶点张角$\frac{\pi}{\sqrt2}\approx2.22$，小于$\pi$，所以连接它们的线段在扇形内。最短路径长$2\sqrt2\sin\frac{\pi}{2\sqrt2}\approx2.534$，往两边绕一样长。
+    选一条不挡路的母线剪开，圆锥面展成一个扇形，母线长$\sqrt2$。
+
+    两点所在那一圈的半径是$1$，相差半圈的弧长是$\pi$。展开后，两点对顶点的张角是${\frac{\pi}{\sqrt2}\approx2.22}$。它小于$\pi$，所以连接它们的线段在扇形内。
+
+    最短路径的长度是
+
+    $$
+    2\sqrt2\,\sin\frac{\pi}{2\sqrt2}\approx2.534 .
+    $$
+
+    往两边绕一样长。它比沿那一圈走的$\pi$短，也比经过顶点走的${2\sqrt2\approx2.828}$短。最短的路往顶点那边靠一点，又不到顶点。
 
 - id: p4
   tier: medium
   statement: |
-    单位球面上，$A$在北纬$60^\circ$、经度$0^\circ$，$B$在北纬$60^\circ$、东经$90^\circ$。求两点之间在球面上的最短距离。
+    单位球面上，$A$、$B$两点都在北纬$60^\circ$。$A$的经度是零度，$B$在东经$90^\circ$。求两点之间在球面上的最短距离。（保留三位小数）
   answer:
     type: number
     value: acos(3/4)
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      最短路径是过两点的大圆的劣弧（minor arc），长度等于两点对球心张的角（半径为$1$）。
+      最短路径是过两点的大圆的劣弧（minor arc）。球的半径是$1$，所以弧长等于两点对球心张的角。
     - |
-      $A=(\cos60^\circ,0,\sin60^\circ)$，$B=(0,\cos60^\circ,\sin60^\circ)$，用点积求夹角。
+      写出两点的坐标${A=(\cos60^\circ,\,0,\,\sin60^\circ)}$和${B=(0,\,\cos60^\circ,\,\sin60^\circ)}$，用点积求夹角。
     - |
-      $A\cdot B=\sin^260^\circ=\frac34$，张角$\arccos\frac34\approx0.7227$。沿纬线（parallel）走要$\frac\pi2\cdot\cos60^\circ=\frac\pi4\approx0.785$，更长。
+      点积是${A\cdot B=\sin^260^\circ=\frac34}$，所以距离是${\arccos\frac34\approx0.723}$。
+
+      沿纬线（parallel）走要${\frac\pi2\cos60^\circ=\frac\pi4\approx0.785}$，更长。
   solution: |
-    $A=(\frac12,0,\frac{\sqrt3}2)$，$B=(0,\frac12,\frac{\sqrt3}2)$，$A\cdot B=\frac34$。最短路径是大圆弧，长度$\arccos\frac34\approx0.7227$。沿纬线（它不是大圆）走的长度是$\frac\pi4\approx0.785$。
+    两点的坐标是${A=\bigl(\frac12,0,\frac{\sqrt3}2\bigr)}$和${B=\bigl(0,\frac12,\frac{\sqrt3}2\bigr)}$，点积是${A\cdot B=\frac34}$。
+
+    最短路径是大圆弧，长度是${\arccos\frac34\approx0.723}$。
+
+    沿纬线走的长度是${\frac\pi4\approx0.785}$。纬线不是大圆，多走了近一成。
 
 - id: p5
   tier: hard
   statement: |
-    旋转曲面（surface of revolution）由曲线$\rho=f(z)$绕$z$轴转成，曲面上的点写成$(f(z)\cos\theta,\,f(z)\sin\theta,\,z)$，$\theta$为常数的曲线是经线（meridian）。证明：曲面上的测地线满足$f(z)\sin\psi=$常数，其中$\psi$是测地线和经线的夹角。这叫克莱罗关系（Clairaut's relation）。
+    旋转曲面（surface of revolution）由曲线${\rho=f(z)}$绕$z$轴转成，$f(z)$处处为正，有连续的二阶导数。曲面上的点写成${\bigl(f(z)\cos\theta,\,f(z)\sin\theta,\,z\bigr)}$，$\theta$为常数的曲线叫作经线（meridian）。
+
+    证明：沿曲面上的一条测地线，$f(z)\sin\psi$是常数，其中$\psi$是测地线和经线的夹角。这叫克莱罗关系（Clairaut's relation）。
   hints:
     - |
-      用曲面上的坐标$(z,\theta)$描述曲线，约束就自动满足了，问题变成不带约束的普通问题。写出长度元素$\dd s$。
+      用曲面上的坐标$z$、$\theta$描述曲线，约束就自动满足了，问题变成不带约束的普通问题。写出长度元素$\dd s$。
     - |
-      $\dd s^2=(1+f'^2)\,\dd z^2+f^2\,\dd\theta^2$。把曲线写成$\theta(z)$，$F=\sqrt{1+f'(z)^2+f(z)^2\theta'^2}$不含$\theta$，所以$F_{\theta'}$是:term[首次积分]{id="math.calculus-of-variations.first-integral"}（first integral）。
+      ${\dd s^2=(1+f'^2)\,\dd z^2+f^2\,\dd\theta^2}$。把曲线写成$\theta(z)$，被积函数是
+
+      $$
+      F=\sqrt{1+f'(z)^2+f(z)^2\theta'^2} .
+      $$
+
+      它不含$\theta$，所以$F_{\theta'}$是:term[首次积分]{id="math.calculus-of-variations.first-integral"}（first integral）。
     - |
-      $F_{\theta'}=\frac{f^2\theta'}{\sqrt{1+f'^2+f^2\theta'^2}}=C$。切向量（tangent vector）沿纬线方向的分量是$f\,\dd\theta$，它和$\dd s$之比正是$\sin\psi$，所以$F_{\theta'}=f\sin\psi$。
+      **长度元素。** 沿曲面走一小步，高度变$\dd z$，角度变$\dd\theta$。到轴的距离变$f'\dd z$，绕轴走了$f\,\dd\theta$。竖直、离轴、绕轴这三个方向两两垂直，所以
+
+      $$
+      \dd s^2=(1+f'^2)\,\dd z^2+f^2\,\dd\theta^2 .
+      $$
+
+      **首次积分。** 先设曲线在这一段上不和纬线相切，可以写成$\theta(z)$。它自动落在曲面上，长度是${\int\sqrt{1+f'^2+f^2\theta'^2}\,\dd z}$，里面不再有约束。
+
+      测地线的方程说，$\dv{}{t}\frac{\mathbf r'}{|\mathbf r'|}$处处沿$\nabla G$。它和切向的变动垂直，所以对一切和曲面相切的变动都有${\delta L=0}$。改动$\theta(z)$正是这样的变动。
+
+      所以$\theta(z)$满足欧拉-拉格朗日方程（Euler–Lagrange equation）。$F$不含$\theta$，积分一次：
+
+      $$
+      F_{\theta'}=\frac{f^2\theta'}{\sqrt{1+f'^2+f^2\theta'^2}}=C .
+      $$
+
+      **它的意思。** 经线方向和纬线方向互相垂直，切向量（tangent vector）沿纬线方向的分量是$f\,\dd\theta$。所以
+
+      $$
+      \sin\psi=\frac{f\,\dd\theta}{\dd s}=\frac{f\theta'}{\sqrt{1+f'^2+f^2\theta'^2}} ,
+      $$
+
+      代进上式就是${f\sin\psi=C}$。$\psi$带正负号，往$\theta$增加的方向偏为正。
+
+      **曲线和纬线相切的地方。** 那里写不成$\theta(z)$，改用弧长$s$作参数。曲面是${G=x^2+y^2-f(z)^2=0}$，所以${\nabla G=(2x,\,2y,\,-2ff')}$。测地线的$\mathbf r''$和它平行，前两个分量就和$(x,y)$平行，于是${x\,y''-y\,x''=0}$，也就是
+
+      $$
+      \dv{}{s}\bigl(x\,y'-y\,x'\bigr)=0 .
+      $$
+
+      把${x=f\cos\theta}$、${y=f\sin\theta}$代进去，${x\,y'-y\,x'=f^2\theta'(s)=f\sin\psi}$。这一算法不管曲线朝哪个方向走都成立，所以$f\sin\psi$沿整条测地线是同一个常数。
+
+      ${C\ne0}$时，离轴越近，$f$越小，$|\sin\psi|$就越大，测地线越偏向纬线方向。${C=0}$时${\sin\psi=0}$，那就是经线。
   reference: |
     用$(z,\theta)$作曲面上的坐标，曲线写成$\theta=\theta(z)$（局部总可以这样写，除非曲线在那里和纬线相切）。曲面上$\dd\mathbf r=(f'\cos\theta\,\dd z-f\sin\theta\,\dd\theta,\;f'\sin\theta\,\dd z+f\cos\theta\,\dd\theta,\;\dd z)$，所以$\dd s^2=(1+f'^2)\dd z^2+f^2\dd\theta^2$，长度是$\int\sqrt{1+f'(z)^2+f(z)^2\theta'^2}\,\dd z$。约束已经由参数化自动满足，这是一个未知函数、不带约束的:term[变分问题]{id="math.calculus-of-variations.variational-problem"}。
 
@@ -96,17 +167,47 @@
 
     几何意义：经线方向和纬线方向在曲面上互相垂直，曲线的切向量沿纬线方向的分量长$f\,\dd\theta$，所以$\sin\psi=\frac{f\,\dd\theta}{\dd s}=\frac{f\theta'}{\sqrt{1+f'^2+f^2\theta'^2}}$，于是$F_{\theta'}=f\sin\psi=C$。这就是克莱罗关系：离轴越近（$f$越小），测地线越偏向纬线方向。$C=0$时$\psi=0$，经线是测地线。
 
+    和纬线相切的点：用弧长参数，$\nabla G=(2x,2y,-2ff')$，$\mathbf r''$平行于它，$(xy'-yx')'=xy''-yx''=0$，而$xy'-yx'=f^2\theta'=f\sin\psi$，处处成立。只写$\theta(z)$的做法、没有讨论相切的点，算基本完整。
+
 - id: p6
   tier: hard
   statement: |
-    在单位球面上用$(\varphi,\theta)$描述曲线，$\varphi$是到北极的角度，$\theta$是经度。把曲线的长度写成积分，证明经线（$\theta$为常数）是:term[极值曲线]{id="math.calculus-of-variations.extremal"}；再说明为什么由此可以推出所有大圆都是测地线，而不必解测地线方程。
+    在单位球面上用两个角度描述曲线：$\varphi$是到北极的角度，$\theta$是经度。
+
+    把曲线的长度写成积分，证明经线（$\theta$为常数）是:term[极值曲线]{id="math.calculus-of-variations.extremal"}。
+
+    再说明：为什么由此可以推出所有大圆都是测地线，而不必解测地线方程？
   hints:
     - |
-      $\dd s^2=\dd\varphi^2+\sin^2\varphi\,\dd\theta^2$。把曲线写成$\theta(\varphi)$。
+      ${\dd s^2=\dd\varphi^2+\sin^2\varphi\,\dd\theta^2}$。把曲线写成$\theta(\varphi)$。
     - |
-      $F=\sqrt{1+\sin^2\varphi\,\theta'^2}$不含$\theta$，:term[首次积分]{id="math.calculus-of-variations.first-integral"}是$F_{\theta'}=\frac{\sin^2\varphi\,\theta'}{\sqrt{1+\sin^2\varphi\,\theta'^2}}=C$。$\theta'=0$满足它（$C=0$）。
+      ${F=\sqrt{1+\sin^2\varphi\,\theta'^2}}$不含$\theta$，有一个:term[首次积分]{id="math.calculus-of-variations.first-integral"}。经线的${\theta'=0}$满足它吗？
+
+      后一问想想球面的旋转。
     - |
-      所以经线是:term[极值曲线]{id="math.calculus-of-variations.extremal"}。任何大圆都可以经过一个旋转变成经线，旋转保持球面和长度，把极值曲线变成极值曲线，所以大圆都是测地线。
+      **长度的积分。** 沿经线方向走一小步是$\dd\varphi$。纬线圈的半径是$\sin\varphi$，沿它走一小步是$\sin\varphi\,\dd\theta$。两个方向垂直，把曲线写成$\theta(\varphi)$，长度是
+
+      $$
+      L=\int\sqrt{1+\sin^2\varphi\,\theta'^2}\,\dd\varphi .
+      $$
+
+      **经线是极值曲线。** $F$不含$\theta$，欧拉-拉格朗日方程积分一次：
+
+      $$
+      F_{\theta'}=\frac{\sin^2\varphi\,\theta'}{\sqrt{1+\sin^2\varphi\,\theta'^2}}=C .
+      $$
+
+      经线的${\theta'=0}$，左边恒为零，方程满足（${C=0}$）。
+
+      **经线是测地线。** 取经线上不含两极的一段，$\varphi$从$\varphi_1$到$\varphi_2$。附近任何一条两端相同的曲线，每一小步都有${\dd s\ge|\dd\varphi|}$。所以它的长度不小于${\varphi_2-\varphi_1}$，这正是经线这一段的长。
+
+      可见在球面上的曲线里，这一段使长度取局部极小。由讲解里的乘子法则，它满足测地线方程。
+
+      **推广到所有大圆。** 任取大圆上的一小段。总有绕球心的旋转，把它转到一条经线上，而且避开两极。旋转把球面变成自己，也不改变任何曲线的长度。
+
+      所以转过去以后是局部极小，原来的那一小段也是局部极小，同样满足测地线方程。
+
+      大圆的每一小段都是测地线，整个大圆就是测地线。这里靠的是球面的对称性，不需要解方程，结论和讲解例 1 一致。
   reference: |
     单位球面上$\dd s^2=\dd\varphi^2+\sin^2\varphi\,\dd\theta^2$，曲线写成$\theta=\theta(\varphi)$，长度$L=\int\sqrt{1+\sin^2\varphi\,\theta'^2}\,\dd\varphi$。用坐标描述的曲线自动落在球面上，所以这个不带约束问题的:term[极值曲线]{id="math.calculus-of-variations.extremal"}，就是讲解里带约束问题的极值曲线，也就是测地线。
 
@@ -117,14 +218,38 @@
 - id: p7
   tier: thinking
   statement: |
-    一颗珠子在光滑的固定曲面$G=0$上滑动，除了曲面的作用力不受别的力（忽略重力）。它沿什么样的路径运动，速率会不会变？乘子$\lambda$在这里有什么物理意义？分析力学（analytical mechanics）里用乘子求:term[约束力]{id="physics.analytical-mechanics.constraint-force"}（constraint force），见[拉格朗日乘子与约束力](lesson:physics.analytical-mechanics.constraint-forces)，和这里是什么关系？
+    一颗珠子在光滑的固定曲面${G=0}$上滑动，除了曲面的作用力不受别的力（忽略重力）。它沿什么样的路径运动，速率会不会变？乘子$\lambda$在这里有什么物理意义？
+
+    分析力学（analytical mechanics）里用乘子求:term[约束力]{id="physics.analytical-mechanics.constraint-force"}（constraint force），见[拉格朗日乘子与约束力](lesson:physics.analytical-mechanics.constraint-forces)。它和这里是什么关系？
   hints:
     - |
-      曲面光滑，曲面对珠子的作用力沿法向，它不做功。
+      曲面光滑，曲面对珠子的作用力沿法向，它做不做功？
     - |
-      牛顿第二定律（Newton's second law）：$m\ddot{\mathbf r}=\mathbf N$，$\mathbf N$沿法向$\nabla G$。速率不变，所以可以用弧长作参数（差一个常数因子）。
+      牛顿第二定律（Newton's second law）是${m\ddot{\mathbf r}=\mathbf N}$，$\mathbf N$沿法向$\nabla G$。先说明速率不变，再改用弧长作参数。
     - |
-      $\mathbf r''(s)=\frac{\ddot{\mathbf r}}{v^2}=\frac{\mathbf N}{mv^2}$沿法向，正是测地线方程；$\mathbf N=mv^2\lambda\nabla G$，乘子正比于曲面的作用力。
+      **速率不变。** 曲面光滑，作用力$\mathbf N$沿法向，和速度垂直，不做功。所以动能不变，速率$v$不变。珠子起初静止时，它就一直停在原处，下面设${v>0}$。
+
+      **沿测地线走。** 速率不变，弧长就是${s=vt}$。对弧长求导，等于对时间求导再除以$v$。求两次，再用牛顿第二定律（Newton's second law）${m\ddot{\mathbf r}=\mathbf N}$：
+
+      $$
+      \mathbf r''(s)=\frac{\ddot{\mathbf r}}{v^2}=\frac{\mathbf N}{mv^2} .
+      $$
+
+      $\mathbf N$沿$\nabla G$的方向，所以${\mathbf r''=\lambda\nabla G}$。珠子走的正是测地线。它不受别的力，就在曲面上「一直往前走」。
+
+      **乘子的意义。** 比较上面两个式子，
+
+      $$
+      \mathbf N=mv^2\,\lambda\,\nabla G .
+      $$
+
+      所以$\lambda$量的是曲面对珠子的作用力，作用力的大小是$mv^2|\nabla G|$乘$|\lambda|$。
+
+      $\lambda$自己的大小，还和曲面的方程怎样写有关。把$G$换成$2G$，曲面没变，乘子就减半。有确定意义的是乘积$\lambda\nabla G$。
+
+      **和分析力学的关系。** 说的是同一回事。那里以时间为自变量，方程是${m\ddot{\mathbf r}=\mu\nabla G}$，右边就是约束力，$\mu$是那里的乘子。两边对照，${\mu=mv^2\lambda}$。
+
+      变分法里，乘子由「每一点都落在曲面上」定出来。力学里，它给出的正是把珠子留在曲面上所需的力。
   reference: |
     曲面光滑，作用力$\mathbf N$沿法向，和速度垂直，不做功，所以动能不变、速率$v$不变。以弧长$s=vt$为参数，$\mathbf r''(s)=\frac{\ddot{\mathbf r}}{v^2}=\frac{\mathbf N}{mv^2}$，它沿曲面的法向，也就是$\mathbf r''=\lambda\nabla G$：珠子沿测地线运动。
 
@@ -133,17 +258,37 @@
 - id: p8
   tier: thinking
   statement: |
-    圆柱面上两点之间有多少条测地线？哪一条最短，其余的是什么？对照球面：从北极出发的大圆都在南极重新会合；圆柱面上从一点出发、方向相差很小的测地线，会不会这样重新会合？
+    圆柱面上两点之间有多少条测地线？哪一条最短，其余的是什么？
+
+    对照球面：从北极出发的大圆，都在南极重新会合。圆柱面上从一点出发、方向相差很小的测地线，会不会这样重新会合？
   hints:
     - |
-      展开以后，圆柱面上的一点对应展开平面上横向每隔$2\pi R$一个的无穷多个像。
+      展开以后，圆柱面上的一点对应展开平面上的许多个像，横向每隔一圈的周长就有一个。
     - |
-      从$A$连到$B$的每个像，都是一条测地线（绕的圈数不同的螺旋线），有无穷多条，最短的连到最近的像。
-    - |
-      从$A$出发、方向相差很小的两条测地线，展开后是从同一点出发、夹角很小的两条直线。卷回圆柱面，它们要横向拉开整整一圈才会再碰上，夹角越小走得越远，夹角趋于零时会合点跑到无穷远。所以圆柱面上没有:term[共轭点]{id="math.calculus-of-variations.conjugate-point"}（conjugate point），这和球面不同。
-  reference: |
-    展开以后$B$有无穷多个像，横向每隔$2\pi R$一个；从$A$连到每个像的线段，卷回圆柱面上都是测地线（绕不同圈数的螺旋线）。所以有无穷多条，最短的连到横向最近的那个像；其余的也是测地线，绕的圈越多越长，都不是最短的。
+      从$A$连到$B$的每个像，都得到一条测地线。它们绕的圈数、方向各不相同。
 
-    从$A$出发、方向相差很小的两条测地线，展开后是夹角很小的两条直线，要横向拉开$2\pi R$才会在圆柱面上再碰上，夹角越小，会合点越远。它们不会像球面上的大圆那样在有限远处会聚，所以圆柱面上没有:term[共轭点]{id="math.calculus-of-variations.conjugate-point"}，每条测地线都是局部最短的：和它相近、两端相同的曲线都不比它短，只是绕圈多的不是全局最短。
+      后一问，看展开平面上从同一点出发、夹角很小的两条直线。它们要横向拉开多远，才会在圆柱面上再碰上？
+    - |
+      **有多少条。** 设圆柱面的半径是$R$。展开以后，$B$有无穷多个像，横向每隔$2\pi R$一个。从$A$连到每个像的线段，卷回去都是测地线，所以有无穷多条。
+
+      **哪条最短。** 连到横向最近的那个像的最短。正好相差半圈时，左右各有一个最近的像，两条一样短。
+
+      其余的也是测地线，是往两边绕更多的螺旋线，绕得越多越长。$A$、$B$高度相同时，它们都在同一个水平的圆上。
+
+      **会不会重新会合。** 从$A$出发、方向相差很小的两条测地线，展开后是夹角很小的两条直线，越走越分开。它们要拉开到横向相差整整$2\pi R$、高度又相同，才会在圆柱面上再碰上。
+
+      取定其中一条，让另一条向它靠拢。夹角越小，要走得越远才会合。夹角趋于零时，会合点跑到无穷远。取定的那条是水平的圆时，根本不会再碰上。
+
+      所以在取定的那条上任选有限的一段，方向足够接近的测地线都不会在这一段里和它会合。这和球面上的大圆不同。
+
+      用[雅可比条件与共轭点](lesson:math.calculus-of-variations.jacobi-condition)的话说，圆柱面上没有:term[共轭点]{id="math.calculus-of-variations.conjugate-point"}（conjugate point）。所以每条测地线，和它附近两端相同的曲线比，都是最短的。绕得多的那些，只是比不过绕得少的。
+
+      球面上，从北极出发的大圆都在南极会合，南极就是共轭点。过了它的弧，连附近的曲线也比不过。
+
+      两者的差别在曲面怎样弯。圆柱面能展平，球面不能。用微分几何的话说，圆柱面的高斯曲率（Gaussian curvature）是零，球面的是正的。
+  reference: |
+    展开以后$B$有无穷多个像，横向每隔$2\pi R$一个；从$A$连到每个像的线段，卷回圆柱面上都是测地线（绕不同圈数的螺旋线）。所以有无穷多条，最短的连到横向最近的那个像（正好相差半圈时有两条）；其余的也是测地线，绕的圈越多越长，都不是最短的。
+
+    从$A$出发、方向相差很小的两条测地线，展开后是夹角很小的两条直线，要横向拉开$2\pi R$才会在圆柱面上再碰上。取定其中一条，夹角越小，会合点越远（取定的是水平的圆时不再碰上）。它们不会像球面上的大圆那样在有限远处会聚，所以圆柱面上没有:term[共轭点]{id="math.calculus-of-variations.conjugate-point"}，每条测地线都是局部最短的：和它相近、两端相同的曲线都不比它短，只是绕圈多的不是全局最短。
 
     球面上从北极出发、方向略有不同的大圆在南极重新会合，南极是共轭点，所以超过半个大圆的弧不再是局部最短。区别在于曲面的弯曲程度，也就是高斯曲率（Gaussian curvature）：圆柱面能展平，高斯曲率为零；球面不能。这是微分几何的话题，见[测地线](lesson:math.differential-geometry.geodesics)。

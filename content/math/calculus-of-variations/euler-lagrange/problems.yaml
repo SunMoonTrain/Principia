@@ -1,7 +1,7 @@
 - id: p1
   tier: easy
   statement: |
-    求$J[y]=\int_0^1\bigl(y'^2+2y\bigr)\dd x$在$y(0)=0$、$y(1)=2$下的极值曲线在$x=\frac12$处的值。
+    设$J[y]=\int_0^1\bigl(y'^2+2y\bigr)\dd x$，端点条件是${y(0)=0}$、${y(1)=2}$。求极值曲线在${x=\frac12}$处的值。
   answer:
     type: number
     value: 7/8
@@ -9,82 +9,140 @@
     - |
       写出$F_y$、$F_{y'}$，代进欧拉-拉格朗日方程。
     - |
-      $F_y=2$，$F_{y'}=2y'$，方程是$2-2y''=0$，即$y''=1$。
+      ${F_y=2}$，${F_{y'}=2y'}$。方程是${2-2y''=0}$，即${y''=1}$。
     - |
-      $y=\frac{x^2}{2}+C_1x+C_2$。由$y(0)=0$得$C_2=0$，由$y(1)=2$得$C_1=\frac32$，所以$y(\frac12)=\frac18+\frac34=\frac78$。
+      积分两次，${y=\frac{x^2}{2}+C_1x+C_2}$。端点条件给出${C_2=0}$、${C_1=\frac32}$。所以${y(\frac12)=\frac18+\frac34=\frac78}$。
   solution: |
-    $F=p^2+2y$，$F_y=2$，$F_{y'}=2y'$，欧拉-拉格朗日方程是$2-2y''=0$，即$y''=1$。积分两次，$y=\frac{x^2}{2}+C_1x+C_2$；端点条件给出$C_2=0$、$C_1=\frac32$。所以$y=\frac{x^2}2+\frac32x$，$y(\frac12)=\frac78$。
+    ${F=p^2+2y}$，所以${F_y=2}$，${F_{y'}=2y'}$。欧拉-拉格朗日方程是${2-2y''=0}$，即${y''=1}$。
+
+    积分两次，${y=\frac{x^2}{2}+C_1x+C_2}$。端点条件给出${C_2=0}$、${\frac12+C_1=2}$，所以${C_1=\frac32}$。
+
+    极值曲线是${y=\frac{x^2}2+\frac32x}$，${y(\frac12)=\frac78}$。直线${y=2x}$在这里的值是$1$，极值曲线比它低一些，因为$2y$这一项要曲线往下垂。
 
 - id: p2
   tier: easy
   statement: |
-    设$J[y]=\int_0^1y'^2\,\dd x$。求它在$y=x^2$处沿$\eta=x(1-x)$的第一变分$\delta J[y;\eta]$。
+    设$J[y]=\int_0^1y'^2\,\dd x$。求它在${y=x^2}$处沿${\eta=x(1-x)}$的第一变分$\delta J[y;\eta]$。（可以填分数，也可以保留三位小数）
   answer:
     type: number
     value: -2/3
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      用$\delta J=\int_0^1\bigl(F_y\eta+F_{y'}\eta'\bigr)\dd x$，这里$F=p^2$。
+      用$\delta J=\int_0^1\bigl(F_y\eta+F_{y'}\eta'\bigr)\dd x$，这里${F=p^2}$。
     - |
-      $F_y=0$，$F_{y'}=2y'=4x$，$\eta'=1-2x$，所以$\delta J=\int_0^14x(1-2x)\,\dd x$。
+      ${F_y=0}$，${F_{y'}=2y'=4x}$，${\eta'=1-2x}$。
     - |
-      $\int_0^1(4x-8x^2)\,\dd x=2-\frac83=-\frac23$。
+      $\delta J=\int_0^14x(1-2x)\,\dd x=2-\frac83=-\frac23\approx-0.667$。
   solution: |
-    $F_{y'}=2y'=4x$，$\eta'=1-2x$，$\delta J=\int_0^14x(1-2x)\,\dd x=2-\frac83=-\frac23$。也可以直接展开：$J[x^2+\varepsilon\eta]=\int_0^1\bigl(2x+\varepsilon(1-2x)\bigr)^2\dd x=\frac43-\frac23\varepsilon+\frac13\varepsilon^2$，它在$\varepsilon=0$处的导数是$-\frac23$。第一变分不为零，说明$y=x^2$不是极值。
+    ${F_y=0}$，${F_{y'}=2y'=4x}$，${\eta'=1-2x}$，所以
+
+    $$
+    \delta J=\int_0^14x(1-2x)\,\dd x=2-\frac83=-\frac23\approx-0.667 .
+    $$
+
+    也可以直接展开：
+
+    $$
+    J[x^2+\varepsilon\eta]=\int_0^1\bigl(2x+\varepsilon(1-2x)\bigr)^2\dd x=\frac43-\frac23\varepsilon+\frac13\varepsilon^2 ,
+    $$
+
+    它在${\varepsilon=0}$处的导数是$-\frac23$。第一变分是负的，把${y=x^2}$沿$\eta$稍稍推一点，$J$就变小。所以${y=x^2}$处不是极小，也不是极大。
 
 - id: p3
   tier: medium
   statement: |
-    求$J[y]=\int_1^ex\,y'^2\,\dd x$在$y(1)=0$、$y(e)=1$下的极值曲线，并求$J$在它上面的值。
+    设$J[y]=\int_1^ex\,y'^2\,\dd x$，端点条件是${y(1)=0}$、${y(e)=1}$。求极值曲线，填$J$在它上面的值。
   answer:
     type: number
     value: 1
   hints:
     - |
-      被积函数不含$y$，方程可以积分一次：$F_{y'}=C$。
+      被积函数不含$y$，方程可以积分一次：${F_{y'}=C}$。
     - |
-      $2xy'=C$，所以$y'=\frac{C}{2x}$，$y=\frac C2\ln x+D$；端点条件给出$y=\ln x$。
+      ${2xy'=C}$，所以${y'=\frac{C}{2x}}$，${y=\frac C2\ln x+D}$。再用端点条件定$C$和$D$。
     - |
-      $J[\ln x]=\int_1^ex\cdot\frac{1}{x^2}\,\dd x=\int_1^e\frac{\dd x}{x}=1$。
+      端点条件给出${D=0}$、${C=2}$，极值曲线是${y=\ln x}$。于是$J[\ln x]=\int_1^ex\cdot\frac{1}{x^2}\,\dd x=\int_1^e\frac{\dd x}{x}=1$。
   solution: |
-    $F=xp^2$不含$y$，所以$F_{y'}=2xy'=C$，$y'=\frac{C}{2x}$，$y=\frac C2\ln x+D$。由$y(1)=0$得$D=0$，由$y(e)=1$得$C=2$，极值曲线是$y=\ln x$。$J[\ln x]=\int_1^ex\cdot\frac1{x^2}\,\dd x=1$。
+    ${F=xp^2}$不含$y$，所以${F_{y'}=2xy'=C}$。于是${y'=\frac{C}{2x}}$，${y=\frac C2\ln x+D}$。
+
+    端点条件给出${D=0}$、${\frac C2=1}$，所以${C=2}$。极值曲线是${y=\ln x}$，代进去，
+
+    $$
+    J[\ln x]=\int_1^ex\cdot\frac1{x^2}\,\dd x=1 .
+    $$
+
+    被积函数里的$x$是权重：$x$大的地方，斜率大更不合算。所以极值曲线把陡的部分放在$x$小的一头，越往右越平。
 
 - id: p4
   tier: medium
   statement: |
-    求$J[y]=\int_0^1\bigl(y'^2+2yy'+4xy\bigr)\dd x$在$y(0)=0$、$y(1)=1$下的极值曲线在$x=\frac12$处的值。
+    设$J[y]=\int_0^1\bigl(y'^2+2yy'+4xy\bigr)\dd x$，端点条件是${y(0)=0}$、${y(1)=1}$。求极值曲线在${x=\frac12}$处的值。
   answer:
     type: number
     value: 3/8
   hints:
     - |
-      $F_y$和$F_{y'}$里都有$2yy'$贡献的项，求$\dv{}{x}F_{y'}$时别漏掉$y$也随$x$变。
+      $2yy'$这一项，对$y$、对$y'$求偏导数都有贡献。求$\dv{}{x}F_{y'}$时，别漏掉$y$也随$x$变。
     - |
-      $F_y=2y'+4x$，$F_{y'}=2y'+2y$，$\dv{}{x}F_{y'}=2y''+2y'$。方程是$2y'+4x-2y''-2y'=0$，即$y''=2x$。
+      ${F_y=2y'+4x}$，${F_{y'}=2y'+2y}$，${\dv{}{x}F_{y'}=2y''+2y'}$。代进方程，看哪些项消掉。
     - |
-      $y=\frac{x^3}{3}+C_1x+C_2$，端点条件给出$C_2=0$、$C_1=\frac23$，$y(\frac12)=\frac1{24}+\frac13=\frac38$。
+      方程是${2y'+4x-2y''-2y'=0}$，即${y''=2x}$，所以${y=\frac{x^3}{3}+C_1x+C_2}$。端点条件给出${C_2=0}$、${C_1=\frac23}$，于是${y(\frac12)=\frac1{24}+\frac13=\frac38}$。
   solution: |
-    $F_y=2y'+4x$，$F_{y'}=2y'+2y$，$\dv{}{x}F_{y'}=2y''+2y'$，方程化成$y''=2x$。于是$y=\frac{x^3}{3}+\frac23x$，$y(\frac12)=\frac38$。$2yy'$这一项在方程里抵消了，原因是$2yy'=(y^2)'$，它的积分等于$y(1)^2-y(0)^2=1$，对所有容许函数都一样，不影响谁大谁小。
+    ${F_y=2y'+4x}$，${F_{y'}=2y'+2y}$，${\dv{}{x}F_{y'}=2y''+2y'}$。方程化成${y''=2x}$。
+
+    积分两次，再用端点条件，得${y=\frac{x^3}{3}+\frac23x}$，所以${y(\frac12)=\frac1{24}+\frac13=\frac38}$。
+
+    $2yy'$这一项在方程里抵消了。原因是${2yy'=(y^2)'}$，它的积分等于${y(1)^2-y(0)^2=1}$，对所有容许函数都一样，不影响谁大谁小。
 
 - id: p5
   tier: hard
   statement: |
-    (1) 把讲解里变分法基本引理的证明写完整：说明「小鼓包」$\eta$为什么有连续导数，并处理$g(x_0)<0$和端点的情形。
+    （1）把讲解里变分法基本引理的证明写完整。要说明小鼓包$\eta$为什么有连续导数，并处理${g(x_0)<0}$和端点的情形。
 
-    (2) 证明杜布瓦-雷蒙引理（du Bois-Reymond lemma）：设$h$在$[a,b]$上连续，如果对所有在$[a,b]$上有连续导数、两端为零的$\eta$都有$\int_a^bh\,\eta'\,\dd x=0$，那么$h$是常数。
+    （2）证明杜布瓦-雷蒙引理（du Bois-Reymond lemma）：设$h$在$[a,b]$上连续。如果$\int_a^bh\,\eta'\,\dd x=0$对所有导数连续、两端为零的$\eta$成立，那么$h$是常数。
 
-    (3) 用 (2) 说明：容许函数$y$只有连续的一阶导数时，局部极值处$F_{y'}-\int_a^xF_y\,\dd t$是常数，从而$F_{y'}\bigl(x,y(x),y'(x)\bigr)$对$x$可导，欧拉-拉格朗日方程仍然成立。
+    （3）设容许函数$y$只有连续的一阶导数，$J$在$y$处取局部极值。用第（2）问说明，$F_{y'}-\int_a^xF_y\,\dd t$沿$y$是常数。从而$F_{y'}\bigl(x,y(x),y'(x)\bigr)$对$x$可导，欧拉-拉格朗日方程仍然成立。
   hints:
     - |
-      (1) 看$\eta$在小区间端点处两侧的值和导数。(2) 要构造一个$\eta$，使$\eta'$正好是$h$减去一个常数。
-    - |
-      (2) 取$c$为$h$在$[a,b]$上的平均值，$\eta(x)=\int_a^x\bigl(h(t)-c\bigr)\dd t$，算$\int_a^b(h-c)^2\,\dd x$。(3) 把$\int_a^bF_y\eta\,\dd x$分部积分，变成$\eta'$的积分。
-    - |
-      (1) 在$[x_0-r,x_0+r]$内$\eta$是多项式；在两个端点处$\eta=0$，而且是二重零点（double root），所以从里面算的导数也是$0$，和外面一致，$\eta$有连续导数。$\eta\ge0$，在${(x_0-r,x_0+r)}$内为正，$g$在那里为正，所以$\int_a^bg\eta\,\dd x>0$，矛盾。$g(x_0)<0$时对$-g$用同样的论证。于是$g$在$(a,b)$内为零，由连续性$g(a)=g(b)=0$。
+      （1）看$\eta$在小区间端点处两侧的值和导数。
 
-      (2) 上面的$\eta$两端为零、导数连续，$\int_a^b(h-c)^2\,\dd x=\int_a^b(h-c)\eta'\,\dd x=\int_a^bh\eta'\,\dd x-c\bigl(\eta(b)-\eta(a)\bigr)=0$，所以$h\equiv c$。
+      （2）要构造一个$\eta$，使$\eta'$正好是$h$减去一个常数。
 
-      (3) 记$G(x)=\int_a^xF_y\,\dd t$，$\int_a^bF_y\eta\,\dd x=-\int_a^bG\eta'\,\dd x$，所以$\delta J=\int_a^b(F_{y'}-G)\eta'\,\dd x=0$；由 (2)，$F_{y'}=G+$常数，右边可导，导数是$F_y$。
+      （3）这时不能对$F_{y'}\eta'$分部积分，换另一项来分部积分。
+    - |
+      （2）把$h$在区间上的平均值记作$c$。取${\eta(x)=\int_a^x\bigl(h(t)-c\bigr)\dd t}$，再算$\int_a^b(h-c)^2\,\dd x$。
+
+      （3）把$\int_a^bF_y\eta\,\dd x$分部积分，变成含$\eta'$的积分。
+    - |
+      （1）设${x_0\in(a,b)}$，${g(x_0)>0}$。由连续性，可以取${r>0}$，使$g$在小区间${[x_0-r,x_0+r]}$上是正的。$r$取得足够小，这个小区间就在$(a,b)$里。
+
+      $\eta$在这个小区间上是多项式$(x-x_0+r)^2(x_0+r-x)^2$，在外面恒为零。在${x=x_0\pm r}$处，多项式有平方因子，值和导数都是零，和外面的零函数接得上。所以$\eta$在$[a,b]$上有连续导数，两端为零。
+
+      在小区间内部，$\eta$和$g$都是正的，所以$\int_a^bg\eta\,\dd x>0$，和假设矛盾。${g(x_0)<0}$时，对$-g$用同样的论证。于是$g$在$(a,b)$内处处为零。$g$在$[a,b]$上连续，所以两端的值也是零。
+
+      （2）令${c=\frac1{b-a}\int_a^bh\,\dd x}$，${\eta(x)=\int_a^x\bigl(h(t)-c\bigr)\dd t}$。由微积分基本定理（fundamental theorem of calculus），${\eta'=h-c}$，是连续的。又${\eta(a)=0}$，${\eta(b)=\int_a^bh\,\dd t-c(b-a)=0}$。所以这个$\eta$可以用，
+
+      $$
+      \begin{aligned}
+      \int_a^b(h-c)^2\,\dd x&=\int_a^b(h-c)\,\eta'\,\dd x\\
+      &=\int_a^bh\,\eta'\,\dd x-c\bigl(\eta(b)-\eta(a)\bigr)=0 .
+      \end{aligned}
+      $$
+
+      被积函数连续、非负，积分却是零，所以它处处为零，即${h=c}$。
+
+      （3）$y$只有连续的一阶导数时，代入以后的$F_y$、$F_{y'}$仍是连续函数。讲解里的${\delta J=\int_a^b(F_y\eta+F_{y'}\eta')\,\dd x}$没有用到二阶导数，照样成立。
+
+      记${G(x)=\int_a^xF_y\,\dd t}$，则${G'=F_y}$。分部积分，$\eta$两端为零，
+
+      $$
+      \int_a^bF_y\,\eta\,\dd x=\bigl[G\eta\bigr]_a^b-\int_a^bG\,\eta'\,\dd x=-\int_a^bG\,\eta'\,\dd x .
+      $$
+
+      在局部极值处${\delta J=0}$，即$\int_a^b(F_{y'}-G)\,\eta'\,\dd x=0$对所有$\eta$成立。由第（2）问，${F_{y'}-G}$是常数$C$。
+
+      所以${F_{y'}=G+C}$。右边可导，左边也就可导，并且${\dv{}{x}F_{y'}=G'=F_y}$。这正是欧拉-拉格朗日方程。
   reference: |
     (1) 取$r$使$[x_0-r,x_0+r]\subset(a,b)$且$g$在其上为正。$\eta$在$[x_0-r,x_0+r]$内是多项式$(x-x_0+r)^2(x_0+r-x)^2$，在外面恒为零。在$x_0\pm r$处多项式的值和导数都是零（二重零点），和外面的零函数衔接，所以$\eta$在$[a,b]$上有连续导数，两端为零。
 
@@ -101,18 +159,42 @@
 - id: p6
   tier: hard
   statement: |
-    设$J[y]=\int_{-1}^{1}x^2y'^2\,\dd x$，端点条件$y(-1)=-1$、$y(1)=1$。
+    设$J[y]=\int_{-1}^{1}x^2y'^2\,\dd x$，端点条件是${y(-1)=-1}$、${y(1)=1}$。
 
-    (1) 证明没有满足端点条件的极值曲线。
+    （1）证明没有满足端点条件的极值曲线。
 
-    (2) 证明对每个满足端点条件、有连续导数的$y$都有$J[y]>0$，但$J$的值可以任意接近$0$，所以最小值不存在。
+    （2）证明对每个容许函数$y$都有${J[y]>0}$。再证明$J$的值可以任意接近$0$，所以最小值不存在。
   hints:
     - |
-      (1) 方程积分一次是$x^2y'=C$，在$x=0$处看看$C$只能是多少。(2) 要让$J$小，$y'$大的地方应该集中在$x=0$附近。
+      （1）方程积分一次以后，在${x=0}$处看看常数只能是多少。
+
+      （2）要让$J$小，$y'$大的地方应该集中在${x=0}$附近。
     - |
-      (1) $C=0$，于是除$x=0$外$y'=0$，再由连续性$y'\equiv0$。(2) 试$y_k=\frac{\arctan(kx)}{\arctan k}$，$k\to\infty$。
+      （1）积分一次是${x^2y'=C}$。
+
+      （2）${J[y]=0}$会推出什么？要找$J$很小的函数，试${y_k=\frac{\arctan kx}{\arctan k}}$，让${k\to+\infty}$。
     - |
-      (1) 方程是$(2x^2y')'=0$，$x^2y'=C$；令$x=0$得$C=0$，所以$x\ne0$时$y'=0$，由$y'$连续，$y'\equiv0$，$y$是常数，不可能满足$y(\pm1)=\pm1$。(2) 若$J[y]=0$，被积函数连续、非负，处处为零，同样推出$y$是常数，矛盾，所以$J[y]>0$。对$y_k$，$y_k'=\frac{k}{(1+k^2x^2)\arctan k}$，而$\frac{k^2x^2}{(1+k^2x^2)^2}\le\frac{1}{1+k^2x^2}$，所以$J[y_k]\le\frac{1}{\arctan^2k}\int_{-1}^{1}\frac{\dd x}{1+k^2x^2}=\frac{2}{k\arctan k}\to0$。
+      （1）被积函数不含$y$，方程是${(2x^2y')'=0}$。积分得${x^2y'=C}$，在整个$[-1,1]$上成立。
+
+      令${x=0}$，得${C=0}$。所以${x\ne0}$时${y'=0}$。$y'$连续，在$0$处也是零。于是$y$是常数，两端的值相等，不可能一端是$-1$、一端是$1$。
+
+      （2）被积函数${x^2y'^2}$连续、非负，所以${J[y]\ge0}$。如果${J[y]=0}$，它就处处为零，和第（1）问一样推出$y$是常数，矛盾。所以${J[y]>0}$。
+
+      对${k>0}$，取${y_k=\frac{\arctan kx}{\arctan k}}$。它的导数连续，$\arctan$是奇函数，所以${y_k(\pm1)=\pm1}$，它是容许函数。它的导数是
+
+      $$
+      y_k'=\frac{1}{\arctan k}\cdot\frac{k}{1+k^2x^2} .
+      $$
+
+      因为${k^2x^2\le1+k^2x^2}$，所以${\frac{k^2x^2}{(1+k^2x^2)^2}\le\frac{1}{1+k^2x^2}}$。于是
+
+      $$
+      J[y_k]\le\frac{1}{\arctan^2k}\int_{-1}^{1}\frac{\dd x}{1+k^2x^2}=\frac{2}{k\arctan k} .
+      $$
+
+      ${k\to+\infty}$时右边趋于$0$。$J$的值能任意接近$0$，却取不到，所以最小值不存在。
+
+      这个例子是魏尔斯特拉斯（Karl Weierstrass）给出的。方程没有合用的解时，可能是问题本来就没有最小值。
   reference: |
     (1) $F=x^2p^2$不含$y$，方程是$\dv{}{x}(2x^2y')=0$，所以$x^2y'=C$在$[-1,1]$上成立。令$x=0$得$C=0$，于是$x\ne0$时$y'=0$；$y'$连续，所以$y'\equiv0$，$y$是常数，不可能满足$y(-1)=-1$、$y(1)=1$。
 
@@ -120,23 +202,50 @@
     $$
     J[y_k]=\frac{1}{\arctan^2k}\int_{-1}^{1}\frac{k^2x^2}{(1+k^2x^2)^2}\,\dd x\le\frac{1}{\arctan^2k}\cdot\frac{2\arctan k}{k}=\frac{2}{k\arctan k}\to0\quad(k\to\infty).
     $$
-    所以$J$的值能任意接近$0$却取不到，最小值不存在。这个例子是魏尔斯特拉斯（Karl Weierstrass）给出的：欧拉-拉格朗日方程没有合适的解，并不意味着问题有别的光滑解，而是可能根本没有最小值。
+    所以$J$的值能任意接近$0$却取不到，最小值不存在。这个例子是魏尔斯特拉斯（Karl Weierstrass）给出的：欧拉-拉格朗日方程没有合适的解，可能是因为问题根本没有最小值。
 
 - id: p7
   tier: thinking
   statement: |
-    欧拉最初是这样推这个方程的：把$[a,b]$等分成$N$段，步长$h$，节点$x_i=a+ih$，用折线代替曲线，把$J$近似成
+    欧拉最初是这样推这个方程的。把$[a,b]$等分成$N$段，每段长$h$。节点是${x_i=a+ih}$，曲线在那里的高度记作$y_i$。用折线代替曲线，把$J$近似成
+
     $$
     J_N(y_1,\dots,y_{N-1})=\sum_{i=0}^{N-1}F\Bigl(x_i,\,y_i,\,\frac{y_{i+1}-y_i}{h}\Bigr)h ,
     $$
-    其中$y_0$、$y_N$是给定的端点值。令$\frac{\partial J_N}{\partial y_i}=0$（$1\le i\le N-1$），写出得到的方程，说明$h\to0$时它变成什么。这种做法和讲解的推导各有什么长处？
+
+    其中$y_0$、$y_N$是给定的端点值。
+
+    令${\frac{\partial J_N}{\partial y_i}=0}$（${1\le i\le N-1}$），写出得到的方程，说明${h\to0}$时它变成什么。这种做法和讲解的推导各有什么长处？
   hints:
     - |
-      $y_i$出现在求和的哪几项里？它在第$i$项里出现两次（第二个变量和斜率），在第$i-1$项里出现一次（斜率）。
+      $y_i$出现在求和的哪几项里？它在第$i$项里出现两次，在第$i-1$项里出现一次。
     - |
-      记$s_i=\frac{y_{i+1}-y_i}{h}$，$\frac{\partial J_N}{\partial y_i}=hF_y(x_i,y_i,s_i)-F_p(x_i,y_i,s_i)+F_p(x_{i-1},y_{i-1},s_{i-1})$。除以$h$。
+      记${s_i=\frac{y_{i+1}-y_i}{h}}$，它对$y_i$的偏导数是$-\frac1h$。$s_{i-1}$也含$y_i$，偏导数是$\frac1h$。求出$\frac{\partial J_N}{\partial y_i}$以后，再除以$h$。
     - |
-      方程是$F_y(x_i,y_i,s_i)-\frac{F_p(x_i,y_i,s_i)-F_p(x_{i-1},y_{i-1},s_{i-1})}{h}=0$，$h\to0$时差商变成导数，正是$F_y-\dv{}{x}F_{y'}=0$。离散的做法只用多元函数求偏导数，直观，也直接给出数值解法；讲解的做法得到的是精确的条件，边界项、基本引理在哪里起作用一目了然，端点不固定时还能看出要加什么条件。
+      记${s_i=\frac{y_{i+1}-y_i}{h}}$，$F_p$是$F$对第三个变量的偏导数。$y_i$只出现在两项里：
+
+      - 第$i$项$F(x_i,y_i,s_i)h$。对$y_i$求偏导数，得${hF_y(x_i,y_i,s_i)-F_p(x_i,y_i,s_i)}$。
+      - 第$i-1$项$F(x_{i-1},y_{i-1},s_{i-1})h$。只有$s_{i-1}$含$y_i$，得$F_p(x_{i-1},y_{i-1},s_{i-1})$。
+
+      加起来，令它为零，再除以$h$：
+
+      $$
+      F_y(x_i,y_i,s_i)-\frac{F_p(x_i,y_i,s_i)-F_p(x_{i-1},y_{i-1},s_{i-1})}{h}=0 .
+      $$
+
+      设$y_i$是一条光滑曲线$y(x)$在$x_i$处的值。让${h\to0}$，同时让$x_i$趋于一个固定的点$x$。这时$s_i$趋于$y'(x)$，第一项趋于$F_y$。
+
+      第二项是$F_p$沿曲线在相隔$h$的两点之间的差商，趋于$\dv{}{x}F_{y'}$。所以方程变成${F_y-\dv{}{x}F_{y'}=0}$，正是欧拉-拉格朗日方程。
+
+      离散的做法有两个长处：
+
+      - 只用到有限个变量的偏导数，很直观。整条曲线的极值问题，可以看成节点越来越多时多元函数极值问题的极限。
+      - 它直接给出数值解法：解${N-1}$个方程，就得到折线的近似。
+
+      讲解的做法也有两个长处：
+
+      - 推导里没有把曲线换成折线，得到的就是曲线本身要满足的条件，不必再说明极限过程。
+      - 分部积分的端点项、基本引理，各在哪一步起作用看得清楚。端点的值不固定时，端点项不再消失，正好看出要补什么条件。
   reference: |
     $y_i$出现在第$i$项（作为第二个变量，以及斜率$s_i=\frac{y_{i+1}-y_i}{h}$里，系数$-\frac1h$）和第$i-1$项（斜率$s_{i-1}=\frac{y_i-y_{i-1}}{h}$里，系数$+\frac1h$）。所以
     $$
@@ -149,16 +258,42 @@
 - id: p8
   tier: thinking
   statement: |
-    讲解只沿「直线」$y+\varepsilon\eta$变动。
+    讲解只沿「直线」${y+\varepsilon\eta}$变动。换成沿一族「弯的」变动会怎样？
 
-    设$y$是局部极小，$y_\varepsilon$是一族满足端点条件的容许函数，$y_0=y$，并且$\frac{\partial y_\varepsilon}{\partial\varepsilon}\big|_{\varepsilon=0}=\eta$（各阶导数都足够光滑）。$\dv{}{\varepsilon}J[y_\varepsilon]\big|_{\varepsilon=0}$等于什么？为什么只考虑$y+\varepsilon\eta$并不失一般性？这和多元函数沿一条曲线求导有什么相似之处？
+    设$J$在$y$处取局部极小值。又设$y_\varepsilon$是一族容许函数，${\varepsilon=0}$时就是$y$。它作为$x$和$\varepsilon$的函数足够光滑，记${\eta=\frac{\partial y_\varepsilon}{\partial\varepsilon}\Big|_{\varepsilon=0}}$。
+
+    ${\dv{}{\varepsilon}J[y_\varepsilon]\Big|_{\varepsilon=0}}$等于什么？为什么只考虑${y+\varepsilon\eta}$并不失一般性？这和多元函数沿一条曲线求导有什么相似之处？
   hints:
     - |
-      照讲解的办法在积分号下对$\varepsilon$求导，再令$\varepsilon=0$。
+      照讲解的办法在积分号下对$\varepsilon$求导，再令${\varepsilon=0}$。
     - |
-      结果只依赖$\eta=\frac{\partial y_\varepsilon}{\partial\varepsilon}\big|_{\varepsilon=0}$，和这一族在$\varepsilon\ne0$时长什么样无关。
+      看结果里还有没有$y_\varepsilon$在${\varepsilon\ne0}$时的样子。再想一想，$\eta$在两端的值是多少。
     - |
-      $\dv{}{\varepsilon}J[y_\varepsilon]\big|_{\varepsilon=0}=\int_a^b(F_y\eta+F_{y'}\eta')\,\dd x=\delta J[y;\eta]$。所以沿任何一族变动，一阶的变化都只由「初速度」$\eta$决定，用$y+\varepsilon\eta$已经覆盖了所有可能的$\eta$。这和多元函数$f$沿过点$P$的曲线$\mathbf r(t)$求导一样：$\dv{}{t}f(\mathbf r(t))$只依赖$\mathbf r'(0)$，等于$\nabla f\cdot\mathbf r'(0)$，其中的梯度（gradient）见[方向导数与梯度](lesson:math.vector-calculus.gradient)。
+      在积分号下对$\varepsilon$求导，由链式法则，
+
+      $$
+      \dv{}{\varepsilon}J[y_\varepsilon]=\int_a^b\Bigl(F_y\,\frac{\partial y_\varepsilon}{\partial\varepsilon}+F_{y'}\,\frac{\partial y_\varepsilon'}{\partial\varepsilon}\Bigr)\dd x .
+      $$
+
+      这一族足够光滑，对$x$和对$\varepsilon$求导可以交换次序。所以${\varepsilon=0}$时，$\frac{\partial y_\varepsilon'}{\partial\varepsilon}$就是$\eta'$。于是
+
+      $$
+      \dv{}{\varepsilon}J[y_\varepsilon]\Big|_{\varepsilon=0}=\int_a^b(F_y\,\eta+F_{y'}\,\eta')\,\dd x=\delta J[y;\eta] .
+      $$
+
+      这一族曲线两端的值不随$\varepsilon$变，所以$\eta$两端为零，正是讲解里允许的那种$\eta$。
+
+      结果只看$\eta$，也就是这一族在${\varepsilon=0}$处的「初速度」。它以后怎样拐弯，对一阶的变化没有影响。
+
+      ${y+\varepsilon\eta}$已经让$\eta$取遍了所有可能。局部极小处，对它们都有${\delta J=0}$。沿弯的变动，导数也就自动是零，得不到新的条件。所以不失一般性。
+
+      多元函数也是这样。设$f$可微。光滑曲线$\mathbf r(t)$在${t=0}$时过点$P$，由链式法则，
+
+      $$
+      \dv{}{t}f\bigl(\mathbf r(t)\bigr)\Big|_{t=0}=\nabla f(P)\cdot\mathbf r'(0) .
+      $$
+
+      它只看切向量$\mathbf r'(0)$，和曲线以后怎样弯无关。这里$\nabla f$是由各个偏导数组成的向量，叫作梯度（gradient），见[方向导数与梯度](lesson:math.vector-calculus.gradient)。第一变分就是泛函的方向导数（directional derivative），$\eta$就是方向。
   reference: |
     在积分号下对$\varepsilon$求导：$\dv{}{\varepsilon}J[y_\varepsilon]=\int_a^b\bigl(F_y\,\partial_\varepsilon y_\varepsilon+F_{y'}\,\partial_\varepsilon y_\varepsilon'\bigr)\dd x$，在$\varepsilon=0$处等于$\int_a^b(F_y\eta+F_{y'}\eta')\,\dd x=\delta J[y;\eta]$。$\eta$两端为零，因为$y_\varepsilon$的端点值不随$\varepsilon$变。
 

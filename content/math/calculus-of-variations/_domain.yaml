@@ -45,7 +45,7 @@ glossary:
     en: |
       brachistochrone
     brief: |
-      小球由静止沿光滑轨道滑到较低的一点，用时最短的那条轨道；它是一段摆线。
+      小球由静止沿光滑轨道滑到较低、不在正下方的一点，用时最短的那条轨道；它是一段摆线。
     definedIn: math.calculus-of-variations.functionals
     anchor: def-brachistochrone
   - id: math.calculus-of-variations.first-variation
@@ -108,7 +108,7 @@ glossary:
     en: |
       catenoid
     brief: |
-      悬链线$y=c\cosh\frac{x-x_0}{c}$绕$x$轴转出的曲面，连接两个圆环的肥皂膜就是它。
+      悬链线$y=c\cosh\frac{x-x_0}{c}$绕$x$轴转出的曲面；两个同轴的圆环离得不太远时，中间的肥皂膜就是它。
     definedIn: math.calculus-of-variations.beltrami-identity
     anchor: def-catenary
   - id: math.calculus-of-variations.natural-boundary-condition
@@ -216,7 +216,7 @@ glossary:
     en: |
       Jacobi condition
     brief: |
-      $F_{y'y'}>0$时，极值曲线是局部极小的必要条件是两端之间没有共轭点；伸到第一个共轭点为止都是极小。
+      $F_{y'y'}>0$时，右端点还没到起点的第一个共轭点，极值曲线就是局部极小；越过了就不是；恰好落在上面要另外看。
     definedIn: math.calculus-of-variations.jacobi-condition
     anchor: thm-jacobi
   - id: math.calculus-of-variations.holonomic-constraint
@@ -252,7 +252,7 @@ glossary:
     en: |
       minimizing sequence
     brief: |
-      一列容许函数$y_k$，使$J[y_k]$趋于$J$的下确界；它不一定收敛，极限也不一定是极小值点。
+      一列容许函数$y_k$，使$J[y_k]$趋于$J$的下确界。它的函数值不一定收敛，收敛了，极限也不一定是极小值点。
     definedIn: math.calculus-of-variations.direct-methods
     anchor: def-minimizing-sequence
   - id: math.calculus-of-variations.direct-method
