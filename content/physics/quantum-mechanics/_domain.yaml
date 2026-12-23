@@ -1028,3 +1028,66 @@ glossary:
       原子核自发地放出一个氦-4 的原子核，自己的质子、中子各少两个。这个核靠隧穿从库仑斥力的势垒里出来。
     definedIn: physics.quantum-mechanics.wkb-approximation
     anchor: def-alpha-decay
+  - id: physics.quantum-mechanics.good-states
+    zh: |
+      好的零级状态
+    en: |
+      good zeroth-order states
+    brief: |
+      能级简并时，加上微扰再让它减弱到 0，真正的本征态各自趋于的那一组两两正交的状态。由微扰来挑，换一个微扰一般要重挑。
+    definedIn: physics.quantum-mechanics.degenerate-perturbation
+    anchor: def-good-states
+  - id: physics.quantum-mechanics.stark-effect
+    zh: |
+      斯塔克效应
+    en: |
+      Stark effect
+    brief: |
+      原子或分子放进外加的电场里，能级移动、简并的能级还可能分开的现象。弱场里的移动，有的和场强成正比，有的和它的平方成正比。
+    definedIn: physics.quantum-mechanics.degenerate-perturbation
+    anchor: def-stark-effect
+  - id: physics.quantum-mechanics.good-quantum-number
+    zh: |
+      好量子数
+    en: |
+      good quantum number
+    brief: |
+      厄米算符$\hat A$和$\hat H_0$、微扰$\hat H'$都对易时，用来分清状态的$\hat A$的本征值，或者给它编号的数。它不同的状态之间，$\hat H'$的矩阵元是 0。
+    definedIn: physics.quantum-mechanics.degenerate-perturbation
+    anchor: thm-good-quantum-number
+  - id: physics.quantum-mechanics.conserved-quantity
+    zh: |
+      守恒量
+    en: |
+      conserved quantity
+    brief: |
+      算符不随时间变、每一时刻都和能量相容的可观测量，有限维时就是算符和$\hat H$对易。没有测量时，每个读数的概率都不变。
+    definedIn: physics.quantum-mechanics.time-evolution
+    anchor: def-conserved-quantity
+  - id: physics.quantum-mechanics.ehrenfest-theorem
+    zh: |
+      埃伦费斯特定理
+    en: |
+      Ehrenfest theorem
+    brief: |
+      直线上没有墙，势能和波函数都光滑，波函数在远处又降得够快时，$\dv{}t\expval x=\frac{\expval p}m$，$\dv{}t\expval p=-\expval{V'}$。后一式右边是平均的力，不是平均位置那一点的力。
+    definedIn: physics.quantum-mechanics.time-evolution
+    anchor: thm-ehrenfest
+  - id: physics.quantum-mechanics.energy-time-uncertainty
+    zh: |
+      能量-时间不确定关系
+    en: |
+      energy–time uncertainty relation
+    brief: |
+      $\hat Q$不随时间变、$\expval Q$此刻在变时，$\sigma_H\tau_Q\ge\frac\hbar2$，$\tau_Q$是$\expval Q$照此刻的快慢挪动一个标准差要的时间。
+    definedIn: physics.quantum-mechanics.time-evolution
+    anchor: thm-energy-time
+  - id: physics.quantum-mechanics.angular-momentum-operator
+    zh: |
+      角动量算符
+    en: |
+      angular momentum operator
+    brief: |
+      粒子对原点的是${\hat{\vb L}=\hat{\vb r}\times\hat{\vb p}}$。三个厄米算符满足${\comm{\hat J_x}{\hat J_y}=i\hbar\hat J_z}$和轮换得到的两式，也叫一组角动量算符。
+    definedIn: physics.quantum-mechanics.angular-momentum
+    anchor: def-angular-momentum-operator

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" fill="currentColor" font-size="14" font-family="sans-serif">
+  <!-- 横轴：t = 0 在 x = 60，一个周期 360；纵轴：0 在 y = 150，1 对应 100 -->
+  <g stroke="currentColor" fill="none" stroke-width="1.2">
+    <path d="M60 150 H622"/>
+    <path d="M616 146 L622 150 L616 154"/>
+    <path d="M60 270 V26"/>
+    <path d="M56 32 L60 26 L64 32"/>
+    <path d="M240 146 V154 M420 146 V154"/>
+  </g>
+  <g stroke="currentColor" fill="none" stroke-width="1" stroke-dasharray="4 5" opacity="0.55">
+    <path d="M60 50 H610"/>
+    <path d="M60 250 H610"/>
+  </g>
+  <path d="M60 70 C75 70 90 78.6 105 93.4 C120 108.2 135 129.1 150 150 C165 170.9 180 191.8 195 206.6 C210 221.4 225 230 240 230 C255 230 270 221.4 285 206.6 C300 191.8 315 170.9 330 150 C345 129.1 360 108.2 375 93.4 C390 78.6 405 70 420 70 C435 70 450 78.6 465 93.4 C480 108.2 495 129.1 510 150 C525 170.9 540 191.8 555 206.6 C570 221.4 585 230 600 230" fill="none" stroke="currentColor" stroke-width="2"/>
+  <g stroke="var(--accent, #2563eb)" fill="none" stroke-width="2">
+    <path d="M150 150 L221.6 250"/>
+    <path d="M385 70 H455"/>
+    <path d="M150 143 H221.6 M150 138 V148 M221.6 138 V148"/>
+    <path d="M221.6 150 V250" stroke-dasharray="3 3"/>
+  </g>
+  <circle cx="150" cy="150" r="4"/>
+  <circle cx="420" cy="70" r="4"/>
+  <g>
+    <text x="40" y="22" text-anchor="middle" font-style="italic">Q</text>
+    <text x="50" y="55" text-anchor="end">1</text>
+    <text x="50" y="155" text-anchor="end">0</text>
+    <text x="50" y="255" text-anchor="end">−1</text>
+    <text x="186" y="130" text-anchor="middle"><tspan font-style="italic">τ</tspan><tspan font-size="10" dy="4" dx="1" font-style="italic">Q</tspan></text>
+    <text x="230" y="196"><tspan font-style="italic">σ</tspan><tspan font-size="10" dy="4" dx="1" font-style="italic">Q</tspan></text>
+    <text x="250" y="140" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dx="2">/2</tspan></text>
+    <text x="420" y="172" text-anchor="middle" font-style="italic">T</text>
+    <text x="630" y="172" text-anchor="end">时间</text>
+    <text x="420" y="40" text-anchor="middle">切线是平的，这一刻没有 <tspan font-style="italic">τ</tspan><tspan font-size="10" dy="4" dx="1" font-style="italic">Q</tspan></text>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 424" width="600" height="424" font-size="14" fill="currentColor">
+  <!-- 1 个 ħ 画成 70，J_z = 0 在 y = 205。横档在 m·70。 -->
+  <path d="M60 372L60 24M55 65L65 65M55 135L65 135M55 205L65 205M55 275L65 275M55 345L65 345" fill="none" stroke="currentColor" stroke-width="1"/>
+  <path d="M60 14L56 26L64 26Z"/>
+  <text x="72" y="24"><tspan font-style="italic">J</tspan><tspan font-size="10" dy="4" font-style="italic">z</tspan></text>
+  <path d="M118 205L202 205M268 275L352 275M268 205L352 205M268 135L352 135M438 345L522 345M438 275L522 275M438 205L522 205M438 135L522 135M438 65L522 65" fill="none" stroke="currentColor" stroke-width="2.5"/>
+  <path d="M294 269L294 212M290 219L294 212L298 219M294 199L294 142M290 149L294 142L298 149M464 339L464 282M460 289L464 282L468 289M464 269L464 212M460 219L464 212L468 219M464 199L464 142M460 149L464 142L468 149M464 129L464 72M460 79L464 72L468 79M464 59L464 38M460 45L464 38L468 45" fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.8"/>
+  <path d="M326 211L326 268M322 261L326 268L330 261M326 141L326 198M322 191L326 198L330 191M496 281L496 338M492 331L496 338L500 331M496 211L496 268M492 261L496 268L500 261M496 141L496 198M492 191L496 198L500 191M496 71L496 128M492 121L496 128L500 121M496 351L496 372M492 365L496 372L500 365" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  <text x="464" y="26" text-anchor="middle">再升得 0</text>
+  <text x="508" y="376">再降得 0</text>
+  <text x="160" y="410" text-anchor="middle"><tspan font-style="italic">j</tspan> = 0</text>
+  <text x="344" y="245">√2 ħ</text>
+  <text x="344" y="175">√2 ħ</text>
+  <text x="310" y="410" text-anchor="middle"><tspan font-style="italic">j</tspan> = 1</text>
+  <text x="514" y="315">2ħ</text>
+  <text x="514" y="245">√6 ħ</text>
+  <text x="514" y="175">√6 ħ</text>
+  <text x="514" y="105">2ħ</text>
+  <text x="480" y="410" text-anchor="middle"><tspan font-style="italic">j</tspan> = 2</text>
+  <text x="48" y="70" text-anchor="end">2ħ</text>
+  <text x="48" y="140" text-anchor="end">ħ</text>
+  <text x="48" y="210" text-anchor="end">0</text>
+  <text x="48" y="280" text-anchor="end">−ħ</text>
+  <text x="48" y="350" text-anchor="end">−2ħ</text>
+</svg>

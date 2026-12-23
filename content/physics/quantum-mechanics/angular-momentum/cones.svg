@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" width="600" height="440" font-size="14" fill="currentColor">
+  <!-- 1 个 ħ 画成 66，原点 (290, 215)。斜线长 √6 → 161.67；锥口在 m·66，半径 √(6 − m²)·66：
+       m = 0 → 161.67，±1 → 147.58，±2 → 93.34。椭圆的扁度 0.15，表示斜着看水平的圆。 -->
+  <circle cx="290" cy="215" r="161.67" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.5" stroke-dasharray="4 5"/>
+  <g fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.35" stroke-dasharray="2 4">
+    <path d="M391.34 83L506 83"/>
+    <path d="M445.58 149L506 149"/>
+    <path d="M459.67 215L506 215"/>
+    <path d="M445.58 281L506 281"/>
+    <path d="M391.34 347L506 347"/>
+  </g>
+  <g fill="none" stroke="var(--accent, #2563eb)" stroke-width="2">
+    <ellipse cx="290" cy="83" rx="93.34" ry="14"/>
+    <path d="M290 215L196.66 83M290 215L383.34 83"/>
+    <ellipse cx="290" cy="149" rx="147.58" ry="22.14"/>
+    <path d="M290 215L142.42 149M290 215L437.58 149"/>
+    <ellipse cx="290" cy="215" rx="161.67" ry="24.25"/>
+    <path d="M290 215L128.33 215M290 215L451.67 215"/>
+    <ellipse cx="290" cy="281" rx="147.58" ry="22.14"/>
+    <path d="M290 215L142.42 281M290 215L437.58 281"/>
+    <ellipse cx="290" cy="347" rx="93.34" ry="14"/>
+    <path d="M290 215L196.66 347M290 215L383.34 347"/>
+  </g>
+  <path d="M290 402L290 34" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <path d="M290 24L285 36L295 36Z"/>
+  <text x="302" y="32" font-style="italic">z</text>
+  <path d="M53 402L53 34M48 83L58 83M48 149L58 149M48 215L58 215M48 281L58 281M48 347L58 347" fill="none" stroke="currentColor" stroke-width="1"/>
+  <path d="M53 26L49 36L57 36Z"/>
+  <text x="64" y="32"><tspan font-style="italic">L</tspan><tspan font-size="10" dy="4" font-style="italic">z</tspan></text>
+  <text x="42" y="88" text-anchor="end">2ħ</text>
+  <text x="42" y="154" text-anchor="end">ħ</text>
+  <text x="42" y="220" text-anchor="end">0</text>
+  <text x="42" y="286" text-anchor="end">−ħ</text>
+  <text x="42" y="352" text-anchor="end">−2ħ</text>
+  <text x="520" y="88"><tspan font-style="italic">m</tspan> = 2</text>
+  <text x="520" y="154"><tspan font-style="italic">m</tspan> = 1</text>
+  <text x="520" y="220"><tspan font-style="italic">m</tspan> = 0</text>
+  <text x="520" y="286"><tspan font-style="italic">m</tspan> = −1</text>
+  <text x="520" y="352"><tspan font-style="italic">m</tspan> = −2</text>
+  <text x="290" y="430" text-anchor="middle">斜线都长 √6 <tspan font-style="italic">ħ</tspan></text>
+</svg>
