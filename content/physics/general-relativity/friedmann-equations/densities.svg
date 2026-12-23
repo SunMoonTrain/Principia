@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-size="14" fill="currentColor">
+  <!-- 横：lg a 每 1 是 68 像素，a = 10^-6 在 x = 78，今天在 x = 486；竖：lg(密度/今天的临界密度) 每 1 是 10.4 像素，10^20 在 y = 30，10^-10 在 y = 342。Ωm = 0.3，Ωr = 8.5e-5，ΩΛ = 0.7 -->
+  <g stroke="currentColor" stroke-width="1" stroke-opacity="0.18" fill="none">
+    <path d="M78 30 H554 M78 134 H554 M78 238 H554" />
+    <path d="M146 30 V342 M214 30 V342 M282 30 V342 M350 30 V342 M418 30 V342 M554 30 V342" />
+  </g>
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <path d="M78 30 V342 H562" />
+    <path d="M73 30 H78 M73 134 H78 M73 238 H78 M73 342 H78" />
+    <path d="M78 342 V347 M146 342 V347 M214 342 V347 M282 342 V347 M350 342 V347 M418 342 V347 M486 342 V347 M554 342 V347" />
+  </g>
+  <path d="M486 34 V342" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4" stroke-opacity="0.8" fill="none" />
+  <!-- 最密的一段 -->
+  <path d="M78 30.7 L244.8 132.7 L477.7 239.6 H554" fill="none" stroke="var(--accent, #2563eb)" stroke-width="10" stroke-opacity="0.35" stroke-linejoin="round" />
+  <!-- 辐射、物质、宇宙学常数 -->
+  <path d="M78 30.7 L554 321.9" fill="none" stroke="currentColor" stroke-width="2" />
+  <path d="M78 56.2 L554 274.6" fill="none" stroke="currentColor" stroke-width="2" />
+  <path d="M78 239.6 H554" fill="none" stroke="currentColor" stroke-width="2" />
+  <g>
+    <text x="150" y="60">辐射</text>
+    <text x="318" y="152">物质</text>
+    <text x="560" y="245">宇宙学常数</text>
+    <text x="494" y="50">今天</text>
+  </g>
+  <g text-anchor="end">
+    <text x="68" y="35">10²⁰</text>
+    <text x="68" y="139">10¹⁰</text>
+    <text x="68" y="243">1</text>
+    <text x="68" y="347">10⁻¹⁰</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="78" y="364">10⁻⁶</text>
+    <text x="146" y="364">10⁻⁵</text>
+    <text x="214" y="364">10⁻⁴</text>
+    <text x="282" y="364">10⁻³</text>
+    <text x="350" y="364">10⁻²</text>
+    <text x="418" y="364">0.1</text>
+    <text x="486" y="364">1</text>
+    <text x="554" y="364">10</text>
+    <text x="316" y="390">尺度因子 <tspan font-style="italic">a</tspan></text>
+  </g>
+  <text x="20" y="16">密度，以今天的临界密度为单位</text>
+</svg>

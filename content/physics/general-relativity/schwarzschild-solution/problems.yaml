@@ -1,0 +1,506 @@
+- id: p1
+  tier: easy
+  statement: |
+    人们常说，黑洞（black hole）是把东西压得极密才有的。真的非极密不可吗？
+
+    设想在空旷的太空里用水堆一个球，密度始终是$1000\,\mathrm{kg/m^3}$。面积半径（areal radius）是$R$时，质量就按$\frac43\pi R^3\rho$算。越堆越大，到某个质量，它的史瓦西半径（Schwarzschild radius）正好等于$R$。
+
+    这时的质量是太阳的多少倍？以$10^8$为单位，保留三位有效数字。太阳的质量取${1.989\times10^{30}}$千克，${G=6.674\times10^{-11}\,\mathrm{N\,m^2/kg^2}}$，${c=2.998\times10^8\,\mathrm{m/s}}$。
+  answer:
+    type: number
+    value: (2.998e8)^3/(2*6.674e-11)*sqrt(3/(8*pi*6.674e-11*1000))/1.989e30/1e8
+    unit: |
+      $10^8$个太阳质量
+  tolerance: { rel: 5.0e-3 }
+  hints:
+    - |
+      史瓦西半径正比于质量。水球的半径只正比于质量的立方根。所以越堆越大时，前一个总会追上来。
+    - |
+      令${R=\frac{2GM}{c^2}}$，再代进${M=\frac43\pi R^3\rho}$。约去一个$R$，就能解出$R$。
+    - |
+      两式合起来，
+
+      $$
+      1=\frac{2G}{c^2}\cdot\frac43\pi R^2\rho,\qquad R=c\,\sqrt{\frac3{8\pi G\rho}}\approx4.01\times10^{11}\,\mathrm m .
+      $$
+
+      $$
+      M=\frac{Rc^2}{2G}\approx2.70\times10^{38}\,\mathrm{kg}\approx1.36\times10^8\,M_\odot .
+      $$
+
+      $M_\odot$是太阳的质量。填$1.36$。
+  solution: |
+    由${R=\frac{2GM}{c^2}}$和${M=\frac43\pi R^3\rho}$，解出${R=c\sqrt{\frac3{8\pi G\rho}}\approx4.01\times10^{11}}$米。这约是$2.7$天文单位。质量是${\frac{Rc^2}{2G}\approx1.36\times10^8}$个太阳。
+
+    密度只和水一样，堆得够大，照样赶得上自己的史瓦西半径。同样的算法，密度正比于$\frac1{M^2}$。M87 中心那样$6.5\times10^9$个太阳的黑洞，算出来不到$0.5\,\mathrm{kg/m^3}$，比空气还稀。
+
+    这个「密度」只当一个量级看。真的水球等不到那时候，里面的压强早就撑不住自己了，见第 7 题引的定理。塌下去以后，也不再是一团匀匀的水。
+
+- id: p2
+  tier: easy
+  statement: |
+    下面各项里，星体都是球对称的，不带电，外面当作真空，宇宙学常数（cosmological constant）取零。$r$是面积半径（areal radius），$r_{\mathrm s}$是史瓦西半径（Schwarzschild radius）。
+
+    哪些说法对？
+  answer:
+    type: choice
+    multiple: true
+    options:
+      - |
+        一颗星的半径比$2r_{\mathrm s}$小。${r=2r_{\mathrm s}}$和${r=3r_{\mathrm s}}$处各有一只静止的钟。极远处静止的钟走过一小时，里面那只走得比外面那只少，两只都不到一小时
+      - |
+        一艘飞船开着发动机，停在${r=3r_{\mathrm s}}$处一动不动。它的${\bigl(1-\frac{r_{\mathrm s}}r\bigr)\dv t\tau}$和${r^2\sin^2\theta\,\dv\varphi\tau}$都一直不变，所以它走的是测地线（geodesic）
+      - |
+        一颗静止的星发过一阵光，冷了下来，没有抛出物质。等这些光都飞到一条很远的轨道以外，再由这条轨道定它的质量$M$，得到的数比发光以前小
+      - |
+        一颗星球对称地脉动，忽大忽小。外面的度规（metric）始终不变，所以它表面发出的光，传到极远处的红移也始终不变
+      - |
+        离星体近的地方取两层球面，远的地方也取两层。每一对的周长都正好相差一千米。沿半径用尺去量，近的那一对隔得更远
+    value: [1, 3, 5]
+  hints:
+    - |
+      先分清每一项说的是标签，还是钟和尺的读数。再看结论用的定理，条件是不是都满足。
+    - |
+      A：静止的钟读$\sqrt{1-\frac{r_{\mathrm s}}r}\,\Delta t$。B：不变的量是由测地线推出来的，反过来呢？C：$M$里包不包括热？
+
+      D：外面的度规不变，光源自己呢？E：$r$之差相同，再看$\frac1{\sqrt{1-r_{\mathrm s}/r}}$随$r$怎样变。
+    - |
+      A 对。两只钟依次走$0.707$和$0.816$小时。
+
+      B 错。飞船静止，几个量当然不变，可是加速度计有读数，走的不是测地线。
+
+      C 对。光带走了能量，$M$减小的是这份能量除以$c^2$。
+
+      D 错。表面的$r$在变，表面还在动，红移就跟着变。
+
+      E 对。周长差相同，$r$之差就相同。离得越近，尺量到的是它的越多倍。
+
+      所以选 A、C、E。
+  solution: |
+    - A 对。读数是${\sqrt{\frac12}\approx0.707}$和${\sqrt{\frac23}\approx0.816}$小时。
+    - B 错。走测地线，两个量就不变。反过来推不出来。停住不动要靠发动机推着，它没有在自由下落。
+    - C 对。$M$里包括星体的热。光带着能量走了，留下的总能量少了，远处量到的质量也就小了。
+    - D 错。伯克霍夫定理（Birkhoff's theorem）说的是外面的度规。表面在哪个$r$、动得多快，它不管。这两样都进红移。
+    - E 对。两对的$r$之差都是$\frac1{2\pi}$千米。沿半径量到的是$\int\frac{\dd r}{\sqrt{1-r_{\mathrm s}/r}}$，$r$越小，被积的函数越大。
+
+    所以选 A、C、E。
+
+- id: p3
+  tier: medium
+  statement: |
+    中子星（neutron star）有多大、多重，天文学家想从它的光里读出来。一条谱线拉长了多少，只给出质量和半径之比。谱线的宽窄还跟表面的重力有关，这又是一个数。
+
+    设想有一颗不转动的中子星，外面是真空。表面发出的一条谱线，到极远处波长是发出时的$1.25$倍。由谱线的样子又推出，静止在表面的加速度计（accelerometer）读$1.80\times10^{12}\,\mathrm{m/s^2}$。
+
+    它的面积半径（areal radius）是多少千米？质量是太阳的多少倍？依次填两个数，各保留三位有效数字。太阳的${\frac{GM_\odot}{c^2}=1.477}$千米，${c=2.998\times10^8\,\mathrm{m/s}}$。
+  answer:
+    type: tuple
+    value: [(2.998e8)^2*0.36/(2*0.8*1.8e12)/1000, 0.36*(2.998e8)^2*0.36/(2*0.8*1.8e12)/1000/(2*1.477)]
+  tolerance: { rel: 5.0e-3 }
+  hints:
+    - |
+      波长之比只含$\frac{r_{\mathrm s}}R$这一个数。加速度计的读数，含这个数，还含$\frac1R$。
+    - |
+      静止的箱子里，加速度计的读数是[${\alpha=\frac{c^2}{2g_{00}}\sqrt{-g^{ij}\,\partial_ig_{00}\,\partial_jg_{00}}}$](lesson:physics.general-relativity.geodesic-equation)，那一节第 6 题推过。
+
+      这里只有$r$的偏导数不为零，${-g^{rr}=1-\frac{r_{\mathrm s}}r}$。
+    - |
+      波长之比是频率之比的倒数，${\sqrt{1-\frac{r_{\mathrm s}}R}=\frac1{1.25}=0.8}$，所以${\frac{r_{\mathrm s}}R=0.36}$。
+
+      代进加速度计的式子，
+
+      $$
+      \alpha=\frac{c^2}{2\sqrt{1-r_{\mathrm s}/R}}\cdot\frac{r_{\mathrm s}}{R^2}=\frac{c^2}{2R}\cdot\frac{0.36}{0.8} .
+      $$
+
+      $$
+      R=\frac{0.225\,c^2}\alpha\approx1.12\times10^4\,\mathrm m .
+      $$
+
+      ${r_{\mathrm s}=0.36R\approx4.04}$千米，除以${2\times1.477}$千米，质量约是太阳的$1.37$倍。
+
+      依次填$11.2$、$1.37$。
+  solution: |
+    谱线给出${1-\frac{r_{\mathrm s}}R=\frac1{1.25^2}=0.64}$，${\frac{r_{\mathrm s}}R=0.36}$。
+
+    在表面，${\partial_rg_{00}=\frac{r_{\mathrm s}}{R^2}}$，${-g^{rr}=0.64}$，所以${\alpha=\frac{c^2}{2\times0.64}\times0.8\times\frac{0.36}R=\frac{0.225\,c^2}R}$。由此${R\approx11.2}$千米，质量约是太阳的$1.37$倍。
+
+    照牛顿力学的$\frac{GM}{R^2}$算，会少掉一个因子$\frac1{0.8}$，半径就错了两成。
+
+    2002 年，有人报告在中子星 EXO 0748−676 的 X 射线里看到了谱线，波长拉长到$1.35$倍。后来再看，没有看到。又发现它每秒转$552$圈，谱线本来就该糊成一片。这条路至今没有走通。
+
+- id: p4
+  tier: medium
+  statement: |
+    1973 年，伽马射线暴（gamma-ray burst）公布于世。天上忽然冒出一阵伽马射线，几秒钟就没了。当时有人猜，是彗星撞上了中子星（neutron star）。
+
+    设一颗中子星不转动，面积半径（areal radius）$12.7$千米，质量是太阳的$1.34$倍。2019 年，有人由一颗真的中子星定出了这样的数。一颗质量为$m$的彗星从极远处静止落下，一直自由下落到表面。
+
+    （1）撞上之前，静止在表面的人量到它的速率是$c$的几倍？
+
+    （2）它的动能在表面全变成光，都传到极远处，由静止在那里的人收下。收到的能量是$mc^2$的几分之几？
+
+    依次填两个数，各保留三位有效数字。太阳的${\frac{GM_\odot}{c^2}=1.477}$千米，彗星不改变中子星的质量。
+  answer:
+    type: tuple
+    value: [sqrt(2*1.477*1.34/12.7), 1-sqrt(1-2*1.477*1.34/12.7)]
+  tolerance: { rel: 5.0e-3 }
+  hints:
+    - |
+      自由下落时，沿路哪个量不变？它在极远处等于多少？
+    - |
+      （1）极远处静止，${\mathcal E=1}$。表面的人量到的能量是$\frac{mc^2\mathcal E}{\sqrt{1-r_{\mathrm s}/R}}$，它又等于$\frac{mc^2}{\sqrt{1-v^2/c^2}}$。
+
+      （2）先求表面的人量到的动能。光传到远处，能量要乘上和频率一样的因子。
+    - |
+      ${\frac{r_{\mathrm s}}R=\frac{2\times1.34\times1.477}{12.7}\approx0.3117}$。
+
+      （1）两种写法相等，${1-\frac{v^2}{c^2}=1-\frac{r_{\mathrm s}}R}$，所以
+
+      $$
+      \frac vc=\sqrt{\frac{r_{\mathrm s}}R}\approx0.558 .
+      $$
+
+      （2）表面的动能是${mc^2\Bigl(\frac1{\sqrt{1-r_{\mathrm s}/R}}-1\Bigr)}$。乘上$\sqrt{1-\frac{r_{\mathrm s}}R}$，
+
+      $$
+      1-\sqrt{1-\frac{r_{\mathrm s}}R}\approx1-0.8296\approx0.170 .
+      $$
+
+      依次填$0.558$、$0.170$。
+  solution: |
+    （1）${\mathcal E=1}$，所以${\frac1{\sqrt{1-v^2/c^2}}=\frac1{\sqrt{1-r_{\mathrm s}/R}}}$，${v=c\sqrt{\frac{r_{\mathrm s}}R}=\sqrt{\frac{2GM}R}\approx0.558c}$。
+
+    这和牛顿力学的逃逸速度写法一样，见[引力势能与逃逸速度](lesson:physics.newtonian-mechanics.gravitational-potential)。那里算出的临界半径恰好是$\frac{2GM}{c^2}$，缘故就在这里。式子一样，意思不同：$R$是面积半径，速率由当地静止的人用自己的钟和尺去量。
+
+    （2）收到的是${mc^2\bigl(1-\sqrt{1-\frac{r_{\mathrm s}}R}\bigr)\approx0.170\,mc^2}$。
+
+    账是平的。彗星在极远处时，总能量是$mc^2$。停在表面以后，它对远处来说只值$0.830\,mc^2$。少掉的一份，正好就是光带来的。
+
+    每千克彗星放出约$1.5\times10^{16}$焦。能量是够大的，猜得却不对。1997 年量出了一次暴的距离，它远在别的星系里，放出的能量要多得多，彗星供不起。
+
+- id: p5
+  tier: hard
+  statement: |
+    把讲解里没有算的补上，再看看丢掉宇宙学常数（cosmological constant）要不要紧。度规（metric）是
+
+    $$
+    \dd s^2=A(r)\,c^2\,\dd t^2-B(r)\,\dd r^2-r^2(\dd\theta^2+\sin^2\theta\,\dd\varphi^2),\qquad A>0,\quad B>0 .
+    $$
+
+    不为零的$\Gamma$用讲解里列好的。
+
+    （1）由[里奇张量的式子](lesson:math.differential-geometry.ricci-curvature#thm-ricci-formula)算出$R_{00}$和$R_{\theta\theta}$。
+
+    （2）算出$R_{rr}$，再证明下标不同的里奇张量（Ricci tensor）分量全是零。
+
+    （3）${\Lambda\ne0}$时，真空里是${R_{\mu\nu}=-\Lambda g_{\mu\nu}}$。照讲解的办法解出$A$和$B$。时间的刻度取得使${AB=1}$。
+
+    （4）太阳的${\frac{GM_\odot}{c^2}=1.477}$千米，地球离太阳$1.496\times10^{11}$米，${\Lambda=1.1\times10^{-52}\,\mathrm{m^{-2}}}$。从静止松手的物体，往哪边动看$A'$。[爱因斯坦场方程](lesson:physics.general-relativity.einstein-field-equations)那一节说过，在地球的轨道上，$\Lambda$的作用和太阳的引力相比，不到$10^{-22}$。由你求出的$A$核对这一句，再说明$\Lambda$取正时为什么往外推。
+  hints:
+    - |
+      先写出$\ln\sqrt{|g|}$。它拆成两份，一份只含$r$，一份只含$\theta$。
+
+      （2）里下标不同的，先用翻转坐标的对称性去掉一批。（3）先算讲解里用过的那个组合。
+    - |
+      ${\ln\sqrt{|g|}=\frac12\ln(AB)+2\ln r+\ln\sin\theta}$。
+
+      $R_{00}$的末一项${\Gamma^i_{0m}\Gamma^m_{i0}}$里有相同的两份，都是$\Gamma^r_{00}\Gamma^0_{0r}$。$R_{\theta\theta}$的末一项有$2\,\Gamma^r_{\theta\theta}\Gamma^\theta_{r\theta}$，还有$\cot^2\theta$。
+
+      （2）把$t$换成$-t$，度规不变，$R_{0r}$却应当变号。$\varphi$也可以这样翻转。
+    - |
+      记${u=\ln\sqrt{|g|}=\frac12\ln(AB)+2\ln r+\ln\sin\theta}$。
+
+      （1）$R_{00}$里，对$x^0$的偏导数都是零，
+
+      $$
+      \begin{aligned}
+      R_{00}&=\partial_r\Gamma^r_{00}+\Gamma^r_{00}\,\partial_ru-2\,\Gamma^r_{00}\Gamma^0_{0r}\\
+      &=\Bigl(\frac{A'}{2B}\Bigr)'+\frac{A'}{2B}\Bigl(\frac{A'}{2A}+\frac{B'}{2B}+\frac2r\Bigr)-\frac{A'^2}{2AB} .
+      \end{aligned}
+      $$
+
+      展开，${\bigl(\frac{A'}{2B}\bigr)'=\frac{A''}{2B}-\frac{A'B'}{2B^2}}$，合并就是
+
+      $$
+      R_{00}=\frac{A''}{2B}-\frac{A'}{4B}\Bigl(\frac{A'}A+\frac{B'}B\Bigr)+\frac{A'}{rB} .
+      $$
+
+      $R_{\theta\theta}$里，${\partial_\theta^2u=-\frac1{\sin^2\theta}}$，
+
+      $$
+      \begin{aligned}
+      R_{\theta\theta}&=\partial_r\Gamma^r_{\theta\theta}-\partial_\theta^2u+\Gamma^r_{\theta\theta}\,\partial_ru-2\,\Gamma^r_{\theta\theta}\Gamma^\theta_{r\theta}-\cot^2\theta\\
+      &=-\frac1B+\frac{rB'}{B^2}+\frac1{\sin^2\theta}-\frac rB\Bigl(\frac{A'}{2A}+\frac{B'}{2B}+\frac2r\Bigr)+\frac2B-\cot^2\theta .
+      \end{aligned}
+      $$
+
+      ${\frac1{\sin^2\theta}-\cot^2\theta=1}$，合并得${R_{\theta\theta}=1-\frac1B-\frac r{2B}\bigl(\frac{A'}A-\frac{B'}B\bigr)}$。
+
+      （2）$R_{rr}$里，末一项是${(\Gamma^0_{0r})^2+(\Gamma^r_{rr})^2+\frac2{r^2}}$，
+
+      $$
+      \begin{aligned}
+      R_{rr}&=\partial_r\Gamma^r_{rr}-\partial_r^2u+\Gamma^r_{rr}\,\partial_ru-\frac{A'^2}{4A^2}-\frac{B'^2}{4B^2}-\frac2{r^2}\\
+      &=-\Bigl(\frac{A'}{2A}\Bigr)'+\frac{B'}{2B}\Bigl(\frac{A'}{2A}+\frac2r\Bigr)-\frac{A'^2}{4A^2} .
+      \end{aligned}
+      $$
+
+      展开第一项，得${-\frac{A''}{2A}+\frac{A'}{4A}\bigl(\frac{A'}A+\frac{B'}B\bigr)+\frac{B'}{rB}}$。
+
+      再看下标不同的。把$t$换成$-t$，度规一字不改，也不含$t$，所以算出的里奇张量不变。照张量的换法，恰好有一个下标是$0$的分量又要变号，只能是零。
+
+      $\varphi$也不在度规里，同样翻转一次。所以$R_{r\varphi}$、$R_{\theta\varphi}$是零。
+
+      只剩$R_{r\theta}$，直接算。两个不为零的项是${\Gamma^\theta_{r\theta}\,\partial_\theta u=\frac{\cot\theta}r}$和${\Gamma^\varphi_{r\varphi}\Gamma^\varphi_{\theta\varphi}=\frac{\cot\theta}r}$，相减是零。
+
+      （3）方程是${R_{00}=-\Lambda A}$，${R_{rr}=\Lambda B}$。所以${\frac BAR_{00}+R_{rr}=0}$照旧，$AB$仍是常数，取作$1$。
+
+      再看${R_{\theta\theta}=1-(rA)'=\Lambda r^2}$，积分得${rA=r-r_{\mathrm s}-\frac13\Lambda r^3}$，
+
+      $$
+      A=\frac1B=1-\frac{r_{\mathrm s}}r-\frac{\Lambda r^2}3 .
+      $$
+
+      这时${R_{00}=\frac A{2r}(rA)''=\frac A{2r}(-2\Lambda r)=-\Lambda A}$，剩下的方程也满足。
+
+      （4）${A'=\frac{r_{\mathrm s}}{r^2}-\frac23\Lambda r}$。两份的大小之比是
+
+      $$
+      \frac{2\Lambda r^3}{3r_{\mathrm s}}=\frac{2\times1.1\times10^{-52}\times(1.496\times10^{11})^3}{3\times2954}\approx8.3\times10^{-23} .
+      $$
+
+      东西朝$g_{00}$减小的一边落。太阳那一份使$A$往外增大，所以往里落。$\Lambda$取正时，它那一份使$A$往外减小，所以往外推。
+
+      比值不到$10^{-22}$，和那一节说的一样。它正比于$r^3$，到海王星的轨道上也不过$10^{-18}$上下。所以在太阳系里，可以放心把$\Lambda$当作零。
+  reference: |
+    （1）（2）四个式子和讲解一致，数值差分核过。$R_{\varphi\varphi}=\sin^2\theta R_{\theta\theta}$题目没有要求，由球对称即得。
+
+    （2）$R_{r\theta}$也可以用$\theta\to\pi-\theta$只在赤道上得零，再由球对称推到各处；学生这样说要交代清楚「由转动，任一点都可以转到赤道上」。
+
+    （3）$A=1-\frac{r_{\mathrm s}}r-\frac{\Lambda r^2}3$（科特勒 1918 年）。只在$A>0$的范围里有意义，$\Lambda>0$时$r$不能太大，所以「远处平直」不再成立，$t$也不能再说成极远处的钟，题面已经规定$AB=1$。
+
+    （4）比值$8.3\times10^{-23}$，往外推。和场方程那一节第 4 题的平衡距离对得上：$\frac{2\Lambda r^3}{3r_{\mathrm s}}=1$给$r^3=\frac{3GM}{\Lambda c^2}$。
+
+- id: p6
+  tier: hard
+  statement: |
+    把伯克霍夫定理（Birkhoff's theorem）证完。设$A$、$B$都含有$t$：
+
+    $$
+    \dd s^2=A(t,r)\,c^2\,\dd t^2-B(t,r)\,\dd r^2-r^2(\dd\theta^2+\sin^2\theta\,\dd\varphi^2),\qquad A>0,\quad B>0 ,
+    $$
+
+    $t$、$r$各取遍一个区间，处处${R_{\mu\nu}=0}$。撇号表示对$r$求偏导数，点表示对${x^0=ct}$求偏导数。
+
+    （1）和静态时相比，多出哪几个$\Gamma$？求$R_{0r}$，由此证明$B$不含$t$。
+
+    （2）既然$B$不随时间变，再看下标相同的几个分量。证明$R_{00}$、$R_{rr}$、$R_{\theta\theta}$的式子都和静态时一样，对时间的偏导数不出现。
+
+    （3）解出$A$和$B$。再说明为什么总能换一个$t$，使线元成为史瓦西度规（Schwarzschild metric）。换$t$用到了什么条件？
+
+    （4）设想一个空心的球壳，有质量，球对称地慢慢缩小。壳里是真空，一直到中心，中心处的空间没有什么特别。证明壳里的时空是平直的（flat）。住在壳里的人，不看外面，能知道壳在缩小吗？
+  hints:
+    - |
+      （1）写出$L$，重做$x^0$和$r$的两个方程。沿路$A$、$B$的变化，现在多了一份来自时间的。
+
+      （4）壳里的解也有一个常数。中心附近很小的球面，周长和半径应当是什么关系？
+    - |
+      （1）多出三个：${\Gamma^0_{00}=\frac{\dot A}{2A}}$，${\Gamma^0_{rr}=\frac{\dot B}{2A}}$，${\Gamma^r_{0r}=\frac{\dot B}{2B}}$。代进里奇张量（Ricci tensor）的式子，四处含$\dot B$的项大半抵消。
+
+      （3）$AB$这时是$t$的函数，不再是常数。（4）看${r\to0}$时的$B$。
+    - |
+      （1）由${L=\frac12\bigl(A(\dot x^0)^2-B\dot r^2-\cdots\bigr)}$，这里$L$里的点表示对参数求导，读出多出的
+
+      $$
+      \Gamma^0_{00}=\frac{\dot A}{2A},\qquad \Gamma^0_{rr}=\frac{\dot B}{2A},\qquad \Gamma^r_{0r}=\frac{\dot B}{2B} .
+      $$
+
+      记${u=\frac12\ln(AB)+2\ln r+\ln\sin\theta}$。先看$R_{0r}$里带偏导数的几项，
+
+      $$
+      \partial_0\Gamma^0_{0r}+\partial_r\Gamma^r_{0r}-\partial_0\partial_ru
+      =\partial_0\frac{A'}{2A}+\partial_r\frac{\dot B}{2B}-\partial_0\Bigl(\frac{A'}{2A}+\frac{B'}{2B}\Bigr)=0 .
+      $$
+
+      其余的是
+
+      $$
+      \frac{A'}{2A}\Bigl(\frac{\dot A}{2A}+\frac{\dot B}{2B}\Bigr)+\frac{\dot B}{2B}\Bigl(\frac{A'}{2A}+\frac{B'}{2B}+\frac2r\Bigr)
+      $$
+
+      减去
+
+      $$
+      \frac{\dot A}{2A}\cdot\frac{A'}{2A}+2\cdot\frac{A'\dot B}{4AB}+\frac{\dot B}{2B}\cdot\frac{B'}{2B} .
+      $$
+
+      剩下${R_{0r}=\frac{\dot B}{rB}}$。它是零，所以${\dot B=0}$，$B$只含$r$。
+
+      （2）${\dot B=0}$时，多出的$\Gamma$只剩${\Gamma^0_{00}=\frac{\dot A}{2A}}$。$R_{rr}$、$R_{\theta\theta}$的式子里没有它。那里$u$又只对$r$、$\theta$求导，所以和静态时一样。
+
+      $R_{00}$里含它的有四处：
+
+      $$
+      \partial_0\Gamma^0_{00}-\partial_0^2u+\Gamma^0_{00}\,\partial_0u-(\Gamma^0_{00})^2 .
+      $$
+
+      ${\partial_0u=\frac{\dot A}{2A}=\Gamma^0_{00}}$，所以前两处抵消，后两处也抵消。
+
+      （3）照讲解的组合，${(AB)'=0}$，所以${AB=K(t)}$，${K>0}$。代进${R_{\theta\theta}=0}$，
+
+      $$
+      1-\frac1B-r\Bigl(\frac1B\Bigr)'=1-\Bigl(\frac rB\Bigr)'=0,\qquad \frac1B=1-\frac{r_{\mathrm s}}r .
+      $$
+
+      $B$不随时间变，所以$r_{\mathrm s}$是常数，${A=K(t)\bigl(1-\frac{r_{\mathrm s}}r\bigr)}$。
+
+      令${\bar t=\int\sqrt{K(t)}\,\dd t}$。$K$连续，处处是正的，所以$\bar t$随$t$严格增大，换得过去，也换得回来。${K\,\dd t^2=\dd\bar t^2}$，线元就成了史瓦西度规。
+
+      这一步用到三件事：$K$连续，是正的，又不含$r$。要是它含$r$，换$t$就会带出交叉项。
+
+      （4）壳里也是球对称的真空，${\frac1B=1-\frac Cr}$，$C$是常数。中心处的空间没有什么特别，很小的范围里就近似是平的。很小的球面，周长近似是$2\pi$乘沿半径量的长，所以${r\to0}$时${B\to1}$。这只有${C=0}$才行。
+
+      于是壳里${\dd s^2=c^2\,\dd\bar t^2-\dd r^2-r^2(\dd\theta^2+\sin^2\theta\,\dd\varphi^2)}$，是用球坐标写的闵可夫斯基度规（Minkowski metric），时空平直。
+
+      壳在缩小，这个式子一直不变。住在里面的人，在碰到壳以前，不论做什么实验，都觉察不到。他和外面的人通信、比钟，才会发现两边的快慢之比在变。
+  reference: |
+    （1）$R_{0r}=\frac{\dot B}{rB}=\frac1{crB}\pdv Bt$，数值差分核过。$\Gamma\Gamma$一项要数清：$\Gamma^0_{0r}\Gamma^r_{0r}$和$\Gamma^r_{00}\Gamma^0_{rr}$各给$\frac{A'\dot B}{4AB}$。
+
+    （2）四处两两抵消。
+
+    （3）关键：$K$只含$t$。$r_{\mathrm s}$不随$t$变来自$B$不含$t$，不是另外的假设。
+
+    （4）和牛顿力学「均匀球壳里面没有引力」对应。壳里$\bar t$和远处的$t$之间差一个因子，壳缩小时它在变；壳里单独看，时空平直。学生说到「看外面的星光，颜色会变」也对。
+
+- id: p7
+  tier: thinking
+  statement: |
+    1965 年，施密特（Maarten Schmidt）量出类星体（quasar）3C 9 的红移（redshift）是$2.01$，也就是波长拉长到$3.01$倍。照[宇宙学红移](lesson:physics.general-relativity.cosmological-redshift)来解释，红来自宇宙膨胀，越远的红移大体上越大。它就极远，亮得不可思议。有些天文学家不肯信，说它也许不远，红是强引力造成的。
+
+    先看一条定理，当已知，是布赫达尔（Hans Buchdahl）1959 年证明的。星体静止，球对称，外面是真空。里面各个方向的压强都相同，能量密度从里往外不增大。这时它的面积半径（areal radius）一定大于$\frac98r_{\mathrm s}$，$r_{\mathrm s}$是史瓦西半径（Schwarzschild radius）。
+
+    （1）光从这样的星体表面发出，或者从表面以外静止的气体发出。到极远处，红移最多接近多少？3C 9 合得上吗？
+
+    （2）类星体的谱线不细，宽度约是波长的百分之二，这里取一个典型的数。假如有人绕过了那条定理，让静止的发光气体待在引力红移是$2.01$的地方。气体占的那一层，$\Delta r$最多是$r$的百分之几？这像不像一团发光的气体？
+
+    （3）想保住「引力造成的」这个说法，可以从定理的条件里找漏洞。找出两个，说说各自要付出什么代价。
+
+    （4）如果由你去观测，你会找什么样的证据，来断定红移主要来自距离？
+  hints:
+    - |
+      （1）把定理的界代进红移的式子。（2）同一层里，靠里的气体和靠外的气体，红移差多少？谱线的宽度，给这个差定了上限。
+
+      （3）定理的条件一条条写下来，逐条问：要是它不成立呢？
+    - |
+      （1）${1+z=\frac1{\sqrt{1-r_{\mathrm s}/r}}}$，$r$越小它越大。
+
+      （2）对$r$求导，${\frac{\Delta(1+z)}{1+z}\approx\frac12\cdot\frac{r_{\mathrm s}/r}{1-r_{\mathrm s}/r}\cdot\frac{\Delta r}r}$，只看大小。
+
+      （3）光一定要从表面发出来吗？星体一定要静止吗？（4）和它一起出现在天上的，还有什么东西的距离是知道的？
+    - |
+      （1）${r>\frac98r_{\mathrm s}}$，所以${1-\frac{r_{\mathrm s}}r>\frac19}$，${1+z<3}$。红移小于$2$，可以很接近，达不到。3C 9 的$2.01$刚刚超过，这样的星体合不上。
+
+      （2）${1+z=3.01}$给出${1-\frac{r_{\mathrm s}}r\approx0.110}$，${\frac{r_{\mathrm s}}r\approx0.890}$。代进去，
+
+      $$
+      0.02\gtrsim\frac12\times\frac{0.890}{0.110}\times\frac{\Delta r}r\approx4.0\,\frac{\Delta r}r .
+      $$
+
+      所以$\Delta r$最多约是$r$的$0.5\%$。发光的气体得薄薄地贴成一层，不能厚，也不能上下翻动，否则谱线就糊开了。平常的发光气体稀薄，占的地方很大，不像这个样子。
+
+      （3）漏洞一：光从里面来。中心的$g_{00}$比表面还小，红移可以更大。这要求整个天体是透明的，例如由许多小而密的星松松地聚成，气体沉在正中间。代价是这一大团星要挤在很小的地方，彼此不相撞、不塌掉，很难维持。
+
+      漏洞二：不静止。正在往里塌的东西，红移没有这个上限。代价是时间。塌到底只要$\frac{r_{\mathrm s}}c$的几倍，类星体却稳稳地亮了许多年。
+
+      也可以让密度往外增大，或者让各个方向的压强不同。前一种像轻的在下、重的在上，自己会翻过来。后一种要说出是什么物质。
+
+      （4）找和它在一起的、距离可以另外定的东西。例如它周围的星系，或者它自己所在的星系，看红移是不是一样。这些星系铺得很开，引力很弱，红移没法用强引力解释。
+
+      还可以看它的光路上有没有别的气体留下的暗线。如果红移来自距离，路上的气体都比它近，暗线的红移就该有大有小，都不超过它自己的。
+
+      后来这些都看到了。类星体的红移也远远超过了$2$，现在的记录在$7$以上。红移主要来自宇宙的膨胀。不过发光的气体靠近中心的黑洞（black hole），引力也添了一点点，这一点没有错。
+  reference: |
+    （1）$z<2$，上确界取不到。界外静止的气体$r\ge R$，同样适用。
+
+    （2）$\frac{r_{\mathrm s}}{2r}\big/(1-\frac{r_{\mathrm s}}r)=4.03$，$\Delta r/r\lesssim0.5\%$。用尺量的厚度再乘$3.01$，约$1.5\%$，学生指出更好。估计忽略了气体运动的多普勒展宽，加上它只会更紧。
+
+    （3）霍伊尔和福勒 1967 年提出过「光从透明的星团中心来」。史瓦西 1916 年的第二篇文章算过密度均匀的星，界就是$\frac98$；布赫达尔推广到密度不往外增大的。学生答出两个条件、各配一个合理的代价就够。非球对称、快速转动也算漏洞。
+
+    （4）事后的证据：1970 年代起看到类星体周围的星系有相同的红移，后来直接拍到宿主星系；吸收线的红移都不超过类星体自己的（个别外流、内流的气体差一点点）。学生提出引力透镜、统计上红移和亮度的关系也算。
+
+- id: p8
+  tier: thinking
+  statement: |
+    科学馆里常摆着一张绷紧的橡皮膜，中间压一只铁球，把膜压出一个坑。小球沿着坑壁一圈圈地转。旁边的牌子说，这就是弯曲的时空，行星就是这样绕太阳转的。
+
+    （1）膜上的小球，靠什么往中间去？把膜倒过来，铁球从下面往上顶，小球放上去会怎样？讲解里的喇叭面倒过来画，史瓦西时空有什么变化？
+
+    （2）假设只有空间弯了，静止的钟处处走得一样快。星体的面积半径（areal radius）是$R$，外面是
+
+    $$
+    \dd s^2=c^2\,\dd t^2-\frac{\dd r^2}{1-\frac{r_{\mathrm s}}r}-r^2(\dd\theta^2+\sin^2\theta\,\dd\varphi^2),\qquad r\ge R>r_{\mathrm s}>0 .
+    $$
+
+    [测地线方程与自由下落](lesson:physics.general-relativity.geodesic-equation)第 6 题说过，$g_{00}$处处一样时，静止的物体松了手也停着不动。运动的呢？
+
+    取赤道面，用沿测地线（geodesic）不变的量证明：没有哪个自由的物体，能留在星体外面，一直绕着它转下去。
+
+    （3）膜上坡度很小的地方，高度约是$k\ln r$加一个常数，${k>0}$，$r$是到坑中心的水平距离，当已知。不计摩擦，也不计小球自己的滚动。转圆圈时，一圈的时间随$r$怎样变？行星呢？
+
+    （4）牌子上的话，你会留下什么，改掉什么？
+  hints:
+    - |
+      （1）设想把带着坑的膜定住形状，搬到远离天体的太空里。小球放上去，还会往坑里去吗？
+
+      （2）这个度规（metric）里也没有$t$和$\varphi$。四维速度（four-velocity）的长度是$c$，再给一条式子。
+    - |
+      （2）$\dv t\tau$和${\ell=r^2\,\dv\varphi\tau}$都不变。写出$\bigl(\dv r\tau\bigr)^2$，看它在哪些$r$处能是零，那里的$\dv{^2r}{\tau^2}$是正是负。
+
+      （3）小球往里的加速度约是地面的重力加速度乘坡度。
+    - |
+      （1）靠地面上的重力。坑壁是斜的，重力拉着小球往低处滚。倒过来，中间成了山头，小球就往外滚。
+
+      喇叭面倒过来画，面上的长度一点不变，史瓦西时空什么也没有变。所以喇叭面的「往下」没有意思，膜的「往下」却是关键。
+
+      （2）${g_{00}=1}$，处处一样，静止的物体就一直停在那里，这是已知的。
+
+      一般地，$\dv t\tau$和$\ell$不变。记${w^2=c^2\bigl(\bigl(\dv t\tau\bigr)^2-1\bigr)}$，它也不变。由四维速度的长度是$c$，
+
+      $$
+      \Bigl(\dv r\tau\Bigr)^2=\Bigl(1-\frac{r_{\mathrm s}}r\Bigr)\Bigl(w^2-\frac{\ell^2}{r^2}\Bigr) .
+      $$
+
+      ${w=0}$就是静止。${w>0}$时，记${b=\frac{|\ell|}w}$。右边不能是负的，所以${r\ge b}$，只有在${r=b}$处$\dv r\tau$才是零。
+
+      先看${b\ge R}$。对上式求导，在${r=b}$处，
+
+      $$
+      \dv{^2r}{\tau^2}=\Bigl(1-\frac{r_{\mathrm s}}b\Bigr)\frac{\ell^2}{b^3}>0 .
+      $$
+
+      所以物体不能停在这个$r$上转圆圈，到了最近处，马上又往外走。往外走的时候，上式的右边不会再是零，而且越来越大。它就一去不返，每个物体至多靠近一次。
+
+      再看${b<R}$。星体外面，右边始终大于一个正的数。往里走的，不多久就撞上星体。往外走的，也是一去不返。
+
+      两种情形里，都没有一直绕着转的。
+
+      （3）坡度是$\frac kr$，往里的加速度约是$\frac{\alpha k}r$，$\alpha$是地面的重力加速度。转圆圈时${\frac{v^2}r=\frac{\alpha k}r}$，速率和$r$无关。所以一圈的时间$\frac{2\pi r}{\sqrt{\alpha k}}$正比于$r$。
+
+      行星受的引力正比于$\frac1{r^2}$，一圈的时间正比于$r^{3/2}$。半径变为$4$倍，膜上的一圈变为$4$倍，行星的却变为$8$倍。
+
+      （4）可以留下的：重的东西改变了四周的几何，外面的空间真的不是平的。
+
+      要改的：小球往中间去，光有弯的膜不够，还要地面的重力往下拉。由第（2）问，单有空间的弯曲，留不住行星。把行星留住的，是膜上没有画出来的一项：越靠近太阳，静止的钟走得越慢。苹果落地也是这样。
+
+      膜的形状也不对，小球转圈的规律和行星不同。
+
+      牌子可以这样写：这只是一个比方。它借地球的重力，演示绕着中心转的运动，不是时空的样子。
+  reference: |
+    （1）膜靠重力，倒过来就反号；弗拉姆的喇叭面只有内在的长度有意义，倒过来是同一张面。
+
+    （2）关键一步：径向方程右边在$r\ge R$里至多一个零点$r=b$，并且那里$\ddot r>0$。圆轨道不存在。题面要有$R>r_{\mathrm s}$：没有星体时，$b=r_{\mathrm s}$的物体会一圈圈无限靠近$r_{\mathrm s}$。右边对$r$递增，所以往外走时不会停。只说「太阳系里空间的弯很小」不算证明。学生用「直线绕过去只偏一点」来说，要补上没有束缚轨道的理由。
+
+    （3）膜：$T\propto r$；行星：$T\propto r^{3/2}$。真的展品里有摩擦，小球还在滚，膜在大坡度处也不是对数，只作比较。
+
+    （4）没有唯一答案。要点：时间那一项（各处的钟快慢不同）才是行星轨道、苹果落地的主要原因，见牛顿极限那一节。学生要是说「膜毫无用处」，可以指出它演示了绕转、逐渐落入等现象。

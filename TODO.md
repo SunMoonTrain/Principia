@@ -151,12 +151,7 @@
 
 #### 光学
 
-- `content/physics/optics/coherence/lesson.md:74`（和 `:77`）：动画用 `+ 1e-9` 避开 0/0；照 `michelson-interferometer:71` 的和式写法改；记在 plan.md:1215（批次 17）
-- `content/physics/optics/single-slit-diffraction/lesson.md:76`（和 `:79`）：动画用 `+ 1e-9` 避开 0/0；照 `michelson-interferometer:71` 的和式写法改；记在 plan.md:1215（批次 17）
-- `content/physics/optics/coherence/problems.yaml:93`：第 5 题说钠双线「一样亮」；照 `michelson-interferometer:58` 改；记在 plan.md:1215（批次 17）
-- `content/physics/optics/birefringence/lesson.md:102`（和 `:104`）：例 1 同一块里同一个术语标了两次；记在 plan.md:1216（批次 17）
 - `content/physics/optics/lasers/lesson.md:117`（和 `:119`）：例 2 同一块里同一个术语标了两次；记在 plan.md:1216（批次 17）
-- `content/physics/optics/birefringence/lesson.md:75`：图注写「黑点」；照 plan.md:232 改叫「圆点」，SVG 里点的颜色一并看；记在 plan.md:1459（批次 20）
 - `content/physics/optics/jones-calculus/lesson.md:22`：「辐角」没括注英文；记在 plan.md:1595（批次 22），1659（批次 23）
 - `content/physics/optics/brewster-angle/lesson.md:22`：「（振幅）反射系数」没括注英文；记在 plan.md:1659（批次 23）
 - `content/physics/optics/aberrations/lesson.md:103`：图注说横轴是真空中的波长，点却画在空气中的值上（`:89`、`:91`）；记在 plan.md:2339、2403（批次 26）

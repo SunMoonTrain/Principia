@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" width="640" height="280" font-size="14" fill="currentColor">
+  <!-- 上：两条水平线，相距 50。下：下面一束 y = 250 - 22((x-90)/400)²，上面一束 y = 180 + 22((490-x)/400)² -->
+  <g fill="none" stroke="var(--accent, #2563eb)" stroke-width="3">
+    <path d="M90 45 H486" />
+    <path d="M90 95 H486" />
+    <path d="M90 250 C223.3 250 356.7 242.7 486 228.4" />
+    <path d="M490 180 C356.7 180 223.3 187.3 94 201.6" />
+  </g>
+  <g fill="var(--accent, #2563eb)">
+    <path d="M498 45 L484 38.5 V51.5 Z" />
+    <path d="M498 95 L484 88.5 V101.5 Z" />
+    <path d="M497.9 227.1 L483.3 222.2 L484.7 235.1 Z" />
+    <path d="M82.1 202.9 L96.7 207.8 L95.3 194.9 Z" />
+  </g>
+  <g>
+    <text x="20" y="75">同向</text>
+    <text x="20" y="220">相向</text>
+    <text x="520" y="75">不靠拢</text>
+    <text x="520" y="210">互相靠拢</text>
+  </g>
+</svg>

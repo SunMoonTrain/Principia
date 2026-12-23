@@ -117,7 +117,7 @@ glossary:
     abbr: |
       NA
     brief: |
-      靠全反射能传下去的光，在光纤端面外和轴的最大夹角的正弦；端面外是空气、它不到$1$时等于$\sqrt{n_1^2-n_2^2}$，$n_1$、$n_2$是纤芯、包层的折射率。
+      $n\sin u$，$u$是收得进的光和轴的最大夹角，$n$是外面介质的折射率；空气里的光纤，它不到$1$时是$\sqrt{n_1^2-n_2^2}$（纤芯、包层的折射率$n_1$、$n_2$）。
     definedIn: physics.optics.total-internal-reflection
     anchor: def-numerical-aperture
   - id: physics.optics.optical-axis
@@ -398,7 +398,7 @@ glossary:
     en: |
       interference
     brief: |
-      两列相干光叠加时，有的地方加强、有的地方减弱，叠加后的光强不等于两列光强之和。
+      两列相干光的电场不互相垂直时，叠加后有的地方加强、有的地方减弱，总光强不再处处等于两列光强之和。
     definedIn: physics.optics.two-beam-interference
     anchor: def-interference
   - id: physics.optics.coherent-light
@@ -407,7 +407,7 @@ glossary:
     en: |
       coherent light
     brief: |
-      频率相同、相位差保持不变、能产生干涉的光；两个独立的普通光源发出的光不相干。
+      频率相同、在每一处的相位差都不随时间变的两列光。两个独立的普通光源发出的光不相干。
     definedIn: physics.optics.two-beam-interference
     anchor: def-interference
   - id: physics.optics.optical-path-difference
@@ -425,7 +425,7 @@ glossary:
     en: |
       Young's double-slit interference
     brief: |
-      光穿过两条靠得很近的平行细缝，在远处的屏上叠加成等间距的明暗条纹，条纹间距$\frac{L\lambda}d$。
+      光穿过两条靠得很近的平行细缝，在远处的屏上叠加出明暗条纹。角度小时条纹等间距，间距是$\frac{L\lambda}d$。
     definedIn: physics.optics.two-beam-interference
     anchor: thm-young
   - id: physics.optics.fringe-visibility
@@ -434,7 +434,7 @@ glossary:
     en: |
       fringe visibility
     brief: |
-      干涉条纹最亮处和最暗处光强之差与两者之和的比$V=\frac{I_{\max}-I_{\min}}{I_{\max}+I_{\min}}$，在$0$到$1$之间，越大条纹越清楚。
+      相邻的一条亮纹和一条暗纹，中心光强之差与两者之和的比$V=\frac{I_{\max}-I_{\min}}{I_{\max}+I_{\min}}$，在$0$到$1$之间，越大条纹越清楚。
     definedIn: physics.optics.coherence
     anchor: def-visibility
   - id: physics.optics.coherence-length
@@ -443,7 +443,7 @@ glossary:
     en: |
       coherence length
     brief: |
-      一束光分成两束再会合，光程差增大到条纹基本看不见时的光程差，约为$\frac{\lambda^2}{\Delta\lambda}$；光的波长范围越窄，相干长度越长。
+      一束光分成两束再会合，光程差从零增大到条纹第一次基本看不见时的光程差。波长连成一片时约为$\frac{\lambda^2}{\Delta\lambda}$。
     definedIn: physics.optics.coherence
     anchor: def-coherence-length
   - id: physics.optics.coherence-time
@@ -470,7 +470,7 @@ glossary:
     en: |
       coherence width
     brief: |
-      光源不动，把双缝间距增大到条纹基本看不见时的缝间距，约为$\frac{\lambda}{\theta_s}$，$\theta_s$是光源对双缝张的角。
+      光源不动，双缝间距从很小增大到条纹第一次基本看不见时的缝间距。光源各点互不相干时约为$\frac{\lambda}{\theta_s}$，$\theta_s$是它对双缝张的角。
     definedIn: physics.optics.coherence
     anchor: def-spatial-coherence
   - id: physics.optics.spatial-coherence
@@ -488,7 +488,7 @@ glossary:
     en: |
       diffraction
     brief: |
-      光遇到障碍物，或穿过小孔、窄缝时，偏离直线传播、进入几何阴影的现象；缝宽为$a$时，光偏离的角度约为$\frac\lambda a$。
+      光遇到障碍物，或穿过小孔、窄缝时，偏离直线传播、进入几何阴影的现象；缝宽$a$比波长大得多时，偏离的角度约为$\frac\lambda a$。
     definedIn: physics.optics.single-slit-diffraction
     anchor: def-diffraction
   - id: physics.optics.huygens-fresnel-principle
@@ -497,7 +497,7 @@ glossary:
     en: |
       Huygens–Fresnel principle
     brief: |
-      波阵面上各点发出的次波按到达时的相位叠加，叠加的结果就是空间各点的光振动；由它可以算出衍射图样。
+      波阵面上没有被挡住的各点发出次波，它们按到达时的相位叠加，结果就是空间各点的光振动；由它可以算出衍射图样。
     definedIn: physics.optics.single-slit-diffraction
     anchor: def-huygens-fresnel
   - id: physics.optics.fraunhofer-diffraction
@@ -533,7 +533,7 @@ glossary:
     en: |
       antireflection coating
     brief: |
-      镀在玻璃表面、折射率介于空气和玻璃之间、厚度为$\frac\lambda{4n}$的膜，上下两个表面的反射光相互抵消，反射减少、透射增加。
+      镀在玻璃表面的透明膜，折射率介于空气和玻璃之间，厚$\frac\lambda{4n}$，使垂直入射、波长为$\lambda$的光在上下两面的反射相互减弱。
     definedIn: physics.optics.thin-film-interference
     anchor: def-ar-coating
   - id: physics.optics.equal-thickness-fringes
@@ -551,7 +551,7 @@ glossary:
     en: |
       Newton's rings
     brief: |
-      平凸透镜放在平板玻璃上，两者之间的空气层产生的同心圆环形等厚条纹；从反射光看，第$m$个暗环的半径为$\sqrt{mR\lambda}$。
+      平凸透镜凸面朝下放在平板玻璃上，中间空气层产生的同心圆环形等厚条纹。从反射光看，第$m$个暗环的半径为$\sqrt{mR\lambda}$。
     definedIn: physics.optics.thin-film-interference
     anchor: def-newtons-rings
   - id: physics.optics.diffraction-grating
@@ -587,7 +587,7 @@ glossary:
     en: |
       principal maximum
     brief: |
-      光栅衍射中满足光栅方程的方向上，所有缝的光同相，形成的又细又亮的亮纹；整数$m$是它的级次。
+      光栅衍射里，所有缝的光同相、每条缝自己又有光的方向上出现的亮纹，缝越多越细越亮；整数$m$是它的级次。
     definedIn: physics.optics.diffraction-gratings
     anchor: def-principal-maximum
   - id: physics.optics.missing-order
@@ -596,7 +596,7 @@ glossary:
     en: |
       missing order
     brief: |
-      某一级主极大的方向正好落在单缝衍射的暗纹上，这一级看不到；光栅常量是缝宽的$k$倍时，第$k$、$2k$……级缺级。
+      某一级主极大的方向正好落在单缝衍射的暗纹上，每条缝自己都没有往这个方向送光，这一级就看不到。
     definedIn: physics.optics.diffraction-gratings
     anchor: def-missing-order
   - id: physics.optics.chromatic-resolving-power
@@ -632,7 +632,7 @@ glossary:
     en: |
       finesse
     brief: |
-      相邻两个透射峰的间隔和一个峰在一半高度处的宽度之比；反射率$R$接近$1$时为$\frac{\pi\sqrt R}{1-R}$。
+      相邻两个透射峰的间隔和一个峰在一半高度处的宽度之比；不吸收光、反射率$R$接近$1$时约为$\frac{\pi\sqrt R}{1-R}$。
     definedIn: physics.optics.fabry-perot
     anchor: def-finesse
   - id: physics.optics.free-spectral-range
@@ -695,7 +695,7 @@ glossary:
     en: |
       elliptical polarization
     brief: |
-      电场的端点在垂直于传播方向的平面里画出椭圆的偏振态；线偏振和圆偏振都是它的特殊情形。
+      电场的端点在垂直于传播方向的平面里画出椭圆的偏振态；圆偏振是它的特殊情形，压扁成线段就是线偏振。
     definedIn: physics.optics.polarization
     anchor: def-elliptical
   - id: physics.optics.natural-light
@@ -713,7 +713,7 @@ glossary:
     en: |
       partially polarized light
     brief: |
-      自然光和偏振光混在一起的光；转动偏振片看它，光强时强时弱，但降不到零。
+      自然光和偏振光混在一起的光，两种都有；混进线偏振光时，转动偏振片看它，光强时强时弱，但降不到零。
     definedIn: physics.optics.polarization
     anchor: def-partial
   - id: physics.optics.polarizer
@@ -861,7 +861,7 @@ glossary:
     en: |
       Fresnel diffraction
     brief: |
-      光源或观察点离障碍物不够远、到达观察点的各条光线不能看成平行时的衍射；离得越远，越接近夫琅禾费衍射。
+      光源或观察点离障碍物不够远、光线不能看成平行时的衍射；两者都离得足够远时，就是夫琅禾费衍射。
     definedIn: physics.optics.fresnel-diffraction
     anchor: def-fresnel-diffraction
   - id: physics.optics.half-period-zone
@@ -924,7 +924,7 @@ glossary:
     en: |
       aperture function
     brief: |
-      孔所在平面上各处透过的光的振幅和入射光振幅之比；夫琅禾费衍射的振幅正比于它的傅里叶变换。
+      孔所在平面上各处透过的光的复振幅和入射光的复振幅之比；夫琅禾费衍射的振幅正比于它的傅里叶变换。
     definedIn: physics.optics.fourier-optics
     anchor: def-aperture-function
   - id: physics.optics.spatial-frequency
@@ -999,3 +999,12 @@ glossary:
       光学谐振腔里能来回加强的频率$\nu_m=\frac{mc}{2L}$，$L$是两镜的距离；相邻两个纵模相差$\frac c{2L}$。
     definedIn: physics.optics.lasers
     anchor: def-longitudinal-mode
+  - id: physics.optics.optic-axis
+    zh: |
+      光轴
+    en: |
+      optic axis
+    brief: |
+      晶体里的一个特殊方向，单轴晶体的光学性质绕它转动时不变；光沿它传播时不发生双折射。
+    definedIn: physics.optics.birefringence
+    anchor: def-optic-axis

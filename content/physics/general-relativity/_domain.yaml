@@ -372,3 +372,102 @@ glossary:
       光源横着量的真实大小，除以我们看它的张角（弧度，很小），记作$D_A$。大小由光源身边的人在发光时量。
     definedIn: physics.general-relativity.cosmological-redshift
     anchor: def-angular-diameter-distance
+  - id: physics.general-relativity.schwarzschild-metric
+    zh: |
+      史瓦西度规
+    en: |
+      Schwarzschild metric
+    brief: |
+      球对称、不带电的天体外面，真空、不计宇宙学常数时的时空度规，也叫史瓦西解。里面只有$r_{\mathrm s}$一个常数，$r$是面积半径。
+    definedIn: physics.general-relativity.schwarzschild-solution
+    anchor: thm-schwarzschild-metric
+  - id: physics.general-relativity.schwarzschild-radius
+    zh: |
+      史瓦西半径
+    en: |
+      Schwarzschild radius
+    brief: |
+      ${r_{\mathrm s}=\frac{2GM}{c^2}}$，把天体的质量$M$换算成的长度。太阳的约$2.95$千米。
+    definedIn: physics.general-relativity.schwarzschild-solution
+    anchor: def-schwarzschild-radius
+  - id: physics.general-relativity.birkhoff-theorem
+    zh: |
+      伯克霍夫定理
+    en: |
+      Birkhoff's theorem
+    brief: |
+      球对称的真空，没有电磁场，宇宙学常数取零，面积半径能当空间坐标的地方，时空一定是史瓦西度规，不必假设静态。
+    definedIn: physics.general-relativity.schwarzschild-solution
+    anchor: thm-birkhoff
+  - id: physics.general-relativity.linearized-gravity
+    zh: |
+      线性化引力
+    en: |
+      linearized gravity
+    brief: |
+      度规写成${g_{\mu\nu}=\eta_{\mu\nu}+h_{\mu\nu}}$，每个${|h_{\mu\nu}|\ll1}$，场方程里只留$h_{\mu\nu}$、它的导数和$T_{\mu\nu}$的一次项。这样得到的理论，对$h_{\mu\nu}$是线性的。
+    definedIn: physics.general-relativity.linearized-gravity
+    anchor: def-linearized
+  - id: physics.general-relativity.gravity-gauge-transformation
+    zh: |
+      规范变换
+    en: |
+      gauge transformation
+    brief: |
+      弱场里坐标挪一点点，${x^\mu\to x^\mu+\xi^\mu}$，$h_{\mu\nu}$就变成${h_{\mu\nu}-\partial_\mu\xi_\nu-\partial_\nu\xi_\mu}$。只算到一次项，黎曼曲率张量不变。
+    definedIn: physics.general-relativity.linearized-gravity
+    anchor: thm-gravity-gauge
+  - id: physics.general-relativity.trace-reversed-perturbation
+    zh: |
+      迹反转
+    en: |
+      trace-reversed perturbation
+    brief: |
+      从弱场的$h_{\mu\nu}$里减去一半的迹：${\bar h_{\mu\nu}=h_{\mu\nu}-\frac12\eta_{\mu\nu}h}$，${h=\eta^{\mu\nu}h_{\mu\nu}}$。四维里，它的迹是$-h$。
+    definedIn: physics.general-relativity.linearized-gravity
+    anchor: def-trace-reversed
+  - id: physics.general-relativity.lorenz-gauge-gravity
+    zh: |
+      洛伦茨规范
+    en: |
+      Lorenz gauge
+    brief: |
+      弱场里取坐标，使迹反转以后的$\bar h_{\mu\nu}$满足${\partial^\mu\bar h_{\mu\nu}=0}$。这时线性化的场方程，每个分量各成一条以$c$传播的波动方程。
+    definedIn: physics.general-relativity.linearized-gravity
+    anchor: def-lorenz-gauge-gravity
+  - id: physics.general-relativity.friedmann-equations
+    zh: |
+      弗里德曼方程
+    en: |
+      Friedmann equations
+    brief: |
+      均匀、各向同性的宇宙里，场方程剩下的两条：由密度、压强、空间曲率和宇宙学常数，定出尺度因子变得多快、变快还是变慢。
+    definedIn: physics.general-relativity.friedmann-equations
+    anchor: thm-friedmann-first
+  - id: physics.general-relativity.equation-of-state-parameter
+    zh: |
+      状态参数
+    en: |
+      equation-of-state parameter
+    brief: |
+      一种东西的压强除以能量密度，记作$w$。走得慢的物质约是$0$，辐射是$\frac13$，把宇宙学常数看成一种流体时是$-1$。
+    definedIn: physics.general-relativity.friedmann-equations
+    anchor: def-equation-of-state
+  - id: physics.general-relativity.critical-density
+    zh: |
+      临界密度
+    en: |
+      critical density
+    brief: |
+      ${\rho_{\mathrm c}=\frac{3H^2}{8\pi G}}$，$H$是同一时刻的哈勃参数。总密度（连同真空的一份）等于它，空间就平直。
+    definedIn: physics.general-relativity.friedmann-equations
+    anchor: def-critical-density
+  - id: physics.general-relativity.density-parameter
+    zh: |
+      密度参数
+    en: |
+      density parameter
+    brief: |
+      一种东西的密度和同一时刻的临界密度之比，记作$\Omega$加下标。没有写明时刻的，指今天的值。
+    definedIn: physics.general-relativity.friedmann-equations
+    anchor: def-density-parameter

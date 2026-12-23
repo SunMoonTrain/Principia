@@ -10,13 +10,25 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      中央亮纹夹在两侧第一条暗纹之间，第一条暗纹满足$a\sin\theta_1=\lambda$。
+      中央亮纹夹在两侧第一条暗纹之间。第一条暗纹在什么方向？
     - |
-      角度小时，第一条暗纹离中央$\frac{L\lambda}a$，中央亮纹宽$\frac{2L\lambda}a$。
+      第一条暗纹满足${a\sin\theta_1=\lambda}$。角度小时，它离中央$\frac{L\lambda}a$，中央亮纹宽$\frac{2L\lambda}a$。
     - |
-      $\frac{2\times1.5\times589\times10^{-9}}{0.30\times10^{-3}}\,\mathrm m=5.89\times10^{-3}\,\mathrm m=5.89\,\mathrm{mm}$。
+      代入数：
+
+      $$
+      \frac{2L\lambda}a=\frac{2\times1.5\times589\times10^{-9}}{0.30\times10^{-3}}\,\mathrm m=5.89\times10^{-3}\,\mathrm m=5.89\,\mathrm{mm} .
+      $$
+
+      填 5.89。
   solution: |
-    $\frac{a^2}\lambda\approx0.15\,\mathrm m$，比$1.5\,\mathrm m$小得多，是夫琅禾费衍射。第一条暗纹偏离$\theta_1\approx\frac\lambda a\approx1.96\times10^{-3}\,\mathrm{rad}$，离中央$L\theta_1$；中央亮纹宽$\frac{2L\lambda}a=\frac{2\times1.5\times589\times10^{-9}}{0.30\times10^{-3}}\,\mathrm m=5.89\,\mathrm{mm}$，约是缝宽的$20$倍。
+    ${\frac{a^2}\lambda\approx0.15\,\mathrm m}$，比$1.5\,\mathrm m$小得多，是夫琅禾费衍射。第一条暗纹偏离${\theta_1\approx\frac\lambda a\approx1.96\times10^{-3}\,\mathrm{rad}}$，离中央$L\theta_1$。中央亮纹宽是它的两倍：
+
+    $$
+    \frac{2L\lambda}a=\frac{2\times1.5\times589\times10^{-9}}{0.30\times10^{-3}}\,\mathrm m=5.89\,\mathrm{mm} .
+    $$
+
+    约是缝宽的$20$倍，光明显铺开了。
 
 - id: p2
   tier: easy
@@ -39,20 +51,30 @@
     value: [2, 4, 5]
   hints:
     - |
-      第一条暗纹满足$a\sin\theta_1=\lambda$，角度只由$\frac\lambda a$决定。
+      都从暗纹的条件${a\sin\theta=m\lambda}$看起。A、C、D 看第一条暗纹的角度由什么决定。B 数一数相邻暗纹的间隔。E 看这个式子有没有解。
     - |
-      暗纹之间的间隔：中央亮纹两侧是$\pm\frac{L\lambda}a$，其余相邻暗纹相距$\frac{L\lambda}a$。
+      A、D 里，角度小时${\theta_1\approx\frac\lambda a}$。B 里，中央亮纹从${m=-1}$的暗纹到${m=1}$的暗纹，旁边的亮纹从第一条暗纹到第二条。C 里，式子中有没有屏的距离？E 里，${a<\lambda}$时$\sin\theta$要等于多少？
     - |
-      B、D、E 对；A、C 错。
-  solution: |
-    B 对：中央亮纹宽$\frac{2L\lambda}a$，两侧亮纹宽$\frac{L\lambda}a$。D 对：$\sin\theta_1=\frac\lambda a$，$\lambda$越大，$\theta_1$越大。E 对：$a<\lambda$时$\sin\theta=\frac{m\lambda}a$的绝对值大于$1$，没有暗纹。
+      A 错：宽度和$a$成反比，缝宽减半，宽度加倍。B 对：中央亮纹占两个间隔，旁边的占一个。C 错：角度只由$\frac\lambda a$定，和屏的远近无关。
 
-    A 错：中央亮纹宽$\frac{2L\lambda}a$和$a$成反比，缝宽减半，宽度加倍。C 错：中央亮纹对缝张的角只由$\frac\lambda a$决定，和屏的远近无关；屏远了，变宽的是它在屏上的宽度。
+      D 对：$\lambda$越大，$\theta_1$越大。E 对：$\sin\theta$要大于$1$，没有解。所以选 B、D、E。
+  solution: |
+    选 B、D、E。
+
+    A 错：中央亮纹宽$\frac{2L\lambda}a$，和$a$成反比，缝宽减半，宽度加倍。
+
+    B 对：中央亮纹宽$\frac{2L\lambda}a$，两侧亮纹宽$\frac{L\lambda}a$。
+
+    C 错：中央亮纹对缝张的角只由$\frac\lambda a$决定，和屏的远近无关。屏远了，变宽的是它在屏上的宽度。
+
+    D 对：${\sin\theta_1=\frac\lambda a}$，$\lambda$越大，$\theta_1$越大。
+
+    E 对：${a<\lambda}$时，${\sin\theta=\frac{m\lambda}a}$的绝对值大于$1$，没有暗纹。
 
 - id: p3
   tier: medium
   statement: |
-    用波长$600\,\mathrm{nm}$的光垂直照射一条单缝，屏离缝$1.2\,\mathrm m$，测得中央亮纹两侧第二条暗纹相距$18.0\,\mathrm{mm}$。缝宽是多少？以$\mathrm{mm}$为单位，保留三位有效数字。
+    用波长$600\,\mathrm{nm}$的光垂直照射一条单缝，屏离缝$1.2\,\mathrm m$，测得中央亮纹两侧的第二条暗纹相距$18.0\,\mathrm{mm}$。缝宽是多少？以$\mathrm{mm}$为单位，保留三位有效数字。
   answer:
     type: number
     value: 4*600e-9*1.2/18.0e-3*1000
@@ -61,13 +83,25 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      第二条暗纹满足$a\sin\theta_2=2\lambda$，角度小时离中央$\frac{2L\lambda}a$。
+      左右两条第二暗纹，各离中央多远？
     - |
-      两侧第二条暗纹相距$\frac{4L\lambda}a$。
+      第二条暗纹满足${a\sin\theta_2=2\lambda}$，角度小时离中央$\frac{2L\lambda}a$。左右两条相距$\frac{4L\lambda}a$。
     - |
-      $a=\frac{4\times1.2\times600\times10^{-9}}{18.0\times10^{-3}}\,\mathrm m=1.60\times10^{-4}\,\mathrm m=0.160\,\mathrm{mm}$。
+      由${\frac{4L\lambda}a=18.0\,\mathrm{mm}}$，
+
+      $$
+      a=\frac{4\times1.2\times600\times10^{-9}}{18.0\times10^{-3}}\,\mathrm m=1.60\times10^{-4}\,\mathrm m=0.160\,\mathrm{mm} .
+      $$
+
+      填 0.160。
   solution: |
-    两侧第二条暗纹各离中央$\frac{2L\lambda}a$，相距$\frac{4L\lambda}a=18.0\,\mathrm{mm}$，所以$a=\frac{4\times1.2\times600\times10^{-9}}{18.0\times10^{-3}}\,\mathrm m=0.160\,\mathrm{mm}$。量两侧对称的暗纹之间的距离，不必找准中央亮纹的中心。
+    两侧的第二条暗纹各离中央$\frac{2L\lambda}a$，相距${\frac{4L\lambda}a=18.0\,\mathrm{mm}}$，所以
+
+    $$
+    a=\frac{4\times1.2\times600\times10^{-9}}{18.0\times10^{-3}}\,\mathrm m=0.160\,\mathrm{mm} .
+    $$
+
+    量两侧对称的暗纹之间的距离，不必找准中央亮纹的中心。缝越窄，条纹越宽，反而越好量。
 
 - id: p4
   tier: medium
@@ -79,29 +113,74 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      第一条暗纹处$\beta=\pi$。
+      用光强的式子。先看第一条暗纹处的$\beta$是多少，再看正中间的$\beta$。
     - |
-      角度小时$\beta$和离中央的距离成正比，正中间$\beta=\frac\pi2$。
+      第一条暗纹处${\beta=\pi}$。角度小时$\beta$和离中央的距离成正比，所以正中间${\beta=\frac\pi2}$。
     - |
-      $\Bigl(\frac{\sin(\pi/2)}{\pi/2}\Bigr)^2=\frac4{\pi^2}\approx0.405$。
+      代入${\beta=\frac\pi2}$：
+
+      $$
+      \frac I{I_0}=\Bigl(\frac{\sin(\pi/2)}{\pi/2}\Bigr)^2=\frac4{\pi^2}\approx0.405 .
+      $$
+
+      填 0.405。
   solution: |
-    $\beta=\frac{\pi a\sin\theta}\lambda$，第一条暗纹处$\beta=\pi$；角度小时$\sin\theta\approx\frac yL$，$\beta$和$y$成正比，正中间$\beta=\frac\pi2$。$\frac I{I_0}=\Bigl(\frac{\sin(\pi/2)}{\pi/2}\Bigr)^2=\frac4{\pi^2}\approx0.405$。中央亮纹从中心往外逐渐变暗，并不是一块均匀的亮区。
+    ${\beta=\frac{\pi a\sin\theta}\lambda}$，第一条暗纹处${\beta=\pi}$。角度小时${\sin\theta\approx\frac yL}$，$\beta$和离中央的距离$y$成正比。所以正中间${\beta=\frac\pi2}$：
+
+    $$
+    \frac I{I_0}=\Bigl(\frac{\sin(\pi/2)}{\pi/2}\Bigr)^2=\frac4{\pi^2}\approx0.405 .
+    $$
+
+    走到一半，光强已经不到中心的一半。中央亮纹从中心往外逐渐变暗，并不是一块均匀的亮区。
 
 - id: p5
   tier: hard
   statement: |
-    单缝衍射的光强$I=I_0\Bigl(\frac{\sin\beta}\beta\Bigr)^2$。
+    单缝衍射的光强是${I=I_0\Bigl(\frac{\sin\beta}\beta\Bigr)^2}$。
 
-    （1）证明中央两侧各条亮纹的中心满足$\tan\beta=\beta$。（2）用作图或数值的办法求前两个正根，和$\frac32\pi$、$\frac52\pi$比较。（3）这两条亮纹中心的光强各是中央的百分之几？
+    （1）证明中央两侧各条亮纹的中心满足${\tan\beta=\beta}$。
+
+    （2）用作图或数值的办法求前两个正根，和$\frac32\pi$、$\frac52\pi$比较。
+
+    （3）这两条亮纹中心的光强，各是中央的百分之几？
   hints:
     - |
-      对$\beta$求导，令导数为零，$\beta\neq0$。
+      （1）亮纹的中心是光强的极大点，求导。（2）把方程看成两条曲线的交点。（3）在根上，$\sin\beta$能不能用$\beta$表示出来？
     - |
-      画出$y=\tan\beta$和$y=\beta$的图像，看它们在$\pi$到$2\pi$、$2\pi$到$3\pi$之间的交点。
+      （1）对$\frac{\sin\beta}\beta$求导，令它为零。
+
+      （2）画出${y=\tan\beta}$和${y=\beta}$，看它们在相邻两条暗纹之间的交点。第一条亮纹在$\pi$到$2\pi$之间。要数值，可以把方程改写成${\beta=\pi+\arctan\beta}$，反复代入。
+
+      （3）${\sin^2\beta=\frac{\tan^2\beta}{1+\tan^2\beta}}$。
     - |
-      在根上$\tan\beta=\beta$，$\sin^2\beta=\frac{\tan^2\beta}{1+\tan^2\beta}=\frac{\beta^2}{1+\beta^2}$。
+      （1）求导：
+
+      $$
+      \dv{}{\beta}\frac{\sin\beta}\beta=\frac{\beta\cos\beta-\sin\beta}{\beta^2} .
+      $$
+
+      亮纹中心处它是零，所以${\sin\beta=\beta\cos\beta}$。这里${\cos\beta\ne0}$，不然$\sin\beta$也得是零，两者不能同时为零。除以$\cos\beta$，得${\tan\beta=\beta}$。
+
+      反过来，这样的点确实是亮纹的中心，而且每条亮纹里只有一个。看分子${h(\beta)=\beta\cos\beta-\sin\beta}$，它的导数是$-\beta\sin\beta$，在相邻两条暗纹之间不变号，所以$h$单调。$h$在两端的值是$\beta\cos\beta$，一正一负，中间恰好过零一次。光强在两端是零，中间大于零，这唯一的一点就是极大。
+
+      （2）从左边接近$\frac32\pi$、$\frac52\pi$时，$\tan\beta$趋于无穷。直线${y=\beta}$在那之前一点点和它相交，所以两个根都略小一点。
+
+      第一个根用${\beta=\pi+\arctan\beta}$求。从 4.7 代起，依次得 4.503、4.494、4.493，不再变了。第二个根把$\pi$换成$2\pi$，得 7.725。
+
+      - ${\beta_1\approx4.493\approx1.430\pi}$，比$1.5\pi$小$0.07\pi$。
+      - ${\beta_2\approx7.725\approx2.459\pi}$，比$2.5\pi$小$0.04\pi$。
+
+      越往外，根离$\bigl(m+\frac12\bigr)\pi$越近。
+
+      （3）在根上${\tan\beta=\beta}$，所以${\sin^2\beta=\frac{\beta^2}{1+\beta^2}}$，
+
+      $$
+      \frac I{I_0}=\frac{\sin^2\beta}{\beta^2}=\frac1{1+\beta^2} .
+      $$
+
+      代入两个根，得$4.72\%$和$1.65\%$。旁边最亮的一条，也只有中央的二十分之一左右。所以屏上看去，中央亮纹格外抢眼。
   reference: |
-    （1）$\frac{\mathrm d}{\mathrm d\beta}\frac{\sin\beta}\beta=\frac{\beta\cos\beta-\sin\beta}{\beta^2}$，令它为零，$\beta\neq0$时得$\tan\beta=\beta$。$\frac{\sin\beta}\beta$的极值点也就是光强的极大点。
+    （1）$\frac{\mathrm d}{\mathrm d\beta}\frac{\sin\beta}\beta=\frac{\beta\cos\beta-\sin\beta}{\beta^2}$，令它为零，$\beta\neq0$时得$\tan\beta=\beta$。$\frac{\sin\beta}\beta$在两条暗纹之间的极值点也就是光强的极大点。每条亮纹里只有一个极大，不要求证。
 
     （2）$\tan\beta$在每个$\Bigl(m+\frac12\Bigr)\pi$附近趋于无穷，直线$y=\beta$和它的交点落在$\Bigl(m+\frac12\Bigr)\pi$稍前面。数值求得$\beta_1\approx4.493\approx1.430\pi$，$\beta_2\approx7.725\approx2.459\pi$，比$\frac32\pi$、$\frac52\pi$略小，越往外越接近。
 
@@ -110,18 +189,38 @@
 - id: p6
   tier: hard
   statement: |
-    平行光斜着照到宽为$a$的单缝上，入射方向和缝所在平面的法线成$i$角。衍射光的方向和法线成$\theta$角，$\theta$和$i$都从法线量起，光不偏折地穿过时$\theta=i$。
+    平行光斜着照到宽为$a$的单缝上，入射方向和缝所在平面的法线成$i$角。衍射光的方向和法线成$\theta$角。$\theta$和$i$都从法线量起，朝同一边为正，光不偏折地穿过时${\theta=i}$。
 
-    （1）证明暗纹满足$a(\sin\theta-\sin i)=m\lambda$（$m=\pm1,\pm2,\dots$）。（2）中央亮纹的中心在哪个方向？（3）$a=2.0\,\mu\mathrm m$、$\lambda=500\,\mathrm{nm}$、$i=30^\circ$时，中央亮纹两侧的暗纹各在什么方向？中央亮纹两边对称吗？
+    （1）证明暗纹满足${a(\sin\theta-\sin i)=m\lambda}$（$m=\pm1,\pm2,\dots$）。
+
+    （2）中央亮纹的中心在哪个方向？
+
+    （3）${a=2.0\,\mu\mathrm m}$、${\lambda=500\,\mathrm{nm}}$、${i=30^\circ}$时，中央亮纹两侧的暗纹各在什么方向？中央亮纹两边对称吗？
   hints:
     - |
-      入射光到达缝的两端时，已经有光程差$a\sin i$。
+      （1）斜着来的光，不是同时到达缝的两端的。先算到达以前差了多少，再算出发以后又差多少。（2）哪个方向上，各处的次波步调一致？（3）角度不小，不能用${\sin\theta\approx\theta}$。
     - |
-      两端到远处$\theta$方向的总光程差是$a(\sin\theta-\sin i)$，照搬垂直入射时的配对论证。
+      （1）沿缝向上量坐标$x$。和经过中点的光比，经过$x$处的光到达以前多走$x\sin i$，离开以后少走$x\sin\theta$。
+
+      （3）${\sin\theta=\sin i\pm\frac\lambda a}$。
     - |
-      $\sin\theta=\sin i\pm\frac\lambda a$。
+      （1）沿缝向上量坐标$x$，中点是原点，光斜向上射来，$i$和$\theta$都以向上为正。
+
+      和经过中点的光比，到达$x$处的入射光多走$x\sin i$。从$x$处射向远处$\theta$方向，又少走$x\sin\theta$。合起来，经过$x$处的光比经过中点的少走$x(\sin\theta-\sin i)$。
+
+      垂直入射时，少走的是$x\sin\theta$。所以前面的结果都能用，只要把$\sin\theta$换成$\sin\theta-\sin i$。具体说，${a(\sin\theta-\sin i)=m\lambda}$（$m\ne0$）时，把缝等分成$2|m|$份，相邻两份里对应的点都差半个波长，两两抵消，是暗纹。
+
+      （2）${\sin\theta=\sin i}$时，各处的光程都相同，次波同相，最亮。所以中央亮纹的中心在${\theta=i}$，就是入射光原来的方向，和几何光学一致。
+
+      （3）${\sin30^\circ=0.5}$，${\frac\lambda a=0.25}$，所以${\sin\theta=0.5\pm0.25}$。两侧的暗纹在
+
+      $$
+      \theta\approx48.6^\circ\quad\text{和}\quad\theta\approx14.5^\circ .
+      $$
+
+      中央亮纹从$30^\circ$起，往外一侧张$18.6^\circ$，往里一侧张$15.5^\circ$，两边不对称。按$\sin\theta$量却是对称的，各差$0.25$。角度越大，$\sin\theta$变得越慢，要差同样多，角度就得多转一些。
   reference: |
-    （1）沿缝取坐标$x$。入射光到达$x$处时的相位比到达中点时多$kx\sin i$，从$x$处到远处$\theta$方向，光程比从中点出发的少$x\sin\theta$。总起来，$x$处的次波比中点的相位差$-kx(\sin\theta-\sin i)$，和垂直入射时的$-kx\sin\theta$相比，只是把$\sin\theta$换成了$\sin\theta-\sin i$。于是缝两端的总光程差是$a(\sin\theta-\sin i)$，等于$m\lambda$（$m\neq0$）时，把缝分成$2|m|$份两两抵消，是暗纹。
+    （1）沿缝取坐标$x$。和经过中点的光比，入射光到达$x$处多走$x\sin i$，从$x$处到远处$\theta$方向少走$x\sin\theta$，合起来少走$x(\sin\theta-\sin i)$。和垂直入射时的$x\sin\theta$相比，只是把$\sin\theta$换成了$\sin\theta-\sin i$。于是缝两端的总光程差是$a(\sin\theta-\sin i)$，等于$m\lambda$（$m\neq0$）时，把缝分成$2|m|$份两两抵消，是暗纹。
 
     （2）$\sin\theta=\sin i$，即$\theta=i$：中央亮纹的中心在入射光原来的方向上，和几何光学一致。
 
@@ -130,34 +229,83 @@
 - id: p7
   tier: thinking
   statement: |
-    平行光垂直照射宽为$a$的缝，屏离缝$L$。按几何光学，屏上的亮带宽$a$；衍射又让光展开，中央亮纹宽约$\frac{2L\lambda}a$。
+    平行光垂直照射宽为$a$的缝，屏离缝$L$。按几何光学，屏上的亮带宽$a$。衍射又让光展开，中央亮纹宽约$\frac{2L\lambda}a$。
 
-    （1）两者哪个大，由什么决定？（2）$a=1.0\,\mathrm{cm}$、$\lambda=500\,\mathrm{nm}$时，屏大约要放多远，衍射的展开才赶得上缝本身的宽度？（3）为什么说几何光学是波长趋于零时的近似？
+    （1）两者哪个大，由什么决定？
+
+    （2）${a=1.0\,\mathrm{cm}}$、${\lambda=500\,\mathrm{nm}}$时，屏大约要放多远，衍射的展开才赶得上缝本身的宽度？
+
+    （3）为什么说几何光学是波长趋于零时的近似？
   hints:
     - |
-      比较$a$和$\frac{2L\lambda}a$，也就是比较$a^2$和$2L\lambda$。
+      （1）把两个宽度相除。（3）缝宽和屏的距离都不变，波长越来越短，两个宽度各怎样变？
     - |
-      $L\approx\frac{a^2}{2\lambda}$。
+      （1）两个宽度都乘上$a$，就是比较$a^2$和$2L\lambda$。（2）令两者相等，解出$L$。
+
+      （3）${\lambda\to0}$时，衍射偏离的角度${\frac\lambda a\to0}$。光走固定的一段路，偏开多少？
     - |
-      $\lambda\to0$时，衍射偏离的角度$\frac\lambda a\to0$。
+      （1）两个宽度之比是
+
+      $$
+      \frac{2L\lambda/a}{a}=\frac{2L\lambda}{a^2} .
+      $$
+
+      所以由$a^2$和$2L\lambda$的大小决定。
+
+      - $a^2$大得多，也就是缝宽、屏近时，几何的亮带为主，光看起来沿直线走。
+      - $a^2$小得多，也就是缝窄、屏远时，衍射的展开为主。
+
+      （2）令两者相等：
+
+      $$
+      L\approx\frac{a^2}{2\lambda}=\frac{(1.0\times10^{-2})^2}{2\times500\times10^{-9}}\,\mathrm m=100\,\mathrm m .
+      $$
+
+      一厘米宽的缝，要到百米外，衍射的展开才和缝宽相当。所以在日常的距离上，「光沿直线走」非常准确。这只是估计，这样的距离还不够远，夫琅禾费衍射的条件并不满足。
+
+      （3）缝宽$a$和距离$L$都取定。波长越短，衍射偏离的角度约$\frac\lambda a$越小，展开的宽度$\frac{2L\lambda}a$也越小。波长趋于零时它趋于零，屏上只剩下宽$a$的亮带，正是几何光学的结果。
+
+      真实的光波长不是零，所以几何光学是近似。什么时候准，由（1）看：$a^2$要比$L\lambda$大得多。光看缝比波长宽得多还不够，屏放得足够远，再宽的缝也看得出衍射。
   reference: |
     （1）两者之比$\frac{2L\lambda/a}{a}=\frac{2L\lambda}{a^2}$。$a^2\gg2L\lambda$（缝宽、屏近）时，几何的亮带为主，光看起来沿直线走；$a^2\ll2L\lambda$（缝窄、屏远）时，衍射的展开为主。
 
-    （2）$L\approx\frac{a^2}{2\lambda}=\frac{(1.0\times10^{-2})^2}{2\times500\times10^{-9}}\,\mathrm m=100\,\mathrm m$。一厘米宽的缝，要到百米外衍射的展开才和缝宽相当，日常距离上「光沿直线走」非常准确。这只是估计：这样的距离正在夫琅禾费衍射适用的边缘。
+    （2）$L\approx\frac{a^2}{2\lambda}=\frac{(1.0\times10^{-2})^2}{2\times500\times10^{-9}}\,\mathrm m=100\,\mathrm m$。一厘米宽的缝，要到百米外衍射的展开才和缝宽相当，日常距离上「光沿直线走」非常准确。这只是估计：这样的距离不满足$L\gg\frac{a^2}\lambda$。
 
-    （3）缝宽一定时，衍射偏离的角度约为$\frac\lambda a$，波长越短越小；$\lambda\to0$时它趋于零，光严格沿直线走，就是几何光学。所以几何光学适用的条件是：障碍物、孔和缝都比波长大得多。
+    （3）$a$、$L$取定时，衍射偏离的角度约为$\frac\lambda a$，波长越短越小；$\lambda\to0$时它趋于零，光严格沿直线走，就是几何光学。几何光学适用的条件是$a^2\gg L\lambda$。只答「孔、缝比波长大得多」的，提醒还要看距离。
 
 - id: p8
   tier: thinking
   statement: |
-    （1）用激光照射一根头发，远处屏上的图样和照射同样宽的单缝几乎一样，只有正中央附近不同。为什么？（2）屏离头发$2.0\,\mathrm m$，激光的波长$633\,\mathrm{nm}$，测得中央亮纹两侧第一条暗纹相距$30\,\mathrm{mm}$。头发的直径约是多少？
+    （1）用激光照射一根头发，光束比头发粗得多。远处屏上的图样和照射同样宽的单缝几乎一样，只有正中央附近不同。为什么？
+
+    （2）屏离头发$2.0\,\mathrm m$，激光的波长$633\,\mathrm{nm}$，测得中央亮纹两侧第一条暗纹相距$30\,\mathrm{mm}$。头发的直径约是多少？
   hints:
     - |
-      一块开了单缝的挡板，和一根同样宽的细丝，拼在一起正好什么也没挡住。
+      （1）一块开了单缝的挡板，和一根同样宽的细丝，各放过哪些次波？把两者放过的合在一起，是什么？
     - |
-      没有遮挡的平行光只射到屏的正中央附近，别处没有光。
+      （1）合在一起，正好什么也没挡住。没有遮挡的激光束射到远处的屏上，照亮哪里？别处的振动是多少？
+
+      （2）第一条暗纹离中央$\frac{L\lambda}a$。
     - |
-      第一条暗纹离中央$\frac{L\lambda}a$。
+      （1）按惠更斯-菲涅耳原理，屏上某点的光振动，是所有没被挡住的次波之和。单缝放过的是一条宽$a$的带，细丝挡住的正是这条带。两者放过的次波合起来，就是整个波阵面的次波，所以在屏上每一点
+
+      $$
+      E_{\text{缝}}+E_{\text{丝}}=E_{\text{无遮挡}} .
+      $$
+
+      没有遮挡时，激光束沿直线射到屏的正中央附近，照出一个亮斑，别处没有光。所以在别处${E_{\text{无遮挡}}=0}$，也就是${E_{\text{丝}}=-E_{\text{缝}}}$。
+
+      光强正比于振动的平方，正负号不影响。所以两种图样在这些地方一样亮，暗纹的位置也相同。正中央附近还有直接照过来的激光，两者就不同了。
+
+      这不是说头发处「放过」了光。头发把一条带的次波拿走，原来互相抵消得干干净净的地方，就不再抵消，露出光来。
+
+      （2）两侧第一条暗纹相距${\frac{2L\lambda}a=30\,\mathrm{mm}}$，所以
+
+      $$
+      a=\frac{2\times2.0\times633\times10^{-9}}{30\times10^{-3}}\,\mathrm m\approx8.4\times10^{-5}\,\mathrm m=84\,\mu\mathrm m .
+      $$
+
+      头发的直径约$0.08\,\mathrm{mm}$。不用接触头发，拿尺子量一下条纹，就能得到它的粗细。
   reference: |
     （1）按惠更斯-菲涅耳原理，屏上某点的光振动是所有没被挡住的次波之和。单缝放过的是一条宽$a$的带，细丝挡住的正是这条带，两者放过的部分拼起来就是整个波阵面，所以$E_{\text{缝}}+E_{\text{丝}}=E_{\text{无遮挡}}$。没有遮挡的平行光只照到屏的正中央附近，别处$E_{\text{无遮挡}}=0$，于是$E_{\text{丝}}=-E_{\text{缝}}$，光强相同，暗纹的位置也相同。正中央附近还有直接照过来的激光，两者不同。
 

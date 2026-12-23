@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 276" width="680" height="276" font-size="14" fill="currentColor">
+  <!-- 星体的面积半径取 2.5 r_s，密度均匀；外面 z = 2 sqrt(r_s (r - r_s))，里面是半径 3.953 r_s 的球面的一块，在表面光滑相接。
+       左图水平 19 像素、竖直 23.75 像素合 1 r_s；右图两个方向都是 40 像素合 1 r_s，转轴在 x = 418 -->
+  <path d="M117.5 137.8 L120.1 140.4 L122.8 142.7 L125.4 144.9 L128.1 146.8 L130.7 148.6 L133.3 150.2 L136 151.7 L138.6 153 L141.3 154.2 L143.9 155.2 L146.5 156.1 L149.2 156.9 L151.8 157.5 L154.4 158.1 L157.1 158.5 L159.7 158.8 L162.4 158.9 L165 159 L167.6 158.9 L170.3 158.8 L172.9 158.5 L175.6 158.1 L178.2 157.5 L180.8 156.9 L183.5 156.1 L186.1 155.2 L188.8 154.2 L191.4 153 L194 151.7 L196.7 150.2 L199.3 148.6 L201.9 146.8 L204.6 144.9 L207.2 142.7 L209.9 140.4 L212.5 137.8" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.6" />
+  <g fill="none" stroke="currentColor">
+    <ellipse cx="165" cy="137.8" rx="47.5" ry="12.4" stroke-width="1.4" />
+    <g stroke-width="1" stroke-opacity="0.55">
+      <ellipse cx="165" cy="120.9" rx="66.5" ry="17.3" />
+      <ellipse cx="165" cy="107.1" rx="85.5" ry="22.2" />
+      <ellipse cx="165" cy="95.2" rx="104.5" ry="27.2" />
+      <ellipse cx="165" cy="84.6" rx="123.5" ry="32.1" />
+      <ellipse cx="165" cy="74.9" rx="142.5" ry="37.1" />
+    </g>
+    <path d="M212.5 137.8 L216.5 133.9 L220.4 130.2 L224.4 126.8 L228.3 123.4 L232.3 120.3 L236.3 117.2 L240.2 114.3 L244.2 111.5 L248.1 108.7 L252.1 106.1 L256 103.5 L260 101 L264 98.6 L267.9 96.2 L271.9 93.8 L275.8 91.6 L279.8 89.3 L283.8 87.2 L287.7 85 L291.7 82.9 L295.6 80.9 L299.6 78.8 L303.5 76.9 L307.5 74.9" stroke-width="1.6" />
+    <path d="M117.5 137.8 L113.5 133.9 L109.6 130.2 L105.6 126.8 L101.7 123.4 L97.7 120.3 L93.8 117.2 L89.8 114.3 L85.8 111.5 L81.9 108.7 L77.9 106.1 L74 103.5 L70 101 L66 98.6 L62.1 96.2 L58.1 93.8 L54.2 91.6 L50.2 89.3 L46.3 87.2 L42.3 85 L38.3 82.9 L34.4 80.9 L30.4 78.8 L26.5 76.9 L22.5 74.9" stroke-width="1.6" />
+    <path d="M165 178 V163" stroke-width="1" />
+  </g>
+  <!-- 右图 -->
+  <g fill="none" stroke="currentColor">
+    <path d="M418 44 V244" stroke-width="1" stroke-dasharray="4 3" stroke-opacity="0.6" />
+    <path d="M418 244 H664" stroke-width="1.2" />
+    <path d="M458 240 V248 M538 240 V248 M618 240 V248" stroke-width="1.2" />
+    <path d="M418 163.7 L423 163.6 L428 163.3 L433 162.9 L438 162.4 L443 161.7 L448 160.8 L453 159.7 L458 158.5 L463 157.1 L468 155.5 L473 153.8 L478 151.8 L483 149.7 L488 147.3 L493 144.7 L498 141.9 L503 138.9 L508 135.5 L513 131.9 L518 128" stroke-width="4.5" stroke-opacity="0.45" />
+    <path d="M518 128 L521.3 125.3 L524.7 122.7 L528 120.2 L531.3 117.7 L534.7 115.2 L538 112.9" stroke-width="1.6" />
+    <path d="M618 66 L623 63.5 L628 61.1 L633 58.7 L638 56.3 L643 54 L648 51.6 L653 49.4 L658 47.1" stroke-width="1.6" />
+    <path d="M458 226 L458.2 219.9 L458.9 213.8 L460.1 207.6 L461.8 201.5 L463.9 195.4 L466.4 189.3 L469.5 183.1 L473 177 L477 170.9 L481.4 164.8 L486.4 158.6 L491.8 152.5 L497.6 146.4 L503.9 140.3 L510.7 134.1 L518 128" stroke-width="1.2" stroke-dasharray="3 3" />
+    <path d="M538 112.9 H618 V66" stroke-width="1" stroke-dasharray="4 3" />
+  </g>
+  <path d="M538 112.9 L543 109.4 L548 106 L553 102.7 L558 99.5 L563 96.4 L568 93.3 L573 90.4 L578 87.4 L583 84.6 L588 81.8 L593 79 L598 76.3 L603 73.7 L608 71.1 L613 68.5 L618 66" fill="none" stroke="var(--accent, #2563eb)" stroke-width="3.2" />
+  <circle cx="518" cy="128" r="3.6" />
+  <g text-anchor="middle">
+    <text x="165" y="22">赤道面的空间</text>
+    <text x="165" y="194">星体里面</text>
+    <text x="165" y="230">每一圈的周长都是 2π<tspan font-style="italic">r</tspan></text>
+    <text x="541" y="22">竖着切开，只看右边一半</text>
+    <text x="455" y="142">星体里面</text>
+    <text x="578" y="131"><tspan font-style="italic">r</tspan> 相差 2<tspan font-style="italic">r</tspan><tspan font-size="10" dy="3">s</tspan></text>
+    <text x="458" y="264"><tspan font-style="italic">r</tspan><tspan font-size="10" dy="3">s</tspan></text>
+    <text x="538" y="264">3<tspan font-style="italic">r</tspan><tspan font-size="10" dy="3">s</tspan></text>
+    <text x="618" y="264">5<tspan font-style="italic">r</tspan><tspan font-size="10" dy="3">s</tspan></text>
+  </g>
+  <text x="556" y="80" text-anchor="end">尺量 2.32<tspan font-style="italic">r</tspan><tspan font-size="10" dy="3">s</tspan></text>
+  <text x="528" y="153">星体表面</text>
+  <text x="476" y="212">没有星体时，一直收到 <tspan font-style="italic">r</tspan><tspan font-size="10" dy="3">s</tspan></text>
+</svg>
