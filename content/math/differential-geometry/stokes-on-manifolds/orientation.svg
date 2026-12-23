@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" width="640" height="280" font-size="14" fill="currentColor">
+  <!-- 左：线段。中：圆环，外半径 72、内半径 26。右：球，半径 72，朝外的箭在 (0.50, 0.42, 0.76) 处，小圈在切平面里，从外面看逆时针。绿色是朝外的箭，蓝色是边界的定向。 -->
+  <path d="M52 130 L172 130" stroke="currentColor" stroke-width="3"/>
+  <path d="M106 124 L117 130 L106 136" fill="none" stroke="currentColor" stroke-width="2"/>
+  <circle cx="52" cy="130" r="5" fill="var(--accent, #2563eb)"/>
+  <circle cx="172" cy="130" r="5" fill="var(--accent, #2563eb)"/>
+  <path d="M46 130 L24 130" stroke="var(--good, #15803d)" stroke-width="2.2"/><path d="M15 130 L24 126 L24 134 Z" fill="var(--good, #15803d)"/>
+  <path d="M178 130 L200 130" stroke="var(--good, #15803d)" stroke-width="2.2"/><path d="M209 130 L200 126 L200 134 Z" fill="var(--good, #15803d)"/>
+  <text x="52" y="156" text-anchor="middle" font-style="italic">a</text>
+  <text x="172" y="156" text-anchor="middle" font-style="italic">b</text>
+  <text x="52" y="112" text-anchor="middle" font-size="18" fill="var(--accent, #2563eb)">−1</text>
+  <text x="172" y="112" text-anchor="middle" font-size="18" fill="var(--accent, #2563eb)">+1</text>
+  <path d="M402 130 A72 72 0 1 0 258 130 A72 72 0 1 0 402 130 Z M356 130 A26 26 0 1 1 304 130 A26 26 0 1 1 356 130 Z" fill="currentColor" fill-opacity="0.08" fill-rule="evenodd"/>
+  <circle cx="330" cy="130" r="72" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.2"/>
+  <circle cx="330" cy="130" r="26" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.2"/>
+  <path d="M300.2 64.2 L308.8 55.8 L312.3 65.2 Z" fill="var(--accent, #2563eb)"/>
+  <path d="M359.8 195.8 L351.2 204.2 L347.7 194.8 Z" fill="var(--accent, #2563eb)"/>
+  <path d="M347.8 110.2 L335.7 109.1 L340.7 100.4 Z" fill="var(--accent, #2563eb)"/>
+  <path d="M312.2 149.8 L324.3 150.9 L319.3 159.6 Z" fill="var(--accent, #2563eb)"/>
+  <path d="M385.2 83.7 L405.1 67" stroke="var(--good, #15803d)" stroke-width="2.2" fill="none"/><path d="M411.2 61.9 L407.6 70.1 L402.5 63.9 Z" fill="var(--good, #15803d)"/>
+  <path d="M307.5 117 L317.9 123" stroke="var(--good, #15803d)" stroke-width="2.2" fill="none"/><path d="M324.8 127 L315.9 126.5 L319.9 119.5 Z" fill="var(--good, #15803d)"/>
+  <circle cx="540" cy="130" r="72" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.8"/>
+  <path d="M468 130 A72 20 0 0 0 612 130" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.6"/>
+  <path d="M468 130 A72 20 0 0 1 612 130" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.6" stroke-dasharray="4 4"/>
+  <path d="M566.3 78.5 L563.2 79.6 L560.6 81.4 L558.4 83.7 L556.7 86.5 L555.7 89.7 L555.2 93.2 L555.4 96.9 L556.2 100.7 L557.6 104.5 L559.6 108.1 L562.1 111.5 L565 114.5 L568.2 117 L571.7 119.1 L575.3 120.5 L578.9 121.4 L582.4 121.5 L585.7 121 L588.8 119.9 L591.4 118.1 L593.6 115.8 L595.3 113 L596.3 109.8 L596.8 106.3 L596.6 102.6 L595.8 98.8 L594.4 95.1 L592.4 91.4" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2"/>
+  <path d="M587 85.1 L596.5 90.1 L590.4 95.3 Z" fill="var(--accent, #2563eb)"/>
+  <path d="M576 99.8 L600.1 79.5" stroke="var(--good, #15803d)" stroke-width="2.4" fill="none"/><path d="M607 73.7 L602.7 82.6 L597.5 76.4 Z" fill="var(--good, #15803d)"/>
+  <text x="112" y="236" text-anchor="middle">线段：终点取正，</text>
+  <text x="112" y="258" text-anchor="middle">起点取负</text>
+  <text x="330" y="236" text-anchor="middle">平面的区域：沿边走，</text>
+  <text x="330" y="258" text-anchor="middle">里面在左手边</text>
+  <text x="540" y="236" text-anchor="middle">空间的区域：从外面看，</text>
+  <text x="540" y="258" text-anchor="middle">逆时针为正</text>
+</svg>

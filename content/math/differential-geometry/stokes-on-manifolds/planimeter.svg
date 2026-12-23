@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" width="640" height="350" font-size="14" fill="currentColor">
+  <!-- 左：O(60,300)，第一根杆 150 像素、β = 75°，第二根杆 210 像素、α = 15°，小轮离铰链 80 像素；岸线离 O 265 到 349 像素，在 60 与 360 之间。右：小轮的一段位移 95 像素、方向 65°，沿杆 61、垂直于杆 73。 -->
+  <path d="M369 150 L369 146.2 L368.6 142.3 L367.9 138.5 L366.8 134.8 L365.3 131.2 L363.5 127.8 L361.4 124.5 L358.9 121.5 L356.2 118.8 L353.3 116.3 L350.2 114 L347 111.9 L343.7 109.9 L340.3 108.1 L336.7 106.3 L333 104.7 L329.1 103.3 L325 102 L320.7 100.9 L316.2 100.1 L311.5 99.8 L306.8 100 L302 100.7 L297.3 102.1 L292.9 104.1 L288.8 106.8 L285.2 110.2 L282.2 114.1 L279.9 118.4 L278.4 123.1 L277.6 127.9 L277.6 132.7 L278.2 137.5 L279.4 142 L281 146.2 L282.9 150 L284.9 153.5 L286.9 156.7 L288.8 159.7 L290.5 162.6 L291.9 165.4 L293.2 168.3 L294.4 171.4 L295.5 174.7 L296.7 178.3 L298.1 182 L299.9 185.9 L302 189.8 L304.7 193.6 L307.8 197.2 L311.5 200.3 L315.7 202.8 L320.2 204.7 L325 205.8 L329.9 206.1 L334.8 205.5 L339.5 204.2 L344 202.1 L348.1 199.5 L351.7 196.3 L354.9 192.7 L357.7 188.9 L360 185 L361.9 181 L363.6 177 L364.9 173 L366 169.1 L367 165.3 L367.8 161.5 L368.4 157.7 L368.8 153.8 Z" fill="var(--accent, #2563eb)" fill-opacity="0.16" stroke="var(--accent, #2563eb)" stroke-width="2"/>
+  <path d="M287.9 158.5 L277.9 151.6 L286.5 146.5 Z" fill="var(--accent, #2563eb)"/>
+  <path d="M369.3 148.1 L373.4 159.4 L363.4 158.7 Z" fill="var(--accent, #2563eb)"/>
+  <text x="328" y="160" text-anchor="middle">湖 M</text>
+  <g stroke="currentColor" stroke-width="1" stroke-dasharray="5 4">
+    <path d="M60 300 L150 300"/>
+    <path d="M98.8 155.1 L190 155.1"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.2">
+    <path d="M94 300 A34 34 0 0 0 68.8 267.2"/>
+    <path d="M152.8 155.1 A54 54 0 0 0 151 141.1"/>
+  </g>
+  <g stroke="currentColor" stroke-width="3" stroke-linecap="round">
+    <path d="M60 300 L98.8 155.1"/>
+    <path d="M98.8 155.1 L301.7 100.8"/>
+  </g>
+  <path d="M179.2 146 L173 122.8" stroke="var(--good, #15803d)" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="60" cy="300" r="5"/>
+  <circle cx="98.8" cy="155.1" r="5"/>
+  <circle cx="301.7" cy="100.8" r="4"/>
+  <text x="44" y="322">O（固定）</text>
+  <text x="98" y="280" font-style="italic">β</text>
+  <text x="161" y="150" font-style="italic">α</text>
+  <text x="58" y="152" text-anchor="middle">铰链</text>
+  <text x="168" y="108" text-anchor="middle">小轮</text>
+  <text x="301" y="88" text-anchor="middle">针尖</text>
+  <text x="62" y="222" text-anchor="middle" font-style="italic">b</text>
+  <text x="235" y="108" text-anchor="middle" font-style="italic">ℓ</text>
+  <text x="205" y="342" text-anchor="middle">针尖沿岸线逆时针走一圈</text>
+  <path d="M400 40 L400 320" stroke="currentColor" stroke-width="1" stroke-opacity="0.3"/>
+  <path d="M432 205.5 L605.9 158.9" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-opacity="0.45"/>
+  <path d="M471.2 119.7 L530.1 103.9 L549 174.2" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" fill="none"/>
+  <path d="M493.1 201.6 L486.9 178.4" stroke="var(--good, #15803d)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M490 190 L526.3 112.1" stroke="currentColor" stroke-width="2" fill="none"/><path d="M530.1 103.9 L530 113.7 L522.7 110.4 Z"/>
+  <path d="M490 190 L540.3 176.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M549 174.2 L541.3 180.4 L539.3 172.7 Z"/>
+  <path d="M490 190 L473.5 128.4" stroke="var(--accent, #2563eb)" stroke-width="2.6" fill="none"/><path d="M471.2 119.7 L477.4 127.4 L469.6 129.4 Z" fill="var(--accent, #2563eb)"/>
+  <text x="536" y="98">小轮的位移</text>
+  <text x="446" y="104" text-anchor="middle">滚动，计入</text>
+  <text x="552" y="202">打滑，不计</text>
+  <text x="520" y="270" text-anchor="middle">小轮只记下位移里</text>
+  <text x="520" y="294" text-anchor="middle">垂直于杆的那一份</text>
+</svg>

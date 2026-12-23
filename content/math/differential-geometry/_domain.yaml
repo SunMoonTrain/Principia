@@ -833,3 +833,39 @@ glossary:
       取$p$处的正交规范基$e_i$，把$p$附近的点$\exp_p(x^ie_i)$记作$(x^1,\dots,x^n)$。从$p$直走出去的测地线是${x^i=v^it}$，在$p$处${\Gamma^k_{ij}=0}$。
     definedIn: math.differential-geometry.geodesics-on-manifolds
     anchor: def-normal-coordinates
+  - id: math.differential-geometry.manifold-with-boundary
+    zh: |
+      带边流形
+    en: |
+      manifold with boundary
+    brief: |
+      放宽了坐标卡的光滑流形：一张卡的值域可以是$\R^n$的开集，也可以是半空间$x^n\ge0$的开集。允许没有边，光滑流形也算在内。
+    definedIn: math.differential-geometry.stokes-on-manifolds
+    anchor: def-manifold-with-boundary
+  - id: math.differential-geometry.manifold-boundary
+    zh: |
+      流形的边界
+    en: |
+      boundary of a manifold
+    brief: |
+      带边流形中，在取值于半空间$x^n\ge0$的坐标卡里满足$x^n=0$的点的全体。它只看流形自己，和拓扑里要看外面空间的边界不是一回事。
+    definedIn: math.differential-geometry.stokes-on-manifolds
+    anchor: def-manifold-boundary
+  - id: math.differential-geometry.induced-orientation
+    zh: |
+      诱导定向
+    en: |
+      induced orientation
+    brief: |
+      定向带边流形给边界定的定向：朝外的切向量排第一，后面接边界的一组基，合起来合乎定向，这组基就算正。一维时端点配$\pm1$。
+    definedIn: math.differential-geometry.stokes-on-manifolds
+    anchor: def-boundary-orientation
+  - id: math.differential-geometry.generalized-stokes
+    zh: |
+      斯托克斯定理
+    en: |
+      Stokes' theorem
+    brief: |
+      $M$是$n$维定向带边流形，$\omega$是有紧支集的光滑$n-1$形式，边界取诱导定向，则$\int_M\dd\omega=\int_{\partial M}\omega$。
+    definedIn: math.differential-geometry.stokes-on-manifolds
+    anchor: thm-stokes-general
