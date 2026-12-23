@@ -608,3 +608,147 @@ glossary:
       弱平面引力波伸缩的两种样子：加号的沿$x$、$y$轴一伸一缩，叉号的是它转$45^\circ$。任何这样的波都是两者之和。
     definedIn: physics.general-relativity.gravitational-waves
     anchor: def-gw-polarization
+  - id: physics.general-relativity.apsidal-precession
+    zh: |
+      轨道进动
+    en: |
+      apsidal precession
+    brief: |
+      天体外面的非圆有界轨道，相邻两次过近心点，转过的角不是$2\pi$，近心点的方向一圈圈挪。绕太阳的又叫近日点进动。不是陀螺的进动。
+    definedIn: physics.general-relativity.perihelion-precession
+    anchor: def-apsidal-precession
+  - id: physics.general-relativity.gravitational-lens
+    zh: |
+      引力透镜
+    en: |
+      gravitational lens
+    brief: |
+      用引力使光源的光拐弯，从而改变人看到的方向、形状、亮度或像的个数的天体。这种现象也叫引力透镜。它自己不必发光。
+    definedIn: physics.general-relativity.gravitational-lensing
+    anchor: def-gravitational-lens
+  - id: physics.general-relativity.lens-equation
+    zh: |
+      透镜方程
+    en: |
+      lens equation
+    brief: |
+      圆对称的薄引力透镜里，由源的真方向求像的方向的方程：真方向等于像的方向，减去偏折角乘透镜到源与人到源两段距离之比。
+    definedIn: physics.general-relativity.gravitational-lensing
+    anchor: def-lens-equation
+  - id: physics.general-relativity.einstein-ring
+    zh: |
+      爱因斯坦环
+    en: |
+      Einstein ring
+    brief: |
+      很小的光源正在圆对称的引力透镜背后时，看到的圆环。它有多大，由环里圈住的质量和人、透镜、源之间的距离定。
+    definedIn: physics.general-relativity.gravitational-lensing
+    anchor: def-einstein-radius
+  - id: physics.general-relativity.microlensing
+    zh: |
+      微引力透镜
+    en: |
+      microlensing
+    brief: |
+      几个像靠得太近、望远镜分不开的引力透镜。人只看到源的总亮度随人、透镜和源的相对运动而变。
+    definedIn: physics.general-relativity.gravitational-lensing
+    anchor: def-microlensing
+  - id: physics.general-relativity.frame-dragging
+    zh: |
+      参考系拖曳
+    en: |
+      frame dragging
+    brief: |
+      天体的转动使旁边「不转」的东西相对远处的恒星转起来：绕轴角动量为零的物体也绕着它转，陀螺的轴也慢慢偏转。
+    definedIn: physics.general-relativity.kerr-black-holes
+    anchor: def-frame-dragging
+  - id: physics.general-relativity.kerr-metric
+    zh: |
+      克尔度规
+    en: |
+      Kerr metric
+    brief: |
+      不带电的转动黑洞停稳后，外面真空里的时空度规，只由质量和角动量定。不转动时是史瓦西度规。转动的星体外面一般不是它。
+    definedIn: physics.general-relativity.kerr-black-holes
+    anchor: def-kerr-metric
+  - id: physics.general-relativity.ergosphere
+    zh: |
+      能层
+    en: |
+      ergosphere
+    brief: |
+      转动的克尔黑洞视界外面的一层，相对极远处静止的钟伸不进去。那里的光和物体都得顺着黑洞转，停不住，却还出得来。
+    definedIn: physics.general-relativity.kerr-black-holes
+    anchor: def-ergosphere
+  - id: physics.general-relativity.penrose-process
+    zh: |
+      彭罗斯过程
+    en: |
+      Penrose process
+    brief: |
+      物体在转动黑洞的能层里碎成两块，一块的守恒能量是负的，到不了远处，另一块带着更多的能量回到远处。付账的是转动。
+    definedIn: physics.general-relativity.kerr-black-holes
+    anchor: thm-penrose-process
+  - id: physics.general-relativity.quadrupole-formula
+    zh: |
+      四极公式
+    en: |
+      quadrupole formula
+    brief: |
+      场弱，源走得慢、又比波长小得多时，远处引力波的应变由源的四极矩对时间的二阶导数定，平均功率由三阶导数的平方定。
+    definedIn: physics.general-relativity.gravitational-wave-sources
+    anchor: thm-quadrupole-strain
+  - id: physics.general-relativity.merger
+    zh: |
+      并合
+    en: |
+      merger
+    brief: |
+      两个互相绕转或互相撞上的天体合成一个。致密双星发引力波，彼此不倒物质，也没有别的东西改动轨道时，就越靠越近，最后并合。
+    definedIn: physics.general-relativity.gravitational-wave-sources
+    anchor: def-merger
+  - id: physics.general-relativity.chirp-mass
+    zh: |
+      啁啾质量
+    en: |
+      chirp mass
+    brief: |
+      双星的两个质量合成的$\frac{(m_1m_2)^{3/5}}{(m_1+m_2)^{1/5}}$。圆轨道缩得慢时，引力波在给定频率上升得多快只看它。
+    definedIn: physics.general-relativity.gravitational-wave-sources
+    anchor: def-chirp-mass
+  - id: physics.general-relativity.recombination
+    zh: |
+      复合
+    en: |
+      recombination
+    brief: |
+      早期宇宙冷到约三四千开时，自由的电子和质子结合成氢原子的过程。从此光很少再被散射，宇宙变得透明。
+    definedIn: physics.general-relativity.cosmic-expansion-history
+    anchor: def-recombination
+  - id: physics.general-relativity.cosmic-microwave-background
+    zh: |
+      宇宙微波背景
+    en: |
+      cosmic microwave background
+    brief: |
+      宇宙约$37$万岁时由热气体放行、今天从各个方向到达的光。它的谱和约$2.7$开的黑体辐射合得极好。
+    definedIn: physics.general-relativity.cosmic-expansion-history
+    anchor: def-cosmic-microwave-background
+  - id: physics.general-relativity.dark-energy
+    zh: |
+      暗能量
+    en: |
+      dark energy
+    brief: |
+      用弗里德曼方程说今天的膨胀在变快时，物质以外还得有的那一份：密度为正，压强低于$-\frac13\rho c^2$，不聚成团。
+    definedIn: physics.general-relativity.cosmic-expansion-history
+    anchor: def-dark-energy
+  - id: physics.general-relativity.dark-matter
+    zh: |
+      暗物质
+    en: |
+      dark matter
+    brief: |
+      不发光、不吸收也不散射光，只由引力显出来的物质。它聚得成团，压强可以不计，既不由质子、中子、电子组成，也不由它们塌成。
+    definedIn: physics.general-relativity.cosmic-expansion-history
+    anchor: def-dark-matter

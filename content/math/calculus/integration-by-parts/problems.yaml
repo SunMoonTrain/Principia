@@ -1,169 +1,369 @@
 - id: p1
   tier: easy
   statement: |
-    求$\int_0^1xe^{2x}\,\dd x$。
+    求$\int_0^1xe^{2x}\,\dd x$。（可以填精确的式子，也可以保留三位小数）
   answer:
     type: number
     value: (e^2 + 1)/4
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      用分部积分法（integration by parts），取$u=x$、$v'=e^{2x}$。
+      用分部积分法（integration by parts）。$x$求导以后变成常数，取${u=x}$，${v'=e^{2x}}$。
     - |
-      $v=\frac12e^{2x}$（求导验证）。
+      ${v=\frac12e^{2x}}$，求导可以验证。原式等于$\frac x2e^{2x}\Big|_0^1-\frac12\int_0^1e^{2x}\,\dd x$。
     - |
-      原式等于$\frac x2e^{2x}\Big|_0^1-\frac12\int_0^1e^{2x}\,\dd x$。
+      前一项是$\frac{e^2}2$，后一项是${\frac12\cdot\frac{e^2-1}2=\frac{e^2-1}4}$。相减得${\frac{e^2+1}4\approx2.097}$。
   solution: |
-    $\int_0^1xe^{2x}\,\dd x=\frac x2e^{2x}\Big|_0^1-\frac12\int_0^1e^{2x}\,\dd x$，前一项是$\frac{e^2}2$，后一项是$\frac{e^2-1}4$，所以积分是$\frac{e^2+1}4\approx2.097$。
+    取${u=x}$，${v'=e^{2x}}$，${v=\frac12e^{2x}}$：
+
+    $$
+    \begin{aligned}
+    \int_0^1xe^{2x}\,\dd x&=\frac x2e^{2x}\Big|_0^1-\frac12\int_0^1e^{2x}\,\dd x\\
+    &=\frac{e^2}2-\frac{e^2-1}4=\frac{e^2+1}4\approx2.097.
+    \end{aligned}
+    $$
 
 - id: p2
   tier: easy
   statement: |
-    求$\int_1^e\frac{\ln x}{x^2}\,\dd x$。
+    求$\int_1^e\frac{\ln x}{x^2}\,\dd x$。（可以填精确的式子，也可以保留三位小数）
   answer:
     type: number
     value: 1 - 2/e
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      $\ln x$求导以后变简单，取$u=\ln x$、$v'=\frac1{x^2}$。
+      $\ln x$求导以后变简单，取${u=\ln x}$，${v'=\frac1{x^2}}$。
     - |
-      $v=-\frac1x$，$u'=\frac1x$。
+      ${v=-\frac1x}$，${u'=\frac1x}$。原式等于$-\frac{\ln x}x\Big|_1^e+\int_1^e\frac{\dd x}{x^2}$。
     - |
-      原式等于$-\frac{\ln x}x\Big|_1^e+\int_1^e\frac{\dd x}{x^2}$。
+      前一项是$-\frac1e$，后一项是${-\frac1x\Big|_1^e=1-\frac1e}$。相加得${1-\frac2e\approx0.264}$。
   solution: |
-    $\int_1^e\frac{\ln x}{x^2}\,\dd x=-\frac{\ln x}x\Big|_1^e+\int_1^e\frac{\dd x}{x^2}$，前一项是$-\frac1e$，后一项是$1-\frac1e$，所以积分是$1-\frac2e\approx0.264$。
+    取${u=\ln x}$，${v'=\frac1{x^2}}$，${v=-\frac1x}$：
+
+    $$
+    \begin{aligned}
+    \int_1^e\frac{\ln x}{x^2}\,\dd x&=-\frac{\ln x}x\Big|_1^e+\int_1^e\frac{\dd x}{x^2}\\
+    &=-\frac1e+\Bigl(1-\frac1e\Bigr)=1-\frac2e\approx0.264.
+    \end{aligned}
+    $$
 
 - id: p3
   tier: medium
   statement: |
-    求$\int_0^{\pi/2}x^2\cos x\,\dd x$。
+    求$\int_0^{\pi/2}x^2\cos x\,\dd x$。（可以填精确的式子，也可以保留三位小数）
   answer:
     type: number
     value: pi^2/4 - 2
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      多项式是二次的，要分部积分两次，每次都取多项式为$u$。
+      多项式是二次的，要分部积分两次，每次都取多项式当$u$。
     - |
-      第一次：$\int x^2\cos x\,\dd x=x^2\sin x-2\int x\sin x\,\dd x$。
+      第一次得到${\int x^2\cos x\,\dd x=x^2\sin x-2\int x\sin x\,\dd x}$。第二次得到${\int x\sin x\,\dd x=-x\cos x+\sin x+C}$。
     - |
-      第二次：$\int x\sin x\,\dd x=-x\cos x+\sin x+C$，所以一个原函数（antiderivative）是$x^2\sin x+2x\cos x-2\sin x$。
+      合起来，一个原函数（antiderivative）是${x^2\sin x+2x\cos x-2\sin x}$。它在上限处是${\frac{\pi^2}4-2}$，在下限处是$0$。所以积分是${\frac{\pi^2}4-2\approx0.467}$。
   solution: |
-    原函数是$x^2\sin x+2x\cos x-2\sin x$，代上下限：$x=\frac\pi2$时是$\frac{\pi^2}4-2$，$x=0$时是$0$，所以积分是$\frac{\pi^2}4-2\approx0.467$。
+    分部积分两次，每次都取多项式当$u$：
+
+    $$
+    \begin{aligned}
+    \int x^2\cos x\,\dd x&=x^2\sin x-2\int x\sin x\,\dd x\\
+    &=x^2\sin x-2(-x\cos x+\sin x)+C.
+    \end{aligned}
+    $$
+
+    所以${x^2\sin x+2x\cos x-2\sin x}$是一个原函数。它在上限处是${\frac{\pi^2}4-2}$，在下限处是$0$。所以积分是${\frac{\pi^2}4-2\approx0.467}$。
 
 - id: p4
   tier: medium
   statement: |
-    求$\int_0^1\ln(1+x)\,\dd x$。
+    求$\int_0^1\ln(1+x)\,\dd x$。（可以填精确的式子，也可以保留三位小数）
   answer:
     type: number
     value: 2*ln(2) - 1
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      把被积函数（integrand）看成$\ln(1+x)\cdot1$，取$u=\ln(1+x)$、$v'=1$。
+      把被积函数（integrand）看成$\ln(1+x)\cdot1$，取${u=\ln(1+x)}$，${v'=1}$。
     - |
-      $v=x$，$u'=\frac1{1+x}$，原式等于$x\ln(1+x)\Big|_0^1-\int_0^1\frac x{1+x}\,\dd x$。
+      ${v=x}$，${u'=\frac1{1+x}}$。原式等于$x\ln(1+x)\Big|_0^1-\int_0^1\frac x{1+x}\,\dd x$，再把$\frac x{1+x}$写成$1-\frac1{1+x}$。
     - |
-      $\frac x{1+x}=1-\frac1{1+x}$。
+      前一项是$\ln2$。后一个积分是${\bigl[x-\ln(1+x)\bigr]\Big|_0^1=1-\ln2}$。相减得${2\ln2-1\approx0.386}$。
   solution: |
-    $\int_0^1\ln(1+x)\,\dd x=\ln2-\int_0^1\Bigl(1-\frac1{1+x}\Bigr)\dd x=\ln2-(1-\ln2)$，即$2\ln2-1\approx0.386$。
+    取${u=\ln(1+x)}$，${v'=1}$，${v=x}$：
+
+    $$
+    \begin{aligned}
+    \int_0^1\ln(1+x)\,\dd x&=x\ln(1+x)\Big|_0^1-\int_0^1\frac x{1+x}\,\dd x\\
+    &=\ln2-\int_0^1\Bigl(1-\frac1{1+x}\Bigr)\dd x\\
+    &=\ln2-(1-\ln2)=2\ln2-1\approx0.386.
+    \end{aligned}
+    $$
+
+    取${v=1+x}$也行，它的导数也是$1$。这时剩下的积分是${\int_0^1\dd x=1}$，算得更快。
 
 - id: p5
   tier: hard
   statement: |
-    记$B(m,n)=\int_0^1x^m(1-x)^n\,\dd x$，$m$、$n$是非负整数。
+    记${B(m,n)=\int_0^1x^m(1-x)^n\,\dd x}$，$m$、$n$是非负整数。
 
-    （1）证明：$n\ge1$时$B(m,n)=\frac n{m+1}B(m+1,n-1)$。
+    （1）证明：${n\ge1}$时${B(m,n)=\frac n{m+1}B(m+1,n-1)}$。
 
-    （2）证明$B(m,n)=\frac{m!\,n!}{(m+n+1)!}$。
+    （2）证明${B(m,n)=\frac{m!\,n!}{(m+n+1)!}}$。
   hints:
     - |
-      （1）取$u=(1-x)^n$、$v'=x^m$。
-    - |
-      （1）$v=\frac{x^{m+1}}{m+1}$，$u'=-n(1-x)^{n-1}$；端点项在$x=0$、$x=1$处都是$0$。（2）反复用（1），直到$n$降成$0$。
-    - |
-      （1）$B(m,n)=\frac{x^{m+1}(1-x)^n}{m+1}\Big|_0^1+\frac n{m+1}\int_0^1x^{m+1}(1-x)^{n-1}\,\dd x=\frac n{m+1}B(m+1,n-1)$。
+      （1）右边$1-x$的次数降了一次，$x$的次数升了一次。哪个因子该求导？
 
-      （2）用$n$次，$B(m,n)=\frac n{m+1}\cdot\frac{n-1}{m+2}\cdots\frac1{m+n}\,B(m+n,0)$，而$B(m+n,0)=\frac1{m+n+1}$，所以$B(m,n)=\frac{n!\,m!}{(m+n+1)!}$。
+      （2）反复用第（1）问，直到$1-x$的次数降成$0$。
+    - |
+      （1）取${u=(1-x)^n}$，${v'=x^m}$。这时${u'=-n(1-x)^{n-1}}$，${v=\frac{x^{m+1}}{m+1}}$。看看端点项是多少。
+
+      （2）一共用$n$次，最后剩下$B(m+n,0)$，它可以直接积出来。
+    - |
+      （1）取${u=(1-x)^n}$，${v'=x^m}$。这时${u'=-n(1-x)^{n-1}}$，${v=\frac{x^{m+1}}{m+1}}$。由定积分的分部积分，
+
+      $$
+      B(m,n)=\frac{x^{m+1}(1-x)^n}{m+1}\Big|_0^1+\frac n{m+1}\int_0^1x^{m+1}(1-x)^{n-1}\,\dd x.
+      $$
+
+      在下限处，$x^{m+1}$是$0$。在上限处，$(1-x)^n$是$0$，这里用到${n\ge1}$。所以端点项是$0$。剩下的积分正是$B(m+1,n-1)$，于是${B(m,n)=\frac n{m+1}B(m+1,n-1)}$。
+
+      （2）${n\ge1}$时，把第（1）问用$n$次。每用一次，前一个数加$1$，后一个数减$1$：
+
+      $$
+      B(m,n)=\frac n{m+1}\cdot\frac{n-1}{m+2}\cdots\frac1{m+n}\,B(m+n,0).
+      $$
+
+      分子乘起来是$n!$。分母是${(m+1)(m+2)\cdots(m+n)=\frac{(m+n)!}{m!}}$。最后一个因子是
+
+      $$
+      B(m+n,0)=\int_0^1x^{m+n}\,\dd x=\frac1{m+n+1}.
+      $$
+
+      三部分合起来，
+
+      $$
+      B(m,n)=\frac{n!\,m!}{(m+n)!}\cdot\frac1{m+n+1}=\frac{m!\,n!}{(m+n+1)!}.
+      $$
+
+      ${n=0}$时，直接积分得${B(m,0)=\frac1{m+1}}$，公式给出${\frac{m!}{(m+1)!}=\frac1{m+1}}$，也对。
   reference: |
-    （1）取$u=(1-x)^n$、$v'=x^m$，端点项为$0$。
+    （1）取$u=(1-x)^n$、$v'=x^m$，端点项为$0$（$x=1$处要$n\ge1$）。
 
-    （2）用$n$次（1），再用$B(m+n,0)=\frac1{m+n+1}$。
+    （2）用$n$次（1），再用$B(m+n,0)=\frac1{m+n+1}$。$n=0$直接验证。用数学归纳法写也可以。
 
 - id: p6
   tier: hard
   statement: |
-    设$f$在含$a$、$x$的区间上有连续的二阶导数。
+    设$f$在含$a$、$x$的区间上有连续的二阶导数（second derivative）。二阶导数就是$f'$的导数，记作$f''$，见[高阶导数](lesson:math.calculus.higher-derivatives#def-second-derivative)。
 
-    （1）证明$f(x)=f(a)+f'(a)(x-a)+\int_a^x(x-t)f''(t)\,\dd t$。
+    （1）证明
 
-    （2）设在这个区间上$|f''|\le M$，证明$\bigl|f(x)-f(a)-f'(a)(x-a)\bigr|\le\frac M2(x-a)^2$。
+    $$
+    f(x)=f(a)+f'(a)(x-a)+\int_a^x(x-t)f''(t)\,\dd t.
+    $$
 
-    （3）用（2）估计$e^{0.1}$和$1.1$相差多少。
+    （2）设在这个区间上${|f''|\le M}$，证明
+
+    $$
+    \bigl|f(x)-f(a)-f'(a)(x-a)\bigr|\le\frac M2(x-a)^2.
+    $$
+
+    （3）用第（2）问估计$e^{0.1}$和$1.1$相差多少。
   hints:
     - |
-      （1）从$f(x)-f(a)=\int_a^xf'(t)\,\dd t$出发，对它分部积分，积分变量（variable of integration）是$t$。
-    - |
-      （1）取$u=f'(t)$、$v'=1$，但$v$不取$t$，取$v=t-x$，这样$t=x$处的端点项是$0$。（2）设$x>a$，$x-t\ge0$。
-    - |
-      （1）$\int_a^xf'(t)\,\dd t=f'(t)(t-x)\Big|_a^x-\int_a^x(t-x)f''(t)\,\dd t=f'(a)(x-a)+\int_a^x(x-t)f''(t)\,\dd t$。
+      （1）从${f(x)-f(a)=\int_a^xf'(t)\,\dd t}$出发，对右边分部积分。积分变量（variable of integration）是$t$，$x$是取定的数。
 
-      （2）$x>a$时，$\Bigl|\int_a^x(x-t)f''(t)\,\dd t\Bigr|\le M\int_a^x(x-t)\,\dd t=\frac M2(x-a)^2$；$x<a$时同理。
+      （2）估计第（1）问里的积分。分${x>a}$和${x<a}$两种情形。
 
-      （3）$f=e^x$，$a=0$，$x=0.1$，在$[0,0.1]$上$|f''|\le e^{0.1}<1.11$，所以$\bigl|e^{0.1}-1.1\bigr|\le\frac{1.11}2\times0.01\approx0.0056$。实际相差约$0.0052$。
+      （3）取哪个$f$、哪个$a$，才会使${f(a)+f'(a)(x-a)=1.1}$？
+    - |
+      （1）取${u=f'(t)}$，${v'=1}$。$v$不取$t$，取${v=t-x}$。它对$t$的导数也是$1$，而且在上限处是$0$。
+
+      （2）${x>a}$时，积分里的$x-t$不是负数，又有${\int_a^x(x-t)\,\dd t=\frac{(x-a)^2}2}$。
+
+      （3）取${f(x)=e^x}$，${a=0}$，${x=0.1}$。$M$要取成$e^{0.1}$的一个上界。
+    - |
+      （1）由牛顿-莱布尼茨公式（Newton-Leibniz formula），${f(x)-f(a)=\int_a^xf'(t)\,\dd t}$。右边对$t$分部积分，$x$当常数。取${u=f'(t)}$，${v=t-x}$，则${v'=1}$，
+
+      $$
+      \int_a^xf'(t)\,\dd t=f'(t)(t-x)\Big|_a^x-\int_a^x(t-x)f''(t)\,\dd t.
+      $$
+
+      $f'(t)(t-x)$在上限处是$0$，在下限处是$f'(a)(a-x)$。所以端点项是$f'(a)(x-a)$。后一项的负号并进括号，变成$\int_a^x(x-t)f''(t)\,\dd t$。移项就是要证的式子。
+
+      ${x<a}$时，上下限对调，两条公式的两边同时变号，所以上面每一步照样成立。
+
+      （2）由第（1）问，只要估计$\int_a^x(x-t)f''(t)\,\dd t$。
+
+      ${x>a}$时，在$[a,x]$上${x-t\ge0}$，所以
+
+      $$
+      \Bigl|\int_a^x(x-t)f''(t)\,\dd t\Bigr|\le M\int_a^x(x-t)\,\dd t=\frac M2(x-a)^2.
+      $$
+
+      ${x<a}$时，把上下限对调，积分只差一个符号，绝对值不变。在$[x,a]$上${|x-t|=t-x}$，所以
+
+      $$
+      \Bigl|\int_x^a(x-t)f''(t)\,\dd t\Bigr|\le M\int_x^a(t-x)\,\dd t=\frac M2(x-a)^2.
+      $$
+
+      ${x=a}$时两边都是$0$。
+
+      （3）取${f(x)=e^x}$，${a=0}$，${x=0.1}$。${f(0)=f'(0)=1}$，所以${f(0)+f'(0)\cdot0.1=1.1}$。
+
+      在$[0,0.1]$上${|f''|=e^x\le e^{0.1}}$。[微分中值定理](lesson:math.calculus.mean-value-theorem)第 5 题证过${e^x\ge1+x}$，所以${e^{-0.1}\ge0.9}$。取倒数，${e^{0.1}\le\frac1{0.9}<1.12}$。可以取${M=1.12}$。
+
+      由第（2）问，
+
+      $$
+      \bigl|e^{0.1}-1.1\bigr|\le\frac{1.12}2\times0.1^2=0.0056.
+      $$
+
+      实际相差约$0.0052$，估计得很紧。第（1）问的式子是泰勒公式（Taylor's formula）的一种写法。积分那一项，就是用切线（tangent line）代替曲线的误差。
   reference: |
     （1）对$\int_a^xf'(t)\,\dd t$分部积分，取$v=t-x$。
 
-    （2）$\Bigl|\int_a^x(x-t)f''(t)\,\dd t\Bigr|\le M\Bigl|\int_a^x(x-t)\,\dd t\Bigr|$。
+    （2）$\Bigl|\int_a^x(x-t)f''(t)\,\dd t\Bigr|\le M\Bigl|\int_a^x(x-t)\,\dd t\Bigr|=\frac M2(x-a)^2$。$x<a$的情形要说到。
 
-    （3）不超过约$0.0056$。这是泰勒公式（Taylor's formula）余项的另一种写法。
+    （3）不超过约$0.0056$。$M$取$e^{0.1}$的任何一个上界都行，说清上界从哪里来。这是泰勒公式（Taylor's formula）余项的积分写法。
 
 - id: p7
   tier: thinking
   statement: |
-    （1）$u$、$v$都随$x$递增时，借几何图像说明：$\int_a^bu(x)v'(x)\,\dd x$和$\int_a^bv(x)u'(x)\,\dd x$各是哪一块的面积，为什么两者之和是$uv\Big|_a^b$？
+    （1）设$u$、$v$都不取负值，都随$x$递增。借几何图像说明：$\int_a^bu(x)v'(x)\,\dd x$和$\int_a^bv(x)u'(x)\,\dd x$各是哪一块的面积？为什么两者之和是$uv\Big|_a^b$？
 
-    （2）在$[1,e]$上取$u=\ln x$、$v=x$。图里的两块各是什么积分？算出容易算的那一块，求另一块$\int_1^e\ln x\,\dd x$。
+    （2）在$[1,e]$上取${u=\ln x}$，${v=x}$。图里的两块各是什么积分？算出容易算的那一块，求另一块$\int_1^e\ln x\,\dd x$。
 
     （3）$v$有一段递减时，这个面积的解释还成立吗？公式还成立吗？
   hints:
     - |
-      （1）以$v$为横轴、$u$为纵轴，点$\bigl(v(x),u(x)\bigr)$画出一条曲线。
-    - |
-      （2）点从$(1,0)$走到$(e,1)$。绿色那一块是$\int_1^ex\cdot\frac1x\,\dd x$。
-    - |
-      （1）竖着切的那一块（曲线和横轴之间）面积是$\int u\,\dd v$，由定积分的换元，它等于$\int_a^buv'\,\dd x$，横着切的那一块（曲线和纵轴之间）是$\int v\,\dd u=\int_a^bvu'\,\dd x$；两块加上左下角的小长方形，拼成大长方形，所以两者之和是$u_2v_2-u_1v_1$。
+      （1）以$v$为横轴、$u$为纵轴，点$\bigl(v(x),u(x)\bigr)$画出一条曲线。看三块颜色拼成什么。
 
-      （2）$\int_1^ex\cdot\frac1x\,\dd x=e-1$，$uv\Big|_1^e=e\cdot1-1\cdot0=e$，所以$\int_1^e\ln x\,\dd x=e-(e-1)=1$。
+      （2）点从哪里走到哪里？左下角的小长方形有多大？
 
-      （3）$v$递减时竖条的宽$\dd v$是负的，那一段的面积要算成负的；公式是由乘积法则推出的，不依赖图形，照样成立。
+      （3）$v$递减时，点往左走。竖条的宽该算成正的还是负的？
+    - |
+      （1）图里最大的长方形，两条边是$v_2$和$u_2$。灰色的小长方形，两条边是$v_1$和$u_1$。
+
+      （2）点从$(1,0)$走到$(e,1)$，小长方形的面积是$0$。绿色那一块是$\int_1^ex\cdot\frac1x\,\dd x$。
+
+      （3）拿${u=x}$、${v=2-x}$在$[0,1]$上试一试。
+    - |
+      （1）点$\bigl(v(x),u(x)\bigr)$从$(v_1,u_1)$往右上方走到$(v_2,u_2)$。
+
+      - 蓝色一块在曲线和横轴之间。切成竖条，$x$处的一条高$u(x)$，宽约$v'(x)\,\dd x$。加起来，面积是$\int_a^bu(x)v'(x)\,\dd x$。
+      - 绿色一块在曲线和纵轴之间。切成横条，$x$处的一条长$v(x)$，宽约$u'(x)\,\dd x$。加起来，面积是$\int_a^bv(x)u'(x)\,\dd x$。
+
+      再加上左下角的灰色小长方形，三块既不重叠，也没有空隙。它们正好拼成以$v_2$、$u_2$为边的大长方形。小长方形的面积是$u_1v_1$，所以
+
+      $$
+      \int_a^buv'\,\dd x+\int_a^bvu'\,\dd x=u_2v_2-u_1v_1=uv\Big|_a^b.
+      $$
+
+      这就是分部积分公式。
+
+      （2）${v=x}$，所以蓝色一块是$\int_1^e\ln x\,\dd x$。${u'=\frac1x}$，所以绿色一块是
+
+      $$
+      \int_1^ex\cdot\frac1x\,\dd x=\int_1^e\dd x=e-1.
+      $$
+
+      两块之和是${uv\Big|_1^e=e\cdot1-1\cdot0=e}$，所以${\int_1^e\ln x\,\dd x=e-(e-1)=1}$。
+
+      （3）公式照样成立。它由乘积法则推出，只要求$u$、$v$有连续的导数，不要求递增。
+
+      面积的解释要改一改。$v$递减时${v'<0}$，点往左走，竖条的宽要算成负的。那一段上，$\int uv'\,\dd x$是曲线下面积的相反数。
+
+      比如在$[0,1]$上取${u=x}$，${v=2-x}$。点从$(2,0)$往左上方走到$(1,1)$。
+
+      - 曲线和横轴之间的一块，面积是$\frac12$，要算成$-\frac12$。
+      - 曲线和纵轴之间的一块，面积是${\int_0^1(2-x)\,\dd x=\frac32}$。
+
+      两者之和是$1$，正是${uv\Big|_0^1=1}$。
+
+      所以把面积都带上符号，图和公式仍然对得上。
   reference: |
     （1）一块竖着切、一块横着切，两块和小长方形拼成大长方形。
 
     （2）$e-(e-1)=1$。
 
-    （3）面积要带符号；公式照样成立。
+    （3）面积要带符号，公式照样成立。
 
 - id: p8
   tier: thinking
   statement: |
-    （1）$n$是正整数，求$\int x^ne^x\,\dd x$时，取$u=x^n$和取$u=e^x$，各会怎样？
+    （1）$n$是正整数。求$\int x^ne^x\,\dd x$时，取${u=x^n}$和取${u=e^x}$，各会怎样？
 
-    （2）求$\int x^n\ln x\,\dd x$时，为什么反过来取$u=\ln x$？
+    （2）求$\int x^n\ln x\,\dd x$时，为什么反过来取${u=\ln x}$？
 
-    （3）$\int e^{ax}\sin bx\,\dd x$（$a$、$b$不为$0$）里，两个因子求导都不变简单，分部积分为什么仍然管用？求出结果。
+    （3）看$\int e^{ax}\sin bx\,\dd x$，两个常数$a$、$b$都不是零。两个因子求导都不变简单，分部积分为什么仍然管用？求出结果。
   hints:
     - |
       （1）看剩下的积分里$x$的次数是升了还是降了。
-    - |
-      （2）$\ln x$不好积分，求导却变成$\frac1x$，能和$x^{n+1}$合并。（3）用两次，会回到原来的积分，系数不是$1$。
-    - |
-      （1）取$u=x^n$，每用一次次数降一，$n$次以后只剩$e^x$；取$u=e^x$，$v=\frac{x^{n+1}}{n+1}$，次数反而升高。
 
-      （2）取$u=\ln x$，$v=\frac{x^{n+1}}{n+1}$，剩下的是$\int\frac{x^{n+1}}{n+1}\cdot\frac1x\,\dd x=\frac1{n+1}\int x^n\,\dd x$，一步就积出来了。
+      （2）两个因子各自求导、积分，看哪一种搭配简单。
 
-      （3）记$I=\int e^{ax}\sin bx\,\dd x$，两次都取三角函数为$u$，得$I=\frac{e^{ax}\sin bx}a-\frac b{a^2}e^{ax}\cos bx-\frac{b^2}{a^2}I$，解出$I=\frac{e^{ax}(a\sin bx-b\cos bx)}{a^2+b^2}+C$。
+      （3）用两次，看会不会回到原来的积分。
+    - |
+      （1）两种取法，剩下的积分分别含$x^{n-1}$和$x^{n+1}$。
+
+      （2）$\ln x$求导变成$\frac1x$，能和$x^{n+1}$合并。
+
+      （3）两次都取三角函数当$u$。回到原来的积分时，它前面的系数是$-\frac{b^2}{a^2}$，不是$1$。
+    - |
+      （1）取${u=x^n}$，${v'=e^x}$，
+
+      $$
+      \int x^ne^x\,\dd x=x^ne^x-n\int x^{n-1}e^x\,\dd x.
+      $$
+
+      次数降了一次。接着用下去，$n$次以后只剩$\int e^x\,\dd x$，就积出来了。取${u=e^x}$，${v'=x^n}$，
+
+      $$
+      \int x^ne^x\,\dd x=\frac{x^{n+1}}{n+1}e^x-\frac1{n+1}\int x^{n+1}e^x\,\dd x.
+      $$
+
+      次数反而升了一次，越用越远。
+
+      （2）取${u=\ln x}$，${v'=x^n}$，
+
+      $$
+      \begin{aligned}
+      \int x^n\ln x\,\dd x&=\frac{x^{n+1}}{n+1}\ln x-\frac1{n+1}\int x^{n+1}\cdot\frac1x\,\dd x\\
+      &=\frac{x^{n+1}}{n+1}\ln x-\frac{x^{n+1}}{(n+1)^2}+C.
+      \end{aligned}
+      $$
+
+      $\ln x$求导以后成了$\frac1x$，和幂函数合并成$x^n$，对数不见了，一步就积出来。
+
+      取${u=x^n}$，就要先求$\ln x$的原函数${x\ln x-x}$。剩下的积分里又出现了原来的$x^n\ln x$。照第（3）问的办法也解得出来，只是绕远了。
+
+      所以$u$不是固定选幂函数，要看哪个因子求导以后真的变简单。
+
+      （3）记${I=\int e^{ax}\sin bx\,\dd x}$。两次都取三角函数当$u$，$e^{ax}$积分得$\frac{e^{ax}}a$：
+
+      $$
+      \begin{aligned}
+      I&=\frac{e^{ax}\sin bx}a-\frac ba\int e^{ax}\cos bx\,\dd x\\
+      &=\frac{e^{ax}\sin bx}a-\frac ba\Bigl(\frac{e^{ax}\cos bx}a+\frac baI\Bigr)\\
+      &=\frac{e^{ax}(a\sin bx-b\cos bx)}{a^2}-\frac{b^2}{a^2}I.
+      \end{aligned}
+      $$
+
+      正弦、余弦求两次导，回到自己，只多一个负号和常数。指数函数积分以后还是自己的常数倍。所以两次以后又出现$I$。
+
+      它的系数$-\frac{b^2}{a^2}$是负数，不会等于$1$，$I$就能从方程里解出来。移项，两边乘上$\frac{a^2}{a^2+b^2}$，得
+
+      $$
+      I=\frac{e^{ax}(a\sin bx-b\cos bx)}{a^2+b^2}+C.
+      $$
+
+      ${a=b=1}$时，就是讲解里的结果。
   reference: |
-    （1）取$u=x^n$次数逐次降低；取$u=e^x$次数升高。
+    （1）取$u=x^n$次数逐次降低，取$u=e^x$次数升高。
 
-    （2）$\ln x$求导以后和幂函数合并。
+    （2）$\ln x$求导以后和幂函数合并。结果是$\frac{x^{n+1}}{n+1}\ln x-\frac{x^{n+1}}{(n+1)^2}+C$。
 
     （3）回到原式、系数不是$1$，可以解出$I=\frac{e^{ax}(a\sin bx-b\cos bx)}{a^2+b^2}+C$。

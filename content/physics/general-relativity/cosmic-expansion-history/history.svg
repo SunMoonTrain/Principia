@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 432" width="640" height="432" font-size="14" fill="currentColor">
+  <!-- 横：lg(t/年) 每 1 是 44 像素，1 年在 x = 78，1000 亿年在 x = 562；竖：lg a 每 1 是 36 像素，a = 10^-6 在 y = 386，a = 1 在 y = 170。H0 = 70，Ωm = 0.3，Ωr = 8.5e-5，ΩΛ = 0.7，数值积分 -->
+  <!-- 换当家的两个时刻：4.75 万年、98.1 亿年 -->
+  <g stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 4" stroke-opacity="0.7" fill="none">
+    <path d="M283.8 28 V386 M517.6 28 V386" />
+  </g>
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <path d="M78 60 V386 H570" />
+    <path d="M73 98 H78 M73 170 H78 M73 242 H78 M73 314 H78 M73 386 H78" />
+    <path d="M78 386 V391 M166 386 V391 M254 386 V391 M342 386 V391 M430 386 V391 M518 386 V391" />
+  </g>
+  <!-- 前一段照原来的幂次画下去 -->
+  <g stroke="currentColor" stroke-width="1.6" stroke-dasharray="7 5" fill="none">
+    <path d="M254 311.8 L430 239.8" />
+    <path d="M478.6 197 L562 151.5" />
+  </g>
+  <path d="M78 383.8 L94.7 377.0 L116.6 368.0 L138.6 359.0 L160.5 350.0 L182.3 341.0 L204.0 332.0 L225.5 323.0 L246.7 314.0 L267.4 305.0 L287.6 296.0 L307.0 287.0 L325.7 278.0 L343.8 269.0 L361.3 260.0 L378.5 251.0 L395.5 242.0 L412.3 233.0 L428.9 224.0 L445.5 215.0 L462.1 206.0 L478.6 197.0 L494.9 188.0 L501.3 184.4 L507.5 180.8 L513.4 177.2 L518.8 173.6 L523.7 170.0 L527.9 166.4 L531.6 162.8 L534.8 159.2 L537.6 155.6 L540.0 152.0 L542.2 148.4 L544.2 144.8 L546.0 141.2 L547.6 137.6 L549.1 134.0 L550.5 130.4 L551.8 126.8 L553.0 123.2 L554.1 119.6 L555.2 116.0 L556.2 112.4 L557.2 108.8 L558.1 105.2 L559.0 101.6 L559.8 98.0 L560.6 94.4 L562 88.0" fill="none" stroke="var(--accent, #2563eb)" stroke-width="3" stroke-linejoin="round" />
+  <g fill="currentColor">
+    <circle cx="283.8" cy="297.7" r="4.5" />
+    <circle cx="322.9" cy="279.4" r="4.5" />
+    <circle cx="523.7" cy="170" r="4.5" />
+  </g>
+  <g text-anchor="end">
+    <text x="274" y="288">约 5 万年，9600 开</text>
+    <text x="510" y="160">今天，2.7 开</text>
+  </g>
+  <g>
+    <text x="334" y="302">复合，约 37 万年，3000 开</text>
+    <text x="402" y="270">一直是辐射</text>
+    <text x="548" y="180">一直是物质</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="180" y="42">辐射为主</text>
+    <text x="400" y="42">物质为主</text>
+    <text x="566" y="42">真空为主</text>
+  </g>
+  <g text-anchor="end">
+    <text x="68" y="103">100</text>
+    <text x="68" y="175">1</text>
+    <text x="68" y="247">10⁻²</text>
+    <text x="68" y="319">10⁻⁴</text>
+    <text x="68" y="391">10⁻⁶</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="78" y="408">1 年</text>
+    <text x="166" y="408">100 年</text>
+    <text x="254" y="408">1 万年</text>
+    <text x="342" y="408">100 万年</text>
+    <text x="430" y="408">1 亿年</text>
+    <text x="518" y="408">100 亿年</text>
+  </g>
+  <text x="20" y="66" font-style="italic">a</text>
+  <text x="586" y="391">时间</text>
+</svg>

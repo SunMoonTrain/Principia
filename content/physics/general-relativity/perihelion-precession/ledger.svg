@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" font-size="14" fill="currentColor">
+  <!-- 上面一条：600 像素合 5599.7 角秒。下面一条：600 像素合 574.1 角秒。1947 年克莱门斯的数 -->
+  <text x="40" y="28">从春分点量起，每世纪 5600 角秒</text>
+  <g stroke="currentColor" stroke-width="1">
+    <rect x="40" y="40" width="538.5" height="40" fill-opacity="0.08" />
+    <rect x="578.5" y="40" width="57" height="40" fill-opacity="0.3" />
+    <rect x="635.4" y="40" width="4.6" height="40" style="fill: var(--accent, #2563eb); stroke: var(--accent, #2563eb)" />
+  </g>
+  <text x="309" y="65" text-anchor="middle">春分点自己在挪，5026</text>
+  <g fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" stroke-opacity="0.7">
+    <path d="M578.5 84 L40 176" />
+    <path d="M640 84 L640 176" />
+  </g>
+  <text x="628" y="164" text-anchor="end">放大：对着恒星，每世纪 574 角秒</text>
+  <g stroke="currentColor" stroke-width="1">
+    <rect x="40" y="180" width="290.4" height="40" fill-opacity="0.3" />
+    <rect x="330.4" y="180" width="160.5" height="40" fill-opacity="0.18" />
+    <rect x="490.9" y="180" width="94.1" height="40" fill-opacity="0.3" />
+    <rect x="585" y="180" width="10.5" height="40" fill-opacity="0.08" />
+    <rect x="595.5" y="180" width="44.5" height="40" style="fill: var(--accent, #2563eb); stroke: var(--accent, #2563eb)" />
+  </g>
+  <text x="185" y="205" text-anchor="middle">金星，278</text>
+  <text x="410.6" y="205" text-anchor="middle">木星，154</text>
+  <text x="538" y="205" text-anchor="middle">地球，90</text>
+  <g fill="none" stroke="currentColor" stroke-width="1">
+    <path d="M590.2 224 L590.2 236 L556 246" />
+    <path d="M617.8 224 L617.8 260" />
+  </g>
+  <text x="550" y="251" text-anchor="end">别的行星，加上太阳的扁，10</text>
+  <text x="640" y="280" text-anchor="end" style="fill: var(--accent, #2563eb)">说不清来路的，43</text>
+</svg>

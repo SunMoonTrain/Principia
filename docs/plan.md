@@ -3226,6 +3226,9 @@ math.analysis.completeness:
     - 二重积分化成累次积分漏了$\varphi_1\le\varphi_2$；反函数的开头「导数不为零就在附近单调」不成立，要导数连续；普查时没评成的`multivariable-chain-rule`从头读过。
     - 前置：偏导数加`higher-derivatives`、`mean-value-theorem`（正文本来就用），去掉因此多余的两条；`pde-basics`去掉多余的`higher-derivatives`。后面 17 节层级各后移 1。
     - 术语简介改了 6 条。
+  - 第十四轮（2026-12-24）：单变量微积分接着的 12 节（ca09 到 ca12），都改了、复核通过。改掉重要的错 12 条、小问题 76 条，复核又找到 32 条，其中 1 条重要（用泰勒公式求极限第 7 题的提示和讲解的反例矛盾）；标准答案没有改动。换题单子 24 条，在各组报告里。
+    - 普查点名的最值问题 3 处都改了。微元的定义原来推不出积分（细杆上焊一颗铁珠是反例），改成两侧都要满足。
+    - 术语简介改了 4 条。
 - 批次 31、32（2026-12-23 你定的范围，两批同时写）：
   - 批次 31：量子力学剩下的 27 节、热学剩下的 3 节；批次 32：微分几何剩下的 15 节、广义相对论剩下的 18 节。四份决定稿在 `docs/decisions/batch-31-*.md`、`batch-32-*.md`，各由没参与起草的会话核过一遍，共改了 74 处；你当天都照推荐批了。
   - 新建八节（写成 `written` 以后撤不回），全站 726 节：量子力学 `composite-systems`「两个系统合起来」、`bloch-electrons`「能带中的电子与有效质量」、`spin-orbit-coupling`「自旋-轨道耦合」，热学 `white-dwarfs`「白矮星与钱德拉塞卡极限」，微分几何 `tensor-covariant-derivative`「张量的协变导数」、`integration-on-manifolds`「定向与流形上的积分」，广义相对论 `gravitational-wave-sources`「引力波的产生与双星并合」、`gravitational-lensing`「引力透镜」。批次 31 变成 34 节、8 波，批次 32 变成 37 节、14 波。
@@ -3337,6 +3340,12 @@ math.analysis.completeness:
     - `black-holes`：「里面不是静态的」不能凭度规的分量含时间来说，要拿一个不随坐标变、沿每只钟都在变的数（克雷奇曼量）。「黑洞」的简介不写成「半径不超过史瓦西半径的部分」，太阳里面就是反例。
     - `schwarzschild-orbits`：吸积放出 5.7% 静能，要丢掉的能量全都变成光，光都传到极远处。
     - `gravitational-waves`：挪开两处记录再数碰巧的办法韦伯自己也用过，LIGO 的不同在两处波形要对得上。
+  - 批次 32 第 14 波（2026-12-24），**37 节写完**：`gravitational-wave-sources` 129 分钟（重要 2、小问题 14）、`cosmic-expansion-history` 114 分钟（4、15）、`perihelion-precession` 95 分钟（2、16）、`gravitational-lensing` 115 分钟（2、13）、`kerr-black-holes` 130 分钟（3、12），都改了，复核各一轮通过。
+    - `gravitational-wave-sources`：四极公式的条件除了速率小，还要源的大小远小于波长（高频颤动的晶片是反例）；致密双星不一定并合，倒物质的白矮星双星轨道会变宽。
+    - `cosmic-expansion-history`：暗物质写「既不是普通物质，也不是由普通物质塌成的」，不写「不是由原子组成的」；氦核比氢更早复合。
+    - `perihelion-precession`：水星的 43 角秒排除的只是「$g_{00}=1-\frac{r_{\mathrm s}}r$而空间不弯」那一个度规，断定空间弯要配上光线偏折。
+    - `kerr-black-holes`：6759 字，离 130 分钟的线只剩 1 字，以后动一个字都要重数。能有的角速度范围只有在能层里才是越往里越窄。
+    - `gravitational-lensing`：四个像不在过中心的一条线上，才说明透镜不圆；圆的透镜在源偏开时也不成环。
 
 **分工**：一共三个 agent：写代码、写内容、审内容。开发台阶 8、9 由写内容 agent 和审内容 agent 执行。写内容和审内容必须是两个独立会话。
 

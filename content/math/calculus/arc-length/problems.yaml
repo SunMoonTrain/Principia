@@ -1,114 +1,244 @@
 - id: p1
   tier: easy
   statement: |
-    求曲线$y=\frac23x^{3/2}$（$0\le x\le3$）的弧长（arc length）。
+    求曲线${y=\frac23x^{3/2}}$（${0\le x\le3}$）的弧长（arc length）。可以填精确的式子，也可以保留三位小数。
   answer:
     type: number
     value: 14/3
+  tolerance: { abs: 0.0005 }
   hints:
     - |
       先求$y'$，再写出$\sqrt{1+y'^2}$。
     - |
-      $y'=\sqrt x$，$\sqrt{1+y'^2}=\sqrt{1+x}$。
+      ${y'=\sqrt x}$，${\sqrt{1+y'^2}=\sqrt{1+x}}$。它的一个原函数（antiderivative）是${\frac23(1+x)^{3/2}}$，求导就能验证。
     - |
-      $\frac23(1+x)^{3/2}$是$\sqrt{1+x}$的一个原函数（antiderivative），求导验证。
+      $$
+      s=\int_0^3\sqrt{1+x}\,\dd x=\frac23(1+x)^{3/2}\Big|_0^3=\frac23(8-1)=\frac{14}3\approx4.667 .
+      $$
   solution: |
-    $s=\int_0^3\sqrt{1+x}\,\dd x=\frac23(1+x)^{3/2}\Big|_0^3$，即$\frac23(8-1)=\frac{14}3$。
+    ${y'=\sqrt x}$，所以${\sqrt{1+y'^2}=\sqrt{1+x}}$。求导验证，${\frac23(1+x)^{3/2}}$是它的一个原函数（antiderivative）。于是
+
+    $$
+    s=\int_0^3\sqrt{1+x}\,\dd x=\frac23(1+x)^{3/2}\Big|_0^3=\frac23(8-1)=\frac{14}3\approx4.667 .
+    $$
+
+    两端是$(0,0)$和$(3,2\sqrt3)$，直线距离约是$4.583$。弧长比它长一点，合得上。
 
 - id: p2
   tier: easy
   statement: |
-    线段$y=x$（$0\le x\le1$）绕$x$轴旋转一周，得到一个圆锥的侧面。用旋转曲面的面积公式求它的面积。
+    线段${y=x}$（${0\le x\le1}$）绕$x$轴旋转一周，得到一个圆锥的侧面。用旋转曲面（surface of revolution）的面积公式求它的面积。可以填精确的式子，也可以保留三位小数。
   answer:
     type: number
     value: sqrt(2)*pi
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      $f(x)=x$，$f'(x)=1$。
+      先写出$f(x)$和$f'(x)$，再代进面积公式。
     - |
-      $S=2\pi\int_0^1x\sqrt{1+1}\,\dd x$。
+      ${f(x)=x}$，${f'(x)=1}$，${S=2\pi\int_0^1x\sqrt{1+1}\,\dd x}$。
     - |
-      可以用中学的圆锥侧面积公式$\pi Rl$验算，$R=1$，母线$l=\sqrt2$。
+      ${S=2\sqrt2\,\pi\int_0^1x\,\dd x=\sqrt2\,\pi\approx4.443}$。
+
+      圆锥的侧面积公式是$\pi Rl$。这里${R=1}$，母线${l=\sqrt2}$，得数一样。
   solution: |
-    $S=2\sqrt2\pi\int_0^1x\,\dd x=\sqrt2\pi\approx4.443$，和$\pi Rl=\pi\cdot1\cdot\sqrt2$一致。
+    ${f(x)=x}$，${f'(x)=1}$，所以
+
+    $$
+    S=2\pi\int_0^1x\sqrt{1+1}\,\dd x=2\sqrt2\,\pi\int_0^1x\,\dd x=\sqrt2\,\pi\approx4.443 .
+    $$
+
+    用中学的圆锥侧面积公式$\pi Rl$验算，${R=1}$，母线${l=\sqrt2}$，得数一致。
 
 - id: p3
   tier: medium
   statement: |
-    求曲线$y=\frac{x^2}8-\ln x$（$1\le x\le e$）的弧长。
+    求曲线${y=\frac{x^2}8-\ln x}$（${1\le x\le e}$）的弧长。可以填精确的式子，也可以保留三位小数。
   answer:
     type: number
     value: (e^2 - 1)/8 + 1
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      $y'=\frac x4-\frac1x$，把$1+y'^2$展开看看。
+      求出$y'$，把$1+y'^2$展开，看它是不是完全平方。
     - |
-      $1+y'^2=\frac{x^2}{16}+\frac12+\frac1{x^2}=\Bigl(\frac x4+\frac1x\Bigr)^2$。
+      ${y'=\frac x4-\frac1x}$，
+
+      $$
+      1+y'^2=\frac{x^2}{16}+\frac12+\frac1{x^2}=\Bigl(\frac x4+\frac1x\Bigr)^2 .
+      $$
     - |
-      $s=\int_1^e\Bigl(\frac x4+\frac1x\Bigr)\dd x$。
+      $$
+      \begin{aligned}
+      s&=\int_1^e\Bigl(\frac x4+\frac1x\Bigr)\dd x=\Bigl(\frac{x^2}8+\ln x\Bigr)\Big|_1^e\\
+      &=\frac{e^2-1}8+1\approx1.799 .
+      \end{aligned}
+      $$
   solution: |
-    $s=\int_1^e\Bigl(\frac x4+\frac1x\Bigr)\dd x=\Bigl(\frac{x^2}8+\ln x\Bigr)\Big|_1^e$，即$\frac{e^2-1}8+1\approx1.799$。
+    ${y'=\frac x4-\frac1x}$，所以
+
+    $$
+    1+y'^2=\frac{x^2}{16}+\frac12+\frac1{x^2}=\Bigl(\frac x4+\frac1x\Bigr)^2 .
+    $$
+
+    ${x>0}$，括号里是正数，开方就是它自己。于是
+
+    $$
+    \begin{aligned}
+    s&=\int_1^e\Bigl(\frac x4+\frac1x\Bigr)\dd x=\Bigl(\frac{x^2}8+\ln x\Bigr)\Big|_1^e\\
+    &=\frac{e^2-1}8+1\approx1.799 .
+    \end{aligned}
+    $$
 
 - id: p4
   tier: medium
   statement: |
-    曲线$y=\sqrt x$（$0\le x\le2$）绕$x$轴旋转一周，求所得旋转曲面（surface of revolution）的面积。
+    曲线${y=\sqrt x}$（${0\le x\le2}$）绕$x$轴旋转一周，求所得旋转曲面的面积。可以填精确的式子，也可以保留两位小数。
   answer:
     type: number
     value: 13*pi/3
+  tolerance: { abs: 0.005 }
   hints:
     - |
-      $f(x)=\sqrt x$，$f'(x)=\frac1{2\sqrt x}$，先化简$f\sqrt{1+f'^2}$。
+      写出$f'(x)$，先把$f\sqrt{1+f'^2}$化简。$f'$在${x=0}$处无界，照讲解里算球面的办法处理。
     - |
-      $f\sqrt{1+f'^2}=\sqrt x\cdot\sqrt{1+\frac1{4x}}=\sqrt{x+\frac14}$，在$x=0$处也没有问题。
+      ${f'(x)=\frac1{2\sqrt x}}$，所以${x>0}$时
+
+      $$
+      f\sqrt{1+f'^2}=\sqrt x\cdot\sqrt{1+\frac1{4x}}=\sqrt{x+\frac14}.
+      $$
     - |
-      $S=2\pi\int_0^2\sqrt{x+\frac14}\,\dd x$，$\frac23\bigl(x+\frac14\bigr)^{3/2}$是原函数（求导验证）。
+      从$\varepsilon$积到$2$，再令${\varepsilon\to0^+}$。$\sqrt{x+\frac14}$在${x=0}$处也连续，所以极限就是从$0$积起的积分：
+
+      $$
+      \begin{aligned}
+      S&=2\pi\int_0^2\sqrt{x+\frac14}\,\dd x=2\pi\cdot\frac23\Bigl(x+\frac14\Bigr)^{3/2}\Big|_0^2\\
+      &=\frac{4\pi}3\Bigl(\frac{27}8-\frac18\Bigr)=\frac{13\pi}3\approx13.61 .
+      \end{aligned}
+      $$
   solution: |
-    $S=2\pi\cdot\frac23\Bigl(x+\frac14\Bigr)^{3/2}\Big|_0^2=\frac{4\pi}3\Bigl(\frac{27}8-\frac18\Bigr)$，即$\frac{13\pi}3\approx13.61$。
+    ${f(x)=\sqrt x}$，${f'(x)=\frac1{2\sqrt x}}$。${x>0}$时
+
+    $$
+    f\sqrt{1+f'^2}=\sqrt x\cdot\sqrt{1+\frac1{4x}}=\sqrt{x+\frac14}.
+    $$
+
+    $f'$在${x=0}$处无界，公式不能直接从$0$用起。先从$\varepsilon$积到$2$，再令${\varepsilon\to0^+}$。化简以后的函数在${x=0}$处也连续，所以极限就是从$0$积起的积分。
+
+    ${\frac23\bigl(x+\frac14\bigr)^{3/2}}$是它的一个原函数，求导就能验证。于是
+
+    $$
+    \begin{aligned}
+    S&=2\pi\int_0^2\sqrt{x+\frac14}\,\dd x=\frac{4\pi}3\Bigl(x+\frac14\Bigr)^{3/2}\Big|_0^2\\
+    &=\frac{4\pi}3\Bigl(\frac{27}8-\frac18\Bigr)=\frac{13\pi}3\approx13.61 .
+    \end{aligned}
+    $$
 
 - id: p5
   tier: hard
   statement: |
-    椭圆$\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$（$a>b>0$）写成$x=a\cos t$、$y=b\sin t$，$0\le t\le2\pi$。
+    设${a>b>0}$。${0\le t\le2\pi}$时，${x=a\cos t}$、${y=b\sin t}$画出椭圆
 
-    （1）用$\dd s=\sqrt{x'(t)^2+y'(t)^2}\,\dd t$写出椭圆周长的积分。
+    $$
+    \frac{x^2}{a^2}+\frac{y^2}{b^2}=1 .
+    $$
+
+    （1）用${\dd s=\sqrt{x'(t)^2+y'(t)^2}\,\dd t}$写出椭圆周长的积分。
 
     （2）证明周长在$2\pi b$和$2\pi a$之间。
 
-    （3）$a=b$时它等于多少？
+    （3）如果${a=b}$，它等于多少？
   hints:
     - |
-      （1）$x'(t)=-a\sin t$，$y'(t)=b\cos t$。
-    - |
-      （2）$b^2\le a^2\sin^2t+b^2\cos^2t\le a^2$。
-    - |
-      （1）周长$L=\int_0^{2\pi}\sqrt{a^2\sin^2t+b^2\cos^2t}\,\dd t$。
+      （1）先求$x'(t)$和$y'(t)$。
 
-      （2）被积函数夹在$b$和$a$之间，由定积分的保序性（monotonicity），$2\pi b\le L\le2\pi a$；被积函数不恒等于两端，所以不等号是严格的。
+      （2）被积函数最大、最小各能是多少？
 
-      （3）$a=b$时被积函数是$a$，$L=2\pi a$，正是圆的周长。$a\ne b$时这个积分写不成初等函数。
+      （3）把${a=b}$代进（1）的积分。
+    - |
+      （1）${x'(t)=-a\sin t}$，${y'(t)=b\cos t}$。
+
+      （2）${b^2\le a^2\sin^2t+b^2\cos^2t\le a^2}$。
+
+      （3）${\sin^2t+\cos^2t=1}$。
+    - |
+      （1）${x'(t)=-a\sin t}$，${y'(t)=b\cos t}$。$t$从$0$到$2\pi$，点正好走一圈，所以周长是
+
+      $$
+      L=\int_0^{2\pi}\sqrt{a^2\sin^2t+b^2\cos^2t}\,\dd t .
+      $$
+
+      （2）把根号里的式子改写两次：
+
+      $$
+      \begin{aligned}
+      a^2\sin^2t+b^2\cos^2t&=b^2+(a^2-b^2)\sin^2t\\
+      &=a^2-(a^2-b^2)\cos^2t .
+      \end{aligned}
+      $$
+
+      ${a>b}$，所以它不小于$b^2$，不大于$a^2$。开方，被积函数在$b$和$a$之间。由定积分的保序性（monotonicity，见[定积分的性质](lesson:math.calculus.integral-properties#thm-monotone-integral)），${2\pi b\le L\le2\pi a}$。
+
+      等号都取不到。${t=\frac\pi2}$时被积函数等于$a$。它是连续的，所以在附近一小段上明显比$b$大，$L$就大于$2\pi b$。
+
+      ${t=0}$时被积函数等于$b$，在附近一小段上明显比$a$小。所以$L$小于$2\pi a$。
+
+      （3）${a=b}$时，被积函数是${\sqrt{a^2(\sin^2t+\cos^2t)}=a}$，所以${L=2\pi a}$，正是圆的周长。
+
+      ${a\ne b}$时，被积函数的原函数写不成初等函数（elementary function）。这是定理，这里不证。所以不能照平常的办法，先写出原函数，再代上下限算出周长。
   reference: |
     （1）$\int_0^{2\pi}\sqrt{a^2\sin^2t+b^2\cos^2t}\,\dd t$。
 
-    （2）被积函数在$b$和$a$之间。
+    （2）被积函数在$b$和$a$之间，连续、不恒等于两端，不等号严格。
 
     （3）$2\pi a$。
 
 - id: p6
   tier: hard
   statement: |
-    （1）验证$\Bigl[\ln\Bigl(\frac1{\cos x}+\tan x\Bigr)\Bigr]'=\frac1{\cos x}$（$|x|<\frac\pi2$）。
+    （1）设${|x|<\frac\pi2}$，验证
 
-    （2）求曲线$y=\ln\cos x$（$0\le x\le\frac\pi4$）的弧长。
+    $$
+    \Bigl[\ln\Bigl(\frac1{\cos x}+\tan x\Bigr)\Bigr]'=\frac1{\cos x}.
+    $$
+
+    （2）求曲线${y=\ln\cos x}$（${0\le x\le\frac\pi4}$）的弧长。
   hints:
     - |
-      （1）$\frac1{\cos x}+\tan x=\frac{1+\sin x}{\cos x}$，用链式法则（chain rule）和商的求导法则。
-    - |
-      （2）$y'=-\tan x$，$1+\tan^2x=\frac1{\cos^2x}$。
-    - |
-      （1）$\Bigl(\frac{1+\sin x}{\cos x}\Bigr)'=\frac{\cos^2x+(1+\sin x)\sin x}{\cos^2x}=\frac{1+\sin x}{\cos^2x}$，除以$\frac{1+\sin x}{\cos x}$得$\frac1{\cos x}$。
+      （1）先把括号里通分，再用链式法则（chain rule）。
 
-      （2）$\sqrt{1+y'^2}=\frac1{\cos x}$，$s=\ln\Bigl(\frac1{\cos x}+\tan x\Bigr)\Big|_0^{\pi/4}=\ln\bigl(\sqrt2+1\bigr)\approx0.881$。
+      （2）写出$\sqrt{1+y'^2}$，看它和（1）有什么关系。
+    - |
+      （1）${\frac1{\cos x}+\tan x=\frac{1+\sin x}{\cos x}}$，对它用商的求导法则。
+
+      （2）${y'=-\tan x}$，${1+\tan^2x=\frac1{\cos^2x}}$。
+    - |
+      （1）记${u=\frac1{\cos x}+\tan x=\frac{1+\sin x}{\cos x}}$。${|x|<\frac\pi2}$时，分子、分母都是正数，所以${u>0}$，对数有意义。
+
+      由商的求导法则，
+
+      $$
+      \begin{aligned}
+      u'&=\frac{\cos^2x+(1+\sin x)\sin x}{\cos^2x}\\
+      &=\frac{1+\sin x}{\cos^2x}.
+      \end{aligned}
+      $$
+
+      第二步用了${\cos^2x+\sin^2x=1}$。由链式法则（chain rule），
+
+      $$
+      (\ln u)'=\frac{u'}u=\frac{1+\sin x}{\cos^2x}\cdot\frac{\cos x}{1+\sin x}=\frac1{\cos x}.
+      $$
+
+      （2）由链式法则，${y'=\frac{-\sin x}{\cos x}=-\tan x}$，所以${1+y'^2=1+\tan^2x=\frac1{\cos^2x}}$。在$\bigl[0,\frac\pi4\bigr]$上${\cos x>0}$，开方得${\sqrt{1+y'^2}=\frac1{\cos x}}$。
+
+      （1）给出了它的原函数，所以
+
+      $$
+      s=\int_0^{\pi/4}\frac{\dd x}{\cos x}=\ln\Bigl(\frac1{\cos x}+\tan x\Bigr)\Big|_0^{\pi/4}.
+      $$
+
+      上限处的值是$\ln(\sqrt2+1)$，下限处的值是${\ln1=0}$。所以${s=\ln(\sqrt2+1)\approx0.881}$。
   reference: |
     （1）$\Bigl(\frac{1+\sin x}{\cos x}\Bigr)'=\frac{1+\sin x}{\cos^2x}$。
 
@@ -117,53 +247,95 @@
 - id: p7
   tier: thinking
   statement: |
-    从$(0,0)$到$(1,1)$，沿横、竖交替走$n$级台阶，每级横走$\frac1n$、竖走$\frac1n$。
+    从$(0,0)$走到$(1,1)$，沿横、竖交替的$n$级台阶走。每级先横走$\frac1n$，再竖走$\frac1n$。
 
-    （1）台阶的总长是多少？$n\to\infty$时，台阶和对角线$y=x$的距离怎样变化？
+    （1）台阶的总长是多少？${n\to\infty}$时，台阶和对角线${y=x}$的距离怎样变化？
 
     （2）对角线长$\sqrt2$，台阶却始终长$2$。这和弧长的定义矛盾吗？
 
-    （3）由此说明：弧长公式里为什么是$\sqrt{\dd x^2+\dd y^2}$，而不能用$|\dd x|+|\dd y|$？
+    （3）由此说明：弧长公式里为什么是$\sqrt{\dd x^2+\dd y^2}$，而不能用${|\dd x|+|\dd y|}$？
   hints:
     - |
-      （1）横着的各段加起来是$1$，竖着的也是$1$。
-    - |
-      （2）弧长的定义里，折线的分点要在曲线上。台阶的拐角在不在对角线上？
-    - |
-      （1）总长$2$；台阶上的点离对角线不超过$\frac1{\sqrt2n}$，趋于$0$。
+      （1）横着的各段加起来是多少？竖着的呢？
 
-      （2）不矛盾。台阶贴近对角线，但它的拐角不在对角线上，不是对角线的内接折线；长度不跟着位置一起收敛。
+      （2）弧长的定义里，折线的分点要在哪里？
 
-      （3）一小段斜线的长是$\sqrt{\dd x^2+\dd y^2}$，$|\dd x|+|\dd y|$是走台阶的长，两者之比不趋于$1$，差别不会随分细而消失。
+      （3）拿对角线上的一小段，把两个式子都算出来。
+    - |
+      （1）横着的各段加起来是$1$，竖着的也是$1$。离对角线最远的是朝外的拐角。
+
+      （2）朝外的拐角，比如$\bigl(\frac1n,0\bigr)$，在不在对角线上？
+
+      （3）对角线上${\dd y=\dd x}$。
+    - |
+      （1）横着的各段加起来是$1$，竖着的也是$1$。总长是$2$，和$n$无关。
+
+      离对角线最远的是每级朝外的那个拐角，比如$\bigl(\frac1n,0\bigr)$，它到${y=x}$的距离是$\frac1{\sqrt2\,n}$。${n\to\infty}$时这个距离趋于$0$，整条台阶都贴到对角线上。
+
+      （2）不矛盾。弧长的定义要求折线的顶点都在曲线上。台阶的拐角有的在对角线上，朝外的那些不在。所以台阶不是对角线的内接折线，定义没有说它的长度要趋于$\sqrt2$。
+
+      真正的内接折线，顶点都在对角线上，每一段都贴着对角线，总长正好是$\sqrt2$。
+
+      这说明，两条线的位置越来越近，长度不一定跟着接近。台阶的方向始终是横的或竖的，从来没有接近对角线的方向。
+
+      （3）从曲线上一点走到邻近的一点，直走的长是$\sqrt{\dd x^2+\dd y^2}$，${|\dd x|+|\dd y|}$是绕着台阶走的长。弧长量的是直走的那种。
+
+      拿对角线来说，${\dd y=\dd x>0}$。前者是$\sqrt2\,\dd x$，后者是$2\,\dd x$，之比总是$\sqrt2$，分得再细也不变。误差和$\dd x$相比不趋于$0$，加起来就不会消失。所以加出来是$2$，不是$\sqrt2$。
+
+      一般地，只有在水平或竖直的方向上，两个式子才相等。别的方向上，后者都偏大。
   reference: |
     （1）$2$；距离趋于$0$。
 
-    （2）不矛盾：台阶的拐角不在对角线上。
+    （2）不矛盾：台阶朝外的拐角不在对角线上（别的拐角在），所以台阶不是内接折线。
 
-    （3）$|\dd x|+|\dd y|$和$\sqrt{\dd x^2+\dd y^2}$之比不趋于$1$。
+    （3）方向不是水平、竖直时，$|\dd x|+|\dd y|$和$\sqrt{\dd x^2+\dd y^2}$之比不趋于$1$。
 
 - id: p8
   tier: thinking
   statement: |
-    （1）单位圆的内接正$n$边形，周长是多少？
+    （1）单位圆的内接正$n$边形（${n\ge3}$），周长是多少？
 
-    （2）$n\to\infty$时周长趋于多少？用到了哪个极限？
+    （2）${n\to\infty}$时周长趋于多少？用到了哪个极限（limit）？
 
-    （3）为什么内接多边形的周长总比圆周短？阿基米德用正$96$边形估计$\pi$，他还用了外切的正多边形，为什么要两个都用？
+    （3）为什么内接多边形的周长总比圆周短？阿基米德（Archimedes）用正$96$边形估计$\pi$，他还用了外切的正多边形，为什么要两个都用？
   hints:
     - |
+      （1）从圆心向相邻的两个顶点连线，看这个等腰三角形。
+
+      （2）把周长写成$2\pi$乘上一个认识的式子。
+
+      （3）内接的只能说明$\pi$比某个数大。要知道差多少，还缺什么？
+    - |
       （1）每条边所对的圆心角是$\frac{2\pi}n$，边长是$2\sin\frac\pi n$。
-    - |
-      （2）周长$2n\sin\frac\pi n=2\pi\cdot\frac{\sin(\pi/n)}{\pi/n}$。
-    - |
-      （1）$2n\sin\frac\pi n$。
 
-      （2）$\frac{\sin x}x\to1$（$x=\frac\pi n\to0$），所以周长趋于$2\pi$。
+      （2）${2n\sin\frac\pi n=2\pi\cdot\frac{\sin(\pi/n)}{\pi/n}}$。
 
-      （3）每条边是它所对的弧的弦，弦比弧短，所以内接多边形的周长不超过圆周，只给出$\pi$的下界。外切多边形的周长比圆周长，给出上界；两个夹住$\pi$，才知道误差有多大。
+      （3）每条边是一条弦，和它对着的弧比一比。
+    - |
+      （1）每条边所对的圆心角是$\frac{2\pi}n$。从圆心向这条边作垂线，把它平分，半条边长$\sin\frac\pi n$。所以边长是$2\sin\frac\pi n$，周长是$2n\sin\frac\pi n$。
+
+      （2）把周长改写成
+
+      $$
+      2n\sin\frac\pi n=2\pi\cdot\frac{\sin(\pi/n)}{\pi/n}.
+      $$
+
+      ${n\to\infty}$时${\frac\pi n\to0}$。由第一个重要极限（limit of $\frac{\sin x}{x}$，见[两个重要极限](lesson:math.calculus.special-limits#thm-sin-limit)），后一个因子趋于$1$。所以周长趋于$2\pi$，正是圆周的长。
+
+      （3）多边形的每条边是一条弦，它对着一段弧。两点之间线段最短，弦比弧短。各段加起来，内接多边形的周长就比圆周短。所以它的一半只能是$\pi$的下界。
+
+      外切多边形把圆整个包在里面，面积比圆大。它可以从圆心切成一些三角形，每个的高都是半径$1$，所以面积等于周长的一半。圆的面积是$\pi$，于是外切多边形的周长的一半大于$\pi$，给出上界。
+
+      只有下界，不知道离$\pi$还差多少。上下两个界夹住$\pi$，才知道误差不超过两者之差。正$96$边形给出
+
+      $$
+      96\sin\frac\pi{96}\approx3.1410,\qquad96\tan\frac\pi{96}\approx3.1427 .
+      $$
+
+      $\pi$夹在中间，准到小数点后两位。阿基米德手算得到的是${3\frac{10}{71}<\pi<3\frac17}$。
   reference: |
     （1）$2n\sin\frac\pi n$。
 
     （2）$2\pi$，用$\frac{\sin x}x\to1$。
 
-    （3）弦比弧短，只给下界；外切的给上界，合起来夹住$\pi$。
+    （3）弦比弧短，只给下界；外切的给上界（面积比圆大，面积等于周长的一半），合起来夹住$\pi$。
