@@ -671,7 +671,7 @@ glossary:
     en: |
       trace
     brief: |
-      方阵主对角线上的元素之和，记作$\tr A$；它等于全部特征值（按重数计）之和。
+      方阵主对角线上的元素之和，记作$\tr A$；它等于特征多项式的全部根之和，重根按重数算，复数根也算。
     definedIn: math.linear-algebra.eigenvalues
     anchor: def-trace
   - id: math.linear-algebra.algebraic-multiplicity
@@ -797,7 +797,7 @@ glossary:
     en: |
       linear operator
     brief: |
-      向量空间$V$到它自己的线性映射；取一组基$\mathcal B$，它就对应一个方阵$[T]_{\mathcal B}$。
+      向量空间$V$到它自己的线性映射。$V$是有限维时，取一组基$\mathcal B$，它就对应一个方阵$[T]_{\mathcal B}$。
     definedIn: math.linear-algebra.similarity
     anchor: def-operator-matrix
   - id: math.linear-algebra.similar
