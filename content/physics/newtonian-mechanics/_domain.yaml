@@ -981,7 +981,7 @@ glossary:
     en: |
       communicating vessels
     brief: |
-      上端开口、底部互相连通的几个容器；只装一种液体、液体静止时，各部分的液面一样高。
+      上端开口、底部互相连通的几个容器。只装一种液体、液体静止、各液面上的压强相同时，液面一样高。
     definedIn: physics.newtonian-mechanics.fluid-statics
     anchor: def-communicating-vessels
   - id: physics.newtonian-mechanics.pascals-principle
@@ -990,7 +990,7 @@ glossary:
     en: |
       Pascal's principle
     brief: |
-      加在密闭容器里静止液体上的压强，大小不变地传到液体各处，液压机就靠它用小力得到大力；也叫帕斯卡定律。
+      不可压缩的液体静止在密闭容器里，一处增加的压强，大小不变地传到各处。液压机靠它用小力得到大力。也叫帕斯卡定律。
     definedIn: physics.newtonian-mechanics.fluid-statics
     anchor: thm-pascal
   - id: physics.newtonian-mechanics.atmospheric-pressure
@@ -1008,7 +1008,7 @@ glossary:
     en: |
       buoyant force
     brief: |
-      浸在流体里的物体表面受到的流体压力的合力，竖直向上；下表面比上表面深、压强大，合起来就向上。
+      浸在流体里的物体，表面受到的流体压力的合力。浸入的表面处处和流体接触时，它竖直向上，因为越深压强越大。
     definedIn: physics.newtonian-mechanics.buoyancy
     anchor: def-buoyant-force
   - id: physics.newtonian-mechanics.archimedes-principle
@@ -1017,7 +1017,7 @@ glossary:
     en: |
       Archimedes' principle
     brief: |
-      浸在静止流体里的物体受到的浮力竖直向上，等于它排开的那部分流体受到的重力：$F_{\text{浮}}=\rho gV_{\text{排}}$。
+      物体浸在静止流体里，浸入的表面处处和流体接触时，浮力竖直向上，等于它排开的流体受的重力：$F_{\text{浮}}=\rho gV_{\text{排}}$。
     definedIn: physics.newtonian-mechanics.buoyancy
     anchor: thm-archimedes
   - id: physics.newtonian-mechanics.ideal-fluid
@@ -1035,7 +1035,7 @@ glossary:
     en: |
       continuity equation
     brief: |
-      理想流体在管子里定常流动时，单位时间流过各个截面的体积相同：$S_1v_1=S_2v_2$，管子细处流得快。
+      理想流体充满不分岔的管子做定常流动时，单位时间流过各个截面的体积相同：$S_1v_1=S_2v_2$，管子细处流得快。
     definedIn: physics.newtonian-mechanics.bernoulli
     anchor: thm-continuity
   - id: physics.newtonian-mechanics.bernoullis-equation
@@ -1044,7 +1044,7 @@ glossary:
     en: |
       Bernoulli's equation
     brief: |
-      理想流体定常流动时，沿同一条流线$p+\frac12\rho v^2+\rho gz$处处相等；同样高度上流速大的地方压强小。
+      理想流体定常流动时，沿同一条流线$p+\frac12\rho v^2+\rho gz$处处相等。同一条流线上高度一样的两点，流速大处压强小。
     definedIn: physics.newtonian-mechanics.bernoulli
     anchor: thm-bernoulli
   - id: physics.newtonian-mechanics.rigid-body

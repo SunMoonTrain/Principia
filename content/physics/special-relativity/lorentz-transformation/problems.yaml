@@ -1,7 +1,7 @@
 - id: p1
   tier: easy
   statement: |
-    在$S$里一个事件发生在$t=3\,\mathrm s$、$x=2$光秒处（光秒是光在$1\,\mathrm s$里走的距离）。$S'$以$0.6c$相对$S$处于标准位形。求这个事件在$S'$里的时刻$t'$。
+    在$S$里，一个事件发生在${t=3\,\mathrm s}$，位置是${x=2}$光秒。1 光秒是光在 1 秒里走的距离。$S'$以$0.6c$相对$S$处于标准位形。求这个事件在$S'$里的时刻$t'$。
   answer:
     type: number
     value: 2.25
@@ -9,24 +9,30 @@
       $\mathrm s$
   hints:
     - |
-      用秒和光秒作单位时$c=1$，$t'=\gamma(t-\beta x)$。
+      用秒和光秒作单位时${c=1}$，${t'=\gamma(t-\beta x)}$。
     - |
-      $\gamma=\frac{1}{\sqrt{1-0.36}}=1.25$。
+      ${\gamma=\frac{1}{\sqrt{1-0.36}}=1.25}$。
     - |
-      $t'=1.25\times(3-0.6\times2)=2.25\,\mathrm s$。
+      ${t'=1.25\times(3-0.6\times2)=2.25\,\mathrm s}$，填 2.25。
   solution: |
-    $\gamma=1.25$，$t'=\gamma\bigl(t-\frac{vx}{c^2}\bigr)=1.25\times(3-1.2)\,\mathrm s=2.25\,\mathrm s$。顺便${x'=\gamma(x-vt)=1.25\times(2-1.8)=0.25}$光秒。
+    ${\gamma=1.25}$，所以
+
+    $$
+    t'=\gamma\Bigl(t-\frac{vx}{c^2}\Bigr)=1.25\times(3-1.2)\,\mathrm s=2.25\,\mathrm s .
+    $$
+
+    顺便算出位置，${x'=\gamma(x-vt)=1.25\times(2-1.8)=0.25}$光秒。在$S$里，它离原点有 2 光秒，在$S'$里近得多，因为$S'$的原点几乎追上了它。
 
 - id: p2
   tier: easy
   statement: |
-    关于标准位形下的洛伦兹变换，下面哪些说法是对的？
+    关于标准位形下的洛伦兹变换（相对速度${v\ne0}$），下面哪些说法是对的？
   answer:
     type: choice
     multiple: true
     options:
       - |
-        $v=250\,\mathrm{m/s}$时，对$|x|\le4000\,\mathrm{km}$的事件，$t'$和$\gamma t$之差小于$1\,\mu\mathrm s$
+        相对速度是每秒 250 米时，对$S$里离原点不超过 4000 千米的事件，$t'$和$\gamma t$之差小于 1 微秒
       - |
         $x'$只依赖于$x$，和$t$无关
       - |
@@ -38,18 +44,34 @@
     value: [1, 3, 5]
   hints:
     - |
-      $t'-\gamma t=-\frac{\gamma vx}{c^2}$；$x'=\gamma(x-vt)$里有$t$。
+      把$t'$和$\gamma t$相减，看剩下哪一项。再看$x'$的式子里有没有$t$。
     - |
-      矩阵$\begin{pmatrix}\gamma&-\gamma\beta\\-\gamma\beta&\gamma\end{pmatrix}$的行列式是$\gamma^2(1-\beta^2)$。
+      ${t'-\gamma t=-\frac{\gamma vx}{c^2}}$。矩阵$\begin{pmatrix}\gamma&-\gamma\beta\\-\gamma\beta&\gamma\end{pmatrix}$的行列式是$\gamma^2(1-\beta^2)$。
     - |
-      A、C、E 对；B、D 错。
+      A 对：差不超过${\frac{250\times4\times10^6}{9\times10^{16}}\,\mathrm s}$，约$1.1\times10^{-8}\,\mathrm s$。B 错：${x'=\gamma(x-vt)}$里有$t$。C 对：${\gamma^2(1-\beta^2)=1}$。
+
+      D 错：时间差是$\Delta t$时，${\Delta x'=-\gamma v\Delta t}$，不是零。E 对：两个惯性系的地位对称。所以选 A、C、E。
   solution: |
-    A 对：$\gamma\approx1$，$\frac{\gamma v|x|}{c^2}\le\frac{250\times4\times10^6}{9\times10^{16}}\,\mathrm s\approx1.1\times10^{-8}\,\mathrm s$。B 错，$x'=\gamma(x-vt)$。C 对，$\gamma^2(1-\beta^2)=1$。D 错：$\Delta x=0$、$\Delta t\ne0$时$\Delta x'=-\gamma v\Delta t\ne0$；E 对，这体现了两个惯性系地位对称。
+    选 A、C、E。
+
+    A 对：差的大小是$\frac{\gamma v|x|}{c^2}$，这里${\gamma\approx1}$，所以
+
+    $$
+    \frac{\gamma v|x|}{c^2}\le\frac{250\times4\times10^6}{9\times10^{16}}\,\mathrm s\approx1.1\times10^{-8}\,\mathrm s ,
+    $$
+
+    比$1\,\mu\mathrm s$小得多。
+
+    B 错：${x'=\gamma(x-vt)}$里有$t$。C 对：行列式是${\gamma^2(1-\beta^2)=1}$。
+
+    D 错：在$S$里同地，${\Delta x=0}$，于是${\Delta x'=-\gamma v\Delta t\ne0}$。站在站台上先后拍两次手，车上的人说是在两个地方拍的。E 对：这体现了两个惯性系地位对称。
 
 - id: p3
   tier: medium
   statement: |
-    在$S$里，事件 A 发生在原点、$t=0$，事件 B 发生在$t=1\,\mu\mathrm s$、$x=600\,\mathrm m$。沿$x$轴以多大的速度运动的惯性系里，这两个事件同时发生？取$c=3\times10^8\,\mathrm{m/s}$。
+    在$S$里，事件 A 在${t=0}$时发生在原点。事件 B 发生在${t=1\,\mu\mathrm s}$，位置是${x=600\,\mathrm m}$。
+
+    有一个沿$x$轴运动的惯性系，在它里面这两个事件同时发生。它的速度是多大？取${c=3\times10^8\,\mathrm{m/s}}$。
   answer:
     type: number
     value: 0.5
@@ -57,18 +79,30 @@
       $c$
   hints:
     - |
-      要求$\Delta t'=\gamma\bigl(\Delta t-\frac{v\Delta x}{c^2}\bigr)=0$。
+      要求${\Delta t'=\gamma\bigl(\Delta t-\frac{v\Delta x}{c^2}\bigr)=0}$。
     - |
-      $v=\frac{c^2\Delta t}{\Delta x}$。
+      ${v=\frac{c^2\Delta t}{\Delta x}}$。
     - |
-      $v=\frac{9\times10^{16}\times10^{-6}}{600}\,\mathrm{m/s}=1.5\times10^8\,\mathrm{m/s}=0.5c$。
+      代入数：
+
+      $$
+      v=\frac{9\times10^{16}\times10^{-6}}{600}\,\mathrm{m/s}=1.5\times10^8\,\mathrm{m/s}=0.5c .
+      $$
+
+      填 0.5。
   solution: |
-    令$\Delta t'=0$，得$v=\frac{c^2\Delta t}{\Delta x}=1.5\times10^8\,\mathrm{m/s}=0.5c$。它小于$c$，所以这样的惯性系存在；这要求$c\Delta t<\Delta x$，也就是光来不及从 A 传到 B。
+    令${\Delta t'=0}$，得
+
+    $$
+    v=\frac{c^2\Delta t}{\Delta x}=1.5\times10^8\,\mathrm{m/s}=0.5c .
+    $$
+
+    它小于$c$，所以这样的惯性系存在。这要求${c\Delta t<\Delta x}$，也就是光来不及从 A 传到 B。
 
 - id: p4
   tier: medium
   statement: |
-    在$S$里，两个事件同时发生，沿$x$轴相距$900\,\mathrm m$。在以$0.8c$沿$x$轴运动的惯性系$S'$里，它们相隔多长时间？取$c=3\times10^8\,\mathrm{m/s}$。
+    在$S$里，两个事件同时发生，沿$x$轴相距$900\,\mathrm m$。在以$0.8c$沿$x$轴运动的惯性系$S'$里，它们相隔多长时间？取${c=3\times10^8\,\mathrm{m/s}}$。
   answer:
     type: number
     value: 4
@@ -76,49 +110,149 @@
       $\mu\mathrm s$
   hints:
     - |
-      $\Delta t=0$，所以$\Delta t'=-\frac{\gamma v\Delta x}{c^2}$。
+      两个事件在$S$里的时间差是零，位置差不是零。代进$\Delta t'$的公式。
     - |
-      $\gamma=\frac{1}{0.6}$。
+      ${\Delta t'=-\frac{\gamma v\Delta x}{c^2}}$，其中${\gamma=\frac{1}{0.6}}$。
     - |
-      $|\Delta t'|=\frac{0.8\times900}{0.6\times3\times10^8}\,\mathrm s=4\times10^{-6}\,\mathrm s$。
+      取绝对值：
+
+      $$
+      |\Delta t'|=\frac{0.8\times900}{0.6\times3\times10^8}\,\mathrm s=4\times10^{-6}\,\mathrm s .
+      $$
+
+      也就是$4\,\mu\mathrm s$，填 4。
   solution: |
-    $|\Delta t'|=\frac{\gamma v\Delta x}{c^2}=\frac{(5/3)\times0.8\times900}{3\times10^8}\,\mathrm s=4\,\mu\mathrm s$。负号说明在$S'$里$x$较大的那个事件先发生，和同时的相对性一节的结论一致。
+    $$
+    |\Delta t'|=\frac{\gamma v\Delta x}{c^2}=\frac{(5/3)\times0.8\times900}{3\times10^8}\,\mathrm s=4\,\mu\mathrm s .
+    $$
+
+    $\Delta t'$是负的：$S'$朝哪边运动，靠哪边的那个事件就先发生。这和同时的相对性一节的结论一致。
 
 - id: p5
   tier: hard
   statement: |
-    另一种推导：假定从$S$到$S'$的变换是线性的，并且$y'=y$、$z'=z$。只用两条基本假设（不用长度收缩），推出洛伦兹变换。
+    换一种办法推导。$S'$相对$S$以速度$v$处于标准位形。假定坐标之间的变换是线性的，横向坐标也不变：${y'=y}$，${z'=z}$。
+
+    只用两条基本假设，不用长度收缩，推出洛伦兹变换。
   hints:
     - |
-      $S'$的原点$x'=0$对应$x=vt$，线性就给出$x'=A(x-vt)$；反过来$S$的原点$x=0$对应$x'=-vt'$，$x=A'(x'+vt')$。
+      ${x'=0}$的事件，就是${x=vt}$的事件。变换是线性的，由此能定出$x'$的形状，只差一个系数。反过来，从$S'$看$S$的原点，也一样。
     - |
-      按相对性原理和空间各向同性（isotropy of space），$A'=A$；$v\to0$时变换应变成恒等，所以$A>0$。
+      ${x'=A(x-vt)}$，${x=A'(x'+vt')}$。由相对性原理和空间各向同性（isotropy of space），${A'=A}$。再让一束光从原点沿$x$轴发出，在两边它都以$c$传播。
     - |
-      光从原点在$t=0$沿$x$轴发出，$x=ct$且$x'=ct'$，代入两式得$A^2(1-\frac{v^2}{c^2})=1$。
+      ${v=0}$时两个惯性系重合，公式成立。下面设${v\ne0}$。
+
+      先看$S'$的原点。它在平面${x'=0}$上，也在平面${x=vt}$上，这是同一个平面。
+
+      $x'$是四个坐标$(t,x,y,z)$的线性函数，又正好在${x=vt}$时为零。这样的函数只能是$x-vt$的倍数：
+
+      $$
+      x'=A(x-vt) .
+      $$
+
+      再从$S'$看，$S$以$-v$运动。同样的道理给出${x=A'(x'+vt')}$。
+
+      $A$、$A'$只和速度有关。由相对性原理，从哪一边看另一边，用的是同一条规律，只是速度的方向相反。空间各向同性，把$x$轴反过来放，规律不变，所以速度的方向也不影响系数。于是${A'=A}$。
+
+      两套坐标轴同向，所以$x$越大，$x'$也越大，${A>0}$。
+
+      现在用光速不变原理（constancy of the speed of light）。两个原点重合时，从原点沿$x$轴正方向发出一束光。它在两边的速率都是$c$，所以${x=ct}$，${x'=ct'}$。代进两个式子：
+
+      $$
+      ct'=A(c-v)t,\qquad ct=A(c+v)t' .
+      $$
+
+      两式相乘，约去$tt'$，得${c^2=A^2(c^2-v^2)}$。取正根，
+
+      $$
+      A=\frac{1}{\sqrt{1-v^2/c^2}}=\gamma .
+      $$
+
+      最后求$t'$。由${x=\gamma(x'+vt')}$解出$t'$，再把${x'=\gamma(x-vt)}$代入：
+
+      $$
+      t'=\frac{x}{\gamma v}-\frac{\gamma(x-vt)}{v}=\gamma t+\frac xv\Bigl(\frac1\gamma-\gamma\Bigr) .
+      $$
+
+      括号里等于$-\gamma\frac{v^2}{c^2}$，所以${t'=\gamma\bigl(t-\frac{vx}{c^2}\bigr)}$。连同${y'=y}$、${z'=z}$，就是洛伦兹变换。
+
+      这里没有用到长度收缩，它反过来可以由这组公式推出（例 1）。为什么可以假定变换是线性的，见第 7 题。
   reference: |
-    $S'$的原点在$S$里满足$x=vt$，变换是线性的，所以$x'$只能是$x-vt$的倍数：$x'=A(x-vt)$。同理，$S$的原点在$S'$里满足$x'=-vt'$，$x=A'(x'+vt')$。$A$和$A'$只能依赖$v$。按相对性原理，从$S'$看$S$和从$S$看$S'$是同一回事，只是速度方向相反；再用空间各向同性（把$x$轴反向），可得$A'(v)=A(v)$。
+    $S'$的平面$x'=0$在$S$里是$x=vt$（对一切$y$、$z$），变换是线性的，所以$x'$只能是$x-vt$的倍数：$x'=A(x-vt)$。同理，$S$的平面$x=0$在$S'$里是$x'=-vt'$，$x=A'(x'+vt')$。$A$和$A'$只能依赖$v$。按相对性原理$A'=A(-v)$，再用空间各向同性（把$x$轴反向），$A(-v)=A(v)$。
 
-    在$t=t'=0$时从原点沿$x$轴正方向发出一束光。按光速不变原理（constancy of the speed of light），$S$里$x=ct$，$S'$里$x'=ct'$。代入：$ct'=A(c-v)t$，$ct=A(c+v)t'$，两式相乘消去$tt'$，得$c^2=A^2(c^2-v^2)$，所以$A=\frac{1}{\sqrt{1-v^2/c^2}}=\gamma$（取正值，$v\to0$时变换要变成恒等）。
+    在$t=t'=0$时从原点沿$x$轴正方向发出一束光。按光速不变原理，$S$里$x=ct$，$S'$里$x'=ct'$。代入：$ct'=A(c-v)t$，$ct=A(c+v)t'$，两式相乘消去$tt'$，得$c^2=A^2(c^2-v^2)$，所以$A=\frac{1}{\sqrt{1-v^2/c^2}}=\gamma$（坐标轴同向，取正值；用$v\to0$时变换变成恒等来定号也对）。
 
-    最后由$x=\gamma(x'+vt')$和$x'=\gamma(x-vt)$消去$x'$，像讲解里那样解出$t'=\gamma\bigl(t-\frac{vx}{c^2}\bigr)$。线性这个前提可以由时空的均匀性（homogeneity of spacetime）和惯性运动变成惯性运动来论证，见 p7。
+    最后由$x=\gamma(x'+vt')$和$x'=\gamma(x-vt)$消去$x'$，像讲解里那样解出$t'=\gamma\bigl(t-\frac{vx}{c^2}\bigr)$。线性这个前提见 p7。
 
 - id: p6
   tier: hard
   statement: |
-    $\Lambda(\beta)=\begin{pmatrix}\gamma&-\gamma\beta\\-\gamma\beta&\gamma\end{pmatrix}$。证明：$\Lambda(\beta_2)\Lambda(\beta_1)=\Lambda(\beta)$，其中$\beta=\frac{\beta_1+\beta_2}{1+\beta_1\beta_2}$；并说明这个结果的物理意义，以及为什么$\Lambda(\beta_1)$和$\Lambda(\beta_2)$可以交换次序。
+    记${\Lambda(\beta)=\begin{pmatrix}\gamma&-\gamma\beta\\-\gamma\beta&\gamma\end{pmatrix}}$，$\beta_1$、$\beta_2$的绝对值都小于 1。
+
+    （1）证明${\Lambda(\beta_2)\Lambda(\beta_1)=\Lambda(\beta)}$，其中${\beta=\frac{\beta_1+\beta_2}{1+\beta_1\beta_2}}$。
+
+    （2）说明这个结果的物理意义，以及为什么$\Lambda(\beta_1)$和$\Lambda(\beta_2)$可以交换次序。
   hints:
     - |
-      记$\gamma_i=\frac{1}{\sqrt{1-\beta_i^2}}$，直接相乘。
+      记${\gamma_i=\frac{1}{\sqrt{1-\beta_i^2}}}$，直接相乘。物理意义想一想先后换两次惯性系。
     - |
-      乘积的对角元是$\gamma_1\gamma_2(1+\beta_1\beta_2)$，非对角元是$-\gamma_1\gamma_2(\beta_1+\beta_2)$。
+      乘积的对角元是$\gamma_1\gamma_2(1+\beta_1\beta_2)$，非对角元是$-\gamma_1\gamma_2(\beta_1+\beta_2)$。要验证前者等于$\frac{1}{\sqrt{1-\beta^2}}$，先展开$(1+\beta_1\beta_2)^2-(\beta_1+\beta_2)^2$。
     - |
-      验证$\gamma_1\gamma_2(1+\beta_1\beta_2)=\frac{1}{\sqrt{1-\beta^2}}$，即$(1+\beta_1\beta_2)^2-(\beta_1+\beta_2)^2=(1-\beta_1^2)(1-\beta_2^2)$。
+      （1）记${\gamma_i=\frac{1}{\sqrt{1-\beta_i^2}}}$，直接相乘。乘积的两个对角元都是
+
+      $$
+      \gamma_1\gamma_2+\gamma_1\gamma_2\beta_1\beta_2=\gamma_1\gamma_2(1+\beta_1\beta_2) ,
+      $$
+
+      两个非对角元都是$-\gamma_1\gamma_2(\beta_1+\beta_2)$。
+
+      再看$\Lambda(\beta)$里的$\gamma$。先展开：
+
+      $$
+      \begin{aligned}
+      (1+\beta_1\beta_2)^2-(\beta_1+\beta_2)^2
+      &=1+\beta_1^2\beta_2^2-\beta_1^2-\beta_2^2\\
+      &=(1-\beta_1^2)(1-\beta_2^2) .
+      \end{aligned}
+      $$
+
+      两边除以$(1+\beta_1\beta_2)^2$，左边就是$1-\beta^2$：
+
+      $$
+      1-\beta^2=\frac{(1-\beta_1^2)(1-\beta_2^2)}{(1+\beta_1\beta_2)^2} .
+      $$
+
+      右边是正的，所以${|\beta|<1}$，$\Lambda(\beta)$有意义。又有${1+\beta_1\beta_2>0}$，取倒数再开方，
+
+      $$
+      \gamma=\frac{1}{\sqrt{1-\beta^2}}=\gamma_1\gamma_2(1+\beta_1\beta_2) .
+      $$
+
+      这正是乘积的对角元。非对角元是
+
+      $$
+      -\gamma_1\gamma_2(\beta_1+\beta_2)=-\gamma_1\gamma_2(1+\beta_1\beta_2)\beta=-\gamma\beta .
+      $$
+
+      两个矩阵的每一个元都相等，证完。
+
+      （2）设想三个惯性系，都沿$x$轴相对运动。第二个相对第一个的速度是$\beta_1c$，第三个相对第二个的速度是$\beta_2c$。
+
+      先用$\Lambda(\beta_1)$，再用$\Lambda(\beta_2)$，坐标就从第一个惯性系换到第二个，又换到第三个。乘积是从第一个直接换到第三个。它仍是一个洛伦兹变换，说明第三个相对第一个的速度是
+
+      $$
+      \frac{\beta_1+\beta_2}{1+\beta_1\beta_2}\,c ,
+      $$
+
+      而不是$(\beta_1+\beta_2)c$。它的绝对值仍小于$c$：两个比光慢的速度，合起来还是比光慢。这就是相对论的速度合成，见[速度变换](lesson:physics.special-relativity.velocity-transformation)。
+
+      可以交换次序，是因为乘积里$\beta_1$、$\beta_2$的地位完全一样，对调以后式子不变。物理上说，沿同一条直线合成两个速度，先算哪一个都行。
   reference: |
     直接相乘：对角元都是$\gamma_1\gamma_2+\gamma_1\gamma_2\beta_1\beta_2=\gamma_1\gamma_2(1+\beta_1\beta_2)$，非对角元都是$-\gamma_1\gamma_2(\beta_1+\beta_2)$。乘积关于$\beta_1$、$\beta_2$对称，所以两个矩阵可以交换次序。
 
-    令$\beta=\frac{\beta_1+\beta_2}{1+\beta_1\beta_2}$。展开得$(1+\beta_1\beta_2)^2-(\beta_1+\beta_2)^2=1+\beta_1^2\beta_2^2-\beta_1^2-\beta_2^2=(1-\beta_1^2)(1-\beta_2^2)$，所以$1-\beta^2=\frac{(1-\beta_1^2)(1-\beta_2^2)}{(1+\beta_1\beta_2)^2}$，$\frac{1}{\sqrt{1-\beta^2}}=\gamma_1\gamma_2(1+\beta_1\beta_2)$，即乘积的对角元是$\gamma(\beta)$，非对角元是$-\gamma(\beta)\beta$：乘积正是$\Lambda(\beta)$。
+    令$\beta=\frac{\beta_1+\beta_2}{1+\beta_1\beta_2}$。展开得$(1+\beta_1\beta_2)^2-(\beta_1+\beta_2)^2=(1-\beta_1^2)(1-\beta_2^2)$，所以$1-\beta^2=\frac{(1-\beta_1^2)(1-\beta_2^2)}{(1+\beta_1\beta_2)^2}$，$\frac{1}{\sqrt{1-\beta^2}}=\gamma_1\gamma_2(1+\beta_1\beta_2)$，即乘积的对角元是$\gamma(\beta)$，非对角元是$-\gamma(\beta)\beta$：乘积正是$\Lambda(\beta)$。
 
-    物理意义：$S'$相对$S$以$\beta_1c$运动，$S''$相对$S'$以$\beta_2c$运动（都沿$x$轴），那么$S''$相对$S$的速度是$\frac{\beta_1+\beta_2}{1+\beta_1\beta_2}c$，而不是$(\beta_1+\beta_2)c$。$|\beta_1|,|\beta_2|<1$时它的绝对值仍小于$1$，这就是相对论的速度合成，见[速度变换](lesson:physics.special-relativity.velocity-transformation)。
+    物理意义：$S'$相对$S$以$\beta_1c$运动，$S''$相对$S'$以$\beta_2c$运动（都沿$x$轴），那么$S''$相对$S$的速度是$\frac{\beta_1+\beta_2}{1+\beta_1\beta_2}c$，绝对值小于$c$。两次变换的方向不同时，次序一般不能交换，题目不要求。
 
 - id: p7
   tier: thinking
@@ -126,32 +260,76 @@
     洛伦兹变换为什么必须是线性的？如果$x'$里出现$x^2$这样的项，会和什么基本的事实冲突？
   hints:
     - |
-      想一想不受力的物体：在$S$里它做匀速直线运动，在$S'$里呢？
+      想一想不受力的物体。在$S$里它做匀速直线运动，在$S'$里呢？
     - |
-      时空是均匀的（homogeneous）：在$S$里两个事件的坐标差相同，在$S'$里坐标差也应相同，不依赖事件发生在哪里、什么时候。
+      时空是均匀的（homogeneous）：没有哪个地点、哪个时刻特殊。所以两个事件在$S'$里的坐标差，应当只由它们在$S$里的坐标差决定。把两段坐标差首尾接起来，会得到什么？
     - |
-      坐标差只依赖坐标差，加上连续性，变换就只能是线性的（再加一个平移）。
+      先看$x^2$会惹出什么麻烦。设${x'=\gamma(x-vt)+kx^2}$，${k\ne0}$，$t'$的式子不变。一个不受力的物体在$S$里匀速运动，${x=ut}$，${u\ne0}$，于是
+
+      $$
+      x'=\gamma(u-v)t+ku^2t^2 .
+      $$
+
+      这时$t'$正比于$t$，所以在$S'$里，位置是时间的二次函数，物体在加速。可是它并没有受力。不受力的物体在惯性系$S'$里必须做匀速直线运动，矛盾。
+
+      还有第二个麻烦。同一把尺子放在离原点远的地方，会换算出另一个长度。这等于说原点是个特殊的地方。
+
+      再说明为什么只能是线性的。时空是均匀的，没有哪个地点、哪个时刻特殊。所以两个事件在$S'$里的坐标差，只由它们在$S$里的坐标差决定。它们发生在哪里、什么时候，都没有影响。
+
+      原来的坐标差是$a$时，把换算后的记作$f(a)$。取三个事件，从第一个到第二个的坐标差是$a$，从第二个到第三个是$b$。两段接起来，从第一个到第三个就是$a+b$，所以
+
+      $$
+      f(a+b)=f(a)+f(b) .
+      $$
+
+      由此，坐标差放大 2 倍、3 倍，$f$也放大同样的倍数，缩小为几分之一也一样。所以对每个有理数$q$，都有${f(qa)=qf(a)}$。换算不会忽然跳变，$f$是连续的，这个式子就对每个实数都成立。这两条合起来，正是「$f$是线性映射（linear map）」。
+
+      所以两个惯性系之间的变换，只能是一个线性变换再加一个平移。标准位形里${t=t'=0}$时原点重合，原点处的事件换过去还在原点，平移就是零。
   reference: |
-    两个理由。第一，惯性运动要变成惯性运动：不受力的物体在$S$里的世界线（world line）是直线$x=x_0+ut$，在$S'$里也必须是直线，否则$S'$就不是惯性系。如果$x'$里含有$x^2$，直线一般会变成曲线。
+    两个理由。第一，惯性运动要变成惯性运动：不受力的物体在$S$里的世界线（world line）是直线$x=x_0+ut$，在$S'$里也必须是直线，否则$S'$就不是惯性系。如果$x'$里含有$x^2$，直线一般会变成曲线。只凭这一条还推不出线性（分式线性的变换也把直线变成直线），要加上第二条。
 
-    第二，时空是均匀的：没有哪个地点、哪个时刻是特殊的。所以一对事件在$S'$里的坐标差，只应依赖它们在$S$里的坐标差，而不依赖它们具体在哪里发生。记这个对应为$f$，它满足$f(a+b)=f(a)+f(b)$（把两个坐标差首尾相接）；再加上连续性，$f$只能是线性映射（linear map）。
+    第二，时空是均匀的：一对事件在$S'$里的坐标差，只应依赖它们在$S$里的坐标差。记这个对应为$f$，它满足$f(a+b)=f(a)+f(b)$；再加上连续性，$f$只能是线性映射（linear map）。
 
-    所以两个惯性系之间的变换只能是「线性变换加一个平移」，标准位形取$t=t'=0$时原点重合，平移就是零。讲解里的推导没有直接假定线性，但用到的长度收缩、时间延缓同样依赖这种均匀性。
+    所以两个惯性系之间的变换只能是「线性变换加一个平移」，标准位形取$t=t'=0$时原点重合，平移就是零。讲解里的推导没有直接假定线性，但用到的长度收缩、时间延缓同样依赖这种均匀性：$\gamma$处处一样，和地点、时刻无关。
 
 - id: p8
   tier: thinking
   statement: |
-    设想一个光速只有$10\,\mathrm{m/s}$的世界（伽莫夫（George Gamow）在科普书《物理世界奇遇记》里写过这样的世界）。骑自行车、开车、打电话对时，会遇到哪些在我们的世界里察觉不到的事？
+    设想一个光速只有$10\,\mathrm{m/s}$的世界。伽莫夫（George Gamow）在科普书《物理世界奇遇记》里写过这样的世界。
+
+    在那里骑自行车、开车、打电话对时，会遇到哪些在我们的世界里察觉不到的事？
   hints:
     - |
       先算骑车（$5\,\mathrm{m/s}$）、开车（$9\,\mathrm{m/s}$）时的$\gamma$。
     - |
-      长度收缩、时间延缓、同时的相对性都会变得肉眼可见；$\frac{vx}{c^2}$在日常距离下也不再很小。
+      长度收缩、时间延缓都会变得很显眼。$\frac{vx}{c^2}$在日常距离下也不再很小。电话里的信号，最快能跑多快？
     - |
-      还要想到：没有东西能跑得比$10\,\mathrm{m/s}$快。
+      先算$\gamma$。骑车时${v=5\,\mathrm{m/s}}$，开车时${v=9\,\mathrm{m/s}}$：
+
+      $$
+      \frac{1}{\sqrt{1-0.25}}\approx1.15,\qquad \frac{1}{\sqrt{1-0.81}}\approx2.3 .
+      $$
+
+      长度：按街上的尺子量，开着的车沿行驶方向缩到原来的四成多。骑车的人反过来量到，整条街缩短了一成多。
+
+      时间：以$9\,\mathrm{m/s}$开车出门，再开回来。家里的钟过了 1 小时，车上的钟只走了约 26 分钟。天天开车的人，会比家里人老得慢。
+
+      同时：骑车沿街经过相距$100\,\mathrm m$的两盏路灯。按街上的钟，两盏灯同时亮。按骑车人的参考系，它们相差
+
+      $$
+      \frac{\gamma vx}{c^2}=\frac{1.15\times5\times100}{10^2}\,\mathrm s\approx5.8\,\mathrm s ,
+      $$
+
+      前面的那盏先亮。所以两个人约好「同时出发」，还得说明是按谁的钟。
+
+      打电话：信号也不能快过$10\,\mathrm{m/s}$。朋友在$1\,\mathrm{km}$外，一句话至少过 100 秒才传到，等到回答至少要 200 秒。对时的时候，不能听到「现在八点」就照着拨，要把路上的时间加上去。
+
+      速度：谁也跑不过$10\,\mathrm{m/s}$。车上装再大的发动机，也只能越来越接近它，永远到不了（见[速度变换](lesson:physics.special-relativity.velocity-transformation)）。
+
+      我们的世界里也有这一切，只是$c$大得多，日常速度下的$\gamma$和 1 几乎没有差别，所以察觉不到。
   reference: |
-    骑车$v=5\,\mathrm{m/s}$时$\gamma=\frac{1}{\sqrt{1-0.25}}\approx1.15$，开车$9\,\mathrm{m/s}$时$\gamma\approx2.3$。车在街上的人看来沿行驶方向明显缩短；开车回家，车上的钟比家里的钟慢得多，出门一趟，家人比你老得多。
+    骑车$v=5\,\mathrm{m/s}$时$\gamma=\frac{1}{\sqrt{1-0.25}}\approx1.15$，开车$9\,\mathrm{m/s}$时$\gamma\approx2.3$。车在街上的人看来沿行驶方向明显缩短；开车回家，车上的钟比家里的钟走得少得多（$60/2.29\approx26$分钟）。
 
-    同时的相对性也变成日常：骑车经过相距$100\,\mathrm m$的两盏路灯，地面上同时亮起的两盏灯，在骑车的人看来相差$\frac{\gamma vx}{c^2}\approx5.8\,\mathrm s$。两个人按地面的钟约好「同时」出发，坐在车上的朋友会认为两人没有同时出发。
+    同时的相对性也变成日常：骑车经过相距$100\,\mathrm m$的两盏路灯，地面上同时亮起的两盏灯，在骑车的人看来相差$\frac{\gamma vx}{c^2}\approx5.8\,\mathrm s$。
 
-    再者，任何物体都不能超过$10\,\mathrm{m/s}$：把速度加上去，只会越来越接近$10\,\mathrm{m/s}$（见速度变换（velocity transformation）一节）。我们的世界里$c$大得多，这些效应在日常速度下小到测不出来，所以牛顿力学用了两百多年才遇到它的边界。
+    电话信号最快$10\,\mathrm{m/s}$，$1\,\mathrm{km}$外单程至少$100\,\mathrm s$，对时要扣除传播时间。任何物体都不能超过$10\,\mathrm{m/s}$。这里说的是「量到」的，不是「看到」的；光这么慢，看到的样子还要另算。三件事各答出一条、数量级对，就算对。

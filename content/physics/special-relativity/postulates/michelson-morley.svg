@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 330" width="500" height="330" font-size="14">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 0 580 330" width="580" height="330" font-size="14">
   <!-- 迈克耳孙干涉仪俯视示意：光源 → 分束镜（45°）→ 两条互相垂直、长都为 L 的臂 → 镜子 M1、M2 → 回到分束镜 → 观察屏。
        右上角箭头是以太理论设想的「以太风」：仪器随地球以速度 v 向右运动时，以太相对仪器以 v 向左流动。 -->
   <g fill="none" stroke-width="2" style="stroke: var(--accent, #2563eb)">

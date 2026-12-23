@@ -24,7 +24,7 @@ glossary:
     en: |
       inertial frame
     brief: |
-      不受力的物体在其中保持静止或做匀速直线运动的参考系；相对它匀速运动的参考系也是惯性系。
+      凡是不受其他物体作用的质点，都保持静止或做匀速直线运动的参考系；相对它匀速直线运动的参考系也是惯性系。
     definedIn: physics.special-relativity.postulates
     anchor: def-inertial-frame
   - id: physics.special-relativity.event
@@ -51,7 +51,7 @@ glossary:
     en: |
       standard configuration
     brief: |
-      惯性系$S'$相对$S$以速度$v$沿$x$轴运动，坐标轴两两平行，$t=t'=0$时原点重合。
+      惯性系$S'$相对$S$以不变的速度$v$沿$x$轴运动，坐标轴两两平行、方向相同，$t=t'=0$时原点重合。
     definedIn: physics.special-relativity.postulates
     anchor: def-standard-configuration
   - id: physics.special-relativity.principle-of-relativity
@@ -96,7 +96,7 @@ glossary:
     en: |
       proper time
     brief: |
-      两个事件在某个惯性系里发生在同一地点时，那里的一只钟测得的时间间隔，即随物体一起运动的钟的读数。
+      两个事件在某个惯性系里同地时，放在那里的钟测得的时间间隔。钟变速时，指它沿世界线走过的时间，把各小段累加起来。
     definedIn: physics.special-relativity.time-dilation
     anchor: def-proper-time
   - id: physics.special-relativity.lorentz-factor
@@ -204,7 +204,7 @@ glossary:
     en: |
       light cone
     brief: |
-      经过一个事件的所有光线；锥内的事件能和它用不超过光速的信号联系，锥外的不能。
+      经过一个事件的所有光线。锥内、锥面上的事件能和它用不超过光速的信号联系，锥外的不能。
     definedIn: physics.special-relativity.spacetime-diagrams
     anchor: def-light-cone
   - id: physics.special-relativity.velocity-transformation
