@@ -54,7 +54,7 @@ glossary:
     en: |
       uniformly accelerated motion
     brief: |
-      加速度不变的直线运动：$v=v_0+at$，$x=x_0+v_0t+\frac12at^2$，$v^2-v_0^2=2a(x-x_0)$。
+      加速度不变的直线运动。$t=0$时速度$v_0$、位置$x_0$，则$v=v_0+at$，$x=x_0+v_0t+\frac12at^2$，$v^2-v_0^2=2a(x-x_0)$。
     definedIn: physics.newtonian-mechanics.kinematics-1d
     anchor: def-uniform
   - id: physics.newtonian-mechanics.gravitational-acceleration
@@ -81,7 +81,7 @@ glossary:
     en: |
       projectile motion
     brief: |
-      不计空气阻力、加速度始终为$g$的运动：水平方向匀速，竖直方向匀变速，轨迹是抛物线。
+      在地面附近、不计空气阻力、加速度始终为$g$的运动：水平方向匀速，竖直方向匀变速；水平速度不为零时轨迹是抛物线。
     definedIn: physics.newtonian-mechanics.kinematics-vectors
     anchor: def-projectile
   - id: physics.newtonian-mechanics.angular-velocity
@@ -99,7 +99,7 @@ glossary:
     en: |
       uniform circular motion
     brief: |
-      角速度不变的圆周运动；速率不变，速度的方向一直在变，加速度指向圆心。
+      角速度不变、又不为零的圆周运动；速率不变，速度的方向一直在变，加速度指向圆心。
     definedIn: physics.newtonian-mechanics.circular-motion
     anchor: def-angular-velocity
   - id: physics.newtonian-mechanics.centripetal-acceleration
@@ -117,7 +117,7 @@ glossary:
     en: |
       tangential acceleration
     brief: |
-      圆周运动的加速度中沿切线的分量$\dv vt=r\alpha$；它只改变速率，速率不变时为零。
+      圆周运动的加速度中沿切线、指向前进方向的分量$\dv vt$，逆时针转动时等于$r\alpha$；它只改变速率，速率不变时为零。
     definedIn: physics.newtonian-mechanics.circular-motion
     anchor: thm-tangential
   - id: physics.newtonian-mechanics.reference-frame
@@ -144,7 +144,7 @@ glossary:
     en: |
       inertial frame
     brief: |
-      不受其他物体作用的质点在其中保持静止或匀速直线运动的参考系；相对它匀速运动的参考系也是惯性系。
+      凡是不受其他物体作用的质点，都在其中保持静止或匀速直线运动的参考系；相对它匀速运动的参考系也是。
     definedIn: physics.newtonian-mechanics.newtons-laws
     anchor: def-inertial-frame
   - id: physics.newtonian-mechanics.newtons-first-law
@@ -180,7 +180,7 @@ glossary:
     en: |
       force
     brief: |
-      其他物体对质点的作用，用它在惯性系里使质点产生的加速度量：$\vb F=m\vb a$，是矢量，单位$\mathrm N$。
+      其他物体对质点的作用，用它单独作用时在惯性系里产生的加速度量：$\vb F=m\vb a$，是矢量，单位$\mathrm N$。
     definedIn: physics.newtonian-mechanics.newtons-laws
     anchor: def-force
   - id: physics.newtonian-mechanics.net-force
@@ -315,7 +315,7 @@ glossary:
     en: |
       tension
     brief: |
-      拉紧的绳子对两端物体的弹力，沿着绳子、指向绳子中间；轻绳各处的拉力一样大。
+      拉紧的绳子对两端物体的弹力，沿着绳子、指向绳子中间；中间不挂东西、不受摩擦的轻绳，各处拉力一样大。
     definedIn: physics.newtonian-mechanics.common-forces
     anchor: def-tension
   - id: physics.newtonian-mechanics.light-string
@@ -324,7 +324,7 @@ glossary:
     en: |
       light string
     brief: |
-      质量可以不计的绳子；它的每一段合力都是零，所以拉力处处相同。
+      质量可以不计的绳子；中间没有挂东西、也不受摩擦时，每一段两端的拉力相等，拉力处处相同。
     definedIn: physics.newtonian-mechanics.common-forces
     anchor: def-tension
   - id: physics.newtonian-mechanics.centripetal-force
@@ -423,7 +423,7 @@ glossary:
     en: |
       isolation method
     brief: |
-      把连接体中的一个物体单独隔离出来，对它画受力图、列牛顿第二定律；求物体之间的力要用它。
+      把连接体中的一个或几个物体单独隔离出来，画受力图、列牛顿第二定律；求物体之间的力要用它。
     definedIn: physics.newtonian-mechanics.free-body-diagrams
     anchor: def-connected
   - id: physics.newtonian-mechanics.central-force
@@ -783,7 +783,7 @@ glossary:
     en: |
       terminal velocity
     brief: |
-      阻力和重力相等时的下落速度，线性阻力时$\frac{mg}b$，平方阻力时$\sqrt{\frac{mg}c}$；从静止下落的物体越来越接近它。
+      只受重力和阻力下落时，两者相等的速度，线性阻力时$\frac{mg}b$，平方阻力时$\sqrt{\frac{mg}c}$；从静止下落的物体越来越接近它。
     definedIn: physics.newtonian-mechanics.drag
     anchor: def-terminal-velocity
   - id: physics.newtonian-mechanics.gravitation
@@ -882,7 +882,7 @@ glossary:
     en: |
       non-inertial frame
     brief: |
-      相对惯性系做加速运动的参考系；在它里面不受力的质点也有加速度，要加上惯性力才能用牛顿第二定律。
+      相对惯性系做加速运动（包括转动）的参考系。在它里面，不受力的质点也会有加速度，要加上惯性力才能用牛顿第二定律。
     definedIn: physics.newtonian-mechanics.accelerating-frames
     anchor: def-noninertial-frame
   - id: physics.newtonian-mechanics.inertial-force

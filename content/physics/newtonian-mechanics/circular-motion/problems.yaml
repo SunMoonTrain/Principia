@@ -12,11 +12,23 @@
     - |
       先把转速换成角速度：每转一圈转过$2\pi$。
     - |
-      $\omega=\frac{1200\times2\pi}{60}\approx125.7\,\mathrm{rad/s}$，再用$a=\omega^2r$。
+      $\omega=\frac{1200\times2\pi}{60}\,\mathrm{rad/s}\approx125.7\,\mathrm{rad/s}$，再用${a=\omega^2r}$。
     - |
-      $a\approx125.7^2\times0.20\approx3.16\times10^3\,\mathrm{m/s^2}$。
+      $a\approx125.7^2\times0.20\,\mathrm{m/s^2}\approx3.16\times10^3\,\mathrm{m/s^2}$，填 3160。
   solution: |
-    $\omega=\frac{1200\times2\pi}{60}=40\pi\approx125.7\,\mathrm{rad/s}$，向心加速度$a=\omega^2r\approx125.7^2\times0.20\approx3.16\times10^3\,\mathrm{m/s^2}$，约是$g$的$320$倍，所以叶片要做得很结实。
+    每秒转 20 圈，角速度是
+
+    $$
+    \omega=\frac{1200\times2\pi}{60}\,\mathrm{rad/s}\approx125.7\,\mathrm{rad/s} .
+    $$
+
+    向心加速度是
+
+    $$
+    a=\omega^2r\approx125.7^2\times0.20\,\mathrm{m/s^2}\approx3.16\times10^3\,\mathrm{m/s^2} .
+    $$
+
+    它约是$g$的 320 倍。桌上一台不起眼的风扇就有这么大的加速度，所以叶片要做得很结实。
 
 - id: p2
   tier: easy
@@ -33,26 +45,36 @@
       - |
         角速度不变的圆周运动，切向加速度为零
       - |
-        质点沿圆周运动、速率在减小时，加速度可能恰好沿半径指向圆心
+        质点沿圆周运动。在${\dv vt<0}$的时刻，加速度可能恰好指向圆心，这里$v$是速率
       - |
-        变速圆周运动中，加速度的法向分量为零的那一刻，质点的速率为零
+        变速圆周运动中，加速度指向圆心的分量为零的那一刻，质点的速率为零
     value: [3, 5]
   hints:
     - |
       加速度是矢量，大小不变、方向在变，也算在变。
     - |
-      切向加速度是$r\alpha$，法向加速度是$\frac{v^2}r$。
+      切向加速度的大小是$r|\alpha|$，也就是$\dv vt$的绝对值。向心加速度是$\frac{v^2}r$。
     - |
-      C、E 对；A、B、D 错。
-  solution: |
-    A 错：匀速圆周运动的加速度大小不变，方向始终指向圆心、跟着质点转，矢量在变。B 错：速度沿切线，和半径垂直。C 对：$\omega$不变，$\alpha=0$，切向加速度$r\alpha=0$。
+      A 错：加速度的方向跟着质点转。B 错：速度沿切线。C 对：$\omega$不变，${\alpha=0}$。
 
-    D 错：速率在减小，切向加速度不为零，合加速度偏向后方，不会正好指向圆心。E 对：法向分量$\frac{v^2}r=0$只能是$v=0$。
+      D 错：这时切向加速度不为零，合加速度偏向后方。E 对：${\frac{v^2}r=0}$，只能是${v=0}$。
+
+      所以选 C、E。
+  solution: |
+    A 错：匀速圆周运动的加速度大小不变，方向却始终指向圆心，跟着质点转，矢量在变。
+
+    B 错：速度沿切线，和半径垂直。
+
+    C 对：$\omega$不变，${\alpha=0}$，切向加速度$r\alpha$就是零。
+
+    D 错：${\dv vt<0}$，切向加速度就不为零。合加速度偏向后方，不会正好指向圆心。
+
+    E 对：指向圆心的分量是$\frac{v^2}r$，它为零只能是${v=0}$。
 
 - id: p3
   tier: medium
   statement: |
-    飞轮从静止开始，以$2.0\,\mathrm{rad/s^2}$的角加速度匀加速转动。飞轮边缘上一点的加速度和速度成$45^\circ$角时，飞轮已经转了多长时间？以$\mathrm s$为单位，保留三位有效数字。
+    飞轮从静止开始转动，角加速度不变，是$2.0\,\mathrm{rad/s^2}$。飞轮边缘上一点的加速度和速度成$45^\circ$角时，飞轮已经转了多长时间？以$\mathrm s$为单位，保留三位有效数字。
   answer:
     type: number
     value: 1/sqrt(2)
@@ -63,16 +85,24 @@
     - |
       加速度和速度成$45^\circ$，就是切向加速度和向心加速度一样大。
     - |
-      切向加速度$r\alpha$不变，向心加速度$r\omega^2=r\alpha^2t^2$随时间增大。
+      切向加速度$r\alpha$不变。角速度是$\alpha t$，所以向心加速度是$r\alpha^2t^2$，随时间增大。
     - |
-      令$r\alpha=r\alpha^2t^2$，$t=\frac1{\sqrt\alpha}\approx0.707\,\mathrm s$，和半径无关。
+      令${r\alpha=r\alpha^2t^2}$，半径约掉，$t=\frac1{\sqrt\alpha}=\frac1{\sqrt{2.0}}\,\mathrm s\approx0.707\,\mathrm s$，填 0.707。
   solution: |
-    边缘上一点的速度沿切线，切向加速度$a_{\mathrm t}=r\alpha$，向心加速度$a_{\mathrm n}=r\omega^2=r(\alpha t)^2$。夹角为$45^\circ$时两者相等：$r\alpha=r\alpha^2t^2$，$t=\frac1{\sqrt\alpha}=\frac1{\sqrt{2.0}}\approx0.707\,\mathrm s$。半径约掉了，所以飞轮上各点在同一时刻达到$45^\circ$。
+    边缘上一点的速度沿切线。切向加速度是$r\alpha$，向心加速度是$r\omega^2=r(\alpha t)^2$。夹角为$45^\circ$时两者相等：
+
+    $$
+    r\alpha=r\alpha^2t^2,\qquad t=\frac1{\sqrt\alpha}=\frac1{\sqrt{2.0}}\,\mathrm s\approx0.707\,\mathrm s .
+    $$
+
+    半径约掉了，所以飞轮上各点在同一时刻达到$45^\circ$。这以后，加速度越来越偏向圆心。
 
 - id: p4
   tier: medium
   statement: |
-    汽车在半径$80\,\mathrm m$的圆弧弯道上减速，某一时刻的速率是$20\,\mathrm{m/s}$，速率每秒减小$3.0\,\mathrm{m/s}$。这一时刻汽车的加速度和速度之间的夹角是多少？以度为单位，保留三位有效数字。
+    汽车在半径$80\,\mathrm m$的圆弧弯道上减速。某一时刻的速率是$20\,\mathrm{m/s}$，这时速率每秒减小$3.0\,\mathrm{m/s}$。
+
+    这一时刻汽车的加速度和速度之间的夹角是多少？以度为单位，保留三位有效数字。
   answer:
     type: number
     value: 180 - atan(5/3)*180/pi
@@ -81,47 +111,133 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      向心加速度$\frac{v^2}r$指向圆心，和速度垂直；切向加速度沿切线，减速时和速度反向。
+      向心加速度$\frac{v^2}r$指向圆心，和速度垂直。切向加速度沿切线，减速时和速度反向。
     - |
-      $a_{\mathrm n}=\frac{20^2}{80}=5.0\,\mathrm{m/s^2}$，$a_{\mathrm t}=3.0\,\mathrm{m/s^2}$，指向后方。
+      向心加速度是$\frac{20^2}{80}\,\mathrm{m/s^2}=5.0\,\mathrm{m/s^2}$。切向加速度大小是$3.0\,\mathrm{m/s^2}$，指向后方。
     - |
-      合加速度和速度反方向的夹角是$\arctan\frac53\approx59.0^\circ$，和速度的夹角是$180^\circ-59.0^\circ=121^\circ$。
+      合加速度和速度反方向的夹角是$\arctan\frac53\approx59.0^\circ$。和速度的夹角是${180^\circ-59.0^\circ=121^\circ}$，填 121。
   solution: |
-    向心加速度$a_{\mathrm n}=\frac{20^2}{80}=5.0\,\mathrm{m/s^2}$，和速度垂直；切向加速度大小$3.0\,\mathrm{m/s^2}$，因为在减速，方向和速度相反。合加速度和速度反方向的夹角满足$\tan\beta=\frac{5.0}{3.0}$，$\beta\approx59.0^\circ$，所以和速度的夹角是$180^\circ-59.0^\circ\approx121^\circ$，大于$90^\circ$，偏向后方。
+    向心加速度是$\frac{20^2}{80}\,\mathrm{m/s^2}=5.0\,\mathrm{m/s^2}$，和速度垂直。切向加速度大小是$3.0\,\mathrm{m/s^2}$，因为在减速，方向和速度相反。
+
+    设合加速度和速度反方向的夹角是$\beta$，
+
+    $$
+    \tan\beta=\frac{5.0}{3.0},\qquad \beta\approx59.0^\circ .
+    $$
+
+    所以它和速度的夹角是$180^\circ-59.0^\circ=121^\circ$，大于$90^\circ$，偏向后方。
 
 - id: p5
   tier: hard
   statement: |
-    质点在平面上运动，用极坐标$r(t)$、$\theta(t)$描述，用点表示对时间求导，如$\dot r=\dv rt$、$\ddot r=\frac{\dd^2r}{\dd t^2}$。记$\vb e_r=(\cos\theta,\sin\theta)$，$\vb e_\theta=(-\sin\theta,\cos\theta)$，于是$\vb r=r\vb e_r$。
+    质点在平面上运动，用极坐标$r(t)$、$\theta(t)$描述，${r>0}$，两者都可以求两次导。用点表示对时间求导，如$\dot r=\dv rt$、$\ddot r=\frac{\dd^2r}{\dd t^2}$。
 
-    （1）证明$\dv{\vb e_r}t=\dot\theta\vb e_\theta$，$\dv{\vb e_\theta}t=-\dot\theta\vb e_r$。（2）证明$\vb v=\dot r\vb e_r+r\dot\theta\vb e_\theta$，$\vb a=(\ddot r-r\dot\theta^2)\vb e_r+(r\ddot\theta+2\dot r\dot\theta)\vb e_\theta$。（3）$r$不变时，这个结果回到这一节的哪两个定理？
+    记$\vb e_r=(\cos\theta,\sin\theta)$，$\vb e_\theta=(-\sin\theta,\cos\theta)$，于是$\vb r=r\vb e_r$。
+
+    （1）证明$\dv{\vb e_r}t=\dot\theta\vb e_\theta$，$\dv{\vb e_\theta}t=-\dot\theta\vb e_r$。
+
+    （2）证明$\vb v=\dot r\vb e_r+r\dot\theta\vb e_\theta$，$\vb a=(\ddot r-r\dot\theta^2)\vb e_r+(r\ddot\theta+2\dot r\dot\theta)\vb e_\theta$。
+
+    （3）$r$不变时，这个结果回到这一节的哪两个定理？
   hints:
     - |
       $\vb e_r$、$\vb e_\theta$的分量是$\theta(t)$的函数，用链式法则逐个分量求导。
     - |
-      $\vb r=r\vb e_r$是两个随时间变化的量相乘，用乘积法则，再把（1）代进去。
+      $r\vb e_r$是两个随时间变化的量相乘，用乘积法则，再把（1）代进去。
     - |
-      $r$不变时$\dot r=\ddot r=0$；$\dot\theta=\omega$，$\ddot\theta=\alpha$。
+      （1）逐个分量用链式法则：
+
+      $$
+      \dv{\vb e_r}t=(-\sin\theta\cdot\dot\theta,\ \cos\theta\cdot\dot\theta)=\dot\theta\vb e_\theta ,
+      $$
+
+      $$
+      \dv{\vb e_\theta}t=(-\cos\theta\cdot\dot\theta,\ -\sin\theta\cdot\dot\theta)=-\dot\theta\vb e_r .
+      $$
+
+      （2）对$r\vb e_r$用乘积法则，再代入（1）：
+
+      $$
+      \vb v=\dot r\vb e_r+r\dv{\vb e_r}t=\dot r\vb e_r+r\dot\theta\vb e_\theta .
+      $$
+
+      再求一次导。第一项给出
+
+      $$
+      \ddot r\vb e_r+\dot r\dot\theta\vb e_\theta .
+      $$
+
+      第二项是三个量相乘，给出
+
+      $$
+      \dot r\dot\theta\vb e_\theta+r\ddot\theta\vb e_\theta-r\dot\theta^2\vb e_r .
+      $$
+
+      加起来，按$\vb e_r$、$\vb e_\theta$归并，
+
+      $$
+      \vb a=(\ddot r-r\dot\theta^2)\vb e_r+(r\ddot\theta+2\dot r\dot\theta)\vb e_\theta .
+      $$
+
+      （3）$r$不变时，${\dot r=\ddot r=0}$。又有${\dot\theta=\omega}$，${\ddot\theta=\alpha}$，所以
+
+      $$
+      \vb a=-r\omega^2\vb e_r+r\alpha\vb e_\theta .
+      $$
+
+      第一项指向圆心，大小是$\omega^2r$，是向心加速度。第二项沿切线，是切向加速度，所以这就是变速圆周运动的加速度定理。再让${\alpha=0}$，就回到匀速圆周运动的加速度定理。
+
+      一般情形比它们多出两项。$\ddot r$是沿半径方向的快慢在变。$2\dot r\dot\theta$要半径和角度同时在变才有，例如人在转盘上沿半径往外走。
   reference: |
     （1）$\dv{\vb e_r}t=(-\sin\theta\cdot\dot\theta,\cos\theta\cdot\dot\theta)=\dot\theta\vb e_\theta$，$\dv{\vb e_\theta}t=(-\cos\theta\cdot\dot\theta,-\sin\theta\cdot\dot\theta)=-\dot\theta\vb e_r$。
 
     （2）$\vb v=\dv{(r\vb e_r)}t=\dot r\vb e_r+r\dot\theta\vb e_\theta$。再求导：$\vb a=\ddot r\vb e_r+\dot r\dot\theta\vb e_\theta+\dot r\dot\theta\vb e_\theta+r\ddot\theta\vb e_\theta+r\dot\theta(-\dot\theta\vb e_r)=(\ddot r-r\dot\theta^2)\vb e_r+(r\ddot\theta+2\dot r\dot\theta)\vb e_\theta$。
 
-    （3）$r$不变时，$\vb v=r\omega\vb e_\theta$沿切线，$\vb a=-r\omega^2\vb e_r+r\alpha\vb e_\theta$：第一项指向圆心、大小$\omega^2r$，是向心加速度；第二项沿切线、大小$r\alpha$，是切向加速度。$\alpha=0$时就是匀速圆周运动的加速度定理，一般情形就是变速圆周运动的加速度定理。多出来的$2\dot r\dot\theta$说明：半径和角度同时变化时，横向加速度不只是$r\ddot\theta$。
+    （3）$r$不变时，$\vb v=r\omega\vb e_\theta$沿切线，$\vb a=-r\omega^2\vb e_r+r\alpha\vb e_\theta$：第一项指向圆心、大小$\omega^2r$，是向心加速度；第二项沿切线、大小$r|\alpha|$，是切向加速度。$\alpha=0$时就是匀速圆周运动的加速度定理，一般情形就是变速圆周运动的加速度定理。多出来的$2\dot r\dot\theta$说明：半径和角度同时变化时，横向加速度不只是$r\ddot\theta$。
 
 - id: p6
   tier: hard
   statement: |
-    两个质点从圆周上同一点同时出发，都逆时针运动：A 以角速度$\omega_0$匀速转动，B 从静止开始以角加速度$\alpha$匀加速转动。
+    两个质点从圆周上同一点同时出发，都逆时针运动。A 以角速度$\omega_0$匀速转动，B 从静止开始，以不变的角加速度$\alpha$转动。
 
-    （1）设$\omega_0^2<4\pi\alpha$，证明出发后 B 第一次和 A 相遇是在$t=\frac{2\omega_0}\alpha$。（2）这时 B 的加速度大小是 A 的多少倍？（3）$\omega_0^2>4\pi\alpha$时，第一次相遇在什么时刻，是谁追上谁？
+    （1）设${\omega_0^2<4\pi\alpha}$，证明出发后 B 第一次和 A 相遇是在$t=\frac{2\omega_0}\alpha$。
+
+    （2）这时 B 的加速度大小是 A 的多少倍？
+
+    （3）${\omega_0^2>4\pi\alpha}$时，第一次相遇在什么时刻，是谁追上谁？
   hints:
     - |
-      写出两者转过的角$\theta_A=\omega_0t$、$\theta_B=\frac12\alpha t^2$，相遇是两者相差$2\pi$的整数倍。
+      写出两者转过的角$\omega_0t$和$\frac12\alpha t^2$。相遇就是两者相差$2\pi$的整数倍。
     - |
-      $d(t)=\theta_B-\theta_A=\frac12\alpha t^2-\omega_0t$先减小后增大，最小值是$-\frac{\omega_0^2}{2\alpha}$。
+      两角之差${d(t)=\frac12\alpha t^2-\omega_0t}$先减小后增大，最小值是$-\frac{\omega_0^2}{2\alpha}$。拿它和$-2\pi$比一比。
+
+      （2）要先求这时 B 的角速度。B 有切向和向心两份加速度。
     - |
-      相遇时 B 的角速度是$\alpha t=2\omega_0$；B 的加速度有切向和法向两个分量，A 只有法向分量。
+      （1）B 比 A 多转的角是
+
+      $$
+      d(t)=\frac12\alpha t^2-\omega_0t=\frac\alpha2\,t\Bigl(t-\frac{2\omega_0}\alpha\Bigr) .
+      $$
+
+      相遇就是$d$等于$2\pi$的整数倍。${0<t<\frac{2\omega_0}\alpha}$时${d<0}$。它在$t=\frac{\omega_0}\alpha$时最小，最小值是$-\frac{\omega_0^2}{2\alpha}$。
+
+      题设${\omega_0^2<4\pi\alpha}$，正是说这个最小值大于$-2\pi$。所以这段时间里，$d$一直在$-2\pi$和 0 之间，碰不到$2\pi$的整数倍，两者不会相遇。到$t=\frac{2\omega_0}\alpha$，$d$第一次回到 0，B 追上 A。
+
+      （2）这时 B 的角速度是${\alpha t=2\omega_0}$。它的向心加速度是${r(2\omega_0)^2=4r\omega_0^2}$，切向加速度是$r\alpha$，合起来是$r\sqrt{16\omega_0^4+\alpha^2}$。A 匀速转动，加速度就是$r\omega_0^2$。两者之比是
+
+      $$
+      \frac{r\sqrt{16\omega_0^4+\alpha^2}}{r\omega_0^2}=\sqrt{16+\frac{\alpha^2}{\omega_0^4}} .
+      $$
+
+      它总大于 4：角速度是 2 倍，光是向心加速度就是 4 倍。
+
+      （3）这时最小值小于$-2\pi$，$d$还在减小时就先到了$-2\pi$。A 比 B 多转了整整一圈，从后面追上 B。时刻是${\frac12\alpha t^2-\omega_0t=-2\pi}$较小的根，
+
+      $$
+      t=\frac{\omega_0-\sqrt{\omega_0^2-4\pi\alpha}}\alpha .
+      $$
+
+      正好${\omega_0^2=4\pi\alpha}$时，也是 A 追上 B，在$t=\frac{\omega_0}\alpha$。那一刻两者一样快，A 刚刚碰上，没有超过去。
   reference: |
     （1）$d(t)=\frac12\alpha t^2-\omega_0t$，相遇就是$d(t)=2\pi k$（$k$为整数）。$0<t<\frac{2\omega_0}\alpha$时$d(t)<0$，它的最小值$-\frac{\omega_0^2}{2\alpha}>-2\pi$，所以$d$碰不到$-2\pi$，这段时间里不会相遇；$t=\frac{2\omega_0}\alpha$时$d=0$，B 追上 A。
 
@@ -132,18 +248,35 @@
 - id: p7
   tier: thinking
   statement: |
-    有人说：「$a=\omega^2r$说明半径越大，向心加速度越大；$a=\frac{v^2}r$却说明半径越大，向心加速度越小，两个式子矛盾。」
+    ${a=\omega^2r}$好像说，半径越大，向心加速度越大。$a=\frac{v^2}r$却好像说，半径越大，向心加速度越小。有人觉得这两个式子互相矛盾。
 
-    （1）两个说法各在什么条件下才对？（2）转动的唱片上，靠外的一点和靠里的一点，哪个向心加速度大？两辆车以同样的速率通过半径不同的弯道，哪辆车的向心加速度大？（3）用$a=v\omega$再把这件事说一遍。
+    （1）两个说法各在什么条件下才对？
+
+    （2）转动的唱片上，靠外的一点和靠里的一点，哪个向心加速度大？两辆车以同样的速率通过半径不同的弯道，哪辆车的向心加速度大？
+
+    （3）用${a=v\omega}$再把这件事说一遍。
   hints:
     - |
       比较的时候，什么量保持不变？
     - |
-      唱片上各点的角速度相同；两辆车的速率相同。
+      唱片上各点，什么是相同的？两辆车，什么是相同的？
+
+      ${a=v\omega}$里，半径变大时，$v$和$\omega$中哪个在变？
     - |
-      $a=v\omega$里，半径变大时$v$和$\omega$中哪个在变？
+      （1）两个式子都对，矛盾来自比较时固定的量不同。
+
+      - 角速度相同时，由${a=\omega^2r}$，半径越大，向心加速度越大。
+      - 速率相同时，由$a=\frac{v^2}r$，半径越大，向心加速度越小。
+
+      两个条件不能同时满足。因为${v=r\omega}$，半径一变，$v$和$\omega$至少有一个要跟着变。
+
+      （2）唱片上各点的角速度相同，靠外的点向心加速度大。两辆车的速率相同，半径小的弯道上，车的向心加速度大。所以要开得快的路，弯道就得修得缓。
+
+      （3）速度这个箭头长$v$，以角速度$\omega$转方向，它改变的快慢就是$v\omega$。
+
+      唱片上，越靠外箭头越长，转得一样快，所以$v\omega$越大。两辆车的箭头一样长，弯道的半径越大，转得越慢，所以$v\omega$越小。
   reference: |
-    （1）两个式子都对，矛盾来自比较时固定的量不同。「半径越大，向心加速度越大」要在角速度相同时才成立；「半径越大，向心加速度越小」要在速率相同时才成立。
+    （1）两个式子都对，矛盾来自比较时固定的量不同。「半径越大，向心加速度越大」要在角速度相同时才成立；「半径越大，向心加速度越小」要在速率相同时才成立。（都不固定时，两种结果都可能出现。）
 
     （2）唱片上各点角速度相同，靠外的点向心加速度大。两辆车速率相同，半径大的弯道上向心加速度小。
 
@@ -152,7 +285,7 @@
 - id: p8
   tier: thinking
   statement: |
-    质点在半径为$r$的圆上以角速度$\omega$匀速转动，从$x$轴上出发。用点表示对时间求导：$\dot x=\dv xt$，$\ddot x=\frac{\dd^2x}{\dd t^2}$。
+    质点在半径为$r$的圆上以角速度$\omega$匀速转动，圆心在原点。${t=0}$时它从点$(r,0)$出发。用点表示对时间求导：$\dot x=\dv xt$，$\ddot x=\frac{\dd^2x}{\dd t^2}$。
 
     （1）它在$x$轴上的投影点做什么样的直线运动？写出投影点的位置、速度和加速度随时间的变化。
 
@@ -163,12 +296,30 @@
     - |
       投影点的坐标就是质点的$x$坐标$r\cos\omega t$。
     - |
-      $\ddot x$和$x$之间差一个什么样的因子？
+      （2）$\ddot x$和$x$之间差一个什么样的因子？
+
+      （3）弹簧拉得越长，小球被拉回的趋势怎样变？
     - |
-      比较投影点的加速度和位置，再想想弹簧拉得越长，小球被拉回的趋势怎样变。
+      （1）投影点在$-r$和$r$之间来回运动，周期是$\frac{2\pi}{|\omega|}$。求两次导，
+
+      $$
+      x=r\cos\omega t,\qquad \dot x=-r\omega\sin\omega t,\qquad \ddot x=-r\omega^2\cos\omega t .
+      $$
+
+      它在两端速度为零，掉头往回走，经过中点时最快，速率是$r|\omega|$。加速度的大小正好反过来，两端最大，中点是零。所以这不是匀变速运动。
+
+      （2）比较第一式和第三式，${\ddot x=-\omega^2x}$。加速度的大小和离中点的距离成正比，方向总是指向中点。
+
+      圆周运动的向心加速度是$-\omega^2\vb r$，它的$x$分量就是$-\omega^2x$。向心加速度指向圆心，投影到$x$轴上，自然指向圆心的投影，也就是中点。
+
+      （3）弹簧上的小球、小角度的钟摆，也各有一个平衡的位置。偏到哪一边，就被往回拉，偏得越远拉得越厉害。所以它们的加速度也总是指向平衡的位置，越远越大。
+
+      如果这个加速度正好和偏离的距离成正比，它们就满足同样的式子${\ddot x=-\omega^2x}$。运动也就和这个投影点一样，按余弦来回。
+
+      这里只是猜测。到[简谐运动](lesson:physics.oscillations-waves.simple-harmonic-motion)会看到，弹簧拉得不太长时，的确是这样。钟摆要摆角很小，这个正比关系才近似成立。
   reference: |
-    （1）投影点的位置$x=r\cos\omega t$，在$-r$和$r$之间来回运动，周期是$\frac{2\pi}\omega$；速度$\dot x=-r\omega\sin\omega t$，在两端为零、经过中点时最大；加速度$\ddot x=-r\omega^2\cos\omega t$。
+    （1）投影点的位置$x=r\cos\omega t$，在$-r$和$r$之间来回运动，周期是$\frac{2\pi}{|\omega|}$；速度$\dot x=-r\omega\sin\omega t$，在两端为零、经过中点时最大；加速度$\ddot x=-r\omega^2\cos\omega t$。
 
     （2）$\ddot x=-\omega^2x$：加速度和离中点的位移成正比、方向相反，总指向中点。这正是向心加速度$-\omega^2\vb r$的$x$分量：$\vb a$指向圆心，它在$x$轴上的分量就指向投影的中点。
 
-    （3）弹簧上的小球、小角度的钟摆，加速度看上去也总指向平衡的位置，而且偏得越远加速度越大。如果它们的加速度也和位移成正比、方向相反，运动就和这个投影点完全一样，是同一种往复运动。这一点要到[简谐运动](lesson:physics.oscillations-waves.simple-harmonic-motion)才能说清楚，这里只是猜测。
+    （3）弹簧上的小球、小角度的钟摆，加速度也总指向平衡的位置，而且偏得越远加速度越大。如果它们的加速度也和位移成正比、方向相反，运动就和这个投影点完全一样，是同一种往复运动。这一点要到[简谐运动](lesson:physics.oscillations-waves.simple-harmonic-motion)才能说清楚，这里只是猜测。钟摆要角度小，这个正比关系才近似成立。

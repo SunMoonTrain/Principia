@@ -1,7 +1,9 @@
 - id: p1
   tier: easy
   statement: |
-    质量$20\,\mathrm{kg}$的箱子放在水平地面上，箱子和地面之间$\mu_{\mathrm s}=0.40$、$\mu_{\mathrm k}=0.30$。用$60\,\mathrm N$的水平力推箱子，箱子受到的摩擦力有多大？$g$取$9.8\,\mathrm{m/s^2}$，以$\mathrm N$为单位。
+    质量$20\,\mathrm{kg}$的箱子静止在水平地面上，箱子和地面之间${\mu_{\mathrm s}=0.40}$，${\mu_{\mathrm k}=0.30}$。用$60\,\mathrm N$的水平力推箱子，箱子受到的摩擦力有多大？
+
+    $g$取$9.8\,\mathrm{m/s^2}$，以$\mathrm N$为单位。
   answer:
     type: number
     value: 60
@@ -11,16 +13,24 @@
     - |
       先判断箱子动不动：最大静摩擦力是多少？
     - |
-      $f_{\max}=\mu_{\mathrm s}mg=0.40\times20\times9.8=78.4\,\mathrm N$，比推力大。
+      $f_{\max}=\mu_{\mathrm s}mg=0.40\times20\times9.8=78.4\,\mathrm N$，比推的力大。
     - |
-      箱子不动，静摩擦力和推力平衡，是$60\,\mathrm N$。
+      箱子推不动，水平方向合力为零。静摩擦力和推的力平衡，是$60\,\mathrm N$。
   solution: |
-    最大静摩擦力$\mu_{\mathrm s}mg=0.40\times196=78.4\,\mathrm N$，推力$60\,\mathrm N$没有超过它，箱子保持静止。水平方向合力为零，静摩擦力和推力等大反向，是$60\,\mathrm N$。用$\mu_{\mathrm k}mg=58.8\,\mathrm N$或$78.4\,\mathrm N$都不对：静摩擦力需要多少给多少。
+    最大静摩擦力是
+
+    $$
+    \mu_{\mathrm s}mg=0.40\times20\times9.8=78.4\,\mathrm N .
+    $$
+
+    推的力是$60\,\mathrm N$，没有超过它，箱子保持静止。水平方向合力（net force）为零，静摩擦力和推的力等大反向，是$60\,\mathrm N$。
+
+    填$78.4\,\mathrm N$不对，那是上限，还没有用到头。填$\mu_{\mathrm k}mg=58.8\,\mathrm N$也不对，箱子没有滑。
 
 - id: p2
   tier: easy
   statement: |
-    下面的说法哪些对？
+    下面的说法哪些对？空气的影响都不计。
   answer:
     type: choice
     multiple: true
@@ -28,30 +38,48 @@
       - |
         静摩擦力的方向一定和物体运动的方向相反
       - |
-        同一个长方体木块，平放和侧放在同一个水平面上滑动，按这一节的经验规律，受到的滑动摩擦力一样大
+        长方体木块的各个面一样粗糙。平放和侧放在同一个水平面上滑动，按这一节的经验规律，滑动摩擦力一样大
       - |
-        木块静止在斜面上；在木块保持静止的范围内，斜面倾角越大，它受的静摩擦力越大
+        木块静止在斜面上，只受重力（weight）、支持力和静摩擦力。在它保持静止的范围内，斜面倾角越大，静摩擦力越大
       - |
         水平传送带匀速运动，货物和它一起匀速前进，货物受到向前的静摩擦力
       - |
-        物体在水平面上只受摩擦力而减速滑行，动摩擦因数越大，速度减小得越快
+        物体在水平面上只靠摩擦力减速滑行。动摩擦因数越大，速度减小得越快
     value: [2, 3, 5]
   hints:
     - |
-      静摩擦力阻碍的是相对运动的趋势；匀速运动时合力为零。
+      静摩擦力拦的是相对滑动的趋势。匀速运动时合力为零。
     - |
-      滑动摩擦力$\mu_{\mathrm k}N$和接触面积无关；斜面上静止的木块，静摩擦力等于$mg\sin\theta$。
+      滑动摩擦力$\mu_{\mathrm k}N$里有没有接触面积？木块静止在斜面上，沿斜面的力要平衡。
     - |
-      B、C、E 对；A、D 错。
-  solution: |
-    A 错：静摩擦力阻碍的是相对运动的趋势，可以和物体对地的运动同向，例如传送带带着货物加速。B 对：两种放法支持力都等于重力，$\mu_{\mathrm k}N$相同。C 对：静止时静摩擦力等于$mg\sin\theta$，倾角越大越大，直到超过最大静摩擦力。
+      A 错：传送带带着货物加速，静摩擦力和货物运动的方向相同。
 
-    D 错：货物匀速，合力为零，水平方向不需要摩擦力，静摩擦力是零。E 对：加速度大小是$\frac{\mu_{\mathrm k}mg}m=\mu_{\mathrm k}g$，动摩擦因数越大，减速越快。
+      B 对：两种放法支持力一样大，$\mu_{\mathrm k}N$就一样大。
+
+      C 对：静摩擦力等于$mg\sin\theta$，倾角越大它越大。
+
+      D 错：货物匀速，合力为零，水平方向不需要摩擦力。
+
+      E 对：减速的加速度是$\mu_{\mathrm k}g$。所以选 B、C、E。
+  solution: |
+    选 B、C、E。
+
+    A 错：静摩擦力拦的是相对滑动的趋势，可以和物体对地的运动同向。传送带带着货物加速就是这样。
+
+    B 对：两种放法，支持力都等于重力，$\mu_{\mathrm k}N$相同。
+
+    C 对：静止时静摩擦力等于$mg\sin\theta$。倾角越大，它越大，直到超过最大静摩擦力。
+
+    D 错：货物匀速前进，合力为零。水平方向没有别的力，静摩擦力也就是零。
+
+    E 对：加速度大小是$\frac{\mu_{\mathrm k}mg}m=\mu_{\mathrm k}g$。
 
 - id: p3
   tier: medium
   statement: |
-    质量$5.0\,\mathrm{kg}$的木块放在水平地面上，用$30\,\mathrm N$的拉力斜向上拉它，拉力和水平方向成$30^\circ$，木块和地面之间的动摩擦因数是$0.25$，木块正在滑动。木块的加速度有多大？$g$取$9.8\,\mathrm{m/s^2}$，以$\mathrm{m/s^2}$为单位，保留三位有效数字。
+    质量$5.0\,\mathrm{kg}$的木块正在水平地面上滑动，动摩擦因数是$0.25$。用$30\,\mathrm N$的拉力斜向上拉它，拉力和水平方向成$30^\circ$，水平分力和滑动的方向相同。
+
+    木块的加速度有多大？$g$取$9.8\,\mathrm{m/s^2}$，以$\mathrm{m/s^2}$为单位，保留三位有效数字。
   answer:
     type: number
     value: (30*cos(30*pi/180) - 0.25*(5*9.8 - 30*sin(30*pi/180)))/5
@@ -62,16 +90,36 @@
     - |
       拉力有向上的分量，支持力不再等于重力。
     - |
-      竖直方向$N+30\sin30^\circ=mg$，$N=49-15=34\,\mathrm N$，滑动摩擦力$0.25\times34=8.5\,\mathrm N$。
+      竖直方向$N+30\sin30^\circ=mg$，所以$N=49-15=34\,\mathrm N$。
+
+      滑动摩擦力是$0.25\times34=8.5\,\mathrm N$。
     - |
-      水平方向$30\cos30^\circ-8.5=5.0a$，$a\approx3.50\,\mathrm{m/s^2}$。
+      水平方向$30\cos30^\circ-8.5=5.0a$，所以
+
+      $$
+      a=\frac{25.98-8.5}{5.0}\approx3.50\,\mathrm{m/s^2} .
+      $$
   solution: |
-    竖直方向没有加速度：$N+F\sin30^\circ=mg$，$N=49-15=34\,\mathrm N$。滑动摩擦力$f=\mu_{\mathrm k}N=8.5\,\mathrm N$，方向向后。水平方向$F\cos30^\circ-f=ma$，$a=\frac{25.98-8.5}{5.0}\approx3.50\,\mathrm{m/s^2}$。斜着向上拉，一方面浪费了一点水平分力，一方面减小了支持力，摩擦力也跟着变小。
+    竖直方向没有加速度，${N+F\sin30^\circ=mg}$，所以
+
+    $$
+    N=49-15=34\,\mathrm N .
+    $$
+
+    滑动摩擦力是$\mu_{\mathrm k}N=8.5\,\mathrm N$，方向向后。水平方向${F\cos30^\circ-f=ma}$，所以
+
+    $$
+    a=\frac{25.98-8.5}{5.0}\approx3.50\,\mathrm{m/s^2} .
+    $$
+
+    斜着向上拉，水平分力小了一点。可是木块被提起了一部分，支持力变小，摩擦力也跟着变小。
 
 - id: p4
   tier: medium
   statement: |
-    木块以$6.0\,\mathrm{m/s}$的速度冲上倾角为$30^\circ$的斜面，木块和斜面之间的动摩擦因数是$0.20$。木块沿斜面最多能冲多远？$g$取$9.8\,\mathrm{m/s^2}$，以$\mathrm m$为单位，保留三位有效数字。
+    木块以$6.0\,\mathrm{m/s}$的速度冲上倾角为$30^\circ$的斜面，木块和斜面之间的动摩擦因数是$0.20$。木块沿斜面最多能冲多远？
+
+    $g$取$9.8\,\mathrm{m/s^2}$，以$\mathrm m$为单位，保留三位有效数字。
   answer:
     type: number
     value: 6^2/(2*9.8*(sin(30*pi/180) + 0.2*cos(30*pi/180)))
@@ -82,65 +130,190 @@
     - |
       木块向上滑，滑动摩擦力沿斜面向下，和重力的分量方向相同。
     - |
-      沿斜面的加速度大小$a=g(\sin30^\circ+0.20\cos30^\circ)$。
+      沿斜面的加速度大小是$a=g(\sin30^\circ+0.20\cos30^\circ)$，一直不变，方向向下。
     - |
-      $a\approx6.60\,\mathrm{m/s^2}$，冲上的距离$\frac{6.0^2}{2a}\approx2.73\,\mathrm m$。
+      $a\approx9.8\times0.6732\approx6.597\,\mathrm{m/s^2}$。速度减到零时，
+
+      $$
+      s=\frac{6.0^2}{2a}\approx2.73\,\mathrm m .
+      $$
   solution: |
-    木块向上滑时，重力沿斜面的分量$mg\sin30^\circ$和滑动摩擦力$\mu_{\mathrm k}mg\cos30^\circ$都沿斜面向下，加速度大小$a=g(\sin30^\circ+0.20\cos30^\circ)\approx9.8\times0.673\approx6.60\,\mathrm{m/s^2}$。由$v^2-v_0^2=-2as$，$s=\frac{36}{2\times6.60}\approx2.73\,\mathrm m$。到最高点后，$\tan30^\circ\approx0.58$大于静摩擦因数时木块会滑回来，下滑时摩擦力反向，加速度变小。
+    木块向上滑时，重力沿斜面的分量$mg\sin30^\circ$沿斜面向下，滑动摩擦力$\mu_{\mathrm k}mg\cos30^\circ$也沿斜面向下。加速度的大小是
+
+    $$
+    a=g(\sin30^\circ+0.20\cos30^\circ)\approx6.597\,\mathrm{m/s^2} .
+    $$
+
+    由$v^2-v_0^2=-2as$，冲到最高点时${v=0}$，
+
+    $$
+    s=\frac{36}{2\times6.597}\approx2.73\,\mathrm m .
+    $$
+
+    到了最高点，要重新判断滑不滑。静摩擦因数小于$\tan30^\circ\approx0.58$时，木块会滑回来。这时摩擦力反过来向上，加速度比上滑时小。
 
 - id: p5
   tier: hard
   statement: |
-    质量为$m$的箱子放在水平地面上，静摩擦因数为$\mu_{\mathrm s}$。用一根绳子斜向上拉箱子，绳子和水平方向成$\varphi$角（$0\le\varphi<90^\circ$）。
+    质量为$m$的箱子静止在水平地面上，静摩擦因数为$\mu_{\mathrm s}$。用一根绳子斜向上拉箱子，绳子和水平方向成$\varphi$角（${0\le\varphi<90^\circ}$）。
 
-    （1）求刚好能拉动箱子的拉力$F(\varphi)$。（2）证明$\tan\varphi=\mu_{\mathrm s}$时这个拉力最小，最小值是$\frac{\mu_{\mathrm s}mg}{\sqrt{1+\mu_{\mathrm s}^2}}$。（3）为什么斜着拉比水平拉省力？
+    （1）求刚好能拉动箱子的拉力$F(\varphi)$。
+
+    （2）证明${\tan\varphi=\mu_{\mathrm s}}$时这个拉力最小，最小值是$\frac{\mu_{\mathrm s}mg}{\sqrt{1+\mu_{\mathrm s}^2}}$。
+
+    （3）角度合适时，为什么斜着拉比水平拉省力？
   hints:
     - |
       刚好拉动时，静摩擦力达到最大值$\mu_{\mathrm s}N$，而$N=mg-F\sin\varphi$。
     - |
-      $F(\varphi)=\frac{\mu_{\mathrm s}mg}{\cos\varphi+\mu_{\mathrm s}\sin\varphi}$，求分母的最大值。
+      $F(\varphi)=\frac{\mu_{\mathrm s}mg}{\cos\varphi+\mu_{\mathrm s}\sin\varphi}$。分子不变，求分母的最大值。
     - |
-      把$\cos\varphi+\mu_{\mathrm s}\sin\varphi$写成$\sqrt{1+\mu_{\mathrm s}^2}\cos(\varphi-\beta)$，$\tan\beta=\mu_{\mathrm s}$。
+      （1）竖直方向合力为零，${N=mg-F\sin\varphi}$。刚好拉动时，水平分力等于最大静摩擦力：
+
+      $$
+      F\cos\varphi=\mu_{\mathrm s}(mg-F\sin\varphi) .
+      $$
+
+      解出
+
+      $$
+      F(\varphi)=\frac{\mu_{\mathrm s}mg}{\cos\varphi+\mu_{\mathrm s}\sin\varphi} .
+      $$
+
+      代回去，看看支持力：
+
+      $$
+      N=\frac{mg\cos\varphi}{\cos\varphi+\mu_{\mathrm s}\sin\varphi} .
+      $$
+
+      ${\varphi<90^\circ}$时它是正的，箱子没有被提离地面，上面的式子就都用得上。
+
+      （2）取锐角$\beta$，使${\tan\beta=\mu_{\mathrm s}}$。那么
+
+      $$
+      \cos\beta=\frac1{\sqrt{1+\mu_{\mathrm s}^2}},\qquad \sin\beta=\frac{\mu_{\mathrm s}}{\sqrt{1+\mu_{\mathrm s}^2}} .
+      $$
+
+      分母就可以合成一个余弦：
+
+      $$
+      \cos\varphi+\mu_{\mathrm s}\sin\varphi=\sqrt{1+\mu_{\mathrm s}^2}\,\cos(\varphi-\beta) .
+      $$
+
+      余弦最大是 1，在${\varphi=\beta}$时取到，也就是${\tan\varphi=\mu_{\mathrm s}}$。这时分母是$\sqrt{1+\mu_{\mathrm s}^2}$，拉力最小：
+
+      $$
+      F_{\min}=\frac{\mu_{\mathrm s}mg}{\sqrt{1+\mu_{\mathrm s}^2}} .
+      $$
+
+      （3）水平拉要$\mu_{\mathrm s}mg$。斜着拉时，向上的分力替地面托住了一部分重量，支持力变小，最大静摩擦力也跟着变小。代价是只有一部分拉力用在水平方向。
+
+      角度不大时，$\cos\varphi$还很接近 1，几乎没有代价，摩擦力却已经明显减小，所以省力。${\mu_{\mathrm s}=0.5}$时，最多能省约$11\%$。
+
+      角度太大就不省了。$\cos(\varphi-\beta)$比$\cos\beta$小时，也就是${\varphi>2\beta}$时，反而比水平拉更费力。${\mu_{\mathrm s}<1}$时，$2\beta$不到$90^\circ$，确实会碰到这种情形。
   reference: |
-    （1）竖直方向$N=mg-F\sin\varphi$。刚好拉动时，水平分力等于最大静摩擦力：$F\cos\varphi=\mu_{\mathrm s}(mg-F\sin\varphi)$，所以$F(\varphi)=\frac{\mu_{\mathrm s}mg}{\cos\varphi+\mu_{\mathrm s}\sin\varphi}$。
+    （1）竖直方向$N=mg-F\sin\varphi$。刚好拉动时，水平分力等于最大静摩擦力：$F\cos\varphi=\mu_{\mathrm s}(mg-F\sin\varphi)$，所以$F(\varphi)=\frac{\mu_{\mathrm s}mg}{\cos\varphi+\mu_{\mathrm s}\sin\varphi}$。代回去，$N=\frac{mg\cos\varphi}{\cos\varphi+\mu_{\mathrm s}\sin\varphi}>0$。
 
     （2）取$\beta$使$\cos\beta=\frac1{\sqrt{1+\mu_{\mathrm s}^2}}$、$\sin\beta=\frac{\mu_{\mathrm s}}{\sqrt{1+\mu_{\mathrm s}^2}}$，分母$=\sqrt{1+\mu_{\mathrm s}^2}\cos(\varphi-\beta)$，在$\varphi=\beta$即$\tan\varphi=\mu_{\mathrm s}$时最大，等于$\sqrt{1+\mu_{\mathrm s}^2}$。所以$F_{\min}=\frac{\mu_{\mathrm s}mg}{\sqrt{1+\mu_{\mathrm s}^2}}$。
 
-    （3）水平拉要$\mu_{\mathrm s}mg$。斜着拉时，向上的分力减小了支持力，最大静摩擦力跟着减小；代价是水平分力只是拉力的一部分。两者权衡，在$\tan\varphi=\mu_{\mathrm s}$时最省力，例如$\mu_{\mathrm s}=0.5$时约省$11\%$。
+    （3）水平拉要$\mu_{\mathrm s}mg$。斜着拉时，向上的分力减小了支持力，最大静摩擦力跟着减小；代价是水平分力只是拉力的一部分。两者权衡，在$\tan\varphi=\mu_{\mathrm s}$时最省力，例如$\mu_{\mathrm s}=0.5$时约省$11\%$。$0<\varphi<2\beta$时才比水平拉省力。
 
 - id: p6
   tier: hard
   statement: |
-    半径为$R$的弯道路面向外侧抬高，倾角为$\theta$，轮胎和路面之间的静摩擦因数为$\mu_{\mathrm s}$。
+    弯道的半径为$R$，路面向外侧抬高，倾角为$\theta$。轮胎和路面之间的静摩擦因数为$\mu_{\mathrm s}$。汽车以不变的速率$v$转弯。
 
-    （1）汽车以多大的速率转弯时，不需要摩擦力？（2）证明汽车不打滑的速率范围是$gR\frac{\tan\theta-\mu_{\mathrm s}}{1+\mu_{\mathrm s}\tan\theta}\le v^2\le gR\frac{\tan\theta+\mu_{\mathrm s}}{1-\mu_{\mathrm s}\tan\theta}$（设$\mu_{\mathrm s}\tan\theta<1$；左边小于零时下限取零）。（3）$\theta=0$时回到什么结果？
+    （1）$v$多大时，不需要摩擦力？
+
+    （2）设${\mu_{\mathrm s}\tan\theta<1}$。证明汽车不打滑的速率范围是
+
+    $$
+    gR\,\frac{\tan\theta-\mu_{\mathrm s}}{1+\mu_{\mathrm s}\tan\theta}\le v^2\le gR\,\frac{\tan\theta+\mu_{\mathrm s}}{1-\mu_{\mathrm s}\tan\theta} ,
+    $$
+
+    左边小于零时，下限取零。
+
+    （3）${\theta=0}$时回到什么结果？
   hints:
     - |
-      （1）就是倾斜弯道的设计速率$v^2=gR\tan\theta$。
+      （1）就是倾斜弯道的设计速率。（2）比设计速率快，汽车有往哪边滑的趋势？慢呢？
     - |
-      速率最大时汽车有向外滑的趋势，静摩擦力沿路面向内（向下），大小达到$\mu_{\mathrm s}N$；最小时反过来。
+      速率最大时，汽车有向外滑的趋势，静摩擦力沿路面向内（向下），达到$\mu_{\mathrm s}N$。最小时反过来。
+
+      也可以对任意的$v$求出需要的摩擦力$f$，再让${|f|\le\mu_{\mathrm s}N}$。
     - |
-      把支持力和摩擦力都分解成水平、竖直两个分量，竖直方向合力为零，水平方向合力等于$\frac{mv^2}R$。
+      （1）不需要摩擦力时，由支持力的水平分量提供向心力：
+
+      $$
+      N\cos\theta=mg,\qquad N\sin\theta=\frac{mv^2}R .
+      $$
+
+      两式相除，${v^2=gR\tan\theta}$，也就是${v=\sqrt{gR\tan\theta}}$。[圆周运动的动力学](lesson:physics.newtonian-mechanics.circular-dynamics)例 2 算的就是这个速率。
+
+      （2）对任意的$v$，求出需要的静摩擦力。沿路面向内（向下）取为正，记作$f$。汽车的加速度是$\frac{v^2}R$，水平指向弯道内侧。
+
+      沿路面和垂直于路面分解，加速度的两个分量是$\frac{v^2}R\cos\theta$和$\frac{v^2}R\sin\theta$，所以
+
+      $$
+      \begin{aligned}
+      mg\sin\theta+f&=\frac{mv^2}R\cos\theta,\\
+      N-mg\cos\theta&=\frac{mv^2}R\sin\theta .
+      \end{aligned}
+      $$
+
+      不打滑，就是${-\mu_{\mathrm s}N\le f\le\mu_{\mathrm s}N}$。先看右半边${f\le\mu_{\mathrm s}N}$，代入，约掉$m$，整理成
+
+      $$
+      \frac{v^2}R(\cos\theta-\mu_{\mathrm s}\sin\theta)\le g(\sin\theta+\mu_{\mathrm s}\cos\theta) .
+      $$
+
+      ${\mu_{\mathrm s}\tan\theta<1}$，左边的括号是正的。两边除以它，再上下同除以$\cos\theta$，就是上限。
+
+      左半边${f\ge-\mu_{\mathrm s}N}$，同样整理成
+
+      $$
+      \frac{v^2}R(\cos\theta+\mu_{\mathrm s}\sin\theta)\ge g(\sin\theta-\mu_{\mathrm s}\cos\theta) .
+      $$
+
+      这就是下限。两个不等式都可以倒推回去，所以范围正好是这些速率。
+
+      ${\tan\theta\le\mu_{\mathrm s}}$时，右边不大于零，这个条件总成立，下限就是零。这时路面坡度不大，汽车停在弯道上也不会往内侧滑。
+
+      （3）${\theta=0}$时，${\tan\theta=0}$，上限是$\mu_{\mathrm s}gR$，正是例 2 的平路转弯。下限是零：平路上开得再慢也转得过去。
   reference: |
     （1）不需要摩擦力时，支持力的水平分量提供向心力，$v^2=gR\tan\theta$（见[圆周运动的动力学](lesson:physics.newtonian-mechanics.circular-dynamics)例 2）。
 
-    （2）速率最大时，静摩擦力$\mu_{\mathrm s}N$沿路面向下。竖直方向：$N\cos\theta-\mu_{\mathrm s}N\sin\theta=mg$；水平方向：$N\sin\theta+\mu_{\mathrm s}N\cos\theta=\frac{mv^2}R$。两式相除，$v^2=gR\frac{\sin\theta+\mu_{\mathrm s}\cos\theta}{\cos\theta-\mu_{\mathrm s}\sin\theta}=gR\frac{\tan\theta+\mu_{\mathrm s}}{1-\mu_{\mathrm s}\tan\theta}$。速率最小时摩擦力沿路面向上，把$\mu_{\mathrm s}$换成$-\mu_{\mathrm s}$，得到下限$gR\frac{\tan\theta-\mu_{\mathrm s}}{1+\mu_{\mathrm s}\tan\theta}$；$\tan\theta\le\mu_{\mathrm s}$时它不大于零，停在弯道上也不会滑下来，下限取零。
+    （2）速率最大时，静摩擦力$\mu_{\mathrm s}N$沿路面向下。竖直方向：$N\cos\theta-\mu_{\mathrm s}N\sin\theta=mg$；水平方向：$N\sin\theta+\mu_{\mathrm s}N\cos\theta=\frac{mv^2}R$。两式相除，$v^2=gR\frac{\sin\theta+\mu_{\mathrm s}\cos\theta}{\cos\theta-\mu_{\mathrm s}\sin\theta}=gR\frac{\tan\theta+\mu_{\mathrm s}}{1-\mu_{\mathrm s}\tan\theta}$。速率最小时摩擦力沿路面向上，把$\mu_{\mathrm s}$换成$-\mu_{\mathrm s}$，得到下限$gR\frac{\tan\theta-\mu_{\mathrm s}}{1+\mu_{\mathrm s}\tan\theta}$；$\tan\theta\le\mu_{\mathrm s}$时它不大于零，停在弯道上也不会滑下来，下限取零。只算两个端点时，要补一句中间的速率需要的摩擦力没有超过上限；第 3 级提示的不等式写法一次管到全部速率。
 
     （3）$\theta=0$时上限是$\mu_{\mathrm s}gR$，正是例 2 的平路转弯；下限是零。
 
 - id: p7
   tier: thinking
   statement: |
-    汽车紧急刹车时，如果车轮被刹死、在路面上滑行，反而比车轮刚好不打滑时停得慢，汽车的防抱死系统（ABS）就是为了避免车轮刹死。
+    汽车在沥青路上紧急刹车。如果车轮被刹死、在路面上滑行，反而比车轮刚好不打滑时停得慢。防抱死系统（anti-lock braking system，ABS）就是为了避免车轮刹死。
 
-    （1）车轮没有刹死时，轮胎和路面之间是静摩擦还是滑动摩擦？刹死以后呢？（2）为什么不刹死时减速可以更快？（3）车轮刹死时为什么还容易失去方向控制？
+    （1）车轮没有刹死时，轮胎和路面之间是静摩擦还是滑动摩擦？刹死以后呢？
+
+    （2）为什么不刹死时减速可以更快？
+
+    （3）车轮刹死时为什么还容易失去方向控制？
   hints:
     - |
       车轮滚动而不打滑时，轮胎和路面接触的那一点相对路面是否滑动？
     - |
-      比较最大静摩擦力$\mu_{\mathrm s}N$和滑动摩擦力$\mu_{\mathrm k}N$。
+      比较最大静摩擦力$\mu_{\mathrm s}N$和滑动摩擦力$\mu_{\mathrm k}N$。再想想滑动摩擦力的方向由什么决定。
     - |
-      转弯需要侧向的力，滑动摩擦力的方向由什么决定？
+      （1）车轮滚动而不打滑时，轮胎一边向前走一边转。接触路面的那一点，在接触的那一刻相对路面静止，是静摩擦。刹死以后，轮子不转了，整个轮胎在路面上向前滑，是滑动摩擦。
+
+      （2）让汽车减速的，是路面对轮胎向后的摩擦力。不打滑时它最大能到$\mu_{\mathrm s}N$，刹死后只有$\mu_{\mathrm k}N$。路面水平时${N=mg}$，减速的加速度最大是$\mu_{\mathrm s}g$，刹死后是$\mu_{\mathrm k}g$。
+
+      沥青路上${\mu_{\mathrm s}>\mu_{\mathrm k}}$，所以踩到刚好不打滑，停得最快。ABS 在车轮将要刹死时松一下，再接着刹，让轮胎一直待在这个边上。
+
+      （3）滑动摩擦力的方向由相对滑动的方向定。车往前滑，摩擦力就向后，没有侧向的分量。这时打方向盘，前轮的朝向变了，滑动的方向却没有变，路面给不出转弯要的向心力。车只能顺着原来的方向滑出去。
+
+      没有刹死时，静摩擦力的方向不受这个限制。它可以一部分向后，一部分向侧面，只要总的大小不超过$\mu_{\mathrm s}N$。所以车还转得动。
+
+      这里是理想的说法，真实的轮胎刹车时总有一点点打滑。路上积着厚雪或松碎石时，刹死的轮子会在前面推起一堆，反而可能停得更快。
   reference: |
     （1）车轮滚动而不打滑时，轮胎和路面接触的那一点相对路面静止，是静摩擦；刹死后轮胎在路面上滑，是滑动摩擦。
 
@@ -151,16 +324,40 @@
 - id: p8
   tier: thinking
   statement: |
-    光滑水平桌面上，木块 A 叠放在木板 B 上，A 和 B 之间的静摩擦因数为$\mu_{\mathrm s}$。用水平力$F$拉下面的木板 B。
+    光滑水平桌面上，木块 A 叠放在木板 B 上，两者的质量是$m_A$和$m_B$，之间的静摩擦因数为$\mu_{\mathrm s}$。开始时都静止。用水平力$F$拉下面的木板 B。
 
-    （1）A 和 B 一起加速时，A 受到的摩擦力朝哪边？是谁给它的？（2）拉力增大到多少，A 会相对 B 滑动？（3）如果改为拉上面的 A，A、B 一起运动的最大拉力会一样吗？
+    （1）A 和 B 一起加速时，A 受到的摩擦力朝哪边？是谁给它的？
+
+    （2）拉力增大到多少，A 会相对 B 滑动？
+
+    （3）如果改为拉上面的 A，A、B 一起运动的最大拉力会一样吗？
   hints:
     - |
-      A 能加速，必须有一个水平方向的力作用在它身上；它只和 B 接触。
+      A 能加速，必须有一个水平方向的力作用在它身上。它只和 B 接触。
     - |
-      A 的最大加速度是$\frac{\mu_{\mathrm s}m_Ag}{m_A}=\mu_{\mathrm s}g$，整体的加速度不能超过它。
+      A 的最大加速度是$\frac{\mu_{\mathrm s}m_Ag}{m_A}=\mu_{\mathrm s}g$，整体的加速度不能超过它。拉 A 时，先问 B 的最大加速度是多少。
     - |
-      拉 A 时，能带动 B 的只有 A、B 之间的静摩擦力，B 的最大加速度是多少？
+      （1）A 跟着 B 向前加速，就要有向前的力。水平方向只有 B 碰着它，所以是 B 给 A 的静摩擦力，方向向前。由牛顿第三定律（Newton's third law），A 给 B 的静摩擦力向后。
+
+      （2）A 和 B 之间的支持力是$m_Ag$，静摩擦力最多是$\mu_{\mathrm s}m_Ag$。A 只靠它加速，加速度最多是$\mu_{\mathrm s}g$。
+
+      一起运动时，用整体法（whole-system method），加速度是$\frac F{m_A+m_B}$。它不能超过$\mu_{\mathrm s}g$，所以
+
+      $$
+      F\le\mu_{\mathrm s}(m_A+m_B)g .
+      $$
+
+      拉力超过这个数，B 冲得更快，A 跟不上，就相对 B 向后滑。
+
+      （3）一般不一样。拉 A 时，要靠摩擦力带动的换成了 B。A 给 B 的静摩擦力同样最多是$\mu_{\mathrm s}m_Ag$，B 的加速度最多是$\frac{\mu_{\mathrm s}m_Ag}{m_B}$。整体的加速度不能超过它：
+
+      $$
+      F\le\mu_{\mathrm s}m_Ag\cdot\frac{m_A+m_B}{m_B} .
+      $$
+
+      和（2）的上限比，它是$\frac{m_A}{m_B}$倍。A 比 B 轻，拉 A 就更容易滑开。A 比 B 重，正好反过来。只有${m_A=m_B}$时两种拉法一样。
+
+      道理是：摩擦力的上限没有变，变的是它要带动谁。带动的那一块越轻，跟得上的加速度就越大。
   reference: |
     （1）A 跟着 B 向前加速，需要向前的力，而 A 在水平方向只和 B 接触，所以 B 给 A 的静摩擦力向前。反过来，A 给 B 的静摩擦力向后。
 

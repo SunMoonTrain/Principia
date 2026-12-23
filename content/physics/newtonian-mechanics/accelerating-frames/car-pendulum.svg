@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 262" width="640" height="262" font-size="14">
-  <!-- 向右加速的车厢里，车顶吊着的小球相对车厢静止，绳子向后偏。左图在地面上看：拉力 T 和重力 mg 的合力水平向右，大小是 ma。右图在车厢里看：再加上水平向左、大小为 ma 的惯性力 F惯，三个力平衡。箭头的长短按同一比例画。 -->
+  <!-- 向右加速的车厢里，车顶吊着的小球相对车厢静止，绳子向后偏。左图在地面上看：拉力 T 和重力 mg 的合力水平向右，大小是 ma₀。右图在车厢里看：再加上水平向左、大小为 ma₀ 的惯性力 F惯，三个力平衡。箭头的长短按同一比例画。 -->
   <path d="M 40.0 50.0 L 280.0 50.0 L 280.0 200.0 L 40.0 200.0 Z" style="stroke: currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" />
   <circle cx="90.0" cy="210.0" r="10.0" style="stroke: currentColor" fill="none" stroke-width="1.6" />
   <circle cx="230.0" cy="210.0" r="10.0" style="stroke: currentColor" fill="none" stroke-width="1.6" />
