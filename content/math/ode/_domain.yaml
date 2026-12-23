@@ -56,7 +56,7 @@ glossary:
     en: |
       initial value problem
     brief: |
-      微分方程加上初始条件$y(x_0)=y_0$，要求的是满足这个条件的解。
+      微分方程加上初始条件，求满足初始条件的解；一阶方程给$y(x_0)$，二阶的还要给$y'(x_0)$。
     definedIn: math.ode.what-is-ode
     anchor: def-ivp
   - id: math.ode.direction-field
@@ -101,7 +101,7 @@ glossary:
     en: |
       logistic equation
     brief: |
-      $y'=ry\bigl(1-\frac yK\bigr)$：数量小时近似指数增长，接近$K$时增长停止，解是 S 形曲线。
+      $y'=ry\bigl(1-\frac yK\bigr)$（$r,K>0$）：数量小时近似指数增长，接近$K$时增长几乎停止；从很小的数量出发，解是 S 形曲线。
     definedIn: math.ode.separable
     anchor: def-logistic
   - id: math.ode.carrying-capacity
@@ -128,7 +128,7 @@ glossary:
     en: |
       integrating factor
     brief: |
-      乘到方程两边、让左边变成某个函数的导数的因子；对$y'+py=q$，它是$e^{\int p\dd x}$。
+      乘到方程两边、处处不为$0$、让左边变成某个函数的导数的因子；对$y'+py=q$，它是$e^{\int p\dd x}$。
     definedIn: math.ode.linear-first-order
     anchor: def-integrating-factor
   - id: math.ode.exact-equation
@@ -328,7 +328,7 @@ glossary:
     en: |
       fundamental set of solutions
     brief: |
-      二阶齐次线性方程的两个线性无关的解；全部解都是它们的线性组合。
+      $y''+py'+qy=0$（$p$、$q$连续）的两个线性无关的解；全部解都是它们的线性组合。
     definedIn: math.ode.second-order-linear
     anchor: def-fundamental-set
   - id: math.ode.wronskian
@@ -337,7 +337,7 @@ glossary:
     en: |
       Wronskian
     brief: |
-      $W=y_1y_2'-y_1'y_2$；对同一个方程的两个解，它不为零当且仅当两者线性无关。
+      $W=y_1y_2'-y_1'y_2$；对$y''+py'+qy=0$（$p$、$q$连续）的两个解，它不为零当且仅当两者线性无关。
     definedIn: math.ode.second-order-linear
     anchor: def-wronskian
   - id: math.ode.abel-formula
@@ -346,7 +346,7 @@ glossary:
     en: |
       Abel's formula
     brief: |
-      两个解的朗斯基行列式满足$W'=-pW$，所以要么处处为零，要么处处不为零。
+      $y''+py'+qy=0$（$p$、$q$连续）的两个解的朗斯基行列式满足$W'=-pW$，所以要么处处为零，要么处处不为零。
     definedIn: math.ode.second-order-linear
     anchor: thm-abel
   - id: math.ode.characteristic-equation
@@ -400,7 +400,7 @@ glossary:
     en: |
       singular point
     brief: |
-      不是常点的点，例如首项系数$a(x)$的零点；解在那里可能不是幂级数。
+      不是常点的点；系数是多项式时，就是约去公因子以后首项系数的零点。解在那里可能不是幂级数。
     definedIn: math.ode.series-solutions
     anchor: def-ordinary-point
   - id: math.ode.recurrence-relation
@@ -463,7 +463,7 @@ glossary:
     en: |
       Laplace transform
     brief: |
-      $F(s)=\int_0^{\infty}e^{-st}f(t)\dd t$；它把求导变成乘以$s$，把常系数线性方程变成代数方程。
+      $F(s)=\int_0^{\infty}e^{-st}f(t)\dd t$；它把求导变成乘以$s$再减去初值，把常系数线性方程变成代数方程。
     definedIn: math.ode.laplace-transform
     anchor: def-laplace
   - id: math.ode.exponential-order
@@ -472,7 +472,7 @@ glossary:
     en: |
       exponential order
     brief: |
-      $t$足够大时$|f(t)|\le Me^{at}$；这时拉普拉斯变换在$s>a$时存在。
+      $t$足够大时$|f(t)|\le Me^{at}$；$f$又分段连续时，拉普拉斯变换在$s>a$时存在。
     definedIn: math.ode.laplace-transform
     anchor: def-exponential-order
   - id: math.ode.inverse-laplace-transform
@@ -625,7 +625,7 @@ glossary:
     en: |
       underdamped
     brief: |
-      阻尼振动$my''+cy'+ky=0$中$c^2<4mk$的情形：解来回振荡，振幅按指数衰减。
+      阻尼振动$my''+cy'+ky=0$中$c>0$、$c^2<4mk$的情形：解来回振荡，振幅按指数衰减。
     definedIn: math.ode.constant-coefficients
     anchor: def-damping-cases
   - id: math.ode.critically-damped
@@ -643,7 +643,7 @@ glossary:
     en: |
       overdamped
     brief: |
-      阻尼振动$my''+cy'+ky=0$中$c^2>4mk$的情形：两个负实根，解不振荡，回去得慢。
+      阻尼振动$my''+cy'+ky=0$中$c^2>4mk$的情形：特征方程有两个负实根，解不振荡。
     definedIn: math.ode.constant-coefficients
     anchor: def-damping-cases
   - id: math.ode.linearization

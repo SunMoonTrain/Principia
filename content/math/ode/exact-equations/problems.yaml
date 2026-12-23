@@ -11,43 +11,69 @@
     - |
       $\frac{\partial M}{\partial y}=ax$，$\frac{\partial N}{\partial x}=2x$。
     - |
-      恰当要求$\frac{\partial M}{\partial y}=\frac{\partial N}{\partial x}$，即$ax=2x$对所有$x$成立，所以$a=2$。这时势函数是$F=x^2y+x+\frac{y^2}{2}$。
+      恰当要求$\frac{\partial M}{\partial y}=\frac{\partial N}{\partial x}$，即$ax=2x$处处成立。所以${a=2}$。
+
+      这时势函数是$F=x^2y+x+\frac{y^2}{2}$。
   solution: |
-    $ax=2x$，所以$a=2$，填 `2`。
+    恰当要求$ax=2x$对所有$x$成立，所以${a=2}$，填 `2`。
+
+    ${a=2}$时确实有势函数$F=x^2y+x+\frac{y^2}2$。
 
 - id: p2
   tier: easy
   statement: |
-    解初值问题$(2x+y)\dd x+(x+2y)\dd y=0$，$y(1)=1$，求$y(0)$。
+    解初值问题$(2x+y)\dd x+(x+2y)\dd y=0$，$y(1)=1$，求$y(0)$。（保留三位小数）
   answer:
     type: number
     value: sqrt(3)
+  tolerance: { abs: 0.0005 }
   hints:
     - |
       先验证它恰当，再求势函数$F$，解满足$F(x,y)=C$。
     - |
-      $F=x^2+xy+y^2$，由$y(1)=1$得$C=3$。
+      $F=x^2+xy+y^2$，由$y(1)=1$得${C=3}$。
     - |
-      $\frac{\partial M}{\partial y}=1=\frac{\partial N}{\partial x}$，恰当。$F=\int(2x+y)\dd x=x^2+xy+g(y)$，由${\frac{\partial F}{\partial y}=x+g'(y)=x+2y}$得$g=y^2$，所以$F=x^2+xy+y^2$，过$(1,1)$的那条等值线是$x^2+xy+y^2=3$。$x=0$时$y^2=3$；解从$y(1)=1>0$连续地走过来，沿途$N=x+2y>0$，取正的那个，$y(0)=\sqrt3\approx1.732$。
+      $\frac{\partial M}{\partial y}=1=\frac{\partial N}{\partial x}$，恰当。先得$F=x^2+xy+g(y)$，再由$x+g'(y)=x+2y$得$g=y^2$。所以$F=x^2+xy+y^2$，过$(1,1)$的等值线是$x^2+xy+y^2=3$。
+
+      ${x=0}$时${y^2=3}$，$y$有正负两个值，要挑一个。把等值线的方程对$y$配方，得
+
+      $$
+      x+2y=\pm\sqrt{12-3x^2} .
+      $$
+
+      ${x=1}$时左边是$3$，取正号。从${x=1}$走到${x=0}$，根号里一直是正的，解不会跳到另一支上去。所以${x=0}$时${2y=\sqrt{12}}$，$y(0)=\sqrt3\approx1.732$。
   solution: |
-    $F=x^2+xy+y^2=3$，$x=0$时$y=\sqrt3$，填 `sqrt(3)`。
+    方程恰当，势函数是$F=x^2+xy+y^2$。由$y(1)=1$，解满足$x^2+xy+y^2=3$。
+
+    ${x=0}$时${y^2=3}$。解从$(1,1)$连续地走过来，留在$x+2y>0$的那一支上，所以取正的。$y(0)=\sqrt3\approx1.732$，也可以填 `sqrt(3)`。
 
 - id: p3
   tier: medium
   statement: |
-    方程$(3xy+y^2)\dd x+(x^2+xy)\dd y=0$有只依赖$x$的积分因子。用它解初值问题$y(1)=1$，求$y(2)$。
+    方程$(3xy+y^2)\dd x+(x^2+xy)\dd y=0$有只依赖$x$的积分因子。用它解初值问题$y(1)=1$，求$y(2)$。（保留三位小数）
   answer:
     type: number
     value: (sqrt(19) - 4)/2
+  tolerance: { abs: 0.0005 }
   hints:
     - |
       算$\frac1N\bigl(\frac{\partial M}{\partial y}-\frac{\partial N}{\partial x}\bigr)$。
     - |
       $\frac{(3x+2y)-(2x+y)}{x^2+xy}=\frac{x+y}{x(x+y)}=\frac1x$，积分因子是$\mu=x$。
     - |
-      乘以$x$得$(3x^2y+xy^2)\dd x+(x^3+x^2y)\dd y=0$，恰当，势函数$F=x^3y+\frac{x^2y^2}{2}$。由$y(1)=1$得$F=\frac32$。$x=2$时$8y+2y^2=\frac32$，$y=\frac{-8\pm\sqrt{76}}{4}$；解从$y(1)=1$连续地走来，沿途$x+y>0$，取正的那个根：$y(2)=\frac{\sqrt{19}-4}{2}\approx0.1794$。
+      乘以$x$，得$(3x^2y+xy^2)\dd x+(x^3+x^2y)\dd y=0$。两个偏导数都是$3x^2+2xy$，恰当。势函数是$F=x^3y+\frac{x^2y^2}{2}$，由$y(1)=1$得${F=\frac32}$。
+
+      ${x=2}$时$8y+2y^2=\frac32$，即$4y^2+16y-3=0$，两个根是
+
+      $$
+      y=\frac{-4\pm\sqrt{19}}{2} .
+      $$
+
+      解出$x+y=\pm\sqrt{x^2+3/x^2}$，根号里一直是正的，解不会跳到另一支上去。初始点处$x+y=2$，取正号，所以${x=2}$时取大的那个根：$y(2)=\frac{\sqrt{19}-4}{2}\approx0.179$。
   solution: |
-    $\mu=x$，$F=x^3y+\frac{x^2y^2}{2}=\frac32$；$x=2$时$2y^2+8y-\frac32=0$，取正根$y=\frac{\sqrt{19}-4}{2}$，填 `(sqrt(19)-4)/2`。
+    积分因子是$\mu=x$，势函数是$F=x^3y+\frac{x^2y^2}{2}$，解满足${F=\frac32}$。
+
+    ${x=2}$时$2y^2+8y-\frac32=0$。解从$(1,1)$连续地走过来，一直有$x+y>0$，所以取大的那个根。$y(2)=\frac{\sqrt{19}-4}{2}\approx0.179$，也可以填 `(sqrt(19)-4)/2`。
 
 - id: p4
   tier: medium
@@ -68,78 +94,185 @@
     value: [1, 3]
   hints:
     - |
-      逐个算$\frac{\partial M}{\partial y}$和$\frac{\partial N}{\partial x}$，整个平面是一个没有洞的区域。
+      逐个算$\frac{\partial M}{\partial y}$和$\frac{\partial N}{\partial x}$。判别法对整个平面也适用。
     - |
-      A：$\cos x$和$\cos x$；B：$x^2$和$y^2$；C：$e^y$和$e^y$；D：$2$和$1$。
+      依次写出$\frac{\partial M}{\partial y}$和$\frac{\partial N}{\partial x}$：
+
+      - A 的两个都是$\cos x$。
+      - B 的是$x^2$和$y^2$。
+      - C 的两个都是$e^y$。
+      - D 的是$2$和$1$。
     - |
-      A、C 的两个偏导数处处相等，平面上判别法适用，是恰当方程；势函数分别是$y\sin x+x^2$和$xe^y+y^2$。B 的$x^2\ne y^2$，D 的$2\ne1$，不恰当。答案是 A 和 C。
+      A、C 的两个偏导数处处相等，是恰当方程。势函数分别是$y\sin x+x^2$和$xe^y+y^2$。
+
+      B 的$x^2$和$y^2$只在直线$y=\pm x$上相等。D 的$2$和$1$处处不等。所以 B、D 不恰当。答案是 A 和 C。
   solution: |
-    A、C 满足$\frac{\partial M}{\partial y}=\frac{\partial N}{\partial x}$（势函数$y\sin x+x^2$、$xe^y+y^2$），B、D 不满足。答案是 A、C。
+    A、C 处处有$\frac{\partial M}{\partial y}=\frac{\partial N}{\partial x}$，势函数分别是$y\sin x+x^2$和$xe^y+y^2$。
+
+    B 的两个偏导数是$x^2$和$y^2$，只在直线$y=\pm x$上相等。D 的是$2$和$1$，处处不等。答案是 A、C。
 
 - id: p5
   tier: hard
   statement: |
-    设$M$、$N$、$\frac{\partial M}{\partial y}$、$\frac{\partial N}{\partial x}$在矩形$R=[a,b]\times[c,d]$上连续，并且$\frac{\partial M}{\partial y}=\frac{\partial N}{\partial x}$。取$(x_0,y_0)\in R$，证明$F(x,y)=\int_{x_0}^{x}M(s,y_0)\dd s+\int_{y_0}^{y}N(x,t)\dd t$满足$\frac{\partial F}{\partial x}=M$、$\frac{\partial F}{\partial y}=N$。
+    设$M$、$N$在矩形$R=[a,b]\times[c,d]$上连续。偏导数$\frac{\partial M}{\partial y}$、$\frac{\partial N}{\partial x}$也在$R$上连续，并且处处相等。取$(x_0,y_0)\in R$，令
+
+    $$
+    F(x,y)=\int_{x_0}^{x}M(s,y_0)\dd s+\int_{y_0}^{y}N(x,t)\dd t .
+    $$
+
+    证明$\frac{\partial F}{\partial x}=M$，$\frac{\partial F}{\partial y}=N$。
   hints:
     - |
-      对$y$求偏导时，第一项不含$y$；对$x$求偏导时，第二项的被积函数含$x$。
+      对$y$求偏导时，第一项不含$y$。对$x$求偏导时，第二项的被积函数含$x$。
     - |
-      $\frac{\partial F}{\partial y}=N(x,y)$由[微积分基本定理](lesson:math.calculus.fundamental-theorem)（fundamental theorem of calculus）得到。$\frac{\partial F}{\partial x}=M(x,y_0)+\int_{y_0}^{y}\frac{\partial N}{\partial x}(x,t)\dd t$，这一步是积分号下求导（见[含参变量积分](lesson:math.analysis.parameter-integrals#thm-leibniz-rule)）。
-    - |
-      第一项与$y$无关，由[微积分基本定理](lesson:math.calculus.fundamental-theorem)，第二项对$y$的偏导是$N(x,y)$，所以$\frac{\partial F}{\partial y}=N$。
+      $\frac{\partial F}{\partial y}=N(x,y)$由[微积分基本定理](lesson:math.calculus.fundamental-theorem#thm-ftc)（fundamental theorem of calculus）得到。
 
-      对$x$：第一项的偏导是$M(x,y_0)$；第二项是含参变量$x$的积分，$N$和$\frac{\partial N}{\partial x}$在矩形上连续，可以在积分号下求导（见[含参变量积分](lesson:math.analysis.parameter-integrals#thm-leibniz-rule)），得$\int_{y_0}^{y}\frac{\partial N}{\partial x}(x,t)\dd t=\int_{y_0}^{y}\frac{\partial M}{\partial y}(x,t)\dd t=M(x,y)-M(x,y_0)$。两项相加，$\frac{\partial F}{\partial x}=M(x,y)$。这里用到积分路线（先沿$y=y_0$走，再竖直走）留在$R$里，所以要求区域是矩形。
+      $\frac{\partial F}{\partial x}=M(x,y_0)+\int_{y_0}^{y}\frac{\partial N}{\partial x}(x,t)\dd t$，这一步是积分号下求导，见[含参变量积分](lesson:math.analysis.parameter-integrals#thm-leibniz-rule)。
+    - |
+      **对$y$求偏导。** 第一项不含$y$，偏导是$0$。第二项里$x$固定，$N(x,t)$是$t$的连续函数。由[微积分基本定理](lesson:math.calculus.fundamental-theorem#thm-ftc)，它对上限$y$的导数是$N(x,y)$，所以$\frac{\partial F}{\partial y}=N$。
+
+      **对$x$求偏导。** 第一项同样用微积分基本定理，偏导是$M(x,y_0)$。
+
+      第二项的被积函数含$x$，要在积分号下求导。$N$和$\frac{\partial N}{\partial x}$在矩形上连续，满足[含参变量积分](lesson:math.analysis.parameter-integrals#thm-leibniz-rule)里的条件。所以第二项的偏导是
+
+      $$
+      \int_{y_0}^{y}\frac{\partial N}{\partial x}(x,t)\dd t=\int_{y_0}^{y}\frac{\partial M}{\partial y}(x,t)\dd t=M(x,y)-M(x,y_0) .
+      $$
+
+      第一个等号用了两个偏导数相等的条件。第二个等号用了[牛顿-莱布尼茨公式](lesson:math.calculus.fundamental-theorem#thm-newton-leibniz)。$x$固定时，被积函数对$t$的一个原函数就是$M(x,t)$。
+
+      两项相加，$M(x,y_0)$抵消，$\frac{\partial F}{\partial x}=M(x,y)$。
+
+      **矩形用在哪里。** $F$是沿一条折线加起来的：先水平走到$(x,y_0)$，再竖直走到$(x,y)$。对矩形里的每个点，这条折线都留在$R$里，被积函数才处处有定义。
   reference: |
-    $\frac{\partial F}{\partial y}=N$（[微积分基本定理](lesson:math.calculus.fundamental-theorem)）。$\frac{\partial F}{\partial x}=M(x,y_0)+\int_{y_0}^{y}N_x(x,t)\dd t=M(x,y_0)+\int_{y_0}^{y}M_y(x,t)\dd t=M(x,y)$，第二步[积分号下求导](lesson:math.analysis.parameter-integrals#thm-leibniz-rule)，第三步用$N_x=M_y$和牛顿-莱布尼茨公式。折线积分路线要留在区域里，所以用矩形。
+    $\frac{\partial F}{\partial y}=N$（[微积分基本定理](lesson:math.calculus.fundamental-theorem)）。$\frac{\partial F}{\partial x}=M(x,y_0)+\int_{y_0}^{y}N_x(x,t)\dd t=M(x,y_0)+\int_{y_0}^{y}M_y(x,t)\dd t=M(x,y)$。第一步[积分号下求导](lesson:math.analysis.parameter-integrals#thm-leibniz-rule)，第二步用$N_x=M_y$，第三步用牛顿-莱布尼茨公式。折线积分路线要留在区域里，所以用矩形。
 
 - id: p6
   tier: hard
   statement: |
-    设$M=-\frac{y}{x^2+y^2}$，$N=\frac{x}{x^2+y^2}$，定义在去掉原点的平面$D$上。(1) 验证在$D$上$\frac{\partial M}{\partial y}=\frac{\partial N}{\partial x}$。(2) 证明方程$M\dd x+N\dd y=0$在$D$上不恰当。(3) 它在右半平面$x>0$上恰当吗？
+    设$M=-\frac{y}{x^2+y^2}$，$N=\frac{x}{x^2+y^2}$，定义在去掉原点的平面$D$上。
+
+    （1）验证在$D$上$\frac{\partial M}{\partial y}=\frac{\partial N}{\partial x}$。
+
+    （2）证明方程$M\dd x+N\dd y=0$在$D$上不恰当。
+
+    （3）它在右半平面$x>0$上恰当吗？
   hints:
     - |
-      (2) 若有势函数$F$，沿单位圆$x=\cos\theta$、$y=\sin\theta$走一圈，$F$的变化是多少？
+      （2）假设有势函数$F$。沿单位圆$x=\cos\theta$、$y=\sin\theta$走一圈，它变化了多少？
     - |
-      沿单位圆，$\frac{\dd}{\dd\theta}F(\cos\theta,\sin\theta)=M\cdot(-\sin\theta)+N\cos\theta=1$，走一圈$F$增加$2\pi$，可回到了同一点。
+      （2）沿单位圆，$\frac{\dd}{\dd\theta}F(\cos\theta,\sin\theta)=M\cdot(-\sin\theta)+N\cos\theta=1$。走一圈$F$增加多少？起点和终点又是什么关系？
+
+      （3）试试$\arctan\frac yx$。
     - |
-      (1) $\frac{\partial M}{\partial y}=\frac{-(x^2+y^2)+2y^2}{(x^2+y^2)^2}=\frac{y^2-x^2}{(x^2+y^2)^2}$，$\frac{\partial N}{\partial x}=\frac{(x^2+y^2)-2x^2}{(x^2+y^2)^2}=\frac{y^2-x^2}{(x^2+y^2)^2}$，相等。
+      （1）用商的求导法则，
 
-      (2) 若$F$存在，令$g(\theta)=F(\cos\theta,\sin\theta)$，由多元复合函数的链式法则，$g'(\theta)=M(-\sin\theta)+N\cos\theta=\sin^2\theta+\cos^2\theta=1$，所以$g(2\pi)-g(0)=2\pi$；可$\theta=0$和$\theta=2\pi$是同一点，$g(2\pi)=g(0)$，矛盾。
+      $$
+      \begin{aligned}
+      \frac{\partial M}{\partial y}&=\frac{-(x^2+y^2)+2y^2}{(x^2+y^2)^2}=\frac{y^2-x^2}{(x^2+y^2)^2} ,\\
+      \frac{\partial N}{\partial x}&=\frac{(x^2+y^2)-2x^2}{(x^2+y^2)^2}=\frac{y^2-x^2}{(x^2+y^2)^2} .
+      \end{aligned}
+      $$
 
-      (3) 恰当：$F=\arctan\frac yx$满足$\frac{\partial F}{\partial x}=-\frac{y}{x^2+y^2}$、$\frac{\partial F}{\partial y}=\frac{x}{x^2+y^2}$。它是极角$\theta$，在去掉原点的整个平面上没法连续地定义，转一圈多出$2\pi$；原点那个「洞」让判别法失效。
+      两者在$D$上处处相等。
+
+      （2）假设势函数$F$存在，令$g(\theta)=F(\cos\theta,\sin\theta)$。在单位圆上$M=-\sin\theta$，$N=\cos\theta$。由多元复合函数的链式法则，
+
+      $$
+      g'(\theta)=M\cdot(-\sin\theta)+N\cos\theta=\sin^2\theta+\cos^2\theta=1 .
+      $$
+
+      所以$g(\theta)-\theta$是常数，$g(2\pi)-g(0)=2\pi$。可是$\theta=0$和$\theta=2\pi$是圆上的同一点，应当有$g(2\pi)=g(0)$，矛盾。所以在$D$上没有势函数，方程不恰当。
+
+      （3）恰当。取$F=\arctan\frac yx$，它在$x>0$上处处有定义。求偏导，
+
+      $$
+      \begin{aligned}
+      \frac{\partial F}{\partial x}&=\frac{1}{1+y^2/x^2}\cdot\Bigl(-\frac{y}{x^2}\Bigr)=-\frac{y}{x^2+y^2}=M ,\\
+      \frac{\partial F}{\partial y}&=\frac{1}{1+y^2/x^2}\cdot\frac1x=\frac{x}{x^2+y^2}=N .
+      \end{aligned}
+      $$
+
+      所以它是势函数。
+
+      这个$F$就是极角$\theta$。绕原点转一圈，极角多出$2\pi$，所以在整个$D$上没法把它连续地定义下来。右半平面里没有绕原点的圈，就没有这个麻烦。原点那个「洞」让判别法失效。
   reference: |
-    (1) 两个偏导都等于$\frac{y^2-x^2}{(x^2+y^2)^2}$。(2) 若$F$存在，沿单位圆$\frac{\dd}{\dd\theta}F=1$，一圈增加$2\pi$，与回到原点矛盾。
+    （1）两个偏导都等于$\frac{y^2-x^2}{(x^2+y^2)^2}$。
 
-    (3) 右半平面上$F=\arctan\frac yx$是势函数，恰当。全平面去原点后极角不能连续定义，洞使判别法失效。
+    （2）若$F$存在，沿单位圆$\frac{\dd}{\dd\theta}F=1$，一圈增加$2\pi$，与回到同一点矛盾。
+
+    （3）右半平面上$F=\arctan\frac yx$是势函数，恰当。去掉原点的平面上极角不能连续定义，洞使判别法失效。
 
 - id: p7
   tier: thinking
   statement: |
-    热力学里，气体吸收的热量$\delta Q=C_V\dd T+\frac{RT}{V}\dd V$（理想气体，$C_V$、$R$是常数）。它是不是某个状态函数（state function）$Q(T,V)$的微分？除以温度$T$以后呢？这和本节的哪个概念对应？
+    热力学里，$1$摩尔理想气体缓慢地变化（准静态过程，quasi-static process）。温度改变$\dd T$、体积改变$\dd V$时，吸收的热量是
+
+    $$
+    \delta Q=C_V\dd T+\frac{RT}{V}\dd V .
+    $$
+
+    这里$C_V$、$R$是常数。它是不是某个状态函数（state function）$Q(T,V)$的微分？除以温度$T$以后呢？这和本节的哪个概念对应？
   hints:
     - |
       把$\delta Q$看成$M\dd T+N\dd V$，用判别法。
     - |
       $\frac{\partial M}{\partial V}=0$，$\frac{\partial N}{\partial T}=\frac RV$，不恰当。除以$T$以后再算一次。
     - |
-      $M=C_V$，$N=\frac{RT}{V}$：$\frac{\partial M}{\partial V}=0\ne\frac{\partial N}{\partial T}=\frac{R}{V}$，不恰当，所以不存在状态函数$Q(T,V)$，「吸收了多少热」和走的路线有关。除以$T$得$\frac{C_V}{T}\dd T+\frac{R}{V}\dd V$，两个偏导都是$0$，恰当，势函数是$S=C_V\ln T+R\ln V$。
+      **$\delta Q$不是微分。** 把$T$、$V$当作两个自变量。这时$M=C_V$，$N=\frac{RT}{V}$，
 
-      所以$\frac1T$是$\delta Q$的积分因子，乘出来的势函数就是熵（entropy）$S$：熵是状态函数，热量不是。这正是[克劳修斯不等式与熵](lesson:physics.thermal-physics.entropy)里熵的来历之一。
+      $$
+      \frac{\partial M}{\partial V}=0 ,\qquad \frac{\partial N}{\partial T}=\frac{R}{V} .
+      $$
+
+      $\frac RV$不是$0$，两者不等，所以不恰当，没有这样的状态函数$Q(T,V)$。从一个状态到另一个状态吸收了多少热，和走的路线有关。所以这里写$\delta Q$，不写$\dd Q$。
+
+      **除以$T$以后是微分。** 这时
+
+      $$
+      \frac{\delta Q}{T}=\frac{C_V}{T}\dd T+\frac{R}{V}\dd V .
+      $$
+
+      第一个系数不含$V$，第二个系数不含$T$，两个偏导数都是$0$。${T>0}$、${V>0}$的区域是一个向外延伸的矩形，判别法适用，所以恰当。势函数是
+
+      $$
+      S=C_V\ln T+R\ln V ,
+      $$
+
+      可以再加任意一个常数。
+
+      **对应的概念。** $\frac1T$是$\delta Q$的积分因子，乘出来的势函数就是熵（entropy）$S$。熵是状态函数，热量不是。这正是[克劳修斯不等式与熵](lesson:physics.thermal-physics.entropy)里熵的来历之一。
   reference: |
-    $\delta Q$不恰当（$0\ne\frac RV$），没有状态函数$Q$；除以$T$后恰当，势函数$S=C_V\ln T+R\ln V$是[熵](lesson:physics.thermal-physics.entropy)。$\frac1T$是积分因子，对应本节的积分因子概念。
+    $\delta Q$不恰当（$0\ne\frac RV$），没有状态函数$Q$。除以$T$后恰当，势函数$S=C_V\ln T+R\ln V$（可加常数）是[熵](lesson:physics.thermal-physics.entropy)。$\frac1T$是积分因子，对应本节的积分因子概念。
 
 - id: p8
   tier: thinking
   statement: |
-    恰当方程的解常常只能写成$F(x,y)=C$。什么时候能从中解出$y=y(x)$？在等值线上$N=0$的点会发生什么？用$x^2+y^2=C$说明。
+    恰当方程的解常常只能写成$F(x,y)=C$。什么时候能从中解出$y=y(x)$？在等值线上$N=0$的点会发生什么？用$x^2+y^2=C$（$C>0$）说明。
   hints:
     - |
-      [隐函数定理](lesson:math.vector-calculus.inverse-implicit)（implicit function theorem）要求$\frac{\partial F}{\partial y}\ne0$，而$\frac{\partial F}{\partial y}=N$。
+      [隐函数定理](lesson:math.vector-calculus.inverse-implicit#thm-implicit-function)（implicit function theorem）要求$\frac{\partial F}{\partial y}\ne0$，而$\frac{\partial F}{\partial y}=N$。
     - |
-      $x^2+y^2=1$在$(\pm1,0)$处$N=2y=0$，切线竖直。
+      $x^2+y^2=1$在$(\pm1,0)$处$N=y=0$。圆在这两点的切线朝哪个方向？
     - |
-      若在某点$\frac{\partial F}{\partial y}=N\ne0$，由隐函数定理（见[反函数定理与隐函数定理](lesson:math.vector-calculus.inverse-implicit)），这点附近的等值线可以写成$y=y(x)$，它就是方程$y'=-\frac MN$的解。在$N=0$、$M\ne0$的点，等值线的切线竖直，$y'$不存在。
+      **$N\ne0$的点。** $F$的偏导数$M$、$N$连续。若在等值线的某一点上$\frac{\partial F}{\partial y}=N\ne0$，隐函数定理就适用（见[反函数定理与隐函数定理](lesson:math.vector-calculus.inverse-implicit#thm-implicit-function)）。这点附近的等值线可以写成$y=y(x)$，它满足$y'=-\frac MN$，就是方程的解。
 
-      对$x\dd x+y\dd y=0$，等值线是圆$x^2+y^2=C$，在$(\pm\sqrt C,0)$处$N=y=0$，切线竖直：上半圆和下半圆各是一个解$y=\pm\sqrt{C-x^2}$，在这两点碰头，作为$x$的函数走不过去。把方程看成「$M\dd x+N\dd y=0$」而不是「$y'=f(x,y)$」，正好能把整条等值线当成一条解曲线，这也是写成对称形式的好处。
+      **$N=0$、$M\ne0$的点。** 经过这点不会有可导的解$y(x)$：代进$M+Ny'=0$，左边等于$M$，不是零。
+
+      这时把$x$、$y$对调。$\frac{\partial F}{\partial x}=M$不是零，由隐函数定理，附近的等值线可以写成$x=x(y)$。在这一点${x'(y)=-\frac NM=0}$，所以等值线的切线是竖直的。
+
+      **$M=N=0$的点。** 方程没有给出方向，等值线在那里可以交叉，也可以缩成一点。几何图像里的$(1,0)$、$(-1,0)$就是例子。
+
+      **用圆来看。** 圆$x^2+y^2=C$是方程$x\dd x+y\dd y=0$的等值线，这里$N=y$。在$(\pm\sqrt C,0)$处${N=0}$，切线竖直。上半圆和下半圆各是一个解：
+
+      $$
+      y=\sqrt{C-x^2} ,\qquad y=-\sqrt{C-x^2} ,\qquad -\sqrt C<x<\sqrt C .
+      $$
+
+      两个解在这两点碰头。作为$x$的函数，走到这里就走不过去了：再往外，圆上没有点。
+
+      写成$M\dd x+N\dd y=0$，不偏向$x$，也不偏向$y$，就能把整个圆当成一条解曲线。这是这种对称写法的好处。
   reference: |
-    $N=\frac{\partial F}{\partial y}\ne0$时由[隐函数定理](lesson:math.vector-calculus.inverse-implicit)局部可解出$y(x)$；$N=0$处切线竖直。圆的上下半圆各是一个解，在$(\pm\sqrt C,0)$相接；对称形式$M\dd x+N\dd y=0$把整条等值线当作一条解曲线。
+    $N=\frac{\partial F}{\partial y}\ne0$时由[隐函数定理](lesson:math.vector-calculus.inverse-implicit#thm-implicit-function)局部可解出$y(x)$，它满足$y'=-\frac MN$。$N=0$、$M\ne0$处切线竖直，没有可导的$y(x)$经过，改写成$x=x(y)$就行。$M=N=0$处方程没有给出方向。
+
+    圆的上下半圆各是一个解，在$(\pm\sqrt C,0)$碰头。对称形式$M\dd x+N\dd y=0$把整条等值线当作一条解曲线。
