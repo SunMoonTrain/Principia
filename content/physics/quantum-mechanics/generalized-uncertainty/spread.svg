@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 380" width="660" height="380" font-size="14" fill="currentColor">
+  <!-- 左栏：原点 (180, 190)，1 个单位画成 120。
+       圆的半径 0.7071 → 84.85；压 X 的椭圆半宽 0.5、1 → 60、120；压 P 的椭圆半宽 1、0.5 → 120、60。
+       面积都是 π·0.5。
+       右栏：上一幅原点 (490, 100)，下一幅原点 (490, 270)，半轴长 65；转 45° 的半轴在两个方向各 45.96。 -->
+  <g fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.5">
+    <path d="M30 190L332 190M180 350L180 34"/>
+    <path d="M240 185L240 195M300 185L300 195M120 185L120 195M60 185L60 195"/>
+    <path d="M175 130L185 130M175 70L185 70M175 250L185 250M175 310L185 310"/>
+  </g>
+  <path d="M340 190L330 186L330 194Z" fill-opacity="0.6"/>
+  <path d="M180 26L176 36L184 36Z" fill-opacity="0.6"/>
+  <circle cx="180" cy="190" r="84.85" fill="none" stroke="currentColor" stroke-width="2.5"/>
+  <ellipse cx="180" cy="190" rx="60" ry="120" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.5"/>
+  <ellipse cx="180" cy="190" rx="120" ry="60" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.5" stroke-dasharray="7 4"/>
+  <text x="346" y="195" font-style="italic">X</text>
+  <text x="180" y="20" text-anchor="middle" font-style="italic">P</text>
+  <text x="233" y="212" text-anchor="end">0.5</text>
+  <text x="310" y="212" text-anchor="middle">1</text>
+  <text x="222" y="78">压 <tspan font-style="italic">X</tspan></text>
+  <text x="250" y="120">真空</text>
+  <text x="292" y="156">压 <tspan font-style="italic">P</tspan></text>
+
+  <g fill="none" stroke="currentColor" stroke-width="2.5">
+    <path d="M425 100L555 100M490 165L490 35"/>
+    <path d="M425 270L555 270M490 335L490 205"/>
+  </g>
+  <g fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.5" stroke-dasharray="6 4">
+    <path d="M425 105L555 105M495 165L495 35"/>
+    <path d="M444.04 315.96L535.96 224.04M444.04 224.04L535.96 315.96"/>
+  </g>
+  <text x="575" y="105">相容</text>
+  <text x="575" y="275">不相容</text>
+  <text x="180" y="372" text-anchor="middle">两个标准差，三种状态</text>
+  <text x="490" y="372" text-anchor="middle">两组本征态的方向</text>
+</svg>

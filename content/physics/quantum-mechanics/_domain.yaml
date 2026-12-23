@@ -902,3 +902,48 @@ glossary:
       为了估计基态能量而挑来算$\expval H$、满足变分原理条件的归一化的波函数，常带可调的参数。算出的数不低于基态能量。
     definedIn: physics.quantum-mechanics.variational-method
     anchor: def-trial-wave-function
+  - id: physics.quantum-mechanics.eigenspace
+    zh: |
+      本征空间
+    en: |
+      eigenspace
+    brief: |
+      可观测量的本征态组成基时，属于同一个本征值的本征态展开的全部矢量。归一化以后，处在里面的状态，读数一定是这个本征值。
+    definedIn: physics.quantum-mechanics.measurement
+    anchor: def-eigenspace
+  - id: physics.quantum-mechanics.generalized-uncertainty-relation
+    zh: |
+      一般的不确定关系
+    en: |
+      generalized uncertainty relation
+    brief: |
+      同一个归一化的状态里，两种次序都能作用时，$\sigma_A\sigma_B\ge\frac12\bigl|\expval{\comm{\hat A}{\hat B}}\bigr|$。右边一般随状态变，可以是 0。
+    definedIn: physics.quantum-mechanics.generalized-uncertainty
+    anchor: thm-generalized-uncertainty
+  - id: physics.quantum-mechanics.compatible-observables
+    zh: |
+      相容的可观测量
+    en: |
+      compatible observables
+    brief: |
+      本征态够用时，指有一组共同本征态作基的两个可观测量，有限维时就是算符对易。接连作理想测量，后一个不会让前一个的读数作废。
+    definedIn: physics.quantum-mechanics.generalized-uncertainty
+    anchor: def-compatible-observables
+  - id: physics.quantum-mechanics.momentum-space-wave-function
+    zh: |
+      动量空间的波函数
+    en: |
+      momentum-space wave function
+    brief: |
+      一维是${\phi(p)=\frac1{\sqrt{2\pi\hbar}}\int\psi(x)e^{-ipx/\hbar}\dd x}$，三维是三重积分，系数取三次方。$\psi$归一化时，$|\phi|^2$是动量的概率密度。
+    definedIn: physics.quantum-mechanics.momentum-space
+    anchor: def-momentum-wave-function
+  - id: physics.quantum-mechanics.delta-function-normalization
+    zh: |
+      $\delta$函数归一化
+    en: |
+      delta-function normalization
+    brief: |
+      $\ket p$这样连续编号的右矢不能归一化，改为规定${\braket p{p'}=\delta(p-p')}$。它只在对$p$或$p'$积分时有意思，$\ket p$不描述粒子的状态。
+    definedIn: physics.quantum-mechanics.momentum-space
+    anchor: def-delta-normalization
