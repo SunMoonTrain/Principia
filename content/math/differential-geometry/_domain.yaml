@@ -392,3 +392,48 @@ glossary:
       $\R^3$里非空、紧致、连通的正则曲面$S$，高斯曲率对面积的积分等于$2\pi\chi(S)$，$\chi(S)$是它的欧拉示性数。
     definedIn: math.differential-geometry.gauss-bonnet
     anchor: thm-gauss-bonnet
+  - id: math.differential-geometry.tangent-vector
+    zh: |
+      切向量
+    en: |
+      tangent vector
+    brief: |
+      光滑流形在$p$处的切向量：由过$p$的一条光滑曲线$\gamma$给出的规则，把$p$附近的光滑函数$f$变成$f(\gamma(t))$在$p$处对$t$的导数；可以是零向量。
+    definedIn: math.differential-geometry.tangent-spaces
+    anchor: def-tangent-vector
+  - id: math.differential-geometry.coordinate-basis
+    zh: |
+      坐标基
+    en: |
+      coordinate basis
+    brief: |
+      坐标卡$x^1,\dots,x^n$在一点处给出的$n$个切向量$\pdv{}{x^i}$：别的坐标不动，只对$x^i$求偏导数；是切空间的一组基。
+    definedIn: math.differential-geometry.tangent-spaces
+    anchor: def-coordinate-basis
+  - id: math.differential-geometry.tangent-space
+    zh: |
+      切空间
+    en: |
+      tangent space
+    brief: |
+      $n$维光滑流形$M$在$p$处的切向量全体$T_pM$，是$n$维向量空间；每一点各有一个，不同点的切向量不能直接相加。
+    definedIn: math.differential-geometry.tangent-spaces
+    anchor: thm-tangent-space
+  - id: math.differential-geometry.differential-of-map
+    zh: |
+      切映射
+    en: |
+      differential
+    brief: |
+      光滑映射$F:M\to N$在$p$处的线性映射$\dd F_p:T_pM\to T_{F(p)}N$，把曲线的速度送到像曲线的速度；矩阵是坐标式的雅可比矩阵。
+    definedIn: math.differential-geometry.tangent-spaces
+    anchor: def-differential
+  - id: math.differential-geometry.tangent-bundle
+    zh: |
+      切丛
+    en: |
+      tangent bundle
+    brief: |
+      $n$维光滑流形$M$的全体$(p,v)$（$p\in M$，$v\in T_pM$）组成的$2n$维光滑流形$TM$，坐标是$p$的坐标和$v$的分量。
+    definedIn: math.differential-geometry.tangent-spaces
+    anchor: def-tangent-bundle
