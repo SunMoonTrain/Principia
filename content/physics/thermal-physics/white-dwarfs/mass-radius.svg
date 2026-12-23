@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-size="14" fill="currentColor">
+  <!-- 横轴：质量 M（太阳质量），x = 70 + 265 M。纵轴：半径 r（10³ km），y = 350 - (320/14) r。
+       三条曲线由脚本算出：非相对论的均匀球 7.247 M^(-1/3)；相对论的均匀球，到 1.747 处落到 0；
+       照流体平衡一层层积分出来的密度分布，到 1.456 处落到 0。都从 M = 0.25 画起。
+       两个圆点：天狼星 B (1.018, 5.63)，波江座 40 B (0.573, 9.10)。 -->
+
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M136.3 87.0 L159.4 112.1 L182.6 129.7 L205.8 143.0 L229.0 153.6 L252.2 162.3 L275.4 169.7 L298.6 176.0 L321.8 181.5 L344.9 186.4 L368.1 190.7 L391.3 194.7 L414.5 198.2 L437.7 201.5 L460.9 204.5 L484.1 207.2 L507.2 209.8 L530.4 212.2 L553.6 214.4 L576.8 216.5 L600.0 218.5" style="stroke: currentColor" stroke-width="1.6" stroke-dasharray="7 5" />
+    <path d="M136.3 98.2 L162.8 130.7 L189.3 154.3 L215.8 173.2 L242.3 189.1 L268.8 203.3 L295.3 216.1 L321.8 228.2 L348.3 239.7 L374.8 251.0 L401.3 262.2 L427.8 273.8 L454.3 285.9 L472.8 295.1 L488.7 303.7 L501.9 311.9 L512.5 319.5 L520.5 326.5 L525.8 332.4 L529.8 338.4 L531.9 343.6 L532.7 347.3 L532.8 350.0" style="stroke: var(--accent, #2563eb)" stroke-width="2.4" />
+    <path d="M136.3 43.0 L149.5 65.1 L162.8 83.5 L176.0 99.3 L189.3 113.2 L202.5 125.8 L215.8 137.3 L229.0 147.9 L242.3 157.9 L255.5 167.5 L268.8 176.6 L282.0 185.4 L295.3 194.0 L308.5 202.5 L321.8 210.9 L340.3 222.7 L358.9 234.7 L374.8 245.4 L390.6 256.7 L403.9 266.9 L414.5 275.8 L425.1 285.8 L433.1 294.4 L439.7 302.7 L445.0 310.8 L448.9 318.3 L451.6 324.7 L453.7 331.6 L455.0 338.2 L455.9 350.0" style="stroke: var(--good, #059669)" stroke-width="2.4" />
+  </g>
+
+  <!-- 坐标轴和刻度 -->
+  <g style="stroke: currentColor" stroke-width="1.1">
+    <line x1="70" y1="350" x2="616" y2="350" />
+    <line x1="70" y1="350" x2="70" y2="30" />
+    <line x1="202.5" y1="350" x2="202.5" y2="355" />
+    <line x1="335" y1="350" x2="335" y2="355" />
+    <line x1="467.5" y1="350" x2="467.5" y2="355" />
+    <line x1="600" y1="350" x2="600" y2="355" />
+    <line x1="65" y1="235.7" x2="70" y2="235.7" />
+    <line x1="65" y1="121.4" x2="70" y2="121.4" />
+  </g>
+  <text x="70" y="371" text-anchor="middle">0</text>
+  <text x="202.5" y="371" text-anchor="middle">0.5</text>
+  <text x="335" y="371" text-anchor="middle">1.0</text>
+  <text x="467.5" y="371" text-anchor="middle">1.5</text>
+  <text x="600" y="371" text-anchor="middle">2.0</text>
+  <text x="58" y="240.5" text-anchor="end">5</text>
+  <text x="58" y="126.2" text-anchor="end">10</text>
+  <text x="24" y="20">半径（千千米）</text>
+  <text x="616" y="392" text-anchor="end">质量（以太阳的质量为单位）</text>
+
+  <!-- 曲线的名字 -->
+  <text x="604" y="190" text-anchor="end">一直用非相对论的式子</text>
+  <text x="252" y="82">照算出来的密度分布</text>
+  <line x1="248" y1="83" x2="208" y2="124" style="stroke: currentColor" stroke-width="0.9" />
+  <text x="100" y="292">均匀的球，电子照相对论算</text>
+  <line x1="196" y1="276" x2="253" y2="201" style="stroke: currentColor" stroke-width="0.9" />
+
+  <!-- 两颗真的白矮星 -->
+  <g style="stroke: var(--bg, #ffffff)" stroke-width="1.2">
+    <circle cx="339.8" cy="221.3" r="5" />
+    <circle cx="221.8" cy="142" r="5" />
+  </g>
+  <text x="350" y="216">天狼星 B</text>
+  <text x="233" y="135">波江座 40 B</text>
+
+  <!-- 两处上限 -->
+  <text x="444" y="343" text-anchor="end" font-size="13">1.46</text>
+  <text x="541" y="343" font-size="13">1.75</text>
+</svg>

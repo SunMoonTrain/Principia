@@ -3257,6 +3257,8 @@ math.analysis.completeness:
     - `lie-derivative`：基灵向量场给出守恒流写成有锚点的定理 `#thm-killing-current`。最大对称只查向量场，去掉边的圆盘也算，平的环面不算。
     - `riemann-curvature`：加锚点 `#thm-sectional-determines`、`#def-gaussian-curvature-2d`，由二阶导数写出$R$的式子单独成 `#thm-riemann-at-point`。
     - `geodesic-equation`：光的四维动量沿路平行是假设，不是推出来的；零测地线和仿射参数才是结论。
+  - 批次 31 第 8 波（2026-12-23）：热学 `white-dwarfs` 100 分钟（重要 3、小问题 16），都改了，复核一轮通过。**批次 31 的 34 节写完**，量子力学 57 节、热学 47 节齐了；收尾（补标等）和批次 32 的一起做。
+    - `white-dwarfs`：均匀球的模型给出的上限是 1.75 倍太阳质量，照真实的密度分布约 1.4 倍多一点，卡片里两个数都写。密度不均匀使最大半径变大，不是变小。
 
 **分工**：一共三个 agent：写代码、写内容、审内容。开发台阶 8、9 由写内容 agent 和审内容 agent 执行。写内容和审内容必须是两个独立会话。
 

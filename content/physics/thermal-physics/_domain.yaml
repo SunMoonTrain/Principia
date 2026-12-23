@@ -1492,3 +1492,21 @@ glossary:
       作用不计的玻色气体冷到它以下就凝聚。三维匀强的大箱、内部只有一个状态时，它由${\frac NV\lambda_{\mathrm{th}}^3\approx2.612}$定，谐振子阱里另有式子。
     definedIn: physics.thermal-physics.bose-einstein-condensation
     anchor: thm-condensation-temperature
+  - id: physics.thermal-physics.white-dwarf
+    zh: |
+      白矮星
+    en: |
+      white dwarf
+    brief: |
+      恒星把中心能烧的烧完以后留下的芯，靠电子的简并压撑住自己的重量。质量多半和太阳同一量级，大小和地球差不多，冷了也不塌。
+    definedIn: physics.thermal-physics.white-dwarfs
+    anchor: def-white-dwarf
+  - id: physics.thermal-physics.chandrasekhar-limit
+    zh: |
+      钱德拉塞卡极限
+    en: |
+      Chandrasekhar limit
+    brief: |
+      冷的、几乎不转的星，靠电子的简并压撑得住的最大质量。每两个核子配一个电子时，约是太阳质量的 1.4 倍。
+    definedIn: physics.thermal-physics.white-dwarfs
+    anchor: thm-chandrasekhar
