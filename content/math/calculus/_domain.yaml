@@ -54,7 +54,7 @@ glossary:
     en: |
       infinity
     brief: |
-      $x\to a$时$|f(x)|$无限增大，记作$\lim_{x\to a}f(x)=\infty$；这时极限不存在，记号只说明它怎样不存在。
+      $|f(x)|$无限增大，记作$\lim f(x)=\infty$。$x\to a$、$x\to\infty$和数列都这样说。这时极限不存在，记号只说明它怎样不存在。
     definedIn: math.calculus.limits-intuition
     anchor: def-infinity
   - id: math.calculus.limit-laws
@@ -72,7 +72,7 @@ glossary:
     en: |
       indeterminate form 0/0
     brief: |
-      $x\to a$时分子、分母都趋于$0$的分式；四则运算法则对它不起作用，要先约分、有理化等变形再求极限。
+      $x\to a$时分子、分母都趋于$0$的分式；商的法则对它用不上，常用约分、有理化等变形，或用别的办法求极限。
     definedIn: math.calculus.limit-laws
     anchor: def-zero-over-zero
   - id: math.calculus.direct-substitution
@@ -99,7 +99,7 @@ glossary:
     en: |
       continuous
     brief: |
-      $f$在$a$处连续：$\lim_{x\to a}f(x)=f(a)$，图像在那里不断开；区间上每一点都连续的函数叫连续函数。
+      $f$在$a$处连续：$\lim_{x\to a}f(x)=f(a)$，附近的值和$f(a)$合得上；区间上每一点都连续的函数叫连续函数。
     definedIn: math.calculus.continuity
     anchor: def-continuous
   - id: math.calculus.left-continuous
@@ -162,7 +162,7 @@ glossary:
     en: |
       infinite discontinuity
     brief: |
-      $x$从某一侧趋于$a$时$f(x)$是无穷大的间断点，例如$\frac1x$的$x=0$。
+      $x$从某一侧趋于$a$时$f(x)$是无穷大的间断点，例如$\frac1{x-1}$的$x=1$。
     definedIn: math.calculus.continuity
     anchor: def-infinite-discontinuity
   - id: math.calculus.limit-at-infinity
@@ -306,7 +306,7 @@ glossary:
     en: |
       equivalent infinitesimals
     brief: |
-      比值趋于$1$的两个无穷小，记作$\alpha\sim\beta$，例如$x\to0$时$\sin x\sim x$；乘除的因子可以互相替换。
+      比值趋于$1$的两个无穷小，记作$\alpha\sim\beta$，例如$x\to0$时$\sin x\sim x$；求商的极限时，整个分子、整个分母的因子可以换。
     definedIn: math.calculus.infinitesimal-orders
     anchor: def-equivalent
   - id: math.calculus.infinitesimal-order
@@ -315,7 +315,7 @@ glossary:
     en: |
       infinitesimal of order k
     brief: |
-      与$(x-a)^k$同阶的无穷小，例如$x\to0$时$1-\cos x$是$x$的二阶无穷小。
+      与$(x-a)^k$（$k>0$）同阶的无穷小，例如$x\to0$时$1-\cos x$是$x$的二阶无穷小。
     definedIn: math.calculus.infinitesimal-orders
     anchor: def-order-k
   - id: math.calculus.difference-quotient
@@ -405,7 +405,7 @@ glossary:
     en: |
       linear approximation
     brief: |
-      一次函数$L(x)=f(a)+f'(a)(x-a)$，图像是$a$处的切线；$x$靠近$a$时用它近似$f(x)$，误差比$x-a$小得多。
+      函数$L(x)=f(a)+f'(a)(x-a)$，图像是$a$处的切线；$x$靠近$a$时用它近似$f(x)$，误差比$x-a$小得多。
     definedIn: math.calculus.differentials
     anchor: def-linear-approximation
   - id: math.calculus.differential
@@ -600,7 +600,7 @@ glossary:
     en: |
       integrand
     brief: |
-      $\int f(x)\,\dd x$里积分号后面的函数$f(x)$，即要求原函数的那个函数。
+      积分号后面的函数，即$\int f(x)\,\dd x$或$\int_a^bf(x)\,\dd x$里的$f(x)$。
     definedIn: math.calculus.antiderivatives
     anchor: def-indefinite-integral
   - id: math.calculus.constant-of-integration
@@ -663,7 +663,7 @@ glossary:
     en: |
       curvilinear trapezoid
     brief: |
-      由直线$x=a$、$x=b$、$x$轴和曲线$y=f(x)$（$f\ge0$）围成的图形；它的面积是$\int_a^bf(x)\,\dd x$。
+      由直线$x=a$、$x=b$、$x$轴和曲线$y=f(x)$围成的图形，$f$连续，$f\ge0$。它的面积是$\int_a^bf(x)\,\dd x$。
     definedIn: math.calculus.definite-integral
     anchor: def-curvilinear-trapezoid
   - id: math.calculus.partition
@@ -681,7 +681,7 @@ glossary:
     en: |
       Riemann sum
     brief: |
-      分割$[a,b]$，在每个小区间里取一点$\xi_i$，作和$\sum f(\xi_i)\Delta x_i$；每一项是一个细长方形的面积。
+      分割$[a,b]$，在每个小区间里取一点$\xi_i$，作和$\sum f(\xi_i)\Delta x_i$。每一项是一个细长方形带符号的面积。
     definedIn: math.calculus.definite-integral
     anchor: def-riemann-sum
   - id: math.calculus.definite-integral

@@ -7,13 +7,13 @@
     value: 3.01
   hints:
     - |
-      线性近似是$L(x)=f(9)+f'(9)(x-9)$，其中$f(x)=\sqrt x$，$f'(x)=\frac1{2\sqrt x}$。
+      线性近似是${L(x)=f(9)+f'(9)(x-9)}$，其中${f(x)=\sqrt x}$，${f'(x)=\frac1{2\sqrt x}}$。
     - |
-      $f(9)=3$，$f'(9)=\frac16$，所以$L(x)=3+\frac{x-9}6$。
+      ${f(9)=3}$，${f'(9)=\frac16}$，所以${L(x)=3+\frac{x-9}6}$。
     - |
-      $L(9.06)=3+\frac{0.06}6=3.01$。
+      ${L(9.06)=3+\frac{0.06}6=3.01}$。
   solution: |
-    $f(9)=3$，$f'(9)=\frac1{2\cdot3}=\frac16$，线性近似是$L(x)=3+\frac{x-9}6$。所以$\sqrt{9.06}\approx3+0.01=3.01$；真值是$3.00998\cdots$。
+    ${f(9)=3}$，${f'(9)=\frac1{2\cdot3}=\frac16}$，线性近似是${L(x)=3+\frac{x-9}6}$。所以${\sqrt{9.06}\approx3+0.01=3.01}$。准确的值是$3.00998\cdots$，两者差得很少。
 
 - id: p2
   tier: easy
@@ -24,13 +24,15 @@
     value: [1.2, 1.261]
   hints:
     - |
-      $\dd y=f'(x)\Delta x$，$\Delta y=f(x+\Delta x)-f(x)$。
+      ${\dd y=f'(x)\Delta x}$，${\Delta y=f(x+\Delta x)-f(x)}$。
     - |
-      $f'(x)=3x^2$，$f'(2)=12$；$\Delta y=2.1^3-2^3$。
+      ${f'(x)=3x^2}$，${f'(2)=12}$。函数的增量是${\Delta y=2.1^3-2^3}$。
     - |
-      $\dd y=12\cdot0.1=1.2$，$\Delta y=9.261-8=1.261$。
+      ${\dd y=12\cdot0.1=1.2}$，${\Delta y=9.261-8=1.261}$。
   solution: |
-    $\dd y=3x^2\Delta x=3\cdot4\cdot0.1=1.2$。$\Delta y=2.1^3-8=9.261-8=1.261$。两者之差$0.061$来自$3x(\Delta x)^2+(\Delta x)^3=0.06+0.001$。
+    ${\dd y=3x^2\Delta x=3\cdot4\cdot0.1=1.2}$，${\Delta y=2.1^3-8=9.261-8=1.261}$。
+
+    两者之差是$0.061$，来自${3x(\Delta x)^2+(\Delta x)^3=0.06+0.001}$。
 
 - id: p3
   tier: medium
@@ -41,102 +43,207 @@
     value: [1.5, 0.012]
   hints:
     - |
-      体积$V=x^3$，用$|\dd V|=|V'(x)|\,|\dd x|$估计绝对误差，再除以$V$得相对误差。
+      体积是${V=x^3}$。用${|\dd V|=|V'(x)|\,|\dd x|}$估计绝对误差，再除以$V$得相对误差。
     - |
-      $V'(5)=3\cdot25=75$，$|\dd x|\le0.02$；$V=125$。
+      ${V'(5)=3\cdot25=75}$，${|\dd x|\le0.02}$，${V=125}$。
     - |
-      绝对误差约为$75\cdot0.02=1.5\,\mathrm{cm}^3$，相对误差约为$\frac{1.5}{125}=0.012$。
+      绝对误差约为${75\cdot0.02=1.5\,\mathrm{cm}^3}$，相对误差约为${\frac{1.5}{125}=0.012}$。
   solution: |
-    $|\dd V|=3x^2|\dd x|\le3\cdot25\cdot0.02=1.5\,\mathrm{cm}^3$。$V=125\,\mathrm{cm}^3$，相对误差约为$\frac{1.5}{125}=0.012$，即$1.2\%$。棱长的相对误差是$\frac{0.02}5=0.4\%$，体积的是它的$3$倍，和${y=x^n}$的结论一致。
+    ${|\dd V|=3x^2|\dd x|\le3\cdot25\cdot0.02=1.5\,\mathrm{cm}^3}$。体积是$125\,\mathrm{cm}^3$，相对误差约为${\frac{1.5}{125}=0.012}$，即$1.2\%$。
+
+    棱长的相对误差是${\frac{0.02}5=0.4\%}$，体积的是它的$3$倍，和$y=x^n$的结论一致。
 
 - id: p4
   tier: medium
   statement: |
-    用$\frac1x$在$x=1$处的线性近似，分别估计$\frac1{1.1}$和$\frac1{1.01}$。两次的误差（近似值减去真值）各是多少？依次填写。
+    取$\frac1x$在$x=1$处的线性近似。用它分别估计$\frac1{1.1}$和$\frac1{1.01}$。两次的误差（近似值减去准确值）各是多少？依次填写，写成分数。
   answer:
     type: tuple
     value: [-1/110, -1/10100]
   hints:
     - |
-      先写出$\frac1x$在$x=1$处的线性近似$L(x)$，误差是$L(x)-\frac1x$。
+      先写出$\frac1x$在${x=1}$处的线性近似$L(x)$。再算它减去$\frac1x$是什么，化简以后再代数。
     - |
-      $\bigl(\frac1x\bigr)'=-\frac1{x^2}$，所以$L(x)=1-(x-1)=2-x$；误差$2-x-\frac1x=\frac{2x-x^2-1}{x}=-\frac{(x-1)^2}{x}$。
-    - |
-      $x=1.1$时误差是$-\frac{0.01}{1.1}=-\frac1{110}$；$x=1.01$时是$-\frac{0.0001}{1.01}=-\frac1{10100}$。
-  solution: |
-    $L(x)=1-(x-1)=2-x$。误差$L(x)-\frac1x=\frac{2x-x^2-1}{x}=-\frac{(x-1)^2}{x}$，所以两次的误差是$-\frac{0.01}{1.1}=-\frac1{110}\approx-0.00909$和$-\frac{0.0001}{1.01}=-\frac1{10100}\approx-0.000099$。
+      ${\bigl(\frac1x\bigr)'=-\frac1{x^2}}$，所以${L(x)=1-(x-1)=2-x}$。误差是
 
-    $x-1$缩小到$\frac1{10}$，误差缩小到约$\frac1{100}$：误差里带着因子$(x-1)^2$。
+      $$
+      2-x-\frac1x=\frac{2x-x^2-1}{x}=-\frac{(x-1)^2}{x}.
+      $$
+    - |
+      ${x=1.1}$时误差是${-\frac{0.01}{1.1}=-\frac1{110}}$。
+
+      ${x=1.01}$时误差是${-\frac{0.0001}{1.01}=-\frac1{10100}}$。
+  solution: |
+    ${\bigl(\frac1x\bigr)'=-\frac1{x^2}}$，在${x=1}$处是$-1$。所以线性近似是${L(x)=1-(x-1)=2-x}$，误差是
+
+    $$
+    L(x)-\frac1x=\frac{2x-x^2-1}{x}=-\frac{(x-1)^2}{x}.
+    $$
+
+    ${x=1.1}$时误差是${-\frac{0.01}{1.1}=-\frac1{110}\approx-0.00909}$。${x=1.01}$时误差是${-\frac{0.0001}{1.01}=-\frac1{10100}\approx-0.0000990}$。
+
+    $x-1$缩小到$\frac1{10}$，误差缩小到约$\frac1{100}$。这是因为误差里带着因子$(x-1)^2$。
 
 - id: p5
   tier: hard
   statement: |
-    设$f$在$a$附近有定义。（1）证明：如果有常数$A$，使$f(a+\Delta x)-f(a)=A\Delta x+r(\Delta x)$，并且$\Delta x\to0$时$\frac{r(\Delta x)}{\Delta x}\to0$，那么$f$在$a$处可导，并且$A=f'(a)$。（2）反过来，$f$在$a$处可导时，这样的$A$一定存在。（3）求${f(x)=x|x|}$在$0$处的微分$\dd y$，并写出$\Delta y$。
+    设$f$在$a$附近有定义。
+
+    （1）设有常数$A$，使
+
+    $$
+    f(a+\Delta x)-f(a)=A\Delta x+r(\Delta x),
+    $$
+
+    并且$\Delta x\to0$时$\frac{r(\Delta x)}{\Delta x}\to0$。证明$f$在$a$处可导，并且$A=f'(a)$。
+
+    （2）反过来，证明$f$在$a$处可导时，这样的$A$一定存在。
+
+    （3）设$y=x|x|$。求它在$0$处的微分$\dd y$，并写出$\Delta y$。
   hints:
     - |
-      （1）两边除以$\Delta x$，看差商的极限。（2）取$A=f'(a)$，令$r(\Delta x)=f(a+\Delta x)-f(a)-f'(a)\Delta x$。
-    - |
-      （1）$\frac{f(a+\Delta x)-f(a)}{\Delta x}=A+\frac{r(\Delta x)}{\Delta x}\to A$。（2）$\frac{r(\Delta x)}{\Delta x}=\frac{f(a+\Delta x)-f(a)}{\Delta x}-f'(a)\to0$。（3）先用定义求$f'(0)$。
-    - |
-      （1）差商$=A+\frac{r}{\Delta x}$，$\Delta x\to0$时趋于$A$，所以$f$在$a$处可导，$f'(a)=A$。
+      （1）两边除以$\Delta x$，看差商（difference quotient）的极限（limit）。
 
-      （2）取$A=f'(a)$、$r(\Delta x)=f(a+\Delta x)-f(a)-f'(a)\Delta x$，由导数的定义，$\frac{r}{\Delta x}\to0$。所以「可导」和「增量能写成$A\Delta x$加上比$\Delta x$小得多的项」是一回事，$A$就是导数。
+      （2）取${A=f'(a)}$，余下的部分就是$r(\Delta x)$。
+    - |
+      （1）${\frac{f(a+\Delta x)-f(a)}{\Delta x}=A+\frac{r(\Delta x)}{\Delta x}}$，右边趋于多少？
 
-      （3）$\frac{f(h)-f(0)}{h}=\frac{h|h|}{h}=|h|\to0$，$f'(0)=0$，所以$\dd y=0\cdot\dd x=0$；而$\Delta y=\Delta x\,|\Delta x|$，不是$0$，但和$\Delta x$相比趋于$0$。
+      （2）${r(\Delta x)=f(a+\Delta x)-f(a)-f'(a)\Delta x}$，除以$\Delta x$，用导数的定义。
+
+      （3）记${f(x)=x|x|}$，先用定义求$f'(0)$。
+    - |
+      （1）${\Delta x\ne0}$时，等式两边除以$\Delta x$，得
+
+      $$
+      \frac{f(a+\Delta x)-f(a)}{\Delta x}=A+\frac{r(\Delta x)}{\Delta x}.
+      $$
+
+      ${\Delta x\to0}$时，右边趋于${A+0=A}$。左边是差商，它的极限存在，所以$f$在$a$处可导，导数就是这个极限，即${f'(a)=A}$。
+
+      （2）取${A=f'(a)}$，并令${r(\Delta x)=f(a+\Delta x)-f(a)-f'(a)\Delta x}$。这样等式自动成立。再看
+
+      $$
+      \frac{r(\Delta x)}{\Delta x}=\frac{f(a+\Delta x)-f(a)}{\Delta x}-f'(a).
+      $$
+
+      由导数的定义，${\Delta x\to0}$时右边趋于$0$。所以这样的$A$存在。
+
+      （1）（2）合起来说，可导就是增量能写成两部分。一部分是$A\Delta x$，另一部分比$\Delta x$小得多。$A$只能是导数，$A\Delta x$就是微分。
+
+      （3）记${f(x)=x|x|}$。它在$0$处的差商是${\frac{h|h|-0}{h}=|h|}$，${h\to0}$时趋于零。所以${f'(0)=0}$，${\dd y=0\cdot\dd x=0}$。
+
+      函数的增量是${\Delta y=f(\Delta x)-f(0)=\Delta x\,|\Delta x|}$。${\Delta x\ne0}$时它不是零。可它和$\Delta x$之比是$|\Delta x|$，趋于零。
   reference: |
     （1）$\frac{f(a+\Delta x)-f(a)}{\Delta x}=A+\frac{r(\Delta x)}{\Delta x}\to A$，可导且$f'(a)=A$。
 
-    （2）$A=f'(a)$，$r=f(a+\Delta x)-f(a)-f'(a)\Delta x$，$\frac r{\Delta x}\to0$ 由定义。合起来：一元函数「可导」等价于「增量有线性主部」，线性主部就是微分。
+    （2）$A=f'(a)$，$r=f(a+\Delta x)-f(a)-f'(a)\Delta x$，由定义$\frac r{\Delta x}\to0$。合起来：一元函数「可导」等价于「增量有线性主部」，线性主部就是微分。
 
     （3）$f'(0)=\lim|h|=0$，$\dd y=0$，$\Delta y=\Delta x|\Delta x|$，$\frac{\Delta y}{\Delta x}=|\Delta x|\to0$。
 
 - id: p6
   tier: hard
   statement: |
-    （1）证明：$0\le x\le1$时，$1+\frac x2-\frac{x^2}8\le\sqrt{1+x}\le1+\frac x2$。（2）由此说明，用$1+\frac x2$近似$\sqrt{1+x}$，误差不超过$\frac{x^2}8$。（3）用（2）给讲解里$\sqrt{4.1}\approx2.025$的误差找一个上限，并和真实的误差比较。
+    （1）证明：$0\le x\le1$时，
+
+    $$
+    1+\frac x2-\frac{x^2}8\le\sqrt{1+x}\le1+\frac x2 .
+    $$
+
+    （2）由此说明，在这个范围里用$1+\frac x2$近似$\sqrt{1+x}$，误差不超过$\frac{x^2}8$。
+
+    （3）用（2）给讲解里$\sqrt{4.1}\approx2.025$的误差找一个上限，并和真实的误差比较。
   hints:
     - |
-      （1）两边都非负时，比较平方。（3）$\sqrt{4.1}=2\sqrt{1+0.025}$。
-    - |
-      $\bigl(1+\frac x2\bigr)^2=1+x+\frac{x^2}4$；$\bigl(1+\frac x2-\frac{x^2}8\bigr)^2=1+x-\frac{x^3}8+\frac{x^4}{64}$。
-    - |
-      （1）右边：$\bigl(1+\frac x2\bigr)^2=1+x+\frac{x^2}4\ge1+x$，两边非负，开方即得。左边：$0\le x\le1$时$1+\frac x2-\frac{x^2}8>0$，它的平方是$1+x-\frac{x^3}8+\frac{x^4}{64}=1+x-\frac{x^3}{64}(8-x)\le1+x$，开方即得。
+      （1）两边都非负时，比较平方。
 
-      （2）$\sqrt{1+x}$夹在$1+\frac x2-\frac{x^2}8$和$1+\frac x2$之间，所以$0\le1+\frac x2-\sqrt{1+x}\le\frac{x^2}8$。
+      （3）${\sqrt{4.1}=2\sqrt{1+0.025}}$。
+    - |
+      右边的平方是${1+x+\frac{x^2}4}$。左边的平方是
 
-      （3）$\sqrt{4.1}=2\sqrt{1.025}\approx2\bigl(1+\frac{0.025}2\bigr)=2.025$，误差不超过$2\cdot\frac{0.025^2}8\approx0.000156$；真实的误差是$2.025-2.024846\cdots\approx0.000154$，上限很紧。
+      $$
+      \Bigl(1+\frac x2-\frac{x^2}8\Bigr)^2=1+x-\frac{x^3}8+\frac{x^4}{64}.
+      $$
+    - |
+      （1）三个数都是正的：${0\le x\le1}$时${\frac x2\ge\frac{x^2}8}$，所以最左边的不小于$1$。正数比大小，可以比平方。
+
+      先看右边的不等号。${\bigl(1+\frac x2\bigr)^2=1+x+\frac{x^2}4\ge1+x}$，开方即得。
+
+      再看左边的不等号。展开后$x^2$的项正好抵消：
+
+      $$
+      \begin{aligned}
+      \Bigl(1+\frac x2-\frac{x^2}8\Bigr)^2&=1+x-\frac{x^3}8+\frac{x^4}{64}\\
+      &=1+x-\frac{x^3}{64}(8-x).
+      \end{aligned}
+      $$
+
+      ${0\le x\le1}$时${x^3(8-x)\ge0}$，所以它不超过$1+x$，开方即得。
+
+      （2）由（1），$\sqrt{1+x}$至多比$1+\frac x2$小$\frac{x^2}8$，并且不会比它大。所以
+
+      $$
+      0\le\Bigl(1+\frac x2\Bigr)-\sqrt{1+x}\le\frac{x^2}8 .
+      $$
+
+      （3）${\sqrt{4.1}=2\sqrt{1.025}}$，取${x=0.025}$，近似值是${2\bigl(1+\frac{0.025}2\bigr)=2.025}$，正是讲解里的数。误差也乘了$2$，所以不超过
+
+      $$
+      2\cdot\frac{0.025^2}8\approx0.000156 .
+      $$
+
+      真实的误差是${2.025-2.024846\approx0.000154}$。上限只比它大一点点，这个估计很准。
   reference: |
     （1）右：$(1+\frac x2)^2=1+x+\frac{x^2}4\ge1+x$。左：$1+\frac x2-\frac{x^2}8\ge1>0$（$0\le x\le1$），平方为$1+x-\frac{x^3}{64}(8-x)\le1+x$。
 
     （2）$0\le(1+\frac x2)-\sqrt{1+x}\le\frac{x^2}8$。
 
-    （3）$2\cdot\frac{0.025^2}{8}=0.00015625$，真实误差$0.0001543$。误差和$x^2$同量级，正是「$x$缩小到$\frac1{10}$，误差缩小到约$\frac1{100}$」的原因。
+    （3）$2\cdot\frac{0.025^2}{8}=0.00015625$，真实误差$0.0001543$。误差和$x^2$同量级，所以$x$缩小到$\frac1{10}$时，误差缩小到约$\frac1{100}$。
 
 - id: p7
   tier: thinking
   statement: |
-    （1）在[导数的定义](lesson:math.calculus.derivative)里，$\dv yx$只是$f'(x)$的另一种记号；有了微分以后，它可以看成两个数$\dd y$、$\dd x$的商。这两种说法矛盾吗？
+    （1）在[导数的定义](lesson:math.calculus.derivative)里，$\dv yx$只是$f'(x)$的另一种记号。有了微分以后，它可以看成两个数$\dd y$、$\dd x$的商。这两种说法矛盾吗？
 
     （2）$\frac{\Delta y}{\Delta x}$和$\frac{\dd y}{\dd x}$在图上各是什么直线的斜率？
 
-    （3）如果$x$本身又是$t$的函数，$x=g(t)$，$\dd y=f'(x)\dd x$还成立吗？这里$\dd x$应该理解成什么？
+    （3）设$y=f(x)$，而$x$本身又是$t$的函数。这两个函数都可导，后一个记作$x=g(t)$。这时$\dd y=f'(x)\dd x$还成立吗？这里$\dd x$应该理解成什么？
   hints:
     - |
-      （1）按微分的定义算一算$\frac{\dd y}{\dd x}$等于什么。
+      （1）按微分的定义算一算，$\frac{\dd y}{\dd x}$等于什么。
     - |
-      （2）一个是过两点的直线，一个是过一点的直线。（3）把$y$看成$t$的函数，它的微分是$\dd y=\bigl(f(g(t))\bigr)'\dd t$；复合函数的导数要用[链式法则](lesson:math.calculus.chain-rule)（chain rule）。
+      （2）一个是过曲线上两点的直线，一个是只在一点处贴着曲线的直线。
+
+      （3）把$y$看成$t$的函数，它的微分是${\dd y=\bigl(f(g(t))\bigr)'\dd t}$。复合函数的导数要用[链式法则](lesson:math.calculus.chain-rule)（chain rule）：里外两层的导数相乘。
     - |
-      （1）不矛盾：$\dd y=f'(x)\dd x$，$\dd x\ne0$时两边除以$\dd x$，商正好是$f'(x)$。记号是先有的，微分的定义让它变得名副其实。
+      （1）不矛盾。微分的定义是${\dd y=f'(x)\dd x}$。${\dd x\ne0}$时两边除以$\dd x$，商正好是$f'(x)$。所以整个记号读成导数，还是读成两个数的商，得到的是同一个数。
 
-      （2）$\frac{\Delta y}{\Delta x}$是割线（secant line）的斜率，$\frac{\dd y}{\dd x}$是切线的斜率。
+      莱布尼茨（Gottfried Wilhelm Leibniz）当初写下这个记号，本来就是把它当商来看的。
 
-      （3）成立。由链式法则$\bigl(f(g(t))\bigr)'=f'(g(t))g'(t)$，所以$\dd y=f'(x)g'(t)\dd t=f'(x)\dd x$，这里$\dd x=g'(t)\dd t$是$x$作为$t$的函数的微分，不再是自变量的增量。不论$x$是不是自变量，写法都一样，这叫一阶微分的形式不变性（invariance of the first differential）。
+      （2）$\frac{\Delta y}{\Delta x}$是割线（secant line）的斜率，割线过$(x,y)$和$(x+\Delta x,y+\Delta y)$两点。$\frac{\dd y}{\dd x}$是曲线在$(x,y)$处切线（tangent line）的斜率。
+
+      （3）成立。[链式法则](lesson:math.calculus.chain-rule)说，复合函数的导数是外层的导数乘以里层的导数：
+
+      $$
+      \bigl(f(g(t))\bigr)'=f'(g(t))\,g'(t).
+      $$
+
+      自变量现在是$t$，所以$y$的微分是
+
+      $$
+      \dd y=f'(g(t))\,g'(t)\,\dd t=f'(x)\cdot g'(t)\,\dd t .
+      $$
+
+      而$x$作为$t$的函数，它的微分正是${\dd x=g'(t)\dd t}$。代进去，仍然是${\dd y=f'(x)\dd x}$。
+
+      不过这时$\dd x$不再是自变量的增量，而是函数$g(t)$的微分。它和$x$的增量$\Delta x$一般不相等。
+
+      不论$x$是不是自变量，这个式子的写法都一样。这叫一阶微分的形式不变性（invariance of the first differential）。
   reference: |
-    （1）不矛盾：$\dd y=f'(x)\dd x$，所以$\frac{\dd y}{\dd x}=f'(x)$。
+    （1）不矛盾：$\dd y=f'(x)\dd x$，所以$\dd x\ne0$时$\frac{\dd y}{\dd x}=f'(x)$。
 
     （2）割线、切线。
 
-    （3）成立，$\dd x=g'(t)\dd t$。一阶微分形式不变：这正是换元积分里「$\dd x$可以跟着换」的根据。
+    （3）成立，$\dd x=g'(t)\dd t$，是$x$作为$t$的函数的微分。一阶微分形式不变：这正是换元积分里「$\dd x$可以跟着换」的根据。
 
 - id: p8
   tier: thinking
@@ -150,18 +257,41 @@
     （3）物理里常说「角度小时$\sin\theta\approx\theta$」。要让相对误差不超过$1\%$，$\theta$大约要小于多少度？可以用计算器试。
   hints:
     - |
-      （1）$\cos x$在$0$处的差商是$\frac{\cos h-1}h$，[两个重要极限](lesson:math.calculus.special-limits)里求过$\frac{1-\cos x}{x^2}\to\frac12$。
+      （1）$\cos x$在$0$处的差商是$\frac{\cos h-1}h$。[两个重要极限](lesson:math.calculus.special-limits)里求过${\frac{1-\cos x}{x^2}\to\frac12}$。
     - |
-      （2）线性近似是$0.1+5(x-0.01)$；$x=0.0001$离$0.01$不算近，而且$\sqrt x$在$0$处的切线是竖直的。（3）算$\frac{\theta-\sin\theta}{\sin\theta}$，试$\theta=0.1,0.2,0.25$。
+      （2）线性近似是$0.1+5(x-0.01)$。$0.0001$离$0.01$算近吗？和$0.01$本身比一比。再想想$\sqrt x$的图像在$0$附近是什么样。
+
+      （3）$\theta$用弧度，算误差和$\sin\theta$之比$\frac{\theta-\sin\theta}{\sin\theta}$。试$0.1$、$0.2$、$0.25$，最后化成度。
     - |
-      （1）$\frac{\cos h-1}h=-h\cdot\frac{1-\cos h}{h^2}\to0$，所以线性近似是常数$1$。误差$1-\cos x$和$x$之比趋于$0$，和$x^2$之比趋于$\frac12$：误差大约是$\frac{x^2}2$。切线是水平的，线性近似只说「$\cos x$在$0$附近几乎不变」，它变多少要看$x^2$那一项。
+      （1）${\frac{\cos h-1}h=-h\cdot\frac{1-\cos h}{h^2}}$，${h\to0}$时趋于${0\cdot\frac12=0}$。所以$\cos x$在$0$处的导数是零，线性近似是常数$1$。
 
-      （2）$L(x)=0.1+\frac{x-0.01}{0.2}$，$L(0.0001)=0.1-0.0495=0.0505$，真值是$0.01$，近似值是真值的$5$倍。$x-0.01$和$0.01$本身一样大，谈不上「靠近」；越靠近$0$，$\sqrt x$的切线越陡，曲线弯得越厉害，线性近似管用的范围越窄。
+      误差的大小是$1-\cos x$。它和$x$之比趋于$0$。它和$x^2$之比趋于$\frac12$，也就是说，误差大约是$\frac{x^2}2$。
 
-      （3）$\theta=0.1$时相对误差约$0.17\%$，$\theta=0.25$时约$1.05\%$，$\theta\approx0.244$时约$1\%$，约为$14^\circ$。所以「小」大约指$10^\circ$上下以内。
+      切线是水平的，线性近似只说$\cos x$在$0$附近几乎不变。它究竟变了多少，要看$x^2$那一项。
+
+      （2）${x=0.01}$时，$\sqrt x$的值是$0.1$。导数是${\frac1{2\cdot0.1}=5}$，所以${L(x)=0.1+5(x-0.01)}$。代入得
+
+      $$
+      L(0.0001)=0.1-0.0495=0.0505 .
+      $$
+
+      准确的值是$0.01$，误差约$0.04$，近似值是准确值的$5$倍多。
+
+      原因是$0.0001$离切点并不近：距离是$0.0099$，和$0.01$本身差不多大。$\sqrt x$的图像越靠近$0$越陡，在$0$处的切线是竖直的。所以切点越靠近$0$，线性近似管用的范围越窄。
+
+      （3）$\theta$用弧度，算$\frac{\theta-\sin\theta}{\sin\theta}$：
+
+      - $\theta$是$0.1$时约$0.17\%$。
+      - $\theta$是$0.2$时约$0.67\%$。
+      - $\theta$是$0.25$时约$1.05\%$，已经超过了。
+      - $\theta$是$0.244$时约$1.00\%$。
+
+      $0.244$弧度约是$14^\circ$，所以大约要小于$14^\circ$。换成$10^\circ$，相对误差只有约$0.5\%$，物理里常把这样的角度当作小角度。
+
+      合起来看，线性近似靠不住有两种情形。一种是要问的正好是被它略去的那一部分，如（1）。另一种是离切点不够近，如（2）。多近才算近，要看曲线在那里弯得多厉害，也要看允许多大的误差，如（3）。
   reference: |
-    （1）$\cos'(0)=\lim\frac{\cos h-1}{h}=0$，$L=1$；误差$/x\to0$，误差$/x^2\to\frac12$。
+    （1）$\cos'(0)=\lim\frac{\cos h-1}{h}=0$，$L=1$。误差和$x$之比趋于$0$，和$x^2$之比趋于$\frac12$（误差取$1-\cos x$；取$\cos x-1$时是$-\frac12$，也算对）。
 
-    （2）$L(0.0001)=0.0505$，真值$0.01$。离$a$的距离和$a$本身同量级；$\sqrt x$在$0$处切线竖直，二阶的弯曲很大。
+    （2）$L(0.0001)=0.0505$，准确值$0.01$，误差$0.0405$。离切点的距离和$0.01$本身同量级，$\sqrt x$在$0$处切线竖直，弯曲很厉害。
 
-    （3）$\frac{\theta-\sin\theta}{\sin\theta}\approx\frac{\theta^2}6$，$1\%$对应$\theta\approx0.245$，约$14^\circ$。
+    （3）$\frac{\theta-\sin\theta}{\sin\theta}\approx\frac{\theta^2}6$，$1\%$对应$\theta\approx0.244$，约$14^\circ$。误差除以$\theta$而不是$\sin\theta$，结果也是约$14^\circ$。
