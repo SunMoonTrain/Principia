@@ -711,7 +711,7 @@ glossary:
     en: |
       conservation of mechanical energy
     brief: |
-      只有保守力做功、别的力不做功时，质点的机械能保持不变。
+      在惯性系里，只有保守力做功、别的力都不做功时，质点的机械能保持不变。刚体也一样，它的内力做功之和是零。
     definedIn: physics.newtonian-mechanics.potential-energy
     anchor: thm-mechanical-energy
   - id: physics.newtonian-mechanics.potential-energy-curve
@@ -819,7 +819,7 @@ glossary:
     en: |
       first cosmic velocity
     brief: |
-      贴着地面绕地球做圆周运动的速率$\sqrt{gR}\approx7.9\,\mathrm{km/s}$，也叫环绕速度，是绕地球的圆轨道上最大的速率。
+      不计空气，只靠引力贴着地面绕地球做圆周运动的速率$\sqrt{gR}\approx7.9\,\mathrm{km/s}$，也叫环绕速度，是绕地球的圆轨道上最大的速率。
     definedIn: physics.newtonian-mechanics.gravitation
     anchor: def-first-cosmic-velocity
   - id: physics.newtonian-mechanics.gravitational-potential-energy-universal
@@ -828,7 +828,7 @@ glossary:
     en: |
       gravitational potential energy
     brief: |
-      两个质点之间万有引力的势能，取无穷远处为参考点时是$-\frac{GMm}r$；离地面不高时，它的差就是$mgh$。
+      两个质点之间万有引力的势能，取无穷远处为参考点时是$-\frac{GMm}r$。离地面不高时，它的差近似是$mgh$。
     definedIn: physics.newtonian-mechanics.gravitational-potential
     anchor: def-gravitational-potential
   - id: physics.newtonian-mechanics.escape-velocity
@@ -936,7 +936,7 @@ glossary:
     en: |
       apocenter
     brief: |
-      有心力作用下有界的轨道上离力心最远的点，那里速度垂直于半径；绕太阳的叫远日点，绕地球的叫远地点。
+      有心力作用下有界的轨道上离力心最远的点。角动量不为零时，那里速度垂直于半径。绕太阳的叫远日点，绕地球的叫远地点。
     definedIn: physics.newtonian-mechanics.central-forces
     anchor: def-apsides
   - id: physics.newtonian-mechanics.keplers-first-law
@@ -945,7 +945,7 @@ glossary:
     en: |
       Kepler's first law
     brief: |
-      行星绕太阳的轨道是椭圆，太阳在椭圆的一个焦点上；平方反比的引力下，有界的轨道都是这样的椭圆或圆。
+      行星绕太阳的轨道是椭圆，太阳在椭圆的一个焦点上；平方反比的引力下，角动量不为零的有界轨道都是这样的椭圆或圆。
     definedIn: physics.newtonian-mechanics.kepler-orbits
     anchor: thm-kepler
   - id: physics.newtonian-mechanics.keplers-second-law
@@ -1107,7 +1107,7 @@ glossary:
     en: |
       precession
     brief: |
-      自转的刚体在外力矩作用下，自转轴绕另一个方向转动；快速自转的陀螺的对称轴绕竖直线慢慢转动就是进动。
+      自转的刚体，自转轴又绕另一根固定的直线转动。快速自转的陀螺在重力矩下，对称轴绕竖直线慢慢转动，就是进动。
     definedIn: physics.newtonian-mechanics.gyroscopes
     anchor: def-precession
   - id: physics.newtonian-mechanics.center-of-gravity
@@ -1116,7 +1116,7 @@ glossary:
     en: |
       center of gravity
     brief: |
-      重力对刚体各部分的力矩之和，等于总重力作用在这一点上的力矩；重力加速度处处相同时，重心就是质心。
+      不论刚体怎样摆放，重力对各部分的力矩之和，都等于总重力作用在这一点上的力矩。重力加速度处处相同时，重心就是质心。
     definedIn: physics.newtonian-mechanics.statics
     anchor: def-center-of-gravity
   - id: physics.newtonian-mechanics.lever
@@ -1125,7 +1125,7 @@ glossary:
     en: |
       lever
     brief: |
-      能绕一个固定点（支点）转动的硬棒；不计自身的重力时，平衡条件是$F_1l_1=F_2l_2$，$l_1$、$l_2$是两个力的力臂。
+      能绕一个固定点（支点）转动的硬棒。支点光滑、不计自身的重力时，两个使它往相反方向转的力平衡，条件是$F_1l_1=F_2l_2$，$l_1$、$l_2$是力臂。
     definedIn: physics.newtonian-mechanics.statics
     anchor: def-lever
   - id: physics.newtonian-mechanics.rolling-without-slipping
@@ -1134,7 +1134,7 @@ glossary:
     en: |
       rolling without slipping
     brief: |
-      圆形物体在平面上滚动时，和平面接触的那一点相对平面静止；这时质心的速率$v_{\mathrm C}=R\omega$，接触点要是受摩擦力，就是静摩擦力。
+      质心在圆心的圆形物体沿直线滚动，接触点相对平面静止。这时质心的速率$v_{\mathrm C}=R\omega$，接触点要是受摩擦力，就是静摩擦力。
     definedIn: physics.newtonian-mechanics.rolling
     anchor: def-rolling
   - id: physics.newtonian-mechanics.foucault-pendulum
