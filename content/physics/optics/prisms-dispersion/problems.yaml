@@ -10,18 +10,18 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      顶角和入射角都很小时，偏向角$\delta\approx(n-1)\alpha$。
+      顶角和入射角都很小时，偏向角${\delta\approx(n-1)\alpha}$。
     - |
-      $\delta\approx(1.52-1)\times4.0^\circ$。
+      ${\delta\approx(1.52-1)\times4.0^\circ}$。
     - |
-      $\delta\approx2.08^\circ$。
+      ${\delta\approx0.52\times4.0^\circ=2.08^\circ}$，填 2.08。
   solution: |
-    薄棱镜的偏向角$\delta\approx(n-1)\alpha=(1.52-1)\times4.0^\circ=2.08^\circ$，和入射角无关（只要入射角也很小）。
+    薄棱镜的偏向角${\delta\approx(n-1)\alpha=(1.52-1)\times4.0^\circ=2.08^\circ}$。只要入射角也很小，它就和入射角无关。
 
 - id: p2
   tier: easy
   statement: |
-    下面关于棱镜和色散的说法哪些对？
+    下面关于棱镜和色散的说法哪些对？没有另外说明的，棱镜都放在空气里。
   answer:
     type: choice
     multiple: true
@@ -33,21 +33,33 @@
       - |
         在正常色散的玻璃里，红光的速度比紫光小
       - |
-        同一块薄棱镜浸在水里，偏向角比在空气里小
+        同一块玻璃薄棱镜浸在水里，偏向角比在空气里小
       - |
         两种玻璃的$n_{\mathrm d}$相同时，阿贝数小的那种色散大
     value: [2, 4, 5]
   hints:
     - |
-      $n=\frac{\sin\frac{\alpha+\delta_{\min}}2}{\sin\frac\alpha2}$；薄棱镜在折射率为$n_0$的液体里，偏向角约为$\Bigl(\frac{n}{n_0}-1\Bigr)\alpha$。
+      A、B 用最小偏向角的定理。C 用${n=\frac cv}$。D 想一想，决定偏折的是两边折射率的比。E 看阿贝数的定义。
     - |
-      $V=\frac{n_{\mathrm d}-1}{n_{\mathrm F}-n_{\mathrm C}}$；最小偏向角时光对称地穿过棱镜。
-    - |
-      B、D、E 对；A、C 错。
-  solution: |
-    B 对：$\alpha$不变时，$\delta_{\min}$越大，$\sin\frac{\alpha+\delta_{\min}}2$越大，$n$越大。D 对：两边的折射率之比从$n$变成$\frac{n}{n_0}$，更接近$1$，偏向角约为$\Bigl(\frac{n}{n_0}-1\Bigr)\alpha$，变小。E 对：$n_{\mathrm d}-1$相同，$V$小说明$n_{\mathrm F}-n_{\mathrm C}$大。
+      A 里，最小偏向角时光对称地穿过棱镜，棱镜里的两个角都是$\frac\alpha2$。C 里，正常色散时红光、紫光谁的折射率大？
 
-    A 错：最小偏向角时两个侧面上的入射角相等、棱镜里的两个折射角都是$\frac\alpha2$，没有互余的关系。C 错：正常色散时红光的折射率小，$v=\frac cn$大，红光更快。
+      D 里，薄棱镜在折射率为$n_0$的液体里，偏向角约为$\Bigl(\frac{n}{n_0}-1\Bigr)\alpha$。
+    - |
+      A 错：两个面上的入射角、折射角由$\alpha$和$n$定，一般加起来不是$90^\circ$。B 对：$\alpha$不变，$\delta_{\min}$越大，算出的$n$越大。C 错：红光的折射率小，速度反而大。
+
+      D 对：$\frac{n}{n_0}$比$n$更接近$1$。E 对：分子相同，$V$小就说明分母${n_{\mathrm F}-n_{\mathrm C}}$大。所以选 B、D、E。
+  solution: |
+    选 B、D、E。
+
+    A 错：最小偏向角时，第一个面上的入射角是$\frac{\alpha+\delta_{\min}}2$，折射角是$\frac\alpha2$。拿 N-BK7 的$60^\circ$棱镜来说，两者约是$49^\circ$和$30^\circ$，加起来不到直角。
+
+    B 对：$\alpha$不变时，$\delta_{\min}$越大，$\sin\frac{\alpha+\delta_{\min}}2$越大，算出的折射率也越大。
+
+    C 错：正常色散时红光的折射率小，${v=\frac cn}$大，红光更快。
+
+    D 对：两边的折射率之比从$n$变成$\frac{n}{n_0}$，更接近$1$。偏向角约为$\Bigl(\frac{n}{n_0}-1\Bigr)\alpha$，变小了。
+
+    E 对：${n_{\mathrm d}-1}$相同，$V$小说明${n_{\mathrm F}-n_{\mathrm C}}$大。
 
 - id: p3
   tier: medium
@@ -59,13 +71,19 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      最小偏向角时光对称地穿过棱镜，$n=\frac{\sin\frac{\alpha+\delta_{\min}}2}{\sin\frac\alpha2}$。
+      最小偏向角时光对称地穿过棱镜，${n=\frac{\sin\frac{\alpha+\delta_{\min}}2}{\sin\frac\alpha2}}$。
     - |
-      $\frac{\alpha+\delta_{\min}}2=54.0^\circ$，$\frac\alpha2=30.0^\circ$。
+      ${\frac{\alpha+\delta_{\min}}2=54.0^\circ}$，${\frac\alpha2=30.0^\circ}$。
     - |
-      $n=\frac{\sin54.0^\circ}{\sin30.0^\circ}\approx\frac{0.8090}{0.5}\approx1.62$。
+      ${n=\frac{\sin54.0^\circ}{\sin30.0^\circ}\approx\frac{0.8090}{0.5}\approx1.62}$，填 1.62。
   solution: |
-    $n=\frac{\sin\frac{60.0^\circ+48.0^\circ}{2}}{\sin30.0^\circ}=\frac{\sin54.0^\circ}{0.5}\approx\frac{0.8090}{0.5}\approx1.62$。这时光在棱镜里和两个侧面的法线都成$30^\circ$，射入、射出时的入射角和出射角都是$54.0^\circ$。
+    由最小偏向角的定理，
+
+    $$
+    n=\frac{\sin\frac{60.0^\circ+48.0^\circ}{2}}{\sin30.0^\circ}=\frac{\sin54.0^\circ}{0.5}\approx\frac{0.8090}{0.5}\approx1.62 .
+    $$
+
+    这时光在棱镜里和两个侧面的法线都成$30^\circ$。射入时的入射角、射出时的出射角都是$54.0^\circ$。
 
 - id: p4
   tier: medium
@@ -77,79 +95,234 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      $V=\frac{n_{\mathrm d}-1}{n_{\mathrm F}-n_{\mathrm C}}$。
+      ${V=\frac{n_{\mathrm d}-1}{n_{\mathrm F}-n_{\mathrm C}}}$。
     - |
-      $n_{\mathrm d}-1=0.6200$，$n_{\mathrm F}-n_{\mathrm C}=0.0170$。
+      ${n_{\mathrm d}-1=0.6200}$，${n_{\mathrm F}-n_{\mathrm C}=0.0170}$。
     - |
-      $V=\frac{0.6200}{0.0170}\approx36.5$。
+      ${V=\frac{0.6200}{0.0170}\approx36.5}$，填 36.5。
   solution: |
-    $V=\frac{n_{\mathrm d}-1}{n_{\mathrm F}-n_{\mathrm C}}=\frac{0.6200}{0.0170}\approx36.5$，比 N-BK7 的约$64.2$小得多：用它做成薄棱镜，偏折同样多的角度，颜色会分得开将近一倍。
+    ${V=\frac{n_{\mathrm d}-1}{n_{\mathrm F}-n_{\mathrm C}}=\frac{0.6200}{0.0170}\approx36.5}$，比 N-BK7 的约$64.2$小得多。用它做成薄棱镜，偏折同样多的角度，颜色分开的角度约是 N-BK7 的$1.8$倍。
 
 - id: p5
   tier: hard
   statement: |
-    棱镜的顶角是$\alpha$、折射率是$n$（$n>1$），放在空气里。（1）把偏向角$\delta$看成入射角$\theta_1$的函数，求$\dv{\delta}{\theta_1}$。（2）证明$\dv{\delta}{\theta_1}=0$只在光对称地穿过棱镜（$\theta_1'=\theta_2'$）时成立。（3）说明这个驻点是最小值。
+    棱镜的顶角是$\alpha$、折射率是$n$（${n>1}$），放在空气里。光在和两个侧面都垂直的平面里走，能从第二个面射出。
+
+    （1）把偏向角$\delta$看成入射角$\theta_1$的函数，求$\dv{\delta}{\theta_1}$。
+
+    （2）证明${\dv{\delta}{\theta_1}=0}$只在光对称地穿过棱镜（${\theta_1'=\theta_2'}$）时成立。
+
+    （3）说明这个驻点是最小值。
   hints:
     - |
-      $\delta=\theta_1+\theta_2-\alpha$，$\theta_2$通过$\theta_1'$、$\theta_2'=\alpha-\theta_1'$依赖于$\theta_1$；对$\sin\theta_1=n\sin\theta_1'$两边求导。
+      （1）由${\delta=\theta_1+\theta_2-\alpha}$，只要求出$\theta_2$怎样随$\theta_1$变。对${\sin\theta_1=n\sin\theta_1'}$两边求导，办法见[隐函数与反函数的求导](lesson:math.calculus.implicit-differentiation)。
+
+      （3）看入射角取到最大、最小时，导数各是正的还是负的。
     - |
-      $\dv{\delta}{\theta_1}=1-\frac{\cos\theta_1\cos\theta_2'}{\cos\theta_1'\cos\theta_2}$；令它为零后两边平方，把余弦的平方换成$1$减正弦的平方。
+      （1）$\theta_1$先决定$\theta_1'$，再由${\theta_2'=\alpha-\theta_1'}$决定第二个面上的入射角，最后决定出射角。一步一步求导，再乘起来。
+
+      （2）令导数为零，两边平方，把余弦的平方换成$1$减正弦的平方。
+
+      （3）范围的一端光掠射进来，另一端光掠射出去。
     - |
-      化简得$(n^2-1)(\sin^2\theta_2'-\sin^2\theta_1')=0$。
+      （1）对${\sin\theta_1=n\sin\theta_1'}$两边求导，得${\cos\theta_1=n\cos\theta_1'\,\dv{\theta_1'}{\theta_1}}$，所以
+
+      $$
+      \dv{\theta_1'}{\theta_1}=\frac{\cos\theta_1}{n\cos\theta_1'} .
+      $$
+
+      ${\theta_2'=\alpha-\theta_1'}$，它的导数和上式差一个负号。再对${\sin\theta_2=n\sin\theta_2'}$两边求导，得
+
+      $$
+      \dv{\theta_2}{\theta_1}=\frac{n\cos\theta_2'}{\cos\theta_2}\,\dv{\theta_2'}{\theta_1}=-\frac{\cos\theta_1\cos\theta_2'}{\cos\theta_1'\cos\theta_2} .
+      $$
+
+      ${\delta=\theta_1+\theta_2-\alpha}$，所以
+
+      $$
+      \dv{\delta}{\theta_1}=1-\frac{\cos\theta_1\cos\theta_2'}{\cos\theta_1'\cos\theta_2} .
+      $$
+
+      （2）导数为零，就是${\cos\theta_1\cos\theta_2'=\cos\theta_1'\cos\theta_2}$。记${s_1=\sin\theta_1'}$，${s_2=\sin\theta_2'}$。由折射定律，${\sin\theta_1=ns_1}$，${\sin\theta_2=ns_2}$。两边平方，得
+
+      $$
+      (1-n^2s_1^2)(1-s_2^2)=(1-s_1^2)(1-n^2s_2^2) .
+      $$
+
+      展开以后，$n^2s_1^2s_2^2$两边消去，移项得
+
+      $$
+      (n^2-1)(s_2^2-s_1^2)=0 .
+      $$
+
+      因为${n>1}$，所以${s_2=s_1}$或${s_2=-s_1}$。换回角度，就是${\theta_2'=\theta_1'}$或${\theta_2'=-\theta_1'}$。后一种情形里，两个角之和是零，不是$\alpha$，不可能。
+
+      所以只剩${\theta_1'=\theta_2'=\frac\alpha2}$，这时${\theta_1=\theta_2}$，光对称地穿过。反过来，对称时导数的确是${1-1=0}$。
+
+      （3）入射角$\theta_1$变大时，$\theta_1'$变大，$\theta_2'$变小。看能射出的范围的两端：
+
+      - 上端，$\theta_1$趋于$90^\circ$，光掠射进来。这时$\cos\theta_1$趋于$0$，导数趋于$1$，是正的。
+      - 下端，$\theta_2$趋于$90^\circ$，光掠射出去。这时$\cos\theta_2$趋于$0$，导数趋于负无穷大，是负的。
+
+      导数连续变化，中间只有一个零点。所以它在零点左边是负的，在右边是正的，$\delta$先减后增。这个驻点就是最小值。
+
+      顶角小的时候，下面一端的$\theta_1$是负的，光从法线靠顶角的一侧射来，上面的式子照样成立。
+
+      这样也补上了讲解里的一步：使偏向角最小的入射角只有一个。
   reference: |
     （1）对$\sin\theta_1=n\sin\theta_1'$求导得$\dv{\theta_1'}{\theta_1}=\frac{\cos\theta_1}{n\cos\theta_1'}$；$\theta_2'=\alpha-\theta_1'$，$\dv{\theta_2'}{\theta_1}=-\dv{\theta_1'}{\theta_1}$；对$\sin\theta_2=n\sin\theta_2'$求导得$\dv{\theta_2}{\theta_1}=\frac{n\cos\theta_2'}{\cos\theta_2}\dv{\theta_2'}{\theta_1}=-\frac{\cos\theta_1\cos\theta_2'}{\cos\theta_1'\cos\theta_2}$。所以$\dv{\delta}{\theta_1}=1-\frac{\cos\theta_1\cos\theta_2'}{\cos\theta_1'\cos\theta_2}$。
 
-    （2）$\dv{\delta}{\theta_1}=0$即$\cos\theta_1\cos\theta_2'=\cos\theta_1'\cos\theta_2$。两边平方，记$s_1=\sin\theta_1'$、$s_2=\sin\theta_2'$，用$\sin\theta_1=ns_1$、$\sin\theta_2=ns_2$：$(1-n^2s_1^2)(1-s_2^2)=(1-s_1^2)(1-n^2s_2^2)$，展开后$n^2s_1^2s_2^2$两边消去，剩下$s_2^2+n^2s_1^2=s_1^2+n^2s_2^2$，即$(n^2-1)(s_2^2-s_1^2)=0$。$n>1$，所以$s_1=s_2$，$\theta_1'=\theta_2'=\frac\alpha2$，$\theta_1=\theta_2$。
+    （2）$\dv{\delta}{\theta_1}=0$即$\cos\theta_1\cos\theta_2'=\cos\theta_1'\cos\theta_2$。两边平方，记$s_1=\sin\theta_1'$、$s_2=\sin\theta_2'$，用$\sin\theta_1=ns_1$、$\sin\theta_2=ns_2$：$(1-n^2s_1^2)(1-s_2^2)=(1-s_1^2)(1-n^2s_2^2)$，展开后$n^2s_1^2s_2^2$两边消去，剩下$s_2^2+n^2s_1^2=s_1^2+n^2s_2^2$，即$(n^2-1)(s_2^2-s_1^2)=0$。$n>1$，所以$s_2=\pm s_1$；$s_2=-s_1$时$\theta_1'+\theta_2'=0\ne\alpha$，舍去。所以$\theta_1'=\theta_2'=\frac\alpha2$，$\theta_1=\theta_2$。
 
-    （3）光能穿过棱镜的入射角范围里只有这一个驻点。在范围的两端，光掠射进来或掠射出去（$\theta_1=90^\circ$或$\theta_2=90^\circ$），偏向角都是$90^\circ+\theta-\alpha$这样的较大值，比对称时大，所以中间唯一的驻点是最小值。这也补上了讲解里用光路可逆证明时「只有一个最小值」这一步。
+    （3）光能穿过棱镜的入射角范围里只有这一个驻点。$\theta_1\to90^\circ$时导数趋于$1>0$，$\theta_2\to90^\circ$（入射角的下端）时导数趋于$-\infty$，所以导数由负变正，驻点是最小值。只比较两端的偏向角比对称时大，也算对，要给出理由或一组数。
 
 - id: p6
   tier: hard
   statement: |
-    把一块 N-BK7 薄棱镜（$n_{\mathrm d}=1.5168$，$n_{\mathrm F}-n_{\mathrm C}=0.008054$）和一块第 4 题的火石玻璃薄棱镜（$n_{\mathrm d}=1.6200$，$n_{\mathrm F}-n_{\mathrm C}=0.0170$）贴在一起，顶角朝相反的方向，光接近垂直地穿过，按薄棱镜的近似处理。（1）要让 F 线和 C 线射出时不分开，两块棱镜的顶角要满足什么关系？（2）冕牌玻璃棱镜的顶角是$10.0^\circ$时，火石玻璃棱镜的顶角是多少？合起来对 d 线的偏向角是多少？
+    把两块薄棱镜贴在一起，顶角朝相反的方向，光接近垂直地穿过。两块棱镜的数据是：
+
+    - N-BK7 冕牌玻璃，${n_{\mathrm d}=1.5168}$，${n_{\mathrm F}-n_{\mathrm C}=0.008054}$。
+    - 第 4 题的火石玻璃，${n_{\mathrm d}=1.6200}$，${n_{\mathrm F}-n_{\mathrm C}=0.0170}$。
+
+    按薄棱镜的近似处理。
+
+    （1）要让 F 线和 C 线射出时不分开，两块棱镜的顶角要满足什么关系？
+
+    （2）冕牌玻璃棱镜的顶角是$10.0^\circ$时，火石玻璃棱镜的顶角是多少？合起来对 d 线的偏向角是多少？
   hints:
     - |
-      顶角相反，两块棱镜的偏向角相减：$\delta=(n_1-1)\alpha_1-(n_2-1)\alpha_2$。
+      两块棱镜的顶角朝相反的方向，把光偏向相反的两边。合起来的偏向角是两者之差。
     - |
-      F 线和 C 线的偏向角之差是$(n_{\mathrm F}-n_{\mathrm C})_1\alpha_1-(n_{\mathrm F}-n_{\mathrm C})_2\alpha_2$，令它为零。
+      （1）冕牌、火石的顶角记作$\alpha_1$、$\alpha_2$。F 线和 C 线的偏向角之差，第一块给出$(n_{\mathrm F}-n_{\mathrm C})_1\alpha_1$，第二块给出$(n_{\mathrm F}-n_{\mathrm C})_2\alpha_2$，方向相反。
+
+      （2）先由（1）求$\alpha_2$，再对 d 线算两个偏向角，相减。
     - |
-      $\alpha_2=\frac{0.008054}{0.0170}\times10.0^\circ\approx4.74^\circ$，$\delta_{\mathrm d}\approx5.17^\circ-2.94^\circ\approx2.23^\circ$。
+      （1）冕牌、火石两块的顶角记作$\alpha_1$、$\alpha_2$。折射率记作$n_1$、$n_2$。两块把光偏向相反的两边，所以
+
+      $$
+      \delta=(n_1-1)\alpha_1-(n_2-1)\alpha_2 .
+      $$
+
+      对 F 线、C 线各写一次，相减，得
+
+      $$
+      \delta_{\mathrm F}-\delta_{\mathrm C}=(n_{\mathrm F}-n_{\mathrm C})_1\alpha_1-(n_{\mathrm F}-n_{\mathrm C})_2\alpha_2 .
+      $$
+
+      两条线不分开，就是右边为零，所以${(n_{\mathrm F}-n_{\mathrm C})_1\alpha_1=(n_{\mathrm F}-n_{\mathrm C})_2\alpha_2}$。顶角和色散成反比，色散大的那块顶角要小。
+
+      （2）代入数字，
+
+      $$
+      \alpha_2=\frac{0.008054}{0.0170}\times10.0^\circ\approx4.74^\circ .
+      $$
+
+      对 d 线，冕牌玻璃偏折${0.5168\times10.0^\circ\approx5.17^\circ}$，火石玻璃往回偏${0.6200\times4.74^\circ\approx2.94^\circ}$。合起来是
+
+      $$
+      \delta_{\mathrm d}\approx5.17^\circ-2.94^\circ=2.23^\circ .
+      $$
+
+      光仍被偏折，F、C 两色却不再分开。火石玻璃的色散大，用一块较小的顶角，就把冕牌玻璃分开的颜色收了回来，偏折却只抵掉一部分。消色差透镜（achromatic lens）用的就是这个办法，见[像差](lesson:physics.optics.aberrations)。
   reference: |
     （1）两块薄棱镜顶角相反，偏向角相减，$\delta=(n_1-1)\alpha_1-(n_2-1)\alpha_2$。对 F 线和 C 线分别写出再相减，颜色不分开的条件是$(n_{\mathrm F}-n_{\mathrm C})_1\alpha_1=(n_{\mathrm F}-n_{\mathrm C})_2\alpha_2$。
 
-    （2）$\alpha_2=\frac{0.008054}{0.0170}\times10.0^\circ\approx4.74^\circ$。d 线的偏向角$\delta_{\mathrm d}=0.5168\times10.0^\circ-0.6200\times4.74^\circ\approx5.17^\circ-2.94^\circ\approx2.23^\circ$。光仍被偏折，F、C 两色却不再分开：火石玻璃的色散大，用一块较小的顶角就能把冕牌玻璃分开的颜色收回来，偏折却只抵掉一部分。用两种色散不同的玻璃组合来消除颜色的偏差，正是消色差透镜的做法（见[像差](lesson:physics.optics.aberrations)）。
+    （2）$\alpha_2=\frac{0.008054}{0.0170}\times10.0^\circ\approx4.74^\circ$。d 线的偏向角$\delta_{\mathrm d}=0.5168\times10.0^\circ-0.6200\times4.74^\circ\approx5.17^\circ-2.94^\circ\approx2.23^\circ$。光仍被偏折，F、C 两色却不再分开：火石玻璃的色散大，用一块较小的顶角就能把冕牌玻璃分开的颜色收回来，偏折却只抵掉一部分。用两种色散不同的玻璃组合来消除颜色的偏差，正是消色差透镜的做法（见[像差](lesson:physics.optics.aberrations)）。别的颜色（例如 d 线和 F 线之间）还会剩下一点差别，不要求说到。
 
 - id: p7
   tier: thinking
   statement: |
     阳光射进一个球形的小水滴，在里面反射一次再射出来。设水对红光的折射率是$1.331$，对紫光是$1.343$。
 
-    （1）光在水滴表面的入射角为$i$、折射角为$r$，证明射出的光比射入的光一共转过$D=180^\circ+2i-4r$。（2）$D$在某个入射角时取最小值，最小值附近的光最集中，就是我们看到的彩虹；求红光和紫光的$180^\circ-D_{\min}$。（3）彩虹的外圈是什么颜色？
+    （1）光在水滴表面的入射角为$i$、折射角为$r$，证明射出的光比射入的光一共转过${D=180^\circ+2i-4r}$。
+
+    （2）$D$在某个入射角时取最小值。最小值附近的光最集中，就是我们看到的彩虹（rainbow）。求红光和紫光的${180^\circ-D_{\min}}$，保留一位小数。
+
+    （3）彩虹的外圈是什么颜色？
   hints:
     - |
-      进入水滴时转过$i-r$，在里面反射时转过$180^\circ-2r$，射出时又转过$i-r$。
+      （1）光拐了三次弯：进去、反射、出来。每次各转过多少？
+
+      （2）和第 5 题一样，对$i$求导，令导数为零。
+
+      （3）背对太阳，看哪种颜色离「太阳正对面的方向」更远。
     - |
-      $\dv Di=0$时$\cos^2i=\frac{n^2-1}3$。
+      （1）进入水滴时转过$i-r$，在里面反射时转过$180^\circ-2r$，射出时又转过$i-r$。
+
+      （2）由${\sin i=n\sin r}$，${\dv ri=\frac{\cos i}{n\cos r}}$。令${\dv Di=0}$，得${4\cos^2i=n^2\cos^2r}$，再把$r$消去。
     - |
-      红光的$180^\circ-D_{\min}$约$42.4^\circ$，紫光约$40.6^\circ$。
+      （1）光射进水滴时偏折$i-r$。光在水滴里走的一段，和两端的半径围成等腰三角形，所以射到背面时，入射角也是$r$。反射使方向转过$180^\circ-2r$。
+
+      反射光再射到水滴表面，由同样的理由，入射角还是$r$。它射出时折射角是$i$，又偏折$i-r$。三次转向相同，所以
+
+      $$
+      D=2(i-r)+180^\circ-2r=180^\circ+2i-4r .
+      $$
+
+      （2）对${\sin i=n\sin r}$两边求导，得${\dv ri=\frac{\cos i}{n\cos r}}$。所以
+
+      $$
+      \dv Di=2-\frac{4\cos i}{n\cos r} .
+      $$
+
+      令它为零，得${2\cos i=n\cos r}$。两边平方，再用${n^2\cos^2r=n^2-n^2\sin^2r=n^2-\sin^2i}$，
+
+      $$
+      4\cos^2i=n^2-1+\cos^2i,\qquad \cos^2i=\frac{n^2-1}3 .
+      $$
+
+      ${i=0}$时导数是${2-\frac4n<0}$，光掠射进来时导数接近$2$。中间只有一个零点，所以$D$先减后增，这里是最小值。
+
+      要求的角是${180^\circ-D_{\min}=4r-2i}$。代入数字，角度多留几位：
+
+      - 红光：${i\approx59.527^\circ}$，${r\approx40.356^\circ}$，要求的角约是$42.4^\circ$。
+      - 紫光：${i\approx58.830^\circ}$，${r\approx39.577^\circ}$，要求的角约是$40.6^\circ$。
+
+      （3）外圈是红色。背对太阳站着，太阳正对面的方向，就是自己头的影子的方向。一滴水射来的光，和这个方向成的角就是${180^\circ-D}$。
+
+      所以红光最亮的水滴，都在离这个方向约$42.4^\circ$的一圈上。紫光最亮的水滴在约$40.6^\circ$的一圈上。红圈大，在外面，紫圈小，在里面，别的颜色排在中间。
+
+      $D$在最小值附近变化最慢，从许多不同的地方射进水滴的光，都挤在这个角度附近射出，那里才亮。这和棱镜的最小偏向角处方向最稳定，是同一个道理。
   reference: |
     （1）光射进水滴时偏折$i-r$；在水滴里射到对面的表面，入射角也是$r$（两条半径和光线围成等腰三角形），反射使方向转过$180^\circ-2r$；射出时再偏折$i-r$，转向相同。一共$D=2(i-r)+180^\circ-2r=180^\circ+2i-4r$。
 
-    （2）$\sin i=n\sin r$，$\dv ri=\frac{\cos i}{n\cos r}$，$\dv Di=2-\frac{4\cos i}{n\cos r}=0$，即$4\cos^2i=n^2\cos^2r=n^2-\sin^2i=n^2-1+\cos^2i$，$\cos^2i=\frac{n^2-1}3$。红光$n=1.331$：$i\approx59.5^\circ$，$r\approx40.4^\circ$，$D_{\min}\approx137.6^\circ$，$180^\circ-D_{\min}\approx42.4^\circ$。紫光$n=1.343$：$i\approx58.8^\circ$，$r\approx39.6^\circ$，$D_{\min}\approx139.4^\circ$，$180^\circ-D_{\min}\approx40.6^\circ$。
+    （2）$\sin i=n\sin r$，$\dv ri=\frac{\cos i}{n\cos r}$，$\dv Di=2-\frac{4\cos i}{n\cos r}=0$，即$4\cos^2i=n^2\cos^2r=n^2-\sin^2i=n^2-1+\cos^2i$，$\cos^2i=\frac{n^2-1}3$。红光$n=1.331$：$i\approx59.53^\circ$，$r\approx40.36^\circ$，$D_{\min}\approx137.6^\circ$，$180^\circ-D_{\min}\approx42.37^\circ$。紫光$n=1.343$：$i\approx58.83^\circ$，$r\approx39.58^\circ$，$D_{\min}\approx139.4^\circ$，$180^\circ-D_{\min}\approx40.65^\circ$（更准是$40.646^\circ$，保留一位小数是$40.6^\circ$；用取整过的中间数会得到$40.7^\circ$，也算对）。
 
     （3）背对太阳，从眼睛到太阳在对面的影子方向（反日点）量起，红光集中在约$42.4^\circ$的圆锥上，紫光在约$40.6^\circ$，所以彩虹外圈红、内圈紫。偏向角在最小值附近变化最慢，大量光线挤在这个角度附近，那里才最亮，和棱镜里最小偏向角最稳定是同一个道理。
 
 - id: p8
   tier: thinking
   statement: |
-    牛顿让阳光穿过棱镜展开成彩带，再从中挑出一种颜色，让它穿过第二块棱镜。（1）如果颜色是棱镜在白光里「造」出来的，第二块棱镜应该看到什么？（2）实际上这束光只偏折、不再分出新的颜色，这说明了什么？（3）分光用的棱镜前面为什么要放一条窄缝？
+    牛顿让阳光穿过棱镜展开成彩带，再从中挑出一种颜色，让它穿过第二块棱镜。
+
+    （1）如果颜色是棱镜在白光里「造」出来的，第二块棱镜应该看到什么？
+
+    （2）实际上这束光只偏折、不再分出新的颜色，这说明了什么？
+
+    （3）分光用的棱镜前面为什么要放一条窄缝？
   hints:
     - |
-      如果棱镜会改变光的颜色，第二次穿过时它也会再改一次。
+      （1）（2）两块棱镜是一样的。一块会做的事，另一块也会做。
+
+      （3）太阳、灯丝都有一定的大小。没有窄缝时，每种颜色在屏上成的是一个点吗？
     - |
-      偏折多少取决于折射率，折射率取决于颜色。
+      （1）如果棱镜会改变光的颜色，第二次穿过时它也会再改一次。
+
+      （2）偏折多少取决于折射率，折射率取决于颜色。同一种颜色的光，里面还有可分的东西吗？
+
+      （3）相邻两种颜色的光斑都很宽时，会怎样？
     - |
-      光源有一定的大小，每种颜色在屏上成的不是一个点。
+      （1）棱镜如果会给光染上颜色，第二块棱镜就该再染一次。挑出的那束光穿过它，应该又变出新的颜色，或者再展开成一条彩带。
+
+      （2）实际上，那束光穿过第二块棱镜只是偏折，颜色一点没变。所以颜色是光本来就有的性质，棱镜改变不了它。
+
+      既然棱镜不会造颜色，第一块棱镜射出的各种颜色，就早已在白光里。白光是许多颜色混合而成的。棱镜对各种颜色的折射率不同，把它们分到了不同的方向。
+
+      第二块棱镜里的偏折也对得上。在第一块棱镜里偏折得多的颜色，在第二块里也偏折得多。
+
+      （3）光源有一定的大小，每种颜色在屏上形成的是一个有宽度的光斑，和光源的大小有关。光源宽时，相邻颜色的光斑互相重叠，叠在一起的地方又混了起来，彩带就模糊，中间甚至发白。
+
+      放一条窄缝，让光只从缝里过来，每种颜色在屏上就只成一条细线。不同颜色的细线分得开，光谱里的暗线、亮线才看得清。夫琅禾费看到太阳光谱里的许多暗线，靠的就是窄缝和好的棱镜。
   reference: |
     （1）第二块棱镜应该再把这束光改变一次，分出新的颜色或者把彩带拉得更宽。
 

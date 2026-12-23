@@ -1,7 +1,9 @@
 - id: p1
   tier: easy
   statement: |
-    光线在参考面上离光轴$2.0\,\mathrm{mm}$，和光轴的夹角为$0.010\,\mathrm{rad}$（向右上），先自由传播$100\,\mathrm{mm}$，再穿过焦距为$50\,\mathrm{mm}$的薄透镜。射出时光线和光轴的夹角是多少？以$\mathrm{rad}$为单位，向右上为正，保留三位有效数字。
+    一条光线在参考面上离光轴$2.0\,\mathrm{mm}$，在光轴上方，和光轴的夹角为$0.010\,\mathrm{rad}$，向右上射。它先自由传播$100\,\mathrm{mm}$，再穿过焦距为$50\,\mathrm{mm}$的薄透镜。
+
+    射出时光线和光轴的夹角是多少？以$\mathrm{rad}$为单位，向右上为正，保留三位有效数字。
   answer:
     type: number
     value: 0.010 - (2.0 + 100*0.010)/50
@@ -10,13 +12,23 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      先乘$T(100\,\mathrm{mm})$，再乘$L(50\,\mathrm{mm})$。
+      分两段做。先看光线到达透镜时有多高，再看透镜把它偏折多少。
     - |
-      自由传播以后$y=2.0+100\times0.010=3.0\,\mathrm{mm}$，角度不变。
+      自由传播以后，${y=2.0+100\times0.010=3.0\,\mathrm{mm}}$，角度不变。穿过透镜，角度要减去$\frac yf$。
     - |
-      $\theta=0.010-\frac{3.0}{50}=-0.0500\,\mathrm{rad}$。
+      ${\theta=0.010-\frac{3.0}{50}=-0.0500\,\mathrm{rad}}$，光线向右下射，填 −0.0500。
   solution: |
-    自由传播：$y=2.0+100\times0.010=3.0\,\mathrm{mm}$，$\theta=0.010\,\mathrm{rad}$。透镜：高度仍是$3.0\,\mathrm{mm}$，$\theta_2=0.010-\frac{3.0}{50}=-0.0500\,\mathrm{rad}$，光线向右下射，再走$\frac{3.0}{0.050}\,\mathrm{mm}=60\,\mathrm{mm}$到达光轴。验算：光线的延长线和光轴交于参考面前$\frac{2.0}{0.010}\,\mathrm{mm}=200\,\mathrm{mm}$处，即透镜前$300\,\mathrm{mm}$处，由成像公式$\frac1{s'}=\frac1{50}-\frac1{300}$，$s'=60\,\mathrm{mm}$，一致。
+    自由传播以后，高度是${y=2.0+100\times0.010=3.0\,\mathrm{mm}}$，角度仍是$0.010\,\mathrm{rad}$。
+
+    穿过透镜，高度不变，角度变成
+
+    $$
+    \theta_2=0.010-\frac{3.0}{50}=-0.0500\,\mathrm{rad} .
+    $$
+
+    光线向右下射，再走${\frac{3.0}{0.050}\,\mathrm{mm}=60\,\mathrm{mm}}$到达光轴。
+
+    用成像公式验算。光线往回延长，交光轴于参考面前${\frac{2.0}{0.010}\,\mathrm{mm}=200\,\mathrm{mm}}$处，也就是透镜前$300\,\mathrm{mm}$处。由${\frac1{s'}=\frac1{50}-\frac1{300}}$，得${s'=60\,\mathrm{mm}}$，一致。
 
 - id: p2
   tier: easy
@@ -29,30 +41,42 @@
       - |
         光依次经过几个元件，系统矩阵是把各个矩阵按光经过的先后从左往右相乘
       - |
-        自由传播的矩阵的行列式是$1$
+        自由传播的矩阵的行列式是 1
       - |
-        两个参考面都在空气里时，$C=0$表示平行光射出后仍是平行光
+        两个参考面都在空气里时，${C=0}$表示平行光射出后仍是平行光
       - |
         光穿过薄透镜时，高度和角度都改变
       - |
-        $B=0$时，参考面 2 上成参考面 1 的像
+        ${B=0}$时，参考面 2 上成参考面 1 的像
     value: [2, 3, 5]
   hints:
     - |
-      先经过的元件先作用在列向量上。
+      A 看哪个矩阵先作用在列向量上。D 想一想，薄透镜有没有厚度。
     - |
-      $T(d)=\begin{pmatrix}1&d\\0&1\end{pmatrix}$，$L(f)=\begin{pmatrix}1&0\\-\frac1f&1\end{pmatrix}$；等效焦距$f=-\frac1C$。
-    - |
-      B、C、E 对；A、D 错。
-  solution: |
-    B 对：$1\times1-d\times0=1$。C 对：平行光射出时的角度是$Cy_1=0$，等效焦距为无穷大，望远镜就是这样。E 对：$y_2=Ay_1+B\theta_1$和$\theta_1$无关，一点发出的光会聚到一点。
+      B、D 看两个基本矩阵：${T(d)=\begin{pmatrix}1&d\\0&1\end{pmatrix}}$，${L(f)=\begin{pmatrix}1&0\\-\frac1f&1\end{pmatrix}}$。
 
-    A 错：先经过的写在右边，$M=M_k\cdots M_2M_1$。D 错：薄透镜只改变角度，高度不变。
+      C、E 把射出时的高度和角度写出来：${y_2=Ay_1+B\theta_1}$，${\theta_2=Cy_1+D\theta_1}$。
+    - |
+      A 错：先经过的先作用在列向量上，要写在最右边。B 对：${1\times1-d\times0=1}$。C 对：平行光各条光线的$\theta_1$相同，${C=0}$时射出的角度都是$D\theta_1$，也相同。
+
+      D 错：薄透镜只改变角度，高度不变。E 对：${B=0}$时，${y_2=Ay_1}$，和$\theta_1$无关，一点发出的光会聚到一点。所以选 B、C、E。
+  solution: |
+    选 B、C、E。
+
+    A 错：先经过的写在右边，${M=M_k\cdots M_2M_1}$。
+
+    B 对：${1\times1-d\times0=1}$。
+
+    C 对：平行光各条光线的$\theta_1$相同。${C=0}$时，射出的角度都是$D\theta_1$，也相同，所以仍是平行光。等效焦距为无穷大，望远镜就是这样。
+
+    D 错：薄透镜只改变角度，高度不变。
+
+    E 对：${B=0}$时，${y_2=Ay_1}$，和$\theta_1$无关，一点发出的光会聚到一点。
 
 - id: p3
   tier: medium
   statement: |
-    两块薄透镜的焦距分别为$15\,\mathrm{cm}$和$10\,\mathrm{cm}$，相距$5.0\,\mathrm{cm}$。整个系统的等效焦距是多少？以$\mathrm{cm}$为单位，保留三位有效数字。
+    两块薄透镜的焦距分别为$15\,\mathrm{cm}$和$10\,\mathrm{cm}$，相距$5.0\,\mathrm{cm}$，放在空气里。整个系统的等效焦距是多少？以$\mathrm{cm}$为单位，保留三位有效数字。
   answer:
     type: number
     value: 1/(1/15 + 1/10 - 5.0/(15*10))
@@ -61,18 +85,36 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      $M=L(f_2)T(d)L(f_1)$，等效焦距$f=-\frac1C$。
+      把系统矩阵按相反的次序乘出来，等效焦距只看左下角的元素。
     - |
-      $\frac1f=\frac1{f_1}+\frac1{f_2}-\frac d{f_1f_2}$。
+      ${M=L(f_2)T(d)L(f_1)}$，${f=-\frac1C}$，所以${\frac1f=\frac1{f_1}+\frac1{f_2}-\frac d{f_1f_2}}$。
     - |
-      $\frac1f=\frac1{15}+\frac1{10}-\frac{5.0}{150}=\frac2{15}\,\mathrm{cm^{-1}}$，$f=7.50\,\mathrm{cm}$。
+      代进数：
+
+      $$
+      \frac1f=\frac1{15}+\frac1{10}-\frac{5.0}{150}=\frac2{15}\,\mathrm{cm^{-1}} .
+      $$
+
+      ${f=7.50\,\mathrm{cm}}$，填 7.50。
   solution: |
-    由例 1，$\frac1f=\frac1{15}+\frac1{10}-\frac{5.0}{15\times10}=\frac2{15}\,\mathrm{cm^{-1}}$，$f=7.50\,\mathrm{cm}$。像方焦点在第二块透镜后$-\frac AC$处，$A=1-\frac{5.0}{15}=\frac23$，$-\frac AC=\frac23\times7.50\,\mathrm{cm}=5.00\,\mathrm{cm}$。用逐个成像验算：第一块把平行光会聚在它后面$15\,\mathrm{cm}$处，对第二块是虚物，$s_2=5.0-15=-10\,\mathrm{cm}$，$\frac1{s_2'}=\frac1{10}+\frac1{10}$，$s_2'=5.00\,\mathrm{cm}$，一致。
+    系统矩阵是$L(f_2)T(d)L(f_1)$。由例 1，
+
+    $$
+    \frac1f=\frac1{15}+\frac1{10}-\frac{5.0}{15\times10}=\frac2{15}\,\mathrm{cm^{-1}} ,
+    $$
+
+    所以${f=7.50\,\mathrm{cm}}$。
+
+    再看像方焦点。${A=1-\frac{5.0}{15}=\frac23}$，它在第二块透镜后${-\frac AC=\frac23\times7.50\,\mathrm{cm}=5.00\,\mathrm{cm}}$处。
+
+    用逐个成像验算。第一块把平行光会聚在它后面$15\,\mathrm{cm}$处，对第二块是虚物，${s_2=5.0-15=-10\,\mathrm{cm}}$。由${\frac1{s_2'}=\frac1{10}+\frac1{10}}$，得${s_2'=5.00\,\mathrm{cm}}$，一致。
 
 - id: p4
   tier: medium
   statement: |
-    一块平板玻璃厚$3.0\,\mathrm{cm}$，折射率为$1.50$，放在空气里。求从玻璃前表面外到后表面外的光线传输矩阵。这块玻璃对近轴光线的作用，相当于在空气里自由传播多远？以$\mathrm{cm}$为单位，保留三位有效数字。
+    一块平板玻璃厚$3.0\,\mathrm{cm}$，折射率为$1.50$，放在空气里。求从玻璃前表面外到后表面外的光线传输矩阵。
+
+    这块玻璃对近轴光线的作用，相当于在空气里自由传播多远？以$\mathrm{cm}$为单位，保留三位有效数字。
   answer:
     type: number
     value: 3.0/1.50
@@ -81,88 +123,248 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      三个矩阵：平面从空气进入玻璃、在玻璃里走$3.0\,\mathrm{cm}$、平面从玻璃出到空气。
+      光经过三段：平面从空气进入玻璃，在玻璃里走$3.0\,\mathrm{cm}$，平面从玻璃出到空气。
     - |
-      $M=\begin{pmatrix}1&0\\0&1.5\end{pmatrix}\begin{pmatrix}1&3.0\\0&1\end{pmatrix}\begin{pmatrix}1&0\\0&\frac1{1.5}\end{pmatrix}$。
+      先经过的写在右边：
+
+      $$
+      M=\begin{pmatrix}1&0\\0&1.5\end{pmatrix}\begin{pmatrix}1&3.0\\0&1\end{pmatrix}\begin{pmatrix}1&0\\0&\frac1{1.5}\end{pmatrix} .
+      $$
     - |
-      乘出来是$\begin{pmatrix}1&2.00\\0&1\end{pmatrix}$，相当于自由传播$2.00\,\mathrm{cm}$。
+      乘出来是${M=\begin{pmatrix}1&2.00\\0&1\end{pmatrix}}$，和$T(2.00\,\mathrm{cm})$一样。相当于自由传播$2.00\,\mathrm{cm}$，填 2.00。
   solution: |
-    $M=\begin{pmatrix}1&0\\0&1.5\end{pmatrix}\begin{pmatrix}1&3.0\\0&1\end{pmatrix}\begin{pmatrix}1&0\\0&\frac1{1.5}\end{pmatrix}=\begin{pmatrix}1&\frac{3.0}{1.5}\\0&1\end{pmatrix}=\begin{pmatrix}1&2.00\\0&1\end{pmatrix}$，和$T(2.00\,\mathrm{cm})$一样。光在玻璃里偏折得小，同样的厚度，高度只变化在空气里的$\frac1{1.5}$，好像玻璃只有$\frac dn$厚；从上面看，池底显得比实际浅，也是这个道理（见[反射定律与折射定律](lesson:physics.optics.reflection-refraction)例 2）。
+    三个矩阵按相反的次序相乘：
+
+    $$
+    M=\begin{pmatrix}1&0\\0&1.5\end{pmatrix}\begin{pmatrix}1&3.0\\0&1\end{pmatrix}\begin{pmatrix}1&0\\0&\frac1{1.5}\end{pmatrix}=\begin{pmatrix}1&2.00\\0&1\end{pmatrix} .
+    $$
+
+    它和$T(2.00\,\mathrm{cm})$一样。光进了玻璃，和光轴的夹角变小。走过同样的厚度，高度的变化只有在空气里的$\frac1{1.5}$，好像玻璃只有$\frac dn$厚。
+
+    从上面看，池底显得比实际浅，也是这个道理（见[反射定律与折射定律](lesson:physics.optics.reflection-refraction)例 2）。
 
 - id: p5
   tier: hard
   statement: |
-    用折射率为$n$的玻璃做一块透镜，两面的半径依次为$R_1$、$R_2$，中心厚度为$d$，放在空气里。（1）用球面折射和自由传播的矩阵，证明它的等效焦距满足$\frac1f=(n-1)\Bigl(\frac1{R_1}-\frac1{R_2}\Bigr)+\frac{(n-1)^2d}{nR_1R_2}$。（2）$d\to0$时回到什么公式？（3）说明一面是平面的平凸透镜，等效焦距和厚度无关。
+    用折射率为$n$的玻璃做一块透镜，放在空气里。两面的半径依次为$R_1$、$R_2$，中心厚度为$d$。
+
+    （1）用球面折射和自由传播的矩阵，证明它的等效焦距满足
+
+    $$
+    \frac1f=(n-1)\Bigl(\frac1{R_1}-\frac1{R_2}\Bigr)+\frac{(n-1)^2d}{nR_1R_2} .
+    $$
+
+    （2）${d\to0}$时回到什么公式？
+
+    （3）说明一面是平面的平凸透镜，等效焦距和厚度无关。
   hints:
     - |
-      $M=S_2T(d)S_1$，$S_1=\begin{pmatrix}1&0\\\frac{1-n}{nR_1}&\frac1n\end{pmatrix}$，$S_2=\begin{pmatrix}1&0\\\frac{n-1}{R_2}&n\end{pmatrix}$。
+      光经过三段：第一个面、玻璃里的$d$、第二个面。写出三个矩阵，按相反的次序相乘。等效焦距只看左下角。
     - |
-      只要求左下角的元素$C$，等效焦距$f=-\frac1C$。
+      ${M=S_2T(d)S_1}$，两个面的矩阵是
+
+      $$
+      S_1=\begin{pmatrix}1&0\\\frac{1-n}{nR_1}&\frac1n\end{pmatrix},\qquad S_2=\begin{pmatrix}1&0\\\frac{n-1}{R_2}&n\end{pmatrix} .
+      $$
+
+      （3）平面的半径是无穷大。
     - |
-      $C=\frac{n-1}{R_2}\Bigl(1+\frac{(1-n)d}{nR_1}\Bigr)+\frac{1-n}{R_1}$。
+      （1）第一个面从空气进入玻璃，第二个面从玻璃出到空气。由球面折射的矩阵，
+
+      $$
+      S_1=\begin{pmatrix}1&0\\\frac{1-n}{nR_1}&\frac1n\end{pmatrix},\qquad S_2=\begin{pmatrix}1&0\\\frac{n-1}{R_2}&n\end{pmatrix} .
+      $$
+
+      先乘前两段：
+
+      $$
+      T(d)S_1=\begin{pmatrix}1+\frac{(1-n)d}{nR_1}&\frac dn\\\frac{1-n}{nR_1}&\frac1n\end{pmatrix} .
+      $$
+
+      再左乘$S_2$。左下角是$S_2$的第二行乘上面的第一列：
+
+      $$
+      C=\frac{n-1}{R_2}\Bigl(1-\frac{(n-1)d}{nR_1}\Bigr)-\frac{n-1}{R_1} .
+      $$
+
+      展开，
+
+      $$
+      C=-(n-1)\Bigl(\frac1{R_1}-\frac1{R_2}\Bigr)-\frac{(n-1)^2d}{nR_1R_2} .
+      $$
+
+      由${\frac1f=-C}$，就得到要证的式子。
+
+      （2）${d\to0}$时，最后一项消失，剩下${\frac1f=(n-1)\Bigl(\frac1{R_1}-\frac1{R_2}\Bigr)}$，就是薄透镜的[磨镜者公式](lesson:physics.optics.thin-lenses#thm-lensmaker)。
+
+      （3）第二面是平面时，${R_2\to\infty}$。含$d$的那一项，分母里有$R_2$，趋于 0。剩下${\frac1f=\frac{n-1}{R_1}}$，里面没有$d$。第一面是平面时，${R_1\to\infty}$，同样得${\frac1f=-\frac{n-1}{R_2}}$，也没有$d$。
+
+      所以厚度不改变平凸透镜的等效焦距。凸面朝着射来的光时，厚度会改变焦点到平面的距离（例 2）。
   reference: |
-    （1）第一个面从空气进入玻璃，$S_1=\begin{pmatrix}1&0\\\frac{1-n}{nR_1}&\frac1n\end{pmatrix}$；第二个面从玻璃出到空气，$S_2=\begin{pmatrix}1&0\\\frac{n-1}{R_2}&n\end{pmatrix}$。$T(d)S_1=\begin{pmatrix}1+\frac{(1-n)d}{nR_1}&\frac dn\\\frac{1-n}{nR_1}&\frac1n\end{pmatrix}$，再左乘$S_2$，左下角是$C=\frac{n-1}{R_2}\Bigl(1+\frac{(1-n)d}{nR_1}\Bigr)+n\cdot\frac{1-n}{nR_1}=-(n-1)\Bigl(\frac1{R_1}-\frac1{R_2}\Bigr)-\frac{(n-1)^2d}{nR_1R_2}$。所以$\frac1f=-C=(n-1)\Bigl(\frac1{R_1}-\frac1{R_2}\Bigr)+\frac{(n-1)^2d}{nR_1R_2}$。
+    （1）$S_1=\begin{pmatrix}1&0\\\frac{1-n}{nR_1}&\frac1n\end{pmatrix}$，$S_2=\begin{pmatrix}1&0\\\frac{n-1}{R_2}&n\end{pmatrix}$。$T(d)S_1=\begin{pmatrix}1+\frac{(1-n)d}{nR_1}&\frac dn\\\frac{1-n}{nR_1}&\frac1n\end{pmatrix}$，左乘$S_2$，左下角$C=\frac{n-1}{R_2}\Bigl(1+\frac{(1-n)d}{nR_1}\Bigr)+n\cdot\frac{1-n}{nR_1}=-(n-1)\Bigl(\frac1{R_1}-\frac1{R_2}\Bigr)-\frac{(n-1)^2d}{nR_1R_2}$，$\frac1f=-C$。
 
-    （2）$d\to0$时最后一项消失，就是[磨镜者公式](lesson:physics.optics.thin-lenses#thm-lensmaker)。
+    （2）磨镜者公式。
 
-    （3）第二面是平面，$R_2\to\infty$，含$d$的那一项是$\frac{(n-1)^2d}{nR_1R_2}\to0$，$\frac1f=\frac{n-1}{R_1}$，和厚度无关；第一面是平面时同理。厚度只改变焦点的位置（例 2），不改变等效焦距。
+    （3）$R_2\to\infty$时含$d$的一项趋于零，$\frac1f=\frac{n-1}{R_1}$；第一面是平面时$\frac1f=-\frac{n-1}{R_2}$。平面朝着射来的光时$A=1$，焦点到凸面顶点的距离就是$f$，也和厚度无关。
 
 - id: p6
   tier: hard
   statement: |
-    一排焦距都是$f$的薄透镜，相邻两块相距$d$，光沿着这一排透镜往前走（透镜波导，lens waveguide）。取「走过间距$d$、再穿过一块透镜」为一节，它的矩阵是$M=L(f)T(d)$。（1）求$M$。（2）$d=2f$时求$M^2$，并说明光线每经过 4 节就回到原来的高度和角度。
+    一排焦距都是$f$的会聚透镜，相邻两块相距$d$，都当作薄透镜。光沿着这一排透镜往前走，叫透镜波导（lens waveguide）。取「走过间距$d$、再穿过一块透镜」为一节，它的矩阵是${M=L(f)T(d)}$。
 
-    （3）$d=5f$时，一条平行于光轴、高为$y_0$的光线经过 2 节、4 节以后，高度各是多少？光线会怎样？
+    （1）求$M$。
+
+    （2）${d=2f}$时求$M^2$，并说明光线每经过 4 节就回到原来的高度和角度。
+
+    （3）${d=5f}$时，一条平行于光轴、高为$y_0$的光线经过 2 节、4 节以后，高度各是多少？光线会怎样？
   hints:
     - |
-      $M=\begin{pmatrix}1&d\\-\frac1f&1-\frac df\end{pmatrix}$。
+      经过几节，就是把$M$乘几次。4 节可以看成两个 2 节。
     - |
-      $d=2f$时$M^2=-I$，$I$是单位矩阵（identity matrix）。
+      （1）${M=\begin{pmatrix}1&d\\-\frac1f&1-\frac df\end{pmatrix}}$。
+
+      （2）${M^2=-I}$，这里$I$是单位矩阵（identity matrix）。
+
+      （3）把${d=5f}$代进去，算出$M^2$，再平方一次得到$M^4$。
     - |
-      $d=5f$时$M^2=\begin{pmatrix}-4&-15f\\\frac3f&11\end{pmatrix}$，高度依次是$-4y_0$、$-29y_0$。
+      （1）先走$d$，再穿过透镜：
+
+      $$
+      M=\begin{pmatrix}1&0\\-\frac1f&1\end{pmatrix}\begin{pmatrix}1&d\\0&1\end{pmatrix}=\begin{pmatrix}1&d\\-\frac1f&1-\frac df\end{pmatrix} .
+      $$
+
+      （2）${d=2f}$时，
+
+      $$
+      M^2=\begin{pmatrix}1&2f\\-\frac1f&-1\end{pmatrix}^2=\begin{pmatrix}-1&0\\0&-1\end{pmatrix}=-I .
+      $$
+
+      经过 2 节，高度和角度都变号，光线到了光轴另一侧的对称位置。再经过 2 节，${M^4=(-I)^2=I}$，回到原来的高度和角度。不管从哪里射入，近轴光线都一直留在光轴附近，被这一排透镜引导着往前走。
+
+      （3）${d=5f}$时，
+
+      $$
+      M^2=\begin{pmatrix}1&5f\\-\frac1f&-4\end{pmatrix}^2=\begin{pmatrix}-4&-15f\\\frac3f&11\end{pmatrix} .
+      $$
+
+      再平方一次：
+
+      $$
+      M^4=\begin{pmatrix}-29&-105f\\\frac{21}f&76\end{pmatrix} .
+      $$
+
+      射入的光线是$\begin{pmatrix}y_0\\0\end{pmatrix}$，高度看左上角。经过 2 节，高度是$-4y_0$。经过 4 节，高度是$-29y_0$。
+
+      经过 3 节时，它在光轴的另一侧：高度是${-4y_0+5f\cdot\frac{3y_0}f=11y_0}$。光线在光轴两侧来回摆，越摆越大，很快就超出透镜的边缘跑掉了。透镜隔得太远，每一块把光线拉回光轴时都过了头，越拉越偏。
+
+      界线在${d=4f}$。${0<d<4f}$时，近轴光线一直留在光轴附近。${d>4f}$时，一般越走越远。这是定理，这里不证，题目也不要求。
   reference: |
-    （1）$M=\begin{pmatrix}1&0\\-\frac1f&1\end{pmatrix}\begin{pmatrix}1&d\\0&1\end{pmatrix}=\begin{pmatrix}1&d\\-\frac1f&1-\frac df\end{pmatrix}$。
+    （1）$M=\begin{pmatrix}1&d\\-\frac1f&1-\frac df\end{pmatrix}$。
 
-    （2）$d=2f$时$M=\begin{pmatrix}1&2f\\-\frac1f&-1\end{pmatrix}$，$M^2=\begin{pmatrix}1-2&2f-2f\\-\frac1f+\frac1f&-2+1\end{pmatrix}=\begin{pmatrix}-1&0\\0&-1\end{pmatrix}=-I$，$I$是单位矩阵（见[矩阵与矩阵乘法](lesson:math.linear-algebra.matrices#def-identity)）。经过 2 节，高度和角度都变号，光线到了光轴另一侧的对称位置；再经过 2 节，$M^4=I$，回到原来的高度和角度。不管从哪里射入，近轴光线都一直留在光轴附近，被这一排透镜引导着往前走。
+    （2）$M^2=\begin{pmatrix}1-2&2f-2f\\-\frac1f+\frac1f&-2+1\end{pmatrix}=-I$，$M^4=I$。
 
-    （3）$d=5f$时$M=\begin{pmatrix}1&5f\\-\frac1f&-4\end{pmatrix}$，$M^2=\begin{pmatrix}-4&-15f\\\frac3f&11\end{pmatrix}$，$M^4=(M^2)^2=\begin{pmatrix}-29&-105f\\\frac{21}f&76\end{pmatrix}$。光线$\begin{pmatrix}y_0\\0\end{pmatrix}$经过 2 节，高度是$-4y_0$；经过 4 节，高度是$-29y_0$。
+    （3）$M=\begin{pmatrix}1&5f\\-\frac1f&-4\end{pmatrix}$，$M^2=\begin{pmatrix}-4&-15f\\\frac3f&11\end{pmatrix}$，$M^4=\begin{pmatrix}-29&-105f\\\frac{21}f&76\end{pmatrix}$。高度依次是$-4y_0$、$-29y_0$，越走越远。
 
-    高度在光轴两侧来回摆，而且越摆越大，很快就超出透镜的边缘跑掉了。透镜间距太大，每块透镜把光线拉回光轴的作用过了头，越拉越偏。可以证明，$0<d<4f$时光线一直留在光轴附近，$d>4f$时越走越远。
+    界线的证明：$\det M=1$，$M$的迹是$t=2-\frac df$，直接乘可得$M^2=tM-I$，所以各节的高度满足$y_{k+2}=ty_{k+1}-y_k$。$|t|<2$时写$t=2\cos\varphi$，$y_k$是$\cos k\varphi$、$\sin k\varphi$的组合，有界。$t<-2$时$y_k$是$r^k$、$r^{-k}$的组合，$|r|>1$，除去特殊的初始光线，越走越大。题目不要求。
 
 - id: p7
   tier: thinking
   statement: |
-    两个参考面都在空气里，系统的光线传输矩阵为$\begin{pmatrix}A&B\\C&D\end{pmatrix}$。分别说明下面四种情况的意义，各举一个由薄透镜和自由传播组成的例子：（1）$A=0$；（2）$B=0$；（3）$C=0$；（4）$D=0$。
+    两个参考面都在空气里，系统的光线传输矩阵为$\begin{pmatrix}A&B\\C&D\end{pmatrix}$。
+
+    分别说明下面四种情况的意义，各举一个由薄透镜和自由传播组成的例子：
+
+    （1）${A=0}$。
+
+    （2）${B=0}$。
+
+    （3）${C=0}$。
+
+    （4）${D=0}$。
   hints:
     - |
-      看平行于光轴射入的光线$\begin{pmatrix}y_1\\0\end{pmatrix}$射出时的高度和角度。
+      每次只让一种光线射进去，看它射出时怎样。可以试两种：平行于光轴的光，从轴上一点发出的光。
     - |
-      看参考面 1 上一点发出的、角度不同的光线到达参考面 2 时的高度。
+      平行于光轴的光线$\begin{pmatrix}y_1\\0\end{pmatrix}$，射出时是$\begin{pmatrix}Ay_1\\Cy_1\end{pmatrix}$。从轴上一点射出的光线$\begin{pmatrix}0\\\theta_1\end{pmatrix}$，射出时是$\begin{pmatrix}B\theta_1\\D\theta_1\end{pmatrix}$。
+
+      哪个元素是 0，就看哪个量不变或者消失了。
     - |
-      从参考面 1 的轴上一点射出的光线$\begin{pmatrix}0\\\theta_1\end{pmatrix}$，射出时的角度是$D\theta_1$。
+      （1）${A=0}$时，平行于光轴射入的光线，到参考面 2 时高度都是 0。它们交于光轴上的同一点，所以参考面 2 过像方焦点。例子是薄透镜后面接一段$f$：
+
+      $$
+      T(f)L(f)=\begin{pmatrix}0&f\\-\frac1f&1\end{pmatrix} .
+      $$
+
+      （2）${B=0}$时，射出的高度是${y_2=Ay_1}$，和射入的角度无关。参考面 1 上一点发出的光，都会聚到参考面 2 上的一点。所以参考面 2 上成参考面 1 的像，横向放大率是$A$。例子是薄透镜成像，物离透镜$s$，像离透镜$s'$：
+
+      $$
+      T(s')L(f)T(s)=\begin{pmatrix}1-\frac{s'}f&s+s'-\frac{ss'}f\\-\frac1f&1-\frac sf\end{pmatrix} .
+      $$
+
+      右上角等于 0，两边除以$ss'$，正是${\frac1s+\frac1{s'}=\frac1f}$。这时${A=1-\frac{s'}f=-\frac{s'}s}$，和薄透镜的放大率一致。
+
+      （3）${C=0}$时，射出的角度是$D\theta_1$，和射入的高度无关。平行光射出后仍是平行光，等效焦距为无穷大。例子是两块透镜相距$f_1+f_2$的望远镜。由例 1，
+
+      $$
+      M=\begin{pmatrix}-\frac{f_2}{f_1}&f_1+f_2\\0&-\frac{f_1}{f_2}\end{pmatrix} .
+      $$
+
+      ${D=-\frac{f_1}{f_2}}$，正是[望远镜](lesson:physics.optics.optical-instruments#thm-telescope)的角放大率（angular magnification）。$A$说明光束的宽度变为原来的$\bigl|\frac{f_2}{f_1}\bigr|$。
+
+      （4）${D=0}$时，射出的角度是$Cy_1$，和射入的角度无关。从参考面 1 的轴上一点发出的光，射出时都平行于光轴，所以参考面 1 过物方焦点。例子是在薄透镜前$f$处取参考面：
+
+      $$
+      L(f)T(f)=\begin{pmatrix}1&f\\-\frac1f&0\end{pmatrix} .
+      $$
   reference: |
-    （1）$A=0$：平行光$\begin{pmatrix}y_1\\0\end{pmatrix}$射出时是$\begin{pmatrix}0\\Cy_1\end{pmatrix}$，在参考面 2 上都交于光轴上的同一点，参考面 2 过像方焦点。例如薄透镜后面接一段$f$：$T(f)L(f)=\begin{pmatrix}0&f\\-\frac1f&1\end{pmatrix}$。
+    （1）$A=0$：参考面 2 过像方焦点。例$T(f)L(f)=\begin{pmatrix}0&f\\-\frac1f&1\end{pmatrix}$。
 
-    （2）$B=0$：参考面 2 上成参考面 1 的像，横向放大率是$A$。例如$T(s')L(f)T(s)=\begin{pmatrix}1-\frac{s'}f&s+s'-\frac{ss'}f\\-\frac1f&1-\frac sf\end{pmatrix}$，$B=0$正是$\frac1s+\frac1{s'}=\frac1f$，这时$A=1-\frac{s'}f=-\frac{s'}s$。
+    （2）$B=0$：参考面 2 上成参考面 1 的像，横向放大率是$A$。例$T(s')L(f)T(s)$，$B=0$正是$\frac1s+\frac1{s'}=\frac1f$。
 
-    （3）$C=0$：平行光射出后仍是平行光，等效焦距为无穷大。例如两块透镜相距$f_1+f_2$的望远镜：由例 1，$A=-\frac{f_2}{f_1}$，$D=-\frac{f_1}{f_2}$。射入的平行光和光轴成$\theta$，射出时的角度是$D\theta$，$D$正是[望远镜](lesson:physics.optics.optical-instruments#thm-telescope)的角放大率（angular magnification）；$A$说明光束的宽度变成原来的$\frac{f_2}{f_1}$。
+    （3）$C=0$：平行光射出后仍是平行光。例如望远镜，$A=-\frac{f_2}{f_1}$，$D=-\frac{f_1}{f_2}$是角放大率。
 
-    （4）$D=0$：从参考面 1 的轴上一点射出的光线$\begin{pmatrix}0\\\theta_1\end{pmatrix}$，射出时是$\begin{pmatrix}B\theta_1\\0\end{pmatrix}$，都平行于光轴，参考面 1 过物方焦点。例如在薄透镜前$f$处取参考面：$L(f)T(f)=\begin{pmatrix}1&f\\-\frac1f&0\end{pmatrix}$。
+    （4）$D=0$：参考面 1 过物方焦点。例$L(f)T(f)=\begin{pmatrix}1&f\\-\frac1f&0\end{pmatrix}$。
+
+    例子换成别的也行，要核对那个元素确实是 0。
 
 - id: p8
   tier: thinking
   statement: |
-    一束光里的各条光线，在参考面上各有一组$(y,\theta)$，在$(y,\theta)$平面上占一块区域。（1）光经过空气里的光学系统，这块区域的面积怎样变化？（2）用凸透镜把一束很粗、几乎平行的光会聚成一个小光斑，光斑处光线的角度范围有什么特点？（3）能不能用透镜组把一束光同时变得更细、更平行？
+    一束光里的各条光线，在参考面上各有一组$(y,\theta)$，在$(y,\theta)$平面上占一块区域。
+
+    （1）光从空气射入，经过一个光学系统，又回到空气里。这块区域的面积怎样变化？
+
+    （2）用凸透镜把一束很粗、几乎平行的光会聚成一个小光斑。光斑处光线的角度范围有什么特点？
+
+    （3）设一束光在参考面上，每一处都占满同样的角度范围。也就是说，它的区域是一个边和坐标轴平行的长方形。能不能用透镜组把它同时变得更细、更平行？
   hints:
     - |
-      空气里系统矩阵的行列式是$1$；行列式的绝对值是面积放大的倍数。
+      矩阵把平面上的一块区域变成另一块。面积变成原来的几倍，由矩阵的哪个量决定？
     - |
-      在焦点附近，光束的高度范围变小了，面积不变，角度的范围就大了。
+      （1）空气里系统矩阵的行列式是 1。
+
+      （2）光束的高度范围变小了，再用（1）的结论，角度的范围会怎样？（3）「更细」「更平行」各是哪个范围变小？
     - |
-      高度范围和角度范围此消彼长。
+      （1）矩阵把$(y,\theta)$平面上的区域，变成面积为原来$|\det M|$倍的区域（见[行列式：有向面积与体积](lesson:math.linear-algebra.determinant)）。起点和终点都在空气里时，${\det M=1}$，面积不变。区域只是变形：自由传播把它水平地推斜，薄透镜把它竖直地推斜。
+
+      （2）原来光束粗，高度范围大。它几乎平行，角度范围小。会聚成小光斑以后，高度范围变得很小。面积不变，角度的范围就变得很大，会聚到光斑上的光来自一个很宽的圆锥。
+
+      还可以估计光斑有多大。原来的角度范围是$\delta$时，光斑的大小约为$f\delta$。焦距越短，光斑越小，圆锥也越宽。
+
+      （3）不能。「更细」是高度范围变小，「更平行」是角度范围变小。原来的区域是长方形，面积正好等于两个范围的乘积。
+
+      变形以后，区域仍装在一个新的长方形框里，框的两边是新的两个范围。区域的面积不超过框的面积。两个范围要是都变小，框就比原来的面积小，装不下，和（1）矛盾。
+
+      所以让光束变细，它就更发散。要让它更平行，就得把它扩粗。
+
+      例如把开普勒望远镜倒过来，让光从目镜一侧射入。射出的光束宽度变为原来的$\frac{f_1}{f_2}$，角度范围变为原来的$\frac{f_2}{f_1}$，乘起来不变。
+
+      从小灯丝散开的光，走远以后区域是一条斜的细带，不是长方形。用透镜可以把它扶正，角度范围一下子小了很多。可是和灯丝那里比，光束粗了，仍然是此消彼长。
   reference: |
-    （1）矩阵把$(y,\theta)$平面上的区域变成面积为原来$|\det M|$倍的区域（见[行列式：有向面积与体积](lesson:math.linear-algebra.determinant)）。空气里$\det M=1$，面积不变，区域只是变形：自由传播把它水平地推斜，透镜把它竖直地推斜。
+    （1）面积变成原来的$|\det M|$倍，空气里$\det M=1$，面积不变，只变形。
 
-    （2）原来光束的高度范围大（粗）、角度范围小（几乎平行）。会聚到焦点附近，高度范围变得很小，面积不变，角度的范围就变得很大：会聚到光斑上的光来自一个很宽的圆锥。原来的角度范围是$\delta$时，光斑的大小约为$f\delta$，焦距越短，光斑越小，圆锥也越宽。
+    （2）高度范围变小，角度范围变大。光斑的大小约为$f\delta$。
 
-    （3）不能。面积不变，高度范围和角度范围此消彼长：让光束变细，它就更发散；要让它更平行，就得把它扩粗。把望远镜倒过来，让光从目镜一侧射入，射出的光束粗了$\frac{f_1}{f_2}$倍，角度范围小了同样的倍数（第 7 题（3））。
+    （3）不能。高度范围和角度范围此消彼长。望远镜倒用，光束宽度变为原来的$\frac{f_1}{f_2}$，角度范围变为原来的$\frac{f_2}{f_1}$（第 7 题（3））。
+
+    题干限定开始时是长方形，因为斜的区域（发散光束）两个范围的乘积比面积大，透镜可以让两个范围都变小。严格的论证：变换后的平行四边形面积仍是$w\delta$，装在边长$w'$、$\delta'$的框里，所以$w'\delta'\ge w\delta$。学生用「面积不变」说明就算对。

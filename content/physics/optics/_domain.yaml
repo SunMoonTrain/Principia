@@ -25,7 +25,7 @@ glossary:
     en: |
       law of reflection
     brief: |
-      反射光线在入射面内，和入射光线分居法线两侧，反射角等于入射角。
+      光射到光滑的界面上，反射光线在入射面内，和入射光线分居法线两侧，反射角等于入射角。
     definedIn: physics.optics.reflection-refraction
     anchor: thm-reflection
   - id: physics.optics.law-of-refraction
@@ -34,7 +34,7 @@ glossary:
     en: |
       law of refraction
     brief: |
-      折射光线在入射面内，和入射光线分居法线两侧，入射角和折射角满足$n_1\sin\theta_1=n_2\sin\theta_2$；也叫斯涅耳定律。
+      光从一种各向同性的介质进入另一种，折射光线在入射面内，和入射光线分居法线两侧，$n_1\sin\theta_1=n_2\sin\theta_2$，也叫斯涅耳定律。
     definedIn: physics.optics.reflection-refraction
     anchor: thm-snell
   - id: physics.optics.reversibility
@@ -70,7 +70,7 @@ glossary:
     en: |
       thin prism
     brief: |
-      顶角很小的棱镜；光接近垂直地射入时，偏向角约为$(n-1)\alpha$，和入射角无关。
+      顶角很小的棱镜；放在空气里、光接近垂直地射入时，偏向角约为$(n-1)\alpha$，和入射角无关。
     definedIn: physics.optics.prisms-dispersion
     anchor: def-thin-prism
   - id: physics.optics.crown-glass
@@ -106,7 +106,7 @@ glossary:
     en: |
       total internal reflection
     brief: |
-      光从折射率较大的介质射向折射率较小的介质，入射角大于临界角时，在界面上全部反射、没有折射光的现象。
+      光从折射率较大的介质射向折射率较小的透明介质，后者足够厚，入射角大于临界角时，光在界面上全部反射、没有折射光的现象。
     definedIn: physics.optics.total-internal-reflection
     anchor: def-tir
   - id: physics.optics.numerical-aperture
@@ -117,7 +117,7 @@ glossary:
     abbr: |
       NA
     brief: |
-      能被光纤收下、靠全反射传下去的光，在端面外和轴的最大夹角的正弦；纤芯、包层的折射率为$n_1$、$n_2$时等于$\sqrt{n_1^2-n_2^2}$。
+      靠全反射能传下去的光，在光纤端面外和轴的最大夹角的正弦；端面外是空气、它不到$1$时等于$\sqrt{n_1^2-n_2^2}$，$n_1$、$n_2$是纤芯、包层的折射率。
     definedIn: physics.optics.total-internal-reflection
     anchor: def-numerical-aperture
   - id: physics.optics.optical-axis
@@ -198,7 +198,7 @@ glossary:
     en: |
       virtual object
     brief: |
-      射来的光正会聚向一点、还没会聚就遇到了球面或透镜时，这一点就是虚物；它在出射一侧，物距为负。
+      射来的光正会聚向一点、还没会聚就遇到了球面或透镜时，这一点就是虚物。它不在入射一侧，物距为负。
     definedIn: physics.optics.paraxial-refraction
     anchor: def-sign-convention
   - id: physics.optics.focal-point
@@ -207,7 +207,7 @@ glossary:
     en: |
       focal point
     brief: |
-      平行于光轴射来的光经过光学系统后会聚的点（像方焦点），或者发出的光经过系统后变成平行光的点（物方焦点）。
+      平行于光轴的光经过系统后，会聚（或反向延长线相交）的点是像方焦点。射出的光平行于光轴时，物点所在的点是物方焦点。
     definedIn: physics.optics.paraxial-refraction
     anchor: def-focal
   - id: physics.optics.focal-length
@@ -216,7 +216,7 @@ glossary:
     en: |
       focal length
     brief: |
-      焦点到球面顶点（或透镜中心）的距离；单个球面的像方焦距$f_2=\frac{n_2R}{n_2-n_1}$，物方焦距$f_1=\frac{n_1R}{n_2-n_1}$。
+      焦点到球面顶点（或透镜中心）的距离，使光会聚时为正；单个球面的像方焦距$f_2=\frac{n_2R}{n_2-n_1}$，物方焦距$f_1=\frac{n_1R}{n_2-n_1}$。
     definedIn: physics.optics.paraxial-refraction
     anchor: def-focal
   - id: physics.optics.optical-power
@@ -234,7 +234,7 @@ glossary:
     en: |
       diopter
     brief: |
-      光焦度的单位，记作$\mathrm D$，等于$\mathrm m^{-1}$；光焦度越大，把光偏折得越厉害。
+      光焦度的单位，记作$\mathrm D$，等于$\mathrm m^{-1}$；光焦度的绝对值越大，把光偏折得越厉害。
     definedIn: physics.optics.paraxial-refraction
     anchor: def-power
   - id: physics.optics.lateral-magnification
@@ -288,7 +288,7 @@ glossary:
     en: |
       spherical aberration
     brief: |
-      离光轴远近不同的平行光线经过球面后会聚到光轴上不同的点，像点拉成一段；离光轴越远的光线会聚得越靠近镜面或透镜。
+      同色的平行光线离光轴远近不同，经过系统后和光轴交在不同的点，像点拉成一段。单个球面镜或球面会聚透镜，边缘的光交得更近。
     definedIn: physics.optics.aberrations
     anchor: def-spherical-aberration
   - id: physics.optics.aperture-stop
@@ -333,7 +333,7 @@ glossary:
     en: |
       effective focal length
     brief: |
-      光学系统对平行光的作用和一块薄透镜相同时，这块薄透镜的焦距；由系统矩阵左下角的元素算出，$f=-\frac1C$。
+      平行于光轴的光线穿过系统后，偏折的角度和穿过某块薄透镜时一样，那块薄透镜的焦距。两侧是空气时$f=-\frac1C$，$C$是矩阵左下角的元素。
     definedIn: physics.optics.ray-transfer-matrices
     anchor: thm-read-matrix
   - id: physics.optics.optical-path-length
@@ -351,7 +351,7 @@ glossary:
     en: |
       Fermat's principle
     brief: |
-      光从一点传到另一点，沿光程取极值的路径传播；多数情况下是最小值，即光走用时最短的路径。
+      光从一点传到另一点，沿光程取极值的路径传播，即路径稍微改动时光程的导数为零；多数情况下是最小值，也就是用时最短。
     definedIn: physics.optics.fermat-principle
     anchor: def-fermat
   - id: physics.optics.graded-index
@@ -362,7 +362,7 @@ glossary:
     abbr: |
       GRIN
     brief: |
-      折射率在介质里连续变化，而不是只在界面上突变；这样的介质里光线不走直线，向折射率大的一侧连续弯曲。
+      折射率在介质里连续变化，而不是只在界面上突变；这样的介质里光线一般不走直线，向折射率大的一侧连续弯曲。
     definedIn: physics.optics.graded-index
     anchor: def-grin
   - id: physics.optics.wavefront
@@ -380,7 +380,7 @@ glossary:
     en: |
       Huygens' principle
     brief: |
-      波阵面上每一点都可以看作发出次波的波源，过一段时间，这些次波的包络就是新的波阵面。
+      波阵面上每一点都可以看作发出次波的波源，过一段时间，这些次波朝前一侧的包络就是新的波阵面。
     definedIn: physics.optics.huygens-principle
     anchor: def-huygens
   - id: physics.optics.secondary-wavelet
@@ -659,7 +659,7 @@ glossary:
     en: |
       cladding
     brief: |
-      包在光纤纤芯外面、折射率稍小的一层玻璃，把发生全反射的界面保护在玻璃里面。
+      包在光纤纤芯外面、折射率稍小的一层玻璃；光在纤芯和它的界面上全反射，留在纤芯里往前传。
     definedIn: physics.optics.total-internal-reflection
     anchor: def-core-cladding
   - id: physics.optics.interference-order

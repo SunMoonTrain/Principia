@@ -78,7 +78,7 @@ $$
 ::anchor{id="def-wave-particle-duality"}
 光的干涉（interference）、衍射（diffraction）说明光是波，:term[光电效应]{id="physics.quantum-mechanics.photoelectric-effect"}又说明光和物质交换能量时是一个个:term[光子]{id="physics.quantum-mechanics.photon"}。光既有波动性，又有粒子性，这叫作光的:term[波粒二象性]{id="physics.quantum-mechanics.wave-particle-duality"}（wave–particle duality）。
 
-为什么这样定义：两类实验各要一种图像才说得通。边界情况：光子不是牛顿（Isaac Newton）设想的微粒，大量光子照样干涉，光在水里照样比在空气里慢（见[惠更斯原理](lesson:physics.optics.huygens-principle)）。
+为什么这样定义：两类实验各要一种图像才说得通。边界情况：光子不是牛顿（Isaac Newton）设想的微粒，大量光子照样干涉，光在水里照样比在空气里慢（见[反射定律与折射定律](lesson:physics.optics.reflection-refraction#def-refractive-index)）。
 
 ## 几何图像
 
