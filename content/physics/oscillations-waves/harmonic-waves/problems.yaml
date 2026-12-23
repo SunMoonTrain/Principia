@@ -12,16 +12,18 @@
     - |
       波速、波长和频率之间是什么关系？
     - |
-      $\lambda f=v$，所以$\lambda=\frac vf$。
+      ${\lambda f=v}$，所以${\lambda=\frac vf}$。
     - |
-      $\lambda=\frac{343}{440}\,\mathrm m\approx0.780\,\mathrm m$。
+      ${\lambda=\frac{343}{440}\,\mathrm m\approx0.780\,\mathrm m}$，填 0.780。
   solution: |
-    由$\lambda f=v$，$\lambda=\frac{343}{440}\,\mathrm m\approx0.780\,\mathrm m$。每过$\frac1{440}\,\mathrm s$，波形前进这样一段距离。
+    由${\lambda f=v}$，${\lambda=\frac{343}{440}\,\mathrm m\approx0.780\,\mathrm m}$。
+
+    音叉每振一次，波形就前进这样一段距离，和一张书桌的高度差不多。
 
 - id: p2
   tier: easy
   statement: |
-    关于简谐波$y=A\cos(\omega t-kx+\varphi)$（$A$、$\omega$、$k$都是正的），下面哪些说法正确？
+    关于简谐波${y=A\cos(\omega t-kx+\varphi)}$，下面哪些说法正确？这里$A$、$\omega$、$k$都是正的。
   answer:
     type: choice
     multiple: true
@@ -31,21 +33,31 @@
       - |
         波数$k$等于每米里波长的个数
       - |
-        同一时刻，相距半个波长的两点位移大小相等、方向相反
+        同一时刻，相距半个波长的两点，位移互为相反数
       - |
-        $y=A\cos(kx-\omega t)$表示沿$x$轴负方向传播的波
+        ${y=A\cos(kx-\omega t)}$表示沿$x$轴负方向传播的波
       - |
         弦上各点横向运动的最大速率等于波速
     value: [1, 3]
   hints:
     - |
-      相距$\Delta x$的两点相位差是$k\Delta x$；一个波长对应的相位差是多少？
+      相距$\Delta x$的两点相位差是$k\Delta x$。一个波长对应的相位差是多少？
     - |
-      $\cos$是偶函数；横向速度是$y_t$，波速是$\frac\omega k$。
+      ${\cos(-\theta)=\cos\theta}$，用它改写 D 里的式子。横向速度是$y_t$，波速是$\frac\omega k$，比一比两者的大小。
     - |
-      A：相位差$2\pi$，位移相同；B：每米里的波长个数是$\frac1\lambda=\frac k{2\pi}$；C：相位差$\pi$，$\cos(\theta-\pi)=-\cos\theta$。D：$\cos(kx-\omega t)=\cos(\omega t-kx)$，向右传播；E：最大横向速率是$A\omega$，波速是$\frac\omega k$，一般不相等。
+      A 对：相位差是$2\pi$，位移相同。C 对：相位差是$\pi$，${\cos(\theta-\pi)=-\cos\theta}$。
+
+      B 错：每米里波长的个数是${\frac1\lambda=\frac k{2\pi}}$，不是$k$。D 错：$\cos(kx-\omega t)$就是$\cos(\omega t-kx)$，向右传播。
+
+      E 错：最大的横向速率是$A\omega$，波速是$\frac\omega k$，一般不相等。所以选 A、C。
   solution: |
-    选 A、C。A、C 分别对应相位差$2\pi$和$\pi$。B 错，$k=\frac{2\pi}\lambda$是每米里相位变化的弧度数；D 错，$\cos(kx-\omega t)$和$\cos(\omega t-kx)$相等，都向右传播；E 错，最大横向速率$A\omega$和波速$\frac\omega k$之比是$kA$，斜率很小时远小于$1$。
+    选 A、C，它们对应的相位差分别是$2\pi$和$\pi$。
+
+    B 错：${k=\frac{2\pi}\lambda}$，是每米里相位变化的弧度数。每米里波长的个数是$\frac1\lambda$。光谱学里也把$\frac1\lambda$叫作波数，用的时候要看清是哪一个。
+
+    D 错：余弦是偶函数，$\cos(kx-\omega t)$和$\cos(\omega t-kx)$相等，都向右传播。判断方向，看$t$和$x$前的符号：相反向右，相同向左。
+
+    E 错：最大的横向速率$A\omega$和波速$\frac\omega k$之比是$kA$。弦的斜率很小时，它远小于 1。
 
 - id: p3
   tier: medium
@@ -59,41 +71,75 @@
     - |
       相距$\Delta x$的两点相位差是$k\Delta x$，先求波数。
     - |
-      $k=\frac\omega v=\frac{2\pi f}v$。
+      ${k=\frac\omega v=\frac{2\pi f}v}$。
     - |
-      $k=\frac{2\pi\times25}{30}\,\mathrm{rad/m}\approx5.24\,\mathrm{rad/m}$，相位差$k\Delta x\approx5.24\times0.40\approx2.09$，即$\frac{2\pi}3$。
+      波数是${k=\frac{2\pi\times25}{30}\,\mathrm{rad/m}\approx5.236\,\mathrm{rad/m}}$。相位差是${k\Delta x\approx5.236\times0.40\approx2.09}$，也就是$\frac{2\pi}3$。填 2.09。
   solution: |
-    $k=\frac{2\pi f}v=\frac{5\pi}3\,\mathrm{rad/m}$，相位差$k\Delta x=\frac{5\pi}3\times0.40=\frac{2\pi}3\approx2.09$。也可以先求波长$\lambda=\frac vf=1.2\,\mathrm m$，两点相距三分之一个波长，相位差是$2\pi$的三分之一。
+    ${k=\frac{2\pi f}v=\frac{5\pi}3\,\mathrm{rad/m}}$，相位差是
+
+    $$
+    k\Delta x=\frac{5\pi}3\times0.40=\frac{2\pi}3\approx2.09 .
+    $$
+
+    也可以先求波长，${\lambda=\frac vf=1.2\,\mathrm m}$。两点相距三分之一个波长，相位差就是$2\pi$的三分之一。
 
 - id: p4
   tier: medium
   statement: |
-    沿$x$轴正方向传播的简谐波$y=A\cos(\omega t-kx+\varphi)$，$t=0$时$x=0$处的点的位移是$\frac A2$，正在向下运动。求初相$\varphi$，取$(-\pi,\pi]$里的值，以弧度为单位，结果保留三位有效数字。
+    简谐波${y=A\cos(\omega t-kx+\varphi)}$沿$x$轴正方向传播。${t=0}$时，${x=0}$处的点位移是$\frac A2$，正在向下运动。求初相$\varphi$，取$(-\pi,\pi]$里的值，以弧度为单位，结果保留三位有效数字。
   answer:
     type: number
     value: pi/3
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      $x=0$处的点在做$y=A\cos(\omega t+\varphi)$的简谐运动，由位移和速度的正负定$\varphi$。
+      ${x=0}$处的点在做${y=A\cos(\omega t+\varphi)}$的简谐运动。位移和速度的正负合起来，就能定出$\varphi$。
     - |
-      $A\cos\varphi=\frac A2$，所以$\varphi=\pm\frac\pi3$；速度$y_t=-A\omega\sin(\omega t+\varphi)$在$t=0$时为负。
+      ${t=0}$时，位移给出${A\cos\varphi=\frac A2}$。速度是${y_t=-A\omega\sin\varphi}$，它是负的。
     - |
-      $-A\omega\sin\varphi<0$，即$\sin\varphi>0$，取$\varphi=\frac\pi3\approx1.05$。
+      由${\cos\varphi=\frac12}$，${\varphi=\pm\frac\pi3}$。速度为负，要求${\sin\varphi>0}$，所以取正的：${\varphi=\frac\pi3\approx1.05}$。填 1.05。
   solution: |
-    $x=0$处$y=A\cos(\omega t+\varphi)$。$t=0$时$A\cos\varphi=\frac A2$，$\varphi=\pm\frac\pi3$；向下运动要求$y_t=-A\omega\sin\varphi<0$，即$\sin\varphi>0$，所以$\varphi=\frac\pi3\approx1.05$。$\varphi=-\frac\pi3$对应的是同一位置、向上运动。
+    ${x=0}$处${y=A\cos(\omega t+\varphi)}$。${t=0}$时${A\cos\varphi=\frac A2}$，所以${\varphi=\pm\frac\pi3}$。
+
+    向下运动要求${y_t=-A\omega\sin\varphi<0}$，也就是${\sin\varphi>0}$。所以${\varphi=\frac\pi3\approx1.05}$。
+
+    ${\varphi=-\frac\pi3}$对应同一个位置，只是正在向上运动。
 
 - id: p5
   tier: hard
   statement: |
-    弦上传播着行波$y=f(x-vt)$，$f$二阶可导、不恒为零。已知弦上每一点都以同一个角频率$\omega$做简谐运动。证明$f(u)=A\cos(ku+c)$（$A$、$c$是常数），其中$k=\frac\omega v$，也就是说这列波是简谐波。
+    弦上传播着行波${y=f(x-vt)}$，${v>0}$，$f$二阶可导、不恒为零。已知弦上每一点都以同一个角频率$\omega$做简谐运动。
+
+    记${k=\frac\omega v}$。证明${f(u)=A\cos(ku+c)}$，$A$、$c$是常数。也就是说，这列波是简谐波。
   hints:
     - |
-      固定$x$，$y(t)=f(x-vt)$满足简谐运动的方程$\ddot y=-\omega^2y$。
+      固定$x$，这一点的位移${y(t)=f(x-vt)}$满足简谐运动的方程${\ddot y=-\omega^2y}$。
     - |
-      $\ddot y=v^2f''(x-vt)$，所以对所有$u$有$f''(u)=-k^2f(u)$。
+      用链式法则，${\ddot y=v^2f''(x-vt)}$。由此写出$f$自己满足的方程。它和哪个已经解过的方程一样？
     - |
-      $f''=-k^2f$和简谐运动的方程形式相同，只是自变量换成了$u$，由简谐运动那一节的定理，$f(u)=A\cos(ku+c)$。代回去，$y=A\cos\bigl(k(x-vt)+c\bigr)=A\cos(\omega t-kx-c)$，取$A>0$即是简谐波。
+      固定$x$。这一点做角频率为$\omega$的简谐运动，所以${\ddot y=-\omega^2y}$。由链式法则，${\ddot y=v^2f''(x-vt)}$，于是
+
+      $$
+      v^2f''(x-vt)=-\omega^2f(x-vt) .
+      $$
+
+      记${u=x-vt}$。$x$、$t$随便取，$u$就取遍全体实数。所以对一切$u$，
+
+      $$
+      f''(u)=-k^2f(u),\qquad k=\frac\omega v .
+      $$
+
+      这正是简谐运动的方程，只是自变量由$t$换成了$u$，角频率换成了$k$。由[简谐运动的定理](lesson:physics.oscillations-waves.simple-harmonic-motion#thm-shm-solution)，它的解要么恒为零，要么是$A\cos(ku+c)$，${A>0}$。$f$不恒为零，所以是后一种。
+
+      代回去，再用余弦是偶函数，
+
+      $$
+      y=A\cos\bigl(k(x-vt)+c\bigr)=A\cos(\omega t-kx-c) .
+      $$
+
+      这是波数为$k$、初相为$-c$的简谐波，向右传播。
+
+      可见行波里只有简谐波，能让弦上每一点都做简谐运动。
   reference: |
     固定$x$，这一点的位移$y(t)=f(x-vt)$做角频率为$\omega$的简谐运动，满足$\ddot y=-\omega^2y$。由链式法则，$\ddot y=v^2f''(x-vt)$，所以$v^2f''(x-vt)=-\omega^2f(x-vt)$。$x$、$t$任取时$u=x-vt$取遍全体实数，于是对所有$u$有$f''(u)=-k^2f(u)$，$k=\frac\omega v$。
 
@@ -102,7 +148,13 @@
 - id: p6
   tier: hard
   statement: |
-    弦上传播着一列简谐波，$x_1=0$、$x_2=0.30\,\mathrm m$两点的振动分别是$y_1=A\cos\omega t$、$y_2=A\cos\bigl(\omega t-\frac\pi2\bigr)$，$\omega=20\pi\,\mathrm{rad/s}$。
+    弦上传播着一列简谐波。${x_1=0}$和${x_2=0.30\,\mathrm m}$两点的振动分别是
+
+    $$
+    y_1=A\cos\omega t,\qquad y_2=A\cos\Bigl(\omega t-\frac\pi2\Bigr),
+    $$
+
+    其中${A>0}$，${\omega=20\pi\,\mathrm{rad/s}}$。
 
     （1）若波沿$x$轴正方向传播，求波长所有可能的值。
 
@@ -111,11 +163,43 @@
     （3）若不知道传播方向，只知道波长大于$0.30\,\mathrm m$，波速可能是多少？
   hints:
     - |
-      向右传播时，$x_2$处的相位比$x_1$处落后$k\Delta x$；相位只能确定到相差$2\pi$的整数倍。
+      两点相距${\Delta x=0.30\,\mathrm m}$。波向右传播时，$x_2$处的相位比$x_1$处落后$k\Delta x$。可是相位差只能确定到相差$2\pi$的整数倍。
     - |
-      向右：$0.30k=\frac\pi2+2n\pi$；向左：$x_2$处的相位超前$0.30k$，要$0.30k=-\frac\pi2+2n\pi$。
+      向右时，$0.30k$等于$\frac\pi2$加上$2\pi$的整数倍。向左时，$x_2$处的相位反而超前$0.30k$。这时它等于$-\frac\pi2$加上$2\pi$的整数倍。两种情形里$k$都是正的。
     - |
-      （1）$\lambda=\frac{2\pi}k=\frac{1.2}{1+4n}\,\mathrm m$，$n=0,1,2,\dots$。（2）只有$n=0$，$\lambda=1.2\,\mathrm m$，$v=\lambda f=12\,\mathrm{m/s}$。（3）向左时$0.30k=\frac{3\pi}2,\frac{7\pi}2,\dots$，波长大于$0.30\,\mathrm m$的只有$0.40\,\mathrm m$，$v=4.0\,\mathrm{m/s}$；所以是$12\,\mathrm{m/s}$或$4.0\,\mathrm{m/s}$。
+      下面$k$以$\mathrm{rad/m}$为单位。
+
+      （1）向右传播时，${y_2=A\cos(\omega t-0.30k)}$。它要等于$A\cos\bigl(\omega t-\frac\pi2\bigr)$，而${k>0}$，所以
+
+      $$
+      0.30k=\frac\pi2+2n\pi,\qquad n=0,1,2,\dots
+      $$
+
+      波长是
+
+      $$
+      \lambda=\frac{2\pi}k=\frac{1.2}{1+4n}\,\mathrm m ,
+      $$
+
+      依次是$1.2\,\mathrm m$、$0.24\,\mathrm m$、$0.133\,\mathrm m$……有无穷多个。
+
+      （2）大于$0.30\,\mathrm m$的只有${n=0}$的一个，${\lambda=1.2\,\mathrm m}$。频率是${f=\frac\omega{2\pi}=10\,\mathrm{Hz}}$，所以${v=\lambda f=12\,\mathrm{m/s}}$。
+
+      （3）波也可能向左传播。这时${y_2=A\cos(\omega t+0.30k)}$，所以
+
+      $$
+      0.30k=-\frac\pi2+2n\pi,\qquad n=1,2,\dots
+      $$
+
+      ${n=0}$时$k$是负的，不取。波长是
+
+      $$
+      \lambda=\frac{1.2}{4n-1}\,\mathrm m ,
+      $$
+
+      依次是$0.40\,\mathrm m$、$0.171\,\mathrm m$，往后更短。大于$0.30\,\mathrm m$的只有$0.40\,\mathrm m$。这时${v=0.40\times10\,\mathrm{m/s}=4.0\,\mathrm{m/s}}$。
+
+      所以波速是$12\,\mathrm{m/s}$（向右）或$4.0\,\mathrm{m/s}$（向左）。只看两个点的振动，定不下波长，也定不下方向，要靠别的条件挑出来。
   reference: |
     频率$f=\frac\omega{2\pi}=10\,\mathrm{Hz}$。
 
@@ -128,7 +212,7 @@
 - id: p7
   tier: thinking
   statement: |
-    同一个音叉先在空气里、再在水里发声（声音在空气里约$343\,\mathrm{m/s}$，在水里约$1480\,\mathrm{m/s}$）。
+    同一个音叉先在空气里、再在水里发声。音叉由电路带动，每秒振的次数始终一样。声音在空气里约$343\,\mathrm{m/s}$，在水里约$1480\,\mathrm{m/s}$。
 
     （1）频率、波速、波长三个量，哪些变了、哪些没变？
 
@@ -137,15 +221,31 @@
     （3）声音从空气传进水里时，在水面两侧频率为什么必须相同？
   hints:
     - |
-      介质里每一点都是被旁边的点带着动的，它振动的快慢从哪里来？
+      介质里每一点都是被旁边的点带着动的。它振动的快慢从哪里来？
     - |
-      波速由介质的性质决定（弦上是张力和线密度）；$\lambda=\frac vf$。
+      波速由介质的性质决定，例如弦上是张力和线密度。波长由${\lambda=\frac vf}$算出来。
+
+      （3）水面上的点既属于空气一侧，又属于水一侧，它能有几种振动？
     - |
-      水面上的点同时属于两侧，它只能有一种振动。
+      （1）频率不变，仍是音叉的频率。波速变了，由$343\,\mathrm{m/s}$变成$1480\,\mathrm{m/s}$。波长${\lambda=\frac vf}$也变了，变为原来的约 4.3 倍。
+
+      （2）介质里每一点都被相邻的点带着振动，一点接一点，追到头都是波源带动的。波源每振一次，就送出一个波长的波。波源和介质都不动时，别处的点也就每隔同样的时间振一次。所以频率由波源定。
+
+      波形往前走得多快，是另一回事。它取决于介质的一处被扰动以后，多快能带动下一处。弦上就是${v=\sqrt{T/\mu}}$，式子里没有波源怎样振动。所以波速由介质定。
+
+      有的波，波速还和频率有关，例如深水里的涌浪。可是每个频率对应多大的波速，仍由介质定。
+
+      两个都定了，波长${\lambda=\frac vf}$才跟着定。
+
+      （3）水面两侧的空气和水一直贴在一起，既不分开，也不互相嵌进去。所以水面上的点，上下的位移只有一个，两侧在那里只能一起动。空气一侧一秒振多少次，水一侧也就振多少次，频率相同。变的是波长，它跟着波速变。
+
+      从一根弦传到另一根弦上，也是这个道理，见[波的反射与透射](lesson:physics.oscillations-waves.reflection-transmission)。
   reference: |
+    题干写明音叉由电路带动：敲一下任它自己响的音叉放进水里，要带着一层水一起动，频率会变低。
+
     （1）频率不变，仍是音叉的频率；波速变成水里的约$1480\,\mathrm{m/s}$；波长$\lambda=\frac vf$变为原来的约$4.3$倍。
 
-    （2）介质里每一点都被相邻的点带着振动，一点接一点，最终都是被波源带动的，所以振动的快慢和波源一样。波形向前传播的快慢，取决于介质被扰动后多快把扰动传给下一部分，弦上就是$v=\sqrt{T/\mu}$，和波源怎样振动无关。
+    （2）介质里每一点都被相邻的点带着振动，一点接一点，最终都是被波源带动的，所以振动的快慢和波源一样（波源、介质都静止，否则有多普勒效应）。波形向前传播的快慢，取决于介质被扰动后多快把扰动传给下一部分，弦上就是$v=\sqrt{T/\mu}$，和波源怎样振动无关。
 
     （3）水面上的点同时属于空气一侧和水一侧，它的位移只有一个，两侧在那里的振动必须步调相同，频率当然相同；变的是波长。这一点在[波的反射与透射](lesson:physics.oscillations-waves.reflection-transmission)里会用到：波从一根弦传到另一根弦上，频率不变，波长跟着波速变。
 
@@ -159,14 +259,38 @@
     （3）地震波有横波也有纵波。地球深处有一层，纵波能穿过，横波穿不过去。由此能推断那一层是什么状态？
   hints:
     - |
-      横波要求介质在被横向错开时有力把它拉回来；纵波要求被压缩、拉伸时有力拉回来。
+      要传横波，介质被横向错开时，得有力把它拉回来。要传纵波，介质被压缩、拉伸时，得有力把它推回去或拉回来。
     - |
-      两种波靠的回复力不同，波速由各自的回复力和惯性决定。
+      两种波靠的回复力（restoring force）不同，波速由各自的回复力和惯性决定。
+
+      （3）固体、液体、气体里，哪些被横向错开时没有拉回来的力？
     - |
-      液体和气体一样，被错开时没有拉回来的力。
+      （1）空气被压缩的地方压强变大，被拉稀的地方压强变小，压强差会把它推回去。所以空气能传纵波。
+
+      一层空气相对另一层横着错开时，压强没有变，没有力把它拉回原位。相邻两层之间只有一点摩擦，它只会把这样的运动磨掉。所以空气传不了横波。
+
+      （2）一般不同。纵波靠弹簧被压缩、拉伸时的弹力，横波靠已有的张力歪了以后的横向分量，两种回复力不一样大。
+
+      拿服从胡克定律（Hooke's law）的弹簧算一算。设它的劲度系数是$K$，质量是$M$。它的原长是$\ell_0$，拉到长$\ell$。张力是$K(\ell-\ell_0)$，线密度是$\frac M\ell$，所以横波的波速是
+
+      $$
+      \sqrt{\frac{K\ell(\ell-\ell_0)}M} .
+      $$
+
+      纵波的方程和横波形式相同，只要把一维链（beaded string）里的$\frac Ta$换成长$a$的一小段的劲度系数，见[一维链与连续极限](lesson:physics.oscillations-waves.beaded-string)第 8 题。这一小段的劲度系数是$\frac{K\ell}a$，所以$T$换成了$K\ell$，纵波的波速是
+
+      $$
+      \sqrt{\frac{K\ell\cdot\ell}M} .
+      $$
+
+      $\ell$比$\ell-\ell_0$大，所以纵波快。弹簧拉到原长的许多倍时，两者才差不多。
+
+      （3）那一层是液态的。固体被横向错开时有弹力拉回来，横波、纵波都能传。液体和空气一样，横着错开没有力拉回来，只能传纵波。
+
+      这一层就是地球的外核。人们说它是液态的，主要靠的就是地震波的这种观测。
   reference: |
     （1）空气被压缩、拉伸时压强会变，有力把它推回去，所以能传纵波；一层空气相对另一层横着错开时，没有力把它拉回原位，所以传不了横波。
 
-    （2）一般不同。纵波靠弹簧被压缩、拉伸时的弹力，横波靠弹簧的张力在横向的分力，两者的「劲度」不同，波速也不同，只有特殊的情形才相等。
+    （2）一般不同。纵波靠弹簧被压缩、拉伸时的弹力，横波靠弹簧的张力在横向的分力，两者的「劲度」不同，波速也不同。胡克弹簧：$v_{\text{横}}/v_{\text{纵}}=\sqrt{1-\ell_0/\ell}<1$，拉得很长时才接近相等。不要求算出这个比，说出两种回复力不同就算对。
 
-    （3）那一层被错开时没有回复力，是液态的。地震波的这种观测，正是人们认识到地球外核是液态的主要证据；固体既能传纵波也能传横波，而且纵波更快，所以地震时先感到上下颠簸，后感到左右摇晃。
+    （3）那一层被错开时没有回复力，是液态的。地震波的这种观测，正是人们认识到地球外核是液态的主要证据；固体既能传纵波也能传横波，而且纵波更快，所以震中附近的人往往先感到上下颠簸，后感到左右摇晃。

@@ -12,40 +12,54 @@
     - |
       由色散关系，$\omega$最大是多少？
     - |
-      $\omega_{\max}=2\sqrt{\frac T{ma}}$，频率$f=\frac\omega{2\pi}$。
+      ${\omega_{\max}=2\sqrt{\frac T{ma}}}$，频率${f=\frac\omega{2\pi}}$。
     - |
-      $\sqrt{\frac{100}{2.0\times10^{-3}\times1.0\times10^{-2}}}\approx2236\,\mathrm{rad/s}$，$\omega_{\max}\approx4472\,\mathrm{rad/s}$，$f_{\max}\approx712\,\mathrm{Hz}$。
+      先把质量、间距换成千克和米：
+
+      $$
+      \sqrt{\frac{100}{2.0\times10^{-3}\times1.0\times10^{-2}}}\approx2236 .
+      $$
+
+      所以${\omega_{\max}\approx4472\,\mathrm{rad/s}}$，除以$2\pi$，${f_{\max}\approx712\,\mathrm{Hz}}$。填 712。
   solution: |
-    $\omega_{\max}=2\sqrt{\frac T{ma}}=2\sqrt{\frac{100}{2.0\times10^{-5}}}\,\mathrm{rad/s}\approx4472\,\mathrm{rad/s}$，$f_{\max}=\frac{\omega_{\max}}{2\pi}\approx712\,\mathrm{Hz}$。这时相邻小球反向振动，频率再高就传不出去。
+    $$
+    \omega_{\max}=2\sqrt{\frac T{ma}}=2\sqrt{\frac{100}{2.0\times10^{-5}}}\,\mathrm{rad/s}\approx4472\,\mathrm{rad/s} .
+    $$
+
+    所以${f_{\max}=\frac{\omega_{\max}}{2\pi}\approx712\,\mathrm{Hz}}$。这时相邻小球反向振动。
 
 - id: p2
   tier: easy
   statement: |
-    下面哪些色散关系描述的是没有色散的波？（$v$、$c$、$g$、$\omega_{\mathrm c}$、$T$、$m$、$a$都是正的常数，$n$是不随频率变化的常数。）
+    下面哪些色散关系描述的是没有色散的波？只看${k>0}$的波。式子里除$\omega$、$k$以外的字母都是正的常数，其中$n$不随频率变化。
   answer:
     type: choice
     multiple: true
     options:
       - |
-        深水里的水波：$\omega=\sqrt{gk}$
+        深水里的水波：${\omega=\sqrt{gk}}$
       - |
-        弦：$\omega=vk$
+        弦：${\omega=vk}$
       - |
-        弹性基底上的弦：$\omega^2=v^2k^2+\omega_{\mathrm c}^2$
+        弹性基底上的弦：${\omega^2=v^2k^2+\omega_{\mathrm c}^2}$
       - |
-        一维链：$\omega=2\sqrt{\frac T{ma}}\,\bigl\lvert\sin\frac{ka}2\bigr\rvert$
+        一维链：${\omega=2\sqrt{\frac T{ma}}\,\bigl\lvert\sin\frac{ka}2\bigr\rvert}$
       - |
-        折射率为常数$n$的介质里的光：$\omega=\frac{ck}n$
+        折射率为常数$n$的介质里的光：${\omega=\frac{ck}n}$
     value: [2, 5]
   hints:
     - |
       没有色散，就是相速度$\frac\omega k$不随$k$变化。
     - |
-      逐个算$\frac\omega k$。
+      逐个算$\frac\omega k$，看里面还有没有$k$。
     - |
-      A：$\sqrt{g/k}$，随$k$变；B：$v$；C：$\sqrt{v^2+\omega_{\mathrm c}^2/k^2}$，随$k$变。D：$v\frac{\lvert\sin(ka/2)\rvert}{ka/2}$，随$k$变；E：$\frac cn$，不变。
+      B 的相速度是$v$，E 的是$\frac cn$，都不随$k$变。
+
+      A 的是$\sqrt{\frac gk}$，C 的是$\sqrt{v^2+\frac{\omega_{\mathrm c}^2}{k^2}}$，D 的正比于$\frac{\lvert\sin(ka/2)\rvert}k$。这三个里都有$k$，会随它变。所以选 B、E。
   solution: |
-    选 B、E。没有色散就是$\omega$和$k$成正比，相速度是常数：B 的相速度是$v$，E 的是$\frac cn$。A 的相速度$\sqrt{g/k}$，长的水波跑得快；C 的相速度随$k$变小而变大；D 只在$ka\ll1$时近似不变。
+    选 B、E。没有色散，就是$\omega$和$k$成正比，相速度是常数。B 的相速度是$v$，E 的是$\frac cn$。
+
+    A 的相速度是$\sqrt{\frac gk}$，长的水波跑得快。C 的相速度随$k$变小而变大。D 只在${ka\ll1}$时才近似不变。
 
 - id: p3
   tier: medium
@@ -57,18 +71,28 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      $\frac{v_{\mathrm p}}v=\frac{\sin(ka/2)}{ka/2}$。
+      用色散关系写出$\frac{v_{\mathrm p}}v$，它只和$ka$有关。
     - |
-      $k=\frac{2\pi}{10a}$，$\frac{ka}2=\frac\pi{10}$。
+      ${\frac{v_{\mathrm p}}v=\frac{\sin(ka/2)}{ka/2}}$，其中${k=\frac{2\pi}{10a}}$。
     - |
-      $\frac{\sin(\pi/10)}{\pi/10}\approx\frac{0.30902}{0.31416}\approx0.98363$，小约$1.64\%$。
+      ${\frac{ka}2=\frac\pi{10}\approx0.31416}$，它的正弦约是 0.30902。
+
+      所以${\frac{v_{\mathrm p}}v\approx\frac{0.30902}{0.31416}\approx0.9836}$，相速度比$v$小约$1.64\%$。填 1.64。
   solution: |
-    $\frac{ka}2=\frac\pi{10}$，$\frac{v_{\mathrm p}}v=\frac{\sin(\pi/10)}{\pi/10}\approx0.9836$，比$v$小约$1.64\%$。一个波长里有十个小球时，链已经很像弦了。
+    ${k=\frac{2\pi}{10a}}$，所以${\frac{ka}2=\frac\pi{10}}$，
+
+    $$
+    \frac{v_{\mathrm p}}v=\frac{\sin(\pi/10)}{\pi/10}\approx0.9836 .
+    $$
+
+    相速度比$v$小约$1.64\%$。一个波长里有十个小球时，链已经很像弦了。
 
 - id: p4
   tier: medium
   statement: |
-    弹性基底上的弦，$\mu=0.010\,\mathrm{kg/m}$，$T=4.0\,\mathrm N$，基底每单位长度的回复力是$-\kappa y$，$\kappa=40\,\mathrm{N/m^2}$。角频率是能传的最低角频率$\omega_{\mathrm c}$的 2 倍时，波长是多少？以米为单位，结果保留三位有效数字。
+    弹性基底上的弦，线密度${\mu=0.010\,\mathrm{kg/m}}$，张力${T=4.0\,\mathrm N}$。基底每单位长度的回复力是$-\kappa y$，${\kappa=40\,\mathrm{N/m^2}}$。
+
+    角频率是能传的最低角频率$\omega_{\mathrm c}$的 2 倍时，波长是多少？以米为单位，结果保留三位有效数字。
   answer:
     type: number
     value: 2*pi/(sqrt(3)*sqrt(40/0.01)/sqrt(4/0.01))
@@ -77,42 +101,92 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      色散关系是$\omega^2=v^2k^2+\omega_{\mathrm c}^2$，$v=\sqrt{\frac T\mu}$，$\omega_{\mathrm c}=\sqrt{\frac\kappa\mu}$。
+      色散关系是${\omega^2=v^2k^2+\omega_{\mathrm c}^2}$，其中${v=\sqrt{\frac T\mu}}$，${\omega_{\mathrm c}=\sqrt{\frac\kappa\mu}}$。
     - |
-      $\omega=2\omega_{\mathrm c}$时$v^2k^2=3\omega_{\mathrm c}^2$，$k=\frac{\sqrt3\,\omega_{\mathrm c}}v$。
+      ${\omega=2\omega_{\mathrm c}}$时${v^2k^2=3\omega_{\mathrm c}^2}$，由此求$k$，再求波长。
     - |
-      $v=20\,\mathrm{m/s}$，$\omega_{\mathrm c}\approx63.2\,\mathrm{rad/s}$，$k\approx5.48\,\mathrm{rad/m}$，$\lambda=\frac{2\pi}k\approx1.15\,\mathrm m$。
+      ${v=20\,\mathrm{m/s}}$，${\omega_{\mathrm c}\approx63.2\,\mathrm{rad/s}}$。所以
+
+      $$
+      k=\frac{\sqrt3\,\omega_{\mathrm c}}v\approx5.48\,\mathrm{rad/m} .
+      $$
+
+      波长是${\lambda=\frac{2\pi}k\approx1.15\,\mathrm m}$，填 1.15。
   solution: |
-    $v=\sqrt{\frac{4.0}{0.010}}=20\,\mathrm{m/s}$，$\omega_{\mathrm c}=\sqrt{\frac{40}{0.010}}\approx63.2\,\mathrm{rad/s}$。$\omega=2\omega_{\mathrm c}$时$k=\frac{\sqrt{\omega^2-\omega_{\mathrm c}^2}}v=\frac{\sqrt3\,\omega_{\mathrm c}}v\approx5.48\,\mathrm{rad/m}$，$\lambda=\frac{2\pi}k\approx1.15\,\mathrm m$。同样的角频率在没有基底的弦上，波长是$\frac{2\pi v}{2\omega_{\mathrm c}}\approx0.99\,\mathrm m$。
+    ${v=\sqrt{\frac{4.0}{0.010}}\,\mathrm{m/s}=20\,\mathrm{m/s}}$，${\omega_{\mathrm c}=\sqrt{\frac{40}{0.010}}\,\mathrm{rad/s}\approx63.2\,\mathrm{rad/s}}$。
+
+    ${\omega=2\omega_{\mathrm c}}$时，
+
+    $$
+    k=\frac{\sqrt{\omega^2-\omega_{\mathrm c}^2}}v=\frac{\sqrt3\,\omega_{\mathrm c}}v\approx5.48\,\mathrm{rad/m} .
+    $$
+
+    所以${\lambda=\frac{2\pi}k\approx1.15\,\mathrm m}$。
+
+    没有基底的弦，角频率一样时，波长约是$0.99\,\mathrm m$。有了基底，相速度变大，波长也就变长。
 
 - id: p5
   tier: hard
   statement: |
-    用角频率$\omega$大于$\omega_{\max}=2\sqrt{\frac T{ma}}$的振动去推一维链。
+    用角频率$\omega$大于${\omega_{\max}=2\sqrt{\frac T{ma}}}$的振动去推一维链。
 
-    （1）设$y_j=B(-1)^je^{-\kappa j}\cos\omega t$（$\kappa>0$），证明它满足链的运动方程，当且仅当$\Bigl(\frac{e^{\kappa/2}+e^{-\kappa/2}}2\Bigr)^2=\frac{\omega^2}{\omega_{\max}^2}$。
+    （1）设${y_j=B(-1)^je^{-\kappa j}\cos\omega t}$，${B\ne0}$，${\kappa>0}$。证明它满足链的运动方程，当且仅当
+
+    $$
+    \Bigl(\frac{e^{\kappa/2}+e^{-\kappa/2}}2\Bigr)^2=\frac{\omega^2}{\omega_{\max}^2} .
+    $$
 
     （2）说明这个运动：扰动能不能沿链传出去？
 
-    （3）$\omega=2\omega_{\max}$时，每往前一个小球，振幅变为原来的几分之一？
+    （3）${\omega=2\omega_{\max}}$时，每往前一个小球，振幅（amplitude）变为原来的几分之一？
   hints:
     - |
-      代入$m\ddot y_j=\frac Ta(y_{j+1}-2y_j+y_{j-1})$，算$y_{j+1}+y_{j-1}$。
+      代入${m\ddot y_j=\frac Ta(y_{j+1}-2y_j+y_{j-1})}$，先算$y_{j+1}+y_{j-1}$。
     - |
-      $y_{j+1}+y_{j-1}=-(e^{-\kappa}+e^{\kappa})y_j$，所以$-m\omega^2=-\frac Ta(2+e^\kappa+e^{-\kappa})$。
+      ${y_{j+1}+y_{j-1}=-(e^{-\kappa}+e^{\kappa})y_j}$，${\ddot y_j=-\omega^2y_j}$。再把$2+e^\kappa+e^{-\kappa}$配成一个平方。
+
+      （2）看各个小球的相位和振幅怎样随$j$变。
     - |
-      （1）$2+e^\kappa+e^{-\kappa}=(e^{\kappa/2}+e^{-\kappa/2})^2$，整理得所证。（2）所有小球同步振动、相邻反向，振幅按$e^{-\kappa j}$衰减，没有波传出去。（3）$\frac{e^{\kappa/2}+e^{-\kappa/2}}2=2$，$e^{\kappa/2}=2+\sqrt3$，$e^{\kappa}=7+4\sqrt3\approx13.9$，每个小球振幅约为前一个的$\frac1{13.9}$。
+      （1）往前一个小球，$(-1)^j$变号，$e^{-\kappa j}$多出因子$e^{-\kappa}$。所以${y_{j+1}=-e^{-\kappa}y_j}$。同样，${y_{j-1}=-e^{\kappa}y_j}$。于是
+
+      $$
+      y_{j+1}-2y_j+y_{j-1}=-(2+e^\kappa+e^{-\kappa})y_j=-(e^{\kappa/2}+e^{-\kappa/2})^2y_j .
+      $$
+
+      又有${\ddot y_j=-\omega^2y_j}$。$y_j$不恒为零，可以约去，方程成立当且仅当
+
+      $$
+      m\omega^2=\frac Ta(e^{\kappa/2}+e^{-\kappa/2})^2 .
+      $$
+
+      两边乘$\frac a{4T}$。左边成为$\frac{ma\omega^2}{4T}$，它就是$\frac{\omega^2}{\omega_{\max}^2}$，右边正是要证的平方。
+
+      ${\kappa>0}$时，括号里的数大于 1，而且$\kappa$越大它越大。所以$\omega$大于$\omega_{\max}$时，正好有一个这样的$\kappa$。
+
+      （2）传不出去。所有小球同时到最远处，同时经过平衡位置，只是相邻的方向相反。没有哪个波峰沿着链往前走。振幅按$e^{-\kappa j}$减小，扰动只留在被推的那一端附近。
+
+      能量也送不远。每个小球受后一个小球的拉力，和位移一样按$\cos\omega t$变。它的速度却按$\sin\omega t$变。两者的乘积在一个周期（period）里平均是零。
+
+      （3）${\omega=2\omega_{\max}}$时，${\frac{e^{\kappa/2}+e^{-\kappa/2}}2=2}$。令${s=e^{\kappa/2}}$，
+
+      $$
+      s+\frac1s=4,\qquad s^2-4s+1=0,\qquad s=2\pm\sqrt3 .
+      $$
+
+      ${\kappa>0}$，所以${s>1}$，取${s=2+\sqrt3}$。于是${e^\kappa=s^2=7+4\sqrt3\approx13.9}$。
+
+      每往前一个小球，振幅变为原来的约$\frac1{13.9}$。过两三个小球，就几乎不动了。
   reference: |
     （1）$y_{j\pm1}=B(-1)^{j\pm1}e^{-\kappa(j\pm1)}\cos\omega t=-e^{\mp\kappa}y_j$，所以$y_{j+1}-2y_j+y_{j-1}=-(2+e^\kappa+e^{-\kappa})y_j=-(e^{\kappa/2}+e^{-\kappa/2})^2y_j$。$\ddot y_j=-\omega^2y_j$，方程成为$m\omega^2=\frac Ta(e^{\kappa/2}+e^{-\kappa/2})^2$，即$\Bigl(\frac{e^{\kappa/2}+e^{-\kappa/2}}2\Bigr)^2=\frac{ma\omega^2}{4T}=\frac{\omega^2}{\omega_{\max}^2}$。左边在$\kappa>0$时大于$1$，所以只有$\omega>\omega_{\max}$时有这样的解。
 
-    （2）各个小球的相位都相同（或差$\pi$），没有沿链前进的相位，振幅一个比一个小，扰动只在被推的那一端附近，能量传不出去。这和[色散关系](lesson:physics.oscillations-waves.dispersion-relations#thm-chain-dispersion)说的「频率高于$\omega_{\max}$传不出去」一致。
+    （2）各个小球的相位都相同（或差$\pi$），没有沿链前进的相位，振幅一个比一个小，扰动只在被推的那一端附近，能量传不出去。能量的一段（力和速度差四分之一个周期，平均功率为零）不要求。
 
     （3）$\frac{e^{\kappa/2}+e^{-\kappa/2}}2=2$，令$s=e^{\kappa/2}$，$s+\frac1s=4$，$s=2+\sqrt3$，$e^\kappa=s^2=7+4\sqrt3\approx13.9$：每往前一个小球，振幅变为约$\frac1{13.9}$，两三个小球以后就几乎不动了。
 
 - id: p6
   tier: hard
   statement: |
-    钢琴的弦有一定的硬度，弯曲时自己也要反抗，横向小振动的方程近似是$\mu y_{tt}=Ty_{xx}-By_{xxxx}$，$B>0$是常数。
+    钢琴的弦有一定的硬度，弯曲时自己也要反抗。横向小振动的方程近似是${\mu y_{tt}=Ty_{xx}-By_{xxxx}}$，${B>0}$是常数。
 
     （1）求色散关系。
 
@@ -121,37 +195,77 @@
     （3）$B$很小时，波长多短才需要考虑硬度的影响？用$\mu$、$T$、$B$写出一个长度标准。
   hints:
     - |
-      代入$e^{i(\omega t-kx)}$，对$x$求四次导数就是乘$(-ik)^4=k^4$。
+      代入$e^{i(\omega t-kx)}$，每求一次导数就乘一个因子。对$x$求四次导数，乘的是什么？
     - |
-      $-\mu\omega^2=-Tk^2-Bk^4$。
+      ${(-ik)^4=k^4}$，所以${-\mu\omega^2=-Tk^2-Bk^4}$。
+
+      （3）相速度里，哪一项是硬度带来的？它和另一项比，什么时候不能丢？
     - |
-      （1）$\omega^2=v^2k^2+\frac B\mu k^4$。（2）$v_{\mathrm p}=v\sqrt{1+\frac B{T}k^2}$，波长越短越快，有色散。（3）$\frac BTk^2$不小时才要考虑，即波长和$2\pi\sqrt{B/T}$差不多或更短。
+      （1）代入${y=\Re\bigl(\tilde Ae^{i(\omega t-kx)}\bigr)}$。对$t$求两次导数，乘$-\omega^2$。对$x$求两次，乘$-k^2$，求四次，乘$k^4$。所以${-\mu\omega^2=-Tk^2-Bk^4}$，也就是
+
+      $$
+      \omega^2=v^2k^2+\frac B\mu k^4,\qquad v=\sqrt{\frac T\mu} .
+      $$
+
+      （2）取${k>0}$，相速度是
+
+      $$
+      v_{\mathrm p}=\frac\omega k=\sqrt{v^2+\frac B\mu k^2}=v\sqrt{1+\frac BTk^2} .
+      $$
+
+      波长越短，$k$越大，相速度越大。它随$k$变化，所以有色散。
+
+      （3）硬度带来的是根号里的$\frac BTk^2$。它远小于 1 时，${v_{\mathrm p}\approx v}$，硬度可以不计。它和 1 差不多，也就是$k$和$\sqrt{\frac TB}$差不多时，就非考虑不可。
+
+      换成波长，标准是$2\pi\sqrt{\frac BT}$。波长和它差不多，或者更短，就要考虑硬度。波长比它长得多，就不用。这个标准里没有$\mu$。
+
+      单位也对得上：$B$的单位是$\mathrm{N\cdot m^2}$，除以$T$再开方，正好是米。
   reference: |
     （1）代入$y=\Re\bigl(\tilde Ae^{i(\omega t-kx)}\bigr)$，$y_{tt}\to-\omega^2$，$y_{xx}\to-k^2$，$y_{xxxx}\to k^4$：$-\mu\omega^2=-Tk^2-Bk^4$，$\omega^2=v^2k^2+\frac B\mu k^4$，$v=\sqrt{T/\mu}$。
 
     （2）$v_{\mathrm p}=\frac\omega k=v\sqrt{1+\frac BTk^2}$，$k$越大越快：短波跑得比长波快，有色散。
 
-    （3）$\frac BTk^2\ll1$时$v_{\mathrm p}\approx v$，硬度可以不计；长度标准是$\ell_B=\sqrt{B/T}$，波长和$2\pi\ell_B$相当或更短时，相速度明显大于$v$。钢琴的低音弦又粗又硬，高次的振动方式（波长短）频率比整数倍略高，这是钢琴音色的特点之一。
+    （3）$\frac BTk^2\ll1$时$v_{\mathrm p}\approx v$，硬度可以不计；长度标准是$\ell_B=\sqrt{B/T}$，波长和$2\pi\ell_B$相当或更短时，相速度明显大于$v$。写出$\sqrt{B/T}$或它的几倍都算对。钢琴的低音弦又粗又硬，高次的振动方式（波长短）频率比整数倍略高，这是钢琴音色的特点之一。
 
 - id: p7
   tier: thinking
   statement: |
-    （1）在远处听一支乐队演奏，高音和低音同时到达，旋律不走样。这说明空气里的声波色散强不强？
+    （1）在远处听一支乐队演奏，高音和低音同时到达，旋律不走样。这说明空气里的声波（sound wave）色散强不强？
 
-    （2）往平静的深水里扔一块石头，向外扩散的一圈圈水波里，长的波在外面还是短的波在外面？为什么？
+    （2）往平静的深水里扔一块石头，水波一圈圈向外扩散。只看波长比几厘米长得多的波，长的波在外面还是短的波在外面？为什么？这样的深水波满足${\omega=\sqrt{gk}}$。
 
     （3）为什么说「色散」这个名字来自光？
   hints:
     - |
-      如果高音、低音跑得不一样快，远处听到的会是什么样？
+      （1）如果高音、低音跑得不一样快，远处听到的会是什么样？
+
+      （2）先算相速度，再看它随波长怎样变。
     - |
-      深水波$\omega=\sqrt{gk}$，相速度$\sqrt{g/k}$。
+      （2）相速度是$\sqrt{\frac gk}$，把$k$换成$\frac{2\pi}\lambda$。
+
+      （3）棱镜把白光分开，靠的是什么？
     - |
-      棱镜把白光分开，靠的是什么？
+      （1）几乎没有色散。如果高音、低音的速度不同，走了几百米以后，同时奏出的音就会一前一后到达，和弦散开，旋律走样。实际听不出来，可见在听得见的范围里，声速（speed of sound）几乎和频率无关。
+
+      （2）长的波在外面。相速度是
+
+      $$
+      \frac\omega k=\sqrt{\frac gk}=\sqrt{\frac{g\lambda}{2\pi}} ,
+      $$
+
+      波长越长，跑得越快。石头激起的扰动里，各种波长都有。它们几乎同时从一处出发，传开以后就按波长排开，长的跑在前面。
+
+      一群波整体往外扩的速度，和波峰的速度并不相同，见[波包与群速度](lesson:physics.oscillations-waves.group-velocity)。不过在深水里，两种速度都是波长越长越大，所以排列的先后不变。
+
+      波长短到一两厘米以下时，水的表面张力起主要作用，这个式子就不能用了。那时反而是越短越快。
+
+      （3）白光是各种颜色的光混在一起。玻璃里，不同颜色的光相速度不同，所以[折射](lesson:physics.optics.reflection-refraction)时偏折的角度也不同。棱镜就把白光分成一条彩带，「色」被「散」开了。
+
+      后来人们发现，别的波也有相速度随频率变化的，就借用了这个名字。水波、链上的波并没有颜色。
   reference: |
     （1）几乎没有色散。如果不同频率的声音速度不同，走了几百米以后，同时奏出的高音、低音会一前一后到达，和弦就散开了；实际听不出这种差别，可见空气里声速几乎和频率无关。
 
-    （2）长的波在外面。深水波的相速度$\sqrt{g/k}=\sqrt{\frac{g\lambda}{2\pi}}$，波长越长跑得越快，跑在前面；石头激起的扰动里各种波长都有，传开以后按波长排开。（一圈波整体向外扩的速度和波峰的速度并不相同，见[波包与群速度](lesson:physics.oscillations-waves.group-velocity)，但排列的先后照样是长的在外。）
+    （2）长的波在外面。深水波的相速度$\sqrt{g/k}=\sqrt{\frac{g\lambda}{2\pi}}$，波长越长跑得越快，跑在前面；石头激起的扰动里各种波长都有，传开以后按波长排开。（一圈波整体向外扩的速度和波峰的速度并不相同，见[波包与群速度](lesson:physics.oscillations-waves.group-velocity)，但排列的先后照样是长的在外。）计入表面张力，波长约 1.7 cm 时相速度最小，更短的波反而越短越快，所以题干限定了波长。
 
     （3）白光是各种颜色的光混在一起，玻璃里不同颜色的光相速度不同，折射时偏折的角度不同，于是分成一条彩带，「色」被「散」开了。后来凡是相速度随频率变化的波，都借用这个名字。
 
@@ -167,14 +281,38 @@
     （3）这件事说明链上的「波长」最短能说到多少？
   hints:
     - |
-      小球只在$x=ja$处有，$e^{-i(k+2\pi/a)ja}$和$e^{-ikja}$差一个什么因子？
+      小球只在${x=ja}$处有，$j$是整数。$e^{-i(k+2\pi/a)ja}$和$e^{-ikja}$差一个什么因子？
     - |
-      电影每秒只拍二十几张，只在一个个时刻「取样」；链只在一个个位置上有小球。
+      （2）电影每秒只拍二十几张，只在一个个时刻取样。链只在一个个位置上有小球。
+
+      （3）把相差$\frac{2\pi}a$整数倍的$k$都算作同一个，只要看哪一段里的$k$？
     - |
-      $\lvert k\rvert\le\frac\pi a$就够了。
+      （1）两个波数给出的因子相比：
+
+      $$
+      e^{-i(k+2\pi/a)ja}=e^{-ikja}\,e^{-2\pi ij}=e^{-ikja} ,
+      $$
+
+      因为$j$是整数，${e^{-2\pi ij}=1}$。$\omega$也相同，所以每个小球的运动完全一样。
+
+      画成曲线，两条波形确实不同，可它们只在小球之间不同。那里没有小球，差别看不出来。
+
+      （2）电影只在一个个时刻拍下画面。两张画面之间，车轮转过的角度加上或减去相邻两根辐条的夹角，画面完全一样。
+
+      比如有 12 根辐条，相邻的夹角是$30^\circ$。两张之间车轮往前转了$29^\circ$，画面和往回转$1^\circ$一样，看上去就在慢慢倒转。
+
+      链在空间上取样，电影在时间上取样。相邻两张画面之间，车轮多转整整一格，看不出来。相邻两个小球之间，相位多差整整$2\pi$，也看不出来。
+
+      （3）每隔$\frac{2\pi}a$，$k$就重复一遍。所以只要看长为$\frac{2\pi}a$的一段，通常取${|k|\le\frac\pi a}$。这时波长是
+
+      $$
+      \lambda=\frac{2\pi}{|k|}\ge2a .
+      $$
+
+      最短只能说到$2a$。这时相邻小球反向，两个小球合成一个波长，正是频率最高的那种运动。再短的波长，都和某个不短于$2a$的波是同一种运动。只有波长是$a$、$\frac a2$这样的例外，那时所有小球的位移都一样，没有起伏。
   reference: |
     （1）$e^{-i(k+2\pi/a)ja}=e^{-ikja}e^{-i2\pi j}=e^{-ikja}$，$j$是整数。小球只在$x=ja$处，所以两个波数给出的每个小球的运动完全相同；两条波形曲线只在小球之间不同，那里根本没有东西。
 
     （2）电影只在一个个时刻拍下画面，车轮每两张之间转过的角度，加上或减去辐条之间的夹角，画面完全一样；转得快时，看上去可能是慢慢倒转。链是在空间上「取样」，电影是在时间上「取样」，都分不清相差一个「取样间隔对应的整周」的两种运动。
 
-    （3）只看$\lvert k\rvert\le\frac\pi a$，对应的波长$\lambda=\frac{2\pi}{\lvert k\rvert}\ge2a$。最短的是$2a$：相邻小球反向，这正是频率最高的那种运动。
+    （3）只看$\lvert k\rvert\le\frac\pi a$，对应的波长$\lambda=\frac{2\pi}{\lvert k\rvert}\ge2a$。最短的是$2a$：相邻小球反向，这正是频率最高的那种运动。$k$是$\frac{2\pi}a$的整数倍时和$k=0$一样，$\omega=0$，所有小球同步、位置相同，不是波。

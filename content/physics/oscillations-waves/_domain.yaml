@@ -209,7 +209,7 @@ glossary:
     en: |
       resonance
     brief: |
-      驱动角频率接近固有角频率时，受迫振动的稳态振幅变得很大的现象。
+      阻尼不大、驱动角频率接近固有角频率时，受迫振动的稳态振幅变得很大的现象。
     definedIn: physics.oscillations-waves.driven-oscillations
     anchor: def-resonance
   - id: physics.oscillations-waves.simple-pendulum
@@ -218,7 +218,7 @@ glossary:
     en: |
       simple pendulum
     brief: |
-      不能伸长、质量不计的细线下挂一个质点构成的摆；摆角很小时周期是$2\pi\sqrt{l/g}$。
+      不能伸长、质量不计的细线或硬杆，下端连着一个质点构成的摆；摆角很小时周期约是$2\pi\sqrt{l/g}$。
     definedIn: physics.oscillations-waves.pendulums
     anchor: def-simple-pendulum
   - id: physics.oscillations-waves.compound-pendulum
@@ -272,7 +272,7 @@ glossary:
     en: |
       wave equation
     brief: |
-      方程$y_{tt}=v^2y_{xx}$；弦的横向小振动满足它，$v=\sqrt{T/\mu}$。
+      方程$y_{tt}=v^2y_{xx}$，三维时是$\psi_{tt}=v^2\nabla^2\psi$；弦的横向小振动满足它，$v=\sqrt{T/\mu}$。
     definedIn: physics.oscillations-waves.wave-equation
     anchor: def-wave-equation
   - id: physics.oscillations-waves.wave-speed
@@ -371,7 +371,7 @@ glossary:
     en: |
       dispersion
     brief: |
-      相速度随波数（频率）变化，波形边走边变；光的相速度是$\frac cn$，折射率随频率变化就是光的色散。
+      相速度随波数（频率）变化，几种波长叠成的波形一般边走边变；光的相速度是$\frac cn$，折射率随频率变化就是光的色散。
     definedIn: physics.oscillations-waves.dispersion-relations
     anchor: def-phase-velocity
   - id: physics.oscillations-waves.doppler-effect
@@ -380,7 +380,7 @@ glossary:
     en: |
       Doppler effect
     brief: |
-      波源或观察者相对介质运动时，接收到的频率和发出的频率不同的现象；波源运动改变波长，观察者运动改变遇到波峰的快慢。
+      波源或观察者相对介质运动时，接收到的频率一般和发出的频率不同的现象；波源运动改变波长，观察者运动改变遇到波峰的快慢。
     definedIn: physics.oscillations-waves.doppler-effect
     anchor: def-doppler
   - id: physics.oscillations-waves.frequency-shift
@@ -416,7 +416,7 @@ glossary:
     en: |
       Mach cone
     brief: |
-      波源比波跑得快时，它各个时刻发出的波扩展成的球面的包络，是以波源为顶点、向后张开的圆锥面，半顶角满足$\sin\alpha=\frac v{u_{\mathrm s}}$。
+      波源沿直线匀速运动、比波快时，各个时刻发出的球面波的包络，是以波源为顶点、向后张开的圆锥面，半顶角满足$\sin\alpha=\frac v{u_{\mathrm s}}$。
     definedIn: physics.oscillations-waves.doppler-effect
     anchor: def-mach-cone
   - id: physics.oscillations-waves.nonlinear-oscillation

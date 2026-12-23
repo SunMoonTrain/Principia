@@ -1,7 +1,7 @@
 - id: p1
   tier: easy
   statement: |
-    要让单摆小角度摆动的周期是$2.00\,\mathrm s$（每摆向一边用$1\,\mathrm s$），$g$取$9.80\,\mathrm{m/s^2}$，摆长应是多少？结果保留三位有效数字。
+    要让单摆小角度摆动的周期是$2.00\,\mathrm s$，也就是每摆向一边用$1\,\mathrm s$，摆长应是多少？$g$取$9.80\,\mathrm{m/s^2}$，结果保留三位有效数字。
   answer:
     type: number
     value: 9.8*2^2/(4*pi^2)
@@ -10,13 +10,23 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      由$T_0=2\pi\sqrt{\frac lg}$反解$l$。
+      小角度时，单摆的周期由哪两个量决定？从那个式子反解摆长。
     - |
-      $l=\frac{gT_0^2}{4\pi^2}$。
+      由${T_0=2\pi\sqrt{\frac lg}}$，两边平方，得${l=\frac{gT_0^2}{4\pi^2}}$。
     - |
-      $l=\frac{9.80\times2.00^2}{4\pi^2}\approx0.993\,\mathrm m$。
+      $$
+      l=\frac{9.80\times2.00^2}{4\pi^2}\,\mathrm m\approx0.993\,\mathrm m .
+      $$
+
+      填 0.993。
   solution: |
-    $T_0=2\pi\sqrt{\frac lg}$，所以$l=\frac{gT_0^2}{4\pi^2}=\frac{9.80\times4.00}{39.48}\approx0.993\,\mathrm m$，差不多一米。周期和$\sqrt l$成正比，摆长测差$1\%$，周期差约$0.5\%$。
+    由${T_0=2\pi\sqrt{\frac lg}}$反解：
+
+    $$
+    l=\frac{gT_0^2}{4\pi^2}=\frac{9.80\times4.00}{39.48}\,\mathrm m\approx0.993\,\mathrm m .
+    $$
+
+    差不多正好一米。周期和$\sqrt l$成正比，所以摆长差$1\%$，周期只差约$0.5\%$。
 
 - id: p2
   tier: easy
@@ -39,18 +49,28 @@
     value: [2, 3, 5]
   hints:
     - |
-      小角度时$T_0=2\pi\sqrt{\frac lg}$，看各个做法改变了哪个量；振幅大时还有修正。
+      A 到 D 看小角度的周期由哪些量决定，每个做法改变了哪一个。E 要看大振幅时的修正。
     - |
-      匀速运动的电梯里，摆受的力和静止时有没有区别？$60^\circ$还算小角度吗？
+      小角度时${T_0=2\pi\sqrt{\frac lg}}$。
+
+      D 里，电梯匀速运动，摆受的力和电梯静止时有没有区别？E 里，$60^\circ$还算小角度吗？
     - |
-      A 不变：周期和质量无关；B 变长：$l$大。C 变长：$g$小，周期变为$\sqrt6$倍；D 不变：匀速运动不改变摆的受力。E 变长：振幅大时周期按$1+\frac{\theta_0^2}{16}$左右变长，$60^\circ$时约长$7\%$。
+      A 不变：周期和质量无关。B 变长：$l$变大。C 变长：$g$变小，周期变为$\sqrt6$倍。
+
+      D 不变：匀速运动不改变摆的受力。E 变长：振幅大时，周期约按$1+\frac{\theta_0^2}{16}$变长，$60^\circ$时约长$7\%$。所以选 B、C、E。
   solution: |
-    选 B、C、E。周期$2\pi\sqrt{l/g}$和摆锤的质量无关，A 不变；摆长变长、$g$变小都使周期变长，B、C 对；匀速上升的电梯和地面一样，D 不变；振幅从$5^\circ$加到$60^\circ$，周期约长$7\%$，E 对。
+    选 B、C、E。
+
+    - A 不变：$2\pi\sqrt{l/g}$里没有质量。
+    - B 变长：摆长变大。
+    - C 变长：$g$变为六分之一，周期变为$\sqrt6$倍。
+    - D 不变：匀速上升的电梯里，摆的受力和在地面上一样。
+    - E 变长：$5^\circ$时几乎就是小角度的周期，$60^\circ$时约长$7\%$。
 
 - id: p3
   tier: medium
   statement: |
-    长$1.00\,\mathrm m$的均匀细杆，一端穿在光滑的水平轴上，在竖直平面里小幅摆动，$g$取$9.80\,\mathrm{m/s^2}$。求周期，结果保留三位有效数字。
+    长$1.00\,\mathrm m$的均匀细杆，一端穿在光滑的水平轴上，轴垂直于杆。杆在竖直平面里小幅摆动，$g$取$9.80\,\mathrm{m/s^2}$。求周期，结果保留三位有效数字。
   answer:
     type: number
     value: 2*pi*sqrt(2/(3*9.8))
@@ -59,18 +79,28 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      这是复摆。转轴到质心的距离$d$是多少？对端点的转动惯量是多少？
+      这是复摆。转轴到质心的距离是多少？对端点的转动惯量是多少？
     - |
-      $d=\frac L2$，$I=\frac13mL^2$，代入$T=2\pi\sqrt{\frac I{mgd}}$。
+      杆长记作$L$，质量记作$m$。${d=\frac L2}$，${I=\frac13mL^2}$，代入${T=2\pi\sqrt{\frac I{mgd}}}$。
     - |
-      $T=2\pi\sqrt{\frac{mL^2/3}{mgL/2}}=2\pi\sqrt{\frac{2L}{3g}}=2\pi\sqrt{\frac{2}{29.4}}\approx1.64\,\mathrm s$。
+      $$
+      T=2\pi\sqrt{\frac{mL^2/3}{mgL/2}}=2\pi\sqrt{\frac{2L}{3g}}=2\pi\sqrt{\frac{2.00}{29.4}}\,\mathrm s\approx1.64\,\mathrm s .
+      $$
+
+      填 1.64。
   solution: |
-    细杆对端点的转动惯量$I=\frac13mL^2$，质心在中点，$d=\frac L2$。$T=2\pi\sqrt{\frac I{mgd}}=2\pi\sqrt{\frac{2L}{3g}}\approx1.64\,\mathrm s$，和摆长$\frac23L\approx0.667\,\mathrm m$的单摆一样，比摆长$0.50\,\mathrm m$（到质心的距离）的单摆慢。
+    杆长记作$L$，质量记作$m$。细杆对端点的转动惯量是${I=\frac13mL^2}$，质心在中点，${d=\frac L2}$。
+
+    $$
+    T=2\pi\sqrt{\frac I{mgd}}=2\pi\sqrt{\frac{2L}{3g}}\approx1.64\,\mathrm s .
+    $$
+
+    它和摆长${\frac23L\approx0.667\,\mathrm m}$的单摆一样快。质心离轴只有$0.50\,\mathrm m$，可是杆比摆长$0.50\,\mathrm m$的单摆慢。
 
 - id: p4
   tier: medium
   statement: |
-    摆长$2.00\,\mathrm m$的单摆，$g$取$9.80\,\mathrm{m/s^2}$，振幅$20^\circ$。按$T\approx T_0\bigl(1+\frac{\theta_0^2}{16}\bigr)$估计，它的周期比小角度的周期$T_0$长多少毫秒？结果保留三位有效数字。
+    单摆的摆长是$2.00\,\mathrm m$，振幅是$20^\circ$。按${T\approx T_0\bigl(1+\frac{\theta_0^2}{16}\bigr)}$估计，它的周期比小角度的周期$T_0$长多少毫秒？$g$取$9.80\,\mathrm{m/s^2}$，结果保留三位有效数字。
   answer:
     type: number
     value: 2*pi*sqrt(2/9.8)*(pi/9)^2/16*1000
@@ -79,31 +109,93 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      多出的部分是$T_0\cdot\frac{\theta_0^2}{16}$，$\theta_0$要用弧度。
+      多出来的是哪一项？式子里的$\theta_0$用什么单位？
     - |
-      $T_0=2\pi\sqrt{\frac{2.00}{9.80}}$，$\theta_0=20^\circ=\frac\pi9$。
+      多出来的是$T_0\cdot\frac{\theta_0^2}{16}$，$\theta_0$要用弧度。
+
+      ${T_0=2\pi\sqrt{\frac{2.00}{9.80}}\,\mathrm s}$，${\theta_0=20^\circ=\frac\pi9}$。
     - |
-      $T_0\approx2.838\,\mathrm s$，$\frac{\theta_0^2}{16}=\frac{0.3491^2}{16}\approx0.00762$，多出约$2.838\times0.00762\,\mathrm s\approx21.6\,\mathrm{ms}$。
+      ${T_0\approx2.838\,\mathrm s}$，${\frac{\theta_0^2}{16}=\frac{0.3491^2}{16}\approx0.007615}$。多出来的是
+
+      $$
+      2.838\times0.007615\,\mathrm s\approx0.0216\,\mathrm s=21.6\,\mathrm{ms} .
+      $$
+
+      填 21.6。
   solution: |
-    $T_0=2\pi\sqrt{\frac{2.00}{9.80}}\approx2.838\,\mathrm s$，$\theta_0=\frac\pi9\approx0.349$，$T-T_0\approx T_0\frac{\theta_0^2}{16}\approx21.6\,\mathrm{ms}$。一天约$3.0\times10^4$个周期，这样的钟若按小角度的周期校准，一天会慢约$11$分钟：振幅不能随便变。
+    ${T_0=2\pi\sqrt{\frac{2.00}{9.80}}\,\mathrm s\approx2.838\,\mathrm s}$，${\theta_0=\frac\pi9\approx0.3491}$，所以
+
+    $$
+    T-T_0\approx T_0\,\frac{\theta_0^2}{16}\approx21.6\,\mathrm{ms} .
+    $$
+
+    看上去微不足道。可是一天约有$3.0\times10^4$个周期，这样的钟若按小角度的周期校准，一天要慢约 11 分钟。所以摆钟的振幅不能随便变。
 
 - id: p5
   tier: hard
   statement: |
-    由讲解里的周期公式推出$T\approx T_0\bigl(1+\frac{\theta_0^2}{16}\bigr)$。
+    由讲解里的周期公式推出${T\approx T_0\bigl(1+\frac{\theta_0^2}{16}\bigr)}$。
 
-    （1）把$\cos\theta-\cos\theta_0$展开到四次项，证明$\frac1{\sqrt{\cos\theta-\cos\theta_0}}\approx\frac{\sqrt2}{\sqrt{\theta_0^2-\theta^2}}\Bigl(1+\frac{\theta_0^2+\theta^2}{24}\Bigr)$。
+    （1）把$\cos\theta-\cos\theta_0$展开到四次项，证明
 
-    （2）用求导验证$\int_0^{\theta_0}\frac{\dd\theta}{\sqrt{\theta_0^2-\theta^2}}=\frac\pi2$，$\int_0^{\theta_0}\frac{\theta^2\,\dd\theta}{\sqrt{\theta_0^2-\theta^2}}=\frac{\pi\theta_0^2}4$。
+    $$
+    \frac1{\sqrt{\cos\theta-\cos\theta_0}}\approx\frac{\sqrt2}{\sqrt{\theta_0^2-\theta^2}}\Bigl(1+\frac{\theta_0^2+\theta^2}{24}\Bigr) .
+    $$
+
+    （2）用求导验证
+
+    $$
+    \int_0^{\theta_0}\frac{\dd\theta}{\sqrt{\theta_0^2-\theta^2}}=\frac\pi2,\qquad \int_0^{\theta_0}\frac{\theta^2\,\dd\theta}{\sqrt{\theta_0^2-\theta^2}}=\frac{\pi\theta_0^2}4 .
+    $$
 
     （3）代入周期公式，得出$\frac1{16}$。
   hints:
     - |
-      $\cos x=1-\frac{x^2}2+\frac{x^4}{24}+o(x^4)$。$\cos\theta-\cos\theta_0=\frac{\theta_0^2-\theta^2}2-\frac{\theta_0^4-\theta^4}{24}+\cdots$，提出$\frac{\theta_0^2-\theta^2}2$。
+      （1）${\cos x=1-\frac{x^2}2+\frac{x^4}{24}+o(x^4)}$。把两个余弦都展开，相减，提出$\frac{\theta_0^2-\theta^2}2$。
     - |
-      $\theta_0^4-\theta^4=(\theta_0^2-\theta^2)(\theta_0^2+\theta^2)$；$(1-u)^{-1/2}\approx1+\frac u2$。两个原函数是$\arcsin\frac\theta{\theta_0}$和$\frac{\theta_0^2}2\arcsin\frac\theta{\theta_0}-\frac\theta2\sqrt{\theta_0^2-\theta^2}$。
+      （1）${\theta_0^4-\theta^4=(\theta_0^2-\theta^2)(\theta_0^2+\theta^2)}$。$u$很小时，${(1-u)^{-1/2}\approx1+\frac u2}$。
+
+      （2）第一个原函数是$\arcsin\frac\theta{\theta_0}$。第二个是
+
+      $$
+      \frac{\theta_0^2}2\arcsin\frac\theta{\theta_0}-\frac\theta2\sqrt{\theta_0^2-\theta^2} .
+      $$
     - |
-      （1）$\cos\theta-\cos\theta_0\approx\frac{\theta_0^2-\theta^2}2\bigl(1-\frac{\theta_0^2+\theta^2}{12}\bigr)$，取$-\frac12$次方得结论。（2）对两个原函数求导，分别得$\frac1{\sqrt{\theta_0^2-\theta^2}}$和$\frac{\theta^2}{\sqrt{\theta_0^2-\theta^2}}$，代上下限得$\frac\pi2$和$\frac{\pi\theta_0^2}4$。（3）$T\approx4\sqrt{\frac l{2g}}\cdot\sqrt2\Bigl[\frac\pi2+\frac1{24}\bigl(\theta_0^2\cdot\frac\pi2+\frac{\pi\theta_0^2}4\bigr)\Bigr]=2\pi\sqrt{\frac lg}\Bigl(1+\frac{\theta_0^2}{16}\Bigr)$。
+      （1）展开、相减，再提出公因子：
+
+      $$
+      \begin{aligned}
+      \cos\theta-\cos\theta_0&\approx\frac{\theta_0^2-\theta^2}2-\frac{\theta_0^4-\theta^4}{24}\\
+      &=\frac{\theta_0^2-\theta^2}2\Bigl(1-\frac{\theta_0^2+\theta^2}{12}\Bigr) .
+      \end{aligned}
+      $$
+
+      取$-\frac12$次方。括号那一部分，用${(1-u)^{-1/2}\approx1+\frac u2}$，变成$1+\frac{\theta_0^2+\theta^2}{24}$。前面的因子变成$\frac{\sqrt2}{\sqrt{\theta_0^2-\theta^2}}$。这就是要证的。
+
+      （2）第一个原函数求导，得
+
+      $$
+      \frac1{\theta_0}\cdot\frac1{\sqrt{1-\theta^2/\theta_0^2}}=\frac1{\sqrt{\theta_0^2-\theta^2}} .
+      $$
+
+      第二个原函数求导，得
+
+      $$
+      \frac{\theta_0^2}{2\sqrt{\theta_0^2-\theta^2}}-\frac12\sqrt{\theta_0^2-\theta^2}+\frac{\theta^2}{2\sqrt{\theta_0^2-\theta^2}}=\frac{\theta^2}{\sqrt{\theta_0^2-\theta^2}} .
+      $$
+
+      被积函数在$\theta_0$处无界，但两个原函数在$[0,\theta_0]$上都连续，所以可以直接代上下限。两个原函数在下限都是零。在上限，${\arcsin1=\frac\pi2}$，根号是零，依次得到$\frac\pi2$和$\frac{\pi\theta_0^2}4$。
+
+      （3）把（1）代进周期公式。系数是${4\sqrt{\frac l{2g}}\cdot\sqrt2=4\sqrt{\frac lg}}$，于是
+
+      $$
+      \begin{aligned}
+      T&\approx4\sqrt{\frac lg}\Bigl[\frac\pi2\Bigl(1+\frac{\theta_0^2}{24}\Bigr)+\frac1{24}\cdot\frac{\pi\theta_0^2}4\Bigr]\\
+      &=2\pi\sqrt{\frac lg}\Bigl(1+\frac{\theta_0^2}{24}+\frac{\theta_0^2}{48}\Bigr) .
+      \end{aligned}
+      $$
+
+      ${\frac1{24}+\frac1{48}=\frac1{16}}$，所以${T\approx T_0\bigl(1+\frac{\theta_0^2}{16}\bigr)}$。略去的项，大小是$\theta_0^4$的量级。
   reference: |
     （1）$\cos\theta-\cos\theta_0=\frac{\theta_0^2-\theta^2}2-\frac{\theta_0^4-\theta^4}{24}+\cdots=\frac{\theta_0^2-\theta^2}2\Bigl(1-\frac{\theta_0^2+\theta^2}{12}+\cdots\Bigr)$。取$-\frac12$次方，$(1-u)^{-1/2}\approx1+\frac u2$，得$\frac{\sqrt2}{\sqrt{\theta_0^2-\theta^2}}\bigl(1+\frac{\theta_0^2+\theta^2}{24}\bigr)$。略去的是$\theta_0^4$量级的相对修正。
 
@@ -114,27 +206,63 @@
 - id: p6
   tier: hard
   statement: |
-    复摆的周期$T(d)=2\pi\sqrt{\frac{I_{\mathrm C}+md^2}{mgd}}$随转轴到质心的距离$d$变化。记$I_{\mathrm C}=mk^2$。
+    复摆小角度摆动的周期${T(d)=2\pi\sqrt{\frac{I_{\mathrm C}+md^2}{mgd}}}$，随转轴到质心的距离$d$变化。转轴的方向不变，记${I_{\mathrm C}=mk^2}$，${k>0}$。
 
-    （1）证明$d=k$时周期最短，并求最短周期。
+    （1）证明${d=k}$时周期最短，并求最短周期。
 
-    （2）证明质心两侧距离为$d_1$、$d_2$的两根转轴，只要$d_1d_2=k^2$，周期就相同，而且这个周期等于摆长为$d_1+d_2$的单摆的周期。
+    （2）质心两侧各有一根转轴，到质心的距离是$d_1$和$d_2$。证明只要${d_1d_2=k^2}$，绕两根轴摆的周期就相同，而且等于摆长为$d_1+d_2$的单摆的周期。
+
+    1817 年，凯特（Henry Kater）用来测$g$的可倒摆（reversible pendulum），靠的就是第（2）问。
   hints:
     - |
-      $T^2\propto\frac{k^2}d+d$，求它的最小值。
+      代入${I_{\mathrm C}=mk^2}$，看$T^2$和$d$的什么式子成正比。求它的最小值。
     - |
-      $d_1d_2=k^2$时，$\frac{k^2}{d_1}+d_1=d_2+d_1=\frac{k^2}{d_2}+d_2$。
+      $T^2$和$\frac{k^2}d+d$成正比。
+
+      （2）${d_1d_2=k^2}$时，$\frac{k^2}{d_1}$等于什么？
     - |
-      （1）$f(d)=\frac{k^2}d+d\ge2k$，$d=k$时取等号，$T_{\min}=2\pi\sqrt{\frac{2k}g}$。（2）$T(d)^2=\frac{4\pi^2}g\bigl(\frac{k^2}d+d\bigr)$；$d_1d_2=k^2$时$\frac{k^2}{d_1}+d_1=d_1+d_2=\frac{k^2}{d_2}+d_2$，两个周期都是$2\pi\sqrt{\frac{d_1+d_2}g}$，正是摆长$d_1+d_2$的单摆。
+      （1）代入${I_{\mathrm C}=mk^2}$，约去$m$：
+
+      $$
+      T(d)^2=\frac{4\pi^2}g\Bigl(\frac{k^2}d+d\Bigr) .
+      $$
+
+      ${\frac{k^2}d+d-2k=\frac{(d-k)^2}d\ge0}$，${d=k}$时取等号。所以${d=k}$时周期最短，
+
+      $$
+      T_{\min}=2\pi\sqrt{\frac{2k}g} .
+      $$
+
+      轴离质心太近，重力的力矩太小。轴离得太远，摆长太长。两头都慢，中间有个最快的位置。
+
+      （2）${d_1d_2=k^2}$时，${\frac{k^2}{d_1}=d_2}$，${\frac{k^2}{d_2}=d_1}$。所以
+
+      $$
+      \frac{k^2}{d_1}+d_1=d_1+d_2=\frac{k^2}{d_2}+d_2 .
+      $$
+
+      两个周期都是$2\pi\sqrt{\frac{d_1+d_2}g}$，正是摆长为$d_1+d_2$的单摆的周期。
+
+      凯特的摆两头各有一根轴，两根轴和质心在同一平面里，到质心的距离不相等。他调节摆上的重物，直到绕两根轴摆的周期一样。这时${\frac{k^2}{d_1}+d_1=\frac{k^2}{d_2}+d_2}$，移项得
+
+      $$
+      (d_1-d_2)\Bigl(1-\frac{k^2}{d_1d_2}\Bigr)=0 .
+      $$
+
+      ${d_1\ne d_2}$，所以${d_1d_2=k^2}$，用得上（2）。$d_1+d_2$就是两根轴的距离，用尺子一量就知道。再量出周期，就算得出$g$。
+
+      质心的准确位置和转动惯量，都不用知道。这两个量恰恰很难量准。
   reference: |
     （1）$T^2=\frac{4\pi^2}g\Bigl(\frac{k^2}d+d\Bigr)$。$f(d)=\frac{k^2}d+d$，$f'(d)=1-\frac{k^2}{d^2}$，$d=k$时为零，$f''>0$，取最小值$2k$（也可由均值不等式）。所以$d=k$时周期最短，$T_{\min}=2\pi\sqrt{\frac{2k}g}$；$d\to0$或$d\to\infty$时周期都趋于无穷。
 
-    （2）$d_1d_2=k^2$时$\frac{k^2}{d_1}=d_2$，$f(d_1)=d_1+d_2$；同样$f(d_2)=d_2+d_1$。所以两根轴的周期相等，都是$2\pi\sqrt{\frac{d_1+d_2}g}$，和摆长$d_1+d_2$（两根轴之间的距离）的单摆相同。这就是可倒摆测$g$的原理：调到两根轴的周期相同，量出两轴的距离和周期，就得到$g$，不必知道$I_{\mathrm C}$和质心的准确位置。
+    （2）$d_1d_2=k^2$时$\frac{k^2}{d_1}=d_2$，$f(d_1)=d_1+d_2$；同样$f(d_2)=d_2+d_1$。所以两根轴的周期相等，都是$2\pi\sqrt{\frac{d_1+d_2}g}$，和摆长$d_1+d_2$的单摆相同。
+
+    可倒摆测$g$：两根轴在质心两侧，和质心共面，到质心的距离不相等。调到两根轴的周期相同，由$f(d_1)=f(d_2)$和$d_1\ne d_2$得$d_1d_2=k^2$，量出两轴的距离$d_1+d_2$和周期，就得到$g$，不必知道$I_{\mathrm C}$和质心的准确位置。$d_1=d_2$时周期也相同，但两轴的距离$2d_1$一般不是等效摆长，由它算不出$g$，所以要排除。题目没有问这一段，学生不写不扣分。
 
 - id: p7
   tier: thinking
   statement: |
-    单摆的振幅变大，周期变长；而简谐运动那一节第 7 题里受$F=-cx^3$的质点，振幅变大，周期变短。
+    单摆的振幅变大，周期变长。可是[简谐运动](lesson:physics.oscillations-waves.simple-harmonic-motion)第 7 题里，受${F=-cx^3}$的质点，振幅变大，周期反而变短。
 
     （1）从回复力看，为什么单摆的周期随振幅变长？
 
@@ -143,35 +271,83 @@
     （3）有没有可能设计一个摆，让它的周期在大振幅时也不变？
   hints:
     - |
-      单摆的回复力矩是$-mgl\sin\theta$，和线性的$-mgl\theta$比，大角度时谁大？
+      单摆的回复力矩是$-mgl\sin\theta$，和线性的$-mgl\theta$比，摆角大时谁大？
     - |
-      回复力比线性的弱，振子偏得远时被拉回得慢；比线性的强呢？
+      设想振幅加倍，路也加倍。要让时间不变，对应的每一处，速度得加倍，力也得加倍。单摆的力矩加倍了吗？$-cx^3$呢？
+
+      （3）小球不一定要沿圆弧走。沿一条曲线走时，沿曲线的回复力要怎样随路程变化，周期才和振幅无关？
     - |
-      （1）$\sin\theta<\theta$，大角度时回复力矩比线性的弱，拉回得慢，周期变长。（2）回复力随偏离增长得比线性快（变「硬」），像$-kx-cx^3$，周期就随振幅变短。（3）可以：让摆球不走圆弧，而走一条特别的曲线，即摆线（cycloid），使沿曲线的回复力正好和沿曲线走过的路程成正比，周期就和振幅完全无关。
+      （1）和振幅小的摆动比较。振幅加倍，对应的每一处，摆角都加倍。力矩要是也加倍，速度就跟着加倍，路长一倍，时间不变。线性的回复力就是这样。
+
+      单摆的力矩正比于$\sin\theta$，而
+
+      $$
+      \sin2\theta=2\sin\theta\cos\theta<2\sin\theta\qquad(0<\theta\le\tfrac\pi2) .
+      $$
+
+      力矩加不到一倍，速度也就加不到一倍。路长了一倍，速度没跟上，周期就变长。振幅放大别的倍数，道理也一样。
+
+      （2）反过来，偏离加倍时，力加得比一倍多，周期就变短。也就是说，回复力随偏离增长得比成正比更快，弹簧越拉越「硬」。例如${F=-kx-cx^3}$，$k$、$c$都是正的。只有$-cx^3$一项时也是这样，偏离加倍，力变为 8 倍。
+
+      （3）可以。要让周期完全不随振幅变，只要沿路径的回复力始终和沿路径离开最低点的路程$s$成正比。圆弧做不到，换一条曲线就行。
+
+      1659 年，惠更斯（Christiaan Huygens）发现，这条曲线是倒过来的[摆线](lesson:math.calculus.parametric-curves#def-cycloid)（cycloid）。设滚动的圆半径是$a$，从最低点量起，
+
+      $$
+      x=a(\alpha+\sin\alpha),\qquad y=a(1-\cos\alpha) .
+      $$
+
+      由弧长公式，${\dd s=2a\cos\frac\alpha2\,\dd\alpha}$，所以${s=4a\sin\frac\alpha2}$。高度${y=2a\sin^2\frac\alpha2=\frac{s^2}{8a}}$。
+
+      于是重力势能是$\frac{mg}{8a}s^2$，和弹簧的$\frac12kx^2$一个样子，相当于${k=\frac{mg}{4a}}$。沿曲线的运动是严格的简谐运动，周期是$4\pi\sqrt{\frac ag}$，只要不走出这一拱，振幅多大都一样。
+
+      惠更斯把吊小球的线挂在两片挡板之间，挡板也弯成摆线的形状。摆动时线贴上挡板，小球就沿摆线走。实际做起来麻烦，摩擦也大。后来的摆钟还是用小而稳定的振幅。
   reference: |
-    （1）$\ddot\theta=-\frac gl\sin\theta$，$\sin\theta<\theta$（$0<\theta<\pi$），偏得越远，回复力矩比线性近似弱得越多，摆在两端附近被拉回得慢，周期变长；$\theta_0\to\pi$时周期趋于无穷。
+    （1）$\ddot\theta=-\frac gl\sin\theta$，$\sin\theta<\theta$（$0<\theta<\pi$），偏得越远，回复力矩比线性近似弱得越多，摆在两端附近被拉回得慢，周期变长；$\theta_0\to\pi$时周期趋于无穷。更仔细的说法：对应位置的速度平方正比于从那里到端点的力矩积分，振幅乘$\lambda>1$时$\sin\lambda\theta<\lambda\sin\theta$（$\lambda\theta\le\pi$），速度增加不到$\lambda$倍。
 
     （2）回复力随偏离增长得比一次方快（「变硬」的弹簧，如$F=-kx-cx^3$，$c>0$）时，大振幅下拉回得更猛，周期变短；比一次方慢（「变软」）时周期变长，单摆属于后者。
 
-    （3）可以。周期与振幅无关，要求沿运动路径的回复力和路径上的位移严格成正比。让摆球沿摆线运动（惠更斯的摆线摆，在摆线形的挡板之间摆动），沿弧长$s$的方程正好是$\ddot s=-\frac g{4a}s$，不论振幅都是简谐运动。这叫等时摆；实际的摆钟更常用的办法是把振幅控制得小而稳定。
+    （3）可以。周期与振幅无关，要求沿运动路径的回复力和路径上的位移严格成正比。让摆球沿摆线运动（惠更斯的摆线摆，在摆线形的挡板之间摆动），沿弧长$s$的方程正好是$\ddot s=-\frac g{4a}s$，不论振幅都是简谐运动。这叫等时摆；实际的摆钟更常用的办法是把振幅控制得小而稳定。学生只要说出「让沿路径的回复力和路程成正比」就算对，不要求知道是摆线。
 
 - id: p8
   tier: thinking
   statement: |
-    讲解里的周期公式在$\theta_0\to\pi$时会怎样？
+    用质量不计的硬杆做成单摆，悬点光滑，空气的影响不计。它的振幅$\theta_0$可以接近$\pi$。讲解里的周期公式在${\theta_0\to\pi}$时会怎样？
 
-    （1）$\theta_0=\pi$时，被积函数在$\theta\to\pi$附近像$(\pi-\theta)$的几次方？积分还收敛吗？
+    （1）${\theta_0=\pi}$时，被积函数在${\theta\to\pi}$附近像$(\pi-\theta)$的几次方？积分还收敛吗？
 
     （2）这在物理上对应什么运动？
 
-    （3）为什么$0<\theta_0<\pi$时积分收敛，到了$\theta_0=\pi$就不行了？
+    （3）为什么${0<\theta_0<\pi}$时积分收敛，到了${\theta_0=\pi}$就不行了？
   hints:
     - |
-      $\theta_0=\pi$时$\cos\theta-\cos\theta_0=1+\cos\theta$。$\theta$接近$\pi$时，$1+\cos\theta$约等于什么？
+      ${\theta_0=\pi}$时，${\cos\theta-\cos\theta_0=1+\cos\theta}$。$\theta$接近$\pi$时，$1+\cos\theta$约等于什么？
     - |
-      $1+\cos\theta=2\cos^2\frac\theta2\approx\frac{(\pi-\theta)^2}2$，被积函数约为$\frac{\sqrt2}{\pi-\theta}$，和$\frac1x$同阶。
+      ${1+\cos\theta=2\cos^2\frac\theta2\approx\frac{(\pi-\theta)^2}2}$，被积函数约为$\frac{\sqrt2}{\pi-\theta}$。它和哪个幂函数同阶？
+
+      （2）摆的能量正好够它到哪里？到了那里速度是多少？
+
+      （3）比较折回点受的力矩：${\theta_0<\pi}$时是零吗？${\theta_0=\pi}$时呢？
     - |
-      （1）被积函数和$(\pi-\theta)^{-1}$同阶，由无界函数反常积分的结论（$p\ge1$发散），积分发散，周期趋于无穷。（2）摆正好有能量到达正上方，在那里速度趋于零，要用无穷长的时间才爬上去；正上方也是一个平衡位置，只是稍一偏离就会倒下来。（3）$\theta_0<\pi$时折回点不是平衡位置，$\cos\theta-\cos\theta_0$在那里一阶为零，被积函数像$(\theta_0-\theta)^{-1/2}$；$\theta_0=\pi$时折回点是平衡位置，力也为零，差变成二阶小量，被积函数像$(\pi-\theta)^{-1}$。
+      （1）记${u=\pi-\theta}$。${1+\cos\theta=2\cos^2\frac\theta2=2\sin^2\frac u2}$，$u$很小时约为$\frac{u^2}2$。所以被积函数约为$\frac{\sqrt2}u$，像$(\pi-\theta)$的$-1$次方。
+
+      由[无界函数的反常积分](lesson:math.calculus.improper-unbounded#thm-power-unbounded)，$\frac1{u^p}$在${p\ge1}$时发散。这里${p=1}$，积分发散，周期趋于无穷。
+
+      （2）摆从最低点出发，能量正好够它到正上方，到那里速度为零。由能量守恒，它接近顶点时
+
+      $$
+      \dot\theta=\sqrt{\frac{2g}l}\sqrt{1+\cos\theta}\approx\sqrt{\frac gl}\,(\pi-\theta) .
+      $$
+
+      离顶点还有多远，就按同样的比例走多快。每过同样长的一段时间，剩下的角度只缩小同样的倍数，所以永远剩一点。它越爬越慢，要无穷长的时间才到得了顶。
+
+      正上方也是一个平衡位置，摆正好放在那里可以不动。但它不稳定，稍一偏离，就会倒下来。
+
+      （3）看折回点附近，$\cos\theta-\cos\theta_0$怎样趋于零。
+
+      ${0<\theta_0<\pi}$时，它约为$\sin\theta_0\,(\theta_0-\theta)$，是一阶小量。被积函数像$(\theta_0-\theta)^{-1/2}$，${p=\frac12<1}$，收敛。物理上，折回点的力矩$mgl\sin\theta_0$不是零，摆在那里停一瞬，马上就被拉回来。
+
+      ${\theta_0=\pi}$时，${\sin\theta_0=0}$，一阶的项没有了，剩下二阶小量。被积函数像$(\pi-\theta)^{-1}$，发散。物理上，折回点就是平衡位置，力矩为零。摆越靠近它，拉它回去的力矩越小，没有什么催它折回。
   reference: |
     （1）$\theta_0=\pi$时$\cos\theta-\cos\theta_0=1+\cos\theta=2\cos^2\frac\theta2$。$\theta=\pi-u$时$\cos\frac\theta2=\sin\frac u2\approx\frac u2$，所以$1+\cos\theta\approx\frac{u^2}2$，被积函数约为$\frac{\sqrt2}u$。由$\int_0^1\frac{\dd x}{x^p}$在$p\ge1$时发散，周期积分发散，$T\to\infty$。
 

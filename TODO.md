@@ -85,8 +85,6 @@
 
 #### 振动与波
 
-- `content/physics/oscillations-waves/reflection-transmission/problems.yaml:150`：第 7 题参考解答「小几千倍」不合倍数的写法（plan.md:273）；记在 plan.md:1867、2022（批次 25）
-- `content/physics/oscillations-waves/gas-sound-speed/lesson.md:51`：「一般物质的两种体积模量之比也是比热容比，这里不证」；可加「证明见[麦克斯韦关系]第 5 题」；记在 plan.md:2008（批次 25）
 - `content/physics/oscillations-waves/standing-waves/lesson.md:34`：「射来的波」没写「简谐」；改成「射来的简谐波」，`minutes` 不变；记在 plan.md:2840（批次 27）
 
 ## 写代码的待办

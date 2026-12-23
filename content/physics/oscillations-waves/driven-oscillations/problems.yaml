@@ -7,18 +7,24 @@
     value: 25
   hints:
     - |
-      $Q=\frac{\omega_0}\gamma$，先分别求$\omega_0$和$\gamma$。
+      品质因数由哪两个量相除得到？先把它们分别求出来。
     - |
-      $\omega_0=\sqrt{\frac km}$，$\gamma=\frac bm$。
+      ${Q=\frac{\omega_0}\gamma}$，其中${\omega_0=\sqrt{\frac km}}$，${\gamma=\frac bm}$。
     - |
-      $\omega_0=\sqrt{\frac{200}{0.50}}=20\,\mathrm{rad/s}$，$\gamma=\frac{0.40}{0.50}=0.80\,\mathrm{s^{-1}}$，$Q=\frac{20}{0.80}=25$。
+      $$
+      \omega_0=\sqrt{\frac{200}{0.50}}=20\,\mathrm{rad/s},\qquad \gamma=\frac{0.40}{0.50}=0.80\,\mathrm{s^{-1}} .
+      $$
+
+      所以${Q=\frac{20}{0.80}=25}$。填 25。
   solution: |
-    $\omega_0=20\,\mathrm{rad/s}$，$\gamma=0.80\,\mathrm{s^{-1}}$，$Q=\frac{\omega_0}\gamma=25$。也可以写成$Q=\frac{\sqrt{mk}}b$。共振时的振幅是静态位移的 25 倍，平均功率的共振峰宽$\Delta\omega=0.80\,\mathrm{rad/s}$。
+    ${\omega_0=20\,\mathrm{rad/s}}$，${\gamma=0.80\,\mathrm{s^{-1}}}$，所以${Q=\frac{\omega_0}\gamma=25}$。也可以直接写成${Q=\frac{\sqrt{mk}}b}$。
+
+    驱动角频率等于$\omega_0$时，振幅是静态位移的 25 倍。平均功率的共振峰，在半高处只有$0.80\,\mathrm{rad/s}$宽。
 
 - id: p2
   tier: easy
   statement: |
-    阻尼振子受驱动力$F_0\cos\omega t$，已经到了稳态。下面哪些说法正确？
+    阻尼振子受驱动力${F=F_0\cos\omega t}$，已经到了稳态。阻尼不大，${\gamma<\omega_0}$。下面哪些说法正确？
   answer:
     type: choice
     multiple: true
@@ -28,7 +34,7 @@
       - |
         阻尼越小，平均功率的共振峰越宽
       - |
-        $\omega$都远大于$\omega_0$时，驱动角频率加倍，稳态振幅约变为原来的$\frac14$
+        $\omega$已经远大于$\omega_0$，再把驱动角频率加倍，稳态振幅约变为原来的$\frac14$
       - |
         稳态的角频率介于驱动角频率和振子的固有角频率之间
       - |
@@ -36,18 +42,34 @@
     value: [1, 3, 5]
   hints:
     - |
-      看稳态振幅、相位在$\omega\ll\omega_0$、$\omega\gg\omega_0$、$\omega=\omega_0$时的极限，以及半功率宽度$\Delta\omega=\gamma$。
+      A、C、E 看稳态的振幅和相位在三种情形下各是多少。B 看半功率的宽度由什么定。D 看稳态是怎样的一个解。
     - |
-      $\omega\gg\omega_0$时$A\approx\frac{F_0}{m\omega^2}$；$\omega=\omega_0$时位移落后$\frac\pi2$，速度又比位移超前$\frac\pi2$。
+      $\omega$很大时，振幅约是$\frac{F_0}{m\omega^2}$。
+
+      ${\omega=\omega_0}$时，位移落后驱动力$\frac\pi2$。速度和位移的相位又差多少？
     - |
-      A 对：$A\approx\frac{F_0}k$、$\delta\approx0$；B 错：$\Delta\omega=\gamma$，阻尼越小越窄。C 对：$A\propto\frac1{\omega^2}$；D 错：稳态的角频率就是驱动角频率。E 对：速度的相位是$-\frac\pi2+\frac\pi2=0$。
+      A 对：${A\approx\frac{F_0}k}$，${\delta\approx0}$。
+
+      B 错：峰宽${\Delta\omega=\gamma}$，阻尼越小，峰越窄。
+
+      C 对：振幅约和$\frac1{\omega^2}$成正比，$\omega$加倍，振幅约变为$\frac14$。
+
+      D 错：稳态的角频率就是驱动角频率。
+
+      E 对：位移落后$\frac\pi2$，速度又比位移超前$\frac\pi2$，正好和驱动力同相。所以选 A、C、E。
   solution: |
-    选 A、C、E。$\omega\ll\omega_0$时弹簧的力和驱动力平衡，$x\approx\frac Fk$，同相；$\Delta\omega=\gamma$，阻尼小，峰窄；$\omega\gg\omega_0$时惯性为主，$A\approx\frac{F_0}{m\omega^2}$，$\omega$加倍振幅约变$\frac14$；$\omega=\omega_0$时位移落后$\frac\pi2$，速度超前位移$\frac\pi2$，正好和驱动力同相，这时吸收的功率最大。稳态的频率总等于驱动力的频率。
+    选 A、C、E。
+
+    - A 对：驱动力变得很慢，弹簧的力随时和它平衡，${x\approx\frac Fk}$。
+    - B 错：${\Delta\omega=\gamma}$，阻尼小，峰就窄。
+    - C 对：这时惯性为主，${A\approx\frac{F_0}{m\omega^2}}$，$\omega$加倍，振幅约变为$\frac14$。
+    - D 错：稳态的角频率总等于驱动角频率。
+    - E 对：位移落后驱动力$\frac\pi2$，速度比位移超前$\frac\pi2$。这时力总顺着速度推，吸收的平均功率最大。
 
 - id: p3
   tier: medium
   statement: |
-    质量$0.10\,\mathrm{kg}$的物块连在劲度系数$40\,\mathrm{N/m}$的弹簧上，阻尼系数$0.20\,\mathrm{kg/s}$，受驱动力$0.20\cos25t$（单位$\mathrm N$，$t$以秒计）。求稳态振幅（以厘米为单位），结果保留三位有效数字。
+    质量$0.10\,\mathrm{kg}$的物块连在劲度系数$40\,\mathrm{N/m}$的弹簧上，阻尼系数是$0.20\,\mathrm{kg/s}$。它受驱动力$0.20\cos25t$（单位$\mathrm N$，$t$以秒计）。求稳态振幅（以厘米为单位），结果保留三位有效数字。
   answer:
     type: number
     value: 200/sqrt(53125)
@@ -56,13 +78,29 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      先求$\omega_0$、$\gamma$、$\frac{F_0}m$，再代进稳态振幅的式子。
+      先求$\omega_0$、$\gamma$和$\frac{F_0}m$，再代进稳态振幅的式子。
     - |
-      $\omega_0=20\,\mathrm{rad/s}$，$\gamma=2.0\,\mathrm{s^{-1}}$，$\frac{F_0}m=2.0\,\mathrm{m/s^2}$，$\omega=25\,\mathrm{rad/s}$。
+      $$
+      \omega_0=20\,\mathrm{rad/s},\qquad \gamma=2.0\,\mathrm{s^{-1}},\qquad \frac{F_0}m=2.0\,\mathrm{m/s^2} .
+      $$
+
+      驱动角频率是$25\,\mathrm{rad/s}$。
     - |
-      $\omega_0^2-\omega^2=-225$，$\gamma\omega=50$，$\sqrt{225^2+50^2}=\sqrt{53125}\approx230.5$，$A=\frac{2.0}{230.5}\,\mathrm m\approx0.868\,\mathrm{cm}$。
+      ${\omega_0^2-\omega^2=400-625=-225}$，${\gamma\omega=50}$，单位都是$\mathrm{s^{-2}}$。
+
+      $$
+      A=\frac{2.0}{\sqrt{225^2+50^2}}\,\mathrm m\approx\frac{2.0}{230.5}\,\mathrm m\approx0.868\,\mathrm{cm} .
+      $$
+
+      填 0.868。
   solution: |
-    $\omega_0=\sqrt{\frac{40}{0.10}}=20\,\mathrm{rad/s}$，$\gamma=2.0\,\mathrm{s^{-1}}$，$\frac{F_0}m=2.0\,\mathrm{m/s^2}$。$A=\frac{2.0}{\sqrt{(400-625)^2+(2.0\times25)^2}}=\frac{2.0}{\sqrt{53125}}\,\mathrm m\approx0.868\,\mathrm{cm}$。驱动角频率高于固有角频率，位移落后驱动力$\delta=\pi-\arctan\frac{50}{225}\approx2.92$，接近反相。
+    ${\omega_0=\sqrt{\frac{40}{0.10}}=20\,\mathrm{rad/s}}$，${\gamma=2.0\,\mathrm{s^{-1}}}$，${\frac{F_0}m=2.0\,\mathrm{m/s^2}}$。
+
+    $$
+    A=\frac{2.0}{\sqrt{(400-625)^2+(2.0\times25)^2}}\,\mathrm m=\frac{2.0}{\sqrt{53125}}\,\mathrm m\approx0.868\,\mathrm{cm} .
+    $$
+
+    驱动角频率高于固有角频率。位移落后驱动力${\delta=\pi-\arctan\frac{50}{225}\approx2.92}$，接近反相：力往右推时，物块多半在左边。
 
 - id: p4
   tier: medium
@@ -74,31 +112,77 @@
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      振幅按$e^{-\gamma t/2}$衰减，先由衰减求$\gamma$。
+      自由振动的振幅怎样衰减？由它先求$\gamma$。
     - |
-      $\frac\gamma2\times2.0\,\mathrm s=1$，$\gamma=1.0\,\mathrm{s^{-1}}$；$\omega_0=2\pi\times440\,\mathrm{rad/s}$。
+      振幅按$e^{-\gamma t/2}$衰减，所以${\frac\gamma2\times2.0\,\mathrm s=1}$。阻尼很弱，${\omega_0\approx2\pi\times440\,\mathrm{rad/s}}$。
     - |
-      $Q=\frac{\omega_0}\gamma=\frac{2\pi\times440}{1.0}\approx2.76\times10^3$。
+      ${\gamma=1.0\,\mathrm{s^{-1}}}$，所以
+
+      $$
+      Q=\frac{\omega_0}\gamma=\frac{2\pi\times440}{1.0}\approx2.76\times10^3 .
+      $$
+
+      填 2760。
   solution: |
-    $e^{-\gamma t/2}=e^{-1}$在$t=2.0\,\mathrm s$时成立，$\gamma=1.0\,\mathrm{s^{-1}}$。阻尼很弱，$\omega_0\approx2\pi\times440\,\mathrm{rad/s}$，$Q=\frac{\omega_0}\gamma\approx2.76\times10^3$。共振峰的半高宽只有$\Delta f=\frac\gamma{2\pi}\approx0.16\,\mathrm{Hz}$：频率偏差一两赫兹的声音就几乎激不起它的共振。
+    ${t=2.0\,\mathrm s}$时${e^{-\gamma t/2}=e^{-1}}$，所以${\gamma=1.0\,\mathrm{s^{-1}}}$。阻尼很弱，${\omega_0\approx2\pi\times440\,\mathrm{rad/s}}$，
+
+    $$
+    Q=\frac{\omega_0}\gamma\approx2.76\times10^3 .
+    $$
+
+    平均功率的共振峰，半高处的宽只有${\Delta f=\frac\gamma{2\pi}\approx0.16\,\mathrm{Hz}}$。频率偏了一两赫兹的声音，就几乎激不起它的共振。
 
 - id: p5
   tier: hard
   statement: |
-    受迫振动的振子在$\omega=\omega_0$时处于稳态，振幅为$A$。
+    受迫振动的振子在${\omega=\omega_0}$时处于稳态，振幅为$A$。
 
-    （1）证明这时振子的机械能$U=\frac12kx^2+\frac12m\dot x^2$不随时间变化，并求它。
+    （1）证明这时振子的机械能${U=\frac12kx^2+\frac12m\dot x^2}$不随时间变化，并求它。
 
-    （2）求驱动力的平均功率$\bar P$，证明$Q=\frac{\omega_0U}{\bar P}$。
+    （2）求驱动力的平均功率$\bar P$，证明${Q=\frac{\omega_0U}{\bar P}}$。
 
     （3）由此说明：撤去驱动力后，阻尼弱的振子每振动一次，损失的机械能约占$\frac{2\pi}Q$。
   hints:
     - |
-      $\omega=\omega_0$时$x=A\cos(\omega_0t-\frac\pi2)=A\sin\omega_0t$。
+      ${\omega=\omega_0}$时，位移落后驱动力多少？写出$x$和$\dot x$。
     - |
-      $U=\frac12kA^2\sin^2\omega_0t+\frac12mA^2\omega_0^2\cos^2\omega_0t$，$k=m\omega_0^2$。平均功率用$\bar P=\frac12F_0\omega A\sin\delta$，再用$A=\frac{F_0}{m\gamma\omega_0}$消去$F_0$。
+      ${x=A\cos\bigl(\omega_0t-\frac\pi2\bigr)=A\sin\omega_0t}$，再用${k=m\omega_0^2}$。
+
+      平均功率用${\bar P=\frac12F_0\omega A\sin\delta}$，由${A=\frac{F_0}{m\gamma\omega_0}}$消去$F_0$。
+
+      （3）撤去驱动力以后，机械能是被哪个力消耗的？它的功率是多少？
     - |
-      （1）$U=\frac12m\omega_0^2A^2$，不随时间变。（2）$\bar P=\frac12F_0\omega_0A=\frac12m\gamma\omega_0^2A^2$，$\frac{\omega_0U}{\bar P}=\frac{\omega_0}\gamma=Q$。（3）稳态时驱动力补上的正是阻尼消耗的；撤去驱动力后，阻尼弱时能量损失率仍约为$\bar P$，一个周期$\frac{2\pi}{\omega_0}$里损失$\frac{2\pi}{\omega_0}\bar P=\frac{2\pi}QU$。
+      （1）位移落后驱动力$\frac\pi2$，所以${x=A\sin\omega_0t}$，${\dot x=A\omega_0\cos\omega_0t}$。用${k=m\omega_0^2}$，
+
+      $$
+      U=\frac12m\omega_0^2A^2\bigl(\sin^2\omega_0t+\cos^2\omega_0t\bigr)=\frac12m\omega_0^2A^2 .
+      $$
+
+      它不含$t$。势能少了多少，动能正好多多少。
+
+      （2）${\sin\delta=1}$，所以${\bar P=\frac12F_0\omega_0A}$。由${A=\frac{F_0}{m\gamma\omega_0}}$，得${F_0=m\gamma\omega_0A}$。代进去，
+
+      $$
+      \bar P=\frac12m\gamma\omega_0^2A^2=\gamma U .
+      $$
+
+      所以${\frac{\omega_0U}{\bar P}=\frac{\omega_0}\gamma=Q}$。
+
+      （3）稳态时机械能不变，驱动力送进去的，正好补上阻尼消耗的。所以振幅为$A$时，阻尼消耗能量的平均功率就是$\gamma U$。
+
+      撤去驱动力后，直接算也是这个数。阻尼力的功率是$-b\dot x^2$。阻尼弱时，一个来回里振幅几乎不变，$\dot x^2$的平均值约是$\frac12A^2\omega_0^2$。所以消耗的平均功率约是
+
+      $$
+      \frac12bA^2\omega_0^2=\frac12m\gamma A^2\omega_0^2=\gamma U .
+      $$
+
+      振动一次用时约$\frac{2\pi}{\omega_0}$，损失的机械能约是
+
+      $$
+      \gamma U\cdot\frac{2\pi}{\omega_0}=\frac{2\pi}Q\,U .
+      $$
+
+      占机械能的$\frac{2\pi}Q$。例如${Q=100}$时，每振动一次约损失$6\%$。这给了$Q$一个能量上的意思：$Q$越大，存着的能量越经得起消耗。
   reference: |
     （1）$\omega=\omega_0$时$\delta=\frac\pi2$，$x=A\sin\omega_0t$，$\dot x=A\omega_0\cos\omega_0t$。$U=\frac12m\omega_0^2A^2(\sin^2\omega_0t+\cos^2\omega_0t)=\frac12m\omega_0^2A^2$，不随时间变（只有$\omega=\omega_0$时才严格如此，别的频率下动能、势能的最大值不相等，$U$会在一个周期里起伏）。
 
@@ -109,20 +193,46 @@
 - id: p6
   tier: hard
   statement: |
-    受迫振动的稳态振幅$A(\omega)=\frac{F_0/m}{\sqrt{(\omega_0^2-\omega^2)^2+\gamma^2\omega^2}}$。
+    受迫振动的稳态振幅是${A(\omega)=\frac{F_0/m}{\sqrt{(\omega_0^2-\omega^2)^2+\gamma^2\omega^2}}}$，${\gamma>0}$。
 
-    （1）证明$\gamma<\sqrt2\,\omega_0$时，$A$在$\omega_{\mathrm r}=\sqrt{\omega_0^2-\gamma^2/2}$处取最大值，并求最大值。
+    （1）证明${\gamma<\sqrt2\,\omega_0}$时，$A$在${\omega_{\mathrm r}=\sqrt{\omega_0^2-\gamma^2/2}}$处取最大值，并求最大值。
 
-    （2）$Q\gg1$时，证明最大值约为$Q\frac{F_0}k$，$\omega_{\mathrm r}$和$\omega_0$只差$\frac{\omega_0}{4Q^2}$左右。
+    （2）${Q\gg1}$时，证明最大值约为$Q\frac{F_0}k$。再证明$\omega_{\mathrm r}$和$\omega_0$只差$\frac{\omega_0}{4Q^2}$左右。
 
-    （3）$\gamma\ge\sqrt2\,\omega_0$时会怎样？
+    （3）${\gamma\ge\sqrt2\,\omega_0}$时会怎样？
   hints:
     - |
-      $A$最大就是根号里的$g(u)=(\omega_0^2-u)^2+\gamma^2u$最小，$u=\omega^2\ge0$。
+      $A$最大，就是根号里的式子最小。令${u=\omega^2}$，它是$u$的几次式？
     - |
-      $g'(u)=-2(\omega_0^2-u)+\gamma^2$，零点$u=\omega_0^2-\frac{\gamma^2}2$，要它为正。
+      记${g(u)=(\omega_0^2-u)^2+\gamma^2u}$，${u\ge0}$。可以求导，也可以配方，看最低点在哪里。
+
+      最低点是${u=\omega_0^2-\frac{\gamma^2}2}$。它什么时候在${u\ge0}$的范围里？
     - |
-      （1）$u_{\mathrm r}=\omega_0^2-\frac{\gamma^2}2>0$时$g$在那里最小，$g_{\min}=\frac{\gamma^4}4+\gamma^2\omega_0^2-\frac{\gamma^4}2=\gamma^2\bigl(\omega_0^2-\frac{\gamma^2}4\bigr)$，$A_{\max}=\frac{F_0/m}{\gamma\sqrt{\omega_0^2-\gamma^2/4}}$。（2）$Q\gg1$时$A_{\max}\approx\frac{F_0}{m\gamma\omega_0}=Q\frac{F_0}k$；$\omega_{\mathrm r}=\omega_0\sqrt{1-\frac1{2Q^2}}\approx\omega_0\bigl(1-\frac1{4Q^2}\bigr)$。（3）$u_{\mathrm r}\le0$，$g$在$u\ge0$上递增，$A$随$\omega$一路减小，最大的是$\omega=0$时的静态位移$\frac{F_0}k$。
+      （1）令${u=\omega^2}$，把根号里的式子配方：
+
+      $$
+      g(u)=(\omega_0^2-u)^2+\gamma^2u=\Bigl(u-\omega_0^2+\frac{\gamma^2}2\Bigr)^2+\gamma^2\Bigl(\omega_0^2-\frac{\gamma^2}4\Bigr) .
+      $$
+
+      ${\gamma<\sqrt2\,\omega_0}$时，${u=\omega_0^2-\frac{\gamma^2}2}$是正数，取得到。平方项在那里为零，$g$最小，$A$就最大。这个$u$对应的正是$\omega_{\mathrm r}$，最大值是
+
+      $$
+      A_{\max}=\frac{F_0/m}{\gamma\sqrt{\omega_0^2-\gamma^2/4}} .
+      $$
+
+      （2）代入${\gamma=\frac{\omega_0}Q}$和${k=m\omega_0^2}$：
+
+      $$
+      A_{\max}=\frac{Q}{\sqrt{1-\frac1{4Q^2}}}\cdot\frac{F_0}k,\qquad \omega_{\mathrm r}=\omega_0\sqrt{1-\frac1{2Q^2}} .
+      $$
+
+      ${Q\gg1}$时，第一式的根号约是 1，${A_{\max}\approx Q\frac{F_0}k}$。
+
+      $s$很小时${\sqrt{1-s}\approx1-\frac s2}$，所以${\omega_{\mathrm r}\approx\omega_0-\frac{\omega_0}{4Q^2}}$。例如${Q=10}$时，峰只比$\omega_0$低$0.25\%$。
+
+      （3）这时${\omega_0^2-\frac{\gamma^2}2\le0}$，平方项里的数在${u>0}$时总是正的，而且随$u$变大。所以$g$一路增大，$A$随$\omega$一路减小，位移的振幅没有共振峰。最大的是${\omega=0}$时的静态位移$\frac{F_0}k$。
+
+      这不等于共振的痕迹全没有了。速度的振幅$\omega A$和驱动力的平均功率，仍然在$\omega_0$处最大。
   reference: |
     （1）令$u=\omega^2$，$g(u)=(\omega_0^2-u)^2+\gamma^2u$，$g'(u)=2(u-\omega_0^2)+\gamma^2$，$g''=2>0$。$g'=0$在$u_{\mathrm r}=\omega_0^2-\frac{\gamma^2}2$，$\gamma<\sqrt2\,\omega_0$时它为正，$g$在那里取最小，$A$取最大。$g(u_{\mathrm r})=\frac{\gamma^4}4+\gamma^2\omega_0^2-\frac{\gamma^4}2=\gamma^2\bigl(\omega_0^2-\frac{\gamma^2}4\bigr)$，$A_{\max}=\frac{F_0/m}{\gamma\sqrt{\omega_0^2-\gamma^2/4}}$；注意$\sqrt{\omega_0^2-\gamma^2/4}$正好是阻尼振动的$\omega_{\mathrm d}$。
 
@@ -133,20 +243,48 @@
 - id: p7
   tier: thinking
   statement: |
-    常微分方程里，没有阻尼的振子受频率恰好等于$\omega_0$的外力，振幅随时间线性增长；这一节说有阻尼时共振的振幅是有限的$Q\frac{F_0}k$。
+    常微分方程里说，没有阻尼的振子受角频率恰好等于$\omega_0$的外力，振幅随时间[线性增长](lesson:math.ode.undetermined-coefficients#def-resonance)。这一节却说，有阻尼时，${\omega=\omega_0}$处的振幅是有限的$Q\frac{F_0}k$。
 
-    （1）振子从静止开始受$F_0\cos\omega_0t$驱动，阻尼很弱。振幅怎样随时间增长？要多久才接近稳态？
+    （1）振子从静止在平衡位置开始，受$F_0\cos\omega_0t$驱动，阻尼很弱。振幅怎样随时间增长？要多久才接近稳态？
 
-    （2）$\gamma\to0$时，你的答案怎样过渡到常微分方程里的线性增长？
+    （2）${\gamma\to0}$时，你的答案怎样过渡到常微分方程里的线性增长？
 
     （3）由此说说：「稳态」要多久才建立，和$Q$有什么关系？
   hints:
     - |
-      解是稳态加暂态；从静止开始，暂态在$t=0$时要把稳态的位移、速度抵消掉。
+      解是稳态加暂态。从静止开始，${t=0}$时暂态要把稳态的位移、速度都抵消掉。
     - |
-      阻尼弱时，近似有$x\approx\frac{F_0}{m\gamma\omega_0}\bigl(1-e^{-\gamma t/2}\bigr)\sin\omega_0t$。$t\ll\frac2\gamma$时把指数展开。
+      稳态是$\frac{F_0}{m\gamma\omega_0}\sin\omega_0t$。阻尼弱时${\omega_{\mathrm d}\approx\omega_0}$，暂态近似是哪个函数，才能在${t=0}$时抵消它？
+
+      （2）时间$t$取定，$\gamma t$很小时，$1-e^{-\gamma t/2}$约等于什么？
     - |
-      （1）振幅$\frac{F_0}{m\gamma\omega_0}\bigl(1-e^{-\gamma t/2}\bigr)$从零开始增长，过几个$\frac2\gamma$接近稳态。（2）$t\ll\frac2\gamma$时$1-e^{-\gamma t/2}\approx\frac{\gamma t}2$，振幅约$\frac{F_0t}{2m\omega_0}$，和$\gamma$无关，正是没有阻尼时的线性增长；$\gamma\to0$时这一段越来越长，稳态振幅越来越大。（3）建立稳态要几个$\frac2\gamma=\frac{2Q}{\omega_0}$，约是$\frac Q\pi$个周期：$Q$越大，共振越强，也越慢才振起来。
+      （1）${\omega=\omega_0}$时，稳态是${x_{\mathrm s}=\frac{F_0}{m\gamma\omega_0}\sin\omega_0t}$。暂态写成
+
+      $$
+      e^{-\gamma t/2}\bigl(C_1\cos\omega_{\mathrm d}t+C_2\sin\omega_{\mathrm d}t\bigr) .
+      $$
+
+      ${x(0)=0}$给出${C_1=0}$。${\dot x(0)=0}$给出${\frac{F_0}{m\gamma}+\omega_{\mathrm d}C_2=0}$。阻尼弱时${\omega_{\mathrm d}\approx\omega_0}$，所以${C_2\approx-\frac{F_0}{m\gamma\omega_0}}$。合起来
+
+      $$
+      x\approx\frac{F_0}{m\gamma\omega_0}\bigl(1-e^{-\gamma t/2}\bigr)\sin\omega_0t .
+      $$
+
+      振幅从零开始，先快后慢地增长，过几个$\frac2\gamma$就接近$Q\frac{F_0}k$。例如${t=\frac6\gamma}$时，已经到了稳态的$95\%$。
+
+      （2）取定一个时刻$t$，让$\gamma$变小，直到$\gamma t$很小。这时${1-e^{-\gamma t/2}\approx\frac{\gamma t}2}$，振幅约是
+
+      $$
+      \frac{F_0}{m\gamma\omega_0}\cdot\frac{\gamma t}2=\frac{F_0t}{2m\omega_0} .
+      $$
+
+      $\gamma$约掉了，剩下的正是没有阻尼时的线性增长。
+
+      所以两种说法不矛盾。有阻尼时，开头一段也近似是线性增长，只是到了$\frac2\gamma$前后就慢下来。$\gamma$越小，这一段越长，最后的振幅也越大。${\gamma\to0}$时，就一直增长下去。
+
+      （3）建立稳态要几个$\frac2\gamma$，而${\frac2\gamma=\frac{2Q}{\omega_0}}$。一个周期是$\frac{2\pi}{\omega_0}$，所以$\frac2\gamma$约是$\frac Q\pi$个周期。
+
+      $Q$越大，共振时振得越厉害，也越慢才振起来。开头的桥要是${Q=50}$，$\frac Q\pi$约是 16。士兵得连着踩准几十步，振幅才接近最大。
   reference: |
     （1）稳态$x_{\mathrm s}=\frac{F_0}{m\gamma\omega_0}\sin\omega_0t$。暂态要使$x(0)=0$、$\dot x(0)=0$；阻尼弱时$\omega_{\mathrm d}\approx\omega_0$，暂态近似是$-\frac{F_0}{m\gamma\omega_0}e^{-\gamma t/2}\sin\omega_0t$（速度条件只差$\gamma$的高阶量）。合起来$x\approx\frac{F_0}{m\gamma\omega_0}\bigl(1-e^{-\gamma t/2}\bigr)\sin\omega_0t$：振幅从零增长，过几个$\frac2\gamma$接近稳态值$Q\frac{F_0}k$。
 
@@ -157,23 +295,35 @@
 - id: p8
   tier: thinking
   statement: |
-    推秋千时，人在什么时刻推、往哪个方向推，秋千荡得最快？
+    推秋千时，人在什么时刻推、往哪个方向推，最容易把秋千越推越高？摆角不太大时，把秋千近似看成这一节的振子。
 
-    （1）用驱动力的平均功率$\bar P=\frac12F_0\omega A\sin\delta$说明，驱动力和位移相差多少时推得最有效。
+    （1）驱动力的平均功率是${\bar P=\frac12F_0\omega A\sin\delta}$。设$\delta$以外的量都取定。由这个式子说明，驱动力和位移的相位相差多少时，推得最有效。
 
     （2）这时力和速度是什么关系？
 
-    （3）总是在秋千经过最低点时往前推一下，和在最高点时推一下，哪个更有效？
+    （3）人站在秋千后面，往前推一下，力的大小和推的时间都取定，时间很短。总在秋千往前荡、经过最低点时推，和总在秋千停在最高点时推，哪个更有效？
   hints:
     - |
-      $\sin\delta$在什么时候最大？
+      （1）$\sin\delta$在什么时候最大？（2）速度和位移的相位差多少？（3）推的时间很短时，做的功约等于力乘速度再乘时间。
     - |
-      $\delta=\frac\pi2$时，速度比位移超前$\frac\pi2$，力也比位移超前$\frac\pi2$。
+      （1）${\delta=\frac\pi2}$时$\sin\delta$最大，力比位移超前$\frac\pi2$。速度比位移超前多少？
+
+      （3）最低点和最高点，哪里的速度大？
     - |
-      （1）$\delta=\frac\pi2$时$\sin\delta=1$最大，力比位移超前（位移落后力）$\frac\pi2$。（2）力和速度同相：秋千往哪边走就往哪边推，每一推都做正功。（3）在最低点速度最大，顺着运动方向推，同样的力做的功最多；在最高点速度为零，同样的一推做的功少得多。
+      （1）${\delta=\frac\pi2}$时${\sin\delta=1}$，最大。所以位移落后驱动力$\frac\pi2$时，推得最有效。这正是${\omega=\omega_0}$时稳态的相位，也就是合着秋千自己的节奏推。
+
+      （2）速度比位移超前$\frac\pi2$，力也比位移超前$\frac\pi2$，所以力和速度同相。秋千往哪边走，力就往哪边推。功率$Fv$始终不是负的，每一段都在往里送能量。
+
+      $\delta$是别的值时，一个周期里总有一段力和速度方向相反。那时力做负功，把送进去的能量又拿回来一些，平均功率就小了。
+
+      极端的情形是$\delta$接近$0$或$\pi$。力在差不多四分之一个周期里做正功，下四分之一个周期又做负功。两份几乎抵消，等于白推。
+
+      （3）在最低点推更有效。短短一推做的功，约是力乘速度再乘时间。经过最低点时速度最大，又正好往前，同样的一推做的功最多。停在最高点时速度是零，同样的一推几乎不做功。
+
+      要是秋千正往后荡，经过最低点时往前推，就是做负功，反而拿走能量。所以时刻和方向都要对。实际推的人常在秋千刚从身边的最高点往前荡时，顺势跟着推一段，也是让力和速度同向。
   reference: |
     （1）$\bar P\propto\sin\delta$，$\delta=\frac\pi2$时最大：位移落后驱动力$\frac\pi2$，这正是$\omega=\omega_0$时稳态的相位。
 
-    （2）速度比位移超前$\frac\pi2$，所以力和速度同相，功率$Fv$时时刻刻都不为负，驱动力一直在做正功。$\delta$偏离$\frac\pi2$时，一个周期里有一段力和速度反向，做负功，平均功率减小。
+    （2）速度比位移超前$\frac\pi2$，所以力和速度同相，功率$Fv$时时刻刻都不为负，驱动力一直在做正功。$\delta$偏离$\frac\pi2$时，一个周期里有一段力和速度反向，做负功，平均功率减小。$\delta=0$或$\pi$时，正功、负功各占四分之一周期，交替出现，平均为零。
 
     （3）在最低点速度最大、方向沿前进方向，这时顺着运动方向推，功率$Fv$最大；在最高点速度为零，短促地推一下做的功几乎为零。实际推秋千的人常在秋千刚从最高点往回荡、速度开始变大时推，和「力与速度同相」的要求一致。

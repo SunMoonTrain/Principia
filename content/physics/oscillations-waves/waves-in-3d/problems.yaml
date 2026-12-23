@@ -1,7 +1,7 @@
 - id: p1
   tier: easy
   statement: |
-    平面波$\psi=A\cos(1700t-3x-4y)$（国际单位制，$x$、$y$以米为单位）。求它的波长，结果保留三位有效数字。
+    平面波${\psi=A\cos(1700t-3x-4y)}$（国际单位制，$x$、$y$以米为单位）。求它的波长，结果保留三位有效数字。
   answer:
     type: number
     value: 2*pi/5
@@ -12,11 +12,13 @@
     - |
       和$A\cos(\omega t-\vb k\cdot\vb r+\varphi)$对照，读出波矢。
     - |
-      $\vb k=(3,4,0)\,\mathrm{rad/m}$，$\lambda=\frac{2\pi}{\lvert\vb k\rvert}$。
+      ${\vb k=(3,4,0)\,\mathrm{rad/m}}$，${\lambda=\frac{2\pi}{\lvert\vb k\rvert}}$。
     - |
-      $\lvert\vb k\rvert=5\,\mathrm{rad/m}$，$\lambda=\frac{2\pi}5\,\mathrm m\approx1.26\,\mathrm m$。
+      ${\lvert\vb k\rvert=\sqrt{3^2+4^2}\,\mathrm{rad/m}=5\,\mathrm{rad/m}}$，${\lambda=\frac{2\pi}5\,\mathrm m\approx1.26\,\mathrm m}$。填 1.26。
   solution: |
-    $\vb k=(3,4,0)\,\mathrm{rad/m}$，$\lvert\vb k\rvert=5\,\mathrm{rad/m}$，$\lambda=\frac{2\pi}5\,\mathrm m\approx1.26\,\mathrm m$。波速$\frac\omega{\lvert\vb k\rvert}=340\,\mathrm{m/s}$，正是空气里的声速。
+    波矢是${\vb k=(3,4,0)\,\mathrm{rad/m}}$，大小是$5\,\mathrm{rad/m}$，所以${\lambda=\frac{2\pi}5\,\mathrm m\approx1.26\,\mathrm m}$。
+
+    波速（wave speed）是${\frac\omega{\lvert\vb k\rvert}=340\,\mathrm{m/s}}$，正是空气里的声速。
 
 - id: p2
   tier: easy
@@ -31,9 +33,9 @@
       - |
         点波源发出的球面波，振幅和距离的平方成反比
       - |
-        $\psi=A\cos(\omega t-3x-4y)$的传播方向和$z$轴平行
+        ${\psi=A\cos(\omega t-3x-4y)}$的传播方向和$z$轴平行
       - |
-        波的能流和振幅的平方成正比
+        同一种介质里、同一频率的平面波，能流和振幅的平方成正比
       - |
         离点波源越远，球面波的振幅随距离减小得越快
     value: [1, 4]
@@ -41,29 +43,45 @@
     - |
       相位$\omega t-\vb k\cdot\vb r$在垂直于$\vb k$的平面上相同。
     - |
-      球面波的振幅按$\frac1r$；$\frac1r$的导数是$-\frac1{r^2}$。
+      球面波的振幅按$\frac1r$减小，而$\frac1r$的导数是$-\frac1{r^2}$。
     - |
-      A 对；B 错，振幅和$r$成反比；C 错，波矢是$(3,4,0)$，在$xy$平面里。D 对；E 错，$\frac1r$的变化率$\frac1{r^2}$随$r$变小，越远减小得越慢。
+      A 对。B 错：振幅和$r$成反比。C 错：波矢是$(3,4,0)$，在$xy$平面里。
+
+      D 对。E 错：$\frac1r$的变化率是$\frac1{r^2}$，随$r$变小，越远减小得越慢。所以选 A、D。
   solution: |
-    选 A、D。A：垂直于$\vb k$的平面上相位相同，就是波阵面；B 错：和距离的平方成反比的是能流；C 错：传播方向沿$\vb k=(3,4,0)$，和$z$轴垂直。D 对；E 错：振幅$\propto\frac1r$，每走单位距离约减小$\frac1{r^2}$，越远减小得越慢。
+    选 A、D。
+
+    A 对：垂直于$\vb k$的平面上相位相同，就是波阵面。
+
+    B 错：和距离的平方成反比的是能流，振幅只和距离成反比。
+
+    C 错：传播方向沿${\vb k=(3,4,0)}$，和$z$轴垂直。
+
+    D 对：振幅变为$c$倍，力和速度都变为$c$倍，能流变为$c^2$倍。
+
+    E 错：振幅和$\frac1r$成正比，每走单位距离减小的量约和$\frac1{r^2}$成正比，越远减小得越慢。
 
 - id: p3
   tier: medium
   statement: |
-    平面波$\psi=A\cos(\omega t-\vb k\cdot\vb r)$，$\vb k=(2.0,2.0,1.0)\,\mathrm{rad/m}$。求它的波长（以米为单位）和传播方向与$z$轴的夹角（以度为单位），按这个顺序填写，结果都保留三位有效数字。
+    平面波${\psi=A\cos(\omega t-\vb k\cdot\vb r)}$的波矢是${\vb k=(2.0,2.0,1.0)\,\mathrm{rad/m}}$。求它的波长（以米为单位），再求传播方向与$z$轴的夹角（以度为单位）。
+
+    按这个顺序填写，结果都保留三位有效数字。
   answer:
     type: tuple
     value: [2*pi/3, acos(1/3)*180/pi]
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      $\lambda=\frac{2\pi}{\lvert\vb k\rvert}$；传播方向就是$\vb k$的方向。
+      波长由$\vb k$的大小定，传播方向就是$\vb k$的方向。
     - |
-      $\lvert\vb k\rvert=\sqrt{4+4+1}=3\,\mathrm{rad/m}$，和$z$轴的夹角$\gamma$满足$\cos\gamma=\frac{k_z}{\lvert\vb k\rvert}$。
+      ${\lvert\vb k\rvert=\sqrt{4+4+1}\,\mathrm{rad/m}=3\,\mathrm{rad/m}}$。和$z$轴的夹角$\gamma$满足${\cos\gamma=\frac{k_z}{\lvert\vb k\rvert}}$。
     - |
-      $\lambda=\frac{2\pi}3\,\mathrm m\approx2.09\,\mathrm m$，$\cos\gamma=\frac13$，$\gamma\approx70.5^\circ$。
+      ${\lambda=\frac{2\pi}3\,\mathrm m\approx2.09\,\mathrm m}$。${\cos\gamma=\frac13}$，所以${\gamma\approx70.5^\circ}$。依次填 2.09、70.5。
   solution: |
-    $\lvert\vb k\rvert=3\,\mathrm{rad/m}$，$\lambda=\frac{2\pi}3\,\mathrm m\approx2.09\,\mathrm m$。传播方向$\hat{\vb n}=\frac13(2,2,1)$，和$z$轴的夹角$\arccos\frac13\approx70.5^\circ$。填`2.09, 70.5`。
+    ${\lvert\vb k\rvert=3\,\mathrm{rad/m}}$，所以${\lambda=\frac{2\pi}3\,\mathrm m\approx2.09\,\mathrm m}$。
+
+    传播方向是${\hat{\vb n}=\frac13(2,2,1)}$，和$z$轴的夹角是${\arccos\frac13\approx70.5^\circ}$。填`2.09, 70.5`。
 
 - id: p4
   tier: medium
@@ -81,9 +99,21 @@
     - |
       半径为$r$的球面面积是$4\pi r^2$。
     - |
-      $\frac{0.50}{4\pi\times5.0^2}\,\mathrm{W/m^2}\approx1.59\times10^{-3}\,\mathrm{W/m^2}$，即$1.59\,\mathrm{mW/m^2}$。
+      功率除以球面积，
+
+      $$
+      \frac{0.50}{4\pi\times5.0^2}\,\mathrm{W/m^2}\approx1.59\times10^{-3}\,\mathrm{W/m^2} ,
+      $$
+
+      即$1.59\,\mathrm{mW/m^2}$。填 1.59。
   solution: |
-    $0.50\,\mathrm W$的功率均匀地分布在面积为$4\pi r^2$的球面上，$r=5.0\,\mathrm m$时每平方米$\frac{0.50}{4\pi\times25}\,\mathrm W\approx1.59\,\mathrm{mW}$。距离加倍，它变为原来的四分之一，振幅变为原来的一半。
+    $0.50\,\mathrm W$的功率均匀地分布在面积为$4\pi r^2$的球面上，所以每平方米分到
+
+    $$
+    \frac{0.50}{4\pi\times5.0^2}\,\mathrm W\approx1.59\times10^{-3}\,\mathrm W=1.59\,\mathrm{mW} .
+    $$
+
+    距离加倍，它变为原来的四分之一，振幅变为原来的一半。
 
 - id: p5
   tier: hard
@@ -92,27 +122,84 @@
 
     （1）用能量论证：能流和振幅各按$\rho$的什么规律变化？
 
-    （2）$\psi$只和$\rho$有关时，$\nabla^2\psi=\psi''+\frac1\rho\psi'$（撇号表示对$\rho$求导）。证明$\psi=\frac{f(\rho-vt)}{\sqrt\rho}$不是波动方程的精确解，但$\rho$很大时近似满足。
+    （2）$\psi$只随到轴的距离变时，${\nabla^2\psi=\psi''+\frac1\rho\psi'}$，撇号表示对$\rho$求导。证明${\psi=\frac{f(\rho-vt)}{\sqrt\rho}}$（$f$不恒为零）不是波动方程的精确解，但$\rho$很大时近似满足。
 
     （3）为什么球面波有像$\frac{f(r-vt)}r$这样形状不变的精确解，柱面波却没有？
   hints:
     - |
-      单位长度的线源每秒发出的能量，全部穿过半径为$\rho$、长为$1$的圆柱面，面积$2\pi\rho$。
+      （1）单位长度的线源每秒发出的能量，全部穿过半径为$\rho$、长为 1 的圆柱面。它的面积是多少？
+
+      （3）把解设成$h(\rho)f(\rho-vt)$，$f$是任意的形状，看$h$要满足什么。
     - |
-      算$\psi_{tt}-v^2\bigl(\psi''+\frac1\rho\psi'\bigr)$，看剩下什么。
+      （1）圆柱面的面积是$2\pi\rho$。
+
+      （2）算${\psi_{tt}-v^2\bigl(\psi''+\frac1\rho\psi'\bigr)}$，看剩下什么，再和$\psi_{tt}$比大小。
+
+      （3）代进方程以后，$f$、$f'$前面的系数都要是零。
     - |
-      （1）能流$\propto\frac1\rho$，振幅$\propto\frac1{\sqrt\rho}$。（2）剩下$-\frac{v^2}4\rho^{-5/2}f$，和$\psi_{tt}$之比约为$\frac1{\rho^2}$量级，$\rho$大时可以不计。（3）球对称时$\nabla^2\psi=\frac1r(r\psi)''$，$r\psi$满足一维的方程；柱对称时没有这样的乘法因子。
+      （1）单位长度的线源，每秒发出的能量是一定的。它全部穿过半径为$\rho$、长为 1 的圆柱面，面积是$2\pi\rho$。所以能流和$\frac1\rho$成正比。能流又和振幅的平方成正比，所以振幅和$\frac1{\sqrt\rho}$成正比。
+
+      （2）${\psi=\rho^{-1/2}f}$，$f$的自变量是$\rho-vt$。逐次求导：
+
+      $$
+      \psi'=-\frac12\rho^{-3/2}f+\rho^{-1/2}f' ,
+      $$
+
+      $$
+      \psi''=\frac34\rho^{-5/2}f-\rho^{-3/2}f'+\rho^{-1/2}f'' .
+      $$
+
+      加上$\frac1\rho\psi'$，含$f'$的项抵消，得
+
+      $$
+      \nabla^2\psi=\rho^{-1/2}f''+\frac14\rho^{-5/2}f .
+      $$
+
+      而${\psi_{tt}=v^2\rho^{-1/2}f''}$，所以
+
+      $$
+      \psi_{tt}-v^2\nabla^2\psi=-\frac{v^2}4\rho^{-5/2}f .
+      $$
+
+      它不恒为零，所以不是精确解。
+
+      多出来的这一项有多大？取$f$是波长为$\lambda$的余弦曲线，记${k=\frac{2\pi}\lambda}$。这时${f''=-k^2f}$，多出的一项和$\psi_{tt}$之比是$\frac1{4k^2\rho^2}$。$\rho$比波长大得多时，它小得可以不计。
+
+      （3）设解是$h(r)f(r-vt)$，$f$是任意的形状。球面波时${\nabla^2\psi=\psi''+\frac2r\psi'}$，代进去，
+
+      $$
+      \nabla^2\psi=hf''+\Bigl(2h'+\frac2rh\Bigr)f'+\Bigl(h''+\frac2rh'\Bigr)f .
+      $$
+
+      $\psi_{tt}$是$v^2hf''$。要对任意的$f$都成立，两个括号都得是零。
+
+      第一个括号是零，就是${(rh)'=0}$，$h$是$\frac1r$的倍数。这时第二个括号是${\frac2{r^3}-\frac2{r^3}}$，恰好也是零。所以有精确解。
+
+      柱面波把$\frac2r$换成$\frac1\rho$。第一个括号是零，就是${(\sqrt\rho\,h)'=0}$，$h$是$\frac1{\sqrt\rho}$的倍数。这时第二个括号是
+
+      $$
+      \frac34\rho^{-5/2}-\frac12\rho^{-5/2}=\frac14\rho^{-5/2} ,
+      $$
+
+      不是零。两个要求凑不到一起，所以没有这样的精确解，只有离轴很远时才近似成立。
   reference: |
     （1）单位长度的线源每秒发出的能量$P_1$一定，全部穿过半径为$\rho$、单位长度的圆柱面，面积$2\pi\rho$，所以能流$\frac{P_1}{2\pi\rho}\propto\frac1\rho$；能流和振幅的平方成正比，振幅$\propto\frac1{\sqrt\rho}$。
 
-    （2）$\psi=\rho^{-1/2}f$，$f$的自变量是$\rho-vt$。$\psi'=-\frac12\rho^{-3/2}f+\rho^{-1/2}f'$，$\psi''=\frac34\rho^{-5/2}f-\rho^{-3/2}f'+\rho^{-1/2}f''$，$\frac1\rho\psi'=-\frac12\rho^{-5/2}f+\rho^{-3/2}f'$，所以$\nabla^2\psi=\rho^{-1/2}f''+\frac14\rho^{-5/2}f$。$\psi_{tt}=v^2\rho^{-1/2}f''$，于是$\psi_{tt}-v^2\nabla^2\psi=-\frac{v^2}4\rho^{-5/2}f\ne0$，不是精确解。和$\psi_{tt}$的每一项比，多出的这一项小了一个$\frac1{\rho^2}$乘$\frac{f}{f''}$的因子，$\rho$比波长大得多时可以不计。
+    （2）$\psi=\rho^{-1/2}f$，$f$的自变量是$\rho-vt$。$\psi'=-\frac12\rho^{-3/2}f+\rho^{-1/2}f'$，$\psi''=\frac34\rho^{-5/2}f-\rho^{-3/2}f'+\rho^{-1/2}f''$，$\frac1\rho\psi'=-\frac12\rho^{-5/2}f+\rho^{-3/2}f'$，所以$\nabla^2\psi=\rho^{-1/2}f''+\frac14\rho^{-5/2}f$。$\psi_{tt}=v^2\rho^{-1/2}f''$，于是$\psi_{tt}-v^2\nabla^2\psi=-\frac{v^2}4\rho^{-5/2}f\ne0$，不是精确解。简谐波形时它和$\psi_{tt}$之比是$\frac1{4k^2\rho^2}$（$\rho=\lambda$时已只有约$0.6\%$），$\rho$比波长大得多时可以不计。
 
-    （3）球对称时$\nabla^2\psi=\frac1r\frac{\partial^2(r\psi)}{\partial r^2}$，乘上$r$就变成一维的波动方程，于是有形状不变的解。柱对称时找不到这样的因子，严格的柱面波在传播中形状会变，后面拖着一条「尾巴」；只有离轴很远时，才近似是振幅按$\frac1{\sqrt\rho}$减小、形状不变的波。
+    （3）球对称时$\nabla^2\psi=\frac1r\frac{\partial^2(r\psi)}{\partial r^2}$，乘上$r$就变成一维的波动方程，于是有形状不变的解。柱对称时设$\psi=h(\rho)f(\rho-vt)$，对任意$f$要求$2h'+\frac h\rho=0$和$h''+\frac{h'}\rho=0$，前者给出$h\propto\rho^{-1/2}$，后者不满足，所以没有。严格的柱面波在传播中形状会变，后面拖着一条「尾巴」；只有离轴很远时，才近似是振幅按$\frac1{\sqrt\rho}$减小、形状不变的波。学生只说出「球对称时乘$r$能化成一维方程，柱对称时没有这样的因子」也算对。
 
 - id: p6
   tier: hard
   statement: |
-    两列频率、振幅都相同的平面波，波矢都在$xz$平面里，和$z$轴的夹角都是$\alpha$，一列偏向$+x$，一列偏向$-x$：$\psi=A\cos(\omega t-kx\sin\alpha-kz\cos\alpha)+A\cos(\omega t+kx\sin\alpha-kz\cos\alpha)$，$k=\frac\omega v$。
+    两列频率、振幅都相同的平面波，波矢都在$xz$平面里。它们和$z$轴的夹角都是$\alpha$，${0<\alpha<\frac\pi2}$。一列偏向$+x$，一列偏向$-x$，合起来是
+
+    $$
+    \begin{aligned}
+    \psi={}&A\cos(\omega t-kx\sin\alpha-kz\cos\alpha)\\
+    &+A\cos(\omega t+kx\sin\alpha-kz\cos\alpha),\qquad k=\frac\omega v .
+    \end{aligned}
+    $$
 
     （1）把$\psi$化成乘积的形式。
 
@@ -121,35 +208,89 @@
     （3）哪些平面上始终没有振动？
   hints:
     - |
-      和差化积：$\cos a+\cos b=2\cos\frac{a-b}2\cos\frac{a+b}2$。
+      （1）和差化积：${\cos a+\cos b=2\cos\frac{a-b}2\cos\frac{a+b}2}$。
+
+      （2）单看一列波，它的一个波阵面斜着穿过$z$轴。波阵面前进时，交点怎样移动？
     - |
-      $\psi=2A\cos(kx\sin\alpha)\cos(\omega t-kz\cos\alpha)$。
+      （1）${\psi=2A\cos(kx\sin\alpha)\cos(\omega t-kz\cos\alpha)}$。
+
+      （2）令$\omega t-kz\cos\alpha$等于常数，看$z$怎样随$t$变。
+
+      （3）哪些$x$使第一个因子是零？
     - |
-      （2）$\frac\omega{k\cos\alpha}=\frac v{\cos\alpha}$。（3）$\cos(kx\sin\alpha)=0$，即$x=\frac{(2m+1)\pi}{2k\sin\alpha}$，$m$为整数。
+      （1）取${a=\omega t-kx\sin\alpha-kz\cos\alpha}$，$b$是另一个。${\frac{a+b}2=\omega t-kz\cos\alpha}$，${\frac{a-b}2=-kx\sin\alpha}$，余弦又是偶函数，所以
+
+      $$
+      \psi=2A\cos(kx\sin\alpha)\cos(\omega t-kz\cos\alpha) .
+      $$
+
+      沿$x$方向是一个不动的分布，沿$z$方向是传播的波。
+
+      （2）$\omega t-kz\cos\alpha$等于常数的平面，沿$z$方向移动的速度是
+
+      $$
+      \frac\omega{k\cos\alpha}=\frac v{\cos\alpha}>v .
+      $$
+
+      单看一列波。它的波阵面以$v$沿自己的波矢前进，波矢和$z$轴成$\alpha$角。波阵面向前走一段$s$，它和$z$轴的交点就走了$\frac s{\cos\alpha}$，更长一些。所以交点跑得比$v$快。
+
+      海浪斜着拍向海岸时也是这样，浪头和岸的交点跑得比浪本身快。
+
+      跑得快的只是交点，不是哪一份能量。每列波的能量都以$v$沿自己的波矢走。沿$z$方向的分速度只有$v\cos\alpha$，比$v$小。
+
+      （3）第一个因子是零的地方，${\cos(kx\sin\alpha)=0}$，也就是平面
+
+      $$
+      x=\frac{(2m+1)\pi}{2k\sin\alpha},\qquad m\text{ 为整数} .
+      $$
+
+      在这些平面上，两列波时时反相，正好抵消。相邻两个平面相距${\frac\pi{k\sin\alpha}=\frac\lambda{2\sin\alpha}}$。
   reference: |
     （1）$\psi=2A\cos(kx\sin\alpha)\cos(\omega t-kz\cos\alpha)$：沿$x$方向是不动的分布，沿$z$方向是传播的波。
 
     （2）相位$\omega t-kz\cos\alpha$等于常数的平面以$\frac\omega{k\cos\alpha}=\frac v{\cos\alpha}$沿$z$方向移动，比$v$大。每列波的波阵面都以$v$沿各自的波矢前进，波阵面和$z$轴的交线斜着扫过去，沿$z$方向走得比$v$快，就像海浪斜着拍向海岸时，浪头和岸的交点跑得比浪本身快；这个速度不是能量传播的速度，不违反什么。电磁学里波导中的波正是这样两列斜着走的平面波。
 
-    （3）$\cos(kx\sin\alpha)=0$的平面$x=\frac{(2m+1)\pi}{2k\sin\alpha}$上始终没有振动，相邻两个相距$\frac\pi{k\sin\alpha}=\frac\lambda{2\sin\alpha}$；在这样两个平面之间放上两块挡板，这个波照样存在。
+    （3）$\cos(kx\sin\alpha)=0$的平面$x=\frac{(2m+1)\pi}{2k\sin\alpha}$上始终没有振动，相邻两个相距$\frac\pi{k\sin\alpha}=\frac\lambda{2\sin\alpha}$；在这样两个平面之处放上两块使$\psi$为零的挡板，中间的波照样存在。
 
 - id: p7
   tier: thinking
   statement: |
-    星光来自离我们极远的点光源，教室里的灯泡离我们只有几米。
+    星光来自离我们极远的光源，教室里的灯泡离我们只有几米。两者都当作点光源。
 
     （1）为什么说星光到达地面时可以当成平面波，灯泡发的光对一台仪器来说未必可以？
 
-    （2）设仪器的口径是$a$，离点源$r$。口径边缘和中心到点源的距离差约是多少？用它说明「够远」的标准。
+    （2）设仪器的口径是$a$，离点源的距离$r$比口径大得多。口径边缘和中心到点源的距离差约是多少？用它说明「够远」的标准。
 
     （3）振幅随距离的变化在什么条件下也可以不计？
   hints:
     - |
       看的是仪器那么大的一小块球面平不平。
     - |
-      $\sqrt{r^2+a^2/4}-r\approx\frac{a^2}{8r}$；和波长比。
+      （2）${\sqrt{r^2+\frac{a^2}4}-r\approx\frac{a^2}{8r}}$。它该和哪个长度比？
+
+      （3）在仪器那么大的范围里，$\frac1r$变化多少？
     - |
-      在仪器那么大的范围里，$\frac1r$变化多少？
+      （1）要看在仪器那么大的范围里，球面偏离平面多少。星星极远，地面上仪器那么大的一块球面，平得看不出弯。灯泡近，仪器大一些，这一块球面的弯曲就可能显出来。具体的标准由（2）给出。
+
+      （2）中心到点源的距离是$r$，边缘到点源的距离由勾股定理算。$a$比$r$小得多，所以
+
+      $$
+      \sqrt{r^2+\frac{a^2}4}-r\approx\frac{a^2}{8r} .
+      $$
+
+      边缘和中心的相位差，是$2\pi$乘上这个差与波长之比。这个差比波长小得多时，口径里各处的相位几乎一样，就可以当平面波：
+
+      $$
+      \frac{a^2}{8r}\ll\lambda,\qquad\text{即}\quad r\gg\frac{a^2}{8\lambda} .
+      $$
+
+      可见光的波长取$0.5\,\mu\mathrm m$。口径$1\,\mathrm{cm}$时，$\frac{a^2}{8\lambda}$是$25\,\mathrm m$，几米外的灯泡远远不够远。口径只有$1\,\mathrm{mm}$时，它是$0.25\,\mathrm m$，同一个灯泡就算得上够远。
+
+      除了太阳，最近的恒星也有约$4\times10^{16}\,\mathrm m$远，条件满足得极好。所以「够远」要连口径和波长一起说。
+
+      （3）振幅和$\frac1r$成正比，它的相对变化，约是距离的改变除以$r$。仪器正对点源时，边缘比中心只远$\frac{a^2}{8r}$，振幅的相对变化约是$\frac{a^2}{8r^2}$。仪器沿光的方向还有厚度，厚度除以$r$也要很小。
+
+      所以条件是口径和厚度都比$r$小得多。$r$远大于波长，$\frac{a^2}{8r^2}$就比$\frac{a^2}{8r\lambda}$小得多。相位的条件满足时，口径带来的这一份自然也可以不计。
   reference: |
     （1）当不当平面波，要看在仪器那么大的范围里，球面偏离平面多少。星星极远，地面上任何仪器那么大的一块球面都极平；灯泡近，大口径的仪器上球面的弯曲就可能显出来。
 
@@ -162,19 +303,45 @@
   statement: |
     （1）为什么说「球面波的振幅按$\frac1r$减小」和「能流按$\frac1{r^2}$减小」是同一件事？
 
-    （2）如果介质还会吸收能量，每走单位距离能流减少一个固定的比例，振幅随距离怎样变化？
+    （2）如果介质还会吸收能量，每走一小段距离，波带的能量就被吸收掉一部分，占的比例和这段距离成正比。这时振幅随距离怎样变化？
 
     （3）在空旷处听远方的声音，常常比按$\frac1r$估计的更弱。可能的原因有哪些？
   hints:
     - |
-      能流和振幅的平方成正比。
+      （1）能流和振幅的平方成正比。
+
+      （2）先看穿过整个球面的总功率随距离怎样变。
+
+      （3）想想声音传播途中能量去了哪里、方向有没有变。
     - |
-      能流里再乘一个$e^{-\beta r}$。
+      （2）总功率记作$P(r)$。走$\dd r$被吸收的是$\beta P\,\dd r$，其中$\beta$是常数。由此求$P(r)$，再除以球面积，最后开方。
+
+      （3）从空气、地面、风和温度三处去想。
     - |
-      想想声音传播途中能量去了哪里、方向有没有变。
+      （1）能流和振幅的平方成正比。所以振幅和$\frac1r$成正比，等价于能流和$\frac1{r^2}$成正比。后者乘上球面积$4\pi r^2$是常数，说的正是每秒穿过各个球面的能量相同。
+
+      （2）穿过半径为$r$的球面的总功率记作$P(r)$。走$\dd r$，被吸收的是$\beta P\,\dd r$，$\beta$是每单位距离吸收的比例。所以
+
+      $$
+      \dv Pr=-\beta P,\qquad P=P_0e^{-\beta r} .
+      $$
+
+      除以球面积，能流和$\frac{e^{-\beta r}}{r^2}$成正比。开方，振幅和
+
+      $$
+      \frac{e^{-\beta r/2}}r
+      $$
+
+      成正比。再走一小段$\dd r$，振幅因球面扩展减小的比例是$\frac{\dd r}r$，因吸收减小的是$\frac{\beta\,\dd r}2$。所以$r$比$\frac2\beta$小得多时，主要是扩展。比它大得多时，主要是吸收。
+
+      （3）可能的原因有：
+
+      - 空气吸收。高频声吸收得更多，所以远处的声音听起来更「闷」。
+      - 地面、草木吸收和散射，能量没有传到耳边。
+      - 风和温度随高度变化，让声音的传播方向弯曲。声音可能弯到天上去，从人头顶上方越过，见[气体中的声速](lesson:physics.oscillations-waves.gas-sound-speed)第 7 题。
   reference: |
     （1）能流和振幅的平方成正比，振幅$\propto\frac1r$等价于能流$\propto\frac1{r^2}$，后者正是「每秒穿过各个球面的能量相同」。
 
-    （2）能流$\propto\frac{e^{-\beta r}}{r^2}$，振幅$\propto\frac{e^{-\beta r/2}}r$：近处主要是球面扩展造成的$\frac1r$，远处指数衰减占了上风。
+    （2）能流$\propto\frac{e^{-\beta r}}{r^2}$，振幅$\propto\frac{e^{-\beta r/2}}r$：近处主要是球面扩展造成的$\frac1r$，远处指数衰减占了上风（分界约在$r=\frac2\beta$）。
 
     （3）空气吸收（高频声吸收得更多，所以远处的声音听起来更「闷」）；地面、树木吸收和散射；风和温度随高度变化让声音的传播方向弯曲，可能从人头顶上方绕过去。这些都让远处的声音比只按球面扩展估计的弱。
