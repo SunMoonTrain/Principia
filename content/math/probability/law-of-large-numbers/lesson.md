@@ -94,7 +94,7 @@ $$
 
 记第$i$次成功为事件$A_i$，它的指示函数为$X_i$。$\frac{n_A}n$就是这些$X_i$的平均数。各次独立，${i\ne j}$时${\E(X_iX_j)=P(A_i\cap A_j)=p^2=\E(X_i)\E(X_j)}$，任意两个都:term[不相关]{id="math.probability.uncorrelated"}。所以这也是定理 1 的特例。
 
-这就是「频率趋于概率」的确切含义。[概率的公理](lesson:math.probability.probability-axioms)开头把频率稳定在某个数附近只当作事实，现在它由公理推了出来。
+这就是「频率趋于概率」的确切含义。[概率的公理](lesson:math.probability.probability-axioms)讲频率时，把频率稳定在某个数附近只当作事实，现在它由公理推了出来。
 
 [分布函数](lesson:math.probability.distribution-functions)第 8 题里的:term[经验分布函数]{id="math.probability.cumulative-distribution-function"}（empirical distribution function），在每个$x$处是一个频率，说的也是这件事。
 
