@@ -5,37 +5,47 @@
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { agree, bisect, check, chosen, clockRate, gamma, restPoint } from './physics.special-relativity._relativity.ts';
+import { agree, bisect, check, chosen, clockRate, gamma, radar, restPoint } from './physics.special-relativity._relativity.ts';
 
 export const verification: Verification = {
   lesson: 'physics.special-relativity.length-contraction',
   notes: {
-    p1: '杆在 S′ 里从 0 到 5，雷达法求另一端在 S 的 t = 0 时刻的位置；和 5/γ 核对。',
-    p2: 'A：长 1 的杆取 0° 到 90° 的 10 个方向、0.1c 到 0.95c 的 5 个速度，雷达法量出的长度都不超过 1；B：两端不同时记（相差 δ）量出的长度随 δ 变，所以必须同时记；C：跑道在地面静止，从飞船看地面以 −0.8c 运动，量得 60 m；D：飞船在自己的参考系里静止，长度就是固有长度，不变；E：飞船量地面上的尺子也是缩短（C 的算法），不是变长。',
+    p1: '雷达法求长 1 的杆在 β = 0.01、0.02 时在 S 里的长度，短掉的份额除以 β² 后外推到 β = 1e-4，乘地球直径；和 D(1 − √(1 − β²)) 核对，单位 m。',
+    p2: '甲船在 S′ 里静止（船头 0、船尾 −1），乙船在 S 里静止（船尾 0、船头 −1），甲相对乙以 v 运动，v 取 0.1c 到 0.95c。炮响是 S′ 里 (0, −1) 的事件，换到 S：用雷达法解出它的 (t, x)，再用公式核对；x < −1 就没有打中。A、B、C 由此判；D：甲船在 S 里的长度（雷达法）小于 1；E：炮响在 S 里的时刻早于对齐（t = 0），那时甲的船头在乙的船尾后面（x < 0）。',
     p3: '对 v 二分：飞船的钟（光钟）测得的时间 = (90 m / v) × 读数比 = 0.4 μs；和 βγ = 90/(c·0.4 μs) 解出的 β 核对。',
     p4: '杆在 S′ 里从原点到 (cos 60°, sin 60°)，雷达法求另一端在 S 的 t = 0 时刻的位置（y 不变），求长度；和 √((0.5/γ)² + 0.75) 核对。',
   },
   compute() {
     // p1（c = 1）
-    const p1 = agree(restPoint(0.6, 1, 5).x, 5 / gamma(0.6), 'p1');
+    const share = (b: number): number => (1 - restPoint(b, 1, 1).x) / (b * b);
+    const s1 = share(0.01);
+    const s2 = share(0.02);
+    const slope = (s2 - s1) / (0.02 ** 2 - 0.01 ** 2);
+    const beta1 = 30 / 3.0e5;
+    const shareEarth = (s1 - slope * 0.01 ** 2) * beta1 ** 2 + slope * beta1 ** 4;
+    const p1 = agree(1.274e7 * shareEarth, 1.274e7 * (1 - Math.sqrt(1 - beta1 ** 2)), 'p1', 1e-6);
 
-    // p2
-    const angles = Array.from({ length: 10 }, (_, i) => (i * Math.PI) / 18);
+    // p2：S 是乙船静止的参考系，S′ 是甲船静止的参考系。对齐是两边的原点事件 (0, 0)
     const speeds = [0.1, 0.3, 0.6, 0.8, 0.95];
-    const A2 = speeds.every((v) =>
-      angles.every((a) => {
-        const end = restPoint(v, 1, Math.cos(a), Math.sin(a));
-        return Math.hypot(end.x, end.y) <= 1 + 1e-12;
-      }),
-    );
-    // B：S′ 里静止的杆（S 里两端以 v 运动），前端在 t = 0 记、后端在 t = δ 记
-    const v2 = 0.6;
-    const front = restPoint(v2, 1, 1).x;
-    const marked = (delta: number): number => front - v2 * delta;
-    const B2 = Math.abs(marked(0.3) - marked(0)) > 1e-3 && Math.abs(marked(-0.3) - marked(0)) > 1e-3;
-    const C2 = Math.abs(restPoint(-0.8, 1, 100).x - 60) < 1e-9;
-    const D2 = false;
-    const E2 = restPoint(-0.8, 1, 100).x > 100;
+    const fires = speeds.map((v) => {
+      // 炮响在 S′ 里是 (t′, x′) = (0, −1)。S 里炮沿 x = X0 + vt 运动，X0 由雷达法求；再对 t 二分使雷达坐标 t′ = 0
+      const X0 = restPoint(v, 1, -1).x;
+      const t = bisect((s) => radar(v, 1, { t: s, x: X0 + v * s }).t, -20, 20);
+      const x = X0 + v * t;
+      agree(t, -gamma(v) * v, 'p2 炮响的时刻', 1e-8);
+      agree(x, -gamma(v), 'p2 炮响的地点', 1e-8);
+      return { v, t, x };
+    });
+    // 乙船在 S 里占 −1 ≤ x ≤ 0
+    const hitInB = fires.some((f) => f.x >= -1 && f.x <= 0);
+    // 甲船的参考系里：乙船以 −v 运动，船尾在 0，船头伸到 −1/γ；炮在 −1
+    const hitInA = speeds.some((v) => restPoint(-v, 1, -1).x <= -1);
+    const A2 = hitInB;
+    const B2 = hitInB && !hitInA;
+    const C2 = !hitInA && !hitInB;
+    const D2 = speeds.some((v) => Math.abs(restPoint(v, 1, -1).x) >= 1);
+    // 炮响时甲的船头在 S 里的位置是 v·t，乙的船尾在 0
+    const E2 = fires.every((f) => f.t < 0 && f.v * f.t < 0);
     const p2 = chosen([A2, B2, C2, D2, E2]);
 
     // p3

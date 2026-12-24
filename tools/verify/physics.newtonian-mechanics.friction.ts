@@ -14,7 +14,7 @@ export const verification: Verification = {
   lesson: 'physics.newtonian-mechanics.friction',
   notes: {
     p1: '需要的静摩擦力 60 N ≤ μₛmg = 78.4 N，不滑，摩擦力 60 N；和逐步加力核对：推力从 0 每次加 1 N，到 60 N 时一直没超过最大静摩擦力，摩擦力等于推力。',
-    p2: '逐条用例子：A 加速的传送带上的货物，静摩擦力向前、和运动方向相同（错）；B f = μₖN 和接触面积无关，平放、侧放都是 μₖmg（对）；C 静止时 f = mg sinθ，在 10°、20° 时 0.17mg、0.34mg（对）；D 匀速时合力为零，货物不受摩擦力（错）；E 只受摩擦时 a = μₖg，μₖ = 0.2、0.4 时 1.96、3.92 m/s²（对）。',
+    p2: '逐条用例子：A 前轮看成 1 kg、半径 0.35 m 的圆环，车以 1 m/s² 加速，要让它转起来，地面的静摩擦力是 −1 N，向后（错）；B μₛ = 0.4，推力和竖直方向成 20°，10 N 到 10⁹ N 都没有超过最大静摩擦力（对），成 40° 时足够大的力就推得动；C 静止时 f = mg sinθ，在 10°、20° 时 0.17mg、0.34mg（对）；D 匀速时合力为零，货物不受摩擦力（错）；E 只受摩擦时 a = μₖg，μₖ = 0.2、0.4 时 1.96、3.92 m/s²（对）。',
     p3: 'a = [F cos30° − μₖ(mg − F sin30°)]/m；和方程组核对：未知数 a、N，竖直方向 N + F sin30° = mg，水平方向 F cos30° − μₖN = ma。',
     p4: 's = v₀²/[2g(sin30° + μₖcos30°)]；和积分核对：沿斜面的减速度交给龙格-库塔法，积分到 v = 0。',
   },
@@ -27,8 +27,17 @@ export const verification: Verification = {
     const p1 = agree(f, formula1, 'p1 摩擦力', 1e-12);
 
     // p2
-    const optA = false; // 例子：加速的传送带，静摩擦力向前
-    const optB = Math.abs(0.3 * 2 * g - 0.3 * 2 * g) < 1e-12;
+    // 前轮：圆环对轮轴的转动惯量 mr²，角加速度 a/r，只有地面的摩擦力 f（向前为正）对轮轴有力矩：−f r = m r² · a/r
+    const fFront = -(1 * 0.35 ** 2 * (1 / 0.35)) / 0.35;
+    const optA = fFront > 0;
+    const stuck = (alpha: number) => {
+      for (let F = 10; F <= 1e9; F *= 10) {
+        if (F * Math.sin(alpha * deg) > 0.4 * (20 * g + F * Math.cos(alpha * deg))) return false;
+      }
+      return true;
+    };
+    check(!stuck(40), 'p2 B 推力太平时推得动');
+    const optB = stuck(20);
     const fC = (t: number) => 1 * g * Math.sin(t * deg);
     const optC = fC(20) > fC(10);
     const optD = 0 > 0; // 匀速：合力为零，水平方向没有摩擦力

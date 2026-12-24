@@ -5,54 +5,85 @@
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { agree, bisect, boost, chosen, gamma, lambdaMatrix, radar } from './physics.special-relativity._relativity.ts';
+import { agree, bisect, boost, chosen, clockRate, gamma, lambdaMatrix, radar } from './physics.special-relativity._relativity.ts';
 
 export const verification: Verification = {
   lesson: 'physics.special-relativity.lorentz-transformation',
   notes: {
-    p1: '雷达法求 (t, x) = (3 s, 2 光秒) 在 S′（0.6c）里的 t′；和 γ(t − βx) 核对。',
-    p2: 'A：v = 250 m/s，事件取 x = ±4000 km 和 ±1000 km、t = 0 和 5 s，雷达法算出的 t′ 和 γt 之差和 γv|x|/c² 一致，最大约 11 ns；B：x 相同、t 不同的两个事件，x′ 不同（反例）；C：雷达法把 (ct, x) = (1, 0)、(0, 1) 换成 S′ 坐标，拼成矩阵求行列式，等于 1，和 Λ(β) 的行列式一致；D：S 里 x = 0 先后两个事件，在 S′ 里 x′ 不同（反例）；E：先用雷达法换到 S′，再把 S′ 当成静止、S 以 −v 运动换回去，回到原来的坐标。',
+    p1: '在航线上 0 到 3.84 光秒之间对 x 二分，使雷达法算出的 t′ 等于 4 s；和由 γ(t − βx) = t 解出的 x = t(1 − 1/γ)/β 核对。解答里的 x′ = −3 也用雷达法核对。',
+    p2: 'A：取 t > 0、x < 0 的事件，雷达法算出 t′ > t（反例）；B：0.1c 到 0.95c 几个速度下，S 里同时、相距 1 光秒的两次闪灯，雷达法算出的 |Δx′| 和 γ 一致，都大于 1；C：同一个事件用 v、−v 各算一次雷达坐标，t′ 不同（反例）；D：在 0.1c 到 0.95c 几个速度下，雷达法把 (ct, x) = (1, 0)、(0, 1) 换成 S′ 坐标，拼成矩阵求行列式，等于 1，和 Λ(β) 的行列式一致；四个数里绝对值最小的是 γβ，速度取到 0.999999c 时一路变大，超过 500；E：S 里 x = 0 处隔 1 秒的两次闪灯，雷达法算出的 |Δx′| 和 γβ 一致，0.8c、0.95c 时大于 1（反例），而 |Δx′|/Δt′ 仍是 β。',
     p3: '对 v 二分，使雷达法算出 A、B 在 S′ 里的 t′ 相同；和 c²Δt/Δx 核对。',
-    p4: '雷达法求 S 里同时、相距 900 m 的两个事件在 S′（0.8c）里的 t′ 之差；和 γvΔx/c² 核对。',
+    p4: '地球参考系里逐步追信号（二分），飞船的钟走多快用光钟算（clockRate）；和飞船参考系里地球以 0.8c 退去、信号来回追的算法核对，再和洛伦兹变换（逆变换、正变换）核对。',
   },
   compute() {
     // p1（c = 1）
-    const p1 = agree(radar(0.6, 1, { t: 3, x: 2 }).t, boost(0.6, 3, 2)[0], 'p1');
+    const v1 = 0.96;
+    const x1 = bisect((x) => radar(v1, 1, { t: 4, x }).t - 4, 0, v1 * 4 - 1e-9);
+    const p1 = agree(x1, (4 * (1 - 1 / gamma(v1))) / v1, 'p1', 1e-8);
+    agree(radar(v1, 1, { t: 4, x: x1 }).x, -3, 'p1 解答里的 x′', 1e-7);
 
     // p2
-    const c = 3e8;
-    const vA = 250;
-    const xs = [-4e6, -1e6, 1e6, 4e6];
-    const diffs = xs.flatMap((x) => [0, 5].map((t) => [x, radar(vA, c, { t, x }).t - gamma(vA / c) * t]));
-    diffs.forEach(([x, d]) => agree(Math.abs(d), (gamma(vA / c) * vA * Math.abs(x)) / (c * c), 'p2 A', 1e-4));
-    const A2 = diffs.every(([, d]) => Math.abs(d) < 1e-6);
-    const B2 = Math.abs(radar(0.6, 1, { t: 0, x: 1 }).x - radar(0.6, 1, { t: 2, x: 1 }).x) < 1e-12;
-    const col = (ct: number, x: number): [number, number] => {
-      const e = radar(0.6, 1, { t: ct, x });
-      return [e.t, e.x];
+    const early = radar(0.6, 1, { t: 1, x: -1 });
+    const A2 = !(early.t > 1);
+    const speeds = [0.1, 0.3, 0.6, 0.8, 0.95];
+    const B2 = speeds.every((v) => {
+      const gap = Math.abs(radar(v, 1, { t: 0, x: 1 }).x - radar(v, 1, { t: 0, x: 0 }).x);
+      return agree(gap, gamma(v), 'p2 B', 1e-8) > 1;
+    });
+    const one = radar(0.6, 1, { t: 2, x: 0.5 });
+    const other = radar(-0.6, 1, { t: 2, x: 0.5 });
+    const C2 = Math.abs(one.t - other.t) < 1e-9 && Math.abs(one.x + other.x) < 1e-9;
+    // 矩阵的四个数：雷达法把 (1, 0)、(0, 1) 换过去，看绝对值里最小的一个
+    const smallest = (v: number): number => {
+      const p = radar(v, 1, { t: 1, x: 0 });
+      const q = radar(v, 1, { t: 0, x: 1 });
+      const least = Math.min(...[p.t, p.x, q.t, q.x].map(Math.abs));
+      return agree(least, gamma(v) * v, 'p2 D 四个数', 1e-6);
     };
-    const [a, b] = col(1, 0);
-    const [cc, d] = col(0, 1);
-    const det = a * d - cc * b;
-    const L = lambdaMatrix(0.6);
-    agree(det, L[0][0] * L[1][1] - L[0][1] * L[1][0], 'p2 C', 1e-9);
-    const C2 = Math.abs(det - 1) < 1e-9;
-    const D2 = Math.abs(radar(0.6, 1, { t: 0, x: 0 }).x - radar(0.6, 1, { t: 1, x: 0 }).x) < 1e-12;
-    const there = radar(0.6, 1, { t: 1.3, x: -0.7 });
-    const backAgain = radar(-0.6, 1, { t: there.t, x: there.x });
-    const E2 = Math.abs(backAgain.t - 1.3) < 1e-9 && Math.abs(backAgain.x + 0.7) < 1e-9;
+    const near1 = [...speeds, 0.99, 0.9999, 0.999999].map(smallest);
+    const grows = near1.every((s, i) => i === 0 || s > near1[i - 1]) && near1[near1.length - 1] > 500;
+    const D2 = grows && speeds.every((v) => {
+      const p = radar(v, 1, { t: 1, x: 0 });
+      const q = radar(v, 1, { t: 0, x: 1 });
+      const det = p.t * q.x - q.t * p.x;
+      const L = lambdaMatrix(v);
+      agree(det, L[0][0] * L[1][1] - L[0][1] * L[1][0], 'p2 D', 1e-8);
+      return Math.abs(det - 1) < 1e-8;
+    });
+    const E2 = speeds.every((v) => {
+      const first = radar(v, 1, { t: 0, x: 0 });
+      const second = radar(v, 1, { t: 1, x: 0 });
+      const gap = agree(Math.abs(second.x - first.x), gamma(v) * v, 'p2 E 相距', 1e-8);
+      agree(gap / (second.t - first.t), v, 'p2 E 灯的速率', 1e-8);
+      return gap <= 1;
+    });
     const p2 = chosen([A2, B2, C2, D2, E2]);
 
     // p3
+    const c = 3e8;
     const dt3 = 1e-6;
     const dx3 = 600;
     const v3 = bisect((v) => radar(v, c, { t: dt3, x: dx3 }).t - radar(v, c, { t: 0, x: 0 }).t, -0.99 * c, 0.99 * c);
     const p3 = agree(v3 / c, (c * c * dt3) / dx3 / c, 'p3', 1e-8);
 
     // p4
-    const v4 = 0.8 * c;
-    const gap = Math.abs(radar(v4, c, { t: 0, x: 900 }).t - radar(v4, c, { t: 0, x: 0 }).t);
-    const p4 = agree(gap * 1e6, ((gamma(0.8) * v4 * 900) / (c * c)) * 1e6, 'p4');
+    // 地球参考系，单位：小时、光小时
+    const v4 = 0.8;
+    const rate = clockRate(v4, 1);
+    const ask = 1 / rate;
+    const heard = bisect((t) => v4 * ask - (t - ask), ask, ask + 10);
+    const answered = bisect((t) => v4 * t - (t - heard), heard, 1000);
+    const byEarth = rate * answered;
+    // 飞船参考系：地球在 −v t′ 处退去
+    const heard2 = bisect((t) => t - 1 - v4 * t, 1, 1000);
+    const byShip = heard2 + v4 * heard2;
+    agree(byEarth, byShip, 'p4：两个参考系', 1e-8);
+    agree(heard, rate * heard2, 'p4：地球的钟收到时的读数', 1e-8);
+    // 洛伦兹变换
+    const [tAsk, xAsk] = boost(-v4, 1, 0);
+    const tHeard = tAsk + xAsk;
+    const tBack = tHeard / (1 - v4);
+    const p4 = agree(byEarth, boost(v4, tBack, v4 * tBack)[0], 'p4', 1e-8);
 
     return {
       p1: { type: 'number', value: p1 },

@@ -42,7 +42,7 @@ function fringeShift(L1: number, L2: number, lambda: number, v: number, c: numbe
 export const verification: Verification = {
   lesson: 'physics.special-relativity.postulates',
   notes: {
-    p1: '光沿 -x 以 c 传播、飞船沿 +x 以 0.6c 运动；逐点算光的位置，按伽利略变换 x′ = x − vt 换到飞船系再求速率，和 |−c − v| 核对。',
+    p1: '在以太系里取太阳的速度使第一次测量时地球静止，地球沿圆轨道走半圈，由轨道位置的差商求半年后的速率 v；再用二分法追光算这台仪器（臂长由 30 km/s 时移动 0.4 条定出）在 v 下转 90° 的条纹移动（外推到最低阶）；和 0.4 × 2² 核对。',
     p2: 'A 是光速不变原理本身；B、E 是相对性原理；C 用速度合成算出 c 而不是 1.5c；D 对一组光源速度（-0.9c 到 0.9c）合成光速，都是 c。',
     p3: '以太系里用二分法算两臂往返时间（不展开），条纹移动除以 β² 后在 β = 0.001、0.002 两处外推到 β → 0，得最低阶系数，再乘题设的 β²；和 (L1 + L2)v²/(λc²) 核对。',
     p4: '光在 S 里沿 60° 方向，逐点按伽利略变换换到 S′ 求速率，和 √((c/2 − v)² + 3c²/4) 核对。',
@@ -50,10 +50,29 @@ export const verification: Verification = {
   compute() {
     const c = 1;
 
-    // p1
-    const v1 = 0.6;
-    const [vx1, vy1] = galileanVelocity((t) => [5 - c * t, 0], v1);
-    const p1 = agree(Math.hypot(vx1, vy1), Math.abs(-c - v1), 'p1');
+    // p1（km/s、一年 = 1）：太阳相对以太匀速运动，速度取成让 t = 0 时地球静止；地球绕太阳匀速圆周运动
+    const u1 = 30;
+    const R1 = u1 / (2 * Math.PI);
+    const earth = (t: number): [number, number] => [
+      R1 * Math.sin(2 * Math.PI * t) - u1 * t,
+      R1 * (1 - Math.cos(2 * Math.PI * t)),
+    ];
+    const speedAt = (t: number): number => {
+      const h = 1e-5;
+      const [xa, ya] = earth(t - h);
+      const [xb, yb] = earth(t + h);
+      return Math.hypot(xb - xa, yb - ya) / (2 * h);
+    };
+    check(speedAt(0) < 1e-6, 'p1：第一次测量时地球相对以太静止');
+    check(Math.abs(speedAt(0.25) - u1 * Math.SQRT2) < 1e-6, 'p1 解答：三个月后约 42 km/s');
+    // 臂长与波长之比 L/λ：由 30 km/s 时移动 0.4 条定出；条纹移动用追光的往返时间，取最低阶系数
+    const perL = (beta: number): number => fringeShift(1, 1, 1, beta, 1) / (beta * beta);
+    const k = (4 * perL(0.001) - perL(0.002)) / 3;
+    const cKm = 3e5;
+    const armPerLambda = 0.4 / (k * (u1 / cKm) ** 2);
+    const shiftAt = (v: number): number => armPerLambda * k * (v / cKm) ** 2;
+    const p1 = agree(shiftAt(speedAt(0.5)), 0.4 * 2 ** 2, 'p1', 1e-7);
+    check(Math.abs(shiftAt(speedAt(0.25)) - 0.8) < 1e-6, 'p1 解答：三个月后该移动 0.8 条');
 
     // p2
     const A2 = true;

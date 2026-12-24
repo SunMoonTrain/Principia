@@ -69,6 +69,9 @@ export const verification: Verification = {
     const pi = piDigitsMachin(N);
     if (pi.join('') !== piDigitsSpigot(N).join('')) throw new Error('p2：两种算法给出的 π 的数字不同');
     if (pi.slice(0, 5).join() !== '1,4,1,5,9') throw new Error('p2：A 的开头几项和题面不符');
+    // 解答说：连开头的 3 一共 608 个正确的数字里有 50 个 7，比别的数字都少
+    const counts = Array.from({ length: 10 }, (_, k) => [3, ...pi.slice(0, 607)].filter((d) => d === k).length);
+    if (counts[7] !== 50 || counts.some((c, k) => k !== 7 && c <= 50)) throw new Error('p2：前 608 个数字里 7 的个数和解答不符');
     const sums = (d: number[]): number[] => d.reduce<number[]>((acc, x) => [...acc, (acc.at(-1) ?? 0) + x], []);
     const piSums = sums(pi);
     if (piSums.slice(0, 5).join() !== '1,5,6,11,20') throw new Error('p2：B 的开头几项和题面不符');

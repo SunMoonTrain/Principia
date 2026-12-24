@@ -1,33 +1,46 @@
 - id: p1
   tier: easy
   statement: |
-    一只钟随飞船以$0.8c$相对地面匀速直线运动。飞船上的钟走了$6\,\mu\mathrm s$，在地面参考系里，这段时间是多长？
+    《西游记》里，天上过一日，下界就过一年。孙悟空上天当了半个多月弼马温，回到花果山，猴子们却说他去了十几年。
+
+    飞船飞得够快，也能这样。要让船上的钟每走 1 天，地面参考系里就过 365 天，飞船的速率只能比光速慢多少？
+
+    以$\mathrm{km/s}$为单位，保留两位有效数字。$c$取$3.00\times10^5\,\mathrm{km/s}$。
   answer:
     type: number
-    value: 10
+    value: 3.00e5*(1-sqrt(1-1/365^2))
     unit: |
-      $\mu\mathrm s$
+      $\mathrm{km/s}$
+  tolerance: { abs: 0.05 }
   hints:
     - |
-      飞船上的钟两次读数，发生在飞船里的同一地点。它读出的是哪一种时间？
+      船上的钟读的是哪一种时间？由此先求$\gamma$，再倒过来求速率。
     - |
-      它读出的是固有时。洛伦兹因子是${\gamma=\frac{1}{\sqrt{1-0.8^2}}=\frac{1}{0.6}}$。
+      船上的钟读固有时，所以${\gamma=365}$，${1-\beta^2=\frac1{365^2}}$。左边是$(1-\beta)(1+\beta)$，$\beta$非常接近 1。要的是$c(1-\beta)$。
     - |
-      在地面参考系里，
+      $\beta$非常接近 1，所以${1+\beta\approx2}$，
 
       $$
-      \Delta t=\gamma\Delta\tau=\frac{6}{0.6}\,\mu\mathrm s=10\,\mu\mathrm s ,
+      1-\beta\approx\frac1{2\times365^2}\approx3.75\times10^{-6} .
       $$
 
-      填 10。
+      乘上${c=3.00\times10^5\,\mathrm{km/s}}$，约$1.1\,\mathrm{km/s}$，填 1.1。
   solution: |
-    飞船上的钟读出固有时${\Delta\tau=6\,\mu\mathrm s}$。洛伦兹因子是${\gamma=\frac{1}{0.6}=\frac53}$，所以在地面参考系里相隔
+    船上的钟读固有时，地面参考系里的间隔是它的 365 倍，所以${\gamma=365}$。由${1-\beta^2=\frac1{\gamma^2}}$，
 
     $$
-    \Delta t=\gamma\Delta\tau=10\,\mu\mathrm s .
+    (1-\beta)(1+\beta)=\frac1{365^2} .
     $$
 
-    地面上过了$10\,\mu\mathrm s$，飞船上的钟只走了$6\,\mu\mathrm s$。
+    $\beta$非常接近 1，${1+\beta\approx2}$，所以
+
+    $$
+    c(1-\beta)\approx\frac{3.00\times10^5}{2\times365^2}\,\mathrm{km/s}\approx1.1\,\mathrm{km/s} .
+    $$
+
+    光每秒走 30 万千米，飞船每秒只许落下一千米多一点。飞到$0.9999c$都远远不够，那时$\gamma$才约 70.7。
+
+    这样的事真有。大型强子对撞机（Large Hadron Collider）里的质子只比光每秒慢约 3 米，$\gamma$约 7000。质子自己过一天，外面过将近二十年。
 
 - id: p2
   tier: easy
@@ -119,41 +132,43 @@
 - id: p4
   tier: medium
   statement: |
-    飞机以$250\,\mathrm{m/s}$的速度匀速飞行，在地面参考系里飞了$10\,\mathrm h$。只考虑狭义相对论的时间延缓，把地面当作惯性系。
+    1964 年起，有人带着原子钟坐飞机，到各国去给当地的标准钟对时。只看时间延缓，钟一搬动就会走慢。坐飞机慢得厉害，时间却短。坐高铁慢得轻，时间却长。
 
-    飞机上的钟比地面的钟少走多少？$c$取$3\times10^8\,\mathrm{m/s}$。
+    甲、乙两地的钟早已同步。两只原子钟在甲地对准，走同样长的路送到乙地。一只坐飞机，时速 900 千米，一只坐高铁，时速 300 千米，都一路匀速。
+
+    送到时和乙地的钟比，飞机上那只少走的时间，是高铁上那只的几倍？只考虑时间延缓，把地面当作惯性系。
   answer:
     type: number
-    value: 12.5
-    unit: |
-      $\mathrm{ns}$
+    value: 3
   hints:
     - |
-      少走的时间是$\Delta t\bigl(1-\frac1\gamma\bigr)$。飞机的速度远小于$c$，直接算$\gamma$会被舍入误差淹没。
+      路程没有给，先把它记作$D$。少走的时间，等于路上花的时间乘上每一秒里慢掉的份额。这两个因子各和速率有什么关系？
     - |
-      用近似
+      路上花的时间是$\frac Dv$。速率远小于$c$，每一秒里慢掉的份额是
 
       $$
-      1-\frac1\gamma=1-\sqrt{1-\frac{v^2}{c^2}}\approx\frac{v^2}{2c^2} .
+      1-\frac1\gamma\approx\frac{v^2}{2c^2} .
       $$
     - |
-      $10\,\mathrm h$是$36000\,\mathrm s$，所以少走
+      两者相乘，少走的时间是
 
       $$
-      36000\times\frac{250^2}{2\times9\times10^{16}}\,\mathrm s=1.25\times10^{-8}\,\mathrm s=12.5\,\mathrm{ns} ,
+      \frac Dv\cdot\frac{v^2}{2c^2}=\frac{Dv}{2c^2} .
       $$
 
-      填 12.5。
+      路程相同，它就和速率成正比。飞机的速率是高铁的 3 倍，所以少走的时间也是 3 倍，填 3。
   solution: |
-    在地面参考系里${\Delta t=3.6\times10^4\,\mathrm s}$，飞机上的钟少走
+    设路程是$D$。以$v$走完要用$\frac Dv$，每一秒里慢掉的份额约是$\frac{v^2}{2c^2}$，所以少走的时间是
 
     $$
-    \Delta t\cdot\frac{v^2}{2c^2}=3.6\times10^4\times\frac{6.25\times10^4}{1.8\times10^{17}}\,\mathrm s=1.25\times10^{-8}\,\mathrm s ,
+    \frac Dv\cdot\frac{v^2}{2c^2}=\frac{Dv}{2c^2} .
     $$
 
-    也就是$12.5\,\mathrm{ns}$。
+    路程约掉了，比值就是速率之比，3 倍。路程取 2000 千米时，飞机上的钟少走约$2.8\,\mathrm{ns}$，高铁上的约$0.93\,\mathrm{ns}$。
 
-    1971 年，哈费尔（Joseph Hafele）和基廷（Richard Keating）带着原子钟乘民航飞机环球飞行。测到的差别是几十到几百纳秒，其中还有引力和地球自转的效应。
+    飞机的速率是高铁的 3 倍，每一秒里慢掉的份额就是 9 倍，路上的时间却只减到三分之一，抵不过来。所以只看这个效应，送钟越慢越准。慢到极限，少走的时间趋于零，用这个办法也能把两地的钟对准。
+
+    真的坐飞机送钟，还要算别的。引力让高处的钟走得快些，飞在一万米高时，这比上面算的效应还大。1971 年，哈费尔（Joseph Hafele）和基廷（Richard Keating）带着原子钟乘民航飞机环球飞行。测到的差别是几十到几百纳秒，其中还有引力和地球自转的效应。
 
 - id: p5
   tier: hard

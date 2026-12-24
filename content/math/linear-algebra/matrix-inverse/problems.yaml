@@ -1,23 +1,49 @@
 - id: p1
   tier: easy
   statement: |
-    求$A=\begin{pmatrix}3&1\\5&2\end{pmatrix}$的:term[逆矩阵]{id="math.linear-algebra.inverse-matrix"}（inverse matrix），按行依次填写四个数。
+    1979 年，沙米尔（Adi Shamir）等三人在文章里问：两个人隔着电话，手里没有牌，能不能公平地打扑克？他们打了个比方。乙把每张牌各锁进一只箱子，甲随手挑一只，再挂上自己的锁还给乙。乙开掉自己的锁，甲最后开掉自己的锁，看见了牌，乙却不知道是哪一张。
+
+    隔着电话递不了箱子，要把牌写成数，用计算来上锁。设想用矩阵：牌写成向量$\vb x$，乙上锁是左乘可逆矩阵$P$，甲上锁是左乘可逆矩阵$Q$。开锁就是左乘自己那个矩阵的:term[逆矩阵]{id="math.linear-algebra.inverse-matrix"}（inverse matrix）。
+
+    下面每个选项依次写着$P$、$Q$。哪几对能让甲最后看见的总是原来的$\vb x$，不论它是哪个向量？
   answer:
-    type: tuple
-    value: [2, -1, -5, 3]
+    type: choice
+    multiple: true
+    options:
+      - |
+        $\begin{pmatrix}1&0\\0&2\end{pmatrix}$、$\begin{pmatrix}1&1\\0&1\end{pmatrix}$
+      - |
+        $\begin{pmatrix}1&2\\0&1\end{pmatrix}$、$\begin{pmatrix}1&5\\0&1\end{pmatrix}$
+      - |
+        $\begin{pmatrix}1&1\\0&1\end{pmatrix}$、$\begin{pmatrix}1&0\\0&2\end{pmatrix}$
+      - |
+        $\begin{pmatrix}0&1\\1&0\end{pmatrix}$、$\begin{pmatrix}2&0\\0&3\end{pmatrix}$
+      - |
+        $\begin{pmatrix}1&1\\1&2\end{pmatrix}$、$\begin{pmatrix}2&1\\1&3\end{pmatrix}$
+    value: [2, 5]
   hints:
     - |
-      用二阶矩阵的逆的公式，先看$ad-bc$是不是零。
+      把四步依次写在$\vb x$的左边，先做的挨着$\vb x$。甲最后看见的是什么？
     - |
-      ${ad-bc=3\cdot2-1\cdot5=1}$。主对角线上的两个数对调，另外两个数变号。
+      甲看见的是$Q^{-1}P^{-1}QP\vb x$。前两个矩阵合起来是$(PQ)^{-1}$，后两个是$QP$。它们相乘等于$I$，要$P$、$Q$满足什么？
     - |
-      $A^{-1}=\begin{pmatrix}2&-1\\-5&3\end{pmatrix}$。验算：
+      $(PQ)^{-1}QP=I$，两边左乘$PQ$，就是${QP=PQ}$。反过来，${QP=PQ}$时甲看见的正是$\vb x$。所以只要看哪几对能交换次序。
 
-      $$
-      \begin{pmatrix}3&1\\5&2\end{pmatrix}\begin{pmatrix}2&-1\\-5&3\end{pmatrix}=\begin{pmatrix}6-5&-3+3\\10-10&-5+6\end{pmatrix}=I .
-      $$
+      选项 A 里，两种次序的第一行是$(1,1)$和$(1,2)$，不行。选项 C 是同一对矩阵对调，也不行。
+
+      选项 D 里，两种次序的第一行是$(0,3)$和$(0,2)$，不行。
+
+      选项 B 两种次序都得$\begin{pmatrix}1&7\\0&1\end{pmatrix}$。选项 E 两种次序都得$\begin{pmatrix}3&4\\4&7\end{pmatrix}$。所以选 B、E。
   solution: |
-    ${ad-bc=6-5=1}$，由二阶矩阵的公式，$A^{-1}=\begin{pmatrix}2&-1\\-5&3\end{pmatrix}$，填 `2, -1, -5, 3`。
+    甲最后看见的是$Q^{-1}P^{-1}QP\vb x$，也就是$(PQ)^{-1}QP\vb x$。它总等于原来的$\vb x$，当且仅当${PQ=QP}$。
+
+    选项 A 的两种次序不同，第一行就是$(1,1)$和$(1,2)$。选项 C 只是把 A 的两个矩阵对调，不必再算。选项 D 的第一行是$(0,3)$和$(0,2)$，也不同。
+
+    选项 B 的两种次序都得$\begin{pmatrix}1&7\\0&1\end{pmatrix}$。选项 E 里，$Q$就是$P+I$，两种次序都是$P^2+P$。所以选 B、E。
+
+    箱子上的两把锁，先开哪一把都行，所以看上去这个办法总行得通。矩阵却像袜子和鞋：乙的$P$先乘上去，被$Q$压在里面，不能随便抽走。
+
+    沙米尔他们用的锁不是矩阵，而是乘方，再除以一个大素数取余数。先$a$次方再$b$次方，和反过来做，结果一样，锁就能按任何次序开。
 
 - id: p2
   tier: easy

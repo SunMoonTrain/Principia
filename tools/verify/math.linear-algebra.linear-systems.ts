@@ -88,8 +88,8 @@ export const verification: Verification = {
     const cases: number[][] = [];
     for (let cat = 1; cat <= 80; cat++)
       for (let turtle = 1; turtle <= 80; turtle++) {
-        const table = 95 - cat + turtle;
-        if (table > 0 && table + turtle - cat === 55) cases.push([table, cat, turtle]);
+        const table = 170 - cat + turtle;
+        if (table > 0 && table + turtle - cat === 130) cases.push([table, cat, turtle]);
       }
     const p1b = quantities.flatMap((q, i) => (new Set(cases.map((s) => dot(q, s))).size === 1 ? [i + 1] : []));
     if (cases.length < 2 || p1.join() !== p1b.join()) throw new Error('p1：两种办法不一致');

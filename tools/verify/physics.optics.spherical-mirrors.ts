@@ -17,9 +17,16 @@ function mirrorImage(s: number, Rgeo: number): number {
   return paraxialLimit((u) => -axisCrossing(reflectAt({ p: [-s, 0], d: dirOf(u) }, 0, Rgeo)!), 1e-3);
 }
 
-/** 平行光（高度很小）射来时反射光线和光轴的交点：焦距（镜前为正）。 */
-function mirrorFocus(Rgeo: number): number {
-  return paraxialLimit((h) => -axisCrossing(reflectAt({ p: [-1, h * Math.abs(Rgeo)], d: [1, 0] }, 0, Rgeo)!), 1e-3);
+/** 物点 (−s, y) 发出、射到镜面高 h1、h2 处的两条光线，反射后所在直线的交点：返回 [像距（镜前为正）, 像高]。 */
+function imageBy(s: number, y: number, Rgeo: number, h1: number, h2: number): [number, number] {
+  const R = Math.abs(Rgeo);
+  const via = (h: number) => {
+    const x = (Math.sign(Rgeo) * h * h) / (R + Math.sqrt(R * R - h * h));
+    const L = Math.hypot(x + s, h - y);
+    return reflectAt({ p: [-s, y], d: [(x + s) / L, (h - y) / L] }, 0, Rgeo)!;
+  };
+  const q = intersect(via(h1), via(h2));
+  return [-q[0], q[1]];
 }
 
 /** 物高 y（很小）在镜前 s 处，由物点发出的两条光线反射后的交点求像点：返回 [像距（镜前为正）, 像高]。 */
@@ -36,36 +43,36 @@ function mirrorImagePoint(s: number, y: number, Rgeo: number): [number, number] 
 export const verification: Verification = {
   lesson: 'physics.optics.spherical-mirrors',
   notes: {
-    p1: '1/45 + 1/s\' = 2/30；和精确追光线核对：球心在镜前 30 处，物点在镜前 45 处，倾角取 10⁻³、5×10⁻⁴ rad，按反射定律的向量形式反射，量和光轴的交点，外推到倾角为零。',
-    p2: '逐条用例子（精确追光线外推到近轴）：A 反射定律和介质无关，平行光会聚点不变（对）；B R = 20、40 时焦距 10、20，半径大的离镜面远（错）；C 凸面镜 R = 30，物距 5、30、300、3000 的像距 −3.75、−10、−14.3、−14.9，都在镜后（错）；D 凹面镜 f = 15，物距 20、17、16 时像距 60、127.5、240，放大率 3、7.5、15（对）；E 同一组物距，凸面镜对实物的像离顶点都小于 15（对）；解答说的虚物例外也核了：射向镜后 5 处的会聚光，反射后交在镜前 7.5 处。',
+    p1: 'm 的大小 28/50 = 0.56，s\' = 0.84，1/f = 1/1.5 + 1/0.84，直径 4f = 2.154；和精确追光线核对：物距 1.5，物点离轴 0.0001，由两条反射光线的交点求像高，在镜面半径 R 上二分，使像高是物高的 −0.56 倍，直径就是 2R。',
+    p2: '镜子焦距 30，街上的点在 5000 外、离轴 ±500，逐条精确追光线：A 只留射到上半边的光线，两个物点照样各会聚到原来的像点（错）；B 光线射到直径两倍处，像高不变（错）；C 只留镜面上一小块的光线，两个物点都还成像在原处（对）；D 物距从 5000 减到 1000，像距从 30.18 增到 30.93（对）；E 焦距 15 的镜子，像高只有一半（错）。',
     p3: '要正立放大 2 倍：s\' = −30，1/f = 1/15 − 1/30，R = 2f；和精确追光线核对：在 R 上二分，使物距 15 的近轴像距（追光线外推）等于 −30，再用两条光线的交点核对像高是物高的 +2 倍。',
-    p4: '1/4.0 + 1/s\' = 1/(−0.40)，像高 = 1.8 × (−s\'/4.0)；和精确追光线核对：物高取 1.8 μm（近轴；取 1.8 mm 时像距已差 4×10⁻⁶），由物点发出两条光线反射后的反向延长线求交点，像高按比例放大 10⁶ 倍。',
+    p4: '像高 80 × 11.7/468 = 2.0 mm，m = 1/850，s = 3.9 × (850 − 1) mm；和精确追光线核对：R = 7.8 mm 的凸面镜，物高取 1 mm，物点发出的两条光线射到顶点上下很近的两处（外推到高度为零），由反射后的反向延长线求交点，在物距上二分，使放大率等于 1/850。',
   },
   compute() {
     // p1
-    const s1 = 1 / (2 / 30 - 1 / 45);
-    const p1 = agree(mirrorImage(45, -30), s1, 'p1 像距', 1e-7);
+    const sImage1 = (1.5 * 28) / 50;
+    const f1 = 1 / (1 / 1.5 + 1 / sImage1);
+    const R1 = bisect((R) => mirrorImagePoint(1.5, 1e-4, -R)[1] / 1e-4 + 28 / 50, 0.5, 2);
+    const p1 = agree(2 * R1, 4 * f1, 'p1 玻璃球的直径', 1e-6);
+    agree(mirrorImage(1.5, -R1), sImage1, 'p1 像距', 1e-6);
 
-    // p2
-    const optA = true; // 反射定律的向量形式里没有折射率，焦距和周围介质无关
-    const f20 = mirrorFocus(-20);
-    const f40 = mirrorFocus(-40);
-    check(Math.abs(f20 - 10) < 1e-4 && Math.abs(f40 - 20) < 1e-4, 'B：焦距 10 和 20');
-    const optB = f40 < f20;
-    const convex = [5, 30, 300, 3000].map((s) => mirrorImage(s, 30));
-    check(convex.every((x) => x < 0 && x > -15), 'C、E：凸面镜的像都在镜后、离顶点不到 15');
-    const optC = convex.some((x) => x > 0);
-    const near = [20, 17, 16].map((s) => mirrorImagePoint(s, 1e-4, -30));
-    check(
-      near[0][0] < near[1][0] && near[1][0] < near[2][0] && Math.abs(near[0][1]) < Math.abs(near[1][1]) && Math.abs(near[1][1]) < Math.abs(near[2][1]),
-      'D：物越靠近焦点，像越远越大',
-    );
-    check(Math.abs(near[0][0] - 60) < 1e-4 && Math.abs(near[2][0] - 240) < 1e-3, 'D：像距 60 和 240');
-    const optD = true;
-    const optE = convex.every((x) => x < 0 && -x < 15);
-    // 解答 E 补的半句：对虚物不一定。会聚的光射向凸面镜，虚物在镜后 5（焦距以内），成镜前的实像（追光线：光射向镜后的点）。
-    const virt = paraxialLimit((u) => -axisCrossing(reflectAt({ p: [-20, 25 * Math.tan(u)], d: dirOf(-u) }, 0, 30)!), 1e-3);
-    check(Math.abs(virt - 1 / (1 / -15 - 1 / -5)) < 1e-6 && virt > 0, 'E 的解答：虚物在镜后 5 时像在镜前 7.5（实像）');
+    // p2（长度用 cm）。光线射到镜面上的高度比焦距小得多，球差可以不计。
+    const near = (a: number, b: number) => Math.abs(a - b) <= 0.02 * Math.abs(b);
+    const street = [500, -500];
+    const full = street.map((y) => imageBy(5000, y, -60, -2, 2));
+    full.forEach((q, i) => check(near(q[1], (-street[i] * 30) / 5000), 'p2：整面镜子成倒立的像，像高 fy/s'));
+    const upper = street.map((y) => imageBy(5000, y, -60, 0.5, 2)); // 下半边遮住
+    const optA = !upper.every((q, i) => near(q[1], full[i][1]) && near(q[0], full[i][0]));
+    const wide = street.map((y) => imageBy(5000, y, -60, -4, 4)); // 直径两倍
+    const optB = near(wide[0][1], 2 * full[0][1]);
+    check(near(wide[0][1], full[0][1]), 'p2 B：像高不变');
+    const piece = street.map((y) => imageBy(5000, y, -60, 1.5, 2)); // 一小块碎片
+    const optC = piece.every((q, i) => near(q[1], full[i][1]) && near(q[0], full[i][0]));
+    const optD = mirrorImage(1000, -60) > mirrorImage(5000, -60);
+    agree(mirrorImage(1000, -60), 1 / (1 / 30 - 1 / 1000), 'p2 D：像距', 1e-3);
+    const curved = imageBy(5000, 500, -30, -1, 1);
+    const optE = Math.abs(curved[1]) > Math.abs(full[0][1]);
+    check(near(curved[1], full[0][1] / 2), 'p2 E：焦距减半，像高减半');
     const p2 = chosen([optA, optB, optC, optD, optE]);
 
     // p3
@@ -77,12 +84,11 @@ export const verification: Verification = {
     agree(y3 / 1e-4, 2, 'p3 放大率 +2', 1e-6);
     const p3 = R3;
 
-    // p4（长度用 m，答案用 cm）
-    const si = 1 / (1 / -0.4 - 1 / 4.0);
-    const h4 = 1.8 * (-si / 4.0) * 100;
-    const [x4, y4] = mirrorImagePoint(4.0, 1.8e-6, 0.8);
-    agree(x4, si, 'p4 像距', 1e-7);
-    const p4 = agree(y4 * 1e6 * 100, h4, 'p4 像高', 1e-7);
+    // p4（长度用 mm，答案用 m）
+    const m4 = (80 * 11.7) / 468 / 1700;
+    const s4 = 3.9 * (1 / m4 - 1);
+    const sTrace = bisect((s) => paraxialLimit((h) => imageBy(s, 1, 7.8, -h, h)[1], 0.02) - m4, 1000, 10000);
+    const p4 = agree(sTrace, s4, 'p4 物距', 1e-6) / 1000;
 
     return {
       p1: { type: 'number', value: p1 },

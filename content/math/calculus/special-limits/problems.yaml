@@ -67,24 +67,36 @@
 - id: p4
   tier: medium
   statement: |
-    求$\lim_{x\to0}(1-2x)^{\frac3x}$。（可以填精确的式子，也可以保留三位有效数字）
+    1710 年，英国有一种彩票，每 39 张空票配 1 张有奖的票。要买多少张，才有一半的把握至少中一张？
+
+    棣莫弗（Abraham de Moivre）在《机会的学说》里说，不必每次解方程。空票是奖票的$q$倍，就拿$q$乘上一个固定的数，得到的就是要买的张数，$q$越大越准。这个数是多少？
+
+    票很多，各张中不中当作互不影响。算出的张数不必是整数。（可以填精确的式子，也可以保留两位小数）
   answer:
     type: number
-    value: exp(-6)
-  tolerance: { rel: 5.0e-3 }
+    value: ln(2)
+  tolerance: { abs: 0.005 }
   hints:
     - |
-      底数趋于$1$、指数趋于无穷大。凑成$(1+t)^{\frac1t}$，这里${t=-2x}$。
+      买一张不中的概率，用$q$怎样写？设买$x$张时，一张也不中的概率正好是$\frac12$，列出方程。要求的是$q$趋于无穷大时，$\frac xq$的极限。
     - |
-      ${t=-2x}$时${\frac3x=-\frac6t}$，所以${(1-2x)^{\frac3x}=\left[(1+t)^{\frac1t}\right]^{-6}}$。
+      方程是${\left(\frac q{q+1}\right)^x=\frac12}$，也就是${\left(1+\frac1q\right)^x=2}$。两边取自然对数，解出$\frac xq$，再和讲解里的推论对一对。
     - |
-      $x\to0$时$t\to0$，方括号里趋于$e$。所以极限是${e^{-6}\approx0.00248}$，可以填`e^(-6)`。
+      ${x\ln\left(1+\frac1q\right)=\ln2}$。令${t=\frac1q}$，得${\frac xq=\ln2\cdot\frac{t}{\ln(1+t)}}$。
+
+      $q$趋于无穷大时$t\to0$，后一个因子趋于$1$。所以这个数是${\ln2\approx0.69}$，可以填`ln(2)`。
   solution: |
-    令${t=-2x}$，则${\frac3x=-\frac6t}$。$x\to0$时$t\to0$。于是
+    每$q+1$张票里有$q$张空票，买一张不中的概率是$\frac q{q+1}$。买$x$张时一张也不中的概率正好是一半，就是${\left(\frac q{q+1}\right)^x=\frac12}$，也就是${\left(1+\frac1q\right)^x=2}$。取对数，再令${t=\frac1q}$，
 
     $$
-    (1-2x)^{\frac3x}=\left[(1+t)^{\frac1t}\right]^{-6}\to e^{-6}\approx0.00248 .
+    \frac xq=\frac{\ln2}{q\ln\left(1+\frac1q\right)}=\ln2\cdot\frac{t}{\ln(1+t)} .
     $$
+
+    $q$趋于无穷大时$t\to0$，由讲解里的推论，$\frac{\ln(1+t)}t\to1$。所以这个数是${\ln2\approx0.69}$。
+
+    棣莫弗取$0.7$，${39\times0.7=27.3}$，所以要买 28 张。每 40 张里有一张有奖，容易以为买 20 张就有一半把握，其实只有四成。
+
+    今天抽卡也一样。中奖率是千分之六时，平均约$167$次中一次，抽到第$116$次把握才过半。就算抽满$167$次，仍有大约$37\%$的人一次也没有中。
 
 - id: p5
   tier: hard
@@ -271,26 +283,38 @@
 - id: p8
   tier: thinking
   statement: |
-    （1）年利率为$r$，一年分$n$次结息，年底本息是本金的$\left(1+\frac rn\right)^n$倍。$n\to\infty$时它趋于多少？
+    （1）甲银行年利率$3.05\%$，一年结一次息。乙银行年利率$3\%$，一年结几次息随你挑，每天一次、每秒一次都行，结出的利息接着生利息。一万元存一年，结得足够勤，乙能不能赢过甲？说明理由。
 
     （2）求$\left(1+\frac1n\right)^{n^2}$和$\left(1+\frac1{n^2}\right)^n$在$n\to\infty$时的极限。同是「$1^\infty$」，为什么结果不同？
   hints:
     - |
-      （1）想办法凑出$\left(1+\frac1t\right)^t$的样子。
+      （1）乙一年结$n$次，本息是本金的几倍？让$n\to\infty$，看它最多能到多少。
 
       （2）把两个式子都写成一个趋于$e$的式子的幂，看外面的指数。
     - |
-      （1）${r\ne0}$时，令${t=\frac nr}$。
+      （1）年利率是$r$时，倍数是$\left(1+\frac rn\right)^n$。令${t=\frac nr}$，凑出$\left(1+\frac1t\right)^t$。再照讲解的办法展开，看它随$n$怎样变。
 
       （2）第一个是$\left(1+\frac1n\right)^n$的$n$次方。第二个是$\left(1+\frac1{n^2}\right)^{n^2}$的$\frac1n$次方。
     - |
-      （1）${r=0}$时恒为$1$，也就是$e^0$。${r\ne0}$时令${t=\frac nr}$，则${n=rt}$，
+      （1）不能。乙的年利率记作$r$，${r=0.03}$。一年结$n$次，年底本息是本金的$\left(1+\frac rn\right)^n$倍。令${t=\frac nr}$，则${n=rt}$，
 
       $$
       \left(1+\frac rn\right)^n=\left[\left(1+\frac1t\right)^t\right]^r\to e^r .
       $$
 
-      $r<0$时$t\to-\infty$，第二个重要极限对这个方向也成立。所以总是趋于$e^r$。这叫连续复利（continuous compounding）。
+      再看它怎样趋于$e^r$。照讲解的办法用二项式定理展开，含$r^k$的那一项是
+
+      $$
+      \frac{r^k}{k!}\left(1-\frac1n\right)\cdots\left(1-\frac{k-1}n\right).
+      $$
+
+      $n$变大时，每一项都不变小，后面还多出正项。所以倍数随$n$递增，永远小于它的极限$e^r$。
+
+      ${e^{0.03}\approx1.0304545}$，所以乙总不到$10304.55$元。甲有$10305$元，至少多出$0.45$元。
+
+      乙每年结一次是$10300$元，每月结一次就有$10304.16$元，每天结一次是$10304.53$元。再往下分，只剩一两分钱可加。
+
+      利率不变，时时刻刻都在结息，叫连续复利（continuous compounding）。结得再勤，也抵不过$0.05$个百分点的利率。
 
       （2）第一个：讲解里证过$\left(1+\frac1n\right)^n$递增，第一项是$2$，所以它总不小于$2$。于是
 
@@ -316,7 +340,7 @@
 
       一般的道理是${(1+u)^v=\left[(1+u)^{\frac1u}\right]^{uv}}$。$u\to0$时方括号里趋于$e$，结果全看$uv$。「$1^\infty$」只说出了底数和指数的走向，没有说出$uv$的走向，所以定不出极限。
   reference: |
-    （1）$r\ne0$时令$t=\frac nr$，$\left(1+\frac rn\right)^n=\left[\left(1+\frac1t\right)^t\right]^r\to e^r$（$r<0$时$t\to-\infty$，用两个方向的结论）。这叫连续复利。
+    （1）不能。令$t=\frac nr$，$\left(1+\frac rn\right)^n=\left[\left(1+\frac1t\right)^t\right]^r\to e^r$（连续复利），并且随$n$递增，所以总小于$e^r$。乙不到$10000e^{0.03}\approx10304.55$元，甲有$10305$元，至少多$0.45$元。按月、按日结息时乙分别是$10304.16$元、$10304.53$元。只算出极限、没有说明递增，要指出：递增才保证每个$n$都赢不了。也可以直接放大：展开式不超过$1+r+\frac{r^2/2}{1-r/2}<1.0305$。
 
     （2）$\left(1+\frac1n\right)^{n^2}=\left[\left(1+\frac1n\right)^n\right]^n\ge2^n\to+\infty$。$1<\left(1+\frac1{n^2}\right)^n=\left[\left(1+\frac1{n^2}\right)^{n^2}\right]^{1/n}<e^{1/n}\to1$，夹逼得$1$。
 

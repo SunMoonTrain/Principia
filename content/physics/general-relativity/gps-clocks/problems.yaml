@@ -180,7 +180,7 @@
 
     引力那一项让它多走约$39\,\mathrm{ns}$，速度那一项让它少走约$59\,\mathrm{ns}$。
 
-    [时间延缓](lesson:physics.special-relativity.time-dilation)第 4 题只算飞机相对地面的速度，速度那一项只有$12.5\,\mathrm{ns}$。可是在地心参考系里，地面的钟也在动，向东飞的飞机动得更快。
+    [时间延缓](lesson:physics.special-relativity.time-dilation)第 4 题只算钟相对地面的速度。照那样算，这一趟速度那一项只有$12.5\,\mathrm{ns}$。可是在地心参考系里，地面的钟也在动，向东飞的飞机动得更快。
 
 - id: p5
   tier: hard

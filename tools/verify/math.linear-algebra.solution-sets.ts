@@ -3,14 +3,16 @@
 // 单独运行：npx tsx tools/verify/math.linear-algebra.solution-sets.ts
 
 import { fileURLToPath } from 'node:url';
-import { runVerification, type Verification } from './lib.ts';
+import { rootsOf, runVerification, type Verification } from './lib.ts';
 import { add, matVec, rng, rref, scale, solve, sub } from './math.linear-algebra._la.ts';
 
 export const verification: Verification = {
   lesson: 'math.linear-algebra.solution-sets',
   notes: {
     p1: '自由变量个数 = 未知数个数 − 系数部分的主元个数（对系数部分重新化简化行阶梯形数主元）。',
-    p2: '由 x₃ = t 解出 t，代回通解。',
+    p2:
+      '随机造 200 组各不相同、又让两张配方蛋白质相等的含量，每组都解「总重 100、蛋白质不变、鱼粉为 0」的 3×3 方程组，核对解全都一样；' +
+      '再用另一种办法：在 sP + (1 − s)Q 里找鱼粉的零点，两种办法比对。',
     p3: '把条件 x₁ − x₂ = 0 当作第三个方程，解 3×3 方程组；再核对它满足原来两个方程。',
     p4:
       '随机造 200 个以 p、q 为解的方程组（1 到 3 个方程、系数矩阵的每一行都和 q − p 正交、常数项由 Ap 定出，常数项一般不为零），' +
@@ -26,10 +28,27 @@ export const verification: Verification = {
     const p1 = 4 - rref(coefPart).pivots.length;
 
     // p2
-    const p = [1, 2, 0];
-    const d = [3, -1, 1];
-    const t = (2 - p[2]) / d[2];
-    const p2 = add(p, scale(t, d));
+    const recipeP = [64, 30, 6];
+    const recipeQ = [66, 24, 10];
+    const change = sub(recipeQ, recipeP);
+    const rand2 = rng(1972);
+    let mix: number[] | undefined;
+    for (let trial = 0; trial < 200; trial++) {
+      // 玉米、豆粕的含量随便取，鱼粉的含量由「两张配方蛋白质相等」定出
+      const corn = rand2();
+      const soy = rand2();
+      const fish = -(change[0] * corn + change[1] * soy) / change[2];
+      const content = [corn, soy, fish];
+      if (Math.abs(corn - soy) < 0.01) continue;
+      const protein = matVec([content], recipeP)[0];
+      const x = solve([[1, 1, 1], content, [0, 0, 1]], [100, protein, 0]);
+      if (mix && x.some((v, i) => Math.abs(v - mix![i]) > 1e-6)) throw new Error('p2：答案随含量而变');
+      mix ??= x;
+    }
+    const [share] = rootsOf((c) => add(scale(c, recipeP), scale(1 - c, recipeQ))[2], -10.0123, 9.9871, 4000);
+    const byMix = add(scale(share, recipeP), scale(1 - share, recipeQ));
+    if (!mix || byMix.some((v, i) => Math.abs(v - mix![i]) > 1e-6)) throw new Error('p2：两种算法不一致');
+    const p2 = byMix.slice(0, 2);
 
     // p3
     const A3 = [

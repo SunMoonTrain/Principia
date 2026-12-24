@@ -24,7 +24,7 @@ export const verification: Verification = {
   notes: {
     p1: '数相邻已知点之间的变号次数（每个变号的区间里由零点定理至少有一个根，区间互不重叠）；再用经过这四点的折线核对这个数取得到（折线恰好这么多个根）。',
     p2: '逐个检查零点定理的两个条件：在闭区间上连续（格点上的连续模缩小到 10⁻² 以下），两端函数值异号。',
-    p3: '造三个满足全部条件的函数，核对条件后直接读 f(5)；再在 [9, 10] 上二分找 f(a) = 5 的 a，由条件算 1/f(a)。两种办法、三个函数都要一致。',
+    p3: '造三个满足全部条件的函数，核对条件后直接读 f(500)；再在 [999, 1000] 上二分找 f(a) = 500 的 a，由条件算 1/f(a)。两种办法、三个函数都要一致。',
     p4:
       'A 用一笔 200 元的存款跳过去。B、C、D 把罚球不超过 200 次的情形全部试一遍，看一球能不能跳过门槛，再用整数 pn − qk 的变化量另判一次。' +
       'E 看两端的差是不是异号，再用 16 种连续的长法找相等的时刻。',
@@ -49,24 +49,31 @@ export const verification: Verification = {
     ];
     const p2 = fs.flatMap(({ f, a, b }, i) => (continuousOn(f, a, b) && f(a) * f(b) < 0 ? [i + 1] : []));
 
-    // p3：f 连续，f(x)·f(f(x)) = 1，f(10) = 9，求 f(5)
-    // 办法一：造几个满足全部条件的 f，直接读 f(5)。值都在 [1/9, 9] 里，在这一段上等于 1/x，(9, 10] 上用三种不同的连续曲线接到 9
+    // p3：f 连续，f(x)·f(f(x)) = 1，f(1000) = 999，求 f(500)
+    // 办法一：造几个满足全部条件的 f，直接读 f(500)。值都在 [1/999, 999] 里，在这一段上等于 1/x，(999, 1000] 上用三种不同的连续曲线接到 999
+    const M = 999;
     const joins: ((s: number) => number)[] = [(s) => s, (s) => s * s, (s) => Math.sin((Math.PI * s) / 2) ** 3];
     const candidates = joins.map((g) => (x: number): number => {
-      if (x < 1 / 9 || x > 10) return 9;
-      return x <= 9 ? 1 / x : 1 / 9 + (80 / 9) * g(x - 9);
+      if (x < 1 / M || x > M + 1) return M;
+      return x <= M ? 1 / x : 1 / M + (M - 1 / M) * g(x - M);
     });
+    // 1/999 附近的斜率约 10⁶，整段用 continuousOn 的等距格点看不清。陡的两段另铺细格，h 取到 10⁻⁹，连续模一路缩小到 10⁻² 以下
+    const steepParts = [grid(-2, M + 3, 20_000), grid(0, 0.01, 50_000), grid(M - 0.5, M + 1.5, 50_000)];
+    const continuousSteep = (f: (x: number) => number): boolean =>
+      steepParts.every((xs) => {
+        const om = [1e-5, 1e-7, 1e-9].map((h) => modulus(f, xs, h, M + 3));
+        return om[2] <= om[1] && om[1] <= om[0] && om[2] < 1e-2;
+      });
     for (const f of candidates) {
-      if (!continuousOn(f, -2, 12) || Math.abs(f(10) - 9) > 1e-12) throw new Error('p3：造的函数不连续，或者 f(10) 不是 9');
-      if (!grid(-2, 12, 20_000).every((x) => Math.abs(f(x) * f(f(x)) - 1) < 1e-9)) throw new Error('p3：造的函数不满足条件');
+      if (!continuousSteep(f) || Math.abs(f(1000) - 999) > 1e-9) throw new Error('p3：造的函数不连续，或者 f(1000) 不是 999');
+      if (!steepParts.every((xs) => xs.every((x) => Math.abs(f(x) * f(f(x)) - 1) < 1e-6))) throw new Error('p3：造的函数不满足条件');
     }
-    const direct = candidates.map((f) => f(5));
-    // 办法二：只用条件。由 x = 10 得 f(9) = 1/f(10)；在 [9, 10] 上二分找 f(a) = 5 的 a，f(5) = f(f(a)) = 1/f(a)
+    const direct = candidates.map((f) => f(500));
+    // 办法二：只用条件。由 x = 1000 得 f(999) = 1/f(1000)；在 [999, 1000] 上二分找 f(a) = 500 的 a，f(500) = f(f(a)) = 1/f(a)
     const derived = candidates.map((f) => {
-      if (Math.abs(f(f(10)) - 1 / f(10)) > 1e-12) throw new Error('p3：f(9) 不对');
-      // 格数取 997，免得根（折线时是 9.55）正好落在格点上：rootsOf 相邻两格的端点差一个舍入误差，会漏掉这样的根
-      const roots = rootsOf((x) => f(x) - 5, 9, 10, 997);
-      if (roots.length === 0) throw new Error('p3：[9, 10] 上没找到 f(a) = 5');
+      if (Math.abs(f(999) - 1 / f(1000)) > 1e-12) throw new Error('p3：f(999) 不对');
+      const roots = rootsOf((x) => f(x) - 500, 999, 1000, 997);
+      if (roots.length === 0) throw new Error('p3：[999, 1000] 上没找到 f(a) = 500');
       return 1 / f(roots[0]);
     });
     const p3 = direct[0];
