@@ -5,12 +5,14 @@
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { rk4, rk4VecAccurate, simpson } from './math.ode._numeric.ts';
+import { bisect, rk4, rk4VecAccurate, simpson } from './math.ode._numeric.ts';
 
 export const verification: Verification = {
   lesson: 'math.ode.convolution-impulse',
   notes: {
-    p1: '按定义 ∫₀^∞ e^{−t}u₂(t)dt：u₂ 在 t < 2 时为 0，所以对 e^{−t} 在 [2, 42] 上辛普森求积。',
+    p1:
+      '对给定的 c，分两段用龙格-库塔法积 y″ + y = 1/2（到 c）、y″ + y = 1（c 以后），c 以后停在 1 就是 (y, y′) 在 c 时刻等于 (1, 0)。' +
+      '从小到大扫 c，找第一个使 |(y − 1, y′)| 为零的 c（先粗扫 y′ 变号，再二分，再核对 y = 1）；另用卷积 ∫ sin(t − τ)f(τ)dτ 在 c 以后几个时刻核对 y = 1。',
     p2: '按卷积的定义 ∫₀¹ τ(1 − τ)dτ，辛普森求积。',
     p3:
       'δ(t − 1) 换成 [1, 1 + ε) 上高 1/ε 的矩形，分三段积 y″ + 4y = 外力（零初值）：[0, 1] 不动、[1, 1 + ε] 受力、[1 + ε, 2] 自由振动。' +
@@ -18,7 +20,17 @@ export const verification: Verification = {
     p4: 'y′ + y = u₁(t)：[0, 1] 上外力为 0（解保持 0），[1, 2] 上外力为 1，分两段用龙格-库塔法积。',
   },
   compute() {
-    const p1 = simpson((t) => Math.exp(-t), 2, 42, 20_000);
+    const stateAt = (c: number): number[] => rk4VecAccurate((_, [y, v]) => [v, -y + 0.5], 0, [0, 0], c, 400);
+    let p1 = NaN;
+    for (let c = 0.0123; c < 20 && Number.isNaN(p1); c += 0.05) {
+      if (stateAt(c)[1] * stateAt(c + 0.05)[1] > 0) continue;
+      const root = bisect((x) => stateAt(x)[1], c, c + 0.05, 60);
+      if (Math.abs(stateAt(root)[0] - 1) < 1e-8) p1 = root;
+    }
+    for (const t of [p1 + 0.3, p1 + 1.7, p1 + 5]) {
+      const y = 0.5 * simpson((s) => Math.sin(t - s), 0, t, 2000) + 0.5 * simpson((s) => Math.sin(t - s), p1, t, 2000);
+      if (Math.abs(y - 1) > 1e-8) throw new Error('p1：以后没有停在 1');
+    }
     const p2 = simpson((tau) => tau * (1 - tau), 0, 1, 200);
     const pulse = (eps: number): number => {
       const atStart = rk4VecAccurate((_, [y, v]) => [v, -4 * y], 0, [0, 0], 1, 2000);

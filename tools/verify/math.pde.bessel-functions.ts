@@ -3,7 +3,7 @@
 // 题面给了零点、最大值的近似值，标准答案按题面的值算；近似值本身另外核对（四位小数以内一致），每道题再用不经过「j_mn」的办法核一遍：
 //   一、有界的径向解：从 r 很小处的 r^m 起步，用四阶龙格-库塔法积 R″ + R′/r + (k² − m²/r²)R = 0，扫 k 找 R(a) = 0（打靶，不用级数、不用零点表）；
 //   二、二维极坐标有限体积格式（不分离变量）：共轭梯度反迭代求最低特征值；显式中心差分直接解波动方程；
-//   三、振型的瑞利商（张力乘面积的增量是势能，面密度给动能），不用 c² = 张力 / 面密度 这条结论。
+//   三、排次序的题（p1）：用打靶求每个 m 的固有频率，再固定频率积有界的径向解，数它在膜里面有几个零点，核对一个也没有漏。
 // 单独运行：npx tsx tools/verify/math.pde.bessel-functions.ts
 
 import { fileURLToPath } from 'node:url';
@@ -228,8 +228,9 @@ export const verification: Verification = {
   lesson: 'math.pde.bessel-functions',
   notes: {
     p1:
-      '按题面的 j31 ≈ 6.3802 算 f = √(900/0.25)·6.3802/(2π·0.20)。核对一：打靶求 m = 3 时有界解第一次在 r = 0.20 处为零的 k，k·a 和 6.3802 相差 < 5e-5，求出的 f 相差 < 1e-5（相对）；' +
-      '核对二：把振型 R(r)cos3θ 打靶积出来，数值积分瑞利商 ω² = T∫|∇u|²/(σ∫u²)（张力乘面积增量是势能，只用张力和面密度，不用 c² = T/σ），和它相差 < 1e-5（相对）。',
+      '办法一：由积分表示扫 J_m（m = 0…40）的零点，从 x = max(1, m) 起（第一个正零点总大于 m），取 2j01 到 4j01 之间的从小到大排，找相差最小的相邻两个，得 (0,3)、(5,1)，高 1.361%；题面列的四个零点和讲解的表合起来正好是 10 以内的全部零点，按题面的四位小数算也是 1.361%。' +
+      '办法二：不用积分表示，用龙格-库塔法打靶求 m = 0…9 的固有频率，另排一遍，挑出同样的两个，百分数相差 < 1e-4；再在 k = 2j01、4j01 处数有界的径向解在膜里面变号几次（m = 0…25），个数之差是 8，说明没有漏。直径的条数用 cos mθ 绕一圈变号的次数除以 2 核对。' +
+      '另核对解答里的频率表、各行比前一行高的百分数、只差不到四分之一个半音、漏看 j51 时的 2.8%、400 到 800 赫兹之间的 34 个。',
     p2:
       'A：核对它满足 u_tt = c²Δu（数值差分），再看 r = a 处的值 J1(j01)cosθcos(…)：不为零，不满足边缘固定，判错。' +
       'B：在单位圆里对 J2(j23 r)cos2(θ − θ₀)按正负 4 连通数块（去掉 |f| 很小的一条带子，免得节线交叉处斜着连通），1001 × 1001、701 × 701、1201 × 1201 三种格子、三个 θ₀ 各数一遍，都等于 12。' +
@@ -254,43 +255,82 @@ export const verification: Verification = {
     for (const [m, n, v] of [[0, 1, 2.4048], [0, 2, 5.5201], [1, 2, 7.0156]] as [number, number, number][]) check(Math.abs(zero(m, n) - v) < 6e-5, `j${m}${n}`);
 
     // ---- p1 ----
-    const T1 = 900;
-    const sigma1 = 0.25;
-    const a1 = 0.2;
-    const p1 = (Math.sqrt(T1 / sigma1) * j.j31) / (2 * Math.PI * a1);
-    const k1 = radialWaveNumber(3, 1, a1);
-    check(Math.abs(k1 * a1 - 6.3802) < 5e-5, `p1 打靶的 k·a = ${k1 * a1}`);
-    const f1 = (Math.sqrt(T1 / sigma1) * k1) / (2 * Math.PI);
-    check(Math.abs(f1 - p1) < 1e-5 * p1, `p1 打靶 ${f1}`);
-    // 瑞利商：振型 R(r)cos3θ，势能 = ½T∫(R′² + 9R²/r²)cos²… 、动能系数 = ½σ∫R²…，角度部分两边都是 π，约掉。
-    // R 的剖面由打靶一次积出（自变量 s = ln r，梯形公式对 s 积分，r dr = r² ds）。
-    {
-      const s0 = Math.log(1e-3 * a1);
-      const s1 = Math.log(a1);
-      const n = 20_000;
-      const hs = (s1 - s0) / n;
-      let Y: [number, number] = [1e-9, 3e-9]; // R ∝ r³，R_s = 3R（起步处 k²r² 的修正是 10⁻⁶ 量级，可以不计）
-      const F = (s: number, [R, P]: number[]): number[] => [P, (9 - (k1 * Math.exp(s)) ** 2) * R];
-      let num = 0;
-      let den = 0;
-      for (let i = 0; i <= n; i++) {
-        const s = s0 + i * hs;
-        const r = Math.exp(s);
-        const w = i === 0 || i === n ? 0.5 : 1;
-        // R′ = P/r：势能被积式 (R′² + 9R²/r²) r dr = (P² + 9R²) ds；动能 R² r dr = R² r² ds
-        num += w * (Y[1] ** 2 + 9 * Y[0] ** 2) * hs;
-        den += w * Y[0] ** 2 * r * r * hs;
-        if (i < n) {
-          const k1s = F(s, Y);
-          const k2s = F(s + hs / 2, [Y[0] + (hs / 2) * k1s[0], Y[1] + (hs / 2) * k1s[1]]);
-          const k3s = F(s + hs / 2, [Y[0] + (hs / 2) * k2s[0], Y[1] + (hs / 2) * k2s[1]]);
-          const k4s = F(s + hs, [Y[0] + hs * k3s[0], Y[1] + hs * k3s[1]]);
-          Y = [Y[0] + (hs / 6) * (k1s[0] + 2 * k2s[0] + 2 * k3s[0] + k4s[0]), Y[1] + (hs / 6) * (k1s[1] + 2 * k2s[1] + 2 * k3s[1] + k4s[1])];
+    // 办法一：扫零点，不同的 m 混在一起排。J_m 的第一个正零点大于 m，所以从 max(1, m) 起扫，m > 40 的都在 40 以外。
+    const zeros1: { m: number; x: number }[] = [];
+    for (let m = 0; m <= 40; m++) {
+      let lo = Math.max(1, m);
+      for (let hi = lo + 0.02; hi < 20; hi += 0.02) {
+        if (J(m, lo) * J(m, hi) < 0) zeros1.push({ m, x: bisect((x) => J(m, x), lo, hi, 60) });
+        lo = hi;
+      }
+    }
+    zeros1.sort((p, q) => p.x - q.x);
+    const j01 = zeros1[0].x;
+    const between = (lo: number, hi: number): number => zeros1.filter((z) => z.x > lo * j01 * (1 + 1e-9) && z.x <= hi * j01).length;
+    const octave2 = zeros1.filter((z) => z.x > 2 * j01 && z.x < 4 * j01);
+    /** 从小到大排好的一列里挨得最近的相邻两个：两个的 m，后一个比前一个高百分之几。 */
+    const closest = (list: { m: number; x: number }[]): [number, number, number] => {
+      let best = 1;
+      for (let i = 2; i < list.length; i++) if (list[i].x - list[i - 1].x < list[best].x - list[best - 1].x) best = i;
+      return [list[best - 1].m, list[best].m, 100 * (list[best].x / list[best - 1].x - 1)];
+    };
+    const p1 = closest(octave2);
+    // 标准答案按题面的四位小数算：扫出的零点先取四位小数，再排、再比
+    const p1Rounded = closest(octave2.map((z) => ({ m: z.m, x: Math.round(z.x * 1e4) / 1e4 })));
+    check(p1Rounded[0] === p1[0] && p1Rounded[1] === p1[1] && Math.abs(p1[2] - p1Rounded[2]) < 1e-3, 'p1 按题面的零点算');
+    // 直径的条数：绕一圈（避开节线起步）变号的次数的一半
+    const diameters = (m: number): number => {
+      let flips = 0;
+      const g = (i: number): number => Math.cos(m * ((2 * Math.PI * (i + 0.3)) / 1000));
+      for (let i = 0; i < 1000; i++) if (g(i) * g(i + 1) < 0) flips += 1;
+      return flips / 2;
+    };
+    check(diameters(p1[0]) === p1[0] && diameters(p1[1]) === p1[1], 'p1 直径的条数');
+    check(between(4, 8) === 34, `p1 第三个八度 ${between(4, 8)}`);
+    // 题面加讲解的表 = 10 以内的全部零点
+    const listed = [2.405, 3.832, 5.136, 6.38, 5.52, 7.016, 8.417, 9.761, 8.6537, 7.5883, 8.7715, 9.9361].sort((a, b) => a - b);
+    const below10 = zeros1.filter((z) => z.x < 10);
+    check(below10.length === listed.length && below10.every((z, i) => Math.abs(z.x - listed[i]) < 6e-4), 'p1 10 以内的零点');
+    // 解答里的频率表
+    for (const v of [8.6537, 7.5883, 8.7715, 9.9361]) check(below10.some((z) => Math.abs(z.x - v) < 5.1e-5), `p1 四位小数 ${v}`);
+    const table1 = octave2.map((z) => Math.round((100 * z.x) / j01));
+    check(table1.join() === '214,230,265,292,316,350,360,365', `p1 频率表 ${table1.join()}`);
+    const steps1 = octave2.slice(1).map((z, i) => (100 * (z.x / octave2[i].x - 1)).toFixed(1));
+    check(steps1.join() === '7.5,15.6,10.0,8.2,10.9,2.8,1.4', `p1 比前一个高 ${steps1.join()}`);
+    check(12 * Math.log2(1 + p1[2] / 100) < 0.25 && Math.abs(100 * (2 ** (1 / 12) - 1) - 5.9) < 0.05, 'p1 半音');
+    const missed = closest(octave2.filter((z) => z.m !== 5));
+    check(missed[0] === 2 && missed[1] === 0 && Math.abs(missed[2] - 2.8) < 0.05, 'p1 漏看 j51');
+    for (const f of [2, 4]) check(zeros1.every((z) => Math.abs(z.x - f * j01) > 0.1), `p1 离分界 ${f} 太近`);
+    // 办法二：打靶求各个 m 的固有频率，另排一遍；再核对没有漏：数有界的径向解在膜里面的零点，自变量 s = ln r，方程 R_ss = (m² − k²r²)R
+    const modesBelow = (k: number): number => {
+      let total = 0;
+      for (let m = 0; m <= 25; m++) {
+        const s0 = Math.log(1e-2);
+        const n = 4000;
+        const h = -s0 / n;
+        let y: number[] = [1, m === 0 ? -((k * 1e-2) ** 2) / 2 : m];
+        for (let i = 0; i < n; i++) {
+          const next = rk4Vec((s, [R, P]) => [P, (m * m - (k * Math.exp(s)) ** 2) * R], s0 + i * h, y, s0 + (i + 1) * h, 1);
+          if (next[0] * y[0] < 0) total += 1;
+          y = next;
         }
       }
-      const fRayleigh = Math.sqrt((T1 * num) / (sigma1 * den)) / (2 * Math.PI);
-      check(Math.abs(fRayleigh - p1) < 1e-5 * p1, `p1 瑞利商 ${fRayleigh}，按题面的值 ${p1}`);
-    }
+      return total;
+    };
+    const low = modesBelow(j01 * (1 + 1e-6));
+    const mid = modesBelow(2 * j01);
+    const high = modesBelow(4 * j01);
+    const shot: { m: number; x: number }[] = [];
+    for (let m = 0; m <= 9; m++)
+      for (let n = 1; ; n++) {
+        const x = zero(m, n);
+        if (x >= 4 * j01) break;
+        if (x > 2 * j01) shot.push({ m, x });
+      }
+    shot.sort((p, q) => p.x - q.x);
+    check(low === 1 && high - mid === shot.length && shot.length === octave2.length, `p1 个数 ${low}、${mid}、${high}、${shot.length}`);
+    const viaShooting = closest(shot);
+    check(viaShooting[0] === p1[0] && viaShooting[1] === p1[1] && Math.abs(viaShooting[2] - p1[2]) < 1e-4, `p1 办法二 ${viaShooting}`);
 
     // ---- p2 ----
     const truth: boolean[] = [];
@@ -381,7 +421,7 @@ export const verification: Verification = {
     check(Math.abs(J(2, peakX2) - top) < 1e-6, 'J2 的最大值点');
 
     return {
-      p1: { type: 'number', value: p1 },
+      p1: { type: 'tuple', value: p1Rounded },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: p3 },
       p4: { type: 'number', value: p4 },

@@ -67,38 +67,48 @@ const diff2 = (g: (x: number) => number, x: number, h: number): number => {
 export const verification: Verification = {
   lesson: 'physics.oscillations-waves.group-velocity',
   notes: {
-    p1: '波峰 (59+61)/(1.9+2.1)，包络 (61−59)/(2.1−1.9)；和跟踪 y₁+y₂ 的两族零点（快因子的、慢因子的）在 t = 0 到 0.02 s 里各移动多远核对；再用一个载波周期里 y² 的平均值找包络的峰，量它的速度。',
+    p1: 'c/波峰速度 = (n₁f₁ + n₂f₂)/(f₁ + f₂)，c/包络速度 = (n₂f₂ − n₁f₁)/(f₂ − f₁)，n 是 1.624、1.637；取 c = 1、角频率 5.09 和 5.69，把两列余弦直接加起来，跟踪 y₁ + y₂ 的两族零点（快因子的、慢因子的）在 t = 0 到 0.3 里各移动多远；再用一个载波周期里 y² 的平均值找包络的峰，量它的速度。',
     p2: '取 ω = k²、k + k³、e^k − 1、0.5k + 0.3k²、√(1+k²)·k（都满足 ω(0)=0、ω\'(0)≥0、ω\'\'>0），k₀ = 0.8、1.5、2.4，造窄高斯波包直接叠加、量 |f| 的峰的速度：A 载波零点的速度等于 OP 的斜率（对）；B 峰的速度和 OP 的斜率不等（错）；C 峰的速度总比相速度大（错）；D 把 k₀ 加大 0.3，峰的速度变大（对）；E t = 3·w²/(2ω\'\') 时峰前面的局部波数比峰后面的大（对）。',
     p3: 'ω = √(v²k²+ω_c²)：v_g = v²k/ω，ω\'\' = v²ω_c²/ω³，距离 v_g·w²/(2ω\'\')；和差分求导核对，再直接叠加这个波包、量 |f| 的峰在那段时间里走了多远（波包不是无限窄，容差 1%）。',
     p4: 'v_g = g/(2ω) = gT/(4π)，d = Δt/(1/v₁₅ − 1/v₁₈)；和在海岸处叠加频率在 2π/18、2π/15 附近很窄一段里的波（k = ω²/g）、找 |f| 最大的时刻、再二分 d 使两个时刻差 10 h 核对。',
   },
   compute() {
-    // p1（m/s）
-    const y = (x: number, t: number) => Math.cos(59 * t - 1.9 * x) + Math.cos(61 * t - 2.1 * x);
-    // 快因子的一个零点（t = 0 时在 x = π/4 附近）和慢因子的一个零点（t = 0 时在 x = 5π 附近）
+    // p1（倍数；c = 1，角频率以 10¹⁴·2π rad/s 为单位）
+    const w1 = 5.09;
+    const w2 = 5.69;
+    const k1 = 1.624 * w1;
+    const k2 = 1.637 * w2;
+    const y = (x: number, t: number) => Math.cos(w1 * t - k1 * x) + Math.cos(w2 * t - k2 * x);
+    // 快因子的一个零点（t = 0 时 (k₁+k₂)x/2 = π/2）和慢因子的一个零点（t = 0 时 (k₂−k₁)x/2 = 3π/2，附近没有快因子的零点）
     const track = (x0: number, t1: number): number => {
       let x = x0;
-      const steps = 200;
+      const steps = 400;
       for (let i = 0; i <= steps; i++) {
         const t = (t1 * i) / steps;
-        const d = 0.12;
+        const d = 0.05;
         x = bisect((xx) => y(xx, t), x - d, x + d);
       }
       return x;
     };
-    const t1 = 0.02;
-    const vFast = (track(Math.PI / 4, t1) - Math.PI / 4) / t1;
-    const vSlow = (track(5 * Math.PI, t1) - 5 * Math.PI) / t1;
-    // 一个载波周期里 y² 的平均：平均时让 x 不动、对时间平均（π/30 s），峰随 t 走
+    const t1 = 0.3;
+    const x0Fast = Math.PI / (k1 + k2);
+    const x0Slow = (3 * Math.PI) / (k2 - k1);
+    const vFast = (track(x0Fast, t1) - x0Fast) / t1;
+    const vSlow = (track(x0Slow, t1) - x0Slow) / t1;
+    // 一个载波周期里 y² 的平均：让 x 不动、对时间平均，峰随 t 走
+    const carrier = (2 * Math.PI) / (w1 + w2);
     const env = (x: number, t: number) => {
       const n = 400;
       let s = 0;
-      for (let i = 0; i < n; i++) s += y(x, t + ((i + 0.5) / n - 0.5) * (Math.PI / 30)) ** 2;
+      for (let i = 0; i < n; i++) s += y(x, t + ((i + 0.5) / n - 0.5) * 2 * carrier) ** 2;
       return s / n;
     };
-    const xe = [0, 0.3].map((t) => argmax((x) => env(x, t), 10 * t - 6, 10 * t + 6));
-    const p1: number[] = [agree(vFast, (59 + 61) / (1.9 + 2.1), 'p1 波峰（快因子的零点）', 1e-9), agree(vSlow, (61 - 59) / (2.1 - 1.9), 'p1 包络（慢因子的零点）', 1e-9)];
-    check(Math.abs((xe[1] - xe[0]) / 0.3 - 10) < 0.2, 'p1 y² 平均值的峰的速度约 10');
+    const xe = [0, 6].map((t) => argmax((x) => env(x, t), t / 1.75 - 1, t / 1.75 + 1));
+    const p1: number[] = [
+      agree(1 / vFast, (1.624 * 5.09 + 1.637 * 5.69) / (5.09 + 5.69), 'p1 波峰（快因子的零点）', 1e-8),
+      agree(1 / vSlow, (1.637 * 5.69 - 1.624 * 5.09) / (5.69 - 5.09), 'p1 包络（慢因子的零点）', 1e-8),
+    ];
+    check(Math.abs(6 / (xe[1] - xe[0]) - p1[1]) < 0.02, 'p1 y² 平均值的峰的速度');
 
     // p2
     const fns: ((k: number) => number)[] = [(k) => k * k, (k) => k + k ** 3, (k) => Math.exp(k) - 1, (k) => 0.5 * k + 0.3 * k * k, (k) => k * Math.sqrt(1 + k * k)];

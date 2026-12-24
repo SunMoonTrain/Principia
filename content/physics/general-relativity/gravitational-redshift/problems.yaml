@@ -1,35 +1,44 @@
 - id: p1
   tier: easy
   statement: |
-    一座高$450\,\mathrm m$的塔，塔底静止的光源发出的光竖直射到塔顶。塔顶的钟量出的频率$f$，比塔底的钟量出的$f_0$低，$\frac{f_0-f}{f_0}$是多少？以$10^{-14}$为单位。
+    2005 年，美国人范巴克（Tom Van Baak）带着三个孩子，开面包车上雷尼尔山（Mount Rainier）过周末。车上还有三台二手的铯原子钟（cesium atomic clock），别的原子钟留在家里走着。
 
-    引力场看作均匀的。取${g=9.8\,\mathrm{m/s^2}}$，${c=3.00\times10^8\,\mathrm{m/s}}$。
+    他们在山上停了 40 小时。回家一比，三台钟平均比家里的多走了 23 纳秒。
+
+    不看地图，也不用气压计，只凭这两个数，他们停车的地方比家里高多少？以$\mathrm{km}$为单位，保留两位有效数字。
+
+    多出来的时间都算在山上那 40 小时里，路上的不计。引力场看作均匀的，取${g=9.8\,\mathrm{m/s^2}}$，${c=3.00\times10^8\,\mathrm{m/s}}$。
   answer:
     type: number
-    value: 9.8*450/(3.00e8)^2*1e14
+    value: 23e-9*(3.00e8)^2/(9.8*40*3600)/1000
     unit: |
-      $10^{-14}$
+      $\mathrm{km}$
+  tolerance: { abs: 0.05 }
   hints:
     - |
-      光从低处传到高处，是哪一种频移？塔高和地球半径比，引力场能不能看作均匀的？
+      两处的钟快慢之比由什么决定？40 小时里多走 23 纳秒，快慢差了几分之几？
     - |
-      均匀引力场里升高$h$，${\frac{\Delta f}{f_0}\approx-\frac{gh}{c^2}}$，所以${\frac{f_0-f}{f_0}\approx\frac{gh}{c^2}}$。
+      高$h$处的钟和低处的钟，快慢之比约为$1+\frac{gh}{c^2}$。山上过了时间$t$，就多走${\Delta\tau\approx\frac{gh}{c^2}t}$。反过来解出$h$。
     - |
-      代入数值，
+      ${t=40\times3600\,\mathrm s=1.44\times10^5\,\mathrm s}$，所以
 
       $$
-      \frac{gh}{c^2}=\frac{9.8\times450}{(3.00\times10^8)^2}=4.9\times10^{-14} .
+      h\approx\frac{c^2}g\cdot\frac{\Delta\tau}t=\frac{(3.00\times10^8)^2}{9.8}\times\frac{23\times10^{-9}}{1.44\times10^5}\,\mathrm m\approx1.47\times10^3\,\mathrm m .
       $$
 
-      以$10^{-14}$为单位，填 4.9。
+      保留两位有效数字，约$1.5\,\mathrm{km}$，填 1.5。
   solution: |
-    光从塔底传到塔顶，是从低处传到高处，发生引力红移。塔高比地球半径小得多，引力场看作均匀的。升高$h$时${\frac{\Delta f}{f_0}\approx-\frac{gh}{c^2}}$，所以
+    高$h$处的钟和低处的钟，快慢之比约为$1+\frac{gh}{c^2}$。在山上停了${t=40\times3600\,\mathrm s=1.44\times10^5\,\mathrm s}$，钟就多走${\Delta\tau\approx\frac{gh}{c^2}t}$。反过来，
 
     $$
-    \frac{f_0-f}{f_0}\approx\frac{gh}{c^2}=\frac{9.8\times450}{(3.00\times10^8)^2}=4.9\times10^{-14} .
+    h\approx\frac{c^2}g\cdot\frac{\Delta\tau}t=\frac{(3.00\times10^8)^2}{9.8}\times\frac{23\times10^{-9}}{1.44\times10^5}\,\mathrm m\approx1.47\times10^3\,\mathrm m ,
     $$
 
-    以$10^{-14}$为单位是 4.9。换一种说法：塔顶的钟比塔底的钟走得快，快慢之比约为$1+4.9\times10^{-14}$。
+    保留两位有效数字，约$1.5\,\mathrm{km}$。
+
+    停车的地方其实比他家高$1340\,\mathrm m$。照这个高度，40 小时该多走约 21 纳秒，读数多了 2 纳秒。三台二手钟，只靠比快慢，就把一座山的高度估到只差一成。
+
+    多走的不只是钟。那个周末，一家人在山上也比待在家里多过了二十多纳秒。范巴克写信给一本物理杂志说，这是他陪孩子们多出来的最好的 22 纳秒。22 是他照一路的高度预先算出的数。
 
 - id: p2
   tier: easy

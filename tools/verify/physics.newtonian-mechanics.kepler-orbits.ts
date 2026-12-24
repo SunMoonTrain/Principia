@@ -16,14 +16,21 @@ const speedForApsis = (GM: number, r0: number, rOther: number) =>
 export const verification: Verification = {
   lesson: 'physics.newtonian-mechanics.kepler-orbits',
   notes: {
-    p1: 'T = 1.52^{3/2} 年；和轨道积分核对：GM 取 1，积出半径 1.52 和 1 的圆轨道周期，取比值。',
-    p2: '逐条用例子（GM = 1，从 r = 1 的近心点出发）：A v = 1.1 和 1.3 的轨道偏心率 0.21、0.69，后者远心点和近心点之比更大，离圆更远（错）；B v = 1.2 的轨道积到远心点，速率 0.47 < 1.2（对）；C v = 1.5（机械能为正），积分到 r = 1000 时仍在远离、速率大于那里的逃逸速率，不是椭圆（错）；D 近心点 1 和 0.5、远心点 3 和 3.5（半长轴都是 2）的两条轨道，机械能都是 −0.25（对）；E 同 D 的两条轨道，积出的周期相同（对）。',
+    p1: 'M = a³/T²（年、AU、太阳质量）；和轨道积分核对：二分出中心质量，使半径 1030 的圆轨道的周期是地球的 16.05 倍；再积一条偏心率 0.884 的椭圆，周期相同。',
+    p2: '逐条用例子（GM = 1，从 r = 1 的近心点出发）：A v = 1.1 和 1.3 的轨道偏心率 0.21、0.69，后者远心点和近心点之比更大，离圆更远（错）；B v = 1.2 的轨道积到远心点，速率 0.47 < 1.2（对）；C v = 1.5（机械能为正），积分到 r = 1000 时仍在远离、速率大于那里的逃逸速率，不是椭圆（错）；D 从同一点以同样的速率 1.1 朝三个方向出发，各积一圈，都回到出发点，用的时间相同（对）；E 近心点 1 和 0.5、远心点 3 和 3.5（半长轴都是 2）的两条轨道，积出的周期相同（对）。',
     p3: 'a = 5.0 AU，T = 5^{3/2} 年；和轨道积分核对：GM 取 1，二分出近日点 0.5、远日点 9.5 的轨道，积出的周期除以半径 1 的圆轨道周期。',
-    p4: 'v² = GM(2/r − 1/a)；和轨道积分核对：二分出从近地点出发、转过半圈正好到 1.4×10⁷ m 的速率。',
+    p4: '1/a = 2 − (v/v₀)²，T = a^{3/2} 年，远日点 2a − 0.79；和轨道积分核对：二分出远日点，使从近日点 0.79 出发的轨道经过离太阳 1 AU 处时速率是地球的 37.5/29.8 倍，再积出周期。',
   },
   compute() {
-    // p1（年）
-    const p1 = agree(circularPeriod(1, 1.52) / circularPeriod(1, 1), 1.52 ** 1.5, 'p1 火星的周期', 1e-9);
+    // p1（百万个太阳）：长度以 AU 计，GM 以太阳的为 1。中心质量取 M 时半径 1030 的圆轨道的周期，二分出 M
+    const yr = circularPeriod(1, 1);
+    const logM = bisectN((q) => 16.05 - circularPeriod(10 ** q, 1030) / yr, 5, 8, 40);
+    agree(10 ** logM / 1e6, 1030 ** 3 / 16.05 ** 2 / 1e6, 'p1 中心天体的质量（圆轨道）', 1e-8);
+    // 椭圆轨道（偏心率取 0.884）的周期和圆轨道的相同
+    const q1 = 1030 * (1 - 0.884);
+    const T1 = (2 * keplerHalf(10 ** logM, q1, speedForApsis(10 ** logM, q1, 1030 * (1 + 0.884)), 40000).t) / yr;
+    check(Math.abs(T1 / 16.05 - 1) < 1e-6, 'p1 椭圆轨道的周期');
+    const p1 = 10 ** logM / 1e6;
 
     // p2
     const e = (v: number) => {
@@ -50,7 +57,22 @@ export const verification: Verification = {
     const vB = speedForApsis(1, 0.5, 3.5);
     const E1 = 0.5 * vA * vA - 1;
     const E2 = 0.5 * vB * vB - 1 / 0.5;
-    const optD = Math.abs(E1 - E2) < 1e-9;
+    check(Math.abs(E1 - E2) < 1e-9, 'p2 半长轴相同，机械能相同');
+    // D：从 (1, 0) 以同样的速率 1.1 朝 90°、60°、130° 出发，各积一圈，量回到出发点的时刻
+    const back = (deg: number) => {
+      const c = 1.1 * Math.cos((deg * Math.PI) / 180);
+      const d = 1.1 * Math.sin((deg * Math.PI) / 180);
+      const rhs = (_s: number, y: number[]) => {
+        const r = Math.hypot(y[0], y[1]);
+        return [r * y[2], r * y[3], -y[0] / r ** 2, -y[1] / r ** 2, r];
+      };
+      const mid = rk4Until(rhs, [1, 0, c, d, 0], 0, 2e-4, 1e7, (_s, y) => -y[1]).y;
+      const end = rk4Until(rhs, mid, 0, 2e-4, 1e7, (_s, y) => y[1]).y;
+      check(Math.abs(Math.hypot(end[0], end[1]) - 1) < 1e-7, 'p2 D 回到炸开的地方');
+      return end[4];
+    };
+    const times = [90, 60, 130].map(back);
+    const optD = times.every((t) => Math.abs(t - times[0]) < 1e-6);
     const optE = Math.abs(keplerHalf(1, 1, vA).t - keplerHalf(1, 0.5, vB).t) < 1e-9;
     const p2 = chosen([optA, optB, optC, optD, optE]);
 
@@ -59,18 +81,32 @@ export const verification: Verification = {
     const T3 = 2 * keplerHalf(1, 0.5, vp3, 40000).t;
     const p3 = agree(T3 / circularPeriod(1, 1), 5 ** 1.5, 'p3 彗星的周期', 1e-8);
 
-    // p4（km/s）
-    const GM = 3.98e14;
-    const rp = 7.0e6;
-    const ra = 1.4e7;
-    const a = (rp + ra) / 2;
-    const p4 = agree(speedForApsis(GM, rp, ra) / 1000, Math.sqrt(GM * (2 / rp - 1 / a)) / 1000, 'p4 近地点的速率', 1e-9);
+    // p4（年，AU）：GM = 1，地球的速率是 1。二分出远日点 Q，使从近日点 0.79 出发的轨道经过 r = 1 时速率是 37.5/29.8
+    const v4 = 37.5 / 29.8;
+    const a4 = 1 / (2 - v4 * v4);
+    const speedAt1 = (Q: number) => {
+      const y = rk4Until(
+        (_s, w) => {
+          const r = Math.hypot(w[0], w[1]);
+          return [r * w[2], r * w[3], -w[0] / r ** 2, -w[1] / r ** 2];
+        },
+        [0.79, 0, 0, speedForApsis(1, 0.79, Q)],
+        0,
+        1e-3,
+        1e6,
+        (_s, w) => Math.hypot(w[0], w[1]) - 1,
+      ).y;
+      return Math.hypot(y[2], y[3]);
+    };
+    const Q4 = bisectN((Q) => speedAt1(Q) - v4, 2, 8, 34);
+    const T4 = (2 * keplerHalf(1, 0.79, speedForApsis(1, 0.79, Q4)).t) / yr;
+    const p4 = [agree(T4, a4 ** 1.5, 'p4 周期', 1e-6), agree(Q4, 2 * a4 - 0.79, 'p4 远日点', 1e-6)];
 
     return {
       p1: { type: 'number', value: p1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: p3 },
-      p4: { type: 'number', value: p4 },
+      p4: { type: 'tuple', value: p4 },
     };
   },
 };

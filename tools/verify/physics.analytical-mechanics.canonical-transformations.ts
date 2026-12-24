@@ -55,7 +55,7 @@ export const verification: Verification = {
   lesson: 'physics.analytical-mechanics.canonical-transformations',
   notes: {
     p1: '取 H = p²/2 + 0.5/q²（q 始终为正），积分一段运动，换成 (Q, P) 后看 Q̇ 和 ∂K/∂P 的差，对 a 二分出差为零的 a，再核对 Ṗ = −∂K/∂Q；和数值括号 {Q, P} = 2a = 1 核对。',
-    p2: '取 H = p²/2 + q⁴/4 + 0.3qp，从 3 个随机状态积分，换成新变量后看是否满足以 K = H∘逆变换为哈密顿量的正则方程；C 取 α = 0.4、1.3、2.9 各试一次。A、C 满足，B、D 不满足。',
+    p2: '取 H = p²/2 + q⁴/4 + 0.3qp，把五种抄错的换元各当作一个换元（α 取 0.2、0.45、0.7），从 3 个随机状态积分，看新变量是否满足以 K = H∘逆变换为哈密顿量的正则方程；再数值求 {Q, P} 核对。C、E 仍然是正则变换，查不出来。',
     p3: '由 Q = ∂F₂/∂P 二分反解出 q（偏导数数值求），p = ∂F₂/∂q，K = H(q, p)；和手推的 q = ln Q、p = QP 核对。',
     p4: '由 Q = ∂F₂/∂P 在 t = 0 反解出 q，p = ∂F₂/∂q，∂F₂/∂t 都数值求导，K = H + ∂F₂/∂t；顺带用积分出的运动核对这个 K 给出的正则方程成立。和手推的值核对。',
   },
@@ -80,15 +80,37 @@ export const verification: Verification = {
       forward: (q, p) => [q * Math.cos(al) - p * Math.sin(al), q * Math.sin(al) + p * Math.cos(al)],
       inverse: (Q, P) => [Q * Math.cos(al) + P * Math.sin(al), -Q * Math.sin(al) + P * Math.cos(al)],
     });
+    const alphas = [0.2, 0.45, 0.7];
     const maps: Map1[][] = [
-      [{ forward: (q, p) => [p, -q], inverse: (Q, P) => [-P, Q] }],
-      [{ forward: (q, p) => [p, q], inverse: (Q, P) => [P, Q] }],
-      [0.4, 1.3, 2.9].map(rotation),
-      [{ forward: (q, p) => [2 * q, 2 * p], inverse: (Q, P) => [Q / 2, P / 2] }],
+      alphas.map((al) => {
+        const [c, s, D] = [Math.cos(al), Math.sin(al), Math.cos(2 * al)];
+        return { forward: (q, p) => [c * q + s * p, s * q + c * p], inverse: (Q, P) => [(c * Q - s * P) / D, (c * P - s * Q) / D] };
+      }),
+      alphas.map(rotation).map((m) => ({
+        forward: (q, p) => [m.forward(q, p)[0], -m.forward(q, p)[1]],
+        inverse: (Q, P) => m.inverse(Q, -P),
+      })),
+      alphas.map((al) => rotation(2 * al)),
+      alphas.map(rotation).map((m) => ({
+        forward: (q, p) => [m.forward(q, p)[1], m.forward(q, p)[0]],
+        inverse: (Q, P) => m.inverse(P, Q),
+      })),
+      alphas.map(rotation).map((m) => ({
+        forward: (q, p) => [m.forward(q, p)[0] + m.forward(q, p)[1] ** 3, m.forward(q, p)[1]],
+        inverse: (Q, P) => m.inverse(Q - P ** 3, P),
+      })),
     ];
     const isCanonical = (ms: Map1[]): boolean =>
       ms.every((m) => Array.from({ length: 3 }, () => residual(H2, m, 2 * rnd() - 1, 2 * rnd() - 1) < 1e-6).every(Boolean));
-    const p2 = chosen(maps.map(isCanonical));
+    const bracketOne = (ms: Map1[]): boolean =>
+      ms.every((m) => Math.abs(poisson((q, p) => m.forward(q[0], p[0])[0], (q, p) => m.forward(q[0], p[0])[1], [0.4], [-0.7]) - 1) < 1e-7);
+    const p2 = chosen(
+      maps.map((ms) => {
+        const ok = isCanonical(ms);
+        if (ok !== bracketOne(ms)) throw new Error('p2 正则方程和括号的判断不一致');
+        return ok;
+      }),
+    );
 
     // p3：H = p²/2 + q，F₂ = e^q P，求 K(Q = 2, P = 3)
     const F3 = (q: number, P: number): number => Math.exp(q) * P;

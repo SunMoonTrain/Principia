@@ -1,22 +1,38 @@
 - id: p1
   tier: easy
   statement: |
-    求:term[单位阶跃函数]{id="math.ode.unit-step-function"}（unit step function）$u_2(t)$的拉普拉斯变换在${s=1}$处的值。（填精确的式子，或保留三位小数）
+    手提一根绳子，下面吊着重物。手猛地挪开 1 个单位停住，重物就晃个不停，每次都冲到 2 才往回走。1957 年，史密斯（Otto Smith）发表了一个对付这类晃动的办法。一步拆成两个半步，先挪一半，隔一会儿再挪另一半。
+
+    重物的位置$y$从静止开始，满足
+
+    $$
+    y''+y=\tfrac12u_0(t)+\tfrac12u_c(t) .
+    $$
+
+    $u_0$、$u_c$是:term[单位阶跃函数]{id="math.ode.unit-step-function"}（unit step function）。第二个半步最早在什么时刻$c$挪，才能让重物从那一刻起稳稳停在 1，一点也不晃？（填精确的式子，或保留三位小数）
   answer:
     type: number
-    value: exp(-2)
+    value: pi
   tolerance: { abs: 0.0005 }
   hints:
     - |
-      ${s>0}$时，${\mathcal L\{u_c(t)\}=\frac{e^{-cs}}{s}}$。
+      方程是线性的，两个半步的响应可以分别求，再相加。
     - |
-      这里${c=2}$，${\mathcal L\{u_2\}=\frac{e^{-2s}}{s}}$。
+      第一个半步的响应是$\frac12(1-\cos t)$。第二个的样子一样，只是推迟$c$，变成${\frac12u_c(t)\bigl(1-\cos(t-c)\bigr)}$。
     - |
-      ${s=1}$时，变换等于${e^{-2}\approx0.135}$。
+      ${t\ge c}$时，两个响应加起来是
 
-      也可以直接算：${\int_2^{+\infty}e^{-t}\dd t=e^{-2}}$。从$0$就接通时，这个积分是$1$。推迟到$2$才接通，丢掉了前面的一大半。
+      $$
+      y=1-\tfrac12\bigl(\cos t+\cos(t-c)\bigr) .
+      $$
+
+      要它一直等于 1，就要${\cos(t-c)=-\cos t}$对所有这样的$t$成立。最小的正数是${c=\pi\approx3.142}$，正好是半个来回。
   solution: |
-    $\frac{e^{-2s}}{s}$在${s=1}$处为${e^{-2}\approx0.135}$，填 `exp(-2)`。
+    ${t\ge c}$时${y=1-\frac12\bigl(\cos t+\cos(t-c)\bigr)}$。两个余弦要处处抵消，最小的${c=\pi\approx3.142}$，填 `pi`。
+
+    看重物自己走的路就更清楚。挪了半步，重物绕着$\frac12$晃，半个来回以后正好冲到 1，速度是零。这时把手挪到它的正上方，它就不动了。
+
+    提着一根充电线吊个小东西，就能试。直觉会觉得要慢慢挪才不晃，其实两下猛的，掐准时间，晃动就全没了。
 
 - id: p2
   tier: easy

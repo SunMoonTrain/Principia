@@ -84,7 +84,7 @@ $$
 
 乘开以后，实部和虚部正是上面两个函数。$A$是实矩阵，所以${\vb z'=A\vb z}$的实部、虚部各自成立，它们都是解。
 
-它们在${t=0}$处的值是$\vb a$、$\vb b$。${\beta\ne0}$时这两个向量线性无关（第 5 题），所以两个解也线性无关。
+它们在${t=0}$处的值是$\vb a$、$\vb b$。假如它们成比例，$\vb a+i\vb b$就是某个实向量的复数倍。那个实向量也是特征向量，特征值就得是实数，和${\beta\ne0}$矛盾。所以两个解线性无关。
 :::
 
 全部的实解就是这两个的线性组合。不恒为零的，都是$e^{\alpha t}$乘上一个绕原点转的向量，转一圈用时$\frac{2\pi}\beta$。
@@ -135,7 +135,7 @@ $$
 - ${0<c^2<4k}$：:term[渐近稳定]{id="math.ode.asymptotically-stable"}的:term[焦点]{id="math.ode.focus"}。这正是:term[欠阻尼]{id="math.ode.underdamped"}（underdamped）的振荡衰减。
 - ${c^2\ge4k}$：渐近稳定的:term[结点]{id="math.ode.node"}。取等号时是:term[临界阻尼]{id="math.ode.critically-damped"}（critically damped），大于时是:term[过阻尼]{id="math.ode.overdamped"}（overdamped）。
 
-[常系数齐次线性方程](lesson:math.ode.constant-coefficients#def-damping-cases)里说，后两种情形至多越过平衡位置一次。这在:term[相图]{id="math.ode.phase-portrait"}上是什么样子，留给第 8 题。
+[常系数齐次线性方程](lesson:math.ode.constant-coefficients#def-damping-cases)里说，后两种情形至多越过平衡位置一次。:term[相图]{id="math.ode.phase-portrait"}上，特征方向的直线挡着，轨线转不成一圈，没法一再穿过纵轴。
 
 再看单摆${\theta''=-\frac gl\sin\theta}$。它不是线性的，只在:term[平衡点]{id="math.ode.equilibrium-point"}附近用线性的方程近似它。
 

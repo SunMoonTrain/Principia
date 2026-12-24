@@ -3,7 +3,7 @@
 // 二是不用这些闭式：每摩尔气体从 (T0, V0) 出发，把准静态绝热过程的热力学第一定律 C_{V,m} dT = −p dV（p = RT/V，
 // C_{V,m} = R/(γ − 1)）交给四阶龙格-库塔法一步步积分得到 p(V)，对积出的 p(V) 做中心差分（再做理查森外推）得到
 // 绝热体积模量 K = −V dp/dV，密度 ρ = M/V0，声速取 sqrt(K/ρ)（sound-waves 的结论）；等温的 K 同样对 p = RT/V 差分。
-// p1 另做一次动力学模拟：一维气柱切成厚 1 mm 的薄层（4001 个结点、两端固定），层间气体按准静态绝热 p ∝ ℓ^(−γ)
+// p1 另做两次动力学模拟（两处温度各一次）：一维气柱切成厚 1 mm 的薄层（4001 个结点、两端固定），层间气体按准静态绝热 p ∝ ℓ^(−γ)
 // （先在几个点上和 RK4 积出的绝热线核对），蛙跳法积分，初始放一个高斯形的小位移，量往右走的那一半（ξ² 加权的重心）
 // 在 1.5 ms 和 5 ms 之间走了多远，得到声速；离散链的色散让它比连续介质小约 1e-4，核对时容差取 1e-3。
 // 题面给了 R = 8.314 J/(mol·K) 的按题面算；p2 没给，只比比值，R 取 8.314，结论和 R 无关。
@@ -46,9 +46,6 @@ function speedNumeric(gamma: number, M: number, T0: number, p0 = P_ATM, isotherm
   const K = isothermal ? kIsothermal(T0, p0) : kAdiabatic(gamma, T0, p0);
   return Math.sqrt(K / (M / V0));
 }
-
-/** 闭式声速。 */
-const speedClosed = (gamma: number, M: number, T: number) => Math.sqrt((gamma * R * T) / M);
 
 /**
  * 一维气柱的薄层链：结点 j 在 x_j = j·a，质量 ρ0·a（截面积取 1），相邻结点之间的气体按准静态绝热 p = p0·(a/ℓ)^γ；
@@ -111,7 +108,7 @@ function chainPulseSpeed(gamma: number, M: number, T0: number, p0 = P_ATM): numb
 export const verification: Verification = {
   lesson: 'physics.oscillations-waves.gas-sound-speed',
   notes: {
-    p1: 'v = sqrt(1.29 × 8.314 × 293.15 / 0.0440) ≈ 267.3 m/s。第二套：RK4 积出 CO₂（γ = 1.29）的绝热线、差分得 K，sqrt(K/ρ)，在 1 atm 和 2×10⁵ Pa 两种压强下算（和压强无关）；再在 1 atm 下模拟 1 mm 厚的薄层链，量高斯脉冲的速度（容差 1e-3）。',
+    p1: '声速平方和热力学温度成正比，两点外推：t0 = −27.6/(1 − (315.5/332.05)²) ≈ −284 °C。第二套：不用这个比例式。先猜一个绝对零度 t0，把 −27.6 °C、0 °C 换成热力学温度，由 RK4 绝热线差分出的 K 求两处声速之比，二分 t0 使比值等于 315.5/332.05；再用薄层链模拟在两处温度下各量一次脉冲的速度，核对比值（容差 1e-3）。γ、M 取 1.40、0.029，换成 1.29、0.044 结果不变。',
     p2: '逐条用第二套算法（RK4 绝热线差分出的 K，sqrt(K/ρ)）量：A 氢气、氧气在 250 K、300 K、400 K 时声速之比都是 4.029，约 4 倍（对，偏离 4 不到 1%）；B 空气（γ = 1.40）从 300 K、1 atm 准静态绝热压缩到一半体积，RK4 积出末温 395.9 K、末压强 2.64 atm，末态声速是原来的 1.149 倍（错）；C 单原子（γ = 5/3）在 300 K、1 atm 下等温 K 和绝热 K 差分出的声速之比 0.7746 = sqrt(3/5)，另在 200 K、5×10⁴ Pa 下同样（对）；D 定容加热 300 K → 400 K，ρ 不变、p 变为 4/3 倍，声速变为 1.155 倍（错）；E 摄氏温度 10 → 20、20 → 40、100 → 200 °C（按 273.15 换算）时声速之比 1.018、1.034、1.122，都不是 1.414（错；一般要 273.15 + 2t = 2(273.15 + t)，不可能）。',
     p3: 'M = γRT/v² = (5/3) × 8.314 × 293.15 / 319² ≈ 39.92 g/mol。第二套：对第二套声速（γ = 5/3、293.15 K、1 atm）关于 M 二分，使它等于 319 m/s。',
     p4: '准静态绝热：dT/dp = ((γ − 1)/γ)·T/p（由第一定律 C_{V,m} dT = −p dV 和 pV = RT 消去 dV 得 (C_{V,m} + R) dT = RT dp/p），ΔT ≈ 293.15 × (0.4/1.4) × 1.0/101300 ≈ 0.8268 mK。第二套：以 p 为自变量把这条第一定律 RK4 积到 p0 ± 1.0 Pa，取 (T₊ − T₋)/2；另以 V 为自变量积 dT/dV = −(γ − 1)T/V，二分出压强为 p0 ± 1.0 Pa 时的体积和温度，两者一致。',
@@ -127,13 +124,18 @@ export const verification: Verification = {
       }
     }
 
-    // p1（m/s）
+    // p1（°C）
     const T20 = 273.15 + 20;
-    const p1Closed = speedClosed(1.29, 0.044, T20);
-    agree(speedNumeric(1.29, 0.044, T20), p1Closed, 'p1 RK4 绝热线差分（1 atm）', 1e-9);
-    agree(speedNumeric(1.29, 0.044, T20, 2e5), p1Closed, 'p1 RK4 绝热线差分（2×10⁵ Pa）', 1e-9);
-    const vChain = chainPulseSpeed(1.29, 0.044, T20);
-    agree(vChain, p1Closed, 'p1 薄层链里脉冲的速度', 1e-3);
+    const ratio1 = 315.5 / 332.05;
+    const p1Closed = -27.6 / (1 - ratio1 ** 2);
+    for (const [g, M] of [
+      [1.4, 0.029],
+      [1.29, 0.044],
+    ]) {
+      const t0 = bisect((s) => speedNumeric(g, M, -27.6 - s) / speedNumeric(g, M, -s) - ratio1, -2000, -30);
+      agree(t0, p1Closed, `p1 二分绝对零度（γ = ${g}）`, 1e-8);
+    }
+    agree(chainPulseSpeed(1.4, 0.029, -27.6 - p1Closed) / chainPulseSpeed(1.4, 0.029, -p1Closed), ratio1, 'p1 薄层链里两处脉冲速度之比', 1e-3);
     const p1 = p1Closed;
 
     // p2

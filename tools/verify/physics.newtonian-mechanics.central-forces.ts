@@ -1,29 +1,52 @@
 // 独立验算 physics.newtonian-mechanics.central-forces 的 p1–p4（简单题、中等题）。
-// 两套算法：一是讲解里的式子（有效势的最低点 r₀ = L²/(mk)、两个转折点的和 −k/E）；二是不用这些式子：
-// p1、p4 用数值求导找有效势的最低点，p4 再积分弹簧力下的轨道，二分出转过四分之一圈后到 O 的距离不变的半径；
-// p3 用平方反比引力积分轨道，从近地点转过半圈量到远地点（_nm.ts 的 keplerHalf）。选择题用具体例子逐条核对。
+// 两套算法：一是讲解里的式子（有效势的最低点 r₀ = L²/(mk)、转折点处有效势等于机械能）；二是不用这些式子：
+// p1、p4 用数值求导找有效势的最低点，p1 再积分中心质量慢慢变小时的轨道，
+// p4 再积分弹簧力下的轨道，二分出转过四分之一圈后到 O 的距离不变的半径；
+// p3 从离火星最近处积分轨道到很远，量速度所在的直线离火星中心多远。选择题用具体例子逐条核对。
 // 单独运行：npx tsx tools/verify/physics.newtonian-mechanics.central-forces.ts
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
 import { agree, bisect, bisectN, check, chosen, deriv, keplerHalf, planar, rk4, rk4Until } from './physics.newtonian-mechanics._nm.ts';
 
-const GM = 6.67e-11 * 5.97e24;
+const GM_MARS = 4.283e13;
 
 export const verification: Verification = {
   lesson: 'physics.newtonian-mechanics.central-forces',
   notes: {
-    p1: 'r₀ = (L/m)²/(GM)；和数值核对：每千克的有效势 −GM/r + (L/m)²/(2r²) 数值求导，二分出导数为零的 r。',
+    p1: 'r₀ = L²/(GMm²)，L 不变，半径是 1/0.668 AU；和数值核对：有效势数值求导二分出最低点；再直接积分轨道，让 GM 在 60 圈里平滑地降到 0.668，最后的轨道近似是圆，半径相同。',
     p2: '逐条用例子（m = k = 1）：A 近心点处力的大小 k/r² 不为零（错）；B、C 取 L = 1、E = −0.4 和 −0.3，二分出 U_eff = E 的两个根：E 大的近心点 0.613 < 0.691、远心点 2.72 > 1.81（B 错、C 对），再用轨道积分核对远心点；D 积分一条轨道，E 和 L 在 200 个时刻都不变（对）；E L = 1、2 时有效势最低点 1、4（对）。',
-    p3: 'r_近 + r_远 = GM/(−E/m)；和轨道积分核对：从近地点出发转过半圈，那里径向速度为零，量出的距离就是远地点。',
+    p3: 'b² = r² + 2GMr/v²，b 减去火星的半径；和轨道积分核对：从离火星最近处出发积到一亿个火星半径以外，量那里的速度所在直线到火星中心的距离。',
     p4: 'r⁴ = L²/(mk)；和数值核对：有效势 kr²/2 + L²/(2mr²) 数值求导二分出最低点；再积分弹簧力下的轨道，二分出转过 90° 后到 O 的距离仍等于出发时的半径。',
   },
   compute() {
-    // p1（m）
-    const h1 = 5.3e10;
-    const Ueff1 = (r: number) => -GM / r + (h1 * h1) / (2 * r * r);
-    const r1 = bisect((r) => deriv(Ueff1, r, r * 1e-6), 1e6, 1e8);
-    const p1 = agree(r1, (h1 * h1) / GM, 'p1 圆轨道的半径', 1e-7);
+    // p1（AU）：单位取成开始时 GM = 1、r = 1，GM 用 60 圈的时间平滑地降到 0.668，直接积分轨道
+    const GM1 = 0.668;
+    const Tend = 60 * 2 * Math.PI;
+    const mu = (t: number) => 1 - (1 - GM1) * Math.sin((Math.PI / 2) * Math.min(1, t / Tend)) ** 2;
+    const orbit = planar((t, x, y) => {
+      const r3 = Math.hypot(x, y) ** 3;
+      return [(-mu(t) * x) / r3, (-mu(t) * y) / r3];
+    });
+    let s1 = rk4(orbit, [1, 0, 0, 1], 0, Tend, 60000);
+    check(Math.abs(s1[0] * s1[3] - s1[1] * s1[2] - 1) < 1e-9, 'p1 角动量不变');
+    // 太阳不再变轻以后再走两圈多，取最近、最远距离的平均
+    let lo = Infinity;
+    let hi = 0;
+    for (let i = 0; i < 3000; i++) {
+      s1 = rk4(orbit, s1, Tend + 0.01 * i, Tend + 0.01 * (i + 1), 2);
+      const r = Math.hypot(s1[0], s1[1]);
+      lo = Math.min(lo, r);
+      hi = Math.max(hi, r);
+    }
+    check((hi - lo) / (hi + lo) < 2e-3, 'p1 最后的轨道仍近似是圆');
+    agree((lo + hi) / 2, 1 / GM1, 'p1 直接积分的轨道半径', 1e-3);
+    const p1 = agree(
+      bisect((r) => deriv((q) => -GM1 / q + 1 / (2 * q * q), r, r * 1e-6), 0.5, 5),
+      1 / GM1,
+      'p1 有效势最低点',
+      1e-7,
+    );
 
     // p2（m = k = 1）
     const Ueff = (L: number) => (r: number) => -1 / r + (L * L) / (2 * r * r);
@@ -56,13 +79,35 @@ export const verification: Verification = {
     check(Math.abs(rMin(1) - 1) < 1e-6 && Math.abs(rMin(2) - 4) < 1e-6, 'p2 E 的最低点');
     const p2 = chosen([optA, optB, optC, optD, optE]);
 
-    // p3（m）
-    const rp = 6.6e6;
-    const vp = 8.4e3;
-    const half = keplerHalf(GM, rp, vp);
-    check(Math.abs(half.vr) < 1e-6 * vp, 'p3 转过半圈处径向速度为零，是远地点');
-    const E3 = 0.5 * vp * vp - GM / rp;
-    const p3 = agree(half.r, GM / -E3 - rp, 'p3 远地点', 1e-9);
+    // p3（km）：单位取成火星半径 R = 1、R/v = 1
+    const R3 = 3.39e6;
+    const v3 = 3300;
+    const g3 = GM_MARS / (R3 * v3 * v3);
+    const bOf = (r: number) => Math.sqrt(r * r + 2 * g3 * r); // 有效势等于机械能
+    // 不用守恒量的式子：从近火点以逃逸到无穷远剩 v 的速率出发，反着积分到很远，量那里速度所在直线到火星中心的距离
+    const bNum = (r: number) => {
+      const speed = Math.sqrt(1 + (2 * g3) / r);
+      const out = rk4Until(
+        (_s, y) => {
+          const q = Math.hypot(y[0], y[1]);
+          return [q * y[2], q * y[3], (-g3 * y[0]) / q ** 2, (-g3 * y[1]) / q ** 2];
+        },
+        [r, 0, 0, speed],
+        0,
+        1e-3,
+        1e7,
+        (_s, y) => Math.hypot(y[0], y[1]) - 1e8,
+      ).y;
+      const vOut = Math.hypot(out[2], out[3]);
+      check(Math.abs(vOut - 1) < 1e-7, 'p3 很远处的速率');
+      return Math.abs(out[0] * out[3] - out[1] * out[2]) / vOut;
+    };
+    const rPlan = (R3 + 2.26e5) / R3;
+    const rReal = (R3 + 5.7e4) / R3;
+    const p3 = agree(((bOf(rReal) - 1) * R3) / 1000, ((bNum(rReal) - 1) * R3) / 1000, 'p3 直线离火星表面的高度', 1e-6);
+    // 解答末尾说原定的和实际的两条直线只差约 199 km
+    const gap = agree(((bOf(rPlan) - bOf(rReal)) * R3) / 1000, ((bNum(rPlan) - bNum(rReal)) * R3) / 1000, 'p3 两条直线的差', 1e-4);
+    check(Math.abs(gap - 199) < 0.5, 'p3 解答里的 199 km');
 
     // p4（m）
     const m = 0.5;

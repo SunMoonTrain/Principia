@@ -1,42 +1,59 @@
 - id: p1
   tier: easy
   statement: |
-    已知连带勒让德函数${P_3^1(\cos\theta)=\frac32\sin\theta\,(5\cos^2\theta-1)}$。求$Y_3^{-1}$在${\theta=\frac\pi2}$、${\varphi=\pi}$处的值。（保留三位小数）
+    1960 年 5 月，智利发生了有仪器记录以来最强的地震，整个地球像钟一样响了好几天。最低的一个音，地面约 54 分钟升降一次。各处升降的大小，由${Y_2^{-2},\dots,Y_2^2}$各乘一个系数加起来，$z$轴就是地轴。地球在自转，五份的快慢稍稍错开，一个音照理该分成五个。
+
+    洛杉矶在北纬$34^\circ$，那里的重力仪（gravimeter）只看清了两个，正中${m=0}$的那个没有露面。
+
+    （1）${m=0}$的一份，在北半球哪一条纬线上始终是零，地面不跟着它动？
+
+    （2）设五份的系数绝对值一样大。看清的两个，是洛杉矶那里升降最厉害的${m=k}$和${m=-k}$。$k$是几？
+
+    依次填两个数：北纬多少度（保留一位小数），$k$。
   answer:
-    type: number
-    value: 3/2*sqrt(7/(48*pi))
-  tolerance: { abs: 0.0005 }
+    type: tuple
+    value: [asin(1/sqrt(3))*180/pi, 1]
+  tolerance: { abs: 0.05 }
   hints:
     - |
-      先由定义写出$Y_3^1$，再用${Y_l^{-m}=(-1)^m\overline{Y_l^m}}$换成$Y_3^{-1}$。两步里各有一个$(-1)^m$。
+      讲解的表里有$Y_2^m$的式子。北纬$\lambda$的地方，$\theta$是多少？$Y_2^0$在哪里是零？
     - |
-      ${l=3}$、${m=1}$时，根号里是${\frac7{4\pi}\cdot\frac{2!}{4!}=\frac7{48\pi}}$。所以
+      $\theta$从北极量起，所以${\theta=90^\circ-\lambda}$，${\cos\theta=\sin\lambda}$。第（1）问解${3\sin^2\lambda-1=0}$。
+
+      第（2）问，${m=0}$的一份不用比：洛杉矶离第（1）问那条纬线很近，它在那里几乎是零。$e^{im\varphi}$的绝对值是$1$。把${\lambda=34^\circ}$代进$|Y_2^1|$和$|Y_2^2|$，比一比。
+    - |
+      （1）${Y_2^0=\sqrt{\frac5{16\pi}}\,(3\cos^2\theta-1)}$，和$\varphi$无关。${3\sin^2\lambda=1}$，${\sin\lambda=\frac1{\sqrt3}}$，${\lambda\approx35.3^\circ}$。
+
+      （2）${\lambda=34^\circ}$时，${|Y_2^0|\approx0.020}$，几乎是零。另外两对是
 
       $$
-      Y_3^1=-\sqrt{\frac7{48\pi}}\,P_3^1(\cos\theta)\,e^{i\varphi} .
+      \begin{aligned}
+      |Y_2^{\pm1}|&=\sqrt{\frac{15}{8\pi}}\,\cos\lambda\sin\lambda\approx0.358,\\
+      |Y_2^{\pm2}|&=\sqrt{\frac{15}{32\pi}}\,\cos^2\lambda\approx0.265 .
+      \end{aligned}
       $$
 
-      取共轭，再乘$-1$，就是$Y_3^{-1}$。
-    - |
-      ${Y_3^{-1}=\sqrt{\frac7{48\pi}}\,P_3^1(\cos\theta)\,e^{-i\varphi}}$。${\theta=\frac\pi2}$时${P_3^1=\frac32\cdot1\cdot(0-1)=-\frac32}$。
-
-      又${e^{-i\pi}=-1}$，所以值是${\frac32\sqrt{\frac7{48\pi}}\approx0.323}$。
+      前一个大，${k=1}$。依次填 35.3、1。
   solution: |
-    由定义，
+    $\theta$从北极量起，北纬$\lambda$处${\theta=90^\circ-\lambda}$。所以${\cos\theta=\sin\lambda}$，${\sin\theta=\cos\lambda}$。
+
+    （1）${Y_2^0=\sqrt{\frac5{16\pi}}\,(3\cos^2\theta-1)}$，和$\varphi$无关，所以它为零的地方是整条的纬线。${3\sin^2\lambda=1}$，${\sin\lambda=\frac1{\sqrt3}}$，${\lambda\approx35.3^\circ}$。忘了$\theta$从北极量起，会填成$54.7$。
+
+    （2）$e^{im\varphi}$的绝对值是$1$，$|Y_2^m|$只看纬度。${\lambda=34^\circ}$时，
 
     $$
-    Y_3^1=-\sqrt{\frac7{4\pi}\cdot\frac{2!}{4!}}\,P_3^1(\cos\theta)\,e^{i\varphi}=-\sqrt{\frac7{48\pi}}\,P_3^1(\cos\theta)\,e^{i\varphi} .
+    \begin{aligned}
+    |Y_2^0|&=\sqrt{\frac5{16\pi}}\,\bigl|3\sin^2\lambda-1\bigr|\approx0.020,\\
+    |Y_2^{\pm1}|&=\sqrt{\frac{15}{8\pi}}\,\cos\lambda\sin\lambda\approx0.358,\\
+    |Y_2^{\pm2}|&=\sqrt{\frac{15}{32\pi}}\,\cos^2\lambda\approx0.265 .
+    \end{aligned}
     $$
 
-    ${m=1}$，所以
+    最大的是${m=\pm1}$，${k=1}$。
 
-    $$
-    Y_3^{-1}=-\overline{Y_3^1}=\sqrt{\frac7{48\pi}}\,P_3^1(\cos\theta)\,e^{-i\varphi} .
-    $$
+    ${m=0}$的一份在洛杉矶，只有${m=\pm1}$的十八分之一。洛杉矶离那条不动的纬线，只差一度多，往北约 140 千米就是。所以就算正中的那个音一样响，这台仪器也几乎听不到：它放的地方，地面差不多不跟着这个音动。
 
-    在${\theta=\frac\pi2}$、${\varphi=\pi}$处，${P_3^1=-\frac32}$。又${e^{-i\pi}=-1}$，得${\frac32\sqrt{\frac7{48\pi}}\approx0.323}$。
-
-    漏掉一个$(-1)^m$，会得到$-0.323$。
+    第二年，佩克里斯（Chaim Pekeris）等人把智利的震源当作一次爆炸来算，得出的也是${m=\pm1}$两个最强。震中在南纬约$38^\circ$，离南半球那条不动的纬线也只有三度左右。照这样算，正中的那个音在震源那头也没有被用力敲响，只有${m=\pm1}$的八分之一左右。
 
 - id: p2
   tier: easy
