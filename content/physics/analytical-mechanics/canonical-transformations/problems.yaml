@@ -1,24 +1,26 @@
 - id: p1
   tier: easy
   statement: |
-    一个自由度，在$q>0$的区域里作换元$Q=q^2$、$P=\frac{ap}{q}$，$a$是常数。$a$取多少时它是:term[正则变换]{id="physics.analytical-mechanics.canonical-transformation"}？
+    只有一个自由度，${q>0}$。作换元${Q=q^2}$、${P=\frac{ap}{q}}$，$a$是常数。$a$取多少时，它是:term[正则变换]{id="physics.analytical-mechanics.canonical-transformation"}？
   answer:
     type: number
     value: 1/2
   hints:
     - |
-      一个自由度时，只要检查$\pb{Q}{P}=1$。
+      一个自由度时，只要检查${\pb{Q}{P}=1}$。
     - |
-      $\pb{Q}{P}=\frac{\partial Q}{\partial q}\frac{\partial P}{\partial p}-\frac{\partial Q}{\partial p}\frac{\partial P}{\partial q}$，其中$\frac{\partial Q}{\partial p}=0$。
+      ${\pb{Q}{P}=\frac{\partial Q}{\partial q}\frac{\partial P}{\partial p}-\frac{\partial Q}{\partial p}\frac{\partial P}{\partial q}}$，其中${\frac{\partial Q}{\partial p}=0}$。
     - |
-      $\pb{Q}{P}=2q\cdot\frac{a}{q}-0=2a$。要它等于$1$，$a=\frac12$，填 `1/2`。这个换元是$F_2=q^2P$给出的点变换：$Q=q^2$，$p=2qP$。
+      ${\pb{Q}{P}=2q\cdot\frac{a}{q}-0=2a}$。要它等于 1，${a=\frac12}$，填 `1/2`。
   solution: |
-    $\pb{Q}{P}=2q\cdot\frac{a}{q}=2a=1$，$a=\frac12$。
+    ${\pb{Q}{P}=2q\cdot\frac{a}{q}=2a=1}$，所以${a=\frac12}$。
+
+    这个换元由${F_2=q^2P}$给出：${Q=q^2}$，${p=2qP}$。坐标怎样换，动量就得配着换，差一个倍数也不行。
 
 - id: p2
   tier: easy
   statement: |
-    一个自由度，下面哪些换元是:term[正则变换]{id="physics.analytical-mechanics.canonical-transformation"}（$\alpha$是常数）？
+    一个自由度，$\alpha$是常数。下面哪些换元是:term[正则变换]{id="physics.analytical-mechanics.canonical-transformation"}？
   answer:
     type: choice
     multiple: true
@@ -34,136 +36,298 @@
     value: [1, 3]
   hints:
     - |
-      逐个算$\pb{Q}{P}$，等于$1$的才是。
+      逐个算$\pb{Q}{P}$，等于 1 的才是。
     - |
-      A：$\pb{p}{-q}$。B：$\pb{p}{q}$。C：$\cos\alpha\cdot\cos\alpha-(-\sin\alpha)\cdot\sin\alpha$。D：$\pb{2q}{2p}$。
-    - |
-      A：$\pb{p}{-q}=-\pb{p}{q}=\pb{q}{p}=1$，是。B：$\pb{p}{q}=-1$，不是。C：$\cos^2\alpha+\sin^2\alpha=1$，是，它是$(q,p)$平面上的转动。D：$\pb{2q}{2p}=4$，不是，它把面积放大了$4$倍。
+      A 是$\pb{p}{-q}$，B 是$\pb{p}{q}$，D 是$\pb{2q}{2p}$。C 是
 
-      答案是 A、C。
+      $$
+      \cos\alpha\cdot\cos\alpha-(-\sin\alpha)\cdot\sin\alpha .
+      $$
+    - |
+      A 是：${\pb{p}{-q}=-\pb{p}{q}=\pb{q}{p}=1}$。B 不是：${\pb{p}{q}=-1}$。
+
+      C 是：${\cos^2\alpha+\sin^2\alpha=1}$，它是$(q,p)$平面上的转动。D 不是：${\pb{2q}{2p}=4}$，它把面积变为原来的 4 倍。
+
+      所以选 A、C。
   solution: |
-    A、C。$\pb{Q}{P}$依次是$1$、$-1$、$1$、$4$。
+    选 A、C。从 A 到 D，$\pb{Q}{P}$依次是 1、−1、1、4。
+
+    B 不改变面积，却把图形翻了面。D 不翻面，面积却变成原来的 4 倍。
 
 - id: p3
   tier: medium
   statement: |
-    一个自由度，$H=\frac{p^2}{2}+q$（无量纲）。用:term[生成函数]{id="physics.analytical-mechanics.generating-function"}$F_2(q,P)=e^qP$造一个换元，求新的:term[哈密顿量]{id="physics.analytical-mechanics.hamiltonian"}$K$在$Q=2$、$P=3$处的值。
+    一个自由度，${H=\frac{p^2}{2}+q}$，各个量都按无量纲的数处理。用:term[生成函数]{id="physics.analytical-mechanics.generating-function"}${F_2(q,P)=e^qP}$造一个换元。
+
+    求新的:term[哈密顿量]{id="physics.analytical-mechanics.hamiltonian"}$K$在${Q=2}$、${P=3}$处的值。填准确值，或保留三位有效数字。
   answer:
     type: number
     value: 18 + log(2)
+  tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      按$p=\frac{\partial F_2}{\partial q}$、$Q=\frac{\partial F_2}{\partial P}$写出换元，再把$q$、$p$用$Q$、$P$表示。$F_2$不显含时间。
+      按${p=\frac{\partial F_2}{\partial q}}$、${Q=\frac{\partial F_2}{\partial P}}$写出换元，再用新变量表示旧变量。$F_2$不显含时间。
     - |
-      $Q=e^q$，$p=e^qP$，所以$q=\ln Q$，$p=QP$；$K=H$。
+      ${Q=e^q}$，${p=e^qP}$。所以${q=\ln Q}$，${p=QP}$。又有${K=H}$。
     - |
-      $K=\frac{(QP)^2}{2}+\ln Q$。在$Q=2$、$P=3$处，$K=\frac{36}{2}+\ln2=18+\ln2\approx18.693$。答案填 `18 + log(2)`（`log` 是自然对数）。
+      ${K=\frac{(QP)^2}{2}+\ln Q}$。代入${Q=2}$、${P=3}$，
+
+      $$
+      K=\frac{36}{2}+\ln2=18+\ln2\approx18.7 .
+      $$
+
+      填 `18 + log(2)`（`log` 是自然对数）或 18.7。
   solution: |
-    $Q=e^q$，$p=QP$，$K=H=\frac{Q^2P^2}{2}+\ln Q=18+\ln2\approx18.693$。
+    ${Q=e^q}$，${p=QP}$，$F_2$不显含时间。所以
+
+    $$
+    K=H=\frac{Q^2P^2}{2}+\ln Q ,
+    $$
+
+    在这一点等于${18+\ln2\approx18.7}$。
+
+    坐标换成了$e^q$，动量就得跟着变成$pe^{-q}$，动能的样子也随之变了。
 
 - id: p4
   tier: medium
   statement: |
-    一个自由度，$H=\frac12(p^2+q^2)$（无量纲）。用显含时间的:term[生成函数]{id="physics.analytical-mechanics.generating-function"}$F_2(q,P,t)=qPe^{t}$造一个换元，求新的:term[哈密顿量]{id="physics.analytical-mechanics.hamiltonian"}$K$在$t=0$、$Q=1$、$P=1$时的值。
+    一个自由度，${H=\frac12(p^2+q^2)}$，各个量都按无量纲的数处理。用显含时间的:term[生成函数]{id="physics.analytical-mechanics.generating-function"}${F_2(q,P,t)=qPe^{t}}$造一个换元。
+
+    求${t=0}$时，新的:term[哈密顿量]{id="physics.analytical-mechanics.hamiltonian"}$K$在${Q=P=1}$处的值。
   answer:
     type: number
     value: 2
   hints:
     - |
-      $K=H+\frac{\partial F_2}{\partial t}$，两项都要用新变量写出来。注意$t=0$时换元恰好是恒等变换，可$K$不等于$H$。
+      ${K=H+\frac{\partial F_2}{\partial t}}$，两项都要用新变量写出来。注意，${t=0}$时换元恰好是恒等变换，$K$却不等于$H$。
     - |
-      $Q=qe^t$，$p=Pe^t$；$\frac{\partial F_2}{\partial t}=qPe^t=QP$。
+      ${Q=qe^t}$，${p=Pe^t}$，${\frac{\partial F_2}{\partial t}=qPe^t=QP}$。
     - |
-      由$Q=\frac{\partial F_2}{\partial P}=qe^t$、$p=\frac{\partial F_2}{\partial q}=Pe^t$，$q=Qe^{-t}$，$p=Pe^t$。所以
+      由${Q=\frac{\partial F_2}{\partial P}=qe^t}$、${p=\frac{\partial F_2}{\partial q}=Pe^t}$，得${q=Qe^{-t}}$。所以
 
       $$
       K=\frac12\bigl(P^2e^{2t}+Q^2e^{-2t}\bigr)+QP .
       $$
 
-      $t=0$、$Q=P=1$时$K=\frac12(1+1)+1=2$。若漏掉$\frac{\partial F_2}{\partial t}$，会错得出$1$。
+      代入${t=0}$、${Q=P=1}$，得${\frac12(1+1)+1=2}$，填 2。
   solution: |
-    $K=H+\frac{\partial F_2}{\partial t}=\frac12(P^2e^{2t}+Q^2e^{-2t})+QP$，$t=0$时等于$2$。
+    用新变量写，
+
+    $$
+    K=H+\frac{\partial F_2}{\partial t}=\frac12(P^2e^{2t}+Q^2e^{-2t})+QP ,
+    $$
+
+    在这一点等于 2。
+
+    要是漏掉$\frac{\partial F_2}{\partial t}$，会得出 1。${t=0}$那一刻新旧变量虽然一样，新变量却正在离开旧变量，$K$里要记上这一笔。
 
 - id: p5
   tier: hard
   statement: |
-    质点在匀强重力场中沿竖直方向运动，$H=\frac{p^2}{2m}+mgq$（$q$向上为正）。改用自由下落的参考系：$Q=q+\frac12gt^2$，$P=p+mgt$。证明:term[生成函数]{id="physics.analytical-mechanics.generating-function"}${F_2(q,P,t)=\bigl(q+\frac12gt^2\bigr)(P-mgt)+\frac13mg^2t^3}$给出这个换元，并求新的:term[哈密顿量]{id="physics.analytical-mechanics.hamiltonian"}$K$。在自由下落的参考系里看，重力到哪里去了？
+    质点在匀强重力场中沿竖直方向运动，${H=\frac{p^2}{2m}+mgq}$，$q$向上为正。改用自由下落的参考系：${Q=q+\frac12gt^2}$，${P=p+mgt}$。
+
+    （1）证明:term[生成函数]{id="physics.analytical-mechanics.generating-function"}${F_2(q,P,t)=\bigl(q+\frac12gt^2\bigr)(P-mgt)+\frac13mg^2t^3}$给出这个换元。
+
+    （2）求新的:term[哈密顿量]{id="physics.analytical-mechanics.hamiltonian"}$K$。
+
+    （3）在自由下落的参考系里看，重力到哪里去了？
   hints:
     - |
-      按$p=\frac{\partial F_2}{\partial q}$、$Q=\frac{\partial F_2}{\partial P}$验证换元；再算$\frac{\partial F_2}{\partial t}$，把$H+\frac{\partial F_2}{\partial t}$全部用$Q$、$P$写出来。
-    - |
-      $\frac{\partial F_2}{\partial t}=gtP-mgq-\frac12mg^2t^2$。代入$p=P-mgt$、$q=Q-\frac12gt^2$以后，含$t$的项全部抵消。
-    - |
-      $\frac{\partial F_2}{\partial q}=P-mgt=p$，$\frac{\partial F_2}{\partial P}=q+\frac12gt^2=Q$，正是要的换元。
+      （1）按${p=\frac{\partial F_2}{\partial q}}$、${Q=\frac{\partial F_2}{\partial P}}$验证。
 
-      $\frac{\partial F_2}{\partial t}=gt(P-mgt)-mg\bigl(q+\frac12gt^2\bigr)+mg^2t^2=gtP-mgq-\frac12mg^2t^2$。用新变量，$q=Q-\frac12gt^2$，它等于$gtP-mgQ$。而
+      （2）再算$\frac{\partial F_2}{\partial t}$，和$H$相加，全部用新变量写出来。
+
+      （3）看$K$是什么质点的哈密顿量。
+    - |
+      （2）${\frac{\partial F_2}{\partial t}=gtP-mgq-\frac12mg^2t^2}$。
+
+      代入${p=P-mgt}$、${q=Q-\frac12gt^2}$以后，含$t$的项全部抵消。
+    - |
+      （1）${\frac{\partial F_2}{\partial q}=P-mgt=p}$，${\frac{\partial F_2}{\partial P}=q+\frac12gt^2=Q}$，正是要的换元。
+
+      （2）对$t$求偏导数，$q$和$P$保持不变：
 
       $$
-      H=\frac{(P-mgt)^2}{2m}+mg\Bigl(Q-\frac12gt^2\Bigr)=\frac{P^2}{2m}-gtP+mgQ ,
+      \begin{aligned}
+      \frac{\partial F_2}{\partial t}&=gt(P-mgt)-mg\Bigl(q+\frac12gt^2\Bigr)+mg^2t^2\\
+      &=gtP-mgq-\frac12mg^2t^2 .
+      \end{aligned}
       $$
 
-      所以$K=H+\frac{\partial F_2}{\partial t}=\frac{P^2}{2m}$。
+      用${q=Q-\frac12gt^2}$换掉$q$，它等于$gtP-mgQ$。再把$H$也用新变量写出来：
 
-      新的哈密顿量是自由质点的：$\dot P=0$，$\dot Q=\frac{P}{m}$，在自由下落的参考系里质点做匀速直线运动，重力消失了。这是等效原理（equivalence principle）最简单的例子，广义相对论正是从这里出发的。$F_2$里的$\frac13mg^2t^3$只是消掉了$K$里一个只含时间的项，没有它$K$多出$-mg^2t^2$，方程不变。
+      $$
+      H=\frac{(P-mgt)^2}{2m}+mg\Bigl(Q-\frac12gt^2\Bigr)=\frac{P^2}{2m}-gtP+mgQ .
+      $$
+
+      两者相加，
+
+      $$
+      K=H+\frac{\partial F_2}{\partial t}=\frac{P^2}{2m} .
+      $$
+
+      （3）这是自由质点的哈密顿量。${\dot P=0}$，${\dot Q=\frac{P}{m}}$，所以在自由下落的参考系里，质点做匀速直线运动，重力不见了。
+
+      道理是参考系和质点以同样的加速度往下落。这是等效原理（equivalence principle）最简单的例子，广义相对论正是从这里出发的。
+
+      $F_2$里的$\frac13mg^2t^3$只管消掉一个只含时间的项。没有它，$K$就多出$-mg^2t^2$。这一项对$Q$、$P$求偏导数都是零，方程不变。
   reference: |
-    $\partial_qF_2=P-mgt=p$，$\partial_PF_2=q+\frac12gt^2=Q$。$\partial_tF_2=gtP-mgq-\frac12mg^2t^2=gtP-mgQ$（代入$q=Q-\frac12gt^2$）；$H=\frac{P^2}{2m}-gtP+mgQ$。故$K=\frac{P^2}{2m}$，自由下落参考系里质点不受力（等效原理）。$\frac13mg^2t^3$只消去只含$t$的项，不影响方程。
+    $\partial_qF_2=P-mgt=p$，$\partial_PF_2=q+\frac12gt^2=Q$。$\partial_tF_2=gtP-mgq-\frac12mg^2t^2=gtP-mgQ$（代入$q=Q-\frac12gt^2$）。$H=\frac{P^2}{2m}-gtP+mgQ$，故$K=\frac{P^2}{2m}$，自由下落参考系里质点不受力（等效原理）。$\frac13mg^2t^3$只消去只含$t$的项，不影响方程。
 
 - id: p6
   tier: hard
   statement: |
-    一个自由度，:term[生成函数]{id="physics.analytical-mechanics.generating-function"}$F_1(q,Q)$不显含时间，且$\frac{\partial^2F_1}{\partial q\,\partial Q}\neq0$。由$p=\frac{\partial F_1}{\partial q}$、$P=-\frac{\partial F_1}{\partial Q}$定出$Q(q,p)$、$P(q,p)$。不用哈密顿原理，直接计算证明$\pb{Q}{P}=1$。条件$\frac{\partial^2F_1}{\partial q\,\partial Q}\neq0$起什么作用？
+    一个自由度，:term[生成函数]{id="physics.analytical-mechanics.generating-function"}$F_1(q,Q)$不显含时间，二阶偏导数连续，且${\frac{\partial^2F_1}{\partial q\,\partial Q}\neq0}$。由${p=\frac{\partial F_1}{\partial q}}$、${P=-\frac{\partial F_1}{\partial Q}}$，把新变量定成$(q,p)$的函数。
+
+    （1）不用哈密顿原理，直接计算证明${\pb{Q}{P}=1}$。
+
+    （2）条件${\frac{\partial^2F_1}{\partial q\,\partial Q}\neq0}$起什么作用？
   hints:
     - |
-      把$p=\frac{\partial F_1}{\partial q}(q,Q)$两边取全微分，解出$\dd Q$，读出$\frac{\partial Q}{\partial q}$、$\frac{\partial Q}{\partial p}$；再对$P=-\frac{\partial F_1}{\partial Q}(q,Q)$取全微分。
+      （1）把${p=\frac{\partial F_1}{\partial q}(q,Q)}$两边取全微分（total differential），解出$\dd Q$，读出$Q$的两个偏导数。再对$P$的式子照样做。
+
+      （2）看（1）里在哪一步除以了它。
     - |
-      记$F_{qq}$、$F_{qQ}$、$F_{QQ}$为二阶偏导数。$\dd p=F_{qq}\dd q+F_{qQ}\dd Q$，所以$\dd Q=\frac{\dd p-F_{qq}\dd q}{F_{qQ}}$。
-    - |
-      由$\dd Q=\frac{\dd p-F_{qq}\dd q}{F_{qQ}}$，$\frac{\partial Q}{\partial q}=-\frac{F_{qq}}{F_{qQ}}$，$\frac{\partial Q}{\partial p}=\frac{1}{F_{qQ}}$。$\dd P=-F_{Qq}\dd q-F_{QQ}\dd Q=-F_{Qq}\dd q-F_{QQ}\frac{\dd p-F_{qq}\dd q}{F_{qQ}}$，所以$\frac{\partial P}{\partial q}=-F_{Qq}+\frac{F_{QQ}F_{qq}}{F_{qQ}}$，$\frac{\partial P}{\partial p}=-\frac{F_{QQ}}{F_{qQ}}$。
+      （1）用下标表示$F_1$的二阶偏导数。${\dd p=F_{qq}\dd q+F_{qQ}\dd Q}$，所以
 
       $$
-      \pb{Q}{P}=\Bigl(-\frac{F_{qq}}{F_{qQ}}\Bigr)\Bigl(-\frac{F_{QQ}}{F_{qQ}}\Bigr)-\frac{1}{F_{qQ}}\Bigl(-F_{Qq}+\frac{F_{QQ}F_{qq}}{F_{qQ}}\Bigr)=\frac{F_{Qq}}{F_{qQ}}=1 ,
+      \dd Q=\frac{\dd p-F_{qq}\dd q}{F_{qQ}} .
       $$
 
-      最后用了混合偏导数相等$F_{Qq}=F_{qQ}$。
+      （2）${F_1=q^2}$时，换元是什么样子？
+    - |
+      （1）用下标表示$F_1$的二阶偏导数。对${p=\frac{\partial F_1}{\partial q}}$取全微分，解出$\dd Q$：
 
-      条件$F_{qQ}\neq0$保证能从$p=\frac{\partial F_1}{\partial q}(q,Q)$解出$Q$：它说明$p$真的随$Q$变，$q$和$Q$可以当作独立的变量。$F_{qQ}=0$时，$p$只依赖$q$，比如$F_1=q^2$给出$p=2q$，这根本不是$(q,p)$平面上的换元。例：$F_1=qQ$，$F_{qQ}=1$，给出$p=Q$、$P=-q$，$\pb{Q}{P}=\pb{p}{-q}=1$。
+      $$
+      \dd Q=\frac{\dd p-F_{qq}\dd q}{F_{qQ}},\qquad \frac{\partial Q}{\partial q}=-\frac{F_{qq}}{F_{qQ}},\qquad \frac{\partial Q}{\partial p}=\frac{1}{F_{qQ}} .
+      $$
+
+      再对${P=-\frac{\partial F_1}{\partial Q}}$取全微分，把$\dd Q$代进去：
+
+      $$
+      \dd P=-F_{Qq}\dd q-F_{QQ}\dd Q=-F_{Qq}\dd q-F_{QQ}\frac{\dd p-F_{qq}\dd q}{F_{qQ}} ,
+      $$
+
+      所以
+
+      $$
+      \frac{\partial P}{\partial q}=-F_{Qq}+\frac{F_{QQ}F_{qq}}{F_{qQ}},\qquad \frac{\partial P}{\partial p}=-\frac{F_{QQ}}{F_{qQ}} .
+      $$
+
+      代进括号的定义，含$F_{QQ}F_{qq}$的两项抵消：
+
+      $$
+      \begin{aligned}
+      \pb{Q}{P}&=\frac{F_{qq}F_{QQ}}{F_{qQ}^2}-\frac{1}{F_{qQ}}\Bigl(-F_{Qq}+\frac{F_{QQ}F_{qq}}{F_{qQ}}\Bigr)\\
+      &=\frac{F_{Qq}}{F_{qQ}}=1 .
+      \end{aligned}
+      $$
+
+      最后一步用了混合偏导数相等。
+
+      （2）它保证能从${p=\frac{\partial F_1}{\partial q}(q,Q)}$解出$Q$。它说的是，$q$固定时，$p$真的随$Q$变。所以知道了两个旧变量，就能反过来定出$Q$。这时$q$和$Q$可以当作独立的变量。
+
+      要是它处处是零，$p$就只依赖$q$。例如${F_1=q^2}$给出${p=2q}$，这根本不是$(q,p)$平面上的换元。
+
+      再看一个满足条件的例子。${F_1=qQ}$时，${F_{qQ}=1}$。换元是${Q=p}$、${P=-q}$，它的括号的确是 1。
   reference: |
-    $\dd p=F_{qq}\dd q+F_{qQ}\dd Q\Rightarrow Q_q=-F_{qq}/F_{qQ}$，$Q_p=1/F_{qQ}$；$\dd P=-F_{Qq}\dd q-F_{QQ}\dd Q\Rightarrow P_q=-F_{Qq}+F_{QQ}F_{qq}/F_{qQ}$，$P_p=-F_{QQ}/F_{qQ}$。$\pb{Q}{P}=Q_qP_p-Q_pP_q=F_{Qq}/F_{qQ}=1$。$F_{qQ}\ne0$保证能由$p=F_q(q,Q)$解出$Q$，即$q$、$Q$独立。
+    $\dd p=F_{qq}\dd q+F_{qQ}\dd Q\Rightarrow Q_q=-F_{qq}/F_{qQ}$，$Q_p=1/F_{qQ}$。$\dd P=-F_{Qq}\dd q-F_{QQ}\dd Q\Rightarrow P_q=-F_{Qq}+F_{QQ}F_{qq}/F_{qQ}$，$P_p=-F_{QQ}/F_{qQ}$。$\pb{Q}{P}=Q_qP_p-Q_pP_q=F_{Qq}/F_{qQ}=1$。
+
+    $F_{qQ}\ne0$保证能（在每一点附近）由$p=F_q(q,Q)$解出$Q$（隐函数定理），即$q$、$Q$独立。
 
 - id: p7
   tier: thinking
   statement: |
-    把系统从$t=0$的状态$(q,p)$带到$t$时刻的状态$(q(t),p(t))$，这也是一个换元。它是不是:term[正则变换]{id="physics.analytical-mechanics.canonical-transformation"}？
+    让系统从状态$(q,p)$出发，过时间$t$，到了状态$(Q,P)$。把前者换成后者，这也是一个换元。它是不是:term[正则变换]{id="physics.analytical-mechanics.canonical-transformation"}？
 
-    先看$t$很小的情形，一个自由度、$H$不显含时间时，$Q\approx q+t\frac{\partial H}{\partial p}$、$P\approx p-t\frac{\partial H}{\partial q}$，算$\pb{Q}{P}$到$t$的一次项。为什么$t$不小时结论也对？一个自由度时，这说明运动对$(q,p)$平面上的面积做了什么？
+    （1）先看$t$很小的情形。一个自由度、$H$不显含时间时，
+
+    $$
+    Q\approx q+t\frac{\partial H}{\partial p},\qquad P\approx p-t\frac{\partial H}{\partial q} .
+    $$
+
+    算$\pb{Q}{P}$到$t$的一次项。
+
+    （2）为什么$t$不小时，结论也对？
+
+    （3）一个自由度时，这说明运动对$(q,p)$平面上的面积做了什么？
   hints:
     - |
-      $\pb{Q}{P}=\frac{\partial Q}{\partial q}\frac{\partial P}{\partial p}-\frac{\partial Q}{\partial p}\frac{\partial P}{\partial q}$，每个偏导数都是「$1$或$0$加上$t$乘二阶偏导数」。
-    - |
-      一次项是$t\bigl(\frac{\partial^2H}{\partial q\,\partial p}-\frac{\partial^2H}{\partial p\,\partial q}\bigr)$。两个正则变换接连做，结果还是正则变换。
-    - |
-      $\frac{\partial Q}{\partial q}=1+tH_{pq}$，$\frac{\partial Q}{\partial p}=tH_{pp}$，$\frac{\partial P}{\partial q}=-tH_{qq}$，$\frac{\partial P}{\partial p}=1-tH_{qp}$。所以$\pb{Q}{P}=(1+tH_{pq})(1-tH_{qp})+t^2H_{pp}H_{qq}=1+t(H_{pq}-H_{qp})+O(t^2)=1+O(t^2)$：一小段时间的运动，在一次近似下是正则变换。
+      （1）${\pb{Q}{P}=\frac{\partial Q}{\partial q}\frac{\partial P}{\partial p}-\frac{\partial Q}{\partial p}\frac{\partial P}{\partial q}}$。每个偏导数都是「1 或 0，加上$t$乘二阶偏导数」。
 
-      把$0$到$t$分成$N$小段，每段长$\frac tN$。保持括号的换元接连做，括号仍保持；每段只差$O\bigl((t/N)^2\bigr)$，$N$段一共差$O(t^2/N)$，$N\to\infty$时趋于零。所以任何时刻的运动都是正则变换，可以说$H$生成了运动，就像泊松括号那一节 p5 里$G$生成变换一样。它的生成函数是沿真实运动的作用量，下一节的哈密顿-雅可比方程要用到这件事。
+      （2）两个正则变换接连做，结果是什么？
+    - |
+      （1）一次项是${t\bigl(\frac{\partial^2H}{\partial q\,\partial p}-\frac{\partial^2H}{\partial p\,\partial q}\bigr)}$。
 
-      一个自由度时，正则变换保持面积：一块初始状态随运动变形，面积不变。这和[相空间与刘维尔定理](lesson:physics.analytical-mechanics.phase-space-liouville)那一节的刘维尔定理是同一件事。
+      （2）把一段长时间切成很多小段。
+    - |
+      （1）用下标表示$H$的二阶偏导数。四个偏导数是
+
+      $$
+      \frac{\partial Q}{\partial q}=1+tH_{pq},\quad \frac{\partial Q}{\partial p}=tH_{pp},\quad \frac{\partial P}{\partial q}=-tH_{qq},\quad \frac{\partial P}{\partial p}=1-tH_{qp} .
+      $$
+
+      所以
+
+      $$
+      \begin{aligned}
+      \pb{Q}{P}&=(1+tH_{pq})(1-tH_{qp})+t^2H_{pp}H_{qq}\\
+      &=1+t(H_{pq}-H_{qp})+O(t^2)=1+O(t^2) .
+      \end{aligned}
+      $$
+
+      混合偏导数相等，一次项没有了。所以准到$t$的一次项，它是正则变换。
+
+      （2）保持括号的换元接连做，括号仍然保持。把整段时间$t$分成$N$小段，每段长$\frac tN$。每段的括号只差$O\bigl((t/N)^2\bigr)$，$N$段一共差$O(t^2/N)$。让$N$趋于无穷，差趋于零。
+
+      所以不管过多久，运动都是正则变换。自由度多时，每一组基本括号都这样算，一次项同样抵消。
+
+      可以说$H$生成了运动，就像[泊松括号](lesson:physics.analytical-mechanics.poisson-brackets)第 5 题里$G$生成变换一样。它的生成函数和沿真实运动的作用量（action）有关，[哈密顿-雅可比方程](lesson:physics.analytical-mechanics.hamilton-jacobi)（Hamilton–Jacobi equation）要用到这件事。
+
+      （3）一个自由度时，正则变换保持面积。所以一块初始状态随着运动变形，面积始终不变。这和刘维尔定理（Liouville's theorem）是同一件事，见[相空间与刘维尔定理](lesson:physics.analytical-mechanics.phase-space-liouville#thm-liouville)。
   reference: |
-    小$t$：$Q_q=1+tH_{pq}$，$Q_p=tH_{pp}$，$P_q=-tH_{qq}$，$P_p=1-tH_{qp}$，$\pb{Q}{P}=1+t(H_{pq}-H_{qp})+O(t^2)=1+O(t^2)$。分成$N$段，每段误差$O((t/N)^2)$，总误差$O(t^2/N)\to0$，正则变换的复合仍正则，故运动是正则变换（$H$生成运动，生成函数是作用量）。一个自由度时即保持面积（刘维尔定理）。
+    小$t$：$Q_q=1+tH_{pq}$，$Q_p=tH_{pp}$，$P_q=-tH_{qq}$，$P_p=1-tH_{qp}$，$\pb{Q}{P}=1+t(H_{pq}-H_{qp})+O(t^2)=1+O(t^2)$。
+
+    分成$N$段，每段误差$O((t/N)^2)$，总误差$O(t^2/N)\to0$，正则变换的复合仍正则，故运动是正则变换（$H$生成运动，生成函数是作用量）。也可以直接证$\dv{}{t}\pb{Q}{P}=(H_{PQ}-H_{QP})\pb{Q}{P}=0$。一个自由度时即保持面积（刘维尔定理）。
 
 - id: p8
   tier: thinking
   statement: |
-    $Q=\lambda q$、$P=p$（$\lambda\neq1$是常数）不满足$\pb{Q}{P}=1$，不是:term[正则变换]{id="physics.analytical-mechanics.canonical-transformation"}。可是验证一下：新变量满足以$K=\lambda H$为哈密顿量的正则方程。那为什么不把它也算作正则变换？想想它对泊松括号、对$(q,p)$平面上的面积做了什么，再想想它和「换单位」的关系。
+    ${Q=\lambda q}$、${P=p}$不满足${\pb{Q}{P}=1}$，不是:term[正则变换]{id="physics.analytical-mechanics.canonical-transformation"}。这里$\lambda$是常数，不等于 0 和 1。
+
+    （1）验证一下：新变量满足以${K=\lambda H}$为哈密顿量的正则方程。
+
+    （2）那为什么不把它也算作正则变换？想想它对泊松括号、对$(q,p)$平面上的面积做了什么，再想想它和「换单位」的关系。
   hints:
     - |
-      验证$\dot Q=\frac{\partial(\lambda H)}{\partial P}$、$\dot P=-\frac{\partial(\lambda H)}{\partial Q}$，注意$\frac{\partial q}{\partial Q}=\frac1\lambda$。
-    - |
-      按新变量算的括号是按旧变量算的$\frac1\lambda$倍；面积变成$\lambda$倍。
-    - |
-      把$H$改用$Q$、$P$写，$\frac{\partial H}{\partial Q}=\frac1\lambda\frac{\partial H}{\partial q}$，$\frac{\partial H}{\partial P}=\frac{\partial H}{\partial p}$。于是$\dot Q=\lambda\dot q=\lambda\frac{\partial H}{\partial p}=\frac{\partial(\lambda H)}{\partial P}$，$\dot P=\dot p=-\frac{\partial H}{\partial q}=-\frac{\partial(\lambda H)}{\partial Q}$，确实成立。
+      （1）验证${\dot Q=\frac{\partial(\lambda H)}{\partial P}}$、${\dot P=-\frac{\partial(\lambda H)}{\partial Q}}$，注意${\frac{\partial q}{\partial Q}=\frac1\lambda}$。
 
-      但它改变了别的东西：按新变量算的括号是$\pb{f}{g}_{Q,P}=\frac1\lambda\pb{f}{g}_{q,p}$，$(q,p)$平面上的面积变成$\lambda$倍，新的哈密顿量的值也不再等于能量。它其实就是把$q$换了个单位（比如米换成厘米）：方程的形式照旧，只是「能量」的数值跟着变。
+      （2）同一对函数，按新变量算括号和按旧变量算，差几倍？
+    - |
+      （2）按新变量算的括号，是按旧变量算的$\frac1\lambda$倍。面积变成$|\lambda|$倍。
 
-      把基本括号严格规定为$\delta_{ij}$，排除的正是这种单纯的伸缩：这样括号、面积和$H$的值都在正则变换下不变，后面讲的作用量变量才是一个确定的数。有的书把伸缩也包进来，叫扩展的正则变换（extended canonical transformation），它总可以看成一个正则变换再加一次换单位。
+      把长度的单位从米换成厘米，$\lambda$是多少？
+    - |
+      （1）把$H$改用新变量写。由链式法则，${\frac{\partial H}{\partial Q}=\frac1\lambda\frac{\partial H}{\partial q}}$，${\frac{\partial H}{\partial P}=\frac{\partial H}{\partial p}}$。于是
+
+      $$
+      \dot Q=\lambda\dot q=\lambda\frac{\partial H}{\partial p}=\frac{\partial(\lambda H)}{\partial P},\qquad \dot P=\dot p=-\frac{\partial H}{\partial q}=-\frac{\partial(\lambda H)}{\partial Q} ,
+      $$
+
+      方程确实成立。
+
+      （2）因为它改变了别的东西：
+
+      - 按新变量算的括号，是按旧变量算的$\frac1\lambda$倍。
+      - $(q,p)$平面上的面积变成$|\lambda|$倍。
+      - 新的哈密顿量是$\lambda H$，值也变了。$H$原来是能量，$\lambda H$就不再是。
+
+      取${\lambda=100}$，它就是把$q$的单位从米换成厘米，动量的单位却不动。力学没有变，变的只是数值。这样的伸缩没有带来新东西。
+
+      把基本括号规定成$\delta_{ij}$，就排除了这种单纯的伸缩。于是括号、面积和$H$的值，在不显含时间的正则变换下都不变。以后要用闭合的相轨道（phase trajectory）围住的面积，来定义作用量变量（action variable），面积不变，它才是一个确定的数。
+
+      这是一种选择。有的书把伸缩也包进来，叫扩展的正则变换（extended canonical transformation）。它总可以看成一个正则变换，再加一次换单位。
   reference: |
-    验证：$\dot Q=\lambda\dot q=\partial(\lambda H)/\partial P$，$\dot P=-\partial H/\partial q=-\partial(\lambda H)/\partial Q$。但括号按新变量算是旧的$1/\lambda$倍，面积放大$\lambda$倍，$K$的值不再是能量；它相当于换单位。规定基本括号为$\delta_{ij}$排除了单纯伸缩，使括号、面积、$H$的值都不变（作用量变量才有确定的值）；把伸缩包含进来的叫扩展的正则变换。
+    验证：$\dot Q=\lambda\dot q=\partial(\lambda H)/\partial P$，$\dot P=-\partial H/\partial q=-\partial(\lambda H)/\partial Q$。
+
+    但括号按新变量算是旧的$1/\lambda$倍，面积变成$|\lambda|$倍，$K$的值不再是能量，它相当于换单位。规定基本括号为$\delta_{ij}$排除了单纯伸缩，使括号、面积、$H$的值都不变（作用量变量才有确定的值）。把伸缩包含进来的叫扩展的正则变换。

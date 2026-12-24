@@ -28,7 +28,7 @@
   <path d="M 278 175 L 268 171 L 268 179 Z" fill="currentColor" />
   <path d="M 140 37 L 136 47 L 144 47 Z" fill="currentColor" />
   <text x="272" y="195" text-anchor="end" fill="currentColor" font-style="italic">q</text>
-  <text x="150" y="44" fill="currentColor" font-style="italic">p</text>
+  <text x="130" y="44" text-anchor="end" fill="currentColor" font-style="italic">p</text>
   <path d="M 150.8 40.4 A 135 135 0 0 1 245.7 91.1" fill="none" stroke="currentColor" stroke-width="1.2" />
   <path d="M 250.1 96.6 L 240.1 90.4 L 246.4 85.5 Z" fill="currentColor" />
   <text x="210.5" y="46.0" fill="currentColor" font-style="italic">Q</text>

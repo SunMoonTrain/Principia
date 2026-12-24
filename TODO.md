@@ -54,10 +54,6 @@
 - `content/math/probability/bayes/problems.yaml:90`（第 3 题，出租车问题）：和讲解开头的检测例子、例 1 是同一个结构，代一次贝叶斯公式就出答案，不够中等题；审查建议保留情境，改问「目击者认对颜色的概率至少要多大，肇事车是蓝色的概率才超过一半」（答案 0.85，正好等于绿车的比例）。改题要连提示、解答、`tools/verify/math.probability.bayes.ts` 一起改，这一节退回 `written` 复核；记在 `docs/reviews/batch-27-model-test-bayes.md` 的「新发现的问题」第 1 条
 - `content/math/probability/bayes/problems.yaml:93`（第 3 题题干）：「多数人答 $80\%$」可能说过头，文献里说的是最常见的答案、答案的中位数是 80%；改成「最常见的答案是 $80\%$」；记在同一份报告「新发现的问题」第 2 条
 
-#### 拓扑
-
-- `content/math/topology/connectedness/lesson.md:64`（「区间连通」一块的末段）：`content/math/topology/topological-spaces/problems.yaml:246`（第 8 题参考解答）说 $\R$ 上既开又闭的只有 $\varnothing$、$\R$（「连通性，以后讲」），`connectedness` 因为篇幅没有兑现；可加约 70 字的旁白放在这里，下次改到 `connectedness` 时再定（这一节的字数离 `minutes` × 52 只余 14 字，加了先重数再定 `minutes`，见 plan.md:2871）；记在 plan.md:2900（批次 27）
-
 ## 写代码的待办
 
 - 内容检查拦下 `\dv[`、`\pdv[`：这种写法在页面上显示成乱码，构建和 `check:page` 都不报（批次 30 的 `central-potentials` 出过）；要不要做由用户定（2026-12-23）

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 460" width="460" height="460" font-size="14">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-70 0 600 460" width="600" height="460" font-size="14">
   <!-- (q, p) 平面，80 像素一个单位，原点在 (230, 210)。实线圆是 H = (q² + p²)/2 = 1 的等值线（半径 √2），
        虚线是 f = qp 的等值线 qp = ±1，以及第二、四象限的 qp = −1/2。qp = ±1 的双曲线和圆相切于 (±1, ±1)，那里 {qp, H} = p² − q² = 0；
        带箭头的点是圆和 qp = −1/2 的交点 (−0.366, 1.366)，圆在那里横穿这条虚线，{qp, H} = p² − q² = √3 > 0。 -->
