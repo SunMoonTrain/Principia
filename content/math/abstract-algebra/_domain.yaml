@@ -667,3 +667,12 @@ glossary:
       正整数$n_1,\dots,n_k$两两互素、积是$N$时，$\Z_N\cong\Z_{n_1}\times\dots\times\Z_{n_k}$；除以各$n_i$的余数任意给，模$N$恰有一类整数符合。
     definedIn: math.abstract-algebra.direct-products
     anchor: thm-crt
+  - id: math.abstract-algebra.burnside-lemma
+    zh: |
+      伯恩赛德引理
+    en: |
+      Burnside's lemma
+    brief: |
+      有限群$G$作用在有限集$X$上时，轨道的条数等于$\frac1{|G|}\sum_{g\in G}|X^g|$，$X^g$是$g$留在原处的点的集合。也叫柯西-弗罗贝尼乌斯引理。
+    definedIn: math.abstract-algebra.burnside
+    anchor: thm-burnside
