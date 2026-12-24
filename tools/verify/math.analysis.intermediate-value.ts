@@ -24,10 +24,10 @@ export const verification: Verification = {
   notes: {
     p1: '数相邻已知点之间的变号次数（每个变号的区间里由零点定理至少有一个根，区间互不重叠）；再用经过这四点的折线核对这个数取得到（折线恰好这么多个根）。',
     p2: '逐个检查零点定理的两个条件：在闭区间上连续（格点上的连续模缩小到 10⁻² 以下），两端函数值异号。',
-    p3: '在 [−5, 5] 上找变号求根（三次方程的根都满足 |x| ≤ 1 + max|系数| = 5）。',
+    p3: '造三个满足全部条件的函数，核对条件后直接读 f(5)；再在 [9, 10] 上二分找 f(a) = 5 的 a，由条件算 1/f(a)。两种办法、三个函数都要一致。',
     p4:
-      '逐条在例子上找反例：A 用 x² − 1/4 在 [−1, 1]、(x − 0.3)(x − 0.7) 在 [0, 1]；B 用 9 个 [0, 1] 到自身的连续函数找不动点；' +
-      'C 用 4 个在 (0, 1) 上连续、取到 0 和 1 的函数找取值 1/2 的点；D 用 f(0) = 0、f(1) = 1、中间 f(x) = 1 − x（取遍 [0, 1]，在 0 处不连续）。都找不到反例的才选。',
+      'A 用一笔 200 元的存款跳过去。B、C、D 把罚球不超过 200 次的情形全部试一遍，看一球能不能跳过门槛，再用整数 pn − qk 的变化量另判一次。' +
+      'E 看两端的差是不是异号，再用 16 种连续的长法找相等的时刻。',
   },
   compute() {
     // p1：f(0) = 2，f(1) = −1，f(2) = 1，f(3) = −2
@@ -49,56 +49,58 @@ export const verification: Verification = {
     ];
     const p2 = fs.flatMap(({ f, a, b }, i) => (continuousOn(f, a, b) && f(a) * f(b) < 0 ? [i + 1] : []));
 
-    // p3：x³ − 4x + 2 = 0 的实根个数
-    const p3 = rootsOf((x) => x ** 3 - 4 * x + 2, -5, 5, 10_000).length;
+    // p3：f 连续，f(x)·f(f(x)) = 1，f(10) = 9，求 f(5)
+    // 办法一：造几个满足全部条件的 f，直接读 f(5)。值都在 [1/9, 9] 里，在这一段上等于 1/x，(9, 10] 上用三种不同的连续曲线接到 9
+    const joins: ((s: number) => number)[] = [(s) => s, (s) => s * s, (s) => Math.sin((Math.PI * s) / 2) ** 3];
+    const candidates = joins.map((g) => (x: number): number => {
+      if (x < 1 / 9 || x > 10) return 9;
+      return x <= 9 ? 1 / x : 1 / 9 + (80 / 9) * g(x - 9);
+    });
+    for (const f of candidates) {
+      if (!continuousOn(f, -2, 12) || Math.abs(f(10) - 9) > 1e-12) throw new Error('p3：造的函数不连续，或者 f(10) 不是 9');
+      if (!grid(-2, 12, 20_000).every((x) => Math.abs(f(x) * f(f(x)) - 1) < 1e-9)) throw new Error('p3：造的函数不满足条件');
+    }
+    const direct = candidates.map((f) => f(5));
+    // 办法二：只用条件。由 x = 10 得 f(9) = 1/f(10)；在 [9, 10] 上二分找 f(a) = 5 的 a，f(5) = f(f(a)) = 1/f(a)
+    const derived = candidates.map((f) => {
+      if (Math.abs(f(f(10)) - 1 / f(10)) > 1e-12) throw new Error('p3：f(9) 不对');
+      // 格数取 997，免得根（折线时是 9.55）正好落在格点上：rootsOf 相邻两格的端点差一个舍入误差，会漏掉这样的根
+      const roots = rootsOf((x) => f(x) - 5, 9, 10, 997);
+      if (roots.length === 0) throw new Error('p3：[9, 10] 上没找到 f(a) = 5');
+      return 1 / f(roots[0]);
+    });
+    const p3 = direct[0];
+    if (![...direct, ...derived].every((v) => Math.abs(v - p3) < 1e-9)) throw new Error('p3：几种算法对不上');
 
     // p4
     const p4: number[] = [];
-    // A：f 连续、f(a)f(b) > 0，却有零点的例子
-    const A = [
-      { f: (x: number) => x * x - 0.25, a: -1, b: 1 },
-      { f: (x: number) => (x - 0.3) * (x - 0.7), a: 0, b: 1 },
-    ];
-    const counterA = A.some(({ f, a, b }) => continuousOn(f, a, b) && f(a) * f(b) > 0 && hasRoot(f, a, b));
-    if (!counterA) p4.push(1);
-    // B：[0, 1] 到自身的连续函数都有不动点吗
-    const selfMaps: ((x: number) => number)[] = [
-      (x) => x * x,
-      (x) => 1 - x,
-      (x) => Math.sqrt(x),
-      () => 0.3,
-      (x) => 0.5 + 0.5 * Math.sin(10 * x),
-      (x) => 0.9 * Math.cos(x),
-      (x) => 4 * x * (1 - x),
-      (x) => Math.abs(Math.sin(20 * x)),
-      (x) => (x < 0.5 ? 1 - 2 * x : 2 * x - 1),
-    ];
-    const counterB = selfMaps.some((f) => {
-      const inRange = grid(0, 1, 100_000).every((x) => f(x) >= 0 && f(x) <= 1);
-      if (!inRange || !continuousOn(f, 0, 1)) throw new Error('p4 B：检验函数不是 [0, 1] 到自身的连续函数');
-      return !hasRoot((x) => f(x) - x, 0, 1);
-    });
-    if (!counterB) p4.push(2);
-    // C：(0, 1) 上连续、某处取 0、某处取 1 的函数，都取到 1/2 吗（只在 (0, 1) 里找）。每个函数带上取 0、取 1 的点 p、q
-    const openMaps: { f: (x: number) => number; p: number; q: number }[] = [
-      { f: (x) => 3 * x - 1, p: 1 / 3, q: 2 / 3 },
-      { f: (x) => Math.sin(1 / x), p: 1 / Math.PI, q: 2 / Math.PI },
-      { f: (x) => Math.tan(Math.PI * (x - 0.5)), p: 0.5, q: 0.75 },
-      { f: (x) => 1 / x - 2, p: 0.5, q: 1 / 3 },
-    ];
-    const inner = 1e-6;
-    const counterC = openMaps.some(({ f, p, q }) => {
-      if (!(Math.abs(f(p)) < 1e-12 && Math.abs(f(q) - 1) < 1e-12 && p > 0 && p < 1 && q > 0 && q < 1)) throw new Error('p4 C：检验函数没取到 0 或 1');
-      // 这几个函数在 (0, 1) 的每一点连续是看得出来的；靠近端点时变得很陡，格点上的连续模看不出来，所以只在 p、q 之间核一下
-      if (!continuousOn(f, Math.min(p, q), Math.max(p, q))) throw new Error('p4 C：检验函数在 p、q 之间不连续');
-      return !hasRoot((x) => f(x) - 0.5, inner, 1 - inner);
-    });
-    if (!counterC) p4.push(3);
-    // D：f(0) = 0，f(1) = 1，中间 f(x) = 1 − x
-    const fD = (x: number): number => (x === 0 ? 0 : x === 1 ? 1 : 1 - x);
-    const onto = grid(0, 1, 1000).every((y) => [0, 1, 1 - y].some((x) => x >= 0 && x <= 1 && Math.abs(fD(x) - y) < 1e-12));
-    const counterD = onto && fD(0) === 0 && fD(1) === 1 && !continuousOn(fD, 0, 1);
-    if (!counterD) p4.push(4);
+    // A：余额一笔一笔地变，900 直接到 1100
+    const balance = [900, 1100];
+    if (balance.some((v) => v === 1000)) p4.push(1);
+    // B、C、D：命中率从门槛 p/q 的一侧变到另一侧，能不能一球就跳过去
+    // 办法一：罚球次数不超过 200 的情形全部试一遍（整数比较）。办法二：看 d = pn − qk，进一球变成 d − (q − p)，不进变成 d + p，
+    // p、q 互素时 d 能取到每个整数，所以往上跳得过去当且仅当 q − p > 1，往下跳得过去当且仅当 p > 1
+    const canSkip = (p: number, q: number, up: boolean): boolean => {
+      let found = false;
+      for (let n = 1; n <= 200 && !found; n++) {
+        for (let k = 0; k <= n; k++) {
+          const before = Math.sign(q * k - p * n);
+          const after = Math.sign(q * (up ? k + 1 : k) - p * (n + 1));
+          if (up ? before < 0 && after > 0 : before > 0 && after < 0) found = true;
+        }
+      }
+      if (found !== (up ? q - p > 1 : p > 1)) throw new Error('p4：命中率的两种算法对不上');
+      return found;
+    };
+    if (!canSkip(4, 5, false)) p4.push(2);
+    if (!canSkip(4, 5, true)) p4.push(3);
+    if (!canSkip(3, 5, true)) p4.push(4);
+    // E：两个量都连续。先看差在两端是不是异号，再拿几种连续的长法（体重中途还可以升降）试，看是不是都有相等的时刻
+    const growth: ((t: number) => number)[] = [(t) => t, (t) => t * t, (t) => Math.sqrt(t), (t) => t + 0.4 * Math.sin(3 * Math.PI * t) * t * (1 - t)];
+    const signsDiffer = (7 - 20) * (140 - 67) < 0;
+    const allMeet = growth.every((w) => growth.every((h) => hasRoot((t) => 7 + 133 * w(t) - (20 + 47 * h(t)), 0, 1)));
+    if (signsDiffer !== allMeet) throw new Error('p4 E：两种算法对不上');
+    if (allMeet) p4.push(5);
 
     return {
       p1: { type: 'number', value: changes },

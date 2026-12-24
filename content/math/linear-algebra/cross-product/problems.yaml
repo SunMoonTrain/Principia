@@ -1,90 +1,276 @@
 - id: p1
   tier: easy
   statement: |
-    求$(2,-1,0)\times(1,3,1)$，按顺序填写三个分量。
+    下面这道叉积原来是对的，排印时九个数里错了一个，而且只错了一个：
+
+    $$
+    (2,-5,3)\times(2,4,-1)=(2,8,12).
+    $$
+
+    印错的是从左往右数的第几个数？它应当是几？按顺序填两个数。
   answer:
     type: tuple
-    value: [-1, -2, 7]
+    exact: true
+    value: [5, 1]
   hints:
     - |
-      照叉积的定义，每个分量都是两个乘积之差。第一个分量只用第二、三个位置上的数，后面两个依次转圈。
+      照印出来的数算一遍叉积，看右边哪几个分量对得上，哪几个对不上。只错一个数，怎样才会错成这个样子？
     - |
-      三个分量依次是$u_2v_3-u_3v_2$、$u_3v_1-u_1v_3$、$u_1v_2-u_2v_1$。这里${\vb u=(2,-1,0)}$，${\vb v=(1,3,1)}$。
+      照印的数算，右边该是$(-7,8,18)$。第一、三个分量对不上，第二个对得上。右边改一个数，救不了两个分量，所以错在左边。
+
+      左边哪两个数，第二个分量根本不用？再想想右边和两个因子各成什么角。
     - |
-      三个分量依次是
+      照印的数算，右边该是$(-7,8,18)$，第一、三个分量对不上。右边改一个数救不了两个分量，所以错在左边，右边的$(2,8,12)$是对的。
 
-      $$
-      \begin{aligned}
-      (-1)\cdot1-0\cdot3&=-1,\\
-      0\cdot1-2\cdot1&=-2,\\
-      2\cdot3-(-1)\cdot1&=7 .
-      \end{aligned}
-      $$
+      左边错的那个数，第一、三个分量都要用到它。叉积的第一个分量不用两个因子的第一个数，第三个分量不用第三个数。所以错的是某个因子的第二个数，不是$-5$就是 4。
 
-      所以叉积是$(-1,-2,7)$。验算：它和两个因子的点积依次是${-2+2+0=0}$、${-1-6+7=0}$。
+      叉积和两个因子都垂直。拿右边和$(2,-5,3)$作点积，得${4-40+36=0}$。再和$(2,4,-1)$作点积，得${4+32-12=24}$，不是零。所以错在第二个因子，错的是 4。
+
+      设它应当是$x$，由${4+8x-12=0}$得${x=1}$。验算：${(2,-5,3)\times(2,1,-1)=(2,8,12)}$。4 是第 5 个数，填 5 和 1。
   solution: |
-    三个分量依次是${-1-0=-1}$、${0-2=-2}$、${6+1=7}$，填 `-1, -2, 7`。它和两个因子的点积都是零。
+    照印的数算，右边该是$(-7,8,18)$，第一、三个分量都对不上。右边改一个数救不了两个分量，所以错在左边，右边是对的。
+
+    叉积的第几个分量，就不用两个因子的第几个数。第一、三个分量都受了连累，所以错的是某个因子的第二个数，不是$-5$就是 4。
+
+    右边和两个因子都该垂直。它和$(2,-5,3)$的点积是${4-40+36=0}$，和$(2,4,-1)$的点积却是 24。所以错的是 4，它排第 5。
+
+    设它应当是$x$，由${4+8x-12=0}$得${x=1}$。验算：${(2,-5,3)\times(2,1,-1)=(2,8,12)}$。填 `5, 1`。
+
+    看着错了两处，其实只错了一个数。唯一对得上的那个分量倒是线索：它不用因子的第二个数，所以没有受连累。
 
 - id: p2
   tier: easy
   statement: |
-    求以${\vb u=(2,1,0)}$、${\vb v=(0,1,2)}$为邻边的平行四边形的面积。（可以填精确的式子，也可以保留三位小数）
+    设${\vb u=(1,2,2)}$。五个人各自想好一个长度是 3 的向量$\vb v$，不说出来，只报出自己算的$\vb u\times\vb v$。五个人报的数如下。哪几个人有可能算对了？
   answer:
-    type: number
-    value: 2*sqrt(6)
-  tolerance: { abs: 0.0005 }
+    type: choice
+    multiple: true
+    options:
+      - |
+        $(2,4,4)$
+      - |
+        $(-6,6,-3)$
+      - |
+        $(0,7,-7)$
+      - |
+        $(5,-1,-1)$
+      - |
+        $(0,0,0)$
+    value: [2, 5]
   hints:
     - |
-      平行四边形的面积，是两条邻边的:term[叉积]{id="math.linear-algebra.cross-product"}（cross product）的长度。
+      不知道$\vb v$，也知道:term[叉积]{id="math.linear-algebra.cross-product"}（cross product）的两件事：它和$\vb u$成什么角，它最长能有多长。
     - |
-      先算叉积：${\vb u\times\vb v=(1\cdot2-0\cdot1,\ 0\cdot0-2\cdot2,\ 2\cdot1-1\cdot0)}$。再求它的长度。
+      ${|\vb u|=3}$，${|\vb v|=3}$，所以${|\vb u\times\vb v|=9\sin\theta\le9}$。
+
+      先算每个答案和$\vb u$的点积，不是零的不可能对。剩下的再看长度。最后别忘了$\vb v$可以和$\vb u$平行。
     - |
-      ${\vb u\times\vb v=(2,-4,2)}$。长度是${\sqrt{4+16+4}=\sqrt{24}=2\sqrt6\approx4.899}$，这就是面积。
+      叉积和$\vb u$垂直，长度不超过${3\times3=9}$。逐个检查：
+
+      - A：和$\vb u$的点积是${2+8+8=18}$，不垂直。
+      - B：点积是${-6+12-6=0}$，长度是${\sqrt{36+36+9}=9}$，正好是最大值。取${\vb v=(2,1,-2)}$就得到它。
+      - C：点积是${0+14-14=0}$，长度却是${7\sqrt2\approx9.90}$，超过 9。
+      - D：点积是${5-2-2=1}$，不垂直。
+      - E：取${\vb v=\vb u}$，长度正好是 3，叉积是$\vb 0$。
+
+      所以选 B、E。
   solution: |
-    ${\vb u\times\vb v=(2,-4,2)}$，面积是${\sqrt{24}=2\sqrt6\approx4.899}$，填 `2*sqrt(6)`。
+    ${|\vb u|=3}$，${|\vb v|=3}$，所以叉积的长度是${9\sin\theta}$，不超过 9。它又必须和$\vb u$垂直。
+
+    - A 和$\vb u$的点积是 18，D 和$\vb u$的点积是 1，都不垂直。
+    - C 和$\vb u$垂直，长度却是${7\sqrt2\approx9.90}$，太长。
+    - B 和$\vb u$垂直，长度正好是 9。${\vb v=(2,1,-2)}$时就是它。
+    - E 最像算错的，其实可能：想的是${\vb v=\vb u}$，叉积就是$\vb 0$。
+
+    选 B、E。没见到$\vb v$，也能当场抓出三个算错的人。
 
 - id: p3
   tier: medium
   statement: |
-    求一个同时与$(1,1,1)$、$(1,2,3)$:term[正交]{id="math.linear-algebra.orthogonal"}（orthogonal）的:term[单位向量]{id="math.linear-algebra.unit-vector"}（unit vector），要求它的第一个分量是正数。按顺序填写三个分量。（可以填精确的式子，也可以保留三位小数）
+    任画一个三角形$ABC$。在三条边上各取一个三等分点$D$、$E$、$F$：
+
+    $$
+    BD=\tfrac13BC,\qquad CE=\tfrac13CA,\qquad AF=\tfrac13AB .
+    $$
+
+    连$AD$、$BE$、$CF$，三条线在中间围出一个小三角形。它的面积是大三角形的几分之几？（可以填分数，也可以保留三位小数）
+
+    据 2004 年的一篇短文说，这个问题在饭桌上难住过费曼。
   answer:
-    type: tuple
-    value: [1/sqrt(6), -2/sqrt(6), 1/sqrt(6)]
+    type: number
+    value: 1/7
   tolerance: { abs: 0.0005 }
   hints:
     - |
-      两个向量的叉积与它们都正交。再除以自己的长度，就是单位向量。
+      把三角形放进空间，叉积就能用了：三角形的面积是两条边的叉积长度的一半。
+
+      设${\vb u=\overrightarrow{AB}}$，${\vb v=\overrightarrow{AC}}$，把别的向量都写成它们的:term[线性组合]{id="math.linear-algebra.linear-combination"}（linear combination）。叉积可以照运算律拆开。
     - |
-      先算叉积：${(1,1,1)\times(1,2,3)=(1\cdot3-1\cdot2,\ 1\cdot1-1\cdot3,\ 1\cdot2-1\cdot1)}$。除以长度以后，看第一个分量的正负号。
-    - |
-      叉积是$(1,-2,1)$，长度是${\sqrt{1+4+1}=\sqrt6}$。单位化得
+      由运算律，${\vb u\times\vb u=\vb v\times\vb v=\vb 0}$，${\vb v\times\vb u=-\vb u\times\vb v}$，所以
 
       $$
-      \frac{1}{\sqrt6}(1,-2,1)\approx(0.408,\ -0.816,\ 0.408).
+      (a\vb u+b\vb v)\times(c\vb u+d\vb v)=(ad-bc)\,\vb u\times\vb v .
       $$
 
-      第一个分量是正的，合乎要求。与这两个向量都正交的单位向量一共有两个，另一个是它的相反向量，第一个分量是负的。
+      剩下的事是找出小三角形的三个顶点。例如$AD$和$BE$的交点$P$，它同时在两条线上，所以
+
+      $$
+      \overrightarrow{AP}=s\,\overrightarrow{AD}=\vb u+t\,\overrightarrow{BE} .
+      $$
+
+      两边都写成$\vb u$、$\vb v$的线性组合，比较系数，就解出两个倍数。另外两个交点不必重算：三条线的画法对$A$、$B$、$C$一视同仁，把字母轮换一下就行。
+    - |
+      把三角形放进空间。设${\vb u=\overrightarrow{AB}}$，${\vb v=\overrightarrow{AC}}$。由三等分点的位置，
+
+      $$
+      \begin{aligned}
+      \overrightarrow{AD}&=\tfrac23\vb u+\tfrac13\vb v,\\
+      \overrightarrow{BE}&=-\vb u+\tfrac23\vb v .
+      \end{aligned}
+      $$
+
+      设$AD$与$BE$交于$P$。由${\overrightarrow{AP}=s\overrightarrow{AD}=\vb u+t\overrightarrow{BE}}$，比较系数得${\frac23s=1-t}$、${\frac13s=\frac23t}$。解得${s=\frac67}$，所以
+
+      $$
+      \overrightarrow{AP}=\tfrac47\overrightarrow{AB}+\tfrac27\overrightarrow{AC}.
+      $$
+
+      设$BE$与$CF$交于$Q$。设$CF$与$AD$交于$R$。把三个顶点的名字轮换一次：
+
+      $$
+      A\to B\to C\to A .
+      $$
+
+      画法不变，$P$就换成了$Q$。再轮换一次，$Q$就换成了$R$。所以
+
+      $$
+      \begin{aligned}
+      \overrightarrow{BQ}&=\tfrac47\overrightarrow{BC}+\tfrac27\overrightarrow{BA},\\
+      \overrightarrow{CR}&=\tfrac47\overrightarrow{CA}+\tfrac27\overrightarrow{CB}.
+      \end{aligned}
+      $$
+
+      用${\overrightarrow{BC}=\vb v-\vb u}$，把三个交点都改成从$A$出发：
+
+      $$
+      \begin{aligned}
+      \overrightarrow{AP}&=\tfrac47\vb u+\tfrac27\vb v,\\
+      \overrightarrow{AQ}&=\vb u+\overrightarrow{BQ}=\tfrac17\vb u+\tfrac47\vb v,\\
+      \overrightarrow{AR}&=\vb v+\overrightarrow{CR}=\tfrac27\vb u+\tfrac17\vb v .
+      \end{aligned}
+      $$
+
+      相减得${\overrightarrow{PQ}=-\frac37\vb u+\frac27\vb v}$，${\overrightarrow{PR}=-\frac27\vb u-\frac17\vb v}$。所以
+
+      $$
+      \overrightarrow{PQ}\times\overrightarrow{PR}=\Bigl(\tfrac3{49}+\tfrac4{49}\Bigr)\vb u\times\vb v=\tfrac17\,\vb u\times\vb v .
+      $$
+
+      两边取长度的一半，左边是小三角形的面积，右边是大三角形面积的$\frac17$。填 `1/7`。
   solution: |
-    叉积是$(1,-2,1)$，除以长度$\sqrt6$，填 `1/sqrt(6), -2/sqrt(6), 1/sqrt(6)`。
+    把三角形放进空间，就能用叉积算面积。设${\vb u=\overrightarrow{AB}}$，${\vb v=\overrightarrow{AC}}$。
 
-    保留三位小数就是 `0.408, -0.816, 0.408`。
+    设$AD$与$BE$交于$P$。它在两条线上，用两种办法写出$\overrightarrow{AP}$，比较系数，求得${\overrightarrow{AP}=\frac47\overrightarrow{AB}+\frac27\overrightarrow{AC}}$。
+
+    设$BE$与$CF$交于$Q$。设$CF$与$AD$交于$R$。把三个顶点的名字轮换一次：
+
+    $$
+    A\to B\to C\to A .
+    $$
+
+    画法不变，$P$就换成了$Q$。再轮换一次，$Q$就换成了$R$。所以
+
+    $$
+    \begin{aligned}
+    \overrightarrow{BQ}&=\tfrac47\overrightarrow{BC}+\tfrac27\overrightarrow{BA},\\
+    \overrightarrow{CR}&=\tfrac47\overrightarrow{CA}+\tfrac27\overrightarrow{CB}.
+    \end{aligned}
+    $$
+
+    都改成从$A$出发：
+
+    $$
+    \begin{aligned}
+    \overrightarrow{AP}&=\tfrac47\vb u+\tfrac27\vb v,\\
+    \overrightarrow{AQ}&=\tfrac17\vb u+\tfrac47\vb v,\\
+    \overrightarrow{AR}&=\tfrac27\vb u+\tfrac17\vb v .
+    \end{aligned}
+    $$
+
+    于是${\overrightarrow{PQ}=\frac17(-3\vb u+2\vb v)}$，${\overrightarrow{PR}=\frac17(-2\vb u-\vb v)}$。用运算律拆开，
+
+    $$
+    \overrightarrow{PQ}\times\overrightarrow{PR}=\tfrac1{49}(3+4)\,\vb u\times\vb v=\tfrac17\,\vb u\times\vb v .
+    $$
+
+    面积是大三角形的$\frac17$，填 `1/7`，保留三位小数是 `0.143`。
+
+    边都是三等分的，很容易猜成$\frac19$，答案里却冒出一个 7。大三角形是什么形状也不要紧，它只出现在$\vb u\times\vb v$里，最后约掉了。那篇短文是 Cook 和 Wood 写的，题目就叫「Feynman's Triangle」。
 
 - id: p4
   tier: medium
   statement: |
-    求以${\vb u=(1,2,0)}$、${\vb v=(0,1,3)}$、${\vb w=(2,0,1)}$为棱的平行六面体的体积。
+    香芹酮（carvone）有两种分子，原子一样，连法也一样。可一种闻着像留兰香，另一种像做黑麦面包用的葛缕子。差别只在一个碳原子周围的四个基团怎么摆。分子会随意翻转，所以转一转能完全重合的是同一种。
+
+    做一个简化的模型：碳原子在原点，四个不同的基团甲、乙、丙、丁各占一个方向。设有一个样品闻着像留兰香，四个基团依次占
+
+    $$
+    (1,1,1),\quad(1,-1,-1),\quad(-1,1,-1),\quad(-1,-1,1).
+    $$
+
+    下面五个模型用的还是这四个方向，只写出甲、乙、丙占的，丁占剩下的那个。哪几个模型也该闻着像留兰香？
   answer:
-    type: number
-    value: 13
+    type: choice
+    multiple: true
+    options:
+      - |
+        甲$(1,-1,-1)$，乙$(1,1,1)$，丙$(-1,1,-1)$
+      - |
+        甲$(1,-1,-1)$，乙$(-1,1,-1)$，丙$(1,1,1)$
+      - |
+        甲$(1,1,1)$，乙$(1,-1,-1)$，丙$(-1,-1,1)$
+      - |
+        甲$(-1,-1,1)$，乙$(-1,1,-1)$，丙$(1,1,1)$
+      - |
+        甲$(-1,1,-1)$，乙$(-1,-1,1)$，丙$(1,1,1)$
+    value: [2, 5]
   hints:
     - |
-      体积是三条棱的:term[混合积]{id="math.linear-algebra.scalar-triple-product"}（scalar triple product）的绝对值。
+      右手四指从甲弯向乙，丙可能在拇指那一侧，也可能在另一侧。把模型整个转动，这一点会变吗？哪个量的正负号正好说出丙在哪一侧？
     - |
-      先算${\vb u\times\vb v=(2\cdot3-0\cdot1,\ 0\cdot0-1\cdot3,\ 1\cdot1-2\cdot0)}$，再和$\vb w$作点积。
+      甲、乙、丙的方向记作$\vb a$、$\vb b$、$\vb c$。:term[混合积]{id="math.linear-algebra.scalar-triple-product"}（scalar triple product）$(\vb a\times\vb b)\cdot\vb c$为正时，丙在拇指那一侧。样品的混合积是
+
+      $$
+      (0,2,-2)\cdot(-1,1,-1)=4 .
+      $$
+
+      再算五个模型的混合积，看正负号。
     - |
-      ${\vb u\times\vb v=(6,-3,1)}$。它和$\vb w$的点积是${(6,-3,1)\cdot(2,0,1)=12+0+1=13}$，体积是$13$。
+      甲、乙、丙的方向记作$\vb a$、$\vb b$、$\vb c$。$(\vb a\times\vb b)\cdot\vb c$的正负号说出丙在拇指那一侧还是另一侧，转动不会改变它。样品的混合积是 4，五个模型依次是
+
+      $$
+      \begin{aligned}
+      \text{A：}&(0,-2,2)\cdot(-1,1,-1)=-4,\\
+      \text{B：}&(2,2,0)\cdot(1,1,1)=4,\\
+      \text{C：}&(0,2,-2)\cdot(-1,-1,1)=-4,\\
+      \text{D：}&(0,-2,-2)\cdot(1,1,1)=-4,\\
+      \text{E：}&(0,2,2)\cdot(1,1,1)=4 .
+      \end{aligned}
+      $$
+
+      A、C、D 是负的，怎么转都和样品重合不了，是另一种。
+
+      B、E 是正的，能重合。先把甲转到样品里甲的位置，再绕甲的方向转，让乙也到位。丙只剩两个位置可选，混合积一正一负，所以同号时丙正好到位，丁也就到位了。选 B、E。
   solution: |
-    ${\vb u\times\vb v=(6,-3,1)}$，点乘$\vb w$得$13$，填 `13`。
+    甲、乙、丙的方向记作$\vb a$、$\vb b$、$\vb c$。算混合积$(\vb a\times\vb b)\cdot\vb c$，样品是 4，B、E 也是 4，A、C、D 是$-4$。
+
+    右手四指从甲弯向乙，混合积为正时，丙在拇指那一侧。整个模型一起转，这一点不变，所以 A、C、D 和样品重合不了，闻着像葛缕子。
+
+    B、E 能重合：先把甲、乙转到位，丙只剩两个位置，一个使混合积为正，另一个为负。同号时丙就到位了，丁也跟着到位。选 B、E。
+
+    不算混合积也做得出。对调任意两个基团，就变成另一种，所以数一数对调几次能变回样品。A、C 要 1 次，D 要 3 次，都是奇数。B、E 要 2 次，是偶数。
+
+    四个基团放进四个方向，一共有 24 种摆法。转一转能重合的算一种，就只剩两种，由一个正负号分开。鼻子闻得出这个正负号。
 
 - id: p5
   tier: hard

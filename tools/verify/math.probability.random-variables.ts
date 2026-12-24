@@ -43,7 +43,7 @@ const toNumber = (a: Frac): number => Number(a.p) / Number(a.q);
 const ZERO = frac(0n);
 const ONE = frac(1n);
 
-// ---- p1：{1,…,7} 的全部 3 元子集逐个写出来 ----
+// ---- p1：{1,…,n} 的全部 4 元子集逐个写出来 ----
 
 function combinations(items: number[], k: number): number[][] {
   if (k === 0) return [[]];
@@ -51,6 +51,11 @@ function combinations(items: number[], k: number): number[][] {
   const [head, ...rest] = items;
   return [...combinations(rest, k - 1).map((c) => [head, ...c]), ...combinations(rest, k)];
 }
+
+// ---- p2：三颗骰子的六个面 ----
+
+const DICE = { red: [3, 3, 3, 3, 3, 6], blue: [2, 2, 2, 5, 5, 5], green: [1, 4, 4, 4, 4, 4] };
+type Die = keyof typeof DICE;
 
 // ---- p3：有限样本空间上的事件、指示函数，照定义算分布 ----
 
@@ -119,11 +124,12 @@ export const verification: Verification = {
   lesson: 'math.probability.random-variables',
   notes: {
     p1:
-      '把 {1,…,7} 的全部 3 元子集逐个写出来（C(7,3) = 35 个，等可能），数最小数是 3 的个数，除以 35。' +
-      '手算核对：最小是 3 就是取了 3、另两个从 {4,5,6,7} 里取，C(4,2) = 6 个，所以是 6/35。',
+      '对 n = 14 到 40，把 {1,…,n} 的全部 4 元子集逐个写出来（等可能），数最大数不超过 14 的个数，除以总数，找出概率不小于 0.05 的最大的 n；' +
+      '再按一辆一辆地缴获，用乘法 (14/n)(13/(n−1))(12/(n−2))(11/(n−3)) 精确地算，n 一直试到 2000，每个 n 都要越来越小，两种办法对照。' +
+      '解答里 n = 20、27、28、40 的概率，错算成 P(X = 14) 时的 20，n = 28 时小于 1/16，也一起核。',
     p2:
-      '照分布列逐个取值判：x² = 1 的取值是 −1、1，概率 0.15 + 0.25；x² ≤ 4 的取值是 −2 到 2，只有 3 不算，1 − 0.1。' +
-      '概率全换成以 1/100 为单位的整数算，先核对六个概率之和是 1。',
+      '两颗骰子的 36 对面逐对比大小，数前一颗大的对数，超过 18 就是过半，并核对没有平局；' +
+      '再由各自的分布列算 Σ_{x>y} P(X=x)P(Y=y)（精确分数）对照。选项 D：对先挑的每一颗，看对手有没有一颗赢的机会过半。',
     p3:
       '在 4 个样本点的有限样本空间上取 6 组权重（等可能、不等可能、带概率为 0 的样本点），枚举全部事件对 (A, B)，' +
       '只留 P(A∩B) > 0、P(A∪B) < 1 的，五个随机变量逐个照定义算分布，按讲解的两点分布（0 < p < 1，P(X=1) = p，P(X=0) = 1 − p）判；组组都服从的才算。' +
@@ -136,19 +142,57 @@ export const verification: Verification = {
   },
   compute() {
     // ---- p1 ----
-    const all = combinations(ints(1, 7), 3);
-    if (all.length !== 35) throw new Error('p1：3 元子集不是 35 个');
-    const good = all.filter((c) => Math.min(...c) === 3).length;
-    if (good !== 6) throw new Error(`p1：最小是 3 的取法数出 ${good} 个，手算是 C(4,2) = 6`);
-    const p1 = toNumber(frac(BigInt(good), BigInt(all.length)));
+    const LIMIT = frac(1n, 20n);
+    const atLeast = (a: Frac, b: Frac): boolean => sub(a, b).p >= 0n;
+    /** 一辆一辆地缴获，每辆的编号都不超过 14 的概率。 */
+    const bySteps = (n: number): Frac =>
+      ints(0, 3).reduce((s, i) => mul(s, frac(BigInt(14 - i), BigInt(n - i))), ONE);
+    let p1 = 0;
+    let wrongExact = 0; // 把 P(X ≤ 14) 错算成 P(X = 14) 时得到的上限
+    for (let n = 14; n <= 40; n++) {
+      const all = combinations(ints(1, n), 4);
+      const share = (pred: (max: number) => boolean): Frac =>
+        frac(BigInt(all.filter((c) => pred(Math.max(...c))).length), BigInt(all.length));
+      const small = share((max) => max <= 14);
+      if (!same(small, bySteps(n))) throw new Error(`p1：总数 ${n} 时枚举和一辆一辆相乘不一致`);
+      if (atLeast(small, LIMIT)) p1 = n;
+      if (atLeast(share((max) => max === 14), LIMIT)) wrongExact = n;
+    }
+    let bySearch = 0;
+    for (let n = 14; n <= 2000; n++) {
+      if (n > 14 && atLeast(bySteps(n), bySteps(n - 1))) throw new Error('p1：概率没有随总数变小');
+      if (atLeast(bySteps(n), LIMIT)) bySearch = n;
+    }
+    if (p1 !== bySearch) throw new Error('p1：两种办法找到的上限不一致');
+    if (wrongExact !== 20) throw new Error('p1：解答里常见错法的 20 不对');
+    const shown: [number, string][] = [[20, '0.207'], [27, '0.057'], [28, '0.049'], [40, '0.011']];
+    for (const [n, text] of shown)
+      if (toNumber(bySteps(n)).toFixed(3) !== text) throw new Error(`p1：总数 ${n} 时不是 ${text}`);
+    if (atLeast(bySteps(28), frac(1n, 16n))) throw new Error('p1：总数 28 时不小于 1/16');
 
     // ---- p2 ----
-    const values2 = [-2, -1, 0, 1, 2, 3];
-    const hundredths = [10, 15, 20, 25, 20, 10];
-    if (hundredths.reduce((s, x) => s + x, 0) !== 100) throw new Error('p2：分布列的概率之和不是 1');
-    const pr2 = (pred: (x: number) => boolean): number =>
-      toNumber(frac(BigInt(values2.reduce((s, x, i) => (pred(x) ? s + hundredths[i] : s), 0)), 100n));
-    const p2 = [pr2((x) => x * x === 1), pr2((x) => x * x <= 4)];
+    const dieSpace: Space = { points: ints(0, 5), weight: ints(0, 5).map(() => frac(1n, 6n)) };
+    const winPairs = (a: Die, b: Die): number => {
+      let win = 0;
+      for (const x of DICE[a])
+        for (const y of DICE[b]) {
+          if (x === y) throw new Error('p2：有平局');
+          if (x > y) win++;
+        }
+      let viaTable = ZERO;
+      for (const [x, px] of distribution(dieSpace, (w) => DICE[a][w]))
+        for (const [y, py] of distribution(dieSpace, (w) => DICE[b][w])) if (x > y) viaTable = add(viaTable, mul(px, py));
+      if (!same(viaTable, frac(BigInt(win), 36n))) throw new Error('p2：数对数和用分布列算不一致');
+      return win;
+    };
+    const dice = Object.keys(DICE) as Die[];
+    if (dice.some((d) => DICE[d].reduce((s, x) => s + x, 0) !== 21)) throw new Error('p2：有一颗骰子的点数之和不是 21');
+    const p2 = trueOptions([
+      winPairs('red', 'blue') > 18,
+      winPairs('blue', 'green') > 18,
+      winPairs('red', 'green') > 18,
+      dice.some((first) => dice.every((second) => second === first || winPairs(second, first) <= 18)),
+    ]);
 
     // ---- p3 ----
     const verdict = P3_OPTIONS.map(() => true);
@@ -198,7 +242,7 @@ export const verification: Verification = {
 
     return {
       p1: { type: 'number', value: p1 },
-      p2: { type: 'tuple', value: p2 },
+      p2: { type: 'choice', value: p2 },
       p3: { type: 'choice', value: p3 },
       p4: { type: 'number', value: p4 },
     };

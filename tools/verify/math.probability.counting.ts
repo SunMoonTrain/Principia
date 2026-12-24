@@ -83,11 +83,11 @@ export const verification: Verification = {
   lesson: 'math.probability.counting',
   notes: {
     p1:
-      '6 本不同的书编号 0–5，4 个人依次编号；一种借法就是给 4 个人各配一本书、两人不同书，即长为 4、各位互不相同的书号序列。' +
-      '枚举 6⁴ = 1296 个序列，留下各位互不相同的，数个数；再和 6×5×4×3 对照。',
+      '门锁：发亮的键 = 密码用到的数字的集合。枚举 0000 到 9999 的全部密码，各数字的集合恰好是指定的 4 个（甲）、指定的 3 个（乙）的，数个数；' +
+      '再用容斥 Σ(−1)^j·C(m,j)·(m−j)⁴（m 个键都用到的四位密码数）对照。解答里亮 1、2 个键的 1、14 种也一起核。',
     p2:
-      '圆周上 11 个点取在 cos、sin(2πk/11) 处，枚举 i < j < k 的全部三点组，逐个用叉积算三角形面积的两倍，确认都不为 0（圆周上任意三点不共线），' +
-      '数能组成三角形的三点组个数；再和 C(11,3) = 11·10·9/3! 对照。',
+      '8×8 棋盘：枚举每个小方格作左上角、每个不在它左边也不在它上面的小方格作右下角，一对就是一个长方形，数个数；' +
+      '再和 C(9,2)² 以及按大小数的 Σ(9−h)(9−w) 对照。',
     p3:
       '枚举 7 个人（甲 = 0、乙 = 1）的全部 7! = 5040 种排法，数甲、乙位置之差的绝对值大于 1 的；' +
       '再用两种算法对照：7! − 2·6!（捆绑法算相邻的再减去），以及先排另外 5 人、再把甲乙插进 6 个空当（5!·6·5）。',
@@ -96,29 +96,31 @@ export const verification: Verification = {
       '再和 11!/(1!·4!·4!·2!) 以及先选位置的 C(11,1)·C(10,4)·C(6,4)·C(2,2) 对照。',
   },
   compute() {
-    // p1：6 本书里给 4 个人各配一本，两人不同书
-    let p1 = 0;
-    for (let a = 0; a < 6; a++)
-      for (let b = 0; b < 6; b++)
-        for (let c = 0; c < 6; c++)
-          for (let d = 0; d < 6; d++) if (new Set([a, b, c, d]).size === 4) p1++;
-    if (p1 !== perm(6, 4)) throw new Error(`p1 枚举 ${p1} 和 6×5×4×3 不一致`);
+    // p1：四位密码，发亮的键恰好是用到的数字
+    const lit = [0, 0, 0, 0, 0];
+    for (let code = 0; code < 10_000; code++) {
+      const digits = new Set(String(code).padStart(4, '0'));
+      for (let m = 1; m <= 4; m++) {
+        // 指定发亮的键是 0、1、…、m−1（换成别的 m 个键，个数一样）
+        if (digits.size === m && [...digits].every((ch) => Number(ch) < m)) lit[m]++;
+      }
+    }
+    for (let m = 1; m <= 4; m++) {
+      let onto = 0;
+      for (let j = 0; j <= m; j++) onto += (-1) ** j * choose(m, j) * (m - j) ** 4;
+      if (onto !== lit[m]) throw new Error(`p1 亮 ${m} 个键：枚举 ${lit[m]}，容斥 ${onto}`);
+    }
+    if (lit[1] !== 1 || lit[2] !== 14) throw new Error('p1 解答里亮 1、2 个键的种数不对');
+    const p1 = [lit[4], lit[3]];
 
-    // p2：圆周上 11 个点里取 3 个作顶点
-    const n2 = 11;
-    const pts = Array.from({ length: n2 }, (_, k) => [Math.cos((2 * Math.PI * k) / n2), Math.sin((2 * Math.PI * k) / n2)] as const);
+    // p2：8×8 棋盘上的长方形，由左上角、右下角的小方格定下
     let p2 = 0;
-    for (let i = 0; i < n2; i++)
-      for (let j = i + 1; j < n2; j++)
-        for (let k = j + 1; k < n2; k++) {
-          const [x1, y1] = pts[i];
-          const [x2, y2] = pts[j];
-          const [x3, y3] = pts[k];
-          const area2 = (x2 - x1) * (y3 - y1) - (x3 - x1) * (y2 - y1);
-          if (Math.abs(area2) < 1e-9) throw new Error(`p2 三点 ${i}、${j}、${k} 共线`);
-          p2++;
-        }
-    if (p2 !== choose(11, 3)) throw new Error(`p2 枚举 ${p2} 和 C(11,3) 不一致`);
+    for (let r1 = 0; r1 < 8; r1++)
+      for (let c1 = 0; c1 < 8; c1++)
+        for (let r2 = r1; r2 < 8; r2++) for (let c2 = c1; c2 < 8; c2++) p2++;
+    let bySize = 0;
+    for (let h = 1; h <= 8; h++) for (let w = 1; w <= 8; w++) bySize += (9 - h) * (9 - w);
+    if (p2 !== choose(9, 2) ** 2 || p2 !== bySize) throw new Error(`p2 枚举 ${p2} 和另外两种算法不一致`);
 
     // p3：7 人排成一队，甲（0）乙（1）不相邻
     let p3 = 0;
@@ -151,7 +153,7 @@ export const verification: Verification = {
     if (p4 !== byFormula || p4 !== byPositions) throw new Error(`p4 枚举 ${p4}、公式 ${byFormula}、选位置 ${byPositions} 不一致`);
 
     return {
-      p1: { type: 'number', value: p1 },
+      p1: { type: 'tuple', value: p1 },
       p2: { type: 'number', value: p2 },
       p3: { type: 'number', value: p3 },
       p4: { type: 'number', value: p4 },

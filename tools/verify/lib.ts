@@ -59,7 +59,8 @@ export function rootsOf(f: (x: number) => number | null, lo: number, hi: number,
   const h = (hi - lo) / steps;
   for (let i = 0; i < steps; i++) {
     let a = lo + i * h;
-    let b = a + h;
+    // 右端点和下一格的左端点必须是同一个数，否则根落在格点上时，两格都可能看不到变号
+    let b = i + 1 === steps ? hi : lo + (i + 1) * h;
     const fa = f(a);
     const fb = f(b);
     if (fa === null || fb === null) continue;
