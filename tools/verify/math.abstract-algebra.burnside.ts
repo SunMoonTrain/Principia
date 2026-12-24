@@ -4,10 +4,10 @@
 // 单独运行：npx tsx tools/verify/math.abstract-algebra.burnside.ts
 //
 // 造法：
-// - p1：砖按「黑的那一半的直角在哪个角」记成 0..3，画成点阵图案再转整个图案，比图案本身。
+// - p1：砖按「黑的那一半的直角在哪个角」记成 0..3，画成点阵图案再转整个图案，比图案本身。先按先后数出 64 种摆法，图案去重得 32。
 // - p2：积木用占住的格子表示，46 种放法是数出来的；五层一共 46^5 座塔逐座转 180°，数能和自己重合的，其余两座一对。
-// - p3：2^12 个子集逐个用移调、倒影连边。
-// - p4：角的坐标 (±1, ±1, ±1)，旋转是行列式为 1 的带符号置换矩阵；256 种情形逐个连边。
+// - p3：2^12 个子集逐个用移调连边，数堆数；每堆不满 12 个的，就是升高不到 12 个半音便回到自己的。另用引理和容斥再算一遍。
+// - p4：角的坐标 (±1, ±1, ±1)，旋转是行列式为 1 的带符号置换矩阵；256 种情形逐个连边；第（3）问数不含 0、255 的堆。
 //
 // 另外顺带核讲解、例题、误区和难题、思考题里的数（不对时直接抛错，不参与比对），见 checkRest。
 
@@ -41,13 +41,14 @@ function truchet(): { pictures: number; classes: number } {
   for (let i = 0; i < 3; i++) tiles.push(rotatePic(tiles[i]));
   if (new Set(tiles.map((t) => t.join('|'))).size !== 4) throw new Error('砖应有 4 种摆法');
   const pics = new Map<string, Pic>();
+  let ordered = 0; // 分先后：第一块 a，第二块 b 贴在它的右、左、下、上
   for (const a of tiles)
-    for (const b of tiles) {
-      const side = a.map((row, i) => row + b[i]);
-      const stack = [...a, ...b];
-      pics.set(side.join('|'), side);
-      pics.set(stack.join('|'), stack);
-    }
+    for (const b of tiles)
+      for (const p of [a.map((row, i) => row + b[i]), b.map((row, i) => row + a[i]), [...a, ...b], [...b, ...a]]) {
+        ordered++;
+        pics.set(p.join('|'), p);
+      }
+  if (ordered !== 64) throw new Error('p1 题面说分先后有 64 种');
   const keys = [...pics.keys()];
   const index = new Map(keys.map((k, i) => [k, i]));
   const turn = (i: number) => index.get(rotatePic(pics.get(keys[i])!).join('|'))!;
@@ -171,7 +172,35 @@ function subsetsOrbits(n: number, m: number, perms: number[][]): number {
   const size = (x: number) => x.toString(2).replaceAll('0', '').length;
   return new Set(cls.filter((_, x) => size(x) === m)).size;
 }
+/** p3 第二种算法：引理加容斥，不连边。 */
+function messiaenByFormula(): [number, number] {
+  let fixed = 0;
+  for (let t = 0; t < 12; t++) for (let s = 0; s < 4096; s++) if (mapSet(s, (a) => (a + t) % 12) === s) fixed++;
+  const short = 2 ** 6 + 2 ** 4 - 2 ** 2;
+  return [fixed / 12, fixed / 12 - (4096 - short) / 12];
+}
+/** p3 解答：梅西安的七种（音级），和其余几类的关系。 */
+function checkMessiaen() {
+  const modes = [
+    [0, 2, 4, 6, 8, 10], [0, 1, 3, 4, 6, 7, 9, 10], [0, 2, 3, 4, 6, 7, 8, 10, 11], [0, 1, 2, 5, 6, 7, 8, 11],
+    [0, 1, 5, 6, 7, 11], [0, 2, 4, 5, 6, 8, 10, 11], [0, 1, 2, 3, 5, 6, 7, 8, 9, 11],
+  ].map((m) => m.reduce((t, a) => t | (1 << a), 0));
+  const cls = merge(4096, [up]);
+  const size = new Map<number, number>();
+  cls.forEach((c) => size.set(c, (size.get(c) ?? 0) + 1));
+  must(modes.map((m) => size.get(cls[m])).join() === '2,3,4,6,6,6,6', '七种各能移几次');
+  const shifts = (s: number) => Array.from({ length: 12 }, (_, t) => mapSet(s, (a) => (a + t) % 12));
+  const inside = (s: number, m: number) => shifts(s).some((x) => x !== m && (x & m) === x);
+  const mine = new Set(modes.map((m) => cls[m]));
+  must(mine.size === 7, '七种互不同类');
+  const rest = [...size].filter(([c, n]) => n < 12 && !mine.has(c) && c !== cls[0] && c !== cls[4095]).map(([c]) => c);
+  must(rest.length === 8 && rest.every((c) => modes.some((m) => inside(c, m))), '其余 8 类都能去掉几个音得到');
+  must([0, 1, 3, 4, 5].every((i) => inside(modes[i], modes[6])), '第 1、2、4、5、6 种装在第 7 种里');
+  must(![0, 1, 3, 4, 5, 6].some((i) => inside(modes[2], modes[i])) && !modes.some((m) => m !== modes[6] && inside(modes[6], m)), '第 3、7 种不是');
+  must(count(4096, [up, invert]) === 224, '连倒影 224 类');
+}
 function checkRest() {
+  checkMessiaen();
   // 讲解：方章 6 种
   const turn4 = generate([[1, 2, 3, 0]]);
   must(colorings(4, 2, turn4) === 6, '方章 6 种');
@@ -185,6 +214,24 @@ function checkRest() {
   // 讲解：每面一条对角线，绕竖直轴转 90° 一种也留不住（顶面的对角线换成另一条）
   const diagonal = (p: V3) => [p[1], -p[0], p[2]]; // 绕 z 轴转 90°
   must(diagonal([1, 1, 1]).join() !== [1, 1, 1].join() && diagonal([1, 1, 1]).join() !== [-1, -1, 1].join(), '顶面对角线被换掉');
+  // 讲解、例 1 末尾：每面一条对角线，记成那个面上的一对角（掩码），24 个旋转连边，8 种
+  const near = (a: number, b: number) => CORNERS[a].filter((v, i) => v !== CORNERS[b][i]).length === 2;
+  const diags: number[] = [];
+  for (let a = 0; a < 8; a++) for (let b = a + 1; b < 8; b++) if (near(a, b)) diags.push((1 << a) | (1 << b));
+  const sideOf = (d: number) => {
+    const [u, v] = CORNERS.filter((_, i) => d & (1 << i));
+    return faces.findIndex((f) => f.every((c, i) => c === 0 || (u[i] === c && v[i] === c)));
+  };
+  const pairs = faces.map((_, i) => diags.filter((d) => sideOf(d) === i));
+  must(diags.length === 12 && pairs.every((p) => p.length === 2), '每面两条对角线');
+  const drawn = rotMoves.map((m) => (x: number) =>
+    pairs.reduce((t, p, i) => {
+      const image = m(p[(x >> i) & 1]);
+      const j = sideOf(image);
+      return t | (pairs[j].indexOf(image) << j);
+    }, 0));
+  must(count(64, drawn) === 8, '每面一条对角线：8 种');
+  must(drawn.reduce((t, m) => t + Array.from({ length: 64 }, (_, x) => x).filter((x) => m(x) === x).length, 0) === 192, '对角线：留住的共 192');
   // 例 2、p8：六边形 D6 与三棱柱
   const hexRot = [1, 2, 3, 4, 5, 0];
   const d6 = generate([hexRot, [0, 5, 4, 3, 2, 1]]);
@@ -205,6 +252,18 @@ function checkRest() {
     u[0] * (v[1] * w[2] - v[2] * w[1]) - u[1] * (v[0] * w[2] - v[2] * w[0]) + u[2] * (v[0] * w[1] - v[1] * w[0]);
   const proper = prism.filter((p) => det(at[p[0]], at[p[2]], at[p[3]]) * det(at[0], at[2], at[3]) > 0);
   must(proper.length === 6 && subsetsOrbits(6, 2, proper) === 4, '三棱柱只许转动：6 个、二取代 4 种');
+  // p8 参考解答：两个取代基不同时数有序对。只许转动，三棱柱 5 种（同底 2、对角线 2、竖棱 1），六边形 3 种
+  const orderedPairs = (perms: number[][], keep: (i: number, j: number) => boolean) => {
+    const cls = merge(36, perms.map((p) => (x: number) => 6 * p[Math.floor(x / 6)] + p[x % 6]));
+    return new Set(cls.filter((_, x) => x % 7 !== 0 && keep(Math.floor(x / 6), x % 6))).size;
+  };
+  const sameBase = (i: number, j: number) => i % 2 === j % 2;
+  const upright = (i: number, j: number) => Math.abs(i - j) === 3;
+  must(orderedPairs(proper, () => true) === 5 && orderedPairs(d6, () => true) === 3, '两个取代基不同：5 种、3 种');
+  must(
+    orderedPairs(proper, sameBase) === 2 && orderedPairs(proper, upright) === 1 && orderedPairs(proper, (i, j) => !sameBase(i, j) && !upright(i, j)) === 2,
+    '两个取代基不同：同底 2、竖棱 1、对角线 2',
+  );
   const pairClass = merge(64, proper.map(moveMask));
   const pair = (i: number, j: number) => pairClass[(1 << (i - 1)) | (1 << (j - 1))];
   must(pair(1, 2) === pair(3, 4) && pair(3, 4) === pair(5, 6), '1-2、3-4、5-6 一组');
@@ -220,6 +279,24 @@ function checkRest() {
   const ring = (n: number) => generate([Array.from({ length: n }, (_, i) => (i + 1) % n)]);
   for (const p of [2, 3, 5, 7]) for (const c of [1, 2, 3]) must(colorings(p, c, ring(p)) === (c ** p + (p - 1) * c) / p, `项链 p=${p}, a=${c}`);
   for (const c of [1, 2, 3, 4, 5]) must(colorings(4, c, ring(4)) === (c ** 4 + c ** 2 + 2 * c) / 4, `项链 n=4, a=${c}`);
+  // p5 第（3）问：341
+  const pow2 = 2n ** 341n - 2n;
+  must(pow2 % 341n === 0n && 2n ** 10n - 1n === 3n * 341n && 2n ** 11n - 2n === 6n * 341n && (2n ** 31n - 2n) % 341n === 0n, '341');
+  let binomial = 1n;
+  let sum = 0n;
+  const rests: bigint[] = [];
+  for (let r = 1n; r <= 340n; r++) {
+    binomial = (binomial * (342n - r)) / r;
+    sum += binomial;
+    rests.push(binomial % 341n);
+  }
+  must(rests.filter((x) => x !== 0n).length === 38 && rests[10] === 31n && sum === pow2, '341 的组合数：38 个不是倍数，第 11 个余 31');
+  must(orbitsOn(341, [Array.from({ length: 341 }, (_, i) => (i + 11) % 341)]) === 11, '341 颗珠子挪 11 位：11 个圈');
+  for (let n = 4; n < 341; n++) {
+    let prime = true;
+    for (let d = 2; d * d <= n; d++) if (n % d === 0) prime = false;
+    if (!prime) must((2n ** BigInt(n) - 2n) % BigInt(n) !== 0n, `341 是最小的反例，${n}`);
+  }
   // p6：两条轨道、每个元素都留住点的群；参考解答里的另一个例子
   const fixed = (p: number[]) => p.filter((x, i) => x === i).length;
   const g6 = generate([[1, 2, 0, 3, 4], [1, 0, 2, 4, 3]]);
@@ -242,8 +319,8 @@ export const verification: Verification = {
   notes: {
     p1: '32 幅图案按点阵画出来，转 90° 连边，数堆数',
     p2: '放法按格子数出来；46^5 座塔逐座看转 180° 能否和自己重合，其余两座一对',
-    p3: '4096 个子集：升半音连边；再加上变号连边',
-    p4: '256 种情形：24 个旋转连边；再加上里外对调连边',
+    p3: '4096 个子集：升半音连边，数堆数和不满 12 个的堆；再用引理、容斥算一遍对照',
+    p4: '256 种情形：24 个旋转连边；再加上里外对调连边；再去掉全在一边的堆',
   },
   compute() {
     checkRest();
@@ -251,11 +328,17 @@ export const verification: Verification = {
     if (t.pictures !== 32) throw new Error(`p1 题面说 32 种拼法，数出 ${t.pictures}`);
     const l = legoTowers();
     if (l.placementsPerBrick !== 46 || l.towers !== 205962976) throw new Error(`p2 题面的数不对：${JSON.stringify(l)}`);
+    const scales = new Map<number, number>();
+    for (const c of merge(4096, [up])) scales.set(c, (scales.get(c) ?? 0) + 1);
+    const p3 = [scales.size, [...scales.values()].filter((n) => n < 12).length];
+    if (p3.join() !== messiaenByFormula().join()) throw new Error(`p3 两种算法不合：${p3} / ${messiaenByFormula()}`);
+    const cube = merge(256, [...rotMoves, complement]);
+    const surfaces = new Set(cube.filter((c) => c !== cube[0] && c !== cube[255]));
     return {
       p1: { type: 'number', value: t.classes },
       p2: { type: 'number', value: l.classes },
-      p3: { type: 'tuple', value: [count(4096, [up]), count(4096, [up, invert])] },
-      p4: { type: 'tuple', value: [count(256, rotMoves), count(256, [...rotMoves, complement])] },
+      p3: { type: 'tuple', value: p3 },
+      p4: { type: 'tuple', value: [count(256, rotMoves), new Set(cube).size, surfaces.size] },
     };
   },
 };
