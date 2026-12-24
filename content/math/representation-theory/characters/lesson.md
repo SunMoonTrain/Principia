@@ -5,10 +5,10 @@ title: |
 goal: |
   会计算表示的特征标，并知道特征标是类函数、等价的表示有相同的特征标。
 prerequisites: [math.representation-theory.maschke-theorem, math.abstract-algebra.class-equation]
-minutes: 75
+minutes: 81
 summary: |
   特征标是矩阵的迹：换基不变，同一个共轭类里取同一个值。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -21,7 +21,7 @@ status: written
 
 ### 一页只留一个数
 
-[群表示](lesson:math.representation-theory.representations#def-equivalent-representations)那一节，乙把坐标轴画成横的和竖的，丙把轴画在两条对角线上。再请丁来画一次。他的两根轴不垂直，也不一样长，第一根指向$(1,0)$，第二根指向$(1,1)$。
+[群表示](lesson:math.representation-theory.representations#def-equivalent-representations)那一节，乙把坐标轴画成横的和竖的，丙把轴画在两条对角线上。再请丁来画一次。他的两根轴不垂直，也不一样长，第一根指向$(1,0)$，第二根指向$(1,1)$。单位长度就取到这两个点。
 
 $r$是逆时针转$90^\circ$。它把丁的两根轴送到$(0,1)$和$(-1,1)$。用丁的两根轴来写，
 
@@ -29,7 +29,7 @@ $$
 (0,1)=-(1,0)+(1,1),\qquad (-1,1)=-2\,(1,0)+(1,1).
 $$
 
-所以丁在$r$这一页记的是$\begin{pmatrix}-1&-2\\1&1\end{pmatrix}$，乙记的是$\begin{pmatrix}0&-1\\1&0\end{pmatrix}$。四个数全都不同。
+所以丁在$r$这一页记的是$\begin{pmatrix}-1&-2\\1&1\end{pmatrix}$，乙记的是$\begin{pmatrix}0&-1\\1&0\end{pmatrix}$。四个数里有三个不同。
 
 可是对角线上两个数加起来，乙是${0+0}$，丁是${-1+1}$，都是 0。
 
@@ -126,7 +126,7 @@ $D_4$的类函数空间是 5 维的，上升、倾斜、转向给出了其中三
 四个角的那本舞谱，迹是数出来的，没有做加法。这个办法对每个:term[置换表示]{id="math.representation-theory.permutation-representation"}（permutation representation）都行。
 
 ::anchor{id="thm-permutation-character"}
-**定理**　设群$G$作用在非空有限集$X$上，$\chi$是这个作用的置换表示的特征标。则$\chi(g)$等于满足${g\cdot x=x}$的${x\in X}$的个数。所以${n\ge2}$时，$S_n$的:term[标准表示]{id="math.representation-theory.standard-representation"}（standard representation）的特征标，在置换$\sigma$处等于$\sigma$不动的号码个数减 1。
+**定理**　设群$G$作用在非空有限集$X$上，$\chi$是这个作用的置换表示的:term[特征标]{id="math.representation-theory.character"}（character）。则$\chi(g)$等于满足${g\cdot x=x}$的${x\in X}$的个数。所以${n\ge2}$时，$S_n$的:term[标准表示]{id="math.representation-theory.standard-representation"}（standard representation）的特征标，在置换$\sigma$处等于$\sigma$不动的号码个数减 1。
 
 读法：把东西挪一挪，数一数有几个还在原处。
 
@@ -136,9 +136,17 @@ $D_4$的类函数空间是 5 维的，上升、倾斜、转向给出了其中三
 $S_n$调换$\C^n$的坐标，得到的是${\mathbf1\oplus V_{\mathrm{std}}}$，前一份是:term[平凡表示]{id="math.representation-theory.trivial-representation"}（trivial representation）。它的特征标处处是 1，直和的特征标又是相加，所以减去 1 就是$V_{\mathrm{std}}$的。
 :::
 
-边界情况：特征标不会记下是哪几个没动，只记有几个。$S_4$里，对调 1、2 的和对调 3、4 的，不动的号码完全不同，特征标都是 2。
+边界情况：特征标不会记下是哪几个没动，只记有几个。$S_4$调换四个号码的置换表示里，对调 1、2 的和对调 3、4 的，不动的号码完全不同，特征标都是 2。
 
 标准表示的特征标可以是负数。$S_3$里三个号码轮换一圈，没有一个不动，$V_{\mathrm{std}}$的特征标是$-1$。
+
+不动的向量也数得出来。$G$是有限群时，[全体迹的平均，就是不动向量占的维数](lesson:math.representation-theory.maschke-theorem#thm-fixed-vectors)。用特征标来写，
+
+$$
+\dim V^G=\frac1{\lvert G\rvert}\sum_{g\in G}\chi_V(g).
+$$
+
+拿四个角的那本舞谱来算。它在$e$处是 4，在$rs$、$r^3s$处各是 2，在别处都是 0，8 个数的平均是 1。谁也挪不动的，果然只有四个数全相同的那一条直线。
 
 ### 最大能有多大
 
@@ -174,13 +182,15 @@ $$
 
 读法：和不动的那一页印着同一个数的，全在核里。只有$e$印着这个数，表示就是忠实的（faithful）。
 
-例子：$D_4$作用在正方形的两条对角线上。$r$、$s$把两条对调，特征标是 0。$r^2$、$rs$一条也没有挪走，特征标是 2，和$e$处一样。
+例子：$D_4$作用在正方形的两条对角线上。$r$、$s$把两条对调，:term[特征标]{id="math.representation-theory.character"}（character）是 0。$r^2$、$rs$一条也没有挪走，特征标是 2，和$e$处一样。
 
 $rs$的共轭$r^3s$处也是 2。所以核是$\{e,r^2,rs,r^3s\}$。不看图，光由这一列数就读出了一个正规子群。
 
 边界情况：要和$e$处的数完全相等才算。薄的那本在$r^2$处是$-2$，模到了头，$r^2$却不在核里。
 
 ### 转多少度，迹来说
+
+到了头的迹，说出了矩阵是什么样。没有到头的，往往说不了这么多。可是三维空间里的转动，迹总能说出转了多少度。
 
 ::anchor{id="thm-rotation-character"}
 **定理**　三维空间里绕过原点的任意一根轴转$\theta$，在空间的任何一组基下写成$3\times3$的矩阵，迹都是${1+2\cos\theta}$。
@@ -203,26 +213,36 @@ $$
 
 ### 对偶表示
 
-一样东西的数量从克改记成千克，数字要除以 1000。单价从每克改成每千克，数字就要乘以 1000。两边反着变，总价才不变。
+一个人做$g$，另一个人做$g^{-1}$。有限群里，两人看到的迹互为共轭。那么有没有另一本册子，$g$那一页印的，恰好就是原来$g^{-1}$的迹？
 
-数量不止一种时，写成向量$\vb x$，单价写成$\vb a$，总价是$\vb a\T\vb x$。$g$把$\vb x$变成$\rho(g)\vb x$，单价要怎样变，总价才不变？把$\vb a$变成$(\rho(g)^{-1})\T\vb a$就行：
+先试最省事的，把$g$那一页换成$\rho(g)^{-1}$。迹对了，乘法却多半不对：${\rho(gh)^{-1}=\rho(h)^{-1}\rho(g)^{-1}}$，次序反了。
 
-$$
-\bigl((\rho(g)^{-1})\T\vb a\bigr)\T\rho(g)\vb x=\vb a\T\rho(g)^{-1}\rho(g)\vb x=\vb a\T\vb x .
-$$
+转置（transpose）也把次序反一次，又不动对角线。两样都做，次序就正了回来，迹也还是对的。
 
 ::anchor{id="def-dual-representation"}
 设$\rho$是群$G$的$d$维:term[表示]{id="math.representation-theory.representation"}，取定基写成矩阵。规定${\rho^*(g)=(\rho(g)^{-1})\T}$，得到$G$的又一个$d$维表示，叫作$\rho$的:term[对偶表示]{id="math.representation-theory.dual-representation"}（dual representation）。$\rho$的空间记作$V$时，它记作$V^*$。
 
-它确实是表示。转置和取逆各把乘积的次序反一次，反两次就回来了：
+它确实是表示：
 
 $$
 \rho^*(gh)=\bigl(\rho(h)^{-1}\rho(g)^{-1}\bigr)\T=(\rho(g)^{-1})\T(\rho(h)^{-1})\T=\rho^*(g)\rho^*(h).
 $$
 
-少做一样，次序就是反的，一般的群里乘法对不上。[群表示](lesson:math.representation-theory.representations)第 4 题里，凯莱把取逆和转置看成两种操作，这里是两样都做。
+[群表示](lesson:math.representation-theory.representations)第 4 题里，凯莱把取逆和转置看成两种操作，这里是两样都做。
 
-原来的册子换轴，用的是$P$，对偶的册子就跟着换，用的是$(P^{-1})\T$。所以说「$V$的对偶」，不必管轴怎样画。
+读法：数量怎样变，单价就反着变，总价不变。比如数量从克改记成千克，数字除以 1000，每千克的单价就是每克的 1000 倍。$\vb x$记几样东西的数量，$\vb a$记单价，总价是$\vb a\T\vb x$。数量照$\rho(g)$变，单价照$\rho^*(g)$变，总价照旧：
+
+$$
+\bigl(\rho^*(g)\vb a\bigr)\T\rho(g)\vb x=\vb a\T\rho(g)^{-1}\rho(g)\vb x=\vb a\T\vb x .
+$$
+
+说「$V$的对偶」，不必管轴怎样画。原来的册子换轴，每一页变成$P^{-1}\rho(g)P$。再取逆、转置，得
+
+$$
+\bigl((P^{-1}\rho(g)P)^{-1}\bigr)\T=\bigl(P^{-1}\rho(g)^{-1}P\bigr)\T=P\T\rho^*(g)(P^{-1})\T .
+$$
+
+记${Q=(P^{-1})\T}$，则${Q^{-1}=P\T}$，右边就是$Q^{-1}\rho^*(g)Q$。对偶的册子也只是换了轴，和原来的对偶:term[等价]{id="math.representation-theory.equivalent-representations"}（equivalent）。
 
 ::anchor{id="thm-dual-character"}
 **定理**　设$G$是有限群，$V$是$G$的表示。则${\chi_{V^*}(g)=\overline{\chi_V(g)}}$。
@@ -235,9 +255,9 @@ $$
 
 例子：记${\omega=\cos120^\circ+i\sin120^\circ}$。群$\Z_3$里，给$[k]$配$\omega^k$，是一个 1 维表示。配$\omega^{2k}$又是一个。
 
-在$[1]$处，一个是$\omega$，一个是${\omega^2=\bar\omega}$。它们互为对偶，:term[特征标]{id="math.representation-theory.character"}（character）不同，所以不:term[等价]{id="math.representation-theory.equivalent-representations"}（equivalent）。
+在$[1]$处，一个是$\omega$，一个是${\omega^2=\bar\omega}$。它们互为对偶，:term[特征标]{id="math.representation-theory.character"}（character）不同，所以不等价。
 
-边界情况：矩阵全是实的正交矩阵时，取逆再转置就是它自己，对偶和原来的是同一本。薄的那本舞谱就是这样。
+边界情况：矩阵全是实的正交矩阵（orthogonal matrix）时，取逆再转置就是它自己，对偶和原来的是同一本。薄的那本舞谱就是这样。
 
 ### 只剩一列数，够不够
 
@@ -251,7 +271,7 @@ $$
 
 所以化学家的手册敢只印一个数。丢掉的东西，不在这一页上，在别的页上：$g$的矩阵看不全，还有$g^2,g^3,\dots$的迹可以参照。怎样参照，见第 5 题。
 
-那么，是不是什么都没有丢？1992 年的两面鼓，就从一道很窄的缝里钻了出来，见第 7 题。
+那么，是不是什么都没有丢？1992 年的两面鼓，正好拿来问这件事，见第 7 题。
 
 ## 几何图像
 
@@ -267,7 +287,7 @@ $$
 
 ## 例题
 
-### 例 1　骰子的四列数
+### 例 1　骰子的四行数
 
 骰子有 24 种转法能转回原来的位置（不看点数）。[共轭类与类方程](lesson:math.abstract-algebra.class-equation)第 8 题把它们分成 5 类，两个方向都算在内：
 
@@ -316,25 +336,23 @@ $$
 
 ### 例 2　六块太阳能板认方向
 
-设想一颗正方体的小卫星，六个面各贴一块太阳能板。它只读得到六块板的电流，写成一个有六个坐标的向量。卫星翻个身，六个数就跟着换位子。这是 24 种转法的 6 维:term[表示]{id="math.representation-theory.representation"}（representation）。
+设想一颗正方体的小卫星，六个面各贴一块同样的太阳能板。它只读得到六块板的电流，写成一个有六个坐标的向量。卫星翻个身，六个数就跟着换位子。这是 24 种转法的 6 维:term[表示]{id="math.representation-theory.representation"}（representation）。
 
 太阳在哪边？取理想的模型：照不到的面，电流是 0，也没有别的光。照得到的面，电流和太阳方向在外法线上的分量成正比。
 
-**为什么想到这么做**：左右两块板，太阳在哪边，哪边就亮。所以看相对两面的差。那么六个数就该拆成「差」和「和」两份，用:term[特征标]{id="math.representation-theory.character"}可以核对。
+**为什么想到这么做**：左右两块板，太阳在哪边，哪边就亮，所以看相对两面的差。三个差够定方向了，读数却有六个。多出来的三个，能不能查出板子坏没坏？先把六个数拆成「差」和「和」两份，再用:term[特征标]{id="math.representation-theory.character"}（character）看拆得对不对。
 
 **推导**：取三根坐标轴穿过面心。右面的电流减去左面的，得到$d_x$，另外两对照样得到$d_y$、$d_z$。
 
 设太阳方向的单位向量是$(n_x,n_y,n_z)$。太阳在右边时，右面读到$kn_x$，左面读到 0。太阳在左边时，左面读到$-kn_x$，右面读到 0。
 
-两种情形都有${d_x=kn_x}$，$k$是正的常数。所以$(d_x,d_y,d_z)$正指着太阳。
+两种情形都有${d_x=kn_x}$，$k$是正的常数。所以$(d_x,d_y,d_z)$正指着太阳，卫星转一下，它就和空间里的箭头一样转。这一份是三维空间的那个表示。
 
-卫星转一下，$(d_x,d_y,d_z)$就和空间里的箭头一样转。这一份是三维空间的那个表示。
+相对两面的和$(s_x,s_y,s_z)$，只跟着三对面换位子。这一份是三对面上的:term[置换表示]{id="math.representation-theory.permutation-representation"}（permutation representation）。
 
-相对两面的和$(s_x,s_y,s_z)$，不管哪面在前，只跟着三对面换位子。这一份是三对面上的:term[置换表示]{id="math.representation-theory.permutation-representation"}（permutation representation）。
+现在核对，各列的次序照例 1。六个面里，只有面心轴过两个面，绕它转时这两个面不动。「差」的一行，例 1 已经写过。
 
-现在核对，各列的次序照例 1。先数六个面。只有面心轴过两个面，绕它转时这两个面不动。
-
-再数三对面。绕面心轴转$90^\circ$，一对不动。转$180^\circ$，三对都不动。绕棱中点轴转$180^\circ$，像$(x,y,z)$变成$(y,x,-z)$，一对不动。
+三对面里，绕面心轴转$90^\circ$，一对不动。转$180^\circ$，三对都不动。绕棱中点轴转$180^\circ$，像$(x,y,z)$变成$(y,x,-z)$，一对不动。
 
 $$
 \begin{array}{lrrrrr}
@@ -344,11 +362,13 @@ $$
 \end{array}
 $$
 
-后两行加起来就是第一行。
+后两行加起来就是第一行，拆对了。
 
 「和」还能再拆。三个数全相同的是一份:term[平凡表示]{id="math.representation-theory.trivial-representation"}（trivial representation），剩下的是坐标之和为 0 的 2 维。它的特征标由相减得到，是$2,0,2,-1,0$。于是${6=3+1+2}$。
 
-**白话**：六个读数里，三个说太阳在哪边，一个说六块板总共读到多少。余下两个说三对板各分到多少。在理想的模型里，「和」由「差」定下来，都是同一个数的绝对值。所以多出来的三个数，可以拿来检查板子坏了没有。
+**白话**：六个读数里，三个说太阳在哪边，一个说六块板总共读到多少，余下两个说三对板各分到多少。
+
+后三个查得出一种毛病。背着太阳的那块本该是 0，所以每一对的和，该等于差的绝对值。哪一对不相等，就有板子报了不该有的数。要是哪块坏得只会报 0，这样倒看不出来。
 
 2 维这一份，在「面心轴$180^\circ$」处的数是 2，等于维数。所以卫星绕面心轴翻半圈，这一份的数一点不变。
 

@@ -159,7 +159,7 @@ function rotationsOf(points: V[]): M[] {
 }
 
 // ---------------------------------------------------------------------------
-// p3：整数矩阵的转角；黄铁矿的 12 个转动
+// p3：正十二面体转 72 度的迹；黄铁矿、绿柱石转 180 度的各有几个
 // ---------------------------------------------------------------------------
 function p3(): number[] {
   // 办法一：在合适的砖角组下，元素都可以取 −1、0、1。枚举 3^9 个矩阵，挑行列式为 1、有限阶的
@@ -191,14 +191,47 @@ function p3(): number[] {
   const list = (s: Set<number>): string => [...s].sort((a, b) => a - b).join();
   assert(list(byOrder) === '60,90,120,180' && list(byTrace) === list(byOrder), `p3：两种办法不一致 ${list(byOrder)} ${list(byTrace)}`);
 
-  // 黄铁矿的五角十二面体，十二个面的法向是 (2,1,0) 一类，直接求保持它们的转动
+  assert(!orders.has(5), 'p3：有限阶的整数矩阵里，不该有五次才复原的');
+
+  // 第（1）问。办法一：由 20 个顶点求正十二面体的全部转动，挑出绕面心轴转 72 度的，换到一组歪的基下再加对角元
+  const gold = (1 + Math.sqrt(5)) / 2;
+  const signs = [1, -1];
+  const corners: V[] = signs.flatMap((a) => signs.flatMap((b) => [...signs.map((c) => [a, b, c]), [0, a / gold, b * gold], [a / gold, b * gold, 0], [b * gold, 0, a / gold]]));
+  const dodecahedron = rotationsOf(corners);
+  assert(corners.length === 20 && dodecahedron.length === 60, 'p3：正十二面体应有 20 个顶点、60 个转动');
+  const fifth = dodecahedron.filter((m) => Math.abs(angleOf(m) - 72) < 1e-4);
+  assert(fifth.length === 12, 'p3：转 72 度的应有 12 个');
+  const skew: M = transpose([[1, 0.2, 0], [0.3, 1.1, 0.4], [-0.5, 0.7, 0.9]]);
+  const skewInverse = inverse(skew);
+  if (!skewInverse) throw new Error('自检没过：歪的基应当不共面');
+  const traces = fifth.map((m) => {
+    const x = mmul(skewInverse, mmul(m, skew));
+    return x[0][0] + x[1][1] + x[2][2];
+  });
+  // 办法二：转 5 次复原，所以五次幂是 I。迹等于特征值之和，三个特征值是 1 和一对共轭的五次单位根
+  const cos72 = Math.cos((2 * Math.PI) / 5);
+  assert(traces.every((t) => Math.abs(t - (1 + 2 * cos72)) < 1e-6 && Math.abs(t - Math.round(t)) > 0.3), 'p3：迹应当都相同，而且不是整数');
+
+  // 第（2）问。办法一：由晶体外形的面法向、顶点直接求全部转动，逐个量角
   const normals: V[] = [];
   for (const a of [2, -2]) for (const b of [1, -1]) normals.push([a, b, 0], [0, a, b], [b, 0, a]);
-  const group = rotationsOf(normals);
-  assert(group.length === 12, 'p3：应有 12 个转动');
-  const count = (d: number): number => group.filter((m) => Math.abs(angleOf(m) - d) < 1e-4).length;
-  assert(count(0) + count(180) + count(120) === 12, 'p3：转角只有 0、180、120');
-  return [byOrder.size, count(180), count(120)];
+  const prism: V[] = signs.flatMap((z) => Array.from({ length: 6 }, (_, k) => [Math.cos((k * Math.PI) / 3), Math.sin((k * Math.PI) / 3), 0.8 * z]));
+  const counts = [normals, prism].map((points) => {
+    const group = rotationsOf(points);
+    const count = (d: number): number => group.filter((m) => Math.abs(angleOf(m) - d) < 1e-4).length;
+    const list = [0, 60, 120, 180].map(count);
+    assert(group.length === 12 && list.reduce((x, y) => x + y, 0) === 12, 'p3：应有 12 个转动，转角只有题面说的几种');
+    return list;
+  });
+  assert(counts[0][1] === 0 && counts[1][1] === 2, 'p3：转 60 度的个数和题面不符');
+  // 办法二：只用题面给的数。迹之和除以 12 是不动向量的维数，轴不止一根时是 0
+  const byAverage = [0, 2].map((sixty) => {
+    const fit: number[] = [];
+    for (let a = 0; a <= 11 - sixty; a++) if (3 + 2 * sixty + 0 * (11 - sixty - a) - a === 0) fit.push(a);
+    return fit;
+  });
+  assert(byAverage.every((fit, k) => fit.length === 1 && fit[0] === counts[k][3]), 'p3：第（2）问两种办法不一致');
+  return [traces[0], counts[0][3], counts[1][3]];
 }
 
 // ---------------------------------------------------------------------------
@@ -266,7 +299,7 @@ export const verification: Verification = {
   notes: {
     p1: '用牛顿法从 300 个随机起点解「三个互相垂直的方向各偏 60 度」，得到的转动都拿一根垂直于轴的箭头实际转一次量角，转角全相同。没有用迹。',
     p2: '用三个不可约表示拼出 4 维以内的全部特征标行，对照五个选项；另用特征值只能是 ±1、三次单位根，加上两个翻折相乘是转动，逐行排除，结果相同。',
-    p3: '枚举元素为 −1、0、1 的整数矩阵里行列式为 1、有限阶的，得阶数 2、3、4、6；另扫 0 到 180 度看迹何时是整数。黄铁矿由十二个法向 (2,1,0) 直接求出 12 个转动，逐个量角。',
+    p3: '（1）由顶点坐标求正十二面体的 60 个转动，挑出转 72 度的，换到一组歪的基下加对角元，和特征值之和 1+2cos72° 对照；另枚举元素为 −1、0、1 的整数矩阵，有限阶的只有 1、2、3、4、6 阶。（2）黄铁矿由十二个法向 (2,1,0)、绿柱石由正六棱柱的顶点，直接求出 12 个转动逐个量角；另用迹之和为 0 从题面的数解出个数。',
     p4: '由顶点坐标求出每个物体的全部转动，查 g 和逆是否共轭；不共轭的，另外真找出一个一维表示，让两者的值不同。',
   },
   compute() {
