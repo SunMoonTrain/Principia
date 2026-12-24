@@ -3331,6 +3331,8 @@ math.analysis.completeness:
     - 能量函数：位置显含时间时，广义力那一项一般不是力的功率，转动的铁环正是这种情形。欧拉方程第 7 题说卫星加阻尼能稳住绕细长轴的自旋，正好相反，只会翻得更早。
     - 普查点名的场的欧拉-拉格朗日方程补了二阶偏导数连续；实数的构造新加定理 4（根号 2 的分割平方等于 2），用来回答开头。
     - 术语简介改了 1 条。新锚点`thm-energy-function-conservation`、`thm-energy-function-mechanical-energy`、`thm-real-ordered-field`、`thm-cut-sqrt-two`、`thm-refinement`，相对论作用量一节的链接跟着改指。
+  - 第四十二轮（2026-12-24）：拓扑前 5 节（tp01、tp02：度量空间到闭包与内部），都改了、复核通过。没有会教错的，修订标为重要的 1 条是第 3 题没写保留几位、填两位小数会判错，已配容差；小问题 18 条，复核又找到 7 条；标准答案没有改动。换题单子 2 条，在各组报告里。术语简介没有要改的。
+    - 「度量空间里的收敛」要用一致收敛，挪到后面一组。
 - 批次 31、32（2026-12-23 你定的范围，两批同时写）：
   - 批次 31：量子力学剩下的 27 节、热学剩下的 3 节；批次 32：微分几何剩下的 15 节、广义相对论剩下的 18 节。四份决定稿在 `docs/decisions/batch-31-*.md`、`batch-32-*.md`，各由没参与起草的会话核过一遍，共改了 74 处；你当天都照推荐批了。
   - 新建八节（写成 `written` 以后撤不回），全站 726 节：量子力学 `composite-systems`「两个系统合起来」、`bloch-electrons`「能带中的电子与有效质量」、`spin-orbit-coupling`「自旋-轨道耦合」，热学 `white-dwarfs`「白矮星与钱德拉塞卡极限」，微分几何 `tensor-covariant-derivative`「张量的协变导数」、`integration-on-manifolds`「定向与流形上的积分」，广义相对论 `gravitational-wave-sources`「引力波的产生与双星并合」、`gravitational-lensing`「引力透镜」。批次 31 变成 34 节、8 波，批次 32 变成 37 节、14 波。
