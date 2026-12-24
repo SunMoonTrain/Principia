@@ -968,14 +968,15 @@ function roundAs(value: number, statement: string): { text: string; rounded: num
   let m = new RegExp(`保留${N}位小数`).exec(statement) ?? new RegExp(`小数点后${N}位`).exec(statement);
   if (m) {
     const d = numeral(m[1]);
-    if (d === null) return null;
+    // 双精度只有十五六位；「算到小数点后 17526200 位」这种说的也不是作答的位数
+    if (d === null || d > 15) return null;
     const r = Number(value.toFixed(d));
     return { text: r.toFixed(d), rounded: r };
   }
   m = new RegExp(`${N}位有效数字`).exec(statement);
   if (m) {
     const d = numeral(m[1]);
-    if (d === null || d < 1) return null;
+    if (d === null || d < 1 || d > 15) return null;
     const r = Number(value.toPrecision(d));
     return { text: value.toPrecision(d), rounded: r };
   }
