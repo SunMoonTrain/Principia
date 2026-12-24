@@ -85,7 +85,7 @@ export const verification: Verification = {
   lesson: 'physics.analytical-mechanics.charged-particle-lagrangian',
   notes: {
     p1: '取 qB/m = 1、半径 1 的圈，在圈上八个点沿 +y 推，推的时间是 10⁻⁵，积分以后由三个位置定出新圆心：每次都是朝 +x 挪 Δv_y，y 方向不动；和由 mẏ + qBx、mẋ − qBy 算的圆心核对。解答里的 6.3 mm 另算。',
-    p2: '取 φ = xy − 0.3tz²、A = (yt, z² − x, t sin x)、χ = sin(xy) + t²z + t cos x：由 L 和 L′ 数值求正则动量和 H，比两处的动量差（A）、两点的标势差（B）、斜放的圆上的 ∮A·dl（C）、同一处前后两个时刻 H 的差（D）、同一处两种速度的动量差（E）。每一项的改变再和直接由 χ 算出的核对。',
+    p2: '取 φ = xy − 0.3tz²、A = (yt, z² − x, t sin x)、χ = sin(xy) + t²z + t cos x：由 L 和 L′ 数值求正则动量和 H，比同一处两种速度的动量差（A）、两点的标势差（B）、斜放的圆上的 ∮A·dl（C）、同一处前后两个时刻 H 的差（D）、两处的动量差（E）。每一项的改变再和直接由 χ 算出的核对。',
     p3: '取 R = V = e/m = 1、灯丝半径 10⁻³，电场分布取 1/ρ 和处处一样大两种，直接积分电子的运动，二分出刚好到不了半径 1 的磁场，两种分布结果一样；和 √8 核对后换回单位。',
     p4: '取 qB₀R = R = 1，从地面竖直向外倒着积分质子在偶极场里的运动，二分出刚能走到 20 倍半径以外的动量；另外在 u = R/r 上数值求 u − u² 的最大值；两者和 1/4 核对后换回单位。',
   },
@@ -144,16 +144,16 @@ export const verification: Verification = {
       change.forEach((c, i) => agree(c, expected[i], `p2 ${what}`, 1e-5));
       return norm(change) < 1e-5;
     };
-    const apart = (F: typeof L): Vec => minus(momentum(F, r2, v2, t2), momentum(F, r2b, v2b, t2));
     const passing = (F: typeof L): Vec => minus(momentum(F, r2, v2, t2), momentum(F, r2, v2b, t2));
     const later = (F: typeof L): Vec => [hamiltonian(F, r2, v2b, t2b) - hamiltonian(F, r2, v2, t2)];
+    const apart = (F: typeof L): Vec => minus(momentum(F, r2, v2, t2), momentum(F, r2b, v2b, t2));
     const [endA, endB] = [[1, 0.4, -0.6], [-0.2, 0.9, 0.5]];
     const p2 = chosen([
-      same(apart(L), apart(LG), minus(chiGrad(r2, t2), chiGrad(r2b, t2)).map((g) => q2 * g), 'A'),
+      same(passing(L), passing(LG), [0, 0, 0], 'A'),
       same([drop(phi)], [drop(phiG)], [chiRate(endB, t2) - chiRate(endA, t2)], 'B'),
       same([loop(A)], [loop(AG)], [0], 'C'),
       same(later(L), later(LG), [q2 * (chiRate(r2, t2) - chiRate(r2, t2b))], 'D'),
-      same(passing(L), passing(LG), [0, 0, 0], 'E'),
+      same(apart(L), apart(LG), minus(chiGrad(r2, t2), chiGrad(r2b, t2)).map((g) => q2 * g), 'E'),
     ]);
 
     // p3

@@ -26,7 +26,7 @@ export const verification: Verification = {
   },
   compute() {
     // p1
-    const stepOptions = [6, 5, 8, 3, 12];
+    const stepOptions = [5, 6, 8, 3, 12];
     const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
     const byTrace = (n: number): boolean =>
       Array.from({ length: n - 1 }, (_, i) => i + 1).some((k) => {

@@ -55,7 +55,7 @@ export const verification: Verification = {
   lesson: 'physics.analytical-mechanics.canonical-transformations',
   notes: {
     p1: '取 H = p²/2 + 0.5/q²（q 始终为正），积分一段运动，换成 (Q, P) 后看 Q̇ 和 ∂K/∂P 的差，对 a 二分出差为零的 a，再核对 Ṗ = −∂K/∂Q；和数值括号 {Q, P} = 2a = 1 核对。',
-    p2: '取 H = p²/2 + q⁴/4 + 0.3qp，把五种抄错的换元各当作一个换元（α 取 0.2、0.45、0.7），从 3 个随机状态积分，看新变量是否满足以 K = H∘逆变换为哈密顿量的正则方程；再数值求 {Q, P} 核对。C、E 仍然是正则变换，查不出来。',
+    p2: '取 H = p²/2 + q⁴/4 + 0.3qp，把五种抄错的换元各当作一个换元（α 取 0.2、0.45、0.7），从 3 个随机状态积分，看新变量是否满足以 K = H∘逆变换为哈密顿量的正则方程；再数值求 {Q, P} 核对。A、E 仍然是正则变换，查不出来。',
     p3: '由 Q = ∂F₂/∂P 二分反解出 q（偏导数数值求），p = ∂F₂/∂q，K = H(q, p)；和手推的 q = ln Q、p = QP 核对。',
     p4: '由 Q = ∂F₂/∂P 在 t = 0 反解出 q，p = ∂F₂/∂q，∂F₂/∂t 都数值求导，K = H + ∂F₂/∂t；顺带用积分出的运动核对这个 K 给出的正则方程成立。和手推的值核对。',
   },
@@ -82,15 +82,15 @@ export const verification: Verification = {
     });
     const alphas = [0.2, 0.45, 0.7];
     const maps: Map1[][] = [
-      alphas.map((al) => {
-        const [c, s, D] = [Math.cos(al), Math.sin(al), Math.cos(2 * al)];
-        return { forward: (q, p) => [c * q + s * p, s * q + c * p], inverse: (Q, P) => [(c * Q - s * P) / D, (c * P - s * Q) / D] };
-      }),
+      alphas.map((al) => rotation(2 * al)),
       alphas.map(rotation).map((m) => ({
         forward: (q, p) => [m.forward(q, p)[0], -m.forward(q, p)[1]],
         inverse: (Q, P) => m.inverse(Q, -P),
       })),
-      alphas.map((al) => rotation(2 * al)),
+      alphas.map((al) => {
+        const [c, s, D] = [Math.cos(al), Math.sin(al), Math.cos(2 * al)];
+        return { forward: (q, p) => [c * q + s * p, s * q + c * p], inverse: (Q, P) => [(c * Q - s * P) / D, (c * P - s * Q) / D] };
+      }),
       alphas.map(rotation).map((m) => ({
         forward: (q, p) => [m.forward(q, p)[1], m.forward(q, p)[0]],
         inverse: (Q, P) => m.inverse(P, Q),
