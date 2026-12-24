@@ -43,13 +43,44 @@ export const verification: Verification = {
   lesson: 'math.ode.series-solutions',
   notes: {
     p1: '算子 y″ − 2y，取 a₀ = 1、a₁ = 0，按次幂逐个令系数为零求到 a₄。',
-    p2: '本节的定理：R 取到 P、Q 的幂级数的收敛半径。这里 Q = 1/(4 − x²)，用 Durand–Kerner 迭代求出 4 − x² 的全部复根，取离 0 最近的模。',
+    p2: '本节的定理：在 c 展开管到 Q = 1/(x(10 − x)) 离 c 最近的奇点（Durand–Kerner 求平移后的多项式的根的模）。办法一：把 (0, 10) 分成步长 0.005 的格点，从 1 起逐层找能到的展开点，第几层管到 9.99。办法二：不分格点，记第 n 个展开点的上确界，逐次取 c + R(c)，看何时存在展开点管到 9.99。',
     p3: '算子 y″ − x²y，a₀ = 1、a₁ = 0，求到 a₈。',
     p4: '算子 y″ + xy′ + y，a₀ = 1、a₁ = 0，求出 60 项，在 x = 1 处求和；再用龙格-库塔法积方程到 1 核对。',
   },
   compute() {
     const p1 = seriesCoefficients([{ c: [1], d: 2 }, { c: [-2], d: 0 }], 0, 4, 1, 0)[4];
-    const p2 = Math.min(...rootModuli([4, 0, -1]));
+    // 在 c 处展开：x = c + u，x(10 − x) = c(10 − c) + (10 − 2c)u − u²，R(c) 是它离 u = 0 最近的根的模
+    const radius = (c: number): number => Math.min(...rootModuli([c * (10 - c), 10 - 2 * c, -1]));
+    const target = 9.99;
+    // 办法一：格点上逐层搜索，展开点严格落在前一段的范围里
+    const grid = Array.from({ length: 1999 }, (_, i) => (i + 1) * 0.005);
+    const R = grid.map(radius);
+    const reached = new Set<number>([199]); // grid[199] = 1
+    let frontier = [199];
+    let layers = 1;
+    while (!frontier.some((i) => Math.abs(target - grid[i]) < R[i] - 1e-9)) {
+      const next = new Set<number>();
+      for (const i of frontier) grid.forEach((x, j) => Math.abs(x - grid[i]) < R[i] - 1e-9 && !reached.has(j) && next.add(j));
+      next.forEach((j) => reached.add(j));
+      frontier = [...next];
+      layers++;
+      if (layers > 50) throw new Error('p2：走不到 9.99');
+    }
+    // 办法二：能管到 9.99 的展开点的下确界 need；第 n 个展开点的上确界 sup（取不到）
+    let lo = 1;
+    let hi = 5;
+    for (let k = 0; k < 60; k++) {
+      const m = (lo + hi) / 2;
+      if (m + radius(m) > target) hi = m;
+      else lo = m;
+    }
+    let sup = 1 + radius(1);
+    let p2 = 2;
+    while (sup <= hi) {
+      sup += radius(sup);
+      p2++;
+    }
+    if (p2 !== layers) throw new Error('p2：两种办法对不上');
     const p3 = seriesCoefficients([{ c: [1], d: 2 }, { c: [0, 0, -1], d: 0 }], 0, 8, 1, 0)[8];
     const a = seriesCoefficients([{ c: [1], d: 2 }, { c: [0, 1], d: 1 }, { c: [1], d: 0 }], 0, 60, 1, 0);
     const p4 = a.reduce((s, an) => s + an, 0);

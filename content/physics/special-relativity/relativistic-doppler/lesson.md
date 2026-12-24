@@ -101,7 +101,9 @@ $$
 - $1-\beta\cos\theta$是因为光源边走边发光，相邻两个波峰要走的路不一样长。声波里，波源运动时也有它。
 - $\gamma$是因为光源的钟走慢了，这就是:term[时间延缓]{id="physics.special-relativity.time-dilation"}（time dilation）。声波的公式里没有它。
 
-开头的两个问题，都可以回答了。横着经过时${\cos\theta=0}$，声波的频率不变，光的频率却变为原来的$\frac1\gamma$。光的公式也只有一个，里面的速度只有光源相对观察者的$v$。为什么不必像声波那样分成两个，见第 7 题。
+开头的两个问题，都可以回答了。横着经过时${\cos\theta=0}$，声波的频率不变，光的频率却变为原来的$\frac1\gamma$。
+
+光的公式也只有一个，里面的速度只有光源相对观察者的$v$。光没有介质，分不出是谁在动，所以不必像声波那样分成两个。要是有人坚持说有以太，会怎么样？见第 7 题。
 
 ::anchor{id="def-doppler-types"}
 ${\theta=0}$或$\pi$，即光源正对着观察者飞来或背着他飞走时的频移，叫作:term[纵向多普勒效应]{id="physics.special-relativity.longitudinal-doppler"}（longitudinal Doppler effect）：飞来时${\omega=\omega_0\sqrt{\frac{1+\beta}{1-\beta}}}$，飞走时${\omega=\omega_0\sqrt{\frac{1-\beta}{1+\beta}}}$。在观察者的惯性系里${\theta=\frac\pi2}$时的频移${\omega=\frac{\omega_0}\gamma}$，叫作:term[横向多普勒效应]{id="physics.special-relativity.transverse-doppler"}（transverse Doppler effect）。

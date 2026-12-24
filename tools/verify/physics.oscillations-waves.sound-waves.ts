@@ -1,8 +1,8 @@
 // 独立验算 physics.oscillations-waves.sound-waves 的 p1–p4（简单题、中等题）。
-// 两套算法：一是讲解里的 v = √(K/ρ₀)、p − p₀ = −Kξ_x、压强振幅 KkA = ρ₀vωA、有风时相对地面的速度 v ± w；
+// 两套算法：一是讲解里的 v = √(K/ρ₀)、p − p₀ = −Kξ_x、有风时相对地面的速度 v ± w；
 // 二是不用这些式子，把一柱流体切成厚 a 的薄层（每层质量 ρ₀a，截面积取 1），层与层之间那段流体的压强由它此刻的厚度 h
 // 按状态方程算（线性的 p₀ − K(h − a)/a，或体积模量处处为 K 的 p₀ + K ln(a/h)），用牛顿第二定律逐层积分（速度 Verlet），
-// 再从数值解里量脉冲质心的速度、驱动出来的压强振幅；有风的那题按「声音的波前跟着空气漂移」二分出到达时刻、再二分反解。
+// 再从数值解里量脉冲质心的速度、左端匀速推出来的压强升高和下游一层挪动的距离；有风的那题按「声音的波前跟着空气漂移」二分出到达时刻、再二分反解。
 // 单独运行：npx tsx tools/verify/physics.oscillations-waves.sound-waves.ts
 
 import { fileURLToPath } from 'node:url';
@@ -107,30 +107,6 @@ function measuredSpeed(o: { K: number; rho0: number; p0: number; eos: 'linear' |
 }
 
 /**
- * 量压强振幅：左端按 A sin ωt 来回推（前两个周期用 sin² 慢慢加大），在离左端半个波长处记下那一段流体的 |p − p₀| 的最大值，
- * 记录的时间窗避开了加大的过程和右端的反射。
- */
-function drivenPressureAmplitude(o: { K: number; rho0: number; f: number; A: number; vGuess: number }): number {
-  const p0 = 1.0e5;
-  const omega = 2 * Math.PI * o.f;
-  const T = 1 / o.f;
-  const lam = o.vGuess / o.f;
-  const a = lam / 400;
-  const n = 2000;
-  const ramp = (t: number) => (t >= 2 * T ? 1 : Math.sin((Math.PI * t) / (4 * T)) ** 2);
-  const c = layerChain({ n, a, rho0: o.rho0, pOf: linearEos(p0, o.K, a), drive: (t) => o.A * ramp(t) * Math.sin(omega * t) });
-  const jm = Math.round(lam / 2 / a);
-  const dtMax = (0.25 * a) / o.vGuess;
-  runTo(c, 4 * T, dtMax);
-  let pMax = 0;
-  runTo(c, 6 * T, dtMax, () => {
-    pMax = Math.max(pMax, Math.abs(c.gapPressure(jm) - p0));
-  });
-  check(((n * a + (n * a - lam / 2)) / o.vGuess) > 6 * T, 'p4 记录结束前右端的反射还没回到记录处');
-  return pMax;
-}
-
-/**
  * 量波长：左端按 sin ωt 推（前两个周期用 sin² 慢慢加大），推到第 6 个周期末，在已经稳定、又没碰到右端的那一段
  * （离左端 0.5 到 3.5 个波长，波长按 vGuess 粗估）里找位移的过零点（线性插值），相邻过零点间距的 2 倍就是波长。
  */
@@ -166,17 +142,24 @@ function arrivalUpwind(v: number, w: number, L: number): number {
 export const verification: Verification = {
   lesson: 'physics.oscillations-waves.sound-waves',
   notes: {
-    p1: 'v = √(2.85×10¹⁰ / 1.36×10⁴)；和薄层模型核对：体积模量处处为 K 的状态方程 p₀ + K ln(a/h)，a = 1 mm，宽 30a、|ξ_x| 约 10⁻⁶ 的静止高斯脉冲，量右半边位移质心在 t = 0.3/v 到 1.6/v 之间移动的速度。',
+    p1: '缩短 = P t²/(ρL)：K = ρ(L/t)²，再乘 L·P/K。和薄层模型核对：用这个 K、ρ 的一柱水（状态方程 p₀ + K ln(a/h)）量出的声速是 13487/9.4；再由状态方程反解每层在压强升高 1.013×10⁵ Pa 时的厚度，乘上层数得缩短的长度（和线性的只差 2.5×10⁻⁵）。',
     p2: 'A 取 ξ = A cos kx 在 kx = 3π/2 处（ξ_x > 0），量那里一段流体的厚度变大、按两种状态方程算压强都低于 p₀，是膨胀不是压缩（错）；B 空气 K = 1.2×343²、ρ₀ = 1.2：cos(2πf(t − x/v)) 对 f = 500、1000 Hz 都满足同一个波动方程（中心差分残差为零）；薄层模型左端分别以 500、1000 Hz 驱动，数稳定段位移的过零点量出波长，之比 0.5（对）；C 反例：水 K = 2.2×10⁹、ρ = 998 和水银 K = 2.85×10¹⁰、ρ = 1.36×10⁴，薄层模型量出 K 大的水银声速反而小（错）；D 薄层模型（线性状态方程，以及 ln 状态方程下 |ξ_x| 约 10⁻⁶、2×10⁻⁶）量出两种振幅的速度相同（错）；E K 都乘 4、ρ₀ 都乘 4 的两种流体，薄层模型量出的速度相同（对）。',
     p3: 'v = (600/1.635 + 600/1.954)/2，w = (600/1.635 − 600/1.954)/2；和二分核对：波前球心随空气漂移，二分求到达时刻，先对 w 二分对上顺风的 1.635 s，再对 v 二分对上逆风的 1.954 s。另算把两次时间平均的错法 1200/(1.635 + 1.954)，和 v 差 7.9×10⁻³，超出 rel 5×10⁻³（批次 25 复核时照修订后的题改的数）。',
-    p4: 'A = 0.30/(ρ₀vω)，ρ₀ = 1.20、v = 343、ω = 2π×500，换成 μm；和薄层模型核对：K = ρ₀v²，左端按 A sin ωt 推（前两个周期慢慢加大），a = λ/400，在离左端半个波长处量 |p − p₀| 的最大值，按线性反解出压强振幅为 0.30 Pa 的 A。',
+    p4: '缩短的比例 100/K 乘气压升高的一段长 vt，v = 4.00×10⁷/(36.4×3600)，K = ρv²。和薄层模型核对：左端匀速往前推 600 s、推 100 m 后停住，量中间那段流体气压升高的平均值，按线性换成 100 Pa 时该推多远；并量波走过以后，下游一层的位移和左端推的距离相同。',
   },
   compute() {
-    // p1（m/s）
-    const K1 = 2.85e10;
-    const rho1 = 1.36e4;
-    const v1 = Math.sqrt(K1 / rho1);
-    const p1 = agree(measuredSpeed({ K: K1, rho0: rho1, p0: 1.0e5, eos: 'log', amp: 3e-8, vGuess: 1400 }), v1, 'p1 水银中的声速', 1e-4);
+    // p1（m）
+    const L1 = 13487;
+    const t1s = 9.4;
+    const rho1 = 1.0e3;
+    const P1 = 1.013e5;
+    const K1 = rho1 * (L1 / t1s) ** 2;
+    agree(measuredSpeed({ K: K1, rho0: rho1, p0: 1.0e5, eos: 'log', amp: 3e-8, vGuess: 1400 }), L1 / t1s, 'p1 用这个 K 算出的声速', 1e-4);
+    const nLayer = 1000;
+    const a1 = L1 / nLayer;
+    const eos1 = logEos(1.0e5, K1, a1);
+    const hSqueezed = bisect((h) => eos1(h) - (1.0e5 + P1), 0.9 * a1, a1);
+    const p1 = agree(nLayer * (a1 - hSqueezed), (P1 * t1s * t1s) / (rho1 * L1), 'p1 水柱缩短', 1e-4);
 
     // p2
     const p0 = 1.0e5;
@@ -207,7 +190,8 @@ export const verification: Verification = {
     agree(lams[0], vAir / 500, 'p2 B 500 Hz 的波长', 1e-3);
     const optB = Math.abs(lams[1] / lams[0] - 0.5) < 1e-3;
     // C：水银（K 大）和水（K 小）：K 大的那种声速是不是更大
-    const vHg = p1;
+    const vHg = measuredSpeed({ K: 2.85e10, rho0: 1.36e4, p0, eos: 'log', amp: 3e-8, vGuess: 1400 });
+    agree(vHg, Math.sqrt(2.85e10 / 1.36e4), 'p2 C 水银中的声速', 1e-4);
     const vWater = measuredSpeed({ K: 2.2e9, rho0: 998, p0, eos: 'log', amp: 3e-8, vGuess: 1400 });
     agree(vWater, Math.sqrt(2.2e9 / 998), 'p2 C 水中的声速', 1e-4);
     const pairs = [
@@ -240,15 +224,29 @@ export const verification: Verification = {
     // 把两次时间平均的错法要落在判题容差（rel 5×10⁻³）以外
     check(Math.abs((2 * L) / (t1 + t2) / vExact - 1) > 5e-3, 'p3 时间平均的错法超出容差');
 
-    // p4（μm）
+    // p4（m）
     const rho4 = 1.2;
-    const v4 = 343;
-    const f4 = 500;
-    const Aexact = 0.3 / (rho4 * v4 * 2 * Math.PI * f4);
-    const Atest = 1e-6;
-    const pAmp = drivenPressureAmplitude({ K: rho4 * v4 * v4, rho0: rho4, f: f4, A: Atest, vGuess: v4 });
-    const Anum = (Atest * 0.3) / pAmp;
-    const p4 = agree(Anum * 1e6, Aexact * 1e6, 'p4 位移振幅', 1e-3);
+    const v4 = 4.0e7 / (36.4 * 3600);
+    const K4 = rho4 * v4 * v4;
+    const T4 = 600;
+    const a4 = (v4 * T4) / 400;
+    const push = 100;
+    const drive4 = (t: number) => push * Math.min(t / T4, 1);
+    const c4 = layerChain({ n: 1600, a: a4, rho0: rho4, pOf: linearEos(1.0e5, K4, a4), drive: drive4 });
+    const jm = 400; // 离左端 vT4 处：气压升高的一段在 t = T4 到 2T4 之间经过
+    const dt4 = (0.5 * a4) / v4;
+    runTo(c4, 1.25 * T4, dt4);
+    let sumP = 0;
+    let cnt = 0;
+    runTo(c4, 1.75 * T4, dt4, () => {
+      sumP += c4.gapPressure(jm) - 1.0e5;
+      cnt++;
+    });
+    runTo(c4, 2.6 * T4, dt4);
+    let xiAfter = 0;
+    for (let j = jm - 40; j < jm + 40; j++) xiAfter += c4.xi[j] / 80;
+    check(Math.abs(xiAfter / push - 1) < 5e-3, 'p4 波走过以后，下游的空气也挪了同样远');
+    const p4 = agree((push * 100) / (sumP / cnt), (100 * T4) / (rho4 * v4), 'p4 空气被推的距离', 3e-3);
 
     return {
       p1: { type: 'number', value: p1 },

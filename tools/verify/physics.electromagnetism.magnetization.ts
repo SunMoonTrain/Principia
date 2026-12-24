@@ -30,18 +30,40 @@ function diskPoleHz(sigma: (s: number) => number, R: number, z0: number, p: V3):
 export const verification: Verification = {
   lesson: 'physics.electromagnetism.magnetization',
   notes: {
-    p1: 'M = n·0.60μ_B；和取 1 mm³ 的镍、原子数 N = nV、总磁矩 N·0.60μ_B 除以体积核对。',
+    p1: '枚举 1 到 15 的所有整数对，取比值最接近 12.41/3.381 的，约到最简得 11:3；单位由铁算是 12.41/(11 N_A μ_B)，由镍算是 3.381/(3 N_A μ_B)，两者差 0.1%，照两位有效数字都是 0.20。整数另用连分数核对。',
     p2: '逐条用例子：A 板面法线 n ∥ M，K_b = M × n = 0（对）；B 居里定律 M ∝ 1/T，温度加倍 M 减半（错）；C 居里温度以上铁磁性消失，无磁场里冷却后磁畴取向杂乱（对，按讲解）；D J_b = ∇ × (kx ẑ)，中心差分得 (0, −k, 0)（对）；E 抗磁性是所有物质都有的响应，有原子磁矩的物质里被顺磁性盖过（错）。',
     p3: '等效螺线管 K = M，中心 B = μ₀M·(L/2)/√((L/2)² + R²)；和磁荷模型核对：两个端面各有 σ_m = ±M，数值积分出中心的 H，B = μ₀(H + M)。',
     p4: '束缚电流 J_b = −k ψ̂、K_b = kR ψ̂，离轴 s 处 B = μ₀ks；和磁荷模型核对：侧面 M·n = 0、体内 ∇·M = 0，只有远处两个端面（取 ±10⁴ R）有 σ_m = ±ks，数值积分出 H ≈ 0，B = μ₀(H + M)。',
   },
   compute() {
     // p1
-    const n = 9.14e28;
+    const NA = 6.022e23;
     const muB = 9.274e-24;
-    const V = 1e-9;
-    const Mtot = n * V * 0.6 * muB;
-    const p1 = agree(Mtot / V / 1e5, (n * 0.6 * muB) / 1e5, 'p1', 1e-12);
+    const fe = 12.41;
+    const ni = 3.381;
+    let bestPair = [0, 0];
+    let bestErr = Infinity;
+    for (let a = 1; a <= 15; a++)
+      for (let b = 1; b <= 15; b++) {
+        const err = Math.abs(a / b - fe / ni);
+        if (err < bestErr) {
+          bestErr = err;
+          bestPair = [a, b];
+        }
+      }
+    // 连分数：分子不超过 15 的最后一个渐近分数
+    let [h0, h1, k0, k1, x] = [1, Math.floor(fe / ni), 0, 1, fe / ni];
+    for (;;) {
+      x = 1 / (x - Math.floor(x));
+      const q = Math.floor(x);
+      if (q * h1 + h0 > 15) break;
+      [h0, h1, k0, k1] = [h1, q * h1 + h0, k1, q * k1 + k0];
+    }
+    agree(h1, bestPair[0], 'p1 铁', 1e-12);
+    agree(k1, bestPair[1], 'p1 镍', 1e-12);
+    const unitFe = fe / NA / muB / bestPair[0];
+    agree(ni / NA / muB / bestPair[1], unitFe, 'p1 由镍算单位', 2e-3);
+    const p1 = [bestPair[0], bestPair[1], unitFe];
 
     // p2
     const A = true; // K_b = M × n，n ∥ M 时为零
@@ -84,7 +106,7 @@ export const verification: Verification = {
     const p4 = agree(MU0 * (Hz4 + k4 * s4), MU0 * k4 * s4, 'p4', 1e-6);
 
     return {
-      p1: { type: 'number', value: p1 },
+      p1: { type: 'tuple', value: p1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: p3 },
       p4: { type: 'number', value: p4 },

@@ -73,7 +73,7 @@ $$
 由:term[可积准则]{id="math.analysis.integrability-criterion"}，$f$可积。
 :::
 
-为什么用一致连续：它给出的$\delta$对整个区间都管用。照同一个段长去切，每一段上的振幅就都小。要是只用「每一点都连续」去写，会卡在哪里，见第 8 题。
+为什么用一致连续：它给出的$\delta$对整个区间都管用。照同一个段长去切，每一段上的振幅就都小。只用「每一点都连续」去写会卡住，理由见[一致连续](lesson:math.analysis.uniform-continuity)第 8 题。
 
 有界性这里直接从一致连续推出。也可以用[有界性定理与最值定理](lesson:math.analysis.extreme-value#thm-boundedness)里的:term[有界性定理]{id="math.analysis.boundedness-theorem"}（boundedness theorem）。
 

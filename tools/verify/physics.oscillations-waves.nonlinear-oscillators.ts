@@ -1,12 +1,12 @@
 // 独立验算 physics.oscillations-waves.nonlinear-oscillators 的 p1–p4（简单题、中等题）。
 // 两套算法：一是讲解里的近似式 ω ≈ ω0 + 3εA²/(8ω0)、周期和 A^{1−n/2} 成正比；二是不用这些式子，由势能直接求精确周期
 // T = 4∫_0^A dx/√(2(U(A) − U(x))/m)（换元后高斯积分，periodFromPotential），或者用 RK4 积分运动方程量周期。
-// 第 1 题题目指定用近似式：另用精确周期在很小的振幅上数值求 dω/d(A²)，核对近似式的系数，并核对它和精确值只差高阶小量。
+// 第 1 题题目指定用近似式：另用精确周期反解 ω0、ε，核对和近似式的结果只差 ε² 的高阶小量，远小于题面要的 0.1 Hz。
 // 单独运行：npx tsx tools/verify/physics.oscillations-waves.nonlinear-oscillators.ts
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { agree, check, chosen, pendulumPeriod, periodFromPotential, periodOf } from './physics.oscillations-waves._ow.ts';
+import { agree, bisect, check, chosen, periodFromPotential, periodOf } from './physics.oscillations-waves._ow.ts';
 
 const duffingU = (w0: number, eps: number) => (x: number) => 0.5 * w0 * w0 * x * x + 0.25 * eps * x ** 4;
 const omegaExact = (w0: number, eps: number, A: number) => (2 * Math.PI) / periodFromPotential(duffingU(w0, eps), A);
@@ -14,40 +14,47 @@ const omegaExact = (w0: number, eps: number, A: number) => (2 * Math.PI) / perio
 export const verification: Verification = {
   lesson: 'physics.oscillations-waves.nonlinear-oscillators',
   notes: {
-    p1: '题目指定用近似式：3εA²/(8ω0²) = 0.75%。另用精确周期在 A = 0.002、0.004 上数值求 (ω − ω0)/A²，外推到 A → 0 得系数 3ε/(8ω0)，核对近似式；A = 0.20 时精确值约 0.747%，只差 ε² 的高阶项。',
-    p2: '用精确周期（势能积分）逐条：A ω0 = 1、ε = 1 时振幅 0.5→1 周期由 5.97 变 5.08，频率变高（错）；B 单摆 30°→60° 周期变长（对）；C 线性振子 RK4 量周期，初位移 1 和 2 一样（错）；D U = x⁴ 时 T(2)/T(1) = 0.5（对）；E A = 10⁻⁴ 时 2π/T 和 ω0 只差 10⁻⁸ 量级（对）。',
-    p3: 'T ∝ A^{−1/2}，T = 2.0 × 4^{−1/2}；和取 c = 1、m = 1 用势能积分算 T(0.04)/T(0.01) 再乘 2.0 核对。',
+    p1: '近似式：111.2 = f0 + e，110.0 = f0 + e/4，消去 e 得 f0 = (4×110.0 − 111.2)/3 = 109.6；另用精确周期（势能积分）对 ε、f0 两层二分，使振幅 1 和 1/2 时的频率正好是 111.2、110.0，f0 和近似式差不到 0.01 Hz。',
+    p2: '每样取两个挪开的距离，比精确的来回时间：A 匀加速下落 2√(2h/g) 变长（错）；B 势能 k(√(a²+y²) − a)²，从很小到很大四个振幅周期一直变短（对）；C 碗里的小物块 s″ = −g sin(s/R)，RK4 量周期变长（错）；D U 形管 L x″ = −2g x，RK4 量周期不变（错）；E 空当加弹簧的势能，RK4 量周期变短，并和 2·空当/速率 + 弹簧振子周期核对（对）。',
+    p3: '时间和 h^{1/n − 1/2} 成正比，由 16^{1/n − 1/2} = 0.74/1.48 解出 n = 4；另对 n 二分，用势能 s^n 的积分直接算从 h = 1、16 滑到底的时间，使两者之比是 1/2。并核对数据真做得出：b = 0.16 m⁻³ 时，从 1 cm、16 cm 滑到底正好约 1.48 s、0.74 s，坡处处不比竖直陡（dy/ds ≤ 0.64）。',
     p4: '恒力 F0 下由静止走 A 用时 √(2Am/F0)，周期是 4 倍；和势能积分、RK4 积分（力 −F0 sgn x）三种算法核对。',
   },
   compute() {
-    // p1（%）
-    const w0 = 10;
-    const eps = 50;
-    const A = 0.2;
-    const approx = ((3 * eps * A * A) / (8 * w0 * w0)) * 100;
-    const coef = (a: number) => (omegaExact(w0, eps, a) - w0) / (a * a);
-    const cs = [0.01, 0.02, 0.04].map(coef); // (ω − ω0)/A² 的误差是 A² 的幂级数：两次理查森外推
-    const r1 = [(4 * cs[0] - cs[1]) / 3, (4 * cs[1] - cs[2]) / 3];
-    const coef0 = (16 * r1[0] - r1[1]) / 15;
-    const p1 = agree((coef0 * A * A * 100) / w0, approx, 'p1 近似式的百分数', 1e-6);
-    const exact = (omegaExact(w0, eps, A) / w0 - 1) * 100;
-    check(Math.abs(exact - approx) < 0.01 && exact < approx, 'p1 精确值约 0.747%，比近似式略小');
+    // p1（Hz）
+    const f1 = 111.2;
+    const f2 = 110.0;
+    const approx = (4 * f2 - f1) / 3;
+    // 以 2π 为单位量角频率：ω0 = f0，振幅取 1 和 1/2，先对 ε 二分使 A = 1 时是 111.2，再对 f0 二分使 A = 1/2 时是 110.0
+    const fEx = (f0: number, eps: number, A: number) => omegaExact(f0, eps, A);
+    const epsFor = (f0: number) => bisect((e) => fEx(f0, e, 1) - f1, 0, 4000);
+    const f0Exact = bisect((f0) => fEx(f0, epsFor(f0), 0.5) - f2, 108, 109.99);
+    check(Math.abs(f0Exact - approx) < 0.01, 'p1 精确周期反解的 f0 和近似式只差高阶小量');
+    const p1 = agree(f0Exact, approx, 'p1 轻拨时的频率', 1e-4);
 
     // p2
-    const Ta = periodFromPotential(duffingU(1, 1), 0.5);
-    const Tb = periodFromPotential(duffingU(1, 1), 1);
-    const optA = Tb > Ta; // 说法：振幅越大频率越低 ⇔ 周期越长
-    const optB = pendulumPeriod(Math.PI / 3, 1, 9.8) > pendulumPeriod(Math.PI / 6, 1, 9.8);
-    const lin = (_t: number, s: number[]) => [s[1], -4 * s[0]];
-    const optC = Math.abs(periodOf(lin, [2, 0], 0, 1e-3, 5) - 2 * periodOf(lin, [1, 0], 0, 1e-3, 5)) < 1e-9;
-    const quartic = (x: number) => x ** 4;
-    const optD = Math.abs(periodFromPotential(quartic, 2) / periodFromPotential(quartic, 1) - 0.5) < 1e-10;
-    const optE = Math.abs((2 * Math.PI) / periodFromPotential(duffingU(3, 2), 1e-4) - 3) < 1e-6;
+    const g = 9.8;
+    const shorter = (T: (d: number) => number, ds: number[]) => ds.every((d, i) => i === 0 || T(d) < T(ds[i - 1]) * (1 - 1e-6));
+    const optA = shorter((h) => 2 * Math.sqrt((2 * h) / g), [0.1, 0.2, 0.4]);
+    const optB = shorter((A) => periodFromPotential((y) => (Math.sqrt(1 + y * y) - 1) ** 2, A), [0.05, 0.5, 2, 8]);
+    const bowl = (_t: number, s: number[]) => [s[1], -g * Math.sin(s[0])]; // 碗半径 1，s 是弧长
+    const optC = shorter((A) => periodOf(bowl, [A, 0], 0, 1e-3, 4), [0.3, 0.8, 1.4]);
+    const tube = (_t: number, s: number[]) => [s[1], (-2 * g * s[0]) / 1.5]; // 水柱总长 1.5
+    const tubeT = [0.05, 0.1, 0.2].map((A) => periodOf(tube, [A, 0], 0, 1e-3, 4));
+    check(Math.abs(tubeT[2] / tubeT[0] - 1) < 1e-9, 'p2 D 周期不变');
+    const optD = shorter((A) => periodOf(tube, [A, 0], 0, 1e-3, 4), [0.05, 0.1, 0.2]);
+    const G = 1; // 空当从 −1 到 1，弹簧 k = 4、车 m = 1
+    const cart = (_t: number, s: number[]) => [s[1], s[0] > G ? -4 * (s[0] - G) : s[0] < -G ? -4 * (s[0] + G) : 0];
+    const cartT = (d: number) => periodOf(cart, [G + d, 0], 0, 1e-4, 2);
+    for (const d of [0.2, 0.6]) check(Math.abs(cartT(d) - ((4 * G) / (2 * d) + Math.PI)) < 1e-3, 'p2 E 周期 = 过空当的时间 + 弹簧振子的周期');
+    const optE = shorter(cartT, [0.2, 0.4, 0.8]);
     const p2 = chosen([optA, optB, optC, optD, optE]);
 
-    // p3（s）
-    const cubic = (x: number) => Math.abs(x) ** 3;
-    const p3 = agree((2.0 * periodFromPotential(cubic, 0.04)) / periodFromPotential(cubic, 0.01), 2.0 * 4 ** -0.5, 'p3 振幅 4 cm 的周期', 1e-10);
+    // p3
+    const fall = (n: number, b: number, h: number) => periodFromPotential((s) => g * b * Math.abs(s) ** n, (h / b) ** (1 / n), 1, 256) / 4;
+    const nNum = bisect((n) => fall(n, 1, 16) / fall(n, 1, 1) - 0.74 / 1.48, 1.5, 8);
+    const p3 = agree(nNum, 1 / (0.5 + Math.log(0.74 / 1.48) / Math.log(16)), 'p3 指数', 1e-6);
+    check(Math.abs(fall(4, 0.16, 0.01) - 1.48) < 0.005 && Math.abs(fall(4, 0.16, 0.16) - 0.74) < 0.005, 'p3 题给的时间做得出来');
+    check(4 * 0.16 * 1 ** 3 <= 1, 'p3 坡没有比竖直还陡');
 
     // p4（s）
     const m = 0.1;

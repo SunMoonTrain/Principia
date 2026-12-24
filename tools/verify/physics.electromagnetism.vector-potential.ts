@@ -2,13 +2,13 @@
 // 两套算法：一是讲解里的式子（B = ∇ × A；A 沿闭合回路的环量等于磁通量；长直导线 A_z = −(μ₀I/2π)ln s + 常数）；
 // 二是不用这些式子：
 //   - 旋度用 A 沿小正方形回路的环量除以面积（数值线积分），选择题在几个点上用中心差分求旋度；
-//   - 螺线管外回路的环量：由电流直接算 A（每个圆线圈 A = (μ₀I/4π)∮dl′/|r − r′|），沿正方形回路数值积分（诺伊曼公式），再沿轴积分各线圈；
-//   - 长直导线：由 A_z = (μ₀I/4π)∫dz/√(s² + z²) 在两点的差数值积分（差值收敛，导线取 ±10⁶ m 量级）。
+//   - 换规范能抹掉几条边：一是由各格磁通量数出至少留几条边；二是 1024 种「要抹成零的边」逐一试，看顶点上的 χ 能不能定得前后一致；
+//   - 长直导线：由 A_z = (μ₀I/4π)∫dz/√(s² + z²) 在两点的差数值积分（差值收敛），再对交换点二分，使总磁通量为零。
 // 单独运行：npx tsx tools/verify/physics.electromagnetism.vector-potential.ts
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { type V3, MU0, agree, check, chosen, integrate } from './physics.electromagnetism._es.ts';
+import { type V3, MU0, agree, bisect, check, chosen, integrate } from './physics.electromagnetism._es.ts';
 
 type VF = (p: V3) => V3;
 
@@ -55,8 +55,8 @@ export const verification: Verification = {
   notes: {
     p1: 'B = ∂A_y/∂x − ∂A_x/∂y；和 A 沿边长 1 cm 的小正方形回路的环量除以面积（数值线积分，取两个不同的位置）核对。',
     p2: '在三个点上用中心差分求每个候选的旋度，和 (0, 0, B) 比较（B 取 1.3）：A、E 对；B 的旋度为零；C 的旋度是 −B ẑ；D 的旋度多了 x 分量 −2。',
-    p3: '环量 = 管内的磁通量 BπR²；和由电流直接算 A 核对：螺线管看成 ±10⁶ 倍半径长、nI = B/μ₀ 的圆线圈叠加，每个线圈对正方形回路的 ∮∮dl·dl′/|r − r′| 数值积分（四条边由对称性算一条乘 4），再沿轴（z = R sinh u）积分。',
-    p4: '(μ₀I/2π)ln 3；和 (μ₀I/4π)∫[1/√(s₁² + z²) − 1/√(s₂² + z²)]dz 在 ±10⁸ m 上数值积分（z = s₁ sinh u 换元）核对。',
+    p3: '三格的环量是 2、−5、3，枚举不是零的边的集合：一条边给左右两格的贡献一正一负，最少两条就凑得出，10 − 2 = 8；另一法不看磁通量，枚举 2¹⁰ 种要抹成零的边，沿这些边把 χ 的差传下去，看顶点上的值有没有矛盾，取最多的一种。',
+    p4: '两段磁通量的权重 6 ln(8.3/8)、4 ln 1.3，平分点在 6 + (2 ln 1.3 − 3 ln(8.3/8))/ln 1.3；和数值核对：两根电话线处 A_z 之差由 (μ₀I/4π)∫[1/√(s₁² + z²) − 1/√(s₂² + z²)]dz 数值积分，对交换点二分，使带正负号的总磁通量为零。',
   },
   compute() {
     // p1
@@ -91,52 +91,74 @@ export const verification: Verification = {
     check(Math.abs(cD[0] + 2) < 1e-6 && Math.abs(cD[2] - B) < 1e-6, 'p2 D：旋度 (−2, 0, B)');
     const p2 = chosen(flags);
 
-    // p3
-    const Bs = 0.2;
-    const Rs = 0.01;
-    const half = 0.03;
-    const nI = Bs / MU0;
-    const U = Math.asinh(1e6);
-    // 一个圆线圈（在高度 z、半径 Rs、电流 1）和正方形的一条边（x = half，y 从 −half 到 half，沿 +y）的 ∮∮ dl·dl′/|r − r′|
-    const edgeRing = (z: number) =>
-      integrate(
-        (y) =>
-          integrate(
-            (t) => {
-              const dx = half - Rs * Math.cos(t);
-              const dy = y - Rs * Math.sin(t);
-              // dl = ŷ dy，dl′ = Rs(−sin t, cos t, 0) dt，dl·dl′ = Rs cos t
-              return (Rs * Math.cos(t)) / Math.sqrt(dx * dx + dy * dy + z * z);
-            },
-            0,
-            2 * Math.PI,
-            8,
-            16,
-          ),
-        -half,
-        half,
-        8,
-        16,
-      );
-    const circ = integrate((u) => ((MU0 * nI) / (4 * Math.PI)) * 4 * edgeRing(Rs * Math.sinh(u)) * Rs * Math.cosh(u), -U, U, 64, 16);
-    const p3 = agree(Math.abs(circ) * 1e6, Bs * Math.PI * Rs * Rs * 1e6, 'p3', 1e-8);
+    // p3：顶点 0–3 是下排，4–7 是上排；边 [起点, 终点, 读数]
+    const edges: [number, number, number][] = [
+      [4, 5, -1],
+      [5, 6, 2],
+      [6, 7, -4],
+      [0, 1, 3],
+      [1, 2, -4],
+      [2, 3, 5],
+      [0, 4, 5],
+      [1, 5, 3],
+      [2, 6, 4],
+      [3, 7, -2],
+    ];
+    // 第一法：一格的环量 = 下 + 右 − 上 − 左；枚举允许不是零的边，看能不能凑出三格的环量
+    const cellRow = (i: number): number[] => edges.map((_, k) => (k === 3 + i || k === 7 + i ? 1 : k === i || k === 6 + i ? -1 : 0));
+    const cells = [0, 1, 2].map(cellRow);
+    const flux = cells.map((row) => row.reduce((s, c, k) => s + c * edges[k][2], 0));
+    check(flux.join() === '2,-5,3', 'p3 三格的磁通量');
+    // 三格都不为零，一条边最多管两格，所以至少两条；两条竖边（下标 7、8）取 2、−3 就凑得出
+    const two = edges.map((_, k) => (k === 7 ? 2 : k === 8 ? -3 : 0));
+    check(cells.every((row, i) => row.reduce((s, c, k) => s + c * two[k], 0) === flux[i]), 'p3 两条边凑得出');
+    check(edges.every((_, k) => cells.filter((row) => row[k] !== 0).length <= 2), 'p3 一条边最多属于两格');
+    // 第二法：枚举要抹成零的边
+    let best = 0;
+    for (let mask = 0; mask < 1 << edges.length; mask++) {
+      const chi: (number | undefined)[] = Array(8).fill(undefined);
+      let ok = true;
+      for (let s = 0; s < 8 && ok; s++) {
+        if (chi[s] !== undefined) continue;
+        chi[s] = 0;
+        const queue = [s];
+        while (queue.length > 0) {
+          const v = queue.pop()!;
+          edges.forEach(([a, b, x], k) => {
+            if (!(mask & (1 << k)) || (a !== v && b !== v)) return;
+            // 抹成零要求 x + χ(b) − χ(a) = 0
+            const w = a === v ? b : a;
+            const val = a === v ? chi[v]! - x : chi[v]! + x;
+            if (chi[w] === undefined) {
+              chi[w] = val;
+              queue.push(w);
+            } else if (chi[w] !== val) ok = false;
+          });
+        }
+      }
+      if (ok) best = Math.max(best, edges.filter((_, k) => mask & (1 << k)).length);
+    }
+    const p3 = agree(best, edges.length - 2, 'p3', 1e-12);
 
     // p4
-    const I4 = 10;
-    const s1 = 0.01;
-    const s2 = 0.03;
-    const Z = Math.asinh(1e10);
-    const dA = integrate(
-      (u) => {
-        const z = s1 * Math.sinh(u);
-        return (1 / Math.sqrt(s1 * s1 + z * z) - 1 / Math.sqrt(s2 * s2 + z * z)) * s1 * Math.cosh(u);
-      },
-      -Z,
-      Z,
-      256,
-      16,
-    );
-    const p4 = agree(((MU0 * I4) / (4 * Math.PI)) * dA * 1e6, ((MU0 * I4) / (2 * Math.PI)) * Math.log(s2 / s1) * 1e6, 'p4', 1e-9);
+    const dA = (s1: number, s2: number) => {
+      const Z = Math.asinh(1e10);
+      return integrate(
+        (u) => {
+          const z = s1 * Math.sinh(u);
+          return ((MU0 / (4 * Math.PI)) * (1 / Math.sqrt(s1 * s1 + z * z) - 1 / Math.sqrt(s2 * s2 + z * z))) * s1 * Math.cosh(u);
+        },
+        -Z,
+        Z,
+        256,
+        16,
+      );
+    };
+    const near = dA(1.0, 1.3);
+    const far = dA(8.0, 8.3);
+    const upTo = (x: number) => (x < 6 ? far * x : far * 6 + near * (x - 6));
+    const swap = bisect((x) => (upTo(x) - (upTo(10) - upTo(x))) / near, 0, 10);
+    const p4 = agree(swap, 6 + (2 * Math.log(1.3) - 3 * Math.log(8.3 / 8)) / Math.log(1.3), 'p4', 1e-7);
 
     return {
       p1: { type: 'number', value: p1 },

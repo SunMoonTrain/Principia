@@ -1,36 +1,50 @@
 - id: p1
   tier: easy
   statement: |
-    平行板电容器的极板面积是$0.020\,\mathrm{m^2}$，中间是真空。充电时，两板之间的电场以${1.0\times10^{12}\,\mathrm{V/(m\,s)}}$的速率增大，边缘的电场不计。
+    2004 年 2 月，艺术家博克斯（Richard Box）在英国巴斯附近的高压输电线下面，往地里插了一千三百支旧日光灯管。灯管没有接电线，天一黑却都亮了。
 
-    求两板之间的位移电流，以$\mathrm A$为单位，保留三位有效数字。取${\varepsilon_0=8.854\times10^{-12}\,\mathrm{F/m}}$。
+    家里的一支灯管，正常发光要四百多毫安。先猜一猜：落到这整片地上的位移电流全加起来，够不够点亮一支？
+
+    输电线用的是交流电（alternating current），线下的电场每隔$0.010\,\mathrm s$反一次向。设那片地有$3600\,\mathrm{m^2}$，紧挨地面的电场处处竖直。在某个$0.010\,\mathrm s$里，它从朝下的$7.0\,\mathrm{kV/m}$变到朝上的$7.0\,\mathrm{kV/m}$。灯管对电场的影响不计。
+
+    这段时间里，落到整片地上的位移电流平均有多大？以$\mathrm{mA}$为单位，保留三位有效数字。取${\varepsilon_0=8.854\times10^{-12}\,\mathrm{F/m}}$。
   answer:
     type: number
-    value: 8.854e-12*0.020*1.0e12
+    value: 8.854e-12*3600*2*7.0e3/0.010*1e3
     unit: |
-      $\mathrm A$
+      $\mathrm{mA}$
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      位移电流是$\varepsilon_0\pdv{\vb E}t$穿过曲面的通量。取哪个曲面方便？
+      空气里没有电荷跑过去，电场却一直在变。位移电流由什么决定？
     - |
-      取一个平行于极板的平面。两板之间的电场均匀、垂直于极板，通量就是$\varepsilon_0A\dv Et$。
+      位移电流是$\varepsilon_0\pdv{\vb E}t$穿过曲面的通量。取紧挨地面的水平面，电场处处和它垂直，通量是$\varepsilon_0A\dv Et$。
+
+      电场反了向，变化量是$14.0\,\mathrm{kV/m}$，不是零，也不是$7.0\,\mathrm{kV/m}$。
     - |
-      代入数值：
+      电场的平均变化率是
 
       $$
-      \varepsilon_0A\dv Et=8.854\times10^{-12}\times0.020\times1.0\times10^{12}\,\mathrm A\approx0.177\,\mathrm A .
+      \frac{14.0\times10^3}{0.010}\,\mathrm{V/(m\,s)}=1.40\times10^6\,\mathrm{V/(m\,s)} .
       $$
 
-      填 0.177。
+      所以平均的位移电流是
+
+      $$
+      8.854\times10^{-12}\times3600\times1.40\times10^6\,\mathrm A\approx0.0446\,\mathrm A .
+      $$
+
+      填 44.6。
   solution: |
-    两板之间的电场均匀、垂直于极板，所以位移电流是
+    取紧挨地面的水平面。电场从朝下变到朝上，一共变了$14.0\,\mathrm{kV/m}$，用了$0.010\,\mathrm s$。平均的位移电流是
 
     $$
-    \varepsilon_0A\dv Et=8.854\times10^{-12}\times0.020\times1.0\times10^{12}\,\mathrm A\approx0.177\,\mathrm A .
+    \varepsilon_0A\frac{\Delta E}{\Delta t}=8.854\times10^{-12}\times3600\times\frac{14.0\times10^3}{0.010}\,\mathrm A\approx44.6\,\mathrm{mA} .
     $$
 
-    它等于这时导线里给电容器充电的电流。
+    灯管里的电流就从这里来。电线到灯管之间没有电荷跑过去，只有变化的电场。到了灯管里，才由管里的电荷接着往下传。
+
+    整片地分到的电流加起来，也只有家里一支灯管的十分之一左右。摊到一千三百支上，每支只有几十微安，所以要等天黑才看得见它们亮。
 
 - id: p2
   tier: easy

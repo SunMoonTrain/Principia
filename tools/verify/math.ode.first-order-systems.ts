@@ -16,14 +16,24 @@ const matrixOf = (f: (x: number[]) => number[], n: number): number[][] => {
 export const verification: Verification = {
   lesson: 'math.ode.first-order-systems',
   notes: {
-    p1: '由 y″ = 3y′ − 2y 写出右边 (x₁, x₂) ↦ (x₂, 3x₂ − 2x₁)，作用在两个基向量上读出 A 的两列。',
+    p1: '办法一：矩阵由右边 (x, y) ↦ (−y, −x) 作用在基向量上读出，四阶龙格-库塔法从 (40, 46) 积，二分找 x = 0 的时刻，读 y。办法二：k = 1 时的解是双曲函数，x = 40cosh t − 46sinh t，由 tanh t = 40/46 求出 t，代进 y。',
     p2: '在 (1, 1) 处算出速度 (x₁′, x₂′)，斜率是 x₂′/x₁′。',
     p3: '四阶龙格-库塔法积 x₁′ = x₁ + x₂、x₂′ = 3x₁ − x₂，从 (0; 1, 0) 积到 1。',
     p4: '对两个解在 t = 0.3 处用五点差分求导，得 X′ = AX（X 以两个解为列），按行解线性方程组 Xᵀaᵢ = (X′ 的第 i 行)ᵀ；再在 t = −0.7、1.1 处核对 AX = X′。',
   },
   compute() {
     // p1
-    const A1 = matrixOf(([x1, x2]) => [x2, 3 * x2 - 2 * x1], 2);
+    const A1 = matrixOf(([x, y]) => [-y, -x], 2);
+    const fleet = (t: number): number[] => rk4VecAccurate((_, [x, y]) => A1.map((r) => r[0] * x + r[1] * y), 0, [40, 46], t, 2000);
+    let [a, b] = [0, 3];
+    for (let i = 0; i < 60; i++) {
+      const m = (a + b) / 2;
+      if (fleet(m)[0] > 0) a = m;
+      else b = m;
+    }
+    const p1 = fleet((a + b) / 2)[1];
+    const T = Math.atanh(40 / 46);
+    if (Math.abs(p1 - (46 * Math.cosh(T) - 40 * Math.sinh(T))) > 1e-8) throw new Error('p1：两种办法对不上');
 
     // p2
     const [v1, v2] = [1 + 2 * 1, 3 * 1 - 1];
@@ -46,7 +56,7 @@ export const verification: Verification = {
     }
 
     return {
-      p1: { type: 'tuple', value: A1.flat() },
+      p1: { type: 'number', value: p1 },
       p2: { type: 'number', value: p2 },
       p3: { type: 'number', value: p3 },
       p4: { type: 'tuple', value: A4.flat() },

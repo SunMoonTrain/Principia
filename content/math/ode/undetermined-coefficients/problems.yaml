@@ -1,64 +1,122 @@
 - id: p1
   tier: easy
   statement: |
-    用:term[待定系数法]{id="math.ode.method-of-undetermined-coefficients"}（method of undetermined coefficients）求${y''-3y'+2y=4}$的常数特解${y_p=A}$，求$A$。
+    一页习题解答，上半截撕掉了，题目没了。剩下的第一行写着：
+
+    「照本节的定理，设特解是${y_p=x^2(Ax+B)e^{3x}}$，$A$、$B$待定。」
+
+    题目要解的方程是${y''+ay'+by=g(x)}$，$a$、$b$是实常数。这一行没有写错。$a$、$b$各是多少？依次填写。
   answer:
-    type: number
-    value: 2
+    type: tuple
+    value: [-6, 9]
   hints:
     - |
-      常数的导数是$0$，把${y=A}$代进去。
+      多乘的$x^2$是从哪里来的？翻一翻定理，什么时候要乘$x$，什么时候要乘$x^2$？
     - |
-      代入得${2A=4}$。
+      $e^{3x}$说明${k=3}$。多乘的$x^2$说明$3$是二重的特征根（characteristic root）。以$3$为二重根的特征方程是什么？
     - |
-      常数求导是$0$，左边含导数的两项都没有了。方程变成${2A=4}$，所以${A=2}$。
+      定理里的试探解是$x^mQ_n(x)e^{kx}$。对照一下，${k=3}$，${m=2}$，所以$3$是二重的特征根。
 
-      常数试探解行得通，是因为$0$不是特征根。这里的特征根是$1$和$2$。
+      特征方程只能是${(r-3)^2=r^2-6r+9=0}$，所以${a=-6}$，${b=9}$。
   solution: |
-    ${2A=4}$，${A=2}$，填 `2`。
+    试探解是$x^mQ_n(x)e^{kx}$的样子，这里${k=3}$，${m=2}$。所以$3$是二重的特征根，特征方程是${(r-3)^2=0}$。展开得${r^2-6r+9=0}$，所以${a=-6}$，${b=9}$，填 `-6, 9`。
+
+    右边的$g$也看得出样子：它是一次多项式乘$e^{3x}$，只有两个系数不知道。题目撕掉了，左边却能一字不差地补出来。
 
 - id: p2
   tier: easy
   statement: |
-    求${y''+2y=e^x}$形如$Ae^x$的特解里的$A$。（填分数，或保留三位小数）
+    月亮正当头的时候，海边该涨潮还是落潮？1740 年，丹尼尔·伯努利（Daniel Bernoulli）假定海水处处跟得上月亮的引力。照他的想法，月亮当头时海面最高，比平均高$H$。
+
+    设想绕赤道有一圈水道，和大海一样深，约 4 千米。月亮每 12.4 小时推着水面起伏一次。没有月亮，这样的起伏自己来回一次却要 28 小时。水道里某处的水面比平均高出$y$，满足
+
+    $$
+    y''+\omega_0^2y=\omega_0^2H\cos\omega t .
+    $$
+
+    角频率（angular frequency）$\omega_0$对应 28 小时，$\omega$对应 12.4 小时，月亮当头时${\cos\omega t=1}$。求形如$A\cos\omega t$的特解，$A$是$H$的多少倍？（保留两位小数，比平均低记作负）
   answer:
     type: number
-    value: 1/3
-  tolerance: { abs: 0.0005 }
+    value: 1/(1 - (28/12.4)^2)
+  tolerance: { abs: 0.005 }
   hints:
     - |
-      把${y=Ae^x}$代进去，$e^x$求导不变。
+      把$A\cos\omega t$代进去，两边约去$\cos\omega t$。角频率和周期成反比。
     - |
-      代入得${Ae^x+2Ae^x=e^x}$。
+      ${(\omega_0^2-\omega^2)A=\omega_0^2H}$，所以${\frac AH=\frac1{1-(\omega/\omega_0)^2}}$，其中${\frac\omega{\omega_0}=\frac{28}{12.4}}$。
     - |
-      ${(1+2)Ae^x=e^x}$，所以${A=\frac13\approx0.333}$。
+      代入得${(\omega_0^2-\omega^2)A=\omega_0^2H}$，所以${\frac AH=\frac{1}{1-(\omega/\omega_0)^2}}$。
 
-      $1$不是特征方程${r^2+2=0}$的根，所以不用乘$x$。
+      角频率和周期成反比，${\frac{\omega}{\omega_0}=\frac{28}{12.4}\approx2.258}$，平方约是$5.10$。所以${\frac AH\approx\frac1{1-5.10}\approx-0.24}$。
   solution: |
-    ${3A=1}$，${A=\frac13}$，填 `1/3`。
+    把$A\cos\omega t$代进去，得${(\omega_0^2-\omega^2)A=\omega_0^2H}$，
+
+    $$
+    \frac AH=\frac1{1-(\omega/\omega_0)^2}=\frac1{1-(28/12.4)^2}\approx-0.24 ,
+    $$
+
+    填 `-0.24`。
+
+    负号是说，月亮当头时，水道里正好是落潮，退下去的也只有伯努利算的四分之一。月亮推得太急，水还没涌上来，就轮到往回拉了。
+
+    要月亮当头时涨潮，水道得有 20 多千米深。真的大海还有海岸挡着，各地涨潮的时刻差得很多，不能照这条水道去查。可是「月亮在哪里，水就鼓到哪里」这幅图，单凭海的深浅就靠不住。
 
 - id: p3
   tier: medium
   statement: |
-    ${y''-y=e^x}$的右边对应的$1$是特征根，所以特解要写成$Axe^x$。求$A$。
+    1739 年，伦敦钟表匠埃利科特（John Ellicott）放了两只摆钟，背板靠着同一根横木。2 号钟停着，摆一动不动，他只开了 1 号。没有人碰 2 号的摆，它却自己越荡越开。荡到偏开$1^\circ5'$，刚好够让钟起步，2 号就走了起来。
+
+    1 号一摆，横木跟着极轻地晃，2 号摆的悬点也来回晃，最多偏开$\delta$。设 1 号的摆一直照样摆，来回一次 2 秒，阻力不计。2 号的摆从静止开始，摆锤偏开的距离$y$满足
+
+    $$
+    y''+\omega_0^2y=\omega_0^2\delta\cos\omega t .
+    $$
+
+    $\omega$是 1 号摆的角频率，$\omega_0$是 2 号摆自己的。两只钟分开走时，2 号每天比 1 号快 96 秒。
+
+    按这个方程，开始后过多少分钟，2 号的摆头一次荡得最厉害？设摆长 1 米，要在那时刚好荡到$1^\circ5'$，$\delta$是多少毫米？依次填写，第二个数保留两位有效数字。
   answer:
-    type: number
-    value: 1/2
+    type: tuple
+    value: [15, (65/60)*(pi/180)*1000*(1 - (86400/86496)^2)/2]
+  tolerance: { rel: 0.02 }
   hints:
     - |
-      算出$(xe^x)'$和$(xe^x)''$，代进左边。
+      ${\omega\ne\omega_0}$，先求形如$A\cos\omega t$的特解，再加上齐次方程的解，凑成从静止开始。
     - |
-      ${(xe^x)'=(x+1)e^x}$，${(xe^x)''=(x+2)e^x}$。
+      从静止开始的解是${y=\frac{\omega_0^2\delta}{\omega_0^2-\omega^2}(\cos\omega t-\cos\omega_0t)}$。用和差化积，看它的振幅怎样慢慢变。
+
+      快慢之比是${\frac{\omega_0}{\omega}=\frac{86400+96}{86400}}$。
     - |
-      代进左边，
+      特解是${\frac{\omega_0^2\delta}{\omega_0^2-\omega^2}\cos\omega t}$。再配上$\cos\omega_0t$，使${y(0)=y'(0)=0}$，得
 
       $$
-      (Axe^x)''-Axe^x=A(x+2)e^x-Axe^x=2Ae^x .
+      \begin{aligned}
+      y&=\frac{\omega_0^2\delta}{\omega_0^2-\omega^2}(\cos\omega t-\cos\omega_0t)\\
+      &=\frac{2\omega_0^2\delta}{\omega_0^2-\omega^2}\sin\frac{(\omega_0-\omega)t}2\sin\frac{(\omega_0+\omega)t}2 .
+      \end{aligned}
       $$
 
-      它要等于$e^x$，所以${A=\frac12}$，特解是$\frac12xe^x$。含$x$的两项抵消了，正因为$1$是特征根。
+      前一个正弦变得很慢，管振幅。它头一次到$1$，是在${(\omega_0-\omega)t=\pi}$时。
+
+      1 号的摆来回一次 2 秒，${\omega=\pi}$弧度每秒，所以${\omega_0-\omega=\frac{96}{86400}\pi=\frac\pi{900}}$弧度每秒。于是${t=900}$秒，就是 15 分钟。
+
+      这时的振幅是${\frac{2\delta}{1-(\omega/\omega_0)^2}}$。${\frac\omega{\omega_0}=\frac{86400}{86496}}$，分母约是$0.00222$，所以振幅约是$901\delta$。
+
+      1 米长的摆偏开$1^\circ5'$，摆锤移开约$18.9$毫米。所以${\delta\approx\frac{18.9}{901}\approx0.021}$毫米。
   solution: |
-    代入得${2Ae^x=e^x}$，${A=\frac12}$，填 `1/2`。
+    从静止开始的解是
+
+    $$
+    y=\frac{\omega_0^2\delta}{\omega_0^2-\omega^2}(\cos\omega t-\cos\omega_0t) .
+    $$
+
+    两个余弦差得最开，要等${(\omega_0-\omega)t=\pi}$。${\omega=\pi}$弧度每秒，${\omega_0-\omega=\frac{96}{86400}\pi}$弧度每秒，所以${t=900}$秒，就是 15 分钟。
+
+    那时的振幅是${\frac{2\delta}{1-(\omega/\omega_0)^2}\approx901\delta}$。$1^\circ5'$对应摆锤移开$18.9$毫米，所以${\delta\approx0.021}$毫米，填 `15, 0.021`。
+
+    悬点只要晃开一根头发丝的三分之一，二十来斤的摆就自己荡了起来。两只钟节奏相近，每次推的一点点就攒了九百倍。
+
+    埃利科特记下的时间，一次是 16 分 20 秒，一次是 17 分 40 秒，和 15 分钟差得不远。他还发现，改动摆长，两个摆此消彼长的周期就跟着变。两只钟要是分毫不差，那就是:term[共振]{id="math.ode.resonance"}（resonance），没有阻力时会一直攒下去。
 
 - id: p4
   tier: medium

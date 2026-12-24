@@ -1,34 +1,42 @@
 - id: p1
   tier: easy
   statement: |
-    水银的密度是$1.36\times10^4\,\mathrm{kg/m^3}$，声波里要用的绝热体积模量约为$2.85\times10^{10}\,\mathrm{Pa}$。求水银中的声速，结果保留三位有效数字。
+    1826 年秋天的一个夜里，科拉东（Jean-Daniel Colladon）坐在日内瓦湖的一条船上，听水下的钟声。对岸的船敲响水里的钟，同时点燃火药。两条船相距$13487\,\mathrm m$，他看见闪光以后$9.4\,\mathrm s$，钟声从水里传到。
+
+    他想知道的是，水有多难压缩。水的密度取$1.00\times10^3\,\mathrm{kg/m^3}$，体积模量由钟声求出来。
+
+    把两条船之间的水想成装在一根同样长的硬管子里，管子不会变粗。给它再加一个大气压，即$1.013\times10^5\,\mathrm{Pa}$，这段水柱会短多少米？结果保留三位有效数字。
   answer:
     type: number
-    value: sqrt(2.85e10/1.36e4)
+    value: 1.013e5*9.4^2/(1.00e3*13487)
     unit: |
-      $\mathrm{m/s}$
+      $\mathrm m$
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      声速由流体的哪两个量决定？
+      闪光几乎不花时间，所以声速马上算得出来。声速又和体积模量有什么关系？
     - |
-      ${v=\sqrt{K/\rho_0}}$，$K$取绝热体积模量。
+      ${K=\rho_0v^2}$，${v=\frac{13487}{9.4}\,\mathrm{m/s}}$。管子不变粗，长度缩短的比例就是体积缩小的比例，等于压强的变化除以$K$。
     - |
-      代入题给的数，
+      ${v\approx1435\,\mathrm{m/s}}$，${K\approx2.06\times10^9\,\mathrm{Pa}}$。
 
       $$
-      v=\sqrt{\frac{2.85\times10^{10}}{1.36\times10^4}}\,\mathrm{m/s}\approx1.45\times10^3\,\mathrm{m/s} .
+      \frac{1.013\times10^5}{2.06\times10^9}\times13487\,\mathrm m\approx0.664\,\mathrm m .
       $$
 
-      填 1450。
+      填 0.664。
   solution: |
-    由${v=\sqrt{K/\rho_0}}$，
+    光走 13 千米不到万分之一秒，所以声速是${v=\frac{13487}{9.4}\,\mathrm{m/s}\approx1435\,\mathrm{m/s}}$。由${v=\sqrt{K/\rho_0}}$，
 
     $$
-    v=\sqrt{\frac{2.85\times10^{10}}{1.36\times10^4}}\,\mathrm{m/s}\approx1.45\times10^3\,\mathrm{m/s} .
+    K=\rho_0v^2\approx2.06\times10^9\,\mathrm{Pa} .
     $$
 
-    水银的体积模量约是水的 13 倍，密度约是水的 14 倍，两者几乎抵消。所以水银里的声速和水里差不多。
+    管子不变粗，长度缩短的比例等于体积缩小的比例，也就是${\frac{1.013\times10^5}K\approx4.92\times10^{-5}}$。乘上$13487\,\mathrm m$，约短$0.664\,\mathrm m$。
+
+    十三千多米长的水，加一个大气压，才短了一条胳膊那么长。直接去量很难，听一声钟却听得出来。
+
+    科拉东和斯图姆（Charles Sturm）也在实验室里直接压过水，得到的比例是百万分之四十九左右。两个办法对上了，声速的公式也就在水里站住了脚。
 
 - id: p2
   tier: easy
@@ -112,36 +120,40 @@
 - id: p4
   tier: medium
   statement: |
-    $20\,^\circ\mathrm C$的空气里传着频率为$500\,\mathrm{Hz}$的简谐声波，压强变化的振幅是$0.30\,\mathrm{Pa}$。空气的密度取$1.20\,\mathrm{kg/m^3}$，声速取$343\,\mathrm{m/s}$。
+    1883 年 8 月 27 日，喀拉喀托火山（Krakatoa）大爆发，一阵气压的起伏从那里传遍全球，绕着地球转了好几圈。同一支气压计先后记下两次从同一边传来的起伏，平均隔 36.4 小时。地球一圈按$4.00\times10^4\,\mathrm{km}$算。
 
-    求空气层位移的振幅，以$\mu\mathrm m$为单位，结果保留三位有效数字。
+    它经过欧洲时，那里没有人听见什么。设它让气压一下子升高$100\,\mathrm{Pa}$，保持 10 分钟，又一下子回到原样，把它当作水平传播的小振幅声波。空气的密度取$1.20\,\mathrm{kg/m^3}$。
+
+    先猜一猜，这 10 分钟里，那里的空气被往前推了几毫米、几厘米，还是更多？再算，以米为单位，结果保留三位有效数字。
   answer:
     type: number
-    value: 0.30/(1.20*343*2*pi*500)*1e6
+    value: 100*600/(1.20*(4.00e7/(36.4*3600)))
     unit: |
-      $\mu\mathrm m$
+      $\mathrm m$
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      压强变化的振幅和位移的振幅是什么关系？
+      气压升高的那一段空气，此刻有多长？它被压短了多少？
     - |
-      压强变化的振幅是$KkA$。由${K=\rho_0v^2}$和${k=\frac\omega v}$，它等于$\rho_0v\omega A$。
+      波速${v=\frac{4.00\times10^7}{36.4\times3600}\,\mathrm{m/s}\approx305\,\mathrm{m/s}}$，10 分钟走过的一段长$vt$。由${p-p_0=-K\xi_x}$，这一段缩短的比例是$\frac{100\,\mathrm{Pa}}K$，${K=\rho_0v^2}$。
     - |
-      解出$A$，代入${\omega=2\pi\times500\,\mathrm{rad/s}}$：
+      ${K\approx1.12\times10^5\,\mathrm{Pa}}$，缩短的比例约是$8.94\times10^{-4}$。这一段长${305.3\times600\,\mathrm m\approx1.83\times10^5\,\mathrm m}$。
 
-      $$
-      A=\frac{0.30}{1.20\times343\times2\pi\times500}\,\mathrm m\approx2.32\times10^{-7}\,\mathrm m .
-      $$
-
-      也就是$0.232\,\mu\mathrm m$，填 0.232。
+      两者相乘，约$164\,\mathrm m$，填 164。
   solution: |
-    压强变化的振幅是${KkA=\rho_0v\omega A}$，所以
+    波速是
 
     $$
-    A=\frac{0.30}{1.20\times343\times2\pi\times500}\,\mathrm m\approx2.32\times10^{-7}\,\mathrm m=0.232\,\mu\mathrm m .
+    v=\frac{4.00\times10^7}{36.4\times3600}\,\mathrm{m/s}\approx305.3\,\mathrm{m/s} ,
     $$
 
-    这时$|\xi_x|$最大是${kA=\frac{0.30\,\mathrm{Pa}}{\rho_0v^2}\approx2\times10^{-6}}$，小振幅的条件满足得很好。
+    体积模量是${K=\rho_0v^2\approx1.12\times10^5\,\mathrm{Pa}}$。
+
+    气压升高的一段空气长${vt\approx1.83\times10^5\,\mathrm m}$。由${p-p_0=-K\xi_x}$，它缩短的比例是${\frac{100}{1.12\times10^5}\approx8.94\times10^{-4}}$，共缩短约$164\,\mathrm m$。
+
+    这一段前头的空气还没有动。一处的空气从波到来到波走过，就要往前挪这么多，才填得上缩短的一截。所以那里的空气被推了约$164\,\mathrm m$。
+
+    气压只变了千分之一，挪动的速度也不到每秒$0.3\,\mathrm m$，比散步慢得多，很难觉出来。可是推了整整 10 分钟，积起来就有一百多米。真的起伏后面跟着一段低气压，又把空气拉回去。
 
 - id: p5
   tier: hard

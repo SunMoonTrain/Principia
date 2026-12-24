@@ -1,6 +1,6 @@
 // 独立验算 physics.oscillations-waves.waves-in-3d 的 p1–p4（简单题、中等题）。
 // 两套算法：一是讲解里的 λ = 2π/|k|、球面波振幅按 1/r、强度 P/(4πr²)；二是不用这些式子，直接对 ψ 做数值计算：
-// 沿波矢方向二分出相邻两个波峰量波长，用相位的数值梯度定传播方向，用中心差分检查球面波满足三维波动方程，
+// 沿波矢方向二分出相邻两个波峰量波长，直接求平面波的浪头扫到各点的时刻、二分反解方向和速度，用中心差分检查球面波满足三维波动方程，
 // 把均匀的强度在球面上数值积分（∮ I dA = P）反求强度。选择题用具体的例子逐条核对。
 // 单独运行：npx tsx tools/verify/physics.oscillations-waves.waves-in-3d.ts
 
@@ -31,7 +31,7 @@ export const verification: Verification = {
   notes: {
     p1: '|k| = 5，λ = 2π/5；和沿 (3, 4, 0)/5 方向二分出 t = 0 时相邻两个波峰、量间距核对。',
     p2: 'A ψ 沿垂直于 k 的 (4, −3, 0) 方向不变，波阵面垂直于 k（对）；B f(r − vt)/r 的振幅在 r = 1、2 处之比是 2，不是 4（错）；C k = (3, 4, 0) 和 z 轴垂直（错）；D 弦上的行波，振幅加倍、时间平均的能流变为 4 倍（对）；E 1/r 在 r = 1、2、4 处每走一步减小 0.5、0.25，越远减小得越慢（错）。另用中心差分核对 f(r − vt)/r 满足三维波动方程。',
-    p3: 'λ = 2π/3，cos γ = 1/3；和沿 k 的方向量相邻波峰的间距、由相位的数值梯度求传播方向再算和 z 轴的夹角核对。',
+    p3: 'tan φ = 7/10，v = 270/√(7² + 10²)；和直接数波峰核对：给定方向 φ、速度 c 的平面波，二分求同一道浪头到 A、B、C 的时刻；先对 c 二分使到 B 晚 7.0 s，再对 φ 二分使到 C 晚 10.0 s。',
     p4: 'I = P/(4πr²)；和把均匀的强度 I 在半径 5 m 的球面上做二重数值积分（r² sin θ dθ dφ），由 ∮ I dA = P 反求 I 核对。',
   },
   compute() {
@@ -57,23 +57,16 @@ export const verification: Verification = {
     const optE = drops[1] > drops[0];
     const p2 = chosen([optA, optB, optC, optD, optE]);
 
-    // p3（m，度）
-    const k3: V3 = [2, 2, 1];
-    const psi3 = (r: V3) => Math.cos(-(k3[0] * r[0] + k3[1] * r[1] + k3[2] * r[2]));
-    // 相位 θ = −k·r 的数值梯度
-    const phase = (r: V3) => -(k3[0] * r[0] + k3[1] * r[1] + k3[2] * r[2]);
-    const h = 1e-5;
-    const grad: V3 = [0, 1, 2].map((i) => {
-      const a: V3 = [0.3, -0.2, 0.5];
-      const b: V3 = [0.3, -0.2, 0.5];
-      a[i] += h;
-      b[i] -= h;
-      return -(phase(a) - phase(b)) / (2 * h); // 传播方向沿 −∇θ
-    }) as V3;
-    const dir: V3 = [grad[0] / norm(grad), grad[1] / norm(grad), grad[2] / norm(grad)];
-    const lam3 = crestSpacingAlong(psi3, dir, 5);
-    const ang = (Math.acos(dir[2]) * 180) / Math.PI;
-    const p3: number[] = [agree(lam3, (2 * Math.PI) / norm(k3), 'p3 波长', 1e-8), agree(ang, (Math.acos(1 / 3) * 180) / Math.PI, 'p3 和 z 轴的夹角', 1e-9)];
+    // p3（度，m/s）
+    const D = 270;
+    // 浪头在 t 时刻是直线 sin φ·x + cos φ·y = ct（x 朝东、y 朝北）；二分求它扫到某点的时刻
+    const hit = (phi: number, c: number, x: number, y: number) => bisect((t) => c * t - (Math.sin(phi) * x + Math.cos(phi) * y), -1000, 1000);
+    const cFor = (phi: number) => bisect((c) => hit(phi, c, D, 0) - hit(phi, c, 0, 0) - 7.0, 1, 100);
+    const phiNum = bisect((phi) => hit(phi, cFor(phi), 0, D) - hit(phi, cFor(phi), 0, 0) - 10.0, 0.2, 1.4);
+    const p3: number[] = [
+      agree((phiNum * 180) / Math.PI, (Math.atan(0.7) * 180) / Math.PI, 'p3 方向', 1e-9),
+      agree(cFor(phiNum), D / Math.hypot(7, 10), 'p3 速度', 1e-9),
+    ];
 
     // p4（mW/m²）
     const R = 5;

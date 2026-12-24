@@ -3404,6 +3404,10 @@ math.analysis.completeness:
     - `em-waves`讲解开头和`hamiltons-equations`第 5 题解答，韦伯和科尔劳施的实验由「1856 年做」改成「1856 年公布」（实验 1854 年前后就做了）。
     - `taylor-polynomial`第 1 题里格雷果里写错的系数 3233/181440，原文网页打不开，两处搜索摘要对得上。
     - 正确选项：光学 A 15、B 12、C 12、D 13、E 11，分析力学 A 12、B 8、C 13、D 6、E 10，牛顿力学 A 19、B 25、C 20、D 22、E 23，收尾配平时管。
+  - 换题第七到十一波的五组（2026-12-24，sw701、sw1003、sw1004、sw1103、sw1107）：电磁学、数学分析、常微分方程、狭义相对论、振动与波，19 节 50 道，试做评「一般」的都改完复试。
+    - `nonlinear-oscillators`第 8 题（1645 年里乔利数摆）是复试会话整题重写的，没有再请别的会话试做，主会话另算过三个数。
+    - `integrable-functions`、`relativistic-doppler`、`relativistic-action`讲解各改了一句，指向换掉的题的话跟着改。
+    - 正确选项：数学分析 A 9、B 7、C 17、D 12、E 18，狭义相对论 A 8、B 12、C 8、D 13、E 8，振动与波 A 9、B 12、C 12、D 10、E 14，收尾配平时管。
 - 批次 31、32（2026-12-23 你定的范围，两批同时写）：
   - 批次 31：量子力学剩下的 27 节、热学剩下的 3 节；批次 32：微分几何剩下的 15 节、广义相对论剩下的 18 节。四份决定稿在 `docs/decisions/batch-31-*.md`、`batch-32-*.md`，各由没参与起草的会话核过一遍，共改了 74 处；你当天都照推荐批了。
   - 新建八节（写成 `written` 以后撤不回），全站 726 节：量子力学 `composite-systems`「两个系统合起来」、`bloch-electrons`「能带中的电子与有效质量」、`spin-orbit-coupling`「自旋-轨道耦合」，热学 `white-dwarfs`「白矮星与钱德拉塞卡极限」，微分几何 `tensor-covariant-derivative`「张量的协变导数」、`integration-on-manifolds`「定向与流形上的积分」，广义相对论 `gravitational-wave-sources`「引力波的产生与双星并合」、`gravitational-lensing`「引力透镜」。批次 31 变成 34 节、8 波，批次 32 变成 37 节、14 波。
