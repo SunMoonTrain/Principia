@@ -58,11 +58,11 @@ export const verification: Verification = {
     }
     if (!(smallest > 90)) throw new Error('p3：找到了不是钝角的夹角');
     const drawings = [
-      [120, 120, 120],
       [90, 130, 140],
-      [100, 110, 150],
-      [95, 100, 165],
+      [120, 120, 120],
       [80, 140, 140],
+      [95, 100, 165],
+      [100, 110, 150],
     ];
     const possible = drawings.map((d) => {
       if (d[0] + d[1] + d[2] !== 360) throw new Error('p3：三个角加起来不是 360 度');

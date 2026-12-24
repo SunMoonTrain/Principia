@@ -42,8 +42,8 @@ export const verification: Verification = {
       [{ k: 1, c: 1 }, { k: 1, c: 1 }],
       [null, { k: 1, c: 0 }],
       [null, { k: 1 / 4, c: 0 }],
-      [{ k: 4, c: 0 }, { k: 1, c: 0 }],
       [{ k: 4, c: 0 }, { k: 4 / 9, c: 0 }],
+      [{ k: 4, c: 0 }, { k: 1, c: 0 }],
     ];
     const excursion = (s: Side, E: number): number => {
       if (!s) return 0;

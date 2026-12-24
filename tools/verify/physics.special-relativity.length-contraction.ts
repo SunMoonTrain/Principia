@@ -40,9 +40,9 @@ export const verification: Verification = {
     const hitInB = fires.some((f) => f.x >= -1 && f.x <= 0);
     // 甲船的参考系里：乙船以 −v 运动，船尾在 0，船头伸到 −1/γ；炮在 −1
     const hitInA = speeds.some((v) => restPoint(-v, 1, -1).x <= -1);
-    const A2 = hitInB;
+    const A2 = !hitInA && !hitInB;
     const B2 = hitInB && !hitInA;
-    const C2 = !hitInA && !hitInB;
+    const C2 = hitInB;
     const D2 = speeds.some((v) => Math.abs(restPoint(v, 1, -1).x) >= 1);
     // 炮响时甲的船头在 S 里的位置是 v·t，乙的船尾在 0
     const E2 = fires.every((f) => f.t < 0 && f.v * f.t < 0);

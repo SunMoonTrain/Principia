@@ -67,10 +67,10 @@ export const verification: Verification = {
     const cone = Array.from({ length: 12 }, (_, i) => ring(1 - i / 12, i / 12));
     const fields: ((r: Vec) => number)[] = [
       ([, , z]) => Math.abs(z),
-      ([x, y]) => Math.log(Math.hypot(x, y)),
       (r) => cone.reduce((acc, f) => acc + f(r) / 12, 0),
-      (r) => -1 / Math.hypot(...r),
+      ([x, y]) => Math.log(Math.hypot(x, y)),
       ring(1, 0),
+      (r) => -1 / Math.hypot(...r),
     ];
     /** [L_z, p_x, p_z, L_x] 的变化率 */
     const change = (V: (r: Vec) => number, r: Vec): Vec => {
@@ -88,7 +88,7 @@ export const verification: Verification = {
         return never[0] && !never[1] && !never[2] && !never[3];
       }),
     );
-    for (const V of [fields[2], fields[4]]) {
+    for (const V of [fields[1], fields[3]]) {
       const sys: System = { masses: [1], positions: (q) => [q], potential: V };
       const y0 = [3, 0, 0.8, -0.2, 0.35, 0.15];
       const y1 = integrateTo(systemDerivative(sys), y0, 0, 3, 2e-2);

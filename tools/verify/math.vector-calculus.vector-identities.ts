@@ -36,8 +36,8 @@ export const verification: Verification = {
       const darkest = grid.reduce((a, b) => (seen(b) < seen(a) ? b : a));
       const negative = (x: number): number => 1 - photo(x) + c * lap(x);
       const ok = [
-        seen(3.5) > photo(3.5) + 1e-5, // A：过渡带正中间更亮
-        darkest > 0 && darkest < 1 && seen(darkest) < 0.2 - 1e-5, // B
+        darkest > 0 && darkest < 1 && seen(darkest) < 0.2 - 1e-5, // A
+        seen(3.5) > photo(3.5) + 1e-5, // B：过渡带正中间更亮
         grid.filter((x) => x > 0 && x < 7).every((x) => seen(x) > photo(x) + 1e-9), // C
         brightest > 6 && brightest < 7 && seen(brightest) > 0.8 + 1e-5, // D
         negative(brightest) > 1 - photo(7) + 1e-5, // E：底片上，原来亮线的位置仍比旁边的平区更亮

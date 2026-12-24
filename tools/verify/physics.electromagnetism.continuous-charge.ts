@@ -48,8 +48,8 @@ export const verification: Verification = {
     const layouts: Charge[][] = [
       ringCharges(Q, R, 3600, Math.PI / 2, (3 * Math.PI) / 2),
       [...ringCharges((2 * Q) / 3, R, 1800, Math.PI / 2, (3 * Math.PI) / 2), ...ringCharges(Q / 3, R, 1800, -Math.PI / 2, Math.PI / 2)],
-      beads([0, 90, 180, 270], [1, 1, 2, 2]),
       beads([0, 120, 240], [1, 1, 1]),
+      beads([0, 90, 180, 270], [1, 1, 2, 2]),
       beads(five, [1, 1, 1, 1, 1]),
     ];
     const pass = layouts.map((cs) => norm(sub(fieldAt(cs, P, K8988), E0)) < 1e-9 * scaleE);

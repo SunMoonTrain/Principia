@@ -169,8 +169,8 @@ function p4Model(above: number): { capped: (y: number) => number; probs: number[
     capped: (y) => share((x) => Math.min(x, 3.6) <= y),
     probs: [
       share((x) => Math.min(x, 3.6) === 3.6),
-      share((x) => x >= 3.6),
       share((x) => x === 3.6),
+      share((x) => x >= 3.6),
       share((x) => x > 3.6),
       share((x) => x > 1 && x < 3.6),
     ],
@@ -196,7 +196,7 @@ export const verification: Verification = {
     p4:
       '甲：由 F_Y 和它的左极限用分数算，P(Y=3.6) = 1 − 0.36 = 0.64 = P(X≥3.6)，P(1<X<3.6) = 0.36 − 0.1 = 0.26。' +
       '乙：造两个真实强度 X（量程以上的 0.64 全在 3.6，或者全在 20000），先核对两者的 min(X, 3.6) 的分布函数都是题面的 F_Y，' +
-      '再数样本点看五个等式在两个模型里各成不成立；「一定对」就是两个都成立（A、B 另有甲的推导）。',
+      '再数样本点看五个等式在两个模型里各成不成立；「一定对」就是两个都成立（A、C 另有甲的推导）。',
   },
   compute() {
     // ---- p1 ----

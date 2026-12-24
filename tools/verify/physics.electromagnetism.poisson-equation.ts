@@ -30,7 +30,7 @@ function slopeAtZero(rho0: number, d: number, N: number): number {
 export const verification: Verification = {
   lesson: 'physics.electromagnetism.poisson-equation',
   notes: {
-    p1: '表里中间三个点的二阶差都是 −62.5 V，φ″ = −62.5/0.005²，ρ = −ε₀φ″，除以 e 再换成每立方厘米多出的正离子数，用分子数 5.0e15 去除，以万为单位；和用高斯定律核对：由头两格、末两格的电势差求出 x = 0.25 cm、1.75 cm 两处的电场，取两底面在这两处的柱体，电通量之差乘 ε₀ 再除以体积。另外核对这张表正是 −500(1 − x/2)²，即电场从边缘起和距离成正比。',
+    p1: '表里中间三个点的二阶差都是 −62.5 V，φ″ = −62.5/0.005²，ρ = −ε₀φ″，除以 e 再换成每立方厘米多出的正离子数，用分子数 5.0e15 去除；和用高斯定律核对：由头两格、末两格的电势差求出 x = 0.25 cm、1.75 cm 两处的电场，取两底面在这两处的柱体，电通量之差乘 ε₀ 再除以体积。另外核对这张表正是 −500(1 − x/2)²，即电场从边缘起和距离成正比。',
     p2: '在 (0.3, 0.7, −0.5)、(1.1, −0.4, 0.9) 两点用中心差分求拉普拉斯算子：A、C、D 为零（对）；B 是 6（反例）；E 是 2/r⁴（反例）。',
     p3: '解析解 φ = ρ₀x(d − x)/(2ε₀)，x = 0 处 E_x = −ρ₀d/(2ε₀)，板面朝向电荷一侧 σ = ε₀E_x；和用有限差分（4000 个内点、追赶法）解一维泊松方程、由 x = 0 处的斜率求 σ 核对。',
     p4: '由泊松方程得电荷密度 ρ = −ε₀φ/λ²，加上中心的 q，积到 r = λ：1 − (1 − 2/e) = 2/e；和用高斯定律由 r = λ 处的电场（中心差分求 −dφ/dr）求包住的总电荷核对。',
@@ -44,8 +44,8 @@ export const verification: Verification = {
     const second = [1, 2, 3].map((i) => (table[i - 1] - 2 * table[i] + table[i + 1]) / (h1 * h1));
     check(second.every((v) => Math.abs(v - second[0]) < 1e-3), 'p1：三个点的二阶差相同');
     const E1 = (i: number) => -(table[i + 1] - table[i]) / h1; // 第 i 格正中的电场
-    const perWan = (rho: number) => 5.0e15 / (rho / e1 / 1e6) / 1e4; // 每多少万个分子多出一个正离子
-    const p1 = agree(perWan((EPS0 * (E1(3) - E1(0))) / (3 * h1)), perWan(-EPS0 * second[1]), 'p1', 1e-9);
+    const perIon = (rho: number) => 5.0e15 / (rho / e1 / 1e6); // 每多少个分子多出一个正离子
+    const p1 = agree(perIon((EPS0 * (E1(3) - E1(0))) / (3 * h1)), perIon(-EPS0 * second[1]), 'p1', 1e-9);
 
     // p2
     const r = ([x, y, z]: V3) => Math.hypot(x, y, z);

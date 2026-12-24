@@ -101,7 +101,7 @@ export const verification: Verification = {
       (sg) => (0.06 + sg * Math.sqrt(0.06 ** 2 - 4 * I1 * Mgl * Math.cos(Math.PI / 6))) / (2 * I1 * Math.cos(Math.PI / 6)),
     );
     const p2 = chosen(
-      [-5, 2, 10, 100, 50].map((rate) => {
+      [-5, 2, 10, 50, 100].map((rate) => {
         const y0 = topState(I1, I3, Math.PI / 6, rate, 0, 300);
         const up = tiltAcceleration(f2, y0) > 0;
         const later = integrateTo(f2, y0, 0, 5e-4, 1e-6);

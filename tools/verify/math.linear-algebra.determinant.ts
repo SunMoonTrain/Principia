@@ -19,8 +19,8 @@ export const verification: Verification = {
     // p1
     const rules: ((x: number, y: number) => Vec)[] = [
       (x, y) => [-x, -y],
-      (x, y) => [x, -y],
       (x, y) => [-y, x],
+      (x, y) => [x, -y],
       (x, y) => [-x + y, -x - y],
       (x, y) => [2 * x + 3 * y, x + y],
     ];
@@ -46,13 +46,13 @@ export const verification: Verification = {
     const fib = [1, 1];
     while (fib.length < 9) fib.push(fib[fib.length - 1] + fib[fib.length - 2]);
     const sets = [
-      Array.from({ length: 30 }, (_, n) => n)
-        .filter(isPrime)
-        .slice(0, 9),
+      nine((i) => 2 ** i),
       fib,
       nine((i) => (i + 1) ** 2),
       nine((i) => (i === 8 ? 10 : i + 1)),
-      nine((i) => 2 ** i),
+      Array.from({ length: 30 }, (_, n) => n)
+        .filter(isPrime)
+        .slice(0, 9),
     ];
     const p2 = sets.flatMap((m, i) => {
       const [l, r] = sides(m);

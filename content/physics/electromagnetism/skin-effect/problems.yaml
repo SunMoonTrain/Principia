@@ -59,35 +59,41 @@
       - |
         一个湖，湖水的电导率是海水的百分之一。同一频率的电波，在湖水里的趋肤深度是海水里的 100 倍
       - |
-        很厚的铜板里通着交流电。同一时刻，各个深度的电流都朝同一个方向，只是越深越弱
+        在良导体里，磁场的能量比电场的能量多得多
       - |
         铜线的半径比趋肤深度大得多。换成直径加倍的铜线，交流电阻就变成原来的约$\frac14$
       - |
         $50\,\mathrm{Hz}$的电磁波在铜里，波峰每秒只前进约$3\,\mathrm m$，和人慢跑差不多
       - |
-        在良导体里，磁场的能量比电场的能量多得多
-    value: [4, 5]
+        很厚的铜板里通着交流电。同一时刻，各个深度的电流都朝同一个方向，只是越深越弱
+    value: [2, 4]
   hints:
     - |
-      A、C 各要看清是和谁的几次方成比例。B、D 看波的式子里管相位的那一部分。E 看磁场和电场的振幅之比。
+      A、C 各要看清是和谁的几次方成比例。B 看磁场和电场的振幅之比。D、E 看波的式子里管相位的那一部分。
     - |
-      B：电流密度（current density）和电场成正比，按$e^{-z/\delta}\cos\bigl(\omega t-\frac z\delta\bigr)$变。看${z=\pi\delta}$处。
+      B：磁场和电场的能量密度（energy density），一个是$\frac{B^2}{2\mu}$，一个是$\frac{\varepsilon E^2}2$。
 
       D：波峰的速度是$\frac\omega k$，良导体里${k\approx\frac1\delta}$。
 
-      E：磁场和电场的能量密度（energy density），一个是$\frac{B^2}{2\mu}$，一个是$\frac{\varepsilon E^2}2$。
+      E：电流密度（current density）和电场成正比，按$e^{-z/\delta}\cos\bigl(\omega t-\frac z\delta\bigr)$变。看${z=\pi\delta}$处。
     - |
-      A 错：$\delta$和$\frac1{\sqrt\sigma}$成正比，只有 10 倍。B 错：深$\pi\delta$处，相位差了$\pi$，电流和表面的正好反向。
+      A 错：$\delta$和$\frac1{\sqrt\sigma}$成正比，只有 10 倍。B 对：两种能量密度之比是$\frac{\sigma}{\varepsilon\omega}$，良导体里远大于 1。
 
       C 错：导电的截面约是$2\pi a\delta$，直径加倍，它只加倍，电阻减半。D 对：${\frac\omega k\approx\omega\delta\approx2.9\,\mathrm{m/s}}$。
 
-      E 对：两种能量密度之比是$\frac{\sigma}{\varepsilon\omega}$，良导体里远大于 1。所以选 D、E。
+      E 错：深$\pi\delta$处，相位差了$\pi$，电流和表面的正好反向。所以选 B、D。
   solution: |
-    选 D、E。
+    选 B、D。
 
     A 错：${\delta=\sqrt{\frac{2}{\mu\sigma\omega}}}$，电导率变成百分之一，$\delta$只变成 10 倍。
 
-    B 错：电流密度和电场成正比，按$e^{-z/\delta}\cos\bigl(\omega t-\frac z\delta\bigr)$变。深$\pi\delta$处，相位比表面落后半个周期，电流的方向始终和表面相反。那里只剩表面的约$4\%$，可是确实在倒着流。
+    B 对：振幅之比满足${\frac{B_0^2}{E_0^2}=\frac{\mu\sigma}\omega}$，所以磁场和电场的能量密度之比是
+
+    $$
+    \frac{B_0^2/\mu}{\varepsilon E_0^2}=\frac{\sigma}{\varepsilon\omega} .
+    $$
+
+    良导体里，这个数远大于 1。
 
     C 错：电流只在表面厚$\delta$的一层里，截面积约是$2\pi a\delta$。直径加倍，它只加倍，交流电阻变成约一半。直流时才是$\frac14$。
 
@@ -99,13 +105,7 @@
 
     同样的波在空气里，一秒能绕地球七圈半。
 
-    E 对：振幅之比满足${\frac{B_0^2}{E_0^2}=\frac{\mu\sigma}\omega}$，所以磁场和电场的能量密度之比是
-
-    $$
-    \frac{B_0^2/\mu}{\varepsilon E_0^2}=\frac{\sigma}{\varepsilon\omega} .
-    $$
-
-    良导体里，这个数远大于 1。
+    E 错：电流密度和电场成正比，按$e^{-z/\delta}\cos\bigl(\omega t-\frac z\delta\bigr)$变。深$\pi\delta$处，相位比表面落后半个周期，电流的方向始终和表面相反。那里只剩表面的约$4\%$，可是确实在倒着流。
 
 - id: p3
   tier: medium
