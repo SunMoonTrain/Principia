@@ -5,8 +5,9 @@
 // 数值题每题走两三条路，都对上才交出答案：
 //   甲：手推的原函数代上下限，用有理数（BigInt 分子分母）算，不经浮点；
 //   乙：直接对密度做数值积分（复合辛普森，在密度的间断点、折点处分段），不用甲的原函数；
-//   丙：照题意造出随机变量再数：p1、p4 的 Ω 取 (0, 1) 里 N 个等距的中点、等可能，数事件里的样本点、求平均；
-//       p3 用固定种子的伪随机数一次次地抹掉尾数、四舍五入，看总数。
+//   丙：照题意造出随机变量再数：p1 的 Ω 取 (0, 1) 里 N 个等距的中点、等可能，数事件里的样本点；
+//       p3 用固定种子的伪随机数一次次地抹掉尾数、四舍五入，看总数；
+//       p4 不用题面给的密度，直接在空间里取随机方向，量两条垂线的夹角。
 // 选择题 p2 逐个选项数值地查「处处非负」和「积分为 1」：非负在支撑上的细格点上查，
 // 积分对有限区间用辛普森，对 [c, +∞) 换元 x = c/t 变成 (0, 1] 上的积分再用中点公式，
 // 并核对截断积分 ∫_c^R 随 R 增大单调地趋于同一个值。
@@ -171,7 +172,7 @@ function rng(seed: number): () => number {
   };
 }
 
-// ---- p4：[-1,2] 上均匀分布，求 E(|X|) ----
+// ---- p4：彗星轨道面和地球轨道面的夹角，密度 c·sin x（0 ≤ x ≤ π/2），求 P(X < 45°) 和平均夹角（度） ----
 
 export const verification: Verification = {
   lesson: 'math.probability.continuous-distributions',
@@ -189,8 +190,10 @@ export const verification: Verification = {
       '乙：不用公式，对密度数值积分求期望、方差，再算一遍。' +
       '丙：固定种子照题意模拟：115 万次抹掉的点数加起来约 574；四舍五入的总误差模拟 60 轮，均方根和甲相差在 4 个标准误以内。',
     p4:
-      '甲：密度 1/3，E(|X|) = (1/3)(∫_{−1}^0(−x)dx + ∫_0^2 x dx) = (1/3)(½ + 2) = 5/6，用分数算。' +
-      '乙：|x|/3 在 [−1,0]、[0,2] 上分段做辛普森。丙：X = −1 + 3ω，Ω 取 (0,1) 里 20 万个中点，求 |X| 的平均。三者差不过 1e-6。',
+      '甲：原函数 −cos x、sin x − x·cos x 代上下限，c = 1，P(X < π/4) = 1 − √2/2，E(X) = 1 弧度 = 180/π 度；两个原函数用差商核过。' +
+      '乙：不用原函数，对 sin x、x·sin x 做辛普森，先求 c 再求概率和期望。' +
+      '丙：不用题面的密度，固定种子在立方体里取点、舍掉球外的，得 200 万个均匀的方向，直接量它和竖直轴的锐角，数小于 45° 的比例、求平均，和甲相差在 4 个标准误以内。' +
+      '解答里的数也核了：E(X²) = π − 2，标准差 √(π − 3) 弧度 ≈ 21.6°，63 颗平均的标准差 ≈ 2.7°，46°16′ 比 57.3° 低约 4 个标准差。',
   },
   compute() {
     // ---- p1 ----
@@ -258,22 +261,57 @@ export const verification: Verification = {
     }
 
     // ---- p4 ----
-    const third = Q(1, 3);
-    const p4 = third.mul(Q(1, 2).add(Q(2))); // ∫_{−1}^0 (−x) = ½，∫_0^2 x = 2
-    const g4 = (x: number): number => Math.abs(x) / 3;
-    closeTo('p4 甲、乙', p4.toNumber(), simpsonPieces(g4, [-1, 0, 2]), 1e-12);
+    const deg = 180 / Math.PI;
+    // 甲：原函数代上下限
+    const S4 = (x: number): number => -Math.cos(x); // sin x 的原函数
+    const M4 = (x: number): number => Math.sin(x) - x * Math.cos(x); // x·sin x 的原函数
+    for (const x of [0.2, 0.7, 1.1, 1.5]) {
+      const d = 1e-5;
+      closeTo('p4 原函数 S', Math.sin(x), (S4(x + d) - S4(x - d)) / (2 * d), 1e-8);
+      closeTo('p4 原函数 M', x * Math.sin(x), (M4(x + d) - M4(x - d)) / (2 * d), 1e-8);
+    }
+    const top4 = Math.PI / 2;
+    const c4 = 1 / (S4(top4) - S4(0));
+    const p4low = c4 * (S4(Math.PI / 4) - S4(0));
+    const p4mean = c4 * (M4(top4) - M4(0)) * deg;
+    // 乙：数值积分
+    const cNum = 1 / simpson(Math.sin, 0, top4);
+    closeTo('p4 概率 甲、乙', p4low, cNum * simpson(Math.sin, 0, Math.PI / 4), 1e-12);
+    closeTo('p4 平均 甲、乙', p4mean, cNum * simpson((x) => x * Math.sin(x), 0, top4) * deg, 1e-10);
+    // 解答里的标准差
+    const second4 = cNum * simpson((x) => x * x * Math.sin(x), 0, top4);
+    closeTo('p4 E(X²)', Math.PI - 2, second4, 1e-12);
+    const sd4 = Math.sqrt(second4 - 1) * deg;
+    closeTo('p4 标准差', 21.6, sd4, 0.05);
+    closeTo('p4 63 颗平均的标准差', 2.7, sd4 / Math.sqrt(63), 0.05);
+    closeTo('p4 低了几个标准差', 4, (p4mean - (46 + 16 / 60)) / (sd4 / Math.sqrt(63)), 0.1);
+    // 丙：均匀的随机方向，不用密度
     {
-      const N = 200_000;
-      let s = 0;
-      for (let i = 0; i < N; i++) s += Math.abs(-1 + (3 * (i + 0.5)) / N);
-      closeTo('p4 甲、丙', p4.toNumber(), s / N, 1e-6);
+      const r = rng(1776);
+      const N = 2_000_000;
+      let got = 0;
+      let low = 0;
+      let sum = 0;
+      while (got < N) {
+        const x = 2 * r() - 1;
+        const y = 2 * r() - 1;
+        const z = 2 * r() - 1;
+        const len = Math.hypot(x, y, z);
+        if (len > 1 || len < 1e-6) continue;
+        const ang = Math.acos(Math.abs(z) / len); // 垂线不分两头，取锐角
+        got++;
+        sum += ang;
+        if (ang < Math.PI / 4) low++;
+      }
+      closeTo('p4 概率 甲、丙', p4low, low / N, 4 * Math.sqrt((p4low * (1 - p4low)) / N));
+      closeTo('p4 平均 甲、丙', p4mean, (sum / N) * deg, (4 * sd4) / Math.sqrt(N));
     }
 
     return {
       p1: { type: 'tuple', value: [p1hit.toNumber(), p1long.toNumber()] },
       p2: { type: 'choice', value: chosen },
       p3: { type: 'tuple', value: [n3 / 10000, sd3] },
-      p4: { type: 'number', value: p4.toNumber() },
+      p4: { type: 'tuple', value: [p4low, p4mean] },
     };
   },
 };

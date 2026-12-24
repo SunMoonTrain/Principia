@@ -55,7 +55,7 @@ function p2Options(): number[] {
   // 正对着雨来的方向：筒口的两条边都和速度垂直
   const facing60 = catchRain(slant, [0, 1, 0], [1 / 2, 0, u / 2]);
   const sameForAll = [0.5, 1, 2, 3].every((w) => eq(catchRain([w, 0, -1], ...flat), calm));
-  return [eq(flat60, calm / 2), sameForAll, upright60 < flat60, !sameForAll, eq(facing60, 2 * flat60)].flatMap((ok, i) => (ok ? [i + 1] : []));
+  return [sameForAll, eq(flat60, calm / 2), upright60 < flat60, !sameForAll, eq(facing60, 2 * flat60)].flatMap((ok, i) => (ok ? [i + 1] : []));
 }
 
 /** p3 甲：迎面的表面剖分成小三角形累加 cos³θ·面积。乙：一根一根粒子算，在影子（圆盘）上等距撒粒子，每个粒子往后推的冲量正比于 cos²θ。 */

@@ -15,7 +15,7 @@ export const verification: Verification = {
   lesson: 'physics.electromagnetism.poynting-theorem',
   notes: {
     p1: 'EB/μ₀，向下叉乘向北指向东；和叉乘核对：x 向东、y 向北、z 向上，磁场另加任意的竖直分量，S 仍只有正的 x 分量。净流进：立方体六个面上 S 的通量数值积分，和为零。',
-    p2: '每只箱子写成表面各块流出的功率和里面各元件的 ∫J·E dV（负的是供能），先核对两者之和是零（场不变），再挑出净流出 6 W 的。A 场的能量不变（错）；B 反例：表面分块 [9, −3]（错）；C 只是流进又流出的箱子，净流出总是零，挑不出来（错）；D 挑出来的，−∫J·E 都是 6 W（对）；E 里面是手摇圆盘发电机（电流恒定）的箱子也挑得出来（对）。',
+    p2: '每只箱子写成表面各块流出的功率和里面各元件的 ∫J·E dV（负的是供能），先核对两者之和是零（场不变），再挑出净流出 6 W 的。A 挑出来的，−∫J·E 都是 6 W（对）；B 反例：表面分块 [9, −3]（错）；C 只是流进又流出的箱子，净流出总是零，挑不出来（错）；D 场的能量不变（错）；E 里面是手摇圆盘发电机（电流恒定）的箱子也挑得出来（对）。',
     p3: 'E∥/E⊥ × 1 km；和叉乘核对：表面上取一点，E = E⊥ŝ + E∥ẑ，B 绕轴，S = E × B/μ₀，沿 S 走到 z 方向前进 1 m，量径向的位移，再乘 1000。',
     p4: 'R·√(1/64)；和追踪核对：dr/dt = −S/u，S = (r/2)ε₀E dE/dt，u = ε₀E²/2，E ∝ t，从 t = 1 s、r = R 积分到 8 s。',
   },
@@ -43,10 +43,10 @@ export const verification: Verification = {
     const boxes = [battery, crank, ...passing];
     check(boxes.every(balanced), 'p2 各例满足坡印亭定理');
     const fits = boxes.filter((b) => Math.abs(sum(b.wall) - OUT) < 1e-12);
-    const A = Math.abs(-dU - OUT) < 1e-9;
+    const A = fits.every((b) => Math.abs(-sum(b.parts) - OUT) < 1e-12);
     const B = fits.every((b) => b.wall.every((p) => p > 0));
     const C = fits.some((b) => b.source === 'outside');
-    const D = fits.every((b) => Math.abs(-sum(b.parts) - OUT) < 1e-12);
+    const D = Math.abs(-dU - OUT) < 1e-9;
     const E = fits.some((b) => b.source !== 'battery');
     const p2 = chosen([A, B, C, D, E]);
     check(Math.abs(6 * 26 * 3600 - 5.6e5) < 5e3, 'p2 解答里 26 小时的能量');

@@ -13,7 +13,7 @@ export const verification: Verification = {
   lesson: 'physics.special-relativity.mass-energy',
   notes: {
     p1: '一年放的热 ÷ c²；另把热当作两束反向的光，换到以 0.6c 运动的惯性系，两束光的能量之和减去 ΔE 是动能的减少，再除以 (γ − 1)c²；6.5 毫克除以它。另查 6.5 毫克和 1911 年的 163 立方毫米对得上，比值和今天的核数据（四个 α、约 27 MeV）相差不到一成。',
-    p2: 'A：水结冰放出熔化热 3.3×10⁵ J/kg，质量减少，不是不变；B、C：把陀螺当成两个反向运动的质点、把光当成两束反向的光，四维动量相加后求 √(P·P)，都比原来大；D：子弹的四维动量推进后 √(P·P) 不变；E：充进 15 Wh，质量增加约 6×10⁻¹³ kg，不是不变。',
+    p2: 'A、C：把陀螺当成两个反向运动的质点、把光当成两束反向的光，四维动量相加后求 √(P·P)，都比原来大；B：水结冰放出熔化热 3.3×10⁵ J/kg，质量减少，不是不变；D：子弹的四维动量推进后 √(P·P) 不变；E：充进 15 Wh，质量增加约 6×10⁻¹³ kg，不是不变。',
     p3: '对 u 二分，使 (γ_u − 1)·0.511 = 1（γ_u 取光钟读数比的倒数）；和 √(1 − (0.511/1.511)²) 核对。',
     p4: '5% 的氢按 1.008 份质量折成原子数，每 4 个放出 0.032 × 931.494 MeV，除以光度和一年的秒数；和「少掉的质量比例 × mc² ÷ 光度」核对（原子质量单位的 MeV 值取 c = 3.00×10⁸ 时的）。',
   },
@@ -42,8 +42,8 @@ export const verification: Verification = {
       return Math.sqrt(dot4(sum, sum));
     };
     const moving = (u: number, m: number): Four => [gammaOp(Math.abs(u)) * m, gammaOp(Math.abs(u)) * m * u, 0, 0];
-    const A2 = 3.3e5 / c ** 2 === 0;
-    const B2 = massOf([moving(0.1, 1), moving(-0.1, 1)]) > 2 + 1e-6;
+    const A2 = massOf([moving(0.1, 1), moving(-0.1, 1)]) > 2 + 1e-6;
+    const B2 = 3.3e5 / c ** 2 === 0;
     const C2 =
       massOf([
         [1, 0, 0, 0],

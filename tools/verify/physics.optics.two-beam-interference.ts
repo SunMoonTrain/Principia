@@ -29,7 +29,7 @@ export const verification: Verification = {
   lesson: 'physics.optics.two-beam-interference',
   notes: {
     p1: '艇走 x，光程差变 2x = kλ，x = 440k m，落在 1200–1380 m 里的只有 k = 3；和逐个位置试核对：两座电台相距 100 km，艇从 45 km 处出发，在 1200–1380 m 里每 1 m 算一次两路波的相位差，和出发时差 2π 整数倍的只有一处。',
-    p2: '振幅直接相加，每条缝单独的光强取 25（振幅 5）：A 相位差 π/2，|5 + 5i|² = 50（对）；B 在 0–2π 里均匀取 200 个相对相位平均，得 50（对）；C 只剩一束，25（错）；D 路程差仍为零（按精确几何，间距 0.5、1.0 mm 都是 0），100（错）；E 振幅 5 和 2.5 同相，56.25（错）。',
+    p2: '振幅直接相加，每条缝单独的光强取 25（振幅 5）：A 振幅 5 和 2.5 同相，56.25（错）；B 在 0–2π 里均匀取 200 个相对相位平均，得 50（对）；C 只剩一束，25（错）；D 路程差仍为零（按精确几何，间距 0.5、1.0 mm 都是 0），100（错）；E 相位差 π/2，|5 + 5i|² = 50（对）。',
     p3: '间距 λL/d ≈ 0.194 mm，暗纹在 (m + 1/2) 个间距处，数落在半宽 0.425 mm 以内的，两侧各 2 条；和菲涅耳积分核对：窄条后面 0.30 m，在影子里扫 1700 点，数光强的极小值，也是 4 个（在 ±0.093、±0.273 mm），正中央是极大值。',
     p4: '振幅之比 2:1，(2 + 1)²/(2 − 1)²；和直接相加核对：两束光振幅 2、1，相位差 δ 在 0–2π 里扫 2000 点，最亮除以最暗。',
   },
@@ -52,14 +52,14 @@ export const verification: Verification = {
     // p2
     const is50 = (I: number) => Math.abs(I - 50) < 1e-9;
     check(Math.abs(phasorIntensity([[5, 0], [5, 0]]) - 100) < 1e-9, 'p2：原来是 100');
-    const iA = phasorIntensity([[5, 0], [5, Math.PI / 2]]);
+    const iA = phasorIntensity([[5, 0], [2.5, 0]]);
     let iB = 0;
     for (let k = 0; k < 200; k++) iB += phasorIntensity([[5, 0], [5, (2 * Math.PI * k) / 200]]) / 200;
     const iC = phasorIntensity([[5, 0]]);
     const centre = (d: number) => Math.hypot(2, d / 2) - Math.hypot(2, -d / 2);
     const iD = phasorIntensity([[5, 0], [5, (2 * Math.PI * centre(1.0e-3)) / 550e-9]]);
-    const iE = phasorIntensity([[5, 0], [2.5, 0]]);
-    check(Math.abs(iC - 25) < 1e-9 && Math.abs(iD - 100) < 1e-9 && Math.abs(iE - 56.25) < 1e-9, 'p2：C 25、D 100、E 56.25');
+    const iE = phasorIntensity([[5, 0], [5, Math.PI / 2]]);
+    check(Math.abs(iA - 56.25) < 1e-9 && Math.abs(iC - 25) < 1e-9 && Math.abs(iD - 100) < 1e-9, 'p2：A 56.25、C 25、D 100');
     const p2 = chosen([is50(iA), is50(iB), is50(iC), is50(iD), is50(iE)]);
 
     // p3（条）

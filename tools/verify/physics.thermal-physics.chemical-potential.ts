@@ -45,7 +45,7 @@ export const verification: Verification = {
   lesson: 'physics.thermal-physics.chemical-potential',
   notes: {
     p1: '闭式 R ln(53/88) = −4.2158 J/K。第二套：两个很大的理想气体部分（各 10⁸ mol），温度都取 300 K 或 310.15 K，体积取得使氧的分压是 53、88 毫米汞柱，把 1 mol 从前者搬到后者（总内能不变、体积不变），直接算总熵的变化；带走的能量取 0、cRT、1000 J、−500 J，单原子、双原子的热容，结果都一样，和温度无关。',
-    p2: '左杯清水 10 mol，右杯 5 mol 水加 1 mol 糖，罩里空气能容的水汽最多 0.05 mol，水面进出的速率正比于「液体里水的活度 − 水汽分压 ÷ 清水的饱和蒸气压」。糖水的活度取理想溶液 x，另取一个比它更低的 x·exp(−3(1−x)²)。模拟到不再变：左杯 0，B 对、A 错、C 错；左减右增的每一步，水汽的化学势都在两者之间，D 对；两杯都是清水（10 mol、5 mol）时各自只供一点水汽，之后不再变，差一直是 5 mol，E 错。第二套：把总自由能写成左杯水量的函数，它随左杯水量单调增加，最小值在左杯为 0 处。所以选 B、D。',
+    p2: '左杯清水 10 mol，右杯 5 mol 水加 1 mol 糖，罩里空气能容的水汽最多 0.05 mol，水面进出的速率正比于「液体里水的活度 − 水汽分压 ÷ 清水的饱和蒸气压」。糖水的活度取理想溶液 x，另取一个比它更低的 x·exp(−3(1−x)²)。模拟到不再变：左杯 0，B 对、A 错、D 错；左减右增的每一步，水汽的化学势都在两者之间，C 对；两杯都是清水（10 mol、5 mol）时各自只供一点水汽，之后不再变，差一直是 5 mol，E 错。第二套：把总自由能写成左杯水量的函数，它随左杯水量单调增加，最小值在左杯为 0 处。所以选 B、C。',
     p3: '闭式 exp(−Mgz/RT)，M = 0.029、g = 9.8、z = 5000、T = 280、R 取精确值，得 0.543143…（R 取 8.314、8.31 时三位有效数字都是 0.543）。和两条路核对：一是静力学平衡 dp/dz = −pMg/(RT) 用 RK4 从 0 积到 5 km；二是把气柱分成 51 层（每层高 100 m，T 固定），每层的化学势按定义数值求导，让粒子在相邻层之间按「化学势 + Mgz」的差一小步一小步流动，直到不再流，读出顶层和底层的压强之比。',
     p4: '左右各 1 m³、300 K：总自由能（左边氮 + 右边氮 + 右边别的气体，按各成分互不影响的理想混合）对左边氮的物质的量求最小（先数值求最小，再解导数为零的方程），得两边氮的分压都是 89 kPa，左 89、右 89 + 22 = 111；另用「按化学势差流动」模拟到平衡核对。',
   },
@@ -76,8 +76,8 @@ export const verification: Verification = {
     const cap = 0.05; // 罩里空气被清水饱和时的水汽，mol
     let optA = false;
     let optB = true;
-    let optC = false;
-    let optD = true;
+    let optC = true;
+    let optD = false;
     let optE = false;
     const run = (left: number, right: number, sR: number, act: (n: number, s: number) => number) => {
       let l = left;
@@ -101,8 +101,8 @@ export const verification: Verification = {
       agree(e.l + e.r + e.v, 15, 'p2 水的总量不变', 1e-9);
       if (Math.abs(e.l - e.r) < 1e-3) optA = true;
       if (e.l > 0) optB = false;
-      if (e.l > 0) optC = true; // 停下时左杯还有水
-      if (!e.between) optD = false;
+      if (!e.between) optC = false;
+      if (e.l > 0) optD = true; // 停下时左杯还有水
       agree(e.v / cap, act(e.r, 1), 'p2 最后水汽和糖水平衡', 1e-6);
       // 总自由能（不计罩里那点水汽）对左杯水量单调增加：糖水里水的化学势 RT ln a 总比清水低
       let g = 0;

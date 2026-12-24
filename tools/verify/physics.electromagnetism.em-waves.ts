@@ -16,7 +16,7 @@ export const verification: Verification = {
   lesson: 'physics.electromagnetism.em-waves',
   notes: {
     p1: '改对的周期 T = 2.8×10⁻⁸/√2，波速 9.0/T ≈ 1.515c；该有的 λ = cT ≈ 5.94 m，量长了约 3.06 m；另用数值办法跟着波峰走求波速，再用二分法找让波速等于 c 的 λ；并和赫兹书里的数核对：半波长 2.8 × 75/47 ≈ 4.5 m，9.0/(2.8×10⁻⁸) ≈ 3.2×10⁸ m/s。',
-    p2: '台在正北，波往南传，E 竖直，B = (1/c) n̂ × E 沿东西；五种摆法里 |B·磁棒| 依次是 1、0.707、0.707、0、0，几乎收不到的是 D、E；磁场方向另由 E 的数值旋度得出。',
+    p2: '台在正北，波往南传，E 竖直，B = (1/c) n̂ × E 沿东西；五种摆法里 |B·磁棒| 依次是 1、0、0.707、0、0.707，几乎收不到的是 B、D；磁场方向另由 E 的数值旋度得出。',
     p3: 'B_x = −(E₀/c)cos(kz − ωt)，t = 0、z = λ/8 处 −(E₀/c)cos(π/4)；和法拉第定律核对：∂B_x/∂t = ∂E_y/∂z（中心差分），从 t = 0 到一个周期数值积分出 B_x(t) 加常数，常数由一个周期的平均为零定出。',
     p4: 'E·B = 0 与 |E| = c|B| 联立，解出两组，用 E × B 的 x 分量挑一组；和数值核对：在前半球 n̂ₓ > 0 上由 n̂·E = 0 与 c(Bx, By) = (n̂ × E)ₓ,ᵧ 逐层缩小范围扫出 n̂ 和 E_z，再算 B_z。',
   },
@@ -56,9 +56,9 @@ export const verification: Verification = {
     ];
     check(norm(cross(dB, B2)) < 1e-8 && norm(dB) > 0.1, 'p2 磁场的方向');
     const q = Math.SQRT1_2;
-    const rods: V3[] = [[1, 0, 0], [q, q, 0], [q, 0, q], [0, 0, 1], [0, 1, 0]];
+    const rods: V3[] = [[1, 0, 0], [0, 1, 0], [q, 0, q], [0, 0, 1], [q, q, 0]];
     const signal = rods.map((r) => Math.abs(dot(r, scale(1 / norm(dB), dB))));
-    check(signal.slice(0, 3).every((v) => v > 0.7), 'p2 A、B、C 收得到');
+    check([0, 2, 4].every((i) => signal[i] > 0.7), 'p2 A、C、E 收得到');
     const p2 = chosen(signal.map((v) => v < 1e-6));
 
     // p3

@@ -93,8 +93,8 @@ export const verification: Verification = {
     const [m2, T2, k2, b2, u2, al] = [2, 3, 1.5, 0.7, 0.4, 0.3];
     const densities: Density[] = [
       (y, yt, yx) => 0.5 * m2 * yt * yt - 0.5 * T2 * yx * yx - 0.5 * k2 * y * y,
-      (_y, yt, yx) => 0.5 * m2 * yt * yt + 0.5 * T2 * yx * yx,
       (_y, yt, yx) => 0.5 * m2 * (yt + u2 * yx) ** 2 - 0.5 * T2 * yx * yx,
+      (_y, yt, yx) => 0.5 * m2 * yt * yt + 0.5 * T2 * yx * yx,
       (y, yt, yx) => 0.5 * m2 * yt * yt - 0.5 * T2 * yx * yx + b2 * y * yt,
       (_y, yt, yx, t) => 0.5 * m2 * yt * yt - 0.5 * T2 * (1 + al * t) * yx * yx,
     ];
@@ -119,8 +119,8 @@ export const verification: Verification = {
     for (let n = 0; n < 40; n++) coef.push((-(T2 / m2) * (coef[n] + al * (n > 0 ? coef[n - 1] : 0))) / ((n + 2) * (n + 1)));
     const solutions: Field[] = [
       (x, t) => Math.cos(x - Math.sqrt((T2 + k2) / m2) * t),
-      (x, t) => Math.sin(x) * Math.exp(v2 * t),
       (x, t) => Math.cos(x - (u2 + v2) * t),
+      (x, t) => Math.sin(x) * Math.exp(v2 * t),
       (x, t) => Math.cos(x - v2 * t),
       (x, t) => Math.sin(x) * coef.reduceRight((s, c) => s * t + c, 0),
     ];

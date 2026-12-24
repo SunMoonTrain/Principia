@@ -21,7 +21,7 @@ export const verification: Verification = {
   lesson: 'physics.optics.single-slit-diffraction',
   notes: {
     p1: 'a = 2λ/θ，θ = 0.52° 换成弧度；和次波相加核对：对缝宽二分，使次波直接相加得到的两侧第一条暗纹正好张 0.52°（不用小角度近似，差约 10⁻⁵）。',
-    p2: '波长取 10.7 cm（2800 MHz），由上下 0.85°、左右 3.2° 二分出天线的高和宽，和 a = 2λ/θ 核对，再逐条试（次波直接相加）：A 高约 14.4 m、宽约 3.8 m，比 3.76，竖着长（对；手册的角多半按半功率量，两个角量法相同，比值不受影响）；B 高加倍，上下的角变成 0.425°（对）；C 宽减半，左右的角变成 6.4°，更宽（错）；D 只留上半截的次波相加，两侧第一个暗处仍关于原方向对称，上下的角变成 1.70°（错）；E 100 千米外，上下两条边线的高度差约 1.48 千米（错）。',
+    p2: '波长取 10.7 cm（2800 MHz），由上下 0.85°、左右 3.2° 二分出天线的高和宽，和 a = 2λ/θ 核对，再逐条试（次波直接相加）：A 100 千米外，上下两条边线的高度差约 1.48 千米（错）；B 高加倍，上下的角变成 0.425°（对）；C 宽减半，左右的角变成 6.4°，更宽（错）；D 只留上半截的次波相加，两侧第一个暗处仍关于原方向对称，上下的角变成 1.70°（错）；E 高约 14.4 m、宽约 3.8 m，比 3.76，竖着长（对；手册的角多半按半功率量，两个角量法相同，比值不受影响）。',
     p3: 'a = 2λL/(18.0 mm/2)；和次波相加核对：第二条暗纹在屏上 9.0 mm 处，按精确几何 sinθ = sin(arctan(9.0/1200))，再由二分出的第二条暗纹位置反推缝宽（差约 3×10⁻⁵，返回公式的值）。',
     p4: '100·(1/2)²·(sinβ/β)²，β = π/2，即 100/π²；和次波相加核对：整条缝分成 4000 段，在第一条暗纹方向上全部相加得 0，只加前 2000 段，模平方除以正前方全缝的，乘 100。',
   },
@@ -42,8 +42,9 @@ export const verification: Verification = {
     // 另一套算法：小角度的式子 a = 2λ/θ
     agree(high, (2 * lam2) / (0.85 * deg), 'p2 天线的高（和小角度的式子比）', 1e-3);
     agree(wide, (2 * lam2) / (3.2 * deg), 'p2 天线的宽（和小角度的式子比）', 1e-3);
-    check(Math.abs(high / wide - 3.76) < 0.01, 'A：高宽之比 3.76');
-    const optA = high > wide && Math.abs(high / wide - 4) < 0.5;
+    const cover = 2 * 100e3 * Math.tan((0.85 / 2) * deg);
+    check(Math.abs(cover - 1484) < 2, 'A：100 千米外罩住约 1.48 千米');
+    const optA = cover < 200;
     const optB = Math.abs(fullAngle(2 * high, lam2) / (0.85 * deg) - 0.5) < 1e-3;
     const narrower = fullAngle(wide / 2, lam2) / deg;
     check(Math.abs(narrower - 6.4) < 0.01, 'C：宽减半，左右张 6.4°');
@@ -59,9 +60,8 @@ export const verification: Verification = {
     check(Math.abs(up + down) < 1e-3, 'D：波束仍朝原来的方向');
     check(Math.abs(up - down - 1.7) < 0.01, 'D：遮住下半截，上下张 1.70°');
     const optD = up - down < 0.85;
-    const cover = 2 * 100e3 * Math.tan((0.85 / 2) * deg);
-    check(Math.abs(cover - 1484) < 2, 'E：100 千米外罩住约 1.48 千米');
-    const optE = cover < 200;
+    check(Math.abs(high / wide - 3.76) < 0.01, 'E：高宽之比 3.76');
+    const optE = high > wide && Math.abs(high / wide - 4) < 0.5;
     const p2 = chosen([optA, optB, optC, optD, optE]);
 
     // p3（mm）

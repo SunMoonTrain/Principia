@@ -22,7 +22,7 @@ export const verification: Verification = {
   lesson: 'physics.newtonian-mechanics.circular-motion',
   notes: {
     p1: 'r = a/ω²，ω = 2π/T；和数值核对：芯片每 2.0 s 绕一圈，对位置数值求导两次量加速度，二分出它等于 0.60 m/s² 的半径。',
-    p2: '沿半径 2 的圆，火车在最低点、圆心在正上方，对几种「往左、往右」×「增速、减速」数值求导：加速度指向左上方的只有朝左增速、朝右减速两种（A、C 错，B 对）；由 a、偏角 β 算 √(ar cosβ)，和直接量出的速率一致（D 对）；切向减速从 1 到 1000 m/s² 试，指向圆心的分量都不小于零（E 错）。',
+    p2: '沿半径 2 的圆，火车在最低点、圆心在正上方，对几种「往左、往右」×「增速、减速」数值求导：加速度指向左上方的只有朝左增速、朝右减速两种（A 对，B、C 错）；由 a、偏角 β 算 √(ar cosβ)，和直接量出的速率一致（D 对）；切向减速从 1 到 1000 m/s² 试，指向圆心的分量都不小于零（E 错）。',
     p3: 'α²t² = α，t = 1/√α；和数值核对：θ = αt²/2，二分出加速度和速度夹角为 45° 的时刻。',
     p4: 'v = 100(3/4)^¼；和数值核对：取几组半径，上限 A 由 100 km/h 匀速时数值求导量出，再加上 −A/2 的切向加速度，二分出合加速度的大小等于 A 的速率。',
   },
@@ -42,8 +42,8 @@ export const verification: Verification = {
       if (k.a[1] > 1e-3 && k.a[0] < -1e-3) upLeft.push({ dir, at });
     }
     check(upLeft.length === 2, '指向左上方的有两种');
-    const optA = upLeft.every((u) => u.at > 0);
-    const optB = upLeft.every((u) => u.at !== 0);
+    const optA = upLeft.every((u) => u.at !== 0);
+    const optB = upLeft.every((u) => u.at > 0);
     const optC = upLeft.filter((u) => u.dir > 0).every((u) => u.at > 0);
     const optD = upLeft.every((u) => {
       const k = train(u.dir, 1.5, u.at);

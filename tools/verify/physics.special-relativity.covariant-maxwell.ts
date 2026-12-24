@@ -46,7 +46,7 @@ export const verification: Verification = {
   lesson: 'physics.special-relativity.covariant-maxwell',
   notes: {
     p1: '数电荷：S 里静止、间距为 1 的电荷，用雷达法找出它们在 S′ 里同一时刻的位置，得 ρ′/ρ₀，和 J′ = ΛJ 核对；洛伦兹的规则是除以 γ，γ 由光钟读出。另核：电荷随 S′ 一起动时，洛伦兹的规则和 J′ = ΛJ 一致。',
-    p2: 'I = 1，漂移速度取 0.01c、0.1c、0.3c，人的速度取 ±0.2c、±0.5c、±0.8c，正离子和电子分别数出 λ′、I′，和 Λ(cλ, I) 核对。A：顺着电流跑时 I′ 都大于 I（反例）；B：I′ 都不小于 I，不会是零；C：λ′ 和漂移速度无关；D：v 换成 −v，I′ 相同、λ′ 反号；E：以 0.5c 飞的一束电子，在 0.5c 的惯性系里速度是零，密度不是零。',
+    p2: 'I = 1，漂移速度取 0.01c、0.1c、0.3c，人的速度取 ±0.2c、±0.5c、±0.8c，正离子和电子分别数出 λ′、I′，和 Λ(cλ, I) 核对。A：v 换成 −v，I′ 相同、λ′ 反号；B：顺着电流跑时 I′ 都大于 I（反例）；C：I′ 都不小于 I，不会是零；D：λ′ 和漂移速度无关；E：以 0.5c 飞的一束电子，在 0.5c 的惯性系里速度是零，密度不是零。',
     p3: '光速当作未知数 c，μ₀ 取定、ε₀ = 1/(μ₀c²)。任取拉力 p 和速率 v，由 p = ε₀E²/2 得 E，一条路按面电流求磁场，另一条路用场张量把跟着盘边走的惯性系里的电场换回实验室。对每一组，按这样算出的磁场和 c 的关系，二分出使「算出的 × B(c)/B(2.88)」等于量到的 c，再平均；和 2.88 × 算出的/量到的 的平均核对。另核：错把 E 当已知会得到 2.96，在容差以外。',
     p4: 'S′ 里电荷密度和电流用雷达法数出来，再按安培环路定律 B′ = μ₀I′/(2πr)；和 S 里的电场（高斯定律）经场的变换（两种算法）核对。',
   },
@@ -70,10 +70,10 @@ export const verification: Verification = {
         agree(cur(b, d), J[1], 'p2 I′', 1e-6);
       }
     }
-    const A2 = speeds.some((b) => drifts.some((d) => cur(b, d) < 1));
-    const B2 = [...speeds, ...speeds.map((s) => -s)].some((b) => drifts.some((d) => cur(b, d) < 1));
-    const C2 = speeds.some((b) => Math.abs(lam(b, 0.01) / lam(b, 0.3) - 1) > 1e-6);
-    const D2 = speeds.every((b) => drifts.every((d) => Math.abs(cur(b, d) / cur(-b, d) - 1) < 1e-6 && Math.abs(lam(b, d) / lam(-b, d) + 1) < 1e-6));
+    const A2 = speeds.every((b) => drifts.every((d) => Math.abs(cur(b, d) / cur(-b, d) - 1) < 1e-6 && Math.abs(lam(b, d) / lam(-b, d) + 1) < 1e-6));
+    const B2 = speeds.some((b) => drifts.some((d) => cur(b, d) < 1));
+    const C2 = [...speeds, ...speeds.map((s) => -s)].some((b) => drifts.some((d) => cur(b, d) < 1));
+    const D2 = speeds.some((b) => Math.abs(lam(b, 0.01) / lam(b, 0.3) - 1) > 1e-6);
     const beam = apply(boostDir(0.5), [-1, -0.5, 0, 0]);
     const E2 = Math.abs(radarVelocity(0.5, 1, 0.5)[0]) < 1e-9 && Math.abs(beam[1]) < 1e-12 && Math.abs(beam[0]) > 0.1;
     const p2 = chosen([A2, B2, C2, D2, E2]);

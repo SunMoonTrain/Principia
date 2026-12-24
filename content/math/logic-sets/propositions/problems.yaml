@@ -15,16 +15,16 @@
     multiple: true
     options:
       - |
-        照普尔西弗的读法，「够格」是${\neg P\land\neg Q\land\neg R}$
-      - |
         照检察官的读法，「够格」是${\neg(P\lor Q\lor R)}$
+      - |
+        照普尔西弗的读法，「够格」是${\neg P\land\neg Q\land\neg R}$
       - |
         两种读法:term[逻辑等价]{id="math.logic-sets.logical-equivalence"}
       - |
         照哪一种读法，普尔西弗都不够格
       - |
         照检察官的读法够格的人，照普尔西弗的读法也够格
-    value: [2, 5]
+    value: [1, 5]
   hints:
     - |
       先把两种读法各写成式子。「没有占全」否定的是「三样都有」。「一样也不许占」否定的是什么？
@@ -35,24 +35,24 @@
     - |
       普尔西弗说的是${\neg(P\land Q\land R)}$，也就是三样里至少缺一样。检察官说的是${\neg P\land\neg Q\land\neg R}$，三样都没有。逐条看：
 
-      - A 错，那是检察官的读法。
-      - B 对。由德摩根律，否定「至少占一样」，就是三样都没有。
+      - A 对。由德摩根律，否定「至少占一样」，就是三样都没有。
+      - B 错，那是检察官的读法。
       - C 错。$P$、$Q$真、$R$假时，前一种真，后一种假。
       - D 错。普尔西弗没有丙，照他自己的读法够格。
       - E 对。三样都没有的人，当然没有占全。
 
-      所以选 B、E。
+      所以选 A、E。
   solution: |
     先把两种读法写成式子：
 
     - 普尔西弗：没有占全就行，即${\neg(P\land Q\land R)}$。
     - 检察官：一样也不许占，即${\neg P\land\neg Q\land\neg R}$。
 
-    :term[德摩根律]{id="math.logic-sets.de-morgan-laws"}用两次，后一个就是${\neg(P\lor Q\lor R)}$，前一个就是${\neg P\lor\neg Q\lor\neg R}$。所以 B 对，A 错。
+    :term[德摩根律]{id="math.logic-sets.de-morgan-laws"}用两次，后一个就是${\neg(P\lor Q\lor R)}$，前一个就是${\neg P\lor\neg Q\lor\neg R}$。所以 A 对，B 错。
 
     普尔西弗占了甲、乙，没有丙。照他的读法够格，照检察官的读法不够格。所以 C、D 都错。
 
-    三样都没有的人，两种读法都够格，所以 E 对。选 B、E。
+    三样都没有的人，两种读法都够格，所以 E 对。选 A、E。
 
     两种读法差得很远。三样前科有没有，一共八种情形。只有全占和全不占两种，两边判得一样，另外六种全不一样。
 

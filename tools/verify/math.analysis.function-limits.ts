@@ -25,11 +25,11 @@ export const verification: Verification = {
     const HUGE = 10n ** 100n;
     const powers = new Set(Array.from({ length: 400 }, (_, j) => 10n ** BigInt(j + 1)));
     const left: ((m: bigint) => boolean)[] = [
-      (m) => m <= HUGE, // |x − 2| ≥ 10^(−100)
-      () => false, // 只剩 x = 2，去心邻域里没有
-      (m) => m > HUGE, // 2 < x < 2 + 10^(−100)
-      (m) => m >= 1n && m <= HUGE, // 2 + 1/n，n ≤ 10^100
       (m) => powers.has(m), // 2 + 1/10^n
+      () => false, // 只剩 x = 2，去心邻域里没有
+      (m) => m >= 1n && m <= HUGE, // 2 + 1/n，n ≤ 10^100
+      (m) => m > HUGE, // 2 < x < 2 + 10^(−100)
+      (m) => m <= HUGE, // |x − 2| ≥ 10^(−100)
     ];
     const ms = Array.from({ length: 401 }, (_, j) => 10n ** BigInt(j)).flatMap((m) => [m, m + 1n]);
     // 办法一：任意近的地方都还有剩下的点
@@ -44,10 +44,10 @@ export const verification: Verification = {
     // p4：《百科全书》的说法和今天的定义，哪些判得相反
     const cases: { f: (x: number) => number; L: number }[] = [
       { f: (x) => x * x, L: 0 },
-      { f: (x) => Math.abs(x) / x, L: 0 },
       { f: (x) => Math.cos(1 / x), L: 1 },
       { f: (x) => Math.cos(1 / x), L: 0 },
       { f: (x) => x, L: 0 },
+      { f: (x) => Math.abs(x) / x, L: 0 },
     ];
     const special = Array.from({ length: 4000 }, (_, i) => 2 / ((i + 1) * Math.PI));
     const tiny = [1e-2, 1e-4, 1e-6].map((delta) => {
@@ -69,10 +69,10 @@ export const verification: Verification = {
     // 办法二：去心邻域 0 < |x| < δ 里的值域，写成端点（闭包）加上是不是只有两个孤立的值
     const ranges: { lo: (d: number) => number; hi: (d: number) => number; two?: boolean; L: number }[] = [
       { lo: () => 0, hi: (d) => d * d, L: 0 },
-      { lo: () => -1, hi: () => 1, two: true, L: 0 },
       { lo: () => -1, hi: () => 1, L: 1 },
       { lo: () => -1, hi: () => 1, L: 0 },
       { lo: (d) => -d, hi: (d) => d, L: 0 },
+      { lo: () => -1, hi: () => 1, two: true, L: 0 },
     ];
     const p4b = picked(
       ranges.map(({ lo, hi, two, L }) => {

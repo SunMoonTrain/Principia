@@ -39,9 +39,9 @@ export const verification: Verification = {
     const t2 = [0, 1, 2, 4];
     const pulls = [
       [1, -1, 1, -1],
-      [3, -4, 0, 1],
-      [0, -2, 1, 0],
       [-3, 1, 1, 1],
+      [0, -2, 1, 0],
+      [3, -4, 0, 1],
       [-1, 2, -1, 0],
     ];
     const p2 = pulls.flatMap((f, i) => {

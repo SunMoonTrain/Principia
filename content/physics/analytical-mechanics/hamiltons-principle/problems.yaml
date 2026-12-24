@@ -50,10 +50,10 @@
       - |
         $L$加上$mgy$
       - |
-        $L$加上$mu\dot y$，$u$是一个常数速度
-      - |
         $L$加上$mgt\dot y$
-    value: [3, 5]
+      - |
+        $L$加上$mu\dot y$，$u$是一个常数速度
+    value: [3, 4]
   hints:
     - |
       路变不变，要看驻值条件变不变，不是看分数变不变。加上去的项，如果对每条参与比较的路径都一样多，就没有影响。
@@ -66,13 +66,13 @@
 
       C 变了：剩下${L=\frac12m\dot y^2}$，方程是${\ddot y=0}$，球匀速走。
 
-      D 不变：${mu\dot y=\dv{}{t}(muy)}$，积分只剩两端的值，对每条路径都一样。
+      D 变了：$\frac{\partial L}{\partial\dot y}$成了$m\dot y+mgt$，方程是${m\ddot y+mg+mg=0}$。也就是${\ddot y=-2g}$。
 
-      E 变了：$\frac{\partial L}{\partial\dot y}$成了$m\dot y+mgt$，方程是${m\ddot y+mg+mg=0}$。也就是${\ddot y=-2g}$。
+      E 不变：${mu\dot y=\dv{}{t}(muy)}$，积分只剩两端的值，对每条路径都一样。
 
-      所以选 C、E。
+      所以选 C、D。
   solution: |
-    选 C、E。C 把重力关掉了，球匀速走。E 把重力加了一倍，${\ddot y=-2g}$。
+    选 C、D。C 把重力关掉了，球匀速走。D 把重力加了一倍，${\ddot y=-2g}$。
 
     B 最容易选错。变号以后，原来分数最低的路变成了分数最高的。可是球要的是驻值，最低、最高都算，它照走原来的路。
 

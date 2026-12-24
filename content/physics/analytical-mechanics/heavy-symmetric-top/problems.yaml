@@ -65,10 +65,10 @@
       - |
         ${\dot\varphi=10}$
       - |
-        ${\dot\varphi=100}$
-      - |
         ${\dot\varphi=50}$
-    value: [3, 5]
+      - |
+        ${\dot\varphi=100}$
+    value: [3, 4]
   hints:
     - |
       往上抬，就是$\theta$开始变小。松手时${\dot\theta=0}$，要看$\ddot\theta$的正负。
@@ -83,11 +83,11 @@
     - |
       二次项的系数是正的，所以括号里只在两个根之间是负的。两个根就是两种匀速进动的角速度，例 1 算过，约$3.44$和$65.8$。
 
-      C、E 在两个根之间，${\ddot\theta<0}$，对称轴往上抬。A、B 比小根还小，D 比大根还大，都有${\ddot\theta>0}$，对称轴往下掉。
+      C、D 在两个根之间，${\ddot\theta<0}$，对称轴往上抬。A、B 比小根还小，E 比大根还大，都有${\ddot\theta>0}$，对称轴往下掉。
 
-      所以选 C、E。
+      所以选 C、D。
   solution: |
-    选 C、E。${I_1\cos\theta\,\dot\varphi^2-I_3\omega_3\dot\varphi+Mgl}$只在它的两个根之间是负的。两个根约是$3.44$和$65.8$。$\dot\varphi$在它们之间时，${\ddot\theta<0}$，对称轴往上抬。
+    选 C、D。${I_1\cos\theta\,\dot\varphi^2-I_3\omega_3\dot\varphi+Mgl}$只在它的两个根之间是负的。两个根约是$3.44$和$65.8$。$\dot\varphi$在它们之间时，${\ddot\theta<0}$，对称轴往上抬。
 
     佩里的口诀是从慢进动说起的。比$3.44$快一些就抬，慢一些就掉，都对。
 
