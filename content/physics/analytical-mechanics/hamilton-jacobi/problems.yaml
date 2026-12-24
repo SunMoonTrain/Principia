@@ -1,7 +1,13 @@
 - id: p1
   tier: easy
   statement: |
-    自由质点$H=\frac{p^2}{2m}$，:term[哈密顿-雅可比方程]{id="physics.analytical-mechanics.hamilton-jacobi-equation"}有:term[完全积分]{id="physics.analytical-mechanics.complete-integral"}$S=\alpha q-\frac{\alpha^2t}{2m}$。取$m=2\,\mathrm{kg}$、$\alpha=4\,\mathrm{kg\cdot m/s}$，常数$\beta=\frac{\partial S}{\partial\alpha}=-1\,\mathrm{m}$。求$t=3\,\mathrm{s}$时的$q$。
+    自由质点的哈密顿量是${H=\frac{p^2}{2m}}$，:term[哈密顿-雅可比方程]{id="physics.analytical-mechanics.hamilton-jacobi-equation"}有:term[完全积分]{id="physics.analytical-mechanics.complete-integral"}
+
+    $$
+    S=\alpha q-\frac{\alpha^2t}{2m} .
+    $$
+
+    取${m=2\,\mathrm{kg}}$、${\alpha=4\,\mathrm{kg\cdot m/s}}$，常数${\beta=\frac{\partial S}{\partial\alpha}=-1\,\mathrm{m}}$。求${t=3\,\mathrm{s}}$时的$q$。
   answer:
     type: number
     value: 5
@@ -11,16 +17,22 @@
     - |
       先算出$\frac{\partial S}{\partial\alpha}$，令它等于$\beta$，解出$q(t)$。
     - |
-      $\frac{\partial S}{\partial\alpha}=q-\frac{\alpha t}{m}$，所以$q=\beta+\frac{\alpha}{m}t$。
+      ${\frac{\partial S}{\partial\alpha}=q-\frac{\alpha t}{m}}$，所以${q=\beta+\frac{\alpha}{m}t}$。
     - |
-      $q=-1+\frac{4}{2}\times3=5\,\mathrm{m}$。这是速度$\frac{\alpha}{m}=2\,\mathrm{m/s}$的匀速运动，$\alpha$是动量，$\beta$是$t=0$时的位置。
+      代入数值，${q=-1+\frac{4}{2}\times3=5}$，单位是米，填 5。
+
+      这是速度${\frac{\alpha}{m}=2\,\mathrm{m/s}}$的匀速运动。$\alpha$是动量，$\beta$是${t=0}$时的位置。
   solution: |
-    $\beta=q-\frac{\alpha t}{m}$，$q=\beta+\frac{\alpha t}{m}=-1+6=5\,\mathrm{m}$。
+    ${\beta=q-\frac{\alpha t}{m}}$，所以${q=\beta+\frac{\alpha t}{m}=-1+6=5}$，单位是米。
+
+    $\alpha$是动量，$\beta$是${t=0}$时的位置。两个不动的数说完了整个匀速运动。
 
 - id: p2
   tier: easy
   statement: |
-    自由质点$H=\frac{p^2}{2}$（取$m=1$，无量纲）。下面哪些$S(q,t)$满足:term[哈密顿-雅可比方程]{id="physics.analytical-mechanics.hamilton-jacobi-equation"}（$\alpha$是任意常数，要求对所有$\alpha$都成立；$t>0$）？
+    自由质点取${m=1}$，各个量都按无量纲的数处理，${H=\frac{p^2}{2}}$。
+
+    下面哪些$S(q,t)$满足:term[哈密顿-雅可比方程]{id="physics.analytical-mechanics.hamilton-jacobi-equation"}？这里${t>0}$，$\alpha$是任意常数，要求对所有$\alpha$都成立。
   answer:
     type: choice
     multiple: true
@@ -36,20 +48,42 @@
     value: [1, 2]
   hints:
     - |
-      方程是$\frac12\bigl(\frac{\partial S}{\partial q}\bigr)^2+\frac{\partial S}{\partial t}=0$，逐个代进去，看是不是对所有$q$、$t$都成立。
+      方程是${\frac12\bigl(\frac{\partial S}{\partial q}\bigr)^2+\frac{\partial S}{\partial t}=0}$。逐个代进去，看是不是对所有$q$、$t$都成立。
     - |
-      B：$\frac{\partial S}{\partial q}=\frac{q}{t}$，$\frac{\partial S}{\partial t}=-\frac{q^2}{2t^2}$。C：左边是$\frac12\alpha^2-\alpha$。D：左边是$\frac12t^2+q$。
-    - |
-      A：$\frac12\alpha^2-\frac12\alpha^2=0$，满足。B：$\frac12\cdot\frac{q^2}{t^2}-\frac{q^2}{2t^2}=0$，满足。C：$\frac12\alpha^2-\alpha$只在$\alpha=0$或$2$时为零，不是对所有常数都满足，作为含常数的解不行。D：$\frac12t^2+q$不恒为零。
+      B 的两个偏导数是${\frac{\partial S}{\partial q}=\frac{q}{t}}$、${\frac{\partial S}{\partial t}=-\frac{q^2}{2t^2}}$。
 
-      答案是 A、B。B 是$t=0$时从原点出发、$t$时刻到达$q$的那段运动的作用量（见 p5）。
+      C 的左边是$\frac12\alpha^2-\alpha$，D 的左边是$\frac12t^2+q$。
+    - |
+      A：${\frac12\alpha^2-\frac12\alpha^2=0}$，满足。
+
+      B：${\frac12\cdot\frac{q^2}{t^2}-\frac{q^2}{2t^2}=0}$，满足。
+
+      C：$\frac12\alpha^2-\alpha$只在$\alpha$是 0 或 2 时为零，不是对所有$\alpha$都成立，不满足。
+
+      D：$\frac12t^2+q$不恒为零，不满足。所以选 A、B。
   solution: |
-    A、B。代入$\frac12(\partial_qS)^2+\partial_tS$：A、B 恒为零，C 得$\frac12\alpha^2-\alpha$，D 得$\frac12t^2+q$。
+    选 A、B。把四个$S$代进$\frac12\bigl(\frac{\partial S}{\partial q}\bigr)^2+\frac{\partial S}{\partial t}$：
+
+    - A、B 恒为零。
+    - C 得$\frac12\alpha^2-\alpha$，只在$\alpha$是 0 或 2 时为零。
+    - D 得$\frac12t^2+q$，不恒为零。
+
+    B 不含任意常数。它是从原点出发、$t$时刻到达$q$的那段运动的作用量，见第 5 题。
 
 - id: p3
   tier: medium
   statement: |
-    质点受恒力$F$作一维运动，$H=\frac{p^2}{2m}-Fq$。验证$S(q,\alpha,t)=(\alpha+Ft)\,q-\frac{(\alpha+Ft)^3}{6mF}$满足:term[哈密顿-雅可比方程]{id="physics.analytical-mechanics.hamilton-jacobi-equation"}，再由$\beta=\frac{\partial S}{\partial\alpha}$求运动。取$m=1\,\mathrm{kg}$、$F=2\,\mathrm{N}$、$\alpha=1\,\mathrm{kg\cdot m/s}$、$\beta=0$，求$t=1\,\mathrm{s}$时的$q$。
+    质点受恒力$F$作一维运动，${H=\frac{p^2}{2m}-Fq}$。
+
+    先验证
+
+    $$
+    S(q,\alpha,t)=(\alpha+Ft)\,q-\frac{(\alpha+Ft)^3}{6mF}
+    $$
+
+    满足:term[哈密顿-雅可比方程]{id="physics.analytical-mechanics.hamilton-jacobi-equation"}，再由${\beta=\frac{\partial S}{\partial\alpha}}$求运动。
+
+    取${m=1\,\mathrm{kg}}$，${F=2\,\mathrm{N}}$。两个常数取${\alpha=1\,\mathrm{kg\cdot m/s}}$、${\beta=0}$。求${t=1\,\mathrm{s}}$时的$q$。
   answer:
     type: number
     value: 9/4
@@ -57,120 +91,354 @@
       $\mathrm{m}$
   hints:
     - |
-      代入$\frac{1}{2m}\bigl(\frac{\partial S}{\partial q}\bigr)^2-Fq+\frac{\partial S}{\partial t}$，看是否恒为零；再对$\alpha$求偏导数。
+      代入$\frac{1}{2m}\bigl(\frac{\partial S}{\partial q}\bigr)^2-Fq+\frac{\partial S}{\partial t}$，看是否恒为零。再对$\alpha$求偏导数。
     - |
-      $\frac{\partial S}{\partial q}=\alpha+Ft$，$\frac{\partial S}{\partial t}=Fq-\frac{(\alpha+Ft)^2}{2m}$；$\frac{\partial S}{\partial\alpha}=q-\frac{(\alpha+Ft)^2}{2mF}$。
-    - |
-      $\frac{1}{2m}(\alpha+Ft)^2-Fq+Fq-\frac{(\alpha+Ft)^2}{2m}=0$，满足方程。由$\beta=q-\frac{(\alpha+Ft)^2}{2mF}$得
+      三个偏导数是
 
       $$
-      q=\beta+\frac{(\alpha+Ft)^2}{2mF} ,
+      \begin{aligned}
+      \frac{\partial S}{\partial q}&=\alpha+Ft ,\\
+      \frac{\partial S}{\partial t}&=Fq-\frac{(\alpha+Ft)^2}{2m} ,\\
+      \frac{\partial S}{\partial\alpha}&=q-\frac{(\alpha+Ft)^2}{2mF} .
+      \end{aligned}
+      $$
+    - |
+      代进方程的左边，
+
+      $$
+      \frac{(\alpha+Ft)^2}{2m}-Fq+Fq-\frac{(\alpha+Ft)^2}{2m}=0 ,
       $$
 
-      $p=\frac{\partial S}{\partial q}=\alpha+Ft$：动量均匀增加，是匀加速运动。代入数值，$q=\frac{(1+2)^2}{2\times1\times2}=\frac94=2.25\,\mathrm{m}$。答案填 `9/4`。用牛顿定律核对：$t=0$时$q=\frac14\,\mathrm{m}$、速度$1\,\mathrm{m/s}$、加速度$2\,\mathrm{m/s^2}$，一秒后$q=\frac14+1+1=\frac94$。
+      满足方程。由${\beta=\frac{\partial S}{\partial\alpha}}$得
+
+      $$
+      q=\beta+\frac{(\alpha+Ft)^2}{2mF} .
+      $$
+
+      代入数值，${q=\frac{(1+2)^2}{2\times1\times2}=\frac94}$，单位是米，填 `9/4` 或 2.25。
+
+      用牛顿定律核对。${t=0}$时${q=\frac14\,\mathrm{m}}$，速度是$1\,\mathrm{m/s}$。加速度是$2\,\mathrm{m/s^2}$。一秒后${q=\frac14+1+1=\frac94}$，一致。
   solution: |
-    $S$满足方程；$q=\beta+\frac{(\alpha+Ft)^2}{2mF}=\frac94\,\mathrm{m}$，$p=\alpha+Ft$，是匀加速运动。
+    代入可见$S$满足方程。由${\beta=\frac{\partial S}{\partial\alpha}}$，
+
+    $$
+    q=\beta+\frac{(\alpha+Ft)^2}{2mF}=\frac{(1+2)^2}{4}\,\mathrm{m}=\frac94\,\mathrm{m} .
+    $$
+
+    动量${p=\frac{\partial S}{\partial q}=\alpha+Ft}$均匀增加，这是匀加速运动。
 
 - id: p4
   tier: medium
   statement: |
-    质量$m=1\,\mathrm{kg}$的质点在引力势能$V=-\frac{k}{r}$（$k=1\,\mathrm{J\cdot m}$）里运动。某一时刻它在$r=1\,\mathrm{m}$处，速度$1.2\,\mathrm{m/s}$，方向垂直于矢径。用例 2 得到的轨道，求它离力心最远时的距离。
+    质量${m=1\,\mathrm{kg}}$的质点在引力势能${V=-\frac{k}{r}}$里运动，${k=1\,\mathrm{J\cdot m}}$。某一时刻它在${r=1\,\mathrm{m}}$处，速度是$1.2\,\mathrm{m/s}$，方向垂直于矢径。
+
+    用例 2 得到的轨道，求它离力心最远时的距离。填准确值，或保留三位有效数字。
   answer:
     type: number
     value: 18/7
     unit: |
       $\mathrm{m}$
+  tolerance: { rel: 5.0e-3 }
   hints:
     - |
       先由此刻的状态求出两个常数：角动量$\alpha_\varphi$和能量$E$。再求偏心率$e$和$\frac{\alpha_\varphi^2}{mk}$。
     - |
-      $\alpha_\varphi=mrv=1.2$，$E=\frac12mv^2-\frac{k}{r}=-0.28$，$e=\sqrt{1+\frac{2E\alpha_\varphi^2}{mk^2}}$。最远处$\cos(\varphi-\beta_\varphi)=-1$。
+      ${\alpha_\varphi=mrv}$，${E=\frac12mv^2-\frac{k}{r}}$，${e=\sqrt{1+\frac{2E\alpha_\varphi^2}{mk^2}}}$。最远处${\cos(\varphi-\beta_\varphi)=-1}$。
     - |
-      $\alpha_\varphi=1\times1\times1.2=1.2\,\mathrm{kg\cdot m^2/s}$，$E=0.72-1=-0.28\,\mathrm{J}$，$e=\sqrt{1-2\times0.28\times1.44}=\sqrt{0.1936}=0.44$，$\frac{\alpha_\varphi^2}{mk}=1.44\,\mathrm{m}$。
+      用国际单位，
 
-      最远距离$r_{\max}=\frac{1.44}{1-0.44}=\frac{18}{7}\approx2.571\,\mathrm{m}$；最近距离$\frac{1.44}{1+0.44}=1\,\mathrm{m}$，正是出发点，出发时速度垂直于矢径，那里是近点。答案填 `18/7`。
+      $$
+      \begin{aligned}
+      \alpha_\varphi&=1\times1\times1.2=1.2 ,\\
+      E&=0.72-1=-0.28 ,\\
+      e&=\sqrt{1-2\times0.28\times1.44}=0.44 .
+      \end{aligned}
+      $$
+
+      又有${\frac{\alpha_\varphi^2}{mk}=1.44\,\mathrm{m}}$。所以最远的距离是
+
+      $$
+      r_{\max}=\frac{1.44}{1-0.44}\,\mathrm{m}=\frac{18}{7}\,\mathrm{m}\approx2.57\,\mathrm{m} ,
+      $$
+
+      填 `18/7` 或 2.57。
+
+      最近的距离是${\frac{1.44}{1+0.44}=1}$，单位是米，正是出发的地方。
   solution: |
-    $\alpha_\varphi=1.2$，$E=-0.28$，$e=0.44$，$r_{\max}=\frac{\alpha_\varphi^2/(mk)}{1-e}=\frac{1.44}{0.56}=\frac{18}{7}\,\mathrm{m}$。
+    ${\alpha_\varphi=1.2}$，${E=-0.28}$，${e=0.44}$，都用国际单位。所以
+
+    $$
+    r_{\max}=\frac{\alpha_\varphi^2/(mk)}{1-e}=\frac{1.44}{0.56}\,\mathrm{m}=\frac{18}{7}\,\mathrm{m}\approx2.57\,\mathrm{m} .
+    $$
+
+    出发时速度垂直于矢径，那里是最近的一点。速度只比圆轨道的$1\,\mathrm{m/s}$大两成，最远处却是最近处的两倍半还多。
 
 - id: p5
   tier: hard
   statement: |
-    设$S(q,\alpha,t)$是:term[哈密顿-雅可比方程]{id="physics.analytical-mechanics.hamilton-jacobi-equation"}的一个:term[完全积分]{id="physics.analytical-mechanics.complete-integral"}，$q(t)$是由它给出的一个真实运动。证明沿这个运动$\dv{}{t}S\bigl(q(t),\alpha,t\bigr)=L$。
+    （1）设$S(q,\alpha,t)$是:term[哈密顿-雅可比方程]{id="physics.analytical-mechanics.hamilton-jacobi-equation"}的一个:term[完全积分]{id="physics.analytical-mechanics.complete-integral"}，$q(t)$是由它给出的一个真实运动。证明沿这个运动，$S\bigl(q(t),\alpha,t\bigr)$对$t$的导数等于拉格朗日量（Lagrangian）$L$。
 
-    再看自由质点：验证$S_2(q,t)=\frac{m(q-q_0)^2}{2(t-t_0)}$（$q_0$、$t_0$是常数，$t>t_0$）满足哈密顿-雅可比方程，并且正好等于从$(q_0,t_0)$走到$(q,t)$的真实运动的作用量$\int_{t_0}^{t}L\,\dd t$。$S_2$对终点的$q$、$t$求偏导数，分别得到什么？
+    （2）再看自由质点。$q_0$、$t_0$是常数，${t>t_0}$。验证
+
+    $$
+    S_2(q,t)=\frac{m(q-q_0)^2}{2(t-t_0)}
+    $$
+
+    满足哈密顿-雅可比方程。
+
+    （3）真实的运动从$(q_0,t_0)$走到$(q,t)$。证明它的作用量$\int_{t_0}^{t}L\,\dd t'$正好等于$S_2$。
+
+    （4）$S_2$对终点的$q$、$t$求偏导数，分别得到什么？
   hints:
     - |
-      用链式法则展开$\dv{S}{t}$，再用$p_j=\frac{\partial S}{\partial q_j}$和方程本身$\frac{\partial S}{\partial t}=-H$。
-    - |
-      $\dv{S}{t}=\sum_jp_j\dot q_j-H=L$。自由质点从$(q_0,t_0)$到$(q,t)$的真实运动是匀速的，速度$v=\frac{q-q_0}{t-t_0}$，$L=\frac12mv^2$不变。
-    - |
-      沿运动，$\dv{S}{t}=\sum_j\frac{\partial S}{\partial q_j}\dot q_j+\frac{\partial S}{\partial t}$。由完全积分给出的运动满足$p_j=\frac{\partial S}{\partial q_j}$，方程又说$\frac{\partial S}{\partial t}=-H(q,p,t)$，所以$\dv{S}{t}=\sum_jp_j\dot q_j-H=L$。$S$沿真实运动的增量就是这段运动的作用量。
+      （1）用链式法则展开$\dv{S}{t}$，再用${p_j=\frac{\partial S}{\partial q_j}}$和方程本身。
 
-      自由质点：$\frac{\partial S_2}{\partial q}=\frac{m(q-q_0)}{t-t_0}$，$\frac{\partial S_2}{\partial t}=-\frac{m(q-q_0)^2}{2(t-t_0)^2}$，于是$\frac{1}{2m}\bigl(\frac{\partial S_2}{\partial q}\bigr)^2+\frac{\partial S_2}{\partial t}=0$，满足方程。真实运动速度不变，$\int_{t_0}^{t}\frac12mv^2\,\dd t=\frac12m\frac{(q-q_0)^2}{(t-t_0)^2}(t-t_0)=S_2$。
+      （3）自由质点从一点到另一点的真实运动是什么样的？
+    - |
+      （1）方程说${\frac{\partial S}{\partial t}=-H}$，而$\sum_jp_j\dot q_j-H$是什么？
 
-      $\frac{\partial S_2}{\partial q}=mv=p$是到达终点时的动量，$\frac{\partial S_2}{\partial t}=-\frac12mv^2=-E$是负的能量。作用量对终点位置的变化率是动量、对终点时刻的变化率是负的能量，这正是哈密顿-雅可比方程$\frac{\partial S}{\partial t}+H\bigl(q,\frac{\partial S}{\partial q}\bigr)=0$的来历。
+      （3）真实运动是匀速的，速度是${v=\frac{q-q_0}{t-t_0}}$，${L=\frac12mv^2}$一直不变。
+
+      （4）把两个偏导数用$v$写出来。
+    - |
+      （1）沿运动，由链式法则，
+
+      $$
+      \dv{S}{t}=\sum_j\frac{\partial S}{\partial q_j}\dot q_j+\frac{\partial S}{\partial t} .
+      $$
+
+      $\alpha$不随时间变，所以没有它的项。由完全积分给出的运动满足${p_j=\frac{\partial S}{\partial q_j}}$。方程又说${\frac{\partial S}{\partial t}=-H(q,p,t)}$。所以
+
+      $$
+      \dv{S}{t}=\sum_jp_j\dot q_j-H=L .
+      $$
+
+      两边对时间积分，$S$沿真实运动的增加量，就是这段运动的作用量。
+
+      （2）两个偏导数是
+
+      $$
+      \frac{\partial S_2}{\partial q}=\frac{m(q-q_0)}{t-t_0},\qquad \frac{\partial S_2}{\partial t}=-\frac{m(q-q_0)^2}{2(t-t_0)^2} .
+      $$
+
+      第一个平方，除以$2m$，正好和第二个抵消。所以${\frac{1}{2m}\bigl(\frac{\partial S_2}{\partial q}\bigr)^2+\frac{\partial S_2}{\partial t}=0}$，满足方程。
+
+      （3）真实运动的速度不变，${v=\frac{q-q_0}{t-t_0}}$，${L=\frac12mv^2}$也不变。作用量是
+
+      $$
+      \frac12mv^2(t-t_0)=\frac12m\frac{(q-q_0)^2}{(t-t_0)^2}(t-t_0)=S_2 .
+      $$
+
+      （4）用$v$写出来，${\frac{\partial S_2}{\partial q}=mv=p}$，是到达终点时的动量。${\frac{\partial S_2}{\partial t}=-\frac12mv^2=-E}$，是能量加一个负号。
+
+      所以可以把真实运动的作用量看成终点的函数。它对位置的变化率是动量，对时刻的变化率是负的能量。把这两条代进${E=H(q,p)}$，就是哈密顿-雅可比方程。
   reference: |
-    $\dv{S}{t}=\sum\partial_{q_j}S\,\dot q_j+\partial_tS=\sum p_j\dot q_j-H=L$。自由质点：$\partial_qS_2=\frac{m(q-q_0)}{t-t_0}$，$\partial_tS_2=-\frac{m(q-q_0)^2}{2(t-t_0)^2}$，满足方程；匀速运动$v=\frac{q-q_0}{t-t_0}$，$\int L\,\dd t=\frac12mv^2(t-t_0)=S_2$。$\partial_qS_2=p$，$\partial_tS_2=-E$。
+    （1）$\dv{S}{t}=\sum\partial_{q_j}S\,\dot q_j+\partial_tS=\sum p_j\dot q_j-H=L$。
+
+    （2）$\partial_qS_2=\frac{m(q-q_0)}{t-t_0}$，$\partial_tS_2=-\frac{m(q-q_0)^2}{2(t-t_0)^2}$，满足方程。
+
+    （3）匀速运动$v=\frac{q-q_0}{t-t_0}$，$\int L\,\dd t=\frac12mv^2(t-t_0)=S_2$。
+
+    （4）$\partial_qS_2=p$，$\partial_tS_2=-E$。
 
 - id: p6
   tier: hard
   statement: |
-    平面各向同性振子，势能$V=\frac12kr^2$。照例 2 的做法，在极坐标里分离变量，写出轨道方程的积分；令$w=\frac{1}{r^2}$把它积出来，证明轨道是以原点为中心的椭圆。对照例 2：开普勒问题的椭圆以力心为焦点，这里的椭圆却以力心为中心。
+    平面各向同性振子的势能是${V=\frac12kr^2}$，${k>0}$，角动量不为零。
+
+    （1）照例 2 的做法，在极坐标里分离变量，写出轨道方程的积分。
+
+    （2）令${w=\frac{1}{r^2}}$把它积出来，证明轨道是以原点为中心的椭圆。
+
+    （3）开普勒问题的椭圆以力心为焦点，这里的椭圆却以力心为中心。对照两个轨道方程，差别出在哪里？
   hints:
     - |
-      轨道方程是$\varphi-\beta_\varphi=\int\frac{\alpha_\varphi\,\dd r}{r^2\sqrt{2m(E-\frac12kr^2)-\alpha_\varphi^2/r^2}}$。用$w=\frac{1}{r^2}$时，$\frac{\dd r}{r^2}=-\frac{\dd w}{2\sqrt w}$。
+      （1）把例 2 的轨道积分里的$V$换成$\frac12kr^2$。
+
+      （2）用${w=\frac{1}{r^2}}$时，${\frac{\dd r}{r^2}=-\frac{\dd w}{2\sqrt w}}$。
     - |
-      换元后被积函数是$-\frac{\alpha_\varphi}{2}\frac{\dd w}{\sqrt{2mEw-mk-\alpha_\varphi^2w^2}}$，配方以后是反余弦。结果里出现的是$\cos2(\varphi-\beta_\varphi)$。
+      （2）换元以后，被积函数是
+
+      $$
+      -\frac{\alpha_\varphi}{2}\cdot\frac{\dd w}{\sqrt{2mEw-mk-\alpha_\varphi^2w^2}} .
+      $$
+
+      配方以后积出来是反余弦。
+
+      （3）看余弦里面，$\varphi$前面的系数各是多少。
     - |
-      令$w=\frac{1}{r^2}$，$\dd w=-\frac{2\,\dd r}{r^3}$，$\frac{\dd r}{r^2}=-\frac{\dd w}{2\sqrt w}$；根号$\sqrt{2mE-mkr^2-\alpha_\varphi^2/r^2}=\frac{\sqrt{2mEw-mk-\alpha_\varphi^2w^2}}{\sqrt w}$。所以
+      （1）取${\alpha_\varphi>0}$，轨道方程是
+
+      $$
+      \varphi-\beta_\varphi=\int\frac{\alpha_\varphi\,\dd r}{r^2\sqrt{2mE-mkr^2-\alpha_\varphi^2/r^2}} .
+      $$
+
+      （2）令${w=\frac{1}{r^2}}$，则${\dd w=-\frac{2\,\dd r}{r^3}}$，所以${\frac{\dd r}{r^2}=-\frac{\dd w}{2\sqrt w}}$。根号变成
+
+      $$
+      \sqrt{2mE-mkr^2-\frac{\alpha_\varphi^2}{r^2}}=\frac{\sqrt{2mEw-mk-\alpha_\varphi^2w^2}}{\sqrt w} .
+      $$
+
+      代进去，$\sqrt w$约掉。再配方，记
+
+      $$
+      w_0=\frac{mE}{\alpha_\varphi^2},\qquad D^2=w_0^2-\frac{mk}{\alpha_\varphi^2},\qquad D\ge0 .
+      $$
+
+      ${D>0}$时，
 
       $$
       \begin{aligned}
       \varphi-\beta_\varphi&=-\frac{\alpha_\varphi}{2}\int\frac{\dd w}{\sqrt{2mEw-mk-\alpha_\varphi^2w^2}}\\
-      &=-\frac12\int\frac{\dd w}{\sqrt{D^2-(w-w_0)^2}}=\frac12\arccos\frac{w-w_0}{D},
+      &=-\frac12\int\frac{\dd w}{\sqrt{D^2-(w-w_0)^2}}\\
+      &=\frac12\arccos\frac{w-w_0}{D} .
       \end{aligned}
       $$
 
-      其中配方给出$w_0=\frac{mE}{\alpha_\varphi^2}$，$D^2=w_0^2-\frac{mk}{\alpha_\varphi^2}$。于是$\frac{1}{r^2}=w_0+D\cos2(\varphi-\beta_\varphi)$。
+      于是${\frac{1}{r^2}=w_0+D\cos2(\varphi-\beta_\varphi)}$。${D=0}$时$w$一直等于$w_0$，式子也对，轨道是圆。
 
-      取$\beta_\varphi=0$的方向为$x$轴，$\cos2\varphi=\cos^2\varphi-\sin^2\varphi$，两边乘$r^2$：$1=(w_0+D)x^2+(w_0-D)y^2$。因为$0\le D<w_0$，这是以原点为中心、半轴为$\frac{1}{\sqrt{w_0\pm D}}$的椭圆。
+      把$x$轴取在${\varphi=\beta_\varphi}$的方向，从它量起，${\cos2\varphi=\cos^2\varphi-\sin^2\varphi}$。两边乘$r^2$，得
 
-      两个问题都得到闭合的椭圆，但开普勒问题里出现的是$\cos(\varphi-\beta_\varphi)$，力心在焦点上，绕一圈$r$变化一个周期；这里是$\cos2(\varphi-\beta_\varphi)$，力心在中心，绕一圈$r$变化两个周期。在所有幂律的有心力里，只有这两种力让所有有界轨道都闭合（伯特兰定理，Bertrand's theorem）。
+      $$
+      1=(w_0+D)x^2+(w_0-D)y^2 .
+      $$
+
+      $mk$是正的，所以${0\le D<w_0}$，两个系数都是正的。这是以原点为中心的椭圆，两个半轴是$\frac{1}{\sqrt{w_0+D}}$和$\frac{1}{\sqrt{w_0-D}}$。
+
+      （3）开普勒问题里出现的是$\cos(\varphi-\beta_\varphi)$。绕一圈，$r$只从近到远再回来一次。近点、远点在力心的两侧，一近一远，力心就偏在一头的焦点上。
+
+      这里出现的是$\cos2(\varphi-\beta_\varphi)$。绕一圈，$r$起伏两次。转过半圈，$r$和原来一样，所以椭圆关于力心对称，力心在正中间。
+
+      两种力有一点相同，绕一圈$r$都起伏整数次，轨道都闭合。大小正比于$r$的幂、指向力心的各种力里，只有这两种让所有有界的轨道都闭合。这是伯特兰定理（Bertrand's theorem），这里不证。
   reference: |
-    $w=1/r^2$，$\frac{\dd r}{r^2}=-\frac{\dd w}{2\sqrt w}$，轨道积分化为$-\frac{\alpha_\varphi}{2}\int\frac{\dd w}{\sqrt{2mEw-mk-\alpha_\varphi^2w^2}}=\frac12\arccos\frac{w-w_0}{D}$，$w_0=\frac{mE}{\alpha_\varphi^2}$，$D^2=w_0^2-\frac{mk}{\alpha_\varphi^2}$。得$\frac{1}{r^2}=w_0+D\cos2(\varphi-\beta_\varphi)$，即$(w_0+D)x^2+(w_0-D)y^2=1$，以原点为中心的椭圆。开普勒为$\cos(\varphi-\beta)$、焦点在力心。伯特兰定理：只有这两种幂律力的有界轨道都闭合。
+    （1）$\varphi-\beta_\varphi=\int\frac{\alpha_\varphi\,\dd r}{r^2\sqrt{2mE-mkr^2-\alpha_\varphi^2/r^2}}$。
+
+    （2）$w=1/r^2$，$\frac{\dd r}{r^2}=-\frac{\dd w}{2\sqrt w}$，积分化为$-\frac{\alpha_\varphi}{2}\int\frac{\dd w}{\sqrt{2mEw-mk-\alpha_\varphi^2w^2}}=\frac12\arccos\frac{w-w_0}{D}$，$w_0=\frac{mE}{\alpha_\varphi^2}$，$D^2=w_0^2-\frac{mk}{\alpha_\varphi^2}$。得$\frac{1}{r^2}=w_0+D\cos2(\varphi-\beta_\varphi)$，即$(w_0+D)x^2+(w_0-D)y^2=1$，以原点为中心的椭圆。
+
+    （3）开普勒为$\cos(\varphi-\beta_\varphi)$，绕一圈$r$起伏一次，力心在焦点；这里是$\cos2(\varphi-\beta_\varphi)$，起伏两次，关于力心对称。伯特兰定理：指向力心的幂律力里，只有这两种的有界轨道都闭合（圆轨道以外也闭合）。
 
 - id: p7
   tier: thinking
   statement: |
-    几何图像里，轨道处处垂直于$W$的等值线，就像光线垂直于波面。把$S=W-Et$想成一个波的相位，一维时，等相位点$S(q,t)=$常数以多快的速度移动？它和质点本身的速度一样吗？如果学过量子力学，试着把$\psi=Ae^{iS/\hbar}$代进薛定谔方程（Schrödinger equation），看$\hbar\to0$时剩下什么。
+    几何图像里，轨道处处垂直于$W$的等值线，就像光线垂直于波面。把${S=W-Et}$想成一个波的相位。
+
+    （1）一维时，等相位点（$S(q,t)$取定值的点）以多快的速度移动？
+
+    （2）它和质点本身的速度一样吗？
+
+    （3）如果学过量子力学，把${\psi=Ae^{iS/\hbar}}$代进薛定谔方程（Schrödinger equation），看${\hbar\to0}$时剩下什么。
   hints:
     - |
-      等相位点满足$\dd S=\frac{\partial S}{\partial q}\dd q+\frac{\partial S}{\partial t}\dd t=0$，即$p\,\dd q-E\,\dd t=0$。
-    - |
-      等相位点的速度是$\frac{E}{p}$，质点的速度是$\frac{p}{m}$。自由质点$E=\frac{p^2}{2m}$时，前者是后者的一半；能量零点一换，前者也跟着变。
-    - |
-      由$p\,\dd q=E\,\dd t$，等相位点以$\frac{E}{p}$的速度移动。它和质点的速度$\frac{p}{m}$不同：自由质点时只有一半，而且给势能加一个常数，$E$变了，这个速度也跟着变，所以它不是能直接测量的量。真正对应质点运动的是波包（wave packet）的群速度（group velocity），那是另一回事。
+      （1）等相位点满足${\dd S=0}$，把$\dd S$用两个偏导数写出来。
 
-      哈密顿当年正是从光学出发发现这套理论的：光线垂直于波面，费马原理（Fermat's principle）说光走时间取驻值的路，力学里轨道垂直于$S$的等值面，作用量取驻值。
+      （3）对$t$求一次导，对$q$求两次导，再按$\hbar$的幂整理。
+    - |
+      （1）${\dd S=p\,\dd q-E\,\dd t}$。
 
-      量子力学里，薛定谔方程$i\hbar\frac{\partial\psi}{\partial t}=-\frac{\hbar^2}{2m}\frac{\partial^2\psi}{\partial q^2}+V\psi$，代入$\psi=Ae^{iS/\hbar}$，按$\hbar$的幂整理，最低阶给出$-\frac{\partial S}{\partial t}=\frac{1}{2m}\bigl(\frac{\partial S}{\partial q}\bigr)^2+V$，正是哈密顿-雅可比方程。经典力学是波动力学（wave mechanics）在$\hbar\to0$时的「几何光学」（geometric optics）极限，$S$就是以$\hbar$为单位的相位；以后量子力学的 WKB 近似（WKB approximation）就从这里出发。
+      （2）质点的速度是$\frac{p}{m}$。先拿自由质点${E=\frac{p^2}{2m}}$比一比。
+
+      （3）只留不含$\hbar$的项。
+    - |
+      （1）等相位点满足
+
+      $$
+      \dd S=\frac{\partial S}{\partial q}\dd q+\frac{\partial S}{\partial t}\dd t=p\,\dd q-E\,\dd t=0 .
+      $$
+
+      所以它以速度$\frac{E}{p}$移动，叫作相速度（phase velocity）。
+
+      （2）不一样，质点的速度是$\frac{p}{m}$。自由质点的${E=\frac{p^2}{2m}}$，相速度是$\frac{p}{2m}$，只有质点速度的一半。
+
+      两者还有一个差别。给势能加上一个常数，$E$跟着变，$p$不变，相速度就变了。它甚至可以反向。质点的速度却不变，所以等相位点的速度不是质点怎样动的可靠标志。
+
+      和质点对应的是一小团波的整体，也就是波包（wave packet）。它的速度叫群速度（group velocity），是$\frac{\partial E}{\partial p}$。对${E=\frac{p^2}{2m}+V}$，它正好是$\frac{p}{m}$，也不受常数影响。
+
+      （3）取一维。设$A$、$S$里都不含$\hbar$。方程是
+
+      $$
+      i\hbar\frac{\partial\psi}{\partial t}=-\frac{\hbar^2}{2m}\frac{\partial^2\psi}{\partial q^2}+V\psi .
+      $$
+
+      求导时，每从$e^{iS/\hbar}$里掉出一个因子，就带一个$\frac1\hbar$。左边是
+
+      $$
+      \Bigl(-A\frac{\partial S}{\partial t}+i\hbar\frac{\partial A}{\partial t}\Bigr)e^{iS/\hbar} .
+      $$
+
+      右边第一项是
+
+      $$
+      \Bigl[\frac{A}{2m}\Bigl(\frac{\partial S}{\partial q}\Bigr)^2+\text{含}\,\hbar\,\text{或}\,\hbar^2\,\text{的项}\Bigr]e^{iS/\hbar} .
+      $$
+
+      令${\hbar\to0}$，在$A$不为零的地方约去它，剩下
+
+      $$
+      -\frac{\partial S}{\partial t}=\frac{1}{2m}\Bigl(\frac{\partial S}{\partial q}\Bigr)^2+V .
+      $$
+
+      这正是哈密顿-雅可比方程。所以经典力学像是波动力学的几何光学（geometric optics）极限，$\frac S\hbar$就是相位。量子力学的 WKB 近似（WKB approximation）从这里出发。
+
+      哈密顿当年也是从光学走过来的。他先用一个函数描述光线和波面，再把同样的办法用到力学上。
   reference: |
-    等相位点：$p\,\dd q=E\,\dd t$，相速度$E/p$，与质点速度$p/m$不同（自由质点为一半，且依赖能量零点，不可直接测量；对应粒子运动的是群速度）。哈密顿从光学类比出发：光线⊥波面、费马原理。$\psi=Ae^{iS/\hbar}$代入薛定谔方程，最低阶即哈密顿-雅可比方程：经典力学是$\hbar\to0$的几何光学极限（WKB）。
+    （1）$p\,\dd q=E\,\dd t$，相速度$E/p$。
+
+    （2）与质点速度$p/m$不同，自由质点时为一半；依赖能量零点，$E$取负时方向相反。群速度$\partial E/\partial p=p/m$。
+
+    （3）$\hbar^0$阶：$-A\partial_tS=\frac{A}{2m}(\partial_qS)^2+VA$，即哈密顿-雅可比方程。$\hbar^1$阶给出$A^2$的连续性方程，不要求。经典力学是$\hbar\to0$的几何光学极限（WKB）。没学过量子力学的，（3）不答也算完整。
 
 - id: p8
   tier: thinking
   statement: |
-    一维的来回运动（例如谐振子），$q$走完一个来回回到原处，:term[哈密顿特征函数]{id="physics.analytical-mechanics.characteristic-function"}$W=\int p\,\dd q$却增加了$\Delta W=\oint p\,\dd q$。这个增量在$(q,p)$平面上是什么？对谐振子算出$\Delta W(E)$，再求$\frac{\dd\,\Delta W}{\dd E}$，它是什么？对一般的势能$V(q)$，为什么也有同样的关系？
+    一维的来回运动，例如谐振子，$q$走完一个来回就回到原处。:term[哈密顿特征函数]{id="physics.analytical-mechanics.characteristic-function"}${W=\int p\,\dd q}$却增加了${\Delta W=\oint p\,\dd q}$。
+
+    （1）这个增量在$(q,p)$平面上是什么？
+
+    （2）对谐振子算出$\Delta W(E)$，再求$\Delta W$对$E$的导数。这个导数是什么？
+
+    （3）对一般的势能$V(q)$，也有同样的关系吗？为什么？
   hints:
     - |
-      $p>0$的那半圈和$p<0$的那半圈各贡献多少？它们合起来是$(q,p)$平面上那条闭合轨迹围成的什么？
-    - |
-      谐振子在$(q,p)$平面上的轨迹是半轴为$\sqrt{\frac{2E}{m\omega^2}}$和$\sqrt{2mE}$的椭圆。一般情形，$\frac{\partial p}{\partial E}$等于什么？
-    - |
-      去程$p>0$、$\dd q>0$，回程$p<0$、$\dd q<0$，两段都是正的，合起来$\oint p\,\dd q$正是$(q,p)$平面上那条闭合轨迹围成的面积。谐振子的椭圆面积是$\pi\sqrt{\frac{2E}{m\omega^2}}\sqrt{2mE}=\frac{2\pi E}{\omega}$，所以$\frac{\dd\,\Delta W}{\dd E}=\frac{2\pi}{\omega}$，正是周期。
+      （1）${p>0}$的那半圈和${p<0}$的那半圈各贡献多少？
 
-      一般地，由$H(q,p)=E$，$\frac{\partial p}{\partial E}=\frac{1}{\partial H/\partial p}=\frac{1}{\dot q}$，所以$\frac{\dd}{\dd E}\oint p\,\dd q=\oint\frac{\dd q}{\dot q}=\oint\dd t=T$：相轨道围成的面积对能量求导，就是周期。转折点处$\frac{1}{\dot q}$发散，但积分是收敛的反常积分。
+      （3）保持$q$不变，$\frac{\partial p}{\partial E}$等于什么？
+    - |
+      （1）两半圈合起来，是$(q,p)$平面上那条闭合轨迹围成的什么？
 
-      这和例 1 一致：$\beta=\frac{\partial W}{\partial E}-t$不变，而走完一圈$\frac{\partial W}{\partial E}$增加了$T$，时间也正好过了$T$。下一节就用这个面积定义一个新的守恒量，叫作用量变量，并由它直接得到频率，不必解出运动。
+      （2）谐振子的轨迹是椭圆，半轴是$\sqrt{\frac{2E}{m\omega^2}}$和$\sqrt{2mE}$。
+
+      （3）由${H(q,p)=E}$，两边对$E$求导。再用正则方程，把$\frac{\partial H}{\partial p}$换掉。
+    - |
+      （1）去程${p>0}$，$q$增大。回程${p<0}$，$q$减小。两段的$p\,\dd q$都是正的，各等于轨迹和$q$轴之间的面积。合起来，$\oint p\,\dd q$就是闭合轨迹围成的面积。
+
+      （2）椭圆的面积是
+
+      $$
+      \Delta W=\pi\sqrt{\frac{2E}{m\omega^2}}\cdot\sqrt{2mE}=\frac{2\pi E}{\omega} .
+      $$
+
+      对$E$求导得$\frac{2\pi}{\omega}$，正是振动的周期。
+
+      （3）有。设运动在两个转折点之间来回，转折点处${V'\ne0}$。两边对$E$求导，保持$q$不变，由${H(q,p)=E}$得
+
+      $$
+      \frac{\partial H}{\partial p}\cdot\frac{\partial p}{\partial E}=1,\qquad \frac{\partial p}{\partial E}=\frac{1}{\partial H/\partial p}=\frac{1}{\dot q} .
+      $$
+
+      $E$变时，转折点也在移动。不过那里${p=0}$，积分端点的移动不带来一次项。所以
+
+      $$
+      \frac{\dd\,\Delta W}{\dd E}=\oint\frac{\partial p}{\partial E}\,\dd q=\oint\frac{\dd q}{\dot q}=\oint\dd t=T .
+      $$
+
+      轨迹围成的面积对能量求导，就是周期。$\frac1{\dot q}$在转折点处趋于无穷，但是${V'\ne0}$时，这个反常积分（improper integral）收敛。
+
+      这和例 1 一致。${\beta=\frac{\partial W}{\partial E}-t}$一直不变。走完一圈，$\frac{\partial W}{\partial E}$增加了$T$，时间也正好过了$T$。
+
+      [作用量-角变量](lesson:physics.analytical-mechanics.action-angle-variables)用这个面积定义一个守恒量。有了它，不解出运动也能求频率。
   reference: |
-    $\oint p\,\dd q$去程、回程都为正，合起来是$(q,p)$平面上闭合轨迹围成的面积。谐振子为$\pi\sqrt{2E/(m\omega^2)}\sqrt{2mE}=2\pi E/\omega$，对$E$求导得$2\pi/\omega=T$。一般地$\partial p/\partial E=1/\dot q$，$\frac{\dd}{\dd E}\oint p\,\dd q=\oint\dd q/\dot q=T$（转折点处为收敛的反常积分）。与$\beta=\partial_EW-t$一致；预告作用量变量。
+    （1）去程、回程都为正，合起来是$(q,p)$平面上闭合轨迹围成的面积。
+
+    （2）$\pi\sqrt{2E/(m\omega^2)}\sqrt{2mE}=2\pi E/\omega$，对$E$求导得$2\pi/\omega=T$。
+
+    （3）$\partial p/\partial E=1/\dot q$，$\frac{\dd}{\dd E}\oint p\,\dd q=\oint\dd q/\dot q=T$（转折点处$V'\ne0$，反常积分收敛；端点处$p=0$，移动不贡献）。与$\beta=\partial_EW-t$一致；引出作用量变量。

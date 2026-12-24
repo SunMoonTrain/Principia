@@ -420,7 +420,7 @@ glossary:
     en: |
       action variable
     brief: |
-      周期运动的$I=\frac{1}{2\pi}\oint p\,\mathrm{d}q$，即相轨道围成的面积除以$2\pi$；它守恒，$H$只依赖它。
+      周期运动的$I=\frac{1}{2\pi}\oint p\,\mathrm{d}q$，来回运动时是相轨道围成的面积除以$2\pi$。它守恒，$H$只依赖它。
     definedIn: physics.analytical-mechanics.action-angle-variables
     anchor: def-action-variable
   - id: physics.analytical-mechanics.angle-variable
@@ -555,7 +555,7 @@ glossary:
     en: |
       integrable system
     brief: |
-      $n$个自由度、有$n$个两两泊松括号为零且独立的守恒量的哈密顿系统；运动有界时轨道在不变环面上。
+      $n$个自由度、有$n$个两两泊松括号为零且独立的守恒量的哈密顿系统。运动有界时，轨道一般在不变环面上。
     definedIn: physics.analytical-mechanics.hamiltonian-chaos
     anchor: def-integrable-system
   - id: physics.analytical-mechanics.invariant-torus
@@ -593,6 +593,6 @@ glossary:
     abbr: |
       KAM
     brief: |
-      可积系统受到小扰动后，频率足够无理的不变环面大多保留下来，只是稍微变形。
+      不退化的可积系统受到足够小的扰动后，频率离共振足够远的不变环面都保留下来，只是稍微变形。
     definedIn: physics.analytical-mechanics.hamiltonian-chaos
     anchor: thm-kam
