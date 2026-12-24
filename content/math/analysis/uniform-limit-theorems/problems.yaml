@@ -1,19 +1,24 @@
 - id: p1
   tier: easy
   statement: |
-    求$\lim_{n\to\infty}\int_0^2\Bigl(x^2+\frac{\sin nx}{n}\Bigr)\dd x$。
+    求$\lim_{n\to\infty}\int_0^2\Bigl(x^2+\frac{\sin nx}{n}\Bigr)\dd x$。（可以填分数，填小数时保留三位小数）
   answer:
     type: number
     value: 8/3
+  tolerance: { abs: 0.0005 }
   hints:
     - |
       被积函数在$[0,2]$上:term[一致收敛]{id="math.analysis.uniform-convergence"}（uniform convergence）于什么？
     - |
-      $\bigl|\frac{\sin nx}{n}\bigr|\le\frac1n$，所以被积函数一致收敛于$x^2$。用定理 2。
+      ${\bigl|\frac{\sin nx}{n}\bigr|\le\frac1n}$，所以被积函数一致收敛于$x^2$。用定理 2。
     - |
-      被积函数和$x^2$的:term[上确界距离]{id="math.analysis.uniform-distance"}（uniform distance）不超过$\frac1n\to0$，它们都连续，因而可积。由定理 2，极限是$\int_0^2x^2\dd x=\frac83$。
+      被积函数和$x^2$的:term[上确界距离]{id="math.analysis.uniform-distance"}（uniform distance）不超过$\frac1n$，趋于$0$。它们都连续，因而可积。
+
+      由定理 2，极限是${\int_0^2x^2\dd x=\frac83\approx2.667}$。
   solution: |
-    被积函数一致收敛于$x^2$，由定理 2，极限是$\int_0^2x^2\dd x=\frac83$。
+    ${\bigl|\frac{\sin nx}{n}\bigr|\le\frac1n}$，所以被积函数一致收敛于$x^2$。由定理 2，极限是${\int_0^2x^2\dd x=\frac83\approx2.667}$。
+
+    那一项抖得再快也不要紧。它的高度不超过$\frac1n$，积分的影响就不超过$\frac2n$。
 
 - id: p2
   tier: easy
@@ -36,39 +41,59 @@
     - |
       对照定理 1、2、3，看每条说法的条件够不够。
     - |
-      B 想想$x^n$；C 想想例 2。
+      B 想想$x^n$。C 想想例 2。
     - |
-      A 是定理 1，D 是定理 2。B 不对：$x^n$在$[0,1]$上逐点收敛，极限函数在$1$处断开。C 不对：例 2 的$\sqrt{x^2+\frac1n}$在$[-1,1]$上一致收敛于$|x|$，可$|x|$在$0$处不可导；定理 3 要求的是导函数一致收敛。
+      A 是定理 1，D 是定理 2，都对。
 
-      答案是 A 和 D。
+      B 不对：$x^n$在$[0,1]$上逐点收敛，极限函数在$1$处断开。
+
+      C 不对：例 2 的函数列一致收敛于$|x|$，而$|x|$在$0$处不可导。定理 3 要求的是导函数一致收敛。
+
+      所以选 A、D。
   solution: |
-    A 是定理 1，D 是定理 2；B 的反例是$x^n$，C 的反例是例 2。
+    A 是定理 1，D 是定理 2。B 的反例是$[0,1]$上的$x^n$，C 的反例是例 2。所以选 A、D。
+
+    一致收敛保得住连续和积分，保不住导数。
 
 - id: p3
   tier: medium
   statement: |
-    设$f_n(x)=nx(1-x^2)^n$，$0\le x\le1$。求$\lim_{n\to\infty}\int_0^1f_n(x)\dd x$和$\int_0^1\lim_{n\to\infty}f_n(x)\dd x$，按这个顺序填写。
+    设${f_n(x)=nx(1-x^2)^n}$，${0\le x\le1}$。求$\lim_{n\to\infty}\int_0^1f_n(x)\dd x$和$\int_0^1\lim_{n\to\infty}f_n(x)\dd x$，按这个顺序填写。
   answer:
     type: tuple
     value: [1/2, 0]
   hints:
     - |
-      $-\frac{n(1-x^2)^{n+1}}{2(n+1)}$求导是什么？逐点的极限：$x=0$和$0<x\le1$分开看。
+      $-\frac{n(1-x^2)^{n+1}}{2(n+1)}$求导是什么？求逐点的极限时，把${x=0}$和${0<x\le1}$分开看。
     - |
-      由牛顿-莱布尼茨公式，$\int_0^1f_n=\frac{n}{2(n+1)}$。$0<x\le1$时$0\le1-x^2<1$，$n(1-x^2)^n\to0$。
+      由牛顿-莱布尼茨公式，${\int_0^1f_n=\frac{n}{2(n+1)}}$。${0<x\le1}$时${0\le1-x^2<1}$，这时${n(1-x^2)^n\to0}$。
     - |
-      $F_n(x)=-\frac{n(1-x^2)^{n+1}}{2(n+1)}$的导数是$nx(1-x^2)^n$，所以$\int_0^1f_n=F_n(1)-F_n(0)=\frac{n}{2(n+1)}\to\frac12$。
+      先求积分。${F_n(x)=-\frac{n(1-x^2)^{n+1}}{2(n+1)}}$的导数是$nx(1-x^2)^n$，所以
 
-      $x=0$时$f_n(0)=0$；$0<x\le1$时记$q=1-x^2\in[0,1)$。$q=0$时$nq^n=0$；${0<q<1}$时记$\frac1q=1+h$（$h>0$），由二项式定理$(1+h)^n\ge\frac{n(n-1)}{2}h^2$，所以$0<nq^n\le\frac{2}{(n-1)h^2}\to0$。于是$f_n$逐点收敛于$0$，$\int_0^1\lim f_n=0$，答案是$\bigl(\frac12,\ 0\bigr)$。
+      $$
+      \int_0^1f_n=F_n(1)-F_n(0)=\frac{n}{2(n+1)}\to\frac12 .
+      $$
 
-      两者不等，所以$f_n$在$[0,1]$上不一致收敛：鼓包的最高点挤向$0$，高度却越来越大。
+      再求逐点的极限。${x=0}$时${f_n(0)=0}$。${0<x\le1}$时记${q=1-x^2}$，它在$[0,1)$里。
+
+      ${q=0}$时${nq^n=0}$。${0<q<1}$时记${\frac1q=1+h}$，${h>0}$。${n\ge2}$时，由二项式定理，${(1+h)^n\ge\frac{n(n-1)}{2}h^2}$，所以
+
+      $$
+      0<nq^n\le\frac{2}{(n-1)h^2}\to0 .
+      $$
+
+      于是$f_n$逐点收敛于$0$，${\int_0^1\lim f_n=0}$。答案是$\frac12$和$0$。
+
+      两者不等。由定理 2，$f_n$在$[0,1]$上不一致收敛。
   solution: |
-    $\int_0^1f_n=\frac{n}{2(n+1)}\to\frac12$；$f_n$逐点收敛于$0$，极限函数的积分是$0$，填 `1/2, 0`。
+    ${\int_0^1f_n=\frac{n}{2(n+1)}\to\frac12}$。$f_n$逐点收敛于$0$，极限函数的积分是$0$。填 `1/2, 0`。
+
+    $f_n$的图像也是一个鼓包，最高点挤向$0$，高度越来越大。它和开头的帐篷是同一种毛病，只是没有棱角。
 
 - id: p4
   tier: medium
   statement: |
-    设$f_n(x)=\frac{x^n}{n}$，$0\le x\le1$，$f$是$\{f_n\}$的极限函数。求$\lim_{n\to\infty}f_n'(1)$和$f'(1)$（$1$处是左导数），按这个顺序填写。
+    设${f_n(x)=\frac{x^n}{n}}$，${0\le x\le1}$。这列函数的极限函数记作$f$。求$\lim_{n\to\infty}f_n'(1)$和$f'(1)$，按这个顺序填写。（$1$处的导数都指左导数）
   answer:
     type: tuple
     value: [1, 0]
@@ -76,86 +101,195 @@
     - |
       先求$f_n'$和$f$。$\|f_n\|_\infty$是多少？
     - |
-      $f_n'(x)=x^{n-1}$，$f_n'(1)=1$。$0\le f_n\le\frac1n$，所以$f_n$一致收敛于$0$。
+      ${f_n'(x)=x^{n-1}}$，${f_n'(1)=1}$。${0\le f_n\le\frac1n}$，所以$f_n$一致收敛于$0$。
     - |
-      $f_n'(x)=x^{n-1}$，所以$f_n'(1)=1$，极限是$1$。$0\le f_n(x)\le\frac1n$，$f_n$:term[一致收敛]{id="math.analysis.uniform-convergence"}于$f=0$，$f'(1)=0$。答案是$(1,\ 0)$。
+      ${f_n'(x)=x^{n-1}}$，所以${f_n'(1)=1}$，极限是$1$。
 
-      $f_n$一致收敛，求导和取极限的次序却不能换。定理 3 的条件不满足：$f_n'=x^{n-1}$在$[0,1]$上不一致收敛，它的极限函数在$1$处断开。
+      ${0\le f_n(x)\le\frac1n}$，所以$f_n$:term[一致收敛]{id="math.analysis.uniform-convergence"}于$0$。极限函数$f$恒为$0$，${f'(1)=0}$。答案是$1$和$0$。
+
+      $f_n$一致收敛，求导和取极限的次序却不能换。定理 3 的条件不满足：$x^{n-1}$在$[0,1]$上不一致收敛，它的极限函数在$1$处断开。
   solution: |
-    $f_n'(1)=1$，极限是$1$；$f_n$一致收敛于$0$，$f'(1)=0$，填 `1, 0`。
+    ${f_n'(1)=1}$，极限是$1$。$f_n$一致收敛于$0$，所以${f'(1)=0}$。填 `1, 0`。
+
+    曲线整个贴到了$x$轴上，最右端的那一小截却始终以斜率$1$翘着。
 
 - id: p5
   tier: hard
   statement: |
-    设每个$f_n$在$D$上:term[一致连续]{id="math.analysis.uniform-continuity"}（uniform continuity），$\{f_n\}$在$D$上:term[一致收敛]{id="math.analysis.uniform-convergence"}于$f$。证明$f$在$D$上一致连续。
+    设每个$f_n$在$D$上:term[一致连续]{id="math.analysis.uniform-continuity"}（uniform continuity）。又设$\{f_n\}$在$D$上:term[一致收敛]{id="math.analysis.uniform-convergence"}于$f$。证明$f$在$D$上一致连续。
   hints:
     - |
       照定理 1 的证明，把$|f(x)-f(y)|$拆成三段。
     - |
-      取$n$使$\|f_n-f\|_\infty<\frac\varepsilon3$，再用$f_n$一致连续给出的$\delta$。
+      取$n$使${\|f_n-f\|_\infty<\frac\varepsilon3}$。再用一致连续给出的$\delta$。
     - |
-      任给$\varepsilon>0$，由一致收敛，有$n$使所有$x\in D$都满足$|f_n(x)-f(x)|<\frac\varepsilon3$。$f_n$一致连续，有$\delta>0$，使$D$里$|x-y|<\delta$的两点都满足$|f_n(x)-f_n(y)|<\frac\varepsilon3$。于是这样的$x$、$y$满足
+      任给${\varepsilon>0}$。由一致收敛，有$n$使所有${x\in D}$都满足${|f_n(x)-f(x)|<\frac\varepsilon3}$。把这个$n$固定下来。
+
+      $f_n$一致连续，所以有${\delta>0}$，使
 
       $$
-      |f(x)-f(y)|\le|f(x)-f_n(x)|+|f_n(x)-f_n(y)|+|f_n(y)-f(y)|<\varepsilon .
+      |f_n(x)-f_n(y)|<\frac\varepsilon3\qquad(x,y\in D,\ |x-y|<\delta) .
       $$
 
-      $\delta$只依赖$\varepsilon$，和$x$、$y$无关，所以$f$一致连续。和定理 1 比，这里$\delta$对所有点都管用，正好对应一致连续里的「一致」。
+      对这样的$x$、$y$，
+
+      $$
+      \begin{aligned}
+      |f(x)-f(y)|&\le|f(x)-f_n(x)|+|f_n(x)-f_n(y)|\\
+      &\quad+|f_n(y)-f(y)|<\varepsilon .
+      \end{aligned}
+      $$
+
+      $n$由$\varepsilon$定下。$n$取定以后，$\delta$也就定下了。这两步都不看两个点在哪里，所以$f$一致连续。
+
+      和定理 1 的证明比，差别只在中间一段。那里$\delta$可以随$x_0$变，这里$\delta$对所有点都管用。
   reference: |
     $\frac\varepsilon3$论证：取$n$使$\|f_n-f\|_\infty<\frac\varepsilon3$，再取$f_n$的一致连续性给出的$\delta$，则$|x-y|<\delta$时$|f(x)-f(y)|<\varepsilon$。
 
 - id: p6
   tier: hard
   statement: |
-    去掉定理 3 里「导函数$f_n'$连续」这个条件：设每个$f_n$在$[a,b]$上:term[可导]{id="math.analysis.differentiable-function"}，$\{f_n'\}$在$[a,b]$上:term[一致收敛]{id="math.analysis.uniform-convergence"}于$g$，$\{f_n(a)\}$收敛。证明$\{f_n\}$一致收敛于某个$f$，$f$可导，并且$f'=g$。
+    定理 3 要求导函数$f_n'$连续，这个条件可以去掉。
+
+    设每个$f_n$在$[a,b]$上:term[可导]{id="math.analysis.differentiable-function"}，数列$\{f_n(a)\}$收敛。又设$\{f_n'\}$在$[a,b]$上:term[一致收敛]{id="math.analysis.uniform-convergence"}于$g$。
+
+    证明$\{f_n\}$在$[a,b]$上一致收敛。再证明极限函数$f$可导，并且${f'=g}$。
   hints:
     - |
-      没有导函数连续，就不能写成积分。对$f_m-f_n$用:term[拉格朗日中值定理]{id="math.analysis.mean-value-theorem"}（mean value theorem），把函数值之差和导函数之差联系起来。
+      导函数不一定连续，就不能写成积分。对${f_m-f_n}$用:term[拉格朗日中值定理]{id="math.analysis.mean-value-theorem"}（mean value theorem），把函数值之差和导函数之差联系起来。
     - |
-      $|(f_m-f_n)(x)-(f_m-f_n)(y)|\le|x-y|\,\|f_m'-f_n'\|_\infty$。用它说明$\{f_n\}$满足一致收敛的柯西准则（Cauchy criterion for uniform convergence，见[函数项级数与魏尔斯特拉斯判别法](lesson:math.analysis.function-series)定理 1）；再对差商$\frac{f_n(x)-f_n(x_0)}{x-x_0}$做同样的事。
+      记${h=f_m-f_n}$，则${|h(x)-h(y)|\le|x-y|\,\|f_m'-f_n'\|_\infty}$。
+
+      用它说明$\{f_n\}$满足:term[一致收敛的柯西准则]{id="math.analysis.uniform-cauchy-criterion"}（Cauchy criterion for uniform convergence）。准则见[函数项级数与魏尔斯特拉斯判别法](lesson:math.analysis.function-series#thm-uniform-cauchy)的定理 1。
+
+      再对差商$\frac{f_n(x)-f_n(x_0)}{x-x_0}$做同样的事。
     - |
-      任给$\varepsilon>0$，$f_n'$一致收敛，有$N$，使$m,n>N$时$\|f_m'-f_n'\|_\infty<\varepsilon$。对$h=f_m-f_n$用拉格朗日中值定理，任意$x,y\in[a,b]$都满足$|h(x)-h(y)|\le\varepsilon|x-y|$。取$y=a$，$|f_m(x)-f_n(x)|\le|f_m(a)-f_n(a)|+\varepsilon(b-a)$，而$\{f_n(a)\}$收敛，右边对足够大的$m$、$n$一致地小。由:term[一致收敛的柯西准则]{id="math.analysis.uniform-cauchy-criterion"}（见[函数项级数与魏尔斯特拉斯判别法](lesson:math.analysis.function-series)定理 1），$f_n$一致收敛于某个$f$。
+      先证一致收敛。任给${\varepsilon>0}$。导函数一致收敛，所以有$N$，使${m,n>N}$时${\|f_m'-f_n'\|_\infty<\varepsilon}$。记${h=f_m-f_n}$，由拉格朗日中值定理，对任意${x,y\in[a,b]}$，
 
-      再看导数。固定$x_0$，对$x\ne x_0$令$\varphi_n(x)=\frac{f_n(x)-f_n(x_0)}{x-x_0}$，$\varphi(x)=\frac{f(x)-f(x_0)}{x-x_0}$。上面的不等式说$m,n>N$时$|\varphi_m(x)-\varphi_n(x)|\le\varepsilon$，对所有$x\ne x_0$都成立；令$m\to\infty$，$|\varphi(x)-\varphi_n(x)|\le\varepsilon$。
+      $$
+      |h(x)-h(y)|\le\varepsilon|x-y| .\qquad(*)
+      $$
 
-      于是$|\varphi(x)-g(x_0)|\le|\varphi(x)-\varphi_n(x)|+|\varphi_n(x)-f_n'(x_0)|+|f_n'(x_0)-g(x_0)|$。先取$n>N$使第三项小于$\varepsilon$，第一项已经不超过$\varepsilon$；$f_n$在$x_0$处可导，$x$离$x_0$足够近时第二项也小于$\varepsilon$。所以$\varphi(x)\to g(x_0)$，即$f'(x_0)=g(x_0)$。
+      取${y=a}$，得
 
-      这和定理 1 是同一个想法：差商在$n$上一致收敛，所以「$x\to x_0$」和「$n\to\infty$」这两个极限可以交换。
+      $$
+      |f_m(x)-f_n(x)|\le|f_m(a)-f_n(a)|+\varepsilon(b-a) .
+      $$
+
+      $\{f_n(a)\}$收敛，所以把$N$再取大一些，右边第一项也小于$\varepsilon$。右边和$x$无关，可以任意小。这就是:term[一致收敛的柯西准则]{id="math.analysis.uniform-cauchy-criterion"}，见[函数项级数与魏尔斯特拉斯判别法](lesson:math.analysis.function-series#thm-uniform-cauchy)的定理 1。所以$f_n$一致收敛于某个$f$。
+
+      准则的道理是这样的。固定$x$，数列$\{f_n(x)\}$是[柯西列](lesson:math.analysis.cauchy-sequences#thm-cauchy-criterion)（Cauchy sequence），所以收敛，极限记作$f(x)$。在上面的式子里令${m\to\infty}$，得${|f(x)-f_n(x)|\le\varepsilon+\varepsilon(b-a)}$，右边和$x$无关。
+
+      再看导数。固定$x_0$，对${x\ne x_0}$记
+
+      $$
+      \varphi_n(x)=\frac{f_n(x)-f_n(x_0)}{x-x_0},\qquad\varphi(x)=\frac{f(x)-f(x_0)}{x-x_0} .
+      $$
+
+      在$(*)$里取${y=x_0}$，两边除以$|x-x_0|$。${m,n>N}$时，对所有${x\ne x_0}$都有${|\varphi_m(x)-\varphi_n(x)|\le\varepsilon}$。令${m\to\infty}$，得${|\varphi(x)-\varphi_n(x)|\le\varepsilon}$。
+
+      于是
+
+      $$
+      \begin{aligned}
+      |\varphi(x)-g(x_0)|&\le|\varphi(x)-\varphi_n(x)|+|\varphi_n(x)-f_n'(x_0)|\\
+      &\quad+|f_n'(x_0)-g(x_0)| .
+      \end{aligned}
+      $$
+
+      取定一个${n>N}$，使第三项小于$\varepsilon$。第一项已经不超过$\varepsilon$。$f_n$在$x_0$处可导，所以$x$足够近时，第二项也这样小。
+
+      右边合起来小于$3\varepsilon$，所以${\varphi(x)\to g(x_0)}$，即${f'(x_0)=g(x_0)}$。$x_0$是端点时，$x$只从一侧靠近，论证不变。
+
+      这和定理 1 是同一个想法。差商$\varphi_n$一致收敛，所以${x\to x_0}$和${n\to\infty}$这两个极限可以交换。
   reference: |
-    对$f_m-f_n$用中值定理得$|(f_m-f_n)(x)-(f_m-f_n)(y)|\le|x-y|\,\|f_m'-f_n'\|_\infty$，由一致收敛的柯西准则得$f_n$一致收敛；差商$\varphi_n$关于$n$一致收敛，用$\frac\varepsilon3$论证交换$x\to x_0$与$n\to\infty$，得$f'(x_0)=g(x_0)$。
+    对$f_m-f_n$用中值定理得$|(f_m-f_n)(x)-(f_m-f_n)(y)|\le|x-y|\,\|f_m'-f_n'\|_\infty$。由一致收敛的柯西准则，$f_n$一致收敛。
+
+    差商$\varphi_n$在$x\ne x_0$上一致收敛。用三段估计交换$x\to x_0$与$n\to\infty$，得$f'(x_0)=g(x_0)$。
 
 - id: p7
   tier: thinking
   statement: |
-    $x^n$在$[0,1]$上不:term[一致收敛]{id="math.analysis.uniform-convergence"}，可$\int_0^1x^n\dd x=\frac{1}{n+1}\to0$，正好等于极限函数的积分。为什么这里积分和极限还能交换？一般地，不一致收敛时，什么条件下还能交换？
+    $x^n$在$[0,1]$上不:term[一致收敛]{id="math.analysis.uniform-convergence"}。可${\int_0^1x^n\dd x=\frac{1}{n+1}\to0}$，正好等于极限函数的积分。为什么这里积分和极限还能交换？
+
+    一般地，不一致收敛时，什么条件下还能交换？
   hints:
     - |
       毛病只出在$1$附近。把$[0,1]$分成$[0,1-\delta]$和$[1-\delta,1]$两段。
     - |
-      在$[0,1-\delta]$上一致收敛；在$[1-\delta,1]$上$0\le x^n\le1$，这一段的积分不超过$\delta$。
+      在$[0,1-\delta]$上一致收敛。在$[1-\delta,1]$上${0\le x^n\le1}$，这一段的积分不超过$\delta$。
     - |
-      极限函数$f$在$[0,1)$上是$0$、$f(1)=1$，只在一点不为$0$，积分是$0$。任给$\delta\in(0,1)$，$\int_0^1x^n=\int_0^{1-\delta}x^n+\int_{1-\delta}^1x^n\le(1-\delta)^{n+1}+\delta$，$(1-\delta)^{n+1}\to0$，所以$n$足够大时$\int_0^1x^n<2\delta$；$\delta$是任意的，积分趋于$0$。
+      极限函数只在右端点取$1$，别处都是$0$，所以它的积分是$0$。任给${\delta\in(0,1)}$，
 
-      起作用的是两件事：$x^n$都不超过$1$（一致有界），不一致收敛的地方可以用总长任意小的区间盖住。阿尔泽拉（Arzelà）证明过：一致有界、逐点收敛于可积函数的可积函数列，积分一定收敛于极限函数的积分，不过证明不容易。帐篷函数不满足「一致有界」，所以积分不能交换。
+      $$
+      \int_0^1x^n\dd x=\int_0^{1-\delta}x^n\dd x+\int_{1-\delta}^1x^n\dd x\le(1-\delta)^n+\delta .
+      $$
 
-      这件事在勒贝格积分（Lebesgue integral）里变得很简单，叫控制收敛定理（dominated convergence theorem）：只要$|f_n|$被同一个可积函数压住，逐点收敛就可以交换积分和极限。这一版的课程没有收。
+      ${(1-\delta)^n\to0}$，所以$n$足够大时积分小于$2\delta$。$\delta$可以任意小，所以积分趋于$0$。
+
+      起作用的是两件事：
+
+      - 所有的$x^n$都不超过同一个数$1$，这叫一致有界（uniformly bounded）。
+      - 收敛不一致的地方，可以用总长任意小的区间盖住。
+
+      一般地，设$f_n$和极限函数$f$都在$[a,b]$上可积。它们的绝对值都不超过同一个正数$M$。又设任给${\delta>0}$，都能去掉总长不超过$\delta$的有限个区间，使收敛在剩下的部分上是一致的。
+
+      记剩下的部分上$|f_n-f|$的上确界为$\eta_n$，则
+
+      $$
+      \Bigl|\int_a^bf_n-\int_a^bf\Bigr|\le(b-a)\eta_n+2M\delta .
+      $$
+
+      取定$\delta$，让$n$足够大，右边就小于$3M\delta$。$\delta$可以任意小，所以积分和极限可以交换。
+
+      第二件事其实还能去掉。设可积函数列一致有界，逐点收敛于一个可积函数。阿尔泽拉（Cesare Arzelà）证明了，这时积分和极限可以交换。这是定理，证明不容易，这里不证。
+
+      一致有界是够用的条件，不是非有不可。帐篷函数不一致有界，这条定理管不到它，它的积分也确实不能交换。可把帐篷的高改成$\sqrt n$，底不变，它仍不一致有界，面积$\frac{1}{\sqrt n}$却趋于$0$，交换得了。
+
+      在勒贝格积分（Lebesgue integral）里，条件还能再放宽，叫作控制收敛定理（dominated convergence theorem）。只要所有的$|f_n|$都不超过同一个积分有限的函数，逐点收敛就可以交换积分和极限。
   reference: |
-    分成$[0,1-\delta]$和$[1-\delta,1]$：前者一致收敛，后者因$|x^n|\le1$贡献不超过$\delta$。一般地，一致有界的可积函数列逐点收敛于可积函数时积分可以交换（阿尔泽拉），勒贝格积分里的控制收敛定理是它的推广。
+    分成$[0,1-\delta]$和$[1-\delta,1]$：前者一致收敛，后者因$|x^n|\le1$贡献不超过$\delta$。
+
+    一般地，一致有界的可积函数列逐点收敛于可积函数时，积分可以交换（阿尔泽拉）。控制收敛定理是它在勒贝格积分里的推广。一致有界只是充分条件。答出「一致有界，并且坏的部分总长任意小」即可。
 
 - id: p8
   tier: thinking
   statement: |
-    设$a_{mn}=\frac{m}{m+n}$。分别求$\lim_{m\to\infty}\lim_{n\to\infty}a_{mn}$和$\lim_{n\to\infty}\lim_{m\to\infty}a_{mn}$。定理 1 说的「交换两个极限」，一般在什么条件下成立？
+    设${a_{mn}=\frac{m}{m+n}}$。分别求$\lim_{m\to\infty}\lim_{n\to\infty}a_{mn}$和$\lim_{n\to\infty}\lim_{m\to\infty}a_{mn}$。
+
+    定理 1 说的「交换两个极限」，一般在什么条件下成立？
   hints:
     - |
-      先固定$m$让$n\to\infty$，再反过来。
+      先固定$m$让${n\to\infty}$，再反过来。
     - |
       两种次序分别得到$0$和$1$。想想定理 1 的证明里，一致收敛用在了哪一步。
     - |
-      固定$m$，$n\to\infty$时$a_{mn}\to0$，所以先对$n$取极限得$0$；固定$n$，$m\to\infty$时$a_{mn}\to1$，所以另一种次序得$1$。两个极限的次序一般不能交换。
+      分别固定一个下标来看：
 
-      定理 1 里，$f_n(x)$相当于$a_{mn}$，两个下标是$n$和$x$。证明的关键是：$n$大了以后，$f_n$和$f$的差对所有$x$一致地小，于是可以先在固定的$n$上取$x\to x_0$的极限。一般地，若$\lim_{n\to\infty}a_{mn}=b_m$对$m$一致成立，并且对每个$n$，$\lim_{m\to\infty}a_{mn}$存在，则两种次序的极限都存在并且相等（穆尔-奥斯古德定理，Moore-Osgood theorem），证明就是定理 1 的$\frac\varepsilon3$论证。
+      - 固定$m$，${n\to\infty}$时${a_{mn}\to0}$。所以先对$n$取极限，得$0$。
+      - 固定$n$，${m\to\infty}$时${a_{mn}\to1}$。所以先对$m$取极限，得$1$。
 
-      这里$a_{mn}=\frac{m}{m+n}$对$m$不一致：$n$再大，取$m=n$就有$a_{mn}=\frac12$。
+      两个极限的次序一般不能交换。
+
+      定理 1 里的$f_n(x)$相当于$a_{mn}$。$x$靠近$x_0$，相当于$m$变大。证明的关键是：$n$大了以后，误差$|f_n(x)-f(x)|$对所有$x$一致地小。照这个样子，条件有两条：
+
+      - ${\lim_{n\to\infty}a_{mn}=b_m}$对$m$一致成立。也就是任给${\varepsilon>0}$，有一个和$m$无关的$N$。${n\ge N}$时，对所有$m$都有${|a_{mn}-b_m|<\varepsilon}$。
+      - 对每个$n$，${\lim_{m\to\infty}a_{mn}=c_n}$存在。
+
+      这时两种次序的极限都存在，并且相等。这叫作穆尔-奥斯古德定理（Moore-Osgood theorem）。证明分两步。
+
+      第一步，$\{c_n\}$收敛。${n,k\ge N}$时，对所有$m$都有${|a_{mn}-a_{mk}|<2\varepsilon}$。令${m\to\infty}$，得${|c_n-c_k|\le2\varepsilon}$。
+
+      由[柯西收敛准则](lesson:math.analysis.cauchy-sequences#thm-cauchy-criterion)（Cauchy criterion），$\{c_n\}$收敛，极限记作$c$。再令${k\to\infty}$，得${|c_n-c|\le2\varepsilon}$。
+
+      第二步，$\{b_m\}$也收敛于$c$。取${n=N}$，把差拆成三段：
+
+      $$
+      |b_m-c|\le|b_m-a_{mN}|+|a_{mN}-c_N|+|c_N-c| .
+      $$
+
+      第一段小于$\varepsilon$，第三段不超过$2\varepsilon$。$m$足够大时，第二段也小于$\varepsilon$。所以${b_m\to c}$。
+
+      这里的${a_{mn}=\frac{m}{m+n}}$对$m$不一致。每个$b_m$都是$0$。可不管$n$多大，取${m=n}$就有${a_{nn}=\frac12}$。
   reference: |
-    两种次序分别是$0$和$1$。一个极限关于另一个下标一致成立时，两个极限可以交换（穆尔-奥斯古德定理），证明是$\frac\varepsilon3$论证；这里$a_{nn}=\frac12$，不一致。
+    两种次序分别是$0$和$1$。一个极限关于另一个下标一致成立，另一个极限对每个下标都存在时，两个极限可以交换（穆尔-奥斯古德定理），证明是三段估计。这里$a_{nn}=\frac12$，不一致。

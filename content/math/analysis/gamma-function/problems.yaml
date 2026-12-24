@@ -9,135 +9,342 @@
     - |
       这个积分是:term[伽马函数]{id="math.analysis.gamma-function"}在哪一点的值？
     - |
-      $\int_0^\infty x^5e^{-x}\dd x=\Gamma(6)$。
+      ${\int_0^\infty x^5e^{-x}\dd x=\Gamma(6)}$。
     - |
-      被积函数是$x^{6-1}e^{-x}$，所以积分是$\Gamma(6)$。由定理 2，$\Gamma(6)=5!=120$。
+      被积函数是$x^{6-1}e^{-x}$，所以积分是$\Gamma(6)$。由定理 2，${\Gamma(6)=5!=120}$。
   solution: |
-    $\int_0^\infty x^5e^{-x}\dd x=\Gamma(6)=5!=120$，填 `120`。
+    被积函数是$x^{6-1}e^{-x}$，所以积分是${\Gamma(6)=5!=120}$，填 `120`。
+
+    直接做要分部积分$5$次，伽马函数把这件事一次做完了。
 
 - id: p2
   tier: easy
   statement: |
-    求$\Gamma\bigl(\frac92\bigr)$。
+    求$\Gamma\bigl(\frac92\bigr)$。（可以填精确的式子，也可以保留两位小数）
   answer:
     type: number
     value: 105*sqrt(pi)/16
+  tolerance: { abs: 0.005 }
   hints:
     - |
       用递推公式把$\Gamma\bigl(\frac92\bigr)$一步步降到$\Gamma\bigl(\frac12\bigr)$。
     - |
-      $\Gamma\bigl(\frac92\bigr)=\frac72\cdot\frac52\cdot\frac32\cdot\frac12\cdot\Gamma\bigl(\frac12\bigr)$。
+      ${\Gamma\bigl(\frac92\bigr)=\frac72\cdot\frac52\cdot\frac32\cdot\frac12\cdot\Gamma\bigl(\frac12\bigr)}$。
     - |
-      由定理 2，$\Gamma\bigl(\frac92\bigr)=\frac72\Gamma\bigl(\frac72\bigr)=\frac72\cdot\frac52\cdot\frac32\cdot\frac12\cdot\Gamma\bigl(\frac12\bigr)=\frac{105}{16}\sqrt\pi\approx11.63$。
+      由定理 2，${\Gamma\bigl(\frac92\bigr)=\frac72\Gamma\bigl(\frac72\bigr)}$。一直降到$\frac12$，再用定理 3，
+
+      $$
+      \Gamma\Bigl(\frac92\Bigr)=\frac72\cdot\frac52\cdot\frac32\cdot\frac12\cdot\Gamma\Bigl(\frac12\Bigr)=\frac{105}{16}\sqrt\pi\approx11.63 .
+      $$
   solution: |
-    $\Gamma\bigl(\frac92\bigr)=\frac72\cdot\frac52\cdot\frac32\cdot\frac12\sqrt\pi=\frac{105\sqrt\pi}{16}$，填 `105*sqrt(pi)/16`。
+    反复用定理 2，再用定理 3，
+
+    $$
+    \Gamma\Bigl(\frac92\Bigr)=\frac72\cdot\frac52\cdot\frac32\cdot\frac12\sqrt\pi=\frac{105\sqrt\pi}{16}\approx11.63 ,
+    $$
+
+    填 `105*sqrt(pi)/16`。
+
+    它在${\Gamma(4)=6}$和${\Gamma(5)=24}$之间，大小合理。
 
 - id: p3
   tier: medium
   statement: |
-    求$\int_0^\infty\sqrt{x}\,e^{-2x}\dd x$。
+    求$\int_0^\infty\sqrt{x}\,e^{-2x}\dd x$。（可以填精确的式子，也可以保留三位小数）
   answer:
     type: number
     value: sqrt(2*pi)/8
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      换元$t=2x$，把$e^{-2x}$变成$e^{-t}$，再认出伽马函数。
+      换元${t=2x}$，把$e^{-2x}$变成$e^{-t}$，再认出伽马函数。
     - |
-      $\int_0^\infty\sqrt x\,e^{-2x}\dd x=\int_0^\infty\sqrt{\tfrac t2}\,e^{-t}\cdot\frac12\dd t=2^{-3/2}\Gamma\bigl(\frac32\bigr)$。
+      $$
+      \int_0^\infty\sqrt x\,e^{-2x}\dd x=\int_0^\infty\sqrt{\frac t2}\,e^{-t}\cdot\frac12\dd t=2^{-3/2}\,\Gamma\Bigl(\frac32\Bigr) .
+      $$
     - |
-      令$t=2x$，$\dd x=\frac12\dd t$，积分变成$\frac{1}{2\sqrt2}\int_0^\infty t^{1/2}e^{-t}\dd t=\frac{1}{2\sqrt2}\Gamma\bigl(\frac32\bigr)$。由定理 2、定理 3，$\Gamma\bigl(\frac32\bigr)=\frac12\sqrt\pi$，所以积分是$\frac{\sqrt\pi}{4\sqrt2}=\frac{\sqrt{2\pi}}{8}\approx0.3133$。
+      令${t=2x}$，${\dd x=\frac12\dd t}$，
+
+      $$
+      \int_0^\infty\sqrt x\,e^{-2x}\dd x=\frac{1}{2\sqrt2}\int_0^\infty t^{1/2}e^{-t}\dd t=\frac{1}{2\sqrt2}\Gamma\Bigl(\frac32\Bigr) .
+      $$
+
+      由定理 2、定理 3，${\Gamma\bigl(\frac32\bigr)=\frac12\sqrt\pi}$。所以积分是${\frac{\sqrt\pi}{4\sqrt2}=\frac{\sqrt{2\pi}}{8}\approx0.313}$。
   solution: |
-    令$t=2x$，积分是$2^{-3/2}\Gamma\bigl(\frac32\bigr)=2^{-3/2}\cdot\frac{\sqrt\pi}{2}=\frac{\sqrt{2\pi}}{8}$，填 `sqrt(2*pi)/8`。
+    令${t=2x}$，积分是
+
+    $$
+    2^{-3/2}\,\Gamma\Bigl(\frac32\Bigr)=2^{-3/2}\cdot\frac{\sqrt\pi}{2}=\frac{\sqrt{2\pi}}{8}\approx0.313 ,
+    $$
+
+    填 `sqrt(2*pi)/8`。
+
+    换元时要出两个因子。$\dd x$给一个$\frac12$。$\sqrt x$再给一个$\frac1{\sqrt2}$。漏掉后一个是常见的错。
 
 - id: p4
   tier: medium
   statement: |
-    求$\int_0^1x^2(\ln x)^2\dd x$。
+    求$\int_0^1x^2(\ln x)^2\dd x$。（可以填分数，填小数时保留三位有效数字）
   answer:
     type: number
     value: 2/27
+  tolerance: { abs: 0.00005 }
   hints:
     - |
-      换元$x=e^{-t}$，把区间$(0,1]$变成$[0,+\infty)$。
+      换元${x=e^{-t}}$，把区间$(0,1]$变成$[0,+\infty)$。
     - |
-      $x=e^{-t}$时$\ln x=-t$，$\dd x=-e^{-t}\dd t$，积分变成$\int_0^\infty t^2e^{-3t}\dd t$。
+      ${x=e^{-t}}$时${\ln x=-t}$，${\dd x=-e^{-t}\dd t}$。积分变成$\int_0^\infty t^2e^{-3t}\dd t$。
     - |
-      令$x=e^{-t}$，$x$从$0$到$1$对应$t$从$+\infty$到$0$，积分变成$\int_0^\infty e^{-2t}t^2e^{-t}\dd t=\int_0^\infty t^2e^{-3t}\dd t$。再令$s=3t$，得$\frac{1}{27}\int_0^\infty s^2e^{-s}\dd s=\frac{\Gamma(3)}{27}=\frac{2}{27}\approx0.07407$。
+      令${x=e^{-t}}$，则${\ln x=-t}$，${\dd x=-e^{-t}\dd t}$。$x$从 0 变到 1 时，$t$从$+\infty$变到 0。负号正好把积分限掉过来，
+
+      $$
+      \int_0^1x^2(\ln x)^2\dd x=\int_0^\infty e^{-2t}t^2e^{-t}\dd t=\int_0^\infty t^2e^{-3t}\dd t .
+      $$
+
+      再令${s=3t}$，得
+
+      $$
+      \frac{1}{27}\int_0^\infty s^2e^{-s}\dd s=\frac{\Gamma(3)}{27}=\frac{2}{27}\approx0.0741 .
+      $$
   solution: |
-    令$x=e^{-t}$，积分变成$\int_0^\infty t^2e^{-3t}\dd t=\frac{\Gamma(3)}{27}=\frac{2}{27}$，填 `2/27`。
+    令${x=e^{-t}}$，积分变成${\int_0^\infty t^2e^{-3t}\dd t=\frac{\Gamma(3)}{27}=\frac{2}{27}\approx0.0741}$，填 `2/27`。
+
+    式子里只有幂和对数，看不出和阶乘有关系。换元以后，它就是${2!}$除以$27$。
 
 - id: p5
   tier: hard
   statement: |
-    证明$\Gamma$在$(0,+\infty)$上二阶可导，并且$\Gamma''>0$；再证明$\Gamma$在$(1,2)$里恰有一个最小值点，并且在这一点左边严格递减、右边严格递增。
+    （1）证明$\Gamma$在$(0,+\infty)$上二阶可导，并且${\Gamma''>0}$。
+
+    （2）证明$\Gamma$在$(1,2)$里恰有一个最小值点，并且在这一点左边严格递减、右边严格递增。
   hints:
     - |
-      照定理 4 的证明，再对$x$求一次导，找控制函数（dominating function）。
-    - |
-      $\Gamma''(x)=\int_0^\infty t^{x-1}(\ln t)^2e^{-t}\dd t>0$。$\Gamma(1)=\Gamma(2)=1$，用罗尔定理（Rolle's theorem）。
-    - |
-      在$[1,+\infty)\times[c,d]$上，$\bigl|t^{x-1}(\ln t)^2e^{-t}\bigr|\le t^{d+1}e^{-t}$（因为$(\ln t)^2\le t^2$），积分收敛；$\int_0^1$那一段换元$t=\frac1s$后，偏导数的绝对值不超过$s^{-c-1}(\ln s)^2$，在$[1,+\infty)$上积分收敛。由[含参变量积分](lesson:math.analysis.parameter-integrals#thm-leibniz-improper)的定理 4，$\Gamma''(x)=\int_0^\infty t^{x-1}(\ln t)^2e^{-t}\dd t$，被积函数除$t=1$外都是正的，所以$\Gamma''>0$。
+      （1）照定理 4 的证明，再对$x$求一次导，找控制函数（dominating function）。
 
-      于是$\Gamma'$严格递增。$\Gamma(1)=\Gamma(2)=1$，由:term[罗尔定理]{id="math.analysis.rolle-theorem"}，有$x_0\in(1,2)$使$\Gamma'(x_0)=0$；$\Gamma'$严格递增，所以$x<x_0$时$\Gamma'(x)<0$，$x>x_0$时$\Gamma'(x)>0$。由:term[拉格朗日中值定理]{id="math.analysis.mean-value-theorem"}（mean value theorem），$\Gamma$在$(0,x_0]$上严格递减，在$[x_0,+\infty)$上严格递增，$x_0$是唯一的最小值点（约为$1.4616$）。
+      （2）比较$\Gamma(1)$和$\Gamma(2)$。
+    - |
+      （1）${\Gamma''(x)=\int_0^\infty t^{x-1}(\ln t)^2e^{-t}\dd t}$。
+
+      （2）${\Gamma(1)=\Gamma(2)=1}$，用:term[罗尔定理]{id="math.analysis.rolle-theorem"}（Rolle's theorem）。
+    - |
+      （1）任取$x$所在的一段$[c,d]$，${0<c<d}$。和定理 4 的证明一样，把$\Gamma'$拆成两段。
+
+      第一段是$\int_1^\infty t^{x-1}\ln t\,e^{-t}\dd t$。对$x$再求偏导，多一个因子$\ln t$。${t\ge1}$时${0\le\ln t\le t}$，所以
+
+      $$
+      0\le t^{x-1}(\ln t)^2e^{-t}\le t^{d+1}e^{-t} ,
+      $$
+
+      右边在$[1,+\infty)$上的积分收敛。
+
+      第二段换元${t=\frac1s}$以后是$-\int_1^\infty s^{-x-1}\ln s\,e^{-1/s}\dd s$。再求偏导，绝对值不超过$s^{-c-1}(\ln s)^2$。又${\ln s=\frac4c\ln s^{c/4}\le\frac4cs^{c/4}}$，所以它不超过$\frac{16}{c^2}s^{-1-c/2}$，积分也收敛。
+
+      由[含参变量积分](lesson:math.analysis.parameter-integrals#thm-leibniz-improper)的定理 4，两段都可以积分号下求导。换回$t$，合起来就是
+
+      $$
+      \Gamma''(x)=\int_0^\infty t^{x-1}(\ln t)^2e^{-t}\dd t .
+      $$
+
+      被积函数处处不小于$0$，除${t=1}$外都是正的，所以${\Gamma''(x)>0}$。
+
+      （2）由第（1）问和:term[拉格朗日中值定理]{id="math.analysis.mean-value-theorem"}（mean value theorem），$\Gamma'$严格递增。
+
+      ${\Gamma(1)=\Gamma(2)=1}$，由罗尔定理，有${x_0\in(1,2)}$使${\Gamma'(x_0)=0}$。$\Gamma'$严格递增，所以它在$x_0$左边为负，在$x_0$右边为正。
+
+      再用一次中值定理，$\Gamma$在$(0,x_0]$上严格递减，在$[x_0,+\infty)$上严格递增。所以$x_0$是最小值点，而且只有这一个。用数值方法算，${x_0\approx1.4616}$，最小值约是$0.8856$。
   reference: |
     控制函数：$[1,+\infty)$上用$t^{d+1}e^{-t}$，$(0,1]$上换元$t=\frac1s$后用$s^{-c-1}(\ln s)^2$。由积分号下求导，$\Gamma''(x)=\int_0^\infty t^{x-1}(\ln t)^2e^{-t}\dd t>0$。
 
-    $\Gamma'$严格递增；$\Gamma(1)=\Gamma(2)$，由罗尔定理有$x_0\in(1,2)$使$\Gamma'(x_0)=0$，于是$\Gamma'$在$x_0$左边为负、右边为正，$\Gamma$先严格递减后严格递增，$x_0\approx1.4616$是唯一的最小值点。
+    $\Gamma'$严格递增。$\Gamma(1)=\Gamma(2)$，由罗尔定理有$x_0\in(1,2)$使$\Gamma'(x_0)=0$，于是$\Gamma'$在$x_0$左边为负、右边为正，$\Gamma$先严格递减后严格递增，$x_0\approx1.4616$是唯一的最小值点。
 
 - id: p6
   tier: hard
   statement: |
-    对$a,b>0$，记$B(a,b)=\int_0^1t^{a-1}(1-t)^{b-1}\dd t$，叫作贝塔函数（beta function）。证明$B(a,b)=\frac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)}$。
+    对${a,b>0}$，记${B(a,b)=\int_0^1t^{a-1}(1-t)^{b-1}\dd t}$，叫作贝塔函数（beta function）。证明
+
+    $$
+    B(a,b)=\frac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)} .
+    $$
   hints:
     - |
-      换元$t=u^2$，把$\Gamma(a)$写成$2\int_0^\infty u^{2a-1}e^{-u^2}\dd u$；于是$\Gamma(a)\Gamma(b)$是第一象限上的一个二重积分，换成极坐标。
+      换元${t=u^2}$，得${\Gamma(a)=2\int_0^\infty u^{2a-1}e^{-u^2}\dd u}$。于是$\Gamma(a)\Gamma(b)$是第一象限上的一个二重积分，换成极坐标。
     - |
-      $\Gamma(a)\Gamma(b)=4\int_0^{\pi/2}\cos^{2a-1}\theta\sin^{2b-1}\theta\dd\theta\cdot\int_0^\infty r^{2a+2b-1}e^{-r^2}\dd r$。分别认出两个因子：一个与$B(a,b)$有关，一个与$\Gamma(a+b)$有关。
-    - |
-      由$t=u^2$，$\Gamma(a)=2\int_0^\infty u^{2a-1}e^{-u^2}\dd u$，所以$\Gamma(a)\Gamma(b)=4\iint u^{2a-1}v^{2b-1}e^{-(u^2+v^2)}\dd u\dd v$，积分区域是第一象限。被积函数非负，照[极坐标下的二重积分](lesson:math.vector-calculus.polar-double-integrals)对$e^{-x^2-y^2}$的做法，用正方形$[0,R]^2$和四分之一圆盘互相夹住再令$R\to\infty$，可以换成极坐标$u=r\cos\theta$、$v=r\sin\theta$：$\Gamma(a)\Gamma(b)=4\int_0^{\pi/2}\cos^{2a-1}\theta\sin^{2b-1}\theta\dd\theta\int_0^\infty r^{2a+2b-1}e^{-r^2}\dd r$。
+      换成极坐标以后，
 
-      第二个因子令$s=r^2$，等于$\frac12\Gamma(a+b)$。第一个因子：在$B(a,b)$里令$t=\cos^2\theta$，$\dd t=-2\cos\theta\sin\theta\dd\theta$，得$B(a,b)=2\int_0^{\pi/2}\cos^{2a-1}\theta\sin^{2b-1}\theta\dd\theta$。所以$\Gamma(a)\Gamma(b)=2\cdot\frac{B(a,b)}{2}\cdot2\cdot\frac{\Gamma(a+b)}{2}=B(a,b)\Gamma(a+b)$。
+      $$
+      \begin{aligned}
+      \Gamma(a)\Gamma(b)&=4\int_0^{\pi/2}\cos^{2a-1}\theta\sin^{2b-1}\theta\dd\theta\\
+      &\quad\cdot\int_0^\infty r^{2a+2b-1}e^{-r^2}\dd r .
+      \end{aligned}
+      $$
+
+      一个因子与$B(a,b)$有关，另一个与$\Gamma(a+b)$有关，分别认出来。
+    - |
+      **第一步，写成二重积分。** 由${t=u^2}$，${\Gamma(a)=2\int_0^\infty u^{2a-1}e^{-u^2}\dd u}$，$\Gamma(b)$同样。记
+
+      $$
+      f(u,v)=4u^{2a-1}v^{2b-1}e^{-(u^2+v^2)}\qquad(u,v>0).
+      $$
+
+      $a$、$b$较小时，$f$在坐标轴附近无界，所以先避开坐标轴和无穷远处。取${0<\varepsilon<1}$，设正方形${Q_\varepsilon=[\varepsilon,\frac1\varepsilon]\times[\varepsilon,\frac1\varepsilon]}$。$f$在上面连续，两个变量可以拆开，所以
+
+      $$
+      \iint_{Q_\varepsilon}f\,\dd A=2\int_\varepsilon^{1/\varepsilon}u^{2a-1}e^{-u^2}\dd u\cdot2\int_\varepsilon^{1/\varepsilon}v^{2b-1}e^{-v^2}\dd v .
+      $$
+
+      ${\varepsilon\to0^+}$时，它趋于$\Gamma(a)\Gamma(b)$。
+
+      **第二步，换成极坐标。** 取${0<\delta<\frac\pi4}$。在极坐标下，设扇环$P_\delta$是${\delta\le r\le\frac1\delta}$、${\delta\le\theta\le\frac\pi2-\delta}$。由[极坐标下的二重积分](lesson:math.vector-calculus.polar-double-integrals#thm-polar)，令${u=r\cos\theta}$、${v=r\sin\theta}$，得
+
+      $$
+      \begin{aligned}
+      \iint_{P_\delta}f\,\dd A&=2\int_\delta^{\pi/2-\delta}\cos^{2a-1}\theta\sin^{2b-1}\theta\dd\theta\\
+      &\quad\cdot2\int_\delta^{1/\delta}r^{2a+2b-1}e^{-r^2}\dd r .
+      \end{aligned}
+      $$
+
+      **第三步，两个极限相等。** ${f>0}$，区域越大，积分越大。两种区域又互相盖得住：
+
+      - 在$P_\delta$里，两个坐标都不小于$\delta\sin\delta$，不大于$\frac1\delta$。所以取${\varepsilon=\delta\sin\delta}$，$Q_\varepsilon$就包含$P_\delta$。
+      - 再看$Q_\varepsilon$。$r$不小于$\sqrt2\,\varepsilon$，不大于$\sqrt2/\varepsilon$。$\tan\theta$不小于$\varepsilon^2$，不大于$1/\varepsilon^2$。所以$\delta$足够小时，$P_\delta$包含$Q_\varepsilon$。
+
+      所以${\delta\to0^+}$时，$P_\delta$上的积分也趋于$\Gamma(a)\Gamma(b)$。
+
+      **第四步，认出两个因子。** 令${s=r^2}$，第二个因子趋于
+
+      $$
+      2\int_0^\infty r^{2(a+b)-1}e^{-r^2}\dd r=\int_0^\infty s^{a+b-1}e^{-s}\dd s=\Gamma(a+b) .
+      $$
+
+      在$B(a,b)$里令${t=\cos^2\theta}$。这时${1-t=\sin^2\theta}$，${\dd t=-2\cos\theta\sin\theta\dd\theta}$，得
+
+      $$
+      B(a,b)=2\int_0^{\pi/2}\cos^{2a-1}\theta\sin^{2b-1}\theta\dd\theta ,
+      $$
+
+      它就是第一个因子的极限。所以${\Gamma(a)\Gamma(b)=B(a,b)\Gamma(a+b)}$。$\Gamma(a+b)$是正数，两边除以它，就是要证的式子。
   reference: |
-    $\Gamma(a)\Gamma(b)=4\iint_{u,v>0}u^{2a-1}v^{2b-1}e^{-(u^2+v^2)}\dd u\dd v$，被积函数非负，换成极坐标（正方形与四分之一圆盘互相夹住取极限）得$4\int_0^{\pi/2}\cos^{2a-1}\theta\sin^{2b-1}\theta\dd\theta\int_0^\infty r^{2a+2b-1}e^{-r^2}\dd r$。
+    $\Gamma(a)\Gamma(b)=4\iint_{u,v>0}u^{2a-1}v^{2b-1}e^{-(u^2+v^2)}\dd u\dd v$，被积函数为正，换成极坐标（两种区域互相包含，再取极限）得$4\int_0^{\pi/2}\cos^{2a-1}\theta\sin^{2b-1}\theta\dd\theta\int_0^\infty r^{2a+2b-1}e^{-r^2}\dd r$。
 
-    后一个积分是$\frac12\Gamma(a+b)$；在$B(a,b)$里令$t=\cos^2\theta$得前一个积分等于$\frac12B(a,b)$。相乘即$\Gamma(a)\Gamma(b)=B(a,b)\Gamma(a+b)$。
+    后一个积分是$\frac12\Gamma(a+b)$。在$B(a,b)$里令$t=\cos^2\theta$，得前一个积分等于$\frac12B(a,b)$。相乘即$\Gamma(a)\Gamma(b)=B(a,b)\Gamma(a+b)$。$a$或$b$小于$\frac12$时被积函数在坐标轴附近无界，没有提到的不扣分。
 
 - id: p7
   tier: thinking
   statement: |
-    积分只在$x>0$时收敛，能不能用递推公式$\Gamma(x)=\frac{\Gamma(x+1)}{x}$把$\Gamma$推广到负数上？$\Gamma\bigl(-\frac12\bigr)$应该等于多少？在$0,-1,-2,\dots$处会出什么事？推广后的$\Gamma$在$(-1,0)$、$(-2,-1)$上是正的还是负的？
+    积分只在${x>0}$时收敛。
+
+    （1）能不能用递推公式${\Gamma(x)=\frac{\Gamma(x+1)}{x}}$把$\Gamma$推广到负数上？$\Gamma\bigl(-\frac12\bigr)$应该等于多少？
+
+    （2）在$0,-1,-2,\dots$处会出什么事？
+
+    （3）推广后的$\Gamma$在$(-1,0)$、$(-2,-1)$上是正的还是负的？
   hints:
     - |
-      对$-1<x<0$，$x+1$已经是正数，$\Gamma(x+1)$有定义；再往左，就多用几次递推。
-    - |
-      $\Gamma\bigl(-\frac12\bigr)=\frac{\Gamma(\frac12)}{-1/2}$。$x\to0$时$\Gamma(x)=\frac{\Gamma(x+1)}{x}$，分子趋于$1$。
-    - |
-      对不是非正整数的$x<0$，取正整数$n$使$x+n>0$，定义$\Gamma(x)=\frac{\Gamma(x+n)}{x(x+1)\cdots(x+n-1)}$。由递推公式，换一个更大的$n$结果不变，所以定义没有歧义，而且推广后的$\Gamma$在整个定义域上仍满足$\Gamma(x+1)=x\Gamma(x)$。
+      （1）${-1<x<0}$时，$x+1$已经是正数，$\Gamma(x+1)$有定义。再往左，就多用几次递推。
 
-      $\Gamma\bigl(-\frac12\bigr)=\frac{\Gamma(1/2)}{-1/2}=-2\sqrt\pi$。$x\to0$时$\Gamma(x)=\frac{\Gamma(x+1)}{x}$，分子趋于$\Gamma(1)=1$，所以$|\Gamma(x)|\to+\infty$；同样，在每个$-k$（$k$是自然数）附近$|\Gamma|\to+\infty$，这些点上无法定义$\Gamma$。
+      （2）看${x\to0}$时$\frac{\Gamma(x+1)}{x}$的分子、分母。
 
-      符号：$(-1,0)$上分母$x<0$，分子$\Gamma(x+1)>0$，所以$\Gamma<0$；$(-2,-1)$上$\Gamma(x)=\frac{\Gamma(x+2)}{x(x+1)}$，分母是两个负数之积，为正，所以$\Gamma>0$。依此类推，每经过一个负整数，符号就变一次。
+      （3）数一数分母里有几个负数。
+    - |
+      （1）${\Gamma\bigl(-\frac12\bigr)=\frac{\Gamma(1/2)}{-1/2}}$。
+
+      （2）${x\to0}$时，分子$\Gamma(x+1)$趋于$1$，分母趋于零。
+
+      （3）在$(-2,-1)$上，${\Gamma(x)=\frac{\Gamma(x+2)}{x(x+1)}}$。
+    - |
+      （1）能，只要避开$0$和负整数。设${x<0}$不是整数，取正整数$n$使${x+n>0}$，定义
+
+      $$
+      \Gamma(x)=\frac{\Gamma(x+n)}{x(x+1)\cdots(x+n-1)} .
+      $$
+
+      换一个更大的$n$，结果不变。把$n$换成$n+1$，分母多出因子$x+n$。分子变成${\Gamma(x+n+1)=(x+n)\Gamma(x+n)}$，正好约掉。所以定义没有歧义。
+
+      推广以后递推公式仍然成立。取${n\ge2}$，对$x+1$用定义，挪$n-1$步，得
+
+      $$
+      \Gamma(x+1)=\frac{\Gamma(x+n)}{(x+1)\cdots(x+n-1)}=x\Gamma(x) .
+      $$
+
+      取${n=1}$，${\Gamma\bigl(-\frac12\bigr)=\frac{\Gamma(1/2)}{-1/2}=-2\sqrt\pi\approx-3.545}$。
+
+      （2）${x\to0}$时，${\Gamma(x)=\frac{\Gamma(x+1)}{x}}$的分子趋于${\Gamma(1)=1}$，分母趋于零。所以${|\Gamma(x)|\to+\infty}$。
+
+      在负整数$-k$附近也一样。这时
+
+      $$
+      \Gamma(x)=\frac{\Gamma(x+k+1)}{x(x+1)\cdots(x+k)} ,
+      $$
+
+      分子趋于$1$。分母里$x+k$趋于$0$，其余因子趋于不为$0$的数。所以也有${|\Gamma(x)|\to+\infty}$。
+
+      这些点上也没有办法硬补一个值。要是规定了$\Gamma(0)$，递推公式就成了${\Gamma(1)=0\cdot\Gamma(0)=0}$，和${\Gamma(1)=1}$矛盾。有了$\Gamma(-1)$，就有$\Gamma(0)$，同样矛盾，依此类推。
+
+      （3）在$(-1,0)$上，${\Gamma(x)=\frac{\Gamma(x+1)}{x}}$，分子为正，分母为负，所以${\Gamma(x)<0}$。
+
+      在$(-2,-1)$上，${\Gamma(x)=\frac{\Gamma(x+2)}{x(x+1)}}$，分子为正。分母是两个负数之积，也为正，所以${\Gamma(x)>0}$。
+
+      再往左，每经过一个负整数，分母就多一个负因子，符号就变一次。
   reference: |
-    取$n$使$x+n>0$，定义$\Gamma(x)=\frac{\Gamma(x+n)}{x(x+1)\cdots(x+n-1)}$（与$n$的选取无关），它满足同样的递推公式。$\Gamma(-\frac12)=-2\sqrt\pi$。
+    （1）取$n$使$x+n>0$，定义$\Gamma(x)=\frac{\Gamma(x+n)}{x(x+1)\cdots(x+n-1)}$（与$n$的选取无关），它满足同样的递推公式。$\Gamma(-\frac12)=-2\sqrt\pi$。
 
-    在$0,-1,-2,\dots$附近$|\Gamma|\to+\infty$，无法定义。符号：$(-1,0)$上为负，$(-2,-1)$上为正，此后交替。
+    （2）在$0,-1,-2,\dots$附近$|\Gamma|\to+\infty$，无法定义。
+
+    （3）$(-1,0)$上为负，$(-2,-1)$上为正，此后交替。
 
 - id: p8
   tier: thinking
   statement: |
-    函数$f(x)=\Gamma(x)\bigl(1+\frac12\sin2\pi x\bigr)$在$(0,+\infty)$上处处为正、可导，也满足$f(x+1)=xf(x)$、$f(1)=1$。所以「把阶乘光滑地连起来」的函数不止$\Gamma$一个。要再加什么条件，才能唯一地确定$\Gamma$？
+    函数${f(x)=\Gamma(x)\bigl(1+\frac12\sin2\pi x\bigr)}$在$(0,+\infty)$上处处为正、可导。它也满足${f(x+1)=xf(x)}$、${f(1)=1}$。所以「把阶乘光滑地连起来」的函数不止$\Gamma$一个。
+
+    要再加什么条件，才能唯一地确定$\Gamma$？
   hints:
     - |
       先验证$f$确实满足这些条件。再看$\ln\Gamma$和$\ln f$的图像有什么不同。
     - |
-      $\ln\Gamma$是凸函数（convex function），$\ln f$不是：$\ln f$多出的那一项$\ln\bigl(1+\frac12\sin2\pi x\bigr)$在一个周期里有向下弯得很厉害的地方。
+      $\ln\Gamma$是凸函数（convex function，见[凹凸性与拐点](lesson:math.calculus.concavity#def-convex)），图像一路向上弯。$\ln f$多出一项$\ln\bigl(1+\frac12\sin2\pi x\bigr)$，它上下摆动。
+
+      试着比较$f(1)$、$f\bigl(\frac54\bigr)$、$f\bigl(\frac32\bigr)$。
     - |
-      $\sin2\pi(x+1)=\sin2\pi x$，所以$f(x+1)=x\Gamma(x)\bigl(1+\frac12\sin2\pi x\bigr)=xf(x)$；$f(1)=\Gamma(1)\cdot1=1$；$1+\frac12\sin2\pi x\ge\frac12$，所以$f>0$。
+      先验证。${\sin2\pi(x+1)=\sin2\pi x}$，所以
 
-      要加的条件是$\ln f$为凸函数，即$f$对数凸（logarithmically convex）。玻尔-莫勒鲁普定理（Bohr-Mollerup theorem）说：在$(0,+\infty)$上满足$f(x+1)=xf(x)$、${f(1)=1}$并且$\ln f$为凸函数的正函数只有$\Gamma$。$\ln\Gamma$确实是凸的（可以由施瓦茨不等式（Schwarz inequality）证明$\Gamma\Gamma''\ge(\Gamma')^2$）。
+      $$
+      f(x+1)=x\Gamma(x)\Bigl(1+\frac12\sin2\pi x\Bigr)=xf(x) .
+      $$
 
-      上面的$f$不满足这个条件：记$h(x)=\ln\bigl(1+\frac12\sin2\pi x\bigr)$，在$\sin2\pi x=1$的点$h''=-\frac{4\pi^2}{3}\approx-13.2$，而$(\ln\Gamma)''$在$(1,2)$里只有$1$左右，所以$\ln f=\ln\Gamma+h$在那里不是凸的。只要「光滑」，就挡不住这种摆动；对数凸把摆动排除掉了。
+      ${\sin2\pi=0}$，所以${f(1)=\Gamma(1)=1}$。又${1+\frac12\sin2\pi x\ge\frac12}$，所以${f>0}$。两个因子都可导，$f$也可导。
+
+      要加的条件是：$\ln f$是凸函数。就是说，在$\ln f$的图像上任取两点，中间的曲线都不高于连接它们的弦。这时说$f$对数凸（logarithmically convex）。
+
+      看$(0,+\infty)$上满足${f(x+1)=xf(x)}$、${f(1)=1}$的正函数。玻尔-莫勒鲁普定理（Bohr-Mollerup theorem）说，其中对数凸的只有$\Gamma$一个。这是定理，这里不证。下面只验证两件事。
+
+      **$\Gamma$满足这个条件。** 任取实数$\lambda$。照第 5 题的式子把平方展开，
+
+      $$
+      \begin{aligned}
+      0&\le\int_0^\infty t^{x-1}(\ln t-\lambda)^2e^{-t}\dd t\\
+      &=\Gamma''(x)-2\lambda\Gamma'(x)+\lambda^2\Gamma(x) .
+      \end{aligned}
+      $$
+
+      取${\lambda=\frac{\Gamma'(x)}{\Gamma(x)}}$，得${\Gamma''(x)\Gamma(x)\ge\Gamma'(x)^2}$。所以
+
+      $$
+      (\ln\Gamma)''=\frac{\Gamma''\Gamma-(\Gamma')^2}{\Gamma^2}\ge0 ,
+      $$
+
+      二阶导数处处不小于$0$，所以$\ln\Gamma$是凸函数，见[凹凸性与拐点](lesson:math.calculus.concavity#thm-convex-second-derivative)。
+
+      **上面的$f$不满足。** 看三点的值：
+
+      - ${f(1)=1}$
+      - ${f\bigl(\frac54\bigr)=\frac32\Gamma\bigl(\frac54\bigr)\approx1.360}$
+      - ${f\bigl(\frac32\bigr)=\Gamma\bigl(\frac32\bigr)\approx0.886}$
+
+      两端的$\ln f$都不大于$0$，弦也就不高于$0$。可中间的${\ln f\bigl(\frac54\bigr)>0}$，曲线跑到了弦的上方。所以$\ln f$不是凸函数。
+
+      只要求「光滑」，挡不住这种摆动。$x$每加$1$，摆动的那个因子就回到原来的值，递推公式看不出多了它。对数凸把它排除掉了。
   reference: |
     $f$满足递推、$f(1)=1$、$f>0$。唯一性要加对数凸：玻尔-莫勒鲁普定理说，$(0,+\infty)$上满足$f(x+1)=xf(x)$、$f(1)=1$且$\ln f$凸的正函数只有$\Gamma$。
 
-    $\ln\Gamma$是凸的（$\Gamma\Gamma''\ge\Gamma'^2$，由施瓦茨不等式）；而$\ln f=\ln\Gamma+\ln(1+\frac12\sin2\pi x)$在$\sin2\pi x=1$处二阶导数约为$(\ln\Gamma)''-13.2<0$，不是凸的。
+    $\ln\Gamma$是凸的（$\Gamma\Gamma''\ge\Gamma'^2$）。$\ln f$不凸：$f(1)=1$，$f(\frac32)\approx0.886$，而$f(\frac54)\approx1.360$。看二阶导数也行：在$\sin2\pi x=1$处，$\ln(1+\frac12\sin2\pi x)$的二阶导数是$-\frac{4\pi^2}3\approx-13.2$，$(\ln\Gamma)''$在$\frac54$处约是$1.20$。
