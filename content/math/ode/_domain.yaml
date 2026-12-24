@@ -373,7 +373,7 @@ glossary:
     en: |
       resonance
     brief: |
-      外力的频率等于方程自己的频率时，特解要乘上$t$，无阻尼时振幅随时间线性增长。
+      无阻尼的振子$y''+\omega_0^2y=\cos\omega t$在$\omega=\omega_0$时的现象：特解要乘上$t$，振幅随时间线性增长。
     definedIn: math.ode.undetermined-coefficients
     anchor: def-resonance
   - id: math.ode.variation-of-parameters-method
@@ -382,7 +382,7 @@ glossary:
     en: |
       variation of parameters
     brief: |
-      把齐次方程通解里的常数换成待定函数，加一个条件后解出特解；右边是什么函数都能用。
+      把齐次方程通解里的常数换成待定函数，加一个条件后解出特解；右边只要连续就能用。
     definedIn: math.ode.variation-of-parameters
     anchor: def-variation-of-parameters
   - id: math.ode.ordinary-point
@@ -418,7 +418,7 @@ glossary:
     en: |
       regular singular point
     brief: |
-      奇点$0$处$xP(x)$和$x^2Q(x)$都是收敛幂级数；那里的解形如$x^r\sum a_nx^n$。
+      $xP(x)$和$x^2Q(x)$在奇点$0$附近都是收敛的幂级数；那里至少有一个解形如$x^r\sum a_nx^n$。
     definedIn: math.ode.frobenius
     anchor: def-regular-singular-point
   - id: math.ode.frobenius-method
@@ -436,7 +436,7 @@ glossary:
     en: |
       indicial equation
     brief: |
-      弗罗贝尼乌斯方法里最低次幂的系数给出的二次方程$r(r-1)+p_0r+q_0=0$。
+      弗罗贝尼乌斯方法里最低次幂的系数给出的方程$r(r-1)+p_0r+q_0=0$，$p_0$、$q_0$是$xP$、$x^2Q$在$0$处的值。
     definedIn: math.ode.frobenius
     anchor: def-frobenius
   - id: math.ode.bessel-equation
@@ -454,7 +454,7 @@ glossary:
     en: |
       Bessel function
     brief: |
-      贝塞尔方程在$0$处有界的解$J_n$，由弗罗贝尼乌斯级数给出；像振幅渐小的余弦。
+      贝塞尔方程在$0$处有界的解$J_n$，由弗罗贝尼乌斯级数给出；$x$大时像振幅渐小的余弦。
     definedIn: math.ode.frobenius
     anchor: def-bessel
   - id: math.ode.laplace-transform
@@ -490,7 +490,7 @@ glossary:
     en: |
       transfer function
     brief: |
-      $H(s)=\frac{1}{s^2+as+b}$：初值为零时输出的变换等于$H$乘输入的变换；分母为零处是特征根。
+      方程$y''+ay'+by=g$的$H(s)=\frac{1}{s^2+as+b}$：初值为零时，输出的变换等于$H$乘输入的变换。
     definedIn: math.ode.laplace-ivp
     anchor: def-transfer-function
   - id: math.ode.unit-step-function
@@ -508,7 +508,7 @@ glossary:
     en: |
       impulse response
     brief: |
-      初值为零时，在$t=0$敲一下（输入$\delta(t)$）的响应$h$；它的变换是传递函数。
+      敲之前静止的系统，在$t=0$敲一下（输入$\delta(t)$）的响应$h$；它的变换是传递函数。
     definedIn: math.ode.convolution-impulse
     anchor: def-impulse-response
   - id: math.ode.convolution
@@ -517,7 +517,7 @@ glossary:
     en: |
       convolution
     brief: |
-      $(f*g)(t)=\int_0^tf(\tau)g(t-\tau)\dd\tau$；它的拉普拉斯变换是$F(s)G(s)$。
+      $(f*g)(t)=\int_0^tf(\tau)g(t-\tau)\dd\tau$；$f$、$g$分段连续、指数阶时，它的拉普拉斯变换是$F(s)G(s)$。
     definedIn: math.ode.convolution-impulse
     anchor: def-convolution
   - id: math.ode.first-order-system

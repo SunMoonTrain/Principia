@@ -1,41 +1,46 @@
 - id: p1
   tier: easy
   statement: |
-    用:term[待定系数法]{id="math.ode.method-of-undetermined-coefficients"}（method of undetermined coefficients）求$y''-3y'+2y=4$的常数特解$y_p=A$，求$A$。
+    用:term[待定系数法]{id="math.ode.method-of-undetermined-coefficients"}（method of undetermined coefficients）求${y''-3y'+2y=4}$的常数特解${y_p=A}$，求$A$。
   answer:
     type: number
     value: 2
   hints:
     - |
-      常数的导数是$0$，把$y=A$代进去。
+      常数的导数是$0$，把${y=A}$代进去。
     - |
-      代入得$2A=4$。
+      代入得${2A=4}$。
     - |
-      $y=A$时$y'=y''=0$，方程变成$2A=4$，所以$A=2$。$0$不是特征根（特征根是$1$、$2$），所以常数试探解可行。
+      常数求导是$0$，左边含导数的两项都没有了。方程变成${2A=4}$，所以${A=2}$。
+
+      常数试探解行得通，是因为$0$不是特征根。这里的特征根是$1$和$2$。
   solution: |
-    $2A=4$，$A=2$，填 `2`。
+    ${2A=4}$，${A=2}$，填 `2`。
 
 - id: p2
   tier: easy
   statement: |
-    求$y''+2y=e^x$形如$Ae^x$的特解里的$A$。
+    求${y''+2y=e^x}$形如$Ae^x$的特解里的$A$。（填分数，或保留三位小数）
   answer:
     type: number
     value: 1/3
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      把$y=Ae^x$代进去，$e^x$求导不变。
+      把${y=Ae^x}$代进去，$e^x$求导不变。
     - |
-      代入得$Ae^x+2Ae^x=e^x$。
+      代入得${Ae^x+2Ae^x=e^x}$。
     - |
-      $(1+2)Ae^x=e^x$，$A=\frac13$。$1$不是特征方程$r^2+2=0$的根，所以不用乘$x$。
+      ${(1+2)Ae^x=e^x}$，所以${A=\frac13\approx0.333}$。
+
+      $1$不是特征方程${r^2+2=0}$的根，所以不用乘$x$。
   solution: |
-    $3A=1$，$A=\frac13$，填 `1/3`。
+    ${3A=1}$，${A=\frac13}$，填 `1/3`。
 
 - id: p3
   tier: medium
   statement: |
-    $y''-y=e^x$的右边对应的$1$是特征根，所以特解要写成$Axe^x$。求$A$。
+    ${y''-y=e^x}$的右边对应的$1$是特征根，所以特解要写成$Axe^x$。求$A$。
   answer:
     type: number
     value: 1/2
@@ -43,16 +48,22 @@
     - |
       算出$(xe^x)'$和$(xe^x)''$，代进左边。
     - |
-      $(xe^x)'=(x+1)e^x$，$(xe^x)''=(x+2)e^x$。
+      ${(xe^x)'=(x+1)e^x}$，${(xe^x)''=(x+2)e^x}$。
     - |
-      $(Axe^x)''-Axe^x=A(x+2)e^x-Axe^x=2Ae^x$，令它等于$e^x$，得$A=\frac12$，特解是$\frac12xe^x$。也可以用$L[ue^{kx}]=(u''+p'(k)u'+p(k)u)e^{kx}$：$p(r)=r^2-1$，$p(1)=0$，$p'(1)=2$，$u=Ax$时括号等于$2A$。
+      代进左边，
+
+      $$
+      (Axe^x)''-Axe^x=A(x+2)e^x-Axe^x=2Ae^x .
+      $$
+
+      它要等于$e^x$，所以${A=\frac12}$，特解是$\frac12xe^x$。含$x$的两项抵消了，正因为$1$是特征根。
   solution: |
-    代入得$2Ae^x=e^x$，$A=\frac12$，填 `1/2`。
+    代入得${2Ae^x=e^x}$，${A=\frac12}$，填 `1/2`。
 
 - id: p4
   tier: medium
   statement: |
-    求$y''+4y=8x^2$形如$Ax^2+Bx+C$的特解，按$A$、$B$、$C$的顺序填写。
+    方程${y''+4y=8x^2}$有形如${Ax^2+Bx+C}$的特解。求三个系数，按$A$、$B$、$C$的顺序填写。
   answer:
     type: tuple
     value: [2, 0, -1]
@@ -60,72 +71,170 @@
     - |
       代入后比较$x^2$、$x$、常数项的系数。
     - |
-      $y''=2A$，$y''+4y=4Ax^2+4Bx+(2A+4C)$。
+      ${y''=2A}$，所以${y''+4y=4Ax^2+4Bx+(2A+4C)}$。
     - |
-      $4A=8$，$4B=0$，$2A+4C=0$，得$A=2$、$B=0$、$C=-1$，特解是$2x^2-1$。$0$不是特征根（特征根是$\pm2i$），所以二次多项式的试探解可行。
+      比较两边的系数：
+
+      - $x^2$项：${4A=8}$，所以${A=2}$。
+      - $x$项：${4B=0}$，所以${B=0}$。
+      - 常数项：${2A+4C=0}$，所以${C=-1}$。
+
+      特解是${2x^2-1}$。$0$不是特征根，特征根是$\pm2i$，所以试二次多项式就够了。
   solution: |
-    比较系数：$A=2$、$B=0$、$C=-1$，填 `2, 0, -1`。
+    比较系数，${A=2}$，${B=0}$，${C=-1}$，填 `2, 0, -1`。
 
 - id: p5
   tier: hard
   statement: |
-    记$L[y]=y''+ay'+by$，$p(r)=r^2+ar+b$。(1) 证明对任意两次可导的$u$，$L[ue^{kx}]=\bigl(u''+p'(k)u'+p(k)u\bigr)e^{kx}$。(2) 由此说明：$k$是二重特征根、右边是$e^{kx}$时，特解可以取$\frac{x^2}{2}e^{kx}$。
+    设$a$、$b$、$k$是常数。记${L[y]=y''+ay'+by}$，${p(r)=r^2+ar+b}$。
+
+    (1) 证明：对任意两次可导的$u$，
+
+    $$
+    L[ue^{kx}]=\bigl(u''+p'(k)u'+p(k)u\bigr)e^{kx} .
+    $$
+
+    (2) 由此说明：$k$是二重特征根、右边是$e^{kx}$时，特解可以取$\frac{x^2}{2}e^{kx}$。
   hints:
     - |
-      $(ue^{kx})'=(u'+ku)e^{kx}$，再求一次导。
+      ${(ue^{kx})'=(u'+ku)e^{kx}}$，再求一次导。
     - |
-      $(ue^{kx})''=(u''+2ku'+k^2u)e^{kx}$，代入后按$u''$、$u'$、$u$整理。
+      再求一次导，得${(ue^{kx})''=(u''+2ku'+k^2u)e^{kx}}$。代入后，把含$u''$、$u'$、$u$的项分别归在一起。
     - |
-      (1) $L[ue^{kx}]=(u''+2ku'+k^2u)e^{kx}+a(u'+ku)e^{kx}+bue^{kx}$，按$u''$、$u'$、$u$整理得$L[ue^{kx}]=\bigl(u''+(2k+a)u'+(k^2+ak+b)u\bigr)e^{kx}$，而$p'(k)=2k+a$，$p(k)=k^2+ak+b$。
+      (1) 由乘积的求导法则，
 
-      (2) 二重根时$p(k)=p'(k)=0$，$L[ue^{kx}]=u''e^{kx}$。取$u=\frac{x^2}{2}$，$u''=1$，所以$L\bigl[\frac{x^2}{2}e^{kx}\bigr]=e^{kx}$。例如$y''-2y'+y=e^x$的一个特解是$\frac{x^2}{2}e^x$。
+      $$
+      \begin{aligned}
+      (ue^{kx})'&=(u'+ku)e^{kx},\\
+      (ue^{kx})''&=(u''+ku')e^{kx}+k(u'+ku)e^{kx}\\
+      &=(u''+2ku'+k^2u)e^{kx} .
+      \end{aligned}
+      $$
+
+      第一式乘$a$，$ue^{kx}$乘$b$，都加到第二式上。再按导数的阶数归类：
+
+      $$
+      L[ue^{kx}]=\bigl(u''+(2k+a)u'+(k^2+ak+b)u\bigr)e^{kx} .
+      $$
+
+      而${p'(r)=2r+a}$，所以${2k+a=p'(k)}$。又有${k^2+ak+b=p(k)}$。这就是要证的式子。
+
+      (2) $k$是二重根时，${p(r)=(r-k)^2}$，所以${p(k)=p'(k)=0}$。第（1）问的式子只剩一项，
+
+      $$
+      L[ue^{kx}]=u''e^{kx} .
+      $$
+
+      要它等于$e^{kx}$，只要${u''=1}$。取${u=\frac{x^2}2}$就行，所以$\frac{x^2}{2}e^{kx}$是一个特解。
+
+      例如${y''-2y'+y=e^x}$，$1$是二重根，它的一个特解是$\frac{x^2}{2}e^x$。
   reference: |
-    (1) 求导整理得$L[ue^{kx}]=(u''+(2k+a)u'+(k^2+ak+b)u)e^{kx}$，即所证。(2) 二重根时$p(k)=p'(k)=0$，$L[ue^{kx}]=u''e^{kx}$，$u=\frac{x^2}{2}$给出$e^{kx}$。
+    (1) 求导整理得$L[ue^{kx}]=(u''+(2k+a)u'+(k^2+ak+b)u)e^{kx}$，$p'(k)=2k+a$，即所证。
+
+    (2) 二重根时$p(r)=(r-k)^2$，$p(k)=p'(k)=0$，$L[ue^{kx}]=u''e^{kx}$，$u=\frac{x^2}{2}$给出$e^{kx}$。
 
 - id: p6
   tier: hard
   statement: |
-    有阻尼的振子受周期外力：$y''+cy'+y=\cos\omega t$（$c>0$）。(1) 求它形如${A\cos\omega t+B\sin\omega t}$的特解的振幅$\sqrt{A^2+B^2}$。(2) 设$0<c<\sqrt2$，振幅在$\omega$取多少时最大？
+    有阻尼的振子受周期外力：${y''+cy'+y=\cos\omega t}$，这里${c>0}$，${\omega>0}$。
+
+    (1) 求它形如${A\cos\omega t+B\sin\omega t}$的特解的振幅$\sqrt{A^2+B^2}$。
+
+    (2) 设${0<c<\sqrt2}$，$c$取定。振幅在$\omega$取多少时最大？
   hints:
     - |
-      用复数更快：试$Ze^{i\omega t}$，代入$y''+cy'+y=e^{i\omega t}$，特解的实部就是原方程的特解。
+      用复数更快：右边换成$e^{i\omega t}$，试$Ze^{i\omega t}$，$Z$是待定的复数。求出来以后取实部，就是原方程的特解。
     - |
-      $(1-\omega^2+ic\omega)Z=1$，振幅是$|Z|=\frac{1}{\sqrt{(1-\omega^2)^2+c^2\omega^2}}$。
+      代入得${(1-\omega^2+ic\omega)Z=1}$，振幅是$|Z|$。第（2）问让分母里根号下的式子最小。
     - |
-      (1) 代入$Ze^{i\omega t}$得$(1-\omega^2+ic\omega)Z=1$。$Ze^{i\omega t}$的实部是$A\cos\omega t+B\sin\omega t$的形式，振幅等于$|Z|=\frac{1}{\sqrt{(1-\omega^2)^2+c^2\omega^2}}$；$c>0$时$\pm i\omega$不是特征根，分母不为零。
+      (1) 把$Ze^{i\omega t}$代进${y''+cy'+y=e^{i\omega t}}$，两边约去$e^{i\omega t}$，得
 
-      (2) 令$u=\omega^2$，最小化$D(u)=(1-u)^2+c^2u$：$D'(u)=-2(1-u)+c^2=0$得$u=1-\frac{c^2}{2}$，它在$c<\sqrt2$时为正。所以$\omega=\sqrt{1-\frac{c^2}{2}}$时振幅最大，最大值$\frac{1}{c\sqrt{1-c^2/4}}$。阻尼越小，峰越高越尖，峰的位置越靠近固有频率$1$；$c\ge\sqrt2$时振幅随$\omega$单调下降，没有峰。
+      $$
+      (1-\omega^2+ic\omega)Z=1 .
+      $$
+
+      $c$、$\omega$都是正数，括号的虚部不为零，所以可以除。系数都是实数，两边取实部，$Ze^{i\omega t}$的实部就满足原方程。
+
+      写${Z=A-iB}$，$A$、$B$是实数。由欧拉公式，$Ze^{i\omega t}$的实部正是${A\cos\omega t+B\sin\omega t}$。所以振幅是
+
+      $$
+      \sqrt{A^2+B^2}=|Z|=\frac{1}{\sqrt{(1-\omega^2)^2+c^2\omega^2}} .
+      $$
+
+      (2) 令${u=\omega^2>0}$，${D(u)=(1-u)^2+c^2u}$。振幅是$\frac1{\sqrt{D}}$，$D$最小时它最大。配方，
+
+      $$
+      D(u)=\Bigl(u-1+\frac{c^2}2\Bigr)^2+c^2-\frac{c^4}4 .
+      $$
+
+      ${0<c<\sqrt2}$时，${1-\frac{c^2}2>0}$，$u$取得到这个值。$D$就在那里最小，也就是说，
+
+      $$
+      \omega=\sqrt{1-\frac{c^2}{2}}
+      $$
+
+      时振幅最大，最大值是$\frac{1}{c\sqrt{1-c^2/4}}$。
+
+      $c$越小，这个最大值越大，它的位置也越靠近没有阻尼时的角频率$1$。${c\ge\sqrt2}$时，$D$在${u>0}$上一路增大。振幅随$\omega$一路减小，没有峰。
   reference: |
-    复数试探解给出$(1-\omega^2+ic\omega)Z=1$，振幅$\frac{1}{\sqrt{(1-\omega^2)^2+c^2\omega^2}}$。令$u=\omega^2$求$(1-u)^2+c^2u$的最小值，得$\omega=\sqrt{1-c^2/2}$，最大振幅$\frac{1}{c\sqrt{1-c^2/4}}$。
+    复数试探解给出$(1-\omega^2+ic\omega)Z=1$，$Z=A-iB$，振幅$|Z|=\frac{1}{\sqrt{(1-\omega^2)^2+c^2\omega^2}}$。
+
+    令$u=\omega^2$，$(1-u)^2+c^2u$配方，在$u=1-\frac{c^2}2>0$处最小，得$\omega=\sqrt{1-c^2/2}$，最大振幅$\frac{1}{c\sqrt{1-c^2/4}}$。
 
 - id: p7
   tier: thinking
   statement: |
-    为什么待定系数法对$y''+y=\tan x$行不通？右边的函数要满足什么条件，才能写出只有有限个未知系数的试探解？
+    为什么待定系数法对${y''+y=\tan x}$行不通？右边的函数要满足什么条件，才能照着它的样子，写出只有有限个未知系数的试探解？
   hints:
     - |
       看$\tan x$的各阶导数：它们能不能用有限个固定的函数线性组合出来？
     - |
-      $(\tan x)'=\sec^2x$，$(\sec^2x)'=2\sec^2x\tan x$，越来越复杂。
+      记${T=\tan x}$，则${T'=1+T^2}$，${T''=2T+2T^3}$。再求导，会得到$T$的几次多项式？
     - |
-      待定系数法要求：存在一个有限维的函数空间，它包含$g$，并且对求导封闭。这样$L$把这个空间映到自己，求特解就成了在这个空间里解线性方程组。多项式乘$e^{kx}$、乘$\cos\beta x$或$\sin\beta x$的有限和正好满足这一点：它们是常系数齐次线性方程（homogeneous linear equation with constant coefficients）的解。
+      **$\tan x$为什么不行。** 记${T=\tan x}$，${T'=\sec^2x=1+T^2}$。${m\ge1}$时，$T^m$的导数是${mT^{m-1}(1+T^2)}$，次数高了一次。所以各阶导数都是$T$的多项式，$n$阶导数是$n+1$次的。
 
-      $\tan x$的导数$\sec^2x$、$2\sec^2x\tan x$、……一个比一个复杂，不落在任何有限维的、对求导封闭的空间里，所以找不到有限个系数的试探解。这时要用不依赖右边样子的[常数变易法](lesson:math.ode.variation-of-parameters)。
+      假设有限个固定的函数，能线性组合出它的每一阶导数。那么这些导数全在一个有限维的空间里，取足够多阶，它们就线性相关。可是$T$能取一切实数，次数各不相同的多项式总是线性无关的。矛盾。
+
+      直接试，也看得出配不平。照$\tan x$和它的导数的样子，试$T$的$m$次多项式。${m\ge1}$时，求两次导，左边就成了$m+2$次的，配不成右边的$T$。${m=0}$时左边是常数，也不行。
+
+      **右边要满足的条件。** 要有一个有限维的函数空间，它包含$g$，而且里面的函数求导以后还在里面。这时$g$和它的各阶导数不能都线性无关，某一阶导数是前面几阶的线性组合。也就是说，$g$自己满足一个常系数齐次线性方程（homogeneous linear equation with constant coefficients）。
+
+      由[常系数齐次线性方程](lesson:math.ode.constant-coefficients)里$n$阶的结论，$g$只能是多项式、指数函数、正弦余弦的乘积与和。反过来，这几类函数都满足条件。这就是本节的定理管的那些右边。
+
+      有一点要当心。空间里的函数经$L$作用以后，仍在这个空间里，可未必得到每一个。例如${y''+y=\cos x}$，正弦、余弦的组合都被$L$变成$0$。这时要把空间扩大，添上$x\cos x$、$x\sin x$，也就是撞上特征根时多乘一个$x$。
+
+      $\tan x$这样的右边，就用不挑样子的[常数变易法](lesson:math.ode.variation-of-parameters)。
   reference: |
-    需要包含$g$、对求导封闭的有限维函数空间，这样的$g$正是常系数齐次线性方程的解（多项式、指数、正弦余弦的乘积与和）。$\tan x$的各阶导数越来越复杂，不在这样的空间里，要用常数变易法。
+    需要包含$g$、对求导封闭的有限维函数空间，这样的$g$正是常系数齐次线性方程的解（多项式、指数、正弦余弦的乘积与和）。撞上特征根时，$L$在这个空间上不是满的，要乘上$x$、$x^2$扩大空间。
+
+    $\tan x$的$n$阶导数是$\tan x$的$n+1$次多项式，它们线性无关，不在任何有限维空间里，要用常数变易法。
 
 - id: p8
   tier: thinking
   statement: |
-    调吉他时，同时弹两根应当同音的弦，听到声音「哇——哇——」地忽强忽弱，拧弦钮让它越来越慢，直到消失。用拍的公式解释这个做法。
+    调吉他时，常常同时弹两根应当同音的弦。两根弦差一点点时，声音「哇——哇——」地忽强忽弱。拧弦钮，让它越来越慢，直到听不出来，就算调好了。用拍的公式解释这个做法。
   hints:
     - |
-      两个频率接近的振动相加：$\cos\omega_1t+\cos\omega_2t$可以用和差化积写成什么？
+      两根弦的声音近似看成两个频率接近、振幅一样的振动相加。$\cos\omega_1t+\cos\omega_2t$可以用和差化积写成什么？
     - |
-      $\cos\omega_1t+\cos\omega_2t=2\cos\frac{(\omega_1-\omega_2)t}{2}\cos\frac{(\omega_1+\omega_2)t}{2}$。
-    - |
-      和差化积后，后一个因子是频率约为$\omega_1$的快振动，前一个因子是频率$\frac{|\omega_1-\omega_2|}{2}$的慢变化，当作缓慢变化的振幅。声音的响度随$|\cos\frac{(\omega_1-\omega_2)t}{2}|$变，每秒强弱$\frac{|\omega_1-\omega_2|}{2\pi}$次（以角频率计）。
+      $$
+      \cos\omega_1t+\cos\omega_2t=2\cos\frac{(\omega_1-\omega_2)t}{2}\cos\frac{(\omega_1+\omega_2)t}{2}
+      $$
 
-      所以「哇哇」声越慢，两根弦的频率差越小；拍消失时两根弦同音。本节的$\frac{\cos\omega t-\cos\omega_0t}{\omega_0^2-\omega^2}$也是这个道理：外力和振子自己的振动叠加，频率差越小，拍越慢、越大。
+      两个因子一快一慢。哪一个听起来是音高，哪一个听起来是强弱？
+    - |
+      设两根弦的声音一样响，角频率是$\omega_1$、$\omega_2$，相差很小。由和差化积，
+
+      $$
+      \cos\omega_1t+\cos\omega_2t=2\cos\frac{(\omega_1-\omega_2)t}{2}\cos\frac{(\omega_1+\omega_2)t}{2} .
+      $$
+
+      后一个因子变得很快，角频率是两者的平均，听起来就是弦的音高。前一个因子变得很慢，可以当作缓慢变化的振幅。
+
+      声音的强弱看振幅的大小，不管正负，所以要看$\bigl|\cos\frac{(\omega_1-\omega_2)t}{2}\bigr|$。它每过$\frac{2\pi}{|\omega_1-\omega_2|}$重复一次。所以每秒强弱$\frac{|\omega_1-\omega_2|}{2\pi}$次，正好是两根弦每秒振动次数之差。
+
+      「哇哇」声越慢，两根弦的频率差越小。慢到弹一次的时间里听不出强弱，频率差就小得可以不管，两根弦就调成同音了。用这个办法，不必听出哪一根高、高多少。往哪边拧，强弱变得更慢，就往哪边拧。
+
+      本节的$\frac{\cos\omega t-\cos\omega_0t}{\omega_0^2-\omega^2}$也是这个道理。外力带动的振动和振子自己的振动叠加，两个频率靠得越近，拍越慢。不同的是，那里的分母也在变小，拍还越来越大。
   reference: |
-    $\cos\omega_1t+\cos\omega_2t=2\cos\frac{(\omega_1-\omega_2)t}{2}\cos\frac{(\omega_1+\omega_2)t}{2}$，响度按频率差的一半起伏，强弱的次数正比于$|\omega_1-\omega_2|$。拍越慢，频率越接近，拍消失即同音。
+    $\cos\omega_1t+\cos\omega_2t=2\cos\frac{(\omega_1-\omega_2)t}{2}\cos\frac{(\omega_1+\omega_2)t}{2}$，振幅的大小按$\bigl|\cos\frac{(\omega_1-\omega_2)t}{2}\bigr|$起伏，每秒强弱的次数是$\frac{|\omega_1-\omega_2|}{2\pi}$，即频率之差。拍越慢，频率越接近，听不出拍即同音。

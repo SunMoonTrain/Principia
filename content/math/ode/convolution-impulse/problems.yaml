@@ -1,131 +1,298 @@
 - id: p1
   tier: easy
   statement: |
-    求:term[单位阶跃函数]{id="math.ode.unit-step-function"}（unit step function）$u_2(t)$的拉普拉斯变换在$s=1$处的值。
+    求:term[单位阶跃函数]{id="math.ode.unit-step-function"}（unit step function）$u_2(t)$的拉普拉斯变换在${s=1}$处的值。（填精确的式子，或保留三位小数）
   answer:
     type: number
     value: exp(-2)
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      $\mathcal L\{u_c(t)\}=\frac{e^{-cs}}{s}$。
+      ${s>0}$时，${\mathcal L\{u_c(t)\}=\frac{e^{-cs}}{s}}$。
     - |
-      这里$c=2$，$\mathcal L\{u_2\}=\frac{e^{-2s}}{s}$。
+      这里${c=2}$，${\mathcal L\{u_2\}=\frac{e^{-2s}}{s}}$。
     - |
-      直接算：$\int_2^{+\infty}e^{-st}\dd t=\frac{e^{-2s}}{s}$，$s=1$时等于$e^{-2}\approx0.1353353$。
+      ${s=1}$时，变换等于${e^{-2}\approx0.135}$。
+
+      也可以直接算：${\int_2^{+\infty}e^{-t}\dd t=e^{-2}}$。从$0$就接通时，这个积分是$1$。推迟到$2$才接通，丢掉了前面的一大半。
   solution: |
-    $\frac{e^{-2s}}{s}$在$s=1$处为$e^{-2}$，填 `exp(-2)`。
+    $\frac{e^{-2s}}{s}$在${s=1}$处为${e^{-2}\approx0.135}$，填 `exp(-2)`。
 
 - id: p2
   tier: easy
   statement: |
-    求卷积$(t*t)(1)$，即$f(t)=g(t)=t$时$(f*g)(t)$在$t=1$处的值。
+    设${f(t)=g(t)=t}$。求卷积$(f*g)(t)$在${t=1}$处的值。（填分数，或保留三位小数）
   answer:
     type: number
     value: 1/6
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      按定义，$(t*t)(1)=\int_0^1\tau(1-\tau)\dd\tau$。
+      按卷积的定义写出积分，$t$取$1$。两个函数的自变量加起来是$1$。
     - |
-      $\int_0^1(\tau-\tau^2)\dd\tau=\frac12-\frac13$。
+      ${(f*g)(1)=\int_0^1\tau(1-\tau)\dd\tau}$。
     - |
-      $\int_0^1\tau(1-\tau)\dd\tau=\frac12-\frac13=\frac16$。用卷积定理核对：$\mathcal L\{t*t\}=\frac{1}{s^2}\cdot\frac{1}{s^2}=\frac{1}{s^4}=\mathcal L\bigl\{\frac{t^3}{6}\bigr\}$，所以$t*t=\frac{t^3}{6}$，在$1$处也是$\frac16$。
+      算这个积分，
+
+      $$
+      \int_0^1\tau(1-\tau)\dd\tau=\frac12-\frac13=\frac16\approx0.167 .
+      $$
+
+      用卷积定理核对：变换是${\frac{1}{s^2}\cdot\frac{1}{s^2}=\frac{1}{s^4}}$，正是$\frac{t^3}{6}$的变换。所以${(f*g)(t)=\frac{t^3}6}$，在$1$处也是$\frac16$。
   solution: |
-    $\int_0^1\tau(1-\tau)\dd\tau=\frac16$，填 `1/6`。
+    ${\int_0^1\tau(1-\tau)\dd\tau=\frac16}$，填 `1/6`。
 
 - id: p3
   tier: medium
   statement: |
-    解$y''+4y=\delta(t-1)$、$y(0)=y'(0)=0$，求$y(2)$。
+    解${y''+4y=\delta(t-1)}$，${y(0)=y'(0)=0}$，求$y(2)$。（填精确的式子，或保留三位小数）
   answer:
     type: number
     value: sin(2)/2
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      先求冲激响应：$H=\frac{1}{s^2+4}$。
+      先求冲激响应：${H=\frac{1}{s^2+4}}$。
     - |
-      $h(t)=\frac12\sin2t$；在$t=1$敲一下，响应是$h$平移$1$。
+      ${h(t)=\frac12\sin2t}$。在${t=1}$敲一下，响应是$h$推迟$1$。
     - |
-      $Y=\frac{e^{-s}}{s^2+4}$，$\frac{1}{s^2+4}=\mathcal L\bigl\{\frac12\sin2t\bigr\}$，由时间平移，$y=u_1(t)\cdot\frac12\sin\bigl(2(t-1)\bigr)$。$y(2)=\frac12\sin2\approx0.4546487$。
+      两边取变换，${Y=\frac{e^{-s}}{s^2+4}}$。而$\frac{1}{s^2+4}$是$\frac12\sin2t$的变换。由时间平移，
+
+      $$
+      y=u_1(t)\cdot\frac12\sin\bigl(2(t-1)\bigr) .
+      $$
+
+      所以${y(2)=\frac12\sin2\approx0.455}$。
   solution: |
-    $y=u_1(t)\frac12\sin2(t-1)$，$y(2)=\frac{\sin2}{2}$，填 `sin(2)/2`。
+    ${y=u_1(t)\cdot\frac12\sin\bigl(2(t-1)\bigr)}$，${y(2)=\frac{\sin2}{2}\approx0.455}$，填 `sin(2)/2`。
 
 - id: p4
   tier: medium
   statement: |
-    解$y'+y=u_1(t)$、$y(0)=0$，求$y(2)$。
+    解${y'+y=u_1(t)}$，${y(0)=0}$，求$y(2)$。（填精确的式子，或保留三位小数）
   answer:
     type: number
     value: 1-exp(-1)
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      取变换：$(s+1)Y=\frac{e^{-s}}{s}$。
+      取变换：${(s+1)Y=\frac{e^{-s}}{s}}$。
     - |
-      $\frac{1}{s(s+1)}=\frac1s-\frac{1}{s+1}$，是$1-e^{-t}$的变换。
+      ${\frac{1}{s(s+1)}=\frac1s-\frac{1}{s+1}}$，是$1-e^{-t}$的变换。
     - |
-      $Y=e^{-s}\Bigl(\frac1s-\frac{1}{s+1}\Bigr)$，由时间平移，$y=u_1(t)\bigl(1-e^{-(t-1)}\bigr)$。$y(2)=1-e^{-1}\approx0.6321206$。
+      所以${Y=e^{-s}\Bigl(\frac1s-\frac{1}{s+1}\Bigr)}$。由时间平移，
+
+      $$
+      y=u_1(t)\bigl(1-e^{-(t-1)}\bigr) .
+      $$
+
+      ${y(2)=1-e^{-1}\approx0.632}$。接通才过了$1$，不是$2$。
   solution: |
-    $y=u_1(t)\bigl(1-e^{-(t-1)}\bigr)$，$y(2)=1-e^{-1}$，填 `1-exp(-1)`。
+    ${y=u_1(t)\bigl(1-e^{-(t-1)}\bigr)}$，${y(2)=1-e^{-1}\approx0.632}$，填 `1-exp(-1)`。
 
 - id: p5
   tier: hard
   statement: |
-    设$f$、$g$在$[0,+\infty)$上连续，$|f|,|g|\le Me^{at}$。证明$\mathcal L\{f*g\}=F(s)G(s)$（$s>a$）。交换积分次序可以直接用。
+    设$f$、$g$在$[0,+\infty)$上连续。它们的绝对值处处不超过$Me^{at}$，这里$M$、$a$是常数。证明${s>a}$时${\mathcal L\{f*g\}=F(s)G(s)}$。
+
+    可以直接用这一条：被积函数的绝对值在区域上的积分有限时，二重积分可以交换次序。
   hints:
     - |
-      从左边出发：$\mathcal L\{f*g\}=\int_0^{+\infty}e^{-st}\int_0^tf(\tau)g(t-\tau)\dd\tau\dd t$，积分区域是$0\le\tau\le t$。
-    - |
-      交换次序后，内层对$t$从$\tau$积到$+\infty$；再换元$\sigma=t-\tau$。
-    - |
-      积分区域是$\{(\tau,t):0\le\tau\le t\}$，交换次序得$\int_0^{+\infty}f(\tau)\Bigl(\int_\tau^{+\infty}e^{-st}g(t-\tau)\dd t\Bigr)\dd\tau$。内层令$\sigma=t-\tau$，等于$e^{-s\tau}\int_0^{+\infty}e^{-s\sigma}g(\sigma)\dd\sigma=e^{-s\tau}G(s)$。
+      从左边出发，把它写成二重积分，
 
-      所以$\mathcal L\{f*g\}=\int_0^{+\infty}e^{-s\tau}f(\tau)\dd\tau\cdot G(s)=F(s)G(s)$。交换次序是允许的：$\bigl|e^{-st}f(\tau)g(t-\tau)\bigr|\le M^2e^{a\tau}e^{a(t-\tau)}e^{-st}=M^2e^{-(s-a)t}$，它在区域上的积分是$\int_0^{+\infty}M^2te^{-(s-a)t}\dd t$，$s>a$时有限。
+      $$
+      \int_0^{+\infty}e^{-st}\int_0^tf(\tau)g(t-\tau)\dd\tau\dd t .
+      $$
+
+      积分区域是${0\le\tau\le t}$。
+    - |
+      交换次序以后，内层对$t$从$\tau$积到$+\infty$。再换元${\sigma=t-\tau}$。
+    - |
+      设${s>a}$。先查能不能交换次序。在区域${0\le\tau\le t}$上，
+
+      $$
+      \bigl|e^{-st}f(\tau)g(t-\tau)\bigr|\le e^{-st}\cdot Me^{a\tau}\cdot Me^{a(t-\tau)}=M^2e^{-(s-a)t} .
+      $$
+
+      右边和$\tau$无关，先对$\tau$积分，只是乘上长度$t$。再对$t$积分，
+
+      $$
+      \int_0^{+\infty}M^2te^{-(s-a)t}\dd t=\frac{M^2}{(s-a)^2} ,
+      $$
+
+      是有限的。所以可以交换次序。
+
+      在这个区域里取定$\tau$，$t$就从$\tau$走到无穷远。交换以后，
+
+      $$
+      \mathcal L\{f*g\}=\int_0^{+\infty}f(\tau)\Bigl(\int_\tau^{+\infty}e^{-st}g(t-\tau)\dd t\Bigr)\dd\tau .
+      $$
+
+      内层令${\sigma=t-\tau}$，
+
+      $$
+      \int_\tau^{+\infty}e^{-st}g(t-\tau)\dd t=e^{-s\tau}\int_0^{+\infty}e^{-s\sigma}g(\sigma)\dd\sigma=e^{-s\tau}G(s) .
+      $$
+
+      $G(s)$和$\tau$无关，提到外面，
+
+      $$
+      \mathcal L\{f*g\}=G(s)\int_0^{+\infty}e^{-s\tau}f(\tau)\dd\tau=F(s)G(s) .
+      $$
   reference: |
-    在区域$0\le\tau\le t$上交换积分次序，内层换元$\sigma=t-\tau$得$e^{-s\tau}G(s)$，于是$\mathcal L\{f*g\}=F(s)G(s)$。$s>a$时被积函数被$M^2e^{-(s-a)t}$控制，交换次序合法。
+    在区域$0\le\tau\le t$上，$s>a$时被积函数的绝对值不超过$M^2e^{-(s-a)t}$，积分不超过$\frac{M^2}{(s-a)^2}$，可以交换次序。
+
+    内层换元$\sigma=t-\tau$得$e^{-s\tau}G(s)$，于是$\mathcal L\{f*g\}=F(s)G(s)$。
 
 - id: p6
   tier: hard
   statement: |
-    设$y''+ay'+by=0$的:term[特征方程]{id="math.ode.characteristic-equation"}（characteristic equation）有两个不同的实根$r_1$、$r_2$，$h$是冲激响应（$h(0)=0$、$h'(0)=1$），$g$连续。不用拉普拉斯变换，直接验证${y(t)=\int_0^th(t-\tau)g(\tau)\dd\tau}$满足$y''+ay'+by=g$、$y(0)=y'(0)=0$。
+    看方程${y''+ay'+by=g}$，$g$在$[0,+\infty)$上连续。设它的:term[特征方程]{id="math.ode.characteristic-equation"}（characteristic equation）有两个不同的实根$r_1$、$r_2$。冲激响应$h$是齐次方程满足${h(0)=0}$、${h'(0)=1}$的解。
+
+    不用拉普拉斯变换，直接验证
+
+    $$
+    y(t)=\int_0^th(t-\tau)g(\tau)\dd\tau
+    $$
+
+    满足这个方程，并且${y(0)=y'(0)=0}$。
   hints:
     - |
-      写出$h(t)=\frac{e^{r_1t}-e^{r_2t}}{r_1-r_2}$，于是$h(t-\tau)$可以拆成$e^{r_it}$乘$e^{-r_i\tau}$的形式。
+      先写出$h$。它是两个指数函数的组合，所以$h(t-\tau)$能把$t$和$\tau$拆开。
     - |
-      $y(t)=\frac{1}{r_1-r_2}\Bigl(e^{r_1t}A_1(t)-e^{r_2t}A_2(t)\Bigr)$，$A_i(t)=\int_0^te^{-r_i\tau}g(\tau)\dd\tau$，$A_i'=e^{-r_it}g(t)$。
-    - |
-      $h=\frac{e^{r_1t}-e^{r_2t}}{r_1-r_2}$满足$h(0)=0$、$h'(0)=1$。代入得$y=\frac{1}{r_1-r_2}(e^{r_1t}A_1-e^{r_2t}A_2)$。由微积分基本定理（fundamental theorem of calculus）$A_i'=e^{-r_it}g$，所以$y'=\frac{1}{r_1-r_2}(r_1e^{r_1t}A_1-r_2e^{r_2t}A_2)+\frac{g-g}{r_1-r_2}=\frac{1}{r_1-r_2}(r_1e^{r_1t}A_1-r_2e^{r_2t}A_2)$。
+      ${h(t)=\frac{e^{r_1t}-e^{r_2t}}{r_1-r_2}}$。记${A_i(t)=\int_0^te^{-r_i\tau}g(\tau)\dd\tau}$（${i=1,2}$），则
 
-      再求导，$y''=\frac{1}{r_1-r_2}(r_1^2e^{r_1t}A_1-r_2^2e^{r_2t}A_2)+\frac{(r_1-r_2)g}{r_1-r_2}$。于是$y''+ay'+by=\frac{1}{r_1-r_2}\bigl((r_1^2+ar_1+b)e^{r_1t}A_1-(r_2^2+ar_2+b)e^{r_2t}A_2\bigr)+g=g$。$A_i(0)=0$，所以$y(0)=y'(0)=0$。这和常数变易法的推导是一回事。
+      $$
+      y=\frac{e^{r_1t}A_1-e^{r_2t}A_2}{r_1-r_2} .
+      $$
+
+      再用${A_i'=e^{-r_it}g}$求导。
+    - |
+      **写出$h$。** 齐次方程的解是$e^{r_1t}$、$e^{r_2t}$的组合。由${h(0)=0}$、${h'(0)=1}$，
+
+      $$
+      h(t)=\frac{e^{r_1t}-e^{r_2t}}{r_1-r_2} .
+      $$
+
+      **拆开。** ${e^{r_i(t-\tau)}=e^{r_it}e^{-r_i\tau}}$，含$t$的因子提到积分外面。记${A_i(t)=\int_0^te^{-r_i\tau}g(\tau)\dd\tau}$（${i=1,2}$），得
+
+      $$
+      y=\frac{e^{r_1t}A_1-e^{r_2t}A_2}{r_1-r_2} .
+      $$
+
+      **求导。** $g$连续，由微积分基本定理（fundamental theorem of calculus），${A_i'=e^{-r_it}g}$，所以${e^{r_it}A_i'=g}$。求一次导，
+
+      $$
+      \begin{aligned}
+      y'&=\frac{r_1e^{r_1t}A_1-r_2e^{r_2t}A_2+(g-g)}{r_1-r_2}\\
+      &=\frac{r_1e^{r_1t}A_1-r_2e^{r_2t}A_2}{r_1-r_2} .
+      \end{aligned}
+      $$
+
+      再求一次导，
+
+      $$
+      \begin{aligned}
+      y''&=\frac{r_1^2e^{r_1t}A_1-r_2^2e^{r_2t}A_2+(r_1-r_2)g}{r_1-r_2}\\
+      &=\frac{r_1^2e^{r_1t}A_1-r_2^2e^{r_2t}A_2}{r_1-r_2}+g .
+      \end{aligned}
+      $$
+
+      **代入。** 在$y''+ay'+by$里，含$A_i$的项带着因子${r_i^2+ar_i+b}$。$r_i$是特征根，这个因子是$0$。所以只剩下$g$，方程满足。
+
+      **初值。** 上限是$0$时积分是$0$，所以${A_1(0)=A_2(0)=0}$。代入上面两个式子，${y(0)=y'(0)=0}$。
+
+      这里没有要求$g$是指数阶的，只要连续。它和常数变易法是一回事：$A_1$、$A_2$就是那里变起来的两个常数，只差一个常数因子。
   reference: |
-    $h(t-\tau)=\frac{e^{r_1t}e^{-r_1\tau}-e^{r_2t}e^{-r_2\tau}}{r_1-r_2}$，$y=\frac{e^{r_1t}A_1-e^{r_2t}A_2}{r_1-r_2}$，$A_i'=e^{-r_it}g$。求导两次，含$A_i$的项因特征方程而消失，剩下$g$；$A_i(0)=0$给出零初值。
+    $h=\frac{e^{r_1t}-e^{r_2t}}{r_1-r_2}$，$y=\frac{e^{r_1t}A_1-e^{r_2t}A_2}{r_1-r_2}$，$A_i=\int_0^te^{-r_i\tau}g\dd\tau$，$A_i'=e^{-r_it}g$。
+
+    求导两次，含$A_i$的项因特征方程而消失，剩下$g$。$A_i(0)=0$给出零初值。
 
 - id: p7
   tier: thinking
   statement: |
-    把「敲一下」换成一个真实的力：在$[0,\varepsilon]$上大小为$\frac1\varepsilon$、之后为零。$y''+y$受这个力、从静止出发，$t>\varepsilon$以后的运动是什么？$\varepsilon\to0$时趋于什么？为什么说冲激响应描述的是「冲量」而不是「力」？
+    把「敲一下」换成一个真实的力：在$[0,\varepsilon]$上大小为$\frac1\varepsilon$，之后为零。振子满足${y''+y=f(t)}$，$f$就是这个力，从静止出发。
+
+    （1）${t>\varepsilon}$以后的运动是什么？
+
+    （2）${\varepsilon\to0^+}$时，它趋于什么？
+
+    （3）为什么说冲激响应描述的是「冲量」而不是「力」？
   hints:
     - |
-      力写成$\frac1\varepsilon\bigl(u_0(t)-u_\varepsilon(t)\bigr)$，变换是$\frac{1-e^{-\varepsilon s}}{\varepsilon s}$。
+      力写成${\frac1\varepsilon\bigl(u_0(t)-u_\varepsilon(t)\bigr)}$，分别求两个阶跃的响应，再相减。
     - |
-      $y=\frac1\varepsilon\bigl((1-\cos t)-u_\varepsilon(t)(1-\cos(t-\varepsilon))\bigr)$；$t>\varepsilon$时化简。
-    - |
-      $t>\varepsilon$时，$y=\frac{\cos(t-\varepsilon)-\cos t}{\varepsilon}$。$\varepsilon\to0$时，它是$\cos$的差商（difference quotient），趋于$-\frac{\dd}{\dd t}\cos t=\sin t$，正是冲激响应。
+      由例 1 的办法，$u_\varepsilon(t)$的响应是${u_\varepsilon(t)\bigl(1-\cos(t-\varepsilon)\bigr)}$。所以
 
-      力的冲量$\int_0^\varepsilon\frac1\varepsilon\dd t=1$不随$\varepsilon$变，力的大小却趋于无穷。只要作用时间远短于系统自己的时间尺度（这里是周期$2\pi$），响应就只取决于冲量：球拍击球、锤子敲钉子都是这样，所以用$\delta$函数，只记冲量，不管力在那一瞬间具体怎么变。
+      $$
+      y=\frac1\varepsilon\Bigl((1-\cos t)-u_\varepsilon(t)\bigl(1-\cos(t-\varepsilon)\bigr)\Bigr) .
+      $$
+
+      ${t>\varepsilon}$时化简，再看成$\cos$的差商。
+    - |
+      （1）${y''+y=u_0(t)}$从静止开始的解是$1-\cos t$。由时间平移，$u_\varepsilon(t)$的响应是${u_\varepsilon(t)\bigl(1-\cos(t-\varepsilon)\bigr)}$。方程是线性的，两者相减，再乘$\frac1\varepsilon$。${t>\varepsilon}$时${u_\varepsilon(t)=1}$，得
+
+      $$
+      y=\frac{\cos(t-\varepsilon)-\cos t}{\varepsilon} .
+      $$
+
+      （2）取定${t>0}$，让${\varepsilon\to0^+}$。上面的式子是$\cos$的差商（difference quotient）的相反数，趋于${-(\cos t)'=\sin t}$，正是冲激响应。
+
+      （3）力的冲量${\int_0^\varepsilon\frac1\varepsilon\dd t=1}$，不随$\varepsilon$变。力的大小却是$\frac1\varepsilon$，趋于无穷。响应趋于一个确定的函数，跟着的是冲量，不是力的大小。
+
+      力的具体形状也不要紧。设力$p(t)$分段连续，不取负值，在$[0,\varepsilon]$以外是零，冲量是$1$。${t>\varepsilon}$时，由卷积的公式，
+
+      $$
+      y(t)-\sin t=\int_0^\varepsilon\bigl(\sin(t-\tau)-\sin t\bigr)p(\tau)\dd\tau .
+      $$
+
+      正弦的斜率在$-1$和$1$之间。所以括号的绝对值不超过$\tau$，也就不超过$\varepsilon$。于是${|y(t)-\sin t|\le\varepsilon}$，不管$p$在这一瞬间怎么变。
+
+      所以，只要作用的时间远短于系统自己的时间尺度，响应就差不多只由冲量决定。这里的时间尺度是周期$2\pi$。球拍击球、小锤敲钟，都可以这样看。用$\delta$函数，就是只记下冲量，不管力在那一瞬间的细节。
   reference: |
-    $t>\varepsilon$时$y=\frac{\cos(t-\varepsilon)-\cos t}{\varepsilon}\to\sin t$。冲量恒为$1$，作用时间短于系统的时间尺度时，响应只由冲量决定，这正是$\delta$函数的意义。
+    $t>\varepsilon$时$y=\frac{\cos(t-\varepsilon)-\cos t}{\varepsilon}\to\sin t$。冲量恒为$1$，力的大小趋于无穷。
+
+    对任何$[0,\varepsilon]$上非负、冲量为$1$的力，$|y(t)-\sin t|\le\varepsilon$。作用时间远短于系统的时间尺度时，响应近似只由冲量决定，这正是$\delta$函数的意义。
 
 - id: p8
   tier: thinking
   statement: |
-    为什么对$y''+ay'+by=g$这样的系统，知道了冲激响应$h$，任何输入$g$的响应就都知道了？如果系数随时间变化，或者方程是非线性的，比如$y''+y^3=g$，这个说法还成立吗？
+    系统满足${y''+ay'+by=g}$，$a$、$b$是常数，从静止开始。为什么知道了冲激响应$h$，任何输入$g$的响应就都知道了？
+
+    如果系数随时间变化，或者方程是非线性的，比如${y''+y^3=g}$，这个说法还成立吗？
   hints:
     - |
-      推导$y=h*g$时，用到了方程的哪两个性质？
+      推导${y=h*g}$时，用到了方程的哪两个性质？
     - |
-      一是线性：响应可以叠加；二是系数不随时间变：在$\tau$时刻敲一下的响应，是在$0$时刻敲一下的响应平移$\tau$。
-    - |
-      $y=h*g$的推导用到两点：线性，各个小冲击的响应可以相加；时不变（time-invariant，系数是常数），在$\tau$时刻敲一下的响应就是$h(t-\tau)$。两者都成立，一个函数$h$就把系统完全刻画了，工程上测一次冲激响应就能预测任何输入的输出。
+      一个性质让各个小冲击的响应可以相加。另一个性质让晚敲$\tau$的响应，恰好是$h$推迟$\tau$。
 
-      系数随时间变化时，线性还在，但$\tau$时刻敲一下的响应不再是$h$的平移，要用一个两变量的函数$G(t,\tau)$代替$h(t-\tau)$，常数变易法给出的正是它。方程非线性时，例如$y''+y^3=g$，两个输入之和的响应不等于响应之和，叠加失效，冲激响应就不再能决定一切。
+      系数随时间变化时丢掉哪一个？非线性时呢？
+    - |
+      **为什么一个$h$就够。** 推导用到两点：
+
+      - 线性。输入乘上一个数，响应也乘上这个数。两个输入相加，响应也相加。
+      - 时不变（time-invariant），也就是系数是常数。在$\tau$时刻敲一下，响应是$h(t-\tau)$。它和一开始就敲的一样，只是晚了$\tau$。
+
+      把$g$切成一连串小冲击，$\tau$附近的一小段，冲量是$g(\tau)\dd\tau$。由这两点，它的响应是$h(t-\tau)g(\tau)\dd\tau$。全部加起来就是$h*g$，里面除了$g$只用到$h$。所以工程上测一次冲激响应，就能算出别的输入的响应。
+
+      **系数随时间变化。** 线性还在，时不变丢了。在不同的时刻敲，响应的样子可以不同，不再是同一个$h$的推迟。只测${\tau=0}$时的一次，一般就不够了。
+
+      要知道每个时刻$\tau$敲一下的响应。它是两个变量的函数，记作$G(t,\tau)$。这时${y=\int_0^tG(t,\tau)g(\tau)\dd\tau}$。[常数变易法](lesson:math.ode.variation-of-parameters)（variation of parameters）给出的正是这个$G$：
+
+      $$
+      G(t,\tau)=\frac{y_1(\tau)y_2(t)-y_1(t)y_2(\tau)}{W(\tau)} .
+      $$
+
+      这里$y_1$、$y_2$是齐次方程的基本解组（fundamental set of solutions），$W$是它们的朗斯基行列式（Wronskian）。
+
+      **非线性。** 叠加就失效了。设输入$g$的响应是$y$。输入加倍时，看$2y$是不是它的响应：
+
+      $$
+      (2y)''+(2y)^3=2y''+8y^3=2g+6y^3 .
+      $$
+
+      只要$y$不恒为零，它就不是$2g$，所以力加倍，响应并不加倍。冲击也一样，冲量为$1$时的响应乘以$2$，不是冲量为$2$时的响应。把输入拆成小冲击，再把响应相加，就不再对了。${y=h*g}$不成立，一般输入的响应不能再由$h$拼出来。
   reference: |
-    靠的是线性（响应可叠加）和时不变（敲击时刻的响应是$h$的平移）。系数变化时要用两变量的$G(t,\tau)$代替$h(t-\tau)$；非线性时叠加失效，冲激响应不能决定一般输入的响应。
+    靠的是线性（响应可叠加）和时不变（$\tau$时刻敲击的响应是$h(t-\tau)$）。系数变化时要用两变量的$G(t,\tau)$代替$h(t-\tau)$，即常数变易法给出的核。
+
+    非线性时叠加失效：$y''+y^3=g$的解加倍，得到的输入是$2g+6y^3$，冲激响应不能决定一般输入的响应。
