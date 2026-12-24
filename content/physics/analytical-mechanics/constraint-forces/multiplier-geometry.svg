@@ -5,7 +5,7 @@
   <circle cx="200" cy="150" r="3" fill="currentColor" />
   <line x1="200" y1="150" x2="200" y2="270" stroke-width="1.2" stroke-dasharray="4 4" style="stroke: var(--muted, #6b7280)" />
   <line x1="200" y1="150" x2="122.2" y2="72.2" stroke-width="1.2" stroke-dasharray="4 4" style="stroke: var(--muted, #6b7280)" />
-  <text x="150" y="104" text-anchor="end" fill="currentColor" font-style="italic">R</text>
+  <text x="142" y="113" text-anchor="end" fill="currentColor" font-style="italic">R</text>
   <line x1="200" y1="150" x2="284.3" y2="220.7" stroke-width="1" style="stroke: var(--muted, #6b7280)" />
   <path d="M 200 185 A 35 35 0 0 0 226.8 172.5" fill="none" stroke-width="1.5" style="stroke: var(--accent, #2563eb)" />
   <text x="219" y="200" text-anchor="middle" fill="currentColor" font-style="italic">θ</text>
@@ -14,7 +14,8 @@
     <line x1="284.3" y1="220.7" x2="310.6" y2="189.3" stroke-dasharray="5 3" />
     <path d="M 316.4 182.4 L 313.3 191.6 L 307.9 187.1 Z" stroke-width="1" />
   </g>
-  <text x="322" y="182" style="fill: var(--good, #059669)">允许的方向</text>
+  <text x="324" y="182" style="fill: var(--good, #059669)">允许的</text>
+  <text x="324" y="204" style="fill: var(--good, #059669)">方向</text>
   <!-- 约束力：沿半径 -->
   <g style="stroke: var(--accent, #2563eb); fill: var(--accent, #2563eb)">
     <line x1="284.3" y1="220.7" x2="249.1" y2="191.1" stroke-width="3" />
@@ -47,10 +48,10 @@
   <text x="520" y="150" text-anchor="middle" style="fill: var(--good, #059669)">允许的 δ<tspan font-style="italic">q</tspan></text>
   <!-- ∇f 和广义约束力 λ∇f：垂直于约束线 -->
   <g style="stroke: var(--accent, #2563eb); fill: var(--accent, #2563eb)">
-    <line x1="480" y1="160" x2="480" y2="99" stroke-width="3" />
-    <path d="M 480 90 L 476 100 L 484 100 Z" stroke-width="1" />
+    <line x1="480" y1="160" x2="480" y2="216" stroke-width="3" />
+    <path d="M 480 225 L 476 215 L 484 215 Z" stroke-width="1" />
   </g>
-  <text x="488" y="98" style="fill: var(--accent, #2563eb)">λ∇<tspan font-style="italic">f</tspan></text>
+  <text x="490" y="224" style="fill: var(--accent, #2563eb)">λ∇<tspan font-style="italic">f</tspan></text>
   <circle cx="480" cy="160" r="6" stroke="currentColor" stroke-width="1.5" style="fill: var(--bg, #ffffff)" />
   <text x="200" y="295" text-anchor="middle" fill="currentColor">圆环上的珠子</text>
   <text x="505" y="295" text-anchor="middle" fill="currentColor">位形空间里，约束力和允许的挪动垂直</text>

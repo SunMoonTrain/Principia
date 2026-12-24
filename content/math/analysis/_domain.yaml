@@ -49,7 +49,7 @@ glossary:
     en: |
       neighborhood
     brief: |
-      以$a$为中心、$\varepsilon$为半径的开区间$(a-\varepsilon,a+\varepsilon)$，叫作$a$的$\varepsilon$邻域。
+      设$\varepsilon>0$。以$a$为中心、$\varepsilon$为半径的开区间$(a-\varepsilon,a+\varepsilon)$，叫作$a$的$\varepsilon$邻域。
     definedIn: math.analysis.sequences-limits
     anchor: def-neighborhood
   - id: math.analysis.bounded-sequence

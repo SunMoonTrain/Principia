@@ -42,7 +42,7 @@ glossary:
     en: |
       holonomic constraint
     brief: |
-      能写成坐标和时间之间的等式$f(\vb{r}_1,\dots,\vb{r}_N,t)=0$的约束。
+      能写成坐标和时间之间的等式$f(\vb{r}_1,\dots,\vb{r}_N,t)=0$、并能由它解出一个坐标的约束。
     definedIn: physics.analytical-mechanics.constraints
     anchor: def-holonomic
   - id: physics.analytical-mechanics.nonholonomic-constraint
@@ -51,7 +51,7 @@ glossary:
     en: |
       nonholonomic constraint
     brief: |
-      不能写成坐标和时间之间等式的约束，例如积不出来的速度关系、不等式。
+      做不到「写成坐标和时间之间的等式、由它解出一个坐标」的约束，例如积不出来的速度关系、不等式。
     definedIn: physics.analytical-mechanics.constraints
     anchor: def-holonomic
   - id: physics.analytical-mechanics.scleronomic-constraint
@@ -60,7 +60,7 @@ glossary:
     en: |
       scleronomic constraint
     brief: |
-      等式里不显含时间的约束。
+      能写成不显含时间的等式的约束。
     definedIn: physics.analytical-mechanics.constraints
     anchor: def-scleronomic
   - id: physics.analytical-mechanics.rheonomic-constraint
@@ -69,7 +69,7 @@ glossary:
     en: |
       rheonomic constraint
     brief: |
-      等式里显含时间的约束，例如套在匀速转动的铁丝上的珠子。
+      等式里非有时间不可的约束，例如套在匀速转动的铁丝上的珠子。
     definedIn: physics.analytical-mechanics.constraints
     anchor: def-scleronomic
   - id: physics.analytical-mechanics.degrees-of-freedom
@@ -114,7 +114,7 @@ glossary:
     en: |
       applied force
     brief: |
-      约束力以外的力，如重力、弹簧的弹力；它们是位置、速度、时间的已知函数。
+      约束力以外的力，如重力、弹簧的弹力；一般是位置、速度、时间的已知函数。
     definedIn: physics.analytical-mechanics.virtual-work
     anchor: def-applied-force
   - id: physics.analytical-mechanics.virtual-work
@@ -132,7 +132,7 @@ glossary:
     en: |
       ideal constraint
     brief: |
-      约束力在任何虚位移上总虚功为零的约束，如光滑面、刚性杆、不可伸长的绳、纯滚动。
+      约束力在任何虚位移上总虚功为零的约束，如光滑面、刚性杆、绷紧的不可伸长的绳、固定面上的纯滚动。
     definedIn: physics.analytical-mechanics.virtual-work
     anchor: def-ideal-constraint
   - id: physics.analytical-mechanics.virtual-work-principle
@@ -141,7 +141,7 @@ glossary:
     en: |
       principle of virtual work
     brief: |
-      受定常的理想约束的系统静止，当且仅当主动力在任何虚位移上的虚功都为零。
+      受定常理想约束、运动由初始状态唯一确定的系统，从静止开始就一直不动，当且仅当主动力在任何虚位移上的虚功始终为零。
     definedIn: physics.analytical-mechanics.virtual-work
     anchor: def-virtual-work-principle
   - id: physics.analytical-mechanics.generalized-force
@@ -177,7 +177,7 @@ glossary:
     en: |
       Lagrangian
     brief: |
-      动能减势能$L(q,\dot q,t)=T-V$；它不是能量，加常数或乘非零常数不改变运动方程。
+      动能减势能$L(q,\dot q,t)=T-V$；它不是能量，代进拉格朗日方程就得到运动方程。
     definedIn: physics.analytical-mechanics.lagrange-equations
     anchor: def-lagrangian
   - id: physics.analytical-mechanics.lagrange-equations
@@ -186,7 +186,7 @@ glossary:
     en: |
       Lagrange's equations
     brief: |
-      $\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L}{\partial\dot q_j}-\frac{\partial L}{\partial q_j}=0$，每个广义坐标一个，不含约束力。
+      受完整的理想约束、主动力保守时，每个广义坐标有一个：$\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L}{\partial\dot q_j}-\frac{\partial L}{\partial q_j}=0$，不含约束力。
     definedIn: physics.analytical-mechanics.lagrange-equations
     anchor: def-lagrange-equations
   - id: physics.analytical-mechanics.lagrange-equations-with-multipliers
@@ -195,7 +195,7 @@ glossary:
     en: |
       Lagrange's equations with multipliers
     brief: |
-      多留坐标、保留约束$f=0$时的方程，右边是$\lambda\frac{\partial f}{\partial q_j}$；乘子$\lambda$给出约束力。
+      多留坐标、保留约束$f=0$（$\nabla f\ne0$）时的方程，右边是$\lambda\frac{\partial f}{\partial q_j}$；约束理想时，乘子$\lambda$给出约束力。
     definedIn: physics.analytical-mechanics.constraint-forces
     anchor: def-multiplier-equations
   - id: physics.analytical-mechanics.generalized-constraint-force
@@ -204,7 +204,7 @@ glossary:
     en: |
       generalized constraint force
     brief: |
-      约束力的广义力$Q_j^{\mathrm{c}}=\sum_i\vb{R}_i\cdot\frac{\partial\vb{r}_i}{\partial q_j}$，等于$\lambda\frac{\partial f}{\partial q_j}$。
+      约束力的广义力$Q_j^{\mathrm{c}}=\sum_i\vb{R}_i\cdot\frac{\partial\vb{r}_i}{\partial q_j}$。约束理想时它等于$\lambda\frac{\partial f}{\partial q_j}$，$\lambda$是乘子。
     definedIn: physics.analytical-mechanics.constraint-forces
     anchor: def-generalized-constraint-force
   - id: physics.analytical-mechanics.generalized-momentum
@@ -213,7 +213,7 @@ glossary:
     en: |
       generalized momentum
     brief: |
-      $p_j=\frac{\partial L}{\partial\dot q_j}$，也叫和$q_j$共轭的动量；坐标是角度时它是角动量。
+      $p_j=\frac{\partial L}{\partial\dot q_j}$，也叫和$q_j$共轭的动量；坐标是系统绕一根轴的转角时，它是绕这根轴的角动量。
     definedIn: physics.analytical-mechanics.cyclic-coordinates
     anchor: def-generalized-momentum
   - id: physics.analytical-mechanics.cyclic-coordinate
@@ -222,7 +222,7 @@ glossary:
     en: |
       cyclic coordinate
     brief: |
-      拉格朗日量里不出现（只出现它的速度）的广义坐标；和它对应的广义动量守恒。
+      拉格朗日量里不出现（只出现它的速度）的广义坐标。约束理想、主动力都保守时，和它对应的广义动量守恒。
     definedIn: physics.analytical-mechanics.cyclic-coordinates
     anchor: def-cyclic-coordinate
   - id: physics.analytical-mechanics.energy-function

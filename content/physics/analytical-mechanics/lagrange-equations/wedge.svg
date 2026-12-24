@@ -32,7 +32,7 @@
   <!-- 重力 -->
   <line x1="279.7" y1="102.1" x2="279.7" y2="140" stroke="currentColor" stroke-width="2" />
   <path d="M 279.7 148 L 275.7 139 L 283.7 139 Z" fill="currentColor" />
-  <text x="287" y="146" fill="currentColor"><tspan font-style="italic">mg</tspan></text>
+  <text x="288" y="159" fill="currentColor"><tspan font-style="italic">mg</tspan></text>
   <!-- s：从斜面顶端沿斜面量到滑块 -->
   <g style="stroke: var(--accent, #2563eb); fill: var(--accent, #2563eb)">
     <line x1="138" y1="53.8" x2="146" y2="67.6" stroke-width="1.5" />
