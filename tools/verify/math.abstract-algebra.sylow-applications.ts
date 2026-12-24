@@ -3,17 +3,19 @@
 // 单独运行：npx tsx tools/verify/math.abstract-algebra.sylow-applications.ts
 //
 // 造法：
-// - p1：真造出 A_5 的 60 个置换，求出全部子群（两个元素生成的子群逐个合并到不再变多），逐条判五句话。
-// - p2：先确认 91 个元素的群只有一种：西罗子群的个数逐个候选去试，再查 Z_7、Z_13 互相能不能搅动；
-//   然后在 Z_91 里逐个元素求阶。
-// - p3：候选个数由第三定理逐个试，去掉 1，再数元素。
+// - p1：两种办法。甲：把四张、五张牌真摆开，每步对调两对，一步步搜出所有走得到的样子。
+//   乙：求出 A_4、A_5 的全部子群，在正规的里面找含全部「对调两对」的最小一个。
+// - p2：两种办法，都把 50 以内的合数逐个扫一遍。甲：落选的，真造出第二个群；留下的，查 pq 定理的条件。
+//   乙：n 个元素的群只有一种，当且仅当 n 和 φ(n) 互素（已知的定理）。
+// - p3：两种办法。甲：取最少的个数数元素，三样工具逐样查。乙：把每组候选个数全枚举，看有没有一组过得了关，
+//   求候选、查阶乘、数位子都另写，位子数得更严；120 再由 S_5 真的数出 n_2、n_3、n_5，证明这组个数凑得到一起。
 // - p4：两种办法。甲：由正二十面体的 12 个顶点真造出 60 个旋转矩阵，逐个求轴和重数，数轴。
 //   乙：只用题面的条件，枚举三种轴的根数，用第三定理、「单群整除 k!」筛，只剩一组。
 //
 // 另外核讲解、例题、图和难题、思考题里的数（不对时直接抛错，不参与比对），见各个 check 开头的函数：
 // - 60 以下的清点表、交错群共轭类断开的定理（n = 2 到 6 逐个比对）、A_5 的拼数；例 1 的 21 种、168 种换法，例 2 的 56 种动作。
 // - 三张 SVG 里的数和位置。
-// - p5 的两个同构（5 个立方体真的转一遍）；p6 过不了关的数；p7 剩下的 15 个、7 个；p8 的三个 8 元群。
+// - p5 的两个同构（5 个立方体真的转一遍）；p6 过不了关的数、112 和 A_7；p7 剩下的 15 个、7 个，200 以内三样工具划不掉的 7 个；p8 的三个 8 元群、1023 个元素的不交换群。
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -119,48 +121,142 @@ const isSimple = (g: Perm[]): boolean => g.length > 1 && classesOf(g).every((c) 
 
 const A5 = allPerms(5).filter(isEven);
 
-function p1(): number[] {
-  const subs = allSubgroups(A5);
-  must(A5.length === 60 && subs.length === 59, 'A_5 有 60 个元素、59 个子群');
-  must(subs.filter((s) => isNormal(s, A5)).length === 2, 'A_5 是单群');
-  const swaps = A5.filter((x) => permOrder(x) === 2);
-  must(swaps.length === 15, '对调两对数的置换有 15 个');
-  // B：同态的像可交换，核含全部换位子 xyx^{-1}y^{-1}；它们生成整个 A_5 时，同态把谁都送到单位元。
-  const commutators = A5.flatMap((x) => A5.map((y) => mul(mul(x, y), mul(inverse(x), inverse(y)))));
-  const verdicts = [
-    generate(swaps, 5).length === 60,
-    generate(commutators, 5).length === 60,
-    subs.length === 2,
-    subs.filter((s) => s.length > 1 && s.length < 60).every(isSimple),
-    60 % 30 === 0 && !subs.some((s) => s.length === 30),
-  ];
-  return verdicts.flatMap((v, i) => (v ? [i + 1] : []));
+/** 每步挑四个位置、分成两对、各自对调，从开始的样子起搜出全部走得到的样子。 */
+function reachable(n: number): number {
+  const steps: [number, number, number, number][] = [];
+  for (const a of range(n)) for (const b of range(n)) for (const c of range(n)) for (const d of range(n))
+    if (a < b && c < d && a < c && new Set([a, b, c, d]).size === 4) steps.push([a, b, c, d]);
+  const start = 'ABCDE'.slice(0, n);
+  const seen = new Set([start]);
+  for (const s of seen)
+    for (const [a, b, c, d] of steps) {
+      const x = [...s];
+      [x[a], x[b], x[c], x[d]] = [x[b], x[a], x[d], x[c]];
+      seen.add(x.join(''));
+    }
+  return seen.size;
 }
 
-function p2(): number {
-  const n = 91;
-  for (const p of primesOf(n)) must(candidates(n, p).join() === '1', `91 的西罗 ${p} 子群只能有一个`);
-  // 7 阶、13 阶的两个子群都正规，互相可交换；再验没有非平凡的搅动：a 的 13 次方除以 7、b 的 7 次方除以 13 余 1 的只有 1。
-  const power = (a: number, k: number, m: number): number => range(k).reduce((r) => (r * a) % m, 1);
-  must(range(7).slice(1).filter((a) => power(a, 13, 7) === 1).join() === '1', '13 阶搅不动 7 阶');
-  must(range(13).slice(1).filter((a) => power(a, 7, 13) === 1).join() === '1', '7 阶搅不动 13 阶');
-  // 所以只有 Z_91：逐个元素累加到 0，数步数。
-  const order = (x: number): number => {
-    let k = 1;
-    for (let y = x; y !== 0; y = (y + x) % n) k++;
-    return k;
-  };
-  return range(n).filter((x) => order(x) === n).length;
+function p1(): number[] {
+  const byWalking = [4, 5].map(reachable);
+  const byNormal = [4, 5].map((n) => {
+    const An = allPerms(n).filter(isEven);
+    const swaps = An.filter((x) => permOrder(x) === 2).map(key);
+    must(swaps.length === (n === 4 ? 3 : 15), '对调两对的置换有 3 个、15 个');
+    const normal = allSubgroups(An).filter((s) => isNormal(s, An));
+    must(normal.length === (n === 4 ? 3 : 2), 'A_4 有 3 个正规子群，A_5 只有 2 个');
+    return Math.min(...normal.filter((s) => swaps.every((k) => s.some((x) => key(x) === k))).map((s) => s.length));
+  });
+  must(byWalking.join() === byNormal.join(), '第 1 题：两种办法一致');
+  // 解答里的例子：先对调 2、3 和 4、5 两对位置，再对调 1、2 和 4、5，前三张转一圈，4、5 不动。
+  const both = mul([1, 0, 2, 4, 3], [0, 2, 1, 4, 3]);
+  must(permOrder(both) === 3 && both[3] === 3 && both[4] === 4, '第 1 题解答：前三张转一圈');
+  return byWalking;
+}
+
+/** 循环群 Z_a × Z_b × … 里各元素的阶，排好序。 */
+function abelianOrders(parts: number[]): string {
+  let all: number[] = [1];
+  const lcm = (a: number, b: number): number => (a / gcd(a, b)) * b;
+  for (const m of parts) all = all.flatMap((o) => range(m).map((x) => lcm(o, m / gcd(m, x))));
+  return all.sort((a, b) => a - b).join();
+}
+/** 模 q 的 x ↦ ax + b，a 取 r 的各次幂。 */
+function affineGroup(q: number, r: number): Perm[] {
+  return generate([range(q).map((x) => (x + 1) % q), range(q).map((x) => (r * x) % q)], q);
+}
+const phi = (n: number): number => range(n).filter((i) => gcd(i + 1, n) === 1).length;
+
+/** n 个元素的群里，造得出一个和 Z_n 不同构的吗？照解答的三种造法试。 */
+function hasSecondGroup(n: number): boolean {
+  const cyclic = abelianOrders([n]);
+  const sq = primesOf(n).find((p) => n % (p * p) === 0);
+  if (sq !== undefined) return abelianOrders([sq, n / sq]) !== cyclic;
+  for (const q of primesOf(n)) for (const p of primesOf(n)) {
+    if ((q - 1) % p !== 0) continue;
+    const r = range(q).slice(2).find((a) => range(p).reduce((x) => (x * a) % q, 1) === 1);
+    must(r !== undefined, '有 p 阶的乘数');
+    const g = affineGroup(q, r as number);
+    must(g.length === p * q && !g.every((x) => g.every((y) => key(mul(x, y)) === key(mul(y, x)))), `${p * q} 个元素、不交换`);
+    return true; // 和 Z_{n/pq} 作直积，仍不交换
+  }
+  return false;
+}
+
+function p2(): number[] {
+  const composites = range(51).filter((n) => n > 1 && !isPrime(n));
+  const byBuilding = composites.filter((n) => !hasSecondGroup(n));
+  for (const n of byBuilding) must(primesOf(n).length === 2 && primesOf(n).every((p) => candidates(n, p).join() === '1'), `${n}：两种西罗子群各只有一个`);
+  const byTheorem = composites.filter((n) => gcd(n, phi(n)) === 1);
+  must(byBuilding.join() === byTheorem.join(), '第 2 题：两种办法一致');
+  // 提示里的话：不含平方因子的偶数，正 n/2 边形的对称恰有 n 个、不交换；划掉两类以后剩五个；45 的西罗子群都正规，却有两种。
+  const squareFree = composites.filter((n) => primesOf(n).every((p) => n % (p * p) !== 0));
+  for (const n of squareFree.filter((k) => k % 2 === 0)) {
+    const d = affineGroup(n / 2, n / 2 - 1);
+    must(d.length === n && !d.every((x) => d.every((y) => key(mul(x, y)) === key(mul(y, x)))), `正 ${n / 2} 边形的对称`);
+  }
+  must(squareFree.filter((n) => n % 2 === 1).join() === '15,21,33,35,39', '剩下的五个');
+  must(candidates(45, 3).join() === '1' && candidates(45, 5).join() === '1' && abelianOrders([9, 5]) !== abelianOrders([3, 3, 5]), '45 的候选和两种群');
+  return [byBuilding.length, Math.max(...byBuilding)];
+}
+
+/** 讲解的三样工具划不划得掉 n（n 至少有两种素因数）。甲：各取过得了「整除 k!」的最小候选。 */
+function crossedOff(n: number): boolean {
+  const ps = primesOf(n);
+  const left = ps.map((p) => candidates(n, p).filter((k) => k > 1 && dividesFactorial(n, k)));
+  if (left.some((c) => c.length === 0)) return true;
+  const used = ps.reduce((s, p, i) => s + (pPart(n, p) === p ? left[i][0] * (p - 1) : 0), 0);
+  const rest = n - used;
+  return rest < 1 || ps.some((p) => pPart(n, p) > p && rest <= pPart(n, p));
+}
+/**
+ * 乙：把每组候选个数全枚举，没有一组过得了关才算划掉。不和甲共用算法：
+ * 候选在 n 的全部因数里找；整除 k! 用勒让德公式比指数；
+ * 位子按「两个不同的西罗 p 子群至少占 2p^a − p^(a−1) 个元素」来数，比甲更严。
+ */
+function crossedOffByEnumeration(n: number): boolean {
+  const parts = new Map<number, number>();
+  for (let p = 2, m = n; m > 1; p++) for (; m % p === 0; m /= p) parts.set(p, (parts.get(p) ?? 0) + 1);
+  const inFactorial = (k: number, p: number): number => (k < p ? 0 : Math.floor(k / p) + inFactorial(Math.floor(k / p), p));
+  // 每一项是一组个数至少要占的位子，e 先占一个。
+  let needs = [1];
+  for (const [p, a] of parts) {
+    const ks: number[] = [];
+    for (let k = p + 1; k <= n; k += p) if (n % k === 0 && [...parts].every(([r, b]) => inFactorial(k, r) >= b)) ks.push(k);
+    needs = needs.flatMap((s) => ks.map((k) => s + (a === 1 ? k * (p - 1) : 2 * p ** a - p ** (a - 1) - 1)));
+  }
+  return !needs.some((s) => s <= n);
+}
+function dividesFactorial(n: number, k: number): boolean {
+  let r = 1;
+  for (let i = 1; i <= k; i++) r = (r * i) % n;
+  return r === 0;
 }
 
 function p3(): number[] {
-  const n = 132;
-  const n11 = candidates(n, 11).filter((k) => k > 1);
-  const n3 = candidates(n, 3).filter((k) => k > 1);
-  must(n11.join() === '12' && n3.join() === '4,22', '132 的候选');
-  const eleven = n11[0] * 10;
-  const three = Math.min(...n3) * 2;
-  return [eleven, three, n - eleven - three];
+  const options = [105, 120, 132];
+  for (const n of options) must(primesOf(n).every((p) => candidates(n, p).length > 1), `${n}：哪种西罗子群都不是非得只有一个`);
+  const stuck = options.filter((n) => !crossedOff(n));
+  must(stuck.length === 1 && stuck.join() === options.filter((n) => !crossedOffByEnumeration(n)).join(), '第 3 题：两种办法一致');
+  const n5 = candidates(stuck[0], 5).filter((k) => k > 1);
+  must(n5.length === 1, 'n_5 只剩一个候选');
+  // 105、132 的数。
+  must(candidates(105, 5).join() === '1,21' && candidates(105, 7).join() === '1,15' && 21 * 4 + 15 * 6 === 174, '105');
+  must(candidates(132, 11).join() === '1,12' && candidates(132, 3).join() === '1,4,22' && 132 - 120 - 8 === 4, '132');
+  // S_5 真的数一遍：每个素数的西罗子群个数，由「两个元素、三个元素生成的子群」里挑元素个数合适的。
+  const S5 = allPerms(5);
+  const bySize = (size: number): number => {
+    const elems = S5.filter((x) => size % permOrder(x) === 0);
+    const found = new Set<string>();
+    for (const x of elems) for (const y of elems) {
+      const g = generate([x, y], 5);
+      if (g.length === size) found.add(setKey(g));
+    }
+    return found.size;
+  };
+  must(S5.length === 120 && [8, 3, 5].map(bySize).join() === '15,10,6', 'S_5 的 n_2、n_3、n_5');
+  must(S5.filter((x) => permOrder(x) === 5).length === n5[0] * 4, 'S_5 里阶是 5 的元素一样多');
+  return [stuck[0], n5[0] * 4];
 }
 
 // ---------------------------------------------------------------------------
@@ -366,7 +462,9 @@ function checkP6(): void {
   must(stuck(3).join() === '24', '第 6 题（2）：只有 24');
   must(stuck(4).slice(0, 4).join() === '48,112,1053,19375', '第 6 题（3）：48、112、1053、19375');
   must(candidates(112, 2).join() === '1,7' && candidates(112, 7).join() === '1,8' && factorial(7) === 112 * 45 && factorial(8) === 112 * 360, '第 6 题（3）：112');
-  must((factorial(7) / 2) % 16 !== 0, '第 6 题参考解答：16 不整除 |A_7|');
+  must(factorial(7) / 2 === 2520 && 112 * 22 + 56 === 2520 && (factorial(8) / 2) % 112 === 0, '第 6 题（4）：112 不整除 |A_7|，整除 |A_8|');
+  must(1053 === 3 ** 4 * 13 && !crossedOff(1053) && (factorial(13) / 2) % 1053 === 0 && candidates(1053, 3).join() === '1,13', '第 6 题：1053 三样工具划不掉');
+  must(primes.filter((q) => q !== 2 && !passesByCounting(16 * q, 2, q)).filter((q) => !crossedOff(16 * q)).join() === '7', '第 6 题（4）：16q 里推论也划不掉的只有 112');
 }
 
 function checkP7(): void {
@@ -377,10 +475,20 @@ function checkP7(): void {
   must(last.join() === '12,24,36,40,45,48,56', '第 7 题（2）：再剩 7 个');
   must(candidates(90, 5).join() === '1,6' && candidates(90, 3).join() === '1,10' && candidates(90, 2).join() === '1,3,5,9,15,45', '第 7 题（3）：候选');
   must([6, 9, 10, 15].every((k) => factorial(k) % 90 === 0) && [3, 5].every((k) => factorial(k) % 90 !== 0), '第 7 题（3）：阶乘');
+  must(90 - 1 - 6 * 4 - 9 === 56 && 90 - 1 - 24 - 45 === 20, '第 7 题（3）：位子');
+  // 10 个 Z_3 × Z_3 装进 13 个 3 元子群（3 阶射影平面取 10 条线）：两两至多共用一个 3 元子群，共 26 个元素。
+  const lines = range(13).map((b) => [0, 1, 3, 9].map((k) => (k + b) % 13)).slice(0, 10);
+  must(lines.every((l, i) => lines.slice(0, i).every((m) => l.filter((x) => m.includes(x)).length === 1)) && 13 * 2 <= 56, '第 7 题（3）：56 个位子放得下');
+  const mixed = range(201).filter((n) => n > 1 && primesOf(n).length > 1);
+  const seven = '60,90,112,120,144,168,180';
+  must(mixed.filter((n) => !crossedOff(n)).join() === seven && mixed.filter((n) => !crossedOffByEnumeration(n)).join() === seven, '200 以内三样工具划不掉的七个数');
 }
 
 function checkP8(): void {
   must(candidates(1023, 31).join() === '1' && 1023 === 3 * 11 * 31 && 1022 === 2 * 7 * 73 && 1025 === 25 * 41, '第 8 题（1）');
+  const g93 = affineGroup(31, 5);
+  must(5 ** 3 === 4 * 31 + 1 && g93.length === 93 && 93 * 11 === 1023, '第 8 题（1）：93 个元素');
+  must(g93.some((x) => g93.some((y) => key(mul(x, y)) !== key(mul(y, x)))) && 30 % 11 !== 0 && 10 % 3 !== 0, '第 8 题（1）：不交换');
   // 种数照 OEIS A000001；49 910 529 484 是 2001 年公布的总数，用的是旧数 49 487 365 422。
   const [now, before, total] = [49487367289, 49487365422, 49910529484];
   must(now - before === 1867 && before / total > 0.99 && now / (total + 1867) > 0.99, '第 8 题：1867 和 99%');
@@ -402,9 +510,9 @@ function checkP8(): void {
 export const verification: Verification = {
   lesson: 'math.abstract-algebra.sylow-applications',
   notes: {
-    p1: '造出 A_5 的全部 59 个子群和全部换位子，五句话逐条判。',
-    p2: '第三定理把两种西罗子群的个数都定成 1，再在 Z_91 里逐个求阶。',
-    p3: '候选逐个试，去掉 1，取最少的个数数元素。',
+    p1: '真摆牌一步步搜；另求出 A_4、A_5 的正规子群，取含全部「对调两对」的最小一个。',
+    p2: '把 50 以内的合数逐个扫：真造第二个群来排除；另用「n 和 φ(n) 互素」的定理判。',
+    p3: '取最少个数查三样工具；另把候选个数全枚举，并在 S_5 里真数一遍。',
     p4: '真造正二十面体的 60 个旋转数轴；另由题面的条件枚举，只剩同一组。',
   },
   compute() {
@@ -416,8 +524,8 @@ export const verification: Verification = {
     checkP7();
     checkP8();
     return {
-      p1: { type: 'choice', value: p1() },
-      p2: { type: 'number', value: p2() },
+      p1: { type: 'tuple', value: p1() },
+      p2: { type: 'tuple', value: p2() },
       p3: { type: 'tuple', value: p3() },
       p4: { type: 'tuple', value: p4() },
     };

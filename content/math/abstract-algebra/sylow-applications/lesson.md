@@ -5,10 +5,10 @@ title: |
 goal: |
   会用西罗定理分析给定阶的有限群，并判断它是不是单群。
 prerequisites: [math.abstract-algebra.sylow, math.abstract-algebra.direct-products]
-minutes: 85
+minutes: 88
 summary: |
   元素个数不是素数的有限单群，最小的有 60 个元素，例如$A_5$。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -29,7 +29,7 @@ $$
 V=\{e,\ (1\ 2)(3\ 4),\ (1\ 3)(2\ 4),\ (1\ 4)(2\ 3)\},
 $$
 
-见[共轭类与类方程](lesson:math.abstract-algebra.class-equation)第 6 题。这样分出 4 个元素的$V$，和 3 个元素的商群。
+证明见[共轭类与类方程](lesson:math.abstract-algebra.class-equation)第 6 题（3）。道理不难：1 到 4 的标签不论怎样换，对调两对的还是对调两对。这样分出 4 个元素的$V$，和 3 个元素的商群。
 
 每次分块，都要先找到一个正规子群。找不到，就停下。
 
@@ -38,7 +38,7 @@ $$
 
 读法：单群没有更小的商可取，只能整个留着，或者整个压成一点。
 
-为什么这样定义：整数拆成因数，拆到素数为止。群拆成正规子群和商群，拆到单群为止。「单」说的是拆不开，不是简单。
+为什么这样定义：整数拆成因数，拆到素数为止。有限群拆成正规子群和商群，拆到单群为止。「单」说的是拆不开，不是简单。
 
 边界情况：$\{e\}$不算单群，好比 1 不算素数。
 
@@ -101,7 +101,9 @@ $$
 
 15 个元素的群就只有$\Z_{15}$一种，因为 3 不整除 4。条件「$p$不整除${q-1}$」丢不得：3 整除 6，21 个元素的群就不止一种，见例 1。
 
-(2) 的证明其实不是非得两个素数不可。每个西罗子群都正规时，群就照素数拆开。
+再拿${99=9\times11}$试。$n_3$整除 11，除以 3 余 1，只能是 1。$n_{11}$整除 9，除以 11 余 1，也只能是 1。
+
+两种西罗子群都正规，可 9 不是素数，上面的定理管不到。这个群能不能照样拆成两块？能，几块都行。
 
 ::anchor{id="thm-all-sylow-normal"}
 **定理**　设:term[有限群]{id="math.abstract-algebra.finite-group"}$G$不只有$e$，${|G|=p_1^{a_1}\cdots p_s^{a_s}}$，这里$p_1,\dots,p_s$是不同的素数，各个$a_i$是正整数。如果对每个$i$，$G$的西罗$p_i$子群$P_i$都正规，则${G\cong P_1\times\dots\times P_s}$。
@@ -109,24 +111,22 @@ $$
 读法：西罗子群都正规时，整个群就是它们的:term[直积]{id="math.abstract-algebra.direct-product"}（direct product）。不同素数的部分各算各的。
 
 :::proof
-**证明**：${s=1}$时${G=P_1}$。设${s\ge2}$。从前$i$个子群里各取一个元素，依次相乘，得到的全体记作$M_i$。先对$i$归纳，证明$M_i$是正规子群，有$p_1^{a_1}\cdots p_i^{a_i}$个元素。
+**证明**：${s=1}$时${G=P_1}$。设${s\ge2}$。从前$i$个子群里各取一个元素，依次相乘，得到的全体记作$M_i$，${M_1=P_1}$。
 
-${i=1}$时${M_1=P_1}$，成立。设$M_{i-1}$已经证过。由[正规子群与商群](lesson:math.abstract-algebra.normal-subgroups)第 6 题（3），两个正规子群之积仍是正规子群，所以$M_i$正规。
+两个正规子群之积仍是正规子群，见[多个正规子群的直积那条定理](lesson:math.abstract-algebra.direct-products#thm-internal-product-many)的证明。所以每个$M_i$都是正规子群。
 
-$|M_{i-1}|$和$|P_i|$互素，由[陪集与拉格朗日定理](lesson:math.abstract-algebra.cosets-lagrange)第 5 题（1），${M_{i-1}\cap P_i=\{e\}}$。
+再对$i$归纳，证明$M_i$有$p_1^{a_1}\cdots p_i^{a_i}$个元素。${i=1}$时成立。设$M_{i-1}$的个数已经对。
 
-$M_{i-1}$的元素乘$P_i$的元素，设有两个积相等，写成${mx=m'x'}$。那么${m'^{-1}m=x'x^{-1}}$。它同时在两个子群里，只能是$e$，所以${m=m'}$，${x=x'}$。
+$M_i$含着子群$M_{i-1}$和$P_i$。由:term[拉格朗日定理]{id="math.abstract-algebra.lagrange-theorem"}，$|M_i|$同时是这两个子群的元素个数的倍数。这两个数互素，由[两两互素的引理](lesson:math.abstract-algebra.direct-products#thm-coprime-product)，$|M_i|$是两者之积的倍数。
 
-不同的$(m,x)$给出不同的积，所以${|M_i|=|M_{i-1}|\cdot|P_i|}$。归纳完成。
+可$M_i$的元素都是$M_{i-1}$的元素乘$P_i$的元素，至多也就这么多个。所以${|M_i|=|M_{i-1}|\cdot|P_i|}$。
 
-取${i=s}$。$M_s$和$G$元素一样多，所以${M_s=G}$。于是$G$的每个元素，都是从各个$P_i$里各取一个、依次相乘得来的。
+取${i=s}$。$M_s$和$G$元素一样多，所以${M_s=G}$。也就是说，$G$的每个元素都写得成从各个$P_i$里各取一个的积。
 
-每个$P_i$和前面几个之积$M_{i-1}$又只共用$e$。由[多个正规子群的直积那条定理](lesson:math.abstract-algebra.direct-products#thm-internal-product-many)即得。
+${M_{i-1}\cap P_i}$是子群，元素个数同时整除$|M_{i-1}|$和$|P_i|$，只能是 1。所以每个$P_i$和前面几个之积只共用$e$，那条定理的条件齐了。
 :::
 
-拿${99=9\times11}$用一次。$n_3$整除 11，除以 3 余 1，只能是 1。$n_{11}$整除 9，除以 11 余 1，也只能是 1。所以 99 个元素的群，是 9 个元素的群和$\Z_{11}$的直积。
-
-[$p^2$个元素的群都是阿贝尔群](lesson:math.abstract-algebra.class-equation)（见那里第 5 题），9 正是$3^2$。所以 99 个元素的群，不论怎么来的，里面任意两个元素都可以交换。
+所以 99 个元素的群，是 9 个元素的群和$\Z_{11}$的直积。[$p^2$个元素的群都是阿贝尔群](lesson:math.abstract-algebra.class-equation)（见那里第 5 题），9 正是$3^2$。所以 99 个元素的群不论怎么来，里面任意两个元素都可以交换。
 
 ### 工具二：位子不够
 
@@ -140,7 +140,7 @@ $M_{i-1}$的元素乘$P_i$的元素，设有两个积相等，写成${mx=m'x'}$�
 读法：西罗$p$子群正好有$p$个元素时，它们除了$e$互不重叠，个数一多就占地方。
 
 :::proof
-**证明**：这时西罗$p$子群就是$p$个元素的子群。两个不同的只共用$e$，见[陪集与拉格朗日定理](lesson:math.abstract-algebra.cosets-lagrange)第 5 题（2）。
+**证明**：这时西罗$p$子群就是$p$个元素的子群。两个不同的只共用$e$：公共元素的个数整除$p$，又不到$p$个，只能是 1。这也是[陪集与拉格朗日定理](lesson:math.abstract-algebra.cosets-lagrange)第 5 题（2）。
 
 每个里面，除$e$以外还有${p-1}$个元素。它们的阶整除$p$，又不是 1，所以都是$p$。反过来，阶为$p$的元素生成一个$p$个元素的子群，它恰好落在这一个里。所以总数是$n_p(p-1)$。
 :::
@@ -172,13 +172,15 @@ $g$在核里，就是说$\pi_g$是$S_k$的:term[单位元]{id="math.abstract-alg
 
 :term[单群]{id="math.abstract-algebra.simple-group"}的正规子群只有两头。所以单群去挪东西，要么谁都不动手，要么个个动手的样子都不同。后一种情形，$k$样东西的换法就得够它用。
 
+要挪的东西从哪里来？不必每次现找。手上只要有一个子群$H$，就有现成的几样东西可挪，那就是$H$的左:term[陪集]{id="math.abstract-algebra.coset"}（coset）。$G$的元素左乘上去，陪集就换来换去。
+
 ::anchor{id="thm-index-embedding"}
 **定理**　设$G$是有限单群，子群$H$的:term[指数]{id="math.abstract-algebra.index"}（index）是${k>1}$。则$G$:term[同构]{id="math.abstract-algebra.isomorphism"}（isomorphism）于$S_k$的一个子群，所以$|G|$整除$k!$。
 
 读法：单群要是有个大子群，也就是指数小的子群，自己就大不了。
 
 :::proof
-**证明**：$H$有$k$个左:term[陪集]{id="math.abstract-algebra.coset"}（coset）。让$G$左乘它们：${g\cdot(aH)=gaH}$。${aH=bH}$时${gaH=gbH}$，所以规定和代表元无关。$e$不挪动陪集，接连左乘两次就是左乘它们的积，所以这是群作用。
+**证明**：$H$有$k$个左陪集。让$G$左乘它们：${g\cdot(aH)=gaH}$。${aH=bH}$时${gaH=gbH}$，所以规定和代表元无关。$e$不挪动陪集，接连左乘两次就是左乘它们的积，所以这是群作用。
 
 由[作用给出同态的定理](lesson:math.abstract-algebra.sylow-applications#thm-action-homomorphism)，得到同态${G\to S_k}$。它的核正规，记作$K$。
 
@@ -189,7 +191,7 @@ ${k>1}$，所以$H$以外还有元素$a$。$a$把陪集$H$挪到另一个陪集$
 
 「单群」丢不得。$\Z_6$有 3 个元素的子群，指数是 2，可 6 不整除${2!=2}$。「${k>1}$」也丢不得，${H=G}$时什么也说明不了。
 
-指数小的子群从哪里来？:term[西罗定理]{id="math.abstract-algebra.sylow-theorems"}（Sylow theorems）会送来一个：西罗子群的:term[正规化子]{id="math.abstract-algebra.normalizer"}（normalizer）。
+指数小的子群从哪里来？:term[西罗定理]{id="math.abstract-algebra.sylow-theorems"}（Sylow theorems）会送来一个：西罗子群的:term[正规化子]{id="math.abstract-algebra.normalizer"}（normalizer）。它的指数，正好是西罗子群的个数。36 那里挪的 4 个西罗 3 子群，和它的 4 个陪集一一对应。
 
 ::anchor{id="thm-sylow-embedding"}
 **推论**　设$G$是有限单群，$p$是素数，${n_p>1}$。则$|G|$整除$n_p!$。
@@ -204,7 +206,7 @@ ${k>1}$，所以$H$以外还有元素$a$。$a$把陪集$H$挪到另一个陪集$
 
 ### 60 以下清点一遍
 
-三样工具合起来，正好够用。
+三样工具，加上$p$群的:term[中心]{id="math.abstract-algebra.center"}，正好够用。
 
 ::anchor{id="thm-under-sixty"}
 **定理**　:term[有限群]{id="math.abstract-algebra.finite-group"}$G$的元素少于 60 个，并且$|G|$不是素数，则$G$不是:term[单群]{id="math.abstract-algebra.simple-group"}。
@@ -263,9 +265,7 @@ $A_5$有${5!\div2=60}$个元素。[共轭类与类方程](lesson:math.abstract-a
 
 (2) 这时${Z'=Z}$。所以$x$在$A_n$里的类恰有$|C|\div2$个元素。
 
-$C$里别的元素也一样。任取一个，写成${\sigma x\sigma^{-1}}$。和它可交换的:term[置换]{id="math.abstract-algebra.permutation"}，恰好是$Z$的元素用$\sigma$共轭得到的。共轭不改变奇偶，所以它们也都是偶置换。
-
-于是$C$里每个元素在$A_n$里的类，都占$C$的一半。$C$正好分成两类。
+$C$里别的元素写成${\sigma x\sigma^{-1}}$。和它可交换的:term[置换]{id="math.abstract-algebra.permutation"}，恰好是$Z$的元素用$\sigma$共轭得到的，奇偶不变，也都是偶置换。所以它的类同样占$C$的一半，$C$正好分成两类。
 :::
 
 $A_5$的元素有四种:term[轮换型]{id="math.abstract-algebra.cycle-type"}（cycle type），逐个去找可交换的奇置换。
@@ -283,6 +283,8 @@ $A_5$的元素有四种:term[轮换型]{id="math.abstract-algebra.cycle-type"}�
 
 ::anchor{id="thm-a5-simple"}
 **定理**　$A_5$是:term[单群]{id="math.abstract-algebra.simple-group"}。
+
+读法：$A_5$没有办法拆成更小的正规子群和:term[商群]{id="math.abstract-algebra.quotient-group"}，60 个元素只能当一整块。
 
 :::proof
 **证明**：设$N$是$A_5$的正规子群，${x\in N}$。对每个${g\in A_5}$，都有${gxg^{-1}\in gNg^{-1}=N}$。所以$x$的整个共轭类都在$N$里。$N$由含$e$的那一类，加上另外四类里的几类拼成。
@@ -304,7 +306,7 @@ $$
 
 ![从 1 到 60 的六行十列方格表，每格上面是数，下面是理由。1 写着只有 e。素数 2、3、5、7、11、13、17、19、23、29、31、37、41、43、47、53、59 是虚线框，写着素数。4、8、9、16、25、27、32、49 是细实线框，写着中心。12、24、36、48 是强调色粗框，写着去作用。30、56 是强调色粗框，写着数元素。60 是强调色底的粗框，写着拆不开。其余 27 个合数是细实线框，写着哪个素数的西罗子群只能有一个，例如 20 写着 n5 等于 1](up-to-sixty.svg)
 
-60 以下的数，一格一格划过去。除了 1，细框的数看中心或者算一次候选就够了。强调色粗框的只有六个，要靠后两样工具。虚线框是素数，那里的:term[群]{id="math.abstract-algebra.group"}都是:term[单群]{id="math.abstract-algebra.simple-group"}。
+60 以下的数，一格一格划过去。除了 1，细框的数看中心或者算一次候选就够了。强调色粗框、没有底色的只有六个，要靠后两样工具。虚线框是素数，那里的:term[群]{id="math.abstract-algebra.group"}都是:term[单群]{id="math.abstract-algebra.simple-group"}。
 
 ![上面是一条横条，按比例切成五段，依次是 1 个、12 个、12 个、15 个、20 个，第一段最窄，涂了强调色。下面是两行刻度，单位和横条一样。第一行标着含 e 的几类合起来能有的个数：1、13、16、21、25、28、33、36、40、45、48、60。第二行标着 60 的因数：1、2、3、4、5、6、10、12、15、20、30、60。两行只在 1 和 60 两处对齐，用强调色竖线连起来](class-sums.svg)
 
