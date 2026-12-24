@@ -50,36 +50,62 @@
 - id: p3
   tier: medium
   statement: |
-    用$f(x)=|x|$（$-\pi\le x\le\pi$）的帕塞瓦尔等式，求
+    [傅里叶级数的收敛](lesson:math.analysis.fourier-convergence)第 4 题里，有欧拉 1744 年写下的一个式子。代${x=1}$（弧度），得
 
     $$
-    \sum_{k=1}^\infty\frac{1}{(2k-1)^4}=1+\frac{1}{3^4}+\frac{1}{5^4}+\cdots .
+    \sin1+\frac{\sin2}{2}+\frac{\sin3}{3}+\cdots=\frac{\pi-1}{2} .
     $$
 
-    （可以填精确的式子，也可以保留三位小数）
+    把左边的每一项都平方，再加起来。平方以后，每一项的绝对值都变小了，可负的项也变成了正的。
+
+    总和变大还是变小？先猜一猜，再求$\sum_{n=1}^\infty\bigl(\frac{\sin n}n\bigr)^2$。（可以填精确的式子，也可以保留三位小数）
   answer:
     type: number
-    value: pi^4/96
+    value: (pi - 1)/2
   tolerance: { abs: 0.0005 }
   hints:
     - |
-      $|x|$延拓后连续、分段光滑，定理 3 的 (2) 适用。${n\ge1}$的系数在[傅里叶级数](lesson:math.analysis.fourier-series)第 3 题算过，$a_0$另外算。
+      要用帕塞瓦尔等式，先得找一个函数，让它的傅里叶系数是$\frac{\sin n}n$的倍数。什么样的函数乘$\cos nx$再积分，会得到$\frac{\sin n}n$？
     - |
-      ${a_0=\pi}$，${a_{2k-1}=-\frac{4}{\pi(2k-1)^2}}$，其余系数都是$0$。再算${\frac1\pi\int_{-\pi}^{\pi}x^2\dd x=\frac{2\pi^2}{3}}$。
+      在$[-\pi,\pi]$上取一个方块：${|x|<1}$时${f(x)=1}$，其余的点取 0。${n\ge1}$时
+
+      $$
+      a_n=\frac2\pi\int_0^1\cos nx\dd x=\frac{2\sin n}{\pi n} .
+      $$
+
+      $f$有跳跃，不过帕塞瓦尔等式对可积的函数都成立（证明见第 8 题）。别忘了$a_0$。
     - |
-      ${a_0=\frac2\pi\int_0^\pi x\dd x=\pi}$，${a_{2k-1}=-\frac{4}{\pi(2k-1)^2}}$，其余系数都是$0$。由帕塞瓦尔等式，
+      在$[-\pi,\pi]$上取一个方块：${|x|<1}$时${f(x)=1}$，其余的点取 0。它是偶函数，${b_n=0}$，
 
       $$
-      \frac{\pi^2}{2}+\sum_{k=1}^\infty\frac{16}{\pi^2(2k-1)^4}=\frac1\pi\int_{-\pi}^{\pi}x^2\dd x=\frac{2\pi^2}{3} .
+      a_0=\frac2\pi,\qquad a_n=\frac2\pi\int_0^1\cos nx\dd x=\frac{2\sin n}{\pi n}\quad(n\ge1) .
       $$
 
-      所以
+      $f$可积，由:term[帕塞瓦尔等式]{id="math.analysis.parseval-identity"}，
 
       $$
-      \frac{16}{\pi^2}\sum_{k=1}^\infty\frac{1}{(2k-1)^4}=\frac{\pi^2}{6},\qquad\sum_{k=1}^\infty\frac{1}{(2k-1)^4}=\frac{\pi^4}{96}\approx1.015 .
+      \frac12\cdot\frac4{\pi^2}+\frac4{\pi^2}\sum_{n=1}^\infty\Bigl(\frac{\sin n}n\Bigr)^2=\frac1\pi\int_{-1}^1\dd x=\frac2\pi .
       $$
+
+      两边乘$\frac{\pi^2}4$，得
+
+      $$
+      \sum_{n=1}^\infty\Bigl(\frac{\sin n}n\Bigr)^2=\frac\pi2-\frac12=\frac{\pi-1}2\approx1.071 .
+      $$
+
+      和原来的一样，不大也不小。
   solution: |
-    ${\frac{\pi^2}{2}+\frac{16}{\pi^2}\sum_{k=1}^\infty\frac{1}{(2k-1)^4}=\frac{2\pi^2}{3}}$，所以和是${\frac{\pi^4}{96}\approx1.015}$，填 `pi^4/96`。
+    取$[-\pi,\pi]$上的方块函数，${|x|<1}$时是 1，其余是 0。它的帕塞瓦尔等式是
+
+    $$
+    \frac2{\pi^2}+\frac4{\pi^2}\sum_{n=1}^\infty\Bigl(\frac{\sin n}n\Bigr)^2=\frac2\pi .
+    $$
+
+    所以和是${\frac{\pi-1}2\approx1.071}$，填 `(pi-1)/2`。
+
+    总和既没有变大，也没有变小，一点没变。正项缩小丢掉的，和负项变号多出来的，恰好相等。
+
+    别以为这是通则。每一项改成三次方，再用计算机加，和约是$0.678$，就不一样了。
 
 - id: p4
   tier: medium

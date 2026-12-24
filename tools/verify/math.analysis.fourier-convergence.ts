@@ -35,7 +35,7 @@ export const verification: Verification = {
     p3:
       '题目要的数是 Σ1/n²：部分和对 N = 1000·2ⁱ 做 Richardson 外推。另按题目的办法核对：x² 的傅里叶系数求积算出，' +
       '部分和 S_N(π) 外推到 π²，由此解出的 Σ1/n² 与前者相差不到 10⁻⁸。',
-    p4: '直接把 1/(2k − 1)² 的部分和对 k 外推；另核对 |x| 的傅里叶级数在 0 处外推到 0，解出的值与前者一致。',
+    p4: '不用傅里叶级数：Σ sin(7n)/n = −arg(1 − e^{7i})（取 (−π, π] 里的主值，阿贝尔求和）。另直接加 4×10⁶ 项核对，并用求积核对 (π − x)/2 在 [0, 2π] 上的系数是 0 和 1/n。',
   },
   compute() {
     const P = Math.PI;
@@ -49,28 +49,29 @@ export const verification: Verification = {
     const p2 = [at(0), at(P / 2), at(P)];
 
     // p3：Σ1/n²
-    const sumInv = (p: number, oddOnly: boolean) => (K: number): number => {
+    const sumInv = (p: number) => (K: number): number => {
       let s = 0;
-      for (let k = 1; k <= K; k++) s += 1 / (oddOnly ? 2 * k - 1 : k) ** p;
+      for (let k = 1; k <= K; k++) s += 1 / k ** p;
       return s;
     };
-    const p3 = richardson(sumInv(2, false), 1000, 5);
+    const p3 = richardson(sumInv(2), 1000, 5);
     const c3 = coefficients((x) => x * x, 2000);
     const atPi = richardson((N) => partialSum(c3, N, P), 125, 5);
     if (Math.abs((atPi - c3.a[0] / 2) / 4 - p3) > 1e-8) throw new Error('p3：用傅里叶级数解出的 Σ1/n² 和直接相加的不一致');
 
-    // p4：Σ1/(2k − 1)²
-    const p4 = richardson(sumInv(2, true), 1000, 5);
-    const c4 = coefficients(Math.abs, 2000, [0]);
-    const at0 = richardson((N) => partialSum(c4, N, 0), 125, 5);
-    // 先核对求积算出的系数：偶数 n ≥ 2 时是 0，奇数 n 时是 −4/(πn²)；再由 S(0) = 0 解出 Σ 1/(2k−1)²，和前面直接加的比
-    for (let n = 1; n <= 2000; n++) {
-      const want = n % 2 === 0 ? 0 : -4 / (P * n * n);
-      if (Math.abs(c4.a[n] - want) > 1e-12) throw new Error(`p4：|x| 的系数 a${n} 不是预期的值`);
+    // p4：sin 7 + sin 14 / 2 + sin 21 / 3 + …
+    const p4 = -Math.atan2(-Math.sin(7), 1 - Math.cos(7));
+    const TERMS = 4_000_000;
+    let direct = 0;
+    for (let n = TERMS; n >= 1; n--) direct += Math.sin(7 * n) / n;
+    if (Math.abs(direct - p4) > 2e-6) throw new Error('p4：逐项相加的和对不上');
+    // 用题目的办法核对：(π − x)/2（0 < x < 2π）的系数是 0 和 1/n
+    for (let n = 0; n <= 40; n++) {
+      const pts = grid(0, 2 * P, n + 10);
+      const a = gaussLegendre((x) => ((P - x) / 2) * Math.cos(n * x), pts) / P;
+      const b = gaussLegendre((x) => ((P - x) / 2) * Math.sin(n * x), pts) / P;
+      if (Math.abs(a) > 1e-12 || (n > 0 && Math.abs(b - 1 / n) > 1e-12)) throw new Error(`p4：第 ${n} 个系数不对`);
     }
-    if (Math.abs(at0) > 1e-6) throw new Error('p4：|x| 的傅里叶级数在 0 处没有收敛到 0');
-    const fromSeries = (c4.a[0] / 2) * (P / 4);
-    if (Math.abs(fromSeries - p4) > 1e-6) throw new Error('p4：用傅里叶级数解出的值和直接相加的不一致');
 
     return {
       p1: { type: 'number', value: p1 },

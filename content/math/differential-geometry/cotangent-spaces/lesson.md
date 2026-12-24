@@ -163,7 +163,7 @@ $$
 
 编号在上的归左边一列，编号在下的归右边一列。
 
-(2) 就是线性代数里的[余向量的坐标跟着基变](lesson:math.linear-algebra.dual-space#thm-dual-change)，在每一点各用一次。那一节第 7 题把米换成厘米，位移的数变成$100$倍，温度变化率的数变成$\frac1{100}$。那里说，函数在一点附近的线性近似（linear approximation），是余向量的来历。它近似的是函数的改变量，不含$f(p)$，正是$\dd f_p$。
+(2) 就是线性代数里的[余向量的坐标跟着基变](lesson:math.linear-algebra.dual-space#thm-dual-change)，在每一点各用一次。例如把米换成厘米，位移的数变成$100$倍，温度变化率的数变成$\frac1{100}$。函数在一点附近的线性近似（linear approximation），就是这样的余向量。它近似的是函数的改变量，不含$f(p)$，正是$\dd f_p$。
 
 现在可以补上前面欠的理由。(2) 里的系数都是光滑函数，$\omega_i$光滑时$\bar\omega_a$也光滑。所以查一族盖住$M$的卡就够。
 

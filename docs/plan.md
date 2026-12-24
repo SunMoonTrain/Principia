@@ -3388,6 +3388,10 @@ math.analysis.completeness:
     - `laplace-equation`第 218 行引复分析调和函数第 7 题（1），那题已换，等 sw708 并回以后改，全文见`docs/reviews/swap-sw607.md`「要改的引用」第 6 条。
     - `volumes`第 1 题的草案也是酒桶，`lagrange-multipliers`第 8 题已经用了开普勒的酒桶，换那一题时避开。
     - 复分析的多选正确选项 E 偏少（2 个），微积分的单选 A 14、E 6，收尾配平时管。
+  - 换题第五到九波的六组（2026-12-24，sw504、sw605、sw705、sw706、sw707、sw906）：光学、狭义相对论、线性代数、数学分析、常微分方程、振动与波，20 节 58 道，试做评「一般」的都改完复试，全部「想做」。`cotangent-spaces`只改了引用。
+    - `uniform-continuity`第 1 题出题时答案是 328 里，试做抓出应是 263 里（没量过的正中间也算），主会话另算过一遍。
+    - `uniform-convergence`第 3 题和`fourier-convergence`第 8 题讲同一场争论的前后两段，看过，没有提前说掉答案。
+    - 正确选项：线性代数 A 11、B 16、C 10、D 11、E 15，狭义相对论 A 11、B 11、C 8、D 14、E 8，收尾配平时管。
 - 批次 31、32（2026-12-23 你定的范围，两批同时写）：
   - 批次 31：量子力学剩下的 27 节、热学剩下的 3 节；批次 32：微分几何剩下的 15 节、广义相对论剩下的 18 节。四份决定稿在 `docs/decisions/batch-31-*.md`、`batch-32-*.md`，各由没参与起草的会话核过一遍，共改了 74 处；你当天都照推荐批了。
   - 新建八节（写成 `written` 以后撤不回），全站 726 节：量子力学 `composite-systems`「两个系统合起来」、`bloch-electrons`「能带中的电子与有效质量」、`spin-orbit-coupling`「自旋-轨道耦合」，热学 `white-dwarfs`「白矮星与钱德拉塞卡极限」，微分几何 `tensor-covariant-derivative`「张量的协变导数」、`integration-on-manifolds`「定向与流形上的积分」，广义相对论 `gravitational-wave-sources`「引力波的产生与双星并合」、`gravitational-lensing`「引力透镜」。批次 31 变成 34 节、8 波，批次 32 变成 37 节、14 波。

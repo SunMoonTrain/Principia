@@ -24,16 +24,17 @@ function crestSpacing(g: (x: number) => number, x0: number, span: number, n = 40
 export const verification: Verification = {
   lesson: 'physics.oscillations-waves.harmonic-waves',
   notes: {
-    p1: 'λ = 343/440；和在 t = 0 时对 y = cos(2π·440·(t − x/343)) 二分出相邻两个波峰的位置、量间距核对。',
+    p1: 'v = 8400 km / 12 h，λ = v × 35 min，h = v²/g；和在 t = 0 时对周期 35 min 的行波二分出相邻两个波峰的位置、量间距，再二分水深使 √(gh) 的波 12 小时正好走 8400 km 核对。',
     p2: '取 A = 1、ω = 3、k = 2：A 同一时刻 y(x + λ) − y(x) 在 5 个点上都是 0（对）；B k = 2，每米的波长个数是 k/(2π) ≈ 0.32（错）；C y(x + λ/2) = −y(x)（对）；D cos(kx − ωt) 的波峰位置随时间增大，向 +x 传（错）；E 最大横向速率 Aω = 3，波速 ω/k = 1.5，不相等（错）。',
     p3: 'Δφ = 2π·0.40·25/30；和把两点的位移随时间的变化各自投影到 cos、sin 量出初相再相减核对。',
     p4: 'cos φ = 1/2、向下运动要 sin φ > 0，φ = π/3；和在 (−π, π] 上二分 A cos φ = A/2、再用数值导数挑出向下运动的那个核对。',
   },
   compute() {
-    // p1（m）
-    const v1 = 343;
-    const f1 = 440;
-    const p1 = agree(crestSpacing((x) => Math.cos(2 * Math.PI * f1 * (0 - x / v1)), 0.01, 2), v1 / f1, 'p1 波长', 1e-8);
+    // p1：波长、水深（km）
+    const v1 = 8400 / (12 * 60); // km/min
+    const lam1 = agree(crestSpacing((x) => Math.cos(((2 * Math.PI) / 35) * (0 - x / v1)), 10, 1500), v1 * 35, 'p1 波长', 1e-7);
+    const depth = bisect((h) => Math.sqrt(9.8 * h) * 12 * 3600 - 8.4e6, 10, 11000) / 1000;
+    const h1 = agree(depth, (8.4e6 / 43200) ** 2 / 9.8 / 1000, 'p1 水深', 1e-9);
 
     // p2
     const A = 1;
@@ -75,7 +76,7 @@ export const verification: Verification = {
     const p4 = agree(down[0], Math.PI / 3, 'p4 初相', 1e-12);
 
     return {
-      p1: { type: 'number', value: p1 },
+      p1: { type: 'tuple', value: [lam1, h1] },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: p3 },
       p4: { type: 'number', value: p4 },

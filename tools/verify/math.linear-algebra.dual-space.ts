@@ -10,22 +10,46 @@ import { dot, matVec, polyDeriv, polyEval, rng, solve, transpose, type Vec } fro
 export const verification: Verification = {
   lesson: 'math.linear-algebra.dual-space',
   notes: {
-    p1: 'f₁ = ax + by 要满足 f₁(b₁) = 1、f₁(b₂) = 0：解这个方程组，再核对 f₂ 同理解出后 f_i(b_j) 正好是 1 或 0。',
+    p1: '办法一：麦金尼的四个读数排成矩阵（两列是纯 a、纯 b），消元求逆，乘 1000，和阿农的四个系数逐个比相对误差，核对题面说的「三个不到千分之三，另一个约百分之四」，取逆矩阵里那个数。办法二：不求逆，保留另外三个系数，把每个系数轮流当未知数，由「遇到另一种纯溶液该报 0」解出来，再看遇到自己的纯溶液是不是报约 1000，只有改 2.69 这一种改法行得通；解出的数和办法一相差在容差内。',
     p2: '按线性展开：f(2, −1, 3) = 2f(e₁) − f(e₂) + 3f(e₃)。',
     p3: '对偶基 f_i 取 x^i 的系数，所以 a、b、c 就是 f 在 1、x、x² 上的值；再随机取 20 个多项式核对 f(p) = a·p₀ + b·p₁ + c·p₂。',
     p4: '由 f(b₁) = 2、f(b₂) = −1 解出 f 在标准坐标下的系数，再算 f(c₁)、f(c₂)。',
   },
   compute() {
     // p1
-    const B1 = [
-      [1, 0],
-      [2, 1],
+    const pureA: Vec = [82.04, 16.75]; // 663、645 纳米的读数，每升 1000 毫克
+    const pureB: Vec = [9.27, 45.6];
+    const arnon = [
+      [12.7, -2.69],
+      [-4.68, 22.9],
     ];
-    const f1 = solve(B1, [1, 0]);
-    const f2 = solve(B1, [0, 1]);
-    B1.forEach((b, j) => {
-      if (Math.abs(dot(f1, b) - (j === 0 ? 1 : 0)) > 1e-12 || Math.abs(dot(f2, b) - (j === 1 ? 1 : 0)) > 1e-12) throw new Error('p1：不是对偶基');
-    });
+    // 办法一：对偶基的 1000 倍
+    const dual = [solve([pureA, pureB], [1000, 0]), solve([pureA, pureB], [0, 1000])];
+    const off: Array<[number, number]> = [];
+    dual.forEach((row, i) =>
+      row.forEach((x, j) => {
+        const rel = Math.abs(arnon[i][j] / x - 1);
+        if (rel < 0.003) return;
+        if (Math.abs(rel - 0.04) > 0.002) throw new Error('p1：题面说的误差不对');
+        off.push([i, j]);
+      }),
+    );
+    if (off.length !== 1) throw new Error('p1：差约百分之四的系数不是恰好一个');
+    const p1 = Math.abs(dual[off[0][0]][off[0][1]]);
+    // 办法二：轮流改一个系数，使「另一种纯溶液报 0」，再看自己的纯溶液报多少
+    const works: number[] = [];
+    for (const [i, own, other] of [
+      [0, pureA, pureB],
+      [1, pureB, pureA],
+    ] as Array<[number, Vec, Vec]>) {
+      if (Math.abs(dot(arnon[i], other)) < 1) continue; // 这个公式本来就对得上
+      for (const j of [0, 1]) {
+        const fixed = [...arnon[i]];
+        fixed[j] = -(arnon[i][1 - j] * other[1 - j]) / other[j];
+        if (Math.abs(dot(fixed, own) - 1000) < 5) works.push(Math.abs(fixed[j]));
+      }
+    }
+    if (works.length !== 1 || Math.abs(works[0] - p1) > 0.008) throw new Error('p1：两种办法不一致');
 
     // p2
     const values = [4, 1, -2];
@@ -57,7 +81,7 @@ export const verification: Verification = {
     if (viaP.some((x, i) => Math.abs(x - p4[i]) > 1e-12)) throw new Error('p4：两种算法不一致');
 
     return {
-      p1: { type: 'tuple', value: f1 },
+      p1: { type: 'number', value: p1 },
       p2: { type: 'number', value: p2 },
       p3: { type: 'tuple', value: p3 },
       p4: { type: 'tuple', value: p4 },

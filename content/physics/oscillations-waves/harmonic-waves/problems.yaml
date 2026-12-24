@@ -1,24 +1,42 @@
 - id: p1
   tier: easy
   statement: |
-    音叉发出频率为$440\,\mathrm{Hz}$的声波，声音在空气里的波速是$343\,\mathrm{m/s}$。求它的波长，结果保留三位有效数字。
+    1854 年 12 月 23 日，日本下田近海发生大地震。约 12 小时以后，$8400\,\mathrm{km}$外的旧金山，验潮仪在纸上画出一串小波纹，每 35 分钟起伏一次。
+
+    那时谁也说不准太平洋有多深。美国海岸测量局的贝奇（Alexander Dallas Bache）不用船，只凭这样的纸和地震的消息，就把平均深度估了出来。这样长的波，波速近似是$\sqrt{gh}$，$h$是一路上的平均水深，${g=9.8\,\mathrm{m/s^2}}$。
+
+    波在路上，相邻两个波峰隔多远？太平洋平均有多深？都以$\mathrm{km}$为单位，依次填这两个数，结果保留三位有效数字。
   answer:
-    type: number
-    value: 343/440
-    unit: |
-      $\mathrm m$
+    type: tuple
+    value: [8400*35/(12*60), (8400000/43200)^2/9.8/1000]
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      波速、波长和频率之间是什么关系？
+      先由路程和时间求波速。再想一想，每过一个周期，波形前进多远？
     - |
-      ${\lambda f=v}$，所以${\lambda=\frac vf}$。
+      ${v=\frac{8400\,\mathrm{km}}{12\,\mathrm h}}$，波长是$v$乘周期。深度由${v=\sqrt{gh}}$反过来求，这时$v$要换成$\mathrm{m/s}$。
     - |
-      ${\lambda=\frac{343}{440}\,\mathrm m\approx0.780\,\mathrm m}$，填 0.780。
-  solution: |
-    由${\lambda f=v}$，${\lambda=\frac{343}{440}\,\mathrm m\approx0.780\,\mathrm m}$。
+      波速是${700\,\mathrm{km/h}\approx194.4\,\mathrm{m/s}}$。
 
-    音叉每振一次，波形就前进这样一段距离，和一张书桌的高度差不多。
+      35 分钟里波形前进${700\times\frac{35}{60}\,\mathrm{km}\approx408\,\mathrm{km}}$，这就是波长。
+
+      深度是${h=\frac{v^2}g=\frac{194.4^2}{9.8}\,\mathrm m\approx3.86\,\mathrm{km}}$。依次填 408、3.86。
+  solution: |
+    波速是${\frac{8400}{12}\,\mathrm{km/h}=700\,\mathrm{km/h}}$，和客机差不多快。每过一个周期，波形前进一个波长，所以
+
+    $$
+    \lambda=700\times\frac{35}{60}\,\mathrm{km}\approx408\,\mathrm{km} .
+    $$
+
+    换算一下，${v\approx194.4\,\mathrm{m/s}}$，所以
+
+    $$
+    h=\frac{v^2}g=\frac{194.4^2}{9.8}\,\mathrm m\approx3.86\,\mathrm{km} .
+    $$
+
+    当年算出来的波长，约合 390 到$400\,\mathrm{km}$。平均深度，贝奇得到两个数，合$4.08\,\mathrm{km}$和$4.57\,\mathrm{km}$。今天沿这条线量出来，平均约$4.7\,\mathrm{km}$。那时候放绳子去测，报出九千多米、一万多米也不稀奇，差得远得多。
+
+    波到旧金山时，只有十来厘米高。相邻的波峰却隔着几百千米，大洋里的船根本觉不出它从脚下过去。
 
 - id: p2
   tier: easy
