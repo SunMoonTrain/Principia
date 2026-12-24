@@ -3454,6 +3454,8 @@ math.analysis.completeness:
     - `finite-abelian-groups` 顺带证了$p$是素数时$\Z_p^\times$是循环群，乙稿的 `finite-fields` 只引；`cyclic-groups` 第 7 题的「这里不证」接上了。
     - 第三波写完（2026-12-25）：`polynomial-rings` 102 分钟、`schur-lemma` 106、`maschke-theorem` 99、`so3-su2` 115。初审重要问题各 1 条，都改了。原来担心超过 130 分钟的 `lie-algebras`（120）、`so3-su2` 都没有超，所以「单节放宽到 150 分钟」不再请你定，照旧守 130，真有超的再问。
     - `maschke-theorem` 第 8 题「每次转 360°/n 叠印」查不到来源，留着括注；第 7 题赫尔维茨由酉矩阵推到全体，来源偏弱。`so3-su2` 第 6 题阿尔特曼 1989 年的原文没有见到，只有转述。
+    - 第四波写完（2026-12-25）：`maximal-ideals` 79 分钟、`euclidean-domains` 93、`characters` 81。初审重要问题共 4 条，都改了，三节都是一轮修订就过。
+    - `euclidean-domains` 第 2 题的格点数表说是出自 1932 年《直观几何》，没有查到来源，题里括注；六个数用脚本数过。`maximal-ideals` 写稿时查出决定稿把戴德金 1871 年素理想的定义说反了，已照查到的写。
 - 批次 31、32（2026-12-23 你定的范围，两批同时写）：
   - 批次 31：量子力学剩下的 27 节、热学剩下的 3 节；批次 32：微分几何剩下的 15 节、广义相对论剩下的 18 节。四份决定稿在 `docs/decisions/batch-31-*.md`、`batch-32-*.md`，各由没参与起草的会话核过一遍，共改了 74 处；你当天都照推荐批了。
   - 新建八节（写成 `written` 以后撤不回），全站 726 节：量子力学 `composite-systems`「两个系统合起来」、`bloch-electrons`「能带中的电子与有效质量」、`spin-orbit-coupling`「自旋-轨道耦合」，热学 `white-dwarfs`「白矮星与钱德拉塞卡极限」，微分几何 `tensor-covariant-derivative`「张量的协变导数」、`integration-on-manifolds`「定向与流形上的积分」，广义相对论 `gravitational-wave-sources`「引力波的产生与双星并合」、`gravitational-lensing`「引力透镜」。批次 31 变成 34 节、8 波，批次 32 变成 37 节、14 波。
