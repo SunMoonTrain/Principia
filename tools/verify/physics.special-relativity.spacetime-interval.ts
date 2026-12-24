@@ -38,7 +38,7 @@ export const verification: Verification = {
   lesson: 'physics.special-relativity.spacetime-interval',
   notes: {
     p1: '表最多走多久：一是用雷达法找出让两次开瓶同地的惯性系，读 Δt′；二是在中途各处折一下，用光钟的读数比把两段加起来，取最大的。都是 12 分钟。A、B、C 另用等速率折返的走法找出一个比光慢的速率，确实走出那么多。',
-    p2: '取同时的惯性系里相距 1 光秒的两件事。用雷达法换到一批惯性系：距离都不小于 1，也不都等于 1（A、B 错）；找不到同地的惯性系（C 错）；二分找回同时的惯性系，距离是 1（D 对）；β = 0.99999999 时时间差约 7071 秒，雷达法在 β = 0.999 处和公式一致（E 对）。',
+    p2: '取同时的惯性系里相距 1 光秒的两件事。用雷达法换到一批惯性系：距离都不小于 1，也不都等于 1（B、E 错）；找不到同地的惯性系（C 错）；二分找回同时的惯性系，距离是 1（D 对）；β = 0.99999999 时时间差约 7071 秒，雷达法在 β = 0.999 处和公式一致（A 对）。',
     p3: '一是用大整数精确算 (T + δ)² − T² 再开方；二是把 T 缩成 1，用雷达法找出让「出发」「被记到」同地的惯性系，读固有时，在 δ/T = 0.01、0.001 两处求它和 √(δ/T) 之比，外推到 0 再放大回去。',
     p4: '对 S′ 的速度二分，找出让两事件同时的惯性系，读 |Δx′|；和 √(Δx² − c²Δt²) 核对。',
   },
@@ -72,14 +72,14 @@ export const verification: Verification = {
     // p2（c = 1，秒、光秒）
     const S2: Ev = { t: 0, x: 1 };
     const dist = Array.from({ length: 199 }, (_, i) => Math.abs(diff(-0.99 + 0.01 * i, 1, O, S2).x));
-    const A2 = dist.every((d) => Math.abs(d - 1) < 1e-9);
+    agree(Math.abs(diff(0.999, 1, O, S2).t), Math.abs(boost(0.999, 0, 1)[0]), 'p2 A');
+    const A2 = Math.abs(boost(0.99999999, 0, 1)[0]) > 3600;
     const B2 = dist.some((d) => d < 1 - 1e-9);
     const C2 = sameplace(1, O, S2) !== null;
     const M2: Ev = { t: boost(0.6, 0, 1)[0], x: boost(0.6, 0, 1)[1] };
     const back = sametime(1, O, M2);
     const D2 = back !== null && Math.abs(back - 1) < 1e-9;
-    agree(Math.abs(diff(0.999, 1, O, S2).t), Math.abs(boost(0.999, 0, 1)[0]), 'p2 E');
-    const E2 = Math.abs(boost(0.99999999, 0, 1)[0]) > 3600;
+    const E2 = dist.every((d) => Math.abs(d - 1) < 1e-9);
     const p2 = chosen([A2, B2, C2, D2, E2]);
 
     // p3（秒；T 是光走的时间，δ 是晚到的时间）

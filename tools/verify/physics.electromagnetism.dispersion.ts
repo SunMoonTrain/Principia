@@ -21,7 +21,7 @@ export const verification: Verification = {
   lesson: 'physics.electromagnetism.dispersion',
   notes: {
     p1: 'λ = √((B液 − B玻)/(A玻 − A液))，两个温度各一次；和数值核对：在 300 到 900 nm 之间对波长二分，使两个折射率相等。',
-    p2: '逐条用例子（振子模型，γ = 0）：A 在紫外共振之外加一个 ω₀ = 0.1 的强共振，可见光（ω = 0.4 到 0.7）的 n 变小（错）；B 单个共振从 3 移到 2.5，n(0.7) − n(0.4) 变大（错）；C 频率低于 ω_p 时穿透深度 1/√(ω_p² − ω²) 随频率降低而变短（错）；D ω 取各共振的 100 倍以上时 n < 1，让平行光线逐面折射穿过中间薄、边上厚的双凹透镜，出来朝光轴拐，中间厚的背着光轴拐（对）；E 自由电子气的 20° 棱镜，光线逐面折射，偏折的大小随频率减小（对）。',
+    p2: '逐条用例子（振子模型，γ = 0）：A 在紫外共振之外加一个 ω₀ = 0.1 的强共振，可见光（ω = 0.4 到 0.7）的 n 变小（错）；B 单个共振从 3 移到 2.5，n(0.7) − n(0.4) 变大（错）；C 自由电子气的 20° 棱镜，光线逐面折射，偏折的大小随频率减小（对）；D ω 取各共振的 100 倍以上时 n < 1，让平行光线逐面折射穿过中间薄、边上厚的双凹透镜，出来朝光轴拐，中间厚的背着光轴拐（对）；E 频率低于 ω_p 时穿透深度 1/√(ω_p² − ω²) 随频率降低而变短（错）。',
     p3: '到达时间之差用一阶近似 L f_p²/(2c)·(1/f₁² − 1/f₂²)；和数值核对：t = L·dk/dω，k = ω√ε_r/c，用解析的 dk/dω − 1/c（不作 f_p ≪ f 的近似，写成不相消的形式），对 L 二分使时间差是 0.20 s。',
     p4: '自由电子的密度 (2πc/λ)²ε₀m/e² 除以原子的密度；和数值核对：对电子密度二分，使 ε_r(2πc/λ) = 0。',
   },
@@ -41,9 +41,9 @@ export const verification: Verification = {
     const spread = (w0: number) => nOf(0.7, [[w0, 10]]) - nOf(0.4, [[w0, 10]]);
     const B = [2.9, 2.5, 2, 1.5].some((w0) => spread(w0) < spread(3));
     const nFree = (x: number) => Math.sqrt(1 - 1 / (x * x)); // x = ω/ω_p
-    /** 频率低于 ω_p 时场的穿透深度（以 c/ω_p 为单位）。C：频率调低，穿透得更深吗？ */
+    /** 频率低于 ω_p 时场的穿透深度（以 c/ω_p 为单位）。E：频率调低，穿透得更深吗？ */
     const depth = (x: number) => 1 / Math.sqrt(1 - x * x);
-    const C = [0.8, 0.5, 0.2, 0.05].some((x) => depth(x) > depth(0.95));
+    const E = [0.8, 0.5, 0.2, 0.05].some((x) => depth(x) > depth(0.95));
     /** 矢量形式的折射定律：d 是单位方向，nv 是迎着光的单位法线，返回折射后的单位方向。 */
     const refract = (d: [number, number], nv: [number, number], n1: number, n2: number): [number, number] => {
       const r = n1 / n2;
@@ -64,8 +64,8 @@ export const verification: Verification = {
     check(wedge(1.5, 0.1) > 0 && wedge(1.5, -0.1) < 0, 'p2 可见光：中间薄的发散，中间厚的会聚');
     const D = nX < 1 && wedge(nX, 0.1) < 0 && wedge(nX, -0.1) > 0;
     const dev = (x: number) => Math.abs(wedge(nFree(x), Math.PI / 18));
-    const E = [1.3, 1.6, 2, 5].every((x) => dev(x) > dev(x * 1.75));
-    check(!A && !B && !C && D && E, 'p2');
+    const C = [1.3, 1.6, 2, 5].every((x) => dev(x) > dev(x * 1.75));
+    check(!A && !B && C && D && !E, 'p2');
     const p2 = chosen([A, B, C, D, E]);
 
     // p3

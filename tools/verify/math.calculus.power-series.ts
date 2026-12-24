@@ -61,7 +61,7 @@ export const verification: Verification = {
     const base = (p: number) => (n: number) => -p * Math.log(n) - n * Math.LN2;
     const target = '(-3,1]';
     if (domain(-1, base(0.5), false) === target) throw new Error('p2：印出来的题面本来就对得上');
-    const p2 = [domain(-1, base(1), false), domain(-1, base(2), false), domain(-1, base(0.5), true), domain(1, base(0.5), false)]
+    const p2 = [domain(-1, base(1), false), domain(-1, base(2), false), domain(1, base(0.5), false), domain(-1, base(0.5), true)]
       .map((d, i) => (d === target ? i + 1 : 0))
       .filter((i) => i > 0);
 

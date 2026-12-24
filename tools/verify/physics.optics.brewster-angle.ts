@@ -41,7 +41,7 @@ export const verification: Verification = {
   lesson: 'physics.optics.brewster-angle',
   notes: {
     p1: 'arctan 2.42 − 63°8′、n = tan 63°8′；和边界条件核对：由折射率 2.42 二分出 p 偏振反射振幅为零的入射角，再把入射角取定为 63°8′，二分出哪个折射率使它为零。',
-    p2: '逐条算偏振度（边界方程加转动的偏振片）和 s 偏振的方向（法线、视线的叉积）：A 0.9999、水平（会）；B 板仰起 30°，0.943、水平（会）；C 88° 时 0.061（不会）；D 垂直入射 0（不会）；E 混进 10 倍自然光后 0.091（不会）。',
+    p2: '逐条算偏振度（边界方程加转动的偏振片）和 s 偏振的方向（法线、视线的叉积）：A 0.9999、水平（会）；B 混进 10 倍自然光后 0.091（不会）；C 板仰起 30°，0.943、水平（会）；D 88° 时 0.061（不会）；E 垂直入射 0（不会）。',
     p3: 's、p 各剩 (1 − R)²R（菲涅耳公式），比例 p/(s + p)；和边界条件核对：射入、后壁反射、射出三个界面各解一次边界方程，能流相乘，再用偏振片挡掉水平的一份。',
     p4: 'P = (R_s − R_p)/(R_s + R_p)（菲涅耳公式）；和定义核对：边界方程算出 R_s、R_p，反射光是强度 ½R_s、½R_p 的两束互不相干的线偏振光，转动偏振片求最大、最小光强。',
   },
@@ -84,17 +84,17 @@ export const verification: Verification = {
     const up = [0, 0, 1];
     const away = (th: number) => [Math.sin(th), 0, Math.cos(th)];
     const optA = water(degreeOf(1.5, 56 * deg), up, away(56 * deg));
-    // B：法线在南北竖直面里（x 朝南），朝南仰起 30° 时法线偏离竖直 30°；眼睛在同一竖直面里、和法线成 50°
+    const pB = degreeOf(1.5, 56 * deg, 10);
+    check(Math.abs(pB - 1 / 11) < 1e-3, 'B：偏振度 0.09');
+    const optB = water(pB, up, away(56 * deg));
+    // C：法线在南北竖直面里（x 朝南），朝南仰起 30° 时法线偏离竖直 30°；眼睛在同一竖直面里、和法线成 50°
     const tilt = [Math.sin(30 * deg), 0, Math.cos(30 * deg)];
-    const optB = water(degreeOf(1.5, 50 * deg), tilt, away(80 * deg));
-    check(Math.abs(degreeOf(1.5, 50 * deg) - 0.943) < 1e-3, 'B：偏振度 0.943');
-    const pC = degreeOf(1.33, 88 * deg);
-    check(Math.abs(pC - 0.0613) < 1e-3, 'C：偏振度 0.061');
-    const optC = water(pC, up, away(88 * deg));
-    const optD = water(degreeOf(1.33, 1e-6), up, away(0));
-    const pE = degreeOf(1.5, 56 * deg, 10);
-    check(Math.abs(pE - 1 / 11) < 1e-3, 'E：偏振度 0.09');
-    const optE = water(pE, up, away(56 * deg));
+    const optC = water(degreeOf(1.5, 50 * deg), tilt, away(80 * deg));
+    check(Math.abs(degreeOf(1.5, 50 * deg) - 0.943) < 1e-3, 'C：偏振度 0.943');
+    const pD = degreeOf(1.33, 88 * deg);
+    check(Math.abs(pD - 0.0613) < 1e-3, 'D：偏振度 0.061');
+    const optD = water(pD, up, away(88 * deg));
+    const optE = water(degreeOf(1.33, 1e-6), up, away(0));
     const p2 = chosen([optA, optB, optC, optD, optE]);
 
     // p3（%）：虹，s、p 各剩 (1 − R)²R；核对：逐个界面解边界方程，用透射、反射的能流相乘

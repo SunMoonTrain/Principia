@@ -24,8 +24,8 @@ const R: Point = [0, 0, 1];
 
 const SOCK_RULES: ((s: Point) => number[])[] = [
   (s) => [dist2(s, O)],
-  (s) => [s[0], s[1], s[2]],
   (s) => [-s[2], dist2(s, O)],
+  (s) => [s[0], s[1], s[2]],
   (s) => [O, P, Q].map((c) => dist2(s, c)),
   (s) => [O, P, Q, R].map((c) => dist2(s, c)),
 ];
@@ -109,7 +109,7 @@ export const verification: Verification = {
   notes: {
     p1:
       '坐标取 −3..3 的 343 个整点，对每一对不同的点拿五条规则各试一遍，看分不分得出两只。' +
-      '另核对：A、C 分不出 (1,0,0) 和 (−1,0,0)，D 分不出 (0,0,1) 和 (0,0,−1)；B 用的就是三个坐标，E 的四个距离的平方能算回坐标（|s|² − |s−P|² = 2x − 1 等），所以对所有实数坐标都分得出。',
+      '另核对：A、B 分不出 (1,0,0) 和 (−1,0,0)，D 分不出 (0,0,1) 和 (0,0,−1)；C 用的就是三个坐标，E 的四个距离的平方能算回坐标（|s|² − |s−P|² = 2x − 1 等），所以对所有实数坐标都分得出。',
     p2:
       '把并集 {1,…,6} 上的全部映射 {1,2,3} → {1,…,6}（6³ = 216 个）逐个列出，数满足 f(1) ∈ A_1、f(2) ∈ A_2、f(3) ∈ A_3 的个数；另用 3·4·2 = 24 核对。' +
       '也核对了值可以重复（f(1) = f(2) 的也算），不要求单射。',
@@ -129,13 +129,13 @@ export const verification: Verification = {
     const works = SOCK_RULES.map((rule) => grid.every((s, i) => grid.slice(i + 1).every((t) => separates(rule, s, t))));
     const p1 = trueOptions(works);
     // 做法二：判「否」的核对解答里的反例；判「是」的看坐标能不能由规则用的几个量算回来，这一条对所有实数坐标成立
-    for (const i of [0, 2]) if (separates(SOCK_RULES[i], [1, 0, 0], [-1, 0, 0])) throw new Error(`p1 第 ${i + 1} 项的反例没起作用`);
+    for (const i of [0, 1]) if (separates(SOCK_RULES[i], [1, 0, 0], [-1, 0, 0])) throw new Error(`p1 第 ${i + 1} 项的反例没起作用`);
     if (separates(SOCK_RULES[3], [0, 0, 1], [0, 0, -1])) throw new Error('p1 D 的反例没起作用');
     for (const s of grid) {
       const [o, p, q, r] = SOCK_RULES[4](s);
       if ((o - p + 1) / 2 !== s[0] || (o - q + 1) / 2 !== s[1] || (o - r + 1) / 2 !== s[2]) throw new Error('p1 E 的四个距离应能算回坐标');
     }
-    if (p1.join() !== '2,5') throw new Error(`p1 两种做法不一致：${p1.join()}`);
+    if (p1.join() !== '3,5') throw new Error(`p1 两种做法不一致：${p1.join()}`);
 
     // p2
     const sets2 = [

@@ -93,8 +93,8 @@ export const verification: Verification = {
       (q, qd, t) => 2 * L(q, qd, t),
       (q, qd, t) => -L(q, qd, t),
       (q, qd, t) => L(q, qd, t) + g * q[0],
-      (q, qd, t) => L(q, qd, t) + g * 1.7 * qd[0],
       (q, qd, t) => L(q, qd, t) + g * t * qd[0],
+      (q, qd, t) => L(q, qd, t) + g * 1.7 * qd[0],
     ];
     const moved = rules.map((rule) => {
       const byEquation = [

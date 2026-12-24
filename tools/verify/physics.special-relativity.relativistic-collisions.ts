@@ -20,7 +20,7 @@ export const verification: Verification = {
   lesson: 'physics.special-relativity.relativistic-collisions',
   notes: {
     p1: '两个光子的四维动量相加求「长度」，再推进到两个别的惯性系核对不变；和 √(2E₁E₂(1 − cos 60°)) 核对。',
-    p2: 'Λ → pπ⁻ 对动量二分（只有一个解，D 错），质子动能 5.4 MeV、π⁻ 32.4 MeV（A 错 B 对）；再把各个衰变方向的产物推进到实验室，逐个比动能（C 对），顺带核对不变质量不变；两个产物的速率 p/E 是 0.107c 和 0.584c（E 错）。',
+    p2: 'Λ → pπ⁻ 对动量二分（只有一个解，D 错），质子动能 5.4 MeV、π⁻ 32.4 MeV（A 对 B 错）；再把各个衰变方向的产物推进到实验室，逐个比动能（C 对），顺带核对不变质量不变；两个产物的速率 p/E 是 0.107c 和 0.584c（E 错）。',
     p3: '对 π⁺ 的动量 p 二分，使 √(p² + m_π⁺²) + √(p² + m_π⁰²) = m_K；和 √[(M² − (m₁+m₂)²)(M² − (m₁−m₂)²)]/(2M) 核对。',
     p4: '对入射质子的能量 E 二分，使它和迎面飞来、动能 25 MeV 的质子的不变质量正好等于 4m_p；和快度相减 m_p cosh(arcosh 7 − arsinh(p_b/m_p)) 核对。',
   },
@@ -56,8 +56,8 @@ export const verification: Verification = {
       }
       return { protonAlways, mass };
     };
-    const A2 = Kp > Kpi;
-    const B2 = Kpi > 5 * Kp;
+    const A2 = Kpi > 5 * Kp;
+    const B2 = Kp > Kpi;
     const C2 = [0.58, 0.7, 0.9, 0.99, 0.9999].every((b) => flight(b).protonAlways);
     check(!flight(0.56).protonAlways, 'p2 解答：0.57c 上下是分界');
     const D2 = solutions !== 1;

@@ -5,7 +5,7 @@ title: |
 goal: |
   会求全反射的临界角，并解释光纤怎样把光约束在里面传播。
 prerequisites: [physics.optics.reflection-refraction]
-minutes: 55
+minutes: 59
 summary: |
   光从折射率大的一侧射到界面，入射角超过临界角就全部反射。
 status: reviewed
@@ -48,6 +48,12 @@ status: reviewed
 把另一块玻璃移到离界面这么近的地方，一部分光就会穿过去。所以上面要求后一种介质足够厚。这些结论怎样算出来，见[界面上的反射与折射：菲涅耳公式](lesson:physics.electromagnetism.fresnel-equations)。
 
 金属镜面总要吸收一部分光，全反射却不吸收。所以潜望镜、望远镜里常用直角棱镜代替平面镜。光从一个直角边垂直射入，射到斜边上全部反射，方向转过$90^\circ$（例 1）。
+
+常见的一种双筒望远镜，两块物镜（objective）隔得比两只眼睛还宽，镜筒中间拐了一道弯。弯里藏着两块直角棱镜，这是波罗（Ignazio Porro）1854 年的专利。物镜成的像上下、左右都颠倒，要靠它们翻正（见[透镜组与光学仪器](lesson:physics.optics.optical-instruments)）。
+
+这一回，光从斜边垂直射入，在两个直角边上各反射一次，掉头射出来。光转弯的平面竖着，就只对调上下，不动左右。所以第二块要转过$90^\circ$，让光再掉一次头，专管对调左右。两块要是朝同一个方向放，上下对调两次，等于没动。
+
+光射到直角边上，入射角都是$45^\circ$，超过了玻璃的临界角，所以四次都是全反射，用不着镀银。
 
 水面也能当这样的镜子。由:term[光路可逆]{id="physics.optics.reversibility"}（principle of reversibility），天空射进水里的光，和法线的夹角都不超过临界角。所以从水下仰望，整个天空都挤在一个圆锥里，圆锥的半顶角就是临界角。头顶因此有一个明亮的圆圈（第 3 题）。
 

@@ -70,7 +70,7 @@ export const verification: Verification = {
         if (E(0) * E(top) > 0) return false;
         return Math.abs(norm3(at(bisect(E, 0, top)).B) - b) < 1e-6;
       });
-    const p2 = chosen([possible(4, 3), possible(13, 12), possible(5, 0), possible(7, 2), possible(0, 5)]);
+    const p2 = chosen([possible(5, 0), possible(13, 12), possible(4, 3), possible(7, 2), possible(0, 5)]);
 
     // p3
     const E3: V3 = [0, 1.0e6, 0];

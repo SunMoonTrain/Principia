@@ -29,7 +29,7 @@ export const verification: Verification = {
   lesson: 'physics.electromagnetism.skin-effect',
   notes: {
     p1: '同样的面电流 K，每单位面积发热 K²/(2σ·厚度)，比值是 δ/t；和数值核对：厚铝里 J = J₀e^(−i k̃ z)（完整的复波数），数值积分出 K = |∫J dz| 和 ∫|J|²/(2σ) dz，再和铝箔里均匀的电流比。',
-    p2: '逐条用例子（完整的复波数）：A σ 取 4 和 0.04 S/m、10 kHz，δ 之比是 10 不是 100（错）；B 铜里深 πδ 处电流和表面反向（错）；C 1 MHz，直径 2 mm 换 4 mm，表面厚 δ 的圆环截面积约加倍，电阻约减半（错）；D 50 Hz 时 ω/k = 2.90 m/s（对）；E 铜 1 MHz 时磁场和电场能量密度之比 |k̃/ω|²/(με) ≫ 1（对）。',
+    p2: '逐条用例子（完整的复波数）：A σ 取 4 和 0.04 S/m、10 kHz，δ 之比是 10 不是 100（错）；B 铜 1 MHz 时磁场和电场能量密度之比 |k̃/ω|²/(με) ≫ 1（对）；C 1 MHz，直径 2 mm 换 4 mm，表面厚 δ 的圆环截面积约加倍，电阻约减半（错）；D 50 Hz 时 ω/k = 2.90 m/s（对）；E 铜里深 πδ 处电流和表面反向（错）。',
     p3: '交流电阻/直流电阻 = πa²/(2πaδ) = a/(2δ)；和完整复波数核对：δ 由 1/κ 算，再代 a/(2δ)。',
     p4: 'τ = ε/σ；和龙格-库塔法核对：积分 dρ/dt = −(σ/ε)ρ，二分出 ρ 降到 1/e 的时刻。',
   },
@@ -60,7 +60,7 @@ export const verification: Verification = {
       const ph = (2 * Math.PI * (i + 0.5)) / 40;
       if (Math.cos(ph) * Math.cos(ph - (k50.k * Math.PI) / k50.kappa) < 0) sameDir = false;
     }
-    const B = sameDir;
+    const E = sameDir;
     const dMHz = 1 / kTilde(2 * Math.PI * 1e6, sCu).kappa;
     // 直径 2 mm、4 mm 的导线，表面厚 δ 的一圈的截面积（圆环，不用 2πaδ 的近似）
     const ring = (a: number) => Math.PI * (a * a - (a - dMHz) ** 2);
@@ -71,8 +71,8 @@ export const verification: Verification = {
     const D = Math.abs(vPeak - 3) < 0.15;
     const wE = 2 * Math.PI * 1e6;
     const kE = kTilde(wE, sCu);
-    const E = (kE.k ** 2 + kE.kappa ** 2) / (wE * wE * MU0_GIVEN * EPS0_GIVEN) > 1e6;
-    check(!A && !B && !C && D && E, 'p2');
+    const B = (kE.k ** 2 + kE.kappa ** 2) / (wE * wE * MU0_GIVEN * EPS0_GIVEN) > 1e6;
+    check(!A && B && !C && D && !E, 'p2');
     const p2 = chosen([A, B, C, D, E]);
 
     // p3

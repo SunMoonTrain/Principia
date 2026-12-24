@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 440" width="680" height="440" font-size="14" fill="currentColor">
+  <!-- 上行 r：逆时针挪一个角；下行 s：沿竖直轴左右对调。左：四个角的位置；中：4×4 的置换矩阵，第 x 列的 1 在第 g·x 行；右：2×2 矩阵 -->
+  <g text-anchor="middle">
+    <text x="105" y="24">四个角的编号</text>
+    <text x="335" y="24">厚的一本：第几列的人去了第几行</text>
+    <text x="585" y="24">薄的一本</text>
+  </g>
+  <rect x="53" y="83" width="104" height="104" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-width="1.4" />
+  <circle cx="157" cy="83" r="4" />
+  <text x="172" y="75" text-anchor="middle" font-size="15">1</text>
+  <circle cx="53" cy="83" r="4" />
+  <text x="38" y="75" text-anchor="middle" font-size="15">2</text>
+  <circle cx="53" cy="187" r="4" />
+  <text x="38" y="205" text-anchor="middle" font-size="15">3</text>
+  <circle cx="157" cy="187" r="4" />
+  <text x="172" y="205" text-anchor="middle" font-size="15">4</text>
+  <text x="105" y="141" text-anchor="middle" font-size="18" font-style="italic">r</text>
+  <line x1="141" y1="97" x2="76" y2="97" style="stroke: var(--accent, #2563eb)" stroke-width="1.6" />
+  <path d="M69 97 L78 93 L78 101 Z" style="fill: var(--accent, #2563eb)" />
+  <line x1="67" y1="99" x2="67" y2="164" style="stroke: var(--accent, #2563eb)" stroke-width="1.6" />
+  <path d="M67 171 L63 162 L71 162 Z" style="fill: var(--accent, #2563eb)" />
+  <line x1="69" y1="173" x2="134" y2="173" style="stroke: var(--accent, #2563eb)" stroke-width="1.6" />
+  <path d="M141 173 L132 177 L132 169 Z" style="fill: var(--accent, #2563eb)" />
+  <line x1="143" y1="171" x2="143" y2="106" style="stroke: var(--accent, #2563eb)" stroke-width="1.6" />
+  <path d="M143 99 L147 108 L139 108 Z" style="fill: var(--accent, #2563eb)" />
+  <path d="M279 78 L272 78 L272 198 L279 198" fill="none" stroke="currentColor" stroke-width="1.4" />
+  <path d="M391 78 L398 78 L398 198 L391 198" fill="none" stroke="currentColor" stroke-width="1.4" />
+  <g text-anchor="middle" font-size="16">
+    <text x="290" y="99" fill-opacity="0.55">0</text>
+    <text x="320" y="99" fill-opacity="0.55">0</text>
+    <text x="350" y="99" fill-opacity="0.55">0</text>
+    <text x="380" y="99" style="fill: var(--accent, #2563eb)" font-weight="700">1</text>
+    <text x="290" y="129" style="fill: var(--accent, #2563eb)" font-weight="700">1</text>
+    <text x="320" y="129" fill-opacity="0.55">0</text>
+    <text x="350" y="129" fill-opacity="0.55">0</text>
+    <text x="380" y="129" fill-opacity="0.55">0</text>
+    <text x="290" y="159" fill-opacity="0.55">0</text>
+    <text x="320" y="159" style="fill: var(--accent, #2563eb)" font-weight="700">1</text>
+    <text x="350" y="159" fill-opacity="0.55">0</text>
+    <text x="380" y="159" fill-opacity="0.55">0</text>
+    <text x="290" y="189" fill-opacity="0.55">0</text>
+    <text x="320" y="189" fill-opacity="0.55">0</text>
+    <text x="350" y="189" style="fill: var(--accent, #2563eb)" font-weight="700">1</text>
+    <text x="380" y="189" fill-opacity="0.55">0</text>
+  </g>
+  <g text-anchor="middle" font-size="12" fill-opacity="0.75">
+    <text x="290" y="70">1</text>
+    <text x="320" y="70">2</text>
+    <text x="350" y="70">3</text>
+    <text x="380" y="70">4</text>
+    <text x="260" y="97">1</text>
+    <text x="260" y="127">2</text>
+    <text x="260" y="157">3</text>
+    <text x="260" y="187">4</text>
+  </g>
+  <path d="M559 105 L552 105 L552 165 L559 165" fill="none" stroke="currentColor" stroke-width="1.4" />
+  <path d="M611 105 L618 105 L618 165 L611 165" fill="none" stroke="currentColor" stroke-width="1.4" />
+  <g text-anchor="middle" font-size="16">
+    <text x="570" y="126" fill-opacity="0.55">0</text>
+    <text x="600" y="126">−1</text>
+    <text x="570" y="156">1</text>
+    <text x="600" y="156" fill-opacity="0.55">0</text>
+  </g>
+  <line x1="105" y1="261" x2="105" y2="409" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3" />
+  <rect x="53" y="283" width="104" height="104" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-width="1.4" />
+  <circle cx="157" cy="283" r="4" />
+  <text x="172" y="275" text-anchor="middle" font-size="15">1</text>
+  <circle cx="53" cy="283" r="4" />
+  <text x="38" y="275" text-anchor="middle" font-size="15">2</text>
+  <circle cx="53" cy="387" r="4" />
+  <text x="38" y="405" text-anchor="middle" font-size="15">3</text>
+  <circle cx="157" cy="387" r="4" />
+  <text x="172" y="405" text-anchor="middle" font-size="15">4</text>
+  <text x="114" y="341" text-anchor="start" font-size="18" font-style="italic">s</text>
+  <line x1="76" y1="297" x2="134" y2="297" style="stroke: var(--accent, #2563eb)" stroke-width="1.6" />
+  <path d="M141 297 L132 301 L132 293 Z" style="fill: var(--accent, #2563eb)" />
+  <path d="M69 297 L78 293 L78 301 Z" style="fill: var(--accent, #2563eb)" />
+  <line x1="76" y1="373" x2="134" y2="373" style="stroke: var(--accent, #2563eb)" stroke-width="1.6" />
+  <path d="M141 373 L132 377 L132 369 Z" style="fill: var(--accent, #2563eb)" />
+  <path d="M69 373 L78 369 L78 377 Z" style="fill: var(--accent, #2563eb)" />
+  <path d="M279 278 L272 278 L272 398 L279 398" fill="none" stroke="currentColor" stroke-width="1.4" />
+  <path d="M391 278 L398 278 L398 398 L391 398" fill="none" stroke="currentColor" stroke-width="1.4" />
+  <g text-anchor="middle" font-size="16">
+    <text x="290" y="299" fill-opacity="0.55">0</text>
+    <text x="320" y="299" style="fill: var(--accent, #2563eb)" font-weight="700">1</text>
+    <text x="350" y="299" fill-opacity="0.55">0</text>
+    <text x="380" y="299" fill-opacity="0.55">0</text>
+    <text x="290" y="329" style="fill: var(--accent, #2563eb)" font-weight="700">1</text>
+    <text x="320" y="329" fill-opacity="0.55">0</text>
+    <text x="350" y="329" fill-opacity="0.55">0</text>
+    <text x="380" y="329" fill-opacity="0.55">0</text>
+    <text x="290" y="359" fill-opacity="0.55">0</text>
+    <text x="320" y="359" fill-opacity="0.55">0</text>
+    <text x="350" y="359" fill-opacity="0.55">0</text>
+    <text x="380" y="359" style="fill: var(--accent, #2563eb)" font-weight="700">1</text>
+    <text x="290" y="389" fill-opacity="0.55">0</text>
+    <text x="320" y="389" fill-opacity="0.55">0</text>
+    <text x="350" y="389" style="fill: var(--accent, #2563eb)" font-weight="700">1</text>
+    <text x="380" y="389" fill-opacity="0.55">0</text>
+  </g>
+  <g text-anchor="middle" font-size="12" fill-opacity="0.75">
+    <text x="290" y="270">1</text>
+    <text x="320" y="270">2</text>
+    <text x="350" y="270">3</text>
+    <text x="380" y="270">4</text>
+    <text x="260" y="297">1</text>
+    <text x="260" y="327">2</text>
+    <text x="260" y="357">3</text>
+    <text x="260" y="387">4</text>
+  </g>
+  <path d="M559 305 L552 305 L552 365 L559 365" fill="none" stroke="currentColor" stroke-width="1.4" />
+  <path d="M611 305 L618 305 L618 365 L611 365" fill="none" stroke="currentColor" stroke-width="1.4" />
+  <g text-anchor="middle" font-size="16">
+    <text x="570" y="326">−1</text>
+    <text x="600" y="326" fill-opacity="0.55">0</text>
+    <text x="570" y="356" fill-opacity="0.55">0</text>
+    <text x="600" y="356">1</text>
+  </g>
+</svg>
