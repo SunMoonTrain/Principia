@@ -551,3 +551,12 @@ glossary:
       群同态$\varphi:G\to H$的核$K$正规，${aK\mapsto\varphi(a)}$是良定义的、$G/K$到像$\im\varphi$的同构。也叫第一同构定理。
     definedIn: math.abstract-algebra.isomorphism-theorems
     anchor: thm-first-isomorphism
+  - id: math.abstract-algebra.burnside-lemma
+    zh: |
+      伯恩赛德引理
+    en: |
+      Burnside's lemma
+    brief: |
+      有限群$G$作用在有限集$X$上时，轨道的条数等于$\frac1{|G|}\sum_{g\in G}|X^g|$，$X^g$是$g$留在原处的点的集合。也叫柯西-弗罗贝尼乌斯引理。
+    definedIn: math.abstract-algebra.burnside
+    anchor: thm-burnside
