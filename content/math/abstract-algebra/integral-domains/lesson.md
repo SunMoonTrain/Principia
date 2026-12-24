@@ -5,10 +5,10 @@ title: |
 goal: |
   会判断一个环是不是整环或域，证明有限整环都是域、$\Z_n$是域当且仅当$n$是素数，并求整环的特征。
 prerequisites: [math.abstract-algebra.rings]
-minutes: 90
+minutes: 96
 summary: |
-  整环里非零因子能约，域里非零元素能除；有限整环就是域。
-status: written
+  整环里非零元素能约，域里还能除；有限整环都是域。
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -34,7 +34,7 @@ status: written
 [环的定义](lesson:math.abstract-algebra.rings#def-zero-divisor)里，这样的 2 和 3 叫作:term[零因子]{id="math.abstract-algebra.zero-divisor"}（zero divisor）。$\Z_5$里没有它们，所以约得掉。没有零因子的地方，值得单独起个名字。
 
 ::anchor{id="def-integral-domain"}
-设$D$是:term[交换环]{id="math.abstract-algebra.commutative-ring"}（commutative ring）。若${1\ne0}$，并且$D$的任意两个非零元素之积都不是$0$，就说$D$是:term[整环]{id="math.abstract-algebra.integral-domain"}（integral domain）。
+设$D$是:term[交换环]{id="math.abstract-algebra.commutative-ring"}（commutative ring）。若${1\ne0}$，并且$D$的任意两个非零元素（可以相同）之积都不是$0$，就说$D$是:term[整环]{id="math.abstract-algebra.integral-domain"}（integral domain）。
 
 读法：积是$0$，就必有一个因子是$0$。中学解方程，把左边分解成两个因式，再分别令它们等于$0$，靠的就是这句话。
 
@@ -43,10 +43,18 @@ status: written
 边界情况：
 
 - $\Z_6$不是，${[2][3]=[0]}$。
+- $\Z_4$也不是，${[2][2]=[0]}$。两个因子可以是同一个元素。
 - $\R\times\R$不是，$(1,0)(0,1)=(0,0)$。两个好端端的数系，直积起来就有了零因子。
 - :term[零环]{id="math.abstract-algebra.zero-ring"}（zero ring）不是。它没有非零元素，后一条挑不出它的毛病，靠${1\ne0}$把它挡在外面。
 
-整环的:term[子环]{id="math.abstract-algebra.subring"}（subring）也是整环。它用的是同一套加法、乘法，同一个$0$和$1$。两个非零元素在大环里乘不出$0$，在小环里也乘不出。
+::anchor{id="thm-subring-domain"}
+**定理**　整环的:term[子环]{id="math.abstract-algebra.subring"}（subring）也是整环。
+
+:::proof
+**证明**：子环用的是同一套加法、乘法，同一个$0$和$1$。所以它也交换，也有${1\ne0}$。两个非零元素在大环里乘不出$0$，在小环里也乘不出。
+:::
+
+读法：小圈子里冒不出新的零因子。
 
 ::anchor{id="thm-domain-cancellation"}
 **定理**　设$D$是整环，${a,b,c\in D}$，${a\ne0}$。若${ab=ac}$，则${b=c}$。
@@ -102,7 +110,7 @@ $$
 差别只在位子有没有限。
 
 ::anchor{id="thm-finite-domain-field"}
-**定理**　只有有限个元素的:term[整环]{id="math.abstract-algebra.integral-domain"}都是:term[域]{id="math.abstract-algebra.field"}。
+**定理**　元素个数有限的:term[整环]{id="math.abstract-algebra.integral-domain"}都是:term[域]{id="math.abstract-algebra.field"}。
 
 :::proof
 **证明**：设整环$D$有$n$个元素，$a$是其中一个非零的。用$a$去乘每个元素。由整环里的约分，${ax=ay}$推出${x=y}$。所以$n$个得数两两不同。
@@ -131,21 +139,21 @@ ${n>1}$时，$n$写得成$rs$，两个因数都比 1 大，也都比它自己小
 
 读法：除以素数的余数，加减乘除样样行。除以合数的余数，连约分都靠不住。7 和 6 就差在这里，那副牌见例 2。
 
-### 解方程组的本领跟着搬
-
-:term[域]{id="math.abstract-algebra.field"}有什么用？先看一样现成的。解线性方程组时，消元用到加、减、乘，还要除以主元，主元不是$0$。这几样在任何域里都做得成。
-
-比如在$\Z_5$里解${x+2y=1}$，${3x+2y=4}$。后式减去前式的 3 倍，得${-4y=1}$。${-4=1}$，所以${y=1}$，${x=1-2=-1=4}$。代回第二式，${12+2=14=4}$，对。
-
-[线性代数](lesson:math.linear-algebra.vector-spaces)一直只用实数、复数当系数。有些结论，证明里只用到四则运算。例如消元、:term[基]{id="math.linear-algebra.basis"}（basis）和:term[维数]{id="math.linear-algebra.dimension"}（dimension）的那几条。它们的系数换成任何一个域，都照样成立。
-
-用到大小、开平方的，例如长度和夹角，就不能照搬。以后在[域扩张与代数元](lesson:math.abstract-algebra.field-extensions)里，系数就要换成别的域。
+线性方程组的消元，也只用到加、减、乘，和除以非零的数。所以系数取自任何一个域，消元都照样做。以后在[域扩张与代数元](lesson:math.abstract-algebra.field-extensions)里，就要这样换系数。
 
 ### 把除法补上
 
-整数里不能除，就造出分数来补。换一个:term[整环]{id="math.abstract-algebra.integral-domain"}，补得上吗？
+整数里不能除，就造出分数来补。随便挑一个:term[环]{id="math.abstract-algebra.ring"}，都能这样补吗？
 
-[用等价类构造有理数](lesson:math.logic-sets.rational-construction)把整数的有序对$(a,b)$当作$\frac ab$。$(1,2)$和$(2,4)$是同一个数，因为交叉相乘相等。这里照样做，每一步都看看用到了整环的哪一条。
+拿$\Z_6$硬造试试，方括号照旧省去。还是写$\frac ab$，分母不许是$0$，交叉相乘相等就算同一个分数。
+
+$\frac11$和$\frac33$是同一个，交叉相乘都得 3。$\frac33$和$\frac31$也是同一个，因为${3\cdot3=9=3\cdot1}$。这样传下去，$\frac11$和$\frac31$也该是同一个。可它们交叉相乘，一边是 1，一边是 3。
+
+通分也做不下去：$\frac12+\frac13$的公分母是${2\cdot3=0}$。
+
+两处都坏在:term[零因子]{id="math.abstract-algebra.zero-divisor"}上。前一处是 3 约不掉，后一处是两个非零的分母乘出了$0$。换成:term[整环]{id="math.abstract-algebra.integral-domain"}，这两处就都通了。
+
+[用等价类构造有理数](lesson:math.logic-sets.rational-construction)把整数的有序对$(a,b)$当作$\frac ab$，这里照样做。
 
 ::anchor{id="thm-fraction-relation"}
 **定理**　设$D$是整环。取$D$的元素的有序对$(a,b)$，要求${b\ne0}$。规定${(a,b)\sim(c,d)}$当且仅当${ad=bc}$。则$\sim$是等价关系（equivalence relation）。
@@ -162,7 +170,7 @@ $$
 ${d\ne0}$，在整环里可以约掉它，得${af=be}$，即${(a,b)\sim(e,f)}$。
 :::
 
-有了等价关系，就能把同一个「分数」的各种写法合成一类。
+读法：$\Z_6$里传不下去的那一步，在整环里传得下去。有了等价关系，就能把同一个「分数」的各种写法合成一类。
 
 ::anchor{id="def-fraction-field"}
 设$D$是整环，它的有序对$(a,b)$（${b\ne0}$）按「${(a,b)\sim(c,d)}$当且仅当${ad=bc}$」分成等价类，$(a,b)$的类记作$\frac ab$。规定${\frac ab+\frac cd=\frac{ad+bc}{bd}}$，${\frac ab\cdot\frac cd=\frac{ac}{bd}}$。这样得到的:term[域]{id="math.abstract-algebra.field"}叫作$D$的:term[分式域]{id="math.abstract-algebra.fraction-field"}（field of fractions）。
@@ -193,35 +201,28 @@ $$
 
 所以和、积都不变，两种运算是:term[良定义]{id="math.abstract-algebra.well-defined"}（well-defined）的。
 
-逐条验公理以前，先记下一件事：${k\ne0}$时${\frac{ka}{kb}=\frac ab}$，因为${(ka)b=(kb)a}$。
+:term[交换环]{id="math.abstract-algebra.commutative-ring"}的公理，照中学分数的算法一算就有。$1$是$\frac11$。两种交换律和乘法的结合律，由$D$的得到。零元素是$\frac01$，$\frac ab$的相反元素是$\frac{-a}b$，因为
 
-加法：交换律看式子就有。三个分数相加，不论先加哪两个，都得
+$$
+\frac ab+\frac01=\frac{a\cdot1+b\cdot0}{b\cdot1}=\frac ab,\qquad
+\frac ab+\frac{-a}b=\frac{ab-ba}{bb}=\frac0{bb}=\frac01.
+$$
+
+三个分数相加，不论先加哪两个，都得
 
 $$
 \frac{adf+bcf+bde}{bdf}.
 $$
 
-$0$是$\frac01$，因为${\frac ab+\frac01=\frac{a\cdot1+b\cdot0}{b\cdot1}=\frac ab}$。$\frac ab$的相反元素是$\frac{-a}b$，因为
+分配律要约一次分。${k\ne0}$时${\frac{ka}{kb}=\frac ab}$，因为${(ka)b=(kb)a}$。所以
 
 $$
-\frac ab+\frac{-a}b=\frac{ab-ba}{bb}=\frac0{bb}=\frac01.
+\frac ab\cdot\frac cd+\frac ab\cdot\frac ef=\frac{b\cdot a(cf+de)}{b\cdot bdf}=\frac{a(cf+de)}{bdf}=\frac ab\Bigl(\frac cd+\frac ef\Bigr).
 $$
 
-乘法：交换律、结合律由$D$的得到，$1$是$\frac11$。
+乘法交换，另一条分配律跟着成立。
 
-分配律：
-
-$$
-\frac ab\Bigl(\frac cd+\frac ef\Bigr)=\frac{a(cf+de)}{bdf},
-$$
-
-$$
-\frac ab\cdot\frac cd+\frac ab\cdot\frac ef=\frac{acbf+bdae}{bdbf}=\frac{b\cdot a(cf+de)}{b\cdot bdf}.
-$$
-
-约去$b$，两边相等。乘法交换，另一条分配律跟着成立。所以得到的是:term[交换环]{id="math.abstract-algebra.commutative-ring"}。
-
-${\frac ab=\frac01}$就是${a\cdot1=b\cdot0}$，即${a=0}$。$D$里${1\ne0}$，所以${\frac11\ne\frac01}$。设${\frac ab\ne\frac01}$，则${a\ne0}$，$\frac ba$有意义，
+最后看除法。${\frac ab=\frac01}$就是${a\cdot1=b\cdot0}$，即${a=0}$。$D$里${1\ne0}$，所以${\frac11\ne\frac01}$。设${\frac ab\ne\frac01}$，则${a\ne0}$，$\frac ba$有意义，
 
 $$
 \frac ab\cdot\frac ba=\frac{ab}{ba}=\frac11.
@@ -238,7 +239,7 @@ $$
 
 「两个非零元素之积不是$0$」用了几次？传递性里约掉$d$要它，${bd\ne0}$也要它。这正是「用等价类构造有理数」第 8 题问过的：数系得满足什么，才照样造得出分数。
 
-反过来，有:term[零因子]{id="math.abstract-algebra.zero-divisor"}的:term[环]{id="math.abstract-algebra.ring"}，怎样也住不进域，因为域的子环都是整环。
+反过来，有零因子的环，怎样也住不进域，因为域的子环都是整环。
 
 边界情况：$D$本来就是域时，造不出新东西。${\frac ab=\frac{ab^{-1}}1}$，每个分数都已经在$D$里。
 
@@ -247,6 +248,8 @@ $D$已经是某个域$K$的子环时，也不必另造。在$K$里，${ad=bc}$�
 $K$的子环如果含有$D$，自己又是域，就少不了这些$ab^{-1}$。所以$D$的分式域，是这样的子环里最小的一个。
 
 ### 把 1 一直加下去
+
+除法补齐了。可是加减乘除都做得成的两个数系，照样会大不一样。把$1$一直加下去，就看得出一处。
 
 在$\Q$里，从$1$起一个一个加，越加越大，回不到$0$。在$\Z_7$里，加到第七个$[1]$就是$[0]$。照这一点，各种数系分成了两边。
 
@@ -288,8 +291,10 @@ $D$是整环，所以${r\cdot1=0}$或${s\cdot1=0}$。可是$n$已经是最小的
 
 换成 5 次方，系数是 1、5、10、10、5、1。中间四个都是 5 的倍数，特征是 5 时全都消失。换成 4 次方，系数是 1、4、6、4、1。6 不是 4 的倍数，消不掉。
 
+这些系数是数出来的。从$n$样东西里挑出$k$样，挑法的个数叫作:term[组合数]{id="math.probability.binomial-coefficient"}（binomial coefficient），记作$\binom nk$，见[排列与组合](lesson:math.probability.counting#def-binomial-coefficient)。把 5 个括号乘开，恰有 2 个括号挑$b$的挑法有${\binom52=10}$种，这就是第三个系数。
+
 ::anchor{id="thm-binomial-prime"}
-**定理**　设$p$是素数，${1\le k\le p-1}$。则$p$整除:term[组合数]{id="math.probability.binomial-coefficient"}（binomial coefficient）$\binom pk$。
+**定理**　设$p$是素数，${1\le k\le p-1}$。则$p$整除组合数$\binom pk$。
 
 :::proof
 **证明**：组合数是整数，满足
@@ -300,6 +305,8 @@ $$
 
 $p$整除右边，也就整除左边。左边的两个阶乘，都由小于$p$的正整数乘成，每个因子都不是$p$的倍数。反复用[欧几里得引理](lesson:math.abstract-algebra.divisibility#thm-euclid-lemma)，$p$只能整除$\binom pk$。
 :::
+
+读法：把$p$次方展开，除了头尾两项，系数都是$p$的倍数。
 
 ::anchor{id="thm-freshman-dream"}
 **定理**　设交换环$R$的特征是素数$p$。则对所有${a,b\in R}$，${(a+b)^p=a^p+b^p}$。
@@ -325,6 +332,10 @@ ${1\le k\le p-1}$时，$p$整除$\binom pk$。特征是$p$，同一个元素连�
 - 特征要是素数。在$\Z_4$里，${([1]+[1])^4=[16]=[0]}$，${[1]^4+[1]^4=[2]}$。
 - 乘法要交换。取$\Z_2$上的二阶矩阵${P=\begin{pmatrix}0&1\\0&0\end{pmatrix}}$，${Q=\begin{pmatrix}0&0\\1&0\end{pmatrix}}$。$P^2$、$Q^2$都是零矩阵，$(P+Q)^2$却是单位矩阵。
 
+用到$\Z_p$上，每个类都是若干个$[1]$相加。$p$次方保持加法，$[1]$自乘又还是$[1]$。所以每个类的$p$次方都是它自己。这就是:term[费马小定理]{id="math.abstract-algebra.fermat-little-theorem"}（Fermat's little theorem）的一种写法。
+
+1736 年，欧拉（Leonhard Euler）写出它的第一个公开证明，底数也是这样一个一个往上加的。
+
 ### 配对相消
 
 把 1 到 6 乘起来，得 720。${720=7\times102+6}$，除以 7 余 6。把 1 到 10 乘起来，得 3628800，除以 11 余 10。余数都是能剩下的最大的那个。
@@ -332,10 +343,10 @@ ${1\le k\le p-1}$时，$p$整除$\binom pk$。特征是$p$，同一个元素连�
 在$\Z_7$里看看里面发生了什么。${2\cdot4=1}$，${3\cdot5=1}$，这四个数两两抵消。没有伴的是 1 和 6，乘起来是 6，也就是$-1$。
 
 ::anchor{id="thm-wilson"}
-**定理（:term[威尔逊定理]{id="math.abstract-algebra.wilson-theorem"}，Wilson's theorem）**　设$p$是素数，则${(p-1)!\equiv-1\pmod p}$。
+**定理（:term[威尔逊定理]{id="math.abstract-algebra.wilson-theorem"}，Wilson's theorem）**　设$p$是素数，则${(p-1)!\equiv-1\pmod p}$。反过来，设整数${n\ge2}$，若${(n-1)!\equiv-1\pmod n}$，则$n$是素数。
 
 :::proof
-**证明**：$\Z_p$是:term[域]{id="math.abstract-algebra.field"}，所以$[1],[2],\dots,[p-1]$个个可逆，:term[逆元]{id="math.abstract-algebra.inverse-element"}也都在它们当中。把每个类和它的逆元配成一对，积是$[1]$。
+**证明**：先证前一半。$\Z_p$是:term[域]{id="math.abstract-algebra.field"}，所以$[1],[2],\dots,[p-1]$个个可逆，:term[逆元]{id="math.abstract-algebra.inverse-element"}也都在它们当中。把每个类和它的逆元配成一对，积是$[1]$。
 
 配不成对的，是逆元等于自己的类，也就是${[x]^2=[1]}$的解。移项分解，得
 
@@ -346,13 +357,13 @@ $$
 $\Z_p$是:term[整环]{id="math.abstract-algebra.integral-domain"}，所以${[x]=[1]}$或${[x]=[-1]}$。
 
 ${p=2}$时，${1!=1\equiv-1\pmod2}$，对。$p$是奇素数时，$[1]$和$[-1]$是两个不同的类。其余的类两两配对，积是$[1]$。所以全部乘起来是$[1][-1]=[-1]$。
+
+再证反过来的一半。假如$n$有因数$d$，${1<d<n}$。那么$d$是连乘里的一个因子，整除$(n-1)!$。
+
+$n$整除${(n-1)!+1}$，$d$也就整除它。两数相减，$d$整除$1$，矛盾。所以$n$是素数。
 :::
 
-读法：1 到${p-1}$连乘，除以$p$总是余${p-1}$。
-
-反过来也对：设${n\ge2}$，${(n-1)!\equiv-1\pmod n}$，则$n$是素数。
-
-理由是，假如它有因数$d$，${1<d<n}$。那么$d$是连乘里的一个因子，整除$(n-1)!$。$n$整除${(n-1)!+1}$，$d$也就整除它。两数相减，$d$整除$1$，矛盾。
+读法：把比$p$小的正整数连乘起来，除以$p$余${p-1}$。大于 1 的整数里，只有素数是这样。
 
 所以它能用来检验素数。只是要乘将近$n$次，数一大就太慢了。
 
@@ -436,7 +447,7 @@ $F$里的数通分以后，都是$D$的一个元素除以一个正整数。所�
 
 (2) 把$\Z_7$换成$\Z_6$，照样造，坏在哪里？
 
-(3) 市面上的一副是 55 张。有人把图案数了一遍：有一个图案出现 6 次，有 14 个各出现 7 次，其余的各出现 8 次。缺的两张牌上画着什么？
+(3) 市面上的一副只有 55 张。它和 (1) 是同一种结构，只是少了两张。把图案数一遍：有一个图案出现 6 次，有 14 个各出现 7 次，其余的各出现 8 次。缺的两张牌上画着什么？
 
 **为什么想到这么做**：平面上两条不平行的直线，恰好交于一点。把点当图案、直线当牌，这句话就是「两张牌恰好一个相同」。麻烦的是平行线。那就给每个方向添一个图案，让平行的直线在那里相交。
 
@@ -475,6 +486,6 @@ ${m-m'}$不是 0，$\Z_7$是:term[域]{id="math.abstract-algebra.field"}，所�
 
 ## 常见误区
 
-- 「两个:term[域]{id="math.abstract-algebra.field"}的直积还是域，逐个分量去除就行。」不对：$(1,0)$不是$0$，可第二个分量除不了。它乘$(0,1)$得$(0,0)$，直积连:term[整环]{id="math.abstract-algebra.integral-domain"}都不是。
-- 「:term[特征]{id="math.abstract-algebra.characteristic"}是素数$p$的:term[环]{id="math.abstract-algebra.ring"}就是$\Z_p$。」不对：${\Z_p\times\Z_p}$的特征也是$p$，有$p^2$个元素。特征只管$1$加多少次回到$0$，不管一共有多少元素。特征是素数的域，元素也可以有无穷多个，系数取自$\Z_p$的有理式组成的域就是，见[多项式环与带余除法](lesson:math.abstract-algebra.polynomial-rings)。
+- 「:term[特征]{id="math.abstract-algebra.characteristic"}是素数$p$的:term[环]{id="math.abstract-algebra.ring"}就是$\Z_p$。」不对：${\Z_p\times\Z_p}$的特征也是$p$，有$p^2$个元素。特征只管$1$加多少次回到$0$，不管一共有多少元素。
+- 「特征是素数的:term[域]{id="math.abstract-algebra.field"}，元素只有有限个。」不对。以后在[多项式环与带余除法](lesson:math.abstract-algebra.polynomial-rings)里会看到，系数取自$\Z_p$的多项式组成:term[整环]{id="math.abstract-algebra.integral-domain"}。它的:term[分式域]{id="math.abstract-algebra.fraction-field"}特征是$p$，元素有无穷多个。
 - 「$\Z_4$不是域，所以没有恰好 4 个元素的域。」不对：$\Z_4$只是 4 个元素的环里的一个。4 个元素的域是有的，见[有限域](lesson:math.abstract-algebra.finite-fields)。

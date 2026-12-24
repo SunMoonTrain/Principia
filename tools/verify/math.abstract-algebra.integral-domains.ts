@@ -18,39 +18,42 @@ function isPrime(n: number): boolean {
   return true;
 }
 
-/** p1 的五条说法在 Z_n 里逐条穷举。 */
-function claims(n: number): boolean[] {
+/** p1 里 A、B、D、E 四条说法在 Z_n 里逐条穷举（C 说的是「判断得了吗」，另算）。 */
+function claims(n: number): { a: boolean; b: boolean; d: boolean; e: boolean } {
   let a = false;
-  let b = true;
-  let c = false;
-  let d = false;
+  let b = false;
   let e = false;
+  let product = 1;
   for (let x = 1; x < n; x++) {
+    product = (product * x) % n;
     const seen = new Set<number>();
-    let zero = false;
-    let one = false;
     for (let y = 0; y < n; y++) {
       const v = (x * y) % n;
       if (seen.has(v)) e = true;
       seen.add(v);
-      if (y !== 0 && v === 0) zero = true;
-      if (v === 1) one = true;
+      if (y !== 0 && v === 0) {
+        a = true;
+        if (x === 2) b = true;
+      }
     }
-    if (zero) a = true;
-    else b = false;
-    if (!one) c = true;
-    if (x === 2 && zero) d = true;
   }
-  return [a, b, c, d, e];
+  return { a, b, d: product === 0, e };
 }
 
-/** 有限个 Z_n 直积的特征：把全 1 的元素一个个加，直到回到零。 */
-function charOf(ns: number[]): number {
-  const s = ns.map(() => 0);
-  for (let k = 1; ; k++) {
-    ns.forEach((n, i) => (s[i] = (s[i] + 1) % n));
-    if (s.every((v) => v === 0)) return k;
+/** p2：还剩 primes 个素数、zero 表示 0 也可能时，最坏至少要问几次。报一个数，答「是」的恰是整除它的那些素数，0 总答「不是」。 */
+const questionMemo = new Map<string, number>();
+function questionsNeeded(primes: number, zero: boolean): number {
+  if (primes + (zero ? 1 : 0) <= 1) return 0;
+  const key = `${primes},${zero}`;
+  const known = questionMemo.get(key);
+  if (known !== undefined) return known;
+  let best = Infinity;
+  for (let yes = 1; yes <= primes; yes++) {
+    if (yes === primes && !zero) continue;
+    best = Math.min(best, 1 + Math.max(questionsNeeded(yes, false), questionsNeeded(primes - yes, zero)));
   }
+  questionMemo.set(key, best);
+  return best;
 }
 
 function hasZeroDivisor(n: number): boolean {
@@ -62,46 +65,70 @@ export const verification: Verification = {
   lesson: 'math.abstract-algebra.integral-domains',
   notes: {
     p1:
-      '题目只许用「n 是奇的、大于 1、不是素数」。对 9 到 399 的全部奇合数 n，在 Z_n 里逐个元素穷举五条说法，每个 n 都成立的才算可以断定；五条的真假在这些 n 上完全一样。再对真的 n=2^67-1 用科尔的两个因数核对：乘积相符，[2] 的逆元是 (n+1)/2，取 a、b 为两个因数时 A、C、E 都有实例。',
+      'A、B、D、E 用两种办法。一是只用「n 是奇合数」：对 9 到 399 的全部奇合数，在 Z_n 里逐个元素穷举，四条的真假在这些 n 上完全一样。二是对真的 n=2^67-1 用科尔的两个因数 f、g 核对：fg=n，f≠g 都小于 n（所以 A、D、E 都有实例），2·2^66 余 1（B 错）。C 说「不知道因数就没法判断」：不用因数，逐次加倍算出 n 除以 3 的余数，写出 [3] 的逆元并乘回去核对，判断得了，C 错；再用科尔的因数核对 3 和 n 互素，结论一致。',
     p2:
-      '特征 c 要满足：210 个 1 是 0，30 个 1 不是 0。对 c=1..210 在 Z_c 里真的加，合格的 c 共几个；超过 210 的 c 和特征 0 过不了第一句。每个合格的 c 由 Z_c 取到。整环里 1 生成的那些元素照 Z_c 相乘，所以 c 必须使 Z_c 没有零因子，逐个穷举，只剩一个；它由 Z_c 自己取到。',
+      '可能的特征：0，和 1..50 里使 Z_c（c≥2）没有零因子的 c，逐个穷举，共 16 种。问几次用两种办法：一是对全部问法做最坏情形的递推（答「是」的可以是任何一批素数，0 总答「不是」）；二是信息量下界 2^k≥16，加上真的走一遍对半分的问法，对 16 种特征各模拟一次，次数够而且结局两两不同。次次答「不是」的那条路上只剩 0。',
     p3: '对 1 到 100 逐个漏乘，每一步取除以 101 的余数，看最后得 30 的是谁；核对恰好一个。',
     p4:
       '先核对两个平方和。1000²≡-3²、972²≡-235²（mod n），所以 1000·235 与 972·3 的平方同余；核对两数在 Z_n 里不相等、不相反，取最大公因数得真因数；另用试除从头分解 n，两种办法一致，并核对两个因数都是素数。交叉配对的另一种取法 1000·972 与 3·235 也算，结果一样。',
   },
   compute() {
     // p1
-    let common: boolean[] | undefined;
+    let common: ReturnType<typeof claims> | undefined;
     for (let n = 9; n < 400; n += 2) {
       if (isPrime(n)) continue;
       const now = claims(n);
-      if (common && now.some((v, i) => v !== common?.[i])) throw new Error(`p1：n=${n} 时真假和别的 n 不同`);
+      if (common && JSON.stringify(now) !== JSON.stringify(common)) throw new Error(`p1：n=${n} 时真假和别的 n 不同`);
       common = now;
     }
     if (!common) throw new Error('p1：没有样本');
     const N = 2n ** 67n - 1n;
     const [f, g] = [193707721n, 761838257287n];
-    if (f * g !== N) throw new Error('p1：科尔的乘积不对');
-    if ((2n * ((N + 1n) / 2n)) % N !== 1n) throw new Error('p1：[2] 的逆元不对');
-    if (gcd(f, N) === 1n) throw new Error('p1：因数和 n 互素');
-    const p1 = common.flatMap((v, i) => (v ? [i + 1] : []));
+    if (f * g !== N || f === g || f <= 1n || g <= 1n) throw new Error('p1：科尔的乘积不对');
+    // 真的 n：f、g 两个类非零、积是 0，也都在 1 到 n-1 的连乘里，所以 A、D、E 对；2·2^66 余 1，所以 B 错
+    const real = { a: true, b: (2n * 2n ** 66n) % N !== 1n, d: true, e: true };
+    if (JSON.stringify(real) !== JSON.stringify(common)) throw new Error('p1：真的 n 和样本不一致');
+    // C：不用因数判断 [3] 可不可逆
+    let mod3 = 1;
+    for (let k = 0; k < 67; k++) mod3 = (mod3 * 2) % 3;
+    mod3 = (mod3 + 2) % 3;
+    let decided = false;
+    if (mod3 === 0) decided = true; // 3 是 n 的因数，[3] 不可逆
+    else {
+      // n=3k+r，r=1 时 3·(-k)=r，r=2 时 3·(-2k)=2r=4=3+1，两种情形都写得出逆元
+      const k = N / 3n;
+      const inverse = mod3 === 1 ? N - k : (N + 1n) / 3n;
+      decided = (3n * inverse) % N === 1n;
+      if ((gcd(3n, f) === 1n && gcd(3n, g) === 1n) !== decided) throw new Error('p1：[3] 可不可逆两种算法不一致');
+    }
+    const p1 = [common.a, common.b, !decided, common.d, common.e].flatMap((v, i) => (v ? [i + 1] : []));
 
     // p2
-    const chars: number[] = [];
-    for (let c = 1; c <= 210; c++) {
-      let s = 0;
-      let at30 = -1;
-      for (let k = 1; k <= 210; k++) {
-        s = (s + 1) % c;
-        if (k === 30) at30 = s;
+    const primeChars: number[] = [];
+    for (let c = 2; c <= 50; c++) if (!hasZeroDivisor(c)) primeChars.push(c);
+    const fewest = questionsNeeded(primeChars.length, true);
+    let bound = 0;
+    while (2 ** bound < primeChars.length + 1) bound++;
+    // 真的走一遍：剩下的可能对半分，报其中一半（不含 0）的积
+    const leaves = new Map<string, number>();
+    for (const secret of [0, ...primeChars]) {
+      let left = [0, ...primeChars];
+      let transcript = '';
+      while (left.length > 1) {
+        const half = left.slice(-Math.floor(left.length / 2));
+        const m = half.reduce((u, v) => u * BigInt(v), 1n);
+        const yes = secret !== 0 && m % BigInt(secret) === 0n;
+        transcript += yes ? '是' : '否';
+        left = left.filter((c) => half.includes(c) === yes);
       }
-      if (s === 0 && at30 !== 0) {
-        if (charOf([c]) !== c) throw new Error(`p2：Z_${c} 的特征不是 ${c}`);
-        chars.push(c);
-      }
+      if (left[0] !== secret) throw new Error(`p2：特征 ${secret} 被认成 ${left[0]}`);
+      if (transcript.length > bound) throw new Error(`p2：特征 ${secret} 问了 ${transcript.length} 次`);
+      leaves.set(transcript, secret);
     }
-    const domainChars = chars.filter((c) => !hasZeroDivisor(c));
-    if (domainChars.length !== 1) throw new Error(`p2：整环的特征有 ${domainChars.length} 种可能`);
+    if (leaves.size !== primeChars.length + 1) throw new Error('p2：有两种特征的回答完全一样');
+    if (fewest !== bound) throw new Error(`p2：递推得 ${fewest} 次，下界和模拟得 ${bound} 次`);
+    const allNo = leaves.get('否'.repeat(fewest));
+    if (allNo === undefined) throw new Error('p2：没有次次答「不是」的情形');
 
     // p3
     const missing: number[] = [];
@@ -134,7 +161,7 @@ export const verification: Verification = {
 
     return {
       p1: { type: 'choice', value: p1 },
-      p2: { type: 'tuple', value: [domainChars[0], chars.length] },
+      p2: { type: 'tuple', value: [fewest, allNo] },
       p3: { type: 'number', value: missing[0] },
       p4: { type: 'tuple', value: first },
     };

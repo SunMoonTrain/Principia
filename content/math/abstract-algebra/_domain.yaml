@@ -646,7 +646,7 @@ glossary:
     en: |
       integral domain
     brief: |
-      $1\ne0$、任意两个非零元素之积都不是$0$的交换环，如$\Z$；$\Z_6$不是，因为$[2][3]=[0]$。
+      $1\ne0$、任意两个非零元素（可以相同）之积都不是$0$的交换环，如$\Z$；$\Z_6$不是，因为$[2][3]=[0]$。
     definedIn: math.abstract-algebra.integral-domains
     anchor: def-integral-domain
   - id: math.abstract-algebra.field
