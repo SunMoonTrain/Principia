@@ -236,7 +236,7 @@
   {"lesson":"physics.electromagnetism.electrostatic-energy","problem":"p2","at":"2026-12-24T10:45:22.033Z"},
   {"lesson":"physics.electromagnetism.electrostatic-energy","problem":"p4","at":"2026-12-24T10:45:22.033Z"},
   {"lesson":"physics.electromagnetism.electrostatic-energy","problem":"p7","at":"2026-12-24T10:45:22.033Z"},
-  {"lesson":"physics.electromagnetism.poisson-equation","problem":"p1","at":"2026-12-24T10:45:22.033Z"},
+  {"lesson":"physics.electromagnetism.poisson-equation","problem":"p1","at":"2026-12-24T18:39:59.017Z"},
   {"lesson":"physics.electromagnetism.lorentz-force","problem":"p1","at":"2026-12-24T10:45:22.033Z"},
   {"lesson":"physics.electromagnetism.lorentz-force","problem":"p3","at":"2026-12-24T10:45:22.033Z"},
   {"lesson":"physics.electromagnetism.lorentz-force","problem":"p7","at":"2026-12-24T10:45:22.033Z"},
@@ -676,7 +676,7 @@
   {"lesson":"physics.oscillations-waves.nonlinear-oscillators","problem":"p2","at":"2026-12-24T18:15:11.071Z"},
   {"lesson":"physics.oscillations-waves.nonlinear-oscillators","problem":"p3","at":"2026-12-24T14:01:01.516Z"},
   {"lesson":"physics.oscillations-waves.nonlinear-oscillators","problem":"p7","at":"2026-12-24T14:01:01.516Z"},
-  {"lesson":"physics.oscillations-waves.nonlinear-oscillators","problem":"p8","at":"2026-12-24T14:01:01.516Z"},
+  {"lesson":"physics.oscillations-waves.nonlinear-oscillators","problem":"p8","at":"2026-12-24T18:39:59.017Z"},
   {"lesson":"physics.oscillations-waves.reflection-transmission","problem":"p1","at":"2026-12-24T14:01:01.516Z"},
   {"lesson":"physics.oscillations-waves.reflection-transmission","problem":"p2","at":"2026-12-24T14:01:01.516Z"},
   {"lesson":"physics.oscillations-waves.reflection-transmission","problem":"p3","at":"2026-12-24T14:01:01.516Z"},
@@ -1145,5 +1145,6 @@
   {"lesson":"math.calculus.power-series-calculus","problem":"p1","at":"2026-12-24T17:38:16.016Z"},
   {"lesson":"math.calculus.power-series-calculus","problem":"p3","at":"2026-12-24T17:38:16.016Z"},
   {"lesson":"math.calculus.power-series-calculus","problem":"p7","at":"2026-12-24T17:38:16.016Z"},
-  {"lesson":"math.calculus.power-series-calculus","problem":"p8","at":"2026-12-24T17:38:16.016Z"}
+  {"lesson":"math.calculus.power-series-calculus","problem":"p8","at":"2026-12-24T17:38:16.016Z"},
+  {"lesson":"math.probability.continuous-distributions","problem":"p4","at":"2026-12-24T18:39:59.017Z"}
 ]

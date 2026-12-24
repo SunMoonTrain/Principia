@@ -1,4 +1,5 @@
-# Principia 本地学习网站 · 技术方案与提示词
+# Principia 本  - 换题的尾巴（2026-12-25）：后来单独重写、没有别的会话试做过的 10 道盲做一遍，答案全对，全部「想做」。`poisson-equation` 第 1 题答案单位改成「个」（3.62×10⁷），`nonlinear-oscillators` 第 8 题（3）换掉，另三道改字句。`continuous-distributions` 第 4 题换成拉普拉斯 1776 年拿 45° 当彗星轨道倾角的标准（平均夹角其实是 1 弧度），单子以外换的第 1 道。`total-internal-reflection` 讲解补了波罗棱镜一段。
+地学习网站 · 技术方案与提示词
 
 Nov 8, 2026 · @MoonTrain Sun
 
