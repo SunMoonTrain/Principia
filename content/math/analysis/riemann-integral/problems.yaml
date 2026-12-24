@@ -1,7 +1,7 @@
 - id: p1
   tier: easy
   statement: |
-    把$[0,2]$四等分，求$f(x)=x$关于这个分割的:term[上和]{id="math.analysis.upper-sum"}（upper sum）和:term[下和]{id="math.analysis.lower-sum"}（lower sum），按（上和, 下和）的顺序填写。
+    把$[0,2]$四等分。求$f(x)=x$关于这个分割的:term[上和]{id="math.analysis.upper-sum"}（upper sum）和:term[下和]{id="math.analysis.lower-sum"}（lower sum），按（上和, 下和）的顺序填写。
   answer:
     type: tuple
     value: [5/2, 3/2]
@@ -9,16 +9,34 @@
     - |
       $f$递增，每一段上的上确界在右端点，下确界在左端点。
     - |
-      分点是$0,\ 0.5,\ 1,\ 1.5,\ 2$，每段长$0.5$。上和取右端点$0.5,1,1.5,2$，下和取左端点$0,0.5,1,1.5$。
+      分点是$0,\ 0.5,\ 1,\ 1.5,\ 2$，每段长$0.5$。上和取四个右端点的值，下和取四个左端点的值。
     - |
-      上和$=0.5\times(0.5+1+1.5+2)=2.5$，下和$=0.5\times(0+0.5+1+1.5)=1.5$。答案是$(2.5,\ 1.5)$，两者之差$1$正好是$f(2)-f(0)$乘段长$0.5$。
+      两个和是
+
+      $$
+      \begin{aligned}
+      U&=0.5\times(0.5+1+1.5+2)=2.5,\\
+      L&=0.5\times(0+0.5+1+1.5)=1.5 .
+      \end{aligned}
+      $$
+
+      答案是$(2.5,\ 1.5)$。
   solution: |
-    上和$=0.5\times(0.5+1+1.5+2)=2.5$，下和$=0.5\times(0+0.5+1+1.5)=1.5$，填 `2.5, 1.5`。
+    $f$递增，上和取右端点的值，下和取左端点的值：
+
+    $$
+    \begin{aligned}
+    U&=0.5\times(0.5+1+1.5+2)=2.5,\\
+    L&=0.5\times(0+0.5+1+1.5)=1.5 .
+    \end{aligned}
+    $$
+
+    填 `2.5, 1.5`。两者之差$1$，正好是$f(2)-f(0)$乘段长$0.5$，因为中间各项都消去了。真正的积分$2$夹在它们之间。
 
 - id: p2
   tier: easy
   statement: |
-    在$[0,1]$上，$f\bigl(\frac12\bigr)=5$，其余点上$f=1$。取:term[分割]{id="math.analysis.partition"}（partition）$P=\{0,\ 0.4,\ 0.6,\ 1\}$，求$U(f,P)$和$L(f,P)$，按这个顺序填写。
+    在$[0,1]$上，$f\bigl(\frac12\bigr)=5$，其余点上$f=1$。取:term[分割]{id="math.analysis.partition"}（partition）$P=\{0,\ 0.4,\ 0.6,\ 1\}$。求$U(f,P)$和$L(f,P)$，按这个顺序填写。
   answer:
     type: tuple
     value: [9/5, 1]
@@ -26,35 +44,71 @@
     - |
       分别找出三段上的上确界和下确界。$\frac12$在哪一段里？
     - |
-      $\frac12$在$[0.4,0.6]$里，那一段的上确界是$5$；其余的上确界、下确界都是$1$。
+      $\frac12$在$[0.4,0.6]$里，只有那一段的上确界不是$1$。三段的下确界都是$1$。
     - |
-      三段的长度是$0.4$、$0.2$、$0.4$。上确界依次是$1$、$5$、$1$，下确界都是$1$。$U(f,P)=0.4+0.2\times5+0.4=1.8$，$L(f,P)=0.4+0.2+0.4=1$。答案是$(1.8,\ 1)$。
+      三段的长度是$0.4$、$0.2$、$0.4$。中间一段的上确界是$5$，其余两段的是$1$。下确界都是$1$。所以
 
-      把中间那一段取得更短，上和就更接近$1$，所以这个函数的积分是$1$，和例 2 的道理一样。
+      $$
+      \begin{aligned}
+      U(f,P)&=0.4+0.2\times5+0.4=1.8,\\
+      L(f,P)&=0.4+0.2+0.4=1 .
+      \end{aligned}
+      $$
+
+      答案是$(1.8,\ 1)$。
   solution: |
-    中间一段的上确界是$5$，其余都是$1$：$U(f,P)=0.4+1+0.4=1.8$，$L(f,P)=1$，填 `1.8, 1`。
+    中间一段的上确界是$5$，其余两段的是$1$，下确界都是$1$。所以
+
+    $$
+    \begin{aligned}
+    U(f,P)&=0.4+0.2\times5+0.4=1.8,\\
+    L(f,P)&=0.4+0.2+0.4=1 .
+    \end{aligned}
+    $$
+
+    填 `1.8, 1`。把中间那一段取得更短，上和就更接近$1$。所以这个函数的积分是$1$，和例 2 的道理一样。
 
 - id: p3
   tier: medium
   statement: |
-    把$[0,1]$等分成$k$段，$f(x)=x^2$。要使$U(f,P)-L(f,P)<0.01$，$k$至少是多少？
+    把$[0,1]$等分成$k$段，得到分割$P$。设$f(x)=x^2$。要使$U(f,P)-L(f,P)<0.01$，$k$至少是多少？
   answer:
     type: number
     value: 101
   hints:
     - |
-      $f$在$[0,1]$上递增，第$i$段上的上确界、下确界分别是右端点、左端点的值。写出$U-L$，看看能不能化简。
+      $f$在$[0,1]$上递增，第$i$段上的上确界、下确界分别是右端点、左端点的值。写出上和与下和之差，看看能不能化简。
     - |
-      $U-L=\sum_{i=1}^k\Bigl[\bigl(\tfrac ik\bigr)^2-\bigl(\tfrac{i-1}{k}\bigr)^2\Bigr]\cdot\frac1k$，方括号里的项一项接一项地相消。
+      差是
+
+      $$
+      \sum_{i=1}^k\Bigl[\Bigl(\frac ik\Bigr)^2-\Bigl(\frac{i-1}k\Bigr)^2\Bigr]\cdot\frac1k .
+      $$
+
+      方括号里的项，前一个和后一个能消掉。
     - |
-      $U-L=\frac1k\sum_{i=1}^k\Bigl[\bigl(\tfrac ik\bigr)^2-\bigl(\tfrac{i-1}{k}\bigr)^2\Bigr]=\frac1k\bigl(1^2-0^2\bigr)=\frac1k$。要$\frac1k<0.01$，即$k>100$，所以$k$至少是$101$。$k=100$时差恰好是$0.01$，不满足「小于」。
+      提出$\frac1k$，方括号加起来首尾相消：
+
+      $$
+      U(f,P)-L(f,P)=\frac1k\bigl(1^2-0^2\bigr)=\frac1k .
+      $$
+
+      要${\frac1k<0.01}$，即${k>100}$。所以$k$至少是$101$。$k$取$100$时，差恰好是$0.01$，不满足「小于」。
   solution: |
-    相消后$U-L=\frac1k$，要$\frac1k<0.01$，$k$至少是$101$。
+    每段长$\frac1k$。第$i$段上的上确界是$\bigl(\frac ik\bigr)^2$，下确界是$\bigl(\frac{i-1}k\bigr)^2$。相减再求和，中间各项消去，
+
+    $$
+    U(f,P)-L(f,P)=\frac1k\sum_{i=1}^k\Bigl[\Bigl(\frac ik\Bigr)^2-\Bigl(\frac{i-1}k\Bigr)^2\Bigr]=\frac1k .
+    $$
+
+    要${\frac1k<0.01}$，$k$至少是$101$。等分时，只要$f$递增，都可以这样消，差只和两端的函数值、段长有关。
 
 - id: p4
   tier: medium
   statement: |
-    在$[0,1]$上，$x$是有理数时$f(x)=x$，$x$是无理数时$f(x)=0$。求$f$的上积分和下积分，按（上积分, 下积分）的顺序填写。
+    在$[0,1]$上规定函数$f$。$x$是有理数时，$f(x)=x$。$x$是无理数时，$f(x)=0$。
+
+    求$f$的上积分和下积分，按（上积分, 下积分）的顺序填写。
   answer:
     type: tuple
     value: [1/2, 0]
@@ -62,88 +116,241 @@
     - |
       每一小段里既有有理数也有无理数。分别求每一段上$f$的上确界和下确界。
     - |
-      第$i$段上，上确界是右端点$x_i$（有理数可以任意接近$x_i$），下确界是$0$。所以$U(f,P)=\sum x_i\Delta x_i$，它正是$g(x)=x$的上和。
+      第$i$段上，有理数可以任意接近右端点$x_i$，所以上确界是$x_i$。这样的上和，也是另一个更简单的函数的上和。
     - |
-      在$[x_{i-1},x_i]$里，有理数可以任意接近$x_i$，所以上确界是$x_i$；无理数处$f=0$，其余处$f\ge0$，所以下确界是$0$。于是$L(f,P)=0$，下积分是$0$。
+      先看下积分。每一段里都有无理数，$f$在那里是$0$，别处不小于$0$。所以下确界都是$0$，下和都是$0$，下积分是$0$。
 
-      $U(f,P)=\sum x_i\Delta x_i=U(g,P)$，$g(x)=x$。由例 1，$g$可积，积分是$\frac12$，所以上和的下确界是$\frac12$：上积分是$\frac12$。
+      再看上积分。第$i$段里，$f$的值不超过$x_i$。有理数又可以任意接近$x_i$，所以上确界是$x_i$。于是
 
-      答案是$\bigl(\frac12,\ 0\bigr)$。上积分不等于下积分，$f$在$[0,1]$上不可积。
+      $$
+      U(f,P)=\sum_{i=1}^nx_i\Delta x_i .
+      $$
+
+      它正是${g(x)=x}$关于$P$的上和。由例 1，$g$在$[0,1]$上可积，积分是$\frac12$。所以这些上和的下确界是$\frac12$。
+
+      答案是$\bigl(\frac12,\ 0\bigr)$。
   solution: |
-    每一段上，上确界是右端点，下确界是$0$。上和就是$x$的上和，下确界为$\frac12$；下和恒为$0$。填 `1/2, 0`。
+    每一段上，下确界是$0$，因为段里有无理数。上确界是右端点$x_i$，因为有理数可以任意接近它。
+
+    所以下和都是$0$，下积分是$0$。上和等于${g(x)=x}$的上和。由例 1，它们的下确界是$\frac12$，上积分是$\frac12$。填 `1/2, 0`。
+
+    上积分不等于下积分，所以$f$在$[0,1]$上不可积。
 
 - id: p5
   tier: hard
   statement: |
-    设$f$、$g$在$[a,b]$上:term[可积]{id="math.analysis.riemann-integral"}（Riemann integrable），$c$是常数。证明$f+g$和$cf$也可积，并且$\int_a^b(f+g)=\int_a^bf+\int_a^bg$，$\int_a^bcf=c\int_a^bf$。
+    设$f$、$g$在$[a,b]$上:term[可积]{id="math.analysis.riemann-integral"}（Riemann integrable）。证明$f+g$也可积。再设$c$是常数，证明$cf$也可积。并且证明
+
+    $$
+    \int_a^b(f+g)=\int_a^bf+\int_a^bg,\qquad\int_a^bcf=c\int_a^bf .
+    $$
   hints:
     - |
       在同一段上，比较$f+g$的上确界和$f$、$g$各自上确界之和。$cf$要按$c$的正负分开。
     - |
-      每一段上$\sup(f+g)\le\sup f+\sup g$，$\inf(f+g)\ge\inf f+\inf g$，所以$L(f,P)+L(g,P)\le L(f+g,P)\le U(f+g,P)\le U(f,P)+U(g,P)$。$c\ge0$时$U(cf,P)=cU(f,P)$；$c<0$时$U(cf,P)=cL(f,P)$。
+      同一段上，$f+g$的上确界不超过两个上确界之和，下确界不小于两个下确界之和。由此把$f+g$的上和、下和夹住。
+
+      ${c\ge0}$时，$cf$的上和就是$f$的上和乘以它。${c<0}$时，上确界和下确界会对调。
     - |
-      和：在第$i$段上，每个$x$都满足$f(x)+g(x)\le M_i(f)+M_i(g)$，所以$M_i(f+g)\le M_i(f)+M_i(g)$；同理$m_i(f+g)\ge m_i(f)+m_i(g)$。于是对每个分割$P$，
+      先看和。把$f$在第$i$段上的上确界写成$M_i(f)$，别的类似。这一段里每个$x$都满足
 
       $$
-      L(f,P)+L(g,P)\le L(f+g,P)\le U(f+g,P)\le U(f,P)+U(g,P) .
+      f(x)+g(x)\le M_i(f)+M_i(g) ,
       $$
 
-      任给$\varepsilon>0$，由:term[可积准则]{id="math.analysis.integrability-criterion"}（Riemann's criterion）有$P_1$、$P_2$分别使$f$、$g$的上和与下和之差小于$\frac\varepsilon2$；取$P=P_1\cup P_2$，由定理 1，差仍小于$\frac\varepsilon2$。所以$U(f+g,P)-L(f+g,P)<\varepsilon$，$f+g$可积。$\int(f+g)$和$\int f+\int g$都夹在$L(f,P)+L(g,P)$与$U(f,P)+U(g,P)$之间，两者相差小于$\varepsilon$；$\varepsilon$任意，所以相等。
+      所以${M_i(f+g)\le M_i(f)+M_i(g)}$。同理${m_i(f+g)\ge m_i(f)+m_i(g)}$。乘上段长，再对各段求和。对每个分割$P$，
 
-      数乘：$c\ge0$时，每一段上$\sup(cf)=c\sup f$，$\inf(cf)=c\inf f$，所以$U(cf,P)=cU(f,P)$，$L(cf,P)=cL(f,P)$，上积分、下积分都乘上$c$。$c<0$时上确界、下确界对调：$U(cf,P)=cL(f,P)$，$L(cf,P)=cU(f,P)$，于是$cf$的上积分是$\inf_PcL(f,P)=c\sup_PL(f,P)=c\int f$，下积分同样是$c\int f$。两种情形都有$cf$可积、$\int cf=c\int f$。
+      $$
+      \begin{aligned}
+      L(f,P)+L(g,P)&\le L(f+g,P)\\
+      &\le U(f+g,P)\le U(f,P)+U(g,P) .
+      \end{aligned}
+      $$
+
+      任给${\varepsilon>0}$。由:term[可积准则]{id="math.analysis.integrability-criterion"}（Riemann's criterion），有分割$P_1$，使$f$的上和与下和之差小于$\frac\varepsilon2$。对$g$同样有$P_2$。
+
+      取${P=P_1\cup P_2}$。由定理 1，加细以后差不会变大，两个差都仍小于$\frac\varepsilon2$。所以上面那串不等式的两头相差小于$\varepsilon$。
+
+      于是${U(f+g,P)-L(f+g,P)<\varepsilon}$，由准则，$f+g$可积。
+
+      再看积分的值。$f+g$的积分夹在这两头之间，$f$、$g$的积分之和也夹在这两头之间。所以两者相差小于$\varepsilon$。$\varepsilon$是任意的，所以两者相等。
+
+      再看数乘，分两种情形。
+
+      设${c\ge0}$。每一段上，$cf$的上确界、下确界是$f$的乘以$c$。所以上和、下和都乘以$c$，上积分、下积分也都乘以$c$。$f$的上积分、下积分相等，$cf$的也就相等，都是$c\int_a^bf$。
+
+      设${c<0}$。乘以负数，大小次序颠倒，上确界和下确界对调：
+
+      $$
+      U(cf,P)=cL(f,P),\qquad L(cf,P)=cU(f,P) .
+      $$
+
+      让$P$取遍所有的分割。$cf$的上积分是
+
+      $$
+      \inf_PcL(f,P)=c\sup_PL(f,P)=c\int_a^bf .
+      $$
+
+      同理，$cf$的下积分是${\sup_PcU(f,P)=c\inf_PU(f,P)}$，也是$c\int_a^bf$。
+
+      两种情形都得到$cf$可积，积分是$c\int_a^bf$。
   reference: |
     $L(f)+L(g)\le L(f+g)\le U(f+g)\le U(f)+U(g)$，取共同加细用准则得可积，夹逼得积分可加。数乘：$c\ge0$时上下和乘$c$，$c<0$时上下和对调再乘$c$。
 
 - id: p6
   tier: hard
   statement: |
-    设$f$、$g$在$[a,b]$上:term[可积]{id="math.analysis.riemann-integral"}。(1) 若$f(x)\le g(x)$对所有$x$成立，证明$\int_a^bf\le\int_a^bg$。(2) 证明$|f|$也可积，并且$\Bigl|\int_a^bf\Bigr|\le\int_a^b|f|$。
+    设$f$、$g$在$[a,b]$上:term[可积]{id="math.analysis.riemann-integral"}。
+
+    (1) 若$f(x)\le g(x)$对所有$x$成立，证明$\int_a^bf\le\int_a^bg$。
+
+    (2) 证明$|f|$也可积，并且$\Bigl|\int_a^bf\Bigr|\le\int_a^b|f|$。
   hints:
     - |
-      (1) 比较同一个分割下两者的下和。(2) 比较$|f|$和$f$在同一段上的振幅（oscillation）。
-    - |
-      (1) $L(f,P)\le L(g,P)\le\int g$，再对$P$取上确界。(2) 同一段里任意两点都有$\bigl||f(x)|-|f(y)|\bigr|\le|f(x)-f(y)|\le M_i-m_i$。
-    - |
-      (1) 每一段上$\inf f\le\inf g$，所以$L(f,P)\le L(g,P)\le\int_a^bg$。这对每个$P$成立，对$P$取上确界，得$\int_a^bf\le\int_a^bg$。
+      (1) 比较同一个分割下两者的下和。
 
-      (2) 记$|f|$在第$i$段上的上确界、下确界为$M_i'$、$m_i'$。同一段里的$x$、$y$满足$|f(x)|-|f(y)|\le|f(x)-f(y)|\le M_i-m_i$；先对$x$取上确界，再对$y$取上确界（$-|f(y)|$的上确界是$-m_i'$），得$M_i'-m_i'\le M_i-m_i$。于是$U(|f|,P)-L(|f|,P)\le U(f,P)-L(f,P)$，由:term[可积准则]{id="math.analysis.integrability-criterion"}，$|f|$可积。
+      (2) 比较$|f|$和$f$在同一段上的振幅（oscillation）。
+    - |
+      (1) 同一段上，$f$的下确界不超过$g$的。
 
-      $-|f|\le f\le|f|$，由 (1) 和第 5 题（$\int(-|f|)=-\int|f|$），$-\int|f|\le\int f\le\int|f|$，即$\bigl|\int f\bigr|\le\int|f|$。反过来不成立：有理数处取$1$、无理数处取$-1$的函数不可积，它的绝对值却是常数$1$。
+      (2) 同一段里任取$x$、$y$，都有${|f(x)|\le|f(y)|+|f(x)-f(y)|}$。最后一项不超过$f$在这一段上的振幅。
+    - |
+      (1) 每一段上，$f$的下确界不超过$g$的下确界。所以对每个分割$P$，
+
+      $$
+      L(f,P)\le L(g,P)\le\int_a^bg .
+      $$
+
+      右边是所有$L(f,P)$的一个上界。左边对$P$取上确界，得${\int_a^bf\le\int_a^bg}$。
+
+      (2) 先证$|f|$可积。$f$有界，所以$|f|$也有界。
+
+      记$f$在第$i$段上的振幅为$\omega_i$。再记$|f|$在这一段上的上确界、下确界为$M_i'$、$m_i'$。
+
+      在这一段里任取$x$、$y$，则
+
+      $$
+      |f(x)|\le|f(y)|+|f(x)-f(y)|\le|f(y)|+\omega_i .
+      $$
+
+      固定$y$，对$x$取上确界，得${M_i'\le|f(y)|+\omega_i}$。再对$y$取下确界，得${M_i'\le m_i'+\omega_i}$。所以$|f|$在每一段上的振幅，都不超过$f$的。
+
+      各段的振幅乘段长，再求和，得
+
+      $$
+      U(|f|,P)-L(|f|,P)\le U(f,P)-L(f,P) .
+      $$
+
+      $f$可积，由:term[可积准则]{id="math.analysis.integrability-criterion"}，右边可以任意小，左边也就可以任意小。再由准则，$|f|$可积。
+
+      再证不等式。每一点上都有${-|f|\le f\le|f|}$。由第 5 题，$-|f|$可积，积分是$-\int_a^b|f|$。用两次 (1)，得
+
+      $$
+      -\int_a^b|f|\le\int_a^bf\le\int_a^b|f| ,
+      $$
+
+      这就是${\Bigl|\int_a^bf\Bigr|\le\int_a^b|f|}$。
+
+      反过来，$|f|$可积推不出$f$可积。有理数处取$1$、无理数处取$-1$的函数，每一段上的振幅都是$2$，不可积。它的绝对值却是常数$1$。
   reference: |
-    (1) $L(f,P)\le L(g,P)\le\int g$，取上确界。(2) $|f|$在每段上的振幅不超过$f$的，由准则可积；由$-|f|\le f\le|f|$和单调性得不等式。
+    (1) $L(f,P)\le L(g,P)\le\int g$，取上确界。(2) $|f|$在每段上的振幅不超过$f$的，由准则可积。由$-|f|\le f\le|f|$和单调性得不等式。
 
 - id: p7
   tier: thinking
   statement: |
-    微积分里常这样定义积分：:term[分割]{id="math.analysis.partition"}的最大段长$\lambda(P)=\max\Delta x_i$趋于$0$时，黎曼和$\sum f(\xi_i)\Delta x_i$不论怎样挑点，都趋于同一个数$I$。这和这一节用上和、下和的定义一样吗？难在哪里？
+    微积分里这样定义积分。把:term[分割]{id="math.analysis.partition"}的最大段长记作$\lambda(P)$。$\lambda(P)$趋于$0$时，不论怎样挑点，黎曼和$\sum f(\xi_i)\Delta x_i$都趋于同一个数$I$，就说$I$是积分。
+
+    这和这一节用上和、下和的定义一样吗？难在哪里？
   hints:
     - |
-      从黎曼和的定义推出这一节的定义比较容易：上和是同一分割下黎曼和的上确界，挑点可以让黎曼和任意接近上和。难的是反方向：可积准则只给出一个好的分割，不保证所有足够细的分割都好。
-    - |
-      关键一步：取一个$U-L<\varepsilon$的分割$Q$，设它有$k$个内部分点，$|f|\le K$。对任意分割$P$，$P$和$P\cup Q$只在含$Q$的分点的那些段上不同，至多$k$段；每一段上，上和的差不超过$2K\lambda(P)$。
-    - |
-      设$f$按这一节的定义可积，积分是$I$。任给$\varepsilon$，取分割$Q$使$U(Q)-L(Q)<\varepsilon$，设它有$k$个内部分点，$|f|\le K$。对任意分割$P$，$P\cup Q$和$P$只在至多$k$段上不同，每段对上和的贡献至多差$2K\lambda(P)$，所以$U(P)\le U(P\cup Q)+2kK\lambda(P)\le U(Q)+2kK\lambda(P)$；同理$L(P)\ge L(Q)-2kK\lambda(P)$。于是$\lambda(P)<\frac{\varepsilon}{4kK}$时$U(P)-L(P)<2\varepsilon$，而黎曼和与$I$都夹在$L(P)$、$U(P)$之间，相差小于$2\varepsilon$。
+      从微积分的定义推出这一节的定义比较容易。同一个分割下，挑点可以让黎曼和任意接近上和，也可以任意接近下和。
 
-      反过来，若黎曼和在$\lambda(P)\to0$时都趋于$I$：取一个足够细的分割，在每一段里挑点使$f(\xi_i)>M_i-\varepsilon$，黎曼和就大于$U(P)-\varepsilon(b-a)$，所以$U(P)$离$I$不远；下和同理，由可积准则，$f$按这一节的定义可积。
+      难的是反方向。可积准则只给出一个好的分割，不保证所有足够细的分割都好。
+    - |
+      取一个好的分割$Q$，设它有$k$个内部分点，又设${|f|\le K}$。任给一个分割$P$，把$Q$的分点添进去。
 
-      所以两种定义等价，只是这一节的定义更好用：它不用处理「挑点」和「所有足够细的分割」这两层任意性。最大段长$\lambda(P)$也叫分割的细度（mesh）。
+      只有含$Q$的分点的那些段会被切开，至多$k$段。每切开一段，上和至多减少$2K\lambda(P)$。
+    - |
+      一样。先写明「趋于$I$」的意思。任给${\varepsilon>0}$，只要最大段长足够小，不管怎样挑点，黎曼和与$I$相差都小于$\varepsilon$。
+
+      先证难的方向。设$f$按这一节的定义可积，积分是$I$。任给${\varepsilon>0}$，由可积准则取分割$Q$，使${U(f,Q)-L(f,Q)<\varepsilon}$。
+
+      设$Q$有$k$个内部分点。不妨设${k\ge1}$，不然随便添一个，差不会变大。$f$有界，取正数$K$，使${|f(x)|\le K}$总成立。
+
+      任取一个分割$P$，把$Q$的分点添进去，得到$P\cup Q$。只有含着新添分点的段会被切开，至多$k$段。一段对上和的贡献，切开以前不超过$K\lambda(P)$，切开以后不小于$-K\lambda(P)$，至多减少$2K\lambda(P)$。
+
+      所以上和至多减少$2kK\lambda(P)$，再用定理 1，
+
+      $$
+      U(f,P)\le U(f,P\cup Q)+2kK\lambda(P)\le U(f,Q)+2kK\lambda(P) .
+      $$
+
+      同理${L(f,P)\ge L(f,Q)-2kK\lambda(P)}$。两式相减，
+
+      $$
+      U(f,P)-L(f,P)<\varepsilon+4kK\lambda(P) .
+      $$
+
+      只要${\lambda(P)<\frac\varepsilon{4kK}}$，右边就小于$2\varepsilon$。黎曼和与$I$都夹在下和与上和之间，相差小于$2\varepsilon$。$\varepsilon$是任意的，所以黎曼和趋于$I$。
+
+      再证反方向。设黎曼和在$\lambda(P)$趋于$0$时都趋于$I$。
+
+      先说明$f$有界。取一个够细的分割，使所有的黎曼和与$I$相差都小于$1$。假如$f$无界，它至少在其中一段上无界。别的段上的点不动，只换这一段里的点，黎曼和的绝对值就能要多大有多大，矛盾。
+
+      任给${\varepsilon>0}$。取一个够细的分割$P$，使黎曼和与$I$相差都小于$\varepsilon$。在每一段里挑$\xi_i$，使${f(\xi_i)>M_i-\varepsilon}$。这样的黎曼和大于$U(f,P)-\varepsilon(b-a)$，所以
+
+      $$
+      U(f,P)<I+\varepsilon+\varepsilon(b-a) .
+      $$
+
+      每一段挑接近下确界的点，同理得${L(f,P)>I-\varepsilon-\varepsilon(b-a)}$。
+
+      上和与下和之差小于${2\varepsilon(1+b-a)}$，可以任意小。由可积准则，$f$按这一节的定义可积。它的积分和$I$都离这两个和很近，相差也任意小，所以就是$I$。
+
+      两种定义等价，得到的数也一样。这一节的定义更好用，因为它不必管怎样挑点，也不必管所有足够细的分割。最大段长$\lambda(P)$也叫分割的细度（mesh）。
   reference: |
-    两种定义等价。难的方向：取$U(Q)-L(Q)<\varepsilon$的$Q$（$k$个分点），则任意$P$有$U(P)-L(P)\le U(Q)-L(Q)+4kK\lambda(P)$，$\lambda(P)$小时差小于$2\varepsilon$。
+    两种定义等价。难的方向：取$U(Q)-L(Q)<\varepsilon$的$Q$（$k\ge1$个内部分点，$|f|\le K$，$K>0$），则任意$P$有$U(P)-L(P)\le U(Q)-L(Q)+4kK\lambda(P)$，$\lambda(P)$小时差小于$2\varepsilon$。
+
+    反方向：先由黎曼和有极限推出$f$有界，再挑点使黎曼和分别接近上和、下和。漏了先证有界，算小缺口。
 
 - id: p8
   tier: thinking
   statement: |
-    这一节的定义要求$f$有界。$f(x)=\frac{1}{\sqrt x}$（$0<x\le1$）、$f(0)=0$在$[0,1]$上无界，按这一节的定义它不:term[可积]{id="math.analysis.riemann-integral"}；可微积分里常说$\int_0^1\frac{\dd x}{\sqrt x}=2$。这两种说法怎么协调？无界函数的黎曼和会出什么问题？
+    这一节的定义要求$f$有界。看这样一个函数：$0<x\le1$时$f(x)=\frac1{\sqrt x}$，另外规定$f(0)=0$。
+
+    它在$[0,1]$上无界，按这一节的定义不:term[可积]{id="math.analysis.riemann-integral"}。可微积分里常说$\int_0^1\frac{\dd x}{\sqrt x}=2$。
+
+    这两种说法怎么协调？无界函数的黎曼和会出什么问题？
   hints:
     - |
-      看含$0$的第一段：挑的点$\xi_1$离$0$越近，$f(\xi_1)\Delta x_1$越大。
+      看含$0$的第一段。挑的点$\xi_1$不取$0$，但越来越靠近它，$f(\xi_1)\Delta x_1$会怎样？
     - |
-      不管分割多细，都能让$f(\xi_1)\Delta x_1$要多大有多大，黎曼和没有极限。微积分里的$\int_0^1\frac{\dd x}{\sqrt x}$是另一种定义：先在$[\delta,1]$上积分，再令$\delta\to0^+$。
+      不管分割多细，都能让$f(\xi_1)\Delta x_1$要多大有多大，黎曼和没有极限。
+
+      微积分里的$\int_0^1\frac{\dd x}{\sqrt x}$是另一种定义。先只在$[\delta,1]$上积分，再看$\delta$趋于$0$时怎样。
     - |
-      任取分割$P$，第一段是$[0,x_1]$。在$(0,x_1]$里挑$\xi_1$足够靠近$0$，使$\frac{1}{\sqrt{\xi_1}}>\frac{N}{x_1}$，黎曼和就大于$N$。所以对每个分割，黎曼和都可以要多大有多大，上和不存在，两种定义都给不出积分。
+      先看黎曼和。任取一个分割，第一段是$[0,x_1]$。任给正数$N$。在$(0,x_1]$里挑$\xi_1$，让它足够靠近$0$，使
 
-      $\int_0^1\frac{\dd x}{\sqrt x}=2$说的是反常积分（improper integral）：$f$在每个$[\delta,1]$上连续（continuous），因而可积（见[哪些函数可积](lesson:math.analysis.integrable-functions)），用牛顿-莱布尼茨公式（Newton-Leibniz formula）算得$\int_\delta^1\frac{\dd x}{\sqrt x}=2-2\sqrt\delta$（见[微积分基本定理的证明](lesson:math.analysis.ftc-proof)），再令$\delta\to0^+$，极限是$2$。这是在黎曼积分之外多取一次极限，见[无界函数的反常积分](lesson:math.calculus.improper-unbounded)。
+      $$
+      \frac1{\sqrt{\xi_1}}>\frac N{x_1} .
+      $$
 
-      所以「有界」是黎曼积分定义的一部分，不是可以省略的细节；无界函数要先截掉坏点附近的一小段，再看截掉的部分缩小时积分有没有极限。
+      这一项就大于$N$。别的项都不小于$0$，所以黎曼和大于$N$。
+
+      所以不管分割多细，黎曼和都可以要多大有多大，不会趋于一个数。第一段上$f$没有上确界，上和也不存在。按黎曼和的定义，按上和、下和的定义，$f$在$[0,1]$上都不可积。
+
+      ${\int_0^1\frac{\dd x}{\sqrt x}=2}$说的是反常积分（improper integral），见[无界函数的反常积分](lesson:math.calculus.improper-unbounded)。它的意思是先截掉$0$附近的一小段。设${0<\delta<1}$，$f$在$[\delta,1]$上连续（continuous），因而可积，见[哪些函数可积](lesson:math.analysis.integrable-functions)。
+
+      $2\sqrt x$的导数是$\frac1{\sqrt x}$。由牛顿-莱布尼茨公式（Newton-Leibniz formula，见[微积分基本定理的证明](lesson:math.analysis.ftc-proof)），
+
+      $$
+      \int_\delta^1\frac{\dd x}{\sqrt x}=2-2\sqrt\delta .
+      $$
+
+      再令${\delta\to0^+}$，得到$2$。
+
+      两种说法并不矛盾，因为说的不是同一件事。前一种说$[0,1]$上的黎曼积分不存在，后一种说$[\delta,1]$上的黎曼积分有极限。
+
+      所以无界的函数要先截掉坏点附近的一小段，再看截掉的部分缩小时，积分有没有极限。极限也可能没有，那时反常积分也不存在。
   reference: |
     含$0$的那段里$f(\xi_1)\Delta x_1$可任意大，黎曼和无界，按定义不可积。$\int_0^1x^{-1/2}\dd x=2$是反常积分：$\lim_{\delta\to0^+}\int_\delta^1=\lim(2-2\sqrt\delta)=2$。

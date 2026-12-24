@@ -231,7 +231,7 @@ glossary:
     en: |
       energy function
     brief: |
-      $h=\sum_jp_j\dot q_j-L$，沿运动$\frac{\mathrm{d}h}{\mathrm{d}t}=-\frac{\partial L}{\partial t}$；$\vb{r}_i$不显含时间时等于机械能。
+      $h=\sum_jp_j\dot q_j-L$。运动满足拉格朗日方程时，$\frac{\mathrm{d}h}{\mathrm{d}t}=-\frac{\partial L}{\partial t}$；$\vb{r}_i$不显含时间、势能不含速度时，它等于机械能。
     definedIn: physics.analytical-mechanics.energy-function
     anchor: def-energy-function
   - id: physics.analytical-mechanics.action

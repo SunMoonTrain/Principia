@@ -53,7 +53,6 @@
 
 - `content/math/analysis/limsup-liminf/lesson.md:42`：锚点段以冒号结尾，后面的编号列表落在卡片外；记在 plan.md:1148（批次 16）
 - `content/math/analysis/subsequences/lesson.md:35`：第一次出现的「逆否形式」没括注 contrapositive；记在 plan.md:1842、1891、1974（批次 25），2461（批次 26）
-- `content/math/analysis/real-construction/problems.yaml:137`：第 7 题第 3 级提示写「只需验证和等价类的选取无关」；改成「和代表元的选取无关」；记在 plan.md:1849、1891、1974（批次 25），2109、2461（批次 26）
 - `content/math/analysis/integrable-functions/problems.yaml:139`：第 7 题第 3 级提示「单调函数的间断点只有可数个」；改成「至多可数个」，同时给本题 `:137` 的整节链接加锚点（`countable-sets#def-countable`）；记在 plan.md:2105、2169、2454、2461（批次 26）
 
 #### 概率论
@@ -64,12 +63,6 @@
 #### 拓扑
 
 - `content/math/topology/connectedness/lesson.md:64`（「区间连通」一块的末段）：`content/math/topology/topological-spaces/problems.yaml:246`（第 8 题参考解答）说 $\R$ 上既开又闭的只有 $\varnothing$、$\R$（「连通性，以后讲」），`connectedness` 因为篇幅没有兑现；可加约 70 字的旁白放在这里，下次改到 `connectedness` 时再定（这一节的字数离 `minutes` × 52 只余 14 字，加了先重数再定 `minutes`，见 plan.md:2871）；记在 plan.md:2900（批次 27）
-
-### 物理
-
-#### 分析力学
-
-- `content/physics/analytical-mechanics/euler-equations/lesson.md:27`：锚点段以冒号结尾，后面的行间公式落在卡片外；记在 plan.md:1148（批次 16）
 
 ## 写代码的待办
 

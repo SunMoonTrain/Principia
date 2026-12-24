@@ -105,7 +105,7 @@ $$
 
 另两个分量同理，所以$\gamma_um\vb u$不变。它的大小随速率严格递增，方向就是速度的方向，所以速度也不变。
 
-$L$也不显含时间$t$。由[能量函数与能量守恒](lesson:physics.analytical-mechanics.energy-function#def-energy-function)，沿着运动
+$L$也不显含时间$t$。由[能量函数与能量守恒](lesson:physics.analytical-mechanics.energy-function#thm-energy-function-conservation)，沿着运动
 
 $$
 \dv{}{t}\Bigl(\vb u\cdot\pdv{L}{\vb u}-L\Bigr)=-\pdv Lt=0 .
