@@ -32,7 +32,7 @@ glossary:
     abbr: |
       gcd
     brief: |
-      整数$a$、$b$不全为$0$时，它们的公因数里最大的一个，记作$\gcd(a,b)$；也叫最大公约数。
+      整数$a$、$b$不全为$0$时，它们的公因数里最大的一个，记作$\gcd(a,b)$；也叫最大公约数。一般的整环里见欧几里得整环与主理想整环。
     definedIn: math.abstract-algebra.divisibility
     anchor: def-gcd
   - id: math.abstract-algebra.euclidean-algorithm
