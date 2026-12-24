@@ -49,7 +49,8 @@ export const verification: Verification = {
       '从 -5000 到 5000 逐个整数代进方程（BigInt），得 4 个根；方程是 4 次的，再用两根之积、平方和核对左边恰好等于四个一次因式之积乘 -1，所以没有别的实数根。另用几何核对：高 36 和 20，面积之和 840，之差 240。',
     p2:
       '30：1 到 4 次的首一多项式，系数取遍 0..29，全部穷举，没有一个合要求；5 次用 x(x-1)(x-2)(x-3)(x-4) 核对。31：d 次首一整系数多项式的 d 阶差分恒等于 d!（用随机的整系数多项式核对过），值全是 31 的倍数时 d! 也得是，最小的 d 是 31；31 次用 x^31-x 对 0..30 逐个核对。',
-    p3: '列出除式的全部 2^11 个倍数，再把收到的串逐位翻一次，看翻哪一位落在里面，核对恰好一位。',
+    p3:
+      '第一个数：列出除式的全部 2^11 个倍数，再把收到的串逐位翻一次，看翻哪一位落在里面，核对恰好一位。后两个数：换了除式再列全部倍数，两个位置各放一个 1 的串落在里面，就是这两位单独出错时余式一样；另用逐位长除求 15 位各自的余式，两种办法核对一致。',
     p4: '穷举 31^3 个次数不超过 2 的多项式当作真的，再穷举由三个报出的值还原的多项式（列表查），留下「还原出 10」的，核对真秘密只有一个值。',
   },
   compute() {
@@ -101,6 +102,20 @@ export const verification: Verification = {
     for (let place = 1; place <= 15; place++)
       if (words.has(parseInt(received, 2) ^ (1 << (15 - place)))) wrong.push(place);
     if (wrong.length !== 1 || words.has(parseInt(received, 2))) throw new Error('p3：出错的位置不是恰好一个');
+    const first3 = wrong[0] as number;
+    const bit = (place: number): number => 1 << (15 - place);
+    const places = Array.from({ length: 15 }, (_unused, i) => i + 1);
+    const otherWords = codewords(0b11111, 11);
+    const twins = places.filter((place) => place !== first3 && otherWords.has(bit(place) ^ bit(first3)));
+    const remainder = (word: number, divisor: number): number => {
+      for (let k = 14; k >= 4; k--) if ((word >> k) & 1) word ^= divisor << (k - 4);
+      return word;
+    };
+    if (remainder(parseInt(received, 2), 0b10011) !== remainder(bit(first3), 0b10011)) throw new Error('p3：长除对不上');
+    const twinsByDivision = places.filter(
+      (place) => place !== first3 && remainder(bit(place), 0b11111) === remainder(bit(first3), 0b11111),
+    );
+    if (twins.length !== 2 || twins.join() !== twinsByDivision.join()) throw new Error('p3：余式相同的位置对不上');
 
     // p4
     const p = 31;
@@ -120,7 +135,7 @@ export const verification: Verification = {
     return {
       p1: { type: 'tuple', value: [roots.length, other] },
       p2: { type: 'tuple', value: [first, second] },
-      p3: { type: 'number', value: wrong[0] as number },
+      p3: { type: 'tuple', value: [first3, ...twins] },
       p4: { type: 'number', value: [...secrets][0] as number },
     };
   },
