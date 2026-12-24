@@ -6,21 +6,27 @@
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { agree, chosen, linear, planar, rk4, rk4Until } from './physics.newtonian-mechanics._nm.ts';
+import { agree, check, chosen, linear, rk4, rk4Until } from './physics.newtonian-mechanics._nm.ts';
 
 export const verification: Verification = {
   lesson: 'physics.newtonian-mechanics.newtons-laws',
   notes: {
-    p1: '|F|/m = 5/1.5；和积分核对：从静止积分 2 s，加速度 = 2|Δr|/t²。',
+    p1: '球静止，两边拉力相等，所以仍是 8 匹；和模拟核对：树当作一端固定的硬弹簧（绳子），球受 n 匹马的拉力、加一点阻尼积到静止，量树那边绳子的拉力，找出它等于 8 匹马的力的 n。',
     p2: '逐条用例子（积分）：A 惯性系里静止的质点，在加速度 (1, 0) 的参考系里 x′ = −t²/2，不是匀速（错）；B 竖直上抛到最高点 v = 0 时合力仍是 mg（错）；C 同样 6 N 作用在 2 kg、3 kg 上，加速度 3、2 m/s²（对）；D 第三定律，两个力相加为零（错）；E 匀速圆周运动积分得加速度 ω²r ≠ 0，合力不为零（对）。',
     p3: 'm_B = m_A·a_A/a_B，m_C = m_B·a_B′/a_C；和动量核对：同一根弹簧推开时两边 m·a 相等，按 A–B、B–C 两对各列一次方程解出 m_B、m_C。',
     p4: 'v = 2 − 1.2t² 为零时 x = 2t − 0.4t³；和积分核对：a = F/m 积分到 v 变号。',
   },
   compute() {
     // p1
-    const formula1 = Math.hypot(3, 4) / 1.5;
-    const s1 = rk4(planar(() => [3 / 1.5, 4 / 1.5]), [0, 0, 0, 0], 0, 2, 200);
-    const p1 = agree((2 * Math.hypot(s1[0], s1[1])) / 4, formula1, 'p1 加速度', 1e-12);
+    const formula1 = 8;
+    // 每匹马的力取 1，球的质量取 1，树那边的绳子当作劲度 400 的弹簧，阻尼 20，积到静止
+    const treeForce = (n: number) => {
+      const s = rk4(linear((_t, x, v) => n - 400 * x - 20 * v), [0, 0], 0, 5, 5000);
+      return 400 * s[0];
+    };
+    const n1 = [...Array(16).keys()].map((i) => i + 1).filter((n) => Math.abs(treeForce(n) - 8) < 1e-6);
+    check(n1.length === 1, 'p1 只有一个匹数');
+    const p1 = agree(n1[0], formula1, 'p1 匹数', 1e-12);
 
     // p2
     const xPrime = (t: number) => 0 - 0.5 * 1 * t * t;

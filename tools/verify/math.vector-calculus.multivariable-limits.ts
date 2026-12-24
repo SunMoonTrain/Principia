@@ -21,7 +21,7 @@ export const verification: Verification = {
   notes: {
     p1: '从 20 个随机方向、以越来越小的距离逼近 (1,2)，函数值的离散程度趋于 0，取距离 1e-8 时的平均值。',
     p2: '每个函数在半径 1e-3、1e-5 的圆上各取 3600 个点，和 x 轴上很近处的值比较最大偏差；偏差趋于 0 才算极限存在。',
-    p3: '沿 x = 2y² 取 y = 10⁻²…10⁻⁶ 逐个代入，看数值趋于什么。',
+    p3: '在半径 0.001 的圆上走 200 万步，累加每一步的正的升高；再在圆上找出全部局部最高、最低点，按次序把谷到峰的高差相加，两者一致。',
     p4: '在半径 1e-4 的圆上取 3600 个点，f 的值都相同（离散程度小于 1e-6），这个值就是使 f 连续的 c。',
   },
   compute() {
@@ -49,10 +49,25 @@ export const verification: Verification = {
     const p2 = options.flatMap((f, k) => (limitAtOrigin(f) !== null ? [k + 1] : []));
 
     // p3
-    const f3 = (x: number, y: number): number => (x * y * y) / (x * x + y ** 4);
-    const along = [1e-2, 1e-3, 1e-4, 1e-5, 1e-6].map((y) => f3(2 * y * y, y));
-    if (Math.abs(along[4] - along[3]) > 1e-9) throw new Error('p3：沿曲线不收敛');
-    const p3 = along[4];
+    const f3 = (th: number): number => {
+      const x = 1e-3 * Math.cos(th);
+      const y = 1e-3 * Math.sin(th);
+      return (3 * x * x + 8 * x * y - 3 * y * y) / (x * x + y * y);
+    };
+    const steps = 2_000_000;
+    let p3 = 0;
+    for (let k = 0; k < steps; k++) p3 += Math.max(0, f3((2 * Math.PI * (k + 1)) / steps) - f3((2 * Math.PI * k) / steps));
+    // 另一种：找极值点。3600 个点里比两边都高（低）的，用抛物线插值求出峰（谷）的高度。
+    const h3 = Array.from({ length: 3600 }, (_, k) => f3((2 * Math.PI * k) / 3600));
+    const peak = (k: number): number => {
+      const [a, b, c] = [h3[(k + 3599) % 3600], h3[k], h3[(k + 1) % 3600]];
+      return b - (c - a) ** 2 / (8 * (a - 2 * b + c));
+    };
+    const tops = h3.flatMap((v, k) => (v > h3[(k + 3599) % 3600] && v >= h3[(k + 1) % 3600] ? [peak(k)] : []));
+    const bottoms = h3.flatMap((v, k) => (v < h3[(k + 3599) % 3600] && v <= h3[(k + 1) % 3600] ? [peak(k)] : []));
+    if (tops.length !== bottoms.length) throw new Error('p3：峰和谷的个数不同');
+    const climb = tops.reduce((s, v) => s + v, 0) - bottoms.reduce((s, v) => s + v, 0);
+    if (Math.abs(climb - p3) > 1e-6) throw new Error('p3：两种算法不一致');
 
     // p4
     const f4: Fn = ([x, y]) => (x * x + y * y) / (Math.sqrt(x * x + y * y + 1) - 1);

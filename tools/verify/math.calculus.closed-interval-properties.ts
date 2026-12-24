@@ -9,7 +9,7 @@ export const verification: Verification = {
   lesson: 'math.calculus.closed-interval-properties',
   notes: {
     p1: '零点定理能断定有根，要求区间两端的函数值异号：逐个区间算端点值。另用求根核对这个三次方程的三个实根确实各落在选出的区间里。',
-    p2: '照题意做两步二分：算中点的函数值，留下两端异号的那一半。',
+    p2: '两种办法。一、时间当连续的：一眼把长 T 的一段切成两截，最坏剩下至少 T/2，切正中间正好剩 T/2；从 86400 秒一直折半到不超过 1 秒，数次数。二、把一天切成 86400 个 1 秒的小格，W(m) 是在 m 格里定出一格最坏要看的眼数，W(m) = 1 + min max(W(k), W(m − k))：m ≤ 2000 时试遍所有切点，核对它等于对半切的结果，再用对半切算 W(86400)。',
     p3: '「能断定」要对所有满足条件的连续函数成立：取四个检验函数 2 − 2x、2 − 2x ± 5 sin(πx/3)、2 − 2x + 3 sin(2πx/3)（都满足 f(0) = 2、f(3) = −4），对 [−20, 20] 里每个整数 c 在开区间 (0, 3) 内求 f(x) = c 的根，数出四个函数都有根的 c；它们都在 (−4, 2) 里，介值定理保证 (−4, 2) 里的 c 对任何这样的 f 都有解。',
     p4: '在 [−3, 3] 上取 600001 个格点求最小、最大值；最小值在 [−2, 1] 上取到，最大值在端点取到，格点包含这些点。',
   },
@@ -20,14 +20,17 @@ export const verification: Verification = {
     const roots = rootsOf(f1, -10, 10, 4001);
     if (roots.length !== 3 || !roots.every((r) => p1.some((i) => intervals[i - 1][0] < r && r < intervals[i - 1][1]))) throw new Error('p1：根和区间对不上');
 
-    const g = (x: number): number => x * x - 3;
-    let [lo, hi] = [1, 2];
-    for (let step = 0; step < 2; step++) {
-      const m = (lo + hi) / 2;
-      if (g(lo) * g(m) < 0) hi = m;
-      else lo = m;
+    let p2 = 0;
+    for (let left = 24 * 3600; left > 1; left /= 2) p2++;
+    const halving = (m: number): number => (m <= 1 ? 0 : 1 + halving(Math.ceil(m / 2)));
+    const W = [0, 0];
+    for (let m = 2; m <= 2000; m++) {
+      let best = Infinity;
+      for (let k = 1; k < m; k++) best = Math.min(best, 1 + Math.max(W[k], W[m - k]));
+      W.push(best);
+      if (best !== halving(m)) throw new Error(`p2：${m} 格时对半切不是最好的`);
     }
-    const p2 = [lo, hi];
+    if (halving(86400) !== p2) throw new Error('p2：两种办法不一致');
 
     const tests: ((x: number) => number)[] = [
       (x) => 2 - 2 * x,
@@ -54,7 +57,7 @@ export const verification: Verification = {
 
     return {
       p1: { type: 'choice', value: p1 },
-      p2: { type: 'tuple', value: p2 },
+      p2: { type: 'number', value: p2 },
       p3: { type: 'number', value: p3 },
       p4: { type: 'tuple', value: p4 },
     };

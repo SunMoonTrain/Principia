@@ -88,7 +88,7 @@ $$
 
 即使带到$100\,\mathrm{nC}$，多出来的电子也不到梳子里全部电子的一万亿分之一。电力本来就比引力强得多，强多少见第 1 题。所以只多出这么一点电荷，梳子就拉得过整个地球。
 
-边界情况：定律里有两个条件，静止和点电荷。带电体不能看成点电荷时，要把它分成许多小块，再把各块的力加起来（见[连续分布电荷的电场](lesson:physics.electromagnetism.continuous-charge)）。电荷动起来会怎样，见第 8 题。
+边界情况：定律里有两个条件，静止和点电荷。带电体不能看成点电荷时，要把它分成许多小块，再把各块的力加起来（见[连续分布电荷的电场](lesson:physics.electromagnetism.continuous-charge)）。电荷动起来会怎样，见[磁场与洛伦兹力](lesson:physics.electromagnetism.lorentz-force)。
 
 平方反比这一点，检验得一次比一次精确。卡文迪什估计，指数和$2$相差超过$\frac{1}{50}$，就会被他察觉。1877 年，麦卡利斯特（Donald MacAlister）用麦克斯韦（James Clerk Maxwell）设计的装置重做这个实验，把界缩小到$\frac{1}{21600}$。
 
@@ -172,4 +172,4 @@ $Q$离电荷小的那个近一些，近的距离正好补上电荷的差别。�
 - 「:term[电荷]{id="physics.electromagnetism.electric-charge"}大的那个受力大。」两个:term[点电荷]{id="physics.electromagnetism.point-charge"}受的力大小相等、方向相反，和它们各自的电荷大小无关（牛顿第三定律）。
 - 「不带电的物体不受电力。」带电的梳子能吸起碎纸屑。纸里的电荷被推开一点，靠近梳子的一侧带上异号电荷，离得近，吸引就比排斥强（见[电偶极子](lesson:physics.electromagnetism.electric-dipole)）。
 - 「两个带电小球之间的力，总可以拿球心距离代进:term[库仑定律]{id="physics.electromagnetism.coulomb-law"}。」两球离得远时没有问题，靠得很近时要看电荷怎样分布。在球面上分布得均匀，代球心距离仍旧对（见[连续分布电荷的电场](lesson:physics.electromagnetism.continuous-charge)第 6 题）。不均匀时，一般就不对了（见第 8 题）。
-- 「库仑定律管一切带电体之间的力。」它只管静止的点电荷。不是点电荷时要分成小块来加，电荷在动时要另外考虑（见第 8 题）。
+- 「库仑定律管一切带电体之间的力。」它只管静止的点电荷。不是点电荷时要分成小块来加，电荷在动时要另外考虑。

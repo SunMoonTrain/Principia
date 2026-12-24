@@ -3,7 +3,7 @@
 // 单独运行：npx tsx tools/verify/math.complex-analysis.complex-exponential.ts
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { Complex, cx, derivativeT, integrateC, partialSumsC } from './math.complex-analysis._complex.ts';
+import { Complex, cx, derivativeT, partialSumsC } from './math.complex-analysis._complex.ts';
 
 /** e^z 直接用级数 ∑zⁿ/n! 算（加到 120 项，项递推），不用 e^x(cos y + i sin y)。 */
 function expSeries(z: Complex): Complex {
@@ -18,12 +18,47 @@ function expSeries(z: Complex): Complex {
   )[0];
 }
 
+/** 四只虫追逐：每只以单位速率正对下一只，直接模拟到第一只绕中心转满一圈，返回原来的边长除以这时的边长。 */
+function chaseRatio(): number {
+  const velocity = (p: Complex[]) =>
+    p.map((z, k) => {
+      const d = p[(k + 1) % 4].sub(z);
+      return d.scale(1 / d.abs());
+    });
+  const move = (p: Complex[], v: Complex[], h: number) => p.map((z, k) => z.add(v[k].scale(h)));
+  const step = (p: Complex[], h: number) => {
+    const k1 = velocity(p);
+    const k2 = velocity(move(p, k1, h / 2));
+    const k3 = velocity(move(p, k2, h / 2));
+    const k4 = velocity(move(p, k3, h));
+    return p.map((z, k) => z.add(k1[k].add(k2[k].scale(2)).add(k3[k].scale(2)).add(k4[k]).scale(h / 6)));
+  };
+  const side = (p: Complex[]) => p[1].sub(p[0]).abs();
+  let p = [cx(1, 1), cx(-1, 1), cx(-1, -1), cx(1, -1)];
+  const side0 = side(p);
+  let turned = 0;
+  let shrink = 1;
+  while (2 * Math.PI - turned > 1e-13) {
+    const next = step(p, (shrink * side(p)) / 2000);
+    const d = next[0].div(p[0]).arg();
+    const left = 2 * Math.PI - turned;
+    if (d > left) {
+      // 会转过头：把步长按剩下的角缩小，重走这一步
+      shrink *= left / d;
+      continue;
+    }
+    turned += d;
+    p = next;
+  }
+  return side0 / side(p);
+}
+
 export const verification: Verification = {
   lesson: 'math.complex-analysis.complex-exponential',
   notes: {
     p1: '级数 ∑zⁿ/n! 直接加到 120 项（项递推），不用 e^x(cos y + i sin y)。',
     p2: '四个等式两边都用级数算，差不到 10⁻¹⁰ 的算成立；C 在 z = 0.7 − 1.3i 处比。',
-    p3: '实部、虚部分别做数值积分（integrateC），不用原函数。',
+    p3: '四只虫都用单位速率、正对下一只，逐步数值积分（四阶龙格-库塔，步长和间距成正比），累计第一只虫绕中心的转角，到 2π 时取边长之比；再用 e^z 的级数算 |e^{(−1+i)2π}| 的倒数核对。',
     p4: '数值求 y = e^{(−1+2i)t} 在 t = 0 处的一阶、二阶导数（derivativeT 套两层），y″ + ay′ + by = 0 的实部、虚部是关于 a、b 的两个实方程，解出 a、b；再在 t = 0.8 处核对。',
   },
   compute() {
@@ -38,7 +73,8 @@ export const verification: Verification = {
     ];
     const p2 = checks.map((ok, i) => (ok ? i + 1 : 0)).filter((i) => i > 0);
 
-    const p3 = integrateC((t) => expSeries(cx(0, t)), 0, Math.PI / 2);
+    const p3 = chaseRatio();
+    if (Math.abs(p3 * expSeries(cx(-1, 1).scale(2 * Math.PI)).abs() - 1) > 1e-8) throw new Error('p3：两种算法不一致');
 
     const lam = cx(-1, 2);
     const y = (t: number) => expSeries(lam.scale(t));
@@ -57,7 +93,7 @@ export const verification: Verification = {
     return {
       p1: { type: 'tuple', value: [p1.re, p1.im] },
       p2: { type: 'choice', value: p2 },
-      p3: { type: 'tuple', value: [p3.re, p3.im] },
+      p3: { type: 'number', value: p3 },
       p4: { type: 'tuple', value: p4 },
     };
   },

@@ -50,7 +50,7 @@ export const verification: Verification = {
     p3:
       'α + β 按定义是 {p + q : p ∈ α, q ∈ β}：r 属于它，当且仅当有 p ∈ α 使 r − p ∈ β。' +
       '对每个选项，在分母为 10⁴ 的有理数 p 里找这样的 p（精确的整数比较）。',
-    p4: 'γ = sup A 是 A 里所有分割的并：k/100 属于 γ，当且仅当有满足 r² < 3 的有理数 r > k/100；在分母为 10⁶ 的 r 里找，k 从 300 往下找第一个属于的。',
+    p4: '办法一：交集里的 p 就是「族里没有 r ≤ p」的有理数，写成精确的判断，再照 p1 按定义检查是不是戴德金分割。办法二：把每一族列出来（分母到 10⁵），求出其中最小的 r，看分母不超过 60 的有理数里有没有比每个 r 都小、又和最小的 r 只差不到 10⁻⁴ 的，有就是最大元；一个比每个 r 都小的也没有，就是空集。两种办法结果相同。',
   },
   compute() {
     // p1
@@ -88,23 +88,45 @@ export const verification: Verification = {
       if (inSum(n, d)) p3.push(i + 1);
     });
 
-    // p4：k/100 ∈ γ ⟺ 有有理数 r > k/100，r² < 3
-    const R = 1_000_000;
-    const inGamma = (k: number): boolean => {
-      for (let a = (k * R) / 100 + 1; a <= 2 * R; a++) {
-        if (a * a < 3 * R * R) return true;
-        if (a > 0 && a * a >= 3 * R * R) break;
-      }
-      return false;
-    };
-    let k4 = 300;
-    while (!inGamma(k4)) k4--;
+    // p4 办法一：p = a/b 属于交集 ⟺ 族里没有 r ≤ p
+    const intersections: RationalSet[] = [
+      () => false, // 总有 −n ≤ p
+      (a, b) => !(a > 0n && a * a > 9n * b * b), // 平方大于 9 的正数自己就在族里；别的数比族里每一个都小
+      (a, b) => !(a > b), // 有 n 使 1 + 1/n ≤ p ⟺ p > 1
+      (a, b) => a * 100n < 101n * b, // 最小的是 101/100
+      (a, b) => !(a > 0n && a * a > 2n * b * b),
+    ];
+    const p4 = intersections.flatMap((s, i) => (isCut(s) ? [i + 1] : []));
+    // p4 办法二：列出各族（分母 10⁵），取最小的 r
+    const G = 100_000;
+    const grid = Array.from({ length: 6 * G }, (_, i) => i + 1);
+    const naturals = grid.slice(0, G);
+    const least = (xs: number[]): number => xs.reduce((m, x) => Math.min(m, x), Infinity);
+    const families = [
+      least(naturals.map((n) => -n)),
+      least(grid.filter((j) => j * j > 9 * G * G)) / G,
+      least(naturals.map((n) => 1 + 1 / n)),
+      least(naturals.slice(0, 100).map((n) => 1 + 1 / n)),
+      least(grid.filter((j) => j * j > 2 * G * G)) / G,
+    ];
+    const bySearch = families.flatMap((m, i) => {
+      let count = 0;
+      let hasMax = false;
+      for (let b = 1; b <= 60; b++)
+        for (let a = -6 * b; a <= 6 * b; a++)
+          if (a / b < m) {
+            count++;
+            if (m - a / b < 1e-4) hasMax = true;
+          }
+      return count > 0 && !hasMax ? [i + 1] : [];
+    });
+    if (bySearch.join() !== p4.join()) throw new Error('p4：两种办法结果不同');
 
     return {
       p1: { type: 'choice', value: p1 },
       p2: { type: 'number', value: k2 / 10 },
       p3: { type: 'choice', value: p3 },
-      p4: { type: 'number', value: k4 / 100 },
+      p4: { type: 'choice', value: p4 },
     };
   },
 };

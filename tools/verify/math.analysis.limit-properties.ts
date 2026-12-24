@@ -7,13 +7,10 @@ import { runVerification, type Verification } from './lib.ts';
 
 const M = 1_000_000;
 
-/** 前 M 项里最后一个「不满足」的 n（都满足时为 0）；后一半里还有不满足的就报错，说明尾部还没稳定。 */
-function lastFailure(fails: (n: number) => boolean): number {
-  let last = 0;
-  for (let n = 1; n <= M; n++) if (fails(n)) last = n;
-  if (last > M / 2) throw new Error('后一半里还有不满足的项，增大 M');
-  return last;
-}
+/** 有理数，写成 [分子, 分母]，分母是正数。 */
+type Rational = [bigint, bigint];
+const gcd = (a: bigint, b: bigint): bigint => (b === 0n ? (a < 0n ? -a : a) : gcd(b, a % b));
+const reduce = ([a, b]: Rational): Rational => [a / gcd(a, b), b / gcd(a, b)];
 
 /** Richardson 外推：a_n = L + c₁/n + c₂/n² + … 时，用 a(n₀)、a(2n₀)、a(4n₀)… 逐级消去 1/n 的各次项。 */
 function richardson(a: (n: number) => number, n0 = 1000, levels = 5): number {
@@ -25,80 +22,72 @@ function richardson(a: (n: number) => number, n0 = 1000, levels = 5): number {
   return row[0];
 }
 
-/** 尾部振幅：n ∈ [m, 2m] 上 a_n 的最大值减最小值。 */
-function spread(a: (n: number) => number, m: number): number {
-  let max = -Infinity;
-  let min = Infinity;
-  for (let n = m; n <= 2 * m; n++) {
-    const v = a(n);
-    if (v > max) max = v;
-    if (v < min) min = v;
-  }
-  return max - min;
-}
-
-/** 收敛时返回极限（取到 10⁻⁴），不收敛返回 null。收敛的判法：m 从 10³ 到 10⁶，尾部振幅一路缩小（或一直是 0）到 10⁻² 以下。 */
-function limitOf(a: (n: number) => number): number | null {
-  const s = [1e3, 1e4, 1e5, 1e6].map((m) => spread(a, m));
-  if (!(s.every((v, i) => i === 0 || v < s[i - 1] || v === 0) && s[s.length - 1] < 1e-2)) return null;
-  return Math.round(a(1e8) * 1e4) / 1e4 + 0; // + 0 把 −0 变成 0
-}
-
-/** 有界：前 10⁶ 项的 |a_n| 最大值，比前 10³ 项的最大值大不到一倍。 */
-function bounded(a: (n: number) => number): boolean {
-  let small = 0;
-  let large = 0;
-  for (let n = 1; n <= 1e6; n++) {
-    const v = Math.abs(a(n));
-    if (n <= 1e3) small = Math.max(small, v);
-    large = Math.max(large, v);
-  }
-  return large <= 2 * small;
-}
-
-const sign = (n: number): number => (n % 2 === 0 ? 1 : -1);
-
 export const verification: Verification = {
   lesson: 'math.analysis.limit-properties',
   notes: {
-    p1: '在 10 条检验数列（1/n、−1/n、(−1)ⁿ、(−1)ⁿ/n、n、1+1/n、−1+1/n、−2+(−1)ⁿ/n、sin n、常数 3）里逐条找反例，找不到反例的说法算对。',
-    p2: '逐项用整数精确比较 2n − 9 > n（即 a_n > 1），取前 100 万项里最后一个不满足的 n。',
+    p1: '办法一：在 8 条收敛数列（用有理数精确写出）里，找满足线索、第 300 到 400 项却还在变的，找到了就说明线索不够。办法二：看线索允许的取值里，不同的两个数能不能在极限附近任意靠近，不能就足够。两种办法结果相同。',
+    p2: '办法一：对 n = 1, 2, …，把 a_n 的候选值按 10⁻⁵ 的步长从 2 扫到 2.01，用整数判断有没有一个让两个保证都成立，第一个找不到的 n 就是答案。办法二：两个开区间 (2 − 5/n, 2 + 5/n)、(2.01 − 5/n, 2.01 + 5/n) 有公共部分当且仅当 2.01 − 5/n < 2 + 5/n。',
     p3: '算前 100 万项的 |a_n| 最大值，确认它出现在最前面，而且后面的项都在 (−1, 1) 里、单调增向 1。',
     p4: '对上下两个界分别做 Richardson 外推求极限，两者相等，a_n 被夹在中间，所以极限就是它。',
   },
   compute() {
-    // p1：四种说法，各自在检验数列里找反例
-    const sequences: ((n: number) => number)[] = [
-      (n) => 1 / n,
-      (n) => -1 / n,
-      sign,
-      (n) => sign(n) / n,
-      (n) => n,
-      (n) => 1 + 1 / n,
-      (n) => -1 + 1 / n,
-      (n) => -2 + sign(n) / n,
-      (n) => Math.sin(n),
-      () => 3,
+    // p1 办法一：收敛数列（通项、极限），逐条线索找反例
+    const T = 400;
+    const sequences: { a: (n: number) => Rational; L: Rational }[] = [
+      { a: (n) => [1n, 10n ** BigInt(n)], L: [0n, 1n] },
+      { a: (n) => (n % 2 === 1 ? [1n, 1n] : [BigInt(n / 2 + 1), BigInt(n / 2)]), L: [1n, 1n] }, // 1, 2, 1, 3/2, 1, 4/3, …
+      { a: (n) => [1n, BigInt(n)], L: [0n, 1n] },
+      { a: () => [3n, 1n], L: [3n, 1n] },
+      { a: (n) => [BigInt(Math.min(n, 50)), 1n], L: [50n, 1n] },
+      { a: (n) => [BigInt(7 + Math.floor(20 / n)), 1n], L: [7n, 1n] },
+      { a: (n) => [1n, BigInt(Math.min(n, 100))], L: [1n, 100n] },
+      { a: (n) => [BigInt(n), BigInt(n + 1)], L: [1n, 1n] },
     ];
-    const samples = sequences.map((a) => {
-      let allPositive = true;
-      let lastNonNegative = 0;
-      for (let n = 1; n <= 1e5; n++) {
-        if (!(a(n) > 0)) allPositive = false;
-        if (!(a(n) < 0)) lastNonNegative = n;
-      }
-      return { limit: limitOf(a), bounded: bounded(a), allPositive, eventuallyNegative: lastNonNegative <= 1e4 };
+    const key = (r: Rational): string => reduce(r).join('/');
+    const clues: ((v: Rational[], L: Rational) => boolean)[] = [
+      (v) =>
+        v.every((r) => {
+          let b = reduce(r)[1];
+          while (b % 2n === 0n) b /= 2n;
+          while (b % 5n === 0n) b /= 5n;
+          return b === 1n;
+        }),
+      (v, L) => v.every((r, i) => i === 0 || key(r) === key(L) || key(v[i - 1]) === key(L)),
+      (v) => v.every((r) => reduce(r)[0] === 1n),
+      (v) => v.every((r) => reduce(r)[1] === 1n),
+      (v) => new Set(v.map(key)).size <= 100,
+    ];
+    const samples = sequences.map(({ a, L }) => {
+      const v = Array.from({ length: T }, (_, i) => a(i + 1));
+      return { v, L, settled: new Set(v.slice(300).map(key)).size === 1 };
     });
-    const claims: ((s: (typeof samples)[number]) => boolean)[] = [
-      (s) => !s.bounded || s.limit !== null, // A：有界 ⇒ 收敛
-      (s) => s.limit === null || s.bounded, // B：收敛 ⇒ 有界
-      (s) => !(s.allPositive && s.limit !== null) || s.limit > 0, // C：各项为正且收敛 ⇒ 极限为正
-      (s) => !(s.limit !== null && s.limit < 0) || s.eventuallyNegative, // D：极限为负 ⇒ 从某项起为负
+    const p1 = clues.flatMap((c, i) => (samples.every((s) => !c(s.v, s.L) || s.settled) ? [i + 1] : []));
+    // p1 办法二：线索允许的取值里，不同两数的最小距离（E 随机取 100 个数，B 只管住一半的项，另一半随便取）
+    const minGap = (xs: number[]): number => {
+      const s = [...xs].sort((x, y) => x - y);
+      return Math.min(...s.slice(1).map((x, i) => x - s[i]));
+    };
+    const allowed: number[][] = [
+      [1e-6, 1e-7, 1e-8],
+      [1, 1 + 1e-7],
+      [1 / 1e5, 1 / (1e5 + 1)],
+      Array.from({ length: 2001 }, (_, i) => i - 1000),
+      Array.from({ length: 100 }, (_, i) => Math.sin(i + 1)),
     ];
-    const p1 = claims.flatMap((c, i) => (samples.every(c) ? [i + 1] : []));
+    const bySeparation = allowed.flatMap((xs, i) => (minGap(xs) > 1e-6 ? [i + 1] : []));
+    if (bySeparation.join() !== p1.join()) throw new Error('p1：两种办法结果不同');
 
-    // p2：a_n = 2 − 9/n，从哪一项以后都 > 1
-    const p2 = lastFailure((n) => !(2 * n - 9 > n));
+    // p2 办法一：a_n = 2 + j/100000，两个保证是 |j|/100000 < 5/n、|j − 1000|/100000 < 5/n
+    const bothHold = (n: number): boolean => {
+      for (let j = 0; j <= 1000; j++) if (j * n < 500_000 && (1000 - j) * n < 500_000) return true;
+      return false;
+    };
+    let p2 = 1;
+    while (bothHold(p2)) p2++;
+    // p2 办法二：2.01 − 5/n < 2 + 5/n，乘 100n 得 n < 1000
+    let n2 = 1;
+    while (201 * n2 - 500 < 200 * n2 + 500) n2++;
+    if (n2 !== p2) throw new Error('p2：两种办法结果不同');
 
     // p3：a_n = (n² − 6n)/(n² + 1)，求 sup |a_n|
     const a3 = (n: number): number => (n * n - 6 * n) / (n * n + 1);

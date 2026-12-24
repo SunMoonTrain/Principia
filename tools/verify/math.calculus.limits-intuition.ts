@@ -29,15 +29,26 @@ function someDeltaWorks(f: (x: number) => number): boolean {
 export const verification: Verification = {
   lesson: 'math.calculus.limits-intuition',
   notes: {
-    p1: '按分段式子写出 f（x = 2 处取 7），在 2 的两侧分别看去心邻域里的振幅并外推单侧极限，两侧一致就是极限。',
+    p1: '两种办法。一、照题面的分段税法写出 g(x) = x − 税，在 36000 的两侧数值外推单侧极限。二、不用极限，只用整数的分：每一侧取两个整数元的奖金，算出到手多少分，按直线推到 36000 元处。两种结果要一致，再核对两侧不相等。',
     p2: '逐条在检验例子上找反例：A 用 x + 3 和「x ≠ 2 时为 0、f(2) = 5」；B 用 x + 3、5 + (x − 2)sin(1/(x − 2))、5 + |x − 2|，都令 f(2) = 7；C 用 x + 3、1/(x − 2)、sgn(x − 2) 三对，每对在 x = 2 处取不同的值；D 用 x + 3、5 + 10(x − 2)、5 + (x − 2)sin(1/(x − 2))、5 + 100(x − 2)²，找让去心邻域里函数值都在 (4.9, 5.1) 内的 δ；E 用 x + 3 + sin(10π/(2 − x)) 和 x + 3 + 100(x − 1.9)(x − 1.99)(x − 1.999)，三个给定的值都对得上，左极限却不存在或等于 5.0001。',
     p3: '在 −2 的两侧外推 (x³ + 8)/(x + 2) 的单侧极限。',
     p4: '照题意算 ±0.1、±0.01、±0.001 处的值：±0.001 两处的值夹住极限，四舍五入到三位小数都是同一个数，所以三位小数定得下来；再外推求出极限的精确值来比对（三位小数由题目的容差接住）。',
   },
   compute() {
     // p1
-    const f1 = (x: number): number => (x < 2 ? 2 * x + 1 : x === 2 ? 7 : x * x + 1);
-    const p1 = limitAt(f1, 2)!;
+    const g1 = (x: number): number => x - (x <= 36000 ? 0.03 * x : 0.1 * x - 210);
+    const side1 = ([-1, 1] as const).map((s) => {
+      // 换成以万元为单位再外推：oneSided 把大于 1000、又一路增大的值当成无穷大
+      const r = oneSided((u) => g1(1e4 * u) / 1e4, 3.6, s);
+      if (r.kind !== 'finite') throw new Error('p1：单侧极限不是有限数');
+      return roundTo(1e4 * r.value, 3);
+    });
+    // 单位换成分，全用整数：奖金 b 元，到手 100b − 3b 分，或 100b − (10b − 21000) 分
+    const cents = (b: number): number => 100 * b - (b <= 36000 ? 3 * b : 10 * b - 21000);
+    const byLine = [[35000, 35500], [36500, 37000]].map(([b1, b2]) => (cents(b1) + ((cents(b2) - cents(b1)) / (b2 - b1)) * (36000 - b1)) / 100);
+    if (side1.some((v, i) => v !== byLine[i])) throw new Error(`p1：两种办法不一致：${side1} 和 ${byLine}`);
+    if (side1[0] === side1[1]) throw new Error('p1：两侧相等，和解答说的不符');
+    const p1 = side1;
 
     // p2
     const p2: number[] = [];
@@ -96,7 +107,7 @@ export const verification: Verification = {
     const p4 = L;
 
     return {
-      p1: { type: 'number', value: p1 },
+      p1: { type: 'tuple', value: p1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: p3 },
       p4: { type: 'number', value: p4 },

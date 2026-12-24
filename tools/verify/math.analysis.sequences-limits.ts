@@ -15,17 +15,34 @@ function lastFailure(fails: (n: number) => boolean): number {
   return last;
 }
 
-// p2 用：在几条已知收敛与否的数列上检验一种说法。窗口：「存在 N」在 N ≤ 10⁴ 里找，「n > N 时都…」查到 n = 10⁵。
-const EPS = [0.5, 0.1, 0.01, 0.001];
-const N_MAX = 10_000;
-const TAIL = 100_000;
-
-/** 窗口里最后一个不满足 |a_n − L| < ε 的 n。 */
-function lastOutside(a: (n: number) => number, L: number, eps: number): number {
-  let last = 0;
-  for (let n = 1; n <= TAIL; n++) if (!(Math.abs(a(n) - L) < eps)) last = n;
-  return last;
-}
+/** p2：1/n 的五种改法，返回新数列的第 n 项。C 用两种具体的打乱次序来代表。 */
+const isqrt = (n: number): number => Math.floor(Math.sqrt(n));
+const block = (n: number): number => 2 ** Math.floor(Math.log2(n));
+const changed: ((n: number) => number)[][] = [
+  [(n) => 1 / n + 1e-8],
+  [(n) => (/^10*$/.test(String(n)) ? 1 : 1 / n)],
+  [
+    // 每一段 [2^j, 2^(j+1)) 里倒过来排
+    (n) => 1 / (3 * block(n) - 1 - n),
+    // 奇数分母的项推迟到第 1、4、9、16… 位，偶数分母的项依次填其余的位置
+    (n) => (isqrt(n) ** 2 === n ? 1 / (2 * isqrt(n) - 1) : 1 / (2 * (n - isqrt(n)))),
+  ],
+  [
+    (n) => {
+      let s = 0;
+      for (let k = n; k < 2 * n; k++) s += 1 / k;
+      return s;
+    },
+  ],
+  [
+    // 前 k 个数一共抄了 10 + 10² + … + 10^k 遍
+    (n) => {
+      let k = 1;
+      for (let end = 10; end < n; end += 10 ** k) k++;
+      return 1 / k;
+    },
+  ],
+];
 
 /** 尾部振幅：n ∈ [m, 2m] 上 a_n 的最大值减最小值。 */
 function spread(a: (n: number) => number, m: number): number {
@@ -51,7 +68,7 @@ export const verification: Verification = {
   lesson: 'math.analysis.sequences-limits',
   notes: {
     p1: '逐项用整数精确比较 100·|2n − 2(n+1)| < n+1（即 |a_n − 2| < 1/100），取前 100 万项里最后一个不满足的 n。',
-    p2: '把四种说法放到 7 条已知收敛与否的数列上检验（1/n、0、(−1)ⁿ、1+1/n 配 L=0 和 L=1、(−1)ⁿ/n、sin n），和「lim a_n = L」处处一致的才算等价。',
+    p2: '办法一：数前 H 项里不小于 ε 的有几项，H 增大时不再增加就是只有有限项。办法二：对 C、E 写出 N(ε)，核对它后面的项都小于 ε；对 A、B、D 写出固定的距离 δ 和一串越来越靠后的位置，核对那里的项都不小于 δ。两种办法结果相同。',
     p3: 'L：分子有理化后在 n = 10³⁰ 处算（约 5×10⁻¹⁶），取到 10⁻⁹ 得 0；N：前 100 万项里最后一个 |a_n − L| ≥ 0.1 的 n。',
     p4: '看 n ∈ [m, 2m] 上的振幅，m 从 10³ 到 10⁶ 一路缩小到 10⁻² 以下的算收敛。',
   },
@@ -59,35 +76,37 @@ export const verification: Verification = {
     // p1：a_n = 2n/(n+1)，ε = 0.01
     const p1 = lastFailure((n) => !(100 * Math.abs(2 * n - 2 * (n + 1)) < n + 1));
 
-    // p2：每条检验数列配一个 L，truth 是「lim a_n = L」的真假（按数列本身判断）
-    const cases: { a: (n: number) => number; L: number; truth: boolean }[] = [
-      { a: (n) => 1 / n, L: 0, truth: true },
-      { a: () => 0, L: 0, truth: true },
-      { a: sign, L: 1, truth: false },
-      { a: (n) => 1 + 1 / n, L: 0, truth: false },
-      { a: (n) => 1 + 1 / n, L: 1, truth: true },
-      { a: (n) => sign(n) / n, L: 0, truth: true },
-      { a: (n) => Math.sin(n), L: 0, truth: false },
-    ];
-    const statements: ((a: (n: number) => number, L: number) => boolean)[] = [
-      // A：任给 ε 都有 N
-      (a, L) => EPS.every((eps) => lastOutside(a, L, eps) <= N_MAX),
-      // B：一个 N 对所有 ε 都行，等价于 n > N 时 a_n = L（|x| < ε 对所有 ε > 0 成立当且仅当 x = 0）
-      (a, L) => {
-        let last = 0;
-        for (let n = 1; n <= TAIL; n++) if (a(n) !== L) last = n;
-        return last <= N_MAX;
-      },
-      // C：任给 ε 都有无穷多个 n 落在里面：用「窗口后一半里还有」近似「无穷多」
-      (a, L) =>
-        EPS.every((eps) => {
-          for (let n = TAIL / 2 + 1; n <= TAIL; n++) if (Math.abs(a(n) - L) < eps) return true;
-          return false;
-        }),
-      // D：把 ε 换成 2ε
-      (a, L) => EPS.every((eps) => lastOutside(a, L, 2 * eps) <= N_MAX),
-    ];
-    const p2 = statements.flatMap((s, i) => (cases.every((c) => s(c.a, c.L) === c.truth) ? [i + 1] : []));
+    // p2 办法一：不小于 ε 的项数，在前 H 项里数，H 增大时是否停住
+    const countAtLeast = (a: (n: number) => number, eps: number, H: number): number => {
+      let c = 0;
+      for (let n = 1; n <= H; n++) if (a(n) >= eps) c++;
+      return c;
+    };
+    const finite = (a: (n: number) => number, eps: number, H1: number, H2: number): boolean =>
+      countAtLeast(a, eps, H1) === countAtLeast(a, eps, H2);
+    const p2 = changed.flatMap((perms, i) => {
+      const ok = perms.every((a) =>
+        // D 的每一项要加 n 次，窗口取小些；A 的 1e-8 要用同样小的 ε 才看得出来
+        i === 3 ? finite(a, 0.5, 500, 2000) : (i === 0 ? [0.5, 1e-8] : [0.5, 0.2]).every((eps) => finite(a, eps, 200_000, 1_000_000)),
+      );
+      return ok ? [i + 1] : [];
+    });
+    // p2 办法二：C、E 的 N(ε)，A、B、D 的 δ 和位置
+    const goodN: Record<number, (K: number) => number> = {
+      2: (K) => (K + 1) ** 2, // K = 1/ε；两种打乱次序里，分母不超过 K 的项都排在第 (K+1)² 位以前
+      4: (K) => (10 ** (K + 1) - 10) / 9,
+    };
+    const badDelta: Record<number, number> = { 0: 1e-8, 1: 1, 3: 0.5 };
+    const byWitness = changed.flatMap((perms, i) => {
+      if (i in goodN) {
+        for (const a of perms)
+          for (const K of [2, 5]) for (let n = goodN[i](K) + 1; n <= 1_000_000; n++) if (!(a(n) < 1 / K)) throw new Error('p2：N(ε) 不够用');
+        return [i + 1];
+      }
+      for (let j = 1; j <= 6; j++) if (!(perms[0](10 ** j) >= badDelta[i])) throw new Error('p2：δ 取得不对');
+      return [];
+    });
+    if (byWitness.join() !== p2.join()) throw new Error('p2：两种办法结果不同');
 
     // p3：a_n = √(n+1) − √n，ε = 0.1
     const big = 1e30;

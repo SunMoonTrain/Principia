@@ -136,7 +136,7 @@ sequences:
 
 微积分里用${e=\lim_{n\to\infty}\bigl(1+\frac1n\bigr)^n}$来定义$e$，这个:term[极限]{id="math.analysis.sequence-limit"}存在，靠的就是:term[单调有界原理]{id="math.analysis.monotone-convergence-theorem"}。
 
-图里下面一串点逐项增大，上面一串点逐项减小，从两边夹向${e\approx2.718}$。第 5 题会证明，下面那一串单调递增、有上界。
+图里下面一串点逐项增大，上面一串点逐项减小，从两边夹向${e\approx2.718}$。下面那一串单调递增、有上界，[两个重要极限](lesson:math.calculus.special-limits)里用二项式定理证明过。
 
 ## 例题
 

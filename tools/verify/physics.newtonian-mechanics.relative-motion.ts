@@ -11,16 +11,32 @@ import { agree, argmax, check, chosen, deg, planar, rk4Until } from './physics.n
 export const verification: Verification = {
   lesson: 'physics.newtonian-mechanics.relative-motion',
   notes: {
-    p1: 't = 24/(0.75 + 1.25)；和积分核对：地面系里人的位置 = 扶梯上的位置 + 扶梯的位移，积分到 24 m。',
+    p1: '早到 15 − 15 × 1.4/(1.4 + 0.7)；和逐步模拟核对：步道长取 30、60、200 m，按「相对地面的速度」一小步一小步走到终点，两种做法各记一次时间再相减。',
     p2: '逐条用例子：A 原点处静止的点，在以 ω = 1 转动的参考系里坐标是 (cos t, −sin t)，走圆周（对）；B S 里速度 (3, 4) 的匀速运动，换到以 (1, 2) 运动的 S′ 里加速度仍是零（对）；C 同向 20、15 m/s，慢车上看快车 5 m/s（错）；D 船速 3、水速 5，船头在 1°–179° 间每隔 1° 试，沿岸的合速度都向下游（对）；E 两质点在两个参考系里的距离都是 5（错）。',
     p3: '地面系里风速 = 相对船的风速 (10, 0) + 船速 (0, 10)；和逐时核对：一缕烟在船上看 t 时刻的位置加上船的位置，除以 t。',
     p4: '最短漂移 d√(u² − v²)/v；和数值核对：船头和上游方向的夹角在 0–180° 上黄金分割，积分到对岸算漂移。',
   },
   compute() {
     // p1（s）
-    const formula1 = 24 / (0.75 + 1.25);
-    const e1 = rk4Until(planar(() => [0, 0]), [0, 0, 0.75 + 1.25, 0], 0, 1e-3, 1e6, (_t, s) => s[0] - 24);
-    const p1 = agree(e1.t, formula1, 'p1 时间', 1e-9);
+    const formula1 = 15 - (15 * 1.4) / (1.4 + 0.7);
+    // 从步道入口开始；tieOnBelt 为真是上了步道再系，为假是先系好再上。返回到步道尽头的时刻
+    const arrive = (L: number, tieOnBelt: boolean) => {
+      const dt = 1e-4;
+      let x = 0;
+      let left = 15; // 还要系多久
+      let n = 0;
+      while (x < L) {
+        const tying = left > dt / 2;
+        const onBelt = tieOnBelt || !tying; // 先系好的人，系完才踏上步道
+        x += ((tying ? 0 : 1.4) + (onBelt ? 0.7 : 0)) * dt;
+        if (tying) left -= dt;
+        n++;
+      }
+      return n * dt;
+    };
+    const saved = [30, 60, 200].map((L) => arrive(L, false) - arrive(L, true));
+    check(Math.max(...saved) - Math.min(...saved) < 1e-3, 'p1 和步道长短无关');
+    const p1 = agree(saved[1], formula1, 'p1 早到的时间', 1e-4);
 
     // p2
     const rot = (t: number) => [Math.cos(t) * 1 + Math.sin(t) * 0, -Math.sin(t) * 1 + Math.cos(t) * 0]; // 点 (1, 0) 在转动系里的坐标

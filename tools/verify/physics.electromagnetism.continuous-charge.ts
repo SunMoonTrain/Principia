@@ -5,43 +5,62 @@
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { K8988, agree, argmax, check, chosen, fieldAt, norm, ringCharges, type Charge, type V3 } from './physics.electromagnetism._es.ts';
-
-/** 沿 z 方向、在 (x0, 0) 处、z 从 zc − half 到 zc + half 的均匀带电细棒，分成 n 个点电荷。 */
-function rodCharges(lambda: number, x0: number, zc: number, half: number, n: number): Charge[] {
-  const dz = (2 * half) / n;
-  return Array.from({ length: n }, (_, i) => ({ q: lambda * dz, r: [x0, 0, zc - half + (i + 0.5) * dz] as V3 }));
-}
+import { EPS0, E_CHARGE, K8988, K_EXACT, agree, argmax, bisect, check, chosen, fieldAt, integrate, norm, ringCharges, sub, type Charge, type V3 } from './physics.electromagnetism._es.ts';
 
 export const verification: Verification = {
   lesson: 'physics.electromagnetism.continuous-charge',
   notes: {
-    p1: '圆环分成 3600 个点电荷，逐个算 (0, 0, 0.12 m) 处的电场按矢量相加；和 kQz/(z²+R²)^{3/2} 核对。',
-    p2: 'A：2.0 μC ÷ 0.50 m = 4.0 μC/m；B：Q/(4πR²) 是面电荷密度的式子，体电荷密度是 Q/(4πR³/3)（反例）；C：半圆环分成 10⁵ 个点电荷，圆心电场不为零（反例）；D：两根平行细棒（各长 200 m，分成 2×10⁵ 段，关于场点对称摆放）在中线上一点的电场为零；E：半圆环各小块电场大小之和是合电场大小的 π/2 倍（反例）。',
+    p1: '反过来核对：对「平均每多少万个原子摊上一个电子」二分。每试一个数，定出电荷密度，把上面一层分成同心细圆环（取半径 1 km 的圆盘，离下面一层 0.1 mm），把每个圆环轴线上的库仑场加起来，乘下面一层每平方米的电荷，看是不是正好等于重量 0.098 N；和 Ne/√(2ε₀·0.098) 核对。',
+    p2: '环半径 0.3 m，P 点离环心 0.4 m，总电荷 1 nC。合格品分成 3600 个点电荷，五种次品也都摆成点电荷，逐个算 P 点的电场按矢量相加，看和合格品的电场矢量是否相同。另一条路不算电场：求每种次品的电荷「重心」离环心多远，在环心的才放行。两种判法逐项一致。',
     p3: '半圆环分成 10⁵ 个点电荷，逐个算圆心的电场按矢量相加；和 2kQ/(πR²) 核对。',
     p4: '圆环分成 360 个点电荷，在轴线上用黄金分割搜索电场最大的地方，再算那里的电场；和 z = R/√2 处的 2kQ/(3√3R²) 核对。',
   },
   compute() {
-    // p1
-    const E1 = fieldAt(ringCharges(2.0e-9, 0.05, 3600), [0, 0, 0.12], K8988);
-    const p1 = agree(norm(E1), (K8988 * 2.0e-9 * 0.12) / (0.12 ** 2 + 0.05 ** 2) ** 1.5, 'p1', 1e-10);
+    // p1（圆环半径 s = z·e^u，把贴近处和远处都分细）
+    const z1 = 1e-4;
+    const Rdisk = 1e3;
+    const ATOMS = 1.0e19; // 每平方米的表面原子数
+    const upper = (sigma: number): number => {
+      const ringField = (s: number): number => (K_EXACT * 2 * Math.PI * sigma * s * z1) / (z1 * z1 + s * s) ** 1.5;
+      return integrate(ringField, 0, z1, 16, 16) + integrate((u) => ringField(z1 * Math.exp(u)) * z1 * Math.exp(u), 0, Math.log(Rdisk / z1), 256, 16);
+    };
+    // 平均每 m 万个原子摊上一个电子时，吸引力减去重量；对 m 二分
+    const surplus = (m: number): number => {
+      const sigma = (ATOMS / (m * 1e4)) * E_CHARGE;
+      return upper(sigma) * sigma - 0.098;
+    };
+    const p1 = agree(bisect(surplus, 1, 1e4), (ATOMS * E_CHARGE) / Math.sqrt(2 * EPS0 * 0.098) / 1e4, 'p1', 1e-6);
 
     // p2
-    const A2 = Math.abs(2.0e-6 / 0.5 - 4.0e-6) < 1e-18;
     const R = 0.3;
     const Q = 1e-9;
-    const B2 = Math.abs(Q / (4 * Math.PI * R * R) - Q / ((4 / 3) * Math.PI * R ** 3)) < 1e-15;
-    const half = ringCharges(Q, R, 100000, -Math.PI / 2, Math.PI / 2);
-    const Ec = fieldAt(half, [0, 0, 0], K8988);
-    const C2 = norm(Ec) < 1e-9 * K8988 * Q / (R * R);
-    const lam = 1e-9;
-    const pt: V3 = [0, 0, 0.3];
-    const rods = [...rodCharges(lam, -0.5, pt[2], 100, 200000), ...rodCharges(lam, 0.5, pt[2], 100, 200000)];
-    const D2 = norm(fieldAt(rods, pt, K8988)) < 1e-9 * (2 * K8988 * lam) / 0.5;
-    const sumOfMagnitudes = half.reduce((s, c) => s + norm(fieldAt([c], [0, 0, 0], K8988)), 0);
-    check(Math.abs(sumOfMagnitudes / norm(Ec) - Math.PI / 2) < 1e-6, 'p2 E：大小之和是合电场的 π/2 倍');
-    const E2 = Math.abs(sumOfMagnitudes - norm(Ec)) < 1e-9 * norm(Ec);
-    const p2 = chosen([A2, B2, C2, D2, E2]);
+    const P: V3 = [0, 0, 0.4];
+    const scaleE = (K8988 * Q) / (R * R);
+    const E0 = fieldAt(ringCharges(Q, R, 3600), P, K8988);
+    /** 几粒点电荷：角度（度）和份数，总量凑成 Q。 */
+    const beads = (deg: number[], parts: number[]): Charge[] => {
+      const total = parts.reduce((s, x) => s + x, 0);
+      return deg.map((d, i) => ({ q: (Q * parts[i]) / total, r: [R * Math.cos((d * Math.PI) / 180), R * Math.sin((d * Math.PI) / 180), 0] }));
+    };
+    const gaps = [90, 90, 30, 120, 30];
+    check(gaps.reduce((s, x) => s + x, 0) === 360, 'p2 E：间隔加起来是一圈');
+    const five = [0, 1, 2, 3, 4].map((i) => gaps.slice(0, i).reduce((s, x) => s + x, 0));
+    const layouts: Charge[][] = [
+      ringCharges(Q, R, 3600, Math.PI / 2, (3 * Math.PI) / 2),
+      [...ringCharges((2 * Q) / 3, R, 1800, Math.PI / 2, (3 * Math.PI) / 2), ...ringCharges(Q / 3, R, 1800, -Math.PI / 2, Math.PI / 2)],
+      beads([0, 90, 180, 270], [1, 1, 2, 2]),
+      beads([0, 120, 240], [1, 1, 1]),
+      beads(five, [1, 1, 1, 1, 1]),
+    ];
+    const pass = layouts.map((cs) => norm(sub(fieldAt(cs, P, K8988), E0)) < 1e-9 * scaleE);
+    // 另一条路：不算电场，只看总量和电荷的「重心」；放行当且仅当重心在环心
+    layouts.forEach((cs, i) => {
+      check(Math.abs(cs.reduce((s, c) => s + c.q, 0) - Q) < 1e-12 * Q, `p2 第 ${i + 1} 项：总量是 Q`);
+      const centre = Math.hypot(cs.reduce((s, c) => s + c.q * c.r[0], 0), cs.reduce((s, c) => s + c.q * c.r[1], 0)) / (Q * R);
+      check(centre < 1e-9 || centre > 0.05, `p2 第 ${i + 1} 项：重心要么在环心，要么离得明显`);
+      check(centre < 1e-9 === pass[i], `p2 第 ${i + 1} 项：两种判法一致`);
+    });
+    const p2 = chosen(pass);
 
     // p3
     const semi = ringCharges(3.0e-9, 0.1, 100000, -Math.PI / 2, Math.PI / 2);

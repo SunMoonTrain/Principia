@@ -1,41 +1,33 @@
 // 独立验算 physics.electromagnetism.electric-potential 的 p1–p4（简单题、中等题）。
 // 两套算法：一是讲解里的公式（点电荷的电势、能量守恒、梯度的解析式）；
-// 二是从远处沿一条路径对电场做数值线积分、用龙格-库塔法积分 α 粒子的运动、对电势做数值差分。
+// 二是按电子的个数和 eV 逐份累加能量、用龙格-库塔法积分 α 粒子的运动、对电势做数值差分。
 // 单独运行：npx tsx tools/verify/physics.electromagnetism.electric-potential.ts
 
 import { fileURLToPath } from 'node:url';
 import { RK4, type Derivative } from '../../packages/anim/src/ode.ts';
 import { runVerification, type Verification } from './lib.ts';
-import { E_CHARGE, HBARC_MEV_FM, ALPHA, K8988, K_EXACT, agree, check, chosen, dot, fieldAt, integrate, potentialAt, type Charge, type V3 } from './physics.electromagnetism._es.ts';
-
-/**
- * 从离 target 为 W 的远处沿直线（单位方向 dir）走到 target：φ(target) = φ(远处) − ∫E·dl。
- * 按到 target 的距离 w 积分：w ∈ [0, 1] 直接积，w ∈ [1, W] 换成 w = e^v，远处走得快。
- */
-function potentialByLineIntegral(charges: Charge[], target: V3, dir: V3, W: number, k: number): number {
-  const at = (w: number): V3 => [target[0] + w * dir[0], target[1] + w * dir[1], target[2] + w * dir[2]];
-  // 沿走向（w 从 W 减到 0）dl = dir dw，所以 ∫_远处^target E·dl = −∫_0^W E(w)·dir dw
-  const near = integrate((w) => dot(fieldAt(charges, at(w), k), dir), 0, 1, 64, 16);
-  const far = integrate((v) => dot(fieldAt(charges, at(Math.exp(v)), k), dir) * Math.exp(v), 0, Math.log(W), 256, 16);
-  return potentialAt(charges, at(W), k) + (near + far);
-}
+import { E_CHARGE, HBARC_MEV_FM, ALPHA, K_EXACT, agree, check, chosen, fieldAt, potentialAt, type Charge } from './physics.electromagnetism._es.ts';
 
 export const verification: Verification = {
   lesson: 'physics.electromagnetism.electric-potential',
   notes: {
-    p1: '从 (0, 10⁴ m) 沿直线走到 (0, 0.30 m)，对两个点电荷的电场做数值线积分 −∫E·dl（起点的电势用点电荷公式，量级只有 10⁻⁴ V）；和 k(q₁/r₁ + q₂/r₂) 核对。',
+    p1: '一步步举：把放电分成 1000 份，每份电荷经过 3.85 V 做的功换成升高的一小段，逐段相加；另把电荷换成电子的个数，按每个电子放出 3.85 eV 算总能量，再除以 mg；都和 qΔφ/(mg) 核对。',
     p2: 'A：W = q(φ_A − φ_B) = (−2e)(0 − 100 V) = +200 eV；B：两种参考点下各算 2 m、3 m 处的电势，差相同；C：φ = 3x 时 E_x = −3 < 0（反例）；D：常数电势的数值梯度为零；E：点电荷外 r = 1 的球面是等势面而电场大小处处相同，可两个等量同号电荷的一个等势面上 E 不处处相等（反例）。',
     p3: '取 MeV、fm 为单位（ke² = αħc），用龙格-库塔法积分 α 粒子正对金核的运动（从 10⁵ fm 外出发，起点动能扣掉那里的势能），找速度变号的地方；和 k(2e)(79e)/K 核对。',
     p4: '对 φ = 3x²y − y³ 做中心差分求梯度；和解析的 (6xy, 3x² − 3y²) 核对。',
   },
   compute() {
-    // p1
-    const charges1: Charge[] = [
-      { q: 3.0e-9, r: [0, 0, 0] },
-      { q: -2.0e-9, r: [0.4, 0, 0] },
-    ];
-    const target: V3 = [0, 0.3, 0];
-    const p1 = agree(potentialByLineIntegral(charges1, target, [0, 1, 0], 1e4, K8988), K8988 * (3.0e-9 / 0.3 - 2.0e-9 / 0.5), 'p1', 1e-9);
+    // p1（5000 mAh = 5 A·h；单位 km）
+    const q1 = 5 * 3600;
+    check(q1 === 1.8e4, 'p1：5000 mAh 是 1.80×10⁴ C');
+    const weight = 0.2 * 9.8;
+    let climbed = 0;
+    for (let i = 0; i < 1000; i++) climbed += ((q1 / 1000) * 3.85) / weight;
+    const electrons = q1 / E_CHARGE;
+    const joulePerEv = E_CHARGE * 1;
+    const byElectrons = (electrons * 3.85 * joulePerEv) / weight;
+    agree(climbed, byElectrons, 'p1：逐份累加和按电子数算', 1e-10);
+    const p1 = agree(climbed / 1000, (1.8e4 * 3.85) / (0.2 * 9.8) / 1000, 'p1', 1e-10);
 
     // p2
     const A2 = Math.abs((-2 * E_CHARGE * (0 - 100)) / E_CHARGE - 200) < 1e-9;

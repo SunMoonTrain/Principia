@@ -21,34 +21,36 @@ const angle = (u: number[], w: number[]) => Math.acos((u[0] * w[0] + u[1] * w[1]
 export const verification: Verification = {
   lesson: 'physics.newtonian-mechanics.circular-motion',
   notes: {
-    p1: 'a = ω²r，ω = 2π × 20 rad/s；和数值核对：对 0.2(cos ωt, sin ωt) 数值求导两次量加速度的大小。',
-    p2: '逐条用例子（数值求导）：A ω = 2 的匀速圆周运动，t = 0 和 0.5 s 的加速度矢量不同（错）；B 速度和半径方向的夹角是 90°（错）；C ω = 3 不变时 d|v|/dt = 0（对）；D θ = 2t − 0.3t²（减速），加速度和速度的夹角大于 90°，不沿半径（错）；E θ = t³（t = 0 时速率为零），法向加速度 v²/r = 0 时速率正是零（对）。',
+    p1: 'r = a/ω²，ω = 2π/T；和数值核对：芯片每 2.0 s 绕一圈，对位置数值求导两次量加速度，二分出它等于 0.60 m/s² 的半径。',
+    p2: '沿半径 2 的圆，火车在最低点、圆心在正上方，对几种「往左、往右」×「增速、减速」数值求导：加速度指向左上方的只有朝左增速、朝右减速两种（A、C 错，B 对）；由 a、偏角 β 算 √(ar cosβ)，和直接量出的速率一致（D 对）；切向减速从 1 到 1000 m/s² 试，指向圆心的分量都不小于零（E 错）。',
     p3: 'α²t² = α，t = 1/√α；和数值核对：θ = αt²/2，二分出加速度和速度夹角为 45° 的时刻。',
-    p4: 'a_t = −3、a_n = 20²/80，夹角 180° − arctan(5/3)；和数值核对：沿 R = 80 m 的圆以 s = 20t − 1.5t² 运动，在 t = 0 处量夹角。',
+    p4: 'v = 100(3/4)^¼；和数值核对：取几组半径，上限 A 由 100 km/h 匀速时数值求导量出，再加上 −A/2 的切向加速度，二分出合加速度的大小等于 A 的速率。',
   },
   compute() {
-    // p1
-    const w1 = 2 * Math.PI * 20;
-    const formula1 = w1 * w1 * 0.2;
-    const k1 = kin(0.2, (t) => w1 * t, 0.37, 1e-6);
-    const p1 = agree(Math.hypot(k1.a[0], k1.a[1]), formula1, 'p1 向心加速度', 1e-4);
+    // p1（cm）
+    const formula1 = (100 * 0.6) / ((2 * Math.PI) / 2) ** 2;
+    const acc1 = (r: number) => { const k = kin(r, (t) => (2 * Math.PI * t) / 2, 0.3, 1e-3); return Math.hypot(k.a[0], k.a[1]); };
+    const p1 = agree(100 * bisect((r) => acc1(r) - 0.6, 0.001, 1), formula1, 'p1 芯片离中心的距离', 1e-5);
 
     // p2
-    const aA0 = kin(1, (t) => 2 * t, 0).a;
-    const aA1 = kin(1, (t) => 2 * t, 0.5).a;
-    const optA = Math.hypot(aA0[0] - aA1[0], aA0[1] - aA1[1]) < 1e-6;
-    const kB = kin(1, (t) => 2 * t, 0.3);
-    const optB = Math.abs(angle(kB.v, kB.r)) < 1e-3;
-    const speed = (t: number) => { const k = kin(2, (s) => 3 * s, t); return Math.hypot(k.v[0], k.v[1]); };
-    const optC = Math.abs((speed(0.51) - speed(0.49)) / 0.02) < 1e-4;
-    const kD = kin(1.5, (t) => 2 * t - 0.3 * t * t, 1);
-    const angD = angle(kD.a, kD.v);
-    check(angD > 90.5, 'D：减速时加速度偏向后方');
-    const radialD = angle(kD.a, [-kD.r[0], -kD.r[1]]);
-    const optD = radialD < 1e-3;
-    const kE = kin(1, (t) => t ** 3, 0, 1e-3);
-    const vE = Math.hypot(kE.v[0], kE.v[1]);
-    const optE = vE < 1e-5; // 法向加速度 v²/r = 0 ⇔ 速率为零（这个例子正是那一刻）
+    // 火车在圆的最低点 (0, −2)，θ(0) = −π/2；dir = 1 朝右（逆时针）、−1 朝左；at 是速率的变化率
+    const R2 = 2;
+    const train = (dir: number, v: number, at: number) => kin(R2, (t) => -Math.PI / 2 + (dir * (v * t + (at * t * t) / 2)) / R2, 0, 1e-4);
+    const upLeft: { dir: number; at: number }[] = [];
+    for (const dir of [1, -1]) for (const at of [-2, 0, 2]) {
+      const k = train(dir, 1.5, at);
+      if (k.a[1] > 1e-3 && k.a[0] < -1e-3) upLeft.push({ dir, at });
+    }
+    check(upLeft.length === 2, '指向左上方的有两种');
+    const optA = upLeft.every((u) => u.at > 0);
+    const optB = upLeft.every((u) => u.at !== 0);
+    const optC = upLeft.filter((u) => u.dir > 0).every((u) => u.at > 0);
+    const optD = upLeft.every((u) => {
+      const k = train(u.dir, 1.5, u.at);
+      const beta = angle(k.a, [-k.r[0], -k.r[1]]) * deg;
+      return Math.abs(Math.sqrt(Math.hypot(k.a[0], k.a[1]) * R2 * Math.cos(beta)) - Math.hypot(k.v[0], k.v[1])) < 1e-4;
+    });
+    const optE = [1, 10, 100, 1000].some((at) => { const k = train(1, 1.5, -at); return k.a[1] < -1e-3; });
     const p2 = chosen([optA, optB, optC, optD, optE]);
 
     // p3（s）
@@ -57,10 +59,15 @@ export const verification: Verification = {
     const ang3 = (t: number) => { const k = kin(1, (s) => (alpha * s * s) / 2, t); return angle(k.a, k.v); };
     const p3 = agree(bisect((t) => ang3(t) - 45, 0.2, 2), formula3, 'p3 时间', 1e-5);
 
-    // p4（度）
-    const formula4 = 180 - Math.atan2(20 ** 2 / 80, 3) / deg;
-    const k4 = kin(80, (t) => (20 * t - 1.5 * t * t) / 80, 0, 1e-3);
-    const p4 = agree(angle(k4.a, k4.v), formula4, 'p4 加速度和速度的夹角', 1e-5);
+    // p4（km/h）
+    const formula4 = 100 * (3 / 4) ** 0.25;
+    const size = (r: number, v: number, at: number) => { const k = kin(r, (t) => (v * t + (at * t * t) / 2) / r, 0, 1e-3); return Math.hypot(k.a[0], k.a[1]); };
+    const best = [40, 150, 600].map((r) => {
+      const A = size(r, 100 / 3.6, 0);
+      return 3.6 * bisect((v) => size(r, v, -A / 2) - A, 5, 40);
+    });
+    check(Math.max(...best) - Math.min(...best) < 1e-3, 'p4 和半径无关');
+    const p4 = agree(best[1], formula4, 'p4 过弯的速率', 1e-5);
 
     return {
       p1: { type: 'number', value: p1 },

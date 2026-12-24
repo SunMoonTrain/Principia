@@ -24,7 +24,7 @@ function circleThrough(p: number[], q: number[], r: number[]): [number, number, 
 export const verification: Verification = {
   lesson: 'math.vector-calculus.functions-of-several-variables',
   notes: {
-    p1: '沿正 x 轴用二分法解 f(r,0) = 4 得 r；再核对 36 个方向上距原点 r 的点都满足 f = 4。',
+    p1: '沿正北的路用二分法解 |PA| − |PB| = 680；再用平方差算：|PA|² − |PB|² = 1360²，除以 680 得两段距离之和，由和、差求出 |PB|；最后核对三边是 3∶4∶5。',
     p2: '逐个代入，和 f(1,2) 比较。',
     p3: '对几个 x 用二分法解出 f(x,y) = 6 的正的 y，取三个点定出圆，再核对另外 20 个点（含 y 取负的）都在这个圆上。',
     p4: '沿 z 轴用二分法解出等值面 f = 12 的上下两个交点，中点作球心、半距作半径；再随机取 30 个方向，核对离球心这么远的点都满足 f = 12。',
@@ -33,12 +33,13 @@ export const verification: Verification = {
     const rand = rng(13);
 
     // p1
-    const f1 = (x: number, y: number): number => Math.sqrt(25 - x * x - y * y);
-    const r1 = bisect((r) => f1(r, 0) - 4, 0, 5);
-    for (let k = 0; k < 36; k++) {
-      const t = (2 * Math.PI * k) / 36;
-      if (Math.abs(f1(r1 * Math.cos(t), r1 * Math.sin(t)) - 4) > 1e-9) throw new Error('p1：不是圆');
-    }
+    const f1 = (x: number, y: number): number => Math.hypot(x + 1360, y) - Math.hypot(x, y);
+    const r1 = bisect((y) => f1(0, y) - 2 * 340, 0, 1e5);
+    // 平方差：|PA|² − |PB|² = 1360²，除以差 680 得两段距离之和，和减差的一半就是 |PB|
+    const sum = 1360 ** 2 / 680;
+    if (Math.abs((sum - 680) / 2 - r1) > 1e-6) throw new Error('p1：两种算法不一致');
+    // 三边应是 3∶4∶5，每份 340 米
+    if (Math.abs(r1 / 340 - 3) > 1e-9 || Math.abs(Math.hypot(1360, r1) / 340 - 5) > 1e-9) throw new Error('p1：不是 3-4-5 的直角三角形');
 
     // p2
     const f2 = (x: number, y: number): number => x * x + 2 * y;

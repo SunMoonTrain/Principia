@@ -24,7 +24,7 @@ function fluxThroughSphere(charges: Charge[], c: V3, R: number): number {
 }
 
 /** 均匀带电球面（球心在原点，半径 a，总电荷 Q）在离球心 r 处的径向电场：分成一圈圈细圆环，用圆环轴线上的库仑场对极角积分。 */
-function shellFieldByRings(Q: number, a: number, r: number): number {
+function shellFieldByRings(Q: number, a: number, r: number, panels = 64): number {
   return integrate(
     (th) => {
       const dq = (Q / 2) * Math.sin(th);
@@ -34,7 +34,7 @@ function shellFieldByRings(Q: number, a: number, r: number): number {
     },
     0,
     Math.PI,
-    64,
+    panels,
     16,
   );
 }
@@ -42,17 +42,20 @@ function shellFieldByRings(Q: number, a: number, r: number): number {
 export const verification: Verification = {
   lesson: 'physics.electromagnetism.gauss-law',
   notes: {
-    p1: '平面取 0.050 m² 的正方形，E 和法线成 60°，把 E·n 在正方形上数值积分；和 EA cos 60° 核对。',
+    p1: '不用高斯定律，反过来走：把 −2.16×10⁵ C × 答案的电荷均匀铺在地球表面，分成一圈圈细圆环，用圆环轴线上的库仑场对极角积分，算出离地 1 km 处的电场，按平方反比折回地面，得竖直向下的 100 N/C；和 ε₀E·4πR²/(2.16×10⁵ C) 核对。',
     p2: 'A：两个点电荷放在单位球里不同的位置，库仑场在球面上数值积分，得 2 nC/ε₀；B：把面里的电荷挪到另一处，数值积分的电通量不变；C：电荷在面外时数值积分为零、在面里时是 q/ε₀；D：中心放 +q、外面套一个 −q 的均匀球面（球面的电场由一圈圈圆环的库仑场积分得到），再外面的高斯面上电场处处为零，面里却有电荷（反例）；E：sinθ 在整个球面上积分是 4π（反例）。',
     p3: '点电荷放在原点，立方体占 [0, a]³，在 x = a 那个面上把 E_x 数值积分（取 a = 1 m，结果和 a 无关）；和 q/(24ε₀) 核对。',
     p4: '圆面放在 z = R 处，把点电荷的 E_z 在圆面上按半径数值积分；和立体角 2π(1 − cos 45°) 乘 q/(4πε₀) 核对。',
   },
   compute() {
     // p1
-    const E: V3 = [2.0e3 * Math.cos(Math.PI / 3), 0, 2.0e3 * Math.sin(Math.PI / 3)];
-    const n: V3 = [1, 0, 0];
-    const side = Math.sqrt(0.05);
-    const p1 = agree(integrate2(() => dot(E, n), 0, side, 0, side, 4, 8), 2.0e3 * 0.05 * Math.cos(Math.PI / 3), 'p1', 1e-12);
+    const RE = 6.37e6;
+    const battery = 60 * 3600;
+    const byGauss = (EPS0 * 100 * 4 * Math.PI * RE * RE) / battery;
+    // 每一块电瓶的电荷铺在地球表面，在离地 1 km 处的电场（向下为正），折回地面
+    const h = 1e3;
+    const perBattery = (-shellFieldByRings(-battery, RE, RE + h, 20000) * (RE + h) ** 2) / (RE * RE);
+    const p1 = agree(100 / perBattery, byGauss, 'p1', 1e-6);
 
     // p2
     const inside: Charge[] = [

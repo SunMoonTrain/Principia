@@ -57,7 +57,7 @@
     - |
       ${n=3k}$时${\cos\frac{2n\pi}{3}=1}$。$n$除以 3 余 1 或余 2 时，它等于$-\frac12$。三组子列各趋于多少？
     - |
-      $\left(1+\frac1n\right)^n\to e$（见[单调有界数列](lesson:math.analysis.bounded-monotone)），它的子列也趋于$e$。所以
+      $\left(1+\frac1n\right)^n\to e$（见[两个重要极限](lesson:math.calculus.special-limits#def-e)），它的子列也趋于$e$。所以
 
       $$
       a_{3k}\to e,\qquad a_{3k+1}\to-\frac e2,\qquad a_{3k+2}\to-\frac e2 .

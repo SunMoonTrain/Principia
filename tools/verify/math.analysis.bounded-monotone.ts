@@ -22,75 +22,73 @@ function iterate(a1: number, next: (a: number) => number, steps: number): number
   return a;
 }
 
-/** 尾部振幅：n ∈ [m, 2m] 上 a_n 的最大值减最小值。 */
-function spread(a: (n: number) => number, m: number): number {
-  let max = -Infinity;
-  let min = Infinity;
-  for (let n = m; n <= 2 * m; n++) {
-    const v = a(n);
-    if (v > max) max = v;
-    if (v < min) min = v;
-  }
-  return max - min;
-}
-
-/** 判收敛：m 从 10³ 到 10⁶，尾部振幅一路缩小（或一直是 0），最后小于 10⁻²。 */
-function converges(a: (n: number) => number): boolean {
-  const s = [1e3, 1e4, 1e5, 1e6].map((m) => spread(a, m));
-  return s.every((v, i) => i === 0 || v < s[i - 1] || v === 0) && s[s.length - 1] < 1e-2;
-}
-
-const sign = (n: number): number => (n % 2 === 0 ? 1 : -1);
-
 export const verification: Verification = {
   lesson: 'math.analysis.bounded-monotone',
   notes: {
-    p1: '按递推式迭代 200 步，确认单调递增、有界，取最后一项。',
-    p2: '在 8 条检验数列（(−1)ⁿ/n、−n、1−1/n、2−1/n²、arctan n、n、ln n、常数 5）里逐条找反例：单调、有上界、收敛都按前 10⁶ 项数值判断，找不到反例的说法算对。',
+    p1: '办法一：按 x_{n+1} = x_n/2 + 1 从 1、2、6 各迭代 200 步，确认乙递增、甲不变、丙递减，取丙的最后一项作极限，再找丙、乙首次相差不到 0.1 的那一次，并核对以后都不到 0.1。办法二：逐次记下每次吃的片数，各自按 2 的负幂衰减再求和。两种办法结果相同。',
+    p2: '办法一：取四列满足条件的纪录（缩短的分钟数是 20/(n(n+1))；依次 1, 2, 1/2, 1/4, …；60/2^n；1/n²），逐条找反例。办法二：A、B、D 各用一个写明的例子驳倒；E 用计数（缩短不少于 δ 的至多 t₁/δ 次），C 用同一个计数对每个 δ 都成立。两种办法结果相同。',
     p3: '按递推式从 a₁ = 0 迭代 500 步，确认单调递增、有界，取最后一项。',
     p4: '对 (1 − 1/n)ⁿ（用 exp(n·ln(1 − 1/n)) 算）做 Richardson 外推。',
   },
   compute() {
-    // p1：a₁ = 1，a_{n+1} = √(6 + a_n)
-    const s1 = iterate(1, (a) => Math.sqrt(6 + a), 200);
-    if (!s1.every((v, i) => i === 0 || v >= s1[i - 1])) throw new Error('p1 的数列不是单调递增');
+    // p1 办法一：递推
+    const [yi, jia, bing] = [1, 2, 6].map((first) => iterate(first, (a) => a / 2 + 1, 200));
+    if (!yi.every((v, i) => i === 0 || v >= yi[i - 1])) throw new Error('p1：乙的数列不是单调递增');
+    if (!jia.every((v) => v === 2)) throw new Error('p1：甲的药量不总是 2 片');
+    if (!bing.every((v, i) => i === 0 || v <= bing[i - 1])) throw new Error('p1：丙的数列不是单调递减');
+    const L1 = bing[bing.length - 1];
+    const close = bing.map((v, i) => Math.abs(v - yi[i]) < 0.1);
+    const nth = close.indexOf(true) + 1;
+    if (!close.slice(nth - 1).every(Boolean)) throw new Error('p1：差又回到 0.1 以上');
+    // p1 办法二：每次吃的片数各自衰减，第 n 次刚吃完时第 j 次吃的还剩 2^(j − n)
+    const dose = (first: number, n: number): number => {
+      let s = 0;
+      for (let j = 1; j <= n; j++) s += (j === 1 ? first : 1) * 0.5 ** (n - j);
+      return s;
+    };
+    let nth2 = 1;
+    while (!(dose(6, nth2) - dose(1, nth2) < 0.1)) nth2++;
+    if (nth2 !== nth || Math.abs(dose(6, 100) - L1) > 1e-12) throw new Error('p1：两种办法结果不同');
 
-    // p2：四种说法，各自在检验数列里找反例
-    const N = 1e6;
-    const sequences: ((n: number) => number)[] = [
-      (n) => sign(n) / n,
-      (n) => -n,
-      (n) => 1 - 1 / n,
-      (n) => 2 - 1 / (n * n),
-      (n) => Math.atan(n),
-      (n) => n,
-      (n) => Math.log(n),
-      () => 5,
+    // p2 办法一：t₁ 和每次缩短的分钟数 d(n) > 0
+    const records: { t1: number; d: (n: number) => number }[] = [
+      { t1: 120, d: (n) => 20 / (n * (n + 1)) },
+      { t1: 120, d: (n) => (n === 1 ? 1 : 2 ** (3 - n)) },
+      { t1: 120, d: (n) => 60 / 2 ** n },
+      { t1: 120, d: (n) => 1 / (n * n) },
     ];
-    const samples = sequences.map((a) => {
-      let increasing = true;
-      let decreasing = true;
-      let maxEarly = -Infinity;
-      let max = -Infinity;
-      for (let n = 1; n <= N; n++) {
-        const v = a(n);
-        if (n > 1 && v < a(n - 1)) increasing = false;
-        if (n > 1 && v > a(n - 1)) decreasing = false;
-        if (n <= 1e4) maxEarly = Math.max(maxEarly, v);
-        max = Math.max(max, v);
+    const MS = 1 / 60_000; // 千分之一秒，单位是分钟
+    const sum = (d: (n: number) => number, from: number, to: number): number => {
+      let s = 0;
+      for (let n = from; n <= to; n++) s += d(n);
+      return s;
+    };
+    const claims: ((r: (typeof records)[number]) => boolean)[] = [
+      (r) => r.t1 - sum(r.d, 1, 1e5) < 60, // A：总有一天短于一小时
+      (r) => Array.from({ length: 500 }, (_, i) => r.d(i + 2) < r.d(i + 1)).every(Boolean), // B：缩短得一次比一次少
+      (r) => sum(r.d, 1e5, 1e6) < 1e-3, // C：尾部加起来任意小，有极限
+      (r) => Array.from({ length: 500 }, (_, i) => r.d(i + 1)).some((d) => !(d > 0)), // D：到了极限以后就不能再缩短
+      (r) => Array.from({ length: 1e4 }, (_, i) => r.d(1e4 + i)).every((d) => d < MS), // E
+    ];
+    const p2 = claims.flatMap((c, i) => (records.every(c) ? [i + 1] : []));
+    // p2 办法二：t_n 总大于 0，缩短不少于 δ 的次数不超过 t₁/δ，所以对每个 δ 都只有有限次
+    const maxDrops = (t1: number, delta: number): number => {
+      let t = t1;
+      let c = 0;
+      while (t - delta > 0) {
+        t -= delta;
+        c++;
       }
-      // 有上界：第 10⁴ 项以后，最大值几乎不再增长
-      const boundedAbove = max - maxEarly < 1e-2 * (1 + Math.abs(max));
-      const conv = converges(a);
-      return { increasing, decreasing, boundedAbove, converges: conv, limit: conv ? a(1e9) : NaN, sup: max };
-    });
-    const claims: ((s: (typeof samples)[number]) => boolean)[] = [
-      (s) => !s.converges || s.increasing || s.decreasing, // A：收敛 ⇒ 单调
-      (s) => !s.decreasing || s.converges, // B：单调递减 ⇒ 收敛
-      (s) => !(s.increasing && s.boundedAbove) || (s.converges && Math.abs(s.limit - s.sup) < 1e-3), // C
-      (s) => !s.increasing || s.converges === s.boundedAbove, // D：单调递增时，收敛 ⇔ 有上界
-    ];
-    const p2 = claims.flatMap((c, i) => (samples.every(c) ? [i + 1] : []));
+      return c;
+    };
+    const byArgument = [
+      100 < 60, // A：t_n = 100 + 20/n 的下确界是 100
+      2 < 1, // B：第二次缩短 2 分钟，第一次缩短 1 分钟
+      [1, 0.1, 0.01].every((delta) => Number.isFinite(maxDrops(120, delta))), // C：递减而缩不到 0 以下
+      false, // D：t_m = L 时 t_{m+1} < L，和 L 是下确界矛盾
+      maxDrops(120, MS) <= 120 / MS, // E
+    ].flatMap((ok, i) => (ok ? [i + 1] : []));
+    if (byArgument.join() !== p2.join()) throw new Error('p2：两种办法结果不同');
 
     // p3：a₁ = 0，a_{n+1} = (a_n² + 2)/3
     const s3 = iterate(0, (a) => (a * a + 2) / 3, 500);
@@ -100,7 +98,7 @@ export const verification: Verification = {
     const p4 = richardson((n) => Math.exp(n * Math.log1p(-1 / n)));
 
     return {
-      p1: { type: 'number', value: s1[s1.length - 1] },
+      p1: { type: 'tuple', value: [L1, nth] },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: s3[s3.length - 1] },
       p4: { type: 'number', value: p4 },
