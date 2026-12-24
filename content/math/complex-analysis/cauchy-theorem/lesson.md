@@ -49,7 +49,7 @@ $$
 
 为什么有用：定理解释了[复积分](lesson:math.complex-analysis.contour-integrals)一节例 1 里的现象。同样的起点和终点，换一条路，$z^2$的结果不变，$\bar z$的却变了。
 
-那里的两条路合起来，是一个三角形的边界。$z^2$是:term[整函数]{id="math.complex-analysis.entire-function"}（entire function），沿三角形一圈的积分是$0$，所以两条路的结果相同。$\bar z$缺了定理的哪个条件？见第 7 题。
+那里的两条路合起来，是一个三角形的边界。$z^2$是:term[整函数]{id="math.complex-analysis.entire-function"}（entire function），沿三角形一圈的积分是$0$，所以两条路的结果相同。$\bar z$绕一圈的积分剩下什么，见第 7 题。
 
 边界情况：$f$只在$C$上全纯还不够，$C$围成的部分里也要处处全纯。$\frac1z$在单位圆周上全纯，可原点在圆内，${\oint_{|z|=1}\frac{\dd z}z=2\pi i}$。
 

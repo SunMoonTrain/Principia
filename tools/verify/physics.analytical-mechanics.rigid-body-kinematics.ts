@@ -5,15 +5,17 @@
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { agree, chosen, derivative, dot, type Mat } from './physics.analytical-mechanics._mech.ts';
+import { agree, chosen, derivative, type Mat } from './physics.analytical-mechanics._mech.ts';
 import {
   angularVelocity,
   column,
+  cross,
   det3,
   eulerMatrix,
   matMul,
   matVec,
   norm,
+  Rz,
   transpose,
 } from './physics.analytical-mechanics._rigid.ts';
 
@@ -26,23 +28,28 @@ const motion =
 export const verification: Verification = {
   lesson: 'physics.analytical-mechanics.rigid-body-kinematics',
   notes: {
-    p1: 'θ = π/3、φ̇ = 2、θ̇ = 1、ψ̇ = 3，此刻的 φ、ψ 取 (0.7, 1.9)，另取 (2.3, 0.4)、(5, 4) 两组，R(t) 乘出来数值求角速度的大小，三组一样；和 |ω|² = φ̇² + θ̇² + ψ̇² + 2φ̇ψ̇cosθ 核对。',
+    p1: '办法一：连线的转动 Rz(t) 乘相对连线的自转 Rz(3t)，数值求合成的角速度，是连线角速度的 4 倍。办法二：不拆转动，A 的圆心走半径 R + R/3 的圆，由「A 上和 B 相接的那一点此刻速度为零」逐步解出 A 的角速度，积分一周得总转角。',
     p2: '逐个验 RᵀR = I（各元素偏差小于 1e-12）和 det R = 1。',
-    p3: 'φ = 1.5t、θ = π/3、ψ = 1.5t，在 t = 0、0.8、2.1 三个时刻数值求角速度，和 R 的第三列（3′ 轴）求夹角，三个时刻一样；和 cos α = (φ̇cosθ + ψ̇)/|ω| 核对。',
+    p3: 'ω = Ω e₃ + s e₃′ 直接写成矢量，用叉积求它和 e₃′ 的夹角（角太小，反余弦不准），乘地球半径。另把 Ω/s 放大到 10⁻³、10⁻⁴ 量级，由 R(t) 数值求角速度的夹角，除以 Ω/s 后趋于 sin 23.4°，再按比例缩回真实的 Ω/s。',
     p4: 'r(t) = R(t)·(0.5, 0, 0)，对时间数值求导得速度，此刻的 φ 取 0.4，另取 2.5（φ 不影响速率）；和由体分量 ω′₂ = −1、ω′₃ = 2 算出的 0.5·√(ω′₂² + ω′₃²) 核对。',
   },
   compute() {
-    // p1
-    const speeds1 = [
-      [0.7, 1.9],
-      [2.3, 0.4],
-      [5, 4],
-    ].map(([phi, psi]) => norm(angularVelocity(motion([phi, Math.PI / 3, psi], [2, 1, 3]), 0)));
-    const p1 = agree(
-      speeds1.reduce((a, b) => agree(a, b, 'p1 不同 φ、ψ')),
-      Math.sqrt(4 + 1 + 9 + 2 * 2 * 3 * Math.cos(Math.PI / 3)),
-      'p1 |ω|',
-    );
+    // p1：圆 A 半径 1/3，贴着半径 1 的圆 B 外缘滚一周，连线以角速度 1 转
+    const composed = angularVelocity((t) => matMul(Rz(t), Rz(3 * t)), 0.4)[2];
+    const [rA, rB] = [1 / 3, 1];
+    const steps = 2000;
+    let turned = 0;
+    for (let i = 0; i < steps; i++) {
+      const b = (2 * Math.PI * (i + 0.5)) / steps;
+      const center = (s: number): number[] => [(rA + rB) * Math.cos(s), (rA + rB) * Math.sin(s)];
+      const v = [0, 1].map((k) => derivative((s) => center(s)[k], b));
+      // 相接的点在圆心指向 B 圆心的方向 d = −rA(cos b, sin b)，v + ω × d = 0，ω 沿 z 轴
+      const d = [-rA * Math.cos(b), -rA * Math.sin(b)];
+      const w = (v[0] * d[1] - v[1] * d[0]) / (d[0] ** 2 + d[1] ** 2);
+      if (Math.hypot(v[0] - w * d[1], v[1] + w * d[0]) > 1e-8) throw new Error('p1 相接的点速度不为零');
+      turned += (w * 2 * Math.PI) / steps;
+    }
+    const p1 = agree(agree(composed, turned / (2 * Math.PI), 'p1 两种算法'), 4, 'p1 圈数');
 
     // p2
     const options: Mat[] = [
@@ -74,17 +81,22 @@ export const verification: Verification = {
     };
     const p2 = chosen(options.map(isRotation));
 
-    // p3
-    const precession = motion([0, Math.PI / 3, 0], [1.5, 0, 1.5]);
-    const angles3 = [0, 0.8, 2.1].map((t) => {
-      const w = angularVelocity(precession, t);
-      return Math.acos(dot(w, column(precession(t), 2)) / norm(w));
+    // p3：160 年兜 2°，每天自转一圈，倾角 23.4°，地球半径 6.37e8 cm
+    const tilt = (23.4 * Math.PI) / 180;
+    const ratio = 2 / 360 / (160 * 365.25); // Ω/s
+    const axis = [Math.sin(tilt), 0, Math.cos(tilt)]; // 对称轴 e₃′
+    const omega = [axis[0], axis[1], axis[2] + ratio]; // 以 s 为单位
+    const angle = norm(cross(omega, axis)) / norm(omega);
+    const slopes = [1e-3, 1e-4].map((e) => {
+      const R = motion([0.3, tilt, 0.8], [e, 0, 1]);
+      const w = angularVelocity(R, 0);
+      return norm(cross(w, column(R(0), 2))) / norm(w) / e;
     });
-    const omega3 = Math.sqrt(1.5 ** 2 + 1.5 ** 2 + 2 * 1.5 * 1.5 * Math.cos(Math.PI / 3));
+    const slope = slopes[1] + (slopes[1] - slopes[0]) / 9; // 外推到 Ω/s → 0
     const p3 = agree(
-      angles3.reduce((a, b) => agree(a, b, 'p3 不同时刻')),
-      Math.acos((1.5 * Math.cos(Math.PI / 3) + 1.5) / omega3),
-      'p3 夹角',
+      agree(angle * 6.37e8, slope * ratio * 6.37e8, 'p3 两种算法', 1e-5),
+      6.37e8 * Math.sin(tilt) * ratio,
+      'p3 距离（厘米）',
     );
 
     // p4

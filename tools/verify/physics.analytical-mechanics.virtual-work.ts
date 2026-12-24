@@ -1,104 +1,94 @@
 // 独立验算 physics.analytical-mechanics.virtual-work 的 p1–p4（简单题、中等题）。
 // 广义力按定义 Q_j = Σ F_i·∂r_i/∂q_j 数值求导；平衡和加速度另用牛顿定律（杆是二力杆、滑轮两边拉力）列方程组解一遍，两者核对。
-// 理想约束：直角坐标里配乘子解出真实的约束力，再在随机的虚位移（约束梯度的零空间）上算虚功。
 // 单独运行：npx tsx tools/verify/physics.analytical-mechanics.virtual-work.ts
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import {
-  accelerations,
-  agree,
-  chosen,
-  constrained,
-  derivative,
-  dot,
-  gradient,
-  jacobian,
-  random,
-  solve,
-  type ConstrainedSystem,
-  type Vec,
-} from './physics.analytical-mechanics._mech.ts';
-
-const rnd = random(7);
-const randomVec = (n: number): Vec => Array.from({ length: n }, () => 2 * rnd() - 1);
-
-/** 把 w 投影到约束梯度 G 的零空间里：得到一个和此刻（时间冻结）的约束相容的虚位移。 */
-function virtualDisplacement(G: Vec[], w: Vec): Vec {
-  const GGt = G.map((gi) => G.map((gj) => dot(gi, gj)));
-  const coef = solve(GGt, G.map((gi) => dot(gi, w)))!;
-  return w.map((wi, k) => wi - G.reduce((s, gi, i) => s + coef[i] * gi[k], 0));
-}
-
-/** 约束力 Fc 在几个随机虚位移上的虚功的最大绝对值（相对 |Fc|）。 */
-function worstVirtualWork(Fc: Vec, G: Vec[]): number {
-  const size = Math.sqrt(dot(Fc, Fc));
-  return Math.max(
-    ...Array.from({ length: 5 }, () => {
-      const dr = virtualDisplacement(G, randomVec(Fc.length));
-      return Math.abs(dot(Fc, dr)) / (size * Math.sqrt(dot(dr, dr)));
-    }),
-  );
-}
+import { accelerations, agree, bisect, chosen, derivative, solve, type Vec } from './physics.analytical-mechanics._mech.ts';
 
 const g = 9.8;
 
 export const verification: Verification = {
   lesson: 'physics.analytical-mechanics.virtual-work',
   notes: {
-    p1: '数值求 ∂r/∂φ（r = (r cosφ, r sinφ)），Q_φ = F·∂r/∂φ。',
-    p2: '光滑球面、刚性杆、转动的光滑铁丝：配乘子解出真实的约束力，在随机虚位移上虚功为零；粗糙面：支持力加滑动摩擦力，沿运动方向的虚位移上虚功是 −μN|δx| ≠ 0。',
+    p1: '最低点的踏板在地面上的位置写成车前进距离 x 的函数，数值求导得 Q_x = F·∂r/∂x；再按牛顿定律算：曲柄受的力矩经链条传到后轮，地面给车轮往前的静摩擦力，和拉力相加得整车受的水平力，两者一样。',
+    p2: '取 4 颗、2 颗、垂着 8 颗的球圈，下垂部分按静力学解出左右对称的折线。办法一：全部球顺着绳子挪 δs，数值求总势能的导数。办法二：每段斜面上的球串列牛顿方程，下垂部分两头的拉力由静力学算出，解沿绳的加速度。整圈、剪掉以后各算一次。',
     p3: '以 θ = ∠BAC 为广义坐标，数值求 Q_θ(F) = 0 解出 F；再把两根杆当二力杆，对 B、C 两点列受力平衡解一遍。',
     p4: '广义坐标取 m1 的位置和 m2 在动滑轮下的位置，由三个物块的位置按达朗贝尔原理数值解 ÿ1；再用五个未知量（三个加速度、两段绳的拉力）的牛顿方程组解一遍。',
   },
   compute() {
-    // p1：极坐标里的广义力 Q_φ
-    const J = jacobian(([r, phi]) => [r * Math.cos(phi), r * Math.sin(phi)], [3, 0]);
-    const p1 = agree(J[0][1] * 1 + J[1][1] * 2, 3 * 2, 'p1 Q_φ');
+    // p1：往后拉最低点的踏板。x 往前为正，曲柄转角 2πx/5
+    const [pull, develop, crank] = [40, 5, 0.17];
+    const pedal = (x: number): Vec => {
+      const a = (2 * Math.PI * x) / develop; // 从最低点起，往前骑时踏板先朝后
+      return [x - crank * Math.sin(a), -crank * Math.cos(a)];
+    };
+    const qx = -pull * derivative((x) => pedal(x)[0], 0);
+    // 牛顿：后轮半径随便取，曲柄转一圈后轮转 develop/(2πr) 圈，轻质零件上力矩按转速反比传过去
+    const wheelR = 0.34;
+    const wheelTorque = (pull * crank) / (develop / (2 * Math.PI * wheelR));
+    const net = -pull + wheelTorque / wheelR;
+    const p1 = agree(agree(qx, net, 'p1 广义力与牛顿定律'), -40 * (1 - (2 * Math.PI * 0.17) / 5), 'p1 Q_x');
 
-    // p2：哪些是理想约束
-    // A 光滑固定球面上的质点（受重力，有切向速度）
-    const sphere: ConstrainedSystem = {
-      masses: [1, 1, 1],
-      force: () => [0, 0, -g],
-      constraints: [(x) => dot(x, x) - 4],
+    // p2：斯蒂文的球圈。木楔高 1，左斜面长 4、右斜面长 2，球重 1、间隔 1；s 是整圈往左滑过的距离
+    const [hWedge, longSide, shortSide] = [1, 4, 2];
+    const [sinL, sinR] = [hWedge / longSide, hWedge / shortSide];
+    const base = longSide * Math.sqrt(1 - sinL * sinL) + shortSide * Math.sqrt(1 - sinR * sinR);
+    // 垂着的 8 颗：两头挂在底边的两角，第 k 段绳的竖直拉力依次是 4、3、…、−4，水平拉力 H 处处一样。
+    // 两角到最近的球各半个间隔，中间 7 段各一个间隔；二分 H 让总跨度等于底边长
+    const segments = [0.5, 1, 1, 1, 1, 1, 1, 1, 0.5].map((len, k) => ({ len, v: 4 - k }));
+    const span = (H: number): number => segments.reduce((sum, { len, v }) => sum + (len * H) / Math.hypot(H, v), 0);
+    const H = bisect((x) => span(x) - base, 1e-6, 1e4);
+    const corners: Vec[] = [[0, 0]];
+    for (const { len, v } of segments) {
+      const [x, y] = corners[corners.length - 1];
+      corners.push([x + (len * H) / Math.hypot(H, v), y - (len * v) / Math.hypot(H, v)]);
+    }
+    agree(corners[9][1], 0, 'p2 右角和左角一样高');
+    /** 顺着折线从左角走 d 以后的高度。 */
+    const hangingHeight = (d: number): number => {
+      let rest = d;
+      for (let k = 0; k < segments.length; k++) {
+        const { len, v } = segments[k];
+        if (rest <= len || k === segments.length - 1) return corners[k][1] - (rest * v) / Math.hypot(H, v);
+        rest -= len;
+      }
+      throw new Error('走出了折线');
     };
-    const xA = [1.2, -0.4, Math.sqrt(4 - 1.2 ** 2 - 0.4 ** 2)];
-    const vA = [0.3, 0.9, -(0.3 * 1.2 - 0.9 * 0.4) / xA[2]];
-    const rA = constrained(sphere, xA, vA, 0)!;
-    const idealA = worstVirtualWork(rA.constraintForces[0], [gradient((x) => sphere.constraints[0](x, 0), xA)]) < 1e-8;
-    // B 刚性轻杆连着两个质点（受重力，速度随意但和杆长不变相容）
-    const rod: ConstrainedSystem = {
-      masses: [1, 1, 1, 2, 2, 2],
-      force: () => [0, 0, -g, 0, 0, -2 * g],
-      constraints: [(x) => (x[0] - x[3]) ** 2 + (x[1] - x[4]) ** 2 + (x[2] - x[5]) ** 2 - 1],
+    // 球正好在折线的拐角上，取两侧斜率的平均（中心差分就是这样）
+    const potential = (s: number, ring: boolean): number => {
+      let V = 0;
+      for (let i = 0; i < 4; i++) V += hWedge - (i + 0.5 + s) * sinL; // 左斜面，离顶点 i + 0.5
+      for (let i = 0; i < 2; i++) V += hWedge - (i + 0.5 - s) * sinR;
+      if (ring) for (let i = 0; i < 8; i++) V += hangingHeight(i + 0.5 + s);
+      return V;
     };
-    const xB = [0, 0, 0, 0.6, 0.8, 0];
-    const GB = [gradient((x) => rod.constraints[0](x, 0), xB)];
-    const vB = virtualDisplacement(GB, [0.5, -1, 0.2, 1.1, 0.3, -0.7]);
-    const rB = constrained(rod, xB, vB, 0)!;
-    const idealB = worstVirtualWork(rB.constraintForces[0], GB) < 1e-8;
-    // C 木块在粗糙水平面上向右滑：地面的力 = 支持力 + 滑动摩擦力 −μN；地面允许任意水平虚位移
-    const floor: ConstrainedSystem = { masses: [1, 1], force: () => [0, -g], constraints: [(x) => x[1]] };
-    const rC = constrained(floor, [0, 0], [2, 0], 0)!;
-    const normal = rC.constraintForces[0];
-    const mu = 0.3;
-    const contactC = [normal[0] - mu * Math.abs(normal[1]), normal[1]];
-    const idealC = worstVirtualWork(contactC, [gradient((x) => floor.constraints[0](x, 0), [0, 0])]) < 1e-8;
-    // D 匀速转动的光滑直铁丝（水平面内过原点，和 x 轴夹角 ωt）
-    const omega = 1.3;
-    const wire: ConstrainedSystem = {
-      masses: [1, 1],
-      force: () => [0, 0],
-      constraints: [(x, t) => -Math.sin(omega * t) * x[0] + Math.cos(omega * t) * x[1]],
-    };
-    const tD = 0.4;
-    const s = 0.8;
-    const xD = [s * Math.cos(omega * tD), s * Math.sin(omega * tD)];
-    const vD = [0.5 * Math.cos(omega * tD) - s * omega * Math.sin(omega * tD), 0.5 * Math.sin(omega * tD) + s * omega * Math.cos(omega * tD)];
-    const rD = constrained(wire, xD, vD, tD)!;
-    const idealD = worstVirtualWork(rD.constraintForces[0], [gradient((x) => wire.constraints[0](x, tD), xD)]) < 1e-8;
-    const p2 = chosen([idealA, idealB, idealC, idealD]);
+    // 牛顿：未知量 [a, T顶]，两头拉力 E1、E2 往下拽。左串 4a = 4 sinL + E1 − T，右串 2a = T − 2 sinR − E2
+    const tension = Math.hypot(H, 4);
+    const newtonSlide = (E1: number, E2: number): number =>
+      solve(
+        [
+          [4, 1],
+          [2, -1],
+        ],
+        [4 * sinL + E1, -2 * sinR - E2],
+      )![0];
+    const direction = (x: number): number => (Math.abs(x) < 1e-7 ? 0 : Math.sign(x));
+    const moves = [true, false].map((ring) => {
+      const byWork = direction(-derivative((s) => potential(s, ring), 0));
+      const byNewton = direction(newtonSlide(ring ? tension : 0, ring ? Math.hypot(H, -4) : 0));
+      if (byWork !== byNewton) throw new Error(`p2 两种办法不一致：${byWork} / ${byNewton}`);
+      return byWork; // 1 往左，−1 往右，0 不滑
+    });
+    // 选项依次是（整圈，剪掉以后）
+    const outcomes = [
+      [1, 1],
+      [1, 0],
+      [0, 1],
+      [0, -1],
+      [0, 0],
+    ];
+    const p2 = chosen(outcomes.map((o) => o.join() === moves.join()));
 
     // p3：两杆铰接，B 处挂重物，C 端水平力 F 指向 A，∠BAC = π/6；取 l = 1、mg = 1
     const theta = Math.PI / 6;

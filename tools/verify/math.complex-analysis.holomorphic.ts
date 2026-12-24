@@ -11,22 +11,28 @@ const samples: Complex[] = [cx(0), I, I.neg(), cx(1, 2), cx(-1.5, 0.3), cx(2, -1
 export const verification: Verification = {
   lesson: 'math.complex-analysis.holomorphic',
   notes: {
-    p1: '按定义：12 个方向的差商极限在 1 + i 处都相同才取（complexDifferentiableAt）；再在几点上数值核对柯西-黎曼方程的残差为 0。',
+    p1: '四张纸片的 24 种排法全试一遍。办法一：留下满足柯西-黎曼方程的，算 |u_x + iv_x|。办法二：不用方程，每种排法造一个线性函数，留下 12 个方向的差商极限都相同的（complexDifferentiableAt），量一小段的像有多长。两种办法留下的倍数都只有一个，并且相同。',
     p2: '每个函数在 8 个检查点（含 ±i）上看是否有定义（有限）、是否 12 个方向的差商极限都相同，处处通过的算整函数。',
     p3: '柯西-黎曼方程的残差（数值偏导数）对 a、b 是线性的：在两点上取 (a, b) = (0,0)、(1,0)、(0,1) 求出系数，四个方程用最小二乘解 a、b；再用差商核对解出的函数处处复可导。',
     p4: '小圆上的柯西积分求导数（derivativeC），不用 (cos z)′ = −sin z。',
   },
   compute() {
-    const f1 = (z: Complex) => cx(z.re * z.re - z.im * z.im, 2 * z.re * z.im);
-    const d1 = complexDifferentiableAt(f1, cx(1, 1));
-    if (!d1.differentiable) throw new Error('p1：各方向的差商极限不一致');
-    for (const [x, y] of [
-      [0.3, -0.8],
-      [-1.2, 0.5],
-    ]) {
-      const cr = cauchyRiemann((a, b) => a * a - b * b, (a, b) => 2 * a * b, x, y);
-      if (Math.abs(cr.r1) > 1e-8 || Math.abs(cr.r2) > 1e-8) throw new Error('p1：柯西-黎曼方程不成立');
+    const slips = [3, 4, 3, -4];
+    const byEquations: number[] = [];
+    const byQuotients: number[] = [];
+    for (let i = 0; i < 4; i++) {
+      for (let j = 0; j < 4; j++) {
+        for (let k = 0; k < 4; k++) {
+          if (i === j || j === k || i === k) continue;
+          const [ux, uy, vx, vy] = [slips[i], slips[j], slips[k], slips[6 - i - j - k]];
+          if (ux === vy && uy === -vx) byEquations.push(Math.hypot(ux, vx));
+          const linear = (z: Complex) => cx(ux * z.re + uy * z.im, vx * z.re + vy * z.im);
+          if (complexDifferentiableAt(linear, 0).differentiable) byQuotients.push(linear(cx(0.006, 0.008)).abs() / 0.01);
+        }
+      }
     }
+    const p1 = byEquations[0];
+    if (byEquations.length !== byQuotients.length || [...byEquations, ...byQuotients].some((r) => Math.abs(r - p1) > 1e-9)) throw new Error('p1：倍数不唯一，或者两种办法不一致');
 
     const fs: ((z: Complex) => Complex)[] = [(z) => z.conj(), (z) => cx(1).div(z.mul(z).add(1)), (z) => z.mul(z).mul(z).add(cexp(z)), (z) => csin(z).mul(ccos(z))];
     const p2 = fs
@@ -78,7 +84,7 @@ export const verification: Verification = {
 
     const p4 = derivativeC(ccos, I);
     return {
-      p1: { type: 'tuple', value: [d1.derivative.re, d1.derivative.im] },
+      p1: { type: 'number', value: p1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'tuple', value: [a, b] },
       p4: { type: 'tuple', value: [p4.re, p4.im] },

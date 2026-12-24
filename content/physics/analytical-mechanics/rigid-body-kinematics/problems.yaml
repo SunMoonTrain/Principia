@@ -1,44 +1,40 @@
 - id: p1
   tier: easy
   statement: |
-    某时刻刚体的欧拉角${\theta=\frac\pi3}$，三个欧拉角的变化率是
+    1982 年 5 月，美国的大学入学考试 SAT 出了这样一道题。小圆的半径是大圆的三分之一。大圆不动，小圆贴着它的外缘滚动，不打滑，绕一周回到出发的地方。小圆一共转了几圈？
 
-    $$
-    \dot\varphi=2\,\mathrm{rad/s},\qquad \dot\theta=1\,\mathrm{rad/s},\qquad \dot\psi=3\,\mathrm{rad/s} .
-    $$
+    五个选项是一圈半、3 圈、6 圈、4 圈半、9 圈。约 30 万人考完以后，三名考生写信指出，没有一个是对的。考卷只好全部重新算分。
 
-    求这时角速度矢量的大小，保留三位有效数字。
+    在小圆上画一支箭头，从纸面上看，箭头的方向转过一整周算一圈。正确的圈数是多少？
   answer:
     type: number
-    value: sqrt(20)
-    unit: |
-      $\mathrm{rad/s}$
-  tolerance: { rel: 5.0e-3 }
+    value: 4
+    exact: true
   hints:
     - |
-      角速度是${\boldsymbol{\omega}=\dot\varphi\,\vb{e}_3+\dot\theta\,\vb{e}_N+\dot\psi\,\vb{e}'_3}$。$z$轴、节线、$3'$轴两两之间的夹角各是多少？
+      把两个圆心连一条线。小圆的转动可以拆成两次，一次是跟着这条连线转，一次是相对连线自转。两次转动的:term[角速度]{id="physics.analytical-mechanics.angular-velocity"}怎样合起来？
     - |
-      节线和另外两根轴都垂直，而${\vb{e}_3\cdot\vb{e}'_3=\cos\theta}$。所以
+      设连线以角速度$\Omega$绕大圆的圆心转。站在连线上看，两个圆心都不动，大圆在倒着转，小圆像一个齿轮被它带着转。
 
-      $$
-      |\boldsymbol{\omega}|^2=\dot\varphi^2+\dot\theta^2+\dot\psi^2+2\dot\varphi\dot\psi\cos\theta .
-      $$
+      两个圆边缘的速率相同，半径之比是 3 比 1。小圆相对连线的角速度是多少，朝哪边？
     - |
-      代入，
+      站在连线上看，大圆以$\Omega$倒着转。不打滑，两圆边缘的速率相同，小圆的半径是三分之一，所以它相对连线的角速度大小是$3\Omega$。两个外切的圆转向相反，所以它的方向和连线的转动相同。
+
+      两次转动的轴平行，角速度直接相加：
 
       $$
-      |\boldsymbol{\omega}|^2=4+1+9+2\times2\times3\times\frac12=20 .
+      \omega=\Omega+3\Omega=4\Omega .
       $$
 
-      所以${|\boldsymbol{\omega}|=\sqrt{20}\approx4.47\,\mathrm{rad/s}}$，填 4.47。
+      连线转一周，小圆就转了 4 圈。答案是$4$。
   solution: |
-    节线和$z$轴、$3'$轴都垂直，后两根轴的夹角是$\theta$，所以
+    连线的角速度是$\Omega$，小圆相对连线的角速度是$3\Omega$，方向相同。合起来是$4\Omega$，所以是 4 圈。
 
-    $$
-    |\boldsymbol{\omega}|^2=\dot\varphi^2+\dot\theta^2+\dot\psi^2+2\dot\varphi\dot\psi\cos\theta=4+1+9+6=20 .
-    $$
+    也可以只看小圆的圆心。小圆的半径是$r$，圆心走的是半径$4r$的一圈，路程是小圆周长的 4 倍。小圆每转一圈，圆心正好前进一个周长，所以转了 4 圈。
 
-    ${|\boldsymbol{\omega}|=\sqrt{20}\approx4.47\,\mathrm{rad/s}}$。漏掉交叉项会得到$\sqrt{14}$，那是把三根轴都当成互相垂直的了。
+    出题的人心里的答案是 3，因为大圆的周长是小圆的 3 倍。这只数了相对连线的自转，漏掉了被连线带着兜的那一圈。拿两枚一样的硬币试试，一枚绕另一枚滚一周，上面的头像转了两圈，不是一圈。
+
+    地球也这样。一年里太阳升落约 365 次，从星星那边看，地球自转了约 366 圈，多出来的一圈就是绕太阳兜的那一圈。
 
 - id: p2
   tier: easy
@@ -86,38 +82,54 @@
 - id: p3
   tier: medium
   statement: |
-    刚体做规则进动：${\theta=\frac\pi3}$保持不变，${\dot\varphi=\dot\psi=1.5\,\mathrm{rad/s}}$。求角速度矢量与刚体$3'$轴的夹角。用弧度表示，可以填含$\pi$的式子，也可以保留三位有效数字。
+    公元前二世纪，喜帕恰斯（Hipparchus）量得角宿一（Spica）离秋分点$6^\circ$。约 160 年前，提莫恰里斯（Timocharis）量到的却是$8^\circ$。星星几乎没有动，是地球的对称轴在慢慢兜圈。它绕着一根垂直于地球公转平面的直线转，160 年里方位角变了$2^\circ$。
+
+    照这两个数，把地球的运动当作规则进动。对称轴和那根直线的夹角保持$23.4^\circ$，匀速地兜圈，地球同时每天绕对称轴自转一圈。地球当作半径$6370\,\mathrm{km}$的球，别的摆动都不计。
+
+    此刻地球真正绕着转的是瞬时转轴。它在北极附近穿出地面的地方，离对称轴穿出地面的地方有多远？以厘米为单位，保留两位有效数字。
   answer:
     type: number
-    value: pi/6
-  tolerance: { rel: 5.0e-3 }
+    value: 6.37e8*sin(23.4*pi/180)*2/(360*160*365.25)
+    unit: |
+      厘米
+  tolerance: { abs: 0.5 }
   hints:
     - |
-      ${\boldsymbol{\omega}=\dot\varphi\,\vb{e}_3+\dot\psi\,\vb{e}'_3}$。夹角的余弦是$\frac{\boldsymbol{\omega}\cdot\vb{e}'_3}{|\boldsymbol{\omega}|}$。
+      :term[角速度]{id="physics.analytical-mechanics.angular-velocity"}是两份加起来的，一份沿对称轴，一份沿那根直线。后一份很小，却不沿对称轴，把$\boldsymbol{\omega}$带歪了一点点。歪的角乘地球半径，就是要求的距离。
     - |
-      分子、分母各是
+      兜圈的角速度记作$\Omega$，自转的角速度记作$s$。160 年转$2^\circ$，一圈要${160\times180=28800}$年。所以
 
       $$
-      \boldsymbol{\omega}\cdot\vb{e}'_3=\dot\varphi\cos\theta+\dot\psi,\qquad |\boldsymbol{\omega}|^2=\dot\varphi^2+\dot\psi^2+2\dot\varphi\dot\psi\cos\theta .
+      \frac\Omega s=\frac1{28800\times365.25}\approx9.51\times10^{-8} .
       $$
+
+      $\Omega$垂直于对称轴的那一部分是$\Omega\sin23.4^\circ$。
     - |
-      记${\dot\varphi=\dot\psi=a}$，${a>0}$。分子是$a(1+\cos\theta)$，分母是$a\sqrt{2(1+\cos\theta)}$。所以余弦是
+      $\boldsymbol{\omega}$沿对称轴的分量几乎就是$s$，垂直于对称轴的分量是$\Omega\sin23.4^\circ$。夹角很小，约等于两者之比：
 
       $$
-      \sqrt{\frac{1+\cos\theta}2}=\cos\frac\theta2 .
+      \frac{\Omega\sin23.4^\circ}s\approx9.51\times10^{-8}\times0.397\approx3.78\times10^{-8} .
       $$
 
-      夹角是${\frac\theta2=\frac\pi6\approx0.524}$，填`pi/6`或 0.524。
+      乘上地球半径：
+
+      $$
+      6.37\times10^8\,\mathrm{cm}\times3.78\times10^{-8}\approx24\,\mathrm{cm} .
+      $$
+
+      答案填 24。
   solution: |
-    记${\dot\varphi=\dot\psi=a}$，${a>0}$。夹角的余弦是
+    兜一圈要 28800 年，合约${1.05\times10^7}$天。瞬时转轴和对称轴的夹角约是
 
     $$
-    \frac{a(1+\cos\theta)}{a\sqrt{2(1+\cos\theta)}}=\sqrt{\frac{1+\cos\theta}2}=\cos\frac\theta2 ,
+    \frac{\sin23.4^\circ}{1.05\times10^7}\approx3.8\times10^{-8} ,
     $$
 
-    所以夹角是${\frac\theta2=\frac\pi6\approx0.524}$。
+    在地面上是约 24 厘米。
 
-    也可以看图。两个一样长的矢量相加，和平分它们的夹角。所以$\boldsymbol{\omega}$正好在$z$轴和$3'$轴的正中间，和转得多快无关。
+    整个地球这么大，两根轴在北极只隔着不到一张 A4 纸的长。两千多年前量到的$2^\circ$，加上倾角和地球半径，就能把它算出来。由例 1，瞬时转轴在地球里扫出本体锥。所以它在地面上每天绕对称轴画一个小圈，半径就是这么大。
+
+    今天量得兜一圈约 2.6 万年，算出来是约 27 厘米。这种慢慢的兜圈叫岁差。真实的地球还有别的摆动，瞬时转轴能偏开几米。
 
 - id: p4
   tier: medium

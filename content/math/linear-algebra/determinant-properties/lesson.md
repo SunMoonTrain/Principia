@@ -118,7 +118,7 @@ $20!$项一项也没有漏。消元每造出一个$0$，含这个位置的项就
 ::anchor{id="thm-det-product"}
 **乘积的:term[行列式]{id="math.linear-algebra.determinant"}**　同阶:term[方阵]{id="math.linear-algebra.square-matrix"}$A$、$B$满足$\det(AB)=\det A\det B$。
 
-读法：两个变换先后作用，体积的放大倍数相乘，正负号也相乘。从图形上看为什么该是这样，留给第 7 题。
+读法：两个变换先后作用，体积的放大倍数相乘，正负号也相乘。先作用$B$，体积乘以$|\det B|$。再作用$A$，又乘以$|\det A|$。朝向翻两次，等于没有翻。
 
 :::proof
 **证明思路**：固定$A$，把${f(B)=\det(AB)}$看成$B$的各列的函数。由[矩阵乘法的定义](lesson:math.linear-algebra.matrices#def-matrix-product)，$AB$的第$j$列是$A\vb b_j$。于是：
@@ -270,5 +270,5 @@ $$
 - 「做:term[初等行变换]{id="math.linear-algebra.elementary-row-operation"}不改变:term[行列式]{id="math.linear-algebra.determinant"}。」三种里只有「一行的倍数加到另一行」保证不变。交换两行要变号，一行乘以$c$要把行列式乘以$c$。
 - 「${\det(A+B)=\det A+\det B}$。」行列式对乘法友好，对加法不是。例如二阶时，$I$和$-I$的行列式都是 1，加起来是 2。可是${I+(-I)}$是:term[零矩阵]{id="math.linear-algebra.zero-matrix"}（zero matrix），行列式是$0$。
 - 「${\det(cA)=c\det A}$。」$A$有不止一列时，$c$不只提出来一次。该乘几，见[行列式：有向面积与体积](lesson:math.linear-algebra.determinant)第 5 题。
-- 「${AB\ne BA}$，所以$\det(AB)$和$\det(BA)$也可能不同。」两者一定相同，道理见第 7 题。
+- 「${AB\ne BA}$，所以$\det(AB)$和$\det(BA)$也可能不同。」两者一定相同，都等于${\det A\det B}$。矩阵相乘不能换次序，数相乘可以。
 - 「按行展开时，:term[代数余子式]{id="math.linear-algebra.cofactor"}就是:term[余子式]{id="math.linear-algebra.minor"}。」还要乘$(-1)^{i+j}$，例如$a_{12}$的代数余子式是$-M_{12}$。

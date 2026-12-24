@@ -1,11 +1,11 @@
 // 独立验算 physics.electromagnetism.lorentz-force 的 p1–p4（简单题、中等题）。
-// 两套算法：一是讲解里的公式 R = mv/(|q|B)、f = |q|B/(2πm)、速度选择器 v = E/B、螺距 v∥·2πm/(|q|B)；
+// 两套算法：一是讲解里的公式 R = mv/(|q|B)、f = |q|B/(2πm)、螺距 v∥·2πm/(|q|B)；
 // 二是不用这些式子：用四阶龙格-库塔法积分 m dv/dt = q(E + v × B)，二分出速度分量变号的时刻，读位置。
 // 单独运行：npx tsx tools/verify/physics.electromagnetism.lorentz-force.ts
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { type V3, agree, bisect, check, chosen, cross, lorentzRhs, rk4, rk4Until } from './physics.electromagnetism._es.ts';
+import { type V3, agree, check, chosen, cross, lorentzRhs, rk4, rk4Until } from './physics.electromagnetism._es.ts';
 
 const zero = (): V3 => [0, 0, 0];
 
@@ -34,18 +34,22 @@ function periodNumeric(qOverM: number, B: number): number {
 export const verification: Verification = {
   lesson: 'physics.electromagnetism.lorentz-force',
   notes: {
-    p1: 'R = mv/(eB)；和龙格-库塔法积分质子的运动、半圈后到起点的距离除以 2 核对。',
+    p1: 'R = mv/(2eB)，走了 L 以后横着偏开 R − √(R² − L²)；和龙格-库塔法积分 α 粒子的运动、读前进 3.70 cm 那一刻的横向位移核对。',
     p2: '逐条用龙格-库塔法数值求半径、周期：A 同速度时电子和质子的半径之比是 mₑ/mₚ（错）；B 同动量时半径相同（对）；C B 加倍时周期减半、频率加倍（对）；D 反例：速度平行于磁场时沿直线匀速运动，磁场不为零（错）；E v × B = x̂ × ẑ = −ŷ，受力沿 −y（错）。',
-    p3: 'v = E/B₁，落点距离 2mv/(eB₂)；和数值核对：在速度选择器里二分出直线通过（横向位移为零）的速度，再积分半圈读落点。常量按题面：1 u = 1.6605×10⁻²⁷ kg，e = 1.6022×10⁻¹⁹ C。',
+    p3: '直径 2√(2mK)/(eB)，两种铀离子的直径之差；和龙格-库塔法各积分半圈、读两个落点的距离核对。常量按题面。',
     p4: '螺距 v cos30°·2πm/(eB)；和龙格-库塔法积分电子绕一整圈（垂直于磁场的速度分量回到原方向）沿磁场前进的距离核对。',
   },
   compute() {
     // p1
     const mp = 1.6726e-27;
     const e1 = 1.6022e-19;
-    const v1 = 3.0e5;
-    const B1 = 0.1;
-    const p1 = agree(radiusNumeric(e1 / mp, v1, B1) * 100, ((mp * v1) / (e1 * B1)) * 100, 'p1', 1e-8);
+    const qmA = (2 * 1.602e-19) / 6.645e-27;
+    const vA = 1.9e7;
+    const BA = 0.837;
+    const LA = 0.037;
+    const RA = vA / (qmA * BA);
+    const exit = rk4Until(lorentzRhs(qmA, zero, () => [0, 0, BA]), [0, 0, 0, vA, 0, 0], 0, 1e-12, 1e6, (_t, s) => s[0] - LA);
+    const p1 = agree(Math.abs(exit.y[1]) * 1000, (RA - Math.sqrt(RA * RA - LA * LA)) * 1000, 'p1', 1e-6);
 
     // p2
     const me = 9.109e-31;
@@ -70,20 +74,16 @@ export const verification: Verification = {
     const p2 = chosen([A, Bopt, C, D, E]);
 
     // p3
-    const m3 = 40 * 1.6605e-27;
+    const u3 = 1.6605e-27;
     const e3 = 1.6022e-19;
-    const qm3 = e3 / m3;
-    const Esel = 1.0e4;
-    const Bsel = 0.1;
-    const Bmag = 0.4;
-    // 速度选择器：E 沿 +y、B 沿 +z，离子沿 +x 飞 10 cm，横向位移为零的速度
-    const deflect = (vx: number) => {
-      const f = lorentzRhs(qm3, () => [0, Esel, 0], () => [0, 0, Bsel]);
-      return rk4(f, [0, 0, 0, vx, 0, 0], 0, 0.1 / vx, 2000)[1];
+    const K3 = 5.61e-15;
+    const B3 = 0.34;
+    const landing = (A: number) => {
+      const m = A * u3;
+      return Math.abs(orbitEvent(e3 / m, Math.sqrt((2 * K3) / m), B3, 1e-4 / ((e3 / m) * B3)).y[1]);
     };
-    const vSel = bisect(deflect, 0.5e5, 2e5);
-    const hit3 = orbitEvent(qm3, vSel, Bmag, 1e-4 / (qm3 * Bmag));
-    const p3 = agree(Math.abs(hit3.y[1]) * 100, ((2 * m3 * (Esel / Bsel)) / (e3 * Bmag)) * 100, 'p3', 1e-8);
+    const width = (A: number) => (2 * Math.sqrt(2 * A * u3 * K3)) / (e3 * B3);
+    const p3 = agree((landing(238.05) - landing(235.04)) * 100, (width(238.05) - width(235.04)) * 100, 'p3', 1e-6);
 
     // p4
     const m4 = 9.109e-31;

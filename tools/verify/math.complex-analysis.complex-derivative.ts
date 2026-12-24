@@ -3,7 +3,7 @@
 // 单独运行：npx tsx tools/verify/math.complex-analysis.complex-derivative.ts
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { Complex, complexDifferentiableAt, cx, derivativeC, I } from './math.complex-analysis._complex.ts';
+import { circle, Complex, complexDifferentiableAt, cx, derivativeC, mullerRoot } from './math.complex-analysis._complex.ts';
 
 /**
  * 集合是不是区域（开、连成一片），只在窗口 [−3, 3]² 里看：
@@ -40,13 +40,27 @@ function isDomain(inSet: (z: Complex) => boolean, boundary: ((z: Complex) => num
 export const verification: Verification = {
   lesson: 'math.complex-analysis.complex-derivative',
   notes: {
-    p1: '小圆上的柯西积分求导数（derivativeC），不用求导公式。',
+    p1: '办法一：导数用小圆上的柯西积分求（derivativeC），解 f′(0) = 3e^{−iπ/2} 得 c，再解 f′(z) = 1（Muller 法），不用求导公式。办法二：照题面量小人：在 [−3, 3]² 的格点上取一段很小的身子，比变形前后的长短和方向，找变得最少的格点。',
     p2: '在窗口 [−3, 3]² 里按定义查：边界上取几个坐标能精确表示的点，有一个属于集合就不是开集；网格上连边（沿边不穿过边界曲线）数连通块。先拿闭圆盘（不开）、{Re z ≠ 0}（不连通）、去掉原点的平面（是区域）检验判法。',
     p3: '按定义：12 个方向的差商极限（complexDifferentiableAt），相同才取。',
-    p4: '小圆上的柯西积分求导数（derivativeC，半径 0.1，离极点 1 有 √2 远）。',
+    p4: '办法一：Muller 法解 f′(z) = 0（导数用 derivativeC），挑出落在圆上的根，代入 f。办法二：直接把圆上 20 万个点搬过去，找折线转角最大的顶点，转角要接近 180°，别处的转角都很小。',
   },
   compute() {
-    const p1 = derivativeC((z) => z.mul(z).mul(z).sub(z.scale(2)), I);
+    const quad = (c: Complex) => (z: Complex) => z.mul(z).add(c.mul(z));
+    const c = mullerRoot((t) => derivativeC(quad(t), 0).sub(Complex.fromPolar(3, -Math.PI / 2)), cx(0.3, 0.2));
+    const p1 = mullerRoot((z) => derivativeC(quad(c), z).sub(1), cx(0.1, -0.2));
+    let still: Complex = cx(0);
+    let least = Infinity;
+    for (let i = -30; i <= 30; i++) {
+      for (let j = -30; j <= 30; j++) {
+        const z = cx(i / 10, j / 10);
+        const body = cx(0, 1e-5);
+        const after = quad(cx(0, -3))(z.add(body)).sub(quad(cx(0, -3))(z));
+        const change = after.div(body).sub(1).abs();
+        if (change < least) [least, still] = [change, z];
+      }
+    }
+    if (!still.isClose(p1, 1e-9) || least > 1e-4) throw new Error('p1：两种办法不一致');
 
     const unit = [cx(1), cx(0, 1), cx(-1), cx(0, -1)];
     const radius2 = [cx(2), cx(0, 2), cx(-2), cx(0, -2)];
@@ -68,7 +82,19 @@ export const verification: Verification = {
 
     const d3 = complexDifferentiableAt((z) => z.mul(z).add(z.scale(3)), cx(1, -1));
     if (!d3.differentiable) throw new Error('p3：各方向的差商极限不一致');
-    const p4 = derivativeC((z) => z.add(1).div(z.sub(1)), I);
+    const wing = (z: Complex) => z.add(cx(4).div(z));
+    const center = cx(-0.4, 0.7);
+    const onCircle = [cx(1.7, 0.2), cx(-1.7, 0.2)].map((s) => mullerRoot((z) => derivativeC(wing, z), s)).filter((z) => Math.abs(z.sub(center).abs() - 2.5) < 1e-8);
+    if (onCircle.length !== 1) throw new Error('p4：圆上导数为 0 的点不是恰好一个');
+    const p4 = wing(onCircle[0]);
+    const N = 200000;
+    const ring = circle(center, 2.5);
+    const image = Array.from({ length: N }, (_, k) => wing(ring.z((2 * Math.PI * k) / N)));
+    const turn = image.map((w, k) => Math.abs(image[(k + 1) % N].sub(w).div(w.sub(image[(k + N - 1) % N])).arg()));
+    let sharp = 0;
+    for (let k = 1; k < N; k++) if (turn[k] > turn[sharp]) sharp = k;
+    if (turn[sharp] < 3 || !image[sharp].isClose(p4, 1e-3)) throw new Error('p4：两种办法不一致');
+    if (turn.some((t, k) => t > 0.1 && !image[k].isClose(p4, 1e-3))) throw new Error('p4：别处还有尖点');
     return {
       p1: { type: 'tuple', value: [p1.re, p1.im] },
       p2: { type: 'choice', value: p2 },

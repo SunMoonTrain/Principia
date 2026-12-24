@@ -172,7 +172,7 @@ $$
 - ${s\ne0}$时${u_x\ne v_y}$，:term[柯西-黎曼方程]{id="math.complex-analysis.cauchy-riemann-equations"}不成立，正方形的像不再是正方形。只有${p=q=0}$例外：像仍是正方形，却翻了面。
 - 把$s$拖到$0$，方程成立，线性近似就是乘以:term[复数]{id="math.complex-analysis.complex-number"}$p+qi$。只要${p+qi\ne0}$，正方形就变回正方形，也不翻面。
 
-拖动时留意两支箭头的长短和夹角，第 7 题要用。
+拖动时留意两支箭头。${s=0}$时，只要${p+qi\ne0}$，它们就一样长，「e₁ 的像」那支逆时针转$90^\circ$，正好是「e₂ 的像」那支。
 
 ## 例题
 

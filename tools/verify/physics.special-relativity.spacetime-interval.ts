@@ -5,7 +5,7 @@
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { agree, bisect, chosen, clockRate, radar, type Ev } from './physics.special-relativity._relativity.ts';
+import { agree, bisect, boost, check, chosen, clockRate, radar, type Ev } from './physics.special-relativity._relativity.ts';
 
 /** 雷达坐标下两个事件的坐标差。 */
 function diff(v: number, c: number, a: Ev, b: Ev): { t: number; x: number; y: number } {
@@ -37,47 +37,62 @@ function sametime(c: number, a: Ev, b: Ev): number | null {
 export const verification: Verification = {
   lesson: 'physics.special-relativity.spacetime-interval',
   notes: {
-    p1: '对 S′ 的速度二分，用雷达法找出让两事件同地的惯性系，读 Δt′；和 √(Δt² − Δx²/c²) 核对。',
-    p2: '先按 Δs² 的正负分类；再对 A 到 E 各自（D 先把空间位移转到 x 轴上，长 √0.72）用二分法找让两事件同地的惯性系，找得到的正是 Δs² > 0 的 A、D。',
-    p3: '粒子的世界线是两段直线（地面时间各 5 μs）：每一段用二分法找出让这一段两端同地的惯性系，读 Δt′ 再相加；另把粒子的钟当成光钟、按两段的速度分别追光求读数比；和 Σ Δt_i √(1 − β_i²) 核对。顺带核对两端之间直线的固有时 √51 ≈ 7.14 比它长。',
+    p1: '表最多走多久：一是用雷达法找出让两次开瓶同地的惯性系，读 Δt′；二是在中途各处折一下，用光钟的读数比把两段加起来，取最大的。都是 12 分钟。A、B、C 另用等速率折返的走法找出一个比光慢的速率，确实走出那么多。',
+    p2: '取同时的惯性系里相距 1 光秒的两件事。用雷达法换到一批惯性系：距离都不小于 1，也不都等于 1（A、B 错）；找不到同地的惯性系（C 错）；二分找回同时的惯性系，距离是 1（D 对）；β = 0.99999999 时时间差约 7071 秒，雷达法在 β = 0.999 处和公式一致（E 对）。',
+    p3: '一是用大整数精确算 (T + δ)² − T² 再开方；二是把 T 缩成 1，用雷达法找出让「出发」「被记到」同地的惯性系，读固有时，在 δ/T = 0.01、0.001 两处求它和 √(δ/T) 之比，外推到 0 再放大回去。',
     p4: '对 S′ 的速度二分，找出让两事件同时的惯性系，读 |Δx′|；和 √(Δx² − c²Δt²) 核对。',
   },
   compute() {
     const c = 3e8;
     const O: Ev = { t: 0, x: 0 };
 
-    // p1
-    const tau1 = sameplace(c, O, { t: 13e-6, x: 3600 });
-    if (tau1 === null) throw new Error('p1 不是类时');
-    const p1 = agree(tau1 * 1e6, Math.sqrt(13e-6 ** 2 - (3600 / c) ** 2) * 1e6, 'p1');
-
-    // p2（c = 1，单位秒、光秒）
-    const pairs: [number, number][] = [
-      [2, 1.2],
-      [1, 1.5],
-      [3, 3],
-      [1, Math.hypot(0.6, 0.6)],
-      [0, 0.1],
-    ];
-    const bySign = pairs.map(([dt, dr]) => dt * dt - dr * dr > 1e-12);
-    const byFrame = pairs.map(([dt, dr]) => sameplace(1, O, { t: dt, x: dr }) !== null && dt * dt - dr * dr !== 0);
-    bySign.forEach((s, i) => {
-      if (s !== byFrame[i]) throw new Error(`p2 第 ${i + 1} 项两种判法不一致`);
+    // p1（c = 1，分钟、光分）
+    const F: Ev = { t: 13, x: 5 };
+    const longest = sameplace(1, O, F);
+    if (longest === null) throw new Error('p1 不是类时');
+    let bent = 0;
+    for (let i = 1; i < 52; i++) {
+      const t = i / 4;
+      for (let j = -120; j <= 160; j++) {
+        const x = (5 * t) / 13 + j / 40;
+        if (Math.abs(x) >= t || Math.abs(5 - x) >= 13 - t) continue;
+        bent = Math.max(bent, t * clockRate(x / t, 1) + (13 - t) * clockRate((5 - x) / (13 - t), 1));
+      }
+    }
+    agree(bent, longest, 'p1 折一下的走法里最长的');
+    agree(longest, Math.sqrt(13 ** 2 - 5 ** 2), 'p1');
+    const claims = [0.5, 5, 11 + 50 / 60, 12.5, 13];
+    claims.forEach((m, i) => {
+      if (m > longest) return;
+      const u = bisect((s) => 13 * clockRate(s, 1) - m, 5 / 13, 0.99999);
+      check(u < 1 && u * 13 >= 5, `p1 第 ${i + 1} 人的走法`);
     });
-    const p2 = chosen(bySign);
+    const p1 = chosen(claims.map((m) => m > longest));
 
-    // p3（c = 1，时间用 μs、距离用光走 1 μs 的距离）
-    const M: Ev = { t: 5, x: 0.6 * 5 };
-    const B: Ev = { t: 10, x: M.x + 0.8 * 5 };
-    const leg1 = sameplace(1, O, M);
-    const leg2 = sameplace(1, M, B);
-    if (leg1 === null || leg2 === null) throw new Error('p3 某一段不是类时');
-    const byClock = 5 * clockRate(0.6, 1) + 5 * clockRate(0.8, 1);
-    agree(leg1 + leg2, byClock, 'p3 两种操作性算法');
-    const p3 = agree(leg1 + leg2, 5 * Math.sqrt(1 - 0.36) + 5 * Math.sqrt(1 - 0.64), 'p3');
-    const straight = sameplace(1, O, B);
-    if (straight === null || !(straight > p3)) throw new Error('p3 两端之间的直线固有时应当更长');
-    agree(straight, Math.sqrt(51), 'p3 直线的固有时');
+    // p2（c = 1，秒、光秒）
+    const S2: Ev = { t: 0, x: 1 };
+    const dist = Array.from({ length: 199 }, (_, i) => Math.abs(diff(-0.99 + 0.01 * i, 1, O, S2).x));
+    const A2 = dist.every((d) => Math.abs(d - 1) < 1e-9);
+    const B2 = dist.some((d) => d < 1 - 1e-9);
+    const C2 = sameplace(1, O, S2) !== null;
+    const M2: Ev = { t: boost(0.6, 0, 1)[0], x: boost(0.6, 0, 1)[1] };
+    const back = sametime(1, O, M2);
+    const D2 = back !== null && Math.abs(back - 1) < 1e-9;
+    agree(Math.abs(diff(0.999, 1, O, S2).t), Math.abs(boost(0.999, 0, 1)[0]), 'p2 E');
+    const E2 = Math.abs(boost(0.99999999, 0, 1)[0]) > 3600;
+    const p2 = chosen([A2, B2, C2, D2, E2]);
+
+    // p3（秒；T 是光走的时间，δ 是晚到的时间）
+    const T3 = 168000n * 31600000n;
+    const late3 = 13n;
+    const exact3 = Math.sqrt(Number((T3 + late3) ** 2n - T3 ** 2n)) / 86400;
+    const scale = (r: number): number => {
+      const own = sameplace(1, O, { t: 1 + r, x: 1 });
+      if (own === null) throw new Error('p3 不是类时');
+      return own / Math.sqrt(r);
+    };
+    const limit3 = (10 * scale(0.001) - scale(0.01)) / 9;
+    const p3 = agree((limit3 * Math.sqrt(Number(T3 * late3))) / 86400, exact3, 'p3', 1e-5);
 
     // p4
     const d4 = sametime(c, O, { t: 2e-6, x: 1000 });
@@ -85,7 +100,7 @@ export const verification: Verification = {
     const p4 = agree(d4, Math.sqrt(1000 ** 2 - (c * 2e-6) ** 2), 'p4');
 
     return {
-      p1: { type: 'number', value: p1 },
+      p1: { type: 'choice', value: p1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: p3 },
       p4: { type: 'number', value: p4 },
