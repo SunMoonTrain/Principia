@@ -85,8 +85,8 @@ export const verification: Verification = {
       [1, 1],
       [1, 0],
       [0, 1],
-      [0, -1],
       [0, 0],
+      [0, -1],
     ];
     const p2 = chosen(outcomes.map((o) => o.join() === moves.join()));
 

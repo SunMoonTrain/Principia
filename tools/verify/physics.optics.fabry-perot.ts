@@ -44,7 +44,7 @@ export const verification: Verification = {
     const p1 = agree(hits[0] / 1000, formula1, 'p1 缝宽', 1e-9);
 
     // p2
-    const offsets = [3, 8, 18, -12, 33];
+    const offsets = [3, 8, 18, 33, -12];
     const isMultiple = (x: number, step: number) => Math.abs(x / step - Math.round(x / step)) < 1e-9;
     const fsr = (d: number) => C3 / (2 * d) / 1e9; // GHz
     const byFsr = offsets.map((x) => isMultiple(x - 3, fsr(0.01)) && isMultiple(x - 8, fsr(0.015)));

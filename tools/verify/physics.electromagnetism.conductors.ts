@@ -62,10 +62,10 @@ export const verification: Verification = {
       16,
     );
     check(Math.abs(net - Qg) < 1e-6 * Qg, 'p2：感应电荷的总量是 +q/a');
-    const A2 = net < 0;
+    const D2 = net < 0; // 留下的是负电荷
     const untouched = images(a0, 0).reduce((t, c) => t + c.q, 0);
     const B2 = Math.abs(untouched) > 1e-6 * q;
-    const D2 = Math.abs(net) > 1e-6 * q;
+    const A2 = Math.abs(net) > 1e-6 * q; // 接地时盘上有净电荷
     // E：净电荷保持 Qg，距离从 a0 拉到很远；点电荷受的力（负 = 指向球）
     const force = (a: number) => -q * fieldAt(images(a, Qg), [a, 0, 0])[0];
     check([1.5, 2, 5, 50].every((a) => force(a) < 0), 'p2 E：一路都是吸引');

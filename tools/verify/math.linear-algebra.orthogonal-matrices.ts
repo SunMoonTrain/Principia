@@ -65,9 +65,9 @@ export const verification: Verification = {
     const claims: ((A: Mat) => boolean)[] = [
       (A) => near(sq(A.map((r, i) => r[i])), S) && near(sq(A.map((r, i) => r[3 - i])), S),
       (A) => transpose(A).every((c) => near(sq(c), S)),
-      (A) => near(det(A), S),
-      (A) => near(norm(matVec(A, [1, 2, 3, 4])), norm([1, 2, 3, 4])),
       (A) => matVec(A, A[0]).every((x, i) => Math.abs(x - (i === 0 ? S : 0)) < 1e-6),
+      (A) => near(norm(matVec(A, [1, 2, 3, 4])), norm([1, 2, 3, 4])),
+      (A) => near(det(A), S),
     ];
     const p2 = claims.flatMap((claim, i) => (samples.every(claim) ? [i + 1] : []));
     if (!claims[0](euler)) throw new Error('p2：欧拉方阵的对角线不对');

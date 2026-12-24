@@ -111,9 +111,9 @@ export const verification: Verification = {
     // 五个选项各说「哪些有理数会出怪事」，和样本里的每一类逐个比
     const claims: ((name: string) => boolean)[] = [
       (s) => s === '-1/1',
-      (s) => s !== '1/1',
-      (s) => s.startsWith('-'),
       (s) => s !== '1/1' && s !== '0/1',
+      (s) => s.startsWith('-'),
+      (s) => s !== '1/1',
       () => true,
     ];
     const fits = trueOptions(claims.map((c) => [...odd].every(([name, v]) => c(name) === v)));

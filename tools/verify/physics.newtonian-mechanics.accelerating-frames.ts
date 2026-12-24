@@ -17,7 +17,7 @@ export const verification: Verification = {
   lesson: 'physics.newtonian-mechanics.accelerating-frames',
   notes: {
     p1: '飞机里看：tanθ = a₀/g，a₀ = (90 − 50)/16，合力偏向机尾，觉得抬头，取正；和地面上核对：座椅对人的力满足 F = m(a − g)，解出它的两个分量；另一架以仰角 θ 匀速爬升的飞机，座椅的力在机身坐标里的两个分量之比和它相同，在 θ 上二分。',
-    p2: '取船头方向为正，水面的斜率由地面上的牛顿第二定律求：水面上一小块水只受重力和垂直于水面的力 N，N·n = m(a − g)，力向前倾，水面就前低后高。A 前进减速 a < 0，船头高（对）；B 质量取 1、1000 kg，斜率相同，且由斜角反推得出 a（对）；C 照伽利略的说法，海边的速率取 |公转 + 自转|（30、0.46 km/s），对时间求差商当作船的加速度，数一天里同一头的水面有几次最高，只有 1 次（错）；D 灯绳的方向在船里用重力加惯性力算，水面的方向在地面上由真实的力算，两者的点乘是 0（错）；E 后退、越退越快，v < 0、a < 0，也是船头高（错）。',
+    p2: '取船头方向为正，水面的斜率由地面上的牛顿第二定律求：水面上一小块水只受重力和垂直于水面的力 N，N·n = m(a − g)，力向前倾，水面就前低后高。A 前进减速 a < 0，船头高（对）；B 照伽利略的说法，海边的速率取 |公转 + 自转|（30、0.46 km/s），对时间求差商当作船的加速度，数一天里同一头的水面有几次最高，只有 1 次（错）；C 质量取 1、1000 kg，斜率相同，且由斜角反推得出 a（对）；D 灯绳的方向在船里用重力加惯性力算，水面的方向在地面上由真实的力算，两者的点乘是 0（错）；E 后退、越退越快，v < 0、a < 0，也是船头高（错）。',
     p3: '车厢里看：沿斜面 ma₀cos30° = mg sin30°，a₀ = g tan30°；和地面上的方程组核对：N sin30° = ma₀、N cos30° = mg，解 N、a₀。',
     p4: '车厢里看：小球的加速度是 g 和 −a₀ 的合成，落到后面 a₀h/g；和地面上的积分核对：小球以车厢松开时的速度（取 5 m/s）平抛，车厢以 a₀ 加速，积到小球落地，量两者的水平距离。',
   },
@@ -35,12 +35,12 @@ export const verification: Verification = {
       return -fx / fy;
     };
     const optA = bowHigh(1, -0.5) > 0;
-    const optB = Math.abs(bowHigh(1, -0.5) - bowHigh(1000, -0.5)) < 1e-12 && Math.abs(-g * bowHigh(1000, -0.5) - -0.5) < 1e-12;
-    // C：海边一点的速率，t 以小时计，单位 m/s
+    // B：海边一点的速率，t 以小时计，单位 m/s
     const shoreSpeed = (t: number) => Math.hypot(30000 + 460 * Math.cos((2 * Math.PI * t) / 24), 460 * Math.sin((2 * Math.PI * t) / 24));
     const level = Array.from({ length: 240 }, (_, i) => bowHigh(1, (shoreSpeed(i / 10 + 0.01) - shoreSpeed(i / 10 - 0.01)) / 72));
     const highTides = level.filter((h, i) => h > level[(i + 239) % 240] && h >= level[(i + 1) % 240]).length;
-    const optC = highTides === 2;
+    const optB = highTides === 2;
+    const optC = Math.abs(bowHigh(1, -0.5) - bowHigh(1000, -0.5)) < 1e-12 && Math.abs(-g * bowHigh(1000, -0.5) - -0.5) < 1e-12;
     // D：a = −0.5；灯绳沿重力加惯性力（船里看），水面沿 (1, bowHigh)（地面上看）
     const optD = Math.abs(0.5 * 1 + -g * bowHigh(1, -0.5)) > 1e-12;
     const optE = [[2, -0.5], [-2, -0.5]].filter(([, a]) => bowHigh(1, a) > 0).every(([v]) => v > 0);

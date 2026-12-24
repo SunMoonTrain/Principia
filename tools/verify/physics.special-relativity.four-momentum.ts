@@ -17,7 +17,7 @@ export const verification: Verification = {
   lesson: 'physics.special-relativity.four-momentum',
   notes: {
     p1: '静止时的能量取质子的和铁-56 核的，用 p = √(E² − m²c⁴)/c 算精确的动量，都和 E/c 在 10⁻¹⁵ 以内一致；再除以蚊子的质量。',
-    p2: '取 0.6c 的电子和沿 x 轴的光子，扫遍飞船的快度和方向，另用雷达法核对：A 电子的能量从不低于 mc²；B 有一艘船上动量为零、能量是 mc²；C 有一艘船上光子的能量是百分之一；D 光子的 E − pc 恒为零，能量不为零时动量不为零；E 两个同向光子之和的动量总等于能量除以 c。',
+    p2: '取 0.6c 的电子和沿 x 轴的光子，扫遍飞船的快度和方向，另用雷达法核对：A 电子的能量从不低于 mc²；B 有一艘船上动量为零、能量是 mc²；C 光子的 E − pc 恒为零，能量不为零时动量不为零；D 有一艘船上光子的能量是百分之一；E 两个同向光子之和的动量总等于能量除以 c。',
     p3: '两种质量各对 u 二分使 γ_u m u = 23 MeV/c，动能是 (γ_u − 1)mc²，分别和 √(p²c² + m²c⁴) − mc² 核对，再相除。另查质子的动能和安德森写的 30 万电子伏特对得上。',
     p4: '对 u 二分使 γ_u m u = 200 MeV/c，再算飞过 10 m 的时间；和 u = pc²/E 核对。',
   },
@@ -52,16 +52,16 @@ export const verification: Verification = {
       }
     }
     check(minE > 1 - 1e-12, 'p2 A：电子的能量不低于 mc²');
-    check(photonOk && bothOk, 'p2 D、E：能量不为零时动量不为零');
+    check(photonOk && bothOk, 'p2 C、E：能量不为零时动量不为零');
     const rest = boostAlong(Math.atanh(0.6), [1, 0, 0], electron);
     const B2 = mom(rest) < 1e-12 && Math.abs(rest[0] - 1) < 1e-12;
     const restRadar = boost4ByRadar(0.6, electron);
     check(Math.abs(restRadar[1]) < 1e-9 && Math.abs(restRadar[0] - 1) < 1e-9, 'p2 B：雷达法');
     const phi2 = bisect((phi) => boostAlong(phi, [1, 0, 0], photon)[0] - photon[0] / 100, 0, 10);
     const beta2 = Math.tanh(phi2);
-    const C2 = beta2 < 1 && Math.abs(beta2 - 0.9998) < 1e-6;
-    agree(boost4ByRadar(beta2, photon)[0], photon[0] / 100, 'p2 C：雷达法', 1e-6);
-    const p2 = chosen([minE <= 1e-9, B2, C2, !photonOk, !bothOk]);
+    const D2 = beta2 < 1 && Math.abs(beta2 - 0.9998) < 1e-6;
+    agree(boost4ByRadar(beta2, photon)[0], photon[0] / 100, 'p2 D：雷达法', 1e-6);
+    const p2 = chosen([minE <= 1e-9, B2, !photonOk, D2, !bothOk]);
 
     // p3（单位 MeV，c = 1）
     const mp = 938.3;

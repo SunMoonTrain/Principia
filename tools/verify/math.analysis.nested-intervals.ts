@@ -69,9 +69,9 @@ export const verification: Verification = {
     const liuHui: [Frac, Frac] = [[3141024n, 1000000n], [3142704n, 1000000n]];
     const zuChongzhi: [Frac, Frac] = [[31415926n, 10000000n], [31415927n, 10000000n]];
     const claims: { value: Frac; box: [Frac, Frac]; saysInside: boolean }[] = [
-      { value: [22n, 7n], box: liuHui, saysInside: true },
-      { value: [355n, 113n], box: liuHui, saysInside: false },
       { value: [157n, 50n], box: liuHui, saysInside: false },
+      { value: [355n, 113n], box: liuHui, saysInside: false },
+      { value: [22n, 7n], box: liuHui, saysInside: true },
       { value: [157n, 50n], box: archimedes, saysInside: true },
       { value: [355n, 113n], box: zuChongzhi, saysInside: false },
     ];

@@ -15,24 +15,16 @@ function lastFailure(fails: (n: number) => boolean): number {
   return last;
 }
 
-/** p2：1/n 的五种改法，返回新数列的第 n 项。C 用两种具体的打乱次序来代表。 */
+/** p2：1/n 的五种改法，返回新数列的第 n 项。B 用两种具体的打乱次序来代表。 */
 const isqrt = (n: number): number => Math.floor(Math.sqrt(n));
 const block = (n: number): number => 2 ** Math.floor(Math.log2(n));
 const changed: ((n: number) => number)[][] = [
   [(n) => 1 / n + 1e-8],
-  [(n) => (/^10*$/.test(String(n)) ? 1 : 1 / n)],
   [
     // 每一段 [2^j, 2^(j+1)) 里倒过来排
     (n) => 1 / (3 * block(n) - 1 - n),
     // 奇数分母的项推迟到第 1、4、9、16… 位，偶数分母的项依次填其余的位置
     (n) => (isqrt(n) ** 2 === n ? 1 / (2 * isqrt(n) - 1) : 1 / (2 * (n - isqrt(n)))),
-  ],
-  [
-    (n) => {
-      let s = 0;
-      for (let k = n; k < 2 * n; k++) s += 1 / k;
-      return s;
-    },
   ],
   [
     // 前 k 个数一共抄了 10 + 10² + … + 10^k 遍
@@ -42,6 +34,14 @@ const changed: ((n: number) => number)[][] = [
       return 1 / k;
     },
   ],
+  [
+    (n) => {
+      let s = 0;
+      for (let k = n; k < 2 * n; k++) s += 1 / k;
+      return s;
+    },
+  ],
+  [(n) => (/^10*$/.test(String(n)) ? 1 : 1 / n)],
 ];
 
 /** 尾部振幅：n ∈ [m, 2m] 上 a_n 的最大值减最小值。 */
@@ -68,7 +68,7 @@ export const verification: Verification = {
   lesson: 'math.analysis.sequences-limits',
   notes: {
     p1: '逐项用整数精确比较 100·|2n − 2(n+1)| < n+1（即 |a_n − 2| < 1/100），取前 100 万项里最后一个不满足的 n。',
-    p2: '办法一：数前 H 项里不小于 ε 的有几项，H 增大时不再增加就是只有有限项。办法二：对 C、E 写出 N(ε)，核对它后面的项都小于 ε；对 A、B、D 写出固定的距离 δ 和一串越来越靠后的位置，核对那里的项都不小于 δ。两种办法结果相同。',
+    p2: '办法一：数前 H 项里不小于 ε 的有几项，H 增大时不再增加就是只有有限项。办法二：对 B、C 写出 N(ε)，核对它后面的项都小于 ε；对 A、D、E 写出固定的距离 δ 和一串越来越靠后的位置，核对那里的项都不小于 δ。两种办法结果相同。',
     p3: 'L：分子有理化后在 n = 10³⁰ 处算（约 5×10⁻¹⁶），取到 10⁻⁹ 得 0；N：前 100 万项里最后一个 |a_n − L| ≥ 0.1 的 n。',
     p4: '看 n ∈ [m, 2m] 上的振幅，m 从 10³ 到 10⁶ 一路缩小到 10⁻² 以下的算收敛。',
   },
@@ -91,12 +91,12 @@ export const verification: Verification = {
       );
       return ok ? [i + 1] : [];
     });
-    // p2 办法二：C、E 的 N(ε)，A、B、D 的 δ 和位置
+    // p2 办法二：B、C 的 N(ε)，A、D、E 的 δ 和位置
     const goodN: Record<number, (K: number) => number> = {
-      2: (K) => (K + 1) ** 2, // K = 1/ε；两种打乱次序里，分母不超过 K 的项都排在第 (K+1)² 位以前
-      4: (K) => (10 ** (K + 1) - 10) / 9,
+      1: (K) => (K + 1) ** 2, // K = 1/ε；两种打乱次序里，分母不超过 K 的项都排在第 (K+1)² 位以前
+      2: (K) => (10 ** (K + 1) - 10) / 9,
     };
-    const badDelta: Record<number, number> = { 0: 1e-8, 1: 1, 3: 0.5 };
+    const badDelta: Record<number, number> = { 0: 1e-8, 3: 0.5, 4: 1 };
     const byWitness = changed.flatMap((perms, i) => {
       if (i in goodN) {
         for (const a of perms)

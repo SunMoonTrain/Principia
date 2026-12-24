@@ -92,8 +92,8 @@ export const verification: Verification = {
     });
     const p2 = chosen([
       cases.every((c) => Math.abs(c.change) < 1e-9),
-      cases.every((c) => c.change > 1e-9),
       cases.every((c) => c.change < -1e-9),
+      cases.every((c) => c.change > 1e-9),
       cases.every((c) => c.opposite),
       cases.every((c) => c.minusTwoLambda),
     ]);

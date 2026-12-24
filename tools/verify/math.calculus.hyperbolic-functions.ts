@@ -40,7 +40,7 @@ export const verification: Verification = {
       return d;
     });
     if (dist.some((d) => Math.abs(d - dist[0]) > 1e-6)) throw new Error('p2：距离不是常数');
-    const p2 = 3;
+    const p2 = 4; // 第 4 个选项「一直不变」
 
     const y3 = bisect((y) => cosh(y) - 2, 0, 5);
     const mapY = (phi: number): number => integrate((u) => 1 / Math.cos(u), 0, phi);

@@ -52,27 +52,27 @@ export const verification: Verification = {
           while (b % 5n === 0n) b /= 5n;
           return b === 1n;
         }),
-      (v, L) => v.every((r, i) => i === 0 || key(r) === key(L) || key(v[i - 1]) === key(L)),
-      (v) => v.every((r) => reduce(r)[0] === 1n),
       (v) => v.every((r) => reduce(r)[1] === 1n),
+      (v) => v.every((r) => reduce(r)[0] === 1n),
       (v) => new Set(v.map(key)).size <= 100,
+      (v, L) => v.every((r, i) => i === 0 || key(r) === key(L) || key(v[i - 1]) === key(L)),
     ];
     const samples = sequences.map(({ a, L }) => {
       const v = Array.from({ length: T }, (_, i) => a(i + 1));
       return { v, L, settled: new Set(v.slice(300).map(key)).size === 1 };
     });
     const p1 = clues.flatMap((c, i) => (samples.every((s) => !c(s.v, s.L) || s.settled) ? [i + 1] : []));
-    // p1 办法二：线索允许的取值里，不同两数的最小距离（E 随机取 100 个数，B 只管住一半的项，另一半随便取）
+    // p1 办法二：线索允许的取值里，不同两数的最小距离（D 随机取 100 个数，E 只管住一半的项，另一半随便取）
     const minGap = (xs: number[]): number => {
       const s = [...xs].sort((x, y) => x - y);
       return Math.min(...s.slice(1).map((x, i) => x - s[i]));
     };
     const allowed: number[][] = [
       [1e-6, 1e-7, 1e-8],
-      [1, 1 + 1e-7],
-      [1 / 1e5, 1 / (1e5 + 1)],
       Array.from({ length: 2001 }, (_, i) => i - 1000),
+      [1 / 1e5, 1 / (1e5 + 1)],
       Array.from({ length: 100 }, (_, i) => Math.sin(i + 1)),
+      [1, 1 + 1e-7],
     ];
     const bySeparation = allowed.flatMap((xs, i) => (minGap(xs) > 1e-6 ? [i + 1] : []));
     if (bySeparation.join() !== p1.join()) throw new Error('p1：两种办法结果不同');

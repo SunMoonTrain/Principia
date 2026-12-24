@@ -58,7 +58,7 @@ export const verification: Verification = {
   lesson: 'physics.optics.graded-index',
   notes: {
     p1: '弧顶 n = 1.400 cos12°，查表按直线估；和积分光线方程核对：含糖随高度从 40% 降到 10%，光从 40% 处以 12° 向上，走到方向变平处读那里的含糖量。过渡层先取 20 cm 厚，再取 40 cm 厚，均匀降和先慢后快各算一遍：弧顶的高度翻倍，含糖量四次都相同。',
-    p2: '贴地 5 cm 内折射率线性变化，倒着追视线，二分出刚好弯回去的角，得到近岸的距离：A 眼睛从 1.6 m 降到 0.8 m，近岸变近（对）；B 上下折射率相同，每条向下的视线都落到沙地上，没有湖（对）；C Δn 从 2×10⁻⁵ 增到 4×10⁻⁵，近岸变近而不是变远（错）；D 沙地处 n 最小，光速 c/n 最大（错）；E 追出来的视线先向下、到最低点再向上，处处向上弯，没有一段向下弯（错）。',
+    p2: '贴地 5 cm 内折射率线性变化，倒着追视线，二分出刚好弯回去的角，得到近岸的距离：A 眼睛从 1.6 m 降到 0.8 m，近岸变近（对）；B Δn 从 2×10⁻⁵ 增到 4×10⁻⁵，近岸变近而不是变远（错）；C 沙地处 n 最小，光速 c/n 最大（错）；D 上下折射率相同，每条向下的视线都落到沙地上，没有湖（对）；E 追出来的视线先向下、到最低点再向上，处处向上弯，没有一段向下弯（错）。',
     p3: 'sinα = √(1 − (1480/1520)²)；和撒方向核对：球面上按 sin（仰角）均匀取 20000 个出发方向（等面积），从声速 1480 到 1520 均匀切成 400 层，折射率取 1/v，每个界面用向量形式的折射定律，数中途折回来的方向占几成；向下到 1530 的同样算一遍，折回来的更多，所以海面先碰到。',
     p4: 'α = 2(1 − n_壁/n_轴)/a²，四分之一周期 π/(2√α)；和积分光线方程核对：r″ = (1/2β²) d(n²)/dr，从离轴 r₀ 处平行射入算到 r = 0，r₀ 取 0.4、0.2 mm 外推到零。',
   },
@@ -98,10 +98,10 @@ export const verification: Verification = {
     const dn = 2e-5;
     const stand = shore(1.6, dn);
     const optA = shore(0.8, dn) < stand;
-    const optB = [1e-3, 3e-3, 6e-3, 1e-2].every((a) => traceBack(a, 1.6, 0, 0.05, 0.05).sand);
-    const optC = shore(1.6, 2 * dn) > stand;
+    const optB = shore(1.6, 2 * dn) > stand;
     const desertN = desert(dn, 0.05).n;
-    const optD = 1 / desertN(0) < 1 / desertN(1);
+    const optC = 1 / desertN(0) < 1 / desertN(1);
+    const optD = [1e-3, 3e-3, 6e-3, 1e-2].every((a) => traceBack(a, 1.6, 0, 0.05, 0.05).sand);
     const seen = traceBack(4e-3, 1.6, dn, 0.05, 0.02);
     check(!seen.sand && seen.y > 0 && seen.y < 0.05, 'E：视线先向下，在沙地上方转成向上');
     const optE = desert(dn, 0.05).dndy(0.02) < 0;
