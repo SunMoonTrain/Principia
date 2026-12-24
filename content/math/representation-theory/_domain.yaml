@@ -91,7 +91,7 @@ glossary:
     en: |
       special linear group
     brief: |
-      行列式为$1$的$n$阶矩阵对乘法组成的群；元素取实数记作$\mathrm{SL}(n,\R)$，取复数记作$\mathrm{SL}(n,\C)$。
+      行列式为$1$的$n$阶矩阵对乘法组成的群；元素取实数记作$\SL(n,\R)$，取复数记作$\SL(n,\C)$。
     definedIn: math.representation-theory.matrix-lie-groups
     anchor: def-classical-groups
   - id: math.representation-theory.compact-group

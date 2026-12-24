@@ -29,7 +29,9 @@ function jacobianRank(f: (x: Vec) => Vec, x0: Vec): number {
 }
 
 // ---------------------------------------------------------------------------
-// p1：每一组先在检验元素上查 ab⁻¹ 在不在里面，再查有没有一列元素趋于组外的可逆矩阵。
+// p1：题面说五组都是群，仍在检验元素上查一遍 ab⁻¹。要判的是有没有一列元素趋于组外的可逆矩阵：
+// A 用趋于 √2 的有理数、D 用越来越接近半圈的整数弧度造出这样一列（D 用两种办法找）；
+// B、C、E 的理由写在旁边，C、E 另外数值查「不同的元素离多远」。
 // ---------------------------------------------------------------------------
 
 const isInt = (x: number): boolean => Math.abs(x - Math.round(x)) < 1e-9;
@@ -39,39 +41,80 @@ function subgroupOnSamples(samples: Mat[], inSet: (M: Mat) => boolean): boolean 
   return samples.every((a) => samples.every((b) => inSet(matMul(a, inverse(b)))));
 }
 
+/** 列表里不同的两个矩阵，最近的有多近（按元素差的最大值）。 */
+function closestPair(list: Mat[]): number {
+  let best = Infinity;
+  for (let i = 0; i < list.length; i++) for (let j = 0; j < i; j++) best = Math.min(best, maxDiff(list[i], list[j]));
+  return best;
+}
+
 function p1Results(): boolean[] {
-  // A：是子群（有理数的商还是有理数），但 diag(q_k, 1) 的行列式有理、趋于 diag(√2, 1)，后者可逆而行列式无理。
+  // 趋于 √2 的有理数 p/q。√2 无理：p² = 2q² 没有正整数解，这里核对 p² − 2q² 一直是 ±1。
   let p = 1n;
   let q = 1n;
-  for (let k = 0; k < 20; k++) [p, q] = [p + 2n * q, p + q];
-  const gap = Math.abs(Number(p) / Number(q) - Math.SQRT2);
-  if (gap > 1e-12) throw new Error('p/q 应趋于 √2');
-  const A = false;
+  for (let k = 0; k < 20; k++) {
+    [p, q] = [p + 2n * q, p + q];
+    const d = p * p - 2n * q * q;
+    if (d !== 1n && d !== -1n) throw new Error('p1：p² − 2q² 应是 ±1');
+  }
+  const r = Number(p) / Number(q);
+  if (Math.abs(r - Math.SQRT2) > 1e-12) throw new Error('p1：p/q 应趋于 √2');
+  const invertible = (M: Mat): boolean => Math.abs(det(M)) > 1e-9;
 
-  // B：det(ab⁻¹) = det a / det b > 0；极限的行列式 ≥ 0，可逆就 > 0。
+  // A：diag(p/q, 1) 的行列式有理，极限 diag(√2, 1) 可逆而行列式无理，有洞。
+  const A = !(maxDiff([[r, 0], [0, 1]], [[Math.SQRT2, 0], [0, 1]]) < 1e-12 && invertible([[Math.SQRT2, 0], [0, 1]]));
+
+  // B：极限的行列式 ≥ 0，可逆就 > 0。
   const B = subgroupOnSamples(
     [identity(2), [[2, 1], [1, 1]], [[-1, 0], [0, -3]], [[0, -1], [1, 0]]],
     (M) => det(M) > 0,
   );
 
-  // C：逆矩阵的元素仍是整数；两个不同的整数矩阵至少有一个元素差 1 以上，收敛的列最后不变，极限还在里面。
-  const C = subgroupOnSamples(
-    [identity(2), [[2, 1], [1, 1]], [[0, 1], [1, 0]], [[1, 5], [0, -1]], [[3, 2], [4, 3]]],
-    (M) => M.flat().every(isInt) && Math.abs(Math.abs(det(M)) - 1) < 1e-9,
-  );
+  // C：不同的整数矩阵至少有一个元素差 1 以上，收敛的列最后不变，极限还在里面。
+  const units: Mat[] = [];
+  for (let a = -3; a <= 3; a++) for (let b = -3; b <= 3; b++) for (let c = -3; c <= 3; c++) for (let d = -3; d <= 3; d++)
+    if (Math.abs(a * d - b * c) === 1) units.push([[a, b], [c, d]]);
+  const C =
+    closestPair(units) >= 1 &&
+    subgroupOnSamples(units.slice(0, 40), (M) => M.flat().every(isInt) && Math.abs(Math.abs(det(M)) - 1) < 1e-9);
 
-  // D：diag(1, 2) 和转 45° 各自两列垂直，乘起来两列不垂直。
-  const c = Math.SQRT1_2;
-  const D = subgroupOnSamples(
-    [identity(2), [[1, 0], [0, 2]], [[c, -c], [c, c]]],
-    (M) => Math.abs(M[0][0] * M[0][1] + M[1][0] * M[1][1]) < 1e-9 && Math.abs(det(M)) > 1e-9,
-  );
+  // D：转整数弧度。转半圈 −I 可逆，又不在里面：整数 n = (2k+1)π 会使 π 成为有理数。只要查有没有一列趋于它。
+  const halfTurn: Mat = [[-1, 0], [0, -1]];
+  const offHalf = (n: number): number => maxDiff([[Math.cos(n), -Math.sin(n)], [Math.sin(n), Math.cos(n)]], halfTurn);
+  // 办法一：π 的渐近分数，只留分母是奇数的，转分子那么多弧度。
+  const byFraction: number[] = [];
+  let x = Math.PI;
+  let [h0, k0, h, k] = [1, 0, 3, 1];
+  while (h < 2e6) {
+    if (k % 2 === 1) byFraction.push(h);
+    x = 1 / (x - Math.floor(x));
+    [h0, k0, h, k] = [h, k, Math.floor(x) * h + h0, Math.floor(x) * k + k0];
+  }
+  // 办法二：不用分数，从 1 弧度起一个个数，记下离半圈越来越近的那几次。
+  const byCounting: number[] = [];
+  let nearest = Infinity;
+  for (let n = 1; n < 2e6; n++)
+    if (offHalf(n) < nearest) {
+      nearest = offHalf(n);
+      byCounting.push(n);
+    }
+  if (nearest === 0) throw new Error('p1：整数弧度不该恰好转到半圈');
+  if (!byFraction.every((n) => byCounting.includes(n))) throw new Error('p1：两种找法对不上');
+  // 解答写的两个数：22 弧度比三圈半多约 0.009，355 弧度比 56 圈半多约 0.00003。
+  if (Math.abs(22 - 7 * Math.PI - 0.009) > 5e-4 || Math.abs(355 - 113 * Math.PI - 3e-5) > 5e-7)
+    throw new Error('p1：22、355 弧度的差和解答不符');
+  const falling = byFraction.every((n, i) => i === 0 || offHalf(n) < offHalf(byFraction[i - 1]));
+  const D = !(falling && nearest < 1e-6 && invertible(halfTurn));
 
-  // E：上三角的积、逆还是上三角；下方的零在极限里仍是零。
-  const E = subgroupOnSamples(
-    [identity(3), [[2, 1, 3], [0, -1, 4], [0, 0, 5]], [[1, 7, 0], [0, 3, -2], [0, 0, -1]]],
-    (M) => Math.abs(M[1][0]) + Math.abs(M[2][0]) + Math.abs(M[2][1]) < 1e-9 && Math.abs(det(M)) > 1e-9,
-  );
+  // E：可逆的极限 M = cI，c > 0。2^k 落在 (c/2, 2c) 里的至多两个，彼此有间隔，所以收敛的列最后不变。
+  // k → −∞ 时极限是零矩阵，不可逆，不算。
+  const powers: Mat[] = [];
+  for (let k = -30; k <= 30; k++) powers.push([[2 ** k, 0], [0, 2 ** k]]);
+  const ratioGap = Math.min(...powers.slice(1).map((M, i) => M[0][0] / powers[i][0][0]));
+  const E =
+    ratioGap >= 2 &&
+    !invertible([[0, 0], [0, 0]]) &&
+    subgroupOnSamples(powers.slice(20, 41), (M) => M[0][1] === 0 && M[1][0] === 0 && M[0][0] === M[1][1] && isInt(Math.log2(M[0][0])));
   return [A, B, C, D, E];
 }
 
@@ -113,45 +156,56 @@ function p2Dimension(): number {
 }
 
 // ---------------------------------------------------------------------------
-// p3：两台相机各有位置、朝向 6 个数，n 个点各 3 个数，一共 12+3n 个；量到的是 2n 条视线，每条 2 个数。
-// 整体的平移、转动、放大（7 个数）看不出来。对随机布置数值求「参数 → 视线」的雅可比秩：
-// 秩等于 12+3n−7 时，除了这 7 个数以外都（局部地）定得下来。找最小的 n。
+// p3：m 台相机各有位置、朝向 6 个数，n 个点各 3 个数；量到的是 mn 条视线，每条 2 个数。
+// 整体的平移、转动、放大（7 个数）看不出来。办法一：数个数。办法二：对随机布置数值求
+// 「参数 → 视线」的雅可比秩，秩等于 6m+3n−7 时，除了这 7 个数以外都（局部地）定得下来。
 // ---------------------------------------------------------------------------
 
-function p3MinimumPoints(): number {
+function sightRank(m: number, n: number, seed: number): number {
   const euler = (a: number, b: number, c: number): Mat => {
     const Rz: Mat = [[Math.cos(a), -Math.sin(a), 0], [Math.sin(a), Math.cos(a), 0], [0, 0, 1]];
     const Ry: Mat = [[Math.cos(b), 0, Math.sin(b)], [0, 1, 0], [-Math.sin(b), 0, Math.cos(b)]];
     const Rx: Mat = [[1, 0, 0], [0, Math.cos(c), -Math.sin(c)], [0, Math.sin(c), Math.cos(c)]];
     return matMul(Rz, matMul(Ry, Rx));
   };
-  const determined = (n: number, seed: number): boolean => {
-    const rnd = randomSource(seed);
-    const view = (x: Vec): Vec => {
-      const out: Vec = [];
-      for (let cam = 0; cam < 2; cam++) {
-        const pose = x.slice(6 * cam, 6 * cam + 6);
-        const R = euler(pose[3], pose[4], pose[5]);
-        for (let k = 0; k < n; k++) {
-          const y = matVec(R, sub(x.slice(12 + 3 * k, 15 + 3 * k), pose.slice(0, 3)));
-          out.push(y[0] / y[2], y[1] / y[2]);
-        }
+  const rnd = randomSource(seed);
+  const view = (x: Vec): Vec => {
+    const out: Vec = [];
+    for (let cam = 0; cam < m; cam++) {
+      const pose = x.slice(6 * cam, 6 * cam + 6);
+      const R = euler(pose[3], pose[4], pose[5]);
+      for (let k = 0; k < n; k++) {
+        const y = matVec(R, sub(x.slice(6 * m + 3 * k, 6 * m + 3 * k + 3), pose.slice(0, 3)));
+        out.push(y[0] / y[2], y[1] / y[2]);
       }
-      return out;
-    };
-    const x0: Vec = [-1 + 0.2 * rnd(), 0.2 * rnd(), 0.2 * rnd(), 0.1 * rnd(), 0.2 + 0.1 * rnd(), 0.1 * rnd()];
-    x0.push(1 + 0.2 * rnd(), 0.2 * rnd(), 0.2 * rnd(), 0.1 * rnd(), -0.2 + 0.1 * rnd(), 0.1 * rnd());
-    for (let k = 0; k < n; k++) x0.push(rnd(), rnd(), 4 + rnd());
-    return jacobianRank(view, x0) === 12 + 3 * n - 7;
+    }
+    return out;
   };
-  let count = 1;
-  while (4 * count < 5 + 3 * count) count++;
+  const x0: Vec = [];
+  for (let cam = 0; cam < m; cam++)
+    x0.push(1.5 * rnd(), 1.5 * rnd(), 0.4 * rnd(), 0.2 * rnd(), 0.2 * rnd(), 0.2 * rnd());
+  for (let k = 0; k < n; k++) x0.push(rnd(), rnd(), 4 + rnd());
+  return jacobianRank(view, x0);
+}
+
+function p3Minimums(): number[] {
+  const enough = (m: number, n: number): boolean => 2 * m * n >= 6 * m + 3 * n - 7;
+  const determined = (m: number, n: number, seed: number): boolean => sightRank(m, n, seed) === 6 * m + 3 * n - 7;
+  const smallest = (ok: (k: number) => boolean): number => {
+    for (let k = 2; k <= 12; k++) if (ok(k)) return k;
+    throw new Error('p3：到 12 还定不下来');
+  };
+  const points = smallest((n) => enough(2, n));
+  const photos = smallest((m) => enough(m, 4));
   for (const seed of [11, 2024, 77777]) {
-    let n = 1;
-    while (!determined(n, seed)) if (++n > 12) throw new Error('p3：12 个点还定不下来');
-    if (n !== count) throw new Error(`p3：数个数得 ${count}，数值秩得 ${n}`);
+    const byRank = [smallest((n) => determined(2, n, seed)), smallest((m) => determined(m, 4, seed))];
+    if (byRank[0] !== points || byRank[1] !== photos)
+      throw new Error(`p3：数个数得 ${points}、${photos}，数值秩得 ${byRank.join('、')}`);
+    // 解答末段：只认得出 3 个点时，条件总比未知的数少 2 个。
+    for (let m = 2; m <= 6; m++)
+      if (6 * m + 9 - 7 - 6 * m !== 2 || determined(m, 3, seed)) throw new Error('p3：3 个点不该定得下来');
   }
-  return count;
+  return [points, photos];
 }
 
 // ---------------------------------------------------------------------------
@@ -209,17 +263,20 @@ export const verification: Verification = {
   lesson: 'math.representation-theory.matrix-lie-groups',
   notes: {
     p1:
-      '在检验元素上查 ab⁻¹，再查极限。A 是子群，但行列式有理的 diag(p/q, 1) 趋于 diag(√2, 1)，不闭；' +
-      'D 里 diag(1,2) 和转 45° 相乘两列不垂直，不是子群。B、C、E 找不到反例，理由写在代码旁。',
+      '五组都是群。A 用趋于 √2 的有理数造出一列，极限可逆却不在里面。D 趋于转半圈，用 π 的渐近分数、' +
+      '一个个数到两百万两种办法找，找到的对得上。C 的不同元素至少差 1，E 相邻两个差一倍，' +
+      '收敛到可逆矩阵的列最后不变；B 的极限行列式不小于 0 又不是 0。C、E 数值查了元素之间的间隔。',
     p2: '16 个元素、9 条方程，在 I 和另一个解处求雅可比的秩都是 9，余 7；用放大率和六个平面转角作参数，像也是 7 维。',
-    p3: '4n ≥ 5+3n 的最小 n；另用随机布置求「相机和点 → 视线」的雅可比秩，n = 5 起只剩整体平移、转动、放大这 7 个数。',
+    p3:
+      '（甲）4n ≥ 3n+5，（乙）8m ≥ 6m+5，各取最小的整数；另用随机布置求「相机和点 → 视线」的雅可比秩，' +
+      '两张照片从 5 个点起、4 个点从 3 张照片起，只剩整体平移、转动、放大这 7 个数。3 个点时 2 到 6 张都定不下来。',
     p4: '由对称变换长出群里的一批元素（转角每 5° 一格），把相距近的连起来数片数：杯 2，棍 4，方糖 48。',
   },
   compute() {
     return {
       p1: { type: 'choice', value: p1Results().flatMap((ok, i) => (ok ? [i + 1] : [])) },
       p2: { type: 'number', value: p2Dimension() },
-      p3: { type: 'number', value: p3MinimumPoints() },
+      p3: { type: 'tuple', value: p3Minimums() },
       p4: { type: 'tuple', value: p4Pieces() },
     };
   },
