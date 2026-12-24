@@ -1,104 +1,227 @@
 - id: p1
   tier: easy
   statement: |
-    设$f(x)=e^x$（$-\pi<x\le\pi$），再以$2\pi$为周期延拓到整条直线。它的:term[傅里叶级数]{id="math.analysis.fourier-series"}在$x=\pi$处的和是多少？
+    设$f(x)=e^x$（$-\pi<x\le\pi$），再以$2\pi$为周期延拓到整条直线。它的:term[傅里叶级数]{id="math.analysis.fourier-series"}在${x=\pi}$处的和是多少？（可以填精确的式子，也可以保留两位小数）
   answer:
     type: number
     value: (exp(pi) + exp(-pi))/2
+  tolerance: { abs: 0.005 }
   hints:
     - |
-      $f$分段光滑，用狄利克雷定理；$x=\pi$处延拓后的$f$连续吗？
+      $f$分段光滑，用狄利克雷定理。延拓后的$f$在${x=\pi}$处连续吗？
     - |
-      $x=\pi$处的左极限是$e^\pi$，右极限要看$-\pi$右边的值。
+      ${x=\pi}$处的左极限是$e^\pi$。右极限要看$-\pi$右边的值。
     - |
-      延拓后，$f(\pi^-)=e^\pi$，$f(\pi^+)=f(-\pi^+)=e^{-\pi}$，在$x=\pi$处跳跃。由:term[狄利克雷定理]{id="math.analysis.dirichlet-theorem"}，级数的和是$\frac{e^\pi+e^{-\pi}}{2}\approx11.59$，不是$f(\pi)=e^\pi$。
+      延拓以后，${f(\pi^-)=e^\pi}$，${f(\pi^+)=f(-\pi^+)=e^{-\pi}}$，在${x=\pi}$处有跳跃。由:term[狄利克雷定理]{id="math.analysis.dirichlet-theorem"}，级数的和是${\frac{e^\pi+e^{-\pi}}{2}\approx11.59}$。它不是${f(\pi)=e^\pi}$。
   solution: |
-    $x=\pi$处是跳跃点，和是$\frac{f(\pi^-)+f(\pi^+)}{2}=\frac{e^\pi+e^{-\pi}}{2}$，填 `(exp(pi)+exp(-pi))/2`。
+    ${x=\pi}$处是跳跃点，和是${\frac{f(\pi^-)+f(\pi^+)}{2}=\frac{e^\pi+e^{-\pi}}{2}\approx11.59}$，填 `(exp(pi)+exp(-pi))/2`。
 
 - id: p2
   tier: easy
   statement: |
-    设$f(x)=0$（$-\pi<x<0$），$f(x)=x$（$0\le x<\pi$），以$2\pi$为周期延拓。求它的傅里叶级数在$x=0$、$x=\frac{\pi}{2}$、$x=\pi$处的和，按这个顺序填。
+    ${-\pi<x<0}$时${f(x)=0}$。${0\le x<\pi}$时${f(x)=x}$。再把$f$以$2\pi$为周期延拓。
+
+    求它的傅里叶级数在${x=0}$、${x=\frac{\pi}{2}}$、${x=\pi}$处的和，按这个顺序填。（可以填精确的式子，也可以保留三位小数）
   answer:
     type: tuple
     value: [0, pi/2, pi/2]
+  tolerance: { abs: 0.0005 }
   hints:
     - |
       $f$分段光滑。逐个看这三点处的左、右极限。
     - |
-      $x=0$处左右极限都是$0$；$x=\frac{\pi}{2}$处连续；$x=\pi$处左极限是$\pi$，右极限是$f(-\pi^+)=0$。
+      $f$在${x=0}$处的左、右极限各是多少？在${x=\frac{\pi}{2}}$处连续吗？
+
+      ${x=\pi}$处的右极限，要看$-\pi$右边的值。
     - |
-      由狄利克雷定理：$x=0$处$f$连续，和是$0$；$x=\frac{\pi}{2}$处连续，和是$\frac{\pi}{2}$；$x=\pi$处跳跃，和是$\frac{\pi+0}{2}=\frac{\pi}{2}$。
+      由狄利克雷定理：
+
+      - ${x=0}$处，左右极限都是$0$，和是$0$。
+      - ${x=\frac{\pi}{2}}$处$f$连续，和是$\frac{\pi}{2}$。
+      - ${x=\pi}$处，左极限是$\pi$，右极限是 0，和是${\frac{\pi+0}{2}=\frac{\pi}{2}}$。
+
+      答案是$\bigl(0,\frac\pi2,\frac\pi2\bigr)$，$\frac\pi2$约是$1.571$。
   solution: |
-    和分别是$0$、$\frac{\pi}{2}$、$\frac{\pi}{2}$（最后一个是跳跃两侧的中点），填 `0, pi/2, pi/2`。
+    和分别是$0$、$\frac{\pi}{2}$、$\frac{\pi}{2}$，填 `0, pi/2, pi/2`。后两个数碰巧相同，来历不一样：一个是函数值，一个是跳跃两侧的中点。
 
 - id: p3
   tier: medium
   statement: |
-    先求$f(x)=x^2$（$-\pi\le x\le\pi$）的傅里叶级数，再用它求$\sum_{n=1}^\infty\frac{1}{n^2}$。
+    先求$f(x)=x^2$（$-\pi\le x\le\pi$）的傅里叶级数，再用它求$\sum_{n=1}^\infty\frac{1}{n^2}$。（可以填精确的式子，也可以保留三位小数）
   answer:
     type: number
     value: pi^2/6
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      $x^2$是偶函数，只有$a_n$；分部积分两次。周期延拓后它在$x=\pi$处连续吗？
+      $x^2$是偶函数，只有$a_n$，分部积分两次。周期延拓后它在${x=\pi}$处连续吗？
     - |
-      $a_0=\frac{2\pi^2}{3}$，$a_n=\frac{4(-1)^n}{n^2}$。在$x=\pi$处$\cos n\pi=(-1)^n$。
+      ${a_0=\frac{2\pi^2}{3}}$，${n\ge1}$时${a_n=\frac{4(-1)^n}{n^2}}$。又${\cos n\pi=(-1)^n}$，把${x=\pi}$代进级数试试。
     - |
-      $a_n=\frac2\pi\int_0^\pi x^2\cos nx\dd x=\frac{4(-1)^n}{n^2}$（$n\ge1$），$a_0=\frac{2\pi^2}{3}$，所以$x^2\sim\frac{\pi^2}{3}+4\sum_{n=1}^\infty\frac{(-1)^n\cos nx}{n^2}$。延拓后的函数连续（$(-\pi)^2=\pi^2$）、分段光滑，由狄利克雷定理，在$x=\pi$处级数的和是$\pi^2$：$\pi^2=\frac{\pi^2}{3}+4\sum_{n=1}^\infty\frac{1}{n^2}$。所以$\sum_{n=1}^\infty\frac{1}{n^2}=\frac{\pi^2}{6}\approx1.645$。
+      ${a_0=\frac2\pi\int_0^\pi x^2\dd x=\frac{2\pi^2}{3}}$。${n\ge1}$时分部积分两次，
+
+      $$
+      a_n=\frac2\pi\int_0^\pi x^2\cos nx\dd x=-\frac{4}{n\pi}\int_0^\pi x\sin nx\dd x=\frac{4(-1)^n}{n^2} .
+      $$
+
+      所以
+
+      $$
+      x^2\sim\frac{\pi^2}{3}+4\sum_{n=1}^\infty\frac{(-1)^n\cos nx}{n^2} .
+      $$
+
+      两端的值都是$\pi^2$，所以延拓后的函数连续、分段光滑。由狄利克雷定理，级数在${x=\pi}$处的和是$\pi^2$。又${(-1)^n\cos n\pi=1}$，所以
+
+      $$
+      \pi^2=\frac{\pi^2}{3}+4\sum_{n=1}^\infty\frac{1}{n^2} ,
+      $$
+
+      得${\sum_{n=1}^\infty\frac{1}{n^2}=\frac{\pi^2}{6}\approx1.645}$。
   solution: |
-    $x^2\sim\frac{\pi^2}{3}+4\sum\frac{(-1)^n\cos nx}{n^2}$，在$x=\pi$处取值得$\pi^2=\frac{\pi^2}{3}+4\sum\frac1{n^2}$，所以和是$\frac{\pi^2}{6}$，填 `pi^2/6`。
+    ${x^2\sim\frac{\pi^2}{3}+4\sum_{n=1}^\infty\frac{(-1)^n\cos nx}{n^2}}$。延拓后的函数连续、分段光滑。取${x=\pi}$，得${\pi^2=\frac{\pi^2}{3}+4\sum_{n=1}^\infty\frac1{n^2}}$。
+
+    所以和是${\frac{\pi^2}{6}\approx1.645}$，填 `pi^2/6`。
 
 - id: p4
   tier: medium
   statement: |
-    用$f(x)=|x|$（$-\pi\le x\le\pi$）的傅里叶级数求$\sum_{k=1}^\infty\frac{1}{(2k-1)^2}=1+\frac{1}{9}+\frac{1}{25}+\cdots$。
+    用$f(x)=|x|$（$-\pi\le x\le\pi$）的傅里叶级数求
+
+    $$
+    \sum_{k=1}^\infty\frac{1}{(2k-1)^2}=1+\frac{1}{9}+\frac{1}{25}+\cdots .
+    $$
+
+    （可以填精确的式子，也可以保留三位小数）
   answer:
     type: number
     value: pi^2/8
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      $|x|$的系数在[傅里叶级数](lesson:math.analysis.fourier-series)第 3 题算过：$a_0=\pi$，$a_n=\frac{2((-1)^n-1)}{\pi n^2}$。代进哪一点最方便？
+      [傅里叶级数](lesson:math.analysis.fourier-series)第 3 题算过，${n\ge1}$时$|x|$的${a_n=\frac{2((-1)^n-1)}{\pi n^2}}$。$a_0$另外算。代进哪一点最方便？
     - |
-      偶数$n$的$a_n=0$，奇数$n=2k-1$的$a_n=-\frac{4}{\pi(2k-1)^2}$。在$x=0$处所有$\cos nx=1$。
+      ${a_0=\pi}$。${n\ge1}$时，偶数项的$a_n$都是 0，${a_{2k-1}=-\frac{4}{\pi(2k-1)^2}}$。在${x=0}$处，所有的$\cos nx$都是$1$。
     - |
-      $|x|\sim\frac{\pi}{2}-\frac4\pi\sum_{k=1}^\infty\frac{\cos(2k-1)x}{(2k-1)^2}$。延拓后连续、分段光滑，在$x=0$处级数的和是$|0|=0$：$0=\frac{\pi}{2}-\frac4\pi\sum_{k=1}^\infty\frac{1}{(2k-1)^2}$。所以和是$\frac{\pi^2}{8}\approx1.234$。
+      ${a_0=\frac2\pi\int_0^\pi x\dd x=\pi}$，所以
+
+      $$
+      |x|\sim\frac{\pi}{2}-\frac4\pi\sum_{k=1}^\infty\frac{\cos(2k-1)x}{(2k-1)^2} .
+      $$
+
+      延拓后的函数连续、分段光滑。由狄利克雷定理，级数在${x=0}$处的和是${|0|=0}$：
+
+      $$
+      0=\frac{\pi}{2}-\frac4\pi\sum_{k=1}^\infty\frac{1}{(2k-1)^2} .
+      $$
+
+      所以和是${\frac{\pi^2}{8}\approx1.234}$。
   solution: |
-    在$x=0$处，$0=\frac{\pi}{2}-\frac4\pi\sum\frac{1}{(2k-1)^2}$，所以和是$\frac{\pi^2}{8}$，填 `pi^2/8`。
+    取${x=0}$，${0=\frac{\pi}{2}-\frac4\pi\sum_{k=1}^\infty\frac{1}{(2k-1)^2}}$，所以和是${\frac{\pi^2}{8}\approx1.234}$，填 `pi^2/8`。
 
 - id: p5
   tier: hard
   statement: |
-    证明黎曼-勒贝格引理：设$g$在$[a,b]$上:term[可积]{id="math.analysis.riemann-integral"}，则$\lambda\to+\infty$时$\int_a^bg(u)\sin\lambda u\dd u\to0$。
+    证明黎曼-勒贝格引理：设$g$在$[a,b]$上:term[可积]{id="math.analysis.riemann-integral"}，则$\lambda\to+\infty$时
+
+    $$
+    \int_a^bg(u)\sin\lambda u\dd u\to0 .
+    $$
   hints:
     - |
       先对常数函数、再对阶梯函数证明，然后用阶梯函数逼近$g$。
     - |
-      任给$\varepsilon>0$，取分割$P$使:term[上和]{id="math.analysis.upper-sum"}（upper sum）与下和之差小于$\varepsilon$；令$h$在每个小区间上等于$g$在那里的:term[下确界]{id="math.analysis.infimum"}（infimum，inf），则$0\le g-h$，$\int_a^b(g-h)<\varepsilon$。
-    - |
-      常数$c$在$[\alpha,\beta]$上：$\bigl|\int_\alpha^\beta c\sin\lambda u\dd u\bigr|=\Bigl|\frac{c(\cos\lambda\alpha-\cos\lambda\beta)}{\lambda}\Bigr|\le\frac{2|c|}{\lambda}$。所以对阶梯函数$h$（$m$段，各段上的常数绝对值不超过$M$），$\bigl|\int_a^bh(u)\sin\lambda u\dd u\bigr|\le\frac{2mM}{\lambda}\to0$。
+      任给${\varepsilon>0}$，取分割$P$，使:term[上和]{id="math.analysis.upper-sum"}（upper sum）与下和之差小于$\varepsilon$。
 
-      任给$\varepsilon>0$，由:term[可积准则]{id="math.analysis.integrability-criterion"}（Riemann's criterion），有分割$P$使上和与下和之差小于$\varepsilon$。令$h$在$P$的每个小区间上取$g$在那里的下确界，则$0\le g-h$，$\int_a^b(g-h)\le U(g,P)-L(g,P)<\varepsilon$。于是$\bigl|\int_a^bg\sin\lambda u\bigr|\le\int_a^b(g-h)+\bigl|\int_a^bh\sin\lambda u\bigr|<\varepsilon+\frac{2mM}{\lambda}$，$\lambda$足够大时小于$2\varepsilon$。
+      令阶梯函数$h$在每个小区间上等于$g$在那里的:term[下确界]{id="math.analysis.infimum"}（infimum，inf）。$g-h$的积分至多多大？
+    - |
+      第一步，常数。常数$c$在任一区间$[\alpha,\beta]$上，
+
+      $$
+      \Bigl|\int_\alpha^\beta c\sin\lambda u\dd u\Bigr|=\Bigl|\frac{c(\cos\lambda\alpha-\cos\lambda\beta)}{\lambda}\Bigr|\le\frac{2|c|}{\lambda} .
+      $$
+
+      第二步，阶梯函数。设$h$有$m$段，各段上的常数绝对值不超过$M$。把$m$段加起来，
+
+      $$
+      \Bigl|\int_a^bh(u)\sin\lambda u\dd u\Bigr|\le\frac{2mM}{\lambda} .
+      $$
+
+      ${\lambda\to+\infty}$时右边趋于$0$。
+
+      第三步，一般的$g$。可积函数有界，设${|g|\le M}$。任给${\varepsilon>0}$，由:term[可积准则]{id="math.analysis.integrability-criterion"}（Riemann's criterion，见[黎曼积分与达布和](lesson:math.analysis.riemann-integral#thm-integrability-criterion)），有分割$P$使${U(g,P)-L(g,P)<\varepsilon}$。
+
+      令$h$在$P$的每个小区间上取$g$在那里的下确界。这些数的绝对值也不超过$M$。分点只有有限个，在那里取什么值不影响积分。
+
+      在每个小区间上，$g-h$不小于$0$，也不超过:term[上确界]{id="math.analysis.supremum"}（supremum，sup）与下确界之差。所以
+
+      $$
+      0\le\int_a^b(g-h)\dd u\le U(g,P)-L(g,P)<\varepsilon .
+      $$
+
+      又${|\sin\lambda u|\le1}$，于是
+
+      $$
+      \begin{aligned}
+      \Bigl|\int_a^bg\sin\lambda u\dd u\Bigr|&\le\int_a^b(g-h)\dd u+\Bigl|\int_a^bh\sin\lambda u\dd u\Bigr|\\
+      &<\varepsilon+\frac{2mM}{\lambda} .
+      \end{aligned}
+      $$
+
+      $\varepsilon$给定以后，分割就取定了，段数$m$和$\lambda$无关。${\lambda>\frac{2mM}\varepsilon}$时，右边小于$2\varepsilon$。$\varepsilon$是任给的，所以积分趋于$0$。
   reference: |
     阶梯函数：每段$\bigl|\int c\sin\lambda u\bigr|\le\frac{2|c|}{\lambda}$，有限段相加趋于$0$。
 
-    一般可积$g$：取分割使$U-L<\varepsilon$，$h$取各段下确界，$\int(g-h)<\varepsilon$，所以$\bigl|\int g\sin\lambda u\bigr|\le\varepsilon+\bigl|\int h\sin\lambda u\bigr|$，后者趋于$0$。
+    一般可积$g$：取分割使$U-L<\varepsilon$，$h$取各段下确界，$\int(g-h)<\varepsilon$。所以$\bigl|\int g\sin\lambda u\bigr|\le\varepsilon+\bigl|\int h\sin\lambda u\bigr|$，后者趋于$0$。
 
 - id: p6
   tier: hard
   statement: |
-    (1) 证明$u$不是$2\pi$的整数倍时，$D_N(u)=\frac12+\sum_{n=1}^N\cos nu=\frac{\sin(N+\frac12)u}{2\sin\frac u2}$。(2) 证明$\frac1\pi\int_{-\pi}^{\pi}D_N(u)\dd u=1$。(3) 设$f$以$2\pi$为周期、在一个周期上可积，证明它的部分和$S_N(x)=\frac1\pi\int_{-\pi}^{\pi}f(x+u)D_N(u)\dd u$。
+    记${D_N(u)=\frac12+\sum_{n=1}^N\cos nu}$。
+
+    （1）$u$不是$2\pi$的整数倍时，证明
+
+    $$
+    D_N(u)=\frac{\sin(N+\frac12)u}{2\sin\frac u2} .
+    $$
+
+    （2）证明${\frac1\pi\int_{-\pi}^{\pi}D_N(u)\dd u=1}$。
+
+    （3）设$f$以$2\pi$为周期、在一个周期上可积。证明它的傅里叶级数的第$N$个部分和是
+
+    $$
+    S_N(x)=\frac1\pi\int_{-\pi}^{\pi}f(x+u)D_N(u)\dd u .
+    $$
   hints:
     - |
-      (1) 用积化和差：$2\sin\frac u2\cos nu=\sin\bigl(n+\frac12\bigr)u-\sin\bigl(n-\frac12\bigr)u$，相加时中间的项相消。
+      （1）两边乘$2\sin\frac u2$，对每个$2\sin\frac u2\cos nu$用积化和差。相加时中间的项会怎样？
     - |
-      (2) 逐项积分。(3) 把$a_n$、$b_n$的积分式代进$S_N(x)$，用$\cos nt\cos nx+\sin nt\sin nx=\cos n(t-x)$，再换元$t=x+u$。
+      （1）${2\sin\frac u2\cos nu=\sin\bigl(n+\frac12\bigr)u-\sin\bigl(n-\frac12\bigr)u}$。
+
+      （2）逐项积分。
+
+      （3）把系数的积分式代进$S_N(x)$，再换元${t=x+u}$。中间用到
+
+      $$
+      \cos nt\cos nx+\sin nt\sin nx=\cos n(t-x) .
+      $$
     - |
-      (1) $2\sin\frac u2\cdot\frac12=\sin\frac u2$；$2\sin\frac u2\cos nu=\sin\bigl(n+\frac12\bigr)u-\sin\bigl(n-\frac12\bigr)u$。把$n=1,\dots,N$的式子和第一式相加，中间的项两两相消，得$2\sin\frac u2\,D_N(u)=\sin\bigl(N+\frac12\bigr)u$，除以$2\sin\frac u2\ne0$即得。
+      （1）由积化和差，
 
-      (2) $\int_{-\pi}^{\pi}\cos nu\dd u=0$（$n\ge1$），所以$\frac1\pi\int_{-\pi}^{\pi}D_N=\frac1\pi\cdot\frac12\cdot2\pi=1$。
+      $$
+      2\sin\frac u2\cos nu=\sin\bigl(n+\tfrac12\bigr)u-\sin\bigl(n-\tfrac12\bigr)u .
+      $$
 
-      (3)
+      取${n=1,\dots,N}$，全部加起来。相邻两式的中间项两两相消，剩下$\sin\bigl(N+\frac12\bigr)u-\sin\frac u2$。再加上${2\sin\frac u2\cdot\frac12=\sin\frac u2}$，得
+
+      $$
+      2\sin\frac u2\,D_N(u)=\sin\bigl(N+\tfrac12\bigr)u .
+      $$
+
+      $u$不是$2\pi$的整数倍，所以${\sin\frac u2\ne0}$，可以除过去，即得要证的式子。
+
+      （2）${n\ge1}$时${\int_{-\pi}^{\pi}\cos nu\dd u=0}$，只剩常数项。所以${\frac1\pi\int_{-\pi}^{\pi}D_N(u)\dd u=\frac1\pi\cdot\frac12\cdot2\pi=1}$。
+
+      （3）把$a_n$、$b_n$的积分式代进去。有限和可以和积分交换，
 
       $$
       \begin{aligned}
@@ -107,44 +230,116 @@
       \end{aligned}
       $$
 
-      令$t=x+u$，被积函数以$2\pi$为周期，积分区间平移一个$x$不改变积分（[傅里叶级数](lesson:math.analysis.fourier-series)第 6 题），得$S_N(x)=\frac1\pi\int_{-\pi}^{\pi}f(x+u)D_N(u)\dd u$。
+      令${t=x+u}$，
+
+      $$
+      S_N(x)=\frac1\pi\int_{-\pi-x}^{\pi-x}f(x+u)D_N(u)\dd u .
+      $$
+
+      被积函数对$u$以$2\pi$为周期，在哪个长为$2\pi$的区间上积分都一样。这是[傅里叶级数](lesson:math.analysis.fourier-series)第 6 题。把区间换回$[-\pi,\pi]$，就是要证的式子。
   reference: |
     (1) $2\sin\frac u2\cos nu=\sin(n+\frac12)u-\sin(n-\frac12)u$，求和相消得$2\sin\frac u2D_N(u)=\sin(N+\frac12)u$。(2) 余弦项积分为$0$，只剩$\frac12\cdot2\pi$。
 
-    (3) 代入系数公式，$\cos nt\cos nx+\sin nt\sin nx=\cos n(t-x)$，得$S_N=\frac1\pi\int f(t)D_N(t-x)\dd t$；换元$t=x+u$并利用周期性。
+    (3) 代入系数公式，$\cos nt\cos nx+\sin nt\sin nx=\cos n(t-x)$，得$S_N=\frac1\pi\int f(t)D_N(t-x)\dd t$。换元$t=x+u$并利用周期性。
 
 - id: p7
   tier: thinking
   statement: |
-    定理 1 要求$f$分段光滑。只要求$f$:term[连续]{id="math.analysis.continuous-function"}，傅里叶级数还会处处收敛到$f$吗？如果不会，有没有别的办法从傅里叶系数把连续函数「恢复」出来？
+    定理 1 要求$f$分段光滑。
+
+    （1）只要求$f$:term[连续]{id="math.analysis.continuous-function"}，傅里叶级数还会处处收敛到$f$吗？
+
+    （2）如果不会，有没有别的办法从傅里叶系数把连续函数「恢复」出来？
   hints:
     - |
-      定理 1 的证明里，哪一步用到了分段光滑？只连续时那一步还成立吗？
-    - |
-      证明里要$\frac{f(x+u)-f(x^+)}{u}$有界，连续函数做不到。部分和是$f$和狄利克雷核$D_N$的积分，而$\int|D_N|\to\infty$。
-    - |
-      证明里用到了差商$\frac{f(x+u)-f(x^+)}{u}$有界，只连续时这一步失效。这不只是证明方法的问题：杜布瓦-雷蒙（du Bois-Reymond）造出过一个连续函数，它的傅里叶级数在某一点:term[发散]{id="math.analysis.divergent-series"}（divergent series）。根源在于$\int_{-\pi}^{\pi}|D_N|$随$N$无界增长，「加权平均」的权重太大。
+      （1）定理 1 的证明里，哪一步用到了分段光滑？只连续时那一步还成立吗？
 
-      补救的办法是把部分和再平均一次：$\sigma_N=\frac{S_0+S_1+\cdots+S_{N-1}}{N}$，它对应的费耶尔核（Fejér kernel）是非负的，积分为$1$。费耶尔定理说：$f$连续时，$\sigma_N$一致收敛于$f$。所以连续函数仍由傅里叶系数唯一确定，只是要换一种求和方式。
+      （2）部分和$S_N(x)$可能摆来摆去。一列摆动的数，有什么办法让它平稳下来？
+    - |
+      （1）证明里要差商$\frac{f(x+u)-f(x^+)}{u}$有界，连续函数不一定做得到。再看讲解里说的，$\int_{-\pi}^{\pi}|D_N(u)|\dd u$趋于无穷。
+
+      （2）试试把前$N$个部分和取平均。它对应的核有没有负值？
+    - |
+      （1）不一定。证明里用到了差商$\frac{f(x+u)-f(x^+)}{u}$有界。只有连续时，它可以无界，例如$\sqrt{|x|}$在$0$处。
+
+      证明走不通，不等于结论不对。不过结论也确实不对。
+
+      19 世纪 70 年代，杜布瓦-雷蒙（Paul du Bois-Reymond）造出了一个连续函数。它的傅里叶级数在某一点:term[发散]{id="math.analysis.divergent-series"}（divergent series）。这是定理，这里不证。
+
+      根源在$D_N$有正有负，$\int_{-\pi}^{\pi}|D_N(u)|\dd u$没有上限。$f$的很小的起伏，只要和$D_N$的正负对得上，积分就可能很大。
+
+      （2）有。记前$N$个部分和的平均为
+
+      $$
+      \sigma_N(x)=\frac{S_0(x)+S_1(x)+\cdots+S_{N-1}(x)}{N} .
+      $$
+
+      它也是$f(x+u)$的加权平均，权重是各个$D_n$的平均，叫作费耶尔核（Fejér kernel）：
+
+      $$
+      F_N(u)=\frac1N\sum_{n=0}^{N-1}D_n(u)=\frac{1}{2N}\Bigl(\frac{\sin\frac{Nu}{2}}{\sin\frac u2}\Bigr)^2 .
+      $$
+
+      右边是用第 6 题的式子求和得到的，$u$是$2\pi$的整数倍时除外。它处处不小于$0$，并且${\frac1\pi\int_{-\pi}^{\pi}F_N(u)\dd u=1}$，这回是真正的加权平均。
+
+      费耶尔（Lipót Fejér）1900 年证明：$f$连续时，$\sigma_N$一致收敛于$f$。道理是把误差
+
+      $$
+      \sigma_N(x)-f(x)=\frac1\pi\int_{-\pi}^{\pi}\bigl[f(x+u)-f(x)\bigr]F_N(u)\dd u
+      $$
+
+      按$u$的大小分成两部分。连续的周期函数一致连续（uniformly continuous，见[一致连续](lesson:math.analysis.uniform-continuity#thm-heine-cantor)）。所以任给${\varepsilon>0}$，有一个和$x$无关的${\delta>0}$。只要${|u|<\delta}$，方括号里的绝对值就小于$\varepsilon$。
+
+      ${|u|<\delta}$这一部分的贡献因此不超过$\varepsilon$。
+
+      其余的$u$满足${\delta\le|u|\le\pi}$。这里${F_N(u)\le\frac{1}{2N\sin^2\frac\delta2}}$，而$f$有界，设${|f|\le M}$。这一部分不超过
+
+      $$
+      \frac1\pi\cdot2\pi\cdot2M\cdot\frac{1}{2N\sin^2\frac\delta2}=\frac{2M}{N\sin^2\frac\delta2} .
+      $$
+
+      它和$x$无关，${N\to\infty}$时趋于$0$。所以$N$足够大时，处处都有${|\sigma_N(x)-f(x)|<2\varepsilon}$。
+
+      可见连续函数仍由傅里叶系数唯一确定。只是要换一种求和的办法，才能把它恢复出来。
   reference: |
-    不一定：分段光滑在证明里保证差商有界，只连续不够；存在连续函数，其傅里叶级数在某点发散（杜布瓦-雷蒙）。原因是$\int|D_N|\to\infty$。
+    (1) 不一定：分段光滑在证明里保证差商有界，只连续不够。存在连续函数，其傅里叶级数在某点发散（杜布瓦-雷蒙）。原因是$\int|D_N|\to\infty$。
 
-    恢复办法：取部分和的算术平均$\sigma_N$，对应非负的费耶尔核，由费耶尔定理，连续$f$的$\sigma_N$一致收敛于$f$。
+    (2) 取部分和的算术平均$\sigma_N$，对应非负的费耶尔核$F_N=\frac{1}{2N}\bigl(\frac{\sin(Nu/2)}{\sin(u/2)}\bigr)^2$。由费耶尔定理，连续$f$的$\sigma_N$一致收敛于$f$。说出「取平均」和核非负就算对，不要求证明。
 
 - id: p8
   tier: thinking
   statement: |
-    在方波的跳跃点$x=0$处，把$f(0)$定义成$0$（两侧的中点），这时级数在每一点都收敛到$f$。部分和能不能一致收敛到$f$？吉布斯现象说明了逐点收敛和一致收敛的什么差别？
+    对例 1 里的方波，在跳跃点${x=0}$和$\pm\pi$处，把函数值都定义成$0$，也就是两侧的中点。这时级数在每一点都收敛到$f$。
+
+    （1）部分和能不能一致收敛到$f$？
+
+    （2）吉布斯现象说明了:term[逐点收敛]{id="math.analysis.pointwise-convergence"}（pointwise convergence）和一致收敛的什么差别？
   hints:
     - |
-      部分和都是连续函数。一致收敛的连续函数列，极限有什么性质？
-    - |
-      改了一点的值，$f$在$0$处仍不连续。看$\sup_x|S_N(x)-f(x)|$，尖峰附近这个差有多大。
-    - |
-      不能：部分和都连续，如果一致收敛，极限必须连续，而$f$在$0$处有跳跃，改一点的值不改变这一点。更具体地，在$x=\frac{\pi}{2N}$处$S_N-f\to1.179-1\approx0.179$，所以$\sup_x|S_N(x)-f(x)|$不趋于$0$。
+      （1）部分和都是连续函数。一致收敛的连续函数列，极限有什么性质？
 
-      逐点收敛只要求每一点各自最终贴近，允许「不贴近的地方」随$N$移动；吉布斯尖峰正是这样一个随$N$移向跳跃点的「不贴近的地方」。一致收敛要求所有点同时贴近，尖峰的存在就把它否定了。工程上，截断傅里叶级数重建方波时，跳变沿旁边总有过冲和振铃（ringing），就是这个原因。
+      （2）取定一个${x>0}$，看着尖峰随$N$移动。它最后在$x$的哪一边？
+    - |
+      （1）改了一点的值，$f$在$0$处仍不连续。也可以直接估计$|S_N(x)-f(x)|$的上确界，尖峰处这个差有多大？
+
+      （2）两种收敛都说「$N$足够大时贴近」。这个$N$可不可以随$x$变？
+    - |
+      （1）不能。部分和都连续。如果一致收敛，极限必须连续，见[一致收敛与极限交换](lesson:math.analysis.uniform-limit-theorems#thm-uniform-limit-continuous)的定理 1。可$f$在 0 处的左、右极限不相等，不管$f(0)$取什么值，它都不连续。
+
+      也可以直接看差有多大。在尖峰${x=\frac{\pi}{2N}}$处，$f$的值是 1。让$N$趋于无穷，
+
+      $$
+      S_N\Bigl(\frac{\pi}{2N}\Bigr)-f\Bigl(\frac{\pi}{2N}\Bigr)\to1.179-1=0.179 .
+      $$
+
+      所以$|S_N(x)-f(x)|$的上确界不趋于$0$，收敛不是一致的。
+
+      （2）逐点收敛是先取定$x$，再让$N$增大。不管取定的点离跳跃点多近，$N$足够大以后，尖峰就挪到了它和跳跃点之间。这一点的误差趋于 0。各个点要等多久，可以各不相同。
+
+      一致收敛要一个$N$管住所有的$x$。不管$N$多大，尖峰总还在某个地方，那里的误差约是$0.18$。所以吉布斯现象说明：每一点的误差都趋于$0$，全体的最大误差却可以不趋于$0$。
+
+      这在实际里看得见。磁共振成像（magnetic resonance imaging，MRI）只能测到有限个频率，再拼出图像，相当于把傅里叶级数截断。明暗分界的旁边，常会多出一道道平行的条纹，原因就是这个。
   reference: |
-    不能一致收敛：连续函数列的一致极限连续，而$f$在$0$处跳跃；具体地，$x=\frac{\pi}{2N}$处$S_N-f\to0.179$，上确界距离不趋于$0$。
+    (1) 不能一致收敛：连续函数列的一致极限连续，而$f$在$0$处跳跃。具体地，$x=\frac{\pi}{2N}$处$S_N-f\to0.179$，上确界距离不趋于$0$。
 
-    吉布斯尖峰是一个随$N$移向跳跃点的「不贴近处」：逐点收敛允许它，一致收敛不允许。
+    (2) 吉布斯尖峰是一个随$N$移向跳跃点的「不贴近处」：逐点收敛允许它，一致收敛不允许。实例（磁共振图像里的条纹、电路里的振铃）不要求。

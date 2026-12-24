@@ -1,139 +1,310 @@
 - id: p1
   tier: easy
   statement: |
-    设$f(x)=1+2\cos x-3\sin2x$。求$\int_{-\pi}^{\pi}f(x)^2\dd x$。
+    设$f(x)=1+2\cos x-3\sin2x$。求$\int_{-\pi}^{\pi}f(x)^2\dd x$。（可以填精确的式子，也可以保留两位小数）
   answer:
     type: number
     value: 15*pi
+  tolerance: { abs: 0.005 }
   hints:
     - |
-      不用展开平方：$f$是三角多项式，用正交性，或者直接用帕塞瓦尔等式。
+      $f$是三角多项式。展开平方以后，哪些项的积分是$0$？也可以直接用帕塞瓦尔等式。
     - |
-      $f$的傅里叶系数是$a_0=2$（常数项$1=\frac{a_0}{2}$）、$a_1=2$、$b_2=-3$，其余为$0$。
+      $f$的傅里叶系数可以直接读出来。常数项${1=\frac{a_0}{2}}$，所以${a_0=2}$。另外${a_1=2}$，${b_2=-3}$，其余都是$0$。
     - |
-      展开$f^2$后，由正交性，交叉项的积分都是$0$：$\int f^2=\int1^2+\int4\cos^2x+\int9\sin^22x=2\pi+4\pi+9\pi=15\pi\approx47.12$。用:term[帕塞瓦尔等式]{id="math.analysis.parseval-identity"}也一样：$\frac1\pi\int f^2=\frac{a_0^2}{2}+a_1^2+b_2^2=2+4+9=15$。
+      展开$f^2$以后，由正交性，交叉项的积分都是$0$，所以
+
+      $$
+      \begin{aligned}
+      \int_{-\pi}^{\pi}f^2\dd x&=\int_{-\pi}^{\pi}(1+4\cos^2x+9\sin^22x)\dd x\\
+      &=2\pi+4\pi+9\pi=15\pi\approx47.12 .
+      \end{aligned}
+      $$
+
+      用:term[帕塞瓦尔等式]{id="math.analysis.parseval-identity"}也一样：${\frac1\pi\int_{-\pi}^{\pi}f^2\dd x=\frac{a_0^2}{2}+a_1^2+b_2^2=2+4+9=15}$。
   solution: |
-    由正交性，$\int f^2=2\pi+4\pi+9\pi=15\pi$，填 `15*pi`。
+    由正交性，${\int_{-\pi}^{\pi}f^2\dd x=2\pi+4\pi+9\pi=15\pi\approx47.12}$，填 `15*pi`。
 
 - id: p2
   tier: easy
   statement: |
-    设$f(x)=|x|$（$-\pi\le x\le\pi$）。在所有常数$c$中，使$\int_{-\pi}^{\pi}\bigl(f(x)-c\bigr)^2\dd x$最小的$c$是多少？
+    设$f(x)=|x|$（$-\pi\le x\le\pi$）。在所有常数$c$中，使$\int_{-\pi}^{\pi}\bigl(f(x)-c\bigr)^2\dd x$最小的$c$是多少？（可以填精确的式子，也可以保留三位小数）
   answer:
     type: number
     value: pi/2
+  tolerance: { abs: 0.0005 }
   hints:
     - |
       常数是次数为$0$的三角多项式，用定理 1。
     - |
-      最好的常数是$S_0=\frac{a_0}{2}$，也就是$f$在一个周期上的平均值。
+      取${N=0}$，最好的常数是${S_0=\frac{a_0}{2}}$，也就是$f$在一个周期上的平均值。
     - |
-      由定理 1（$N=0$），最好的常数是$S_0=\frac{a_0}{2}=\frac{1}{2\pi}\int_{-\pi}^{\pi}|x|\dd x=\frac{1}{2\pi}\cdot\pi^2=\frac{\pi}{2}\approx1.571$。
+      由定理 1（取${N=0}$），最好的常数是
+
+      $$
+      S_0=\frac{a_0}{2}=\frac{1}{2\pi}\int_{-\pi}^{\pi}|x|\dd x=\frac{1}{2\pi}\cdot\pi^2=\frac{\pi}{2}\approx1.571 .
+      $$
   solution: |
-    $c=\frac{a_0}{2}=\frac{1}{2\pi}\int_{-\pi}^{\pi}|x|\dd x=\frac{\pi}{2}$，填 `pi/2`。
+    ${c=\frac{a_0}{2}=\frac{1}{2\pi}\int_{-\pi}^{\pi}|x|\dd x=\frac{\pi}{2}\approx1.571}$，填 `pi/2`。按误差平方的积分来量，最好的常数就是平均值。
 
 - id: p3
   tier: medium
   statement: |
-    用$f(x)=|x|$（$-\pi\le x\le\pi$）的帕塞瓦尔等式，求$\sum_{k=1}^\infty\frac{1}{(2k-1)^4}=1+\frac{1}{3^4}+\frac{1}{5^4}+\cdots$。
+    用$f(x)=|x|$（$-\pi\le x\le\pi$）的帕塞瓦尔等式，求
+
+    $$
+    \sum_{k=1}^\infty\frac{1}{(2k-1)^4}=1+\frac{1}{3^4}+\frac{1}{5^4}+\cdots .
+    $$
+
+    （可以填精确的式子，也可以保留三位小数）
   answer:
     type: number
     value: pi^4/96
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      $|x|$延拓后连续、分段光滑，定理 3 (2) 适用。它的系数在[傅里叶级数](lesson:math.analysis.fourier-series)第 3 题算过。
+      $|x|$延拓后连续、分段光滑，定理 3 的 (2) 适用。${n\ge1}$的系数在[傅里叶级数](lesson:math.analysis.fourier-series)第 3 题算过，$a_0$另外算。
     - |
-      $a_0=\pi$，$a_{2k-1}=-\frac{4}{\pi(2k-1)^2}$，其余系数为$0$；$\frac1\pi\int_{-\pi}^{\pi}x^2\dd x=\frac{2\pi^2}{3}$。
+      ${a_0=\pi}$，${a_{2k-1}=-\frac{4}{\pi(2k-1)^2}}$，其余系数都是$0$。再算${\frac1\pi\int_{-\pi}^{\pi}x^2\dd x=\frac{2\pi^2}{3}}$。
     - |
-      由帕塞瓦尔等式，$\frac{\pi^2}{2}+\sum_{k=1}^\infty\frac{16}{\pi^2(2k-1)^4}=\frac{2\pi^2}{3}$，所以$\frac{16}{\pi^2}\sum\frac{1}{(2k-1)^4}=\frac{\pi^2}{6}$，$\sum_{k=1}^\infty\frac{1}{(2k-1)^4}=\frac{\pi^4}{96}\approx1.0147$。
+      ${a_0=\frac2\pi\int_0^\pi x\dd x=\pi}$，${a_{2k-1}=-\frac{4}{\pi(2k-1)^2}}$，其余系数都是$0$。由帕塞瓦尔等式，
+
+      $$
+      \frac{\pi^2}{2}+\sum_{k=1}^\infty\frac{16}{\pi^2(2k-1)^4}=\frac1\pi\int_{-\pi}^{\pi}x^2\dd x=\frac{2\pi^2}{3} .
+      $$
+
+      所以
+
+      $$
+      \frac{16}{\pi^2}\sum_{k=1}^\infty\frac{1}{(2k-1)^4}=\frac{\pi^2}{6},\qquad\sum_{k=1}^\infty\frac{1}{(2k-1)^4}=\frac{\pi^4}{96}\approx1.015 .
+      $$
   solution: |
-    $\frac{\pi^2}{2}+\frac{16}{\pi^2}\sum\frac{1}{(2k-1)^4}=\frac{2\pi^2}{3}$，所以和是$\frac{\pi^4}{96}$，填 `pi^4/96`。
+    ${\frac{\pi^2}{2}+\frac{16}{\pi^2}\sum_{k=1}^\infty\frac{1}{(2k-1)^4}=\frac{2\pi^2}{3}}$，所以和是${\frac{\pi^4}{96}\approx1.015}$，填 `pi^4/96`。
 
 - id: p4
   tier: medium
   statement: |
-    设$f(x)=x$（$-\pi<x<\pi$）。在所有次数不超过$2$的三角多项式$T$中，${\int_{-\pi}^{\pi}\bigl(f(x)-T(x)\bigr)^2\dd x}$的最小值是多少？
+    设$f(x)=x$（$-\pi<x<\pi$）。在所有次数不超过$2$的三角多项式$T$中，${\int_{-\pi}^{\pi}\bigl(f(x)-T(x)\bigr)^2\dd x}$的最小值是多少？（可以填精确的式子，也可以保留三位小数）
   answer:
     type: number
     value: 2*pi^3/3 - 5*pi
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      由定理 1，最小值在$T=S_2$时取到，值是$\int f^2-\pi\bigl(\frac{a_0^2}{2}+\sum_{n=1}^2(a_n^2+b_n^2)\bigr)$。
+      由定理 1，$T$取什么时积分最小？这时的积分又怎样由系数算出来？
     - |
-      $x$的系数：$a_n=0$，$b_n=\frac{2(-1)^{n+1}}{n}$，所以$b_1=2$、$b_2=-1$。
+      最小值在${T=S_2}$时取到，等于$\int_{-\pi}^{\pi}f^2\dd x-\pi\bigl(\frac{a_0^2}{2}+\sum_{n=1}^2(a_n^2+b_n^2)\bigr)$。
+
+      $x$的系数在[傅里叶级数](lesson:math.analysis.fourier-series)例 1 算过：${a_n=0}$，${b_n=\frac{2(-1)^{n+1}}{n}}$。
     - |
-      $\int_{-\pi}^{\pi}x^2\dd x=\frac{2\pi^3}{3}$。由定理 1，最小值是$\frac{2\pi^3}{3}-\pi(b_1^2+b_2^2)=\frac{2\pi^3}{3}-\pi(4+1)=\frac{2\pi^3}{3}-5\pi\approx4.963$。定理 1 对任何可积函数都成立，$x$延拓后不连续也没关系。
+      ${b_1=2}$，${b_2=-1}$，$a_n$都是 0。原来的积分是${\int_{-\pi}^{\pi}x^2\dd x=\frac{2\pi^3}{3}}$。由定理 1，最小值是
+
+      $$
+      \frac{2\pi^3}{3}-\pi(b_1^2+b_2^2)=\frac{2\pi^3}{3}-\pi(4+1)=\frac{2\pi^3}{3}-5\pi\approx4.963 .
+      $$
+
+      $x$延拓后不连续，也没关系，定理 1 对任何可积的函数都成立。
   solution: |
-    最小值是$\int x^2-\pi(b_1^2+b_2^2)=\frac{2\pi^3}{3}-5\pi$，填 `2*pi^3/3-5*pi`。
+    最小值在${T=S_2}$时取到，是${\frac{2\pi^3}{3}-\pi(b_1^2+b_2^2)=\frac{2\pi^3}{3}-5\pi\approx4.963}$，填 `2*pi^3/3-5*pi`。
+
+    原来的${\int_{-\pi}^{\pi}x^2\dd x}$约是$20.671$。只用了$\sin x$和$\sin2x$两项，误差平方的积分就降到了它的四分之一以下。
 
 - id: p5
   tier: hard
   statement: |
-    设$f$、$g$都以$2\pi$为周期、连续、在$[-\pi,\pi]$上分段光滑，傅里叶系数分别是$a_n,b_n$和$\alpha_n,\beta_n$。证明$\frac1\pi\int_{-\pi}^{\pi}f(x)g(x)\dd x=\frac{a_0\alpha_0}{2}+\sum_{n=1}^\infty(a_n\alpha_n+b_n\beta_n)$。
+    设$f$、$g$都以$2\pi$为周期，都连续，都在一个周期上分段光滑。$f$的傅里叶系数记作$a_n$、$b_n$。$g$的傅里叶系数记作$\alpha_n$、$\beta_n$。证明
+
+    $$
+    \frac1\pi\int_{-\pi}^{\pi}f(x)g(x)\dd x=\frac{a_0\alpha_0}{2}+\sum_{n=1}^\infty(a_n\alpha_n+b_n\beta_n) .
+    $$
   hints:
     - |
-      对$f+g$和$f-g$分别用帕塞瓦尔等式，再相减。
+      帕塞瓦尔等式只管平方。怎样把乘积$fg$写成平方的组合？
     - |
-      $fg=\frac14\bigl[(f+g)^2-(f-g)^2\bigr]$；$f\pm g$的傅里叶系数是$a_n\pm\alpha_n$、$b_n\pm\beta_n$。
-    - |
-      $f+g$、$f-g$也以$2\pi$为周期、连续、分段光滑（把两者的分点合在一起），由定理 3 (2)，它们满足帕塞瓦尔等式。傅里叶系数对函数是线性的，$f\pm g$的系数是$a_n\pm\alpha_n$、$b_n\pm\beta_n$。
+      ${fg=\frac14\bigl[(f+g)^2-(f-g)^2\bigr]}$。
 
-      所以$\frac1\pi\int(f+g)^2=\frac{(a_0+\alpha_0)^2}{2}+\sum\bigl((a_n+\alpha_n)^2+(b_n+\beta_n)^2\bigr)$，$f-g$同理。两式相减再除以$4$：左边是$\frac1\pi\int fg$，右边由$(u+v)^2-(u-v)^2=4uv$，得$\frac{a_0\alpha_0}{2}+\sum(a_n\alpha_n+b_n\beta_n)$。两个级数都收敛，相减可以逐项进行。
+      积分是线性的，所以$f+g$的傅里叶系数就是对应的系数相加，$f-g$的就是对应的系数相减。
+    - |
+      先看条件。$f+g$、$f-g$也以$2\pi$为周期、连续。把$f$、$g$的分点合在一起，就看出它们分段光滑。由定理 3 的 (2)，它们都满足帕塞瓦尔等式。
+
+      再看系数。积分是线性的，所以$f+g$的系数是对应的系数相加，$f-g$的是对应的系数相减。分别写出帕塞瓦尔等式：
+
+      $$
+      \begin{aligned}
+      \frac1\pi\int_{-\pi}^{\pi}(f+g)^2\dd x&=\frac{(a_0+\alpha_0)^2}{2}+\sum_{n=1}^\infty\bigl[(a_n+\alpha_n)^2+(b_n+\beta_n)^2\bigr],\\
+      \frac1\pi\int_{-\pi}^{\pi}(f-g)^2\dd x&=\frac{(a_0-\alpha_0)^2}{2}+\sum_{n=1}^\infty\bigl[(a_n-\alpha_n)^2+(b_n-\beta_n)^2\bigr] .
+      \end{aligned}
+      $$
+
+      两个级数都收敛，可以逐项相减。对任意两个数$u$、$v$，${(u+v)^2-(u-v)^2=4uv}$。所以两式相减，左边是$\frac4\pi\int_{-\pi}^{\pi}fg\dd x$，右边是
+
+      $$
+      2a_0\alpha_0+4\sum_{n=1}^\infty(a_n\alpha_n+b_n\beta_n) .
+      $$
+
+      两边除以$4$，就是要证的等式。取${g=f}$，它就是帕塞瓦尔等式。
+
+      用坐标来说，两个函数的内积等于对应坐标的乘积之和，和有限维时一样。
   reference: |
     $f\pm g$满足定理 3 (2) 的条件，系数为$a_n\pm\alpha_n$、$b_n\pm\beta_n$。对两者写帕塞瓦尔等式，相减除以$4$，用$(u+v)^2-(u-v)^2=4uv$，即得。
 
 - id: p6
   tier: hard
   statement: |
-    设$f$以$2\pi$为周期、连续、在$[-\pi,\pi]$上分段光滑，并且$\int_{-\pi}^{\pi}f(x)\dd x=0$。证明$\int_{-\pi}^{\pi}f(x)^2\dd x\le\int_{-\pi}^{\pi}f'(x)^2\dd x$，并且等号只在$f(x)=a\cos x+b\sin x$时成立。
+    设$f$以$2\pi$为周期、连续、在一个周期上分段光滑，并且${\int_{-\pi}^{\pi}f(x)\dd x=0}$。证明
+
+    $$
+    \int_{-\pi}^{\pi}f(x)^2\dd x\le\int_{-\pi}^{\pi}f'(x)^2\dd x ,
+    $$
+
+    并且等号只在${f(x)=a\cos x+b\sin x}$时成立，$a$、$b$是常数。
   hints:
     - |
       $f'$的傅里叶系数是什么？对$f$用帕塞瓦尔等式，对$f'$用贝塞尔不等式。
     - |
-      $f'$的系数是$nb_n$、$-na_n$（分部积分，用到$f(-\pi)=f(\pi)$）；$a_0=0$。比较${\sum(a_n^2+b_n^2)}$和$\sum n^2(a_n^2+b_n^2)$。
+      $f'$的系数是$nb_n$和$-na_n$，常数项是 0。求的时候分段作分部积分，要用到连续和周期这两个条件。又${a_0=0}$。
+
+      比较${\sum(a_n^2+b_n^2)}$和$\sum n^2(a_n^2+b_n^2)$。等号成立时，每一项要满足什么？
     - |
-      $a_0=\frac1\pi\int f=0$。分部积分，$f'$的傅里叶系数是$nb_n$和$-na_n$（边界项因${f(-\pi)=f(\pi)}$而消去）。由帕塞瓦尔等式，$\frac1\pi\int f^2=\sum_{n=1}^\infty(a_n^2+b_n^2)$；由:term[贝塞尔不等式]{id="math.analysis.bessel-inequality"}，$\sum_{n=1}^\infty n^2(a_n^2+b_n^2)\le\frac1\pi\int f'^2$。而$n^2\ge1$，所以$\int f^2\le\int f'^2$。
+      先求系数。${a_0=\frac1\pi\int_{-\pi}^{\pi}f\dd x=0}$。$f'$在有限个点上可能没有定义，随便补上值，它可积。
 
-      等号成立时，$\sum(n^2-1)(a_n^2+b_n^2)=0$，各项非负，所以$n\ge2$时$a_n=b_n=0$。于是$f$的部分和$S_N=a_1\cos x+b_1\sin x$（$N\ge1$），由:term[狄利克雷定理]{id="math.analysis.dirichlet-theorem"}（Dirichlet's theorem），连续的$f$就是这个级数的和，$f=a_1\cos x+b_1\sin x$。反过来，这样的$f$确实取等号。这叫作维尔丁格不等式（Wirtinger's inequality），可以用来证明平面上的等周不等式（isoperimetric inequality，见[等周问题](lesson:math.calculus-of-variations.isoperimetric-problems)）。
+      在每一段上分部积分。$f$连续，并且${f(-\pi)=f(\pi)}$，各段的边界项加起来全部消去。所以${n\ge1}$时
+
+      $$
+      \begin{aligned}
+      \frac1\pi\int_{-\pi}^{\pi}f'(x)\cos nx\dd x&=\frac n\pi\int_{-\pi}^{\pi}f(x)\sin nx\dd x=nb_n,\\
+      \frac1\pi\int_{-\pi}^{\pi}f'(x)\sin nx\dd x&=-\frac n\pi\int_{-\pi}^{\pi}f(x)\cos nx\dd x=-na_n .
+      \end{aligned}
+      $$
+
+      再证不等式。对$f$用帕塞瓦尔等式，对$f'$用:term[贝塞尔不等式]{id="math.analysis.bessel-inequality"}：
+
+      $$
+      \frac1\pi\int_{-\pi}^{\pi}f^2\dd x=\sum_{n=1}^\infty(a_n^2+b_n^2),\qquad\sum_{n=1}^\infty n^2(a_n^2+b_n^2)\le\frac1\pi\int_{-\pi}^{\pi}f'^2\dd x .
+      $$
+
+      ${n^2\ge1}$，所以第一个和不超过第二个和，不等式成立。
+
+      最后看等号。两式合起来，
+
+      $$
+      \frac1\pi\int_{-\pi}^{\pi}(f'^2-f^2)\dd x\ge\sum_{n=1}^\infty(n^2-1)(a_n^2+b_n^2)\ge0 .
+      $$
+
+      等号成立时，中间的和是 0。它的每一项都不小于 0，所以每一项都是 0。${n\ge2}$时${n^2-1>0}$，所以${a_n=b_n=0}$。于是$f$的傅里叶级数只剩${a_1\cos x+b_1\sin x}$。
+
+      $f$连续、分段光滑，由:term[狄利克雷定理]{id="math.analysis.dirichlet-theorem"}（Dirichlet's theorem），级数的和就是$f$。
+
+      反过来，${f(x)=a\cos x+b\sin x}$时，两边都是$\pi(a^2+b^2)$，等号确实成立。
+
+      这叫作维尔丁格不等式（Wirtinger's inequality）。它可以用来证明平面上的等周不等式（isoperimetric inequality）：周长一定时，圆围出的面积最大。等周问题的提法见[等周问题](lesson:math.calculus-of-variations.isoperimetric-problems)。
   reference: |
-    $a_0=0$，$f'$的系数是$nb_n$、$-na_n$。帕塞瓦尔：$\frac1\pi\int f^2=\sum(a_n^2+b_n^2)$；贝塞尔：$\sum n^2(a_n^2+b_n^2)\le\frac1\pi\int f'^2$。由$n^2\ge1$得不等式。
+    $a_0=0$，$f'$的系数是$nb_n$、$-na_n$。帕塞瓦尔：$\frac1\pi\int f^2=\sum(a_n^2+b_n^2)$。贝塞尔：$\sum n^2(a_n^2+b_n^2)\le\frac1\pi\int f'^2$。由$n^2\ge1$得不等式。
 
-    等号要求$n\ge2$的系数全为$0$，由狄利克雷定理$f=a_1\cos x+b_1\sin x$；反之这样的$f$取等号。
+    等号要求$n\ge2$的系数全为$0$，由狄利克雷定理$f=a_1\cos x+b_1\sin x$。反之这样的$f$取等号。
 
 - id: p7
   tier: thinking
   statement: |
-    把三角函数系里的$\cos x$去掉，剩下的函数仍然两两正交。对这个「残缺」的函数系，定理 1、贝塞尔不等式还成立吗？帕塞瓦尔等式呢？「完备」在这里是什么意思？
+    把三角函数系里的$\cos x$去掉，剩下的函数仍然两两正交。对这个「残缺」的函数系，级数和部分和里都没有$\cos x$那一项。
+
+    （1）定理 1、贝塞尔不等式还成立吗？
+
+    （2）帕塞瓦尔等式呢？
+
+    （3）「完备」在这里是什么意思？
   hints:
     - |
-      定理 1 和贝塞尔不等式的证明，用到的只是正交性。试试$f=\cos x$。
-    - |
-      $\cos x$和剩下的每个函数都正交，所以它在残缺函数系下的「系数」全是$0$。
-    - |
-      定理 1 和贝塞尔不等式的证明只用到两两正交，对任何正交函数系都成立。可帕塞瓦尔等式不一定：取$f=\cos x$，它和剩下的每个函数都正交，所有「系数」都是$0$，左边是$0$，而$\frac1\pi\int\cos^2x\dd x=1$。部分和永远是$0$，误差$\|f-0\|$不会趋于$0$。
+      （1）定理 1 和贝塞尔不等式的证明，用到了三角函数系的什么性质？
 
-      所以帕塞瓦尔等式成立，意味着函数系「够用」：没有一个非零函数能和其中所有函数都正交，也就是说，每个函数都能被它们的有限组合平方平均地任意逼近。这就叫完备（complete）。有限维时，「两两正交、个数等于维数」就保证完备；无穷维时个数说明不了问题，去掉一个，剩下的仍然有无穷多个，却不完备了。
+      （2）找一个函数，让它在残缺的函数系下吃亏最多。
+    - |
+      （2）试试${f=\cos x}$。它和剩下的每个函数都正交，「系数」各是多少？
+
+      （3）由定理 3 的 (1)，等式成立和「部分和能不能逼近$f$」是一回事。
+    - |
+      （1）都成立，两个证明只用到两两正交。误差和取来的有限个函数都正交，再用勾股定理，就得到定理 1。平方的积分不小于$0$，就得到贝塞尔不等式。缺不缺别的函数，没有关系。
+
+      （2）不一定成立。取${f=\cos x}$。它和剩下的每个函数都正交，所有的「系数」都是$0$，等式左边是$0$，右边却是
+
+      $$
+      \frac1\pi\int_{-\pi}^{\pi}\cos^2x\dd x=1 .
+      $$
+
+      部分和永远是$0$，误差${\|f-0\|=\sqrt\pi}$，不趋于$0$。
+
+      （3）完备（complete）是说函数系「够用」：对每个可积的函数$f$，帕塞瓦尔等式都成立。
+
+      由定理 1 和定理 3 的 (1)，还可以换一种说法：每个$f$都能用函数系里有限个函数的组合去逼近，误差要多小有多小。这里的误差按平方的积分来量。原来的三角函数系是完备的，见第 8 题。
+
+      函数系完备时，和其中每个函数都正交的$f$，长度只能是$0$。因为它的系数全是$0$，由帕塞瓦尔等式，${\int_{-\pi}^{\pi}f^2\dd x=0}$。$\cos x$的长度不是$0$，却和剩下的函数都正交，所以残缺的函数系不完备。
+
+      有限维时，数一数个数就行：两两正交的非零向量，个数等于维数，就够用。无穷维时个数说明不了问题。去掉一个，剩下的仍然有无穷多个，却不够用了。
   reference: |
-    定理 1、贝塞尔不等式只用到正交性，仍成立。帕塞瓦尔等式失效：$f=\cos x$的所有系数为$0$，左边$0$，右边$1$。
+    (1) 定理 1、贝塞尔不等式只用到正交性，仍成立。(2) 帕塞瓦尔等式失效：$f=\cos x$的所有系数为$0$，左边$0$，右边$1$。
 
-    完备：没有非零函数与系中所有函数正交，等价于每个函数都能被有限组合平方平均逼近，等价于帕塞瓦尔等式对所有$f$成立。无穷维时不能靠数个数判断完备。
+    (3) 完备：帕塞瓦尔等式对所有可积的$f$成立，等价于每个$f$都能被有限组合平方平均逼近。由此推出和系中所有函数正交的$f$满足$\int f^2=0$。反过来，在黎曼可积的函数里，「没有长度不为$0$的函数和全体正交」推不出完备，答成等价的指出这一点，不算错。无穷维时不能靠数个数判断完备。
 
 - id: p8
   tier: thinking
   statement: |
-    定理 3 (2) 只对连续、分段光滑的周期函数证明了帕塞瓦尔等式。怎样推到$[-\pi,\pi]$上任意的可积函数，比如延拓后有跳跃的$f(x)=x$？推出来以后，对$f(x)=x$用它，能得到什么？
+    定理 3 的 (2) 只对连续、分段光滑的周期函数证明了帕塞瓦尔等式。
+
+    （1）怎样推到$[-\pi,\pi]$上任意的可积函数，比如延拓后有跳跃的${f(x)=x}$？
+
+    （2）推出来以后，对${f(x)=x}$用它，能得到什么？
   hints:
     - |
-      先用一个连续、分段线性（piecewise linear）、两端相等的函数$g$在平方平均意义下逼近$f$，再用$g$的傅里叶部分和逼近$g$，最后用定理 1 把两步接起来。
+      （1）先找一个连续、分段线性（piecewise linear）、两端相等的函数$g$，使$\|f-g\|$很小。$g$的傅里叶部分和能逼近$g$。再用定理 1 把两步接起来。
     - |
-      若$\|f-g\|<\varepsilon$，$\|g-S_N(g)\|<\varepsilon$，则$\|f-S_N(f)\|\le\|f-S_N(g)\|\le\|f-g\|+\|g-S_N(g)\|<2\varepsilon$。第一个不等号是定理 1：$S_N(g)$是次数不超过$N$的三角多项式。
+      （1）记$S_N(f)$、$S_N(g)$为两个函数的部分和。它们都是次数不超过$N$的三角多项式。由定理 1，$S_N(g)$离$f$不会比$S_N(f)$更近。再用三角不等式。
+
+      （2）${b_n=\frac{2(-1)^{n+1}}{n}}$，$a_n$都是$0$。
     - |
-      第一步：可积函数$f$:term[有界]{id="math.analysis.bounded-function"}（bounded function），取细的:term[分割]{id="math.analysis.partition"}（partition），在每个小区间上用连接端点处:term[下和]{id="math.analysis.lower-sum"}（lower sum）对应高度的折线（并在$\pm\pi$附近改成两端相等），可以得到连续、分段线性、周期的$g$，使$\|f-g\|<\varepsilon$。这里用到:term[上和]{id="math.analysis.upper-sum"}（upper sum）与下和之差能任意小，细节要小心，但不需要新的想法。
+      （1）第一步，用折线逼近$f$。把$f$在$\pm\pi$两点的值都改成$0$，积分和系数都不变。$f$可积，所以有界，设${|f|\le M}$，${M>0}$。
 
-      第二步：$g$连续、分段光滑，由定理 3 (2)，$N$足够大时$\|g-S_N(g)\|<\varepsilon$。由定理 1，$\|f-S_N(f)\|\le\|f-S_N(g)\|\le\|f-g\|+\|g-S_N(g)\|<2\varepsilon$，所以$f$的级数平方平均收敛，由定理 3 (1)，帕塞瓦尔等式成立。
+      任给${\eta>0}$，取一个:term[分割]{id="math.analysis.partition"}（partition），使:term[上和]{id="math.analysis.upper-sum"}（upper sum）与:term[下和]{id="math.analysis.lower-sum"}（lower sum）之差小于$\eta$。能这样取，是因为:term[可积准则]{id="math.analysis.integrability-criterion"}（Riemann's criterion），见[黎曼积分与达布和](lesson:math.analysis.riemann-integral#thm-integrability-criterion)。
 
-      对$f(x)=x$：$b_n=\frac{2(-1)^{n+1}}{n}$，$\frac1\pi\int_{-\pi}^{\pi}x^2\dd x=\frac{2\pi^2}{3}$，于是$\sum\frac{4}{n^2}=\frac{2\pi^2}{3}$，$\sum_{n=1}^\infty\frac{1}{n^2}=\frac{\pi^2}{6}$，和[傅里叶级数的收敛](lesson:math.analysis.fourier-convergence)第 3 题用逐点收敛得到的结果一致。
+      令$g$在各分点处和$f$相等，相邻两个分点之间连成线段。$g$连续，两端都是$0$，所以周期延拓后仍连续，并且分段光滑。
+
+      第$i$段长$\Delta x_i$。记$f$在这一段上的:term[上确界]{id="math.analysis.supremum"}（supremum，sup）为$M_i$，:term[下确界]{id="math.analysis.infimum"}（infimum，inf）为$m_i$。两个函数在这一段上的值，都在$m_i$和$M_i$之间。所以${|f-g|\le M_i-m_i\le2M}$，
+
+      $$
+      \begin{aligned}
+      \int_{-\pi}^{\pi}(f-g)^2\dd x&\le\sum_i(M_i-m_i)^2\Delta x_i\\
+      &\le2M\sum_i(M_i-m_i)\Delta x_i<2M\eta .
+      \end{aligned}
+      $$
+
+      任给${\varepsilon>0}$，取${\eta=\frac{\varepsilon^2}{2M}}$，就有${\|f-g\|<\varepsilon}$。
+
+      第二步，用$g$的部分和过渡。由定理 3 的 (2) 和 (1)，$N$足够大时${\|g-S_N(g)\|<\varepsilon}$。$S_N(g)$是次数不超过$N$的三角多项式。先用定理 1，再用三角不等式，
+
+      $$
+      \begin{aligned}
+      \|f-S_N(f)\|&\le\|f-S_N(g)\|\\
+      &\le\|f-g\|+\|g-S_N(g)\|<2\varepsilon .
+      \end{aligned}
+      $$
+
+      所以$f$的级数平方平均收敛。由定理 3 的 (1)，帕塞瓦尔等式成立。
+
+      三角不等式由柯西-施瓦茨不等式（Cauchy-Schwarz inequality）推出，见[内积空间](lesson:math.linear-algebra.inner-product-spaces#thm-triangle)。对可积的函数，那里的证明只需补上${\|v\|=0}$的情形。这时对每个实数$t$，
+
+      $$
+      0\le\|u+tv\|^2=\|u\|^2+2t\langle u,v\rangle .
+      $$
+
+      要对所有的$t$都成立，只能${\langle u,v\rangle=0}$，柯西-施瓦茨不等式仍成立。
+
+      （2）$x$是奇函数，$a_n$都是 0，${b_n=\frac{2(-1)^{n+1}}{n}}$。等式右边是${\frac1\pi\int_{-\pi}^{\pi}x^2\dd x=\frac{2\pi^2}{3}}$。由帕塞瓦尔等式，
+
+      $$
+      \sum_{n=1}^\infty\frac{4}{n^2}=\frac{2\pi^2}{3},\qquad\sum_{n=1}^\infty\frac{1}{n^2}=\frac{\pi^2}{6} .
+      $$
+
+      [傅里叶级数的收敛](lesson:math.analysis.fourier-convergence)第 3 题由$x^2$的级数在一点的值，也得到这个数。两条路得到的结果一致。
   reference: |
-    用连续分段线性周期函数$g$平方平均逼近$f$（$\|f-g\|<\varepsilon$），再由定理 3 (2) 取$N$使$\|g-S_N(g)\|<\varepsilon$；由定理 1，$\|f-S_N(f)\|\le\|f-S_N(g)\|<2\varepsilon$，所以平方平均收敛，帕塞瓦尔等式成立。
+    (1) 用连续分段线性周期函数$g$平方平均逼近$f$（$\|f-g\|<\varepsilon$），再由定理 3 (2) 取$N$使$\|g-S_N(g)\|<\varepsilon$。由定理 1，$\|f-S_N(f)\|\le\|f-S_N(g)\|<2\varepsilon$，所以平方平均收敛，帕塞瓦尔等式成立。
 
-    对$f=x$得$\sum\frac{4}{n^2}=\frac{2\pi^2}{3}$，即$\sum\frac{1}{n^2}=\frac{\pi^2}{6}$。
+    (2) 对$f=x$得$\sum\frac{4}{n^2}=\frac{2\pi^2}{3}$，即$\sum\frac{1}{n^2}=\frac{\pi^2}{6}$。

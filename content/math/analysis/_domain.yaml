@@ -886,7 +886,7 @@ glossary:
     en: |
       Gibbs phenomenon
     brief: |
-      傅里叶级数的部分和在跳跃点旁冲过头，过冲约为跳跃高度的$9\%$，不随项数增加而减小。
+      傅里叶级数的部分和在跳跃点旁冲过头，过冲约为跳跃高度的$9\%$，项数再多也不消失。
     definedIn: math.analysis.fourier-convergence
     anchor: def-gibbs
   - id: math.analysis.bessel-inequality

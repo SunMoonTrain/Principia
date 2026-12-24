@@ -1,26 +1,32 @@
 - id: p1
   tier: easy
   statement: |
-    设$f(x)=\bigl|x-\frac12\bigr|$。求它的第$2$个:term[伯恩斯坦多项式]{id="math.analysis.bernstein-polynomial"}（Bernstein polynomial）在$x=\frac12$处的值$B_2f\bigl(\frac12\bigr)$。
+    设$f(x)=\bigl|x-\frac12\bigr|$。求它的第$2$个:term[伯恩斯坦多项式]{id="math.analysis.bernstein-polynomial"}（Bernstein polynomial）在${x=\frac12}$处的值$B_2f\bigl(\frac12\bigr)$。
   answer:
     type: number
     value: 1/4
   hints:
     - |
-      $n=2$时节点是$0,\frac12,1$，权重是$(1-x)^2$、$2x(1-x)$、$x^2$。
+      ${n=2}$时，三个节点是两个端点和中点。先写出三个权重。
     - |
-      $f(0)=f(1)=\frac12$，$f\bigl(\frac12\bigr)=0$；$x=\frac12$时三个权重是$\frac14,\frac12,\frac14$。
+      三个权重依次是$(1-x)^2$、$2x(1-x)$、$x^2$。把${x=\frac12}$代进去，再算$f$在三个节点处的值。
     - |
-      $B_2f(x)=f(0)(1-x)^2+f\bigl(\frac12\bigr)\cdot2x(1-x)+f(1)x^2=\frac12(1-x)^2+\frac12x^2$。$x=\frac12$时是$\frac12\cdot\frac14+\frac12\cdot\frac14=\frac14$。
+      ${x=\frac12}$时，中间的权重是$\frac12$，两头的都是$\frac14$。$f$在两个端点处的值都是$\frac12$，在中点处是 0。所以
 
-      而$f\bigl(\frac12\bigr)=0$，伯恩斯坦多项式在中间的节点上一般不等于$f$。
+      $$
+      B_2f\Bigl(\frac12\Bigr)=\frac12\cdot\frac14+0\cdot\frac12+\frac12\cdot\frac14=\frac14 .
+      $$
   solution: |
-    $B_2f(x)=\frac12(1-x)^2+\frac12x^2$，$B_2f\bigl(\frac12\bigr)=\frac14$。
+    ${x=\frac12}$时，中间的权重是$\frac12$，两头的都是$\frac14$。$f$在两个端点处的值都是$\frac12$，在中点处是 0。所以${B_2f\bigl(\frac12\bigr)=\frac18+0+\frac18=\frac14}$。
+
+    而${f\bigl(\frac12\bigr)=0}$。两端的值也算进了平均，把尖角处抬高了。
 
 - id: p2
   tier: easy
   statement: |
-    下面哪些函数，在所给的集合上能被多项式:term[一致收敛]{id="math.analysis.uniform-convergence"}（uniform convergence）地逼近，即有一列多项式在那个集合上一致收敛于它？
+    说一个函数在某个集合上能被多项式一致逼近，意思是：有一列多项式，在这个集合上:term[一致收敛]{id="math.analysis.uniform-convergence"}（uniform convergence）于这个函数。
+
+    下面哪些函数，在所给的集合上能被多项式一致逼近？
   answer:
     type: choice
     multiple: true
@@ -30,7 +36,7 @@
       - |
         $\frac{1}{1-x}$，在$[0,1)$上
       - |
-        $0<x\le1$时取$\sin\frac1x$、$x=0$时取$0$的函数，在$[0,1]$上
+        在 0 处取 0、别处取$\sin\frac1x$的函数，在$[0,1]$上
       - |
         $\sin x$，在$[0,100]$上
     value: [1, 4]
@@ -38,128 +44,246 @@
     - |
       对照定理的两个条件：闭区间，连续。不满足条件时，再想想是不是真的做不到。
     - |
-      B 照例 2 的办法。C 在$0$附近来回摆，想想定理后面那个跳跃函数的论证。
+      选项 B 照例 2 的办法。选项 C 在$0$附近来回摆，想想定理后面那个跳跃函数的论证。
     - |
-      A、D 都是闭区间上的连续函数，由魏尔斯特拉斯逼近定理，能。
+      选项 A、D 都是闭区间上的连续函数。由魏尔斯特拉斯逼近定理，都能。
 
-      B 不能：多项式$p$在$[0,1]$上有界，设$|p|\le K$；若所有$x\in[0,1)$都满足$\bigl|\frac{1}{1-x}-p(x)\bigr|<1$，则$\frac{1}{1-x}<K+1$，取$x$离$1$足够近就矛盾。
+      选项 B 不能。多项式$p$在$[0,1]$上有界，设${|p|\le K}$。假如处处${\bigl|\frac{1}{1-x}-p(x)\bigr|<1}$，则处处${\frac{1}{1-x}<K+1}$。可$x$离$1$足够近时，左边要多大有多大，矛盾。
 
-      C 不能：取$x_k=\frac{1}{\pi/2+2k\pi}$、$y_k=\frac{1}{3\pi/2+2k\pi}$，它们都趋于$0$，$f(x_k)=1$，$f(y_k)=-1$。若多项式$p$处处满足$|f-p|<\frac12$，则$p(x_k)>\frac12$、$p(y_k)<-\frac12$；让$k\to\infty$，由$p$在$0$处连续，$p(0)\ge\frac12$，又$p(0)\le-\frac12$，矛盾。
+      选项 C 不能。不管离 0 多近，函数都有取$1$的点，也有取$-1$的点。它在${x=\frac{1}{\pi/2+2k\pi}}$处取$1$。它在${x=\frac{1}{3\pi/2+2k\pi}}$处取$-1$。
 
-      答案是 A 和 D。
+      假如多项式$p$和这个函数处处相差不到$\frac12$。那么$p$在前一串点处大于$\frac12$，在后一串点处小于$-\frac12$。让$k$趋于无穷，两串点都趋于 0。
+
+      $p$在 0 处连续，所以${p(0)\ge\frac12}$，同时又有${p(0)\le-\frac12}$，矛盾。
+
+      所以选 A、D。
   solution: |
-    A、D 是闭区间上的连续函数，由逼近定理能逼近；B 在$[0,1)$上无界，C 在$0$附近来回摆、在$0$处不连续，都不能。
+    选项 A、D 是闭区间上的连续函数，由逼近定理都能。$\sqrt x$在$0$处的切线是竖直的，这不妨碍它连续。
+
+    选项 B 不能：函数在$[0,1)$上无界，多项式在$[0,1]$上有界，两者不可能处处相差不到$1$。
+
+    选项 C 不能：函数在$0$附近来回取$1$和$-1$。处处离它不到$\frac12$的多项式，在$0$处就不连续了。所以选 A、D。
 
 - id: p3
   tier: medium
   statement: |
-    设$f(x)=x^3$。求它的第$5$个:term[伯恩斯坦多项式]{id="math.analysis.bernstein-polynomial"}在$x=\frac12$处的值$B_5f\bigl(\frac12\bigr)$。
+    设$f(x)=x^3$。求它的第$5$个:term[伯恩斯坦多项式]{id="math.analysis.bernstein-polynomial"}在${x=\frac12}$处的值$B_5f\bigl(\frac12\bigr)$。
   answer:
     type: number
     value: 1/5
   hints:
     - |
-      $x=\frac12$时权重$p_{5,k}\bigl(\frac12\bigr)=\binom5k\frac{1}{2^5}$。
+      ${x=\frac12}$时，六个权重是$\binom5k\frac{1}{2^5}$。
     - |
-      $B_5f\bigl(\frac12\bigr)=\frac{1}{32}\sum_{k=0}^5\binom5k\Bigl(\frac k5\Bigr)^3$，二项式系数依次是$1,5,10,10,5,1$。
+      ${B_5f\bigl(\frac12\bigr)=\frac{1}{32}\sum_{k=0}^5\binom5k\bigl(\frac k5\bigr)^3}$，二项式系数依次是 1、5、10、10、5、1。
     - |
-      $\sum_{k=0}^5\binom5kk^3=0+5\cdot1+10\cdot8+10\cdot27+5\cdot64+1\cdot125=800$，所以$B_5f\bigl(\frac12\bigr)=\frac{800}{32\times125}=\frac15$。
+      先算不带分母的和：
 
-      而$f\bigl(\frac12\bigr)=\frac18$，两者差$\frac{3}{40}$。照引理的证明再算一步（用$k(k-1)(k-2)\binom nk=n(n-1)(n-2)\binom{n-3}{k-3}$），可以得到一般的$B_nf\bigl(\frac12\bigr)-f\bigl(\frac12\bigr)=\frac{3}{8n}$，误差也是$\frac1n$量级。
+      $$
+      \begin{aligned}
+      \sum_{k=0}^5\binom5kk^3&=0+5\cdot1+10\cdot8+10\cdot27+5\cdot64+1\cdot125\\
+      &=800 .
+      \end{aligned}
+      $$
+
+      所以${B_5f\bigl(\frac12\bigr)=\frac{800}{32\times125}=\frac15}$。
   solution: |
-    $B_5f\bigl(\frac12\bigr)=\frac{1}{32}\sum_k\binom5k\bigl(\frac k5\bigr)^3=\frac{800}{4000}=\frac15$。
+    ${B_5f\bigl(\frac12\bigr)=\frac{1}{32}\sum_{k=0}^5\binom5k\bigl(\frac k5\bigr)^3=\frac{800}{32\times125}=\frac15}$。
+
+    而${f\bigl(\frac12\bigr)=\frac18}$，两者差$\frac{3}{40}$。照引理的办法多算一步，可以得到一般的
+
+    $$
+    B_nf\Bigl(\frac12\Bigr)-f\Bigl(\frac12\Bigr)=\frac{3}{8n} .
+    $$
+
+    误差也是$\frac1n$量级，和例 1 的$x^2$一样。
 
 - id: p4
   tier: medium
   statement: |
-    定理的证明里，离$x$远的那些节点贡献的误差不超过$\frac{M}{2n\delta^2}$。取$M=1$、$\delta=0.1$，要使它小于$0.05$，$n$最小是多少？
+    定理的证明里，离$x$远的那些节点贡献的误差不超过$\frac{M}{2n\delta^2}$。取${M=1}$，${\delta=0.1}$。要使$\frac{M}{2n\delta^2}$小于$0.05$，$n$最小是多少？
   answer:
     type: number
     value: 1001
+    exact: true
   hints:
     - |
-      把数代进去，解关于$n$的不等式。
+      把数代进去，解关于$n$的不等式。注意是「小于」，不是「不超过」。
     - |
-      $\frac{1}{2n\times0.01}<0.05$，即$\frac{50}{n}<0.05$。
+      ${\delta^2=0.01}$，不等式化成${\frac{50}{n}<0.05}$。
     - |
-      $\frac{M}{2n\delta^2}=\frac{1}{0.02n}=\frac{50}{n}$。要$\frac{50}{n}<0.05$，即$n>1000$，所以$n$最小是$1001$。
-
-      这个$n$只是让估计成立的一个够大的数。实际的误差往往小得多，可估计对所有连续函数都管用，又和$x$无关，正好说明逼近是一致的。
+      ${\frac{M}{2n\delta^2}=\frac{1}{0.02n}=\frac{50}{n}}$。要它小于$0.05$，就是${n>1000}$。${n=1000}$时正好等于$0.05$，不行。所以$n$最小是$1001$。
   solution: |
-    $\frac{1}{2n\times0.01}=\frac{50}{n}<0.05$，即$n>1000$，$n$最小是$1001$。
+    ${\frac{1}{2n\times0.01}=\frac{50}{n}<0.05}$，即${n>1000}$，最小的整数是$1001$。
+
+    这个$n$只是让估计成立的一个够大的数，实际的误差往往小得多。可这个估计不管$x$在哪里都成立，正好说明逼近是一致的。
 
 - id: p5
   tier: hard
   statement: |
-    设$f$在$[a,b]$上:term[连续]{id="math.analysis.continuous-function"}。证明有一列多项式$p_n$在$[a,b]$上:term[一致收敛]{id="math.analysis.uniform-convergence"}于$f$，并且每个$p_n$在两个端点处都和$f$相等：$p_n(a)=f(a)$，$p_n(b)=f(b)$。
+    设$f$在$[a,b]$上:term[连续]{id="math.analysis.continuous-function"}。证明有一列多项式$p_n$在这个区间上:term[一致收敛]{id="math.analysis.uniform-convergence"}于$f$，并且它们在两个端点处都和$f$相等：
+
+    $$
+    p_n(a)=f(a),\qquad p_n(b)=f(b) .
+    $$
   hints:
     - |
-      先由:term[魏尔斯特拉斯逼近定理]{id="math.analysis.weierstrass-approximation-theorem"}（Weierstrass approximation theorem）取一列一致收敛于$f$的多项式$q_n$，再加一个一次函数，把两端的值修正过来。
+      先由:term[魏尔斯特拉斯逼近定理]{id="math.analysis.weierstrass-approximation-theorem"}（Weierstrass approximation theorem）取一列一致收敛于$f$的多项式$q_n$。再加一个一次函数，把两端的值修正过来。
     - |
-      令$p_n(x)=q_n(x)+\bigl(f(a)-q_n(a)\bigr)\frac{b-x}{b-a}+\bigl(f(b)-q_n(b)\bigr)\frac{x-a}{b-a}$。
+      要加的一次函数，在两个端点处应该分别等于$f(a)-q_n(a)$和$f(b)-q_n(b)$。它在$[a,b]$上，绝对值至多多大？
     - |
-      由逼近定理，有多项式$q_n$使$\|f-q_n\|_\infty\to0$。令
+      由逼近定理，有多项式$q_n$使${\|f-q_n\|_\infty\to0}$。令
 
       $$
-      p_n(x)=q_n(x)+\bigl(f(a)-q_n(a)\bigr)\frac{b-x}{b-a}+\bigl(f(b)-q_n(b)\bigr)\frac{x-a}{b-a} ,
+      p_n(x)=q_n(x)+\bigl(f(a)-q_n(a)\bigr)\frac{b-x}{b-a}+\bigl(f(b)-q_n(b)\bigr)\frac{x-a}{b-a} .
       $$
 
-      它还是多项式，并且$p_n(a)=f(a)$，$p_n(b)=f(b)$。两个分式在$[a,b]$上都在$0$和$1$之间，所以$|p_n(x)-q_n(x)|\le|f(a)-q_n(a)|+|f(b)-q_n(b)|\le2\|f-q_n\|_\infty$，于是$\|p_n-f\|_\infty\le3\|f-q_n\|_\infty\to0$。
+      它还是多项式。代${x=a}$，第一个分式是 1，第二个是 0，得${p_n(a)=f(a)}$。代${x=b}$，同样得${p_n(b)=f(b)}$。
 
-      在$[0,1]$上其实不用修正：伯恩斯坦多项式本来就满足$B_nf(0)=f(0)$、$B_nf(1)=f(1)$。
+      再看修正了多少。两个分式在$[a,b]$上都在$0$和$1$之间，所以
+
+      $$
+      |p_n(x)-q_n(x)|\le|f(a)-q_n(a)|+|f(b)-q_n(b)|\le2\|f-q_n\|_\infty .
+      $$
+
+      由三角不等式，
+
+      $$
+      \|p_n-f\|_\infty\le\|p_n-q_n\|_\infty+\|q_n-f\|_\infty\le3\|f-q_n\|_\infty .
+      $$
+
+      右边趋于 0，所以$p_n$在$[a,b]$上一致收敛于$f$。
+
+      还有一条现成的路。伯恩斯坦多项式在两端本来就和函数相等。取${g(t)=f\bigl(a+(b-a)t\bigr)}$，${p_n(x)=B_ng\bigl(\frac{x-a}{b-a}\bigr)}$也满足要求。上面的办法不挑$q_n$，对任何一列一致收敛于$f$的多项式都能用。
   reference: |
-    取一致收敛于$f$的多项式$q_n$，加上把两端修正过来的一次函数；修正量不超过$2\|f-q_n\|_\infty$，所以$\|p_n-f\|_\infty\le3\|f-q_n\|_\infty\to0$。
+    取一致收敛于$f$的多项式$q_n$，加上把两端修正过来的一次函数。修正量不超过$2\|f-q_n\|_\infty$，所以$\|p_n-f\|_\infty\le3\|f-q_n\|_\infty\to0$。直接用$B_n$（换元到$[0,1]$）也对。
 
 - id: p6
   tier: hard
   statement: |
-    设$f$在$[0,1]$上满足$|f(x)-f(y)|\le L|x-y|$（对所有$x$、$y$）。证明对所有$x\in[0,1]$，$|B_nf(x)-f(x)|\le\frac{L}{2\sqrt n}$。
+    设$f$定义在$[0,1]$上。有一个常数$L$，使区间里任意两点$x$、$y$都满足
+
+    $$
+    |f(x)-f(y)|\le L|x-y| .
+    $$
+
+    证明对所有${x\in[0,1]}$和正整数$n$，
+
+    $$
+    |B_nf(x)-f(x)|\le\frac{L}{2\sqrt n} .
+    $$
   hints:
     - |
-      $|B_nf(x)-f(x)|\le\sum_k\bigl|f(x)-f(\frac kn)\bigr|p_{n,k}(x)\le L\sum_k\bigl|x-\frac kn\bigr|p_{n,k}(x)$。剩下的是估计一个加权平均。
+      照定理的证明，把$B_nf(x)-f(x)$写成加权和。用题里的条件，把函数值之差换成$x$和节点的距离。
     - |
-      对非负、和为$1$的权重$p_k$，有$\bigl(\sum a_kp_k\bigr)^2\le\sum a_k^2p_k$。再用引理 (3)。
+      由条件，
+
+      $$
+      |B_nf(x)-f(x)|\le L\sum_{k=0}^n\Bigl|x-\frac kn\Bigr|p_{n,k}(x) .
+      $$
+
+      引理 (3) 管的是平方的加权平均。平均值的平方和平方的平均值，哪个大？
     - |
-      由引理 (1)，$B_nf(x)-f(x)=\sum_k\bigl(f(\frac kn)-f(x)\bigr)p_{n,k}(x)$，所以$|B_nf(x)-f(x)|\le L\sum_k\bigl|x-\frac kn\bigr|p_{n,k}(x)$。
+      由引理 (1)，${B_nf(x)-f(x)=\sum_{k=0}^n\bigl(f(\frac kn)-f(x)\bigr)p_{n,k}(x)}$。权重不小于$0$，由条件，
 
-      对非负、和为$1$的权重$p_k$，记$A=\sum a_kp_k$，则$0\le\sum(a_k-A)^2p_k=\sum a_k^2p_k-A^2$，即$A^2\le\sum a_k^2p_k$。取$a_k=\bigl|x-\frac kn\bigr|$，由引理 (3)，$\sum_k\bigl(x-\frac kn\bigr)^2p_{n,k}(x)=\frac{x(1-x)}{n}\le\frac{1}{4n}$。
+      $$
+      |B_nf(x)-f(x)|\le L\sum_{k=0}^n\Bigl|x-\frac kn\Bigr|p_{n,k}(x) .
+      $$
 
-      所以$\sum_k\bigl|x-\frac kn\bigr|p_{n,k}(x)\le\frac{1}{2\sqrt n}$，$|B_nf(x)-f(x)|\le\frac{L}{2\sqrt n}$。这比定理的证明多给了一个逼近的速度，代价是要求$f$满足这个比连续强的条件。
+      先证一个一般的不等式。设权重$w_k$都不小于 0，加起来是 1。记${A=\sum_ka_kw_k}$，则
+
+      $$
+      0\le\sum_k(a_k-A)^2w_k=\sum_ka_k^2w_k-2A\cdot A+A^2=\sum_ka_k^2w_k-A^2 ,
+      $$
+
+      即${A^2\le\sum_ka_k^2w_k}$：平均值的平方，不超过平方的平均值。
+
+      取${a_k=\bigl|x-\frac kn\bigr|}$，${w_k=p_{n,k}(x)}$。引理 (3) 两边除以$n^2$，得
+
+      $$
+      \sum_{k=0}^n\Bigl(x-\frac kn\Bigr)^2p_{n,k}(x)=\frac{x(1-x)}{n}\le\frac{1}{4n} .
+      $$
+
+      所以${\sum_{k=0}^n\bigl|x-\frac kn\bigr|p_{n,k}(x)\le\frac{1}{2\sqrt n}}$，代回去，就是${|B_nf(x)-f(x)|\le\frac{L}{2\sqrt n}}$。
+
+      这比定理多给了一个速度，代价是对$f$的要求比连续强。例如$|x-\frac12|$满足条件，${L=1}$。${n=2500}$时，右边正好是$0.01$。
   reference: |
-    $|B_nf-f|\le L\sum|x-\frac kn|p_{n,k}$；加权平均满足$\bigl(\sum a_kp_k\bigr)^2\le\sum a_k^2p_k$，再由引理 (3)，$\sum(x-\frac kn)^2p_{n,k}=\frac{x(1-x)}{n}\le\frac{1}{4n}$，得$|B_nf-f|\le\frac{L}{2\sqrt n}$。
+    $|B_nf-f|\le L\sum|x-\frac kn|p_{n,k}$。加权平均满足$\bigl(\sum a_kw_k\bigr)^2\le\sum a_k^2w_k$，再由引理 (3)，$\sum(x-\frac kn)^2p_{n,k}=\frac{x(1-x)}{n}\le\frac{1}{4n}$，得$|B_nf-f|\le\frac{L}{2\sqrt n}$。
 
 - id: p7
   tier: thinking
   statement: |
-    魏尔斯特拉斯逼近定理只说闭区间。能不能用多项式在整个$\R$上一致逼近$\sin x$？如果不能，用什么样的函数来逼近周期函数更合适？
+    魏尔斯特拉斯逼近定理只说闭区间$[a,b]$。
+
+    （1）能不能用多项式在整个$\R$上一致逼近$\sin x$？
+
+    （2）如果不能，用什么样的函数来逼近周期函数更合适？
   hints:
     - |
-      若多项式$p$在整个$\R$上都满足$|\sin x-p(x)|<1$，$p$会是什么样？
-    - |
-      那样$p$在$\R$上有界。不是常数的多项式在$\R$上有界吗？
-    - |
-      不能。若多项式$p$对所有$x\in\R$都满足$|\sin x-p(x)|<1$，则$|p(x)|<2$，$p$在$\R$上有界。不是常数的多项式，最高次项在$|x|\to\infty$时压过其余各项，没有界，所以$p$是常数$c$。可$x=\frac\pi2$给出$|1-c|<1$，即$c>0$；$x=-\frac\pi2$给出$|-1-c|<1$，即$c<0$，矛盾。
+      （1）假如有个多项式$p$，在整个$\R$上和$\sin x$处处相差不到 1。它的值能有多大？
 
-      多项式在远处总要跑到无穷，而$\sin x$永远在$-1$和$1$之间，所以在$\R$上不可能一致逼近。对周期函数，更合适的是三角多项式（trigonometric polynomial）$a_0+\sum_{k=1}^n(a_k\cos kx+b_k\sin kx)$，它们本身就是周期函数。
+      （2）要逼近的函数一遍一遍地重复，用来逼近的函数最好也这样。
+    - |
+      （1）那样$p$在$\R$上有界。不是常数的多项式，在$\R$上有界吗？常数行不行？
 
-      魏尔斯特拉斯还证明过：连续的、以$2\pi$为周期的函数，都能被三角多项式一致逼近。用三角多项式展开周期函数，就是傅里叶级数（Fourier series），见[傅里叶级数](lesson:math.analysis.fourier-series)。
+      （2）哪些简单的函数以$2\pi$为周期？
+    - |
+      （1）不能。假如多项式$p$在$\R$上处处满足${|\sin x-p(x)|<1}$。这时处处${|p(x)|<2}$，$p$在$\R$上有界。
+
+      不是常数的多项式，在${|x|\to\infty}$时，最高次项压过其余各项，没有界。所以$p$只能是常数，记作$c$。
+
+      取${x=\frac\pi2}$，${|1-c|<1}$，所以${c>0}$。取${x=-\frac\pi2}$，${|-1-c|<1}$，所以${c<0}$。两者矛盾。
+
+      连误差小于$1$都做不到，更谈不上一致逼近。毛病在于不是常数的多项式在远处总要跑到无穷，$\sin x$却永远在$-1$和$1$之间。
+
+      （2）更合适的是三角多项式（trigonometric polynomial）
+
+      $$
+      \frac{a_0}{2}+\sum_{k=1}^n(a_k\cos kx+b_k\sin kx) ,
+      $$
+
+      它们本身就以$2\pi$为周期。在一个周期上贴得近，在整个$\R$上就贴得一样近。
+
+      魏尔斯特拉斯也证明过：连续的、以$2\pi$为周期的函数，都能被三角多项式一致逼近。[傅里叶级数的收敛](lesson:math.analysis.fourier-convergence)第 7 题给出了一种造法，证明也像这一节，分成近处和远处。用三角多项式展开周期函数，就引出[傅里叶级数](lesson:math.analysis.fourier-series)（Fourier series）。
   reference: |
-    不能：$|\sin x-p|<1$在$\R$上成立会使$p$有界，于是$p$是常数，再取$x=\pm\frac\pi2$得矛盾。周期函数应该用三角多项式逼近（也有对应的逼近定理），这引向傅里叶级数。
+    (1) 不能：$|\sin x-p|<1$在$\R$上成立会使$p$有界，于是$p$是常数，再取$x=\pm\frac\pi2$得矛盾。
+
+    (2) 周期函数应该用三角多项式逼近（也有对应的逼近定理），这引向傅里叶级数。
 
 - id: p8
   tier: thinking
   statement: |
-    权重$p_{n,k}(x)=\binom nkx^k(1-x)^{n-k}$有一个概率解释：抛$n$次硬币，每次正面朝上的概率是$x$，恰好出现$k$次正面的概率就是$p_{n,k}(x)$。用这个解释说说：引理的三条各在说什么？伯恩斯坦多项式为什么会逼近$f$？
+    权重${p_{n,k}(x)=\binom nkx^k(1-x)^{n-k}}$有一个概率解释。一枚硬币，每次正面朝上的概率是$x$，各次互不影响。抛$n$次，恰好出现$k$次正面的概率就是$p_{n,k}(x)$。
+
+    用这个解释说说：
+
+    （1）引理的三条各在说什么？
+
+    （2）伯恩斯坦多项式为什么会逼近$f$？
   hints:
     - |
-      $\frac kn$是正面出现的频率。频率在$n$很大时会怎样？
+      $\frac kn$是正面出现的频率。抛的次数很多时，频率会怎样？
     - |
-      引理 (2)(3) 分别是正面次数的平均值和方差（variance）。
+      （1）一个数乘上取到它的概率，再全部加起来，得到的是什么？
+
+      （2）$f\bigl(\frac kn\bigr)$是$f$在频率处的值。$B_nf(x)$是它的什么？
     - |
-      (1) 说所有可能结果的概率加起来是$1$。(2) 说正面次数的平均值是$nx$，也就是频率$\frac kn$的平均值是$x$。(3) 说正面次数的方差（variance）是$nx(1-x)$，频率$\frac kn$的方差是$\frac{x(1-x)}{n}$，$n$越大，频率越集中在$x$附近，这就是大数定律（law of large numbers）的一个形式。
+      （1）三条依次说：
 
-      $B_nf(x)=\sum_kf\bigl(\frac kn\bigr)p_{n,k}(x)$是$f$在频率处的值$f\bigl(\frac kn\bigr)$的平均值。频率几乎一定落在$x$附近，$f$又连续，所以$f\bigl(\frac kn\bigr)$几乎一定接近$f(x)$，平均值也就接近$f(x)$。定理证明里「近的用一致连续、远的用权重小」，正是把这句话说严格；估计远处权重用的不等式，在概率里叫切比雪夫不等式（Chebyshev's inequality）。
+      - 引理 (1)：所有可能结果的概率加起来是$1$。
+      - 引理 (2)：正面次数的平均值是$nx$。换成频率，$\frac kn$的平均值是$x$。
+      - 引理 (3)：正面次数的方差（variance，偏离平均值的平方的平均）是$nx(1-x)$。换成频率，$\frac kn$的方差是$\frac{x(1-x)}{n}$。
 
-      伯恩斯坦就是在这样的概率想法下，于 1912 年给出这个证明的。
+      $n$越大，频率的方差越小，频率就越集中在$x$附近。这是大数定律（law of large numbers）的一个形式。
+
+      （2）${B_nf(x)=\sum_{k=0}^nf\bigl(\frac kn\bigr)p_{n,k}(x)}$，正是$f\bigl(\frac kn\bigr)$的平均值。$n$很大时，频率有很大的概率落在$x$附近。$f$连续，这时$f\bigl(\frac kn\bigr)$就接近$f(x)$。
+
+      频率也可能离$x$很远，不过这种情形的概率很小。$f$又有界，它对平均值的影响也就很小。合起来，$B_nf(x)$接近$f(x)$。
+
+      定理的证明，正是把这几句话说严格：近的用一致连续，远的用权重小。估计远处权重的办法，在概率里叫切比雪夫不等式（Chebyshev's inequality）。见[马尔可夫不等式与切比雪夫不等式](lesson:math.probability.inequalities)。
+
+      伯恩斯坦（Sergei Bernstein）就是从这样的概率想法出发，在 1912 年给出这个证明的。
   reference: |
-    (1) 概率总和为$1$；(2) 正面次数的平均值$nx$；(3) 方差$nx(1-x)$，频率$\frac kn$集中在$x$附近（大数定律）。$B_nf(x)$是$f\bigl(\frac kn\bigr)$按这些概率取的平均值，$f$连续，故接近$f(x)$；远处权重的估计就是切比雪夫不等式。
+    (1) 引理 (1) 是概率总和为$1$。引理 (2) 是正面次数的平均值$nx$。引理 (3) 是方差$nx(1-x)$，频率$\frac kn$集中在$x$附近（大数定律）。
+
+    (2) $B_nf(x)$是$f\bigl(\frac kn\bigr)$按这些概率取的平均值，$f$连续，故接近$f(x)$。远处权重的估计就是切比雪夫不等式。

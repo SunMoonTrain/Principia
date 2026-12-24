@@ -1,7 +1,7 @@
 - id: p1
   tier: easy
   statement: |
-    把$[1,3]$四等分，$f(x)=x^3$。求$U(f,P)-L(f,P)$。
+    把$[1,3]$四等分，得到分割$P$。设${f(x)=x^3}$，求$U(f,P)-L(f,P)$。
   answer:
     type: number
     value: 13
@@ -9,13 +9,24 @@
     - |
       $x^3$在$[1,3]$上递增，可以直接用定理 1 证明里的那个算式。
     - |
-      $U-L=\bigl(f(3)-f(1)\bigr)\cdot\frac{3-1}{4}$。
+      ${U-L=\bigl(f(3)-f(1)\bigr)\cdot\frac{3-1}{4}}$。
     - |
-      $f$递增，各段的振幅（oscillation）相消以后，$U-L=\bigl(f(3)-f(1)\bigr)\cdot\frac{3-1}{4}=26\times0.5=13$。
+      $f$递增，各段的振幅（oscillation）加起来是${f(3)-f(1)=26}$。每段长$0.5$，所以${U-L=26\times0.5=13}$。
 
-      也可以直接算：上和$=0.5\times(3.375+8+15.625+27)=27$，下和$=0.5\times(1+3.375+8+15.625)=14$，差是$13$。
+      也可以直接算：
+
+      $$
+      \begin{aligned}
+      U&=0.5\times(3.375+8+15.625+27)=27,\\
+      L&=0.5\times(1+3.375+8+15.625)=14 .
+      \end{aligned}
+      $$
+
+      差是$13$。
   solution: |
-    $x^3$递增，$U-L=\bigl(27-1\bigr)\times\frac{2}{4}=13$。
+    $x^3$递增，${U-L=(27-1)\times\frac24=13}$。
+
+    中间三个分点处的函数值，在上和里、下和里各出现一次，正好消去。剩下的只有两端的值。
 
 - id: p2
   tier: easy
@@ -28,67 +39,88 @@
       - |
         狄利克雷函数（Dirichlet function）：有理数处取$1$，无理数处取$0$
       - |
-        $f(x)=\lfloor3x\rfloor$（不超过$3x$的最大整数）
+        ${f(x)=\lfloor3x\rfloor}$（不超过$3x$的最大整数）
       - |
-        $f(x)=\frac1x$（$0<x\le1$），$f(0)=0$
+        ${f(x)=\frac1x}$（${0<x\le1}$），${f(0)=0}$
       - |
-        $f(x)=\sin\frac1x$（$0<x\le1$），$f(0)=0$
+        ${f(x)=\sin\frac1x}$（${0<x\le1}$），${f(0)=0}$
     value: [2, 4]
   hints:
     - |
-      先看有没有界；有界的，再看它是单调函数、连续函数，还是像例 1 那样只有一个坏点。
+      先看有没有界。有界的，再看它是不是单调函数、连续函数，或者像例 1 那样只有一个坏点。
     - |
-      A 在每一段上的振幅都是$1$。B 是一级一级往上走的台阶。C 在$0$附近无界。D 就是例 1。
+      选项 A 在每一段上的振幅都是多少？选项 B 是一级一级往上走的台阶。选项 C 在$0$附近有没有界？选项 D 和例 1 比一比。
     - |
-      A：每个分割下$U-L=1$，不可积。B：$\lfloor3x\rfloor$递增，由定理 1 可积，虽然它在$\frac13,\frac23,1$处跳跃。
+      选项 A 不可积：对每个分割，上和与下和之差都是$1$。
 
-      C：$\frac1x$在$0$附近无界，上和没有定义，不可积。D：有界，只在$0$处不连续，由例 1 可积。
+      选项 B 可积：$\lfloor3x\rfloor$递增，用定理 1。它在$\frac13,\frac23,1$处跳跃，不要紧。
+
+      选项 C 不可积：$\frac1x$在$0$附近无界，上和没有定义。
+
+      选项 D 可积：它就是例 1 的函数，有界，只在$0$处不连续。
 
       答案是 B 和 D。
   solution: |
-    B 单调，D 有界且只有一个间断点，都可积；A 的振幅处处是$1$；C 无界。
+    B 单调，D 有界并且只有一个间断点，都可积。A 有界，可每一段上的振幅都是$1$。C 无界，上和没有定义。所以选 B 和 D。
 
 - id: p3
   tier: medium
   statement: |
-    把$[0,1]$四等分，$f(x)=4x(1-x)$。求$U(f,P)$和$L(f,P)$，按（上和, 下和）的顺序填写。
+    把$[0,1]$四等分，得到分割$P$。设${f(x)=4x(1-x)}$，求$U(f,P)$和$L(f,P)$，按（上和, 下和）的顺序填写。
   answer:
     type: tuple
     value: [7/8, 3/8]
   hints:
     - |
-      $f$在$\bigl[0,\frac12\bigr]$上递增，在$\bigl[\frac12,1\bigr]$上递减，最大值$1$在$x=\frac12$处。逐段找出:term[上确界]{id="math.analysis.supremum"}（supremum，sup）和:term[下确界]{id="math.analysis.infimum"}（infimum，inf）。
+      $f$在$\bigl[0,\frac12\bigr]$上递增，在$\bigl[\frac12,1\bigr]$上递减。逐段找出:term[上确界]{id="math.analysis.supremum"}（supremum，sup）和:term[下确界]{id="math.analysis.infimum"}（infimum，inf）。
     - |
-      $f\bigl(\frac14\bigr)=f\bigl(\frac34\bigr)=\frac34$，$f\bigl(\frac12\bigr)=1$，$f(0)=f(1)=0$。中间两段都以$\frac12$为一个端点。
+      每一段上$f$都是单调的，上、下确界在两个端点取到。五个分点处的值是
+
+      $$
+      f(0)=f(1)=0,\quad f\bigl(\tfrac14\bigr)=f\bigl(\tfrac34\bigr)=\tfrac34,\quad f\bigl(\tfrac12\bigr)=1 .
+      $$
     - |
       四段上的上确界依次是$\frac34,\ 1,\ 1,\ \frac34$，下确界依次是$0,\ \frac34,\ \frac34,\ 0$。每段长$\frac14$，所以
 
       $$
-      U=\frac14\Bigl(\frac34+1+1+\frac34\Bigr)=\frac78,\qquad L=\frac14\Bigl(0+\frac34+\frac34+0\Bigr)=\frac38 .
+      \begin{aligned}
+      U&=\frac14\Bigl(\frac34+1+1+\frac34\Bigr)=\frac78,\\
+      L&=\frac14\Bigl(0+\frac34+\frac34+0\Bigr)=\frac38 .
+      \end{aligned}
       $$
 
       答案是$\bigl(\frac78,\ \frac38\bigr)$。
   solution: |
-    上确界依次是$\frac34,1,1,\frac34$，下确界依次是$0,\frac34,\frac34,0$，$U=\frac78$，$L=\frac38$，填 `7/8, 3/8`。
+    四段上的上确界依次是$\frac34,1,1,\frac34$，下确界依次是$0,\frac34,\frac34,0$。每段长$\frac14$，所以${U=\frac78}$，${L=\frac38}$，填 `7/8, 3/8`。
+
+    $f$先升后降，不能拿$f(1)-f(0)$去算差。那样得到的是$0$，真正的差是$\frac12$。
 
 - id: p4
   tier: medium
   statement: |
-    设$f$在$[0,1]$上满足$|f(x)-f(y)|\le3|x-y|$（对所有$x$、$y$）。把$[0,1]$十等分，$U(f,P)-L(f,P)$最大可能是多少？
+    设$f$定义在$[0,1]$上。对这个区间里任意的$x$、$y$，都有${|f(x)-f(y)|\le3|x-y|}$。把$[0,1]$十等分，得到分割$P$。$U(f,P)-L(f,P)$最大可能是多少？
   answer:
     type: number
     value: 3/10
   hints:
     - |
-      先估计每一段上的振幅最多多大，再加起来；然后找一个让估计取到等号的函数。
+      先估计每一段上的振幅最多多大，再加起来。然后找一个函数，让估计取到等号。
     - |
-      同一段里$|f(x)-f(y)|\le3\times\frac{1}{10}$，所以每段的振幅不超过$0.3$，$U-L\le\sum0.3\times0.1$。等号试试$f(x)=3x$。
-    - |
-      同一段里任意两点相距不超过$\frac{1}{10}$，函数值相差不超过$0.3$，所以$M_i-m_i\le0.3$，$U-L=\sum(M_i-m_i)\cdot0.1\le10\times0.3\times0.1=0.3$。
+      同一段里的两点，相距不超过$\frac1{10}$。由此得到振幅的上界（upper bound），再乘段长、求和。
 
-      $f(x)=3x$满足条件，它递增，$U-L=\bigl(f(1)-f(0)\bigr)\times\frac{1}{10}=0.3$，取到了这个上界（upper bound）。所以最大可能是$0.3$。
+      等号试试直线${f(x)=3x}$。
+    - |
+      同一段里任意两点相距不超过$\frac1{10}$，函数值就相差不超过$0.3$。所以每一段上${M_i-m_i\le0.3}$，
+
+      $$
+      U-L=\sum_{i=1}^{10}(M_i-m_i)\cdot0.1\le10\times0.3\times0.1=0.3 .
+      $$
+
+      ${f(x)=3x}$满足条件。它递增，所以${U-L=\bigl(f(1)-f(0)\bigr)\times\frac1{10}=0.3}$，取到了这个上界。最大可能是$0.3$。
   solution: |
-    每段振幅不超过$3\times0.1$，$U-L\le0.3$；$f(x)=3x$时恰好等于$0.3$。
+    每段的振幅不超过${3\times0.1=0.3}$，所以${U-L\le10\times0.3\times0.1=0.3}$。${f(x)=3x}$时恰好等于$0.3$，所以最大可能是$0.3$。
+
+    不必知道$f$是哪个函数。只要知道它变化得不太快，就能事先说出上和与下和至多差多少。
 
 - id: p5
   tier: hard
@@ -96,66 +128,140 @@
     设$f$在$[a,b]$上:term[有界]{id="math.analysis.bounded-function"}（bounded function），并且只在有限个点处不:term[连续]{id="math.analysis.continuous-function"}（continuous）。证明$f$在$[a,b]$上:term[可积]{id="math.analysis.riemann-integral"}。
   hints:
     - |
-      照例 1 的办法：把每个间断点放进一小段，这些小段的总长取得很小；剩下的是有限个闭区间，$f$在上面连续。
+      照例 1 的办法，把每个间断点放进一小段，让这些小段的总长很小。剩下的部分是有限个闭区间，$f$在上面连续。
     - |
-      设$|f|\le K$，间断点是$c_1<\cdots<c_m$。用总长小于$\frac{\varepsilon}{4K}$的小区间盖住它们，剩下的闭区间$J_1,\dots,J_r$上$f$连续，由定理 2 各有一个分割，使上和与下和之差小于$\frac{\varepsilon}{2r}$。
-    - |
-      设$|f|\le K$，间断点是$c_1<\cdots<c_m$。任给$\varepsilon>0$，取互不重叠的小区间盖住这些点（端点处的间断点只用一侧的区间），总长小于$\frac{\varepsilon}{4K}$。$[a,b]$去掉它们，剩下至多$m+1$个闭区间$J_1,\dots,J_r$；$J_l$里的点都是$f$的连续点，所以$f$在每个$J_l$上连续，由定理 2 可积。由:term[可积准则]{id="math.analysis.integrability-criterion"}，有$J_l$的分割$Q_l$，使上和与下和之差小于$\frac{\varepsilon}{2r}$。
+      取${K>0}$使${|f|\le K}$。盖住间断点的小区间，总长要小于$\frac{\varepsilon}{4K}$，因为那里的振幅至多是$2K$。
 
-      把所有$Q_l$的分点合起来，就得到$[a,b]$的一个分割$P$，它的段要么属于某个$Q_l$，要么是盖住间断点的小区间。前一类的贡献合计小于$r\cdot\frac{\varepsilon}{2r}=\frac\varepsilon2$；后一类上振幅不超过$2K$，贡献合计小于$2K\cdot\frac{\varepsilon}{4K}=\frac\varepsilon2$。所以$U(f,P)-L(f,P)<\varepsilon$，$f$可积。
+      设剩下$r$个闭区间。由定理 2，每个上面都有一个分割，使上和与下和之差小于$\frac{\varepsilon}{2r}$。
+    - |
+      没有间断点时，就是定理 2。下面设间断点是${c_1<\cdots<c_m}$，${m\ge1}$。取${K>0}$，使$[a,b]$上${|f|\le K}$。任给${\varepsilon>0}$。
+
+      第一步，盖住间断点。给每个间断点取一个$[a,b]$里的闭区间，包含这一点和它附近的点。间断点是$a$或$b$时，只在区间里的那一侧取。
+
+      把这些小区间取得很短，使它们彼此不相碰，也碰不到不是间断点的端点。总长要小于$\frac{\varepsilon}{4K}$，也要小于$b-a$。
+
+      第二步，处理剩下的部分。去掉这些小区间，把端点补回来，剩下有限个闭区间$J_1,\dots,J_r$。$J_l$里没有间断点，所以$f$在$J_l$上连续，由定理 2 可积。由:term[可积准则]{id="math.analysis.integrability-criterion"}，有$J_l$的分割$Q_l$，使上和与下和之差小于$\frac{\varepsilon}{2r}$。
+
+      第三步，合起来。把所有$Q_l$的分点放在一起，再添上区间的两个端点，就是$[a,b]$的一个分割，记作$P$。它的段有两类：
+
+      - 属于某个$Q_l$的。它们对$U-L$的贡献合计小于${r\cdot\frac{\varepsilon}{2r}=\frac\varepsilon2}$。
+      - 盖住间断点的小区间。那里的振幅不超过$2K$，贡献合计小于${2K\cdot\frac{\varepsilon}{4K}=\frac\varepsilon2}$。
+
+      所以${U(f,P)-L(f,P)<\varepsilon}$。由可积准则，$f$可积。
   reference: |
-    设$|f|\le K$，用总长$<\frac{\varepsilon}{4K}$的小区间盖住间断点，其余有限个闭区间上$f$连续可积，各取分割使差$<\frac{\varepsilon}{2r}$，合并后$U-L<\frac\varepsilon2+2K\cdot\frac{\varepsilon}{4K}=\varepsilon$。
+    取$K>0$使$|f|\le K$。用彼此不相碰、总长$<\frac{\varepsilon}{4K}$的闭区间盖住间断点（端点处只取一侧），其余有限个闭区间$J_1,\dots,J_r$上$f$连续可积，各取分割使差$<\frac{\varepsilon}{2r}$，合并后$U-L<\frac\varepsilon2+2K\cdot\frac{\varepsilon}{4K}=\varepsilon$。
 
 - id: p6
   tier: hard
   statement: |
-    托梅函数（Thomae's function）：在$[0,1]$上，$x=\frac pq$（既约分数，$q\ge1$）时$f(x)=\frac1q$，$x$是无理数时$f(x)=0$，并约定$f(0)=1$。它在每个有理点都不:term[连续]{id="math.analysis.continuous-function"}。证明$f$在$[0,1]$上:term[可积]{id="math.analysis.riemann-integral"}，积分是$0$。
+    托梅函数（Thomae's function）$f$定义在$[0,1]$上。$x$是无理数时，${f(x)=0}$。$x$是有理数时，把它写成既约分数$\frac pq$，分母取正的，规定${f(x)=\frac1q}$。$0$写成$\frac01$，所以${f(0)=1}$。
+
+    它在每个有理点都不:term[连续]{id="math.analysis.continuous-function"}。证明$f$在$[0,1]$上:term[可积]{id="math.analysis.riemann-integral"}，积分是$0$。
   hints:
     - |
-      下和总是$0$。对上和，想一想：使$f(x)\ge\frac\varepsilon2$的点有多少个？
+      下和总是$0$，为什么？对上和，想一想：使${f(x)\ge\frac\varepsilon2}$的点有多少个？
     - |
-      $f(x)=\frac1q\ge\frac\varepsilon2$就是$q\le\frac2\varepsilon$，这样的既约分数$\frac pq\in[0,1]$只有有限个。把它们放进总长小于$\frac\varepsilon2$的几段里，其余各段上$f<\frac\varepsilon2$。
+      ${f(x)=\frac1q\ge\frac\varepsilon2}$就是${q\le\frac2\varepsilon}$。这样的既约分数在$[0,1]$里只有有限个。
+
+      把它们放进总长小于$\frac\varepsilon2$的几段里。其余各段上，函数值都小于$\frac\varepsilon2$。
     - |
-      每一段里都有无理数，$f\ge0$，所以每段的下确界是$0$，$L(f,P)=0$。
+      先看下和。${f\ge0}$，每一段里又都有无理数，所以每一段上的下确界是$0$。对每个分割$P$，都有${L(f,P)=0}$。
 
-      任给$\varepsilon>0$，使$f(x)\ge\frac\varepsilon2$的点满足$q\le\frac2\varepsilon$，对每个这样的$q$，分子$p$只有$q+1$种取法，所以这样的点只有有限个，设为$N$个。取一个分割，让这$N$个点所在的段（每个点至多在两段里）的总长小于$\frac\varepsilon2$：这些段上$M_i\le1$，贡献小于$\frac\varepsilon2$；其余段里的点都满足$f<\frac\varepsilon2$，所以$M_i\le\frac\varepsilon2$，贡献不超过$\frac\varepsilon2\times1$。
+      再看上和。任给${\varepsilon>0}$。使${f(x)\ge\frac\varepsilon2}$的点都是有理点$\frac pq$，并且${q\le\frac2\varepsilon}$。
 
-      于是$U(f,P)<\varepsilon$，$U-L<\varepsilon$，由:term[可积准则]{id="math.analysis.integrability-criterion"}，$f$可积；积分夹在$0$和$\varepsilon$之间，$\varepsilon$任意，所以积分是$0$。
+      这样的分母只有有限个。每个分母$q$上，分子只能取$0$到$q$，也只有有限个。所以这样的点只有有限个，叫它们「高点」。
+
+      取一个分割$P$，使含有高点的段总长小于$\frac\varepsilon2$。这做得到：高点只有有限个，每个高点至多在两段里，把这些段取得足够短就行。
+
+      - 含有高点的段上，${M_i\le1}$，对上和的贡献合计小于$\frac\varepsilon2$。
+      - 其余的段上，函数值都小于$\frac\varepsilon2$，所以${M_i\le\frac\varepsilon2}$。这些段的总长不超过$1$，贡献合计不超过$\frac\varepsilon2$。
+
+      所以${U(f,P)<\varepsilon}$，${U(f,P)-L(f,P)<\varepsilon}$。由:term[可积准则]{id="math.analysis.integrability-criterion"}，$f$可积。
+
+      积分不小于下和$0$，又不大于上和，所以小于$\varepsilon$。$\varepsilon$是任意的正数，积分只能是$0$。
   reference: |
-    $L(f,P)=0$。$f\ge\frac\varepsilon2$的点（$q\le\frac2\varepsilon$）只有有限个，放进总长$<\frac\varepsilon2$的段里，其余段$M_i\le\frac\varepsilon2$，故$U<\varepsilon$。积分为$0$。
+    $L(f,P)=0$（每段有无理数）。$f\ge\frac\varepsilon2$的点（$q\le\frac2\varepsilon$）只有有限个，放进总长$<\frac\varepsilon2$的段里，其余段$M_i\le\frac\varepsilon2$，故$U<\varepsilon$。积分为$0$。
 
 - id: p7
   tier: thinking
   statement: |
-    狄利克雷函数处处间断，不:term[可积]{id="math.analysis.riemann-integral"}；例 2 的单调函数有无穷多个间断点，可积；第 6 题的托梅函数在每个有理点都间断，也可积。可积函数的间断点到底能有多少？
+    狄利克雷函数处处间断，不:term[可积]{id="math.analysis.riemann-integral"}。例 2 的单调函数有无穷多个间断点，可积。第 6 题的托梅函数在每个有理点都间断，也可积。
+
+    可积函数的间断点到底能有多少？
   hints:
     - |
-      例 1、例 2 和第 5、6 题的证明是同一个套路：把振幅大的「坏点」放进总长任意小的几段里。坏点要是能被这样盖住，函数就可积。
+      例 1、例 2 和第 5、6 题的证明，做的是同一件事：把振幅大的「坏点」放进总长任意小的几段里。什么样的点集能这样盖住？
     - |
-      能排成一列的点集，都能被总长任意小的一串区间盖住：第$k$个点用长$\frac{\varepsilon}{2^k}$的区间。有理数能排成一列，$[0,1]$却不能。
+      设一些点能排成一列。第$k$个点用长$\frac{\varepsilon}{2^k}$的区间去盖，总长是多少？
+
+      有理数能排成一列。$[0,1]$能用总长任意小的区间盖住吗？
     - |
-      能排成一列$x_1,x_2,\dots$的集合叫可数集（countable set），见[等势与可数集](lesson:math.logic-sets.countable-sets)。用长$\frac{\varepsilon}{2},\frac{\varepsilon}{4},\frac{\varepsilon}{8},\dots$的区间依次盖住$x_1,x_2,x_3,\dots$，总长不超过$\varepsilon$。对任意$\varepsilon$都能用总长小于$\varepsilon$的一串区间盖住的集合，叫零测集（set of measure zero）。可数集都是零测集；$[0,1]$不是，它的「总长」是$1$。
+      先给「盖得住」起个名字。一个点集，如果任给${\varepsilon>0}$，都能用总长不超过$\varepsilon$的一串区间把它盖住，就叫零测集（set of measure zero）。这一串区间可以有无穷多个。
 
-      答案是勒贝格判别法（Lebesgue's criterion）：$[a,b]$上的有界函数可积，当且仅当它的间断点组成零测集。狄利克雷函数的间断点是整个区间，不是零测集；托梅函数的间断点是全体有理点，单调函数的间断点只有可数个，都是零测集。也有不可数的零测集，比如康托尔集（Cantor set），在它上面间断的有界函数也可能可积。
+      答案是勒贝格判别法（Lebesgue's criterion）：$[a,b]$上的有界函数可积，当且仅当它的间断点组成零测集。这是定理，这里不证。
 
-      这一版的课程没有收测度论（measure theory）。上面说的「总长」就是测度的雏形：黎曼积分能不能做，取决于坏点的测度是不是零。
+      哪些集合是零测集？能排成一列$x_1,x_2,x_3,\dots$的集合叫可数集（countable set），见[等势与可数集](lesson:math.logic-sets.countable-sets#def-countable)。用长$\frac\varepsilon2,\frac\varepsilon4,\frac\varepsilon8,\dots$的区间依次盖住各点，总长是$\varepsilon$。所以可数集都是零测集，有限集也是。
+
+      $[0,1]$不是零测集：盖住它的一串区间，总长不会小于$1$（这里不证）。
+
+      用它对照这几个函数：
+
+      - 狄利克雷函数的间断点是整个区间，不是零测集，所以不可积。
+      - 托梅函数的间断点是全体有理点。有理数能排成一列，见[可数集的子集与有理数集](lesson:math.logic-sets.countable-subsets#thm-rationals-countable)。所以它可积。
+      - 单调函数的间断点至多可数，所以都可积。
+
+      最后一条的理由是这样。设$f$递增，$c$是区间内部的间断点。$c$左边的函数值和右边的函数值之间，隔着一段空隙。不同的间断点，空隙不重叠。
+
+      把有理数排成一列，每段空隙里取排在最前面的那个有理数。不同的空隙取到不同的有理数，所以这些间断点至多可数。再添上两个端点，仍是至多可数。$f$递减时，对$-f$用这个结论，间断点是一样的。
+
+      可数还不是上限。康托尔集（Cantor set）是不可数集（uncountable set，见[不可数集与对角线论证](lesson:math.logic-sets.uncountable-sets#def-uncountable)），却仍是零测集，那一节的第 6 题证了这两件事。有界函数的间断点只要都在康托尔集里，就可积。
+
+      所以间断点可以有无穷多个，甚至不可数，只是合起来不能占长度。特别地，它们填不满任何一小段区间。这里的「总长」是测度（measure）的雏形，专门讲它的测度论（measure theory），这一版的课程没有收。
   reference: |
-    勒贝格判别法：有界函数黎曼可积当且仅当间断点集是零测集。可数集是零测集（用长$\varepsilon/2^k$的区间覆盖），故托梅函数、单调函数可积；狄利克雷函数间断点为全区间，不可积。
+    勒贝格判别法：有界函数黎曼可积当且仅当间断点集是零测集。可数集是零测集（用长$\varepsilon/2^k$的区间覆盖），故托梅函数、单调函数（间断点至多可数）可积；狄利克雷函数间断点为全区间，不可积。不可数的零测集（康托尔集）也允许。
+
+    答出「能被总长任意小的区间盖住」这个意思即可，不要求知道定理的名字。只答「可数个」算部分。
 
 - id: p8
   tier: thinking
   statement: |
-    定理 2 的证明用的是:term[一致连续]{id="math.analysis.uniform-continuity"}（uniform continuity）。只用「每一点都连续」去写，会卡在哪一步？反过来，在$(0,1]$上连续的有界函数，在$0$处随便补一个值，在$[0,1]$上一定可积吗？
+    定理 2 的证明用的是:term[一致连续]{id="math.analysis.uniform-continuity"}（uniform continuity）。
+
+    （1）只用「每一点都连续」去写，会卡在哪一步？
+
+    （2）设$f$在$(0,1]$上连续、有界，在$0$处随便补一个值。它在$[0,1]$上一定可积吗？
   hints:
     - |
-      只知道每一点连续时，每个点$x$有自己的$\delta(x)$。为了让每一段上的振幅都小，段要短到什么程度？
-    - |
-      $\delta(x)$在某些地方可以要多小有多小，比如$\sin\frac1x$在$0$附近；这时找不到一个统一的段长。可是可积只要求振幅大的地方总长能任意小，例 1 的办法对$(0,1]$上任何连续的有界函数都适用。
-    - |
-      只用逐点连续，每个$x$附近有一个$\delta(x)$，在$(x-\delta(x),x+\delta(x))$里振幅小。想用等分分割，段长就得小于所有的$\delta(x)$；可在不一致连续的地方，比如$\sin\frac1x$在$0$附近，$\delta(x)$没有正的下界（lower bound），等分怎么分都不够细。一致连续恰好保证了这个下界存在，闭区间上的连续函数都有这个性质（:term[康托尔定理]{id="math.analysis.heine-cantor-theorem"}，Heine-Cantor theorem）。
+      （1）只知道每一点连续时，每个点$x$有自己的$\delta(x)$。为了让每一段上的振幅都小，段要短到什么程度？
 
-      第二问的答案是肯定的。设$|f|\le K$，任给$\varepsilon$，先取$\delta<\frac{\varepsilon}{4K}$，$[0,\delta]$这一段的贡献不超过$2K\delta<\frac\varepsilon2$；$f$在$[\delta,1]$上连续，由定理 2 可积，取一个分割让那里的差小于$\frac\varepsilon2$。合起来$U-L<\varepsilon$。
+      （2）例 1 的证明里，哪些地方用到了那个函数是$\sin\frac1x$？
+    - |
+      （1）$\delta(x)$在某些地方可能要多小有多小。看$\sin\frac1x$，$x$越来越靠近$0$时会怎样？
 
-      所以一致连续是证明的工具，不是可积的必要条件：$(0,1]$上的$\sin\frac1x$不一致连续，补上一个值以后照样可积。要紧的是有界：$\frac1x$在$(0,1]$上连续，却无界，补什么值都不可积。
+      （2）可积只要求各段振幅乘段长的总和能任意小。$0$旁边那一段的振幅，至多有多大？
+    - |
+      （1）卡在「取一个每段都够短的分割」。
+
+      证明要让每一段上的振幅都不超过$\eta$。只知道每一点连续时，每个$x$有自己的$\delta(x)$。和$x$相距不到它的点，函数值和$f(x)$相差小于$\frac\eta2$。
+
+      照这个去切，段长要对所有的$x$都够短。所以得有一个正数，不大于任何一个$\delta(x)$。
+
+      单从「每一点都连续」，看不出有这样的正数。$\sin\frac1x$在$(0,1]$上就没有。
+
+      设${\eta\le2}$，看为什么。假如${\delta(x)\ge x}$，$0$和$x$之间的点就都在管辖范围里。可$\sin\frac1x$在这些点上既取到$1$，也取到$-1$。总有一个和$x$处的值相差不小于$1$，矛盾。
+
+      所以${\delta(x)<x}$。$x$能任意靠近$0$，$\delta(x)$也就能任意小。
+
+      一致连续正好补上这一步。它给出的$\delta$对所有的点都管用。闭区间上的连续函数都一致连续，这就是:term[康托尔定理]{id="math.analysis.heine-cantor-theorem"}（Heine-Cantor theorem）。
+
+      （2）一定可积。取${K>0}$，使$[0,1]$上${|f|\le K}$，把补上的值也管住。任给${\varepsilon>0}$。取正数$\delta$，它小于$\frac{\varepsilon}{4K}$，也小于$1$。
+
+      $[0,\delta]$这一段上，振幅不超过$2K$，贡献不超过${2K\delta<\frac\varepsilon2}$。$f$在$[\delta,1]$上连续，由定理 2 可积。所以这一段有一个分割，使上和与下和之差小于$\frac\varepsilon2$。
+
+      两部分合起来，上和与下和之差小于$\varepsilon$。由:term[可积准则]{id="math.analysis.integrability-criterion"}，$f$可积。
+
+      两问合起来看，一致连续是证明的工具，不是可积的必要条件。$\sin\frac1x$在$(0,1]$上不一致连续，补上一个值以后照样可积。要紧的是有界：$\frac1x$在$(0,1]$上也连续，却无界，补什么值都不可积。
   reference: |
-    逐点连续时$\delta(x)$可无正下界，找不到统一细度；一致连续给出统一的$\delta$。$(0,1]$上连续有界的$f$补值后可积：$[0,\delta]$贡献$\le2K\delta$，$[\delta,1]$上连续可积。无界则不行。
+    （1）卡在取分割：逐点连续时$\delta(x)$可以没有正的下界（$\sin\frac1x$在$0$附近），找不到统一的段长；一致连续给出统一的$\delta$。
+
+    （2）一定可积：$[0,\delta]$贡献$\le2K\delta$，$[\delta,1]$上连续可积。无界则不行。
