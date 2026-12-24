@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 380" width="650" height="380" font-size="14" fill="currentColor">
+  <!-- 1 个单位 = 84。直角边长 1、斜边长根号 2 的三角形，每面鼓七块。甲：x 像素 = 114 + 84x，乙：x 像素 = 452 + 84x，y 像素 = 134 - 84y -->
+  <g text-anchor="middle">
+    <text x="156" y="28">甲鼓</text>
+    <text x="494" y="28">乙鼓</text>
+  </g>
+  <!-- 接缝 a：沿斜边 -->
+  <g fill="none" style="stroke: var(--accent, #2563eb)" stroke-width="1.5">
+    <path d="M198 134 L114 218 M198 302 L282 218" />
+    <path d="M536 134 L452 218 M536 302 L452 218" />
+  </g>
+  <!-- 接缝 b：虚线 -->
+  <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="8 5">
+    <path d="M114 134 L114 218 M198 218 L114 218" />
+    <path d="M452 134 L452 50 M536 218 L452 218" />
+  </g>
+  <!-- 接缝 c：点线 -->
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="1.5 4">
+    <path d="M114 134 L198 134 M198 218 L198 302" />
+    <path d="M452 134 L536 134 M536 218 L536 302" />
+  </g>
+  <!-- 鼓边 -->
+  <g fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round">
+    <path d="M198 134 L114 50 L114 134 L30 134 L198 302 L282 302 L282 218 L198 218 Z" />
+    <path d="M536 134 L452 50 L368 134 L452 134 L452 302 L536 302 L620 218 L536 218 Z" />
+  </g>
+  <g text-anchor="middle">
+    <text x="140" y="111">1</text>
+    <text x="88" y="167">2</text>
+    <text x="172" y="251">3</text>
+    <text x="140" y="167">4</text>
+    <text x="172" y="195">5</text>
+    <text x="224" y="251">6</text>
+    <text x="256" y="279">7</text>
+    <text x="477" y="111">123</text>
+    <text x="427" y="111">145</text>
+    <text x="561" y="251">167</text>
+    <text x="477" y="164">246</text>
+    <text x="511" y="198">257</text>
+    <text x="511" y="248">347</text>
+    <text x="477" y="282">356</text>
+  </g>
+  <line x1="60" y1="350" x2="100" y2="350" style="stroke: var(--accent, #2563eb)" stroke-width="1.5" />
+  <text x="108" y="355">接缝 a（斜边）</text>
+  <line x1="230" y1="350" x2="270" y2="350" stroke="currentColor" stroke-width="1.5" stroke-dasharray="8 5" />
+  <text x="278" y="355">接缝 b</text>
+  <line x1="350" y1="350" x2="390" y2="350" stroke="currentColor" stroke-width="2" stroke-dasharray="1.5 4" />
+  <text x="398" y="355">接缝 c</text>
+  <line x1="470" y1="350" x2="510" y2="350" stroke="currentColor" stroke-width="2.6" />
+  <text x="518" y="355">鼓的边</text>
+</svg>
