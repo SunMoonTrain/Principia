@@ -56,10 +56,6 @@
 - `content/math/analysis/real-construction/problems.yaml:137`：第 7 题第 3 级提示写「只需验证和等价类的选取无关」；改成「和代表元的选取无关」；记在 plan.md:1849、1891、1974（批次 25），2109、2461（批次 26）
 - `content/math/analysis/integrable-functions/problems.yaml:139`：第 7 题第 3 级提示「单调函数的间断点只有可数个」；改成「至多可数个」，同时给本题 `:137` 的整节链接加锚点（`countable-sets#def-countable`）；记在 plan.md:2105、2169、2454、2461（批次 26）
 
-#### 偏微分方程
-
-- `content/math/pde/heat-equation/heat-flux.svg:1`：画布宽 520，窄于 580；照「以前写的不回改」先不动，改到这一节时加宽到 580–680、图形居中（plan.md:2817 第 3 条）；记在 plan.md:2824（批次 27）
-
 #### 概率论
 
 - `content/math/probability/bayes/problems.yaml:90`（第 3 题，出租车问题）：和讲解开头的检测例子、例 1 是同一个结构，代一次贝叶斯公式就出答案，不够中等题；审查建议保留情境，改问「目击者认对颜色的概率至少要多大，肇事车是蓝色的概率才超过一半」（答案 0.85，正好等于绿车的比例）。改题要连提示、解答、`tools/verify/math.probability.bayes.ts` 一起改，这一节退回 `written` 复核；记在 `docs/reviews/batch-27-model-test-bayes.md` 的「新发现的问题」第 1 条
