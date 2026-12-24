@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" width="640" height="330" font-size="14" fill="currentColor">
+  <!-- 从侧面偏上看。转轴 x=300。转盘是半径 100 的圆盘，软管最外的一点离轴 170。
+       俯视逆时针，所以靠前的一侧往右走，两支箭头都朝右 -->
+  <defs>
+    <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--accent, #2563eb)" /></marker>
+    <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" /></marker>
+  </defs>
+
+  <!-- 固定的支架 -->
+  <line x1="240" y1="40" x2="360" y2="40" stroke="currentColor" stroke-width="3" />
+  <g stroke="currentColor" stroke-width="1.2">
+    <line x1="250" y1="40" x2="262" y2="28" /><line x1="274" y1="40" x2="286" y2="28" /><line x1="298" y1="40" x2="310" y2="28" /><line x1="322" y1="40" x2="334" y2="28" /><line x1="346" y1="40" x2="358" y2="28" />
+  </g>
+  <text x="376" y="42">支架，不动</text>
+
+  <!-- 转轴 -->
+  <line x1="300" y1="92" x2="300" y2="182" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity="0.6" />
+  <!-- 软管最外一点走的圆，后半 -->
+  <path d="M130,180 A170,48 0 0 1 470,180" fill="none" stroke-width="1.4" stroke-dasharray="6 5" opacity="0.7" style="stroke: var(--accent, #2563eb)" />
+
+  <!-- 软管 -->
+  <path d="M300,40 L300,64 C300,112 470,92 470,180 C470,300 300,330 300,205" fill="none" stroke-width="5" style="stroke: var(--accent, #2563eb)" />
+
+  <!-- 转盘 -->
+  <path d="M200,190 L200,202 A100,15 0 0 0 400,202 L400,190 z" stroke="currentColor" stroke-width="1.4" style="fill: var(--bg, #ffffff)" />
+  <ellipse cx="300" cy="190" rx="100" ry="15" stroke="currentColor" stroke-width="1.4" style="fill: var(--bg, #ffffff)" />
+  <path d="M255,192 A60,9 0 0 0 345,192" fill="none" stroke="currentColor" stroke-width="2.2" marker-end="url(#a2)" />
+
+  <!-- 软管最外一点走的圆，前半 -->
+  <path d="M130,180 A170,48 0 0 0 420.2,213.9" fill="none" stroke-width="2.2" stroke-dasharray="6 5" style="stroke: var(--accent, #2563eb)" marker-end="url(#a1)" />
+  <path d="M430,210.9 A170,48 0 0 0 470,180" fill="none" stroke-width="1.4" stroke-dasharray="6 5" opacity="0.7" style="stroke: var(--accent, #2563eb)" />
+
+  <text x="484" y="176">软管绕成的环，</text>
+  <text x="484" y="198">转速 ω</text>
+  <text x="112" y="150" text-anchor="end">转盘，</text>
+  <text x="112" y="172" text-anchor="end">转速 2ω</text>
+  <line x1="118" y1="160" x2="206" y2="186" stroke="currentColor" stroke-width="1" />
+</svg>
