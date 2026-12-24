@@ -5,10 +5,10 @@ title: |
 goal: |
   会找出表示的不变子空间，判断表示是否不可约，并把表示写成直和。
 prerequisites: [math.representation-theory.representations, math.linear-algebra.orthogonal-projection]
-minutes: 85
+minutes: 90
 summary: |
-  不变子空间让表示拆成小块；拆不动的叫不可约表示。
-status: written
+  不变子空间只有零和整个空间的表示，叫不可约表示。
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -32,7 +32,7 @@ status: written
 - ${\vb y=(1,1,-1,-1)}$：前面加，后面减，机身前后倾。
 - ${\vb t=(1,-1,1,-1)}$：1、3 号加，2、4 号减。总拉力不变，也不倾斜，只是扭矩不再抵消，机身原地转向。
 
-现在让正方形的 8 个对称来挪这四个数。照厚的那本舞谱，$r$把每个数逆时针挪一个角，$s$把左右两边的数对调：
+现在让正方形的 8 个对称来挪这四个数。照厚的那本舞谱（4 行 4 列的那本），$r$把每个数逆时针挪一个角，$s$把左右两边的数对调：
 
 $$
 r(a,b,c,d)=(d,a,b,c),\qquad s(a,b,c,d)=(b,a,d,c).
@@ -57,7 +57,7 @@ $$
 r:\ \begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad s:\ \begin{pmatrix}-1&0\\0&1\end{pmatrix}.
 $$
 
-一个数也不差，正是薄的那本舞谱。上回留下一个问题，厚的册子里能不能找出薄的那一本。找到了，它就藏在两种倾斜里。
+一个数也不差，正是薄的那本舞谱，2 行 2 列的那本。[群表示](lesson:math.representation-theory.representations)的例 1 留下一个问题：4 维的那本厚册子里，能不能找出 2 维的薄册子。找到了，它就藏在两种倾斜里。
 
 这不是碰巧。四个角的坐标依次是
 
@@ -74,7 +74,7 @@ $$
 
 读法：从$W$里出发，群怎样挪都跑不出$W$。
 
-线性代数里有一道题，对[一个线性算子](lesson:math.linear-algebra.similarity)问过同样的事。这里多了一条：同一个$W$，要对全体$g$同时管用。比如$\vb x$的倍数组成的直线，$s$留得住，$r$留不住。它就不是$D_4$的不变子空间。
+[线性算子的矩阵与相似](lesson:math.linear-algebra.similarity)的第 6 题，对一个线性算子问过同样的事。这里多了一条：同一个$W$，要对全体$g$同时管用。比如$\vb x$的倍数组成的直线，$s$留得住，$r$留不住。它就不是$D_4$的不变子空间。
 
 不必把 8 个元素都试一遍。每个元素都由$r$、$s$相乘得到。这两个都留得住$W$，它们的积也就留得住。
 
@@ -93,19 +93,19 @@ $$
 
 边界情况：$\{\vb 0\}$和$V$自己总是不变子空间，对每个表示都一样，说明不了什么。要找的是这两个以外的。
 
-### 不可约：拆不动的零件
+### 不可约：里面没有更小的一块
 
 ::anchor{id="def-irreducible"}
-设$V$是群$G$的:term[表示]{id="math.representation-theory.representation"}。如果$V$的不变子空间只有$\{\vb 0\}$和$V$，就说$V$是不可约的，叫作:term[不可约表示]{id="math.representation-theory.irreducible-representation"}（irreducible representation）。还有别的不变子空间时，就说$V$是可约的（reducible）。
+设$V$是群$G$的:term[表示]{id="math.representation-theory.representation"}。如果$V$的:term[不变子空间]{id="math.representation-theory.invariant-subspace"}（invariant subspace）只有$\{\vb 0\}$和$V$，就说$V$是不可约的，叫作:term[不可约表示]{id="math.representation-theory.irreducible-representation"}（irreducible representation）。还有别的不变子空间时，就说$V$是可约的（reducible）。
 
 读法：不可约的册子，里面再找不出更薄的一本。
 
-为什么这样定义：它好比整数里的素数。一个表示要是能拆，就先拆开，直到每一块都拆不动。以后许多问题只要对拆不动的问一遍。
+为什么这样定义：它好比整数里的素数，里面没有更小的零件。一个表示要是能分成几块不可约的，许多问题只要对每一块问一遍。能不能总分得成，这一节后面再说。
 
 一维表示都不可约，因为一条直线的子空间只有$\{\vb 0\}$和它自己。四个桨的 4 维表示是可约的。那么薄的那本呢？2 维的空间里，别的子空间只有过原点的直线，所以先看直线怎样才不变。
 
 ::anchor{id="thm-invariant-line"}
-**定理**　设$V$是群$G$的表示，${\vb v\in V}$，${\vb v\ne\vb 0}$。$\vb v$的倍数组成的直线是:term[不变子空间]{id="math.representation-theory.invariant-subspace"}（invariant subspace），当且仅当$\vb v$是每一个$\rho(g)$的特征向量（eigenvector）。所以 2 维表示可约，当且仅当全体$\rho(g)$有一个公共的特征向量。
+**定理**　设$V$是群$G$的表示，${\vb v\in V}$，${\vb v\ne\vb 0}$。$\vb v$的倍数组成的直线是不变子空间，当且仅当$\vb v$是每一个$\rho(g)$的特征向量（eigenvector）。所以 2 维表示可约，当且仅当全体$\rho(g)$有一个公共的特征向量。
 
 读法：找不变的直线，就是找大家共有的特征向量。对不同的$g$，特征值可以不同。
 
@@ -172,7 +172,15 @@ $\rho(g)$、$\sigma(g)$依次是两本册子的矩阵，$O$是零块。这样的
 
 四个桨的表示就是这样：一个:term[平凡表示]{id="math.representation-theory.trivial-representation"}（trivial representation），一个 2 维的，再加一个一维的。
 
-只找到一个不变子空间，还没有找到另一半时，能说到哪一步？
+要是只找到一个不变子空间，还没有找到另一半呢？看一个例子，$n$取遍整数：
+
+$$
+\begin{pmatrix}1&n\\0&1\end{pmatrix}.
+$$
+
+两个这样的矩阵相乘，右上角的数相加，所以它们是整数加法群$\Z$的一个 2 维表示。每个矩阵都把第一个基向量留在原处，所以左下角全是 0。
+
+右上角的$n$却还在，两个坐标没有分开。换一组基，能不能把右上角一齐变成 0？下面的定理说，要是找得到不变的另一半，就能。
 
 ::anchor{id="thm-block-form"}
 **定理**　设$V$是群$G$的$n$维表示，$W$是$k$维的不变子空间，${0<k<n}$。(1) 取$W$的一组基，补成$V$的基，则每个$\rho(g)$的矩阵同时成为$\begin{pmatrix}A(g)&B(g)\\O&D(g)\end{pmatrix}$，$A(g)$是$k$阶的，就是$W$上子表示的矩阵。(2) 如果还有不变子空间$U$使${V=W\oplus U}$，把$W$、$U$的基合起来，则对每个$g$都有${B(g)=O}$。
@@ -185,7 +193,7 @@ $\rho(g)$、$\sigma(g)$依次是两本册子的矩阵，$O$是零块。这样的
 (2) ${j>k}$时，这个基向量在$U$里，挪完还在里面，只用到$U$的基向量。所以这一列上面的$k$行都是 0，也就是${B(g)=O}$。
 :::
 
-定理里的两个字最要紧：「同时」。单独一个矩阵化成什么样，换基就行。难的是一组基让全体$\rho(g)$一齐变简单。
+定理里的两个字最要紧：「同时」。单独一个矩阵，挑一组合它的基，往往就能变简单。难的是一组基让全体$\rho(g)$一齐变简单。上面那个$n$去不去得掉，等讲到存钱罐时再答。
 
 ### 平均分和离均差
 
@@ -243,13 +251,13 @@ $$
 右边每一项都在$W$里，所以${W=V_{\mathrm{std}}}$。
 :::
 
-证明里没有用到虚数。只许用实数，照样一步不差。它用到的是全体置换。许用的置换要是少一些，结论就靠不住了，第 5 题会看到。
+证明里没有用到虚数。只许用实数，照样一步不差。它用到的是全体置换。
 
 ### 可约，却拆不干净
 
-前面几个例子里，留住了一块，总还能再找到留得住的另一半。是不是总这样？
+讲分块时有一个矩阵还没有答。除它以外，前面几个例子里，留住了一块，总还能再找到留得住的另一半。是不是总这样？
 
-一个存钱罐里有$x$元，每月固定放进$y$元。过$n$个月，罐里有$x+ny$元，每月放的仍是$y$元。$n$取负数，就是往回翻账。写成矩阵，
+一个存钱罐里有$x$元，每月固定放进$y$元。过$n$个月，罐里有$x+ny$元，每月放的仍是$y$元。$n$取负数，就是往回翻账。写成矩阵，正是还没有答的那个：
 
 $$
 \rho(n)=\begin{pmatrix}1&n\\0&1\end{pmatrix},\qquad
@@ -261,11 +269,11 @@ $$
 ::anchor{id="def-completely-reducible"}
 设$V$是群$G$的表示。如果$V$能写成若干个:term[不变子空间]{id="math.representation-theory.invariant-subspace"}（invariant subspace）的直和，每一个上的:term[子表示]{id="math.representation-theory.subrepresentation"}（subrepresentation）都是:term[不可约表示]{id="math.representation-theory.irreducible-representation"}（irreducible representation），就说$V$是:term[完全可约]{id="math.representation-theory.completely-reducible"}（completely reducible）的。只有一份也算，所以不可约表示自己也是完全可约的。
 
-读法：能一直拆到底，每一块都拆不动，块和块之间没有牵连。
+读法：能一直拆到底，每一块都不可约，块和块之间没有牵连。
 
 为什么要另起一个名字：「可约」只说里面有一块不变，没有说能拆干净。四个桨的表示完全可约，存钱罐却不是。
 
-::anchor{id="thm-shear-not-reducible"}
+::anchor{id="thm-shear-not-completely-reducible"}
 **定理**　$\Z$在$\C^2$上的表示${\rho(n)=\begin{pmatrix}1&n\\0&1\end{pmatrix}}$可约，却不完全可约。它的一维不变子空间只有${y=0}$这一条直线。
 
 读法：不再放钱的罐子能单独说。「每月放多少」却没法单独说，它总在牵动罐里的钱。
@@ -278,7 +286,7 @@ $$
 表示有一条不变的直线，所以可约。假如它完全可约，2 维的空间就要写成两条不同的不变直线的直和，可是只有一条。
 :::
 
-对照分块的定理，左下角的 0 有了，右上角的$n$却怎样换基也消不掉。$n$越大，它越大，没有尽头。
+对照分块的定理，左下角的 0 有了，右上角的$n$却怎样换基也消不掉。要是消掉了，第二个基向量也撑起一条不变的直线，就有两条了。
 
 这个群是无限的。有限群会不会也出这种事？[马施克定理](lesson:math.representation-theory.maschke-theorem)那一节来回答。
 
@@ -326,7 +334,7 @@ $$
 
 再看拆法是不是唯一。设$W$是任意一个:term[不变子空间]{id="math.representation-theory.invariant-subspace"}（invariant subspace），不是$\{\vb 0\}$。在里面取$\vb v$，上面三行的左边，都由$\vb v$转几次再加减得到，所以都在$W$里。也就是说，$\vb v$的三份各自都在$W$里。
 
-$\vb v$不是$\vb 0$时，三份里至少有一份不是$\vb 0$。那一份所在的子空间是直线或者平面，都不可约，所以整个落在$W$里。
+$\vb v$不是$\vb 0$时，三份里至少有一份不是$\vb 0$。那一份所在的子空间是直线或者平面，记作$U$。$U$和$W$的公共部分也是不变的，里面又有不是$\vb 0$的向量。$U$不可约，公共部分只能是它的全部，所以它整个落在$W$里。
 
 于是不可约的$W$只能是三个之一：上升的直线、转向的直线、倾斜的平面。拆到底，只有这一种拆法。
 
@@ -363,7 +371,7 @@ $$
 
 $D_n$多了翻折，它把$(1,-i)$变成$-(1,i)$，把两条直线对调。没有公共的特征向量，所以$D_n$的表示不可约。
 
-现在看这两条直线是什么。让$(1,-i)$乘上$\cos\omega t+i\sin\omega t$，取实部，得
+现在看这两条直线是什么。取${\omega>0}$，让$(1,-i)$随时间走起来：每一刻乘上一个模为 1 的复数$\cos\omega t+i\sin\omega t$。它一直留在原来的直线上。纸上看得见的是实部，
 
 $$
 (\cos\omega t,\ \sin\omega t),
@@ -380,5 +388,4 @@ $$
 ## 常见误区
 
 - 「:term[表示]{id="math.representation-theory.representation"}（representation）可约，就能写成两个表示的直和。」不一定。存钱罐的那个表示里有不变的直线，却没有不变的另一半。
-- 「平面上找不到一条不变的直线，这个表示就不可约。」画得出来的只有实的直线。$\Z_4$转平面，实的直线一条也不留，复的直线却留住两条。
 - 「每个矩阵都能对角化，表示就能拆成一维的。」要用同一组基让它们一齐对角化才行。薄的那本舞谱，$r$、$s$的矩阵各自都能对角化，可是没有公共的特征向量，一条不变的直线也没有。

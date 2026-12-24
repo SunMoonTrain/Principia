@@ -52,7 +52,7 @@ function rank(a: M): number {
 }
 
 // ---------------------------------------------------------------------------
-// p1：两页能不能断定整本册子不可约
+// p1：正六边形的 12 页，捡几页才保证断定整本不可约
 // ---------------------------------------------------------------------------
 /** 2 阶复矩阵的特征方向；数量矩阵返回 null（每个方向都是）。 */
 function eigenLines(a: M): C[][] | null {
@@ -71,81 +71,75 @@ const keeps = (a: M, v: C[]): boolean => {
   const w = a.map((row) => add(mul(row[0], v[0]), mul(row[1], v[1])));
   return abs(sub(mul(w[0], v[1]), mul(w[1], v[0]))) < 1e-7;
 };
-const commonLine = (a: M, b: M): C[] | undefined => {
-  const la = eigenLines(a);
-  if (la === null) return eigenLines(b)?.[0] ?? [c(1), c(0)];
-  return la.find((v) => keeps(b, v));
-};
-/** 由两页乘出来的矩阵张成几维。 */
-function spanDim(a: M, b: M): number {
-  let words: M[] = [mat([[1, 0], [0, 1]])];
-  const all: M[] = [...words];
-  for (let len = 0; len < 4; len++) {
-    words = words.flatMap((w) => [mmul(w, a), mmul(w, b)]);
-    all.push(...words);
-  }
-  return rank(all.map((m) => m.flat()));
+/** 几页共有一个特征方向吗？ */
+function haveCommonLine(pages: M[]): boolean {
+  const first = pages.find((a) => eigenLines(a) !== null);
+  if (first === undefined) return true;
+  return (eigenLines(first) ?? []).some((v) => pages.every((a) => keeps(a, v)));
 }
-
-const PAIRS: [M, M][] = [
-  [mat([[c(0, 1), 0], [0, c(0, -1)]]), mat([[0, 1], [-1, 0]])],
-  [mat([[0, -1], [1, 0]]), mat([[-0.5, -Math.sqrt(3) / 2], [Math.sqrt(3) / 2, -0.5]])],
-  [mat([[0, 1], [1, 0]]), mat([[0, -1], [-1, 0]])],
-  [mat([[1, 0], [0, -1]]), mat([[0, 1], [1, 0]])],
-  [mat([[1, 1], [0, -1]]), mat([[1, 0], [0, -1]])],
-];
-
-function p1(): number[] {
-  const good: number[] = [];
-  PAIRS.forEach(([a, b], i) => {
-    const line = commonLine(a, b);
-    const dim = spanDim(a, b);
-    // 两页有公共的特征方向时，由这两页生成的群就是一个可约的例子，所以断定不了；
-    // 没有时，别的页再怎样也不会多出不变的直线，所以断定得了。
-    // 另一种办法：两页乘出来的矩阵张成全部 2 阶矩阵，当且仅当没有公共方向。
-    assert((line === undefined) === (dim === 4), `p1 第 ${i + 1} 对，两种办法不一致`);
-    if (line === undefined) good.push(i + 1);
-  });
-  return good;
-}
-
-// ---------------------------------------------------------------------------
-// p2：六人围圈。整数矩阵的特征多项式，数它有几个不同的根
-// ---------------------------------------------------------------------------
-function charPoly(a: number[][]): number[] {
-  // 法捷耶夫—勒威耶算法，全程整数。返回首项在前的系数。
-  const n = a.length;
-  let m = a.map((r) => r.map(() => 0));
-  const co = [1];
-  for (let k = 1; k <= n; k++) {
-    m = a.map((row, i) => row.map((_x, j) => row.reduce((s, x, t) => s + x * m[t][j], 0) + (i === j ? co[k - 1] : 0)));
-    const am = a.map((row, i) => row.map((_x, j) => a[i].reduce((s, x, t) => s + x * m[t][j], 0)));
-    co.push(-am.reduce((s, row, i) => s + row[i], 0) / k);
-  }
-  return co;
-}
-
-function p2(): number {
-  const n = 6;
-  const a = Array.from({ length: n }, (_, i) =>
-    Array.from({ length: n }, (_x, j) => (j === (i + 1) % n || j === (i + n - 1) % n ? 1 : 0)));
-  const p = charPoly(a);
-  // 首一整系数，实对称：有理根是整数；每人的数至多变成最大者的 2 倍，所以根在 [−2, 2]。
-  let rest = p;
-  const roots: number[] = [];
-  for (let x = -2; x <= 2; x++) {
-    for (;;) {
-      const q: number[] = [];
-      for (const co of rest) q.push(co + x * (q[q.length - 1] ?? 0));
-      if (rest.length === 1 || q[q.length - 1] !== 0) break;
-      rest = q.slice(0, -1);
-      if (!roots.includes(x)) roots.push(x);
+/** 几页乘出来的矩阵张成几维。 */
+function spanDim(pages: M[]): number {
+  const basis: M[] = [mat([[1, 0], [0, 1]])];
+  for (let i = 0; i < basis.length; i++)
+    for (const a of pages) {
+      const next = mmul(basis[i], a);
+      if (rank([...basis, next].map((m) => m.flat())) > basis.length) basis.push(next);
     }
+  return basis.length;
+}
+
+/** 正六边形的 12 个对称：把 6 个顶点仍送到顶点的正交矩阵，由顶点的像直接造出。 */
+function hexagonPages(): M[] {
+  const at = (k: number): [number, number] => [Math.cos((k * Math.PI) / 3), Math.sin((k * Math.PI) / 3)];
+  const pages: M[] = [];
+  // 顶点 0、1 送到相邻的两个顶点 k、k ± 1，矩阵由这两个像定下来
+  const [p0, p1] = [at(0), at(1)];
+  const det = p0[0] * p1[1] - p1[0] * p0[1];
+  for (let k = 0; k < 6; k++)
+    for (const step of [1, -1]) {
+      const [q0, q1] = [at(k), at(k + step)];
+      const row = (i: 0 | 1): number[] => [
+        (q0[i] * p1[1] - q1[i] * p0[1]) / det,
+        (q1[i] * p0[0] - q0[i] * p1[0]) / det,
+      ];
+      pages.push(mat([row(0), row(1)]));
+    }
+  return pages;
+}
+
+function p1(): number {
+  const pages = hexagonPages();
+  // 逐个试遍 2^12 个子集。手里的几页有公共的特征方向时，由它们生成的群就是一本可约的册子，断定不了；
+  // 没有时，别的页再怎样也不会多出不变的直线，断定得了。
+  // 另一种办法：几页乘出来的矩阵张成全部 2 阶矩阵（4 维），当且仅当没有公共方向。
+  let worst = 0;
+  for (let s = 1; s < 1 << pages.length; s++) {
+    const hand = pages.filter((_a, i) => (s >> i) & 1);
+    const undecided = haveCommonLine(hand);
+    assert(undecided === spanDim(hand) < 4, `p1 子集 ${s}，两种办法不一致`);
+    if (undecided) worst = Math.max(worst, hand.length);
   }
-  assert(rest.length === 1, 'p2：六个根应当都是整数');
-  // 每个根都要有一份不全为 0 的实数记法：A − x 的秩小于 6
-  assert(roots.every((x) => rank(mat(a.map((r, i) => r.map((v, j) => v - (i === j ? x : 0))))) < n), 'p2 的记法');
-  return roots.length;
+  return worst + 1;
+}
+
+// ---------------------------------------------------------------------------
+// p2：n 个人围圈，有没有不全为 0 的记法，铃响后全变成 0
+// ---------------------------------------------------------------------------
+function p2(): number {
+  let count = 0;
+  for (let n = 5; n <= 20; n++) {
+    // 办法一：「换成左右邻居之和」的矩阵不满秩
+    const a = Array.from({ length: n }, (_, i) =>
+      Array.from({ length: n }, (_x, j) => (j === (i + 1) % n || j === (i + n - 1) % n ? 1 : 0)));
+    const singular = rank(mat(a)) < n;
+    // 办法二：头两人记 x、y，由「第 j−1 人加第 j+1 人等于 0」往下推两位，绕一圈接得上才行。
+    // 推 n 步是一个 2 阶整数矩阵 S，有不为 0 的 (x, y) 满足 S(x, y) = (x, y)，当且仅当 det(S − I) = 0
+    let [p, q, r, s] = [1, 0, 0, 1];
+    for (let k = 0; k < n; k++) [p, q, r, s] = [r, s, -p, -q];
+    assert(singular === ((p - 1) * (s - 1) - q * r === 0), `p2 n=${n}，两种办法不一致`);
+    if (singular) count++;
+  }
+  return count;
 }
 
 // ---------------------------------------------------------------------------
@@ -174,40 +168,58 @@ function p3(): number[] {
 }
 
 // ---------------------------------------------------------------------------
-// p4：成绩表的两个子空间。55 个数，直接算秩
+// p4：三个人的净胜分拆成实力差和绕圈；11 个人的实力表有几维
 // ---------------------------------------------------------------------------
-function tables(n: number): { strength: number; balanced: number; both: number } {
+function strengthDim(n: number): number {
   const pairs: [number, number][] = [];
   for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) pairs.push([i, j]);
-  // 第 k 个人的实力分是 1、别人是 0 时的成绩表，一行一张；它们张成全部实力表
-  const byPlayer: number[][] = Array.from({ length: n }, (_, k) => pairs.map(([i, j]) => (i === k ? 1 : j === k ? -1 : 0)));
-  const strength = rank(mat(byPlayer));
-  // 第 k 个人的净胜分合计，是 55 个数的一个线性式；都为 0 的解空间
-  const totals = Array.from({ length: n }, (_, k) => pairs.map(([i, j]) => (i === k ? 1 : j === k ? -1 : 0)));
-  const balanced = pairs.length - rank(mat(totals));
-  // 又是实力表又平手：把实力分代进合计
-  const inside = totals.map((t) => byPlayer.map((b) => b.reduce((s, x, q) => s + x * t[q], 0)));
-  const both = strength - rank(mat(inside));
-  return { strength, balanced, both };
+  assert(n !== 11 || pairs.length === 55, 'p4：11 人应有 55 对');
+  // 办法一：第 k 个人的实力分是 1、别人是 0 时的成绩表，一行一张；它们张成全部这样的表
+  const byPlayer = Array.from({ length: n }, (_, k) => pairs.map(([i, j]) => (i === k ? 1 : j === k ? -1 : 0)));
+  // 办法二：这样的表当且仅当每三个人绕一圈，三个净胜分加起来是 0；数独立的条件
+  const at = (i: number, j: number): number => pairs.findIndex(([x, y]) => x === i && y === j);
+  const cycles: number[][] = [];
+  for (let j = 1; j < n; j++)
+    for (let k = j + 1; k < n; k++) {
+      const row = pairs.map(() => 0);
+      row[at(0, j)] = 1;
+      row[at(j, k)] = 1;
+      row[at(0, k)] = -1;
+      cycles.push(row);
+    }
+  const dim = rank(mat(byPlayer));
+  assert(dim === pairs.length - rank(mat(cycles)), 'p4：实力表的维数，两种办法不一致');
+  return dim;
 }
 
 function p4(): number[] {
-  const t = tables(11);
-  assert(t.both === 0 && t.strength + t.balanced === 55, 'p4：两种表合起来应是直和');
-  return [t.strength, t.balanced];
+  // 三段依次是马歇尔对雷蒂、雷蒂对塔塔科维尔、塔塔科维尔对马歇尔
+  const s = [1, 2, 1];
+  // 办法一：实力分取净胜分合计的三分之一，减掉以后看剩下的
+  const total = [s[0] - s[2], s[1] - s[0], s[2] - s[1]];
+  const a = total.map((x) => x / 3);
+  const rest = s.map((x, i) => x - (a[i] - a[(i + 1) % 3]));
+  assert(rest.every((x) => Math.abs(x - rest[0]) < EPS), 'p4：剩下的应当三段一样多');
+  // 办法二：塔塔科维尔的实力分定为 0，按 a − b + k = 1、b + k = 2、−a + k = 1 解出 k、a、b
+  const k = (1 + 2 + 1) / 3;
+  const [m, r] = [k - 1, 2 - k];
+  assert(Math.abs(m - r + k - 1) < EPS && Math.abs(rest[0] - k) < EPS, 'p4：绕圈的那份');
+  assert(Math.abs(a[0] - a[1] - (m - r)) < EPS, 'p4：实力分之差');
+  // 第二个数是马歇尔的实力分减去雷蒂的
+  return [rest[0], a[0] - a[1], strengthDim(11)];
 }
 
 export const verification: Verification = {
   lesson: 'math.representation-theory.irreducible-representations',
   notes: {
-    p1: '逐对求公共的特征方向（复数上），另用两页乘出的矩阵张成几维核对。没有公共方向就断定得了；有的话，两页自己生成的群就是可约的例子。',
-    p2: '6 阶整数矩阵的特征多项式用整数算出，全部因子试除，数不同的根，再核每个根都有记法。',
+    p1: '由顶点的像造出 12 个矩阵，试遍 4095 个子集：求公共的特征方向（复数上），另用它们乘出的矩阵张成几维核对。断定不了的最多几页，再加 1。',
+    p2: 'n 从 5 到 20，求「换成左右邻居之和」的矩阵满不满秩；另由头两人的数往下推，看绕一圈接不接得上。',
     p3: '枚举四个脚底的整数高度，要求共面、不低于地面，先取重心最低，再把被压的角压到最低，读另一角的空隙。',
-    p4: '55 个数写成向量，实力表的维数是 11 张单人表的秩，平手表的维数是 55 减去 11 个合计的秩。',
+    p4: '三人：由合计定实力分，再解方程组核对。11 人：单人表的秩，和 55 减去三人绕圈条件的秩核对。',
   },
   compute() {
     return {
-      p1: { type: 'choice', value: p1() },
+      p1: { type: 'number', value: p1() },
       p2: { type: 'number', value: p2() },
       p3: { type: 'tuple', value: p3() },
       p4: { type: 'tuple', value: p4() },
