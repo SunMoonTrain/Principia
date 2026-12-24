@@ -166,3 +166,48 @@ glossary:
       矩阵李群里能用群里的道路和单位元连起来的元素全体，是正规子群；$\mathrm O(n)$的单位元分支是$\SO(n)$。
     definedIn: math.representation-theory.matrix-lie-groups
     anchor: def-identity-component
+  - id: math.representation-theory.invariant-subspace
+    zh: |
+      不变子空间
+    en: |
+      invariant subspace
+    brief: |
+      表示空间$V$的子空间$W$，对群里每个$g$和每个$\vb w\in W$都有$g\vb w\in W$。$\{\vb 0\}$和$V$总是。
+    definedIn: math.representation-theory.irreducible-representations
+    anchor: def-invariant-subspace
+  - id: math.representation-theory.subrepresentation
+    zh: |
+      子表示
+    en: |
+      subrepresentation
+    brief: |
+      把每个$\rho(g)$只在一个不为$\{\vb 0\}$的不变子空间上看，得到的表示。
+    definedIn: math.representation-theory.irreducible-representations
+    anchor: def-subrepresentation
+  - id: math.representation-theory.irreducible-representation
+    zh: |
+      不可约表示
+    en: |
+      irreducible representation
+    brief: |
+      不变子空间只有$\{\vb 0\}$和整个空间的表示；还有别的不变子空间时叫可约的。一维表示都不可约。
+    definedIn: math.representation-theory.irreducible-representations
+    anchor: def-irreducible
+  - id: math.representation-theory.completely-reducible
+    zh: |
+      完全可约
+    en: |
+      completely reducible
+    brief: |
+      能写成若干个不变子空间的直和，每一个上的子表示都不可约。只有一份也算，所以不可约表示也完全可约。
+    definedIn: math.representation-theory.irreducible-representations
+    anchor: def-completely-reducible
+  - id: math.representation-theory.standard-representation
+    zh: |
+      标准表示
+    en: |
+      standard representation
+    brief: |
+      $n\ge2$时，$S_n$调换坐标，在$\C^n$里坐标之和为$0$的向量上给出的$n-1$维表示，记作$V_{\mathrm{std}}$。它不可约。
+    definedIn: math.representation-theory.irreducible-representations
+    anchor: def-standard-representation
