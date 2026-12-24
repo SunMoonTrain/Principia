@@ -12,7 +12,7 @@
     - |
       先分解${288=2^5\times3^2}$。288 的正因数都写成$2^a3^b$，${0\le a\le5}$，${0\le b\le2}$。是偶数，就是${a\ge1}$。
     - |
-      由定理 3，元素个数是偶数的子群，和 288 的偶数正因数一一对应。这些因数是$2^a3^b$，$a$取 1 到 5，有 5 种取法；$b$取 0 到 2，有 3 种取法。所以共${5\times3=15}$个，填$15$。
+      由定理 3，元素个数是偶数的子群，和 288 的偶数正因数一一对应。这些因数是$2^a3^b$，$a$取 1 到 5，有 5 种取法。$b$取 0 到 2，有 3 种取法。所以共${5\times3=15}$个，填$15$。
 
       例如有 2 个元素的子群只有一个，是$\{[0],[144]\}$。
   solution: |
@@ -188,7 +188,7 @@
 
     公开取定素数$p$和$\Z_p$的一个非零类$[g]$。甲私下选整数$a$，公开$[g]^a$。乙私下选整数$b$，公开$[g]^b$。两人各用自己的数，都能算出$[g]^{ab}$。
 
-    $p$很大时，旁人只看公开的数，用普通的计算机至今没有快的办法算出$[g]^{ab}$。$\Z_p$的非零类对乘法成:term[群]{id="math.abstract-algebra.group"}，理由和[子群与循环群](lesson:math.abstract-algebra.subgroups)第 4 题里的$\Z_{41}$一样。可以证明（这里不证），它是$p-1$阶:term[循环群]{id="math.abstract-algebra.cyclic-group"}。
+    $p$很大时，旁人只看公开的数，用普通的计算机至今没有快的办法算出$[g]^{ab}$。$\Z_p$的非零类对乘法成:term[群]{id="math.abstract-algebra.group"}，理由和[子群与循环群](lesson:math.abstract-algebra.subgroups)第 4 题里的$\Z_{41}$一样。可以证明（见[有限阿贝尔群的结构](lesson:math.abstract-algebra.finite-abelian-groups#thm-prime-units-cyclic)），它是$p-1$阶:term[循环群]{id="math.abstract-algebra.cyclic-group"}。
 
     （1）取${p=23}$。这个群有几个:term[生成元]{id="math.abstract-algebra.generator"}？取${[g]=[2]}$时，$[g]^a$能取几个不同的值？
 

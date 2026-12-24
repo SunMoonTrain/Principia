@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 372" width="660" height="372" font-size="14" fill="currentColor">
+  <!-- 左 Z_5，右 Z_6，格距都是 44。左格 (x, y) 在 (80+44x, 296-44y)，右格 (x, y) 在 (376+44x, 296-44y)。
+       y = 3x 用实心圆，y = x + 2 用空心方块，公共点两样叠在一起。 -->
+  <g text-anchor="middle" font-size="15" font-weight="bold">
+    <text x="168" y="36">除以 5 的余数</text>
+    <text x="486" y="36">除以 6 的余数</text>
+  </g>
+  <g opacity="0.45">
+    <circle cx="80" cy="296" r="2.5" /><circle cx="124" cy="296" r="2.5" /><circle cx="168" cy="296" r="2.5" /><circle cx="212" cy="296" r="2.5" /><circle cx="256" cy="296" r="2.5" />
+    <circle cx="80" cy="252" r="2.5" /><circle cx="124" cy="252" r="2.5" /><circle cx="168" cy="252" r="2.5" /><circle cx="212" cy="252" r="2.5" /><circle cx="256" cy="252" r="2.5" />
+    <circle cx="80" cy="208" r="2.5" /><circle cx="124" cy="208" r="2.5" /><circle cx="168" cy="208" r="2.5" /><circle cx="212" cy="208" r="2.5" /><circle cx="256" cy="208" r="2.5" />
+    <circle cx="80" cy="164" r="2.5" /><circle cx="124" cy="164" r="2.5" /><circle cx="168" cy="164" r="2.5" /><circle cx="212" cy="164" r="2.5" /><circle cx="256" cy="164" r="2.5" />
+    <circle cx="80" cy="120" r="2.5" /><circle cx="124" cy="120" r="2.5" /><circle cx="168" cy="120" r="2.5" /><circle cx="212" cy="120" r="2.5" /><circle cx="256" cy="120" r="2.5" />
+    <circle cx="376" cy="296" r="2.5" /><circle cx="420" cy="296" r="2.5" /><circle cx="464" cy="296" r="2.5" /><circle cx="508" cy="296" r="2.5" /><circle cx="552" cy="296" r="2.5" /><circle cx="596" cy="296" r="2.5" />
+    <circle cx="376" cy="252" r="2.5" /><circle cx="420" cy="252" r="2.5" /><circle cx="464" cy="252" r="2.5" /><circle cx="508" cy="252" r="2.5" /><circle cx="552" cy="252" r="2.5" /><circle cx="596" cy="252" r="2.5" />
+    <circle cx="376" cy="208" r="2.5" /><circle cx="420" cy="208" r="2.5" /><circle cx="464" cy="208" r="2.5" /><circle cx="508" cy="208" r="2.5" /><circle cx="552" cy="208" r="2.5" /><circle cx="596" cy="208" r="2.5" />
+    <circle cx="376" cy="164" r="2.5" /><circle cx="420" cy="164" r="2.5" /><circle cx="464" cy="164" r="2.5" /><circle cx="508" cy="164" r="2.5" /><circle cx="552" cy="164" r="2.5" /><circle cx="596" cy="164" r="2.5" />
+    <circle cx="376" cy="120" r="2.5" /><circle cx="420" cy="120" r="2.5" /><circle cx="464" cy="120" r="2.5" /><circle cx="508" cy="120" r="2.5" /><circle cx="552" cy="120" r="2.5" /><circle cx="596" cy="120" r="2.5" />
+    <circle cx="376" cy="76" r="2.5" /><circle cx="420" cy="76" r="2.5" /><circle cx="464" cy="76" r="2.5" /><circle cx="508" cy="76" r="2.5" /><circle cx="552" cy="76" r="2.5" /><circle cx="596" cy="76" r="2.5" />
+  </g>
+  <!-- y = 3x -->
+  <g style="fill: var(--accent, #2563eb)">
+    <circle cx="80" cy="296" r="6.5" /><circle cx="124" cy="164" r="6.5" /><circle cx="168" cy="252" r="6.5" /><circle cx="212" cy="120" r="6.5" /><circle cx="256" cy="208" r="6.5" />
+    <circle cx="376" cy="296" r="6.5" /><circle cx="420" cy="164" r="6.5" /><circle cx="464" cy="296" r="6.5" /><circle cx="508" cy="164" r="6.5" /><circle cx="552" cy="296" r="6.5" /><circle cx="596" cy="164" r="6.5" />
+    <circle cx="207" cy="350" r="6.5" />
+  </g>
+  <!-- y = x + 2 -->
+  <g fill="none" stroke="currentColor" stroke-width="1.8">
+    <rect x="69" y="197" width="22" height="22" /><rect x="113" y="153" width="22" height="22" /><rect x="157" y="109" width="22" height="22" /><rect x="201" y="285" width="22" height="22" /><rect x="245" y="241" width="22" height="22" />
+    <rect x="365" y="197" width="22" height="22" /><rect x="409" y="153" width="22" height="22" /><rect x="453" y="109" width="22" height="22" /><rect x="497" y="65" width="22" height="22" /><rect x="541" y="285" width="22" height="22" /><rect x="585" y="241" width="22" height="22" />
+    <rect x="356" y="339" width="22" height="22" />
+  </g>
+  <g text-anchor="middle">
+    <text y="328"><tspan x="80">0</tspan><tspan x="124">1</tspan><tspan x="168">2</tspan><tspan x="212">3</tspan><tspan x="256">4</tspan></text>
+    <text y="328"><tspan x="376">0</tspan><tspan x="420">1</tspan><tspan x="464">2</tspan><tspan x="508">3</tspan><tspan x="552">4</tspan><tspan x="596">5</tspan></text>
+    <text x="50" y="301">0</text><text x="50" y="257">1</text><text x="50" y="213">2</text><text x="50" y="169">3</text><text x="50" y="125">4</text>
+    <text x="346" y="301">0</text><text x="346" y="257">1</text><text x="346" y="213">2</text><text x="346" y="169">3</text><text x="346" y="125">4</text><text x="346" y="81">5</text>
+  </g>
+  <g font-style="italic">
+    <text x="284" y="328">x</text>
+    <text x="624" y="328">x</text>
+    <text x="46" y="92">y</text>
+    <text x="342" y="52">y</text>
+  </g>
+  <text x="222" y="355"><tspan font-style="italic">y</tspan> = 3<tspan font-style="italic">x</tspan></text>
+  <text x="388" y="355"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">x</tspan> + 2</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 392" width="620" height="392" fill="currentColor">
+  <!-- Z 中含有 36 的九个理想。生成元 2^a·3^b 的框心在 (310 + 110(b − a), 44 + 76(a + b))。往左下乘 2，往右下乘 3。 -->
+  <path d="M310 60L200 104 M310 60L420 104 M420 136L310 180 M420 136L530 180 M530 212L420 256 M310 212L420 256 M420 288L310 332 M200 288L310 332" fill="none" stroke="currentColor" stroke-width="1.3" />
+  <path d="M200 136L90 180 M200 136L310 180 M310 212L200 256 M90 212L200 256" fill="none" style="stroke: var(--accent, #2563eb)" stroke-width="2.6" />
+  <g font-size="17">
+    <rect x="280" y="28" width="60" height="32" rx="6" fill="none" stroke="currentColor" stroke-width="1.3" />
+    <text x="310" y="50" text-anchor="middle">(1)</text>
+    <rect x="390" y="104" width="60" height="32" rx="6" fill="none" stroke="currentColor" stroke-width="1.3" />
+    <text x="420" y="126" text-anchor="middle">(3)</text>
+    <rect x="500" y="180" width="60" height="32" rx="6" fill="none" stroke="currentColor" stroke-width="1.3" />
+    <text x="530" y="202" text-anchor="middle">(9)</text>
+    <rect x="170" y="104" width="60" height="32" rx="6" style="stroke: var(--accent, #2563eb); fill: var(--accent, #2563eb)" fill-opacity="0.16" stroke-width="2.4" />
+    <text x="200" y="126" text-anchor="middle">(2)</text>
+    <rect x="280" y="180" width="60" height="32" rx="6" style="stroke: var(--accent, #2563eb); fill: var(--accent, #2563eb)" fill-opacity="0.16" stroke-width="2.4" />
+    <text x="310" y="202" text-anchor="middle">(6)</text>
+    <rect x="390" y="256" width="60" height="32" rx="6" fill="none" stroke="currentColor" stroke-width="1.3" />
+    <text x="420" y="278" text-anchor="middle">(18)</text>
+    <rect x="60" y="180" width="60" height="32" rx="6" style="stroke: var(--accent, #2563eb); fill: var(--accent, #2563eb)" fill-opacity="0.16" stroke-width="2.4" />
+    <text x="90" y="202" text-anchor="middle">(4)</text>
+    <rect x="170" y="256" width="60" height="32" rx="6" style="stroke: var(--accent, #2563eb); fill: var(--accent, #2563eb)" fill-opacity="0.16" stroke-width="2.4" />
+    <text x="200" y="278" text-anchor="middle">(12)</text>
+    <rect x="280" y="332" width="60" height="32" rx="6" fill="none" stroke="currentColor" stroke-width="1.3" />
+    <text x="310" y="354" text-anchor="middle">(36)</text>
+  </g>
+  <g font-size="14">
+    <text x="432" y="36">(4) + (6) = (2)</text>
+    <text x="432" y="60">(4) ∩ (6) = (12)</text>
+    <text x="24" y="330">往下走：</text>
+    <text x="24" y="354">数变大，理想变小</text>
+  </g>
+</svg>
