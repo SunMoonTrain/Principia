@@ -78,11 +78,11 @@ export const verification: Verification = {
       [1, -1, 1],
     ];
     const quantities = [
-      [0, 1, 0],
       [1, 0, 0],
+      [0, 1, 0],
       [0, 0, 1],
-      [0, 1, 1],
       [0, 1, -1],
+      [0, 1, 1],
     ];
     const p1 = quantities.flatMap((q, i) => (rank([...A1, q]) === rank(A1) ? [i + 1] : []));
     const cases: number[][] = [];

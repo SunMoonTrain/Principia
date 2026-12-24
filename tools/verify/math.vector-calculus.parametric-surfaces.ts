@@ -77,8 +77,8 @@ function p2Options(): number[] {
   const g = gable(30);
   const h = hip(30);
   const opts = [
-    h > g && !eq(h, g),
     eq(h, g),
+    h > g && !eq(h, g),
     eq(gable(45) / g, Math.sqrt(1.5)) && eq(hip(45) / h, Math.sqrt(1.5)),
     h < g && !eq(h, g),
     eq(gable(60) / g, 2) && eq(hip(60) / h, 2),

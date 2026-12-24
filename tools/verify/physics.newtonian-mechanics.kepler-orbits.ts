@@ -17,7 +17,7 @@ export const verification: Verification = {
   lesson: 'physics.newtonian-mechanics.kepler-orbits',
   notes: {
     p1: 'M = a³/T²（年、AU、太阳质量）；和轨道积分核对：二分出中心质量，使半径 1030 的圆轨道的周期是地球的 16.05 倍；再积一条偏心率 0.884 的椭圆，周期相同。',
-    p2: '逐条用例子（GM = 1，从 r = 1 的近心点出发）：A v = 1.1 和 1.3 的轨道偏心率 0.21、0.69，后者远心点和近心点之比更大，离圆更远（错）；B v = 1.2 的轨道积到远心点，速率 0.47 < 1.2（对）；C v = 1.5（机械能为正），积分到 r = 1000 时仍在远离、速率大于那里的逃逸速率，不是椭圆（错）；D 从同一点以同样的速率 1.1 朝三个方向出发，各积一圈，都回到出发点，用的时间相同（对）；E 近心点 1 和 0.5、远心点 3 和 3.5（半长轴都是 2）的两条轨道，积出的周期相同（对）。',
+    p2: '逐条用例子（GM = 1，从 r = 1 的近心点出发）：A v = 1.1 和 1.3 的轨道偏心率 0.21、0.69，后者远心点和近心点之比更大，离圆更远（错）；B v = 1.2 的轨道积到远心点，速率 0.47 < 1.2（对）；C 从同一点以同样的速率 1.1 朝三个方向出发，各积一圈，都回到出发点，用的时间相同（对）；D v = 1.5（机械能为正），积分到 r = 1000 时仍在远离、速率大于那里的逃逸速率，不是椭圆（错）；E 近心点 1 和 0.5、远心点 3 和 3.5（半长轴都是 2）的两条轨道，积出的周期相同（对）。',
     p3: 'a = 5.0 AU，T = 5^{3/2} 年；和轨道积分核对：GM 取 1，二分出近日点 0.5、远日点 9.5 的轨道，积出的周期除以半径 1 的圆轨道周期。',
     p4: '1/a = 2 − (v/v₀)²，T = a^{3/2} 年，远日点 2a − 0.79；和轨道积分核对：二分出远日点，使从近日点 0.79 出发的轨道经过离太阳 1 AU 处时速率是地球的 37.5/29.8 倍，再积出周期。',
   },
@@ -51,14 +51,14 @@ export const verification: Verification = {
       (_s, y) => Math.hypot(y[0], y[1]) - 1000,
     ).y;
     const rOut = Math.hypot(out[0], out[1]);
-    check((out[0] * out[2] + out[1] * out[3]) / rOut > 0 && Math.hypot(out[2], out[3]) > Math.sqrt(2 / rOut), 'p2 C 机械能为正的轨道一去不回');
-    const optC = false; // 一去不回，不是椭圆
+    check((out[0] * out[2] + out[1] * out[3]) / rOut > 0 && Math.hypot(out[2], out[3]) > Math.sqrt(2 / rOut), 'p2 D 机械能为正的轨道一去不回');
+    const optD = false; // 一去不回，不是椭圆
     const vA = speedForApsis(1, 1, 3);
     const vB = speedForApsis(1, 0.5, 3.5);
     const E1 = 0.5 * vA * vA - 1;
     const E2 = 0.5 * vB * vB - 1 / 0.5;
     check(Math.abs(E1 - E2) < 1e-9, 'p2 半长轴相同，机械能相同');
-    // D：从 (1, 0) 以同样的速率 1.1 朝 90°、60°、130° 出发，各积一圈，量回到出发点的时刻
+    // C：从 (1, 0) 以同样的速率 1.1 朝 90°、60°、130° 出发，各积一圈，量回到出发点的时刻
     const back = (deg: number) => {
       const c = 1.1 * Math.cos((deg * Math.PI) / 180);
       const d = 1.1 * Math.sin((deg * Math.PI) / 180);
@@ -68,11 +68,11 @@ export const verification: Verification = {
       };
       const mid = rk4Until(rhs, [1, 0, c, d, 0], 0, 2e-4, 1e7, (_s, y) => -y[1]).y;
       const end = rk4Until(rhs, mid, 0, 2e-4, 1e7, (_s, y) => y[1]).y;
-      check(Math.abs(Math.hypot(end[0], end[1]) - 1) < 1e-7, 'p2 D 回到炸开的地方');
+      check(Math.abs(Math.hypot(end[0], end[1]) - 1) < 1e-7, 'p2 C 回到炸开的地方');
       return end[4];
     };
     const times = [90, 60, 130].map(back);
-    const optD = times.every((t) => Math.abs(t - times[0]) < 1e-6);
+    const optC = times.every((t) => Math.abs(t - times[0]) < 1e-6);
     const optE = Math.abs(keplerHalf(1, 1, vA).t - keplerHalf(1, 0.5, vB).t) < 1e-9;
     const p2 = chosen([optA, optB, optC, optD, optE]);
 

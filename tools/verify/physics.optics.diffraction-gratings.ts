@@ -42,7 +42,7 @@ export const verification: Verification = {
   lesson: 'physics.optics.diffraction-gratings',
   notes: {
     p1: 'λ = d sinθ，θ = 7′45″，d = 25.4 mm/106 得 540.2 nm，d = 25.4 mm/190 得 301.4 nm（紫外线，看不见）；和次波相加核对：55 根头发之间的缝，固定在 7′45″ 方向，在 400 到 700 nm 里找最亮的波长；190 根的那一块在这个范围里第一级的峰落不进来。',
-    p2: '各级台阶的回声按迟到时间 2w/v 直接相加、扫频率：w = 0.46 m、v = 340 m/s、45 级时最低的加强频率 370 Hz；A 踏面加倍变 185 Hz（错）；B 声速 320 m/s 变 348 Hz（错）；C 5 级时仍是 370 Hz，峰从 8 Hz 宽变成 74 Hz（对）；D 波长 0.92 m（约 370 Hz）处相对强度是 1，和扫出来的音高相同（对）；只算单程的话这里会近乎全暗；E 迟到的时间和声源无关，挑出来的频率不变（错）。',
+    p2: '各级台阶的回声按迟到时间 2w/v 直接相加、扫频率：w = 0.46 m、v = 340 m/s、45 级时最低的加强频率 370 Hz；A 踏面加倍变 185 Hz（错）；B 声速 320 m/s 变 348 Hz（错）；C 迟到的时间和声源无关，挑出来的频率不变（错）；D 5 级时仍是 370 Hz，峰从 8 Hz 宽变成 74 Hz（对）；E 波长 0.92 m（约 370 Hz）处相对强度是 1，和扫出来的音高相同（对）；只算单程的话这里会近乎全暗。',
     p3: '4a/d 是 1、2、3 之一，2 会让第 ±2 级也缺，由第一级与零级之比 0.09 定出 a = 3d/4；和次波相加核对：a/d 从 0.01 到 0.99 每隔 0.0025 扫一遍，每条缝分 2000 段直接相加，挑出「1 到 6 级里只有第 4 级光强为零」的，只有 0.25 和 0.75，第一级之比是 0.811、0.090。',
     p4: '两块各算 m = floor(d/λ)、N、R = mN：1200 条/mm 是 1×60000，100 条/mm 是 16×5000，大的是 80000，Δλ = 600 nm/80000；和次波相加核对：两块的全部缝各自直接相加，二分出最高一级旁边的第一个零点 s₁，按瑞利判据 λ′ = d·s₁/m，Δλ = λ′ − λ，取小的。',
   },
@@ -64,16 +64,16 @@ export const verification: Verification = {
     check(Math.abs(f45 - 369.6) < 0.1, 'p2 45 级时约 370 Hz');
     const optA = pitch(45, 2 * w, v) > f45;
     const optB = pitch(45, w, 320) > f45;
+    const optC = false; // 迟到的时间 2w/v 和声源无关
     const f5 = pitch(5, w, v);
     const w45 = peakWidth(45, w, v);
     const w5 = peakWidth(5, w, v);
-    check(Math.abs(w5 / w45 - 9) < 0.5, 'C：峰宽到 9 倍');
-    const optC = Math.abs(f5 / f45 - 1) < 1e-4 && w5 > w45;
-    const fD = v / (2 * w); // 波长 2w
-    const optD = stairs(45, w, v, fD) > 1 - 1e-9;
-    check(Math.abs(f45 / fD - 1) < 1e-4, 'D：就是听到的那个音');
-    check(stairs(45, w / 2, v, fD) < 1e-3, 'D：只算单程（路程差 w）会以为近乎抵消');
-    const optE = false; // 迟到的时间 2w/v 和声源无关
+    check(Math.abs(w5 / w45 - 9) < 0.5, 'D：峰宽到 9 倍');
+    const optD = Math.abs(f5 / f45 - 1) < 1e-4 && w5 > w45;
+    const fE = v / (2 * w); // 波长 2w
+    const optE = stairs(45, w, v, fE) > 1 - 1e-9;
+    check(Math.abs(f45 / fE - 1) < 1e-4, 'E：就是听到的那个音');
+    check(stairs(45, w / 2, v, fE) < 1e-3, 'E：只算单程（路程差 w）会以为近乎抵消');
     const p2 = chosen([optA, optB, optC, optD, optE]);
 
     // p3（μm）

@@ -104,8 +104,8 @@ export const verification: Verification = {
     agree(lap2, lap(l0 / 2), 'p4 缠掉一半后转一圈的时间', 1e-3);
     const near = (x: number, y: number, tol: number) => Math.abs(x - y) < tol * y;
     const p4 = chosen([
-      near(after.speed / before.speed, 2, 0.05),
       near(after.speed / before.speed, 1, 1e-4),
+      near(after.speed / before.speed, 2, 0.05),
       near(lap2 / lap1, 0.25, 0.1),
       near(after.L / before.L, 1, 0.05),
       Math.abs(after.torque) > 1e-6 && after.L < 0.99 * before.L,

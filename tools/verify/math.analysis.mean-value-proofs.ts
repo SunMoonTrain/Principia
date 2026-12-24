@@ -46,8 +46,8 @@ export const verification: Verification = {
       '两种办法：先核对 3、6、9 是导数的根，再看左边在很远的左边、3、6、9、很远的右边处的符号变了几次（相邻两处之间导数不变号）；' +
       '用施图姆序列数 (−1000, 1000) 里不同的实根。另外核对 1 和 11 正是根。',
     p2:
-      '先找反例：A 用 |x − 1/2|，B 用 eˣ/(1 + eˣ)，D 用 −x，逐个核对条件，再查内部各处导数都不为 0（找到反例的选项不对）。' +
-      '没有反例的 C、E 用两种办法核对：各取 200 个随机函数，数值导数在内部都变号；手推的论证（切掉远处或高处，在闭区间上取最值）写在提示里。',
+      '先找反例：A 用 |x − 1/2|，C 用 eˣ/(1 + eˣ)，D 用 −x，逐个核对条件，再查内部各处导数都不为 0（找到反例的选项不对）。' +
+      '没有反例的 B、E 用两种办法核对：各取 200 个随机函数，数值导数在内部都变号；手推的论证（切掉远处或高处，在闭区间上取最值）写在提示里。',
     p3: '用数值导数解 f\'(ξ)(g(2) − g(1)) − g\'(ξ)(f(2) − f(1)) = 0，在 (1, 2) 里找变号求根；只有一个根。',
     p4:
       '把 f 离散成 [0, 4] 上 4000 段的折线，每段斜率 ≤ 3。f(1) = f(4) − Σ_{[1,4]} 斜率×段长，[1, 4] 上斜率都取 3 时最小，同时 [0, 1] 上的斜率要凑出 f(1) − f(0)。' +
@@ -74,9 +74,9 @@ export const verification: Verification = {
         inner(0, 1)
           .filter((x) => Math.abs(x - 0.5) > 2e-3)
           .every((x) => Math.abs(Math.abs(d(kink, x)) - 1) < 1e-6),
-      // B：总在 0 和 1 之间，导数处处为正
-      inner(-15, 15).every((x) => logistic(x) > 0 && logistic(x) < 1 && d(logistic, x) > 0),
       null,
+      // C：总在 0 和 1 之间，导数处处为正
+      inner(-15, 15).every((x) => logistic(x) > 0 && logistic(x) < 1 && d(logistic, x) > 0),
       // D：−x 在 0 处取到最大值，导数处处是 −1
       inner(0, 100).every((x) => -x < 0 && Math.abs(d((t) => -t, x) + 1) < 1e-6),
       null,
@@ -91,7 +91,7 @@ export const verification: Verification = {
       return Math.min(...slopes) < 0 && Math.max(...slopes) > 0;
     };
     const holds = [
-      // C：两端趋于正无穷
+      // B：两端趋于正无穷
       Array.from({ length: 200 }, () => {
         const [a, b, w] = [rand() + 0.1, rand() + 0.1, wave()];
         return changesSign((x) => a / x + b / (1 - x) + w(6 * x), grid(0.01, 0.99, 1000));
@@ -102,7 +102,7 @@ export const verification: Verification = {
         return changesSign((x) => w(x) * Math.exp(-x / 5), grid(0.01, 60, 3000));
       }).every(Boolean),
     ];
-    if (!holds.every(Boolean)) throw new Error('p2：C 或 E 有随机函数的导数不变号');
+    if (!holds.every(Boolean)) throw new Error('p2：B 或 E 有随机函数的导数不变号');
     const p2 = counterexample.flatMap((found, i) => {
       if (found === false) throw new Error('p2：反例不成立');
       return found === null ? [i + 1] : [];

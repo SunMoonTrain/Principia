@@ -21,4 +21,40 @@ macros:
     \operatorname{tr}
   \Hom: |
     \operatorname{Hom}
+  \Z: |
+    \mathbb{Z}
+  \Q: |
+    \mathbb{Q}
+  \normal: |
+    \trianglelefteq
+  \ord: |
+    \operatorname{ord}
+  \im: |
+    \operatorname{im}
+  \sgn: |
+    \operatorname{sgn}
+  \T: |
+    ^{\mathsf{T}}
+  \HT: |
+    ^{\mathsf{H}}
+  \ket: |
+    \left|#1\right\rangle
+  \bra: |
+    \left\langle #1\right|
+  \braket: |
+    \left\langle #1\middle| #2\right\rangle
+  \mel: |
+    \left\langle #1\middle| #2\middle| #3\right\rangle
+  \expval: |
+    \left\langle #1\right\rangle
+  \comm: |
+    \left[#1,#2\right]
+  \vb: |
+    \mathbf{#1}
+  \uv: |
+    \hat{\mathbf{#1}}
+  \Sym: |
+    \operatorname{Sym}
+  \SL: |
+    \mathrm{SL}
 glossary: []

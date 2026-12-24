@@ -47,12 +47,12 @@
       - |
         越来越大，但总不超过某个数
       - |
-        一直不变
-      - |
         先变大，再变小
       - |
+        一直不变
+      - |
         越来越小，趋于零
-    value: 3
+    value: 4
   hints:
     - |
       设$P$的横坐标是$t$。$PQ$有多长？切线的斜率是多少？
@@ -61,7 +61,7 @@
     - |
       ${\tan\theta=\sinh t}$，所以${\cos\theta=\frac1{\sqrt{1+\sinh^2t}}=\frac1{\cosh t}}$。
 
-      距离是${\cosh t\cdot\frac1{\cosh t}=1}$，和$t$没有关系，选 C。
+      距离是${\cosh t\cdot\frac1{\cosh t}=1}$，和$t$没有关系，选 D。
   solution: |
     设$P$的横坐标是$t$。${PQ=\cosh t}$，切线的斜率是${(\cosh t)'=\sinh t}$。
 
@@ -71,7 +71,7 @@
     \cos\theta=\frac1{\sqrt{1+\tan^2\theta}}=\frac1{\sqrt{1+\sinh^2t}}=\frac1{\cosh t} .
     $$
 
-    距离是${\cosh t\cdot\frac1{\cosh t}=1}$，选 C。
+    距离是${\cosh t\cdot\frac1{\cosh t}=1}$，选 D。
 
     $P$的纵坐标就算到了一万，这段距离还是$1$。$P$升高，把距离拉大。切线变陡，又把距离拉小，两样正好抵消。换成链条${y=a\cosh\frac xa}$，图形整个放大到$a$倍，这段距离就一直是$a$。
 

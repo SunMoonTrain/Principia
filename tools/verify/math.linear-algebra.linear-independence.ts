@@ -25,9 +25,9 @@ export const verification: Verification = {
     const turns: Vec[] = [
       [1, 0, 0],
       [1, 1, 0],
-      [0, 0, 1],
-      [1, 0, 1],
       [0, 1, 0],
+      [1, 0, 1],
+      [0, 0, 1],
     ];
     const rx = (t: number): Mat => [[1, 0, 0], [0, Math.cos(t), -Math.sin(t)], [0, Math.sin(t), Math.cos(t)]];
     const ry = (t: number): Mat => [[Math.cos(t), 0, Math.sin(t)], [0, 1, 0], [-Math.sin(t), 0, Math.cos(t)]];
@@ -82,8 +82,8 @@ export const verification: Verification = {
     const y = [0, 1, 0];
     const z = [0, 0, 1];
     const wheels: Vec[][] = [
-      [x, y, z, [1, 1, 0]],
       [x, y, z, [1, 1, 1]],
+      [x, y, z, [1, 1, 0]],
       [[1, 1, 1], [1, 2, 3], [0, 1, 2], x],
       [[1, -1, 0], [0, 1, -1], [-1, 0, 1], [1, 1, 1]],
       [[1, 1, 1], [1, -1, 1], [-1, -1, 1], [-1, 1, 1]],

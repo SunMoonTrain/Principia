@@ -29,7 +29,7 @@ export const verification: Verification = {
   lesson: 'physics.analytical-mechanics.hamiltons-equations',
   notes: {
     p1: '取 m = c = 1。一是由 L = −√(1 − ẋ²) 数值求 ∂L/∂ẋ，二分解出 p = 3/4 对应的 ẋ，再算 pẋ − L；二是用正则方程 ẋ = ∂H/∂p，把解出的 ẋ(p) 从 0 到 3/4 积分，加上静止时的 1。动能之比是 (H − 1)/(p²/2)，和 5/4、8/9 核对。',
-    p2: '各常数取 1（u 取 0.8），E 用一条先升后降再升的曲线 p(p − 2)² 代表。一是在 p 从 0.01 到 8 上查 ∂H/∂p 有没有负的；二是把 ẋ = ∂H/∂p、ṗ = F 一步步积分，看 x 有没有往回走。两种办法要一致。',
+    p2: '各常数取 1（u 取 0.8），D 用一条先升后降再升的曲线 p(p − 2)² 代表。一是在 p 从 0.01 到 8 上查 ∂H/∂p 有没有负的；二是把 ẋ = ∂H/∂p、ṗ = F 一步步积分，看 x 有没有往回走。两种办法要一致。',
     p3: '摆球 (sinθ cosφ, sinθ sinφ, −cosθ)，按达朗贝尔原理求 θ̈；θ = π/3、θ̇ = 0 时二分出让 θ̈ = 0 的 φ̇，再数值求 p_φ = ∂L/∂φ̇；和 ṗ_θ = 0 手推的 p_φ² = m²gl³ sin⁴θ / cosθ 核对。',
     p4: '两个摆球的直角坐标写出 L，在 θ₁ = θ₂ = 0 处数值求 ∂²L/∂q̇∂q̇（质量矩阵），解 M q̇ = p，再验算 ∂L/∂q̇ 确实等于 (3, 1)；和手解 2θ̇₁ + θ̇₂ = 3、θ̇₁ + θ̇₂ = 1 核对。',
   },
@@ -45,10 +45,10 @@ export const verification: Verification = {
     // p2：恒定的力 F = 1，一直往右推
     const Hs: ((p: number) => number)[] = [
       (p) => (p * p) / 2,
-      (p) => Math.sqrt(p),
       (p) => 1 - Math.cos(p),
-      (p) => 0.8 * p,
+      (p) => Math.sqrt(p),
       (p) => p * (p - 2) ** 2,
+      (p) => 0.8 * p,
     ];
     const slope = (H: (p: number) => number, p: number): number => derivative((s) => H(p + s), 0, 1e-4);
     const bySlope = Hs.map((H) => Array.from({ length: 800 }, (_, i) => slope(H, 0.01 * (i + 1))).some((v) => v < -1e-6));

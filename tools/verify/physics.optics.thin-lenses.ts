@@ -20,7 +20,7 @@ export const verification: Verification = {
   lesson: 'physics.optics.thin-lenses',
   notes: {
     p1: 'R = 2(1.31 − 1) × 56 cm，凹深 = 8²/(2R)；和精确追光线核对：半径 ±R 的两个球面都在 x = 0（厚度为零），平行光逐面折射，外推到近轴，在 R 上二分使交点在 56 cm；凹深用圆的精确式 R − √(R² − h²) 取小 h、外推出 h² 的系数再乘 8²。圆的精确深度是 9.34 mm，和近似式的 9.22 只差约 1.4%，也在容差以内。',
-    p2: '逐条用例子（薄透镜只当作「高度不变、角度减去 y/f」）：A 眼睛在镜片后 0.6 m，f = −0.5 m 的镜片左右挪 1 cm，求进眼睛的那条平行光打在镜片哪里，看到的方向和镜片同侧（对）；解答补的老花镜，f = 0.5 m、离眼 0.3 m，方向相反；B 从两个很远的点来的平行光，各交在焦平面上不同的点，间距 = f × 夹角，上下颠倒，太阳的像和太阳形状一样（对）；C 对面的楼在 20 m 外，f = 0.10 m，像在镜片后 0.1005 m，离眼睛（0.6 m）比镜片近（错）；D f = −0.5 m，平行光射出后越走越散（错）；E 两片 f₁ 贴起来等于 f = 10 的透镜，二分得 f₁ = 20（错）。',
+    p2: '逐条用例子（薄透镜只当作「高度不变、角度减去 y/f」）：A 两片 f₁ 贴起来等于 f = 10 的透镜，二分得 f₁ = 20（错）；B 从两个很远的点来的平行光，各交在焦平面上不同的点，间距 = f × 夹角，上下颠倒，太阳的像和太阳形状一样（对）；C 对面的楼在 20 m 外，f = 0.10 m，像在镜片后 0.1005 m，离眼睛（0.6 m）比镜片近（错）；D f = −0.5 m，平行光射出后越走越散（错）；E 眼睛在镜片后 0.6 m，f = −0.5 m 的镜片左右挪 1 cm，求进眼睛的那条平行光打在镜片哪里，看到的方向和镜片同侧（对）；解答补的老花镜，f = 0.5 m、离眼 0.3 m，方向相反。',
     p3: '1/s = 1/10 − 1/300，宽 = 2.40 × 300/s；和一步步追光线核对：胶片边缘的点发出两条光线，在物距上二分，使交点在透镜后 300 cm，量交点高度。',
     p4: '近端 1/(2.5 + 1/0.75) m，远端 1/2.5 m；和一步步追光线核对：物点发出两条光线穿过 f = 0.4 m 的镜片，在物距上二分，近端使反向延长线交在镜前 0.75 m，远端使射出的两条光线平行。',
   },
@@ -40,10 +40,10 @@ export const verification: Verification = {
     check(Math.abs(sag(h1) * 10 - 9.34) < 0.01, 'p1 圆的精确深度 9.34 mm');
 
     // p2
-    // A：镜片中心挪到 delta，眼睛在光轴上镜片后 d 处。平行光（θ = 0）打在镜片高 y 处，出射角 −(y − delta)/f，要正好进眼睛；眼睛看到的方向由 y 的符号定
-    const seen = (f: number, d: number, delta: number) => bisect((y) => y + d * throughLens({ y: y - delta, th: 0 }, f).th, -1, 1);
-    const optA = seen(-0.5, 0.6, 0.01) > 0 && seen(-0.5, 0.6, -0.01) < 0;
-    check(seen(0.5, 0.3, 0.01) < 0, 'A 的解答：老花镜离眼睛比焦距近时，灯反着跑');
+    // A：两片一样的贴起来等于 f = 10 的透镜，求每一片的焦距
+    const half = bisect((f) => throughLens(throughLens({ y: 1, th: 0 }, f), f).th + 1 / 10, 5, 100);
+    check(Math.abs(half - 20) < 1e-6, 'A：每一片 20');
+    const optA = Math.abs(half - 5) < 1e-6;
     // B：两束平行光，方向差 0.009 rad（约太阳的视角），焦平面上交点的高度差是 f·θ
     const spot = (th: number) => meet(throughLens({ y: 1, th }, 10), throughLens({ y: -1, th }, 10));
     const [b0, b1] = [spot(0), spot(0.009)];
@@ -55,10 +55,10 @@ export const verification: Verification = {
     // D：平行光穿过近视镜片，往后走是不是收拢
     const out = travel(throughLens({ y: 1, th: 0 }, -0.5), 0.3);
     const optD = Math.abs(out.y) < 1;
-    // E：两片一样的贴起来等于 f = 10 的透镜，求每一片的焦距
-    const half = bisect((f) => throughLens(throughLens({ y: 1, th: 0 }, f), f).th + 1 / 10, 5, 100);
-    check(Math.abs(half - 20) < 1e-6, 'E：每一片 20');
-    const optE = Math.abs(half - 5) < 1e-6;
+    // E：镜片中心挪到 delta，眼睛在光轴上镜片后 d 处。平行光（θ = 0）打在镜片高 y 处，出射角 −(y − delta)/f，要正好进眼睛；眼睛看到的方向由 y 的符号定
+    const seen = (f: number, d: number, delta: number) => bisect((y) => y + d * throughLens({ y: y - delta, th: 0 }, f).th, -1, 1);
+    const optE = seen(-0.5, 0.6, 0.01) > 0 && seen(-0.5, 0.6, -0.01) < 0;
+    check(seen(0.5, 0.3, 0.01) < 0, 'E 的解答：老花镜离眼睛比焦距近时，灯反着跑');
     const p2 = chosen([optA, optB, optC, optD, optE]);
 
     // p3

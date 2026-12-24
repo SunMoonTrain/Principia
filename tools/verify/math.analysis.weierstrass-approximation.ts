@@ -35,8 +35,8 @@ export const verification: Verification = {
     p1: '按伯恩斯坦多项式的定义 Σ f(k/n) C(n, k) xᵏ(1 − x)ⁿ⁻ᵏ 直接算。',
     p2:
       '两种办法。一，套明茨定理：留得下常数项、系数正负不限时，能逼近 ⟺ 许用的次数的倒数和发散（看 10³、10⁵、10⁷ 以内的部分和还涨不涨）；没有常数项的，在 0 处取 0，不行；系数不许为负的，只升不降，不行。' +
-      '二，直接量误差。A、B、D 算出误差的正下界：A 用 103 个切比雪夫极值点上的交错和（它对次数不超过 101 的多项式恒为 0；f 关于 1/2 对称，点数取偶数时交错和自己消掉，所以多取一个），B 用 f(0)，D 用 (f(0) − f(1/2))/2。' +
-      'C 和 E 把 100 换成 2、3、4，对 g(t) = f(t^(1/m)) 做 10、40、160、640 次切比雪夫插值，误差一路变小；100 本身因为 t^(1/100) 在 0 附近太陡，数值上做不动，换元的论证另外手推过。',
+      '二，直接量误差。A、B、E 算出误差的正下界：A 用 103 个切比雪夫极值点上的交错和（它对次数不超过 101 的多项式恒为 0；f 关于 1/2 对称，点数取偶数时交错和自己消掉，所以多取一个），B 用 f(0)，E 用 (f(0) − f(1/2))/2。' +
+      'C 和 D 把 100 换成 2、3、4，对 g(t) = f(t^(1/m)) 做 10、40、160、640 次切比雪夫插值，误差一路变小；100 本身因为 t^(1/100) 在 0 附近太陡，数值上做不动，换元的论证另外手推过。',
     p3: '按伯恩斯坦多项式的定义 Σ f(k/n) C(n, k) xᵏ(1 − x)ⁿ⁻ᵏ 直接算。',
     p4:
       '两种办法：用德卡斯特里奥算法画出 t = 1/2 的点，在 k ∈ (0, 5) 里找它到原点的距离等于 1 的 k；用权重 1/8、3/8、3/8、1/8 解一次方程。' +
@@ -53,8 +53,8 @@ export const verification: Verification = {
       { constant: true, signed: true, allowed: (n) => n <= 100 },
       { constant: false, signed: true, allowed: () => true },
       { constant: true, signed: true, allowed: (n) => n % 100 === 0 },
-      { constant: true, signed: false, allowed: () => true },
       { constant: true, signed: true, allowed: (n) => n >= 100 },
+      { constant: true, signed: false, allowed: () => true },
     ];
     const reciprocal = (allowed: (n: number) => boolean, N: number): number => {
       let s = 0;
@@ -80,7 +80,7 @@ export const verification: Verification = {
     }
     const lowerA =
       Math.abs(alternating.reduce((acc, { x, w }) => acc + w * f(x), 0)) / alternating.reduce((acc, { w }) => acc + Math.abs(w), 0);
-    const lower: (number | null)[] = [lowerA, Math.abs(f(0)), null, (f(0) - f(0.5)) / 2, null];
+    const lower: (number | null)[] = [lowerA, Math.abs(f(0)), null, null, (f(0) - f(0.5)) / 2];
     const xs = [...logGrid(1e-12, 1e-3, 2000), ...grid(0, 1, 20_000)].sort((p, q) => p - q);
     const shrinking = [2, 3, 4].every((m) => {
       const g = (t: number): number => f(t ** (1 / m));
