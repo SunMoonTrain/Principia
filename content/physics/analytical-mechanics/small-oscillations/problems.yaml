@@ -1,19 +1,38 @@
 - id: p1
   tier: easy
   statement: |
-    某个两自由度系统在稳定平衡位置附近的小振动拉格朗日量是$L_2=\frac12\dot\eta\T T\dot\eta-\frac12\eta\T V\eta$，其中$T=\begin{pmatrix}1&0\\0&1\end{pmatrix}$，$V=\begin{pmatrix}5&-2\\-2&2\end{pmatrix}$（无量纲）。求较高的那个简正频率。
+    某个两自由度系统在稳定平衡位置附近的小振动拉格朗日量是${L_2=\frac12\dot\eta\T T\dot\eta-\frac12\eta\T V\eta}$，其中（都已化成无量纲的数）
+
+    $$
+    T=\begin{pmatrix}1&0\\0&1\end{pmatrix},\qquad V=\begin{pmatrix}5&-2\\-2&2\end{pmatrix} .
+    $$
+
+    求较高的那个简正频率。写成准确值，或保留三位有效数字。
   answer:
     type: number
     value: sqrt(6)
+  tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      简正频率满足$\det(V-\omega^2T)=0$。这里$T$是单位矩阵，$\omega^2$就是$V$的特征值。
+      简正频率满足${\det(V-\omega^2T)=0}$。这里$T$是单位矩阵，所以$\omega^2$就是$V$的特征值。
     - |
-      $\det\begin{pmatrix}5-\omega^2&-2\\-2&2-\omega^2\end{pmatrix}=(5-\omega^2)(2-\omega^2)-4$。
+      要解的方程是
+
+      $$
+      \det\begin{pmatrix}5-\omega^2&-2\\-2&2-\omega^2\end{pmatrix}=(5-\omega^2)(2-\omega^2)-4=0 .
+      $$
     - |
-      $(5-\omega^2)(2-\omega^2)-4=\omega^4-7\omega^2+6=(\omega^2-1)(\omega^2-6)=0$，所以$\omega^2=1$或$6$，较高的简正频率是$\sqrt6\approx2.449$。答案填 `sqrt(6)`。
+      展开并分解因式：
+
+      $$
+      \omega^4-7\omega^2+6=(\omega^2-1)(\omega^2-6)=0 .
+      $$
+
+      所以$\omega^2$是 1 或 6，较高的简正频率是$\sqrt6$，填 `sqrt(6)` 或 2.45。
   solution: |
-    $\omega^4-7\omega^2+6=0$，$\omega^2=1$、$6$，较高的是$\sqrt6\approx2.449$。
+    ${\det(V-\omega^2T)=0}$就是${\omega^4-7\omega^2+6=0}$，$\omega^2$是 1 或 6。较高的简正频率是${\sqrt6\approx2.45}$。
+
+    解出来的是$\omega^2$，不要忘了开方。
 
 - id: p2
   tier: easy
@@ -34,136 +53,350 @@
     value: [1, 4]
   hints:
     - |
-      动能是$\frac12(\dot x^2+\dot y^2)$，$T$是单位矩阵，$\omega^2$是黑塞矩阵$V_{jk}$的特征值。两个都为正，黑塞矩阵要正定。
+      动能是$\frac12(\dot x^2+\dot y^2)$，所以$T$是单位矩阵，$\omega^2$是势能的黑塞矩阵的特征值。两个都要为正，黑塞矩阵就要正定。
     - |
-      四个黑塞矩阵依次是$\begin{pmatrix}2&1\\1&2\end{pmatrix}$、$\begin{pmatrix}2&0\\0&-2\end{pmatrix}$、$\begin{pmatrix}2&2\\2&2\end{pmatrix}$、$\begin{pmatrix}4&3\\3&4\end{pmatrix}$。
+      A、B、C、D 的黑塞矩阵依次是
+
+      $$
+      \begin{pmatrix}2&1\\1&2\end{pmatrix},\quad \begin{pmatrix}2&0\\0&-2\end{pmatrix},\quad \begin{pmatrix}2&2\\2&2\end{pmatrix},\quad \begin{pmatrix}4&3\\3&4\end{pmatrix} .
+      $$
     - |
-      特征值：A 是$1$、$3$；B 是$2$、$-2$，原点是鞍点（saddle point），不稳定；C 是$0$、$4$，有一个简正频率为零，沿$x=-y$方向势能不变；D 是$1$、$7$。
+      求出各个黑塞矩阵的特征值：
+
+      - A 的是 1 和 3，都为正。
+      - B 的是 2 和 −2。原点是鞍点（saddle point），平衡不稳定。
+      - C 的是 0 和 4。有一个简正频率是零，沿${x=-y}$的方向势能不变。
+      - D 的是 1 和 7，都为正。
 
       答案是 A、D。
   solution: |
-    A、D。黑塞矩阵的特征值：A 为$1,3$；B 为$2,-2$；C 为$0,4$；D 为$1,7$。
+    选 A、D。$\omega^2$是黑塞矩阵的特征值：A 是 1 和 3，B 是 2 和 −2，C 是 0 和 4，D 是 1 和 7。
+
+    C 的势能是$(x+y)^2$，沿${x=-y}$是一条平底的沟，质点在沟里不受力，所以有一个频率是零。
 
 - id: p3
   tier: medium
   statement: |
-    双摆的两根杆都长$l$，上面的摆球质量是$3m$，下面的是$m$，摆角都从竖直向下量起。求竖直平衡位置附近较高与较低两个简正频率之比。
+    双摆的两根轻杆都长$l$，上面的摆球质量是$3m$，下面的是$m$，摆角都从竖直向下量起。
+
+    求竖直平衡位置附近，较高与较低两个简正频率之比。写成准确值，或保留三位有效数字。
   answer:
     type: number
     value: sqrt(3)
+  tolerance: { rel: 5.0e-3 }
   hints:
     - |
       照例 1 的做法写出$T$、$V$两个矩阵，只是上面那个摆球的质量变了。
     - |
-      $T=ml^2\begin{pmatrix}4&1\\1&1\end{pmatrix}$，$V=mgl\begin{pmatrix}4&0\\0&1\end{pmatrix}$。
-    - |
-      动能是$\frac12(3m+m)l^2\dot\theta_1^2+\frac12ml^2\dot\theta_2^2+ml^2\cos(\theta_1-\theta_2)\dot\theta_1\dot\theta_2$，势能是$-4mgl\cos\theta_1-mgl\cos\theta_2$，展开到二阶得到上面的$T$、$V$。记$\omega_0^2=\frac gl$，${\det(V-\omega^2T)=0}$约去$ml^2$：$(4\omega_0^2-4\omega^2)(\omega_0^2-\omega^2)-\omega^4=0$，即$4(\omega_0^2-\omega^2)^2=\omega^4$，$2(\omega_0^2-\omega^2)=\pm\omega^2$。
+      两个矩阵是
 
-      所以$\omega^2=\frac23\omega_0^2$或$2\omega_0^2$，两个频率之比是$\sqrt{2\big/\frac23}=\sqrt3\approx1.732$。答案填 `sqrt(3)`。
+      $$
+      T=ml^2\begin{pmatrix}4&1\\1&1\end{pmatrix},\qquad V=mgl\begin{pmatrix}4&0\\0&1\end{pmatrix} .
+      $$
+    - |
+      动能和势能分别是
+
+      $$
+      \begin{gathered}
+      \frac12(3m+m)l^2\dot\theta_1^2+\frac12ml^2\dot\theta_2^2+ml^2\cos(\theta_1-\theta_2)\dot\theta_1\dot\theta_2 ,\\
+      -4mgl\cos\theta_1-mgl\cos\theta_2 .
+      \end{gathered}
+      $$
+
+      展开到二阶，得到
+
+      $$
+      T=ml^2\begin{pmatrix}4&1\\1&1\end{pmatrix},\qquad V=mgl\begin{pmatrix}4&0\\0&1\end{pmatrix} .
+      $$
+
+      记${\omega_0^2=\frac gl}$。${\det(V-\omega^2T)=0}$约去公因子，得
+
+      $$
+      4(\omega_0^2-\omega^2)^2=\omega^4,\qquad 2(\omega_0^2-\omega^2)=\pm\omega^2 .
+      $$
+
+      所以$\omega^2$是$\frac23\omega_0^2$或$2\omega_0^2$。它们的比是 3，频率之比是$\sqrt3$，填 `sqrt(3)` 或 1.73。
   solution: |
-    $T=ml^2\begin{pmatrix}4&1\\1&1\end{pmatrix}$，$V=mgl\begin{pmatrix}4&0\\0&1\end{pmatrix}$，$\omega^2=\frac23\frac gl$、$2\frac gl$，比值$\sqrt3$。
+    两个矩阵是
+
+    $$
+    T=ml^2\begin{pmatrix}4&1\\1&1\end{pmatrix},\qquad V=mgl\begin{pmatrix}4&0\\0&1\end{pmatrix} .
+    $$
+
+    解出${\omega^2=\frac23\frac gl}$和$2\frac gl$，频率之比是${\sqrt3\approx1.73}$。
+
+    例 1 里两个摆球一样重，这个比是${1+\sqrt2\approx2.41}$。上面的球重了，两个频率就靠得近一些。
 
 - id: p4
   tier: medium
   statement: |
-    光滑的碗的内表面是$z=\frac{x^2+2y^2}{2R}$，$R=0.5\,\mathrm{m}$，$z$轴竖直向上，取$g=9.8\,\mathrm{m/s^2}$。小珠子在碗底附近做小振动，求较高的那个简正频率。
+    光滑的碗，内表面是${z=\frac{x^2+2y^2}{2R}}$，$z$轴竖直向上。其中${R=0.5\,\mathrm{m}}$，取${g=9.8\,\mathrm{m/s^2}}$。
+
+    小珠子在碗底附近做小振动。求较高的那个简正频率，保留三位有效数字。
   answer:
     type: number
     value: sqrt(2*9.8/0.5)
     unit: |
       $\mathrm{rad/s}$
+  tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      用$x$、$y$作广义坐标，$z$由约束定出。写出$L$以后只保留到二阶：动能里的$\dot z^2$是几阶小量？
+      用$x$、$y$作广义坐标，$z$由约束定出。写出$L$以后只保留到二阶。动能里的$\dot z^2$是几阶小量？
     - |
-      $\dot z=\frac{x\dot x+2y\dot y}{R}$，$\dot z^2$是四阶小量，舍掉。剩下$L_2=\frac12m(\dot x^2+\dot y^2)-\frac{mg}{2R}(x^2+2y^2)$。
-    - |
-      $L=\frac12m(\dot x^2+\dot y^2+\dot z^2)-mgz$，$\dot z^2=\frac{(x\dot x+2y\dot y)^2}{R^2}$是四阶小量，二阶近似下舍掉。$L_2$里$x$、$y$已经分开，两个简正坐标就是$x$、$y$，频率是$\sqrt{g/R}$和$\sqrt{2g/R}$。
+      ${\dot z=\frac{x\dot x+2y\dot y}{R}}$，所以$\dot z^2$是四阶小量，舍掉。剩下
 
-      较高的是$\sqrt{\frac{2\times9.8}{0.5}}=\sqrt{39.2}\approx6.261\,\mathrm{rad/s}$，填 `sqrt(2*9.8/0.5)` 或 `6.261`。
+      $$
+      L_2=\frac12m(\dot x^2+\dot y^2)-\frac{mg}{2R}(x^2+2y^2) .
+      $$
+    - |
+      ${L=\frac12m(\dot x^2+\dot y^2+\dot z^2)-mgz}$。由约束，
+
+      $$
+      \dot z^2=\frac{(x\dot x+2y\dot y)^2}{R^2} ,
+      $$
+
+      它是四阶小量，二阶近似下舍掉，剩下
+
+      $$
+      L_2=\frac12m(\dot x^2+\dot y^2)-\frac{mg}{2R}(x^2+2y^2) .
+      $$
+
+      两个坐标已经分开，简正坐标就正比于它们。频率是$\sqrt{g/R}$和$\sqrt{2g/R}$，较高的是
+
+      $$
+      \sqrt{\frac{2\times9.8}{0.5}}=\sqrt{39.2}\approx6.26\,\mathrm{rad/s} .
+      $$
+
+      填 6.26。
   solution: |
-    $\dot z^2$是四阶小量，$L_2=\frac12m(\dot x^2+\dot y^2)-\frac{mg}{2R}(x^2+2y^2)$，较高的频率$\sqrt{2g/R}=\sqrt{39.2}\approx6.261\,\mathrm{rad/s}$。
+    $\dot z^2$是四阶小量，${L_2=\frac12m(\dot x^2+\dot y^2)-\frac{mg}{2R}(x^2+2y^2)}$。较高的频率是${\sqrt{2g/R}=\sqrt{39.2}\approx6.26\,\mathrm{rad/s}}$。
+
+    碗沿$y$方向弯得更厉害，珠子沿这个方向来回得更快。
 
 - id: p5
   tier: hard
   statement: |
-    小振动的$T$正定、$V$正定，最低的简正频率是$\omega_1$。证明：对任何不为零的列向量$a$，$\frac{a\T Va}{a\T Ta}\ge\omega_1^2$，等号在$a$是最低的那个简正模时成立。再说明：给系统加一个约束（例如把某个坐标固定为零），最低的简正频率不会降低。
+    小振动的$T$、$V$都正定，最低的简正频率是$\omega_1$。
+
+    （1）证明：对任何不为零的列向量$a$，
+
+    $$
+    \frac{a\T Va}{a\T Ta}\ge\omega_1^2 ,
+    $$
+
+    等号在$a$是最低的那个简正模时成立。
+
+    （2）再说明：给系统加一个约束，最低的简正频率不会降低。设这个约束是完整、理想、定常的，在平衡位置也满足，例如把某个坐标固定为零。
   hints:
     - |
-      用讲解里的换元$\eta=A\Theta$：它满足$A\T TA=I$，$A\T VA$是以$\omega_k^2$为对角元的对角矩阵。令$a=Ac$。
+      用讲解里的换元${\eta=A\Theta}$。它满足${A\T TA=E}$，$E$是单位矩阵。$A\T VA$是对角矩阵，对角元是各个$\omega_k^2$。令${a=Ac}$。
     - |
-      $\frac{a\T Va}{a\T Ta}=\frac{\sum_k\omega_k^2c_k^2}{\sum_kc_k^2}$。加了约束以后的系统，它的最低频率平方也是这个比值的最小值，只是$a$只能在满足约束的那些向量里取。
-    - |
-      由讲解里的定理，$\eta=A\Theta$使$\dot\eta\T T\dot\eta=\dot\Theta\T\dot\Theta$、$\eta\T V\eta=\sum_k\omega_k^2\Theta_k^2$，即$A\T TA=I$，$A\T VA=\Omega$。$A$可逆，任何$a\neq0$都写成$a=Ac$，$c\neq0$，于是
+      （1）比值变成
 
       $$
-      \frac{a\T Va}{a\T Ta}=\frac{\sum_k\omega_k^2c_k^2}{\sum_kc_k^2}\ge\frac{\sum_k\omega_1^2c_k^2}{\sum_kc_k^2}=\omega_1^2 ,
+      \frac{a\T Va}{a\T Ta}=\frac{\sum_k\omega_k^2c_k^2}{\sum_kc_k^2} .
       $$
 
-      等号当且仅当$c$只在$\omega_k=\omega_1$的分量上不为零，即$a$是最低的简正模。
+      （2）加了约束的系统，最低频率的平方也是这个比值的最小值。只是$a$只能在满足约束的那些向量里取。
+    - |
+      （1）由讲解里的定理，换元${\eta=A\Theta}$使
 
-      加一个线性约束（比如$\eta_n=0$）以后，系统的坐标只在一个子空间（subspace）里取值，小振动的$T$、$V$就是原来的二次型（quadratic form）限制到这个子空间上，仍然正定。对新系统用上面的结论，它的最低频率平方是同一个比值在子空间上的最小值。在更小的集合上取最小值，结果不会更小，所以新的最低频率不低于$\omega_1$。例如把双摆上面的摆球固定住，剩下一个单摆，频率$\sqrt{g/l}$确实高于双摆的低频$\sqrt{(2-\sqrt2)g/l}$。
+      $$
+      \dot\eta\T T\dot\eta=\sum_k\dot\Theta_k^2,\qquad \eta\T V\eta=\sum_k\omega_k^2\Theta_k^2 .
+      $$
+
+      也就是说，$A\T TA$是单位矩阵，$A\T VA$是以$\omega_k^2$为对角元的对角矩阵。
+
+      换元是可逆的，所以任何不为零的$a$都能写成$Ac$，$c$也不为零。于是
+
+      $$
+      \frac{a\T Va}{a\T Ta}=\frac{\sum_k\omega_k^2c_k^2}{\sum_kc_k^2}\ge\frac{\sum_k\omega_1^2c_k^2}{\sum_kc_k^2}=\omega_1^2 .
+      $$
+
+      等号成立，当且仅当只有${\omega_k=\omega_1}$的那些$c_k$不为零，也就是$a$是最低的简正模。
+
+      （2）约束在平衡位置也满足。加了约束以后，系统照样可以静止在那里，平衡位置没有变。
+
+      约束写成${f(\eta)=0}$，近似是$\eta$的一个一次方程，于是$\eta$只能在一个子空间（subspace）里取值。约束弯曲时，$\eta$还会多出二阶的小量。势能的一次项在平衡位置是零，所以这点小量对动能、势能的影响都是三阶以上的，可以不管。
+
+      所以新系统的两个二次型（quadratic form），就是原来的两个限制到这个子空间上，仍然正定。
+
+      对新系统用（1）的结论。它的最低频率的平方，是同一个比值在子空间上的最小值，在新系统最低的简正模处取到。
+
+      子空间里的向量，原来的系统也都允许。在一部分向量里取最小值，不会比在全部向量里取的更小。所以新的最低频率不低于$\omega_1$。
+
+      拿例 1 的双摆验证。把上面的摆球固定住，只剩一个单摆，频率是$\sqrt{g/l}$。原来的低频是$\sqrt{(2-\sqrt2)g/l}$，约是它的 0.77 倍，确实更低。
   reference: |
-    取$A$使$A\T TA=I$、$A\T VA=\Omega$，$a=Ac$：$\frac{a\T Va}{a\T Ta}=\frac{\sum\omega_k^2c_k^2}{\sum c_k^2}\ge\omega_1^2$，等号当且仅当$a$为最低简正模。加约束后$T$、$V$限制到子空间，最低频率平方是同一比值在子空间上的最小值，不小于全空间的最小值。例：双摆固定上摆球后频率$\sqrt{g/l}>\sqrt{(2-\sqrt2)g/l}$。
+    取$A$使$A\T TA=E$、$A\T VA=\Omega$，$a=Ac$：$\frac{a\T Va}{a\T Ta}=\frac{\sum\omega_k^2c_k^2}{\sum c_k^2}\ge\omega_1^2$，等号当且仅当$a$为最低简正模。加约束后$T$、$V$限制到子空间（约束曲面在平衡位置的切空间；$V$的一阶导数为零，曲面的弯曲不影响二阶），最低频率平方是同一比值在子空间上的最小值，不小于全空间的最小值。例：双摆固定上摆球后频率$\sqrt{g/l}>\sqrt{(2-\sqrt2)g/l}$。
 
 - id: p6
   tier: hard
   statement: |
-    设$a^{(k)}$、$a^{(l)}$是两个简正模，$(V-\omega_k^2T)a^{(k)}=0$，$(V-\omega_l^2T)a^{(l)}=0$。（1）证明$\omega_k^2\neq\omega_l^2$时$a^{(k)\mathsf{T}}Ta^{(l)}=0$。
+    设$T$、$V$都正定。取两个简正模$a^{(k)}$、$a^{(l)}$，它们满足
 
-    （2）由此说明：初始位移$\eta(0)$（初速度为零）里第$k$个简正模的系数是$C_k=\frac{a^{(k)\mathsf{T}}T\eta(0)}{a^{(k)\mathsf{T}}Ta^{(k)}}$（设各频率互不相同）。
+    $$
+    (V-\omega_k^2T)a^{(k)}=0,\qquad (V-\omega_l^2T)a^{(l)}=0 .
+    $$
 
-    （3）例 1 的双摆从$\theta_1=\theta_0$、$\theta_2=0$静止释放，写出$\theta_1(t)$、$\theta_2(t)$。
+    （1）证明${\omega_k^2\neq\omega_l^2}$时${a^{(k)\mathsf{T}}Ta^{(l)}=0}$。
+
+    （2）设各频率互不相同。系统从初始位移$\eta(0)$静止释放，由（1）说明，运动里第$k$个简正模的系数是
+
+    $$
+    C_k=\frac{a^{(k)\mathsf{T}}T\eta(0)}{a^{(k)\mathsf{T}}Ta^{(k)}} .
+    $$
+
+    （3）例 1 的双摆从${\theta_1=\theta_0}$、${\theta_2=0}$静止释放，写出两个摆角怎样随时间变。
   hints:
     - |
-      两个方程分别左乘$a^{(l)\mathsf{T}}$和$a^{(k)\mathsf{T}}$，再相减，利用$T$、$V$对称。
+      （1）两个方程分别左乘$a^{(l)\mathsf{T}}$和$a^{(k)\mathsf{T}}$，再相减。利用$T$、$V$对称。
     - |
-      （2）初速度为零时$\eta(t)=\sum_kC_ka^{(k)}\cos\omega_kt$，在$t=0$处两边左乘$a^{(k)\mathsf{T}}T$。（3）例 1 的两个简正模是$(1,\sqrt2)$和$(1,-\sqrt2)$。
+      （2）初速度为零时，${\eta(t)=\sum_kC_ka^{(k)}\cos\omega_kt}$。在${t=0}$处，两边左乘$a^{(k)\mathsf{T}}T$。
+
+      （3）例 1 的两个简正模是$(1,\sqrt2)$和$(1,-\sqrt2)$。
     - |
-      （1）由$Va^{(k)}=\omega_k^2Ta^{(k)}$、$Va^{(l)}=\omega_l^2Ta^{(l)}$，分别左乘$a^{(l)\mathsf{T}}$、$a^{(k)\mathsf{T}}$：$a^{(l)\mathsf{T}}Va^{(k)}=\omega_k^2a^{(l)\mathsf{T}}Ta^{(k)}$，$a^{(k)\mathsf{T}}Va^{(l)}=\omega_l^2a^{(k)\mathsf{T}}Ta^{(l)}$。$V$、$T$对称，两式左边相等，$T$的两个式子也相等，相减得$(\omega_k^2-\omega_l^2)a^{(k)\mathsf{T}}Ta^{(l)}=0$，所以$a^{(k)\mathsf{T}}Ta^{(l)}=0$。
-
-      （2）初速度为零，每个简正坐标是$C_k\cos\omega_kt$，$\eta(0)=\sum_lC_la^{(l)}$。左乘$a^{(k)\mathsf{T}}T$，由（1）只剩$l=k$那一项：$a^{(k)\mathsf{T}}T\eta(0)=C_ka^{(k)\mathsf{T}}Ta^{(k)}$。
-
-      （3）$\eta(0)=(\theta_0,0)=C_1(1,\sqrt2)+C_2(1,-\sqrt2)$，由第二个分量$C_1=C_2$，再由第一个分量$C_1=C_2=\frac{\theta_0}{2}$（用（2）的公式算，结果相同）。记$\omega_\mp^2=(2\mp\sqrt2)\frac gl$，
+      （1）把两个方程写成${Va^{(k)}=\omega_k^2Ta^{(k)}}$和${Va^{(l)}=\omega_l^2Ta^{(l)}}$。前一个左乘$a^{(l)\mathsf{T}}$，后一个左乘$a^{(k)\mathsf{T}}$：
 
       $$
-      \theta_1=\frac{\theta_0}{2}\bigl(\cos\omega_-t+\cos\omega_+t\bigr),\qquad \theta_2=\frac{\theta_0}{\sqrt2}\bigl(\cos\omega_-t-\cos\omega_+t\bigr).
+      \begin{aligned}
+      a^{(l)\mathsf{T}}Va^{(k)}&=\omega_k^2\,a^{(l)\mathsf{T}}Ta^{(k)},\\
+      a^{(k)\mathsf{T}}Va^{(l)}&=\omega_l^2\,a^{(k)\mathsf{T}}Ta^{(l)} .
+      \end{aligned}
       $$
 
-      两个频率之比$\sqrt{(2+\sqrt2)/(2-\sqrt2)}=1+\sqrt2$不是有理数，这个运动永远不会精确地重复。
+      一个数等于它自己的转置，$V$又对称，所以两式的左边相等。$T$也对称，两式右边的$a^{(l)\mathsf{T}}Ta^{(k)}$和$a^{(k)\mathsf{T}}Ta^{(l)}$也相等。相减得
+
+      $$
+      (\omega_k^2-\omega_l^2)\,a^{(k)\mathsf{T}}Ta^{(l)}=0 .
+      $$
+
+      前一个因子不是零，所以${a^{(k)\mathsf{T}}Ta^{(l)}=0}$。
+
+      （2）运动是各个简正模的叠加。初速度为零，每个简正模都从最大位移出发，所以
+
+      $$
+      \eta(t)=\sum_lC_la^{(l)}\cos\omega_lt,\qquad \eta(0)=\sum_lC_la^{(l)} .
+      $$
+
+      后一式左乘$a^{(k)\mathsf{T}}T$。由（1），只剩${l=k}$的那一项：
+
+      $$
+      a^{(k)\mathsf{T}}T\eta(0)=C_k\,a^{(k)\mathsf{T}}Ta^{(k)} .
+      $$
+
+      $T$正定，右边的$a^{(k)\mathsf{T}}Ta^{(k)}$不是零，除过去就是要的式子。
+
+      （3）把初始位移拆开：
+
+      $$
+      (\theta_0,0)=C_1(1,\sqrt2)+C_2(1,-\sqrt2) .
+      $$
+
+      第二个分量给出${C_1=C_2}$，第一个分量给出${C_1+C_2=\theta_0}$。所以两个系数都是$\frac{\theta_0}{2}$。用（2）的公式算，结果相同。
+
+      低频、高频记作$\omega_-$、$\omega_+$，它们的平方是$(2\mp\sqrt2)\frac gl$。于是
+
+      $$
+      \begin{aligned}
+      \theta_1&=\frac{\theta_0}{2}\bigl(\cos\omega_-t+\cos\omega_+t\bigr),\\
+      \theta_2&=\frac{\theta_0}{\sqrt2}\bigl(\cos\omega_-t-\cos\omega_+t\bigr).
+      \end{aligned}
+      $$
+
+      两个频率之比是
+
+      $$
+      \frac{\omega_+}{\omega_-}=\sqrt{\frac{2+\sqrt2}{2-\sqrt2}}=1+\sqrt2 ,
+      $$
+
+      不是有理数。两个余弦不会再同时回到 1，所以这个运动永远不会精确地重复。
   reference: |
     （1）左乘相减并用对称性得$(\omega_k^2-\omega_l^2)a^{(k)\mathsf{T}}Ta^{(l)}=0$。（2）$\eta(0)=\sum C_la^{(l)}$，左乘$a^{(k)\mathsf{T}}T$只剩$l=k$项。（3）$C_1=C_2=\theta_0/2$，$\theta_1=\frac{\theta_0}{2}(\cos\omega_-t+\cos\omega_+t)$，$\theta_2=\frac{\theta_0}{\sqrt2}(\cos\omega_-t-\cos\omega_+t)$，$\omega_\mp^2=(2\mp\sqrt2)g/l$。
 
 - id: p7
   tier: thinking
   statement: |
-    小振动只把$L$展开到二阶。（1）质点在势能$V=\lambda x^4$的最低点附近来回运动，二阶近似给出什么？真实的运动又怎样？（2）一般的系统，振幅变大以后，三阶、四阶项会带来哪些二阶近似里没有的现象？
+    小振动只把$L$展开到二阶。
+
+    （1）质点在势能${V=\lambda x^4}$（${\lambda>0}$）的最低点附近来回运动，二阶近似给出什么？真实的运动又怎样？
+
+    （2）一般的系统，振幅变大以后，三阶、四阶项会带来哪些二阶近似里没有的现象？
   hints:
     - |
-      （1）$V=\lambda x^4$在$x=0$处的二阶导数是多少？[作用量-角变量](lesson:physics.analytical-mechanics.action-angle-variables)那一节算过四次方势的周期怎样随能量变（p4）。
+      （1）${V=\lambda x^4}$在${x=0}$处的二阶导数是多少？真实的周期和振幅有什么关系？
     - |
-      （2）想一想单摆：振幅大了周期怎样变？两个简正模之间还能互不相干吗？
-    - |
-      （1）$V''(0)=0$，二阶近似给出$L_2=\frac12m\dot x^2$，好像质点不受力、匀速跑开，频率为零。这不对：真实的运动是有界的来回振动，只是回复力$-4\lambda x^3$在小振幅时很弱。周期随振幅变（[作用量-角变量](lesson:physics.analytical-mechanics.action-angle-variables)那一节 p4：能量变成$16$倍，周期变成$\frac12$倍），振幅越小周期越长。二阶近似失效的原因是黑塞矩阵不正定，最低的那一阶不是二阶。
+      （1）设最远到${x=A}$。由能量守恒，把周期写成从中间到最远处的积分。再令${x=Au}$，看$A$出现在哪里。[作用量-角变量](lesson:physics.analytical-mechanics.action-angle-variables)第 4 题用另一种办法算过它的周期怎样随能量变。
 
-      （2）三阶以上的项让方程不再是线性的：频率随振幅变（单摆的周期随振幅变长），振动不再是严格的简谐运动，而且各个简正模不再相互独立，能量会在它们之间转移；频率之比接近整数比时（共振，resonance），转移尤其明显。著名的费米-帕斯塔-乌拉姆（Fermi–Pasta–Ulam）实验原本想看能量均分到所有简正模，结果却看到能量几乎周期性地回到最初的那个模，这个意外促成了对非线性波（nonlinear waves）的研究。
+      （2）想一想单摆：振幅大了，周期怎样变？两个简正模之间，还能互不相干吗？
+    - |
+      （1）${V''(0)=0}$，所以二阶近似是${L_2=\frac12m\dot x^2}$。照它说，质点不受力，一碰就匀速跑开，频率是零。
+
+      这不对。真实的势能往两边都升高，质点跑不远，在两个最远处之间来回。只是回复力$-4\lambda x^3$在$x$很小时特别弱。
+
+      设最远到${x=A}$。由能量守恒，${\frac12m\dot x^2=\lambda(A^4-x^4)}$。从中间走到最远处是四分之一个周期，所以周期是
+
+      $$
+      4\int_0^A\frac{\dd x}{\sqrt{\frac{2\lambda}m(A^4-x^4)}}=\frac4A\sqrt{\frac m{2\lambda}}\int_0^1\frac{\dd u}{\sqrt{1-u^4}} .
+      $$
+
+      最后一步令了${x=Au}$。后面的积分是一个和$A$无关的数，所以周期正比于$\frac1A$。振幅减半，周期加倍。振幅趋于零时，周期趋于无穷大，二阶近似的「频率是零」只说中了这一点。
+
+      用能量来说，$A^4$正比于能量。能量变成 16 倍，振幅变成 2 倍，周期变成一半，和[作用量-角变量](lesson:physics.analytical-mechanics.action-angle-variables)第 4 题一致。
+
+      二阶近似失效，是因为黑塞矩阵不正定。这里势能最低的不为零的项是四阶，不是二阶。
+
+      （2）三阶以上的项让方程不再是线性的，主要有三件事：
+
+      - 频率随振幅变。例如单摆的振幅越大，周期越长。
+      - 来回的运动不再是严格的简谐运动，位移不再是一条余弦曲线。
+      - 简正模不再互不相干，能量会在它们之间转移。几个频率之比接近整数比时，转移常常特别明显，这叫内共振（internal resonance）。它不靠外力，和外力推着振子的共振不是一回事。
+
+      最后一件事有个著名的例子，是 1950 年代的费米-帕斯塔-乌拉姆（Fermi–Pasta–Ulam）实验。他们用计算机模拟一串用弹簧连起来的质点，弹簧稍稍带一点非线性。开始时，能量全在最低的一个简正模里。
+
+      他们原以为，能量会慢慢均分到所有的简正模。结果只有前几个模分到能量，过了一段时间，能量又几乎全部回到最初的那个模。这个意外，后来促成了对非线性波（nonlinear waves）的研究。
   reference: |
-    （1）$V''(0)=0$，二阶近似给出自由运动、频率为零，是错的；真实运动有界振动，周期随振幅变小而变长（$T\propto E^{-1/4}$），二阶近似失效因为最低非零阶是四阶。（2）高阶项使方程非线性：频率依赖振幅，简正模之间耦合、交换能量，接近共振时明显（费米-帕斯塔-乌拉姆实验）。
+    （1）$V''(0)=0$，二阶近似给出自由运动、频率为零，是错的；真实运动有界振动，周期随振幅变小而变长（$T=\frac4A\sqrt{\frac m{2\lambda}}\int_0^1\frac{\dd u}{\sqrt{1-u^4}}\approx\frac{3.71}A\sqrt{\frac m\lambda}$，$T\propto E^{-1/4}$），二阶近似失效因为最低非零阶是四阶。（2）高阶项使方程非线性：频率依赖振幅，简正模之间耦合、交换能量，接近共振时明显（费米-帕斯塔-乌拉姆实验）。
 
 - id: p8
   tier: thinking
   statement: |
-    球面摆（spherical pendulum）的摆球被约束在以悬点为中心的球面上，它在最低点附近有两个相等的简正频率。这时简正模、简正坐标还唯一吗？摆球沿小圆周匀速转动的运动，是哪两个简正模叠加出来的？频率相等（简并，degeneracy）和系统的对称性有什么关系？
+    球面摆（spherical pendulum）的摆球被约束在以悬点为中心的球面上。它在最低点附近有两个相等的简正频率。
+
+    （1）这时简正模、简正坐标还唯一吗？
+
+    （2）摆球沿小圆周匀速转动的运动，是哪两个简正模叠加出来的？
+
+    （3）频率相等叫简并（degeneracy）。它和系统的对称性有什么关系？
   hints:
     - |
-      用摆球的水平位移$x$、$y$作坐标，二阶近似下$L_2=\frac12m(\dot x^2+\dot y^2)-\frac{mg}{2l}(x^2+y^2)$。
-    - |
-      $T$、$V$都正比于单位矩阵，任何方向的$a$都满足$(V-\omega^2T)a=0$。圆周运动是$x=A\cos\omega t$、$y=A\sin\omega t$。
-    - |
-      二阶近似下$T=mI$，$V=\frac{mg}{l}I$，$\det(V-\omega^2T)=0$有二重根$\omega^2=\frac gl$。这时任何水平方向的往复摆动都是简正模，简正坐标可以取任意一对互相垂直的方向，不再唯一；讲解里的定理仍然成立，只是第二步的谱定理在特征值相同时，特征向量（eigenvector）可以在那个特征子空间（eigenspace）里任意选正交的一组。
+      用摆球的水平位移$x$、$y$作坐标，摆长是$l$。二阶近似下，
 
-      圆周运动$x=A\cos\omega t$、$y=A\sin\omega t$，是沿$x$和沿$y$两个往复摆动以相同的振幅、相差四分之一周期叠加出来的。
+      $$
+      L_2=\frac12m(\dot x^2+\dot y^2)-\frac{mg}{2l}(x^2+y^2) .
+      $$
+    - |
+      （1）$T$、$V$都是单位矩阵的倍数。哪些$a$满足${(V-\omega^2T)a=0}$？
 
-      简并来自对称性：势能和动能在绕竖直轴转动下不变，把一个简正模转一个角度，得到的还是简正模，频率当然相同。对称性被破坏（比如碗的截面变成椭圆，或在一个方向上加一根弹簧），简并就消失，频率分开，简正模的方向被定下来。量子力学（quantum mechanics）里能级（energy level）的简并同样来自对称性。
+      （2）圆周运动是${x=A\cos\omega t}$、${y=A\sin\omega t}$。
+
+      （3）把整个系统绕竖直轴转一个角度，$L$变不变？一个简正模会变成什么？
+    - |
+      （1）不唯一。二阶近似下，两个矩阵都是单位矩阵的倍数，倍数分别是$m$和$\frac{mg}{l}$。${\det(V-\omega^2T)=0}$有二重根${\omega^2=\frac gl}$。
+
+      这时${V-\omega^2T}$是零矩阵，任何$a$都满足${(V-\omega^2T)a=0}$。所以沿任何水平方向的往复摆动都是简正模。简正坐标可以取任意一对互相垂直的水平方向，每个方向的位移乘上$\sqrt m$就是。
+
+      讲解里的定理仍然成立，它只说这样的坐标存在，没有说只有一组。证明的第二步用了谱定理。特征值相同时，特征向量（eigenvector）可以在那个特征空间（eigenspace）里任选正交的一组。
+
+      （2）圆周运动是${x=A\cos\omega t}$、${y=A\sin\omega t}$。它是沿$x$和沿$y$的两个往复摆动，振幅相同，时间上错开四分之一个周期。反着转的圆周运动也是这两个，只是错开的方向相反。
+
+      换另外一对互相垂直的方向，照样拆得开，这也是「不唯一」。
+
+      注意匀速圆周运动本身不是简正模：$x$和$y$的比值一直在变。
+
+      （3）这里的简并来自对称性。把整个系统绕竖直轴转一个角度，动能和势能都不变。所以一个简正模转过去以后，还是简正模，频率也相同。往复摆动的方向转$90^\circ$，得到的是另一个独立的简正模，两个频率就必然相等。
+
+      对称性被破坏，简并一般就消失。例如把球面换成截面是椭圆的碗，或者在一个水平方向上加一根弹簧。两个频率就分开了，简正模的方向也随之定下来。第 4 题的碗就是这样。
+
+      量子力学（quantum mechanics）里能级（energy level）的简并，也常常来自对称性。
   reference: |
-    二阶近似$T=mI$、$V=\frac{mg}{l}I$，$\omega^2=g/l$二重根；任何水平方向的往复摆动都是简正模，简正坐标可取任意正交方向，不唯一（谱定理在重特征值处特征向量可任选）。圆周运动是两垂直方向等幅、相差四分之一周期的往复摆动的叠加。简并源于绕竖直轴的转动对称；对称破缺则频率分裂、方向确定。
+    二阶近似$T=mE$、$V=\frac{mg}{l}E$，$\omega^2=g/l$二重根；任何水平方向的往复摆动都是简正模，简正坐标可取任意正交方向，不唯一（谱定理在重特征值处特征向量可任选）。圆周运动是两垂直方向等幅、相差四分之一周期的往复摆动的叠加。简并源于绕竖直轴的转动对称；对称破缺则频率分裂、方向确定。

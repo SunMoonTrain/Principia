@@ -27,7 +27,7 @@
     <path d="M 380 89.5 L 376.5 97 L 383.5 97 Z" stroke-width="1" />
     <path d="M 380 117.2 L 376.5 109.7 L 383.5 109.7 Z" stroke-width="1" />
   </g>
-  <text x="388" y="106" style="fill: var(--good, #059669)"><tspan font-style="italic">εη</tspan>(<tspan font-style="italic">t</tspan>)</text>
+  <text x="380" y="80" text-anchor="middle" style="fill: var(--good, #059669)"><tspan font-style="italic">εη</tspan>(<tspan font-style="italic">t</tspan>)</text>
   <!-- 端点 -->
   <g stroke="currentColor" stroke-width="1.5" style="fill: var(--bg, #ffffff)">
     <circle cx="110" cy="200" r="6" />

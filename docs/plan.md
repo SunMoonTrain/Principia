@@ -3320,6 +3320,10 @@ math.analysis.completeness:
     - 相平面：p 取负时焦点的转向不变，变的是往里还是往外；非线性方程组：线性化为什么可信，原来给的理由鞍点就是反例；混沌：初值敏感的距离不能一直按指数长。
     - 前置：`phase-plane-linear`加`autonomous-equations`，`chaos`加`lyapunov-stability`，`nonlinear-oscillators`去掉随之多余的`substitution`。术语简介改了 6 条。
     - 换题时最该先换的是`matrix-exponential`第 4 题：把系数拿错也得同一个数，会判对。
+  - 第三十九轮（2026-12-24）：分析力学 3 节（am03）、数学分析 3 节（an03），都改了、复核通过。改掉重要的错 7 条、小问题 35 条，复核又找到 11 条（没有重要的）；标准答案没有改动。换题单子 16 条，在各组报告里。同一批的 am04、an02 撞了每周限额，断在修订收尾、复核开头，另起会话接着做。
+    - 哈密顿原理的定义没写条件，有摩擦时不成立；惯量张量说主轴都是转动惯量取极值的方向，中间那根不是；小振动说动能总是正定的，球面摆的两个角在最低点是例外。
+    - 函数的连续：「不连续的点就是间断点」和微积分的定义对不上，写清两者范围差在哪里。二分法漏了两端异号。
+    - 术语简介改了 3 条。新加锚点`thm-continuity-arithmetic`、`thm-stationary-lagrange`、`def-equilibrium-position`。
 - 批次 31、32（2026-12-23 你定的范围，两批同时写）：
   - 批次 31：量子力学剩下的 27 节、热学剩下的 3 节；批次 32：微分几何剩下的 15 节、广义相对论剩下的 18 节。四份决定稿在 `docs/decisions/batch-31-*.md`、`batch-32-*.md`，各由没参与起草的会话核过一遍，共改了 74 处；你当天都照推荐批了。
   - 新建八节（写成 `written` 以后撤不回），全站 726 节：量子力学 `composite-systems`「两个系统合起来」、`bloch-electrons`「能带中的电子与有效质量」、`spin-orbit-coupling`「自旋-轨道耦合」，热学 `white-dwarfs`「白矮星与钱德拉塞卡极限」，微分几何 `tensor-covariant-derivative`「张量的协变导数」、`integration-on-manifolds`「定向与流形上的积分」，广义相对论 `gravitational-wave-sources`「引力波的产生与双星并合」、`gravitational-lensing`「引力透镜」。批次 31 变成 34 节、8 波，批次 32 变成 37 节、14 波。

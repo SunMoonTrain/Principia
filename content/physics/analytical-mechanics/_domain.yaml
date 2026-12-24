@@ -249,7 +249,7 @@ glossary:
     en: |
       Hamilton's principle
     brief: |
-      在两端固定的路径中，真实运动使作用量取驻值（$\delta S=0$），与拉格朗日方程等价。
+      受完整的理想约束、主动力保守时，在两端固定的路径中，真实运动使作用量取驻值（$\delta S=0$），与拉格朗日方程等价。
     definedIn: physics.analytical-mechanics.hamiltons-principle
     anchor: def-hamiltons-principle
   - id: physics.analytical-mechanics.continuous-symmetry
@@ -447,7 +447,7 @@ glossary:
     en: |
       normal coordinates
     brief: |
-      使小振动的拉格朗日量变成$\frac12\sum_k(\dot\Theta_k^2-\omega_k^2\Theta_k^2)$的坐标$\Theta_k$，每个各自做简谐运动。
+      使小振动的拉格朗日量变成$\frac12\sum_k(\dot\Theta_k^2-\omega_k^2\Theta_k^2)$的坐标$\Theta_k$。各个$\omega_k^2>0$时，每个各自做简谐运动。
     definedIn: physics.analytical-mechanics.small-oscillations
     anchor: def-normal-coordinates
   - id: physics.analytical-mechanics.rotation-matrix

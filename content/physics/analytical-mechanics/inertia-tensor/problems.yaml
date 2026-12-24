@@ -1,7 +1,7 @@
 - id: p1
   tier: easy
   statement: |
-    以惯量主轴为体坐标轴，刚体的主转动惯量是$I_1=1$、$I_2=2$、$I_3=3$（单位$\mathrm{kg\cdot m^2}$），某时刻角速度的体分量是$\omega'=(1,1,1)\T\,\mathrm{rad/s}$。求这时的转动动能。
+    以惯量主轴为体坐标轴。刚体的主转动惯量$I_1,I_2,I_3$依次是 1、2、3，单位都是$\mathrm{kg\cdot m^2}$。某时刻角速度的体分量是${\omega'=(1,1,1)\T\,\mathrm{rad/s}}$。求这时的转动动能。
   answer:
     type: number
     value: 3
@@ -9,18 +9,22 @@
       $\mathrm{J}$
   hints:
     - |
-      在主轴坐标下，惯性张量是对角矩阵，$T=\frac12\boldsymbol{\omega}\T I\boldsymbol{\omega}$只剩平方项。
+      在主轴坐标下，惯性张量是对角矩阵，${T=\frac12\boldsymbol{\omega}\T I\boldsymbol{\omega}}$里只剩平方项。
     - |
-      $T=\frac12\bigl(I_1(\omega'_1)^2+I_2(\omega'_2)^2+I_3(\omega'_3)^2\bigr)$。
+      ${T=\frac12\bigl(I_1(\omega'_1)^2+I_2(\omega'_2)^2+I_3(\omega'_3)^2\bigr)}$。
     - |
-      $T=\frac12(1+2+3)=3\,\mathrm{J}$。顺便看一下：$\vb{L}$的体分量是$(1,2,3)\T$，和$\omega'=(1,1,1)\T$不平行。
+      ${T=\frac12(1+2+3)=3\,\mathrm{J}}$，填 3。
+
+      顺便看一下角动量。$\vb{L}$的体分量是$(1,2,3)\T$，和$(1,1,1)\T$不平行。
   solution: |
-    $T=\frac12(1\cdot1^2+2\cdot1^2+3\cdot1^2)=3\,\mathrm{J}$。
+    只剩平方项，${T=\frac12(1\cdot1^2+2\cdot1^2+3\cdot1^2)=3\,\mathrm{J}}$。
+
+    三个分量的角速度一样大，贡献的动能却不一样：绕哪根主轴的转动惯量大，哪一份就大。
 
 - id: p2
   tier: easy
   statement: |
-    质量$M$、边长$a\ne b$的均匀矩形薄板，取板的中心为$O$，两条坐标轴平行于两边，第三条垂直于板。关于它对$O$的惯性张量，下面哪些说法对？
+    均匀的矩形薄板，质量是$M$，两条边长$a$、$b$不相等。取板的中心为$O$，两条坐标轴平行于两边，第三条垂直于板。关于它对$O$的惯性张量，下面哪些说法对？
   answer:
     type: choice
     multiple: true
@@ -36,122 +40,325 @@
     value: [1, 2]
   hints:
     - |
-      板关于三个坐标平面都镜面对称，用讲解里镜面对称的定理。薄板上所有点的$z=0$。
+      板关于三个坐标平面都镜面对称，可以用讲解里镜面对称的定理。薄板上所有点都有${z=0}$。
     - |
-      $I_{11}=\sum m_iy_i^2$，$I_{22}=\sum m_ix_i^2$，$I_{33}=\sum m_i(x_i^2+y_i^2)$。C、D 要看$I_{11}$和$I_{22}$是否相等。
+      三个对角元是
+
+      $$
+      I_{11}=\sum_im_iy_i^2,\qquad I_{22}=\sum_im_ix_i^2,\qquad I_{33}=\sum_im_i(x_i^2+y_i^2) .
+      $$
+
+      C、D 要看$I_{11}$和$I_{22}$是否相等。
     - |
-      A 对：三个坐标平面都是对称面，三根坐标轴都是主轴，惯量积为零。B 对：$z_i=0$，三个对角元按提示 2 写出来，正好$I_{33}=I_{11}+I_{22}$。C 错：$I_{11}=\frac{Mb^2}{12}\ne I_{22}=\frac{Ma^2}{12}$（设边长$a$沿$x$轴），板面里只有两根坐标轴是主轴。D 错：沿对角线$\boldsymbol{\omega}\propto(a,b,0)\T$，$\vb{L}\propto\bigl(\frac{b^2}{12}a,\frac{a^2}{12}b,0\bigr)\T\propto(b,a,0)\T$，$a\ne b$时不沿对角线。
+      A 对：三个坐标平面都是对称面，所以三根坐标轴都是主轴，惯量积是零。
+
+      B 对：薄板上${z=0}$，把三个对角元按定义写出来，$I_{33}$正好是另外两个的和。
+
+      C 错：让长$a$的边沿$x$轴。这时${I_{11}=\frac{Mb^2}{12}}$，${I_{22}=\frac{Ma^2}{12}}$，两者不相等。所以板面里只有两根坐标轴是主轴。
+
+      D 错：沿对角线转动时，$\boldsymbol{\omega}$正比于$(a,b,0)\T$。$\vb{L}$就正比于$(ab^2,a^2b,0)\T$，也就是正比于$(b,a,0)\T$。$a$、$b$不相等，它不沿这条对角线。
 
       答案是 A、B。
   solution: |
-    A、B。三个坐标平面都是对称面；薄板$z=0$给出$I_{33}=I_{11}+I_{22}$；$I_{11}\ne I_{22}$，所以板面里只有两根坐标轴是主轴，绕对角线转动时$\vb{L}\propto(b,a,0)\T$不沿对角线。
+    选 A、B。
+
+    三个坐标平面都是对称面，所以惯量积是零。薄板上${z=0}$，所以${I_{33}=I_{11}+I_{22}}$。
+
+    $I_{11}$和$I_{22}$不相等，所以板面里只有两根坐标轴是主轴。对角线不是主轴，绕它转动时，$\vb{L}$正比于$(b,a,0)\T$，偏到对角线外面去了。
 
 - id: p3
   tier: medium
   statement: |
-    用例 1 的结果，求质量$M$、棱长$a$的均匀立方体绕一条面对角线（face diagonal）转动时的转动惯量，这条面对角线从顶点$O$出发。答案以$Ma^2$为单位。
+    均匀的立方体，质量是$M$，棱长是$a$。它绕一条面对角线（face diagonal）转动，这条面对角线从顶点$O$出发。
+
+    用例 1 的结果，求它绕这根轴的转动惯量，以$Ma^2$为单位。填分数，或保留三位有效数字。
   answer:
     type: number
     value: 5/12
+    unit: |
+      $Ma^2$
+  tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      对过$O$、方向为单位矢量$\vb{n}$的轴，转动惯量是$\vb{n}\T I^O\vb{n}$。从$O$出发的面对角线方向是$\vb{n}=\frac{1}{\sqrt2}(1,1,0)\T$。
+      过$O$、方向是单位矢量$\vb{n}$的轴，转动惯量是$\vb{n}\T I^O\vb{n}$。从$O$出发的一条面对角线，方向是${\vb{n}=\frac{1}{\sqrt2}(1,1,0)\T}$。
     - |
-      $\vb{n}\T I^O\vb{n}=\frac12\bigl(I_{11}+I_{22}+2I_{12}\bigr)$。也可以用平行轴定理从中心算起。
+      乘开得
+
+      $$
+      \vb{n}\T I^O\vb{n}=\frac12\bigl(I_{11}+I_{22}+2I_{12}\bigr) .
+      $$
+
+      也可以用平行轴定理，从中心算起。
     - |
-      $\vb{n}\T I^O\vb{n}=\frac12Ma^2\bigl(\frac23+\frac23-\frac12\bigr)=\frac{5}{12}Ma^2$。用平行轴定理检验：对中心是$\frac16Ma^2$，质心到这根轴的距离平方是$|\vb{d}|^2-(\vb{n}\cdot\vb{d})^2=\frac34a^2-\frac12a^2=\frac14a^2$，$\frac16+\frac14=\frac5{12}$。答案填 `5/12`。
+      代入例 1 的数：
+
+      $$
+      \vb{n}\T I^O\vb{n}=\frac12Ma^2\Bigl(\frac23+\frac23-\frac12\Bigr)=\frac{5}{12}Ma^2 .
+      $$
+
+      用平行轴定理检验。对过中心的平行轴，转动惯量是$\frac16Ma^2$。质心到这根轴的距离的平方是
+
+      $$
+      |\vb{d}|^2-(\vb{n}\cdot\vb{d})^2=\frac34a^2-\frac12a^2=\frac14a^2 .
+      $$
+
+      ${\frac16+\frac14=\frac5{12}}$，对得上。填 `5/12` 或 0.417。
   solution: |
-    $\vb{n}\T I^O\vb{n}=\frac12Ma^2(\frac23+\frac23-\frac12)=\frac5{12}Ma^2$。
+    取${\vb{n}=\frac{1}{\sqrt2}(1,1,0)\T}$，
+
+    $$
+    \vb{n}\T I^O\vb{n}=\frac12Ma^2\Bigl(\frac23+\frac23-\frac12\Bigr)=\frac5{12}Ma^2\approx0.417Ma^2 .
+    $$
+
+    它比绕棱转的$\frac23Ma^2$小，因为面对角线离中心更近。
 
 - id: p4
   tier: medium
   statement: |
-    质量$2\,\mathrm{kg}$、半径$0.3\,\mathrm{m}$的均匀薄圆盘装在过盘心的轴上，装歪了：轴和盘的对称轴成${\gamma=0.01\,\mathrm{rad}}$的角。轴以$\omega=20\,\mathrm{rad/s}$匀速转动，求轴承需要提供的力矩的大小。薄圆盘对盘心的主转动惯量：对称轴方向是$\frac12MR^2$，盘面里任何方向都是$\frac14MR^2$。
+    质量$2\,\mathrm{kg}$、半径$0.3\,\mathrm{m}$的均匀薄圆盘装在过盘心的轴上，装歪了：轴和盘的对称轴成${\gamma=0.01\,\mathrm{rad}}$的角。轴以${\omega=20\,\mathrm{rad/s}}$匀速转动。
+
+    薄圆盘对盘心的主转动惯量，沿对称轴是$\frac12MR^2$，盘面里任何方向都是$\frac14MR^2$。求轴承需要提供的力矩的大小，保留三位有效数字。
   answer:
     type: number
     value: 2*0.3^2/8*20^2*sin(0.02)
     unit: |
       $\mathrm{N\cdot m}$
+  tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      在主轴坐标下写$\boldsymbol{\omega}$：取对称轴为$3'$轴，轴的方向在$1'3'$平面里，$\boldsymbol{\omega}=\omega(\sin\gamma,0,\cos\gamma)$。
+      在主轴坐标下写$\boldsymbol{\omega}$。取对称轴为$3'$轴，让转轴落在$1'3'$平面里，则体分量是${\omega'=\omega(\sin\gamma,0,\cos\gamma)\T}$。
     - |
-      和例 2 一样，$\boldsymbol{\omega}$不变时力矩是$\boldsymbol{\omega}\times\vb{L}$，大小是$\omega$乘$\vb{L}$垂直于$\boldsymbol{\omega}$的部分。
+      和例 2 一样，$\boldsymbol{\omega}$不变时，力矩是$\boldsymbol{\omega}\times\vb{L}$。它的大小，是$\omega$乘$\vb{L}$垂直于$\boldsymbol{\omega}$的那一部分。
     - |
-      $\vb{L}=\omega\bigl(\frac14MR^2\sin\gamma,\,0,\,\frac12MR^2\cos\gamma\bigr)$。$|\boldsymbol{\omega}\times\vb{L}|=\omega^2\bigl|\sin\gamma\cdot\frac12MR^2\cos\gamma-\cos\gamma\cdot\frac14MR^2\sin\gamma\bigr|=\frac{MR^2}{8}\omega^2\sin2\gamma$。代入数字：$\frac{2\times0.09}{8}\times400\times\sin0.02\approx0.180\,\mathrm{N\cdot m}$。答案填 `2*0.3^2/8*20^2*sin(0.02)` 或 `0.18`。
+      $\vb{L}$的体分量是
+
+      $$
+      \omega\Bigl(\frac14MR^2\sin\gamma,\ 0,\ \frac12MR^2\cos\gamma\Bigr)\T .
+      $$
+
+      和$\boldsymbol{\omega}$叉乘，只剩一个分量，大小是
+
+      $$
+      |\boldsymbol{\omega}\times\vb{L}|=\omega^2\sin\gamma\cos\gamma\Bigl(\frac12MR^2-\frac14MR^2\Bigr)=\frac{MR^2}{8}\omega^2\sin2\gamma .
+      $$
+
+      代入数字：
+
+      $$
+      \frac{2\times0.09}{8}\times400\times\sin0.02\approx0.180\,\mathrm{N\cdot m} .
+      $$
+
+      填 0.180。
   solution: |
-    $|\boldsymbol{\tau}|=(I_3-I_1)\omega^2\sin\gamma\cos\gamma=\frac{MR^2}{8}\omega^2\sin2\gamma\approx0.180\,\mathrm{N\cdot m}$。
+    沿对称轴、沿盘面的主转动惯量记作$I_3$、$I_1$，则
+
+    $$
+    |\boldsymbol{\tau}|=(I_3-I_1)\omega^2\sin\gamma\cos\gamma=\frac{MR^2}{8}\omega^2\sin2\gamma\approx0.180\,\mathrm{N\cdot m} .
+    $$
+
+    只歪了半度多，转得也不快，力矩还很小。它正比于$\omega^2$，转速变为原来的 10 倍，力矩就是原来的 100 倍。
 
 - id: p5
   tier: hard
   statement: |
-    设$I_1,I_2,I_3$是刚体对某点的主转动惯量。（1）证明$I_1+I_2\ge I_3$，另外两个轮换的不等式也成立。（2）等号什么时候成立？（3）能不能找到一个刚体，它对某点的主转动惯量是$1$、$2$、$4$？
+    设$I_1,I_2,I_3$是刚体对某点的主转动惯量。
+
+    （1）证明${I_1+I_2\ge I_3}$，另外两个轮换的不等式也成立。
+
+    （2）（1）里的等号什么时候成立？
+
+    （3）能不能找到一个刚体，它对某点的主转动惯量是$1$、$2$、$4$？
   hints:
     - |
-      取惯量主轴为坐标轴，三个主转动惯量都按定义写成$\sum m_i(\cdots)$。
+      取惯量主轴为坐标轴，把三个主转动惯量都按定义写成对各质点求和。
     - |
-      $I_1=\sum m_i(y_i^2+z_i^2)$，$I_2=\sum m_i(x_i^2+z_i^2)$，$I_3=\sum m_i(x_i^2+y_i^2)$。
+      三个主转动惯量是
+
+      $$
+      I_1=\sum_im_i(y_i^2+z_i^2),\quad I_2=\sum_im_i(x_i^2+z_i^2),\quad I_3=\sum_im_i(x_i^2+y_i^2) .
+      $$
+
+      把前两个加起来，和第三个比。
     - |
-      （1）在主轴坐标下惯量积为零，对角元就是主转动惯量，$I_1+I_2-I_3=2\sum_im_iz_i^2\ge0$；同理$I_2+I_3-I_1=2\sum m_ix_i^2\ge0$，$I_3+I_1-I_2=2\sum m_iy_i^2\ge0$。
+      （1）取惯量主轴为坐标轴，对角元就是主转动惯量：
 
-      （2）$I_1+I_2=I_3$当且仅当所有质点的$z_i=0$，即刚体是垂直于$3'$轴、过参考点的薄板，这时的等式就是薄板的垂直轴定理（perpendicular axis theorem）。
+      $$
+      I_1=\sum_im_i(y_i^2+z_i^2),\quad I_2=\sum_im_i(x_i^2+z_i^2),\quad I_3=\sum_im_i(x_i^2+y_i^2) .
+      $$
 
-      （3）不能：$1+2<4$，违反（1）。三个主转动惯量必须能当三角形的三条边（允许退化）。
+      相加相减，
+
+      $$
+      I_1+I_2-I_3=2\sum_im_iz_i^2\ge0 .
+      $$
+
+      另外两个同理：
+
+      $$
+      I_2+I_3-I_1=2\sum_im_ix_i^2\ge0,\qquad I_3+I_1-I_2=2\sum_im_iy_i^2\ge0 .
+      $$
+
+      （2）${I_1+I_2=I_3}$，当且仅当$\sum_im_iz_i^2$是零，也就是每个质点的$z_i$都是零。这时刚体是过参考点、垂直于$3'$轴的薄板。这个等式就是薄板的垂直轴定理（perpendicular axis theorem）。
+
+      另外两个等号也一样，刚体要是垂直于$1'$轴、$2'$轴的薄板。
+
+      （3）不能。${1+2<4}$，违反（1）。
+
+      三个主转动惯量必须能当一个三角形的三条边，压扁成一条线段的三角形也算。转动惯量不能随便给，就是因为三个数用的是同一批质点。
   reference: |
     主轴坐标下$I_1+I_2-I_3=2\sum m_iz_i^2\ge0$，其余轮换同理。等号当且仅当所有质点在过参考点、垂直于$3'$轴的平面里（薄板，垂直轴定理）。$(1,2,4)$不满足$1+2\ge4$，不可能。
 
 - id: p6
   tier: hard
   statement: |
-    设刚体有一根过$O$的$n$次对称轴，取它为$z$轴：绕$z$轴转$\alpha=\frac{2\pi}{n}$，质量分布不变。（1）证明对$O$的惯性张量满足$SIS\T=I$，$S=R_z(\alpha)$。（2）设$n\ge3$，证明$z$轴是惯量主轴，并且另外两个主转动惯量相等。（3）$n=2$时结论还对吗？
+    设刚体有一根过$O$的$n$次对称轴，${n\ge2}$。取它为$z$轴，绕它转${\alpha=\frac{2\pi}{n}}$，质量分布不变。
+
+    （1）记这个转动的转动矩阵为${S=R_z(\alpha)}$。证明对$O$的惯性张量满足${SIS\T=I}$。
+
+    （2）设${n\ge3}$，证明$z$轴是惯量主轴，并且另外两个主转动惯量相等。
+
+    （3）${n=2}$时，（2）的两个结论还对吗？
   hints:
     - |
-      （1）把每个质点$\vb{r}_i$换成$S\vb{r}_i$，质量分布不变，所以按定义算出的$I$也不变；把$I_{jk}$写成矩阵$\sum m_i(r_i^2E-\vb{r}_i\vb{r}_i\T)$（$E$是单位矩阵）。
+      （1）把每个质点从$\vb{r}_i$换到$S\vb{r}_i$，质量分布不变，所以按定义算出的$I$也不变。先把$I_{jk}$写成矩阵：${I=\sum_im_i(r_i^2E-\vb{r}_i\vb{r}_i\T)}$，$E$是单位矩阵。
     - |
-      （2）由$SI=IS$，$S(I\vb{e}_3)=I\vb{e}_3$：$I\vb{e}_3$被$S$保持不动。再看左上角的$2\times2$块$B$，它和平面转动$\begin{pmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{pmatrix}$可以交换。
+      （2）由${SI=IS}$，得${S(I\vb{e}_3)=I\vb{e}_3}$。绕$z$轴转过去，哪些矢量才不动？
+
+      再看左上角的$2\times2$块$B$，它和平面转动$\begin{pmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{pmatrix}$可以交换。
+
+      （3）看${\sin\alpha}$是不是零。
     - |
-      （1）$I=\sum_im_i(r_i^2E-\vb{r}_i\vb{r}_i\T)$。转过以后的质点在$S\vb{r}_i$，算出的是$\sum m_i(r_i^2E-S\vb{r}_i\vb{r}_i\T S\T)=SIS\T$；质量分布不变，它就是$I$。
+      （1）写成矩阵，${I=\sum_im_i(r_i^2E-\vb{r}_i\vb{r}_i\T)}$，$E$是单位矩阵。转过以后，质点在$S\vb{r}_i$，到$O$的距离不变。这时算出的惯性张量是
 
-      （2）$SIS\T=I$即$SI=IS$，所以$S(I\vb{e}_3)=IS\vb{e}_3=I\vb{e}_3$。$\alpha$不是$2\pi$的整数倍，$S$保持不动的矢量只有沿$z$轴的，所以$I\vb{e}_3\parallel\vb{e}_3$，$z$轴是主轴；于是$I_{13}=I_{23}=0$，$I$分成左上角的$2\times2$块$B=\begin{pmatrix}p&q\\q&r\end{pmatrix}$和$I_{33}$。
+      $$
+      \sum_im_i(r_i^2E-S\vb{r}_i\vb{r}_i\T S\T)=S\Bigl(\sum_im_i(r_i^2E-\vb{r}_i\vb{r}_i\T)\Bigr)S\T=SIS\T .
+      $$
 
-      $B$和$J=\begin{pmatrix}c&-s\\s&c\end{pmatrix}$（$c=\cos\alpha$，$s=\sin\alpha$）可以交换。比较$BJ$和$JB$的第一行：$pc+qs=cp-sq$，$-ps+qc=cq-sr$，得$2qs=0$、$s(p-r)=0$。$n\ge3$时$s\ne0$，所以$q=0$、$p=r$，$B=pE$，另外两个主转动惯量相等，$xy$平面里任何方向都是主轴。
+      这里用了${SS\T=E}$。质量分布没有变，它就还是$I$。
 
-      （3）$n=2$时$\alpha=\pi$，$s=0$，第二步得不出$q=0$、$p=r$；$z$轴仍是主轴（$S$保持不动的仍只有$z$轴），但另外两个主转动惯量可以不同。矩形薄板绕垂直于板的中心轴就是$2$次对称，它在板面里的两个主转动惯量$\frac{Mb^2}{12}\ne\frac{Ma^2}{12}$。
+      （2）${SIS\T=I}$就是${SI=IS}$。$S$不动$\vb{e}_3$，所以
+
+      $$
+      S(I\vb{e}_3)=IS\vb{e}_3=I\vb{e}_3 .
+      $$
+
+      转角$\alpha$不是整圈，所以$S$保持不动的，只有沿$z$轴的矢量。$I\vb{e}_3$因此沿$\vb{e}_3$，$z$轴是主轴。
+
+      于是${I_{13}=I_{23}=0}$。剩下的是$I_{33}$，和左上角的$2\times2$块$B$。记
+
+      $$
+      B=\begin{pmatrix}p&q\\q&r\end{pmatrix},\qquad J=\begin{pmatrix}c&-s\\s&c\end{pmatrix},\qquad c=\cos\alpha,\ s=\sin\alpha .
+      $$
+
+      由${SI=IS}$，${BJ=JB}$。比较两边的第一行：
+
+      $$
+      pc+qs=cp-sq,\qquad -ps+qc=cq-sr .
+      $$
+
+      化简得${2qs=0}$，${s(p-r)=0}$。${n\ge3}$时，${0<\alpha<\pi}$，所以$s$不是零。于是${q=0}$，${p=r}$。
+
+      因此${B=pE}$。$xy$平面里任何方向都是主轴，对应的主转动惯量都是$p$，也就是另外两个主转动惯量相等。
+
+      （3）第一个结论还对。这时转角是$\pi$，也不是整圈。$S$保持不动的，仍然只有沿$z$轴的矢量，所以这根轴仍是主轴。
+
+      第二个不一定对。这时${s=0}$，上面两个式子自动成立，推不出${q=0}$和${p=r}$。
+
+      反例是矩形薄板，两边长$a$、$b$不相等。过中心、垂直于板的轴是它的 2 次对称轴。板面里的两个主转动惯量是$\frac{Mb^2}{12}$和$\frac{Ma^2}{12}$，并不相等。
   reference: |
     （1）$I=\sum m_i(r_i^2E-\vb{r}_i\vb{r}_i\T)$，换成$S\vb{r}_i$得$SIS\T$，质量分布不变故等于$I$。（2）$S(I\vb{e}_3)=I\vb{e}_3$，$S$只保持$z$轴不动，故$z$轴是主轴；左上角块$B$与平面转动$J$可交换，$s\ne0$推出$B=pE$，两个主转动惯量相等。（3）$n=2$时$s=0$，$z$轴仍是主轴，另两个可以不等（矩形薄板）。
 
 - id: p7
   tier: thinking
   statement: |
-    给汽车轮胎做「动平衡」（dynamic balancing）时，机器会在轮辋（rim）的内侧和外侧各夹一块小配重（counterweight）。只要轮子的质心在转轴上（「静平衡」，static balance），为什么还不够？为什么一块配重通常不够，要在两个不同的平面里各加一块？
+    给汽车轮胎做「动平衡」（dynamic balancing）时，机器会在轮辋（rim）的内侧和外侧各夹一块小配重（counterweight）。
+
+    只要轮子的质心在转轴上，就叫「静平衡」（static balance）。为什么这还不够？为什么一块配重通常不够，要在两个不同的平面里各加一块？
   hints:
     - |
-      轴承受到的力来自两件事：质心绕轴做圆周运动需要向心力（centripetal force）；角动量不沿转轴、跟着轮子转，需要力矩（例 2）。
+      轴承除了托住轮子，还要做两件事。质心绕轴做圆周运动，需要向心力（centripetal force）。角动量不沿转轴、跟着轮子转，需要力矩（例 2）。
     - |
-      静平衡消除哪一个？要消除另一个，转轴必须是什么？一块配重能同时改变质心位置和惯量积吗？
-    - |
-      质心偏离转轴时，轴承要提供向心力$M\omega^2d$，它随轮子转动，表现为周期性的振动，这就是静不平衡。质心在轴上以后，如果转轴不是惯量主轴，角动量有垂直于转轴的分量，跟着轮子一起转，轴承要提供大小$\omega$乘这个分量的力矩（例 2），这就是动不平衡，它在两个轴承上表现为一对方向相反的力。
+      静平衡消除了哪一个？要消除另一个，转轴必须是什么？
 
-      一块配重放在某个平面里，会同时移动质心、改变惯量积，一般没法同时把两件事都消掉。在内外两个平面里各加一块，相当于有了足够多的可调参数：两块合起来质心不动（加在相对的方向上），却产生一个力偶（couple）抵消惯量积，使转轴成为惯量主轴。所以动平衡要求转轴同时过质心并且是惯量主轴，这时轴承不受周期性的力。
+      一共要让几个数变成零？在一个指定的平面里加一块配重，能调的有几个数？
+    - |
+      先看静平衡管什么。质心离转轴$d$时，轴承要提供大小是$M\omega^2d$的向心力。它的方向跟着轮子转，车就一下一下地抖。质心到了轴上，这个力就没有了。
+
+      可是质心在轴上，转轴仍可以不是惯量主轴。例 2 的哑铃就是这样。这时角动量有垂直于转轴的分量，跟着轮子一起转。
+
+      轴承要提供力矩，大小是$\omega$乘这个分量。它表现为转轴两头方向相反的一对力，也跟着轮子转。这叫动不平衡，只在转起来以后才显出来。
+
+      所以要两件事都做到：转轴过质心，并且是惯量主轴。
+
+      取转轴为$z$轴，原点取在轴上，这就是要四个数都是零：
+
+      - 质心的坐标$x_C$和$y_C$。
+      - 惯量积$I_{13}$和$I_{23}$。
+
+      在一个指定的平面里、轮辋的边上加一块配重，能调的只有质量和角度，也就是两个数。四个条件，两个数，一般凑不齐。
+
+      轮子已经静平衡时更清楚：只加一块配重，质心就被它拉离了转轴。
+
+      在两个不同的平面里各加一块，就有四个数可调。
+
+      两个平面在${z=z_1}$和${z=z_2}$。配重的质量是$m_1$、$m_2$。从转轴垂直指到配重的矢量，记作$\vb{s}_1$、$\vb{s}_2$。四个条件就是
+
+      $$
+      m_1\vb{s}_1+m_2\vb{s}_2=\vb{P},\qquad z_1m_1\vb{s}_1+z_2m_2\vb{s}_2=\vb{K} .
+      $$
+
+      右边的$\vb{P}$、$\vb{K}$由轮子原来的不平衡定。${z_1\ne z_2}$时，总能解出$m_1\vb{s}_1$和$m_2\vb{s}_2$，每一个又由质量和角度凑出来。${z_1=z_2}$时，两个方程的左边成比例，一般无解。
+
+      例如轮子已经静平衡，${\vb{P}=\vb{0}}$。两块配重就加在轴的两边、方向相反，质心不动，却抵消了惯量积。
+
+      两个条件都满足以后，匀速转动的轮子就不再给轴承周期性的力。
   reference: |
-    静平衡只保证质心在轴上，消除向心力；转轴不是惯量主轴时，$\vb{L}$不沿轴、随轮转动，需要力矩$\boldsymbol{\omega}\times\vb{L}$，轴承受一对反向的周期性力（动不平衡）。要转轴既过质心又是主轴，需要在两个平面各加配重，既不移动质心又能消掉惯量积。
+    静平衡只保证质心在轴上，消除向心力；转轴不是惯量主轴时，$\vb{L}$不沿轴、随轮转动，需要力矩$\boldsymbol{\omega}\times\vb{L}$，轴承受一对反向的周期性力（动不平衡）。要转轴既过质心又是主轴，是四个条件（$x_C$、$y_C$、$I_{13}$、$I_{23}$都为零），一块配重只有质量、角度两个可调的数；在两个平面各加一块，正好四个。$\vb{P}=-\sum m_i(x_i,y_i)$，$\vb{K}=-\sum m_iz_i(x_i,y_i)$，和只对原来的轮子求。
 
 - id: p8
   tier: thinking
   statement: |
-    刚体对$O$的惯量椭球（inertia ellipsoid）是曲面$\vb{x}\T I\vb{x}=1$。（1）它的三根半轴在什么方向上，各长多少？
+    设刚体的质点不全在过$O$的一条直线上。刚体对$O$的惯量椭球（inertia ellipsoid）是曲面${\vb{x}\T I\vb{x}=1}$。
 
-    （2）设$\boldsymbol{\omega}$沿从$O$指向椭球上一点$\vb{x}$的方向，说明$\vb{L}$垂直于椭球在$\vb{x}$处的切平面。由此解释：为什么只有$\boldsymbol{\omega}$沿主轴时$\vb{L}\parallel\boldsymbol{\omega}$？（3）立方体对中心的惯量椭球是什么样子？
+    （1）它的三根半轴在什么方向上，各长多少？
+
+    （2）在椭球上取一点$\vb{x}$，设$\boldsymbol{\omega}$沿从$O$指向它的方向。说明$\vb{L}$垂直于椭球在这一点的切平面。由此解释：为什么只有$\boldsymbol{\omega}$沿主轴时，$\vb{L}$才和$\boldsymbol{\omega}$平行？
+
+    （3）立方体对中心的惯量椭球是什么样子？
   hints:
     - |
-      （1）在主轴坐标下，$\vb{x}\T I\vb{x}=I_1x_1^2+I_2x_2^2+I_3x_3^2$。（2）曲面$f(\vb{x})=1$在一点的法线方向是$f$的梯度（gradient）。
-    - |
-      $f(\vb{x})=\vb{x}\T I\vb{x}$的梯度是$2I\vb{x}$。椭球上哪些点的法线经过中心$O$？
-    - |
-      （1）主轴坐标下方程是$I_1x_1^2+I_2x_2^2+I_3x_3^2=1$，半轴沿三根惯量主轴，长度是$\frac{1}{\sqrt{I_1}}$、$\frac{1}{\sqrt{I_2}}$、$\frac{1}{\sqrt{I_3}}$：转动惯量越大的方向，椭球越扁。
+      （1）在主轴坐标下，${\vb{x}\T I\vb{x}=I_1x_1^2+I_2x_2^2+I_3x_3^2}$。
 
-      （2）$\boldsymbol{\omega}=\lambda\vb{x}$时$\vb{L}=I\boldsymbol{\omega}=\lambda I\vb{x}$，正比于梯度$2I\vb{x}$，所以$\vb{L}$沿椭球在$\vb{x}$处的法线。$\vb{L}\parallel\boldsymbol{\omega}$要求这一点的法线经过中心，椭球上只有半轴的端点是这样（主转动惯量互不相等时），所以$\boldsymbol{\omega}$必须沿主轴。
+      （2）曲面${f(\vb{x})=1}$在一点的法线方向，是$f$的梯度（gradient）。
+    - |
+      ${f(\vb{x})=\vb{x}\T I\vb{x}}$的梯度是$2I\vb{x}$。椭球上哪些点的法线经过中心$O$？
+    - |
+      （1）在主轴坐标下，方程是
 
-      （3）$I=\frac16Ma^2$乘单位矩阵，惯量椭球是球面，处处的法线都过中心，每个方向都是主轴，和例 1 一致。
+      $$
+      I_1x_1^2+I_2x_2^2+I_3x_3^2=1 .
+      $$
+
+      所以三根半轴沿三根惯量主轴，长度依次是$\frac{1}{\sqrt{I_1}}$、$\frac{1}{\sqrt{I_2}}$、$\frac{1}{\sqrt{I_3}}$。绕哪根主轴的转动惯量大，沿它的半轴就短。
+
+      （2）记${f(\vb{x})=\vb{x}\T I\vb{x}}$，它的梯度是$2I\vb{x}$，垂直于切平面。$\boldsymbol{\omega}$沿$\vb{x}$的方向，写成${\boldsymbol{\omega}=\lambda\vb{x}}$。于是
+
+      $$
+      \vb{L}=I\boldsymbol{\omega}=\lambda I\vb{x}=\frac\lambda2\nabla f .
+      $$
+
+      $\vb{L}$和梯度平行，所以垂直于切平面，也就是沿这一点的法线。
+
+      所以$\vb{L}$和$\boldsymbol{\omega}$平行，就是说这一点的法线经过中心$O$。写成式子是${I\vb{x}=\mu\vb{x}}$，$\mu$是某个数。这正说明$\vb{x}$是$I$的特征向量，$\boldsymbol{\omega}$沿主轴。
+
+      从图形上看，三个主转动惯量互不相等时，椭球上只有六个半轴端点的法线经过中心。有两个相等时，椭球是旋转椭球，它的「赤道」上每一点的法线也都经过中心。这些方向正好也都是主轴，结论不变。
+
+      （3）由例 1，$I$是$\frac16Ma^2$乘单位矩阵，所以惯量椭球是球面，半径是
+
+      $$
+      \frac{1}{\sqrt{\frac16Ma^2}}=\frac{\sqrt6}{a\sqrt M} .
+      $$
+
+      球面处处的法线都经过中心，所以每个方向都是主轴，和例 1 一致。惯量椭球只记得三个主转动惯量，看不出刚体有棱有角。
   reference: |
-    （1）半轴沿惯量主轴，长$1/\sqrt{I_k}$。（2）$\vb{L}=I\boldsymbol{\omega}\propto\nabla(\vb{x}\T I\vb{x})$，沿椭球法线；法线过中心的只有半轴端点，故只有$\boldsymbol{\omega}$沿主轴时$\vb{L}\parallel\boldsymbol{\omega}$。（3）立方体对中心的惯量椭球是球面。
+    （1）半轴沿惯量主轴，长$1/\sqrt{I_k}$。（2）$\vb{L}=I\boldsymbol{\omega}\propto\nabla(\vb{x}\T I\vb{x})$，沿椭球法线；法线过中心当且仅当$I\vb{x}=\mu\vb{x}$，即$\boldsymbol{\omega}$沿主轴。（3）立方体对中心的惯量椭球是球面。

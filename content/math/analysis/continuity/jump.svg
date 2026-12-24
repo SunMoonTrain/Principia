@@ -27,5 +27,5 @@
     <text x="334" y="320"><tspan font-style="italic">a</tspan></text>
     <text x="398.5" y="320"><tspan font-style="italic">a</tspan> + <tspan font-style="italic">δ</tspan></text>
   </g>
-  <text x="236" y="218" fill="currentColor" font-size="13">竖带左半边的函数值都在横带下面</text>
+  <text x="402" y="190" fill="currentColor" font-size="13">竖带左半边的函数值都在横带下面</text>
 </svg>

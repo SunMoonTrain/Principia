@@ -233,7 +233,7 @@ glossary:
     en: |
       continuous function
     brief: |
-      $f$在$a$处连续：任给$\varepsilon>0$，有$\delta>0$，使$|x-a|<\delta$时$|f(x)-f(a)|<\varepsilon$；在区间每一点都连续就叫连续函数。
+      $f$在$a$处连续：任给$\varepsilon>0$，有$\delta>0$，使定义域里$|x-a|<\delta$的$x$都有$|f(x)-f(a)|<\varepsilon$。区间上每一点都连续，叫连续函数。
     definedIn: math.analysis.continuity
     anchor: def-continuous
   - id: math.analysis.bolzano-theorem

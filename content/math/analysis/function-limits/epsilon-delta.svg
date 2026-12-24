@@ -17,7 +17,7 @@
   <path d="M 265.5 237.25 L 270.45 234.75 L 275.4 232.19 L 280.35 229.59 L 285.3 226.94 L 290.25 224.24 L 295.2 221.49 L 300.15 218.69 L 305.1 215.84 L 310.05 212.95 L 315 210 L 319.95 207.01 L 324.9 203.96 L 329.85 200.87 L 334.8 197.73 L 339.75 194.54 L 344.7 191.3 L 349.65 188.01 L 354.6 184.67 L 359.55 181.29 L 364.5 177.85" fill="none" stroke-width="3.2" style="stroke: var(--accent, #2563eb)" />
   <circle cx="315" cy="210" r="4.5" style="fill: var(--bg, #ffffff)" stroke="currentColor" stroke-width="1.6" />
   <circle cx="315" cy="102" r="4" fill="currentColor" />
-  <text x="325" y="107" fill="currentColor"><tspan font-style="italic">f</tspan>(<tspan font-style="italic">a</tspan>)，和极限无关</text>
+  <text x="325" y="107" fill="currentColor"><tspan font-style="italic">f</tspan>(<tspan font-style="italic">a</tspan>)</text>
   <g text-anchor="end" font-size="13" fill="currentColor">
     <text x="44" y="179"><tspan font-style="italic">L</tspan> + <tspan font-style="italic">ε</tspan></text>
     <text x="44" y="215"><tspan font-style="italic">L</tspan></text>

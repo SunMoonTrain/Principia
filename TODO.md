@@ -54,8 +54,7 @@
 - `content/math/analysis/limsup-liminf/lesson.md:42`：锚点段以冒号结尾，后面的编号列表落在卡片外；记在 plan.md:1148（批次 16）
 - `content/math/analysis/subsequences/lesson.md:35`：第一次出现的「逆否形式」没括注 contrapositive；记在 plan.md:1842、1891、1974（批次 25），2461（批次 26）
 - `content/math/analysis/real-construction/problems.yaml:137`：第 7 题第 3 级提示写「只需验证和等价类的选取无关」；改成「和代表元的选取无关」；记在 plan.md:1849、1891、1974（批次 25），2109、2461（批次 26）
-- `content/math/analysis/integrable-functions/problems.yaml:139`：第 7 题第 3 级提示「单调函数的间断点只有可数个」；改成「至多可数个」，同时给本题 `:137` 和 `content/math/analysis/nested-intervals/lesson.md:80` 的两条整节链接加锚点（`countable-sets#def-countable`、`uncountable-sets#def-uncountable`）；记在 plan.md:2105、2169、2454、2461（批次 26）
-- `content/math/analysis/nested-intervals/problems.yaml:154`：第 8 题题干用了「巴比伦算法（Babylonian method）」，这个名字只在 `bounded-monotone:109` 例 2 的标题里起过、没有锚点；照「术语规范」锚点那一条（plan.md:248），下次改到时换说法，或把定义写进讲解、加锚点、进表；记在 plan.md:2889（批次 27）
+- `content/math/analysis/integrable-functions/problems.yaml:139`：第 7 题第 3 级提示「单调函数的间断点只有可数个」；改成「至多可数个」，同时给本题 `:137` 的整节链接加锚点（`countable-sets#def-countable`）；记在 plan.md:2105、2169、2454、2461（批次 26）
 
 #### 偏微分方程
 
