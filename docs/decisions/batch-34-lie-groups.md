@@ -28,6 +28,7 @@
 - `matrix-lie-groups` 已证 $\SU(2)$ 就是 $S^3$（`thm-su2-sphere`），例 2 推出欧拉的四平方恒等式、离 $I$ 最远的是 $-I$。
 - `lie-algebras` 已写出 $L_x,L_y,L_z$ 的矩阵和三条对易关系（没有加锚点，`def-so3-generators` 仍归 `so3-su2`）、$\SO(n)$ 的指数映射满射、`thm-unitary-diagonalizable`；许诺「李代数同态未必有群的同态和它对应」由 `su2-representations` 兑现。
 - `representations` 第 7 题证过 $Q_8$ 没有忠实的 3 阶实表示，用到 $\mathbf i$ 和 $-\mathbf i$ 是同一个转动；`so3-su2` 别再问。
+- `so3-su2` 已写完：第 2 题正确选项变成 B、D，字母表里 E 少一个；已用掉盘子和 SU(2) 证人、皮带、两根轴掰到 67.5°、施莱夫利的六个数、手机翻面、阿尔特曼、狄拉克的绳子、亚当斯的专利。
 - `lie-algebras` 第 6 题讲过玻恩和约旦、外尔 1927 年；第 7 题讲过恩格尔 1892 年；第 8 题讲过 1958 年的陀螺仪。
 
 采纳的设计意见：

@@ -28,6 +28,8 @@
 - 它的第 1、2 题都改成填数，字母表里 `irreducible-representations` p1 的 A、D 和 `representations` p4 的 B、D、E 空出来了，后面的节照着凑。
 - 它讲解末尾把「有限群会不会也拆不干净」许诺给 `maschke-theorem`；例 1 把一个向量转四次相加、加减相间，是求平均的先声，可以回指。
 - `representations` 第 8 题换成时区名的正负号，第 4 题换成凯莱 1854 年的转置和取逆，第 5 题用了凯莱 1858 年的两个反交换矩阵。
+- `schur-lemma`、`maschke-theorem` 已写完（2026-12-25）。`schur-lemma` 第 1 题也改成填数，字母表里它的 A、C、E 空出来了。可引：`thm-schur`、`thm-schur-scalar`、`thm-hom-dimension`、`thm-intertwiner-blocks`、`thm-abelian-one-dimensional`、`thm-cyclic-irreducibles`、`thm-bit-irreducibles`、`thm-center-scalar`。
+- 已用掉的题材：石英涂蜡、照片滤镜、条纹拍糊、狄利克雷的末位 7、伯努利的两个球、孔多塞的 81 张票、弗罗贝尼乌斯的三种数系和八元数、纳维和泊松与格林的弹性数（`tensor-products` 第 1 题别再从头讲）；虫蛀的册子补缺页、五只虫子、钨的 109.5°、铁单晶的 3:4、马施克的原定理、星期几的平均、赫尔维茨、叠印病毒照片。
 - 宏已补：`\Z`、`\Q`、`\T`、`\HT`、`\vb`、`\uv`、`\sgn`、`\im`、`\ord`、`\normal`、`\Sym`、`\SL`、`\dd`、`\dv`、`\pdv`、`\Re`、`\Im`、`\ket` 等。
 
 采纳的设计意见：
