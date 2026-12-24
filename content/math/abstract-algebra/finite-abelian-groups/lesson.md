@@ -5,10 +5,10 @@ title: |
 goal: |
   会把有限阿贝尔群写成循环群的直积，并列出给定阶的所有阿贝尔群。
 prerequisites: [math.abstract-algebra.direct-products]
-minutes: 86
+minutes: 95
 summary: |
-  有限阿贝尔群拆成素数幂阶循环群的直积，不计次序只有一种拆法。
-status: written
+  有限阿贝尔群是素数幂阶循环群的直积，各个阶不计次序由群定死。
+status: reviewed
 proofPolicy: sketch
 ---
 
@@ -100,9 +100,11 @@ $2r$切不下来，因为它是别人的两倍，牵着$r$，切它就把$r$也�
 读法：阶最大的元素生成的那一块，总能整块切下来。阶最大的元素常常不止一个，挑哪个都行。
 
 :::proof
-**证明思路**：${A=\langle a\rangle}$时取${K=\{0\}}$。否则先在$\langle a\rangle$外面找一个阶恰好是$p$的元素$c$。这时$\langle c\rangle$和$\langle a\rangle$只共用$0$。找得到$c$，靠的就是$a$的阶最大。
+**证明思路**：${A=\langle a\rangle}$时取${K=\{0\}}$。否则，想切的是$a$那一块，却先去压别的。压掉一个和$\langle a\rangle$不相干的小块，群变小了，$a$那一块却不受损。这样就能对元素个数归纳。
 
-把$\langle c\rangle$压成一点，到:term[商群]{id="math.abstract-algebra.quotient-group"}（quotient group）$A/\langle c\rangle$里看。元素少了，$a$那一块却没有变小，它的阶仍是最大的。对元素个数归纳，商群就拆成$a$那一块和另一块。
+压哪一块？在$\langle a\rangle$外面找一个阶恰好是$p$的元素$c$。$\langle c\rangle$和$\langle a\rangle$只共用$0$。总找得到$c$，靠的就是$a$的阶最大。
+
+把$\langle c\rangle$压成一点，到:term[商群]{id="math.abstract-algebra.quotient-group"}（quotient group）$A/\langle c\rangle$里看。$a$那一块没有变小，它的阶仍是最大的。由归纳假设，商群就拆成$a$那一块和另一块。
 
 把另一块里的:term[陪集]{id="math.abstract-algebra.coset"}（coset）摊开，合起来就是要找的$K$。每一步的理由留在第 5 题。
 :::
@@ -124,7 +126,7 @@ $2r$切不下来，因为它是别人的两倍，牵着$r$，切它就把$r$也�
 $K$的元素比$B$少，阶也都是$p_i$的幂。$K$不只有$0$时，对它照样再切。元素个数每次变小，有限步后剩下的只有$0$，$B$就拆完了。
 :::
 
-[群的直积](lesson:math.abstract-algebra.direct-products)第 5 题证过，$p$是素数时$\Z_{p^k}$拆不开。所以这已经拆到了底。
+[群的直积与中国剩余定理](lesson:math.abstract-algebra.direct-products)第 5 题证过，$p$是素数时$\Z_{p^k}$拆不开。所以这已经拆到了底。
 
 拆出来的元素个数要对得上，所以${|A|=q_1q_2\cdots q_s}$。8 个元素的阿贝尔群，只可能是下面三种：
 
@@ -132,7 +134,7 @@ $$
 \Z_8,\qquad\Z_4\times\Z_2,\qquad\Z_2\times\Z_2\times\Z_2.
 $$
 
-1870 年，克罗内克（Leopold Kronecker）在数论里证明了这条定理。他研究的是理想数的类，没有说这就是群。几年以后，弗罗贝尼乌斯（Georg Frobenius）和施蒂克贝格（Ludwig Stickelberger）才用群的话把它重写了一遍。
+1870 年，克罗内克（Leopold Kronecker）在数论里证明了这条定理。他研究的是理想数的类，没有说这就是群。1879 年，弗罗贝尼乌斯（Georg Frobenius）和施蒂克贝格（Ludwig Stickelberger）发表论文，用群的话把它重写了一遍。
 
 还差一件事。切的时候，$a$是随手挑的。会不会挑法不同，同一个群就拆出两份不同的清单？
 
@@ -227,7 +229,7 @@ $$
 
 ### 拼成最少的几只轮子
 
-清单把群拆得最碎。有时想要的正好相反：轮子越少越好。
+清单把群拆得最碎。反过来问：这些碎轮子能不能并回去，并成几只大的？
 
 [直积何时是循环群的定理](lesson:math.abstract-algebra.direct-products#thm-cyclic-product)说，格数两两:term[互素]{id="math.abstract-algebra.coprime"}的轮子可以并成一只。拿初等因子是 8、2、2、9、3、5 的群来试。每个素数排一行，从大到小：
 
@@ -252,7 +254,9 @@ $$
 
 取定素数$p$。由整除关系，后一个$d_j$里$p$的指数不小于前一个的。所以$d_t$里的那个幂，是初等因子里$p$的幂中最大的。$d_{t-1}$里的是第二大的，依此类推，排完了的地方是$p^0$。
 
-对每个素数都这样，$d_t,d_{t-1},\dots,d_1$就由初等因子定死。初等因子由$A$定死，所以这组数也由$A$定死。
+$d_1$大于 1，有一个素数$p$整除它，也就整除每个$d_j$。这个$p$的幂在初等因子里恰有$t$个，别的素数的都不超过$t$个。所以$t$就是最长的一行有几个数，它也由初等因子定死。
+
+对每个素数都这样，$t$和$d_t,d_{t-1},\dots,d_1$就由初等因子定死。初等因子由$A$定死，所以这组数也由$A$定死。
 :::
 
 ::anchor{id="def-invariant-factors"}
@@ -266,10 +270,10 @@ $$
 
 ### 转得最久的元素
 
-不变因子还当场告诉你一件事：元素最多转几步才回到$0$。
+一个有限的:term[阿贝尔群]{id="math.abstract-algebra.abelian-group"}里，有一个元素的:term[阶]{id="math.abstract-algebra.element-order"}是 4，另一个的阶是 6。一定有元素的阶是 12 吗？看看转得最久的元素，就有答案。
 
 ::anchor{id="thm-exponent"}
-**推论**　设:term[有限群]{id="math.abstract-algebra.finite-group"}$A$是:term[阿贝尔群]{id="math.abstract-algebra.abelian-group"}，元素不止一个，$d_t$是它最大的:term[不变因子]{id="math.abstract-algebra.invariant-factor"}。则$A$里有:term[阶]{id="math.abstract-algebra.element-order"}是$d_t$的元素，并且$A$的每个元素的阶都整除$d_t$。
+**推论**　设:term[有限群]{id="math.abstract-algebra.finite-group"}$A$是阿贝尔群，元素不止一个，$d_t$是它最大的:term[不变因子]{id="math.abstract-algebra.invariant-factor"}。则$A$里有阶是$d_t$的元素，并且$A$的每个元素的阶都整除$d_t$。
 
 读法：最大的阶，是所有的阶的公倍数。
 
@@ -277,7 +281,11 @@ $$
 **证明**：在${\Z_{d_1}\times\dots\times\Z_{d_t}}$里看。$([0],\dots,[0],[1])$的阶是$d_t$。每个$d_j$都整除$d_t$。所以任何元素乘$d_t$，各个分量都是$[0]$，它的阶就整除$d_t$。
 :::
 
-单看这句话，它并不显然。两个元素的阶是 4 和 6，凭什么就有一个元素的阶是 12？去掉交换，它确实会错。正三角形的 6 个:term[对称]{id="math.abstract-algebra.symmetry"}里，阶有 1、2、3，最大的是 3，2 却不整除 3。
+刚才的问题答得出了。4 和 6 都整除$d_t$，12 就整除$d_t$。取一个阶是$d_t$的元素，它的$\frac{d_t}{12}$倍，阶正好是 12。
+
+去掉交换，推论就会错。正三角形的 6 个:term[对称]{id="math.abstract-algebra.symmetry"}里，阶有 1、2、3，最大的是 3，2 却不整除 3。
+
+再问一个：怎样看出一个群只有一只轮子？找出一个走遍全群的元素，当然行。找不出来的时候，也有办法。
 
 ::anchor{id="thm-cyclic-criterion"}
 **推论**　设有限群$A$是阿贝尔群。如果对每个正整数$m$，满足${mx=0}$的元素$x$至多有$m$个，那么$A$是:term[循环群]{id="math.abstract-algebra.cyclic-group"}。
@@ -290,11 +298,38 @@ $$
 
 读法：每个方程的解都不太多，群就只有一只轮子。
 
-运算写成乘法时，${mx=0}$就是${x^m=1}$。所以要证明一个乘法群是循环群，只要数方程的根。$p$是素数时，${\Z_p^\times}$就是循环群，可以这样证明，这里不证。
+运算写成乘法时，${mx=0}$就是${x^m=1}$，只要数这个方程的根。拿:term[模$p$的单位群]{id="math.abstract-algebra.unit-group"}（group of units）来用。模 7 时，3 的各次幂除以 7 依次余 3、2、6、4、5、1，走遍了 1 到 6。换成别的素数，也总有这样一个数吗？
+
+::anchor{id="thm-prime-units-cyclic"}
+**定理**　设$p$是素数。则$\Z_p^\times$是循环群，${\Z_p^\times\cong\Z_{p-1}}$。
+
+:::proof
+**证明**：先数根。设$f(x)$是整系数多项式，最高次项是$x^m$，${m\ge1}$。数一数，0 到$p-1$里有几个$x$，代进去得到$p$的倍数。要证的是，至多有$m$个。
+
+对$m$归纳。一个也没有时，不用证。否则取定其中一个，记作$u$。对每个正整数$k$，
+
+$$
+x^k-u^k=(x-u)(x^{k-1}+x^{k-2}u+\dots+u^{k-1}).
+$$
+
+所以$f(x)-f(u)$写得成$(x-u)g(x)$。$g(x)$也是整系数的，最高次项是$x^{m-1}$。
+
+设$v$是另一个这样的数。$p$整除$f(v)-f(u)$，也就是整除$(v-u)g(v)$。$p$却不整除$v-u$。由[欧几里得引理](lesson:math.abstract-algebra.divisibility#thm-euclid-lemma)（Euclid's lemma），$p$整除$g(v)$。
+
+${m=1}$时$g(v)$就是 1，所以没有另一个。${m\ge2}$时，由归纳假设，这样的$v$至多有${m-1}$个。加上$u$，至多$m$个。
+
+取${f(x)=x^m-1}$。上面说的就是，$\Z_p^\times$里满足${x^m=1}$的元素至多有$m$个。由[数解判断循环群的推论](lesson:math.abstract-algebra.finite-abelian-groups#thm-cyclic-criterion)，它是循环群。它有$p-1$个元素，由[循环群的分类](lesson:math.abstract-algebra.homomorphisms#thm-cyclic-classification)，同构于$\Z_{p-1}$。
+:::
+
+读法：模一个素数的乘法，也只是一只轮子。总有一个数，它的各次幂走遍 1 到$p-1$。
+
+边界情况：素数这一条不能丢。模 8 时，1、3、5、7 的平方都余 1，${x^2=1}$有四个解。$\Z_8^\times$不是循环群。
 
 ### 拉格朗日定理倒过来
 
-由:term[拉格朗日定理]{id="math.abstract-algebra.lagrange-theorem"}（Lagrange's theorem），:term[子群]{id="math.abstract-algebra.subgroup"}的元素个数整除整个群的。倒过来问：给一个因数，有没有恰好那么多元素的子群？
+12 个元素的群，一定有 6 个元素的:term[子群]{id="math.abstract-algebra.subgroup"}吗？由:term[拉格朗日定理]{id="math.abstract-algebra.lagrange-theorem"}（Lagrange's theorem），子群的元素个数整除整个群的。它没有说，每个因数都轮得到。
+
+真有轮不到的。4 个数的偶:term[置换]{id="math.abstract-algebra.permutation"}（permutation）组成:term[交错群]{id="math.abstract-algebra.alternating-group"}（alternating group）$A_4$，有 12 个元素，却[没有 6 个元素的子群](lesson:math.abstract-algebra.sylow#thm-a4-no-six)。$A_4$不交换。换成阿贝尔群，就不会这样。
 
 ::anchor{id="thm-abelian-converse-lagrange"}
 **推论**　设:term[有限群]{id="math.abstract-algebra.finite-group"}$A$是:term[阿贝尔群]{id="math.abstract-algebra.abelian-group"}，正整数$d$整除$|A|$。则$A$有$d$个元素的子群。
@@ -313,9 +348,7 @@ $$
 
 读法：阿贝尔群里，每个因数都兑得了现。
 
-不交换时就不一定了。4 个数的偶:term[置换]{id="math.abstract-algebra.permutation"}（permutation）组成:term[交错群]{id="math.abstract-algebra.alternating-group"}（alternating group）$A_4$，有 12 个元素，却[没有 6 个元素的子群](lesson:math.abstract-algebra.sylow#thm-a4-no-six)。
-
-这一节只管有限的阿贝尔群。无限的里面，像$(\Q,+)$这样的，根本拆不开，见[群的直积](lesson:math.abstract-algebra.direct-products)第 5 题。
+这一节只管有限的阿贝尔群。无限的里面，像$(\Q,+)$这样的，根本拆不开，见[群的直积与中国剩余定理](lesson:math.abstract-algebra.direct-products)第 5 题。
 
 ## 几何图像
 
@@ -354,7 +387,7 @@ $$
 
 由[最大的阶的推论](lesson:math.abstract-algebra.finite-abelian-groups#thm-exponent)，最后一列就是最大的不变因子。
 
-50 种里只有 6 种交换，不交换的有 44 种。这 6 种最大的阶各不相同。所以碰到 72 个元素的阿贝尔群，只要知道元素最多转几步，就认得出是哪一种。换成 16 个元素就不行了，$\Z_4\times\Z_4$和$\Z_4\times\Z_2\times\Z_2$最大的阶都是 4。
+50 种里只有 6 种交换，不交换的有 44 种。这 6 种最大的阶各不相同。所以碰到 72 个元素的阿贝尔群，只要知道元素最多转几步，就认得出是哪一种。换一个元素个数，不一定有这么巧。
 
 ### 例 2　素数的平方减 1
 
@@ -364,7 +397,7 @@ $$
 5^2-1=24,\qquad7^2-1=48,\qquad11^2-1=120,\qquad13^2-1=168.
 $$
 
-24 特别在哪里？$n$取 15、16、20、24、30 时，:term[模$n$的单位群]{id="math.abstract-algebra.unit-group"}（group of units）$\Z_n^\times$都有 8 个元素。这五个群各是哪一种？
+24 特别在哪里？$n$取 15、16、20、24、30 时，:term[模$n$的单位群]{id="math.abstract-algebra.unit-group"}$\Z_n^\times$都有 8 个元素。这五个群各是哪一种？
 
 **为什么想到这么做**：8 个元素的:term[阿贝尔群]{id="math.abstract-algebra.abelian-group"}只有三种，看${2x=0}$有几个解就分得清。单位群的运算是乘法，${2x=0}$要改写成${x^2=1}$。这正是在问，哪些数的平方除以$n$余 1。
 
