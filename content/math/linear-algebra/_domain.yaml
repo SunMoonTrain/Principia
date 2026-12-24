@@ -869,7 +869,7 @@ glossary:
     en: |
       Jordan canonical form
     brief: |
-      和$A$相似、由若尔当块沿主对角线拼成的矩阵$J$，$A=PJP^{-1}$；不计各块次序时唯一。
+      在复数范围内和$A$相似、由若尔当块沿主对角线拼成的矩阵$J$，$A=PJP^{-1}$；不计各块次序时唯一。
     definedIn: math.linear-algebra.jordan-form
     anchor: thm-jordan
   - id: math.linear-algebra.inner-product

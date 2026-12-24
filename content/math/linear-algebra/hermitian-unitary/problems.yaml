@@ -1,19 +1,27 @@
 - id: p1
   tier: easy
   statement: |
-    在$\C^2$里取标准复内积$\langle\vb u,\vb v\rangle=\bar u_1v_1+\bar u_2v_2$，$\vb u=(1,i)$，$\vb v=(2,1+i)$。求$\langle\vb u,\vb v\rangle$，写成$a+bi$，按顺序填写$a$、$b$。
+    在$\C^2$里取标准复内积${\langle\vb u,\vb v\rangle=\bar u_1v_1+\bar u_2v_2}$。设${\vb u=(1,i)}$，${\vb v=(2,1+i)}$。
+
+    求$\langle\vb u,\vb v\rangle$。结果写成$a+bi$，按顺序填写$a$、$b$。
   answer:
     type: tuple
     value: [3, -1]
   hints:
     - |
-      先把$\vb u$的分量取共轭：$\bar u_1=1$，$\bar u_2=-i$。
+      第一个向量的分量，要先取共轭再相乘。
     - |
-      $\langle\vb u,\vb v\rangle=1\cdot2+(-i)(1+i)$。
+      ${\bar u_1=1}$，${\bar u_2=-i}$，所以${\langle\vb u,\vb v\rangle=1\cdot2+(-i)(1+i)}$。
     - |
-      $(-i)(1+i)=-i-i^2=1-i$，所以$\langle\vb u,\vb v\rangle=3-i$。
+      ${(-i)(1+i)=-i-i^2=1-i}$，所以${\langle\vb u,\vb v\rangle=2+1-i=3-i}$，填 `3, -1`。
   solution: |
-    $\langle\vb u,\vb v\rangle=2+(-i)(1+i)=3-i$，填 `3, -1`。
+    ${\bar u_1=1}$，${\bar u_2=-i}$，所以
+
+    $$
+    \langle\vb u,\vb v\rangle=1\cdot2+(-i)(1+i)=2+1-i=3-i .
+    $$
+
+    填 `3, -1`。忘了给第一个向量取共轭，会算成${2+i(1+i)=1+i}$。
 
 - id: p2
   tier: easy
@@ -38,11 +46,17 @@
     - |
       逐个算共轭转置$A\HT$，看是否等于$A$。
     - |
-      主对角元必须是实数；主对角线两侧对称位置上的元素要互为共轭。
+      主对角元必须是实数。主对角线两侧对称位置上的元素，要互为共轭。
     - |
-      选项 A、C、E 满足；选项 B 对称位置都是$i$，不互为共轭；选项 D 的主对角元$i$不是实数。
+      选项 A、E 两条都满足。选项 C 是实对称矩阵，也满足。
+
+      选项 B 对称位置上都是$i$，不互为共轭。选项 D 的主对角元里有$i$，不是实数。所以选 A、C、E。
   solution: |
-    选项 A、C、E 是厄米矩阵。
+    厄米矩阵的主对角元是实数，对称位置上的元素互为共轭。
+
+    选项 A、E 满足。选项 C 是实对称矩阵，也满足。选项 B 对称位置上都是$i$，而$i$的共轭是$-i$。选项 D 的主对角元里有$i$。
+
+    所以选 A、C、E。
 
 - id: p3
   tier: medium
@@ -53,83 +67,237 @@
     value: [-1, 2]
   hints:
     - |
-      二阶时特征多项式是$\lambda^2-(\tr A)\lambda+\det A$。
+      二阶时，特征多项式是$\lambda^2-(\tr A)\lambda+\det A$，对复矩阵也一样。
     - |
-      $\tr A=1$，$\det A=0-(1-i)(1+i)=-2$。
+      ${\tr A=1}$，${\det A=0-(1-i)(1+i)=-2}$。
     - |
-      $\lambda^2-\lambda-2=(\lambda-2)(\lambda+1)$，特征值是$2$、$-1$，都是实数。
+      ${\lambda^2-\lambda-2=(\lambda-2)(\lambda+1)}$，特征值是$2$和$-1$，填 `-1, 2`。
   solution: |
-    特征多项式$\lambda^2-\lambda-2$，特征值$2$、$-1$，填 `-1, 2`。
+    ${\tr A=1}$，${\det A=0-(1-i)(1+i)=-2}$，特征多项式是
+
+    $$
+    \lambda^2-\lambda-2=(\lambda-2)(\lambda+1).
+    $$
+
+    特征值是$2$和$-1$，填 `-1, 2`。矩阵里有复数，特征值却都是实数。
 
 - id: p4
   tier: medium
   statement: |
-    $U=\begin{pmatrix}\frac{1+i}2&\frac{1-i}2\\\frac{1-i}2&x\end{pmatrix}$是酉矩阵。求$x$，写成$a+bi$，按顺序填写$a$、$b$。
+    $U=\begin{pmatrix}\frac{1+i}2&\frac{1-i}2\\\frac{1-i}2&x\end{pmatrix}$是酉矩阵。
+
+    求$x$。结果写成$a+bi$，按顺序填写$a$、$b$。
   answer:
     type: tuple
     value: [1/2, 1/2]
   hints:
     - |
-      酉矩阵的两列在复内积下正交：$\langle\vb u_1,\vb u_2\rangle=0$，第一列要取共轭。
+      酉矩阵的两列在复内积下正交：${\langle\vb u_1,\vb u_2\rangle=0}$。第一列要取共轭。
     - |
-      $\langle\vb u_1,\vb u_2\rangle=\frac{1-i}2\cdot\frac{1-i}2+\frac{1+i}2\cdot x=-\frac i2+\frac{1+i}2x$。
+      第一列取共轭是$\frac{1-i}2$、$\frac{1+i}2$，所以
+
+      $$
+      \langle\vb u_1,\vb u_2\rangle=\frac{1-i}2\cdot\frac{1-i}2+\frac{1+i}2\,x=-\frac i2+\frac{1+i}2\,x .
+      $$
     - |
-      令它为$0$，$x=\frac{i}{1+i}=\frac{i(1-i)}2=\frac{1+i}2$。验算第二列的长度：$\bigl|\frac{1-i}2\bigr|^2+\bigl|\frac{1+i}2\bigr|^2=\frac12+\frac12=1$。
+      令它为$0$，
+
+      $$
+      x=\frac i{1+i}=\frac{i(1-i)}2=\frac{1+i}2 .
+      $$
+
+      第二列长度的平方是${\frac12+\frac12=1}$，也对。填 `1/2, 1/2`。
   solution: |
-    由两列正交得$x=\frac{1+i}2$，填 `1/2, 1/2`。
+    两列正交，第一列要取共轭：
+
+    $$
+    \frac{1-i}2\cdot\frac{1-i}2+\frac{1+i}2\,x=-\frac i2+\frac{1+i}2\,x=0 .
+    $$
+
+    解得${x=\frac i{1+i}=\frac{1+i}2}$。
+
+    验算第二列的长度：${\bigl|\frac{1-i}2\bigr|^2+\bigl|\frac{1+i}2\bigr|^2=\frac12+\frac12=1}$。填 `1/2, 1/2`。
 
 - id: p5
   tier: hard
   statement: |
-    证明：酉矩阵$U$的特征值的模都是$1$，属于不同特征值的特征向量正交。
+    设$U$是酉矩阵。
+
+    （1）证明$U$的特征值的模都是$1$。
+
+    （2）证明属于不同特征值的特征向量正交。
   hints:
     - |
-      $\langle U\vb v,U\vb v\rangle=\langle\vb v,U\HT U\vb v\rangle=\langle\vb v,\vb v\rangle$。
+      酉矩阵保持复内积：${\langle U\vb x,U\vb y\rangle=\langle\vb x,\vb y\rangle}$。把特征向量代进去，等式两边各是什么？
     - |
-      $U\vb v=\lambda\vb v$时，$\langle U\vb v,U\vb v\rangle=\bar\lambda\lambda\langle\vb v,\vb v\rangle$。
+      （1）${U\vb v=\lambda\vb v}$时，${\langle U\vb v,U\vb v\rangle=\bar\lambda\lambda\langle\vb v,\vb v\rangle}$。
+
+      （2）${U\vb x=\lambda_1\vb x}$、${U\vb y=\lambda_2\vb y}$时，${\langle U\vb x,U\vb y\rangle=\bar\lambda_1\lambda_2\langle\vb x,\vb y\rangle}$。
     - |
-      所以$|\lambda|^2\langle\vb v,\vb v\rangle=\langle\vb v,\vb v\rangle$，$|\lambda|=1$。若$U\vb x=\lambda_1\vb x$、$U\vb y=\lambda_2\vb y$，则$\langle\vb x,\vb y\rangle=\langle U\vb x,U\vb y\rangle=\bar\lambda_1\lambda_2\langle\vb x,\vb y\rangle$；$|\lambda_1|=1$时$\bar\lambda_1=\frac1{\lambda_1}$，$\bar\lambda_1\lambda_2=\frac{\lambda_2}{\lambda_1}\ne1$，所以$\langle\vb x,\vb y\rangle=0$。
+      （1）设${U\vb v=\lambda\vb v}$，${\vb v\ne\vb 0}$。酉矩阵保持复内积，又因为第一个变量里的数提出来要取共轭，
+
+      $$
+      \langle\vb v,\vb v\rangle=\langle U\vb v,U\vb v\rangle=\langle\lambda\vb v,\lambda\vb v\rangle=\bar\lambda\lambda\langle\vb v,\vb v\rangle=|\lambda|^2\langle\vb v,\vb v\rangle .
+      $$
+
+      ${\langle\vb v,\vb v\rangle>0}$，约去它得${|\lambda|^2=1}$，所以${|\lambda|=1}$。
+
+      （2）设${U\vb x=\lambda_1\vb x}$，${U\vb y=\lambda_2\vb y}$，${\lambda_1\ne\lambda_2}$。同样
+
+      $$
+      \langle\vb x,\vb y\rangle=\langle U\vb x,U\vb y\rangle=\bar\lambda_1\lambda_2\langle\vb x,\vb y\rangle .
+      $$
+
+      由第（1）问，${\bar\lambda_1\lambda_1=1}$，即${\bar\lambda_1=\frac1{\lambda_1}}$。所以${\bar\lambda_1\lambda_2=\frac{\lambda_2}{\lambda_1}\ne1}$。
+
+      把右边移到左边，${(1-\bar\lambda_1\lambda_2)\langle\vb x,\vb y\rangle=0}$。括号里不是$0$，所以${\langle\vb x,\vb y\rangle=0}$，两个特征向量正交。
   reference: |
     $\langle U\vb v,U\vb v\rangle=\langle\vb v,\vb v\rangle$给出$|\lambda|^2=1$。$\langle\vb x,\vb y\rangle=\bar\lambda_1\lambda_2\langle\vb x,\vb y\rangle$，而$\bar\lambda_1\lambda_2=\lambda_2/\lambda_1\ne1$，故正交。
 
 - id: p6
   tier: hard
   statement: |
-    设$A$是任意$m\times n$复矩阵。证明$A\HT A$是厄米矩阵，并且它的特征值都不小于$0$。
+    设$A$是任意$m\times n$复矩阵。
+
+    （1）证明$A\HT A$是厄米矩阵。
+
+    （2）证明它的特征值都不小于$0$。
   hints:
     - |
-      共轭转置也满足$(XY)\HT=Y\HT X\HT$、$(X\HT)\HT=X$。
+      （1）共轭转置也满足${(XY)\HT=Y\HT X\HT}$、${(X\HT)\HT=X}$。
+
+      （2）把$A\HT$从内积的一边挪到另一边。
     - |
-      设$A\HT A\vb v=\lambda\vb v$，$\vb v\ne\vb 0$，算$\langle\vb v,A\HT A\vb v\rangle$。
+      （1）算$(A\HT A)\HT$。
+
+      （2）设${A\HT A\vb v=\lambda\vb v}$，${\vb v\ne\vb 0}$，用两种办法算$\langle\vb v,A\HT A\vb v\rangle$。
     - |
-      $(A\HT A)\HT=A\HT(A\HT)\HT=A\HT A$，是厄米矩阵，特征值是实数。$\lambda\langle\vb v,\vb v\rangle=\langle\vb v,A\HT A\vb v\rangle=\langle A\vb v,A\vb v\rangle=\|A\vb v\|^2\ge0$，而$\langle\vb v,\vb v\rangle>0$，所以$\lambda\ge0$。实矩阵时就是$A\T A$，以后在[奇异值分解](lesson:math.linear-algebra.svd)里要用到它。
+      （1）乘积取共轭转置，次序颠倒：
+
+      $$
+      (A\HT A)\HT=A\HT(A\HT)\HT=A\HT A .
+      $$
+
+      它是$n$阶方阵，又等于自己的共轭转置，所以是厄米矩阵。
+
+      （2）由厄米矩阵的特征值是实数，$A\HT A$的特征值可以和$0$比大小。设${A\HT A\vb v=\lambda\vb v}$，${\vb v\ne\vb 0}$。一方面，${\langle\vb v,A\HT A\vb v\rangle=\lambda\langle\vb v,\vb v\rangle}$。另一方面，
+
+      $$
+      \langle\vb v,A\HT A\vb v\rangle=\vb v\HT A\HT A\vb v=(A\vb v)\HT(A\vb v)=\|A\vb v\|^2\ge0 .
+      $$
+
+      所以${\lambda\langle\vb v,\vb v\rangle\ge0}$。而${\langle\vb v,\vb v\rangle>0}$，于是${\lambda\ge0}$。
+
+      $A$是实矩阵时，它就是$A\T A$。以后在[奇异值分解](lesson:math.linear-algebra.svd)里要用到它。
   reference: |
     $(A\HT A)\HT=A\HT A$。$A\HT A\vb v=\lambda\vb v$时$\lambda\|\vb v\|^2=\|A\vb v\|^2\ge0$，故$\lambda\ge0$。
 
 - id: p7
   tier: thinking
   statement: |
-    旋转矩阵（rotation matrix）$R_\theta$（$0<\theta<\pi$）不是厄米矩阵，特征值$e^{\pm i\theta}$也不是实数。验证$U=\frac1{\sqrt2}\begin{pmatrix}1&1\\-i&i\end{pmatrix}$是酉矩阵，并且$R_\theta=U\begin{pmatrix}e^{i\theta}&0\\0&e^{-i\theta}\end{pmatrix}U\HT$。能用酉矩阵对角化（diagonalization）的，为什么不只是厄米矩阵？
+    设${0<\theta<\pi}$。旋转矩阵（rotation matrix）$R_\theta$不是厄米矩阵，特征值$e^{\pm i\theta}$也不是实数。
+
+    （1）验证$U=\frac1{\sqrt2}\begin{pmatrix}1&1\\-i&i\end{pmatrix}$是酉矩阵，并且
+
+    $$
+    R_\theta=U\begin{pmatrix}e^{i\theta}&0\\0&e^{-i\theta}\end{pmatrix}U\HT .
+    $$
+
+    （2）能用酉矩阵对角化（diagonalization）的，为什么不只是厄米矩阵？
   hints:
     - |
-      $U$的两列是$R_\theta$属于$e^{i\theta}$、$e^{-i\theta}$的特征向量$(1,-i)$、$(1,i)$，各除以$\sqrt2$。
+      （1）$U$的两列和$R_\theta$有什么关系？
+
+      （2）厄米矩阵用酉矩阵对角化时，中间的对角矩阵$D$有什么特别的地方？
     - |
-      验证$R_\theta(1,-i)=(\cos\theta+i\sin\theta,\sin\theta-i\cos\theta)=e^{i\theta}(1,-i)$，另一个同理。
+      （1）两列是$(1,-i)$、$(1,i)$各除以$\sqrt2$。算$R_\theta$作用在它们上面的结果。
+
+      （2）设${A=UDU\HT}$，$D$的对角元可以是复数。比较$AA\HT$和$A\HT A$。
     - |
-      两列的内积是$\frac12\bigl(1\cdot1+\overline{(-i)}\cdot i\bigr)=\frac12(1+i\cdot i)=0$，长度都是$1$，$U$是酉矩阵；$R_\theta U=UD$，所以$R_\theta=UDU\HT$。厄米矩阵用酉矩阵对角化时$D$是实的；$D$允许是复数时，条件放宽成$A$与$A\HT$可以交换：$R_\theta R_\theta\HT=I=R_\theta\HT R_\theta$。满足$AA\HT=A\HT A$的矩阵叫正规矩阵（normal matrix），正好是能用酉矩阵对角化的那些。
+      （1）两列的内积是
+
+      $$
+      \frac12\bigl(1\cdot1+\overline{(-i)}\cdot i\bigr)=\frac12(1+i\cdot i)=0 .
+      $$
+
+      两列的长度都是${\frac1{\sqrt2}\sqrt{1+1}=1}$。所以$U$是酉矩阵。
+
+      再看$R_\theta$作用在第一列的方向上：
+
+      $$
+      R_\theta\begin{pmatrix}1\\-i\end{pmatrix}=\begin{pmatrix}\cos\theta+i\sin\theta\\\sin\theta-i\cos\theta\end{pmatrix}=e^{i\theta}\begin{pmatrix}1\\-i\end{pmatrix}.
+      $$
+
+      最后一步用到${-i(\cos\theta+i\sin\theta)=\sin\theta-i\cos\theta}$。把$i$都换成$-i$，就得到${R_\theta(1,i)=e^{-i\theta}(1,i)}$。
+
+      两式合起来，就是${R_\theta U=UD}$，$D$的对角元依次是这两个特征值。两边右乘$U\HT$，得${R_\theta=UDU\HT}$。
+
+      （2）厄米矩阵的特征值是实数，所以它的$D$是实的。用酉矩阵对角化，却没有要求$D$是实的。放开这一条，就多出了像$R_\theta$这样的矩阵。
+
+      多出来的有哪些？设${A=UDU\HT}$，$D$的对角元是任意复数。取共轭转置，${A\HT=U\bar DU\HT}$。于是
+
+      $$
+      AA\HT=UD\bar DU\HT,\qquad A\HT A=U\bar DDU\HT .
+      $$
+
+      对角矩阵相乘可以交换次序，所以${AA\HT=A\HT A}$。满足这个等式的矩阵叫正规矩阵（normal matrix）。
+
+      反过来，正规矩阵都能用酉矩阵对角化。这是定理，这里不证。所以能用酉矩阵对角化的，正好是正规矩阵。
+
+      厄米矩阵是正规的，因为两边都是$A^2$。酉矩阵也是正规的，因为两边都是$I$。$R_\theta$是实的酉矩阵，自然也在里面。
   reference: |
-    $(1,\mp i)$是$R_\theta$属于$e^{\pm i\theta}$的特征向量，彼此正交，单位化得酉矩阵$U$，$R_\theta=UDU\HT$。能用酉矩阵对角化的正是满足$AA\HT=A\HT A$的正规矩阵，厄米矩阵和酉矩阵都在其中。
+    （1）$(1,\mp i)$是$R_\theta$属于$e^{\pm i\theta}$的特征向量，彼此正交，单位化得酉矩阵$U$，$R_\theta=UDU\HT$。
+
+    （2）厄米矩阵对应$D$是实的，放开成复数就多出别的矩阵。能用酉矩阵对角化的正是满足$AA\HT=A\HT A$的正规矩阵，厄米矩阵和酉矩阵都在其中。答出「$D$不必是实的」并举出$R_\theta$即可，正规矩阵的名字和定理不要求。
 
 - id: p8
   tier: thinking
   statement: |
-    设$A$是厄米矩阵。为什么对每个$\vb x\in\C^n$，$\langle\vb x,A\vb x\rangle$都是实数？反过来，若方阵$A$使$\langle\vb x,A\vb x\rangle$对每个$\vb x$都是实数，$A$一定是厄米矩阵吗？实数里有没有类似的结论？
+    （1）设$A$是$n$阶厄米矩阵。为什么对每个${\vb x\in\C^n}$，$\langle\vb x,A\vb x\rangle$都是实数？
+
+    （2）反过来，设$A$是$n$阶复方阵。如果$\langle\vb x,A\vb x\rangle$对每个${\vb x\in\C^n}$都是实数，$A$一定是厄米矩阵吗？
+
+    （3）换成实矩阵、实向量和点积，有没有类似的结论？
   hints:
     - |
-      $\overline{\langle\vb x,A\vb x\rangle}=\langle A\vb x,\vb x\rangle$。
+      （1）一个数是实数，就是它等于自己的共轭。
+
+      （2）挑几个简单的$\vb x$代进去，看$A$的元素受到什么限制。
+
+      （3）实数的情形，条件还有内容吗？
     - |
-      反过来，取$\vb x=\vb e_j+\vb e_k$和$\vb x=\vb e_j+i\vb e_k$，看$a_{jk}$和$a_{kj}$。
+      （1）${\overline{\langle\vb x,A\vb x\rangle}=\langle A\vb x,\vb x\rangle}$。
+
+      （2）依次用$\vb e_j$、$\vb e_j+\vb e_k$、$\vb e_j+i\vb e_k$代进去。看$a_{jk}$和$a_{kj}$受到什么限制。
+
+      （3）对$\begin{pmatrix}0&1\\-1&0\end{pmatrix}$算${\vb x\cdot A\vb x}$。
     - |
-      $A\HT=A$时$\overline{\langle\vb x,A\vb x\rangle}=\langle A\vb x,\vb x\rangle=\langle\vb x,A\vb x\rangle$，是实数。反过来：取$\vb e_j$得$a_{jj}$是实数；取$\vb e_j+\vb e_k$得$a_{jk}+a_{kj}$是实数，取$\vb e_j+i\vb e_k$得$i(a_{jk}-a_{kj})$是实数，两者合起来就是$a_{kj}=\bar a_{jk}$，$A$是厄米矩阵。实数里没有这样的结论：$\begin{pmatrix}0&1\\-1&0\end{pmatrix}$不对称，$\vb x\T A\vb x$却恒为$0$；复数里多了$i$这个方向，才能把矩阵完全确定下来。
+      （1）交换内积的两边要取共轭，再把$A$挪到另一边：
+
+      $$
+      \overline{\langle\vb x,A\vb x\rangle}=\langle A\vb x,\vb x\rangle=\langle\vb x,A\vb x\rangle .
+      $$
+
+      它等于自己的共轭，所以是实数。
+
+      （2）一定是。取${\vb x=\vb e_j}$，得到的是$a_{jj}$，所以主对角元都是实数。
+
+      设${j\ne k}$。取${\vb x=\vb e_j+\vb e_k}$，得到${a_{jj}+a_{kk}+a_{jk}+a_{kj}}$。前两项是实数，所以${a_{jk}+a_{kj}}$是实数，$a_{jk}$和$a_{kj}$的虚部正好相反。
+
+      再取${\vb x=\vb e_j+i\vb e_k}$。第$k$个分量在左边要取共轭，得到${a_{jj}+a_{kk}+i(a_{jk}-a_{kj})}$。所以$i(a_{jk}-a_{kj})$是实数，$a_{jk}$和$a_{kj}$的实部相同。
+
+      实部相同，虚部相反，就是${a_{kj}=\bar a_{jk}}$。所以${A\HT=A}$，$A$是厄米矩阵。
+
+      （3）没有。实矩阵和实向量算出来的${\vb x\cdot A\vb x}$本来就是实数，这个条件什么也没说。例如$A=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$不对称，却有
+
+      $$
+      \vb x\cdot A\vb x=x_1x_2-x_2x_1=0 .
+      $$
+
+      对每个实向量都算出$0$，和零矩阵（zero matrix）分不开。换成复向量就分得开了：取${\vb x=(1,i)}$，算出来是$2i$，不是实数。第（2）问里起作用的，正是$\vb e_j+i\vb e_k$这样的向量，实数里没有它们。
   reference: |
-    厄米时$\langle\vb x,A\vb x\rangle$等于自己的共轭。反之取$\vb e_j$、$\vb e_j+\vb e_k$、$\vb e_j+i\vb e_k$可得$a_{kj}=\bar a_{jk}$。实数时不成立，如反对称矩阵使$\vb x\T A\vb x\equiv0$。
+    （1）厄米时$\langle\vb x,A\vb x\rangle$等于自己的共轭。
+
+    （2）取$\vb e_j$、$\vb e_j+\vb e_k$、$\vb e_j+i\vb e_k$可得$a_{kj}=\bar a_{jk}$，所以一定是厄米矩阵。
+
+    （3）实数时不成立，如反对称矩阵使$\vb x\T A\vb x\equiv0$。

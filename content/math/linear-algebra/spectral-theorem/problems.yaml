@@ -21,16 +21,20 @@
     - |
       由谱定理，能这样写的恰好是实对称矩阵。
     - |
-      逐个看$A\T=A$是否成立。
+      逐个看${A\T=A}$是否成立。
     - |
-      选项 A、D、E 是对称矩阵，能写成$QDQ\T$。选项 B 能对角化，特征向量$(1,0)$、$(1,1)$却不正交；选项 C 是旋转，连实数特征值都没有。
+      选项 A、D、E 是对称矩阵，能写成$QDQ\T$。
+
+      选项 B 不行。它能对角化，特征向量$(1,0)$、$(1,1)$却不正交。选项 C 也不行。它是旋转，连实数特征值都没有。
+
+      所以选 A、D、E。
   solution: |
-    能写成$QDQ\T$的恰好是实对称矩阵：选项 A、D、E。
+    能写成$QDQ\T$的恰好是实对称矩阵，所以选 A、D、E。
 
 - id: p2
   tier: easy
   statement: |
-    二阶实对称矩阵$A$有特征值$3$和$-1$，属于$3$的特征向量是$(1,2)$。属于$-1$的特征向量写成$(2,k)$的形式，求$k$。
+    二阶实对称矩阵$A$有特征值 3 和 −1，$(1,2)$是属于 3 的特征向量。属于 −1 的特征向量写成$(2,k)$的形式，求$k$。
   answer:
     type: number
     value: -1
@@ -38,16 +42,16 @@
     - |
       属于不同特征值的特征向量互相正交。
     - |
-      $(2,k)\cdot(1,2)=2+2k=0$。
+      所以${(2,k)\cdot(1,2)=2+2k=0}$。
     - |
-      $k=-1$。在平面里，和$(1,2)$正交的方向只有一个，就是$(2,-1)$的方向。
+      解得${k=-1}$。平面里和$(1,2)$垂直的直线只有一条，就是$(2,-1)$所在的那条。填 `-1`。
   solution: |
-    $(2,k)\cdot(1,2)=0$，$k=-1$，填 `-1`。
+    两个特征向量正交，${(2,k)\cdot(1,2)=2+2k=0}$，所以${k=-1}$，填 `-1`。
 
 - id: p3
   tier: medium
   statement: |
-    二阶实对称矩阵$A$的特征值是$1$和$3$，属于$1$的特征向量是$(1,1)$。求$A$，按行填写四个元素。
+    二阶实对称矩阵$A$的特征值是 1 和 3，$(1,1)$是属于 1 的特征向量。求$A$，按行填写四个元素。
   answer:
     type: tuple
     value: [2, -1, -1, 2]
@@ -55,81 +59,195 @@
     - |
       属于$3$的特征向量和$(1,1)$正交，可以取$(1,-1)$。
     - |
-      用谱分解$A=1\cdot\vb q_1\vb q_1\T+3\cdot\vb q_2\vb q_2\T$，$\vb q_1=\frac1{\sqrt2}(1,1)$，$\vb q_2=\frac1{\sqrt2}(1,-1)$。
+      取${\vb q_1=\frac1{\sqrt2}(1,1)}$，${\vb q_2=\frac1{\sqrt2}(1,-1)}$，用谱分解${A=1\cdot\vb q_1\vb q_1\T+3\cdot\vb q_2\vb q_2\T}$。
     - |
-      $\vb q_1\vb q_1\T=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}$，$\vb q_2\vb q_2\T=\frac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}$，$A=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$。验算：$A(1,1)=(1,1)$，$A(1,-1)=(3,-3)$。
+      两个投影的矩阵是
+
+      $$
+      \vb q_1\vb q_1\T=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix},\qquad \vb q_2\vb q_2\T=\frac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+      $$
+
+      第一个加上第二个的$3$倍，得$A=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$。
+
+      验算：${A(1,1)=(1,1)}$，${A(1,-1)=(3,-3)}$，特征值确实是 1 和 3。填 `2, -1, -1, 2`。
   solution: |
     $A=\vb q_1\vb q_1\T+3\vb q_2\vb q_2\T=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$，填 `2, -1, -1, 2`。
 
 - id: p4
   tier: medium
   statement: |
-    三阶实对称矩阵$A$的特征值是$2$、$2$、$5$，属于$5$的特征向量是$(1,1,1)$。求$A$的第$1$行第$2$列的元素。
+    三阶实对称矩阵$A$的特征值是 2、2、5，$(1,1,1)$是属于 5 的特征向量。求$A$的第 1 行第 2 列的元素。
   answer:
     type: number
     value: 1
   hints:
     - |
-      属于$2$的特征空间是$(1,1,1)$的正交补，平面$x+y+z=0$。
+      属于 2 的特征向量没有给出，也不用去求。它们组成和$(1,1,1)$垂直的平面，看看$A$在这个平面上和在$(1,1,1)$上各做什么。
     - |
-      令$\vb q=\frac1{\sqrt3}(1,1,1)$。谱分解里属于$2$的那部分是$2(I-\vb q\vb q\T)$，所以$A=2(I-\vb q\vb q\T)+5\vb q\vb q\T=2I+3\vb q\vb q\T$。
+      令${\vb q=\frac1{\sqrt3}(1,1,1)}$。把向量投影到平面${x+y+z=0}$上的矩阵是$I-\vb q\vb q\T$，所以${A=2(I-\vb q\vb q\T)+5\vb q\vb q\T}$。
     - |
-      $3\vb q\vb q\T$的每个元素都是$3\cdot\frac13=1$，$A=2I+\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix}$，第$1$行第$2$列是$1$。验算：$A(1,1,1)=(5,5,5)$，$A(1,-1,0)=(2,-2,0)$。
+      令${\vb q=\frac1{\sqrt3}(1,1,1)}$。每个向量都是两部分之和：在$\vb q$上的投影，和垂直于$\vb q$的部分。前一部分乘 5，后一部分乘 2，所以
+
+      $$
+      A=5\vb q\vb q\T+2(I-\vb q\vb q\T)=2I+3\vb q\vb q\T .
+      $$
+
+      $\vb q\vb q\T$的每个元素都是$\frac13$，$3\vb q\vb q\T$的每个元素就都是 1。于是
+
+      $$
+      A=\begin{pmatrix}3&1&1\\1&3&1\\1&1&3\end{pmatrix}.
+      $$
+
+      第 1 行第 2 列是 1。验算：${A(1,1,1)=(5,5,5)}$，${A(1,-1,0)=(2,-2,0)}$。填 `1`。
   solution: |
-    $A=2I+3\vb q\vb q\T=\begin{pmatrix}3&1&1\\1&3&1\\1&1&3\end{pmatrix}$，填 `1`。
+    令${\vb q=\frac1{\sqrt3}(1,1,1)}$，则$A=2I+3\vb q\vb q\T=\begin{pmatrix}3&1&1\\1&3&1\\1&1&3\end{pmatrix}$，填 `1`。
 
 - id: p5
   tier: hard
   statement: |
-    设$A$是实对称矩阵，并且对某个正整数$k$有$A^k=O$。证明$A=O$。不对称时结论还成立吗？
+    设$A$是实对称矩阵，并且对某个正整数$k$有${A^k=O}$。
+
+    （1）证明${A=O}$。
+
+    （2）去掉「对称」这个条件，结论还成立吗？
   hints:
     - |
-      由谱定理写$A=QDQ\T$，算$A^k$。
+      （1）由谱定理写${A=QDQ\T}$，算$A^k$。
+
+      （2）找一个不是$O$、平方却是$O$的矩阵。
     - |
-      $A^k=QD^kQ\T$，所以$D^k=Q\T A^kQ=O$。
+      （1）${A^k=QD^kQ\T}$，所以${D^k=Q\T A^kQ=O}$。
+
+      （2）试只有右上角不是 0 的二阶矩阵。
     - |
-      $D^k$的对角元是$\lambda_i^k$，都为$0$，所以每个$\lambda_i=0$，$D=O$，$A=QDQ\T=O$。不对称时不成立：$N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$满足$N^2=O$，$N\ne O$，它不能对角化。
+      （1）由谱定理，${A=QDQ\T}$，$Q$是正交矩阵，$D$是实对角矩阵。中间的$Q\T Q$都是$I$，所以${A^k=QD^kQ\T}$。左边乘$Q\T$，右边乘$Q$，得
+
+      $$
+      D^k=Q\T A^kQ=Q\T OQ=O .
+      $$
+
+      $D^k$的主对角元是$\lambda_1^k,\dots,\lambda_n^k$，它们都是 0。一个数的$k$次方是 0，这个数就是 0，所以各${\lambda_i=0}$，${D=O}$。于是${A=QDQ\T=O}$。
+
+      （2）不成立。取$N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$，它不对称，${N^2=O}$，而${N\ne O}$。它的特征值也全是 0，可是它不能对角化。知道特征值全是 0，推不出它是$O$。
   reference: |
-    $A=QDQ\T$，$A^k=QD^kQ\T=O$推出$D^k=O$，各$\lambda_i=0$，$A=O$。不对称时有反例$\begin{pmatrix}0&1\\0&0\end{pmatrix}$。
+    （1）$A=QDQ\T$，$A^k=QD^kQ\T=O$推出$D^k=O$，各$\lambda_i=0$，$A=O$。
+
+    （2）不成立，反例$\begin{pmatrix}0&1\\0&0\end{pmatrix}$。
 
 - id: p6
   tier: hard
   statement: |
-    设$A$、$B$是$n$阶实对称矩阵，$AB=BA$，并且$A$的$n$个特征值互不相同。证明有同一个正交矩阵$Q$，使$Q\T AQ$、$Q\T BQ$都是对角矩阵。
+    设$A$、$B$是同阶的实对称矩阵，${AB=BA}$。又设$A$的特征值两两不同，都不是重根。证明有同一个正交矩阵$Q$，使$Q\T AQ$、$Q\T BQ$都是对角矩阵。
   hints:
     - |
-      设$A\vb q=\lambda\vb q$，看$A(B\vb q)$等于什么。
+      设${A\vb q=\lambda\vb q}$，看$A(B\vb q)$等于什么。
     - |
-      $A(B\vb q)=B(A\vb q)=\lambda B\vb q$，所以$B\vb q$也在属于$\lambda$的特征空间里。这个特征空间是几维的？
+      ${A(B\vb q)=B(A\vb q)=\lambda B\vb q}$，所以$B\vb q$也在属于$\lambda$的特征空间里。这个特征空间是几维的？
     - |
-      特征值互不相同，每个特征空间都是一维的，$B\vb q$只能是$\vb q$的倍数，即$\vb q$也是$B$的特征向量。取$A$的一组由单位特征向量组成的正交规范基作$Q$的各列，它们也都是$B$的特征向量，所以$Q\T AQ$、$Q\T BQ$都是对角矩阵。（特征值有重复时结论仍成立，要在每个特征空间里再对$B$用谱定理。）
+      设$A$是$n$阶的。由谱定理，$A$有一组由特征向量组成的正交规范基$\vb q_1,\dots,\vb q_n$，${A\vb q_i=\lambda_i\vb q_i}$。以它们为各列的$Q$是正交矩阵。下面证明每个$\vb q_i$也是$B$的特征向量。
+
+      因为${AB=BA}$，
+
+      $$
+      A(B\vb q_i)=B(A\vb q_i)=\lambda_iB\vb q_i .
+      $$
+
+      所以$B\vb q_i$在$A$属于$\lambda_i$的特征空间里。$A$的$n$个特征值互不相同，每个特征空间都是一维的，里面只有$\vb q_i$的倍数。于是有数$\mu_i$，使${B\vb q_i=\mu_i\vb q_i}$。
+
+      以各$\lambda_i$为主对角元的对角矩阵记作$D_1$，以各$\mu_i$为主对角元的记作$D_2$。把上面的等式按列排起来，就是${AQ=QD_1}$和${BQ=QD_2}$。左边乘${Q\T=Q^{-1}}$，得${Q\T AQ=D_1}$，${Q\T BQ=D_2}$，都是对角矩阵。
+
+      $A$的特征值有重复时，结论仍成立，只是要多一步。这时特征空间不止一维，$B$把它送回自己，要在里面再对$B$用一次谱定理。
   reference: |
-    $A\vb q=\lambda\vb q$时$A(B\vb q)=\lambda B\vb q$；特征空间一维，故$B\vb q\parallel\vb q$。$A$的正交规范特征向量也是$B$的特征向量，同一个$Q$把两者都对角化。
+    $A\vb q=\lambda\vb q$时$A(B\vb q)=\lambda B\vb q$；特征空间一维，故$B\vb q$是$\vb q$的倍数。$A$的正交规范特征向量也是$B$的特征向量，同一个$Q$把两者都对角化。
 
 - id: p7
   tier: thinking
   statement: |
-    复矩阵$\begin{pmatrix}0&i\\i&0\end{pmatrix}$等于自己的转置，特征值却是$\pm i$。「特征值是实数」的证明，用到$A$是实矩阵的是哪一步？把条件「$A\T=A$」换成什么，证明又能走通？
+    复矩阵$\begin{pmatrix}0&i\\i&0\end{pmatrix}$等于自己的转置，特征值却是$\pm i$。
+
+    （1）讲解里「特征值是实数」的证明，用到$A$是实矩阵的是哪一步？
+
+    （2）把条件「${A\T=A}$」换成什么，证明又能走通？
   hints:
     - |
-      证明里先把$\bar{\vb v}\T A\vb v$取共轭，得到$\vb v\T\bar A\bar{\vb v}$。
+      （1）证明里把${c=\bar{\vb v}\T A\vb v}$取了共轭。$A$的元素要是复数，取共轭得到什么？
+
+      （2）证明要的是${c=\bar c}$。把$c$的转置和$\bar c$写在一起比较。
     - |
-      $A$是实矩阵时$\bar A=A$，这一步才得到$\vb v\T A\bar{\vb v}$。
+      （1）一般地，${\bar c=\vb v\T\bar A\bar{\vb v}}$，$\bar A$是各元素取共轭的矩阵。
+
+      （2）$c$的转置是$\vb v\T A\T\bar{\vb v}$。它和$\bar c$什么时候一样？
     - |
-      取共轭那一步用了$\bar A=A$；复对称矩阵的$\bar A\ne A$，$\bar{\vb v}\T A\vb v$不一定是实数。证明真正需要的是$\bar A\T=A$：这时$\bar{\vb v}\T A\vb v$的共轭是$\vb v\T\bar A\bar{\vb v}=(\bar{\vb v}\T\bar A\T\vb v)\T=\bar{\vb v}\T A\vb v$，仍是实数。满足$\bar A\T=A$的矩阵叫厄米矩阵（Hermitian matrix），见[复内积空间、厄米矩阵与酉矩阵](lesson:math.linear-algebra.hermitian-unitary)；实矩阵时它就是对称矩阵。
+      （1）是取共轭那一步。各元素取共轭的矩阵记作$\bar A$。一般地，
+
+      $$
+      \bar c=\overline{\bar{\vb v}\T A\vb v}=\vb v\T\bar A\bar{\vb v}.
+      $$
+
+      $A$是实矩阵时${\bar A=A}$，右边才是$\vb v\T A\bar{\vb v}$。题里的矩阵$\bar A$和$A$差一个负号，这一步走不通，$c$就不一定是实数。例如${\vb v=(1,1)}$是属于$i$的特征向量，算出来${c=2i}$。
+
+      （2）换成${\bar A\T=A}$，也就是各元素取共轭再转置，等于自己。
+
+      $c$是$1\times1$矩阵，转置以后不变，所以${c=\vb v\T A\T\bar{\vb v}}$。${\bar A\T=A}$的两边取转置，得${A\T=\bar A}$。于是${c=\vb v\T\bar A\bar{\vb v}=\bar c}$，$c$是实数。
+
+      后面的步子不变。${c=\lambda\bar{\vb v}\T\vb v}$，而$\bar{\vb v}\T\vb v$是正数，所以$\lambda$是实数。
+
+      满足${\bar A\T=A}$的矩阵叫作厄米矩阵（Hermitian matrix），见[复内积空间、厄米矩阵与酉矩阵](lesson:math.linear-algebra.hermitian-unitary)。元素都是实数时，它就是对称矩阵。
   reference: |
-    用到实矩阵的是$\overline{\bar{\vb v}\T A\vb v}=\vb v\T A\bar{\vb v}$这一步（需要$\bar A=A$）。条件应换成$\bar A\T=A$（厄米矩阵），证明照样成立。
+    （1）用到实矩阵的是$\overline{\bar{\vb v}\T A\vb v}=\vb v\T A\bar{\vb v}$这一步（需要$\bar A=A$）。
+
+    （2）条件应换成$\bar A\T=A$（厄米矩阵），证明照样成立。
 
 - id: p8
   tier: thinking
   statement: |
-    实对称矩阵$A$的特征值都为正时，令$\sqrt A=Q\sqrt DQ\T$，$\sqrt D$的对角元是特征值的正平方根。验证$(\sqrt A)^2=A$，并求$A=\begin{pmatrix}5&4\\4&5\end{pmatrix}$的$\sqrt A$。这样的矩阵平方根有什么用？
+    设实对称矩阵${A=QDQ\T}$的特征值都为正。令${\sqrt A=Q\sqrt DQ\T}$，$\sqrt D$的主对角元是各特征值的正平方根。
+
+    （1）验证${(\sqrt A)^2=A}$。
+
+    （2）求$A=\begin{pmatrix}5&4\\4&5\end{pmatrix}$的$\sqrt A$。
+
+    （3）这样的矩阵平方根有什么用？
   hints:
     - |
-      $(Q\sqrt DQ\T)^2=Q\sqrt D(Q\T Q)\sqrt DQ\T$。
+      （1）两个$Q\sqrt DQ\T$相乘，中间是什么？
+
+      （2）先求$A$的特征值和特征向量，再用谱分解。
+
+      （3）把$\vb x\cdot A\vb x$用$\sqrt A$写出来。
     - |
-      $A$的特征值是$9$、$1$，特征向量是$(1,1)$、$(1,-1)$。
+      （1）中间是${Q\T Q=I}$。
+
+      （2）$A$的特征值是 9、1，特征向量依次是$(1,1)$、$(1,-1)$。
+
+      （3）$\sqrt A$也是对称矩阵，可以从点积的一边挪到另一边。
     - |
-      $(\sqrt A)^2=Q(\sqrt D)^2Q\T=QDQ\T=A$。用谱分解，$\sqrt A=3\cdot\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}+1\cdot\frac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}=\begin{pmatrix}2&1\\1&2\end{pmatrix}$，验算$\begin{pmatrix}2&1\\1&2\end{pmatrix}^2=\begin{pmatrix}5&4\\4&5\end{pmatrix}$。分析力学里求小振动（small oscillations）的简正坐标（normal coordinates），第一步就用$D^{1/2}$把动能变成平方和（见[小振动与简正坐标](lesson:physics.analytical-mechanics.small-oscillations)）。
+      （1）${Q\T Q=I}$，所以
+
+      $$
+      (\sqrt A)^2=Q\sqrt D(Q\T Q)\sqrt DQ\T=Q(\sqrt D)^2Q\T=QDQ\T=A .
+      $$
+
+      （2）$A$的特征值是 9 和 1，特征向量是$(1,1)$和$(1,-1)$。两个特征值的正平方根是 3 和 1，用谱分解，
+
+      $$
+      \sqrt A=3\cdot\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}+1\cdot\frac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}=\begin{pmatrix}2&1\\1&2\end{pmatrix}.
+      $$
+
+      验算：$\begin{pmatrix}2&1\\1&2\end{pmatrix}^2=\begin{pmatrix}5&4\\4&5\end{pmatrix}$。注意它不是把每个元素各开平方。
+
+      （3）它能把带交叉项的式子变成平方和。$\sqrt A$对称，所以
+
+      $$
+      \vb x\cdot A\vb x=\vb x\cdot\sqrt A\sqrt A\vb x=\sqrt A\vb x\cdot\sqrt A\vb x=|\sqrt A\vb x|^2 .
+      $$
+
+      对（2）里的$A$，左边是$5x_1^2+8x_1x_2+5x_2^2$，右边是${(2x_1+x_2)^2+(x_1+2x_2)^2}$。换成新坐标${\vb y=\sqrt A\vb x}$，它就是$y_1^2+y_2^2$。
+
+      分析力学里研究小振动（small oscillations），要求简正坐标（normal coordinates）。第一步就是这样把动能变成平方和，见[小振动与简正坐标](lesson:physics.analytical-mechanics.small-oscillations)。那里用的是$\sqrt DQ\T$，和$\sqrt A$只差左边乘一个正交矩阵$Q$，长度一样。
   reference: |
-    $(\sqrt A)^2=Q\sqrt D\sqrt DQ\T=A$。$A$的谱分解给出$\sqrt A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$。
+    （1）$(\sqrt A)^2=Q\sqrt D\sqrt DQ\T=A$。
+
+    （2）$A$的谱分解给出$\sqrt A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$。
+
+    （3）答到$\vb x\cdot A\vb x=|\sqrt A\vb x|^2$、能换坐标变成平方和即可，小振动的动能是一个例子。

@@ -9,33 +9,52 @@
     - |
       张量积的维数是两个空间维数之积。
     - |
-      $\dim P_2=3$，基是$1,x,x^2$；$\dim\R^2=2$。
+      $P_2$的一组基是$1,x,x^2$，${\dim P_2=3}$。${\dim\R^2=2}$。
     - |
-      基是$1\otimes\vb e_1,\ 1\otimes\vb e_2,\ x\otimes\vb e_1,\ \dots,\ x^2\otimes\vb e_2$，共$3\times2=6$个。
+      每个基向量各配一次，得到
+
+      $$
+      \begin{gathered}
+      1\otimes\vb e_1,\quad1\otimes\vb e_2,\quad x\otimes\vb e_1,\\
+      x\otimes\vb e_2,\quad x^2\otimes\vb e_1,\quad x^2\otimes\vb e_2 ,
+      \end{gathered}
+      $$
+
+      共${3\times2=6}$个，填 `6`。
   solution: |
-    $\dim(P_2\otimes\R^2)=3\times2=6$，填 `6`。
+    次数不超过 2 的多项式有三个系数，${\dim P_2=3}$。所以${\dim(P_2\otimes\R^2)=3\times2=6}$，填 `6`。
+
+    要是只把两个空间的向量并排放成一对，维数就是${3+2=5}$。张量积记的是每一对基向量各配多少，所以是相乘。
 
 - id: p2
   tier: easy
   statement: |
-    在$\R^2\otimes\R^2$里，求$(2,-1)\otimes(1,3)$在基$\vb e_i\otimes\vb e_j$下的系数，按$t_{11},t_{12},t_{21},t_{22}$的顺序填写。
+    $\R^2\otimes\R^2$的一组基是$\vb e_i\otimes\vb e_j$。$t_{ij}$是$(2,-1)\otimes(1,3)$在这组基下的系数。求这四个数，按$t_{11},t_{12},t_{21},t_{22}$的顺序填写。
   answer:
     type: tuple
     value: [2, 6, -1, -3]
   hints:
     - |
-      $t_{ij}=x_iy_j$。
+      系数是${t_{ij}=x_iy_j}$。
     - |
-      $x=(2,-1)$，$y=(1,3)$，系数矩阵是一列乘一行。
+      这里${\vb x=(2,-1)}$，${\vb y=(1,3)}$。系数排成的矩阵是一列乘一行。
     - |
-      $t_{11}=2\cdot1=2$，$t_{12}=2\cdot3=6$，$t_{21}=-1\cdot1=-1$，$t_{22}=-1\cdot3=-3$。
+      第一行是${2\cdot1=2}$、${2\cdot3=6}$。第二行是${-1\cdot1=-1}$、${-1\cdot3=-3}$。填 `2, 6, -1, -3`。
   solution: |
-    系数是$x_iy_j$，填 `2, 6, -1, -3`。
+    系数是$x_iy_j$，排成矩阵，
+
+    $$
+    \begin{pmatrix}2\\-1\end{pmatrix}\begin{pmatrix}1&3\end{pmatrix}=\begin{pmatrix}2&6\\-1&-3\end{pmatrix}.
+    $$
+
+    填 `2, 6, -1, -3`。两行都是$(1,3)$的倍数，倍数正好是第一个向量的两个坐标。
 
 - id: p3
   tier: medium
   statement: |
-    $f(\vb u,\vb v)=2u_1v_1+u_1v_2-3u_2v_2$是$\R^2\times\R^2$上的双线性函数，$F$是$\R^2\otimes\R^2$上使$F(\vb u\otimes\vb v)=f(\vb u,\vb v)$的线性函数。求$F(T)$，其中$T=\vb e_1\otimes\vb e_2+2\,\vb e_2\otimes\vb e_1-\vb e_2\otimes\vb e_2$。
+    ${f(\vb u,\vb v)=2u_1v_1+u_1v_2-3u_2v_2}$是$\R^2\times\R^2$上的双线性函数。$F$是$\R^2\otimes\R^2$上的线性函数，满足${F(\vb u\otimes\vb v)=f(\vb u,\vb v)}$。
+
+    取${T=\vb e_1\otimes\vb e_2+2\,\vb e_2\otimes\vb e_1-\vb e_2\otimes\vb e_2}$，求$F(T)$。
   answer:
     type: number
     value: 4
@@ -43,89 +62,220 @@
     - |
       $F$在基$\vb e_i\otimes\vb e_j$上的值是$f(\vb e_i,\vb e_j)$。
     - |
-      $f(\vb e_1,\vb e_2)=1$，$f(\vb e_2,\vb e_1)=0$，$f(\vb e_2,\vb e_2)=-3$。
+      ${f(\vb e_1,\vb e_2)=1}$，${f(\vb e_2,\vb e_1)=0}$，${f(\vb e_2,\vb e_2)=-3}$。
     - |
-      $F(T)=f(\vb e_1,\vb e_2)+2f(\vb e_2,\vb e_1)-f(\vb e_2,\vb e_2)=1+0+3=4$。
+      $F$是线性的，逐项作用，
+
+      $$
+      \begin{aligned}
+      F(T)&=f(\vb e_1,\vb e_2)+2f(\vb e_2,\vb e_1)-f(\vb e_2,\vb e_2)\\
+      &=1+0+3=4 .
+      \end{aligned}
+      $$
+
+      填 `4`。
   solution: |
-    $F(T)=1+2\cdot0-(-3)=4$，填 `4`。
+    $f(\vb e_i,\vb e_j)$就是$u_iv_j$前面的系数。所以${f(\vb e_1,\vb e_2)=1}$，${f(\vb e_2,\vb e_2)=-3}$。式子里没有$u_2v_1$这一项，所以${f(\vb e_2,\vb e_1)=0}$。于是
+
+    $$
+    F(T)=1+2\cdot0-(-3)=4 ,
+    $$
+
+    填 `4`。
+
+    $T$写不成一个$\vb u\otimes\vb v$，不能直接代进$f$。$F$是线性的，拆成基再加就行。
 
 - id: p4
   tier: medium
   statement: |
-    在$\R^2\otimes\R^2$里，两个因子都换成基$\vb b_1'=(1,1)$、$\vb b_2'=(0,1)$。把$\vb e_1\otimes\vb e_2$写成$\sum t'_{kl}\,\vb b_k'\otimes\vb b_l'$，按$t'_{11},t'_{12},t'_{21},t'_{22}$的顺序填写。
+    在$\R^2\otimes\R^2$里，两个因子都换成基${\vb b_1'=(1,1)}$、${\vb b_2'=(0,1)}$。把$\vb e_1\otimes\vb e_2$写成$\sum t'_{kl}\,\vb b_k'\otimes\vb b_l'$，按$t'_{11},t'_{12},t'_{21},t'_{22}$的顺序填写。
   answer:
     type: tuple
     value: [0, 1, 0, -1]
   hints:
     - |
-      先把$\vb e_1$、$\vb e_2$用新基表示，再用双线性展开；也可以用$T'=QTQ\T$。
+      先把$\vb e_1$、$\vb e_2$用新基表示，再用双线性展开。也可以用${T'=QTQ\T}$。
     - |
-      $\vb e_2=\vb b_2'$，$\vb e_1=\vb b_1'-\vb b_2'$。
+      ${\vb e_2=\vb b_2'}$，${\vb e_1=\vb b_1'-\vb b_2'}$。
     - |
-      $\vb e_1\otimes\vb e_2=(\vb b_1'-\vb b_2')\otimes\vb b_2'=\vb b_1'\otimes\vb b_2'-\vb b_2'\otimes\vb b_2'$，系数是$0,1,0,-1$。用公式：$Q=\begin{pmatrix}1&0\\-1&1\end{pmatrix}$，$T=\begin{pmatrix}0&1\\0&0\end{pmatrix}$，$QTQ\T=\begin{pmatrix}0&1\\0&-1\end{pmatrix}$。
+      代进去展开，
+
+      $$
+      \vb e_1\otimes\vb e_2=(\vb b_1'-\vb b_2')\otimes\vb b_2'=\vb b_1'\otimes\vb b_2'-\vb b_2'\otimes\vb b_2' ,
+      $$
+
+      系数依次是$0,1,0,-1$，填 `0, 1, 0, -1`。
   solution: |
-    $\vb e_1\otimes\vb e_2=\vb b_1'\otimes\vb b_2'-\vb b_2'\otimes\vb b_2'$，填 `0, 1, 0, -1`。
+    ${\vb e_2=\vb b_2'}$，${\vb e_1=\vb b_1'-\vb b_2'}$，所以
+
+    $$
+    \vb e_1\otimes\vb e_2=\vb b_1'\otimes\vb b_2'-\vb b_2'\otimes\vb b_2' ,
+    $$
+
+    填 `0, 1, 0, -1`。
+
+    用公式验算。$Q$是新基排成的矩阵的逆，
+
+    $$
+    QTQ\T=\begin{pmatrix}1&0\\-1&1\end{pmatrix}\begin{pmatrix}0&1\\0&0\end{pmatrix}\begin{pmatrix}1&-1\\0&1\end{pmatrix}=\begin{pmatrix}0&1\\0&-1\end{pmatrix},
+    $$
+
+    结果一样。原来只有一项，换了基成了两项。可它们合起来仍是一个$\vb v\otimes\vb w$，所以系数排成的矩阵，秩还是$1$。
 
 - id: p5
   tier: hard
   statement: |
-    证明：在$V\otimes W$里，$\vb v\otimes\vb w=\vb 0$当且仅当$\vb v=\vb 0$或$\vb w=\vb 0$；再证明，若$\vb v\otimes\vb w=\vb v'\otimes\vb w'\ne\vb 0$，则有数$c\ne0$使$\vb v'=c\vb v$、$\vb w'=\frac1c\vb w$。
+    在$V\otimes W$里证明下面两条。
+
+    （1）${\vb v\otimes\vb w=\vb 0}$，当且仅当${\vb v=\vb 0}$或${\vb w=\vb 0}$。
+
+    （2）设${\vb v\otimes\vb w=\vb v'\otimes\vb w'\ne\vb 0}$。则有不为零的数$c$，使${\vb v'=c\vb v}$、${\vb w'=\frac1c\vb w}$。
   hints:
     - |
-      看系数矩阵$\vb x\vb y\T$：它什么时候是零矩阵（zero matrix）？
-    - |
-      $\vb x\ne\vb 0$、$\vb y\ne\vb 0$时，某个$x_i\ne0$、$y_j\ne0$，$x_iy_j\ne0$。第二问比较两个系数矩阵的各列。
-    - |
-      $\vb v\otimes\vb w$的系数矩阵是$\vb x\vb y\T$，元素$x_iy_j$。若$\vb x$、$\vb y$都不是零向量（zero vector），取$x_i\ne0$、$y_j\ne0$，则$x_iy_j\ne0$；反过来，有一个是零向量，系数全是$0$。
+      两个向量的坐标排成列$\vb x$、$\vb y$，看系数矩阵$\vb x\vb y\T$。
 
-      若$\vb x\vb y\T=\vb x'(\vb y')\T\ne O$，取$y_j\ne0$，比较第$j$列：$y_j\vb x=y'_j\vb x'$，所以$\vb x'$是$\vb x$的非零倍数，记$\vb x'=c\vb x$。代回去得$\vb x\vb y\T=c\,\vb x(\vb y')\T$，比较$x_i\ne0$的那一行，$\vb y=c\vb y'$，即$\vb w'=\frac1c\vb w$。
+      （1）它什么时候是零矩阵（zero matrix）？
+
+      （2）比较两个系数矩阵。
+    - |
+      （1）两列都不是$\vb 0$时，各有一个坐标不为$0$，它们的乘积就是系数矩阵里的一个元素。
+
+      （2）先挑一列来比，得出$\vb x'$和$\vb x$的关系。再挑一行来比。
+    - |
+      把两个向量的坐标排成列$\vb x$、$\vb y$。$\vb v\otimes\vb w$的系数矩阵就是$\vb x\vb y\T$，它的元素是各个$x_iy_j$。向量是零向量（zero vector），就是坐标全为零。
+
+      （1）两个向量里只要有一个是零向量，每个$x_iy_j$就都含一个为零的因子。系数全为零，所以${\vb v\otimes\vb w=\vb 0}$。
+
+      反过来，设两个都不是零向量。挑一个${x_i\ne0}$，再挑一个${y_j\ne0}$，则${x_iy_j\ne0}$。系数不全为零，所以${\vb v\otimes\vb w\ne\vb 0}$。
+
+      （2）把带撇的两个向量的坐标也排成列$\vb x'$、$\vb y'$。已知${\vb x\vb y\T=\vb x'(\vb y')\T}$，并且不是零矩阵。由第（1）问，四列都不是$\vb 0$。
+
+      挑一个${y_j\ne0}$，比较两边的第$j$列，
+
+      $$
+      y_j\vb x=y'_j\vb x' .
+      $$
+
+      左边不是$\vb 0$，所以${y'_j\ne0}$。令${c=\frac{y_j}{y'_j}}$，它不是$0$，并且${\vb x'=c\vb x}$。
+
+      把它代回去，得${\vb x\vb y\T=c\,\vb x(\vb y')\T}$。再挑一个${x_i\ne0}$，比较两边的第$i$行。两边除以$x_i$，得${\vb y=c\vb y'}$。
+
+      换回向量，就是${\vb v'=c\vb v}$、${\vb w'=\frac1c\vb w}$。所以$\vb v\otimes\vb w$不为零时，两个因子几乎是定死的，只能把一个倍数从一边挪到另一边。
   reference: |
-    系数矩阵$\vb x\vb y\T$为零当且仅当$\vb x=\vb 0$或$\vb y=\vb 0$。$\vb x\vb y\T=\vb x'(\vb y')\T\ne O$时，比较一列得$\vb x'=c\vb x$，再比较一行得$\vb y'=\frac1c\vb y$。
+    （1）系数矩阵$\vb x\vb y\T$为零当且仅当$\vb x=\vb 0$或$\vb y=\vb 0$。
+
+    （2）$\vb x\vb y\T=\vb x'(\vb y')\T\ne O$时，比较一列得$\vb x'=c\vb x$，再比较一行得$\vb y'=\frac1c\vb y$。
 
 - id: p6
   tier: hard
   statement: |
-    $T\in V\otimes W$的系数矩阵的秩是$r$。证明$T$能写成$r$个形如$\vb v\otimes\vb w$的项之和，但不能写成更少的这种项之和。
+    ${T\in V\otimes W}$的系数矩阵的秩是$r$（${r\ge1}$）。
+
+    （1）证明$T$能写成$r$个形如$\vb v\otimes\vb w$的项之和。
+
+    （2）证明不能写成更少的这种项之和。
   hints:
     - |
-      $\vb v\otimes\vb w$的系数矩阵的秩不超过$1$；矩阵相加，秩不超过各自的秩之和。
-    - |
-      能写成$r$项：用[秩与秩-零化度定理](lesson:math.linear-algebra.rank-nullity)第 8 题的$A=CR$。
-    - |
-      若$T$是$s$项之和，系数矩阵是$s$个秩不超过$1$的矩阵之和，它的列空间（column space）含在$s$个一维子空间（subspace）之和里，秩不超过$s$，所以$s\ge r$。
+      （1）用[秩与秩-零化度定理](lesson:math.linear-algebra.rank-nullity)第 8 题的${A=CR}$。
 
-      反过来，系数矩阵$A=CR$，$C$是$m\times r$、$R$是$r\times n$。记$C$的第$k$列是$\vb p_k$、$R$的第$k$行是$\vb q_k\T$，则$A=\sum_{k=1}^r\vb p_k\vb q_k\T$，每一项是一列乘一行，正是某个$\vb v\otimes\vb w$的系数矩阵，所以$T$是$r$个这样的项之和。
+      （2）每个$\vb v\otimes\vb w$的系数矩阵，列空间（column space）是几维的？几个加起来呢？
+    - |
+      （1）把$C$一列一列地看，把$R$一行一行地看。$CR$是$r$个「一列乘一行」之和。
+
+      （2）设$T$是$s$项之和。系数矩阵的每一列，都是同样的$s$个列向量的组合。
+    - |
+      记$T$的系数矩阵是$A$，它是$m\times n$矩阵。
+
+      （1）由[秩与秩-零化度定理](lesson:math.linear-algebra.rank-nullity)第 8 题，${A=CR}$。$C$有$r$列，由$A$的主元列（pivot columns）组成。$R$有$r$行，是把$A$的简化行阶梯形（reduced row echelon form）去掉零行得到的。
+
+      $C$的各列依次记作$\vb p_1,\dots,\vb p_r$。$R$的各行依次记作$\vb q_1\T,\dots,\vb q_r\T$。把$CR$的每个元素${\sum_kc_{ik}r_{kj}}$按$k$分开，就是
+
+      $$
+      A=\sum_{k=1}^r\vb p_k\vb q_k\T .
+      $$
+
+      每一项是一列乘一行。在$V$里取坐标为$\vb p_k$的向量$\vb v_k$，再在$W$里取坐标为$\vb q_k$的向量，记作$\vb w_k$。这一项就是$\vb v_k\otimes\vb w_k$的系数矩阵。所以
+
+      $$
+      T=\vb v_1\otimes\vb w_1+\dots+\vb v_r\otimes\vb w_r ,
+      $$
+
+      正好$r$项。
+
+      （2）设$T$是$s$项之和。把第$k$项两个因子的坐标排成列$\vb x_k$、$\vb y_k$。于是${A=\sum_{k=1}^s\vb x_k\vb y_k\T}$。
+
+      $\vb x_k\vb y_k\T$的每一列都是$\vb x_k$的倍数。所以$A$的每一列都是$\vb x_1,\dots,\vb x_s$的线性组合。$A$的列空间就含在这些向量生成的子空间（subspace）里。
+
+      $s$个向量生成的子空间，维数不超过$s$。秩就是列空间的维数，所以${r\le s}$。这就是说，至少要$r$项。
+
+      两问合起来：系数矩阵的秩，就是写出这个张量最少要用的项数。
   reference: |
-    每个$\vb v\otimes\vb w$的系数矩阵秩$\le1$，$s$项之和秩$\le s$，故至少要$r$项；由$A=CR$，$A$是$r$个「一列乘一行」之和，所以$r$项够用。
+    （1）由$A=CR$，$A$是$r$个「一列乘一行」之和，所以$r$项够用。
+
+    （2）每个$\vb v\otimes\vb w$的系数矩阵秩$\le1$，$s$项之和的列空间含在$s$个列向量生成的子空间里，秩$\le s$，故至少要$r$项。
 
 - id: p7
   tier: thinking
   statement: |
-    $V=\R^2$，换基时向量的坐标按$\vb x'=Q\vb x$变。有人在每一组基下都把某个「张量」的系数取成$\begin{pmatrix}1&0\\0&0\end{pmatrix}$。这样一组数，能不能是$V\otimes V$里同一个张量在各组基下的系数？
+    取${V=\R^2}$，换基时向量的坐标按${\vb x'=Q\vb x}$变。有人在每一组基下，都把某个「张量」的系数取成$\begin{pmatrix}1&0\\0&0\end{pmatrix}$。这样一组数，能不能是$V\otimes V$里同一个张量在各组基下的系数？
   hints:
     - |
       同一个张量在新基下的系数是$QTQ\T$。
     - |
-      试$Q=\begin{pmatrix}1&0\\1&1\end{pmatrix}$。
+      试${Q=\begin{pmatrix}1&0\\1&1\end{pmatrix}}$。它是可逆（invertible）的，确实是一次换基。
     - |
-      $Q\begin{pmatrix}1&0\\0&0\end{pmatrix}Q\T=\begin{pmatrix}1&1\\1&1\end{pmatrix}$，不是$\begin{pmatrix}1&0\\0&0\end{pmatrix}$。所以如果它在一组基下是$\begin{pmatrix}1&0\\0&0\end{pmatrix}$，换到这组基以后就一定变了，不可能处处都是同一组数。
+      不能。假设有这样一个张量，它在一组基下的系数是题里的那组数。照${Q=\begin{pmatrix}1&0\\1&1\end{pmatrix}}$换一次基，新系数应当是
 
-      一个张量的各组系数之间必须按$T'=QTQ\T$联系起来，随便在每组基下各定一组数，一般不是张量。[能量-动量张量](lesson:physics.special-relativity.stress-energy-tensor)里的边界情况说的正是这件事，那里换基的矩阵是洛伦兹变换的矩阵。
+      $$
+      Q\begin{pmatrix}1&0\\0&0\end{pmatrix}Q\T=\begin{pmatrix}1&0\\1&0\end{pmatrix}\begin{pmatrix}1&1\\0&1\end{pmatrix}=\begin{pmatrix}1&1\\1&1\end{pmatrix}.
+      $$
+
+      这和题里的那组数不同，矛盾。
+
+      换成别的一组固定的数，也不行。取${Q=2I}$，即每个新基向量是旧的一半，坐标都变成$2$倍。这时系数${T'=4T}$，都变成$4$倍。
+
+      要是新、旧系数是同一组数，就得${T=4T}$，只能全是$0$。所以在$V\otimes V$里，只有零张量在每组基下的系数都一样。
+
+      一个张量在各组基下的系数，必须由${T'=QTQ\T}$联系起来。在每组基下随便各定一组数，一般得不到张量。[能量-动量张量](lesson:physics.special-relativity.stress-energy-tensor#def-four-tensor)的边界情况说的是同一类事，只是那里换基的矩阵限于洛伦兹变换的矩阵。
   reference: |
-    不能。$Q=\begin{pmatrix}1&0\\1&1\end{pmatrix}$时$Q\begin{pmatrix}1&0\\0&0\end{pmatrix}Q\T=\begin{pmatrix}1&1\\1&1\end{pmatrix}$，同一个张量换基后系数会变；各组系数必须满足$T'=QTQ\T$。
+    不能。$Q=\begin{pmatrix}1&0\\1&1\end{pmatrix}$时$Q\begin{pmatrix}1&0\\0&0\end{pmatrix}Q\T=\begin{pmatrix}1&1\\1&1\end{pmatrix}$，同一个张量换基后系数会变；各组系数必须满足$T'=QTQ\T$。用$Q=2I$更快，$T'=4T$，也算对。
 
 - id: p8
   tier: thinking
   statement: |
-    对$\vb w\in W$和$f\in V^*$，让$\vb w\otimes f$对应线性映射$\vb v\mapsto f(\vb v)\,\vb w$，再按线性扩充到整个$W\otimes V^*$。为什么这样得到$W\otimes V^*$和「$V$到$W$的全体线性映射」之间的同构？它的系数矩阵和映射的矩阵是什么关系？
+    设$V$、$W$是有限维的。取${\vb w\in W}$和${f\in V^*}$。让$\vb w\otimes f$对应线性映射${\vb v\mapsto f(\vb v)\,\vb w}$，再按线性扩充到整个$W\otimes V^*$。
+
+    （1）为什么这样得到$W\otimes V^*$和「$V$到$W$的全体线性映射」之间的同构？
+
+    （2）张量的系数矩阵，和它对应的映射的矩阵，是什么关系？
   hints:
     - |
-      $(\vb w,f)\mapsto\bigl(\vb v\mapsto f(\vb v)\vb w\bigr)$对$\vb w$、$f$都是线性的，可以用张量积把双线性变成线性的那条定理。
-    - |
-      取$V$的基、它的对偶基（dual basis）$f_j$，和$W$的基$\vb c_i$。$\vb c_i\otimes f_j$对应的映射把$\vb b_j$送到$\vb c_i$，把别的基向量送到$\vb 0$。
-    - |
-      由定理，有唯一的线性映射$\Phi$，从$W\otimes V^*$到「$V$到$W$的线性映射」组成的空间。$\Phi(\vb c_i\otimes f_j)$的矩阵只在第$i$行第$j$列是$1$，这些矩阵是全体$m\times n$矩阵的一组基；所以$\Phi$把一组基送到一组基，是同构，两边都是$mn$维。
+      （1）映射${\vb v\mapsto f(\vb v)\vb w}$由$\vb w$和$f$两个变量决定，对每个变量都是线性的。可以用张量积把双线性变成线性的那条定理。
 
-      $T=\sum t_{ij}\,\vb c_i\otimes f_j$对应的映射的矩阵正是$(t_{ij})$：矩阵就是$W\otimes V^*$里的张量。换基时它的行指标按向量变、列指标按余向量（covector）反着变，这就是矩阵换基时两边各乘一个矩阵的来历。
+      （2）看基向量对应什么映射。
+    - |
+      取$V$的一组基$\vb b_1,\dots,\vb b_n$，它的对偶基（dual basis）是$f_1,\dots,f_n$。再取$W$的一组基$\vb c_1,\dots,\vb c_m$。
+
+      $\vb c_i\otimes f_j$对应的映射，把$\vb b_j$送到$\vb c_i$，别的基向量都送到零。它的矩阵是什么样子？
+    - |
+      （1）映射${\vb v\mapsto f(\vb v)\vb w}$由$\vb w$和$f$两个变量决定。固定$f$，它对$\vb w$是线性的。固定$\vb w$，它对$f$也是线性的。
+
+      由张量积把双线性变成线性的定理，恰有一个线性映射$\Phi$，把每个$\vb w\otimes f$送到${\vb v\mapsto f(\vb v)\vb w}$。它从$W\otimes V^*$出发，值是$V$到$W$的线性映射。
+
+      再看$\Phi$是不是一一对应。取$V$的一组基$\vb b_1,\dots,\vb b_n$，它的对偶基是$f_1,\dots,f_n$。再取$W$的一组基$\vb c_1,\dots,\vb c_m$。
+
+      $\vb c_i\otimes f_j$对应的映射是${\vb v\mapsto f_j(\vb v)\vb c_i}$。它把$\vb b_j$送到$\vb c_i$，别的基向量都送到零。所以它的矩阵只有一个元素是$1$，在第$i$行第$j$列，其余都是零。
+
+      取定两边的基以后，$V$到$W$的线性映射和$m\times n$矩阵一一对应。上面这$mn$个矩阵，正是全体$m\times n$矩阵的一组基。
+
+      于是$\Phi$把$W\otimes V^*$的一组基，送到了线性映射空间的一组基。它既是单射（injection）又是满射（surjection），所以是同构。两边都是$mn$维的。
+
+      （2）$V^*$里取对偶基时，两个矩阵是同一个。设${T=\sum t_{ij}\,\vb c_i\otimes f_j}$，它对应的映射，就是上面那些映射配上系数$t_{ij}$相加。所以映射的矩阵，第$i$行第$j$列正是$t_{ij}$。
+
+      可见映射的矩阵就是$W\otimes V^*$里张量的系数。换基时，行指标属于$W$，按向量的坐标变。列指标属于$V^*$，按余向量（covector）的坐标反着变。
+
+      ${W=V}$、两边用同一组基时，就是${T'=QTQ^{-1}}$。线性算子（linear operator）的矩阵换基时，两边乘的矩阵互逆，就是这样来的。
   reference: |
-    $\Phi(\vb w\otimes f)=(\vb v\mapsto f(\vb v)\vb w)$由双线性扩充成线性映射；$\Phi(\vb c_i\otimes f_j)$是只在$(i,j)$处为$1$的矩阵，基对应基，所以是同构，张量的系数矩阵就是映射的矩阵。
+    （1）$\Phi(\vb w\otimes f)=(\vb v\mapsto f(\vb v)\vb w)$由双线性扩充成线性映射；$\Phi(\vb c_i\otimes f_j)$是只在$(i,j)$处为$1$的矩阵，基对应基，所以是同构。
+
+    （2）张量的系数矩阵就是映射的矩阵。

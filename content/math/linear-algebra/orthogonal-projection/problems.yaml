@@ -1,19 +1,41 @@
 - id: p1
   tier: easy
   statement: |
-    在$\R^3$里取点积，$W=\Span\{\vb u_1,\vb u_2\}$，$\vb u_1=(1,1,1)$，$\vb u_2=(1,-1,0)$，这两个向量正交。求$\vb v=(1,2,0)$在$W$上的正交投影，按顺序填写三个分量（component）。
+    在$\R^3$里取点积。$W$由${\vb u_1=(1,1,1)}$、${\vb u_2=(1,-1,0)}$生成，这两个向量正交。求${\vb v=(1,2,0)}$在$W$上的正交投影，按顺序填写三个分量（component）。
   answer:
     type: tuple
     value: [1/2, 3/2, 1]
   hints:
     - |
-      基两两正交时，投影是分别投到$\vb u_1$、$\vb u_2$上再相加：$\operatorname{proj}_W\vb v=\frac{\vb v\cdot\vb u_1}{\vb u_1\cdot\vb u_1}\vb u_1+\frac{\vb v\cdot\vb u_2}{\vb u_2\cdot\vb u_2}\vb u_2$。
+      基两两正交时，投影是分别投到$\vb u_1$、$\vb u_2$上，再相加：
+
+      $$
+      \operatorname{proj}_W\vb v=\frac{\vb v\cdot\vb u_1}{\vb u_1\cdot\vb u_1}\vb u_1+\frac{\vb v\cdot\vb u_2}{\vb u_2\cdot\vb u_2}\vb u_2 .
+      $$
     - |
-      $\vb v\cdot\vb u_1=3$，$\vb u_1\cdot\vb u_1=3$；$\vb v\cdot\vb u_2=-1$，$\vb u_2\cdot\vb u_2=2$。
+      ${\vb v\cdot\vb u_1=3}$，${\vb u_1\cdot\vb u_1=3}$，第一个系数是$1$。
+
+      ${\vb v\cdot\vb u_2=-1}$，${\vb u_2\cdot\vb u_2=2}$，第二个系数是$-\frac12$。
     - |
-      $\operatorname{proj}_W\vb v=(1,1,1)-\frac12(1,-1,0)=\bigl(\frac12,\frac32,1\bigr)$。验算：$\vb v-\operatorname{proj}_W\vb v=\bigl(\frac12,\frac12,-1\bigr)$，和$\vb u_1$、$\vb u_2$的点积都是$0$。
+      投影是
+
+      $$
+      (1,1,1)-\tfrac12(1,-1,0)=\bigl(\tfrac12,\tfrac32,1\bigr),
+      $$
+
+      填 `1/2, 3/2, 1`。
+
+      验算：$\vb v$减去它，剩下$\bigl(\frac12,\frac12,-1\bigr)$。这个向量和两个基向量的点积都是$0$。
   solution: |
-    $\operatorname{proj}_W\vb v=1\cdot\vb u_1-\frac12\vb u_2=\bigl(\frac12,\frac32,1\bigr)$，填 `1/2, 3/2, 1`。
+    两个系数是${\frac{\vb v\cdot\vb u_1}{\vb u_1\cdot\vb u_1}=\frac33=1}$和${\frac{\vb v\cdot\vb u_2}{\vb u_2\cdot\vb u_2}=-\frac12}$。所以
+
+    $$
+    \operatorname{proj}_W\vb v=\vb u_1-\tfrac12\vb u_2=\bigl(\tfrac12,\tfrac32,1\bigr),
+    $$
+
+    填 `1/2, 3/2, 1`。
+
+    平面$W$里离$(1,2,0)$最近的点就是它。剩下的$\bigl(\frac12,\frac12,-1\bigr)$和$\vb u_1$、$\vb u_2$都正交。
 
 - id: p2
   tier: easy
@@ -24,35 +46,55 @@
     value: 3
   hints:
     - |
-      用正交分解：$\R^5=W\oplus W^\perp$。
+      用正交分解：${\R^5=W\oplus W^\perp}$。
     - |
-      有限维时$\dim W+\dim W^\perp=\dim V$。
+      有限维时，${\dim W+\dim W^\perp=\dim V}$。
     - |
-      $\dim W=2$，所以$\dim W^\perp=5-2=3$。
+      ${\dim W=2}$，所以${\dim W^\perp=5-2=3}$，填 `3`。
   solution: |
-    $\dim W^\perp=5-2=3$，填 `3`。
+    $W$由两个线性无关的向量生成，${\dim W=2}$。所以${\dim W^\perp=5-2=3}$，填 `3`。
+
+    换个说法：和两个线性无关的向量都正交，就是五个未知数满足两个方程。两个方程谁也不多余，所以还剩三个自由变量（free variable）。
 
 - id: p3
   tier: medium
   statement: |
-    在$\R^3$里取点积，$W=\Span\{(1,0,1),(0,1,1)\}$。求$\vb v=(3,1,0)$到$W$的距离的平方。
+    在$\R^3$里取点积。$W$由$(1,0,1)$、$(0,1,1)$生成。求${\vb v=(3,1,0)}$到$W$的距离的平方。（写成分数）
   answer:
     type: number
     value: 16/3
   hints:
     - |
-      两个基向量的点积是$1$，不正交，要解方程组$\sum_jc_j\langle\vb w_j,\vb w_i\rangle=\langle\vb v,\vb w_i\rangle$求投影；距离是$\|\vb v-\operatorname{proj}_W\vb v\|$。
+      距离是$\|\vb v-\operatorname{proj}_W\vb v\|$，先求投影。两个基向量的点积是$1$，不正交，要解方程组。
     - |
-      方程组是$2c_1+c_2=3$、$c_1+2c_2=1$。
+      方程组是${2c_1+c_2=3}$、${c_1+2c_2=1}$。
     - |
-      $c_1=\frac53$，$c_2=-\frac13$，投影是$\bigl(\frac53,-\frac13,\frac43\bigr)$，$\vb v-\vb p=\frac43(1,1,-1)$，距离的平方是$\frac{16}9\cdot3=\frac{16}3$。
+      解得${c_1=\frac53}$，${c_2=-\frac13}$，投影是${\vb p=\bigl(\frac53,-\frac13,\frac43\bigr)}$。
+
+      剩下的部分是${\vb v-\vb p=\frac43(1,1,-1)}$。距离的平方是${\frac{16}9\cdot3=\frac{16}3}$，填 `16/3`。
   solution: |
-    投影$\bigl(\frac53,-\frac13,\frac43\bigr)$，$\|\vb v-\vb p\|^2=\frac{16}3$，填 `16/3`。
+    设投影是${\vb p=c_1(1,0,1)+c_2(0,1,1)}$。剩下的部分要和两个基向量都正交，得方程组${2c_1+c_2=3}$、${c_1+2c_2=1}$。解得${c_1=\frac53}$，${c_2=-\frac13}$，于是
+
+    $$
+    \begin{aligned}
+    \vb p&=\bigl(\tfrac53,-\tfrac13,\tfrac43\bigr),\\
+    \vb v-\vb p&=\tfrac43(1,1,-1),\\
+    \|\vb v-\vb p\|^2&=\tfrac{16}9\cdot3=\tfrac{16}3 .
+    \end{aligned}
+    $$
+
+    填 `16/3`。$W$里的点，和$\vb v$的距离的平方都不小于这个数。
 
 - id: p4
   tier: medium
   statement: |
-    在$C[-1,1]$里取积分内积$\langle f,g\rangle=\int_{-1}^1f(x)g(x)\dd x$。在所有一次函数$ax+b$里，使$\int_{-1}^1(x^3-ax-b)^2\dd x$最小的那个，$a$等于多少？
+    在$C[-1,1]$里取积分内积${\langle f,g\rangle=\int_{-1}^1f(x)g(x)\dd x}$。在所有形如${ax+b}$的函数里（$a$可以是$0$），有一个使
+
+    $$
+    \int_{-1}^1(x^3-ax-b)^2\dd x
+    $$
+
+    最小。它的$a$等于多少？
   answer:
     type: number
     value: 3/5
@@ -60,64 +102,245 @@
     - |
       要找的是$x^3$在$\Span\{1,x\}$上的正交投影。
     - |
-      在$[-1,1]$上$\langle1,x\rangle=\int_{-1}^1x\dd x=0$，这组基正交，可以分别投影。
+      在$[-1,1]$上，${\langle1,x\rangle=\int_{-1}^1x\dd x=0}$。这组基正交，可以分别投影。
     - |
-      $\langle x^3,1\rangle=0$，所以$b=0$；$a=\frac{\langle x^3,x\rangle}{\langle x,x\rangle}=\frac{2/5}{2/3}=\frac35$。
+      ${\langle x^3,1\rangle=0}$，所以${b=0}$。
+
+      ${\langle x^3,x\rangle=\int_{-1}^1x^4\dd x=\frac25}$，${\langle x,x\rangle=\int_{-1}^1x^2\dd x=\frac23}$。所以${a=\frac{2/5}{2/3}=\frac35}$，填 `3/5`。
   solution: |
-    $1$、$x$正交，$a=\frac{\langle x^3,x\rangle}{\langle x,x\rangle}=\frac35$，$b=0$，填 `3/5`。
+    最小的那个，就是$x^3$在$\Span\{1,x\}$上的正交投影。在$[-1,1]$上$1$和$x$正交，可以分别投影：
+
+    $$
+    \begin{aligned}
+    b&=\frac{\langle x^3,1\rangle}{\langle1,1\rangle}=\frac02=0,\\
+    a&=\frac{\langle x^3,x\rangle}{\langle x,x\rangle}=\frac{2/5}{2/3}=\frac35 .
+    \end{aligned}
+    $$
+
+    填 `3/5`。
+
+    直线${y=x}$和曲线${y=x^3}$有三个公共点，包括两个端点。最好的直线却不是它，要平缓一些。
 
 - id: p5
   tier: hard
   statement: |
-    设$V$是有限维内积空间，$W$是它的子空间。证明$\dim W+\dim W^\perp=\dim V$，并由此证明$(W^\perp)^\perp=W$。
+    设$V$是有限维内积空间，$W$是它的子空间。
+
+    （1）证明${\dim W+\dim W^\perp=\dim V}$。
+
+    （2）由此证明${(W^\perp)^\perp=W}$。
   hints:
     - |
-      由正交分解，$V=W\oplus W^\perp$。取$W$的一组基、$W^\perp$的一组基，合起来是什么？
+      （1）由正交分解，${V=W\oplus W^\perp}$。取$W$的一组基、$W^\perp$的一组基，合起来是什么？
+
+      （2）先看两个子空间谁包含谁，再比维数。
     - |
-      合起来能生成$V$：每个$\vb v$是$W$中向量与$W^\perp$中向量之和。合起来线性无关：一个组合等于$\vb 0$时，$W$部分等于$W^\perp$部分的相反数，两者都在$W\cap W^\perp=\{\vb 0\}$里。
+      （1）每个向量都是$W$中一个向量与$W^\perp$中一个向量之和，所以合起来能生成$V$。
+
+      再证合起来线性无关。设一个线性组合等于$\vb 0$，把它分成两段，一段在$W$里，一段在$W^\perp$里。前一段等于后一段的相反向量，它在哪里？
+
+      （2）对$W^\perp$再用一次第（1）问的等式。
     - |
-      所以合起来是$V$的一组基，$\dim W+\dim W^\perp=\dim V$。$W$里每个向量都和$W^\perp$正交，所以$W\subseteq(W^\perp)^\perp$；对$W^\perp$用同一个等式，$\dim(W^\perp)^\perp=\dim V-\dim W^\perp=\dim W$。一个子空间包含在另一个维数相同的子空间里，两者相等（[基与维数](lesson:math.linear-algebra.basis-dimension)第 5 题）。
+      （1）取$W$的一组基$\vb a_1,\dots,\vb a_k$。再取$W^\perp$的一组基$\vb b_1,\dots,\vb b_m$。某一个子空间是$\{\vb 0\}$时，它那一组就没有向量，下面照样成立。
+
+      先看生成。由正交分解，每个${\vb v\in V}$是$W$中一个向量与$W^\perp$中一个向量之和。前者是各$\vb a_i$的组合，后者是各$\vb b_j$的组合。所以这$k+m$个向量生成$V$。
+
+      再看线性无关。设
+
+      $$
+      x_1\vb a_1+\dots+x_k\vb a_k+y_1\vb b_1+\dots+y_m\vb b_m=\vb 0 .
+      $$
+
+      前$k$项之和记为$\vb a$，它在$W$里。其余各项之和记为$\vb b$，它在$W^\perp$里。
+
+      由${\vb a=-\vb b}$，$\vb a$也在$W^\perp$里。两个子空间只有$\vb 0$是公共的，所以${\vb a=\vb 0}$，${\vb b=\vb 0}$。两组基各自线性无关，所以全部系数都是$0$。
+
+      于是这$k+m$个向量是$V$的一组基，${\dim V=k+m=\dim W+\dim W^\perp}$。
+
+      （2）取${\vb w\in W}$。由正交补的定义，$W^\perp$里每个向量都和$\vb w$正交。这就是说$\vb w$在$(W^\perp)^\perp$里，所以${W\subseteq(W^\perp)^\perp}$。
+
+      把第（1）问用到子空间$W^\perp$上，
+
+      $$
+      \dim(W^\perp)^\perp=\dim V-\dim W^\perp=\dim W .
+      $$
+
+      $W$的一组基，在$(W^\perp)^\perp$里也线性无关，个数又正好等于后者的维数。由[个数对了，只需查一条](lesson:math.linear-algebra.basis-dimension#thm-basis-criteria)，它们也是$(W^\perp)^\perp$的一组基。两个子空间由同一组向量生成，所以相等。
   reference: |
-    $W$的基与$W^\perp$的基合起来生成$V$，又因$W\cap W^\perp=\{\vb 0\}$而线性无关，所以维数相加为$\dim V$。$W\subseteq(W^\perp)^\perp$，且两者维数都是$\dim V-\dim W^\perp=\dim W$，故相等。
+    （1）$W$的基与$W^\perp$的基合起来生成$V$，又因$W\cap W^\perp=\{\vb 0\}$而线性无关，所以维数相加为$\dim V$。
+
+    （2）$W\subseteq(W^\perp)^\perp$，且两者维数都是$\dim V-\dim W^\perp=\dim W$，故相等。
 
 - id: p6
   tier: hard
   statement: |
-    设$W$是内积空间$V$的有限维子空间，$P(\vb v)=\operatorname{proj}_W\vb v$。证明：$P(\vb u+\vb v)=P(\vb u)+P(\vb v)$，$P(c\vb v)=cP(\vb v)$；$P(P(\vb v))=P(\vb v)$；并且对任意$\vb u$、$\vb v$都有$\langle P(\vb u),\vb v\rangle=\langle\vb u,P(\vb v)\rangle$。
+    设$W$是内积空间$V$的有限维子空间，记${P(\vb v)=\operatorname{proj}_W\vb v}$。证明下面三条对任意的向量$\vb u$、$\vb v$和数$c$都成立。
+
+    （1）${P(\vb u+\vb v)=P(\vb u)+P(\vb v)}$，${P(c\vb v)=cP(\vb v)}$。
+
+    （2）${P(P(\vb v))=P(\vb v)}$。
+
+    （3）${\langle P(\vb u),\vb v\rangle=\langle\vb u,P(\vb v)\rangle}$。
   hints:
     - |
-      投影由两个条件刻画：$\vb p\in W$，$\vb v-\vb p\in W^\perp$。验证$P(\vb u)+P(\vb v)$满足$\vb u+\vb v$的这两个条件。
+      投影由两个条件确定：${\vb p\in W}$，${\vb v-\vb p\in W^\perp}$。
+
+      （1）验证${P(\vb u)+P(\vb v)}$满足$\vb u+\vb v$的这两个条件。
+
+      （2）$P(\vb v)$在哪里？
+
+      （3）把两个向量都分成在$W$里、在$W^\perp$里的两部分。
     - |
-      $P(\vb v)$已经在$W$里，在$W$上的投影就是它自己。最后一条：把$\vb u$、$\vb v$都分成$W$和$W^\perp$两部分。
+      （1）${\vb u+\vb v}$减去${P(\vb u)+P(\vb v)}$，可以重新配成两个$W^\perp$中的向量之和。
+
+      （2）$P(\vb v)$已经在$W$里。
+
+      （3）记${\vb u=\vb p+\vb q}$，${\vb v=\vb p'+\vb q'}$。每一式的前一项在$W$里，后一项在$W^\perp$里。两边各展开成什么？
     - |
-      $P(\vb u)+P(\vb v)\in W$，$(\vb u+\vb v)-(P(\vb u)+P(\vb v))=(\vb u-P(\vb u))+(\vb v-P(\vb v))\in W^\perp$，由唯一性它就是$P(\vb u+\vb v)$；数乘同理。$\vb u=\vb p+\vb q$、$\vb v=\vb p'+\vb q'$（$\vb p,\vb p'\in W$，$\vb q,\vb q'\in W^\perp$），则$\langle P(\vb u),\vb v\rangle=\langle\vb p,\vb p'+\vb q'\rangle=\langle\vb p,\vb p'\rangle$，$\langle\vb u,P(\vb v)\rangle=\langle\vb p+\vb q,\vb p'\rangle=\langle\vb p,\vb p'\rangle$，两者相等。
+      （1）$W$是子空间，所以${P(\vb u)+P(\vb v)}$在$W$里。又
+
+      $$
+      \begin{aligned}
+      &(\vb u+\vb v)-\bigl(P(\vb u)+P(\vb v)\bigr)\\
+      &=\bigl(\vb u-P(\vb u)\bigr)+\bigl(\vb v-P(\vb v)\bigr).
+      \end{aligned}
+      $$
+
+      右边两个向量都在$W^\perp$里，和也在$W^\perp$里。满足这两个条件的向量只有一个，就是$P(\vb u+\vb v)$，所以两者相等。
+
+      再看乘以一个数。$cP(\vb v)$在$W$里。${c\vb v-cP(\vb v)=c\bigl(\vb v-P(\vb v)\bigr)}$在$W^\perp$里。所以${P(c\vb v)=cP(\vb v)}$。
+
+      （2）$P(\vb v)$在$W$里。它减去自己是$\vb 0$，也在$W^\perp$里。所以它在$W$上的投影就是它自己。投影一次以后，再投影就不动了。
+
+      （3）记${\vb p=P(\vb u)}$，${\vb p'=P(\vb v)}$，它们在$W$里。再记${\vb q=\vb u-\vb p}$，${\vb q'=\vb v-\vb p'}$，它们在$W^\perp$里。于是
+
+      $$
+      \begin{aligned}
+      \langle P(\vb u),\vb v\rangle&=\langle\vb p,\vb p'\rangle+\langle\vb p,\vb q'\rangle=\langle\vb p,\vb p'\rangle,\\
+      \langle\vb u,P(\vb v)\rangle&=\langle\vb p,\vb p'\rangle+\langle\vb q,\vb p'\rangle=\langle\vb p,\vb p'\rangle .
+      \end{aligned}
+      $$
+
+      去掉的两项，都是$W$里的向量和$W^\perp$里的向量的内积，等于$0$。两边都是$\langle\vb p,\vb p'\rangle$，所以相等。
   reference: |
-    线性：$P(\vb u)+P(\vb v)$在$W$里，且与$\vb u+\vb v$之差在$W^\perp$里，由唯一性等于$P(\vb u+\vb v)$；数乘同理。$P(\vb v)\in W$，所以$P(P(\vb v))=P(\vb v)$。写$\vb u=\vb p+\vb q$、$\vb v=\vb p'+\vb q'$，两边都等于$\langle\vb p,\vb p'\rangle$。
+    （1）$P(\vb u)+P(\vb v)$在$W$里，且与$\vb u+\vb v$之差在$W^\perp$里，由唯一性等于$P(\vb u+\vb v)$；数乘同理。
+
+    （2）$P(\vb v)\in W$，所以$P(P(\vb v))=P(\vb v)$。
+
+    （3）写$\vb u=\vb p+\vb q$、$\vb v=\vb p'+\vb q'$，两边都等于$\langle\vb p,\vb p'\rangle$。
 
 - id: p7
   tier: thinking
   statement: |
-    设$\vb u_1,\dots,\vb u_k$是内积空间里两两正交的非零向量。为什么对每个$\vb v$都有$\sum_{i=1}^k\frac{\langle\vb v,\vb u_i\rangle^2}{\|\vb u_i\|^2}\le\|\vb v\|^2$？什么时候取等号？用到$C[-\pi,\pi]$里的$1,\cos x,\sin x,\dots,\cos Nx,\sin Nx$上，这说明傅里叶系数（Fourier coefficients）有什么性质？
+    设$\vb u_1,\dots,\vb u_k$是内积空间里两两正交的非零向量。
+
+    （1）为什么对每个$\vb v$都有
+
+    $$
+    \sum_{i=1}^k\frac{\langle\vb v,\vb u_i\rangle^2}{\|\vb u_i\|^2}\le\|\vb v\|^2 ?
+    $$
+
+    （2）什么时候取等号？
+
+    （3）设$f$在$[-\pi,\pi]$上连续，它的傅里叶系数（Fourier coefficients）是
+
+    $$
+    a_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\cos nx\dd x,\qquad b_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin nx\dd x .
+    $$
+
+    在$C[-\pi,\pi]$里取积分内积。函数$1,\cos x,\sin x,\dots,\cos Nx,\sin Nx$两两正交。常数$1$的范数的平方是$2\pi$，其余的都是$\pi$，见[傅里叶级数](lesson:math.analysis.fourier-series#thm-orthogonality)。由第（1）问，傅里叶系数有什么性质？
   hints:
     - |
-      左边是$\vb v$在$W=\Span\{\vb u_1,\dots,\vb u_k\}$上的投影$\vb p$的范数的平方。
+      左边是$\vb v$在${W=\Span\{\vb u_1,\dots,\vb u_k\}}$上的投影$\vb p$的范数的平方。
     - |
-      $\vb v=\vb p+(\vb v-\vb p)$，两部分正交，用勾股定理（Pythagorean theorem）。
+      （1）${\vb v=\vb p+(\vb v-\vb p)}$，两部分正交，用勾股定理（Pythagorean theorem）。
+
+      （2）勾股定理里去掉的那一项，什么时候是$0$？
+
+      （3）${\langle f,\cos nx\rangle=\pi a_n}$，${\langle f,\sin nx\rangle=\pi b_n}$，${\langle f,1\rangle=\pi a_0}$。不等式的右边和$N$有没有关系？
     - |
-      $\|\vb p\|^2=\sum\frac{\langle\vb v,\vb u_i\rangle^2}{\|\vb u_i\|^2}$（各项两两正交，再用勾股定理），而$\|\vb v\|^2=\|\vb p\|^2+\|\vb v-\vb p\|^2\ge\|\vb p\|^2$，等号当且仅当$\vb v\in W$。用到三角函数上：无论取多少项，傅里叶系数的平方和都不超过一个固定的数$\frac1\pi\int_{-\pi}^{\pi}f^2\dd x$，所以$a_n$、$b_n$趋于$0$。这叫贝塞尔不等式（Bessel's inequality），什么时候能取等号，见[贝塞尔不等式与帕塞瓦尔等式](lesson:math.analysis.parseval)。
+      （1）令${\vb p=\sum_i\frac{\langle\vb v,\vb u_i\rangle}{\|\vb u_i\|^2}\vb u_i}$。它在$W$里。和$\vb u_j$作内积时，别的项都是$0$，得${\langle\vb p,\vb u_j\rangle=\langle\vb v,\vb u_j\rangle}$。所以$\vb v-\vb p$和每个$\vb u_j$都正交，$\vb p$就是要找的投影。
+
+      $\vb p$的各项两两正交，反复用勾股定理，
+
+      $$
+      \|\vb p\|^2=\sum_i\frac{\langle\vb v,\vb u_i\rangle^2}{\|\vb u_i\|^4}\|\vb u_i\|^2=\sum_i\frac{\langle\vb v,\vb u_i\rangle^2}{\|\vb u_i\|^2} .
+      $$
+
+      这正是要证的不等式的左边。$\vb p$和$\vb v-\vb p$正交，再用一次勾股定理，
+
+      $$
+      \|\vb v\|^2=\|\vb p\|^2+\|\vb v-\vb p\|^2\ge\|\vb p\|^2 .
+      $$
+
+      （2）等号成立，当且仅当${\vb v-\vb p=\vb 0}$，也就是$\vb v$在$W$里。换句话说，$\vb v$是$\vb u_1,\dots,\vb u_k$的线性组合。
+
+      （3）把$f$当作$\vb v$，左边各项依次是：
+
+      - 常数$1$的那一项：${\frac{(\pi a_0)^2}{2\pi}=\frac{\pi a_0^2}2}$。
+      - $\cos nx$的那一项：${\frac{(\pi a_n)^2}\pi=\pi a_n^2}$。
+      - $\sin nx$的那一项：${\frac{(\pi b_n)^2}\pi=\pi b_n^2}$。
+
+      代进第（1）问，两边除以$\pi$，
+
+      $$
+      \frac{a_0^2}2+\sum_{n=1}^N(a_n^2+b_n^2)\le\frac1\pi\int_{-\pi}^{\pi}f(x)^2\dd x .
+      $$
+
+      右边和$N$无关。所以不管取多少项，左边都不超过同一个数。
+
+      由此可知$a_n$、$b_n$趋于$0$。要是不趋于$0$，就有某个正数$\varepsilon$，使无穷多个系数的绝对值不小于$\varepsilon$。它们的平方加起来要多大有多大，和上式矛盾。
+
+      所以频率足够高时，系数要多小有多小。这个不等式叫作贝塞尔不等式（Bessel's inequality）。让$N$趋于无穷，两边能不能相等，见[贝塞尔不等式与帕塞瓦尔等式](lesson:math.analysis.parseval)。
   reference: |
-    左边是$\|\operatorname{proj}_W\vb v\|^2$，由勾股定理不超过$\|\vb v\|^2$，等号当且仅当$\vb v\in W$。对三角函数，傅里叶系数的平方和有界，系数趋于零。
+    （1）左边是$\|\operatorname{proj}_W\vb v\|^2$，由勾股定理不超过$\|\vb v\|^2$。
+
+    （2）等号当且仅当$\vb v\in W$。
+
+    （3）$\frac{a_0^2}2+\sum_{n=1}^N(a_n^2+b_n^2)\le\frac1\pi\int f^2$，对每个$N$成立，所以平方和有界，系数趋于零。漏写$a_0$那一项的$\frac12$，结论仍对，指出即可。
 
 - id: p8
   tier: thinking
   statement: |
-    在$C[-1,1]$里取积分内积，$W$是$[-1,1]$上连续的奇函数全体。$W^\perp$是什么？$f(x)=e^x$在$W$上的正交投影是什么？$W$是无限维的，这里的投影为什么还存在？
+    在$C[-1,1]$里取积分内积，$W$是$[-1,1]$上连续的奇函数全体。
+
+    （1）$W^\perp$是什么？
+
+    （2）${f(x)=e^x}$在$W$上的正交投影是什么？
+
+    （3）$W$是无限维的，讲解里的定理用不上。这里的投影为什么还存在？
   hints:
     - |
       奇函数和偶函数的乘积是奇函数，在$[-1,1]$上积分为$0$。
     - |
-      每个$f$都能写成$\frac{f(x)-f(-x)}2+\frac{f(x)+f(-x)}2$，前一部分是奇函数，后一部分是偶函数。
+      每个$f$都能写成
+
+      $$
+      f(x)=\frac{f(x)-f(-x)}2+\frac{f(x)+f(-x)}2 ,
+      $$
+
+      前一部分是奇函数，后一部分是偶函数。
     - |
-      偶函数都和$W$正交。反过来，若$f\in W^\perp$，把它拆成奇部分$g$和偶部分$h$，$g$在$W$里，$0=\langle f,g\rangle=\langle g,g\rangle+\langle h,g\rangle=\|g\|^2$，所以$g=0$，$f$是偶函数：$W^\perp$是偶函数全体。$e^x$的奇部分是$\frac{e^x-e^{-x}}2$，偶部分和$W$正交，所以投影是$\frac{e^x-e^{-x}}2$。定理只保证有限维子空间上的投影存在；这里不用定理，直接拆成奇、偶两部分就找到了，${C[-1,1]=W\oplus W^\perp}$照样成立。
+      （1）$W^\perp$是$[-1,1]$上连续的偶函数全体。
+
+      先看偶函数都在$W^\perp$里。偶函数乘奇函数是奇函数，在$[-1,1]$上的积分是$0$，所以它和每个奇函数都正交。
+
+      反过来，设${f\in W^\perp}$。把$f$拆成奇部分$g$和偶部分$h$，两者都连续。${g\in W}$，所以${\langle f,g\rangle=0}$。又$h$和$g$正交，于是
+
+      $$
+      0=\langle f,g\rangle=\langle g,g\rangle+\langle h,g\rangle=\|g\|^2 .
+      $$
+
+      所以${g=0}$，${f=h}$是偶函数。
+
+      （2）$e^x$的奇部分是$\frac{e^x-e^{-x}}2$，它在$W$里。减去它，剩下偶部分$\frac{e^x+e^{-x}}2$，在$W^\perp$里。照定义，投影就是$\frac{e^x-e^{-x}}2$。
+
+      （3）定理保证有限维子空间上的投影存在，对无限维的子空间没有说有，也没有说没有。这里不靠定理：每个连续函数都直接拆成奇、偶两部分，奇部分在$W$里，偶部分在$W^\perp$里。奇部分就是投影。
+
+      所以${C[-1,1]=W\oplus W^\perp}$照样成立。所有连续的奇函数里，离$e^x$最近的就是$\frac{e^x-e^{-x}}2$。
   reference: |
-    $W^\perp$是偶函数全体：偶函数显然正交于奇函数；若$f\perp W$，其奇部分$g\in W$满足$\|g\|^2=\langle f,g\rangle=0$。$e^x$的投影是$\frac{e^x-e^{-x}}2$。奇偶分解直接给出$C[-1,1]=W\oplus W^\perp$。
+    （1）$W^\perp$是偶函数全体：偶函数正交于奇函数；若$f\perp W$，其奇部分$g\in W$满足$\|g\|^2=\langle f,g\rangle=0$。
+
+    （2）投影是$\frac{e^x-e^{-x}}2$。
+
+    （3）奇偶分解直接给出每个函数的投影，$C[-1,1]=W\oplus W^\perp$。

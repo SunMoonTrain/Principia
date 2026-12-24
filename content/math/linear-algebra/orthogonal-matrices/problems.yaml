@@ -19,13 +19,17 @@
     value: [1, 3, 4]
   hints:
     - |
-      看各列是不是两两正交、长度都是$1$。
+      看各列是不是两两正交、长度都是 1。
     - |
-      选项 B 的两列正交，长度都是$\sqrt2$；选项 E 的两列长度都是$1$，点积却是$0.96$。
+      选项 B 的两列正交，长度都是$\sqrt2$。选项 E 的两列长度都是 1，点积却是$0.96$。
     - |
-      选项 A、C、D 的两列都正交规范，是正交矩阵；选项 B 的列长度不是$1$，$Q\T Q=2I$；选项 E 的两列不正交，$Q\T Q=\begin{pmatrix}1&0.96\\0.96&1\end{pmatrix}$。
+      选项 A、C、D 的两列都正交规范，是正交矩阵。
+
+      选项 B 不是。它的列长度不是 1，${Q\T Q=2I}$。选项 E 也不是。它的两列不正交，$Q\T Q=\begin{pmatrix}1&0.96\\0.96&1\end{pmatrix}$。
+
+      所以选 A、C、D。
   solution: |
-    选项 A、C、D 是正交矩阵；选项 B 的两列正交，长度却是$\sqrt2$；选项 E 的两列长度是$1$，却不正交。
+    选项 A、C、D 的两列都正交规范，是正交矩阵。选项 B 的两列正交，长度却是$\sqrt2$。选项 E 的两列长度是 1，却不正交。所以选 A、C、D。
 
 - id: p2
   tier: easy
@@ -36,18 +40,24 @@
     value: [3/5, 4/5, -4/5, 3/5]
   hints:
     - |
-      先看$Q$是不是正交矩阵：两列长度都是$1$，点积是$0$。
+      先看$Q$是不是正交矩阵：两列长度都是 1，点积是 0。
     - |
       正交矩阵的逆就是它的转置。
     - |
-      $Q^{-1}=Q\T=\begin{pmatrix}\frac35&\frac45\\-\frac45&\frac35\end{pmatrix}$。验算：$Q\T Q=\begin{pmatrix}\frac9{25}+\frac{16}{25}&0\\0&\frac{16}{25}+\frac9{25}\end{pmatrix}=I$。
+      把行写成列，
+
+      $$
+      Q^{-1}=Q\T=\begin{pmatrix}\frac35&\frac45\\-\frac45&\frac35\end{pmatrix}.
+      $$
+
+      验算：$Q\T Q$的两个主对角元都是${\frac9{25}+\frac{16}{25}=1}$，另外两个数是 0。所以它是$I$。填 `3/5, 4/5, -4/5, 3/5`。
   solution: |
-    $Q$是正交矩阵，$Q^{-1}=Q\T$，填 `3/5, 4/5, -4/5, 3/5`。
+    $Q$的两列正交规范，它是正交矩阵，所以${Q^{-1}=Q\T}$。填 `3/5, 4/5, -4/5, 3/5`。
 
 - id: p3
   tier: medium
   statement: |
-    二阶正交矩阵$Q$的第一列是$\bigl(\frac5{13},\frac{12}{13}\bigr)$，$\det Q=-1$。求$Q$的第二列，按顺序填写两个元素。
+    二阶正交矩阵$Q$的第一列是$\bigl(\frac5{13},\frac{12}{13}\bigr)$，${\det Q=-1}$。求$Q$的第二列，按顺序填写两个元素，填分数。
   answer:
     type: tuple
     value: [12/13, -5/13]
@@ -57,14 +67,14 @@
     - |
       两种可能是$\bigl(-\frac{12}{13},\frac5{13}\bigr)$和$\bigl(\frac{12}{13},-\frac5{13}\bigr)$，各算一下行列式。
     - |
-      取$\bigl(\frac{12}{13},-\frac5{13}\bigr)$时$\det Q=-\frac{25}{169}-\frac{144}{169}=-1$，符合；另一种行列式是$1$，是旋转。
+      取$\bigl(\frac{12}{13},-\frac5{13}\bigr)$时，${\det Q=-\frac{25}{169}-\frac{144}{169}=-1}$，符合。取另一个时，行列式是 1，那是旋转。所以填 `12/13, -5/13`。
   solution: |
-    第二列是$\bigl(\frac{12}{13},-\frac5{13}\bigr)$，填 `12/13, -5/13`。
+    和第一列正交的单位向量有两个，使行列式为$-1$的是$\bigl(\frac{12}{13},-\frac5{13}\bigr)$。填 `12/13, -5/13`。
 
 - id: p4
   tier: medium
   statement: |
-    $Q=\begin{pmatrix}-\frac12&\frac{\sqrt3}2\\\frac{\sqrt3}2&\frac12\end{pmatrix}$是关于一条过原点的直线的反射。这条直线和$x$轴正方向的夹角是多少度（取$0^\circ$到$180^\circ$之间）？
+    $Q=\begin{pmatrix}-\frac12&\frac{\sqrt3}2\\\frac{\sqrt3}2&\frac12\end{pmatrix}$是关于一条过原点的直线的反射。从$x$轴正方向逆时针转过多少度，就到这条直线？（取$0^\circ$到$180^\circ$之间的角）
   answer:
     type: number
     value: 60
@@ -72,66 +82,203 @@
       °
   hints:
     - |
-      对照$S_\theta=\begin{pmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta\end{pmatrix}$，镜子和$x$轴的夹角是$\frac\theta2$。
+      对照$S_\theta=\begin{pmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta\end{pmatrix}$，从$x$轴转到镜子，要转$\frac\theta2$。
     - |
-      $\cos\theta=-\frac12$，$\sin\theta=\frac{\sqrt3}2$，所以$\theta=120^\circ$。
+      ${\cos\theta=-\frac12}$，${\sin\theta=\frac{\sqrt3}2}$，所以${\theta=120^\circ}$。
     - |
-      镜子和$x$轴的夹角是$60^\circ$。验算：$Q\bigl(\frac12,\frac{\sqrt3}2\bigr)=\bigl(-\frac14+\frac34,\frac{\sqrt3}4+\frac{\sqrt3}4\bigr)=\bigl(\frac12,\frac{\sqrt3}2\bigr)$，沿这条直线的向量不动。
+      从$x$轴转到镜子，要转${\frac{120^\circ}2=60^\circ}$。
+
+      验算：沿这条直线的单位向量是$\bigl(\frac12,\frac{\sqrt3}2\bigr)$，
+
+      $$
+      Q\Bigl(\frac12,\frac{\sqrt3}2\Bigr)=\Bigl(-\frac14+\frac34,\ \frac{\sqrt3}4+\frac{\sqrt3}4\Bigr)=\Bigl(\frac12,\frac{\sqrt3}2\Bigr).
+      $$
+
+      它不动，对得上。填 `60`。
   solution: |
-    $\theta=120^\circ$，镜子的夹角是$\frac\theta2=60^\circ$，填 `60`。
+    对照$S_\theta$，${\theta=120^\circ}$。镜子由$x$轴转过${\frac\theta2=60^\circ}$得到，填 `60`。
 
 - id: p5
   tier: hard
   statement: |
-    证明：平面上两个反射的乘积是旋转。具体地，设$S_\alpha$、$S_\beta$是定理里的反射矩阵，证明$S_\beta S_\alpha=R_{\beta-\alpha}$，并说明为什么不用计算也能知道乘积是旋转。
+    证明：平面上两个反射的乘积是旋转。
+
+    （1）设$S_\alpha$、$S_\beta$是讲解里的反射矩阵，证明${S_\beta S_\alpha=R_{\beta-\alpha}}$。
+
+    （2）说明为什么不用计算也能知道乘积是旋转。
   hints:
     - |
-      不用计算的理由：两个正交矩阵的乘积还是正交矩阵，行列式相乘。
+      （1）按列算：$S_\beta S_\alpha$的第一列，是$S_\beta$作用在$S_\alpha$的第一列上。
+
+      （2）两个正交矩阵的乘积是什么矩阵？行列式是多少？
     - |
-      直接乘：$S_\beta S_\alpha$的第一列是$S_\beta(\cos\alpha,\sin\alpha)$。
+      （1）第一列是$S_\beta(\cos\alpha,\sin\alpha)$，用两角差的公式化简。第二列同样算。
+
+      （2）乘积是正交矩阵，行列式是$(-1)(-1)$。
     - |
-      乘积是正交矩阵，$\det(S_\beta S_\alpha)=(-1)(-1)=1$，由平面上正交矩阵的分类，它是旋转。计算：$S_\beta(\cos\alpha,\sin\alpha)$的第一个分量（component）是$\cos\beta\cos\alpha+\sin\beta\sin\alpha=\cos(\beta-\alpha)$，第二个分量是$\sin\beta\cos\alpha-\cos\beta\sin\alpha=\sin(\beta-\alpha)$，正是$R_{\beta-\alpha}$的第一列，旋转由第一列决定，所以$S_\beta S_\alpha=R_{\beta-\alpha}$。镜子的夹角是$\frac\alpha2$、$\frac\beta2$，转角是两面镜子夹角的$2$倍。
+      （1）$S_\alpha$的第一列是$(\cos\alpha,\sin\alpha)$，所以$S_\beta S_\alpha$的第一列是
+
+      $$
+      \begin{aligned}
+      S_\beta(\cos\alpha,\sin\alpha)&=(\cos\beta\cos\alpha+\sin\beta\sin\alpha,\ \sin\beta\cos\alpha-\cos\beta\sin\alpha)\\
+      &=\bigl(\cos(\beta-\alpha),\ \sin(\beta-\alpha)\bigr).
+      \end{aligned}
+      $$
+
+      $S_\alpha$的第二列是$(\sin\alpha,-\cos\alpha)$，所以$S_\beta S_\alpha$的第二列是
+
+      $$
+      \begin{aligned}
+      S_\beta(\sin\alpha,-\cos\alpha)&=(\cos\beta\sin\alpha-\sin\beta\cos\alpha,\ \sin\beta\sin\alpha+\cos\beta\cos\alpha)\\
+      &=\bigl(-\sin(\beta-\alpha),\ \cos(\beta-\alpha)\bigr).
+      \end{aligned}
+      $$
+
+      两列正是$R_{\beta-\alpha}$的两列，所以${S_\beta S_\alpha=R_{\beta-\alpha}}$。
+
+      （2）反射矩阵是正交矩阵，两个正交矩阵的乘积仍是正交矩阵。行列式相乘，${\det(S_\beta S_\alpha)=(-1)(-1)=1}$。平面上行列式为 1 的正交矩阵都是旋转，所以乘积是旋转。
+
+      两面镜子由$x$轴转过$\frac\alpha2$、$\frac\beta2$得到。从先用的那面转到后用的那面，要转$\frac{\beta-\alpha}2$。照两次镜子，转过的正是这个角的$2$倍。
   reference: |
-    乘积正交且行列式为$1$，故是旋转；第一列算得$(\cos(\beta-\alpha),\sin(\beta-\alpha))$，所以是$R_{\beta-\alpha}$，转角是两镜夹角的两倍。
+    （1）$S_\beta S_\alpha$的第一列算得$(\cos(\beta-\alpha),\sin(\beta-\alpha))$，第二列算得$(-\sin(\beta-\alpha),\cos(\beta-\alpha))$，所以是$R_{\beta-\alpha}$。只算第一列、再用（2）说明它是旋转也可以，因为旋转由第一列决定。
+
+    （2）乘积正交且行列式为$1$，由平面上的分类是旋转。转角是两镜夹角的两倍。
 
 - id: p6
   tier: hard
   statement: |
-    设$\vb u\in\R^n$，$|\vb u|=1$，$H=I-2\vb u\vb u\T$。证明$H$既是对称矩阵（symmetric matrix）又是正交矩阵，$H\vb u=-\vb u$，并且和$\vb u$正交的$\vb x$都满足$H\vb x=\vb x$。$H$在几何上是什么？
+    设$\vb u\in\R^n$，${|\vb u|=1}$，${H=I-2\vb u\vb u\T}$。
+
+    （1）证明$H$既是对称矩阵（symmetric matrix），又是正交矩阵。
+
+    （2）证明${H\vb u=-\vb u}$。再证明，$\vb x$和$\vb u$正交时，${H\vb x=\vb x}$。
+
+    （3）$H$在几何上是什么？
   hints:
     - |
-      $\vb u\vb u\T$是$n$阶方阵，它的转置是它自己；$\vb u\T\vb u=|\vb u|^2=1$。
+      $\vb u\vb u\T$是$n$阶方阵，它的转置是它自己。$\vb u\T\vb u$却是一个数，等于${|\vb u|^2=1}$。
     - |
-      $H\T H=H^2=(I-2\vb u\vb u\T)(I-2\vb u\vb u\T)$，展开时用$\vb u\T\vb u=1$。
+      （1）$H$对称，所以${H\T H=H^2}$。把$(I-2\vb u\vb u\T)(I-2\vb u\vb u\T)$展开，用${\vb u\T\vb u=1}$。
+
+      （2）把$H\vb x$写成${\vb x-2\vb u(\vb u\T\vb x)}$。
     - |
-      $H\T=I-2(\vb u\T)\T\vb u\T=H$，$H^2=I-4\vb u\vb u\T+4\vb u(\vb u\T\vb u)\vb u\T=I$，所以$H\T H=I$。$H\vb u=\vb u-2\vb u(\vb u\T\vb u)=-\vb u$；$\vb u\T\vb x=0$时$H\vb x=\vb x-2\vb u(\vb u\T\vb x)=\vb x$。$H\vb x=\vb x-2(\vb x\cdot\vb u)\vb u$，是$\vb x$减去两倍的它在$\vb u$上的投影（projection）：$H$是关于和$\vb u$垂直的超平面（hyperplane）的镜面反射。例 1 的$Q$就是$\vb u=\frac1{\sqrt3}(1,-1,-1)$时的$H$。
+      （1）${(\vb u\vb u\T)\T=(\vb u\T)\T\vb u\T=\vb u\vb u\T}$，$I$转置以后也不变。所以${H\T=H}$，$H$是对称矩阵。再算
+
+      $$
+      \begin{aligned}
+      H\T H=H^2&=I-4\vb u\vb u\T+4\vb u(\vb u\T\vb u)\vb u\T\\
+      &=I-4\vb u\vb u\T+4\vb u\vb u\T=I .
+      \end{aligned}
+      $$
+
+      这里用到${\vb u\T\vb u=1}$。所以$H$是正交矩阵。
+
+      （2）对任何$\vb x$，
+
+      $$
+      H\vb x=\vb x-2\vb u(\vb u\T\vb x)=\vb x-2(\vb u\cdot\vb x)\vb u .
+      $$
+
+      取${\vb x=\vb u}$，${\vb u\cdot\vb u=1}$，得${H\vb u=\vb u-2\vb u=-\vb u}$。两者正交时，${\vb u\cdot\vb x=0}$，得${H\vb x=\vb x}$。
+
+      （3）$(\vb u\cdot\vb x)\vb u$是$\vb x$在$\vb u$上的投影（projection）。$\vb x$减去一倍的投影，就落到和$\vb u$垂直的那些向量里。再减去一倍，就到了另一侧同样远的地方。
+
+      所以$H$是关于超平面（hyperplane）的镜面反射，这个超平面由和$\vb u$正交的全部向量组成。平面上它是一条直线，空间里它是一个平面。例 1 的$Q$就是${\vb u=\frac1{\sqrt3}(1,-1,-1)}$时的$H$。
   reference: |
-    $H\T=H$；$H^2=I-4\vb u\vb u\T+4\vb u\vb u\T=I$，故$H\T H=I$。$H\vb u=-\vb u$，$\vb x\perp\vb u$时$H\vb x=\vb x$。$H$是关于$\vb u^\perp$的反射。
+    （1）$H\T=H$；$H^2=I-4\vb u\vb u\T+4\vb u\vb u\T=I$，故$H\T H=I$。
+
+    （2）$H\vb x=\vb x-2(\vb u\cdot\vb x)\vb u$，代入得$H\vb u=-\vb u$，$\vb x\perp\vb u$时$H\vb x=\vb x$。
+
+    （3）$H$是关于$\vb u^\perp$的反射。
 
 - id: p7
   tier: thinking
   statement: |
-    动画从$I$插值到旋转矩阵$R_\theta$，途中的矩阵是$(1-s)I+sR_\theta$。对单位向量$\vb x$，算$s=\frac12$时$\bigl|\bigl(\frac12I+\frac12R_\theta\bigr)\vb x\bigr|$，说明为什么途中会缩小、转$180^\circ$时会缩成一点。真正的匀速旋转动画应该怎样插值？
+    设${0<\theta\le\pi}$。动画从$I$过渡到旋转矩阵$R_\theta$。途中的矩阵是$(1-s)I+sR_\theta$，$s$从 0 变到 1。
+
+    （1）对单位向量$\vb x$，算${s=\frac12}$时$\bigl(\frac12I+\frac12R_\theta\bigr)\vb x$的长度。
+
+    （2）说明为什么图形在途中会缩小，转$180^\circ$时会缩成一点。
+
+    （3）真正的匀速旋转动画，途中应该用什么矩阵？
   hints:
     - |
-      $\frac12(\vb x+R_\theta\vb x)$是两个单位向量的中点，它们的夹角是$\theta$。
+      $\frac12(\vb x+R_\theta\vb x)$是$\vb x$和$R_\theta\vb x$两个终点的中点。这两个单位向量的夹角是$\theta$。
     - |
-      两个夹角为$\theta$的单位向量，中点到原点的距离是$\cos\frac\theta2$。
+      （1）算长度的平方，或者看等腰三角形底边上的高。
+
+      （2）对一般的$s$，途中的点在哪条线段上？
+
+      （3）让什么量均匀地变？
     - |
-      $\bigl|\frac12(\vb x+R_\theta\vb x)\bigr|=\cos\frac\theta2$，$\theta=60^\circ$时约$0.87$，$\theta=180^\circ$时是$0$：$R_\pi=-I$，$\frac12(I-I)=O$，整个平面缩成原点。插值走的是两个矩阵之间的直线，途中的矩阵不是正交矩阵；匀速旋转要让角度均匀变化，用$R_{s\theta}$，途中每一刻都是正交矩阵，长度一直不变。
+      （1）${|\vb x|=|R_\theta\vb x|=1}$，两者的点积是$\cos\theta$。所以长度的平方是
+
+      $$
+      \frac14|\vb x+R_\theta\vb x|^2=\frac14(1+1+2\cos\theta)=\frac{1+\cos\theta}2=\cos^2\frac\theta2 .
+      $$
+
+      ${0<\theta\le\pi}$时$\cos\frac\theta2$不是负数，所以长度是$\cos\frac\theta2$。转$60^\circ$时约是$0.87$。
+
+      （2）途中的点是$(1-s)\vb x+sR_\theta\vb x$。它沿着一条线段，从$\vb x$直直地走到$R_\theta\vb x$。线段的两端在单位圆上，中间的部分都在圆里面，离原点不到 1。所以每个单位向量都先变短，再变长，走到一半时最短。
+
+      别的向量是单位向量的倍数，长度按同样的比例变，所以整个图形跟着缩小。
+
+      转$180^\circ$时，${R_\pi=-I}$，这条线段正好穿过原点。走到一半，矩阵是${\frac12(I-I)=O}$，每个点都到了原点，平面缩成一点。
+
+      （3）要让角度均匀地变，而不是让矩阵的元素均匀地变。途中用$R_{s\theta}$，$s$从 0 变到 1，转过的角从 0 均匀地增加到$\theta$。每一刻的矩阵都是旋转矩阵，长度一直不变，每个点沿着圆弧走。
   reference: |
-    $\bigl|\frac12(\vb x+R_\theta\vb x)\bigr|=\cos\frac\theta2<1$，$\theta=\pi$时为$0$。线性插值途中不是正交矩阵；匀速旋转应插值角度，取$R_{s\theta}$。
+    （1）$\bigl|\frac12(\vb x+R_\theta\vb x)\bigr|=\cos\frac\theta2$。
+
+    （2）途中的点在单位圆的弦上，所以长度小于$1$。$\theta=\pi$时弦过原点，$s=\frac12$时矩阵为$O$。
+
+    （3）应插值角度，取$R_{s\theta}$。
 
 - id: p8
   tier: thinking
   statement: |
-    设$f:\R^n\to\R^n$保持距离，即对所有$\vb x$、$\vb y$都有$|f(\vb x)-f(\vb y)|=|\vb x-\vb y|$，并且$f(\vb 0)=\vb 0$。为什么$f$一定保持点积？由此能说明$f$是正交变换吗？
+    设${f:\R^n\to\R^n}$保持距离，即对任意$\vb x$、$\vb y$都有
+
+    $$
+    |f(\vb x)-f(\vb y)|=|\vb x-\vb y| .
+    $$
+
+    又设${f(\vb 0)=\vb 0}$。没有假设$f$是线性的。
+
+    （1）为什么$f$一定保持点积？
+
+    （2）由此能说明$f$是正交变换吗？
   hints:
     - |
-      取$\vb y=\vb 0$，$f$保持长度；再展开$|f(\vb x)-f(\vb y)|^2=|\vb x-\vb y|^2$。
+      （1）取${\vb y=\vb 0}$，$f$保持长度。再把距离的等式两边平方，展开。
+
+      （2）标准基向量（standard basis vector）变到哪里？
     - |
-      展开得$|f(\vb x)|^2-2f(\vb x)\cdot f(\vb y)+|f(\vb y)|^2=|\vb x|^2-2\vb x\cdot\vb y+|\vb y|^2$，长度项消掉。
+      （1）展开以后，两边的长度项消掉，只剩点积。
+
+      （2）令${\vb q_i=f(\vb e_i)}$，它们是一组正交规范基。$f(\vb x)$在这组基下的坐标，用点积就能算出来。
     - |
-      所以$f(\vb x)\cdot f(\vb y)=\vb x\cdot\vb y$。令$\vb q_i=f(\vb e_i)$，它们是一组正交规范基，$f(\vb x)$在这组基（basis）下的坐标是$f(\vb x)\cdot\vb q_i=\vb x\cdot\vb e_i=x_i$，即$f(\vb x)=x_1\vb q_1+\dots+x_n\vb q_n=Q\vb x$，$Q$的各列是$\vb q_i$，是正交矩阵。所以保持距离、固定原点的变换，自动是线性的正交变换；不固定原点时，它是一个正交变换再加一个平移。
+      （1）在条件里取${\vb y=\vb 0}$，由${f(\vb 0)=\vb 0}$得${|f(\vb x)|=|\vb x|}$，长度不变。再把距离的平方展开，
+
+      $$
+      |f(\vb x)|^2-2f(\vb x)\cdot f(\vb y)+|f(\vb y)|^2=|\vb x|^2-2\vb x\cdot\vb y+|\vb y|^2 .
+      $$
+
+      长度不变，两边的平方项分别相等。消掉以后，得${f(\vb x)\cdot f(\vb y)=\vb x\cdot\vb y}$。
+
+      （2）能。令${\vb q_i=f(\vb e_i)}$，${i=1,\dots,n}$。由第（1）问，${\vb q_i\cdot\vb q_j=\vb e_i\cdot\vb e_j}$，所以$\vb q_1,\dots,\vb q_n$正交规范。正交的非零向量线性无关（linearly independent），$n$个就是$\R^n$的一组正交规范基。
+
+      正交规范基下，坐标就是点积（见[正交规范基与施密特正交化](lesson:math.linear-algebra.gram-schmidt#thm-orthonormal-coordinates)）。$f(\vb x)$的第$i$个坐标是
+
+      $$
+      f(\vb x)\cdot\vb q_i=f(\vb x)\cdot f(\vb e_i)=\vb x\cdot\vb e_i=x_i .
+      $$
+
+      所以${f(\vb x)=x_1\vb q_1+\dots+x_n\vb q_n=Q\vb x}$，$Q$的各列是$\vb q_i$，是正交矩阵。$f$就是正交变换。
+
+      条件里没有说$f$是线性的，这里却推出它一定是。保持距离这一条，已经强到把线性也带了出来。
+
+      要是原点也动了，就令${g(\vb x)=f(\vb x)-f(\vb 0)}$。$g$保持距离，又固定原点，所以是正交变换。$f$就是先做一个正交变换，再平移$f(\vb 0)$。
   reference: |
-    由$f(\vb 0)=\vb 0$得长度不变，展开距离平方得点积不变。$\vb q_i=f(\vb e_i)$正交规范，$f(\vb x)$的坐标为$x_i$，故$f(\vb x)=Q\vb x$，是正交变换。
+    （1）由$f(\vb 0)=\vb 0$得长度不变，展开距离平方得点积不变。
+
+    （2）能。$\vb q_i=f(\vb e_i)$正交规范，$f(\vb x)$在这组基下的坐标为$x_i$，故$f(\vb x)=Q\vb x$，是正交变换。

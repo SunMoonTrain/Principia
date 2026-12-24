@@ -7,18 +7,18 @@
     value: 1
   hints:
     - |
-      几何重数是$N(J_3(5)-5I)$的维数。
+      几何重数是$J_3(5)-5I$的零空间的维数。
     - |
-      $J_3(5)-5I=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}$。
+      $J_3(5)-5I=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}$。它的秩是多少？
     - |
-      它的秩是$2$，零空间是$3-2=1$维，只由$\vb e_1$生成，所以几何重数是$1$，而代数重数是$3$。
+      它的秩是$2$，零空间是${3-2=1}$维，由$\vb e_1$生成。所以几何重数是$1$，而代数重数是$3$。
   solution: |
-    $J_3(5)-5I$的秩是$2$，零空间一维，填 `1`。
+    $J_3(5)-5I$的秩是$2$，零空间是${3-2=1}$维，填 `1`。
 
 - id: p2
   tier: easy
   statement: |
-    $N=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}$。最小的使$N^k=O$的正整数$k$是多少？
+    $N=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}$。最小的使${N^k=O}$的正整数$k$是多少？
   answer:
     type: number
     value: 3
@@ -26,16 +26,16 @@
     - |
       看$N$怎样作用在$\vb e_1,\vb e_2,\vb e_3$上。
     - |
-      $N\vb e_3=\vb e_2$，$N\vb e_2=\vb e_1$，$N\vb e_1=\vb 0$。
+      ${N\vb e_3=\vb e_2}$，${N\vb e_2=\vb e_1}$，${N\vb e_1=\vb 0}$。
     - |
-      $N^2\vb e_3=\vb e_1\ne\vb 0$，所以$N^2\ne O$；$N^3$把每个基向量都送到$\vb 0$，$N^3=O$。最小的$k$是$3$。
+      ${N^2\vb e_3=\vb e_1}$，不是$\vb 0$，所以${N^2\ne O}$。再乘一次，三个基向量都变成了$\vb 0$，所以${N^3=O}$。最小的$k$是$3$。
   solution: |
-    $N^2\vb e_3=\vb e_1\ne\vb 0$，$N^3=O$，填 `3`。
+    ${N^2\vb e_3=\vb e_1\ne\vb 0}$，而${N^3=O}$，填 `3`。
 
 - id: p3
   tier: medium
   statement: |
-    $A=\begin{pmatrix}3&1\\-1&1\end{pmatrix}$只有一个特征值$2$，特征向量是$\vb v=(1,-1)$的倍数。求满足$(A-2I)\vb w=\vb v$、且第一个分量（component）为$0$的$\vb w$，按顺序填写两个分量。
+    $A=\begin{pmatrix}3&1\\-1&1\end{pmatrix}$只有一个特征值$2$，特征向量是${\vb v=(1,-1)}$的非零倍数。求满足${(A-2I)\vb w=\vb v}$、并且第一个分量（component）为$0$的$\vb w$，按顺序填写两个分量。
   answer:
     type: tuple
     value: [0, 1]
@@ -43,89 +43,190 @@
     - |
       写出$A-2I$，解方程组。
     - |
-      $A-2I=\begin{pmatrix}1&1\\-1&-1\end{pmatrix}$，方程是$w_1+w_2=1$。
+      $A-2I=\begin{pmatrix}1&1\\-1&-1\end{pmatrix}$，两个方程都是${w_1+w_2=1}$。
     - |
-      $w_1=0$时$w_2=1$，$\vb w=(0,1)$。验算：$(A-2I)(0,1)=(1,-1)=\vb v$；在基$\vb v$、$\vb w$下，$A$的矩阵是$J_2(2)$。
+      ${w_1=0}$时${w_2=1}$，所以${\vb w=(0,1)}$。
+
+      验算：$A-2I$的第二列是$(1,-1)$，所以${(A-2I)\vb w=\vb v}$。以这两个向量为基，$A$的矩阵就是$J_2(2)$。
   solution: |
-    由$w_1+w_2=1$、$w_1=0$得$\vb w=(0,1)$，填 `0, 1`。
+    由${w_1+w_2=1}$和${w_1=0}$，得${\vb w=(0,1)}$，填 `0, 1`。
 
 - id: p4
   tier: medium
   statement: |
-    四阶方阵$A$只有一个特征值$0$，并且$\rank A=2$、$\rank A^2=1$、$\rank A^3=0$。$A$的若尔当标准形里，最大的块是几阶？
+    四阶方阵$A$只有一个特征值$0$。$A$、$A^2$、$A^3$的秩依次是 2、1、0。$A$的若尔当标准形里，最大的块是几阶？
   answer:
     type: number
     value: 3
   hints:
     - |
-      阶数至少为$k$的块的个数是$\rank A^{k-1}-\rank A^k$（$A^0=I$）。
+      阶数至少为$k$的块的个数是$\rank A^{k-1}-\rank A^k$，其中${A^0=I}$。
     - |
-      至少一阶的有$4-2=2$个，至少二阶的有$2-1=1$个，至少三阶的有$1-0=1$个。
+      至少一阶的有${4-2=2}$个，至少二阶的有${2-1=1}$个，至少三阶的有${1-0=1}$个。
     - |
-      所以一个块至少是三阶的，而至少四阶的有$\rank A^3-\rank A^4=0$个。两个块的阶数之和是$4$，所以是一个三阶块、一个一阶块，最大的是三阶。
+      一共两个块，其中一个至少是三阶的。至少四阶的有${\rank A^3-\rank A^4=0}$个，所以它正好是三阶。
+
+      两个块的阶数之和是$4$，另一个就是一阶。最大的块是三阶。
   solution: |
-    块数$4-2=2$，至少二阶、三阶的各$1$个，没有四阶的，是$3+1$，填 `3`。
+    块的总数是${4-2=2}$，至少三阶的有${1-0=1}$个，没有四阶的。所以是一个三阶块和一个一阶块，填 `3`。
 
 - id: p5
   tier: hard
   statement: |
-    设$m\ge2$。证明$\bigl(J_m(\lambda)-\lambda I\bigr)^m=O$，而$J_m(\lambda)$不能对角化。
+    设${m\ge2}$。证明：
+
+    （1）${\bigl(J_m(\lambda)-\lambda I\bigr)^m=O}$。
+
+    （2）$J_m(\lambda)$不能对角化。
   hints:
     - |
-      $J_m(\lambda)-\lambda I=N$，看$N$怎样挪动标准基向量。
-    - |
-      能对角化要$m$个线性无关的特征向量；$\lambda$的特征空间是几维？
-    - |
-      $N\vb e_1=\vb 0$、$N\vb e_k=\vb e_{k-1}$，作用$m$次后每个$\vb e_k$都变成$\vb 0$，所以$N^m=O$。
+      （1）记${N=J_m(\lambda)-\lambda I}$，看它怎样挪动标准基向量。
 
-      特征值只有$\lambda$，特征空间是$N(N)$。$N$的后$m-1$列是$\vb e_1,\dots,\vb e_{m-1}$，线性无关，秩是$m-1$，零空间只有一维。$m\ge2$时一维少于$m$，由[对角化就是找够特征向量](lesson:math.linear-algebra.diagonalization#thm-diagonalizable)，不能对角化。
+      （2）能对角化，要有几个线性无关的特征向量？
+    - |
+      （1）${N\vb e_1=\vb 0}$，${N\vb e_k=\vb e_{k-1}}$。作用$m$次，每个$\vb e_k$变成什么？
+
+      （2）$\lambda$的特征空间是$N$的零空间，算它是几维。
+    - |
+      （1）记${N=J_m(\lambda)-\lambda I}$。它只在主对角线上方那条斜线上是 1，所以
+
+      $$
+      N\vb e_1=\vb 0,\qquad N\vb e_k=\vb e_{k-1}\quad(2\le k\le m).
+      $$
+
+      从$\vb e_k$出发，作用$k-1$次到$\vb e_1$，再作用一次就成了零向量（zero vector）。$k$不超过$m$，所以作用$m$次以后，每个基向量都已经变成零向量。
+
+      $N^m$的第$k$列就是$N^m\vb e_k$。各列全是零向量，所以${N^m=O}$。
+
+      （2）$J_m(\lambda)$是上三角矩阵，主对角线上都是$\lambda$，所以特征值只有$\lambda$。它的特征空间就是$N$的零空间。
+
+      $N$的第一列是零向量，后面的列依次是$\vb e_1,\dots,\vb e_{m-1}$，它们线性无关。所以$N$的秩是$m-1$，零空间是${m-(m-1)=1}$维。
+
+      这就是说，线性无关的特征向量至多取得出一个。由[对角化就是找够特征向量](lesson:math.linear-algebra.diagonalization#thm-diagonalizable)，要能对角化，得有$m$个。${m\ge2}$，凑不够，所以不能对角化。
   reference: |
     $N=J_m(\lambda)-\lambda I$把$\vb e_k$挪到$\vb e_{k-1}$，$N^m=O$。$\rank N=m-1$，特征空间一维，$m\ge2$时特征向量不够，不能对角化。
 
 - id: p6
   tier: hard
   statement: |
-    二阶实矩阵$A$只有一个特征值$\lambda$（二重根）。证明$(A-\lambda I)^2=O$；由此说明，$A$不能对角化时，任取一个不是特征向量的$\vb w$，$\vb v=(A-\lambda I)\vb w$都是特征向量。
+    二阶实矩阵$A$只有一个特征值$\lambda$，它是二重根。
+
+    （1）证明${(A-\lambda I)^2=O}$。
+
+    （2）设$A$不能对角化。由此说明：任取一个不是特征向量的非零向量$\vb w$，${\vb v=(A-\lambda I)\vb w}$都是特征向量。
   hints:
     - |
-      对任何二阶矩阵验证$A^2-(\tr A)A+(\det A)I=O$。
-    - |
-      特征多项式是$(\lambda'-\lambda)^2$，所以$\tr A=2\lambda$、$\det A=\lambda^2$。
-    - |
-      $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$时直接乘出来：$A^2$的左上角是$a^2+bc$，减去$(a+d)a$，加上$ad-bc$，得$0$，其余三个位置同理，所以$A^2-(\tr A)A+(\det A)I=O$。代入$\tr A=2\lambda$、$\det A=\lambda^2$，得$(A-\lambda I)^2=A^2-2\lambda A+\lambda^2I=O$。
+      （1）先对任何二阶矩阵验证${A^2-(\tr A)A+(\det A)I=O}$。
 
-      于是$(A-\lambda I)\vb v=(A-\lambda I)^2\vb w=\vb 0$；$\vb w$不是特征向量，所以$\vb v\ne\vb 0$，$\vb v$是特征向量，$\vb v$、$\vb w$是一条若尔当链。
+      （2）特征向量要满足两条：被$A-\lambda I$送到$\vb 0$，自己不是$\vb 0$。
+    - |
+      （1）二重根是$\lambda$，所以${\tr A=2\lambda}$，${\det A=\lambda^2}$。代进上面的等式。
+
+      （2）用第（1）问算$(A-\lambda I)\vb v$。
+    - |
+      （1）设$A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$，则
+
+      $$
+      A^2=\begin{pmatrix}a^2+bc&ab+bd\\ac+cd&bc+d^2\end{pmatrix}.
+      $$
+
+      看$A^2-(\tr A)A+(\det A)I$的四个位置：
+
+      - 左上角是${a^2+bc-(a+d)a+(ad-bc)=0}$。
+      - 右下角是${bc+d^2-(a+d)d+(ad-bc)=0}$。
+      - 右上角是${ab+bd-(a+d)b=0}$。
+      - 左下角是${ac+cd-(a+d)c=0}$。
+
+      所以对任何二阶矩阵，${A^2-(\tr A)A+(\det A)I=O}$。
+
+      特征多项式的两个根都是$\lambda$。根的和是迹，积是行列式，所以${\tr A=2\lambda}$，${\det A=\lambda^2}$。代进去，
+
+      $$
+      (A-\lambda I)^2=A^2-2\lambda A+\lambda^2I=O .
+      $$
+
+      （2）由第（1）问，${(A-\lambda I)\vb v=(A-\lambda I)^2\vb w=\vb 0}$，即${A\vb v=\lambda\vb v}$。
+
+      再看$\vb v$是不是$\vb 0$。假如${\vb v=\vb 0}$，就有${A\vb w=\lambda\vb w}$，非零的$\vb w$就成了特征向量，和取法矛盾。所以${\vb v\ne\vb 0}$，它是特征向量。
+
+      这样的$\vb w$确实取得到。假如每个非零向量都是特征向量，就取得出两个线性无关的，$A$就能对角化了。于是这两个向量是一条若尔当链，$A$相似于$J_2(\lambda)$。
   reference: |
     二阶矩阵满足$A^2-(\tr A)A+(\det A)I=O$；二重特征值$\lambda$时$\tr A=2\lambda$、$\det A=\lambda^2$，即$(A-\lambda I)^2=O$。所以$(A-\lambda I)\vb w$非零时一定是特征向量。
 
 - id: p7
   tier: thinking
   statement: |
-    算$J_2(\lambda)^k$。$|\lambda|<1$、$\lambda=1$时，$k$越来越大，$J_2(\lambda)^k$会怎样？和$\begin{pmatrix}\lambda&0\\0&\lambda\end{pmatrix}^k$比有什么不同？
+    （1）算$J_2(\lambda)^k$，$k$是正整数。
+
+    （2）设$\lambda$是实数。${|\lambda|<1}$时，$k$越来越大，$J_2(\lambda)^k$会怎样？${\lambda=1}$时呢？
+
+    （3）和$\begin{pmatrix}\lambda&0\\0&\lambda\end{pmatrix}^k$比，有什么不同？
   hints:
     - |
-      $J_2(\lambda)=\lambda I+N$，$N^2=O$，$\lambda I$和$N$可以交换次序。
+      ${J_2(\lambda)=\lambda I+N}$，其中${N^2=O}$。$\lambda I$和$N$可以交换次序。
     - |
-      和二项式展开一样，只剩两项：$(\lambda I+N)^k=\lambda^kI+k\lambda^{k-1}N$。
-    - |
-      $J_2(\lambda)^k=\begin{pmatrix}\lambda^k&k\lambda^{k-1}\\0&\lambda^k\end{pmatrix}$。$|\lambda|<1$时，$\lambda^k$和$k\lambda^{k-1}$都趋于$0$，只是右上角多了因子$k$，趋于$0$要慢一些；$\lambda=1$时右上角是$k$，越来越大，平面被剪切得越来越厉害，而$I^k$始终是$I$。
+      （1）和二项式展开一样，只剩两项：${(\lambda I+N)^k=\lambda^kI+k\lambda^{k-1}N}$。
 
-      所以特征值相同，能不能对角化会让幂的长期行为不同：多出来的$k$、$k^2$这样的因子来自若尔当块。[矩阵的幂与线性递推](lesson:math.linear-algebra.matrix-powers)里会看到能对角化时怎样算幂，[矩阵指数](lesson:math.ode.matrix-exponential)里同样的原因带来了$te^{\lambda t}$。
+      （2）要紧的是$k\lambda^{k-1}$，看它相邻两项的比。
+    - |
+      （1）记$N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$，则${J_2(\lambda)=\lambda I+N}$。$\lambda I$和$N$可以交换次序，所以能照二项式展开。${N^2=O}$，含$N^2$和更高次的项全没有了，只剩
+
+      $$
+      J_2(\lambda)^k=\lambda^kI+k\lambda^{k-1}N=\begin{pmatrix}\lambda^k&k\lambda^{k-1}\\0&\lambda^k\end{pmatrix}.
+      $$
+
+      （${\lambda=0}$、${k=1}$时，式子里的$\lambda^{k-1}$当作 1。）
+
+      （2）先设${|\lambda|<1}$。${\lambda=0}$时，从二次方起就已经是$O$。
+
+      ${\lambda\ne0}$时，$\lambda^k$趋于 0。再看右上角的$k\lambda^{k-1}$。后一项和前一项之比，绝对值是$\frac{k+1}k|\lambda|$，趋于$|\lambda|$。$|\lambda|$小于 1，所以右上角也趋于 0，整个矩阵趋于$O$。
+
+      ${\lambda=1}$时，$J_2(1)^k=\begin{pmatrix}1&k\\0&1\end{pmatrix}$。右上角是$k$，越来越大，平面被剪切得越来越厉害。
+
+      （3）对角的那个，$k$次方是$\lambda^kI$，右上角一直是 0。${|\lambda|<1}$时两者都趋于$O$。${\lambda\ne0}$时，若尔当块的右上角多了因子$k$，趋于 0 要慢一些。
+
+      它还可能先涨后落。例如${\lambda=0.99}$。${k=1}$时右上角是 1，${k=100}$时约是 37，再往后才落回去。${\lambda=1}$时差别更大：$I^k$始终是$I$，若尔当块的右上角却没有上限。
+
+      所以特征值相同，能不能对角化会让幂的长期行为不同。多出来的因子$k$来自若尔当块，块更大时还会有$k^2$这样的因子。
+
+      能对角化时怎样算幂，见[矩阵的幂与线性递推](lesson:math.linear-algebra.matrix-powers)。[矩阵指数](lesson:math.ode.matrix-exponential)里，同样的原因带来了$te^{\lambda t}$。
   reference: |
     $J_2(\lambda)^k=\begin{pmatrix}\lambda^k&k\lambda^{k-1}\\0&\lambda^k\end{pmatrix}$。$|\lambda|<1$时仍趋于$O$但慢一些；$\lambda=1$时右上角$k$无限增大，和$I^k=I$不同。
 
 - id: p8
   tier: thinking
   statement: |
-    有的书把若尔当块的$1$放在主对角线下方，写成$J_m(\lambda)$的转置（transpose）。这两种写法本质上一样吗？以$m=3$为例，找一个$P$使$P^{-1}J_3(\lambda)P=J_3(\lambda)\T$。
+    有的书把若尔当块的$1$放在主对角线下方，写成$J_m(\lambda)$的转置（transpose）。
+
+    （1）以${m=3}$为例，找一个$P$，使${P^{-1}J_3(\lambda)P=J_3(\lambda)\T}$。
+
+    （2）这两种写法本质上一样吗？
   hints:
     - |
       把基向量的次序倒过来试试：$\vb e_3,\vb e_2,\vb e_1$。
     - |
-      $P$取把$\vb e_1$、$\vb e_3$对调的矩阵$\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix}$。
+      $P$的各列就取倒过来的基向量，$P=\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix}$。
     - |
-      在倒序的基$\vb e_3,\vb e_2,\vb e_1$下，$N$把第一个基向量$\vb e_3$送到第二个$\vb e_2$，把第二个送到第三个，正是主对角线下方那条斜线上的$1$。$P$的各列就是这组倒序的基，所以$P^{-1}J_3(\lambda)P=J_3(\lambda)\T$。
+      （1）取$P=\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix}$，各列就是倒过来排的$\vb e_3,\vb e_2,\vb e_1$。$P^{-1}J_3(\lambda)P$是同一个算子在这组基下的矩阵。
 
-      两种写法只差基向量的次序，是同一个线性算子（linear operator）在两组基下的矩阵，彼此相似；选哪一种，只是约定。
+      照这个次序看$J_3(\lambda)$的作用：
+
+      $$
+      \begin{aligned}
+      J_3(\lambda)\vb e_3&=\lambda\vb e_3+\vb e_2,\\
+      J_3(\lambda)\vb e_2&=\lambda\vb e_2+\vb e_1,\\
+      J_3(\lambda)\vb e_1&=\lambda\vb e_1 .
+      \end{aligned}
+      $$
+
+      第一个基向量变成$\lambda$倍，再加上第二个。第二个变成$\lambda$倍，再加上第三个。第三个只变成$\lambda$倍。把坐标依次写成各列，
+
+      $$
+      P^{-1}J_3(\lambda)P=\begin{pmatrix}\lambda&0&0\\1&\lambda&0\\0&1&\lambda\end{pmatrix}=J_3(\lambda)\T .
+      $$
+
+      （2）本质上一样。对一般的$m$，把基倒过来排成$\vb e_m,\dots,\vb e_1$，同样的算法得到$J_m(\lambda)\T$。
+
+      所以两种写法彼此相似，是同一个线性算子（linear operator）在两组基下的矩阵，只差基向量的次序。选哪一种只是约定。读别的书时，先看它把$1$放在哪一边，链上的向量也要跟着倒过来排。
   reference: |
     $P=\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix}$（把基倒过来排），$P^{-1}J_3(\lambda)P=J_3(\lambda)\T$；两种写法相似，只是约定不同。

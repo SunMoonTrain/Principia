@@ -1,7 +1,7 @@
 - id: p1
   tier: easy
   statement: |
-    $A=\begin{pmatrix}3&-4\\4&3\end{pmatrix}$的特征值是$a\pm bi$，$b>0$。按顺序填写$a$、$b$。
+    $A=\begin{pmatrix}3&-4\\4&3\end{pmatrix}$的特征值是$a\pm bi$，${b>0}$。按顺序填写$a$、$b$。
   answer:
     type: tuple
     value: [3, 4]
@@ -9,16 +9,18 @@
     - |
       写出特征多项式，用求根公式。
     - |
-      $\tr A=6$，$\det A=9+16=25$，特征多项式是$\lambda^2-6\lambda+25$。
+      ${\tr A=6}$，${\det A=9+16=25}$，特征多项式是$\lambda^2-6\lambda+25$。
     - |
-      $\lambda=\frac{6\pm\sqrt{36-100}}2=3\pm4i$。$A$本来就是$\begin{pmatrix}a&-b\\b&a\end{pmatrix}$的样子，$a=3$、$b=4$。
+      两个根是${\lambda=\frac{6\pm\sqrt{36-100}}2=3\pm4i}$。所以${a=3}$，${b=4}$，填 `3, 4`。
   solution: |
-    特征多项式$\lambda^2-6\lambda+25$的根是$3\pm4i$，填 `3, 4`。
+    ${\tr A=6}$，${\det A=25}$，特征多项式是$\lambda^2-6\lambda+25$。它的根是${\frac{6\pm\sqrt{-64}}2=3\pm4i}$，填 `3, 4`。
+
+    $A$本来就是$\begin{pmatrix}a&-b\\b&a\end{pmatrix}$的样子，直接读也是这两个数。
 
 - id: p2
   tier: easy
   statement: |
-    $A=\begin{pmatrix}1&-\sqrt3\\\sqrt3&1\end{pmatrix}$把平面先转一个角、再把每个向量变成原来的$r$倍。求$r$。
+    $A=\begin{pmatrix}1&-\sqrt3\\\sqrt3&1\end{pmatrix}$把平面先转一个角，再把每个向量变成原来的$r$倍。求$r$。
   answer:
     type: number
     value: 2
@@ -26,45 +28,53 @@
     - |
       $A$是$\begin{pmatrix}a&-b\\b&a\end{pmatrix}$的样子，$r$是特征值的模。
     - |
-      $a=1$，$b=\sqrt3$，$r=\sqrt{a^2+b^2}$。
+      ${a=1}$，${b=\sqrt3}$，${r=\sqrt{a^2+b^2}}$。
     - |
-      $r=\sqrt{1+3}=2$，转的角度是$60^\circ$，因为$1+\sqrt3\,i=2(\cos60^\circ+i\sin60^\circ)$。
+      ${r=\sqrt{1+3}=2}$，填 `2`。
   solution: |
-    $r=\sqrt{1^2+(\sqrt3)^2}=2$，填 `2`。
+    ${r=\sqrt{1^2+(\sqrt3)^2}=2}$，填 `2`。
+
+    转的角度是$60^\circ$，因为${1+\sqrt3\,i=2(\cos60^\circ+i\sin60^\circ)}$。所以$A$作用$6$次，转满一圈，长度变成${2^6=64}$倍。
 
 - id: p3
   tier: medium
   statement: |
-    $A=\begin{pmatrix}2&-5\\1&0\end{pmatrix}$的特征值是$a\pm bi$，$b>0$。按顺序填写$a$、$b$。
+    $A=\begin{pmatrix}2&-5\\1&0\end{pmatrix}$的特征值是$a\pm bi$，${b>0}$。按顺序填写$a$、$b$。
   answer:
     type: tuple
     value: [1, 2]
   hints:
     - |
-      二阶矩阵的特征多项式是$\lambda^2-(\tr A)\lambda+\det A$。
+      二阶矩阵的特征多项式是${\lambda^2-(\tr A)\lambda+\det A}$。
     - |
-      $\tr A=2$，$\det A=0+5=5$，特征多项式是$\lambda^2-2\lambda+5$。
+      ${\tr A=2}$，${\det A=0+5=5}$，特征多项式是$\lambda^2-2\lambda+5$。
     - |
-      $\lambda=\frac{2\pm\sqrt{4-20}}2=1\pm2i$，所以$a=1$、$b=2$。$A$不是$\begin{pmatrix}a&-b\\b&a\end{pmatrix}$的样子，换到实基以后才是。
+      两个根是${\lambda=\frac{2\pm\sqrt{4-20}}2=1\pm2i}$。所以${a=1}$，${b=2}$，填 `1, 2`。
   solution: |
-    特征多项式$\lambda^2-2\lambda+5$的根是$1\pm2i$，填 `1, 2`。
+    特征多项式是$\lambda^2-2\lambda+5$，根是$1\pm2i$，填 `1, 2`。
+
+    $A$不是$\begin{pmatrix}a&-b\\b&a\end{pmatrix}$的样子，特征值不能直接从元素上读出来。换到合适的实基以后，它才变成$\begin{pmatrix}1&-2\\2&1\end{pmatrix}$。
 
 - id: p4
   tier: medium
   statement: |
-    $A=\begin{pmatrix}3&-2\\4&-1\end{pmatrix}$有特征值$1+2i$。把属于它的特征向量写成$(1,\ p+qi)$，$p$、$q$是实数，按顺序填写$p$、$q$。
+    $A=\begin{pmatrix}3&-2\\4&-1\end{pmatrix}$有特征值$1+2i$。属于它的特征向量可以写成$(1,\ p+qi)$，$p$、$q$是实数。按顺序填写$p$、$q$。
   answer:
     type: tuple
     value: [1, -1]
   hints:
     - |
-      解$\bigl(A-(1+2i)I\bigr)\vb x=\vb 0$，取$x_1=1$。
+      解${\bigl(A-(1+2i)I\bigr)\vb x=\vb 0}$，取${x_1=1}$。
     - |
-      第一行是$(2-2i,\ -2)$，给出$(2-2i)x_1=2x_2$。
+      第一行是$(2-2i,\ -2)$，给出${(2-2i)x_1=2x_2}$。
     - |
-      $x_2=(1-i)x_1$，取$x_1=1$得$(1,1-i)$，$p=1$、$q=-1$。验算第二行：$4\cdot1+(-2-2i)(1-i)=4+(-2+2i-2i-2)=0$。
+      ${x_2=(1-i)x_1}$。取${x_1=1}$，得$(1,\ 1-i)$。所以${p=1}$，${q=-1}$，填 `1, -1`。
+
+      验算第二行：${4\cdot1+(-2-2i)(1-i)=4-4=0}$。
   solution: |
-    由第一行$x_2=(1-i)x_1$，特征向量是$(1,1-i)$，填 `1, -1`。
+    $A-(1+2i)I$的第一行是$(2-2i,\ -2)$，所以${x_2=(1-i)x_1}$。取${x_1=1}$，特征向量是$(1,\ 1-i)$，填 `1, -1`。
+
+    两行都给出同一个方程，只用一行就够，另一行拿来验算。属于$1-2i$的特征向量不必再算，取共轭就是$(1,\ 1+i)$。
 
 - id: p5
   tier: hard
@@ -72,56 +82,166 @@
     设$A$是$n$阶实矩阵，$n$是奇数。证明$A$至少有一个实数特征值。
   hints:
     - |
-      特征多项式的系数都是实数，非实数的根成对出现。
+      特征多项式的系数都是实数，不是实数的根成对出现。
     - |
-      数一数根的个数：重根按重数算，一共是$n$个。
+      数一数根的个数。重根按重数算，一共是$n$个。还要说明互为共轭的两个根，重数相同。
     - |
-      由[复特征值成对出现](lesson:math.linear-algebra.complex-eigenvalues#thm-conjugate-pairs)，非实数的根和它的共轭成对出现，而且两者的重数相同，所以非实数的根一共有偶数个。按重数算，全部根是$n$个，$n$是奇数，所以至少有一个实数根，它就是$A$的实数特征值。
+      记$p(\lambda)$是$A$的特征多项式。它是$n$次的，系数都是实数。由代数基本定理，在复数范围内，重根按重数算，它正好有$n$个根。
+
+      先说明，不是实数的根$\mu$和它的共轭$\bar\mu$，重数相同。设$\mu$是$k$重根，
+
+      $$
+      p(\lambda)=(\lambda-\mu)^kq(\lambda),\qquad q(\mu)\ne0 .
+      $$
+
+      把两边多项式的系数都取共轭。左边的系数是实数，不变。所以
+
+      $$
+      p(\lambda)=(\lambda-\bar\mu)^k\bar q(\lambda),
+      $$
+
+      其中$\bar q$是把$q$的系数取共轭得到的多项式。${\bar q(\bar\mu)}$是$q(\mu)$的共轭，不为零。所以$\bar\mu$正好也是$k$重根。
+
+      $\mu$不是实数，${\bar\mu\ne\mu}$。于是不是实数的根可以两两配对，每一对的重数相同。按重数算，这样的根一共有偶数个。
+
+      全部的根有$n$个，$n$是奇数。去掉偶数个以后，至少还剩一个，它是实数。实数根就是$A$的实数特征值。
+
+      二阶的旋转矩阵可以没有实数特征值，三阶的就不行了。
   reference: |
-    实系数多项式的非实数根成对出现，共偶数个；根一共$n$个（按重数计），$n$为奇数，故至少有一个实根。
+    实系数多项式的非实数根成对出现（共轭根的重数相同），共偶数个；根一共$n$个（按重数计），$n$为奇数，故至少有一个实根。用介值定理（奇数次实系数多项式在正负无穷处异号）也算对。
 
 - id: p6
   tier: hard
   statement: |
-    设二阶实矩阵$A$的特征值是$a\pm bi$，$b\ne0$。证明$A^2-2aA+(a^2+b^2)I=O$。
+    设二阶实矩阵$A$的特征值是$a\pm bi$，两个字母都是实数，并且${b\ne0}$。证明${A^2-2aA+(a^2+b^2)I=O}$。
   hints:
     - |
-      先对$C=\begin{pmatrix}a&-b\\b&a\end{pmatrix}$验证，再用$A=PCP^{-1}$。
+      先对${C=\begin{pmatrix}a&-b\\b&a\end{pmatrix}}$验证，再用${A=PCP^{-1}}$。
     - |
-      $C^2=\begin{pmatrix}a^2-b^2&-2ab\\2ab&a^2-b^2\end{pmatrix}$。
+      $C^2=\begin{pmatrix}a^2-b^2&-2ab\\2ab&a^2-b^2\end{pmatrix}$。把要证的式子左边的$A$都换成$C$，四个元素逐个算。
     - |
-      $C^2-2aC+(a^2+b^2)I$的左上角是$a^2-b^2-2a^2+a^2+b^2=0$，右上角是$-2ab+2ab=0$，另两个同理，所以等于$O$。由[旋转加伸缩](lesson:math.linear-algebra.complex-eigenvalues#thm-rotation-scaling)，$A=PCP^{-1}$，$A^2=PC^2P^{-1}$，代进去得$A^2-2aA+(a^2+b^2)I=P\bigl(C^2-2aC+(a^2+b^2)I\bigr)P^{-1}=O$。左边用的多项式$\lambda^2-2a\lambda+a^2+b^2$，正是$A$的特征多项式。
+      记$C=\begin{pmatrix}a&-b\\b&a\end{pmatrix}$。先算
+
+      $$
+      C^2=\begin{pmatrix}a^2-b^2&-2ab\\2ab&a^2-b^2\end{pmatrix}.
+      $$
+
+      再逐个看${C^2-2aC+(a^2+b^2)I}$的元素：
+
+      - 主对角线上的两个，都是${a^2-b^2-2a^2+a^2+b^2=0}$。
+      - 右上角是${-2ab+2ab=0}$。
+      - 左下角是${2ab-2ab=0}$。
+
+      所以${C^2-2aC+(a^2+b^2)I=O}$。
+
+      由[旋转加伸缩](lesson:math.linear-algebra.complex-eigenvalues#thm-rotation-scaling)，有可逆的$P$使${P^{-1}AP=C}$，即${A=PCP^{-1}}$。于是${A^2=PC^2P^{-1}}$，${I=PIP^{-1}}$，
+
+      $$
+      \begin{aligned}
+      &A^2-2aA+(a^2+b^2)I\\
+      &=P\bigl(C^2-2aC+(a^2+b^2)I\bigr)P^{-1}=O .
+      \end{aligned}
+      $$
+
+      $A$的特征值的和是$2a$，积是$a^2+b^2$。所以它的特征多项式是${\lambda^2-2a\lambda+a^2+b^2}$。可见这个结果说的是，把$\lambda$换成$A$、常数项配上$I$，特征多项式就变成零矩阵（zero matrix）。
   reference: |
-    对$C=\begin{pmatrix}a&-b\\b&a\end{pmatrix}$直接验算$C^2-2aC+(a^2+b^2)I=O$，再由$A=PCP^{-1}$得同样的等式。
+    对$C=\begin{pmatrix}a&-b\\b&a\end{pmatrix}$直接验算$C^2-2aC+(a^2+b^2)I=O$，再由$A=PCP^{-1}$得同样的等式。用$\tr A=2a$、$\det A=a^2+b^2$对一般的二阶矩阵直接验算也对。
 
 - id: p7
   tier: thinking
   statement: |
-    设$A$是二阶实矩阵，有特征值$a\pm bi$，$b\ne0$，$r=\sqrt{a^2+b^2}$。从$\vb x_0\ne\vb 0$出发，令$\vb x_{k+1}=A\vb x_k$。$r<1$、$r=1$、$r>1$时，点$\vb x_k$各怎样运动？
+    设$A$是二阶实矩阵，有特征值$a\pm bi$，其中${b\ne0}$。记${r=\sqrt{a^2+b^2}}$。从${\vb x_0\ne\vb 0}$出发，令${\vb x_{k+1}=A\vb x_k}$。下面三种情形，点$\vb x_k$各怎样运动？
+
+    （1）${r<1}$
+
+    （2）${r=1}$
+
+    （3）${r>1}$
   hints:
     - |
-      在实基下$A$是旋转$\theta$加伸缩$r$倍；$\vb x_k=A^k\vb x_0$。
+      ${\vb x_k=A^k\vb x_0}$。在合适的实基下，$A$就是先转$\theta$，再伸缩$r$倍。
     - |
-      $A^k=PC^kP^{-1}$，$C^k$是旋转$k\theta$、伸缩$r^k$倍。
+      ${A^k=PC^kP^{-1}}$，其中$C=\begin{pmatrix}a&-b\\b&a\end{pmatrix}$。$C^k$是先转$k\theta$，再伸缩$r^k$倍。
     - |
-      在$P$给出的坐标里，每一步转$\theta$、再变成原来的$r$倍：$r<1$时绕原点螺旋着趋于原点，$r=1$时在一个圆上转，$r>1$时螺旋着跑向无穷远。换回原来的坐标，$P$把圆变成椭圆，所以是沿椭圆或椭圆形的螺旋运动。
+      由旋转加伸缩的定理，${A=PCP^{-1}}$，所以${A^k=PC^kP^{-1}}$。改用$P$的两列作基，新坐标是${\vb y_k=P^{-1}\vb x_k}$，每一步就是${\vb y_{k+1}=C\vb y_k}$。
 
-      连续时间的方程$\vb x'=A\vb x$也一样，起作用的是特征值的实部：[平面线性系统的相图](lesson:math.ode.phase-plane-linear)里，实部小于零时解螺旋着趋于原点。离散时看的是模$r$和$1$比，连续时看的是实部和$0$比。
+      在新坐标里，每一步绕原点转$\theta$，到原点的距离变成原来的$r$倍。第$k$步时，距离是$r^k\|\vb y_0\|$。$\vb x_0$不是零向量，所以$\|\vb y_0\|$不是零。
+
+      （1）${r<1}$时，$r^k$趋于$0$。点一边绕着原点转，一边靠近原点，沿螺旋线趋于原点。
+
+      （2）${r=1}$时，距离不变，点在一个圆上一步一步地转。
+
+      （3）${r>1}$时，$r^k$趋于无穷。点一边转，一边沿螺旋线跑向无穷远。
+
+      再换回原来的坐标，${\vb x_k=P\vb y_k}$。$P$是可逆的，把圆变成椭圆（可能还是圆），把原点留在原处。所以在原来的坐标里：
+
+      - ${r<1}$时，沿压扁的螺旋线趋于原点。
+      - ${r=1}$时，在一个椭圆上转。
+      - ${r>1}$时，沿压扁的螺旋线跑向无穷远。
+
+      ${r=1}$时，点不一定回到出发的地方。$\theta$是一整圈的有理数倍时，走若干步就回来。不是有理数倍时，永远不会正好回到原处。
+
+      连续时间的方程${\vb x'=A\vb x}$（$\vb x'$是对时间的导数）也有这三种样子，但看的是另一个数。那里过一段时间$t$，伸缩的倍数是$e^{at}$。所以要看实部$a$是负、是零还是正，见[平面线性系统的相图](lesson:math.ode.phase-plane-linear#def-focus-center)。一步一步地走时，看的是模$r$和$1$比。
   reference: |
-    $A^k=PC^kP^{-1}$，$C^k$转$k\theta$、伸缩$r^k$。$r<1$螺旋趋于原点，$r=1$沿椭圆转，$r>1$螺旋向外。
+    $A^k=PC^kP^{-1}$，$C^k$转$k\theta$、伸缩$r^k$。$r<1$螺旋趋于原点，$r=1$沿椭圆转，$r>1$螺旋向外。答到「椭圆」「螺旋」和三种归宿即可，不要求讨论会不会正好回到原处，也不要求连续时间的情形。
 
 - id: p8
   tier: thinking
   statement: |
-    绕$z$轴逆时针转$\theta$（$0<\theta<\pi$）的三阶矩阵是$R=\begin{pmatrix}\cos\theta&-\sin\theta&0\\\sin\theta&\cos\theta&0\\0&0&1\end{pmatrix}$。它的特征值是什么？属于实数特征值的特征向量是什么，几何上是什么？为什么说任何三阶实矩阵都有一个实数特征值？
+    绕$z$轴逆时针转$\theta$（${0<\theta<\pi}$）的三阶矩阵是
+
+    $$
+    R=\begin{pmatrix}\cos\theta&-\sin\theta&0\\\sin\theta&\cos\theta&0\\0&0&1\end{pmatrix}.
+    $$
+
+    （1）它的特征值是什么？
+
+    （2）属于实数特征值的特征向量是什么，几何上是什么？
+
+    （3）为什么说任何三阶实矩阵都有实数特征值？
   hints:
     - |
-      按第三行展开$\det(R-\lambda I)$。
-    - |
-      $\det(R-\lambda I)=(1-\lambda)\bigl((\cos\theta-\lambda)^2+\sin^2\theta\bigr)$。
-    - |
-      特征值是$1$和$\cos\theta\pm i\sin\theta$。属于$1$的特征向量是$(0,0,1)$的倍数，正是转轴：轴上的点不动。$xy$平面那一块是二阶的旋转，给出那对复特征值。
+      （1）按第三行展开$\det(R-\lambda I)$。
 
-      三阶实矩阵的特征多项式是三次实系数多项式，非实数的根成对出现，所以至少有一个实根（第 5 题）。对绕某条轴的旋转来说，这个实数特征向量就指出了转轴。
+      （3）三次多项式有几个根？不是实数的根有几个？
+    - |
+      （1）展开得
+
+      $$
+      \det(R-\lambda I)=(1-\lambda)\bigl((\cos\theta-\lambda)^2+\sin^2\theta\bigr).
+      $$
+
+      （2）解${(R-I)\vb x=\vb 0}$。
+
+      （3）不是实数的根成对出现。
+    - |
+      （1）第三行只有最后一个元素$1-\lambda$不为零，按它展开，
+
+      $$
+      \det(R-\lambda I)=(1-\lambda)\bigl((\cos\theta-\lambda)^2+\sin^2\theta\bigr).
+      $$
+
+      第一个因子给出${\lambda=1}$。第二个因子为零，就是${(\lambda-\cos\theta)^2=-\sin^2\theta}$，给出${\lambda=\cos\theta\pm i\sin\theta}$。${0<\theta<\pi}$时${\sin\theta>0}$，这两个都不是实数。
+
+      （2）实数特征值只有$1$。${(R-I)\vb x=\vb 0}$的前两个方程是
+
+      $$
+      \begin{aligned}
+      (\cos\theta-1)x_1-\sin\theta\,x_2&=0,\\
+      \sin\theta\,x_1+(\cos\theta-1)x_2&=0 .
+      \end{aligned}
+      $$
+
+      系数的行列式是${(\cos\theta-1)^2+\sin^2\theta=2-2\cos\theta}$。${0<\theta<\pi}$时它大于$0$，所以${x_1=x_2=0}$。第三个方程是${0=0}$，$x_3$可以任取。
+
+      所以特征向量是$(0,0,1)$的非零倍数。它们的方向就是转轴：绕$z$轴转，轴上的点不动。另一对复特征值来自$xy$平面里的那个二阶旋转，那个平面里没有不改变方向的向量。
+
+      （3）三阶实矩阵的特征多项式是三次的，系数都是实数。按重数算，它有三个复数根。不是实数的根和它的共轭成对出现，所以是零个或两个。三个根里至少剩下一个是实数，它就是实数特征值（一般的奇数阶见第 5 题）。
+
+      这个实数特征值给出一个方向，变换以后仍留在原来的直线上。对这里的$R$，这个方向就是转轴。
   reference: |
-    特征值$1$、$\cos\theta\pm i\sin\theta$；属于$1$的特征向量$(0,0,1)$是转轴。三阶实矩阵的特征多项式是三次实系数多项式，至少有一个实根。
+    （1）特征值$1$、$\cos\theta\pm i\sin\theta$。
+
+    （2）属于$1$的特征向量是$(0,0,1)$的非零倍数，方向是转轴。
+
+    （3）三阶实矩阵的特征多项式是三次实系数多项式，非实数根成对出现，至少有一个实根。

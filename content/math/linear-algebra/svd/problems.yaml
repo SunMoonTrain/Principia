@@ -1,7 +1,7 @@
 - id: p1
   tier: easy
   statement: |
-    求$A=\begin{pmatrix}3&0\\0&-2\end{pmatrix}$的两个奇异值$\sigma_1\ge\sigma_2$，按顺序填写。
+    求$A=\begin{pmatrix}3&0\\0&-2\end{pmatrix}$的两个奇异值${\sigma_1\ge\sigma_2}$，按顺序填写。
   answer:
     type: tuple
     value: [3, 2]
@@ -11,9 +11,13 @@
     - |
       $A\T A=\begin{pmatrix}9&0\\0&4\end{pmatrix}$。
     - |
-      特征值$9$、$4$，奇异值$3$、$2$：对称矩阵的奇异值是特征值的绝对值，$-2$的负号放进了$U$。
+      $A\T A$的特征值是$9$、$4$。开平方得${\sigma_1=3}$，${\sigma_2=2}$，填 `3, 2`。
   solution: |
-    $A\T A=\mathrm{diag}(9,4)$，奇异值$3$、$2$，填 `3, 2`。
+    $A\T A=\begin{pmatrix}9&0\\0&4\end{pmatrix}$，特征值是$9$、$4$。
+
+    开平方，奇异值是$3$、$2$，填 `3, 2`。
+
+    主对角元里有$-2$，奇异值里却没有负数。$A$把$(0,1)$变成$(0,-2)$。奇异值只管变过去有多长，这里是 2。
 
 - id: p2
   tier: easy
@@ -24,18 +28,20 @@
     value: 5
   hints:
     - |
-      $A\T A$是$1\times1$矩阵。
+      $A$只有一列，$A\T A$是$1\times1$矩阵，也就是一个数。
     - |
-      $A\T A=3^2+4^2=25$。
+      ${A\T A=3^2+4^2=25}$。
     - |
-      奇异值是$\sqrt{25}=5$：$A$把数轴上的单位长度拉成长度为$5$的向量$(3,4)$。
+      奇异值是${\sqrt{25}=5}$，填 `5`。
   solution: |
-    $A\T A=25$，奇异值$5$，填 `5`。
+    ${A\T A=3^2+4^2=25}$，奇异值是${\sqrt{25}=5}$，填 `5`。
+
+    $A$把数轴上长为 1 的向量变成$(3,4)$，它的长度正是 5。
 
 - id: p3
   tier: medium
   statement: |
-    $A=\begin{pmatrix}2&2\\-1&1\end{pmatrix}$。求两个奇异值的平方$\sigma_1^2\ge\sigma_2^2$，按顺序填写。
+    $A=\begin{pmatrix}2&2\\-1&1\end{pmatrix}$。求两个奇异值的平方${\sigma_1^2\ge\sigma_2^2}$，按顺序填写。
   answer:
     type: tuple
     value: [8, 2]
@@ -43,11 +49,19 @@
     - |
       $\sigma_i^2$是$A\T A$的特征值。
     - |
-      $A\T A=\begin{pmatrix}5&3\\3&5\end{pmatrix}$，迹（trace）$10$，行列式（determinant）$16$。
+      $A\T A=\begin{pmatrix}5&3\\3&5\end{pmatrix}$，迹（trace）是$10$，行列式（determinant）是$16$。
     - |
-      $\lambda^2-10\lambda+16=(\lambda-8)(\lambda-2)$，$\sigma_1^2=8$，$\sigma_2^2=2$。验算：$\sigma_1\sigma_2=4=|\det A|$，$\sigma_1^2+\sigma_2^2=10$等于$A$的元素的平方和。
+      ${\lambda^2-10\lambda+16=(\lambda-8)(\lambda-2)}$，所以${\sigma_1^2=8}$，${\sigma_2^2=2}$，填 `8, 2`。
   solution: |
-    $A\T A$的特征值是$8$、$2$，填 `8, 2`。
+    $A\T A=\begin{pmatrix}5&3\\3&5\end{pmatrix}$，迹是$10$，行列式是$16$。特征多项式是
+
+    $$
+    \lambda^2-10\lambda+16=(\lambda-8)(\lambda-2).
+    $$
+
+    所以${\sigma_1^2=8}$，${\sigma_2^2=2}$，填 `8, 2`。
+
+    验算：两者之和是$10$，正好是$A$的四个元素的平方和${4+4+1+1}$。
 
 - id: p4
   tier: medium
@@ -58,66 +72,196 @@
     value: 50
   hints:
     - |
-      秩为$1$，$A\T A$的两个特征值里有一个是$0$。
+      秩为$1$，所以$A\T A$的两个特征值里有一个是$0$。
     - |
-      $A\T A=\begin{pmatrix}10&20\\20&40\end{pmatrix}$，另一个特征值等于迹。
+      $A\T A=\begin{pmatrix}10&20\\20&40\end{pmatrix}$。一个特征值是$0$，另一个就等于迹。
     - |
-      特征值是$50$、$0$，所以$\sigma_1^2=50$。也可以写$A=\begin{pmatrix}1\\3\end{pmatrix}\begin{pmatrix}1&2\end{pmatrix}$，$\sigma_1=|(1,3)|\cdot|(1,2)|=\sqrt{10}\cdot\sqrt5$。
+      另一个特征值是${10+40=50}$，所以${\sigma_1^2=50}$，填 `50`。
   solution: |
-    $A\T A$的特征值是$50$、$0$，填 `50`。
+    $A\T A=\begin{pmatrix}10&20\\20&40\end{pmatrix}$，行列式是$0$，迹是$50$。特征值是$50$和$0$，所以${\sigma_1^2=50}$，填 `50`。
+
+    也可以把$A$拆成一列乘一行，$A=\begin{pmatrix}1\\3\end{pmatrix}\begin{pmatrix}1&2\end{pmatrix}$。这一列的长度是$\sqrt{10}$，这一行的是$\sqrt5$，奇异值就是两者之积$\sqrt{50}$。
 
 - id: p5
   tier: hard
   statement: |
-    设$A$是$n$阶方阵。证明$|\det A|=\sigma_1\sigma_2\cdots\sigma_n$；并证明对所有单位向量$\vb x$，$|A\vb x|\le\sigma_1$，等号在$\vb x=\vb v_1$时成立。
+    设$A$是$n$阶实方阵，奇异值是${\sigma_1\ge\dots\ge\sigma_n}$。它的奇异值分解是${A=U\Sigma V\T}$，$V$的第一列记作$\vb v_1$。
+
+    （1）证明${|\det A|=\sigma_1\sigma_2\cdots\sigma_n}$。
+
+    （2）证明对所有单位向量$\vb x$，${|A\vb x|\le\sigma_1}$，并且${\vb x=\vb v_1}$时等号成立。
   hints:
     - |
-      $\det A=\det U\det\Sigma\det V\T$，正交矩阵的行列式是$\pm1$。
+      （1）对${A=U\Sigma V\T}$两边取行列式。
+
+      （2）$U$和$V\T$都不改变长度，只剩$\Sigma$要管。
     - |
-      $|A\vb x|=|U\Sigma V\T\vb x|=|\Sigma\vb y|$，$\vb y=V\T\vb x$也是单位向量。
+      （1）正交矩阵的行列式是$\pm1$。
+
+      （2）令${\vb y=V\T\vb x}$，它也是单位向量，${|A\vb x|=|\Sigma\vb y|}$。
     - |
-      $|\det A|=|\det\Sigma|=\sigma_1\cdots\sigma_n$。$|A\vb x|^2=|\Sigma\vb y|^2=\sum\sigma_i^2y_i^2\le\sigma_1^2\sum y_i^2=\sigma_1^2$（正交矩阵保持长度），$\vb x=\vb v_1$时$\vb y=\vb e_1$，取等号。所以$\sigma_1$是$A$对单位向量的最大拉长倍数，$|\det A|$是单位正方形（立方体）的像（image）的面积（体积）。
+      （1）乘积的行列式等于行列式的乘积，所以${\det A=\det U\,\det\Sigma\,\det V\T}$。$U$和$V\T$都是正交矩阵，行列式是 1 或 −1。$\Sigma$是对角矩阵（diagonal matrix），行列式是对角元之积。所以
+
+      $$
+      |\det A|=|\det\Sigma|=\sigma_1\sigma_2\cdots\sigma_n .
+      $$
+
+      最后一步用到各个$\sigma_i$都不小于$0$。
+
+      （2）令${\vb y=V\T\vb x}$。正交矩阵保持长度，所以${|\vb y|=|\vb x|=1}$。又
+
+      $$
+      |A\vb x|^2=|U\Sigma\vb y|^2=|\Sigma\vb y|^2=\sigma_1^2y_1^2+\dots+\sigma_n^2y_n^2 .
+      $$
+
+      每个$\sigma_i^2$都不超过$\sigma_1^2$，所以右边不超过${\sigma_1^2(y_1^2+\dots+y_n^2)=\sigma_1^2}$。开平方得${|A\vb x|\le\sigma_1}$。
+
+      ${\vb x=\vb v_1}$时，由$V$的各列正交规范，${\vb y=V\T\vb v_1=\vb e_1}$。这时${|A\vb x|=|\sigma_1\vb e_1|=\sigma_1}$，等号成立。
+
+      两问合起来看：$\sigma_1$是$A$能把单位向量变成的最大长度。$n$个奇异值之积，是体积变成原来的多少倍，平面上就是面积的倍数。
   reference: |
-    $\det A=\pm\det\Sigma$。$|A\vb x|=|\Sigma V\T\vb x|$，$\vb y=V\T\vb x$为单位向量，$|\Sigma\vb y|^2=\sum\sigma_i^2y_i^2\le\sigma_1^2$，$\vb x=\vb v_1$时取等号。
+    （1）$\det A=\pm\det\Sigma$，奇异值非负。
+
+    （2）$|A\vb x|=|\Sigma V\T\vb x|$，$\vb y=V\T\vb x$为单位向量，$|\Sigma\vb y|^2=\sum\sigma_i^2y_i^2\le\sigma_1^2$，$\vb x=\vb v_1$时$\vb y=\vb e_1$，取等号。
 
 - id: p6
   tier: hard
   statement: |
-    设$A=U\Sigma V\T$，恰有$r$个奇异值不为零。证明：$A$的列空间（column space）由$\vb u_1,\dots,\vb u_r$生成（span），零空间（null space）由$\vb v_{r+1},\dots,\vb v_n$生成，因而$\rank A=r$。
+    设$A$是$m\times n$矩阵，${A=U\Sigma V\T}$是它的奇异值分解。恰有$r$个奇异值不为零。和讲解里一样，两个正交矩阵的各列记作$\vb u_i$、$\vb v_i$。
+
+    （1）证明$A$的列空间（column space）由$\vb u_1,\dots,\vb u_r$生成（span）。
+
+    （2）证明$A$的零空间（null space）由$\vb v_{r+1},\dots,\vb v_n$生成。
+
+    （3）由此说明${\rank A=r}$。
   hints:
     - |
-      $A\vb x=\sum_{i\le r}\sigma_i(\vb v_i\cdot\vb x)\vb u_i$。
+      先把$A\vb x$写成$\vb u_1,\dots,\vb u_r$的线性组合（linear combination）。
     - |
-      $A\vb x=\vb 0$当且仅当$\vb v_i\cdot\vb x=0$对$i\le r$都成立。
+      ${A\vb x=\sum_{i\le r}\sigma_i(\vb v_i\cdot\vb x)\vb u_i}$。
+
+      （1）取${\vb x=\vb v_j}$会得到什么？
+
+      （2）$\vb u_1,\dots,\vb u_r$线性无关（linearly independent），$A\vb x$什么时候是$\vb 0$？
     - |
-      由$A=\sum_{i\le r}\sigma_i\vb u_i\vb v_i\T$，$A\vb x$总是$\vb u_1,\dots,\vb u_r$的组合，取$\vb x=\vb v_j$又得$\sigma_j\vb u_j$，所以列空间是$\Span\{\vb u_1,\dots,\vb u_r\}$，$r$维。$A\vb x=\vb 0$当且仅当$\vb x$和$\vb v_1,\dots,\vb v_r$都正交，即$\vb x\in\Span\{\vb v_{r+1},\dots,\vb v_n\}$。列空间的维数（dimension）是秩，所以$\rank A=r$，和秩-零化度定理（rank–nullity theorem）$r+(n-r)=n$对得上。
+      由${A=\sum_{i\le r}\sigma_i\vb u_i\vb v_i\T}$，对任何${\vb x\in\R^n}$，
+
+      $$
+      A\vb x=\sum_{i\le r}\sigma_i(\vb v_i\cdot\vb x)\,\vb u_i .
+      $$
+
+      （1）列空间就是全体$A\vb x$。上式说明，每个$A\vb x$都在$\Span\{\vb u_1,\dots,\vb u_r\}$里。
+
+      反过来，对${j\le r}$取${\vb x=\vb v_j}$，得${A\vb v_j=\sigma_j\vb u_j}$。${\sigma_j\ne0}$，所以$\vb u_j$也在列空间里。两者是同一个子空间（subspace）。
+
+      （2）$\vb u_1,\dots,\vb u_r$两两正交又不为零，所以线性无关。${A\vb x=\vb 0}$当且仅当各个系数$\sigma_i(\vb v_i\cdot\vb x)$都是 0。前$r$个奇异值都不是 0，所以这就是说，前$r$个$\vb v_i\cdot\vb x$都是 0。
+
+      $\vb v_1,\dots,\vb v_n$是$\R^n$的正交规范基。在这组基下，$\vb x$的第$i$个坐标正是$\vb v_i\cdot\vb x$。前$r$个坐标都是 0，就是${\vb x\in\Span\{\vb v_{r+1},\dots,\vb v_n\}}$。
+
+      ${r=n}$时，后面没有向量可取，零空间里只有$\vb 0$，结论照样成立。
+
+      （3）秩是列空间的维数（dimension）。$\vb u_1,\dots,\vb u_r$线性无关，又生成列空间，是它的一组基。所以${\rank A=r}$。
+
+      验算一下：零空间的维数是$n-r$，和秩加起来是$n$，正合秩-零化度定理（rank–nullity theorem）。
   reference: |
-    $A\vb x=\sum_{i\le r}\sigma_i(\vb v_i\cdot\vb x)\vb u_i$，列空间是$\Span\{\vb u_1,\dots,\vb u_r\}$；零空间是$\vb v_1,\dots,\vb v_r$的正交补，即$\Span\{\vb v_{r+1},\dots,\vb v_n\}$。$\rank A=r$。
+    $A\vb x=\sum_{i\le r}\sigma_i(\vb v_i\cdot\vb x)\vb u_i$。（1）列空间是$\Span\{\vb u_1,\dots,\vb u_r\}$，两边包含都要说。（2）零空间是$\vb v_1,\dots,\vb v_r$的正交补，即$\Span\{\vb v_{r+1},\dots,\vb v_n\}$。（3）$\rank A=r$。
 
 - id: p7
   tier: thinking
   statement: |
-    对称矩阵$A=QDQ\T$本身就是「正交矩阵·对角矩阵（diagonal matrix）·正交矩阵的转置（transpose）」。它算不算$A$的奇异值分解？特征值有负数时，怎样改成奇异值分解？用$A=\begin{pmatrix}1&2\\2&1\end{pmatrix}$说明。
+    由谱定理，对称矩阵可以写成${A=QDQ\T}$。它本身就是「正交矩阵·对角矩阵（diagonal matrix）·正交矩阵的转置（transpose）」。
+
+    （1）它算不算$A$的奇异值分解？
+
+    （2）特征值有负数时，怎样改成奇异值分解？用$A=\begin{pmatrix}1&2\\2&1\end{pmatrix}$说明。
   hints:
     - |
-      奇异值分解要求$\Sigma$的对角元（diagonal entries）不为负，并且从大到小排。
+      奇异值分解对中间的$\Sigma$有什么要求？
     - |
-      $A$的特征值是$3$、$-1$，特征向量$\frac1{\sqrt2}(1,1)$、$\frac1{\sqrt2}(1,-1)$。
+      （1）$\Sigma$的对角元（diagonal entries）不为负，并且从大到小排。
+
+      （2）$A$的特征值是$3$和$-1$。单位特征向量取${\vb q_1=\frac1{\sqrt2}(1,1)}$、${\vb q_2=\frac1{\sqrt2}(1,-1)}$。先写出谱分解，再看负号能放到哪里去。
     - |
-      特征值都不为负时，按从大到小排好，$A=QDQ\T$就是奇异值分解，$U=V=Q$。有负特征值时，把负号挪进$U$：$A=3\vb q_1\vb q_1\T+(-1)\vb q_2\vb q_2\T=3\vb q_1\vb q_1\T+1\cdot(-\vb q_2)\vb q_2\T$，取$U$的两列$\vb q_1$、$-\vb q_2$，$V$的两列$\vb q_1$、$\vb q_2$，$\Sigma=\mathrm{diag}(3,1)$。奇异值是特征值的绝对值，$U\ne V$。
+      （1）要看特征值。奇异值分解要求$\Sigma$的对角元都不小于$0$，还要从大到小排。
+
+      特征值都不小于 0 时，先把$Q$的各列调好次序，使特征值从大到小。这时${A=QDQ\T}$就是奇异值分解，${U=V=Q}$。只要有一个特征值是负数，它就不是。
+
+      （2）把负号从$D$里挪出来，放进左边的矩阵。$A$的谱分解是
+
+      $$
+      A=3\,\vb q_1\vb q_1\T+(-1)\,\vb q_2\vb q_2\T=3\,\vb q_1\vb q_1\T+1\cdot(-\vb q_2)\vb q_2\T .
+      $$
+
+      所以取
+
+      $$
+      U=\begin{pmatrix}\vb q_1&-\vb q_2\end{pmatrix},\qquad\Sigma=\begin{pmatrix}3&0\\0&1\end{pmatrix},\qquad V=\begin{pmatrix}\vb q_1&\vb q_2\end{pmatrix}.
+      $$
+
+      $-\vb q_2$仍是单位向量，也仍和$\vb q_1$正交，所以$U$是正交矩阵。这就是$A$的奇异值分解，${U\ne V}$。
+
+      一般的对称矩阵也这样做。先按特征值的绝对值从大到小排好，再在$U$里把属于负特征值的那几列换号。所以对称矩阵的奇异值，就是各个特征值的绝对值。
+
+      从几何上看，$A$沿$\vb q_2$的方向把向量反了过来，长度没有变。奇异值只记长度，反向这件事由$U$和$V$的差别来记。
   reference: |
-    特征值非负时是。$A$的特征值$3$、$-1$：取$\Sigma=\mathrm{diag}(3,1)$，$V=(\vb q_1,\vb q_2)$，$U=(\vb q_1,-\vb q_2)$。
+    （1）特征值非负并从大到小排好时是，否则不是。
+
+    （2）$A$的特征值$3$、$-1$：取$\Sigma=\mathrm{diag}(3,1)$，$V=(\vb q_1,\vb q_2)$，$U=(\vb q_1,-\vb q_2)$。负号放进$V$也对。
 
 - id: p8
   tier: thinking
   statement: |
-    $100\times100$矩阵$A=\sigma_1\vb u_1\vb v_1\T+\sigma_2\vb u_2\vb v_2\T+\dots$，奇异值从大到小；只保留第一项$A_1=\sigma_1\vb u_1\vb v_1\T$，要存多少个数？和存整个$A$比呢？对单位向量$\vb x$，$|A\vb x-A_1\vb x|$不超过多少？为什么要保留最大的那几项？
+    一张$100\times100$像素的灰度照片，每个像素的亮度是一个数，排成矩阵$A$。它的奇异值分解写成
+
+    $$
+    A=\sigma_1\vb u_1\vb v_1\T+\sigma_2\vb u_2\vb v_2\T+\cdots ,
+    $$
+
+    奇异值从大到小。只保留第一项，记${A_1=\sigma_1\vb u_1\vb v_1\T}$。
+
+    （1）存$A_1$要多少个数？和存整个$A$比呢？
+
+    （2）对单位向量$\vb x$，${|A\vb x-A_1\vb x|}$不超过多少？
+
+    （3）为什么要保留最大的那几项？
   hints:
     - |
-      存$\sigma_1$、$\vb u_1$、$\vb v_1$，各几个数？
+      （1）$A_1$由一个数和两个向量定下。
+
+      （2）写出$A-A_1$，它也是同样形状的和。
+
+      （3）扔掉一项，误差会有多大？
     - |
-      $A-A_1=\sum_{i\ge2}\sigma_i\vb u_i\vb v_i\T$，它的奇异值是$\sigma_2,\sigma_3,\dots$。
+      （1）两个向量各有$100$个分量（component）。
+
+      （2）${A-A_1=\sum_{i\ge2}\sigma_i\vb u_i\vb v_i\T}$，它最大的奇异值是多少？用第 5 题。
+
+      （3）假如扔掉的是第一项，留下别的，对${\vb x=\vb v_1}$会差多少？
     - |
-      $1+100+100=201$个数，整个$A$要$10000$个。$A-A_1$的最大奇异值是$\sigma_2$，由第 5 题，$|(A-A_1)\vb x|\le\sigma_2$。所以误差由第一个被扔掉的奇异值控制：留下最大的几项，扔掉的都是小的。奇异值下降得快的矩阵，保留几项就够了；保留$k$项要存${k(1+2\cdot100)}$个数。
+      （1）$\sigma_1$是 1 个数，$\vb u_1$和$\vb v_1$各有 100 个，一共 201 个。整个$A$要存 10000 个，大约是它的 50 倍。
+
+      （2）${A-A_1=\sigma_2\vb u_2\vb v_2\T+\sigma_3\vb u_3\vb v_3\T+\cdots}$。右边仍是奇异值分解的样子，不为$0$的奇异值只能是$\sigma_2,\sigma_3,\dots$，最大的是$\sigma_2$。由第 5 题的第（2）问，
+
+      $$
+      |A\vb x-A_1\vb x|=|(A-A_1)\vb x|\le\sigma_2 .
+      $$
+
+      取${\vb x=\vb v_2}$，两边相等，所以这个界不能再小了。
+
+      （3）误差由扔掉的项里最大的那个奇异值定。扔掉第$j$项时，取${\vb x=\vb v_j}$，差出来的就是${|\sigma_j\vb u_j|=\sigma_j}$。要让误差小，扔掉的奇异值就都要小，所以留下最大的几项。
+
+      保留前$k$项，误差不超过$\sigma_{k+1}$，要存的是
+
+      $$
+      k(1+100+100)=201k
+      $$
+
+      个数。奇异值下降得快，$k$取得很小，误差就已经很小，省下很多。奇异值下降得慢时，就省不了多少。${k\ge50}$时，要存的数已经超过$10000$，反而不如直接存$A$。
+
+      照片里大片相近的亮度、重复的条纹，常使奇异值下降得快。满是随机噪点的图就不行。
   reference: |
-    $201$个数，原来$10000$个。$A-A_1$的奇异值为$\sigma_2,\dots$，由第 5 题$|(A-A_1)\vb x|\le\sigma_2$；保留大的奇异值使误差最小。
+    （1）$201$个数，原来$10000$个。
+
+    （2）$A-A_1$的奇异值为$\sigma_2,\dots$和一个$0$，由第 5 题$|(A-A_1)\vb x|\le\sigma_2$，$\vb x=\vb v_2$时取等号。
+
+    （3）误差等于被扔掉的最大奇异值，所以保留大的。存$k$项要$201k$个数，奇异值下降得快才划算。
