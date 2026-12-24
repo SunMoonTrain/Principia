@@ -551,3 +551,30 @@ glossary:
       群同态$\varphi:G\to H$的核$K$正规，${aK\mapsto\varphi(a)}$是良定义的、$G/K$到像$\im\varphi$的同构。也叫第一同构定理。
     definedIn: math.abstract-algebra.isomorphism-theorems
     anchor: thm-first-isomorphism
+  - id: math.abstract-algebra.solvable-group
+    zh: |
+      可解群
+    en: |
+      solvable group
+    brief: |
+      有有限的一串子群${\{e\}=G_0\le\dots\le G_n=G}$的群$G$，每个$G_i$在$G_{i+1}$里正规，商群$G_{i+1}/G_i$是阿贝尔群。
+    definedIn: math.abstract-algebra.solvable-groups
+    anchor: def-solvable-group
+  - id: math.abstract-algebra.commutator
+    zh: |
+      换位子
+    en: |
+      commutator
+    brief: |
+      群里的元素$[a,b]=aba^{-1}b^{-1}$，由$ab=[a,b]\,ba$，它记下两种次序差多少；它等于$e$当且仅当$ab=ba$。
+    definedIn: math.abstract-algebra.solvable-groups
+    anchor: def-commutator
+  - id: math.abstract-algebra.commutator-subgroup
+    zh: |
+      换位子群
+    en: |
+      commutator subgroup
+    brief: |
+      群$G$里有限个换位子$aba^{-1}b^{-1}$之积（$e$也算）组成的正规子群$G'$，也叫导群。$N$正规时，$G/N$是阿贝尔群当且仅当$G'\subseteq N$。
+    definedIn: math.abstract-algebra.solvable-groups
+    anchor: def-derived-subgroup
