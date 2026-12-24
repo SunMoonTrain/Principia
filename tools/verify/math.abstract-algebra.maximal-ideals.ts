@@ -2,7 +2,8 @@
 // 只按题意计算，不读标准答案；比对在 lib.ts 的 runVerification 里做。
 // 单独运行：npx tsx tools/verify/math.abstract-algebra.maximal-ideals.ts
 //
-// p1 照定义查：不是整个环，而且多放任何一个外面的数进去就凑得出 1；
+// p1 两种办法：照定义查（不是整个环，而且多放任何一个外面的数进去就凑得出 1）；
+//    另把 2、3、5 从分子里除尽，看剩下的是不是素数；
 // p2 逐个列出含 210 的素理想的候选（商环是整环，特征是 210 的素因子），筛掉不合交代的；
 // p3 把 Z_60 的理想当子集真的造出来，从终局往回推胜负，再数第一步；
 // p4 用分数做一对数的四则运算，另用普通小数的差商核对第二个数。
@@ -16,24 +17,24 @@ const check = (ok: boolean, what: string): void => {
 };
 
 // ---------------------------------------------------------------------------
-// p1：有限小数的环。a = num/den（den 是 10 的幂）。
+// p1：有限六十进制小数的环。a = num/den（den 只含素因数 2、3、5，在环里可逆）。
 // ---------------------------------------------------------------------------
 
-/** 整数 n 除以整数 d，商是不是有限小数：一直乘 10，看有没有哪一次除得尽。 */
+/** 整数 n 除以整数 d，商是不是有限的六十进制小数：一直乘 60，看有没有哪一次除得尽。 */
 function quotientTerminates(n: number, d: number): boolean {
   let r = mod(n, d);
   for (let k = 0; k < 60; k++) {
     if (r === 0) return true;
-    r = mod(r * 10, d);
+    r = mod(r * 60, d);
   }
   return false;
 }
 
 /**
- * (num/den) 是不是极大理想。10 可逆，所以每个有限小数和某个整数只差一个可逆因子，外面的数只要查整数 r。
+ * (num/den) 是不是极大理想。60 可逆，所以环里每个数和某个整数只差一个可逆因子，外面的数只要查整数 r。
  * 整数 r 在 (num/den) 里，当且仅当 r·den/num 是有限小数。r 和 r+num 同类，查 1 到 num 就够；乘数 s 也一样。
  */
-function isMaximalDecimal(num: number, den: number): boolean {
+function isMaximalSexagesimal(num: number, den: number): boolean {
   const inside = (r: number): boolean => quotientTerminates(r * den, num);
   if (inside(1)) return false;
   for (let r = 1; r <= num; r++) {
@@ -42,6 +43,15 @@ function isMaximalDecimal(num: number, den: number): boolean {
     for (let s = 1; s <= num && !reaches1; s++) reaches1 = inside(1 - r * s);
     if (!reaches1) return false;
   }
+  return true;
+}
+
+/** 第二种办法：把可逆的 2、3、5 从分子里除尽，剩下的整数 m 是素数才极大（(m) 含于 (d)，d 是 m 的因数）。 */
+function strippedIsPrime(num: number): boolean {
+  let m = num;
+  for (const p of [2, 3, 5]) while (m % p === 0) m /= p;
+  if (m === 1) return false;
+  for (let d = 2; d * d <= m; d++) if (m % d === 0) return false;
   return true;
 }
 
@@ -109,13 +119,16 @@ const pInv = (x: Pair): Pair => {
 export const verification: Verification = {
   lesson: 'math.abstract-algebra.maximal-ideals',
   notes: {
-    p1: '照极大的定义查：1 不在里面，外面每一类的数都能和它凑出 1；0.07、0.33 写成 7/100、33/100',
+    p1: '照极大的定义查：1 不在里面，外面每一类的数都能和它凑出 1；0.35 写成 35/100。另把 2、3、5 除尽，看剩下的是不是素数',
     p2: '对 210 的每个素因子 p 和每个 r（模 p），看「x 换成 r 再模 p」的核合不合四条交代，再从 c=1 起试',
     p3: '把 Z_60 的理想当子集造出来，记忆化搜索整局胜负，数先手走完后对手必输的第一步',
     p4: '分数精确算两步；另用 a=2±h 的差商核对第二个数',
   },
   compute() {
-    const p1 = ([[6, 1], [2, 1], [7, 100], [110, 1], [33, 100]] as const).flatMap(([n, d], i) => (isMaximalDecimal(n, d) ? [i + 1] : []));
+    const options = [[14, 1], [30, 1], [35, 100], [110, 1], [77, 1]] as const;
+    const p1 = options.flatMap(([n, d], i) => (isMaximalSexagesimal(n, d) ? [i + 1] : []));
+    const p1Again = options.flatMap(([n], i) => (strippedIsPrime(n) ? [i + 1] : []));
+    check(p1.join() === p1Again.join(), 'p1：两种办法对不上');
 
     // p2：P 是素理想、含 210，商环是特征 p（p 整除 210）的整环；x²−5x+6 = (x−2)(x−3) 在 P 里，
     // 所以 x 的类就是 2 或 3 的类，P 是「x 换成 r 再模 p」的核。
