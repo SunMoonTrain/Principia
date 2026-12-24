@@ -1,46 +1,85 @@
 - id: p1
   tier: easy
   statement: |
-    质量${m=2\,\mathrm{kg}}$的物体挂在劲度系数${k=8\,\mathrm{N/m}}$的弹簧上做简谐振动，振幅是${A=0.5\,\mathrm{m}}$。求它的:term[作用量变量]{id="physics.analytical-mechanics.action-variable"}$I$。
+    厚纸上印着一个来回运动的装置的:term[相轨道]{id="physics.analytical-mechanics.phase-trajectory"}，一圈的能量是$2.00\,\mathrm{J}$，外面一圈是$2.10\,\mathrm{J}$。没有钟，没有录像，装置里面是弹簧还是别的什么，也没有写。你手里只有剪刀和一台秤。
+
+    图上横着 10 厘米代表$1\,\mathrm{m}$，竖着 10 厘米代表$1\,\mathrm{kg\cdot m/s}$。沿两圈剪开，中间那条窄环重$0.60\,\mathrm{g}$。从同一张纸上剪一块边长 10 厘米的正方形，重$2.50\,\mathrm{g}$。
+
+    这个装置来回一趟，大约用几秒？保留两位有效数字。
   answer:
     type: number
-    value: 1/2
+    value: 0.60/2.50/0.10
     unit: |
-      $\mathrm{J\cdot s}$
+      $\mathrm{s}$
+  tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      谐振子的${I=\frac{E}{\omega}}$。先求能量和角频率。能量从平衡位置算起。
+      周期等于相轨道围成的面积对能量的导数。窄环的重量说的是什么？
     - |
-      ${E=\frac12kA^2}$，${\omega=\sqrt{k/m}}$。
+      正方形代表$1\,\mathrm{J\cdot s}$。纸一样厚，重量之比就是面积之比。
     - |
-      ${E=\frac12\times8\times0.25=1}$，单位是焦耳。${\omega=\sqrt{8/2}=2}$，单位是$\mathrm{rad/s}$。所以${I=\frac{E}{\omega}=0.5}$，单位是$\mathrm{J\cdot s}$，填 0.5。
+      窄环代表的面积是${\frac{0.60}{2.50}=0.24}$，单位是$\mathrm{J\cdot s}$。两圈的能量差是$0.10\,\mathrm{J}$，所以
 
-      也可以直接算椭圆的面积。半轴是${A=0.5\,\mathrm{m}}$和${m\omega A=2\,\mathrm{kg\cdot m/s}}$，面积是${\pi\times0.5\times2=\pi}$。除以$2\pi$，也得 0.5。
+      $$
+      T\approx\frac{\Delta A}{\Delta E}=\frac{0.24}{0.10}\,\mathrm{s}=2.4\,\mathrm{s} .
+      $$
+
+      填 2.4。
   solution: |
-    ${E=\frac12kA^2=1\,\mathrm{J}}$，${\omega=\sqrt{k/m}=2\,\mathrm{rad/s}}$。所以${I=\frac{E}{\omega}=0.5\,\mathrm{J\cdot s}}$。
+    正方形代表${1\,\mathrm{m}\times1\,\mathrm{kg\cdot m/s}=1\,\mathrm{J\cdot s}}$，窄环就是$0.24\,\mathrm{J\cdot s}$。所以
 
-    重力只把平衡位置往下挪，不改变振动，算能量时从平衡位置算起就行。
+    $$
+    T\approx\frac{\Delta A}{\Delta E}=\frac{0.24}{0.10}\,\mathrm{s}=2.4\,\mathrm{s} .
+    $$
+
+    图里的点没有标时刻，周期却能称出来。要称的是中间那条窄环，不是整个圈：圈有多大，单独说明不了走一圈要多久。
 
 - id: p2
   tier: easy
   statement: |
-    某个一维周期运动的哈密顿量用:term[作用量变量]{id="physics.analytical-mechanics.action-variable"}写成${H=3I^{4/3}}$，各个量都按无量纲的数处理。求${I=8}$时运动的角频率$\omega$。
+    只听一个装置来回的节拍，能不能猜出里面势阱的形状？拿势阱${V=\frac12q^2}$作样子，质点的质量是 1，各个量都按无量纲的数处理。
+
+    下面哪些势阱，不管能量是多少，周期都和它一样？「墙」会把质点原速弹回。
   answer:
-    type: number
-    value: 8
+    type: choice
+    multiple: true
+    options:
+      - |
+        ${V=\frac12q^2+q^4}$
+      - |
+        ${q=0}$处是墙，右边${V=\frac12q^2}$
+      - |
+        ${q=0}$处是墙，右边${V=\frac18q^2}$
+      - |
+        左边${V=2q^2}$，右边${V=\frac12q^2}$
+      - |
+        左边${V=2q^2}$，右边${V=\frac29q^2}$
+    value: [3, 5]
   hints:
     - |
-      角频率是${\omega=\dv{H}{I}}$。
+      周期由相轨道围成的面积定。横着切这块面积：动量是$p$的地方，切口有多长？
     - |
-      ${\dv{H}{I}=3\cdot\frac43I^{1/3}=4I^{1/3}}$。
-    - |
-      ${\omega=4\times8^{1/3}=4\times2=8}$，填 8。
+      动量是$p$时，切口的两头满足${V(q)=E-\frac{p^2}{2}}$。所以切口的长，就是势阱在那个高度上的宽。
 
-      频率随$I$增大，周期是${\frac{2\pi}{\omega}=\frac{\pi}{4}}$。
+      只要每个高度上的宽都一样，面积就处处一样。样子在高度$V$上宽$2\sqrt{2V}$。
+    - |
+      各个势阱在高度$V$上的宽：
+
+      - A：比$2\sqrt{2V}$窄，越高窄得越多，周期短。
+      - B：只有右边，宽$\sqrt{2V}$，周期只有一半。
+      - C：右边由${\frac18q^2=V}$得${q=2\sqrt{2V}}$，和样子一样宽。
+      - D：左边$\frac12\sqrt{2V}$，右边$\sqrt{2V}$，一共$\frac32\sqrt{2V}$，周期短。
+      - E：左边$\frac12\sqrt{2V}$，右边$\frac32\sqrt{2V}$，一共$2\sqrt{2V}$，和样子一样宽。
+
+      所以选 C、E。
   solution: |
-    ${\omega=\dv{H}{I}=4I^{1/3}}$，${I=8}$时等于 8。
+    选 C、E。
 
-    这里频率随$I$增大，能量越大，来回得越快。
+    把相轨道横着切，动量是$p$处的切口，正是势阱在高度$E-\frac{p^2}{2}$上的宽。样子在高度$V$上宽$2\sqrt{2V}$，C 和 E 在每个高度上也这么宽，面积就处处相同，周期也相同。A、B、D 都窄一些，周期短。
+
+    也可以分两边算。每一边都是半个弹簧振子，C 走的是半趟${\omega=\frac12}$的振动，用时$2\pi$。E 是${\frac\pi2+\frac{3\pi}2=2\pi}$，和样子一样。
+
+    所以只听节拍，听得出山谷在每个高度上有多宽，听不出它歪不歪。把一个山谷整个推歪，只要每个高度上的宽不变，周期就一点不变。
 
 - id: p3
   tier: medium

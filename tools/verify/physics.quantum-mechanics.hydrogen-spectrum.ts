@@ -1,7 +1,7 @@
 // 独立验算 physics.quantum-mechanics.hydrogen-spectrum 的 p1–p4（简单题、中等题）。
-// 两套算法：一是讲解里的式子（里德伯公式 1/λ = R_H(1/n₁² − 1/n₂²)，线系限 n₁²/R_H，光子能量 hc/λ）；
-// 二是不用这些式子的写法：p1 让 n₂ 取 10³、10⁶、10⁹ 直接代进里德伯公式，看波长单调变短、逼近同一个数；
-// p3 在 n₁ ≤ 30、n₂ ≤ 400 的全部整数对里找波长最接近 2166.1 nm 的一对，并核对次接近的差得远；
+// 两套算法：一是讲解里的式子（里德伯公式 1/λ = R_H(1/n₁² − 1/n₂²)，光子能量 hc/λ）；
+// 二是不用这些式子的写法：p1 先算出四条谱线的波长，再拿基频波长逐条去除；
+// p3 在 n₂ 上二分，再用和巴耳末系合用的式子 λ = (4/R_H)·k²/(k² − 16) 核对；
 // p4 用「每条谱线的 1/λ 是两项之差」（组合原则）把两条谱线的 1/λ 相加，再和分别由两条谱线反推的 R_H 代回里德伯公式核对；
 // 光子能量用 CODATA 的 h、c、e（都是定义值）算 hc/λ，再和 E(1→2) + E(2→4) 核对。
 // 选择题用具体的谱线逐条核对。
@@ -25,18 +25,29 @@ const lambdaNm = (n1: number, n2: number, R = RH) => 1e9 / (R * (1 / (n1 * n1) -
 export const verification: Verification = {
   lesson: 'physics.quantum-mechanics.hydrogen-spectrum',
   notes: {
-    p1: '帕邢系 n₁ = 3，线系限 9/R_H = 820.58 nm；和直接代入核对：n₂ = 10³、10⁶、10⁹ 时波长 820.59、820.5838…、820.5838… nm，单调变短，逼近同一个数。',
+    p1: '频率之比 = (1/4 − 1/25)/(1/4 − 1/9)，乘 20 得 30.24；另一条先用里德伯公式算四条谱线的波长，基频波长取 20λ_α，再逐条相除，Hβ、Hδ 得整数（到 10⁻⁹），Hγ 得 30.24。k：30.24 = 756/25 是最简分数，所以 k 最小 25；另一条从 k = 1 起逐个试，四条的倍数乘 k 都是整数的第一个 k 是 25。再添 n₂ = 7，第一个 k 是 1225 = 25 × 49。基频波长 13129 nm，和斯托尼给的 131277.14 埃相差约万分之一。',
     p2: '逐条用具体谱线（R_H = 1.096 78 × 10⁷ m⁻¹）：A 里德伯公式里只有 R_H 和两个整数，没有温度，加热前后算出的 n₂ = 3…10 各条波长逐条相同（错）；B 巴耳末系 n₂ = 7 的谱线 397.1 nm、线系限 364.7 nm，都短于 400 nm（错）；C λ(2,4)/λ(2,3) = (16/3)/(36/5) = 20/27，逐位核对（对）；D 巴耳末系 n₂ = 7、8 两条 397.1、389.0 nm 只差 8.1 nm，n₂ = 20、21 只差 0.35 nm（错）；E n₁ = 4 的谱线在 16/R_H = 1458.8 nm 到 400/(9R_H) = 4052.3 nm 之间，n₂ = 5…10⁴ 逐条都长于 700 nm（对）。',
-    p3: '在 n₁ ≤ 30、n₂ ≤ 400 的全部整数对里找波长最接近 2166.1 nm 的：(4, 7) 算得 2166.12 nm，相对差 9 × 10⁻⁶；次接近的（n₁ = 5、n₂ 很大，2279.8 nm）相对差 5 × 10⁻²，所以 n₁ = 4、n₂ = 7。',
+    p3: '由 λ = 420.3 nm 反解 n₂ = 1/√(1/4 − 1/(λR_H)) = 5.499，取 5.5；下一条 n₂ = 6.5，λ = 402.843 nm。另一条在 n₂ 上二分里德伯公式，再用和巴耳末系合用的写法 λ = (4/R_H)·k²/(k² − 16)（k 偶数是巴耳末系，奇数是这一组）取 k = 11、13 核对。直接用 5.499 + 1 算是 402.86 nm。皮克林 1896 年报告的是 4203 和 4028 埃。',
     p4: '组合原则：1/λ(1→4) = 1/λ(1→2) + 1/λ(2→4)，λ = 1/(1/121.57 + 1/486.27) = 97.2556 nm；和分别由两条谱线反推 R_H（1.096 76 × 10⁷、1.096 78 × 10⁷ m⁻¹）再代回里德伯公式核对（相对差 < 3 × 10⁻⁵）。光子能量 hc/λ，hc 用 CODATA 定义值 1239.842 eV·nm，得 12.7483 eV；和 E(1→2) + E(2→4) 核对。用 1240 eV·nm 得 12.7499 eV，四位有效数字同为 12.75。',
   },
   compute() {
-    // p1：帕邢系的线系限
-    const limit = 9 / RH * 1e9;
-    const approach = [1e3, 1e6, 1e9].map((n2) => lambdaNm(3, n2));
-    check(approach[0] > approach[1] && approach[1] >= approach[2], 'p1：n₂ 越大波长越短');
-    const p1 = agree(approach[2], limit, 'p1 帕邢系线系限', 1e-12);
-    check(Math.abs(limit - 820.5838) < 1e-3, 'p1：820.58 nm');
+    // p1：Hγ 是斯托尼的基频的多少倍
+    const ratio1 = (20 * (1 / 4 - 1 / 25)) / (1 / 4 - 1 / 9);
+    const lamFund = 20 * lambdaNm(2, 3); // 基频对应的波长（nm）
+    const [mb, mg, md] = [4, 5, 6].map((n2) => lamFund / lambdaNm(2, n2));
+    check([mb, md].every((x) => Math.abs(x - Math.round(x)) < 1e-9), 'p1：Hβ、Hδ 正好是整数倍');
+    check(Math.abs(mg - Math.round(mg)) > 0.2, 'p1：Hγ 不是整数倍');
+    check(Math.abs(lamFund / 13127.714 - 1) < 2e-4, 'p1：基频波长和斯托尼的 131277.14 埃相符');
+    const gamma1 = agree(mg, ratio1, 'p1', 1e-12);
+    // 基频变成原来的 1/k：逐个试；另一条把 3024/100 约成最简分数，看分母
+    const firstK = (ns: number[]): number => {
+      const ms = ns.map((n2) => lamFund / lambdaNm(2, n2));
+      for (let k = 1; k <= 5000; k++) if (ms.every((x) => Math.abs(k * x - Math.round(k * x)) < 1e-6)) return k;
+      return NaN;
+    };
+    const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
+    const k1 = agree(firstK([3, 4, 5, 6]), 100 / gcd(3024, 100), 'p1 k', 1e-12);
+    check(firstK([3, 4, 5, 6, 7]) === 25 * 49, 'p1：添上 n₂ = 7，k 是 1225');
 
     // p2
     // A：公式里没有温度：同一组 (n₁, n₂) 在「加热前后」算出的波长逐条相同
@@ -63,16 +74,25 @@ export const verification: Verification = {
     const optE = brackett.every((l) => l > 700) && 16 / RH * 1e9 > 700;
     const p2 = chosen([optA, optB, optC, optD, optE]);
 
-    // p3：在整数对里搜索
-    const target = 2166.1;
-    const cands: { n1: number; n2: number; rel: number }[] = [];
-    for (let n1 = 1; n1 <= 30; n1++) {
-      for (let n2 = n1 + 1; n2 <= 400; n2++) cands.push({ n1, n2, rel: Math.abs(lambdaNm(n1, n2) - target) / target });
+    // p3：皮克林的谱线
+    const lam3 = 420.3;
+    const n3 = 1 / Math.sqrt(1 / 4 - 1e9 / (lam3 * RH));
+    let lo3 = 3;
+    let hi3 = 50;
+    for (let i = 0; i < 200; i++) {
+      const m = (lo3 + hi3) / 2;
+      if (lambdaNm(2, m) > lam3) lo3 = m;
+      else hi3 = m;
     }
-    cands.sort((a, b) => a.rel - b.rel);
-    check(cands[0].rel < 1e-4, 'p3：最接近的一对相对差小于 10⁻⁴');
-    check(cands[1].rel > 100 * cands[0].rel && cands[1].rel > 1e-3, 'p3：次接近的差得远');
-    const p3 = [cands[0].n1, cands[0].n2];
+    agree((lo3 + hi3) / 2, n3, 'p3 n₂ 二分', 1e-10);
+    check(Math.abs(n3 - 5.5) < 0.002, 'p3：n₂ 是 5.5');
+    const joint = (k: number): number => ((4e9 / RH) * k * k) / (k * k - 16);
+    agree(joint(10), lambdaNm(2, 5), 'p3 合用的式子给出巴耳末系', 1e-12);
+    check(Math.abs(joint(11) - lam3) < 0.05, 'p3：k = 11 是 420.3 nm');
+    const next3 = agree(joint(13), lambdaNm(2, 6.5), 'p3 下一条', 1e-12);
+    check(Math.abs(next3 - 402.8) < 0.1, 'p3：和皮克林的 4028 埃相符');
+    check(Math.abs(lambdaNm(2, n3 + 1) / next3 - 1) < 1e-4, 'p3：用没取整的 n₂ 加 1 算，也在容差以内');
+    const p3 = [5.5, next3];
 
     // p4：组合原则
     const la = 121.57;
@@ -87,7 +107,7 @@ export const verification: Verification = {
     check(Math.abs(1240 / lam - 12.7499) < 1e-4, 'p4：用 1240 eV·nm 得 12.7499');
 
     return {
-      p1: { type: 'number', value: p1 },
+      p1: { type: 'tuple', value: [gamma1, k1] },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'tuple', value: p3 },
       p4: { type: 'tuple', value: [lam, E] },

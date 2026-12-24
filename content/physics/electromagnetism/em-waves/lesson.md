@@ -223,6 +223,6 @@ $$
 
 ## 常见误区
 
-- 「:term[电磁波]{id="physics.electromagnetism.em-wave"}要靠某种介质才能传播。」振动的就是:term[电场]{id="physics.electromagnetism.electric-field"}和:term[磁场]{id="physics.electromagnetism.magnetic-field"}，真空里照样传播。19 世纪的人设想过一种叫以太的介质，它的下场见第 7 题。
+- 「:term[电磁波]{id="physics.electromagnetism.em-wave"}要靠某种介质才能传播。」振动的就是:term[电场]{id="physics.electromagnetism.electric-field"}和:term[磁场]{id="physics.electromagnetism.magnetic-field"}，真空里照样传播。19 世纪的人设想过一种叫以太的介质，它的下场见[相对性原理与光速不变](lesson:physics.special-relativity.postulates)。
 - 「电磁波里磁场是电场的$\frac1c$，弱得可以不管。」数值小，只是单位的缘故。真空中的平面波里，磁场储存的能量和电场的一样多（见[电磁波的能量与强度](lesson:physics.electromagnetism.em-wave-energy)）。
 - 「平面波是真实存在的波。」它是理想化的模型，真实的波总有边界。离波源很远，只看不大的一块地方，球面波（spherical wave）就近似是平面波。

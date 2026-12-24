@@ -6,7 +6,7 @@
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { agree, bisectN, check, chosen, integrate, sphereField, spherePotential } from './physics.newtonian-mechanics._nm.ts';
+import { agree, check, chosen, integrate, sphereField } from './physics.newtonian-mechanics._nm.ts';
 
 const G = 6.67e-11;
 const uniform = () => 1;
@@ -14,28 +14,43 @@ const uniform = () => 1;
 export const verification: Verification = {
   lesson: 'physics.newtonian-mechanics.shell-theorem',
   notes: {
-    p1: '均匀球体内 g ∝ r，g 减半在 r = R/2，深 R/2；和数值核对：R = 1 的均匀球体，二分出数值求得的引力等于球面上一半的 r。',
-    p2: '逐条用例子（G = 1）：A 均匀厚球壳（0.95 ≤ r′ ≤ 1）里 r = 0.3、0.6 处数值求得的引力约为 0（对）；B 质量相同、半径 1 和 2 的均匀球体在 r = 3 处的引力相同（错）；C 球壳外 r = 3 处的势能比 r = 2 处大（错）；D 均匀球体内 r = 0.3 处的引力小于 r = 0.6 处（对）；E 均匀球体在 r = 1.5、3 处的引力都等于 M/r²，即对外如同质点，再由牛顿第三定律逐个体元相加，两个球之间的力就是质点之间的力（对）。',
+    p1: '均匀球体内 g ∝ r，井深 110 m，1 kg 差 110/R×10⁶ 毫克；和数值核对：R = 1 的均匀球体，对球面和深 0.02、0.05、0.1 处数值求引力，引力减少的比例除以深度都是 1，再按 110 m 折算。',
+    p2: '逐条用例子（壳半径 1）：A、B、C 壳心离太阳 0.05、0.3、0.6、0.9 时，把太阳对壳上各个细环的引力直接加起来，合力都约为 0，壳就匀速漂（A、C 错，B 对）；D 壳漂歪 0.1，金星轨道上各处壳的引力数值求得约为 0（对）；E 漂歪 0.1，离壳心 1.4 的飞船，壳的引力是 M/1.4²，不是 M/1.5²（错）。',
     p3: 'g = (4/3)πGρR；和数值核对：ρ = 2.0×10³ kg/m³、R = 10 km 的均匀球体，在球面外侧用单侧差分对数值势能求导。',
     p4: 'g_核/g = (M_核/M)(R/R_核)²；和数值核对：取两种分层模型（地核均匀、地幔均匀；地核密度随 r 线性减小、地幔均匀），总质量和地核质量都按题给，数值求出地核表面和地面的引力之比，两种模型相同。',
   },
   compute() {
-    // p1（km）
+    // p1（毫克）：引力减少的比例和深度的比，在几个深度上数值求出都相同，再折算到 110 m
     const gSurf = sphereField(uniform, 1, 1, [], -1);
-    const rHalf = bisectN((r) => sphereField(uniform, 1, r) - gSurf / 2, 0.2, 0.9, 40);
-    const p1 = agree(((1 - rHalf) * 6.37e6) / 1000, 6.37e6 / 2 / 1000, 'p1 g 减半的深度', 1e-6);
+    const slopes = [0.02, 0.05, 0.1].map((d) => (1 - sphereField(uniform, 1, 1 - d) / gSurf) / d);
+    check(slopes.every((s) => Math.abs(s - slopes[0]) < 1e-5), 'p1 引力随深度线性减小');
+    const p1 = agree(slopes[2] * (110 / 6.37e6) * 1e6, (110 / 6.37e6) * 1e6, 'p1 井底少的砝码', 1e-5);
 
-    // p2
+    // p2：壳的质量、半径、太阳的 GM 都取 1，壳心在 z = d，太阳在原点。
+    // 直接把太阳对壳上每一个细环的引力加起来（只看 z 分量），不用球壳定理，也不用牛顿第三定律。
+    const pull = (d: number) =>
+      integrate((u) => {
+        const z = d + u; // u = cosθ，环上各点的 z
+        const s2 = 1 + d * d + 2 * d * u;
+        return (-0.5 * z) / s2 ** 1.5;
+      }, -1, 1);
+    const drift = [0.05, 0.3, 0.6, 0.9].map(pull);
+    const optA = drift.some((f) => f < -1e-9); // 往回拉
+    const optC = drift.some((f) => f > 1e-9); // 越拉越偏
+    check(integrate((u) => Math.abs((0.5 * (0.3 + u)) / (1.09 + 0.6 * u) ** 1.5), -1, 1) > 0.1, 'p2 两边各自的引力并不小，是抵消的');
+    // 太阳不动、壳一直匀速漂，太阳到壳心的距离由 0 增大到 1 时碰上
+    const optB = !optA && !optC;
+    // 壳对 (x, z) 处质点的引力，用势能（对壳积分）数值求导；ρ 是到壳心的距离
     const shell = (rp: number) => (rp >= 0.95 ? 1 : 0);
-    const gOut = sphereField(shell, 1, 2, [0.95]);
-    const optA = Math.abs(sphereField(shell, 1, 0.3, [0.95])) < 1e-8 * gOut && Math.abs(sphereField(shell, 1, 0.6, [0.95])) < 1e-8 * gOut;
-    const big = () => 1 / 8; // 半径 2、质量和半径 1 的相同
-    const optB = sphereField(big, 2, 3) > sphereField(uniform, 1, 3) * (1 + 1e-6);
-    check(Math.abs(sphereField(big, 2, 3) / sphereField(uniform, 1, 3) - 1) < 1e-7, 'p2 B 两个引力相等');
-    const optC = spherePotential(shell, 1, 3, [0.95]) < spherePotential(shell, 1, 2, [0.95]);
-    const optD = sphereField(uniform, 1, 0.3) < sphereField(uniform, 1, 0.6);
-    const Mu = (4 * Math.PI) / 3;
-    const optE = [1.5, 3].every((r) => Math.abs(sphereField(uniform, 1, r) / (Mu / (r * r)) - 1) < 1e-7);
+    const Ms = (4 / 3) * Math.PI * (1 - 0.95 ** 3);
+    const at = (rho: number) => sphereField(shell, 1, rho, [0.95]);
+    // D：壳漂歪 0.1，金星（离太阳 0.72）在轨道上各处到壳心的距离在 0.62 到 0.82 之间
+    const optD = [0.62, 0.7, 0.72, 0.82].every((rho) => Math.abs(at(rho) / Ms) < 1e-7);
+    // E：壳漂歪 0.1，飞船在 z = 1.5，离壳心 1.4，离太阳 1.5
+    const optE = Math.abs(at(1.4) / (Ms / 1.5 ** 2) - 1) < 1e-6;
+    check(Math.abs(at(1.4) / (Ms / 1.4 ** 2) - 1) < 1e-6, 'p2 壳外如同质量集中在壳心');
+    // 解答末尾：每秒一米，漂过一个日地距离约 4700 年
+    check(Math.abs(1.496e11 / (365.25 * 86400) - 4740) < 5, 'p2 解答里的年数');
     const p2 = chosen([optA, optB, optC, optD, optE]);
 
     // p3（m/s²）

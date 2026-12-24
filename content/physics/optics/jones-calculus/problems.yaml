@@ -20,80 +20,107 @@
 - id: p2
   tier: easy
   statement: |
-    下面的说法哪些对？
+    1911 年，迈克耳孙报告，有一种像黄铜铸成的金龟子，反出来的光是圆偏振的。后来知道，许多金龟子的壳是一面怪镜子。左旋圆偏振光照上去，反回来仍是左旋。右旋的不反，直接穿过去。
+
+    迈克耳孙的那一种更怪，右旋的也反。1971 年有人查明了它的构造。壳里叠着两面这样的镜子，都只反左旋，中间夹着一层，正好相当于一片二分之一波片。
+
+    两面镜子和中间那层都当作理想的，左旋的全反回来，右旋的一点不反。不计别处的反光和吸收，光垂直射入。左旋、右旋都是迎着光看。下面哪些说法对？
   answer:
     type: choice
     multiple: true
     options:
       - |
-        琼斯矢量$\begin{pmatrix}1\\i\end{pmatrix}$和$\begin{pmatrix}-i\\1\end{pmatrix}$表示同一个偏振态
+        右旋圆偏振光穿过中间那层，变不变成左旋，要看那层的快轴朝哪边
       - |
-        琼斯矢量$\begin{pmatrix}1\\1\end{pmatrix}$表示圆偏振光
+        下面那面镜子没有用处：上面那面漏下来的只有右旋光，而它只反左旋
       - |
-        沿$x$方向线偏振的光，先过快轴沿$x$轴的四分之一波片，再过一片偏振片。偏振片的透振方向和$x$轴成$45^\circ$。把这两个元件的顺序对调，射出光的偏振态不变
+        右旋圆偏振光照上去，全反回来，而且仍是右旋
       - |
-        琼斯矢量为$\begin{pmatrix}1\\e^{-i\pi/4}\end{pmatrix}$的光，迎着光看电场的端点逆时针转
+        自然光照上去，也全反回来，一点没有漏到两面镜子下面去
       - |
-        理想偏振片的琼斯矩阵是可逆矩阵
-    value: [1, 4]
+        中间那层不动，把下面换成一面只反右旋的镜子，左旋、右旋照样都能反回来
+    value: [3, 4]
   hints:
     - |
-      A 看一个能不能由另一个乘上某个复数得到。B、D 看两个分量的相位差。C 把两种顺序各算一遍。E 想一想被挡掉的分量。
+      跟着一束右旋圆偏振光往下走，每到一层就记下它是左旋还是右旋。回来的路上也要记。
     - |
-      ${\tilde E_y=A_ye^{-i\delta}}$，${0<\delta<\pi}$时迎着光看逆时针转。C 里把两种顺序的矩阵依次作用在$\begin{pmatrix}1\\0\end{pmatrix}$上。E 里算偏振片的行列式。
-    - |
-      A 对：后一个是前一个的$-i$倍。B 错：两个分量同相，是沿$45^\circ$的线偏振光。C 错：一种顺序射出线偏振光，对调后射出圆偏振光。
+      右旋圆偏振光的琼斯矢量是$\frac1{\sqrt2}\begin{pmatrix}1\\i\end{pmatrix}$，在左边乘二分之一波片的$\begin{pmatrix}1&0\\0&-1\end{pmatrix}$。快轴转过一个角，就用例 2 的矩阵再乘一次。
 
-      D 对：${\delta=\frac\pi4}$，在$0$和$\pi$之间。E 错：行列式是零。所以选 A、D。
+      D 里，线偏振光是左旋、右旋各一半叠加成的。
+    - |
+      右旋光穿过上面的镜子，过中间那层变成左旋，被下面的镜子反回来。它往上再过那层，又成了右旋，穿过上面的镜子出来。C 对，B 错。
+
+      A 错：快轴转过$\theta$，射出的矢量只多一个相位因子，总是左旋。D 对：自然光拆成线偏振光，再拆成左旋、右旋各一半。左旋的被上面的镜子反回来，右旋的走一圈也回来了。
+
+      E 错：右旋光过了中间那层已经是左旋，只反右旋的镜子放它漏走。所以选 C、D。
   solution: |
-    选 A、D。
+    选 C、D。先算右旋圆偏振光过一片二分之一波片：
 
-    A 对：$-i\begin{pmatrix}1\\i\end{pmatrix}$正好是$\begin{pmatrix}-i\\1\end{pmatrix}$，两者只差一个复数因子。
+    $$
+    \begin{pmatrix}1&0\\0&-1\end{pmatrix}\cdot\frac1{\sqrt2}\begin{pmatrix}1\\i\end{pmatrix}=\frac1{\sqrt2}\begin{pmatrix}1\\-i\end{pmatrix} .
+    $$
 
-    B 错：两个分量同相，是沿$45^\circ$方向的线偏振光。
+    它变成了左旋。同样，左旋的会变成右旋。
 
-    C 错：先过波片，$\begin{pmatrix}1\\0\end{pmatrix}$不变。再过偏振片，得$\frac12\begin{pmatrix}1\\1\end{pmatrix}$，沿$45^\circ$线偏振。
+    A 错：快轴转过$\theta$，用例 2 的矩阵去乘，
 
-    对调以后，偏振片先给出$\frac12\begin{pmatrix}1\\1\end{pmatrix}$，波片再把它变成$\frac12\begin{pmatrix}1\\-i\end{pmatrix}$，是圆偏振光。两种顺序光强相同，偏振态不同。
+    $$
+    \begin{pmatrix}\cos2\theta&\sin2\theta\\\sin2\theta&-\cos2\theta\end{pmatrix}\begin{pmatrix}1\\i\end{pmatrix}=e^{2i\theta}\begin{pmatrix}1\\-i\end{pmatrix} .
+    $$
 
-    D 对：${\tilde E_y=e^{-i\pi/4}}$，所以${\delta=\frac\pi4}$，在 0 和$\pi$之间。迎着光看逆时针转，是左旋椭圆偏振光。
+    只多了一个相位因子，快轴朝哪边都变成左旋。
 
-    E 错：偏振片的琼斯矩阵行列式为零。被挡掉的分量找不回来，矩阵不可逆。
+    B 错，C 对：右旋光穿过上面的镜子，过中间那层成了左旋，下面的镜子就把它反回来，仍是左旋。它往上再过一次中间那层，又变回右旋。上面的镜子不拦右旋，光就全出来了。
+
+    D 对：自然光可以拆成两束步调不相关的线偏振光，每一束又是左旋、右旋各一半。左旋的一半被上面的镜子反回来，右旋的一半走一圈也回来了。
+
+    E 错：右旋光到了下面已经是左旋，只反右旋的镜子拦不住它。只认左旋、只认右旋的镜子各来一面，看着最周全，夹上这层波片反倒漏光。
+
+    两面镜子都只反左旋，中间夹一片波片，就左旋、右旋都反。
+
+    这样理想的壳，左旋、右旋反得一样多，自然光反出来还是自然光。迈克耳孙怎么会看到圆偏振光？真的壳没有这样理想。有的颜色左旋反得多，有的颜色右旋反得多，反出来的光就偏向一边。
 
 - id: p3
   tier: medium
   statement: |
-    沿$x$方向线偏振的光，通过一片相位差为$\frac\pi3$的波片。波片的快轴和$x$轴成$30^\circ$。再让它通过透振方向沿$y$轴的理想偏振片。透过的光强是入射光强的多少倍？
+    1845 年，法拉第发现，线偏振光顺着磁场穿过一块重玻璃，偏振方向会转过一个小角。为了看得更清楚，第二年他在玻璃两端镀银，只留窄缝，让光在里面来回走几趟再出来。松节油不用磁场，也能使偏振方向转动。
+
+    两种转法不一样。在玻璃里，往哪边转由磁场定。人站着不动，光往前走和往回走，看到偏振方向都朝同一边转。在松节油里，不管光朝哪边走，都是迎着光看朝同一边转。
+
+    他量得，光穿过这块玻璃一次，偏振方向转$12^\circ$。设有一管松节油，光穿过一次也转$12^\circ$。光原来沿$x$方向线偏振，在里面去、回、去、回、去，一共穿过五次。反射本身不改变偏振方向，不计光强的损失。
+
+    出来的光再通过一片透振方向沿$y$轴的理想偏振片。透过的光强是出来时的多少倍？依次填玻璃、松节油的，保留三位有效数字。
   answer:
-    type: number
-    value: 3/16
+    type: tuple
+    value: [sin(pi/3)^2, sin(pi/15)^2]
+  tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      快轴转过$\theta$的波片，琼斯矩阵是$R(\theta)\begin{pmatrix}1&0\\0&e^{-i\delta}\end{pmatrix}R(-\theta)$。偏振片只留下哪个分量？
+      始终用同一组$x$、$y$轴记偏振方向。每穿过一次，就在左边乘一个旋转矩阵。回程的那几个，角度是正还是负？
     - |
-      从右往左，依次作用在$\begin{pmatrix}1\\0\end{pmatrix}$上。射出波片的光，$y$分量是$(1-e^{-i\delta})\sin\theta\cos\theta$，偏振片只留下它。
+      设去的时候乘$R(\beta)$，${\beta=12^\circ}$。玻璃回程仍乘$R(\beta)$。松节油回程时，看的人要转到另一头去，同样的转向在原来的轴里就反了，乘的是$R(-\beta)$。
     - |
-      要求的是这个$y$分量的模的平方。${|1-e^{-i\delta}|^2=2-2\cos\delta=4\sin^2\frac\delta2}$，所以比例是
+      玻璃：$R(\beta)$连乘五次，得$R(5\beta)$，偏振方向转了$60^\circ$。透过的比例是${\sin^260^\circ=0.750}$。
 
-      $$
-      4\sin^2\frac\delta2\sin^2\theta\cos^2\theta=\sin^2\frac\delta2\sin^22\theta .
-      $$
-
-      代入${\delta=\frac\pi3}$、${\theta=30^\circ}$，得${\frac14\times\frac34=\frac3{16}}$，填 3/16。
+      松节油：${R(\beta)R(-\beta)R(\beta)R(-\beta)R(\beta)=R(\beta)}$，只转了$12^\circ$。透过的比例是${\sin^212^\circ\approx0.0432}$。依次填 0.750、0.0432。
   solution: |
-    把波片的矩阵$R(\theta)\begin{pmatrix}1&0\\0&e^{-i\delta}\end{pmatrix}R(-\theta)$作用在$\begin{pmatrix}1\\0\end{pmatrix}$上，分三步：
+    坐标轴始终用同一组。去的时候每次乘$R(\beta)$，${\beta=12^\circ}$。
 
-    - 换到波片的坐标里，得$\begin{pmatrix}\cos\theta\\-\sin\theta\end{pmatrix}$。
-    - 乘上波片的矩阵，得$\begin{pmatrix}\cos\theta\\-e^{-i\delta}\sin\theta\end{pmatrix}$。
-    - 换回来，$y$分量是$(1-e^{-i\delta})\sin\theta\cos\theta$。
-
-    偏振片只留下$y$分量。由${|1-e^{-i\delta}|^2=2-2\cos\delta=4\sin^2\frac\delta2}$，透过的比例是
+    玻璃的转向由磁场定，光掉头也不变，回程仍乘$R(\beta)$。五次连乘是$R(5\beta)$，偏振方向和$x$轴成$60^\circ$。偏振片只留下$y$分量，透过的比例是
 
     $$
-    \sin^2\frac\delta2\sin^22\theta=\frac14\times\frac34=\frac3{16} .
+    \sin^260^\circ=0.750 .
     $$
 
-    没有波片时，两个方向互相垂直，一点光也不透。插进波片，就透过了将近两成。
+    松节油的转向跟着光走。光往回走时，迎着光看的人站到了另一头，他看到的逆时针，在原来那头看是顺时针。所以回程乘$R(-\beta)$：
+
+    $$
+    R(\beta)R(-\beta)R(\beta)R(-\beta)R(\beta)=R(\beta) .
+    $$
+
+    每走一个来回就全退了回去，出来时还是$12^\circ$，透过的比例是${\sin^212^\circ\approx0.0432}$。
+
+    法拉第真的一趟趟量过：在玻璃里穿过三次转$36^\circ$，五次转$60^\circ$，正好是三倍、五倍。多走几趟就能把小小的转角攒大，对松节油却一点用也没有。这一试也说明，磁场使偏振方向转动，和松节油的转动不是一回事。
 
 - id: p4
   tier: medium
@@ -126,58 +153,70 @@
 - id: p5
   tier: hard
   statement: |
-    （1）证明：快轴和$x$轴成$\theta$的二分之一波片，琼斯矩阵是${H(\theta)=\begin{pmatrix}\cos2\theta&\sin2\theta\\\sin2\theta&-\cos2\theta\end{pmatrix}}$。
+    糖水、松节油有一种本事：线偏振光不管原来沿哪个方向，穿过去都转同一个角。1818 年 1 月，菲涅耳报告说，他用几块自己并不会这样转的透明东西，仿造出了这种本事。
 
-    （2）光先后通过两片二分之一波片，快轴和$x$轴分别成$\theta_1$、$\theta_2$。证明总的琼斯矩阵是旋转矩阵$R\bigl(2(\theta_2-\theta_1)\bigr)$，对任何偏振态都一样。
+    （1）证明只用一片波片仿造不出来。波片的相位差、快轴的方向随你挑。证明它都不能把每个方向的线偏振光转过同一个角$\beta$，这里$\beta$不是$\pi$的整数倍。
 
-    （3）这样的两片波片，对线偏振光、对圆偏振光各起什么作用？
+    （2）菲涅耳用了三段。两头各是一组玻璃棱镜，光在里面全反射（total internal reflection），作用相当于四分之一波片。中间是一片双折射（birefringence）的薄片。照波片来写，光依次穿过：
+
+    - 一片四分之一波片，快轴沿$x$轴。
+    - 一片相位差为$\delta$的波片，快轴和$x$轴成$45^\circ$。
+    - 又一片四分之一波片，快轴沿$y$轴。
+
+    证明总的琼斯矩阵和$R\bigl(-\frac\delta2\bigr)$只差一个相位因子。
+
+    （3）真的糖水，红光转得少，蓝光转得多。毕奥量出，转角大致和$\frac1{\lambda^2}$成正比，这里当已知。菲涅耳的三段里，两头的棱镜对各种颜色都当作四分之一波片，中间一片的$\delta$和$\frac1\lambda$成正比。
+
+    设两样东西都把波长$656\,\mathrm{nm}$的红光转过$10^\circ$。波长$486\,\mathrm{nm}$的蓝光各转多少？把糖水和这三段（连成一个整体）分别绕着光转一转，能不能分出真假？
   hints:
     - |
-      （1）转动的元件，用$R(\theta)MR(-\theta)$。（2）后通过的矩阵乘在左边。（3）把旋转矩阵作用在两种光的琼斯矢量上。
+      （1）有没有哪个方向的线偏振光，过了波片方向一点不变？（2）先写出中间那片的矩阵，提出一个相位因子。
+
+      （3）绕着光转过$\alpha$的元件，矩阵是什么？旋转矩阵之间能不能交换？
     - |
-      （2）算$H(\theta_2)H(\theta_1)$，用两角差的余弦、正弦公式。
+      （1）看沿快轴的线偏振光。（2）${1\pm e^{-i\delta}}$里提出$e^{-i\delta/2}$，中间那片就成了
 
-      （3）${R(\beta)\begin{pmatrix}1\\\pm i\end{pmatrix}=e^{\mp i\beta}\begin{pmatrix}1\\\pm i\end{pmatrix}}$。
+      $$
+      e^{-i\delta/2}\begin{pmatrix}\cos\frac\delta2&i\sin\frac\delta2\\i\sin\frac\delta2&\cos\frac\delta2\end{pmatrix} .
+      $$
+
+      快轴沿$y$轴的四分之一波片是$\begin{pmatrix}-i&0\\0&1\end{pmatrix}$。
+
+      （3）${R(\alpha)R(-\tfrac\delta2)R(-\alpha)}$等于什么？
     - |
-      （1）快轴沿$x$轴时，矩阵是$\begin{pmatrix}1&0\\0&-1\end{pmatrix}$。转过$\theta$以后是
+      （1）沿快轴的线偏振光，穿过波片还是沿快轴。沿这个方向转过的角只能是$\pi$的整数倍。$\beta$不是$\pi$的整数倍，所以一片波片做不到。
+
+      （2）中间那片是$R(45^\circ)\begin{pmatrix}1&0\\0&e^{-i\delta}\end{pmatrix}R(-45^\circ)$，乘出来是
 
       $$
-      \begin{pmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta\end{pmatrix}\begin{pmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{pmatrix} ,
+      \frac12\begin{pmatrix}1+e^{-i\delta}&1-e^{-i\delta}\\1-e^{-i\delta}&1+e^{-i\delta}\end{pmatrix}=e^{-i\delta/2}\begin{pmatrix}c&is\\is&c\end{pmatrix} ,
       $$
 
-      其中左边一个已经是$R(\theta)\begin{pmatrix}1&0\\0&-1\end{pmatrix}$。乘出来，对角线上是$\pm(\cos^2\theta-\sin^2\theta)$，另外两个都是$2\sin\theta\cos\theta$。由二倍角公式，这就是$H(\theta)$。
-
-      （2）记${c_k=\cos2\theta_k}$，${s_k=\sin2\theta_k}$。后通过的乘在左边：
+      其中${c=\cos\frac\delta2}$，${s=\sin\frac\delta2}$。略去相位因子，先乘右边的$\begin{pmatrix}1&0\\0&-i\end{pmatrix}$：
 
       $$
-      H(\theta_2)H(\theta_1)=\begin{pmatrix}c_2c_1+s_2s_1&c_2s_1-s_2c_1\\s_2c_1-c_2s_1&s_2s_1+c_2c_1\end{pmatrix} .
+      \begin{pmatrix}c&is\\is&c\end{pmatrix}\begin{pmatrix}1&0\\0&-i\end{pmatrix}=\begin{pmatrix}c&s\\is&-ic\end{pmatrix} .
       $$
 
-      记${\beta=2(\theta_2-\theta_1)}$。由两角差的公式，它等于
+      再在左边乘最后一片：
 
       $$
-      \begin{pmatrix}\cos\beta&-\sin\beta\\\sin\beta&\cos\beta\end{pmatrix}=R(\beta) .
+      \begin{pmatrix}-i&0\\0&1\end{pmatrix}\begin{pmatrix}c&s\\is&-ic\end{pmatrix}=-i\begin{pmatrix}c&s\\-s&c\end{pmatrix}=-i\,R\Bigl(-\frac\delta2\Bigr) .
       $$
 
-      这是矩阵相等，没有用到入射光是什么，所以对任何偏振态都一样。
+      这是矩阵相等，和入射光无关。所以每个方向的线偏振光，都顺时针转过$\frac\delta2$。
 
-      （3）沿$\varphi$方向的线偏振光变成$\begin{pmatrix}\cos(\varphi+\beta)\\\sin(\varphi+\beta)\end{pmatrix}$。偏振方向转过$\beta$，不管原来沿哪个方向。单独一片二分之一波片不是这样，它转过的角度和入射方向有关。
+      （3）仿造的那一套，转角和$\frac1\lambda$成正比，蓝光转${10^\circ\times\frac{656}{486}\approx13.5^\circ}$。糖水的转角和$\frac1{\lambda^2}$成正比，蓝光转${10^\circ\times\bigl(\frac{656}{486}\bigr)^2\approx18.2^\circ}$。用两种颜色一比，就露了馅。
 
-      对圆偏振光，
+      绕着光转一转却分不出来。糖水是液体，各个方向都一样，转了等于没转。三段固定在一起转过$\alpha$，矩阵变成${R(\alpha)R\bigl(-\tfrac\delta2\bigr)R(-\alpha)=R\bigl(-\tfrac\delta2\bigr)}$，也和没转一样。
 
-      $$
-      R(\beta)\begin{pmatrix}1\\i\end{pmatrix}=\begin{pmatrix}\cos\beta-i\sin\beta\\\sin\beta+i\cos\beta\end{pmatrix}=e^{-i\beta}\begin{pmatrix}1\\i\end{pmatrix} .
-      $$
-
-      右旋的只多了一个相位，偏振态不变。左旋的同理，乘的是$e^{i\beta}$。
-
-      所以两片合起来，把每个偏振态的图形整个转过$\beta$。圆转了还是那个圆，线段就转到了新的方向。只要两片的夹角不变，把它们一起转，$\beta$也不变。
+      每一段单独都有自己的快轴，转一转就看得出。三段合起来，快轴竟不见了。所以方向上查不出毛病，只有颜色说了真话。
   reference: |
-    （1）$R(\theta)\begin{pmatrix}1&0\\0&-1\end{pmatrix}=\begin{pmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta\end{pmatrix}$，再右乘$R(-\theta)=\begin{pmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{pmatrix}$，得$\begin{pmatrix}\cos^2\theta-\sin^2\theta&2\sin\theta\cos\theta\\2\sin\theta\cos\theta&\sin^2\theta-\cos^2\theta\end{pmatrix}=H(\theta)$。
+    （1）沿快轴（或慢轴）的线偏振光穿过波片后方向不变，转角是$\pi$的整数倍，和$\beta$矛盾。也可以说$R(\beta)$在$\beta$不是$\pi$的整数倍时没有实的特征向量，波片却有。
 
-    （2）记$c_k=\cos2\theta_k$，$s_k=\sin2\theta_k$。$H(\theta_2)H(\theta_1)=\begin{pmatrix}c_2c_1+s_2s_1&c_2s_1-s_2c_1\\s_2c_1-c_2s_1&s_2s_1+c_2c_1\end{pmatrix}=R\bigl(2(\theta_2-\theta_1)\bigr)$。
+    （2）中间一片是$e^{-i\delta/2}\begin{pmatrix}c&is\\is&c\end{pmatrix}$，$c=\cos\frac\delta2$，$s=\sin\frac\delta2$。右乘$\begin{pmatrix}1&0\\0&-i\end{pmatrix}$，左乘$\begin{pmatrix}-i&0\\0&1\end{pmatrix}$，得$-ie^{-i\delta/2}\begin{pmatrix}c&s\\-s&c\end{pmatrix}=-ie^{-i\delta/2}R(-\frac\delta2)$。
 
-    （3）记$\beta=2(\theta_2-\theta_1)$。线偏振光的偏振方向转过$\beta$，和入射方向无关。圆偏振光只乘$e^{\mp i\beta}$，偏振态不变。两片合起来是一个「旋转器」。
+    （3）仿造的蓝光转$13.5^\circ$，糖水转$18.2^\circ$，能分辨。绕光转动不能分辨：旋转矩阵互相交换，$R(\alpha)R(-\frac\delta2)R(-\alpha)=R(-\frac\delta2)$。菲涅耳两头的棱镜靠全反射得到四分之一周期的相位差，几乎不挑颜色，所以可以当作对各种颜色都一样。毕奥的平方反比也只是近似。
 
 - id: p6
   tier: hard

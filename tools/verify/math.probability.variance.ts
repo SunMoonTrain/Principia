@@ -120,16 +120,44 @@ function checkedVariance(d: Dist): Frac {
   return v;
 }
 
-// ---- p1：X 取 0、1、3 的概率 0.2、0.5、0.3 ----
+// ---- p1：8000 达克特的货，平分到 n 条船，每条船沉的概率 0.1；一条、两条船时货值的标准差，几条船时标准差减半 ----
 
-function p1Value(): { value: Frac; detail: string } {
-  const d = makeDist([
-    [F(0), F(2, 10)],
-    [F(1), F(5, 10)],
-    [F(3), F(3, 10)],
-  ]);
-  const value = checkedVariance(d);
-  return { value, detail: `E(X) = ${mean(d)}，Var(X) = ${value}（定义与计算公式一致）` };
+function p1Value(): { one: number; two: number; half: number; detail: string } {
+  // 甲：n 条船平分 8000 达克特，逐个枚举 2^n 种沉与不沉的结果，合成货值的分布列，照定义求方差
+  const byShips = (n: number): Dist => {
+    const pairs: [Frac, Frac][] = [];
+    for (let mask = 0; mask < 1 << n; mask++) {
+      let arrived = 0;
+      let p = ONE;
+      for (let i = 0; i < n; i++) {
+        const ok = ((mask >> i) & 1) === 1;
+        if (ok) arrived++;
+        p = p.mul(ok ? F(9, 10) : F(1, 10));
+      }
+      pairs.push([F(8000 * arrived, n), p]);
+    }
+    return makeDist(pairs);
+  };
+  const vars = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => {
+    const d = byShips(n);
+    if (!mean(d).eq(F(7200))) throw new Error(`p1 ${n} 条船的期望不是 7200`);
+    // 乙：到岸船数服从 B(n, 0.9)，方差 n·0.9·0.1，乘上每船货值的平方
+    const v = checkedVariance(d);
+    if (!v.eq(F(8000, n).mul(F(8000, n)).mul(F(9 * n, 100)))) throw new Error(`p1 ${n} 条船两种算法不一致`);
+    return v;
+  });
+  // 标准差减半就是方差变成四分之一：在枚举出来的方差里找
+  const halves = vars.flatMap((v, i) => (v.mul(F(4)).eq(vars[0]) ? [i + 1] : []));
+  if (halves.length !== 1) throw new Error(`p1 标准差减半的船数不唯一：${halves}`);
+  // 题面写的「至少沉一条」：两条船 19%，一条船 10%
+  const full = (d: Dist): Frac => d.filter(([v]) => v.eq(F(8000))).reduce((s, [, p]) => s.add(p), ZERO);
+  if (!ONE.sub(full(byShips(2))).eq(F(19, 100)) || !ONE.sub(full(byShips(1))).eq(F(1, 10))) throw new Error('p1 题面的 19%、10% 不对');
+  return {
+    one: Math.sqrt(vars[0].toNumber()),
+    two: Math.sqrt(vars[1].toNumber()),
+    half: halves[0],
+    detail: `一条船 Var = ${vars[0]}，两条船 Var = ${vars[1]}（枚举和二项分布一致），标准差 ${Math.sqrt(vars[0].toNumber())}、${Math.sqrt(vars[1].toNumber())}；${halves[0]} 条船时减半`,
+  };
 }
 
 // ---- p2：只知道 E(X) = 3、Var(X) = 2；拿三个不同的分布列各算一遍，看答案是否只由这两个数定 ----
@@ -320,8 +348,8 @@ export const verification: Verification = {
   lesson: 'math.probability.variance',
   notes: {
     p1:
-      '分布列 0:1/5、1:1/2、3:3/10，先求 E(X) = 7/5，再照定义 Σ(x_k − E(X))^2 p_k 求方差，' +
-      '另用 E(X^2) − [E(X)]^2 核对（有理数精确）。',
+      '甲：枚举各条船沉与不沉，合成货值的分布列，核出期望都是 7200，照定义求方差，一条、两条船时是 5760000、2880000（有理数精确），1 到 8 条船里只有 4 条时方差是一条船的四分之一；' +
+      '乙：到岸船数服从 B(n, 0.9)，方差 0.09n 乘每船货值的平方，两种一致。题面的 19%、10% 也核过。',
     p2:
       '拿四个期望 3、方差 2 的分布列（1、3、5 配 1/4、1/2、1/4；2、5 配 2/3、1/3；0、3、6 配 1/9、7/9、1/9；1、4 配 1/3、2/3），' +
       '各自造出 5 − 3X 和 (2X − 1)^2 的分布列，照定义求前者的方差、后者的期望；四个分布列算出的一样，' +
@@ -342,7 +370,7 @@ export const verification: Verification = {
     const r3 = p3Check();
     const r4 = p4Value();
     return {
-      p1: { type: 'number', value: r1.value.toNumber() },
+      p1: { type: 'tuple', value: [r1.one, r1.two, r1.half] },
       p2: { type: 'tuple', value: [r2.a.toNumber(), r2.b.toNumber()] },
       p3: { type: 'choice', value: r3.chosen },
       p4: { type: 'tuple', value: [r4.n, r4.p.toNumber()] },

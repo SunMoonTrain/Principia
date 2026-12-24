@@ -200,4 +200,4 @@ $$
 
 - 「:term[电荷]{id="physics.electromagnetism.electric-charge"}运动得越快，辐射越强。」低速时，辐射功率只看电荷和加速度，没有速度的份。一直匀速运动的电荷，再快也没有:term[辐射场]{id="physics.electromagnetism.radiation-field"}。
 - 「:term[拉莫尔公式]{id="physics.electromagnetism.larmor-formula"}里没有速度，所以电子跑多快都能用它。」公式是在速度远小于光速时推出来的。速度接近光速时，同样的加速度，辐射要强得多，方向也往前集中。
-- 「加速的电荷周围，变化的:term[电场]{id="physics.electromagnetism.electric-field"}都是辐射。」里面还有:term[速度场]{id="physics.electromagnetism.velocity-field"}的一份，在电荷近处，它往往更强。怎样才算辐射，见第 7 题。
+- 「加速的电荷周围，变化的:term[电场]{id="physics.electromagnetism.electric-field"}都是辐射。」里面还有:term[速度场]{id="physics.electromagnetism.velocity-field"}的一份，在电荷近处，它往往更强。能把能量带到无穷远的，只有[辐射场](lesson:physics.electromagnetism.lienard-wiechert#def-radiation-field)。

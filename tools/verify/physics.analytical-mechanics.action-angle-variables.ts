@@ -6,7 +6,7 @@
 import { fileURLToPath } from 'node:url';
 import type { Derivative } from '../../packages/anim/src/ode.ts';
 import { runVerification, type Verification } from './lib.ts';
-import { agree, derivative, integrateTo, integrateUntil } from './physics.analytical-mechanics._mech.ts';
+import { agree, bisect, chosen, derivative, integrateTo, integrateUntil } from './physics.analytical-mechanics._mech.ts';
 import { canonical, onePeriod, withIntegral, type Hamiltonian } from './physics.analytical-mechanics._hamilton.ts';
 
 /** 一个自由度、能量为 E 的周期运动：从 q = 0、p = √(2m(E − V(0))) 出发积分一个周期，返回周期和 ∮p dq / 2π。 */
@@ -20,23 +20,45 @@ function orbit(H: Hamiltonian, m: number, E: number, step: number): { T: number;
 export const verification: Verification = {
   lesson: 'physics.analytical-mechanics.action-angle-variables',
   notes: {
-    p1: '能量取振幅处的 ½kA²，积分一个周期，同时积分 p q̇ 得到 ∮p dq，除以 2π；和 E/ω 核对。',
-    p2: '对 H(I) = 3I^{4/3} 在 I = 8 处数值求导。',
+    p1: '由重量之比得窄环的面积，除以能量差；另外随便造一个装置 V = 2q² + cq⁴、m = 1，二分 c 使能量 2.00 和 2.10 的两圈之间的面积正好是 0.24，再按正则方程直接积分能量 2.05 的一个周期，和 2.4 核对。',
+    p2: '五个势阱各取三个能量，分左右两边积分质点从 q = 0 出去又回来的时间，加成周期，看是不是都等于 2π；另外数值求每个高度上的宽，看是不是处处等于 2√(2V)，两种判法核对。',
     p3: 'V = F|q| 在 q = 0 处不光滑，分两段积分：q > 0 一段受力 −F、q < 0 一段受力 +F，各自定位回到 q = 0 的时刻，相加得周期；另外沿积分出的轨道算 I(E ± δ)，由 2π dI/dE 数值求导，两者核对；和 4√(2mE)/F 核对。',
     p4: '取 λ = m = 1，按正则方程分别积分 E = 1 和 E = 16 的一个周期，周期之比；另外由 I(E) 数值求导得到两个周期之比，两者核对；和 I ∝ E^{3/4} 推出的 16^{−1/4} 核对。',
   },
   compute() {
-    // p1：m = 2、k = 8、A = 0.5
-    const H1: Hamiltonian = (q, p) => p[0] ** 2 / 4 + 4 * q[0] ** 2;
-    const o1 = orbit(H1, 2, 0.5 * 8 * 0.5 ** 2, 1e-3);
-    const p1 = agree(o1.I, (0.5 * 8 * 0.25) / Math.sqrt(8 / 2), 'p1 I');
+    // p1：装置 V = 2q² + cq⁴，c 由窄环的面积定
+    const ring = 0.6 / 2.5;
+    const device =
+      (c: number): Hamiltonian =>
+      (q, p) =>
+        p[0] ** 2 / 2 + 2 * q[0] ** 2 + c * q[0] ** 4;
+    const areaBetween = (c: number): number => 2 * Math.PI * (orbit(device(c), 1, 2.1, 1e-3).I - orbit(device(c), 1, 2, 1e-3).I);
+    const c1 = bisect((c) => areaBetween(c) - ring, 0, 20);
+    const p1 = agree(orbit(device(c1), 1, 2.05, 1e-3).T, ring / 0.1, 'p1 周期', 1e-3);
 
-    // p2
-    const p2 = agree(
-      derivative((s) => 3 * (8 + s) ** (4 / 3), 0),
-      4 * 8 ** (1 / 3),
-      'p2 ω',
-    );
+    // p2：势阱左右两边各是 ½k q² + c q⁴，k = null 表示那一边是墙
+    type Side = { k: number; c: number } | null;
+    const wells: [Side, Side][] = [
+      [{ k: 1, c: 1 }, { k: 1, c: 1 }],
+      [null, { k: 1, c: 0 }],
+      [null, { k: 1 / 4, c: 0 }],
+      [{ k: 4, c: 0 }, { k: 1, c: 0 }],
+      [{ k: 4, c: 0 }, { k: 4 / 9, c: 0 }],
+    ];
+    const excursion = (s: Side, E: number): number => {
+      if (!s) return 0;
+      const f: Derivative = (_t, y, out) => {
+        out[0] = y[1];
+        out[1] = -s.k * y[0] - 4 * s.c * y[0] ** 3;
+      };
+      return integrateUntil(f, [0, Math.sqrt(2 * E)], 0, 1e-3, 100, (_t, y) => y[0])!.t;
+    };
+    const half = (s: Side, V: number): number => (s ? bisect((q) => 0.5 * s.k * q * q + s.c * q ** 4 - V, 0, 100) : 0);
+    const levels = [0.3, 1, 5];
+    const byPeriod = chosen(wells.map(([a, b]) => levels.every((E) => Math.abs(excursion(a, E) + excursion(b, E) - 2 * Math.PI) < 1e-6)));
+    const byWidth = chosen(wells.map(([a, b]) => levels.every((V) => Math.abs(half(a, V) + half(b, V) - 2 * Math.sqrt(2 * V)) < 1e-9)));
+    if (byPeriod.join() !== byWidth.join()) throw new Error(`p2 两种判法不一致：${byPeriod} 和 ${byWidth}`);
+    const p2 = byPeriod;
 
     // p3：m = 1、F = 2、E = 2，分两段积分
     const F = 2;
@@ -67,7 +89,7 @@ export const verification: Verification = {
 
     return {
       p1: { type: 'number', value: p1 },
-      p2: { type: 'number', value: p2 },
+      p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: p3 },
       p4: { type: 'number', value: p4 },
     };

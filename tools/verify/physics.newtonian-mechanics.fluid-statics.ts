@@ -14,57 +14,43 @@ const pressureAt = (p0: number, rho: (depth: number) => number, h: number) => p0
 export const verification: Verification = {
   lesson: 'physics.newtonian-mechanics.fluid-statics',
   notes: {
-    p1: '(1.0e5 + 1000×9.8×25)/1.0e5；和从湖面往下数值积分 dp/dz = −ρg 核对。',
-    p2: '逐条用例子：A 在深 0.5 m 处取边长 1 mm 的直角三棱柱流体块，由水平面、竖直面的压力和重力平衡推出斜面上的压强，斜面朝上、朝下两种放法，块缩小时都趋于 p0 + ρgh（对）；B 杯底面积 50 cm²、水深 8 cm，放进 30 g 的木块浮着，水面升高 6 mm，杯底压强增加 58.8 Pa（对）；C 等温大气 ρ = ρ0·e^(−z/H)，H = p0/(ρ0g)，把地面以上整根空气柱受的重力除以底面积积出来正好是地面的大气压（对）；D 深 1 m 处水和密度 800 的油压强不同（错）；E 千斤顶 2 cm²、100 cm²，力 240 N、12000 N，两边压强都是 1.2e6 Pa（错）。选项顺序照批次 21 修订后的（原来的 A、B、E、C、D）。',
+    p1: '1.30 + 0.120×13.6/1.05 m；和数值核对：由 120 mm 水银柱得心脏处的压强，沿血管往下积 dp/dz = −ρg 到脚背（约 213 mm 水银柱），再二分出管里的血面高度，使从血面往下积到脚背的压强和它相等。常见错法（从脚背往上数 1.55 m）是 1.65 m，容差分得开。',
+    p2: '要用的力 = 从海面往下积 dp/dz = −ρg 得到的洞口压强减去大气压，乘截面积：A 大气压两边都有，抵消，不用多出 10 N（错）；B 1.96 N，和 200 g 的重力一样（对）；C 洞是 100 cm² 时要 196 N，不是原来那么大（错）；D 把手掌分成小格，只有洞口里的格子受水压，合起来还是 1.96 N，不是 100 倍（错）；E 涨潮后原来的洞在 4 m 深处，力变为 2 倍（对）。',
     p3: '分界面所在的水平面上两边压强相等：ρ水·g·h水 = ρ油·g·0.12，h水 = 9.6 cm，高度差 12 − 9.6；和用 bisect 解「左管水柱在分界面上产生的压强等于油柱的」核对。',
     p4: '桶盖处的压强增加 ρg·10 m，乘桶盖面积 0.20 m²；和数值积分管里 10 m 水柱产生的压强核对。按桶盖面积 0.20 m² 算，没有扣去细管开口的 1.0 cm²（扣了是 19590 N，差 0.05%，在三位有效数字以内）。',
   },
   compute() {
-    // p1：大气压的倍数
+    // p1（m）：心脏 → 脚背 → 管里的血面
     const p0 = 1.0e5;
     const rhoW = 1.0e3;
-    const exact1 = (p0 + rhoW * g * 25) / p0;
-    const p1 = agree(pressureAt(p0, () => rhoW, 25) / p0, exact1, 'p1 压强的倍数', 1e-12);
+    const blood = () => 1.05e3;
+    const zFoot = 0.1;
+    const zHeart = 1.3;
+    const pHeart = pressureAt(p0, () => 13.6e3, 0.12);
+    const pFoot = pressureAt(pHeart, blood, zHeart - zFoot);
+    check(Math.abs((pFoot - p0) / (13.6e3 * g) - 0.2126) < 1e-4, 'p1 脚背处约 213 mm 水银柱');
+    const zTop = bisect((z) => pressureAt(p0, blood, z - zFoot) - pFoot, zFoot, 10);
+    const p1 = agree(zTop, zHeart + (0.12 * 13.6) / 1.05, 'p1 血面离地的高度', 1e-9);
 
-    // p2
-    // A：直角三棱柱，水平边长 a、竖直边长 b（垂直纸面方向取单位长度）。
-    // 朝上：水平面在下（深 h + b/2），竖直面在左，斜面朝右上；朝下：水平面在上（深 h − b/2），斜面朝右下。
-    // 由水平方向的平衡，斜面上压力的水平分量等于竖直面上的压力；由竖直方向的平衡定出它的竖直分量；斜面上的平均压强 = 合力 / 斜边长。
-    const pDepth = (d: number) => p0 + rhoW * g * d;
-    const inclinedPressure = (h: number, s: number, up: boolean) => {
-      const a = s;
-      const b = s;
-      const L = Math.hypot(a, b);
-      const zTop = up ? h - b / 2 : h - b / 2; // 竖直面上端的深度
-      const Fx = integrate((d) => pDepth(d), zTop, zTop + b); // 竖直面上的压力（向右推）
-      const W = rhoW * g * (a * b) / 2;
-      // 朝上：底面受向上的压力 p(h + b/2)·a，斜面受向左下的压力；竖直方向 p·a − W − Fz = 0
-      // 朝下：顶面受向下的压力 p(h − b/2)·a，斜面受向左上的压力；竖直方向 Fz − p·a − W = 0
-      const Fz = up ? pDepth(h + b / 2) * a - W : pDepth(h - b / 2) * a + W;
-      return Math.hypot(Fx, Fz) / L;
-    };
-    const target = pDepth(0.5);
-    const upP = inclinedPressure(0.5, 1e-3, true);
-    const downP = inclinedPressure(0.5, 1e-3, false);
-    check(Math.abs(upP - target) / target < 1e-6 && Math.abs(downP - target) / target < 1e-6, 'p2 A 斜面朝上、朝下的压强都趋于 p0 + ρgh');
-    const optA = Math.abs(upP - downP) / target < 1e-6;
-    // B：放进浮着的木块，水面升高
-    const area = 50e-4;
-    const dh = 30e-3 / rhoW / area;
-    const optB = rhoW * g * (0.08 + dh) - rhoW * g * 0.08 > 0;
-    check(Math.abs(rhoW * g * dh - 58.8) < 1e-9, 'p2 B 杯底压强增加 58.8 Pa');
-    // C：同样深度，水和油
-    const optC = Math.abs(pressureAt(p0, () => rhoW, 1) - pressureAt(p0, () => 800, 1)) < 1e-9;
-    // D：液压千斤顶两边的压强
-    const optD = 12000 / 100e-4 > 240 / 2e-4 + 1e-6;
-    check(Math.abs(12000 / 100e-4 - 240 / 2e-4) < 1e-6, 'p2 D 两边压强相等');
-    // E：等温大气整根空气柱受的重力除以底面积
-    const rho0 = 1.29;
-    const H = p0 / (rho0 * g);
-    const column = integrate((z) => rho0 * Math.exp(-z / H) * g, 0, 60 * H, 600);
-    const optE = Math.abs(column - p0) / p0 < 1e-9;
-    // 变量名是修订前的字母；修订后的顺序是原来的 A、B、E、C、D
-    const p2 = chosen([optA, optB, optE, optC, optD]);
+    // p2：手指堵洞。洞口的压强由数值积分得到，身体别处受大气压
+    const push = (h: number, S: number) => (pressureAt(p0, () => rhoW, h) - p0) * S;
+    const S0 = 1.0e-4;
+    const F0 = push(2.0, S0);
+    check(Math.abs(F0 - 1.96) < 1e-9, 'p2 B 约 2 N');
+    check(Math.abs(push(2.0, 100e-4) - 196) < 1e-6, 'p2 C 面积 100 倍时 196 N');
+    const optA = Math.abs(F0 - (rhoW * g * 2.0 * S0 + p0 * S0)) < 1e-9;
+    const optB = Math.abs(F0 - 0.2 * g) < 1e-9;
+    const optC = Math.abs(push(2.0, 100e-4) - F0) < 1e-9;
+    // D：10 cm 见方的手掌盖住 1 cm 见方的洞，1 mm 一格，只有落在洞口里的格子受水压
+    let palm = 0;
+    for (let i = 0; i < 100; i++) {
+      for (let j = 0; j < 100; j++) {
+        if (i >= 45 && i < 55 && j >= 45 && j < 55) palm += push(2.0, 1e-6);
+      }
+    }
+    const optD = Math.abs(palm - 100 * F0) < 1e-6;
+    const optE = Math.abs(push(4.0, S0) - 2 * F0) < 1e-9;
+    const p2 = chosen([optA, optB, optC, optD, optE]);
 
     // p3（cm）：U 形管
     const rhoOil = 0.8e3;

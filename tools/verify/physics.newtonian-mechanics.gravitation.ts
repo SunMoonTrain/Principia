@@ -1,44 +1,39 @@
 // 独立验算 physics.newtonian-mechanics.gravitation 的 p1–p4（简单题、中等题）。
 // 两套算法：一是讲解里的式子（g = GM/R²、v = √(GM/r)、T = 2π√(r³/GM)）；二是不用这些式子：
-// p1 在月面上方 1 cm 处由静止释放，按 −GM/r² 积分到落回月面，由 h = ½gt² 反算 g；
-// p2、p4 用平方反比引力积分轨道（_nm.ts 的 keplerHalf），二分出圆轨道的速率、量出周期；p4 由周期和半径定出
+// p1、p2、p4 用平方反比引力积分轨道（_nm.ts 的 keplerHalf），二分出圆轨道的速率、量出周期；p4 由周期和半径定出
 // 卫星的速率（匀速圆周运动的运动学），再二分出让这个速率正好走圆轨道的 GM；p3 二分出 g 减半的高度。
 // 选择题用具体例子逐条核对。
 // 单独运行：npx tsx tools/verify/physics.newtonian-mechanics.gravitation.ts
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { agree, bisect, bisectN, check, chosen, circularPeriod, circularSpeed, keplerHalf, linear, rk4Until } from './physics.newtonian-mechanics._nm.ts';
+import { agree, bisect, bisectN, check, chosen, circularPeriod, keplerHalf } from './physics.newtonian-mechanics._nm.ts';
 
 const G = 6.67e-11;
 
 export const verification: Verification = {
   lesson: 'physics.newtonian-mechanics.gravitation',
   notes: {
-    p1: 'g = GM/R²；和积分核对：从月面上方 1 cm 由静止释放，r″ = −GM/r² 积到 r = R，g = 2h/t²（1 cm 内 g 的变化约 10⁻⁸）。',
-    p2: '逐条用例子（GM 取 1）：A 二分出 r = 4、1 的圆轨道速率，之比 0.5（对）；B 引力除以卫星质量得到的加速度，m = 1 和 1000 kg 相同，圆轨道速率与质量无关（错）；C 积分量出 r = 4、1 的圆轨道周期，之比 8（对）；D 同一颗卫星在 r = 2 处受的引力是 r = 1 处的 1/4，更小（错）；E 同 D（对）。',
+    p1: '10 × (5/3)^{3/2}；和轨道积分核对：GM 取 1，二分出 r = 3、5 的圆轨道速率，量出周期之比。',
+    p2: '逐条用例子（被绕着转的天体当作不动）：A 月球受的引力除以它自己的质量，质量变为 2.36 倍时加速度不变，周期不变（错）；B 密度取 1，半径 1 和 7.85×10⁻⁵（直径 1 km 比地球直径）的球，贴着表面的轨道积分出的周期相同（对）；C 密度不变、半径加倍，GM/R² 变为 2 倍，变重（错）；D 半径减半，积分出的周期是 0.354 倍，约 9.7 天（错）；E GM 变为 4 倍、半径不变，积分出的周期减半（对）。',
     p3: '(R/(R + h))² = 1/2，h = (√2 − 1)R；和二分核对：GM/(R + h)² − GM/(2R²) 的零点。',
     p4: 'M = 4π²r³/(GT²)；和轨道积分核对：卫星的速率 v = 2πr/T，二分出让它从 (r, 0) 以 v 出发、转过半圈时仍在 r 处的 GM。',
   },
   compute() {
-    // p1（m/s²）
-    const M1 = 7.35e22;
-    const R1 = 1.74e6;
-    const drop = 0.01;
-    const fall = rk4Until(linear((_t, r) => (-G * M1) / (r * r)), [R1 + drop, 0], 0, 1e-4, 1e7, (_t, y) => R1 - y[0]);
-    const p1 = agree((2 * drop) / (fall.t * fall.t), (G * M1) / (R1 * R1), 'p1 月面的重力加速度', 1e-6);
+    // p1（小时）
+    const p1 = agree((10 * circularPeriod(1, 5)) / circularPeriod(1, 3), 10 * (5 / 3) ** 1.5, 'p1 外面那颗卫星的周期', 1e-8);
 
     // p2
-    const vRatio = circularSpeed(1, 4) / circularSpeed(1, 1);
-    const optA = Math.abs(vRatio - 0.5) < 1e-9;
-    const accel = (m: number) => (G * 5.97e24 * m) / (7e6 * 7e6) / m;
-    const optB = Math.abs(accel(1000) - accel(1)) > 1e-12 * accel(1);
-    check(!optB, 'p2 B 加速度与卫星质量无关');
-    const tRatio = circularPeriod(1, 4) / circularPeriod(1, 1);
-    const optC = Math.abs(tRatio - 8) < 1e-8;
-    const F = (r: number) => 1 / (r * r);
-    const optD = F(2) > F(1);
-    const optE = Math.abs(F(2) / F(1) - 0.25) < 1e-15;
+    const accel = (m: number) => (5.97e24 * G * m) / 3.84e8 ** 2 / m;
+    const optA = accel(2.36) > accel(1) * (1 + 1e-9);
+    const vol = (R0: number) => (4 / 3) * Math.PI * R0 ** 3;
+    const optB = Math.abs(circularPeriod(vol(7.85e-5), 7.85e-5) / circularPeriod(vol(1), 1) - 1) < 1e-7;
+    const gSurf = (R0: number) => vol(R0) / (R0 * R0);
+    const optC = gSurf(2) < gSurf(1);
+    const tHalf = circularPeriod(1, 0.5) / circularPeriod(1, 1);
+    const optD = Math.abs(tHalf - 0.5) < 1e-3;
+    check(Math.abs(27.3 * tHalf - 9.65) < 0.01, 'p2 D 约 9.7 天');
+    const optE = Math.abs(circularPeriod(4, 1) / circularPeriod(1, 1) - 0.5) < 1e-8;
     const p2 = chosen([optA, optB, optC, optD, optE]);
 
     // p3（km）

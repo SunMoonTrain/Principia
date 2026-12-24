@@ -20,39 +20,53 @@
 - id: p2
   tier: easy
   statement: |
-    一个自由度，$\alpha$是常数。下面哪些换元是:term[正则变换]{id="physics.analytical-mechanics.canonical-transformation"}？
+    德洛内（Charles-Eugène Delaunay）花了二十年手算月亮的运动，1860 年和 1867 年出成两大卷。他一次接一次，作了 505 次:term[正则变换]{id="physics.analytical-mechanics.canonical-transformation"}。1970 年有人重算他化简出来的哈密顿量，算到第九阶，只找出一处加错的数。
+
+    设想当年由你替他查账。简化成一个自由度，某一步本来该是
+
+    $$
+    Q=q\cos\alpha-p\sin\alpha,\qquad P=q\sin\alpha+p\cos\alpha ,
+    $$
+
+    ${0<\alpha<\frac\pi4}$。你的办法是算这一步的$\pb{Q}{P}$，看是不是 1。下面几种抄错，哪些这样查不出来？
   answer:
     type: choice
     multiple: true
     options:
       - |
-        $Q=p$，$P=-q$
+        $Q$里的减号抄成了加号
       - |
-        $Q=p$，$P=q$
+        $P$整个抄反了号
       - |
-        $Q=q\cos\alpha-p\sin\alpha$，$P=q\sin\alpha+p\cos\alpha$
+        四处$\alpha$都抄成了$2\alpha$
       - |
-        $Q=2q$，$P=2p$
-    value: [1, 3]
+        $Q$和$P$两个式子写对调了
+      - |
+        $Q$的式子后面多抄了一项$P^3$，成了${Q=q\cos\alpha-p\sin\alpha+P^3}$
+    value: [3, 5]
   hints:
     - |
-      逐个算$\pb{Q}{P}$，等于 1 的才是。
+      抄错以后，$\pb{Q}{P}$还等于 1 的，就查不出来。
     - |
-      A 是$\pb{p}{-q}$，B 是$\pb{p}{q}$，D 是$\pb{2q}{2p}$。C 是
+      原来的$Q$、$P$记作$Q_0$、$P_0$，${\pb{Q_0}{P_0}=1}$。
 
-      $$
-      \cos\alpha\cdot\cos\alpha-(-\sin\alpha)\cdot\sin\alpha .
-      $$
+      A、C 按定义算。B 是$\pb{Q_0}{-P_0}$，D 是$\pb{P_0}{Q_0}$，E 是$\pb{Q_0+P_0^3}{P_0}$。用线性、反对称和复合函数的规则。
     - |
-      A 是：${\pb{p}{-q}=-\pb{p}{q}=\pb{q}{p}=1}$。B 不是：${\pb{p}{q}=-1}$。
+      记正确的两个式子是$Q_0$、$P_0$，${\pb{Q_0}{P_0}=\cos^2\alpha+\sin^2\alpha=1}$。
 
-      C 是：${\cos^2\alpha+\sin^2\alpha=1}$，它是$(q,p)$平面上的转动。D 不是：${\pb{2q}{2p}=4}$，它把面积变为原来的 4 倍。
+      - A 得到${\cos^2\alpha-\sin^2\alpha=\cos2\alpha}$，比 1 小，查得出。
+      - B 得到$-1$，查得出。
+      - C 得到${\cos^22\alpha+\sin^22\alpha=1}$，查不出。
+      - D 得到${\pb{P_0}{Q_0}=-1}$，查得出。
+      - E 得到${\pb{Q_0}{P_0}+\pb{P_0^3}{P_0}=1+0=1}$，查不出。
 
-      所以选 A、C。
+      所以选 C、E。
   solution: |
-    选 A、C。从 A 到 D，$\pb{Q}{P}$依次是 1、−1、1、4。
+    选 C、E，它们的$\pb{Q}{P}$还是 1。A 是$\cos2\alpha$，B 和 D 都是 −1，查得出来。
 
-    B 不改变面积，却把图形翻了面。D 不翻面，面积却变成原来的 4 倍。
+    C 和 E 抄错以后，仍然是好好的正则变换，只是不是要的那一个。新变量照样满足正则方程，看不出毛病。后面几步要是还照原来的那个变换接着算，结果就错了。
+
+    E 尤其出人意料，在$Q$上添任何一个只含$P$的函数，括号都不变。查括号只保证规矩没有坏，不保证数没有抄错。
 
 - id: p3
   tier: medium

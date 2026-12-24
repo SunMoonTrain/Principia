@@ -2,7 +2,7 @@
 // 不用讲解里的系数公式。第一套：把弦按特征线的格子一步步推（格距 a、步长恰为 a/v 时差分格式就是达朗贝尔公式本身，
 // 折角落在格点上，每个格点的位移随时间就是精确的折线），在一个周期里对时间投影，量出第 n 次成分在每个格点的幅度，
 // 沿弦取最大就是这一次谐波的振幅。第二套：直接对初始的折线做正弦积分（折角两侧分开，高斯-勒让德）。两套逐次核对。
-// 第三套只用在 p1、p4 上：一串 240 个小球的弦（stringSim，蛙跳法），在好几个周期上投影，容差放宽。
+// 第三套只用在 p1、p4 上：一串 240 个小球的弦（stringSim，蛙跳法）。p1 在手指碰的小球上加阻尼，看能量剩多少；p4 在好几个周期上投影，容差放宽。
 // 单独运行：npx tsx tools/verify/physics.oscillations-waves.plucked-string.ts
 
 import { fileURLToPath } from 'node:url';
@@ -97,17 +97,55 @@ function amplitude(d: number, n: number, N: number, h = 1): number {
 export const verification: Verification = {
   lesson: 'physics.oscillations-waves.plucked-string',
   notes: {
-    p1: '弦长 1，取 N = 24 格、d = 4/24，按特征线的格子推一个周期，对时间投影，沿弦取最大，A₃/A₁；和折线的正弦积分核对；再和 240 个小球的链在 x = 1/2（第 1、3 次都是波腹）处 4 个周期的投影核对（容差 1%）。',
+    p1: '碰住 x = p：能留下的是在 p 处为零的那些次。弦长 1，取 N = 24n 格，按特征线的格子推一个周期，沿弦取最大，得到拨出来的第 n 次（n = 1…12）的振幅，其中 sin(nπp) = 0 的全是零就哑；和折线的正弦积分核对。第二套：240 格的小球链从拨好的形状放开，只在 p 那个小球上加很大的阻尼，推 40 个周期，看弦上还剩多少能量（哑的剩不到 2%，不哑的剩 5% 以上）。',
     p2: '同一算法。A 取 d = 1/8，第 4 次谐波的振幅不是零（错）；B 取 d = 3/8，n = 1…7 都不是零、n = 8 是零（对）；C 取 d = 1/3、1/8、2/5，h 变为 2 倍，n = 1…12 各次振幅都变为 2 倍，推完一个周期都回到初始形状（对）；D 用小球链的数值固有频率：张力 4 倍，n = 1…6 的频率都变为 2 倍，初始形状没变所以各次振幅不变，另用 240 个小球的链核对张力 4 倍时 t = 0.35 的形状就是原来 t = 0.7 的形状（对）；E 取 d = 1/8、1/5、3/10、0.37，和 1 − d 比，n = 1…12 各次振幅相同（所以「有的会变」错）。',
     p3: '对 d/ℓ 在 (0, 1/2) 里二分，要求折线的正弦积分给出 |A₂/A₁| = 0.45，乘 63；和 (ℓ/π) arccos 0.9 核对；再查 |A₂/A₁| 在 (0, 1/2) 上单调、关于中点对称，所以离较近的一端只有一个解；用 N = 1000 格、最近的格点 144/1000 的特征线推法复核附近的值。',
     p4: 'ℓ = 1，N = 24 格，拨点 3/24，拾音器对着 2/24 的格点：横向速度是逐步的常数，精确投影出第 1、2 次成分的幅度之比；和「振幅 × 角频率 × 那一点的正弦」核对；再和 240 个小球的链在 x = 1/12 处的速度投影核对（容差 1%）。拨点、拾音器都从同一端（琴桥）量起。',
   },
   compute() {
     // p1
-    const r31 = amplitude(1 / 6, 3, 24) / amplitude(1 / 6, 1, 24);
-    const chain1 = chainHarmonics(1 / 6, 1 / 2, [1, 3]).disp;
-    agree(chain1[1] / chain1[0], r31, 'p1 小球链', 1e-2);
-    const p1 = agree(r31, Math.abs(sineCoefficient(1 / 6, 3) / sineCoefficient(1 / 6, 1)), 'p1 A3/A1', 1e-10);
+    const silentByModes = (d: number, p: number) => {
+      for (let n = 1; n <= 12; n++) {
+        if (Math.abs(Math.sin(n * Math.PI * p)) > 1e-9) continue;
+        if (amplitude(d, n, 24 * n) > 1e-10) return false;
+      }
+      return true;
+    };
+    /** 小球链：在 p 处的小球上每步把速度乘 0.5（手指吸走能量），返回 40 个周期后剩下的能量占开始时的比例。 */
+    const energyLeft = (d: number, p: number) => {
+      const n = 240;
+      const sim = stringSim({ L: 1, n, T: 1, mu: () => 1, y0: pluck(d) });
+      const j = Math.round(p * n);
+      const energy = () => {
+        let e = 0;
+        for (let i = 0; i <= n; i++) e += (0.5 * sim.v[i] ** 2) / n;
+        for (let i = 0; i < n; i++) e += 0.5 * (sim.y[i + 1] - sim.y[i]) ** 2 * n;
+        return e;
+      };
+      const e0 = energy();
+      const dt = 0.5 * sim.dtMax;
+      while (sim.t < 80) {
+        sim.step(dt);
+        sim.v[j] *= 0.5;
+      }
+      return energy() / e0;
+    };
+    const cases: [number, number][] = [
+      [1 / 3, 1 / 2],
+      [1 / 3, 2 / 3],
+      [1 / 2, 1 / 4],
+      [1 / 4, 1 / 2],
+      [1 / 6, 1 / 3],
+    ];
+    check(silentByModes(1 / 2, 1 / 2), 'p1 题面的例子：拨中点、碰中点，全哑');
+    const p1 = chosen(
+      cases.map(([d, p]) => {
+        const silent = silentByModes(d, p);
+        const left = energyLeft(d, p);
+        check(silent ? left < 0.02 : left > 0.05, `p1 拨 ${d} 碰 ${p}：剩下的能量 ${left}，和按谐波判断一致`);
+        return silent;
+      }),
+    );
 
     // p2
     const amps = (d: number, h = 1, nMax = 12) => Array.from({ length: nMax }, (_, i) => Math.abs(sineCoefficient(d, i + 1, h)));
@@ -170,7 +208,7 @@ export const verification: Verification = {
     const p4 = v2 / v1;
 
     return {
-      p1: { type: 'number', value: p1 },
+      p1: { type: 'choice', value: p1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: p3 },
       p4: { type: 'number', value: p4 },

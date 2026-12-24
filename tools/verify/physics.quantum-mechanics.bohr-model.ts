@@ -65,15 +65,18 @@ const eV = (J: number) => J / E_CHARGE;
 export const verification: Verification = {
   lesson: 'physics.quantum-mechanics.bohr-model',
   notes: {
-    p1: '公式 r_n = n²·4πε₀ħ²/(m_e e²)，n = 3，CODATA 2022 的常量；和力学模型核对：v = √(k/(m_e r)) 由库仑力等于向心力得出，对 r 二分使 m_e v r = 3ħ。约 0.476 nm。',
+    p1: '直径正比于 n²，原子个数密度正比于直径的 −3 次方，比值是 (33/12)⁶ = 432.51；另一条用力学模型（库仑力等于向心力，m_e v r = nħ，对 r 二分）算出 n = 12、33 的直径 15.24 nm、115.25 nm，每立方厘米的个数取 1/d³，相除核对。两个直径和玻尔论文里的 1.6×10⁻⁶ cm、1.2×10⁻⁵ cm 相符；论文估的气压 7 和 0.02 mmHg 之比是 350，同一量级。',
     p2: '用力学模型（原子核不动）算能级、动能、周期逐条判：A 从 n=3 往下的路径有 3→1（一个光子）和 3→2→1（两个），对；B 动能 K₂ ≈ 3.40 eV > K₃ ≈ 1.51 eV，跃迁后变大，错；C E₂−E₁ ≈ 10.20 eV、E₃−E₁ ≈ 12.09 eV，没有和 11.0 eV 对上的能级，E₂、E₃ 之间也没有别的定态，错；D 从 n=2 电离要 |E₂| ≈ 3.40 eV < 3.5 eV，对；E 周期 T₁ < T₂ < T₃（∝ n³），量子数越大越长，错。',
     p3: '公式：λ_M = 1/[R∞/(1 + m_e/M)·(1/4 − 1/9)]，Δλ = λ_H − λ_D，用题面的 R∞ 和质量比；和力学模型核对（原子单位）：电子、原子核绕质心转，总角动量 = nħ，算出 E₃ − E₂，1/λ = R∞·(E₃ − E₂)/|E₁(原子核不动)|。约 0.179 nm（λ_H ≈ 656.47 nm，λ_D ≈ 656.29 nm）。',
     p4: '公式：1/λ = Z²R∞(1/9 − 1/16)，Z = 2，原子核不动，用题面的 R∞；和力学模型核对：原子单位里库仑力换成 2/d²，算 E₄ − E₃，1/λ = R∞·(E₄ − E₃)/|E₁(氢，原子核不动)|。约 468.7 nm。',
   },
   compute() {
-    // p1：n = 3 的轨道半径（nm）
-    const rFormula = (9 * 4 * Math.PI * EPS0 * HBAR ** 2) / (M_E * E_CHARGE ** 2);
-    const p1 = agree(hydrogenSI(3).d / 1e-9, rFormula / 1e-9, 'p1', 1e-9);
+    // p1：每立方厘米原子个数之比
+    const diameterCm = (n: number) => (2 * hydrogenSI(n).d) / 1e-2;
+    const perCm3 = (n: number) => 1 / diameterCm(n) ** 3;
+    check(Math.abs(diameterCm(12) - 1.6e-6) < 0.1e-6 && Math.abs(diameterCm(33) - 1.2e-5) < 0.05e-5, 'p1：和玻尔论文里的两个直径相符');
+    const p1 = agree(perCm3(12) / perCm3(33), (33 / 12) ** 6, 'p1', 1e-8);
+    check(Math.abs((2 * bohrState(1009, K_COUL, M_E, Infinity, HBAR, 1e-14, 1e-2).d) / 1e-3 - 0.108) < 0.001, 'p1 解答：n = 1009 的直径约 0.11 mm');
 
     // p2：逐条
     const lv = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((n) => (n === 0 ? null : hydrogenSI(n)));

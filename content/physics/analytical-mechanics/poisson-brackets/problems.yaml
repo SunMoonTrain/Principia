@@ -1,21 +1,60 @@
 - id: p1
   tier: easy
   statement: |
-    一个自由度。按本节的定义，求:term[泊松括号]{id="physics.analytical-mechanics.poisson-bracket"}$\pb{q^2}{p^2}$在${q=1}$、${p=2}$处的值。
+    1858 年，亥姆霍兹（Hermann von Helmholtz）说，水里的两个直漩涡会绕着它们共同的「重心」兜圈，离重心的远近不变。可是漩涡没有重量，这里拿什么当重量？
+
+    线索在基尔霍夫（Gustav Kirchhoff）1876 年写下的方程里。不计水的黏性，它们正是正则方程，横坐标当坐标，纵坐标乘上漩涡的强度$\Gamma$当动量：
+
+    $$
+    q_1=x_1,\quad p_1=\Gamma_1y_1,\qquad q_2=x_2,\quad p_2=\Gamma_2y_2 .
+    $$
+
+    $H$只和两个漩涡的距离有关。
+
+    重心的横坐标是$\frac{ax_1+bx_2}{a+b}$，它不动。先用:term[泊松括号]{id="physics.analytical-mechanics.poisson-bracket"}找出$a$和$b$的比。
+
+    某一刻，强的漩涡在${x_1=0}$，弱的在${x_2=12}$，单位是厘米，都在$x$轴上。重心的横坐标是多少？依次填两种情形：
+
+    - 两个漩涡自转的方向相同，${\Gamma_1=3}$，${\Gamma_2=1}$。
+    - 两个漩涡自转的方向相反，${\Gamma_1=3}$，${\Gamma_2=-1}$。
   answer:
-    type: number
-    value: 8
+    type: tuple
+    value: [3, -6]
+    unit: |
+      厘米
   hints:
     - |
-      用定义${\pb{f}{g}=\frac{\partial f}{\partial q}\frac{\partial g}{\partial p}-\frac{\partial f}{\partial p}\frac{\partial g}{\partial q}}$，或者用复合函数的规则。
-    - |
-      ${\frac{\partial q^2}{\partial q}=2q}$，${\frac{\partial p^2}{\partial p}=2p}$，另外两个偏导数为零。
-    - |
-      ${\pb{q^2}{p^2}=2q\cdot2p-0=4qp}$。代入${q=1}$、${p=2}$，得 8。填 8。
-  solution: |
-    ${\pb{q^2}{p^2}=2q\cdot2p=4qp}$，在这一点等于 8。
+      重心不动，就是${\pb{ax_1+bx_2}{H}=0}$。先试${a=b=1}$，括号是不是零？
 
-    两个函数的括号还是一个函数，所以要说明在哪一点取值。
+      两个漩涡一起沿$y$方向挪，距离不变，$H$也不变。这说明$\frac{\partial H}{\partial y_1}$和$\frac{\partial H}{\partial y_2}$有什么关系？
+    - |
+      ${p_1=\Gamma_1y_1}$，所以
+
+      $$
+      \pb{x_1}{H}=\frac{\partial H}{\partial p_1}=\frac{1}{\Gamma_1}\frac{\partial H}{\partial y_1} .
+      $$
+
+      第二个漩涡也一样。$H$对$y_1$、$y_2$的偏导数大小相等，符号相反。$a$、$b$取什么比，两项正好抵消？
+    - |
+      用${\frac{\partial H}{\partial y_2}=-\frac{\partial H}{\partial y_1}}$，
+
+      $$
+      \pb{ax_1+bx_2}{H}=\Bigl(\frac{a}{\Gamma_1}-\frac{b}{\Gamma_2}\Bigr)\frac{\partial H}{\partial y_1} .
+      $$
+
+      要它总是零，${a:b=\Gamma_1:\Gamma_2}$。拿来当重量的是强度，而且带着正负号。
+
+      自转方向相同时，重心在${\frac{3\times0+1\times12}{3+1}=3}$。自转方向相反时，重心在${\frac{3\times0-1\times12}{3-1}=-6}$。
+
+      依次填 3、−6。
+  solution: |
+    拿来当重量的是强度。${\pb{ax_1+bx_2}{H}=\bigl(\frac{a}{\Gamma_1}-\frac{b}{\Gamma_2}\bigr)\frac{\partial H}{\partial y_1}}$，要它总是零，${a:b=\Gamma_1:\Gamma_2}$。
+
+    真的重量没有负的，强度却有。自转方向相同时，重心在两个漩涡之间，${x=3}$。自转方向相反时，${x=-6}$，重心跑到两个漩涡外面去了，在强的那个的另一侧。两个漩涡都绕着外面这个空点兜圈。
+
+    藤原咲平从 1921 年起做水里漩涡的实验，看到的就是互相绕圈。两个台风靠近时也会这样，如今叫藤原效应（Fujiwhara effect）。
+
+    强弱相同、自转方向相反时，${\Gamma_1+\Gamma_2=0}$，没有重心，两个漩涡就并排笔直往前走。把盘子竖着插进平静的水里，往前推一下再提出来，水面上留下的一对漩涡就是这样走的。
 
 - id: p2
   tier: easy
@@ -71,52 +110,54 @@
 - id: p3
   tier: medium
   statement: |
-    平面各向同性振子，各个量都按无量纲的数处理，
+    2017 年 10 月，夏威夷的一架望远镜发现了一个陌生的小天体，它正在离开太阳。它本来就绕着太阳转，还是从别处闯进来的？
+
+    太阳在原点，长度以日地距离为单位，质量取 1，再选好时间的单位，使${H=\frac12(p_x^2+p_y^2)-\frac1r}$。由后来定出的轨道推算，10 月 10 日前后它离太阳正好是 1。坐标轴转到方便的方向，这一刻
 
     $$
-    H=\frac12(p_x^2+p_y^2+x^2+y^2) .
+    x=0,\qquad y=1,\qquad p_x=-0.75,\qquad p_y=1.49 .
     $$
 
-    ${L_z=xp_y-yp_x}$和${A=p_xp_y+xy}$都守恒。由:term[泊松定理]{id="physics.analytical-mechanics.poisson-theorem"}，${C=\pb{L_z}{A}}$也守恒。这里按本节的定义，注意次序。
+    已知${L_z=xp_y-yp_x}$和${A_x=p_yL_z-\frac xr}$都守恒。由:term[泊松定理]{id="physics.analytical-mechanics.poisson-theorem"}，又白得一个守恒量${C=\pb{L_z}{A_x}}$。
 
-    求$C$在下面这个状态的值：
-
-    $$
-    x=1,\qquad y=0,\qquad p_x=0,\qquad p_y=2 .
-    $$
+    ${e=\sqrt{A_x^2+C^2}}$就是轨道的[离心率](lesson:physics.newtonian-mechanics.kepler-orbits#thm-conic)（eccentricity）。${e<1}$的绕着太阳转，${e>1}$的一去不回。依次填$C$和$e$，各保留三位有效数字。
   answer:
-    type: number
-    value: 3
+    type: tuple
+    value: [-0.4375, 1.2000885]
+  tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      先用乘积法则把$\pb{L_z}{A}$拆开。要用到$L_z$和两个坐标、两个动量的四个括号。
+      用乘积法则把$\pb{L_z}{A_x}$拆开。例 1 算过$L_z$和坐标、动量的括号，也算过它和只含$r$的函数的括号。
     - |
-      四个括号是
+      要用到的是
 
       $$
-      \pb{L_z}{x}=y,\quad \pb{L_z}{y}=-x,\quad \pb{L_z}{p_x}=p_y,\quad \pb{L_z}{p_y}=-p_x .
+      \pb{L_z}{p_y}=-p_x,\qquad \pb{L_z}{x}=y,\qquad \pb{L_z}{L_z}=0,\qquad \pb{L_z}{\tfrac1r}=0 .
       $$
     - |
-      用乘积法则分别算$A$的两项：
+      由乘积法则，
+
+      $$
+      C=\pb{L_z}{p_y}L_z-\frac{\pb{L_z}{x}}{r}=-p_xL_z-\frac yr .
+      $$
+
+      这一刻${L_z=0\times1.49-1\times(-0.75)=0.75}$，${r=1}$。所以
 
       $$
       \begin{aligned}
-      \pb{L_z}{p_xp_y}&=p_x\pb{L_z}{p_y}+\pb{L_z}{p_x}p_y=p_y^2-p_x^2,\\
-      \pb{L_z}{xy}&=x\pb{L_z}{y}+\pb{L_z}{x}y=y^2-x^2 .
+      A_x&=1.49\times0.75-0=1.1175,\\
+      C&=0.75\times0.75-1=-0.4375,\\
+      e&=\sqrt{1.1175^2+0.4375^2}\approx1.200 .
       \end{aligned}
       $$
 
-      所以${C=p_y^2-p_x^2+y^2-x^2}$。代入得${4-0+0-1=3}$，填 3。
+      依次填 −0.438、1.20。
   solution: |
-    由乘积法则，
+    ${C=-p_xL_z-\frac yr=-0.4375}$，${A_x=1.1175}$，所以${e\approx1.20}$。它比 1 大，这个小天体是从太阳系外面来的，走了就不再回来。
 
-    $$
-    C=\pb{L_z}{A}=p_y^2-p_x^2+y^2-x^2=(p_y^2+y^2)-(p_x^2+x^2) .
-    $$
+    它后来取名奥陌陌（ʻOumuamua），是人们认出的第一个太阳系外来客。
 
-    代入这个状态，得 3。
-
-    $C$是$y$方向的能量减去$x$方向的能量，再乘 2。两个方向互不耦合，各自的能量都守恒，所以它确实守恒。
+    $C$其实就是$A_y$。绕$z$轴转动把$A_x$转成了$A_y$，所以一个分量守恒，另一个也守恒。$(A_x,A_y)$这支箭头在它飞行的一路上都不动，只拍到轨道上的一刻，整条轨道的形状就定了。
 
 - id: p4
   tier: medium

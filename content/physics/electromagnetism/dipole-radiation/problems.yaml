@@ -1,111 +1,145 @@
 - id: p1
   tier: easy
   statement: |
-    一个振荡电偶极子，电偶极矩的振幅不变，频率从$100\,\mathrm{MHz}$提高到$300\,\mathrm{MHz}$。平均辐射功率变成原来的几倍？
+    1889 年，赫兹用麦克斯韦的理论，算自己的振荡器往外辐射多少能量。两只球相距$1.0\,\mathrm m$，电荷在两球之间来回流，每只球上电荷的振幅是$3.0\times10^{-7}\,\mathrm C$。发出的波，波长是$9.6\,\mathrm m$。刚充好电时，两只球一共只存了约$5.4\,\mathrm{mJ}$的能量。
+
+    要让它一直照开头的样子振下去，得配多少马力的机器？把它当作振荡电偶极子，求开头的平均辐射功率，保留两位有效数字。
+
+    1 马力取$736\,\mathrm W$。取${\mu_0=4\pi\times10^{-7}\,\mathrm{H/m}}$，${c=3.00\times10^8\,\mathrm{m/s}}$。
   answer:
     type: number
-    value: 3^4
-  tolerance: { rel: 5.0e-3 }
+    value: 4*pi*1e-7*(3.0e-7*1.0)^2*(2*pi*3.00e8/9.6)^4/(12*pi*3.00e8)/736
+    unit: |
+      马力
+  tolerance: { abs: 0.5 }
   hints:
     - |
-      总的平均辐射功率的式子里，哪些量变了，哪些没变？
+      电偶极矩的振幅由球上的电荷和两球的距离定。角频率由波长定。
     - |
-      ${\langle P\rangle=\frac{\mu_0p_0^2\omega^4}{12\pi c}}$。$p_0$不变，$\omega$变成 3 倍。
+      ${p_0=q_0d}$，${\omega=\frac{2\pi c}\lambda}$，代进${\langle P\rangle=\frac{\mu_0p_0^2\omega^4}{12\pi c}}$。
     - |
-      功率正比于$\omega^4$，所以变成${3^4=81}$倍。填 81。
+      ${p_0=3.0\times10^{-7}\,\mathrm{C\cdot m}}$，${\omega\approx1.963\times10^8\,\mathrm{rad/s}}$，所以
+
+      $$
+      \langle P\rangle=\frac{4\pi\times10^{-7}\times(3.0\times10^{-7})^2\times(1.963\times10^8)^4}{12\pi\times3.00\times10^8}\,\mathrm W\approx1.49\times10^4\,\mathrm W .
+      $$
+
+      除以 736，约 20 马力。填 20。
   solution: |
-    平均辐射功率是
+    电偶极矩的振幅是${p_0=q_0d=3.0\times10^{-7}\,\mathrm{C\cdot m}}$，角频率是${\omega=\frac{2\pi c}{\lambda}\approx1.963\times10^8\,\mathrm{rad/s}}$。所以
 
     $$
-    \langle P\rangle=\frac{\mu_0p_0^2\omega^4}{12\pi c} .
+    \langle P\rangle=\frac{\mu_0p_0^2\omega^4}{12\pi c}\approx1.49\times10^4\,\mathrm W ,
     $$
 
-    $p_0$不变时，它正比于$\omega^4$。频率变成 3 倍，功率变成${3^4=81}$倍。
+    约 20 马力。赫兹自己算出的是 22 马力，差别来自他把半个周期取短了一点。
 
-    频率只提高到 3 倍，功率却几乎多了两个数量级。
+    存的能量少得可怜，只够把 1 克的东西举高半米多。照开头的快慢，每半个周期要辐射掉约$2.4\times10^{-4}\,\mathrm J$，11 个半周期就去掉一半。
+
+    所以他的火花每跳一次，电荷只来回荡不多的几下就停了。导线的电阻再小也没有用，能量是被波带走的。
 
 - id: p2
   tier: easy
   statement: |
-    下面关于大小远小于波长的振荡电偶极子的说法哪些对？
+    几根短天线在真空里发射波长$300\,\mathrm m$的中波。每根天线只有几十厘米长，电流沿天线处处相同，频率都一样。下面的说法哪些对？
   answer:
     type: choice
     multiple: true
     options:
       - |
-        沿偶极子的轴线方向没有辐射
+        在辐射区里，离天线的距离加倍，电场的振幅就只剩$\frac14$
       - |
-        辐射区的电场按$\frac1r$减小
+        离天线同样远，偏离轴线$30^\circ$的方向上，单位面积收到的平均功率是赤道面上的一半
       - |
-        辐射区里电场和磁场（magnetic field）互相垂直，相位相同
+        把一根天线从正中间对折，让两半紧挨着，通进去的电流不变。它的辐射功率就变成原来的$\frac14$
       - |
-        电偶极矩的振幅不变时，辐射功率正比于频率的平方
+        两根一样的天线紧挨着并排放，通同样大小、步调一致的电流。它们一共辐射的功率是单独一根的 4 倍
       - |
-        近区的电场主要是按$\frac1r$减小的辐射场
-    value: [1, 2, 3]
+        从离天线$4\,\mathrm m$处走到$8\,\mathrm m$处，方向不变，电场的振幅减到约$\frac18$
+    value: [4, 5]
   hints:
     - |
-      A、B、C 看辐射区的场的式子。D 看总功率的式子。E 想一想几何图像里的动画，靠近偶极子的地方是哪一部分大。
+      A、E 先分清在辐射区还是在近区。B 看功率怎样随角度变。C、D 先想合起来的电偶极矩是多少。
     - |
-      辐射区的电场正比于$\frac{\sin\theta}{r}$，${\vb B=\frac{E_\theta}{c}\,\uv\psi}$。$\langle P\rangle$正比于$p_0^2\omega^4$。近区里，按$\frac1{r^3}$变的项最大。
-    - |
-      A 对：轴线上${\sin\theta=0}$。B 对：电场正比于$\frac1r$。C 对：两者一个沿$\uv\theta$，一个沿$\uv\psi$，又带着同一个余弦。
+      辐射区的电场正比于$\frac{\sin\theta}r$，功率正比于它的平方。总功率正比于$p_0^2$。
 
-      D 错：是四次方。E 错：近区里最大的，是按$\frac1{r^3}$变的静电偶极子的场。所以选 A、B、C。
+      C：对折以后，电流在一半里往上流，在另一半里往哪边流？
+
+      E：$8\,\mathrm m$和$\frac{\lambda}{2\pi}$比，差多少？近区的电场就是静电偶极子的电场。
+    - |
+      A 错：电场正比于$\frac1r$，剩一半。B 错：${\sin^230^\circ=\frac14}$，是四分之一。
+
+      C 错：两半的电流方向相反，电偶极矩互相抵消，几乎不辐射。D 对：$p_0$加倍，功率变成${2^2=4}$倍。
+
+      E 对：$\frac{\lambda}{2\pi}$约是$48\,\mathrm m$，两处都还在近区里，电场按$\frac1{r^3}$减小。所以选 D、E。
   solution: |
-    选 A、B、C。
+    选 D、E。
 
-    A 对：${\sin\theta=0}$的方向上，辐射场为零。B 对：$E$正比于$\frac{\sin\theta}{r}$。C 对：${\vb B=\frac{E_\theta}{c}\,\uv\psi}$，和$\vb E$垂直，同时达到最大。
+    A 错：辐射区的电场正比于$\frac1r$，距离加倍，振幅剩一半。单位面积收到的功率正比于它的平方，才剩$\frac14$。
 
-    D 错：$p_0$不变时，功率正比于$\omega^4$。电流的振幅不变时，才正比于$\omega^2$。
+    B 错：单位面积的平均功率正比于$\sin^2\theta$，${\sin^230^\circ=\frac14}$，是赤道面上的四分之一。
 
-    E 错：近区里，按$\frac1{r^3}$变的准静态项最大，它就是静电偶极子的场。
+    C 错：对折以后，电流在一半里往上，在另一半里往下。两半的电偶极矩互相抵消，几乎没有辐射。长度减半只剩$\frac14$，那是截短，不是对折。
+
+    D 对：两根天线合成一个电偶极子，$p_0$加倍，场处处加倍，功率变成 4 倍。能量没有凭空多出来。每根天线都处在另一根的场里，要多费一倍的力才推得动自己的电流，两个电源各付了原来的 2 倍。
+
+    E 对：$\frac\lambda{2\pi}$约是$48\,\mathrm m$，这两处离天线近得多，都在近区。这里的电场就是静电偶极子的电场，按$\frac1{r^3}$减小，距离加倍就剩约$\frac18$。同一根天线，近处的场退得快，远处的退得慢，所以传到远方的只有辐射场。
 
 - id: p3
   tier: medium
   statement: |
-    一根长$1.0\,\mathrm m$的天线，频率$30\,\mathrm{MHz}$，电流沿天线处处相同。要平均辐射$1.0\,\mathrm{kW}$，电流的振幅要多大？
+    1899 年，瑞利看星光穿过大气剩下多少，去估计空气里有多少分子。他用的是布格（Pierre Bouguer）的数据：头顶的星光穿过整个大气，强度剩$80\%$。整个大气折成地面的密度，厚$8.3\,\mathrm{km}$。
 
-    以$\mathrm A$为单位，保留三位有效数字。取${\mu_0=4\pi\times10^{-7}\,\mathrm{H/m}}$，${c=3.00\times10^8\,\mathrm{m/s}}$。
+    设少掉的光全是空气分子散射走的，单位体积里有$N$个分子。光的电场振幅是$E_0$时，每个分子的电偶极矩振幅是${p_0=\frac{2\varepsilon_0(n-1)E_0}{N}}$，$n$是空气的折射率（refractive index），这里当已知。
+
+    走过距离$z$，强度变成原来的$e^{-N\sigma z}$倍，$\sigma$是一个分子散射的平均功率除以光的强度。照瑞利的取法，波长是$600\,\mathrm{nm}$，${n-1=3.0\times10^{-4}}$。求$N$，以$10^{24}\,\mathrm{m^{-3}}$为单位，保留三位有效数字。
   answer:
     type: number
-    value: sqrt(2*1.0e3/(4*pi*1e-7*1.0^2*(2*pi*30e6)^2/(6*pi*3.00e8)))
+    value: 32*pi^3*(3.0e-4)^2*8.3e3/(3*(600e-9)^4*ln(1/0.80))/1e24
     unit: |
-      $\mathrm A$
+      $10^{24}\,\mathrm{m^{-3}}$
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      先看波长和天线谁长，再想功率和电流的振幅靠哪个量联系起来。
+      先用星光剩下的比例求出$N\sigma$。再从一个分子的辐射功率求$\sigma$，看里面怎样含有$N$。
     - |
-      ${\langle P\rangle=\frac12R_{\mathrm{rad}}I_0^2}$，${R_{\mathrm{rad}}=\frac{\mu_0d^2\omega^2}{6\pi c}}$。先算$R_{\mathrm{rad}}$，再解出$I_0$。
+      ${N\sigma z=\ln\frac1{0.80}}$。光的强度是$\frac12\varepsilon_0cE_0^2$，分子散射的平均功率是$\frac{\mu_0p_0^2\omega^4}{12\pi c}$。
+
+      两者相除，代入$p_0$，$E_0$就消掉了。再用${\mu_0\varepsilon_0=\frac1{c^2}}$和${\frac\omega c=\frac{2\pi}\lambda}$化简。
     - |
-      辐射电阻是
+      一个分子的$\sigma$是
 
       $$
-      R_{\mathrm{rad}}=\frac{4\pi\times10^{-7}\times1.0^2\times(2\pi\times3.0\times10^7)^2}{6\pi\times3.00\times10^8}\,\Omega\approx7.896\,\Omega .
+      \sigma=\frac{\mu_0p_0^2\omega^4}{12\pi c}\cdot\frac{2}{\varepsilon_0cE_0^2}=\frac{2(n-1)^2\omega^4}{3\pi c^4N^2}=\frac{32\pi^3(n-1)^2}{3N^2\lambda^4} .
+      $$
+
+      星光给出
+
+      $$
+      N\sigma=\frac{\ln1.25}{8.3\times10^3\,\mathrm m}\approx2.688\times10^{-5}\,\mathrm{m^{-1}} .
       $$
 
       所以
 
       $$
-      I_0=\sqrt{\frac{2\times1.0\times10^3}{7.896}}\,\mathrm A\approx15.9\,\mathrm A .
+      N=\frac{32\pi^3(n-1)^2}{3\lambda^4}\cdot\frac{1}{N\sigma}\approx8.54\times10^{24}\,\mathrm{m^{-3}} .
       $$
 
-      填 15.9。
+      填 8.54。
   solution: |
-    波长是$10\,\mathrm m$，比天线长得多，可以按振荡电偶极子算。辐射电阻是
+    分子散射的平均功率是$\frac{\mu_0p_0^2\omega^4}{12\pi c}$，光的强度是$\frac12\varepsilon_0cE_0^2$。相除，代入$p_0$，用${\mu_0\varepsilon_0=\frac1{c^2}}$和${\omega=\frac{2\pi c}\lambda}$，得
 
     $$
-    R_{\mathrm{rad}}=\frac{\mu_0d^2\omega^2}{6\pi c}\approx7.896\,\Omega .
+    \sigma=\frac{32\pi^3(n-1)^2}{3N^2\lambda^4},\qquad N\sigma=\frac{32\pi^3(n-1)^2}{3N\lambda^4} .
     $$
 
-    由${\langle P\rangle=\frac12R_{\mathrm{rad}}I_0^2}$，
+    星光剩$80\%$，说明${N\sigma\times8.3\times10^3\,\mathrm m=\ln1.25}$，${N\sigma\approx2.688\times10^{-5}\,\mathrm{m^{-1}}}$。所以${N\approx8.54\times10^{24}\,\mathrm{m^{-3}}}$，一立方厘米里有八百多亿亿个分子。
 
-    $$
-    I_0=\sqrt{\frac{2\langle P\rangle}{R_{\mathrm{rad}}}}\approx15.9\,\mathrm A .
-    $$
+    空气里还有灰尘和水汽，它们也挡掉一部分光。分子挡掉的其实更少，真正的$N$还要大些。所以瑞利把这样得到的数当作下限。麦克斯韦早先估的是$1.9\times10^{25}\,\mathrm{m^{-3}}$，瑞利说，真正的数不会比它小很多。
 
-    辐射电阻小，要辐射一千瓦，就得通十几安的电流。
+    今天知道，地面附近约是$2.5\times10^{25}\,\mathrm{m^{-3}}$，约是这里算出的三倍。只看星光变暗多少，数量级就对了。
+
+    直觉容易弄反的一点是，折射率一定时，分子越少，空气反而越浑，因为$N\sigma$和$N$成反比。假如空气是连成一片的，相当于$N$无穷大，光一点也不散射，白天的天空也是黑的。
 
 - id: p4
   tier: medium

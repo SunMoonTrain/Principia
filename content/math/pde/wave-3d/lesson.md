@@ -109,7 +109,7 @@ $\vb r$也在平面上，和$\vb r'$相距$d$。直线上高$z$处的点，离$\
 
 要是声音只能在一个平面里传，拍手声就不会干脆地结束。它一样突然地到来，过后空气的压强却不马上恢复平常，要慢慢地变回去。
 
-电磁学[推迟势](lesson:physics.electromagnetism.retarded-potentials)一节例 1 里，突然接通的长直导线就是这样。前沿过后，磁场并不马上变成恒定电流的磁场。那一节第 8 题也说，长直导线相当于二维的问题。
+电磁学[推迟势](lesson:physics.electromagnetism.retarded-potentials)一节例 1 里，突然接通的长直导线就是这样。前沿过后，磁场并不马上变成恒定电流的磁场。
 
 换一个角度，从方程也看得出两者的差别。三维球对称时，${\Delta u=\frac1r(ru)_{rr}}$。乘上$r$，就化成一维的:term[波动方程]{id="math.pde.wave-equation"}，$ru$里向外的部分形状不变地传。
 

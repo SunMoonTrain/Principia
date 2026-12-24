@@ -73,17 +73,6 @@ function total(d: Dist): Frac {
 function expect(d: Dist, g: (x: Frac) => Frac = (x) => x): Frac {
   return d.reduce((s, [x, p]) => s.add(g(x).mul(p)), ZERO);
 }
-/** Y = g(X) 的分布：按 g 的取值把概率合并（不用 E(g(X)) 的定理，直接写出 Y 的分布列）。 */
-function pushForward(d: Dist, g: (x: Frac) => Frac): Dist {
-  const m = new Map<string, [Frac, Frac]>();
-  for (const [x, p] of d) {
-    const y = g(x);
-    const k = y.toString();
-    const cur = m.get(k);
-    m.set(k, cur ? [y, cur[1].add(p)] : [y, p]);
-  }
-  return [...m.values()];
-}
 const prob = (d: Dist, pred: (x: Frac) => boolean): Frac => d.reduce((s, [x, p]) => (pred(x) ? s.add(p) : s), ZERO);
 
 /** 固定种子的伪随机数（mulberry32），结果可以重跑。 */
@@ -106,21 +95,31 @@ function randomDist(r: () => number, nonneg = false): Dist {
   return ws.map((w) => [F(nonneg ? Math.floor(r() * 10) : Math.floor(r() * 19) - 9), F(w, W)] as [Frac, Frac]);
 }
 
-// ---- p1：X 取 −3, 1, 5，概率 0.25, 0.35, 0.4 ----
+// ---- p1：格朗特的表，各段死去的人算在段的正中间；新生儿平均活几岁、16 岁的人平均还能活几年 ----
 
-function p1Value(): { ex: Frac; ex2: Frac; ex2ByY: Frac } {
-  const d: Dist = [
-    [F(-3), F(25, 100)],
-    [F(1), F(35, 100)],
-    [F(5), F(40, 100)],
-  ];
-  if (!total(d).eq(ONE)) throw new Error('p1 概率和不是 1');
-  const ex = expect(d);
-  const ex2 = expect(d, (x) => x.mul(x));
-  // 另照定义写出 Y = X^2 的分布列（取值 9、1、25），再求 E(Y)
-  const ex2ByY = expect(pushForward(d, (x) => x.mul(x)));
-  if (!ex2.eq(ex2ByY)) throw new Error('p1 两种算法的 E(X^2) 不一致');
-  return { ex, ex2, ex2ByY };
+function p1Value(): { newborn: Frac; at16: Frac } {
+  const ages = [0, 6, 16, 26, 36, 46, 56, 66, 76, 86];
+  const deaths = [36, 24, 15, 9, 6, 4, 3, 2, 1];
+  // 甲：从某个岁数起，写出「还能活的年数」的分布列（段的正中间减去起点），照定义求期望
+  const byDist = (from: number): Frac => {
+    const i0 = ages.indexOf(from);
+    const alive = deaths.slice(i0).reduce((a, b) => a + b, 0);
+    const d: Dist = deaths.slice(i0).map((n, j) => [F(ages[i0 + j] + ages[i0 + j + 1], 2).sub(F(from)), F(n, alive)]);
+    if (!total(d).eq(ONE)) throw new Error('p1 概率和不是 1');
+    return expect(d);
+  };
+  // 乙：不用各段的正中间，数活着的人。段内死亡算在正中间，总的人年等于各段两端活着的人数的平均乘段长，再除以起点处活着的人数
+  const bySurvivors = (from: number): Frac => {
+    const alive = [100];
+    for (const n of deaths) alive.push(alive[alive.length - 1] - n);
+    if (alive[alive.length - 1] !== 0) throw new Error('p1 最后还有人活着');
+    const i0 = ages.indexOf(from);
+    let years = ZERO;
+    for (let i = i0; i < deaths.length; i++) years = years.add(F((alive[i] + alive[i + 1]) * (ages[i + 1] - ages[i]), 2));
+    return years.div(F(alive[i0]));
+  };
+  for (const from of [0, 16]) if (!byDist(from).eq(bySurvivors(from))) throw new Error(`p1 从 ${from} 岁起，两种算法不一致`);
+  return { newborn: byDist(0), at16: byDist(16) };
 }
 
 // ---- p2：设 X 有期望，五句话哪些一定成立 ----
@@ -278,8 +277,8 @@ export const verification: Verification = {
   lesson: 'math.probability.expectation',
   notes: {
     p1:
-      '照定义 Σx_k p_k、Σx_k^2 p_k（有理数精确）：E(X) = −0.75 + 0.35 + 2 = 8/5，E(X^2) = 2.25 + 0.35 + 10 = 63/5；' +
-      '另把 Y = X^2 的分布列（9、1、25）写出来再求 E(Y)，两种一致。',
+      '甲：各段死去的人算在段的正中间，写出还能活的年数的分布列，照定义求期望（有理数精确），得 1822/100、810/40；' +
+      '乙：不用正中间，由各岁数还活着的人数 100、64、40、25、16、10、6、3、1、0，按两端人数的平均乘段长累加人年，再除以起点的人数，两种一致。',
     p2:
       'A、B 证明（A：a ≤ x_k ≤ b 乘 p_k 再加；B：非负项之和为 0 则每项为 0）后，在固定种子的 20000 个随机有限分布上检验，A 另加一例无穷取值 x_k = 1 − 1/k、p_k = 2^(−k)，' +
       'B 检验逆否（非负、P(X=0) < 1 ⇒ E(X) > 0），都没有反例。C 反例 P(X = 2^k) = 3·4^(−k)：E(X) = 3，X^2 每项都是 3、部分和 3K 发散。' +
@@ -295,7 +294,7 @@ export const verification: Verification = {
     const r3 = p3Value();
     const r4 = p4Value();
     return {
-      p1: { type: 'tuple', value: [r1.ex.toNumber(), r1.ex2.toNumber()] },
+      p1: { type: 'tuple', value: [r1.newborn.toNumber(), r1.at16.toNumber()] },
       p2: { type: 'choice', value: r2.flatMap((o, i) => (o.holds ? [i + 1] : [])) },
       p3: { type: 'number', value: r3.value.toNumber() },
       p4: { type: 'number', value: r4.value.toNumber() },
@@ -305,7 +304,7 @@ export const verification: Verification = {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const r1 = p1Value();
-  console.log(`p1 E(X) = ${r1.ex}，E(X^2) = ${r1.ex2}（Y = X^2 的分布列求得 ${r1.ex2ByY}）`);
+  console.log(`p1 新生儿平均活 ${r1.newborn.toNumber()} 岁，16 岁的人平均还能活 ${r1.at16.toNumber()} 年（两种算法一致）`);
   for (const o of p2Check()) console.log(`p2 ${o.label}：${o.holds ? '成立' : '不一定成立'}；${o.why}`);
   const r3 = p3Value();
   console.log(`p3 闭式 ${r3.value}，150 项部分和 ${r3.partial.toNumber()}，余项 ${r3.tail.toExponential(2)}；模拟 ${r3.mc.toFixed(5)} ± ${r3.mcSe.toFixed(5)}`);

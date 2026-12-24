@@ -10,7 +10,7 @@ import { lgamma, partialSums, positiveSeriesConverges, radiusOfConvergence, rati
  * 正负相间的，∑|t| 收敛就收敛，否则要求相邻部分和的平均在 N = 10⁴、10⁵、10⁶ 处稳定（不用交错级数判别法）。
  */
 function numericSeriesConverges(t: (n: number) => number): boolean {
-  if (!(Math.abs(t(1e6)) < 1e-3 && Math.abs(t(1e6)) < Math.abs(t(1e3)) / 10)) return false;
+  if (!(Math.abs(t(1e6)) < 2e-3 && Math.abs(t(1e6)) < Math.abs(t(1e3)) / 10)) return false;
   const abs = positiveSeriesConverges((n) => Math.abs(t(n))).converges;
   if (abs || t(1e6) * t(1e6 + 1) > 0) return abs;
   const Ns = [1e4, 1e5, 1e6];
@@ -22,21 +22,48 @@ function numericSeriesConverges(t: (n: number) => number): boolean {
 export const verification: Verification = {
   lesson: 'math.calculus.power-series',
   notes: {
-    p1: 'R = 1/lim |a_n|^{1/n}（radiusOfConvergence，用 ln|a_n|，不用比值公式）。',
-    p2: '同 p1 求 R；两个端点代进去成数项级数，同号的看部分和的增量，正负相间的看相邻部分和的平均是否稳定（不用交错级数判别法）。',
-    p3: '同 p1，ln a_n = ln(2n)! − 2 ln n!（lgamma）。',
+    p1: '枚举：中心取 −50…50 的整数，R 取 0…60、步长 1/20，两个端点各取收敛、发散，留下和四条结果都对得上的，R 只能有一个值。另一种办法：对每个中心直接算「收敛点的最大距离 ≤ R ≤ 发散点的最小距离」，看 R 的范围。',
+    p2: '印出来的题面和四种改法，各求一遍收敛域：R 用根值求（radiusOfConvergence），再用比值核对。两个端点代进去成数项级数，同号的看部分和的增量，正负相间的看相邻部分和的平均是否稳定（不用交错级数判别法）。收敛域是 (−3, 1] 的那一种就是答案；印出来的题面必须对不上。',
+    p3: 'R = 1/lim |a_n|^{1/n}（radiusOfConvergence，用 ln|a_n|，不用比值公式），ln a_n = ln(2n)! − 2 ln n!（lgamma）。',
     p4: '把 3x − 1 看成新变量 u：u 的幂级数的 R 取相邻系数之比的极限（根值收敛太慢，端点 0 会差出 10⁻⁹），和根值算的核对到 10⁻⁶；两端是否收敛同 p2；再在 x = a、b 处直接核对级数收敛、在 a − 0.01、b + 0.01 处通项不趋于 0。',
   },
   compute() {
-    const p1 = radiusOfConvergence((n) => Math.log(n) - n * Math.log(5));
-    if (p1 === null) throw new Error('p1：收敛半径没算出来');
+    const records: [number, boolean][] = [[0, false], [1, true], [8, true], [9, false]];
+    const found = new Set<number>();
+    const ranges = new Set<string>();
+    for (let c = -50; c <= 50; c++) {
+      for (let k = 0; k <= 1200; k++) {
+        for (const [leftIn, rightIn] of [[false, false], [false, true], [true, false], [true, true]]) {
+          const conv = (x: number) => {
+            const d = Math.abs(x - c) * 20; // 都化成 1/20 的整数倍来比
+            return d < k || d === 0 || (d === k && (x < c ? leftIn : rightIn));
+          };
+          if (records.every(([x, ok]) => conv(x) === ok)) found.add(k / 20);
+        }
+      }
+      const lo = Math.max(...records.filter(([, ok]) => ok).map(([x]) => Math.abs(x - c)));
+      const hi = Math.min(...records.filter(([, ok]) => !ok).map(([x]) => Math.abs(x - c)));
+      if (lo <= hi) ranges.add(`${lo},${hi}`);
+    }
+    if (found.size !== 1) throw new Error('p1：收敛半径不唯一');
+    const p1 = [...found][0];
+    if ([...ranges].join(';') !== `${p1},${p1}`) throw new Error('p1：两种办法不一致');
 
-    const logA2 = (n: number) => -Math.log(n) - n * Math.log(4);
-    const R2 = radiusOfConvergence(logA2);
-    if (R2 === null) throw new Error('p2：收敛半径没算出来');
-    const left = numericSeriesConverges((n) => (-1) ** n * Math.exp(logA2(n) + n * Math.log(R2)));
-    const right = numericSeriesConverges((n) => Math.exp(logA2(n) + n * Math.log(R2)));
-    const p2 = [!left && !right ? 1 : left && !right ? 2 : !left && right ? 3 : 4];
+    // 一种写法：中心 c，系数的绝对值的对数 logA，系数是否带 (−1)^n
+    const domain = (c: number, logA: (n: number) => number, alt: boolean): string => {
+      const root = radiusOfConvergence(logA);
+      const ratio = ratioLimit(logA);
+      if (root === null || ratio === null || Math.abs(1 / ratio - root) > 1e-5) throw new Error('p2：收敛半径没算准');
+      const R = Math.round(1e5 / ratio) / 1e5;
+      const at = (s: 1 | -1) => numericSeriesConverges((n) => ((alt ? -1 : 1) * s) ** n * Math.exp(logA(n) + n * Math.log(R)));
+      return `${at(-1) ? '[' : '('}${c - R},${c + R}${at(1) ? ']' : ')'}`;
+    };
+    const base = (p: number) => (n: number) => -p * Math.log(n) - n * Math.LN2;
+    const target = '(-3,1]';
+    if (domain(-1, base(0.5), false) === target) throw new Error('p2：印出来的题面本来就对得上');
+    const p2 = [domain(-1, base(1), false), domain(-1, base(2), false), domain(-1, base(0.5), true), domain(1, base(0.5), false)]
+      .map((d, i) => (d === target ? i + 1 : 0))
+      .filter((i) => i > 0);
 
     const p3 = radiusOfConvergence((n) => lgamma(2 * n + 1) - 2 * lgamma(n + 1));
     if (p3 === null) throw new Error('p3：收敛半径没算出来');

@@ -186,7 +186,8 @@ export const verification: Verification = {
   lesson: 'math.pde.spherical-harmonics',
   notes: {
     p1:
-      '先由罗德里格斯公式求 P_3^1，在 200 个角上和题面给的 (3/2)sinθ(5cos²θ − 1) 核对；Y_3^{-1}(π/2, π) 分别用讲解的定义（先算 Y_3^1，再 Y_3^{-1} = −共轭）和直角坐标的显式公式（点 (−1, 0, 0)）算，两者相差 < 10⁻¹⁴，虚部 < 10⁻¹⁵。',
+      '（1）办法一：讲解的定义（罗德里格斯公式）算 Y_2^0，在 0° 到 90° 的北纬上二分求零点；办法二：直角坐标的显式公式算 r²Y_2^0，沿经线每 0.001° 找绝对值最小的地方，两者相差 < 0.001°；再核对这一圈上 72 个经度都是零。' +
+      '（2）北纬 34° 处，两套办法各算五个 |Y_2^m|，相差 < 10⁻¹²，最大的是 m = ±1；把纬度换成 33.5°、34.5° 也一样。另核对解答里的 0.020、0.358、0.265，十八分之一，往北约 140 千米；忘了换成余纬时的 54.7；震中（南纬 38.1°）离南半球那条纬线约三度，那里 |Y_2^0| 约是 |Y_2^1| 的八分之一。',
     p2:
       'A：球面上随机 500 个点，|conj(Y_5^{-3}) + Y_5^3| < 10⁻¹²，而 |Y_5^3| 最大约 0.43（不是空话）（对）。' +
       'B 反例：θ = π/4、φ = π/2 处 Y_2^1 + Y_2^{-1} 的虚部约 −0.77，实部 0（错）。' +
@@ -222,16 +223,56 @@ export const verification: Verification = {
     }
 
     // ---------------- p1 ----------------
-    for (let k = 0; k <= 200; k++) {
-      const th = (Math.PI * k) / 200;
-      const given = 1.5 * Math.sin(th) * (5 * Math.cos(th) ** 2 - 1);
-      check(Math.abs(assocLegendre(3, 1, Math.cos(th), Math.sin(th)) - given) < 1e-12, 'p1 题面的 P_3^1');
+    const deg = Math.PI / 180;
+    // （1）办法一：定义，二分。南北对称，只看北半球
+    let loLat = 0;
+    let hiLat = 90;
+    for (let k = 0; k < 60; k++) {
+      const mid = (loLat + hiLat) / 2;
+      if (Y1(2, 0, (90 - mid) * deg, 0.3)[0] < 0) loLat = mid;
+      else hiLat = mid;
     }
-    const p1a = Y1(3, -1, Math.PI / 2, Math.PI);
-    const p1b = solid(3, -1, [-1, 0, 0]);
-    check(abs(add(p1a, scale(-1, p1b))) < 1e-14, 'p1 两种办法');
-    check(Math.abs(p1b[1]) < 1e-15, 'p1 虚部');
-    const p1 = p1b[0];
+    const latA = loLat;
+    // 办法二：直角坐标的显式公式，沿一条经线逐点找
+    let latB = 0;
+    let least = Infinity;
+    let signChanges = 0;
+    let prevSign = Math.sign(solid(2, 0, onSphere(90 * deg, 1.1))[0]);
+    for (let k = 0; k <= 90_000; k++) {
+      const v = solid(2, 0, onSphere((90 - k / 1000) * deg, 1.1))[0];
+      if (Math.abs(v) < least) {
+        least = Math.abs(v);
+        latB = k / 1000;
+      }
+      if (Math.sign(v) !== prevSign) signChanges += 1;
+      prevSign = Math.sign(v);
+    }
+    check(signChanges === 1, 'p1 北半球只有一圈');
+    check(Math.abs(latA - latB) < 1e-3, `p1 两种办法 ${latA}、${latB}`);
+    for (let k = 0; k < 72; k++) check(abs(solid(2, 0, onSphere((90 - latA) * deg, k * 5 * deg))) < 1e-12, 'p1 整圈都是零');
+    // （2）洛杉矶处五份的大小
+    let kBest = -1;
+    for (const lat of [33.5, 34.5, 34]) {
+      const th = (90 - lat) * deg;
+      const ph = -118.4 * deg;
+      const size = [-2, -1, 0, 1, 2].map((m) => {
+        const v = abs(Y1(2, m, th, ph));
+        check(Math.abs(v - abs(solid(2, m, onSphere(th, ph)))) < 1e-12, 'p1 两套办法的 |Y_2^m|');
+        return v;
+      });
+      check(Math.abs(size[1] - size[3]) < 1e-14 && Math.abs(size[0] - size[4]) < 1e-14, 'p1 正负 m 一样大');
+      kBest = size[3] > size[4] && size[3] > size[2] ? 1 : 2;
+      check(kBest === 1, `p1 北纬 ${lat} 处最大的不是 ±1`);
+      if (lat === 34) {
+        check(Math.abs(size[2] - 0.02) < 5e-4 && Math.abs(size[3] - 0.358) < 5e-4 && Math.abs(size[4] - 0.265) < 6e-4, 'p1 解答里的数');
+        check(Math.round(size[3] / size[2]) === 18, 'p1 十八分之一');
+      }
+    }
+    check(Math.abs((latA - 34) * 111.2 - 140) < 2, 'p1 往北的路程');
+    check(Math.abs(90 - latA - 54.7) < 0.05, 'p1 忘了换成余纬');
+    const quake = [0, 1].map((m) => abs(solid(2, m, onSphere((90 + 38.143) * deg, -73.4 * deg))));
+    check(Math.round(quake[1] / quake[0]) === 8 && Math.abs(38.143 - latA - 3) < 0.2, `p1 震中处 ${quake}`);
+    const p1 = [latA, kBest];
 
     // ---------------- p2 ----------------
     // A
@@ -433,13 +474,13 @@ export const verification: Verification = {
     check(Math.abs(rich - p4) < 1e-6, `p4 一、二：${rich}、${p4}`);
 
     console.log(
-      `  （核对：p1 两种办法 ${p1a[0].toPrecision(12)}、${p1b[0].toPrecision(12)}；p2 A 最大差 ${maxA.toExponential(1)}（|Y_5^3| 最大 ${maxY53.toPrecision(3)}），B 虚部 ${vB[1].toPrecision(4)}，` +
+      `  （核对：p1 两种办法 ${latA.toFixed(6)}、${latB.toFixed(3)}；p2 A 最大差 ${maxA.toExponential(1)}（|Y_5^3| 最大 ${maxY53.toPrecision(3)}），B 虚部 ${vB[1].toPrecision(4)}，` +
         `C ${cVals.map((v) => v.toPrecision(13)).join('、')}，D 残差 ${resD.toExponential(1)}，E 平均 ${meanE.toPrecision(8)}、剩余 ${restE.toPrecision(8)}；` +
         `p3 数值 ${c20.map((c) => c[0].toPrecision(12)).join('、')}、代数 ${alg.toPrecision(12)}；p4 系数 ${s4[0].toPrecision(12)}、一维差分 ${seq.map((v) => v.toPrecision(9)).join('、')} → ${rich.toPrecision(10)}）`,
     );
 
     return {
-      p1: { type: 'number', value: p1 },
+      p1: { type: 'tuple', value: p1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: p3 },
       p4: { type: 'number', value: p4 },

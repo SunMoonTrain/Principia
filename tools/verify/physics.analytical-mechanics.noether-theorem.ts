@@ -1,6 +1,6 @@
 // 独立验算 physics.analytical-mechanics.noether-theorem 的 p1–p4（简单题、中等题）。
-// 拉格朗日量由质点的直角坐标数值地算出；生成元由变换族对 s 数值求导得到；
-// 对称性直接看 L(Q(q, s), Q̇) 在随机状态上变不变；守恒量积分一段运动核对；再和手推的结果核对。
+// 拉格朗日量由质点的直角坐标数值地算出；守恒量积分一段运动核对；
+// 引力场的对称性看力和力矩在随机点上是不是处处为零；再和手推的结果核对。
 // 单独运行：npx tsx tools/verify/physics.analytical-mechanics.noether-theorem.ts
 
 import { fileURLToPath } from 'node:url';
@@ -9,10 +9,9 @@ import {
   agree,
   bisect,
   chosen,
-  derivative,
   gradient,
   integrateTo,
-  jacobian,
+  integrateUntil,
   lagrangian,
   random,
   systemDerivative,
@@ -27,50 +26,78 @@ const rnd = random(1918);
 const momenta = (sys: System, q: Vec, qd: Vec, t: number): Vec =>
   gradient((v) => lagrangian(sys, q, v, t), qd);
 
-/** 变换族 Q(q, s) 下拉格朗日量变不变：在几个随机状态、几个 s 上比较 L(Q, Q̇) 和 L(q, q̇)。Q̇ = (∂Q/∂q) q̇。 */
-function isSymmetry(sys: System, family: (q: Vec, s: number) => Vec): boolean {
-  return Array.from({ length: 4 }, () => {
-    const q = [2 * rnd() - 1, 2 * rnd() - 1];
-    const qd = [2 * rnd() - 1, 2 * rnd() - 1];
-    return [0.3, -0.8].every((s) => {
-      const J = jacobian((x) => family(x, s), q);
-      const Qd = J.map((row) => row.reduce((acc, a, k) => acc + a * qd[k], 0));
-      return Math.abs(lagrangian(sys, family(q, s), Qd, 0) - lagrangian(sys, q, qd, 0)) < 1e-8;
-    });
-  }).every(Boolean);
-}
+/** 一圈均匀的物质（半径 a、高度 h）的引力势，用 400 个点代替，离得不近时和真的圆环相差可以忽略。 */
+const ring =
+  (a: number, h: number) =>
+  ([x, y, z]: Vec): number => {
+    let s = 0;
+    for (let i = 0; i < 400; i++) {
+      const t = (2 * Math.PI * i) / 400;
+      s -= 1 / Math.hypot(x - a * Math.cos(t), y - a * Math.sin(t), z - h);
+    }
+    return s / 400;
+  };
 
 export const verification: Verification = {
   lesson: 'physics.analytical-mechanics.noether-theorem',
   notes: {
-    p1: '生成元由转动族对 s 数值求导，p 由 L 对 q̇ 数值求导，I = p·K；再用 m(xẏ − yẋ) 核对。',
-    p2: '四个变换族各自作用在随机状态上，比较变换前后的 L（含 Q̇ = (∂Q/∂q) q̇），只有转动不改变 L。',
+    p1: '空气当作地球表面上的质点，用纬度和经度作坐标，从回归线随地面转的状态出发，由一个只依赖纬度的势能推向赤道，积分到赤道，量它一天比地面落后多少；赤道周长由 2083/(1 − 0.917) 定；和 2083·1.917 核对。',
+    p2: '平板取 V = |z|，圆柱取 ln ρ，球取 −1/r，圆锥用 12 圈越往上越小的圆环，轮胎用一圈圆环。在随机点上数值求力和力矩：L_z 的变化率要处处为零，p_x、p_z、L_x 的变化率都要有不为零的地方；再对圆锥、轮胎各积分一段运动核对。',
     p3: '随便取一个只依赖 ρ 和 φ − kz 的势能，积分一段运动确认 p_φ + p_z/k 守恒（L_z、p_z 各自在变）；再由守恒量对 ż 二分求解。',
     p4: '质点 (x, y)、V = (x² + 4y²)/2，按达朗贝尔原理积分到 t = π/4，算 xẏ − yẋ。',
   },
   compute() {
-    // p1：m = 2 的平面自由质点，(1, 2)、速度 (3, −1)
-    const free: System = { masses: [2], positions: ([x, y]) => [[x, y]] };
-    const rotate = ([x, y]: Vec, s: number): Vec => [x * Math.cos(s) - y * Math.sin(s), x * Math.sin(s) + y * Math.cos(s)];
-    const q1 = [1, 2];
-    const qd1 = [3, -1];
-    const K = [0, 1].map((k) => derivative((s) => rotate(q1, s)[k], 0));
-    const p = momenta(free, q1, qd1, 0);
-    const I1 = p[0] * K[0] + p[1] * K[1];
-    const p1 = agree(I1, 2 * (q1[0] * qd1[1] - q1[1] * qd1[0]), 'p1 I 与 L_z');
-
-    // p2：平面各向同性振子，k = 1.3
-    const osc: System = {
+    // p1：q = (纬度, 经度)，地球半径取 1，一天取 1
+    const Omega = 2 * Math.PI;
+    const earth: System = {
       masses: [1],
-      positions: ([x, y]) => [[x, y]],
-      potential: ([x, y]) => 0.5 * 1.3 * (x * x + y * y),
+      positions: ([lat, lon]) => [[Math.cos(lat) * Math.cos(lon), Math.cos(lat) * Math.sin(lon), Math.sin(lat)]],
+      potential: ([lat]) => 30 * Math.sin(lat) ** 2,
     };
-    const p2 = chosen([
-      isSymmetry(osc, ([x, y], s) => [x + s, y]),
-      isSymmetry(osc, rotate),
-      isSymmetry(osc, ([x, y], s) => [Math.exp(s) * x, Math.exp(s) * y]),
-      isSymmetry(osc, ([x, y], s) => [x + s * y, y]),
-    ]);
+    const lat0 = Math.acos(0.917);
+    const spin0 = momenta(earth, [lat0, 0], [0, Omega], 0)[1];
+    const atEquator = integrateUntil(systemDerivative(earth), [lat0, 0, 0, Omega], 0, 1e-4, 5, (_t, y) => y[0]);
+    if (!atEquator) throw new Error('p1 空气没有到赤道');
+    const rates = [atEquator.y[2], atEquator.y[3]];
+    if (Math.abs(momenta(earth, [atEquator.y[0], atEquator.y[1]], rates, 0)[1] - spin0) > 1e-6) throw new Error('p1 角动量没有守恒');
+    const circumference = 2083 / (1 - 0.917);
+    const p1 = agree(circumference * (1 - rates[1] / Omega), 2083 * 1.917, 'p1 落后的英里数');
+
+    // p2
+    const cone = Array.from({ length: 12 }, (_, i) => ring(1 - i / 12, i / 12));
+    const fields: ((r: Vec) => number)[] = [
+      ([, , z]) => Math.abs(z),
+      ([x, y]) => Math.log(Math.hypot(x, y)),
+      (r) => cone.reduce((acc, f) => acc + f(r) / 12, 0),
+      (r) => -1 / Math.hypot(...r),
+      ring(1, 0),
+    ];
+    /** [L_z, p_x, p_z, L_x] 的变化率 */
+    const change = (V: (r: Vec) => number, r: Vec): Vec => {
+      const F = gradient(V, r).map((v) => -v);
+      return [r[0] * F[1] - r[1] * F[0], F[0], F[2], r[1] * F[2] - r[2] * F[1]];
+    };
+    const far = (): Vec => {
+      const v = [2 * rnd() - 1, 2 * rnd() - 1, 2 * rnd() - 1];
+      return v.map((c) => (3 * c) / Math.hypot(...v));
+    };
+    const p2 = chosen(
+      fields.map((V) => {
+        const samples = Array.from({ length: 8 }, () => change(V, far()));
+        const never = [0, 1, 2, 3].map((k) => samples.every((c) => Math.abs(c[k]) < 1e-7));
+        return never[0] && !never[1] && !never[2] && !never[3];
+      }),
+    );
+    for (const V of [fields[2], fields[4]]) {
+      const sys: System = { masses: [1], positions: (q) => [q], potential: V };
+      const y0 = [3, 0, 0.8, -0.2, 0.35, 0.15];
+      const y1 = integrateTo(systemDerivative(sys), y0, 0, 3, 2e-2);
+      const v1 = velocities(sys, [y1[0], y1[1], y1[2]], [y1[3], y1[4], y1[5]], 3);
+      const Lz = [3 * 0.35, y1[0] * v1[1] - y1[1] * v1[0]];
+      const Lx = [-0.8 * 0.35, y1[1] * v1[2] - y1[2] * v1[1]];
+      if (Math.abs(Lz[1] - Lz[0]) > 1e-6) throw new Error('p2 L_z 没有守恒');
+      if ([v1[0] + 0.2, v1[2] - 0.15, Lx[1] - Lx[0]].some((d) => Math.abs(d) < 1e-3)) throw new Error('p2 p_x、p_z、L_x 该变没变');
+    }
 
     // p3：螺旋对称，m = 1、k = 2；q = (ρ, φ, z)
     const k = 2;

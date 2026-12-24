@@ -2,12 +2,13 @@
 // 两套算法：一是讲解里的式子（马吕斯定律 I = I₀cos²θ、自然光透过一半、椭圆偏振光透过偏振片的光强式子）；
 // 二是不用这些式子：把电场写成时间的函数，偏振片取瞬时电场沿透振方向的投影，时间平均求光强（_op.ts 的「偏振」一段）；
 // 自然光用偏振方向均匀分布的 720 束互不相干的线偏振光代替，转动偏振片时粗扫再黄金分割求最大、最小。
+// 思考题 p7 解答里的式子和比值也顺带核一遍。
 // 选择题用具体例子逐条核对。
 // 单独运行：npx tsx tools/verify/physics.optics.polarization.ts
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { agree, analyze, check, chosen, deg, fieldOf, meanSq, naturalLight, polarizer, radii, spin, type Field } from './physics.optics._op.ts';
+import { agree, analyze, check, chosen, deg, fieldOf, meanSq, naturalLight, polarizer, radii, spin, wavePlate, type Field } from './physics.optics._op.ts';
 
 /** 一束（或几束不相干的）光依次通过若干偏振片后的总光强。 */
 const through = (beams: Field[], angles: number[]) =>
@@ -16,15 +17,20 @@ const through = (beams: Field[], angles: number[]) =>
 export const verification: Verification = {
   lesson: 'physics.optics.polarization',
   notes: {
-    p1: 'I = ½I₀cos²50°；和时间域核对：720 束不同偏振方向的线偏振光依次投影到两片偏振片的透振方向上，光强相加。',
+    p1: '对面那片从你这边看往左歪，夹角 2 × 30° = 60°，½cos²60° = 12.5%；和时间域核对：把对面车灯那片的透振方向当成三维向量，绕竖直轴转 180° 面对着你，再把 720 束线偏振光依次投影到两片上；歪 45° 时为零。',
     p2: '逐条用例子（时间域）：A Ax = Ay、δ = 0，端点轨迹最小半径为 0，方向 45°（对）；B 自然光与线偏振光各占 0.1/0.9、0.5/0.5、0.9/0.1，转动偏振片最小光强 0.05、0.25、0.45，都不为零（错）；C 两片透振方向相同，透过 0.5（对）；D 椭圆 (1, 0.5, 90°)、(1, 1, 45°)、(1, 2, 60°) 转动偏振片最小光强都大于 0（错）；E Ex = A cos t、Ey = 2A cos(t + π/3)（δ = −60°）的端点轨迹最小、最大半径都不为零且不相等，是椭圆，转向量为负，迎着光看顺时针，是右旋（错）。',
     p3: 'I/I₀ = cos¹²15°；和时间域核对：竖直方向的线偏振光依次投影到 6 个透振方向上。',
     p4: '讲解里椭圆偏振光透过偏振片的式子化成 ½(1 + b²) + ½(1 − b²)cos2θ + b cosδ sin2θ，最大、最小比 (5 + √13)/(5 − √13)；和时间域核对：转动偏振片粗扫再黄金分割。',
   },
   compute() {
-    // p1
-    const formula1 = 0.5 * Math.cos(50 * deg) ** 2;
-    const p1 = agree(through(naturalLight(), [0, 50 * deg]), formula1, 'p1 透过的光强', 1e-9);
+    // p1：司机朝 −z 看，右手是 +x，竖直是 y；往右歪 α 的透振方向是 (sinα, cosα, 0)。对面的车绕 y 轴转 180°：x、z 反号
+    const glare = (tilt: number) => {
+      const own = [Math.sin(tilt), Math.cos(tilt)];
+      const other = [-own[0], own[1]];
+      return 100 * through(naturalLight(), [Math.atan2(other[1], other[0]), Math.atan2(own[1], own[0])]);
+    };
+    check(glare(45 * deg) < 1e-9, 'p1 歪 45° 时全黑');
+    const p1 = agree(glare(30 * deg), 50 * Math.cos(60 * deg) ** 2, 'p1 透过的百分数', 1e-9);
 
     // p2
     const eA = fieldOf(1, 1, 0);
@@ -64,6 +70,22 @@ export const verification: Verification = {
     check(Math.abs(formula4 - (5 + Math.sqrt(13)) / (5 - Math.sqrt(13))) < 1e-12, 'p4 (5 + √13)/(5 − √13)');
     const r4 = analyze([fieldOf(1, 2, 60 * deg)]);
     const p4 = agree(r4.max / r4.min, formula4, 'p4 最大、最小之比', 1e-9);
+
+    // p7（思考题，不判分）
+    {
+      const circ = fieldOf(1, 1, 90 * deg); // ⟨|E|²⟩ = 1
+      for (const eps of [0.3, 1.1, 2.5]) {
+        const i = meanSq(polarizer(45 * deg)(wavePlate(0, eps)(circ)));
+        check(Math.abs(i - 0.5 * (1 - Math.sin(eps))) < 1e-9, 'p7（2）½(1 − sin ε)');
+        const nat = through(naturalLight(360).map((E) => wavePlate(0, eps)(E)), [45 * deg]);
+        check(Math.abs(nat - 0.5) < 1e-9, 'p7（2）自然光没有颜色');
+      }
+      const mix = [...naturalLight(360), circ];
+      const flat = analyze(mix, 360);
+      check(Math.abs(flat.max / flat.min - 1) < 1e-6, 'p7（1）混合光转动偏振片光强不变');
+      const after = analyze(mix.map((E) => wavePlate(0, 90 * deg)(E)), 360);
+      check(Math.abs(after.max / after.min - 3) < 1e-6, 'p7（3）各占一半时比值是 3');
+    }
 
     return {
       p1: { type: 'number', value: p1 },

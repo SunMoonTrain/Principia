@@ -100,86 +100,91 @@
 - id: p3
   tier: medium
   statement: |
-    做电子的双缝干涉实验。电子从静止经过$5.00\,\mathrm{kV}$的电势差加速，然后穿过双缝。缝间距是$1.00\,\mu\mathrm m$，屏离双缝$0.500\,\mathrm m$。
+    1927 年，G. P. 汤姆孙让一束电子穿过金属薄膜，底片上出现一圈圈的环。可是 X 射线穿过这样的薄膜，也会衍射出一圈圈的环，而电子打在金属上，真的会放出 X 射线。这些环会不会是 X 射线画的，和电子的波动性毫不相干？
 
-    不计相对论效应，屏上相邻亮纹的间距是多少？以$\mu\mathrm m$为单位，结果保留三位有效数字。
+    两种波衍射出的环，半径都和波长成正比，都和薄膜里原子的间距成反比。相对论效应不计。下面哪些结果，能判定环是电子画的？
   answer:
-    type: number
-    value: 0.500*6.62607015e-34/sqrt(2*9.1093837139e-31*1.602176634e-19*5.00e3)/1.00e-6*1e6
-    unit: |
-      $\mu\mathrm m$
-  tolerance: { rel: 5.0e-3 }
+    type: choice
+    multiple: true
+    options:
+      - |
+        电子束加强一倍，每个环都变亮，大小不变
+      - |
+        把底片挪到离薄膜两倍远的地方，每个环的半径也变为原来的两倍
+      - |
+        换一种原子间距小一些的金属膜，环变大
+      - |
+        在薄膜和底片之间加上磁场，环和正中的亮斑一起偏到一边
+      - |
+        把加速电势差调到原来的 4 倍，每个环的半径都变为原来的一半
+    value: [4, 5]
   hints:
     - |
-      先求电子的德布罗意波长，再用杨氏双缝干涉的条纹间距公式。
+      对每一个结果都问两遍：环要是电子画的，会不会这样？环要是 X 射线画的，会不会这样？两遍的回答不同，才判得出来。
     - |
-      波长是${\lambda=\frac h{\sqrt{2m_{\mathrm e}e\Delta\varphi}}}$。相邻亮纹的间距是${\Delta y=\frac{L\lambda}d}$，见[双光束干涉](lesson:physics.optics.two-beam-interference#thm-young)。
+      D：磁场对运动的电荷有力，对 X 射线呢？
 
-      这里$L$是屏到双缝的距离，$d$是缝间距。
+      E：电子的波长和$\sqrt{\Delta\varphi}$成反比。X 射线的最短波长，见[光子与光电效应](lesson:physics.quantum-mechanics.photons)第 6 题，和$\Delta\varphi$的几次方成反比？还有一些 X 射线，波长由金属定，根本不随$\Delta\varphi$变。
     - |
-      波长是
+      A、B、C 都判不出来。A：两种情形下，环都变亮，波长都没变。B：两种波离开薄膜以后都沿直线走，远一倍，环就大一倍。C：两种环的半径都和原子间距成反比。
 
-      $$
-      \lambda\approx\frac{1.226\,\mathrm{nm}}{\sqrt{5000}}\approx1.734\times10^{-11}\,\mathrm m .
-      $$
+      D 能：磁场推得动电子，推不动 X 射线。环要是 X 射线画的，加不加磁场，环都在原处。
 
-      条纹间距是
-
-      $$
-      \Delta y=\frac{0.500\times1.734\times10^{-11}}{1.00\times10^{-6}}\,\mathrm m\approx8.67\,\mu\mathrm m .
-      $$
-
-      填 8.67。
+      E 能：电势差变为 4 倍，电子的波长变为一半，环正好缩小一半。X 射线的最短波长会变为$\frac14$，波长由金属定的那些完全不变，都对不上一半。所以选 D、E。
   solution: |
-    电子的德布罗意波长是
+    选 D、E。
 
-    $$
-    \lambda=\frac h{\sqrt{2m_{\mathrm e}e\Delta\varphi}}\approx\frac{1.226\,\mathrm{nm}}{\sqrt{5000}}\approx1.734\times10^{-11}\,\mathrm m .
-    $$
+    A 不能：电子束加强一倍，放出的 X 射线也加强一倍。两种情形下，波长都没有变，环都只变亮，不变大小。
 
-    条纹间距的式子和光的一样，
+    B 不能：不管是哪种波，离开薄膜以后都沿直线走。底片远一倍，环就大一倍。
 
-    $$
-    \Delta y=\frac{L\lambda}d=\frac{0.500\times1.734\times10^{-11}}{1.00\times10^{-6}}\,\mathrm m\approx8.67\,\mu\mathrm m .
-    $$
+    C 不能：两种环的半径都和原子的间距成反比，间距小了都变大。
 
-    这个波长只有可见光的约三万分之一。同样的缝间距下，条纹比光的密得多。
+    D 能：电子带电，磁场使它拐弯。X 射线不带电，不受磁场的力。环跟着偏，画环的就是从薄膜里出来的电子。
+
+    E 能：电子的波长${\lambda=\frac h{\sqrt{2m_{\mathrm e}e\Delta\varphi}}}$，电势差变为 4 倍，它变为一半。X 射线不是这样变的。最短波长${\frac{hc}{e\Delta\varphi}}$会变为$\frac14$，另有一些波长由金属定，完全不变。环正好缩小一半，两种都对不上。
+
+    汤姆孙真的加了磁场，整幅图样一起偏了过去。A、B、C 看着都像「电子是波」的证据，其实只说明画环的是波，说不出是谁的波。分清楚是谁，靠的是电子还带着电荷，这正是他父亲发现的那一面。
 
 - id: p4
   tier: medium
   statement: |
-    一块晶体表面原子排的间距是$0.250\,\mathrm{nm}$。电子从静止加速后，沿法线射到这块晶体上。只看表面一层，测得一级亮纹在和表面法线成$30.0^\circ$的方向上。
+    有一块晶体，表面原子排的间距不知道。手边没有量角的工具，读得出数的只有一只电压表。让电子从静止加速，沿法线射到晶体上，把加速电势差从零慢慢调高。只看表面一层，只看法线右边。
 
-    不计相对论效应，加速电势差是多少？以 V 为单位，结果保留三位有效数字。
+    起初右边一条亮纹也没有。设调到$38.0\,\mathrm V$时，第一条亮纹贴着晶体表面冒了出来。
+
+    再往上调，到多少伏时，第二条才冒出来？原子排的间距是多少？不计相对论效应，依次以 V 和 nm 为单位填写，都保留三位有效数字。
   answer:
-    type: number
-    value: (6.62607015e-34)^2/(2*9.1093837139e-31*1.602176634e-19*(0.250e-9*sin(30*pi/180))^2)
-    unit: |
-      $\mathrm V$
+    type: tuple
+    value: [4*38.0, 6.62607015e-34/sqrt(2*9.1093837139e-31*1.602176634e-19*38.0)*1e9]
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      由亮纹的方向求出电子的波长，再由波长反推加速电势差。
+      亮纹要满足${D\sin\theta=m\lambda}$。「贴着表面」时，$\theta$是多少？电势差再低一点，为什么就没有这条亮纹？
     - |
-      一级亮纹满足${D\sin\theta=\lambda}$。再由${\lambda=\frac h{\sqrt{2m_{\mathrm e}e\Delta\varphi}}}$，得到${\Delta\varphi=\frac{h^2}{2m_{\mathrm e}e\lambda^2}}$。
+      贴着表面时${\sin\theta=1}$，所以第一条冒出来时${\lambda=D}$，第二条冒出来时${2\lambda=D}$。
+
+      波长要变为原来的一半，加速电势差变为几倍？
     - |
-      ${\lambda=0.250\,\mathrm{nm}\times\sin30.0^\circ=0.125\,\mathrm{nm}}$，所以
+      贴着表面时${\sin\theta=1}$。第一条冒出来时${\lambda=D}$，
 
       $$
-      \Delta\varphi=\frac{(6.626\times10^{-34})^2}{2\times9.109\times10^{-31}\times1.602\times10^{-19}\times(1.25\times10^{-10})^2}\,\mathrm V .
+      D\approx\frac{1.226\,\mathrm{nm}}{\sqrt{38.0}}\approx0.199\,\mathrm{nm} .
       $$
 
-      约为$96.3\,\mathrm V$，填 96.3。
+      第二条冒出来时${\lambda=\frac D2}$。波长和$\sqrt{\Delta\varphi}$成反比，变为一半，电势差要变为 4 倍，是$152\,\mathrm V$。依次填 152、0.199。
   solution: |
-    只看表面一层，一级亮纹满足${D\sin\theta=\lambda}$，所以${\lambda=0.250\,\mathrm{nm}\times\sin30.0^\circ=0.125\,\mathrm{nm}}$。
+    亮纹满足${D\sin\theta=m\lambda}$，而$\sin\theta$不超过 1。波长比$D$长时，右边一条亮纹也没有。
 
-    由${\lambda=\frac h{\sqrt{2m_{\mathrm e}e\Delta\varphi}}}$，
+    电势差调高，波长缩短。缩到${\lambda=D}$时，一级亮纹在${\sin\theta=1}$处，也就是贴着表面冒出来。所以间距等于这时的波长，
 
     $$
-    \Delta\varphi=\frac{h^2}{2m_{\mathrm e}e\lambda^2}\approx96.3\,\mathrm V .
+    D=\lambda\approx\frac{1.226\,\mathrm{nm}}{\sqrt{38.0}}\approx0.199\,\mathrm{nm} .
     $$
 
-    这个电势差远低于$10\,\mathrm{kV}$，不计相对论效应的误差很小。
+    二级亮纹冒出来时，${\lambda=\frac D2}$，波长只有刚才的一半。波长和$\sqrt{\Delta\varphi}$成反比，所以电势差要变为 4 倍，${4\times38.0\,\mathrm V=152\,\mathrm V}$。
+
+    直觉会猜 76 V，加一倍就多一条。其实第三条要等到 9 倍，$342\,\mathrm V$。一个角度也没有量，只记下亮纹冒出来的那一刻，电压表就量出了原子隔多远。
 
 - id: p5
   tier: hard

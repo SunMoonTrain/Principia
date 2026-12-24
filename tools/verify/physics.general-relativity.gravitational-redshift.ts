@@ -80,7 +80,7 @@ function layeredShift(GM: number, r0: number, rMax: number, q: number): number {
 export const verification: Verification = {
   lesson: 'physics.general-relativity.gravitational-redshift',
   notes: {
-    p1: '均匀场里 (f₀ − f)/f₀ = gh/c²，h = 450 m，换成 10⁻¹⁴；先用（甲）在 ε = 10⁻³、10⁻⁴ 上追光，核对 f/f₀ = 1/(1 + ε) 且 (1 − f/f₀)/ε 与 1 只差 ε 量级（发波峰的时刻取 τ = 0、3，间隔取 0.5、0.01），再按一阶式子代题目的数；二阶项 (gh/c²)² 约 2×10⁻²⁷，不影响。',
+    p1: '由 Δτ = (gh/c²)t 反解 h = c²Δτ/(gt)，Δτ = 23 ns、t = 40 h，换成 km；先用（甲）在 ε = 10⁻³、10⁻⁴ 上追光，核对一阶系数；再不用反解的式子：平方反比引力（GM = gR²，R = 6.37×10⁶ m）里二分出使两钟 40 h 差 23 ns 的高度，比均匀场的高约 h/R ≈ 0.023%（容差 10⁻³）。另核对解答里的数：高 1340 m 时 40 h 多走约 21 ns。',
     p2: '逐条用例子：A 地球 GM = 3.986×10¹⁴、R = 6.37×10⁶ m，地面到 r = 2.66×10⁷ m 的卫星，Φ = −GM/r：上行 f/f₀ < 1（红移），下行 > 1（蓝移）（对）；B（甲）里波峰间隔取 0.5 和 0.01（频率差 50 倍），1 − f/f₀ 相同到 10⁻⁹（错）；C Φ = gz，0→10 m 和 100→110 m 的 Φ收 − Φ发 都是 98 J/kg，相对频移相同（对；匀加速参考系的精确式在 (gh/c²)² 才有差别）；D 远处 Φ = 0 的钟 dτ/dt = 1，地面的钟 1 − GM/(Rc²)（再减自转 465 m/s 的 u²/(2c²) 更慢），远处的快（错）；E 楼顶 100 m 处的钟比底层快 g·100/c²（对）。',
     p3: 'Δf/f₀ = GM/(Rc²)（太阳 M = 1.99×10³⁰ kg、R = 6.96×10⁸ m、G = 6.67×10⁻¹¹），一阶纵向多普勒 f/f₀ = 1 − v/c，v = c·Δf/f₀ = GM/(Rc)；和（乙）的分层连乘（公比 1.0005，到 10⁹ R，约 4.1 万层，容差 10⁻⁵）、对数变量的高斯-勒让德积分 ∫GM/r² dr（容差 10⁻⁹）核对；精确的相对论多普勒反推的 v 和一阶的差约 β/2 ≈ 10⁻⁶（容差 10⁻⁵）。',
     p4: 'Δτ = (gh/c²)T，h = 9.0 km，T = 41 h，换成 ns；和（丙）的逐时刻积分核对（高度取 9.0 km + 2.0 km·sin(2π·3t/T)，平均 9.0 km，复合高斯-勒让德）；平方反比引力的引力势（GM = gR²，R = 6.37×10⁶ m）给出约 144.4 ns，与均匀场的 144.6 ns 差约 0.14%（h/R），题面「g 取 9.8」按均匀场算。',
@@ -99,16 +99,19 @@ export const verification: Verification = {
       }
     }
 
-    // p1（10⁻¹⁴）
-    const h1 = 450;
-    const shift1 = shiftFormula(0, g * h1);
-    const eps1 = (g * h1) / (c * c);
-    agree(eps1 / (1 + eps1), shift1, 'p1 匀加速参考系的精确式', 1e-9);
-    const p1 = shift1 / 1e-14;
+    // p1（km）
+    const Re = 6.37e6;
+    const T1 = 40 * 3600;
+    const lead1 = 23e-9;
+    const h1 = (c * c * lead1) / (g * T1);
+    const leadAt = (h: number): number => rateDiff((-g * Re * Re) / (Re + h), -g * Re) * T1;
+    const hBisect = bisect((h) => leadAt(h) - lead1, 0, 1e4);
+    agree(hBisect, h1, 'p1 平方反比引力里二分出的高度', 1e-3);
+    check(Math.round(rateDiff(g * 1340, 0) * T1 * 1e9) === 21, 'p1 解答：1340 m 高处 40 h 多走约 21 ns');
+    const p1 = h1 / 1000;
 
     // p2
     const GMe = 3.986e14;
-    const Re = 6.37e6;
     const rSat = 2.66e7;
     const phiE = (r: number): number => -GMe / r;
     const up = shiftFormula(phiE(Re), phiE(rSat));

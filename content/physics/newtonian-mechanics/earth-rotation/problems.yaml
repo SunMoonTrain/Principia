@@ -1,69 +1,83 @@
 - id: p1
   tier: easy
   statement: |
-    北京在北纬$39.9^\circ$，地球自转一周取$86164\,\mathrm s$。北京的傅科摆，摆动平面转一圈要多少小时？保留三位有效数字。
+    1851 年，傅科的摆轰动巴黎。这年春天，加尔布雷思（Joseph Galbraith）和霍顿（Samuel Haughton）在都柏林也挂起了大摆。他们量得，摆动平面平均每小时顺时针转$11.9^\circ$。
+
+    设想有人蒙着你的眼睛，把你带进他们那间屋子。没有窗，只有这个摆和一只表。只凭他们量到的这个数，你能算出自己在北纬多少度吗？
+
+    地球自转一周取$86164\,\mathrm s$。以度为单位，保留三位有效数字。
   answer:
     type: number
-    value: 86164/sin(39.9*pi/180)/3600
+    value: asin(11.9*86164/(360*3600))*180/pi
     unit: |
-      小时
+      度
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      摆动平面转动的角速度是$\omega\sin\lambda$。
+      要是在北极，摆动平面每小时转多少度？这里转得慢，慢在哪里？
     - |
-      转一圈的时间，是自转一周的时间除以$\sin\lambda$。最后把秒换成小时。
+      摆动平面转动的角速度是$\omega\sin\lambda$，所以$\sin\lambda$等于它和$\omega$之比。先把$\omega$也换成每小时多少度。
     - |
-      ${\frac{86164\,\mathrm s}{\sin39.9^\circ}\approx1.343\times10^5\,\mathrm s}$，除以 3600，约$37.3$小时，填 37.3。
+      地球每小时转${360^\circ\times\frac{3600}{86164}\approx15.04^\circ}$。所以${\sin\lambda=\frac{11.9}{15.04}\approx0.791}$，${\lambda\approx52.3^\circ}$。填 52.3。
   solution: |
-    摆动平面以$\omega\sin\lambda$转动，转一圈要
+    地球每小时转${360^\circ\times\frac{3600}{86164}\approx15.04^\circ}$。摆动平面每小时只转它的$\sin\lambda$倍，所以
 
     $$
-    \frac{2\pi}{\omega\sin\lambda}=\frac{86164\,\mathrm s}{\sin39.9^\circ}\approx1.343\times10^5\,\mathrm s ,
+    \sin\lambda=\frac{11.9}{15.04}\approx0.791,\qquad \lambda\approx52.3^\circ .
     $$
 
-    约$37.3$小时。它比巴黎的慢，因为北京的纬度低一些。
+    都柏林其实在北纬$53.3^\circ$。不看太阳，也不看星星，只看一个摆，就说出了自己离赤道多远，错得不过一百多千米。
+
+    至于在东经还是西经多少度，这个摆说不出来。同一条纬线上，各处的摆转得一样快。
 
 - id: p2
   tier: easy
   statement: |
-    下面关于地球自转的效应的说法，哪些对？
+    1859 年秋天，巴黎科学院争起一件事：地球自转会不会把河水推向一边的岸？争论中，巴比涅（Jacques Babinet）承认，大家起初都完全想错了，头一个就是他自己。
+
+    下面 A、B、C 是当时三个人的说法，D、E 是今天补上的。河道都当作笔直、水平，只看重力和科里奥利力。哪些对？
   answer:
     type: choice
     multiple: true
     options:
       - |
-        在南半球，沿水平方向运动的物体，受的科里奥利力的水平分量指向它前进方向的左边
+        贝尔（Karl Ernst von Baer）：地球自转只会推南北流向的河，东西流向的河不受影响
       - |
-        纬度越高的地方，傅科摆的摆动平面转得越快
+        德洛内（Charles-Eugène Delaunay）：在北半球的水渠里，流动的水，水面是斜的。顺着水流看，右边高
       - |
-        地面上量到的重力加速度，赤道上比两极的大
+        巴比涅头一次算的：在北纬$\lambda$，河水以$v'$向正东流，绕地轴转得就比河岸快$v'$。离心力因此多出一份，每千克水多$\omega v'$。所以每千克水被推向南岸的力是$\omega v'\sin\lambda$
       - |
-        北半球的台风从上往下看顺时针旋转
+        赤道上有一段河向正北流，那里的水根本不受科里奥利力
       - |
-        在北极，傅科摆的摆动平面大约一天转一圈
-    value: [1, 2, 5]
+        同一纬度上，两条河流得一样快，一条的水量是另一条的$2$倍。水量大的那条，水面横着斜的角度也约是另一条的$2$倍
+    value: [2, 4]
   hints:
     - |
-      水平方向的偏转只来自$\boldsymbol\omega$的竖直分量$\omega\sin\lambda$，南半球它朝下。
+      A、C、D 问的都是科里奥利力。它的水平分量朝哪边、多大，和水朝哪个方向流有没有关系？B、E 问的是水面，水面大致垂直于哪个力？
     - |
-      A、B、E 都看这个竖直分量。C 看离心力在哪里最大、指向哪里。D 看空气从四周流向低气压的中心时，各往哪边偏。
-    - |
-      A 对：南半球的偏转反过来。B 对：角速度$\omega|\sin\lambda|$随纬度升高而增大。C 错：赤道上离心力最大，又整个朝外，量到的重力加速度最小。
+      C 先别顺着他的推理走，拿讲解里的定理比一比大小。再回头找他漏了什么：水绕地轴转的速率变了，还有什么也跟着变了？
 
-      D 错：流向中心的空气向右偏，绕着中心逆时针旋转。E 对：北极的$\sin\lambda$是 1，平面转一圈就用地球自转一周的时间。所以选 A、B、E。
+      D 里$\boldsymbol\omega$指向哪里，水又流向哪里？B、E 里，水面大致垂直于重力和科里奥利力的合力。水的质量加倍时，这两个力各怎样变？
+    - |
+      A 错：北半球的水朝哪个方向流都被推向右边，向东流的被推向南岸。B 对：合力往右边歪，水面垂直于它，右边就高。C 错：由定理，每千克的力是$2\omega v'\sin\lambda$，他只算出一半。
+
+      D 对：赤道上$\boldsymbol\omega$水平指向北，和水流平行，叉积是零。E 错：两个力都加倍，合力的方向不变，水面斜得一样。所以选 B、D。
   solution: |
-    选 A、B、E。
+    选 B、D。
 
-    A 对：南半球$\sin\lambda$是负的，偏转反过来，指向左边。
+    A 错：科里奥利力的水平分量大小是$2m\omega v'|\sin\lambda|$，和朝哪个方向流无关。向东流的水被推向右边，也就是南岸。
 
-    B 对：转动的角速度$\omega|\sin\lambda|$随纬度升高而增大。
+    B 对：重力朝下，科里奥利力朝右，合力就往右边歪一点。水面垂直于合力，所以右边高。
 
-    C 错：赤道上离心力最大，又整个沿半径向外。赤道离地心又远。所以那里的重力加速度最小。
+    C 错：方向对了，大小只有一半，每千克应当是$2\omega v'\sin\lambda$。巴比涅想到，水绕地轴转的速率变大了。可是半径没有变，速率大了，水绕地轴的角速度也跟着变大。他仍用原来的$\omega$去算，就漏掉了另外一半。
 
-    D 错：北半球流向低气压中心的空气向右偏，绕中心逆时针旋转。
+    D 对：赤道上$\boldsymbol\omega$水平指向正北，和水流同方向，${\boldsymbol\omega\times\vb v'=\vb 0}$。
 
-    E 对：在北极，平面转一圈的时间就是地球自转一周的时间，约一天。
+    E 错：水面斜的角度约是$\frac{2\omega v'|\sin\lambda|}g$，里面没有水的质量。
+
+    三个人里只有德洛内说对了。巴比涅后来又作了一次论证，说明朝哪个方向流的河都会被推向一边。贝尔知道这份论证，却仍旧认定只有南北流向的河才受影响。
+
+    这个力其实很小。北纬$45^\circ$处一条 100 米宽的河，流速是$1\,\mathrm{m/s}$，两岸的水面只差约 1 毫米。
 
 - id: p3
   tier: medium
@@ -104,96 +118,116 @@
 - id: p4
   tier: medium
   statement: |
-    把地球当作半径$6.37\times10^6\,\mathrm m$、质量球对称分布的球。只由地球的吸引产生的加速度$g_0$取$9.8\,\mathrm{m/s^2}$，自转的角速度取$7.29\times10^{-5}\,\mathrm{rad/s}$。
+    里乔利（Giovanni Battista Riccioli）在 1651 年的书里说，地球不会自转。要是会，朝正北打出的炮弹就该落在靶子的东边。好炮手能把炮弹打进敌人的炮口，这样的偏差早该有人发现，可是从来没有。
 
-    北纬$45^\circ$处，铅垂线和指向地心的方向成多大的角？以度为单位，保留三位有效数字。
+    他没有算该偏多少。书里说，六十磅的炮弹 2 秒飞 250 步，约合$370\,\mathrm m$。设炮弹朝正北水平地匀速飞这一段，不计下落和空气。他住在博洛尼亚，北纬$44.5^\circ$，地球自转的角速度取$7.29\times10^{-5}\,\mathrm{rad/s}$。
+
+    飞到靶子跟前时，炮弹向东偏了多少？以$\mathrm{cm}$为单位，保留三位有效数字。
   answer:
     type: number
-    value: atan((7.29e-5)^2*6.37e6*sin(pi/4)*cos(pi/4)/(9.8-(7.29e-5)^2*6.37e6*cos(pi/4)^2))*180/pi
+    value: 7.29e-5*(370/2)*2^2*sin(44.5*pi/180)*100
     unit: |
-      度
+      $\mathrm{cm}$
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      把离心力分成沿半径向外和沿地面指向赤道的两份。让重力偏离半径方向的是后一份。
+      炮弹在水平面里受的科里奥利力指向右边，也就是东边。它的大小在这 2 秒里几乎不变。
     - |
-      两份依次是$m\omega^2R\cos^2\lambda$和$m\omega^2R\sin\lambda\cos\lambda$。偏角$\theta$满足
-
-      $$
-      \tan\theta=\frac{\omega^2R\sin\lambda\cos\lambda}{g_0-\omega^2R\cos^2\lambda} .
-      $$
+      向东的加速度是${a=2\omega v'\sin\lambda}$，炮弹起初没有向东的速度，所以偏${\frac12at^2}$。先由路程和时间求$v'$。
     - |
-      ${\omega^2R\approx3.385\times10^{-2}\,\mathrm{m/s^2}}$，北纬$45^\circ$处${\sin\lambda\cos\lambda=\cos^2\lambda=\frac12}$。所以
+      ${v'=\frac{370}2\,\mathrm{m/s}=185\,\mathrm{m/s}}$，向东的加速度是
 
       $$
-      \tan\theta\approx\frac{0.01693}{9.8-0.01693}\approx1.730\times10^{-3},\qquad \theta\approx0.0991^\circ .
+      2\times7.29\times10^{-5}\times185\times\sin44.5^\circ\,\mathrm{m/s^2}\approx1.891\times10^{-2}\,\mathrm{m/s^2} .
       $$
 
-      填 0.0991。
+      2 秒里偏${\frac12\times1.891\times10^{-2}\times2^2\,\mathrm m\approx3.78\times10^{-2}\,\mathrm m}$，填 3.78。
   solution: |
-    离心力的大小是$m\omega^2R\cos\lambda$。沿半径向外的一份是$m\omega^2R\cos^2\lambda$，沿地面指向赤道的一份是$m\omega^2R\sin\lambda\cos\lambda$。
-
-    它们和指向地心的吸引$mg_0$按矢量相加，偏角$\theta$满足
+    炮弹的速率是${v'=185\,\mathrm{m/s}}$，向东的加速度是
 
     $$
-    \tan\theta=\frac{\omega^2R\sin\lambda\cos\lambda}{g_0-\omega^2R\cos^2\lambda} .
+    a=2\omega v'\sin\lambda\approx1.891\times10^{-2}\,\mathrm{m/s^2} .
     $$
 
-    这里${\omega^2R=(7.29\times10^{-5})^2\times6.37\times10^6\,\mathrm{m/s^2}\approx3.385\times10^{-2}\,\mathrm{m/s^2}}$。纬度是$45^\circ$，所以${\sin\lambda\cos\lambda=\cos^2\lambda=\frac12}$，
+    2 秒里向东偏
 
     $$
-    \tan\theta\approx\frac{0.01693}{9.783}\approx1.730\times10^{-3},\qquad \theta\approx0.0991^\circ .
+    \frac12at^2=\omega v't^2\sin\lambda\approx3.78\times10^{-2}\,\mathrm m ,
     $$
 
-    铅锤的下端偏向赤道那一边。讲解里的近似式给出$0.0990^\circ$，相差不到千分之二。
+    约$3.78\,\mathrm{cm}$。
 
-    $45^\circ$附近偏角最大，所以平常把铅垂线当作指向地心，在这个球形模型里误差不超过$0.1^\circ$。
+    六十磅的铁球，直径将近二十厘米。偏不到 4 厘米，瞄着炮口的炮弹照样砸在炮口上，炮手看不出毛病。
+
+    里乔利的头一步是对的：地球自转，北半球朝北打的炮弹就该偏东。这比科里奥利的论文早了将近两百年。错在后一步：他没有算偏多少，就断定炮手早该发现。
 
 - id: p5
   tier: hard
   statement: |
-    在北纬$\lambda$处，从高$h$处由静止释放一个小球，不计空气。地球自转的角速度$\omega$取$7.29\times10^{-5}\,\mathrm{rad/s}$。重力加速度$g$取$9.8\,\mathrm{m/s^2}$。
+    1638 年春末，梅森（Marin Mersenne）和工程师佩蒂（Pierre Petit）想看看地球转不转。他们在巴黎附近架起一门炮，炮口竖直朝天。后来有一幅版画画了这一幕，上面题着一句话：「它会掉回来吗？」
 
-    （1）证明小球落地时偏东约$\frac13\omega gt^3\cos\lambda$，$t$是下落的时间。
+    不计空气。炮弹以$v_0$竖直射出，当地的纬度是$\lambda$。重力加速度记作$g$，地球自转的角速度记作$\omega$。
 
-    （2）北纬$40^\circ$，从$200\,\mathrm m$高的楼顶释放，偏东多少？
+    （1）有人说：炮弹上升时，科里奥利力指向西，下落时指向东。两段用时一样长，快慢也对称，正好抵消，所以炮弹掉回炮口。他错在哪里？炮弹落在炮口的哪一边？
 
-    （3）偏东的结论在南半球还成立吗？
+    （2）证明炮弹落回炮口的高度时，偏了约$\frac{4\omega v_0^3\cos\lambda}{3g^2}$。这时它的水平速度是多少？
+
+    （3）炮弹到最高点时，旁边有一块石头由静止落下。石头偏东多少？都从同样高的地方落下来，为什么一个落在东边，一个落在西边？
+
+    （4）设${v_0=200\,\mathrm{m/s}}$，巴黎的纬度是$48.9^\circ$，炮弹偏多少？$g$取$9.8\,\mathrm{m/s^2}$。$\omega$取$7.29\times10^{-5}\,\mathrm{rad/s}$。
   hints:
     - |
-      下落时科里奥利力指向东，大小是$2m\omega v'\cos\lambda$。它比重力小得多，$v'$可以先怎样取？
+      抵消的是力。力抵消了，速度和位移也跟着抵消吗？想一想炮弹到最高点时，水平方向有没有速度。
     - |
-      先按自由落体取${v'=gt}$，得到向东的加速度，再从静止开始求两次原函数。
+      取向东为正。上升和下落可以写成同一个式子：竖直速度是${v_0-gt}$，向东的加速度是$-2\omega\cos\lambda\,(v_0-gt)$。从零开始求两次原函数，再代入落回的时刻${t=\frac{2v_0}g}$。
 
-      （3）看$\boldsymbol\omega$的水平分量在南半球指向哪里。
+      （3）石头和炮弹在最高点差了什么？
     - |
-      （1）科里奥利力比重力小得多，可以先按自由落体，取${v'=gt}$，方向朝下。竖直下落的物体受的科里奥利力指向东，大小是$2m\omega v'\cos\lambda$，所以向东的加速度是$2\omega gt\cos\lambda$。
-
-      从静止开始求一次原函数，向东的速度是$\omega gt^2\cos\lambda$。再求一次，向东的位移是$\frac13\omega gt^3\cos\lambda$。
-
-      向东的速度又会带来别的科里奥利力。它们含有$\omega^2$，小得多，不计。
-
-      （2）下落的时间是${t=\sqrt{\frac{2h}g}=\sqrt{\frac{400}{9.8}}\,\mathrm s\approx6.39\,\mathrm s}$。偏东
+      （1）科里奥利力比重力小得多，竖直方向先按不计它来算，速度是${v_0-gt}$，向上为正。以$v'$下落时，科里奥利力指向东，大小是$2m\omega v'\cos\lambda$，上升时反过来指向西。取向东为正，向东的加速度在全程都是
 
       $$
-      \frac13\times7.29\times10^{-5}\times9.8\times6.39^3\times\cos40^\circ\,\mathrm m\approx4.8\times10^{-2}\,\mathrm m ,
+      -2\omega\cos\lambda\,(v_0-gt) .
       $$
 
-      约$5\,\mathrm{cm}$。
+      两段的力确实对称，所以落回时水平速度抵消成零。可是位移没有抵消。
 
-      （3）成立。在南半球，$\boldsymbol\omega$的水平分量仍然指向北，大小是$\omega\cos\lambda$，$\cos\lambda$仍是正的。下落的速度也仍然朝下。所以叉积的方向和北半球一样，还是偏东。
+      上升时炮弹一直在向西加速，到最高点已经有了向西的速度。下落时向东的力只是让它慢慢停下来，它一路上还在往西走。所以它落在炮口的西边。
 
-      到了南半球，变号的只是$\boldsymbol\omega$的竖直分量。它和下落的速度平行，不起作用。
+      （2）求一次原函数，向东的速度是
 
-      在惯性系里看也一样。楼顶离地轴比楼底远，向东的速度比楼底大。小球带着它落下，就偏到东边，这和在哪个半球无关。
+      $$
+      -2\omega\cos\lambda\Bigl(v_0t-\frac12gt^2\Bigr) .
+      $$
+
+      括号里正是炮弹这时的高度，它不是负的，所以炮弹从头到尾没有往东走过。落回时高度是零，水平速度也是零。再求一次，向东的位移是
+
+      $$
+      -2\omega\cos\lambda\Bigl(\frac12v_0t^2-\frac16gt^3\Bigr) .
+      $$
+
+      代入${t=\frac{2v_0}g}$，括号里是${\frac{2v_0^3}{g^2}-\frac{4v_0^3}{3g^2}=\frac{2v_0^3}{3g^2}}$。所以炮弹偏西$\frac{4\omega v_0^3\cos\lambda}{3g^2}$。水平速度又会带来别的科里奥利力，它们含有$\omega^2$，小得多，不计。
+
+      （3）石头从静止落下，照例 1 的算法，向东的加速度是$2\omega gt\cos\lambda$，偏东$\frac13\omega gt^3\cos\lambda$。下落的时间是${t=\frac{v_0}g}$，所以偏东$\frac{\omega v_0^3\cos\lambda}{3g^2}$，正好是炮弹偏西的$\frac14$。
+
+      下落时两者受的科里奥利力一样，都把它们往东推。差别在起点：石头在最高点静止，炮弹在最高点已经有向西的速度$\frac{\omega v_0^2\cos\lambda}g$。
+
+      （4）偏西
+
+      $$
+      \frac{4\times7.29\times10^{-5}\times200^3\times\cos48.9^\circ}{3\times9.8^2}\,\mathrm m\approx5.3\,\mathrm m .
+      $$
+
+      炮弹能升到约$2\,\mathrm{km}$高，在空中约$41\,\mathrm s$，却掉不回炮口。真实的炮弹还受空气的阻力（drag），升不了这么高，一点风就能把它吹得更偏。所以靠这个办法，当时也量不出地球在自转。
   reference: |
-    （1）科里奥利力比重力小得多，可以先按自由落体，取$v'=gt$，向下。由本节的定理，向东的加速度是$2\omega gt\cos\lambda$。从静止开始求原函数，向东的速度$\omega gt^2\cos\lambda$，再求一次，位移$\frac13\omega gt^3\cos\lambda$。（向东的速度又会带来很小的竖直、南北方向的科里奥利力，影响更小，不计。）
+    （1）取向东为正，全程向东的加速度是$-2\omega\cos\lambda(v_0-gt)$。力的冲量抵消，落回时水平速度为零；位移不抵消，因为炮弹到最高点时已有向西的速度，下落时向东的力只是使它减速。落在西边。
 
-    （2）$t=\sqrt{\frac{2h}g}=\sqrt{\frac{400}{9.8}}\approx6.39\,\mathrm s$，偏东$\frac13\times7.29\times10^{-5}\times9.8\times6.39^3\times\cos40^\circ\approx4.8\times10^{-2}\,\mathrm m$，约$5\,\mathrm{cm}$。
+    （2）向东的速度$-2\omega\cos\lambda(v_0t-\frac12gt^2)$，始终不为正；位移$-2\omega\cos\lambda(\frac12v_0t^2-\frac16gt^3)$。代入$t=\frac{2v_0}g$，得$-\frac{4\omega v_0^3\cos\lambda}{3g^2}$，水平速度为零。含$\omega^2$的项不计。
 
-    （3）成立。在南半球，$\boldsymbol\omega$的水平分量仍然指向北，下落的速度朝下，叉积的方向和北半球一样，仍偏东。在惯性系里看也一样：楼顶比楼底离地轴远，向东的速度大，这和在哪个半球无关。
+    （3）石头偏东$\frac13\omega g\bigl(\frac{v_0}g\bigr)^3\cos\lambda=\frac{\omega v_0^3\cos\lambda}{3g^2}$，是炮弹偏西的$\frac14$。下落时受力相同，差别在炮弹在最高点已有向西的速度$\frac{\omega v_0^2\cos\lambda}g$。验算：下落这一段里它向西走$\frac{\omega v_0^3\cos\lambda}{g^2}\bigl(1-\frac13\bigr)$，上升一段也是$\frac23$，合起来$\frac43$。
 
-    惯性系里的说法只定方向。照它粗算会得到$\omega ht\cos\lambda=\frac12\omega gt^3\cos\lambda$，偏大，因为下落时指向地心的吸引，方向也在慢慢变。
+    （4）约$5.3\,\mathrm m$，偏西。
+
+    南半球$\cos\lambda$仍为正，结论不变，不要求答。
 
 - id: p6
   tier: hard

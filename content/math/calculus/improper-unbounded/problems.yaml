@@ -1,25 +1,71 @@
 - id: p1
   tier: easy
   statement: |
-    求$\int_0^1\frac{\dd x}{\sqrt[3]x}$。
+    1656 年，沃利斯（John Wallis）出书，用一个式子报出一大批面积。换成今天的写法，曲线${y=\frac1{x^p}}$下面从 0 到 1 的那一块，面积是$\frac1{1-p}$。
+
+    ${p=1}$时分母是$0$，他说面积是无穷大。${p=2}$时，曲线更高，面积更大，分母却成了$-1$，比$0$还小。他就说，这块面积比无穷大还大。
+
+    今天的书上只写一句：这两个积分都发散（diverge）。请替沃利斯断一断，下面哪些说法是对的？选项 A、B、C 里，两块面积都只从$\varepsilon$积到 1（${0<\varepsilon<1}$）。
   answer:
-    type: number
-    value: 3/2
+    type: choice
+    multiple: true
+    options:
+      - |
+        两块都发散，也就一样大：$\varepsilon\to0^+$时，两块面积之比趋于$1$。
+      - |
+        ${p=2}$的那一块是大一些，可是多出来的有限：$\varepsilon\to0^+$时，两块面积之差趋于一个数。
+      - |
+        沃利斯比大小的那一步站得住：不管$\varepsilon$取多小，${p=2}$的那一块总比${p=1}$的大。
+      - |
+        ${p=2}$时面积其实是$1$，式子只是把正负号弄反了。
+      - |
+        ${p=2}$时，去掉负号得到的$1$是另一块面积：同一条曲线下面，从 1 往右、没有尽头的那一块。
+    value: [3, 5]
   hints:
     - |
-      被积函数是$x^{-1/3}$，${x=0}$是瑕点（singular point）。指数${\frac13<1}$，应当收敛（converge）。
+      无穷大和无穷大不好直接比。先避开瑕点（singular point）0，比两个有限的数，再看$\varepsilon$缩小时会怎样。
     - |
-      $x^{-1/3}$的一个原函数（antiderivative）是$\frac32x^{2/3}$。
+      两块面积是$\frac1\varepsilon-1$和$-\ln\varepsilon$。取${\varepsilon=\frac1{100}}$、$\frac1{10000}$各算一次，看它们的比和差往哪里走。
+
+      选项 E 说的那一块，是$\int_1^{+\infty}\frac{\dd x}{x^2}$。
     - |
-      $\frac32x^{2/3}$在$0$处连续（continuous），可以照常代入。积分的值是${\frac32-0=\frac32}$。
+      ${\varepsilon=\frac1{100}}$时，两块约是 99 和 4.6。${\varepsilon=\frac1{10000}}$时，约是 9999 和 9.2。比和差都越来越大，选项 A、B 错。
+
+      严格的道理：${0<x\le\frac12}$时${\frac1{x^2}\ge\frac2x}$。所以在这一段上，$\frac1{x^2}$的面积至少是$\frac1x$的 2 倍，多出来的至少是$\int_\varepsilon^{1/2}\frac{\dd x}x$，没有上界。
+
+      ${0<x<1}$时${\frac1{x^2}>\frac1x}$，选项 C 对。$\frac1\varepsilon-1$没有上界，选项 D 错。
+
+      又${\int_1^{+\infty}\frac{\dd x}{x^2}=1}$，选项 E 对。所以选 C、E。
   solution: |
-    先避开瑕点，从$\varepsilon$积起：
+    避开瑕点（singular point）$0$，都从$\varepsilon$积到$1$：
 
     $$
-    \int_\varepsilon^1x^{-1/3}\,\dd x=\frac32\bigl(1-\varepsilon^{2/3}\bigr).
+    \int_\varepsilon^1\frac{\dd x}{x^2}=\frac1\varepsilon-1,\qquad\int_\varepsilon^1\frac{\dd x}x=-\ln\varepsilon .
     $$
 
-    $\varepsilon\to0^+$时它趋于$\frac32$，所以这个反常积分（improper integral）收敛，值是$\frac32$。
+    ${0<x<1}$时${\frac1{x^2}>\frac1x}$，所以前一块总比后一块大，C 对。
+
+    大多少呢？${\varepsilon=\frac1{10000}}$时，一块约是 9999，一块约是 9.2。再看一般的$\varepsilon$。${0<x\le\frac12}$时${\frac1{x^2}\ge\frac2x}$，所以
+
+    $$
+    \int_\varepsilon^{1/2}\frac{\dd x}{x^2}\ge2\int_\varepsilon^{1/2}\frac{\dd x}x .
+    $$
+
+    右边没有上界，左边至少是$\int_\varepsilon^{1/2}\frac{\dd x}x$的 2 倍。从$\frac12$到$1$的那一段是固定的数，和它们比可以不计。所以两块面积之比不会趋于$1$，差也没有上界，A、B 错。
+
+    $\frac1\varepsilon-1$没有上界，${p=2}$时面积不是$1$，D 错。$-1$是扔掉$\frac1\varepsilon$以后剩下的零头。
+
+    再看$1$右边的那一块：
+
+    $$
+    \int_1^{+\infty}\frac{\dd x}{x^2}=\lim_{b\to+\infty}\Bigl(1-\frac1b\Bigr)=1 .
+    $$
+
+    所以 E 对，选 C、E。
+
+    「比无穷大还大」听着像胡话，其实沃利斯看见了真东西。两块面积都没有上界，可是$\frac1{x^2}$的那一块涨得快得多。他错在以为式子给的$\frac1{-1}$说的还是这一块。
+
+    对每个${p>1}$，$1$右边那一块的面积都是$\frac1{p-1}$，和他的式子只差一个负号。后来瓦里尼翁（Pierre Varignon）指出了这一点。$p$一超过$1$，式子去掉负号，报的就是曲线另一头的面积了。
 
 - id: p2
   tier: easy
@@ -120,55 +166,70 @@
 - id: p5
   tier: hard
   statement: |
-    （1）设$f$、$g$在$(a,b]$上连续，并且处处为正。又设$x\to a^+$时$\frac{f(x)}{g(x)}\to L$，$L$是正数。证明$\int_a^bf(x)\,\dd x$和$\int_a^bg(x)\,\dd x$同时收敛或同时发散。
+    埃及的卡纳克神庙出土过一只三千多年前的水钟。它是一只敞口的石盆，靠近盆底有个小孔。水慢慢流出去，看水面降到哪条刻线，就知道过了多久。麻烦的是，水越浅，流得越慢。
 
-    （2）判断$\int_0^1\frac{\dd x}{\sqrt{\sin x}}$和$\int_0^1\frac{\dd x}{1-\cos x}$是否收敛。
+    把它理想化。孔开在盆的最低处，水深以分米为单位。水深$h$时，每小时流出$\sqrt h$升，快流干时也照这个式子。这时水面的面积是$A(h)$平方分米，$A$在$(0,1]$上连续（continuous），处处为正。
+
+    （1）说明水从深$1$分米降到深$\varepsilon$分米，要用$\int_\varepsilon^1\frac{A(h)}{\sqrt h}\,\dd h$小时。直筒形的盆${A(h)=1}$，水快流干时流速趋于$0$。它流得干吗？
+
+    （2）要让水面匀速下降，刻线才能一样密。设盆的水平截面都是圆，它的半径和深度$h$该是什么关系？
+
+    照这个关系，水深降到一半时，水面的直径该是盆口的百分之几？原物的盆口直径 44.4 厘米，盆底直径 23 厘米，盆壁当作直的，它是百分之几？
+
+    （3）能不能反过来，造一只盆，装的水有限，打开小孔却永远流不干？在${A(h)=\frac1{h^q}}$（${q>0}$）里找，把行得通的$q$全找出来。
   hints:
     - |
-      （1）靠近$a$的一小段上，$\frac{f(x)}{g(x)}$离$L$很近。能不能把它夹在$L$的两个倍数之间？
+      （1）水面降低$\dd h$，盆里少了多少水？流掉这些水要多久？
 
-      （2）$x\to0^+$时，两个被积函数各像哪一个幂？
+      （2）水面每小时降低多少？让它是常数。
+
+      （3）装多少水是一个积分，流多久是另一个积分。分别看它们收不收敛（converge）。
     - |
-      （1）有${\delta>0}$，使${a<x\le a+\delta}$时${\frac L2g(x)\le f(x)\le2Lg(x)}$。$[a+\delta,b]$上是普通的定积分（definite integral）。
+      （1）薄薄一层水是$A(h)\,\dd h$升，用时$\frac{A(h)}{\sqrt h}\,\dd h$。直筒形的积分是$\int_0^1\frac{\dd h}{\sqrt h}$。
 
-      （2）$\frac{\sin x}x\to1$，而${1-\cos x=2\sin^2\frac x2}$。
+      （2）水面每小时降低$\frac{\sqrt h}{A(h)}$分米。原物的盆壁是直的，一半深处的直径是盆口、盆底两个直径的平均。
+
+      （3）装的水是$\int_0^1\frac{\dd h}{h^q}$升，流干要$\int_0^1\frac{\dd h}{h^{q+1/2}}$小时。
     - |
-      （1）${L>0}$，所以${\frac L2<L<2L}$。由极限（limit）的意思，在$a$的右侧附近，$\frac{f(x)}{g(x)}$就在这两个数之间。设在$(a,a+\delta]$上都是这样，并且${a+\delta\le b}$。两边乘正数$g(x)$，得
+      （1）水面从$h$降低$\dd h$，流掉的一层水约是$A(h)\,\dd h$升。这时每小时流出$\sqrt h$升，所以用时约$\frac{A(h)}{\sqrt h}\,\dd h$小时。从深$\varepsilon$到深$1$积起来，就是要说明的式子。
+
+      直筒形的盆${A(h)=1}$，流干要用
 
       $$
-      \frac L2g(x)\le f(x)\le2Lg(x)\qquad(a<x\le a+\delta).
+      \int_0^1\frac{\dd h}{\sqrt h}=2\sqrt h\,\Big|_0^1=2
       $$
 
-      $f$、$g$在$[a+\delta,b]$上连续，这一段上是普通的定积分，不影响收不收敛。所以只看$(a,a+\delta]$这一段，在这里用两次比较判别法（comparison test）。
+      小时。这个反常积分（improper integral）收敛，所以流得干。流速虽然趋于$0$，剩下的水也越来越少。最后百分之一的深度，要用去全部时间的十分之一。
 
-      - 设$g$的积分收敛。$2Lg$的积分也收敛，而${0<f\le2Lg}$，所以$f$的积分收敛。
-      - 设$f$的积分收敛。${0<g\le\frac2Lf}$，所以$g$的积分收敛。
+      （2）由第（1）问，水面每小时降低$\frac{\sqrt h}{A(h)}$分米。它等于常数$c$，就是${A(h)=\frac{\sqrt h}c}$，水面的面积和$\sqrt h$成正比。
 
-      一个收敛，另一个就收敛。所以一个发散时，另一个也只能发散。
+      设半径是$r$，则${A=\pi r^2}$。面积和$\sqrt h$成正比，所以$r$和$h^{1/4}$成正比。倒过来说，深度和半径的四次方成正比。
 
-      （2）两个被积函数在$(0,1]$上都连续，都是正的。
+      水深降到一半时，${\bigl(\frac12\bigr)^{1/4}\approx0.84}$，水面的直径该是盆口的$84\%$。原物在一半深处的直径是${\frac{44.4+23}2=33.7}$厘米，约是盆口的$76\%$，比该有的窄一些。
 
-      第一个和$\frac1{\sqrt x}$比，两者之比是
+      窄了，水面就降得偏快：照这里的流法，这时约是开头的 1.2 倍。水深降到两成以前，这个倍数都在 1 和 1.3 之间。换成直筒的盆，降到两成时已经慢到开头的$45\%$。所以那只斜壁的石盆虽然不是分毫不差，已经相当匀了。
 
-      $$
-      \frac{1/\sqrt{\sin x}}{1/\sqrt x}=\sqrt{\frac x{\sin x}}\to1 .
-      $$
+      （3）装的水是$\int_0^1A(h)\,\dd h=\int_0^1\frac{\dd h}{h^q}$升，只在${q<1}$时收敛。
 
-      $\int_0^1\frac{\dd x}{\sqrt x}$收敛，由第（1）问，$\int_0^1\frac{\dd x}{\sqrt{\sin x}}$收敛。
-
-      第二个和$\frac2{x^2}$比。${1-\cos x=2\sin^2\frac x2}$，所以
+      流干的时间是
 
       $$
-      \frac{1/(1-\cos x)}{2/x^2}=\frac{x^2/2}{2\sin^2\frac x2}=\Bigl(\frac{x/2}{\sin(x/2)}\Bigr)^2\to1 .
+      \int_0^1\frac{h^{-q}}{\sqrt h}\,\dd h=\int_0^1\frac{\dd h}{h^{q+1/2}} .
       $$
 
-      $\int_0^1\frac{2\,\dd x}{x^2}$发散，所以$\int_0^1\frac{\dd x}{1-\cos x}$发散。
+      它在${q+\frac12\ge1}$，也就是${q\ge\frac12}$时发散（diverge）。两样都要，就是${\frac12\le q<1}$。所以造得出来，这些$q$全都行。
 
-      两个分母在$0$处都是$0$。第一个分母像$\sqrt x$，第二个像$\frac{x^2}2$。后者趋于$0$快得多，倒数就冲得太快。
+      比如${q=\frac12}$，盆里只有$2$升水。水深降到$\varepsilon$分米要$\ln\frac1\varepsilon$小时，$\varepsilon\to0^+$时没有上界。所以不管等多久，盆里都还有水。
+
+      这只盆越到底下摊得越开，和第（2）问的水钟正好相反。水摊得薄，压不出流速，可是量还不少。同一个$\frac1{\sqrt h}$，配上不同的盆，积出来可以有限，也可以无限。
+
+      真的盆当然流得干。水薄到一定程度，流速就不再照$\sqrt h$算，盆底也摊不到无穷宽。
   reference: |
-    （1）$(a,a+\delta]$上$\frac L2g\le f\le2Lg$，用两次比较判别法。
+    （1）一层水$A(h)\,\dd h$升，流速$\sqrt h$，用时$\frac{A(h)}{\sqrt h}\,\dd h$。直筒形流得干，用$2$小时。
 
-    （2）第一个收敛（像$\frac1{\sqrt x}$），第二个发散（像$\frac2{x^2}$）。
+    （2）$A(h)$和$\sqrt h$成正比，$r$和$h^{1/4}$成正比，即$h$和$r^4$成正比。水深一半时，该是盆口的$2^{-1/4}\approx84\%$，原物是$\frac{33.7}{44.4}\approx76\%$。
+
+    （3）能。水量有限要$q<1$，时间无限要$q+\frac12\ge1$，所以$\frac12\le q<1$。举出一个$q$只算答了一半。
 
 - id: p6
   tier: hard

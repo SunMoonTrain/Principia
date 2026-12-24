@@ -5,7 +5,7 @@
 //   （矢量），电子的能量 = E + m_ec² − E′，对 E′ 二分，使 E_e² = p_e² + (m_ec²)²。这一套里不写康普顿公式；
 // 三是零动量系里光子只改方向、不改能量：零动量系相对实验室的速度 β = E/(E + m_ec²)，入射光子在零动量系里的频率是
 //   实验室的 γ(1 − β) 倍，散射后回到实验室再除以 γ(1 − β cos θ)（相对论多普勒公式两次），得 E′/E = (1 − β)/(1 − β cos θ)。
-// 常量用 CODATA 2022（h、c、e 是定义值，m_e = 9.109 383 7139 × 10⁻³¹ kg）；题面给了 m_ec² = 0.511 MeV 的（p3）按题面算。
+// 常量用 CODATA 2022（h、c、e 是定义值，m_e = 9.109 383 7139 × 10⁻³¹ kg）；题面给了 m_ec² = 0.511 MeV 的（p1、p3）按题面算。
 // 单独运行：npx tsx tools/verify/physics.quantum-mechanics.compton-scattering.ts
 
 import { fileURLToPath } from 'node:url';
@@ -61,7 +61,7 @@ function scatter(E: number, theta: number, mc2: number, what: string): { Ep: num
 export const verification: Verification = {
   lesson: 'physics.quantum-mechanics.compton-scattering',
   notes: {
-    p1: 'λ_C = h/(m_ec)（CODATA 2022，2.426 310 235 38 pm），Δλ = λ_C(1 − cos 135°)；再取钼 Kα 的 70.93 pm 和 20 pm、1 pm 三个入射波长，三套算法（守恒方程二分、康普顿公式、零动量系里两次多普勒）算出 E′、换成波长相减，波长差都相同、等于公式值。',
+    p1: 'E = 662 keV，E′ = 662 − 200 = 462 keV，m_ec² 取题面的 511 keV，cos θ = 1 − 511(1/462 − 1/662) = 0.665843，θ = 48.2530°，距离 3.00·tan θ = 3.3616 m；另一条不用康普顿公式：在地面上对放射源离正下方的距离二分，由几何算出光子要拐的角（来的方向和竖直向上的夹角），再解守恒方程求反冲动能，找动能恰好 200 keV 的那个位置，两者核对。角取 48.3° 得 3.367 m，也在容差以内。再核对动能随角度单调增、最大 477.7 keV，所以角只有一个。',
     p2: 'A：Δλ(60°)/Δλ(120°) = 0.5/1.5，并在 1 keV、100 keV 两种入射光子上用守恒方程核对；B：强度加倍是光子数加倍，每个光子各自散射，取 17.5 keV、θ = 90° 的一个光子和两个光子，每个的 Δλ 都不变（反例）；再核对 Δλ 和入射能量无关；C：θ = 180° 时在 1 keV、100 keV、1.33 MeV、10 MeV 上解守恒方程，|p_e| = p + p′ > p；D：θ = 90° 时同样四种能量，电子方向和入射方向的夹角 arctan(p′/p) 都在 45° 以内，不是 90°（反例）。',
     p3: 'm_ec² 取题面的 0.511 MeV。在 θ = 0°–180° 上每 0.1° 解一次守恒方程，电子动能 K = E − E′ 随 θ 单调增，最大值落在 180°（界），180° 是允许的散射角（取得到）；和 E·2ε/(1 + 2ε)（ε = E/m_ec²）核对。',
     p4: 'E = hc/λ（λ = 1.00 pm，hc 由定义值算），θ = 90°：λ′ = λ + λ_C，E′ = hc/λ′；电子方向 arctan(p′/p) = arctan(λ/λ′)。三套算法算 E′，守恒方程那一套给出电子动量矢量 (p, −p′)，量它和 x 轴的夹角核对。',
@@ -71,13 +71,17 @@ export const verification: Verification = {
     check(Math.abs(hcKeVpm / mec2keV - lambdaCpm) < 1e-12, 'hc/(m_ec²) = h/(m_ec)');
 
     // p1
-    const theta1 = 135 * deg;
-    const p1 = lambdaCpm * (1 - Math.cos(theta1));
-    for (const lam of [70.93, 20, 1]) {
-      const E = hcKeVpm / lam;
-      const { Ep } = scatter(E, theta1, mec2keV, `p1（入射 ${lam} pm）`);
-      agree(hcKeVpm / Ep - lam, p1, `p1：入射 ${lam} pm 时的波长差`, 1e-8);
-    }
+    const E1 = 662;
+    const T1 = 200;
+    const cos1 = 1 - 511 * (1 / (E1 - T1) - 1 / E1);
+    const recoil = (th: number): number => scatter(E1, th, 511, 'p1').K;
+    const grid1 = Array.from({ length: 181 }, (_, i) => recoil(i * deg));
+    check(grid1.every((k, i) => i === 0 || k > grid1[i - 1]), 'p1：反冲动能随散射角单调增，角只有一个');
+    check(Math.abs(grid1[180] - 477.65) < 0.01, 'p1：最大反冲动能 477.65 keV');
+    const height = 3.0;
+    // 放射源在地面 (x, 0)，相机在 (0, height)；光子来的方向和竖直向上 (0, 1) 的夹角
+    const turn = (x: number): number => Math.acos(height / Math.hypot(x, height));
+    const p1 = agree(bisect((x) => recoil(turn(x)) - T1, 0.01, 100), height * Math.sqrt(1 / (cos1 * cos1) - 1), 'p1', 1e-7);
 
     // p2
     const shift = (E: number, th: number, what: string): number => hcKeVpm / scatter(E, th, mec2keV, what).Ep - hcKeVpm / E;

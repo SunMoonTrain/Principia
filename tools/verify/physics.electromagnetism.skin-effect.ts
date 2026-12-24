@@ -6,7 +6,7 @@
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { agree, check, chosen, rk4Until } from './physics.electromagnetism._es.ts';
+import { agree, check, chosen, integrate, rk4Until } from './physics.electromagnetism._es.ts';
 
 const MU0_GIVEN = 4 * Math.PI * 1e-7;
 const EPS0_GIVEN = 8.854e-12;
@@ -28,28 +28,51 @@ function kTilde(w: number, sigma: number, mu = MU0_GIVEN, eps = EPS0_GIVEN): { k
 export const verification: Verification = {
   lesson: 'physics.electromagnetism.skin-effect',
   notes: {
-    p1: 'δ = √(2/(ωμσ))；和完整的复波数核对：k̃² = μ₀ε₀ω² − iμ₀σω 开方，δ = 1/κ（50 Hz 时位移电流的影响约 10⁻¹⁷）。',
-    p2: '逐条用例子（铜，1 kHz 到 1 GHz）：A δ 随频率减小（对）；B δ ∝ 1/√σ，电导率加倍 δ 变小（错）；C 由复波数 2π/k 和 2πδ 相等（良导体，对）；D H 落后 E 45°（arg(k̃/(ωμ)) = −45°，错）；E 磁场和电场能量密度之比 σ/(εω) ≫ 1（对）。',
+    p1: '同样的面电流 K，每单位面积发热 K²/(2σ·厚度)，比值是 δ/t；和数值核对：厚铝里 J = J₀e^(−i k̃ z)（完整的复波数），数值积分出 K = |∫J dz| 和 ∫|J|²/(2σ) dz，再和铝箔里均匀的电流比。',
+    p2: '逐条用例子（完整的复波数）：A σ 取 4 和 0.04 S/m、10 kHz，δ 之比是 10 不是 100（错）；B 铜里深 πδ 处电流和表面反向（错）；C 1 MHz，直径 2 mm 换 4 mm，表面厚 δ 的圆环截面积约加倍，电阻约减半（错）；D 50 Hz 时 ω/k = 2.90 m/s（对）；E 铜 1 MHz 时磁场和电场能量密度之比 |k̃/ω|²/(με) ≫ 1（对）。',
     p3: '交流电阻/直流电阻 = πa²/(2πaδ) = a/(2δ)；和完整复波数核对：δ 由 1/κ 算，再代 a/(2δ)。',
     p4: 'τ = ε/σ；和龙格-库塔法核对：积分 dρ/dt = −(σ/ε)ρ，二分出 ρ 降到 1/e 的时刻。',
   },
   compute() {
     // p1
-    const w1 = 2 * Math.PI * 50;
+    const w1 = 2 * Math.PI * 25e3;
     const s1 = 3.77e7;
-    const p1 = agree((1 / kTilde(w1, s1).kappa) * 1e3, Math.sqrt(2 / (w1 * MU0_GIVEN * s1)) * 1e3, 'p1', 1e-9);
+    const foil = 0.016e-3;
+    const k1 = kTilde(w1, s1);
+    const zMax = 40 / k1.kappa;
+    const reJ = integrate((z) => Math.exp(-k1.kappa * z) * Math.cos(k1.k * z), 0, zMax);
+    const imJ = integrate((z) => -Math.exp(-k1.kappa * z) * Math.sin(k1.k * z), 0, zMax);
+    const K2 = reJ * reJ + imJ * imJ;
+    const heatPot = integrate((z) => Math.exp(-2 * k1.kappa * z), 0, zMax) / (2 * s1);
+    const heatFoil = K2 / (2 * s1 * foil);
+    const p1 = agree(heatFoil / heatPot, Math.sqrt(2 / (w1 * MU0_GIVEN * s1)) / foil, 'p1', 1e-9);
 
     // p2
     const sCu = 5.96e7;
-    const deltas = [1e3, 1e6, 1e9].map((f) => 1 / kTilde(2 * Math.PI * f, sCu).kappa);
-    const A = deltas[0] > deltas[1] && deltas[1] > deltas[2];
-    const B = 1 / kTilde(2 * Math.PI * 1e6, 2 * sCu).kappa > deltas[1];
-    const kt = kTilde(2 * Math.PI * 1e6, sCu);
-    const C = Math.abs((2 * Math.PI) / kt.k / (2 * Math.PI * (1 / kt.kappa)) - 1) < 1e-6;
-    // H̃ = (k̃/(ωμ))Ẽ：k̃ = k − iκ，k ≈ κ，辐角 −45°，磁场落后
-    const D = Math.abs(Math.atan2(-kt.kappa, kt.k)) < 1e-6;
-    const E = sCu / (EPS0_GIVEN * 2 * Math.PI * 1e6) > 1e6;
-    check(A && !B && C && !D && E, 'p2');
+    const dLake = 1 / kTilde(2 * Math.PI * 1e4, 0.04, MU0_GIVEN, 80 * EPS0_GIVEN).kappa;
+    const dSea = 1 / kTilde(2 * Math.PI * 1e4, 4, MU0_GIVEN, 80 * EPS0_GIVEN).kappa;
+    check(Math.abs(dLake / dSea - 10) < 0.05, 'p2 A 的倍数');
+    const A = Math.abs(dLake / dSea - 100) < 5;
+    const k50 = kTilde(2 * Math.PI * 50, sCu);
+    // 深 πδ 处和表面的电流，在一个周期里逐时刻比较方向
+    let sameDir = true;
+    for (let i = 0; i < 40; i++) {
+      const ph = (2 * Math.PI * (i + 0.5)) / 40;
+      if (Math.cos(ph) * Math.cos(ph - (k50.k * Math.PI) / k50.kappa) < 0) sameDir = false;
+    }
+    const B = sameDir;
+    const dMHz = 1 / kTilde(2 * Math.PI * 1e6, sCu).kappa;
+    // 直径 2 mm、4 mm 的导线，表面厚 δ 的一圈的截面积（圆环，不用 2πaδ 的近似）
+    const ring = (a: number) => Math.PI * (a * a - (a - dMHz) ** 2);
+    const rRatio = ring(1e-3) / ring(2e-3);
+    check(Math.abs(rRatio - 0.5) < 0.02, 'p2 C 的倍数');
+    const C = Math.abs(rRatio - 0.25) < 0.05;
+    const vPeak = (2 * Math.PI * 50) / k50.k;
+    const D = Math.abs(vPeak - 3) < 0.15;
+    const wE = 2 * Math.PI * 1e6;
+    const kE = kTilde(wE, sCu);
+    const E = (kE.k ** 2 + kE.kappa ** 2) / (wE * wE * MU0_GIVEN * EPS0_GIVEN) > 1e6;
+    check(!A && !B && !C && D && E, 'p2');
     const p2 = chosen([A, B, C, D, E]);
 
     // p3

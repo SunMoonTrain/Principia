@@ -1,7 +1,7 @@
 // 独立验算 physics.optics.fourier-optics 的 p1–p4（简单题、中等题）。
-// 两套算法：一是讲解里的式子（傅里叶变换的平移、卷积定理：光栅 = 单缝因子 × 多缝因子，余弦光栅只有 0、±1 级）；
+// 两套算法：一是讲解里的式子（积化和差求空间频率、巴比涅原理、平移的相位因子、单元乘排列）；
 // 二是不用变换的性质：把孔径函数在很细的格点上取值，各点的次波按 t(x)·e^{ikx sinθ} 直接相加，在 sinθ 上扫描、黄金分割找峰。
-// 选择题用具体例子逐条核对。
+// 选择题用具体例子逐条核对。难题 p5 的数也顺带核一遍。
 // 单独运行：npx tsx tools/verify/physics.optics.fourier-optics.ts
 
 import { fileURLToPath } from 'node:url';
@@ -37,76 +37,150 @@ const grating = (N: number, d: number, a: number, phase: (j: number) => number =
 export const verification: Verification = {
   lesson: 'physics.optics.fourier-optics',
   notes: {
-    p1: '余弦光栅只有 0、±1 级，sinθ = λ/d；和直接相加核对：宽 200 个周期的 t(x) = ½(1 + cos 2πx/d)，在 sinθ 上扫描，正前方以外最亮的峰再黄金分割。',
-    p2: '逐条用例子（直接相加）：A 40 条缝（a = d/3）平移 d/2，0 到 3 级的光强都不变（对）；B 缝宽比波长大得多：a = 100λ 加倍，第一暗纹的偏角由 0.5730° 变成 0.2865°，比值 0.49999（对）；C 透过率 cos²(πx/d) 的宽光栅 ±2、±3 级的光强不到零级的 10⁻⁸（对）；D 照明宽 2 mm 里一根 0.1 mm 的细丝和同宽的单缝，正前方的光强相差约 360 倍（错）；E 空间频率 q/2π > 1/λ 时要 sinθ > 1，传不到远处（错）。',
-    p3: '单缝因子 (sinβ/β)²，β = π/3；和直接相加核对：60 条缝、每条分 2000 段，第一级方向和正前方的光强之比。',
+    p1: '两个余弦相乘，sinθ = 0.60/0.40 − 0.60/0.48 = 0.25；和直接相加核对：宽 400 μm、带平滑窗的两片透过率之积，0 < sinθ < 1 里只有一个亮峰，再黄金分割；单用一片时整个范围里没有峰。',
+    p2: '逐条用例子：把细杆铺成二维格点，次波直接相加（巴比涅原理，只看旁边的方向），在固定的偏角上绕一圈数亮峰。A 三根互成 120° 的杆 6 个峰，十字 4 个（对）；B 杆宽减半，近处光强 1/4，第一个暗处远一倍（对）；C 十字拆掉一根仍是 4 个（错）；D 三根杆的峰离最近的杆都有 30°（错）；E 弯杆在绕一圈上的平均光强和直杆相差不到两成（错）。',
+    p3: '1 + e^{−2πims/P} 在 m = 4 为零，0.5 nm ≤ s ≤ P/2 里只有 3P/8；和直接相加核对：每条链一个周期里随手取 5 个强弱不同的散射点、共 40 个周期，两条链相差 s，在 0.5 到 1.7 nm 里找第 4 级最暗处；s = P/8 = 0.425 nm 也让第 4 级消失，被题设排除；s = 3P/8 时第 1、2、3、5 级都不为零。',
     p4: '相位交替的两组缝合成周期 2d、零级和原来各级相消，最近的亮纹 sinθ = λ/(2d)；和直接相加核对：缝的相位交替为 0、π（缝宽取 d/2 和 d/4 两种），40 条缝从正前方往外扫到第一个亮峰，再用 2000 条缝在它附近定位置。',
   },
   compute() {
-    // p1（度）
-    const d1 = 2.0e-6;
-    const lam1 = 500e-9;
-    const W1 = 200 * d1;
-    // 照明光束用平滑的 cos² 窗（宽 W1），压掉有限宽度带来的旁瓣，否则零级的旁瓣会把第一级的峰挤偏十万分之几
-    const cosG: Aperture = (x) => [0.5 * (1 + Math.cos((2 * Math.PI * x) / d1)) * Math.cos((Math.PI * x) / W1) ** 2, 0];
-    const I1 = (s: number) => farIntensity(cosG, W1, d1 / 40, lam1, s);
-    // 扫描 0 < s < 1（避开正前方的峰），找最亮处
-    let sBest = 0;
-    let vBest = -1;
-    const w1 = lam1 / W1; // 峰的宽度
-    for (let s = 5 * w1; s < 0.999; s += w1 / 4) {
-      const v = I1(s);
-      if (v > vBest) {
-        vBest = v;
-        sBest = s;
+    // p1（度），长度以 μm 为单位
+    const d1a = 0.4;
+    const d1b = 0.48;
+    const lam1 = 0.6;
+    const W1 = 400;
+    // 平滑的 cos² 窗压掉有限宽度的旁瓣
+    const film = (ds: number[]): Aperture => (x) => [
+      ds.reduce((v, d) => v * 0.5 * (1 + Math.cos((2 * Math.PI * x) / d)), 1) * Math.cos((Math.PI * x) / W1) ** 2,
+      0,
+    ];
+    const w1 = lam1 / W1;
+    /** 0.02 < sinθ < 1 里最亮处的 [sinθ, 光强 / 正前方光强]。 */
+    const brightest = (t: Aperture): [number, number] => {
+      const i0 = farIntensity(t, W1, 0.05, lam1, 0);
+      let best: [number, number] = [0, -1];
+      for (let s = 0.02; s < 1; s += w1 / 3) {
+        const v = farIntensity(t, W1, 0.05, lam1, s) / i0;
+        if (v > best[1]) best = [s, v];
       }
+      return best;
+    };
+    check(brightest(film([d1a]))[1] < 1e-6 && brightest(film([d1b]))[1] < 1e-6, 'p1 单用一片，旁边没有光');
+    const both = film([d1a, d1b]);
+    const [sBest, vBest] = brightest(both);
+    check(vBest > 1e-3, 'p1 叠起来有光');
+    const i0both = farIntensity(both, W1, 0.05, lam1, 0);
+    for (let s = 0.02; s < 1; s += w1 / 3) {
+      if (Math.abs(s - sBest) > 5 * w1) check(farIntensity(both, W1, 0.05, lam1, s) < 1e-5 * i0both, 'p1 只有这一束');
     }
-    const sPeak = argmax(I1, sBest - w1 / 2, sBest + w1 / 2);
-    // 其余方向（第二级的位置）几乎没有光
-    check(I1(2 * lam1 / d1) < 1e-8 * I1(0), 'p1 没有第二级');
-    const formula1 = Math.asin(lam1 / d1) / deg;
+    const sPeak = argmax((s) => farIntensity(both, W1, 0.05, lam1, s), sBest - w1 / 2, sBest + w1 / 2);
+    const formula1 = Math.asin(lam1 * (1 / d1a - 1 / d1b)) / deg;
     const p1 = agree(Math.asin(sPeak) / deg, formula1, 'p1 衍射光的偏角', 1e-6);
 
-    // p2
-    const dA = 1;
-    const lamA = 0.25;
-    const gA = grating(40, dA, dA / 3);
-    const gAshift: Aperture = (x) => gA(x - dA / 2);
-    const optA = [0, 1, 2, 3].every((m) => {
-      const s = (m * lamA) / dA;
-      const i0 = farIntensity(gA, 42 * dA, dA / 200, lamA, s);
-      const i1 = farIntensity(gAshift, 42 * dA, dA / 200, lamA, s);
-      return Math.abs(i0 - i1) < 1e-9 * farIntensity(gA, 42 * dA, dA / 200, lamA, 0);
-    });
-    const halfB = (a: number) => Math.asin(1 / a) / deg; // λ = 1
-    const ratioB = halfB(200) / halfB(100);
-    check(Math.abs(ratioB - 0.5) < 1e-4, 'B：角度小时减半');
-    const optB = Math.abs(ratioB - 0.5) < 1e-4;
-    const dC = 1;
-    const lamC = 0.3;
-    const cos2: Aperture = (x) => [Math.cos((Math.PI * x) / dC) ** 2, 0];
-    const i0C = farIntensity(cos2, 200 * dC, dC / 40, lamC, 0);
-    const optC = [2, 3].every((m) => farIntensity(cos2, 200 * dC, dC / 40, lamC, (m * lamC) / dC) < 1e-8 * i0C) &&
-      farIntensity(cos2, 200 * dC, dC / 40, lamC, lamC / dC) > 0.01 * i0C;
-    const Wd = 2e-3;
-    const aD = 0.1e-3;
-    const wire: Aperture = (x) => [Math.abs(x) > aD / 2 ? 1 : 0, 0];
-    const slit: Aperture = (x) => [Math.abs(x) <= aD / 2 ? 1 : 0, 0];
-    const iw = farIntensity(wire, Wd, 1e-6, 600e-9, 0);
-    const is = farIntensity(slit, Wd, 1e-6, 600e-9, 0);
-    check(iw / is > 300, 'D：正前方相差几百倍');
-    const optD = Math.abs(iw / is - 1) < 0.01;
-    const optE = false; // sinθ = λ·q/2π > 1，没有这个方向（见 notes）
+    // p2：杆从半径 0.15 伸到 1（镜筒半径取 1），宽 w；bend 是弯杆两头方向之差（弧度）
+    type Pt = [number, number, number];
+    const rod = (angle: number, w: number, bend = 0): Pt[] => {
+      const out: Pt[] = [];
+      const nr = 340;
+      const nw = 6;
+      const L = 0.85;
+      const dl = L / nr;
+      let x = 0.15 * Math.cos(angle);
+      let y = 0.15 * Math.sin(angle);
+      for (let i = 0; i < nr; i++) {
+        const a = angle + bend * ((i + 0.5) / nr - 0.5);
+        x += (dl / 2) * Math.cos(a);
+        y += (dl / 2) * Math.sin(a);
+        for (let j = 0; j < nw; j++) {
+          const h = ((j + 0.5) / nw - 0.5) * w;
+          out.push([x - h * Math.sin(a), y + h * Math.cos(a), (dl * w) / nw]);
+        }
+        x += (dl / 2) * Math.cos(a);
+        y += (dl / 2) * Math.sin(a);
+      }
+      return out;
+    };
+    const rods = (angles: number[], w: number, bend = 0) => angles.flatMap((a) => rod(a * deg, w, bend));
+    const at = (pts: Pt[], q: number, phi: number) => {
+      let re = 0;
+      let im = 0;
+      const qx = q * Math.cos(phi);
+      const qy = q * Math.sin(phi);
+      for (const [x, y, s] of pts) {
+        re += s * Math.cos(qx * x + qy * y);
+        im += s * Math.sin(qx * x + qy * y);
+      }
+      return re * re + im * im;
+    };
+    /** 在 |q| 固定的圆上找亮峰（高过最高峰的 15%，相隔 15° 以上算两个），返回方向（度）。 */
+    const spikes = (pts: Pt[], q = 150): number[] => {
+      const v = Array.from({ length: 1440 }, (_, i) => at(pts, q, (i / 4) * deg));
+      const top = Math.max(...v);
+      const peaks: number[] = [];
+      for (let i = 0; i < v.length; i++) {
+        const win = Array.from({ length: 121 }, (_, k) => v[(i + k - 60 + 1440) % 1440]);
+        if (v[i] > 0.15 * top && v[i] === Math.max(...win)) peaks.push(i / 4);
+      }
+      return peaks;
+    };
+    const cross = [0, 90, 180, 270];
+    const three = [0, 120, 240];
+    const w2 = 0.01;
+    check(spikes(rods(cross, w2)).length === 4, 'p2 十字四道');
+    const pk3 = spikes(rods(three, w2));
+    const optA = pk3.length === 6;
+    // B：垂直于一根杆的方向上，近处光强之比和第一个暗处
+    const firstDark = (w: number) => {
+      const pts = rods([0], w);
+      const amp = (q: number) => at(pts, q, Math.PI / 2);
+      let q = 10;
+      while (!(amp(q) < amp(q + 1) && amp(q) < 1e-3 * amp(0.001))) q += 1;
+      return q;
+    };
+    const near = at(rods([0], w2 / 2), 20, Math.PI / 2) / at(rods([0], w2), 20, Math.PI / 2);
+    const optB = Math.abs(near - 0.25) < 0.01 && Math.abs(firstDark(w2 / 2) / firstDark(w2) - 2) < 0.02;
+    const pkC = spikes(rods([0, 90, 180], w2));
+    check(pkC.length === 4, 'p2 拆掉一根还是四道');
+    const optC = pkC.length === 3;
+    const optD = pk3.some((a) => three.some((b) => Math.abs(((a - b + 540) % 360) - 180) < 5));
+    const ringMean = (pts: Pt[]) => {
+      let s = 0;
+      for (let i = 0; i < 1440; i++) s += at(pts, 150, (i / 4) * deg);
+      return s / 1440;
+    };
+    const bent = ringMean(rods(three, w2, Math.PI / 3)) / ringMean(rods(three, w2));
+    check(Math.abs(bent - 1) < 0.2, 'p2 E 弯杆的衍射光总量差不多：' + bent);
+    const optE = bent < 0.1;
     const p2 = chosen([optA, optB, optC, optD, optE]);
 
-    // p3
-    const d3 = 1;
-    const lam3 = 0.2;
-    const g3 = grating(60, d3, d3 / 3);
-    const formula3 = (Math.sin(Math.PI / 3) / (Math.PI / 3)) ** 2;
-    // 每条缝分 2000 段（中点求和的误差 ∝ 1/段数²，分 200 段时有 10⁻⁵ 的偏差）
-    const num3 = farIntensity(g3, 61 * d3, d3 / 6000, lam3, lam3 / d3) / farIntensity(g3, 61 * d3, d3 / 6000, lam3, 0);
-    const p3 = agree(num3, formula3, 'p3 第一级和零级之比', 1e-6);
+    // p3（nm）
+    const P = 3.4;
+    const candidates = [1, 3, 5, 7].map((k) => (k * P) / 8).filter((s) => s >= 0.5 && s <= P / 2);
+    check(candidates.length === 1, 'p3 只有一个解');
+    const cell: [number, number][] = [
+      [0, 1],
+      [0.41, 0.6],
+      [1.13, 0.9],
+      [1.9, 0.3],
+      [2.77, 0.7],
+    ];
+    const order = (m: number, s: number | null) => {
+      let re = 0;
+      let im = 0;
+      const q = (2 * Math.PI * m) / P;
+      for (const off of s === null ? [0] : [0, s])
+        for (let j = 0; j < 40; j++)
+          for (const [z, f] of cell) {
+            re += f * Math.cos(q * (z + j * P + off));
+            im += f * Math.sin(q * (z + j * P + off));
+          }
+      return re * re + im * im;
+    };
+    check(order(4, null) > 1, 'p3 单独一条链第 4 级不缺');
+    check(order(4, P / 8) < 1e-12 * order(4, null), 'p3 s = P/8 也让第 4 级消失，由题设的 0.5 nm 排除');
+    let s3 = 0.5;
+    for (let s = 0.5; s <= P / 2; s += 0.005) if (order(4, s) < order(4, s3)) s3 = s;
+    const p3 = agree(argmax((s) => -order(4, s), s3 - 0.01, s3 + 0.01), candidates[0], 'p3 错开的距离', 1e-6);
+    check([1, 2, 3, 5].every((m) => order(m, p3) > 0.1 * order(m, null)), 'p3 第 1、2、3、5 级都有光');
 
     // p4（度）
     const d4 = 2.0e-6;
@@ -147,6 +221,19 @@ export const verification: Verification = {
     const a2 = firstPeak(d4 / 4);
     check(Math.abs(a1 - a2) < 1e-6 * a1, 'p4 和缝宽无关');
     const p4 = agree(a1, formula4, 'p4 最近的亮纹', 1e-6);
+
+    // p5（难题，不判分）：三角形的口和全敞的口，直接相加核对解答里的数
+    {
+      const W = 1000;
+      const open: Aperture = () => [1, 0];
+      const tri: Aperture = (x) => [1 - (2 * Math.abs(x)) / W, 0];
+      const rel = (t: Aperture, m: number) => farIntensity(t, W, 0.05, 1, m / W) / farIntensity(t, W, 0.05, 1, 0);
+      check(Math.abs(rel(open, 6.5) / 1e-4 - 24.0) < 0.1, 'p5 全敞约 24 倍');
+      check(Math.abs(rel(tri, 6.5) / 1e-4 - 0.23) < 0.005, 'p5 蒙膜约 0.23 倍');
+      check(rel(open, 1) < 1e-9 && Math.abs(rel(tri, 1) - (2 / Math.PI) ** 4) < 1e-5, 'p5 第一条暗纹处');
+      check([3, 5, 7].every((m) => rel(open, m) < 1e-9), 'p5 全敞的暗纹处');
+      check(Math.abs(rel(tri, 3) / 1e-4 - 20.3) < 0.1 && Math.abs(rel(tri, 5) / 1e-4 - 2.63) < 0.01 && rel(tri, 7) < 1e-4, 'p5 蒙膜在 3π、5π、7π 处');
+    }
 
     return {
       p1: { type: 'number', value: p1 },

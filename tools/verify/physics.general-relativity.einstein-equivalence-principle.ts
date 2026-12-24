@@ -3,8 +3,9 @@
 // 光在局部惯性系里走水平直线，舱里看光低 αL²/(2c²)；二是不用这个式子，在局部惯性系里把舱的双曲运动
 // （dv/dt = α(1 − v²/c²)^{3/2}）和光的水平运动交给四阶龙格-库塔法积分，到光走到对面为止读舱升高了多少；
 // 三是匀加速参考系（里德勒坐标）里光线的精确轨迹：水平射出的光是圆心在视界上、半径 c²/α 的圆，
-// 走过水平距离 L 时低 c²/α − √(c⁴/α² − L²)。中等题 p4 另在地面参考系里积分一遍：光按 p1 的结论以 g 下落，
+// 走过水平距离 L 时低 c²/α − √(c⁴/α² − L²)。中等题 p4 另在地面参考系里积分一遍：光按例 1 的结论以 g 下落，
 // 火箭相对地面以 2g 上升，发光时两者竖直速度相同（取 0、0.5 m/s）。
+// p1 的玩具：一是由定理算杯子相对局部惯性系的加速度，二是照牛顿力学在惯性系里积分橡皮筋拉着的球。
 // 潮汐：一是讲解的估计式（竖直相距 h 的两球相对加速度 2gh/R）；二是平方反比引力下把下面那个球和两球的间距一起积分，
 // 间距的加速度写成 GM s(2r+s)/(r²(r+s)²)，免得两个大数相减丢精度。选择题用具体例子逐条核对。
 // 单独运行：npx tsx tools/verify/physics.general-relativity.einstein-equivalence-principle.ts
@@ -43,7 +44,7 @@ function dropByRindlerCircle(alpha: number, L: number): number {
 }
 
 /**
- * 地面参考系里积分（p4 用）：光以 c 水平前进，按 p1 的结论在地面参考系里以 g 下落；火箭相对地面以 aRocket 向上加速。
+ * 地面参考系里积分（p4 用）：光以 c 水平前进，按例 1 的结论在地面参考系里以 g 下落；火箭相对地面以 aRocket 向上加速。
  * 发光时光和舱的竖直速度都是 v0。状态 [光 x, 光 z, 光 vz, 舱 z, 舱 vz]，积到光的 x 等于 L，返回舱里看光低了多少。
  */
 function dropByGroundFrame(aRocket: number, L: number, v0: number): number {
@@ -74,24 +75,66 @@ function tidalStretch(GM: number, r0: number, s0: number, T: number): number {
   return end.y[2] - s0;
 }
 
+/**
+ * p1 的玩具，不用等效原理，照牛顿力学在惯性系里一步步积分（速度 Verlet 法）。竖直向上为正，杯沿高 Y，球低于杯沿 s。
+ * 橡皮筋的拉力 k(s + s0)：s 是球低于杯沿的距离，k·s0 是球升到杯沿时还剩的拉力，设为球重的 share 倍（< 1，提不起）。
+ * 一开始握着不动，球挂在平衡处（拉力等于球重），棍子和球速度都是 V0。然后外界的引力场是 field（向下），杯子的加速度是 cupAcc（向上）。
+ * 积 T 秒，返回球有没有升到杯沿。拉力对离手后棍子的反作用不计（棍子重得多）。
+ */
+function ballGetsIn(field: number, cupAcc: number, V0: number, share: number, T = 5): boolean {
+  const k = 20; // 每千克球的劲度，s⁻²
+  const s0 = (share * g) / k;
+  const depth0 = g / k - s0; // 握着不动时球垂在杯沿下面这么深
+  check(depth0 > 0, 'p1 握着不动时球挂在杯外');
+  const dt = 1e-4;
+  let Y = 0;
+  let V = V0;
+  let y = -depth0;
+  let v = V0;
+  const acc = (s: number): number => -field + k * (s + s0);
+  let a = acc(Y - y);
+  for (let t = 0; t < T; t += dt) {
+    Y += V * dt + 0.5 * cupAcc * dt * dt;
+    V += cupAcc * dt;
+    y += v * dt + 0.5 * a * dt * dt;
+    const next = acc(Y - y);
+    v += 0.5 * (a + next) * dt;
+    a = next;
+    if (Y - y <= 0) return true;
+  }
+  return false;
+}
+
 /** 质量 M 的球心看作质点，它在距离 r 处给每千克物质的引力（大小）。 */
 const pull = (GM: number, r: number): number => GM / (r * r);
 
 export const verification: Verification = {
   lesson: 'physics.general-relativity.einstein-equivalence-principle',
   notes: {
-    p1: '地面实验室相对局部惯性系以 g 向上加速，L = 3.0 km：式子 gL²/(2c²)，和两种不用这个式子的算法核对：局部惯性系里积分实验室的双曲运动（固有加速度 g）到光走完 L；匀加速参考系里光线的精确圆弧。结果换成 nm。',
-    p2: '逐条用例子：A 舱高 1000 km、自由下落，上下两端每千克受地球引力之差 GM/R² − GM/(R+h)² 约 2.6 m/s²，舱里松开的东西明显相对运动（错）；B 局部惯性系里狭义相对论成立，并核对：地面参考系里光以 g 下落（p1 的结论），自由下落的舱也以 g 下落，舱里光走直线（对）；C 地球两侧自由下落的小舱加速度 (0, −9.8)、(0, +9.8)，相对加速度 19.6 不为零，合不成一个惯性系（对）；D 地面附近竖直相距 1 m、2 m 的两球，相对加速度按平方反比引力精确算，1 m 的较小（错）；E 地月距离 3.84×10⁸ m、月球半径 1.737×10⁶ m、GM = 3.986×10¹⁴，近端、远端每千克受地球引力不同，减去月心处的值后仍不同（对）。',
+    p1: '一是讲解的定理：算出每种情形里杯子相对局部惯性系朝杯口的加速度 α（落下、抛出后 0；匀速下降 g；越提越快 g + 3；飞船 9.8），橡皮筋在杯沿处能给球的加速度小于 g（取 0.05g、0.6g、0.95g），α 等于 0 时准能进，α ≥ g 时准不能。二是照牛顿力学在惯性系里积分球和杯子（引力场、杯子的加速度分开给，初速取落下 0、上抛 6、电梯 −10 m/s），看球 5 s 里升不升得到杯沿。两种办法逐条一致。',
+    p2: '逐条用例子：A 舱高 1000 km、自由下落，上下两端每千克受地球引力之差 GM/R² − GM/(R+h)² 约 2.6 m/s²，舱里松开的东西明显相对运动（错）；B 局部惯性系里狭义相对论成立，并核对：地面参考系里光以 g 下落（例 1 的结论），自由下落的舱也以 g 下落，舱里光走直线（对）；C 地球两侧自由下落的小舱加速度 (0, −9.8)、(0, +9.8)，相对加速度 19.6 不为零，合不成一个惯性系（对）；D 地面附近竖直相距 1 m、2 m 的两球，相对加速度按平方反比引力精确算，1 m 的较小（错）；E 地月距离 3.84×10⁸ m、月球半径 1.737×10⁶ m、GM = 3.986×10¹⁴，近端、远端每千克受地球引力不同，减去月心处的值后仍不同（对）。',
     p3: '竖直相距 h = 1.00 m 的两球相对加速度 2gh/R，间距增加 ½·(2gh/R)·t² = ght²/R，t = 4.74 s，换成 μm；和平方反比引力下的积分核对（GM = gR²，下面的球从 r = R 由静止落下，积 4.74 s），容差 5×10⁻⁴（积分里间距呈 cosh 增长、下落途中 r 变小，相对差约 10⁻⁵）。',
     p4: '火箭相对地面 2g、地面相对局部惯性系 g，火箭相对局部惯性系以 3g 加速，舱里看光低 3gL²/(2c²)，L = 4.00 m，换成 10⁻¹⁵ m；和局部惯性系里积分（固有加速度 3g 的双曲运动）、精确圆弧、地面参考系里积分（光以 g 下落、火箭以 2g 上升，发光时竖直速度取 0、0.5 m/s；后者两个高度都约 v₀t，相减丢有效数字，容差 10⁻⁶）核对。',
   },
   compute() {
-    // p1（nm）
-    const L1 = 3.0e3;
-    const exact1 = dropFormula(g, L1);
-    agree(dropByInertialFrame(g, L1), exact1, 'p1 局部惯性系里积分', 1e-9);
-    agree(dropByRindlerCircle(g, L1), exact1, 'p1 匀加速参考系里的精确圆弧', 1e-9);
-    const p1 = exact1 * 1e9;
+    // p1：[引力场, 杯子在惯性系里向上的加速度, 初速]
+    const cases1: [string, number, number, number][] = [
+      ['A 松手落下', g, -g, 0],
+      ['B 上抛离手后', g, -g, 6],
+      ['C 匀速下降的电梯', g, 0, -10],
+      ['D 越提越快', g, 3, 0],
+      ['E 加速的飞船', 0, 9.8, 0],
+    ];
+    const getsIn = cases1.map(([name, field, cupAcc, V0]) => {
+      const alpha = cupAcc + field; // 杯子相对局部惯性系（在惯性系里以 −field 加速）朝杯口的加速度
+      const byTheorem = Math.abs(alpha) < 1e-12;
+      check(byTheorem || alpha >= g, `p1 ${name}：α 不是 0 就不小于 g`);
+      for (const share of [0.05, 0.6, 0.95]) {
+        check(ballGetsIn(field, cupAcc, V0, share) === byTheorem, `p1 ${name}：积分和定理一致（杯沿处的拉力是球重的 ${share} 倍）`);
+      }
+      return byTheorem;
+    });
+    const p1 = chosen(getsIn);
 
     // p2
     const R = 6.37e6;
@@ -102,7 +145,7 @@ export const verification: Verification = {
     const diffA = pull(GMe, R) - pull(GMe, R + hA);
     check(diffA > 1, 'p2 A 大舱里潮汐加速度明显不为零');
     const optA = diffA === 0;
-    // B：地面参考系里光水平射出后以 g 下落（p1 的结论，这里用 p1 的算法），自由下落的舱也以 g 下落：
+    // B：地面参考系里光水平射出后以 g 下落（例 1 的结论，这里在局部惯性系里积分），自由下落的舱也以 g 下落：
     // 光相对舱的竖直位移为零，舱里光走直线，和狭义相对论一致
     const LB = 3.0e3;
     const tB = LB / c;
@@ -149,7 +192,7 @@ export const verification: Verification = {
     const p4 = exact4 * 1e15;
 
     return {
-      p1: { type: 'number', value: p1 },
+      p1: { type: 'choice', value: p1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: p3 },
       p4: { type: 'number', value: p4 },

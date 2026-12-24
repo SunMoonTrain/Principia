@@ -159,8 +159,9 @@ export const verification: Verification = {
       '另在「前 40 项任意、此后按周期 1–4 循环」的子集上随机查这族子集对并、交封闭。E：先在有限的模型 {1,2}×{1,2}（开集 U×{1,2}）上穷举，' +
       '(1,1)、(1,2) 隔不开；再在 ℝ² 上随机取 2000 对含 0 的 U₁、U₂（有限个开区间的并），(U₁×ℝ)∩(U₂×ℝ) 总含 (0, 0.5)，所以 (0,0)、(0,1) 隔不开。',
     p2:
-      '先查给的 8 个集合组成拓扑。点列 1,2,1,2,…：对每一点、每个含它的开集，照定义在前 2000 项里找起点 N ≤ 100，使此后各项都在开集里；' +
-      '再用「循环节 {1,2} 落在每个含 x 的开集里」核对一遍。数满足的点有几个。',
+      '含 x 的最小的开集是 x 的正约数全体 D(x)：先查 D(x) 对「约数」封闭，是开集。办法一：造一列 20000 项的伪随机骰子点数，' +
+      '对 1 到 100 的每个 x 看第 N 项（N 到 10000）以后是不是都在 D(x) 里。办法二：甲数 6 的倍数，乙取 1 到 6 的最小公倍数的倍数。' +
+      '另在 {1,…,12} 上列出全部开集，查它们组成拓扑，再照「每个含 x 的开集都装得下」的定义逐点判，和只看 D(x) 的判法一致。',
     p3:
       '把 {1},{2},{1,3},{2,4},{1,2,5} 任取若干个求并（2⁵ 种取法，空取是 ∅），查这一族是拓扑；再对 10 对不同的点逐对找不相交的开集' +
       '（邻域都含开集，所以只查开集），数找不到的对数。另用每点的最小开集（含它的开集之交）两两是否相交核对。',
@@ -282,15 +283,52 @@ export const verification: Verification = {
     const p1 = trueOptions([optA, optB, optC, optD, optE]);
 
     // ---- p2 ----
-    const famP2 = [0, sub(1), sub(2), sub(1, 2), sub(1, 2, 3), sub(1, 2, 4), sub(1, 2, 3, 4), sub(1, 2, 3, 4, 5)];
-    if (!isTopology(5, famP2)) throw new Error('p2：给的族不是拓扑');
-    const seq2 = (k: number) => (k % 2 === 1 ? 1 : 2);
-    let p2 = 0;
-    for (let x = 1; x <= 5; x++) {
-      const a = convergesTo(famP2, seq2, x);
-      if (a !== convergesToByTail(famP2, sub(1, 2), x)) throw new Error(`p2：两种算法在 ${x} 处不一致`);
-      if (a) p2++;
+    const divisors = (n: number): number[] => Array.from({ length: n }, (_, i) => i + 1).filter((d) => n % d === 0);
+    const M = 100;
+    for (let x = 1; x <= M; x++) {
+      const D = divisors(x);
+      for (const d of D) if (divisors(d).some((e) => !D.includes(e))) throw new Error(`p2：D(${x}) 不是开集`);
     }
+    // 办法一：模拟
+    const rng2 = makeRng(60);
+    const dice = Array.from({ length: 20000 }, () => 1 + Math.floor(rng2() * 6));
+    const still = Array.from({ length: 20000 }, () => 6);
+    const limitsOf = (seq: number[]): number[] => {
+      const out: number[] = [];
+      for (let x = 1; x <= M; x++) {
+        const D = new Set(divisors(x));
+        let last = -1; // 最后一个不在 D(x) 里的项的位置
+        seq.forEach((v, k) => {
+          if (!D.has(v)) last = k;
+        });
+        if (last < 10000) out.push(x);
+        else if (last < 19000) throw new Error('p2：模拟的点列太短，判不清');
+      }
+      return out;
+    };
+    const limStill = limitsOf(still);
+    const limDice = limitsOf(dice);
+    // 办法二：最小公倍数
+    const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
+    const lcm = [1, 2, 3, 4, 5, 6].reduce((a, b) => (a * b) / gcd(a, b), 1);
+    if (limStill.length !== Math.floor(M / 6) || limStill.some((x) => x % 6 !== 0)) throw new Error('p2：甲的两种算法不一致');
+    if (limDice.length !== Math.floor(M / lcm) || limDice.some((x) => x % lcm !== 0)) throw new Error('p2：乙的两种算法不一致');
+    // {1,…,12} 上列出全部开集，照定义判循环节为 S 的点列收敛于哪些点
+    {
+      const n = 12;
+      const open: number[] = [];
+      for (let U = 0; U < 1 << n; U++) {
+        let ok = true;
+        for (let x = 1; x <= n && ok; x++) if (U & (1 << (x - 1)) && divisors(x).some((d) => !(U & (1 << (d - 1))))) ok = false;
+        if (ok) open.push(U);
+      }
+      if (!isTopology(n, open)) throw new Error('p2：{1,…,12} 上的开集不组成拓扑');
+      for (const S of [[6], [1, 2, 3, 4, 5, 6], [1, 2, 3], [4, 6], [2, 5]])
+        for (let x = 1; x <= n; x++)
+          if (convergesToByTail(open, sub(...S), x) !== S.every((s) => x % s === 0)) throw new Error('p2：照定义判和看约数判不一致');
+      if (convergesTo(open, () => 6, 12) !== true || convergesTo(open, (k) => (k % 2 ? 4 : 6), 6) !== false) throw new Error('p2：照定义模拟对不上');
+    }
+    const p2 = [limStill.length, limDice.reduce((a, b) => a + b, 0)]; // 乙收敛于哪些点，取它们的和；不收敛就是 0
 
     // ---- p3 ----
     const gens3 = [sub(1), sub(2), sub(1, 3), sub(2, 4), sub(1, 2, 5)];
@@ -389,7 +427,7 @@ export const verification: Verification = {
 
     return {
       p1: { type: 'choice', value: p1 },
-      p2: { type: 'number', value: p2 },
+      p2: { type: 'tuple', value: p2 },
       p3: { type: 'number', value: p3 },
       p4: { type: 'choice', value: p4 },
     };
