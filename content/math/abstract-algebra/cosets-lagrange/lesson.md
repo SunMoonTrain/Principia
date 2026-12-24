@@ -175,7 +175,7 @@ $rH$里的两个操作，都把位置 1 上的原子送到位置 2。$s$先不�
 
 ## 常见误区
 
-- 「$d$整除:term[群]{id="math.abstract-algebra.group"}的元素个数$|G|$时，群里一定有$d$个元素的:term[子群]{id="math.abstract-algebra.subgroup"}。」不对：:term[拉格朗日定理]{id="math.abstract-algebra.lagrange-theorem"}只说子群的元素个数一定是$|G|$的因数，没说每个因数都取得到。12 个元素的:term[交错群]{id="math.abstract-algebra.alternating-group"}（alternating group）$A_4$就没有 6 个元素的子群，这里不证，交错群见[置换的奇偶性](lesson:math.abstract-algebra.permutation-parity)。
+- 「$d$整除:term[群]{id="math.abstract-algebra.group"}的元素个数$|G|$时，群里一定有$d$个元素的:term[子群]{id="math.abstract-algebra.subgroup"}。」不对：:term[拉格朗日定理]{id="math.abstract-algebra.lagrange-theorem"}只说子群的元素个数一定是$|G|$的因数，没说每个因数都取得到。12 个元素的:term[交错群]{id="math.abstract-algebra.alternating-group"}（alternating group）$A_4$就没有 6 个元素的子群，证明见[西罗定理](lesson:math.abstract-algebra.sylow#thm-a4-no-six)。交错群见[置换的奇偶性](lesson:math.abstract-algebra.permutation-parity)。
 - 「:term[左陪集]{id="math.abstract-algebra.coset"}就是右陪集。」不对：例 1 里${rH\ne Hr}$。:term[阿贝尔群]{id="math.abstract-algebra.abelian-group"}里两者总相同，不交换的群里就不一定。
 - 「:term[欧拉定理]{id="math.abstract-algebra.euler-theorem"}里的$\varphi(n)$，就是使${a^k\equiv1\pmod n}$的最小正整数$k$。」不对：最小的$k$是$[a]$在$\Z_n^\times$里的:term[阶]{id="math.abstract-algebra.element-order"}。它整除$\varphi(n)$，可以更小。例如${2^3=8\equiv1\pmod7}$，而${\varphi(7)=6}$。
 - 「拉格朗日定理就是:term[拉格朗日中值定理]{id="math.calculus.mean-value-theorem"}（mean value theorem）。」不对：两条定理都以拉格朗日命名，说的却是两回事。前者讲群和子群的元素个数，后者讲函数的导数。
