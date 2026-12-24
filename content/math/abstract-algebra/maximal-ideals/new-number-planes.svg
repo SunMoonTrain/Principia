@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 286" width="660" height="286" fill="currentColor">
+  <!-- 三个平面，点 (a, b) 表示 a + bα。中心 (110,140)、(330,140)、(550,140)，每格 28 像素，画 -3 到 3。 -->
+  <defs>
+    <g id="new-number-planes-grid">
+      <path d="M-84 -84V84 M-56 -84V84 M-28 -84V84 M28 -84V84 M56 -84V84 M84 -84V84 M-84 -84H84 M-84 -56H84 M-84 -28H84 M-84 28H84 M-84 56H84 M-84 84H84" fill="none" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.22" />
+      <path d="M-90 0H92 M0 90V-92" fill="none" stroke="currentColor" stroke-width="1.2" />
+      <path d="M98 0L90 -3.5V3.5Z M0 -98L-3.5 -90H3.5Z" />
+    </g>
+  </defs>
+  <g transform="translate(110 140)">
+    <use href="#new-number-planes-grid" />
+    <circle cx="0" cy="0" r="5" style="fill: var(--accent, #2563eb)" />
+  </g>
+  <g transform="translate(330 140)">
+    <use href="#new-number-planes-grid" />
+    <path d="M-84 84L84 -84 M-84 -84L84 84" fill="none" style="stroke: var(--accent, #2563eb)" stroke-width="3" />
+  </g>
+  <g transform="translate(550 140)">
+    <use href="#new-number-planes-grid" />
+    <path d="M0 84V-84" fill="none" style="stroke: var(--accent, #2563eb)" stroke-width="3.6" />
+  </g>
+  <g font-size="15" font-style="italic" text-anchor="middle">
+    <text x="205" y="159">a</text>
+    <text x="425" y="159">a</text>
+    <text x="645" y="159">a</text>
+    <text x="96" y="50">b</text>
+    <text x="316" y="50">b</text>
+    <text x="536" y="50">b</text>
+  </g>
+  <g font-size="16" text-anchor="middle">
+    <text x="110" y="24">平方等于 −1</text>
+    <text x="330" y="24">平方等于 1</text>
+    <text x="550" y="24">平方等于 0</text>
+  </g>
+  <g font-size="14" text-anchor="middle">
+    <text x="110" y="254">只有原点</text>
+    <text x="330" y="254">两条斜线</text>
+    <text x="550" y="254">一条竖线</text>
+    <text x="110" y="276">添出一个域</text>
+    <text x="330" y="276">两个极大理想</text>
+    <text x="550" y="276">一个极大理想</text>
+  </g>
+</svg>

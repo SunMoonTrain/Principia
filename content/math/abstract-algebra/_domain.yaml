@@ -865,3 +865,21 @@ glossary:
       系数在同一个域里、不全为$0$的两个多项式，公因式里次数最高且首一的那一个，可以用辗转相除求出。
     definedIn: math.abstract-algebra.polynomial-rings
     anchor: def-polynomial-gcd
+  - id: math.abstract-algebra.prime-ideal
+    zh: |
+      素理想
+    en: |
+      prime ideal
+    brief: |
+      交换环$R$里不等于$R$的理想$P$，只要${ab\in P}$，就有${a\in P}$或${b\in P}$。等价的说法是，商环$R/P$是整环。
+    definedIn: math.abstract-algebra.maximal-ideals
+    anchor: def-prime-ideal
+  - id: math.abstract-algebra.maximal-ideal
+    zh: |
+      极大理想
+    en: |
+      maximal ideal
+    brief: |
+      交换环$R$里不等于$R$的理想$M$，没有别的理想严格夹在$M$和$R$之间。等价的说法是，商环$R/M$是域。
+    definedIn: math.abstract-algebra.maximal-ideals
+    anchor: def-maximal-ideal
