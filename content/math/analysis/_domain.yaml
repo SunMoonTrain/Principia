@@ -940,7 +940,7 @@ glossary:
     en: |
       Bernoulli polynomial
     brief: |
-      多项式$B_n(x)=\sum_{k=0}^n\binom nkB_kx^{n-k}$，$B_k$是伯努利数。$n\ge1$时，$B_n(x+1)-B_n(x)=nx^{n-1}$。
+      多项式$B_n(x)=\sum_{k=0}^n\binom nkB_kx^{n-k}$，$B_k$是伯努利数，约定$x^0=1$。$n\ge1$时，$B_n(x+1)-B_n(x)=nx^{n-1}$。
     definedIn: math.analysis.bernoulli-numbers
     anchor: def-bernoulli-polynomials
   - id: math.analysis.euler-maclaurin-formula

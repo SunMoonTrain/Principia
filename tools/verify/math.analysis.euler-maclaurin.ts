@@ -99,8 +99,9 @@ export const verification: Verification = {
   lesson: 'math.analysis.euler-maclaurin',
   notes: {
     p1:
-      '（1）直接取八个点求平均，并核对它等于 [0, 2π] 上八等分的梯形法除以 2π。（2）在 θ = 0 和 θ = 2π 处各算出 1 到 199 阶的泰勒系数，' +
-      '一百个修正项逐个相加；另用细分求积核对周长（0.902780）。',
+      '（1）直接取八个点求平均，并核对它等于 [0, 2π] 上八等分的梯形法除以 2π。（2）取 16 个点求平均，写到十位小数，和印出的 0.9927799272 逐位比，' +
+      '要求恰好只有一位不同；另用细分求积算准确值，核对拿改对以后的数代替它，（3）的三位小数不变。（3）在 θ = 0 和 θ = 2π 处各算出 1 到 199 阶的泰勒系数，' +
+      '一百个修正项逐个加到（1）上，再和改对以后的数相减。',
     p2: '五个函数都真的做 10、20、40 段的梯形法，和高斯-勒让德求积的积分值相减，看哪一个三次都和题面的三位数一致。',
     p3:
       'e^{−x²} 的三阶导数用多项式递推算出，按题面的办法（第二个修正项的大小）从 n = 1 往上找第一个合格的段数；' +
@@ -120,22 +121,34 @@ export const verification: Verification = {
     if (Math.abs(trapezoid(ellipse, 0, 2 * Math.PI, 8) / (2 * Math.PI) - average) > 1e-14) throw new Error('p1：平均值和梯形法不一致');
     const perimeter = gaussLegendre(ellipse, grid(0, 2 * Math.PI, 40)) / (2 * Math.PI);
     if (Math.abs(perimeter - average) > 2e-5) throw new Error('p1：平均值和周长差得太远');
-    // 半轴 1/(2π)、0.8/(2π) 的椭圆的周长
-    const arc = gaussLegendre((t) => Math.hypot(Math.sin(t), 0.8 * Math.cos(t)) / (2 * Math.PI), grid(0, 2 * Math.PI, 40));
-    if (Math.abs(arc - perimeter) > 1e-13) throw new Error('p1：题面的椭圆周长和积分不一致');
+    // 半轴 1、0.8 的椭圆的周长，除以 2π 就是等长的圆的半径
+    const arc = gaussLegendre((t) => Math.hypot(Math.sin(t), 0.8 * Math.cos(t)), grid(0, 2 * Math.PI, 40));
+    if (Math.abs(arc / (2 * Math.PI) - perimeter) > 1e-13) throw new Error('p1：等长的圆的半径和题面的积分不一致');
     // 修正项：B₂ⱼ h²ʲ/(2j)! × (2j−1)! × 两端泰勒系数之差；|B₂ⱼ|/(2j)! 约是 2/(2π)²ʲ
     const left = ellipseTaylor(0, 1, 199);
     const right = ellipseTaylor(0, 1, 199); // sin 2π = 0，cos 2π = 1
     let corrections = 0;
     for (let j = 1; j <= 100; j++) corrections += (right[2 * j - 1] - left[2 * j - 1]) * 2 * Math.pow(1 / 8, 2 * j);
     if (left.some((c, k) => k % 2 === 1 && c !== 0)) throw new Error('p1：θ = 0 处的奇数阶导数不是零');
+    // 泊松印出的数，和 16 点平均值逐位比
+    const printed = '0.9927799272';
+    let sum16 = 0;
+    for (let k = 0; k < 16; k++) sum16 += ellipse((k * Math.PI) / 8);
+    const correct = (sum16 / 16).toFixed(10);
+    const wrong = [...printed].flatMap((c, i) => (c === correct[i] ? [] : [i]));
+    if (wrong.length !== 1) throw new Error(`p1：印出的数和 16 点平均值有 ${wrong.length} 位不同`);
+    const place = wrong[0] - 1; // 去掉开头的「0.」，从 1 数起
+    const digit = Number(correct[wrong[0]]);
+    const gap = Math.abs(Number(correct) - (average + corrections)) * 1e5;
+    // 改对以后的数和真正的准确值差 5×10⁻¹⁰，不影响照题面取的三位小数
+    if (gap.toFixed(3) !== (Math.abs(perimeter - average) * 1e5).toFixed(3)) throw new Error('p1：用改对以后的数和用准确值，三位小数不一样');
 
     // p2
     const candidates: ((x: number) => number)[] = [
       (x) => x ** 2 * (1 - x) ** 2,
       (x) => Math.sin(Math.PI * x),
       Math.sqrt,
-      (x) => 1 / (1 + x),
+      (x) => x ** 2 * (3 - 2 * x),
       (x) => (x - 0.5) ** 4,
     ];
     const target = ['3.33e-6', '2.08e-7', '1.30e-8'];
@@ -199,7 +212,7 @@ export const verification: Verification = {
     const digit21 = Number(digitsOf(gamma, 21).at(-1));
 
     return {
-      p1: { type: 'tuple', value: [average, corrections] },
+      p1: { type: 'tuple', value: [average, place, digit, gap] },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: p3 },
       p4: { type: 'tuple', value: [needed, digit21] },

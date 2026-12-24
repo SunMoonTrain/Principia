@@ -58,8 +58,12 @@ export const verification: Verification = {
     p1: '把 1⁹ + … + n⁹ 直接加出来，减去印出的前五项，除以 n²；n = 1 到 30 得到的是同一个数，用大整数分数算。',
     p2:
       '照题面的判据逐个判：p 是大于 3 的素数，B₂ 到 B_{p−3} 都要在表里，分子都不被 p 整除。' +
+      'm 有一个素因子 p 通过就能断定（xᵐ 是 x^(m/p) 的 p 次方），所以合数 2023 也照素因子查。' +
       '表里的数另用秋山—谷川算法核对。',
-    p3: '把 n = 4 代进题面的等式，用分数解 B₈；先照正确的除法解出 −1/30，确认等式抄得对，再把除法颠倒。',
+    p3:
+      '把 n = 4 代进题面的等式，系数照题面一步步除、一步步乘，用分数解 B₈。' +
+      '先照正确的除法解出 −1/30，确认等式抄得对；再把五次除法逐个颠倒，看哪一个报出 139/630，并核对只有一个。' +
+      '不在选项里的 (2n−4)/6 也颠倒一次，确认报出的不是 139/630。',
     p4:
       '用秋山—谷川算法把 B₁₀₀ 真的算出来（大整数分数），读出最简分母和小数点后三位；' +
       '另核对它是负数、整数部分 79 位，以及加上那些素数的倒数以后是整数（k = 1 到 50 都查了）。',
@@ -101,28 +105,45 @@ export const verification: Verification = {
     ]);
     for (const [index, value] of table) if (!equal(value, B[index])) throw new Error('p2：表里的 B' + index + ' 不对');
     const p2: number[] = [];
-    [5, 17, 19, 7, 691].forEach((p, i) => {
-      if (!isPrime(p) || p <= 3) return;
+    const passes = (p: number): boolean => {
       for (let k = 2; k <= p - 3; k += 2) {
         const value = table.get(k);
-        if (!value || value[0] % BigInt(p) === 0n) return;
+        if (!value || value[0] % BigInt(p) === 0n) return false;
       }
-      p2.push(i + 1);
+      return true;
+    };
+    [5, 17, 19, 2023, 691].forEach((m, i) => {
+      for (let p = 5; p <= m; p++) {
+        if (m % p === 0 && isPrime(p) && passes(p)) {
+          p2.push(i + 1);
+          return;
+        }
+      }
     });
 
     // p3
-    const solveB8 = (quotient: Fraction): Fraction => {
-      const m = 8n;
-      const terms = [
-        multiply(fraction(-1n, 2n), quotient),
-        multiply(B[2], fraction(m, 2n)),
-        multiply(B[4], fraction(m * (m - 1n) * (m - 2n), 24n)),
-        multiply(B[6], fraction(m * (m - 1n) * (m - 2n) * (m - 3n) * (m - 4n), 720n)),
-      ];
+    // 依次是 (2n−1)/(2n+1)、2n/2、(2n−1)/3、(2n−2)/4、(2n−3)/5、(2n−4)/6；前五个就是选项 A 到 E。
+    const divisions: readonly Fraction[] = [
+      [7n, 9n],
+      [8n, 2n],
+      [7n, 3n],
+      [6n, 4n],
+      [5n, 5n],
+      [4n, 6n],
+    ];
+    /** 第 flipped 次除法写反（−1 表示都没有写反）时解出的 B₈。 */
+    const solveB8 = (flipped: number): Fraction => {
+      const q = divisions.map(([a, b], k) => (k === flipped ? fraction(b, a) : fraction(a, b)));
+      const c2 = q[1];
+      const c4 = multiply(multiply(c2, q[2]), q[3]);
+      const c6 = multiply(multiply(c4, q[4]), q[5]);
+      const terms = [multiply(fraction(-1n, 2n), q[0]), multiply(B[2], c2), multiply(B[4], c4), multiply(B[6], c6)];
       return negate(terms.reduce(add));
     };
-    if (!equal(solveB8(fraction(7n, 9n)), B[8])) throw new Error('p3：照正确的除法解出的不是 B₈');
-    const p3 = solveB8(fraction(9n, 7n));
+    if (!equal(solveB8(-1), B[8])) throw new Error('p3：照正确的除法解出的不是 B₈');
+    const reported = fraction(139n, 630n);
+    const matches = divisions.map((_, k) => k).filter((k) => equal(solveB8(k), reported));
+    if (matches.length !== 1 || matches[0] > 4) throw new Error('p3：报出 139/630 的不是恰好一个选项');
 
     // p4
     for (let k = 1; k <= 50; k++) {
@@ -139,7 +160,7 @@ export const verification: Verification = {
     return {
       p1: { type: 'number', value: toNumber(last) },
       p2: { type: 'choice', value: p2 },
-      p3: { type: 'number', value: toNumber(p3) },
+      p3: { type: 'choice', value: [matches[0] + 1] },
       p4: { type: 'tuple', value: [Number(denominator), Number(digits)] },
     };
   },

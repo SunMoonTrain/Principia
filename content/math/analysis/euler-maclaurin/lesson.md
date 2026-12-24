@@ -5,15 +5,15 @@ title: |
 goal: |
   会用欧拉-麦克劳林公式在和与积分之间互相换算，并估计剩下的误差。
 prerequisites: [math.analysis.bernoulli-numbers, math.analysis.fourier-convergence]
-minutes: 81
+minutes: 82
 summary: |
   和与积分之差，由两端的导数配上伯努利数补出，误差估得出。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
 
-1735 年前后，还没有人知道$\sum\frac1{n^2}$等于$\frac{\pi^2}6$。这个:term[级数]{id="math.analysis.series"}（series）:term[收敛]{id="math.analysis.convergent-series"}（convergent series）得极慢。一项一项地加，要准到八位小数，得加上亿项。
+1735 年秋天，还没有人知道$\sum\frac1{n^2}$等于$\frac{\pi^2}6$。这个:term[级数]{id="math.analysis.series"}（series）:term[收敛]{id="math.analysis.convergent-series"}（convergent series）得极慢。一项一项地加，要准到八位小数，得加上亿项。
 
 欧拉（Leonhard Euler）只加了前十项，得到$1.549\,767\cdots$，连第一位小数都不对。他再补上几个小数，就写出了二十位：
 
@@ -95,7 +95,7 @@ $$
 \frac1{e^D-1}=\frac D{e^D-1}\cdot\frac1D .
 $$
 
-先积分，再用$\frac D{e^D-1}$改一改，就是求和。这个因子我们认识，它的系数就是:term[伯努利数]{id="math.analysis.bernoulli-number"}：
+先积分，再用$\frac D{e^D-1}$改一改，就是求和。这个因子我们认识。它的$D^n$的系数是$\frac{B_n}{n!}$，$B_n$就是:term[伯努利数]{id="math.analysis.bernoulli-number"}：
 
 $$
 \frac D{e^D-1}=1-\frac D2+\frac{D^2}{12}-\frac{D^4}{720}+\cdots
@@ -314,7 +314,7 @@ $m$稍大，左边的和就几乎是$1$。这时$|B_{2m}|$几乎就是$\frac{2\,
 
 $\frac t{e^t-1}$展开后，系数是$\frac{B_n}{n!}$。下标是偶数的那些，约按$\frac1{(2\pi)^n}$变小，所以:term[收敛半径]{id="math.analysis.radius-of-convergence"}（radius of convergence）是$2\pi$。学过:term[复指数函数]{id="math.complex-analysis.complex-exponential"}（complex exponential function）的话，还可以看得更直接。${e^{2\pi i}=1}$，分母在$2\pi i$处是零，级数走到那里就[走不过去](lesson:math.complex-analysis.power-series#thm-radius-nearest)了。
 
-$\sum\frac1{n^s}$叫作黎曼 ζ 函数（Riemann zeta function）。$s$是正偶数时，定理 5 给出了它的值。$s$是$3,5,7,\dots$时，到今天也没有人找到这样的式子。
+$\sum\frac1{n^s}$（${s>1}$）叫作黎曼 ζ 函数（Riemann zeta function）。$s$是正偶数时，定理 5 给出了它的值。$s$是$3,5,7,\dots$时，到今天也没有人找到这样的式子。
 
 ### 余项有多大
 
@@ -323,7 +323,7 @@ $\sum\frac1{n^s}$叫作黎曼 ζ 函数（Riemann zeta function）。$s$是正�
 ::anchor{id="thm-em-remainder"}
 **定理 6**　在定理 1 的条件下，(1) $|R_m|\le\frac{|B_{2m}|}{(2m)!}\int_a^b|f^{(2m)}(x)|\dd x$。(2) 再设$f$在$[a,b]$上有$2m+4$阶:term[连续]{id="math.analysis.continuous-function"}的导数，并且$f^{(2m+2)}$和$f^{(2m+4)}$在$[a,b]$上处处都不小于$0$，或者处处都不大于$0$。则$R_m$在$0$和下一个修正项$\frac{B_{2m+2}}{(2m+2)!}\bigl(f^{(2m+1)}(b)-f^{(2m+1)}(a)\bigr)$之间，可以等于其中一个。
 
-读法：(1) 总能用。(2) 要求两阶导数的正负号一路不变，又彼此相同。这时丢掉的第一项就是误差的上限，误差的正负也和它一样。
+读法：(1) 总能用。(2) 要求两阶导数的正负号一路不变，又彼此相同。这时误差的绝对值不超过丢掉的第一项的绝对值。误差不是零时，正负也和这一项一样。
 
 :::proof
 **证明**：(1) 由${|P_{2m}(x)|\le|B_{2m}|}$直接得到。
@@ -371,7 +371,7 @@ $$
 1.7\times10^{-4},\quad3.3\times10^{-7},\quad2.4\times10^{-9},\quad3.3\times10^{-11} .
 $$
 
-由定理 6 的 (2)，停在哪里，误差就不超过没有补的那一项。所以该在修正项最小的地方停。
+这里只看大小，不看正负。由定理 6 的 (2)，停在哪里，误差就不超过没有补的那一项。所以该补到最小的那一项前面为止。
 
 ${N=10}$时，最小的是第$31$项，约$2\times10^{-27}$。再补下去，保证就越来越差。补到第$85$项，单这一项就超过了$1$。一般的$N$在哪里最小，见第 5 题。
 
@@ -484,7 +484,7 @@ $$
 第四步，回到${n=1000}$。这时$r_n$小于$10^{-18}$，不用管。${\ln1000!=1000\ln1000-1000+\frac12\ln1000+C+\frac1{12000}-\cdots}$，算出来约是$5912.128\,178\,5$。除以$\ln10$，
 
 $$
-\lg1000!\approx2567.604\,644\,22 .
+\lg1000!\approx2567.604\,644\,2 .
 $$
 
 所以$1000!$有$2568$位，约是$4.023\,872\,6\times10^{2567}$，这八位数字都是准的。
