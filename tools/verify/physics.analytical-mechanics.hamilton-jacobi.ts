@@ -20,25 +20,41 @@ function hjResidual(H: Hamiltonian, S: (q: number, t: number) => number, q: numb
 export const verification: Verification = {
   lesson: 'physics.analytical-mechanics.hamilton-jacobi',
   notes: {
-    p1: '先在随机点上核对 S 满足方程；由 ∂S/∂α（数值求导）= β 在 t = 3 二分出 q。另外按正则方程从 t = 0 时的状态（q = β、p = ∂S/∂q）积分到 t = 3，两者核对。',
+    p1: '取 m = 1、能量 18，写出这一族抛体的 W(x, y)，沿梯度方向数值地量出 W 增加 10⁻⁴ 要走多远；二分水平速度，使最高点的间距是出手处的 1.5 倍，再按牛顿定律积分这条抛体，读出最高点的高度；和 (6² − 4²)/(2g) 核对。',
     p2: '在 8 个随机的 (q, t)（t > 0）上数值求残差 ½(∂S/∂q)² + ∂S/∂t；A、C 的 α 取随机数（避开 0 和 2）。A、B 处处为零；C 只有 α = 0 或 2 时为零，D 不为零。',
     p3: '先在随机点上数值核对 S 满足方程；由 ∂S/∂α = 0 在 t = 1 二分出 q；另外取 t = 0 时的状态（同样由 β = 0 定出 q，p = ∂S/∂q）按正则方程积分到 t = 1，两者核对；和匀加速运动的公式核对。',
     p4: '在直角坐标里按 H = (p_x² + p_y²)/2 − 1/r 的正则方程（偏导数数值求）积分，从 (1, 0)、p = (0, 1.2) 出发，定位径向速度由正变负的时刻读出 r；和例 2 的轨道 r = (α²/mk)/(1 − e) 核对。',
   },
   compute() {
-    // p1：m = 2、α = 4、β = −1、t = 3
-    const m1 = 2;
-    const al1 = 4;
-    const H1: Hamiltonian = (_q, p) => p[0] ** 2 / (2 * m1);
-    const S1 = (q: number, a: number, t: number): number => a * q - (a * a * t) / (2 * m1);
-    for (let i = 0; i < 4; i++) {
-      if (Math.abs(hjResidual(H1, (q, t) => S1(q, al1, t), 4 * rnd() - 2, 3 * rnd())) > 1e-7) throw new Error('p1 S 不满足方程');
-    }
-    const beta = (q: number, t: number): number => derivative((s) => S1(q, al1 + s, t), 0);
-    const qHJ = bisect((q) => beta(q, 3) + 1, -100, 100);
-    const p0 = derivative((s) => S1(-1 + s, al1, 0), 0);
-    const qDyn = integrateTo(canonical(H1), [bisect((q) => beta(q, 0) + 1, -100, 100), p0], 0, 3, 1e-3)[0];
-    const p1 = agree(agree(qHJ, qDyn, 'p1 两种算法'), -1 + (al1 / m1) * 3, 'p1 q');
+    // p1：|v₀| = 6，等值线间距之比 3 : 2
+    const g1 = 9.8;
+    const spacing = (W: (x: number, y: number) => number, x: number, y: number, up: boolean): number => {
+      const gx = derivative((s) => W(x + s, y), 0);
+      const gy = up ? derivative((s) => W(x, y + s), 0) : 0;
+      const n = Math.hypot(gx, gy);
+      return bisect((s) => W(x + (s * gx) / n, y + (s * gy) / n) - W(x, y) - 1e-4, 0, 1e-3);
+    };
+    const flight = (vx: number): { ratio: number; h: number } => {
+      const vy = Math.sqrt(36 - vx * vx);
+      const W = (x: number, y: number): number => vx * x + (vy ** 3 - Math.max(0, vy * vy - 2 * g1 * y) ** 1.5) / (3 * g1);
+      const top = integrateUntil(
+        (_t, s, out) => {
+          out[0] = s[2];
+          out[1] = s[3];
+          out[2] = 0;
+          out[3] = -g1;
+        },
+        [0, 0, vx, vy],
+        0,
+        1e-3,
+        10,
+        (_t, s) => s[3],
+      )!;
+      // 最高点处动量是水平的，沿水平方向量
+      return { ratio: spacing(W, top.y[0], top.y[1], false) / spacing(W, 0, 0, true), h: top.y[1] };
+    };
+    const vx1 = bisect((v) => flight(v).ratio - 1.5, 2, 5.9);
+    const p1 = agree(flight(vx1).h, (6 ** 2 - 4 ** 2) / (2 * g1), 'p1 高度', 1e-4);
 
     // p2：H = p²/2
     const H2: Hamiltonian = (_q, p) => p[0] ** 2 / 2;

@@ -1,6 +1,6 @@
 // 独立验算 physics.newtonian-mechanics.buoyancy 的 p1–p4（简单题、中等题）。
-// 两套算法：一是阿基米德原理 F = ρgV排；二是把物体当成竖直放着的长方体，用上下表面的压强差算浮力（p1），
-// 或者直接列受力平衡、用 bisect 解（p3、p4）。选择题用具体例子逐条核对。
+// 两套算法：一是阿基米德原理 F = ρgV排；二是把物体当成竖直放着的长方体，用上下表面的压强差算浮力（p1、p2），
+// 再列受力平衡、用 bisect 解（p1、p2、p3、p4）。选择题用具体例子逐条核对。
 // 单独运行：npx tsx tools/verify/physics.newtonian-mechanics.buoyancy.ts
 
 import { fileURLToPath } from 'node:url';
@@ -15,39 +15,41 @@ const boxBuoyancy = (rho: number, S: number, c: number, h1: number, p0 = 1.0e5) 
 export const verification: Verification = {
   lesson: 'physics.newtonian-mechanics.buoyancy',
   notes: {
-    p1: 'ρ酒精·g·V；和把铁块当成底面 0.10 m × 0.05 m、高 0.10 m 的长方体、上表面在液面下 0.30 m，用上下表面压力之差核对。',
-    p2: '逐条用例子（选项顺序照批次 21 修订后的，原来的 B、A、C、E、D）：A 体积 1e-4 m³ 的铁块和木块浸没，浮力都是 0.98 N（错）；B 0.6 kg 的物体漂浮，清水（1000）和盐水（1100）里浮力都等于重力 5.88 N，只是浸入的体积不同（对）；C 0.1 kg 的冰浮着排开 1e-4 m³ 水，化成的水也正好是 1e-4 m³（对）；D 1 m³ 氢气（密度 0.09）加 0.5 kg 的球皮，空气浮力 1.29g 大于重力 0.59g，合力向上才能升空（对）；E 同一个 1e-4 m³ 的物体浸没在清水和盐水里，浮力 0.98 N 和 1.078 N（错）。',
+    p1: '30×(1 − 1/7.2) t；和数值核对：把铁牛当成长方体，用上下表面压力之差求浮力，两只船当成竖直的柱体，绳索不伸长、牛没有离底时吃水不变，由船的受力平衡二分出牛对河底的压力减到零时卸掉的土。',
+    p2: '薄片厚 d、坑深 h，水从下面推的压力减去空气从上面压的压力等于重力，二分出 h：d = 1 mm 时 h = 0.2 mm。A 削薄后质量和体积按同一比例变，密度仍是 1200（错）；B 水面以下没有水的地方体积是 (d + h)S，是薄片体积的 1.2 倍（错）；C d = 0.5 mm 时 h = 0.1 mm，更浅（错）；D ρ水(d + h)S = ρ木dS（对）；E 上表面沾湿、没有坑时，上下表面压力之差小于重力（对）。',
     p3: '水里浸入 3/5，木块密度 600；液体里浸入 3/4，液体密度 600/(3/4)；和对木块列「浮力 = 重力」、用 bisect 解液体密度核对。',
     p4: '空气浮力减去氦气的重力：(1.29 − 0.18)×5.0；和列「浮力 = 氦气重力 + mg」、用 bisect 解 m 核对。题目问的是临界值。',
   },
   compute() {
-    // p1（N）
-    const rhoAlc = 0.8e3;
-    const V = 5.0e-4;
-    const p1 = agree(boxBuoyancy(rhoAlc, 0.1 * 0.05, 0.1, 0.3), rhoAlc * g * V, 'p1 浮力', 1e-9);
+    // p1（t）
+    const mOx = 30e3;
+    const Vox = mOx / 7.2e3;
+    const buoyOx = boxBuoyancy(rhoW, Vox / 1.5, 1.5, 3);
+    // 两只船当成底面积 A 的柱体，装土时总质量 M0、绳索刚绷直，吃水 M0/(ρA)；绳索绷着、牛没动，吃水不变
+    const M0 = 80e3;
+    const A = 100;
+    const draft = M0 / (rhoW * A);
+    const bottomForce = (removed: number) => {
+      const T = rhoW * g * A * draft - (M0 - removed) * g; // 船的平衡：浮力 = 剩下的重力 + 绳索的拉力
+      return mOx * g - buoyOx - T; // 河底对牛的支持力
+    };
+    const p1 = agree(bisect(bottomForce, 0, M0) / 1000, 30 * (1 - 1.0 / 7.2), 'p1 卸掉的土', 1e-9);
 
-    // p2
-    // A：漂浮时浮力等于重力，和液体密度无关；浸入的体积随密度变
-    const m = 0.6;
-    const subFresh = m / 1000;
-    const subSalt = m / 1100;
-    check(subFresh !== subSalt, 'p2 A 浸入的体积不同');
-    const optA = Math.abs(1000 * g * subFresh - 1100 * g * subSalt) < 1e-12;
-    // B：体积相同、都浸没
-    const optB = rhoW * g * 1e-4 > rhoW * g * 1e-4;
-    // C：冰化成水
-    const mIce = 0.1;
-    const displaced = mIce / rhoW; // 漂浮：ρ水·V排 = m冰
-    const melted = mIce / rhoW;
-    const optC = Math.abs(displaced - melted) < 1e-15;
-    // D：浸没在清水、盐水里
-    const optD = Math.abs(1000 * g * 1e-4 - 1100 * g * 1e-4) < 1e-12;
-    // E：氢气球
-    const lift = 1.29 * g * 1;
-    const weight = (0.09 * 1 + 0.5) * g;
-    const optE = lift > weight;
-    // 变量名是修订前的字母；修订后的顺序是原来的 B、A、C、E、D
-    const p2 = chosen([optB, optA, optC, optE, optD]);
+    // p2：乌木薄片（密度 1200），底面积 1 cm²
+    const rhoE = 1.2e3;
+    const S = 1e-4;
+    const pAir = 1.0e5;
+    const net = (d: number, h: number) => (pAir + rhoW * g * (d + h)) * S - pAir * S - rhoE * g * d * S;
+    const pit = (d: number) => bisect((h) => net(d, h), 0, 0.01);
+    const d1 = 1e-3;
+    const h1 = pit(d1);
+    check(Math.abs(h1 - 0.2e-3) < 1e-9, 'p2 厚 1 mm 时坑深 0.2 mm');
+    const optA = (rhoE * S * 0.5e-3) / (S * 0.5e-3) < rhoW;
+    const optB = Math.abs((d1 + h1) * S - d1 * S) < 1e-12;
+    const optC = pit(0.5e-3) > h1;
+    const optD = Math.abs(rhoW * (d1 + h1) * S - rhoE * d1 * S) < 1e-12;
+    const optE = boxBuoyancy(rhoW, S, d1, 0.05) < rhoE * g * d1 * S;
+    const p2 = chosen([optA, optB, optC, optD, optE]);
 
     // p3（kg/m³）
     const rhoWood = rhoW * (1 - 2 / 5);

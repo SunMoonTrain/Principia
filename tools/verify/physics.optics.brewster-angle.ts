@@ -7,7 +7,7 @@
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { agree, analyze, bisect, check, chosen, deg, fieldOf, solveLinear } from './physics.optics._op.ts';
+import { agree, analyze, bisect, check, chosen, deg, fieldOf, meanSq, polarizer, solveLinear } from './physics.optics._op.ts';
 
 /**
  * 解边界条件：光从 n1 以入射角 th 射到 n2 上（界面 z = 0，入射面 xz）。返回 s、p 偏振的反射振幅、透射振幅。
@@ -40,9 +40,9 @@ const brewsterBC = (n1: number, n2: number) => bisect((th) => boundary(n1, n2, t
 export const verification: Verification = {
   lesson: 'physics.optics.brewster-angle',
   notes: {
-    p1: 'θ_B = arctan 2.42；和边界条件核对：解 p 偏振的边界方程，二分出反射振幅为零的入射角。',
-    p2: '逐条用例子（边界方程）：A 玻璃 n = 1.5 在 θ_B 处 R_p = 0、R_s = 0.148，反射光只剩电场垂直于入射面的 s 偏振（错）；B 折射光 T_p = 1、T_s = 0.852，两种都有，不是线偏振（错）；C 水→空气 36.94° 加空气→水 53.06° 等于 90°（对）；D R_s = 0.148 ≠ 0（错）；E 反射光只有 s 偏振，偏振片在 [0, 2π) 上转一圈，光强为零的方向有两个（对）。',
-    p3: 'R = ½R_s(θ_B)，r_s = (1 − n²)/(1 + n²)；和边界条件核对：二分出 θ_B，再解 s 偏振的边界方程。',
+    p1: 'arctan 2.42 − 63°8′、n = tan 63°8′；和边界条件核对：由折射率 2.42 二分出 p 偏振反射振幅为零的入射角，再把入射角取定为 63°8′，二分出哪个折射率使它为零。',
+    p2: '逐条算偏振度（边界方程加转动的偏振片）和 s 偏振的方向（法线、视线的叉积）：A 0.9999、水平（会）；B 板仰起 30°，0.943、水平（会）；C 88° 时 0.061（不会）；D 垂直入射 0（不会）；E 混进 10 倍自然光后 0.091（不会）。',
+    p3: 's、p 各剩 (1 − R)²R（菲涅耳公式），比例 p/(s + p)；和边界条件核对：射入、后壁反射、射出三个界面各解一次边界方程，能流相乘，再用偏振片挡掉水平的一份。',
     p4: 'P = (R_s − R_p)/(R_s + R_p)（菲涅耳公式）；和定义核对：边界方程算出 R_s、R_p，反射光是强度 ½R_s、½R_p 的两束互不相干的线偏振光，转动偏振片求最大、最小光强。',
   },
   compute() {
@@ -54,43 +54,77 @@ export const verification: Verification = {
       check(Math.abs(f.Rs - b.Rs) < 1e-12 && Math.abs(f.Rp - b.Rp) < 1e-12, `和菲涅耳公式一致 ${th}°`);
     }
 
-    // p1
-    const formula1 = Math.atan(2.42) / deg;
-    const p1 = agree(brewsterBC(1, 2.42) / deg, formula1, 'p1 布儒斯特角', 1e-9);
+    // p1：真钻石的角和量到的差几度；布儒斯特角反求折射率。核对都用边界方程二分
+    const th1 = (63 + 8 / 60) * deg;
+    const n1 = bisect((n) => boundary(1, n, th1).rp, 1.2, 3.5);
+    const p1 = [
+      agree((brewsterBC(1, 2.42) - th1) / deg, Math.atan(2.42) / deg - (63 + 8 / 60), 'p1 差几度', 1e-9),
+      agree(n1, Math.tan(th1), 'p1 折射率', 1e-9),
+    ];
 
-    // p2
-    const thG = brewsterBC(1, 1.5);
-    const bG = boundary(1, 1.5, thG);
-    check(bG.Rp < 1e-20 && Math.abs(bG.Rs - 0.1479) < 1e-4, 'A：R_p = 0、R_s ≈ 0.148');
-    const optA = bG.Rs < 1e-12 && bG.Rp > 0; // 只剩 p 偏振才对
-    check(Math.abs(bG.Tp - 1) < 1e-12 && bG.Ts < 0.86, 'B：T_p = 1、T_s ≈ 0.852');
-    const optB = bG.Ts < 1e-12 || bG.Tp < 1e-12;
-    const sumC = (brewsterBC(1.33, 1) + brewsterBC(1, 1.33)) / deg;
-    const optC = Math.abs(sumC - 90) < 1e-9;
-    const optD = bG.Rs < 1e-12;
-    // E：反射光只有 s 偏振（取 y 方向），偏振片转一圈数光强为零的方向
-    const reflected = fieldOf(0, Math.sqrt(bG.Rs), 0);
-    let zeros = 0;
-    const N = 3600;
-    const I = (th: number) => {
-      const u = [Math.cos(th), Math.sin(th)];
-      return (u[1] ** 2) * bG.Rs / 2 + 0 * u[0];
+    // p2：偏振度按定义用转动的偏振片求（x 沿水平方向、垂直于来光和视线，y 是另一个横向），
+    // 占多数的电场方向由板的法线和视线用叉积求（s 偏振沿 k × 法线）
+    /** 板的法线 m 和射向眼睛的光的方向 k（z 竖直向上）：返回 s 偏振方向的竖直分量的绝对值；垂直入射时返回 NaN。 */
+    const sVertical = (m: number[], k: number[]) => {
+      const c = [k[1] * m[2] - k[2] * m[1], k[2] * m[0] - k[0] * m[2], k[0] * m[1] - k[1] * m[0]];
+      const len = Math.hypot(...c);
+      return len < 1e-9 ? NaN : Math.abs(c[2]) / len;
     };
-    for (let j = 0; j < N; j++) {
-      const a = I((2 * Math.PI * j) / N);
-      const prev = I((2 * Math.PI * (j - 1)) / N);
-      const next = I((2 * Math.PI * (j + 1)) / N);
-      if (a <= prev && a < next && a < 1e-12) zeros++;
-    }
-    check(analyze([reflected]).min < 1e-15, 'E：反射光能被完全挡住');
-    const optE = zeros === 2;
+    /** 自然光入射，反光（光强 ½R_s、½R_p）再混进 mix 倍反光那么强的自然光，求偏振度。 */
+    const degreeOf = (n: number, th: number, mix = 0) => {
+      const b = boundary(1, n, th);
+      const extra = (mix * (b.Rs + b.Rp)) / 2;
+      const r = analyze([
+        fieldOf(Math.sqrt(b.Rs), 0, 0), fieldOf(0, Math.sqrt(b.Rp), 0),
+        fieldOf(Math.sqrt(extra), 0, 0), fieldOf(0, Math.sqrt(extra), 0),
+      ]);
+      return (r.max - r.min) / (r.max + r.min);
+    };
+    const water = (P: number, m: number[], k: number[]) => P > 0.5 && sVertical(m, k) < 1e-9;
+    const up = [0, 0, 1];
+    const away = (th: number) => [Math.sin(th), 0, Math.cos(th)];
+    const optA = water(degreeOf(1.5, 56 * deg), up, away(56 * deg));
+    // B：法线在南北竖直面里（x 朝南），朝南仰起 30° 时法线偏离竖直 30°；眼睛在同一竖直面里、和法线成 50°
+    const tilt = [Math.sin(30 * deg), 0, Math.cos(30 * deg)];
+    const optB = water(degreeOf(1.5, 50 * deg), tilt, away(80 * deg));
+    check(Math.abs(degreeOf(1.5, 50 * deg) - 0.943) < 1e-3, 'B：偏振度 0.943');
+    const pC = degreeOf(1.33, 88 * deg);
+    check(Math.abs(pC - 0.0613) < 1e-3, 'C：偏振度 0.061');
+    const optC = water(pC, up, away(88 * deg));
+    const optD = water(degreeOf(1.33, 1e-6), up, away(0));
+    const pE = degreeOf(1.5, 56 * deg, 10);
+    check(Math.abs(pE - 1 / 11) < 1e-3, 'E：偏振度 0.09');
+    const optE = water(pE, up, away(56 * deg));
     const p2 = chosen([optA, optB, optC, optD, optE]);
 
-    // p3（%）
-    const n3 = 1.33;
-    const formula3 = 50 * ((1 - n3 * n3) / (1 + n3 * n3)) ** 2;
-    const b3 = boundary(1, n3, brewsterBC(1, n3));
-    const p3 = agree(50 * (b3.Rs + b3.Rp), formula3, 'p3 反射的百分比', 1e-9);
+    // p3（%）：虹，s、p 各剩 (1 − R)²R；核对：逐个界面解边界方程，用透射、反射的能流相乘
+    const n3 = 1.333;
+    const th3 = 59.4 * deg;
+    const f3 = fresnel(1, n3, th3);
+    const sLeft = (1 - f3.Rs) ** 2 * f3.Rs;
+    const pLeft = (1 - f3.Rp) ** 2 * f3.Rp;
+    const inS = boundary(1, n3, th3);
+    const inside = boundary(n3, 1, Math.asin(Math.sin(th3) / n3));
+    const s3 = inS.Ts * inside.Rs * inside.Ts;
+    const q3 = inS.Tp * inside.Rp * inside.Tp;
+    // 太阳镜的透振方向沿 y（p 偏振），两束互不相干
+    const seen = [fieldOf(Math.sqrt(s3), 0, 0), fieldOf(0, Math.sqrt(q3), 0)];
+    const through = seen.reduce((a, E) => a + meanSq(polarizer(90 * deg)(E)), 0);
+    const total = seen.reduce((a, E) => a + meanSq(E), 0);
+    const p3 = agree((100 * through) / total, (100 * pLeft) / (sLeft + pLeft), 'p3 虹顶剩下的百分比', 1e-9);
+
+    // p6 里写出的数（难题不判，只核对）：8 个表面，来回一趟剩下多少
+    const left8 = (th: number, pol: 's' | 'p') => {
+      const a = boundary(1, 1.5, th);
+      const b = boundary(1.5, 1, Math.asin(Math.sin(th) / 1.5));
+      return pol === 's' ? (a.Ts * b.Ts) ** 4 : (a.Tp * b.Tp) ** 4;
+    };
+    const thB = brewsterBC(1, 1.5);
+    check(Math.abs(left8(1e-6, 's') - 0.721) < 1e-3, 'p6：垂直入射剩 0.721');
+    check(Math.abs(left8(thB, 'p') - 1) < 1e-9 && Math.abs(left8(thB, 's') - 0.278) < 1e-3, 'p6：布儒斯特角 p 剩 1、s 剩 0.278');
+    check(Math.abs(left8(thB + 3 * deg, 'p') - 0.9908) < 1e-4, 'p6：歪 3° 剩 0.9908');
+    const limit = bisect((x) => 1.05 * left8(thB + x * deg, 'p') - 1, 0, 15);
+    check(Math.abs(limit - 6.33) < 0.01, 'p6：偏大到 6.3° 才起不来');
 
     // p4
     const f4 = fresnel(1, 1.52, 45 * deg);
@@ -100,7 +134,7 @@ export const verification: Verification = {
     const p4 = agree((r4.max - r4.min) / (r4.max + r4.min), formula4, 'p4 反射光的偏振度', 1e-9);
 
     return {
-      p1: { type: 'number', value: p1 },
+      p1: { type: 'tuple', value: p1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: p3 },
       p4: { type: 'number', value: p4 },

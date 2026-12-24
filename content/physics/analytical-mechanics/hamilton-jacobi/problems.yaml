@@ -1,31 +1,38 @@
 - id: p1
   tier: easy
   statement: |
-    自由质点的哈密顿量是${H=\frac{p^2}{2m}}$，:term[哈密顿-雅可比方程]{id="physics.analytical-mechanics.hamilton-jacobi-equation"}有:term[完全积分]{id="physics.analytical-mechanics.complete-integral"}
+    石子斜着抛出去，不计空气阻力。有人照几何图像里的办法，把:term[特征函数]{id="physics.analytical-mechanics.characteristic-function"}$W$的等值线画在它飞过的地方，任何相邻两条的$W$都差一样多。图上没有标时间，也没有标高度。
 
-    $$
-    S=\alpha q-\frac{\alpha^2t}{2m} .
-    $$
+    在出手的地方量，相邻两条相距$2.0\,\mathrm{cm}$。在石子飞到的最高点量，相邻两条相距$3.0\,\mathrm{cm}$。出手的速率是$6.0\,\mathrm{m/s}$，取${g=9.8\,\mathrm{m/s^2}}$。
 
-    取${m=2\,\mathrm{kg}}$、${\alpha=4\,\mathrm{kg\cdot m/s}}$，常数${\beta=\frac{\partial S}{\partial\alpha}=-1\,\mathrm{m}}$。求${t=3\,\mathrm{s}}$时的$q$。
+    最高点比出手处高多少米？保留三位有效数字。
   answer:
     type: number
-    value: 5
+    value: (6^2-4^2)/(2*9.8)
     unit: |
       $\mathrm{m}$
+  tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      先算出$\frac{\partial S}{\partial\alpha}$，令它等于$\beta$，解出$q(t)$。
+      ${\vb{p}=\nabla W}$。等值线的疏密，说的是石子的什么？
     - |
-      ${\frac{\partial S}{\partial\alpha}=q-\frac{\alpha t}{m}}$，所以${q=\beta+\frac{\alpha}{m}t}$。
+      间距很小时，动量的大小约等于相邻两条的$W$之差除以间距。两处的差一样，所以速率和间距成反比。
     - |
-      代入数值，${q=-1+\frac{4}{2}\times3=5}$，单位是米，填 5。
+      最高点的间距是出手处的$\frac32$，速率就是出手时的$\frac23$，等于$4.0\,\mathrm{m/s}$。由能量守恒，
 
-      这是速度${\frac{\alpha}{m}=2\,\mathrm{m/s}}$的匀速运动。$\alpha$是动量，$\beta$是${t=0}$时的位置。
+      $$
+      h=\frac{6.0^2-4.0^2}{2\times9.8}\,\mathrm{m}\approx1.02\,\mathrm{m} .
+      $$
+
+      填 1.02。
   solution: |
-    ${\beta=q-\frac{\alpha t}{m}}$，所以${q=\beta+\frac{\alpha t}{m}=-1+6=5}$，单位是米。
+    $W$的梯度就是动量，所以速率和等值线的间距成反比。最高点的速率是${6.0\times\frac{2.0}{3.0}=4.0}$，单位是$\mathrm{m/s}$。再用能量守恒，
 
-    $\alpha$是动量，$\beta$是${t=0}$时的位置。两个不动的数说完了整个匀速运动。
+    $$
+    h=\frac{6.0^2-4.0^2}{2\times9.8}\,\mathrm{m}\approx1.02\,\mathrm{m} .
+    $$
+
+    线密的地方，石子反而跑得快。一张没有标时间的图，藏着每一处的速率，也就藏着每一处的高度。石子有多重，也用不着知道。
 
 - id: p2
   tier: easy

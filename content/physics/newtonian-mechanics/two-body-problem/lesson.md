@@ -191,5 +191,5 @@ $$
 ## 常见误区
 
 - 「:term[约化质量]{id="physics.newtonian-mechanics.reduced-mass"}是两个:term[质量]{id="physics.newtonian-mechanics.mass"}的平均值。」平均值在两者之间，约化质量比两个质量都小，因为${\frac1\mu=\frac1{m_1}+\frac1{m_2}}$。
-- 「地球绕着太阳的中心转。」只看地球和太阳，两者都绕:term[质心]{id="physics.newtonian-mechanics.center-of-mass"}转。质心不在太阳的中心，只是离得很近，所以把太阳当作不动的误差很小。有多近，见第 8 题。
+- 「地球绕着太阳的中心转。」只看地球和太阳，两者都绕:term[质心]{id="physics.newtonian-mechanics.center-of-mass"}转。质心不在太阳的中心，只是离得很近，约$450\,\mathrm{km}$，还不到太阳半径的千分之一。所以把太阳当作不动的误差很小。
 - 「两颗星质量不同，绕质心一周的时间也就不同。」两者总在质心的两侧，和质心在一条直线上。一个转完一圈，另一个也正好转完一圈。
