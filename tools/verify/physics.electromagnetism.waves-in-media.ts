@@ -18,36 +18,48 @@ function kOf(w: number, er: number, mr: number): number {
 export const verification: Verification = {
   lesson: 'physics.electromagnetism.waves-in-media',
   notes: {
-    p1: 'v = c/n；和色散关系核对：不显磁性时 ε_r = n²，任取 ω 由 k² = ε_rω²/c² 二分出 k，v = ω/k。',
-    p2: '逐条用例子：A 频率由源决定（对）；B v = c/1.5（对）；C λ = λ₀/1.5，变成 2/3 倍（错）；D 不显磁性时 E₀/B₀ = ω/k = v（数值核对，对）；E 静电的相对介电常量和光频的 n² 一般不同（错，讲解里水的 80 和 1.77 是例子）。',
-    p3: 'λ = λ₀/n，f = c/λ₀；和色散关系核对：ω = 2πc/λ₀，k² = n²ω²/c² 二分出 k，λ = 2π/k。',
+    p1: '2nL/c 和 nL；和色散关系核对：由 k² = n²ω²/c² 二分出 k，v = ω/k，按速度算光缆的时间，再对微波塔的路长二分，使两边的时间相等。',
+    p2: '五种物质逐个算 √ε_r：和色散关系核对，对给定的 ω 二分出 k，n = ck/ω；(n算 − 1)/(n量 − 1) 和 1 相差不到 0.1 的只有钻石和空气，介电常量各上下挪 5% 结论不变。石蜡 √1.975 ≈ 1.405，按同一个标准也过得去。',
+    p3: 'λ = λ₀/n，f = c/λ；和色散关系核对：ω = 2πc/λ₀ 二分出水里的 k，再对真空的频率二分，使真空里的 k 和它相等。',
     p4: 'n = √(ε_rμ_r)，λ = c/(nf)；和色散关系核对：k² = ε_rμ_rω²/c² 二分出 k，n = ck/ω，λ = 2π/k。',
   },
   compute() {
     // p1
-    const n1 = 2.42;
-    const w1 = 3.3e15;
-    const p1 = agree(w1 / kOf(w1, n1 * n1, 1) / 1e8, C_GIVEN / n1 / 1e8, 'p1', 1e-9);
+    const n1 = 1.47;
+    const w1 = 1.2e15;
+    const vGlass = w1 / kOf(w1, n1 * n1, 1);
+    const vAir = w1 / kOf(w1, 1, 1);
+    const fibre = agree(((2 * 1331e3) / vGlass) * 1e3, ((2 * n1 * 1331e3) / C_GIVEN) * 1e3, 'p1 光缆', 1e-9);
+    const detour = agree(bisect((L) => L / vAir - 1130e3 / vGlass, 1e5, 1e7) / 1e3, 1130 * n1, 'p1 打平的路长', 1e-9);
+    check(detour > 1331, 'p1：沿光缆的弯路架塔也赢');
 
-    // p2
-    const n2 = 1.5;
+    // p2：[ε_r, 量到的 n]
     const w2 = 3.0e15;
-    const k2 = kOf(w2, n2 * n2, 1);
-    const A = true;
-    const B = Math.abs(w2 / k2 / C_GIVEN - 2 / 3) < 1e-9;
-    const C = Math.abs(((2 * Math.PI) / k2) / ((2 * Math.PI * C_GIVEN) / w2) - 1.5) < 1e-9;
-    // 法拉第定律：B₀ = (k/ω)E₀，所以 E₀/B₀ = ω/k
-    const D = Math.abs(w2 / k2 - C_GIVEN / n2) / (C_GIVEN / n2) < 1e-9;
-    const E = false;
-    check(B && !C && D, 'p2');
-    const p2 = chosen([A, B, C, D, E]);
+    const samples: [number, number][] = [
+      [24.3, 1.36],
+      [5.9, 1.54],
+      [5.7, 2.42],
+      [7, 1.52],
+      [1.00059, 1.000294],
+    ];
+    const close = (computed: number, n: number) => Math.abs((computed - 1) / (n - 1) - 1) < 0.1;
+    const flags = samples.map(([er, n]) => close(agree((C_GIVEN * kOf(w2, er, 1)) / w2, Math.sqrt(er), 'p2 折射率', 1e-9), n));
+    // 题面写「约」的四种，ε_r 上下挪 5% 判断不变
+    for (const s of [0.95, 1.05]) {
+      samples.slice(0, 4).forEach(([er, n], i) => check(close(Math.sqrt(er * s), n) === flags[i], `p2 第 ${i + 1} 种的余地`));
+    }
+    check(Math.abs(Math.sqrt(1.975) - 1.405) < 5e-4 && close(Math.sqrt(1.975), 1.422), 'p2 石蜡');
+    check(flags.join() === 'false,false,true,false,true', 'p2');
+    const p2 = chosen(flags);
 
     // p3
-    const lam0 = 589e-9;
-    const n3 = 1.333;
+    const lam0 = 193e-9;
+    const n3 = 1.44;
     const w3 = (2 * Math.PI * C_GIVEN) / lam0;
-    const lam3 = agree(((2 * Math.PI) / kOf(w3, n3 * n3, 1)) * 1e9, (lam0 / n3) * 1e9, 'p3 波长', 1e-9);
-    const f3 = agree(w3 / (2 * Math.PI) / 1e12, C_GIVEN / lam0 / 1e12, 'p3 频率', 1e-12);
+    const kWater = kOf(w3, n3 * n3, 1);
+    const lam3 = agree(((2 * Math.PI) / kWater) * 1e9, (lam0 / n3) * 1e9, 'p3 波长', 1e-9);
+    const wVac = bisect((w) => kOf(w, 1, 1) - kWater, w3, 3 * w3);
+    const f3 = agree(wVac / (2 * Math.PI) / 1e12, (C_GIVEN * n3) / lam0 / 1e12, 'p3 频率', 1e-8);
 
     // p4
     const w4 = 2 * Math.PI * 1.0e6;
@@ -56,7 +68,7 @@ export const verification: Verification = {
     const l4 = agree((2 * Math.PI) / k4, C_GIVEN / (Math.sqrt(12 * 1000) * 1.0e6), 'p4 波长', 1e-9);
 
     return {
-      p1: { type: 'number', value: p1 },
+      p1: { type: 'tuple', value: [fibre, detour] },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'tuple', value: [lam3, f3] },
       p4: { type: 'tuple', value: [n4, l4] },

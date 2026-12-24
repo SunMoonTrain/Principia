@@ -29,39 +29,46 @@ const omegaOf = (k: number, kc: number) => bisect((w) => w * w - C_GIVEN * C_GIV
 export const verification: Verification = {
   lesson: 'physics.electromagnetism.waveguides',
   notes: {
-    p1: 'f₁₀ = c/(2a)；和打靶法核对：B″ + k²B = 0、两壁 B′ = 0，用龙格-库塔法积过 3.0 cm 宽的一边，对 k 二分；两个方向各取最小的非零波数，比较 TE₁₀、TE₀₁。',
-    p2: '逐条用例子（打靶法求截止频率）：A 3.0 cm × 1.5 cm 放大到 6.0 cm × 3.0 cm，前 6 个模的截止频率都减半（对）；B a = 2.0 cm，b 取 0.8 cm 和 1.5 cm，TE₁₀ 的截止频率不变（对）；C a = 2.0 cm，频率是截止频率的 1.1、2、10 倍时，dω/dk 分别是 0.417c、0.866c、0.995c（对）；D 正方形截面 TE₁₀、TE₀₁ 的截止频率相同（错）；E TE₁₁ 是 √2 倍而不是 2 倍（错）。',
+    p1: '窄边 = 10.0 cm − c/(2f)；和打靶法核对：周长固定，对窄边二分，使宽边方向的最低截止频率（B″ + k²B = 0、两壁 B′ = 0）等于 2.45 GHz；另查 5.0 cm 见方时传不过去。',
+    p2: '逐条用例子（a = 2.0 cm，打靶法求截止频率）：A 20 GHz 时 TE₂₀ 的 dω/dk 比 TE₁₀ 的小（错）；B 0.05 倍截止频率时，场减到 1/10 要走 0.73a（对）；C 1.25 倍和 2.5 倍截止频率的管内波长之比约 3.06（错）；D TE₁₀ 3 GHz、TE₀₁ 4 GHz 的管子，TE₁₁ 是 5 GHz（错）；E 1.01 倍截止频率时 dω/dk = 0.140c（对）。',
     p3: 'λ_g = 6.0 cm，f = c√(1/λ_g² + 1/(2a)²)，v_g = c√(1 − (f_c/f)²)；和数值核对：k_c 用打靶法求，ω 由色散关系对 ω 二分，v_g 取 dω/dk 的中心差分。',
     p4: '第二低的截止频率 min(c/a, c/(2b))；和打靶法核对：(m, n) 取到 3，逐个求截止频率排序，取第二小的。',
   },
   compute() {
     // p1
-    const a1 = 0.03;
-    const b1 = 0.015;
-    const f10 = cutoffShoot(1, 0, a1, b1);
-    const f01 = cutoffShoot(0, 1, a1, b1);
-    const p1 = agree(Math.min(f10, f01) / 1e9, cutoff(1, 0, a1, b1) / 1e9, 'p1', 1e-9);
+    const f1 = 2.45e9;
+    const lowest = (b: number) => Math.min(cutoffShoot(1, 0, 0.1 - b, b), cutoffShoot(0, 1, 0.1 - b, b));
+    check(lowest(0.05) > f1, 'p1 压扁以前传不过去');
+    const p1 = agree(bisect((b) => lowest(b) - f1, 0.01, 0.05) * 100, 10 - (100 * C_GIVEN) / (2 * f1), 'p1', 1e-9);
+    check([0.03, 0.01, 0.001].every((b) => cutoff(1, 0, 0.1 - b, b) < f1), 'p1 再压扁也通');
 
     // p2
-    const modes: [number, number][] = [
-      [1, 0], [0, 1], [2, 0], [1, 1], [0, 2], [2, 1],
-    ];
-    const A = modes.every(([m, n]) => Math.abs(cutoffShoot(m, n, 2 * a1, 2 * b1) / cutoffShoot(m, n, a1, b1) - 0.5) < 1e-9);
-    const B = Math.abs(cutoffShoot(1, 0, 0.02, 0.008) - cutoffShoot(1, 0, 0.02, 0.015)) < 1e-9 * cutoffShoot(1, 0, 0.02, 0.015);
-    const kc = shootK(1, 0.02);
-    const fc = (C_GIVEN * kc) / (2 * Math.PI);
-    const vg = (f: number) => {
-      const w = 2 * Math.PI * f;
-      const k = Math.sqrt(w * w / (C_GIVEN * C_GIVEN) - kc * kc);
+    const aa = 0.02;
+    const kOf = (f: number, kc: number) => Math.sqrt(((2 * Math.PI * f) / C_GIVEN) ** 2 - kc * kc);
+    const vgOf = (f: number, kc: number) => {
+      const k = kOf(f, kc);
       const dk = k * 1e-6;
       return (omegaOf(k + dk, kc) - omegaOf(k - dk, kc)) / (2 * dk);
     };
-    const g = [1.1, 2, 10].map((x) => vg(x * fc) / C_GIVEN);
-    const C = g[0] < g[1] && g[1] < g[2] && g[2] > 0.99;
-    check(Math.abs(g[0] - 0.4166) < 1e-3 && Math.abs(g[1] - 0.8660) < 1e-3 && Math.abs(g[2] - 0.99499) < 1e-4, 'p2 C 的数');
-    const D = Math.abs(cutoffShoot(1, 0, 0.02, 0.02) - cutoffShoot(0, 1, 0.02, 0.02)) > 1e-6 * cutoffShoot(1, 0, 0.02, 0.02);
-    const E = Math.abs(cutoffShoot(1, 1, a1, b1) - (cutoffShoot(1, 0, a1, b1) + cutoffShoot(0, 1, a1, b1))) < 1e-6 * cutoffShoot(1, 1, a1, b1);
-    check(A && B && C && !D && !E, 'p2');
+    const kc10 = shootK(1, aa);
+    const kc20 = shootK(2, aa);
+    const fc = (C_GIVEN * kc10) / (2 * Math.PI);
+    const A = vgOf(20e9, kc20) > vgOf(20e9, kc10);
+    // 截止以下：E'' = κ²E 的衰减解，积到振幅剩 1/10
+    const kappa = Math.sqrt(kc10 * kc10 - ((2 * Math.PI * 0.05 * fc) / C_GIVEN) ** 2);
+    const reach = bisect((z) => rk4((_z, y) => [-kappa * y[0]], [1], 0, z, 400)[0] - 0.1, 0, 0.1);
+    check(Math.abs(reach / aa - 0.733) < 0.005, 'p2 B 的距离');
+    const B = reach < aa;
+    const ratio = kOf(2.5 * fc, kc10) / kOf(1.25 * fc, kc10);
+    check(Math.abs(ratio - 3.055) < 0.01, 'p2 C 的倍数');
+    const C = Math.abs(ratio - 2) < 0.05;
+    const [aD, bD] = [C_GIVEN / 6e9, C_GIVEN / 8e9];
+    check(Math.abs(cutoffShoot(1, 0, aD, bD) - 3e9) < 1e3 && Math.abs(cutoffShoot(0, 1, aD, bD) - 4e9) < 1e3, 'p2 D 的管子');
+    const f11 = cutoffShoot(1, 1, aD, bD);
+    check(Math.abs(f11 - 5e9) < 1e3, 'p2 D 的数');
+    const D = Math.abs(f11 - 7e9) < 1e8;
+    const E = Math.abs(vgOf(1.01 * fc, kc10) / C_GIVEN - 1 / 7) < 0.004;
+    check(!A && B && !C && !D && E, 'p2');
     const p2 = chosen([A, B, C, D, E]);
 
     // p3

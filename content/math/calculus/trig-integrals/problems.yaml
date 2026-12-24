@@ -30,27 +30,51 @@
 - id: p2
   tier: easy
   statement: |
-    求$\int_0^{\pi/3}\cos^2x\,\dd x$。（可以填精确的式子，也可以保留三位小数）
+    配白炽灯的旋钮调光器，常见的一种不是把电压调低，是掐时间。交流电每半个周期，它先断开一会儿，再接通到这半个周期完。
+
+    在半个周期里，$x$从$0$走到$\pi$。接通时，灯的功率正比于$\sin^2x$。从最亮的地方往回拧一点，拧到每半个周期断开前六分之一，也就是到${x=\frac\pi6}$才接通。
+
+    灯的平均功率比一直接通时少了百分之几？先猜一个数，再算。灯丝的电阻当作不变。（精确到 0.1）
   answer:
     type: number
-    value: pi/6 + sqrt(3)/8
-  tolerance: { abs: 0.0005 }
+    value: 100*(1/6 - sqrt(3)/(4*pi))
+    unit: |
+      $\%$
+  tolerance: { abs: 0.05 }
   hints:
     - |
-      这是偶次幂，先降幂。
+      少掉的，就是断开的那一段本来该有的。它占全部的几分之几，是$\sin^2x$的两个积分之比。这是偶次幂，先降幂。
     - |
-      ${\cos^2x=\frac{1+\cos2x}2}$，它的一个原函数（antiderivative）是$\frac x2+\frac{\sin2x}4$。
+      要算的是$\int_0^{\pi/6}\sin^2x\,\dd x$除以$\int_0^\pi\sin^2x\,\dd x$。由${\sin^2x=\frac{1-\cos2x}2}$，一个原函数（antiderivative）是$\frac x2-\frac{\sin2x}4$。
     - |
-      原函数在$0$处是$0$。在$\frac\pi3$处，${\sin\frac{2\pi}3=\frac{\sqrt3}2}$，所以积分是${\frac\pi6+\frac{\sqrt3}8\approx0.740}$。
+      分母是$\frac\pi2$。再看分子。原函数在下端是$0$，在上端是${\frac\pi{12}-\frac{\sqrt3}8\approx0.0453}$。
+
+      两者相除，得${\frac16-\frac{\sqrt3}{4\pi}\approx0.0288}$。功率只少了约 2.9%。
   solution: |
-    先降幂，再积：
+    少掉的，是断开的那一段本来该有的。先降幂，${\sin^2x=\frac{1-\cos2x}2}$，所以
 
     $$
     \begin{aligned}
-    \int_0^{\pi/3}\cos^2x\,\dd x&=\int_0^{\pi/3}\frac{1+\cos2x}2\,\dd x=\Bigl(\frac x2+\frac{\sin2x}4\Bigr)\Big|_0^{\pi/3}\\
-    &=\frac\pi6+\frac{\sqrt3}8\approx0.740.
+    \int_0^{\pi/6}\sin^2x\,\dd x&=\Bigl(\frac x2-\frac{\sin2x}4\Bigr)\Big|_0^{\pi/6}\\
+    &=\frac\pi{12}-\frac{\sqrt3}8\approx0.0453 .
     \end{aligned}
     $$
+
+    一直接通时是${\int_0^\pi\sin^2x\,\dd x=\frac\pi2}$。相除得
+
+    $$
+    \frac{\frac\pi{12}-\frac{\sqrt3}8}{\frac\pi2}=\frac16-\frac{\sqrt3}{4\pi}\approx0.0288 .
+    $$
+
+    断开了将近 17% 的时间，功率只少了约 2.9%。降幂以后，常数$\frac12$那一项照时间算，给出$\frac16$。$\cos2x$那一项又减去了${\frac{\sqrt3}{4\pi}\approx0.138}$，抵掉了它的八成多。断开的是半个周期的开头，那时电压还没有升上来。
+
+    接着往回拧，同样的办法可以算出功率还剩多少：
+
+    | 断开的时间 | $\frac16$ | $\frac13$ | $\frac12$ | $\frac23$ | $\frac56$ |
+    |---|---|---|---|---|---|
+    | 剩下的功率 | 97% | 80% | 50% | 20% | 3% |
+
+    旋钮转过的角度和断开的时间大致成正比时，刚离开最亮处的那一段，灯看上去几乎没有变。真正的变化挤在中间：断开的时间从三分之一加到三分之二，功率就从八成掉到两成。家里有这种旋钮，拧一拧就能对上。
 
 - id: p3
   tier: medium

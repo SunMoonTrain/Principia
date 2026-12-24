@@ -1,73 +1,103 @@
 - id: p1
   tier: easy
   statement: |
-    铝的电导率取$3.77\times10^7\,\mathrm{S/m}$，相对磁导率（relative permeability）取 1。求$50\,\mathrm{Hz}$的交流电在铝导线里的趋肤深度，以$\mathrm{mm}$为单位，保留三位有效数字。取${\mu_0=4\pi\times10^{-7}\,\mathrm{H/m}}$。
+    同一台电磁炉，放上厚底铝锅，锅几乎不热。放上一张铝箔，铝箔却很快就烫得能熔化。
+
+    设两次感应出的电流一样大，频率都是$25\,\mathrm{kHz}$。铝锅的底很厚，电流可以看成均匀分布在表面厚为$\delta$的一层里，$\delta$是趋肤深度。铝箔只厚$0.016\,\mathrm{mm}$，比$\delta$薄得多，电流均匀地流过整个厚度。
+
+    同样大的一块面积上，铝箔的发热功率是铝锅底的几倍？保留三位有效数字。铝的电导率取$3.77\times10^7\,\mathrm{S/m}$，取${\mu=\mu_0=4\pi\times10^{-7}\,\mathrm{H/m}}$。
   answer:
     type: number
-    value: sqrt(2/(4*pi*1e-7*3.77e7*2*pi*50))*1e3
-    unit: |
-      $\mathrm{mm}$
+    value: sqrt(2/(4*pi*1e-7*3.77e7*2*pi*25e3))/0.016e-3
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      铝在$50\,\mathrm{Hz}$是良导体。注意题目给的是频率，不是角频率。
+      电流一样大时，发热功率和电阻成正比。两块铝的长和宽都一样，电阻差在哪里？
     - |
-      ${\delta=\sqrt{\frac{2}{\mu\sigma\omega}}}$，${\omega=2\pi f}$。先算$\mu\sigma\omega$，约是$1.49\times10^4\,\mathrm{m^{-2}}$。
+      电阻和电流流过的厚度成反比。铝锅底里是$\delta$，铝箔里是它自己的厚度。再算出$25\,\mathrm{kHz}$时的$\delta$，注意${\omega=2\pi f}$。
     - |
       趋肤深度是
 
       $$
-      \delta=\sqrt{\frac{2}{1.49\times10^4}}\,\mathrm m\approx1.16\times10^{-2}\,\mathrm m=11.6\,\mathrm{mm} .
+      \delta=\sqrt{\frac{2}{\mu_0\sigma\omega}}\approx5.18\times10^{-4}\,\mathrm m=0.518\,\mathrm{mm} .
       $$
 
-      填 11.6。
+      发热功率之比等于厚度的反比：
+
+      $$
+      \frac{0.518}{0.016}\approx32.4 .
+      $$
+
+      填 32.4。
   solution: |
-    角频率是${\omega=2\pi\times50\,\mathrm{rad/s}}$，所以
+    先求趋肤深度：
 
     $$
-    \delta=\sqrt{\frac{2}{\mu_0\sigma\omega}}=\sqrt{\frac{2}{4\pi\times10^{-7}\times3.77\times10^7\times2\pi\times50}}\,\mathrm m\approx11.6\,\mathrm{mm} .
+    \delta=\sqrt{\frac{2}{4\pi\times10^{-7}\times3.77\times10^7\times2\pi\times2.5\times10^4}}\,\mathrm m\approx0.518\,\mathrm{mm} .
     $$
 
-    高压输电线的铝导线，半径一般在十毫米上下，和这个深度相当。导线再粗，中间的铝通过的电流就少了。
+    取长、宽都一样的两块铝。电流一样大，发热功率就和电阻成正比，电阻又和电流流过的厚度成反比。所以
+
+    $$
+    \frac{P_{\text{箔}}}{P_{\text{锅}}}=\frac{\delta}{0.016\,\mathrm{mm}}\approx32.4 .
+    $$
+
+    同样是铝，薄的反而烫得多。铝锅热不起来，恰恰是因为铝导电太好，电流又有半毫米厚的地方可走。
+
+    铁锅也是靠薄。铁的相对磁导率（relative permeability）约取 200，电导率约取$1.0\times10^7\,\mathrm{S/m}$，趋肤深度就只有约$0.07\,\mathrm{mm}$。它的发热约是铝锅底的 27 倍。
+
+    铝箔别在家里试，它会熔化，还会弄坏炉子的面板。
 
 - id: p2
   tier: easy
   statement: |
-    下面关于良导体里的电磁波的说法，哪些对？
+    下面的说法哪些对？各种导体在所说的频率下都是良导体。例 1 算过，$50\,\mathrm{Hz}$时铜的趋肤深度约是$9.2\,\mathrm{mm}$。
   answer:
     type: choice
     multiple: true
     options:
       - |
-        频率越高，趋肤深度越小
+        一个湖，湖水的电导率是海水的百分之一。同一频率的电波，在湖水里的趋肤深度是海水里的 100 倍
       - |
-        电导率越大，趋肤深度越大
+        很厚的铜板里通着交流电。同一时刻，各个深度的电流都朝同一个方向，只是越深越弱
       - |
-        导体里电磁波的波长是趋肤深度的$2\pi$倍
+        铜线的半径比趋肤深度大得多。换成直径加倍的铜线，交流电阻就变成原来的约$\frac14$
       - |
-        磁场和电场的相位相同
+        $50\,\mathrm{Hz}$的电磁波在铜里，波峰每秒只前进约$3\,\mathrm m$，和人慢跑差不多
       - |
-        电磁场的能量主要在磁场里
-    value: [1, 3, 5]
+        在良导体里，磁场的能量比电场的能量多得多
+    value: [4, 5]
   hints:
     - |
-      A、B 看趋肤深度的式子。C 比较$k$和$\kappa$。D、E 看磁场和电场的相位、振幅各是什么关系。
+      A、C 各要看清是和谁的几次方成比例。B、D 看波的式子里管相位的那一部分。E 看磁场和电场的振幅之比。
     - |
-      C：良导体里${k\approx\kappa=\frac1\delta}$，波长是$\frac{2\pi}k$。
+      B：电流密度（current density）和电场成正比，按$e^{-z/\delta}\cos\bigl(\omega t-\frac z\delta\bigr)$变。看${z=\pi\delta}$处。
 
-      E：磁场和电场的能量密度（energy density），一个是$\frac{B^2}{2\mu}$，一个是$\frac{\varepsilon E^2}2$。把振幅之比代进去。
+      D：波峰的速度是$\frac\omega k$，良导体里${k\approx\frac1\delta}$。
+
+      E：磁场和电场的能量密度（energy density），一个是$\frac{B^2}{2\mu}$，一个是$\frac{\varepsilon E^2}2$。
     - |
-      A 对，B 错：${\delta=\sqrt{\frac{2}{\mu\sigma\omega}}}$，频率、电导率越大，它越小。C 对：波长是${\frac{2\pi}k\approx2\pi\delta}$。
+      A 错：$\delta$和$\frac1{\sqrt\sigma}$成正比，只有 10 倍。B 错：深$\pi\delta$处，相位差了$\pi$，电流和表面的正好反向。
 
-      D 错：磁场比电场落后$45^\circ$。E 对：两种能量密度之比是$\frac{\sigma}{\varepsilon\omega}$，良导体里远大于 1。所以选 A、C、E。
+      C 错：导电的截面约是$2\pi a\delta$，直径加倍，它只加倍，电阻减半。D 对：${\frac\omega k\approx\omega\delta\approx2.9\,\mathrm{m/s}}$。
+
+      E 对：两种能量密度之比是$\frac{\sigma}{\varepsilon\omega}$，良导体里远大于 1。所以选 D、E。
   solution: |
-    选 A、C、E。
+    选 D、E。
 
-    A 对、B 错：${\delta=\sqrt{\frac{2}{\mu\sigma\omega}}}$，频率、电导率越大，它越小。
+    A 错：${\delta=\sqrt{\frac{2}{\mu\sigma\omega}}}$，电导率变成百分之一，$\delta$只变成 10 倍。
 
-    C 对：${k\approx\frac1\delta}$，波长是${\frac{2\pi}{k}\approx2\pi\delta}$。
+    B 错：电流密度和电场成正比，按$e^{-z/\delta}\cos\bigl(\omega t-\frac z\delta\bigr)$变。深$\pi\delta$处，相位比表面落后半个周期，电流的方向始终和表面相反。那里只剩表面的约$4\%$，可是确实在倒着流。
 
-    D 错：$\tilde k$的辐角是$-45^\circ$，磁场比电场落后$45^\circ$。
+    C 错：电流只在表面厚$\delta$的一层里，截面积约是$2\pi a\delta$。直径加倍，它只加倍，交流电阻变成约一半。直流时才是$\frac14$。
+
+    D 对：良导体里${k\approx\frac1\delta}$，所以波峰的速度是
+
+    $$
+    \frac\omega k\approx\omega\delta=2\pi\times50\times9.2\times10^{-3}\,\mathrm{m/s}\approx2.9\,\mathrm{m/s} .
+    $$
+
+    同样的波在空气里，一秒能绕地球七圈半。
 
     E 对：振幅之比满足${\frac{B_0^2}{E_0^2}=\frac{\mu\sigma}\omega}$，所以磁场和电场的能量密度之比是
 

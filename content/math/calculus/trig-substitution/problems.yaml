@@ -1,35 +1,46 @@
 - id: p1
   tier: easy
   statement: |
-    求$\int_0^{\sqrt2}\sqrt{4-x^2}\,\dd x$。（可以填精确的式子，也可以保留三位小数）
+    公元前五世纪，希俄斯的希波克拉底（Hippocrates of Chios）求出了一种月牙的面积。他和那位名医同名，不是同一个人。
+
+    月牙的两条边都是圆弧，两个尖角在$(-1,0)$和$(1,0)$。外边是半圆${y=\sqrt{1-x^2}}$。里边的弧平一些，是${y=\sqrt{2-x^2}-1}$，${-1\le x\le1}$。
+
+    先猜一猜，这块面积的式子里有没有$\pi$。再算出它来。（可以填精确的式子，也可以保留三位小数）
   answer:
     type: number
-    value: pi/2 + 1
+    value: 1
   tolerance: { abs: 0.0005 }
   hints:
     - |
-      根号里是$4-x^2$，该令$x$等于什么？上下限也要换。
+      月牙的面积是外边的弧下面的面积，减去里边的弧下面的面积。外边那一块是半个圆。
     - |
-      令${x=2\sin t}$，根号变成$2\cos t$，${\dd x=2\cos t\,\dd t}$。${x=\sqrt2}$时${t=\frac\pi4}$。原式等于$4\int_0^{\pi/4}\cos^2t\,\dd t$。
+      里边要算$\int_{-1}^1\sqrt{2-x^2}\,\dd x$。令${x=\sqrt2\sin t}$，它化成$2\int_{-\pi/4}^{\pi/4}\cos^2t\,\dd t$。别忘了弧的式子里还有一个$-1$。
     - |
       降幂以后，
 
       $$
-      4\int_0^{\pi/4}\cos^2t\,\dd t=2\bigl(t+\sin t\cos t\bigr)\Big|_0^{\pi/4}=2\Bigl(\frac\pi4+\frac12\Bigr).
+      2\int_{-\pi/4}^{\pi/4}\cos^2t\,\dd t=\bigl(t+\sin t\cos t\bigr)\Big|_{-\pi/4}^{\pi/4}=\frac\pi2+1.
       $$
 
-      所以积分是${\frac\pi2+1\approx2.571}$。
+      再减去$\int_{-1}^1\dd x=2$，里边的弧下面的面积是$\frac\pi2-1$。外边半圆的面积是$\frac\pi2$。相减，月牙的面积是${\frac\pi2-\bigl(\frac\pi2-1\bigr)=1}$。
   solution: |
-    令${x=2\sin t}$，则根号变成$2\cos t$，${\dd x=2\cos t\,\dd t}$。上限${x=\sqrt2}$换成${t=\frac\pi4}$，下限还是 0。所以
+    外边的弧下面是半径为 1 的半圆，面积是$\frac\pi2$。
+
+    里边的弧下面的面积是$\int_{-1}^1\bigl(\sqrt{2-x^2}-1\bigr)\,\dd x$。令${x=\sqrt2\sin t}$，则根号变成$\sqrt2\cos t$，${\dd x=\sqrt2\cos t\,\dd t}$。${x=\pm1}$换成${t=\pm\frac\pi4}$。所以
 
     $$
-    \begin{aligned}
-    \int_0^{\sqrt2}\sqrt{4-x^2}\,\dd x&=4\int_0^{\pi/4}\cos^2t\,\dd t=2\bigl(t+\sin t\cos t\bigr)\Big|_0^{\pi/4}\\
-    &=2\Bigl(\frac\pi4+\frac12\Bigr)=\frac\pi2+1\approx2.571.
-    \end{aligned}
+    \int_{-1}^1\sqrt{2-x^2}\,\dd x=2\int_{-\pi/4}^{\pi/4}\cos^2t\,\dd t=\bigl(t+\sin t\cos t\bigr)\Big|_{-\pi/4}^{\pi/4}=\frac\pi2+1.
     $$
 
-    从图上看，圆的半径是 2。圆心角为$\frac\pi4$的扇形，面积是$\frac\pi2$。两条直角边都是$\sqrt2$的三角形，面积是 1。
+    减去 2，里边的弧下面的面积是$\frac\pi2-1$。月牙的面积是
+
+    $$
+    \frac\pi2-\Bigl(\frac\pi2-1\Bigr)=1.
+    $$
+
+    两条边都是圆弧，面积里却没有$\pi$。月牙的面积和边长为 1 的正方形一样大。
+
+    这曾让人指望，圆也能照样化成一个正方形。1882 年，林德曼（Ferdinand von Lindemann）证明了$\pi$是超越数，用直尺和圆规做不到。月牙做得到，是因为这里的两个$\frac\pi2$正好抵消。
 
 - id: p2
   tier: easy
@@ -92,26 +103,50 @@
 - id: p4
   tier: medium
   statement: |
-    求$\int_0^4\frac{\dd x}{\sqrt{x^2+9}}$。（可以填精确的式子，也可以保留三位小数）
+    在一张球状星团的照片上，以团心为圆心画一个圆，正好圈住全团一半的星。把圆的半径当作长度单位。
+
+    1911 年，普拉默（Henry Plummer）为了对上这种星团的观测，用了一个分布。照它算，空间里离团心不超过$R$的星，占全团的
+
+    $$
+    \int_0^R\frac{3r^2}{(1+r^2)^{5/2}}\,\dd r.
+    $$
+
+    以团心为球心，作一个半径同样是 1 的球。球里的星是全团的一半、不到一半，还是一半多？先猜，再算出它占全团的几分之几。（可以填精确的式子，也可以保留三位小数）
   answer:
     type: number
-    value: ln(3)
+    value: sqrt(2)/4
   tolerance: { abs: 0.0005 }
   hints:
     - |
-      根号里是$x^2+9$，对应哪一种代换？讲解里有现成的结果可以用。
+      要算的是${R=1}$时的积分。分母里是平方和，该用哪一种代换？
     - |
-      取${a=3}$，一个原函数是$\ln\bigl(x+\sqrt{x^2+9}\bigr)$。
+      令${r=\tan t}$，上下限换成 0 和$\frac\pi4$。分母变成$\frac1{\cos^5t}$，${\dd r=\frac{\dd t}{\cos^2t}}$。再把$\tan^2t$写成正弦和余弦，看余弦还剩几次方。
     - |
-      ${x=4}$时根号是 5，原函数的值是$\ln9$。${x=0}$时是$\ln3$。相减，${\ln9-\ln3=\ln3\approx1.099}$。
+      被积式化成$3\sin^2t\cos t\,\dd t$，一个原函数（antiderivative）是$\sin^3t$。所以
+
+      $$
+      \int_0^1\frac{3r^2}{(1+r^2)^{5/2}}\,\dd r=\sin^3t\,\Big|_0^{\pi/4}=\Bigl(\frac{\sqrt2}2\Bigr)^3=\frac{\sqrt2}4\approx0.354.
+      $$
+
+      球里的星不到一半，只有三分之一多一点。
   solution: |
-    令${x=3\tan t}$，照讲解里的算法，原函数是$\ln\bigl(x+\sqrt{x^2+9}\bigr)$。所以
+    令${r=\tan t}$，${0\le t\le\frac\pi4}$。由${1+\tan^2t=\frac1{\cos^2t}}$，
 
     $$
-    \int_0^4\frac{\dd x}{\sqrt{x^2+9}}=\ln\bigl(x+\sqrt{x^2+9}\bigr)\Big|_0^4=\ln9-\ln3=\ln3\approx1.099.
+    \frac{3r^2}{(1+r^2)^{5/2}}\,\dd r=3\cdot\frac{\sin^2t}{\cos^2t}\cdot\cos^5t\cdot\frac{\dd t}{\cos^2t}=3\sin^2t\cos t\,\dd t.
     $$
 
-    估一估大小：被积函数从$\frac13$降到$\frac15$，区间长 4，所以积分在 0.8 和 1.334 之间，对得上。
+    它的一个原函数是$\sin^3t$，所以
+
+    $$
+    \int_0^1\frac{3r^2}{(1+r^2)^{5/2}}\,\dd r=\sin^3t\,\Big|_0^{\pi/4}=\frac{\sqrt2}4\approx0.354.
+    $$
+
+    照片上圈住一半，同样大的球里却只有 35% 左右。
+
+    差的那些星在哪里？照片把前后的星压到了一张平面上。圆里拍到的，是一整根从星团里穿过去的圆柱，球只是圆柱中间的一段。另外约 15% 的星，在球的前面和后面。
+
+    所以圆里的星，十颗里约有三颗其实在球的外面，只是从我们这里看过去，叠在了一起。要由照片知道星团里面有多挤，就得先把它们扣掉。
 
 - id: p5
   tier: hard
@@ -229,76 +264,90 @@
 - id: p7
   tier: thinking
   statement: |
-    （1）令${x=a\sin t}$，$t$却取在$\bigl[\frac\pi2,\frac{3\pi}2\bigr]$上。这时$\sqrt{a^2-x^2}$等于什么？照这样算出的$\int\sqrt{a^2-x^2}\,\dd x$还对吗？
+    （1）甲、乙算半径为$a$的上半圆的面积，都令${x=a\sin t}$，根号都换成$a\cos t$。两人取的上下限，代回去都对得上，结果却是
 
-    （2）${x<-a}$时，求$\int\frac{\dd x}{\sqrt{x^2-a^2}}$。令${x=\frac a{\cos t}}$，$t$该取在哪个范围？结果是什么？
+    $$
+    \begin{aligned}
+    \text{甲：}\quad&\int_{3\pi/2}^{\pi/2}a^2\cos^2t\,\dd t=-\frac{\pi a^2}2,\\
+    \text{乙：}\quad&\int_{-\pi/2}^{5\pi/2}a^2\cos^2t\,\dd t=\frac{3\pi a^2}2.
+    \end{aligned}
+    $$
 
-    （3）${x=a\tan t}$时，怎样借一个直角三角形写出$\sin t$、$\cos t$？
+    一个是负的，一个正好是真面积的三倍。乙的$x$从$-a$走到$a$，又退回去，再走过来一次。有人说，走了回头路，这样的上下限当然不能用。
+
+    他说得对吗？负号和三倍各从哪里来？上下限一个也不改，能不能都算对？
+
+    （2）两人接着求${x<-a}$时的$\int\frac{\dd x}{\sqrt{x^2-a^2}}$，都令${x=\frac a{\cos t}}$。甲取${\frac\pi2<t<\pi}$，乙取${\pi<t<\frac{3\pi}2}$，分别得到
+
+    $$
+    \begin{aligned}
+    \text{甲：}\quad&-\ln\bigl|x-\sqrt{x^2-a^2}\bigr|+C,\\
+    \text{乙：}\quad&\ln\bigl|x+\sqrt{x^2-a^2}\bigr|+C.
+    \end{aligned}
+    $$
+
+    取${a=2}$、${x=-4}$，两个$C$都取 0，代进去看。甲约是$-2.010$，乙约是$-0.624$。
+
+    两人都说对方弄错了符号。谁错了？能不能用一个式子，把${x>a}$和${x<-a}$两边都管住？
   hints:
     - |
-      （1）看$\cos t$在这个范围里的正负。
+      （1）看$\cos t$在两个人走过的范围里各是正是负。
 
-      （2）要让$\frac a{\cos t}$小于$-a$，$\cos t$得在哪两个数之间？
-
-      （3）${\tan t=\frac xa}$，对边、邻边各取什么？
+      （2）怎样检验一个式子是不是原函数？再看两个式子差多少。
     - |
-      （1）换回$x$时，不能再写${t=\arcsin\frac xa}$，要写${t=\pi-\arcsin\frac xa}$。每一处的符号都要跟着改。
+      （1）开方开出来的是$a|\cos t|$。乙的路分成三段，每段长$\pi$，一段一段地看。
 
-      （2）取${\frac\pi2<t<\pi}$。这时${\tan t<0}$，根号等于$-a\tan t$。化简时用${\bigl(x-\sqrt{x^2-a^2}\bigr)\bigl(x+\sqrt{x^2-a^2}\bigr)=a^2}$。
-
-      （3）斜边由勾股定理得到。再看$x$是负数时，写出的式子还对不对。
+      （2）把$x-\sqrt{x^2-a^2}$和$x+\sqrt{x^2-a^2}$乘起来。再拿讲解里${x>a}$的式子和乙的比一比。
     - |
-      （1）在$\bigl[\frac\pi2,\frac{3\pi}2\bigr]$上${\cos t\le0}$，所以${\sqrt{a^2-x^2}=a|\cos t|=-a\cos t}$。$x$在这个范围里严格递减，照样可以换元：
+      （1）说得不对。[换元积分法](lesson:math.calculus.substitution#thm-substitution-definite)里定积分换元的定理，只要求$a\sin t$的导数连续、$x$不走出$[-a,a]$，没有要求一路往前走。
+
+      错在根号。${\sqrt{a^2-a^2\sin^2t}=a|\cos t|}$，不总是$a\cos t$。
+
+      甲的$t$在$\frac\pi2$和$\frac{3\pi}2$之间。这里${\cos t\le0}$，根号是$-a\cos t$。他从头到尾差一个负号，改过来就得$\frac{\pi a^2}2$。
+
+      乙的路在$\frac\pi2$和$\frac{3\pi}2$处断开，分成三段。每一段上$a^2\cos^2t$的积分都是$\frac{\pi a^2}2$。中间一段的$\cos t$是负的，那一段该减，他却加上了。改过来是
 
       $$
-      \int\sqrt{a^2-x^2}\,\dd x=-a^2\int\cos^2t\,\dd t=-\frac{a^2}2\bigl(t+\sin t\cos t\bigr)+C.
+      \int_{-\pi/2}^{5\pi/2}a|\cos t|\cdot a\cos t\,\dd t=\frac{\pi a^2}2-\frac{\pi a^2}2+\frac{\pi a^2}2=\frac{\pi a^2}2.
       $$
 
-      换回$x$。这时${t=\pi-\arcsin\frac xa}$，${\sin t=\frac xa}$，${\cos t=-\frac{\sqrt{a^2-x^2}}a}$。代进去，
+      退回去的一趟，正好抵消掉前面走过的一趟。所以上下限都不用改。负号和三倍是同一个错。讲解规定${-\frac\pi2\le t\le\frac\pi2}$，开方时就不用管这件事。
+
+      （2）谁也没错。两个绝对值里的数乘起来，是
 
       $$
-      \frac{a^2}2\arcsin\frac xa+\frac x2\sqrt{a^2-x^2}-\frac{\pi a^2}2+C.
+      \bigl(x-\sqrt{x^2-a^2}\bigr)\bigl(x+\sqrt{x^2-a^2}\bigr)=x^2-\bigl(x^2-a^2\bigr)=a^2.
       $$
 
-      它和讲解的结果只差一个常数，仍然对。要紧的是每一处都用对符号。规定${-\frac\pi2\le t\le\frac\pi2}$，是为了省掉这些麻烦。
-
-      （2）${x<-a}$，就是${\frac a{\cos t}<-a}$，即${-1<\cos t<0}$。取${\frac\pi2<t<\pi}$就行，$x$在这里是$t$的严格递增函数。
-
-      这时${\tan t<0}$，${\sqrt{x^2-a^2}=-a\tan t}$。又${\dd x=\frac{a\tan t}{\cos t}\,\dd t}$，所以被积式化成$-\frac{\dd t}{\cos t}$。
-
-      ${\cos t<0}$时，对数里要加绝对值，${\int\frac{\dd t}{\cos t}=\ln\Bigl|\frac1{\cos t}+\tan t\Bigr|+C}$，和讲解里一样求导就能验证。现在${\frac1{\cos t}=\frac xa}$，${\tan t=-\frac{\sqrt{x^2-a^2}}a}$，所以
-
-      $$
-      \int\frac{\dd x}{\sqrt{x^2-a^2}}=-\ln\bigl|x-\sqrt{x^2-a^2}\bigr|+C.
-      $$
-
-      常数$\ln a$已经并进$C$。又因为${\bigl(x-\sqrt{x^2-a^2}\bigr)\bigl(x+\sqrt{x^2-a^2}\bigr)=a^2}$，取对数，
+      取对数，得
 
       $$
       -\ln\bigl|x-\sqrt{x^2-a^2}\bigr|=\ln\bigl|x+\sqrt{x^2-a^2}\bigr|-2\ln a.
       $$
 
-      再把常数并进$C$，结果是
+      两个式子只差一个常数$2\ln a$。${a=2}$时它约是$1.386$，正是题面里那两个数的差。
+
+      再对乙的式子求导，${x>a}$和${x<-a}$时都是
 
       $$
-      \int\frac{\dd x}{\sqrt{x^2-a^2}}=\ln\bigl|x+\sqrt{x^2-a^2}\bigr|+C.
+      \frac{1+\frac x{\sqrt{x^2-a^2}}}{x+\sqrt{x^2-a^2}}=\frac1{\sqrt{x^2-a^2}}.
       $$
 
-      ${x>a}$时绝对值里是正的，所以两种情形合成了一个式子。
+      所以两个都是原函数。乙的式子在${x>a}$时去掉绝对值，就是讲解里的结果。它一个式子管两边，只是两边的$C$可以各取各的。
 
-      （3）先看${x>0}$，这时$t$是锐角。由${\tan t=\frac xa}$，可以让它的对边是$x$，邻边是$a$。由勾股定理，斜边是$\sqrt{x^2+a^2}$。所以
+      两人的样子不同，是怎么来的？${x>a}$时可以画一个直角三角形。斜边是$x$，锐角$t$的邻边是$a$，对边就是根号。于是读出${\tan t=\frac{\sqrt{x^2-a^2}}a}$。
 
-      $$
-      \sin t=\frac x{\sqrt{x^2+a^2}},\qquad\cos t=\frac a{\sqrt{x^2+a^2}}.
-      $$
+      ${x<-a}$时，边长不能是负的，画不出这样的三角形。读出的正切，大小仍然对，正负号要看$t$的范围。
 
-      ${x<0}$时画不出边长为负的三角形，式子却照样对。$t$在$-\frac\pi2$和 0 之间，余弦是正的，正弦是负的，和右边的符号一致。大小由$-x$的三角形给出。${x=0}$时直接代入，也对。
+      乙的范围里正切是正的，照抄就行。后面和讲解的步子一样，只是$\cos t$是负的，对数里要加绝对值。甲的范围里正切是负的，要添一个负号，根号成了$-a\tan t$。这个负号一直带到最后，就成了对数前面和根号前面的负号。
   reference: |
-    （1）$-a\cos t$。处处用对符号，结果只差常数$-\frac{\pi a^2}2$，仍然对。
+    （1）说得不对：定积分换元不要求单调，走回头路不要紧。两人都错在$\sqrt{a^2\cos^2t}=a\cos t$，应为$a|\cos t|$。
 
-    （2）$t\in\bigl(\frac\pi2,\pi\bigr)$（${t=\pi}$对应$x=-a$，那里被积函数没有定义）。$\ln\bigl|x+\sqrt{x^2-a^2}\bigr|+C$。
+    甲全程$\cos t\le0$，差一个负号。乙中间一段$\cos t\le0$，该减的加上了，$1-1+1$成了$1+1+1$。改过来，上下限不动，都得$\frac{\pi a^2}2$。
 
-    （3）对边$x$、邻边$a$、斜边$\sqrt{x^2+a^2}$。提到$x<0$时式子仍成立更好。
+    （2）都没错。两个绝对值里的数之积是$a^2$，两式只差常数$2\ln a$。两个都求导，得$\frac1{\sqrt{x^2-a^2}}$，也对。
+
+    $\ln\bigl|x+\sqrt{x^2-a^2}\bigr|+C$两边都管。说到两边的$C$可以不同更好。甲的式子也两边都管，答甲的也对。
 
 - id: p8
   tier: thinking

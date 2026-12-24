@@ -1,13 +1,12 @@
 // 独立验算 physics.electromagnetism.fresnel-equations 的 p1–p4（简单题、中等题）。
 // 两套算法：一是讲解里的式子（斯涅耳定律、菲涅耳公式 r_s、r_p，垂直入射 R = ((n − 1)/(n + 1))²）；
-// 二是不用这些式子：p1 用费马原理，对界面上的通过点做黄金分割搜索，使光程最短；
-// p3、p4 直接解界面条件：E、H 的切向分量连续（不显磁性，H ∝ n·E），对 s、p 两种偏振各列一个二元线性方程组求反射振幅。
+// 二是不用这些式子：p1、p3、p4 直接解界面条件：E、H 的切向分量连续（不显磁性，H ∝ n·E），对 s、p 两种偏振各列一个二元线性方程组求反射振幅。
 // 选择题用具体例子逐条核对。
 // 单独运行：npx tsx tools/verify/physics.electromagnetism.fresnel-equations.ts
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { agree, argmax, check, chosen, solveLinear } from './physics.electromagnetism._es.ts';
+import { agree, bisect, check, chosen, solveLinear } from './physics.electromagnetism._es.ts';
 
 const deg = Math.PI / 180;
 
@@ -26,27 +25,15 @@ function reflectance(n: number, th: number): { Rs: number; Rp: number } {
 export const verification: Verification = {
   lesson: 'physics.electromagnetism.fresnel-equations',
   notes: {
-    p1: 'sinθ_t = sin45°/1.33；和费马原理核对：A(0, 1) 在空气里、B(2, −1) 在水里，对通过点 x 求光程 √(x² + 1) + 1.33√((2 − x)² + 1) 的最小值，再由 x 求折射角（B 的位置按这个角调好，见脚本）。',
+    p1: 'v = c(1 − √R)/(1 + √R)；和界面条件核对：对 n 二分，使线性方程组解出的反射率等于 0.018。',
     p2: '逐条用例子：A 界面条件对所有时刻成立，频率相同（对）；B n > 1 时 sinθ_t < sinθ_i（对）；C 垂直入射时由界面条件解出 R_s = R_p（错）；D n = 1.5 时 R_s 在 0°–89° 每隔 1° 都比前一个大（对）；E 从空气射向水不会全反射（错）。',
-    p3: 'R = ((n − 1)/(n + 1))²；和界面条件核对：垂直入射，1 + r = t、1 − r = n·t 解线性方程组。',
+    p3: '(1 − R)^40，R = ((n₁ − n₂)/(n₁ + n₂))²；和界面条件核对：由 E、H 连续解出一个面的反射率，再一个面一个面地乘 40 次，进、出两种方向各 20 次。',
     p4: 'R_s、R_p 用菲涅耳公式；和界面条件核对：s、p 各列切向 E、H 连续的二元方程组，解出 r 再平方。',
   },
   compute() {
-    // p1：费马原理。先让 B 的位置正好使折射角是答案附近的值无关紧要——直接对一条从 A 到界面再到很远处的光线求最短光程。
-    const n1 = 1.33;
-    const th1 = 45 * deg;
-    // A 在 (0, 1)，入射点在原点时入射角 45°：取 A = (−1, 1)。B 在水里 (X, −Y)；对给定的 B，最短光程的通过点 x* 满足斯涅耳定律。
-    // 把 B 放得很远（Y = 1），对 X 二分，使通过点正好在原点；这时折射角就是 atan(X/Y)。
-    const crossing = (X: number) => argmax((x) => -(Math.hypot(x + 1, 1) + n1 * Math.hypot(X - x, 1)), -1, X);
-    let lo = 0;
-    let hi = 5;
-    for (let i = 0; i < 80; i++) {
-      const mid = (lo + hi) / 2;
-      if (crossing(mid) > 0) hi = mid;
-      else lo = mid;
-    }
-    const thT = Math.atan((lo + hi) / 2) / deg;
-    const p1 = agree(thT, Math.asin(Math.sin(th1) / n1) / deg, 'p1', 1e-6);
+    // p1
+    const nWater = bisect((n) => reflectance(n, 0).Rs - 0.018, 1.0001, 2);
+    const p1 = agree(3.0 / nWater, (3.0 * (1 - Math.sqrt(0.018))) / (1 + Math.sqrt(0.018)), 'p1', 1e-9);
 
     // p2
     const A = true;
@@ -60,9 +47,13 @@ export const verification: Verification = {
     check(B && !C && D, 'p2');
     const p2 = chosen([A, B, C, D, E]);
 
-    // p3
-    const n3 = 2.42;
-    const p3 = agree(reflectance(n3, 0).Rs * 100, ((n3 - 1) / (n3 + 1)) ** 2 * 100, 'p3', 1e-9);
+    // p3：纤维的两个面，进是 n₂/n₁ = 1.5/m，出是它的倒数
+    const through = (m: number) => {
+      let left = 1;
+      for (let i = 0; i < 20; i++) left *= (1 - reflectance(1.5 / m, 0).Rs) * (1 - reflectance(m / 1.5, 0).Rs);
+      return agree(left * 100, (1 - ((1.5 - m) / (1.5 + m)) ** 2) ** 40 * 100, 'p3', 1e-9);
+    };
+    const p3 = [1, 1.33, 1.47].map(through);
 
     // p4
     const n4 = 1.5;
@@ -77,7 +68,7 @@ export const verification: Verification = {
     return {
       p1: { type: 'number', value: p1 },
       p2: { type: 'choice', value: p2 },
-      p3: { type: 'number', value: p3 },
+      p3: { type: 'tuple', value: p3 },
       p4: { type: 'tuple', value: [s4, q4] },
     };
   },

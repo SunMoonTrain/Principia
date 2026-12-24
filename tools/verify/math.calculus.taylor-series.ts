@@ -9,13 +9,24 @@ import { Jet } from './math.calculus._jet.ts';
 export const verification: Verification = {
   lesson: 'math.calculus.taylor-series',
   notes: {
-    p1: '泰勒展开式算术（_jet.ts）在 0 处算 e^{2x} 的 3 阶系数 f‴(0)/3!，不用 2ⁿ/n! 的公式。',
+    p1: '两种办法：泰勒展开式算术（_jet.ts）算 sin 在 0 处各阶系数，乘 (π/2)ⁿ·3437.75，找和 16.095 差不到 0.005 的那一项；再照诗里的原数 16′05″41‴（60 进制）对一遍，用逐项乘 x²/((n+1)(n+2)) 的递推算。',
     p2: '四个级数在 x = 1.5 处各加 200、201 项，部分和稳定且等于函数值（差不到 10⁻¹⁰）的算成立。',
     p3: '直接把级数加到第 30 项（项用对数算），不认出是哪个函数。',
     p4: '直接把级数加到第 80 项，不认出是哪个函数。',
   },
   compute() {
-    const p1 = Jet.variable(0, 3).mul(2).exp().c[3];
+    const c = Jet.variable(0, 15).sin().c;
+    const hits = c.map((a, n) => [n, Math.abs(a) * (Math.PI / 2) ** n * 3437.75]).filter(([, v]) => Math.abs(v - 16.095) < 0.005);
+    if (hits.length !== 1) throw new Error('p1：对得上的项不是恰好一个');
+    const p1 = hits[0][0];
+    // 另一种办法：递推，和诗里的 16′05″41‴ 比
+    let term = 3437.75 * (Math.PI / 2);
+    let n = 1;
+    while (term > 16 + 5 / 60 + 41 / 3600 + 0.01) {
+      term *= (Math.PI / 2) ** 2 / ((n + 1) * (n + 2));
+      n += 2;
+    }
+    if (n !== p1 || Math.abs(term - (16 + 5 / 60 + 41 / 3600)) > 0.001) throw new Error('p1：两种办法不一致');
 
     const x = 1.5;
     const series: [(n: number) => number, number, number][] = [
