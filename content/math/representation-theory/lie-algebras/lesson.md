@@ -5,10 +5,10 @@ title: |
 goal: |
   会求矩阵李群的李代数并用对易子刻画它，再用矩阵指数从李代数回到李群。
 prerequisites: [math.representation-theory.matrix-lie-groups, math.ode.matrix-exponential]
-minutes: 108
+minutes: 120
 summary: |
   $\mathfrak g$是群在$I$处的全部速度，$e^X$把它送回群里。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -93,7 +93,9 @@ $L_x$、$L_y$自己不是转动，它们是转动刚起步时的速度。下面�
 :::proof
 **证明**：设${X\in\mathfrak g}$。取${\gamma(t)=e^{tX}}$，它在$0$处的导数是$X$。
 
-反过来，设有这样的$\gamma$。取定实数$t$，把路分成$k$小段。记${A=\gamma(\frac tk)}$，${B=e^{tX/k}}$。两者都是$I+\frac tkX$加上一个误差，误差乘以$k$仍趋于$0$，所以
+反过来，设有这样的$\gamma$。取定实数$t$，把路分成$k$小段。$k$取得足够大，使${\lvert\frac tk\rvert<\delta}$。
+
+记${A=\gamma(\frac tk)}$，${B=e^{tX/k}}$。两者都是$I+\frac tkX$加上一个误差，误差乘以$k$仍趋于$0$，所以
 
 $$
 k\lVert A-B\rVert\to0\qquad(k\to\infty).
@@ -137,7 +139,9 @@ $$
 
 读法：$\mathfrak g$是一个实的向量空间，还多了一种运算。群里的乘法难算，到这里换成了加法和对易子。
 
-$AXA^{-1}$是换个朝向看同一个动作，开头的谜就藏在这里。先平举，再把整个人连同这一步一起向右转$90^\circ$。「绕左右的轴」就变成了「绕前后的轴」，只是方向是倒的：
+$AXA^{-1}$是换个朝向做同一个动作，开头的谜就藏在这里。让一个人先向右转$90^\circ$，站定了，再照样平举。他是绕自己左右的轴转，在房间里看，却是绕前后的轴，方向是倒的。
+
+要用房间的轴写出他的这次平举，就先转回原来的朝向，平举，再转过去：
 
 $$
 R_z(-90^\circ)\,R_x(90^\circ)\,R_z(-90^\circ)^{-1}=R_y(-90^\circ).
@@ -151,6 +155,12 @@ $$
 
 平举和放下，隔着中间一步看，原来是同一根轴上的一来一回。抵消以后，只剩绕竖直的轴转的$90^\circ$。
 
+这$90^\circ$还能看见。取手臂的长为$1$，指尖就在球面上走：从正下方到正前方，到正右方，再回到正下方。半径为$1$的球面，面积是$4\pi$。指尖圈出了八分之一，正是$\frac\pi2$，换成角度就是$90^\circ$。
+
+前面的小圈，换个读法也看得见。竖着举一只手臂，让$x$、$y$两根轴跟着手臂一起转。同一个乘积从左往右读，就是绕这两根轴转四步，道理见例 1。前两步正转，后两步倒转，每次都是先$x$轴，后$y$轴。
+
+这样读，转轴总和手臂垂直，手腕也不扭。指尖差不多圈出一个边长为$\varepsilon$的小方块，剩下的角约是它的面积$\varepsilon^2$。大圈、小圈都是这样，手腕不扭，剩下的角就是指尖圈出的面积。
+
 边界情况：$\mathfrak g$只保证能乘实数，元素是复数时也一样。单位圆上的复数组成$\mathrm U(1)$，它的李代数是全体纯虚数，连同$0$。纯虚数乘上$i$成了实数，不为$0$的实数取指数，就不在圆周上了。
 
 ### 逐个算出来
@@ -160,28 +170,29 @@ $$
 ::anchor{id="thm-classical-lie-algebras"}
 **定理**　$\GL(n,\C)$的:term[李代数]{id="math.representation-theory.lie-algebra"}$\mathfrak{gl}(n,\C)$是全体$n$阶复矩阵。:term[特殊线性群]{id="math.representation-theory.special-linear-group"}（special linear group）$\SL(n,\C)$的$\mathfrak{sl}(n,\C)$由迹（trace）为$0$的组成。$\GL(n,\R)$、$\SL(n,\R)$的，再要求元素是实数。$\mathrm O(n)$、$\SO(n)$的都是$\so(n)$，由满足${X\T=-X}$的实矩阵组成；$\mathrm U(n)$的$\mathfrak u(n)$由满足${X\HT=-X}$的复矩阵组成，$\SU(n)$的$\su(n)$再要求迹为$0$。
 
-| 李代数 | 条件 | 实的维数 |
-| --- | --- | --- |
-| $\mathfrak{gl}(n,\R)$，$\mathfrak{gl}(n,\C)$ | 没有 | $n^2$，$2n^2$ |
-| $\mathfrak{sl}(n,\R)$，$\mathfrak{sl}(n,\C)$ | ${\tr X=0}$ | ${n^2-1}$，${2n^2-2}$ |
-| $\so(n)$ | 实的，${X\T=-X}$ | $\frac{n(n-1)}2$ |
-| $\mathfrak u(n)$ | ${X\HT=-X}$ | $n^2$ |
-| $\su(n)$ | ${X\HT=-X}$，${\tr X=0}$ | ${n^2-1}$ |
+把它们都看成实的向量空间，维数如下。
+
+| 李代数 | 实的维数 |
+| --- | --- |
+| $\mathfrak{gl}(n,\R)$，$\mathfrak{gl}(n,\C)$ | $n^2$，$2n^2$ |
+| $\mathfrak{sl}(n,\R)$，$\mathfrak{sl}(n,\C)$ | ${n^2-1}$，${2n^2-2}$ |
+| $\so(n)$ | $\frac{n(n-1)}2$ |
+| $\mathfrak u(n)$，$\su(n)$ | $n^2$，${n^2-1}$ |
 
 :::proof
-**证明**：$e^{tX}$总可逆，所以$\mathfrak{gl}(n,\C)$是全体。实矩阵的指数是实的。反过来，设$e^{tX}$总是实的，在${t=0}$处求导，$X$也是实的。
+**证明**：每一条都用同一招。群的等式对每个$t$成立，在${t=0}$处求导，就得到$X$的条件。反过来，再由条件验证$e^{tX}$在群里。
 
-迹的一条，用${\det e^{tX}=e^{t\tr X}}$，见[矩阵指数](lesson:math.ode.matrix-exponential)第 5 题。它对每个$t$都等于$1$，求导就得${\tr X=0}$。反过来，${\tr X=0}$时它恒为$1$。
+$e^{tX}$总可逆，所以$\mathfrak{gl}(n,\C)$是全体。由实矩阵组成的群，$e^{tX}$总是实的，求导就知道$X$是实的。反过来，实矩阵的指数是实的。
 
-再看:term[正交群]{id="math.representation-theory.orthogonal-group"}（orthogonal group）。设$e^{tX}$总是实的正交矩阵。$X$是实的，并且${(e^{tX})\T e^{tX}=I}$。在${t=0}$处求导，得${X\T+X=0}$。
+迹的一条，用${\det e^{tX}=e^{t\tr X}}$，见[矩阵指数](lesson:math.ode.matrix-exponential)第 5 题。它恒为$1$，恰好就是${\tr X=0}$。
 
-反过来，设$X$是实的，${X\T=-X}$。这时${(e^{tX})\T=e^{tX\T}=e^{-tX}}$，正是$e^{tX}$的逆，所以$e^{tX}$是正交矩阵。反对称矩阵的对角元都是$0$，迹也是$0$，行列式自动是$1$。可见$\mathrm O(n)$和$\SO(n)$有同一个李代数。
+再看:term[正交群]{id="math.representation-theory.orthogonal-group"}（orthogonal group）。对${(e^{tX})\T e^{tX}=I}$求导，得${X\T+X=0}$。反过来，${X\T=-X}$时，${(e^{tX})\T=e^{tX\T}=e^{-tX}}$，正是$e^{tX}$的逆。
 
-:term[酉群]{id="math.representation-theory.unitary-group"}（unitary group）把转置换成共轭转置，证法一样。$\SU(n)$再添上迹的一条。
+反对称矩阵的对角元都是$0$，迹也是$0$，行列式自动是$1$。可见$\mathrm O(n)$和$\SO(n)$有同一个李代数。:term[酉群]{id="math.representation-theory.unitary-group"}（unitary group）把转置换成共轭转置，$\SU(n)$再添上迹的一条。
 
-维数直接数。反对称矩阵由对角线以上的数定下。再看${X\HT=-X}$的矩阵，对角元的实部都是$0$，各剩一个实数，共$n$个。对角线以上有$\frac{n(n-1)}2$个随便取的复数，合起来是$n^2$个实数。
+维数直接数。反对称矩阵由对角线以上的数定下。${X\HT=-X}$的矩阵，对角元的实部都是$0$，共剩$n$个实数。
 
-它的迹实部本来就是$0$，所以${\tr X=0}$只去掉一维。
+它的对角线以上，有$\frac{n(n-1)}2$个随便取的复数，合起来是$n^2$个实数。它的迹实部本来就是$0$，所以${\tr X=0}$只去掉一维。
 :::
 
 读法：「长度不变」是一条二次的条件，不好直接解。它化成了「反对称」，一眼就能写出全部的解。
@@ -202,22 +213,22 @@ $$
 (b_1c_2-c_1b_2,\ c_1a_2-a_1c_2,\ a_1b_2-b_1a_2).
 $$
 
-学过空间几何的人认得，它就是[叉积](lesson:math.linear-algebra.cross-product#def-cross-product)（cross product）。三维空间配上叉积，和三阶实反对称矩阵配上对易子，是同一套运算。值得把这套运算单独立出来。
+学过空间几何的人认得，它就是:term[叉积]{id="math.linear-algebra.cross-product"}（cross product），见[叉积](lesson:math.linear-algebra.cross-product#def-cross-product)。三维空间配上叉积，和三阶实反对称矩阵配上对易子，是同一套运算。值得把这套运算单独立出来。
 
 ::anchor{id="def-lie-algebra"}
-设$L$是实向量空间，每一对元素$x$、$y$都配有$L$的一个元素$[x,y]$，叫作它们的括号。如果括号对两个变量都是线性的，${[x,x]=0}$，并且${[x,[y,z]]+[y,[z,x]]+[z,[x,y]]=0}$，那么$L$连同这个括号叫作:term[李代数]{id="math.representation-theory.lie-algebra"}（Lie algebra）。数取复数时叫复李代数。
+设$V$是实向量空间，每一对元素$u$、$v$都配有$V$的一个元素$[u,v]$，叫作它们的括号。如果括号对两个变量都是线性的，${[u,u]=0}$，并且${[u,[v,w]]+[v,[w,u]]+[w,[u,v]]=0}$，那么$V$连同这个括号叫作:term[李代数]{id="math.representation-theory.lie-algebra"}（Lie algebra）。数取复数时叫复李代数。
 
-最后一条叫:term[雅可比恒等式]{id="physics.analytical-mechanics.jacobi-identity"}（Jacobi identity）。把${[x+y,x+y]=0}$展开，还得到${[x,y]=-[y,x]}$。
+最后一条叫:term[雅可比恒等式]{id="physics.analytical-mechanics.jacobi-identity"}（Jacobi identity）。把${[u+v,u+v]=0}$展开，还得到${[u,v]=-[v,u]}$。
 
 前面由:term[矩阵李群]{id="math.representation-theory.matrix-lie-group"}得来的$\mathfrak g$配上对易子，满足这个定义，两处的名字不冲突。前两条一眼可见。雅可比恒等式把三个双重的对易子写开，一共 12 项。$XYZ$的六种次序，每种都是一正一负，正好消完。
 
 为什么要最后一条：把它移项，写成
 
 $$
-[x,[y,z]]=[[x,y],z]+[y,[x,z]] .
+[u,[v,w]]=[[u,v],w]+[v,[u,w]] .
 $$
 
-这和乘积的求导法则一个样。「和$x$作括号」碰上一个括号时，先作用在前一个上，再作用在后一个上，两份相加。
+这和乘积的求导法则一个样。「和$u$作括号」碰上一个括号时，先作用在前一个上，再作用在后一个上，两份相加。
 
 反例：把括号换成矩阵的乘法就不行。$L_x$乘自己，得到的不是零矩阵，而且是对称的，已经不在$\so(3)$里。
 
@@ -257,7 +268,9 @@ $$
 
 还要证一件事：群里足够靠近$I$的矩阵，对数都在$\mathfrak g$里。对$\SO(n)$一看便知。$A$是实的，$\log A$也是。把${A\T=A^{-1}}$两边取对数，得${(\log A)\T=-\log A}$，所以它反对称。
 
-一般的$G$用反证法。假如$G$里有一列${A_m\to I}$，它们的对数都不在$\mathfrak g$里。绕着零矩阵，在$\mathfrak g$里取一个小闭球。在球里挑$X_m$，使下面的$Y_m$大小最小：
+一般的$G$用反证法，先说想干什么。对数不在$\mathfrak g$里的元素，先拿$\mathfrak g$里的指数去消，消到剩下的最小。然后看剩下的朝哪个方向。要是这个方向也在$\mathfrak g$里，就还能再消掉一点，和已经最小矛盾。
+
+假如$G$里有一列${A_m\to I}$，它们的对数都不在$\mathfrak g$里。绕着零矩阵，在$\mathfrak g$里取一个小闭球。在球里挑$X_m$，使下面的$Y_m$大小最小：
 
 $$
 Y_m=\log(e^{-X_m}A_m).
@@ -269,7 +282,25 @@ $$
 
 $e^{Y_m}$是群里两个元素之积，它的$k_m$次幂也在群里，收敛到$e^{tY}$。群里没有洞，所以$e^{tY}$也在群里。这就是说${Y\in\mathfrak g}$。
 
-现在把$X_m$换成${X_m+\lVert Y_m\rVert Y}$，它还在球里。剩下的对数差不多是${Y_m-\lVert Y_m\rVert Y}$，省略的部分比$\lVert Y_m\rVert$高一个量级。由$Y$的取法，这个差除以$\lVert Y_m\rVert$趋于$0$。所以$m$足够大时，剩下的比$Y_m$更小，和它已经最小矛盾。
+现在再消一点。记${h_m=\lVert Y_m\rVert}$，把$X_m$换成${X_m+h_mY}$。$m$足够大时，它还在球里。原来有${A_m=e^{X_m}e^{Y_m}}$，所以剩下的是
+
+$$
+e^{-(X_m+h_mY)}e^{X_m}e^{Y_m}=I+Y_m-h_mY+\cdots .
+$$
+
+省略的部分，大小不超过$h_m(\lVert X_m\rVert+h_m)$的常数倍。$X_m$、$Y_m$都越来越小，所以括号里的数趋于$0$。可见省略的部分除以$h_m$，也趋于$0$。
+
+由$Y$的取法，${Y_m-h_mY}$除以$h_m$同样如此。所以$m$足够大时，剩下的对数比$Y_m$更小，和它已经最小矛盾。
+
+于是取一个足够小的${r<\frac12}$。$G$里满足${\lVert A-I\rVert<r}$的元素全体，记作$V$。它们的对数全体记作$U$。
+
+由$\log$的级数，这些对数的大小都小于$\ln2$。所以$U$里的，正好是$\mathfrak g$里满足下面两条的$X$：
+
+$$
+\lVert X\rVert<\ln2,\qquad\lVert e^X-I\rVert<r .
+$$
+
+两条都是严格的不等式，所以$U$是开集。
 :::
 
 读法：在$I$附近，弯弯的群和平直的$\mathfrak g$可以逐点对上。取$\mathfrak g$的一组基，几个系数就是$I$附近的坐标。
@@ -285,7 +316,7 @@ $e^{Y_m}$是群里两个元素之积，它的$k_m$次幂也在群里，收敛到
 
 ### 一口气走不走得到
 
-远处的元素，能不能从$I$匀速走到？先看酉矩阵。它总能对角化，这在[厄米矩阵与酉矩阵](lesson:math.linear-algebra.hermitian-unitary)第 7 题里只提过，现在补上证明。
+远处的元素，能不能从$I$匀速走到？先看酉矩阵。它总能对角化，这在[复内积空间、厄米矩阵与酉矩阵](lesson:math.linear-algebra.hermitian-unitary)第 7 题里只提过，现在补上证明。
 
 ::anchor{id="thm-unitary-diagonalizable"}
 **定理**　设$U$是$n$阶酉矩阵（unitary matrix）。则有$n$阶酉矩阵$P$和实数$\theta_1,\dots,\theta_n$，使${U=P\operatorname{diag}(e^{i\theta_1},\dots,e^{i\theta_n})P\HT}$。
@@ -308,9 +339,15 @@ $e^{Y_m}$是群里两个元素之积，它的$k_m$次幂也在群里，收敛到
 
 再看$\SU(n)$。行列式是$1$，所以各个角之和是$2\pi$的整数倍。从$\theta_1$里减去这个数。$e^{i\theta_1}$不变，各角之和却成了$0$，于是${\tr X=0}$。
 
-最后看$\SO(n)$。实正交矩阵$A$也是酉矩阵。不是实数的特征值，和它的共轭成对出现。设特征向量是${\vb p+i\vb q}$，它和${\vb p-i\vb q}$属于不同的特征值，互相正交。
+最后看$\SO(n)$。实正交矩阵$A$也是酉矩阵。不是实数的特征值，和它的共轭成对出现。
 
-由此算得$\vb p$、$\vb q$长度相等，互相垂直。在它们张成的平面里，$A$就是转一个角。
+设特征向量是${\vb p+i\vb q}$，它和${\vb p-i\vb q}$属于不同的特征值，互相正交。把两者的内积写开，
+
+$$
+0=\lvert\vb p\rvert^2-\lvert\vb q\rvert^2-2i\,\vb p\cdot\vb q .
+$$
+
+实部、虚部都是$0$，所以$\vb p$、$\vb q$长度相等，互相垂直。在它们张成的平面里，$A$就是转一个角。
 
 拆去这些平面，剩下的特征值是$1$和$-1$。行列式是$1$，所以$-1$有偶数个，两两配成转$180^\circ$的平面。
 
@@ -327,7 +364,9 @@ $e^{Y_m}$是群里两个元素之积，它的$k_m$次幂也在群里，收敛到
 **定理**　设$X$是迹为$0$的二阶实矩阵，则${\tr e^X\ge-2}$。所以$\begin{pmatrix}-2&0\\0&-\frac12\end{pmatrix}$虽然在$\SL(2,\R)$里，却不是$\mathfrak{sl}(2,\R)$里任何元素的指数。
 
 :::proof
-**证明**：写$X=\begin{pmatrix}a&b\\c&-a\end{pmatrix}$，直接相乘得${X^2=\delta I}$，${\delta=a^2+bc}$。指数的级数按奇偶分开，
+**证明**：写$X=\begin{pmatrix}a&b\\c&-a\end{pmatrix}$，直接相乘得${X^2=\delta I}$，${\delta=a^2+bc}$。记${\cosh u=\frac{e^u+e^{-u}}2}$，${\sinh u=\frac{e^u-e^{-u}}2}$，叫作:term[双曲余弦]{id="math.calculus.hyperbolic-cosine"}（hyperbolic cosine）和:term[双曲正弦]{id="math.calculus.hyperbolic-sine"}（hyperbolic sine）。
+
+两个正数乘积是$1$，平均数就不小于$1$，所以${\cosh u\ge1}$。指数的级数按奇偶分开，
 
 $$
 e^X=\begin{cases}\cosh\sqrt\delta\,I+\dfrac{\sinh\sqrt\delta}{\sqrt\delta}X&(\delta>0),\\[2mm]I+X&(\delta=0),\\[1mm]\cos\sqrt{-\delta}\,I+\dfrac{\sin\sqrt{-\delta}}{\sqrt{-\delta}}X&(\delta<0).\end{cases}
@@ -361,6 +400,10 @@ $$
 
 读法：在连通的群里，知道了$\mathfrak g$，乘一乘就得到全部元素。边界情况：$G$不连通时，这样乘出来的正好是:term[单位元分支]{id="math.representation-theory.identity-component"}（identity component）。
 
+理由是这样。取乘积$e^{sX_1}\cdots e^{sX_k}$，让${0\le s\le1}$慢慢变大。它从$I$出发，一路都在$G$里，是一条道路。所以乘出来的都在单位元分支里。
+
+反过来，证明里的$H$和它以外的部分都是开集，那一步没有用到$G$连通。单位元分支是连通的，不能被它们分成两半，所以整个落在$H$里。
+
 ### 先后次序全写在对易子里
 
 两个指数相乘，指数能不能相加？两个矩阵能交换时可以。不能交换时差多少？把$e^Xe^Y$展开到二次，再取对数：
@@ -374,7 +417,7 @@ $$
 ::anchor{id="thm-bch"}
 **定理（:term[贝克-坎贝尔-豪斯多夫公式]{id="math.representation-theory.bch-formula"}，Baker–Campbell–Hausdorff formula）**　对取定的阶数$n$，有${r>0}$，使$n$阶复矩阵$X$、$Y$的大小都不超过$r$时，${e^Xe^Y=e^Z}$，${Z=X+Y+\frac12[X,Y]+\frac1{12}[X,[X,Y]]+\frac1{12}[Y,[Y,X]]+\cdots}$。级数收敛，二次以上的每一项，都由$X$、$Y$反复取对易子、乘有理数、相加得到。
 
-这是定理，这里不证，只验了二次项。有一种特别的情形，第 6 题会证。
+这是定理，这里不证，只验了二次项。
 
 读法：在$I$附近，群里怎样相乘，全由李代数里的加法和对易子决定。两个矩阵能交换时，对易子全是$O$，就回到${e^Xe^Y=e^{X+Y}}$。
 
@@ -432,7 +475,7 @@ $$
 $G$连通时，每个元素是有限个指数之积。$\Phi$在指数上的值由$\varphi$给出，所以$\Phi$就定了。
 :::
 
-读法：连续的同态自动可导。在连通的群上，它怎样走，由起步的那一刻说了算。
+读法：连续的同态，沿每条$e^{tX}$都自动可导。在连通的群上，它怎样走，由起步的那一刻说了算。
 
 行列式就是一个例子，它是$\GL(n,\C)$到非零复数乘法群的同态。它的导数是迹，定理里的式子正是${\det e^X=e^{\tr X}}$。
 
@@ -448,7 +491,7 @@ $G$连通时，每个元素是有限个指数之积。$\Phi$在指数上的值�
 
 左图里的群是平面转动，是一个圆，它的:term[李代数]{id="math.representation-theory.lie-algebra"}（Lie algebra）是$I$处的切线。$X$在切线上走多长，$e^X$就在圆上走多长。切线没有尽头，圆却只有一圈，所以走远了会重复。
 
-右图是例 1 的车，画的是后轴中点走过的路。走完四段，它没有回到出发的地方。缺的那一口，就是:term[对易子]{id="physics.quantum-mechanics.commutator"}（commutator）。
+右图是例 1 的车，画的是后轴中点走过的路。走完四段，它没有回到出发的地方。缺的那一口，差不多就是:term[对易子]{id="physics.quantum-mechanics.commutator"}（commutator）。
 
 ## 例题
 
@@ -458,7 +501,7 @@ $G$连通时，每个元素是有限个指数之积。$\Phi$在指数上的值�
 
 向左打死往前开 1 米，向右打死往前开 1 米。再向左打死往后倒 1 米，向右打死往后倒 1 米。车最后往哪边挪了多少？
 
-**为什么想到这么做**：车的位置和朝向是平面的一个刚体运动，它们组成[刚体运动群](lesson:math.representation-theory.matrix-lie-groups#def-euclidean-group)。每一步都是匀速的，是一个指数。四步正好是两个动作各一来一回，要看的就是:term[对易子]{id="physics.quantum-mechanics.commutator"}。
+**为什么想到这么做**：车的位置和朝向是平面的一个刚体运动，它们组成[刚体运动群](lesson:math.representation-theory.matrix-lie-groups#def-euclidean-group)。每一步都是匀速的，是一个指数。四步正好是两个动作各一来一回，要看的就是:term[对易子]{id="physics.quantum-mechanics.commutator"}。[向量场的流与李括号](lesson:math.differential-geometry.vector-fields-flows)例 2 也讲侧方停车，用的是:term[向量场]{id="math.differential-geometry.vector-field"}，这里只用三阶矩阵。
 
 **推导**：出发时取车头方向为$x$轴，车的左边为$y$轴。直着开和原地转，起步的速度分别是
 
@@ -480,7 +523,7 @@ $$
 [P,Q]=-\frac15[D,T]+\frac15[T,D]=\frac25S .
 $$
 
-车按自己的车头走，不按地上的轴走，所以后做的一步乘在右边。四步各长$a$米，合起来是
+车按自己的车头走，不按地上的轴走。车已经走到$M$时，再照自己的样子走一步$e^{aX}$，在地上看是$Me^{aX}M^{-1}$。接在$M$后面，就是${Me^{aX}M^{-1}M=Me^{aX}}$，所以后做的一步乘在右边。四步各长$a$米，合起来是
 
 $$
 e^{aP}e^{aQ}e^{-aP}e^{-aQ}=I+a^2[P,Q]+\cdots=I+\frac{2a^2}5S+\cdots .
@@ -504,7 +547,7 @@ $$
 
 （2）圆的一滴，2 秒后、5 秒后，长轴是短轴的多少倍？
 
-（3）有没有一种不随时间变的流动，恰好在 1 秒里把每一点$(x,y)$送到$(-2x,-\frac12y)$？
+（3）有没有一个实的$X$，液体照它流动，恰好在 1 秒里把每一点$(x,y)$送到$(-2x,-\frac12y)$？
 
 **为什么想到这么做**：流动不随时间变，$t$秒后的位置就是$e^{tX}\vb x$。面积不变，说的是$e^{tX}$的行列式一直是$1$。所以这些流动的$X$，正好组成一个:term[李代数]{id="math.representation-theory.lie-algebra"}。
 
@@ -531,7 +574,9 @@ $$
 | 2 秒 | ${e^4\approx55}$ | ${(2+\sqrt5)^2\approx18}$ |
 | 5 秒 | ${e^{10}\approx22000}$ | ${(5+\sqrt{26})^2\approx102}$ |
 
-（3）没有。要的矩阵对角元是$-2$、$-\frac12$，前面证过，它不是$\mathfrak{sl}(2,\R)$里任何元素的指数。先后换两种流动就行，先转半圈，再拉长：
+（3）没有。这个变换的行列式是$1$，也就是${e^{\tr X}=1}$。$X$是实的，所以迹只能是$0$。要的矩阵对角元是$-2$、$-\frac12$，前面证过，它不是$\mathfrak{sl}(2,\R)$里任何元素的指数。
+
+先后换两种流动就行，先转半圈，再拉长：
 
 $$
 \begin{pmatrix}2&0\\0&\frac12\end{pmatrix}\begin{pmatrix}-1&0\\0&-1\end{pmatrix}=\begin{pmatrix}-2&0\\0&-\frac12\end{pmatrix}.
@@ -553,7 +598,6 @@ $$
 
 ## 常见误区
 
-- 「两个小转动先后换一下几乎没有差别，所以一来一回可以当作没动过。」一圈确实只剩$\varepsilon^2$，可是把它重复约$\frac1{\varepsilon^2}$圈，就转出约 1 弧度。
+- 「两个小转动先后换一下几乎没有差别，所以一来一回可以当作没动过。」一圈确实只剩$\varepsilon^2$，可是同样的圈一直走下去，剩下的会越积越多。
 - 「:term[李代数]{id="math.representation-theory.lie-algebra"}（Lie algebra）里的矩阵也在群里。」一般不在。$\so(3)$的矩阵行列式都是$0$，没有一个是转动。李代数里装的是速度，要取指数才回到群里。
 - 「李代数对:term[对易子]{id="physics.quantum-mechanics.commutator"}（commutator）封闭，所以对矩阵乘法也封闭。」$L_xL_y$和$L_yL_x$都不是反对称矩阵，相减才是。
-- 「群是连通的，每个元素就都是一个指数。」$\SL(2,\R)$连通，却有例外。连通只保证是有限个指数之积。

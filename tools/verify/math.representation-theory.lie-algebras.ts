@@ -3,8 +3,8 @@
 // 单独运行：npx tsx tools/verify/math.representation-theory.lie-algebras.ts
 
 import { fileURLToPath } from 'node:url';
-import { cross, det, dot, identity, matMul, matVec, norm, rng, rref, spanDim, trace, type Mat, type Vec } from './math.linear-algebra._la.ts';
-import { rootsOf, runVerification, type Verification } from './lib.ts';
+import { cross, det, dot, identity, matMul, matVec, norm, rng, rref, solve, spanDim, trace, type Mat, type Vec } from './math.linear-algebra._la.ts';
+import { runVerification, type Verification } from './lib.ts';
 
 const add = (A: Mat, B: Mat, c = 1): Mat => A.map((r, i) => r.map((x, j) => x + c * B[i][j]));
 const times = (c: number, A: Mat): Mat => A.map((r) => r.map((x) => c * x));
@@ -69,8 +69,9 @@ function p1Rates(): number[] {
 }
 
 // ---------------------------------------------------------------------------
-// p2：乘出对易子；从 {X, Y} 起反复添对易子，直到张成的空间不再变大，数维数。
-// 顺带核题面：左右推、上下推、左右推，确实能凑出一个转动。
+// p2：三次推的量用两种办法求。一种把 e^{cX}e^{bY}e^{aX} 减去转 90° 的矩阵，从许多起点做阻尼最小二乘，
+// 收敛到的都是同一组；另一种在 -4 到 4 的整数里逐组试，拿格点一步一步挪，看是不是都到了 (-y, x)。
+// 维数也用两种办法：反复添对易子数到不再变大；再看迹（对易子的迹都是 0，所以至多 3 维）和 X、Y、[X,Y] 无关。
 // ---------------------------------------------------------------------------
 
 function closureDim(start: Mat[]): number {
@@ -94,13 +95,66 @@ function p2Values(): number[] {
     if (maxDiff(turned, [[Math.cos(angle), -Math.sin(angle)], [Math.sin(angle), Math.cos(angle)]]) > 1e-10)
       throw new Error('p2：三次推凑不出转动');
   }
-  return [...bracket(X, Y)[0], closureDim([X, Y])];
+
+  // 办法一：最小二乘。
+  const miss = ([a, b, c]: Vec): Vec =>
+    add(matMul(expm(times(c, X)), matMul(expm(times(b, Y)), expm(times(a, X)))), [[0, -1], [1, 0]], -1).flat();
+  const rnd = rng(1986);
+  const found: Vec[] = [];
+  for (let trial = 0; trial < 40; trial++) {
+    let v: Vec = [0, 1, 2].map(() => 6 * rnd() - 3);
+    let damp = 1;
+    for (let step = 0; step < 300; step++) {
+      const r = miss(v);
+      const J = v.map((_, k) => {
+        const up = miss(v.map((x, i) => x + (i === k ? 1e-6 : 0)));
+        const down = miss(v.map((x, i) => x - (i === k ? 1e-6 : 0)));
+        return up.map((x, i) => (x - down[i]) / 2e-6);
+      }); // J[k] 是对第 k 个未知数的导数
+      const A = J.map((p, i) => J.map((q, j) => dot(p, q) + (i === j ? damp : 0)));
+      const delta = solve(A, J.map((p) => -dot(p, r)));
+      const next = v.map((x, i) => x + delta[i]);
+      if (norm(miss(next)) < norm(r)) {
+        v = next;
+        damp = Math.max(damp / 5, 1e-12);
+      } else damp *= 4;
+      if (norm(miss(v)) < 1e-11 || damp > 1e12) break;
+    }
+    if (norm(miss(v)) < 1e-8) found.push(v);
+  }
+  if (found.length < 5) throw new Error('p2：最小二乘收敛得太少');
+  if (found.some((v) => norm(v.map((x, i) => x - found[0][i])) > 1e-6)) throw new Error('p2：三次推的量不唯一');
+
+  // 办法二：整数里逐组试，拿格点挪。
+  const hits: Vec[] = [];
+  for (let a = -4; a <= 4; a++)
+    for (let b = -4; b <= 4; b++)
+      for (let c = -4; c <= 4; c++) {
+        let ok = true;
+        for (let x0 = -2; x0 <= 2 && ok; x0++)
+          for (let y0 = -2; y0 <= 2 && ok; y0++) {
+            let [x, y] = [x0, y0];
+            x += a * y;
+            y += b * x;
+            x += c * y;
+            ok = x + y0 === 0 && y === x0;
+          }
+        if (ok) hits.push([a, b, c]);
+      }
+  if (hits.length !== 1 || norm(hits[0].map((x, i) => x - found[0][i])) > 1e-6) throw new Error('p2：两种办法对不上');
+
+  const H = bracket(X, Y);
+  const dim = closureDim([X, Y]);
+  if ([X, Y, H].some((M) => trace(M) !== 0) || spanDim([X, Y, H].map((M) => M.flat())) !== dim)
+    throw new Error('p2：维数两种办法对不上');
+  return [...hits[0], dim];
 }
 
 // ---------------------------------------------------------------------------
 // p3：直接乘四个转动矩阵（机身的轴跟着转，后做的乘右边；另外也按固定的轴乘一遍），
-// 取绕 z 的转角，除以 ε² 让 ε → 0，得二阶的系数；再令它乘 ε² 等于 1°。
-// 对照：不取近似，解「合成转动的转角恰好是 1°」和「转动矢量的 z 分量恰好是 1°」。
+// 取绕 z 的转角，除以 ε² 让 ε → 0，得二阶的系数；一圈就是系数乘 ε²，拿 90° 去除，得小圈的圈数。
+// 大步的中间一步不套公式：从 -180° 到 180° 每 0.5° 试一个，看三步乘起来是不是绕 z 轴转 90°。
+// 对照：小圈不取近似，把每步 5° 的一圈连乘下去，数到第几圈转角最接近 90°；大步按固定的轴再乘一遍。
 // ---------------------------------------------------------------------------
 
 const turnX = (t: number): Mat => [[1, 0, 0], [0, Math.cos(t), -Math.sin(t)], [0, Math.sin(t), Math.cos(t)]];
@@ -113,20 +167,44 @@ function rotationVector(R: Mat): Vec {
   return norm(w) === 0 ? [0, 0, 0] : w.map((v) => (v * angle) / norm(w));
 }
 
-function p3Angle(): number {
+function p3Ratio(): number {
   const degree = Math.PI / 180;
-  const bodyAxes = (e: number): Vec => rotationVector([turnX(e), turnY(e), turnX(-e), turnY(-e)].reduce((A, B) => matMul(A, B)));
-  const roomAxes = (e: number): Vec => rotationVector([turnX(e), turnY(e), turnX(-e), turnY(-e)].reduce((A, B) => matMul(B, A)));
-  const coefficient = (f: (e: number) => Vec): number => (f(1e-3)[2] / 1e-6 + f(-1e-3)[2] / 1e-6) / 2;
-  const [c, d] = [coefficient(bodyAxes), coefficient(roomAxes)];
+  const steps = (e: number): Mat[] => [turnX(e), turnY(e), turnX(-e), turnY(-e)];
+  const bodyLoop = (e: number): Mat => steps(e).reduce((A, B) => matMul(A, B));
+  const roomLoop = (e: number): Mat => steps(e).reduce((A, B) => matMul(B, A));
+  const coefficient = (f: (e: number) => Mat): number =>
+    (rotationVector(f(1e-3))[2] / 1e-6 + rotationVector(f(-1e-3))[2] / 1e-6) / 2;
+  const [c, d] = [coefficient(bodyLoop), coefficient(roomLoop)];
   if (Math.abs(Math.abs(c) - 1) > 1e-5 || Math.abs(Math.abs(d) - 1) > 1e-5) throw new Error(`p3：二阶系数 ${c}、${d}`);
-  const eps = Math.sqrt(degree / Math.round(Math.abs(c) * 1e4) * 1e4) / degree;
-  for (const exact of [
-    rootsOf((e) => norm(bodyAxes(e)) - degree, 0.05, 0.3)[0],
-    rootsOf((e) => bodyAxes(e)[2] - degree, 0.05, 0.3)[0],
-  ])
-    if (Math.abs(exact / degree - eps) > 0.05) throw new Error(`p3：精确解 ${exact / degree} 离近似值太远`);
-  return eps;
+  const perLoop = (Math.round(Math.abs(c) * 1e4) / 1e4) * (5 * degree) ** 2; // 弧度
+  const loops = (90 * degree) / perLoop;
+
+  const one = bodyLoop(5 * degree);
+  let R = identity(3);
+  let best = 0;
+  let gap = Infinity;
+  for (let k = 1; k <= 300; k++) {
+    R = matMul(R, one);
+    const off = Math.abs(norm(rotationVector(R)) / degree - 90);
+    if (off < gap) [gap, best] = [off, k];
+  }
+  if (Math.abs(best - loops) > 1) throw new Error(`p3：连乘数到 ${best} 圈，近似是 ${loops}`);
+
+  // 大步：逐个试中间的角，三步乘起来要恰好绕 z 轴转 90°（正反都收）。
+  const middle = new Set<number>();
+  for (const order of ['body', 'room'])
+    for (let half = -360; half <= 360; half++) {
+      const three = [turnX(90 * degree), turnY((half / 2) * degree), turnX(-90 * degree)];
+      const all = three.reduce((A, B) => (order === 'body' ? matMul(A, B) : matMul(B, A)));
+      const v = rotationVector(all);
+      if (Math.abs(v[0]) + Math.abs(v[1]) < 1e-9 && Math.abs(Math.abs(v[2]) / degree - 90) < 1e-9) middle.add(Math.abs(half / 2));
+    }
+  if (middle.size !== 1) throw new Error(`p3：大步中间的角有 ${middle.size} 种`);
+  const bigStep = 90 + [...middle][0] + 90;
+  const ratio = (loops * 20) / bigStep;
+  const exact = (best * 20) / bigStep; // 不取近似，圈数取整
+  if (Math.abs(exact - ratio) > 0.1) throw new Error(`p3：两种办法 ${exact}、${ratio}`);
+  return ratio;
 }
 
 // ---------------------------------------------------------------------------
@@ -139,7 +217,7 @@ function p3Angle(): number {
 function p4Possible(): boolean[] {
   const last: Mat[] = [
     [[-2, 0, 0], [0, -2, 0], [0, 0, 0.25]],
-    [[-2, 0, 0], [0, -0.5, 0], [0, 0, 1]],
+    [[-2, 0, 0], [0, -3, 0], [0, 0, 1]],
     [[0, 0, 1], [1, 0, 0], [0, 1, 0]],
     [[1, 1, 0], [0, 1, 0], [0, 0, 1]],
     [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
@@ -212,8 +290,8 @@ export const verification: Verification = {
   lesson: 'math.representation-theory.lie-algebras',
   notes: {
     p1: '把两条「不变」写成关于 X 九个元素的线性方程组，加上绿的变化率 1，解唯一；在几个 t 上回验 e^{tX}，差分取纯红的起步速度。',
-    p2: '乘出对易子，再从 X、Y 起反复添对易子，直到张成的空间不再变大，数维数；三次推能凑出转动也核过。',
-    p3: '乘四个转动矩阵，取 z 方向转角的二阶系数（跟着机身的轴、固定的轴两种乘法只差正负），令它乘 ε² 等于 1°；不取近似的解相差不到 0.05°。',
+    p2: '三次推的量：从许多起点做最小二乘，都收敛到同一组；再在整数里逐组试，拿格点一步一步挪。维数：反复添对易子数到不再变大，再用迹和线性无关核一遍。',
+    p3: '乘四个转动矩阵，取 z 方向转角的二阶系数（跟着机身的轴、固定的轴两种乘法只差正负），算出一圈剩多少，去除 90°，得圈数，每圈 20°。大步中间的角从 -180° 到 180° 逐个试出来。再不取近似，把每步 5° 的一圈连乘，数到转角最接近 90° 的那一圈，两种倍数相差不到 0.1。',
     p4:
       '办得到的造出实矩阵 X，核对 e^X 和分 2 到 41 步；办不到的两项连中间插一帧都不行：' +
       '一项行列式是负的，另一项和它交换的只有对角矩阵，实数的平方不会是负的。',
@@ -223,7 +301,7 @@ export const verification: Verification = {
     return {
       p1: { type: 'tuple', value: p1Rates() },
       p2: { type: 'tuple', value: p2Values() },
-      p3: { type: 'number', value: p3Angle() },
+      p3: { type: 'number', value: p3Ratio() },
       p4: { type: 'choice', value: p4Possible().flatMap((ok, i) => (ok ? [i + 1] : [])) },
     };
   },
