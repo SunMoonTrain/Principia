@@ -667,3 +667,12 @@ glossary:
       正整数$n_1,\dots,n_k$两两互素、积是$N$时，$\Z_N\cong\Z_{n_1}\times\dots\times\Z_{n_k}$；除以各$n_i$的余数任意给，模$N$恰有一类整数符合。
     definedIn: math.abstract-algebra.direct-products
     anchor: thm-crt
+  - id: math.abstract-algebra.simple-group
+    zh: |
+      单群
+    en: |
+      simple group
+    brief: |
+      不只有单位元、并且正规子群只有$\{e\}$和自己的群。阿贝尔的单群恰好是素数个元素的循环群。
+    definedIn: math.abstract-algebra.sylow-applications
+    anchor: def-simple-group
