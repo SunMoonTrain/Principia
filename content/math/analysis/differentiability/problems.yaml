@@ -1,7 +1,15 @@
 - id: p1
   tier: easy
   statement: |
-    设$f(x)=x^3-x$，$a=1$。把$f(1+h)$写成$f(1)+Ah+r(h)$，其中$\frac{r(h)}{h}\to0$（$h\to0$）。求$A$，以及$h=0.1$时$\frac{r(h)}{h}$的值，按$\bigl(A,\ \frac{r(0.1)}{0.1}\bigr)$的顺序填写。
+    设${f(x)=x^3-x}$。把$f(1+h)$写成
+
+    $$
+    f(1+h)=f(1)+Ah+r(h) ,
+    $$
+
+    其中$A$是常数，${h\to0}$时${\frac{r(h)}{h}\to0}$。
+
+    求$A$，再求${h=0.1}$时$\frac{r(h)}{h}$的值。依次填写这两个数。
   answer:
     type: tuple
     value: [2, 31/100]
@@ -9,13 +17,26 @@
     - |
       展开$(1+h)^3-(1+h)$，按$h$的次数整理。
     - |
-      $f(1+h)=2h+3h^2+h^3$，$f(1)=0$。一次项的系数就是$A$，剩下的是$r(h)$。
+      ${f(1)=0}$。整理以后，哪一项的系数是$A$？剩下的几项合起来就是$r(h)$。
     - |
-      $f(1+h)=(1+3h+3h^2+h^3)-(1+h)=2h+3h^2+h^3$。取$A=2$，$r(h)=3h^2+h^3$，则$\frac{r(h)}{h}=3h+h^2\to0$。由:term[线性近似]{id="math.analysis.linear-approximation"}（linear approximation）那条定理，$f'(1)=A=2$。
+      展开得
 
-      $h=0.1$时$\frac{r(h)}{h}=0.3+0.01=0.31$。答案是$(2,\ 0.31)$。
+      $$
+      \begin{aligned}
+      f(1+h)&=(1+3h+3h^2+h^3)-(1+h)\\
+      &=2h+3h^2+h^3 .
+      \end{aligned}
+      $$
+
+      又${f(1)=0}$，所以取${A=2}$，${r(h)=3h^2+h^3}$。这时${\frac{r(h)}{h}=3h+h^2}$，它趋于$0$。由:term[线性近似]{id="math.analysis.linear-approximation"}（linear approximation）那条定理，这样的$A$只有一个，就是$f'(1)$。
+
+      ${h=0.1}$时，${\frac{r(h)}{h}=0.3+0.01=0.31}$。答案是$(2,\ 0.31)$。
   solution: |
-    $f(1+h)=2h+3h^2+h^3$，所以$A=2=f'(1)$，$r(h)=3h^2+h^3$，$\frac{r(0.1)}{0.1}=0.31$，填 `2, 0.31`。
+    展开得${f(1+h)=2h+3h^2+h^3}$，又${f(1)=0}$。
+
+    所以${A=2}$，也就是$f'(1)$。误差是${r(h)=3h^2+h^3}$，${\frac{r(h)}{h}=3h+h^2}$。${h=0.1}$时它等于$0.31$，填 `2, 0.31`。
+
+    换成${h=0.01}$，这个比就只有$0.0301$。在这里，$h$越小，误差和$h$相比也越小。
 
 - id: p2
   tier: easy
@@ -26,51 +47,84 @@
     multiple: true
     options:
       - |
-        $f(x)=|x|$
+        ${f(x)=|x|}$
       - |
-        $f(x)=x|x|$
+        ${f(x)=x|x|}$
       - |
-        $f(x)=\sqrt[3]{x}$
+        ${f(x)=\sqrt[3]{x}}$
       - |
-        $f(x)=x^2\sin\frac1x$（$x\ne0$），$f(0)=0$
+        ${f(x)=x^2\sin\frac1x}$（${x\ne0}$），${f(0)=0}$
     value: [2, 4]
   hints:
     - |
-      逐个写出$0$处的差商$\frac{f(h)-f(0)}{h}$，看$h\to0$时它有没有极限。
+      逐个写出$0$处的差商$\frac{f(h)-f(0)}{h}$，看${h\to0}$时它有没有极限。
     - |
-      A：$\frac{|h|}{h}$；B：$\frac{h|h|}{h}=|h|$；C：$\frac{\sqrt[3]h}{h}=\frac{1}{\sqrt[3]{h^2}}$；D：$h\sin\frac1h$。
-    - |
-      A：右导数是$1$，左导数是$-1$，不可导。B：差商$|h|\to0$，可导，导数是$0$。
+      ${h\ne0}$时，四个差商依次是
 
-      C：$\frac{1}{\sqrt[3]{h^2}}$要多大有多大，不可导，图像在原点处的切线是竖直的。D：$\bigl|h\sin\frac1h\bigr|\le|h|\to0$，可导，导数是$0$（例 2）。
+      - A：$\frac{|h|}{h}$
+      - B：$|h|$
+      - C：$\frac{1}{\sqrt[3]{h^2}}$
+      - D：$h\sin\frac1h$
+    - |
+      A：右导数是$1$，左导数是$-1$，不可导。
+
+      B：差商$|h|$趋于$0$，可导，导数是$0$。
+
+      C：$\frac{1}{\sqrt[3]{h^2}}$要多大有多大，没有极限，不可导。图像在原点处的切线是竖直的。
+
+      D：${\bigl|h\sin\frac1h\bigr|\le|h|}$，差商趋于$0$，可导，导数是$0$。这就是例 2 里的$g$。
 
       答案是 B 和 D。
   solution: |
-    B、D 的差商分别是$|h|$和$h\sin\frac1h$，都趋于$0$，可导；A 的左、右导数不相等；C 的差商$h^{-2/3}$趋于无穷大。
+    B、D 的差商分别是$|h|$和$h\sin\frac1h$，都趋于$0$，所以可导。
+
+    A 的左、右导数不相等。C 的差商是$\frac{1}{\sqrt[3]{h^2}}$，要多大有多大，没有极限。这两个都不可导。
+
+    四个函数在$0$处都连续。连续挡不住 A 那样的尖角，也挡不住 C 那样的竖直切线。
 
 - id: p3
   tier: medium
   statement: |
-    设$f(x)=x^2$（$x\le1$），$f(x)=ax+b$（$x>1$）。$a$、$b$取多少时$f$在$1$处:term[可导]{id="math.analysis.differentiable-function"}？按$(a,\ b)$的顺序填写。
+    设
+
+    $$
+    f(x)=\begin{cases}x^2,&x\le1,\\ax+b,&x>1.\end{cases}
+    $$
+
+    $a$、$b$取多少时，$f$在 1 处:term[可导]{id="math.analysis.differentiable-function"}？依次填$a$、$b$。
   answer:
     type: tuple
     value: [2, -1]
   hints:
     - |
-      可导必:term[连续]{id="math.analysis.continuous-function"}（continuous），先写出在$1$处连续的条件；再让左导数等于右导数。
+      可导必:term[连续]{id="math.analysis.continuous-function"}（continuous）。先写出在$1$处连续的条件，再让左导数等于右导数。
     - |
-      连续要求$a+b=1$。左导数是$\lim_{h\to0^-}\frac{(1+h)^2-1}{h}$；右边的差商是$\frac{a(1+h)+b-1}{h}$。
+      连续要求${a+b=1}$。左导数是${\lim_{h\to0^-}\frac{(1+h)^2-1}{h}}$。右边的差商是$\frac{a(1+h)+b-1}{h}$。
     - |
-      $f(1)=1$，在$1$处连续要求$\lim_{x\to1^+}(ax+b)=a+b$等于$1$。这时右边的差商$\frac{a(1+h)+b-1}{h}=\frac{ah}{h}=a$，右导数是$a$。
+      ${f(1)=1}$。${x\to1^+}$时，$ax+b$趋于$a+b$。在$1$处连续，要求${a+b=1}$。
 
-      左导数是$\lim_{h\to0^-}\frac{2h+h^2}{h}=\lim_{h\to0^-}(2+h)=2$。可导要求左、右导数相等，所以$a=2$，$b=1-a=-1$。答案是$(2,\ -1)$。
+      这时右边的差商是
+
+      $$
+      \frac{a(1+h)+b-1}{h}=\frac{ah}{h}=a ,
+      $$
+
+      右导数是$a$。左导数是
+
+      $$
+      \lim_{h\to0^-}\frac{(1+h)^2-1}{h}=\lim_{h\to0^-}(2+h)=2 .
+      $$
+
+      可导要求左、右导数相等，所以${a=2}$，${b=1-a=-1}$。答案是$(2,\ -1)$。
   solution: |
-    连续要求$a+b=1$；左导数是$2$，右导数是$a$，相等得$a=2$，于是$b=-1$，填 `2, -1`。
+    在$1$处连续，要求${a+b=1}$。左导数是$2$，右导数是$a$，两者相等得${a=2}$。于是${b=-1}$，填 `2, -1`。
+
+    右边接上的${y=2x-1}$，正是抛物线${y=x^2}$在$(1,1)$处的切线。沿切线接出去，接头处才没有折角。
 
 - id: p4
   tier: medium
   statement: |
-    设$f$在$a$处:term[可导]{id="math.analysis.differentiable-function"}，$f'(a)=3$。求$\lim_{h\to0}\frac{f(a+2h)-f(a-h)}{h}$。
+    设$f$在$a$处:term[可导]{id="math.analysis.differentiable-function"}，${f'(a)=3}$。求$\lim_{h\to0}\frac{f(a+2h)-f(a-h)}{h}$。
   answer:
     type: number
     value: 9
@@ -78,99 +132,237 @@
     - |
       用:term[线性近似]{id="math.analysis.linear-approximation"}（linear approximation）分别写出$f(a+2h)$和$f(a-h)$。
     - |
-      $f(a+2h)=f(a)+6h+r(2h)$，$f(a-h)=f(a)-3h+r(-h)$，其中$t\to0$时$\frac{r(t)}{t}\to0$。
+      设${f(a+t)=f(a)+3t+r(t)}$，其中${t\to0}$时${\frac{r(t)}{t}\to0}$。$t$分别取$2h$和$-h$，再相减。
     - |
-      记$r(t)=f(a+t)-f(a)-3t$，则$\frac{r(t)}{t}\to0$。于是
+      记${r(t)=f(a+t)-f(a)-3t}$，则${t\to0}$时${\frac{r(t)}{t}\to0}$。$t$取$2h$和$-h$，得
 
       $$
-      \frac{f(a+2h)-f(a-h)}{h}=\frac{9h+r(2h)-r(-h)}{h}=9+2\cdot\frac{r(2h)}{2h}+\frac{r(-h)}{-h} .
+      \begin{aligned}
+      f(a+2h)&=f(a)+6h+r(2h),\\
+      f(a-h)&=f(a)-3h+r(-h).
+      \end{aligned}
       $$
 
-      $h\to0$时$2h\to0$、$-h\to0$，后两项都趋于$0$，所以极限是$9$。
+      相减再除以$h$：
+
+      $$
+      \frac{f(a+2h)-f(a-h)}{h}=9+2\cdot\frac{r(2h)}{2h}+\frac{r(-h)}{-h} .
+      $$
+
+      ${h\to0}$时，$2h$和$-h$都趋于 0，所以后两项都趋于 0。极限是$9$。
   solution: |
-    由线性近似，分子是$9h+r(2h)-r(-h)$，除以$h$以后后两项趋于$0$，极限是$9$。
+    由线性近似，分子是${9h+r(2h)-r(-h)}$，其中${t\to0}$时${\frac{r(t)}{t}\to0}$。除以$h$以后，后两项都趋于$0$，极限是$9$。
+
+    从$a$走到$a+2h$，函数值大约变化$6h$。从$a$走到$a-h$，大约变化$-3h$。两头相减，大约是$9h$。
 
 - id: p5
   tier: hard
   statement: |
-    用讲解里的定理 3 证明乘积的求导法则：若$f$、$g$都在$a$处:term[可导]{id="math.analysis.differentiable-function"}，则$fg$在$a$处可导，并且$(fg)'(a)=f'(a)g(a)+f(a)g'(a)$。
+    用讲解里的定理 3 证明乘积的求导法则。
+
+    设$f$、$g$都在$a$处:term[可导]{id="math.analysis.differentiable-function"}。证明$fg$在$a$处可导，并且
+
+    $$
+    (fg)'(a)=f'(a)g(a)+f(a)g'(a) .
+    $$
   hints:
     - |
-      目标是把$f(x)g(x)-f(a)g(a)$写成$(x-a)$乘上一个在$a$处:term[连续]{id="math.analysis.continuous-function"}的函数。
+      目标是把$f(x)g(x)-f(a)g(a)$写成两个因子之积：一个是$x-a$，另一个是在$a$处:term[连续]{id="math.analysis.continuous-function"}的函数。
     - |
-      $f(x)g(x)-f(a)g(a)=\bigl(f(x)-f(a)\bigr)g(x)+f(a)\bigl(g(x)-g(a)\bigr)$。再把两个差分别写成$\varphi(x)(x-a)$和$\psi(x)(x-a)$。
-    - |
-      由定理 3，有在$a$处连续的$\varphi$、$\psi$，使$f(x)-f(a)=\varphi(x)(x-a)$，$g(x)-g(a)=\psi(x)(x-a)$，并且$\varphi(a)=f'(a)$，$\psi(a)=g'(a)$。于是
+      加一项、减一项，把两个因子的变化分开：
 
       $$
       \begin{aligned}
-      f(x)g(x)-f(a)g(a)&=\bigl(f(x)-f(a)\bigr)g(x)+f(a)\bigl(g(x)-g(a)\bigr)\\
+      &f(x)g(x)-f(a)g(a)\\
+      &=\bigl(f(x)-f(a)\bigr)g(x)+f(a)\bigl(g(x)-g(a)\bigr) .
+      \end{aligned}
+      $$
+
+      再对两个差分别用定理 3。
+    - |
+      由定理 3，有两个在$a$处连续的函数$\varphi$、$\psi$。对$a$附近的$x$，
+
+      $$
+      \begin{aligned}
+      f(x)-f(a)&=\varphi(x)(x-a),&\varphi(a)&=f'(a),\\
+      g(x)-g(a)&=\psi(x)(x-a),&\psi(a)&=g'(a).
+      \end{aligned}
+      $$
+
+      于是
+
+      $$
+      \begin{aligned}
+      &f(x)g(x)-f(a)g(a)\\
+      &=\bigl(f(x)-f(a)\bigr)g(x)+f(a)\bigl(g(x)-g(a)\bigr)\\
       &=\bigl[\varphi(x)g(x)+f(a)\psi(x)\bigr](x-a) .
       \end{aligned}
       $$
 
-      $g$在$a$处可导，由定理 1 也在$a$处连续。方括号里是在$a$处连续的函数的积与和，由[连续函数的严格定义](lesson:math.analysis.continuity)的定理 2，它在$a$处连续，在$a$处的值是$f'(a)g(a)+f(a)g'(a)$。再由定理 3，$fg$在$a$处可导，导数就是这个值。
+      $g$在$a$处可导，由定理 1，它在$a$处也连续。方括号里的函数，是由在$a$处连续的函数相乘、相加得到的。由[连续函数的运算](lesson:math.analysis.continuity#thm-continuity-arithmetic)，它在$a$处连续。它在$a$处的值是
 
-      注意方括号里是$g(x)$而不是$g(a)$，所以要用到$g$的连续性。
+      $$
+      \varphi(a)g(a)+f(a)\psi(a)=f'(a)g(a)+f(a)g'(a) .
+      $$
+
+      再由定理 3，$fg$在$a$处可导，导数就是这个值。
+
+      注意方括号里是$g(x)$，不是$g(a)$，所以要用到$g$连续。
   reference: |
     $fg(x)-fg(a)=[\varphi(x)g(x)+f(a)\psi(x)](x-a)$，方括号在$a$处连续（$g$可导故连续），由定理 3 得$(fg)'(a)=\varphi(a)g(a)+f(a)\psi(a)$。
 
 - id: p6
   tier: hard
   statement: |
-    设$f$在$a$处:term[可导]{id="math.analysis.differentiable-function"}，数列$x_n<a<y_n$，并且$x_n\to a$，$y_n\to a$。证明$\frac{f(y_n)-f(x_n)}{y_n-x_n}\to f'(a)$。
+    设$f$在$a$处:term[可导]{id="math.analysis.differentiable-function"}。数列$\{x_n\}$、$\{y_n\}$都趋于$a$。它们分在$a$的两侧，每一项都满足${x_n<a<y_n}$。
 
-    如果只要求$x_n\ne y_n$、两者都趋于$a$，而不要求它们分在$a$的两侧，结论还对吗？
+    （1）证明${\frac{f(y_n)-f(x_n)}{y_n-x_n}\to f'(a)}$。
+
+    （2）去掉${x_n<a<y_n}$，只要求${x_n\ne y_n}$，两个数列仍都趋于$a$。结论还对吗？
   hints:
     - |
-      用定理 3 写出$f(y_n)-f(a)$和$f(x_n)-f(a)$，再相减。所求的割线斜率是$\varphi(y_n)$和$\varphi(x_n)$按某种比例的混合。
+      （1）用定理 3 写出$f(y_n)-f(a)$和$f(x_n)-f(a)$，再相减。所求的割线斜率，是$\varphi(y_n)$和$\varphi(x_n)$按某种比例的混合。
+
+      （2）两点在$a$的同一侧时，混合的比例还在$0$和$1$之间吗？
     - |
-      记$t_n=\frac{y_n-a}{y_n-x_n}$，则$0<t_n<1$，并且$\frac{f(y_n)-f(x_n)}{y_n-x_n}=t_n\varphi(y_n)+(1-t_n)\varphi(x_n)$。没有$x_n<a<y_n$时，$t_n$可以不在$0$和$1$之间。反例试试例 2 的$g(x)=x^2\sin\frac1x$，取$y_n=\frac{1}{2n\pi}$，$x_n=\frac{1}{2n\pi+\pi/2}$。
+      （1）令${t_n=\frac{y_n-a}{y_n-x_n}}$，则${0<t_n<1}$，割线的斜率等于${t_n\varphi(y_n)+(1-t_n)\varphi(x_n)}$。
+
+      （2）在例 2 的$g$上，取 0 右边的两串点。一串让$\sin\frac1x$等于 0，另一串让它等于 1。
     - |
-      由定理 3，$f(y_n)-f(x_n)=\varphi(y_n)(y_n-a)-\varphi(x_n)(x_n-a)$，$\varphi$在$a$处连续，$\varphi(a)=f'(a)$。记$t_n=\frac{y_n-a}{y_n-x_n}$，则$1-t_n=\frac{a-x_n}{y_n-x_n}$，两者都在$0$和$1$之间，并且
+      （1）由定理 3，有在$a$处连续的$\varphi$，满足${\varphi(a)=f'(a)}$。$n$足够大时，
 
       $$
-      \frac{f(y_n)-f(x_n)}{y_n-x_n}-f'(a)=t_n\bigl(\varphi(y_n)-\varphi(a)\bigr)+(1-t_n)\bigl(\varphi(x_n)-\varphi(a)\bigr) .
+      f(y_n)-f(x_n)=\varphi(y_n)(y_n-a)-\varphi(x_n)(x_n-a) .
       $$
 
-      右边的绝对值不超过$|\varphi(y_n)-\varphi(a)|+|\varphi(x_n)-\varphi(a)|$，由$\varphi$在$a$处连续和[连续函数的严格定义](lesson:math.analysis.continuity)的定理 1，它趋于$0$。
+      令${t_n=\frac{y_n-a}{y_n-x_n}}$，则${1-t_n=\frac{a-x_n}{y_n-x_n}}$。因为${x_n<a<y_n}$，两者都在$0$和$1$之间。上式除以$y_n-x_n$，再减去$f'(a)$：
 
-      两点在同一侧时不一定对。取$g(x)=x^2\sin\frac1x$，$g(0)=0$，$g'(0)=0$；$y_n=\frac{1}{2n\pi}$，$x_n=\frac{1}{2n\pi+\pi/2}$，都在$0$的右边。$g(y_n)=0$，$g(x_n)=x_n^2$，$y_n-x_n=\frac{\pi/2}{2n\pi\,(2n\pi+\pi/2)}$，于是割线斜率是$-\frac{x_n^2}{y_n-x_n}=-\frac2\pi\cdot\frac{2n\pi}{2n\pi+\pi/2}\to-\frac2\pi$，不趋于$0$。
+      $$
+      \begin{aligned}
+      &\frac{f(y_n)-f(x_n)}{y_n-x_n}-f'(a)\\
+      &=t_n\bigl(\varphi(y_n)-\varphi(a)\bigr)+(1-t_n)\bigl(\varphi(x_n)-\varphi(a)\bigr) .
+      \end{aligned}
+      $$
+
+      右边的绝对值不超过${|\varphi(y_n)-\varphi(a)|+|\varphi(x_n)-\varphi(a)|}$。$\varphi$在$a$处连续，由[用数列刻画连续的定理](lesson:math.analysis.continuity#thm-sequential-continuity)，这两项都趋于$0$。所以割线的斜率趋于$f'(a)$。
+
+      （2）不一定对。取例 2 的$g$，${x\ne0}$时${g(x)=x^2\sin\frac1x}$。那里算过${g'(0)=0}$。再取
+
+      $$
+      y_n=\frac{1}{2n\pi},\qquad x_n=\frac{1}{2n\pi+\pi/2} .
+      $$
+
+      两串点都在$0$的右边，都趋于$0$。${g(y_n)=0}$，${g(x_n)=x_n^2}$，而
+
+      $$
+      y_n-x_n=\frac{\pi/2}{2n\pi\,(2n\pi+\pi/2)} .
+      $$
+
+      于是割线的斜率是
+
+      $$
+      \frac{g(y_n)-g(x_n)}{y_n-x_n}=-\frac{x_n^2}{y_n-x_n}=-\frac2\pi\cdot\frac{2n\pi}{2n\pi+\pi/2}\to-\frac2\pi ,
+      $$
+
+      不趋于${g'(0)=0}$。
+
+      毛病出在比例上。这里${t_n=\frac{y_n}{y_n-x_n}=4n+1}$，越来越大，把$\varphi$的微小误差放大了。
   reference: |
-    斜率$=t_n\varphi(y_n)+(1-t_n)\varphi(x_n)$，$t_n\in(0,1)$，故趋于$\varphi(a)=f'(a)$。同侧时$t_n$无界，反例$x^2\sin\frac1x$沿$\frac{1}{2n\pi+\pi/2},\frac{1}{2n\pi}$斜率趋于$-\frac2\pi$。
+    （1）斜率$=t_n\varphi(y_n)+(1-t_n)\varphi(x_n)$，$t_n\in(0,1)$，故趋于$\varphi(a)=f'(a)$。
+
+    （2）不一定。同侧时$t_n$可以无界，反例$x^2\sin\frac1x$沿$\frac{1}{2n\pi+\pi/2},\frac{1}{2n\pi}$斜率趋于$-\frac2\pi$，而$g'(0)=0$。
 
 - id: p7
   tier: thinking
   statement: |
-    对二元函数$f(x,y)$，在点$(a,b)$处，自变量的改变量是平面上的位移$(h,k)$，没法拿来做除数，差商也就写不出来。讲解里定理 2 的线性近似能怎样推广到这里？如果只要求沿$x$轴方向、沿$y$轴方向的两个差商都有极限，够不够？
+    设$f(x,y)$是二元函数。在点$(a,b)$处，自变量的改变量是平面上的位移$(h,k)$，没法拿来做除数。差商也就写不出来。
+
+    （1）讲解里定理 2 的线性近似，能怎样推广到这里？
+
+    （2）如果只要求沿$x$轴方向、沿$y$轴方向的两个差商都有极限，够不够？
   hints:
     - |
-      定理 2 里，导数是一次函数$Ah$的系数，误差要比$|h|$小得多。平面上的一次函数长什么样？「比位移小得多」该怎么说？
-    - |
-      要求$f(a+h,b+k)=f(a,b)+Ah+Bk+r(h,k)$，并且$\frac{r(h,k)}{\sqrt{h^2+k^2}}\to0$。只看两个坐标方向不够：试试$f(x,y)=\frac{xy}{x^2+y^2}$，$f(0,0)=0$，沿直线$y=x$看一看。
-    - |
-      一维时，线性近似说的是$f(a+h)=f(a)+Ah+r(h)$，$\frac{r(h)}{h}\to0$。推广到平面，把$Ah$换成平面上的一次函数$Ah+Bk$，把「比$h$小得多」换成「比位移的长度$\sqrt{h^2+k^2}$小得多」：$f(a+h,b+k)=f(a,b)+Ah+Bk+r(h,k)$，$\frac{r(h,k)}{\sqrt{h^2+k^2}}\to0$。这时就说$f$在$(a,b)$处可微（differentiable），$A$、$B$就是两个偏导数（partial derivative）。
+      （1）定理 2 里，导数是$Ah$的系数，误差要比$|h|$小得多。平面上的一次函数长什么样？「比位移小得多」该怎么说？
 
-      只要求两个偏导数存在不够。$f(x,y)=\frac{xy}{x^2+y^2}$（$f(0,0)=0$）在两条坐标轴上恒为$0$，两个偏导数在原点都是$0$；可沿直线$y=x$，函数值恒为$\frac12$，它在原点连不连续都成问题，更谈不上用一次函数近似。
+      （2）两个差商只看两条直线上的点。别的方向上的点，它们管得住吗？
+    - |
+      （1）把$Ah$换成$Ah+Bk$，位移的大小用长度$\sqrt{h^2+k^2}$来量。
 
-      所以多元的时候，「可导」要用线性近似来定义，差商的极限只是它的一个推论。这就是[全微分与切平面](lesson:math.vector-calculus.differentiability)要讲的全微分（total differential）。
+      （2）试试这个函数：${f(0,0)=0}$，别处${f(x,y)=\frac{xy}{x^2+y^2}}$。先看两条坐标轴，再看直线${y=x}$。
+    - |
+      （1）把一次函数换成$Ah+Bk$，把「比$h$小得多」换成「比位移的长度小得多」。也就是要求有常数$A$、$B$，使
+
+      $$
+      f(a+h,b+k)=f(a,b)+Ah+Bk+r(h,k) ,
+      $$
+
+      并且$(h,k)$趋于$(0,0)$时
+
+      $$
+      \frac{r(h,k)}{\sqrt{h^2+k^2}}\to0 .
+      $$
+
+      这时就说$f$在$(a,b)$处可微（differentiable）。取${k=0}$，就回到一元的定理 2，所以$A$是沿$x$轴方向的差商的极限。同理，$B$是沿$y$轴方向的。它们叫作偏导数（partial derivative）。
+
+      （2）不够。设${f(0,0)=0}$，别处${f(x,y)=\frac{xy}{x^2+y^2}}$。它在两条坐标轴上恒为$0$，所以在原点，两个差商的极限都是$0$。要是有合格的线性近似，只能是${A=B=0}$，误差$r(h,k)$就是$f(h,k)$。
+
+      可在直线${y=x}$上，原点以外的函数值都是$\frac12$。取${k=h>0}$，
+
+      $$
+      \frac{r(h,h)}{\sqrt{h^2+h^2}}=\frac{1}{2\sqrt2\,h} ,
+      $$
+
+      ${h\to0^+}$时它越来越大，不趋于$0$。所以$f$在原点没有合格的线性近似。它在原点连连续都谈不上：沿这条直线走向原点，函数值一直是$\frac12$，不趋于${f(0,0)=0}$。
+
+      两个坐标方向管不住别的方向。所以多元的时候，要直接用线性近似来定义可微，差商的极限只是它的推论。这就是[全微分与切平面](lesson:math.vector-calculus.differentiability)要讲的全微分（total differential）。
   reference: |
-    推广为$f(a+h,b+k)=f(a,b)+Ah+Bk+r$，$r/\sqrt{h^2+k^2}\to0$（可微）。偏导数存在不够：$\frac{xy}{x^2+y^2}$在原点偏导数为$0$却不连续（沿$y=x$恒为$\frac12$）。
+    （1）推广为$f(a+h,b+k)=f(a,b)+Ah+Bk+r$，$r/\sqrt{h^2+k^2}\to0$（可微）。
+
+    （2）偏导数存在不够：$\frac{xy}{x^2+y^2}$在原点偏导数为$0$却不连续（原点以外沿$y=x$恒为$\frac12$），$r/\sqrt{h^2+k^2}$也不趋于$0$。
 
 - id: p8
   tier: thinking
   statement: |
-    例 2 的$g(x)=x^2\sin\frac1x$（$g(0)=0$）在$0$处:term[可导]{id="math.analysis.differentiable-function"}。它的导函数$g'$在$0$处连续吗？一般地，一个函数的导函数会不会像$\operatorname{sgn}x$那样有跳跃？
+    例 2 的$g$是$x^2\sin\frac1x$，补充${g(0)=0}$。它在 0 处:term[可导]{id="math.analysis.differentiable-function"}。
+
+    （1）它的导函数$g'$在$0$处连续吗？
+
+    （2）一般地，一个函数的导函数，会不会像$\operatorname{sgn}x$那样有跳跃？
   hints:
     - |
-      先求$x\ne0$时的$g'(x)$：要用乘积和复合函数的求导法则，以及$\sin$、$\cos$的导数（见[初等函数的导数](lesson:math.calculus.elementary-derivatives)）。
-    - |
-      $x\ne0$时$g'(x)=2x\sin\frac1x-\cos\frac1x$。看$x=\frac{1}{2k\pi}$和$x=\frac{1}{(2k+1)\pi}$这两串点上的值。
-    - |
-      $x\ne0$时$g'(x)=2x\sin\frac1x-\cos\frac1x$。在$x=\frac{1}{2k\pi}$处它等于$-1$，在$x=\frac{1}{(2k+1)\pi}$处它等于$1$，两串点都趋于$0$，所以$x\to0$时$g'(x)$没有极限。$g'(0)=0$存在，$g'$却在$0$处不连续：导函数可以存在而不连续。
+      （1）先求${x\ne0}$时的$g'(x)$。要用乘积、复合函数的求导法则，还有$\sin$的导数（见[初等函数的导数](lesson:math.calculus.elementary-derivatives#thm-sin-cos)）。
 
-      但导函数不会有跳跃。可以证明：导函数和连续函数一样，能取到任意两个函数值之间的每一个值（达布定理，Darboux's theorem），证明见[中值定理的证明](lesson:math.analysis.mean-value-proofs)第 5 题。$\operatorname{sgn}x$在$0$的两边只取$\pm1$，跳过了中间的值，所以它不是任何函数在含$0$的区间上的导函数。
+      （2）$\operatorname{sgn}x$从$-1$跳到$1$，跳过了哪些值？导函数能不能这样跳过去？
+    - |
+      （1）${x\ne0}$时${g'(x)=2x\sin\frac1x-\cos\frac1x}$。找两串趋于 0 的点，让$\cos\frac1x$分别等于$1$和$-1$。
 
-      导函数的间断只能像$g'$这样，在一点附近来回剧烈摆动。
+      （2）设$F$处处可导，${p<q}$，${F'(p)<c<F'(q)}$。看$F(x)-cx$在$[p,q]$上的最小值在哪里取到。
+    - |
+      （1）不连续。${x\ne0}$时，由乘积法则和链式法则，
+
+      $$
+      \begin{aligned}
+      g'(x)&=2x\sin\frac1x+x^2\cos\frac1x\cdot\Bigl(-\frac1{x^2}\Bigr)\\
+      &=2x\sin\frac1x-\cos\frac1x .
+      \end{aligned}
+      $$
+
+      $k$是正整数。在${x=\frac{1}{2k\pi}}$处，它等于$-1$。在${x=\frac{1}{(2k+1)\pi}}$处，它等于$1$。两串点都趋于$0$，所以${x\to0}$时$g'(x)$没有极限。
+
+      例 2 算过${g'(0)=0}$。可见导函数可以处处存在，却不连续。
+
+      （2）不会。可以证明，导函数能取到任意两个函数值之间的每一个值。这叫作达布定理（Darboux's theorem），完整的证明见[中值定理的证明](lesson:math.analysis.mean-value-proofs)第 5 题。
+
+      关键的一步是这样：设$F$处处可导，${p<q}$，${F'(p)<c<F'(q)}$。令${G(x)=F(x)-cx}$，则${G'(p)<0<G'(q)}$。$G$可导，所以连续。由[最值定理](lesson:math.calculus.closed-interval-properties#thm-extreme-value)（extreme value theorem），它在$[p,q]$上取得到最小值。
+
+      ${G'(p)<0}$，所以$p$右边紧挨着的地方，函数值比$G(p)$小。${G'(q)>0}$，所以$q$左边紧挨着的地方，函数值比$G(q)$小。于是最小值不在端点，在中间某点$\xi$处取到。
+
+      在$\xi$处，右边的差商不小于$0$，左边的不大于$0$。所以${G'(\xi)=0}$，即${F'(\xi)=c}$。
+
+      $\operatorname{sgn}x$在 0 的左边是$-1$，右边是 1，却取不到$\frac12$。所以在两边都伸过 0 的区间上，它不是任何函数的导函数。
+
+      导函数当然可以不连续，$g'$就是例子。但它不会从一个值干脆地跳到另一个值。可以证明（这里不证），在不连续的那一点，至少有一侧，导函数会像$g'$这样来回摆动，没有极限。
   reference: |
-    $g'(x)=2x\sin\frac1x-\cos\frac1x$在$\frac{1}{2k\pi}$处为$-1$、在$\frac{1}{(2k+1)\pi}$处为$1$，在$0$处无极限，故$g'$存在而不连续。导函数有介值性（达布定理），不会有跳跃间断。
+    （1）$g'(x)=2x\sin\frac1x-\cos\frac1x$在$\frac{1}{2k\pi}$处为$-1$、在$\frac{1}{(2k+1)\pi}$处为$1$，在$0$处无极限，故$g'$存在而不连续。
+
+    （2）不会。导函数有介值性（达布定理），不会有跳跃。答出介值性或「最小值点处导数为$0$」的论证都算对。

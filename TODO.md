@@ -51,8 +51,6 @@
 
 #### 数学分析
 
-- `content/math/analysis/limsup-liminf/lesson.md:42`：锚点段以冒号结尾，后面的编号列表落在卡片外；记在 plan.md:1148（批次 16）
-- `content/math/analysis/subsequences/lesson.md:35`：第一次出现的「逆否形式」没括注 contrapositive；记在 plan.md:1842、1891、1974（批次 25），2461（批次 26）
 - `content/math/analysis/integrable-functions/problems.yaml:139`：第 7 题第 3 级提示「单调函数的间断点只有可数个」；改成「至多可数个」，同时给本题 `:137` 的整节链接加锚点（`countable-sets#def-countable`）；记在 plan.md:2105、2169、2454、2461（批次 26）
 
 #### 概率论

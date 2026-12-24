@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 430" width="470" height="430" font-size="14">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-55 0 600 430" width="600" height="430" font-size="14">
   <!-- 固定 q、t 时，L 随广义速度（横轴，标作 q 上加一点）变化的曲线（取 m = 1、V = 1：L = q̇²/2 − 1）。50 像素一个单位，原点在 (200, 200)。 -->
   <!-- 斜率 p = 2 的切线 L = 2q̇ − 3 切于 q̇ = 2，切点 (300, 150)；它在纵轴上的截距是 −H = −3，即 (200, 350)。 -->
   <!-- 坐标轴 -->

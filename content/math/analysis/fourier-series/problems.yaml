@@ -1,24 +1,27 @@
 - id: p1
   tier: easy
   statement: |
-    设$f(x)=x^2$（$-\pi\le x\le\pi$）。求它的:term[傅里叶系数]{id="math.analysis.fourier-coefficients"}$a_0$。
+    设$f(x)=x^2$（$-\pi\le x\le\pi$）。求它的:term[傅里叶系数]{id="math.analysis.fourier-coefficients"}$a_0$。（可以填精确的式子，也可以保留三位小数）
   answer:
     type: number
     value: 2*pi^2/3
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      $a_0=\frac1\pi\int_{-\pi}^{\pi}f(x)\cos0x\dd x$，而$\cos0x=1$。
+      在$a_n$的公式里取${n=0}$，$\cos0x$是多少？
     - |
-      $a_0=\frac1\pi\int_{-\pi}^{\pi}x^2\dd x$。
+      ${\cos0x=1}$，所以${a_0=\frac1\pi\int_{-\pi}^{\pi}x^2\dd x}$。
     - |
-      $a_0=\frac1\pi\int_{-\pi}^{\pi}x^2\dd x=\frac1\pi\cdot\frac{2\pi^3}{3}=\frac{2\pi^2}{3}\approx6.580$。
+      ${a_0=\frac1\pi\int_{-\pi}^{\pi}x^2\dd x=\frac1\pi\cdot\frac{2\pi^3}{3}=\frac{2\pi^2}{3}\approx6.580}$。
   solution: |
-    $a_0=\frac1\pi\int_{-\pi}^{\pi}x^2\dd x=\frac{2\pi^2}{3}$，填 `2*pi^2/3`。
+    ${a_0=\frac1\pi\int_{-\pi}^{\pi}x^2\dd x=\frac{2\pi^2}{3}\approx6.580}$，填 `2*pi^2/3`。
+
+    级数的常数项是它的一半$\frac{\pi^2}3$，正是$x^2$在$[-\pi,\pi]$上的平均值。
 
 - id: p2
   tier: easy
   statement: |
-    设$f(x)=3+2\cos4x-\sin5x$。求它的傅里叶系数$a_0$和$a_4$，按$a_0$、$a_4$的顺序填。
+    设${f(x)=3+2\cos4x-\sin5x}$。求它的傅里叶系数，依次填$a_0$、$a_4$。
   answer:
     type: tuple
     value: [6, 2]
@@ -28,57 +31,118 @@
     - |
       傅里叶级数的常数项是$\frac{a_0}{2}$。
     - |
-      由定理 2，$f$的傅里叶系数就是它自己的系数：常数项$\frac{a_0}{2}=3$，所以$a_0=6$；$\cos4x$的系数是$2$，所以$a_4=2$。也可以直接算$a_0=\frac1\pi\int_{-\pi}^{\pi}f(x)\dd x=\frac1\pi\cdot3\cdot2\pi=6$。
+      由定理 2，$f$的傅里叶系数就是它自己的系数。常数项${\frac{a_0}{2}=3}$，所以${a_0=6}$。$\cos4x$的系数是$2$，所以${a_4=2}$。
+
+      也可以直接积分。$2\cos4x$和$\sin5x$在一个周期上的积分都是 0，所以${a_0=\frac1\pi\cdot3\cdot2\pi=6}$。
   solution: |
-    常数项$\frac{a_0}{2}=3$，所以$a_0=6$；$a_4=2$。填 `6, 2`。
+    常数项${\frac{a_0}{2}=3}$，所以${a_0=6}$。$\cos4x$的系数是$2$，所以${a_4=2}$。填 `6, 2`。
 
 - id: p3
   tier: medium
   statement: |
-    设$f(x)=|x|$（$-\pi\le x\le\pi$）。求它的傅里叶系数$a_3$。
+    设$f(x)=|x|$（$-\pi\le x\le\pi$）。求它的傅里叶系数$a_3$。（可以填精确的式子，也可以保留三位小数）
   answer:
     type: number
     value: -4/(9*pi)
+  tolerance: { abs: 0.0005 }
   hints:
     - |
       $f$是偶函数，用定理 3 化成$[0,\pi]$上的积分，再分部积分。
     - |
-      $a_n=\frac2\pi\int_0^\pi x\cos nx\dd x$，$x\cos nx$的一个原函数是$\frac{x\sin nx}{n}+\frac{\cos nx}{n^2}$。
+      ${a_n=\frac2\pi\int_0^\pi x\cos nx\dd x}$。$x\cos nx$的一个原函数是$\frac{x\sin nx}{n}+\frac{\cos nx}{n^2}$。
     - |
-      由定理 3，$a_n=\frac2\pi\int_0^\pi x\cos nx\dd x=\frac2\pi\Bigl[\frac{x\sin nx}{n}+\frac{\cos nx}{n^2}\Bigr]_0^\pi=\frac{2\bigl((-1)^n-1\bigr)}{\pi n^2}$。$n=3$时$(-1)^3-1=-2$，所以$a_3=-\frac{4}{9\pi}\approx-0.1415$。
+      由定理 3，${n\ge1}$时
+
+      $$
+      a_n=\frac2\pi\int_0^\pi x\cos nx\dd x=\frac2\pi\Bigl[\frac{x\sin nx}{n}+\frac{\cos nx}{n^2}\Bigr]_0^\pi=\frac{2\bigl((-1)^n-1\bigr)}{\pi n^2} .
+      $$
+
+      ${n=3}$时${(-1)^3-1=-2}$，所以${a_3=-\frac{4}{9\pi}\approx-0.141}$。
   solution: |
-    $a_n=\frac{2((-1)^n-1)}{\pi n^2}$，所以$a_3=-\frac{4}{9\pi}$，填 `-4/(9*pi)`。
+    $|x|$是偶函数，由定理 3 和分部积分，${n\ge1}$时${a_n=\frac{2((-1)^n-1)}{\pi n^2}}$。所以${a_3=-\frac{4}{9\pi}\approx-0.141}$，填 `-4/(9*pi)`。
 
 - id: p4
   tier: medium
   statement: |
-    把$f(t)=1-t^2$（$-1\le t\le1$）看成周期为$2$的函数的一段，求它的傅里叶系数$a_0$和$a_1$，按$a_0$、$a_1$的顺序填。
+    把$f(t)=1-t^2$（$-1\le t\le1$）看成周期为$2$的函数的一段。求它的傅里叶系数，依次填$a_0$、$a_1$。（可以填精确的式子，也可以保留三位小数）
   answer:
     type: tuple
     value: [4/3, 4/pi^2]
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      这里$L=1$，$a_n=\int_{-1}^{1}f(t)\cos n\pi t\dd t$。
+      周期是$2$，不是$2\pi$。用一般周期的公式，$L$是多少？
     - |
-      $a_0=\int_{-1}^{1}(1-t^2)\dd t$；$n\ge1$时$\int_{-1}^1\cos n\pi t\dd t=0$，所以$a_n=-\int_{-1}^{1}t^2\cos n\pi t\dd t$，分部积分两次。
+      这里${L=1}$，${a_n=\int_{-1}^{1}f(t)\cos n\pi t\dd t}$。
+
+      ${n\ge1}$时${\int_{-1}^1\cos n\pi t\dd t=0}$，所以${a_n=-\int_{-1}^{1}t^2\cos n\pi t\dd t}$，分部积分两次。
     - |
-      $a_0=\int_{-1}^{1}(1-t^2)\dd t=2-\frac23=\frac43$。分部积分两次得$\int_{-1}^1t^2\cos n\pi t\dd t=\frac{4(-1)^n}{n^2\pi^2}$，所以$a_n=-\frac{4(-1)^n}{n^2\pi^2}$，$a_1=\frac{4}{\pi^2}\approx0.4053$。
+      ${a_0=\int_{-1}^{1}(1-t^2)\dd t=2-\frac23=\frac43}$。
+
+      ${n\ge1}$时分部积分两次。第一次的边界项里有${\sin(\pm n\pi)=0}$，第二次剩下的积分${\int_{-1}^1\cos n\pi t\dd t=0}$。所以
+
+      $$
+      \begin{aligned}
+      \int_{-1}^1t^2\cos n\pi t\dd t&=-\frac{2}{n\pi}\int_{-1}^1t\sin n\pi t\dd t\\
+      &=\frac{2}{n^2\pi^2}\bigl[t\cos n\pi t\bigr]_{-1}^{1}=\frac{4(-1)^n}{n^2\pi^2} .
+      \end{aligned}
+      $$
+
+      于是${a_n=-\frac{4(-1)^n}{n^2\pi^2}}$，${a_1=\frac{4}{\pi^2}\approx0.405}$。答案是$\bigl(\frac43,\frac4{\pi^2}\bigr)$。
   solution: |
-    $a_0=\frac43$，$a_n=-\frac{4(-1)^n}{n^2\pi^2}$，$a_1=\frac{4}{\pi^2}$。填 `4/3, 4/pi^2`。
+    ${L=1}$。${a_0=\int_{-1}^1(1-t^2)\dd t=\frac43\approx1.333}$。${n\ge1}$时分部积分两次，得${a_n=-\frac{4(-1)^n}{n^2\pi^2}}$，所以${a_1=\frac{4}{\pi^2}\approx0.405}$。填 `4/3, 4/pi^2`。
 
 - id: p5
   tier: hard
   statement: |
-    设$f$在$[-\pi,\pi]$上有:term[连续]{id="math.analysis.continuous-function"}（continuous）的导数。证明有常数$C$，使$f$的傅里叶系数对所有$n\ge1$满足$|a_n|\le\frac Cn$、$|b_n|\le\frac Cn$。
+    设$f$在$[-\pi,\pi]$上有:term[连续]{id="math.analysis.continuous-function"}（continuous）的导数。证明有常数$C$，使$f$的傅里叶系数对所有${n\ge1}$都满足
+
+    $$
+    |a_n|\le\frac Cn,\qquad|b_n|\le\frac Cn .
+    $$
   hints:
     - |
-      对$a_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\cos nx\dd x$分部积分，把导数挪到$f$上。
+      对${a_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\cos nx\dd x}$分部积分，把导数挪到$f$上。
     - |
-      $a_n=\frac1\pi\Bigl[\frac{f(x)\sin nx}{n}\Bigr]_{-\pi}^{\pi}-\frac{1}{n\pi}\int_{-\pi}^{\pi}f'(x)\sin nx\dd x$，第一项是$0$。$b_n$的边界项不一定是$0$，但绝对值不超过$\frac{|f(\pi)|+|f(-\pi)|}{n\pi}$。
-    - |
-      分部积分：$a_n=-\frac{1}{n\pi}\int_{-\pi}^{\pi}f'(x)\sin nx\dd x$（边界项里$\sin(\pm n\pi)=0$），所以$|a_n|\le\frac{1}{n\pi}\int_{-\pi}^{\pi}|f'(x)|\dd x$。$b_n=\frac1\pi\Bigl[-\frac{f(x)\cos nx}{n}\Bigr]_{-\pi}^{\pi}+\frac{1}{n\pi}\int_{-\pi}^{\pi}f'(x)\cos nx\dd x$，所以$|b_n|\le\frac{|f(\pi)|+|f(-\pi)|}{n\pi}+\frac{1}{n\pi}\int_{-\pi}^{\pi}|f'(x)|\dd x$。
+      $a_n$的边界项是$0$，因为${\sin(\pm n\pi)=0}$。
 
-      取$C=\frac1\pi\Bigl(|f(\pi)|+|f(-\pi)|+\int_{-\pi}^{\pi}|f'(x)|\dd x\Bigr)$即可。$f'$连续，$|f'|$可积，$C$是有限数。函数越光滑，系数衰减得越快：例 1 的锯齿波（周期延拓后有跳跃）系数是$\frac1n$量级，第 3 题的$|x|$（延拓后连续，只有尖角）系数是$\frac{1}{n^2}$量级。
+      $b_n$的边界项不一定是$0$，但绝对值不超过$\frac{|f(\pi)|+|f(-\pi)|}{n\pi}$。
+    - |
+      先看$a_n$。分部积分，
+
+      $$
+      a_n=\frac1\pi\Bigl[\frac{f(x)\sin nx}{n}\Bigr]_{-\pi}^{\pi}-\frac{1}{n\pi}\int_{-\pi}^{\pi}f'(x)\sin nx\dd x .
+      $$
+
+      ${\sin(\pm n\pi)=0}$，第一项是$0$。又${|\sin nx|\le1}$，所以
+
+      $$
+      |a_n|\le\frac{1}{n\pi}\int_{-\pi}^{\pi}|f'(x)|\dd x .
+      $$
+
+      再看$b_n$。
+
+      $$
+      b_n=\frac1\pi\Bigl[-\frac{f(x)\cos nx}{n}\Bigr]_{-\pi}^{\pi}+\frac{1}{n\pi}\int_{-\pi}^{\pi}f'(x)\cos nx\dd x .
+      $$
+
+      $|\cos nx|$也不超过$1$，所以
+
+      $$
+      |b_n|\le\frac{|f(\pi)|+|f(-\pi)|}{n\pi}+\frac{1}{n\pi}\int_{-\pi}^{\pi}|f'(x)|\dd x .
+      $$
+
+      取
+
+      $$
+      C=\frac1\pi\Bigl(|f(\pi)|+|f(-\pi)|+\int_{-\pi}^{\pi}|f'(x)|\dd x\Bigr) .
+      $$
+
+      $f'$连续，所以$|f'|$可积，$C$是有限的数。它和$n$无关，对所有${n\ge1}$两个不等式都成立。
+
+      量级$\frac1n$一般不能再改进。$[-\pi,\pi]$上的${f(x)=x}$满足条件。由例 1，它的$|b_n|$就是$\frac2n$。
+
+      这个函数周期延拓以后有跳跃。第 3 题的$|x|$延拓以后没有跳跃，只有尖角，系数不超过$\frac1{n^2}$的一个常数倍。大体上，函数越光滑，系数衰减得越快。
   reference: |
     分部积分得$a_n=-\frac{1}{n\pi}\int f'\sin nx\dd x$，$b_n=\frac{(-1)^{n+1}(f(\pi)-f(-\pi))}{n\pi}+\frac{1}{n\pi}\int f'\cos nx\dd x$。
 
@@ -87,55 +151,158 @@
 - id: p6
   tier: hard
   statement: |
-    设$f$以$2\pi$为周期，在每个有限区间上可积。(1) 证明$\int_a^{a+2\pi}f(x)\dd x$与$a$无关。(2) 记$g(x)=f(x+c)$（$c$是常数），证明$g$和$f$的傅里叶系数满足$a_n(g)^2+b_n(g)^2=a_n(f)^2+b_n(f)^2$。
+    设$f$以$2\pi$为周期，在每个有限区间上可积。
+
+    （1）证明$\int_a^{a+2\pi}f(x)\dd x$与$a$无关。
+
+    （2）记${g(x)=f(x+c)}$，$c$是常数。傅里叶系数后面用括号注明是哪个函数的，例如$a_n(g)$是$g$的$a_n$。证明对每个${n\ge1}$都有
+
+    $$
+    a_n(g)^2+b_n(g)^2=a_n(f)^2+b_n(f)^2 .
+    $$
   hints:
     - |
-      (1) 把$\int_a^{a+2\pi}$拆成$\int_a^\pi+\int_\pi^{a+2\pi}$，在第二段里令$x=t+2\pi$。(2) 先由 (1) 和换元写出$a_n(g)$、$b_n(g)$。
-    - |
-      $a_n(g)=\frac1\pi\int_{-\pi}^{\pi}f(t)\cos n(t-c)\dd t$，展开$\cos n(t-c)$。
-    - |
-      (1) 不妨设$-\pi\le a\le\pi$（一般情形先平移若干个周期）。$\int_a^{a+2\pi}f=\int_a^\pi f+\int_\pi^{a+2\pi}f$，在第二段令$x=t+2\pi$，由周期性它等于$\int_{-\pi}^{a}f$，两段相加是$\int_{-\pi}^{\pi}f$，与$a$无关。
+      （1）积分区间里超出$\pi$的那一段，平移一个周期会落到哪里？
 
-      (2) 令$t=x+c$，由 (1)（被积函数仍以$2\pi$为周期），$a_n(g)=\frac1\pi\int_{-\pi}^{\pi}f(x+c)\cos nx\dd x=\frac1\pi\int_{-\pi}^{\pi}f(t)\cos n(t-c)\dd t$。展开得$a_n(g)=a_n(f)\cos nc+b_n(f)\sin nc$；同理$b_n(g)=b_n(f)\cos nc-a_n(f)\sin nc$。
+      （2）先由第（1）问和换元，用$f$写出$a_n(g)$、$b_n(g)$。
+    - |
+      （1）把$\int_a^{a+2\pi}$拆成$\int_a^\pi+\int_\pi^{a+2\pi}$，在第二段里令${x=t+2\pi}$。
 
-      这是把$(a_n(f),b_n(f))$旋转了角$nc$，长度不变，所以$a_n(g)^2+b_n(g)^2=a_n(f)^2+b_n(f)^2$。平移只改变每个频率的相位（phase），不改变振幅（amplitude）。
+      （2）${a_n(g)=\frac1\pi\int_{-\pi}^{\pi}f(t)\cos n(t-c)\dd t}$，展开$\cos n(t-c)$。
+    - |
+      （1）下面的换元都只是平移，对可积的函数也成立。取整数$k$使${-\pi\le a-2k\pi<\pi}$，令${x=t+2k\pi}$。由周期性，积分区间整个左移$2k\pi$，积分不变。所以只要看${-\pi\le a<\pi}$的情形。
+
+      把积分在$\pi$处拆成两段。在第二段里令${x=t+2\pi}$，由周期性，
+
+      $$
+      \int_\pi^{a+2\pi}f(x)\dd x=\int_{-\pi}^{a}f(t+2\pi)\dd t=\int_{-\pi}^{a}f(t)\dd t .
+      $$
+
+      于是
+
+      $$
+      \int_a^{a+2\pi}f=\int_a^\pi f+\int_{-\pi}^{a}f=\int_{-\pi}^{\pi}f ,
+      $$
+
+      右边和$a$无关。
+
+      （2）令${t=x+c}$，
+
+      $$
+      a_n(g)=\frac1\pi\int_{-\pi}^{\pi}f(x+c)\cos nx\dd x=\frac1\pi\int_{-\pi+c}^{\pi+c}f(t)\cos n(t-c)\dd t .
+      $$
+
+      $f(t)\cos n(t-c)$也以$2\pi$为周期。由第（1）问，积分区间可以换回$[-\pi,\pi]$。再用
+
+      $$
+      \cos n(t-c)=\cos nt\cos nc+\sin nt\sin nc ,
+      $$
+
+      得
+
+      $$
+      a_n(g)=a_n(f)\cos nc+b_n(f)\sin nc .
+      $$
+
+      同样，由${\sin n(t-c)=\sin nt\cos nc-\cos nt\sin nc}$，得
+
+      $$
+      b_n(g)=b_n(f)\cos nc-a_n(f)\sin nc .
+      $$
+
+      两式平方相加，交叉项$\pm2a_n(f)b_n(f)\sin nc\cos nc$相消，再用${\cos^2nc+\sin^2nc=1}$，得
+
+      $$
+      a_n(g)^2+b_n(g)^2=a_n(f)^2+b_n(f)^2 .
+      $$
+
+      几何上，点$(a_n(f),b_n(f))$绕原点转过角$-nc$（逆时针为正），到原点的距离不变。好比录一个周期的声音，早一点或晚一点开始都行。每个频率的振幅（amplitude）都一样，变的只是相位（phase）。
   reference: |
-    (1) $\int_a^{a+2\pi}f=\int_a^\pi f+\int_\pi^{a+2\pi}f$，第二段平移$2\pi$后等于$\int_{-\pi}^af$，相加为$\int_{-\pi}^\pi f$。
+    （1）$\int_a^{a+2\pi}f=\int_a^\pi f+\int_\pi^{a+2\pi}f$，第二段平移$2\pi$后等于$\int_{-\pi}^af$，相加为$\int_{-\pi}^\pi f$。一般的$a$先平移整数个周期。
 
-    (2) 由 (1) 换元，$a_n(g)=a_n\cos nc+b_n\sin nc$，$b_n(g)=b_n\cos nc-a_n\sin nc$，是$(a_n,b_n)$转过角$nc$，平方和不变。
+    （2）由（1）换元，$a_n(g)=a_n\cos nc+b_n\sin nc$，$b_n(g)=b_n\cos nc-a_n\sin nc$，是$(a_n,b_n)$转过角$-nc$，平方和不变。
 
 - id: p7
   tier: thinking
   statement: |
-    泰勒级数和傅里叶级数都把函数展开成一串简单函数之和。它们对函数的要求有什么不同？系数分别由函数的哪些信息决定？以$f(x)=|x|$为例说说。
+    [泰勒级数](lesson:math.calculus.taylor-series)和傅里叶级数都把函数展开成一串简单函数之和。
+
+    （1）它们对函数的要求有什么不同？
+
+    （2）系数分别由函数的哪些信息决定？
+
+    （3）以$[-\pi,\pi]$上的${f(x)=|x|}$为例，把以$0$为中心的泰勒级数和傅里叶级数比一比，说说差别。
   hints:
     - |
-      泰勒系数是$\frac{f^{(n)}(0)}{n!}$，傅里叶系数是积分。各要$f$满足什么条件才有定义？
+      以$0$为中心的泰勒系数是$\frac{f^{(n)}(0)}{n!}$，傅里叶系数是积分。各要$f$满足什么条件才有定义？
     - |
-      $|x|$在$0$处不:term[可导]{id="math.analysis.differentiable-function"}（differentiable），没有泰勒展开；它的傅里叶系数却都算得出来（第 3 题）。泰勒系数只看一点附近，傅里叶系数看整个周期。
-    - |
-      泰勒级数要$f$在一点任意阶可导，系数$\frac{f^{(n)}(0)}{n!}$只由$f$在这一点附近的样子决定：改动远处的$f$，系数不变。傅里叶级数只要$f$在一个周期上可积，系数是整个周期上的积分，改动任何一段都可能改变每一个系数，改动单独一点却什么都不改变。
+      改动离$0$很远的一段$f$，哪一种系数会变？只改动一点的值呢？
 
-      $|x|$在$0$处不可导，没有泰勒展开；它的傅里叶系数却照样算得出来（第 3 题），对尖角毫不在乎。反过来，泰勒级数适合描述一点附近的局部行为，傅里叶级数适合描述整体的周期行为，比如把信号分解成不同频率的成分。
+      $|x|$在$0$处:term[可导]{id="math.analysis.differentiable-function"}（differentiable）吗？它的傅里叶系数算得出来吗（第 3 题）？
+    - |
+      （1）以$0$为中心的泰勒级数，系数是$\frac{f^{(n)}(0)}{n!}$。所以$f$要在$0$处任意阶可导。傅里叶系数是积分，只要$f$在一个周期上可积。有跳跃、有尖角都不要紧。
+
+      （2）泰勒系数只由$f$在$0$附近的样子决定。改动远处的$f$，$0$处的各阶导数不变，系数一个也不变。
+
+      傅里叶系数是整个周期上的积分。改动任何一段，都可能让每一个系数跟着变。只改动一点的值，积分不变，系数也就不变。
+
+      （3）$|x|$在$0$处不可导，连$f'(0)$都没有，写不出以 0 为中心的泰勒级数。它的傅里叶系数却照样算得出来（第 3 题）。那里的尖角不妨碍积分。
+
+      所以泰勒级数适合描述一点附近的样子。傅里叶级数适合描述整个周期上的样子，比如把周期的声音分解成不同的频率。
   reference: |
-    泰勒：要求任意阶可导，系数由一点处的各阶导数决定，是局部信息。傅里叶：只要求可积，系数是整个周期上的积分，是整体信息；改变一点不影响系数，改变一段影响所有系数。
+    （1）泰勒：要在中心处任意阶可导。傅里叶：只要求可积。
 
-    $|x|$没有泰勒展开（$0$处不可导），却有傅里叶级数（系数见第 3 题）。
+    （2）泰勒系数由中心处的各阶导数决定，是局部信息。傅里叶系数是整个周期上的积分，是整体信息：改变一点不影响系数，改变一段可能影响所有的系数。
+
+    （3）$|x|$没有以$0$为中心的泰勒级数（$0$处不可导），却有傅里叶级数（系数见第 3 题）。
 
 - id: p8
   tier: thinking
   statement: |
-    把$\int_{-\pi}^{\pi}f(x)g(x)\dd x$看成函数的「点积」。在这个类比下，三角函数系像什么？傅里叶系数又像什么？有限维的向量和函数比，哪里不一样？
+    把$\int_{-\pi}^{\pi}f(x)g(x)\dd x$看成函数的「点积」。
+
+    （1）在这个类比下，三角函数系像什么？
+
+    （2）傅里叶系数又像什么？
+
+    （3）有限维的向量和函数比，哪里不一样？
   hints:
     - |
-      空间里的向量在一组两两垂直的单位向量（unit vector）下，坐标怎样用点积求出来？
+      空间里的向量，在一组两两垂直的单位向量（unit vector）下，坐标怎样用点积求出来？
     - |
-      把$\frac{1}{\sqrt{2\pi}},\frac{\cos nx}{\sqrt\pi},\frac{\sin nx}{\sqrt\pi}$看成「单位向量」，它们两两正交、长度都是$1$。
-    - |
-      空间向量$\mathbf v$在两两垂直的单位向量$\mathbf e_1,\mathbf e_2,\mathbf e_3$下的坐标是$\mathbf v\cdot\mathbf e_i$，并且$\mathbf v=\sum(\mathbf v\cdot\mathbf e_i)\mathbf e_i$。函数也一样：$\frac{1}{\sqrt{2\pi}},\frac{\cos nx}{\sqrt\pi},\frac{\sin nx}{\sqrt\pi}$两两正交、「长度」都是$1$（定理 1），$f$与$\frac{\cos nx}{\sqrt\pi}$的点积是$\sqrt\pi\,a_n$，傅里叶系数就是坐标（只差一个常数因子）。
+      一个函数和自己的「点积」再开方，当作它的「长度」。由定理 1，三角函数系里各个函数的长度是多少？除以长度，就成了「单位向量」。
 
-      不一样的地方：这里有无穷多个「坐标轴」，$f=\sum(\text{坐标})\cdot(\text{单位向量})$变成了无穷级数，要问它收敛不收敛、收敛到什么，这正是后面两节的问题。另外，长度为$0$的「向量」不一定是零函数（在有限个点上不为$0$也行），所以「坐标相同的函数相等」也要打折扣。这个类比在[贝塞尔不等式与帕塞瓦尔等式](lesson:math.analysis.parseval)里会严格化。
+      第（3）问想一想：有多少个「坐标轴」？长度是$0$的函数一定处处是$0$吗？
+    - |
+      （1）像一组两两垂直的坐标轴。由定理 1，三角函数系里不同的函数「点积」都是$0$。常数$1$的「长度」是$\sqrt{2\pi}$，别的都是$\sqrt\pi$。除以长度，就得到一组两两垂直的「单位向量」：
+
+      $$
+      \frac{1}{\sqrt{2\pi}},\ \frac{\cos nx}{\sqrt\pi},\ \frac{\sin nx}{\sqrt\pi}\qquad(n=1,2,3,\dots) .
+      $$
+
+      （2）像坐标，只差一个常数因子。设$\mathbf e_1$、$\mathbf e_2$、$\mathbf e_3$是空间里两两垂直的单位向量，则
+
+      $$
+      \mathbf v=(\mathbf v\cdot\mathbf e_1)\mathbf e_1+(\mathbf v\cdot\mathbf e_2)\mathbf e_2+(\mathbf v\cdot\mathbf e_3)\mathbf e_3 ,
+      $$
+
+      坐标就是$\mathbf v$和各个单位向量的点积。函数也一样。$f$与$\frac{\cos nx}{\sqrt\pi}$的「点积」是
+
+      $$
+      \int_{-\pi}^{\pi}f(x)\frac{\cos nx}{\sqrt\pi}\dd x=\sqrt\pi\,a_n .
+      $$
+
+      正弦那边是$\sqrt\pi\,b_n$。常数那一个是$\sqrt{\frac\pi2}\,a_0$，因子不一样，因为$1$的长度和别的不同。
+
+      （3）至少有两处不一样：
+
+      - 坐标轴有无穷多个。「各个坐标乘单位向量再相加」成了无穷级数，要问它收敛不收敛、收敛到什么。
+      - 长度为$0$的「向量」不一定处处是$0$，它可以在有限个点上不是$0$。所以坐标全都相同的两个函数，也不一定处处相等。
+
+      收敛的问题见[傅里叶级数的收敛](lesson:math.analysis.fourier-convergence)，这个类比在[贝塞尔不等式与帕塞瓦尔等式](lesson:math.analysis.parseval)里说得更确切。
   reference: |
-    三角函数系（归一化以后）像一组两两垂直的单位向量；傅里叶系数像坐标（差一个常数因子），由点积求出。
+    （1）三角函数系除以各自的长度以后，像一组两两垂直的单位向量。
 
-    不同：坐标轴有无穷多个，展开式是无穷级数，有收敛问题；「长度」为$0$的函数不一定处处为$0$。帕塞瓦尔等式是这个类比里的勾股定理。
+    （2）傅里叶系数像坐标，由点积求出，差一个常数因子：$a_n$、$b_n$（$n\ge1$）差$\sqrt\pi$，$a_0$差$\sqrt{\pi/2}$。
+
+    （3）坐标轴有无穷多个，展开式是无穷级数，有收敛问题；「长度」为$0$的函数不一定处处为$0$。答出一处并说清楚就算对。帕塞瓦尔等式是这个类比里的勾股定理。

@@ -267,7 +267,7 @@ glossary:
     en: |
       Noether's theorem
     brief: |
-      拉格朗日量的连续对称性给出守恒量$\sum_jp_jK_j$；平移对应动量，转动对应角动量。
+      拉格朗日量在一族连续变换（生成元是$K_j$）下不变，$\sum_jp_jK_j$就守恒；只差全导数$\dot G$时，要再减去$G$。平移给出动量，转动给出角动量。
     definedIn: physics.analytical-mechanics.noether-theorem
     anchor: def-noether
   - id: physics.analytical-mechanics.hamiltonian
@@ -276,7 +276,7 @@ glossary:
     en: |
       Hamiltonian
     brief: |
-      用广义坐标和广义动量表示的能量函数$H(q,p,t)=\sum_jp_j\dot q_j-L$，是$L$对广义速度的勒让德变换。
+      能由$p$解出速度时，用广义坐标和广义动量表示的能量函数$H(q,p,t)=\sum_jp_j\dot q_j-L$，是$L$对广义速度的勒让德变换。
     definedIn: physics.analytical-mechanics.hamiltons-equations
     anchor: def-hamiltonian
   - id: physics.analytical-mechanics.hamiltons-equations
