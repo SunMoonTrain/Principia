@@ -5,10 +5,10 @@ title: |
 goal: |
   会判断子集是不是理想，在商环里做运算，用环同态的核认出商环，并用中国剩余定理拆开商环。
 prerequisites: [math.abstract-algebra.rings, math.abstract-algebra.normal-subgroups]
-minutes: 93
+minutes: 101
 summary: |
   理想是可以整批看成 0 的元素；这样看了以后，得到的就是商环。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -125,16 +125,18 @@ $$
 
 $\pm1$的常数项是奇数，不在里面。$\pm2$的倍数，系数个个是偶数，凑不出$x$。两种都不行。
 
-「全体倍数」这种集合，在$\Z$里都对应着一个数。到了$\Z[x]$，集合还在，那个数却没有了。
+在$\Z$里，每个理想背后都有一个数，理想就是它的全体倍数。到了$\Z[x]$，$(2,x)$还是理想，背后却没有这样一个多项式。
 
 ### 和、交、积
 
+手上有两个:term[理想]{id="math.abstract-algebra.ideal"}$I$、$J$，常要问三件事。把两批一起看成 0，最少要连带哪些元素？哪些元素在两边都看成 0？能不能像两个数那样，把它们乘起来？
+
 ::anchor{id="def-ideal-operations"}
-设$I$、$J$是环$R$的:term[理想]{id="math.abstract-algebra.ideal"}。和${I+J}$是全体$x+y$组成的集合，这里${x\in I}$、${y\in J}$。交就是${I\cap J}$，积$IJ$是全体有限和${x_1y_1+\dots+x_ky_k}$组成的集合，这里${k\ge1}$，${x_i\in I}$，${y_i\in J}$。三者都是$R$的理想。
+设$I$、$J$是环$R$的理想。和${I+J}$是全体$x+y$组成的集合，这里${x\in I}$、${y\in J}$。交就是${I\cap J}$，积$IJ$是全体有限和${x_1y_1+\dots+x_ky_k}$组成的集合，这里${k\ge1}$，${x_i\in I}$，${y_i\in J}$。三者都是$R$的理想。
 
 交、和照定义验就行。积对加法封闭，因为两个有限和加起来还是有限和。取负号、乘$r$，都可以落到每一项上：${r(xy)=(rx)y}$，${(xy)r=x(yr)}$。
 
-为什么要这三种：${I+J}$是把两批一起看成 0，${I\cap J}$是两边都看成 0 的那些。积是把两个因子的倍数乘起来，在交换环里，${(a)(b)=(ab)}$。积的定义为什么要写「有限和」，第 7 题会问。
+读法：三件事依次由和、交、积回答。把两批都包进去的理想，都得含有每个$x+y$，所以${I+J}$是其中最小的。积确实像数的乘法，在交换环里，${(a)(b)=(ab)}$。它的定义为什么要写「有限和」，第 7 题会问。
 
 每个$x_iy_i$两边都在，所以总有${IJ\subseteq I\cap J}$。两者不一定相等。在整数里，$(2)$和它自己的积是$(4)$，交却是$(2)$。
 
@@ -182,7 +184,7 @@ $$
 
 为什么这样定义：我们要的就是「把一批元素看成 0 以后的算术」。上面的定理说，这件事做得成，恰好就在$I$是理想的时候。
 
-例子：$\Z/(n)$的元素是${a+n\Z}$，运算和:term[剩余类]{id="math.abstract-algebra.residue-class"}（residue class）的一样。所以${\Z/(n)=\Z_n}$。边界情况：$R/\{0\}$就是$R$，$R/R$是:term[零环]{id="math.abstract-algebra.zero-ring"}（zero ring）。
+例子：设$n$是正整数。$\Z/(n)$的元素是${a+n\Z}$，运算和:term[剩余类]{id="math.abstract-algebra.residue-class"}（residue class）的一样。所以${\Z/(n)=\Z_n}$。边界情况：$R/\{0\}$就是$R$，$R/R$是:term[零环]{id="math.abstract-algebra.zero-ring"}（zero ring）。
 
 群和环两边并排看：
 
@@ -225,14 +227,20 @@ $$
 (5x+3)^2=25x^2+30x+9=55x+34.
 $$
 
-所以${F_{10}=55}$，${F_9=34}$。规定一条${x^2=x+1}$，别的照多项式的规矩算，就造出了一个会数兔子的:term[商环]{id="math.abstract-algebra.quotient-ring"}。
+这个类也等于$F_{10}x+F_9$。能不能就此比系数？这里的等号说的是同一个类，不是同一个多项式，得有理由才行。
+
+理由是：一个类里，形如$px+q$的多项式只有一个。同一类的两个这样的多项式，差是${x^2-x-1}$的倍数。非零的倍数，次数至少是 2，而这个差的次数不到 2。所以差只能是 0。
+
+于是${F_{10}=55}$，${F_9=34}$。规定一条${x^2=x+1}$，别的照多项式的规矩算，就造出了一个会数兔子的:term[商环]{id="math.abstract-algebra.quotient-ring"}。
 
 ### 环同态
 
-把整数$a$送到$\Z_9$里的$[a]$，加法、乘法都保持。这正是弃九法靠得住的原因。
+再造一个:term[商环]{id="math.abstract-algebra.quotient-ring"}。取定实数$a$，在$\R[x]$里把${x-a}$看成 0。这等于规定$x$就是$a$。每个多项式好像都只剩下一个数，那么$\R[x]/(x-a)$是不是就是$\R$？
+
+要把「就是」说清楚，得有一种在两个:term[环]{id="math.abstract-algebra.ring"}之间搬运算的映射。弃九法里就有一个：把整数$a$送到$\Z_9$里的$[a]$，加法、乘法都保持。
 
 ::anchor{id="def-ring-homomorphism"}
-设$R$、$S$是:term[环]{id="math.abstract-algebra.ring"}，${\varphi:R\to S}$是映射。若对所有${a,b\in R}$都有${\varphi(a+b)=\varphi(a)+\varphi(b)}$和${\varphi(ab)=\varphi(a)\varphi(b)}$，并且${\varphi(1)=1}$，就说$\varphi$是:term[环同态]{id="math.abstract-algebra.ring-homomorphism"}（ring homomorphism）。
+设$R$、$S$是环，${\varphi:R\to S}$是映射。若对所有${a,b\in R}$都有${\varphi(a+b)=\varphi(a)+\varphi(b)}$和${\varphi(ab)=\varphi(a)\varphi(b)}$，并且${\varphi(1)=1}$，就说$\varphi$是:term[环同态]{id="math.abstract-algebra.ring-homomorphism"}（ring homomorphism）。
 
 最后一条里，左边的 1 是$R$的，右边的 1 是$S$的。
 
@@ -279,7 +287,7 @@ $$
 所以$rx$、$xr$都在核里。${a+I}$是商环的 0，当且仅当${a\in I}$，这就是第二句。第三句只涉及加法，见[群同态的那条定理](lesson:math.abstract-algebra.homomorphisms#thm-kernel-injective)。
 :::
 
-读法：理想恰好就是环同态的核。能看成 0 的一批，就是被某个环同态送到 0 的一批。
+读法：能看成 0 的一批，恰好就是被某个环同态送到 0 的一批。
 
 ::anchor{id="def-ring-isomorphism"}
 双射（bijective）的环同态叫作:term[环同构]{id="math.abstract-algebra.ring-isomorphism"}（ring isomorphism）。有$R\to S$的环同构时，说环$R$与$S$同构（isomorphic），记作${R\cong S}$。
@@ -307,7 +315,7 @@ $$
 
 它最常见的用法是认:term[商环]{id="math.abstract-algebra.quotient-ring"}。想知道$R/I$是什么，就找一个环同态，让它的:term[核]{id="math.abstract-algebra.kernel"}正好是$I$。
 
-拿${\R[x]\to\R}$，${f\mapsto f(a)}$来看。常数$c$被送到$c$，所以它是满射。核是在$a$处取值为 0 的多项式。
+现在可以回答$\R[x]/(x-a)$是什么了。拿${\R[x]\to\R}$，${f\mapsto f(a)}$来看。常数$c$被送到$c$，所以它是满射。核是在$a$处取值为 0 的多项式。
 
 它们恰好是${x-a}$的倍数。设${f=c_0+c_1x+\dots+c_nx^n}$，${f(a)=0}$。则
 
@@ -327,7 +335,7 @@ $$
 \R[x]/(x-a)\cong\R.
 $$
 
-规定${x-a}$是 0，就是让字母$x$等于$a$。这样每个多项式只剩下一个数，就是它在$a$处的值。
+猜对了。每个多项式只剩下一个数，就是它在$a$处的值。
 
 ### 中国剩余定理
 
@@ -353,18 +361,18 @@ $$
 
 再看映射${\varphi:R\to R/I\times R/J}$，${\varphi(a)=(a+I,\ a+J)}$。两个分量都是:term[自然同态]{id="math.abstract-algebra.natural-homomorphism"}，运算又逐个分量进行，所以$\varphi$是:term[环同态]{id="math.abstract-algebra.ring-homomorphism"}。它的:term[核]{id="math.abstract-algebra.kernel"}是两边都在的元素，即${I\cap J}$。
 
-还要证$\varphi$是满射。任给${a,b\in R}$，取${c=av+bu}$。由${v=1-u}$，
+还要证$\varphi$是满射。$u$在$I$里，所以$\varphi(u)$的第一个分量是 0。${u=1-v}$，$v$在$J$里，所以第二个分量是 1。$\varphi(v)$正相反，第一个分量是 1，第二个是 0。
+
+这样，$u$、$v$就像两个开关，各管一个分量。任给${a,b\in R}$，要让两个分量依次是$a$、$b$的类。取${c=av+bu}$：
 
 $$
-c-a=a(v-1)+bu=(b-a)u\in I.
+\varphi(c)=\varphi(a)\varphi(v)+\varphi(b)\varphi(u)=(a+I,\ 0)+(0,\ b+J)=(a+I,\ b+J).
 $$
 
-由${u=1-v}$，同样${c-b=(a-b)v\in J}$。所以${\varphi(c)=(a+I,\ b+J)}$。最后用上面[由核认出商环的定理](lesson:math.abstract-algebra.ideals#thm-ring-first-isomorphism)。
+最后用上面[由核认出商环的定理](lesson:math.abstract-algebra.ideals#thm-ring-first-isomorphism)。
 :::
 
-读法：两批东西合起来管得到 1，两边的要求就互不干涉，可以任意搭配。
-
-证明里的$u$、$v$就是做法。$u$在第一个分量上是 0，在第二个上是 1，$v$正相反。所以${av+bu}$在第一个分量上是$a$，在第二个上是$b$。
+读法：两批东西合起来管得到 1，两边的要求就互不干涉，可以任意搭配。证明还给出了做法：先把 1 拆成$u+v$，再取$av+bu$。
 
 条件去掉就坏。4 和 6 的公倍数是 12 的倍数，所以$(4)$和$(6)$的交是$(12)$。$\Z_{12}$有 12 个元素，$\Z_4\times\Z_6$有 24 个，满射办不到。
 
@@ -372,7 +380,7 @@ $$
 
 $I$里的乘$J$里的，总得零矩阵，所以积是$\{0\}$。可右上角是 1、别处是 0 的矩阵，两边都有它。
 
-理想多于两个时，也照样拆。
+理想多于两个时，也照样拆。证明是把两个的情形反复用，第一遍读可以跳过。
 
 ::anchor{id="thm-crt-ideals-many"}
 **定理**　设$R$是交换环，${k\ge2}$，理想$I_1,\dots,I_k$两两满足${I_i+I_j=R}$（${i\ne j}$）。则${R/(I_1\cap\dots\cap I_k)\cong R/I_1\times\dots\times R/I_k}$，同构把$a$的类送到$a$的各个类。
@@ -405,18 +413,18 @@ $$
 
 $\Z/(n)$就是$\Z_n$。
 
-模数$n_1,\dots,n_k$两两互素时，用多个理想的那一条，还要知道交是什么。素数整除一个乘积，就整除其中一个因子，所以$n_1$和${n_2\cdots n_k}$也互素。由两个模数的情形，对个数归纳，交就是$(n_1n_2\cdots n_k)$。
+模数$n_1,\dots,n_k$两两互素时，用多个理想的那一条，还要知道交是什么。素数整除一个乘积，就整除其中一个因子（[欧几里得引理](lesson:math.abstract-algebra.divisibility#thm-euclid-lemma)），所以$n_1$和${n_2\cdots n_k}$也互素。由两个模数的情形，对个数归纳，交就是$(n_1n_2\cdots n_k)$。
 :::
 
 读法：模数能拆，算术就能分头做。在$\Z_{mn}$里验一个只含加、减、乘的等式，可以到两边各验一次。
 
-《孙子算经》里就有由余数求原数的题。从群的角度讲它，见[群的直积与中国剩余定理](lesson:math.abstract-algebra.direct-products)。这里换成了环和它的理想，管的不只是整数。
+从群的角度讲同一条定理，见[群的直积与中国剩余定理](lesson:math.abstract-algebra.direct-products)。这里换成了环和它的理想，管的不只是整数。
 
 1955 年前后，捷克的瓦拉赫（Miroslav Valach）和斯沃博达（Antonín Svoboda）就想用它造计算机。一个数不存它的各位数字，只存它除以几个互素的数的余数。
 
 比如取 99、100、101 这三个数，三个余数就分得清${99\times100\times101=999900}$个数。加、减、乘都是三路各算各的，谁也不必等谁进位。
 
-代价也看得见。环同构保住了加法和乘法，没有保住谁大谁小。只看两组余数，说不出哪个数大，得先把它们还原。
+代价也看得见。环同构保住了加法和乘法，没有保住谁大谁小。逐个去比余数，比不出哪个数大，一般得先换算回来。
 
 ## 几何图像
 
@@ -434,7 +442,7 @@ $\Z/(n)$就是$\Z_n$。
 
 记${\Z[i]=\{a+bi:a,b\in\Z\}}$，${i^2=-1}$，按通常的办法加、减、乘。它是:term[交换环]{id="math.abstract-algebra.commutative-ring"}。
 
-要问一个数是不是${3+2i}$的倍数，本来得做一次复数除法。1845 年，库默尔讲过一个办法，不做除法。把单位根换成一个整数，再看得数和 0 是不是:term[同余]{id="math.abstract-algebra.congruence"}（congruence）。他管的是更高次的单位根，这里拿最简单的$i$来试。
+要问一个数是不是${3+2i}$的倍数，本来得做一次复数除法。1846 年，库默尔发表过一个办法，不做除法。把单位根换成一个整数，再看得数和 0 是不是:term[同余]{id="math.abstract-algebra.congruence"}（congruence）。他管的是更高次的单位根，这里拿最简单的$i$来试。
 
 (1) 证明${\psi:\Z[i]\to\Z_{13}}$，${\psi(a+bi)=[a+5b]}$是:term[环同态]{id="math.abstract-algebra.ring-homomorphism"}。
 
@@ -474,9 +482,13 @@ $$
 
 **这意味着什么**：「除得尽」变成了「换掉$i$以后等于 0」。后一句话里，已经没有${3+2i}$了。
 
-库默尔抓住的就是这一点。在分解不唯一的数系里，有的替换照样做得成。可是哪个数的倍数恰好是被换成 0 的那些？找不到这样的数。
+库默尔抓住的就是这一点。在分解不唯一的数系里，有的替换照样做得成。可是哪个数的倍数恰好是被换成 0 的那些？这样的数有时找不到。
 
-他说，那就拿「换掉以后同余于 0」当定义，算它们都含有一个理想的因子。
+讲解里的$(2,x)$也缺这样一个元素。把$\Z[x]$里的多项式送到它的常数项在$\Z_2$里的类，也是环同态。被送到 0 的恰好是$(2,x)$，却没有哪个多项式的全体倍数正好是它们。
+
+库默尔看出，换掉以后同余于 0，这个条件用不着知道那个因子是什么。所以因子找不到时，也可以说这些数含有一个理想的因子。
+
+不过他没有停在这里。这个条件说不清同一个因子含了几次，也只管得到一部分因子。他正式的定义用了更细的条件。
 
 用今天的话说，因子可以没有，:term[核]{id="math.abstract-algebra.kernel"}总是有的。戴德金收进集合里的，正是这样的核。
 
