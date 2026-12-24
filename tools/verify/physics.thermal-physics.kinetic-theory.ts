@@ -149,25 +149,28 @@ const GROUPS = 100; // 4800 个分子
 export const verification: Verification = {
   lesson: 'physics.thermal-physics.kinetic-theory',
   notes: {
-    p1: '3/2·k_B·500 K，以 10^-21 J 为单位；和模拟核对：氮分子、氦原子各 4800 个，速度整体缩放到撞壁读出的温度 pV/(N k_B) = 500 K，直接对分子求 ½m⟨v²⟩，两种气体都和 3/2·k_B·500 K 一致（≤ 2×10^-3）。',
+    p1: '3/2·pV = 7.5 MJ，升温前后都一样；和模拟核对：同一间屋子（小模型）里 273 K 时 4800 个分子，293 K 时按 273/293 减少分子数，撞壁读出的压强相同，直接对分子求的平动动能总和也相同，且都等于 3/2·pV（≤ 3×10^-3）。',
     p2: '模拟：A 氮气 300 K → 600 K（同 N、V），直接求得的平均平动动能之比 2.000（对）；B 方均根速率之比 1.414，不是 2（错）；C 300 K 时拿走一半分子（每组 48 个里按正负号的奇偶拿走 24 个，剩下的速度分布不变），读出的压强之比 0.500、温度不变，剩下分子的平均平动动能之比 1.000，不减半（错）；D 300 K → 600 K，每次撞壁的平均冲量、单位时间撞壁的次数都变成约 1.414 倍（对）；E 都在 300 K 时，氢分子每次撞壁的平均冲量只有氧分子的约 1/4（√(2.016/32)），不比它大（错）。',
     p3: 'p = 1/3·(N/V)·(M/N_A)·v_rms²，以 kPa 为单位；和模拟核对：4800 个氦原子放进体积 4800/(2.0×10^25) m³ 的立方盒子，速度缩放到 v_rms = 1300 m/s，撞壁的冲量读出压强。',
-    p4: 'v_rms = √(3RT/M) = 2370 m/s ⇒ T = M·v²/(3R)，M = 28.01 g/mol（题面），R 取精确值；R 取 8.314 时 6307.8 K，三位有效数字一样。和模拟核对：4800 个氮分子（m = M/N_A）的速度缩放到 v_rms = 2370 m/s，由撞右壁的冲量读出压强，再用 pV = N k_B T 读出温度。第 1 轮修订换的题（原题求和 300 K 氢气方均根速率相同的氧气温度）。',
+    p4: '同温下 v_rms ∝ 1/√M，v_rms/v_e 相同即 M·v_e² 相同：火星 4.00×(11.2/5.03)² = 19.83，月球 4.00×(11.2/2.37)² = 89.33。和模拟核对：取 300 K，由撞壁调好温度的氦原子直接求 v_rms/11.2，再二分出使 √(3RT/M)/v_e 等于它的 M；换 1000 K 结果不变。',
   },
   compute() {
     const mN2 = 28.0134e-3 / NA;
 
-    // p1（10^-21 J）
-    const p1Exact = (1.5 * kB * 500) / 1e-21;
-    for (const [M, seed] of [
-      [28.0134e-3, 11],
-      [4.0026e-3, 12],
-    ] as const) {
-      const m = M / NA;
-      const { vs } = atTemperature(m, isotropicVelocities(GROUPS, 300, seed), box, 500);
-      agree(meanKE(m, vs) / 1e-21, p1Exact, `p1 模拟（M = ${M}）`, 2e-3);
-    }
-    const p1 = p1Exact;
+    // p1（MJ）：压强、容积不变，升温前后的平动动能总和
+    const p1Exact = (1.5 * 1.0e5 * 50) / 1e6;
+    const cold = atTemperature(mN2, isotropicVelocities(GROUPS, 300, 11), box, 273);
+    // 升温以后分子少了：每个分子的份量（代表的分子数）乘 273/293，压强应当不变
+    const warm = atTemperature(mN2, isotropicVelocities(GROUPS, 300, 12), box, 293);
+    const weight = 273 / 293;
+    agree(warm.meas.p * weight, cold.meas.p, 'p1 分子减少后压强不变', 2e-3);
+    const boxV = box[0] * box[1] * box[2];
+    const scale1 = (1.0e5 * 50) / (cold.meas.p * boxV); // 小模型放大到 1.0e5 Pa、50 m³
+    const keCold = cold.vs.length * meanKE(mN2, cold.vs) * scale1 / 1e6;
+    const keWarm = warm.vs.length * weight * meanKE(mN2, warm.vs) * scale1 / 1e6;
+    agree(keCold, p1Exact, 'p1 升温前（模拟）', 3e-3);
+    agree(keWarm, p1Exact, 'p1 升温后（模拟）', 3e-3);
+    const p1 = [p1Exact, p1Exact];
 
     // p2
     const base = isotropicVelocities(GROUPS, 300, 21);
@@ -216,25 +219,38 @@ export const verification: Verification = {
     agree(n3 * kB * ((4.0e-3 * 1300 ** 2) / (3 * R)) / 1e3, p3Exact, 'p3 由温度再用 pV = N k_B T', 1e-12);
     const p3 = p3Exact;
 
-    // p4（K）：氮分子的方均根速率等于月球的逃逸速度 2370 m/s 时的温度
-    const vEsc = 2370;
-    const M4 = 28.01e-3;
-    const p4Exact = (M4 * vEsc ** 2) / (3 * R);
-    const n2raw = isotropicVelocities(GROUPS, 1300, 41);
-    const n2esc = scaleAll(n2raw, vEsc / vrmsOf(n2raw));
-    check(Math.abs(vrmsOf(n2esc) - vEsc) < 1e-9 * vEsc, 'p4 缩放后 v_rms = 2370 m/s');
-    const T4 = measure(M4 / NA, n2esc, box).T;
-    agree(T4, p4Exact, 'p4 模拟撞壁读出的氮气温度', 2e-3);
-    // R 取 8.314 时三位有效数字不变
-    const T4r = (M4 * vEsc ** 2) / (3 * 8.314);
-    check(Math.round(T4r / 10) === Math.round(p4Exact / 10), 'p4 R 取 8.314 时三位有效数字一样');
-    const p4 = p4Exact;
+    // p4（g/mol）：和「氦在地球上」同样留不住的界线
+    const vE = { earth: 11.2e3, mars: 5.03e3, moon: 2.37e3 };
+    const border = (T: number, seed: number) => {
+      const he = atTemperature(4.0e-3 / NA, isotropicVelocities(GROUPS, 1300, seed), box, T);
+      const ratio = vrmsOf(he.vs) / vE.earth;
+      const solve = (ve: number) => {
+        let [lo, hi] = [1e-3, 1];
+        for (let i = 0; i < 80; i++) {
+          const mid = (lo + hi) / 2;
+          if (Math.sqrt((3 * R * T) / mid) / ve > ratio) lo = mid;
+          else hi = mid;
+        }
+        return lo * 1000;
+      };
+      return [solve(vE.mars), solve(vE.moon)];
+    };
+    const p4 = [4.0 * (vE.earth / vE.mars) ** 2, 4.0 * (vE.earth / vE.moon) ** 2];
+    for (const [T, seed] of [
+      [300, 41],
+      [1000, 42],
+    ] as const) {
+      const b = border(T, seed);
+      agree(b[0], p4[0], `p4 火星（模拟，${T} K）`, 3e-3);
+      agree(b[1], p4[1], `p4 月球（模拟，${T} K）`, 3e-3);
+    }
+    check(18 < p4[0] && 44 > p4[0] && 44 < p4[1], 'p4 水留不住、二氧化碳火星留得住、月球留不住');
 
     return {
-      p1: { type: 'number', value: p1 },
+      p1: { type: 'tuple', value: p1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: p3 },
-      p4: { type: 'number', value: p4 },
+      p4: { type: 'tuple', value: p4 },
     };
   },
 };

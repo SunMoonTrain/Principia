@@ -14,20 +14,28 @@ function d2(y: (x: number) => number, x: number, h = 1e-2): number {
   return (-y(x + 2 * h) + 16 * y(x + h) - 30 * y(x) + 16 * y(x - h) - y(x - 2 * h)) / (12 * h * h);
 }
 
-/** 3 元线性方程组，高斯消元（列主元）。 */
-function solve3(A: number[][], b: number[]): number[] {
-  const M = A.map((row, i) => [...row, b[i]]);
-  for (let c = 0; c < 3; c++) {
-    let p = c;
-    for (let r = c + 1; r < 3; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
-    [M[c], M[p]] = [M[p], M[c]];
-    for (let r = 0; r < 3; r++) {
-      if (r === c) continue;
-      const k = M[r][c] / M[c][c];
-      for (let j = c; j < 4; j++) M[r][j] -= k * M[c][j];
-    }
+/** 照题意一小步一小步地拉：链头沿 x 轴右移一点，表被拽到离新链头正好一条链长的地方。返回表的路线。 */
+function drag(length: number, y0: number, pull: number, h: number): [number, number][] {
+  let hand = Math.sqrt(length * length - y0 * y0);
+  let x = 0;
+  let y = y0;
+  const path: [number, number][] = [[x, y]];
+  for (let i = 1; i * h <= pull; i++) {
+    hand += h;
+    const d = Math.hypot(x - hand, y);
+    x = hand + ((x - hand) * length) / d;
+    y = (y * length) / d;
+    path.push([x, y]);
   }
-  return M.map((row, i) => row[3] / row[i]);
+  return path;
+}
+
+/** 路线第一次降到高 y 处的 [横坐标, 斜率]。 */
+function crossing(path: [number, number][], y: number): [number, number] {
+  const i = path.findIndex((p) => p[1] <= y);
+  const [x0, y0] = path[i - 1];
+  const [x1, y1] = path[i];
+  return [x0 + ((y0 - y) * (x1 - x0)) / (y0 - y1), (path[i + 20][1] - path[i - 20][1]) / (path[i + 20][0] - path[i - 20][0])];
 }
 
 export const verification: Verification = {
@@ -42,7 +50,10 @@ export const verification: Verification = {
     p3:
       '四阶龙格-库塔法从 (0, 1/2) 往右积 y′ = y²，步长随 y 变小，直到 y 超过 10⁹，那时的 x 就是右端点；' +
       '另往左积到 x = −1000，确认解一直有限，区间左边没有端点。',
-    p4: '残差 y′ − (y − x²) 对 a、b、c 是线性的：在 x = 0、1、2 处令残差为 0（导数用差分算），解 3 元线性方程组；再核对 x = −1.3、3.7 处残差也是 0。',
+    p4:
+      '两种办法。一是模拟：链头每次右移 0.002 厘米，表被拽到离链头 20 厘米处，得到路线。二是对 x′(y) = −√(400 − y²)/y 做数值积分，' +
+      '算出路线降到各个高度时的横坐标，和模拟的比对。五句话逐条查：拉 400 厘米后 y 仍大于 0，并且和 20/cosh(拉的距离/20) 一致；' +
+      'y = 12 处的斜率；三点定圆，看各段的半径是否相同；斜率随 y 变小是否变陡；从 12 厘米处开始的路线和原路线平移后是否重合。',
   },
   compute() {
     // p1
@@ -82,23 +93,34 @@ export const verification: Verification = {
     if (!(Number.isFinite(left) && left > 0)) throw new Error('p3：往左积分时解跑到了无穷');
 
     // p4
-    const res = (a: number, b: number, c: number, x: number): number => {
-      const y = (t: number): number => a * t * t + b * t + c;
-      return d1(y, x) - (y(x) - x * x);
+    const path = drag(20, 20, 400, 0.002);
+    const xAt = (y: number): number => rk4((v) => -Math.sqrt(Math.max(0, 400 - v * v)) / v, 12, 0, y);
+    const x12 = crossing(path, 12)[0];
+    for (const y of [16, 8, 4, 1]) if (Math.abs(crossing(path, y)[0] - x12 - xAt(y)) > 1e-2) throw new Error(`p4：y = ${y} 处两种办法的路线对不上`);
+    const last = path[path.length - 1][1];
+    if (Math.abs(last * Math.cosh(400 / 20) / 20 - 1) > 1e-2) throw new Error('p4：最后离桌边的距离和 20/cosh 对不上');
+    const slopes = [16, 12, 8, 4, 1].map((y) => crossing(path, y)[1]);
+    const radius = (ys: number[]): number => {
+      const [a, b, c] = ys.map((y): [number, number] => [crossing(path, y)[0], y]);
+      const side = (p: [number, number], q: [number, number]): number => Math.hypot(p[0] - q[0], p[1] - q[1]);
+      const area = Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])) / 2;
+      return (side(a, b) * side(b, c) * side(c, a)) / (4 * area);
     };
-    const xs = [0, 1, 2];
-    const A = xs.map((x) => [res(1, 0, 0, x) - res(0, 0, 0, x), res(0, 1, 0, x) - res(0, 0, 0, x), res(0, 0, 1, x) - res(0, 0, 0, x)]);
-    const p4 = solve3(
-      A,
-      xs.map((x) => -res(0, 0, 0, x)),
-    );
-    for (const x of [-1.3, 3.7]) if (Math.abs(res(p4[0], p4[1], p4[2], x)) > 1e-8) throw new Error('p4：抛物线不是解');
+    const second = drag(20, 12, 200, 0.002);
+    const said = [
+      last <= 0, // A：碰到桌边
+      Math.abs(slopes[1] + 3 / 4) < 1e-3, // B
+      Math.abs(radius([18, 16, 14]) - radius([8, 5, 2])) < 0.1, // C：各段半径相同
+      slopes.every((s, i) => i === 0 || Math.abs(s) > Math.abs(slopes[i - 1])), // D：越近越陡
+      [10, 7, 4, 1].every((y) => Math.abs(crossing(second, y)[0] - (crossing(path, y)[0] - x12)) < 1e-2), // E
+    ];
+    const p4 = said.flatMap((ok, i) => (ok ? [i + 1] : []));
 
     return {
       p1: { type: 'set', value: p1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: p3 },
-      p4: { type: 'tuple', value: p4 },
+      p4: { type: 'choice', value: p4 },
     };
   },
 };

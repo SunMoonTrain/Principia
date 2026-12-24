@@ -1,7 +1,7 @@
 // 独立验算 physics.thermal-physics.first-law 的 p1–p4（简单题、中等题）。
 // 两套算法：一是本节的 Q = ΔU + W（W 是气体对外做的功）；二是换一条路：
-// p1 用高中课本的 ΔU = Q + W'（W' 是外界做的功），再在 p-V 图上造一条直线过程，让 Q、W' 正好取题给的值，
-// 用状态函数 U = (3/2)pV 直接算 ΔU；p3 沿等压过程把 δQ = dU + p dV 对体积数值积分，并换两个物质的量核对与 n 无关；
+// p1 把 1 g 空气当作理想气体，沿等压过程数值积分推开大气的功，再由两次吸的热之差求 1 卡合多少焦；
+// p3 沿等压过程把 δQ = dU + p dV 对体积数值积分，并换两个物质的量核对与 n 无关；
 // p4 用「循环一周 ΔU = 0，净功等于净吸热」。选择题逐条用具体的数造例子（反例或正例）核对。
 // 单独运行：npx tsx tools/verify/physics.thermal-physics.first-law.ts
 
@@ -25,31 +25,25 @@ function linePath(f: number, p1: number, V1: number, p2: number, V2: number): { 
 export const verification: Verification = {
   lesson: 'physics.thermal-physics.first-law',
   notes: {
-    p1: '本节约定 Q = ΔU + W，W 是气体对外做的功 = −170 J，ΔU = 360 − (−170)；和高中课本的 ΔU = Q + W′（W′ = 170 J 是外界做的功）核对；再在 p-V 图上从 (1.0×10⁵ Pa, 2.0 L) 出发造一条直线准静态过程（单原子 U = (3/2)pV），二分定出终点使外界做功恰为 170 J、吸热恰为 360 J，用状态函数直接算 ΔU。',
+    p1: '两次升温的 ΔU 相同，Q_p − Q_V = W：W = 1.013e5 × 7.73e-4/273 = 0.2868 J，除以 0.267 − 0.188 得 3.631 J；W 另用 1 g 空气（29 g/mol）在 1 标准大气压下升温 1 K、数值积分 ∫p dV 核对，773 cm³ 由 nRT/p 核对。迈尔公布的 365 m 折合 3.58 J；换今天的 0.172、0.240 得约 4.2 J。',
     p2: '逐条用例子：A 单原子理想气体沿 p-V 直线从 (1×10⁵ Pa, 2 L) 压到 (5×10⁵ Pa, 0.5 L)，ΔU = +75 J 而 Q = −375 J（错）；B 1×10⁵ Pa 下从 1 L 等压膨胀到 2 L，外界做的功 W′ = −100 J < 0（错）；C 1×10⁵ Pa 下从 2 L 等压压缩到 1 L，外界做功 100 J，单原子放热 250 J、双原子放热 350 J，都大于 100 J（对）；D 1 mol、300 K 从 1 L 自由膨胀到 2 L，Q = W = 0，而同样始末状态的等温过程（定义要求准静态）W = Q = RT ln2 ≈ 1729 J，两者不是同一个过程，自由膨胀中间不是平衡态，不算等温过程（错）；E 1 mol 单原子 300 K、1 L，用恒定外压（初压的 2 倍）突然压缩到新的平衡，外界做功为正，T 升到 420 K；准静态绝热（pV^γ 不变）从 2 L 压到 1 L，T 升到 300×2^(2/3) K（对）。',
     p3: 'W = pΔV = 1.2×10⁵ × 3.0×10⁻³ = 360 J，ΔU = (3/2)Δ(pV) = 540 J，Q = 900 J；和数值积分核对：δQ/dV = (3/2)p + p 对 V 从 10.0 L 积到 13.0 L；再取 n = 0.5 mol 和 n = 2 mol 分别由 T = pV/(nR) 算 ΔU = (3/2)nRΔT，确认与 n 无关。',
     p4: '逐段：1→2 W = 1200 − 400 = 800 J；2→3 Q = 0，ΔU = −300 J；循环 ΔU 总和为 0，3→1 的 ΔU = −100 J，W = −700 − (−100) = −600 J，外界做功 600 J；和「净功 = 净吸热」核对：净功 = 1200 + 0 − 700 = 500 J，W₃₁ = 500 − 800 − 300。',
   },
   compute() {
     // ---------- p1（J）----------
-    const Q1 = 360;
-    const Won1 = 170; // 外界对气体做的功
-    const W1 = -Won1; // 本节的 W：气体对外做的功
-    const dU1 = Q1 - W1;
-    const dU1HighSchool = Q1 + Won1;
-    agree(dU1HighSchool, dU1, 'p1 两种符号约定', 1e-12);
-    // 造一条直线过程：起点 (1e5 Pa, 2e-3 m³)，终点体积 V2 < V1。先对给定 V2 二分出 p2 使外界做功 = 170 J，再对 V2 二分使吸热 = 360 J。
-    const pA = 1e5;
-    const VA = 2e-3;
-    const p2For = (V2: number) => {
-      // 外界做功 = −W = −(pA + p2)/2 (V2 − VA) = 170 ⇒ p2 = 2·170/(VA − V2) − pA
-      return (2 * Won1) / (VA - V2) - pA;
-    };
-    const heatFor = (V2: number) => linePath(3, pA, VA, p2For(V2), V2).Q - Q1;
-    const V2 = bisect(heatFor, 0.2e-3, 1.9e-3);
-    const path1 = linePath(3, pA, VA, p2For(V2), V2);
-    check(Math.abs(-path1.W - Won1) < 1e-9 && Math.abs(path1.Q - Q1) < 1e-8, 'p1 造出的过程满足题给的热量和功');
-    const p1 = agree(path1.dU, dU1, 'p1 用状态函数直接算 ΔU', 1e-9);
+    const [qV, qP] = [0.188, 0.267];
+    const w1 = (1.013e5 * 773e-6) / 273;
+    const n1 = 1 / 29; // 1 g 空气
+    const pAir = 1.01325e5;
+    const wAir = integrate(() => pAir, (n1 * R * 273.15) / pAir, (n1 * R * 274.15) / pAir);
+    check(Math.abs(wAir - w1) < 5e-4, 'p1 推开大气的功是 0.287 J');
+    check(Math.abs((n1 * R * 273.15) / pAir - 773e-6) < 1e-6, 'p1 1 g 空气的体积');
+    // 设 1 卡 = J 焦，两个过程的 ΔU（焦）要相等：qV·J = qP·J − W，二分出 J
+    const p1 = agree(bisect((J) => qP * J - w1 - qV * J, 0.1, 100), w1 / (qP - qV), 'p1 1 卡合多少焦', 1e-9);
+    check(Math.abs(qP / 1.421 - qV) < 5e-4, 'p1 0.188 是 0.267 除以当时的比值 1.421');
+    check(Math.abs((365 * 9.8) / 1000 - 3.58) < 0.005, 'p1 迈尔的 365 m 折合 3.58 J');
+    check(Math.abs(w1 / (0.24 - 0.172) - 4.2) < 0.05, 'p1 换成今天的数得约 4.2 J');
 
     // ---------- p2 ----------
     // A：内能增加却放热

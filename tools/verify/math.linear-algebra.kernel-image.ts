@@ -26,7 +26,7 @@ const monomial = (k: number): number[] => Array.from({ length: k + 1 }, (_, i) =
 export const verification: Verification = {
   lesson: 'math.linear-algebra.kernel-image',
   notes: {
-    p1: '随机造 3 个秩为 3 的 3×5 矩阵（满射），核是 R⁵ 里和各行都正交的向量：用正交补数个数，核对 3 次相同。',
+    p1: '每种添法把收到的全部信号写成矩阵：核是各行的正交补，核对是不是只有零。再另看三列正交化后是否一个不丢（单射），两种判断核对相同。',
     p2: '每个映射随机取 200 组 p、q 和数 c，检验 T(p + q) = T(p) + T(q)、T(cp) = cT(p)；多项式按系数算，两条都过的才算线性映射。',
     p3: '把 T 作用在 1、x、x²、x³ 上，系数排成矩阵，各列做施密特正交化数剩下几个。',
     p4: 'T(1)、T(x)、T(x²) 排成 2×3 矩阵，核是各行的正交补：核对只有一维，把 x² 的系数缩放成 1；再核对 T 把它送到 (0, 0)。',
@@ -35,14 +35,27 @@ export const verification: Verification = {
     const rand = rng(11);
 
     // p1
-    let p1 = -1;
-    for (let trial = 0; trial < 3; trial++) {
-      const A: Mat = Array.from({ length: 3 }, () => Array.from({ length: 5 }, () => rand() * 4 - 2));
-      if (spanDim(transpose(A)) !== 3) throw new Error('p1：不是满射');
-      const k = orthogonalComplement(A, 5).length;
-      if (p1 >= 0 && k !== p1) throw new Error('p1：不同的矩阵结果不同');
-      p1 = k;
-    }
+    const y = [0.3, 0.59, 0.11];
+    const minusY = (v: Vec): Vec => v.map((x, i) => x - y[i]);
+    const [red, green, blue] = [
+      [1, 0, 0],
+      [0, 1, 0],
+      [0, 0, 1],
+    ];
+    const rest = [0, 0.59, 0.11];
+    const schemes: Mat[] = [
+      [minusY(red)],
+      [minusY(red), minusY(blue)],
+      [minusY(red), rest],
+      [minusY(red), polyAdd(red, y), rest],
+      [polyAdd(red, scale(-1, green)), polyAdd(green, scale(-1, blue))],
+    ];
+    const p1 = schemes.flatMap((extra, i) => {
+      const A: Mat = [y, ...extra];
+      const kernelIsZero = orthogonalComplement(A, 3).length === 0;
+      if (kernelIsZero !== (spanDim(transpose(A)) === 3)) throw new Error('p1：两种判断不一致');
+      return kernelIsZero ? [i + 1] : [];
+    });
 
     // p2：每个选项给出「取一个元素」和映射本身，映射的值统一写成一组数
     type Option = { sample: () => Vec; map: (p: Vec) => Vec };
@@ -80,7 +93,7 @@ export const verification: Verification = {
     if (T4(g).some((x) => Math.abs(x) > 1e-12)) throw new Error('p4：不在核里');
 
     return {
-      p1: { type: 'number', value: p1 },
+      p1: { type: 'choice', value: p1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: p3 },
       p4: { type: 'tuple', value: [g[0], g[1]] },

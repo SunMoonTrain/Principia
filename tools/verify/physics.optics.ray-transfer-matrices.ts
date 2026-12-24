@@ -2,13 +2,13 @@
 // 两套算法：一是讲解里的矩阵（(y, θ) 约定：自由传播 [[1, d], [0, 1]]、薄透镜 [[1, 0], [−1/f, 1]]、平面折射 [[1, 0], [0, n/n']]，
 // 系统矩阵按光经过的先后从右往左乘）；
 // 二是不用矩阵：p1 用焦平面作图（平行于入射光线、穿过透镜中心的光线和真实光线在焦平面上相交）；
-// p3 一步步追一条平行光线，量等效焦距 −y/θ'；p4 对平板的两个平面用向量形式的折射定律精确追光线，外推到近轴，量出射高度的增量和入射角之比。
+// p3 一步步追平行光线，量它在第二块透镜后多远和光轴相交；p4 对平板的两个平面用向量形式的折射定律精确追光线，外推到近轴，量出射高度的增量和入射角之比。
 // 选择题用具体矩阵逐条核对。
 // 单独运行：npx tsx tools/verify/physics.optics.ray-transfer-matrices.ts
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { agree, check, chosen, dirOf, paraxialLimit, refractAt, throughLens, travel } from './physics.optics._op.ts';
+import { agree, bisect, check, chosen, crossAhead, dirOf, paraxialLimit, refractAt, throughLens, travel } from './physics.optics._op.ts';
 
 type M2 = [number, number, number, number]; // [A, B, C, D]
 const mul = (m: M2, k: M2): M2 => [m[0] * k[0] + m[1] * k[2], m[0] * k[1] + m[1] * k[3], m[2] * k[0] + m[3] * k[2], m[2] * k[1] + m[3] * k[3]];
@@ -17,15 +17,14 @@ const system = (...ms: M2[]): M2 => ms.reduce((acc, m) => mul(m, acc));
 const T = (d: number): M2 => [1, d, 0, 1];
 const Lf = (f: number): M2 => [1, 0, -1 / f, 1];
 const plane = (n: number, n2: number): M2 => [1, 0, 0, n / n2];
-const det = (m: M2) => m[0] * m[3] - m[1] * m[2];
 const apply = (m: M2, y: number, th: number): [number, number] => [m[0] * y + m[1] * th, m[2] * y + m[3] * th];
 
 export const verification: Verification = {
   lesson: 'physics.optics.ray-transfer-matrices',
   notes: {
     p1: "(y, θ) = (2.0, 0.010) 乘 [[1, 100], [0, 1]] 再乘 [[1, 0], [−1/50, 1]]；和焦平面作图核对：和入射光线平行、穿过透镜中心的光线到焦平面时高 50 × 0.010 = 0.5 mm，真实光线在透镜处高 3.0 mm，射出后也指向这一点，θ' = (0.5 − 3.0)/50。",
-    p2: '逐条用具体矩阵：A 先自由传播 10 再过 f = 20 的透镜，[[1, 0], [−1/20, 1]]·[[1, 10], [0, 1]] 和反过来相乘不同，追一条光线核对前者对（错）；B det [[1, d], [0, 1]] = 1（对）；C 开普勒望远镜 f = 100、10，相距 110，系统矩阵的 C = 0，平行光 (1, 0) 射出时角度为 0（对）；D 薄透镜矩阵的第一行是 (1, 0)，高度不变（错）；E 物距 30、f = 10、像距 15，系统矩阵 B = 0，从同一点发出、角度不同的光线射出时高度相同（对）。',
-    p3: "1/f = 1/15 + 1/10 − 5.0/(15 × 10)；和一步步追光线核对：平行光线 (1, 0) 穿过第一块透镜、走 5.0 cm、穿过第二块，等效焦距 = −1/θ'；再和系统矩阵的 −1/C 核对。",
+    p2: '由照片反推：f = 2.7 mm/0.0090 = 300 mm；二分前后两块的焦距，使追出来的平行光线在第二块后 10 cm 相交、斜入射的平行光像高 2.7 mm，得 f₁ = 15、f₂ = −10 cm。A 等效焦距 30 不是 20（错）；B 只剩前一块，像高 1.35 mm，更小（错）；C f₂ < 0（对）；D 调头以后追光线，像高仍是 2.7 mm（对）；E 调头以后会聚在 60 cm 处（错）。',
+    p3: '系统矩阵的 −A/C：左右方向 L(−2)T(0.5)L(2)，上下方向 L(2)T(0.5)L(−2)；和一步步追光线核对：平行光线穿过第一块、走 0.5 m、穿过第二块，量它在后面多远和光轴相交；再用逐个成像核对。',
     p4: '[[1, 0], [0, 1.50]]·[[1, 3.0], [0, 1]]·[[1, 0], [0, 1/1.50]] = [[1, 2.0], [0, 1]]；和精确追光线核对：从空气以倾角 u 射到平板前表面，用向量形式的折射定律在两个平面上各折射一次，出射高度的增量除以 tan u，取 u = 10⁻³、5×10⁻⁴ 外推到 u → 0。',
   },
   compute() {
@@ -34,30 +33,37 @@ export const verification: Verification = {
     const yLens = 2.0 + 100 * 0.01;
     const p1 = agree((50 * 0.01 - yLens) / 50, th1, 'p1 射出的角度', 1e-12);
 
-    // p2
-    const right = system(T(10), Lf(20)); // 先 T 后 L：L·T
-    const wrong = mul(T(10), Lf(20)); // 按先后从左往右：T·L
-    const stepwise = throughLens(travel({ y: 1, th: 0.02 }, 10), 20);
-    const [yR, thR] = apply(right, 1, 0.02);
-    const [yW, thW] = apply(wrong, 1, 0.02);
-    check(Math.abs(yR - stepwise.y) < 1e-12 && Math.abs(thR - stepwise.th) < 1e-12, 'A：后经过的乘在左边');
-    const optA = Math.abs(yW - stepwise.y) < 1e-12 && Math.abs(thW - stepwise.th) < 1e-12;
-    const optB = [0.5, 10, 300].every((d) => det(T(d)) === 1);
-    const tele = system(Lf(100), T(110), Lf(10));
-    check(Math.abs(tele[2]) < 1e-15, 'C：望远镜的 C = 0');
-    const optC = Math.abs(apply(tele, 1, 0)[1]) < 1e-15;
-    const optD = Lf(50)[0] !== 1 || Lf(50)[1] !== 0;
-    const img = system(T(30), Lf(10), T(15));
-    check(Math.abs(img[1]) < 1e-12, 'E：B = 0');
-    const ys = [-0.05, 0, 0.03].map((th) => apply(img, 1, th)[0]);
-    const optE = ys.every((y) => Math.abs(y - ys[0]) < 1e-12);
+    // p2（长度用 cm）
+    // 先不用矩阵式子：给定 f₁，由「平行光线在第二块后 10 cm 相交」定 f₂，再二分 f₁ 使像高是 0.27 cm
+    const trace = (fa: number, fb: number, y: number, th: number) => throughLens(travel(throughLens({ y, th }, fa), 10), fb);
+    const f2Of = (fa: number) => {
+      const r = travel(throughLens({ y: 1, th: 0 }, fa), 10);
+      return r.y / (r.th + r.y / 10); // 穿过第二块后角度应为 −y/10
+    };
+    const focusAt = (fa: number, fb: number) => crossAhead(trace(fa, fb, 1, 0));
+    const imageH = (fa: number, fb: number) => Math.abs(travel(trace(fa, fb, 0, 0.009), focusAt(fa, fb)).y);
+    const fa = bisect((x) => imageH(x, f2Of(x)) - 0.27, 11, 19);
+    const fb = f2Of(fa);
+    check(Math.abs(fa - 15) < 1e-6 && Math.abs(fb + 10) < 1e-6, 'p2 反推出 f₁ = 15、f₂ = −10');
+    const ph = system(Lf(fa), T(10), Lf(fb));
+    const fEff = agree(-1 / ph[2], 0.27 / 0.009, 'p2 等效焦距', 1e-6);
+    const optA = Math.abs(fEff - 20) < 0.1;
+    const optB = fa * 0.009 > 0.27;
+    const optC = fb < 0;
+    const optD = Math.abs(imageH(fb, fa) - 0.27) < 1e-6;
+    check(Math.abs(focusAt(fb, fa) - 60) < 1e-4, 'E：调头以后在 60 cm 处');
+    const optE = Math.abs(focusAt(fb, fa) - 10) < 0.1;
     const p2 = chosen([optA, optB, optC, optD, optE]);
 
-    // p3
-    const f3 = 1 / (1 / 15 + 1 / 10 - 5 / (15 * 10));
-    const out = throughLens(travel(throughLens({ y: 1, th: 0 }, 15), 5), 10);
-    const efl = agree(-1 / out.th, f3, 'p3 一步步追光线', 1e-12);
-    const p3 = agree(-1 / system(Lf(15), T(5), Lf(10))[2], efl, 'p3 系统矩阵', 1e-12);
+    // p3（长度用 m）
+    const pair = (f1: number, f2: number) => {
+      const d = 0.5;
+      const m = system(Lf(f1), T(d), Lf(f2));
+      const traced = crossAhead(throughLens(travel(throughLens({ y: 1, th: 0 }, f1), d), f2));
+      const seq = 1 / (1 / f2 - 1 / (d - f1)); // 逐个成像：第一个像在第一块后 f1 处
+      return agree(agree(traced, -m[0] / m[2], 'p3 追光线', 1e-12), seq, 'p3 逐个成像', 1e-12);
+    };
+    const p3 = [pair(2, -2), pair(-2, 2)];
 
     // p4
     const M = system(plane(1, 1.5), T(3), plane(1.5, 1));
@@ -72,7 +78,7 @@ export const verification: Verification = {
     return {
       p1: { type: 'number', value: p1 },
       p2: { type: 'choice', value: p2 },
-      p3: { type: 'number', value: p3 },
+      p3: { type: 'tuple', value: p3 },
       p4: { type: 'number', value: p4 },
     };
   },

@@ -1,7 +1,6 @@
 // 独立验算 physics.thermal-physics.temperature 的 p1–p4（简单题、中等题）。
-// 两套算法：一是讲解里的换算 t = T − 273.15 K、理想气体温标 T = 273.16 K × (p/p₃ 外推到 p₃ → 0)；
-// 二是不用这些式子：摄氏度和开尔文按两个定点（0 °C ↔ 273.15 K、100 °C ↔ 373.15 K）的直线插值换算；
-// 外推用一般的最小二乘直线拟合（对 (p₃, T读数) 的点）求截距；华氏和摄氏读数相同的点用二分求。
+// 两套算法：一是题面的直线关系直接解出；二是不用闭式：p1 对两个读数做最小二乘直线，再二分求压强为零的温度；
+// 华氏和摄氏读数相同的点用二分求。p3 的每一句逐条拿数算，B、C 两句另外把能用的刻度扫一遍，看有没有合得上的。
 // 选择题用「热接触时热量按温差流动」的集总模型（热流率 G(T₁ − T₂)、各自的热容）逐条模拟，写明取的数。
 // 单独运行：npx tsx tools/verify/physics.thermal-physics.temperature.ts
 
@@ -10,18 +9,12 @@ import { runVerification, type Verification } from './lib.ts';
 import { agree, bisect, check, chosen } from './physics.electromagnetism._es.ts';
 
 const T0 = 273.15; // 0 °C 对应的热力学温度（K，定义值）
-const T3 = 273.16; // 水的三相点（K，理想气体温标的定点）
 const R = 8.314462618; // J/(mol·K)
 
 /** 摄氏度 → 开尔文：按两个定点 0 °C ↔ 273.15 K、100 °C ↔ 373.15 K 直线插值（不直接用 T = t + 273.15）。 */
 function celsiusToKelvinByFixedPoints(t: number): number {
   const [t1, K1, t2, K2] = [0, 273.15, 100, 373.15];
   return K1 + ((t - t1) * (K2 - K1)) / (t2 - t1);
-}
-
-/** 开尔文 → 摄氏度：在 [−300, 1000] °C 上二分 celsiusToKelvinByFixedPoints(t) = T。 */
-function kelvinToCelsiusByBisection(T: number): number {
-  return bisect((t) => celsiusToKelvinByFixedPoints(t) - T, -300, 1000);
 }
 
 /**
@@ -60,19 +53,25 @@ function interceptLS(xs: number[], ys: number[]): number {
 export const verification: Verification = {
   lesson: 'physics.thermal-physics.temperature',
   notes: {
-    p1: 't = 77.36 − 273.15；和按两个定点（0 °C ↔ 273.15 K、100 °C ↔ 373.15 K）的直线插值、二分出 77.36 K 对应的摄氏读数核对。',
+    p1: 'p(t) 过 (0, 51.5)、(100, 73)，零点 t = −100×51.5/21.5 = −239.53；和最小二乘直线、再二分 p(t) = 0 核对。73/51.5 = 1.417，稀薄气体 373.12/273.15 = 1.366。',
     p2:
       '集总热接触模型（热流率 G(T₁ − T₂)，G = 0.05 W/K，积分 2000 s）。A 冰、水都在 273.15 K，流进冰的热量积出来是 0，冰一点不化（错）；对照：水在 275.15 K 时流进冰的热量为正。' +
       'B 取 T乙 = 301.7 K，热平衡即温度相等，甲 = 乙、丙 = 乙、丁 = 丙，让甲（C = 3 J/K）、丁（C = 5 J/K）接触，两边温度、热流都不变（对）。' +
       'C 反例：300 K 下 1 mol 理想气体装 0.0224 m³ 和 0.0112 m³，压强 1.11×10⁵ Pa 和 2.23×10⁵ Pa（错）。' +
       'D (18 + 273.15) − (−5 + 273.15) = 23 K（对）。' +
       'E 温度计热容 2 J/K、20 °C，水滴 0.05 g（热容 0.209 J/K）、80 °C，稳定后约 25.7 °C，远离 80 °C（错）；对照：200 g 水时约 79.9 °C。',
-    p3: '各算 T读数 = 273.16 × p/p₃（696.07 K、694.37 K），直线外推到 p₃ = 0：2T(40) − T(80)；和对 (p₃, T读数) 两点做最小二乘直线拟合求截距核对，再与 273.16 × (p/p₃ 的截距) 比对。',
+    p3: 'A 银 581 + 28×72.2 = 2602.6 °C，高 1640.6（对）。B 每度 0.01–200 °C、0 度 581 °C 扫一遍，最好的一种也差约 70 °C（错）。C 三个读数的所有单调配法等价于「读数的次序和熔点的次序一致」，铜 < 银 < 金 和 银 < 金 < 铜 不一致（错）；另随机造 20 万张递增的对照表，没有一张在 40 °C 以内对上。D 只留银、金：每度 5–100 °C、0 度 −500–1000 °C 扫一遍，找得到两个都在 1 °C 以内的；直接解出每度 25.5 °C、0 度 248 °C（对）。对照：扔掉银或扔掉金，每度取正数时都对不上。',
     p4: 't = 32 + 1.8t ⇒ t = −40 °C，T = 233.15 K；和在 [−100, 100] 上二分 t_F(t) − t = 0（t_F 由两个定点 (0, 32)、(100, 212) 插值）再换算核对。',
   },
   compute() {
     // p1（°C）
-    const p1 = agree(kelvinToCelsiusByBisection(77.36), 77.36 - T0, 'p1 液氮沸点的摄氏读数', 1e-9);
+    const am = { t: [0, 100], p: [51.5, 73] };
+    const p1Exact = (-100 * 51.5) / (73 - 51.5);
+    const a1 = interceptLS(am.t, am.p);
+    const b1 = (am.p[1] - a1) / am.t[1];
+    const p1 = agree(bisect((t) => a1 + b1 * t, -1000, 100), p1Exact, 'p1 压强减到零的温度', 1e-9);
+    check(Math.abs(p1 - -240) < 0.6, 'p1 照题面取整填 −240 判对');
+    check(Math.abs(73 / 51.5 - 1.417) < 5e-4 && Math.abs(373.12 / 273.15 - 1.366) < 5e-4, 'p1 解答里的两个比值');
 
     // p2
     // A：冰、水都在 0 °C；冰的热容取 2.1 J/K（1 g），一大杯水取 836 J/K（200 g）
@@ -109,16 +108,42 @@ export const verification: Verification = {
 
     const p2 = chosen([optA, optB, optC, optD, optE]);
 
-    // p3（K）
-    const p3s = [80.0, 40.0];
-    const ps = [203.856, 101.68];
-    const Tread = ps.map((p, i) => (T3 * p) / p3s[i]);
-    const extrap = 2 * Tread[1] - Tread[0]; // p₃ 等距：80 → 40 → 0
-    const ls = interceptLS(p3s, Tread);
-    const ratio0 = interceptLS(p3s, ps.map((p, i) => p / p3s[i]));
-    agree(ls, extrap, 'p3 两种外推', 1e-12);
-    const p3 = agree(T3 * ratio0, extrap, 'p3 锌的凝固点', 1e-12);
-    check(Math.abs(p3 - 692.7) < 0.05, 'p3 四位有效数字是 692.7');
+    // p3：韦奇伍德的三个读数（铜、银、金）和今天的熔点
+    const deg = [27, 28, 32];
+    const melt = [1085, 962, 1064];
+    const his = deg.map((d) => 581 + 72.2 * d);
+    const w3A = his[1] - melt[1] > 1500;
+    let bestB = Infinity;
+    for (let k = 0.01; k <= 200; k += 0.01) bestB = Math.min(bestB, Math.max(...deg.map((d, i) => Math.abs(581 + k * d - melt[i]))));
+    const w3B = bestB < 5;
+    const order = (xs: number[]) => xs.map((_, i) => i).sort((i, j) => xs[i] - xs[j]).join();
+    const consistent = order(deg) === order(melt);
+    // 随机的递增对照表：三个递增的温度配给 27、28、32 度
+    let bestC = Infinity;
+    let seed = 12345;
+    const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+    for (let i = 0; i < 200_000; i++) {
+      const ts = [800 + 500 * rnd(), 800 + 500 * rnd(), 800 + 500 * rnd()].sort((x, y) => x - y);
+      bestC = Math.min(bestC, Math.max(...ts.map((t, j) => Math.abs(t - melt[j]))));
+    }
+    check(bestC > 40, 'p3 C 随机的递增对照表一张也对不上'); // 最好也只能把铜、银放在正中间，差 (1085 − 962)/2 = 61.5
+    const w3C = consistent;
+    // D：只留两种金属，扫一遍每度 k（取正数）和 0 度 z，看最好的一种差多少
+    const bestTwo = (i: number, j: number) => {
+      let best = Infinity;
+      for (let k = 5; k <= 100; k += 0.1) {
+        for (let z = -500; z <= 1000; z += 1) {
+          best = Math.min(best, Math.max(Math.abs(z + k * deg[i] - melt[i]), Math.abs(z + k * deg[j] - melt[j])));
+        }
+      }
+      return best;
+    };
+    const k3 = (melt[2] - melt[1]) / (deg[2] - deg[1]);
+    check(Math.abs(k3 - 25.5) < 1e-12 && melt[1] - 28 * k3 === 248, 'p3 D 每度 25.5 °C、0 度 248 °C');
+    check(bestTwo(0, 1) > 10 && bestTwo(0, 2) > 10, 'p3 解答：扔掉金或扔掉银都不行');
+    const w3D = bestTwo(1, 2) < 1;
+    const p3 = chosen([w3A, w3B, w3C, w3D]);
+    console.log(`  p3：银换算得 ${his[1].toFixed(1)} °C；B 最好的一种误差 ${bestB.toFixed(0)} °C，C 最好的一种 ${bestC.toFixed(1)} °C`);
 
     // p4（K）
     const tF = (t: number) => 32 + ((t - 0) * (212 - 32)) / (100 - 0);
@@ -128,7 +153,7 @@ export const verification: Verification = {
     return {
       p1: { type: 'number', value: p1 },
       p2: { type: 'choice', value: p2 },
-      p3: { type: 'number', value: p3 },
+      p3: { type: 'choice', value: p3 },
       p4: { type: 'number', value: p4 },
     };
   },

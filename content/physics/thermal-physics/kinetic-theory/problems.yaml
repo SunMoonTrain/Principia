@@ -1,34 +1,40 @@
 - id: p1
   tier: easy
   statement: |
-    温度为$500\,\mathrm K$的理想气体，分子的平均平动动能是多少？以$10^{-21}\,\mathrm J$为单位，结果保留三位有效数字。
+    1938 年，天体物理学家埃姆登（Robert Emden）在《自然》上问：冬天为什么要生火？外行说，为了让屋里暖和。学过热力学的人说，为了给屋里的空气补上缺的能量。埃姆登说，两人里有一个错了。
+
+    一间屋子的容积是$50\,\mathrm{m^3}$，门窗有缝，屋里的压强一直是$1.0\times10^5\,\mathrm{Pa}$。生火以后，屋里从$273\,\mathrm K$慢慢升到$293\,\mathrm K$。空气看成理想气体。
+
+    生火以前和升温以后，屋里全部空气分子的平动动能加起来各是多少？以$\mathrm{MJ}$为单位，${1\,\mathrm{MJ}=10^6\,\mathrm J}$，依次填。
   answer:
-    type: number
-    value: 1.5*1.380649e-23*500/1e-21
+    type: tuple
+    value: [7.5, 7.5]
     unit: |
-      $10^{-21}\,\mathrm J$
+      $\mathrm{MJ}$
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      平均平动动能只由温度决定，和是什么气体无关。
+      压强和单位体积里全部分子的平动动能是什么关系？温度升高时，压强变了没有？屋里的分子数呢？
     - |
-      ${\langle\varepsilon_{\mathrm t}\rangle=\frac32\kB T}$，其中${\kB=1.380\,649\times10^{-23}\,\mathrm{J/K}}$。
+      ${p=\frac23\cdot\frac NV\langle\varepsilon_{\mathrm t}\rangle}$，所以平动动能的总和是${N\langle\varepsilon_{\mathrm t}\rangle=\frac32pV}$，里面没有温度。
     - |
-      代入温度，
+      生火以前是
 
       $$
-      \langle\varepsilon_{\mathrm t}\rangle=\frac32\times1.380\,649\times10^{-23}\times500\,\mathrm J\approx1.04\times10^{-20}\,\mathrm J .
+      \frac32pV=\frac32\times1.0\times10^5\times50\,\mathrm J=7.5\times10^6\,\mathrm J .
       $$
 
-      题目以$10^{-21}\,\mathrm J$为单位，填 10.4。
+      升温以后，$p$、$V$都没有变，还是$7.5\,\mathrm{MJ}$。依次填 7.5、7.5。
   solution: |
-    由${\langle\varepsilon_{\mathrm t}\rangle=\frac32\kB T}$，
+    由压强公式，全部分子的平动动能之和是${N\langle\varepsilon_{\mathrm t}\rangle=\frac32pV}$。升温前后$p$、$V$都不变，所以两次都是
 
     $$
-    \langle\varepsilon_{\mathrm t}\rangle=\frac32\times1.380\,649\times10^{-23}\times500\,\mathrm J\approx10.4\times10^{-21}\,\mathrm J .
+    \frac32\times1.0\times10^5\times50\,\mathrm J=7.5\,\mathrm{MJ} .
     $$
 
-    不管是氢气、氧气还是氦气，只要温度是$500\,\mathrm K$，分子的平均平动动能都是这么多。
+    每个分子平均的动能确实大了，变为原来的${\frac{293}{273}\approx1.07}$倍。可是门窗有缝，空气受热胀出去一部分，屋里的分子数变为原来的$\frac{273}{293}$，一多一少正好抵消。
+
+    空气分子还会转动，那一份能量同样和$NT$成正比，也不变。所以埃姆登判外行对：生火是为了暖和，不是为了给屋里的空气添能量。炉子给的能量，有的烘热了墙壁和家具，有的跟着胀出去的空气跑到了屋外。
 
 - id: p2
   tier: easy
@@ -130,43 +136,53 @@
 - id: p4
   tier: medium
   statement: |
-    月球几乎没有大气。它的逃逸速度约$2.37\,\mathrm{km/s}$（见[引力势能与逃逸速度](lesson:physics.newtonian-mechanics.gravitational-potential)第 1 题），氮气的摩尔质量取$28.01\,\mathrm{g/mol}$。
+    十九世纪末，不少人相信火星上有运河。火星留得住水蒸气（$18\,\mathrm{g/mol}$）吗？1898 年，斯托尼（George Johnstone Stoney）拿地球上的氦气当尺子。空气里几乎没有氦，他说是逃走了：快的分子超过[逃逸速度](lesson:physics.newtonian-mechanics.gravitational-potential)（escape velocity），一去不回。
 
-    把氮气看成理想气体，温度是多少开尔文时，氮分子的方均根速率才等于这个逃逸速度？结果保留三位有效数字。
+    照他的想法，留不留得住，只看方均根速率和逃逸速度之比。氦气在地球上的这个比，就算是界线。大气上层的温度，各处都取成一样。
+
+    地球的逃逸速度是$11.2\,\mathrm{km/s}$，火星的是$5.03\,\mathrm{km/s}$，月球的是$2.37\,\mathrm{km/s}$。氦的摩尔质量取$4.00\,\mathrm{g/mol}$。
+
+    摩尔质量超过多少的气体，火星才留得住？月球呢？以$\mathrm{g/mol}$为单位依次填，保留三位有效数字。
   answer:
-    type: number
-    value: 28.01e-3*2370^2/(3*6.02214076e23*1.380649e-23)
+    type: tuple
+    value: [4.00*(11.2/5.03)^2, 4.00*(11.2/2.37)^2]
     unit: |
-      $\mathrm K$
+      $\mathrm{g/mol}$
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      方均根速率和温度、摩尔质量是什么关系？反过来解出温度。
+      温度相同时，方均根速率和摩尔质量是什么关系？逃逸速度小一些的星球，分子要慢到多少才算一样安全？
     - |
-      由${v_{\mathrm{rms}}=\sqrt{\frac{3RT}M}}$，得${T=\frac{Mv_{\mathrm{rms}}^2}{3R}}$。$v_{\mathrm{rms}}$取逃逸速度，换成$\mathrm{m/s}$。
+      ${v_{\mathrm{rms}}=\sqrt{\frac{3RT}M}}$，温度相同时它和$\frac1{\sqrt M}$成正比。在界线上，方均根速率和逃逸速度之比处处相同，所以$M$和逃逸速度的平方成反比。
     - |
-      代入数，
+      火星的界线是
 
       $$
-      T=\frac{28.01\times10^{-3}\times(2.37\times10^3)^2}{3\times8.314}\,\mathrm K\approx6.31\times10^3\,\mathrm K .
+      4.00\times\Bigl(\frac{11.2}{5.03}\Bigr)^2\,\mathrm{g/mol}\approx19.8\,\mathrm{g/mol} .
       $$
 
-      填 6310。它远高于月面白天的约$390\,\mathrm K$。
+      月球的界线是
+
+      $$
+      4.00\times\Bigl(\frac{11.2}{2.37}\Bigr)^2\,\mathrm{g/mol}\approx89.3\,\mathrm{g/mol} .
+      $$
+
+      依次填 19.8、89.3。水蒸气是 18，在火星的界线以下，照这个算法留不住。
   solution: |
-    由${v_{\mathrm{rms}}=\sqrt{\frac{3RT}M}}$，
+    把逃逸速度记作$v_{\mathrm e}$。温度相同时，$v_{\mathrm{rms}}$和$\frac1{\sqrt M}$成正比。界线上$\frac{v_{\mathrm{rms}}}{v_{\mathrm e}}$处处相同，所以${Mv_{\mathrm e}^2}$处处相同：
 
     $$
-    T=\frac{Mv_{\mathrm{rms}}^2}{3R}=\frac{28.01\times10^{-3}\times(2.37\times10^3)^2}{3\times8.314}\,\mathrm K\approx6.31\times10^3\,\mathrm K .
+    \begin{aligned}
+    M_{\text{火星}}&=4.00\times\Bigl(\frac{11.2}{5.03}\Bigr)^2\,\mathrm{g/mol}\approx19.8\,\mathrm{g/mol} ,\\
+    M_{\text{月球}}&=4.00\times\Bigl(\frac{11.2}{2.37}\Bigr)^2\,\mathrm{g/mol}\approx89.3\,\mathrm{g/mol} .
+    \end{aligned}
     $$
 
-    月面白天只有约$390\,\mathrm K$，差得远。这时几种分子的方均根速率都比逃逸速度小：
+    水蒸气是 18，在火星的界线以下。照这个算法，火星上的水早该逃光了，哪来的运河。月球上，氮气（28）、氧气（32）、二氧化碳（44）都留不住，所以它几乎没有大气。
 
-    - 氧约$0.55\,\mathrm{km/s}$，氮约$0.59\,\mathrm{km/s}$。
-    - 氦约$1.56\,\mathrm{km/s}$，氢约$2.20\,\mathrm{km/s}$。
+    火星留得住二氧化碳。斯托尼就推断，火星两极的白冠不是水冰，是冻住的二氧化碳。一百多年后来看，他说中了一半：火星的大气几乎全是二氧化碳，冬天确实冻在两极，可是底下还有很厚的水冰。
 
-    那么大气为什么还是没有了？因为分子的速率各不相同（见[麦克斯韦速率分布](lesson:physics.thermal-physics.maxwell-speed-distribution)）。氢、氦里比逃逸速度还快的分子不在少数，分别约占 32% 和 7%。氧、氮要达到方均根速率的 4 倍以上，只有极少数。
-
-    这些快的分子飞到大气的最外层，又没撞上别的分子，就一去不回。几十亿年里一点点地漏，月球即使有过大气，也早漏光了。分子越轻，漏得越快。
+    这条界线很粗。氦漏得有多快，当时就有人和他争。漏掉多少，要看比逃逸速度还快的分子占多少（见[麦克斯韦速率分布](lesson:physics.thermal-physics.maxwell-speed-distribution)），也要看上层有多热、漏了多少年。
 
 - id: p5
   tier: hard

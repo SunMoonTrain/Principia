@@ -1,9 +1,9 @@
 // 独立验算 physics.thermal-physics.ideal-gas-law 的 p1–p4（简单题、中等题）。
 // 题面没给 R，按 CODATA 取精确值 R = N_A·k_B（N_A = 6.022 140 76×10^23 /mol，k_B = 1.380 649×10^-23 J/K，都是定义值）。
-// 两套算法：一是讲解里的 pV = nRT 直接解出；二是换一条路——p1 先数分子 N = pV/(k_B T) 再除以 N_A；
+// 两套算法：一是讲解里的 pV = nRT 直接解出；二是换一条路——p1 拿玻意耳原表里那一行的总压强核对，再二分；
 // p3 不用 1/T1 − 1/T2 的闭式，而是让温度一小步一小步升高、每步算出溢出球外的空气（对 dm/dT 做辛普森积分），
-// 再和「先后两个状态的质量直接相减」核对；p4 不用闭式，而是模拟细管里的气体从压强高的一边慢慢流到低的一边
-// （每步流过的物质的量正比于压强差），直到压强不再变化，再和「总物质的量守恒、二分出终压」核对。
+// 再和「先后两个状态的质量直接相减」核对；p4 不用 pV/T 的闭式，而是先由
+// 地面上的半瓶空气数出分子数，再二分出「在高空的温度下，这些分子装满整瓶时压强多大」。
 // 单独运行：npx tsx tools/verify/physics.thermal-physics.ideal-gas-law.ts
 
 import { fileURLToPath } from 'node:url';
@@ -16,8 +16,6 @@ const R = NA * kB; // J/(mol·K)
 
 /** 理想气体的压强：n mol、体积 V（m³）、温度 T（K）。 */
 const pressure = (n: number, V: number, T: number): number => (n * R * T) / V;
-/** 物质的量。 */
-const moles = (p: number, V: number, T: number): number => (p * V) / (R * T);
 /** 分子数。 */
 const molecules = (p: number, V: number, T: number): number => (p * V) / (kB * T);
 /** 密度（kg/m³），M 是摩尔质量（kg/mol）。 */
@@ -34,17 +32,15 @@ function simpson(f: (x: number) => number, a: number, b: number, n = 2000): numb
 export const verification: Verification = {
   lesson: 'physics.thermal-physics.ideal-gas-law',
   notes: {
-    p1: 'n = pV/(RT)，V = 2.50×10⁻³ m³、p = 2.00×10⁵ Pa、T = 300 K，R 取 CODATA 精确值 N_A·k_B（题面没给 R）；和「先数分子 N = pV/(k_B T)、再除以 N_A」核对。得 0.200454…（取 R = 8.31 时是 0.20056，三位有效数字会写成 0.201，看容差收不收）。',
+    p1: '48 格 → 16 格，等温，压强变为 3 倍：x + 58.125 = 3x，x = 29.0625 英寸；和二分 x·48 = (x + 58.125)·16 核对；和玻意耳气压计上的 29 1/8 英寸相差 0.2%。',
     p2: 'A 取 1 mol、0.01 m³、300 K，体积变成 1/4、温度变成 600 K，压强之比 8（对）；B 各 1 g 的氢（2.016 g/mol）和氧（31.998 g/mol）在 300 K、10⁵ Pa 下体积之比 15.9，不等（错）；C 300 K、10⁵ Pa 下 2 L 氦和 1 L 氮的分子数之比 2，和气体种类无关（对）；D 300 K 下同一份气体压强加倍，密度也加倍，是正比不是反比（错）；E 1 mol 在 300 K、400 K 的两条等温线，在 V 从 10⁻⁶ 到 10³ m³ 的 20 万个点上压强差都大于 0，且等于 R·100/V，不相交（对）。',
     p3: '质量差 Δm = pVM/R·(1/280 − 1/350)，p = 1.0×10⁵ Pa、V = 2200 m³、M = 0.029 kg/mol，R 取 CODATA 精确值；和两条路核对：先后两个状态的质量直接相减，以及温度从 280 K 升到 350 K 时对 −dm/dT = pVM/(RT²) 做辛普森积分（球囊开口、压强不变，每升一点温度就有一点空气溢出）。得 548.098 kg（取 R = 8.31 得 548.39，也写成 548）。',
-    p4: '终态两边压强相同、总物质的量守恒：p = (p_A V_A/T_A + p_B V_B/T_B)/(V_A/T_A + V_B/T_B) = 3300/17 kPa；和两条路核对：二分出使两边物质的量之和等于开始时的 p，以及模拟细管里每步流过正比于压强差的一点气体、直到压强差小于 10⁻⁶ Pa（约 5500 步）。',
+    p4: '同一份空气 pV/T 不变：p₁ = 76.0·(1/2)·(263.65/300.95) = 33.29 厘米；和「先数半瓶空气的分子 N = pV/(k_B T)、再二分装满整瓶时的压强」核对。漏掉温度得 38.0，换算取 273 也是 33.3。他记下的 32.88 厘米相差 1.2%。解答里的高度按 H = 8.3 km 的指数大气：38.0 厘米约 5.8 km，33.3 厘米约 6.8 km。',
   },
   compute() {
-    // p1（mol）
-    const p1Gas = { p: 2.0e5, V: 2.5e-3, T: 300 };
-    const p1 = agree(molecules(p1Gas.p, p1Gas.V, p1Gas.T) / NA, moles(p1Gas.p, p1Gas.V, p1Gas.T), 'p1 物质的量', 1e-12);
-    const p1Rough = (p1Gas.p * p1Gas.V) / (8.31 * p1Gas.T);
-    console.log(`  p1：R 取精确值得 ${p1.toPrecision(6)} mol，取 8.31 得 ${p1Rough.toPrecision(6)} mol，取 8.314 得 ${((p1Gas.p * p1Gas.V) / (8.314 * p1Gas.T)).toPrecision(6)} mol`);
+    // p1（英寸水银柱）
+    const p1 = agree(bisect((x) => x * 48 - (x + 58.125) * 16, 1, 100), 58.125 / 2, 'p1 大气压', 1e-10);
+    check(Math.abs(p1 - 29.125) / 29.125 < 5e-3, 'p1 和玻意耳量的 29 1/8 英寸合得上');
 
     // p2
     // A：一定质量的气体，体积变成 1/4，热力学温度变成 2 倍
@@ -89,32 +85,29 @@ export const verification: Verification = {
     const p3 = agree(integral3, closed3, 'p3 质量差（逐步加热积分）', 1e-10);
     console.log(`  p3：R 取精确值得 ${p3.toPrecision(6)} kg，取 8.31 得 ${(((p3p * V3 * M3) / 8.31) * (1 / 1400)).toPrecision(6)} kg`);
 
-    // p4（kPa）
-    const A = { V: 2.0e-3, p: 3.0e5, T: 300 };
-    const B = { V: 3.0e-3, p: 1.0e5, T: 400 };
-    const nTotal = moles(A.p, A.V, A.T) + moles(B.p, B.V, B.T);
-    const closed4 = (A.p * A.V / A.T + B.p * B.V / B.T) / (A.V / A.T + B.V / B.T);
-    const bisected4 = bisect((p) => moles(p, A.V, A.T) + moles(p, B.V, B.T) - nTotal, 1e4, 1e6);
-    agree(bisected4, closed4, 'p4 终压（二分）', 1e-12);
-    // 模拟：每步从高压一侧流过 dn = k·(pA − pB) 到低压一侧
-    let nA = moles(A.p, A.V, A.T);
-    let nB = moles(B.p, B.V, B.T);
-    const k = 2e-9; // mol/Pa，每步
-    let pa = pressure(nA, A.V, A.T);
-    let pb = pressure(nB, B.V, B.T);
-    let iter = 0;
-    while (Math.abs(pa - pb) > 1e-6 && iter < 1e6) {
-      const dn = k * (pa - pb);
-      nA -= dn;
-      nB += dn;
-      pa = pressure(nA, A.V, A.T);
-      pb = pressure(nB, B.V, B.T);
-      iter++;
-    }
-    check(iter < 1e6, 'p4 模拟在 10⁶ 步内停下');
-    check(Math.abs(nA + nB - nTotal) < 1e-12 * nTotal, 'p4 模拟中总物质的量守恒');
-    const p4 = agree(pa, closed4, 'p4 终压（模拟流动）', 1e-10) / 1000;
-    console.log(`  p4：终压 ${p4.toPrecision(8)} kPa（3300/17 = ${(3300 / 17).toPrecision(8)}），模拟 ${iter} 步；A 里剩 ${(nA / nTotal * 100).toFixed(2)}% 的气体`);
+    // p4（厘米水银柱）：塞瓶子的地方的气压
+    const cmHg = 1333.22; // Pa
+    const [tHigh, tLow] = [273.15 - 9.5, 273.15 + 27.8];
+    const closed4 = 76.0 * 0.5 * (tHigh / tLow);
+    const N4 = molecules(76.0 * cmHg, 0.5, tLow); // 瓶子容积取 1 m³，地面上空气占一半
+    const p4 = agree(bisect((p) => molecules(p * cmHg, 1, tHigh) / N4 - 1, 1, 76), closed4, 'p4 塞瓶子处的气压', 1e-9);
+    check(Math.abs(p4 - 33.3) < 5e-3 * p4 && Math.abs(38.0 - p4) > 1, 'p4 填 33.3 判对，漏掉温度判错');
+    check(Math.abs(p4 / 32.88 - 1) < 0.015, 'p4 和盖-吕萨克记下的 32.88 厘米差约百分之一');
+    const H4 = (R * ((tHigh + tLow) / 2)) / (0.029 * 9.8) / 1000; // km
+    check(Math.abs(H4 - 8.3) < 0.05, 'p4 解答里的 H');
+    check(Math.abs(8.3 * Math.log(2) - 5.8) < 0.05 && Math.abs(8.3 * Math.log(76 / 33.3) - 6.8) < 0.05, 'p4 解答里的两个高度');
+
+    // p8（没有标准答案，核对解答里的数）
+    const abs8 = (187 * 283) / 295;
+    check(Math.abs(abs8 - 101 - 78.4) < 0.05 && Math.abs((86 - (abs8 - 101)) / 86 - 0.088) < 5e-4, 'p8（1）');
+    check(Math.abs(1 - 283 / 295 - 0.041) < 5e-4 && Math.abs(283 / 0.85 - 333) < 0.5, 'p8（2）错法');
+    check(Math.abs((283 * 187) / (86 * 0.85 + 101) - 304) < 0.5, 'p8（2）正确的算法');
+    // 维基百科转载的韦尔斯报告：11 只球、两只表的读数（psi），赛前 12.5 psi
+    const g1 = [11.5, 10.85, 11.15, 10.7, 11.1, 11.6, 11.85, 11.1, 10.95, 10.5, 10.9];
+    const g2 = [11.8, 11.2, 11.5, 11.0, 11.45, 11.95, 12.3, 11.55, 11.35, 10.9, 11.35];
+    const drop = (g: number[]) => (12.5 - g.reduce((s, x) => s + x, 0) / g.length) * 6.894757;
+    console.log(`  p8：两只表的平均数分别低 ${drop(g2).toFixed(1)}、${drop(g1).toFixed(1)} kPa，按（1）该低 ${(187 - abs8).toFixed(1)} kPa`);
+    check(Math.round(drop(g2)) === 7 && Math.round(drop(g1)) === 10, 'p8（4）两只表的平均数');
 
     return {
       p1: { type: 'number', value: p1 },

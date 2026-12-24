@@ -40,14 +40,40 @@ function talbot(F: (s: C) => C, t: number, M = 32): number {
 export const verification: Verification = {
   lesson: 'math.ode.laplace-transform',
   notes: {
-    p1: '按定义对 e^{−5t}e^{2t} 在 [0, 40/3] 上分段辛普森求积（再往后的部分小于 e^{−40}）。',
-    p2: '按定义对 e^{−2t}t² 分段求积。',
+    p1:
+      '按定义对 e^{−0.05t}·10e^{−t/60} 分段辛普森求积。另外把 1000 年切成每段 0.01 年，各段的付款按段中点折现再相加，相差小于 0.01。' +
+      '再用 L = 20 核对题面说的「正好值 100」。',
+    p2:
+      '在 s = 10³、10⁶、10⁹、10¹² 处算每个选项，看是否趋于 0；不趋于 0 的选中。没选中的三个，找出原函数，' +
+      '按定义做数值积分，核对它们真的是变换（不能断定错）。',
     p3: '按定义对 e^{−2t}e^{−t}cos 2t 分段求积。',
     p4: '对 F(s) = 2/(s + 3)³ 用固定塔尔博特法（M = 32）做数值逆变换，求 t = 1 处的值；另用 M = 24 核对，两次相差小于 1e−9。',
   },
   compute() {
-    const p1 = laplace((t) => Math.exp(2 * t), 5, 3);
-    const p2 = laplace((t) => t * t, 2, 1.5);
+    const annuity = (L: number): number => laplace((t) => 10 * Math.exp(-t / L), 0.05, 0.05 + 1 / L);
+    const p1 = annuity(60);
+    let sum = 0;
+    for (let i = 0; i < 100_000; i++) sum += 0.01 * 10 * Math.exp(-(i + 0.5) * 0.01 * (0.05 + 1 / 60));
+    if (Math.abs(sum - p1) > 0.01) throw new Error('p1：逐段相加和积分对不上');
+    if (Math.abs(annuity(20) - 100) > 1e-6) throw new Error('p1：L = 20 时不是 100');
+
+    // p2
+    const answers: ((s: number) => number)[] = [
+      (s) => 1 / (s * (s + 1)),
+      (s) => s / (s + 1),
+      (s) => (2 * s + 3) / (s * s + 1),
+      (s) => 1 / (s - 100),
+      (s) => 1 / s + 0.001,
+    ];
+    const p2 = answers.flatMap((F, i) => ([1e3, 1e6, 1e9, 1e12].every((s) => Math.abs(F(s)) > 5e-4 && Math.abs(F(1e12)) > 5e-4) ? [i + 1] : []));
+    const originals: [number, (t: number) => number, number, number][] = [
+      [0, (t) => 1 - Math.exp(-t), 2, 2],
+      [2, (t) => 2 * Math.cos(t) + 3 * Math.sin(t), 2, 2],
+      [3, (t) => Math.exp(100 * t), 103, 3],
+    ];
+    for (const [i, f, s, decay] of originals) {
+      if (p2.includes(i + 1) || Math.abs(laplace(f, s, decay) - answers[i](s)) > 1e-7) throw new Error(`p2：选项 ${i + 1} 和找到的原函数对不上`);
+    }
     const p3 = laplace((t) => Math.exp(-t) * Math.cos(2 * t), 2, 3);
     const F = (s: C): C => {
       const w: C = [s[0] + 3, s[1]];
@@ -57,7 +83,7 @@ export const verification: Verification = {
     if (Math.abs(talbot(F, 1, 24) - p4) > 1e-9) throw new Error('p4：两种 M 的反演结果对不上');
     return {
       p1: { type: 'number', value: p1 },
-      p2: { type: 'number', value: p2 },
+      p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: p3 },
       p4: { type: 'number', value: p4 },
     };

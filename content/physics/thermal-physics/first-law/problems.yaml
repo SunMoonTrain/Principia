@@ -1,27 +1,55 @@
 - id: p1
   tier: easy
   statement: |
-    一定量的气体从外界吸收了$360\,\mathrm J$的热量，同时外界对它做了$170\,\mathrm J$的功。气体的内能增加了多少？
+    1842 年，德国医生迈尔（Julius Robert Mayer）公布了 1 卡热合多少功。这个数不是他做实验量的，是由空气的几个现成的数算出来的。取$1\,\mathrm g$、$0\,^\circ\mathrm C$的空气，让它升温$1\,\mathrm K$：
+
+    - 体积不变时，要吸热$0.188\,\mathrm{cal}$。
+    - 压强不变时，要吸热$0.267\,\mathrm{cal}$。
+
+    大气压是$1.013\times10^5\,\mathrm{Pa}$，升温以前，这些空气占$773\,\mathrm{cm^3}$。压强不变时，升温 1 度就胀大这个体积的$\frac1{273}$。空气看成理想气体。
+
+    由这些数，1 卡合多少焦？结果保留三位有效数字。今天的值是$4.184\,\mathrm J$。算完再想想，差的这些，是推理有漏洞，还是用的数不准？
   answer:
     type: number
-    value: 360 + 170
+    value: 1.013e5*773e-6/273/(0.267-0.188)
     unit: |
       $\mathrm J$
+  tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      热力学第一定律${Q=\Delta U+W}$里的$W$是气体对外做的功。外界对气体做了$170\,\mathrm J$的功，$W$是多少？
+      两次升温同样多，内能的增加一样吗？压强不变时多吸的那些热，到哪里去了？
     - |
-      ${W=-170\,\mathrm J}$，所以${\Delta U=Q-W}$。
+      理想气体的内能只和温度有关，所以两次的$\Delta U$相同。由${Q=\Delta U+W}$，两次吸的热之差，就是推开大气做的功。这份功又可以由压强和胀大的体积算出焦数。
     - |
-      ${\Delta U=360\,\mathrm J-(-170\,\mathrm J)=530\,\mathrm J}$，填 530。
+      空气胀大$\frac{773}{273}\,\mathrm{cm^3}$，推开大气做的功是
+
+      $$
+      W=1.013\times10^5\times\frac{7.73\times10^{-4}}{273}\,\mathrm J\approx0.287\,\mathrm J .
+      $$
+
+      多吸的热是${0.267\,\mathrm{cal}-0.188\,\mathrm{cal}=0.079\,\mathrm{cal}}$，它全部变成了这份功。所以 1 卡合${\frac{0.287}{0.079}\,\mathrm J\approx3.63\,\mathrm J}$，填 3.63。
+
+      推理没有漏洞，是当时这两个热量的数不准。
   solution: |
-    按本领域的约定，$W$是气体对外做的功。外界对气体做功$170\,\mathrm J$，就是${W=-170\,\mathrm J}$。由${Q=\Delta U+W}$，
+    理想气体的内能只和温度有关，两次都升温$1\,\mathrm K$，$\Delta U$相同。体积不变时不做功，${\Delta U=0.188\,\mathrm{cal}}$。压强不变时，${Q=\Delta U+W}$，所以推开大气的功是
 
     $$
-    \Delta U=Q-W=360\,\mathrm J+170\,\mathrm J=530\,\mathrm J .
+    W=0.267\,\mathrm{cal}-0.188\,\mathrm{cal}=0.079\,\mathrm{cal} .
     $$
 
-    吸热和外界做功都使内能增加，两份加起来。用高中课本的${\Delta U=Q+W}$算，那里的$W$是外界做的功，取$170\,\mathrm J$，结果相同。
+    同一份功，也可以由压强乘胀大的体积来算：
+
+    $$
+    W=1.013\times10^5\times\frac{7.73\times10^{-4}}{273}\,\mathrm J\approx0.287\,\mathrm J .
+    $$
+
+    所以 1 卡合${\frac{0.287}{0.079}\,\mathrm J\approx3.63\,\mathrm J}$。
+
+    比今天的值小了一成多。推理没有漏洞，是当时这两个热量的数不准。$0.267$是别人量的，$0.188$是拿它除以当时测得的比值$1.421$得来的。今天的值约是$0.240\,\mathrm{cal}$和$0.172\,\mathrm{cal}$，换上它们再算一遍，就得到约$4.2\,\mathrm J$。
+
+    迈尔公布时是拿下落的重物说的：水热 1 度要的热，抵得上同样重的东西从约 365 米高处落下。照今天的数，这个高度是 427 米（见[内能与热量](lesson:physics.thermal-physics.internal-energy)第 1 题）。
+
+    热和功可以互相折算，这时还没有多少人相信。焦耳的叶轮实验，是几年以后的事。
 
 - id: p2
   tier: easy
