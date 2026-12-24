@@ -305,7 +305,6 @@ glossary:
       设$p$是素数，整数$a$不是$p$的倍数，则$a^{p-1}\equiv1\pmod p$；它是欧拉定理在模为素数时的情形。
     definedIn: math.abstract-algebra.cosets-lagrange
     anchor: thm-fermat
-
   - id: math.abstract-algebra.homomorphism
     zh: |
       群同态
@@ -551,3 +550,120 @@ glossary:
       群同态$\varphi:G\to H$的核$K$正规，${aK\mapsto\varphi(a)}$是良定义的、$G/K$到像$\im\varphi$的同构。也叫第一同构定理。
     definedIn: math.abstract-algebra.isomorphism-theorems
     anchor: thm-first-isomorphism
+  - id: math.abstract-algebra.cauchy-theorem
+    zh: |
+      柯西定理
+    en: |
+      Cauchy's theorem
+    brief: |
+      素数$p$整除有限群$G$的元素个数时，$G$有阶为$p$的元素。$p$换成合数不一定对。
+    definedIn: math.abstract-algebra.sylow
+    anchor: thm-cauchy
+  - id: math.abstract-algebra.normalizer
+    zh: |
+      正规化子
+    en: |
+      normalizer
+    brief: |
+      群$G$的子群$H$的正规化子$N_G(H)=\{g\in G:gHg^{-1}=H\}$是子群，$H$在它里面正规；$H$整体不变即可，元素可以互换。
+    definedIn: math.abstract-algebra.sylow
+    anchor: def-normalizer
+  - id: math.abstract-algebra.sylow-subgroup
+    zh: |
+      西罗子群
+    en: |
+      Sylow subgroup
+    brief: |
+      设$p$是素数，$G$是有限群，$p^a$是整除$|G|$的$p$的最高次幂。$G$的$p^a$个元素的子群叫西罗$p$子群。
+    definedIn: math.abstract-algebra.sylow
+    anchor: def-sylow-subgroup
+  - id: math.abstract-algebra.sylow-theorems
+    zh: |
+      西罗定理
+    en: |
+      Sylow theorems
+    brief: |
+      有限群$G$对每个素数$p$都有西罗$p$子群，它们两两共轭。个数除以$p$余$1$，并且整除其中任何一个的指数。
+    definedIn: math.abstract-algebra.sylow
+    anchor: thm-sylow-theorems
+  - id: math.abstract-algebra.ring
+    zh: |
+      环
+    en: |
+      ring
+    brief: |
+      能加、减、乘的集合：对加法是阿贝尔群，乘法满足结合律、有$1$，两条分配律成立。这里不要求乘法交换。如$\Z$。
+    definedIn: math.abstract-algebra.rings
+    anchor: def-ring
+  - id: math.abstract-algebra.commutative-ring
+    zh: |
+      交换环
+    en: |
+      commutative ring
+    brief: |
+      乘法交换的环，即任意两个元素$a$、$b$都满足$ab=ba$，如$\Z$、$\Z_n$；实数的二阶矩阵组成的环不是。
+    definedIn: math.abstract-algebra.rings
+    anchor: def-commutative-ring
+  - id: math.abstract-algebra.zero-ring
+    zh: |
+      零环
+    en: |
+      zero ring
+    brief: |
+      只有一个元素的环，如$\Z_1$；一个环是零环，当且仅当它的$1=0$。
+    definedIn: math.abstract-algebra.rings
+    anchor: def-zero-ring
+  - id: math.abstract-algebra.subring
+    zh: |
+      子环
+    en: |
+      subring
+    brief: |
+      环$R$的子集，含有$R$的$1$，并且其中任意两个元素的差、积仍在其中；它沿用$R$的运算自己也是环。
+    definedIn: math.abstract-algebra.rings
+    anchor: def-subring
+  - id: math.abstract-algebra.unit
+    zh: |
+      可逆元
+    en: |
+      unit
+    brief: |
+      环里有乘法逆元的元素$a$，即有$b$使$ab=ba=1$，也叫单位；如$\Z$里的$1$和$-1$。它和单位元$1$不是一回事。
+    definedIn: math.abstract-algebra.rings
+    anchor: def-unit
+  - id: math.abstract-algebra.zero-divisor
+    zh: |
+      零因子
+    en: |
+      zero divisor
+    brief: |
+      环里的非零元素$a$，有非零的$b$使$ab=0$或$ba=0$。这里$0$不算零因子。可逆元都不是零因子。
+    definedIn: math.abstract-algebra.rings
+    anchor: def-zero-divisor
+  - id: math.abstract-algebra.direct-product
+    zh: |
+      直积
+    en: |
+      direct product
+    brief: |
+      群$G$、$H$的直积$G\times H$由全体有序对$(g,h)$组成，逐个分量相乘：$(g,h)(g',h')=(gg',hh')$。多个群照样规定。
+    definedIn: math.abstract-algebra.direct-products
+    anchor: def-direct-product
+  - id: math.abstract-algebra.internal-direct-product
+    zh: |
+      内直积
+    en: |
+      internal direct product
+    brief: |
+      $H$、$K$都是$G$的正规子群，只共用单位元，并且$G$的每个元素都写得成$hk$时，说$G$是它们的内直积；这时$G\cong H\times K$。
+    definedIn: math.abstract-algebra.direct-products
+    anchor: def-internal-product
+  - id: math.abstract-algebra.chinese-remainder-theorem
+    zh: |
+      中国剩余定理
+    en: |
+      Chinese remainder theorem
+    brief: |
+      正整数$n_1,\dots,n_k$两两互素、积是$N$时，$\Z_N\cong\Z_{n_1}\times\dots\times\Z_{n_k}$；除以各$n_i$的余数任意给，模$N$恰有一类整数符合。
+    definedIn: math.abstract-algebra.direct-products
+    anchor: thm-crt
