@@ -57,4 +57,122 @@ macros:
     \operatorname{Sym}
   \SL: |
     \mathrm{SL}
-glossary: []
+  \dd: |
+    \mathop{}\!\mathrm{d}
+  \dv: |
+    \frac{\mathrm{d} #1}{\mathrm{d} #2}
+  \pdv: |
+    \frac{\partial #1}{\partial #2}
+  \Re: |
+    \operatorname{Re}
+  \Im: |
+    \operatorname{Im}
+glossary:
+  - id: math.representation-theory.representation
+    zh: |
+      表示
+    en: |
+      representation
+    brief: |
+      群$G$到$\GL(V)$的同态$\rho$：每个元素配一个可逆线性算子，且$\rho(gh)=\rho(g)\rho(h)$。$V$是非零的有限维复向量空间。
+    definedIn: math.representation-theory.representations
+    anchor: def-representation
+  - id: math.representation-theory.trivial-representation
+    zh: |
+      平凡表示
+    en: |
+      trivial representation
+    brief: |
+      把群的每个元素都配上数$1$的一维表示，记作$\mathbf1$。
+    definedIn: math.representation-theory.representations
+    anchor: def-trivial-representation
+  - id: math.representation-theory.permutation-representation
+    zh: |
+      置换表示
+    en: |
+      permutation representation
+    brief: |
+      群$G$作用在非空有限集$X$上时，以$X$的元素编号一组基$\vb e_x$，规定$g\,\vb e_x=\vb e_{g\cdot x}$得到的表示。
+    definedIn: math.representation-theory.representations
+    anchor: def-permutation-representation
+  - id: math.representation-theory.quaternion-group
+    zh: |
+      四元数群
+    en: |
+      quaternion group
+    brief: |
+      八个元素$\pm1,\pm\mathbf i,\pm\mathbf j,\pm\mathbf k$组成的群$Q_8$，$\mathbf i^2=\mathbf j^2=\mathbf k^2=\mathbf i\mathbf j\mathbf k=-1$。
+    definedIn: math.representation-theory.representations
+    anchor: def-quaternion-group
+  - id: math.representation-theory.faithful-representation
+    zh: |
+      忠实表示
+    en: |
+      faithful representation
+    brief: |
+      不同的群元素总对应不同矩阵的表示，也就是只有单位元被送到单位矩阵。
+    definedIn: math.representation-theory.representations
+    anchor: def-faithful
+  - id: math.representation-theory.equivalent-representations
+    zh: |
+      等价
+    en: |
+      equivalent
+    brief: |
+      同一个群的两个同维表示，有一个可逆矩阵$P$对所有元素$g$同时满足$\rho'(g)=P^{-1}\rho(g)P$，就说它们等价，记作$V\cong V'$。
+    definedIn: math.representation-theory.representations
+    anchor: def-equivalent-representations
+  - id: math.representation-theory.matrix-lie-group
+    zh: |
+      矩阵李群
+    en: |
+      matrix Lie group
+    brief: |
+      $n$阶可逆复矩阵组成的群，里面的一列矩阵逐个元素收敛到可逆矩阵时，极限也在群里；如平面上的全体转动。
+    definedIn: math.representation-theory.matrix-lie-groups
+    anchor: def-matrix-lie-group
+  - id: math.representation-theory.orthogonal-group
+    zh: |
+      正交群
+    en: |
+      orthogonal group
+    brief: |
+      $n$阶实正交矩阵对乘法组成的群，记作$\mathrm O(n)$；其中行列式为$1$的组成特殊正交群$\SO(n)$。
+    definedIn: math.representation-theory.matrix-lie-groups
+    anchor: def-classical-groups
+  - id: math.representation-theory.unitary-group
+    zh: |
+      酉群
+    en: |
+      unitary group
+    brief: |
+      $n$阶酉矩阵对乘法组成的群，记作$\mathrm U(n)$；其中行列式为$1$的组成特殊酉群$\SU(n)$。
+    definedIn: math.representation-theory.matrix-lie-groups
+    anchor: def-classical-groups
+  - id: math.representation-theory.special-linear-group
+    zh: |
+      特殊线性群
+    en: |
+      special linear group
+    brief: |
+      行列式为$1$的$n$阶矩阵对乘法组成的群；元素取实数记作$\SL(n,\R)$，取复数记作$\SL(n,\C)$。
+    definedIn: math.representation-theory.matrix-lie-groups
+    anchor: def-classical-groups
+  - id: math.representation-theory.compact-group
+    zh: |
+      紧群
+    en: |
+      compact group
+    brief: |
+      把矩阵的元素排成一列、看成$\R^N$的点时，紧致的矩阵李群，也就是有界并且是闭集；如$\SO(n)$、$\SU(n)$。
+    definedIn: math.representation-theory.matrix-lie-groups
+    anchor: def-compact-group
+  - id: math.representation-theory.identity-component
+    zh: |
+      单位元分支
+    en: |
+      identity component
+    brief: |
+      矩阵李群里能用群里的道路和单位元连起来的元素全体，是正规子群；$\mathrm O(n)$的单位元分支是$\SO(n)$。
+    definedIn: math.representation-theory.matrix-lie-groups
+    anchor: def-identity-component

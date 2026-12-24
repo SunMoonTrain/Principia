@@ -210,7 +210,7 @@
       $$
       每个元素又是自己的逆，所以一个元素乘另一个的逆，仍在$V$里。由[子群判别](lesson:math.abstract-algebra.subgroups#thm-subgroup-test)，$V$是子群。
 
-      由$S_n$共轭类的定理，这三个元素正是轮换型为$2,2$的那一整类。所以$V$是共轭类的并，${gVg^{-1}\subseteq V}$。由[正规子群的判别](lesson:math.abstract-algebra.normal-subgroups#thm-normal-criterion)，$V$正规。12 个元素的那个，正是[置换的奇偶性](lesson:math.abstract-algebra.permutation-parity)里的:term[交错群]{id="math.abstract-algebra.alternating-group"}（alternating group）$A_4$，这里不证。
+      由$S_n$共轭类的定理，这三个元素正是轮换型为$2,2$的那一整类。所以$V$是共轭类的并，${gVg^{-1}\subseteq V}$。由[正规子群的判别](lesson:math.abstract-algebra.normal-subgroups#thm-normal-criterion)，$V$正规。12 个元素的那个，正是[置换的奇偶性](lesson:math.abstract-algebra.permutation-parity)里的:term[交错群]{id="math.abstract-algebra.alternating-group"}（alternating group）$A_4$，证明见[西罗定理](lesson:math.abstract-algebra.sylow#thm-a4-no-six)。
   reference: |
     （1）$gxg^{-1}\in gNg^{-1}=N$，故$\operatorname{Cl}(x)\subseteq N$，$N=\bigcup_{x\in N}\operatorname{Cl}(x)$。
 
