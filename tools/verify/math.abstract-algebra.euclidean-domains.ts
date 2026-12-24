@@ -6,9 +6,11 @@
 //   A：|b| 有 k 位，则 |b| ≥ 2^(k-1)，取 |r| ≤ |b|/2 < 2^(k-1)，r 不到 k 位。
 //   B：取 |r| < |b|，r 有正、负两种取法（差一个 |b|）；万一取到 5，换成 5 − |b|，它的绝对值小于 |b|，也不是 5。
 //      b = 5 时除数的大小是 1000，更不成问题。
-// p2 逐个数格点，得真的点数，再和表比，恰有一个对不上。
+// p2 两种办法：一是把 r ≤ 60 的点数逐个数出来，看除以 4 的余数只有哪几种，再筛末位；
+//    二是照「一个点也不许数」，把格点按绕原点转 90° 分成轨道，看轨道有多长，由此推出余数。表里六个真数另外逐个数过。
 // p3 从出发的格子做广度优先搜索（只许题里的八种跳法），在搜索范围中间的一块里数到得了的格子占多少。
 // p4 在一个基本平行四边形里取细网格，量到最近格点的距离，找最大；另用精确的分数核对最远点。
+//    行得通的 m 也有两种数法：网格上最远小于 1 的，和分数 (m+1)²/(16m) 小于 1 的，数到 m = 59。
 //
 // 另外核讲解、例题（checkLesson）和难题、思考题（checkHardProblems）里的数，不对时直接抛错。
 
@@ -26,18 +28,12 @@ const mod = (a: number, n: number): number => ((a % n) + n) % n;
 
 type Size = (n: number) => number;
 
-const divisorCount = (n: number): number => {
-  let c = 0;
-  for (let d = 1; d <= Math.abs(n); d++) if (n % d === 0) c++;
-  return c;
-};
-
 const sizes: Size[] = [
   (n) => Math.abs(n).toString(2).length,
   (n) => (n === 5 ? 1000 : Math.abs(n)),
   (n) => Math.abs(n).toString(10).length,
   (n) => (Math.abs(n) === 5 ? 1000 : Math.abs(n)),
-  divisorCount,
+  (n) => Math.abs(n).toString(3).length,
 ];
 
 /** 找一对 (a, b)，除不成就返回它。余数在 |r| ≤ 4000 里找，除数只取 |b| ≤ 120。 */
@@ -60,6 +56,24 @@ function latticeCount(r: number): number {
   let c = 0;
   for (let x = -r; x <= r; x++) for (let y = -r; y <= r; y++) if (x * x + y * y <= r * r) c++;
   return c;
+}
+
+/** 半径 r 的圆里，格点绕原点转 90° 分成轨道，返回出现过的轨道长度（去掉只有一个点的原点）。 */
+function orbitSizes(r: number): Set<number> {
+  const out = new Set<number>();
+  for (let x = -r; x <= r; x++)
+    for (let y = -r; y <= r; y++) {
+      if (x * x + y * y > r * r || (x === 0 && y === 0)) continue;
+      const orbit = new Set<string>();
+      let [u, v] = [x, y];
+      for (let k = 0; k < 4; k++) {
+        check(u * u + v * v <= r * r, 'p2：转出了圆');
+        orbit.add(`${u},${v}`);
+        [u, v] = [0 - v, u];
+      }
+      out.add(orbit.size);
+    }
+  return out;
 }
 
 // ---------------------------------------------------------------------------
@@ -134,6 +148,9 @@ function checkLesson(): void {
     const left = sub([9n, 5n], mul(q, [2n, 3n]));
     check(left[0] === r[0] && left[1] === r[1] && norm(left) < 13n, '讲解：9+5i 除以 2+3i');
   }
+  // 7+i 和 5：7+i = 1·5 + (2+i)，5 = (2−i)(2+i)，7+i = (2+i)(3−i)
+  check(String(mul([2n, 1n], [2n, -1n])) === '5,0' && String(mul([2n, 1n], [3n, -1n])) === '7,1', '讲解：7+i 和 5');
+  check(String(mul([0n, 1n], [2n, 1n])) === '-1,2', '讲解：2+i 的伙伴');
   // R = {a+b√−3}：1+√−3 除以 2，余数的范数最小是 4
   let best = Infinity;
   for (let a = -20; a <= 20; a++) for (let b = -20; b <= 20; b++) best = Math.min(best, (1 - 2 * a) ** 2 + 3 * (1 - 2 * b) ** 2);
@@ -242,6 +259,11 @@ function checkHardProblems(): void {
     }
   check(String(all) === String(chain.filter(([p]) => p < 3000)), 'p5：漏了');
 
+  // p5（3）：Z[√2] 里 (5−3√2)/(3+√2) = 3−2√2 可逆，(3−√2)/(3+√2) 不在环里
+  const over = ([a, b]: Pair): Pair => [(3 * a - 2 * b) / 7, (3 * b - a) / 7];
+  check(String(over([5, -3])) === '3,-2' && 3 * 3 - 2 * 2 * 2 === 1, 'p5：5−3√2');
+  check(!over([3, -1]).every(Number.isInteger), 'p5：3−√2');
+
   // p6：R 里 4 和 2+2√−3 的公因数有 8 个，没有一个管得住其余的；S 里可逆元 6 个
   const R = new QuadraticRing(0, 3);
   const common = R.box(5).filter((d) => R.norm(d) > 0 && R.divides(d, [4, 0]) && R.divides(d, [2, 2]));
@@ -268,6 +290,8 @@ function checkHardProblems(): void {
     layers.push(next);
   }
   check(String(layers[1]) === '2,3' && String(layers[2]) === '4,5,6,7' && (layers[3] as number[]).length === 8, 'p8：Z 的分层');
+  // 第 k 层就是二进制有 k + 1 位的数
+  layers.forEach((layer, k) => check(layer.every((m) => m.toString(2).length === k + 1), 'p8：层数和二进制位数'));
   const gauss = new QuadraticRing(0, 1).firstLayer(4).map(String);
   check(gauss.length === 12 && gauss.includes('2,1') && !gauss.includes('2,0'), 'p8：Z[i] 的第 1 层');
   const E = new QuadraticRing(1, 5);
@@ -279,9 +303,9 @@ export const verification: Verification = {
   lesson: 'math.abstract-algebra.euclidean-domains',
   notes: {
     p1: '|b| ≤ 120 逐类找合用的余数，余数找到 |r| ≤ 4000；C、D、E 有反例，A、B 没有，另有证明（见文件开头）',
-    p2: '六个半径逐个数点，和表里的数比，恰有一个对不上，填表里那个错的数',
+    p2: 'r ≤ 60 的点数逐个数出来，除以 4 都余 1；另按转 90° 分轨道，每条 4 个点；两种办法筛出的末位相同',
     p3: '在 ±300 的棋盘上照八种跳法广度优先搜索，数中间 170×170 一块里到得了的格子',
-    p4: '平面上取细网格量到最近格点的距离；最远点另用分数 (m+1)²/(16m) 核对',
+    p4: '平面上取细网格量到最近格点的距离；最远点另用分数 (m+1)²/(16m) 核对；行得通的 m 数到 59',
   },
   compute() {
     checkLesson();
@@ -289,30 +313,44 @@ export const verification: Verification = {
 
     const p1 = sizes.flatMap((size, k) => (counterexample(size, 4000) === null ? [k + 1] : []));
 
-    const table: [number, number][] = [[10, 317], [20, 1257], [30, 2827], [100, 31417], [200, 125629], [300, 282697]];
-    const wrong = table.filter(([r, c]) => latticeCount(r) !== c);
-    check(wrong.length === 1, 'p2：抄错的不止一个');
-    const [badR, bad] = wrong[0] as [number, number];
-    const right = String(latticeCount(badR));
-    check([...String(bad)].filter((ch, i) => ch !== right[i]).length === 1, 'p2：不是只错一位数字');
-    check(table.every(([r, c]) => (c % 4 === 1) === (r !== badR)), 'p2：除以 4 的余数找不出来');
+    // p2：表里六个点数都是真的；r = 30 时「改正」的 2827 不对
+    const table: [number, number][] = [[10, 317], [20, 1257], [30, 2821], [100, 31417], [200, 125629], [300, 282697]];
+    check(table.every(([r, c]) => latticeCount(r) === c), 'p2：表里的点数');
+    check(table.map(([r, c]) => (c / r / r).toFixed(4)).join() === '3.1700,3.1425,3.1344,3.1417,3.1407,3.1411', 'p2：比值');
+    const residues = new Set<number>();
+    for (let r = 1; r <= 60; r++) residues.add(latticeCount(r) % 4);
+    const digits = [1, 3, 5, 7, 9];
+    const pick = (ok: (n: number) => boolean): number[] => digits.flatMap((d, i) => (ok(2820 + d) ? [i + 1] : []));
+    const p2 = pick((n) => residues.has(n % 4));
+    const orbits = orbitSizes(30);
+    check(orbits.size === 1, 'p2：轨道长短不一');
+    const [size] = [...orbits] as [number];
+    check(String(pick((n) => (n - 1) % size === 0)) === String(p2), 'p2：两种办法不一致');
+    // 解答末尾：坐标轴、对角线连同原点 205 个，其余八个一组
+    const special = 1 + 4 * 30 + 4 * Math.floor(30 / Math.SQRT2);
+    check(special === 205 && (2821 - special) % 8 === 0 && (2825 - special) % 8 !== 0, 'p2：205');
 
     const p3 = reachableShare(300, 170);
 
     // p4：网格 240 × 240 不一定正好取到最远点，只看近似，再和分数比
     const exact = (m: number): number => (m + 1) ** 2 / (16 * m);
-    for (const m of [3, 7, 11, 15, 19, 23]) {
+    let works = 0;
+    let worksOnGrid = 0;
+    for (let m = 3; m <= 59; m += 4) {
       const seen = farthest(m, 240);
-      check(seen <= exact(m) + 1e-9 && seen > exact(m) - 0.02, `p4：m = ${m}`);
+      check(seen <= exact(m) + 1e-9 && seen > exact(m) - 0.08, `p4：m = ${m}`);
+      if (seen < 1) worksOnGrid++;
+      if (exact(m) < 1) works++;
     }
-    let first = 3;
-    while (exact(first) < 1) first += 4;
+    check(works === worksOnGrid, 'p4：两种数法不一致');
+    // 平行四边形正中间到最近格点，距离的平方是 3/4，不是最远
+    check((11 + 1) / 16 === 0.75 && exact(11) > 0.75, 'p4：正中间');
 
     return {
       p1: { type: 'choice', value: p1 },
-      p2: { type: 'number', value: bad },
+      p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: p3 },
-      p4: { type: 'tuple', value: [exact(11), first] },
+      p4: { type: 'tuple', value: [exact(11), works] },
     };
   },
 };

@@ -80,6 +80,6 @@
   <rect x="340" y="50" width="290" height="290" fill="none" stroke="currentColor" stroke-opacity="0.6" />
   <g text-anchor="middle">
     <text x="485" y="368">正中间到四角恰好是 1</text>
-    <text x="485" y="392">圆边上的点没有盖住</text>
+    <text x="485" y="392">正中间的点没有盖住</text>
   </g>
 </svg>
