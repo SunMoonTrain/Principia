@@ -551,3 +551,39 @@ glossary:
       群同态$\varphi:G\to H$的核$K$正规，${aK\mapsto\varphi(a)}$是良定义的、$G/K$到像$\im\varphi$的同构。也叫第一同构定理。
     definedIn: math.abstract-algebra.isomorphism-theorems
     anchor: thm-first-isomorphism
+  - id: math.abstract-algebra.cauchy-theorem
+    zh: |
+      柯西定理
+    en: |
+      Cauchy's theorem
+    brief: |
+      素数$p$整除有限群$G$的元素个数时，$G$有阶为$p$的元素。$p$换成合数不一定对。
+    definedIn: math.abstract-algebra.sylow
+    anchor: thm-cauchy
+  - id: math.abstract-algebra.normalizer
+    zh: |
+      正规化子
+    en: |
+      normalizer
+    brief: |
+      群$G$的子群$H$的正规化子$N_G(H)=\{g\in G:gHg^{-1}=H\}$是子群，$H$在它里面正规；$H$整体不变即可，元素可以互换。
+    definedIn: math.abstract-algebra.sylow
+    anchor: def-normalizer
+  - id: math.abstract-algebra.sylow-subgroup
+    zh: |
+      西罗子群
+    en: |
+      Sylow subgroup
+    brief: |
+      设$p$是素数，$G$是有限群，$p^a$是整除$|G|$的$p$的最高次幂。$G$的$p^a$个元素的子群叫西罗$p$子群。
+    definedIn: math.abstract-algebra.sylow
+    anchor: def-sylow-subgroup
+  - id: math.abstract-algebra.sylow-theorems
+    zh: |
+      西罗定理
+    en: |
+      Sylow theorems
+    brief: |
+      有限群$G$对每个素数$p$都有西罗$p$子群，它们两两共轭；个数除以$p$余$1$，并且整除$|G|\div p^a$，$p^a$是一个的元素个数。
+    definedIn: math.abstract-algebra.sylow
+    anchor: thm-sylow-theorems
