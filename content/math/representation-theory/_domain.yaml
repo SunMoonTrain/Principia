@@ -266,3 +266,30 @@ glossary:
       两个李代数之间守住括号的线性映射：$\varphi([X,Y])=[\varphi(X),\varphi(Y)]$。
     definedIn: math.representation-theory.lie-algebras
     anchor: def-lie-algebra-homomorphism
+  - id: math.representation-theory.rotation-group
+    zh: |
+      旋转群
+    en: |
+      rotation group
+    brief: |
+      空间里绕过原点的轴的全体转动组成的群，就是$\SO(3)$：行列式为$1$的三阶实正交矩阵。
+    definedIn: math.representation-theory.so3-su2
+    anchor: def-rotation-group
+  - id: math.representation-theory.double-cover
+    zh: |
+      二重覆盖
+    en: |
+      double cover
+    brief: |
+      就是拓扑里的二重覆叠：局部像两张复印件摞在上方，每一点的原像恰有两个。如$\SU(2)$盖住$\SO(3)$，$U$和$-U$落在一处。
+    definedIn: math.representation-theory.so3-su2
+    anchor: thm-double-cover
+  - id: math.representation-theory.unit-quaternion
+    zh: |
+      单位四元数
+    en: |
+      unit quaternion
+    brief: |
+      平方和为$1$的$a+b\,\mathbf i+c\,\mathbf j+d\,\mathbf k$，系数是实数。写成$\cos\frac\theta2+\sin\frac\theta2\,\uv n$，记的是绕$\uv n$转$\theta$。
+    definedIn: math.representation-theory.so3-su2
+    anchor: def-unit-quaternion
