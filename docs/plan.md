@@ -3450,6 +3450,8 @@ math.analysis.completeness:
     - `sylow` 第 2 题「1898 年米勒发文说马蒂厄的群不存在」只有维基百科一处来源，1900 年更正的原文读过，没有写出原来的结论。
     - `representations` 照严口径历史题只有两道，第 4 题算半道，留着。
     - 旧小节回指四处：`cosets-lagrange` 误区、`class-equation` 第 6 题（$A_4$ 的两句「这里不证」）、`normal-subgroups` 第 8 题（换位子）、拓扑 `fundamental-group` 第 5 题（直积）。
+    - 第二波写完（2026-12-25）：`finite-abelian-groups` 95 分钟、`sylow-applications` 88、`integral-domains` 96、`ideals` 101、`irreducible-representations` 90、`lie-algebras` 120。初审重要问题共 7 条，都改了。第一波试做的教训写进共用交代以后，多数一轮修订就通过。
+    - `finite-abelian-groups` 顺带证了$p$是素数时$\Z_p^\times$是循环群，乙稿的 `finite-fields` 只引；`cyclic-groups` 第 7 题的「这里不证」接上了。
 - 批次 31、32（2026-12-23 你定的范围，两批同时写）：
   - 批次 31：量子力学剩下的 27 节、热学剩下的 3 节；批次 32：微分几何剩下的 15 节、广义相对论剩下的 18 节。四份决定稿在 `docs/decisions/batch-31-*.md`、`batch-32-*.md`，各由没参与起草的会话核过一遍，共改了 74 处；你当天都照推荐批了。
   - 新建八节（写成 `written` 以后撤不回），全站 726 节：量子力学 `composite-systems`「两个系统合起来」、`bloch-electrons`「能带中的电子与有效质量」、`spin-orbit-coupling`「自旋-轨道耦合」，热学 `white-dwarfs`「白矮星与钱德拉塞卡极限」，微分几何 `tensor-covariant-derivative`「张量的协变导数」、`integration-on-manifolds`「定向与流形上的积分」，广义相对论 `gravitational-wave-sources`「引力波的产生与双星并合」、`gravitational-lensing`「引力透镜」。批次 31 变成 34 节、8 波，批次 32 变成 37 节、14 波。

@@ -39,7 +39,7 @@
 
 - 用户 2026-12-25 定的：「全部做完了就写抽象代数和群表示论」。换题和新加的两节做完就开写，两个领域剩下的都写。
 - 决定稿四份先起草：`docs/decisions/batch-33-groups-rings.md`、`batch-33-fields-galois.md`、`batch-34-finite-group-representations.md`、`batch-34-lie-groups.md`。核完给用户过目，撤不回的（新建 id）等用户定。
-- 大纲 28 节目标、20 节前置 2026-12-25 已落盘；`projection-operators`、`lorentz-group` 两节和新建的两节等用户定。第一波 7 节写完（2026-12-25）：`burnside`、`direct-products`、`solvable-groups`、`sylow`、`rings`、`representations`、`matrix-lie-groups`。第二波 6 节在写：`finite-abelian-groups`、`sylow-applications`、`integral-domains`、`ideals`、`irreducible-representations`、`lie-algebras`。
+- 大纲 28 节目标、20 节前置 2026-12-25 已落盘；`projection-operators`、`lorentz-group` 两节和新建的两节等用户定。第一波 7 节写完（2026-12-25）：`burnside`、`direct-products`、`solvable-groups`、`sylow`、`rings`、`representations`、`matrix-lie-groups`。第二波 6 节写完（同一天）：`finite-abelian-groups`、`sylow-applications`、`integral-domains`、`ideals`、`irreducible-representations`、`lie-algebras`。在写：`polynomial-rings`、`schur-lemma`、`maschke-theorem`、`so3-su2`。
 - 题目照换题的口味出：有趣，每节至少 3 道历史题；可以联网核史料（用户 2026-12-25 定的）。
 
 ### 数学分析加两节：伯努利数、欧拉-麦克劳林公式（写完了）
