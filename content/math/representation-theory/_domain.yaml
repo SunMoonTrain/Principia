@@ -21,4 +21,58 @@ macros:
     \operatorname{tr}
   \Hom: |
     \operatorname{Hom}
-glossary: []
+glossary:
+  - id: math.representation-theory.matrix-lie-group
+    zh: |
+      矩阵李群
+    en: |
+      matrix Lie group
+    brief: |
+      $n$阶可逆复矩阵组成的群，里面的一列矩阵逐个元素收敛到可逆矩阵时，极限也在群里；如平面上的全体转动。
+    definedIn: math.representation-theory.matrix-lie-groups
+    anchor: def-matrix-lie-group
+  - id: math.representation-theory.orthogonal-group
+    zh: |
+      正交群
+    en: |
+      orthogonal group
+    brief: |
+      $n$阶实正交矩阵对乘法组成的群，记作$\mathrm O(n)$；其中行列式为$1$的组成特殊正交群$\SO(n)$。
+    definedIn: math.representation-theory.matrix-lie-groups
+    anchor: def-classical-groups
+  - id: math.representation-theory.unitary-group
+    zh: |
+      酉群
+    en: |
+      unitary group
+    brief: |
+      $n$阶酉矩阵对乘法组成的群，记作$\mathrm U(n)$；其中行列式为$1$的组成特殊酉群$\SU(n)$。
+    definedIn: math.representation-theory.matrix-lie-groups
+    anchor: def-classical-groups
+  - id: math.representation-theory.special-linear-group
+    zh: |
+      特殊线性群
+    en: |
+      special linear group
+    brief: |
+      行列式为$1$的$n$阶矩阵对乘法组成的群；元素取实数记作$\mathrm{SL}(n,\R)$，取复数记作$\mathrm{SL}(n,\C)$。
+    definedIn: math.representation-theory.matrix-lie-groups
+    anchor: def-classical-groups
+  - id: math.representation-theory.compact-group
+    zh: |
+      紧群
+    en: |
+      compact group
+    brief: |
+      把矩阵的元素排成一列、看成$\R^N$的点时，紧致的矩阵李群，也就是有界并且是闭集；如$\SO(n)$、$\SU(n)$。
+    definedIn: math.representation-theory.matrix-lie-groups
+    anchor: def-compact-group
+  - id: math.representation-theory.identity-component
+    zh: |
+      单位元分支
+    en: |
+      identity component
+    brief: |
+      矩阵李群里能用群里的道路和单位元连起来的元素全体，是正规子群；$\mathrm O(n)$的单位元分支是$\SO(n)$。
+    definedIn: math.representation-theory.matrix-lie-groups
+    anchor: def-identity-component
