@@ -38,7 +38,7 @@ export const verification: Verification = {
   lesson: 'math.vector-calculus.extrema',
   notes: {
     p1: '从网格上各点出发，牛顿法解数值梯度为 0，只得到一个驻点。',
-    p2: '在原点周围半径 10⁻²、10⁻³ 的圆上各取 3600 个点：函数值有比 0 大的也有比 0 小的，不是极值点，即鞍点（选项 3）。',
+    p2: 'f_xy 从 −3 到 3 每 0.01 取一个值，以 f_xx = 0.2、f_yy = −0.2 的二次函数代表膜，在驻点周围的小圆上看函数值；另用黑塞矩阵两个特征值的符号判断。每个 f_xy 都是鞍点，才选 3；类型会变就选 4。',
     p3: '网格初值加牛顿法找全驻点，小圆上看哪些是极小点，取那里的函数值。',
     p4: '内部：在步长 0.01 的网格上找最大、最小的点，再用黄金分割法沿 x、y 交替细化；边界 x = 2cos θ、y = 2sin θ：θ 每 0.1° 取一点，再细化。两边比较。',
   },
@@ -50,7 +50,19 @@ export const verification: Verification = {
     const p1 = s1[0];
 
     // p2
-    const p2 = [kind(([x, y]) => x * x - 3 * x * y + y * y, [0, 0])];
+    const fxx = 0.2;
+    const fyy = -fxx;
+    const kinds2 = new Set<number>();
+    for (let i = -300; i <= 300; i++) {
+      const fxy = i / 100;
+      const byCircle = kind(([x, y]) => (fxx * x * x + 2 * fxy * x * y + fyy * y * y) / 2, [0, 0]);
+      const mid = (fxx + fyy) / 2;
+      const rad = Math.hypot((fxx - fyy) / 2, fxy);
+      const byEigen = mid - rad > 0 ? 1 : mid + rad < 0 ? 2 : mid - rad < 0 && mid + rad > 0 ? 3 : 4;
+      if (byCircle !== byEigen) throw new Error(`p2：f_xy = ${fxy} 时两种办法不一致`);
+      kinds2.add(byCircle);
+    }
+    const p2 = kinds2.size === 1 ? [...kinds2] : [4];
 
     // p3
     const f3: Fn = ([x, y]) => x ** 3 + y ** 3 - 3 * x * y;

@@ -1,27 +1,45 @@
 - id: p1
   tier: easy
   statement: |
-    阻尼振子的固有角频率是$5.0\,\mathrm{rad/s}$，$\gamma=6.0\,\mathrm{s^{-1}}$。求它来回振动的角频率$\omega_{\mathrm d}$。
+    1786 年，法国人迪比阿（Pierre Du Buat）在书里记下一批实验。他把加了重物的木球吊在水里小幅地摆。折算下来，扣掉浮力的影响，来回一次还是比没有水时多用约两成时间。
+
+    是水的阻力把它拖慢的吗？设阻力和速度成正比，球的位移满足这一节的方程，多用的两成全由阻尼造成。这样的话，每来回一次，振幅还剩原来的多少？
   answer:
-    type: number
-    value: 4
-    unit: |
-      $\mathrm{rad/s}$
+    type: choice
+    multiple: false
+    options:
+      - |
+        九成以上
+      - |
+        七成左右
+      - |
+        四成左右
+      - |
+        一成左右
+      - |
+        不到 2%
+    value: 5
   hints:
     - |
-      先判断是哪种情形。欠阻尼时，来回振动的角频率和$\omega_0$、$\gamma$有什么关系？
+      来回一次的时间是没有水时的 1.2 倍，$\omega_{\mathrm d}$是$\omega_0$的多少？由它能求出$\gamma$。
     - |
-      ${\omega_{\mathrm d}=\sqrt{\omega_0^2-\frac{\gamma^2}4}}$。
+      ${\omega_0=1.2\,\omega_{\mathrm d}}$，所以${\frac\gamma2=\sqrt{\omega_0^2-\omega_{\mathrm d}^2}=\sqrt{0.44}\,\omega_{\mathrm d}}$。来回一次用时$\frac{2\pi}{\omega_{\mathrm d}}$，振幅乘上$e^{-\gamma t/2}$。
     - |
-      ${\gamma=6.0\,\mathrm{s^{-1}}}$小于${2\omega_0=10\,\mathrm{s^{-1}}}$，是欠阻尼。所以${\omega_{\mathrm d}=\sqrt{25-9}\,\mathrm{rad/s}=4.0\,\mathrm{rad/s}}$。填 4。
+      ${\frac\gamma2\approx0.663\,\omega_{\mathrm d}}$。来回一次，振幅乘上${e^{-2\pi\times0.663}\approx e^{-4.17}\approx0.015}$，只剩$1.5\%$。选 E。
   solution: |
-    $\gamma$小于${2\omega_0=10\,\mathrm{s^{-1}}}$，是欠阻尼。
+    选 E。时间是 1.2 倍，${\omega_0=1.2\,\omega_{\mathrm d}}$，所以
 
     $$
-    \omega_{\mathrm d}=\sqrt{\omega_0^2-\frac{\gamma^2}4}=\sqrt{25-9}\,\mathrm{rad/s}=4.0\,\mathrm{rad/s} .
+    \frac\gamma2=\sqrt{\omega_0^2-\omega_{\mathrm d}^2}=\sqrt{1.44-1}\;\omega_{\mathrm d}\approx0.663\,\omega_{\mathrm d} .
     $$
 
-    它是固有角频率的$\frac45$。这里阻尼不算弱：振幅每过${\frac2\gamma\approx0.33\,\mathrm s}$就变为原来的$\frac1e$，而一个来回要${\frac{2\pi}{4.0}\,\mathrm s\approx1.6\,\mathrm s}$。
+    来回一次用时$\frac{2\pi}{\omega_{\mathrm d}}$，振幅乘上${e^{-2\pi\times0.663}\approx0.015}$。
+
+    照这样，球荡一个来回就几乎停住了。迪比阿的数据里还有一条线索。他把线放长，让同一个球摆得慢到原来的三分之一，再量一遍。
+
+    $\gamma$由球和水定，不随线长变，$\omega_{\mathrm d}$却只剩三分之一。照上面的式子，来回一次该是没有水时的${\sqrt{1+9\times0.44}\approx2.2}$倍。他量到的折算下来，仍是多用约两成。所以这两成不能怪阻力。
+
+    迪比阿想对了：球来回动，身边的水也得跟着来回动，球就像变重了。折算下来，跟着动的水总是大约半个球那么多。这个道理四十来年没人注意，直到 1828 年贝塞尔（Friedrich Bessel）又独立发现了一次。
 
 - id: p2
   tier: easy
@@ -125,26 +143,36 @@
 - id: p5
   tier: hard
   statement: |
-    阻尼振子的机械能是${E=\frac12m\dot x^2+\frac12kx^2}$。
+    欠阻尼的振子，机械能是${E=\frac12m\dot x^2+\frac12kx^2}$。阻尼力的功率是$-b\dot x^2$，所以${\dv Et=-b\dot x^2}$。
 
-    （1）由运动方程证明${\dv Et=-b\dot x^2}$。
+    （1）一个来回里，机械能在哪些时刻一点也不减？减得最快，是在经过平衡位置的那一刻，还是之前、之后？$E$随$t$的曲线大致是什么样子？
 
     （2）阻尼弱时，一个来回里的运动近似是振幅为$A$的简谐运动。求一个来回里$\dot x^2$的平均值，并由此说明$E$近似按$e^{-\gamma t}$衰减。
 
-    （3）每来回一次，损失的机械能约占机械能的多少？
+    （3）1969 年 11 月，阿波罗 12 号的登月舱上升段用完以后，被送去撞月面。月震仪记到的震动大约每秒一次，拖了约 55 分钟。
+
+    研究者估计，那里的$\gamma$约是$\omega_0$的$\frac1{3600}$。每振动一次，机械能丢掉百分之几？到第 55 分钟，还剩多少？
   hints:
     - |
-      对$E$求导，用${m\ddot x=-kx-b\dot x}$。
+      （1）$\dot x$在哪里为零？$|\dot x|$最大时，加速度是多少？用${m\ddot x=-kx-b\dot x}$看那时$x$的正负。
     - |
-      近似取${\dot x=-A\omega_0\sin(\omega_0t+\varphi)}$，$\sin^2$在一个周期里的平均值是$\frac12$。
+      （2）近似取${\dot x=-A\omega_0\sin(\omega_0t+\varphi)}$，$\sin^2$在一个周期里的平均值是$\frac12$。
 
       振到最远处时速度为零，机械能就是那时的弹性势能$\frac12kA^2$。用它把$\dv Et$的平均值写成$E$的倍数。
+
+      （3）来回一次用时约$\frac{2\pi}{\omega_0}$。
     - |
-      （1）求导，再用运动方程${m\ddot x+kx=-b\dot x}$：
+      （1）${\dv Et=-b\dot x^2}$，只在${\dot x=0}$时为零。那是振到两头、折回的一刻，一个来回有两次。
+
+      减得最快时$|\dot x|$最大，所以${\ddot x=0}$。由运动方程，
 
       $$
-      \dv Et=m\dot x\ddot x+kx\dot x=\dot x(m\ddot x+kx)=-b\dot x^2 .
+      kx=-b\dot x .
       $$
+
+      $x$和$\dot x$正负相反，说明振子正朝平衡位置走，还没有走到。所以减得最快是在经过平衡位置之前。到了平衡位置，弹簧不再拉它，阻力已经让它慢下来了。
+
+      $E$的曲线像一道往下走的楼梯。它从不上升，每次折回时变平一下，两次折回之间陡陡地落一段。一个来回下两级，越往后每级越矮。
 
       （2）一个来回里，${\dot x\approx-A\omega_0\sin(\omega_0t+\varphi)}$。正弦的平方，平均值是$\frac12$。所以$\dot x^2$的平均值约是$\frac12A^2\omega_0^2$。
 
@@ -154,23 +182,25 @@
       E\approx\frac12kA^2=\frac12m\omega_0^2A^2 .
       $$
 
-      对比两式，$\dot x^2$的平均值约是$\frac Em$。由（1），一个来回里$E$的平均变化率约是${-b\cdot\frac Em=-\gamma E}$。
+      对比两式，$\dot x^2$的平均值约是$\frac Em$。所以一个来回里，$E$的平均变化率约是${-b\cdot\frac Em=-\gamma E}$。
 
-      阻尼弱时，$E$在一个来回里只变一小部分。用这个平均变化率来描述它慢慢变小，就是${\dv Et=-\gamma E}$，解是${E=E_0e^{-\gamma t}}$。这和讲解里由振幅的平方得到的一致。
+      阻尼弱时，$E$在一个来回里只变一小部分。用这个平均变化率来描述它慢慢变小，就是${\dv Et=-\gamma E}$，解是${E=E_0e^{-\gamma t}}$。楼梯的一级级，在远处看就是这条平滑的曲线。
 
-      （3）一个来回用时约$\frac{2\pi}{\omega_0}$。损失的比例约是
+      （3）一个来回用时约$\frac{2\pi}{\omega_0}$，损失的比例约是
 
       $$
-      \gamma\cdot\frac{2\pi}{\omega_0}=\frac{2\pi\gamma}{\omega_0} .
+      \gamma\cdot\frac{2\pi}{\omega_0}=\frac{2\pi\gamma}{\omega_0}=\frac{2\pi}{3600}\approx0.17\% .
       $$
 
-      例如${\gamma=0.01\omega_0}$时，每来回一次约损失$6\%$。
+      55 分钟约振动 3300 次，机械能还剩${e^{-3300\times2\pi/3600}\approx e^{-5.8}\approx0.3\%}$，震动这才淹没下去。
+
+      地壳里的岩石，$\gamma$大多在$\frac{\omega_0}{300}$到$\frac{\omega_0}{10}$之间。每振动一次，至少丢掉$2\%$。月亮每次丢得这么少，撞一下就像敲了一口钟，能响上近一个钟头。
   reference: |
-    （1）$\dot E=m\dot x\ddot x+kx\dot x=\dot x(m\ddot x+kx)$，由运动方程$m\ddot x+kx=-b\dot x$，得$\dot E=-b\dot x^2\le0$：阻尼力的功率总不为正。
+    （1）$\dot E=-b\dot x^2\le0$，只在$\dot x=0$（两头折回）时为零，一个来回两次。$|\dot x|$最大时$\ddot x=0$，由$m\ddot x=-kx-b\dot x$得$x=-\frac bk\dot x$，和速度反号，在到达平衡位置之前。（经过平衡位置时$\ddot x=-\gamma\dot x$，已经在减速。$\dot x$满足同一个方程，两次折回之间只有一个极值。）曲线单调不增，每次折回时切线水平，中间陡，像下楼梯，一个来回两级，级高越来越小。答出「之前」要有理由；只说「平衡位置附近」的，提醒他比较$x=0$时加速度的符号。
 
     （2）阻尼弱时，一个来回里$x\approx A\cos(\omega_0t+\varphi)$，$\dot x\approx-A\omega_0\sin(\omega_0t+\varphi)$，$\overline{\dot x^2}=\frac12A^2\omega_0^2$。而$E\approx\frac12kA^2=\frac12m\omega_0^2A^2$，所以$\overline{\dot x^2}\approx\frac Em$，一个来回里$E$的平均变化率$\approx-\frac bmE=-\gamma E$。$E$在一个来回里只变很小的比例，用这个平均变化率描述$E$随时间的缓慢变化，$\dv Et=-\gamma E$，$E\approx E_0e^{-\gamma t}$，和讲解里由振幅$A_0e^{-\gamma t/2}$平方得到的一致。
 
-    （3）一个来回用时$\frac{2\pi}{\omega_0}$，损失的比例约为$\frac{2\pi\gamma}{\omega_0}$；例如$\gamma=0.01\omega_0$时约为$6\%$。
+    （3）一个来回用时$\frac{2\pi}{\omega_0}$，损失的比例约为$\frac{2\pi\gamma}{\omega_0}=\frac{2\pi}{3600}\approx0.17\%$。55 分钟约 3300 次，剩$e^{-2\pi\times3300/3600}\approx0.3\%$（振幅剩约$5.6\%$）。真实的信号先用约 7 分钟慢慢变强，再慢慢变弱，那是震动在破碎的月壳里来回散射造成的，这里只粗略地看衰减。用$0.9983^{3300}$算的也对。
 
 - id: p6
   tier: hard

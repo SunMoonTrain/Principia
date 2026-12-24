@@ -5,12 +5,9 @@
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { agree, cabs, cadd, carg, check, chosen, cmul, cpolar, csub, fitSinusoid, wrapAngle, type Cx } from './physics.oscillations-waves._ow.ts';
+import { agree, cabs, cadd, check, chosen, cpolar, csub, fitSinusoid, type Cx } from './physics.oscillations-waves._ow.ts';
 
 const w = 2;
-/** 数值一阶、二阶导数。 */
-const d1 = (f: (t: number) => number, t: number, h = 1e-4) => (f(t + h) - f(t - h)) / (2 * h);
-const d2 = (f: (t: number) => number, t: number, h = 1e-3) => (f(t + h) - 2 * f(t) + f(t - h)) / (h * h);
 /** 用拟合出的振幅、初相写成复振幅。 */
 const phasorOf = (g: (t: number) => number, omega = w): Cx => {
   const { A, phi } = fitSinusoid(g, omega, 0, 4);
@@ -21,8 +18,8 @@ export const verification: Verification = {
   lesson: 'physics.oscillations-waves.phasors',
   notes: {
     p1: '5 sin ωt = 5 cos(ωt − π/2)，复振幅 5e^{−iπ/2} = −5i，即 (0, −5)；和把 5 sin 2t 投影到 cos、sin 量出振幅、初相核对。',
-    p2: '取 ω = 2、x = cos(2t + 0.3)：A 乘 e^{−iπ/3} 后的振动是 x(t − π/6)，比原来落后（错）；B 数值求速度再拟合，辐角大 π/2（对）；C cos 2t + cos(2t + π/2) 拟合出的振幅是 √2，不是 2（错）；D cos 2t + cos 3t 的 ẍ/x 不是常数，根本不是简谐运动，谈不上复振幅（错）；E 数值求加速度再拟合，辐角差 π（对）。',
-    p3: '4 + 3e^{iπ/3} 的模 √37；和把 x1 + x2 拟合出振幅核对。',
+    p2: '噪声 cos ωt，耳机 −cos ω(t − τ)，τ = 0.10 ms，合振幅 2|sin(ωτ/2)| 大于 1 才算更响：100 Hz 0.063、2500 Hz 1.41、4000 Hz 1.90、800 Hz 0.50、1500 Hz 0.91；和把实际的两列波相加、投影出振幅核对。',
+    p3: '晚 6 小时，周期 12 h 的两路抵消，周期 24 h 的是 0.60|1 − i| = 0.60√2；和把四项实际相加，在 24 h 上取最大、最小值之差的一半核对，另用投影核 12 h 的分量为零。',
     p4: '6e^{iπ/3} − 4 = −1 + 3√3 i，模 √28；和把 x − x1 投影到 cos、sin 拟合出振幅核对，另用余弦定理 6² + 4² − 2·6·4·cos 60° 核一次。',
   },
   compute() {
@@ -32,26 +29,22 @@ export const verification: Verification = {
     const p1: number[] = [0, agree(z1[1], cpolar(5, -Math.PI / 2)[1], 'p1 虚部', 1e-12)];
 
     // p2
-    const x = (t: number) => Math.cos(w * t + 0.3);
-    const X = phasorOf(x);
-    const X2 = cmul(X, cpolar(1, -Math.PI / 3));
-    const x2 = (t: number) => cabs(X2) * Math.cos(w * t + carg(X2));
-    const dt = Math.PI / 3 / w;
-    check([0.1, 0.7, 1.9].every((t) => Math.abs(x2(t) - x(t - dt)) < 1e-12), 'p2 A 乘 e^{−iπ/3} 是落后 π/3');
-    const optA = [0.1, 0.7, 1.9].every((t) => Math.abs(x2(t) - x(t + dt)) < 1e-9);
-    const V = phasorOf((t) => d1(x, t));
-    const optB = Math.abs(wrapAngle(carg(V) - carg(X) - Math.PI / 2)) < 1e-6;
-    const optC = Math.abs(cabs(phasorOf((t) => Math.cos(w * t) + Math.cos(w * t + Math.PI / 2))) - 2) < 1e-6;
-    check(Math.abs(cabs(phasorOf((t) => Math.cos(w * t) + Math.cos(w * t + Math.PI / 2))) - Math.SQRT2) < 1e-9, 'p2 C 合振幅是 √2 A');
-    const two = (t: number) => Math.cos(2 * t) + Math.cos(3 * t);
-    const r = [0.2, 0.9, 1.4].map((t) => d2(two, t) / two(t));
-    const optD = Math.max(...r) - Math.min(...r) < 1e-4 * Math.abs(r[0]);
-    const Acc = phasorOf((t) => d2(x, t));
-    const optE = Math.abs(Math.abs(wrapAngle(carg(Acc) - carg(X))) - Math.PI) < 1e-6;
-    const p2 = chosen([optA, optB, optC, optD, optE]);
+    const tau = 1e-4;
+    const left = [100, 2500, 4000, 800, 1500].map((f) => {
+      const om = 2 * Math.PI * f;
+      const measured = cabs(phasorOf((t) => Math.cos(om * t) - Math.cos(om * (t - tau)), om));
+      return agree(measured, cabs(csub([1, 0], cpolar(1, -om * tau))), `p2 ${f} Hz 的合振幅`, 1e-9);
+    });
+    const p2 = chosen(left.map((a) => a > 1));
 
-    // p3（cm）
-    const p3 = agree(cabs(phasorOf((t) => 4 * Math.cos(w * t) + 3 * Math.cos(w * t + Math.PI / 3))), cabs(cadd([4, 0], cpolar(3, Math.PI / 3))), 'p3 合振幅', 1e-10);
+    // p3（m）
+    const oneWay = (t: number) => Math.cos((2 * Math.PI * t) / 12 + 0.4) + 0.6 * Math.cos((2 * Math.PI * t) / 24 + 1.1);
+    const port = (t: number) => oneWay(t) + oneWay(t - 6);
+    check(cabs(phasorOf(port, (2 * Math.PI) / 12)) < 1e-12, 'p3 一天两次的分量抵消');
+    const levels = Array.from({ length: 240001 }, (_, i) => port(i * 1e-4));
+    const hi = levels.reduce((a, b) => Math.max(a, b));
+    const lo = levels.reduce((a, b) => Math.min(a, b));
+    const p3 = agree((hi - lo) / 2, cabs(cadd([0.6, 0], cpolar(0.6, -Math.PI / 2))), 'p3 港口水面的振幅', 1e-8);
 
     // p4（cm）
     const A4 = cabs(csub(cpolar(6, Math.PI / 3), [4, 0]));

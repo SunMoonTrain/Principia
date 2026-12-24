@@ -11,21 +11,23 @@ import { agree, bisect, check, chosen, oscillator, periodOf, trajectory } from '
 export const verification: Verification = {
   lesson: 'physics.oscillations-waves.oscillation-energy',
   notes: {
-    p1: '½×200×0.030²；和取 m = 0.5 kg 积分 0.37 s，在数值解上算 ½mv² + ½kx² 核对。',
+    p1: '½m(2π/T)²A²，m = 6.6×10⁵ kg、T = 6.7 s、A = 1.0 m，除以 330 kJ；和二分出周期是 6.7 s 的 k、积分 2.3 s、在数值解上算 ½mv² + ½kx² 核对。',
     p2: '在 m = 0.5 kg、k = 200 N/m、A = 0.03 m 的振子上逐条：A 速率最大的时刻位移为零，弹性势能为零（对）；B 动能隔半个周期就重复（错）；C 动能等于势能时 |x| = A/√2（错）；D 速率是最大的一半时 |x| = (√3/2)A（对）；E k 加倍、A 不变，机械能加倍（对）。',
     p3: 'v² = ω²(A² − x²) 两式相减得 ω² = 100，A² = 0.0025；和二分：由第一组定 ω，找使第二组也满足的 A。',
     p4: '每根弹簧伸长 0.05 m、拉力 2.5 N，横向 U″(0) = 2·k(L − L0)/L = 20 N/m，T = 2π√(m/20)；和用两根弹簧的真实合力（沿弹簧方向，大小 k(√(L² + y²) − L0)）积分振幅 1e-5 m 的运动、量周期核对。',
   },
   compute() {
-    // p1（J）
+    // p1（几个水煮蛋）
+    const mBall = 6.6e5;
+    const kBall = bisect((kk) => periodOf(oscillator(mBall, 0, kk), [1, 0], 0, 1e-3, 2) - 6.7, 1e5, 1e6);
+    const sBall = trajectory(oscillator(mBall, 0, kBall), [1, 0], 0, 3, 30000)(2.3);
+    const p1 = agree((0.5 * mBall * sBall[1] ** 2 + 0.5 * kBall * sBall[0] ** 2) / 3.3e5, (0.5 * mBall * ((2 * Math.PI) / 6.7) ** 2) / 3.3e5, 'p1 机械能抵几个水煮蛋', 1e-8);
+
+    // p2
     const k = 200;
     const A = 0.03;
     const m = 0.5;
     const traj = trajectory(oscillator(m, 0, k), [A, 0], 0, 0.5, 50000);
-    const s = traj(0.37);
-    const p1 = agree(0.5 * m * s[1] ** 2 + 0.5 * k * s[0] ** 2, 0.5 * k * A * A, 'p1 机械能', 1e-9);
-
-    // p2
     const w = Math.sqrt(k / m);
     const T = (2 * Math.PI) / w;
     const KE = (t: number) => 0.5 * m * traj(t)[1] ** 2;

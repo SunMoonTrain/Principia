@@ -21,14 +21,18 @@ const integrate3 = (
 export const verification: Verification = {
   lesson: 'math.vector-calculus.triple-integrals',
   notes: {
-    p1: '在长方体上三层嵌套数值积分 xyz。',
+    p1: '海面取 7 × 5，三层嵌套数值积分 1 + 0.000004z，除以面积得到压不缩时的水深，减去 3200；另把水分成 1 米厚的薄层，逐层算它变回海面处的密度后多出多厚，再相加。',
     p2: '按 z 切片：z 从 0 到 2，截面是 [0,1]×[0,2] 里 xy ≥ z 的部分；x 从 z/2 到 1，y 从 z/x 到 2，数值求面积再对 z 积分。',
     p3: '在单位正方体上三层嵌套数值积分 x + y² + z³。',
     p4: '次序 dx dy dz：z 从 0 到 3，y 从 0 到 2(1 − z/3)，x 从 0 到 1 − y/2 − z/3，被积函数 x。',
   },
   compute() {
     // p1
-    const p1 = integrate3((x, y, z) => x * y * z, 0, 1, () => 0, () => 2, () => 0, () => 3);
+    const density = (z: number): number => 1 + 0.000004 * z; // 海面处的密度取 1
+    const p1 = integrate3((_x, _y, z) => density(z), 0, 7, () => 0, () => 5, () => 0, () => 3200) / 35 - 3200;
+    let rise = 0;
+    for (let k = 0; k < 3200; k++) rise += density(k + 0.5) - 1;
+    if (Math.abs(rise - p1) > 1e-6) throw new Error('p1：两种办法不一致');
 
     // p2：体积 = ∫_0^2 面积{(x,y) ∈ [0,1]×[0,2] : xy ≥ z} dz
     const area = (z: number): number => integrate2(() => 1, z / 2, 1, (x) => z / x, () => 2);

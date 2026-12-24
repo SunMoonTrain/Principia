@@ -1,27 +1,38 @@
 - id: p1
   tier: easy
   statement: |
-    光滑水平面上，劲度系数$200\,\mathrm{N/m}$的弹簧连着物块做简谐运动，振幅是$3.0\,\mathrm{cm}$。求振动的机械能，弹性势能以弹簧原长为零点。
+    台北 101 大楼高处吊着一个 660 吨的钢球，用来减轻大楼的摇晃。2015 年 8 月，台风苏迪勒把它推得偏离中间整整$1.0\,\mathrm m$，这是公布过的最大一次。
+
+    把球当作弹簧振子，振幅是$1.0\,\mathrm m$，周期按大楼摇晃的$6.7\,\mathrm s$算。一个水煮蛋的热量约$330\,\mathrm{kJ}$。先猜：球振动的机械能抵得上几个水煮蛋？再算，结果保留两位有效数字。
   answer:
     type: number
-    value: 0.5*200*0.03^2
-    unit: |
-      $\mathrm J$
+    value: 0.5*660000*(2*pi/6.7)^2/330000
+  tolerance: { rel: 1.0e-2 }
   hints:
     - |
-      机械能和振幅有什么关系？要不要知道物块的质量？
+      机械能由劲度系数和振幅定。知道了质量和周期，劲度系数是多少？
     - |
-      在离平衡位置最远的地方，动能为零，机械能全是弹性势能$\frac12kA^2$。
+      ${k=m\omega_0^2}$，${\omega_0=\frac{2\pi}T}$，所以${E=\frac12m\omega_0^2A^2}$。
     - |
-      ${E=\frac12kA^2=\frac12\times200\times0.030^2\,\mathrm J=0.090\,\mathrm J}$，填 0.090。
+      ${\omega_0=\frac{2\pi}{6.7\,\mathrm s}\approx0.938\,\mathrm{rad/s}}$，所以
+
+      $$
+      E=\frac12\times6.6\times10^5\times0.938^2\times1.0^2\,\mathrm J\approx2.9\times10^5\,\mathrm J .
+      $$
+
+      除以$330\,\mathrm{kJ}$，约是 0.88 个。填 0.88。
   solution: |
-    在两端速度为零，机械能全是弹性势能：
+    ${\omega_0=\frac{2\pi}T\approx0.938\,\mathrm{rad/s}}$，相当于劲度系数${k=m\omega_0^2\approx5.8\times10^5\,\mathrm{N/m}}$。机械能是
 
     $$
-    E=\frac12kA^2=\frac12\times200\times0.030^2\,\mathrm J=0.090\,\mathrm J .
+    E=\frac12kA^2=\frac12m\omega_0^2A^2\approx2.9\times10^5\,\mathrm J=290\,\mathrm{kJ} .
     $$
 
-    机械能守恒，所以这也是任何时刻的机械能。它和物块的质量无关，质量只影响振动的快慢。
+    ${\frac{290}{330}\approx0.88}$，还不到一个水煮蛋。
+
+    球虽然重，走得却慢，最快时也只有${\omega_0A\approx0.94\,\mathrm{m/s}}$，比人散步还慢。鸡蛋这一头又很能装，$330\,\mathrm{kJ}$够把一吨重的东西举高三十多米。
+
+    这只是球在一刻里存着的机械能。它一边晃，底下的阻尼器一边消耗，风又一直补进来，整场台风里经过它的能量要多得多。
 
 - id: p2
   tier: easy

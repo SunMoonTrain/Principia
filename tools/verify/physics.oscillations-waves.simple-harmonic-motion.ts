@@ -20,14 +20,15 @@ function isShm(f: (t: number) => number): boolean {
 export const verification: Verification = {
   lesson: 'physics.oscillations-waves.simple-harmonic-motion',
   notes: {
-    p1: 'T = 2π√(0.20/80)；和用 RK4 积分 m ẍ = −kx、量 10 个周期的向上过零时刻核对。',
+    p1: '波长和频率成反比，频率 ∝ √(k/m)，质量加倍，波长是 760√2 nm；和用 RK4 积分质量 1、2 的两个振子（k 相同）、量 10 个周期，用周期之比乘 760 核对。',
     p2: '按定义逐条：在 7 个时刻上数值算 ẍ/x，是同一个负数才是简谐运动。A cos t + cos 2t 的比值在变（错）；B sin t cos t = ½ sin 2t，比值恒为 −4（对）；C e^{−0.1t} cos t 比值在变（错）；D cos t − √3 sin t = 2cos(t + π/3)，比值恒为 −1（对）。',
     p3: 'ω0 = 4 rad/s，A = √(0.03² + (0.16/4)²) = 0.05 m，cos φ = 0.6、sin φ = −0.8，第一次到最远处是 ω0t + φ = 0；和 RK4 积分、找速度由正变负的时刻（位移的第一个极大值）核对。',
     p4: '静止时伸长 Δl = mg/k，T = 2π√(Δl/g)；和带重力积分竖直的弹簧振子（取 m = 0.3 kg，k = mg/Δl）、量相邻两个最低点的间隔核对。周期和多拉的 1.0 cm 无关。',
   },
   compute() {
-    // p1（s）
-    const p1 = agree(periodOf(oscillator(0.2, 0, 80), [0.01, 0], 0, 1e-4, 10), 2 * Math.PI * Math.sqrt(0.2 / 80), 'p1 周期', 1e-9);
+    // p1（nm）：光的波长 ∝ 1/频率 ∝ 振动的周期
+    const TofMass = (m: number) => periodOf(oscillator(m, 0, 40), [0.01, 0], 0, 1e-4, 10);
+    const p1 = agree((760 * TofMass(2)) / TofMass(1), 760 * Math.SQRT2, 'p1 重水吸收的波长', 1e-9);
 
     // p2
     const opts = [(t: number) => Math.cos(t) + Math.cos(2 * t), (t: number) => Math.sin(t) * Math.cos(t), (t: number) => Math.exp(-0.1 * t) * Math.cos(t), (t: number) => Math.cos(t) - Math.sqrt(3) * Math.sin(t)];

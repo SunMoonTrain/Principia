@@ -1,30 +1,43 @@
 - id: p1
   tier: easy
   statement: |
-    一维链有 4 个小球，每个质量$0.010\,\mathrm{kg}$，间距$0.10\,\mathrm m$，绳的张力是$10\,\mathrm N$。求最低的简正频率。答案写成角频率（angular frequency），保留三位有效数字。
+    一维链按某个简正模振动时，有时会有小球一直不动，别的小球照样振。
+
+    下面几条链的小球数$N$都是偶数，正中间没有小球。哪几条能找到一个简正模，里面有小球一直不动？
   answer:
-    type: number
-    value: 2*100*sin(pi/10)
-    unit: |
-      $\mathrm{rad/s}$
-  tolerance: { rel: 5.0e-3 }
+    type: choice
+    multiple: true
+    options:
+      - |
+        $N=6$
+      - |
+        $N=8$
+      - |
+        $N=10$
+      - |
+        $N=12$
+      - |
+        $N=14$
+    value: [2, 5]
   hints:
     - |
-      最低的是${n=1}$的简正模。
+      第$n$个简正模里，第$j$个小球的振幅正比于$\sin\frac{jn\pi}{N+1}$。它什么时候是零？
     - |
-      ${\omega_1=2\sqrt{\frac T{ma}}\sin\frac\pi{2(N+1)}}$，${N=4}$。
+      $jn$要是$N+1$的倍数。可是$j$、$n$都不超过$N$。$N+1$是质数时，做得到吗？
     - |
-      先算${\sqrt{\frac T{ma}}=\sqrt{\frac{10}{0.010\times0.10}}\,\mathrm{rad/s}=100\,\mathrm{rad/s}}$。
+      五个$N+1$依次是 7、9、11、13、15。
 
-      所以${\omega_1=200\sin\frac\pi{10}\,\mathrm{rad/s}\approx61.8\,\mathrm{rad/s}}$，填 61.8。
+      7、11、13 是质数。$j$、$n$都比它小，乘积就不会是它的倍数，所以没有小球一直不动。
+
+      ${9=3\times3}$，取${n=3}$，第 3、6 个小球不动。${15=3\times5}$，取${n=3}$，第 5、10 个小球不动。选 B、E。
   solution: |
-    ${\sqrt{\frac T{ma}}=100\,\mathrm{rad/s}}$，所以
+    选 B、E。第$j$个小球不动，就是${\sin\frac{jn\pi}{N+1}=0}$。这要求$jn$是$N+1$的倍数。$j$、$n$都不超过$N$。
 
-    $$
-    \omega_1=2\times100\,\mathrm{rad/s}\times\sin\frac\pi{10}\approx61.8\,\mathrm{rad/s} .
-    $$
+    - A、C、D：$N+1$是 7、11、13，都是质数。质数要整除$jn$，就得整除$j$或$n$，可是这两个都比它小。所以每个简正模里，每个小球都在振。
+    - B：${N+1=9=3\times3}$。${n=3}$时，第 3、6 个小球不动。
+    - E：${N+1=15=3\times5}$。${n=3}$时，第 5、10 个小球不动。${n=5}$时，第 3、6、9、12 个不动。
 
-    这时 4 个小球都在同一侧，第$j$个的振幅正比于$\sin\frac{j\pi}5$。中间两个大，两边两个小。
+    小球多少不要紧，要紧的是$N+1$能不能分解。小球数加一是质数的链，没有一个小球能一直歇着。连续的弦不挑，从第 2 个简正模起，弦的中间都有不动的点。换成小球，那些点可以全落在两个小球之间的绳上。
 
 - id: p2
   tier: easy
@@ -100,28 +113,44 @@
 - id: p4
   tier: medium
   statement: |
-    一根弦两端固定，长$0.60\,\mathrm m$，线密度$3.0\,\mathrm{g/m}$，张力$60\,\mathrm N$。把它看成小球数很多的一维链，取连续极限。求它最低的振动频率（以赫兹为单位），结果保留三位有效数字。
+    1728 年，弦的波动方程还没有人写出来。约翰·伯努利（Johann Bernoulli）从一串小球算起。他把弦的质量平分给$N$个小球，等距串在没有质量的线上，两端固定，张力和长度都同弦一样。$N$从 1 一直取到 6，取到 6 时，他碰上了一个三次方程。
+
+    例 2 里那条 10 个小球的链，最低的简正频率和弦只差千分之几。伯努利串 6 个小球时，最低的简正频率是弦的百分之几？先猜，再算，结果保留三位有效数字。
   answer:
     type: number
-    value: sqrt(60/0.003)/(2*0.6)
+    value: 200*sqrt(42)*sin(pi/14)/pi
     unit: |
-      $\mathrm{Hz}$
-  tolerance: { rel: 5.0e-3 }
+      $\%$
+  tolerance: { rel: 3.0e-3 }
   hints:
     - |
-      连续极限下${\omega_n=\frac{n\pi v}\ell}$，${v=\sqrt{\frac T\mu}}$。
+      设弦的质量是$M$，长$\ell$。他的每个小球质量是多少，间距又是多少？$\frac ma$还等于弦的线密度$\frac M\ell$吗？
     - |
-      最低的是${n=1}$，频率是${f_1=\frac{\omega_1}{2\pi}=\frac v{2\ell}}$。注意线密度要换成$\mathrm{kg/m}$。
+      ${m=\frac M6}$，${a=\frac\ell7}$，代进${\omega_1=2\sqrt{\frac T{ma}}\sin\frac\pi{14}}$。弦的最低简正频率是${\frac{\pi v}\ell=\pi\sqrt{\frac T{M\ell}}}$。
     - |
-      ${v=\sqrt{\frac{60}{0.0030}}\,\mathrm{m/s}\approx141.4\,\mathrm{m/s}}$，${f_1=\frac{141.4}{1.20}\,\mathrm{Hz}\approx118\,\mathrm{Hz}}$，填 118。
+      ${ma=\frac{M\ell}{42}}$，所以${\omega_1=2\sqrt{42}\sin\frac\pi{14}\sqrt{\frac T{M\ell}}\approx2.884\sqrt{\frac T{M\ell}}}$。
+
+      弦最低的简正频率是${\pi\sqrt{\frac T{M\ell}}\approx3.142\sqrt{\frac T{M\ell}}}$。
+
+      两者之比约是${\frac{2.884}{3.142}\approx0.918}$，填 91.8。
   solution: |
-    先算${v=\sqrt{\frac T\mu}=\sqrt{\frac{60}{3.0\times10^{-3}}}\,\mathrm{m/s}\approx141.4\,\mathrm{m/s}}$。最低的角频率是${\omega_1=\frac{\pi v}\ell}$，所以
+    设弦的质量是$M$。小球质量${m=\frac M6}$，6 个小球把线隔成 7 段，${a=\frac\ell7}$。代进简正频率的公式，
 
     $$
-    f_1=\frac{\omega_1}{2\pi}=\frac v{2\ell}\approx118\,\mathrm{Hz} .
+    \omega_1=2\sqrt{\frac T{ma}}\sin\frac\pi{14}=2\sqrt{42}\,\sin\frac\pi{14}\sqrt{\frac T{M\ell}} .
     $$
 
-    频率和$\sqrt T$成正比，拧紧弦，音调变高。
+    弦的线密度是$\frac M\ell$，最低的简正频率是${\frac{\pi v}\ell=\pi\sqrt{\frac T{M\ell}}}$。两者之比是
+
+    $$
+    \frac{2\sqrt{42}}\pi\sin\frac\pi{14}\approx0.918 .
+    $$
+
+    照例 2 去猜，会猜到九成九，其实低了$8\%$。
+
+    毛病出在怎样分质量。每个小球左右各管半段线，该分到$\frac M7$。两头剩下的两个半段靠着固定的端点，几乎不动，本来不该算到小球头上。伯努利把它们也分给了小球，小球重了，就振得慢。
+
+    只要把每个小球改成$\frac M7$，6 个就到$99.2\%$。照他的分法，要串 51 个才差不到$1\%$。不过小球越多，两种分法越接近，最后都变成同一根弦。伯努利在同一篇文章里也算了连续的弦，结果和泰勒（Brook Taylor）早先得到的一样。
 
 - id: p5
   tier: hard

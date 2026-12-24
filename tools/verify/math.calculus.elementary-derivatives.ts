@@ -22,13 +22,20 @@ function convexMin(g: (x: number) => number, lo: number, hi: number): number {
 export const verification: Verification = {
   lesson: 'math.calculus.elementary-derivatives',
   notes: {
-    p1: '按定义外推 3ˣ 的差商在 x = 2 处的极限。',
+    p1: '两种办法。一、照题意估：正弦在 60° 和 0° 处的斜率按定义外推，两格合起来是 225 乘上斜率之比再乘 2。二、照表的做法直接算：3438 sin x 在两格上各增加多少，四舍五入到整数再相加（119 + 106）；顺便核对第一格是 225。',
     p2: '按定义外推 ∛(x²) 的差商在 x = 8 处的极限。',
     p3: '按定义外推 sin x/(1 + cos x) 的差商在 x = π/3 处的极限。',
     p4: '相切即 aˣ − x 的最小值恰为 0（aˣ − x 对 x 是凸的）：对每个 a 用三分法在 [−5, 30] 上求最小值，再对 a 在 [1.05, 2] 上二分，找最小值由负变正的那个 a。',
   },
   compute() {
-    const p1 = derivativeAt((x) => 3 ** x, 2);
+    const estimate = (2 * 225 * derivativeAt(Math.sin, Math.PI / 3)) / derivativeAt(Math.sin, 0);
+    const entry = (k: number): number => {
+      const jya = (j: number): number => 3438 * Math.sin((j * 3.75 * Math.PI) / 180);
+      return Math.round(jya(k) - jya(k - 1));
+    };
+    const p1 = Math.round(estimate);
+    if (entry(1) !== 225 || entry(16) !== 119 || entry(17) !== 106) throw new Error('p1：和表里的数对不上');
+    if (Math.abs(estimate - p1) > 1e-6 || entry(16) + entry(17) !== p1) throw new Error('p1：两种办法不一致');
     const p2 = derivativeAt((x) => Math.cbrt(x * x), 8);
     const p3 = derivativeAt((x) => Math.sin(x) / (1 + Math.cos(x)), Math.PI / 3);
     const gap = (a: number): number => convexMin((x) => a ** x - x, -5, 30);
