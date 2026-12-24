@@ -266,6 +266,24 @@ glossary:
       两个李代数之间守住括号的线性映射：$\varphi([X,Y])=[\varphi(X),\varphi(Y)]$。
     definedIn: math.representation-theory.lie-algebras
     anchor: def-lie-algebra-homomorphism
+  - id: math.representation-theory.intertwiner
+    zh: |
+      交缠算子
+    en: |
+      intertwining operator
+    brief: |
+      同一个群的两个表示$V$、$W$之间的线性映射$T:V\to W$，对群里每个$g$都有$T(g\vb v)=g(T\vb v)$。
+    definedIn: math.representation-theory.schur-lemma
+    anchor: def-intertwiner
+  - id: math.representation-theory.schur-lemma
+    zh: |
+      舒尔引理
+    en: |
+      Schur's lemma
+    brief: |
+      同一个群的两个不可约表示之间，交缠算子不是零就可逆。复数上，有限维的不可约表示到自己的交缠算子都是$\lambda I$。
+    definedIn: math.representation-theory.schur-lemma
+    anchor: thm-schur
   - id: math.representation-theory.invariant-inner-product
     zh: |
       不变内积
