@@ -640,6 +640,69 @@ glossary:
       环里的非零元素$a$，有非零的$b$使$ab=0$或$ba=0$。这里$0$不算零因子。可逆元都不是零因子。
     definedIn: math.abstract-algebra.rings
     anchor: def-zero-divisor
+  - id: math.abstract-algebra.direct-product
+    zh: |
+      直积
+    en: |
+      direct product
+    brief: |
+      群$G$、$H$的直积$G\times H$由全体有序对$(g,h)$组成，逐个分量相乘：$(g,h)(g',h')=(gg',hh')$。多个群照样规定。
+    definedIn: math.abstract-algebra.direct-products
+    anchor: def-direct-product
+  - id: math.abstract-algebra.internal-direct-product
+    zh: |
+      内直积
+    en: |
+      internal direct product
+    brief: |
+      $H$、$K$都是$G$的正规子群，只共用单位元，并且$G$的每个元素都写得成$hk$时，说$G$是它们的内直积；这时$G\cong H\times K$。
+    definedIn: math.abstract-algebra.direct-products
+    anchor: def-internal-product
+  - id: math.abstract-algebra.chinese-remainder-theorem
+    zh: |
+      中国剩余定理
+    en: |
+      Chinese remainder theorem
+    brief: |
+      正整数$n_1,\dots,n_k$两两互素、积是$N$时，$\Z_N\cong\Z_{n_1}\times\dots\times\Z_{n_k}$；除以各$n_i$的余数任意给，模$N$恰有一类整数符合。
+    definedIn: math.abstract-algebra.direct-products
+    anchor: thm-crt
+  - id: math.abstract-algebra.burnside-lemma
+    zh: |
+      伯恩赛德引理
+    en: |
+      Burnside's lemma
+    brief: |
+      有限群$G$作用在有限集$X$上时，轨道的条数等于$\frac1{|G|}\sum_{g\in G}|X^g|$，$X^g$是$g$留在原处的点的集合。也叫柯西-弗罗贝尼乌斯引理。
+    definedIn: math.abstract-algebra.burnside
+    anchor: thm-burnside
+  - id: math.abstract-algebra.solvable-group
+    zh: |
+      可解群
+    en: |
+      solvable group
+    brief: |
+      有有限的一串子群${\{e\}=G_0\le\dots\le G_n=G}$的群$G$，每个$G_i$在$G_{i+1}$里正规，商群$G_{i+1}/G_i$是阿贝尔群。
+    definedIn: math.abstract-algebra.solvable-groups
+    anchor: def-solvable-group
+  - id: math.abstract-algebra.commutator
+    zh: |
+      换位子
+    en: |
+      commutator
+    brief: |
+      群里的元素$[a,b]=aba^{-1}b^{-1}$，由$ab=[a,b]\,ba$，它记下两种次序差多少；它等于$e$当且仅当$ab=ba$。
+    definedIn: math.abstract-algebra.solvable-groups
+    anchor: def-commutator
+  - id: math.abstract-algebra.commutator-subgroup
+    zh: |
+      换位子群
+    en: |
+      commutator subgroup
+    brief: |
+      群$G$里有限个换位子$aba^{-1}b^{-1}$之积（$e$也算）组成的正规子群$G'$，也叫导群。$N$正规时，$G/N$是阿贝尔群当且仅当$G'\subseteq N$。
+    definedIn: math.abstract-algebra.solvable-groups
+    anchor: def-derived-subgroup
   - id: math.abstract-algebra.integral-domain
     zh: |
       整环
