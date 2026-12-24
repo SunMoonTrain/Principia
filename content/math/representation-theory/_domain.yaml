@@ -57,6 +57,16 @@ macros:
     \operatorname{Sym}
   \SL: |
     \mathrm{SL}
+  \dd: |
+    \mathop{}\!\mathrm{d}
+  \dv: |
+    \frac{\mathrm{d} #1}{\mathrm{d} #2}
+  \pdv: |
+    \frac{\partial #1}{\partial #2}
+  \Re: |
+    \operatorname{Re}
+  \Im: |
+    \operatorname{Im}
 glossary:
   - id: math.representation-theory.representation
     zh: |
