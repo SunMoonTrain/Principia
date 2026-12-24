@@ -118,18 +118,41 @@ function p1(): number[] {
     real([[0, -1], [1, 1]]),
     real([[0, 1], [1, 0]]),
     real([[1, 1], [0, 1]]),
-    real([[-1, 0], [0, -1]]),
-    rot(45),
+    real([[1, 1], [0, -1]]),
+    real([[0, -1], [1, 0]]),
   ];
-  if (options.some((A) => same(A, rot(60)))) throw new Error('题面说五个矩阵都不是转 60° 的矩阵');
+  if (options.some((A) => A.flat().some((x) => !Number.isInteger(x[0]) || x[1] !== 0))) throw new Error('题面说只许填整数');
+  if (!same(options[4], rot(90))) throw new Error('解答说选项 E 是转 90°');
+  // 解答说选项 A 是转 60° 换到基 u、v（v 是 u 转 60°）；任取一个 u 核一次
+  const u = real([[1.3], [0.4]]);
+  const v = mul(rot(60), u);
+  const P: M = [[u[0][0], v[0][0]], [u[1][0], v[1][0]]];
+  if (!same(mul(mul(inv(P), rot(60)), P), options[0])) throw new Error('选项 A 应是转 60° 换基');
   const z6: Table = Array.from({ length: 6 }, (_, k) => Array.from({ length: 6 }, (_, l) => (k + l) % 6));
-  return options.flatMap((A, i) => {
+  const byTable = options.flatMap((A, i) => {
     if (detInv(A).inv === null) return [];
     const rho = z6.map((_, k) => mpow(A, k));
     let wellDefined = true;
     for (let k = -12; k <= 12; k++) if (!same(mpow(A, k), rho[((k % 6) + 6) % 6])) wellDefined = false;
     return wellDefined && isRep(z6, rho) ? [i + 1] : [];
   });
+  // 第二种办法：拿整数点去走。每走一步乘一次 A，两个基向量都恰好 6 步回到出发点，才能当 A
+  const step = [
+    ([x, y]: number[]) => [-y, x + y],
+    ([x, y]: number[]) => [y, x],
+    ([x, y]: number[]) => [x + y, y],
+    ([x, y]: number[]) => [x + y, -y],
+    ([x, y]: number[]) => [-y, x],
+  ];
+  const byWalk = step.flatMap((f, i) =>
+    [[1, 0], [0, 1]].every((v) => {
+      let w = v;
+      for (let k = 0; k < 6; k++) w = f(w);
+      return w[0] === v[0] && w[1] === v[1];
+    }) ? [i + 1] : [],
+  );
+  if (byTable.join() !== byWalk.join()) throw new Error('p1 两种办法不一致');
+  return byTable;
 }
 
 // ---------------------------------------------------------------------------
@@ -215,13 +238,19 @@ function p3(): number {
     for (const m of cands[chosen.length]) rec([...chosen, m]);
   };
   rec([]);
+  // 解答末段：照着系数直接抄，1/(1 − λ) 代进自己差一个负号；两种定法各是给照抄的矩阵添 3 个、4 个负号
+  assert(!isRep(t, CROSS) && t[3][3] === 4 && same(mul(CROSS[3], CROSS[3]), scale(c(-1), CROSS[4])), 'p3：照抄应差一个负号');
+  const flips = Array.from({ length: 64 }, (_, bits) => CROSS.map((m, i) => scale(c((bits >> i) & 1 ? -1 : 1), m)))
+    .filter((rho) => isRep(t, rho))
+    .map((rho) => rho.filter((m, i) => !same(m, CROSS[i])).length);
+  assert(flips.sort().join() === '3,4' && flips.length === count, 'p3：两种定法应各添 3 个、4 个负号');
   return count;
 }
 
 // ---------------------------------------------------------------------------
-// p4：五种改法。拿一批 D_4 的表示去试：平面的 2 维、四个角的 4 维、四种 1 维、几个直接拼成的分块，
+// p4：取逆、转置、取共轭各做或不做，8 种改法。拿一批 D_4 的表示去试：平面的 2 维、四个角的 4 维、1 维的、几个直接拼成的分块，
 // 再各用不规则的复矩阵换基（免得全是实的、正交的矩阵把差别盖住）。
-// 能推翻的由反例推翻；全过的三种另有一行证明，写在 notes 里。
+// 能推翻的由反例推翻；全过的另由第二种办法证实：对一批随手取的可逆复矩阵，看改法保不保持乘积。
 // ---------------------------------------------------------------------------
 function sampleReps(): M[][] {
   const plane = D4.el.map(planeOf);
@@ -243,10 +272,23 @@ function sampleReps(): M[][] {
   if (!reps.every((rho) => isRep(D4.t, rho))) throw new Error('检验用的册子本身应是表示');
   return reps;
 }
-function p4(): number[] {
-  const ops: ((m: M) => M)[] = [transpose, conj, inv, (m) => scale(detInv(m).det, m), (m) => transpose(inv(m))];
+function p4(): number {
+  const basic = [inv, transpose, conj];
+  const ops = Array.from({ length: 8 }, (_, bits) => (m: M) => basic.reduce((x, f, i) => ((bits >> i) & 1 ? f(x) : x), m));
   const reps = sampleReps();
-  return ops.flatMap((f, i) => (reps.every((rho) => isRep(D4.t, rho.map(f))) ? [i + 1] : []));
+  const good = ops.map((f) => reps.every((rho) => isRep(D4.t, rho.map(f))));
+  // 题面说几样都做时先后不影响结果
+  const probe: M[] = Array.from({ length: 6 }, (_, k) => [
+    [c(1 + k, 2), c(0.5, k - 3)],
+    [c(k * 0.7 - 1, 1), c(3 - k, 0.25 * k + 1)],
+  ]);
+  for (const m of probe) for (const f of basic) for (const g of basic) assert(same(f(g(m)), g(f(m))), 'p4：三样操作应两两可换先后');
+  // 第二种办法：改法对随手取的 A、B 保持乘积，就对每一本册子都行
+  const keeps = ops.map((f) => probe.every((a) => probe.every((b) => same(f(mul(a, b)), mul(f(a), f(b))))));
+  assert(good.join() === keeps.join(), 'p4 两种办法不一致');
+  // 解答末句：一定行的改法自己组成群。每样操作做两次等于不做，先后随意，所以接连做就是编号按位异或
+  assert(good.every((a, i) => good.every((b, j) => !a || !b || good[i ^ j])), 'p4：一定行的改法应封闭');
+  return good.filter(Boolean).length;
 }
 
 // ---------------------------------------------------------------------------
@@ -306,7 +348,19 @@ function checkQuaternion(): void {
   assert(isRep(q8Table, half), 'p7（1）应是表示');
   const blow = (m: M): M => m.flatMap((row) => [row.flatMap((x) => [c(x[0]), c(-x[1])]), row.flatMap((x) => [c(x[1]), c(x[0])])]);
   const big = Q8.map(blow);
-  assert(isRep(q8Table, big) && big.every((m, i) => big.every((n, j) => i === j || !same(m, n))), 'p7（3）4×4 实矩阵应忠实');
+  assert(isRep(q8Table, big) && big.every((m, i) => big.every((n, j) => i === j || !same(m, n))), 'p7（4）4×4 实矩阵应忠实');
+  assert(same(big[2], real([[0, 0, 0, 1], [0, 0, -1, 0], [0, 1, 0, 0], [-1, 0, 0, 0]])), 'p7（4）i 的 4×4 矩阵');
+  assert(same(big[4], real([[0, 0, -1, 0], [0, 0, 0, -1], [1, 0, 0, 0], [0, 1, 0, 0]])), 'p7（4）j 的 4×4 矩阵');
+  // p5（1）：换过基的 L、M，反复相乘直到不再有新的，正好 8 个，乘法表和 Q_8 一样
+  const P: M = [[c(2, 1), c(1)], [c(0, 1), c(1, -1)]];
+  const L = mul(mul(inv(P), Q8[2]), P);
+  const N = mul(mul(inv(P), Q8[4]), P);
+  assert(same(mul(L, L), scale(c(-1), eye(2))) && same(mul(N, N), scale(c(-1), eye(2))) && same(mul(L, N), scale(c(-1), mul(N, L))), 'p5（1）的三条式子');
+  const got: M[] = [L, N];
+  for (let i = 0; i < got.length; i++) for (const g of [L, N]) if (!got.some((m) => same(m, mul(got[i], g)))) got.push(mul(got[i], g));
+  assert(got.length === 8, 'p5（1）应得 8 个矩阵');
+  const LN = mul(L, N);
+  assert(isRep(q8Table, [eye(2), L, N, LN].flatMap((m) => [m, scale(c(-1), m)])), 'p5（1）应和 Q_8 的乘法表一样');
 }
 
 function checkP5P6P8(): void {
@@ -334,28 +388,32 @@ function checkP5P6P8(): void {
       assert(same(mpow(R, n), eye(3)) && same(mul(S, S), eye(3)) && same(mul(mul(S, R), S), inv(R)), 'p6 的三条式子');
     assert(same(mul(mul(inv(P), R), P), R) && same(mul(mul(inv(P), diag(c(1), c(-1), c(1))), P), diag(c(-1), c(1), c(1))), 'p6（3）的 P');
   }
-  // p8：24 点一圈，f 是只在 8 点为 1 的早高峰
+  // p8（1）（2）：24 点一圈，f 只在格林尼治 12 点为 1；快、慢两套约定各写成 24 个 24×24 的矩阵
   const mod = (t: number) => ((t % 24) + 24) % 24;
-  const f = (t: number) => (mod(t) === 8 ? 1 : 0);
   const peak = (h: (t: number) => number) => Array.from({ length: 24 }, (_, t) => t).filter((t) => h(t) === 1).join(',');
-  const fast = (h: (t: number) => number) => (t: number) => h(t - 1);
-  const back = (h: (t: number) => number) => (t: number) => h(-t);
-  assert(peak(fast(f)) === '9' && peak(back(fast(f))) === '15' && peak(fast(back(f))) === '17', 'p8（1）（2）');
-  const his = (h: (t: number) => number) => (t: number) => h(t + 1);
-  assert(peak((t) => f(-t - 1)) === '15' && peak(back(his(f))) === '17', 'p8（4）');
-  // 报告里给 p8（4）建议的新问：f(g·x) 的规定是表示，当且仅当任两个操作交换。在 D_4 作用于四个角、两条对角线上各核一次
+  const f = (t: number) => (mod(t) === 12 ? 1 : 0);
+  assert(peak((t) => f(t - 8)) === '20' && peak((t) => f(t + 8)) === '4' && 20 - 4 === 16, 'p8（1）（2）的钟点');
+  const z24 = add([24]);
+  const onFunctions = (from: (t: number) => number): M => real(Array.from({ length: 24 }, (_, t) => Array.from({ length: 24 }, (_x, u) => (mod(from(t)) === u ? 1 : 0))));
+  const fast = z24.el.map(([k]) => onFunctions((t) => t - k));
+  const slow = z24.el.map(([k]) => onFunctions((t) => t + k));
+  const F = onFunctions((t) => -t);
+  assert(isRep(z24.t, fast) && isRep(z24.t, slow) && fast.every((m, k) => same(mul(mul(inv(F), m), F), slow[k])), 'p8（2）两套都是表示，F 换过去');
+  // p8（3）：f(g·x) 的规定是表示，当且仅当任两种挪法先后随意。在 D_4 作用于四个角、两条对角线上各核一次
   const rule = (acts: number[][], t: Table) => isRep(t, acts.map((p) => transpose(permMatrix(p))));
   const diagActs = D4.el.map((p) => (p[0] % 2 === 0 ? [0, 1] : [1, 0]));
   assert(!rule(D4.el, D4.t) && rule(diagActs, D4.t), 'f(g·x)：四个角上不行，两条对角线上行');
+  const [r, s] = [[1, 2, 3, 0], [1, 0, 3, 2]];
+  assert(r[s[0]] === 2 && s[r[0]] === 0, 'p8（3）：rs 把 1 号角送到 3 号角，sr 不动 1 号角');
 }
 
 export const verification: Verification = {
   lesson: 'math.representation-theory.representations',
   notes: {
-    p1: '对 k = −12…12 核 A^k 只由 k 除以 6 的余数决定，再核 Z_6 的 36 个乘积。',
+    p1: '对 k = −12…12 核 A^k 只由 k 除以 6 的余数决定，再核 Z_6 的 36 个乘积。另用整数点走 6 步看回不回到原处，两种办法一致。',
     p2: '每个数都是 8 次单位根（g^8 = e）；8 个元素逐个试 8 种，按 64 个乘积剪枝，数剩下几种。',
     p3: '真代入数值得到六个式子的乘法表；阶是 n 的式子恰有 n 个可能的倍数，1·2·2·3·3·2 = 72 种组合逐个核 36 个乘积。',
-    p4: '拿 14 本 D_4 的册子（含用复矩阵换过基的）核改完以后的 64 个乘积和可逆。A、C 有反例。B、D、E 全过，一般的理由：取共轭保持乘积；det 是乘法的，数能提到前面；(ab)⁻¹ᵀ = a⁻¹ᵀ b⁻¹ᵀ。',
+    p4: '8 种改法各拿 14 本 D_4 的册子（含用复矩阵换过基的）核 64 个乘积和可逆。另对一批随手取的可逆复矩阵核改法保不保持乘积，两种办法一致。取逆、转置各把次序颠倒一次，取共轭不颠倒，所以前两样同做或同不做才行。',
   },
   compute() {
     if (D4.el.length !== 8) throw new Error('正方形的对称应有 8 个');
@@ -366,7 +424,7 @@ export const verification: Verification = {
       p1: { type: 'choice', value: p1() },
       p2: { type: 'number', value: p2() },
       p3: { type: 'number', value: p3() },
-      p4: { type: 'choice', value: p4() },
+      p4: { type: 'number', value: p4() },
     };
   },
 };

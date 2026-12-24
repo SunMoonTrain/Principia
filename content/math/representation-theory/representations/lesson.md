@@ -5,10 +5,10 @@ title: |
 goal: |
   会把群表示写成从群到可逆矩阵群的同态，由群作用写出置换表示，并判断两个表示是否等价。
 prerequisites: [math.abstract-algebra.homomorphisms, math.abstract-algebra.group-actions, math.linear-algebra.complex-eigenvalues]
-minutes: 106
+minutes: 111
 summary: |
   表示是群到可逆矩阵群的同态；同一个$P$换基，换得过去才等价。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -85,21 +85,23 @@ $$
 
 它说的是，任取一个点，转出四个像，四个像的平均总落在正中心。甲的四张表加起来，16 个数全是 1。它说的是，四个旋转轮一遍，每个人在每个角上恰好各站一次。
 
-把一个东西的对称收成一个群，再把群换成矩阵。这样就能用线性代数去查，这些对称限制了什么。量子力学里给状态分类，用的也是这个办法，[对称性与守恒量](lesson:physics.quantum-mechanics.symmetries)的末尾提过。
+把一个东西的对称收成一个群，再把群换成矩阵。这样就能用线性代数去查，这些对称限制了什么。量子力学里给状态分类，用的也是这个办法，[对称性与守恒量](lesson:physics.quantum-mechanics.symmetries)里提过。
 
 ### 表示的定义
 
 ::anchor{id="def-general-linear-group"}
 设$V$是复数上的有限维（finite-dimensional）向量空间（vector space），不是只有零向量的空间。$V$上的可逆（invertible）线性算子（linear operator）全体，在复合（composition）下组成群，记作$\GL(V)$，叫作一般线性群（general linear group）。$n$阶可逆复矩阵全体对乘法组成的群记作$\GL(n,\C)$。
 
-为什么是群：可逆算子接连做，还是可逆算子。它的逆也可逆，什么都不动的算子$I$是单位元（identity element）。给$V$取定一组基（basis），每个算子就写成一个$n$阶矩阵，接连做变成矩阵相乘。所以取定基以后，$\GL(V)$和$\GL(n,\C)$是同构（isomorphic）的两个群，可以换着说。
+为什么是群：可逆算子接连做，倒回去做，都还是可逆算子。什么都不动的算子$I$是单位元（identity element）。
+
+$V$是$n$维时，取定一组基（basis），每个算子就写成一个$n$阶矩阵，接连做变成矩阵相乘。所以$\GL(V)$和$\GL(n,\C)$同构（isomorphic），可以换着说。
 
 ::anchor{id="def-representation"}
 设$G$是群，$V$是复数上的有限维向量空间，不是只有零向量的空间。群同态（group homomorphism）${\rho:G\to\GL(V)}$叫作$G$在$V$上的:term[表示]{id="math.representation-theory.representation"}（representation）。也就是说，每个$\rho(g)$都是$V$上的可逆线性算子，并且对任意${g,h\in G}$都有${\rho(gh)=\rho(g)\rho(h)}$。$V$的维数（dimension）叫作这个表示的维数，也叫次数（degree）。
 
 读法：给群里每个元素配一个可逆的矩阵，群里怎样乘，矩阵就怎样乘。
 
-$\rho$已经说定时，$\rho(g)\mathbf v$简写成$g\mathbf v$。人们也常说「表示$V$」，只写空间，不写$\rho$。乘法的要求这时写成${(gh)\mathbf v=g(h\mathbf v)}$，靠近$\mathbf v$的先做。
+$\rho$已经说定时，$\rho(g)\vb v$简写成$g\vb v$。人们也常说「表示$V$」，只写空间，不写$\rho$。乘法的要求这时写成${(gh)\vb v=g(h\vb v)}$，靠近$\vb v$的先做。
 
 这正是[群作用](lesson:math.abstract-algebra.group-actions#def-group-action)（group action）的第二条。所以表示就是群在向量空间上的作用，只是多要求一条，每个元素的挪法都是线性的。
 
@@ -115,13 +117,13 @@ $\rho$已经说定时，$\rho(g)\mathbf v$简写成$g\mathbf v$。人们也常�
 
 ### 在复数上做线性代数
 
-线性代数的许多小节写的是实数。基、维数、秩（rank）、相似（similar）、行列式都是这样，特征多项式（characteristic polynomial）和迹（trace）也是。有关的定理，证明只用到加减乘除。所以换成复数照样成立，以后直接用。
+为什么用复数：[$n$阶复矩阵（$n\ge1$）总有特征值](lesson:math.linear-algebra.complex-eigenvalues#def-complex-eigenvalue)。乙的$r$在实数里一个特征向量（eigenvector）也没有，在复数里有$i$和$-i$两个特征值。
 
-换成复数还有一个好处。由[复特征值](lesson:math.linear-algebra.complex-eigenvalues#def-complex-eigenvalue)那一节，$n$阶复矩阵（$n\ge1$）总有特征值。乙的$r$在实数里一个特征向量（eigenvector）也没有，在复数里有$i$和$-i$两个特征值。
+线性代数的许多小节写的是实数。基、维数、秩（rank）、相似（similar）、行列式、特征多项式（characteristic polynomial）、迹（trace）都是这样。有关的定理，证明大多只用到加减乘除，换成复数照样成立，以后直接用。不能照搬的是下面三类：
 
-有两处要改口。[对角化](lesson:math.linear-algebra.diagonalization)（diagonalization）那一节的几条定理，要求特征值是实数。换成复矩阵，这个要求就去掉：$n$阶复矩阵只要有$n$个互不相同的特征值，就能对角化。
-
-牵涉长度和夹角的结论，要先有复数上的:term[内积]{id="math.linear-algebra.inner-product"}（inner product）。这一节用不到。
+- 证明里用到「数是实数」的。比如[复特征值成对出现](lesson:math.linear-algebra.complex-eigenvalues#thm-conjugate-pairs)，说的是实矩阵。复矩阵$\begin{pmatrix}i&0\\0&1\end{pmatrix}$的特征值是$i$和$1$，两个不是一对共轭。
+- 只算实数特征值的，见[对角化](lesson:math.linear-algebra.diagonalization)（diagonalization）那一节。复数特征值也算进来，这个限制就去掉。$n$阶复矩阵只要有$n$个互不相同的特征值，就能对角化。
+- 牵涉长度、夹角、面积、体积的。这一节用不到，用到的时候再说。
 
 ### 由定义立刻得到的两件事
 
@@ -139,7 +141,7 @@ $$
 \rho(g)^N=\rho(g^N)=\rho(e)=I.
 $$
 
-设${\rho(g)\mathbf v=\lambda\mathbf v}$，${\mathbf v\ne\mathbf 0}$。两边反复用$\rho(g)$作用，得${\rho(g)^N\mathbf v=\lambda^N\mathbf v}$。左边是$\mathbf v$，所以${\lambda^N\mathbf v=\mathbf v}$，${\lambda^N=1}$。
+设${\rho(g)\vb v=\lambda\vb v}$，${\vb v\ne\vb 0}$。两边反复用$\rho(g)$作用，得${\rho(g)^N\vb v=\lambda^N\vb v}$。左边是$\vb v$，所以${\lambda^N\vb v=\vb v}$，${\lambda^N=1}$。
 :::
 
 乙的$r$，特征值是$\pm i$，它们的 8 次方都是 1，对得上。某个正整数次幂等于 1 的复数，叫作:term[单位根]{id="math.complex-analysis.root-of-unity"}（root of unity）。
@@ -148,7 +150,19 @@ $$
 
 ### 只要核对几条式子
 
-$D_4$有 8 个元素，任取两个相乘，要核 64 个等式。好在 8 个元素都由$r$、$s$乘出来，核对几条就够了。先看只有一个生成元的情形。
+$D_4$有 8 个元素，任取两个相乘，要核 64 个等式。可是 8 个元素都由$r$、$s$乘出来，能不能只管这两个？
+
+拿正三角形的$D_3$试一次。这里$r$是逆时针转$120^\circ$，$s$还是左右对调。两条老规矩照样成立：翻两次复原，翻、转、再翻就是倒着转。只要两个矩阵守住这两条，是不是就行了？
+
+最省事的办法，是两个口令用同一个矩阵：
+
+$$
+R=S=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+$$
+
+它自乘得$I$，所以${S^2=I}$。又有${SRS=S^3=S}$，正是$R^{-1}$。两条都守住了，可是照样不行。转三次$120^\circ$应该回到原处，${R^3=R}$，矩阵却没有回到$I$。
+
+漏掉的是${r^3=e}$。补上这一条，够不够呢？先看只有一个生成元（generator）的情形。
 
 ::anchor{id="thm-cyclic-criterion"}
 **定理**　设$n$是正整数，$A$是复方阵，${A^n=I}$。则${\rho([k])=A^k}$给出加法群$\Z_n$的一个:term[表示]{id="math.representation-theory.representation"}，并且把$[1]$送到$A$的表示只有这一个。
@@ -204,14 +218,18 @@ $$
 r^k\cdot r^ls^m=r^{k+l}s^m,\qquad r^ks\cdot r^ls^m=r^{k-l}s^{1+m}.
 $$
 
-算到这里，只用了三条式子。$R$、$S$满足同样的三条，把小写换成大写，化出来的指数一模一样。于是$\rho$保持乘法。
+算到这里，只用了三条式子。$R$、$S$满足同样的三条，每一步都能照着再走一遍。先有${SR^lS=(SRS)^l=R^{-l}}$，两边右乘$S$，得${SR^l=R^{-l}S}$。所以
+
+$$
+R^k\cdot R^lS^m=R^{k+l}S^m,\qquad R^kS\cdot R^lS^m=R^{k-l}S^{1+m}.
+$$
+
+和小写的那两条比，指数一模一样。于是$\rho$保持乘法。
 
 表示由$r$、$s$的像定下来，因为每个元素都是它们的积，所以只有这一个。
 :::
 
-回到两本舞谱。直接相乘就得${R^4=S^2=I}$，第三条${SRS=R^{-1}}$前面也核过。由这条定理，两本都是$D_4$的表示，不必再核那 64 个等式。
-
-式子不能少核。比如给$D_3$取${R=S=\begin{pmatrix}0&1\\1&0\end{pmatrix}}$，后两条都成立，可是${R^3=R\ne I}$。转三次$120^\circ$应该回到原处，矩阵却没有回到$I$，所以它不是表示。
+回到两本舞谱。直接相乘就得${R^4=S^2=I}$。第三条${SRS=R^{-1}}$，乙的前面核过，甲的就是留给读者的那一次。由这条定理，两本都是$D_4$的表示，不必再核那 64 个等式。
 
 ### 一维表示
 
@@ -234,14 +252,14 @@ $$
 甲的办法不止能记跳舞。只要一个群把有限个东西换来换去，就能照抄。
 
 ::anchor{id="def-permutation-representation"}
-设群$G$作用在非空有限集（finite set）$X$上。取一个复向量空间，它的一组基$\{\mathbf e_x\}$用$X$的元素编号，规定${g\,\mathbf e_x=\mathbf e_{g\cdot x}}$，再线性地推广到所有向量。这样得到的$G$的:term[表示]{id="math.representation-theory.representation"}，叫作这个群作用的:term[置换表示]{id="math.representation-theory.permutation-representation"}（permutation representation），维数是$X$的元素个数。
+设群$G$作用在非空有限集（finite set）$X$上。取一个复向量空间，它的一组基$\{\vb e_x\}$用$X$的元素编号，规定${g\,\vb e_x=\vb e_{g\cdot x}}$，再线性地推广到所有向量。这样得到的$G$的:term[表示]{id="math.representation-theory.representation"}，叫作这个群作用的:term[置换表示]{id="math.representation-theory.permutation-representation"}（permutation representation），维数是$X$的元素个数。
 
 读法：把每个东西当成一个基向量，群怎样挪东西，就怎样挪基向量。
 
 它确实是表示，在基向量上核一下就行。由群作用的两条，
 
 $$
-g(h\,\mathbf e_x)=\mathbf e_{g\cdot(h\cdot x)}=\mathbf e_{(gh)\cdot x}=(gh)\,\mathbf e_x,\qquad e\,\mathbf e_x=\mathbf e_x .
+g(h\,\vb e_x)=\vb e_{g\cdot(h\cdot x)}=\vb e_{(gh)\cdot x}=(gh)\,\vb e_x,\qquad e\,\vb e_x=\vb e_x .
 $$
 
 所以每个$\rho(g)$都有逆$\rho(g^{-1})$，乘法也配得上。
@@ -275,19 +293,19 @@ $$
 \end{aligned}
 $$
 
-最后一步用了${(gh)^{-1}=h^{-1}g^{-1}}$，结果正是${\bigl((gh)\cdot f\bigr)(x)}$。取逆颠倒一次次序，代进函数又颠倒一次，两次抵消。
+最后一步用了${(gh)^{-1}=h^{-1}g^{-1}}$，结果正是${\bigl((gh)\cdot f\bigr)(x)}$。单位元不改变函数。先相加、乘以数再搬，和先搬再相加、乘以数，结果一样。所以每一步都是线性的，也都撤得回。
 
-为什么不能图省事，写成$f(g\cdot x)$？照这样写，先用$h$再用$g$，得到的是${f(h\cdot(g\cdot x))=f((hg)\cdot x)}$。它对应的是$hg$，次序反了。
+有人嫌取逆麻烦，写成$f(g\cdot x)$。这样写会出什么事，留给第 8 题。
 
-在四个角上，先$s$后$r$是只对调 1、3 号角。倒过来，先$r$后$s$，是只对调 2、4 号角。两者不同，所以乘法配不上。
-
-函数上的作用，和:term[置换表示]{id="math.representation-theory.permutation-representation"}（permutation representation）是一回事。记$\delta_x$是在$x$处取 1、别处取 0 的函数，则${(g\cdot\delta_x)(y)=\delta_x(g^{-1}\cdot y)}$。它不为 0，当且仅当${g^{-1}\cdot y=x}$，也就是${y=g\cdot x}$。所以${g\cdot\delta_x=\delta_{g\cdot x}}$，这里的$\delta_x$就相当于$\mathbf e_x$。
+函数上的作用，和:term[置换表示]{id="math.representation-theory.permutation-representation"}（permutation representation）是一回事。记$\delta_x$是在$x$处取 1、别处取 0 的函数，则${(g\cdot\delta_x)(y)=\delta_x(g^{-1}\cdot y)}$。它不为 0，当且仅当${g^{-1}\cdot y=x}$，也就是${y=g\cdot x}$。所以${g\cdot\delta_x=\delta_{g\cdot x}}$，这里的$\delta_x$就相当于$\vb e_x$。
 
 $X$是无限集（infinite set）时，式子照样写得出，比如转动球面上的温度分布。只是函数空间不再是有限维的，不合这一节的定义。以后到[SO(3) 的表示与球谐函数](lesson:math.representation-theory.spherical-harmonics-so3)那一节，还要用这条式子。
 
 ### 四元数群
 
-前面的群都是先有了，再去找矩阵。也可以反过来，拿几个矩阵造出一个群。取
+$D_4$有 8 个元素，乘的时候不能随便换次序。8 个元素、又不能交换的群，除了它还有没有？
+
+前面都是先有群，再去找矩阵。这回反过来，拿矩阵造一个试试。$D_4$的四个翻折，做两次就回到$I$。换个要求，找几个做两次得$-I$的，取
 
 $$
 \mathbf i=\begin{pmatrix}0&-i\\-i&0\end{pmatrix},\qquad \mathbf j=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad \mathbf k=\begin{pmatrix}-i&0\\0&i\end{pmatrix}.
@@ -322,20 +340,24 @@ $$
 
 读法：$\mathbf i,\mathbf j,\mathbf k$排成一圈，顺着乘得到下一个，倒着乘多一个负号。这个群生来就是矩阵，每个元素配它自己，就是一个 2 维的:term[表示]{id="math.representation-theory.representation"}。
 
-$Q_8$和$D_4$都有 8 个元素，都不能交换，却不是一个群。$Q_8$里做两次就复原的元素，除了单位元只有$-1$。$D_4$里有五个：转半圈$r^2$，和四个翻折。[同构保持元素的阶](lesson:math.abstract-algebra.homomorphisms#thm-iso-invariants)，所以两个群不同构（not isomorphic）。
+这会不会只是换了写法的$D_4$？两个群都有 8 个元素，都不能交换。
+
+数一数做两次就复原的元素。$Q_8$里除了单位元，只有$-1$。$D_4$里有五个：转半圈$r^2$，和四个翻折。[同构保持元素的阶](lesson:math.abstract-algebra.homomorphisms#thm-iso-invariants)，所以两个群不同构（not isomorphic），除了$D_4$，果然还有。
 
 起名的来历是四元数（quaternion）${a+b\,\mathbf i+c\,\mathbf j+d\,\mathbf k}$，$a,b,c,d$是实数。它和转动的关系，以后在[SO(3) 与 SU(2)](lesson:math.representation-theory.so3-su2)那一节讲。
 
 ### 忠实：记全了没有
 
-:term[平凡表示]{id="math.representation-theory.trivial-representation"}什么也没记住。旋转配$1$、翻折配$-1$的那个，只记住翻没翻面。怎样才算一个也没有混？
+开头问过，薄的那本每页只有 4 个数，漏了什么没有？现在可以问得准一些：有没有两个不同的口令，被它记成了同一个矩阵？
+
+:term[平凡表示]{id="math.representation-theory.trivial-representation"}把口令全混在一起，什么也没记住。旋转配$1$、翻折配$-1$的那个，只记住翻没翻面。
 
 ::anchor{id="def-faithful"}
 设$\rho$是群$G$的:term[表示]{id="math.representation-theory.representation"}。如果不同的元素总对应不同的矩阵，即$\rho$是单射（injective），就说$\rho$是:term[忠实表示]{id="math.representation-theory.faithful-representation"}（faithful representation），也说$\rho$是忠实的。$\rho$是忠实的，当且仅当它的核（kernel）只有单位元。
 
 最后一句，就是[单射和核的定理](lesson:math.abstract-algebra.homomorphisms#thm-kernel-injective)。所以要查忠实，不用两两去比，只要看有没有单位元以外的元素被记成单位矩阵。
 
-为什么起名：看着矩阵，就能说出原来是哪个元素。例子：$Q_8$的那个 2 维表示是忠实的，八个矩阵本来就两两不同。
+为什么起名：看着矩阵，就能说出原来是哪个元素。例子：$Q_8$的那个 2 维表示是忠实的，八个矩阵本来就两两不同。薄的那本忠不忠实，例 1 把 8 页写全了来查。
 
 边界情况：
 
@@ -395,7 +417,7 @@ $r$的矩阵碰巧没变，$s$的变了：左右对调，正好把丙的两根�
 **证明**：$\rho'(g)$和$\rho(g)$相似，[相似的矩阵特征多项式相同](lesson:math.linear-algebra.diagonalization#thm-similar-charpoly)。又${\rho'(g)=I}$当且仅当${\rho(g)=PIP^{-1}=I}$，所以核相同。
 :::
 
-看一个容易看走眼的例子。$\Z_5$有两个 2 维表示，一个每步转$72^\circ$，一个每步转$144^\circ$。前一个记$[0]$到$[4]$，用的是转$0^\circ,72^\circ,144^\circ,216^\circ,288^\circ$这五个矩阵。后一个依次是$0^\circ,144^\circ,288^\circ,72^\circ,216^\circ$。
+有个例子容易看走眼。$\Z_5$有许多 2 维表示，挑出两个，一个每步转$72^\circ$，一个每步转$144^\circ$。前一个记$[0]$到$[4]$，用的是转$0^\circ,72^\circ,144^\circ,216^\circ,288^\circ$这五个矩阵。后一个依次是$0^\circ,144^\circ,288^\circ,72^\circ,216^\circ$。
 
 两本册子用的是同样五个矩阵，只是发给了不同的元素。它们等价吗？看$[1]$的迹，
 
@@ -505,5 +527,5 @@ $$
 ## 常见误区
 
 - 「维数越高，记住的就越多。」不对。让$D_4$的 8 个元素都作用成 4 阶的单位矩阵，也是:term[表示]{id="math.representation-theory.representation"}（representation），维数是 4，却什么也没记住。乙的 2 维那本倒是忠实的。
-- 「群不能交换，它的矩阵也就不能都交换。」不一定，要:term[忠实表示]{id="math.representation-theory.faithful-representation"}（faithful representation）才保证这一点。旋转配$1$、翻折配$-1$，这些数都能交换，$D_n$却不能。
+- 「群不能交换，它的矩阵也就不能都交换。」不一定。是:term[忠实表示]{id="math.representation-theory.faithful-representation"}（faithful representation）时可以这样推，不忠实就靠不住。旋转配$1$、翻折配$-1$，这些数都能交换，$D_n$却不能。
 - 「两个表示用到的矩阵是同一批，就:term[等价]{id="math.representation-theory.equivalent-representations"}（equivalent）。」不对，见$\Z_5$的正五边形和五角星。等价要一个元素一个元素地对。

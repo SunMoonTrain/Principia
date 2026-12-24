@@ -82,7 +82,7 @@ glossary:
     en: |
       permutation representation
     brief: |
-      群$G$作用在非空有限集$X$上时，以$X$的元素编号一组基$\mathbf e_x$，规定$g\,\mathbf e_x=\mathbf e_{g\cdot x}$得到的表示。
+      群$G$作用在非空有限集$X$上时，以$X$的元素编号一组基$\vb e_x$，规定$g\,\vb e_x=\vb e_{g\cdot x}$得到的表示。
     definedIn: math.representation-theory.representations
     anchor: def-permutation-representation
   - id: math.representation-theory.quaternion-group
