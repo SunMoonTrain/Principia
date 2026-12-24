@@ -1,25 +1,51 @@
 - id: p1
   tier: easy
   statement: |
-    以惯量主轴为体坐标轴。刚体的主转动惯量$I_1,I_2,I_3$依次是 1、2、3，单位都是$\mathrm{kg\cdot m^2}$。某时刻角速度的体分量是${\omega'=(1,1,1)\T\,\mathrm{rad/s}}$。求这时的转动动能。
+    一颗骰子，质心正好在中心。泡在浓盐水里怎么拨弄，也没有哪一面老是朝上。其实里面藏着两颗一样重的小铅珠，在同一条体对角线（body diagonal）上，分在中心的两边，离中心一样远。除此以外，骰子是均匀的立方体。
+
+    以中心为原点，三根坐标轴各垂直于一对面，两颗铅珠在$(1,1,1)$和$(-1,-1,-1)$这两个方向上。让骰子绕过中心的一根轴匀速转动。绕下面哪几根轴时，角动量和角速度同向，轴承不必出力矩？
   answer:
-    type: number
-    value: 3
-    unit: |
-      $\mathrm{J}$
+    type: choice
+    multiple: true
+    options:
+      - |
+        穿过一对相对的面的中心，沿$(0,0,1)$
+      - |
+        穿过一对相对的棱的中点，沿$(1,1,0)$
+      - |
+        穿过两颗铅珠的体对角线，沿$(1,1,1)$
+      - |
+        另一条体对角线，沿$(1,1,-1)$
+      - |
+        穿过另一对相对的棱的中点，沿$(1,-1,0)$
+    value: [3, 5]
   hints:
     - |
-      在主轴坐标下，惯性张量是对角矩阵，${T=\frac12\boldsymbol{\omega}\T I\boldsymbol{\omega}}$里只剩平方项。
+      没有铅珠时，骰子是均匀的立方体。由例 1，它绕过中心的哪根轴转，角动量都和角速度同向。所以只要看铅珠多出来的那一份。
     - |
-      ${T=\frac12\bigl(I_1(\omega'_1)^2+I_2(\omega'_2)^2+I_3(\omega'_3)^2\bigr)}$。
-    - |
-      ${T=\frac12(1+2+3)=3\,\mathrm{J}}$，填 3。
+      两颗铅珠当作在$\pm\vb d$的两个质点，质量都是$m$。它们的角动量是
 
-      顺便看一下角动量。$\vb{L}$的体分量是$(1,2,3)\T$，和$(1,1,1)\T$不平行。
+      $$
+      2m\bigl(|\vb d|^2\boldsymbol{\omega}-(\vb d\cdot\boldsymbol{\omega})\vb d\bigr) .
+      $$
+
+      什么时候它和$\boldsymbol{\omega}$在一条直线上？
+    - |
+      第一项和$\boldsymbol{\omega}$同向，毛病只出在第二项。它不坏事的情形有两种。一种是${\vb d\cdot\boldsymbol{\omega}=0}$，也就是转轴垂直于铅珠的连线。另一种是$\boldsymbol{\omega}$就沿着$\vb d$。
+
+      $\vb d$沿$(1,1,1)$，和五个方向各作一次点积：
+
+      - A 是 1，B 是 2，D 是 1，都不是零，这三个方向又都不沿$\vb d$。
+      - C 就沿$\vb d$。这时铅珠在转轴上，不添角动量。
+      - E 是${1-1+0=0}$，垂直于$\vb d$。
+
+      答案是 C、E。
   solution: |
-    只剩平方项，${T=\frac12(1\cdot1^2+2\cdot1^2+3\cdot1^2)=3\,\mathrm{J}}$。
+    选 C、E。
 
-    三个分量的角速度一样大，贡献的动能却不一样：绕哪根主轴的转动惯量大，哪一份就大。
+    均匀的立方体绕过中心的哪根轴转，都同向。铅珠添上的角动量是$2m\bigl(|\vb d|^2\boldsymbol{\omega}-(\vb d\cdot\boldsymbol{\omega})\vb d\bigr)$，只有转轴沿着或者垂直于$\vb d$时，它才和$\boldsymbol{\omega}$在一条直线上。
+
+    泡盐水只查得出质心偏不偏，查不出这样藏的铅珠。转一转就露馅了：绕 A、B、D 转，转轴都要晃。B 和 E 都是棱的中点连线，看上去一模一样，一根晃，一根不晃。
 
 - id: p2
   tier: easy
@@ -69,48 +95,57 @@
 - id: p3
   tier: medium
   statement: |
-    均匀的立方体，质量是$M$，棱长是$a$。它绕一条面对角线（face diagonal）转动，这条面对角线从顶点$O$出发。
+    1979 年，弗罗利克（Cliff Frohlich）发问卷问一批物理学家：跳水运动员离开跳板时只在翻跟头，一点也没有转体，腾空以后还能不能开始转体？答卷的 59 个人里，一半以上说不能。其实只要把一只举着的手臂甩到身侧，身子就歪了一点，转体跟着就开始了。
 
-    用例 1 的结果，求它绕这根轴的转动惯量，以$Ma^2$为单位。填分数，或保留三位有效数字。
+    对质心的角动量$\vb L$始终是水平的。甩完手臂以后，把身体当作刚体。设它绕纵轴的转动惯量是$J$，绕过质心、垂直于纵轴的任何轴都是$15J$。纵轴本来垂直于$\vb L$，现在歪了$8^\circ$，两者成$82^\circ$角。
+
+    此后身体的角速度由两份合成，大小都不变。一份沿$\vb L$的方向，是翻跟头。一份沿纵轴，是转体。
+
+    每翻一个跟头，转体多少圈？保留两位小数。
   answer:
     type: number
-    value: 5/12
+    value: 14*sin(8*pi/180)
     unit: |
-      $Ma^2$
-  tolerance: { rel: 5.0e-3 }
+      圈
+  tolerance: { abs: 0.01 }
   hints:
     - |
-      过$O$、方向是单位矢量$\vb{n}$的轴，转动惯量是$\vb{n}\T I^O\vb{n}$。从$O$出发的一条面对角线，方向是${\vb{n}=\frac{1}{\sqrt2}(1,1,0)\T}$。
+      纵轴是主轴，垂直于它的方向也都是主轴。把$\vb L$和$\boldsymbol{\omega}$都分成沿纵轴、垂直于纵轴的两部分，两部分各用各的转动惯量。
     - |
-      乘开得
+      翻跟头的角速度记作$\Omega$，沿$\vb L$。转体的角速度记作$s$，沿纵轴。$\vb L$和纵轴成$82^\circ$角，所以
 
       $$
-      \vb{n}\T I^O\vb{n}=\frac12\bigl(I_{11}+I_{22}+2I_{12}\bigr) .
+      \omega_{\text{纵}}=\Omega\sin8^\circ+s,\qquad \omega_{\text{横}}=\Omega\cos8^\circ .
       $$
 
-      也可以用平行轴定理，从中心算起。
+      $\vb L$的两个分量是$|\vb L|\sin8^\circ$和$|\vb L|\cos8^\circ$。
     - |
-      代入例 1 的数：
+      两个方向各写一次${\vb L=I\boldsymbol{\omega}}$：
 
       $$
-      \vb{n}\T I^O\vb{n}=\frac12Ma^2\Bigl(\frac23+\frac23-\frac12\Bigr)=\frac{5}{12}Ma^2 .
+      \begin{aligned}
+      |\vb L|\cos8^\circ&=15J\,\Omega\cos8^\circ,\\
+      |\vb L|\sin8^\circ&=J(\Omega\sin8^\circ+s) .
+      \end{aligned}
       $$
 
-      用平行轴定理检验。对过中心的平行轴，转动惯量是$\frac16Ma^2$。质心到这根轴的距离的平方是
+      由第一式，${|\vb L|=15J\Omega}$。代进第二式，
 
       $$
-      |\vb{d}|^2-(\vb{n}\cdot\vb{d})^2=\frac34a^2-\frac12a^2=\frac14a^2 .
+      s=15\Omega\sin8^\circ-\Omega\sin8^\circ=14\,\Omega\sin8^\circ\approx1.95\,\Omega .
       $$
 
-      ${\frac16+\frac14=\frac5{12}}$，对得上。填 `5/12` 或 0.417。
+      所以每翻一个跟头，转体约 1.95 圈，填 1.95。
   solution: |
-    取${\vb{n}=\frac{1}{\sqrt2}(1,1,0)\T}$，
+    垂直于纵轴的方向给出${|\vb L|=15J\Omega}$，沿纵轴的方向给出${|\vb L|\sin8^\circ=J(\Omega\sin8^\circ+s)}$。所以
 
     $$
-    \vb{n}\T I^O\vb{n}=\frac12Ma^2\Bigl(\frac23+\frac23-\frac12\Bigr)=\frac5{12}Ma^2\approx0.417Ma^2 .
+    \frac s\Omega=(15-1)\sin8^\circ\approx1.95 .
     $$
 
-    它比绕棱转的$\frac23Ma^2$小，因为面对角线离中心更近。
+    角动量一点没有变，变的是身体。它歪了$8^\circ$，$\vb L$就有一小份落到纵轴上。绕纵轴的转动惯量只有横着的$\frac1{15}$，这一小份就够让人飞快地转。
+
+    说「不能」的人，多半想的是：没有外力矩，不转的东西不会自己转起来。可是守恒的是角动量，不是角速度，两者这时差了五十多度。
 
 - id: p4
   tier: medium

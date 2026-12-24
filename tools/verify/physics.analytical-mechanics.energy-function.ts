@@ -39,17 +39,48 @@ function drift(sys: System, q: Vec, qd: Vec): number {
 export const verification: Verification = {
   lesson: 'physics.analytical-mechanics.energy-function',
   notes: {
-    p1: '直接对题中的 L 数值求 ṡ ∂L/∂ṡ − L；再由珠子的直角坐标 (s cos ωt, s sin ωt) 算出 L 求一遍。',
+    p1: '取 GM = ω = 1、木星质量取太阳的 1/1047。对每一组 (E, L_z)，在近日点取位置和速度，换到转动坐标，由质点的直角坐标数值地算 h，和 E − L_z 核对，再看它和 1943 年的差是否不到百分之一。另外从选项 C 的轨道的近日点出发，带着木星的引力积分，贴近木星又离开以后 h 不变，E、L_z 正好变成 1943 年的那两个数上下。',
     p2: '四个系统都由质点的直角坐标写出 L，积分 2 秒，看 h 的变化：固定抛物线和匀速转动的斜铁丝不变，摆长变化的单摆和 V(x, t) 的振子在变。',
     p3: '取 R = 1、ω² = 2g，珠子 (sinθ cos ωt, sinθ sin ωt, −cosθ)，从 θ = 10⁻⁴ 静止出发积分，定位 θ̇ 由正变负的时刻，读出最大的 θ。',
     p4: '珠子 (s cos ωt, s sin ωt)，从 s = 0.1 m 相对静止出发积分到 s = 1 m；铁丝做的功等于惯性系里动能的增加。',
   },
   compute() {
-    // p1：m = 1、ω = 1、s = 2、ṡ = 3
-    const L1 = (s: number, sd: number): number => 0.5 * (sd * sd + s * s);
-    const hGiven = derivative((u) => L1(2, 3 * (1 + u)), 0) - L1(2, 3);
-    const rod: System = { masses: [1], positions: ([s], t) => [[s * Math.cos(t), s * Math.sin(t)]] };
-    const p1 = agree(agree(hGiven, energyFunction(rod, [2], [3], 0.7), 'p1 两种算法'), 0.5 * 9 - 0.5 * 4, 'p1 h');
+    // p1：GM = 1、木星在 (cos t, sin t)，转动坐标 (x′, y′)，木星停在 (1, 0)
+    const rotating = (mu: number): System => ({
+      masses: [1],
+      positions: ([x, y], t) => [[x * Math.cos(t) - y * Math.sin(t), x * Math.sin(t) + y * Math.cos(t)]],
+      potential: ([x, y]) => -1 / Math.hypot(x, y) - mu / Math.hypot(x - 1, y),
+    });
+    const hOf = (E: number, Lz: number): number => {
+      const e = Math.sqrt(1 + 2 * E * Lz * Lz);
+      const r = (Lz * Lz) / (1 + e); // 近日点，t = 0 时在 x 轴上
+      return agree(energyFunction(rotating(0), [r, 0], [0, Lz / r - r], 0), E - Lz, 'p1 h = E − L_z');
+    };
+    const h1943 = hOf(-0.65, 0.867);
+    const orbits = [
+      [-0.65, 0.61],
+      [-0.377, 0.867],
+      [-0.377, 1.137],
+      [-0.42, 0.637],
+      [-0.361, 1.143],
+    ];
+    const p1 = chosen(orbits.map(([E, Lz]) => Math.abs(hOf(E, Lz) / h1943 - 1) < 0.01));
+    // 贴近木星的一次：选项 C 的轨道，近日点的方位比木星超前 184°（试出来的）
+    const near = rotating(1 / 1047);
+    const inertial = (y: ArrayLike<number>): number[] => {
+      const [vx, vy] = [y[2] - y[1], y[3] + y[0]];
+      return [0.5 * (vx * vx + vy * vy) - 1 / Math.hypot(y[0], y[1]), y[0] * vy - y[1] * vx];
+    };
+    const [E0, Lz0] = orbits[2];
+    const rp = Lz0 ** 2 / (1 + Math.sqrt(1 + 2 * E0 * Lz0 ** 2));
+    const phase = (184 * Math.PI) / 180;
+    const slip = Lz0 / rp - rp; // 转动坐标里近日点的切向速度
+    const start = [rp * Math.cos(phase), rp * Math.sin(phase), -slip * Math.sin(phase), slip * Math.cos(phase)];
+    const stop = integrateTo(systemDerivative(near), start, 0, 18, 2.5e-4);
+    const h0 = energyFunction(near, start.slice(0, 2), start.slice(2), 0);
+    agree(energyFunction(near, [stop[0], stop[1]], [stop[2], stop[3]], 18), h0, 'p1 贴近木星前后的 h', 1e-5);
+    const after = inertial(stop);
+    if (Math.abs(after[0] + 0.65) > 0.03 || Math.abs(after[1] - 0.867) > 0.03) throw new Error(`p1 贴近木星以后 E、L_z 是 ${after}`);
 
     // p2：哪些系统的 h 守恒
     const parabola: System = { masses: [1], positions: ([x]) => [[x, 0.8 * x * x]], potential: ([x]) => g * 0.8 * x * x };
@@ -93,7 +124,7 @@ export const verification: Verification = {
     const p4 = agree(work, 0.5 * 4 * (1 - 0.01), 'p4 功');
 
     return {
-      p1: { type: 'number', value: p1 },
+      p1: { type: 'choice', value: p1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: p3 },
       p4: { type: 'number', value: p4 },

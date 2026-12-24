@@ -8,7 +8,7 @@
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { agree, check, chosen } from './physics.electromagnetism._es.ts';
+import { agree, bisect, check, chosen } from './physics.electromagnetism._es.ts';
 
 const KB = 1.380649e-23;
 const NA = 6.02214076e23;
@@ -70,7 +70,7 @@ function relativeSpeedRatios(nPairs: number, seed: number): { msRatio: number; m
 export const verification: Verification = {
   lesson: 'physics.thermal-physics.mean-free-path',
   notes: {
-    p1: 'λ = 1/(√2·πd²·N/V)，N/V = 2.5e25 m⁻³、d = 2.2e-10 m，换成 nm；和由 p = (N/V)k_BT（任取 T = 273 K）出发的 k_BT/(√2σp) 核对。',
+    p1: '两式相乘消去 N/V，d = 6√2·ελ，ε = 8.66e-4、λ = 1.40e-7 m，换成 nm；另一套不消元：对每个 d 由 ε 定出 N/V = 6ε/(πd³)，代估算式算 λ，二分 d 使 λ = 1.40e-7 m。另核对解答：洛施密特的系数 8 给 0.97 nm，是 0.37 nm 的 2.6 倍。',
     p2: '逐条用具体的数（d = 3e-10 m，300 K，1e5 Pa 的氮气）：A 等温抽走一半，N/V 减半，λ 变为 2 倍（错）；B 刚性密闭容器升温，N/V 不变，λ 不变（对）；C 等温压强变 2 倍，N/V 变 2 倍、v_rms 不变，碰撞频率变 2 倍（对）；D 同数密度、直径 2 倍，σ 是 4 倍，λ 是 1/4，不是一半（错）；E 等压升温（300 K → 600 K），N/V = p/(k_BT) 变小，λ 变长（对）。',
     p3: '1/τ = √2·πd²·(p/(k_BT))·√(3RT/M)，400 K、2.0e4 Pa、d = 3.6e-10 m、M = 32.0 g/mol，k_B、R 取精确值；和 λ = k_BT/(√2σp)、v_rms = √(3k_BT/m)（m = M/N_A）、1/τ = v_rms/λ 核对。',
     p4: '按 pV = Nk_BT 逐步算出三个状态（300 K、V₀ → 300 K、V₀/4 → 600 K、V₀/4）的压强，代 λ = k_BT/(√2σp)、τ = λ/v_rms；和标度关系 λ ∝ V/N、τ ∝ (V/N)/√T 给出的 1/4、1/(4√2) 核对。',
@@ -83,10 +83,12 @@ export const verification: Verification = {
     check(Math.abs(mc.meanOverRms - Math.sqrt(8 / (3 * Math.PI))) < 0.01, `⟨v⟩/v_rms = √(8/3π) ≈ 0.921（抽样得 ${mc.meanOverRms}）`);
 
     // p1（nm）
-    const n1 = 2.5e25;
-    const d1 = 2.2e-10;
-    const T1 = 273;
-    const p1 = agree(lambdaFromP(n1 * KB * T1, T1, d1), lambdaFromN(n1, d1), 'p1 平均自由程', 1e-12) * 1e9;
+    const eps1 = 8.66e-4;
+    const lam1 = 1.4e-7;
+    const d1 = bisect((x) => lambdaFromN((6 * eps1) / (Math.PI * x ** 3), x) / lam1 - 1, 1e-11, 1e-8);
+    const p1 = agree(d1, 6 * Math.SQRT2 * eps1 * lam1, 'p1 分子的直径', 1e-9) * 1e9;
+    const dLoschmidt = 8 * eps1 * lam1 * 1e9;
+    check(Math.abs(dLoschmidt - 0.97) < 0.005 && Math.abs(dLoschmidt / 0.37 - 2.6) < 0.05, `p1 洛施密特的数 ${dLoschmidt} nm`);
 
     // p2：以 300 K、1e5 Pa、d = 3e-10 m、M = 28 g/mol 的气体为起点
     const d = 3e-10;

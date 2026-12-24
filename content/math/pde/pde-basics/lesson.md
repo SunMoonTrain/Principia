@@ -5,7 +5,7 @@ title: |
 goal: |
   会判断偏微分方程的阶和线性性，并把二阶线性偏微分方程分成椭圆型、抛物型和双曲型。
 prerequisites: [math.vector-calculus.partial-derivatives, math.ode.what-is-ode]
-minutes: 44
+minutes: 45
 summary: |
   $Au_{xx}+2Bu_{xy}+Cu_{yy}+\cdots=f$在$B^2-AC<0$、$=0$、$>0$的点分别是椭圆、抛物、双曲型。
 status: reviewed
@@ -132,7 +132,7 @@ $$
 边界情况有三种：
 
 - 系数随自变量变化时，同一个方程在不同的点可以是不同的型（第 3 题）。
-- 换自变量时，类型不变，这里不证。要求是新旧自变量可以互相表示，并且都有连续的二阶偏导数（second-order partial derivative）。
+- 换自变量时，类型不变，这里不证。要求是新旧自变量都取实数，可以互相表示，并且都有连续的二阶偏导数（second-order partial derivative）。
 - 自变量有$n$个时，要看二阶部分对应的:term[二次型]{id="math.linear-algebra.quadratic-form"}（quadratic form），数它的矩阵有几个正的、几个负的:term[特征值]{id="math.linear-algebra.eigenvalue"}（eigenvalue）。
 
 ### 定解条件

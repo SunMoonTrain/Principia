@@ -47,42 +47,64 @@ const close = (a: number, b: number, rel = 1e-6) => Math.abs(a - b) <= rel * Mat
 export const verification: Verification = {
   lesson: 'physics.thermal-physics.heat-capacity',
   notes: {
-    p1: 'Q = cmΔT = 900 × 0.50 × 60（温差 60 °C 就是 60 K）；和把 mc 从 293.15 K 积到 353.15 K 核对。',
-    p2: 'A 对 5 种理想气体（C_{V,m} = 1.5R、2.5R、3R、3.37R、随温度变的 2.5R + 0.002R·T/K），在 200、300、500 K 和 10⁴、10⁵、10⁶ Pa 下，数值求 (∂H/∂T)_p 和 (∂U/∂T)_V，摩尔量之差都是 R（对）；B 反例：1 kg 水（c = 4.18×10³）和 10 kg 铁（c = 4.5×10²）都升高 10 K，水吸热 4.18×10⁴ J、铁 4.5×10⁴ J，比热容大的反而少（错）；C 1 mol 单原子理想气体等容从 300 K 到 400 K：沿路径积分 W = 0，Q = ΔU = 150R，而 ΔH = 250R（错）；D C_{V,m} 取 0.5R 到 100R 的 6 个值，数值求出的 γ = C_p/C_V 都大于 1（对）。',
+    p1: '比热容约掉，ΔT = 51.3 × 38.9/0.0542 K；另一套不约：取三种比热容（300、385、450 J/(kg·K)），先积分出炮铜吸的热，再二分铜屑的末温，使它吸的热一样多，三种结果都相同。另用伦福德原来的单位（113.13 磅、837 格令、60→130 °F）核对，得约 6.62×10⁴ °F，和他自己算的 66360 °F 差不到 0.5%。',
+    p2: '沿准静态路径数值积分 W = ∫p dV、Q = ΔU + W。A 1 mol 氦气（1.5R）在 1 atm、1 mol 氮气（2.5R）在 3 atm 下都等压从 300 K 升到 301 K，W 都是 8.314 J（对）；B 20 g 铝箔（c = 900）和 1.5 kg 铁盘（c = 450）都从 200 °C 凉到 20 °C，铝箔放热少得多（错）；C 两种气体各等压吸热 1000 J（二分末温），W 约 400 J 和 286 J，不一样（错）；D 1 mol 空气（2.5R）等容吸热 1000 J，ΔH 约 1400 J，大于 1000 J（对）。',
     p3: '等压路径：T 从 290 K 到 350 K、V = nRT/p₀，对 p₀ = 1.013×10⁵、2.0×10⁵ Pa 两种取法沿路径数值积分 W = ∫p dV，ΔU 由 U(T) 之差，Q = ΔU + W；和 ΔU = n·(5/2)R·ΔT、W = nRΔT、Q = n·(7/2)R·ΔT 核对，Q 再和 ∫(∂H/∂T)_p dT 核对。',
     p4: 'C_{V,m} = R/(γ − 1)；和在 C_{V,m} ∈ [0.5R, 100R] 上二分：数值求 (∂H/∂T)_p / (∂U/∂T)_V = 1.30 的那种气体核对。',
   },
   compute() {
-    // p1（J）
-    const p1 = agree(integrate(() => 0.5 * 900, 293.15, 353.15, 8), 900 * 0.5 * (80 - 20), 'p1 铝块吸热', 1e-12);
+    // p1（K）
+    const chips = [300, 385, 450].map((c) => {
+      const Q = integrate(() => c * 51.3, 288.7, 288.7 + 38.9, 8);
+      return bisect((dT) => integrate(() => c * 0.0542, 288.7, 288.7 + dT, 8) - Q, 1, 1e6);
+    });
+    check(close(chips[0], chips[1], 1e-9) && close(chips[1], chips[2], 1e-9), 'p1 结果和比热容取多少无关');
+    const p1 = agree(chips[1], (51.3 * 38.9) / 0.0542, 'p1 铜屑的升温', 1e-9);
+    const p1F = ((113.13 * 7000) / 837) * (130 - 60); // 1 磅 = 7000 格令
+    check(Math.abs(p1F / 1.8 / p1 - 1) < 5e-3 && Math.abs(p1F / 66360 - 1) < 5e-3, `p1 按 113.13 磅、837 格令、70 °F 算（${p1F} °F）`);
 
     // p2
-    const gases = [() => 1.5 * R, () => 2.5 * R, () => 3 * R, () => 3.37 * R, (T: number) => 2.5 * R + 0.002 * R * T];
-    let optA = true;
-    for (const cvm of gases) {
-      const g = idealGas(2, cvm);
-      for (const T of [200, 300, 500]) {
-        for (const p of [1e4, 1e5, 1e6]) {
-          const diff = g.Cp(T, p) / 2 - g.CV(T, g.VOf(T, p)) / 2;
-          if (!close(diff, R, 1e-6)) optA = false;
-        }
-      }
-    }
-    const qWater = integrate(() => 1 * 4.18e3, 300, 310, 8);
-    const qIron = integrate(() => 10 * 4.5e2, 300, 310, 8);
-    check(qIron > qWater, 'p2 B 反例：比热容小的铁吸热更多');
-    const optB = false;
-    const mono = idealGas(1, () => 1.5 * R);
-    const Vfix = mono.VOf(300, 1e5);
-    const iso = mono.process((s) => s, () => Vfix, 300, 400);
-    check(Math.abs(iso.W) < 1e-9 && close(iso.Q, 150 * R) && close(iso.dH, 250 * R), 'p2 C 等容：Q = 150R，ΔH = 250R');
-    const optC = close(iso.Q, iso.dH);
-    const optD = [0.5, 1.5, 2.5, 3, 10, 100].every((k) => {
-      const g = idealGas(1, () => k * R);
-      const gamma = g.Cp(300, 1e5) / g.CV(300, g.VOf(300, 1e5));
-      return gamma > 1;
+    const ATM = 101325;
+    const he = idealGas(1, () => 1.5 * R);
+    const n2 = idealGas(1, () => 2.5 * R);
+    const isobar = (g: typeof he, p: number, T1: number, T2: number) => g.process((s) => s, (s) => g.VOf(s, p), T1, T2);
+    const wA = [isobar(he, ATM, 300, 301).W, isobar(n2, 3 * ATM, 300, 301).W];
+    agree(wA[0], R, 'p2 A 氦气做的功', 1e-8);
+    const optA = close(wA[0], wA[1], 1e-8);
+    const optB = 900 * 0.02 * 180 > 450 * 1.5 * 180;
+    const wC = [he, n2].map((g) => {
+      const T2 = bisect((t) => isobar(g, ATM, 300, t).Q - 1000, 301, 500);
+      return isobar(g, ATM, 300, T2).W;
     });
+    check(close(wC[0], 400, 1e-6) && close(wC[1], 2000 / 7, 1e-6), `p2 C 做的功 ${wC[0]} J、${wC[1]} J`);
+    const optC = close(wC[0], wC[1], 1e-3);
+    const Vfix = n2.VOf(300, ATM);
+    const isochor = (t: number) => n2.process((s) => s, () => Vfix, 300, t);
+    const tD = bisect((t) => isochor(t).Q - 1000, 301, 500);
+    check(close(isochor(tD).dH, 1400, 1e-6), 'p2 D 等容吸热 1000 J，ΔH = 1400 J');
+    const optD = isochor(tD).dH > isochor(tD).Q;
     const p2 = chosen([optA, optB, optC, optD]);
+
+    // p7（1）解答里的数：铜球 38.5 J/K、空气 0.72 J/K；1 g 空气升温 80 K 多凝约 26 mg 水
+    check(Math.abs((0.1 * 385) / (0.001 * 720) - 53.5) < 0.1, 'p7 铜球吸热是空气的五十多倍');
+    check(Math.abs(((0.001 * 720 * 80) / 2.26e6) * 1e6 - 25.5) < 0.1, 'p7 多凝约 26 mg 水');
+
+    // p8（1）：绕一个矩形闭合路线（T 300→500、V 1→3，1 mol 氦气）积 ∮ w·δQ，w 是因子
+    const loop = (w: (T: number, V: number) => number, cv: number) => {
+      const a = integrate((T) => w(T, 1) * cv, 300, 500, 32) + integrate((V) => (w(500, V) * R * 500) / V, 1, 3, 32);
+      const b = integrate((V) => (w(300, V) * R * 300) / V, 1, 3, 32) + integrate((T) => w(T, 3) * cv, 300, 500, 32);
+      return (a - b) / (Math.abs(a) + Math.abs(b));
+    };
+    check(Math.abs(loop((T) => 1 / T, 1.5 * R)) < 1e-9 && Math.abs(loop((T) => 1 / T, 2.5 * R)) < 1e-9, 'p8 1/T 对两种气体都行');
+    check([() => 1, (T: number) => 1 / T ** 2, (T: number) => 1 / Math.sqrt(T)].every((w) => Math.abs(loop(w, 1.5 * R)) > 1e-3), 'p8 1、1/T²、1/√T 不行');
+    // p8（2）：由冰水里吸 500 J 定出 n，二分油温使油里吸 800 J；再沿两条路线积 ∫δQ/T
+    const nOil = 500 / integrate((V) => (R * 273) / V, 1, 2, 32);
+    const oilHeat = (T: number) => integrate((V) => (nOil * R * T) / V, 1, 2, 32);
+    const Toil = bisect((T) => oilHeat(T) - 800, 273, 1000);
+    agree(Toil, (273 * 8) / 5, 'p8 油温', 1e-9);
+    const direct = 500 / 273;
+    const detour = integrate((T) => (2.5 * nOil * R) / T, 273, Toil, 32) + oilHeat(Toil) / Toil + integrate((T) => (2.5 * nOil * R) / T, Toil, 273, 32);
+    agree(detour, direct, 'p8 两条路线的 ∫δQ/T', 1e-9);
 
     // p3（J）
     const n3 = 1.2;

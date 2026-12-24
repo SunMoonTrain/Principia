@@ -9,7 +9,7 @@
 // 3. 1 mol 的内能 U(T) = N_A × 各平方项平均能量之和，C_V = dU/dT 用中心差分；焓 H = U + pV = U + nRT，C_p = dH/dT；γ = C_p/C_V。
 // 4. 混合气体再用准静态绝热过程核对：C_V dT = −p dV、p = n_总RT/V，RK4 从 V₀ 积到 2V₀，由 ln p 对 ln V 的斜率读出 γ。
 // 5. 固体：每个原子在平衡位置附近是三维谐振子 H = p²/2m + ½κr²，动能、势能各 3 个平方项照 2 数值求平均，
-//    取两种 κ 核对和 κ 无关；比热容 c = (1 mol 原子的 dU/dT) / 摩尔质量。
+//    取两种 κ 核对和 κ 无关；再和 1819 年表里的比热容（× 水的 4.18 J/(g·K) × 摩尔质量）逐个比。
 // 分子几何：H₂O 键长 0.9572 Å、键角 104.52°；N₂ 键长 1.098 Å；He 单原子。原子质量按 u（只有比值要紧）。
 // 题面没给 R：取 R = N_A k_B（两个定义值的乘积，8.314 462 618…）。
 // 单独运行：npx tsx tools/verify/physics.thermal-physics.equipartition.ts
@@ -214,7 +214,7 @@ export const verification: Verification = {
     p1: 'H₂O（键角 104.52°）的 6×6 动能矩阵秩为 6（平动 3、转动 3）；每个平方项的平均能量数值积分，1 mol 的 U(T) 中心差分得 C_V，H = U + RT 得 C_p，γ = C_p/C_V，在 100、300、1000 K 都一样；保留三位有效数字。',
     p2: 'N₂（键长 1.098 Å）秩 5（平动 3、转动 2），He 秩 3；另核 CO、CO₂ 也是转动 2。A：数值求 N₂ 的 C_{p,m} = 3.5R ≠ 2.5R（错）；B：100、300、1000 K 下 U_He/U_N₂ 都是 0.6（对）；C：γ_N₂ = 1.4 < γ_He = 1.667（错）；D：300 K 下 ⟨ε⟩_He = 1.5k_BT、⟨ε⟩_N₂ = 2.5k_BT（错）；E：三个温度下 N₂ 的 ⟨ε_转⟩/⟨ε_平⟩ 都是 2/3（对）。',
     p3: '2.0 mol He + 3.0 mol N₂：混合物的 U = 各组分之和、H = U + (n₁+n₂)RT，数值求 C_p/C_V；再用准静态绝热过程（RK4 积 C_V dT = −p dV，V 从 1 到 2 m³）的 ln p–ln V 斜率核对；两者都是 31/21 ≈ 1.476。',
-    p4: '每个铜原子当三维谐振子（m = 63.55 u，κ 取 10 N/m 和 40 N/m 两种），动能、势能 6 个平方项数值求平均，1 mol 原子的 dU/dT = 3R（与 κ 无关），除以 0.06355 kg/mol 得 392.50 J/(kg·K)，三位有效数字 393（按 R = 8.314 算是 392.48，也在容差内）。',
+    p4: '每个原子当三维谐振子（κ 取 10 N/m 和 40 N/m 两种），动能、势能 6 个平方项数值求平均，1 mol 原子的 dU/dT = 3R（与 κ 无关）。一套拿 1819 年的比热容 × 4.18 × 今天的摩尔质量和 3R 比：银、铅、铁差不到 5%，碲约 1.95 倍，钴约 1.48 倍；另一套不用 3R，只拿五种的「比热容 × 摩尔质量」和它们的中位数比，差两成以上的还是这两种。另用 1819 年表上的原子量（氧为 1，折成 ×16）核对：五种都和 3R 差不到 5%，碲、钴的原子量约是今天的 1/2、2/3。',
   },
   compute() {
     // 几何给出的平方项个数
@@ -254,18 +254,33 @@ export const verification: Verification = {
     agree(gAd, capsMix.gamma, 'p3 绝热过程读出的 γ 与 C_p/C_V', 1e-7);
     const p3 = agree(capsMix.gamma, 31 / 21, 'p3 混合气体的 γ', 1e-7);
 
-    // p4（J/(kg·K)）
-    const M = 63.55e-3; // kg/mol
-    const mCu = 63.55 * U_KG;
-    const cm = [10, 40].map((kappa) => deriv((T) => NA * solidAtom(mCu, kappa)(T), 300));
-    check(Math.abs(cm[0] - cm[1]) < 1e-7 * cm[0], 'p4 摩尔热容与 κ 无关');
-    const p4 = agree(cm[0] / M, (3 * R) / M, 'p4 铜的比热容', 1e-7);
+    // p4：[1819 年的比热容（水为 1）、今天的摩尔质量 g/mol、1819 年的原子量（氧为 1）]
+    const table: [string, number, number, number][] = [
+      ['银', 0.0557, 107.9, 6.75],
+      ['铅', 0.0293, 207.2, 12.95],
+      ['碲', 0.0912, 127.6, 4.03],
+      ['钴', 0.1498, 58.93, 2.46],
+      ['铁', 0.11, 55.85, 3.392],
+    ];
+    const median = table.map(([, c, M]) => c * M).sort((a, b) => a - b)[2]; // 不用 3R：五种的「比热容 × 摩尔质量」的中位数
+    const off = table.map(([name, c, M, a1819]) => {
+      const cm = [10, 40].map((kappa) => deriv((T) => NA * solidAtom(M * U_KG, kappa)(T), 300));
+      check(Math.abs(cm[0] - cm[1]) < 1e-7 * cm[0], `p4 ${name}：摩尔热容与 κ 无关`);
+      agree(cm[0], 3 * R, `p4 ${name}：摩尔热容 3R`, 1e-7);
+      const byMolar = Math.abs((c * 4.18 * M) / cm[0] - 1) > 0.2;
+      check(byMolar === (Math.abs((c * M) / median - 1) > 0.2), `p4 ${name}：和五种的中位数比，结果一致`);
+      check(byMolar || Math.abs((c * 4.18 * M) / cm[0] - 1) < 0.05, `p4 ${name}：不出格的差不到 5%`);
+      check(Math.abs((c * 4.18 * a1819 * 16) / cm[0] - 1) < 0.05, `p4 ${name}：用 1819 年的原子量时合得上`);
+      return byMolar;
+    });
+    check(Math.abs((4.03 * 16) / 127.6 - 1 / 2) < 0.01 && Math.abs((2.46 * 16) / 58.93 - 2 / 3) < 0.01, 'p4 碲、钴的原子量是今天的 1/2、2/3');
+    const p4 = chosen(off);
 
     return {
       p1: { type: 'number', value: p1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: p3 },
-      p4: { type: 'number', value: p4 },
+      p4: { type: 'choice', value: p4 },
     };
   },
 };

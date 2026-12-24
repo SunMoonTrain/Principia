@@ -134,9 +134,12 @@ export const verification: Verification = {
       '随机取 400 组（点、三个喷射、和为 1 的权重，权重可出区间），看 F 的值是否按同一组权重组合；另核对每个 F 确实含偏导数。' +
       '非线性的再各举一对具体的解（导数用嵌套差分算）：B 里 u = π 是解、π/2 不是；C 里 x + y 是解、2(x + y) 不是；E 里 −3/(x − t) 是解、它的 2 倍不是。',
     p2:
-      '在 [−3, 3]² 的 49 个格点上，把喷射取成只有一个二阶偏导数为 1，读出 A、2B、C，算 B² − AC；' +
-      '另用矩阵 [[A, B], [B, C]] 的特征值的符号（同号、异号、有零）再判一次，两种判法一致。看 49 个点是否同一型。',
-    p3: '同 p2 的办法，在 (1, 2)、(0, −3)、(5, 0) 三点读出 A、B、C，按 B² − AC 和特征值的符号各判一次。',
+      '令 t = −iτ，由复数乘法算出 u_t = i·u_τ、u_tt = i²·u_ττ 的因子，改写各方程的喷射形式；A 查把 τ、x 对调后方程的值不变，C 用 B² − AC 和特征值的符号两种判法定类型。' +
+      '另一条路：给每个方程取一个能延到虚时间的具体解（sin x cos t，t = −iτ 时成了 sin x cosh τ；平板的 sin x cosh y 成了 sin x cos τ），用嵌套差分核对它满足改写后的方程、不满足原来的方程。' +
+      'B：u_τ、u_xx 的系数是 i 和 −1，看它们之比是不是实数（同乘常数能不能都化成实数）；另把铁杆的解 e^{−t} sin x 延到 e^{iτ} sin x，用差分核对 i·u_τ = u_xx 成立、而对实的系数 ±1 都不成立。' +
+      'E：用差分核对 e^τ sin x 满足新的弦方程、不满足原来的，且 τ 加 2π 后变为 e^{2π} 倍。' +
+      'D：取 500 个可逆的实线性换元，核对类型都不变，所以换成别的实自变量，类型不会变。',
+    p3: '把喷射取成只有一个二阶偏导数为 1，在 (1, 2)、(0, −3)、(5, 0) 三点读出 A、B、C，按 B² − AC 和特征值的符号各判一次。',
     p4:
       '初值在 [0, 2π] 上对 cos kx（k = 1…6）求系数 c_k = (1/π)∫φ cos kx dx（梯形公式），得 c₁ = 2、c₃ = −1、其余为 0；' +
       '组合成 u = t + Σ c_k e^{−k²t} cos kx，在 25 个随机点用差分核对 u_t − u_xx − 1 = 0、t = 0 时等于初值，再代 x = 0、t = ln 2。' +
@@ -165,13 +168,61 @@ export const verification: Verification = {
       if (maxResidual(F, (p, q) => k * g(p, q), pts) < 1e-2) throw new Error('p1：倍数仍是解，举的例子不说明非线性');
     }
 
-    // ---- p2 ----
-    const eq2: Equation = (_x, _y, J) => J.u11 - 6 * J.u12 + 9 * J.u22 + J.u1;
-    if (!isAffineInJet(eq2)) throw new Error('p2：方程应是线性的');
-    const kinds2 = new Set<Kind>();
-    for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) kinds2.add(classify(eq2, i, j));
-    const choice2: Record<string, number> = { E: 1, H: 2, P: 3 };
-    const p2 = kinds2.size === 1 ? choice2[[...kinds2][0]] : 4;
+    // ---- p2 ----（第一个自变量是 x，第二个是 t 或 y，换成 τ）
+    // t = −iτ：∂_t = i∂_τ，所以 ∂_t² = i²∂_τ²。i 写成 [实部, 虚部] 相乘
+    const im: [number, number] = [0, 1];
+    const iSquared: [number, number] = [im[0] * im[0] - im[1] * im[1], 2 * im[0] * im[1]];
+    if (iSquared[1] !== 0) throw new Error('p2：因子应是实数');
+    const substitute = (F: Equation): Equation => (p, q, J) => F(p, q, { ...J, u22: iSquared[0] * J.u22 });
+    const wave1: Equation = (_x, _t, J) => J.u22 - J.u11;
+    const plate: Equation = (_x, _y, J) => J.u11 + J.u22;
+    const pts2: [number, number][] = [[0.4, 0.3], [1.1, -0.6], [-0.8, 0.5]];
+    const continued: [Equation, (x: number, tau: number) => number][] = [
+      [wave1, (x, tau) => Math.sin(x) * Math.cosh(tau)],
+      [plate, (x, tau) => Math.sin(x) * Math.cos(tau)],
+    ];
+    for (const [F, g] of continued) {
+      if (maxResidual(substitute(F), g, pts2) > 1e-5) throw new Error('p2：延到虚时间的解不满足改写后的方程');
+      if (maxResidual(F, g, pts2) < 1e-2) throw new Error('p2：对照失效');
+    }
+    const kindAfter = (F: Equation): Kind => classify(substitute(F), 0, 0);
+    if (classify(wave1, 0, 0) !== 'H' || classify(plate, 0, 0) !== 'E') throw new Error('p2：原方程的类型不对');
+    const r2 = rng(5);
+    const symmetric = Array.from({ length: 50 }, () => jetFrom(JET_KEYS.map(() => 2 * r2() - 1))).every(
+      (J) => Math.abs(substitute(wave1)(0, 0, J) - substitute(wave1)(0, 0, { ...J, u1: J.u2, u2: J.u1, u11: J.u22, u22: J.u11 })) < 1e-12,
+    );
+    // D：实的线性换元 (x, y) = P(x', y') 下，二阶部分的矩阵变成 QMQᵀ，B² − AC 乘上 det(Q)²，号不变
+    let realChangeKeepsType = true;
+    for (let k = 0; k < 500; k++) {
+      const [a, b, c, d] = [0, 1, 2, 3].map(() => 4 * r2() - 2);
+      if (Math.abs(a * d - b * c) < 0.05) continue;
+      for (const [A, B, C] of [[1, 0, -1], [1, 0, 0], [1, 0, 1]]) {
+        const A1 = a * a * A + 2 * a * b * B + b * b * C;
+        const B1 = a * c * A + (a * d + b * c) * B + b * d * C;
+        const C1 = c * c * A + 2 * c * d * B + d * d * C;
+        const sgn = (v: number): number => (Math.abs(v) < 1e-9 ? 0 : Math.sign(v));
+        if (sgn(B1 * B1 - A1 * C1) !== sgn(B * B - A * C)) realChangeKeepsType = false;
+      }
+    }
+    // B：铁杆的方程 u_t − u_xx = 0 变成 i·u_τ − u_xx = 0。两个系数之比 i/(−1) 的虚部不为 0，同乘常数也化不成实数
+    const ratio: [number, number] = [-im[0], -im[1]];
+    const heatCanBeReal = ratio[1] === 0;
+    // e^{−t} sin x 延到 t = −iτ 是 e^{iτ} sin x，实部、虚部分开做差分；coef 是 u_τ 的复系数
+    const heatResidual = (coef: [number, number]): number =>
+      Math.max(
+        ...pts2.map(([x, tau]) => {
+          const re = numericJet((a, b) => Math.sin(a) * Math.cos(b), x, tau);
+          const imag = numericJet((a, b) => Math.sin(a) * Math.sin(b), x, tau);
+          return Math.hypot(coef[0] * re.u2 - coef[1] * imag.u2 - re.u11, coef[0] * imag.u2 + coef[1] * re.u2 - imag.u11);
+        }),
+      );
+    if (heatResidual(im) > 1e-5) throw new Error('p2：铁杆的解延过去不满足 i·u_τ = u_xx');
+    if (heatResidual([1, 0]) < 1e-2 || heatResidual([-1, 0]) < 1e-2) throw new Error('p2：铁杆的对照失效');
+    // E：e^τ sin x 满足新方程，不满足原方程，并且随 τ 变大
+    const grow = (x: number, tau: number): number => Math.exp(tau) * Math.sin(x);
+    const growsAsSolution =
+      maxResidual(substitute(wave1), grow, pts2) < 1e-5 && maxResidual(wave1, grow, pts2) > 1e-2 && grow(1, 2 * Math.PI) / grow(1, 0) > 500;
+    const p2 = [symmetric, heatCanBeReal, kindAfter(plate) === 'E', !realChangeKeepsType, growsAsSolution].flatMap((ok, i) => (ok ? [i + 1] : []));
 
     // ---- p3 ----
     const tricomi: Equation = (_x, y, J) => y * J.u11 + J.u22;
@@ -200,7 +251,7 @@ export const verification: Verification = {
 
     return {
       p1: { type: 'choice', value: p1 },
-      p2: { type: 'choice', value: [p2] },
+      p2: { type: 'choice', value: p2 },
       p3: { type: 'sequence', value: p3 },
       p4: { type: 'number', value: p4 },
     };

@@ -105,31 +105,33 @@ function residual(v: (x: number, t: number) => number, pts: [number, number][]):
 export const verification: Verification = {
   lesson: 'math.pde.burgers-shocks',
   notes: {
-    p1: '特征线 X_t(x0) = x0 + tφ(x0)，φ = 1/(1+x²)。数值求导，用黄金分割法找 −φ′ 的最大值 m，t* = 1/m；再在 [−20, 20] 上取 40 万个点核对 0.999t* 时 X_t 仍严格递增、1.001t* 时已有相邻的两条特征线相交。手算 −φ′ = 2x/(1+x²)²，在 1/√3 处最大，t* = 8√3/9 ≈ 1.5396，两者核对。',
+    p1: 'φ = U sin(2πx/λ)，取三组 (U, λ)。查利斯的时刻：从 λ/4、λ/2 出发的两条特征线 x = x0 + φ(x0)t 的交点时刻，由两条直线联立。斯托克斯的时刻：数值求导，黄金分割法找 −φ′ 的最大值 m，取 1/m；再在一个波长上取 4 万个点核对 0.999/m 时特征线仍不相交、1.001/m 时已有相邻的相交。两个时刻之比三组都相同，等于 π/2。',
     p2: 'A、E：取两个可微解 u = x/(1+t) 和 u = arctan(x − ut)（隐式方程二分求解），在 6 个点上用差分算 v_t + v v_x：A 的 v = u(x − ct, t) + c（c = 2、−1.5）残差为 0；E 的 v = u(2x, t) 残差远离 0（u = x/(1+t) 时等于 2x/(1+t)²）。B：戈杜诺夫格式解 u− = 4、u+ = −2 的黎曼问题，t = 1 时跳跃在 x ≈ 1。C：反例 φ(0) = 0、φ(1) = 1，特征线 x = 0、x = 1 + t 不平行，交点 t = −1 < 0。D：初值 φ = x（0 ≤ x ≤ 1）、其余为 0，戈杜诺夫格式算到 t = 3（t = 0 就有激波），总量始终是 1/2；另取有激波形成的鼓包 max(0, 1 − x²) 核对总量不变。所以选 A、B、D。',
-    p3: '斜坡上 −φ′ = 2，从 [0, 1] 出发的特征线 x = x0 + (3 − 2x0)t 在 t = 1/2 同时到达 x = 3/2。之后左 3、右 1，用守恒（区间 [a, b] 里的总量每单位时间增加 q(3) − q(1) = 4）解出 s(t) = 1/2 + 2t，t = 2 时 s = 9/2；戈杜诺夫格式（dx = 0.0025）算到 t = 2，跳跃中点（u = 2）在 4.5 附近，相差小于 0.01。',
+    p3: '由速度倒推：中间 u1 = 2·1 − 0，后面 u2 = 2·4 − u1，追上的时刻 12/(4 − 1)，合成的速度 (u2 + 0)/2。另用戈杜诺夫格式（只用守恒律，不用兰金-于戈尼奥公式）从初值 6、2、0（跳跃在 0 和 12）算到 t = 1、3 核对两道激波的速度是 4 和 1，算到 t = 6、8 核对只剩一道、速度是 3，由两段直线求交点得追上的时刻。',
     p4: '二分解 u = arctan(x − ut)（φ′ > 0，一直不破裂，根唯一），在 t = 1 附近差分求 u_t；手算 x0 = 1、u = π/4、u_x = (1/2)/(1 + 1/2) = 1/3，u_t = −u u_x = −π/12，两者核对。',
   },
   compute() {
     // p1
-    const phi1 = (x: number): number => 1 / (1 + x * x);
-    const negDphi1 = (x: number): number => -deriv(phi1, x, 1e-3);
-    const eta = argmax(negDphi1, 0, 3);
-    const tStar = 1 / negDphi1(eta);
-    const handTStar = (8 * Math.sqrt(3)) / 9;
-    if (Math.abs(tStar - handTStar) > 1e-8) throw new Error(`p1：数值 ${tStar} 和手算 ${handTStar} 不符`);
-    const monotone = (t: number): boolean => {
-      const n = 400_000;
-      let prev = -Infinity;
-      for (let i = 0; i <= n; i++) {
-        const x0 = -20 + (40 * i) / n;
-        const X = x0 + t * phi1(x0);
-        if (X <= prev) return false;
-        prev = X;
-      }
-      return true;
-    };
-    if (!monotone(0.999 * tStar) || monotone(1.001 * tStar)) throw new Error('p1：特征线相交的时刻和 t* 对不上');
+    const ratios = [[1, 2 * Math.PI], [0.3, 1.7], [4, 0.6]].map(([U, lam]) => {
+      const phi = (x: number): number => U * Math.sin((2 * Math.PI * x) / lam);
+      const challis = (lam / 2 - lam / 4) / (phi(lam / 4) - phi(lam / 2));
+      const negD = (x: number): number => -deriv(phi, x, 1e-3 * lam);
+      const stokes = 1 / negD(argmax(negD, lam / 4, (3 * lam) / 4));
+      const ordered = (t: number): boolean => {
+        const n = 40_000;
+        let prev = -Infinity;
+        for (let i = 0; i <= n; i++) {
+          const X = (lam * i) / n + t * phi((lam * i) / n);
+          if (X <= prev) return false;
+          prev = X;
+        }
+        return true;
+      };
+      if (!ordered(0.999 * stokes) || ordered(1.001 * stokes)) throw new Error('p1：特征线相交的时刻和 1/m 对不上');
+      return challis / stokes;
+    });
+    if (ratios.some((v) => Math.abs(v - Math.PI / 2) > 1e-7)) throw new Error('p1：比值 ' + ratios.join(', ') + ' 不是 π/2');
+    const p1 = ratios[0];
 
     // p2
     const p2: number[] = [];
@@ -176,19 +178,24 @@ export const verification: Verification = {
     if (residual((x, t) => uLin(2 * x, t), pts) < 1e-6 && residual((x, t) => uAtan(2 * x, t), pts) < 1e-6) p2.push(5);
 
     // p3
-    const phi3 = (x: number): number => (x < 0 ? 3 : x <= 1 ? 3 - 2 * x : 1);
-    // 斜坡上的特征线同时相交的时刻和位置
-    const hits = [0, 0.25, 0.5, 0.75, 1].map((x0) => ({ x0, t: 1 / 2, x: x0 + phi3(x0) / 2 }));
-    if (hits.some((h) => Math.abs(h.x - 1.5) > 1e-12)) throw new Error('p3：斜坡上的特征线不在同一点相交');
-    // 之后：[a, b] 里的总量 = 初始总量 + t (q(3) − q(1))；左边 3、右边 1 时总量 = 3(s − a) + (b − s)
-    const a3 = -10;
-    const b3 = 20;
-    const initialMass = 3 * (0 - a3) + 2 /* ∫_0^1 (3 − 2x) dx */ + 1 * (b3 - 1);
-    const shockAt = (t: number): number => (initialMass + t * (q(3) - q(1)) - (-3 * a3 + b3)) / 2;
-    const p3 = shockAt(2);
-    const sim3 = godunov(phi3, -2, 8, 4000, 2);
-    const jump3 = downCrossing(sim3.xs, sim3.us, 2);
-    if (jump3.length !== 1 || Math.abs(jump3[0] - p3) > 0.01) throw new Error(`p3：数值解的跳跃在 ${jump3.join(', ')}，和 ${p3} 不符`);
+    const uMid = 2 * 1 - 0;
+    const uBack = 2 * 4 - uMid;
+    const tMeet = 12 / (4 - 1);
+    const merged = (uBack + 0) / 2;
+    const phi3 = (x: number): number => (x < 0 ? uBack : x < 12 ? uMid : 0);
+    const run3 = (T: number): { rear: number[]; front: number[] } => {
+      const s = godunov(phi3, -4, 36, 4000, T);
+      return { rear: downCrossing(s.xs, s.us, (uBack + uMid) / 2), front: downCrossing(s.xs, s.us, uMid / 2) };
+    };
+    const [r1, r3, r6, r8] = [1, 3, 6, 8].map(run3);
+    if ([r1, r3, r6, r8].some((r) => r.rear.length !== 1 || r.front.length !== 1)) throw new Error('p3：激波的个数不对');
+    const speedOf = (a: number, b: number, dt: number): number => (b - a) / dt;
+    const near = (a: number, b: number, tol: number): boolean => Math.abs(a - b) < tol;
+    if (!near(speedOf(r1.rear[0], r3.rear[0], 2), 4, 0.02) || !near(speedOf(r1.front[0], r3.front[0], 2), 1, 0.02)) throw new Error('p3：两道激波的速度对不上');
+    if (!near(r6.rear[0], r6.front[0], 0.05) || !near(speedOf(r6.rear[0], r8.rear[0], 2), merged, 0.02)) throw new Error('p3：合成的激波对不上');
+    // 追上的时刻：后一道 x = x1 + 4(t − 1) 和合成后的 x = x6 + 3(t − 6) 的交点
+    const tSim = (r6.rear[0] - 3 * 6 - (r1.rear[0] - 4 * 1)) / (4 - 3);
+    if (!near(tSim, tMeet, 0.05)) throw new Error('p3：追上的时刻 ' + tSim + ' 对不上');
 
     // p4
     const x4 = 1 + Math.PI / 4;
@@ -196,9 +203,9 @@ export const verification: Verification = {
     if (Math.abs(ut - -Math.PI / 12) > 1e-7) throw new Error(`p4：数值 ${ut} 和手算 −π/12 不符`);
 
     return {
-      p1: { type: 'number', value: tStar },
+      p1: { type: 'number', value: p1 },
       p2: { type: 'choice', value: p2 },
-      p3: { type: 'number', value: p3 },
+      p3: { type: 'tuple', value: [tMeet, merged] },
       p4: { type: 'number', value: ut },
     };
   },

@@ -95,7 +95,8 @@ export const verification: Verification = {
       'D：反例 u = 3x + 2y，q = −κ∇u 和 ∇u 的点积为负，q 指向温度降低最快的方向，错。' +
       'E：取铜的 κ = 400、c = 385、ρ = 8960，κ、c 都乘 2 后 D = κ/(cρ) 的比值是 1，不是 2，错。',
     p3:
-      'D = κ/(cρ) = 0.756/(840·1800) m²/s，t = L²/D，L = 0.24 m，再除以 3600 换成小时。',
+      '重量 ∝ L³、时间 ∝ L²，照老菜谱 20/2 小时，照潘诺夫斯基的式子 20^{2/3}/1.5 小时，相减。指数另由差分核对：同样材料的球，重量 1 和 20（半径 1 和 20^{1/3}），' +
+      '初温 0、表面保持 1，用 w = r·u 的一维热方程在同一个格距（绝对长度）下推进，记下球心升到 0.5、0.7 的时刻，两个球的时刻之比都是 20^{2/3}（相对误差小于 1%），指数 p 由比值取对数得出。',
     p4:
       '稳态、无热源：一维 κu″ = 0，u 是一次函数；左端流进杆的热流 −κu′(0) = 50 W/m²，右端 u(0.2) = 0，' +
       '得 u(0) = 50·0.2/0.8。另用显式差分（80 段，虚格点给左端的热流）从两种初温推进到稳态，左端温度都收敛到同一个值，和上面相差小于 10⁻⁸。',
@@ -167,8 +168,28 @@ export const verification: Verification = {
     const p2 = truth.map((t, i) => (t ? i + 1 : 0)).filter((i) => i > 0);
 
     // ---- p3 ----
-    const D3 = 0.756 / (840 * 1800);
-    const p3 = (0.24 * 0.24) / D3 / 3600;
+    /** 半径 a 的球（D = 1），初温 0、表面保持 1，球心升到 level 的时刻。w = r u 满足 w_t = w_rr，w(0) = 0，w(a) = a。 */
+    const timeToReach = (a: number, level: number): number => {
+      const h = 0.02;
+      const N = Math.round(a / h);
+      const dr = a / N;
+      const dt = 0.4 * dr * dr;
+      let w = new Array<number>(N + 1).fill(0);
+      w[N] = a;
+      let before = 0;
+      for (let n = 1; n < 5_000_000; n++) {
+        const next = w.slice();
+        for (let j = 1; j < N; j++) next[j] = w[j] + 0.4 * (w[j + 1] - 2 * w[j] + w[j - 1]);
+        w = next;
+        const centre = (8 * w[1] - w[2]) / (6 * dr); // w 是奇函数，w′(0) 的四阶差分
+        if (centre >= level) return (n - 1 + (level - before) / (centre - before)) * dt;
+        before = centre;
+      }
+      throw new Error('p3：球心没有升到');
+    };
+    const exponents = [0.5, 0.7].map((lv) => Math.log(timeToReach(Math.cbrt(20), lv) / timeToReach(1, lv)) / Math.log(20));
+    if (exponents.some((p) => Math.abs(p - 2 / 3) > 3e-3)) throw new Error('p3：差分得到的指数 ' + exponents.join(', '));
+    const p3 = 20 / 2 - (Math.cbrt(20) * Math.cbrt(20)) / 1.5;
 
     // ---- p4 ----
     const L4 = 0.2;

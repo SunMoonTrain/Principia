@@ -63,12 +63,12 @@ $a$是任取的，所以$f'$在整个平面上为$0$。平面是:term[区域]{id
 
 为什么有用：反过来用它更方便。不是常数的整函数一定无界，$\sin z$、$\cos z$、$e^z$都是这样。所以开头问的那种整函数，一个也没有。
 
-实函数不是这样。$\sin x$、$\frac1{1+x^2}$在:term[实轴]{id="math.complex-analysis.real-axis"}上有界、无穷次可导，却不是常数。这和定理为什么不矛盾，见第 7 题。
+实函数不是这样。$\sin x$、$\frac1{1+x^2}$在:term[实轴]{id="math.complex-analysis.real-axis"}上有界、无穷次可导，却不是常数。这和定理不矛盾，定理说的是整个平面。$\sin z$沿:term[虚轴]{id="math.complex-analysis.imaginary-axis"}无界，$\frac1{1+z^2}$在$\pm i$处没有定义。
 
 边界情况：定理的两个条件都要管到整个平面。
 
 - 「整个平面」不能换成圆盘。${f(z)=z}$在单位圆盘里有界、全纯，不是常数。
-- 「有界」也不能只在一条直线上。在:term[虚轴]{id="math.complex-analysis.imaginary-axis"}上${|e^{iy}|=1}$，可$e^z$在整个平面上无界。
+- 「有界」也不能只在一条直线上。在虚轴上${|e^{iy}|=1}$，可$e^z$在整个平面上无界。
 
 ### 代数基本定理
 
@@ -195,5 +195,5 @@ $$
 ## 常见误区
 
 - 「$\sin z$在:term[实轴]{id="math.complex-analysis.real-axis"}上有界，所以是有界的:term[整函数]{id="math.complex-analysis.entire-function"}。」只在实轴上有界不够，${|\sin(iy)|=|\sinh y|}$无界。由:term[刘维尔定理]{id="math.complex-analysis.liouville-theorem"}，不是常数的整函数都无界。
-- 「由:term[代数基本定理]{id="math.complex-analysis.fundamental-theorem-of-algebra"}，实系数多项式至少有一个实根。」定理说的是在:term[复数]{id="math.complex-analysis.complex-number"}里有根。$z^2+1$的根是$\pm i$，都不是实数。次数是奇数时情形不同，见第 8 题。
+- 「由:term[代数基本定理]{id="math.complex-analysis.fundamental-theorem-of-algebra"}，实系数多项式至少有一个实根。」定理说的是在:term[复数]{id="math.complex-analysis.complex-number"}里有根。$z^2+1$的根是$\pm i$，都不是实数。次数是奇数时情形不同，见第 6 题。
 - 「代数基本定理给出了求根的办法。」它只保证根存在，没有给出求根的办法。证明里的估计只说明，根都在圆盘${|z|<\rho}$里。

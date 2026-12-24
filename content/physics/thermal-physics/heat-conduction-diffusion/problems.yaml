@@ -1,29 +1,38 @@
 - id: p1
   tier: easy
   statement: |
-    冰箱门里夹着一层厚$5.0\,\mathrm{cm}$的泡沫塑料保温层，面积为$0.60\,\mathrm{m^2}$，热导率取$0.025\,\mathrm{W/(m\cdot K)}$。保温层朝冰箱里的一面是$4\,^\circ\mathrm C$，朝外的一面是$24\,^\circ\mathrm C$，温度沿厚度方向均匀地变化。每秒有多少热量穿过这层保温层传进冰箱？
+    厚羽绒服里，不流动的空气有$2.0\,\mathrm{cm}$厚。假如改用一块铜板来挡，内外的温差一样，每平方米每秒传过的热也一样多，铜板要多厚？先猜一猜。
+
+    只算热传导，空气的热导率取$0.026\,\mathrm{W/(m\cdot K)}$，铜的取$400\,\mathrm{W/(m\cdot K)}$。算出来是多少米？结果保留三位有效数字。
   answer:
     type: number
-    value: 0.025*0.60*20/0.050
+    value: 0.020*400/0.026
     unit: |
-      $\mathrm J$
+      $\mathrm m$
+  tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      热量沿保温层的厚度方向传，用傅里叶定律。温度均匀地变化，温度沿厚度方向的变化率是多少？
+      稳定以后，温度沿厚度均匀地变化。用傅里叶定律写出两种材料各自的热流密度。
     - |
-      温差${\Delta T=20\,\mathrm K}$，厚度${h=0.050\,\mathrm m}$，变化率的大小是$\frac{\Delta T}h$。
-
-      热流密度的大小是${|q|=\kappa\frac{\Delta T}h}$，乘以面积就是每秒传过的热量。
+      热流密度的大小是$\kappa\frac{\Delta T}h$。温差一样，热流密度也一样，所以两边的$\frac\kappa h$相等。
     - |
-      变化率的大小是${\frac{\Delta T}h=\frac{20}{0.050}\,\mathrm{K/m}=400\,\mathrm{K/m}}$。
+      由${\frac{0.026}{0.020}=\frac{400}h}$，
 
-      热流密度的大小是${|q|=0.025\times400\,\mathrm{W/m^2}=10\,\mathrm{W/m^2}}$。乘以面积，每秒传进${10\times0.60\,\mathrm J=6.0\,\mathrm J}$，填 6。
+      $$
+      h=\frac{400\times0.020}{0.026}\,\mathrm m\approx308\,\mathrm m ,
+      $$
+
+      填 308。
   solution: |
-    保温层里温度沿厚度方向均匀地变化，变化率的大小是${\frac{20\,\mathrm K}{0.050\,\mathrm m}=400\,\mathrm{K/m}}$。
+    热流密度的大小是${|q|=\kappa\frac{\Delta T}h}$。温差、热流密度都一样，$\frac\kappa h$就一样，所以厚度和热导率成正比：
 
-    由傅里叶定律，热流密度的大小是${|q|=0.025\times400\,\mathrm{W/m^2}=10\,\mathrm{W/m^2}}$。乘以面积$0.60\,\mathrm{m^2}$，每秒传进冰箱$6.0\,\mathrm J$的热量。
+    $$
+    h=0.020\times\frac{400}{0.026}\,\mathrm m\approx308\,\mathrm m .
+    $$
 
-    泡沫塑料的热导率和空气的差不多。它里面是许多封闭的小气泡，热量主要靠气泡里不流动的气体传导，塑料本身只占很小一部分体积。
+    两厘米空气，抵得上三百多米厚的铜，和埃菲尔铁塔差不多高。铜的热导率是空气的一万五千倍，差得太远，平常的厚度根本补不回来。
+
+    绒毛自己几乎不挡热，它的本事是不让空气流动。真的羽绒服比这个数差一些，因为绒毛也导一点热，还有热辐射穿过去。
 
 - id: p2
   tier: easy
@@ -294,38 +303,62 @@
 - id: p7
   tier: thinking
   statement: |
-    保温瓶的瓶胆是两层玻璃，中间的夹层被抽成真空，玻璃上还镀了银。
+    1892 年，杜瓦（James Dewar）为了存住液化的气体，做出一种双层的玻璃瓶，把夹层抽成真空，后来又在玻璃上镀了银。今天的保温瓶就是它。
 
-    （1）夹层厚约$5\,\mathrm{mm}$。只把夹层里的空气抽到原来压强的百分之一，几乎挡不住热传导，为什么？大约要抽到多低的压强，夹层里的气体导热才会明显变差？$300\,\mathrm K$、1 标准大气压的空气，平均自由程可以按[平均自由程](lesson:physics.thermal-physics.mean-free-path)例 1 里的氮气估计。
+    （1）设夹层厚$5\,\mathrm{mm}$，没有抽时是$300\,\mathrm K$、1 标准大气压的空气，平均自由程按[平均自由程](lesson:physics.thermal-physics.mean-free-path)例 1 里的氮气估计。大约要抽到多低的压强，气体导热才会明显变差？
 
-    （2）气体抽得足够稀以后，热量还能怎样穿过夹层？玻璃上镀银是为了什么？
+    再抽到$0.14\,\mathrm{Pa}$，照[气体的黏性](lesson:physics.thermal-physics.viscosity)第 6 题那样的直飞估算，靠热传导传过的热约是没有抽时的几分之几？
+
+    （2）杜瓦往瓶里装液态空气，看它蒸发得多快，就知道漏进来多少热。装在普通的瓶子里、放在屋里，漏进来的热算 1 份。换成夹层抽成高真空的瓶子，降到$\frac15$份。再镀上银，又降到这$\frac15$份的$\frac16$。
+
+    高真空里的气体少得可以不计。没有镀银时剩下的$\frac15$份，主要是怎样穿过夹层的？由这两个数，这样穿过来的至少占这$\frac15$份的几分之几？
 
     （3）双层玻璃窗的夹层里常充氩气，不充空气。氩的摩尔质量约为$40\,\mathrm{g/mol}$，氩原子的有效直径和空气分子的差不多，用本节的估算式说说为什么。夹层为什么一般只有一两厘米厚，不做得更厚？
   hints:
     - |
-      （1）平均自由程远小于夹层的厚度时，热导率和压强有没有关系？抽到百分之一，平均自由程变为多少？
+      （1）平均自由程远小于夹层的厚度时，热导率和压强有没有关系？抽到平均自由程多长，讲解的推导就不成立了？
 
-      （2）不靠物质，热也能传。
+      （2）不靠物质，热也能传。镀银只改了玻璃的表面，它挡住的是哪一种？
 
       （3）比较氩原子和空气分子的$mc_V$、$v_{\mathrm{rms}}$。夹层厚了，里面的气体会怎样？
     - |
-      （1）温度不变时平均自由程和压强成反比，[平均自由程](lesson:physics.thermal-physics.mean-free-path)例 1 算出${\lambda\approx6.7\times10^{-8}\,\mathrm m}$。要它比夹层还长，热量才不再靠分子一层层地传。
+      （1）温度不变时平均自由程和压强成反比，[平均自由程](lesson:physics.thermal-physics.mean-free-path)例 1 算出${\lambda\approx6.7\times10^{-8}\,\mathrm m}$。它和夹层一样长时，压强是多少？
 
-      （2）想想[内能与热量](lesson:physics.thermal-physics.internal-energy#def-heat)里说的另外两种传热方式。
+      直飞时，分子从一层玻璃飞到另一层，每个带过去的能量差是$mc_V\Delta T$。每秒每单位面积约有$\frac16\frac NVv_{\mathrm{rms}}$个。把它和傅里叶定律的结果相除。
+
+      （2）想想[内能与热量](lesson:physics.thermal-physics.internal-energy#def-heat)里说的另外两种传热方式。镀银以后，漏热一共少了几份？
 
       （3）${\kappa\approx\frac{mc_Vv_{\mathrm{rms}}}{3\sqrt2\,\sigma}}$。氩的$mc_V$是$\frac32\kB$。空气主要是双原子分子（diatomic molecule），由[热容与焓](lesson:physics.thermal-physics.heat-capacity)的表，${mc_V=\frac{C_{V,\mathrm m}}{N_{\mathrm A}}\approx\frac52\kB}$。
     - |
-      （1）只要平均自由程远小于夹层的厚度，热导率就和压强无关。分子少了，每个分子却从更远的地方带来更大的能量差。抽到百分之一，平均自由程约$6.7\times10^{-6}\,\mathrm m$，仍只有夹层厚度的约千分之一，导热几乎不变。
-
-      要让平均自由程和夹层一样厚，压强要降到约
+      （1）只要平均自由程远小于夹层的厚度，热导率就和压强无关，抽掉百分之九十九也几乎没有用。要让平均自由程和夹层一样长，压强要降到约
 
       $$
       1.013\times10^5\times\frac{6.7\times10^{-8}}{5\times10^{-3}}\,\mathrm{Pa}\approx1.4\,\mathrm{Pa} .
       $$
 
-      再抽稀，分子几乎直接从一层玻璃飞到另一层。每个分子能带的能量差，最多就是两层玻璃的温差那么多，不会再变大。运送能量的分子却越来越少，所以导热随压强一起变差，道理和[气体的黏性](lesson:physics.thermal-physics.viscosity)第 6 题一样。保温瓶要抽到$0.1\,\mathrm{Pa}$甚至更低。
+      到了几帕，导热就开始明显变差。
 
-      （2）没有多少分子运送能量了，热量还能靠热辐射穿过夹层。镀银的玻璃像镜子一样，把热辐射反射回去，自己发出的热辐射也很少，挡住了这条路。剩下的热量主要从瓶口、瓶塞和夹层封口处的玻璃传出去。
+      抽到$0.14\,\mathrm{Pa}$，平均自由程约$5\,\mathrm{cm}$，是夹层厚度$h$的约 10 倍。分子直接从一层玻璃飞到另一层，每个带过去的能量差最多是$mc_V\Delta T$，所以热流密度约是
+
+      $$
+      \frac16\cdot\frac NVv_{\mathrm{rms}}\cdot mc_V\Delta T=\frac16\rho c_Vv_{\mathrm{rms}}\Delta T .
+      $$
+
+      傅里叶定律给出${\frac13\rho c_Vv_{\mathrm{rms}}\lambda\frac{\Delta T}h}$，其中$\rho\lambda$和压强无关，所以这个数在常压时也一样大。两者相除，
+
+      $$
+      \frac h{2\lambda}\approx\frac{5}{2\times48}\approx0.05 .
+      $$
+
+      气体传过的热约是没有抽时的 5%，二十分之一。这时再抽，它就和压强成正比地变小。
+
+      （2）主要靠热辐射，它不用气体也能过去。镀银没有动夹层里的真空，只让玻璃像镜子一样把热辐射反射回去，自己发出的也很少。
+
+      镀银以后只剩${\frac15\times\frac16=\frac1{30}}$份，少掉的${\frac15-\frac1{30}=\frac16}$份都是热辐射。它占原来那$\frac15$份的$\frac56$。银挡不干净，所以热辐射至少占了六分之五。
+
+      （1）里气体传的热能减到 5%，这里却还剩$\frac15$份，两件事不矛盾。剩下的主要不是气体传的，再抽也减不下去。两处的 1 份也不是同一个数：（1）只算静止的空气传的热，这里算的是普通瓶子漏进来的全部的热。
+
+      所以只有真空还不够，亮闪闪的银不是为了好看。再剩下的热，还可以从瓶口和夹层封口处的玻璃传进来。
 
       （3）空气分子每个的$mc_V$约为$\frac52\kB$，氩原子只有$\frac32\kB$。氩又重，$v_{\mathrm{rms}}$约是空气分子的${\sqrt{\frac{29}{40}}\approx0.85}$倍。有效直径差不多时，氩的热导率约是空气的${\frac35\times0.85\approx0.51}$倍。
 
@@ -333,9 +366,9 @@
 
       夹层越厚，热传导越少。可是夹层太厚，里面的气体会因为两面温度不同而慢慢翻滚，形成对流。热量被流动的气体带过去，再加厚就没有好处了。一两厘米厚时，气体几乎不流动，靠的正是热传导慢。
   reference: |
-    （1）$\lambda\ll$夹层厚度时$\kappa$与压强无关（$\frac NV$减小而$\lambda$等比例增大，能量差变大）。1 atm 时$\lambda\approx6.7\times10^{-8}\,\mathrm m$，抽到$\frac1{100}$时$\lambda\approx6.7\,\mu\mathrm m\ll5\,\mathrm{mm}$，导热不变。$\lambda\approx5\,\mathrm{mm}$对应$p\approx1.013\times10^5\times6.7\times10^{-8}/5\times10^{-3}\approx1.4\,\mathrm{Pa}$；更低时进入分子在两壁间直飞的区域，热流正比于压强（同黏性第 6 题），实际保温瓶抽到约$10^{-1}\sim10^{-2}\,\mathrm{Pa}$以下。
+    （1）$\lambda\ll$夹层厚度时$\kappa$与压强无关（$\frac NV$减小而$\lambda$等比例增大，能量差变大）。1 atm 时$\lambda\approx6.7\times10^{-8}\,\mathrm m$，抽到$\frac1{100}$时$\lambda\approx6.7\,\mu\mathrm m\ll5\,\mathrm{mm}$，导热不变。$\lambda\approx5\,\mathrm{mm}$对应$p\approx1.013\times10^5\times6.7\times10^{-8}/(5\times10^{-3})\approx1.4\,\mathrm{Pa}$；更低时进入分子在两壁间直飞的区域，热流正比于压强（同黏性第 6 题）。$0.14\,\mathrm{Pa}$时$\lambda\approx48\,\mathrm{mm}$，直飞的热流$\frac16\rho c_Vv_{\mathrm{rms}}\Delta T$与$\frac13\rho c_Vv_{\mathrm{rms}}\lambda\frac{\Delta T}h$之比$\frac h{2\lambda}\approx5.2\%$，后者与压强无关，就是常压时的热流。
 
-    （2）热辐射；镀银提高反射率、降低发射率，减少辐射传热。其余漏热经瓶口、瓶塞和玻璃封口处的热传导。
+    （2）热辐射。$\frac15\times\frac16=\frac1{30}$；少掉$\frac15-\frac1{30}=\frac16$份，占$\frac15$份的$\frac56$，银不能全挡，所以是下限。两个比值见 1911 年版《不列颠百科全书》Liquid Gases 条（液态空气，$\frac15$，和放在常压空气里的普通瓶子比；镀银后$\frac16$，和没有镀银的真空瓶比）。普通瓶子的 1 份里除了热传导还有对流和热辐射，所以不要拿$\frac15$和（1）里的 5% 比。其余漏热经瓶口和玻璃封口处的热传导。
 
     （3）$\kappa\propto mc_V v_{\mathrm{rms}}/\sigma$；双原子空气$mc_V\approx\frac52\kB$，氩$\frac32\kB$；$v_{\mathrm{rms}}\propto M^{-1/2}$，比为$\sqrt{29/40}\approx0.85$；粗估$\kappa_{\text{氩}}/\kappa_{\text{空气}}\approx0.51$，实测$0.0177/0.026\approx0.68$。这只是热传导的一份，热辐射不受充什么气体影响。夹层过厚会出现自然对流（瑞利数随厚度三次方增大），对流传热反超；常用间隙约 12～16 mm，正好在对流起来之前、传导已足够小。氩不活泼、便宜（空气里约占 1%）。
 

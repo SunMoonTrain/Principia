@@ -83,7 +83,7 @@ $$
 ::anchor{id="def-bound-charge"}
 极化的电介质里，因为正、负电荷错开，在体内或表面积累起来的电荷，叫作:term[束缚电荷]{id="physics.electromagnetism.bound-charge"}（bound charge），体密度和面密度记作$\rho_{\mathrm b}$、$\sigma_{\mathrm b}$。除此以外的电荷叫作:term[自由电荷]{id="physics.electromagnetism.free-charge"}（free charge），记作$\rho_{\mathrm f}$、$\sigma_{\mathrm f}$，例如:term[导体]{id="physics.electromagnetism.conductor"}里能移动的电荷、放到物体上的电荷。
 
-读法：束缚电荷是极化造成的，离不开自己的分子。「自由」说的是不来自极化。摩擦以后留在塑料表面的电荷挪不动，也算自由电荷。为什么要这样分成两种，见第 8 题。
+读法：束缚电荷是极化造成的，离不开自己的分子。「自由」说的是不来自极化。摩擦以后留在塑料表面的电荷挪不动，也算自由电荷。这个区别有多要紧，见第 8 题。
 
 ::anchor{id="thm-bound-charge"}
 定理（束缚电荷与极化强度）：设电介质里$\vb P$的偏导数连续，电介质外面是真空或导体。那么体内的束缚电荷体密度是${\rho_{\mathrm b}=-\divg\vb P}$，表面上的束缚电荷面密度是${\sigma_{\mathrm b}=\vb P\cdot\uv n}$，$\uv n$是表面向外的单位法向量。

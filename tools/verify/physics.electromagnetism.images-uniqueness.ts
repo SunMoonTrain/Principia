@@ -5,13 +5,13 @@
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { EPS0, K8988, K_EXACT, agree, fieldAt, integrate } from './physics.electromagnetism._es.ts';
+import { EPS0, E_CHARGE, K8988, K_EXACT, agree, bisect, fieldAt, integrate } from './physics.electromagnetism._es.ts';
 
 export const verification: Verification = {
   lesson: 'physics.electromagnetism.images-uniqueness',
   notes: {
-    p1: '镜像：kq²/(2d)²；和把平面上的感应电荷 σ(s) = −qd/(2π(s² + d²)^{3/2}) 分成圆环、对每个圆环给 q 的力的 z 分量积分核对（k = 8.988×10⁹）。',
-    p2: 'σ = −q/(2πd²)；和 ε₀ 乘以紧贴平面处 q 与镜像电荷 −q 的电场（逐点相加）的 z 分量核对，结果和 k 无关。',
+    p1: '镜像：ke²/(2d)² = mg 解出 d；和把平面上的感应电荷分成圆环、对电子的拉力积分，再二分出拉力等于重量的 d 核对。',
+    p2: '圆片上的感应电荷是 e(1 − d/√(a² + d²))，d = a 时 1 − 1/√2，d → 0 时 1，两者之差是第二笔；电子落上圆片后总电荷为零，第三笔是 0。和不用 σ 的公式核对：紧贴平面处两个点电荷（电子和镜像）的电场逐点相加、乘 ε₀，在圆片上数值积分，d → 0 用外推。',
     p3: '把 q 从 d 移到无穷远，外力做功 ∫_d^∞ kq²/(2z)² dz = kq²/(4d)；和对 z = d/t 换元后的数值积分核对。',
     p4: '镜像电荷 −qR/a 在 R²/a 处，F = kq·(qR/a)/(a − R²/a)²；和不用镜像的算法核对：q 的电势在球面上按勒让德多项式展开，接地后感应电荷在球外的电势是 −kqΣR^{2l+1}P_l/(a^{l+1}r^{l+1})，对 r 求导得 q 处的电场，逐项加到 l = 200。',
   },
@@ -20,31 +20,51 @@ export const verification: Verification = {
     const d = 0.01;
 
     // p1
-    const ringForce = integrate(
-      (u) => {
-        const s = d * Math.sinh(u);
-        const ds = d * Math.cosh(u);
-        const sigma = (-q * d) / (2 * Math.PI * (s * s + d * d) ** 1.5);
-        // 圆环 2πs ds 上的电荷对 q 的力的 z 分量（指向平面为负）
-        return (K8988 * q * sigma * 2 * Math.PI * s * ds * d) / (s * s + d * d) ** 1.5;
-      },
-      0,
-      40,
-      400,
-      16,
-    );
-    const p1 = agree(Math.abs(ringForce), (K8988 * q * q) / (2 * d) ** 2, 'p1', 1e-8);
+    const e = 1.602e-19;
+    const weight = 9.109e-31 * 9.8;
+    const ringForce = (h: number) =>
+      integrate(
+        (u) => {
+          const s = h * Math.sinh(u);
+          const ds = h * Math.cosh(u);
+          const sigma = (e * h) / (2 * Math.PI * (s * s + h * h) ** 1.5);
+          // 圆环 2πs ds 上的正电荷对电子的拉力沿法线的分量
+          return (K8988 * e * sigma * 2 * Math.PI * s * ds * h) / (s * s + h * h) ** 1.5;
+        },
+        0,
+        40,
+        200,
+        16,
+      );
+    const dRing = bisect((h) => ringForce(h) / weight - 1, 0.01, 100);
+    const p1 = agree(dRing, (e / 2) * Math.sqrt(K8988 / weight), 'p1', 1e-8);
 
-    // p2
-    const Ez = fieldAt(
-      [
-        { q, r: [0, 0, d] },
-        { q: -q, r: [0, 0, -d] },
-      ],
-      [0, 0, 0],
-      K_EXACT,
-    )[2];
-    const p2 = agree(EPS0 * Ez, -q / (2 * Math.PI * d * d), 'p2', 1e-12);
+    // p2：换元 s = h sinh u，h 很小时也积得准
+    const a2 = 0.01;
+    const onDisc = (h: number) =>
+      integrate(
+        (u) => {
+          const s = h * Math.sinh(u);
+          const Ez = fieldAt(
+            [
+              { q: -E_CHARGE, r: [0, 0, h] },
+              { q: E_CHARGE, r: [0, 0, -h] },
+            ],
+            [s, 0, 0],
+            K_EXACT,
+          )[2];
+          return (EPS0 * Ez * 2 * Math.PI * s * h * Math.cosh(u)) / E_CHARGE;
+        },
+        0,
+        Math.asinh(a2 / h),
+        64,
+        16,
+      );
+    const far = onDisc(a2);
+    const touch = 2 * onDisc(0.5e-5) - onDisc(1e-5); // d → 0 的外推
+    // 落上以后圆片连同电子的总电荷（以 e 为单位）是 −1 + touch，接地的圆片外面没有别的电荷，应为零，差多少就再流多少
+    const after = Math.abs(1 - touch) < 1e-8 ? 0 : 1 - touch;
+    const p2 = [agree(far, 1 - 1 / Math.sqrt(2), 'p2 第一笔', 1e-9), agree(touch - far, 1 / Math.sqrt(2), 'p2 第二笔', 1e-8), after];
 
     // p3：z = d/t，dz = −d/t² dt
     const work = integrate((t) => ((K8988 * q * q) / (2 * (d / t)) ** 2) * (d / (t * t)), 0, 1, 64, 16);
@@ -63,7 +83,7 @@ export const verification: Verification = {
 
     return {
       p1: { type: 'number', value: p1 },
-      p2: { type: 'number', value: p2 },
+      p2: { type: 'tuple', value: p2 },
       p3: { type: 'number', value: p3 },
       p4: { type: 'number', value: p4 },
     };

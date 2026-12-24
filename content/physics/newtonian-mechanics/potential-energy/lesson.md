@@ -34,7 +34,7 @@ $$
 
 读法：要算保守力做了多少功，只问从哪里到哪里，不问怎么走。
 
-弹簧的:term[弹力]{id="physics.newtonian-mechanics.elastic-force"}（elastic force）是另一个例子。弹簧一端固定，质点沿直线运动，弹力只随位置变化。它做的功是$\int_{x_1}^{x_2}F\,\dd x$，[中途折返也一样](lesson:physics.newtonian-mechanics.work-energy#def-work-general)，只取决于两端。沿直线运动时，只随位置连续变化的力都是保守力，证明见第 6 题。
+弹簧的:term[弹力]{id="physics.newtonian-mechanics.elastic-force"}（elastic force）是另一个例子。弹簧一端固定，质点沿直线运动，弹力只随位置变化。它做的功是$\int_{x_1}^{x_2}F\,\dd x$，[中途折返也一样](lesson:physics.newtonian-mechanics.work-energy#def-work-general)，只取决于两端。同样的道理，沿直线运动时，只随位置连续变化的力都是保守力。
 
 边界情况：:term[滑动摩擦力]{id="physics.newtonian-mechanics.kinetic-friction"}（kinetic friction，见[摩擦力](lesson:physics.newtonian-mechanics.friction)）是非保守力。木箱在静止的地面上滑，摩擦力总和运动的方向相反。它的大小不变时，做的负功就是这个大小乘走过的路程，绕了远路，负功就多。
 

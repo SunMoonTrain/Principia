@@ -5,7 +5,7 @@ title: |
 goal: |
   会求自感和互感，并把磁场能量写成$\frac{1}{2}LI^2$和能量密度的积分。
 prerequisites: [physics.electromagnetism.faraday-law, physics.electromagnetism.vector-potential]
-minutes: 50
+minutes: 51
 summary: |
   磁通量和电流成正比，比例系数是电感；磁场能量密度是$\frac{B^2}{2\mu_0}$。
 status: reviewed
@@ -145,7 +145,7 @@ $$
 
 中间一项，是两个线圈的磁场叠加后多出来的交叉项，可正可负。
 
-[RC 电路](lesson:physics.electromagnetism.rc-circuits)第 8 题说，实际电路总有一点电感，会让:term[电荷]{id="physics.electromagnetism.electric-charge"}（electric charge）来回晃荡。把:term[电容器]{id="physics.electromagnetism.capacitor"}（capacitor）和线圈接在一起，就能看清是怎么回事，见第 8 题。
+[电容器](lesson:physics.electromagnetism.capacitors)第 7 题里，两个:term[电容器]{id="physics.electromagnetism.capacitor"}（capacitor）用电阻为零的导线接起来，:term[电荷]{id="physics.electromagnetism.electric-charge"}（electric charge）会来回晃荡。那是因为实际的电路总有一点电感。只用一个电容器和一个线圈，就能看清是怎么回事，见第 8 题。
 
 ## 几何图像
 

@@ -2,7 +2,7 @@
 // 讲解里的式子：傅里叶定律 q = −κ·dT/dz；估算式 κ ≈ ⅓ρ·c_V·v_rms·λ = m·c_V·v_rms/(3√2·σ)，D ≈ ⅓v_rms·λ = v_rms·k_BT/(3√2·σ·p)，
 // η ≈ ⅓ρ·v_rms·λ（气体的黏性）；ρ = (N/V)m，λ ≈ 1/(√2·σ·N/V) = k_BT/(√2·σ·p)，σ = πd²，v_rms = √(3RT/M) = √(3k_BT/m)，
 // 单原子分子 C_{V,m} = 3R/2，c_V = C_{V,m}/M。
-// 每题两套算法互相核对：p1 一是直接代傅里叶定律，二是把保温层分成 100 层、两面温度固定，按「相邻两层之间的热流 = κA·温差/层厚」
+// 每题两套算法互相核对：p1 一是直接代傅里叶定律，二是把空气层、铜板各分成 20 层、两面温度固定，按「相邻两层之间的热流 = κA·温差/层厚」
 // 反复松弛到每层净吸热为零（雅可比迭代），再由最外面两层的温差算穿过的热流（顺带核对稳定以后温度沿厚度是直线）；
 // p3、p4 一是由压强出发算 ρ = pM/(RT)、λ = k_BT/(√2σp)、v_rms，代 ⅓ρc_Vv_rmsλ、⅓v_rmsλ，二是用标度关系
 // κ ∝ √T/(√M·d²)、D ∝ T^{3/2}/(p·√M·d²) 或第二种写法 m·c_V·v_rms/(3√2σ)。选择题用具体的数逐条核对。
@@ -126,7 +126,7 @@ function randomWalkZ2(walkers: number, steps: number, seed: number): number {
 export const verification: Verification = {
   lesson: 'physics.thermal-physics.heat-conduction-diffusion',
   notes: {
-    p1: 'P = κA·ΔT/h = 0.025 × 0.60 × (24 − 4)/0.050 W，乘 1 s（温差 20 °C 就是 20 K）；和 100 层保温层两面温度固定、松弛到稳定后由最外面两层的温差算出的热流核对（稳定后温度沿厚度是直线）。',
+    p1: '厚度和热导率成正比，h = 0.020 × 400/0.026 = 307.69 m；另一套：2.0 cm 空气、307.69 m 铜板各分 20 层，两面温度取 −5 °C、30 °C，松弛到稳定后由最外面两层的温差算每平方米的热流，两者相同。',
     p2: '逐条用具体的数：A 量纲 W/(m·K) = kg·m²·s⁻³/(m·K) = kg·m·s⁻³·K⁻¹（对）；B 氮气（M = 28 g/mol、d = 3.7e-10 m）300 K 下 N 不变、V 减半，N/V 变 2 倍，D = ⅓v_rmsλ 变为 1/2，不是 2 倍（错）；C 氮气、氩气 300 K 下压强取 1e5、5e4、2e3 Pa，ρD/η 都等于 1、不随压强变（对）；D 300 K 下氦（4.003）、氖（20.18）、氩（39.95 g/mol），κ/η = c_V = 3R/(2M) 各不相同（错）。',
     p3: '氩 M = 39.95 g/mol，d 任取 3.6e-10 m（再取 2.0e-10 m 核对结果和 d 无关）；由压强出发分别算 (300 K, 1.0e5 Pa)、(450 K, 5.0e4 Pa) 的 κ = ⅓ρc_Vv_rmsλ、D = ⅓v_rmsλ，求比值；和 κ ∝ √T 给出的 √1.5、D ∝ T^{3/2}/p 给出的 2·1.5^{3/2} 核对。',
     p4: '两种气体同温度（300 K，再取 500 K 核对和温度无关；各取不同压强 1e5、3e4 Pa 核对和压强无关），由压强出发算 κ = ⅓ρc_Vv_rmsλ（c_V = 3R/(2M)）求比值；和第二种写法 m·c_V·v_rms/(3√2πd²) 的比值、标度关系 √(M_Ar/M_He)·(d_Ar/d_He)² 核对。',
@@ -240,6 +240,13 @@ export const verification: Verification = {
       check(Math.abs(lam100 / 5e-3 - 1e-3) < 0.5e-3, `p7 λ 约是夹层厚度的千分之一（算得 ${lam100 / 5e-3}）`);
       const pGap = (1.013e5 * 6.7e-8) / 5e-3;
       check(Math.abs(pGap - 1.4) < 0.05, `p7 约 1.4 Pa（算得 ${pGap}）`);
+      // 0.14 Pa 时直飞的热流 ⅙ρc_Vv_rmsΔT，和常压时的 κΔT/h 之比
+      const low = transportFromPressure(0.14, 300, 0.028, 3.7e-10, 2.5 * R);
+      const atm = transportFromPressure(1.013e5, 300, 0.028, 3.7e-10, 2.5 * R);
+      const frac = ((low.rho * low.cV * low.vrms) / 6) / (atm.kappa / 5e-3);
+      agree(frac, 5e-3 / (2 * low.lambda), 'p7 h/(2λ)', 1e-9);
+      check(Math.abs(frac - 0.05) < 0.003 && Math.abs(low.lambda - 0.048) < 0.001, `p7 约 5%（算得 ${frac}）`);
+      check(Math.abs((1 / 5 - 1 / 30) / (1 / 5) - 5 / 6) < 1e-12, 'p7 热辐射至少占 5/6');
       const ratio = (3 / 5) * Math.sqrt(29 / 40);
       check(Math.abs(Math.sqrt(29 / 40) - 0.85) < 0.005 && Math.abs(ratio - 0.51) < 0.005, `p7 粗估 0.51（算得 ${ratio}）`);
       check(Math.abs(0.0177 / 0.026 - 0.68) < 0.005, `p7 实测 0.68（算得 ${0.0177 / 0.026}）`);
@@ -261,10 +268,11 @@ export const verification: Verification = {
     check(Math.abs((3.6 / 2.2) ** 2 - 2.7) < 0.05, 'p4 截面约 1/2.7');
     check(Math.abs(0.155 / 0.0177 - 8.8) < 0.05, `p4 实测约 8.8（算得 ${0.155 / 0.0177}）`);
 
-    // ---- p1（J）----
-    const relaxed = relaxedHeatFlow(0.025, 0.6, 4, 24, 0.05, 100);
-    check(relaxed.maxDev < 1e-9, `p1 稳定后温度沿厚度是直线（偏离 ${relaxed.maxDev}）`);
-    const p1 = agree(relaxed.power * 1, ((0.025 * 0.6 * (24 - 4)) / 0.05) * 1, 'p1 每秒传进的热量', 1e-9);
+    // ---- p1（m）----
+    const airLayer = relaxedHeatFlow(0.026, 1, -5, 30, 0.02, 20);
+    check(airLayer.maxDev < 1e-9, `p1 稳定后温度沿厚度是直线（偏离 ${airLayer.maxDev}）`);
+    const p1 = (0.02 * 400) / 0.026;
+    agree(relaxedHeatFlow(400, 1, -5, 30, p1, 20).power, airLayer.power, 'p1 铜板和空气层的热流相同', 1e-9);
 
     // ---- p2 ----
     // A：量纲

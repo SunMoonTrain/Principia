@@ -19,11 +19,32 @@ function assertSmall(label: string, value: number, tol = 1e-6): void {
   if (!(Math.abs(value) < tol)) throw new Error(`${label}：残差 ${value} 不接近 0`);
 }
 
-// ---------- p1：u_t + 3u_x = 0，u(x, 0) = e^{−x²}，求 u(5, 1) ----------
-// 特征线 dx/dt = 3；沿它 u 不变。从 (x, t) 往回积到 t = 0。
-function u1(x: number, t: number): number {
-  const x0 = rk4Accurate(() => 3, t, x, 0, 2000);
-  return Math.exp(-x0 * x0);
+// ---------- p1：潼关（x = 0）每天正午的水位，起伏每昼夜往下游 300 里，马每昼夜 500 里，宿迁在 x = 1500 里 ----------
+const tongguan = [1, 3, 6, 10, 14, 15, 12]; // 初一到初七；第 k 项是第 k + 1 天正午
+/** 潼关在第 day 天（可以是小数）的水位，两个正午之间用一次插值。 */
+function gauge(day: number): number {
+  const s = day - 1;
+  if (s < -1e-9 || s > 6 + 1e-9) throw new Error('p1：表里没有这一天');
+  const k = Math.min(5, Math.max(0, Math.floor(s + 1e-9)));
+  return tongguan[k] + (s - k) * (tongguan[k + 1] - tongguan[k]);
+}
+/** 特征线：dt/dx = 1/300，从 (x, day) 往回积到 x = 0，读潼关的水位。 */
+function level(x: number, day: number): number {
+  return gauge(rk4Accurate(() => 1 / 300, x, day, 0, 2000));
+}
+/** 迎风差分，库朗数取 1（每步 0.25 天、每格 75 里，格式没有误差）：从初一起推，左端给潼关的水位。返回第 day 天宿迁的水位。 */
+function levelUpwind(day: number): number {
+  const cells = 20; // 1500 / 75
+  let u = new Array<number>(cells + 1).fill(Number.NaN);
+  u[0] = gauge(1);
+  for (let n = 1; n <= Math.round((day - 1) / 0.25); n++) {
+    const next = u.slice();
+    for (let j = 1; j <= cells; j++) next[j] = u[j - 1]; // u[j] − 1·(u[j] − u[j − 1])
+    const t = 1 + 0.25 * n;
+    next[0] = t <= 7 ? gauge(t) : Number.NaN;
+    u = next;
+  }
+  return u[cells];
 }
 
 // ---------- p2：u_t − 2u_x = 0 的解 ----------
@@ -90,15 +111,17 @@ function u4(x: number, y: number): number {
 export const verification: Verification = {
   lesson: 'math.pde.transport-equation',
   notes: {
-    p1: '不用 u = φ(x − 3t)：沿特征线 dx/dt = 3 用四阶龙格-库塔法从 (5, 1) 往回积到 t = 0，读初值 e^{−x0²}；再在 (5, 1) 附近用中心差分核对这样拼出的 u 满足 u_t + 3u_x = 0。',
+    p1: '马 1500/500 = 3 天到，是第 6 + 3 = 9 天。沿特征线 dt/dx = 1/300 用四阶龙格-库塔法从 (1500 里, 第 9 天) 往回积到潼关，读表；另用库朗数为 1 的迎风差分从初一推到初九，读宿迁的值。两者一致，并核对 15 尺在第 11 天才到。',
     p2: '用 4 个初值 φ（sin x、e^{−x²}、x³ − x、arctan x）沿特征线 dx/dt = −2 数值往回积，拼出 4 个解，先用中心差分核对它们满足方程；再在 5 个点上逐条检验：A 看 u 沿 x − 2t = 常数是否不变（反例 φ = sin x）；B 看 u(x, t) 是否等于 u(x + 2t, 0)（图像向左平移 2t）；C 看 u(1, 3) 是否等于 φ(7)；D 看 u(x, t) 是否等于 u(x, 0)（反例 φ = sin x）；E 用中心差分算 sin(x + 2t) + 5 的残差 u_t − 2u_x。',
     p3: '沿特征线 dx/dt = 2，U(t) = u(x(t), t) 满足 U′ = e^{−t} − U。先把 x 从 (3, 1) 往回积到 t = 0 得 x0，再把 (x, U) 从 (x0, x0²) 用四阶龙格-库塔法往前积到 t = 1；最后在 (3, 1) 附近用中心差分核对方程的残差。',
     p4: '特征线 dx/ds = y、dy/ds = −x，沿它 u 不变。从 (3, 4) 用四阶龙格-库塔法（步长 1e-4）积到正 x 轴，在最后一步里二分出交点，读 ln x；再在 (3, 4) 附近用中心差分核对 y u_x − x u_y = 0。',
   },
   compute() {
     // p1
-    const p1 = u1(5, 1);
-    assertSmall('p1', partial(u1, 5, 1, 'y') + 3 * partial(u1, 5, 1, 'x'));
+    const arrive = 6 + 1500 / 500;
+    const p1 = level(1500, arrive);
+    if (Math.abs(levelUpwind(arrive) - p1) > 1e-9) throw new Error('p1：差分 ' + levelUpwind(arrive) + ' 和特征线 ' + p1 + ' 不符');
+    if (Math.abs(level(1500, 11) - 15) > 1e-9) throw new Error('p1：最高水位应在第 11 天到宿迁');
 
     // p2
     const sols = testInitials.map((c) => ({ ...c, u: solution2(c.phi) }));

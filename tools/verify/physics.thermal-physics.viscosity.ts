@@ -10,7 +10,7 @@
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { agree, check, chosen } from './physics.electromagnetism._es.ts';
+import { agree, bisect, check, chosen } from './physics.electromagnetism._es.ts';
 
 const KB = 1.380649e-23;
 const NA = 6.02214076e23;
@@ -64,7 +64,7 @@ const sameDim = (a: Dim, b: Dim): boolean => a.every((x, i) => x === b[i]);
 export const verification: Verification = {
   lesson: 'physics.thermal-physics.viscosity',
   notes: {
-    p1: 'F = ηAu₀/h，η = 1.8e-5 Pa·s、A = 0.30 m²、u₀ = 1.5 m/s、h = 0.50 mm；和分层松弛（50 层，迭代到每层两侧的黏性力相等，流速分布成直线）算出的上板受力核对。',
+    p1: 'h = ηAu₀/(ma)，η = 1.8e-5 Pa·s、A = π(4.0 cm)²、u₀ = 1.0 m/s、m = 25 g、a = 0.036 m/s²，约 0.1005 mm；另一套：对空气层的厚度二分，用分层松弛（20 层）算圆片受的拖拽，使减速正好是 0.036 m/s²。另核对 p7（1）：√1.26 ≈ 1.12，按萨瑟兰公式 51 °F 到 185 °F 空气的黏度变为约 1.19 倍，截面变为约 0.94 倍。',
     p2: '逐条核对：A 量纲 Pa·s = (kg·m·s⁻²/m²)·s = kg·m⁻¹·s⁻¹（对）；B F = ηAu₀/h，u₀、h 都变 2 倍，F 不变（对；取 η = 1.8e-5、A = 0.3、u₀ = 1.5、h = 5e-4）；C 等温（300 K）、d = 3.7e-10 m、M = 28 g/mol，λ 变 2 倍即数密度减半（p 从 1e5 Pa 降到 5e4 Pa），⅓ρv_rmsλ 不变（错）；D 同温（300 K）、同直径（3.6e-10 m），M = 4 与 40 g/mol，η ∝ √m，质量大的黏度大（对）；E 刚性容器 N/V 不变（2.5e25 m⁻³），300 K → 600 K，η 变为 √2 倍、不是不变（错）。',
     p3: 'η = m·v_rms/(3√2·πd²)，T = 400 K、d = 3.6e-10 m、M = 39.95 g/mol，m = M/N_A，v_rms = √(3RT/M)；和由任取的压强 1e5 Pa、3e3 Pa 出发算 ⅓ρv_rmsλ 的结果核对（与压强无关），换成 1e-5 Pa·s 为单位。',
     p4: '两个状态（300 K、1.0e5 Pa 与 600 K、1.0e4 Pa）各由 N/V = p/(k_BT) 求 ρ、λ，算 ⅓ρv_rmsλ（任取 d = 3.6e-10 m、M = 28 g/mol），间距和速度不变，F 的比就是 η 的比；和 η ∝ √T 给出的 √2 核对。',
@@ -98,8 +98,17 @@ export const verification: Verification = {
     const dFine = Math.sqrt((sigmaAir * ratioCE * 1.016) / Math.PI);
     check(dFine > 3.6e-10 && dFine < 3.8e-10, `细算系数反推的 d = ${dFine}`);
 
-    // p1（N）
-    const p1 = agree(plateForceByRelaxation(1.8e-5, 0.3, 1.5, 0.5e-3), plateForce(1.8e-5, 0.3, 1.5, 0.5e-3), 'p1 拉力', 1e-9);
+    // p1（mm）
+    const A1 = Math.PI * 0.04 ** 2;
+    const h1 = bisect((h) => plateForceByRelaxation(1.8e-5, A1, 1.0, h, 20) / 0.025 - 0.036, 2e-5, 1e-3);
+    const p1 = agree(h1, (1.8e-5 * A1 * 1.0) / (0.025 * 0.036), 'p1 空气层的厚度', 1e-6) * 1000;
+
+    // p7（1）：麦克斯韦的 51 °F、185 °F
+    const TF = (f: number): number => (f - 32) / 1.8 + 273.15;
+    const sutherland = (T: number): number => T ** 1.5 / (T + 110.4);
+    const etaRatio = sutherland(TF(185)) / sutherland(TF(51));
+    check(Math.abs(TF(185) / TF(51) - 1.26) < 0.005 && Math.abs(etaRatio - 1.19) < 0.005, `p7 今天的黏度比 ${etaRatio}`);
+    check(Math.abs(Math.sqrt(1.26) - 1.12) < 0.005 && Math.abs(Math.sqrt(1.26) / 1.19 - 0.94) < 0.005, 'p7 硬球 1.12，截面 0.94');
 
     // p2
     const Pa: Dim = [1, -1, -2];

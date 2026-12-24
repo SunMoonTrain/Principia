@@ -9,9 +9,9 @@ import type { Derivative } from '../../packages/anim/src/ode.ts';
 import { runVerification, type Verification } from './lib.ts';
 import {
   agree,
+  bisect,
   chosen,
   derivative,
-  eulerLagrange,
   gradient,
   integrateTo,
   integrateUntil,
@@ -66,32 +66,38 @@ function matrices(sys: System): { T: Mat; V: Mat } {
 export const verification: Verification = {
   lesson: 'physics.analytical-mechanics.small-oscillations',
   notes: {
-    p1: '解 det(V − λT) = 0 取大根开方；另外把 L₂ 直接交给数值的拉格朗日方程，从这个简正模的形状出发积分，读出角频率，两者核对；和 V 的特征值 6、1 核对。',
+    p1: '弹簧摆的直角坐标写成偏角和长度的函数。对给定的静止长度 r₀，由平衡定出 k，在平衡位置数值求 T、V 两个矩阵（交叉项是零），得到两个频率；二分找出比值是 2 的 r₀。再对这个 r₀，让两个简正模各以 10⁻⁵ 的振幅按完整的运动方程积分，由过零的时间读出频率，比值也是 2；和 4l₀/3 核对。',
     p2: '对四个势能在原点数值求黑塞矩阵，质量为 1 时 ω² 就是它的两个特征值，两个都大于 10⁻⁶ 才算两个简正频率都大于零（C 的一个特征值是 0）。',
     p3: '取 m = l = g = 1，两个摆球的直角坐标写成摆角的函数，在竖直位置数值求 T、V，解出两个 ω²；再从每个简正模、振幅 10⁻⁴ 出发按完整的运动方程积分读出角频率，两者核对；和手解 ω² = 2ω₀²/3、2ω₀² 之比开方核对。',
     p4: '珠子的直角坐标 (x, y, (x² + 2y²)/(2R))，以 x、y 为广义坐标，数值求 T、V，解出两个 ω²；再从较高的那个简正模、振幅 10⁻⁴ 出发按完整的运动方程积分读出角频率，两者核对；和 √(2g/R) 核对。',
   },
   compute() {
-    // p1
-    const T1 = [
-      [1, 0],
-      [0, 1],
-    ];
-    const V1 = [
-      [5, -2],
-      [-2, 2],
-    ];
-    const high1 = modes(T1, V1)[1];
-    const L2 = (q: Vec, qd: Vec): number =>
-      0.5 * (qd[0] * qd[0] + qd[1] * qd[1]) - 0.5 * (V1[0][0] * q[0] ** 2 + 2 * V1[0][1] * q[0] * q[1] + V1[1][1] * q[1] ** 2);
-    const f1: Derivative = (t, y, out) => {
-      const a = eulerLagrange(L2, [y[0], y[1]], [y[2], y[3]], t);
-      out[0] = y[2];
-      out[1] = y[3];
-      out[2] = a[0];
-      out[3] = a[1];
+    // p1：原长 0.24 m，静止时长 r0；坐标是偏角 θ 和伸长 x（都从静止位置量起）
+    const [l0, g1] = [0.24, 9.8];
+    const spring = (r0: number): System => {
+      const k = g1 / (r0 - l0); // 质量取 1，k(r0 − l0) = mg
+      return {
+        masses: [1],
+        positions: ([th, x]) => [[(r0 + x) * Math.sin(th), -(r0 + x) * Math.cos(th)]],
+        potential: ([th, x]) => 0.5 * k * (r0 + x - l0) ** 2 - g1 * (r0 + x) * Math.cos(th),
+      };
     };
-    const p1 = agree(agree(modeFrequency(f1, high1.a, 1, 1e-3), Math.sqrt(high1.w2), 'p1 两种算法'), Math.sqrt(6), 'p1 高频');
+    const ratio1 = (r0: number): number => {
+      const { T, V } = matrices(spring(r0));
+      if (Math.abs(T[0][1]) + Math.abs(V[0][1]) > 1e-4) throw new Error('p1 有交叉项');
+      return Math.sqrt(V[1][1] / T[1][1] / (V[0][0] / T[0][0]));
+    };
+    const rest = bisect((r0) => ratio1(r0) - 2, 0.26, 0.6);
+    const f1 = systemDerivative(spring(0.32));
+    const halfPeriod = (k: number): number => {
+      const y0 = [0, 0, 0, 0];
+      y0[k] = 1e-5;
+      const first = integrateUntil(f1, y0, 0, 1e-3, 10, (_t, y) => y[k])!;
+      const away = integrateTo(f1, Array.from(first.y), first.t, first.t + 0.01, 1e-3);
+      return integrateUntil(f1, Array.from(away), first.t + 0.01, 1e-3, 20, (_t, y) => y[k])!.t - first.t;
+    };
+    agree(halfPeriod(0) / halfPeriod(1), 2, 'p1 积分出的频率之比', 1e-4);
+    const p1 = agree(rest * 100, 32, 'p1 静止长度', 1e-4);
 
     // p2
     const potentials = [
@@ -99,6 +105,10 @@ export const verification: Verification = {
       (x: number, y: number) => x * x - y * y,
       (x: number, y: number) => x * x + 2 * x * y + y * y,
       (x: number, y: number) => 2 * x * x + 3 * x * y + 2 * y * y,
+    ];
+    const T1 = [
+      [1, 0],
+      [0, 1],
     ];
     const p2 = chosen(
       potentials.map((V) => {

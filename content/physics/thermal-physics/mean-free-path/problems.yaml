@@ -1,40 +1,51 @@
 - id: p1
   tier: easy
   statement: |
-    氦气的数密度是$2.5\times10^{25}\,\mathrm{m^{-3}}$，氦原子的有效直径取$2.2\times10^{-10}\,\mathrm m$。按讲解里的估算式，氦原子的平均自由程是多少纳米？结果保留三位有效数字。
+    空气分子有多大？1865 年，洛施密特（Josef Loschmidt）算了出来。那时谁也不知道一升空气里有多少个分子，他手里只有两个数：
+
+    - 空气分子的平均自由程，约$1.40\times10^{-7}\,\mathrm m$。
+    - 空气要是凝成液体，体积约是原来的$8.66\times10^{-4}$倍。这是他推算的，当时还没有人把空气变成液体。
+
+    他设想，液体里分子一个挨一个，中间的缝隙先不算，它们自己的体积加起来，就是液体的体积。把分子看成直径为$d$的小球，数密度是$\frac NV$，这句话就是${\frac NV\cdot\frac{\pi d^3}6=8.66\times10^{-4}}$。
+
+    由这两个数，按讲解里平均自由程的估算式，$d$是多少纳米？结果保留三位有效数字。
   answer:
     type: number
-    value: 1/(sqrt(2)*pi*(2.2e-10)^2*2.5e25)*1e9
+    value: 6*sqrt(2)*8.66e-4*1.40e-7*1e9
     unit: |
       $\mathrm{nm}$
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      平均自由程只由数密度和碰撞截面决定，先由有效直径求碰撞截面。
+      $d$和$\frac NV$都不知道，可是有两个式子。平均自由程的估算式里，也只有$d$和$\frac NV$。
     - |
-      ${\sigma=\pi d^2}$，${\lambda=\frac1{\sqrt2\,\sigma N/V}}$。
+      ${\lambda\approx\frac1{\sqrt2\,\pi d^2N/V}}$，所以${\frac NV\cdot\pi d^2\approx\frac1{\sqrt2\,\lambda}}$。题里的式子可以写成${\frac NV\cdot\pi d^2\cdot\frac d6=8.66\times10^{-4}}$。
     - |
-      碰撞截面是
+      把${\frac NV\cdot\pi d^2\approx\frac1{\sqrt2\,\lambda}}$代进题里的式子，数密度就约掉了：
 
       $$
-      \sigma=\pi\times(2.2\times10^{-10})^2\,\mathrm{m^2}\approx1.521\times10^{-19}\,\mathrm{m^2} .
+      \frac d{6\sqrt2\,\lambda}\approx8.66\times10^{-4} .
       $$
 
-      平均自由程是
+      所以
 
       $$
-      \lambda=\frac1{1.414\times1.521\times10^{-19}\times2.5\times10^{25}}\,\mathrm m\approx1.86\times10^{-7}\,\mathrm m .
+      d\approx6\sqrt2\times8.66\times10^{-4}\times1.40\times10^{-7}\,\mathrm m\approx1.03\times10^{-9}\,\mathrm m ,
       $$
 
-      也就是$186\,\mathrm{nm}$，填 186。
+      也就是$1.03\,\mathrm{nm}$，填 1.03。
   solution: |
-    碰撞截面是${\sigma=\pi d^2\approx1.521\times10^{-19}\,\mathrm{m^2}}$。代入${\lambda=\frac1{\sqrt2\,\sigma N/V}}$，
+    由${\lambda\approx\frac1{\sqrt2\,\sigma N/V}}$和${\sigma=\pi d^2}$，${\frac NV\cdot\pi d^2\approx\frac1{\sqrt2\,\lambda}}$。代进${\frac NV\cdot\pi d^2\cdot\frac d6=8.66\times10^{-4}}$，数密度约掉：
 
     $$
-    \lambda\approx\frac1{1.414\times1.521\times10^{-19}\times2.5\times10^{25}}\,\mathrm m\approx186\,\mathrm{nm} .
+    d\approx6\sqrt2\times8.66\times10^{-4}\times1.40\times10^{-7}\,\mathrm m\approx1.03\,\mathrm{nm} .
     $$
 
-    数密度和例 1 差不多，氦原子的碰撞截面却只有例 1 里氮分子的约$\frac13$，所以平均自由程长得多。
+    两个数单独看，都说不出分子有多大。分子又多又小，和又少又大，凝成的液体可以一样多，撞起来的疏密却不一样。两样合在一起，就只剩一种可能。
+
+    洛施密特用的系数是 8，不是${6\sqrt2\approx8.49}$，得$0.97\,\mathrm{nm}$，他说大约是一毫米的百万分之一。今天取的约是$0.37\,\mathrm{nm}$，他的数是它的 2.6 倍。这主要怪当时的平均自由程，它是今天的值的两倍多。
+
+    有了$d$，再代回去就得到数密度。空气里的分子，从此数得出来了。
 
 - id: p2
   tier: easy

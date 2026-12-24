@@ -141,31 +141,6 @@ function diskDirichletAtCentre(g: F2, a: number, N: number): number {
   return u[at(N, N)];
 }
 
-/** 球 |r| < R 的泊松积分：球面上给 g(单位向量)，求球内一点 p 的值。p 的方向取作轴，cosγ 方向加密（核在 γ = 0 附近很尖）。 */
-function ballPoisson(g: (d: V3) => number, R: number, p: V3): number {
-  const r = Math.hypot(...p);
-  const n: V3 = r > 1e-14 ? unit(p) : [0, 0, 1];
-  const e1: V3 = unit(cross(n, Math.abs(n[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0]));
-  const e2: V3 = cross(n, e1);
-  const NA = 128;
-  const ring = (mu: number): number => {
-    const st = Math.sqrt(Math.max(0, 1 - mu * mu));
-    let s = 0;
-    for (let k = 0; k < NA; k++) {
-      const a = (2 * Math.PI * (k + 0.5)) / NA;
-      s += g([0, 1, 2].map((i) => mu * n[i] + st * (Math.cos(a) * e1[i] + Math.sin(a) * e2[i])) as V3);
-    }
-    return s / NA;
-  };
-  // 核：R (R² − r²) / (4π) / |p − q|³ · R² dΩ / R² → (R (R² − r²)/2) ∫ ring(μ) (R² + r² − 2Rrμ)^{−3/2} dμ
-  const mesh: number[] = [];
-  for (let k = 0; k <= 60; k++) mesh.push(1 - 2 * 0.72 ** k);
-  mesh.push(1);
-  const pts = [...new Set(mesh)].sort((x, y) => x - y);
-  const kernel: F1 = (mu) => ring(mu) * (R * R + r * r - 2 * R * r * mu) ** -1.5;
-  return 0.5 * R * (R * R - r * r) * gaussLegendre(kernel, pts, gaussLegendreRule(12));
-}
-
 /** 一组在整个空间里调和的函数（调和多项式、指数或双曲函数乘三角函数），用来当检验函数；compute() 里先用差分核对它们调和。 */
 const HARMONIC3: { name: string; u: F3 }[] = [
   { name: '1', u: () => 1 },
@@ -184,17 +159,13 @@ export const verification: Verification = {
   lesson: 'math.pde.laplace-equation',
   notes: {
     p1:
-      '圆周 x² + y² = 4 上 |x| 的平均按定义求积（角度取 0 到 π/2 一段，4 倍，高斯-勒让德，得 4/π）；' +
-      '另不用平均值性质，直接在闭圆盘上解狄利克雷问题：五点差分（靠圆周用 Shortley–Weller 不等距格式，SOR 迭代），N = 20、40、80，原点的值和 4/π 相差依次变小，N = 80 时小于 10⁻³，外推后小于 3×10⁻⁴。',
+      '正二十面体：由 12 个顶点找出 20 个面，用绕各顶点转 72° 的转动一步步转，核对任何一个面都能转到任何另一个面，所以 20 个面对中心的份额相等、和为 1，写着 k 的面坏了时中心是 (210 − k)/20，逐个 k 找出等于 9.8 的那一个，只有一个。' +
+      '另用随机走球（从中心出发，每次跳到以当前点为心、贴着最近的面的球面上，离面小于 10⁻⁴ 时停，20 万条路）直接估计有界解在中心的值，' +
+      '把 1…20 打乱后随机排在各面上，三种排法里都令答案那一面是 0 度，中心和 9.8 相差小于 0.06（标准误差约 0.013）；另核对走到每一面的比例都在 1/20 的 4 倍标准误差以内。',
     p2:
-      'A：10 个在整个空间里调和的函数（1、x − 2z、xy + yz、2z² − x² − y²、x³ − 3xy²、xyz、x⁴ + y⁴ − 6x²y²、eˣcos y、e^{z}cos 0.6x cos 0.8y、sinh 1.3x sin 0.5y cos 1.2z，先用差分核对调和），' +
-      '各加一个常数使球面 |r| = 2 上的平均是 4，|r| = 5 上的平均都是 4（相差小于 10⁻⁸），对；对照：Δu = 1 的函数 |r|²/6 两个平均不等。' +
-      'B：对同样 10 个函数，u² 在球面 |r| = 1 上的平均和球心的值比，有不等的（u = x − 2z、xyz 等；单看 u = x，x² 的平均是 1/3，球心是 0），不是「都等于」，错。' +
-      'C：u = (x² + y²)/4、x²/2、y²/2、(x² + y²)/4 加 200 组随机系数的 n ≤ 5 次调和多项式，以及 (x² + y²)/4 + ln|r − p|（p = (1.2, 0.3)，在圆盘外）、(x² + y²)/4 ± eˣcos y，' +
-      '在闭圆盘的极坐标网格上取最大值，都不大于圆周上的最大值，对；对照：Δu = −1 的 −(x² + y²)/4 查得出「最大值只在圆心」。' +
-      'D：u = (x² + y²)/4，Δu = 1，圆心 0 比圆周 1/4 小，最小值不在圆周上取到，错。' +
-      'E：球 |r| < 3，球面上的值取「只在一个很小的球冠上为正」的鼓包 max(0, d·n − c)（c = 0.5、0.9、0.98）、z²、|z| − z、1 + z/3 六种，用球的泊松积分算球里的点' +
-      '（包括离鼓包最远、离球面只有 0.01 的点），都大于 0，泊松积分本身用差分核对调和、靠近球面核对边界值；对照：u = z（球面上有正有负）查得出小于 0 的点。所以选 A、C、E。',
+      'A、B、D：圆盘半径取 1，u = 50 + 30x，差分核对调和，逐条核对读数（圆周上的最小、最大、平均，圆心，(1/2, 0) 处，直径 x = 0 上，圆心两侧）都相符，所以断定不了。' +
+      'C：圆周上取 12 组随机的三角多项式，平移、缩放使最小值是 20、最大值不小于 23，用五点差分解狄利克雷问题，圆心都大于 20；这时没有热源的板做不到读数那样，能断定。' +
+      'E：40 组随机的 n ≤ 6 次调和多项式，r = 1 和 r = 1/2 的圆周平均都相等，差不出 2 度，能断定；对照：Δu ≠ 0 的 u = x² + y² 两个平均不等。',
     p3:
       '三种办法：球的格林函数 G = 1/(4π|p − q|) − 1/(4π|p||q − p*|)，p = (0, 0, 1/2)，p* = (0, 0, 2)，直接求 ∭G·10z dV；' +
       'u = f(r) cosθ，f″ + 2f′/r − 2f/r² = −10r，f(0) = f(1) = 0，三对角差分（N = 400、800、1600 外推）；' +
@@ -205,144 +176,125 @@ export const verification: Verification = {
   },
   compute() {
     // ---- p1 ----
-    const p1 = (4 / (2 * Math.PI)) * integrate((t) => 2 * Math.cos(t), 0, Math.PI / 2);
+    const g = (1 + Math.sqrt(5)) / 2;
+    const verts: V3[] = [];
+    for (const s of [-1, 1]) for (const t of [-1, 1]) verts.push([0, s, t * g], [s, t * g, 0], [t * g, 0, s]);
+    const dist = (a: V3, b: V3): number => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+    const faces: V3[] = []; // 每个面的外法向（单位向量）
+    for (let i = 0; i < 12; i++)
+      for (let j = i + 1; j < 12; j++)
+        for (let k = j + 1; k < 12; k++)
+          if ([dist(verts[i], verts[j]), dist(verts[j], verts[k]), dist(verts[i], verts[k])].every((d) => Math.abs(d - 2) < 1e-9))
+            faces.push(unit([0, 1, 2].map((q) => verts[i][q] + verts[j][q] + verts[k][q]) as V3));
+    check(faces.length === 20, 'p1 面数');
+    const inradius = (g * g) / Math.sqrt(3); // 棱长 2 时中心到面的距离
+    /** 绕单位轴 n 转 a 角。 */
+    const rotate = (v: V3, n: V3, a: number): V3 => {
+      const c = cross(n, v);
+      const d = dot(n, v) * (1 - Math.cos(a));
+      return [0, 1, 2].map((q) => v[q] * Math.cos(a) + c[q] * Math.sin(a) + n[q] * d) as V3;
+    };
+    const faceIndex = (v: V3): number => faces.findIndex((f) => dist(f, v) < 1e-9);
+    const reached = new Set<number>([0]);
+    for (let grew = true; grew; ) {
+      grew = false;
+      for (const i of [...reached])
+        for (const axis of verts) {
+          const j = faceIndex(rotate(faces[i], unit(axis), (2 * Math.PI) / 5));
+          check(j >= 0, 'p1 绕顶点转 72° 应把面转到面');
+          if (!reached.has(j)) {
+            reached.add(j);
+            grew = true;
+          }
+        }
+    }
+    check(reached.size === 20, 'p1 转动应能把一个面转到任何一个面');
+    const measured = 9.8;
+    const labels = Array.from({ length: 20 }, (_, k) => k + 1);
+    const broken = labels.filter((bad) => Math.abs(labels.reduce((s, k) => s + (k === bad ? 0 : k), 0) / 20 - measured) < 1e-9);
+    check(broken.length === 1, 'p1 坏掉的面应恰好有一个');
+    const p1 = broken[0];
     {
-      check(Math.abs(p1 - 4 / Math.PI) < 1e-12, 'p1 求积');
-      // 用梯形平均再核一遍（折角在节点上）
-      check(Math.abs(circleMean((x) => Math.abs(x), [0, 0], 2, 1 << 16) - p1) < 1e-8, 'p1 圆周平均');
-      const v = [20, 40, 80].map((N) => diskDirichletAtCentre((x) => Math.abs(x), 2, N));
-      const errs = v.map((q) => Math.abs(q - p1));
-      check(errs[2] < errs[1] && errs[1] < errs[0] && errs[2] < 1e-3, `p1 差分误差 ${errs.join(', ')}`);
-      const ext = (4 * v[2] - v[1]) / 3;
-      check(Math.abs(ext - p1) < 3e-4, `p1 外推 ${ext}`);
-      // 差分程序本身的检验：圆周上给 x²（原点的值应为 2）、eˣcos y（应为 1）
-      check(Math.abs(diskDirichletAtCentre((x) => x * x, 2, 40) - 2) < 1e-6, '差分程序 x²');
-      check(Math.abs(diskDirichletAtCentre((x, y) => Math.exp(x) * Math.cos(y), 2, 40) - 1) < 1e-3, '差分程序 eˣcos y');
+      const rand = seededRandom(20261224);
+      const hits = new Array<number>(20).fill(0);
+      const walks = 200_000;
+      for (let w = 0; w < walks; w++) {
+        let p: V3 = [0, 0, 0];
+        for (;;) {
+          let near = 0;
+          let gap = Infinity;
+          for (let k = 0; k < 20; k++) {
+            const d = inradius - dot(faces[k], p);
+            if (d < gap) {
+              gap = d;
+              near = k;
+            }
+          }
+          if (gap < 1e-4) {
+            hits[near]++;
+            break;
+          }
+          const mu = 2 * rand() - 1;
+          const a = 2 * Math.PI * rand();
+          const st = Math.sqrt(1 - mu * mu);
+          p = [p[0] + gap * st * Math.cos(a), p[1] + gap * st * Math.sin(a), p[2] + gap * mu];
+        }
+      }
+      for (let trial = 0; trial < 3; trial++) {
+        const label = Array.from({ length: 20 }, (_, k) => k + 1);
+        for (let k = 19; k > 0; k--) {
+          const j = Math.floor(rand() * (k + 1));
+          [label[k], label[j]] = [label[j], label[k]];
+        }
+        const centre = hits.reduce((s, h, k) => s + h * (label[k] === p1 ? 0 : label[k]), 0) / walks;
+        check(Math.abs(centre - measured) < 0.06, 'p1 随机走球 ' + centre);
+      }
+      const se = Math.sqrt((0.05 * 0.95) / walks);
+      check(hits.every((h) => Math.abs(h / walks - 0.05) < 4 * se), 'p1 各面的份额应都是 1/20');
     }
 
     // ---- p2 ----
-    const truth: boolean[] = [];
-    for (const { name, u } of HARMONIC3)
-      for (const p of [[0.3, -0.7, 0.4], [1.1, 0.2, -0.9]] as V3[]) check(Math.abs(lap3(u, ...p)) < 1e-6, `${name} 不调和`);
-    // A
+    const conclusive: boolean[] = [];
     {
-      let same = true;
-      for (const { u } of HARMONIC3) {
-        const shift = 4 - sphereMean(u, [0, 0, 0], 2);
-        const at5 = sphereMean((x, y, z) => u(x, y, z) + shift, [0, 0, 0], 5, 24);
-        if (Math.abs(at5 - 4) > 1e-8) same = false;
+      const plate: F2 = (x) => 50 + 30 * x;
+      check(Math.abs(lap2(plate, 0.2, -0.3)) < 1e-6, 'p2 的例子不调和');
+      const rim = Array.from({ length: 720 }, (_, k) => plate(Math.cos((Math.PI * k) / 360), Math.sin((Math.PI * k) / 360)));
+      const mean = circleMean(plate, [0, 0], 1);
+      const same = (a: number, b: number): boolean => Math.abs(a - b) < 1e-9;
+      const fitsA = same(Math.min(...rim), 20) && same(Math.max(...rim), 80) && same(plate(0, 0), 50) && same(plate(0.5, 0), 65);
+      const fitsB = Math.max(...rim) > Math.min(...rim) && [-0.9, -0.4, 0.1, 0.8].every((y) => same(plate(0, y), 50));
+      const fitsD = same(mean, 50) && same(plate(0, 0), 50) && plate(0.01, 0) > 50 && plate(-0.01, 0) < 50;
+      // C：没有热源、四周最低 20 度而不全是 20 度时，圆心能不能正好 20 度
+      const rand = seededRandom(708);
+      let centreAlwaysHigher = true;
+      for (let k = 0; k < 12; k++) {
+        const a = Array.from({ length: 5 }, () => 2 * rand() - 1);
+        const b = Array.from({ length: 5 }, () => 2 * rand() - 1);
+        const raw = (t: number): number => a.reduce((s, an, n) => s + an * Math.cos((n + 1) * t) + b[n] * Math.sin((n + 1) * t), 0);
+        const vals = Array.from({ length: 3600 }, (_, i) => raw((Math.PI * i) / 1800));
+        const lo = Math.min(...vals);
+        const scale = (3 + 60 * rand()) / (Math.max(...vals) - lo);
+        const centre = diskDirichletAtCentre((x, y) => 20 + scale * (raw(Math.atan2(y, x)) - lo), 1, 20);
+        if (!(centre > 20 + 0.1)) centreAlwaysHigher = false;
       }
-      const q: F3 = (x, y, z) => (x * x + y * y + z * z) / 6;
-      check(Math.abs(sphereMean(q, [0, 0, 0], 5) - sphereMean(q, [0, 0, 0], 2)) > 1, 'A 的对照');
-      truth.push(same);
-    }
-    // B
-    {
-      let always = true;
-      for (const { u } of HARMONIC3) {
-        const m = sphereMean((x, y, z) => u(x, y, z) ** 2, [0, 0, 0], 1);
-        if (Math.abs(m - u(0, 0, 0) ** 2) > 1e-6) always = false;
-      }
-      check(Math.abs(sphereMean((x) => x * x, [0, 0, 0], 1) - 1 / 3) < 1e-10, 'B：x² 的平均');
-      truth.push(always);
-    }
-    // C、D
-    {
-      const rand = seededRandom(20261125);
-      const family: F2[] = [
-        (x, y) => (x * x + y * y) / 4,
-        (x) => (x * x) / 2,
-        (_x, y) => (y * y) / 2,
-        (x, y) => (x * x + y * y) / 4 + 0.5 * Math.log((x - 1.2) ** 2 + (y - 0.3) ** 2),
-        (x, y) => (x * x + y * y) / 4 - 0.5 * Math.log((x - 1.2) ** 2 + (y - 0.3) ** 2),
-        (x, y) => (x * x + y * y) / 4 + Math.exp(x) * Math.cos(y),
-        (x, y) => (x * x + y * y) / 4 - Math.exp(x) * Math.cos(y),
-      ];
-      for (let k = 0; k < 200; k++) {
-        const size = 10 ** (-2 + 3 * rand());
-        const a = Array.from({ length: 6 }, () => size * (2 * rand() - 1));
-        const b = Array.from({ length: 6 }, () => size * (2 * rand() - 1));
-        family.push((x, y) => {
+      check(Math.abs(diskDirichletAtCentre((x, y) => Math.exp(x) * Math.cos(y), 1, 20) - 1) < 1e-3, '差分程序 eˣcos y');
+      // E：没有热源时两个同心圆周上的平均
+      let meansEqual = true;
+      for (let k = 0; k < 40; k++) {
+        const a = Array.from({ length: 7 }, () => 40 * (2 * rand() - 1));
+        const b = Array.from({ length: 7 }, () => 40 * (2 * rand() - 1));
+        const u: F2 = (x, y) => {
           const r = Math.hypot(x, y);
           const t = Math.atan2(y, x);
-          let s = (r * r) / 4;
-          for (let n = 1; n <= 5; n++) s += r ** n * (a[n] * Math.cos(n * t) + b[n] * Math.sin(n * t));
-          return s;
-        });
+          return a.reduce((s, an, n) => s + r ** n * (an * Math.cos(n * t) + b[n] * Math.sin(n * t)), 50);
+        };
+        check(Math.abs(lap2(u, 0.31, -0.22)) < 1e-4, 'E 的例子不调和');
+        if (Math.abs(circleMean(u, [0, 0], 1) - circleMean(u, [0, 0], 0.5)) > 1e-8) meansEqual = false;
       }
-      for (const u of family) for (const p of [[0.31, -0.22], [-0.55, 0.41]]) check(Math.abs(lap2(u, p[0], p[1]) - 1) < 1e-5, 'C、D 的例子 Δu ≠ 1');
-      const extremes = (u: F2): { inMax: number; inMin: number; edgeMax: number; edgeMin: number } => {
-        let inMax = -Infinity;
-        let inMin = Infinity;
-        let edgeMax = -Infinity;
-        let edgeMin = Infinity;
-        const NT = 720;
-        for (let j = 0; j < NT; j++) {
-          const t = (2 * Math.PI * j) / NT;
-          for (let i = 0; i < 100; i++) {
-            const r = i / 100;
-            const v = u(r * Math.cos(t), r * Math.sin(t));
-            if (v > inMax) inMax = v;
-            if (v < inMin) inMin = v;
-          }
-          const e = u(Math.cos(t), Math.sin(t));
-          if (e > edgeMax) edgeMax = e;
-          if (e < edgeMin) edgeMin = e;
-        }
-        return { inMax, inMin, edgeMax, edgeMin };
-      };
-      let maxOnEdge = true;
-      let minOnEdge = true;
-      for (const u of family) {
-        const s = extremes(u);
-        // 圆周取 720 个点，最大值可能差一点点；容差按圆周上的起伏放
-        const tol = 1e-4 * (1 + s.edgeMax - s.edgeMin);
-        if (s.inMax > s.edgeMax + tol) maxOnEdge = false;
-        if (s.inMin < s.edgeMin - tol) minOnEdge = false;
-      }
-      const ctrl = extremes((x, y) => -(x * x + y * y) / 4);
-      check(ctrl.inMax > ctrl.edgeMax + 0.2, 'C 的对照');
-      const d = extremes((x, y) => (x * x + y * y) / 4);
-      check(d.inMin === 0 && Math.abs(d.edgeMin - 0.25) < 1e-12, 'D 的反例');
-      truth.push(maxOnEdge, minOnEdge);
+      check(Math.abs(circleMean((x, y) => x * x + y * y, [0, 0], 1) - circleMean((x, y) => x * x + y * y, [0, 0], 0.5)) > 0.5, 'E 的对照');
+      conclusive.push(!fitsA, !fitsB, centreAlwaysHigher, !fitsD, meansEqual);
     }
-    // E
-    {
-      const R = 3;
-      const n: V3 = unit([0.2, 0.3, 0.93]);
-      const data: { name: string; g: (d: V3) => number; smooth: boolean }[] = [
-        { name: '鼓包 c = 0.5', g: (d) => Math.max(0, dot(d, n) - 0.5), smooth: false },
-        { name: '鼓包 c = 0.9', g: (d) => Math.max(0, dot(d, n) - 0.9), smooth: false },
-        { name: '鼓包 c = 0.98', g: (d) => Math.max(0, dot(d, n) - 0.98), smooth: false },
-        { name: 'z²', g: (d) => d[2] * d[2], smooth: true },
-        { name: '|z| − z', g: (d) => Math.abs(d[2]) - d[2], smooth: false },
-        { name: '1 + z/3', g: (d) => 1 + d[2], smooth: true },
-      ];
-      const pts: V3[] = [
-        [0, 0, 0],
-        [0, 0, 2.99],
-        [0, 0, -2.99],
-        [n[0] * -2.99, n[1] * -2.99, n[2] * -2.99],
-        [2.99, 0, 0],
-        [0.7, -1.4, 0.9],
-      ];
-      let allPositive = true;
-      for (const { g } of data) for (const p of pts) if (!(ballPoisson(g, R, p) > 0)) allPositive = false;
-      // 泊松积分本身：光滑的边界值，差分核对调和、靠近球面核对边界值；z² 在单位向量 d 上是 d_z²，闭式解 1/3·(…) 另对照
-      for (const { name, g, smooth } of data) {
-        if (!smooth) continue;
-        const w: F3 = (x, y, z) => ballPoisson(g, R, [x, y, z]);
-        check(Math.abs(lap3(w, 0.5, -0.4, 0.8, 2e-2)) < 1e-5, `泊松积分 ${name} 不调和：${lap3(w, 0.5, -0.4, 0.8, 2e-2)}`);
-        const d: V3 = unit([0.4, 0.6, -0.3]);
-        const near = ballPoisson(g, R, [2.999 * d[0], 2.999 * d[1], 2.999 * d[2]]);
-        check(Math.abs(near - g(d)) < 2e-3, `泊松积分 ${name} 的边界值`);
-      }
-      const closed = (p: V3): number => 1 / 3 + (2 * p[2] * p[2] - p[0] * p[0] - p[1] * p[1]) / (3 * R * R);
-      check(Math.abs(ballPoisson((d) => d[2] * d[2], R, [0.7, -1.4, 0.9]) - closed([0.7, -1.4, 0.9])) < 1e-9, '泊松积分 z² 对照');
-      check(ballPoisson((d) => d[2], R, [0, 0, -1]) < 0, 'E 的对照');
-      truth.push(allPositive);
-    }
-    const p2 = truth.map((v, i) => (v ? i + 1 : 0)).filter((i) => i > 0);
+    const p2 = conclusive.map((v, i) => (v ? i + 1 : 0)).filter((i) => i > 0);
 
     // ---- p3 ----
     // 一、格林函数的体积分。源 10z = 10rμ 绕 z 轴对称，p 在 z 轴上；方位角先积掉（2π）。

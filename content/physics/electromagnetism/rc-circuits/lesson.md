@@ -62,7 +62,7 @@ $$
 
 再看「电流变化得足够慢」是多慢。:term[电场]{id="physics.electromagnetism.electric-field"}（electric field）的变化以接近光速的速度传播，经过一米大小的电路只要几纳秒。时间常数在微秒以上时，这一条没有问题。
 
-还有一个条件：电阻不能太小。电阻很小时，电荷和电流不再按上面的公式变化，原因见第 8 题。
+还有一个条件：电阻不能太小。电阻很小时，电荷和电流不再按上面的公式变化，而会来回振荡，见[电容器](lesson:physics.electromagnetism.capacitors)第 7 题。
 
 ### 充电
 
