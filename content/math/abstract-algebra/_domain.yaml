@@ -551,3 +551,57 @@ glossary:
       群同态$\varphi:G\to H$的核$K$正规，${aK\mapsto\varphi(a)}$是良定义的、$G/K$到像$\im\varphi$的同构。也叫第一同构定理。
     definedIn: math.abstract-algebra.isomorphism-theorems
     anchor: thm-first-isomorphism
+  - id: math.abstract-algebra.ring
+    zh: |
+      环
+    en: |
+      ring
+    brief: |
+      能加、减、乘的集合：对加法是阿贝尔群，乘法满足结合律、有$1$，两条分配律成立。这里不要求乘法交换。如$\Z$。
+    definedIn: math.abstract-algebra.rings
+    anchor: def-ring
+  - id: math.abstract-algebra.commutative-ring
+    zh: |
+      交换环
+    en: |
+      commutative ring
+    brief: |
+      乘法交换的环，即任意两个元素$a$、$b$都满足$ab=ba$，如$\Z$、$\Z_n$；实数的二阶矩阵组成的环不是。
+    definedIn: math.abstract-algebra.rings
+    anchor: def-commutative-ring
+  - id: math.abstract-algebra.zero-ring
+    zh: |
+      零环
+    en: |
+      zero ring
+    brief: |
+      只有一个元素的环，如$\Z_1$；一个环是零环，当且仅当它的$1=0$。
+    definedIn: math.abstract-algebra.rings
+    anchor: def-zero-ring
+  - id: math.abstract-algebra.subring
+    zh: |
+      子环
+    en: |
+      subring
+    brief: |
+      环$R$的子集，含有$R$的$1$，并且其中任意两个元素的差、积仍在其中；它沿用$R$的运算自己也是环。
+    definedIn: math.abstract-algebra.rings
+    anchor: def-subring
+  - id: math.abstract-algebra.unit
+    zh: |
+      可逆元
+    en: |
+      unit
+    brief: |
+      环里有乘法逆元的元素$a$，即有$b$使$ab=ba=1$，也叫单位；如$\Z$里的$1$和$-1$。它和单位元$1$不是一回事。
+    definedIn: math.abstract-algebra.rings
+    anchor: def-unit
+  - id: math.abstract-algebra.zero-divisor
+    zh: |
+      零因子
+    en: |
+      zero divisor
+    brief: |
+      环里的非零元素$a$，有非零的$b$使$ab=0$或$ba=0$。这里$0$不算零因子。可逆元都不是零因子。
+    definedIn: math.abstract-algebra.rings
+    anchor: def-zero-divisor
