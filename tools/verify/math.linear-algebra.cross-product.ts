@@ -38,9 +38,9 @@ export const verification: Verification = {
     const u = [1, 2, 2];
     const claims = [
       [2, 4, 4],
-      [-6, 6, -3],
-      [0, 7, -7],
       [5, -1, -1],
+      [0, 7, -7],
+      [-6, 6, -3],
       [0, 0, 0],
     ];
     const nearest = claims.map(() => Infinity);
@@ -107,11 +107,11 @@ export const verification: Verification = {
     ];
     const sample = [P, Q, R];
     const models = [
-      [Q, P, R],
+      [R, S, P],
       [Q, R, P],
       [P, Q, S],
       [S, R, P],
-      [R, S, P],
+      [Q, P, R],
     ];
     const rotations: Mat[] = [];
     for (const order of [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]])

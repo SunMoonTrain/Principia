@@ -21,10 +21,10 @@ function firstSeven({ head, tail }: Digits): number | null {
 
 /** 五个选项的函数，按数字算。 */
 const digitFunctions: ((d: Digits) => number)[] = [
-  ({ tail }) => (tail === 7 ? 1 : 0),
+  ({ head, tail }) => ((head.length >= 100 ? head[99] : tail) === 7 ? 1 : 0),
   ({ tail }) => (tail === 0 ? 1 : 0),
   (d) => firstSeven(d) ?? 0,
-  ({ head, tail }) => ((head.length >= 100 ? head[99] : tail) === 7 ? 1 : 0),
+  ({ tail }) => (tail === 7 ? 1 : 0),
   (d) => (firstSeven(d) === null ? 0 : 1),
 ];
 
@@ -37,7 +37,7 @@ export const verification: Verification = {
     p2:
       '两种办法，都把 [0, 1] 等分成 10ⁿ 段，看有振幅的段的总长（每段的右端点另放进极短的段里，不算）。' +
       '一，n = 200，随机取 2 万个前 n 位，后面接全 7、全 0、全 3，再接先写 1 个 7 后全 0，比较函数值，数有几成的段上函数不是常数。' +
-      '二，按每位 10 种数字用计数递推：D 在 n ≥ 100 时没有这样的段；E 只剩没有 7 的 9ⁿ 段，占 0.9ⁿ；A、B 的值只看后面的数字，每段都有。' +
+      '二，按每位 10 种数字用计数递推：A 在 n ≥ 100 时没有这样的段；E 只剩没有 7 的 9ⁿ 段，占 0.9ⁿ；B、D 的值只看后面的数字，每段都有。' +
       'C 先查有没有界：第一个 7 放到第 10⁶ 位，函数值就是 10⁶。',
     p3: '按定义算上和、下和：每一段上的上、下确界在 2000 个格点（含两端）上取。',
     p4:
@@ -94,7 +94,7 @@ export const verification: Verification = {
     // p2，办法二：有振幅的段占的比例
     let noSeven = 1;
     for (let j = 0; j < n; j++) noSeven *= 9 / 10;
-    const share = [1, 1, null, n >= 100 ? 0 : 1, noSeven];
+    const share = [n >= 100 ? 0 : 1, 1, null, 1, noSeven];
     const byCounting = share.flatMap((v, i) => (v !== null && v < 1e-2 ? [i + 1] : []));
     if (bySampling.join() !== byCounting.join()) throw new Error(`p2：两种办法不一致：${bySampling.join()} 和 ${byCounting.join()}`);
 

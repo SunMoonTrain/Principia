@@ -38,7 +38,7 @@ export const verification: Verification = {
   lesson: 'physics.optics.fourier-optics',
   notes: {
     p1: '两个余弦相乘，sinθ = 0.60/0.40 − 0.60/0.48 = 0.25；和直接相加核对：宽 400 μm、带平滑窗的两片透过率之积，0 < sinθ < 1 里只有一个亮峰，再黄金分割；单用一片时整个范围里没有峰。',
-    p2: '逐条用例子：把细杆铺成二维格点，次波直接相加（巴比涅原理，只看旁边的方向），在固定的偏角上绕一圈数亮峰。A 三根互成 120° 的杆 6 个峰，十字 4 个（对）；B 杆宽减半，近处光强 1/4，第一个暗处远一倍（对）；C 十字拆掉一根仍是 4 个（错）；D 三根杆的峰离最近的杆都有 30°（错）；E 弯杆在绕一圈上的平均光强和直杆相差不到两成（错）。',
+    p2: '逐条用例子：把细杆铺成二维格点，次波直接相加（巴比涅原理，只看旁边的方向），在固定的偏角上绕一圈数亮峰。A 弯杆在绕一圈上的平均光强和直杆相差不到两成（错）；B 杆宽减半，近处光强 1/4，第一个暗处远一倍（对）；C 十字拆掉一根仍是 4 个（错）；D 三根杆的峰离最近的杆都有 30°（错）；E 三根互成 120° 的杆 6 个峰，十字 4 个（对）。',
     p3: '1 + e^{−2πims/P} 在 m = 4 为零，0.5 nm ≤ s ≤ P/2 里只有 3P/8；和直接相加核对：每条链一个周期里随手取 5 个强弱不同的散射点、共 40 个周期，两条链相差 s，在 0.5 到 1.7 nm 里找第 4 级最暗处；s = P/8 = 0.425 nm 也让第 4 级消失，被题设排除；s = 3P/8 时第 1、2、3、5 级都不为零。',
     p4: '相位交替的两组缝合成周期 2d、零级和原来各级相消，最近的亮纹 sinθ = λ/(2d)；和直接相加核对：缝的相位交替为 0、π（缝宽取 d/2 和 d/4 两种），40 条缝从正前方往外扫到第一个亮峰，再用 2000 条缝在它附近定位置。',
   },
@@ -126,8 +126,15 @@ export const verification: Verification = {
     const three = [0, 120, 240];
     const w2 = 0.01;
     check(spikes(rods(cross, w2)).length === 4, 'p2 十字四道');
+    const ringMean = (pts: Pt[]) => {
+      let s = 0;
+      for (let i = 0; i < 1440; i++) s += at(pts, 150, (i / 4) * deg);
+      return s / 1440;
+    };
+    const bent = ringMean(rods(three, w2, Math.PI / 3)) / ringMean(rods(three, w2));
+    check(Math.abs(bent - 1) < 0.2, 'p2 A 弯杆的衍射光总量差不多：' + bent);
+    const optA = bent < 0.1;
     const pk3 = spikes(rods(three, w2));
-    const optA = pk3.length === 6;
     // B：垂直于一根杆的方向上，近处光强之比和第一个暗处
     const firstDark = (w: number) => {
       const pts = rods([0], w);
@@ -142,14 +149,7 @@ export const verification: Verification = {
     check(pkC.length === 4, 'p2 拆掉一根还是四道');
     const optC = pkC.length === 3;
     const optD = pk3.some((a) => three.some((b) => Math.abs(((a - b + 540) % 360) - 180) < 5));
-    const ringMean = (pts: Pt[]) => {
-      let s = 0;
-      for (let i = 0; i < 1440; i++) s += at(pts, 150, (i / 4) * deg);
-      return s / 1440;
-    };
-    const bent = ringMean(rods(three, w2, Math.PI / 3)) / ringMean(rods(three, w2));
-    check(Math.abs(bent - 1) < 0.2, 'p2 E 弯杆的衍射光总量差不多：' + bent);
-    const optE = bent < 0.1;
+    const optE = pk3.length === 6;
     const p2 = chosen([optA, optB, optC, optD, optE]);
 
     // p3（nm）

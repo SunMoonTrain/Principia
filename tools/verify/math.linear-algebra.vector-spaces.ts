@@ -124,7 +124,7 @@ export const verification: Verification = {
     const colHz = [1209, 1336, 1477];
     const keypad = ['123', '456', '789', '*0#'];
     const recorded = ['1', '4', '6', '9', '0'];
-    const asked = ['2', '5', '3', '7', '8'];
+    const asked = ['2', '5', '3', '8', '7'];
     const place = (key: string): [number, number] => {
       const r = keypad.findIndex((line) => line.includes(key));
       return [r, keypad[r].indexOf(key)];

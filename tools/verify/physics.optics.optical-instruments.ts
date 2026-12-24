@@ -20,7 +20,7 @@ export const verification: Verification = {
   lesson: 'physics.optics.optical-instruments',
   notes: {
     p1: 'f = 250/266 mm，直径 = 4(n − 1)f/n；和精确追光线核对：平行光线在高 h 处射到半径 R 的玻璃球上，用向量形式的折射定律在两个球面上各折射一次，由射入高度和射出倾角得等效焦距 h/tan u，也量会聚点离球心多远，都外推到 h → 0，再二分半径使 250 mm/f = 266。',
-    p2: "逐条用例子：A 物镜、目镜焦距 100、10 的开普勒望远镜倒过来，追平行光线，θ'/θ = −0.1，小了、仍是倒的（对）；B 长和宽各放大 31 倍，面积 961 倍（对）；C 1000、25 换成 1000、12.5，倍数加倍，筒长 1025 → 1012.5（错）；D 目镜焦距 25，中间像在目镜前 25 时像在无穷远，往外拉到 26，像是目镜后面的实像、射出的光会聚，往里推到 24 才是前面的虚像（错）；E 图案两端射出的两束光方向相差 y/f，和眼睛的位置无关（错）。",
+    p2: "逐条用例子：A 1000、25 换成 1000、12.5，倍数加倍，筒长 1025 → 1012.5（错）；B 物镜、目镜焦距 100、10 的开普勒望远镜倒过来，追平行光线，θ'/θ = −0.1，小了、仍是倒的（对）；C 目镜焦距 25，中间像在目镜前 25 时像在无穷远，往外拉到 26，像是目镜后面的实像、射出的光会聚，往里推到 24 才是前面的虚像（错）；D 长和宽各放大 31 倍，面积 961 倍（对）；E 图案两端射出的两束光方向相差 y/f，和眼睛的位置无关（错）。",
     p3: "第一个像在会聚透镜后 20 cm，对发散透镜的物距 10 − 20 = −10，1/s' = 1/(−20) − 1/(−10)；和一步步追光线核对：一条平行光线穿过会聚透镜、走 10 cm、穿过发散透镜，量它和光轴的交点。",
     p4: '物镜像距 171 + 3 = 174，放大 174/60 − 1 = 1.9，像 1.52 cm，角 1.52/3.0，羊羔的距离 0.60/角；和一步步追光线核对：在物距上二分，使苍蝇一端发出的光线穿过物镜、走 171 cm、穿过目镜后互相平行，量这个角，和直接看羊羔时的角相等定出距离。',
   },
@@ -41,16 +41,16 @@ export const verification: Verification = {
 
     // p2
     const scope = (f1: number, f2: number) => (th: number) => throughLens(travel(throughLens({ y: 0.3, th }, f1), f1 + f2), f2).th / th;
+    check(Math.abs(scope(1000, 12.5)(0.01) / scope(1000, 25)(0.01) - 2) < 1e-9, 'A：倍数加倍');
+    const optA = Math.abs((1000 + 12.5) / (1000 + 25) - 0.5) < 0.05;
     const back = scope(10, 100)(0.01);
-    check(Math.abs(back + 0.1) < 1e-9, 'A：倒过来，角放大率 −0.1');
-    const optA = Math.abs(back) < 1 && back < 0;
-    const optB = 31 * 31 > 900 && 31 * 31 < 1000;
-    check(Math.abs(scope(1000, 12.5)(0.01) / scope(1000, 25)(0.01) - 2) < 1e-9, 'C：倍数加倍');
-    const optC = Math.abs((1000 + 12.5) / (1000 + 25) - 0.5) < 0.05;
+    check(Math.abs(back + 0.1) < 1e-9, 'B：倒过来，角放大率 −0.1');
+    const optB = Math.abs(back) < 1 && back < 0;
     const pulled = lensImage(26, 1, 25)[0];
     const pushed = lensImage(24, 1, 25)[0];
-    check(pushed < 0 && pulled > 0, 'D：往里推才成前面的虚像');
-    const optD = pulled < 0;
+    check(pushed < 0 && pulled > 0, 'C：往里推才成前面的虚像');
+    const optC = pulled < 0;
+    const optD = 31 * 31 > 900 && 31 * 31 < 1000;
     const beam = (y: number, th: number) => throughLens(travel({ y, th }, 5), 5).th; // f = 5，物在焦点上
     const angle = (eye: number) => {
       // 眼睛在镜片后 eye 处、光轴上：找图案两端发出的光线里射到瞳孔中心的那两条，量夹角

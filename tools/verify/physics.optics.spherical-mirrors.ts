@@ -44,7 +44,7 @@ export const verification: Verification = {
   lesson: 'physics.optics.spherical-mirrors',
   notes: {
     p1: 'm 的大小 28/50 = 0.56，s\' = 0.84，1/f = 1/1.5 + 1/0.84，直径 4f = 2.154；和精确追光线核对：物距 1.5，物点离轴 0.0001，由两条反射光线的交点求像高，在镜面半径 R 上二分，使像高是物高的 −0.56 倍，直径就是 2R。',
-    p2: '镜子焦距 30，街上的点在 5000 外、离轴 ±500，逐条精确追光线：A 只留射到上半边的光线，两个物点照样各会聚到原来的像点（错）；B 光线射到直径两倍处，像高不变（错）；C 只留镜面上一小块的光线，两个物点都还成像在原处（对）；D 物距从 5000 减到 1000，像距从 30.18 增到 30.93（对）；E 焦距 15 的镜子，像高只有一半（错）。',
+    p2: '镜子焦距 30，街上的点在 5000 外、离轴 ±500，逐条精确追光线：A 只留射到上半边的光线，两个物点照样各会聚到原来的像点（错）；B 只留镜面上一小块的光线，两个物点都还成像在原处（对）；C 光线射到直径两倍处，像高不变（错）；D 物距从 5000 减到 1000，像距从 30.18 增到 30.93（对）；E 焦距 15 的镜子，像高只有一半（错）。',
     p3: '要正立放大 2 倍：s\' = −30，1/f = 1/15 − 1/30，R = 2f；和精确追光线核对：在 R 上二分，使物距 15 的近轴像距（追光线外推）等于 −30，再用两条光线的交点核对像高是物高的 +2 倍。',
     p4: '像高 80 × 11.7/468 = 2.0 mm，m = 1/850，s = 3.9 × (850 − 1) mm；和精确追光线核对：R = 7.8 mm 的凸面镜，物高取 1 mm，物点发出的两条光线射到顶点上下很近的两处（外推到高度为零），由反射后的反向延长线求交点，在物距上二分，使放大率等于 1/850。',
   },
@@ -63,11 +63,11 @@ export const verification: Verification = {
     full.forEach((q, i) => check(near(q[1], (-street[i] * 30) / 5000), 'p2：整面镜子成倒立的像，像高 fy/s'));
     const upper = street.map((y) => imageBy(5000, y, -60, 0.5, 2)); // 下半边遮住
     const optA = !upper.every((q, i) => near(q[1], full[i][1]) && near(q[0], full[i][0]));
-    const wide = street.map((y) => imageBy(5000, y, -60, -4, 4)); // 直径两倍
-    const optB = near(wide[0][1], 2 * full[0][1]);
-    check(near(wide[0][1], full[0][1]), 'p2 B：像高不变');
     const piece = street.map((y) => imageBy(5000, y, -60, 1.5, 2)); // 一小块碎片
-    const optC = piece.every((q, i) => near(q[1], full[i][1]) && near(q[0], full[i][0]));
+    const optB = piece.every((q, i) => near(q[1], full[i][1]) && near(q[0], full[i][0]));
+    const wide = street.map((y) => imageBy(5000, y, -60, -4, 4)); // 直径两倍
+    const optC = near(wide[0][1], 2 * full[0][1]);
+    check(near(wide[0][1], full[0][1]), 'p2 C：像高不变');
     const optD = mirrorImage(1000, -60) > mirrorImage(5000, -60);
     agree(mirrorImage(1000, -60), 1 / (1 / 30 - 1 / 1000), 'p2 D：像距', 1e-3);
     const curved = imageBy(5000, 500, -30, -1, 1);

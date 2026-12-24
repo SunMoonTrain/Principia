@@ -50,7 +50,7 @@ export const verification: Verification = {
   lesson: 'physics.optics.reflection-refraction',
   notes: {
     p1: 'sinθ₁ = 1.33·sin40°，还有 (90° − θ₁)/15° 小时；和费马原理核对：潜水员在 B(tan40°, −1)，太阳方向上取一点 A(−tanθ₁, 1)，对水面上的通过点做黄金分割搜索使光程最短，再二分调 θ₁ 使通过点正好在原点（他看见的方向就是 40°）。',
-    p2: '逐条用例子：A 两边折射率相同时，向量形式的折射定律给出方向不变，垂直入射的反射率 ((n₁ − n₂)/(n₁ + n₂))² 是零（对）；B 玻璃厚 4、n = 1.5，从指尖出发逐面追光线（折射、反射），射出后反向延长，几乎正对着看时像在 5.33 深处，斜着看更浅，都不到 8（对）；C 眼高 1.6，人离镜子 0.3 到 50，对镜面上的反射点做黄金分割搜索使路程最短，高度都是 0.8（错）；D 杆高 1，阳光入射角 50°，有水时影长 0.70，放干后 1.19（错）；E 车灯高 0.7，光射到 20 处的水面上，反射后继续往前走，离开司机（错）。',
+    p2: '逐条用例子：A 杆高 1，阳光入射角 50°，有水时影长 0.70，放干后 1.19（错）；B 两边折射率相同时，向量形式的折射定律给出方向不变，垂直入射的反射率 ((n₁ − n₂)/(n₁ + n₂))² 是零（对）；C 玻璃厚 4、n = 1.5，从指尖出发逐面追光线（折射、反射），射出后反向延长，几乎正对着看时像在 5.33 深处，斜着看更浅，都不到 8（对）；D 眼高 1.6，人离镜子 0.3 到 50，对镜面上的反射点做黄金分割搜索使路程最短，高度都是 0.8（错）；E 车灯高 0.7，光射到 20 处的水面上，反射后继续往前走，离开司机（错）。',
     p3: '侧移 = t·sin(θ − θ₂)/cosθ₂；和逐面追光线核对：用向量形式的折射定律在 y = 0、y = −t 两个面上各折射一次，量出射线到入射线所在直线的距离，并核对出射方向和入射方向平行。',
     p4: '两次反射方向转过 2 × 60° = 120°；和逐次求交、反射核对：两面镜子的方向角为 0° 和 60°，镜长 6，从开口射进六条不同方向的光线，只取正好反射两次的，出射方向和入射方向的夹角都是 120°。',
   },
@@ -66,9 +66,14 @@ export const verification: Verification = {
     check(Math.abs(Math.asin(1 / nw) / deg - 48.75) < 0.01, 'p1 日落时看见的方向 48.8°');
 
     // p2
+    const sunRay = dirOf(-40 * deg); // 入射角 50°
+    const wet = refract(sunRay, [0, 1], 1, nw)!;
+    const shadow = (d: V2) => Math.abs(d[0] / d[1]);
+    check(Math.abs(shadow(wet) - 0.7) < 0.01 && Math.abs(shadow(sunRay) - 1.19) < 0.01, 'A：0.70 和 1.19');
+    const optA = shadow(sunRay) < shadow(wet);
     const slant = dirOf(-30 * deg);
-    const optA = angleBetween(refract(slant, [0, 1], 1.47, 1.47)!, slant) < 1e-12 && ((1.47 - 1.47) / (1.47 + 1.47)) ** 2 === 0;
-    // B：玻璃占 −4 < y < 0，反光层在 y = −4，指尖在原点；玻璃里和法线成 r 的光线
+    const optB = angleBetween(refract(slant, [0, 1], 1.47, 1.47)!, slant) < 1e-12 && ((1.47 - 1.47) / (1.47 + 1.47)) ** 2 === 0;
+    // C：玻璃占 −4 < y < 0，反光层在 y = −4，指尖在原点；玻璃里和法线成 r 的光线
     const imageDepth = (r: number) => {
       const down = dirOf(-Math.PI / 2 + r);
       const hit = scale2(-4 / down[1], down);
@@ -77,17 +82,12 @@ export const verification: Verification = {
       const out = refract(up, [0, 1], 1.5, 1)!;
       return (exit[0] * out[1]) / out[0]; // 反向延长到 x = 0，深多少
     };
-    check(Math.abs(imageDepth(1e-4) - 8 / 1.5) < 1e-6, 'B：几乎正对着看，像深 2t/n');
-    const optB = [1e-4, 0.1, 0.3, 0.5, 0.7].every((r) => imageDepth(r) < 8);
-    // C：脚在 (d, 0)，眼睛在 (d, 1.6)，镜面是 x = 0
+    check(Math.abs(imageDepth(1e-4) - 8 / 1.5) < 1e-6, 'C：几乎正对着看，像深 2t/n');
+    const optC = [1e-4, 0.1, 0.3, 0.5, 0.7].every((r) => imageDepth(r) < 8);
+    // D：脚在 (d, 0)，眼睛在 (d, 1.6)，镜面是 x = 0
     const heights = [0.3, 1, 3, 10, 50].map((d) => argmax((y) => -(Math.hypot(d, y) + Math.hypot(d, 1.6 - y)), 0, 1.6));
-    const optC = heights[heights.length - 1] > heights[0] + 1e-4 || heights[heights.length - 1] < heights[0] - 1e-4;
-    check(heights.every((y) => Math.abs(y - 0.8) < 1e-5), 'C：反射点高度总是眼高的一半');
-    const sunRay = dirOf(-40 * deg); // 入射角 50°
-    const wet = refract(sunRay, [0, 1], 1, nw)!;
-    const shadow = (d: V2) => Math.abs(d[0] / d[1]);
-    check(Math.abs(shadow(wet) - 0.7) < 0.01 && Math.abs(shadow(sunRay) - 1.19) < 0.01, 'D：0.70 和 1.19');
-    const optD = shadow(sunRay) < shadow(wet);
+    const optD = heights[heights.length - 1] > heights[0] + 1e-4 || heights[heights.length - 1] < heights[0] - 1e-4;
+    check(heights.every((y) => Math.abs(y - 0.8) < 1e-5), 'D：反射点高度总是眼高的一半');
     const lamp = scale2(1 / Math.hypot(20, 0.7), [20, -0.7]);
     const optE = reflect(lamp, [0, 1])[0] < 0; // 反射光要往回走，才到得了司机眼里
     const p2 = chosen([optA, optB, optC, optD, optE]);

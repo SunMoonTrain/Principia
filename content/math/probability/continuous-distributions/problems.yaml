@@ -144,37 +144,60 @@
 - id: p4
   tier: medium
   statement: |
-    $X$服从$[-1,2]$上的:term[均匀分布]{id="math.probability.uniform-distribution"}，求$\E(|X|)$。可以填分数，填小数时保留三位小数。
+    1776 年，拉普拉斯（Pierre-Simon Laplace）发表文章，问彗星是不是随便抛出来的。他说，要是随便抛的，彗星轨道面和地球轨道面的夹角从 0 到$90^\circ$处处一样可能，平均在$45^\circ$左右。迪塞茹（Dionis du Séjour）拿算出过轨道的 63 颗彗星一算，平均夹角是$46^\circ16'$，于是断定没有什么原因让它们挤向同一个平面。拉普拉斯说，这个结论有理。
+
+    可是「随便抛」说的是，彗星轨道面的垂线朝天上哪个方向都一样可能。两个面的夹角，就是两条垂线的夹角。和地球那条垂线夹角是$x$的方向，在天上排成一圈，圈长和$\sin x$成正比。
+
+    所以夹角$X$（以弧度计）的:term[概率密度]{id="math.probability.probability-density"}在$\bigl[0,\frac\pi2\bigr]$上是$c\sin x$，在别处是 0。这里$c$是常数。
+
+    （1）照这个密度，夹角小于$45^\circ$的概率是多少？保留三位小数。
+
+    （2）平均夹角应当是多少度？保留一位小数。可以直接用${(\sin x-x\cos x)'=x\sin x}$。
+
+    依次填两个数。
   answer:
-    type: number
-    value: 5/6
-  tolerance: { abs: 6.0e-4 }
+    type: tuple
+    value: [1 - sqrt(2)/2, 180/pi]
+  tolerance: { rel: 2.0e-3 }
   hints:
     - |
-      用讲解里$\E\bigl(g(X)\bigr)$的积分公式，${g(x)=|x|}$。$|x|$在 0 两边的式子不同，积分要在 0 处分开。
+      先用总积分是 1 定出$c$。密度不是常数，一段里的概率不再和这一段的长成正比，要积分。
     - |
-      密度在$[-1,2]$上是$\frac13$，
+      ${\int_0^{\pi/2}\sin x\,\dd x=1}$，所以${c=1}$。
 
-      $$
-      \E(|X|)=\frac13\Bigl(\int_{-1}^0(-x)\,\dd x+\int_0^2x\,\dd x\Bigr).
-      $$
+      （1）从 0 积到$\frac\pi4$。（2）算${\E(X)=\int_0^{\pi/2}x\sin x\,\dd x}$，得到的是弧度，再换成度。
     - |
-      ${\int_{-1}^0(-x)\,\dd x=\frac12}$，${\int_0^2x\,\dd x=2}$。所以${\E(|X|)=\frac13\times\frac52=\frac56\approx0.833}$。
+      ${\int_0^{\pi/2}\sin x\,\dd x=-\cos x\Big|_0^{\pi/2}=1}$，所以${c=1}$。
+
+      （1）${P\bigl(X<\frac\pi4\bigr)=-\cos x\Big|_0^{\pi/4}=1-\frac{\sqrt2}2\approx0.293}$。
+
+      （2）${\E(X)=(\sin x-x\cos x)\Big|_0^{\pi/2}=1}$弧度，约$57.3^\circ$。填$(0.293,57.3)$。
   solution: |
-    密度在$[-1,2]$上是$\frac13$，别处是 0，$|x|$乘上它以后积分收敛。由讲解里$\E\bigl(g(X)\bigr)$的积分公式，
+    总积分是 1，而${\int_0^{\pi/2}\sin x\,\dd x=1}$，所以${c=1}$。
+
+    （1）密度从 0 积到$\frac\pi4$，
 
     $$
-    \begin{aligned}
-    \E(|X|)&=\frac13\Bigl(\int_{-1}^0(-x)\,\dd x+\int_0^2x\,\dd x\Bigr)\\
-    &=\frac13\Bigl(\frac12+2\Bigr)=\frac56\approx0.833 .
-    \end{aligned}
+    P\Bigl(X<\frac\pi4\Bigr)=\int_0^{\pi/4}\sin x\,\dd x=1-\frac{\sqrt2}2\approx0.293 .
     $$
 
-    不能写成${|\E(X)|=\frac12}$。取了绝对值，$X$取负值的那一段就和正的那一段加在一起，不再抵消。所以${\E(|X|)\ge|\E(X)|}$，这里严格大于。
+    不是一半，连三成都不到。夹角很小，垂线就得挤在一个方向旁边的一小块天空里。夹角接近$90^\circ$，垂线可以落在一整圈宽阔的天空里。
 
-    验算：也可以先求$|X|$的:term[分布函数]{id="math.probability.cumulative-distribution-function"}。${0\le y\le1}$时${P(|X|\le y)=P(-y\le X\le y)=\frac{2y}3}$。${1\le y\le2}$时${P(|X|\le y)=P(-1\le X\le y)=\frac{y+1}3}$。
+    （2）密度在有限区间以外是 0，期望存在，
 
-    求导，$|X|$的密度从 0 到 1 是$\frac23$，从 1 到 2 是$\frac13$。于是${\E(|X|)=\frac23\times\frac12+\frac13\times\frac32=\frac56}$，一样。
+    $$
+    \E(X)=\int_0^{\pi/2}x\sin x\,\dd x=(\sin x-x\cos x)\Big|_0^{\pi/2}=1 .
+    $$
+
+    平均正好是 1 弧度，约$57.3^\circ$。
+
+    拿$45^\circ$比，$46^\circ16'$像是随便抛的。拿$57.3^\circ$比，它低了$11^\circ$。
+
+    低这么多会不会是碰巧？用$\E(X^2)-[\E(X)]^2$可以算出，一颗彗星的夹角，标准差约是$21.6^\circ$。63 颗互不影响，平均数的标准差约是$2.7^\circ$。低了四个标准差，很难说是碰巧。
+
+    同一批数据，结论翻了过来：这些彗星的轨道面偏向地球的轨道面。至于是彗星真有这个偏向，还是这样的彗星更容易被看见，光凭这个平均数分不出来。
+
+    1810 年，拉普拉斯发表了用 97 颗彗星重算的结果，仍然拿$45^\circ$当标准。1843 年，古诺（Cournot）在书里写明了这个错，给出的平均值正是 1 弧度。方向均匀，夹角就不均匀。
 
 - id: p5
   tier: hard

@@ -24,11 +24,11 @@ export const verification: Verification = {
     const thin = coil(2, 0.5); // 同一个线轴：截面积一半，匝数 2 倍
     const half = coil(0.5, 1);
     const cases: [number, number, number][] = [
-      [2, 1, 1],
+      [1, 1, 2],
       [1, thin.L, thin.R],
       [1, 2, 2],
       [1, half.L, half.R],
-      [1, 1, 2],
+      [2, 1, 1],
     ];
     const t0 = time90(1, 1, 1);
     const p1 = chosen(
