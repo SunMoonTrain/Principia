@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 410" width="680" height="410" font-size="14" fill="currentColor">
+  <!-- 六种「五个人两顿饭」的安排。五点按正五边形排开（半径 58），从最上面起顺时针标 1 到 5。实线圈是 1、2 挨着的那一顿，虚线圈是隔一个连成的另一顿。圈的次序由脚本核过：两圈的边不重复，合起来是 10 条 -->
+  <g transform="translate(120 90)">
+    <g fill="none" stroke-width="1.4">
+      <polygon points="0,-58 34.1,46.9 -55.2,-17.9 55.2,-17.9 -34.1,46.9" stroke="currentColor" stroke-dasharray="4 4" />
+      <polygon points="0,-58 55.2,-17.9 34.1,46.9 -34.1,46.9 -55.2,-17.9" stroke-width="2.4" style="stroke: var(--accent, #2563eb)" />
+    </g>
+    <circle cx="0" cy="-58" r="4" /><circle cx="55.2" cy="-17.9" r="4" /><circle cx="34.1" cy="46.9" r="4" /><circle cx="-34.1" cy="46.9" r="4" /><circle cx="-55.2" cy="-17.9" r="4" />
+    <g text-anchor="middle"><text x="0" y="-68">1</text><text x="69" y="-16">2</text><text x="45" y="64">3</text><text x="-45" y="64">4</text><text x="-69" y="-16">5</text><text x="0" y="90">1 2 3 4 5</text></g>
+  </g>
+  <g transform="translate(340 90)">
+    <g fill="none" stroke-width="1.4">
+      <polygon points="0,-58 34.1,46.9 -34.1,46.9 55.2,-17.9 -55.2,-17.9" stroke="currentColor" stroke-dasharray="4 4" />
+      <polygon points="0,-58 55.2,-17.9 34.1,46.9 -55.2,-17.9 -34.1,46.9" stroke-width="2.4" style="stroke: var(--accent, #2563eb)" />
+    </g>
+    <circle cx="0" cy="-58" r="4" /><circle cx="55.2" cy="-17.9" r="4" /><circle cx="34.1" cy="46.9" r="4" /><circle cx="-34.1" cy="46.9" r="4" /><circle cx="-55.2" cy="-17.9" r="4" />
+    <g text-anchor="middle"><text x="0" y="-68">1</text><text x="69" y="-16">2</text><text x="45" y="64">3</text><text x="-45" y="64">4</text><text x="-69" y="-16">5</text><text x="0" y="90">1 2 3 5 4</text></g>
+  </g>
+  <g transform="translate(560 90)">
+    <g fill="none" stroke-width="1.4">
+      <polygon points="0,-58 -34.1,46.9 -55.2,-17.9 55.2,-17.9 34.1,46.9" stroke="currentColor" stroke-dasharray="4 4" />
+      <polygon points="0,-58 55.2,-17.9 -34.1,46.9 34.1,46.9 -55.2,-17.9" stroke-width="2.4" style="stroke: var(--accent, #2563eb)" />
+    </g>
+    <circle cx="0" cy="-58" r="4" /><circle cx="55.2" cy="-17.9" r="4" /><circle cx="34.1" cy="46.9" r="4" /><circle cx="-34.1" cy="46.9" r="4" /><circle cx="-55.2" cy="-17.9" r="4" />
+    <g text-anchor="middle"><text x="0" y="-68">1</text><text x="69" y="-16">2</text><text x="45" y="64">3</text><text x="-45" y="64">4</text><text x="-69" y="-16">5</text><text x="0" y="90">1 2 4 3 5</text></g>
+  </g>
+  <g transform="translate(120 290)">
+    <g fill="none" stroke-width="1.4">
+      <polygon points="0,-58 -34.1,46.9 34.1,46.9 55.2,-17.9 -55.2,-17.9" stroke="currentColor" stroke-dasharray="4 4" />
+      <polygon points="0,-58 55.2,-17.9 -34.1,46.9 -55.2,-17.9 34.1,46.9" stroke-width="2.4" style="stroke: var(--accent, #2563eb)" />
+    </g>
+    <circle cx="0" cy="-58" r="4" /><circle cx="55.2" cy="-17.9" r="4" /><circle cx="34.1" cy="46.9" r="4" /><circle cx="-34.1" cy="46.9" r="4" /><circle cx="-55.2" cy="-17.9" r="4" />
+    <g text-anchor="middle"><text x="0" y="-68">1</text><text x="69" y="-16">2</text><text x="45" y="64">3</text><text x="-45" y="64">4</text><text x="-69" y="-16">5</text><text x="0" y="90">1 2 4 5 3</text></g>
+  </g>
+  <g transform="translate(340 290)">
+    <g fill="none" stroke-width="1.4">
+      <polygon points="0,-58 -55.2,-17.9 -34.1,46.9 55.2,-17.9 34.1,46.9" stroke="currentColor" stroke-dasharray="4 4" />
+      <polygon points="0,-58 55.2,-17.9 -55.2,-17.9 34.1,46.9 -34.1,46.9" stroke-width="2.4" style="stroke: var(--accent, #2563eb)" />
+    </g>
+    <circle cx="0" cy="-58" r="4" /><circle cx="55.2" cy="-17.9" r="4" /><circle cx="34.1" cy="46.9" r="4" /><circle cx="-34.1" cy="46.9" r="4" /><circle cx="-55.2" cy="-17.9" r="4" />
+    <g text-anchor="middle"><text x="0" y="-68">1</text><text x="69" y="-16">2</text><text x="45" y="64">3</text><text x="-45" y="64">4</text><text x="-69" y="-16">5</text><text x="0" y="90">1 2 5 3 4</text></g>
+  </g>
+  <g transform="translate(560 290)">
+    <g fill="none" stroke-width="1.4">
+      <polygon points="0,-58 -55.2,-17.9 34.1,46.9 55.2,-17.9 -34.1,46.9" stroke="currentColor" stroke-dasharray="4 4" />
+      <polygon points="0,-58 55.2,-17.9 -55.2,-17.9 -34.1,46.9 34.1,46.9" stroke-width="2.4" style="stroke: var(--accent, #2563eb)" />
+    </g>
+    <circle cx="0" cy="-58" r="4" /><circle cx="55.2" cy="-17.9" r="4" /><circle cx="34.1" cy="46.9" r="4" /><circle cx="-34.1" cy="46.9" r="4" /><circle cx="-55.2" cy="-17.9" r="4" />
+    <g text-anchor="middle"><text x="0" y="-68">1</text><text x="69" y="-16">2</text><text x="45" y="64">3</text><text x="-45" y="64">4</text><text x="-69" y="-16">5</text><text x="0" y="90">1 2 5 4 3</text></g>
+  </g>
+</svg>
