@@ -5,10 +5,10 @@ title: |
 goal: |
   会判断群能否分解成直积，用中国剩余定理把循环群分解成直积，并解一次同余方程组。
 prerequisites: [math.abstract-algebra.isomorphism-theorems, math.abstract-algebra.cyclic-groups]
-minutes: 94
+minutes: 103
 summary: |
   模数两两互素时，$\Z_{n_1\cdots n_k}\cong\Z_{n_1}\times\dots\times\Z_{n_k}$。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -75,7 +75,7 @@ status: written
 
 每过一年，两个代表元的奇偶一起变。绕回时减去 10 或 12，都是偶数，奇偶不受影响。所以两个代表元总是同奇同偶。
 
-甲是 0，丑是 1，一偶一奇，甲丑年永远轮不到。同奇同偶的配法恰有${5\times6+5\times6=60}$种，它们都轮得到。
+甲是 0，丑是 1，一偶一奇，甲丑年永远轮不到。同奇同偶的配法恰有${5\times6+5\times6=60}$种。轮到的 60 种各不相同，又全在这 60 种里，所以正好占满。
 
 ### 一种步子走得遍吗
 
@@ -109,7 +109,7 @@ $N$是各个$n_i$的公倍数。每个公倍数又都是$N$的倍数。所以最
 读法：有一种步子走得遍所有配法，恰好是在各个周期两两互素的时候。
 
 :::proof
-**证明**：这个群有$N$个元素。设$n_1,\dots,n_k$两两互素。$[1]_{n_i}$的:term[阶]{id="math.abstract-algebra.element-order"}是$n_i$。所以$([1],\dots,[1])$的阶是各个$n_i$的最小公倍数，由引理就是$N$。
+**证明**：这个群有$N$个元素。设$n_1,\dots,n_k$两两互素。$[1]_{n_i}$的:term[阶]{id="math.abstract-algebra.element-order"}是$n_i$，所以$([1],\dots,[1])$的阶是它们的最小公倍数。由[两两互素的引理](lesson:math.abstract-algebra.direct-products#thm-coprime-product)，它就是$N$。
 
 它生成的:term[子群]{id="math.abstract-algebra.subgroup"}（subgroup）有$N$个元素，就是整个群。由[循环群的分类](lesson:math.abstract-algebra.homomorphisms#thm-cyclic-classification)，这个群同构于$\Z_N$。
 
@@ -128,7 +128,7 @@ $N$是各个$n_i$的公倍数。每个公倍数又都是$N$的倍数。所以最
 读法：有限循环群可以按素数的幂拆开。
 
 :::proof
-**证明**：不同素数的幂没有公共的素因数，所以${p_1^{a_1},\dots,p_s^{a_s}}$两两互素。由何时是循环群的那条定理，右边同构于$\Z_n$。
+**证明**：不同素数的幂没有公共的素因数，所以${p_1^{a_1},\dots,p_s^{a_s}}$两两互素。由[直积何时是循环群的定理](lesson:math.abstract-algebra.direct-products#thm-cyclic-product)，右边同构于$\Z_n$。
 :::
 
 边界情况：定理里的因子都是有限的。${(\Z,+)\times(\Z,+)}$不是循环群。假如$(a,b)$是生成元，$(1,0)$是它的倍数，推出${b=0}$。可这时$(0,1)$就不是它的倍数了。
@@ -148,7 +148,7 @@ $N$是各个$n_i$的公倍数。每个公倍数又都是$N$的倍数。所以最
 :::proof
 **证明**：设${[a]_N=[a']_N}$，则$N$整除$a-a'$。每个$n_i$整除$N$，也就整除$a-a'$。所以$\theta$是:term[良定义]{id="math.abstract-algebra.well-defined"}的（well-defined）。类的加法、乘法都用代表元来算，所以$\theta$保持加法，也保持乘法。
 
-设$[a]_N$在$\theta$的:term[核]{id="math.abstract-algebra.kernel"}（kernel）里。这就是说，每个$n_i$都整除$a$。由上面的引理，$N$整除$a$，即${[a]_N=[0]_N}$。核只有$[0]_N$，由[单射和核的定理](lesson:math.abstract-algebra.homomorphisms#thm-kernel-injective)，$\theta$是单射（injective）。
+设$[a]_N$在$\theta$的:term[核]{id="math.abstract-algebra.kernel"}（kernel）里。这就是说，每个$n_i$都整除$a$。由[两两互素的引理](lesson:math.abstract-algebra.direct-products#thm-coprime-product)，$N$整除$a$，即${[a]_N=[0]_N}$。核只有$[0]_N$，由[单射和核的定理](lesson:math.abstract-algebra.homomorphisms#thm-kernel-injective)，$\theta$是单射（injective）。
 
 两边都有$N$个元素。单射把$N$个元素送到$N$个不同的元素，正好占满另一边。所以$\theta$也是满射（surjective），它是同构。
 
@@ -202,10 +202,14 @@ $$
 
 ### 可逆的类也跟着拆开
 
-$\theta$还保持乘法，所以能拿它来看哪些类可逆。这里只要两个模数的情形，$\theta$就是${[a]_{mn}\mapsto([a]_m,[a]_n)}$。
+${\frac17=0.\,142857\,142857\cdots}$，循环节（repetend）有 6 位。$\frac1{41}$的循环节有 5 位。${287=7\times41}$，$\frac1{287}$的循环节有几位？不做长除法，只从 6 和 5 看得出来吗？
+
+小数点往右移$k$位，就是乘$10^k$。移过以后小数部分不变，当且仅当$\frac{10^k-1}n$是整数。所以分母$n$大于 1、又与 10 :term[互素]{id="math.abstract-algebra.coprime"}时，循环节的位数是使${10^k\equiv1\pmod n}$的最小正整数$k$。[子群与循环群](lesson:math.abstract-algebra.subgroups)第 4 题里的 41 就是这样。
+
+所以要看$[10]$的各次幂，问的是乘法。$\theta$还保持乘法，模 287 的乘法就能拆成模 7 的和模 41 的，分开来看。$[10]$是可逆的类，先看可逆的类怎样拆。这里只要两个模数的情形，$\theta$就是${[a]_{mn}\mapsto([a]_m,[a]_n)}$。
 
 ::anchor{id="thm-unit-product"}
-**定理**　设正整数$m$、$n$:term[互素]{id="math.abstract-algebra.coprime"}，$a$是整数。$[a]_{mn}$有:term[乘法逆元]{id="math.abstract-algebra.multiplicative-inverse"}，当且仅当$[a]_m$、$[a]_n$都有。所以把$[a]_{mn}$送到$([a]_m,[a]_n)$，就给出:term[模$mn$的单位群]{id="math.abstract-algebra.unit-group"}（group of units）的:term[同构]{id="math.abstract-algebra.isomorphism"}${\Z_{mn}^\times\cong\Z_m^\times\times\Z_n^\times}$。
+**定理**　设正整数$m$、$n$互素，$a$是整数。$[a]_{mn}$有:term[乘法逆元]{id="math.abstract-algebra.multiplicative-inverse"}，当且仅当$[a]_m$、$[a]_n$都有。所以把$[a]_{mn}$送到$([a]_m,[a]_n)$，就给出:term[模$mn$的单位群]{id="math.abstract-algebra.unit-group"}（group of units）的:term[同构]{id="math.abstract-algebra.isomorphism"}${\Z_{mn}^\times\cong\Z_m^\times\times\Z_n^\times}$。
 
 读法：$a$模$mn$可不可逆，分别看它对两个因子可不可逆就够了。
 
@@ -216,6 +220,10 @@ $\theta$还保持乘法，所以能拿它来看哪些类可逆。这里只要两
 
 于是$\theta$把可逆的类一一送到两个分量都可逆的对，又保持乘法，所以是单位群之间的同构。
 :::
+
+有了它，$\frac1{287}$的循环节几位，不做长除法也求得出。只差一步，留给你，答案写在第 4 题的解答里。
+
+单位群拆开了，元素的个数也就跟着相乘。
 
 ::anchor{id="thm-phi-multiplicative"}
 **定理**　记$\varphi$为:term[欧拉函数]{id="math.abstract-algebra.euler-phi"}（Euler's totient function）。(1) 正整数$m$、$n$互素时，${\varphi(mn)=\varphi(m)\varphi(n)}$。(2) $p$是素数、$k$是正整数时，${\varphi(p^k)=p^k-p^{k-1}}$。
@@ -228,13 +236,15 @@ $\theta$还保持乘法，所以能拿它来看哪些类可逆。这里只要两
 (2) 与$p^k$不互素的整数，恰好是$p$的倍数。$1$到$p^k$里，这样的数有$p^{k-1}$个。去掉它们，剩下的个数就是$\varphi(p^k)$。
 :::
 
-例如${360=8\times9\times5}$，8、9、5 两两互素，(1) 连用两次，得
+[循环群的子群](lesson:math.abstract-algebra.cyclic-groups)第 4 题里，圆周上有 50 个等分点。从一点起每次往后数$k$个点，有的$k$能一笔连遍。换成 360 个点，连得遍的$k$就是与 360 互素的$k$。
+
+一个个去数太慢。${360=8\times9\times5}$，8、9、5 两两互素，(1) 连用两次，得
 
 $$
 \varphi(360)=\varphi(8)\varphi(9)\varphi(5)=4\times6\times4=96.
 $$
 
-1 到 360 里，与 360 互素的数有 96 个，不到三分之一。
+$k$取 1 到 360，连得遍的有 96 种，不到三分之一。
 
 边界情况：(1) 里的互素不能去掉。${\varphi(4)=2}$，${\varphi(2)\varphi(2)=1}$，两者不等。
 
@@ -263,7 +273,7 @@ $$
 读法：「拼成的」和「自己拆得开的」是一回事，只差一个同构。
 
 :::proof
-**证明**：(1) 任取${h\in H}$，${k\in K}$，先证两者可以交换。看${c=hkh^{-1}k^{-1}}$，加括号的办法有两种：
+**证明**：(1) 任取${h\in H}$，${k\in K}$，先证两者可以交换。想证${hk=kh}$，就看两边差多少，也就是${c=(hk)(kh)^{-1}=hkh^{-1}k^{-1}}$。$c$是单位元时，两边就相等。给$c$加括号，办法有两种：
 
 $$
 c=(hkh^{-1})k^{-1}=h(kh^{-1}k^{-1}).
@@ -290,18 +300,24 @@ ${H\cap K=\{e\}}$，只能${c=e}$，即${hk=kh}$。于是${(hk)(h'k')=(hh')(kk')
 读法：群有限时，第 (3) 条可以换成数个数。
 
 :::proof
-**证明**：上面从内直积到同构的证明里，单射那一半只用了正规和${H\cap K=\{e\}}$。所以${(h,k)\mapsto hk}$把${|H|\cdot|K|}$个元素送到$G$里同样多个不同的元素。这个个数正是$|G|$，$G$的元素全被取到，第 (3) 条成立。
+**证明**：[内直积同构于直积的定理](lesson:math.abstract-algebra.direct-products#thm-internal-product)的证明里，单射那一半只用了正规和${H\cap K=\{e\}}$。所以${(h,k)\mapsto hk}$把${|H|\cdot|K|}$个元素送到$G$里同样多个不同的元素。这个个数正是$|G|$，$G$的元素全被取到，第 (3) 条成立。
 :::
 
 例如$\Z_{15}$的子群${H=\langle[5]\rangle}$和${K=\langle[3]\rangle}$，依次有 3 个和 5 个元素。$\Z_{15}$是:term[阿贝尔群]{id="math.abstract-algebra.abelian-group"}，子群都正规。公共元素的:term[阶]{id="math.abstract-algebra.element-order"}既整除 3 又整除 5，所以公共元素只有$[0]$。
 
 ${3\times5=15}$，所以${\Z_{15}\cong H\times K}$。这和${\Z_{15}\cong\Z_3\times\Z_5}$说的是同一件事。
 
-正规这一条最容易漏掉。正三角形的 6 个:term[对称]{id="math.abstract-algebra.symmetry"}（symmetry）组成$D_3$。记$r$为逆时针转$120^\circ$，$s$是一个翻折。6 个元素都写得成$\langle r\rangle$里的一个乘$\langle s\rangle$里的一个，两个子群又只共用$e$。
+去掉正规这一条，定理就不成立。正三角形的 6 个:term[对称]{id="math.abstract-algebra.symmetry"}（symmetry）组成$D_3$。记$r$为逆时针转$120^\circ$，$s$是一个翻折。6 个元素都写得成$\langle r\rangle$里的一个乘$\langle s\rangle$里的一个，两个子群又只共用$e$。
 
 可是${rsr^{-1}=r^2s}$，$\langle s\rangle$不正规，见[正规子群与商群](lesson:math.abstract-algebra.normal-subgroups)。$D_3$不是阿贝尔群，而${\langle r\rangle\times\langle s\rangle\cong\Z_3\times\Z_2}$是阿贝尔群。元素个数一样，乘法却不一样。
 
-拆成好几个因子时，条件要小心写。
+一个群要拆成三块、四块呢？以后把有限阿贝尔群拆成一块块:term[循环群]{id="math.abstract-algebra.cyclic-group"}，就要用到这种拆法，见[有限阿贝尔群的结构](lesson:math.abstract-algebra.finite-abelian-groups)。先看一个会上当的例子。
+
+长、宽不相等的长方形，4 个对称是不动、转$180^\circ$和两个翻折。后三个各和不动组成一个 2 个元素的子群。这三个子群都正规，任意两个只共用$e$，乘起来也得到整个群。
+
+可三个因子的:term[直积]{id="math.abstract-algebra.direct-product"}有 8 个元素，这个群只有 4 个。毛病在于前两个子群之积已经是整个群，把第三个也装了进去。
+
+所以只查任意两个，是不够的。每添一个因子，都要拿它和前面已经拼好的整块比。
 
 ::anchor{id="thm-internal-product-many"}
 **定理**　设$H_1,\dots,H_k$（${k\ge2}$）都是$G$的正规子群，$G$的每个元素都写得成$h_1h_2\cdots h_k$，${h_i\in H_i}$。又设对${i=2,\dots,k}$，$H_i$和$H_1H_2\cdots H_{i-1}$只有公共元素$e$，这里${H_1H_2\cdots H_{i-1}}$是全体$h_1h_2\cdots h_{i-1}$组成的集合。则${(h_1,\dots,h_k)\mapsto h_1h_2\cdots h_k}$是${H_1\times\dots\times H_k\to G}$的同构。
@@ -309,18 +325,26 @@ ${3\times5=15}$，所以${\Z_{15}\cong H\times K}$。这和${\Z_{15}\cong\Z_3\ti
 读法：一个一个往上添，每添一个，都和前面已经拼好的只共用$e$。
 
 :::proof
-**证明**：对$k$归纳。${k=2}$就是上面的定理。设$k-1$个子群时成立，记${P=H_1H_2\cdots H_{k-1}}$。
+**证明**：对$k$归纳。${k=2}$就是[内直积同构于直积的定理](lesson:math.abstract-algebra.direct-products#thm-internal-product)。设$k-1$个子群时成立，记${P=H_1H_2\cdots H_{k-1}}$。
 
-[正规子群与商群](lesson:math.abstract-algebra.normal-subgroups)第 6 题证过，两个正规子群的元素两两相乘，得到的集合仍是正规子群。一个个乘上去，$P$是$G$的正规子群。
+先看两个正规子群$M$、$H$。$M$的元素乘$H$的元素，得到的积全体记作$MH$。
+
+任取其中两个，写成$mh$、$m'h'$。记${t=hh'^{-1}}$，它在$H$里。则
+
+$$
+(mh)(m'h')^{-1}=m\,t\,m'^{-1}=m\,(tm'^{-1}t^{-1})\,t.
+$$
+
+$M$正规，所以$tm'^{-1}t^{-1}$在$M$里。上式仍在$MH$里，$MH$又含有$e$。由[子群判别](lesson:math.abstract-algebra.subgroups#thm-subgroup-test)，$MH$是子群。
+
+任取${g\in G}$。${g(mh)g^{-1}=(gmg^{-1})(ghg^{-1})}$仍在$MH$里，所以$MH$正规。这也是[正规子群与商群](lesson:math.abstract-algebra.normal-subgroups)第 6 题的结论。一个个乘上去，$P$是$G$的正规子群。
 
 由条件，$G$的每个元素都写得成$ph_k$，${p\in P}$。$P$和$H_k$又只有公共元素$e$。所以$G$是两者的内直积，${(p,h_k)\mapsto ph_k}$是${P\times H_k\to G}$的同构。
 
 $H_1,\dots,H_{k-1}$在$G$里正规，在$P$里也正规，其余条件照旧。由归纳假设，${(h_1,\dots,h_{k-1})\mapsto h_1\cdots h_{k-1}}$是${H_1\times\dots\times H_{k-1}\to P}$的同构。两步接起来即得。
 :::
 
-边界情况：只要求任意两个子群只共用$e$，是不够的。长、宽不相等的长方形，4 个对称是不动、转$180^\circ$和两个翻折，后三个各和不动组成一个 2 个元素的子群。这三个子群两两只共用$e$，也都正规。
-
-可三个因子的:term[直积]{id="math.abstract-algebra.direct-product"}有 8 个元素，这个群只有 4 个。毛病在于前两个子群之积已经是整个群，把第三个也装了进去。
+边界情况：前面的长方形，坏在${i=3}$这一步。$H_1H_2$是整个群，它和$H_3$的公共元素不止$e$。
 
 ## 几何图像
 
@@ -367,6 +391,8 @@ $$
 
 往回数，第 4713 年是公元前 1 年，因为历史上没有公元 0 年。第 1 年就是公元前 4713 年，希腊、罗马的史事都排在它后面。天文学家今天记日子用的儒略日（Julian day），仍从公元前 4713 年数起。这个古怪的年份，就是三个余数解出来的。
 
+高斯在《算术研究》第 36 条里举的例子，也是由这三种轮回求年份。他用的三个数正是 4845、4200、6916。
+
 ### 例 2　跳棋盘的对称
 
 跳棋的棋盘是一个六角星，由两个一样大的正三角形叠成，一个尖朝上，一个尖朝下。六个尖是正六边形的顶点，所以棋盘的 12 个:term[对称]{id="math.abstract-algebra.symmetry"}组成$D_6$。记$r$为逆时针转$60^\circ$，$s$为沿竖直的轴翻折。
@@ -387,7 +413,7 @@ $$
 
 $H$的每个元素给出正三角形的一个对称。三角形的三个顶点不动，整个平面就不动，所以不同的元素给出不同的对称。两边都有 6 个，对应又保持乘法，所以${H\cong D_3}$。
 
-取${K=\{e,r^3\}}$，它有两个元素，:term[同构]{id="math.abstract-algebra.isomorphism"}于$\Z_2$。下面用数个数的那条推论，逐条验证。
+取${K=\{e,r^3\}}$，它有两个元素，:term[同构]{id="math.abstract-algebra.isomorphism"}于$\Z_2$。下面用[有限群数个数的推论](lesson:math.abstract-algebra.direct-products#thm-internal-count)，逐条验证。
 
 - $H$在$D_6$里的:term[指数]{id="math.abstract-algebra.index"}（index）是${12\div6=2}$，由[正规子群与商群](lesson:math.abstract-algebra.normal-subgroups)第 5 题（1），它是:term[正规子群]{id="math.abstract-algebra.normal-subgroup"}。
 - 旋转之间可以交换。翻折把逆时针变成顺时针，所以${sr^3s^{-1}=r^{-3}=r^3}$，$r^3$和$s$也可以交换。每个对称都由$r$、$s$乘出来，所以$r^3$和每个对称都可以交换。$K$正规。

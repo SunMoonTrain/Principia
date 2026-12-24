@@ -3,14 +3,15 @@
 // 单独运行：npx tsx tools/verify/math.abstract-algebra.direct-products.ts
 //
 // 另外顺带核讲解、例题、图和难题、思考题里的事实（不对时直接抛错）：
-// - 讲解：干支走到的 60 种恰是同奇同偶的；何时是循环群的定理在小模数（含 1）上穷举；孙子的 233、23；φ(360) = 96。
+// - 讲解：干支走到的 60 种恰是同奇同偶的；何时是循环群的定理在小模数（含 1）上穷举；孙子的 233、23；φ(360) = 96；1/41、1/287 的循环节 5 位、30 位。
 // - 例 1：从第 1 年起逐年数，7980 年里三个轮回是 (10, 2, 4) 的只有第 4714 年；三个「只管自己」的数。
 // - 例 2：把 D6 当作六个尖的置换，H、K 都正规、只共用恒等、乘起来是全体；D4 没有两个真正的因子（穷举由两个元素生成的子群）。
 // - 图 residue-grids.svg：每个数的位置就是它的两个余数，短线恰连着图上挨着的相邻两步。
-// - 第 5 题（4）：n ≤ 200 时，Z_n 有两个只共用 [0]、个数乘起来是 n 的非平凡子群，恰在 n 不是素数的幂时。
-// - 第 6 题：2^140、2^280 模 561；x² ≡ 1 的解数；两个最大公因数；n = ab（互素、都大于 2，n ≤ 200）时单位群不循环。
+// - 第 5 题（1）：分子、分母不超过 60 的正分数，写成 2 的幂乘「奇 / 奇」恰有一种写法。
+// - 第 5 题（3）：n ≤ 200 时，Z_n 有两个只共用 [0]、个数乘起来是 n 的非平凡子群，恰在 n 不是素数的幂时。
+// - 第 6 题：2^73602、2^147204 模 294409；与它互素的 a 都骗得过费马检验；x² ≡ 1 的解数；两个最大公因数和五步辗转相除；n = ab（互素、都大于 2，n ≤ 200）时单位群不循环。
 // - 第 7 题：两条同余式的判据在 m, n ≤ 15 上穷举；推计土功的两组模数在 0 到 102599 里的解都只有 1026；x = 25 是己丑。
-// - 第 8 题：两本日志的停点。
+// - 第 8 题（1）：四步四转的 70 种次序全部走一遍，停点恰是 25 个；（3）的两种次序停在 1 和 i。
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -47,44 +48,40 @@ function p1(): number {
 }
 
 // ---------------------------------------------------------------------------
-// 第 2 题：密码机的轮子
+// 第 2 题：两圈纸带剪掉一格
 // ---------------------------------------------------------------------------
 
-const WHEELS = [
-  [1000, 999],
-  [1000, 998],
-  [41, 31, 29, 26, 23],
-  [26, 25, 23, 21, 19, 15],
-  [26, 25, 23, 21, 19, 17],
-];
-
-/** 从起点走 steps 步，每只轮子是否都回到起点。 */
-const backAtStart = (wheels: number[], steps: number) => wheels.every((w) => steps % w === 0);
-
-function p2(): number[] {
-  const good: number[] = [];
-  WHEELS.forEach((wheels, i) => {
-    const all = wheels.reduce((a, b) => a * b, 1);
-    // 法一：真的一步一步走，看第几步第一次回到起点（搭配数最大约 1.02 亿，走得完）。
-    const pos = wheels.map(() => 0);
-    let steps = 0;
-    let away = 0;
-    do {
-      steps++;
-      away = 0;
-      for (let k = 0; k < wheels.length; k++) {
-        pos[k] = pos[k] + 1 === wheels[k] ? 0 : pos[k] + 1;
-        away += pos[k];
-      }
-    } while (away !== 0);
-    // 法二：把 all 逐次除以它的素因子，只要还能回到起点就继续除，除到不能再除。
-    let period = all;
-    for (let p = 2; p <= Math.max(...wheels); p++) {
-      while (period % p === 0 && backAtStart(wheels, period / p)) period /= p;
+/** 真的一步一步走，看第几步第一次全部回到开头。 */
+function walk(wheels: number[]): number {
+  const pos = wheels.map(() => 0);
+  let steps = 0;
+  let away = 0;
+  do {
+    steps++;
+    away = 0;
+    for (let k = 0; k < wheels.length; k++) {
+      pos[k] = pos[k] + 1 === wheels[k] ? 0 : pos[k] + 1;
+      away += pos[k];
     }
-    if (agree(`第 2 题 ${'ABCDE'[i]}`, steps, period) === all) good.push(i + 1);
-  });
-  return good;
+  } while (away !== 0);
+  return steps;
+}
+
+/** 从格数之积起，逐次除以素因子，只要各圈仍都回到开头就继续除。 */
+function shrink(wheels: number[]): number {
+  let period = wheels.reduce((a, b) => a * b, 1);
+  for (let p = 2; p <= Math.max(...wheels); p++) {
+    while (period % p === 0 && wheels.every((w) => (period / p) % w === 0)) period /= p;
+  }
+  return period;
+}
+
+function p2(): number {
+  const period = (wheels: number[]) => agree(`第 2 题 ${wheels.join()}`, walk(wheels), shrink(wheels));
+  // 解答里的两台机器。
+  must(period([41, 31, 29, 26, 23]) === 22041682, '第 2 题解答：洛伦兹密码机');
+  must(period([26, 25, 23, 21, 19, 17]) === 101405850, '第 2 题解答：M-209');
+  return period([1000, 999]) - period([1000, 998]);
 }
 
 // ---------------------------------------------------------------------------
@@ -110,7 +107,7 @@ function p3(): number {
 }
 
 // ---------------------------------------------------------------------------
-// 第 4 题：循环节 30 位
+// 第 4 题：循环节 12 位
 // ---------------------------------------------------------------------------
 
 const PRIMES = [3, 7, 11, 13, 37, 41, 73, 101, 137, 271];
@@ -140,7 +137,7 @@ function p4(): number {
         count++;
       }
     }
-    if (rest === 1 && count >= 2 && repetend(n) === 30) direct = n;
+    if (rest === 1 && count >= 2 && repetend(n) === 12) direct = n;
   }
   // 法二：枚举全部子集，由表里的位数取最小公倍数。
   let best = Infinity;
@@ -153,8 +150,9 @@ function p4(): number {
         len = lcm(len, TABLE[i]);
       }
     });
-    if (len === 30 && n < best) best = n;
+    if (len === 12 && n < best) best = n;
   }
+  must(repetend(77) === 6 && repetend(1001) === 6 && (10 ** 12 - 1) / 707 === 1414427157, '第 4 题：1/77 和 1/707');
   return agree('第 4 题', direct, best);
 }
 
@@ -189,6 +187,7 @@ function checkLesson() {
   must(70 * 2 + 21 * 3 + 15 * 2 === 233 && 233 - 210 === 23, '讲解：233');
   must(range(105).filter((x) => x % 3 === 2 && x % 5 === 3 && x % 7 === 2).join() === '23', '讲解：23');
   must(range(360).filter((x) => gcd(x + 1, 360) === 1).length === 96, '讲解：φ(360)');
+  must(repetend(41) === 5 && repetend(287) === 30, '讲解：1/41 和 1/287');
 }
 
 function checkExample1() {
@@ -267,25 +266,50 @@ function checkFigure() {
 }
 
 function checkP5() {
+  // （1）每个正分数恰有一个整数 k，使它除以 2 的 k 次幂以后，约成最简时分子、分母都是奇数。
+  for (let m = 1; m <= 60; m++)
+    for (let n = 1; n <= 60; n++) {
+      const ways = range(21).filter((j) => {
+        const [a, b] = j >= 10 ? [m, n * 2 ** (j - 10)] : [m * 2 ** (10 - j), n];
+        return (a / gcd(a, b)) % 2 === 1 && (b / gcd(a, b)) % 2 === 1;
+      });
+      must(ways.length === 1, `第 5 题（1）${m}/${n}`);
+    }
   for (let n = 2; n <= 200; n++) {
     const divisors = range(n + 1).filter((d) => d > 1 && d < n && n % d === 0);
     const splits = divisors.some((d) => {
       const H = new Set(range(d).map((i) => (i * n) / d));
       return range(n / d).filter((i) => H.has(i * d)).length === 1;
     });
-    must(splits === primeFactors(n).length > 1, `第 5 题（4）n = ${n}`);
+    must(splits === primeFactors(n).length > 1, `第 5 题（3）n = ${n}`);
   }
 }
 
 function checkP6() {
+  // （2）n = 294409：真的一次次乘 2，看两个幂；与 n 互素的 a 全部试一遍费马检验（平方累乘，乘积小于 2^53）。
+  const n = 294409;
   let x = 1;
-  for (let k = 1; k <= 280; k++) {
-    x = (x * 2) % 561;
-    if (k === 140) must(x === 67, '第 6 题：2^140');
+  for (let k = 1; k <= 147204; k++) {
+    x = (x * 2) % n;
+    if (k === 73602) must(x === 262144, '第 6 题：2^73602');
   }
-  must(x === 1 && gcd(66, 561) === 33 && gcd(68, 561) === 17, '第 6 题（2）');
-  const roots = (n: number) => range(n).filter((a) => (a * a) % n === 1);
-  must(roots(561).join() === '1,67,188,254,307,373,494,560', '第 6 题：八个解');
+  must(x === 1, '第 6 题：2^147204');
+  const power = (a: number, e: number) => {
+    let out = 1;
+    for (let base = a % n; e > 0; e = Math.floor(e / 2), base = (base * base) % n) if (e % 2 === 1) out = (out * base) % n;
+    return out;
+  };
+  for (let a = 1; a < n; a++) if (gcd(a, n) === 1) must(power(a, n - 1) === 1, `第 6 题：费马检验 a = ${a}`);
+  // 逐个数试，找两个数的最大公因数，不用辗转相除。
+  const slowGcd = (a: number, b: number) => range(a + 1).filter((d) => d > 0 && a % d === 0 && b % d === 0).pop();
+  must(gcd(262143, n) === 73 && slowGcd(262143, n) === 73 && gcd(262145, n) === 4033 && 73 * 4033 === n, '第 6 题（2）：因数');
+  must(primeFactors(4033).join() === '37,109' && 37 * 73 * 109 === n, '第 6 题（2）：分解');
+  must([37, 73, 109].map((p) => 262144 % p).join() === '36,1,108', '第 6 题（2）：三个余数');
+  // 解答写出的五步辗转相除。
+  const steps = [[294409, 1, 262143, 32266], [262143, 8, 32266, 4015], [32266, 8, 4015, 146], [4015, 27, 146, 73], [146, 2, 73, 0]];
+  must(steps.every(([a, q, b, r]) => a === q * b + r && r < b), '第 6 题（2）：辗转相除');
+  const roots = (m: number) => range(m).filter((a) => (a * a) % m === 1);
+  must(roots(n).join() === '1,7956,24308,32265,262144,270101,286453,294408', '第 6 题：八个解');
   for (const [n, k] of [[3, 1], [7, 1], [15, 2], [77, 2], [105, 3], [1155, 4]]) must(roots(n).length === 2 ** k, `第 6 题（1）n = ${n}`);
   for (let a = 3; a <= 66; a++)
     for (let b = a + 1; a * b <= 200; b++) {
@@ -325,14 +349,26 @@ function checkP8() {
     }
     return [x, y, dx, dy].map((v) => v + 0).join();
   };
-  must(sail([1, 'L', 1]) === '1,1,0,1' && sail(['L', 1, 1]) === '0,2,0,1', '第 8 题（3）');
+  must(sail([1, 'L']) === '1,0,0,1' && sail(['L', 1]) === '0,1,0,1', '第 8 题（3）');
+  const stops = new Set<string>();
+  let orders = 0;
+  for (let mask = 0; mask < 256; mask++) {
+    const log = range(8).map((i) => ((mask >> i) & 1 ? 1 : 'L'));
+    if (log.filter((s) => s === 1).length !== 4) continue;
+    orders++;
+    const [x, y, dx, dy] = sail(log).split(',').map(Number);
+    must(dx === 1 && dy === 0, '第 8 题（1）：朝向');
+    stops.add(`${x},${y}`);
+  }
+  const lattice = range(81).map((i) => [(i % 9) - 4, Math.floor(i / 9) - 4]).filter(([x, y]) => Math.abs(x) + Math.abs(y) <= 4 && (x + y) % 2 === 0);
+  must(orders === 70 && stops.size === 25 && lattice.length === 25 && lattice.every(([x, y]) => stops.has(`${x},${y}`)), '第 8 题（1）：停点');
 }
 
 export const verification: Verification = {
   lesson: 'math.abstract-algebra.direct-products',
   notes: {
     p1: '逐日模拟 400 年，收集新年第一天的（数，词）；再数 365 的倍数第几次整除 260。',
-    p2: '五组轮子都真的一步一步走到第一次全部回到起点，和搭配总数比；再用「逐次除素因子」求周期对一遍。',
+    p2: '两种纸带都真的一步一步走到第一次同时回到开头，相减；再用「逐次除素因子」求周期对一遍。',
     p3: 'x 从 14 到 3875 逐个真的一勺一勺舀，合题意的只有一个，再加三箩偷走的数。',
     p4: '竖式模拟核表里 10 个位数；从小到大试 n 用竖式数循环节；再枚举全部子集取最小公倍数，两法一致。',
   },
@@ -347,7 +383,7 @@ export const verification: Verification = {
     checkP8();
     return {
       p1: { type: 'number', value: p1() },
-      p2: { type: 'choice', value: p2() },
+      p2: { type: 'number', value: p2() },
       p3: { type: 'number', value: p3() },
       p4: { type: 'number', value: p4() },
     };
