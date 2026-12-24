@@ -164,7 +164,7 @@ $20\,^\circ\mathrm C$时，水的数据如下：
 
 求${C_{p,\mathrm m}-C_{V,\mathrm m}}$和:term[比热容比]{id="physics.thermal-physics.heat-capacity-ratio"}（heat capacity ratio）$\gamma$。按${0\,^\circ\mathrm C=273.15\,\mathrm K}$换算。
 
-**为什么想到这么做**：液体的:term[定容热容]{id="physics.thermal-physics.constant-volume-heat-capacity"}很难直接测。体积不变时加热，压强一般升得极快（第 1 题），容器很难承受。用上面的定理，就换成了测得出的$\alpha$和$\kappa_T$。
+**为什么想到这么做**：液体的:term[定容热容]{id="physics.thermal-physics.constant-volume-heat-capacity"}很难直接测。体积不变时稍一冷热，压强一般就变很多（第 1 题）。加热时压强升得极快，容器很难承受。用上面的定理，就换成了测得出的$\alpha$和$\kappa_T$。
 
 **推导**：对$1\,\mathrm{mol}$水，${T=293.15\,\mathrm K}$，
 

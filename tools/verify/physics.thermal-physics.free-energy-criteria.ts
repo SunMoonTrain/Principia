@@ -3,14 +3,7 @@
 // 算法二（不用 F、G）：只用热力学第一定律和总熵不减，系统加热库逐项记账。
 //   p1、p3：由 W_其他 反推系统吸的热 Q = ΔH + W_其他（始末压强都是 p、外界的压强一直是 p），热库的熵变 −Q/T，
 //     总熵变 ΔS − Q/T ≥ 0 的最大的 W_其他 由 supOfPredicate 扫出来。
-//   p4：把气缸和热库真的走一遍：
-//     （a）准静态等温膨胀，p dV 用高斯-勒让德积分；
-//     （b）外压分 N 级突然降下来（每一级里外压恒定，走完这一级再和热库平衡），N = 1、10、…、10⁵，
-//         功单调地趋于（a）、总熵变单调地趋于 0；
-//     （c）有限快慢的膨胀：气体内部均匀，活塞以有限速度走，气体和热库之间按 dQ/dt = K(T0 − T) 传热，用四阶龙格-库塔法积
-//         （中间气体比热库凉，停住以后等它回到 T0，始末都是 T0 的平衡态，正是本节意思的「等温」），
-//         气体的熵变由 ∫δQ/T_气 直接积出来，每一条都核对 W = nRT ln(V2/V1) − T·ΔS_总；
-//     （d）实际只做了 1.5 kJ：造三个不同的过程，总熵变都直接按「气体的熵变 − 热库给出的热量/T」算，互相核对。
+//   p4：准静态等温膨胀逐段积 (p − p0)dV；外压分 N 级突然降下来，N = 1、10、…、10⁴，功单调地趋于前者。
 // 选择题逐条造例子或反例，再拿一族随机的等温过程（理想气体和范德瓦耳斯气体、分级恒外压）核对成立的两条；
 // 用到的数都写在 notes 里。
 // 题面没给摩尔气体常量，按 CODATA：R = N_A·k_B（都是定义值）。
@@ -130,17 +123,20 @@ function releasePiston(T: number, Vtot: number, x0: number, c: number): { x1: nu
 export const verification: Verification = {
   lesson: 'physics.thermal-physics.free-energy-criteria',
   notes: {
-    p1: 'ΔG = ΔH − TΔS = 12 000 − 300×50 = −3000 J。第二套：除推开大气以外不做别的功，Q = ΔH，环境的熵变 −12 000/300 = −40 J/K，总熵变 +10 J/K，ΔG = −T·ΔS_总；再取三组任意的始态（体积、熵、焓各不相同，末态加上题给的 ΔH、ΔS 和任意的 ΔV），由 U = H − pV、G = U + pV − TS 的定义直接算差。',
+    p1: '闭式：环境 −102 200/298 = −342.953 J/K，总 495 − 102 200/298 = 152.047 J/K。第二套：取三组任意的始态，末态加上题给的 ΔH、ΔS 和任意的 ΔV。由 U = H − pV 和第一定律 Q = ΔU + pΔV 算吸的热，得环境的熵变 −Q/T；由 G = U + pV − TS 的定义算 ΔG，除以 −T 得总熵变。',
     p2: 'A 反例：373.15 K、1 标准大气压下 1 mol 水可逆地汽化（吸热 40.7 kJ，V 从 18.8 mL 到 RT/p ≈ 30.6 L），ΔG = 0，对外做功 pΔV ≈ 3.1 kJ > 0（错）。B：1 mol 理想气体（和范德瓦耳斯气体）300 K 从 10 L 到 20 L，准静态等温和自由膨胀（外压为 0）始末态相同，F 由始末态的 U − TS 算，差是同一个数（错）。C：300 K 下 20 L→8 L 压缩，准静态、1、3、30、300 级恒外压、2000 组随机分级（理想气体和范德瓦耳斯气体），另加有限快慢的压缩（气体中途热到 315–530 K），外界做的功都 ≥ ΔF，准静态取等号（对）。D 反例：刚性容器浸在 300 K 热库里，隔板一抽气体从 10 L 自由膨胀到 20 L（不做功、整个系统的体积 20 L 不变），过程不可逆，ΔF = −RT ln2 ≈ −1729 J < 0，判据照样管（错）。E：等温、体积不变、没有别的功时 W = 0，ΔS_总 = −ΔF/T；ΔF = 0 ⇒ 总熵不变 ⇒ 可逆。用刚性容器里导热活塞隔开的两份 1 mol 理想气体（总体积 40 L，300 K 热库）真的放开活塞走一遍（运动方程用四阶龙格-库塔法积到第一次停住、卡住）：没有摩擦时停在镜像位置，ΔF = 0、总熵变 0，接着松开它还会自己走回去（可逆）；摩擦系数 0.3、1、3（每秒）时停不到镜像位置，ΔF < 0、ΔF = −摩擦热、总熵变 = 摩擦热/T > 0。两者一一对应（对）。所以选 C、E。',
     p3: '闭式：W_其他 ≤ −ΔG = 285.8 − 298×0.1633 = 237.1366 kJ，此时 Q = TΔS = −48.6634 kJ，放出 48.6634 kJ。第二套：对 W_其他（kJ）在 [0, 285.8] 上扫总熵变 ΔS − (ΔH + W)/T ≥ 0 的最大值，核对正好在总熵变为 0 处；放出的热量由第一定律 −Q = −(ΔH + W)。再用 100 个不同的电功（0 到最大）核对总熵变都 ≥ 0 而再大一点就 < 0。',
-    p4: '(1) −ΔF = nRT ln 3 ≈ 2740.3 J；(2) ΔS_总 = (2740.3 − 1500)/300 ≈ 4.134 J/K。第二套：准静态等温的 ∫p dV；外压分 N = 1、10、10²、…、10⁵ 级，功由 1663 J 单调趋于 2740.3 J；有限快慢的膨胀（活塞走完用 0.01、5、100 s，传热系数 5 W/K，中间气体温度最低降到约 145、230、292 K），逐条核对 W = nRT ln(V2/V1) − T·ΔS_总；做功恰为 1500 J 的三个不同过程（恒外压 75 kPa 一级、挡块挡在 30 L；先向真空自由膨胀到约 16.4 L、再准静态等温到 30 L；先自由膨胀到约 15.2 L、再用 5 s 匀速膨胀到 30 L），总熵变都是 4.134 J/K。',
+    p4: '闭式 p₀V = 101.325 kJ，p₀V(2 ln 2 − 1) = 39.1413 kJ，x = e。第二套：准静态等温膨胀时逐段积 (p − p₀)dV；和真空的气缸一样多的倍数由数值积分的功二分解出；外压分 1、10、…、10⁴ 级突然降下来时，得到的功单调趋于最大值而不超过；再用 −Δ(U + p₀V − T₀S) 直接算差（真空的气缸两头都没有物质，只剩 −p₀ΔV）。x → 0 时 p₀V(x ln x − x + 1) 也趋于 p₀V，就是真空的那只。误把 −ΔG 当成答案得 140.5 kJ，在容差外。',
   },
   compute() {
-    // ---------- p1（J）----------
-    const T1 = 300;
-    const dH1 = 12_000;
-    const dS1 = 50;
+    // ---------- p1（J/K）----------
+    const T1 = 298;
+    const dH1 = 102_200;
+    const dS1 = 495;
     const dG1 = dH1 - T1 * dS1;
+    const env1 = -dH1 / T1; // 环境的熵变
+    const p1 = dS1 + env1;
+    agree(-dG1 / T1, p1, 'p1 总熵变 = −ΔG/T', 1e-12);
     {
       // 总熵记账：除推开大气以外没有别的功，Q = ΔU + pΔV = ΔH
       const dSenv = -dH1 / T1;
@@ -155,6 +151,9 @@ export const verification: Verification = {
           const U = H - ATM * V;
           return U + ATM * V - T1 * S;
         };
+        // 环境的熵变：第一定律 Q = ΔU + pΔV
+        const dU = H0 + dH1 - ATM * (V0 + dV) - (H0 - ATM * V0);
+        agree(-(dU + ATM * dV) / T1, env1, 'p1 环境的熵变由第一定律算', 1e-9);
         agree(G(H0 + dH1, S0 + dS1, V0 + dV) - G(H0, S0, V0), dG1, 'p1 从 G = U + pV − TS 的定义算', 1e-9);
         // F 的改变和 G 的改变差 pΔV：这里顺便核对 ΔF = ΔG − pΔV
         const F = (H: number, S: number, V: number) => H - ATM * V - T1 * S;
@@ -301,65 +300,45 @@ export const verification: Verification = {
       agree(dH3 - T3 * dS3, -Wmax3, 'p3 ΔG', 1e-12);
     }
 
-    // ---------- p4 ----------
-    const n4 = 1.0;
+    // ---------- p4（kJ、kJ、倍数）----------
     const T4 = 300;
-    const V1 = 0.01;
-    const V2 = 0.03;
-    const Wmax4 = n4 * R * T4 * Math.log(V2 / V1);
-    const W4 = 1500;
-    const dStot4 = (Wmax4 - W4) / T4;
+    const V4 = 1.0;
+    const vacuum = (ATM * V4) / 1e3;
+    const xEqual = Math.E;
+    const compressed = vacuum * (2 * Math.log(2) - 1);
     {
-      // （a）准静态
-      const rev = reversibleIso(IDEAL, T4, V1, V2);
-      agree(rev.W, Wmax4, 'p4 准静态 ∫p dV', 1e-9);
-      check(Math.abs(rev.dStot) < 1e-9, 'p4 准静态总熵变为 0');
-      // （b）外压分 N 级
+      const n = (x: number) => (x * ATM * V4) / (R * T4);
+      // 准静态：除去推开大气的一份
+      const useful = (x: number) => integrate((V) => (n(x) * R * T4) / V - ATM, V4, x * V4, 64) / 1e3;
+      agree(integrate(() => ATM, 0, V4, 4) / 1e3, vacuum, 'p4 真空的气缸：大气推活塞的功', 1e-12);
+      agree(useful(2), compressed, 'p4 装压缩空气的气缸', 1e-10);
+      agree(bisect((x) => useful(x) - vacuum, 1.5, 6), xEqual, 'p4 和真空的气缸一样多的压强', 1e-9);
+      for (const x of [1e-6, 1e-9]) agree(vacuum * (x * Math.log(x) - x + 1), vacuum, 'p4 x → 0 就是真空的气缸', 1e-4);
+      // 分级恒外压
       let prev = -Infinity;
-      for (const N of [1, 10, 100, 1000, 10_000, 100_000]) {
-        const steps: [number, number][] = [];
+      for (const N of [1, 10, 100, 1000, 10_000]) {
+        let W = 0;
         for (let i = 1; i <= N; i++) {
-          const V = V1 * Math.exp((Math.log(V2 / V1) * i) / N);
-          steps.push([pOf(IDEAL, T4, V), V]);
+          const Va = V4 * 2 ** ((i - 1) / N);
+          const Vb = V4 * 2 ** (i / N);
+          W += ((n(2) * R * T4) / Vb - ATM) * (Vb - Va);
         }
-        const b = stepped(IDEAL, T4, V1, steps);
-        check(b.W > prev && b.W < Wmax4, 'p4 分级越多，功越大而小于最大功');
-        agree(b.W, Wmax4 - T4 * b.dStot, `p4 分 ${N} 级：W = W_max − TΔS_总`, 1e-9);
-        prev = b.W;
+        W /= 1e3;
+        check(W > prev && W < compressed, 'p4 分级越多，功越大而不超过最大值');
+        prev = W;
       }
-      agree(prev, Wmax4, 'p4 分 10⁵ 级已很接近最大功', 1e-4);
-      // （c）有限快慢
-      for (const tau of [0.01, 5, 100]) {
-        const b = finiteSpeed(n4, T4, V1, V2, tau, 5);
-        check(b.Tmin < T4 && b.W < Wmax4 && b.dStot > 0, 'p4 有限快慢：中途气体比热库凉、功小于最大功');
-        agree(b.W, Wmax4 - T4 * b.dStot, `p4 有限快慢 tau = ${tau}`, 1e-6);
-        agree(b.dS, n4 * R * Math.log(V2 / V1), `p4 有限快慢 tau = ${tau}：气体的熵变只看始末`, 1e-6);
-      }
-      // （d）恰好做 1500 J 的三个过程
-      const pExt = W4 / (V2 - V1);
-      check(pExt < pOf(IDEAL, T4, V2), 'p4 恒外压 75 kPa 小于末态压强 83.1 kPa，推得动，末态用挡块挡在 30 L');
-      const d1 = stepped(IDEAL, T4, V1, [[pExt, V2]]);
-      agree(d1.W, W4, 'p4 恒外压一级做功 1500 J', 1e-12);
-      agree(d1.dStot, dStot4, 'p4 恒外压一级的总熵变', 1e-9);
-      // 先自由膨胀到 Vm，再准静态等温到 V2：nRT ln(V2/Vm) = 1500
-      const Vm = bisect((V) => n4 * R * T4 * Math.log(V2 / V) - W4, V1, V2);
-      const d2a = stepped(IDEAL, T4, V1, [[0, Vm]]);
-      const d2b = reversibleIso(IDEAL, T4, Vm, V2);
-      agree(d2a.W + d2b.W, W4, 'p4 先自由膨胀再准静态：功 1500 J', 1e-9);
-      agree(d2a.dStot + d2b.dStot, dStot4, 'p4 先自由膨胀再准静态的总熵变', 1e-9);
-      // 先自由膨胀到 Vm2，再用 5 s 匀速膨胀到 V2（气体中途比热库凉）
-      const Vm2 = bisect((V) => finiteSpeed(n4, T4, V, V2, 5, 5, 4000).W - W4, 0.011, 0.028);
-      const d3a = stepped(IDEAL, T4, V1, [[0, Vm2]]);
-      const d3b = finiteSpeed(n4, T4, Vm2, V2, 5, 5, 4000);
-      agree(d3a.W + d3b.W, W4, 'p4 先自由膨胀再有限快慢：功 1500 J', 1e-6);
-      agree(d3a.dStot + d3b.dStot, dStot4, 'p4 先自由膨胀再有限快慢的总熵变', 1e-5);
+      agree(prev, compressed, 'p4 分 10⁴ 级', 1e-3);
+      // −Δ(U + p0V − T0S)
+      const B = (V: number) => n(2) * (uOf(IDEAL, T4, V / n(2)) - T4 * sOf(IDEAL, T4, V / n(2))) + ATM * V;
+      agree((B(V4) - B(2 * V4)) / 1e3, compressed, 'p4 −Δ(U + p0V − T0S)', 1e-9);
+      check(Math.abs((2 * Math.log(2) * vacuum) / compressed - 1) > 0.1, 'p4 误用 −ΔG 判错');
     }
 
     return {
-      p1: { type: 'number', value: dG1 },
+      p1: { type: 'tuple', value: [env1, p1] },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'tuple', value: [Wmax3, heat3] },
-      p4: { type: 'tuple', value: [Wmax4, dStot4] },
+      p4: { type: 'tuple', value: [vacuum, compressed, xEqual] },
     };
   },
 };

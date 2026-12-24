@@ -10,45 +10,31 @@ function trueOptions(results: boolean[]): number[] {
   return results.flatMap((t, i) => (t ? [i + 1] : []));
 }
 
-/** 可重复的伪随机数（线性同余），只用来造检验用的样本。 */
-function makeRng(seed: number): () => number {
-  let s = seed >>> 0;
-  return () => {
-    s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
-    return s / 4294967296;
-  };
-}
+// ---- p1：五条挑袜子的规则。每条规则写成一串「越小越优先」的量，从头比起，全都相等就挑不出 ----
 
-function shuffled<T>(xs: T[], rng: () => number): T[] {
-  const a = [...xs];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
+type Point = [number, number, number];
 
-// ---- p1：规则要写得出来，而且证得出对族里每个集合都挑出恰好一个元素 ----
+/** 距离的平方，整点之间是整数，比较没有误差。 */
+const dist2 = (p: Point, q: Point): number => (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2;
 
-/** B：由整数组成的非空集合，取绝对值最小的；n 和 −n 都最小时取正的。 */
-function pickInteger(xs: number[]): number[] {
-  let m = Infinity;
-  for (const x of xs) m = Math.min(m, Math.abs(x));
-  const least = xs.filter((x) => Math.abs(x) === m);
-  return least.includes(m) ? [m] : least; // 两个都最小时取正的
-}
+const O: Point = [0, 0, 0];
+const P: Point = [1, 0, 0];
+const Q: Point = [0, 1, 0];
+const R: Point = [0, 0, 1];
 
-/** C：三个不同的实数，取中间的（最小的、最大的也行）。 */
-function pickMiddle(xs: number[]): number[] {
-  return xs.filter((x) => xs.some((y) => y < x) && xs.some((y) => y > x));
-}
+const SOCK_RULES: ((s: Point) => number[])[] = [
+  (s) => [dist2(s, O)],
+  (s) => [s[0], s[1], s[2]],
+  (s) => [-s[2], dist2(s, O)],
+  (s) => [O, P, Q].map((c) => dist2(s, c)),
+  (s) => [O, P, Q, R].map((c) => dist2(s, c)),
+];
 
-/** E：两个不同的映射 N→N，取第一处取值不同的地方值较小的那个。映射在样本里用前若干项的数组表示。 */
-function pickSequence(xs: number[][]): number[][] {
-  const [f, g] = xs;
-  for (let n = 0; n < Math.min(f.length, g.length); n++) if (f[n] !== g[n]) return f[n] < g[n] ? [f] : [g];
-  return [];
-}
+/** 这条规则分得出这两只吗？ */
+const separates = (rule: (s: Point) => number[], s: Point, t: Point): boolean => {
+  const b = rule(t);
+  return rule(s).some((v, i) => v !== b[i]);
+};
 
 // ---- p3：有限的布尔格里逐条链查上界；无限的给出一条没有上界的链 ----
 
@@ -122,12 +108,8 @@ export const verification: Verification = {
   lesson: 'math.logic-sets.axiom-of-choice',
   notes: {
     p1:
-      '判「写得出」的 B、C、E 各写出一条规则，在随机造的集合上跑，查每次恰好挑出一个元素、挑的是集合里的元素、和列元素的先后无关：' +
-      'B 取绝对值最小的（n 和 −n 都在时取正的；每个非空整数集都有绝对值最小的数，是良序原理），C 取三个实数里中间的，E 取第一处取值不同处值较小的映射（两个映射不同，取值不同的 n 组成非空集合，有最小的）。' +
-      '判「写不出」的 A、D 先看现成的规则坏在哪：A 照 E 的办法要「最小的取值不同处」，f = 0 和 g = 区间 (0,1) 的指示函数取值不同处是 (0,1)，没有最小的数；' +
-      'D 把子集写成 0、1 数列按字典序取最小的，集合 {{n, n+1, …} : n ∈ N} 里每一个后面都有字典序更小的，没有最小的。' +
-      '没有别的规则是力迫法的定理：往任一可数模型里加两组两两不同的科恩实数 (a_n)、(b_n)，X = {a_n}、Y = {b_n}，交换两组（再各自错开有限个下标）的自同构把 {X, Y} 变成自己而交换 X、Y，' +
-      '所以没有不带参数的公式能从 {X, Y} 里定出一个，指示函数 1_X、1_Y 就是 A 的一族；同样的自同构说明从 {a_n : n} 里定不出一个，这是 D 的一族。',
+      '坐标取 −3..3 的 343 个整点，对每一对不同的点拿五条规则各试一遍，看分不分得出两只。' +
+      '另核对：A、C 分不出 (1,0,0) 和 (−1,0,0)，D 分不出 (0,0,1) 和 (0,0,−1)；B 用的就是三个坐标，E 的四个距离的平方能算回坐标（|s|² − |s−P|² = 2x − 1 等），所以对所有实数坐标都分得出。',
     p2:
       '把并集 {1,…,6} 上的全部映射 {1,2,3} → {1,…,6}（6³ = 216 个）逐个列出，数满足 f(1) ∈ A_1、f(2) ∈ A_2、f(3) ∈ A_3 的个数；另用 3·4·2 = 24 核对。' +
       '也核对了值可以重复（f(1) = f(2) 的也算），不要求单射。',
@@ -141,45 +123,19 @@ export const verification: Verification = {
   },
   compute() {
     // p1
-    const rng = makeRng(20261125);
-    for (let t = 0; t < 2000; t++) {
-      const k = 1 + Math.floor(rng() * 8);
-      const s = new Set<number>();
-      while (s.size < k) s.add(Math.floor(rng() * 41) - 20);
-      const xs = [...s];
-      const p = pickInteger(xs);
-      const q = pickInteger(shuffled(xs, rng));
-      if (p.length !== 1 || !xs.includes(p[0]) || q.length !== 1 || q[0] !== p[0]) throw new Error('p1 B 的规则不管用');
+    // 做法一：坐标取 −3..3 的整点，每一对不同的点都拿五条规则试一遍
+    const grid: Point[] = [];
+    for (let x = -3; x <= 3; x++) for (let y = -3; y <= 3; y++) for (let z = -3; z <= 3; z++) grid.push([x, y, z]);
+    const works = SOCK_RULES.map((rule) => grid.every((s, i) => grid.slice(i + 1).every((t) => separates(rule, s, t))));
+    const p1 = trueOptions(works);
+    // 做法二：判「否」的核对解答里的反例；判「是」的看坐标能不能由规则用的几个量算回来，这一条对所有实数坐标成立
+    for (const i of [0, 2]) if (separates(SOCK_RULES[i], [1, 0, 0], [-1, 0, 0])) throw new Error(`p1 第 ${i + 1} 项的反例没起作用`);
+    if (separates(SOCK_RULES[3], [0, 0, 1], [0, 0, -1])) throw new Error('p1 D 的反例没起作用');
+    for (const s of grid) {
+      const [o, p, q, r] = SOCK_RULES[4](s);
+      if ((o - p + 1) / 2 !== s[0] || (o - q + 1) / 2 !== s[1] || (o - r + 1) / 2 !== s[2]) throw new Error('p1 E 的四个距离应能算回坐标');
     }
-    if (pickInteger([-3, 3])[0] !== 3 || pickInteger([-3, 5])[0] !== -3) throw new Error('p1 B 的规则在 ±n 处不对');
-    for (let t = 0; t < 2000; t++) {
-      const xs = [rng() * 20 - 10, rng() * 20 - 10, rng() * 20 - 10];
-      if (new Set(xs).size < 3) continue;
-      const p = pickMiddle(xs);
-      const q = pickMiddle(shuffled(xs, rng));
-      if (p.length !== 1 || q.length !== 1 || p[0] !== q[0]) throw new Error('p1 C 的规则不管用');
-    }
-    for (let t = 0; t < 2000; t++) {
-      const f = Array.from({ length: 30 }, () => Math.floor(rng() * 3));
-      const g = [...f];
-      const at = Math.floor(rng() * 30);
-      g[at] = f[at] + 1 + Math.floor(rng() * 3); // 第一处不同在 at
-      for (let i = at + 1; i < 30; i++) g[i] = Math.floor(rng() * 3);
-      const p = pickSequence([f, g]);
-      const q = pickSequence([g, f]);
-      if (p.length !== 1 || q.length !== 1 || p[0] !== q[0] || p[0] !== f) throw new Error('p1 E 的规则不管用');
-    }
-    // A 的现成规则坏在没有「第一处」：0 和 (0,1) 的指示函数，取值不同处 (0,1) 里每个 x 都有更小的 x/2
-    const indicator = (x: number): number => (x > 0 && x < 1 ? 1 : 0);
-    for (const x of [0.9, 0.5, 1e-3, 1e-9]) if (!(indicator(x) !== 0 && indicator(x / 2) !== 0)) throw new Error('p1 A 的例子没起作用');
-    // D 的现成规则坏在没有「字典序最小」：{n, n+1, …} 的 0、1 数列是 n 个 0 后面全是 1，n 越大字典序越小
-    const lexLess = (a: number[], b: number[]): boolean => {
-      for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] < b[i];
-      return false;
-    };
-    const tail = (n: number): number[] => Array.from({ length: 40 }, (_, i) => (i >= n ? 1 : 0));
-    for (let n = 0; n < 38; n++) if (!lexLess(tail(n + 1), tail(n))) throw new Error('p1 D 的例子没起作用');
-    const p1 = trueOptions([false, true, true, false, true]);
+    if (p1.join() !== '2,5') throw new Error(`p1 两种做法不一致：${p1.join()}`);
 
     // p2
     const sets2 = [

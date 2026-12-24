@@ -92,8 +92,8 @@ export const verification: Verification = {
   lesson: 'math.logic-sets.number-constructions',
   notes: {
     p1:
-      '照 (a,b)~(c,d) ⇔ a+d=b+c（只用加法），对 n = 0..1000 逐个判 (7,12)~(n,9)，恰好一个 n；' +
-      '另用 7−12 = n−9 核对。',
+      '照 (a,b)~(c,d) ⇔ a+d=b+c，对 x = 0..412 逐个判 (412−x, 268+x)~(60,0)，对 y = 0..1000 逐个判 (412, 268+y)~(60,0)，各恰好一个；' +
+      '另用多出的净值 412−268−60 = 84 核对：y 是它，x 是它的一半。',
     p2:
       '照乘法的规定在代表元上算 (2,5)·(4,1) = (ac+bd, ad+bc)，再对 k = 0..1000 逐个判和 (0,k) 等价，恰好一个 k；' +
       '两个因子的代表元在 0..20 里各换一遍，乘积的类不变；另用 (2−5)(4−1) 核对。',
@@ -108,11 +108,14 @@ export const verification: Verification = {
   },
   compute() {
     // p1
-    const p1Hits: number[] = [];
-    for (let n = 0; n <= 1000; n++) if (equiv([7, 12], [n, 9])) p1Hits.push(n);
-    if (p1Hits.length !== 1) throw new Error(`p1 满足条件的 n 有 ${p1Hits.length} 个`);
-    const p1 = p1Hits[0];
-    if (7 - 12 !== p1 - 9) throw new Error('p1 的两种算法不一致');
+    const wrong: number[] = [];
+    for (let x = 0; x <= 412; x++) if (equiv([412 - x, 268 + x], [60, 0])) wrong.push(x);
+    const fix: number[] = [];
+    for (let y = 0; y <= 1000; y++) if (equiv([412, 268 + y], [60, 0])) fix.push(y);
+    if (wrong.length !== 1 || fix.length !== 1) throw new Error(`p1 满足条件的 x 有 ${wrong.length} 个，y 有 ${fix.length} 个`);
+    const p1 = [wrong[0], fix[0]];
+    const surplus = 412 - 268 - 60;
+    if (p1[0] !== surplus / 2 || p1[1] !== surplus) throw new Error('p1 的两种算法不一致');
 
     // p2
     const prod = times([2, 5], [4, 1]);
@@ -182,7 +185,7 @@ export const verification: Verification = {
     const p4 = [count1, count2];
 
     return {
-      p1: { type: 'number', value: p1 },
+      p1: { type: 'tuple', value: p1 },
       p2: { type: 'number', value: p2 },
       p3: { type: 'choice', value: p3 },
       p4: { type: 'tuple', value: p4 },

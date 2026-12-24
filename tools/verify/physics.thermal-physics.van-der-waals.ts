@@ -80,7 +80,7 @@ const gases = [methane, carbonDioxide, argon, made];
 export const verification: Verification = {
   lesson: 'physics.thermal-physics.van-der-waals',
   notes: {
-    p1: 'p_c = a/(27b²) = 0.2303/(27 × (4.31e-5)²) ≈ 4.5917e6 Pa，和摩尔气体常量无关。第二套：只给 p(T, V)，对 V 中心差分得等温线的斜率，二分「斜率的最大值 = 0」（回折刚好消失）的温度，读出那一点的压强；第三套：三次方程 pV³ − (pnb + nRT)V² + an²V − abn³ 在这一点等于 p(V − V_c)³，比较系数。n 取 0.3、1、2.5 mol 压强相同。',
+    p1: '闭式 163.15 − 8a/(27Rb) = 8.5696 K，a/(27b²) = 5.0426 MPa = 49.766 标准大气压。第二套：只给 p(T, V)，对 V 中心差分得等温线的斜率，二分「斜率的最大值 = 0」（回折刚好消失）得氧的临界温度，再读出那一点的压强。再直接看两条等温线：163.15 K 时从 0.01 到 1000 倍临界压强每个压强都只有一个体积，再冷 9.5 K 就有压强对应三个体积。温度比临界温度低 0.1%、1% 时，用等面积法则求出现液体的压强，是临界压强的约 0.996、0.96 倍，写成两位有效数字是 50、48，所以题面说「只比那个温度低一点点」。R 取 8.31 时得 8.49，也在 1.5% 的容差以内；8.6、50 都判对。',
     p2: '用甲烷、二氧化碳、氩和随手取的一种气体（a = 1.7、b = 1.1e-4）。A：V 取 1.5nb、3nb、40nb，T 取 5 个等距的值，p 的二阶差分都是 0、一阶差分不是 0（斜率 nR/(V − nb)），对；B：临界等温线上 V_c 左边 p 大于 p_c、右边小于 p_c（偏离 1%、5%、20%），切线水平可是没有极值，错；C：V = nb(1 + 10^-k)，k = 1…9，T 取 0.3T_c、T_c、3T_c，p 从 k = 2 起一直增大、到 k = 9 时都超过 1e8 p_c，对；D：T = 0.7、0.9、0.99T_c，p = 2p_c 时只有一个体积（和「每一个正的压强」矛盾；0.9T_c 时 p = 0.65p_c 才有三个，0.01p_c 也只有一个），错；E：a 相同、b 加倍，用算法二数值求的临界温度减半，错。选 A、C。',
     p3: '理想气体 nRT/V ≈ 4.98868e6 Pa（另用 N k_B T/V 核对）；范德瓦耳斯 nRT/(V − nb) − an²/V² ≈ 3.99813e6 Pa，另用隐式方程二分解 p、用 −∂F/∂V 中心差分核对。R 取 8.31、8.314 时都写成 4.99e6、4.00e6。',
     p4: 'b = RT_c/(8p_c)，a = 27R²T_c²/(64p_c) = 27b²p_c，得 a ≈ 0.55359、b ≈ 3.04867e-5。第二套：对算法二数值求出的 (T_c, p_c) 用牛顿法反解 (a, b)。R 取 8.31 时 a ≈ 0.5530、b ≈ 3.0470e-5，相对差 1.1e-3、5.4e-4，都在 5e-3 以内。',
@@ -102,10 +102,49 @@ export const verification: Verification = {
       }
     }
 
-    // ---------- p1（Pa）----------
-    const p1 = criticalClosed(methane, 1).p;
-    agree(criticalNumeric(methane, 1).p, p1, 'p1 临界压强', 2e-7);
-    console.log(`  p1：p_c = ${p1.toPrecision(8)} Pa`);
+    // ---------- p1（K）----------
+    const oxygen: Gas = { name: '氧', a: 0.1382, b: 3.186e-5 };
+    const TF = 273.15 - 110;
+    const p1 = TF - criticalClosed(oxygen, 1).T;
+    const p1atm = criticalClosed(oxygen, 1).p / 101_325;
+    agree(criticalNumeric(oxygen, 1).p / 101_325, p1atm, 'p1 临界压强', 1e-6);
+    agree(TF - criticalNumeric(oxygen, 1).T, p1, 'p1 还要再冷多少', 1e-5);
+    {
+      const pc = criticalClosed(oxygen, 1).p;
+      check(
+        [0.01, 0.1, 0.5, 0.8, 0.95, 1, 1.05, 1.2, 1.5, 3, 30, 1000].every((q) => volumes(oxygen, 1, TF, q * pc).length === 1),
+        'p1 −110 °C 时每个压强只有一个体积',
+      );
+      check(
+        [0.97, 0.975, 0.98, 0.985, 0.99, 0.995, 0.997, 0.999].some((q) => volumes(oxygen, 1, TF - 9.5, q * pc).length === 3),
+        'p1 再冷 9.5 K 时有压强对应三个体积',
+      );
+      const r831 = TF - (8 * oxygen.a) / (27 * 8.31 * oxygen.b);
+      check(Math.abs(r831 / p1 - 1) < 1.5e-2 && Math.abs(8.6 / p1 - 1) < 1.5e-2 && Math.abs(50 / p1atm - 1) < 1.5e-2, 'p1 R 取 8.31、照题面取整都在容差以内');
+      // 刚低于临界温度时出现液体的压强：等面积法则（两相的压强、∫p dV 都相等）
+      const Tc = criticalClosed(oxygen, 1).T;
+      const boil = (T: number): number => {
+        const area = (p: number): number => {
+          const v = volumes(oxygen, 1, T, p);
+          const A = v[0];
+          const B = v[v.length - 1];
+          return R * T * Math.log((B - oxygen.b) / (A - oxygen.b)) + oxygen.a / B - oxygen.a / A - p * (B - A);
+        };
+        // 回折的两个极值之间
+        const st = argmax((V) => slope(oxygen, 1, T, V), 1.5 * oxygen.b, 5 * oxygen.b);
+        const vMin = bisect((V) => slope(oxygen, 1, T, V), 1.2 * oxygen.b, st);
+        const vMax = bisect((V) => slope(oxygen, 1, T, V), st, 20 * oxygen.b);
+        const lo = pressure(oxygen, 1, T, vMin);
+        const hi = pressure(oxygen, 1, T, vMax);
+        return bisect(area, Math.max(lo, 0) + 1e-3 * (hi - Math.max(lo, 0)), hi - 1e-3 * (hi - lo));
+      };
+      const near = [0.999, 0.99].map((t) => boil(t * Tc) / pc);
+      agree(near[0], 0.996, 'p1 低 0.1% 时出现液体的压强 ÷ 临界压强', 1e-3);
+      agree(near[1], 0.96, 'p1 低 1% 时出现液体的压强 ÷ 临界压强', 5e-3);
+      check(27 < 0.6 * p1atm, 'p1 27 个标准大气压比临界压强小得多');
+      console.log(`  p1：刚低于临界温度时出现液体的压强是临界压强的 ${near.map((v) => v.toFixed(4)).join('、')} 倍`);
+      console.log(`  p1：T_c = ${(TF - p1).toFixed(3)} K，还差 ${p1.toFixed(3)} K`);
+    }
 
     // ---------- p2 ----------
     // A：V 不变，p 是 T 的一次函数
@@ -222,7 +261,7 @@ export const verification: Verification = {
     }
 
     return {
-      p1: { type: 'number', value: p1 },
+      p1: { type: 'tuple', value: [p1, p1atm] },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'tuple', value: [ideal, vdw] },
       p4: { type: 'tuple', value: [a4, b4] },

@@ -58,8 +58,8 @@ export const verification: Verification = {
   lesson: 'math.probability.classical-probability',
   notes: {
     p1:
-      '两颗骰子写成有序对 (i, j)，i、j 各取 1–6，36 个样本点等可能。逐个数 |i − j| = 2 的：(1,3)(3,1)(2,4)(4,2)(3,5)(5,3)(4,6)(6,4) 共 8 个，' +
-      '概率 8/36 = 2/9；再用无序的写法对照：差为 2 的无序对 {1,3}{2,4}{3,5}{4,6} 各对应 2 个有序对。',
+      '三颗骰子写成有序的 (i, j, k)，6³ = 216 个样本点等可能，逐个数和是 9 的（25 个）、和是 10 的（27 个），相减再除以 216；' +
+      '另照题面的表，列出不分先后的拆法 i ≤ j ≤ k（两个和各 6 种），每种按「都不同 6、恰两个相同 3、都相同 1」加权，得数相同。',
     p2:
       '52 张牌编号 0–51，点数 = ⌊编号/4⌋（13 种），花色 = 编号 mod 4。枚举全部 C(52,5) = 2598960 个 5 元子集（无序、等可能），' +
       '数某一种点数恰好出现 4 次的（每种点数只有 4 张，「有四张点数相同」就是恰有 4 张）。对照 13 × 48 / C(52,5) = 624/2598960 = 1/4165。',
@@ -73,19 +73,34 @@ export const verification: Verification = {
       '再对照 C(12,5) × (6 个人到 5 个月份上的满射个数 = C(6,2)·5! = 1800)。',
   },
   compute() {
-    // p1：两颗骰子点数之差的绝对值是 2
-    let fav1 = 0;
+    // p1：三颗骰子，P(和是 10) − P(和是 9)
+    const ordered = new Map<number, number>();
     let all1 = 0;
     for (let i = 1; i <= 6; i++)
-      for (let j = 1; j <= 6; j++) {
-        all1++;
-        if (Math.abs(i - j) === 2) fav1++;
-      }
-    let unordered = 0;
-    for (let i = 1; i <= 6; i++) for (let j = i + 1; j <= 6; j++) if (j - i === 2) unordered++;
-    if (all1 !== 36 || fav1 !== 2 * unordered) throw new Error(`p1 有序 ${fav1}、无序 ${unordered} 对不上`);
-    const p1 = fav1 / all1;
-    log.push(`p1 = ${fav1}/${all1} = ${frac(fav1, all1)}`);
+      for (let j = 1; j <= 6; j++)
+        for (let k = 1; k <= 6; k++) {
+          all1++;
+          ordered.set(i + j + k, (ordered.get(i + j + k) ?? 0) + 1);
+        }
+    const bySplits = (sum: number): { splits: string[]; weight: number } => {
+      const splits: string[] = [];
+      let weight = 0;
+      for (let i = 1; i <= 6; i++)
+        for (let j = i; j <= 6; j++) {
+          const k = sum - i - j;
+          if (k < j || k > 6) continue;
+          splits.push(`${i}${j}${k}`);
+          weight += [0, 1, 3, 6][new Set([i, j, k]).size];
+        }
+      return { splits, weight };
+    };
+    const s9 = bySplits(9);
+    const s10 = bySplits(10);
+    if (s9.splits.join(' ') !== '126 135 144 225 234 333') throw new Error(`p1 和是 9 的拆法 ${s9.splits.join(' ')}`);
+    if (s10.splits.join(' ') !== '136 145 226 235 244 334') throw new Error(`p1 和是 10 的拆法 ${s10.splits.join(' ')}`);
+    if (all1 !== 216 || ordered.get(9) !== s9.weight || ordered.get(10) !== s10.weight) throw new Error('p1 两种数法不一致');
+    const p1 = (s10.weight - s9.weight) / all1;
+    log.push(`p1 = (${s10.weight} − ${s9.weight})/${all1} = ${frac(s10.weight - s9.weight, all1)}`);
 
     // p2：5 张牌里有四张点数相同
     let fav2 = 0;

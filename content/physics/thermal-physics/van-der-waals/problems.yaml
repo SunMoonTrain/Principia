@@ -1,36 +1,51 @@
 - id: p1
   tier: easy
   statement: |
-    用范德瓦耳斯方程描述甲烷（methane）时，${a=0.2303\,\mathrm{Pa\cdot m^6/mol^2}}$，${b=4.31\times10^{-5}\,\mathrm{m^3/mol}}$。按范德瓦耳斯方程，甲烷的临界压强是多少？结果保留三位有效数字。
+    1845 年，法拉第（Michael Faraday）报告了一次失败。氧气冷到约$-110\,^\circ\mathrm C$，压到 27 个大气压，还是看不到一点液体。是压得还不够，还是冷得还不够？
+
+    用范德瓦耳斯方程算一算。氧的${a=0.1382\,\mathrm{Pa\cdot m^6/mol^2}}$，${b=3.186\times10^{-5}\,\mathrm{m^3/mol}}$。依次求下面两个数，都保留两位有效数字：
+
+    - 他至少还要再冷多少度，才有可能压出液体。按${0\,^\circ\mathrm C=273.15\,\mathrm K}$换算。
+    - 只比那个温度低一点点时，大约要压到几个标准大气压（$101\,325\,\mathrm{Pa}$），才会出现液体。
   answer:
-    type: number
-    value: 0.2303/(27*(4.31e-5)^2)
-    unit: |
-      $\mathrm{Pa}$
-  tolerance: { rel: 5.0e-3 }
+    type: tuple
+    value: [163.15 - 8*0.1382/(27*8.31446261815324*3.186e-5), 0.1382/(27*3.186e-5^2)/101325]
+  tolerance: { rel: 1.5e-2 }
   hints:
     - |
-      临界压强由$a$、$b$怎样决定？回想临界点的定理。
+      一种气体压得成压不成液体，由哪个温度决定？刚好低于那个温度时，液体在等温线的什么地方冒出来？
     - |
-      ${p_{\mathrm c}=\frac a{27b^2}}$。单位是${\frac{\mathrm{Pa\cdot m^6/mol^2}}{\mathrm{m^6/mol^2}}=\mathrm{Pa}}$，代入时不用再换算单位。
+      ${T_{\mathrm c}=\frac{8a}{27Rb}}$。$-110\,^\circ\mathrm C$是$163.15\,\mathrm K$，拿它减去$T_{\mathrm c}$。
+
+      温度刚低于$T_{\mathrm c}$时，出现液体的压强很接近${p_{\mathrm c}=\frac a{27b^2}}$。把它除以$101\,325\,\mathrm{Pa}$。
     - |
-      ${b^2\approx1.858\times10^{-9}\,\mathrm{m^6/mol^2}}$，${27b^2\approx5.016\times10^{-8}\,\mathrm{m^6/mol^2}}$，所以
+      氧的临界温度是
 
       $$
-      p_{\mathrm c}\approx\frac{0.2303}{5.016\times10^{-8}}\,\mathrm{Pa}\approx4.59\times10^6\,\mathrm{Pa} .
+      T_{\mathrm c}\approx\frac{8\times0.1382}{27\times8.314\times3.186\times10^{-5}}\,\mathrm K\approx154.6\,\mathrm K .
       $$
 
-      填$4.59\times10^6$。
+      ${163.15-154.6\approx8.6}$，至少还要再冷约$8.6\,\mathrm K$。
+
+      临界压强是
+
+      $$
+      p_{\mathrm c}=\frac{0.1382}{27\times(3.186\times10^{-5})^2}\,\mathrm{Pa}\approx5.04\times10^6\,\mathrm{Pa} ,
+      $$
+
+      约 50 个标准大气压。依次填 8.6、50。
   solution: |
-    由临界点的定理，
+    由临界点的定理，氧的临界温度是${T_{\mathrm c}=\frac{8a}{27Rb}\approx154.6\,\mathrm K}$。法拉第的$-110\,^\circ\mathrm C$是$163.15\,\mathrm K$，比它高约$8.6\,\mathrm K$。
 
-    $$
-    p_{\mathrm c}=\frac a{27b^2}=\frac{0.2303}{27\times(4.31\times10^{-5})^2}\,\mathrm{Pa}\approx4.59\times10^6\,\mathrm{Pa} ,
-    $$
+    只比$T_{\mathrm c}$低一点点时，液体在临界压强附近出现。${p_{\mathrm c}=\frac a{27b^2}\approx5.04\,\mathrm{MPa}}$，约 50 个标准大气压。
 
-    约$4.59\,\mathrm{MPa}$。实测甲烷的临界压强约$4.60\,\mathrm{MPa}$，几乎一样。
+    所以两样都不够。按这个方程，在$-110\,^\circ\mathrm C$，多大的压强也压不出液体。就算再冷$8.6\,\mathrm K$，27 个大气压也只到一半多一点。冷得更多，需要的压强才会降下来。
 
-    这不奇怪。这组$a$、$b$，本来就是由实测的临界温度、临界压强定出的（第 4 题）。
+    他还试过一次，把氧压到 58.5 个大气压。那次压强倒是够了，可只冷到约$-96\,^\circ\mathrm C$，照样没有液体。
+
+    法拉第自己也疑心，不比$-110\,^\circ\mathrm C$更冷，光靠加压恐怕不行。可是没有人知道还差多少。只差不到九度，人们又等了三十二年，1877 年才第一次看到氧的雾滴。
+
+    这组$a$、$b$是后来由实测的临界温度、临界压强定出的（第 4 题）。所以这样算出的$T_{\mathrm c}$、$p_{\mathrm c}$，和实测几乎一样。
 
 - id: p2
   tier: easy

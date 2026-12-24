@@ -119,8 +119,8 @@ export const verification: Verification = {
   lesson: 'math.logic-sets.composition-inverse',
   notes: {
     p1:
-      '照 (g∘f)(x) = g(f(x))、(f∘g)(x) = f(g(x)) 逐步代入：f(2) = 3、g(3) = 10；g(2) = 5、f(5) = 9。' +
-      '另把两个复合的一般式 (2x−1)² + 1 和 2(x²+1) − 1 在 x = 2 处各算一遍核对，并在 −20..20 上核对一般式和逐步代入处处相同。',
+      '照题面九步正着做，在 −1000..1000 的整数里找得 2 的，恰好两个；另从 2 起逐步往回撤，自乘那一步取正负两个根，得到同样两个数。' +
+      '实数里也只有这两个：前四步合起来是 x/2，得 2 就是 x²/4 = 196。',
     p2:
       '按「f⁻¹(y) 是方程 f(x) = y 的唯一解」求：在 −1000..1000 的整数里找 x³ + 2x = y 的全部解（各恰好一个），' +
       '再用二分法在 [−100, 100] 上求实数解核对。唯一性另核对：f(x₂) − f(x₁) = (x₂ − x₁)(x₁² + x₁x₂ + x₂² + 2)，第二个因子 ≥ 2 > 0，所以 f 严格递增；在 −50..50、步长 0.01 的点上核对递增。',
@@ -136,13 +136,26 @@ export const verification: Verification = {
   },
   compute() {
     // p1
-    const f1 = (x: number): number => 2 * x - 1;
-    const g1 = (x: number): number => x * x + 1;
-    const p1: [number, number] = [g1(f1(2)), f1(g1(2))];
-    for (let x = -20; x <= 20; x++) {
-      if (g1(f1(x)) !== (2 * x - 1) ** 2 + 1) throw new Error(`p1 g∘f 在 x = ${x} 处和一般式不同`);
-      if (f1(g1(x)) !== 2 * (x * x + 1) - 1) throw new Error(`p1 f∘g 在 x = ${x} 处和一般式不同`);
-    }
+    // 做法一：照题面九步正着做，在整数里找得 2 的。负数开不了平方，得 NaN，不会等于 2
+    const lilavati = (x: number): number => {
+      let v = x * 3;
+      v += (v * 3) / 4;
+      v /= 7;
+      v -= v / 3;
+      v *= v;
+      v -= 52;
+      v = Math.sqrt(v);
+      v += 8;
+      return v / 10;
+    };
+    const hits: number[] = [];
+    for (let x = -1000; x <= 1000; x++) if (Math.abs(lilavati(x) - 2) < 1e-9) hits.push(x);
+    if (hits.length !== 2) throw new Error(`p1 得 2 的整数有 ${hits.length} 个`);
+    // 做法二：从 2 往回撤，自乘那一步有两种可能
+    const square = (2 * 10 - 8) ** 2 + 52;
+    const back = [Math.sqrt(square), -Math.sqrt(square)].map((v) => (((v * 3) / 2) * 7 * 4) / 7 / 3);
+    if (Math.abs(back[0] - Math.max(...hits)) > 1e-9 || Math.abs(back[1] - Math.min(...hits)) > 1e-9) throw new Error('p1 两种算法不一致');
+    const p1: [number, number] = [hits.length, Math.min(...hits)];
 
     // p2
     const targets = [33, -72];

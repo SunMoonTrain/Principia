@@ -20,47 +20,60 @@ function airyAmp(D: number, lambda: number, s: number): number {
 }
 /** 第一个暗环的 sinθ（二分）。 */
 const firstDark = (D: number, lambda: number) => bisect((s) => airyAmp(D, lambda, s), (1.0 * lambda) / D, (1.4 * lambda) / D);
-const ARCSEC = Math.PI / 180 / 3600;
+/** 只露出 εD/2 < |r| < D/2 这一圈时，sinθ = s 方向上的振幅（相对于整个圆孔的正前方）。大圆减小圆。 */
+const ringAmp = (D: number, eps: number, lambda: number, s: number) =>
+  airyAmp(D, lambda, s) - eps * eps * airyAmp(eps * D, lambda, s);
 
 export const verification: Verification = {
   lesson: 'physics.optics.resolving-power',
   notes: {
-    p1: 'θ_min = 1.22λ/D 换成角秒；和细条积分核对：二分出第一个暗环 sinθ₁ = 1.2197λ/D，相对差 2.7×10⁻⁴（三位有效数字内）。',
-    p2: '逐条用例子（细条积分）：A D = 10、20 cm 时第一个暗环 3.05×10⁻⁶、1.53×10⁻⁶（λ = 500 nm），减半（对）；B 650 nm 的暗环比 450 nm 的大（错）；C d_min = 0.61λ/(n sin u) 只含物镜一侧的量，和目镜无关（错）；D 两颗星相距 0.3 个最小分辨角，合起来的光强在两者之间只有一个极大（对）；E u 不变、n 由 1 变 1.5，d_min 乘 2/3（对）。',
+    p1: 'D = 1.22λL/d（L = 382 km，d = 10 cm）；和细条积分核对：对口径二分，使第一个暗环的 sinθ₁ 等于 d/L，差万分之三。',
+    p2: '逐条用细条积分（D = 1，λ = 1）：A 口径减半，第一个暗环的角度加倍（对）；B 分别遮掉中间 0.2、0.5、0.74 倍直径，第一个暗环的系数由 1.2197 变成 1.167、1.001、0.877（对）；C 口径减半，中心的振幅剩 1/4，光强剩 1/16（错）；D 亮度乘 100，暗环的位置不变（错）；E 宽 40 个单位的均匀圆面，把各点的艾里斑光强加起来（一维截面），口径减半，光强降到一半处的宽度几乎不变（错）。',
     p3: '距离 = 1.20 m/(1.22λ/D)；和细条积分核对：1.20 m/sinθ₁。',
-    p4: '按题给的 d_min = 0.61λ/(n sin u)；和细条积分核对：0.61 换成 sinθ₁·D/(2λ) = 0.6098。',
+    p4: '两种办法：0.61λ/NA = 196 nm，2256/k 不小于它的最大 k；细条积分得第一个暗环的系数，从 k = 1 起逐组比较，到第一个分不开的为止。换成一半波长的系数 0.5 会得 14 组，解答里说了只是估算。',
   },
   compute() {
     // 系数本身
     const coef = firstDark(1, 1) / 1;
     check(Math.abs(coef - 1.21967) < 1e-4, '第一个暗环的系数 1.2197');
 
-    // p1（角秒）
-    const D1 = 0.2;
-    const lam1 = 500e-9;
-    const formula1 = (1.22 * lam1) / D1 / ARCSEC;
-    const p1 = agree(Math.asin(firstDark(D1, lam1)) / ARCSEC, formula1, 'p1 最小分辨角（角秒）', 5e-4);
+    // p1（m）
+    const L1 = 382e3;
+    const d1 = 0.1;
+    const lam1 = 550e-9;
+    const formula1 = (1.22 * lam1 * L1) / d1;
+    // 镜子越大，第一个暗环越小；二分出暗环正好等于两点张角的口径
+    const D1 = bisect((D) => firstDark(D, lam1) - Math.sin(Math.atan(d1 / L1)), 1, 6);
+    const p1 = agree(D1, formula1, 'p1 镜子的直径', 5e-4);
 
     // p2
-    const tA1 = firstDark(0.1, 500e-9);
-    const tA2 = firstDark(0.2, 500e-9);
-    const optA = Math.abs(tA2 / tA1 - 0.5) < 1e-9;
-    const optB = firstDark(0.1, 650e-9) < firstDark(0.1, 450e-9);
-    const optC = false; // d_min 的式子里没有目镜的量（见 notes）
-    // D：两颗星相距 0.3·θ₁，沿连线看合起来的光强（两个艾里斑光强相加），在两者之间数极大
     const th1 = firstDark(1, 1);
-    const sep = 0.3 * th1;
-    const total = (s: number) => airyAmp(1, 1, s - sep / 2) ** 2 + airyAmp(1, 1, s + sep / 2) ** 2;
-    let peaks = 0;
-    const n = 200;
-    for (let j = 1; j < n; j++) {
-      const s = -sep + (2 * sep * j) / n;
-      const h = (2 * sep) / n;
-      if (total(s) > total(s - h) && total(s) > total(s + h)) peaks++;
-    }
-    const optD = peaks === 1;
-    const dmin = (lam: number, nn: number, u: number) => (0.61 * lam) / (nn * Math.sin(u));
-    const optE = Math.abs(dmin(500e-9, 1.5, 1) / dmin(500e-9, 1, 1) - 2 / 3) < 1e-12;
+    const optA = firstDark(0.5, 1) > th1;
+    // B：遮住中间，第一个暗环往里缩
+    const ringDark = (eps: number) => {
+      let s = 0.3;
+      while (ringAmp(1, eps, 1, s) > 0) s += 0.001;
+      return bisect((x) => ringAmp(1, eps, 1, x), s - 0.001, s);
+    };
+    const optB = [0.2, 0.5, 0.74].every((e) => ringDark(e) < th1);
+    check(Math.abs(ringDark(0.5) - 1.0) < 0.005, 'B：遮掉一半直径，系数约 1.00');
+    // C：中心处各处同相，振幅是露出部分的面积
+    const area = (D: number) => integrate((x) => 2 * Math.sqrt(Math.max(0, (D * D) / 4 - x * x)), -D / 2, D / 2, 200, 16);
+    const ratioC = (area(0.5) / area(1)) ** 2;
+    check(Math.abs(ratioC - 1 / 16) < 1e-6, 'C：光强变成 1/16');
+    const optC = Math.abs(ratioC - 0.25) < 0.01;
+    // D：亮度乘 100，暗环位置不变
+    const bright = bisect((s) => 10 * airyAmp(1, 1, s), 1.0, 1.4);
+    const optD = bright > th1 + 1e-9;
+    // E：40 个单位宽的面光源（各点不相干），看半高处的宽度
+    const halfWidth = (D: number) => {
+      const I = (x: number) => integrate((u) => airyAmp(D, 1, x - u) ** 2, -20, 20, 40, 8);
+      const top = I(0);
+      return bisect((x) => I(x) - top / 2, 10, 30);
+    };
+    const wide = halfWidth(0.5) / halfWidth(1);
+    check(Math.abs(wide - 1) < 0.02, 'E：木星的圆面几乎不变');
+    const optE = wide > 1.5;
     const p2 = chosen([optA, optB, optC, optD, optE]);
 
     // p3（km）
@@ -69,11 +82,13 @@ export const verification: Verification = {
     const formula3 = 1.2 / ((1.22 * lam3) / D3) / 1e3;
     const p3 = agree(1.2 / firstDark(D3, lam3) / 1e3, formula3, 'p3 能分辨的最远距离', 5e-4);
 
-    // p4（nm）
-    const n4 = 1.52;
-    const u4 = (64 * Math.PI) / 180;
-    const formula4 = (0.61 * 450) / (n4 * Math.sin(u4));
-    const p4 = agree(((th1 / 2) * 450) / (n4 * Math.sin(u4)), formula4, 'p4 能分辨的最小距离', 5e-4);
+    // p4（第几组）
+    const NA = 1.4;
+    const lam4 = 450;
+    const formula4 = Math.floor(2256 / ((0.61 * lam4) / NA));
+    let k = 1;
+    while (2256 / (k + 1) >= ((th1 / 2) * lam4) / NA) k++;
+    const p4 = agree(k, formula4, 'p4 最多看得清第几组', 1e-12);
 
     return {
       p1: { type: 'number', value: p1 },

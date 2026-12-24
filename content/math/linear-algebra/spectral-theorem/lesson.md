@@ -215,5 +215,5 @@ $$
 
 - 「:term[对称矩阵]{id="math.linear-algebra.symmetric-matrix"}的任意两个:term[特征向量]{id="math.linear-algebra.eigenvector"}都:term[正交]{id="math.linear-algebra.orthogonal"}。」属于不同:term[特征值]{id="math.linear-algebra.eigenvalue"}的才一定正交。例 2 里$(1,-1,0)$、$(1,0,-1)$都属于 1，就不正交，要另取。
 - 「能:term[对角化]{id="math.linear-algebra.diagonalization"}的实矩阵，都能用:term[正交矩阵]{id="math.linear-algebra.orthogonal-matrix"}对角化。」能用正交矩阵对角化的只有对称矩阵。开头第二个规则的矩阵能对角化，特征向量是$(1,-2)$、$(1,1)$和它们的倍数，这两个方向不正交。
-- 「只要矩阵对称，特征值就是实数，复矩阵也一样。」定理的条件是实对称，元素是复数的对称矩阵不在内。第 7 题有一个特征值不是实数的例子。
+- 「只要矩阵对称，特征值就是实数，复矩阵也一样。」定理的条件是实对称，元素是复数的对称矩阵不在内。$\begin{pmatrix}0&i\\i&0\end{pmatrix}$等于自己的:term[转置]{id="math.linear-algebra.transpose"}，特征值却是$\pm i$。复矩阵该换成什么条件，见[复内积空间、厄米矩阵与酉矩阵](lesson:math.linear-algebra.hermitian-unitary)。
 - 「:term[谱定理]{id="math.linear-algebra.spectral-theorem"}里的$Q$是唯一的。」各列可以换号，也可以连同$D$的主对角元一起换次序。重复特征值的:term[特征空间]{id="math.linear-algebra.eigenspace"}里，正交规范基也能任意换。唯一的是:term[谱分解]{id="math.linear-algebra.spectral-decomposition"}里每个特征值对应的那部分。

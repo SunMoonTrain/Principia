@@ -89,7 +89,7 @@ $$
 
 :term[时间常数]{id="physics.electromagnetism.time-constant"}却不一样，分别是$\frac LR$和[$RC$](lesson:physics.electromagnetism.rc-circuits#def-time-constant)。把:term[电阻]{id="physics.electromagnetism.resistance"}换大，RC 电路变慢，RL 电路反而变快。
 
-两种电路还有几处正好相反。哪个量不能突变，刚接通和很久以后电容器、线圈各像什么，能量储存在哪里，见第 7 题。
+两种电路还有几处正好相反。不能突变的，一个是电荷，一个是电流。刚接通时，不带电的电容器像导线，线圈像断开的开关。很久以后，两者对调。
 
 ## 几何图像
 

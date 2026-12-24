@@ -1,6 +1,5 @@
 // 独立验算 math.calculus-of-variations.second-variation 的 p1–p4（简单题、中等题）。
-// 第二变分按讲解的定义取 δ²J = Φ″(0)，Φ(ε) = J[y + εη]。一是直接把 Φ(ε) 积分出来、对 ε 数值求二阶导数；
-// 二是按 ∫(F_yy η² + 2F_yy′ ηη′ + F_y′y′ η′²) 的式子算，三个二阶偏导数都数值地求。勒让德条件的选择题在网格上数值求 F_y′y′，
+// 数值题一是把泛函离散或数值积分、二分它变号的地方，二是由 F 数值求二阶偏导数或用另一种离散。勒让德条件的选择题在网格上数值求 F_y′y′，
 // 判为不满足的选项再从一个 F_y′y′ < 0 的点数值地积分出一条极值曲线，确认反例真的在某条极值曲线上。
 // 单独运行：npx tsx tools/verify/math.calculus-of-variations.second-variation.ts
 
@@ -21,9 +20,6 @@ import {
 
 type Fn = (x: number) => number;
 
-/** J[y] = ∫_a^b F(x, y, y′)，y′ 数值地求。 */
-const functional = (F: Integrand, a: number, b: number) => (y: Fn): number => integrate((x) => F(x, y(x), derivative(y, x)), a, b, 64);
-
 /** 二阶偏导数：F 对第 i、j 个变量（0 = x，1 = y，2 = p）。 */
 function partial2(F: Integrand, i: number, j: number, v: [number, number, number], h = 1e-3): number {
   const at = (di: number, dj: number): number => {
@@ -35,32 +31,57 @@ function partial2(F: Integrand, i: number, j: number, v: [number, number, number
   return (at(h, h) - at(h, -h) - at(-h, h) + at(-h, -h)) / (4 * h * h);
 }
 
-/** 第二变分的两种算法：Φ″(0) 数值求；按二阶偏导数的式子积分。返回 [前者, 后者]。 */
-function secondVariation(F: Integrand, a: number, b: number, y: Fn, eta: Fn): [number, number] {
-  const J = functional(F, a, b);
-  const phi = (e: number): number => J((x) => y(x) + e * eta(x));
-  const direct = secondDerivative(phi, 0, 2e-2);
-  const viaPartials = integrate((x) => {
-    const v: [number, number, number] = [x, y(x), derivative(y, x)];
-    const e = eta(x);
-    const ep = derivative(eta, x);
-    return partial2(F, 1, 1, v) * e * e + 2 * partial2(F, 1, 2, v) * e * ep + partial2(F, 2, 2, v) * ep * ep;
-  }, a, b, 64);
-  return [direct, viaPartials];
-}
-
 export const verification: Verification = {
   lesson: 'math.calculus-of-variations.second-variation',
   notes: {
-    p1: '一是把 Φ(ε) = J[εη] 积分出来，对 ε 数值求二阶导数；二是按 ∫(F_yy η² + 2F_yy′ηη′ + F_y′y′η′²) 积分，偏导数数值地求。两者核对；和 2·⅓ + 4·1/30 = 4/5 核对。',
+    p1: '总价是 y 的二次式。一是把 J 离散成节点值的二次型，对路长 1、3、3.3、6、20、80 消元看它是不是正定：老规矩在 3 还是正定、3.3 就不是，添了新规矩处处正定，所以前三个选项都不对；二是由 F 的二阶偏导数数值求 P、Q，得 P = 2、Q ≡ 0，再对几条不低于 0 的路数值积分，总价等于 ∫y′²，都是正的。两者核对。',
     p2: '在 x、y、p ∈ [−2, 2] 的网格上数值求 F_y′y′：A、B、E 处处 ≥ 0；C 处处是 −6，D 在 p < 0 时为负。C、D 再从 F_y′y′ < 0 的点出发按数值的欧拉-拉格朗日方程积分一小段，确认那里真有一条极值曲线（C 是抛物线 y″ = −1/6，D 是斜率为负的直线），勒让德条件在它上面不成立。',
-    p3: '对给定的 b 数值积分 ∫(η′² − 4η²)（J 是二次的，J[εη] = ε² 乘它），二分求变号的 b；和 π/2 核对。',
-    p4: '同 p1 的两种算法（Φ(ε) = ∫e^{1 + επcosπx}dx 数值求二阶导数；F_y′y′ 数值求后积分）；和 eπ²/2 核对。',
+    p3: '一是对给定的 ω 数值积分 J[x(1 − x)]（导数数值求），二分变号的 ω，换算成每分钟的转数；二是把绳子离散成 η 的折线（400 段），用离散的和求变号的 ω，400、800 段外推。两者核对；和 6000/π 核对。另核对 sin πx 给出的约 1897 转。',
+    p4: '一是数值求 W″，二分它的两个零点；二是不求导：比较「匀速 v」和「一半时间 v + δ、一半时间 v − δ」（δ = 10⁻²）的耗能，找相等的两个 v，减去 δ² 引起的偏差。两者核对；和 2、3 核对。',
   },
   compute() {
-    // p1
-    const [d1, f1] = secondVariation((_x, y, p) => p * p + 2 * y * y, 0, 1, () => 0, (x) => x * (1 - x));
-    const p1 = agree(agree(d1, f1, 'p1 两种算法', 1e-6), 4 / 5, 'p1 δ²J');
+    // p1：老规矩 F = y′² − y²，新规矩 F = y′² − y² − 2x y y′，两端为零
+    const oldRule: Integrand = (_x, y, p) => p * p - y * y;
+    const newRule: Integrand = (x, y, p) => p * p - y * y - 2 * x * y * p;
+    // 离散：J = Σ h F(中点, 平均, 差商)，三对角的二次型；沿对角线消元，主元全为正就是正定（没有一条路的总价是负的）
+    const neverPays = (F: Integrand, b: number): boolean => {
+      const N = Math.max(200, 40 * Math.ceil(b));
+      const h = b / N;
+      const seg = (i: number, u: number, v: number): number => h * F((i + 0.5) * h, (u + v) / 2, (v - u) / h);
+      let pivot = 0;
+      let prevOff = 0;
+      for (let i = 1; i < N; i++) {
+        const diag = seg(i - 1, 0, 1) + seg(i, 1, 0);
+        const off = (seg(i, 1, 1) - seg(i, 1, 0) - seg(i, 0, 1)) / 2;
+        pivot = i === 1 ? diag : diag - (prevOff * prevOff) / pivot;
+        if (pivot <= 0) return false;
+        prevOff = off;
+      }
+      return true;
+    };
+    if (!neverPays(oldRule, 3) || neverPays(oldRule, 3.3)) throw new Error('p1 老规矩的界不在 π');
+    const byForm = [
+      [1, 3].some((b) => !neverPays(newRule, b)),
+      !neverPays(newRule, 3.3),
+      neverPays(newRule, 3.3) && [6, 20, 80].some((b) => !neverPays(newRule, b)),
+      [1, 3, 3.3, 6, 20, 80].every((b) => neverPays(newRule, b)),
+    ];
+    const Pnew = [0.3, 1.7, 5].map((x) => partial2(newRule, 2, 2, [x, 0, 0]));
+    const Qnew = [0.3, 1.7, 5].map((x) => partial2(newRule, 1, 1, [x, 0, 0]) - derivative((t) => partial2(newRule, 1, 2, [t, 0, 0]), x));
+    const zeroQ = Pnew.every((v) => Math.abs(v - 2) < 1e-6) && Qnew.every((v) => Math.abs(v) < 1e-6);
+    const roads = [1, 3.3, 8].flatMap((b): [Fn, number][] => [
+      [(x) => x * (b - x), b],
+      [(x) => x ** 3 * (b - x) ** 2, b],
+      [(x) => Math.sin((Math.PI * x) / b), b],
+    ]);
+    const dearer = roads.every(([y, b]) => {
+      const total = integrate((x) => newRule(x, y(x), derivative(y, x)), 0, b, 64);
+      const climb = integrate((x) => derivative(y, x) ** 2, 0, b, 64);
+      return total > 0 && Math.abs(total - climb) < 1e-6 * climb;
+    });
+    if (byForm[3] !== (zeroQ && dearer)) throw new Error('p1 两种算法不一致');
+    if (Math.abs(oldRule(2, 1, 2) - 3) > 1e-12 || Math.abs(newRule(2, 1, 2) + 5) > 1e-12) throw new Error('p1 题面里的净付 3 元、倒赚 5 元');
+    const p1 = chosen(byForm);
 
     // p2
     const options: Integrand[] = [
@@ -89,20 +110,41 @@ export const verification: Verification = {
       }),
     );
 
-    // p3
-    const q = (b: number): number =>
-      integrate((x) => (Math.PI / b) ** 2 * Math.cos((Math.PI * x) / b) ** 2 - 4 * Math.sin((Math.PI * x) / b) ** 2, 0, b, 64);
-    const p3 = agree(bisect(q, 0.5, 3), Math.PI / 2, 'p3 临界的 b');
+    // p3：J = ∫(20y′² − 0.005ω²y²)
+    const JRope = (eta: Fn) => (w: number): number => integrate((x) => 20 * derivative(eta, x) ** 2 - 0.005 * w * w * eta(x) ** 2, 0, 1, 64);
+    const parabola: Fn = (x) => x * (1 - x);
+    const rpm = (w: number): number => (w * 60) / (2 * Math.PI);
+    const w3 = bisect(JRope(parabola), 50, 500);
+    const polygon = (N: number): number => {
+      let a = 0;
+      let b = 0;
+      for (let i = 0; i < N; i++) {
+        const [u, v] = [parabola(i / N), parabola((i + 1) / N)];
+        a += (v - u) ** 2 * N;
+        b += (u * u + u * v + v * v) / 3 / N;
+      }
+      return Math.sqrt((20 * a) / (0.005 * b));
+    };
+    const p3 = agree(agree(rpm(w3), rpm((4 * polygon(800) - polygon(400)) / 3), 'p3 两种算法', 1e-6), 6000 / Math.PI, 'p3 转速', 1e-6);
+    if (Math.abs(rpm(bisect(JRope((x) => Math.sin(Math.PI * x)), 50, 500)) - 1897) > 1) throw new Error('p3 sin πx 的转速不是约 1897');
 
     // p4
-    const [d4, f4] = secondVariation((_x, _y, p) => Math.exp(p), 0, 1, (x) => x, (x) => Math.sin(Math.PI * x));
-    const p4 = agree(agree(d4, f4, 'p4 两种算法', 1e-6), (Math.E * Math.PI * Math.PI) / 2, 'p4 δ²J');
+    const W = (v: number): number => 0.1 * v ** 4 - v ** 3 + 3.6 * v * v - 0.5 * v + 1.5;
+    const Wpp = (v: number): number => secondDerivative(W, v, 1e-2);
+    const zeros = [bisect(Wpp, 1, 2.5), bisect(Wpp, 2.5, 4)];
+    const mixGain = (v: number, d: number): number => (W(v + d) + W(v - d)) / 2 - W(v);
+    const mixed = [0, 1].map((i) => {
+      const at = (d: number): number => (i === 0 ? bisect((v) => mixGain(v, d), 1, 2.5) : bisect((v) => mixGain(v, d), 2.5, 4));
+      return (4 * at(1e-2) - at(2e-2)) / 3;
+    });
+    const p4 = zeros.map((z, i) => agree(agree(z, mixed[i], 'p4 两种算法', 1e-6), 2 + i, 'p4 速率', 1e-6));
+    if (!(mixGain(2.5, 0.5) < 0 && Math.abs(W(2.5) - 11.03) < 0.005 && Math.abs((W(1.5) + W(3.5)) / 2 - 10.98) < 0.006)) throw new Error('p4 解答里的数');
 
     return {
-      p1: { type: 'number', value: p1 },
+      p1: { type: 'choice', value: p1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: p3 },
-      p4: { type: 'number', value: p4 },
+      p4: { type: 'tuple', value: p4 },
     };
   },
 };

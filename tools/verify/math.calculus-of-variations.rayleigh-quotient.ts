@@ -1,5 +1,5 @@
 // 独立验算 math.calculus-of-variations.rayleigh-quotient 的 p1–p4（简单题、中等题）。
-// 瑞利商一是数值积分（导数数值求），二是多项式精确积分或积分的封闭形式；关于特征值的说法，
+// 瑞利商一是数值积分，二是积分的封闭形式；关于特征值的说法，
 // 用差分把 −d²/dx² 离散成三对角矩阵，数值求最小的两个特征值和特征向量来核对。矩阵的题一是反幂法，二是特征多项式二分。
 // 单独运行：npx tsx tools/verify/math.calculus-of-variations.rayleigh-quotient.ts
 
@@ -10,10 +10,8 @@ import {
   bisect,
   chosen,
   derivative,
+  goldenMin,
   integrate,
-  polyDer,
-  polyInt01,
-  polyMul,
   secondDerivative,
   solveTridiagonal,
   type Mat,
@@ -55,17 +53,32 @@ function lowestTwo(N: number, p: Fn = () => 1): { l1: number; l2: number; v1: Ve
 export const verification: Verification = {
   lesson: 'math.calculus-of-variations.rayleigh-quotient',
   notes: {
-    p1: '一是数值积分 ∫y′²、∫y²（y′ 数值求）；二是把 y = x(1 − x)² 当多项式精确地平方、求导、积分（2/15 和 1/105）。两者核对；和 14 核对。',
+    p1: '一是用差分把 [0, L] 上的 −y″ 离散，反幂法求最小的特征值（L = 0.9 和 0.3，N = 200、400 外推），由 2 千克按比例算；二是由 π²/L²。两者核对；和 54 核对。',
     p2: 'A：任取一个两端为零的函数比较 R[y] 和 R[−2y]；B：在几个点上数值求 −y″ − 25π²y 为零，并数值积分 R；C：−y″/y 在几个点上不是常数；D：数值积分得 R = 10.5 > π²；E：差分离散后最小的两个特征值分开（约 π² 和 4π²），R 取到 π² 的只有第一个特征向量的倍数。',
-    p3: '一是数值积分 ∫(1 + x)π²cos²πx / ∫sin²πx；二是封闭形式（∫(1 + x)cos²πx = 3/4）得 3π²/2。两者核对；另用差分算出真正的最小特征值约 14.34，确认 3π²/2 确实是上界。',
+    p3: '一是对每个 n 数值积分瑞利商（用对称性化成 s = |2x − 1| 从 0 到 1 的积分，n = 3 时另直接在 [0, 1] 上积分核对），黄金分割求最小；二是对封闭形式 2(n + 1)(2n + 1)/(2n − 1) 求最小。两者核对；开平方和 √2 + √3 核对，n 和 1.72474 核对。',
     p4: '一是对 4I − A 做幂法，得到 A 最小的特征值；二是二分特征多项式 (2 − λ)³ − 2(2 − λ) 在 [0, 1] 上的根。两者核对；和 2 − √2 核对。',
   },
   compute() {
-    // p1
-    const y1: Fn = (x) => x * (1 - x) ** 2;
-    const poly1 = polyMul([0, 1], polyMul([1, -1], [1, -1]));
-    const exact1 = polyInt01(polyMul(polyDer(poly1), polyDer(poly1))) / polyInt01(polyMul(poly1, poly1));
-    const p1 = agree(agree(rayleigh(y1), exact1, 'p1 两种算法', 1e-6), 14, 'p1 瑞利商');
+    // p1：长 L 的区间上的最小特征值 = [0, 1] 上的除以 L²；这里直接用步长 L/N 的差分
+    const lowestOn = (L: number): number => {
+      const at = (N: number): number => {
+        const h = L / N;
+        const n = N - 1;
+        const [lo, di, up] = [new Array<number>(n).fill(-1 / (h * h)), new Array<number>(n).fill(2 / (h * h)), new Array<number>(n).fill(-1 / (h * h))];
+        let v: Vec = Array.from({ length: n }, (_, i) => 1 + 0.3 * Math.sin(i));
+        let mu = 0;
+        for (let it = 0; it < 60; it++) {
+          const w = solveTridiagonal(lo, di, up, v);
+          mu = v.reduce((s, x, i) => s + x * w[i], 0) / v.reduce((s, x) => s + x * x, 0);
+          const len = Math.sqrt(w.reduce((s, x) => s + x * x, 0));
+          v = w.map((x) => x / len);
+        }
+        return 1 / mu;
+      };
+      return (4 * at(400) - at(200)) / 3;
+    };
+    const K = 2 / lowestOn(0.9);
+    const p1 = agree(agree(3 * K * lowestOn(0.3), (3 * 2 * (Math.PI / 0.3) ** 2) / (Math.PI / 0.9) ** 2, 'p1 两种算法', 1e-6), 54, 'p1 千克');
 
     // p2
     const some: Fn = (x) => Math.sin(Math.PI * x) + 0.4 * x * (1 - x) * (x - 0.3);
@@ -85,11 +98,17 @@ export const verification: Verification = {
     const E2 = Math.abs(l1 - Math.PI ** 2) < 1e-3 && l2 - l1 > 20 && Math.abs(cos - 1) < 1e-9;
     const p2 = chosen([A2, B2, C2, D2, E2]);
 
-    // p3
-    const R3 = rayleigh((x) => Math.sin(Math.PI * x), (x) => 1 + x);
-    const p3 = agree(R3, (3 * Math.PI ** 2) / 2, 'p3 瑞利商', 1e-6);
-    const true3 = lowestTwo(400, (x) => 1 + x).l1;
-    if (!(true3 < p3 && Math.abs(true3 - 14.34) < 0.01)) throw new Error(`p3 真正的最小特征值 ${true3} 不在预期范围`);
+    // p3：y = 1 − |2x − 1|^n，用对称性化成 s = |2x − 1| 的积分
+    const Rn = (n: number): number => {
+      // s^{2n−2} 在 0 处有奇性（n < 1.5 时），换元 s = u⁴ 磨平
+      const int = (f: (s: number) => number): number => integrate((u) => f(u ** 4) * 4 * u ** 3, 0, 1, 32);
+      return int((s) => 4 * n * n * s ** (2 * n - 2)) / int((s) => (1 - s ** n) ** 2);
+    };
+    const closed = (n: number): number => (2 * (n + 1) * (2 * n + 1)) / (2 * n - 1);
+    const [n1, n2] = [goldenMin(Rn, 1.01, 5), goldenMin(closed, 1.01, 5)];
+    if (Math.abs(n1 - 1.72474) > 1e-4 || Math.abs(n2 - 1.72474) > 1e-4) throw new Error('p3 最好的 n 不是 1.72474');
+    if (Math.abs(rayleigh((x) => 1 - Math.abs(2 * x - 1) ** 3) - closed(3)) > 1e-6) throw new Error('p3 封闭形式在 n = 3 处不对');
+    const p3 = agree(agree(Math.sqrt(Rn(n1)), Math.sqrt(closed(n2)), 'p3 两种算法', 1e-8), Math.SQRT2 + Math.sqrt(3), 'p3 上界', 1e-8);
 
     // p4
     const A: Mat = [

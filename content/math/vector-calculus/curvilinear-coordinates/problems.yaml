@@ -25,44 +25,78 @@
 - id: p2
   tier: easy
   statement: |
-    ${\vb F=r^2\uv r}$。求${\divg\vb F}$在${r=3}$处的值。
+    动画里有一颗水球，球面上贴着一层厚薄不变的水。水从北极附近冒出来，沿着经线往南流，到南极附近流走。同一条纬线上，处处一样快。
+
+    动画师给每条纬线定的流速都一样，看着总不对劲。水几乎压不动，路上哪里都不该凭空多水，也不该凭空少水。
+
+    赤道上的水每秒流 1 米，北纬 80 度处的水该每秒流多少米？（保留一位小数）
   answer:
     type: number
-    value: 12
+    value: 1/sin(pi/18)
+    unit: |
+      米
+  tolerance: { abs: 0.05 }
   hints:
     - |
-      只有径向分量不为零，${F_r=r^2}$。球坐标的散度公式只剩一项。
+      哪里都不多水、不少水，就是流速场的散度处处是零。水只沿$\uv\theta$的方向流，球坐标的散度公式剩下哪一项？
     - |
-      剩下的一项是$\frac1{r^2}\pdv{}r(r^2F_r)$。这里${r^2F_r=r^4}$，对$r$求导得$4r^3$。
+      剩下的是$\frac1{r\sin\theta}\pdv{}\theta(\sin\theta\,F_\theta)$。它处处是零，$\sin\theta\,F_\theta$沿着经线就不变。$\theta$是从北极量起的。
     - |
-      除以$r^2$得$4r$。${r=3}$时，${\divg\vb F=12}$。
-  solution: |
-    ${\divg\vb F=\frac1{r^2}\pdv{}r(r^4)=4r}$，${r=3}$时是$12$。
+      赤道上${\theta=90^\circ}$，${\sin\theta\,F_\theta=1}$。北纬 80 度处${\theta=10^\circ}$，${\sin\theta\approx0.174}$。
 
-    用乘积法则（product rule）核对。${\vb F=r\vb r}$，所以${\divg(r\vb r)=r\,\divg\vb r+\nabla r\cdot\vb r=3r+r=4r}$。
+      所以${F_\theta=\frac1{\sin10^\circ}\approx5.76}$，填$5.8$。
+  solution: |
+    水只有$\uv\theta$方向的分量，散度是
+
+    $$
+    \frac1{r\sin\theta}\pdv{}\theta(\sin\theta\,F_\theta) .
+    $$
+
+    它处处是零，所以$\sin\theta\,F_\theta$沿着经线不变。赤道上它是$1$。北纬 80 度处${\theta=10^\circ}$，流速是${\frac1{\sin10^\circ}\approx5.8}$，每秒 5.8 米。
+
+    拿一瓣橘子看就明白了。两条经线夹着的一条，赤道上最宽，往两头越收越窄。北纬 80 度处的宽度只有赤道的六分之一左右，同样多的水要流过去，就得有将近 6 倍快。
+
+    所以整颗水球上，赤道的水反倒最慢，越靠近两极越快。
+
+    动画师的水处处一样快，散度是$\frac{\cos\theta}{r\sin\theta}$乘流速。它在北半球是正的，水一路凭空冒出来。过了赤道是负的，水又一路凭空不见。
+
+    算出$1.0$的话，是把纬度当成了$\theta$。
 
 - id: p3
   tier: medium
   statement: |
-    柱坐标下${\vb F=s^2\uv\varphi}$。求${\curl\vb F}$沿$\uv z$的分量，在${s=2}$处取值。
+    许多台风，风眼外面的风速大致和$\sqrt s$成反比，$s$是到台风中心的距离。把它理想化，写成${\vb v=\frac k{\sqrt s}\,\uv\varphi}$，${k>0}$。
+
+    设想在风里放一个很轻的硬十字架，平放着，随风漂。它自己转动的角速度，是当地旋度竖直分量的一半，见[散度与旋度](lesson:math.vector-calculus.curl-divergence#def-curl)。
+
+    风在靠近中心的一侧快，在外侧慢，十字架会不会反倒逆着风的方向转？它绕台风中心走完一圈，自己转过了多少度？和绕行的方向相同就填正数，相反就填负数。
   answer:
     type: number
-    value: 6
+    value: 90
+    exact: true
+    unit: |
+      度
   hints:
     - |
-      用柱坐标的旋度公式，看沿$\uv z$的那个分量。
+      $k$和$s$都没有给，不要紧。把「自己转的角速度」和「绕中心走的角速度」都写出来，比一比。
     - |
-      这个分量是$\frac1s\Bigl[\pdv{}s(sF_\varphi)-\pdv{F_s}\varphi\Bigr]$。这里${F_s=0}$，${sF_\varphi=s^3}$。
+      旋度沿$\uv z$的分量是$\frac1s\pdv{}s(sv_\varphi)$，这里${sv_\varphi=k\sqrt s}$。绕中心走的角速度是$\frac{v_\varphi}s$。
     - |
-      求导再除以$s$，得${\frac{3s^2}s=3s}$。所以在${s=2}$处，这个分量是$6$。
+      旋度的竖直分量是${\frac1s\cdot\frac k{2\sqrt s}=\frac k{2s^{3/2}}}$，十字架自己转的角速度是它的一半，$\frac k{4s^{3/2}}$。
+
+      绕中心走的角速度是$\frac k{s^{3/2}}$，正好是前者的 4 倍，方向相同。绕一圈是 360 度，自己转了四分之一，填$90$。
   solution: |
-    ${\frac1s\pdv{}s(s^3)=3s}$，${s=2}$时是$6$。
-
-    用直角坐标核对。${\vb F=s(-y,x,0)}$，${s=\sqrt{x^2+y^2}}$，所以
+    只有$v_\varphi$不为零，而且只依赖$s$。旋度的竖直分量是
 
     $$
-    \pdv{}x(xs)-\pdv{}y(-ys)=2s+\frac{x^2+y^2}s=3s .
+    \frac1s\pdv{}s\bigl(k\sqrt s\bigr)=\frac k{2s^{3/2}} .
     $$
+
+    十字架自己转的角速度是$\frac k{4s^{3/2}}$，绕中心走的角速度是${\frac{v_\varphi}s=\frac k{s^{3/2}}}$。两个相除，$k$和$s$都消掉了，剩下$\frac14$。所以不管台风多强、离中心多远，绕一圈都转 90 度。
+
+    「里快外慢，所以倒着转」只看了沿半径放的那根。沿圆周放的那根跟着圆拐弯，是顺着转的，而且转得更快。旋度公式把$s$放在求导里面，两样就都算进去了。
+
+    把$\sqrt s$换成$s^n$，自己转的是绕行的$\frac{1-n}2$倍。风速和距离成反比时${n=1}$，一点也不转。风速和距离成正比时${n=-1}$，绕一圈正好转 360 度，像月亮那样总拿同一面对着中心。$n$比$1$大，才真的倒着转。
 
 - id: p4
   tier: medium
@@ -88,53 +122,78 @@
 - id: p5
   tier: hard
   statement: |
-    散度是单位体积往外流出的通量。用这句话，推出柱坐标下的散度公式
+    牛顿（Isaac Newton）在《原理》第二卷里，让一根很长的圆柱在水里匀速转，带着四周的水一起转。他算出，转稳以后，各处的水快慢都一样，${\vb v=c\,\uv\varphi}$，$c$是常数。1730 年，约翰·伯努利（Johann Bernoulli）说他算错了。
 
-    $$
-    \divg\vb F=\frac1s\pdv{}s(sF_s)+\frac1s\pdv{F_\varphi}\varphi+\pdv{F_z}z .
-    $$
+    设水流是${\vb v=v(s)\uv\varphi}$，$v$有连续的二阶导数。水有黏性，相邻的水层快慢不同就互相摩擦。没有散度的水流，单位体积受到的摩擦力是$-\mu\curl(\curl\vb v)$，$\mu$是正的常数。别的力都没有沿$\uv\varphi$的分量，所以转稳以后，摩擦力沿$\uv\varphi$的分量处处是零。
 
-    $\vb F$有连续的偏导数，只看${s>0}$的地方。要对每一对面说清楚，面积是多少，两个面的面积一样不一样。
+    （1）验证$\vb v$没有散度，再求$\curl\vb v$和$\curl(\curl\vb v)$。
+
+    （2）照牛顿的答案，水受到的摩擦力朝哪边？这样的转动为什么维持不住？
+
+    （3）求出所有维持得住的$v(s)$。圆柱的半径是$a$，表面的速度是$v_a$，水贴着它一起走，很远处的水不动。这时水绕一圈的时间，和到轴的距离是什么关系？
+
+    （4）牛顿大致是这样推的。取一层薄薄的圆筒形的水，里面的水推它往前，外面的水拖它往后，两面的摩擦力要一样大。面的大小和$s$成正比。角速度是${\omega=\frac vs}$，单位面积上的摩擦力和$s\dv\omega s$成正比。
+
+    照这样推，确实得到他的答案。错在哪一步？改过来，和第（3）问合得上吗？
   hints:
     - |
-      三个坐标各增加一点点，围成一个小块。它有三对相对的面，逐对算流出的净量。
+      （1）$\curl\vb v$只剩一个分量。把它当成一个新的场，再套一次旋度公式。
+
+      （2）把${v=c}$代进第（1）问。
+
+      （3）摩擦力是零，说明哪个量处处一样？
+
+      （4）这层水稳稳地绕轴转，不快也不慢。要平衡的究竟是什么？
     - |
-      小块的体积约是$s\Delta s\Delta\varphi\Delta z$。三对面的面积是：
+      （1）${\curl\vb v=w\,\uv z}$，${w=\frac1s\dv{}s(sv)}$。再求一次旋度，得$-w'\uv\varphi$。
 
-      - $s$不变的两个面，里面的约是$s\Delta\varphi\Delta z$，外面的约是$(s+\Delta s)\Delta\varphi\Delta z$。
-      - $\varphi$不变的两个面，都是$\Delta s\Delta z$。
-      - $z$不变的两个面，都约是$s\Delta s\Delta\varphi$。
+      （2）${v=c}$时${w=\frac cs}$。
+
+      （3）$w$是常数，由${\dv{}s(sv)=ws}$积分。两个待定的常数，由圆柱表面和远处的条件定出来。
+
+      （4）推一扇门，推在门边和推在门轴附近，用同样大的力，效果一样吗？牛顿的等式是${s\cdot s\dv\omega s=\text{常数}}$，看看它少乘了什么。
     - |
-      三个坐标各增加$\Delta s$、$\Delta\varphi$、$\Delta z$，围成一个小块。它很小时近似一个长方体，三条棱长$\Delta s$、$s\Delta\varphi$、$\Delta z$。所以体积约是它们的积$s\Delta s\Delta\varphi\Delta z$。
-
-      **$s$不变的两个面**。先看朝外的法向量（normal vector）和面积：
-
-      - 外面的一个，法向量是$\uv s$，面积是$(s+\Delta s)\Delta\varphi\Delta z$。
-      - 里面的一个，法向量是$-\uv s$，面积是$s\Delta\varphi\Delta z$。
-
-      两个面积不一样，所以$s$要和$F_s$乘在一起相减。流出的净量约是
+      （1）${v_\varphi=v(s)}$不含$\varphi$，别的分量是零，所以${\divg\vb v=\frac1s\pdv{v_\varphi}\varphi=0}$。旋度只剩$\uv z$分量，
 
       $$
-      \bigl[sF_s\bigr]_s^{s+\Delta s}\Delta\varphi\Delta z\approx\pdv{}s(sF_s)\,\Delta s\Delta\varphi\Delta z .
+      \curl\vb v=w\,\uv z,\qquad w=\frac1s\dv{}s(sv) .
       $$
 
-      **$\varphi$不变的两个面**。朝外的法向量是$\uv\varphi$和$-\uv\varphi$，面积都是$\Delta s\Delta z$。流出的净量约是
+      $w\,\uv z$只有$z$分量，又只依赖$s$。柱坐标的旋度公式只剩$\uv\varphi$方向的$-\pdv{F_z}s$，所以${\curl(\curl\vb v)=-w'(s)\,\uv\varphi}$。单位体积的摩擦力是$\mu w'\uv\varphi$。
+
+      （2）${v=c}$时，${w=\frac cs}$，${w'=-\frac c{s^2}}$。摩擦力是$-\frac{\mu c}{s^2}\uv\varphi$，和水流的方向相反，处处不是零。各处的水都被拖慢，所以这样转不稳。
+
+      （3）摩擦力处处是零，就是${w'=0}$，$w$是常数，记作$2A$。于是${\dv{}s(sv)=2As}$，积分得${sv=As^2+B}$，
 
       $$
-      \bigl[F_\varphi\bigr]_\varphi^{\varphi+\Delta\varphi}\Delta s\Delta z\approx\pdv{F_\varphi}\varphi\,\Delta\varphi\Delta s\Delta z .
+      v=As+\frac Bs .
       $$
 
-      **$z$不变的两个面**。朝外的法向量是$\uv z$和$-\uv z$，面积都约是$s\Delta s\Delta\varphi$。流出的净量约是$\pdv{F_z}z\Delta z\cdot s\Delta s\Delta\varphi$。
+      远处的水不动，所以${A=0}$。圆柱表面${v(a)=v_a}$，所以${B=av_a}$，${v=\frac{av_a}s}$。离轴 2 倍远，速度就减半。绕一圈的时间是
 
-      三项加起来，除以体积$s\Delta s\Delta\varphi\Delta z$。第一项剩下$\frac1s\pdv{}s(sF_s)$，第二项剩下$\frac1s\pdv{F_\varphi}\varphi$，第三项剩下$\pdv{F_z}z$。
+      $$
+      \frac{2\pi s}v=\frac{2\pi s^2}{av_a} ,
+      $$
 
-      $\vb F$的偏导数连续，小块缩成一点时，略去的部分除以体积也趋于零。所以极限就是要推的公式。
+      和距离的平方成正比。牛顿说的是和距离成正比。
+
+      （4）先照他的推。力一样大，就是${s\cdot s\dv\omega s}$是常数，${\dv\omega s}$和$\frac1{s^2}$成正比。远处不转，积分得$\omega$和$\frac1s$成正比，${v=s\omega}$是常数，正是他的答案。
+
+      错在「两面的摩擦力要一样大」。水层是在转，管转动的是力矩（torque），也就是力乘上到轴的距离。外面那一面离轴远，同样大的力，力矩更大。两面的力一样大，外面拖它的就占了上风，水层会慢下来，和第（2）问的结果一致。
+
+      改成力矩一样大，就是${s\cdot s\cdot s\dv\omega s}$是常数，${\dv\omega s}$和$\frac1{s^3}$成正比。积分得$\omega$和$\frac1{s^2}$成正比。所以$v$和$\frac1s$成正比，和第（3）问合得上。
+
+      旋度公式里，$s$和$v$乘在一起求导，已经替我们把这段力臂（lever arm）算进去了。这样转的水还有一件怪事：它全靠摩擦带起来，转稳以后，圆柱外面却处处${\curl\vb v=\vb 0}$。随水漂的小十字绕着圆柱走，自己一点也不转。
   reference: |
-    $s$不变的两个面上，往外的法向量分别是$\uv s$（外面）和$-\uv s$（里面），流出的净量约$\bigl[sF_s\bigr]_s^{s+\Delta s}\Delta\varphi\Delta z\approx\pdv{}s(sF_s)\Delta s\Delta\varphi\Delta z$。外面的面比里面的大，所以$s$要和$F_s$乘在一起求导。
+    史实：《原理》第二卷命题 51 及推论 1（各处绝对速度相等）；命题 52 是球，周期和距离的平方成正比。牛顿用它们驳笛卡儿的涡旋：行星的周期和距离的$\frac32$次方成正比，对不上。改正以后也对不上（圆柱$s^2$，转得慢的球$r^3$），所以「涡旋带不动行星」这个结论没有因此翻案。约翰·伯努利 1730 年的批评是「完全没有考虑杠杆的作用」。
 
-    $\varphi$不变的两个面，面积都是$\Delta s\Delta z$，法向量是$\pm\uv\varphi$，净量约$\bigl[F_\varphi\bigr]_\varphi^{\varphi+\Delta\varphi}\Delta s\Delta z\approx\pdv{F_\varphi}\varphi\Delta\varphi\Delta s\Delta z$。$z$不变的两个面，面积都是$s\Delta s\Delta\varphi$，净量约$\pdv{F_z}z\Delta z\cdot s\Delta s\Delta\varphi$。
+    （1）$\divg\vb v=0$；$\curl\vb v=w\uv z$，$w=\frac1s(sv)'$；$\curl(\curl\vb v)=-w'\uv\varphi$。
 
-    三项加起来，除以体积$s\Delta s\Delta\varphi\Delta z$，令各个$\Delta$趋于零，得$\divg\vb F=\frac1s\pdv{}s(sF_s)+\frac1s\pdv{F_\varphi}\varphi+\pdv{F_z}z$。
+    （2）$w=\frac cs$，摩擦力$\mu w'=-\frac{\mu c}{s^2}$，和水流相反，水被拖慢，不能维持。
+
+    （3）$w'=0$，$v=As+\frac Bs$；远处不动得$A=0$，$B=av_a$；周期$\frac{2\pi s^2}{av_a}$，和$s^2$成正比。
+
+    （4）应当让两面的力矩相等，不是力相等。牛顿：$s^2\omega'=\text{常数}$，$\omega\propto\frac1s$，$v$是常数。改正：$s^3\omega'=\text{常数}$，$\omega\propto\frac1{s^2}$（取远处不转），$v\propto\frac1s$，和（3）一致；不要求远处不转时多一个整体转动$As$，也一致。要指出是哪一步错，只说「牛顿算错了」不够。用「外面的力臂长」说明，也算对。
 
 - id: p6
   tier: hard

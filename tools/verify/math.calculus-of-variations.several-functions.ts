@@ -2,6 +2,7 @@
 // 含 y″ 的泛函：一是离散成节点值的二次函数（y″ 用二阶差分，两端给定的斜率用镜像的虚节点），直接求驻点，N 和 2N 外推；
 // 二是在满足四个端点条件的多项式里直接求极小（里茨法），都不用欧拉-泊松方程。
 // 两个未知函数：离散求驻点，另外按数值的欧拉-拉格朗日方程组打靶。
+// 含 y‴ 的那一题（p1）以加速度为未知数离散，另用带约束的里茨法核对。
 // 单独运行：npx tsx tools/verify/math.calculus-of-variations.several-functions.ts
 
 import { fileURLToPath } from 'node:url';
@@ -9,7 +10,6 @@ import type { Derivative } from '../../packages/anim/src/ode.ts';
 import { runVerification, type Verification } from './lib.ts';
 import {
   agree,
-  chosen,
   derivative,
   integrate,
   integrateTo,
@@ -51,55 +51,85 @@ function ritzSecond(G: Second, base: (x: number) => number, terms: number): (x: 
 export const verification: Verification = {
   lesson: 'math.calculus-of-variations.several-functions',
   notes: {
-    p1: '一是离散求极小（40 段、80 段外推）；二是里茨法，在 3x² − 2x³ + x²(1 − x)²·（三次多项式）里求极小。两者核对；和 y = 3x² − 2x³、J = 12 核对。',
-    p2: '把三个任意的试探函数各取两点，数值地算 F_y − (F_{y′})′ + (F_{y″})″（F 的偏导数和对 x 的导数都数值地求），看它是否处处等于同一个不为零的常数乘选项的左边减右边：只有 A 是。',
+    p1: '一是以各节点的加速度为未知数（两端为零），∫y‴² 用差商离散，速度回到零、走完全程当两个线性约束，直接求极小，40、80 段外推中点的速度；二是里茨法，y 取 t³ 到 t⁷ 的组合，右端三个条件当约束求极小，再找速度的最大值。两者核对；和 15/8 核对。',
+    p2: '一是把重物依次放在第 1 到第 7 个点，离散求 ∫y″² 在「那一点的高低等于量得的数、两端夹紧」下的极小，看别的六个点对不对得上，只有第 3 个点对得上；二是左右两头各用最外面的两个点定出一个三次多项式，看各自能延到哪一点，两段恰好在同一点交接。两者核对。',
     p3: '一是离散求驻点（两个函数的值都是未知数，二次型不定，求的是鞍点；40 段、80 段外推）；二是由 F 数值地写出两个欧拉-拉格朗日方程打靶（两个初始斜率，方程是线性的，三次打靶解出）。两者核对；和 y = x、z = x³/3 − x/3 核对。',
     p4: '同 p1 的两种算法，里茨法在 x²(1 − x)²·（二次多项式）里求极小；和 y = x²(1 − x)²/24、y(½) = 1/384 核对。',
   },
   compute() {
-    // p1：∫ y″²，y(0) = 0、y′(0) = 0、y(1) = 1、y′(1) = 0
-    const G1: Second = (_x, _y, q) => q * q;
-    const fd1 = richardson(minimizeSecond(G1, 40, 0, 0, 1, 0).J, minimizeSecond(G1, 80, 0, 0, 1, 0).J);
-    const ritz1 = ritzSecond(G1, (x) => 3 * x * x - 2 * x ** 3, 4);
-    const ritzJ = integrate((x) => secondDerivative(ritz1, x) ** 2, 0, 1, 16);
-    const p1 = agree(agree(fd1, ritzJ, 'p1 两种算法', 1e-6), 12, 'p1 最小值');
+    // p1：∫ y‴²，两端 y、y′、y″ 给定
+    const ritzJerk = (terms: number): ((t: number) => number) => {
+      // y = Σ c_k t^{3+k}(k = 0…terms+2)，右端的三个条件当线性约束
+      const n = terms + 3;
+      const dk = (m: number, t: number, order: number): number => {
+        let f = 1;
+        for (let i = 0; i < order; i++) f *= m - i;
+        return f === 0 ? 0 : f * t ** (m - order);
+      };
+      const val = (c: Vec, t: number, order: number): number => c.reduce((s, ck, k) => s + ck * dk(3 + k, t, order), 0);
+      const c = quadraticStationary((v) => integrate((t) => val(v, t, 3) ** 2, 0, 1, 8), n, [
+        (v) => val(v, 1, 0) - 1,
+        (v) => val(v, 1, 1),
+        (v) => val(v, 1, 2),
+      ]);
+      return (t) => val(c, t, 1);
+    };
+    const speed = ritzJerk(2);
+    let peak = 0;
+    for (let i = 0; i <= 1000; i++) peak = Math.max(peak, speed(i / 1000));
+    // 离散：未知数是各节点的加速度 a_i（两端为零），J = Σ (Δa)²/h，约束 ∫a = 0、y(1) = 1
+    const discretePeak = (N: number): number => {
+      const h = 1 / N;
+      const acc = (u: Vec): Vec => [0, ...u, 0];
+      const a = acc(
+        quadraticStationary(
+          (u) => acc(u).reduce((s, v, i, all) => (i === 0 ? 0 : s + (v - all[i - 1]) ** 2 / h), 0),
+          N - 1,
+          [(u) => u.reduce((s, v) => s + v * h, 0), (u) => u.reduce((s, v, i) => s + v * h * (1 - (i + 1) * h), 0) - 1],
+        ),
+      );
+      let v = 0;
+      for (let i = 1; i <= N / 2; i++) v += (h * (a[i - 1] + a[i])) / 2;
+      return v;
+    };
+    const p1 = agree(agree(richardson(discretePeak(40), discretePeak(80)), peak, 'p1 两种算法', 1e-5), 15 / 8, 'p1 倍数', 1e-6);
 
-    // p2：F = y″² + y′²
-    const F2 = (_y: number, p: number, q: number): number => q * q + p * p;
-    const tests: ((x: number) => number)[] = [
-      (x) => Math.sin(1.3 * x) + x ** 3,
-      (x) => Math.exp(0.5 * x) * Math.cos(x),
-      (x) => x ** 4 - x,
-    ];
-    const d = (f: (x: number) => number, k: number) => (x: number): number => {
-      let g = f;
-      for (let i = 0; i < k; i++) {
-        const prev = g;
-        g = (t: number) => derivative(prev, t, 2e-2);
-      }
-      return g(x);
+    // p2：重物靠在哪一点
+    const marks = [0, 7.25, 22, 33.75, 34.56, 26.73, 15.12, 4.59, 0];
+    // 离散：一格 1/8，每格分 M 段；重物处的高低当约束，虚节点实现两端斜率为零
+    const batten = (k: number, M: number): Vec => {
+      const N = 8 * M;
+      const J = (u: Vec): number => {
+        const y = [0, ...u, 0];
+        const at = (i: number): number => (i < 0 ? y[1] : i > N ? y[N - 1] : y[i]);
+        let s = 0;
+        for (let i = 0; i <= N; i++) s += (i === 0 || i === N ? 0.5 : 1) * (at(i + 1) - 2 * at(i) + at(i - 1)) ** 2;
+        return s;
+      };
+      const y = [0, ...quadraticStationary(J, N - 1, [(u) => u[k * M - 1] - marks[k]]), 0];
+      return marks.map((_, i) => y[i * M]);
     };
-    const residual = (y: (x: number) => number, x: number): number => {
-      const at = (t: number): [number, number, number] => [y(t), d(y, 1)(t), d(y, 2)(t)];
-      const Fy = (t: number): number => derivative((s) => F2(at(t)[0] + s, at(t)[1], at(t)[2]), 0);
-      const Fp = (t: number): number => derivative((s) => F2(at(t)[0], at(t)[1] + s, at(t)[2]), 0);
-      const Fq = (t: number): number => derivative((s) => F2(at(t)[0], at(t)[1], at(t)[2] + s), 0);
-      return Fy(x) - derivative(Fp, x, 2e-2) + secondDerivative(Fq, x, 2e-2);
+    const fits = [1, 2, 3, 4, 5, 6, 7].filter((k) => {
+      const [coarse, fine] = [batten(k, 4), batten(k, 8)];
+      return marks.every((m, i) => Math.abs(richardson(coarse[i], fine[i]) - m) < 0.01);
+    });
+    // 一头夹紧的三次多项式 ax² + bx³，由最外面两个点定，返回对得上的最远一点
+    const reach = (m: number[]): number => {
+      const [a, b] = solve(
+        [
+          [1, 1],
+          [4, 8],
+        ],
+        [m[1], m[2]],
+      );
+      let k = 2;
+      while (k < 7 && Math.abs(a * (k + 1) ** 2 + b * (k + 1) ** 3 - m[k + 1]) < 0.005) k++;
+      return k;
     };
-    const candidates: ((y: (x: number) => number, x: number) => number)[] = [
-      (y, x) => d(y, 4)(x) - d(y, 2)(x),
-      (y, x) => d(y, 4)(x) + d(y, 2)(x),
-      (y, x) => d(y, 2)(x) - y(x),
-      (y, x) => d(y, 4)(x) - y(x),
-    ];
-    const pairs = tests.flatMap((y) => [0.3, 0.8].map((x) => [y, x] as const));
-    const p2 = chosen(
-      candidates.map((cand) => {
-        const values = pairs.map(([y, x]) => [residual(y, x), cand(y, x)]);
-        const lambda = values[0][0] / values[0][1];
-        return Math.abs(lambda) > 1e-3 && values.every(([r, c]) => Math.abs(r - lambda * c) < 1e-4 * Math.max(1, Math.abs(r)));
-      }),
-    );
+    const fromLeft = reach(marks);
+    const fromRight = 8 - reach([...marks].reverse());
+    if (fits.length !== 1 || fromLeft !== fromRight) throw new Error(`p2 定不下来：${fits} / ${fromLeft}、${fromRight}`);
+    const p2 = agree(fits[0], fromLeft, 'p2 两种算法');
 
     // p3：J[y, z] = ∫ (y′z′ + 2xy)，y(0) = 0、y(1) = 1、z(0) = z(1) = 0
     const zHalf = (N: number): number => {
@@ -163,7 +193,7 @@ export const verification: Verification = {
 
     return {
       p1: { type: 'number', value: p1 },
-      p2: { type: 'choice', value: p2 },
+      p2: { type: 'number', value: p2 },
       p3: { type: 'number', value: p3 },
       p4: { type: 'number', value: p4 },
     };

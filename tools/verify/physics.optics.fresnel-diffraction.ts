@@ -1,7 +1,7 @@
 // 独立验算 physics.optics.fresnel-diffraction 的 p1–p4（简单题、中等题）。
 // 两套算法：一是讲解里的式子（r_m ≈ √(mλL)、露出的半波带数 N = a²/(λL)、奇亮偶暗、I = 4I₀sin²(Nπ/2)）；
-// 二是不用这些式子：按惠更斯-菲涅耳原理把孔里的次波直接积分。p1 用精确距离 √(L² + r²) = L + λ/2 二分；
-// p3 积分 ∫ e^{−ikR}·(1 + cosχ)/2·(1/R)·r dr（R = √(L² + r²)，带倾斜因子），在 L 上找光强的极小；
+// 二是不用这些式子：按惠更斯-菲涅耳原理把孔里的次波直接积分。p1 用 r²/(L + √(L² + r²)) = λ/2 二分（避免大数相减）；
+// p3 点光源照圆孔，按整条路的精确长度积分次波，从远处往近处找光强的第一个极小；
 // p4 按题意不计倾斜：∫₀^a e^{−iπr²/(λL)} r dr，不加遮挡时的振幅用收敛因子 e^{−εr²} 算到 ε → 0（理查森外推）。
 // 选择题用具体例子逐条核对。
 // 单独运行：npx tsx tools/verify/physics.optics.fresnel-diffraction.ts
@@ -17,11 +17,17 @@ function cint(f: (x: number) => number, ph: (x: number) => number, a: number, b:
 }
 const abs2 = (z: [number, number]) => z[0] * z[0] + z[1] * z[1];
 
-/** 圆孔（半径 a）后轴上 L 处的振幅：带倾斜因子和 1/R，换元 r dr = R dR。 */
-function onAxisAperture(a: number, L: number, lambda: number): [number, number] {
+/** 点光源在孔前 R0、观察点在孔后 L：按整条路的精确长度（减去沿轴的 R0 + L）积分孔里的次波，不用半波带数的式子。 */
+function pointSourceAperture(a: number, R0: number, L: number, lambda: number): [number, number] {
   const k = (2 * Math.PI) / lambda;
-  const Rmax = Math.sqrt(L * L + a * a);
-  return cint((R) => (1 + L / R) / 2, (R) => -k * R, L, Rmax, 200);
+  const extra = (r: number, d: number) => (r * r) / (d + Math.sqrt(d * d + r * r));
+  return cint(
+    (r) => (r * (1 + L / Math.hypot(L, r))) / 2 / (Math.hypot(R0, r) * Math.hypot(L, r)),
+    (r) => -k * (extra(r, R0) + extra(r, L)),
+    0,
+    a,
+    200,
+  );
 }
 /** 不计倾斜时，半径 a 的孔里次波在轴上 L 处的振幅（傍轴相位）。 */
 function paraxialAperture(a: number, L: number, lambda: number): [number, number] {
@@ -40,78 +46,134 @@ function paraxialOpen(L: number, lambda: number): number {
 export const verification: Verification = {
   lesson: 'physics.optics.fresnel-diffraction',
   notes: {
-    p1: 'r₁ = √(λL)；和精确距离核对：二分 √(L² + r²) = L + λ/2（差 λ/(8L) 量级）。',
-    p2: '逐条用例子（不计倾斜的次波积分）：A 露出 2 个半波带，光强约为不加遮挡时的 0（错）；B N = (0.9 mm)²/(600 nm × 0.45 m) = 3，次波积分得约 4 倍，亮（对）；C 亮斑只要求点光源（或平行光）和圆屏规整，阿拉戈 1818 年用的不是激光（错）；D 半径 √m·0.5 mm 的波带片，奇数圈透光和偶数圈透光两种，在 0.2 到 2 m 上积分找最亮点，都在 r₁²/λ（对）；E N = a²/(λL)，L 从 0.5 m 到 1 m，精确距离数出的半波带由 3.33 个变成 1.67 个（错）。',
-    p3: '最远的暗点 N = 2，L = a²/(2λ)；和带倾斜因子的次波积分核对：在 1.1 到 1.3 m 上黄金分割找轴上光强的极小。',
+    p1: '时间 = 2(√(λL) + a)/v = 0.21995 s；和精确距离核对：二分 √(L² + r²) − L = λ/2 得第一个半波带的半径，再让石头以 1 毫秒一步横穿，用两圆重叠与否二分出碰到和离开的时刻。另核：把石头的次波从不加遮挡的光里扣掉，正中间的光强是 1.00 倍，400 到 700 nm 平均后最暗约 0.66 倍，在偏开约 1.2 km 处；起伏到 3.5 km 外才小于 5%，按 23 km/s 合 0.3 秒。',
+    p2: '逐条用不计倾斜的次波积分（波带片 40 圈，r₁ = 0.5 mm，λ = 500 nm）：A 涂黑的圈换成晚半个周期的膜，透过的光 2 倍，主焦点的光强 4 倍（错）；B 膜让光晚整整一个周期，主焦点的光强不到涂黑时的百万分之一（错）；C 露出 2 个半波带时约 0，里面一个反相后约 16 倍（对）；D 膜贴在另一半圈上，在 0.2 到 2 m 上积分找最亮点，位置和光强都和原来一样（对）。',
+    p3: 'N = (a²/λ)(1/R₀ + 1/L) = 2 解出 L = 0.98684 m；和次波积分核对：点光源、精确路程、带倾斜因子，从 60 m 往近处扫，光强第一个极小在同一处，几乎全暗。菲涅耳记下的是 987 mm。另核：那里 440 nm 的光约 3.9 倍，638 nm 约 0。',
     p4: 'I/I₀ = 4sin²(Nπ/2)，N = a²/(λL)；和次波积分核对：∫₀^a e^{−iπr²/(λL)} r dr 的模平方除以不加遮挡时的（收敛因子外推）。',
   },
   compute() {
-    // p1（mm）
+    // p1（s）
     const lam1 = 600e-9;
-    const L1 = 1.5;
-    const formula1 = Math.sqrt(lam1 * L1) * 1e3;
-    const exact1 = bisect((r) => Math.sqrt(L1 * L1 + r * r) - L1 - lam1 / 2, 0, 1e-2) * 1e3;
-    const p1 = agree(exact1, formula1, 'p1 第一个半波带的半径', 1e-6);
+    const L1 = 6.73e12;
+    const a1 = 520;
+    const v1 = 23e3;
+    const formula1 = (2 * (Math.sqrt(lam1 * L1) + a1)) / v1;
+    const r1st = bisect((r) => (r * r) / (L1 + Math.sqrt(L1 * L1 + r * r)) - lam1 / 2, 1, 1e5);
+    // t = 0 时石头在正中间；两圆有没有公共部分，看圆心距和半径之和
+    const overlap = (t: number) => Math.abs(v1 * t) < r1st + a1;
+    let touch = -1;
+    while (!overlap(touch)) touch += 1e-3;
+    let leave = touch;
+    while (overlap(leave)) leave += 1e-3;
+    const edge = (inside: number, outside: number) => {
+      let [p, q] = [inside, outside];
+      for (let i = 0; i < 60; i++) {
+        const m = (p + q) / 2;
+        if (overlap(m)) p = m;
+        else q = m;
+      }
+      return p;
+    };
+    const p1 = agree(edge(leave - 1e-3, leave) - edge(touch, touch - 1e-3), formula1, 'p1 石头经过第一个半波带的时间', 1e-6);
+    // 石头偏开 x 时的光强：不加遮挡的 1，扣掉石头挡住的次波 ∬e^{iπd²/(λL)}/(iλL)
+    const dimmed = (x: number, lam: number) => {
+      const [nr, nt] = [60, 60];
+      let re = 0;
+      let im = 0;
+      for (let i = 0; i < nr; i++) {
+        const r = ((i + 0.5) * a1) / nr;
+        for (let j = 0; j < nt; j++) {
+          const d2 = r * r + x * x - 2 * r * x * Math.cos((2 * Math.PI * (j + 0.5)) / nt);
+          const w = (r * (a1 / nr) * ((2 * Math.PI) / nt)) / (lam * L1);
+          re += w * Math.cos((Math.PI * d2) / (lam * L1));
+          im += w * Math.sin((Math.PI * d2) / (lam * L1));
+        }
+      }
+      return (1 - im) ** 2 + re ** 2;
+    };
+    const white = (x: number) => {
+      let s = 0;
+      for (let l = 400; l <= 700; l += 20) s += dimmed(x, l * 1e-9) / 16;
+      return s;
+    };
+    const xs = Array.from({ length: 61 }, (_, i) => i * 100);
+    const curve = xs.map(white);
+    const low = Math.min(...curve);
+    const lowAt = xs[curve.indexOf(low)];
+    check(Math.abs(curve[0] - 1) < 0.01, 'p1 正中间和没有石头时一样亮');
+    check(low > 0.62 && low < 0.7 && lowAt >= 1000 && lowAt <= 1500, 'p1 最暗处少约三分之一，偏开一公里多');
+    const last = Math.max(...xs.filter((_, i) => Math.abs(curve[i] - 1) > 0.05));
+    check((2 * last) / v1 > 0.25 && (2 * last) / v1 < 0.35, 'p1 起伏的总长约 0.3 秒');
 
     // p2
     const ratio = (a: number, L: number, lam: number) => abs2(paraxialAperture(a, L, lam)) / paraxialOpen(L, lam);
-    const iA = ratio(Math.sqrt(2 * 500e-9 * 1), 1, 500e-9); // 恰好 2 个半波带
-    check(iA < 1e-6, 'A：露出 2 个半波带时几乎全暗');
-    const optA = Math.abs(iA - 4) < 0.5;
-    const iB = ratio(0.9e-3, 0.45, 600e-9);
-    check(Math.abs(iB - 4) < 1e-3, 'B：约 4 倍');
-    const optB = iB > 2;
-    const optC = false; // 史实和讲解：普通光源的点光源即可（见 notes）
-    // D：波带片 r_m = √m·r₁，r₁ = 0.5 mm，λ = 500 nm，f = r₁²/λ = 0.5 m；各透光圈的次波相加（不计倾斜）
+    // 半径从 b 到 c 的圆环里次波的振幅
+    const ring = (b: number, c: number, L: number, lam: number) => cint((r) => r, (r) => (-Math.PI * r * r) / (lam * L), b, c, 200);
+    const lam2 = 500e-9;
+    const zr = (m: number) => Math.sqrt(m * lam2 * 1); // L = 1 m 处第 m 个半波带的外半径
+    // 波带片 r_m = √m·r₁，r₁ = 0.5 mm，f = r₁²/λ = 0.5 m，一共 40 圈；odd、even 是奇、偶数圈透过去的复振幅
+    type C = [number, number];
     const r1 = 0.5e-3;
-    const lamD = 500e-9;
-    const plate = (odd: boolean) => (L: number) => {
+    const film = (cycles: number): C => [Math.cos(2 * Math.PI * cycles), Math.sin(2 * Math.PI * cycles)];
+    const clear: C = [1, 0];
+    const black: C = [0, 0];
+    const plate = (odd: C, even: C) => (L: number) => {
       let re = 0;
       let im = 0;
-      for (let m = odd ? 1 : 2; m <= 40; m += 2) {
-        const z = cint((r) => r, (r) => (-Math.PI * r * r) / (lamD * L), Math.sqrt(m - 1) * r1, Math.sqrt(m) * r1, 8);
-        re += z[0];
-        im += z[1];
+      for (let m = 1; m <= 40; m++) {
+        const w = m % 2 === 1 ? odd : even;
+        const z = cint((r) => r, (r) => (-Math.PI * r * r) / (lam2 * L), Math.sqrt(m - 1) * r1, Math.sqrt(m) * r1, 8);
+        re += w[0] * z[0] - w[1] * z[1];
+        im += w[0] * z[1] + w[1] * z[0];
       }
       return re * re + im * im;
     };
-    const best = (f: (L: number) => number) => {
+    const f2 = (r1 * r1) / lam2;
+    const old = plate(clear, black)(f2);
+    // A：透过的光按面积算是 2 倍，光强呢？
+    const gain = plate(clear, film(0.5))(f2) / old;
+    check(Math.abs(gain - 4) < 1e-6, 'A：4 倍');
+    const optA = gain <= 2 + 1e-6;
+    // 径直穿过去（不会聚）的光占透过的光几分之几：|各圈透过率的平均|² ÷ |透过率|² 的平均（奇、偶圈面积各半）
+    const straight = (odd: C, even: C) => abs2([(odd[0] + even[0]) / 2, (odd[1] + even[1]) / 2]) / ((abs2(odd) + abs2(even)) / 2);
+    check(Math.abs(straight(clear, black) - 0.5) < 1e-12 && straight(clear, film(0.5)) < 1e-12, 'A：涂黑时一半径直穿过，贴膜后没有');
+    // B：晚整整一个周期
+    const thick = plate(clear, film(1))(f2) / old;
+    check(thick < 1e-6, 'B：不会聚');
+    const optB = thick > 0.01;
+    // C：两个半波带，里面一个贴膜
+    check(ratio(zr(2), 1, lam2) < 1e-3, 'C：露出 2 个时几乎全暗');
+    const inner = ring(0, zr(1), 1, lam2);
+    const outer = ring(zr(1), zr(2), 1, lam2);
+    const flipped = abs2([outer[0] - inner[0], outer[1] - inner[1]]) / paraxialOpen(1, lam2);
+    const optC = Math.abs(flipped - 16) < 0.05;
+    // D：膜贴在另一半圈上
+    const best = (g: (L: number) => number) => {
       let bestL = 0.2;
-      let bestV = -1;
-      for (let L = 0.2; L <= 2; L += 0.005) {
-        const v = f(L);
-        if (v > bestV) {
-          bestV = v;
-          bestL = L;
-        }
-      }
-      return argmax(f, bestL - 0.005, bestL + 0.005);
+      for (let L = 0.2; L <= 2; L += 0.005) if (g(L) > g(bestL)) bestL = L;
+      return argmax(g, bestL - 0.005, bestL + 0.005);
     };
-    const fOdd = best(plate(true));
-    const fEven = best(plate(false));
-    // 只有 20 个透光圈，焦点的深度约 f/20，振幅前的因子 ∝ L 让最亮点比 f 远万分之几；两种的最亮点重合
-    check(Math.abs(fOdd - 0.5) < 2e-3 && Math.abs(fEven - 0.5) < 2e-3, 'D：两种都在 0.5 m 附近');
-    const optD = Math.abs(fOdd - fEven) < 1e-4;
-    const zones = (a: number, L: number, lam: number) => (Math.sqrt(L * L + a * a) - L) / (lam / 2);
-    const nNear = zones(1e-3, 0.5, 600e-9);
-    const nFar = zones(1e-3, 1, 600e-9);
-    check(Math.abs(nNear - 10 / 3) < 1e-4 && Math.abs(nFar - 5 / 3) < 1e-4, 'E：3.33、1.67 个');
-    const optE = nFar > nNear;
-    const p2 = chosen([optA, optB, optC, optD, optE]);
+    const right = plate(clear, film(0.5));
+    const wrong = plate(film(0.5), clear);
+    const [fR, fW] = [best(right), best(wrong)];
+    // 圈数有限，振幅前的因子 ∝ L 让最亮点比 f 远万分之几
+    check(Math.abs(fR - f2) < 2e-3, 'D：做对的片子在 0.5 m 附近');
+    const optD = Math.abs(fR - fW) < 1e-4 && Math.abs(wrong(fW) / right(fR) - 1) < 1e-6;
+    const p2 = chosen([optA, optB, optC, optD]);
 
     // p3（m）
-    const lam3 = 600e-9;
-    const a3 = 1.2e-3;
-    const formula3 = (a3 * a3) / (2 * lam3);
-    const I3 = (L: number) => abs2(onAxisAperture(a3, L, lam3));
-    // 先确认 1.3 m 到 20 m 之间光强没有极小（只有一个极大，在 N = 1 处），所以最远的暗点在 1.3 m 以内
-    const grid: number[] = [];
-    for (let L = 1.3; L <= 20; L += 0.02) grid.push(I3(L));
-    const interiorMin = grid.some((v, i) => i > 0 && i < grid.length - 1 && v < grid[i - 1] && v < grid[i + 1]);
-    check(!interiorMin, 'p3 1.3 m 以外没有更远的暗点');
-    const Lmin = argmax((L) => -I3(L), 1.1, 1.3);
-    check(I3(Lmin) < 1e-3 * I3(2 * Lmin), 'p3 那里几乎全暗');
-    const p3 = agree(Lmin, formula3, 'p3 最远的暗点', 1e-5);
+    const lam3 = 638e-9;
+    const a3 = 1.005e-3;
+    const R0 = 4;
+    const formula3 = 1 / ((2 * lam3) / (a3 * a3) - 1 / R0);
+    const I3 = (L: number, lam = lam3) => abs2(pointSourceAperture(a3, R0, L, lam)) * (R0 + L) ** 2;
+    // 从远处往近处走（步子按 1%），找第一个极小
+    let far = 60;
+    while (!(I3(far / 1.01) < I3(far) && I3(far / 1.01) < I3(far / 1.01 ** 2))) far /= 1.01;
+    const Lmin = argmax((L) => -I3(L), far / 1.01 ** 2, far);
+    check(I3(Lmin) < 1e-3 * I3(2.62), 'p3 那里几乎全暗');
+    check(I3(Lmin, 440e-9) / 440 ** 2 > 0.9 * (I3(2.62) / 638 ** 2), 'p3 换成 440 nm 很亮');
+    const p3 = agree(Lmin, formula3, 'p3 第一次全黑的地方', 1e-4);
 
     // p4
     const lam4 = 520e-9;

@@ -49,10 +49,6 @@ function idealVapor(T0: number, p0: number, s0: number, cp: number, m0: number):
 const coexistP = (a: Phase, b: Phase, T: number, lo: number, hi: number): number =>
   bisect((p) => a.mu(T, p) - b.mu(T, p), lo, hi);
 
-/** 给定压强，数值解两相化学势相等的温度。 */
-const coexistT = (a: Phase, b: Phase, p: number, lo: number, hi: number): number =>
-  bisect((T) => a.mu(T, p) - b.mu(T, p), lo, hi);
-
 /** 五点差分。 */
 const d5 = (f: (x: number) => number, x: number, h: number): number =>
   (f(x - 2 * h) - 8 * f(x - h) + 8 * f(x + h) - f(x + 2 * h)) / (12 * h);
@@ -123,8 +119,8 @@ export const verification: Verification = {
   notes: {
     p1: '闭式 dp/dT = L p/(RT²) = 38600×101325/(R×351.4²) = 3809.48… Pa/K。算法二：乙醇液体（热容 112、60、200 J/(mol·K)，体积 0）和理想气体（c_p = 65、40、100）的 μ 数值相等得出 p(T)，五点差分的斜率和闭式在 10⁻⁷ 以内一致，和热容无关；液体体积换成 6.3×10⁻⁵ m³/mol 时斜率只变 0.2%。算法三：小卡诺循环（δ = 0.02 K）的功 ÷ 热 = δ/T0，功 ÷ (δ·ΔV) 的极限就是斜率，δ → 0 外推。',
     p2: 'A：−10 °C 的冰，由三相点（273.16 K、611.66 Pa）和升华的焓 51.06 kJ/mol 积出冰面上的平衡蒸气压约 260 Pa；空气里水汽分压取 100、150、200 Pa（低于它），让质量按 (p_冰 − p_空气) 的比例流走，冰一直减少到没有；分压为 260 Pa 时才不变，所以「不会再变干」错。B：CO₂ 的数（三相点 216.59 K、518 kPa）和 4000 组随机参数（三相的熵 S_固 < S_液 < S_气、固液热容相等、体积 V_液 大于或小于 V_固、三相点压强 1.02 到 40 atm），在 101325 Pa 下从低温扫到高温，处处 μ 最小的相依次是固、气，液从不出现：对。C：水和冰（冰 1/917、水 1/999.8 m³/kg，熵差 334/273.15 = 1.22 kJ/(kg·K)，水的熵大而体积小），反例，错。D：由 T = 273.16 K、611.66 Pa 出发按 L(T) = 45.05 − 0.0427(T − 273.16) kJ/mol 积到 293.15 K，饱和蒸气压约 2.34 kPa，比三相点压强高（液态水存在），外界压强低到它以下就沸腾：对。E：随机造 200 组两相模型（凝聚-凝聚、凝聚-气），数值求相平衡曲线的斜率，T·Δ(1/ρ)·斜率和 T·ΔS（就是潜热）在 2×10⁻⁵ 以内一致；另用水 100 °C 的实测数（ρ_气 = 0.5977、ρ_液 = 958.35 kg/m³，斜率 3.616 kPa/K）得 2.256×10⁶ J/kg：对。所以选 B、D、E。',
-    p3: 'dp/dT = L p/(RT²) = 25200×101325/(R×194.7²) = 8101 Pa/K，ΔT = −5000/(dp/dT) = −0.6171… K。算法二：固体和理想气体的 μ 数值相等得出 p(T)，差分的斜率一致。对照：不取直线、按 ln p 随 1/T 线性（L 为常数）算出 −0.631 K，和直线的差 2.2%，超过 0.5% 的容差，所以题面写「当作直线」是必要的。',
-    p4: 'ΔV = 1/6095 − 1/5910 < 0（每千克），dT/dp = TΔV/L，ΔT = 302.9×ΔV/(8.01e4)×1e7 = −0.194212… K。算法二：固、液两相各用常数熵、常数体积的 μ，数值解 10⁷ Pa 以后的共存温度：固液熵差恒为 L/T0 时正好是这个值；熵差随温度按热容差 ±200 J/(kg·K) 变时只差 0.1% 以内。',
+    p3: '闭式 R T² (Δp/ΔT)/p，T = 370.025 K、p = 27.0、斜率 0.960（英寸水银柱每开），得 40.4766 kJ/mol。算法二：两相的 μ 数值相等得出 p(T)，二分定出使 370.025 K 处斜率是 0.960 的潜热，一致。对照：潜热不变、曲线正好过两行数据时是 40.641 kJ/mol，差 0.4%，在 0.7% 的容差以内。',
+    p4: '氦-3 的熔化压强用 PLTS-2000 温标的多项式（先核对最低点 315.24 mK、2.93113 MPa），0.01 到 0.3 K 处处 dp/dT < 0；熔化时体积增加取 1.31 cm³/mol，固体的熵取 R ln 2。A：L = TΔV dp/dT < 0，熔化放热，错。B：由此算出的液体的熵在 0 和 R ln 2 之间，固体的大，错。C：定压给热 Q，熔化的物质的量 Q/L < 0，液体变固体，对。D：从 0.05、0.1、0.2、0.28 K，固体占一成起，熵不变地把固体的份额加到五成（体积减小），温度都降，对。E：同温加压，∂(μ_固 − μ_液)/∂p = −ΔV < 0，固体稳定，错；冰的符号相反。所以选 C、D。',
   },
   compute() {
     // ---------- p1 ----------
@@ -274,52 +270,80 @@ export const verification: Verification = {
     console.log(`  p2 各选项：A ${optA} B ${optB} C ${optC} D ${optD} E ${optE}`);
     const p2 = chosen([optA, optB, optC, optD, optE]);
 
-    // ---------- p3 ----------
-    const T3 = 194.7;
-    const L3 = 25_200;
-    const slope3 = (L3 * ATM) / (R * T3 * T3);
+    // ---------- p3（kJ）----------
+    const Ta = 93.75 + 273.15;
+    const Tb = 100 + 273.15;
+    const T3 = (Ta + Tb) / 2;
+    const pm = 27.0; // 英寸水银柱；化学势里只出现压强之比，单位不影响
+    const slope3 = (30.0 - 24.0) / (100 - 93.75);
+    const p3 = (R * T3 * T3 * slope3) / pm / 1000;
     for (const [c1, cp] of [
-      [55, 33],
-      [30, 25],
-      [90, 45],
+      [75.4, 37],
+      [40, 60],
     ] as const) {
-      const [sol, vap] = pairAt(T3, ATM, L3, c1, 0, cp);
-      const num = d5((T) => coexistP(sol, vap, T, ATM * 0.5, ATM * 2), T3, 0.02);
-      agree(num, slope3, `p3 数值斜率（固体热容 ${c1}，蒸气 c_p ${cp}）`, 1e-7);
+      const L = bisect((l) => {
+        const [liq, vap] = pairAt(T3, pm, l, c1, 0, cp);
+        return d5((T) => coexistP(liq, vap, T, pm * 0.5, pm * 2), T3, 0.02) - slope3;
+      }, 2e4, 8e4);
+      agree(L / 1000, p3, `p3 两相化学势相等反求潜热（液体热容 ${c1}）`, 1e-6);
     }
-    const p3 = -5000 / slope3;
     {
-      // 对照：不取直线、L 为常数时
-      const exact = 1 / (1 / T3 - (R / L3) * Math.log((ATM - 5000) / ATM)) - T3;
-      console.log(`  p3：直线 ${p3.toFixed(5)} K；按 ln p 随 1/T 线性（L 为常数）${exact.toFixed(5)} K，差 ${((exact / p3 - 1) * 100).toFixed(2)}%`);
-      check(Math.abs(exact / p3 - 1) > 5e-3, 'p3 直线近似和积分结果的差超过容差，题面必须写「当作直线」');
+      // 对照：潜热不变（两相热容相等），曲线过两行数据
+      const L = bisect((l) => {
+        const [liq, vap] = pairAt(Ta, 24.0, l, 50, 0, 50);
+        return coexistP(liq, vap, Tb, 24, 60) - 30.0;
+      }, 2e4, 8e4) / 1000;
+      console.log(`  p3：${p3.toFixed(4)} kJ/mol；过两行数据的积分结果 ${L.toFixed(4)} kJ/mol`);
+      check(Math.abs(L / p3 - 1) < 7e-3, 'p3 用积分的办法算，也在容差以内');
     }
 
     // ---------- p4 ----------
-    const T4 = 302.9;
-    const L4 = 8.01e4; // J/kg
-    const vs = 1 / 5.91e3;
-    const vl = 1 / 6.095e3;
-    const p4 = ((T4 * (vl - vs)) / L4) * 1e7;
-    {
-      // 常数熵差、常数体积的两相：μ_s = −s_s(T − T4) + v_s(p − p0)，μ_l = −s_l(T − T4) + v_l(p − p0)
-      const mk = (s0: number, c: number, v: number): Phase => condensed(T4, ATM, s0, c, v, 0);
-      const solid = mk(500, 0, vs);
-      const liquid = mk(500 + L4 / T4, 0, vl);
-      const T = coexistT(solid, liquid, ATM + 1e7, T4 - 5, T4 + 5);
-      agree(T - T4, p4, 'p4 数值解固液化学势相等的温度', 1e-6);
-      for (const dc of [200, -200]) {
-        const liq2 = mk(500 + L4 / T4, dc, vl);
-        const T2 = coexistT(solid, liq2, ATM + 1e7, T4 - 5, T4 + 5);
-        check(Math.abs((T2 - T4) / p4 - 1) < 1e-3, `p4 固液热容差 ${dc} J/(kg·K) 时只差 0.1% 以内`);
+    // PLTS-2000：p/MPa = Σ a_i (T/K)^i，i = −3 … 9
+    const PLTS = [
+      -1.3855442e-12, 4.5557026e-9, -6.4430869e-6, 3.4467434, -4.4176438, 1.5417437e1, -3.5789853e1, 7.1499125e1, -1.0414379e2, 1.0518538e2,
+      -6.9443767e1, 2.6833087e1, -4.5875709,
+    ];
+    const pMelt = (T: number): number => PLTS.reduce((s, a, i) => s + a * T ** (i - 3), 0) * 1e6;
+    const dpdT = (T: number): number => d5(pMelt, T, T * 1e-3);
+    const Tmin = bisect(dpdT, 0.25, 0.4);
+    agree(Tmin, 0.31524, 'p4 熔化压强的最低点（温度）', 1e-4);
+    agree(pMelt(Tmin), 2.93113e6, 'p4 熔化压强的最低点（压强）', 1e-6);
+    const dV = 1.31e-6; // 液体 − 固体，m³/mol
+    const Ss = R * Math.log(2);
+    const Sl = (T: number): number => Ss + dV * dpdT(T);
+    let a4 = false;
+    let b4 = false;
+    let c4 = true;
+    let d4 = true;
+    for (let T = 0.01; T <= 0.3; T += 0.005) {
+      const L = T * dV * dpdT(T); // 熔化 1 mol 吸的热
+      if (L > 0) a4 = true;
+      check(Sl(T) > 0, 'p4 液体的熵大于零');
+      if (Ss < Sl(T)) b4 = true;
+      const melted = 0.01 / L; // 定压给热 0.01 J，熔化的物质的量
+      if (!(melted < 0)) c4 = false;
+    }
+    for (const T0 of [0.05, 0.1, 0.2, 0.28]) {
+      const S0 = Sl(T0) + 0.1 * (Ss - Sl(T0));
+      let last = T0;
+      for (const x of [0.2, 0.3, 0.4, 0.5]) {
+        const f = (T: number): number => Sl(T) + x * (Ss - Sl(T)) - S0;
+        const T = f(0.004) < 0 ? bisect(f, 0.004, T0) : 0; // 冷到 4 mK 以下的不细算
+        if (!(T < last || T === 0)) d4 = false;
+        last = T;
       }
     }
+    // E：同温加压 1 kPa，μ_固 − μ_液 改变 −ΔV·1000 J/mol，负的就是固体稳定
+    const solidWins = (deltaV: number): boolean => -deltaV * 1000 < 0;
+    const e4 = !solidWins(dV);
+    check(!solidWins((1 / 1000 - 1 / 917) * 0.018), 'p4 E 对照：冰加压后液体稳定');
+    const p4 = chosen([a4, b4, c4, d4, e4]);
 
     return {
       p1: { type: 'number', value: p1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: p3 },
-      p4: { type: 'number', value: p4 },
+      p4: { type: 'choice', value: p4 },
     };
   },
 };

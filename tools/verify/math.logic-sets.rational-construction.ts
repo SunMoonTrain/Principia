@@ -90,9 +90,11 @@ export const verification: Verification = {
   lesson: 'math.logic-sets.rational-construction',
   notes: {
     p1:
-      '照 (a,b)~(c,d) ⇔ ad=bc，对 n = −1000..1000 逐个判 (6,−4)~(n,10)，恰好一个 n；另把 (6,−4) 约成既约、分母为正的 (−3,2)，乘到分母 10 核对。',
+      '把 −8..8 的全部有序对照 ~ 分类，逐类看有没有 a<b 的、有没有 a>b 的代表元，再和五个选项的说法比，恰好一个全合；' +
+      '另由 (a,b)~(−a,−b) 和「a=b 当且仅当同类于 (1,1)」核对，这两条对所有整数对成立。',
     p2:
-      '照加法的规定在代表元上算 (ad+bc, bd)；另把两个加数的代表元在 −12..12 里各换一遍，和的类都不变，并和既约分数 2/3 − 5/4 = −7/12 核对（答案是没约分的那一对）。',
+      '照本节的加法算四份的总和 9/8，妻子的 1/8 乘它的倒数再约分，72 换成 72·(9/8)；' +
+      '另照题面的捷径，公分母取 24、72 各写出四个分子，逐个试换成几时四份之和才等价于 (1,1)，各恰好一个（27、81），妻子都得 1/9。',
     p3:
       '样本取 −8..8 的全部整数对（第二个分量不为 0），对每一对等价的代表元比较结果。判「是」的另核对结果只依赖比值：' +
       'A 的值是 x+1，C 的值是 x/(x²+1)（第二个分量 a²+b² 因 b≠0 总不是 0），所以对所有整数对成立。' +
@@ -103,23 +105,47 @@ export const verification: Verification = {
   },
   compute() {
     // p1
-    const p1Hits: number[] = [];
-    for (let n = -1000; n <= 1000; n++) if (equiv([6, -4], [n, 10])) p1Hits.push(n);
-    if (p1Hits.length !== 1) throw new Error(`p1 满足条件的 n 有 ${p1Hits.length} 个`);
-    const p1 = p1Hits[0];
-    if (reducedName([6, -4]) !== '-3/2' || p1 !== -3 * 5) throw new Error('p1 的两种算法不一致');
+    // 做法一：样本里的有序对照 ~ 分类，看每一类有没有 a < b 的、有没有 a > b 的
+    const odd = new Map<string, boolean>();
+    for (const cl of classesOf(PAIRS)) odd.set(reducedName(cl[0]), cl.some(([a, b]) => a < b) && cl.some(([a, b]) => a > b));
+    // 五个选项各说「哪些有理数会出怪事」，和样本里的每一类逐个比
+    const claims: ((name: string) => boolean)[] = [
+      (s) => s === '-1/1',
+      (s) => s !== '1/1',
+      (s) => s.startsWith('-'),
+      (s) => s !== '1/1' && s !== '0/1',
+      () => true,
+    ];
+    const fits = trueOptions(claims.map((c) => [...odd].every(([name, v]) => c(name) === v)));
+    if (fits.length !== 1) throw new Error(`p1 合乎样本的选项有 ${fits.length} 个`);
+    // 做法二：(a, b) 和 (−a, −b) 同类，a ≠ b 时大小正好相反；a = b 当且仅当和 (1, 1) 同类
+    for (const p of PAIRS) {
+      const q: Pair = [-p[0], -p[1]];
+      if (!equiv(p, q) || p[0] < p[1] !== q[0] > q[1]) throw new Error('p1 变号以后大小应相反');
+      if ((p[0] === p[1]) !== equiv(p, [1, 1])) throw new Error('p1 a = b 应当只表示 1');
+      if (odd.get(reducedName(p)) !== (p[0] !== p[1])) throw new Error('p1 的两种算法不一致');
+    }
+    const p1 = fits;
 
     // p2
-    const sum = plus([2, 3], [5, -4]);
-    if (!valid(sum)) throw new Error('p2 的和不是合法的代表元');
-    if (reducedName(sum) !== '-7/12') throw new Error(`p2 的和约分后是 ${reducedName(sum)}`);
-    for (let a = -12; a <= 12; a++)
-      for (let b = -12; b <= 12; b++)
-        if (b !== 0 && equiv([a, b], [2, 3]))
-          for (let c = -12; c <= 12; c++)
-            for (let d = -12; d <= 12; d++)
-              if (d !== 0 && equiv([c, d], [5, -4]) && !equiv(plus([a, b], [c, d]), sum)) throw new Error('p2 换代表元后和的类变了');
-    const p2: Pair = sum;
+    // 做法一：照本节的加法算四份的总和，妻子的一份乘总和的倒数，再约分
+    const shares: Pair[] = [[1, 8], [2, 3], [1, 6], [1, 6]];
+    const total = shares.reduce((s, p) => plus(s, p));
+    if (reducedName(total) !== '9/8') throw new Error(`p2 的总和是 ${reducedName(total)}`);
+    const wife = reducedName([shares[0][0] * total[1], shares[0][1] * total[0]]);
+    if (!wife.startsWith('1/')) throw new Error(`p2 妻子的一份是 ${wife}`);
+    const p2 = [Number(wife.slice(2)), (72 * total[0]) / total[1]];
+    // 做法二：照题面的捷径，分子不动，逐个试公分母换成几时四份之和才是 1
+    const shortcut = (n: number): [number, string] => {
+      const parts = shares.map(([a, b]) => (a * n) / b);
+      const fit: number[] = [];
+      for (let m = 1; m <= 200; m++) if (equiv(parts.map((k): Pair => [k, m]).reduce((s, p) => plus(s, p)), [1, 1])) fit.push(m);
+      if (fit.length !== 1) throw new Error(`p2 公分母 ${n} 有 ${fit.length} 种换法`);
+      return [fit[0], reducedName([parts[0], fit[0]])];
+    };
+    const [m24, w24] = shortcut(24);
+    const [m72, w72] = shortcut(72);
+    if (m24 !== 27 || m72 !== p2[1] || w24 !== wife || w72 !== wife) throw new Error('p2 的两种算法不一致');
 
     // p3
     const results = [
@@ -170,7 +196,7 @@ export const verification: Verification = {
     const p4 = [classes.length, below];
 
     return {
-      p1: { type: 'number', value: p1 },
+      p1: { type: 'choice', value: p1 },
       p2: { type: 'tuple', value: p2 },
       p3: { type: 'choice', value: p3 },
       p4: { type: 'tuple', value: p4 },

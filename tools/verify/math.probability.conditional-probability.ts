@@ -131,49 +131,34 @@ function p2Search(): P2Result[] {
   return labels.map((label, i) => ({ label, holds: !found[i], counterexample: found[i], checked }));
 }
 
-// ---- p3：不放回地逐件抽检，枚举前三次抽到的有序三元组（10·9·8 个，等可能） ----
+// ---- p3：3 红 2 黑，黑牌一比红牌多就喊停，等不到就押最后一张 ----
 
-function p3Count(): { hit: number; total: number } {
-  const N = 10;
-  const isDefective = (i: number): boolean => i < 3; // 0、1、2 号是次品
-  let hit = 0;
-  let total = 0;
-  for (let i = 0; i < N; i++)
-    for (let j = 0; j < N; j++) {
-      if (j === i) continue;
-      for (let k = 0; k < N; k++) {
-        if (k === i || k === j) continue;
-        total++;
-        if (!isDefective(i) && !isDefective(j) && isDefective(k)) hit++;
-      }
-    }
-  return { hit, total };
+/** 走概率树：r、b 是剩下的红牌、黑牌，lead 是翻开的黑牌比红牌多几张；返回从这里起赢的条件概率。 */
+function p3Tree(r: number, b: number, lead: number): Frac {
+  // 喊停，或者只剩最后一张：赌下一张是红的
+  if (lead > 0 || r + b === 1) return F(r, r + b);
+  let win = ZERO;
+  if (r > 0) win = win.add(F(r, r + b).mul(p3Tree(r - 1, b, lead - 1)));
+  if (b > 0) win = win.add(F(b, r + b).mul(p3Tree(r, b - 1, lead + 1)));
+  return win;
 }
 
-/** 再枚举 10 件的全部排列（3628800 种），按「第一个次品出现在第 3 位」数，和三元组的结果对照。 */
+/** 再把 5 张牌编号，枚举全部 5! 个等可能的次序，照他的办法一局一局地玩。0、1、2 号是红牌。 */
 function p3Permutations(): { hit: number; total: number } {
-  const N = 10;
-  const used = new Array<boolean>(N).fill(false);
-  const order: number[] = [];
   let hit = 0;
   let total = 0;
-  const rec = (): void => {
-    if (order.length === N) {
-      total++;
-      const first = order.findIndex((x) => x < 3);
-      if (first === 2) hit++;
+  const rec = (order: number[]): void => {
+    if (order.length < 5) {
+      for (let x = 0; x < 5; x++) if (!order.includes(x)) rec([...order, x]);
       return;
     }
-    for (let x = 0; x < N; x++) {
-      if (used[x]) continue;
-      used[x] = true;
-      order.push(x);
-      rec();
-      order.pop();
-      used[x] = false;
-    }
+    total++;
+    let lead = 0;
+    let next = 0; // 下一张要翻的位置
+    while (next < 4 && lead <= 0) lead += order[next++] < 3 ? -1 : 1;
+    if (order[next] < 3) hit++;
   };
-  rec();
+  rec([]);
   return { hit, total };
 }
 
@@ -220,50 +205,51 @@ export const verification: Verification = {
   lesson: 'math.probability.conditional-probability',
   notes: {
     p1:
-      '由有限可加性 P(A∩B) = P(A) + P(B) − P(A∪B) = 0.28（有理数精确），P(A|B) = 0.28/0.7、P(B|A) = 0.28/0.35；' +
-      '再造 100 个等可能样本点的具体样本空间（A∩B 28 个、只 A 7 个、只 B 42 个、都不 23 个，查四块非负），按条件概率的定义数点核对。',
+      '报错 95 次 = (100 − x) + (51 − x)，解出两样都有的 x = 28，再除以 100 和 51；' +
+      '另让 x 取遍 0..51，造 2803 个等可能的样本点（四块依次是有报有、有报无、无报有、无报无），只有一个 x 使报对的是 2708 次，按条件概率的定义数点核对。' +
+      '一律报「没有」：(2803 − 51)/2803，另在同一批样本点里数真没有的。',
     p2:
       '在 3 个样本点、每点权重取 0..3（不全为 0）归一化的全部概率模型上，A、B 取遍 8×8 个子集（只留 P(B) > 0），有理数精确地逐条找反例：' +
       'A 的反例要有概率为 0 的样本点落在 B∖A 里（如权重 (1, 0, ·)，A = {0}、B = {0, 1}），B 的反例是任何 P(A|B) > P(A) 的情形（这时 P(Aᶜ|B) = 1 − P(A|B) < P(Aᶜ)）；' +
       'C（P(B) ≤ 1）、D（(A∪B)∩B = B）、E（A∩B = A）找不到反例，且各有一行的证明。',
     p3:
-      '把 10 件编号、0..2 号是次品，枚举前三次抽到的有序三元组（10·9·8 = 720 个，等可能），数「前两件正品、第三件次品」的 7·6·3 = 126 个；' +
-      '再枚举 10 件的全部 3628800 个排列、数第一个次品排在第 3 位的，两种结果对照，并和乘法公式 (7/10)(6/9)(3/8) 对照。',
+      '照他的办法走概率树（黑牌比红牌多就赌下一张，只剩一张也赌它），用有理数一层一层乘；' +
+      '再把 5 张牌编号，枚举 120 个等可能的次序，一局一局玩，数赢的次数，两种结果对照。',
     p4:
       '按题意逐次模拟罐子（摸到什么颜色就放回并添一个同色球），对前三次的 8 条路径用有理数精确地乘出概率，加起「恰两次红」的 3 条；' +
       '再把每个球（含添进的）都编号、每一步等可能摸到其中一个，枚举 5·6·7 = 210 条路径数点，两种结果对照。',
   },
   compute() {
     // ---- p1 ----
-    const pA = F(35, 100);
-    const pB = F(70, 100);
-    const pAuB = F(77, 100);
-    const pAB = pA.add(pB).sub(pAuB);
-    const onlyA = pA.sub(pAB);
-    const onlyB = pB.sub(pAB);
-    const none = ONE.sub(pAuB);
-    if ([pAB, onlyA, onlyB, none].some((v) => v.isNeg())) throw new Error('p1 的数据不相容（有一块概率为负）');
-    const p1a = pAB.div(pB);
-    const p1b = pAB.div(pA);
-    // 具体样本空间：100 个等可能的点
-    const counts = [pAB, onlyA, onlyB, none].map((v) => v.mul(F(100)));
-    if (counts.some((v) => v.d !== 1n)) throw new Error('p1 的四块不是 0.01 的整数倍');
-    const pts: { a: boolean; b: boolean }[] = [];
-    const kinds = [
-      { a: true, b: true },
-      { a: true, b: false },
-      { a: false, b: true },
-      { a: false, b: false },
-    ];
-    counts.forEach((c, i) => {
-      for (let t = 0; t < Number(c.n); t++) pts.push(kinds[i]);
-    });
-    const nA = pts.filter((w) => w.a).length;
-    const nB = pts.filter((w) => w.b).length;
-    const nAB = pts.filter((w) => w.a && w.b).length;
-    const nAuB = pts.filter((w) => w.a || w.b).length;
-    if (pts.length !== 100 || nA !== 35 || nB !== 70 || nAuB !== 77) throw new Error('p1 的具体样本空间和题给数据对不上');
-    if (!F(nAB, nB).eq(p1a) || !F(nAB, nA).eq(p1b)) throw new Error('p1 数点与公式不一致');
+    const x = (100 + 51 - (2803 - 2708)) / 2;
+    const p1a = F(x, 100);
+    const p1b = F(x, 51);
+    const p1c = F(2803 - 51, 2803);
+    const fits: { a: Frac; b: Frac; c: Frac }[] = [];
+    for (let t = 0; t <= 51; t++) {
+      // 四块：报有且真有、报有却没有、没报却有、没报也没有
+      const pts: { said: boolean; real: boolean }[] = [];
+      const kinds = [
+        { said: true, real: true },
+        { said: true, real: false },
+        { said: false, real: true },
+        { said: false, real: false },
+      ];
+      [t, 100 - t, 51 - t, 2803 - 100 - 51 + t].forEach((c, i) => {
+        for (let k = 0; k < c; k++) pts.push(kinds[i]);
+      });
+      if (pts.length !== 2803) throw new Error('p1 样本点不是 2803 个');
+      if (pts.filter((w) => w.said === w.real).length !== 2708) continue;
+      const said = pts.filter((w) => w.said);
+      const real = pts.filter((w) => w.real);
+      fits.push({
+        a: F(said.filter((w) => w.real).length, said.length),
+        b: F(real.filter((w) => w.said).length, real.length),
+        c: F(pts.filter((w) => !w.real).length, pts.length),
+      });
+    }
+    if (fits.length !== 1) throw new Error(`p1 有 ${fits.length} 个 x 对得上`);
+    if (!fits[0].a.eq(p1a) || !fits[0].b.eq(p1b) || !fits[0].c.eq(p1c)) throw new Error('p1 数点与解出的不一致');
 
     // ---- p2 ----
     const p2Results = p2Search();
@@ -272,19 +258,16 @@ export const verification: Verification = {
     const p2 = p2Results.flatMap((r, i) => (r.holds ? [i + 1] : []));
 
     // ---- p3 ----
-    const t = p3Count();
     const perm = p3Permutations();
-    const p3Frac = F(t.hit, t.total);
-    if (!F(perm.hit, perm.total).eq(p3Frac)) throw new Error('p3 两种枚举不一致');
-    const p3Mult = F(7, 10).mul(F(6, 9)).mul(F(3, 8));
-    if (!p3Mult.eq(p3Frac)) throw new Error('p3 与乘法公式不一致');
+    const p3Frac = p3Tree(3, 2, 0);
+    if (perm.total !== 120 || !F(perm.hit, perm.total).eq(p3Frac)) throw new Error('p3 两种算法不一致');
 
     // ---- p4 ----
     const p4Frac = p4Tree();
     if (!p4Labelled().eq(p4Frac)) throw new Error('p4 两种算法不一致');
 
     return {
-      p1: { type: 'tuple', value: [p1a.toNumber(), p1b.toNumber()] },
+      p1: { type: 'tuple', value: [p1a.toNumber(), p1b.toNumber(), p1c.toNumber()] },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: p3Frac.toNumber() },
       p4: { type: 'number', value: p4Frac.toNumber() },

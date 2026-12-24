@@ -79,16 +79,19 @@ const extrapolated = (S: Surface, start: [number, number], end: [number, number]
 export const verification: Verification = {
   lesson: 'math.calculus-of-variations.holonomic-constraints',
   notes: {
-    p1: '圆柱面上的点用 (θ, z) 表示，32 段、64 段折线求离散测地线（对 Σ弦长² 求极小，初始猜测故意弯曲），量弦长之和再外推；另由展开图算 √(π² + 2²)。两者核对。',
+    p1: '圆柱面（周长 3、高 20）上的点用 (θ, z) 表示。一是绕七圈的 35 段、70 段折线（每段不到四分之一圈）对 Σ弦长² 求极小，量弦长之和再外推，相对误差在万分之五以内；另取绕 0、±1、±2 圈的，最短的是不绕的那条；二是展开图：√(21² + 20²) 和 20。两者核对。',
     p2: '把每个条件写成 (x, y, z, y′, z′) 的函数或积分：A、C、E 逐点成立、对 y′、z′ 的数值偏导数为零，是完整约束；B 是积分约束，D 含 y′。',
     p3: '圆锥面上的点用 (r, φ) 表示为 (r cos φ, r sin φ, r)，同 p1 的做法求离散测地线（初始猜测往锥顶弯），外推；另由展开图：母线长 √2、扇形角 √2·π，两点在扇形上相隔 π/√2，弦长 2√2·sin(π/(2√2))。两者核对。',
     p4: '球面上的点用（纬度，经度）表示，同 p1 的做法求离散测地线，外推；另由两点位置向量的夹角 arccos(3/4)。两者核对。',
   },
   compute() {
-    // p1
-    const cylinder: Surface = (th, z) => [Math.cos(th), Math.sin(th), z];
-    const L1 = extrapolated(cylinder, [0, 0], [Math.PI, 2], 32, (t) => [Math.PI * t + 0.3 * Math.sin(Math.PI * t), 2 * t + 0.3 * Math.sin(2 * Math.PI * t)]);
-    const p1 = agree(L1, Math.hypot(Math.PI, 2), 'p1 最短路径', 1e-6);
+    // p1：周长 3、高 20
+    const trunk: Surface = (th, z) => [(3 / (2 * Math.PI)) * Math.cos(th), (3 / (2 * Math.PI)) * Math.sin(th), z];
+    const turns = (n: number, N: number): number =>
+      extrapolated(trunk, [0, 0], [2 * Math.PI * n, 20], N, (t) => [2 * Math.PI * n * t + 0.02 * Math.sin(2 * Math.PI * t), 20 * t + 0.02 * Math.sin(Math.PI * t)]);
+    const vine = turns(7, 35);
+    const short = Math.min(...[-2, -1, 0, 1, 2].map((n) => turns(n, 16)));
+    const p1 = [agree(vine, Math.hypot(21, 20), 'p1 葛长', 5e-4), agree(short, 20, 'p1 最短', 1e-6)];
 
     // p2：[是否积分约束, 逐点的式子 g(x, y, z, y′, z′)]
     const conditions: (null | ((x: number, y: number, z: number, yp: number, zp: number) => number))[] = [
@@ -128,7 +131,7 @@ export const verification: Verification = {
     const p4 = agree(agree(L4, Math.acos(dot(A, B)), 'p4 两种算法', 1e-6), Math.acos(3 / 4), 'p4 球面距离');
 
     return {
-      p1: { type: 'number', value: p1 },
+      p1: { type: 'tuple', value: p1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: p3 },
       p4: { type: 'number', value: p4 },

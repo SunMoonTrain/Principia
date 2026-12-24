@@ -1,36 +1,56 @@
 - id: p1
   tier: easy
   statement: |
-    某种种子每粒发芽的概率都是$\frac13$，各粒发芽与否:term[相互独立]{id="math.probability.independent-events"}。种下 6 粒，求恰好有 2 粒发芽的概率。可以填分数，填小数时保留三位小数。
+    1693 年，写日记出名的佩皮斯（Samuel Pepys）打了一个赌，写信向牛顿请教。三个人掷骰子，谁最容易赢？
+
+    - 甲掷 6 颗，至少掷出一个 6 点就赢。
+    - 乙掷 12 颗，至少掷出两个 6 点才赢。
+    - 丙掷 18 颗，至少掷出三个 6 点才赢。
+
+    平均下来，都是每六颗出一个 6 点。佩皮斯觉得丙最容易赢。
+
+    骰子都均匀，各颗:term[相互独立]{id="math.probability.independent-events"}。甲赢的概率约是$0.665$，[事件的独立性](lesson:math.probability.independence)一节算过。依次求乙、丙赢的概率，保留三位小数。佩皮斯该押谁？
   answer:
-    type: number
-    value: 80/243
+    type: tuple
+    value: [1-(5/6)^12-12*(1/6)*(5/6)^11, 1-(5/6)^18-18*(1/6)*(5/6)^17-153*(1/6)^2*(5/6)^16]
   tolerance: { abs: 6.0e-4 }
   hints:
     - |
-      把每粒种子发不发芽看成一次伯努利试验：成功是什么，成功的概率是多少？发芽的粒数服从什么分布？
+      掷一颗，把掷出 6 点当作成功。乙、丙掷出 6 点的颗数各服从什么分布？「至少两个」直接加，项数很多，换成它的:term[对立事件]{id="math.probability.complementary-event"}（complementary event）呢？
     - |
-      发芽的粒数${X\sim B\bigl(6,\frac13\bigr)}$，所求的是
+      乙掷出 6 点的颗数${X\sim B\bigl(12,\frac16\bigr)}$，输就是${X=0}$或者${X=1}$。丙的${Y\sim B\bigl(18,\frac16\bigr)}$，输就是$Y$取 0、1、2。把这几个概率加起来，再用 1 去减。
+    - |
+      乙输的概率是
 
       $$
-      P(X=2)=\binom62\Bigl(\frac13\Bigr)^2\Bigl(\frac23\Bigr)^4 .
+      \Bigl(\frac56\Bigr)^{12}+12\times\frac16\times\Bigl(\frac56\Bigr)^{11}\approx0.1122+0.2692=0.3814 .
       $$
-    - |
-      三个因子是${\binom62=15}$，${\bigl(\frac13\bigr)^2=\frac19}$，${\bigl(\frac23\bigr)^4=\frac{16}{81}}$。所以
 
-      $$
-      P(X=2)=15\times\frac19\times\frac{16}{81}=\frac{80}{243}\approx0.329 .
-      $$
+      丙输的概率是下面三个数之和，约$0.4027$：
+
+      - 没有 6 点：${\bigl(\frac56\bigr)^{18}\approx0.0376}$。
+      - 恰有一个：${18\times\frac16\times\bigl(\frac56\bigr)^{17}\approx0.1352}$。
+      - 恰有两个：${\binom{18}2\times\frac1{36}\times\bigl(\frac56\bigr)^{16}\approx0.2299}$。
+
+      所以乙、丙赢的概率约是$0.619$、$0.597$。最容易赢的是甲，填$(0.619,0.597)$。
   solution: |
-    每粒种子发芽与否是一次:term[伯努利试验]{id="math.probability.bernoulli-trial"}，成功（发芽）的概率是$\frac13$。6 粒各自独立，是 6 重伯努利试验，所以发芽的粒数${X\sim B\bigl(6,\frac13\bigr)}$。于是
+    把掷出 6 点当作成功，乙掷出 6 点的颗数${X\sim B\bigl(12,\frac16\bigr)}$，丙的${Y\sim B\bigl(18,\frac16\bigr)}$。用对立事件，
 
     $$
-    P(X=2)=\binom62\Bigl(\frac13\Bigr)^2\Bigl(\frac23\Bigr)^4=15\times\frac19\times\frac{16}{81}=\frac{80}{243}\approx0.329 .
+    \begin{aligned}
+    P(X\ge2)&=1-\Bigl(\frac56\Bigr)^{12}-12\times\frac16\times\Bigl(\frac56\Bigr)^{11}\approx0.619,\\
+    P(Y\ge3)&=1-\Bigl(\frac56\Bigr)^{18}-18\times\frac16\times\Bigl(\frac56\Bigr)^{17}\\
+    &\quad-\binom{18}2\times\frac1{36}\times\Bigl(\frac56\Bigr)^{16}\approx0.597 .
+    \end{aligned}
     $$
 
-    漏乘$\binom62$，得到的$\frac{16}{729}$只是一种结果的概率：第 1、2 粒发芽，其余都不发芽。
+    甲的约$0.665$最大，丙最小，和佩皮斯想的正好相反。牛顿也算出甲最容易赢，佩皮斯回信说，那个赌他不认了。
 
-    ${(n+1)p=\frac73}$，所以 2 粒是最可能的粒数。可恰好 2 粒的机会也只有约三分之一，多一粒、少一粒都很平常。
+    平均数一样，机会为什么不一样？三个人赢，都是「不少于平均数」。其中恰好等于平均数的概率，甲约是$0.402$，乙约是$0.296$，丙约是$0.245$。颗数越多，6 点的个数散得越开，恰好停在平均数上的机会就越小。
+
+    超过平均数的概率倒是一路在涨，依次约是$0.263$、$0.323$、$0.352$。可它涨的比前面跌的少，合起来还是一路往下。
+
+    牛顿的数没有错，信里另写的一段道理却错了，三百多年后才有人撰文指出。他说甲掷出的每个 6 点都算数，乙只掷出一个时却白费了，所以甲占便宜。这话没有用到 6 点的概率是$\frac16$。换成掷出 6 点的概率是$\frac14$的灌铅骰子，它照样说得通，可这时甲约是$0.822$，乙约是$0.842$，反倒是乙容易赢。
 
 - id: p2
   tier: easy

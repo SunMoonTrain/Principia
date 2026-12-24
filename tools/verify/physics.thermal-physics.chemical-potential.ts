@@ -1,11 +1,10 @@
 // 独立验算 physics.thermal-physics.chemical-potential 的 p1–p4（简单题、中等题）。
 // 题面没给 R，按 CODATA 取精确值 R = N_A·k_B（两个定义值的乘积，8.314 462 618…）。
 // 只从「熵对 U、V、n 的函数」出发，不套 G = μN、ΔS = Δμ·ΔN/T 这些讲解里的结论：
-//   理想气体 S(U, V, n) = nR[ln(V/n) + c·ln(U/(ncR)) + s₀]（c = C_{V,m}/R，s₀ 任取，取两个值核对结果和它无关）；
-//   范德瓦耳斯气体 F(T, V, n) = F_理想(T, V − nb, n) − an²/V，当「不是理想气体」的检验例子。
+//   理想气体 S(U, V, n) = nR[ln(V/n) + c·ln(U/(ncR)) + s₀]（c = C_{V,m}/R，s₀ 任取，取两个值核对结果和它无关）。
 // 化学势一律按定义用数值求导得出：μ = −T(∂S/∂n)_{U,V} 或 (∂F/∂n)_{T,V}（五点差分）。
 // 平衡态一律数值求总熵的最大（或恒温时总自由能的最小），再和分压、指数的闭式核对。
-// 选择题逐条用具体的数造例子或反例（数都写在 notes 里）。
+// 选择题模拟两只杯子之间搬水的过程，再用总自由能核对（数都写在 notes 里）。
 // 单独运行：npx tsx tools/verify/physics.thermal-physics.chemical-potential.ts
 
 import { fileURLToPath } from 'node:url';
@@ -42,140 +41,83 @@ const freeIdeal = (T: number, V: number, n: number, c: number, s0: number): numb
   return U - T * entropyIdeal(U, V, n, c, s0);
 };
 
-/** 范德瓦耳斯气体的亥姆霍兹自由能（a、b 用氩的数）。 */
-const aVdw = 0.1355;
-const bVdw = 3.2e-5;
-const freeVdw = (T: number, V: number, n: number): number => freeIdeal(T, V - n * bVdw, n, 1.5, 3) - (aVdw * n * n) / V;
-const pVdw = (T: number, V: number, n: number): number => (n * R * T) / (V - n * bVdw) - (aVdw * n * n) / (V * V);
-
 export const verification: Verification = {
   lesson: 'physics.thermal-physics.chemical-potential',
   notes: {
-    p1: '两个很大的理想气体部分（各 10⁴、10⁶、10⁸ mol），300 K，体积取得使每摩尔化学势（按 −T∂S/∂n 数值求导）正好差 500 J/mol；把 0.20 mol 从甲搬到乙（体积不变，总内能不变），直接算总熵的变化，随两部分变大趋于 1/3 J/K；这 0.20 mol 带走的能量取 0、cRT·0.2、1000 J、−500 J 四种，极限都一样（两边温度相等，搬能量不改总熵）；气体换单原子（c = 3/2）、双原子（c = 5/2）。标准值 500×0.20/300 = 1/3。',
-    p2: 'A：理想气体（300 K、10⁵ Pa）和范德瓦耳斯氩（150 K、2×10⁶ Pa 以及 300 K、10⁷ Pa）各取 1 mol、2 mol，化学势按定义数值求导，相同（对）。B：同样的状态数值求 (∂G/∂n)_{T,V}，比 (∂F/∂n)_{T,V} 大 V(∂p/∂n)_{T,V}（理想气体正好大 RT ≈ 2494 J/mol），错。C：300 K、两边容积 1 m³ 和 2 m³，总共 3 mol，总熵最大时是 1 mol 和 2 mol，此时两边化学势相等、粒子数不等，错；粒子数相等（各 1.5 mol）时总熵还没到最大，还会继续流。D：水分子能穿过液面进出（不饱和时净蒸发，饱和后进出仍在进行），按「能和外界交换粒子的系统」是开放系统，用一个蒸发-凝结的小模拟核对液态水的粒子数在变，对。E：理想气体 1 mol 的 F 和 μn 差 −pV（≈ −2494 J），范德瓦耳斯氩同样差 −pV，错；G − μn 则在 10⁻⁷ 以内为零。所以选 A、D。',
+    p1: '闭式 R ln(53/88) = −4.2158 J/K。第二套：两个很大的理想气体部分（各 10⁸ mol），温度都取 300 K 或 310.15 K，体积取得使氧的分压是 53、88 毫米汞柱，把 1 mol 从前者搬到后者（总内能不变、体积不变），直接算总熵的变化；带走的能量取 0、cRT、1000 J、−500 J，单原子、双原子的热容，结果都一样，和温度无关。',
+    p2: '左杯清水 10 mol，右杯 5 mol 水加 1 mol 糖，罩里空气能容的水汽最多 0.05 mol，水面进出的速率正比于「液体里水的活度 − 水汽分压 ÷ 清水的饱和蒸气压」。糖水的活度取理想溶液 x，另取一个比它更低的 x·exp(−3(1−x)²)。模拟到不再变：左杯 0，B 对、A 错、C 错；左减右增的每一步，水汽的化学势都在两者之间，D 对；两杯都是清水（10 mol、5 mol）时各自只供一点水汽，之后不再变，差一直是 5 mol，E 错。第二套：把总自由能写成左杯水量的函数，它随左杯水量单调增加，最小值在左杯为 0 处。所以选 B、D。',
     p3: '闭式 exp(−Mgz/RT)，M = 0.029、g = 9.8、z = 5000、T = 280、R 取精确值，得 0.543143…（R 取 8.314、8.31 时三位有效数字都是 0.543）。和两条路核对：一是静力学平衡 dp/dz = −pMg/(RT) 用 RK4 从 0 积到 5 km；二是把气柱分成 51 层（每层高 100 m，T 固定），每层的化学势按定义数值求导，让粒子在相邻层之间按「化学势 + Mgz」的差一小步一小步流动，直到不再流，读出顶层和底层的压强之比。',
     p4: '左右各 1 m³、300 K：总自由能（左边氮 + 右边氮 + 右边别的气体，按各成分互不影响的理想混合）对左边氮的物质的量求最小（先数值求最小，再解导数为零的方程），得两边氮的分压都是 89 kPa，左 89、右 89 + 22 = 111；另用「按化学势差流动」模拟到平衡核对。',
   },
   compute() {
     // ---------- p1（J/K）----------
-    const T1 = 300;
-    const dMu = 500;
-    const moved = 0.2;
-    for (const c of [1.5, 2.5]) {
-      for (const s0 of [0, 7]) {
-        let last = Number.NaN;
-        for (const size of [1e4, 1e6, 1e8]) {
-          const nA = size;
-          const nB = size;
-          // 甲：体积 VA；乙：体积 VB，解出使每摩尔化学势差正好是 500 J/mol 的 VB
-          const VA = size * 0.02;
-          const muA = muIdeal(T1, VA, nA, c, s0);
-          const VB = bisect((v) => muA - muIdeal(T1, v, nB, c, s0) - dMu, VA, VA * 10);
-          const UA = nA * c * R * T1;
-          const UB = nB * c * R * T1;
-          for (const carried of [0, c * R * T1 * moved, 1000, -500]) {
-            const dS =
-              entropyChange(UA, VA, nA, -carried, -moved, c, s0) + entropyChange(UB, VB, nB, carried, moved, c, s0);
-            if (size === 1e8) {
-              agree(dS, (dMu * moved) / T1, `p1 总熵增加（c = ${c}，带走能量 ${carried.toFixed(0)} J，${size} mol）`, 1e-5);
-            }
-            last = dS;
+    const TORR = 101_325 / 760;
+    const p1 = R * Math.log(53 / 88);
+    for (const T1 of [300, 310.15]) {
+      for (const c of [1.5, 2.5]) {
+        for (const s0 of [0, 7]) {
+          const size = 1e8;
+          const VA = (size * R * T1) / (53 * TORR);
+          const VB = (size * R * T1) / (88 * TORR);
+          const U = size * c * R * T1;
+          for (const carried of [0, c * R * T1, 1000, -500]) {
+            const dS = entropyChange(U, VA, size, -carried, -1, c, s0) + entropyChange(U, VB, size, carried, 1, c, s0);
+            agree(dS, p1, `p1 总熵的改变（T = ${T1}，c = ${c}，带走能量 ${carried.toFixed(0)} J）`, 1e-6);
           }
+          agree((muIdeal(T1, VA, size, c, s0) - muIdeal(T1, VB, size, c, s0)) / T1, p1, 'p1 化学势之差除以温度', 1e-6);
         }
-        check(Number.isFinite(last), 'p1 数值有限');
       }
     }
-    const p1 = (dMu * moved) / T1;
 
     // ---------- p2 ----------
-    // A：温度、压强都相同的 1 mol、2 mol 同一种气体
-    let optA = true;
-    for (const [c, s0] of [
-      [1.5, 0],
-      [2.5, 7],
-    ] as const) {
-      const V = (R * 300) / 1e5; // 1 mol、300 K、10⁵ Pa
-      const m1 = muIdeal(300, V, 1, c, s0);
-      const m2 = muIdeal(300, 2 * V, 2, c, s0);
-      if (Math.abs(m1 - m2) > 1e-6 * Math.abs(m1)) optA = false;
-    }
-    for (const [T, p] of [
-      [150, 2e6],
-      [300, 1e7],
-    ] as const) {
-      // 1 mol 在 (T, p) 的体积（取最大的根，气态）
-      const V1 = bisect((v) => pVdw(T, v, 1) - p, (R * T) / p / 3 > bVdw * 1.2 ? (R * T) / p / 3 : bVdw * 1.2, ((R * T) / p) * 2);
-      check(Math.abs(pVdw(T, 2 * V1, 2) - p) < 1e-6 * p, 'p2 A：2 mol 占两倍体积时压强相同');
-      const mu1 = d5((x) => freeVdw(T, V1, x), 1, 1e-3);
-      const mu2 = d5((x) => freeVdw(T, 2 * V1, x), 2, 2e-3);
-      if (Math.abs(mu1 - mu2) > 1e-6 * Math.abs(mu1)) optA = false;
-    }
-    // B：(∂G/∂n)_{T,V} 和 μ
+    // 水在液体里的活度：n 是水的物质的量，s 是糖的
+    const ideal = (n: number, s: number): number => (n > 0 ? n / (n + s) : 0);
+    const lower = (n: number, s: number): number => ideal(n, s) * Math.exp(-3 * (1 - ideal(n, s)) ** 2);
+    const cap = 0.05; // 罩里空气被清水饱和时的水汽，mol
+    let optA = false;
     let optB = true;
-    let bDiff = 0;
-    {
-      const T = 300;
-      const V = (R * T) / 1e5;
-      const G = (n: number): number => freeIdeal(T, V, n, 1.5, 3) + ((n * R * T) / V) * V;
-      const mu = d5((x) => freeIdeal(T, V, x, 1.5, 3), 1, 1e-3);
-      agree(mu, muIdeal(T, V, 1, 1.5, 3), 'p2 B：两种定义的 μ 一致', 1e-7);
-      const dG = d5(G, 1, 1e-3);
-      bDiff = dG - mu;
-      if (Math.abs(bDiff) > 1) optB = false;
-      agree(bDiff, R * T, 'p2 B：理想气体差 RT', 1e-7);
-      const Tv = 300;
-      const Vv = 1e-3;
-      const Gv = (n: number): number => freeVdw(Tv, Vv, n) + pVdw(Tv, Vv, n) * Vv;
-      const muv = d5((x) => freeVdw(Tv, Vv, x), 1, 1e-3);
-      const dGv = d5(Gv, 1, 1e-3);
-      if (Math.abs(dGv - muv) > 1) optB = false;
-    }
-    // C：壁固定、温度相同，容积 1 m³ 和 2 m³，共 3 mol；总熵最大（总内能一定、温度处处 300 K）
-    const totalS = (nA: number): number => {
-      const c = 1.5;
-      const n = 3;
-      // 能量按温度相等分配（两边温度相同）
-      return (
-        entropyIdeal(nA * c * R * 300, 1, nA, c, 3) + entropyIdeal((n - nA) * c * R * 300, 2, n - nA, c, 3)
-      );
+    let optC = false;
+    let optD = true;
+    let optE = false;
+    const run = (left: number, right: number, sR: number, act: (n: number, s: number) => number) => {
+      let l = left;
+      let r = right;
+      let v = 0;
+      let between = true;
+      const k = 0.02;
+      for (let i = 0; i < 400_000; i++) {
+        const aAir = v / cap;
+        const outL = l > 0 ? Math.min(l, k * (1 - aAir)) : 0;
+        const outR = k * (act(r, sR) - aAir);
+        if (outL > 1e-12 && outR < -1e-12 && !(aAir < 1 && aAir > act(r, sR))) between = false;
+        l -= outL;
+        r -= outR;
+        v += outL + outR;
+      }
+      return { l, r, v, between };
     };
-    const nStar = argmax(totalS, 0.01, 2.99);
-    agree(nStar, 1, 'p2 C：平衡时小容器里 1 mol', 1e-6);
-    const muLeft = muIdeal(300, 1, nStar, 1.5, 3);
-    const muRight = muIdeal(300, 2, 3 - nStar, 1.5, 3);
-    agree(muLeft, muRight, 'p2 C：平衡时化学势相等', 1e-6);
-    const optC = Math.abs(nStar - (3 - nStar)) < 1e-6; // 「流到粒子数相等为止」
-    check(totalS(1) > totalS(1.5) + 1e-3, 'p2 C：粒子数相等时总熵还没有最大');
-    // D：液态水和水蒸气之间的蒸发、凝结
-    let liquid = 1e6;
-    let vapor = 0;
-    let crossings = 0;
-    for (let step = 0; step < 4000; step++) {
-      const evap = 100; // 每步蒸发的分子数只由温度定
-      const cond = vapor * 0.05; // 每步凝结的分子数正比于蒸气的分子数
-      liquid += cond - evap;
-      vapor += evap - cond;
-      crossings += evap + cond;
+    for (const act of [ideal, lower]) {
+      const e = run(10, 5, 1, act);
+      agree(e.l + e.r + e.v, 15, 'p2 水的总量不变', 1e-9);
+      if (Math.abs(e.l - e.r) < 1e-3) optA = true;
+      if (e.l > 0) optB = false;
+      if (e.l > 0) optC = true; // 停下时左杯还有水
+      if (!e.between) optD = false;
+      agree(e.v / cap, act(e.r, 1), 'p2 最后水汽和糖水平衡', 1e-6);
+      // 总自由能（不计罩里那点水汽）对左杯水量单调增加：糖水里水的化学势 RT ln a 总比清水低
+      let g = 0;
+      const N = 2000;
+      for (let i = 0; i < N; i++) {
+        const nl = (10 * (i + 0.5)) / N;
+        const slope = 0 - R * 300 * Math.log(act(15 - nl, 1)); // dG/dn_左 = μ_清水 − μ_糖水
+        check(slope > 0, 'p2 左杯水越多，总自由能越大');
+        g += slope;
+      }
+      check(g > 0, 'p2 总自由能在左杯为 0 处最小');
     }
-    const optD = Math.abs(liquid - 1e6) > 100 && crossings > 0; // 粒子数变过，到平衡以后进出还在继续
-    check(Math.abs(vapor - 2000) < 1e-6 * 2000, 'p2 D：蒸气到饱和');
-    // E：F 和 μn
-    let optE = true;
-    {
-      const T = 300;
-      const V = (R * T) / 1e5;
-      const n = 1;
-      const mu = d5((x) => freeIdeal(T, V, x, 1.5, 3), n, 1e-3);
-      const F = freeIdeal(T, V, n, 1.5, 3);
-      const p = (n * R * T) / V;
-      if (Math.abs(F - mu * n) > 1) optE = false;
-      agree(F + p * V - mu * n + 1, 1, 'p2 E：理想气体 G = μn', 1e-5);
-      agree(F - mu * n, -p * V, 'p2 E：F − μn = −pV', 1e-6);
-      const Fv = freeVdw(T, 1e-3, 1);
-      const muv = d5((x) => freeVdw(T, 1e-3, x), 1, 1e-3);
-      if (Math.abs(Fv - muv) > 1) optE = false;
-      agree(Fv - muv, -pVdw(T, 1e-3, 1) * 1e-3, 'p2 E：范德瓦耳斯气体 F − μn = −pV', 1e-6);
-    }
+    const pure = run(10, 5, 0, ideal);
+    agree(pure.l - pure.r, 5, 'p2 E：两杯清水，水量的差一直不变', 1e-9);
+    if (Math.abs(pure.l - pure.r) < 1e-3) optE = true;
     const p2 = chosen([optA, optB, optC, optD, optE]);
 
     // ---------- p3 ----------

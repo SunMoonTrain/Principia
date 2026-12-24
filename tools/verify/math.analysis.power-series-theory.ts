@@ -4,7 +4,7 @@
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { converges, partialSums, richardson } from './math.analysis._numeric.ts';
+import { adaptiveSimpson, converges, partialSums, richardson } from './math.analysis._numeric.ts';
 
 export const verification: Verification = {
   lesson: 'math.analysis.power-series-theory',
@@ -13,10 +13,12 @@ export const verification: Verification = {
     p2:
       '在四个点上算前 2×10⁶ 个部分和，按批次 1 的收敛判据（[m, 2m] 上的振幅一路不增、最后小于 10⁻²）判断；' +
       '部分和溢出成无穷或 NaN 的直接算发散。',
-    p3: '根值判别：|aₙ|^{1/n} 在 n ∈ [m, 2m] 上的最大值（m = 10、100、1000、10⁴，取对数算，免得溢出）都一样，就是上极限，收敛半径是它的倒数。',
+    p3:
+      'π 的小数用马青公式（大整数）算 4000 位。每种系数取 ln aₙ：一是看 n ∈ [m, 2m] 上 aₙ^{1/n} 的最大值离 1 是否不到 0.02；' +
+      '二是看 aₙxⁿ 在 x = 0.95 时是否很小、在 x = 1.05 时是否很大。两种判断一致才算。C、E 取 m = 2000，别的取 m = 2×10⁶（B 从第 10⁶ 位以后全是 0）。',
     p4:
-      '直接把 n²/2ⁿ 加到第 200 项；另用逐项求导核对：G(x) = Σxⁿ（加到第 400 项），Σn²xⁿ = xG′(x) + x²G″(x)，' +
-      'G′、G″ 在 1/2 处用对称差商外推，和直接相加的结果相差不到 10⁻⁶。',
+      '直接加到第 200 项，按每家 n 个孩子、n − 1 个女孩分别算总人数之比和每家比例的平均；' +
+      '另用积分核对：第二个数是 1 − ∫₀^{1/2} dx/(1 − x)；第一个数用 Σ xⁿ 在 1/2 处的导数核对。',
   },
   compute() {
     // p1：aₙ = n/5ⁿ，取对数算，免得 5ⁿ 溢出
@@ -32,37 +34,69 @@ export const verification: Verification = {
       if (S.slice(1).every(Number.isFinite) && converges(S)) p2.push(i + 1);
     });
 
-    // p3：aₙ = (3 + (−1)ⁿ)ⁿ，ln|aₙ|/n
-    const rootA3 = (n: number): number => Math.exp((n * Math.log(3 + (-1) ** n)) / n);
-    const blockMax = [10, 100, 1000, 10_000].map((m) => {
-      let best = 0;
-      for (let n = m; n <= 2 * m; n++) best = Math.max(best, rootA3(n));
-      return best;
-    });
-    if (Math.max(...blockMax) - Math.min(...blockMax) > 1e-12) throw new Error('p3：各段的最大值不一样');
-    const R3 = 1 / blockMax[blockMax.length - 1];
-
-    // p4：Σ n²/2ⁿ
-    let direct = 0;
-    for (let n = 1; n <= 200; n++) direct += (n * n) / 2 ** n;
-    const G = (x: number): number => {
-      let s = 0;
-      let t = 1;
-      for (let n = 0; n <= 400; n++) {
-        s += t;
-        t *= x;
+    // p3：五种系数的 ln aₙ（aₙ = 0 时是 −∞）
+    const D = 4000;
+    const one = 10n ** BigInt(D + 20);
+    const arctanInverse = (q: bigint): bigint => {
+      let s = 0n;
+      let t = one / q;
+      for (let k = 0n; t !== 0n; k++) {
+        s += k % 2n === 0n ? t / (2n * k + 1n) : -(t / (2n * k + 1n));
+        t /= q * q;
       }
       return s;
     };
-    const Gprime = richardson((k) => (G(0.5 + 1 / k) - G(0.5 - 1 / k)) * (k / 2), 100, 4);
-    const Gsecond = richardson((k) => (G(0.5 + 1 / k) - 2 * G(0.5) + G(0.5 - 1 / k)) * k * k, 50, 4);
-    if (Math.abs(0.5 * Gprime + 0.25 * Gsecond - direct) > 1e-6) throw new Error('p4：逐项求导和直接相加不一致');
+    const piDigits = (4n * (4n * arctanInverse(5n) - arctanInverse(239n))).toString().slice(1, D + 1);
+    if (!piDigits.startsWith('14159265358979')) throw new Error('p3：π 的小数算错了');
+    const isSquare = (n: number): boolean => Number.isInteger(Math.sqrt(n));
+    const digitSum = [0];
+    for (const d of piDigits) digitSum.push(digitSum[digitSum.length - 1] + Number(d));
+    const lead = Math.log(Number('0.' + piDigits.slice(0, 15)));
+    const logs: { m: number; log: (n: number) => number }[] = [
+      { m: 2_000_000, log: (n) => n * Math.log(10) + lead },
+      { m: 2_000_000, log: (n) => (n <= 1_000_000 ? Math.log(9) : -Infinity) },
+      { m: 2000, log: (n) => Math.log(Number(piDigits[n - 1])) },
+      { m: 2_000_000, log: (n) => (isSquare(n) ? n * Math.log(2) : -Infinity) },
+      { m: 2000, log: (n) => Math.log(digitSum[n]) },
+    ];
+    const p3: number[] = [];
+    logs.forEach(({ m, log }, i) => {
+      let root = 0;
+      let small = -Infinity;
+      let large = -Infinity;
+      for (let n = m; n <= 2 * m; n++) {
+        const v = log(n);
+        root = Math.max(root, Math.exp(v / n));
+        small = Math.max(small, v + n * Math.log(0.95));
+        large = Math.max(large, v + n * Math.log(1.05));
+      }
+      const byRoot = Math.abs(root - 1) < 0.02;
+      const byTerms = small < -20 && large > 20;
+      if (byRoot !== byTerms) throw new Error('p3：两种判断不一致，选项 ' + (i + 1));
+      if (byRoot) p3.push(i + 1);
+    });
+
+    // p4：生到男孩为止
+    let children = 0;
+    let girls = 0;
+    let meanShare = 0;
+    for (let n = 1; n <= 200; n++) {
+      children += n / 2 ** n;
+      girls += (n - 1) / 2 ** n;
+      meanShare += (n - 1) / n / 2 ** n;
+    }
+    const geometric = (x: number): number => 1 / (1 - x);
+    const slope = richardson((k) => (geometric(0.5 + 1 / k) - geometric(0.5 - 1 / k)) * (k / 2), 100, 4);
+    if (Math.abs(1 - 1 / (0.5 * slope) - girls / children) > 1e-8) throw new Error('p4：第一个数两种算法不一致');
+    if (Math.abs(1 - adaptiveSimpson(geometric, 0, 0.5, 1e-13) - meanShare) > 1e-10) {
+      throw new Error('p4：第二个数两种算法不一致');
+    }
 
     return {
       p1: { type: 'number', value: R1 },
       p2: { type: 'choice', value: p2 },
-      p3: { type: 'number', value: R3 },
-      p4: { type: 'number', value: direct },
+      p3: { type: 'choice', value: p3 },
+      p4: { type: 'tuple', value: [girls / children, meanShare] },
     };
   },
 };

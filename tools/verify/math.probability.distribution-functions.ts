@@ -97,12 +97,12 @@ function agree(name: string, exact: Frac, sampled: number): void {
     throw new Error(`${name}：甲算出 ${exact}（${exact.toNumber()}），乙数出 ${sampled}，对不上`);
 }
 
-// ---- p1：阶梯形的分布函数，0（x<1）、0.15、0.6、1（x≥4） ----
+// ---- p1：凯特勒的身高表（10 万人里的人数），累加出题面的 F、G ----
 
-const F1 = (x: number): number => (x < 1 ? 0 : x < 3 ? 0.15 : x < 4 ? 0.6 : 1);
-/** 甲：分段的值写成分数；左极限就是左边那一段的值。 */
-const F1q = (x: Frac): Frac => (x.lt(Q(1)) ? ZERO : x.lt(Q(3)) ? Q(15, 100) : x.lt(Q(4)) ? Q(60, 100) : ONE);
-const F1qLeft = (x: Frac): Frac => (!Q(1).lt(x) ? ZERO : !Q(3).lt(x) ? Q(15, 100) : !Q(4).lt(x) ? Q(60, 100) : ONE);
+const MEASURED = [28620, 11580, 13990, 14410]; // 不超过 1.570、到 1.597、到 1.624、到 1.651
+const CALCULATED = [26345, 13182, 14502, 13982];
+const F1 = [28620, 40200, 54190, 68600]; // 题面的 F，乘了 10 万
+const G1 = [26345, 39527, 54029, 68011];
 
 // ---- p2：五个候选函数 ----
 
@@ -151,22 +151,38 @@ function solveP3(): { c: Frac; k: Frac } {
   return { c, k };
 }
 
-// ---- p4：0（x<0）、x/4（0≤x<1）、1/2、11/12、1（x≥3） ----
+// ---- p4：Y = min(X, 3.6)，F_Y(y) = 0.1y（0 ≤ y < 3.6），1（y ≥ 3.6） ----
 
-const F4 = (x: number): number => (x < 0 ? 0 : x < 1 ? x / 4 : x < 2 ? 0.5 : x < 3 ? 11 / 12 : 1);
-const F4q = (x: Frac): Frac =>
-  x.lt(ZERO) ? ZERO : x.lt(Q(1)) ? x.div(Q(4)) : x.lt(Q(2)) ? Q(1, 2) : x.lt(Q(3)) ? Q(11, 12) : ONE;
-/** 左极限：在分段点 a 处取左边那一段在 a 的值（x/4 那一段是连续的，左极限照式子代 a）。 */
-const F4qLeft = (x: Frac): Frac =>
-  !ZERO.lt(x) ? ZERO : !Q(1).lt(x) ? x.div(Q(4)) : !Q(2).lt(x) ? Q(1, 2) : !Q(3).lt(x) ? Q(11, 12) : ONE;
+const CAP = Q(36, 10);
+const F4q = (y: Frac): Frac => (y.lt(ZERO) ? ZERO : y.lt(CAP) ? y.div(Q(10)) : ONE);
+const F4qLeft = (y: Frac): Frac => (!ZERO.lt(y) ? ZERO : !CAP.lt(y) ? y.div(Q(10)) : ONE);
+
+/** 乙：两个真实强度 X，量程以下一样，以上的 0.64 一个全在 3.6，一个全在 20000。数样本点得五个选项各自的左边。 */
+function p4Model(above: number): { capped: (y: number) => number; probs: number[] } {
+  const N = 100_000;
+  const xs = Array.from({ length: N }, (_, i) => {
+    const u = (i + 0.5) / N;
+    return u < 0.36 ? 10 * u : above;
+  });
+  const share = (inEvent: (x: number) => boolean): number => xs.filter(inEvent).length / N;
+  return {
+    capped: (y) => share((x) => Math.min(x, 3.6) <= y),
+    probs: [
+      share((x) => Math.min(x, 3.6) === 3.6),
+      share((x) => x >= 3.6),
+      share((x) => x === 3.6),
+      share((x) => x > 3.6),
+      share((x) => x > 1 && x < 3.6),
+    ],
+  };
+}
 
 export const verification: Verification = {
   lesson: 'math.probability.distribution-functions',
   notes: {
     p1:
-      '甲：P(X=3) = F(3) − F(3−) = 0.6 − 0.15，P(X≥3) = 1 − P(X<3) = 1 − F(3−) = 1 − 0.15，用分数算。' +
-      '乙：Ω 取 (0,1) 里 20 万个等距中点、X 取 F 的广义逆，数 |X−3| < 1e-7、X > 3 − 1e-7 的样本点占多少，和甲差不过 5e-5。' +
-      '另核：三个跳跃 0.15、0.45、0.4 加起来是 1。',
+      '甲：题面的 F、G 乘 10 万，F(1.570) − G(1.570)；再看 F − G 从一个高度到下一个高度降了多少，把降的加起来，用整数算。' +
+      '乙：直接拿凯特勒表里各格的人数相减，只加量出来少的格，并核对各格累加起来就是题面的 F、G，四个高度上 F 都大于 G。',
     p2:
       '五个选项逐个数值查四条：[-20,20] 上步长 1/64 的格点（含分段点 0、1）和 ±100、±1000、±10000 上查单调不减；' +
       '在 ±50 到 ±6400 一串点上查趋于 0、1；每个格点上 h = 1e-6、1e-8、1e-10 时查 F(x+h) 贴近 F(x)（右连续）。' +
@@ -178,21 +194,21 @@ export const verification: Verification = {
       'P(1<X≤3) = F(3) − F(1) = (1 − 3/16) − (1 − 3/8) = 3/16。核对这样的 F 确是分布函数：k>0 时 1 − k/(1+x) 递增、F(0) = 1/4 ≥ 0、右连续。' +
       '乙：照 c=1、k=3/4 的 F 造随机变量数样本点（1 + 1e-7 < X < 3 + 1e-7），并核对 0 处的跳跃数出来是 1/4。',
     p4:
-      '甲：P(½<X<2) = F(2−) − F(½) = ½ − ⅛ = 3/8；P(1≤X≤2) = F(2) − F(1−) = 11/12 − ¼ = 2/3，左极限按分段写出，用分数算。' +
-      '另核：[0,1) 上连续地分到 ¼，1、2、3 处跳 ¼、5/12、1/12，合起来是 1；按这几块拆着加也得 3/8、2/3。' +
-      '乙：广义逆造随机变量，数 ½ + 1e-7 < X < 2 − 1e-7、1 − 1e-7 < X < 2 + 1e-7 的样本点。',
+      '甲：由 F_Y 和它的左极限用分数算，P(Y=3.6) = 1 − 0.36 = 0.64 = P(X≥3.6)，P(1<X<3.6) = 0.36 − 0.1 = 0.26。' +
+      '乙：造两个真实强度 X（量程以上的 0.64 全在 3.6，或者全在 20000），先核对两者的 min(X, 3.6) 的分布函数都是题面的 F_Y，' +
+      '再数样本点看五个等式在两个模型里各成不成立；「一定对」就是两个都成立（A、B 另有甲的推导）。',
   },
   compute() {
     // ---- p1 ----
-    const p1a = F1q(Q(3)).sub(F1qLeft(Q(3)));
-    const p1b = ONE.sub(F1qLeft(Q(3)));
-    const jumps1 = [Q(1), Q(3), Q(4)].map((a) => F1q(a).sub(F1qLeft(a)));
-    if (!jumps1.reduce((s, j) => s.add(j), ZERO).eq(ONE)) throw new Error('p1：跳跃加起来不是 1');
-    {
-      const xs = sampleX(F1, 0, 10, N_SAMPLE);
-      agree('p1 P(X=3)', p1a, fraction(xs, (x) => Math.abs(x - 3) < DELTA));
-      agree('p1 P(X≥3)', p1b, fraction(xs, (x) => x > 3 - DELTA));
-    }
+    const p1a = F1[0] - G1[0];
+    const gap = F1.map((f, i) => f - G1[i]);
+    if (gap.some((g) => g <= 0)) throw new Error('p1：四个高度上 F 不都大于 G');
+    const p1b = gap.slice(1).reduce((s, g, i) => s + Math.max(0, gap[i] - g), 0);
+    const cellShort = MEASURED.slice(1).map((m, i) => CALCULATED[i + 1] - m);
+    const cumulate = (cells: number[]): number[] => cells.map((_, i) => cells.slice(0, i + 1).reduce((s, v) => s + v, 0));
+    if (cumulate(MEASURED).join() !== F1.join() || cumulate(CALCULATED).join() !== G1.join()) throw new Error('p1：各格累加不是题面的 F、G');
+    if (cellShort.join() !== '1602,512,-428') throw new Error(`p1：解答里三格的差 ${cellShort.join()}`);
+    if (MEASURED[0] - CALCULATED[0] !== p1a || cellShort.filter((d) => d > 0).reduce((s, d) => s + d, 0) !== p1b) throw new Error('p1：两种算法不一致');
 
     // ---- p2 ----
     const props = P2_OPTIONS.map(checkProps);
@@ -227,26 +243,23 @@ export const verification: Verification = {
     }
 
     // ---- p4 ----
-    const p4a = F4qLeft(Q(2)).sub(F4q(Q(1, 2)));
-    const p4b = F4q(Q(2)).sub(F4qLeft(Q(1)));
-    {
-      // 拆成几块再加：连续部分在 (½, 1) 上是 (1 − ½)/4，1、2 处的跳跃
-      const jump = (a: Frac): Frac => F4q(a).sub(F4qLeft(a));
-      const cont = (a: Frac, b: Frac): Frac => b.sub(a).div(Q(4)); // [0,1) 里的连续部分
-      const total = cont(ZERO, Q(1)).add(jump(Q(1))).add(jump(Q(2))).add(jump(Q(3)));
-      if (!total.eq(ONE)) throw new Error('p4：各块加起来不是 1');
-      if (!cont(Q(1, 2), Q(1)).add(jump(Q(1))).eq(p4a)) throw new Error('p4：P(½<X<2) 两种算法不一致');
-      if (!jump(Q(1)).add(jump(Q(2))).eq(p4b)) throw new Error('p4：P(1≤X≤2) 两种算法不一致');
-      const xs = sampleX(F4, -1, 10, N_SAMPLE);
-      agree('p4 P(½<X<2)', p4a, fraction(xs, (x) => x > 0.5 + DELTA && x < 2 - DELTA));
-      agree('p4 P(1≤X≤2)', p4b, fraction(xs, (x) => x > 1 - DELTA && x < 2 + DELTA));
+    const jump = ONE.sub(F4qLeft(CAP));
+    const middle = F4qLeft(CAP).sub(F4q(ONE));
+    if (!jump.eq(Q(64, 100)) || !middle.eq(Q(26, 100))) throw new Error('p4：甲算出的数不对');
+    const claimed = [0.64, 0.64, 0.64, 0, 0.9];
+    const models = [3.6, 20000].map(p4Model);
+    for (const m of models) {
+      for (const y of [-1, 0.5, 1, 2, 3.5, 3.6, 5, 100])
+        if (Math.abs(m.capped(y) - F4q(Q(Math.round(y * 10), 10)).toNumber()) > TOL_SAMPLE) throw new Error(`p4：y=${y} 处读数的分布函数不是题面的`);
+      if (Math.abs(m.probs[0] - jump.toNumber()) > TOL_SAMPLE || Math.abs(m.probs[4] - middle.toNumber()) > TOL_SAMPLE) throw new Error('p4：甲、乙不一致');
     }
+    const p4 = claimed.flatMap((v, i) => (models.every((m) => Math.abs(m.probs[i] - v) < TOL_SAMPLE) ? [i + 1] : []));
 
     return {
-      p1: { type: 'tuple', value: [p1a.toNumber(), p1b.toNumber()] },
+      p1: { type: 'tuple', value: [p1a, p1b] },
       p2: { type: 'choice', value: chosen },
       p3: { type: 'number', value: p3.toNumber() },
-      p4: { type: 'tuple', value: [p4a.toNumber(), p4b.toNumber()] },
+      p4: { type: 'choice', value: p4 },
     };
   },
 };

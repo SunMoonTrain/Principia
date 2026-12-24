@@ -123,14 +123,37 @@ function binomialParams(d: Dist): { n: number; p: Frac } | null {
   return { n: m, p };
 }
 
-// ---- p1：6 粒种子，各粒发芽的概率 1/3、相互独立，恰好 2 粒发芽 ----
+// ---- p1：佩皮斯的赌。掷 n 颗骰子，至少 m 个 6 点 ----
 
-function p1Value(): { value: Frac; formula: Frac } {
-  const d = successCountByProduct(Array.from({ length: 6 }, () => F(1, 3)));
-  const value = d.get(2) ?? ZERO;
-  const formula = new Frac(binom(6, 2)).mul(F(1, 3).pow(2)).mul(F(2, 3).pow(4));
-  if (!value.eq(formula)) throw new Error('p1 枚举和 C(6,2)(1/3)^2(2/3)^4 不一致');
-  return { value, formula };
+/** 甲：公式，1 减去 0..m−1 个 6 点的概率。乙：一颗一颗地掷，逐颗更新 6 点个数的分布，再加起不少于 m 的。 */
+function p1Win(n: number, m: number, p: Frac): Frac {
+  let lose = ZERO;
+  for (let k = 0; k < m; k++) lose = lose.add(new Frac(binom(n, k)).mul(p.pow(k)).mul(ONE.sub(p).pow(n - k)));
+  let d: Dist = new Map([[0, ONE]]);
+  for (let i = 0; i < n; i++) {
+    const next: Dist = new Map();
+    for (const [v, pr] of d) {
+      addTo(next, v + 1, pr.mul(p));
+      addTo(next, v, pr.mul(ONE.sub(p)));
+    }
+    d = next;
+  }
+  let win = ZERO;
+  for (const [v, pr] of d) if (v >= m) win = win.add(pr);
+  if (!win.eq(ONE.sub(lose))) throw new Error(`p1 掷 ${n} 颗：两种算法不一致`);
+  return win;
+}
+
+function p1Value(): { six: Frac; twelve: Frac; eighteen: Frac } {
+  const p = F(1, 6);
+  const r = { six: p1Win(6, 1, p), twelve: p1Win(12, 2, p), eighteen: p1Win(18, 3, p) };
+  // 12 颗以内还可以用乘积样本空间逐个枚举结果序列核对
+  let byProduct = ZERO;
+  for (const [v, pr] of successCountByProduct(Array.from({ length: 12 }, () => p))) if (v >= 2) byProduct = byProduct.add(pr);
+  if (!byProduct.eq(r.twelve)) throw new Error('p1 掷 12 颗：枚举和公式不一致');
+  // 解答里说的：6 点的概率是 1/4 时，乙反而比甲容易赢
+  if (!(p1Win(12, 2, F(1, 4)).toNumber() > p1Win(6, 1, F(1, 4)).toNumber())) throw new Error('p1 灌铅骰子的比较不对');
+  return r;
 }
 
 // ---- p2：五个随机变量，逐个按题意造出精确的分布，再判是不是 B(n, p) ----
@@ -288,8 +311,8 @@ export const verification: Verification = {
   lesson: 'math.probability.discrete-distributions',
   notes: {
     p1:
-      '6 次相互独立的试验，每次成功的概率 1/3：枚举 2^6 个发芽与否的序列，序列的概率是各次之积，加起恰有 2 个成功的；' +
-      '和 C(6,2)(1/3)^2(2/3)^4 = 80/243 对照（有理数精确）。',
+      '掷 12 颗至少两个 6 点、掷 18 颗至少三个 6 点：用公式算 1 减去不够的概率，再一颗一颗地掷、逐颗更新个数的分布来加，有理数精确地对照；' +
+      '掷 12 颗的另枚举 2^12 个是不是 6 点的序列核对。',
     p2:
       '逐个造出精确的分布再判：A 枚举 6^8 个等可能的点数序列数 1 或 6 的次数；B 球编号 1–8、1–5 号红，枚举 8^4 个等可能的结果数红球；' +
       'C 枚举 10! 个排列数不动点；D 由 B(8,1/6) 的公式给 X（另用乘积样本空间核对）再取 8 − X；E 两次独立投篮的 4 个结果按乘积给概率。' +
@@ -308,7 +331,7 @@ export const verification: Verification = {
     const r3 = p3Value();
     const r4 = p4Value();
     return {
-      p1: { type: 'number', value: r1.value.toNumber() },
+      p1: { type: 'tuple', value: [r1.twelve.toNumber(), r1.eighteen.toNumber()] },
       p2: { type: 'choice', value: r2.chosen },
       p3: { type: 'number', value: r3.value.toNumber() },
       p4: { type: 'number', value: r4.value.toNumber() },
@@ -318,7 +341,7 @@ export const verification: Verification = {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const r1 = p1Value();
-  console.log(`p1 枚举 ${r1.value}，公式 ${r1.formula}`);
+  console.log(`p1 掷 6、12、18 颗：${r1.six.toNumber()}、${r1.twelve.toNumber()}、${r1.eighteen.toNumber()}`);
   for (const line of p2Check().table) console.log(`p2 ${line}`);
   console.log(`p3 ${p3Value().detail}`);
   const r4 = p4Value();

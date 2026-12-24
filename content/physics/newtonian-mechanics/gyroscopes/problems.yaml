@@ -1,36 +1,46 @@
 - id: p1
   tier: easy
   statement: |
-    陀螺仪的转子对对称轴的转动惯量是$5.0\times10^{-4}\,\mathrm{kg\cdot m^2}$，以$400\,\mathrm{rad/s}$自转。整个陀螺仪的质量是$0.20\,\mathrm{kg}$，质心离支点$5.0\,\mathrm{cm}$。$g$取$9.8\,\mathrm{m/s^2}$。
+    1852 年，傅科（Léon Foucault）造了一只陀螺，想让人亲眼看见地球在转。它的轴能朝任何方向摆，不受力矩时就一直对着同一颗星，脚下的地球却在转。他从显微镜里看着轴慢慢偏过去，给这件东西起名叫陀螺仪。
 
-    用陀螺仪近似，进动的角速度是多少？以$\mathrm{rad/s}$为单位，保留两位有效数字。
+    麻烦在支点。转子只要没有正好支在质心上，重力就会让轴自己进动，和地球自转混在一起。设转子是半径$5.0\,\mathrm{cm}$的均匀圆盘，每秒转$150$圈。质心沿着轴偏离支点多远，它进动的角速度就和地球自转的一样大？
+
+    没告诉你转子多重，其实够算。地球自转一周取$86164\,\mathrm s$，$g$取$9.8\,\mathrm{m/s^2}$，用陀螺仪近似。以微米（$10^{-6}\,\mathrm m$）为单位，保留两位有效数字。
   answer:
     type: number
-    value: 0.20*9.8*0.050/(5.0e-4*400)
+    value: 0.050^2*(2*pi*150)*(2*pi/86164)/(2*9.8)*1e6
     unit: |
-      $\mathrm{rad/s}$
-  tolerance: { rel: 5.0e-3 }
+      微米
+  tolerance: { rel: 1.0e-2 }
   hints:
     - |
-      进动的角速度由重力矩和自转的角动量决定。
+      进动的角速度由重力矩和自转的角动量决定。把要求的距离当作$l$，再写出圆盘的转动惯量，看质量还在不在。
     - |
-      ${\dot\varphi=\frac{Mgl}{I_3\omega_3}}$。质量是整个陀螺仪的，转动惯量是转子的。
+      圆盘的${I_3=\frac12MR^2}$，所以${\dot\varphi=\frac{Mgl}{I_3\omega_3}=\frac{2gl}{R^2\omega_3}}$。令它等于地球自转的角速度$\frac{2\pi}{86164\,\mathrm s}$。
     - |
-      重力矩的系数是${0.20\times9.8\times0.050\,\mathrm{N\cdot m}=0.098\,\mathrm{N\cdot m}}$，自转的角动量是${5.0\times10^{-4}\times400\,\mathrm{kg\cdot m^2/s}=0.20\,\mathrm{kg\cdot m^2/s}}$。
+      自转的角速度是${2\pi\times150\,\mathrm{rad/s}\approx942\,\mathrm{rad/s}}$，地球自转的是$7.29\times10^{-5}\,\mathrm{rad/s}$。所以
 
-      相除，${\dot\varphi=0.49\,\mathrm{rad/s}}$，填 0.49。
+      $$
+      l=\frac{0.050^2\times942\times7.29\times10^{-5}}{2\times9.8}\,\mathrm m\approx8.8\times10^{-6}\,\mathrm m .
+      $$
+
+      填 8.8。
   solution: |
-    重力矩的系数和自转的角动量依次是
+    圆盘的转动惯量是$\frac12MR^2$，代进进动的公式，质量约掉了：
 
     $$
-    Mgl=0.20\times9.8\times0.050\,\mathrm{N\cdot m}=0.098\,\mathrm{N\cdot m},
+    \dot\varphi=\frac{Mgl}{\frac12MR^2\omega_3}=\frac{2gl}{R^2\omega_3} .
     $$
 
+    令它等于地球自转的角速度${\Omega=\frac{2\pi}{86164}\,\mathrm{rad/s}\approx7.29\times10^{-5}\,\mathrm{rad/s}}$，
+
     $$
-    I_3\omega_3=5.0\times10^{-4}\times400\,\mathrm{kg\cdot m^2/s}=0.20\,\mathrm{kg\cdot m^2/s} .
+    l=\frac{R^2\omega_3\Omega}{2g}=\frac{0.050^2\times942\times7.29\times10^{-5}}{2\times9.8}\,\mathrm m\approx8.8\times10^{-6}\,\mathrm m .
     $$
 
-    所以${\dot\varphi=\frac{Mgl}{I_3\omega_3}=0.49\,\mathrm{rad/s}}$。它比自转的$400\,\mathrm{rad/s}$小得多，陀螺仪近似成立。
+    只有$8.8$微米，约是一根头发丝粗细的十分之一。支偏了这么一点，没有地球自转，轴也会照样慢慢转过去，一天一圈。
+
+    这就是当年真正的难处：道理几句话就说清了，难在把转子做得极匀，支得极准。照公式看，转子越大、转得越快，就越不怕这一点偏差。
 
 - id: p2
   tier: easy
@@ -76,36 +86,46 @@
 - id: p3
   tier: medium
   statement: |
-    飞轮看成质量$1.5\,\mathrm{kg}$、半径$0.10\,\mathrm m$的均匀圆盘，以$100\,\mathrm{rad/s}$绕自己的轴自转。轴保持水平，一端架在支点上，飞轮的中心离支点$0.15\,\mathrm m$。轴的质量不计，$g$取$9.8\,\mathrm{m/s^2}$。
+    第一次世界大战里有一种「骆驼」战斗机（Sopwith Camel）。它的发动机气缸连着螺旋桨一起转，机头里就像装了一只大陀螺。飞行员说它脾气怪：一转弯，机头就自己往上抬，或者往下栽，要看往哪边转。
 
-    用陀螺仪近似，轴绕竖直线进动一圈要多长时间？以$\mathrm s$为单位，保留三位有效数字。
+    从座舱往前看，发动机和螺旋桨顺时针转，每分钟$1250$圈。设它们对转轴的转动惯量是$15\,\mathrm{kg\cdot m^2}$。飞机保持水平，以$0.50\,\mathrm{rad/s}$向左转弯。只管这只陀螺，用陀螺仪近似。
+
+    为了不让机头乱跑，尾翼要额外受到多大的竖直方向的力？设尾翼在飞机质心后面$4.0\,\mathrm m$。以$\mathrm N$为单位，保留三位有效数字，力向上填正数，向下填负数。
   answer:
     type: number
-    value: 2*pi*0.5*1.5*0.10^2*100/(1.5*9.8*0.15)
+    value: 15*(1250*2*pi/60)*0.50/4.0
     unit: |
-      $\mathrm s$
+      $\mathrm N$
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      圆盘对自己的轴的转动惯量是$\frac12MR^2$。轴水平时公式照样用。
+      平常是由力矩求轴怎样转。这回反过来，轴怎样转已经知道，要问的是力矩。自转的角动量指向机头还是机尾？
     - |
-      ${\dot\varphi=\frac{Mgl}{I_3\omega_3}}$，进动一圈的时间是${T=\frac{2\pi}{\dot\varphi}}$。
-    - |
-      转动惯量是$7.5\times10^{-3}\,\mathrm{kg\cdot m^2}$，所以${I_3\omega_3=0.75\,\mathrm{kg\cdot m^2/s}}$。重力矩是${1.5\times9.8\times0.15\,\mathrm{N\cdot m}\approx2.21\,\mathrm{N\cdot m}}$。
+      由右手定则，角动量$\vb L$指向正前方，大小是$I\omega$。飞机向左转，$\vb L$的末端往左走，每秒改变$I\omega\Omega$，${\Omega=0.50\,\mathrm{rad/s}}$。力矩就要指向左边。
 
-      相除，${\dot\varphi\approx2.94\,\mathrm{rad/s}}$，${T=\frac{2\pi}{2.94}\,\mathrm s\approx2.14\,\mathrm s}$，填 2.14。
+      尾翼上什么方向的力，对质心的力矩指向左边？
+    - |
+      ${\omega=\frac{2\pi\times1250}{60}\,\mathrm{rad/s}\approx130.9\,\mathrm{rad/s}}$，${I\omega\approx1963\,\mathrm{kg\cdot m^2/s}}$。需要的力矩是${1963\times0.50\,\mathrm{N\cdot m}\approx982\,\mathrm{N\cdot m}}$，指向左边。
+
+      右手拇指指左，四指弯曲的方向是机尾往上、机头往下。所以尾翼受的力向上，大小是${\frac{982}{4.0}\,\mathrm N\approx245\,\mathrm N}$，填 245。
   solution: |
-    飞轮的转动惯量是
+    从座舱往前看顺时针转，由右手定则，自转的角动量$\vb L$指向正前方，大小是
 
     $$
-    I_3=\frac12\times1.5\times0.10^2\,\mathrm{kg\cdot m^2}=7.5\times10^{-3}\,\mathrm{kg\cdot m^2} .
+    I\omega=15\times\frac{2\pi\times1250}{60}\,\mathrm{kg\cdot m^2/s}\approx1963\,\mathrm{kg\cdot m^2/s} .
     $$
 
-    所以${I_3\omega_3=0.75\,\mathrm{kg\cdot m^2/s}}$。重力矩${Mgl=1.5\times9.8\times0.15\,\mathrm{N\cdot m}\approx2.21\,\mathrm{N\cdot m}}$。
+    飞机以${\Omega=0.50\,\mathrm{rad/s}}$向左转，$\vb L$跟着转。它的变化率是$\boldsymbol\Omega\times\vb L$，指向左边，大小是${I\omega\Omega\approx982\,\mathrm{N\cdot m}}$。力矩必须等于它。
 
-    相除，${\dot\varphi\approx2.94\,\mathrm{rad/s}}$，进动一圈用${T=\frac{2\pi}{\dot\varphi}\approx2.14\,\mathrm s}$。
+    指向左边的力矩，是把机尾往上掀、机头往下压的力矩。尾翼受的力就要向上，大小是
 
-    ${\frac{\dot\varphi}{\omega_3}\approx0.03}$，近似还算成立。
+    $$
+    \frac{982}{4.0}\,\mathrm N\approx245\,\mathrm N .
+    $$
+
+    飞行员要是不管，没有这份力矩，机头就往上抬。向右转弯，一切反过来，机头往下栽。飞行员说的正是这样。
+
+    相传有人为了向左转$90^\circ$，宁可向右转$270^\circ$。后来装上仪器试飞，稳稳地转弯时，向左、向右差不多一样快。陀螺只管机头抬不抬，照这里设的数，尾翼上添一个约 25 千克重的力就压住了。
 
 - id: p4
   tier: medium

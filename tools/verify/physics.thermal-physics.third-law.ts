@@ -7,9 +7,9 @@
 //     确认它和 T 成正比，再由 C/T 的数值积分得熵，定出的 g 满足 C = bT 里题给的 b。
 //   p4 除了二分解 S(T_{n+1}, X_A) = S(T_n, X_B)，再把绝热改 X 的一步当成一条连续的可逆路径，用四阶龙格-库塔法积
 //     dT/dλ = −(∂S/∂λ)/(∂S/∂T)（S = (1 + λ)aT³，λ 从 0 到 1），一步步数到第一次低于 1 mK。
-// 选择题拿三类具体的模型（盐取两组参数，共四个）逐条找反例、对照真值（数写在 notes 里）：
-//   盐：每摩尔一份自旋 1/2，加上晶格的 T³ 项；自旋之间的相互作用用内场 b 代替（外场 B 换成 √(B² + b²)），所以 T → 0 时熵趋于零。
-//   金属：S(T, p) = b(p)T + (a(p)/3)T³，两个压强下 a、b 各不相同。
+// 选择题拿几种具体的顺磁盐逐条对照（数写在 notes 里）：
+//   硫酸钆：每摩尔一份 J = 7/2、g = 2 的磁矩，加上晶格的 T³ 项；磁矩之间的作用用内场 b 代替（外场 B 换成 √(B² + b²)），所以 T → 0 时熵趋于零。
+//   内场取到使 3.4 K、0.8 T 撤到零场正好是 0.53 K；另取两种自旋 1/2 的盐。热量由内能和 ∫M dB 按第一定律另算一遍，不用 TΔS。
 //   题 4 的系统：S(T, X_A) = 2aT³，S(T, X_B) = aT³。
 // 单独运行：npx tsx tools/verify/physics.thermal-physics.third-law.ts
 
@@ -45,26 +45,48 @@ interface Model {
   T0: number;
 }
 
-/** 自旋 1/2 的顺磁盐：x = μ_B √(B² + b²)/(k_B T)，熵 R[ln(2cosh x) − x tanh x]，再加晶格的 (a/3)T³。 */
-function saltEntropy(T: number, B: number, b: number, aLattice: number): number {
-  const x = (MU_B_OVER_KB * Math.hypot(B, b)) / T;
-  const lnc = x > 30 ? x : Math.log(2 * Math.cosh(x));
-  const spin = x > 300 ? 2 * x * Math.exp(-2 * x) : lnc - x * Math.tanh(x);
-  return R * Math.max(spin, 0) + (aLattice / 3) * T ** 3;
+/** 角动量 J、g = 2 的磁矩：熵、内能（含和有效场的作用能）、磁矩的投影，都由配分和直接求。每摩尔。 */
+function levels(T: number, Beff: number, J: number): { S: number; U: number; M: number } {
+  let z = 0;
+  let e = 0;
+  const w: number[] = [];
+  const es: number[] = [];
+  for (let m = -J; m <= J + 1e-9; m += 1) {
+    const en = 2 * MU_B_OVER_KB * Beff * (J - m); // 从最低能级算起，K
+    const f = Math.exp(-en / T);
+    es.push(en);
+    w.push(f);
+    z += f;
+    e += en * f;
+  }
+  const mean = e / z;
+  const ground = -2 * MU_B_OVER_KB * Beff * J;
+  return { S: R * (mean / T + Math.log(z)), U: R * (ground + mean), M: Beff > 0 ? (-R * (ground + mean)) / Beff : 0 };
 }
 
-const models: Model[] = [
-  { name: '盐（内场 0.01 T，B：0 ↔ 5 T）', S: (T, B) => saltEntropy(T, B, 0.01, 2e-4), XA: 0, XB: 5, T0: 1 },
-  { name: '盐（内场 0.05 T，B：0.1 ↔ 2 T）', S: (T, B) => saltEntropy(T, B, 0.05, 2e-4), XA: 0.1, XB: 2, T0: 1 },
-  {
-    name: '金属（两个压强）',
-    S: (T, p) => (p === 0 ? 1.0e-3 * T + (2.0e-4 / 3) * T ** 3 : 0.7e-3 * T + (1.4e-4 / 3) * T ** 3),
-    XA: 0,
-    XB: 1,
-    T0: 4,
-  },
-  { name: '题 4：2aT³ 与 aT³', S: (T, X) => (X === 0 ? 2 : 1) * 1e-3 * T ** 3, XA: 0, XB: 1, T0: 1 },
+interface Salt extends Model {
+  J: number;
+  b: number;
+  aLattice: number;
+}
+const salt = (name: string, J: number, b: number, aLattice: number, XB: number, T0: number): Salt => ({
+  name,
+  J,
+  b,
+  aLattice,
+  XA: 0,
+  XB,
+  T0,
+  S: (T, B) => levels(T, Math.hypot(B, b), J).S + (aLattice / 3) * T ** 3,
+});
+/** 硫酸钆的内场：使 3.4 K、0.8 T 可逆地撤到零场时正好是 0.53 K。 */
+const bGd = bisect((b) => coolStep(salt('试', 3.5, b, 2e-4, 0.8, 3.4), 3.4) - 0.53, 0.02, 0.6);
+const salts: Salt[] = [
+  salt(`硫酸钆（内场 ${bGd.toFixed(3)} T）`, 3.5, bGd, 2e-4, 0.8, 3.4),
+  salt('自旋 1/2（内场 0.05 T）', 0.5, 0.05, 2e-4, 0.8, 3.4),
+  salt('自旋 1/2（内场 0.01 T，5 T）', 0.5, 0.01, 1e-3, 5, 1),
 ];
+const system4: Model = { name: '题 4：2aT³ 与 aT³', S: (T, X) => (X === 0 ? 2 : 1) * 1e-3 * T ** 3, XA: 0, XB: 1, T0: 1 };
 
 /**
  * 等温改 X、再绝热改回（extra 是绝热那一步里多产生的熵，可逆时为 0），返回末温。
@@ -82,7 +104,7 @@ export const verification: Verification = {
   lesson: 'physics.thermal-physics.third-law',
   notes: {
     p1: 'dS = C dT/T = b dT，S(4.0 K) = b·4.0 = 2.76×10⁻³；分段累加（吸的热 ÷ 温度）从 ε 加到 4 K，ε → 0 外推核对；微观：费米-狄拉克分布、常数态密度，数值求 C ∝ T，再积 C/T 得熵核对。',
-    p2: 'A：四个模型各走 60 步，温度都严格大于零（金属、题 4 的系统再走 400 步），错（第三定律：T → 0 时两条 S-T 曲线汇合）；对照：内场取 0 的自旋模型 S(0 场) = R ln2 不随 T 变，违反第三定律，一步就到 0，这正是错的来处。B：金属的两个压强、盐的两个磁场下，热容 T·∂S/∂T 在 T = 10⁻⁵ K 时都小于 10⁻⁷ J/(mol·K)（10⁻¹ K 时最大的约 2.8 J/(mol·K)，是 0.1 T 下的盐），对。C：每个模型在可逆末态的熵上再加 1%、5%、20% 的「不可逆产生的熵」（限于不超过 X_A 那条曲线在原温度的熵），末温都更高，错（S 随 T 严格增加）。D：金属的两个压强（还有盐的 0 T、5 T）熵差在 T = 10⁻¹、10⁻³、10⁻⁵ K 时逐次变小、趋于 0，对。E：T = 0.5、1、2、4 K，B 从 0 到 1、2、5 T：直接算 Q = TΔS 为负（盐向热库放热），并用 Q = ΔU + ∫M dB（U = −N μ_eff 项的期望值，含和外场的作用能）对上；等温不可逆时由总熵不减 Q ≤ TΔS，放热更多，选项没说可逆也是错。所以选 B、D。',
+    p2: '硫酸钆的模型（J = 7/2、g = 2，内场约 0.126 T，晶格 T³ 项）由 3.4 K、0.8 T 撤到零场正好 0.53 K，另有两种自旋 1/2 的盐。A：等温加磁场，Q = ΔU + ∫M dB（第一定律）为负，和 TΔS 对得上，对。B：沿熵不变的路径分小步撤磁场，按第一定律累加的热量是 0；单看小磁针的熵（不算晶格），末态和加着磁场时几乎一样，比加磁场以前小，错。C：撤磁场时多产生 1%、5%、20% 的熵，末温都更高，错。D：零磁场下从末温升回起点吸的热由内能之差算，再把热容沿温度累加核对，都比加磁场时放的热少（硫酸钆 1.77 对 6.34 J/mol，每摩尔钆），对。E：硫酸钆从 1.5 K 起步到约 0.23 K，只降约 1.27 K，比 2.87 K 少（当年的记录约 0.25 K）；另两种盐按同样的比例降低起点，也都降得少，错。所以选 A、D。',
     p3: 'Q = ∫C dT = (a/4)(5⁴ − 2⁴) + (b/2)(5² − 2²) = 0.04095 J，ΔS = ∫(C/T) dT = (a/3)(5³ − 2³) + b(5 − 2) = 0.0108 J/K；中点法分段累加（理查森外推）核对。',
     p4: '每一步可逆绝热：2aT_{n+1}³ = aT_n³，T_n = 2^{−n/3} K；n > 3 log₂1000 ≈ 29.9，最少 30 步（第 29 步 1.23 mK，第 30 步 1/1024 K ≈ 0.977 mK）；二分解熵相等、RK4 积连续的绝热路径各数一遍。',
   },
@@ -119,85 +141,49 @@ export const verification: Verification = {
     const p1 = exact1;
 
     // ---------- p2 ----------
-    // A：等温、绝热交替走许多步
-    let optA = false;
-    for (const m of models) {
-      let T = m.T0;
-      let reached = false;
-      for (let k = 0; k < 60; k++) {
-        const next = coolStep(m, T);
-        check(next < T || next === T, `p2 A：${m.name} 每一步都不升温`);
-        if (next <= 0) reached = true;
-        T = next;
-      }
-      check(T > 0, `p2 A：${m.name} 60 步后 T = ${T} > 0`);
-      if (reached) optA = true;
-    }
-    for (const m of models.slice(2)) {
-      let T = m.T0;
-      for (let k = 0; k < 400; k++) T = coolStep(m, T);
-      check(T > 0, `p2 A：${m.name} 400 步后 T = ${T} > 0`);
-    }
-    // 对照：没有内场的自旋（B = 0 时 S ≡ R ln2，和 T 无关，违反第三定律）绝热降到 B = 0 时，一步就到 T = 0：上面的判据分得出两种情形
-    const broken: Model = { name: '没有内场的自旋（违反第三定律）', S: (T, B) => saltEntropy(T, B, 0, 0), XA: 0, XB: 5, T0: 1 };
-    agree(broken.S(0.01, 0), R * Math.log(2), 'p2 A 的对照：没有内场时 B = 0 处熵恒为 R ln 2', 1e-9);
-    check(broken.S(1, 5) < R * Math.log(2), 'p2 A 的对照：B = 5 T、1 K 时熵比 R ln2 小');
-    check(coolStep(broken, 1) === 0, 'p2 A 的对照：违反第三定律的系统一步到 T = 0');
-
-    // B：压强（磁场）不变时的热容 T ∂S/∂T
-    const cOf = (S: (T: number) => number, T: number) => {
-      const h = 1e-4 * T;
-      return (T * (S(T + h) - S(T - h))) / (2 * h);
-    };
-    let optB = true;
-    for (const m of models) {
-      for (const X of [m.XA, m.XB]) {
-        // 金属是 bT：10⁻¹ K 时 10⁻⁴ 量级，到 10⁻⁵ K 时 10⁻⁸ 量级；盐的自旋部分在 T 远小于 μ_B·b/k_B 时按指数消失
-        const last = cOf((t) => m.S(t, X), 1e-5);
-        if (!(last < 1e-7 && last >= -1e-12)) optB = false;
-      }
-    }
-    // C：绝热那一步不可逆（熵增加 extra），末温反而更高
+    let optA = true;
+    let optB = false;
     let optC = false;
-    for (const m of models) {
-      const reversible = coolStep(m, m.T0);
-      const SAnow = m.S(m.T0, m.XA);
-      const SBnow = m.S(m.T0, m.XB);
-      check(SAnow > SBnow, `p2 C：${m.name} X_A 那条曲线在上`);
-      for (const frac of [0.01, 0.05, 0.2]) {
-        const extra = frac * (SAnow - SBnow);
-        const t = coolStep(m, m.T0, extra);
-        if (t < reversible) optC = true;
-        check(t > reversible, `p2 C：${m.name} 多产生 ${frac * 100}% 的熵，末温更高`);
-      }
-    }
-    // D：两个 X 下的熵之差
     let optD = true;
-    for (const m of models) {
-      const d = [1e-1, 1e-3, 1e-5].map((T) => Math.abs(m.S(T, m.XA) - m.S(T, m.XB)));
-      if (!(d[1] < d[0] && d[2] < d[1] + 1e-300 && d[2] < 1e-8)) optD = false;
-    }
-    // E：等温加强磁场，热库得到的热（盐放热：Q < 0）；Q = TΔS 与 Q = ΔU + ∫M dB（W_on = −∫M dB）对上
     let optE = false;
-    for (const T of [0.5, 1, 2, 4]) {
-      for (const B1 of [1, 2, 5]) {
-        const bInt = 0.01;
-        const S0 = saltEntropy(T, 0, bInt, 0);
-        const S1 = saltEntropy(T, B1, bInt, 0);
-        const qEntropy = T * (S1 - S0);
-        // 把内场也并进同一个有效场：U = −R·θ·|B_eff|·tanh(θ|B_eff|/T)，θ = μ_B/k_B，M 的共轭量 ∫ M dB_eff 换成对 B 积分
-        const th = MU_B_OVER_KB;
-        const Beff = (B: number) => Math.hypot(B, bInt);
-        const U = (B: number) => -R * th * Beff(B) * Math.tanh((th * Beff(B)) / T);
-        // dU|_S = −M dB，其中 −∂F/∂B = M = R θ (B/B_eff) tanh(θ B_eff/T)
-        const M = (B: number) => R * th * (B / Beff(B)) * Math.tanh((th * Beff(B)) / T);
-        const workOn = -integrate(M, 0, B1, 256, 16); // 外界对盐做的功（含与外场的作用能），dW = −M dB
-        const qEnergy = U(B1) - U(0) - workOn;
-        agree(qEnergy, qEntropy, `p2 E：T = ${T} K、B = ${B1} T 时 Q = ΔU − W 与 TΔS 一致`, 1e-7);
-        check(qEntropy < 0, `p2 E：T = ${T} K、B 0→${B1} T 时盐放热`);
-        if (qEntropy > 0) optE = true;
-      }
+    for (const m of salts) {
+      const Beff = (B: number) => Math.hypot(B, m.b);
+      const U = (T: number, B: number) => levels(T, Beff(B), m.J).U + (m.aLattice * T ** 4) / 4;
+      // dU|_S = −M dB，M 是沿外场的分量
+      const M = (T: number, B: number) => (levels(T, Beff(B), m.J).M * B) / Beff(B);
+      const SA = m.S(m.T0, 0);
+      const SB = m.S(m.T0, m.XB);
+      // A：等温加磁场吸的热，按第一定律
+      const q = U(m.T0, m.XB) - U(m.T0, 0) + integrate((B) => M(m.T0, B), 0, m.XB, 128, 16);
+      agree(q, m.T0 * (SB - SA), `p2 A ${m.name}：ΔU + ∫M dB = TΔS`, 1e-8);
+      if (!(q < 0)) optA = false;
+      // 沿等熵路径撤磁场，按第一定律分段累加热量，核对它确实是绝热的
+      const Tend = coolStep(m, m.T0);
+      const tOf = (B: number) => bisect((t) => m.S(t, B) - SB, Tend * 0.5, m.T0 * 1.5);
+      const heat = U(Tend, 0) - U(m.T0, m.XB) - integrate((B) => M(tOf(B), B), 0, m.XB, 64, 16);
+      check(Math.abs(heat) < 1e-6 * Math.abs(q), `p2 ${m.name}：撤磁场时热量是 0`);
+      check(Tend < m.T0, `p2 ${m.name}：撤磁场后变冷`);
+      // B：只看小磁针自己的熵（不算晶格），撤光磁场以后有没有回到加磁场以前
+      const spin = (T: number, B: number) => levels(T, Beff(B), m.J).S;
+      if (spin(Tend, 0) > spin(m.T0, 0) - 0.05 * (SA - SB)) optB = true;
+      agree(spin(Tend, 0), spin(m.T0, m.XB), `p2 B ${m.name}：小磁针差不多还是加着磁场时那么乱`, 5e-3);
+      check(m.S(m.T0, 0) - spin(m.T0, 0) < 5e-3 * m.S(m.T0, 0), `p2 ${m.name}：熵几乎全来自小磁针`);
+      // C
+      for (const frac of [0.01, 0.05, 0.2]) if (coolStep(m, m.T0, frac * (SA - SB)) <= Tend) optC = true;
+      // D：零磁场下从末温升回起点吸的热，一套由内能之差，一套把零磁场的热容（内能的差商）沿温度累加
+      const qBack = U(m.T0, 0) - U(Tend, 0);
+      const cap = (T: number) => (U(T * 1.0001, 0) - U(T * 0.9999, 0)) / (0.0002 * T);
+      agree(integrate(cap, Tend, m.T0, 128, 16), qBack, `p2 D ${m.name}：升回起点吸的热`, 1e-6);
+      agree(integrate((T) => cap(T) / T, Tend, m.T0, 128, 16), SA - SB, `p2 D ${m.name}：两次熵变大小相等`, 1e-6);
+      if (!(qBack > 0 && qBack < -q)) optD = false;
+      // E：起点降到 1.5/3.4 倍（硫酸钆就是 1.5 K），以及更低
+      for (const r of [1.5 / 3.4, 0.2, 0.05]) if (r * m.T0 - coolStep(m, r * m.T0) >= m.T0 - Tend) optE = true;
     }
+    agree(coolStep(salts[0], 3.4), 0.53, 'p2：硫酸钆的模型从 3.4 K 到 0.53 K', 1e-9);
+    // 当年从 1.5 K 起步冷到约 0.25 K，模型给 0.23 K
+    check(Math.abs(coolStep(salts[0], 1.5) - 0.25) < 0.03, 'p2 E：硫酸钆的模型从 1.5 K 起步，末温接近当年的 0.25 K');
+    // 题面的数本身就够：末温总大于零，所以降的不到 1.5 K，而 3.4 − 0.53 = 2.87 K
+    check(3.4 - 0.53 > 1.5, 'p2 E：1.5 K 起步降不到 2.87 度');
     const p2 = chosen([optA, optB, optC, optD, optE]);
 
     // ---------- p3 ----------
@@ -214,7 +200,7 @@ export const verification: Verification = {
 
     // ---------- p4 ----------
     const target = 1.0e-3;
-    const m4 = models[3];
+    const m4 = system4;
     // 方法一：每步二分解 S(T_{n+1}, X_A) = S(T_n, X_B)
     let T = 1.0;
     let nBisect = 0;

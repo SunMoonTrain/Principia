@@ -1,12 +1,13 @@
 // 独立验算 math.linear-algebra.quadratic-forms 的 p1–p4（简单题、中等题）。
 // 只按题意计算，不读标准答案；比对在 lib.ts 的 runVerification 里做。
 // 单独运行：npx tsx tools/verify/math.linear-algebra.quadratic-forms.ts
-// p1 用二次型在 e_i、e_i + e_j 上的值反推矩阵；p2、p3 在单位圆上求二次型的最小值、最大值；
+// p1 用二次型在 e_i、e_i + e_j 上的值反推矩阵，再用椭圆的面积核对；p2 在单位圆上求二次型的最小值；
+// p3 由最高点、最右点所在的直线定出二次型，用特征值算，再在椭圆上直接找长轴、短轴核对；
 // p4 用对称消元（配方）数主元的正负号，再拿特征值的正负号核对。
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { charPoly, circleMinMax, matVec, dot, polyRoots, type Mat, type Vec } from './math.linear-algebra._la.ts';
+import { argMin, charPoly, circleMinMax, matVec, dot, polyRoots, simpson, type Mat, type Vec } from './math.linear-algebra._la.ts';
 
 const form = (A: Mat) => (x: Vec): number => dot(x, matVec(A, x));
 
@@ -26,16 +27,25 @@ function pivots(A: Mat): number[] {
 export const verification: Verification = {
   lesson: 'math.linear-algebra.quadratic-forms',
   notes: {
-    p1: 'a_ii = Q(e_i)，a_12 = [Q(e₁ + e₂) − Q(e₁) − Q(e₂)]/2，只用二次型的值。',
+    p1: 'a_ii = Q(e_i)，a_12 = [Q(e₁ + e₂) − Q(e₁) − Q(e₂)]/2，再算 4 倍的行列式；另一种办法：数值积分求椭圆 Q ≤ 1 的面积 π/√det，倒推行列式。并核对题面的 40 个素数。',
     p2: '每个矩阵在单位圆上粗扫再细化求 xᵀAx 的最小值，最小值大于 0 才正定。',
-    p3: '单位圆上 6x² + 4xy + 3y² 的最小值、最大值就是 λ₁、λ₂；再和特征多项式的根核对。',
+    p3: '由最高点、最右点所在的两条直线定出二次型，求特征值和特征向量，得轴长之比和倾角；另一种办法：在这个椭圆上直接搜最高、最右的点核对题面，再按方向搜离中心最远、最近的点，核对比和角度。',
     p4: '写出对称矩阵，对称消元（逐个配方）得主元，数正负；再求特征多项式的根，核对正、负特征值的个数相同。',
   },
   compute() {
     // p1
-    const Q1 = (x: number, y: number): number => 3 * x * x - 6 * x * y + 2 * y * y;
+    const Q1 = (x: number, y: number): number => x * x + x * y + 41 * y * y;
     const a12 = (Q1(1, 1) - Q1(1, 0) - Q1(0, 1)) / 2;
-    const p1 = [Q1(1, 0), a12, a12, Q1(0, 1)];
+    const p1 = 4 * (Q1(1, 0) * Q1(0, 1) - a12 * a12);
+    // 另一种办法：椭圆 Q ≤ 1 的面积是 π/√det，面积用极坐标 ∫ dt / (2Q(cos t, sin t)) 算
+    const area = simpson((t) => 1 / (2 * Q1(Math.cos(t), Math.sin(t))), 0, 2 * Math.PI, 20000);
+    if (Math.abs(4 * (Math.PI / area) ** 2 - p1) > 1e-6) throw new Error('p1：和椭圆的面积对不上');
+    // 核对题面：n 从 0 到 39，Q(n, 1) 都是素数，n = 40 不是
+    const isPrime = (m: number): boolean => {
+      for (let d = 2; d * d <= m; d++) if (m % d === 0) return false;
+      return m > 1;
+    };
+    for (let n = 0; n <= 40; n++) if (isPrime(Q1(n, 1)) !== n < 40) throw new Error('p1：题面的素数不对');
 
     // p2
     const options: Mat[] = [
@@ -63,15 +73,27 @@ export const verification: Verification = {
     const p2 = options.flatMap((A, k) => (circleMinMax(form(A))[0] > 1e-7 ? [k + 1] : []));
 
     // p3
+    // ax² + 2bxy + cy²，取 b = −2：最高、最低点在 x = −(b/a)y = 2y/3，最左、最右的点在 y = −(b/c)x = x/3
+    const b3 = -2;
     const A3 = [
-      [6, 2],
-      [2, 3],
+      [-b3 / (2 / 3), b3],
+      [b3, -b3 / (1 / 3)],
     ];
-    const p3 = circleMinMax(form(A3));
-    const roots3 = polyRoots(charPoly(A3))
+    const [l1, l2] = polyRoots(charPoly(A3))
       .map(([re]) => re)
       .sort((a, b) => a - b);
-    if (Math.abs(roots3[0] - p3[0]) > 1e-8 || Math.abs(roots3[1] - p3[1]) > 1e-8) throw new Error('p3：和特征值对不上');
+    // 长轴沿较小的特征值的特征向量 (−a₁₂, a₁₁ − λ₁)
+    const p3 = [Math.sqrt(l2 / l1), (Math.atan((A3[0][0] - l1) / -A3[0][1]) * 180) / Math.PI];
+    // 另一种办法：中心到椭圆的距离是 1/√Q。先在椭圆上直接找最高、最右的点，核对题面的两条直线，再找最远、最近的方向
+    const q3 = (x: number, y: number): number => form(A3)([x, y]);
+    const r3 = (t: number): number => 1 / Math.sqrt(q3(Math.cos(t), Math.sin(t)));
+    const top = argMin((t) => -r3(t) * Math.sin(t), 0, Math.PI);
+    const right = argMin((t) => -r3(t) * Math.cos(t), -Math.PI / 2, Math.PI / 2);
+    if (Math.abs(Math.cos(top) / Math.sin(top) - 2 / 3) > 1e-5) throw new Error('p3：最高点不在 x = 2y/3 上');
+    if (Math.abs(Math.tan(right) - 1 / 3) > 1e-5) throw new Error('p3：最右的点不在 y = x/3 上');
+    const far = argMin((t) => -r3(t), 0, Math.PI / 2);
+    const near = argMin(r3, Math.PI / 2, Math.PI);
+    if (Math.abs(r3(far) / r3(near) - p3[0]) > 1e-8 || Math.abs((far * 180) / Math.PI - p3[1]) > 1e-4) throw new Error('p3：和椭圆上直接找的长轴、短轴对不上');
 
     // p4：Q = x1² + 2x1x2 + 2x2² + 4x2x3 + x3²
     const A4 = [
@@ -97,7 +119,7 @@ export const verification: Verification = {
     }
 
     return {
-      p1: { type: 'tuple', value: p1 },
+      p1: { type: 'number', value: p1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'tuple', value: p3 },
       p4: { type: 'tuple', value: p4 },

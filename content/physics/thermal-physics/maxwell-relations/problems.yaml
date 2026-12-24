@@ -1,34 +1,38 @@
 - id: p1
   tier: easy
   statement: |
-    $20\,^\circ\mathrm C$附近，水银的体膨胀系数${\alpha=1.81\times10^{-4}\,\mathrm{K^{-1}}}$，等温压缩系数${\kappa_T=4.0\times10^{-11}\,\mathrm{Pa^{-1}}}$。
+    1850 年，22 岁的贝特洛（Marcellin Berthelot）把水封进一根玻璃管，管里只剩一个小气泡。加热，水胀满了管子，气泡没了。再慢慢冷却，气泡却不回来：水粘着管壁，仍旧占满整根管子。
 
-    把水银灌满一个刚性的密闭容器再加热，水银的体积保持不变。温度每升高$1\,\mathrm K$，压强增加多少？结果保留三位有效数字。
+    设水在$28\,^\circ\mathrm C$时正好胀满，压强是$0.10\,\mathrm{MPa}$。冷到$18\,^\circ\mathrm C$，管里还是没有气泡，管子容积的变化不计。这段温度里，水的${\alpha=2.37\times10^{-4}\,\mathrm{K^{-1}}}$，${\kappa_T=4.55\times10^{-10}\,\mathrm{Pa^{-1}}}$，都当作不变。
+
+    这时水的压强是多少？以$\mathrm{MPa}$为单位，保留三位有效数字。
   answer:
     type: number
-    value: 1.81e-4/4.0e-11
+    value: 0.10 - 10*2.37e-4/4.55e-10/1.0e6
     unit: |
-      $\mathrm{Pa/K}$
+      $\mathrm{MPa}$
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      体积不变时，压强随温度的变化率是哪个偏导数？能不能用$\alpha$、$\kappa_T$表示？
+      水一点没少，体积也没有变，变的只有温度和压强。体积不变时，压强随温度的变化率能不能用$\alpha$、$\kappa_T$表示？
     - |
-      讲解里得到了${\pdvc pTV=\frac\alpha{\kappa_T}}$。
+      ${\pdvc pTV=\frac\alpha{\kappa_T}}$，温度降低$10\,\mathrm K$。算出来是什么就写什么，不要在零那里停下。
     - |
-      代入数：
+      每降低$1\,\mathrm K$，压强减小
 
       $$
-      \pdvc pTV=\frac{1.81\times10^{-4}}{4.0\times10^{-11}}\,\mathrm{Pa/K}=4.525\times10^6\,\mathrm{Pa/K} .
+      \frac{2.37\times10^{-4}}{4.55\times10^{-10}}\,\mathrm{Pa}\approx0.5209\,\mathrm{MPa} .
       $$
 
-      保留三位有效数字，填$4.53\times10^6$。也就是每升高$1\,\mathrm K$，约增加 45 个标准大气压。
+      降低$10\,\mathrm K$，减小约$5.21\,\mathrm{MPa}$。所以压强约是${(0.10-5.21)\,\mathrm{MPa}=-5.11\,\mathrm{MPa}}$。
   solution: |
-    由讲解，体积不变时${\pdvc pTV=\frac\alpha{\kappa_T}}$。代入数值得$4.525\times10^6\,\mathrm{Pa/K}$，保留三位有效数字是$4.53\times10^6\,\mathrm{Pa/K}$。
+    水没有少，体积又不变，${\pdvc pTV=\frac\alpha{\kappa_T}\approx0.5209\,\mathrm{MPa/K}}$。温度降低$10\,\mathrm K$，压强就从$0.10\,\mathrm{MPa}$变到约${(0.10-5.21)\,\mathrm{MPa}=-5.11\,\mathrm{MPa}}$。
 
-    温度每升高$1\,\mathrm K$，压强约增加 45 个标准大气压。水银很难压缩，受热又要膨胀，体积被卡住时，压强就涨得极快。
+    压强是负的，意思是水在被往外拉，拉力有约 50 个标准大气压。气体拉不住，最多稀薄到压强趋于零。液体的分子互相吸引，也吸住管壁，拉得动却不断开。
 
-    多数液体也是这样，所以液体的定容热容很难直接测。水银温度计的细管里，也要给水银留出膨胀的空间。
+    贝特洛当年由气泡重新冒出来时的大小，估出的也是约 50 个标准大气压。再冷下去，水忽然断开，气泡回来，压强一下子回到零以上。
+
+    常温的水，只要体积被卡住，温度动$1\,\mathrm K$，压强就变约 5 个标准大气压。所以液体的定容热容很难直接测。
 
 - id: p2
   tier: easy

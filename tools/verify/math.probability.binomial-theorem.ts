@@ -47,7 +47,9 @@ function choose(n: number, k: number): bigint {
 export const verification: Verification = {
   lesson: 'math.probability.binomial-theorem',
   notes: {
-    p1: '把 1+2x 自乘 7 次（BigInt 多项式乘法，逐个因式乘开，不用公式），读 x³ 的系数；再和 C(7,3)·2³ 对照。',
+    p1:
+      '1001 自乘 n 次（BigInt），十进制写法从右往左每三位切一段，和 (1+x)ⁿ 逐个因式乘开的系数逐段比，找第一个不全对上的 n；' +
+      '另一条路不看数字：找第一个使 C(n,0..n) 里有数到了 1000 的 n。两者一致。',
     p2:
       '只用题给的 C(10,3)=120、C(10,4)=210、C(10,5)=252 和递推 C(11,k)=C(10,k−1)+C(10,k)、对称 C(10,6)=C(10,4)：' +
       'C(11,5)=C(10,4)+C(10,5)，C(11,7)=C(10,6)+C(10,7)=C(10,4)+C(10,3)。另把题给的三个数和 2¹⁰ 个子集枚举出的个数对照，' +
@@ -67,10 +69,21 @@ export const verification: Verification = {
       }
     }
 
-    // p1：(1+2x)^7 的 x³ 系数
-    const p1Poly = pow([1n, 2n], 7);
-    const p1 = p1Poly[3];
-    if (p1 !== choose(7, 3) * 8n) throw new Error('p1 两种算法不一致');
+    // p1：1001^n 的各段第一次不全是 (1+x)^n 的系数
+    const segments = (v: bigint): bigint[] => {
+      const out: bigint[] = [];
+      for (let s = v.toString(); s.length > 0; s = s.slice(0, -3)) out.push(BigInt(s.slice(-3)));
+      return out;
+    };
+    let p1 = 0;
+    for (let n = 1, power = 1001n; p1 === 0; n++, power *= 1001n) {
+      const coef = pow([1n, 1n], n);
+      const seg = segments(power);
+      if (seg.length !== coef.length || seg.some((v, k) => v !== coef[k])) p1 = n;
+    }
+    let p1Carry = 1;
+    while (!Array.from({ length: p1Carry + 1 }, (_, k) => choose(p1Carry, k)).some((c) => c >= 1000n)) p1Carry++;
+    if (p1 !== p1Carry) throw new Error('p1 两种算法不一致');
 
     // p2：只用题给的三个数和递推
     const c10 = { 3: 120n, 4: 210n, 5: 252n };
@@ -131,7 +144,7 @@ export const verification: Verification = {
     const p4 = holds.map((h, i) => (h ? i + 1 : 0)).filter((x) => x > 0);
 
     return {
-      p1: { type: 'number', value: Number(p1) },
+      p1: { type: 'number', value: p1 },
       p2: { type: 'tuple', value: [Number(c11_5), Number(c11_7)] },
       p3: { type: 'number', value: Number(p3) },
       p4: { type: 'choice', value: p4 },

@@ -55,45 +55,28 @@ const F = (n: number, d = 1): Frac => new Frac(BigInt(n), BigInt(d));
 const ZERO = F(0);
 const ONE = F(1);
 
-// ---- p1：解出 P(B)，再造一个具体的等可能样本空间核对 ----
+// ---- p1：一家两个婴儿都猝死，平均一年有几例（假如独立；照 P(B|A) = 1/100） ----
 
-function p1Solve(): { pB: Frac; check: string } {
-  const pA = F(3, 10);
-  const pU = F(72, 100);
-  // P(A∪B) = P(A) + P(B) − P(A∩B)，独立时 P(A∩B) = P(A)P(B)：P(A∪B) = P(A) + (1 − P(A))·P(B)，对 P(B) 是一次式，系数 1 − P(A) ≠ 0，解唯一
-  const pB = pU.sub(pA).div(ONE.sub(pA));
-  if (!(pB.ge(ZERO) && ONE.ge(pB))) throw new Error('p1 解出的 P(B) 不在 [0, 1] 里');
-  // 具体样本空间：100 个等可能的点，按 A∩B、只 A、只 B、都不 四块分
-  const pAB = pA.mul(pB);
-  const blocks = [pAB, pA.sub(pAB), pB.sub(pAB), ONE.sub(pA).sub(pB).add(pAB)].map((v) => v.mul(F(100)));
-  if (blocks.some((v) => v.d !== 1n || v.n < 0n)) throw new Error('p1 的四块不是 0.01 的非负整数倍');
-  const pts: { a: boolean; b: boolean }[] = [];
-  const kinds = [
-    { a: true, b: true },
-    { a: true, b: false },
-    { a: false, b: true },
-    { a: false, b: false },
-  ];
-  blocks.forEach((c, i) => {
-    for (let t = 0; t < Number(c.n); t++) pts.push(kinds[i]);
-  });
-  const N = pts.length;
-  const nA = pts.filter((w) => w.a).length;
-  const nB = pts.filter((w) => w.b).length;
-  const nAB = pts.filter((w) => w.a && w.b).length;
-  const nU = pts.filter((w) => w.a || w.b).length;
-  if (N !== 100) throw new Error('p1 样本点不是 100 个');
-  if (!F(nAB, N).eq(F(nA, N).mul(F(nB, N)))) throw new Error('p1 具体样本空间里 A、B 不独立');
-  if (!F(nA, N).eq(pA) || !F(nU, N).eq(pU)) throw new Error('p1 具体样本空间和题给数据对不上');
-  if (!F(nB, N).eq(pB)) throw new Error('p1 数点与解出的 P(B) 不一致');
-  // 再在 P(B) = k/1000 的网格上扫，看只有一个格点同时满足「独立」时的并的概率 = 0.72
-  const hits: number[] = [];
-  for (let k = 0; k <= 1000; k++) {
-    const b = F(k, 1000);
-    if (pA.add(b).sub(pA.mul(b)).eq(pU)) hits.push(k);
-  }
-  if (hits.length !== 1 || !F(hits[0], 1000).eq(pB)) throw new Error('p1 网格扫描结果不唯一或与解不一致');
-  return { pB, check: `四块 ${blocks.map(String).join('、')} 个点；网格上只有 k=${hits[0]}` };
+function p1Solve(): { indep: Frac; hill: Frac; check: string } {
+  const births = 650000;
+  // 甲：乘法公式，例数 = 出生人数 × P(A) × P(B|A)
+  const perYear = (pBgivenA: Frac): Frac => F(births).mul(F(1, 1303)).mul(pBgivenA);
+  const indep = perYear(F(1, 1303));
+  const hill = perYear(F(1, 100));
+  // 乙：数家庭。N 家里第一个猝死的有 N/1303 家，其中每 k 家有 1 家第二个也猝死；取 N = 1303·k，恰有 1 例，再按 65 万家折算
+  const count = (k: number): Frac => {
+    let both = 0;
+    for (let i = 0; i < 1303 * k; i++) if (i % 1303 === 0 && (i / 1303) % k === 0) both++;
+    return F(both * births, 1303 * k);
+  };
+  if (!count(1303).eq(indep) || !count(100).eq(hill)) throw new Error('p1 两种算法不一致');
+  // 解答里的倍数：独立一处 13 倍，低风险家庭的 1/8543 换成 1/1303 是 43 倍；专家的算法（70 万例出生）约一百年一例
+  const expertYears = (8543 * 8543) / 700000;
+  const half = [5, 10].map((m) => (births * m) / 1303 ** 2);
+  const check =
+    `专家的算法是 ${expertYears.toFixed(1)} 年一例；1303/100 = ${(1303 / 100).toFixed(2)}，(8543/1303)² = ${((8543 / 1303) ** 2).toFixed(2)}；` +
+    `5 到 10 倍时一年 ${half.map((v) => v.toFixed(2)).join(' 到 ')} 例`;
+  return { indep, hill, check };
 }
 
 // ---- p2：一颗均匀骰子，六个点数等可能，逐个选项按定义查 P(E∩A) = P(E)P(A) ----
@@ -180,8 +163,8 @@ export const verification: Verification = {
   lesson: 'math.probability.independence',
   notes: {
     p1:
-      '独立时 P(A∪B) = P(A) + P(B) − P(A)P(B) = 0.3 + 0.7·P(B)，对 P(B) 是一次式、系数 0.7 ≠ 0，有理数精确地解出唯一的 P(B)；' +
-      '再造 100 个等可能样本点的具体样本空间（A∩B、只 A、只 B、都不四块，查非负），数点核对 P(A)、P(A∪B) 和 P(A∩B) = P(A)P(B)；另在 P(B) = k/1000 的网格上扫，只有一个格点满足。',
+      '平均一年的例数是 650000·P(A)·P(B|A)，P(A) = 1/1303，P(B|A) 假如独立是 1/1303，照希尔是 1/100，用有理数精确地算；' +
+      '另逐家数：每 1303 家有一家第一个猝死，这样的家里每 k 家有一家第二个也猝死（k = 1303、100），再按 65 万折算，两者一致。',
     p2:
       '样本空间 {1,…,6}，每点概率 1/6；对五个选项逐个数点，按定义比 P(选项∩偶数) 和 P(选项)·1/2（有理数精确）：' +
       '不超过 4 是 1/3 = 2/3·1/2，不超过 2 是 1/6 = 1/3·1/2，3 的倍数是 1/6 = 1/3·1/2；不超过 3 与质数都是 1/6 ≠ 1/4。',
@@ -198,7 +181,7 @@ export const verification: Verification = {
     const r3 = p3Min();
     const r4 = p4Sum();
     return {
-      p1: { type: 'number', value: r1.pB.toNumber() },
+      p1: { type: 'tuple', value: [r1.indep.toNumber(), r1.hill.toNumber()] },
       p2: { type: 'choice', value: r2.chosen },
       p3: { type: 'number', value: r3.n },
       p4: { type: 'number', value: r4.value.toNumber() },
@@ -208,7 +191,7 @@ export const verification: Verification = {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const r1 = p1Solve();
-  console.log(`p1 P(B) = ${r1.pB}（${r1.check}）`);
+  console.log(`p1 一年 ${r1.indep.toNumber()} 例（独立），${r1.hill.toNumber()} 例（希尔）；${r1.check}`);
   for (const line of p2Check().table) console.log(`p2 ${line}`);
   console.log(`p3 ${p3Min().detail}`);
   const r4 = p4Sum();

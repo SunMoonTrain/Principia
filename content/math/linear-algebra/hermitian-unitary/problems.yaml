@@ -1,27 +1,53 @@
 - id: p1
   tier: easy
   statement: |
-    在$\C^2$里取标准复内积${\langle\vb u,\vb v\rangle=\bar u_1v_1+\bar u_2v_2}$。设${\vb u=(1,i)}$，${\vb v=(2,1+i)}$。
+    在实平面里，把$(a,b)$换成$(-b,a)$，就转了一个直角。在复平面里，一个数乘上$i$，也正好转一个直角。
 
-    求$\langle\vb u,\vb v\rangle$。结果写成$a+bi$，按顺序填写$a$、$b$。
+    到了$\C^2$，用标准复内积。不管$a$、$b$是哪两个复数，下面哪些向量总是和$(a,b)$正交？
   answer:
-    type: tuple
-    value: [3, -1]
+    type: choice
+    multiple: true
+    options:
+      - |
+        $(-b,\ a)$
+      - |
+        $(-\bar b,\ \bar a)$
+      - |
+        $(ia,\ ib)$
+      - |
+        $(ia,\ -ib)$
+      - |
+        $(i\bar b,\ -i\bar a)$
+    value: [2, 5]
   hints:
     - |
-      第一个向量的分量，要先取共轭再相乘。
+      把$(a,b)$放在内积的第一个位置，它的两个分量要先取共轭。
     - |
-      ${\bar u_1=1}$，${\bar u_2=-i}$，所以${\langle\vb u,\vb v\rangle=1\cdot2+(-i)(1+i)}$。
+      和$(v_1,v_2)$的内积是${\bar av_1+\bar bv_2}$。五个选项逐个代进去，看是不是总等于$0$。
     - |
-      ${(-i)(1+i)=-i-i^2=1-i}$，所以${\langle\vb u,\vb v\rangle=2+1-i=3-i}$，填 `3, -1`。
+      依次算${\bar av_1+\bar bv_2}$：
+
+      - 选项 A：${-\bar ab+\bar ba}$。${a=1}$、${b=i}$时是$-2i$。
+      - 选项 B：${-\bar a\bar b+\bar b\bar a=0}$。
+      - 选项 C：${i\bar aa+i\bar bb=i(|a|^2+|b|^2)}$，只有${a=b=0}$时才是$0$。
+      - 选项 D：${i(|a|^2-|b|^2)}$，两个模不相等时就不是$0$。
+      - 选项 E：${i\bar a\bar b-i\bar b\bar a=0}$。
+
+      所以选 B、E。
   solution: |
-    ${\bar u_1=1}$，${\bar u_2=-i}$，所以
+    和$(v_1,v_2)$的内积是${\bar av_1+\bar bv_2}$。五个选项依次算出来：
 
-    $$
-    \langle\vb u,\vb v\rangle=1\cdot2+(-i)(1+i)=2+1-i=3-i .
-    $$
+    - 选项 A：${-\bar ab+\bar ba}$。${a=1}$、${b=i}$时是$-2i$。
+    - 选项 B：${-\bar a\bar b+\bar b\bar a=0}$。
+    - 选项 C：${i(|a|^2+|b|^2)}$，只有${a=b=0}$时才是$0$。
+    - 选项 D：${i(|a|^2-|b|^2)}$，两个模不相等时就不是$0$。
+    - 选项 E：${i\bar a\bar b-i\bar b\bar a=0}$。
 
-    填 `3, -1`。忘了给第一个向量取共轭，会算成${2+i(1+i)=1+i}$。
+    所以选 B、E。
+
+    两个直觉都落空了。照搬实平面的转法，差了一个共轭。每个分量各转一个直角，得到的是原向量的$i$倍，还在原来那条复直线上，一点也没有垂直。
+
+    选项 B、E 都给$a$、$b$取了共轭，这不是乘一个矩阵。实平面里，乘一个旋转矩阵，每个向量就都转到和自己垂直的方向。$\C^2$里除了零矩阵（zero matrix），没有一个矩阵办得到。这里不证，做完第 8 题可以回来试一试。
 
 - id: p2
   tier: easy
@@ -61,25 +87,52 @@
 - id: p3
   tier: medium
   statement: |
-    求厄米矩阵$\begin{pmatrix}0&1-i\\1+i&1\end{pmatrix}$的两个特征值（顺序不限）。
+    1928 年，狄拉克（Paul Dirac）给电子写方程，要用四个厄米矩阵，每个自乘都得$I$。任取其中两个$M$、$N$，还要有${MN+NM=O}$。
+
+    手边现成的，是前一年泡利（Wolfgang Pauli）用过的二阶矩阵，其中两个是
+
+    $$
+    X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+    $$
+
+    只许用二阶矩阵，从这两个出发，照上面的要求一个一个往下添。添的第三个，第 1 行第 2 列的元素写成$p+qi$，已知${q<0}$。连同开头两个，最多凑得出几个？
+
+    按顺序填写$p$、$q$和个数。
   answer:
-    type: set
-    value: [-1, 2]
+    type: tuple
+    value: [0, -1, 3]
+    exact: true
   hints:
     - |
-      二阶时，特征多项式是$\lambda^2-(\tr A)\lambda+\det A$，对复矩阵也一样。
+      把第三个写成一般的二阶厄米矩阵$\begin{pmatrix}r&w\\\bar w&t\end{pmatrix}$，$r$、$t$是实数。它和$X$、$Z$各要满足一个等式。
     - |
-      ${\tr A=1}$，${\det A=0-(1-i)(1+i)=-2}$。
+      记它为$C$。乘出来，
+
+      $$
+      ZC+CZ=\begin{pmatrix}2r&0\\0&-2t\end{pmatrix},\qquad XC+CX=\begin{pmatrix}w+\bar w&r+t\\r+t&w+\bar w\end{pmatrix}.
+      $$
+
+      两个都要是$O$。再用${C^2=I}$。找第四个时，它也得过这几关。
     - |
-      ${\lambda^2-\lambda-2=(\lambda-2)(\lambda+1)}$，特征值是$2$和$-1$，填 `-1, 2`。
+      由${ZC+CZ=O}$，得${r=t=0}$。由${XC+CX=O}$，得${w+\bar w=0}$。所以$w$的实部是 0，${w=qi}$。
+
+      这时${C^2=q^2I}$，要等于$I$，所以${q=\pm1}$。已知${q<0}$，第三个是$C=\begin{pmatrix}0&-i\\i&0\end{pmatrix}$。
+
+      第四个也要和$X$、$Z$满足同样的等式。照上面的算法，它只能是$C$或$-C$。可是${CC+CC=2I}$，不是$O$，换成$-C$也不行。所以最多凑得出 3 个，填 `0, -1, 3`。
   solution: |
-    ${\tr A=1}$，${\det A=0-(1-i)(1+i)=-2}$，特征多项式是
+    第三个写成$C=\begin{pmatrix}r&w\\\bar w&t\end{pmatrix}$，$r$、$t$是实数。乘出来，
 
     $$
-    \lambda^2-\lambda-2=(\lambda-2)(\lambda+1).
+    ZC+CZ=\begin{pmatrix}2r&0\\0&-2t\end{pmatrix},\qquad XC+CX=\begin{pmatrix}w+\bar w&r+t\\r+t&w+\bar w\end{pmatrix}.
     $$
 
-    特征值是$2$和$-1$，填 `-1, 2`。矩阵里有复数，特征值却都是实数。
+    两个都是$O$，所以${r=t=0}$，$w$的实部也是 0。由${C^2=|w|^2I=I}$和${q<0}$，得${w=-i}$。第三个是$C=\begin{pmatrix}0&-i\\i&0\end{pmatrix}$。
+
+    第四个也要过同样的几关，只能是$\pm C$。可是${CC+CC=2I\ne O}$，它和$C$合不来。所以最多 3 个，填 `0, -1, 3`。
+
+    只许用实数，$w$的实部是 0，它就整个是 0，连第三个也没有。有了复数，第三个就有了，还是差一个。
+
+    狄拉克在论文里写道，直接用泡利的三个，就找不到第四个，得再添两行两列。他改用四阶矩阵，写出了今天叫作狄拉克方程（Dirac equation）的那个方程。后来，人们从这个方程里读出了反物质。
 
 - id: p4
   tier: medium

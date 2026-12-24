@@ -101,6 +101,11 @@ function cancelHolds(s: number[]): boolean {
   return s.every((a, m) => s.every((b, n) => a !== b || m === n));
 }
 
+// ---- p2：平方，写成八位（前面补 0），取中间四位 ----
+
+const middleByString = (x: number): number => Number(String(x * x).padStart(8, '0').slice(2, 6));
+const middleByDivision = (x: number): number => Math.floor((x * x) / 100) % 10000;
+
 export const verification: Verification = {
   lesson: 'math.logic-sets.peano-axioms',
   notes: {
@@ -109,7 +114,7 @@ export const verification: Verification = {
       '(5) 从起点走 12000 步，看窗口里的元素是否都走到（含起点、对 S 封闭的最小子集就是这条轨道；没走到的另核轨道严格增，以后也走不到）。' +
       '判「否」的另拿具体反例核对：A 的 S(−1)=0、子集 N 漏了 −1；B 的子集「0 和全体正奇数」漏了 2；D 的 S(1)=S(−1)=2、子集 N 漏了 −1。' +
       '判「是」的核对走法：C 是 1,0,3,2,5,4,7,6，E 是 0,1,−1,2,−2,3,−3。',
-    p2: '从 h(0)=3 起照递推式走 6 步，另用 h(n)=2^(n+1)+1（h(n)−1 每步翻倍）核对。',
+    p2: '平方取中：照数字串做满 2026 次；另用整除取中间四位，先找出圈（起点在圈里的位置和圈长），再按余数定位。两种取法在 0 到 9999 上逐个核对过相同。',
     p3: '先照 a_{n+2}=a_{n+1}+2a_n 直接算 a_5、a_6，再取 g(x,y)=(y,y+2x)、c=(1,1) 走 5 步；两种算法、以及 a_n=(2^(n+1)+(−1)^n)/3 都要一致。',
     p4: '枚举 {0,1,2,3} 上全部 256 个 S；(5) 照字面枚举 16 个子集 A，含 0、对 S 封闭的只有全集才算满足；再从里面数满足 (4)（任取 m、n 照字面查）的。',
   },
@@ -125,9 +130,25 @@ export const verification: Verification = {
     if (walk(C, 8) !== '1,0,3,2,5,4,7,6' || walk(E, 7) !== '0,1,-1,2,-2,3,-3') throw new Error('p1 C、E 的走法不对');
 
     // p2
-    let h = 3;
-    for (let k = 0; k < 6; k++) h = 2 * h - 1;
-    if (h !== 2 ** 7 + 1) throw new Error('p2 两种算法不一致');
+    const p2 = [6100, 3792].map((seed) => {
+      // 做法一：老老实实做 2026 次，取数字串的第 3 到 6 位
+      let x = seed;
+      for (let k = 0; k < 2026; k++) x = middleByString(x);
+      // 做法二：用整除取中间四位，先找到圈，再看 2026 次落在圈的哪里
+      const seen = [seed];
+      let y = middleByDivision(seed);
+      while (!seen.includes(y)) {
+        seen.push(y);
+        y = middleByDivision(y);
+      }
+      const start = seen.indexOf(y);
+      const period = seen.length - start;
+      const z = 2026 < start ? seen[2026] : seen[start + ((2026 - start) % period)];
+      if (x !== z) throw new Error(`p2 从 ${seed} 起两种算法不一致：${x}、${z}`);
+      return x;
+    });
+    if (middleByString(2100) !== 4100 || middleByString(4100) !== 8100 || middleByString(8100) !== 6100) throw new Error('p2 圈不对');
+    for (let x = 0; x < 10000; x++) if (middleByString(x) !== middleByDivision(x)) throw new Error(`p2 取中间四位的两种写法在 ${x} 处不同`);
 
     // p3
     const a = [1, 1];
@@ -145,7 +166,7 @@ export const verification: Verification = {
 
     return {
       p1: { type: 'choice', value: p1 },
-      p2: { type: 'number', value: h },
+      p2: { type: 'tuple', value: p2 },
       p3: { type: 'tuple', value: [pair[0], pair[1]] },
       p4: { type: 'tuple', value: [ind.length, both.length] },
     };

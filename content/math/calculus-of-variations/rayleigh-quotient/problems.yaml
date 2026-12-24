@@ -1,27 +1,36 @@
 - id: p1
   tier: easy
   statement: |
-    考虑$[0,1]$上的${-y''=\lambda y}$、${y(0)=y(1)=0}$。用:term[试探函数]{id="math.calculus-of-variations.trial-function"}${y=x(1-x)^2}$估计最小特征值，求它的:term[瑞利商]{id="math.calculus-of-variations.rayleigh-quotient"}${R[y]=\frac{\int_0^1y'^2\,\dd x}{\int_0^1y^2\,\dd x}}$。
+    一根 90 厘米长的细竹竿竖着，顶上最多扛 2 千克，再多就弯掉。把它截成一样长的三根，并排竖着一起扛，最多扛多少千克？
+
+    欧拉（Leonhard Euler）1744 年写了一本讲变分法的书，在附录里算过柱子。两头能转动、但不能往旁边挪的细杆，长是$L$，顶上压着$W$。它弯出去一点点时，偏离$y(x)$满足
+
+    $$
+    -y''=\frac WK\,y ,\qquad y(0)=y(L)=0 ,
+    $$
+
+    $K$只看杆的材料和粗细。$\frac WK$小于最小特征值时，杆只能是直的。到了最小特征值，它就弯掉。杆自己的重量不计，三根受力一样。
   answer:
     type: number
-    value: 14
+    value: 54
+    exact: true
+    unit: |
+      千克
   hints:
     - |
-      先检查$y$两端为零，再把$y'$写成多项式。
+      一根杆能扛的$W$，是最小特征值乘$K$。长度变为原来的三分之一，最小特征值变成几倍？
     - |
-      ${y'=1-4x+3x^2}$，${\int_0^1y'^2\,\dd x=\frac{2}{15}}$。
+      最小特征值是$\frac{\pi^2}{L^2}$。杆长变为三分之一，它变为原来的$9$倍。材料和粗细没变，$K$不变。
     - |
-      ${\int_0^1x^2(1-x)^4\,\dd x=\frac{1}{105}}$，所以${R[y]=\frac{2}{15}\cdot105=14}$。它比${\pi^2\approx9.87}$大，确实是上界。
+      每根短的能扛${2\times9=18}$千克，三根一起扛${3\times18=54}$千克。
   solution: |
-    ${y=x-2x^2+x^3}$，${y'=1-4x+3x^2}$。展开积分得
+    由最小特征值的定理，${\frac WK=\frac{\pi^2}{L^2}}$时杆弯掉，所以能扛的重量和$L^2$成反比。
 
-    $$
-    \int_0^1y'^2\,\dd x=\frac2{15} ,\qquad \int_0^1y^2\,\dd x=\frac1{105} ,
-    $$
+    截短到三分之一，每根能扛$9$倍，是$18$千克。三根并排，一共$54$千克，是原来的$27$倍。
 
-    所以${R[y]=14}$。
+    用:term[瑞利商]{id="math.calculus-of-variations.rayleigh-quotient"}看，两头固定的函数挤在短一截的区间里，非得陡一些不可。同一个形状挤进三分之一长的区间，斜率处处变为$3$倍，瑞利商就变为$9$倍。
 
-    它比$\pi^2$大了约$42\%$。$x(1-x)^2$的最高点偏向左边，不像$\sin\pi x$那样对称，估计就差得多。
+    竹子一点没有添，原来连一只西瓜都未必扛得住，截成三截能扛起一个瘦小的大人。细长的柱子先是弯坏的，不是压坏的，所以怕的是长。
 
 - id: p2
   tier: easy
@@ -75,30 +84,50 @@
 - id: p3
   tier: medium
   statement: |
-    弦的张力随位置变化，方程是${-\bigl((1+x)y'\bigr)'=\lambda y}$，${y(0)=y(1)=0}$。用:term[试探函数]{id="math.calculus-of-variations.trial-function"}$\sin\pi x$估计最小特征值，它给出的上界是多少？（可以填精确的式子，也可以保留两位小数）
+    例 1 用一条抛物线，得到${\pi^2\le10}$，也就是${\pi\le\sqrt{10}}$。原来猜弦的形状，还能给$\pi$找上界。
+
+    瑞利（Lord Rayleigh）在《声学理论》里也拿均匀的弦试过手。他没有只猜一个形状，而是一次猜了一整族，幂次$n$先不定：
+
+    $$
+    y=1-|2x-1|^n ,\qquad 0\le x\le1,\quad n>1 .
+    $$
+
+    ${n=2}$就是例 1 那条抛物线的常数倍。让$n$取遍大于$1$的实数，挑出最好的一个。这时$\pi$的上界是多少？（保留三位小数）
   answer:
     type: number
-    value: 3*pi^2/2
-  tolerance: { abs: 0.005 }
+    value: sqrt(2)+sqrt(3)
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      这时$p=1+x$、$q=0$、$w=1$，写出带系数的:term[瑞利商]{id="math.calculus-of-variations.rayleigh-quotient"}。
+      先把:term[瑞利商]{id="math.calculus-of-variations.rayleigh-quotient"}写成$n$的函数。图形左右对称，令${s=|2x-1|}$，两个积分都化成对$s$的积分。最后别忘了开平方。
     - |
-      分子是${\pi^2\int_0^1(1+x)\cos^2\pi x\,\dd x}$。其中$\int_0^1x\cos^2\pi x\,\dd x$可以把$x$换成$1-x$，用对称性求。
+      分子是${\int_0^14n^2s^{2n-2}\,\dd s=\frac{4n^2}{2n-1}}$，分母是${\int_0^1(1-s^n)^2\,\dd s=\frac{2n^2}{(n+1)(2n+1)}}$。相除，再令${m=2n-1}$。
     - |
-      ${\int_0^1x\cos^2\pi x\,\dd x=\frac14}$，所以分子是$\frac{3\pi^2}{4}$。分母是$\frac12$，上界是${\frac{3\pi^2}{2}\approx14.80}$。
+      瑞利商是
+
+      $$
+      R=\frac{2(n+1)(2n+1)}{2n-1}=\frac{(m+3)(m+2)}m=m+\frac6m+5 .
+      $$
+
+      ${m=\sqrt6}$时最小，这时${n\approx1.72}$，${R=5+2\sqrt6}$。它是$\sqrt2+\sqrt3$的平方，所以${\pi\le\sqrt2+\sqrt3\approx3.146}$。
   solution: |
-    带系数的:term[瑞利商]{id="math.calculus-of-variations.rayleigh-quotient"}是$\frac{\int_0^1(1+x)y'^2\,\dd x}{\int_0^1y^2\,\dd x}$，${y'=\pi\cos\pi x}$。
-
-    用对称性，$\int_0^1x\cos^2\pi x\,\dd x$和$\int_0^1(1-x)\cos^2\pi x\,\dd x$相等。两者之和是$\frac12$，所以各是$\frac14$。分子是
+    令${s=|2x-1|}$。$|y'|$是$2ns^{n-1}$，两个积分是
 
     $$
-    \pi^2\int_0^1(1+x)\cos^2\pi x\,\dd x=\pi^2\Bigl(\frac12+\frac14\Bigr)=\frac{3\pi^2}{4} .
+    \int_0^1y'^2\,\dd x=\frac{4n^2}{2n-1},\qquad\int_0^1y^2\,\dd x=1-\frac2{n+1}+\frac1{2n+1}=\frac{2n^2}{(n+1)(2n+1)} .
     $$
 
-    分母${\int_0^1\sin^2\pi x\,\dd x=\frac12}$，所以${\lambda_1\le\frac{3\pi^2}{2}\approx14.80}$。
+    相除，再令${m=2n-1}$，得
 
-    数值解方程得${\lambda_1\approx14.34}$，上界大了约$3\%$。张力处处不小于$1$，所以又有${\lambda_1\ge\pi^2}$，结果和这一点一致。
+    $$
+    R=\frac{2(n+1)(2n+1)}{2n-1}=m+\frac6m+5\ge5+2\sqrt6 ,
+    $$
+
+    等号在${m=\sqrt6}$，即${n=\frac{1+\sqrt6}2\approx1.72474}$时成立，和瑞利书上写的一样。
+
+    最小特征值是$\pi^2$，所以${\pi^2\le5+2\sqrt6=(\sqrt2+\sqrt3)^2}$，${\pi\le\sqrt2+\sqrt3\approx3.146}$。真正的$\pi$约是$3.1416$，只差千分之一点五。
+
+    $\sqrt2+\sqrt3$和$\pi$这么近，早就有人注意到。哲学家波普尔（Karl Popper）猜柏拉图也知道，又承认没有直接的证据。例 1 的$\sqrt{10}$也有来头，东汉的张衡就拿它当圆周率。猜两种弦的形状，正好撞见这两个老数。
 
 - id: p4
   tier: medium

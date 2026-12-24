@@ -83,32 +83,24 @@ function conjugate(F: Integrand, a: number, xmax: number): [number | null, numbe
 export const verification: Verification = {
   lesson: 'math.calculus-of-variations.jacobi-condition',
   notes: {
-    p1: '一是数值地写出雅可比方程（P、Q 由 F 的二阶偏导数数值求）、RK4 积分到 π/6；二是从 (0, 0) 打出初始斜率 ±10⁻³ 的两条极值曲线，差除以 2·10⁻³。两者核对；和 sin(3x)/3 在 π/6 处的 1/3 核对。',
+    p1: '对给定的 k = g/ℓ，用两种算法求 y = 0 上 0 的共轭点（数值的雅可比方程；相邻极值曲线之差），二分使它等于 1 的 k。两者核对；和 π² 核对。',
     p2: '五个选项各用两种算法找左端点的共轭点（数值的雅可比方程；相邻极值曲线之差），看它是否落在 (a, b] 里：B 在 π/2、E 在 π/4，落在区间里；A（h = ln x）、C（sinh x）没有零点，D 在 π/√4.5 ≈ 1.481 > 1。',
-    p3: '同 p1 的两种算法找第一个零点；和 h″ + h/2 = 0 的 π√2 核对。',
-    p4: '二分 c·cosh(0.6/c) = 1 的较小根 c；一是沿 y = c cosh(x/c) 数值地写出 F = y√(1 + y′²) 的雅可比方程，从 h(0) = 1、h′(0) = 0 积分到第一个零点；二是不用雅可比方程，从 x = 0 打出 y(0) = c ± δ、y′(0) = 0 的两条极值曲线，差除以 2δ。两者核对；和 c·t*（t·tanh t = 1）核对。',
+    p3: '仰角 60°：一是沿抛物线数值地写出 √(1 − y)·√(1 + y′²) 的雅可比方程找零点；二是用数值的欧拉-拉格朗日方程打出初始斜率 √3 ± δ 的两条极值曲线，顺便核对它们就是题面的抛物线。除以数值求得的落地处，两者核对；和 2/3 核对。',
+    p4: '一是沿 y = cosh x 数值地写出 F = y√(1 + y′²) 的雅可比方程，从 x = −2 处 h = 0 积分到再次为零；二是从 (−2, cosh 2) 打出初始斜率 sinh(−2) ± δ 的两条极值曲线，差再次为零；三是林德勒夫的画法，二分切线交点相同的切点。三者核对。',
   },
   compute() {
-    // p1
-    const F1: Integrand = (_x, y, p) => p * p - 9 * y * y;
-    const hJ = (() => {
-      const f = jacobiFlow(F1, () => 0);
-      const rk = new RK4(2);
-      const s = Float64Array.from([0, 1]);
-      const n = 2000;
-      for (let i = 0; i < n; i++) rk.step(f, (i * Math.PI) / 6 / n, s, Math.PI / 6 / n);
-      return s[0];
-    })();
-    const hF = (() => {
-      const f = pairFlow(F1);
-      const rk = new RK4(4);
-      const d = 1e-3;
-      const s = Float64Array.from([0, d, 0, -d]);
-      const n = 2000;
-      for (let i = 0; i < n; i++) rk.step(f, (i * Math.PI) / 6 / n, s, Math.PI / 6 / n);
-      return (s[0] - s[2]) / (2 * d);
-    })();
-    const p1 = agree(agree(hJ, hF, 'p1 两种算法', 1e-6), 1 / 3, 'p1 h(π/6)');
+    // p1：共轭点等于 1 的 k
+    const conjAt = (i: 0 | 1) => (k: number): number => conjugate((_x, y, p) => p * p - k * y * y, 0, 1.6)[i]! - 1;
+    const bisectK = (f: (k: number) => number): number => {
+      let [lo, hi] = [6, 14];
+      for (let it = 0; it < 32; it++) {
+        const mid = (lo + hi) / 2;
+        if (f(mid) > 0) lo = mid;
+        else hi = mid;
+      }
+      return (lo + hi) / 2;
+    };
+    const p1 = agree(agree(bisectK(conjAt(0)), bisectK(conjAt(1)), 'p1 两种算法', 1e-6), Math.PI ** 2, 'p1 g', 1e-6);
 
     // p2
     const cases: [Integrand, number, number, number | null][] = [
@@ -129,19 +121,30 @@ export const verification: Verification = {
       }),
     );
 
-    // p3
-    const [c3J, c3F] = conjugate((_x, y, p) => 2 * p * p - y * y, 0, 6);
-    const p3 = agree(agree(c3J!, c3F!, 'p3 两种算法', 1e-6), Math.PI * Math.SQRT2, 'p3 共轭点');
+    // p3：仰角 60° 的抛物线
+    const Fthrow: Integrand = (_x, y, p) => Math.sqrt(1 - y) * Math.sqrt(1 + p * p);
+    const alpha = Math.tan(Math.PI / 3);
+    const path: Fn = (x) => alpha * x - ((1 + alpha * alpha) / 4) * x * x;
+    for (const x of [0.2, 0.9, 1.5]) agree(eulerLagrangeAccel(Fthrow, x, path(x), derivative(path, x)), -(1 + alpha * alpha) / 2, 'p3 抛物线是极值曲线', 1e-5);
+    const land = bisect(path, 1, 3);
+    const c3J = firstZero(jacobiFlow(Fthrow, path), [0, 1], 0, 1.7, (s) => s[0])!;
+    const d3 = 1e-4;
+    const c3F = firstZero(pairFlow(Fthrow), [0, alpha + d3, 0, alpha - d3], 0, 1.7, (s) => (s[0] - s[2]) / (2 * d3))!;
+    const p3 = agree(agree(c3J / land, c3F / land, 'p3 两种算法', 1e-5), 2 / 3, 'p3 比值', 1e-5);
 
-    // p4
-    const c = bisect((cc) => cc * Math.cosh(0.6 / cc) - 1, 0.05, 0.5);
+    // p4：悬链线 y = cosh x，A 在 x = −2
     const Fsoap: Integrand = (_x, y, p) => y * Math.sqrt(1 + p * p);
-    const catenary: Fn = (x) => c * Math.cosh(x / c);
-    const zJ = firstZero(jacobiFlow(Fsoap, catenary), [1, 0], 0, 1.2, (s) => s[0])!;
-    const d = 1e-5;
-    const zF = firstZero(pairFlow(Fsoap), [c + d, 0, c - d, 0], 0, 1.2, (s) => (s[0] - s[2]) / (2 * d))!;
-    const tStar = bisect((t) => t * Math.tanh(t) - 1, 0.5, 2);
-    const p4 = agree(agree(zJ, zF, 'p4 两种算法', 1e-6), c * tStar, 'p4 雅可比场的零点');
+    const zJ = firstZero(jacobiFlow(Fsoap, Math.cosh), [0, 1], -2, 1.5, (s) => s[0])!;
+    const d = 1e-4;
+    const zF = firstZero(pairFlow(Fsoap), [Math.cosh(-2), Math.sinh(-2) + d, Math.cosh(-2), Math.sinh(-2) - d], -2, 1.5, (s) => (s[0] - s[2]) / (2 * d))!;
+    const foot = (x: number): number => x - Math.cosh(x) / Math.sinh(x);
+    const byRuler = bisect((x) => foot(x) - foot(-2), 0.1, 3);
+    const p4 = agree(agree(zJ, zF, 'p4 两种算法', 1e-5), byRuler, 'p4 共轭点', 1e-5);
+    // 解答里的巧事：两段切线转出的圆锥面，面积之和等于膜的面积
+    const cone = (x: number): number => Math.PI * Math.cosh(x) * Math.hypot(x - foot(x), Math.cosh(x));
+    const filmTo = (x: number): number => Math.PI * (x + Math.sinh(x) * Math.cosh(x));
+    const film = filmTo(byRuler) - filmTo(-2);
+    if (Math.abs(cone(-2) + cone(byRuler) - film) > 1e-6 || Math.abs(film - 54.31) > 0.005) throw new Error('p4 圆锥面的面积');
 
     return {
       p1: { type: 'number', value: p1 },

@@ -1,7 +1,7 @@
 // 独立验算 physics.newtonian-mechanics.gyroscopes 的 p1–p4（简单题、中等题）。
 // 两套算法：一是讲解里的 φ̇ = Mgl/(I₃ω₃)；二是在陀螺仪近似下直接用 RK4 积分 d(I₃ω₃e₃)/dt = Mgl·e_z × e₃，
 // 看对称轴的水平投影转一整圈用多久（p4 再对 ω₃ 二分，使这个时间等于 5.0 s）。
-// 另外用重陀螺稳定进动的精确条件 Mgl = φ̇(I₃ω₃ − I₁φ̇cosθ) 的慢根看陀螺仪近似在题目的数下差多少（只作检查）。
+// p3 是反过来由进动求力矩，另一套算法把转子切成质点，逐个求加速度再加力矩。
 // 选择题用具体例子逐条核对。
 // 单独运行：npx tsx tools/verify/physics.newtonian-mechanics.gyroscopes.ts
 
@@ -33,29 +33,23 @@ function precessionPeriod(Mgl: number, spin: number, theta0 = Math.PI / 6): numb
   return res.t;
 }
 
-/** 重陀螺稳定进动的慢根：I₁cosθ·φ̇² − I₃ω₃·φ̇ + Mgl = 0。 */
-const slowRoot = (I1: number, theta: number, spinL: number, Mgl: number) => {
-  const A = I1 * Math.cos(theta);
-  return (spinL - Math.sqrt(spinL * spinL - 4 * A * Mgl)) / (2 * A);
-};
-
 export const verification: Verification = {
   lesson: 'physics.newtonian-mechanics.gyroscopes',
   notes: {
-    p1: 'φ̇ = Mgl/(I₃ω₃) = 0.098/0.2；和陀螺仪近似下 RK4 积分 de₃/dt 的周期核对。检查：取 I₁ = 7.5e-4 kg·m²（转子当圆盘，对支点再加 Ml²）、θ = 30°，精确的稳定进动慢根和近似值差约 0.16%。',
+    p1: 'l = R²ω₃Ω/(2g)；和取两个不同的质量、对 l 二分，使 RK4 积分出的进动周期等于 86164 s 核对（两个质量得同一个 l）。',
     p2: '逐条用例子（I₃ = 2e-4、M = 0.15、l = 0.04、ω₃ = 300；选项顺序照批次 21 修订后的，原来的 B、A、C、E、D）：A 匀速进动时质心的高度 l·cosθ 不变，重力的功率 Mg·v_z 一直为零（错）；B ω₃ 变号后积分出的 φ 反向转（对）；C 密度加倍，M、I₃ 都加倍，φ̇ 不变（对）；D 月球 g = 1.62，φ̇ 是地球上的 1.62/9.8（对）；E 质量加倍、I₃ 不变，φ̇ 变成 2 倍而不是一半（错）。',
-    p3: '圆盘 I₃ = ½MR²，T = 2πI₃ω₃/(Mgl)；和 RK4 积分（对称轴水平，θ = 90°）的周期核对。',
+    p3: 'F = IωΩ/d；和把转子切成 720 个质点核对：机身在惯性系里绕竖直轴以 Ω 转，质点又绕机身的纵轴转，数值求两次导数得到每个质点的加速度，加出 Σ r × ma，再求尾翼处竖直的力（连同正负）。',
     p4: 'ω₃ = Mgl·T/(2πI₃)；和对 ω₃ 二分、使 RK4 积分出的进动周期等于 5.0 s 核对。',
   },
   compute() {
-    // p1（rad/s）
-    const I3a = 5.0e-4;
-    const wa = 400;
-    const Mgla = 0.2 * g * 0.05;
-    const rateA = Mgla / (I3a * wa);
-    const p1 = agree((2 * Math.PI) / precessionPeriod(Mgla, I3a * wa), rateA, 'p1 进动角速度', 1e-9);
-    const exactA = slowRoot(7.5e-4, Math.PI / 6, I3a * wa, Mgla);
-    check(Math.abs(exactA / rateA - 1) < 5e-3, 'p1 陀螺仪近似和稳定进动精确慢根相差不到 0.5%');
+    // p1（μm）
+    const Omega = (2 * Math.PI) / 86164;
+    const R1 = 0.05;
+    const w1 = 2 * Math.PI * 150;
+    const lFor = (M: number) => bisect((x) => precessionPeriod(M * g * x * 1e-6, 0.5 * M * R1 * R1 * w1) - 86164, 1, 100);
+    const l1 = lFor(0.3);
+    check(Math.abs(lFor(1.7) / l1 - 1) < 1e-9, 'p1 结果和转子的质量无关');
+    const p1 = agree(l1, ((R1 * R1 * w1 * Omega) / (2 * g)) * 1e6, 'p1 质心偏离支点的距离', 1e-6);
 
     // p2
     const I3 = 2e-4;
@@ -76,11 +70,30 @@ export const verification: Verification = {
     // 变量名是修订前的字母；修订后的顺序是原来的 B、A、C、E、D
     const p2 = chosen([optB, optA, optC, optE, optD]);
 
-    // p3（s）
-    const I3c = 0.5 * 1.5 * 0.1 ** 2;
-    const Mglc = 1.5 * g * 0.15;
-    const Tnum = precessionPeriod(Mglc, I3c * 100, Math.PI / 2 - 1e-9);
-    const p3 = agree(Tnum, (2 * Math.PI * I3c * 100) / Mglc, 'p3 进动一圈的时间', 1e-9);
+    // p3（N）：x 向前、y 向左、z 向上；从座舱往前看顺时针 = 绕 +x 的右手方向；向左转 = 绕 +z 的右手方向
+    const Ic = 15;
+    const wc = (2 * Math.PI * 1250) / 60;
+    const Oc = 0.5;
+    const N3 = 720;
+    const rc = 0.3;
+    const mc = Ic / (rc * rc) / N3; // 质量都放在半径 rc 的圆环上，绕纵轴的转动惯量是 Ic
+    const at = (k: number, t: number): V3 => {
+      const b = (2 * Math.PI * k) / N3 + wc * t;
+      const [X, Y, Z] = [1.0, rc * Math.cos(b), rc * Math.sin(b)]; // 发动机在质心前面 1 m
+      const c = Math.cos(Oc * t);
+      const s = Math.sin(Oc * t);
+      return [X * c - Y * s, X * s + Y * c, Z];
+    };
+    let ty = 0;
+    const h3 = 1e-5;
+    for (let k = 0; k < N3; k++) {
+      const [a, b, c] = [at(k, -h3), at(k, 0), at(k, h3)];
+      const acc = [0, 1, 2].map((i) => (a[i] - 2 * b[i] + c[i]) / (h3 * h3)) as V3;
+      ty += mc * cross(b, acc)[1];
+    }
+    // 尾翼在 (−4, 0, 0)，受力 (0, 0, F)，力矩的 y 分量是 4F
+    check(Math.abs(cross([-4, 0, 0], [0, 0, 1])[1] - 4) < 1e-12, 'p3 尾翼向上的力，力矩指向左边');
+    const p3 = agree(ty / 4, (Ic * wc * Oc) / 4, 'p3 尾翼受的力', 1e-4);
 
     // p4（rad/s）
     const I3d = 1.2e-4;
