@@ -661,7 +661,7 @@ glossary:
     en: |
       hyperbolic equilibrium point
     brief: |
-      雅可比矩阵的特征值实部都不为零的平衡点；它附近的相图和线性化的一样。
+      雅可比矩阵的特征值实部都不为零的平衡点；它附近的稳定性由线性化决定。
     definedIn: math.ode.nonlinear-systems
     anchor: def-hyperbolic
   - id: math.ode.hartman-grobman-theorem
@@ -670,7 +670,7 @@ glossary:
     en: |
       Hartman-Grobman theorem
     brief: |
-      在双曲平衡点附近，非线性方程组的相图和它的线性化的相图一样，稳定性也相同。
+      在双曲平衡点附近，非线性方程组的轨线能连续地一一变成线性化的轨线，方向不变，所以稳定性相同。
     definedIn: math.ode.nonlinear-systems
     anchor: thm-hartman-grobman
   - id: math.ode.conserved-quantity
@@ -715,7 +715,7 @@ glossary:
     en: |
       trapping region
     brief: |
-      边界上的方向都指向里面的区域，从里面出发的轨线再也出不去。
+      有界闭区域，边界上每一点的方向都指向里面，从里面出发的轨线再也出不去。
     definedIn: math.ode.limit-cycles
     anchor: def-trapping-region
   - id: math.ode.lyapunov-stable
@@ -769,7 +769,7 @@ glossary:
     en: |
       attractor
     brief: |
-      解进去就出不来、附近的解又都趋近它的最小的有界集合，例如渐近稳定的平衡点、稳定的极限环。
+      解进去就出不来、附近的解又都趋近它的最小的有界闭集，例如渐近稳定的平衡点、稳定的极限环。
     definedIn: math.ode.chaos
     anchor: def-dissipative
   - id: math.ode.strange-attractor
@@ -787,7 +787,7 @@ glossary:
     en: |
       sensitive dependence on initial conditions
     brief: |
-      吸引子上任意靠近的两个初值，解之间的距离大致按$e^{\lambda t}$（$\lambda>0$）增长。
+      吸引子上任一点旁边，无论多近，都有会和它分开的初值：还很近时，距离平均按$e^{\lambda t}$（$\lambda>0$）增长。
     definedIn: math.ode.chaos
     anchor: def-sensitive
   - id: math.ode.lyapunov-exponent
@@ -796,7 +796,7 @@ glossary:
     en: |
       Lyapunov exponent
     brief: |
-      邻近两个解的距离按$e^{\lambda t}$增长时的增长率$\lambda$；为正就说明对初值敏感。
+      邻近两个解还很近的时候，距离平均按$e^{\lambda t}$变化，$\lambda$就是增长率；为正就说明对初值敏感。
     definedIn: math.ode.chaos
     anchor: def-sensitive
   - id: math.ode.chaos

@@ -1,19 +1,20 @@
 - id: p1
   tier: easy
   statement: |
-    $A=\begin{pmatrix}1&0\\0&-2\end{pmatrix}$。求:term[矩阵指数]{id="math.ode.matrix-exponential"}（matrix exponential）$e^{tA}$在$t=\ln3$时右下角的元素。
+    $A=\begin{pmatrix}1&0\\0&-2\end{pmatrix}$。求:term[矩阵指数]{id="math.ode.matrix-exponential"}（matrix exponential）$e^{tA}$在$t=\ln3$时右下角的元素。（填分数，或保留三位小数）
   answer:
     type: number
     value: 1/9
+  tolerance: { abs: 0.0005 }
   hints:
     - |
       对角矩阵的各次幂还是对角矩阵。
     - |
-      $A^k=\operatorname{diag}(1,(-2)^k)$，所以$e^{tA}=\operatorname{diag}(e^t,e^{-2t})$。
+      ${A^k=\operatorname{diag}(1,(-2)^k)}$，所以${e^{tA}=\operatorname{diag}(e^t,e^{-2t})}$。
     - |
-      右下角是$\sum\frac{(-2t)^k}{k!}=e^{-2t}$，$t=\ln3$时等于$e^{-2\ln3}=3^{-2}=\frac19$。
+      右下角是${\sum\frac{(-2t)^k}{k!}=e^{-2t}}$。${t=\ln3}$时，它等于${e^{-2\ln3}=3^{-2}=\frac19}$。
   solution: |
-    $e^{tA}=\operatorname{diag}(e^t,e^{-2t})$，右下角$e^{-2\ln3}=\frac19$，填 `1/9`。
+    ${e^{tA}=\operatorname{diag}(e^t,e^{-2t})}$，右下角是${e^{-2\ln3}=\frac19\approx0.111}$，填 `1/9`。
 
 - id: p2
   tier: easy
@@ -26,108 +27,244 @@
     - |
       先算$N^2$。
     - |
-      $N^2=\begin{pmatrix}4-4&-8+8\\2-2&-4+4\end{pmatrix}=O$，于是$N^3=N^4=\dots=O$，级数只剩前两项。
+      ${N^2=O}$，于是更高次的幂也都是$O$，级数只剩前两项。
     - |
-      $e^N=I+N+\frac{N^2}{2!}+\dots=I+N=\begin{pmatrix}3&-4\\1&-1\end{pmatrix}$。
+      直接相乘，$N^2=\begin{pmatrix}4-4&-8+8\\2-2&-4+4\end{pmatrix}=O$。所以
+
+      $$
+      e^N=I+N=\begin{pmatrix}3&-4\\1&-1\end{pmatrix}.
+      $$
   solution: |
-    $N^2=O$，$e^N=I+N=\begin{pmatrix}3&-4\\1&-1\end{pmatrix}$，填 `3, -4, 1, -1`。
+    ${N^2=O}$，所以$e^N=I+N=\begin{pmatrix}3&-4\\1&-1\end{pmatrix}$，填 `3, -4, 1, -1`。
 
 - id: p3
   tier: medium
   statement: |
-    $A=\begin{pmatrix}2&1\\-1&0\end{pmatrix}$。解$\vb x'=A\vb x$、$\vb x(0)=(1,0)$，求$x_1\bigl(\frac12\bigr)$。
+    $A=\begin{pmatrix}2&1\\-1&0\end{pmatrix}$。解$\vb x'=A\vb x$、$\vb x(0)=(1,0)$，求$x_1\bigl(\frac12\bigr)$。（填精确的式子，或保留三位小数）
   answer:
     type: number
     value: 3*exp(1/2)/2
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      先求特征值：$(2-\lambda)(0-\lambda)+1$。
+      先求特征值：${\det(A-\lambda I)=(2-\lambda)(0-\lambda)+1}$。
     - |
-      特征值$1$是二重的。令$N=A-I$，算$N^2$。
+      特征值$1$是二重的。令${N=A-I}$，算$N^2$。
     - |
-      $(2-\lambda)(-\lambda)+1=\lambda^2-2\lambda+1=(\lambda-1)^2$。$N=A-I=\begin{pmatrix}1&1\\-1&-1\end{pmatrix}$，$N^2=O$，所以$e^{tA}=e^{t}(I+tN)=e^{t}\begin{pmatrix}1+t&t\\-t&1-t\end{pmatrix}$。解是$e^{tA}(1,0)=e^{t}(1+t,\ -t)$，$x_1\bigl(\frac12\bigr)=\frac32e^{1/2}\approx2.473082$。
+      ${(2-\lambda)(-\lambda)+1=(\lambda-1)^2}$，特征值只有$1$。$N=A-I=\begin{pmatrix}1&1\\-1&-1\end{pmatrix}$，直接相乘得${N^2=O}$。
+
+      $I$和$N$可交换，所以
+
+      $$
+      e^{tA}=e^t(I+tN)=e^t\begin{pmatrix}1+t&t\\-t&1-t\end{pmatrix}.
+      $$
+
+      解是它的第一列，${\vb x=e^t(1+t,\ -t)}$。所以${x_1\bigl(\frac12\bigr)=\frac32e^{1/2}\approx2.473}$。
   solution: |
-    $e^{tA}=e^{t}(I+tN)$，$\vb x=e^{t}(1+t,-t)$，$x_1\bigl(\frac12\bigr)=\frac32e^{1/2}$，填 `3*exp(1/2)/2`。
+    特征值 1 是二重的，${N=A-I}$满足${N^2=O}$，所以${e^{tA}=e^t(I+tN)}$。
+
+    ${\vb x=e^t(1+t,\ -t)}$，${x_1\bigl(\frac12\bigr)=\frac32e^{1/2}\approx2.473}$，填 `3*exp(1/2)/2` 或 `2.473`。
 
 - id: p4
   tier: medium
   statement: |
-    $A=\begin{pmatrix}-1&1&0\\0&-1&1\\0&0&-1\end{pmatrix}$。求$e^{tA}$在$t=2$时右上角的元素。
+    $A=\begin{pmatrix}-1&1&0\\0&-1&1\\0&0&-1\end{pmatrix}$。求$e^{tA}$在$t=2$时右上角的元素。（填精确的式子，或保留三位小数）
   answer:
     type: number
     value: 2*exp(-2)
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      $A=-I+N$，$N$是主对角线上方一条斜线为$1$的矩阵。$-I$和$N$可交换。
+      ${A=-I+N}$，$N$是主对角线上方一条斜线为$1$的矩阵。$-I$和$N$可交换。
     - |
-      $N^2$只有右上角是$1$，$N^3=O$，所以$e^{tA}=e^{-t}\bigl(I+tN+\frac{t^2}{2}N^2\bigr)$。
+      $N^2$只有右上角是$1$，${N^3=O}$。所以$e^{tN}$的级数只有三项。
     - |
-      $e^{tA}=e^{-t}e^{tN}=e^{-t}\bigl(I+tN+\frac{t^2}{2}N^2\bigr)$。$I$、$N$的右上角是$0$，$N^2$的右上角是$1$，所以右上角的元素是$\frac{t^2}{2}e^{-t}$，$t=2$时等于$2e^{-2}\approx0.2706706$。
+      由${N^3=O}$，
+
+      $$
+      e^{tA}=e^{-t}e^{tN}=e^{-t}\Bigl(I+tN+\frac{t^2}{2}N^2\Bigr) .
+      $$
+
+      $I$、$N$的右上角都是 0，$N^2$的右上角是 1。所以右上角的元素是$\frac{t^2}{2}e^{-t}$，${t=2}$时等于${2e^{-2}\approx0.271}$。
   solution: |
-    右上角是$\frac{t^2}{2}e^{-t}$，$t=2$时为$2e^{-2}$，填 `2*exp(-2)`。
+    $A$是一个三阶的若尔当块。${e^{tA}=e^{-t}\bigl(I+tN+\frac{t^2}{2}N^2\bigr)}$，右上角是$\frac{t^2}{2}e^{-t}$。
+
+    ${t=2}$时它是${2e^{-2}\approx0.271}$，填 `2*exp(-2)` 或 `0.271`。
 
 - id: p5
   tier: hard
   statement: |
-    证明对任意$n\times n$的矩阵$A$，$\det e^{tA}=e^{t\operatorname{tr}A}$，其中$\operatorname{tr}A$是$A$的迹（trace），即对角元之和。由此说明$e^{tA}$总是可逆的，并说明$\operatorname{tr}A=0$时方程组$\vb x'=A\vb x$把面积（体积）保持不变。
+    设$A$是任意$n\times n$的矩阵，$\operatorname{tr}A$是它的迹（trace），即主对角元之和。
+
+    (1) 证明${\det e^{tA}=e^{t\operatorname{tr}A}}$。
+
+    (2) 由此说明$e^{tA}$总是可逆的。
+
+    (3) 设$A$是实矩阵，${\operatorname{tr}A=0}$。说明方程组${\vb x'=A\vb x}$把面积（体积）保持不变。
   hints:
     - |
-      先对上三角矩阵证：上三角矩阵的各次幂还是上三角的，对角元是什么？
+      先对上三角矩阵证：上三角矩阵的各次幂还是上三角的，主对角元是什么？
     - |
-      写$A=PJP^{-1}$（复特征值时$P$、$J$是复矩阵，论证照样成立）。$\det(Pe^{tJ}P^{-1})=\det e^{tJ}$，迹在相似下也不变。
+      写${A=PJP^{-1}}$，$J$是若尔当标准形，可以用到复数。${\det(Pe^{tJ}P^{-1})=\det e^{tJ}}$，迹在相似下也不变。
     - |
-      若尔当形$J$是上三角的，$J^k$也是上三角的，对角元是$\lambda_i^k$；所以$e^{tJ}$是上三角的，对角元是$e^{\lambda_it}$，$\det e^{tJ}=\prod_ie^{\lambda_it}=e^{t\sum\lambda_i}$。由性质 (3)，$e^{tA}=Pe^{tJ}P^{-1}$，$\det e^{tA}=\det e^{tJ}$；迹在相似下不变，$\operatorname{tr}A=\operatorname{tr}J=\sum\lambda_i$。所以$\det e^{tA}=e^{t\operatorname{tr}A}$。
+      (1) 在复数范围里取若尔当标准形${A=PJP^{-1}}$。$J$是上三角的，主对角元记作$\lambda_1,\dots,\lambda_n$。上三角矩阵相乘还是上三角的，主对角元对应相乘。所以$J^k$的主对角元是$\lambda_i^k$。
 
-      指数函数不为零，所以$\det e^{tA}\ne0$，$e^{tA}$可逆。行列式是线性变换对面积（体积）的放大倍数，$e^{tA}$把$0$时刻的一块初值送到$t$时刻，$\operatorname{tr}A=0$时放大倍数恒为$1$。以后[李代数与指数映射](lesson:math.representation-theory.lie-algebras)会用到这个等式。
+      逐项相加，$e^{tJ}$也是上三角的，主对角元是$e^{\lambda_it}$。上三角矩阵的行列式是主对角元之积，于是
+
+      $$
+      \det e^{tJ}=e^{\lambda_1t}e^{\lambda_2t}\cdots e^{\lambda_nt}=e^{t(\lambda_1+\dots+\lambda_n)}=e^{t\operatorname{tr}J} .
+      $$
+
+      再回到$A$。由[矩阵指数的性质](lesson:math.ode.matrix-exponential#thm-matrix-exponential) (3)，${e^{tA}=Pe^{tJ}P^{-1}}$。相似的矩阵行列式相同，迹也相同，所以
+
+      $$
+      \det e^{tA}=\det e^{tJ}=e^{t\operatorname{tr}J}=e^{t\operatorname{tr}A} .
+      $$
+
+      (2) 指数函数的值不为零，$\operatorname{tr}A$是复数时也一样。所以${\det e^{tA}\ne0}$，$e^{tA}$可逆。
+
+      (3) 方程组把 0 时刻的状态$\vb x_0$送到$t$时刻的$e^{tA}\vb x_0$。取一块初值，$t$时刻它变成了被线性变换$e^{tA}$作用以后的那一块。
+
+      线性变换把面积（体积）变为原来的$|\det e^{tA}|$倍。${\operatorname{tr}A=0}$时，这个倍数是${e^0=1}$，对每个$t$都是。所以那块初值的形状会变，面积（体积）却不变。
+
+      第 (1) 问的等式，以后学[李代数与指数映射](lesson:math.representation-theory.lie-algebras)时还有用。它说明，$A$的迹为零时，$e^{tA}$的行列式总是 1。
   reference: |
-    若尔当形$J$上三角，$e^{tJ}$上三角，对角元$e^{\lambda_it}$，行列式$e^{t\sum\lambda_i}$。相似不改变行列式和迹，故$\det e^{tA}=e^{t\operatorname{tr}A}\ne0$；$\operatorname{tr}A=0$时行列式恒为$1$，流保持面积。
+    若尔当标准形$J$上三角，$e^{tJ}$上三角，主对角元$e^{\lambda_it}$，行列式$e^{t\sum\lambda_i}$。相似不改变行列式和迹，故$\det e^{tA}=e^{t\operatorname{tr}A}\ne0$。$\operatorname{tr}A=0$时行列式恒为$1$，每一块初值送到$t$时刻，面积（体积）不变。只对能对角化的$A$证了的，算部分。
 
 - id: p6
   tier: hard
   statement: |
-    设$A\vb v=\lambda\vb v$、$\vb v\ne\vb 0$，$\vb w$满足$(A-\lambda I)\vb w=\vb v$（广义特征向量，generalized eigenvector）。(1) 证明$\vb x=e^{\lambda t}(\vb w+t\vb v)$是$\vb x'=A\vb x$的解。(2) 证明它和$e^{\lambda t}\vb v$线性无关。(3) 对例 2 的$A=\begin{pmatrix}3&-1\\1&1\end{pmatrix}$，取$\vb v=(1,1)$，求一个$\vb w$，写出:term[通解]{id="math.ode.general-solution"}（general solution），并和例 2 的结果对照。
+    设${A\vb v=\lambda\vb v}$、${\vb v\ne\vb 0}$。又设$\vb w$满足${(A-\lambda I)\vb w=\vb v}$，这样的$\vb w$是广义特征向量（generalized eigenvector）。
+
+    (1) 证明${\vb x=e^{\lambda t}(\vb w+t\vb v)}$是${\vb x'=A\vb x}$的解。
+
+    (2) 证明它和$e^{\lambda t}\vb v$线性无关。
+
+    (3) 对例 2 的$A=\begin{pmatrix}3&-1\\1&1\end{pmatrix}$，取${\vb v=(1,1)}$，求一个$\vb w$。写出:term[通解]{id="math.ode.general-solution"}（general solution），并和例 2 的结果对照。
   hints:
     - |
-      (1) 两边分别算出来比较，用$A\vb w=\lambda\vb w+\vb v$。
+      (1) 两边分别算出来比较，用${A\vb w=\lambda\vb w+\vb v}$。
     - |
-      (2) 看两个解在$t=0$处的值$\vb w$、$\vb v$是否线性无关：若$\vb w=\alpha\vb v$，$(A-\lambda I)\vb w$是什么？
+      (2) 看两个解在${t=0}$处的值$\vb w$、$\vb v$是否线性无关。假如${\vb w=\alpha\vb v}$，$(A-\lambda I)\vb w$是什么？
     - |
-      (1) $\vb x'=\lambda e^{\lambda t}(\vb w+t\vb v)+e^{\lambda t}\vb v$，$A\vb x=e^{\lambda t}(A\vb w+tA\vb v)=e^{\lambda t}(\lambda\vb w+\vb v+t\lambda\vb v)$，两者相等。
+      (1) 由${(A-\lambda I)\vb w=\vb v}$，${A\vb w=\lambda\vb w+\vb v}$。两边分别算：
 
-      (2) 若$\vb w=\alpha\vb v$，则$(A-\lambda I)\vb w=\alpha(A-\lambda I)\vb v=\vb 0\ne\vb v$，矛盾；所以$\vb v$、$\vb w$线性无关，由[解的结构](lesson:math.ode.first-order-systems#thm-linear-system-space)，两个解线性无关。
+      $$
+      \begin{aligned}
+      \vb x'&=\lambda e^{\lambda t}(\vb w+t\vb v)+e^{\lambda t}\vb v,\\
+      A\vb x&=e^{\lambda t}(A\vb w+tA\vb v)=e^{\lambda t}(\lambda\vb w+\vb v+t\lambda\vb v).
+      \end{aligned}
+      $$
 
-      (3) $A-2I=\begin{pmatrix}1&-1\\1&-1\end{pmatrix}$，$(A-2I)\vb w=(1,1)$即$w_1-w_2=1$，取$\vb w=(1,0)$。通解$c_1e^{2t}(1,1)+c_2e^{2t}(1+t,\ t)$；$\vb x(0)=(1,0)$时$c_1=0$、$c_2=1$，得$e^{2t}(1+t,t)$，和例 2 一致。
+      两者都等于${e^{\lambda t}(\lambda\vb w+\vb v+t\lambda\vb v)}$，所以它是解。
+
+      (2) 两个解在${t=0}$处的值是$\vb w$和$\vb v$。假如它们线性相关，由${\vb v\ne\vb 0}$，有数$\alpha$使${\vb w=\alpha\vb v}$。那么
+
+      $$
+      (A-\lambda I)\vb w=\alpha(A-\lambda I)\vb v=\vb 0,
+      $$
+
+      和${(A-\lambda I)\vb w=\vb v\ne\vb 0}$矛盾。所以$\vb w$、$\vb v$线性无关。由[解的结构](lesson:math.ode.first-order-systems#thm-linear-system-space)，两个解也线性无关。
+
+      (3) 特征值是$2$。${(A-2I)\vb w=(1,1)}$的两个方程都是${w_1-w_2=1}$，取${\vb w=(1,0)}$。解空间是二维的，两个线性无关的解就够了，通解是
+
+      $$
+      \vb x=c_1e^{2t}(1,1)+c_2e^{2t}(1+t,\ t) .
+      $$
+
+      例 2 的初值是$(1,0)$。代入${t=0}$得${c_1=0}$、${c_2=1}$。解是$e^{2t}(1+t,\ t)$，和例 2 一致。
+
+      $\vb w$不只一个，$(1,0)$加上$(1,1)$的任意倍数都行。换一个$\vb w$，只是把通解里的$c_1$重新取过，全部的解不变。
   reference: |
-    (1) 两边都等于$e^{\lambda t}(\lambda\vb w+\vb v+t\lambda\vb v)$。(2) $\vb w=\alpha\vb v$会使$(A-\lambda I)\vb w=\vb 0$，矛盾。(3) $\vb w=(1,0)$，通解$c_1e^{2t}(1,1)+c_2e^{2t}(1+t,t)$，初值$(1,0)$给出例 2 的解。
+    (1) 两边都等于$e^{\lambda t}(\lambda\vb w+\vb v+t\lambda\vb v)$。(2) $\vb w=\alpha\vb v$会使$(A-\lambda I)\vb w=\vb 0$，矛盾。(3) $\vb w=(1,0)$（加上$(1,1)$的倍数也行），通解$c_1e^{2t}(1,1)+c_2e^{2t}(1+t,t)$，初值$(1,0)$给出例 2 的解。
 
 - id: p7
   tier: thinking
   statement: |
-    $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$，$B=\begin{pmatrix}0&0\\1&0\end{pmatrix}$。算出$e^Ae^B$和$e^{A+B}$，比较它们。对数来说，$e^{a+b}=e^ae^b$的证明（把$(a+b)^k$用二项式定理（binomial theorem）展开）用到了什么，矩阵为什么不行？
+    $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$，$B=\begin{pmatrix}0&0\\1&0\end{pmatrix}$。算出$e^Ae^B$和$e^{A+B}$，比较它们。
+
+    对数来说，${e^{a+b}=e^ae^b}$可以把$(a+b)^k$用二项式定理（binomial theorem）展开来证。这个证明用到了什么，矩阵为什么不行？
   hints:
     - |
-      $A^2=B^2=O$；$(A+B)^2$是什么？
+      ${A^2=B^2=O}$。$(A+B)^2$是什么？
     - |
-      $(A+B)^2=I$，所以$e^{A+B}$的级数按偶次项、奇次项分开求和。
+      ${(A+B)^2=I}$，所以$e^{A+B}$的级数按偶次项、奇次项分开求和。
     - |
-      $e^A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$，$e^B=\begin{pmatrix}1&0\\1&1\end{pmatrix}$，$e^Ae^B=\begin{pmatrix}2&1\\1&1\end{pmatrix}$。$(A+B)^2=I$，$e^{A+B}=(\cosh1)I+(\sinh1)(A+B)=\begin{pmatrix}\cosh1&\sinh1\\\sinh1&\cosh1\end{pmatrix}\approx\begin{pmatrix}1.543&1.175\\1.175&1.543\end{pmatrix}$，两者不相等；连$e^Be^A=\begin{pmatrix}1&1\\1&2\end{pmatrix}$也和$e^Ae^B$不同。
+      **先算$e^Ae^B$。** ${A^2=B^2=O}$，所以${e^A=I+A}$，${e^B=I+B}$。于是
 
-      二项式定理$(a+b)^k=\sum\binom kja^jb^{k-j}$要把$ab$和$ba$合并，用到了$ab=ba$。矩阵展开$(A+B)^2=A^2+AB+BA+B^2$，$AB\ne BA$时不能写成$A^2+2AB+B^2$，级数就对不上了。所以性质 (2) 必须假设$AB=BA$。
+      $$
+      e^Ae^B=\begin{pmatrix}1&1\\0&1\end{pmatrix}\begin{pmatrix}1&0\\1&1\end{pmatrix}=\begin{pmatrix}2&1\\1&1\end{pmatrix}.
+      $$
+
+      **再算$e^{A+B}$。** $A+B=\begin{pmatrix}0&1\\1&0\end{pmatrix}$，它的平方是$I$。偶次幂都是$I$，奇次幂都是$A+B$。两类项的系数各自加起来，是
+
+      $$
+      1+\frac1{2!}+\frac1{4!}+\cdots=\cosh1,\qquad1+\frac1{3!}+\frac1{5!}+\cdots=\sinh1 .
+      $$
+
+      所以
+
+      $$
+      \begin{aligned}
+      e^{A+B}&=(\cosh1)I+(\sinh1)(A+B)\\
+      &=\begin{pmatrix}\cosh1&\sinh1\\\sinh1&\cosh1\end{pmatrix}\approx\begin{pmatrix}1.543&1.175\\1.175&1.543\end{pmatrix}.
+      \end{aligned}
+      $$
+
+      两者不相等。连次序换一下也不行：$e^Be^A=\begin{pmatrix}1&1\\1&2\end{pmatrix}$，和$e^Ae^B$不同。
+
+      **证明用到了什么。** 二项式定理是
+
+      $$
+      (a+b)^k=\sum_{j=0}^k\binom kja^jb^{k-j} .
+      $$
+
+      它要把$ab$和$ba$合并成一项，用到了${ab=ba}$。矩阵展开是
+
+      $$
+      (A+B)^2=A^2+AB+BA+B^2 .
+      $$
+
+      ${AB\ne BA}$时，中间两项合不成$2AB$，级数里的二次项就对不上了。这里正是这样：$AB=\begin{pmatrix}1&0\\0&0\end{pmatrix}$，$BA=\begin{pmatrix}0&0\\0&1\end{pmatrix}$。
+
+      反过来，${AB=BA}$时二项式定理照样成立，数的证明一字不改就能用。所以矩阵指数的性质 (2) 要设${AB=BA}$。
   reference: |
-    $e^Ae^B=\begin{pmatrix}2&1\\1&1\end{pmatrix}$，$e^{A+B}=\begin{pmatrix}\cosh1&\sinh1\\\sinh1&\cosh1\end{pmatrix}$，不相等。数的证明靠二项式定理，要$ab=ba$；矩阵不可交换时$(A+B)^k$展不成二项式的样子。
+    $e^Ae^B=\begin{pmatrix}2&1\\1&1\end{pmatrix}$，$e^{A+B}=\begin{pmatrix}\cosh1&\sinh1\\\sinh1&\cosh1\end{pmatrix}$，不相等。数的证明靠二项式定理，要$ab=ba$。矩阵不可交换时，$(A+B)^k$一般展不成二项式的样子。
 
 - id: p8
   tier: thinking
   statement: |
-    用「$e^{tA}$把$0$时刻的状态送到$t$时刻」解释为什么$e^{(s+t)A}=e^{sA}e^{tA}$。如果$A$随时间变化，$\vb x'=A(t)\vb x$的解还能写成$e^{B(t)}\vb x_0$吗？这里$B(t)=\int_0^tA(\tau)\dd\tau$。
+    矩阵指数$e^{tA}$把 0 时刻的状态送到$t$时刻。用这句话解释，为什么${e^{(s+t)A}=e^{sA}e^{tA}}$。
+
+    如果$A$随时间变化，记${B(t)=\int_0^tA(\tau)\dd\tau}$（每个元素分别积分）。${\vb x'=A(t)\vb x}$的解还能写成$e^{B(t)}\vb x_0$吗？
   hints:
     - |
       先走$t$再走$s$，和一次走$s+t$，终点为什么一样？要用到矩阵$A$不随时间变化。
     - |
-      想对$e^{B(t)}$求导得到$A(t)e^{B(t)}$，需要$B$和它的导数$A$可交换；性质 (1) 的证明里，这一点因为$A$和自己可交换而自动成立。
+      试着对$e^{B(t)}$的级数逐项求导。先看$B^2$的导数：它是$2AB$吗？
     - |
-      从$\vb x_0$出发，先走时间$t$到$e^{tA}\vb x_0$，再以它为初值走时间$s$。方程不显含$t$，后半段和从$0$时刻出发一样，终点是$e^{sA}e^{tA}\vb x_0$；一次走$s+t$的终点是$e^{(s+t)A}\vb x_0$，由唯一性两者相同。所以$\{e^{tA}\}$按时间相加的方式复合，$A$是它在$t=0$处的导数，这是以后[李代数与指数映射](lesson:math.representation-theory.lie-algebras)的出发点。
+      **为什么相加变相乘。** 从$\vb x_0$出发，走时间$t$，到了$e^{tA}\vb x_0$。再以它为初值走时间$s$。方程不显含$t$，后半段从什么时刻开始都一样，所以终点是$e^{sA}e^{tA}\vb x_0$。
 
-      $A$随时间变化时一般不行。要$\frac{\dd}{\dd t}e^{B(t)}=A(t)e^{B(t)}$，展开级数逐项求导时得把$B'=A$挪到最前面，这要$A(t)$和$B(t)$可交换；不同时刻的$A$不可交换时就不成立。例如$A(t)=\begin{pmatrix}0&t\\1&0\end{pmatrix}$，$A(t)A(s)\ne A(s)A(t)$，从$(1,0)$出发的解在$t=1$处和$e^{B(1)}(1,0)$并不相等。
+      一次走$s+t$，终点是$e^{(s+t)A}\vb x_0$。两种走法描出的是同一个初值问题的解，由唯一性，终点相同。$\vb x_0$是任意的，所以两个矩阵相等。
+
+      可见这一族$e^{tA}$按时间相加的方式复合，$A$是它在${t=0}$处的导数。这是以后[李代数与指数映射](lesson:math.representation-theory.lie-algebras)的出发点。
+
+      **$A$随时间变化时。** 一般不行。想要$e^{B(t)}\vb x_0$满足方程，就要$e^{B(t)}$的导数是$A(t)e^{B(t)}$。看级数里的二次项，乘积求导时次序不能换：
+
+      $$
+      \frac{\dd}{\dd t}B^2=B'B+BB'=AB+BA .
+      $$
+
+      $A(t)$和$B(t)$可交换时，它才能写成$2AB$。各次项都这样，把$A$提到最前面，剩下的正好是$e^{B(t)}$。所以$A(t)$和$B(t)$始终可交换时，这个写法成立，例如任意两个时刻的$A$都可交换的时候。${n=1}$时总可交换，这就是一阶齐次线性方程的公式。
+
+      **一个反例。** 取$A(t)=\begin{pmatrix}0&t\\1&0\end{pmatrix}$，它在不同时刻不可交换：
+
+      $$
+      A(t)A(s)=\begin{pmatrix}t&0\\0&s\end{pmatrix},\qquad A(s)A(t)=\begin{pmatrix}s&0\\0&t\end{pmatrix}.
+      $$
+
+      从$(1,0)$出发，数值解方程，${t=1}$时的解约是$(1.347,1.085)$。$B(1)=\begin{pmatrix}0&\frac12\\1&0\end{pmatrix}$，$e^{B(1)}(1,0)$却约是$(1.261,1.085)$。第一个分量明显不同。
+
+      $A$不随时间变时，${B(t)=tA}$和$A$自然可交换，所以没有这个麻烦。
   reference: |
-    先走$t$再走$s$，由自治和唯一性等于一次走$s+t$，故$e^{(s+t)A}=e^{sA}e^{tA}$。$A$随时间变化时，求导要$A(t)$与$B(t)$可交换，一般不成立；$A(t)=\begin{pmatrix}0&t\\1&0\end{pmatrix}$就是反例。
+    先走$t$再走$s$，由方程不显含$t$和唯一性，等于一次走$s+t$，故$e^{(s+t)A}=e^{sA}e^{tA}$。$A$随时间变化时，求导要$A(t)$与$B(t)$可交换才能把$A$提到前面，一般不成立。$A(t)=\begin{pmatrix}0&t\\1&0\end{pmatrix}$就是反例。答出「可交换时成立」更完整，不要求举出反例的数值。

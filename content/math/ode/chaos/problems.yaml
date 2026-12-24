@@ -1,131 +1,228 @@
 - id: p1
   tier: easy
   statement: |
-    :term[洛伦茨系统]{id="math.ode.lorenz-system"}（Lorenz system）改取$\sigma=16$、$\beta=4$。求雅可比矩阵的迹$\frac{\partial f_1}{\partial x}+\frac{\partial f_2}{\partial y}+\frac{\partial f_3}{\partial z}$。
+    :term[洛伦茨系统]{id="math.ode.lorenz-system"}（Lorenz system）改取${\sigma=16}$、${\beta=4}$。求雅可比矩阵（Jacobian matrix）的迹（trace），也就是$\frac{\partial f_1}{\partial x}+\frac{\partial f_2}{\partial y}+\frac{\partial f_3}{\partial z}$。
   answer:
     type: number
     value: -21
   hints:
     - |
-      $f_1=\sigma(y-x)$、$f_2=x(\rho-z)-y$、$f_3=xy-\beta z$，各对自己的变量求偏导。
+      三个方程的右边依次是$\sigma(y-x)$、$x(\rho-z)-y$、$xy-\beta z$。各对自己的变量求偏导数（partial derivative）。
     - |
-      $\frac{\partial f_1}{\partial x}=-\sigma$，$\frac{\partial f_2}{\partial y}=-1$，$\frac{\partial f_3}{\partial z}=-\beta$。
+      三个偏导数依次是$-\sigma$、$-1$、$-\beta$。
     - |
-      迹是$-\sigma-1-\beta=-16-1-4=-21$，和$\rho$无关，处处相同：体积按$e^{-21t}$缩小。
+      迹是${-\sigma-1-\beta=-16-1-4=-21}$。它和$\rho$无关，处处相同，体积按$e^{-21t}$缩小。
   solution: |
-    迹是$-\sigma-1-\beta=-21$，填 `-21`。
+    迹是${-\sigma-1-\beta=-16-1-4=-21}$，填 `-21`。
 
 - id: p2
   tier: easy
   statement: |
-    洛伦茨系统取$\sigma=10$、$\beta=\frac83$。$\rho$取多少时，非零平衡点$C_\pm$的$z$坐标是$20$？
+    洛伦茨系统取${\sigma=10}$、${\beta=\frac83}$。要使非零平衡点$C_\pm$的$z$坐标是 20，$\rho$取多少？
   answer:
     type: number
     value: 21
   hints:
     - |
-      平衡点要$x'=y'=z'=0$。由$x'=0$得$y=x$。
+      平衡点处三个方程的右边都为零。先由${x'=0}$得${y=x}$。
     - |
-      代入$y'=x(\rho-z)-y=x(\rho-1-z)$，$x\ne0$时要$z=\rho-1$。
+      代入${y'=x(\rho-z)-y=x(\rho-1-z)}$。${x\ne0}$时要${z=\rho-1}$。
     - |
-      $y=x$，$y'=x(\rho-1-z)=0$，$x\ne0$时$z=\rho-1$；要$z=20$，就要$\rho=21$。这时$x^2=\beta z=\frac{160}{3}$，$C_\pm$确实存在。
+      ${z=\rho-1=20}$，所以${\rho=21}$。这时${x^2=\beta z=\frac{160}{3}}$是正数，$C_\pm$确实存在。
   solution: |
-    $z=\rho-1=20$，$\rho=21$，填 `21`。
+    ${x\ne0}$的平衡点满足${z=\rho-1}$。由${\rho-1=20}$得${\rho=21}$，填 `21`。
 
 - id: p3
   tier: medium
   statement: |
-    洛伦茨系统取$\sigma=10$、$\beta=\frac83$，但$\rho=10$。求平衡点$C_+$的$x$坐标（取正的那个）。
+    洛伦茨系统取${\sigma=10}$、${\beta=\frac83}$，但${\rho=10}$。求平衡点$C_+$的$x$坐标（取正的那个）。填精确的式子，或保留三位小数。
   answer:
     type: number
     value: sqrt(24)
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      $x'=0$给出$y=x$，$z'=0$给出$z=\frac{xy}{\beta}=\frac{x^2}{\beta}$。
+      平衡点处右边都为零。第一个方程给出${y=x}$，第三个给出${z=\frac{xy}{\beta}=\frac{x^2}{\beta}}$。
     - |
-      $x\ne0$时$z=\rho-1=9$，于是$x^2=\beta z$。
+      ${x\ne0}$时${z=\rho-1=9}$，于是${x^2=\beta z}$。
     - |
-      $z=\rho-1=9$，$x^2=\beta z=\frac83\cdot9=24$，$x=\sqrt{24}=2\sqrt6\approx4.898979$。
+      ${x^2=\beta z=\frac83\times9=24}$，取正的，${x=\sqrt{24}=2\sqrt6\approx4.899}$。
   solution: |
-    $x^2=\beta(\rho-1)=24$，填 `sqrt(24)`。
+    ${x^2=\beta(\rho-1)=\frac83\times9=24}$，填 `sqrt(24)` 或 `4.899`。
 
 - id: p4
   tier: medium
   statement: |
-    一个混沌系统的:term[李雅普诺夫指数]{id="math.ode.lyapunov-exponent"}（Lyapunov exponent）是$0.5$，误差长到$1$就算预报失效。初值的误差从$10^{-4}$减小到$10^{-8}$，可预报的时间增加多少？
+    一个混沌系统的:term[李雅普诺夫指数]{id="math.ode.lyapunov-exponent"}（Lyapunov exponent）是$0.5$。误差按$e^{0.5t}$放大，长到$1$就算预报失效。
+
+    初值的误差从$10^{-4}$减小到$10^{-8}$，可预报的时间增加多少？填精确的式子，或保留两位小数。
   answer:
     type: number
     value: ln(10^4)/0.5
+  tolerance: { abs: 0.005 }
   hints:
     - |
-      误差按$\delta_0e^{\lambda t}$增长，到$1$所用的时间是$\frac1\lambda\ln\frac{1}{\delta_0}$。
+      误差是$\delta_0e^{\lambda t}$，长到$1$所用的时间是$\frac1\lambda\ln\frac{1}{\delta_0}$。
     - |
       两种初值误差下的时间分别是$\frac{\ln10^4}{0.5}$和$\frac{\ln10^8}{0.5}$。
     - |
-      增加的时间是$\frac{\ln10^8-\ln10^4}{0.5}=\frac{\ln10^4}{0.5}\approx18.42$。初值精度提高了一万倍，可预报的时间只多了约$18$个时间单位。
+      增加的时间是
+
+      $$
+      \frac{\ln10^8-\ln10^4}{0.5}=\frac{\ln10^4}{0.5}\approx18.42 .
+      $$
+
+      初值的误差减小到原来的万分之一，可预报的时间只多了约$18$个时间单位。
   solution: |
-    $\frac{\ln10^8-\ln10^4}{0.5}=\frac{\ln10^4}{0.5}$，填 `ln(10^4)/0.5`。
+    两段时间之差是${\frac{\ln10^8-\ln10^4}{0.5}=\frac{\ln10^4}{0.5}}$，填 `ln(10^4)/0.5` 或 `18.42`。
+
+    原来的可预报时间也正好是$\frac{\ln10^4}{0.5}$。误差减小到万分之一，换来的只是时间变为 2 倍。
 
 - id: p5
   tier: hard
   statement: |
-    设$0<\rho<1$。对洛伦茨系统取$V=\frac{x^2}{\sigma}+y^2+z^2$，证明$\dot V<0$（原点除外），从而原点渐近稳定，并且（因为$|\vb x|\to\infty$时$V\to\infty$）所有的解都趋于原点。可以直接用[李雅普诺夫函数与稳定性](lesson:math.ode.lyapunov-stability)的定理和它第 8 题的结论，第 8 题讲的是平面，三维时道理一样。
+    设${0<\rho<1}$。对洛伦茨系统取${V=\frac{x^2}{\sigma}+y^2+z^2}$。
+
+    （1）证明除原点外${\dot V<0}$。
+
+    （2）由此说明原点渐近稳定，并且所有的解都趋于原点。可以直接用[李雅普诺夫函数与稳定性](lesson:math.ode.lyapunov-stability#thm-lyapunov)的定理和它第 8 题的结论。那里讲的是平面，三维时道理一样。
   hints:
     - |
-      直接算$\dot V=\frac{2x}{\sigma}x'+2yy'+2zz'$，$xyz$项会抵消。
-    - |
-      $\dot V=-2x^2+2(1+\rho)xy-2y^2-2\beta z^2$，对$x$、$y$配方。
-    - |
-      $\dot V=\frac{2x}{\sigma}\sigma(y-x)+2y\bigl(x(\rho-z)-y\bigr)+2z(xy-\beta z)$，$xyz$项抵消，得$\dot V=-2x^2+2(1+\rho)xy-2y^2-2\beta z^2$。配方：$\dot V=-2\Bigl[\bigl(x-\frac{1+\rho}{2}y\bigr)^2+\Bigl(1-\bigl(\frac{1+\rho}{2}\bigr)^2\Bigr)y^2\Bigr]-2\beta z^2$。
+      （1）直接算${\dot V=\frac{2x}{\sigma}x'+2yy'+2zz'}$，$xyz$项会抵消。
 
-      $0<\rho<1$时$\frac{1+\rho}{2}<1$，方括号里两项都非负，并且只有$x=y=0$时都为零；再加上$-2\beta z^2$，$\dot V$只在原点为零，别处小于零。$V$在原点为零、别处为正，沿解严格减小，并且$|\vb x|\to\infty$时$V\to\infty$，所以原点渐近稳定，所有的解都趋于原点：$\rho<1$时没有任何复杂的运动。
+      （2）看${|\vb x|\to\infty}$时$V$怎样。
+    - |
+      （1）${\dot V=-2x^2+2(1+\rho)xy-2y^2-2\beta z^2}$，对$x$、$y$配方。
+
+      （2）第 8 题说：除原点外${\dot V<0}$，并且${|\vb x|\to\infty}$时${V\to\infty}$，那么所有的解都趋于原点。
+    - |
+      （1）代入方程，
+
+      $$
+      \begin{aligned}
+      \dot V&=\frac{2x}{\sigma}\,\sigma(y-x)+2y\bigl(x(\rho-z)-y\bigr)+2z(xy-\beta z)\\
+      &=-2x^2+2(1+\rho)xy-2y^2-2\beta z^2 .
+      \end{aligned}
+      $$
+
+      $-2xyz$和$2xyz$抵消了。记${k=\frac{1+\rho}2}$，对$x$、$y$配方，
+
+      $$
+      \dot V=-2\bigl[(x-ky)^2+(1-k^2)y^2\bigr]-2\beta z^2 .
+      $$
+
+      ${0<\rho<1}$时${0<k<1}$，${1-k^2>0}$，所以每一项都不是正的。要它们都等于零，先得${y=z=0}$，再得${x=0}$，只有原点。所以除原点外${\dot V<0}$。
+
+      （2）$V$在原点是零，别处是正的，除原点外${\dot V<0}$，它是严格的李雅普诺夫函数（strict Lyapunov function）。由那一节的稳定性定理，原点渐近稳定。
+
+      又${|\vb x|\to\infty}$时${V\to\infty}$，每个解都被关在${V\le V(\vb x(0))}$的那一块有界的地方。由第 8 题的结论，所有的解都趋于原点。
+
+      所以${\rho<1}$时没有任何复杂的运动。加热太弱，流体不管怎样搅动，最后都静下来。
   reference: |
     $\dot V=-2x^2+2(1+\rho)xy-2y^2-2\beta z^2=-2\bigl[(x-\frac{1+\rho}2y)^2+(1-(\frac{1+\rho}2)^2)y^2\bigr]-2\beta z^2$。$\rho<1$时除原点外为负；$|\vb x|\to\infty$时$V\to\infty$，原点渐近稳定，所有的解都趋于它。
 
 - id: p6
   tier: hard
   statement: |
-    对洛伦茨系统取$V=\rho x^2+\sigma y^2+\sigma(z-2\rho)^2$。(1) 证明$\dot V=-2\sigma\bigl[\rho x^2+y^2+\beta(z-\rho)^2-\beta\rho^2\bigr]$；(2) 由此说明，所有的解最后都进入并留在某个有界的区域里。
+    对洛伦茨系统取${V=\rho x^2+\sigma y^2+\sigma(z-2\rho)^2}$。
+
+    （1）证明${\dot V=-2\sigma\bigl[\rho x^2+y^2+\beta(z-\rho)^2-\beta\rho^2\bigr]}$。
+
+    （2）由此说明，有一个有界的区域，所有的解最后都进入它，并留在里面。
   hints:
     - |
-      直接求导，$xyz$项、$xy$项都会抵消。
-    - |
-      (2) 在椭球$E:\ \rho x^2+y^2+\beta(z-\rho)^2=\beta\rho^2$外面，$\dot V<0$。
-    - |
-      (1) $\dot V=2\rho x\cdot\sigma(y-x)+2\sigma y\bigl(x(\rho-z)-y\bigr)+2\sigma(z-2\rho)(xy-\beta z)$。展开后$2\sigma\rho xy+2\sigma\rho xy-4\sigma\rho xy=0$，$-2\sigma xyz+2\sigma xyz=0$，剩下$-2\sigma\rho x^2-2\sigma y^2-2\sigma\beta z^2+4\sigma\beta\rho z=-2\sigma\bigl[\rho x^2+y^2+\beta(z-\rho)^2-\beta\rho^2\bigr]$。
+      （1）直接求导，$xyz$项、$xy$项都会抵消。
 
-      (2) 椭球$E$外面方括号为正，$\dot V<0$。$E$是有界的，$V$在$E$上有最大值$c$。取$V$的一条等值面（level surface）$V=C$（$C>c$），它包住$E$；在它外面$V$沿解严格减小，并且在$V\ge C$的地方$\dot V$有负的上界，所以每个解都在有限时间内进入$V\le C$，之后再也出不去：$V\le C$就是一个有界的捕获区域（trapping region）。
+      （2）${\dot V}$在哪里是负的？
+    - |
+      （1）三个$xy$项合起来是${2\sigma\rho xy+2\sigma\rho xy-4\sigma\rho xy}$。
+
+      （2）在椭球${\rho x^2+y^2+\beta(z-\rho)^2=\beta\rho^2}$外面，${\dot V<0}$。取$V$的一个足够大的等值面，把这个椭球包在里面。
+    - |
+      （1）代入方程，
+
+      $$
+      \begin{aligned}
+      \dot V&=2\rho x\cdot\sigma(y-x)+2\sigma y\bigl(x(\rho-z)-y\bigr)\\
+      &\quad+2\sigma(z-2\rho)(xy-\beta z) .
+      \end{aligned}
+      $$
+
+      展开。$xy$项是${2\sigma\rho xy+2\sigma\rho xy-4\sigma\rho xy=0}$。$xyz$项是${-2\sigma xyz+2\sigma xyz=0}$。剩下
+
+      $$
+      \begin{aligned}
+      \dot V&=-2\sigma\bigl[\rho x^2+y^2+\beta z^2-2\beta\rho z\bigr]\\
+      &=-2\sigma\bigl[\rho x^2+y^2+\beta(z-\rho)^2-\beta\rho^2\bigr] .
+      \end{aligned}
+      $$
+
+      （2）记${g=\rho x^2+y^2+\beta(z-\rho)^2}$，则${\dot V=-2\sigma(g-\beta\rho^2)}$。${g=\beta\rho^2}$是一个椭球面。在它外面${g>\beta\rho^2}$，${\dot V<0}$。
+
+      椭球是有界的，$V$在椭球面上和它里面有最大值$c$。取${C>c}$，${V\le C}$的点组成一个更大的椭球$B$，把原来的椭球整个包在里面。
+
+      **解会进入$B$。** 在${V\ge C}$的地方，$g$处处大于$\beta\rho^2$。点跑向无穷远时，$g$也趋于无穷，所以$g$在那里取得到最小值。这个最小值也大于$\beta\rho^2$。
+
+      于是有正数$k$，使那里${\dot V\le-k}$。解还在$B$外面时，$V$至少以这个速度下降，过有限的时间就降到$C$。
+
+      **进去以后出不来。** 在$B$的表面上${V=C}$，${\dot V<0}$。解到了表面，$V$只会往下降，出不去。
+
+      所以每个解都在有限的时间内进入$B$，以后一直留在里面。$B$和初值无关，对所有的解是同一个。
   reference: |
     展开后交叉项抵消，$\dot V=-2\sigma[\rho x^2+y^2+\beta(z-\rho)^2-\beta\rho^2]$。在有界的椭球外$\dot V<0$，取包住椭球的等值面$V=C$，解在有限时间内进入$V\le C$并留在里面。
 
 - id: p7
   tier: thinking
   statement: |
-    为什么平面自治系统不会出现混沌，而受周期外力驱动的二维系统（如几何图像里的杜芬振子）却可以？至少要几个变量的自治方程组，才可能有混沌？
+    （1）平面自治系统不会出现混沌。受周期外力驱动的二维系统（如几何图像里的杜芬振子）却可以。为什么？
+
+    （2）至少要几个变量的自治方程组，才可能有混沌？
   hints:
     - |
       平面上的轨线不能相交，这限制了什么？想想庞加莱-本迪克松定理（Poincaré-Bendixson theorem）。
     - |
-      右边显含$t$时，把$t$当作第三个状态变量，看看维数（dimension）变成多少。
+      右边显含$t$时，把$t$当作又一个状态变量，方程组变成几维的？那里的轨线还会不会被挡住？
     - |
-      平面自治系统的轨线不能相交，有界的轨线转回来时会被自己走过的路挡住，只能趋于平衡点、闭轨，或平衡点和连接轨线组成的闭环（本节的定理），没有不规则来回的余地。
+      （1）**平面自治系统。** 右边不含$t$，每一点的方向是固定的。两条不同的轨线不能相交，一条轨线也不能和自己交叉。
 
-      受周期驱动的二维系统，右边显含$t$，同一点在不同时刻的方向不同，$(x,y)$平面上的曲线可以交叉。令$\tau=t$、$\tau'=1$，它是三维的自治方程组，轨线在三维空间里不相交，却可以绕来绕去（[一阶线性方程组](lesson:math.ode.first-order-systems)第 7 题）。所以自治的方程组至少要三个变量才可能混沌，洛伦茨系统正好是三个。
+      有界的轨线转回来时，会被自己走过的路挡住，没有不规则地来回的余地。本节的定理说得更确切。平衡点只有有限个时，它只能趋于平衡点、闭轨，或者平衡点和连线组成的闭环。
+
+      **受周期驱动的二维系统。** 右边显含$t$，同一点在不同时刻的方向不同。$(x,y)$平面上的曲线可以和自己交叉，挡不住了，定理的条件也不满足。
+
+      把时间也当作一个状态变量，令${\tau=t}$，再加一个方程${\tau'=1}$。右边就不再显含$t$，它其实是一个三维的自治方程组，见[一阶线性方程组](lesson:math.ode.first-order-systems)第 7 题。
+
+      在三维空间里，轨线仍不相交，却可以从旁边绕过去。所以那里容得下混沌。动画里的杜芬振子，$\gamma$是$0.3$时就是这样。容得下不等于一定有，$\gamma$是$0.1$时它就只是周期运动。
+
+      （2）至少三个。平面上不行。一个变量更不行：解在一条线上单调地走，有界时只能趋于平衡点。三个就够了，洛伦茨系统正好是三个。
   reference: |
     平面轨线不能相交，有界轨线只能趋于平衡点、闭轨或由平衡点连成的闭环，不会混沌。周期驱动的二维系统加上$\tau=t$是三维自治系统，可以混沌。自治系统至少三维。
 
 - id: p8
   tier: thinking
   statement: |
-    洛伦茨系统是耗散的，体积按$e^{-41t/3}$缩小，有吸引子。分析力学里的哈密顿系统，:term[相流]{id="physics.analytical-mechanics.phase-flow"}（phase flow）保持体积（:term[刘维尔定理]{id="physics.analytical-mechanics.liouville-theorem"}，Liouville's theorem）。为什么保持体积的系统不可能有吸引子？两种系统里的混沌看起来有什么不同？
+    洛伦茨系统是耗散的，体积按$e^{-41t/3}$缩小，有吸引子。分析力学里的哈密顿系统，:term[相流]{id="physics.analytical-mechanics.phase-flow"}（phase flow）保持体积，这是:term[刘维尔定理]{id="physics.analytical-mechanics.liouville-theorem"}（Liouville's theorem）。
+
+    （1）为什么保持体积的系统不可能有吸引子？
+
+    （2）两种系统里的混沌，看起来有什么不同？
   hints:
     - |
-      吸引子要把它附近一整团初值都吸过去。这一团的体积会怎样？
+      （1）吸引子要把它附近一整团初值都吸过去。这一团的体积会怎样？
     - |
-      保持体积时，一团初值的体积始终不变，不能缩到体积为零的集合上。
-    - |
-      吸引子附近的一整团初值都会被吸到吸引子上，体积要缩小到吸引子本身那么小。洛伦茨的吸引子体积为零，正是耗散让体积不断缩小的结果。保持体积的系统里，一团初值的体积永远不变，不可能缩到一个点、一条线或一个体积为零的集合上，所以没有吸引子。
+      （1）取一团比吸引子大一圈的初值，体积比吸引子的大。它们都越来越贴近吸引子以后，占的地方有多大？
 
-      所以耗散系统的混沌落在奇怪吸引子上，不论从哪里出发，最后看到的都是同一个「蝴蝶」；保守系统的混沌则散布在状态空间里一大片区域中，常和规则运动的区域交织在一起，见[哈密顿系统中的混沌](lesson:physics.analytical-mechanics.hamiltonian-chaos)。
+      （2）耗散系统里，解最后落在体积为零的集合上。保持体积时呢？
+    - |
+      （1）假设有吸引子$A$。照定义，$A$附近出发的解都趋近$A$。取一团初值把$A$整个包住，比$A$大出一圈。它的体积就比$A$的大。
+
+      随着时间过去，这一团里的点越来越贴近$A$。时间足够长以后，除了体积可以忽略的一小部分，它们都落在$A$和它旁边薄薄的一层里。这一层可以取得任意薄，占的体积也就可以任意小。所以这一团的体积，最后要缩小到和$A$差不多。
+
+      可是相流保持体积，这一团的体积永远和开始时一样，比$A$的大。两者矛盾，所以没有吸引子。
+
+      洛伦茨系统没有这个矛盾。它的体积本来就在不断缩小，可以一直缩到体积为零的吸引子上。
+
+      （2）耗散系统的混沌，最后落在奇怪吸引子上。洛伦茨系统里，几乎不论从哪里出发，过一阵画出来的都是同一只「蝴蝶」。初值的差别只影响什么时候绕哪一片翅膀，不影响整体的样子。
+
+      保守系统没有吸引子，解不会忘记自己从哪里出发。混沌的解散布在状态空间里一大片有体积的区域中，常和规则运动的区域交织在一起。从哪一种区域出发，就一直留在哪一种里。见[哈密顿系统中的混沌](lesson:physics.analytical-mechanics.hamiltonian-chaos)。
   reference: |
-    吸引子要把附近一团初值的体积压到零，保持体积的系统做不到，所以没有吸引子。耗散系统的混沌落在奇怪吸引子上；保守系统的混沌散布在一片区域里，与规则运动交织。
+    吸引子要把附近一团初值的体积压到吸引子本身那么大，保持体积的系统做不到，所以没有吸引子。耗散系统的混沌落在奇怪吸引子上；保守系统的混沌散布在一片区域里，与规则运动交织。

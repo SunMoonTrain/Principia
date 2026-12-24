@@ -1,7 +1,7 @@
 - id: p1
   tier: easy
   statement: |
-    方程组$x'=x-x^3$、$y'=-y$有几个:term[平衡点]{id="math.ode.equilibrium-point"}（equilibrium point）？
+    方程组${x'=x-x^3}$、${y'=-y}$有几个:term[平衡点]{id="math.ode.equilibrium-point"}（equilibrium point）？
   answer:
     type: number
     value: 3
@@ -9,134 +9,237 @@
     - |
       平衡点要让两个方程的右边同时为零。
     - |
-      $y'=0$给出$y=0$；$x-x^3=x(1-x)(1+x)=0$。
+      ${y'=0}$给出${y=0}$。${x'=0}$给出${x(1-x)(1+x)=0}$。
     - |
-      $x=0$、$1$、$-1$，$y=0$，平衡点是$(0,0)$、$(1,0)$、$(-1,0)$，一共$3$个。
+      第一个方程给出三个$x$，第二个只给出${y=0}$。平衡点是$(0,0)$、$(1,0)$、$(-1,0)$，一共 3 个。
   solution: |
-    平衡点是$(0,0)$、$(\pm1,0)$，填 `3`。
+    ${y'=0}$给出${y=0}$。${x-x^3=x(1-x)(1+x)=0}$给出三个$x$。平衡点是$(0,0)$、$(1,0)$、$(-1,0)$，填 `3`。
 
 - id: p2
   tier: easy
   statement: |
-    求方程组$x'=x^2-y$、$y'=x-y$在平衡点$(1,1)$处的雅可比矩阵（Jacobian matrix），按行依次填写四个元素。
+    求方程组${x'=x^2-y}$、${y'=x-y}$在平衡点$(1,1)$处的雅可比矩阵（Jacobian matrix）。按行依次填写四个元素。
   answer:
     type: tuple
     value: [2, -1, 1, -1]
   hints:
     - |
-      第一行是$f_1=x^2-y$对$x$、$y$的偏导数，第二行是$f_2=x-y$的。
+      第一行是${f_1=x^2-y}$的两个偏导数（partial derivative），先对$x$，再对$y$。第二行是${f_2=x-y}$的。
     - |
       $J=\begin{pmatrix}2x&-1\\1&-1\end{pmatrix}$，再代入$(1,1)$。
     - |
-      $\frac{\partial f_1}{\partial x}=2x=2$，$\frac{\partial f_1}{\partial y}=-1$，$\frac{\partial f_2}{\partial x}=1$，$\frac{\partial f_2}{\partial y}=-1$，所以$J=\begin{pmatrix}2&-1\\1&-1\end{pmatrix}$。
+      四个元素里只有$2x$依赖于点，在$(1,1)$处它等于$2$。所以$J=\begin{pmatrix}2&-1\\1&-1\end{pmatrix}$，填 `2, -1, 1, -1`。
   solution: |
-    $J=\begin{pmatrix}2&-1\\1&-1\end{pmatrix}$，填 `2, -1, 1, -1`。
+    $J=\begin{pmatrix}2x&-1\\1&-1\end{pmatrix}$，在$(1,1)$处是$\begin{pmatrix}2&-1\\1&-1\end{pmatrix}$，填 `2, -1, 1, -1`。
 
 - id: p3
   tier: medium
   statement: |
-    求方程组$x'=x^2-y$、$y'=x-y$在平衡点$(1,1)$处:term[线性化]{id="math.ode.linearization"}（linearization）的两个特征值。
+    求方程组${x'=x^2-y}$、${y'=x-y}$在平衡点$(1,1)$处:term[线性化]{id="math.ode.linearization"}（linearization）的两个特征值（eigenvalue）。填精确的式子，或保留三位小数。
   answer:
     type: set
     value: [(1+sqrt(5))/2, (1-sqrt(5))/2]
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      先求$(1,1)$处的雅可比矩阵，再算它的迹和行列式。
+      先求$(1,1)$处的雅可比矩阵，再算它的迹（trace）和行列式。
     - |
-      $J=\begin{pmatrix}2&-1\\1&-1\end{pmatrix}$，$T=1$，$D=-2+1=-1$。
+      $J=\begin{pmatrix}2&-1\\1&-1\end{pmatrix}$，${T=1}$，${D=-2+1=-1}$。
     - |
-      特征值满足$\lambda^2-\lambda-1=0$，$\lambda=\frac{1\pm\sqrt5}{2}\approx1.618$、$-0.618$。一正一负，$(1,1)$是双曲的:term[鞍点]{id="math.ode.saddle-point"}（saddle point），由哈特曼-格罗布曼定理，原来的方程组在$(1,1)$附近也是鞍点。
+      特征值满足${\lambda^2-\lambda-1=0}$，解得${\lambda=\frac{1\pm\sqrt5}{2}}$。约是$1.618$和$-0.618$。
+
+      两个特征值一正一负，线性化是:term[鞍点]{id="math.ode.saddle-point"}（saddle point）。实部都不为零，$(1,1)$是双曲的。原来的方程组在$(1,1)$附近也是鞍点。
   solution: |
-    $\lambda^2-\lambda-1=0$，填 `(1+sqrt(5))/2, (1-sqrt(5))/2`。
+    $J=\begin{pmatrix}2&-1\\1&-1\end{pmatrix}$，特征值满足${\lambda^2-\lambda-1=0}$。填 `(1+sqrt(5))/2, (1-sqrt(5))/2`，或 `1.618, -0.618`。
+
+    一正一负，$(1,1)$是双曲的，原来的方程组在它附近也是:term[鞍点]{id="math.ode.saddle-point"}。
 
 - id: p4
   tier: medium
   statement: |
-    $x''=x-x^3$化成$x'=v$、$v'=x-x^3$。平衡点$(1,0)$处线性化的特征值是$\pm i\omega$（$\omega>0$），求$\omega$。
+    ${x''=x-x^3}$化成${x'=v}$、${v'=x-x^3}$。平衡点$(1,0)$处线性化的特征值是$\pm i\omega$，其中${\omega>0}$。求$\omega$，填精确的式子，或保留三位小数。
   answer:
     type: number
     value: sqrt(2)
+  tolerance: { abs: 0.0005 }
   hints:
     - |
-      雅可比矩阵是$\begin{pmatrix}0&1\\1-3x^2&0\end{pmatrix}$，代入$x=1$。
+      雅可比矩阵是$\begin{pmatrix}0&1\\1-3x^2&0\end{pmatrix}$，代入${x=1}$。
     - |
-      $J=\begin{pmatrix}0&1\\-2&0\end{pmatrix}$，$\lambda^2=-2$。
+      $J=\begin{pmatrix}0&1\\-2&0\end{pmatrix}$，${\lambda^2=-2}$。
     - |
-      $\lambda=\pm i\sqrt2$，$\omega=\sqrt2\approx1.414214$。线性化是:term[中心]{id="math.ode.center"}（center），不是双曲的；可${E=\frac12v^2-\frac12x^2+\frac14x^4}$是守恒量，在$(1,0)$处取严格的极小值，所以$(1,0)$确实是中心，附近的小振动角频率约为$\sqrt2$。
+      ${\lambda=\pm i\sqrt2}$，所以${\omega=\sqrt2\approx1.414}$。
+
+      线性化是:term[中心]{id="math.ode.center"}（center），不是双曲的，还不能断定原来的方程组也是。可${E=\frac12v^2-\frac12x^2+\frac14x^4}$是守恒量，在$(1,0)$处取严格的极小值，所以$(1,0)$确实是中心。它附近的小振动，角频率约为$\sqrt2$。
   solution: |
-    $J=\begin{pmatrix}0&1\\-2&0\end{pmatrix}$，$\lambda=\pm i\sqrt2$，填 `sqrt(2)`。
+    $J=\begin{pmatrix}0&1\\-2&0\end{pmatrix}$，${\lambda=\pm i\sqrt2}$，填 `sqrt(2)` 或 `1.414`。
 
 - id: p5
   tier: hard
   statement: |
-    对方程组$x'=-y+x(x^2+y^2)$、$y'=x+y(x^2+y^2)$：(1) 证明原点处的线性化是中心；(2) 换成极坐标，证明$r'=r^3$、$\theta'=1$；(3) 解出$r(t)$，说明原点其实是不稳定的焦点。
+    对方程组
+
+    $$
+    x'=-y+x(x^2+y^2),\qquad y'=x+y(x^2+y^2) :
+    $$
+
+    （1）证明原点处的线性化是中心。
+
+    （2）换成极坐标，证明${r'=r^3}$、${\theta'=1}$。
+
+    （3）解出$r(t)$，说明原点其实是不稳定的焦点（focus）。
   hints:
     - |
-      (2) 由$r^2=x^2+y^2$得$rr'=xx'+yy'$；由$\tan\theta=\frac yx$得$r^2\theta'=xy'-yx'$。
-    - |
-      $xx'+yy'=(x^2+y^2)^2=r^4$，$xy'-yx'=x^2+y^2=r^2$。
-    - |
-      (1) 雅可比矩阵在原点是$\begin{pmatrix}0&-1\\1&0\end{pmatrix}$，特征值$\pm i$，线性化是中心。
+      （2）由${r^2=x^2+y^2}$得${rr'=xx'+yy'}$。再把${x=r\cos\theta}$、${y=r\sin\theta}$求导，算出$xy'-yx'$。
 
-      (2) $rr'=xx'+yy'=x(-y+xr^2)+y(x+yr^2)=r^4$，所以$r'=r^3$；$r^2\theta'=xy'-yx'=x(x+yr^2)-y(-y+xr^2)=r^2$，所以$\theta'=1$。
+      （3）分离变量。
+    - |
+      （2）${xx'+yy'=(x^2+y^2)^2=r^4}$，${xy'-yx'=x^2+y^2=r^2}$。而$xy'-yx'$就是$r^2\theta'$。
 
-      (3) 分离变量，$\frac{\dd r}{r^3}=\dd t$，$-\frac{1}{2r^2}=t-\frac{1}{2r_0^2}$，$r(t)=\frac{r_0}{\sqrt{1-2r_0^2t}}$。$r$随$t$增大，$t\to\frac{1}{2r_0^2}$时$r\to\infty$，同时以角速度$1$转动：从原点附近任何一点出发，轨线都盘旋着离开，原点是不稳定的焦点。线性化看不出这一点，因为中心不是双曲的。
+      （3）${\frac{\dd r}{r^3}=\dd t}$。
+    - |
+      （1）三次的项在原点处偏导数都是零。雅可比矩阵在原点是$\begin{pmatrix}0&-1\\1&0\end{pmatrix}$，特征值是$\pm i$，线性化是中心。
+
+      （2）由${r^2=x^2+y^2}$，两边求导得${rr'=xx'+yy'}$。代入方程，
+
+      $$
+      rr'=x(-y+xr^2)+y(x+yr^2)=(x^2+y^2)r^2=r^4 ,
+      $$
+
+      ${r>0}$时${r'=r^3}$。再由${x=r\cos\theta}$、${y=r\sin\theta}$求导，
+
+      $$
+      \begin{aligned}
+      xy'-yx'&=r\cos\theta\,(r'\sin\theta+r\theta'\cos\theta)\\
+      &\quad-r\sin\theta\,(r'\cos\theta-r\theta'\sin\theta)=r^2\theta' .
+      \end{aligned}
+      $$
+
+      而${xy'-yx'=x(x+yr^2)-y(-y+xr^2)=r^2}$，所以${\theta'=1}$。
+
+      （3）设${r(0)=r_0>0}$。分离变量，${\frac{\dd r}{r^3}=\dd t}$，两边积分得
+
+      $$
+      -\frac1{2r^2}=t-\frac1{2r_0^2},\qquad r(t)=\frac{r_0}{\sqrt{1-2r_0^2t}} .
+      $$
+
+      $r$越来越大，$t$趋于$\frac1{2r_0^2}$时趋于无穷。同时角度以角速度$1$增大。所以不论从离原点多近的地方出发，轨线都盘旋着离开，跑到任意远。原点是不稳定的焦点。
+
+      线性化看不出这一点：中心不是双曲的，三次的小项决定了去向。
   reference: |
     线性化矩阵$\begin{pmatrix}0&-1\\1&0\end{pmatrix}$，是中心。极坐标下$rr'=r^4$、$r^2\theta'=r^2$，即$r'=r^3$、$\theta'=1$。$r=\frac{r_0}{\sqrt{1-2r_0^2t}}$递增，轨线盘旋离开，原点是不稳定的焦点。
 
 - id: p6
   tier: hard
   statement: |
-    设$a,b,c,d>0$，$x,y>0$，$x'=x(a-by)$、$y'=y(-c+dx)$。(1) 求两个平衡点，并求它们的线性化的类型；(2) 证明$E=dx-c\ln x+by-a\ln y$是:term[守恒量]{id="math.ode.conserved-quantity"}（conserved quantity）；(3) 证明正的平衡点是中心。
+    捕食者和猎物的方程组一般写成
+
+    $$
+    x'=x(a-by),\qquad y'=y(-c+dx) ,
+    $$
+
+    四个系数都是正数。
+
+    （1）在${x\ge0}$、${y\ge0}$的范围里求两个平衡点，并求它们的线性化的类型。
+
+    （2）设$x$、$y$都是正数。证明${E=dx-c\ln x+by-a\ln y}$是:term[守恒量]{id="math.ode.conserved-quantity"}（conserved quantity）。
+
+    （3）证明两个坐标都为正的那个平衡点是中心。
   hints:
     - |
-      雅可比矩阵是$\begin{pmatrix}a-by&-bx\\dy&-c+dx\end{pmatrix}$。
-    - |
-      平衡点$(0,0)$和$\bigl(\frac cd,\frac ab\bigr)$。(2) 用$\frac{\dd E}{\dd t}=\frac{\partial E}{\partial x}x'+\frac{\partial E}{\partial y}y'$。
-    - |
-      (1) 在$(0,0)$处$J=\begin{pmatrix}a&0\\0&-c\end{pmatrix}$，特征值$a>0$、$-c<0$，是鞍点。在$\bigl(\frac cd,\frac ab\bigr)$处$J=\begin{pmatrix}0&-\frac{bc}{d}\\\frac{ad}{b}&0\end{pmatrix}$，$T=0$、$D=ac>0$，线性化是中心。
+      （1）雅可比矩阵是$\begin{pmatrix}a-by&-bx\\dy&-c+dx\end{pmatrix}$，在每个平衡点代值。
 
-      (2)
+      （3）用守恒量与中心的定理。
+    - |
+      （1）平衡点是$(0,0)$和$\bigl(\frac cd,\frac ab\bigr)$。
+
+      （2）用$\frac{\dd E}{\dd t}=\frac{\partial E}{\partial x}x'+\frac{\partial E}{\partial y}y'$。
+
+      （3）$E$是$x$的函数加$y$的函数，分别求最小值。
+    - |
+      （1）${x'=0}$要${x=0}$或${y=\frac ab}$。${y'=0}$要${y=0}$或${x=\frac cd}$。两者都满足的，是$(0,0)$和$\bigl(\frac cd,\frac ab\bigr)$两个点。
+
+      在$(0,0)$处$J=\begin{pmatrix}a&0\\0&-c\end{pmatrix}$，两个特征值一正一负，是鞍点。
+
+      在$\bigl(\frac cd,\frac ab\bigr)$处$J=\begin{pmatrix}0&-\frac{bc}{d}\\\frac{ad}{b}&0\end{pmatrix}$。${T=0}$，${D=ac>0}$，线性化是中心。
+
+      （2）沿着解求导，
 
       $$
       \begin{aligned}
-      \frac{\dd E}{\dd t}&=\bigl(d-\frac cx\bigr)x(a-by)+\bigl(b-\frac ay\bigr)y(-c+dx)\\
+      \frac{\dd E}{\dd t}&=\Bigl(d-\frac cx\Bigr)x(a-by)+\Bigl(b-\frac ay\Bigr)y(-c+dx)\\
       &=(dx-c)(a-by)+(by-a)(dx-c)=0 .
       \end{aligned}
       $$
 
-      (3) $dx-c\ln x$在$x=\frac cd$处取严格的最小值（导数$d-\frac cx$由负变正），$by-a\ln y$在$y=\frac ab$处也是，所以$E$在$\bigl(\frac cd,\frac ab\bigr)$处取严格的极小值；这个平衡点是孤立的，由守恒量与中心的定理，它是中心，两种数量周期性地变化。
+      $E$的偏导数$d-\frac cx$只在一条竖线上为零，所以$E$在任何一小块区域上都不是常数。它是守恒量。
+
+      （3）$dx-c\ln x$的导数$d-\frac cx$在${x=\frac cd}$处由负变正，所以它在那里取严格的最小值。同样，$by-a\ln y$在${y=\frac ab}$处取严格的最小值。两者相加，$E$在$\bigl(\frac cd,\frac ab\bigr)$处取严格的极小值。
+
+      ${x>0}$、${y>0}$时没有别的平衡点，这个平衡点是孤立的。由守恒量与中心的定理，它是中心。在它附近，两种数量周期性地起落。
   reference: |
     平衡点$(0,0)$是鞍点；$\bigl(\frac cd,\frac ab\bigr)$处$T=0$、$D=ac$，线性化是中心。$\frac{\dd E}{\dd t}=(dx-c)(a-by)+(by-a)(dx-c)=0$。$E$在正平衡点取严格极小值，由定理它是中心。
 
 - id: p7
   tier: thinking
   statement: |
-    为什么特征值的实部都不为零时，线性化的结论经得起高阶小量的干扰，实部为零时却不行？用$x'=-y+\varepsilon x(x^2+y^2)$、$y'=x+\varepsilon y(x^2+y^2)$在$\varepsilon>0$、$\varepsilon<0$、$\varepsilon=0$时的样子来说明。
+    特征值的实部都不为零时，线性化的结论经得起高阶小量的干扰。实部为零时却不行。为什么？
+
+    用下面的方程组在${\varepsilon>0}$、${\varepsilon<0}$、${\varepsilon=0}$时的样子来说明：
+
+    $$
+    x'=-y+\varepsilon x(x^2+y^2),\qquad y'=x+\varepsilon y(x^2+y^2) .
+    $$
   hints:
     - |
       这三种情形在原点的线性化都一样，是什么？
     - |
-      照第 5 题的办法换成极坐标，$r'=\varepsilon r^3$。
+      照第 5 题的办法换成极坐标，${r'=\varepsilon r^3}$。再想想，线性化是焦点时，$r'$的主要部分是什么。
     - |
-      三种情形在原点的线性化都是$x'=-y$、$y'=x$，原点是中心。换成极坐标得$r'=\varepsilon r^3$、$\theta'=1$：$\varepsilon>0$时轨线盘旋离开，是不稳定的焦点；$\varepsilon<0$时盘旋进入，是渐近稳定的焦点；$\varepsilon=0$时是真正的中心。三次的小项，决定了线性化看不出的事。
+      **三种情形。** 它们在原点的线性化都是${x'=-y}$、${y'=x}$，是中心。照第 5 题换成极坐标，得${r'=\varepsilon r^3}$、${\theta'=1}$。
 
-      实部不为零时，线性部分的「推力」不为零（实部为负的方向往里拉，为正的方向往外推），它和$|\vb u|$成正比，比高阶的小量大得多，小量改不了它。实部为零时，线性部分只让点转圈，在径向上不推不拉，径向的变化全由高阶的小量决定。这和[平面线性系统的相图](lesson:math.ode.phase-plane-linear)第 7 题说的一样：中心落在稳定焦点和不稳定焦点的分界线上。
+      - ${\varepsilon>0}$：$r$一直增大，轨线盘旋着离开，原点是不稳定的焦点。
+      - ${\varepsilon<0}$：$r$一直减小。由第 5 题的公式，把$t$换成$\varepsilon t$，得${r=\frac{r_0}{\sqrt{1-2\varepsilon r_0^2t}}\to0}$。轨线盘旋着进入，原点是渐近稳定的焦点。
+      - ${\varepsilon=0}$：$r$不变，轨线是圆，原点是中心。
+
+      线性化一模一样，去向却由三次的小项定。
+
+      **实部为零时。** 线性部分只让点转圈，既不往里拉，也不往外推，$r'$里没有它的贡献。高阶项再小，在$r'$里也只剩下它，由它说了算。
+
+      特征值是$0$时也一样。${x'=x^3}$和${x'=-x^3}$的线性化都是${x'=0}$，可前一个的解离开平衡点，后一个的解趋于平衡点。
+
+      **实部不为零时。** 以焦点为例，特征值是$\alpha\pm i\beta$，${\alpha\ne0}$。选取合适的坐标，线性部分给出${r'=\alpha r}$，和$r$成正比。
+
+      高阶的小量除以$r$以后趋于零。所以离平衡点足够近时，它不到$|\alpha|r$的一半。$r'$的符号就和$\alpha$相同，小量改变不了往里还是往外。
+
+      换个说法，实部为零的情形正好落在往里和往外的分界线上，稍有改动就可能离开它，见[平面线性系统的相图](lesson:math.ode.phase-plane-linear)第 7 题。
   reference: |
-    三种情形的线性化都是中心。极坐标下$r'=\varepsilon r^3$：$\varepsilon>0$不稳定焦点，$\varepsilon<0$渐近稳定焦点，$\varepsilon=0$中心。实部不为零时线性部分的径向推力主导，实部为零时径向变化全由高阶项决定。
+    三种情形的线性化都是中心。极坐标下$r'=\varepsilon r^3$：$\varepsilon>0$不稳定焦点，$\varepsilon<0$渐近稳定焦点，$\varepsilon=0$中心。实部不为零时线性部分的径向作用和$r$成正比，比高阶项大，去向由它定；实部为零时径向变化全由高阶项决定。
 
 - id: p8
   tier: thinking
   statement: |
-    单摆$\theta''=-\sin\theta$从角度$\theta_0$处静止释放。$\theta_0$很小时周期约为$2\pi$；$\theta_0$越接近$\pi$，周期越长。在相图上解释为什么，并说明线性化能告诉我们什么、不能告诉我们什么。
+    单摆${\theta''=-\sin\theta}$从角度$\theta_0$处静止释放。$\theta_0$很小时，周期约为$2\pi$。$\theta_0$越接近$\pi$，周期越长，要多长有多长。
+
+    在相图（phase portrait）上解释为什么。线性化能告诉我们什么，不能告诉我们什么？
   hints:
     - |
       线性化在$(0,0)$处的特征值是$\pm i$，对应的周期是多少？
     - |
-      $\theta_0$接近$\pi$时，闭曲线贴近穿过鞍点$(\pm\pi,0)$的那条轨线。在鞍点附近，点走得快还是慢？
+      $\theta_0$接近$\pi$时，闭曲线从鞍点$(\pm\pi,0)$旁边擦过。在鞍点附近，点走得快还是慢？
     - |
-      线性化在$(0,0)$处是$\theta''=-\theta$，特征值$\pm i$，周期$2\pi$：它只描述$\theta_0\to0$时的极限。$\theta_0$变大时，闭曲线离开原点附近，线性化不再适用；例如$\theta_0=\frac\pi2$时，数值算出的周期约为$7.416$，比$2\pi$长约$18\%$。
+      **线性化能告诉我们的。** 在$(0,0)$处，线性化是${\theta''=-\theta}$。它的特征值是$\pm i$，周期是$2\pi$。它描述的是${\theta_0\to0}$时的极限，所以小振幅时周期约为$2\pi$。
 
-      $\theta_0$接近$\pi$时，闭曲线贴着穿过鞍点$(\pm\pi,0)$的轨线走。鞍点附近速度$(\theta',\theta'')$接近零，点在那里走得很慢，所以一圈的时间越来越长；$\theta_0\to\pi$时周期趋于无穷。周期依赖于振幅，正是非线性振动的特点，以后的[非线性振动](lesson:physics.oscillations-waves.nonlinear-oscillators)会把它算出来。
+      **为什么越来越长。** 相图上的一点以速度$(\theta',-\sin\theta)$移动。在平衡点$(\pm\pi,0)$处速度是零，在它附近速度也就很小。$\theta_0$接近$\pi$时，闭曲线的两头伸到这两个鞍点旁边，点在那里走得很慢，一圈的时间就长了。
+
+      **为什么要多长有多长。** 令${\varphi=\pi-\theta}$，它是离最高点的角度，从${\varphi_0=\pi-\theta_0}$静止开始。方程成为${\varphi''=\sin\varphi}$。两边乘$\varphi'$再积分，并用${0<\sin s<s}$，
+
+      $$
+      \varphi'^2=2\int_{\varphi_0}^{\varphi}\sin s\,\dd s\le\varphi^2-\varphi_0^2 .
+      $$
+
+      取等号的运动是${\varphi=\frac{\varphi_0}2(e^t+e^{-t})}$，真的摆只会倒得更慢。这个运动里${\varphi\le\varphi_0e^t}$，要倒到${\varphi=1}$，至少要用时间$\ln\frac1{\varphi_0}$。${\varphi_0\to0}$时它趋于无穷，周期也就趋于无穷。
+
+      **线性化不能告诉我们的。** $(0,0)$处的线性化对任何振幅都给出周期$2\pi$，看不出周期随振幅变。例如${\theta_0=\frac\pi2}$时，数值算出的周期约为$7.416$，长了约$18\%$。周期依赖振幅，是非线性带来的，以后的[非线性振动](lesson:physics.oscillations-waves.nonlinear-oscillators)会把它算出来。
   reference: |
-    线性化给出$\theta_0\to0$时的周期$2\pi$。振幅大时闭曲线贴近穿过鞍点的轨线，在鞍点附近走得很慢，周期变长，$\theta_0\to\pi$时趋于无穷（$\theta_0=\frac\pi2$时约$7.416$）。周期依赖振幅是非线性的效应，线性化看不出。
+    线性化给出$\theta_0\to0$时的周期$2\pi$。振幅大时闭曲线贴近穿过鞍点的轨线，在鞍点附近走得很慢，周期变长，$\theta_0\to\pi$时趋于无穷（$\theta_0=\frac\pi2$时约$7.416$）。答出「鞍点附近速度接近零」即可，不要求估计时间。周期依赖振幅是非线性的效应，线性化看不出。

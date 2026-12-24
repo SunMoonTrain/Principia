@@ -4,7 +4,7 @@ title: |
   非线性振动
 goal: |
   会分析大振幅单摆和杜芬振子，并说明非线性振动的频率为什么依赖于振幅。
-prerequisites: [physics.oscillations-waves.pendulums, math.ode.nonlinear-systems, physics.oscillations-waves.oscillation-energy, math.calculus.substitution]
+prerequisites: [physics.oscillations-waves.pendulums, math.ode.nonlinear-systems, physics.oscillations-waves.oscillation-energy]
 minutes: 36
 summary: |
   回复力不是线性的，周期一般随振幅变；大振幅单摆$T=4\sqrt{l/g}\,K\bigl(\sin\frac{\theta_0}2\bigr)$。
