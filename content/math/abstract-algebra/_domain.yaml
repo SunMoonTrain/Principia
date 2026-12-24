@@ -32,7 +32,7 @@ glossary:
     abbr: |
       gcd
     brief: |
-      整数$a$、$b$不全为$0$时，它们的公因数里最大的一个，记作$\gcd(a,b)$；也叫最大公约数。
+      整数$a$、$b$不全为$0$时，它们的公因数里最大的一个，记作$\gcd(a,b)$；也叫最大公约数。一般的整环里见欧几里得整环与主理想整环。
     definedIn: math.abstract-algebra.divisibility
     anchor: def-gcd
   - id: math.abstract-algebra.euclidean-algorithm
@@ -865,3 +865,68 @@ glossary:
       系数在同一个域里、不全为$0$的两个多项式，公因式里次数最高且首一的那一个，可以用辗转相除求出。
     definedIn: math.abstract-algebra.polynomial-rings
     anchor: def-polynomial-gcd
+  - id: math.abstract-algebra.prime-ideal
+    zh: |
+      素理想
+    en: |
+      prime ideal
+    brief: |
+      交换环$R$里不等于$R$的理想$P$，只要${ab\in P}$，就有${a\in P}$或${b\in P}$。等价的说法是，商环$R/P$是整环。
+    definedIn: math.abstract-algebra.maximal-ideals
+    anchor: def-prime-ideal
+  - id: math.abstract-algebra.maximal-ideal
+    zh: |
+      极大理想
+    en: |
+      maximal ideal
+    brief: |
+      交换环$R$里不等于$R$的理想$M$，没有别的理想严格夹在$M$和$R$之间。等价的说法是，商环$R/M$是域。
+    definedIn: math.abstract-algebra.maximal-ideals
+    anchor: def-maximal-ideal
+  - id: math.abstract-algebra.gaussian-integer
+    zh: |
+      高斯整数
+    en: |
+      Gaussian integer
+    brief: |
+      实部、虚部都是整数的复数$a+bi$。全体记作$\Z[i]$，是整环，也能像整数那样做带余除法。
+    definedIn: math.abstract-algebra.euclidean-domains
+    anchor: def-gaussian-integers
+  - id: math.abstract-algebra.gaussian-norm
+    zh: |
+      范数
+    en: |
+      norm
+    brief: |
+      高斯整数$a+bi$的范数是$a^2+b^2$，也就是模的平方。它是自然数，积的范数等于范数的积。
+    definedIn: math.abstract-algebra.euclidean-domains
+    anchor: def-gaussian-norm
+  - id: math.abstract-algebra.euclidean-domain
+    zh: |
+      欧几里得整环
+    en: |
+      Euclidean domain
+    brief: |
+      能给每个非零元素标一个自然数当大小，使得除以任何非零元素时，余数总可以取成$0$或比除数小的整环。
+    definedIn: math.abstract-algebra.euclidean-domains
+    anchor: def-euclidean-domain
+  - id: math.abstract-algebra.principal-ideal-domain
+    zh: |
+      主理想整环
+    en: |
+      principal ideal domain
+    abbr: |
+      PID
+    brief: |
+      每个理想都由一个元素生成的整环，如$\Z$、域上的多项式环$F[x]$。
+    definedIn: math.abstract-algebra.euclidean-domains
+    anchor: def-pid
+  - id: math.abstract-algebra.associate
+    zh: |
+      相伴
+    en: |
+      associate
+    brief: |
+      整环里两个元素只差一个可逆的因子，就说它们相伴。整数里就是相等或互为相反数。
+    definedIn: math.abstract-algebra.euclidean-domains
+    anchor: def-associate
