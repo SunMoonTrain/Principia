@@ -5,8 +5,8 @@
 // 量词的取值范围是无穷集时没法穷举，做法分两种：
 // - 判断真假（p1）：「∀x ∃y」为真就给出见证 y = w(x)，在一组检验点上逐个核对；为假就给出反例 x₀，
 //   说明对每个 y 都不成立（对 y 的一组检验点核对，并在 notes 里写出代数理由）。「∃y ∀x」反过来。
-// - 判断两个命题是否「同真同假」或「是否是否定」（p2、p4）：把具体的谓词换成一族不同的谓词
-//   （p2 换阈值和取值范围，p4 换 S(p) 代表的整数集合），每一族里逐个求真值，和原命题（或它的否定）比；
+// - 由几句话能不能推出另一句（p2）：枚举小范围里「谁在哪一刻被骗」的全部表格，凡是使前提都真的表格也使它真，才算。
+// - 判断两个命题是否「同真同假」（p4）：把 S(p) 换成一族不同的整数集合，逐个求真值，和原命题（或它的否定）比；
 //   有一个不一致就排除，全部一致的再用等值变形核对一遍（写在 notes 里）。
 
 import { fileURLToPath } from 'node:url';
@@ -55,16 +55,11 @@ function existsForall(xs: number[], ys: number[], phi: (x: number, y: number) =>
 
 // ---------- p2 ----------
 
-/** p2 的一族检验：取值范围换成整数的有限子集 D，阈值 0 换成 c。 */
-function p2Cases(): { D: number[]; c: number }[] {
-  const out: { D: number[]; c: number }[] = [];
-  const base = [-4, -3, -2, -1, 0, 1, 2, 3, 4];
-  // 所有非空子集里取一部分（按位枚举，跳着取），阈值 −3..5
-  for (let mask = 1; mask < 1 << base.length; mask += 7) {
-    const D = base.filter((_, i) => mask & (1 << i));
-    for (let c = -3; c <= 5; c++) out.push({ D, c });
-  }
-  return out;
+/** p2：k 个人、m 个时刻，F[x][t] 是「在时刻 t，x 被骗过」，列出全部 2^(km) 张表。 */
+function fooledTables(k: number, m: number): boolean[][][] {
+  return Array.from({ length: 2 ** (k * m) }, (_, mask) =>
+    Array.from({ length: k }, (_x, x) => Array.from({ length: m }, (_t, t) => ((mask >> (x * m + t)) & 1) === 1)),
+  );
 }
 
 // ---------- p4 ----------
@@ -129,9 +124,9 @@ export const verification: Verification = {
       'B：任给 y，取 x = |y| + 1，x² ≥ |y| + 1 > y，假。C：y = ∛x，真。' +
       'D：x = 0 时自然数里没有比 0 小的 y，假。E：x = 0 使 xy = 0 对一切 y 成立，真。',
     p2:
-      '把取值范围 ℝ 换成 {−4..4} 的一组非空子集 D、阈值 0 换成 c = −3..5（共几百组），' +
-      '求原命题 ∀x∈D ∃y∈D (x + y² > c) 的真值，找出每一组都和它真值相反的选项：只有「∃x ∀y, x + y² ≤ c」。' +
-      '在 ℝ、c = 0 上原命题真（y = |x| + 1），A、B、D 都假，只靠真值分不出，所以换谓词比形式。',
+      '人取 1 到 4 个、时刻取 1 到 3 个，列出全部「谁在哪一刻被骗」的表格，留下使三句都真的。第一种算法：照五个选项的量词逐张求真值，每张都真的才算推得出。' +
+      '第二种算法：把每个时刻被骗的人写成二进制集合，A、D 看这些集合的并、交，B、C、E 看并是不是全体、有没有空集，重判一遍，两种要一致。' +
+      '范围更大时的道理：第一句 ∃t∀x F 推出 B，第二句 ∃x∀t F 推出 E，A、C、D 依次是 B、E、第二句的否定，所以在任何范围里都假。',
     p3: '对 m = 1, 2, … 逐个查 {1..m} 里有没有 y 被 1..6 都整除，第一个有的 m 就是答案（即 1..6 的最小公倍数）。',
     p4:
       '把 S(p) 换成「p 属于 T」，T 取 12 个集合（空集、全体整数、素数、偶数、负整数、p ≤ 10、p ≥ −5、{3}、{−7, 0, 50}、7 的倍数、模 4 余 1 且大于 20、负数或 100），' +
@@ -156,17 +151,32 @@ export const verification: Verification = {
     const p1 = opts1.flatMap((j, i) => (j.truth ? [i + 1] : []));
 
     // p2
-    const cases = p2Cases();
-    const orig2 = ({ D, c }: { D: number[]; c: number }): boolean => D.every((x) => D.some((y) => x + y * y > c));
-    const opts2: ((t: { D: number[]; c: number }) => boolean)[] = [
-      ({ D, c }) => D.every((x) => D.some((y) => x + y * y <= c)), // A
-      ({ D, c }) => D.some((x) => D.every((y) => x + y * y <= c)), // B
-      ({ D, c }) => D.some((x) => D.some((y) => x + y * y <= c)), // C
-      ({ D, c }) => D.some((x) => D.every((y) => x + y * y < c)), // D
+    const tables = [1, 2, 3, 4].flatMap((k) => [1, 2, 3].flatMap((m) => fooledTables(k, m)));
+    const times = (F: boolean[][]): number[] => F[0].map((_, t) => t);
+    const premises = (F: boolean[][]): boolean =>
+      times(F).some((t) => F.every((row) => row[t])) && F.some((row) => row.every((f) => f)) && !times(F).every((t) => F.every((row) => row[t]));
+    const models = tables.filter(premises);
+    if (models.length === 0) throw new Error('p2：三句应当能同时为真');
+    const opts2: ((F: boolean[][]) => boolean)[] = [
+      (F) => F.some((row) => row.every((f) => !f)), // A
+      (F) => F.every((row) => row.some((f) => f)), // B
+      (F) => times(F).some((t) => F.every((row) => !row[t])), // C
+      (F) => F.every((row) => row.some((f) => !f)), // D
+      (F) => times(F).every((t) => F.some((row) => row[t])), // E
     ];
-    const p2 = opts2.flatMap((f, i) => (cases.every((t) => f(t) === !orig2(t)) ? [i + 1] : []));
-    // 顺带核对 ℝ 上原命题为真：见证 y = |x| + 1
-    for (const x of REALS) if (!(x + (Math.abs(x) + 1) ** 2 > 0)) throw new Error('p2：见证不对');
+    const p2 = opts2.flatMap((f, i) => (models.every((F) => f(F)) ? [i + 1] : []));
+    // 第二种算法：每个时刻被骗的人写成二进制集合
+    const bySets = (F: boolean[][]): boolean[] => {
+      const all = 2 ** F.length - 1;
+      const cols = times(F).map((t) => F.reduce((s, row, x) => s | (row[t] ? 1 << x : 0), 0));
+      const union = cols.reduce((a, b) => a | b, 0);
+      const meet = cols.reduce((a, b) => a & b, all);
+      return [union !== all, union === all, cols.includes(0), meet === 0, !cols.includes(0)];
+    };
+    const judged = models.map(bySets);
+    const p2Sets = [0, 1, 2, 3, 4].filter((i) => judged.every((r) => r[i])).map((i) => i + 1);
+    if (p2.join() !== p2Sets.join()) throw new Error(`p2 两种算法不一致：${p2}，${p2Sets}`);
+    if ([0, 2, 3].some((i) => judged.some((r) => r[i]))) throw new Error('p2：A、C、D 应当处处为假');
 
     // p3
     let p3 = 0;

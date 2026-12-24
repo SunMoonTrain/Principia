@@ -1,54 +1,80 @@
 // 独立验算 physics.optics.two-beam-interference 的 p1–p4（简单题、中等题）。
-// 两套算法：一是讲解里的式子（条纹间距 Δy = λL/d、I = I₁ + I₂ + 2√(I₁I₂)cosδ）；
-// 二是不用这些式子：p1、p3 按精确的几何算屏上一点到两条缝的路程差 √(L² + (y ± d/2)²)，在 y 上二分出亮纹的位置
-// （和小角度的公式差约 (y/L)² 量级，容差放宽到 10⁻⁴，返回公式的值）；p4 把两束光的振幅、相位直接相加，在 δ 上扫出最亮、最暗。
+// 两套算法：一是讲解里的式子（光程差每变 λ 相位差变 2π、条纹间距 Δy = λL/d、I = I₁ + I₂ + 2√(I₁I₂)cosδ）；
+// 二是不用这些式子：p1 让艇 1 m 1 m 往前开，每个位置算出两路波的相位差，和出发时的比，把指针回到原处的位置全找出来；
+// p3 不把纸片的边当细缝，直接按菲涅耳积分算窄条后面的光强，在影子里数极小值；
+// p4 把两束光的振幅、相位直接相加，在 δ 上扫出最亮、最暗。
 // 选择题用具体例子逐条核对。
 // 单独运行：npx tsx tools/verify/physics.optics.two-beam-interference.ts
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { agree, bisect, check, chosen, phasorIntensity } from './physics.optics._op.ts';
+import { agree, check, chosen, phasorIntensity } from './physics.optics._op.ts';
 
-/** 屏上 y 处到两条缝（间距 d、屏距 L）的路程差。 */
-const pathDiff = (y: number, d: number, L: number) => Math.hypot(L, y + d / 2) - Math.hypot(L, y - d / 2);
+/** 宽 d 的不透光窄条，平行光照射，后面 L 处、离中央 x 处的光强（不加遮挡时为 1）：无遮挡的波减去窄条那一段的菲涅耳积分。 */
+function stripIntensity(x: number, d: number, L: number, lambda: number, N = 4000): number {
+  let re = 0;
+  let im = 0;
+  const h = d / N;
+  for (let j = 0; j < N; j++) {
+    const s = -d / 2 + (j + 0.5) * h;
+    const ph = (Math.PI * (x - s) ** 2) / (lambda * L) - Math.PI / 4;
+    re += Math.cos(ph) * h;
+    im += Math.sin(ph) * h;
+  }
+  const k = 1 / Math.sqrt(lambda * L);
+  return (1 - k * re) ** 2 + (k * im) ** 2;
+}
 
 export const verification: Verification = {
   lesson: 'physics.optics.two-beam-interference',
   notes: {
-    p1: '589 nm × 2.0 m/0.50 mm；和精确几何核对：在 y 上二分出路程差等于一个波长的位置，就是第一条亮纹到中央亮纹的距离（差约 10⁻⁶，返回公式的值）。',
-    p2: '逐条用例子（两束光的振幅、相位直接相加）：A 等强时 |1 + 1|² = 4 是单独一束的 4 倍（对）；B d 从 0.5 mm 加大到 1.0 mm，算出的间距从 2.36 mm 降到 1.18 mm，变密（错）；C 相位差为 π 的奇数倍时 |1 + e^{iδ}|² = 0（对）；D λ 从 500 nm 换成 600 nm，间距变大到 1.2 倍（对）；E 两个独立光源的相对相位在 0–2π 里乱变，在 0–2π 里均匀取 200 个相对相位平均，屏上各处都是 2，没有条纹（错）。',
-    p3: 'λ = (12.0 mm/10) × 0.40 mm/0.80 m；和精确几何核对：11 条亮纹对称排在中央两侧，最外一条在 y = 6.0 mm、是第 5 级，路程差除以 5（差约 3×10⁻⁵，返回公式的值）。',
+    p1: '艇走 x，光程差变 2x = kλ，x = 440k m，落在 1200–1380 m 里的只有 k = 3；和逐个位置试核对：两座电台相距 100 km，艇从 45 km 处出发，在 1200–1380 m 里每 1 m 算一次两路波的相位差，和出发时差 2π 整数倍的只有一处。',
+    p2: '振幅直接相加，每条缝单独的光强取 25（振幅 5）：A 相位差 π/2，|5 + 5i|² = 50（对）；B 在 0–2π 里均匀取 200 个相对相位平均，得 50（对）；C 只剩一束，25（错）；D 路程差仍为零（按精确几何，间距 0.5、1.0 mm 都是 0），100（错）；E 振幅 5 和 2.5 同相，56.25（错）。',
+    p3: '间距 λL/d ≈ 0.194 mm，暗纹在 (m + 1/2) 个间距处，数落在半宽 0.425 mm 以内的，两侧各 2 条；和菲涅耳积分核对：窄条后面 0.30 m，在影子里扫 1700 点，数光强的极小值，也是 4 个（在 ±0.093、±0.273 mm），正中央是极大值。',
     p4: '振幅之比 2:1，(2 + 1)²/(2 − 1)²；和直接相加核对：两束光振幅 2、1，相位差 δ 在 0–2π 里扫 2000 点，最亮除以最暗。',
   },
   compute() {
     // p1（m）
-    const lam = 589e-9;
-    const formula1 = ((lam * 2.0) / 0.5e-3) * 1000;
-    const y1 = bisect((y) => pathDiff(y, 0.5e-3, 2.0) - lam, 0, 0.01) * 1000;
-    agree(y1, formula1, 'p1 条纹间距（精确几何）', 1e-5);
-    const p1 = formula1;
+    const inRange = [1, 2, 3, 4, 5].map((k) => (k * 880) / 2).filter((x) => x >= 1200 && x <= 1380);
+    check(inRange.length === 1, 'p1：范围里只有一个 440 m 的整数倍');
+    const base = 100e3;
+    const start = 45e3;
+    /** 两路波的相位差，以圈为单位。 */
+    const turns = (x: number) => (x - (base - x)) / 880;
+    const back: number[] = [];
+    for (let s = 1200; s <= 1380; s++) {
+      const moved = turns(start + s) - turns(start);
+      if (Math.abs(moved - Math.round(moved)) < 1e-9) back.push(s);
+    }
+    check(back.length === 1, 'p1：范围里指针只回到原处一次');
+    const p1 = agree(back[0], inRange[0], 'p1 艇走的路（逐个位置试）', 1e-9);
 
     // p2
-    const optA = Math.abs(phasorIntensity([[1, 0], [1, 0]]) - 4) < 1e-12;
-    const sp = (d: number, l: number) => bisect((y) => pathDiff(y, d, 2.0) - l, 0, 0.01) * 1000;
-    const s05 = sp(0.5e-3, lam);
-    const s10 = sp(1.0e-3, lam);
-    check(Math.abs(s05 - 2.356) < 1e-3 && Math.abs(s10 - 1.178) < 1e-3, 'B：2.36 和 1.18 mm');
-    const optB = s10 > s05;
-    const optC = [1, 3, 5].every((k) => phasorIntensity([[1, 0], [1, k * Math.PI]]) < 1e-20);
-    const optD = sp(0.5e-3, 600e-9) > sp(0.5e-3, 500e-9);
-    const phases = Array.from({ length: 200 }, (_, k) => (2 * Math.PI * k) / 200);
-    const avg = (delta: number) => phases.reduce((acc, ph) => acc + phasorIntensity([[1, 0], [1, delta + ph]]), 0) / phases.length;
-    const spread = Math.max(...[0, 1, 2, 3].map((k) => avg((k * Math.PI) / 2))) - Math.min(...[0, 1, 2, 3].map((k) => avg((k * Math.PI) / 2)));
-    check(spread < 1e-12, 'E：平均以后各处光强都是 2');
-    const optE = false;
-    const p2 = chosen([optA, optB, optC, optD, optE]);
+    const is50 = (I: number) => Math.abs(I - 50) < 1e-9;
+    check(Math.abs(phasorIntensity([[5, 0], [5, 0]]) - 100) < 1e-9, 'p2：原来是 100');
+    const iA = phasorIntensity([[5, 0], [5, Math.PI / 2]]);
+    let iB = 0;
+    for (let k = 0; k < 200; k++) iB += phasorIntensity([[5, 0], [5, (2 * Math.PI * k) / 200]]) / 200;
+    const iC = phasorIntensity([[5, 0]]);
+    const centre = (d: number) => Math.hypot(2, d / 2) - Math.hypot(2, -d / 2);
+    const iD = phasorIntensity([[5, 0], [5, (2 * Math.PI * centre(1.0e-3)) / 550e-9]]);
+    const iE = phasorIntensity([[5, 0], [2.5, 0]]);
+    check(Math.abs(iC - 25) < 1e-9 && Math.abs(iD - 100) < 1e-9 && Math.abs(iE - 56.25) < 1e-9, 'p2：C 25、D 100、E 56.25');
+    const p2 = chosen([is50(iA), is50(iB), is50(iC), is50(iD), is50(iE)]);
 
-    // p3（nm）
-    const formula3 = ((12.0e-3 / 10) * 0.4e-3) / 0.8 * 1e9;
-    const exact3 = (pathDiff(6.0e-3, 0.4e-3, 0.8) / 5) * 1e9;
-    agree(exact3, formula3, 'p3 波长（精确几何）', 1e-4);
-    const p3 = formula3;
+    // p3（条）
+    const d3 = 0.85e-3;
+    const L3 = 0.3;
+    const lam3 = 550e-9;
+    const gap = (lam3 * L3) / d3;
+    let formula3 = 0;
+    for (let m = 0; (m + 0.5) * gap < d3 / 2; m++) formula3 += 2;
+    const xs = Array.from({ length: 1701 }, (_, k) => -d3 / 2 + (d3 * k) / 1700);
+    const Is = xs.map((x) => stripIntensity(x, d3, L3, lam3));
+    const minima = xs.filter((_, k) => k > 0 && k < 1700 && Is[k] < Is[k - 1] && Is[k] < Is[k + 1]);
+    check(Is[850] > Is[849] && Is[850] > Is[851], 'p3：影子正中央是极大值');
+    check(Math.abs(minima[2] - 0.093e-3) < 2e-6 && Math.abs(minima[3] - 0.273e-3) < 2e-6, 'p3：极小在 0.093、0.273 mm');
+    const p3 = agree(minima.length, formula3, 'p3 暗纹条数（菲涅耳积分）', 1e-12);
 
     // p4
     const formula4 = (2 + 1) ** 2 / (2 - 1) ** 2;

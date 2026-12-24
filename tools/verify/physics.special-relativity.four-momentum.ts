@@ -1,11 +1,11 @@
 // 独立验算 physics.special-relativity.four-momentum 的 p1–p4（简单题、中等题）。
-// 速率不用 u = pc²/E 的式子：对 u 二分，使 γ_u m u 或 γ_u m c² 对上题给的动量、能量，γ_u 取光钟读数比的倒数
+// p1 用两种静质量算精确的动量，和 E/c 核对。p3、p4 的速率不用 u = pc²/E 的式子：对 u 二分，使 γ_u m u 或 γ_u m c² 对上题给的动量、能量，γ_u 取光钟读数比的倒数
 // （clockRate，在 S 里追光）；再和能量-动量关系、u = pc²/E 核对。
 // 单独运行：npx tsx tools/verify/physics.special-relativity.four-momentum.ts
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { agree, bisect, boostAlong, check, chosen, clockRate, dot4, type Four } from './physics.special-relativity._relativity.ts';
+import { agree, bisect, boost4ByRadar, boostAlong, check, chosen, clockRate, type Four } from './physics.special-relativity._relativity.ts';
 
 /** γ_u 取光钟读数比的倒数（c = 1）。 */
 const gammaOp = (u: number): number => 1 / clockRate(u, 1);
@@ -16,52 +16,61 @@ const speedFromMomentum = (m: number, p: number): number => bisect((u) => gammaO
 export const verification: Verification = {
   lesson: 'physics.special-relativity.four-momentum',
   notes: {
-    p1: '对 u 二分，使光钟读数比的倒数等于 2；和 √(1 − 1/4) 核对。',
-    p2: 'A：取几组速度算 U = γ_u(1, u)，U·U 都是 1（c = 1）；B：E = pc 的光子 p = E/c；C：电子在不同惯性系里能量不同（反例）；D：随意给一组「前后相等」的四维动量，一起推进后仍相等；E：u = 0.999 999 时 γ_u m u 约是 mc 的 707 倍（反例）。',
-    p3: '对 u 二分使 γ_u m u = 1 MeV/c，再算 γ_u m c²；和 √(p²c² + m²c⁴) 核对。',
+    p1: '静止时的能量取质子的和铁-56 核的，用 p = √(E² − m²c⁴)/c 算精确的动量，都和 E/c 在 10⁻¹⁵ 以内一致；再除以蚊子的质量。',
+    p2: '取 0.6c 的电子和沿 x 轴的光子，扫遍飞船的快度和方向，另用雷达法核对：A 电子的能量从不低于 mc²；B 有一艘船上动量为零、能量是 mc²；C 有一艘船上光子的能量是百分之一；D 光子的 E − pc 恒为零，能量不为零时动量不为零；E 两个同向光子之和的动量总等于能量除以 c。',
+    p3: '两种质量各对 u 二分使 γ_u m u = 23 MeV/c，动能是 (γ_u − 1)mc²，分别和 √(p²c² + m²c⁴) − mc² 核对，再相除。另查质子的动能和安德森写的 30 万电子伏特对得上。',
     p4: '对 u 二分使 γ_u m u = 200 MeV/c，再算飞过 10 m 的时间；和 u = pc²/E 核对。',
   },
   compute() {
-    // p1
-    const u1 = bisect((u) => gammaOp(u) - 2, 0, 0.999);
-    const p1 = agree(u1, Math.sqrt(3) / 2, 'p1');
+    // p1（SI）
+    const eV = 1.602e-19;
+    const cc = 3.0e8;
+    const E1 = 3.2e20 * eV;
+    const exact = [0.9383e9, 52.1e9].map((rest) => {
+      const E0 = rest * eV;
+      return (Math.sqrt(E1 - E0) * Math.sqrt(E1 + E0)) / cc;
+    });
+    for (const q of exact) agree(q, E1 / cc, 'p1：质子、铁核的动量都是 E/c', 1e-15);
+    const p1 = agree((exact[0] / 2e-6) * 100, ((3.2e20 * eV) / cc / 2e-6) * 100, 'p1');
 
-    // p2
-    const vels: [number, number, number][] = [
-      [0.3, 0, 0],
-      [0.5, -0.4, 0.2],
-      [0, 0, 0.95],
-    ];
-    const A2 = vels.every((u) => {
-      const g = gammaOp(Math.hypot(...u));
-      const U: Four = [g, g * u[0], g * u[1], g * u[2]];
-      return Math.abs(dot4(U, U) - 1) < 1e-9;
-    });
-    const B2 = true;
-    const P: Four = [1.25, 0.75, 0, 0];
-    const C2 = Math.abs(boostAlong(0.4, [1, 0, 0], P)[0] - P[0]) < 1e-9;
-    const before: Four[] = [
-      [2.5, 1.0, 0.3, 0],
-      [1.8, -0.4, 0.2, 0.1],
-    ];
-    const after: Four[] = [
-      [3.0, 0.2, 0.6, 0.4],
-      [1.3, 0.4, -0.1, -0.3],
-    ];
-    const total = (list: Four[]): Four => list.reduce((s, q) => s.map((v, i) => v + q[i]) as Four, [0, 0, 0, 0] as Four);
-    check(total(before).every((v, i) => Math.abs(v - total(after)[i]) < 1e-12), 'p2 D：前后总四维动量相等');
-    const D2 = [0.3, 1.1].every((phi) => {
-      const b = total(before.map((q) => boostAlong(phi, [0.2, 1, -0.5], q)));
-      const a = total(after.map((q) => boostAlong(phi, [0.2, 1, -0.5], q)));
-      return b.every((v, i) => Math.abs(v - a[i]) < 1e-12);
-    });
-    const E2 = Math.abs(gammaOp(0.999999) * 0.999999 - 1) < 0.1;
-    const p2 = chosen([A2, B2, C2, D2, E2]);
+    // p2（c = m = 1）
+    const electron: Four = [1.25, 0.75, 0, 0];
+    const photon: Four = [2, 2, 0, 0];
+    const both: Four = [5, 5, 0, 0];
+    const mom = (q: Four): number => Math.hypot(q[1], q[2], q[3]);
+    let minE = Infinity;
+    let photonOk = true;
+    let bothOk = true;
+    for (let phi = 0; phi <= 6; phi += 0.05) {
+      for (let k = 0; k < 24; k++) {
+        const n: [number, number, number] = [Math.cos((k * Math.PI) / 12), Math.sin((k * Math.PI) / 12), 0.3];
+        minE = Math.min(minE, boostAlong(phi, n, electron)[0]);
+        const a = boostAlong(phi, n, photon);
+        const b = boostAlong(phi, n, both);
+        photonOk &&= a[0] > 0 && Math.abs(a[0] - mom(a)) < 1e-9 * photon[0] * Math.exp(phi);
+        bothOk &&= b[0] > 0 && Math.abs(b[0] - mom(b)) < 1e-9 * both[0] * Math.exp(phi);
+      }
+    }
+    check(minE > 1 - 1e-12, 'p2 A：电子的能量不低于 mc²');
+    check(photonOk && bothOk, 'p2 D、E：能量不为零时动量不为零');
+    const rest = boostAlong(Math.atanh(0.6), [1, 0, 0], electron);
+    const B2 = mom(rest) < 1e-12 && Math.abs(rest[0] - 1) < 1e-12;
+    const restRadar = boost4ByRadar(0.6, electron);
+    check(Math.abs(restRadar[1]) < 1e-9 && Math.abs(restRadar[0] - 1) < 1e-9, 'p2 B：雷达法');
+    const phi2 = bisect((phi) => boostAlong(phi, [1, 0, 0], photon)[0] - photon[0] / 100, 0, 10);
+    const beta2 = Math.tanh(phi2);
+    const C2 = beta2 < 1 && Math.abs(beta2 - 0.9998) < 1e-6;
+    agree(boost4ByRadar(beta2, photon)[0], photon[0] / 100, 'p2 C：雷达法', 1e-6);
+    const p2 = chosen([minE <= 1e-9, B2, C2, !photonOk, !bothOk]);
 
     // p3（单位 MeV，c = 1）
-    const me = 0.511;
-    const u3 = speedFromMomentum(me, 1);
-    const p3 = agree(gammaOp(u3) * me, Math.sqrt(1 + me * me), 'p3');
+    const mp = 938.3;
+    const u3 = speedFromMomentum(mp, 23);
+    const heavy = agree((gammaOp(u3) - 1) * mp, Math.sqrt(23 * 23 + mp * mp) - mp, 'p3：质子的动能', 1e-7);
+    check(Math.abs(heavy - 0.3) < 0.03, 'p3：和安德森写的 30 万电子伏特对得上');
+    const ue = speedFromMomentum(0.511, 23);
+    const light = agree((gammaOp(ue) - 1) * 0.511, Math.sqrt(23 * 23 + 0.511 * 0.511) - 0.511, 'p3：轻粒子的动能', 1e-7);
+    const p3 = light / heavy;
 
     // p4
     const c = 2.99792458e8;

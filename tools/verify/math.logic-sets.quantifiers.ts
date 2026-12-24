@@ -31,8 +31,10 @@ export const verification: Verification = {
       'A 无反例（|x| = max(x, −x) ≥ x）；B 有例子 x = 1/2；C 有反例 x = 1/2；D 无反例（n = 0 时 0 ≥ 0，n ≥ 1 时 n − 1 ≥ 0），注意本站 ℕ 含 0；' +
       'E：x² = 2x + 1 即 (x − 1)² = 2，|x − 1| ≥ 2 时左边 ≥ 4，只剩 x ∈ {0, 1, 2} 要查，都不满足，没有整数解。',
     p2:
-      '原命题「∀n ∈ ℕ⁺, n² ≥ an」对 a ∈ {−3, 0, 1/2, 1, 3/2, 2, 3, 10} 逐个判真假（n 查到 1000，n > a 以后不等式不再变），' +
-      '四个选项也在同样的 a 上判，和原命题真假处处相反的才是否定。C 在 a = 1 时和原命题同真（n = 1 取等号），只有 D 处处相反。',
+      '先用 BigInt 核对 27⁵ + 84⁵ + 110⁵ + 133⁵ = 144⁵，所以 S(5) 不成立。「只凭这一行能断定」就是：别的 S(n) 随便真假，这句话都真。' +
+      '第一种算法：n 取 3 到 12，S(5) 定为假，其余 9 个任意指定，共 512 种，每一种都真的选项才算。' +
+      '第二种算法：拿现实里知道的事去推翻。S(3) 为真（在 1..300 里查过没有 a³ + b³ = c³，这是费马大定理 n = 3 的情形），推翻 C；95800⁴ + 217519⁴ + 414560⁴ = 422481⁴（BigInt 核对）说明 S(4) 也不成立，推翻 D；' +
+      'E 至今不知真假，只能靠第一种算法里「别的都成立」的那一种推翻。A、B 由 n = 5 直接得到。',
     p3:
       '对整数 k ∈ [−50, 50]，在 [k, k + 1] 上取间隔 1/1000 的点（含两端）找 x² − 5x + 4 < 0 的点，整数比较。' +
       '代数核对：x² − 5x + 4 = (x − 1)(x − 4) < 0 ⇔ 1 < x < 4，开区间 (1, 4) 和 [k, k + 1] 相交 ⇔ k + 1 > 1 且 k < 4；k = 0、4 时只碰到端点 1、4，值为 0 不算。',
@@ -60,31 +62,28 @@ export const verification: Verification = {
     const p1 = truthful([p1A, p1B, p1C, p1D, p1E]);
 
     // ---------- p2 ----------
-    // a 取有理数 aNum/aDen；n² ≥ an ⇔ n²·aDen ≥ aNum·n
-    const aValues: [number, number][] = [
-      [-3, 1],
-      [0, 1],
-      [1, 2],
-      [1, 1],
-      [3, 2],
-      [2, 1],
-      [3, 1],
-      [10, 1],
+    if (27n ** 5n + 84n ** 5n + 110n ** 5n + 133n ** 5n !== 144n ** 5n) throw new Error('p2：题面的式子不对');
+    const nsP2 = Array.from({ length: 10 }, (_, i) => i + 3); // n = 3..12
+    const claims: ((S: (n: number) => boolean) => boolean)[] = [
+      (S) => nsP2.some((n) => !S(n)), // A
+      (S) => !nsP2.every((n) => S(n)), // B
+      (S) => nsP2.every((n) => !S(n)), // C
+      (S) => nsP2.filter((n) => !S(n)).length === 1, // D
+      (S) => nsP2.filter((n) => n >= 5).every((n) => !S(n)), // E
     ];
-    const N2 = 1000;
-    const ns = Array.from({ length: N2 }, (_, i) => i + 1);
-    const original = ([p, q]: [number, number]) => ns.every((n) => n * n * q >= p * n);
-    const options: (([p, q]: [number, number]) => boolean)[] = [
-      // A：每个正整数 n 都满足 n² < an
-      ([p, q]) => ns.every((n) => n * n * q < p * n),
-      // B：存在正整数 n，满足 n² ≥ an
-      ([p, q]) => ns.some((n) => n * n * q >= p * n),
-      // C：存在正整数 n，满足 n² ≤ an
-      ([p, q]) => ns.some((n) => n * n * q <= p * n),
-      // D：存在正整数 n，满足 n² < an
-      ([p, q]) => ns.some((n) => n * n * q < p * n),
-    ];
-    const p2 = options.flatMap((opt, i) => (aValues.every((a) => opt(a) === !original(a)) ? [i + 1] : []));
+    const others = nsP2.filter((n) => n !== 5);
+    const worldsP2 = Array.from({ length: 2 ** others.length }, (_, mask) => {
+      const holding = new Set(others.filter((_n, i) => ((mask >> i) & 1) === 1));
+      return (n: number): boolean => holding.has(n);
+    });
+    const p2 = claims.flatMap((c, i) => (worldsP2.every((S) => c(S)) ? [i + 1] : []));
+    // 第二种算法：现实里 S(3) 真、S(4) 假、S(5) 假，n ≥ 6 未知，两头各取一种
+    const cubes = new Set(Array.from({ length: 400 }, (_, i) => (i + 1) ** 3));
+    for (let a = 1; a <= 300; a++) for (let b = a; b <= 300; b++) if (cubes.has(a ** 3 + b ** 3)) throw new Error('p2：S(3) 竟有反例');
+    if (95800n ** 4n + 217519n ** 4n + 414560n ** 4n !== 422481n ** 4n) throw new Error('p2：四次方的式子不对');
+    const real = [(n: number): boolean => n === 3 || n >= 6, (n: number): boolean => n === 3];
+    const p2Real = claims.flatMap((c, i) => (real.every((S) => c(S)) ? [i + 1] : []));
+    if (p2.join() !== p2Real.join()) throw new Error(`p2 两种算法不一致：${p2}，${p2Real}`);
 
     // ---------- p3 ----------
     // x = k + j/Q（j = 0..Q）；x² − 5x + 4 < 0 两边乘 Q²：X² − 5QX + 4Q² < 0，X = kQ + j

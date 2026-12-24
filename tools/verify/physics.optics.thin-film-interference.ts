@@ -24,35 +24,40 @@ function filmR(n0: number, nf: number, ns: number, t: number, lambda: number): n
   return (numRe * numRe + numIm * numIm) / (denRe * denRe + denIm * denIm);
 }
 
+/** 竖直的肥皂膜，高度 z（0 底、1 顶）处的膜厚，单位 nm；factor 是流薄以后剩下的倍数。 */
+const factorThickness = (z: number, factor: number) => factor * (1000 - 800 * z);
+
 export const verification: Verification = {
   lesson: 'physics.optics.thin-film-interference',
   notes: {
-    p1: '两次反射都有半波损失，2nt = λ/2，t = λ/(4n)；和不用半波损失规则的算法核对：空气 | MgF₂ 1.38 | 玻璃 1.52，振幅反射系数带符号，膜里多次反射相加，在 50–150 nm 里黄金分割求反射率最小的厚度（垂直入射时和基底折射率无关）。',
-    p2: '逐条用例子（振幅反射系数带符号）：A 空气到水 r = (1 − 1.33)/(1 + 1.33) < 0，相位变 π（对）；B 肥皂膜 n = 1.33，上表面 r < 0、下表面 r > 0，只有一束变号（对）；C 玻璃 1.52 上镀四分之一波厚的膜，n = 1.38 时反射率 1.3%，n = 1.70 时 9.7%，比不镀膜的 4.3% 还大（错）；D 牛顿环中心 t = 0，两束反射光振幅 +0.206、−0.206（再乘透射）抵消，是暗斑（错）；E 夹角从 1×10⁻³ 减到 5×10⁻⁴ rad，算出的条纹间距从 0.29 mm 变成 0.59 mm（对）。',
+    p1: '两次反射都有半波损失，2nt = λ/2，t = λ/(4n) = 110 nm，除以 40 层；和不用半波损失规则的算法核对：空气 | 膜 1.25 | 玻璃 1.52，振幅反射系数带符号，膜里多次反射相加，膜厚写成 40h，调 h 使反射率第一次到最小，并核对这时反射率不到 0.03%（光玻璃是 4.3%）。',
+    p2: '空气 | 1.33 | 空气，膜里多次反射全部相加：A 厚 5 nm 时 400–700 nm 各波长反射率都不到最强时的 5%（对）；B 膜厚随高度线性减小，整体变薄后，同一厚度的位置变低（错）；C 对 532 nm 反射最强的 100 nm 加倍到 200 nm，反射率降到 0（错）；D 5 nm 的水膜在玻璃 1.5 上，反射率和光玻璃的 4.0% 几乎一样（错）；E 厚 λ/(4n) 时，在 0–λ/(2n) 里反射率正好最大（对）。',
     p3: '间距 0.250 mm，θ = λ/(2 × 间距)，D = Lθ；和数条纹核对：6.00 cm 里有 240 个间隔，每个间隔空气层厚度变 λ/2，丝径 = 240 × λ/2。',
     p4: '暗环 2nt = mλ，r ∝ 1/√n，1/√1.33；和直接相加核对：透镜和平板都是 1.52，中间空气或水，厚度 t = r²/(2R)（R = 1 m），两束反射光振幅带符号相加，在半径上找第 5 个暗环，两种情形的半径相除。',
   },
   compute() {
     // p1（nm）
-    const formula1 = 550 / (4 * 1.38);
-    const tMin = argmax((t) => -filmR(1, 1.38, 1.52, t * 1e-9, 550e-9), 50, 150);
-    const p1 = agree(tMin, formula1, 'p1 膜厚', 1e-6);
-    check(Math.abs(argmax((t) => -filmR(1, 1.38, 1.7, t * 1e-9, 550e-9), 50, 150) - formula1) < 1e-4, 'p1 换基底 1.7 最薄厚度不变');
+    const formula1 = 550 / (4 * 1.25) / 40;
+    // 膜厚 = 40h，反射率对 h 求最小（只扫到第二个极小以前）
+    const hMin = argmax((h) => -filmR(1, 1.25, 1.52, 40 * h * 1e-9, 550e-9), 1, 5);
+    const p1 = agree(hMin, formula1, 'p1 一层的高度', 1e-6);
+    const thinner = Array.from({ length: 40 }, (_, k) => filmR(1, 1.25, 1.52, (k + 1) * hMin * 1e-9, 550e-9));
+    check(thinner.every((R, k, a) => k === 0 || R < a[k - 1]), 'p1 更薄的膜反射都更多');
+    check(thinner[39] < 3e-4 && Math.abs(rCoef(1, 1.52) ** 2 - 0.0426) < 1e-4, 'p1 几乎不反射');
 
     // p2
-    const optA = rCoef(1, 1.33) < 0;
-    const optB = rCoef(1, 1.33) < 0 && rCoef(1.33, 1) > 0;
-    const Rq = (nf: number) => filmR(1, nf, 1.52, 550e-9 / (4 * nf), 550e-9);
-    const bare = rCoef(1, 1.52) ** 2;
-    check(Math.abs(Rq(1.38) - 0.0126) < 1e-3 && Math.abs(Rq(1.7) - 0.0965) < 1e-3 && Math.abs(bare - 0.0426) < 1e-3, 'C：1.3%、9.7%、4.3%');
-    const optC = Rq(1.7) < Rq(1.38);
-    const a1 = rCoef(1.52, 1);
-    const a2 = rCoef(1, 1.52);
-    check(Math.abs(a1 - 0.206) < 1e-3 && Math.abs(a1 + a2) < 1e-15, 'D：中心两束振幅相反');
-    const optD = Math.abs(filmR(1.52, 1, 1.52, 0, 589e-9)) > 1e-12;
-    const spacing = (theta: number) => 589e-9 / (2 * theta);
-    check(Math.abs(spacing(1e-3) - 0.2945e-3) < 1e-6 && Math.abs(spacing(5e-4) - 0.589e-3) < 1e-6, 'E：0.29、0.59 mm');
-    const optE = spacing(5e-4) > spacing(1e-3);
+    const soap = (t: number, l: number) => filmR(1, 1.33, 1, t * 1e-9, l * 1e-9);
+    const optA = [400, 500, 600, 700].every((l) => soap(5, l) < 0.05 * soap(l / (4 * 1.33), l));
+    // 高度 z（0 底、1 顶），膜厚 = 流薄的倍数 × (1000 − 800z) nm；厚 400 nm 的带子在哪里
+    const band = (factor: number) => (1000 - 400 / factor) / 800;
+    check(Math.abs(factorThickness(band(0.8), 0.8) - 400) < 1e-9, 'B：带子处膜厚 400 nm');
+    const optB = band(0.8) > band(1);
+    const optC = soap(200, 532) > 0.9 * soap(100, 532);
+    const onGlass = filmR(1, 1.33, 1.5, 5e-9, 550e-9);
+    check(Math.abs(onGlass - 0.04) < 0.001, 'D：贴在玻璃上反射率约 4.0%');
+    const optD = onGlass < 0.002;
+    const tBest = argmax((t) => soap(t, 550), 1, 550 / (2 * 1.33) - 1);
+    const optE = Math.abs(tBest - 550 / (4 * 1.33)) < 1e-3;
     const p2 = chosen([optA, optB, optC, optD, optE]);
 
     // p3（μm）

@@ -49,7 +49,69 @@ function p1Solve(): number[] {
   return answer;
 }
 
-// ---------- p2、p3：使「|x−c|<δ ⇒ cond(x)」对所有 x 成立的最大 δ ----------
+// ---------- p2：韩非子的矛和盾 ----------
+
+/** pierces[i][j]：第 i 样兵器刺不刺得穿第 j 样东西。0 号兵器是他的矛，0 号东西是他的盾，1 号东西是别的盾，2 号东西是墙。 */
+type Pierces = boolean[][];
+const WEAPONS = 2;
+const THINGS = 3;
+const PIERCE_WORLDS: Pierces[] = Array.from({ length: 2 ** (WEAPONS * THINGS) }, (_, bits) =>
+  Array.from({ length: WEAPONS }, (_r, i) => Array.from({ length: THINGS }, (_c, j) => ((bits >> (i * THINGS + j)) & 1) === 1)),
+);
+const spearTrue = (w: Pierces): boolean => w[0].every((x) => x); // 夸矛：没有东西它刺不穿
+const shieldTrue = (w: Pierces): boolean => w.every((row) => !row[0]); // 夸盾：没有东西刺得穿它
+
+/** 第一种算法：故事没有说结果，64 种情形都可能，五个说法逐个照字面查。 */
+function spearByWorlds(): boolean[] {
+  const ws = PIERCE_WORLDS;
+  // 刺一下定不定得出两句的真假：结果相同的情形里，两句的真假处处相同才算定得出
+  const decided = [true, false].every((hit) => {
+    const seen = new Set(ws.filter((w) => w[0][0] === hit).map((w) => `${spearTrue(w)},${shieldTrue(w)}`));
+    return seen.size === 1;
+  });
+  return [
+    ws.every((w) => !(spearTrue(w) && shieldTrue(w))),
+    ws.some((w) => !spearTrue(w) && !shieldTrue(w)),
+    decided,
+    ws.every((w) => !spearTrue(w) && !shieldTrue(w)),
+    ws.every((w) => [0, 1].every((j) => w.some((row) => row[j]))), // 0、1 号都是盾，每一面都有东西刺得穿
+  ];
+}
+
+/** 第二种算法：只留三个命题 m（夸矛的话）、s（夸盾的话）、x（这一下刺穿了），用归结法。字母前的 - 表示否定。 */
+const STORY = ['-m x', '-s -x'];
+function spearByResolution(): boolean[] {
+  const entails = (lit: string, given: string[] = []): boolean => refutable([...STORY, ...given, lit.startsWith('-') ? lit.slice(1) : `-${lit}`]);
+  const settles = (x: string): boolean => ['m', 's'].every((v) => entails(v, [x]) || entails(`-${v}`, [x]));
+  return [
+    refutable([...STORY, 'm', 's']),
+    !refutable([...STORY, '-m', '-s']),
+    settles('x') && settles('-x'),
+    entails('-m') && entails('-s'),
+    entails('-s'), // 世上没有刺不穿的盾，他这一面当然也不是
+  ];
+}
+
+function refutable(clauses: string[]): boolean {
+  const norm = (lits: string[]): string => [...new Set(lits)].sort().join(' ');
+  const known = new Set(clauses.map((c) => norm(c.split(' '))));
+  for (;;) {
+    const before = known.size;
+    for (const a of [...known])
+      for (const b of [...known])
+        for (const lit of a.split(' ')) {
+          const neg = lit.startsWith('-') ? lit.slice(1) : `-${lit}`;
+          const bs = b.split(' ');
+          if (!bs.includes(neg)) continue;
+          const merged = [...a.split(' ').filter((x) => x !== lit), ...bs.filter((x) => x !== neg)];
+          if (merged.length === 0) return true;
+          known.add(norm(merged));
+        }
+    if (known.size === before) return false;
+  }
+}
+
+// ---------- p3：使「|x−c|<δ ⇒ cond(x)」对所有 x 成立的最大 δ ----------
 
 /**
  * 记 d* = inf{|x−c| : cond(x) 不成立}。|x−c|<δ ≤ d* 的 x 都满足 cond（否则 |x−c| ≥ d*），
@@ -91,8 +153,9 @@ export const verification: Verification = {
       '不同的打印第一个反例世界（B 在 [int, ratNonInt] 里为假而否定为真；C、D 在 [int] 里为假而否定为真，在 [irr] 里又为真而否定为假）。' +
       '另查 n = 1…10⁶ 时 n²+1 都不是完全平方数，原命题在真实世界里成立（所以 C、D 在真实世界里也为真，只看真实世界分不出来，要比逻辑形式）。',
     p2:
-      'd* = inf{|x| : |5x| ≥ 0.03}，用 r 从 0 到 1 粗扫再二分求出；最大的 δ 就是 d*（理由见 maxDelta 的注释）。' +
-      '再核对 δ = d* 时 (−d*, d*) 里 20 万个点和贴近两端的点都满足 |5x| < 0.03，δ 稍大时 x = ±d*(1+10⁻¹⁰) 不满足。',
+      '第一种算法：取两样兵器（一样是他的矛）、三样东西（他的盾、另一面盾、墙），谁刺得穿谁任意指定，共 64 种情形，两句夸口照字面算真假，五个说法逐个查：' +
+      'A 在每种情形里都对，有两句都假的情形所以 B 对，刺一下的结果相同时两句的真假仍有几种所以 C 错，D、E 各有不成立的情形。' +
+      '第二种算法：只留「夸矛的话真」「夸盾的话真」「这一下刺穿了」三个命题，故事是两条子句，用归结法判哪些推得出，结果相同。',
     p3:
       'd* = inf{|x−2| : |x²−4| ≥ 1}，r 从 0 到 3 粗扫再二分（右边在 x = √5 处先失效，左边在 x = √3 处，取近的那个）；' +
       '核对 δ = d* 时 (2−d*, 2+d*) 里 20 万个点和贴近两端的点都满足 |x²−4| < 1，δ 稍大时找得到不满足的点。',
@@ -101,9 +164,10 @@ export const verification: Verification = {
   compute() {
     const p1 = p1Solve();
 
-    const cond2 = (x: number): boolean => Math.abs(5 * x) < 0.03;
-    const p2 = maxDelta(cond2, 0, 1);
-    checkDelta(cond2, 0, p2, 'p2');
+    const byWorlds = spearByWorlds();
+    const byResolution = spearByResolution();
+    if (JSON.stringify(byWorlds) !== JSON.stringify(byResolution)) throw new Error(`p2：两种算法不一致：${byWorlds} 和 ${byResolution}`);
+    const p2 = byWorlds.flatMap((ok, i) => (ok ? [i + 1] : []));
 
     const cond3 = (x: number): boolean => Math.abs(x * x - 4) < 1;
     const p3 = maxDelta(cond3, 2, 3);
@@ -120,7 +184,7 @@ export const verification: Verification = {
 
     return {
       p1: { type: 'choice', value: p1 },
-      p2: { type: 'number', value: p2 },
+      p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: p3 },
       p4: { type: 'number', value: p4 },
     };

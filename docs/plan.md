@@ -3397,6 +3397,9 @@ math.analysis.completeness:
     - `conservative-forces`第 7 题（3）和正在写的`conservative-fields`第 2 题都是威尔金斯 1648 年的磁石永动机，等 sw808 并回以后换掉后一道。
     - `pde-basics`讲解「换自变量时类型不变」补上了「新旧自变量都取实数」。
     - 正确选项：微积分 A 14、B 11、C 6、D 10、E 5，复分析 A 10、B 13、C 12、D 12、E 5，收尾配平时管。
+  - 换题第六到九波的五组（2026-12-24，sw604、sw807、sw808、sw907、sw908）：光学、狭义相对论、多变量微积分、逻辑与集合、线性代数，21 节 50 道，试做评「一般」的都改完复试，全部「想做」。
+    - `conservative-fields`第 2 题和力学`conservative-forces`第 7 题（3）撞了同一台磁石永动机，已单独换成密歇根湖南北两头海拔差 7 厘米。最后一稿是定稿会话自己从题面做的，没有再请别的会话试做，主会话另算过一遍。
+    - 正确选项：逻辑与集合 A 24、B 24、C 21、D 22、E 22，狭义相对论 A 11、B 11、C 9、D 12、E 8，光学 A 16、B 10、C 11、D 13、E 13，多变量微积分 A 2、B 4、C 4、D 5、E 2，收尾配平时管。
 - 批次 31、32（2026-12-23 你定的范围，两批同时写）：
   - 批次 31：量子力学剩下的 27 节、热学剩下的 3 节；批次 32：微分几何剩下的 15 节、广义相对论剩下的 18 节。四份决定稿在 `docs/decisions/batch-31-*.md`、`batch-32-*.md`，各由没参与起草的会话核过一遍，共改了 74 处；你当天都照推荐批了。
   - 新建八节（写成 `written` 以后撤不回），全站 726 节：量子力学 `composite-systems`「两个系统合起来」、`bloch-electrons`「能带中的电子与有效质量」、`spin-orbit-coupling`「自旋-轨道耦合」，热学 `white-dwarfs`「白矮星与钱德拉塞卡极限」，微分几何 `tensor-covariant-derivative`「张量的协变导数」、`integration-on-manifolds`「定向与流形上的积分」，广义相对论 `gravitational-wave-sources`「引力波的产生与双星并合」、`gravitational-lensing`「引力透镜」。批次 31 变成 34 节、8 波，批次 32 变成 37 节、14 波。

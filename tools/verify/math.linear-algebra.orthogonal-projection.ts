@@ -5,7 +5,7 @@
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { add, dot, norm, orthogonalComplement, rng, scale, simpson, solve, sub, type Vec } from './math.linear-algebra._la.ts';
+import { add, dot, matVec, norm, orthogonalComplement, rng, rref, scale, simpson, solve, sub, type Vec } from './math.linear-algebra._la.ts';
 
 /** 在 w_1…w_k 张成的子空间上的投影的系数：解 Σ_j c_j⟨w_j,w_i⟩ = ⟨v,w_i⟩。 */
 function projectionCoefficients(ip: (a: Vec, b: Vec) => number, ws: Vec[], v: Vec): Vec {
@@ -21,8 +21,8 @@ const combine = (ws: Vec[], c: Vec): Vec => ws.reduce((s, w, j) => add(s, scale(
 export const verification: Verification = {
   lesson: 'math.linear-algebra.orthogonal-projection',
   notes: {
-    p1: '解两个未知数的方程组求投影（不用两向量正交这一点），核对 v − p 和 u₁、u₂ 都正交。',
-    p2: '随机取 3 组 R⁵ 里两个线性无关的向量，求和它们都正交的向量组成的子空间（正交补）的维数，核对 3 次相同。',
+    p1: '在平面 x + y + z = 0 里取一组不正交的基，解方程组求棱的投影，长度乘 3 − √3。另一种办法不用题面给的倍数：把立方体的 8 个顶点投到平面上，由各边的支撑线搜出放得下的最大正方形（中心对称的凸图形，正方形的中心可取在中心），核对两者相同。',
+    p2: '对三个反应向量做施密特正交化，补出 W⊥ 的基，数个数。另一种办法消元：三行化成简化行阶梯形，5 减主元个数；再核对碳、氢、氧三个计数向量都和反应向量正交、线性无关。',
     p3: '解方程组求投影 p，距离的平方是 |v − p|²；再随机挪动 200 次系数，核对距离都不更小。',
     p4: '在 C[−1,1] 上用辛普森公式算内积，解 1、x 的方程组求 x³ 的投影 ax + b；再随机挪动 200 次 (a, b)，核对积分都不更小。',
   },
@@ -30,21 +30,42 @@ export const verification: Verification = {
     const rand = rng(23);
 
     // p1
-    const u1 = [1, 1, 1];
-    const u2 = [1, -1, 0];
-    const v1 = [1, 2, 0];
-    const p1 = combine([u1, u2], projectionCoefficients(dot, [u1, u2], v1));
-    if (Math.abs(dot(sub(v1, p1), u1)) > 1e-12 || Math.abs(dot(sub(v1, p1), u2)) > 1e-12) throw new Error('p1：残差不正交');
+    const plane = [
+      [1, -1, 0],
+      [0, 1, -1],
+    ];
+    const edge = combine(plane, projectionCoefficients(dot, plane, [1, 0, 0]));
+    const p1 = (3 - Math.sqrt(3)) * norm(edge);
+    const ex = scale(1 / Math.sqrt(2), [1, -1, 0]);
+    const ey = scale(1 / Math.sqrt(6), [1, 1, -2]);
+    const shadow = [0, 1, 2, 3, 4, 5, 6, 7].map((k) => {
+      const c = [(k & 1) - 0.5, ((k >> 1) & 1) - 0.5, ((k >> 2) & 1) - 0.5];
+      return [dot(c, ex), dot(c, ey)];
+    });
+    // 影子的支撑函数，和正方形的支撑函数逐个方向比，得到这个朝向下的最大边长
+    const hexNormals = Array.from({ length: 360 }, (_, k) => [Math.cos((k * Math.PI) / 180), Math.sin((k * Math.PI) / 180)]);
+    let square = 0;
+    for (let deg = 0; deg < 90; deg++) {
+      const corners = [0, 90, 180, 270].map((q) => [Math.cos(((deg + q) * Math.PI) / 180), Math.sin(((deg + q) * Math.PI) / 180)]);
+      const radius = Math.min(...hexNormals.map((n) => Math.max(...shadow.map((p) => dot(p, n))) / Math.max(...corners.map((c) => dot(c, n)))));
+      square = Math.max(square, radius * Math.sqrt(2));
+    }
+    if (Math.abs(square - p1) > 1e-9) throw new Error(`p1：搜出的最大正方形是 ${square}，和 ${p1} 不同`);
 
     // p2
-    let p2 = NaN;
-    for (let trial = 0; trial < 3; trial++) {
-      const a = Array.from({ length: 5 }, () => rand() * 4 - 2);
-      const b = Array.from({ length: 5 }, () => rand() * 4 - 2);
-      const d = orthogonalComplement([a, b], 5).length;
-      if (!Number.isNaN(p2) && d !== p2) throw new Error('p2：不同的例子结果不同');
-      p2 = d;
-    }
+    const reactions = [
+      [-1, -1, 1, 1, 0],
+      [0, -1, -1, 1, 1],
+      [-1, 0, 2, 0, -1],
+    ];
+    const p2 = orthogonalComplement(reactions, 5).length;
+    if (5 - rref(reactions).pivots.length !== p2) throw new Error('p2：两种办法结果不同');
+    const atoms = [
+      [1, 0, 1, 0, 1],
+      [0, 2, 0, 2, 0],
+      [0, 1, 1, 0, 2],
+    ];
+    if (atoms.some((a) => matVec(reactions, a).some((x) => x !== 0)) || rref(atoms).pivots.length !== 3) throw new Error('p2：碳、氢、氧的计数向量不对');
 
     // p3
     const w = [
@@ -75,8 +96,8 @@ export const verification: Verification = {
     }
 
     return {
-      p1: { type: 'tuple', value: p1 },
-      p2: { type: 'number', value: p2 },
+      p1: { type: 'number', value: p1 },
+      p2: { type: 'number', value: p2, exact: true },
       p3: { type: 'number', value: p3 },
       p4: { type: 'number', value: a4 },
     };

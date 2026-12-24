@@ -5,7 +5,7 @@
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { cabs, charPoly, cdiv, cmul, csub, matMul, matVec, norm, polyRoots, rng, transpose, type Cx, type Mat } from './math.linear-algebra._la.ts';
+import { cabs, charPoly, cdiv, cmul, csub, det, fromColumns, inverse, matMul, matVec, norm, polyRoots, type Cx, type Mat } from './math.linear-algebra._la.ts';
 
 /** 虚部为正的那个复特征值；核对另一个是它的共轭。 */
 function upperEigenvalue(A: Mat): Cx {
@@ -19,32 +19,68 @@ function upperEigenvalue(A: Mat): Cx {
 export const verification: Verification = {
   lesson: 'math.linear-algebra.complex-eigenvalues',
   notes: {
-    p1: '法捷耶夫-勒维耶递推求特征多项式，杜朗-克尔纳迭代求复根，取虚部为正的那个，核对另一个是它的共轭。',
-    p2: '核对 AᵀA 是单位矩阵的倍数（A 保持夹角），倍数开方就是 r；再随机取 20 个向量核对 |Ax|/|x| 都等于 r。',
-    p3: '同 p1。',
+    p1: '对每个步数 n，看 2cos(2πk/n)（k 和 n 互素）里有没有整数。另一种办法枚举：四个系数都取 −6 到 6 的整数规则，逐个乘幂，记下哪些 n 有 Aⁿ = I、并且更小的幂 A^k − I 都可逆（没有哪个非零点提前回来），核对相同。',
+    p2: '法捷耶夫-勒维耶递推求特征多项式，杜朗-克尔纳迭代求复根，取模。另一种办法照题面两种写法各走 4000 步，换到特征向量的实部、虚部作的基里量距离，核对每步的倍数。',
+    p3: '法捷耶夫-勒维耶递推求特征多项式，杜朗-克尔纳迭代求复根，取虚部为正的那个，核对另一个是它的共轭。',
     p4: '复数运算：由 (A − λI)v = 0 的第一行解出 v = (1, y)，再核对第二行也成立、Av = λv 两个分量都对。',
   },
   compute() {
     // p1
-    const p1 = upperEigenvalue([
-      [3, -4],
-      [4, 3],
-    ]);
+    const stepOptions = [5, 6, 8, 3, 12];
+    const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
+    const byTrace = (n: number): boolean =>
+      Array.from({ length: n - 1 }, (_, i) => i + 1).some((k) => {
+        const t = 2 * Math.cos((2 * Math.PI * k) / n);
+        return gcd(k, n) === 1 && Math.abs(t - Math.round(t)) < 1e-9;
+      });
+    const found = new Set<number>();
+    for (let a = -6; a <= 6; a++)
+      for (let b = -6; b <= 6; b++)
+        for (let c = -6; c <= 6; c++)
+          for (let d = -6; d <= 6; d++) {
+            const A = [
+              [a, b],
+              [c, d],
+            ];
+            let M = A;
+            for (let n = 1; n <= 12; n++) {
+              const fixed = (M[0][0] - 1) * (M[1][1] - 1) - M[0][1] * M[1][0];
+              if (M[0][0] === 1 && M[1][1] === 1 && M[0][1] === 0 && M[1][0] === 0) found.add(n);
+              if (fixed === 0) break;
+              M = matMul(M, A);
+            }
+          }
+    if (stepOptions.some((n) => byTrace(n) !== found.has(n))) throw new Error('p1：两种办法结果不同');
+    const p1 = stepOptions.flatMap((n, i) => (byTrace(n) ? [i + 1] : []));
 
     // p2
-    const s = Math.sqrt(3);
-    const A2 = [
-      [1, -s],
-      [s, 1],
+    const eps = 3 / 4;
+    const rules: ((p: number[]) => number[])[] = [
+      ([x, y]) => [x - eps * y, y + eps * x],
+      ([x, y]) => {
+        const xNew = x - eps * y;
+        return [xNew, y + eps * xNew];
+      },
     ];
-    const G = matMul(transpose(A2), A2);
-    if (Math.abs(G[0][1]) > 1e-12 || Math.abs(G[1][0]) > 1e-12 || Math.abs(G[0][0] - G[1][1]) > 1e-12) throw new Error('p2：不是旋转加伸缩');
-    const p2 = Math.sqrt(G[0][0]);
-    const rand = rng(71);
-    for (let trial = 0; trial < 20; trial++) {
-      const x = [rand() * 4 - 2, rand() * 4 - 2];
-      if (Math.abs(norm(matVec(A2, x)) / norm(x) - p2) > 1e-9) throw new Error('p2：伸缩倍数不一致');
-    }
+    const p2 = rules.map((rule) => {
+      const A = fromColumns([rule([1, 0]), rule([0, 1])]);
+      const lam = upperEigenvalue(A);
+      const r = cabs(lam);
+      if (Math.abs(det(A) - r * r) > 1e-9) throw new Error('p2：行列式不等于模的平方');
+      // 特征向量 (−a12, a11 − λ)，P 的两列是虚部、实部
+      const P = [
+        [0, -A[0][1]],
+        [-lam[1], A[0][0] - lam[0]],
+      ];
+      const Pinv = inverse(P);
+      let point = [1, 0];
+      for (let k = 0; k < 4000; k++) {
+        const next = rule(point);
+        if (Math.abs(norm(matVec(Pinv, next)) / norm(matVec(Pinv, point)) - r) > 1e-9) throw new Error('p2：伸缩倍数不一致');
+        point = norm(next) > 1e100 ? next.map((x) => x / 1e100) : next;
+      }
+      return r;
+    });
 
     // p3
     const p3 = upperEigenvalue([
@@ -67,8 +103,8 @@ export const verification: Verification = {
     if (Av.some((z, i) => cabs(csub(z, lv[i])) > 1e-12)) throw new Error('p4：Av ≠ λv');
 
     return {
-      p1: { type: 'tuple', value: p1 },
-      p2: { type: 'number', value: p2 },
+      p1: { type: 'choice', value: p1 },
+      p2: { type: 'tuple', value: p2 },
       p3: { type: 'tuple', value: p3 },
       p4: { type: 'tuple', value: y },
     };

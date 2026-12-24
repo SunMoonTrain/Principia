@@ -19,55 +19,40 @@ function equivalent(f: (v: boolean[]) => boolean, g: (v: boolean[]) => boolean, 
   return rows(n).every((v) => f(v) === g(v));
 }
 
-// p1 用：一句话算不算命题。只有陈述句、里面没有没取定的字母、判断标准不因人而异、并且真值能算出来的才算。
-// 「没取定的字母」「因人而异的标准」都用两种取法给出相反的真假来说明；能算出真值的用整数精确比较。
-interface Sentence {
-  label: string;
-  declarative: boolean;
-  /** 句中没取定的东西（变量或「很大」的标准）取两种值时的真假；两者不同，就判断不了。 */
-  dependsOn?: [boolean, boolean];
-  /** 句子说得清时的真值。 */
-  truth?: () => boolean;
-}
-
 export const verification: Verification = {
   lesson: 'math.logic-sets.propositions',
   notes: {
-    p1: '按讲解的定义（能判断真假的陈述句）逐条判断：A 里 x 没取定，x=1 时真、x=0 时假；C 是祈使句；D 的「很大」没有公认的标准，以 50 为界真、以 1000 为界假；B 用整数 2¹⁰=1024>1000 判为真；E 两边平方，(√2+√3)²=5+2√6，2√6<5 等价于 24<25，判为假（浮点也核对了 3.146<3.162）。B、E 真值确定，是命题。',
+    p1: '普尔西弗的读法写成 ¬(P∧Q∧R)，检察官的读法写成 ¬P∧¬Q∧¬R。五个选项在 8 行真值表上逐行判。第二种算法不碰真值表：只数一个人占了几样（0 到 3），前者是「不到 3 样」，后者是「0 样」，按占的样数重判一遍，两种要一致。顺带数出两种读法判得不一样的行数（6 行），解答里用到。',
     p2: '按讲解的行序列出 P、Q、R 的 8 行，逐行算 ¬P∨(Q∧R)，数为真的行。',
     p3: '把 ¬(P∨¬Q) 和五个选项在 P、Q 的 4 行上逐行比较，每行都相同的算逻辑等价。',
     p4: '（第 1 轮修订后的新题，复核时重写）把「a、b 中至少有一个是正数」写成 a>0 或 b>0，否定是 ¬(a>0 ∨ b>0)；五种说法照字面写成 a、b 的判断式（A：a≤0 且 b≤0，B：a≤0 或 b≤0，C：并非 a、b 都是正数，D：a<0 且 b<0，E：a 不是正数且 b 不是正数），在 a、b ∈ {−2, −1, −0.5, −10⁻⁹, 0, 10⁻⁹, 0.5, 1, 2} 的 81 组取值（含 0，D 靠它判错）上和否定逐个比较，每组都同真假的才算。',
   },
   compute() {
-    // p1
-    const sentences: Sentence[] = [
-      // A：x² − 1 = 0，x 没取定
-      { label: 'A', declarative: true, dependsOn: [1 ** 2 - 1 === 0, 0 ** 2 - 1 === 0] },
-      // B：2¹⁰ > 1000
-      { label: 'B', declarative: true, truth: () => 2 ** 10 > 1000 },
-      // C：祈使句
-      { label: 'C', declarative: false },
-      // D：「很大」的标准因人而异
-      { label: 'D', declarative: true, dependsOn: [100 > 50, 100 > 1000] },
-      // E：√2 + √3 > √10 ⟺ 5 + 2√6 > 10 ⟺ 2√6 > 5 ⟺ 24 > 25（两边都正，平方不改变大小）
-      {
-        label: 'E',
-        declarative: true,
-        truth: () => {
-          const exact = 4 * 6 > 25;
-          const float = Math.SQRT2 + Math.sqrt(3) > Math.sqrt(10);
-          if (exact !== float) throw new Error('E 的精确比较和浮点比较不一致');
-          return exact;
-        },
-      },
+    // p1：第一种算法，8 行真值表
+    const his = ([P, Q, R]: boolean[]): boolean => !(P && Q && R);
+    const theirs = ([P, Q, R]: boolean[]): boolean => !P && !Q && !R;
+    const pulsifer = [true, true, false];
+    const byTable = [
+      equivalent(his, ([P, Q, R]) => !P && !Q && !R, 3), // A
+      equivalent(theirs, ([P, Q, R]) => !(P || Q || R), 3), // B
+      equivalent(his, theirs, 3), // C
+      !his(pulsifer) && !theirs(pulsifer), // D
+      rows(3).every((v) => !theirs(v) || his(v)), // E
     ];
-    const p1 = sentences.flatMap((s, i) => {
-      if (!s.declarative) return [];
-      if (s.dependsOn && s.dependsOn[0] !== s.dependsOn[1]) return [];
-      if (!s.truth) return [];
-      s.truth(); // 真值算得出来（B 真、E 假），都是命题
-      return [i + 1];
-    });
+    // 第二种算法：只看占了几样
+    const counts = [0, 1, 2, 3];
+    const hisN = (n: number): boolean => n < 3;
+    const theirsN = (n: number): boolean => n === 0;
+    const byCount = [
+      counts.every((n) => hisN(n) === (n === 0)), // A 的式子说的是一样也没有
+      counts.every((n) => theirsN(n) === !(n >= 1)), // B 的式子说的是并非至少有一样
+      counts.every((n) => hisN(n) === theirsN(n)),
+      !hisN(2) && !theirsN(2), // 普尔西弗占了两样
+      counts.every((n) => !theirsN(n) || hisN(n)),
+    ];
+    if (byTable.join() !== byCount.join()) throw new Error('p1：两种算法不一致');
+    if (rows(3).filter((v) => his(v) !== theirs(v)).length !== 6) throw new Error('p1：判得不一样的应是 6 行');
+    const p1 = byTable.flatMap((t, i) => (t ? [i + 1] : []));
 
     // p2
     const p2 = rows(3).filter(([P, Q, R]) => !P || (Q && R)).length;

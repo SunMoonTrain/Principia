@@ -1,21 +1,37 @@
 - id: p1
   tier: easy
   statement: |
-    ${x=2u+v}$，${y=u-3v}$。求雅可比行列式$\frac{\partial(x,y)}{\partial(u,v)}$。
+    1976 年，天文学家埃农（Michel Hénon）想用最简单的式子造出混沌（chaos）。他让平面上的点一步一步地跳，每一步从$(u,v)$跳到
+
+    $$
+    x=1-au^2+v,\qquad y=0.3u ,
+    $$
+
+    $a$是一个常数。这样跳，不同的点不会跳到同一处。
+
+    平面上画一个面积是$1$的图形，让里面的点都连跳$3$步，它会被拉长、折弯。没有告诉你$a$是多少，也没有告诉你图形画在哪里。跳完以后面积是多少？要是条件不够，定不出来，就填$0$。
   answer:
     type: number
-    value: -7
+    value: 0.027
   hints:
     - |
-      照定义，${\frac{\partial(x,y)}{\partial(u,v)}=\det\begin{pmatrix}x_u&x_v\\y_u&y_v\end{pmatrix}}$。
+      每跳一步，一小块的面积放大多少倍，看雅可比行列式。它和$a$、和位置有关系吗？
     - |
-      求四个偏导数，第一行是$(2,\ 1)$，第二行是$(1,\ -3)$。
+      求四个偏导数，第一行是$(-2au,\ 1)$，第二行是$(0.3,\ 0)$。算行列式，再取绝对值。
     - |
-      行列式是${2\cdot(-3)-1\cdot1=-7}$。
-  solution: |
-    ${\frac{\partial(x,y)}{\partial(u,v)}=\det\begin{pmatrix}2&1\\1&-3\end{pmatrix}=-6-1=-7}$。
+      ${\frac{\partial(x,y)}{\partial(u,v)}=(-2au)\cdot0-1\cdot0.3=-0.3}$。$a$和$u$都不见了，每一步面积都变为原来的$0.3$。
 
-    这个变换把面积处处放大$7$倍，负号说明它还把图形翻了个面。
+      三步以后是${0.3^3=0.027}$。
+  solution: |
+    雅可比行列式是
+
+    $$
+    \frac{\partial(x,y)}{\partial(u,v)}=\det\begin{pmatrix}-2au&1\\0.3&0\end{pmatrix}=-0.3 .
+    $$
+
+    弯曲的那一项$-au^2$，只出现在乘以$0$的位置上，所以倍数处处是$0.3$。不同的点不会跳到同一处，图形的面积每一步就变为原来的$0.3$，三步以后是${0.3^3=0.027}$。
+
+    照这样跳，十步就能把一张 A4 纸压到不足半平方毫米。面积趋于零，容易以为点最后都会停下来。埃农取${a=1.4}$，从原点出发，让计算机跳了一万步。点一直没有停，只在一条弯来弯去的细带上跳来跳去，看不出规律。
 
 - id: p2
   tier: easy
@@ -108,38 +124,112 @@
 - id: p5
   tier: hard
   statement: |
-    设$a$、$b$、$c$都是正数。证明椭球${\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}\le1}$的体积是$\frac43\pi abc$。
+    ${1+\frac14+\frac19+\frac1{16}+\cdots}$等于多少，难住了几代人，欧拉（Leonhard Euler）在 1730 年代才求出来。到了 1993 年，伯克斯（Frits Beukers）、卡拉比（Eugenio Calabi）和科尔克（Johan Kolk）发表了一个证法：换一次元，再量一个直角三角形的面积。
+
+    换元是${x=\frac{\sin u}{\cos v}}$，${y=\frac{\sin v}{\cos u}}$。$uv$平面的第一象限里，连同两条轴，${u+v<\frac\pi2}$的部分是三角形$T$。
+
+    （1）证明雅可比行列式$\frac{\partial(x,y)}{\partial(u,v)}$恰好是$1-x^2y^2$。
+
+    （2）设${0<s<1}$，记$D_s$为正方形$[0,s]\times[0,s]$，
+
+    $$
+    I(s)=\iint_{D_s}\frac{\dd x\dd y}{1-x^2y^2} .
+    $$
+
+    证明${s\to1}$时，$I(s)$趋于$T$的面积。可以直接用：这个换元把$T$一对一地变成正方形${0\le x<1}$、${0\le y<1}$。
+
+    （3）把$\frac1{1-x^2y^2}$按等比数列展开，说明$I(s)$也趋于${1+\frac19+\frac1{25}+\frac1{49}+\cdots}$。欧拉要的那个和是多少？
   hints:
     - |
-      找一个换元，把椭球变成单位球。单位球的体积已经知道是$\frac43\pi$。
+      （2）被积函数是$\frac1{1-x^2y^2}$，放大倍数是$1-x^2y^2$。换元以后，被积函数变成什么？
+
+      （3）${\int_0^sx^{2n}\,\dd x}$是多少？求出奇数的那个和以后，再想偶数的各项合起来是总和的几分之几。
     - |
-      令${x=au}$、${y=bv}$、${z=cw}$。写出$3\times3$的雅可比矩阵，求它的行列式。
+      （2）$I(s)$等于$T$里一块区域$E_s$的面积。要说明${s\to1}$时它几乎占满$T$，可以取${s=\cos\varepsilon}$。证明$E_s$装得下稍小的三角形${u+v\le\frac\pi2-\varepsilon}$。
+
+      （3）只加前$N+1$项，等比数列的和是
+
+      $$
+      \sum_{n=0}^N(xy)^{2n}=\frac{1-(xy)^{2N+2}}{1-x^2y^2} .
+      $$
+
+      所以余下的部分是$\frac{(xy)^{2N+2}}{1-x^2y^2}$，在$D_s$上估一估它有多大。
     - |
-      令${x=au}$、${y=bv}$、${z=cw}$。代入得
+      （1）四个偏导数是
 
       $$
-      \frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=u^2+v^2+w^2 ,
+      x_u=\frac{\cos u}{\cos v},\quad x_v=\frac{\sin u\sin v}{\cos^2v},\quad y_u=\frac{\sin u\sin v}{\cos^2u},\quad y_v=\frac{\cos v}{\cos u} .
       $$
 
-      所以$(x,y,z)$在椭球里，当且仅当$(u,v,w)$在单位球${u^2+v^2+w^2\le1}$里。每个$(x,y,z)$只对应一个${\bigl(\frac xa,\frac yb,\frac zc\bigr)}$，变换是一对一的。它的偏导数都是常数，当然连续。
-
-      雅可比行列式是
+      行列式是
 
       $$
-      \frac{\partial(x,y,z)}{\partial(u,v,w)}=\det\begin{pmatrix}a&0&0\\0&b&0\\0&0&c\end{pmatrix}=abc ,
+      x_uy_v-x_vy_u=1-\frac{\sin^2u\sin^2v}{\cos^2u\cos^2v}=1-x^2y^2 .
       $$
 
-      它是正数，不为零。换元公式的条件都满足。取被积函数为$1$，积分就是体积：
+      （2）记$E_s$为$T$里变成$D_s$的那一块。在$E_s$里，${\sin u=x\cos v\le s}$，所以${u\le\arcsin s<\frac\pi2}$。$v$同样。可见$E_s$是有界闭区域，边界是两条线段和两条光滑曲线。
+
+      偏导数在$E_s$上连续，行列式${1-x^2y^2\ge1-s^4>0}$，换元又是一对一的。由换元公式，
 
       $$
-      V=\iiint_{u^2+v^2+w^2\le1}abc\,\dd u\dd v\dd w=abc\cdot\frac43\pi=\frac43\pi abc .
+      I(s)=\iint_{E_s}\frac1{1-x^2y^2}\cdot(1-x^2y^2)\,\dd u\dd v=E_s\text{的面积} .
       $$
 
-      几何上，这个变换沿三个坐标方向各拉伸一次，体积处处放大$abc$倍。${a=b=c=R}$时，它变回球的体积$\frac43\pi R^3$。
+      它在$T$里，所以不超过$T$的面积${\frac12\cdot\frac\pi2\cdot\frac\pi2=\frac{\pi^2}8}$。
+
+      再从下面估计。取${s=\cos\varepsilon}$，${0<\varepsilon<\frac\pi2}$。设$u$、$v$不为负，${u+v\le\frac\pi2-\varepsilon}$。那么${\sin u\le\sin\bigl(\frac\pi2-\varepsilon-v\bigr)=\cos(v+\varepsilon)}$，所以
+
+      $$
+      x=\frac{\sin u}{\cos v}\le\frac{\cos(v+\varepsilon)}{\cos v}=\cos\varepsilon-\sin\varepsilon\tan v\le\cos\varepsilon=s .
+      $$
+
+      同理${y\le s}$。所以$E_s$装得下这个稍小的三角形，
+
+      $$
+      \frac12\Bigl(\frac\pi2-\varepsilon\Bigr)^2\le I(s)\le\frac{\pi^2}8 .
+      $$
+
+      ${s\to1}$时${\varepsilon\to0}$，两边都趋于$\frac{\pi^2}8$。夹在中间的$I(s)$也趋于它。
+
+      （3）由等比数列的和，
+
+      $$
+      \frac1{1-x^2y^2}=\sum_{n=0}^N(xy)^{2n}+\frac{(xy)^{2N+2}}{1-x^2y^2} .
+      $$
+
+      在$D_s$上逐项积分。每一项是两个一元积分的乘积，${\int_0^sx^{2n}\,\dd x=\frac{s^{2n+1}}{2n+1}}$，所以
+
+      $$
+      I(s)=\sum_{n=0}^N\frac{s^{4n+2}}{(2n+1)^2}+R_N,\qquad 0\le R_N\le\frac{s^{4N+4}}{1-s^4} .
+      $$
+
+      （$D_s$的面积不到$1$，所以$R_N$不超过被积函数的最大值。）记${S_N=1+\frac19+\cdots+\frac1{(2N+1)^2}}$，它随$N$增大。
+
+      一方面，${R_N\ge0}$，所以${I(s)\ge\sum_{n=0}^N\frac{s^{4n+2}}{(2n+1)^2}}$。固定$N$，令${s\to1}$，得${S_N\le\frac{\pi^2}8}$。这对每个$N$成立。$S_N$递增又有上界，所以有极限$S$，并且${S\le\frac{\pi^2}8}$。
+
+      另一方面，${s<1}$，所以${I(s)\le S_N+R_N\le S+R_N}$。固定$s$，令${N\to\infty}$，$R_N$趋于零。于是${I(s)\le S}$。再令${s\to1}$，得${\frac{\pi^2}8\le S}$。
+
+      合起来，
+
+      $$
+      1+\frac19+\frac1{25}+\frac1{49}+\cdots=\frac{\pi^2}8 .
+      $$
+
+      最后回到欧拉的和，记作$Z$。它收敛：${\frac1{n^2}\le\frac1{n(n-1)}=\frac1{n-1}-\frac1n}$，所以部分和都不超过$2$。偶数的各项是${\frac14+\frac1{16}+\frac1{36}+\cdots=\frac14Z}$，剩下的奇数项占$\frac34Z$。由${\frac34Z=\frac{\pi^2}8}$，
+
+      $$
+      Z=\frac{\pi^2}6\approx1.645 .
+      $$
+
+      一串整数的平方，看上去和圆毫无关系，$\pi$却冒了出来。照这个证法，它来自一个直角边是$\frac\pi2$的三角形：换元用的是正弦、余弦，边长就成了角度。
   reference: |
-    令$x=au$、$y=bv$、$z=cw$（$a,b,c>0$），它把单位球$u^2+v^2+w^2\le1$一对一地变成椭球。雅可比矩阵是对角矩阵，行列式$abc$，所以$V=\iiint_{u^2+v^2+w^2\le1}abc\,\dd u\dd v\dd w=abc\cdot\frac43\pi$。
+    （1）$x_u=\frac{\cos u}{\cos v}$，$x_v=\frac{\sin u\sin v}{\cos^2v}$，$y_u=\frac{\sin u\sin v}{\cos^2u}$，$y_v=\frac{\cos v}{\cos u}$，行列式$1-\tan^2u\tan^2v=1-x^2y^2$（因为$xy=\tan u\tan v$）。
 
-    几何上，这个变换沿三个坐标方向分别拉伸$a$、$b$、$c$倍，体积处处放大$abc$倍，单位球的体积$\frac43\pi$就变成$\frac43\pi abc$。也可以把它和球坐标合起来，$x=ar\sin\theta\cos\varphi$等，雅可比行列式是$abc\,r^2\sin\theta$，结果一样。
+    （2）换元后被积函数和雅可比行列式抵消，$I(s)$等于$E_s=\{(u,v)\in T:x\le s,\ y\le s\}$的面积。$E_s\subset T$；$s=\cos\varepsilon$时$E_s$包含$u+v\le\frac\pi2-\varepsilon$的三角形，因为$\frac{\sin u}{\cos v}\le\frac{\cos(v+\varepsilon)}{\cos v}\le\cos\varepsilon$。夹逼得$I(s)\to\frac{\pi^2}8$。说「$s\to1$时$E_s$逐渐占满$T$」而道理清楚，也算对。
+
+    题面给的一对一：由$\sin u=x\cos v$、$\sin v=y\cos u$消去$v$，$\sin^2u=\frac{x^2(1-y^2)}{1-x^2y^2}$，在$[0,1)$里，$u$唯一；$v$同理。这时$\sin u=x\cos v<\cos v$（$\cos v>0$，$x<1$），所以$u+v<\frac\pi2$。反过来$u+v<\frac\pi2$时$0\le x,y<1$。
+
+    （3）$I(s)=\sum_{n=0}^N\frac{s^{4n+2}}{(2n+1)^2}+R_N$，$0\le R_N\le\frac{s^{4N+4}}{1-s^4}$。所以$\sum\frac1{(2n+1)^2}=\frac{\pi^2}8$；奇数项占全部的$\frac34$，$\sum\frac1{n^2}=\frac43\cdot\frac{\pi^2}8=\frac{\pi^2}6$。引用级数的单调收敛、阿贝尔定理交换极限也算对；完全不提$s\to1$和无穷和的次序，算小缺口。
 
 - id: p6
   tier: hard
@@ -194,20 +284,38 @@
 - id: p7
   tier: thinking
   statement: |
-    用${x=r\cos\theta}$、${y=r\sin\theta}$算半径为$1$的圆盘的面积。如果让$\theta$从$0$积到$4\pi$，会得到什么？换元公式的哪个条件被破坏了？
+    （1）用${x=r\cos\theta}$、${y=r\sin\theta}$算半径为$1$的圆盘的面积。如果让$\theta$从$0$积到$4\pi$，会得到什么？换元公式的哪个条件被破坏了？
 
-    再看换元${x=r\sin\theta}$、${y=r\cos\theta}$。它的雅可比行列式是多少？公式里为什么要取绝对值？
+    （2）再看换元${x=r\sin\theta}$、${y=r\cos\theta}$。它的雅可比行列式是多少？
+
+    （3）1769 年，欧拉（Leonhard Euler）想知道$\dd x\dd y$换成新变量该写成什么。最省事的办法是把两个微分
+
+    $$
+    \dd x=x_u\dd u+x_v\dd v,\qquad \dd y=y_u\dd u+y_v\dd v
+    $$
+
+    直接乘开。他说明这样不行。拿${x=\frac{u-v}{\sqrt2}}$、${y=\frac{u+v}{\sqrt2}}$试一试，它只是把平面转 45°，乘开会得到什么？
+
+    （4）1899 年，嘉当（Élie Cartan）用的乘法有一条规矩：两个微分交换次序就变号，${\dd u\dd v=-\dd v\dd u}$，${\dd u\dd u}$也照此办理。照这条规矩再乘一遍，得到什么？原先直接乘开错在哪里？现在得到的和换元公式里的因子还差什么？
   hints:
     - |
-      先照着算出积分，和圆盘的面积比一比。再看圆盘里的一点，对应几组$(r,\theta)$。
+      （1）先照着算出积分，和圆盘的面积比一比。再看圆盘里的一点，对应几组$(r,\theta)$。
 
-      后一问直接照定义算行列式，留意符号。
-    - |
-      $\theta$从$0$走到$4\pi$，走了两圈。
+      （2）直接照定义算行列式，留意符号。
 
-      后一问的行列式是${\det\begin{pmatrix}\sin\theta&r\cos\theta\\\cos\theta&-r\sin\theta\end{pmatrix}}$。要是不取绝对值，圆盘的面积会算成多少？
+      （3）先当普通的乘法乘开，看$\dd u\dd v$前面剩下什么。转 45°，面积本来该乘多少？
+
+      （4）乘的时候别调换次序。得到的式子，拿到第（2）问的换元上试一试。
     - |
-      前一问：
+      （1）$\theta$从$0$走到$4\pi$，走了两圈。
+
+      （2）行列式是${\det\begin{pmatrix}\sin\theta&r\cos\theta\\\cos\theta&-r\sin\theta\end{pmatrix}}$。
+
+      （3）当普通的乘法算，$x_uy_v$和$x_vy_u$是相加的。
+
+      （4）照嘉当的规矩，$\dd u\dd u$等于它自己的相反数，$\dd v\dd u$换成$-\dd u\dd v$，再合并。
+    - |
+      （1）积分是
 
       $$
       \int_0^{4\pi}\int_0^1r\,\dd r\dd\theta=4\pi\cdot\frac12=2\pi ,
@@ -219,7 +327,7 @@
 
       偏导数连续、雅可比行列式在内部不为零，这两条都没有破坏。
 
-      后一问：
+      （2）雅可比行列式是
 
       $$
       \frac{\partial(x,y)}{\partial(r,\theta)}=\sin\theta\cdot(-r\sin\theta)-r\cos\theta\cdot\cos\theta=-r .
@@ -227,11 +335,40 @@
 
       这种取法从$y$轴正方向起、顺时针量角。${r>0}$时行列式是负的，说明它和通常的极坐标比，把小块翻了个面。可小块的面积没有变，仍约是$r\,\Delta r\Delta\theta$。
 
-      不取绝对值，圆盘的面积会算成${\int_0^{2\pi}\int_0^1(-r)\,\dd r\dd\theta=-\pi}$，面积成了负数。左边的积分只问每一小块有多大，不问它朝哪一面，所以乘的是放大倍数，也就是绝对值。
+      （3）转 45°时，当普通的乘法算，
+
+      $$
+      \frac{(\dd u-\dd v)(\dd u+\dd v)}2=\frac{(\dd u)^2-(\dd v)^2}2 .
+      $$
+
+      $\dd u\dd v$一项也没有剩下，倒多出两个没有意义的平方。把一张纸转个方向，面积当然不变，应该就是$\dd u\dd v$。
+
+      （4）照嘉当的规矩，${\dd u\dd u=-\dd u\dd u}$，所以${\dd u\dd u=0}$，同样${\dd v\dd v=0}$。再乘一遍，次序不能乱：
+
+      $$
+      \frac{(\dd u-\dd v)(\dd u+\dd v)}2=\frac{\dd u\dd v-\dd v\dd u}2=\dd u\dd v ,
+      $$
+
+      正好对了。一般的情形也一样：
+
+      $$
+      \begin{aligned}
+      \dd x\dd y&=x_uy_v\,\dd u\dd v+x_vy_u\,\dd v\dd u\\
+      &=(x_uy_v-x_vy_u)\,\dd u\dd v .
+      \end{aligned}
+      $$
+
+      括号里就是雅可比行列式。原先错在把微分当成普通的数，以为${\dd v\dd u}$和${\dd u\dd v}$一样。那样乘，$\dd u\dd v$前面是${x_uy_v+x_vy_u}$，错了一个正负号，还留下两个平方项。欧拉丢掉的乘法，过了一百三十年，改一条规矩又能用了。
+
+      还差的是绝对值。对第（2）问的换元，这样乘得到${\dd x\dd y=-r\,\dd r\dd\theta}$，拿它算圆盘，面积是$-\pi$。嘉当的乘法量的是带朝向的面积，小块翻了面就算负的。换元公式只问每一小块有多大，所以要取绝对值。
   reference: |
     $\int_0^{4\pi}\int_0^1r\,\dd r\dd\theta=4\pi\cdot\frac12=2\pi$，是圆盘面积$\pi$的两倍。换元公式要求$T$在$E$的内部一对一；$\theta$跑两圈时圆盘被盖两遍，右边的积分把$D$算了两遍。
 
-    $x=r\sin\theta$、$y=r\cos\theta$是从$y$轴正方向起、顺时针量角，$\frac{\partial(x,y)}{\partial(r,\theta)}=\det\begin{pmatrix}\sin\theta&r\cos\theta\\\cos\theta&-r\sin\theta\end{pmatrix}=-r$。负号说明从$(r,\theta)$到$(x,y)$的小块被翻了个面（朝向反了），面积仍是$r\,\Delta r\Delta\theta$。不取绝对值，圆盘的面积会算成$-\pi$。所以公式里用的是$\left|\frac{\partial(x,y)}{\partial(u,v)}\right|$：积分要的是面积，不是有向面积。
+    $x=r\sin\theta$、$y=r\cos\theta$是从$y$轴正方向起、顺时针量角，$\frac{\partial(x,y)}{\partial(r,\theta)}=\det\begin{pmatrix}\sin\theta&r\cos\theta\\\cos\theta&-r\sin\theta\end{pmatrix}=-r$。负号说明从$(r,\theta)$到$(x,y)$的小块被翻了个面（朝向反了），面积仍是$r\,\Delta r\Delta\theta$。
+
+    当普通乘法乘开，转 45°得$\frac12\bigl((\dd u)^2-(\dd v)^2\bigr)$，$\dd u\dd v$的系数是$0$；正确的倍数是$1$。照嘉当的规矩，$\dd u\dd u=\dd v\dd v=0$，$\dd v\dd u=-\dd u\dd v$，得$\dd x\dd y=(x_uy_v-x_vy_u)\,\dd u\dd v$，系数正是雅可比行列式。原来的办法错在默认$\dd v\dd u=\dd u\dd v$，得到的是$x_uy_v+x_vy_u$，还多出平方项。
+
+    和换元公式还差绝对值：这样得到的是有向面积，对$x=r\sin\theta$、$y=r\cos\theta$给出$-r\,\dd r\dd\theta$，圆盘的面积会算成$-\pi$。积分要的是面积，不是有向面积。
 
 - id: p8
   tier: thinking

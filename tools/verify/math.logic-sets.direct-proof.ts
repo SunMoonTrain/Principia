@@ -4,14 +4,11 @@
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
 
-/** 三个原子命题的全部 8 种真值组合。 */
-const assignments: [boolean, boolean, boolean][] = [];
-for (let i = 0; i < 8; i++) assignments.push([(i & 4) !== 0, (i & 2) !== 0, (i & 1) !== 0]);
-
-type Formula = (p: boolean, a: boolean, b: boolean) => boolean;
-const implies = (x: boolean, y: boolean): boolean => !x || y;
-/** 两个式子在 8 种真值组合下处处同真同假。 */
-const equivalent = (f: Formula, g: Formula): boolean => assignments.every(([p, a, b]) => f(p, a, b) === g(p, a, b));
+/** p2 的密文和猜的词，照题面抄。 */
+const CIPHER = 'XKTBWSGEQM';
+const CRIB = 'WETTER';
+/** 已知的只有一条：每一位的原文和密文不同。 */
+const possible = (plain: string, cipher: string): boolean => plain.length === cipher.length && [...plain].every((ch, i) => ch !== cipher[i]);
 
 /** 整数 m 除以正整数 d 的余数，取 0 ≤ r < d（负数也这样取）。 */
 const mod = (m: bigint, d: bigint): bigint => ((m % d) + d) % d;
@@ -24,10 +21,10 @@ export const verification: Verification = {
       'n = 1 时 2 > 1 成立，不是反例；n = 2、3、4 时 4 ≤ 4、8 ≤ 9、16 ≤ 16，不成立，是反例；n = −1 时 2^n = 1/2 < 1，式子也不成立，' +
       '但 −1 不是正整数，不在命题说的范围里，不算反例（用有理数 1/2 与 1 比较，不用浮点）。另在 n = 1..2000 上扫一遍：不成立的正整数恰好是 2、3、4。',
     p2:
-      '记 P =「a + b 是无理数」，A =「a 是无理数」，B =「b 是无理数」（a、b 是实数，「不是无理数」就是「是有理数」）。原命题是 P ⇒ (A ∨ B)，' +
-      '它的逆否命题是 ¬(A ∨ B) ⇒ ¬P。四个选项译成 (¬A ∨ ¬B) ⇒ ¬P、¬P ⇒ (¬A ∧ ¬B)、(¬A ∧ ¬B) ⇒ ¬P、(A ∨ B) ⇒ P，' +
-      '在 P、A、B 的 8 种真值组合下逐个比：前提和 ¬(A ∨ B) 同真同假、结论和 ¬P 同真同假的只有 C；整体和原命题逻辑等价的也只有 C。' +
-      '（手算另核对 A、B、D 本身是假命题：a = 0、b = √2 否定 A；a = √2、b = −√2 否定 B 和 D。）',
+      '已知的只有「每一位的原文和密文不同」。一句话证得出来，就是凡是满足它的原文都使这句话真。' +
+      '第一种算法：WETTER 放在第 1 到 5 位，逐位和密文比，有一位相同就排除，得第 1、4、5 位排除（撞在第 3 位 T、第 8 位 E、第 5 位 W），第 2、3 位留着。' +
+      '第二种算法：把密文每一位写成「不许是这个字母」的正则式，再拿 WETTER 在各处、其余位填上不撞的字母去匹配，填得出就是可能的。两种要一致。' +
+      'A 用一份含 X 的可能原文推翻，D 用从第 3 位开始的可能原文推翻，E 用一份不全是 L、密文缺 L 的例子推翻。',
     p3:
       '对 n = −10000..10000 逐个算 n² 除以 8 的余数（BigInt，余数取 0..7），收集出现过的值，得 {0, 1, 4}。' +
       '余数只由 n 除以 8 的余数决定（(n + 8k)² = n² + 16kn + 64k²），所以扫一个完整周期就够，扫这么多只是核对。',
@@ -51,20 +48,31 @@ export const verification: Verification = {
     for (let n = 1; n <= 2000; n++) if (!holds(n)) failing.push(n);
     if (failing.join(',') !== '2,3,4') throw new Error(`p1：正整数里的反例应恰为 2、3、4，算得 ${failing.join('、')}`);
 
-    // p2：逆否命题
-    const original: Formula = (p, a, b) => implies(p, a || b);
-    const options2: { premise: Formula; conclusion: Formula }[] = [
-      { premise: (_p, a, b) => !a || !b, conclusion: (p) => !p }, // A：至少一个有理数 ⇒ a+b 有理数
-      { premise: (p) => !p, conclusion: (_p, a, b) => !a && !b }, // B：a+b 有理数 ⇒ 都是有理数
-      { premise: (_p, a, b) => !a && !b, conclusion: (p) => !p }, // C：都是有理数 ⇒ a+b 有理数
-      { premise: (_p, a, b) => a || b, conclusion: (p) => p }, // D：至少一个无理数 ⇒ a+b 无理数
+    // p2：第一种算法，逐位比
+    const starts = [0, 1, 2, 3, 4];
+    const clash = (k: number): boolean => [...CRIB].some((ch, i) => ch === CIPHER[k + i]);
+    const alive = starts.filter((k) => !clash(k));
+    // 第二种算法：造得出一份满足已知条件的原文，就排除不掉
+    const pattern = new RegExp(`^${[...CIPHER].map((ch) => `[^${ch}]`).join('')}$`);
+    const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const place = (k: number): string => {
+      const filled = [...CIPHER].map((ch) => [...LETTERS].find((x) => x !== ch) as string);
+      [...CRIB].forEach((ch, i) => (filled[k + i] = ch));
+      return filled.join('');
+    };
+    const alive2 = starts.filter((k) => pattern.test(place(k)));
+    if (alive.join() !== alive2.join()) throw new Error('p2：两种算法不一致');
+    const withX = `A${place(1).slice(1, 9)}X`; // 原文第 10 位是 X
+    const longCipher = 'ABCDEFGHIJKMNOPQRSTUVWXYZ'; // 25 个字母，只缺 L
+    const longPlain = `B${'L'.repeat(24)}`; // 不全是 L
+    const claims2 = [
+      !(withX.includes('X') && possible(withX, CIPHER)), // A
+      !alive.includes(0), // B：不从第 1 位开始
+      !alive.includes(3), // C：不从第 4 位开始
+      alive.every((k) => k === 1), // D：在的话就从第 2 位开始
+      !(possible(longPlain, longCipher) && !longCipher.includes('L') && /[^L]/.test(longPlain)), // E
     ];
-    const contraPremise: Formula = (_p, a, b) => !(a || b);
-    const contraConclusion: Formula = (p) => !p;
-    const isContrapositive = options2.map((o) => equivalent(o.premise, contraPremise) && equivalent(o.conclusion, contraConclusion));
-    const isEquivalent = options2.map((o) => equivalent((p, a, b) => implies(o.premise(p, a, b), o.conclusion(p, a, b)), original));
-    if (isContrapositive.join() !== isEquivalent.join()) throw new Error('p2：逆否命题与逻辑等价的选项应是同一个');
-    const p2 = isContrapositive.map((x, i) => (x ? i + 1 : 0)).filter((i) => i > 0);
+    const p2 = claims2.flatMap((t, i) => (t ? [i + 1] : []));
 
     // p3：整数的平方除以 8 的余数
     const rem = new Set<number>();
