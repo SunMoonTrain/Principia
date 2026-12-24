@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 320" width="660" height="320" font-size="15" fill="currentColor">
+  <!-- 左：圆半径 90，切线上的箭头长 100，圆上的弧长也是 100（圆心角 1.111 弧度）。
+       右：例 1 的四段弧，1 米画成 130，转弯半径 5 米画成 650；四个转折点由矩阵算出 -->
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--accent, #2563eb)" /></marker>
+    <marker id="go" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" /></marker>
+  </defs>
+
+  <circle cx="120" cy="160" r="90" fill="none" stroke="currentColor" stroke-width="1.5" />
+  <line x1="210" y1="28" x2="210" y2="280" stroke="currentColor" stroke-width="1.2" />
+  <line x1="210" y1="160" x2="210" y2="60" stroke-width="3.5" style="stroke: var(--accent, #2563eb)" marker-end="url(#tip)" />
+  <path d="M210,160 A90,90 0 0 0 159.95,79.35" fill="none" stroke-width="3.5" style="stroke: var(--accent, #2563eb)" />
+  <circle cx="210" cy="160" r="5" />
+  <circle cx="159.95" cy="79.35" r="5" />
+  <text x="222" y="166" font-style="italic">I</text>
+  <text x="222" y="66" font-style="italic">X</text>
+  <text x="142" y="68" font-style="italic" text-anchor="end">e<tspan dy="-6" font-size="11">X</tspan></text>
+  <text x="120" y="165" text-anchor="middle" font-size="14">圆：群</text>
+  <text x="222" y="274" font-size="14">切线：李代数</text>
+
+  <line x1="318" y1="20" x2="318" y2="300" stroke="currentColor" stroke-width="0.6" opacity="0.4" />
+
+  <g fill="none" stroke-width="2.5">
+    <path d="M370,220 A650,650 0 0 0 499.1,207.0" stroke="currentColor" marker-end="url(#go)" />
+    <path d="M499.1,207.0 A650,650 0 0 1 628.3,194.1" stroke="currentColor" />
+    <path d="M628.3,194.1 A650,650 0 0 1 499.1,181.1" style="stroke: var(--accent, #2563eb)" marker-end="url(#tip)" />
+    <path d="M499.1,181.1 A650,650 0 0 0 370,168.2" style="stroke: var(--accent, #2563eb)" />
+  </g>
+  <circle cx="370" cy="220" r="5" />
+  <circle cx="370" cy="168.2" r="5" />
+  <line x1="354" y1="216" x2="354" y2="172" stroke="currentColor" stroke-width="1.5" marker-start="url(#go)" marker-end="url(#go)" />
+  <text x="374" y="199" font-size="14">0.4 米</text>
+  <text x="370" y="244" text-anchor="middle" font-size="14">出发</text>
+  <text x="370" y="156" text-anchor="middle" font-size="14">停下</text>
+  <text x="440" y="236" text-anchor="middle" font-size="14">1</text>
+  <text x="570" y="222" text-anchor="middle" font-size="14">2</text>
+  <text x="570" y="175" text-anchor="middle" font-size="14">3</text>
+  <text x="440" y="164" text-anchor="middle" font-size="14">4</text>
+  <text x="490" y="284" text-anchor="middle" font-size="14">1、2 往前开，3、4 往后倒，每段 1 米</text>
+  <text x="490" y="60" text-anchor="middle" font-size="14">车头一直大致朝右</text>
+</svg>

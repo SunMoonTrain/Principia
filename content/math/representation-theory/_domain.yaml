@@ -166,3 +166,48 @@ glossary:
       矩阵李群里能用群里的道路和单位元连起来的元素全体，是正规子群；$\mathrm O(n)$的单位元分支是$\SO(n)$。
     definedIn: math.representation-theory.matrix-lie-groups
     anchor: def-identity-component
+  - id: math.representation-theory.lie-algebra
+    zh: |
+      李代数
+    en: |
+      Lie algebra
+    brief: |
+      配有括号的实（或复）向量空间，括号双线性，$[x,x]=0$，满足雅可比恒等式。矩阵李群的，由对每个实数$t$都使$e^{tX}$在群里的$X$组成。
+    definedIn: math.representation-theory.lie-algebras
+    anchor: def-lie-algebra
+  - id: math.representation-theory.one-parameter-subgroup
+    zh: |
+      单参数子群
+    en: |
+      one-parameter subgroup
+    brief: |
+      从实数到矩阵李群$G$的连续映射$F$，满足$F(s+t)=F(s)F(t)$；都是$e^{tX}$的样子，$X$在$G$的李代数里。
+    definedIn: math.representation-theory.lie-algebras
+    anchor: def-one-parameter-subgroup
+  - id: math.representation-theory.exponential-map
+    zh: |
+      指数映射
+    en: |
+      exponential map
+    brief: |
+      把矩阵李群的李代数里的$X$送到群里的$e^X$：从单位元朝$X$匀速走一个单位时间。在零矩阵附近是一一对应。
+    definedIn: math.representation-theory.lie-algebras
+    anchor: def-exponential-map
+  - id: math.representation-theory.bch-formula
+    zh: |
+      贝克-坎贝尔-豪斯多夫公式
+    en: |
+      Baker–Campbell–Hausdorff formula
+    brief: |
+      矩阵$X$、$Y$都足够小时，$e^Xe^Y=e^Z$，$Z=X+Y+\frac12[X,Y]+\cdots$，后面的项都由对易子套着对易子组成。
+    definedIn: math.representation-theory.lie-algebras
+    anchor: thm-bch
+  - id: math.representation-theory.lie-algebra-homomorphism
+    zh: |
+      李代数同态
+    en: |
+      Lie algebra homomorphism
+    brief: |
+      两个李代数之间守住括号的线性映射：$\varphi([X,Y])=[\varphi(X),\varphi(Y)]$。
+    definedIn: math.representation-theory.lie-algebras
+    anchor: def-lie-algebra-homomorphism
