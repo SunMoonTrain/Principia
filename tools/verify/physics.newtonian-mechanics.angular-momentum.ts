@@ -1,20 +1,20 @@
 // 独立验算 physics.newtonian-mechanics.angular-momentum 的 p1–p4（简单题、中等题）。
-// 两套算法：一是讲解里的式子（τ = rF sinφ、角动量守恒 r₁v₁ = r₂v₂）；
-// 二是不用这些式子：按分量算叉积；p3 用有心力（平方反比）积分彗星的轨道，从近日点积到远日点（径向速度变号）量速率；
-// p4 用「力乘力臂」，力臂由点到作用线的距离算。选择题用具体例子逐条核对。
+// 两套算法：一是讲解里的式子（τ = rF sinφ、角动量守恒 r₁²ω₁ = r₂²ω₂）；
+// 二是不用这些式子：按分量算叉积；p3 在平方反比的引力下积分轨道，二分近日点的速率，使两头的角速度之比正好是题里的数，
+// 量两头的距离之比；p4 把绳子换成很硬的弹簧，按牛顿第二定律积分缠绕的过程。选择题用具体例子逐条核对。
 // 单独运行：npx tsx tools/verify/physics.newtonian-mechanics.angular-momentum.ts
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { agree, check, chosen, cross, deg, norm, planar, rk4Until, sub, type V3 } from './physics.newtonian-mechanics._nm.ts';
+import { agree, check, chosen, bisectN, cross, deg, keplerHalf, norm, rk4Step, sub, type V3 } from './physics.newtonian-mechanics._nm.ts';
 
 export const verification: Verification = {
   lesson: 'physics.newtonian-mechanics.angular-momentum',
   notes: {
     p1: 'τ = rF sin30°；和叉积核对：r = (0.30, 0, 0)，F = 60(cos30°, sin30°, 0)。',
     p2: '逐条用例子：A 沿过 O 的直线运动的质点 L = 0 却在动（错）；B 过 O 的 5 N 力，力矩为零（错）；C ω = 2 的匀速圆周运动，三个时刻的 L 都是 (0, 0, 2m)（对）；D 同一个力对两个点的力矩 (0, 0, 2)、(0, 0, −4)（错）；E 合力为零的三个力 (1, 2, 0)、(−3, 1, 2)、(2, −3, −2)（不是力偶），对 5 个点的力矩之和都是 (−3, 0, −6)（对）。',
-    p3: 'v₂ = r₁v₁/r₂；和轨道积分核对：取能让远日点正好 30 AU 的 GM（由能量相等算），从近日点以 50 km/s 积分到径向速度变号，量那里的距离和速率。',
-    p4: '|(r − Q) × F|；和「力乘力臂」核对：力臂是 Q 到过 r、沿 z 方向的作用线的距离。',
+    p3: '√(2281/1574)（r²ω 不变）；和轨道积分核对：取 GM = 1、近日点距离 1，二分近日点的速率，使积到远日点时角速度之比是 2281/1574，读出远日点的距离。',
+    p4: '几何推导：钥匙的位置是切点加一段切线，长 l，求导得速度垂直于绳子，速率不变，转动的快慢是 v/l，角动量是 mvl；和积分核对：手指半径 5 mm，绳长 0.50 m，速率 2.0 m/s，绳子当作很硬的弹簧，力沿切线，直角坐标里积分到没缠上的部分剩 0.25 m，读出速率、角动量、转一圈的时间、拉力的力矩。',
   },
   compute() {
     // p1
@@ -42,31 +42,81 @@ export const verification: Verification = {
     const optE = pts.every((O) => norm(sub(torqueSum(O), torqueSum(pts[0]))) < 1e-12);
     const p2 = chosen([optA, optB, optC, optD, optE]);
 
-    // p3（km/s）：长度以 AU、速度以 km/s 为单位，时间单位随之
-    const rp = 0.6;
-    const vp = 50;
-    const ra = 30;
-    const formula3 = (rp * vp) / ra;
-    const GM = (vp * vp - formula3 * formula3) / (2 * (1 / rp - 1 / ra)); // 只用来让轨道的远日点在 30 AU 附近
-    const f3 = planar((_t, x, y) => { const r = Math.hypot(x, y); return [(-GM * x) / r ** 3, (-GM * y) / r ** 3]; });
-    const aph = rk4Until(f3, [rp, 0, 0, vp], 0, 1e-5, 1e8, (_t, s) => -(s[0] * s[2] + s[1] * s[3])); // 径向速度由正变负
-    const rAph = Math.hypot(aph.y[0], aph.y[1]);
-    check(Math.abs(rAph - ra) < 1e-4, 'p3 积分出的远日点在 30 AU');
-    const p3 = agree(Math.hypot(aph.y[2], aph.y[3]), formula3, 'p3 远日点速率', 1e-5);
+    // p3：两头的角速度之比（角秒）
+    const ratio = (38 * 60 + 1) / (26 * 60 + 14);
+    const omegaRatio = (v0: number) => {
+      const e = keplerHalf(1, 1, v0);
+      check(Math.abs(e.vr) < 1e-6, 'p3 转过半圈处是远日点');
+      return v0 / (e.v / e.r);
+    };
+    const v0 = bisectN((v) => omegaRatio(v) - ratio, 1.001, 1.2);
+    const p3 = agree(keplerHalf(1, 1, v0).r, Math.sqrt(ratio), 'p3 距离之比', 1e-7);
 
-    // p4（N·m）
-    const r4: V3 = [3, 0, 0];
-    const Q: V3 = [1, 2, 0];
-    const F4: V3 = [0, 0, 5];
-    const formula4 = norm(cross(sub(r4, Q), F4));
-    const arm = Math.hypot(r4[0] - Q[0], r4[1] - Q[1]); // 作用线沿 z，过 (3, 0)
-    const p4 = agree(5 * arm, formula4, 'p4 力矩', 1e-12);
+    // p4：绳子缠在半径 a 的手指上。绳子当作很硬的弹簧，只拉不推，力沿没缠上的那一段（切线）
+    const a = 0.005;
+    const l0 = 0.5;
+    const speed0 = 2;
+    const mKey = 0.05;
+    const stiff = 2e5;
+    let phi = 0; // 切点的方位角，缠上时增大
+    const rope = (x: number, y: number) => {
+      const free = Math.sqrt(x * x + y * y - a * a);
+      let dir = Math.atan2(y, x) - Math.atan2(free, a); // 钥匙 = a(cosφ, sinφ) + free(−sinφ, cosφ)
+      dir += 2 * Math.PI * Math.round((phi - dir) / (2 * Math.PI));
+      const T = stiff * Math.max(0, free + a * dir - l0);
+      return { free, dir, Fx: T * Math.sin(dir), Fy: -T * Math.cos(dir) };
+    };
+    const rhsKey = (_t: number, s: number[]): number[] => {
+      const { Fx, Fy } = rope(s[0], s[1]);
+      return [s[2], s[3], Fx / mKey, Fy / mKey];
+    };
+    const T0 = (mKey * speed0 ** 2) / l0;
+    let key = [a, l0 + T0 / stiff, -speed0, 0];
+    const read = () => ({
+      speed: Math.hypot(key[2], key[3]),
+      L: mKey * (key[0] * key[3] - key[1] * key[2]),
+      torque: key[0] * rope(key[0], key[1]).Fy - key[1] * rope(key[0], key[1]).Fx,
+    });
+    const h = 5e-5;
+    let t = 0;
+    /** 积到条件成立，返回那一刻的时间。 */
+    const until = (done: () => boolean): number => {
+      while (!done()) {
+        key = rk4Step(rhsKey, t, key, h);
+        phi = rope(key[0], key[1]).dir;
+        t += h;
+      }
+      return t;
+    };
+    const before = read();
+    const lap1 = until(() => phi >= 2 * Math.PI);
+    const tHalf = until(() => rope(key[0], key[1]).free <= l0 / 2);
+    const after = read();
+    const phiHalf = phi;
+    const lap2 = until(() => phi >= phiHalf + 2 * Math.PI) - tHalf;
+    // 几何推导的值：速率不变，角动量 m v l，力矩 −T a = −m v² a / l，转一圈的时间是 φ′ = v/(l − aφ) 的积分
+    agree(after.speed, speed0, 'p4 速率不变', 1e-4);
+    agree(before.L, mKey * speed0 * l0, 'p4 起初的角动量', 1e-4);
+    agree(after.L, (mKey * speed0 * l0) / 2, 'p4 缠掉一半后的角动量', 1e-3);
+    agree(after.torque, (-mKey * speed0 ** 2 * a) / (l0 / 2), 'p4 拉力的力矩', 1e-2);
+    const lap = (l: number) => (2 * Math.PI * (l - Math.PI * a)) / speed0;
+    agree(lap1, lap(l0), 'p4 起初转一圈的时间', 1e-3);
+    agree(lap2, lap(l0 / 2), 'p4 缠掉一半后转一圈的时间', 1e-3);
+    const near = (x: number, y: number, tol: number) => Math.abs(x - y) < tol * y;
+    const p4 = chosen([
+      near(after.speed / before.speed, 2, 0.05),
+      near(after.speed / before.speed, 1, 1e-4),
+      near(lap2 / lap1, 0.25, 0.1),
+      near(after.L / before.L, 1, 0.05),
+      Math.abs(after.torque) > 1e-6 && after.L < 0.99 * before.L,
+    ]);
+    check(near(lap2 / lap1, 0.5, 0.05), 'p4 转一圈的时间约是原来的一半');
 
     return {
       p1: { type: 'number', value: p1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: p3 },
-      p4: { type: 'number', value: p4 },
+      p4: { type: 'choice', value: p4 },
     };
   },
 };

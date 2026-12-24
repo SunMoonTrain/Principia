@@ -2,8 +2,8 @@
 // 算法一（闭式）：熵是状态函数，借一条可逆路径算 ΔS = ∫δQ/T；理想气体 ΔS = nC_{V,m} ln(T2/T1) + nR ln(V2/V1)，
 // 热容 C 不变、体积不变的物体 ΔS = C ln(T2/T1)，温度为 T 的热库吸热 Q 时 ΔS = Q/T。
 // 算法二（不用上面的对数式子）：
-//   p1 沿可逆等温路径把 pdV/T 用复合高斯-勒让德积起来；再换一条路（准静态绝热膨胀用四阶龙格-库塔法积出末温，
-//      然后等容加热回到原温度，积 nC_{V,m}dT/T），两条路、两种气体、三个温度得到同一个数（末态一样，熵变就一样）。
+//   p1 比较三页的总熵：闭式是 C ln(温度的乘积)，另把每块金属从 1 K 起可逆加热到各页的温度，用高斯-勒让德积 C dT/T；
+//      再核对 C → A → B 每一步真办得到：先用可逆机器（温度的乘积不变）把一块推到后一页的最高温，其余两块再靠热传导。
 //   p3 让热量一小份一小份从铜块流到水里，到两边温度相等为止（末温用二分求，不用加权平均的式子），积 δQ(1/T_水 − 1/T_铜)；
 //      再用有限的 N 份热量（N 次有限大小的传热）外推核对；最后拿「先把铜块可逆地降温、再把水可逆地升温」的一串热库核对。
 //   p4 袋里的水同样一小份一小份吸热；水池用热容很大的有限物体代替热库（热容取 1e6、1e7、1e8 J/K），看它的熵变趋于 −Q/T。
@@ -13,7 +13,7 @@
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { agree, bisect, check, chosen, integrate, rk4 } from './physics.newtonian-mechanics._nm.ts';
+import { agree, bisect, check, chosen, integrate } from './physics.newtonian-mechanics._nm.ts';
 
 const R = 6.022_140_76e23 * 1.380_649e-23;
 const LITRE = 1e-3; // m³
@@ -22,17 +22,6 @@ const C0 = 273.15; // 题面：0 ℃ = 273.15 K
 /** 沿可逆等温路径（温度 T）从 V1 到 V2：δQ = p dV（ΔU = 0），熵变 ∫δQ/T，逐点用 p = nRT/V。 */
 function entropyIsothermal(n: number, T: number, V1: number, V2: number): number {
   return integrate((V) => (n * R * T) / V / T, V1, V2, 64);
-}
-
-/**
- * 另一条可逆路径：先准静态绝热膨胀（δQ = 0，nC_{V,m}dT = −p dV，用 RK4 积出温度），再等容加热回到 T（δQ = nC_{V,m}dT）。
- * 两段的 ∫δQ/T 加起来。
- */
-function entropyAdiabaticThenIsochoric(n: number, cvOverR: number, T: number, V1: number, V2: number): number {
-  const rhs = (V: number, y: number[]) => [-(y[0] / cvOverR) / V];
-  const Tcold = rk4(rhs, [T], V1, V2, 20000)[0];
-  check(Tcold < T, '准静态绝热膨胀以后温度降低');
-  return integrate((t) => (n * cvOverR * R) / t, Tcold, T, 64);
 }
 
 /** 热容 Ca、Cb 的两个物体从 Ta > Tb 热接触，流过热量 q 以后两边的温度。 */
@@ -82,20 +71,36 @@ const idealS = (n: number, cvOverR: number, T1: number, V1: number, T2: number, 
 export const verification: Verification = {
   lesson: 'physics.thermal-physics.entropy-increase',
   notes: {
-    p1: 'Q = 0、W = 0，ΔU = 0，温度不变；体积 5 L → 15 L，ΔS = nR ln 3 = 2 × 8.3144626 × 1.0986123 ≈ 18.2688 J/K。第二套：可逆等温路径上积 pdV/T（250、300、450 K 同一个数）；第三套：先准静态绝热膨胀到 15 L（RK4 积末温）再等容加热回去，单原子、双原子都得同一个数。',
+    p1: '三页的温度之和都是 1200 K，能量分不出先后。总熵差 C ln(乘积之比)：C 页 200·500·500 = 5.0e7，A 页 300·300·600 = 5.4e7，B 页 250·400·550 = 5.5e7，熵由小到大是 C、A、B。第二套：每块从 1 K 起数值积 dT/T，次序一样；六种排法里只有 C、A、B 让熵一路不减。第三套：先可逆（乘积不变）再加不可逆传热，构造出 C → A、A → B 都到得了。',
     p2: 'A 反例：1 mol 理想气体和 300 K 热库可逆等温地从 1 L 胀到 2 L，气体 +5.763 J/K、热库 −5.763 J/K，把气体、热库连同举起的重物一起当孤立系统，总熵变为 0，错。B 反例：300 K 的热库吸 600 J，熵增加 2 J/K（用热容 1e5–1e8 J/K 的有限物体逼近，温度升高趋于 0，熵变趋于 2），错。C：理想气体节流，温度不变，p2 < p1，体积由 nRT/p1 变到 nRT/p2，ΔS = nR ln(p1/p2) > 0；取 (p1/p2) = 1.01、1.5、2、10 都为正，且和温度、气体的 C_{V,m} 无关；和外界没有热交换，对。D 反例：可逆等温膨胀，气体的熵增加 nR ln 2，错（不变的是绝热的可逆过程，或系统和外界的总熵）。E：绝热过程熵不减，S_B > S_A，B→A 会使熵减少，不可能；另用随机的绝热过程（向真空膨胀、外压突变、搅拌、准静态压缩膨胀）从 B 出发走 2000 条各 12 步，熵没有一次低于 S_B，对。所以选 C、E。',
     p3: 'C_铜 = 192.5 J/K、C_水 = 8360 J/K，末温 294.95064 K（21.80 ℃），ΔS = 192.5 ln(294.95064/373.15) + 8360 ln(294.95064/293.15) ≈ 5.923 J/K（两项各约 −45.271、+51.193，大半相消：末温取 294.95 K 得 5.904，在 0.5% 的容差里，取 295.0 K 得 7.35）。第二套：末温用二分，热量一小份一小份地流，积 δQ(1/T_水 − 1/T_铜)；第三套：用 N 个热库分别把铜块降温、水升温（N 越大热库的熵变越接近物体的熵变的相反数），核对物体的熵变。',
     p4: 'ΔS_水 = mc ln(363.15/288.15) ≈ +967.0 J/K；Q = mc × 75 = 3.135×10⁵ J，ΔS_池 = −Q/363.15 ≈ −863.3 J/K，和为正（约 +103.7 J/K）。第二套：水一小份一小份吸热积 δQ/T；水池用热容 1e6、1e7、1e8 J/K 的有限物体从 363.15 K 起放热，熵变趋于 −Q/T。',
   },
   compute() {
-    // ---------- p1（J/K）----------
-    const n1 = 2.0;
-    const p1 = n1 * R * Math.log(15 / 5.0);
-    for (const T of [250, 300, 450]) {
-      agree(entropyIsothermal(n1, T, 5.0 * LITRE, 15 * LITRE), p1, `p1 可逆等温路径（${T} K）`, 1e-10);
-      for (const cv of [1.5, 2.5]) {
-        agree(entropyAdiabaticThenIsochoric(n1, cv, T, 5.0 * LITRE, 15 * LITRE), p1, `p1 先绝热再等容（${T} K，C_V,m = ${cv}R）`, 1e-9);
-      }
+    // ---------- p1 ----------
+    const pages: Record<string, [number, number, number]> = { A: [300, 300, 600], B: [250, 400, 550], C: [200, 500, 500] };
+    const names = Object.keys(pages);
+    for (const k of names) check(pages[k][0] + pages[k][1] + pages[k][2] === 1200, 'p1：各页能量相同');
+    const product = (k: string) => pages[k][0] * pages[k][1] * pages[k][2];
+    const entropyOf = (k: string) => pages[k].reduce((s, T) => s + integrate((t) => 1 / t, 1, T, 64), 0);
+    for (const k of names) agree(entropyOf(k), Math.log(product(k)), 'p1：总熵（以 C 为单位）', 1e-8);
+    const orders = names.flatMap((a) => names.filter((b) => b !== a).map((b) => [a, b, names.find((c) => c !== a && c !== b)!]));
+    const possible = orders.filter((o) => entropyOf(o[0]) <= entropyOf(o[1]) && entropyOf(o[1]) <= entropyOf(o[2]));
+    check(possible.length === 1, 'p1：只有一种次序让熵不减');
+    const p1 = [...names].sort((a, b) => product(a) - product(b));
+    check(p1.join() === possible[0].join(), 'p1：两种办法的次序一样');
+    // 到得了：能量相同、熵更大时，先让末页的热逆着算——从前一页出发，靠可逆机器把最热的一块推到末页的最高温，其余两块的乘积只能更小或相等
+    for (let i = 0; i < 2; i++) {
+      const from = pages[p1[i]];
+      const to = pages[p1[i + 1]];
+      const top = Math.max(...to);
+      const rest = 1200 - top;
+      const prod = (from[0] * from[1] * from[2]) / top; // 全程可逆时其余两块温度的乘积
+      const disc = rest * rest - 4 * prod;
+      check(disc >= 0, 'p1：可逆机器能把一块推到末页的最高温');
+      const spread = Math.sqrt(disc);
+      const others = to.filter((_t, j) => j !== to.indexOf(top));
+      check(spread >= Math.abs(others[0] - others[1]) - 1e-9, 'p1：其余两块再靠热传导就到末页的温度');
     }
 
     // ---------- p2 ----------
@@ -220,7 +225,7 @@ export const verification: Verification = {
     check(water + pool > 0, 'p4 总熵增加');
 
     return {
-      p1: { type: 'number', value: p1 },
+      p1: { type: 'sequence', value: p1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: p3 },
       p4: { type: 'tuple', value: [water, pool] },

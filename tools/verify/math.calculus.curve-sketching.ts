@@ -3,29 +3,25 @@
 // 单独运行：npx tsx tools/verify/math.calculus.curve-sketching.ts
 import { fileURLToPath } from 'node:url';
 import { rootsOf, runVerification, type Verification } from './lib.ts';
-import { atInfinity, derivativeAt, extremumKind, oneSided, roundTo, sideIs } from './math.calculus._calc.ts';
+import { atInfinity, derivativeAt, extremumKind, integrate, oneSided, roundTo, sideIs } from './math.calculus._calc.ts';
 import { Jet } from './math.calculus._jet.ts';
-
-function finite(s: ReturnType<typeof oneSided>, name: string): number {
-  if (s.kind !== 'finite') throw new Error(`${name}：极限不是有限数`);
-  return s.value;
-}
 
 export const verification: Verification = {
   lesson: 'math.calculus.curve-sketching',
   notes: {
-    p1: 'k = lim f(x)/x、b = lim (f(x) − kx)，在 x → +∞ 和 x → −∞ 两个方向都数值求一遍，两边一致才取（不做多项式除法）。',
+    p1: '在 t = 40、50 处取两个点（e^{−0.8t} 已小于 10⁻¹³），过它们作直线，求它和 t 轴的交点；再算「全速 12 米每秒，起跑以来少跑的路程」∫₀^∞(12 − s′)dt 除以 12，s′ 用差商求，两者一致才取。还核对 s(0) = 0、s′(0) = 0。',
     p2: '用 Jet 算 e^{−x²} 的二阶导数，在 [−5, 5] 上求根，并确认每个根两侧二阶导数变号。',
     p3: 'A：x → ±1 时单侧极限都是无穷，且分母只在 ±1 为零；B：x → ±∞ 的极限数值求出是 1；C：用邻域取样判断 0 处是极大还是极小（得到的是极小，C 错）；D：f(±2) = 0，且 [−10, 10] 上 f 的零点只有这两个。',
     p4: '数值导数在 [0.1, 10] 上求根（x < 0 时 f′ = 1 − 8/x³ > 0，没有驻点），用邻域取样确认是极小值点，取函数值；题目里「写出渐近线」不判分。',
   },
   compute() {
-    const f1 = (x: number) => (2 * x * x + 3 * x) / (x + 1);
-    const ks = [1, -1].map((s) => finite(atInfinity((x) => f1(x) / x, s as 1 | -1), 'p1 k'));
-    const k = roundTo(ks[0], 9);
-    if (Math.abs(ks[1] - k) > 1e-6) throw new Error('p1：两个方向的 k 不同');
-    const bs = [1, -1].map((s) => finite(atInfinity((x) => f1(x) - k * x, s as 1 | -1), 'p1 b'));
-    if (Math.abs(bs[0] - bs[1]) > 1e-6) throw new Error('p1：两个方向的 b 不同');
+    const s = (t: number) => 12 * t - 15 * (1 - Math.exp(-0.8 * t));
+    const speed = (t: number) => (s(t + 1e-5) - s(t - 1e-5)) / 2e-5;
+    if (Math.abs(s(0)) > 1e-12 || Math.abs(speed(0)) > 1e-6) throw new Error('p1：不是从静止起跑');
+    const k = (s(50) - s(40)) / 10;
+    const p1 = 40 - s(40) / k;
+    const lost = integrate((t) => 12 - speed(t), 0, 40) / 12;
+    if (Math.abs(p1 - lost) > 1e-5) throw new Error(`p1：由直线得 ${p1}，由少跑的路程得 ${lost}`);
 
     const g2 = (x0: number) => Jet.variable(x0, 2).mul(Jet.variable(x0, 2)).neg().exp().derivative(2);
     const r2 = rootsOf(g2, -5, 5, 2001);
@@ -46,7 +42,7 @@ export const verification: Verification = {
     if (mins.length !== 1) throw new Error('p4：极小值点不是恰好一个');
 
     return {
-      p1: { type: 'tuple', value: [k, bs[0]] },
+      p1: { type: 'number', value: p1 },
       p2: { type: 'set', value: r2 },
       p3: { type: 'choice', value: p3 },
       p4: { type: 'number', value: f4(mins[0]) },

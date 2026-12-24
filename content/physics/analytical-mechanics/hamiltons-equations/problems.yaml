@@ -1,74 +1,97 @@
 - id: p1
   tier: easy
   statement: |
-    质量${m=2\,\mathrm{kg}}$的质点做一维运动，${L=\frac12m\dot x^2-V(x)}$。势能是${V(x)=3x^2}$，势能以焦耳为单位，位置以米为单位。
+    1906 年，普朗克（Max Planck）给相对论里不受力的质点写出:term[拉格朗日量]{id="physics.analytical-mechanics.lagrangian"}
 
-    某一时刻${x=1\,\mathrm{m}}$，动量${p=4\,\mathrm{kg\cdot m/s}}$。求此刻的:term[哈密顿量]{id="physics.analytical-mechanics.hamiltonian"}$H$。
+    $$
+    L=-mc^2\sqrt{1-\frac{\dot x^2}{c^2}} .
+    $$
+
+    $c$是光速，${|\dot x|<c}$。有一个这样的质点，动量是${p=\frac34mc}$。它的:term[哈密顿量]{id="physics.analytical-mechanics.hamiltonian"}$H$是$mc^2$的多少倍？
+
+    静止时${H=mc^2}$，运动时比它多出来的部分，就是动能。牛顿的公式说，动量是$p$的质点，动能是$\frac{p^2}{2m}$。同样是${p=\frac34mc}$，相对论的动能是牛顿的多少倍？先猜它比 1 大，还是比 1 小。
+
+    依次填两个倍数，第二个保留三位有效数字。
   answer:
-    type: number
-    value: 7
-    unit: |
-      $\mathrm{J}$
+    type: tuple
+    value: [5/4, 8/9]
+  tolerance: { abs: 0.005 }
   hints:
     - |
-      先写出$H(x,p)$。由${p=\frac{\partial L}{\partial\dot x}}$解出$\dot x$，代进${H=p\dot x-L}$。
+      先求${p=\frac{\partial L}{\partial\dot x}}$，再由${p=\frac34mc}$解出$\dot x$。
     - |
-      ${p=m\dot x}$，所以${\dot x=\frac{p}{m}}$，${H=\frac{p^2}{2m}+3x^2}$。
-    - |
-      代入数值：
+      动量是
 
       $$
-      H=\frac{4^2}{2\times2}+3\times1^2=4+3=7\,\mathrm{J} .
+      p=\frac{m\dot x}{\sqrt{1-\dot x^2/c^2}} .
       $$
 
-      填 7。也可以先求出速度${\dot x=2\,\mathrm{m/s}}$，再算${p\dot x-L=8-(4-3)=7\,\mathrm{J}}$。
+      它等于$\frac34mc$时，两边平方，得${\dot x=\frac35c}$。再算${H=p\dot x-L}$。
+    - |
+      ${\dot x=\frac35c}$时，根号等于$\frac45$，所以
+
+      $$
+      H=p\dot x-L=\frac34\cdot\frac35\,mc^2+\frac45\,mc^2=\frac54\,mc^2 .
+      $$
+
+      相对论的动能是${H-mc^2=\frac14mc^2}$。牛顿的是${\frac{p^2}{2m}=\frac9{32}mc^2}$。
+
+      两者之比是${\frac14\cdot\frac{32}9=\frac89\approx0.889}$。依次填 1.25、0.889。
   solution: |
-    ${H=\frac{p^2}{2m}+3x^2=4+3=7\,\mathrm{J}}$。
+    由$p$解出${\dot x=\frac35c}$，${H=p\dot x-L=\frac54mc^2}$。动能是$\frac14mc^2$，牛顿的是$\frac9{32}mc^2$，之比是${\frac89\approx0.889}$。
 
-    位置不显含时间，势能只依赖位置，所以这里$H$就是机械能。
+    常听说速度一大，相对论的动能就比牛顿的多。那是拿同样的速度来比：速度是$\frac35c$时，牛顿的$\frac12m\dot x^2$只有$0.18\,mc^2$。
+
+    换成同样的动量来比，相对论的反而少。道理在正则方程${\dot x=\frac{\partial H}{\partial p}}$里。动量一点点加上去，$H$增长的快慢就是速度，而相对论里的速度总落在$\frac pm$后面。所以说谁多谁少，要先说清楚哪个量相同。
 
 - id: p2
   tier: easy
   statement: |
-    下面哪些:term[拉格朗日量]{id="physics.analytical-mechanics.lagrangian"}能由${p=\frac{\partial L}{\partial\dot q}}$唯一地解出$\dot q$，从而能做勒让德变换得到:term[哈密顿量]{id="physics.analytical-mechanics.hamiltonian"}？
+    有些东西不是小球，也能当作直线上的质点来算。只要给出:term[哈密顿量]{id="physics.analytical-mechanics.hamiltonian"}$H(p)$，位置$x$和动量$p$就照正则方程变。
+
+    现在用恒定的力${F>0}$一直朝右推，总的哈密顿量是${H(p)-Fx}$。开始时$p$是一个很小的正数，都在往右走。
+
+    一直推下去，哪几个会有一段时间反而往左跑？$H(p)$的式子里除了$p$，别的字母都是正的常数。怎样去推它们，只是设想。
   answer:
     type: choice
     multiple: true
     options:
       - |
-        ${L=\frac12m\dot q^2-V(q)}$
+        普通的小球，${H=\frac{p^2}{2m}}$
       - |
-        ${L=q\dot q-\frac12q^2}$
+        深水面上的一小串波，${H=k\sqrt p}$
       - |
-        ${L=\frac12\dot q^2+q\dot q}$
+        完美晶体里的一个电子，${H=W(1-\cos bp)}$
       - |
-        ${L=\dot q\cos q}$
-    value: [1, 3]
+        石墨烯（graphene）里的一个电子，${H=up}$
+      - |
+        液氦里的一种激发，朗道（Lev Landau）1947 年猜出它的$H$：$p$从零增大时，$H$先升，后降，再升
+    value: [3, 5]
   hints:
     - |
-      分别算出${p=\frac{\partial L}{\partial\dot q}}$，看它含不含$\dot q$，能不能反解。
+      两个正则方程各说一件事。推力让$p$怎样变？$p$变了，速度怎样变？
     - |
-      四个动量依次是
+      对总的哈密顿量求偏导数，
 
       $$
-      m\dot q,\qquad q,\qquad \dot q+q,\qquad \cos q .
+      \dot p=F,\qquad \dot x=\frac{\partial H}{\partial p} .
       $$
+
+      $p$匀速增大。往哪边跑，看的是$H$随$p$上升还是下降，不是$p$的正负。
     - |
-      A、C 的$p$里含$\dot q$，而且是一次式。解出来分别是${\dot q=\frac{p}{m}}$和${\dot q=p-q}$。
+      A、B、D 的$H$都随$p$一直上升，所以速度总朝右。A 的速度是$\frac pm$，越推越快。B 的是$\frac k{2\sqrt p}$，越推越慢，却不掉头。D 的一直是$u$，推了也不变快。
 
-      B、D 的$L$对速度是一次的，$p$里根本没有速度。给定$p$解不出$\dot q$，勒让德变换做不了。
+      C 的速度是$Wb\sin bp$。$p$增大到超过$\frac\pi b$，它就变成负的，电子往左跑。
 
-      所以选 A、C。
+      E 的$H$有一段随$p$下降，在那一段里速度朝左。所以选 C、E。
   solution: |
-    选 A、C。
+    选 C、E。推力只管动量，${\dot p=F}$。速度是$H$对$p$的斜率，斜率变成负的，就掉头往左跑。
 
-    A 对：${p=m\dot q}$，${\dot q=\frac pm}$。
+    C 的速度是$Wb\sin bp$，正负来回换。所以恒定的力推晶体里的电子，它不会越跑越远，只在一小段里来回摆。这叫布洛赫振荡，1993 年有人在人造的晶体里看到了，见[能带中的电子与有效质量](lesson:physics.quantum-mechanics.bloch-electrons)。
 
-    B 错：${p=q}$，里面没有$\dot q$，解不出速度。
+    E 的曲线后来用中子量了出来，真的有下降的一段。在那一段里，它的动量朝右，自己却往左跑。
 
-    C 对：${p=\dot q+q}$，${\dot q=p-q}$，得到${H=\frac12(p-q)^2}$。
-
-    D 错：${p=\cos q}$，同样没有$\dot q$。
+    A 是我们最熟的情形，力、动量、速度都朝一个方向。那是因为${\frac{p^2}{2m}}$的斜率恰好和$p$同号，换一个$H$就不一定。
 
 - id: p3
   tier: medium
@@ -182,81 +205,96 @@
 - id: p5
   tier: hard
   statement: |
-    平面上有一个不受力的质点，质量是$m$。坐标轴以角速度${\omega>0}$绕原点逆时针匀速转动，用这组坐标$(x',y')$作:term[广义坐标]{id="physics.analytical-mechanics.generalized-coordinates"}，
+    1846 年，韦伯（Wilhelm Weber）提出一条电的定律：两个电荷之间的力，除了看距离，还看它们相对跑多快。亥姆霍兹（Hermann von Helmholtz）反对说，照这条定律，两个电荷起初速度有限，还没有碰上，速度就能变成无穷大。
+
+    取两个同号电荷，一个很重，停在原点不动。另一个质量是$m$，只在它右边沿一条直线运动，离它$r$。韦伯的定律可以由下面的:term[拉格朗日量]{id="physics.analytical-mechanics.lagrangian"}得到，
 
     $$
-    L=\frac12m\bigl[(\dot x'-\omega y')^2+(\dot y'+\omega x')^2\bigr] .
+    L=\frac12m\dot r^2-\frac{mc^2r_0}r\Bigl(1+\frac{\dot r^2}{2c^2}\Bigr) .
     $$
 
-    （1）求:term[广义动量]{id="physics.analytical-mechanics.generalized-momentum"}$p_{x'}$、$p_{y'}$，说明它们是惯性系里的动量在转动坐标轴上的分量。
+    $c$是光速，$r_0$是由电荷和质量定出的一个正的长度。动的是电子，不动的那个电荷和它一样多时，$r_0$约是$2.8\times10^{-15}\,\mathrm m$。
 
-    （2）证明:term[哈密顿量]{id="physics.analytical-mechanics.hamiltonian"}是
+    （1）求:term[广义动量]{id="physics.analytical-mechanics.generalized-momentum"}$p$和:term[哈密顿量]{id="physics.analytical-mechanics.hamiltonian"}$H(r,p)$。$r$等于多少时，由$p$解不出$\dot r$？
+
+    （2）由:term[正则方程]{id="physics.analytical-mechanics.hamiltons-equations"}证明
 
     $$
-    H=\frac{p_{x'}^2+p_{y'}^2}{2m}-\omega\,(x'p_{y'}-y'p_{x'}) .
+    \ddot r=\frac{r_0\bigl(c^2-\frac12\dot r^2\bigr)}{r(r-r_0)} .
     $$
 
-    （3）写出:term[正则方程]{id="physics.analytical-mechanics.hamiltons-equations"}，并解释$\dot p_{x'}$、$\dot p_{y'}$的那两个方程在说什么。
+    把动的那个电荷在${r<r_0}$的地方轻轻放开，它会往哪边走？
+
+    （3）让它从很远处以速度$u$朝原点射过来。$u$多大时，亥姆霍兹说的事真的会发生？$u$小一些时，它又怎样走？
+
+    （4）韦伯回答说，亥姆霍兹的例子里，电荷起初就跑得比光还快。谁说得对？
   hints:
     - |
-      把$(\dot x'-\omega y',\ \dot y'+\omega x')$转过$\omega t$角，就得到惯性系里的速度$(\dot x,\dot y)$。所以$L$就是惯性系里的动能。先求动量，再把速度反解出来。
+      （1）把$L$里含$\dot r^2$的两项并在一起。
+
+      （2）先写$\dot p$，再对${p=\frac{\partial L}{\partial\dot r}}$求一次时间的导数，两边一比。
+
+      （3）$H$不显含时间，它守恒。（4）看你在（3）里得到的$u$。
     - |
-      （1）${p_{x'}=m(\dot x'-\omega y')}$，${p_{y'}=m(\dot y'+\omega x')}$。
+      （1）${L=\frac12m\bigl(1-\frac{r_0}r\bigr)\dot r^2-\frac{mc^2r_0}r}$。$\dot r^2$前面的系数什么时候是零？
 
-      （2）反解得${\dot x'=\frac{p_{x'}}{m}+\omega y'}$和${\dot y'=\frac{p_{y'}}{m}-\omega x'}$，并且${L=\frac{p_{x'}^2+p_{y'}^2}{2m}}$。
+      （2）${\frac{\partial H}{\partial r}}$是保持$p$不变求的。求完以后，再把$p$换回$\dot r$。
+
+      （3）很远处${H=\frac12mu^2}$。由守恒解出$\dot r^2$，看分子、分母各在哪里变成零。
+
+      （4）把（3）的界限和$c$比一比。
     - |
-      （1）对速度求偏导数，
+      （1）记${s(r)=1-\frac{r_0}r}$，则${L=\frac12ms\dot r^2-\frac{mc^2r_0}r}$。所以${p=ms\dot r}$，${\dot r=\frac p{ms}}$，
 
       $$
-      p_{x'}=m(\dot x'-\omega y'),\qquad p_{y'}=m(\dot y'+\omega x') .
+      H=p\dot r-L=\frac{p^2}{2m\bigl(1-\frac{r_0}r\bigr)}+\frac{mc^2r_0}r .
       $$
 
-      位置的换算是${x=x'\cos\omega t-y'\sin\omega t}$和${y=x'\sin\omega t+y'\cos\omega t}$。求导以后整理，得
+      ${r=r_0}$时${s=0}$。这时不管速度多大，$p$都是零，解不出$\dot r$。那里没有哈密顿量，下面的式子都避开这一点。
+
+      （2）${s'=\frac{r_0}{r^2}}$。正则方程的第二个是
 
       $$
-      \begin{aligned}
-      m\dot x&=p_{x'}\cos\omega t-p_{y'}\sin\omega t,\\
-      m\dot y&=p_{x'}\sin\omega t+p_{y'}\cos\omega t .
-      \end{aligned}
+      \dot p=-\frac{\partial H}{\partial r}=\frac{p^2s'}{2ms^2}+mc^2s'=ms'\Bigl(\frac12\dot r^2+c^2\Bigr) .
       $$
 
-      这和位置的换算一个样子。所以$(p_{x'},p_{y'})$就是惯性系里的动量$m(\dot x,\dot y)$，只是沿转动的坐标轴来量它的分量。
+      第一个就是${p=ms\dot r}$。对时间求导，${\dot p=ms\ddot r+ms'\dot r^2}$。两式相等，得${s\ddot r=s'\bigl(c^2-\frac12\dot r^2\bigr)}$。代进$s$、$s'$，就是要证的式子。
 
-      （2）反解得${\dot x'=\frac{p_{x'}}{m}+\omega y'}$，${\dot y'=\frac{p_{y'}}{m}-\omega x'}$。代进$L$，得${L=\frac{p_{x'}^2+p_{y'}^2}{2m}}$。于是
+      轻轻放开时$\dot r$是零，${\ddot r=\frac{r_0c^2}{r(r-r_0)}}$。${r>r_0}$时它是正的，同号电荷互相推开，和平常一样。${r<r_0}$时它是负的，电荷朝原点走，同号的反而靠拢。
 
-      $$
-      \begin{aligned}
-      H&=p_{x'}\dot x'+p_{y'}\dot y'-L\\
-      &=\frac{p_{x'}^2+p_{y'}^2}{m}+\omega(y'p_{x'}-x'p_{y'})-\frac{p_{x'}^2+p_{y'}^2}{2m}\\
-      &=\frac{p_{x'}^2+p_{y'}^2}{2m}-\omega\,(x'p_{y'}-y'p_{x'}).
-      \end{aligned}
-      $$
+      毛病在$ms$，它占着质量的位置，在${r<r_0}$处却是负的。往外推，它偏往里走。
 
-      （3）前两个正则方程就是上面的反解：
+      （3）$H$不显含时间，所以守恒。很远处${r\to\infty}$，${H=\frac12mu^2}$。于是
 
       $$
-      \dot x'=\frac{\partial H}{\partial p_{x'}}=\frac{p_{x'}}{m}+\omega y',\qquad \dot y'=\frac{\partial H}{\partial p_{y'}}=\frac{p_{y'}}{m}-\omega x' .
+      \frac12m\Bigl(1-\frac{r_0}r\Bigr)\dot r^2+\frac{mc^2r_0}r=\frac12mu^2 ,
       $$
 
-      后两个是
+      解出
 
       $$
-      \dot p_{x'}=-\frac{\partial H}{\partial x'}=\omega p_{y'},\qquad \dot p_{y'}=-\frac{\partial H}{\partial y'}=-\omega p_{x'} .
+      \dot r^2=\frac{u^2r-2c^2r_0}{r-r_0} .
       $$
 
-      它们说，矢量$(p_{x'},p_{y'})$的长度不变，以角速度$\omega$顺时针转。
+      - ${u<\sqrt2\,c}$时，走到${r=\frac{2c^2}{u^2}r_0}$，分子先变成零。这里比$r_0$远，电荷在这里停下，再被推回去。
+      - ${u=\sqrt2\,c}$时，分子正好是分母的$2c^2$倍。电荷以${\sqrt2\,c}$的速度一直匀速走到$r_0$跟前。
+      - ${u>\sqrt2\,c}$时，电荷一路走近$r_0$，分子趋于${(u^2-2c^2)r_0>0}$，分母趋于零。所以$\dot r^2$没有上限。
 
-      道理很简单。质点不受力，惯性系里的动量不变。坐标轴却在逆时针转。从转动的轴上看，这个不变的矢量就反着转。
+      所以${u>\sqrt2\,c}$时，亥姆霍兹说的事会发生：能量一直是有限的$\frac12mu^2$，速度却变成无穷大。能量没有凭空多出来，$H$始终守恒。速度能这样涨，是因为占着质量位置的$ms$趋于零。
 
-      再看$H$的意思。第一项是惯性系里的动能$E$。$x'p_{y'}-y'p_{x'}$是对原点的角动量$L_z$，它在哪一组轴上算都一样。所以${H=E-\omega L_z}$。
+      （4）两个人的话都对，说的不是一件事。亥姆霍兹说的运动，照这条定律确实会有。韦伯说得也对，它要求${u>\sqrt2\,c}$，起初就比光快，自然界里没有这样的电荷。
 
-      两者都守恒，$H$也守恒。可是它不是机械能，因为用转动的坐标写，质点的位置显含时间。
+      $\sqrt2\,c$这条界限不是碰巧。韦伯后来写这条定律，里面用的常数正好就是它。1856 年，他和科尔劳施（Rudolf Kohlrausch）公布了用莱顿瓶和磁针量到的数，是每秒约 43.9 万千米，见[场的拉格朗日表述](lesson:physics.analytical-mechanics.field-lagrangian)第 1 题。
+
+      可是这只挡住了从远处射来的电荷。（2）里那种本来就在$r_0$以内的，慢慢走也会露出毛病。当时谁也做不了这么近的实验，这场争论没法由实验来判。后来物理学家不再用这条定律，改用麦克斯韦的电磁场。
   reference: |
-    （1）$p_{x'}=m(\dot x'-\omega y')$，$p_{y'}=m(\dot y'+\omega x')$，是惯性系动量$m(\dot x,\dot y)$在转动轴上的分量。
+    （1）记$s=1-\frac{r_0}r$。$p=ms\dot r$，$H=\frac{p^2}{2ms}+\frac{mc^2r_0}r$。$r=r_0$时$s=0$，解不出$\dot r$。
 
-    （2）反解$\dot x'=\frac{p_{x'}}{m}+\omega y'$，$\dot y'=\frac{p_{y'}}{m}-\omega x'$，$L=\frac{p^2}{2m}$，得$H=\frac{p_{x'}^2+p_{y'}^2}{2m}-\omega(x'p_{y'}-y'p_{x'})=E-\omega L_z$。
+    （2）$\dot p=ms'(\frac12\dot r^2+c^2)$，又$\dot p=ms\ddot r+ms'\dot r^2$，$s'=\frac{r_0}{r^2}$，相减即得。$r<r_0$处从静止放开，$\ddot r<0$，朝原点走，同号电荷靠拢（等效质量$ms$为负）。
 
-    （3）前两个方程是反解式。$\dot p_{x'}=\omega p_{y'}$，$\dot p_{y'}=-\omega p_{x'}$，即$(p_{x'},p_{y'})$以$\omega$顺时针转。惯性系中动量不变，坐标轴逆时针转。$H$守恒但不是机械能。
+    （3）$H=\frac12mu^2$守恒，$\dot r^2=\frac{u^2r-2c^2r_0}{r-r_0}$。$u<\sqrt2c$时在$r=\frac{2c^2}{u^2}r_0>r_0$处折回。$u=\sqrt2c$时匀速。$u>\sqrt2c$时$r\to r_0$，$|\dot r|\to\infty$，而$H$有限、守恒。
+
+    （4）亥姆霍兹说的运动照定律确实有，韦伯说它要$u>\sqrt2c>c$也对。能说出两边各对在哪里就算对；再指出$r<r_0$里慢速时也有反常更好。
 
 - id: p6
   tier: hard

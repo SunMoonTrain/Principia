@@ -4,7 +4,8 @@
 //       看净效果是不是「单一热库的热全部变成功」（开尔文表述）或「热量从冷的热库到热的热库、此外什么都不变」（克劳修斯表述）；
 //   二、不管怎么组合，直接算熵的账：循环工作的机器 ΣQᵢ/Tᵢ > 0 就违反第二定律（热库换几组温度、核对结论不变），
 //       一般的过程算总熵变，> 0 是不可逆，= 0 是可逆，< 0 违反第二定律。
-// 数值题（p3、p4）把热库的账一步步记下来，再拿效率、制冷系数正好等于题给值的理想气体卡诺循环真的走一遍（龙格-库塔积分绝热段），
+// p3（水结冰举重物的机器）用能量的账加开尔文表述逐项判，再用水、冰的 g(T, p) 直接算受压时的凝固温度核对方向和大小。
+// 数值题 p4 把热库的账一步步记下来，再拿制冷系数正好等于题给值的理想气体卡诺循环真的走一遍（龙格-库塔积分绝热段），
 // 放大到题给的功核对。
 // 单独运行：npx tsx tools/verify/physics.thermal-physics.second-law.ts
 
@@ -116,7 +117,7 @@ export const verification: Verification = {
   notes: {
     p1: 'A 净吸 200 J 全变成功（第一定律成立），ΣQ/T = 200/T > 0，开尔文表述直接违反：选。B 不吸热却做功 50 J，第一定律就不成立：不选。C 红热的铁（1 kg、450 J/(kg·K)、1100 K）放进 10 kg、293 K 的水：算出末温，能量守恒，总熵变 > 0，是自发过程：不选。D（第 1 轮修订换的）0.25 kg 温水（20、30、40、60 ℃）里 1%、5%、10%、20% 自己结成 0 ℃ 的冰，放出的热全给其余的水：由能量守恒定出其余的水的末温（都比原来高，10% 以内到不了 100 ℃），总熵变都 < 0（例如 40 ℃、10%：其余的水升到约 53 ℃，冰那一份熵变约 −44.9 J/K，其余的水约 +39.2 J/K），违反克劳修斯表述，能量守恒：选。E 1000 + 200 = 1200 第一定律成立；从高温热库往低温热库导 200 J（允许的自发过程），低温热库复原，净效果是高温热库放 1200 J 全变成功，违反开尔文表述；ΣQ/T = 1000/T_H + 200/T_L > 0：选。',
     p2: 'A 等温来回压缩膨胀（1 mol、300 K、压强升到 3 倍再降回）、外压分 N 级，一来一回外界净付出的功在 N = 10、100、1000、10000 时约 301、30.1、3.01、0.301 J，按 1/N 缩小，外推到 N → ∞ 是 0：可逆，不选。B 单摆（阻尼率 0.2 s⁻¹）积 120 s 几乎停下，机械能的减少等于耗散的能量，全部成了 293 K 的周围的内能，总熵变 E/T > 0：选。C 热水（0.25 kg，4186 J/(kg·K)，353 K→293 K）和房间：多慢都隔着有限温差，总熵变 C(x − 1 − ln x) > 0（x = 353/293），和快慢无关：选。D 单原子理想气体绝热压缩、膨胀一个来回，外压分 N 级，温度比原来高出 8.81、0.870、0.0869、0.00869 K，按 1/N 缩小，外推是 0：可逆，不选。E 墨水滴散开（墨水分子稀薄，当作分子从 V₁ 自由膨胀到 V₂）：要收回去至少要付 nRT ln(V₂/V₁) 的等温功，这份功变成热留在周围，总熵变 nR ln(V₂/V₁) > 0：选。',
-    p3: '乙每个循环 Q_H = W/η = 450/0.30 = 1500 J，Q_L = Q_H − W = 1050 J；甲送回 x，使低温热库每个循环净变化 1050 − x = 0，二分求出 x = 1050 J；合起来高温热库净放出 1500 − x = 450 J（低温热库复原，功 450 J）；再拿 η = 0.30 的卡诺循环（T_H = 500 K、T_L = 350 K，两种气体）真的走一遍，按 W = 450 J 放大核对 Q_H、Q_L。',
+    p3: '1 kg 水、重物相当于加压 Δp：结冰时举重物做功 Δp·ΔV（ΔV = 1/916.7 − 1/999.8 m³）。两步都在 0 ℃ 进行时，一圈 ΔU = 0，池子净放热 = Δp·ΔV > 0，第一定律成立（A 错、B 对），ΣQ/T > 0；大气压下冰、水的转变温度就是 T0，第二步办得到（C 错）。压着重物时凝固温度设为 T_f，热库只有 T0 = 273.15 K：T_f ≥ T0 时机器转得起来，违反开尔文表述，所以 T_f < T0（D 对）。把 ΔV 变号（凝固时缩小），循环改成「压着熔化、卸下凝固」，同理 T_f > T0（E 错）。第二套：水、冰的 g 在 (T0, p0) 相等，∂g/∂T = −s、∂g/∂p = v，对 T 二分 g_冰(T, p0 + Δp) = g_水(T, p0 + Δp)，ΔV > 0 时 T_f 降低，每个大气压约 0.0075 K，正是汤姆孙的数；ΔV < 0 时升高。',
     p4: '丙给的功 |W| = 500 J，制冷机 Q_L = 3.2 × 500 = 1600 J，放进高温热库 Q_H = Q_L + |W| = 2100 J；高温热库净得到 2100 − 500 = 1600 J（低温热库净放出 1600 J）；再拿制冷系数为 3.2 的卡诺制冷机（T_L = 256 K、T_H = 336 K，T_L/(T_H − T_L) = 3.2）把卡诺循环倒着走，按 |W| = 500 J 放大核对。',
   },
   compute() {
@@ -216,25 +217,44 @@ export const verification: Verification = {
     const irrE = wMin > 0;
     const p2 = chosen([irrA, irrB, irrC, irrD, irrE]);
 
-    // ---------- p3（J）----------
-    const eta3 = 0.3;
-    const W3 = 450;
-    const QH3 = W3 / eta3;
-    const QL3 = QH3 - W3;
-    // 甲送回 x：低温热库每个循环净变化 QL3 − x；用二分求 x
-    const sent = bisect((xx) => QL3 - xx, 0, 1e5);
-    const netHot = QH3 - sent;
-    agree(sent, QL3, 'p3：甲送回的热', 1e-9);
-    agree(netHot, W3, 'p3：低温热库复原后高温热库净放出的热等于功', 1e-9);
-    for (const [cv, VA, VB, n] of [
-      [1.5, 1e-3, 2e-3, 1],
-      [2.5, 5e-3, 1.1e-2, 0.3],
-    ]) {
-      const c = carnotCycle(n, cv, 500, 350, VA, VB); // 效率 1 − 350/500 = 0.30
-      const s = W3 / c.W;
-      agree(c.QH * s, QH3, 'p3：卡诺循环放大后的 Q_H', 1e-6);
-      agree(c.QL * s, QL3, 'p3：卡诺循环放大后的 Q_L', 1e-6);
-    }
+    // ---------- p3 ----------
+    const p3 = (() => {
+      const Tfreeze = 273.15;
+      const Lf = 3.34e5; // J/kg
+      const atm = 101_325;
+      const dVice = 1 / 916.7 - 1 / 999.8; // 每千克水结冰时胀大的体积
+      // 第一套：假设两步都在 T0 进行。凝固（受压）放热 Q1，熔化（大气压下）吸热 Lf，由各步的第一定律给出 Q1
+      const cycleAt = (dp: number, dV: number) => {
+        const dUmelt = Lf - atm * dV * -1; // 熔化时体积变化 −dV，对大气做功 −atm·dV：ΔU = Lf + atm·dV
+        const heatFreeze = -dUmelt + (atm + dp) * dV; // 凝固：ΔU = −ΔU熔化，做功 (atm + dp)·dV
+        const net = Lf + heatFreeze; // 从池子净吸的热
+        const workOnLoad = dp * dV;
+        return { net, workOnLoad };
+      };
+      let optA = false;
+      let optB = true;
+      for (const dp of [atm, 19 * atm, 1e7]) {
+        const c = cycleAt(dp, dVice);
+        agree(c.net + 1, c.workOnLoad + 1, 'p3：池子净放的热等于举重物的功', 1e-9);
+        const m: Machine = { QH: c.workOnLoad, QL: 0, W: c.workOnLoad };
+        if (!obeysFirstLaw(m)) optA = true;
+        if (!(Math.abs(c.net - c.workOnLoad) < 1e-6 * c.workOnLoad + 1e-6)) optB = false;
+        check(entropyViolates(m), 'p3：违反第二定律，所以两步里有一步办不到');
+      }
+      // 开尔文表述定方向：受压时的转变温度 Tf 相对 T0，机器转得起来就违反
+      const runs = (Tf: number, dV: number) => (dV > 0 ? Tf >= Tfreeze : Tf <= Tfreeze); // dV > 0 要受压时在 T0 能凝固；dV < 0 要受压时在 T0 能熔化
+      const allowed = (dV: number) => [-0.1, -0.01, 0, 0.01, 0.1].filter((d) => !runs(Tfreeze + d, dV));
+      const optD = allowed(dVice).length > 0 && allowed(dVice).every((d) => d < 0);
+      const optE = allowed(-dVice).every((d) => d < 0);
+      check(allowed(-dVice).every((d) => d > 0), 'p3 E：凝固时缩小的物质受压时凝固温度升高');
+      // 第二套：g 相等定凝固温度
+      const freeze = (dp: number, dV: number) =>
+        bisect((T) => (Lf / Tfreeze) * (T - Tfreeze) + dp * dV, Tfreeze - 5, Tfreeze + 5); // g冰 − g水 = (s水 − s冰)(T − T0) + dp·dV
+      check(freeze(atm, dVice) < Tfreeze === optD && freeze(atm, -dVice) < Tfreeze === optE, 'p3：g 相等给出同样的方向');
+      const optC = Math.abs(freeze(0, dVice) - Tfreeze) > 1e-6; // 只剩大气压时在 T0 化不成水？
+      agree((Tfreeze - freeze(19 * atm, dVice)) / 19, 0.0075, 'p3：每个大气压约降低 0.0075 K', 5e-3);
+      return chosen([optA, optB, optC, optD, optE]);
+    })();
 
     // ---------- p4（J）----------
     const W4 = 500;
@@ -255,7 +275,7 @@ export const verification: Verification = {
     return {
       p1: { type: 'choice', value: p1 },
       p2: { type: 'choice', value: p2 },
-      p3: { type: 'tuple', value: [sent, netHot] },
+      p3: { type: 'choice', value: p3 },
       p4: { type: 'tuple', value: [QH4, net4] },
     };
   },

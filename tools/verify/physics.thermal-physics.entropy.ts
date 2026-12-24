@@ -81,8 +81,8 @@ function carnot(n: number, cv: number, TH: number, TL: number, VA: number, VB: n
 export const verification: Verification = {
   lesson: 'physics.thermal-physics.entropy',
   notes: {
-    p1: 'ΔS = Q/T = 2100/350 = 6.00 J/K。第二套：取 V1 = 20 L，由 Q = ∫p dV = 2.10 kJ 二分出末态体积，把等温路径的 δQ/T 一小段一小段加起来；另用 C_{V,m} = 3R/2、5R/2 各算一遍，结果和气体的种类无关。',
-    p2: 'A 反例一：1 mol 理想气体从 10 L 自由膨胀到 20 L，Q = 0，各小段 δQ/T 之和是 0，可由等温可逆路径算出熵变 R ln2 ≈ 5.76 J/K；反例二（系统时时有温度）：叶轮搅拌绝热刚性容器里的 1 mol 单原子气体，300 K → 360 K，δQ = 0，熵变 1.5R ln1.2 ≈ 2.27 J/K，错。B：自由膨胀（10 L → 20 L）后再可逆等温压回 10 L（300 K），是不可逆循环，Σ Q/T = −R ln2 < 0，而熵变由 S(T,V) 差是 0，对。C：1 mol 单原子气体从 (300 K, 10 L) 到 (450 K, 25 L) 取五条可逆路径（先等容后等温、先等温后等容、先等压后等容、直线、弯的），吸的热两两不同，∫δQ/T 相差 < 1e-9，对。D：600 K/300 K 卡诺循环净吸热 = 净功 > 0，错。E：可逆等温压缩 300 K、20 L → 10 L，Q < 0、ΔS = −R ln2 < 0，错。所以选 B、C。',
+    p1: '沸腾时压强、温度不变，Q = Δh = 2745.9 − 632.2 = 2113.7 kJ，ΔS = 6.837 − 1.842 = 4.995 kJ/K，T = Q/ΔS ≈ 423.163 K，即 150.01 ℃（IAPWS 的饱和表 150 ℃ 一行就是这几个数）。第二套：不用熵，由克拉珀龙方程 Δh = TΔv·dp/dT，拿 140、160 ℃ 的饱和压强（361.53、618.23 kPa）和 150 ℃ 的压强、两相体积（476.16 kPa，0.001091、0.39248 m³/kg）解出 T，也是约 150 ℃（差不到 0.3 K）。数取整到 0.05 kJ、0.0005 kJ/K 时，温度的误差不到 0.1 ℃。',
+    p2: '都真的算熵变：A 1 mol 理想气体 288 K 可逆等温压到一半，沿路径积 δQ/T = −R ln 2 < 0，内能不变，减少。B 0.25 kg 的 0 ℃ 水结成 0 ℃ 的冰，沿可逆路径 −mL/273.15 < 0（冷冻室 255 K 得 mL/255，总熵变为正，和不可逆一致），减少。C 绝热猛推到一半体积：外压一直等于末态压强时由第一定律 T 变为原来的 3 倍，熵增加 1.5R ln3 − R ln2 > 0；外压再取大些，熵增得更多；对照 RK4 走的准静态绝热压缩，熵变为 0，同体积时更凉。D 循环回到原状态，拿卡诺制冷机真走一圈，∮dS = 0 而净放热 > 0，不变。E 一滴汗（0.05 g，306 K，汽化热 2.42e6 J/kg）吸热，增加。选 A、B。',
     p3: 'ΔS = nR(1.5 ln(450/300) + ln(25/10)) ≈ 25.35 J/K（R 取 CODATA）；R 取 8.31、8.314 时 25.34、25.35，都在默认容差 1e-3 以内。第二套：五条可逆路径数值积分 ∫δQ/T 都一致，吸的热各不相同（熵是状态函数，实际走什么过程不要紧）。',
     p4: '900/600 + 400/400 − Q/250 ≤ 0 ⇒ Q ≥ 625 J，W = 1300 − Q ≤ 675 J。界：扫放热 500–624.9 J，配上 T0 = 700、1000、1500 K 的可逆热机后净效果都是从单一热库吸热全部做功（功 > 0），违反开尔文表述；625 J 时功正好是 0。取得到：两个理想气体卡诺循环（600/250 吸 900 J、400/250 吸 400 J）数值走一遍，放热 375 J + 250 J = 625 J，功 525 J + 150 J = 675 J。',
   },
@@ -90,46 +90,62 @@ export const verification: Verification = {
     const cvMono = 1.5 * R;
     const cvDi = 2.5 * R;
 
-    // ---------- p1（J/K）----------
-    const n1 = 1.5;
-    const T1 = 350;
-    const Q1 = 2100;
-    const p1 = Q1 / T1;
+    // ---------- p1（℃）----------
+    const [hf, hg, sf, sg] = [632.2, 2745.9, 1.842, 6.837];
+    const p1 = (hg - hf) / (sg - sf) - 273.15;
     {
-      const V1 = 20 * LITRE;
-      let lo = V1;
-      let hi = 10 * V1;
-      for (let k = 0; k < 200; k++) {
-        const mid = (lo + hi) / 2;
-        if (along(n1, cvMono, isotherm(T1, V1, mid)).Q < Q1) lo = mid;
-        else hi = mid;
-      }
-      const V2 = (lo + hi) / 2;
-      for (const cv of [cvMono, cvDi]) {
-        const r = along(n1, cv, isotherm(T1, V1, V2));
-        agree(r.Q, Q1, 'p1 吸热 2.10 kJ', 1e-9);
-        agree(r.S, p1, 'p1 ∫δQ/T', 1e-9);
-        check(V2 > V1, 'p1 确实膨胀');
-      }
+      // 克拉珀龙方程：Δh = TΔv·dp/dT，饱和线上 ln p 对 1/T 近似是直线，dp/dT = pB/T²，所以 T = pΔvB/Δh
+      const [pLo, pHi, pMid] = [361.53, 618.23, 476.16]; // 140、160、150 ℃ 的饱和压强，kPa
+      const dv = 0.39248 - 0.001091; // 150 ℃，m³/kg
+      const B = Math.log(pHi / pLo) / (1 / 413.15 - 1 / 433.15);
+      check(Math.abs((pMid * dv * B) / (hg - hf) - 273.15 - p1) < 0.3, 'p1 克拉珀龙方程给出同一个温度');
+      const worst = (hg - hf + 0.1) / (sg - sf - 0.001) - 273.15;
+      check(Math.abs(worst - p1) < 0.15, 'p1 表上取整带来的误差远小于容差');
+      check(Math.abs(p1 - 150) < 0.05, 'p1 就是 150 ℃ 那一行');
     }
 
     // ---------- p2 ----------
     const S = (n: number, cv: number, T: number, V: number) => n * cv * Math.log(T) + n * R * Math.log(V);
-    // A
-    const freeS = S(1, cvMono, 300, 20 * LITRE) - S(1, cvMono, 300, 10 * LITRE);
-    agree(along(1, cvMono, isotherm(300, 10 * LITRE, 20 * LITRE)).S, freeS, 'A 反例一：沿可逆等温路径', 1e-9);
-    const stirS = S(1, cvMono, 360, 10 * LITRE) - S(1, cvMono, 300, 10 * LITRE);
-    agree(along(1, cvMono, isochore(10 * LITRE, 300, 360)).S, stirS, 'A 反例二：沿可逆等容路径', 1e-9);
-    const sumFree = 0; // 自由膨胀、搅拌都绝热，δQ = 0
-    const optA = Math.abs(freeS - sumFree) < 1e-9 && Math.abs(stirS - sumFree) < 1e-9;
-    check(freeS > 5.7 && stirS > 2.2, 'A 的两个反例熵变都大于零');
-    // B：自由膨胀 + 可逆等温压回
-    const back = along(1, cvMono, isotherm(300, 20 * LITRE, 10 * LITRE));
-    const clausius = 0 + back.Q / 300;
-    check(clausius < 0, 'B：循环不可逆（Σ Q/T < 0）');
-    const cycleDS = freeS + back.S;
-    const optB = Math.abs(cycleDS) < 1e-9;
-    // C：五条可逆路径
+    // A：恒温湖水里可逆等温压到一半
+    const lake = along(1, cvMono, isotherm(288, 20 * LITRE, 10 * LITRE));
+    agree(lake.S, S(1, cvMono, 288, 10 * LITRE) - S(1, cvMono, 288, 20 * LITRE), 'A：路径积分和熵的式子', 1e-9);
+    agree(lake.Q, lake.W, 'A：内能不变，放的热等于外界做的功', 1e-9);
+    const dA = lake.S;
+    // B：水结冰
+    const mB = 0.25;
+    const heatB = mB * 3.34e5;
+    const dB = -heatB / 273.15;
+    check(dB + heatB / 255 > 0, 'B：连冷冻室一起，总熵增加，过程不可逆');
+    // C：准静态绝热压到一半，用 RK4 由体积反推末温
+    let loC = 288;
+    let hiC = 700;
+    for (let k = 0; k < 60; k++) {
+      const mid = (loC + hiC) / 2;
+      if (adiabatVolume(cvMono, 20 * LITRE, 288, mid) > 10 * LITRE) loC = mid;
+      else hiC = mid;
+    }
+    const slowC = S(1, cvMono, loC, 10 * LITRE) - S(1, cvMono, 288, 20 * LITRE);
+    check(Math.abs(slowC) < 1e-6, 'C 对照：准静态绝热压缩熵不变');
+    // 猛推：外压一直是 k × 末态压强，cv(T2 − 288) = pExt·ΔV
+    const pushed = [1, 1.2, 1.4].map((k) => {
+      const T2 = (cvMono * 288) / (cvMono - k * R); // 末态压强 RT2/V2，ΔV = V2
+      check(T2 > loC, 'C：猛推比慢压更热');
+      return S(1, cvMono, T2, 10 * LITRE) - S(1, cvMono, 288, 20 * LITRE);
+    });
+    agree(pushed[0], cvMono * Math.log(3) - R * Math.log(2), 'C：T 变为 3 倍', 1e-9);
+    const dC = Math.min(...pushed);
+    // D：制冷机走一圈
+    const cD = carnot(1, cvMono, 300, 275, 1 * LITRE, 2 * LITRE);
+    check(cD.QH - cD.QL > 100, 'D：倒着走一圈净放热');
+    const dD = -cD.sum;
+    check(120 / 278 < 160 / 300, 'D：题面的 120 J、160 J 不违反第二定律');
+    // E：汗水蒸发
+    const dE = (5e-5 * 2.42e6) / 306;
+    const p2 = chosen([dA, dB, dC, dD, dE].map((d) => d < -1e-6));
+    check(dC > 1 && Math.abs(dD) < 1e-6 && dE > 0, 'C、E 增加，D 不变');
+
+    // ---------- p3（J/K）----------
+    const n3 = 2;
     const ends = { T1: 300, V1: 10 * LITRE, T2: 450, V2: 25 * LITRE };
     const five = (n: number, cv: number) => [
       total([along(n, cv, isochore(ends.V1, ends.T1, ends.T2)), along(n, cv, isotherm(ends.T2, ends.V1, ends.V2))]),
@@ -138,30 +154,6 @@ export const verification: Verification = {
       along(n, cv, straight(ends.T1, ends.V1, ends.T2, ends.V2)),
       along(n, cv, bent(ends.T1, ends.V1, ends.T2, ends.V2)),
     ];
-    const pathsC = five(1, cvMono);
-    let heatsDiffer = true;
-    for (let i = 0; i < pathsC.length; i++) {
-      for (let j = i + 1; j < pathsC.length; j++) {
-        if (Math.abs(pathsC[i].Q - pathsC[j].Q) < 1) heatsDiffer = false;
-      }
-    }
-    const sameS = pathsC.every((r) => Math.abs(r.S - pathsC[0].S) < 1e-9 * Math.abs(pathsC[0].S));
-    const optC = heatsDiffer && sameS;
-    // D
-    const cD = carnot(1, cvMono, 600, 300, 1 * LITRE, 2 * LITRE);
-    const netHeat = cD.QH - cD.QL;
-    agree(netHeat, cD.W, 'D：一圈 ΔU = 0，净热等于净功', 1e-8);
-    agree(cD.QH / 600, cD.QL / 300, 'D：可逆循环 Σ Q/T = 0', 1e-8);
-    const optD = Math.abs(netHeat) < 1e-6;
-    check(netHeat > 100, 'D 的反例：净吸热大于零');
-    // E
-    const squeeze = along(1, cvMono, isotherm(300, 20 * LITRE, 10 * LITRE));
-    check(squeeze.Q < 0, 'E：可逆放热');
-    const optE = squeeze.S > 0;
-    const p2 = chosen([optA, optB, optC, optD, optE]);
-
-    // ---------- p3（J/K）----------
-    const n3 = 2;
     const p3 = n3 * R * (1.5 * Math.log(450 / 300) + Math.log(25 / 10));
     for (const r of five(n3, cvMono)) agree(r.S, p3, 'p3 ∫δQ/T', 1e-9);
     for (const Rr of [8.31, 8.314, 8.3145]) {

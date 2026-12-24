@@ -74,22 +74,24 @@ function copCarnot(TH: number, TL: number): number {
 export const verification: Verification = {
   lesson: 'physics.thermal-physics.heat-engines',
   notes: {
-    p1: '一个循环 ΔU = 0，W = Q_H − Q_L = 0.8 kJ，η = W/Q_H = 0.8/3.2 = 0.25；再拿 T_L/T_H = 0.75 的卡诺循环（真的走一遍，Q_L/Q_H = 0.75）放大到 Q_H = 3.2 kJ 核对。',
+    p1: '报的数：每千克煤 W = 4.06e5 × 9.8 ≈ 3.979e6 J，η ≈ 0.12434；413 K、313 K 之间的卡诺热机 η ≈ 0.24213；之比 ≈ 0.51352，小于 1。第二套：413 K、313 K 之间真走一遍卡诺循环，放大到 Q_H = 3.2e7 J，算出最多能提的吨数（约 791），再拿当年的原始数（每蒲式耳 94 磅煤提 125,095,713 磅水 1 英尺）直接换算出的吨数去除；帕尔默的 4400 万换算成约 143 吨，不到上限的五分之一，也核对。',
     p2: 'A 反例：两台卡诺热机都用 1 mol 单原子气体，600 K/300 K、等温段 1 L→1.1 L（η = 0.5，W ≈ 238 J）和 400 K/300 K、1 L→5 L（η = 0.25，W ≈ 1338 J）——效率高的做功反而少，错。B：500/300 时 0.4，T_H 升到 600 K 得 0.5（+0.1），T_L 降到 200 K 得 0.6（+0.2），错。C：500/300 之间制冷系数 1.5，热机效率的倒数 2.5 = 1 + 1.5，错（倒数是热泵向高温热库放的热和功之比）。D：450/300 和 900/600 都是 1/3，对。E：冷藏室 255 K、取走 1000 J，厨房 310、300、290、280、260 K 时倒着走卡诺循环要的功依次变少；再在 256–420 K 每隔 1 K 用 W = Q_L(T_H/T_L − 1) 扫一遍单调，对。所以选 D、E。',
     p3: 'T_H = 427 + 273 = 700 K，T_L = 300 K，η = 4/7，Q_H = W/η = 2.1 kJ，Q_L = Q_H − W = 0.9 kJ；两种气体各走一遍卡诺循环，按比例放大到 W = 1.2 kJ 核对。',
     p4: 'T_L = 273 K，T_H = 300 K，制冷系数 273/27，W = Q_L·27/273 = 3.34×10⁵ × 27/273 ≈ 3.303×10⁴ J；把卡诺循环倒过来走一遍，按比例放大到 Q_L = 3.34×10⁵ J 核对。',
   },
   compute() {
-    // ---------- p1（kJ）----------
-    const QH1 = 3.2;
-    const QL1 = 2.4;
-    const W1 = QH1 - QL1;
-    const eta1 = W1 / QH1;
+    // ---------- p1 ----------
+    const ratio1 = (406e3 * 9.8 * 1) / 3.2e7 / (1 - 313 / 413);
     {
-      const c = carnotCycle(1, 1.5, 400, 300, 1e-3, 2e-3); // T_L/T_H = 0.75
-      const s = QH1 / c.QH;
-      agree(c.QL * s, QL1, 'p1：T_L/T_H = 0.75 的卡诺循环放大后放热 2.4 kJ', 1e-7);
-      agree((c.W * s) / QH1, eta1, 'p1：走循环算的效率', 1e-7);
+      const FT = 0.3048; // m；磅在水和煤里各出现一次，约掉
+      const perKg = (duty: number) => (duty / 94) * FT; // 每千克煤：千克水 × 米
+      agree(perKg(125_095_713), 406e3, 'p1：1835 年的数换算成每千克煤提的水', 2e-3);
+      const c = carnotCycle(1, 1.5, 413, 313, 1e-3, 2e-3);
+      const most = (c.W * (3.2e7 / c.QH)) / 9.8; // 最多提多少千克
+      agree(perKg(125_095_713) / most, ratio1, 'p1：走循环算的上限去除', 2e-3);
+      agree(most, 791e3, 'p1：最多约 791 吨', 1e-3);
+      agree(perKg(44e6), 143e3, 'p1：帕尔默的 143 吨', 5e-3);
+      check(perKg(44e6) < most / 5 && ratio1 < 1, 'p1：143 吨不到上限的五分之一，406 吨没有超限');
     }
 
     // ---------- p2 ----------
@@ -149,7 +151,7 @@ export const verification: Verification = {
     }
 
     return {
-      p1: { type: 'number', value: eta1 },
+      p1: { type: 'number', value: ratio1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'tuple', value: [QH3, QL3] },
       p4: { type: 'number', value: W4 },

@@ -13,7 +13,7 @@ status: reviewed
 
 ## 这一节要回答的问题
 
-1856 年，韦伯（Wilhelm Weber）和科尔劳施（Rudolf Kohlrausch）做了一个和光毫不相干的实验。一个充了电的莱顿瓶（Leyden jar），上面的:term[电荷]{id="physics.electromagnetism.electric-charge"}（electric charge）先用静电的斥力量一次。再让它放电，用:term[电流]{id="physics.electromagnetism.electric-current"}（electric current）推动磁针的本事量一次。
+1856 年，韦伯（Wilhelm Weber）和科尔劳施（Rudolf Kohlrausch）公布了一个和光毫不相干的实验。一个充了电的莱顿瓶（Leyden jar），上面的:term[电荷]{id="physics.electromagnetism.electric-charge"}（electric charge）先用静电的斥力量一次。再让它放电，用:term[电流]{id="physics.electromagnetism.electric-current"}（electric current）推动磁针的本事量一次。
 
 两个数一比，得到一个速度，每秒约 31 万千米。几年前，菲佐（Hippolyte Fizeau）用转动的齿轮量出光速，每秒约 31.5 万千米。实验里没有一束光，瓶子和磁针怎么会知道光跑多快？
 
