@@ -22,6 +22,14 @@
 - 点群记号挪到 `molecular-vibrations` 开头（用户同意新建这一节的话），`character-tables` 里 $A_4$ 只在例题里造。
 - 第 9 节「设计上的意见」全部采纳，逐条照改，下面抄一遍要点；写稿时发现行不通的，写明理由另想。
 
+写到后面几节时已经变了的（2026-12-25 记）：
+
+- `irreducible-representations` 的锚点 `thm-shear-not-reducible` 改名 `thm-shear-not-completely-reducible`；标准表示不可约是 `thm-standard-irreducible`，讲解里已证全。
+- 它的第 1、2 题都改成填数，字母表里 `irreducible-representations` p1 的 A、D 和 `representations` p4 的 B、D、E 空出来了，后面的节照着凑。
+- 它讲解末尾把「有限群会不会也拆不干净」许诺给 `maschke-theorem`；例 1 把一个向量转四次相加、加减相间，是求平均的先声，可以回指。
+- `representations` 第 8 题换成时区名的正负号，第 4 题换成凯莱 1854 年的转置和取逆，第 5 题用了凯莱 1858 年的两个反交换矩阵。
+- 宏已补：`\Z`、`\Q`、`\T`、`\HT`、`\vb`、`\uv`、`\sgn`、`\im`、`\ord`、`\normal`、`\Sym`、`\SL`、`\dd`、`\dv`、`\pdv`、`\Re`、`\Im`、`\ket` 等。
+
 采纳的设计意见：
 
 - 哈密顿找三元数撞了：批次 33 甲的 rings p5 用的是同一段史实。建议 representations p7 让，换成转动立体图形用的四元数（i 和 -i 是同一个转动，会混），还能给丁的 so3-su2 铺路

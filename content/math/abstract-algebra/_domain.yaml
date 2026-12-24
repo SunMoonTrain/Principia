@@ -793,6 +793,33 @@ glossary:
       双射的环同态。两个环之间有环同构，就说它们同构：只差元素的名字，加法和乘法都一样。
     definedIn: math.abstract-algebra.ideals
     anchor: def-ring-isomorphism
+  - id: math.abstract-algebra.elementary-divisor
+    zh: |
+      初等因子
+    en: |
+      elementary divisor
+    brief: |
+      有限阿贝尔群（不止一个元素）同构于$\Z_{q_1}\times\dots\times\Z_{q_s}$，各$q_i$是素数的正整数次幂时，这些$q_i$叫它的初等因子；不计次序由群定死。
+    definedIn: math.abstract-algebra.finite-abelian-groups
+    anchor: def-elementary-divisors
+  - id: math.abstract-algebra.invariant-factor
+    zh: |
+      不变因子
+    en: |
+      invariant factor
+    brief: |
+      有限阿贝尔群（不止一个元素）同构于$\Z_{d_1}\times\dots\times\Z_{d_t}$，$d_1>1$，前一个整除后一个时，这些$d_j$叫它的不变因子，由群定死。
+    definedIn: math.abstract-algebra.finite-abelian-groups
+    anchor: def-invariant-factors
+  - id: math.abstract-algebra.simple-group
+    zh: |
+      单群
+    en: |
+      simple group
+    brief: |
+      不只有单位元、并且正规子群只有$\{e\}$和自己的群。阿贝尔的单群恰好是素数个元素的循环群。
+    definedIn: math.abstract-algebra.sylow-applications
+    anchor: def-simple-group
   - id: math.abstract-algebra.polynomial-ring
     zh: |
       多项式环

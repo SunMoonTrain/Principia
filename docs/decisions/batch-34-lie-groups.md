@@ -23,6 +23,13 @@
 - `wigner-eckart` 挂 `radiative-transitions`，`matrix-lie-groups` 挂 `heine-borel`、`path-connectedness`，`so3-su2` 挂 `covering-spaces`：照推荐。
 - 第 9 节「设计上的意见」全部采纳，逐条照改，下面抄一遍要点；写稿时发现行不通的，写明理由另想。
 
+写到后面几节时已经变了的（2026-12-25 记）：
+
+- `matrix-lie-groups` 已证 $\SU(2)$ 就是 $S^3$（`thm-su2-sphere`），例 2 推出欧拉的四平方恒等式、离 $I$ 最远的是 $-I$。
+- `lie-algebras` 已写出 $L_x,L_y,L_z$ 的矩阵和三条对易关系（没有加锚点，`def-so3-generators` 仍归 `so3-su2`）、$\SO(n)$ 的指数映射满射、`thm-unitary-diagonalizable`；许诺「李代数同态未必有群的同态和它对应」由 `su2-representations` 兑现。
+- `representations` 第 7 题证过 $Q_8$ 没有忠实的 3 阶实表示，用到 $\mathbf i$ 和 $-\mathbf i$ 是同一个转动；`so3-su2` 别再问。
+- `lie-algebras` 第 6 题讲过玻恩和约旦、外尔 1927 年；第 7 题讲过恩格尔 1892 年；第 8 题讲过 1958 年的陀螺仪。
+
 采纳的设计意见：
 
 - lie-algebras 的开头和例 1 撞了已写的微分几何 vector-fields-flows p6：同样是手机、四步、各 10°，得数也同是 1.745° 和 1.741°。建议开头换成手臂游戏：平举、摆到右侧、放下，手腕没扭，拇指却转了 90°（矩阵核过）。例 1 接着把这一圈缩小。
