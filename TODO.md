@@ -57,7 +57,7 @@
 - 选择题正确字母不均的领域（线性代数、单变量微积分、变分法、分析力学、电磁学、牛顿力学、狭义相对论等），换题时一起调。
 - 2026-12-25 全部换完：1142 道换掉，2 道照单子不用换。随后调了 100 道选择题的选项次序，各领域正确字母、多选的答案组合都打散，这些题的登记时间一起改到当天。
 - 换掉的题和时间记在 `tools/migrate/swapped.json`。**等用户自己运行** `npm run migrate`（预览）和 `npm run migrate -- --apply`（先关掉网站），把旧作答记录归档。
-- 尾巴（分支 `tail/swap`）：11 道没经第三方试做的重写题补一遍盲做；`total-internal-reflection` 补望远镜棱镜一段；`continuous-distributions` 第 4 题换掉。
+- 尾巴（分支 `tail/swap`）：10 道没经第三方试做的重写题补一遍盲做；`total-internal-reflection` 补望远镜棱镜一段；`continuous-distributions` 第 4 题换掉。
 
 ### 计算机（另一条线，见 `docs/cs-plan.md`）
 
