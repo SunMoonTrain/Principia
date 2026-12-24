@@ -393,7 +393,7 @@ glossary:
     en: |
       normal mode
     brief: |
-      两端固定的弦、边缘固定的膜的、不恒为零的乘积解：各点以同一个角频率振动，形状只整体伸缩。长$L$的弦的第$n$个是$(A\cos\omega t+B\sin\omega t)\sin\frac{n\pi x}L$，$\omega=\frac{n\pi c}L$。
+      两端固定的弦、边缘固定的膜，不恒为零的乘积解：动的各点以同一个角频率振动，形状只整体伸缩。长$L$的弦，第$n$个是$(A\cos\omega t+B\sin\omega t)\sin\frac{n\pi x}L$，$\omega=\frac{n\pi c}L$。
     definedIn: math.pde.string-modes
     anchor: def-normal-mode
   - id: math.pde.laplace-equation
@@ -492,7 +492,7 @@ glossary:
     en: |
       complete
     brief: |
-      $[a,b]$上的一列函数按权$w$两两正交、都不恒为零，如果没有不恒为零的连续函数和它们都按权$w$正交，就说它完备；和实数的完备性无关。
+      $[a,b]$上按权$w$两两正交、都不恒为零的一列函数，用其中有限个的组合，能把每个连续函数逼近到带权平方平均误差任意小时，叫作完备。
     definedIn: math.pde.sturm-liouville
     anchor: def-complete
   - id: math.pde.normal-derivative
