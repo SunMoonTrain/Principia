@@ -26,6 +26,13 @@
 - `unique-factorization` 篇幅超过 130 分钟怎么办，照用户对篇幅的回答办；不为它新建小节。
 - 第 9 节「设计上的意见」全部采纳，逐条照改，下面抄一遍要点；写稿时发现行不通的，写明理由另想。
 
+写到后面几节时已经变了的（2026-12-25 记）：
+
+- 两平方和：`sylow` 第 5 题用察吉尔的办法证过存在，`integral-domains` 第 4 题用 1000009 的两种平方和分解它，`euclidean-domains` 例 1 由两种平方和拆开 $2^{32}+1$。`unique-factorization` 走高斯整数，证存在和唯一，数字别重。
+- `euclidean-domains` 第 7 题讲过旺策尔 1847 年 3 月 15 日和库默尔的 23，第 6 题讲过 $\{a+b\sqrt{-3}\}$ 里没有最大公因数，第 8 题讲过莫茨金；`maximal-ideals` 第 7 题讲过戴德金和 $\{a+b\sqrt{-3}\}$ 里拆不开的 $(2)$。
+- `maximal-ideals` 的锚点：`thm-polynomial-quotient`、`thm-prime-quotient`、`thm-maximal-quotient`、`thm-maximal-prime`、`thm-field-hom-injective`、`thm-contained-in-maximal`；它许诺「哪些 $f$ 使 $F[x]/(f)$ 是域」由 `irreducibility` 回答。
+- 选择题的 A、C、E 组合在本领域已有 4 道，别再用。
+
 采纳的设计意见：
 
 - solvable-groups p2：选项 A 到 D 讲解和例 1 都判过。稿子 9.2 节给了一组新选项，正确的仍是 B、C、E。
