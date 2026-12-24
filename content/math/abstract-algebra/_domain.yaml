@@ -551,3 +551,30 @@ glossary:
       群同态$\varphi:G\to H$的核$K$正规，${aK\mapsto\varphi(a)}$是良定义的、$G/K$到像$\im\varphi$的同构。也叫第一同构定理。
     definedIn: math.abstract-algebra.isomorphism-theorems
     anchor: thm-first-isomorphism
+  - id: math.abstract-algebra.direct-product
+    zh: |
+      直积
+    en: |
+      direct product
+    brief: |
+      群$G$、$H$的直积$G\times H$由全体有序对$(g,h)$组成，逐个分量相乘：$(g,h)(g',h')=(gg',hh')$。多个群照样规定。
+    definedIn: math.abstract-algebra.direct-products
+    anchor: def-direct-product
+  - id: math.abstract-algebra.internal-direct-product
+    zh: |
+      内直积
+    en: |
+      internal direct product
+    brief: |
+      $H$、$K$都是$G$的正规子群，只共用单位元，并且$G$的每个元素都写得成$hk$时，说$G$是它们的内直积；这时$G\cong H\times K$。
+    definedIn: math.abstract-algebra.direct-products
+    anchor: def-internal-product
+  - id: math.abstract-algebra.chinese-remainder-theorem
+    zh: |
+      中国剩余定理
+    en: |
+      Chinese remainder theorem
+    brief: |
+      正整数$n_1,\dots,n_k$两两互素、积是$N$时，$\Z_N\cong\Z_{n_1}\times\dots\times\Z_{n_k}$；除以各$n_i$的余数任意给，模$N$恰有一类整数符合。
+    definedIn: math.abstract-algebra.direct-products
+    anchor: thm-crt
