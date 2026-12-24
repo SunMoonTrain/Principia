@@ -73,7 +73,7 @@ function invariantForms(list: M[]): M[] {
 }
 
 // ---------------------------------------------------------------------------
-// p1：8 个元素的群的 3 维表示，由 7 页的迹定第 8 页的迹和不动向量的维数
+// p1：8 个元素的群的 3 维表示，由 7 页的迹定不动向量的维数，再补出第 8 页
 // ---------------------------------------------------------------------------
 type C = readonly [number, number];
 /** 五个 8 元群的不可约特征标，逐个元素列出（不按共轭类合并）；第一行是平凡表示。维数写在 dim。 */
@@ -102,7 +102,8 @@ function irreps(): { dim: number; values: C[] }[][] {
   return [abelian([8]), abelian([4, 2]), abelian([2, 2, 2]), nonabelian];
 }
 
-function p1(): number[] {
+/** 办法一：枚举全部 3 维表示，返回 [不动向量的维数, 剩下那一页的迹]。 */
+function p1ByCharacters(): number[] {
   const seen = [3, 1, 1, 1, 1, -1, -1];
   const found = new Set<string>();
   for (const table of irreps()) {
@@ -130,8 +131,45 @@ function p1(): number[] {
   return JSON.parse([...found][0]) as number[];
 }
 
+function p1(): number[] {
+  const [fixed, trace] = p1ByCharacters();
+  // 每个不可约分量上，特征标的值等于维数时，那个元素配的是单位矩阵；三份的迹加起来等于 3，三份都是单位矩阵
+  assert(trace === 3, 'p1：剩下的一页，迹应是 3');
+  // 办法二：真造出这样的册子。Z_2×Z_2×Z_2 配三个 ±1 的对角矩阵，换一组歪的基，直接看剩下的那一页
+  const bits = [0, 1].flatMap((a) => [0, 1].flatMap((b) => [0, 1].map((c) => [a, b, c])));
+  const q: M = [[1, 2, 0], [1, 1, 1], [0, 1, 3]];
+  const inv = transpose([0, 1, 2].map((j) => {
+    const { w } = rref(q.map((r, i) => [...r, i === j ? 1 : 0]));
+    return w.map((r) => r[3]);
+  }));
+  let built = 0;
+  // 每一份配一个特征标，用三个 0、1 记
+  for (const x of bits) for (const y of bits) for (const z of bits) {
+    const pages = bits.map((g) => {
+      const d = [x, y, z].map((chi) => (-1) ** chi.reduce((s, v, i) => s + v * g[i], 0));
+      return mmul(mmul(q, d.map((v, i) => d.map((_v, j) => (i === j ? v : 0)))), inv);
+    });
+    const traces = pages.map((p) => Math.round(p[0][0] + p[1][1] + p[2][2]));
+    const left = [...pages.keys()];
+    const matched = [3, 1, 1, 1, 1, -1, -1].every((t) => {
+      const i = left.findIndex((k) => traces[k] === t);
+      if (i >= 0) left.splice(i, 1);
+      return i >= 0;
+    });
+    if (!matched) continue;
+    built++;
+    // 不动向量：每一页减去单位矩阵，竖着叠起来求零空间
+    const dim = nullspace(pages.flatMap((p) => p.map((r, i) => r.map((v, j) => v - (i === j ? 1 : 0))))).length;
+    assert(dim === fixed, 'p1：两种办法的维数不一致');
+    const page = pages[left[0]];
+    assert(page.every((r, i) => r.every((v, j) => Math.abs(v - (i === j ? 1 : 0)) < 1e-9)), 'p1：剩下的一页应是单位矩阵');
+  }
+  assert(built > 0, 'p1：应当真有这样的册子');
+  return [fixed, 1, 0];
+}
+
 // ---------------------------------------------------------------------------
-// p2：有没有一个内积，使这一步保持长度
+// p2：从单位圆盘里出发走一万步，会不会离开半径 100 的圆
 // ---------------------------------------------------------------------------
 function p2(): number[] {
   const [c1, s1] = [Math.cos(1), Math.sin(1)];
@@ -157,27 +195,30 @@ function p2(): number[] {
       for (let k = -steps; k <= steps; k++) scan([...coef, k / 10]);
     };
     if (forms.length > 0) scan([]);
-    // 办法二：保持某个内积，来回走多少步都不会越走越长；反过来走 2000 步仍有界
+    // 办法二：真走一万步。从圆盘出发，第 n 步能到的最远距离是矩阵 Aⁿ 的最大伸缩倍数
     let p: M = [[1, 0], [0, 1]];
-    let big = 0;
-    for (let n = 0; n < 2000 && big < 1e6; n++) {
+    let far = 1;
+    for (let n = 0; n < 10000 && far < 1e6; n++) {
       p = mmul(a, p);
-      big = Math.max(big, ...p.flat().map(Math.abs));
+      const sq = p.flat().reduce((s, x) => s + x * x, 0);
+      const det = p[0][0] * p[1][1] - p[0][1] * p[1][0];
+      far = Math.max(far, Math.sqrt((sq + Math.sqrt(Math.max(0, sq * sq - 4 * det * det))) / 2));
     }
-    assert(positive === big < 100, `p2 第 ${index + 1} 项，两种办法不一致`);
-    if (positive) right.push(index + 1);
+    assert(far < 20 || far > 5000, `p2 第 ${index + 1} 项，离 100 太近，要细算`);
+    assert(positive === far < 100, `p2 第 ${index + 1} 项，两种办法不一致`);
+    if (far < 100) right.push(index + 1);
   });
   return right;
 }
 
 // ---------------------------------------------------------------------------
-// p3：由两个转动（按棱写成整数矩阵）求棱与棱的夹角
+// p3：由两个转动（按三个位移写成整数矩阵）求位移之间的夹角
 // ---------------------------------------------------------------------------
 function p3(): number {
-  // 第 j 列是第 j 条棱的像在三条棱下的坐标
+  // 第 j 列是第 j 个位移的像在三个位移下的坐标
   const s = transpose([[0, 1, 0], [0, 0, 1], [1, 0, 0]]);
   const t = transpose([[0, 0, -1], [1, 1, 1], [0, -1, 0]]);
-  // 转动保持长度和夹角，所以棱的两两内积排成的矩阵 G 满足 AᵀGA = G
+  // 转动保持长度和夹角，所以位移的两两内积排成的矩阵 G 满足 AᵀGA = G
   const forms = invariantForms([s, t]);
   assert(forms.length === 1, 'p3：不计倍数，内积应当只有一个');
   const g = forms[0];
@@ -187,7 +228,7 @@ function p3(): number {
   const e = [[-1, 1, 1], [1, -1, 1], [1, 1, -1]];
   const dot = (x: number[], y: number[]): number => x.reduce((r, v, i) => r + v * y[i], 0);
   assert(Math.abs((Math.acos(dot(e[0], e[1]) / 3) * 180) / Math.PI - angle(0, 1)) < 1e-7, 'p3：和体心立方对不上');
-  // 体心立方的每个点（三个坐标同奇或同偶，以半个棱长为单位）都是这三条棱的整数组合
+  // 体心立方的每个点（三个坐标同奇或同偶，以半个棱长为单位）都是这三个位移的整数组合
   for (let x = -4; x <= 4; x++)
     for (let y = -4; y <= 4; y++)
       for (let z = -4; z <= 4; z++) {
@@ -216,8 +257,8 @@ const unitVector = (v: V3): V3 => {
 function p4(): number[] {
   const group = cube();
   assert(group.length === 48, 'p4：应有 48 个对称');
-  const [edge, face, body, target] = ([[1, 0, 0], [1, 1, 0], [1, 1, 1], [1, 2, 2]] as V3[]).map(unitVector);
-  const points: V3[] = [edge, face, body, target];
+  const [edge, face, body] = ([[1, 0, 0], [1, 1, 0], [1, 1, 1]] as V3[]).map(unitVector);
+  const points: V3[] = [edge, face, body];
   for (let k = 0; k < 40; k++) points.push(unitVector([Math.cos(k * 1.7), Math.sin(k * 2.3 + 1), Math.cos(k * 0.9 + 2)]));
   // 次数不超过 d 的每个单项式，对 48 个对称求平均，在这些点上取值，一个单项式一行
   const table = (d: number): M => {
@@ -233,22 +274,32 @@ function p4(): number[] {
   };
   let least = 0;
   while (rank(table(least)) < 2) least++;
-  // 不超过 6 次的：取行最简形里的三行当基，按三个方向的能量定系数
-  const { w, pivots } = rref(table(6));
-  assert(pivots.length === 3 && pivots.join() === '0,1,2', 'p4：不变的函数应当正好由三个方向的值定下来');
-  // 主元就在前三个点上，所以第 i 行在第 i 个方向取 1、另两个方向取 0
-  const energy = [0, 12.0, 16.2];
-  const value = energy.reduce((s, x, i) => s + x * w[i][3], 0);
+  // 办法一：不超过 4 次的取行最简形，按沿棱、沿面对角线的能量定系数
+  const { w, pivots } = rref(table(4));
+  assert(pivots.length === 2 && pivots.join() === '0,1', 'p4：不变的函数应当正好由两个方向的值定下来');
+  // 主元就在前两个点上，所以第 i 行在第 i 个方向取 1、另一个方向取 0
+  const energy = [0, 12.0];
+  const value = energy.reduce((s, x, i) => s + x * w[i][2], 0);
+  // 办法二：随便取几个不变的 4 次多项式，减去沿棱的值，体对角线和面对角线之比都应相同
+  const shape = (v: V3, c: number[]): number =>
+    group.reduce((s, g) => {
+      const [x, y, z] = g(v);
+      return s + c[0] * x ** 4 + c[1] * x ** 3 * y + c[2] * x * x * y * y + c[3] * x * x * y * z + c[4] * x * x + c[5] * z;
+    }, 0) / 48;
+  for (const c of [[1, 0, 0, 0, 0, 0], [0.3, 2, -1.7, 0.4, 5, 1], [-2, 1, 0.6, -3, 0.2, -4]]) {
+    const ratio = (shape(body, c) - shape(edge, c)) / (shape(face, c) - shape(edge, c));
+    assert(Math.abs(12.0 * ratio - value) < 1e-9, 'p4：两种办法不一致');
+  }
   return [least, value];
 }
 
 export const verification: Verification = {
   lesson: 'math.representation-theory.maschke-theorem',
   notes: {
-    p1: '列出五个 8 元群的不可约特征标，枚举全部 3 维表示，挑出含这 7 个迹的；都给出同一个不动维数和同一个剩下的迹。',
-    p2: '解线性方程组求全部不变的对称矩阵，看有没有正定的；另走 2000 步看有没有越走越大。',
-    p3: '以三条棱的两两内积为未知数解方程组，解只差倍数；再和体心立方的三条棱核对。',
-    p4: '单项式对 48 个对称求平均，在球面 44 个点上取值，求秩定最低次数；不超过 6 次的由三个方向的值插出第四个方向。',
+    p1: '列出五个 8 元群的不可约特征标，枚举全部 3 维表示，挑出含这 7 个迹的；都给出同一个不动维数，剩下的迹是 3。再用 Z_2×Z_2×Z_2 在歪的基下真造出全部这样的册子，直接看剩下的一页。',
+    p2: '解线性方程组求全部不变的对称矩阵，看有没有正定的；另走一万步，算从单位圆盘出发最远到哪里：B 约 9.9，E 约 11.1，A 约 10000。',
+    p3: '以三个位移的两两内积为未知数解方程组，解只差倍数；再和体心立方的三个位移核对。',
+    p4: '单项式对 48 个对称求平均，在球面 43 个点上取值，求秩定最低次数；不超过 4 次的由沿棱、沿面对角线的值推出体对角线。另取三个 4 次多项式求平均，比值都相同。',
   },
   compute() {
     return {
