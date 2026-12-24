@@ -667,3 +667,21 @@ glossary:
       正整数$n_1,\dots,n_k$两两互素、积是$N$时，$\Z_N\cong\Z_{n_1}\times\dots\times\Z_{n_k}$；除以各$n_i$的余数任意给，模$N$恰有一类整数符合。
     definedIn: math.abstract-algebra.direct-products
     anchor: thm-crt
+  - id: math.abstract-algebra.elementary-divisor
+    zh: |
+      初等因子
+    en: |
+      elementary divisor
+    brief: |
+      有限阿贝尔群（不止一个元素）同构于$\Z_{q_1}\times\dots\times\Z_{q_s}$，各$q_i$是素数的正整数次幂时，这些$q_i$叫它的初等因子；不计次序由群定死。
+    definedIn: math.abstract-algebra.finite-abelian-groups
+    anchor: def-elementary-divisors
+  - id: math.abstract-algebra.invariant-factor
+    zh: |
+      不变因子
+    en: |
+      invariant factor
+    brief: |
+      有限阿贝尔群（不止一个元素）同构于$\Z_{d_1}\times\dots\times\Z_{d_t}$，$d_1>1$，前一个整除后一个时，这些$d_j$叫它的不变因子，由群定死。
+    definedIn: math.abstract-algebra.finite-abelian-groups
+    anchor: def-invariant-factors
