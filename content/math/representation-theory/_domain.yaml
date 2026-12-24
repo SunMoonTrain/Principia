@@ -266,3 +266,75 @@ glossary:
       两个李代数之间守住括号的线性映射：$\varphi([X,Y])=[\varphi(X),\varphi(Y)]$。
     definedIn: math.representation-theory.lie-algebras
     anchor: def-lie-algebra-homomorphism
+  - id: math.representation-theory.intertwiner
+    zh: |
+      交缠算子
+    en: |
+      intertwining operator
+    brief: |
+      同一个群的两个表示$V$、$W$之间的线性映射$T:V\to W$，对群里每个$g$都有$T(g\vb v)=g(T\vb v)$。
+    definedIn: math.representation-theory.schur-lemma
+    anchor: def-intertwiner
+  - id: math.representation-theory.schur-lemma
+    zh: |
+      舒尔引理
+    en: |
+      Schur's lemma
+    brief: |
+      同一个群的两个不可约表示之间，交缠算子不是零就可逆。复数上，有限维的不可约表示到自己的交缠算子都是$\lambda I$。
+    definedIn: math.representation-theory.schur-lemma
+    anchor: thm-schur
+  - id: math.representation-theory.invariant-inner-product
+    zh: |
+      不变内积
+    en: |
+      invariant inner product
+    brief: |
+      群$G$的表示空间上的一个复内积，对每个$g\in G$和任意$\vb u,\vb v$都满足$\langle g\vb u,g\vb v\rangle=\langle\vb u,\vb v\rangle$。
+    definedIn: math.representation-theory.maschke-theorem
+    anchor: def-invariant-inner-product
+  - id: math.representation-theory.unitary-representation
+    zh: |
+      酉表示
+    en: |
+      unitary representation
+    brief: |
+      表示空间带着复内积，每个$\rho(g)$都不改变它。取正交规范基，每个$\rho(g)$的矩阵都是酉矩阵。
+    definedIn: math.representation-theory.maschke-theorem
+    anchor: def-unitary-representation
+  - id: math.representation-theory.maschke-theorem
+    zh: |
+      马施克定理
+    en: |
+      Maschke's theorem
+    brief: |
+      有限群在复数上的有限维表示（空间不是零空间）都完全可约，也就是能写成不可约的子表示的直和。
+    definedIn: math.representation-theory.maschke-theorem
+    anchor: thm-maschke
+  - id: math.representation-theory.rotation-group
+    zh: |
+      旋转群
+    en: |
+      rotation group
+    brief: |
+      空间里绕过原点的轴的全体转动组成的群，就是$\SO(3)$：行列式为$1$的三阶实正交矩阵。
+    definedIn: math.representation-theory.so3-su2
+    anchor: def-rotation-group
+  - id: math.representation-theory.double-cover
+    zh: |
+      二重覆盖
+    en: |
+      double cover
+    brief: |
+      就是拓扑里的二重覆叠：局部像两张复印件摞在上方，每一点的原像恰有两个。如$\SU(2)$盖住$\SO(3)$，$U$和$-U$落在一处。
+    definedIn: math.representation-theory.so3-su2
+    anchor: thm-double-cover
+  - id: math.representation-theory.unit-quaternion
+    zh: |
+      单位四元数
+    en: |
+      unit quaternion
+    brief: |
+      平方和为$1$的$a+b\,\mathbf i+c\,\mathbf j+d\,\mathbf k$，系数是实数。写成$\cos\frac\theta2+\sin\frac\theta2\,\uv n$，记的是绕$\uv n$转$\theta$。
+    definedIn: math.representation-theory.so3-su2
+    anchor: def-unit-quaternion

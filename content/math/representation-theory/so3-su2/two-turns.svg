@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 290" width="660" height="290" font-size="15" fill="currentColor">
+  <!-- 三个圆半径都是 85，代表转角 180 度。A 在 100 度方向，A' 在它正对面。
+       B 依次在 80、-10、-70 度方向，B' 在 B 的正对面。每幅三段线：I 到 A，A' 到 B，B' 到 I -->
+  <defs>
+    <marker id="m1" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--accent, #2563eb)" /></marker>
+    <marker id="m2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--good, #15803d)" /></marker>
+    <marker id="m3" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" /></marker>
+  </defs>
+
+  <g fill="none" stroke="currentColor" stroke-width="1.3">
+    <circle cx="115" cy="130" r="85" />
+    <circle cx="330" cy="130" r="85" />
+    <circle cx="545" cy="130" r="85" />
+  </g>
+
+  <!-- 第一幅 -->
+  <g fill="none" stroke-width="2.8">
+    <polyline points="115,130 107.6,88.1 100.2,46.3" style="stroke: var(--accent, #2563eb)" marker-mid="url(#m1)" />
+    <polyline points="129.8,213.7 129.8,130 129.8,46.3" style="stroke: var(--good, #15803d)" marker-mid="url(#m2)" />
+    <polyline points="100.2,213.7 107.6,171.9 115,130" stroke="currentColor" marker-mid="url(#m3)" />
+  </g>
+  <!-- 第二幅 -->
+  <g fill="none" stroke-width="2.8">
+    <polyline points="330,130 322.6,88.1 315.2,46.3" style="stroke: var(--accent, #2563eb)" marker-mid="url(#m1)" />
+    <polyline points="344.8,213.7 379.2,179.2 413.7,144.8" style="stroke: var(--good, #15803d)" marker-mid="url(#m2)" />
+    <polyline points="246.3,115.2 288.1,122.6 330,130" stroke="currentColor" marker-mid="url(#m3)" />
+  </g>
+  <!-- 第三幅 -->
+  <g fill="none" stroke-width="2.8">
+    <polyline points="545,130 537.6,88.1 530.2,46.3" style="stroke: var(--accent, #2563eb)" marker-mid="url(#m1)" />
+    <line x1="559.8" y1="213.7" x2="574.1" y2="209.9" style="stroke: var(--good, #15803d)" />
+    <polyline points="515.9,50.1 530.5,90.1 545,130" stroke="currentColor" marker-mid="url(#m3)" />
+  </g>
+
+  <g>
+    <circle cx="115" cy="130" r="4.5" /><circle cx="330" cy="130" r="4.5" /><circle cx="545" cy="130" r="4.5" />
+    <circle cx="100.2" cy="46.3" r="3.5" /><circle cx="129.8" cy="213.7" r="3.5" /><circle cx="129.8" cy="46.3" r="3.5" /><circle cx="100.2" cy="213.7" r="3.5" />
+    <circle cx="315.2" cy="46.3" r="3.5" /><circle cx="344.8" cy="213.7" r="3.5" /><circle cx="413.7" cy="144.8" r="3.5" /><circle cx="246.3" cy="115.2" r="3.5" />
+    <circle cx="530.2" cy="46.3" r="3.5" /><circle cx="559.8" cy="213.7" r="3.5" /><circle cx="574.1" cy="209.9" r="3.5" /><circle cx="515.9" cy="50.1" r="3.5" />
+  </g>
+
+  <g font-style="italic">
+    <text x="94" y="136" text-anchor="end">I</text>
+    <text x="344" y="126">I</text>
+    <text x="559" y="136">I</text>
+    <text x="94" y="36" text-anchor="middle">A</text><text x="137" y="36" text-anchor="middle">B</text>
+    <text x="140" y="236" text-anchor="middle">A′</text><text x="92" y="236" text-anchor="middle">B′</text>
+    <text x="311" y="36" text-anchor="middle">A</text><text x="350" y="236" text-anchor="middle">A′</text>
+    <text x="421" y="151">B</text><text x="238" y="114" text-anchor="end">B′</text>
+    <text x="535" y="36" text-anchor="middle">A</text><text x="506" y="42" text-anchor="middle">B′</text>
+    <text x="557" y="237" text-anchor="middle">A′</text><text x="586" y="229" text-anchor="middle">B</text>
+  </g>
+  <g font-size="14" text-anchor="middle">
+    <text x="115" y="268">转两圈</text>
+    <text x="330" y="268">把 B 挪开</text>
+    <text x="545" y="268">中间一段快没了</text>
+  </g>
+</svg>
