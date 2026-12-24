@@ -10,7 +10,7 @@ const inStrip = (z: Complex) => z.im > 1e-9 && z.im < Math.PI - 1e-9;
 export const verification: Verification = {
   lesson: 'math.complex-analysis.conformal-applications',
   notes: {
-    p1: '两种办法。(1) 把半圆 |w| = c（c = 0.2、0.6、1、1.5、4）用 z = (w − i)/(w + i) 变回圆盘，逐条对照四个选项：A 看实部是不是处处相同；B 看是不是一条直线段、其余是圆弧（取三点定圆，别的点都在上面），并且两头和单位圆周垂直；C 看两头是不是 −1 和 1；D 看到 −1 或到 1 的距离是不是处处相同。(2) 不用映射，直接看电势 u = ln|1 + z| − ln|1 − z|：圆周上法向导数是 0（没有电流流出去），所以等势线和圆周垂直；再核对它在各条变回来的线上是常数。',
+    p1: '两种办法。(1) 把半圆 |w| = c（c = 0.2、0.6、1、1.5、4）用 z = (w − i)/(w + i) 变回圆盘，逐条对照四个选项：A 看实部是不是处处相同；B 看两头是不是 −1 和 1；C 看是不是一条直线段、其余是圆弧（取三点定圆，别的点都在上面），并且两头和单位圆周垂直；D 看到 −1 或到 1 的距离是不是处处相同。(2) 不用映射，直接看电势 u = ln|1 + z| − ln|1 − z|：圆周上法向导数是 0（没有电流流出去），所以等势线和圆周垂直；再核对它在各条变回来的线上是常数。',
     p2: '对每个映射：带形里 13×10 个格点的像是不是都在上半平面；再取上半平面里 4 个目标点（含 4i、−3 + 0.1i），从带形里 49 个起点用 Muller 法解 f(z) = w，看带形里是不是恰好一个解。两条都过的才是一一映满。',
     p3: '不用 Arg 和 arctan。上半平面的泊松积分（poissonHalfPlane）：边界值 |x| < a 处 1、别处 0，在 (0, 1) 处积出机会 h(a)，用二分法解 h(a) = 0.9。再用圆盘核对：例 2 的映射把单位圆盘映成上半平面、圆心映成 i，从圆心出发停在圆周各段上的机会按弧长算，圆周参数 φ 对应岸上的 x，数出 |x| < a 的弧占多少，是不是 0.9。',
     p4: '单位圆盘的泊松积分：上半圆周 100、下半圆周 0，在 r = 1/2、θ = π/2 处积（poissonDisc），不经过映射。',
@@ -34,8 +34,8 @@ export const verification: Verification = {
       return r ? L.every((z) => Math.abs(z.sub(r.center).abs() - r.radius) < 1e-9) : L.every((z) => Math.abs(z.sub(L[10]).div(L[85].sub(L[10])).im) < 1e-9);
     });
     const optA = lines.every((L) => same(L.map((z) => z.re)));
-    const optB = onCurve && round.filter((r) => r === null).length === 1 && round[2] === null && fine.every(([p, q, r, s]) => perp(p, q) && perp(r, s));
-    const optC = lines.every((L) => [L[0], L[100]].every((z) => z.isClose(cx(1), 1e-6) || z.isClose(cx(-1), 1e-6)));
+    const optB = lines.every((L) => [L[0], L[100]].every((z) => z.isClose(cx(1), 1e-6) || z.isClose(cx(-1), 1e-6)));
+    const optC = onCurve && round.filter((r) => r === null).length === 1 && round[2] === null && fine.every(([p, q, r, s]) => perp(p, q) && perp(r, s));
     const optD = lines.every((L) => same(L.map((z) => z.add(1).abs())) || same(L.map((z) => z.sub(1).abs())));
     const p1 = [optA, optB, optC, optD].map((ok, i) => (ok ? i + 1 : 0)).filter((i) => i > 0);
     for (let k = 1; k < 40; k++) {

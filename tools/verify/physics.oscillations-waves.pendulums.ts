@@ -13,7 +13,7 @@ export const verification: Verification = {
   lesson: 'physics.oscillations-waves.pendulums',
   notes: {
     p1: '钟每天少走 148 秒，摆长不变时周期变为 86400/86252 倍，要改回来摆长乘 (86252/86400)²；和先由积分的周期求出卡宴的 g、再二分卡宴秒摆的摆长核对。另核对短 1.25 线时每天慢约 123 秒。',
-    p2: '用积分量周期：A 摆长变短，周期变短（错）；B 左半边摆长减半，来回一次是两种半周期之和，变短（错）；C g 变小，变长（对）；D 减速下降，等效的 g 是 g + a，变短（错）；E 数值积分求半球水的重心在球心下 3R/8，按复摆算周期变长（对；同时核对漏光后回到接近原来的值）。',
+    p2: '用积分量周期：A g 变小，变长（对）；B 左半边摆长减半，来回一次是两种半周期之和，变短（错）；C 摆长变短，周期变短（错）；D 数值积分求半球水的重心在球心下 3R/8，按复摆算周期变长（对；同时核对漏光后回到接近原来的值）；E 减速下降，等效的 g 是 g + a，变短（错）。',
     p3: '便士在正中间：等效摆长之比 (1 + m/4M)/(1 + m/2M)，一天快 86400(√(1/比) − 1) = 0.3275 秒；和不用等效摆长的算法核对：两个质点的动能、重力势能之和守恒，由它对四分之一周期积分求周期；并和估计 86400m/(8M) 比；换两种摆长，结果不变。',
     p4: '题目指定按 1 + θ0²/16 估计：n(1 − T1/T2) = 1/2，n = 11.1；和用精确周期（算术-几何平均、直接积分两种）算出的 10.6 比，四舍五入都是 11。',
   },
@@ -33,10 +33,9 @@ export const verification: Verification = {
     const small = 1e-3;
     const T = (l: number, gg: number) => pendulumPeriodODE(small, l, gg);
     const base = T(1, g);
-    const optA = T(0.9, g) > base;
+    const optA = T(1, g * 0.999) > base;
     const optB = (T(1, g) + T(0.5, g)) / 2 > base;
-    const optC = T(1, g * 0.999) > base;
-    const optD = T(1, g + 1) > base;
+    const optC = T(0.9, g) > base;
     // 半径 R 的薄壳（质量 ms）装水（满时质量 mw），水面在球心下 (R − h) 处；对悬点的 I/(md)
     const eqLen = (frac: number) => {
       const R = 0.05;
@@ -47,8 +46,9 @@ export const verification: Verification = {
       const Iw = rho * integrate((u) => Math.PI * (R * R - u * u) * (1 - u) ** 2 + (Math.PI * (R * R - u * u) ** 2) / 4, -R, top);
       return (ms * (1 + (2 / 3) * R * R) + Iw) / (ms + mz);
     };
-    const optE = T(eqLen(0.5), g) > T(eqLen(1), g);
-    check(Math.abs(T(eqLen(1e-6), g) / T(eqLen(1), g) - 1) < 1e-3, 'p2 E 漏光以后差不多回到原样');
+    const optD = T(eqLen(0.5), g) > T(eqLen(1), g);
+    check(Math.abs(T(eqLen(1e-6), g) / T(eqLen(1), g) - 1) < 1e-3, 'p2 D 漏光以后差不多回到原样');
+    const optE = T(1, g + 1) > base;
     const p2 = chosen([optA, optB, optC, optD, optE]);
 
     // p3（秒）

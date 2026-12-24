@@ -78,11 +78,11 @@ export const verification: Verification = {
       [1, -1, 1],
     ];
     const quantities = [
-      [0, 1, 0],
       [1, 0, 0],
+      [0, 1, 0],
       [0, 0, 1],
-      [0, 1, 1],
       [0, 1, -1],
+      [0, 1, 1],
     ];
     const p1 = quantities.flatMap((q, i) => (rank([...A1, q]) === rank(A1) ? [i + 1] : []));
     const cases: number[][] = [];
@@ -133,11 +133,11 @@ export const verification: Verification = {
     const slanted = grids.filter((g) => g[0] + g[3] === 3);
     if (slanted.length !== 1 || slanted[0].join() !== '1,8,7,2') throw new Error('p3：添上斜着的读数以后应当只剩一组');
 
-    // p4：选项依次是先填的赢、乙赢、后填的赢、甲赢
+    // p4：选项依次是乙赢、先填的赢、后填的赢、甲赢
     const outcomes = [3, 5].map((p) => [firstPlayerWins(p, true), firstPlayerWins(p, false)]);
     if (outcomes[0].join() !== outcomes[1].join()) throw new Error('p4：模 3 和模 5 的结果不同');
     const [jiaFirst, jiaSecond] = outcomes[0];
-    const p4 = jiaFirst ? (jiaSecond ? 4 : 1) : jiaSecond ? 3 : 2;
+    const p4 = jiaFirst ? (jiaSecond ? 4 : 2) : jiaSecond ? 3 : 1;
     const random = rng(105);
     if (jiaWinsAgainstStrategy(true, 20_000, random) + jiaWinsAgainstStrategy(false, 20_000, random) !== 0) throw new Error('p4：乙的策略输过');
 

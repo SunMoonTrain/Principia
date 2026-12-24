@@ -25,11 +25,11 @@ export const verification: Verification = {
     const P = Math.PI;
     // p1：混进来的 u 让读数变多少
     const noises: [(x: number) => number, number[], number][] = [
-      [(x) => 0.1 * Math.cos(6.5 * x), [], (0.1 / P) * (Math.sin(0.5 * P) / 0.5 + Math.sin(13.5 * P) / 13.5)],
-      [(x) => (x >= 0 && x <= 0.1 ? 1 : 0), [0, 0.1], Math.sin(0.7) / (7 * P)],
       [(x) => 100 * Math.cos(8 * x), [], (100 / P) * (Math.sin(P) + Math.sin(15 * P) / 15)],
-      [(x) => 0.5 * Math.cos(7 * (x - 0.1)), [], 0.5 * Math.cos(0.7)],
+      [(x) => (x >= 0 && x <= 0.1 ? 1 : 0), [0, 0.1], Math.sin(0.7) / (7 * P)],
       [(x) => 5 * Math.sin(7 * x), [], (-5 / P) * ((Math.cos(14 * P) - Math.cos(-14 * P)) / 28)],
+      [(x) => 0.5 * Math.cos(7 * (x - 0.1)), [], 0.5 * Math.cos(0.7)],
+      [(x) => 0.1 * Math.cos(6.5 * x), [], (0.1 / P) * (Math.sin(0.5 * P) / 0.5 + Math.sin(13.5 * P) / 13.5)],
     ];
     const p1 = noises.flatMap(([u, breaks, closed], i) => {
       const extra = cosCoefficient(u, P, 7, breaks);

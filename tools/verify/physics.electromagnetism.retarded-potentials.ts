@@ -27,7 +27,7 @@ export const verification: Verification = {
   lesson: 'physics.electromagnetism.retarded-potentials',
   notes: {
     p1: '每圈多用 vT/c，四十圈晚 40vT/c；和追及核对：木卫一每 42.5 小时露面一次，地球从 7×10¹¹ m 处以 30 km/s 离开，对光追上地球的时刻二分，取第 0、1、40 次看到的时刻相减（光走的这段时间里地球又远了一点，差万分之一）。',
-    p2: '单程 1.28 s。反应时间 w 从 0 到 5 s 取遍，排出两头录到的空当：休斯敦接话，休斯敦录到 w，月亮上录到 w + 2.56；宇航员接话正好对调。A 两份一样长（错），B 空当 3.0 s 时 w = 0.44 s（错），C 月亮上录到不足 0.5 s（错），D 休斯敦录到不足 0.5 s（对），E 宇航员 1 s 内答话录不到（对）。',
+    p2: '单程 1.28 s。反应时间 w 从 0 到 5 s 取遍，排出两头录到的空当：休斯敦接话，休斯敦录到 w，月亮上录到 w + 2.56；宇航员接话正好对调。A 两份一样长（错），B 休斯敦录到不足 0.5 s（对），C 月亮上录到不足 0.5 s（错），D 空当 3.0 s 时 w = 0.44 s（错），E 宇航员 1 s 内答话录不到（对）。',
     p3: '距离 = c·Δt/2，Δt = (1.2/48)·52 μs；和二分核对：塔在 −20 km，住家在原点，对大楼的坐标二分，使两条路的时间差等于 Δt。',
     p4: '弧长 0.75πD、直径 D 除以每拍走的路；和数值核对：把 270° 的弧切成折线求长，再在弧上逐对比较求最远的两点。',
   },
@@ -51,10 +51,10 @@ export const verification: Verification = {
       check(Math.abs(gapM(w).moon - w) < 1e-9 && Math.abs(gapM(w).earth - w - 2 * ONE_WAY) < 1e-9, 'p2 宇航员接话的空当');
     }
     const A = thinks.every((w) => Math.abs(gapE(w).earth - gapE(w).moon) < 1e-9);
-    const thinkFor3 = bisect((w) => gapM(w).earth - 3.0, 0, 5);
-    const B = Math.abs(thinkFor3 - 3.0) < 0.01;
+    const B = thinks.some((w) => gapE(w).earth < 0.5);
     const C = thinks.some((w) => gapE(w).moon < 0.5);
-    const D = thinks.some((w) => gapE(w).earth < 0.5);
+    const thinkFor3 = bisect((w) => gapM(w).earth - 3.0, 0, 5);
+    const D = Math.abs(thinkFor3 - 3.0) < 0.01;
     const E = !thinks.some((w) => gapM(w).earth <= 1.0);
     check(Math.abs(thinkFor3 - 0.44) < 1e-9, 'p2 宇航员想了 0.44 秒');
     const p2 = chosen([A, B, C, D, E]);

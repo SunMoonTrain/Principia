@@ -13,7 +13,7 @@ export const verification: Verification = {
   lesson: 'physics.newtonian-mechanics.rotation-law',
   notes: {
     p1: '0.20 + 1.5 × 0.20；和取双子座自己的 I = 4.0×10³ kg·m²，先用 RK4 带着 1.5I 积 50 秒，二分出转到每秒 0.20 圈所要的力矩，再用同一个力矩、只剩 I，接着积 50 秒核对。另验换一个 I，结果不变。',
-    p2: '杆的质量、长、力、时间都取 1，分成 20000 小段数值求转动惯量，力矩 F·x 除以它得 α。推中间：质心速度 1，手走 1/2；推一头：质心速度 1，没推的那一头速度 −2，手走 2。所以 A 错、B 对、C 错（−2 不是 0）、D 错（没有力矩，α = 0）、E 对。',
+    p2: '杆的质量、长、力、时间都取 1，分成 20000 小段数值求转动惯量，力矩 F·x 除以它得 α。推中间：质心速度 1，手走 1/2；推一头：质心速度 1，没推的那一头速度 −2，手走 2。所以 A 对、B 错、C 错（−2 不是 0）、D 错（没有力矩，α = 0）、E 对。',
     p3: '手的加速度 2g，t = √(2·0.80/2g)；和取 M = 0.30 kg、R = 0.025 m，RK4 积分 dω/dt = MgR/I、放线速度 Rω，到放出 0.80 m 为止核对。',
     p4: 'x = I/(Mh)；和用 RK4 分别积分钟（θ″ = −Mgh sinθ/I）与悬在转轴下 x 处、自由摆的小球（φ″ = −g sinφ/x），都从 40° 放开，二分出 0.5 s 时角度相同的 x 核对，再验 25°、70° 放开、0.9 s 时也同步。',
   },
@@ -39,8 +39,8 @@ export const verification: Verification = {
     };
     const jia = push(0);
     const yi = push(0.5);
-    const optA = yi.vC < jia.vC - 1e-9;
-    const optB = Math.abs(yi.vC - jia.vC) < 1e-9;
+    const optA = Math.abs(yi.vC - jia.vC) < 1e-9;
+    const optB = yi.vC < jia.vC - 1e-9;
     const optC = Math.abs(yi.vFar) < 1e-6;
     const later = rk4((_t, _s) => [0 / Irod], [yi.omega], 0, 10, 100)[0];
     const optD = later < yi.omega - 1e-9;

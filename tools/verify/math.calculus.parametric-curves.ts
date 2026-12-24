@@ -15,7 +15,7 @@ export const verification: Verification = {
   },
   compute() {
     const rear = (t: number) => [10 * t - 3 * t * t - 5, 4 * t * t - 5 * t + 2];
-    const points = [[3, 1], [2.6, 1.8], [1.2, 0.4], [1.4, 1.8], [1.4, 0.2]];
+    const points = [[3, 1], [1.2, 0.4], [2.6, 1.8], [1.4, 1.8], [1.4, 0.2]];
     const [px, py] = rear(1);
     const slope = derivativeAt(asFunctionOfX((t) => rear(t)[0], (t) => rear(t)[1], 1), px);
     const onTangent = points

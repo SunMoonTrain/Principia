@@ -26,7 +26,7 @@ export const verification: Verification = {
   lesson: 'math.analysis.bounded-monotone',
   notes: {
     p1: '办法一：按 x_{n+1} = x_n/2 + 1 从 1、2、6 各迭代 200 步，确认乙递增、甲不变、丙递减，取丙的最后一项作极限，再找丙、乙首次相差不到 0.1 的那一次，并核对以后都不到 0.1。办法二：逐次记下每次吃的片数，各自按 2 的负幂衰减再求和。两种办法结果相同。',
-    p2: '办法一：取四列满足条件的纪录（缩短的分钟数是 20/(n(n+1))；依次 1, 2, 1/2, 1/4, …；60/2^n；1/n²），逐条找反例。办法二：A、B、D 各用一个写明的例子驳倒；E 用计数（缩短不少于 δ 的至多 t₁/δ 次），C 用同一个计数对每个 δ 都成立。两种办法结果相同。',
+    p2: '办法一：取四列满足条件的纪录（缩短的分钟数是 20/(n(n+1))；依次 1, 2, 1/2, 1/4, …；60/2^n；1/n²），逐条找反例。办法二：C、D、E 各用一个写明的例子驳倒；B 用计数（缩短不少于 δ 的至多 t₁/δ 次），A 用同一个计数对每个 δ 都成立。两种办法结果相同。',
     p3: '按递推式从 a₁ = 0 迭代 500 步，确认单调递增、有界，取最后一项。',
     p4: '对 (1 − 1/n)ⁿ（用 exp(n·ln(1 − 1/n)) 算）做 Richardson 外推。',
   },
@@ -64,11 +64,11 @@ export const verification: Verification = {
       return s;
     };
     const claims: ((r: (typeof records)[number]) => boolean)[] = [
-      (r) => r.t1 - sum(r.d, 1, 1e5) < 60, // A：总有一天短于一小时
-      (r) => Array.from({ length: 500 }, (_, i) => r.d(i + 2) < r.d(i + 1)).every(Boolean), // B：缩短得一次比一次少
-      (r) => sum(r.d, 1e5, 1e6) < 1e-3, // C：尾部加起来任意小，有极限
+      (r) => sum(r.d, 1e5, 1e6) < 1e-3, // A：尾部加起来任意小，有极限
+      (r) => Array.from({ length: 1e4 }, (_, i) => r.d(1e4 + i)).every((d) => d < MS), // B
+      (r) => r.t1 - sum(r.d, 1, 1e5) < 60, // C：总有一天短于一小时
       (r) => Array.from({ length: 500 }, (_, i) => r.d(i + 1)).some((d) => !(d > 0)), // D：到了极限以后就不能再缩短
-      (r) => Array.from({ length: 1e4 }, (_, i) => r.d(1e4 + i)).every((d) => d < MS), // E
+      (r) => Array.from({ length: 500 }, (_, i) => r.d(i + 2) < r.d(i + 1)).every(Boolean), // E：缩短得一次比一次少
     ];
     const p2 = claims.flatMap((c, i) => (records.every(c) ? [i + 1] : []));
     // p2 办法二：t_n 总大于 0，缩短不少于 δ 的次数不超过 t₁/δ，所以对每个 δ 都只有有限次
@@ -82,11 +82,11 @@ export const verification: Verification = {
       return c;
     };
     const byArgument = [
-      100 < 60, // A：t_n = 100 + 20/n 的下确界是 100
-      2 < 1, // B：第二次缩短 2 分钟，第一次缩短 1 分钟
-      [1, 0.1, 0.01].every((delta) => Number.isFinite(maxDrops(120, delta))), // C：递减而缩不到 0 以下
+      [1, 0.1, 0.01].every((delta) => Number.isFinite(maxDrops(120, delta))), // A：递减而缩不到 0 以下
+      maxDrops(120, MS) <= 120 / MS, // B
+      100 < 60, // C：t_n = 100 + 20/n 的下确界是 100
       false, // D：t_m = L 时 t_{m+1} < L，和 L 是下确界矛盾
-      maxDrops(120, MS) <= 120 / MS, // E
+      2 < 1, // E：第二次缩短 2 分钟，第一次缩短 1 分钟
     ].flatMap((ok, i) => (ok ? [i + 1] : []));
     if (byArgument.join() !== p2.join()) throw new Error('p2：两种办法结果不同');
 

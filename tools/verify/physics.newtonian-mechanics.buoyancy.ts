@@ -16,7 +16,7 @@ export const verification: Verification = {
   lesson: 'physics.newtonian-mechanics.buoyancy',
   notes: {
     p1: '30×(1 − 1/7.2) t；和数值核对：把铁牛当成长方体，用上下表面压力之差求浮力，两只船当成竖直的柱体，绳索不伸长、牛没有离底时吃水不变，由船的受力平衡二分出牛对河底的压力减到零时卸掉的土。',
-    p2: '薄片厚 d、坑深 h，水从下面推的压力减去空气从上面压的压力等于重力，二分出 h：d = 1 mm 时 h = 0.2 mm。A 削薄后质量和体积按同一比例变，密度仍是 1200（错）；B 水面以下没有水的地方体积是 (d + h)S，是薄片体积的 1.2 倍（错）；C d = 0.5 mm 时 h = 0.1 mm，更浅（错）；D ρ水(d + h)S = ρ木dS（对）；E 上表面沾湿、没有坑时，上下表面压力之差小于重力（对）。',
+    p2: '薄片厚 d、坑深 h，水从下面推的压力减去空气从上面压的压力等于重力，二分出 h：d = 1 mm 时 h = 0.2 mm。A 削薄后质量和体积按同一比例变，密度仍是 1200（错）；B 水面以下没有水的地方体积是 (d + h)S，是薄片体积的 1.2 倍（错）；C ρ水(d + h)S = ρ木dS（对）；D d = 0.5 mm 时 h = 0.1 mm，更浅（错）；E 上表面沾湿、没有坑时，上下表面压力之差小于重力（对）。',
     p3: '水里浸入 3/5，木块密度 600；液体里浸入 3/4，液体密度 600/(3/4)；和对木块列「浮力 = 重力」、用 bisect 解液体密度核对。',
     p4: '空气浮力减去氦气的重力：(1.29 − 0.18)×5.0；和列「浮力 = 氦气重力 + mg」、用 bisect 解 m 核对。题目问的是临界值。',
   },
@@ -46,8 +46,8 @@ export const verification: Verification = {
     check(Math.abs(h1 - 0.2e-3) < 1e-9, 'p2 厚 1 mm 时坑深 0.2 mm');
     const optA = (rhoE * S * 0.5e-3) / (S * 0.5e-3) < rhoW;
     const optB = Math.abs((d1 + h1) * S - d1 * S) < 1e-12;
-    const optC = pit(0.5e-3) > h1;
-    const optD = Math.abs(rhoW * (d1 + h1) * S - rhoE * d1 * S) < 1e-12;
+    const optC = Math.abs(rhoW * (d1 + h1) * S - rhoE * d1 * S) < 1e-12;
+    const optD = pit(0.5e-3) > h1;
     const optE = boxBuoyancy(rhoW, S, d1, 0.05) < rhoE * g * d1 * S;
     const p2 = chosen([optA, optB, optC, optD, optE]);
 

@@ -68,8 +68,8 @@ export const verification: Verification = {
     }
     const outcomes = [
       [0, 0],
-      [1, -1],
       [-1, 1],
+      [1, -1],
       [-1, -1],
       [1, 1],
     ];

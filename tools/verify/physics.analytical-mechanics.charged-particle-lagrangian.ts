@@ -103,7 +103,7 @@ export const verification: Verification = {
     });
     const moves = (dx: number, dy: number): boolean => centers.every((c) => Math.hypot(c[0] - dx * dv, c[1] - dy * dv) < 1e-3);
     const sameEverywhere = centers.every((c) => Math.hypot(c[0] - centers[0][0], c[1] - centers[0][1]) < 1e-3);
-    const p1 = chosen([moves(0, 1), moves(0, -1), moves(1, 0), moves(-1, 0), !sameEverywhere]);
+    const p1 = chosen([moves(1, 0), moves(-1, 0), moves(0, 1), moves(0, -1), !sameEverywhere]);
     agree((m1 * dv1 * 1000) / (q1 * B1), 6.27, 'p1 解答里的毫米数', 5e-3);
 
 
