@@ -5,10 +5,10 @@ title: |
 goal: |
   会用群作用证明柯西定理和西罗的三个定理，并求西罗子群的可能个数。
 prerequisites: [math.abstract-algebra.class-equation, math.abstract-algebra.permutation-parity]
-minutes: 83
+minutes: 88
 summary: |
-  有限群元素个数的因数中，素数的幂都有子群；最大的两两共轭。
-status: written
+  素数的幂整除有限群的元素个数，就有子群；西罗$p$子群两两共轭。
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -68,7 +68,7 @@ $e$落单，那么至少还有一个${g\ne e}$也落单，满足${g^2=e}$。只�
 别和:term[稳定子]{id="math.abstract-algebra.stabilizer"}（stabilizer）弄混。稳定子是取定一个点，找不挪动它的群元素。$X^P$是找谁也挪不动的点。
 
 ::anchor{id="thm-fixed-point-congruence"}
-**定理**　设$p$是素数，整数${k\ge0}$，群$P$有$p^k$个元素，作用在有限集$X$上。则${|X|\equiv|X^P|\pmod p}$。
+**定理**　设$p$是素数，整数${k\ge0}$，群$P$有$p^k$个元素，作用在有限集（finite set）$X$上。则${|X|\equiv|X^P|\pmod p}$。
 
 读法：把不动点拿走，剩下的点的个数是$p$的倍数。
 
@@ -121,7 +121,7 @@ $G$有限也丢不得。对无限的:term[群]{id="math.abstract-algebra.group"}
 
 拿$S_4$试。${24=8\times3}$，想从 2 个元素加到 4 个，再加到 8 个。先取${H=\{e,(1\ 2)\}}$。要添一个$g$，使$H$和$gH$合起来还是子群。
 
-最省事的是这样的$g$：用它去:term[共轭]{id="math.abstract-algebra.conjugate"}，$H$整个不变，而且${g^2\in H}$。由[换标签的定理](lesson:math.abstract-algebra.symmetric-groups#thm-relabel)，共轭$(1\ 2)$，就是把 1、2 换成$g$送它们去的数。所以$g$得让 1、2 还待在 1、2 这两个位置上。这样的$g$有 4 个：
+最省事的是这样的$g$：用它去:term[共轭]{id="math.abstract-algebra.conjugate"}，$H$整个不变，而且${g^2\in H}$。由[换标签的定理](lesson:math.abstract-algebra.symmetric-groups#thm-relabel)，共轭$(1\ 2)$，就是把 1、2 换成$g$送它们去的数。所以$g$得让 1、2 还待在 1、2 这两个位置上。这样的$g$有 4 个，平方都是$e$：
 
 $$
 K=\{e,\ (1\ 2),\ (3\ 4),\ (1\ 2)(3\ 4)\}.
@@ -129,7 +129,7 @@ $$
 
 它正好就是 4 个元素的子群。
 
-再问哪些$g$共轭以后$K$不变。$K$里的:term[对换]{id="math.abstract-algebra.transposition"}（transposition）只有$(1\ 2)$和$(3\ 4)$。所以 12 和 34 这两对，$g$要么各自保住，要么互换。这样的$g$有${2\times2\times2=8}$个，又组成了 8 个元素的子群。
+再问哪些$g$共轭以后$K$不变。$K$里的:term[对换]{id="math.abstract-algebra.transposition"}（transposition）只有$(1\ 2)$和$(3\ 4)$。所以 12 和 34 这两对，$g$要么各自保住，要么互换。这样的$g$有${2\times2\times2=8}$个，平方都在$K$里，又组成了 8 个元素的子群。
 
 两步问的是同一个问题：哪些$g$共轭以后，子群整个不变？
 
@@ -167,7 +167,7 @@ $S_4$里那两步都走得动，是碰巧吗？关键在正规化子比$H$大。
 :::proof
 **证明**：令$X$为$H$在$G$里的全部左陪集。让$H$左乘：${h\cdot(gH)=hgH}$。${gH=g'H}$时${hgH=hg'H}$，所以规定和代表元无关。
 
-$e$不挪动陪集。先用$h'$、再用$h$，得到$hh'gH$。这和直接用$hh'$一样，所以这是群作用。
+$e$不挪动陪集。先用$h'$、再用$h$，就是用$hh'$。所以和上一个证明一样，这是群作用。
 
 $gH$是不动点，就是每个${h\in H}$都满足${hgH=gH}$。这又就是每个$g^{-1}hg$都在$H$里。换句话说，$g^{-1}Hg$含在$H$里。两边元素一样多，所以${g^{-1}Hg=H}$。
 
@@ -189,6 +189,18 @@ $gH$是不动点，就是每个${h\in H}$都满足${hgH=gH}$。这又就是每�
 
 边界情况：$p$不整除$|G|$时，最高次幂是${p^0=1}$。这时的西罗子群就是$\{e\}$。
 
+前面从$\{e,(1\ 2)\}$往上加，:term[正规化子]{id="math.abstract-algebra.normalizer"}每次正好多一层。换成${H=\{e,(1\ 2)(3\ 4)\}}$就不是了。:term[共轭]{id="math.abstract-algebra.conjugate"}以后$H$不变，就是 12、34 这两对各自保住，或者互换，正是上面那 8 个元素。从 2 个一下到了 8 个，跨了两层。
+
+只想加一层，就到:term[商群]{id="math.abstract-algebra.quotient-group"}$N_G(H)/H$里去挑。它有${8\div2=4}$个元素，其中$(1\ 2)H$的:term[阶]{id="math.abstract-algebra.element-order"}是 2。把$H$和$(1\ 2)H$合起来，是
+
+$$
+\{e,\ (1\ 2)(3\ 4),\ (1\ 2),\ (3\ 4)\},
+$$
+
+正好是 4 个元素的子群。改挑$(1\ 3)(2\ 4)H$，它的阶也是 2，合出来的是$e$和三个两两对调，又是一个 4 个元素的子群。
+
+所以要往上加一层，只要商群里有阶为$p$的元素。这正归:term[柯西定理]{id="math.abstract-algebra.cauchy-theorem"}管。
+
 ::anchor{id="thm-sylow-existence"}
 **定理（第一定理）**　设$p$是素数，整数${i\ge0}$，$G$是有限群。(1) 若$p^i$整除$|G|$，则$G$有$p^i$个元素的子群。(2) 若$p^{i+1}$整除$|G|$，则$G$的每个$p^i$个元素的子群$H$，都含在某个$p^{i+1}$个元素的子群里，并且在其中正规。
 
@@ -197,7 +209,7 @@ $gH$是不动点，就是每个${h\in H}$都满足${hgH=gH}$。这又就是每�
 :::proof
 **证明**：先证 (2)。${[G:H]=|G|\div p^i}$。$p^{i+1}$整除$|G|$，所以这个:term[指数]{id="math.abstract-algebra.index"}是$p$的倍数。由[两个指数同余的定理](lesson:math.abstract-algebra.sylow#thm-coset-fixed-points)，$[N_G(H):H]$也是$p$的倍数。
 
-记${N=N_G(H)}$。$H$在里面正规，所以有:term[商群]{id="math.abstract-algebra.quotient-group"}$N/H$，它有$[N:H]$个元素。由:term[柯西定理]{id="math.abstract-algebra.cauchy-theorem"}，它有一个:term[阶]{id="math.abstract-algebra.element-order"}为$p$的元素$xH$。
+记${N=N_G(H)}$。$H$在里面正规，所以有商群$N/H$，它有$[N:H]$个元素。由柯西定理，它有一个阶为$p$的元素$xH$。
 
 把$xH$的$p$个幂摊开，合成$N$的一个子集：
 
@@ -209,7 +221,7 @@ $$
 
 设${u,v\in K}$。商群里${uv^{-1}H=(uH)(vH)^{-1}}$，仍在$\langle xH\rangle$里。所以${uv^{-1}\in K}$，$K$是子群。
 
-用$N$的元素去:term[共轭]{id="math.abstract-algebra.conjugate"}，$H$都不变。$K$含在$N$里，所以$H$在里面也正规。
+用$N$的元素去共轭，$H$都不变。$K$含在$N$里，所以$H$在里面也正规。
 
 再证 (1)。$\{e\}$有$p^0$个元素。由 (2)，只要$p$的下一个幂还整除$|G|$，就能再加一层，一直加到$p^i$。
 :::
@@ -222,7 +234,13 @@ $S_4$的 8 个元素的:term[子群]{id="math.abstract-algebra.subgroup"}，上�
 
 随手拿一个 4 个元素的子群$Q$来问，比如$(1\ 2\ 3\ 4)$的四个幂。$Q$把三种分法换来换去：$(1\ 2\ 3\ 4)$把 12、34 换成 23、41，再转一次又换回来。可 13、24 换成 24、31，还是它自己。
 
-三种分法是奇数个，$Q$有 4 个元素，所以一定有一种分法落单。落单的是 13、24，$Q$就整个装进了由它造出的那个 8 个元素的子群。一般的证明就是这几句话，把分法换成:term[陪集]{id="math.abstract-algebra.coset"}。
+三种分法是奇数个，$Q$有 4 个元素，所以一定有一种分法落单。落单的是 13、24，$Q$就整个装进了由它造出的那个 8 个元素的子群。
+
+一般的:term[群]{id="math.abstract-algebra.group"}里没有分法可看，得换个说法。
+
+设$P$由保住 13、24 的 8 个换法组成。两个换法$\sigma$、$\tau$把 13、24 送到同一种分法，就是$\sigma^{-1}\tau$保住 13、24。这又就是${\sigma P=\tau P}$。所以三种分法，正好对应$P$的三个左:term[陪集]{id="math.abstract-algebra.coset"}。
+
+一般的证明还是上面那几句话，只把分法换成陪集。
 
 ::anchor{id="thm-sylow-conjugacy"}
 **定理（第二定理）**　设$p$是素数，$G$是:term[有限群]{id="math.abstract-algebra.finite-group"}，$P$是$G$的:term[西罗$p$子群]{id="math.abstract-algebra.sylow-subgroup"}（Sylow $p$-subgroup）。(1) 设整数${i\ge0}$，$Q$是$G$的$p^i$个元素的子群，则有${g\in G}$使${Q\subseteq gPg^{-1}}$。(2) $G$的任意两个西罗$p$子群互相:term[共轭]{id="math.abstract-algebra.conjugate"}。
@@ -237,7 +255,7 @@ $S_4$的 8 个元素的:term[子群]{id="math.abstract-algebra.subgroup"}，上�
 再证 (2)。设$Q$也是西罗$p$子群。它含在$gPg^{-1}$里，两者的元素又一样多，所以相等。
 :::
 
-元素个数得是$p$的最高次幂，(2) 才成立。$\{e,(1\ 2)\}$和$\{e,(1\ 2)(3\ 4)\}$都是$S_4$的 2 个元素的子群。可共轭不改变:term[轮换型]{id="math.abstract-algebra.cycle-type"}（cycle type），它们不共轭。
+元素个数不是$p$的最高次幂时，(2) 就不一定成立。$\{e,(1\ 2)\}$和$\{e,(1\ 2)(3\ 4)\}$都是$S_4$的 2 个元素的子群。可共轭不改变:term[轮换型]{id="math.abstract-algebra.cycle-type"}（cycle type），它们不共轭。
 
 ### 第三定理：有几个
 
@@ -283,7 +301,7 @@ $Q$也含在$N$里。$|N|$整除$|G|$，其中$p$的次数不会更高。所以�
 
 再看$n_2$。它整除 5，又是奇数，可能是 1 或 5，凭这两条定不下来。候选不止一个时，取哪个要看具体的群。
 
-$A_4$和$S_4$的$n_2$都整除 3，又是奇数，候选都是 1 和 3。$A_4$的西罗 2 子群有 4 个元素，里面不能有 3-轮换。除去 8 个 3-轮换正好剩 4 个，所以${n_2=1}$。$S_4$却取了 3，见例 1。
+$A_4$和$S_4$的$n_2$都整除 3，又是奇数，候选都是 1 和 3。$A_4$的西罗 2 子群有 4 个元素，里面不能有 3-轮换。除去 8 个 3-轮换正好剩 4 个，所以${n_2=1}$。$S_4$取哪一个，见例 1。
 
 ::anchor{id="thm-sylow-theorems"}
 三条定理合称:term[西罗定理]{id="math.abstract-algebra.sylow-theorems"}（Sylow theorems）。设$p$是素数，$G$是有限群，$p^a$是整除$|G|$的$p$的最高次幂。则$G$有西罗$p$子群，它们两两共轭。它们的个数除以$p$余 1，并且整除${|G|\div p^a}$。
@@ -292,7 +310,7 @@ $A_4$和$S_4$的$n_2$都整除 3，又是奇数，候选都是 1 和 3。$A_4$�
 
 12 的因数是 1、2、3、4、6、12。1、12 总取得到，就是$\{e\}$和整个群。2、3、4 是素数的幂，由[第一定理](lesson:math.abstract-algebra.sylow#thm-sylow-existence)，凡是 12 个元素的:term[群]{id="math.abstract-algebra.group"}都有。剩下一个 6，$A_4$就没有。
 
-要是把 6 换成 15 或别的数呢？见第 7 题。
+12 说完了。哪些数，只要整除元素个数，不论哪个有限群都取得到？见第 7 题。
 
 ## 几何图像
 
@@ -304,7 +322,7 @@ $A_4$和$S_4$的$n_2$都整除 3，又是奇数，候选都是 1 和 3。$A_4$�
 
 ![上排三个正方形牌桌并排，四个角上写着人的编号，坐对角的两人用强调色的线连起来。左桌从左上起顺时针是 1、3、2、4，线连着 1 和 2、3 和 4，桌下写着 12、34 搭档。中桌从左上起顺时针是 1、2、3、4，线连着 1 和 3、2 和 4，桌下写着 13、24 搭档。右桌从左上起顺时针是 1、2、4、3，线连着 1 和 4、2 和 3，桌下写着 14、23 搭档。下排是三个圆角长框，从同一个中心分别向左、向上、向右伸出，左框是细实线，上框是强调色，右框是虚线。三个框的公共部分写着 4 个元素：e 和三个两两对调。每个框单独的部分各写着 4 个元素，左框是对换 12、34 和 4-轮换 1324、1423，上框是对换 13、24 和 4-轮换 1234、1432，右框是对换 14、23 和 4-轮换 1243、1342](partners.svg)
 
-上排是例 1 的三种搭档法，连着强调色线的两人是搭档。下排的三个长框，是$S_4$的三个 8 个元素的:term[子群]{id="math.abstract-algebra.subgroup"}，左、上、右依次对应左、中、右三桌。
+上排是例 1 的三种搭档法，连着强调色线的两人是搭档。下排的三个长框，各是$S_4$的一个:term[子群]{id="math.abstract-algebra.subgroup"}，有 8 个元素。左、上、右依次对应左、中、右三桌。
 
 每个框由保住那种搭档法的:term[置换]{id="math.abstract-algebra.permutation"}组成，公共的 4 个保住全部三种。三个框合起来有${4+3\times4=16}$个元素，$S_4$剩下的 8 个都是 3-:term[轮换]{id="math.abstract-algebra.cycle"}。
 
@@ -357,7 +375,7 @@ $$
 
 ## 常见误区
 
-- 「一个素数只对应一个:term[西罗子群]{id="math.abstract-algebra.sylow-subgroup"}（Sylow subgroup）。」不对：$S_4$的西罗 3 子群有 4 个。只有一个，当且仅当它正规。
+- 「一个素数只对应一个:term[西罗子群]{id="math.abstract-algebra.sylow-subgroup"}（Sylow subgroup）。」不对：$S_3$的三个:term[对换]{id="math.abstract-algebra.transposition"}（transposition），各和$e$组成一个西罗 2 子群，共有 3 个。只有一个，当且仅当它正规。
 - 「:term[西罗定理]{id="math.abstract-algebra.sylow-theorems"}（Sylow theorems）算出$n_p$有几个候选，每个候选就都有:term[有限群]{id="math.abstract-algebra.finite-group"}取到。」不对：第三定理只是把别的数排除掉。22 除以 3 余 1，看着合格。可霍尔（Marshall Hall）1967 年证明，没有哪个有限群恰好有 22 个西罗 3 子群。
 - 「元素个数是$p$的幂的:term[子群]{id="math.abstract-algebra.subgroup"}，就是西罗$p$子群。」不对：得是整除$|G|$的最高次幂。$\{e,(1\ 2)\}$是$S_4$的 2 个元素的子群，可 2 的最高次幂是 8。它只是装在某个西罗 2 子群里。
 - 「$H$的:term[正规化子]{id="math.abstract-algebra.normalizer"}，是整个:term[群]{id="math.abstract-algebra.group"}的:term[正规子群]{id="math.abstract-algebra.normal-subgroup"}。」不对：说的是$H$在自己的正规化子里正规。例 1 里${n_2=3}$，8 个元素的子群，正规化子只有${24\div3=8}$个元素，就是它自己。它在$S_4$里不正规。

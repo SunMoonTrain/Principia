@@ -6,15 +6,17 @@
 // - p1：「能断定」= 每个这么多元素的群里都成立。拿三个真有这么多元素的群当证人：
 //   循环群 Z_N、Z_{N/49}×Z_7（把 49 拆开）、魔方群本身（角块、棱块的换位加朝向）。有一个群里不成立就不能断定；
 //   三个群里都成立的，另外要有依据：11 是 N 的素因子（柯西），125 是 5 在 N 里的最高次幂（西罗第一定理）。
-// - p2：真造出 2026 个元素的两个群（循环群、正 1013 边形的对称），逐个元素求阶。
+// - p2：真造出 M_24（x+1、2x、-1/x 和马蒂厄的那个置换），用施赖埃尔-西姆斯算法求元素个数并判断属不属于它，
+//   把 S_24 里 23-轮换的正规化子的 506 个元素逐个拿去判，直接数出 |N_G(P)|；另用大整数对四个候选逐个查第三定理，两种办法比对。
 // - p3：真造出 80 个元素、5 个元素的子群不止一个的群（F_16 的加法群配上乘 5 次单位根），逐个元素求阶，
 //   16 个元素的子群由「阶是 2 的幂的元素」逐个生成、合并来数。
 // - p4：枚举 8! 种换法，逐种看每两队相遇的轮次变不变；对阵表的张数由去重直接数。
+//   16 支球队：由「先分成两半区、每半区再排」的递推用大整数算张数，和 16! ÷ 2^15 比对；递推先在 4、8 支上和枚举对过。
 //
 // 另外核讲解、例题、图和难题、思考题里的数（不对时直接抛错，不参与比对），见 checkLesson、checkHardProblems：
 // - A_4、S_4 的全部子群；S_4 的西罗子群、正规化子、两个指数模 p 同余；S_5 的西罗 5 子群 6 个；讲解里 (1 2 3) 怎样换四个 3 元子群。
 // - dinners.svg：从图里读出六种分法，逐边核实线、虚线各一圈、合起来 10 条、六种互不相同、和下面写的次序一致。
-// - p5：p = 13、17、29、37、41、53 和 21 上 f 的三行、对合、不动点、|S|；p6：分块置换的元素个数；p7：A_4 的两个指数、A_5 没有 15 元子群；p8：x^4 = e、x^6 = e 的解数。
+// - p5：p = 13、17、29、37、41、53 和 21 上 f 的三行、对合、不动点、|S|，2000 以内的素数上轮流走都停在 y = z；p6：分块置换的元素个数；p7：A_4 的正规化子、80 元群没有 10、20、40 元子群、A_5 没有 15 元子群；p8：x^4 = e、x^6 = e 的解数，S_3 里合用的 n 只有 4。
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -129,31 +131,76 @@ function p1(): number[] {
 // ---------------------------------------------------------------------------
 // p2
 // ---------------------------------------------------------------------------
-/** Z_n ⋊ {±1}（正 n 边形的对称）或 Z_n × Z_2：元素 (k, s)。 */
-function p2(): number {
-  const n = 1013;
-  for (let d = 2; d * d <= n; d++) assert(n % d !== 0, '1013 不是素数');
-  const count = (flip: 1 | -1): number => {
-    let c = 0;
-    for (let k = 0; k < n; k++)
-      for (let s = 0; s < 2; s++) {
-        let x = k;
-        let t = s;
-        let o = 1;
-        while (x !== 0 || t !== 0) {
-          // (x, t)(k, s) = (x + (±1)^t k, t + s)
-          x = (((x + (t === 1 ? flip * k : k)) % n) + n) % n;
-          t = (t + s) % 2;
-          o++;
-        }
-        if (o === n) c++;
-      }
-    return c;
+/** 施赖埃尔-西姆斯：base 取 0…n−1，trans[i] 是把 i 送到 x 的一个元素（前面的点都不动）。 */
+function schreierSims(gens: number[][], n: number): { order: bigint; has: (g: number[]) => boolean } {
+  const id = Array.from({ length: n }, (_v, i) => i);
+  const mul = (g: number[], h: number[]): number[] => h.map((x) => g[x]); // 先做 h
+  const inv = (g: number[]): number[] => {
+    const r = new Array<number>(n).fill(0);
+    g.forEach((x, i) => (r[x] = i));
+    return r;
   };
-  const a = count(1);
-  const b = count(-1);
-  assert(a === b, '两个 2026 个元素的群结果不同，题目没有唯一答案');
-  return a;
+  const level: number[][][] = id.map(() => []);
+  const trans: Map<number, number[]>[] = id.map((i) => new Map([[i, id]]));
+  const sift = (g0: number[], from = 0): { g: number[]; at: number } => {
+    let g = g0;
+    for (let i = from; i < n; i++) {
+      const t = trans[i].get(g[i]);
+      if (!t) return { g, at: i };
+      g = mul(inv(t), g);
+    }
+    return { g, at: n };
+  };
+  const add = (g: number[], i: number): void => {
+    level[i].push(g);
+    // 轨道重新铺开，再把每个施赖埃尔生成元筛到下一层
+    const queue = [...trans[i].keys()];
+    while (queue.length) {
+      const x = queue.pop()!;
+      for (const h of level.slice(i).flat()) {
+        const y = h[x];
+        if (!trans[i].has(y)) {
+          trans[i].set(y, mul(h, trans[i].get(x)!));
+          queue.push(y);
+        }
+      }
+    }
+    for (const [x, t] of [...trans[i]])
+      for (const h of level.slice(i).flat()) {
+        const s = mul(inv(trans[i].get(h[x])!), mul(h, t));
+        const r = sift(s, i + 1);
+        if (r.at < n) for (let j = r.at; j > i; j--) add(r.g, j);
+      }
+  };
+  for (const g of gens) {
+    const r = sift(g);
+    if (r.at < n) for (let j = r.at; j >= 0; j--) add(r.g, j);
+  }
+  return { order: trans.reduce((o, t) => o * BigInt(t.size), 1n), has: (g) => sift(g).at === n };
+}
+
+function p2(): number {
+  // 点 0…22 是模 23 的剩余类，23 当作无穷远点
+  const mod = (x: number): number => ((x % 23) + 23) % 23;
+  const inv23 = (x: number): number => { for (let y = 1; y < 23; y++) if ((x * y) % 23 === 1) return y; throw new Error('没有逆'); };
+  const pts = Array.from({ length: 24 }, (_v, i) => i);
+  const squares = new Set(pts.slice(1, 23).map((x) => (x * x) % 23));
+  const shift = pts.map((x) => (x === 23 ? 23 : mod(x + 1)));
+  const dbl = pts.map((x) => (x === 23 ? 23 : mod(2 * x)));
+  const neg = pts.map((x) => (x === 23 ? 0 : x === 0 ? 23 : mod(-inv23(x))));
+  const delta = pts.map((x) => (x === 23 || x === 0 ? x : squares.has(x) ? mod(x ** 3 * inv23(9)) : mod(9 * x ** 3)));
+  const G = schreierSims([shift, dbl, neg, delta], 24);
+  const N = 2n ** 10n * 3n ** 3n * 5n * 7n * 11n * 23n;
+  assert(G.order === N, `造出的群有 ${G.order} 个元素，应是 ${N}`);
+  // 办法一：S_24 里 <x+1> 的正规化子是 x → ax + b（无穷远点不动），逐个判断属不属于 G
+  let inG = 0;
+  for (let a = 1; a < 23; a++) for (let b = 0; b < 23; b++) if (G.has(pts.map((x) => (x === 23 ? 23 : mod(a * x + b))))) inG++;
+  assert(inG % 23 === 0, '正规化子应含 P');
+  // 办法二：四个候选逐个查第三定理
+  const ok = [1n, 2n, 11n, 22n].filter((m) => (N / 23n) % m === 0n && (N / 23n / m) % 23n === 1n);
+  assert(ok.length === 1 && Number(ok[0]) === inG / 23, '两种办法不一致');
+  assert(N / 23n / ok[0] === 967680n, 'p2：西罗 23 子群的个数');
+  return inG / 23;
 }
 
 // ---------------------------------------------------------------------------
@@ -272,7 +319,11 @@ function p4(): number[] {
   }
   let base = '';
   for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8; j++) base += round(i, j);
-  return [sheets.get(base)!, sheets.size];
+  // 2n 支球队：分成两个半区（不分上下），每半区各排一张 n 支的表
+  const table = (n: number): bigint => (n === 1 ? 1n : (factB(n) / factB(n / 2) ** 2n / 2n) * table(n / 2) ** 2n);
+  assert(table(4) === 3n && table(8) === BigInt(sheets.size), 'p4：递推和枚举对不上');
+  assert(table(16) === factB(16) / 2n ** 15n && table(16) > 600000000n && table(16) < 700000000n, 'p4：16 支球队的张数');
+  return [sheets.get(base)!, sheets.size, Number(table(16) % 2n)];
 }
 
 // ---------------------------------------------------------------------------
@@ -438,8 +489,27 @@ function checkHardProblems(): void {
     const inS = new Set(S.map((t) => t.join()));
     assert(S.every((t) => inS.has(f(t).join()) && f(f(t)).join() === t.join()), 'p5：f 应是 S 上的对合');
     const fixed = S.filter((t) => f(t).join() === t.join()).map((t) => t.join());
-    if (n === 21) assert(S.length === 4 && fixed.join(' ') === '1,1,5 3,3,1', 'p5（3）');
+    if (n === 21) assert(S.length === 4 && fixed.join(' ') === '1,1,5 3,3,1', 'p5（4）');
     else assert(S.length % 2 === 1 && fixed.join(' ') === `1,1,${(n - 1) / 4}` && S.some((t) => t[1] === t[2]), `p5：n = ${n}`);
+  }
+  // p5（3）：p = 17 的那条路；2000 以内除以 4 余 1 的素数，从 (1,1,k) 出发轮流走都停在 y = z
+  assert(f([1, 7, 1]).join() === '3,1,5' && f([3, 1, 5]).join() === '1,7,1', 'p5：p = 29 的例子');
+  const walk = (k: number): number[][] => {
+    const path = [[1, 1, k]];
+    for (let swap = true; path[path.length - 1][1] !== path[path.length - 1][2]; swap = !swap) {
+      const [x, y, z] = path[path.length - 1];
+      path.push(swap ? [x, z, y] : f([x, y, z]));
+      assert(path.length < 100000, 'p5：没有停');
+    }
+    return path;
+  };
+  assert(walk(4).map((t) => t.join('')).join() === '114,141,312,321,122', 'p5（3）');
+  for (let n = 5; n < 2000; n += 4) {
+    let prime = true;
+    for (let d = 2; d * d <= n; d++) if (n % d === 0) prime = false;
+    if (!prime) continue;
+    const [x, y] = walk((n - 1) / 4).at(-1)!;
+    assert(x * x + 4 * y * y === n, 'p5（3）：终点');
   }
   // p6（2）：p = 2，8 个点分块造出来，应有 2^7 个；p = 3，9 个点，应有 3^4 个
   assert(generate([cyc(8, [1, 2]), cyc(8, [1, 3], [2, 4]), cyc(8, [1, 5], [2, 6], [3, 7], [4, 8])], 8).length === 128, 'p6：S_8');
@@ -448,20 +518,35 @@ function checkHardProblems(): void {
   const H = generate([cyc(4, [1, 2], [3, 4])], 4);
   const C = generate([cyc(4, [1, 2, 3])], 4);
   assert(normalizer(A4, H).length === 4 && normalizer(A4, C).length === 3, 'p7（1）');
+  // p7（2）：80 个元素的群写成 10 个点的置换：五盏灯各两个点（2i、2i+1），拨动偶数盏、转圈
+  const flip = (i: number, j: number): Perm => Array.from({ length: 10 }, (_v, x) => (x >> 1 === i || x >> 1 === j ? x ^ 1 : x));
+  const lamps = generate([flip(0, 1), Array.from({ length: 10 }, (_v, x) => (x + 2) % 10)], 10);
+  assert(lamps.length === 80 && lamps.filter((g) => order(g) === 5).length === 64, 'p3 解答的五盏灯');
+  assert(sizes(allSubgroups(lamps)) === '1,2,4,8,16,5,80'.split(',').map(Number).sort((a, b) => a - b).join(), 'p7（2）');
+  // 讲解：从 {e,(1 2)(3 4)} 往上，正规化子有 8 个，商群里挑两种，合出两个 4 元子群
+  assert(normalizer(S4, H).length === 8, '讲解：正规化子太大的例子');
+  for (const g of [cyc(4, [1, 2]), cyc(4, [1, 3], [2, 4])]) assert(generate([...H, g], 4).length === 4, '讲解：合起来是 4 元子群');
   const A5 = permutations(5).filter(isEven);
   assert(sizes(allSubgroups(A5)) === '1,2,3,4,5,6,10,12,60' && A5.filter((g) => order(g) === 5).length === 24, 'p7（3）');
   // p8
   const sol = (G: Perm[], n: number): number => G.filter((g) => n % order(g) === 0).length;
   assert(sol(S4, 4) === 16 && sol(S4, 6) === 18 && sol(permutations(3), 4) === 4, 'p8');
+  // p8（4）：S_3 里解恰有 n 个又不成子群的 n 只有 4（解数至多 6，所以查到 6 就够，多查一些）
+  const bad: number[] = [];
+  for (let n = 1; n <= 60; n++) {
+    const X = permutations(3).filter((g) => n % order(g) === 0);
+    if (X.length === n && generate(X, 3).length !== n) bad.push(n);
+  }
+  assert(bad.join() === '4', 'p8（4）');
 }
 
 export const verification: Verification = {
   lesson: 'math.abstract-algebra.sylow',
   notes: {
     p1: '拿循环群、把 49 拆开的交换群、魔方群本身当三个元素个数相同的证人群，数 11 阶、49 阶的元素；有一个群里不成立就不能断定。留下的两条各有依据：11 整除元素个数（柯西），125 是 5 的最高次幂（西罗第一定理）；121 不整除。',
-    p2: '真造出 2026 个元素的循环群和正 1013 边形的对称，逐个元素连乘求阶，两个群里阶是 1013 的元素个数相同。',
+    p2: '造出 24 个点上的马蒂厄群 M_24，用施赖埃尔-西姆斯算法核元素个数；S_24 里 23-轮换的正规化子有 506 个元素，逐个判断属不属于它，数出 253 = 23×11。另用大整数对四个候选逐个查第三定理，只剩同一个。',
     p3: '用 16 个元素的有限域的加法配上乘 5 次单位根，造出 80 个元素、5 个元素的子群不止一个的群，逐个求阶；从 {e} 起逐个添元素收集全部 2 的幂个元素的子群，数 16 个元素的。',
-    p4: '枚举 8! 种换法，把每两队相遇的轮次写成签名：和原来签名相同的换法有几种，不同的签名有几个。',
+    p4: '枚举 8! 种换法，把每两队相遇的轮次写成签名：和原来签名相同的换法有几种，不同的签名有几个。16 支球队用分半区的递推算出张数，和 16! ÷ 2^15 比对，再取奇偶。',
   },
   compute() {
     checkLesson();

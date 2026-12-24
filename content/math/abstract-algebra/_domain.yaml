@@ -584,6 +584,6 @@ glossary:
     en: |
       Sylow theorems
     brief: |
-      有限群$G$对每个素数$p$都有西罗$p$子群，它们两两共轭；个数除以$p$余$1$，并且整除$|G|\div p^a$，$p^a$是一个的元素个数。
+      有限群$G$对每个素数$p$都有西罗$p$子群，它们两两共轭。个数除以$p$余$1$，并且整除其中任何一个的指数。
     definedIn: math.abstract-algebra.sylow
     anchor: thm-sylow-theorems
