@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 404" width="660" height="404" font-size="13">
+  <!-- 左图 px = 50 + 100x，py = 350 − 34y；曲线 y = x² 在每段上是二次贝塞尔曲线，控制点 ((a+b)/2, ab)。右列把三角形平移到 x = 430 到 530 -->
+  <!-- 曲线下面 -->
+  <path d="M 50 350 Q 200 350 350 44 L 350 350 Z" fill-opacity="0.18" style="fill: var(--accent, #2563eb)" />
+  <!-- 三角形 -->
+  <path d="M 50 350 L 50 316 L 150 316 Z M 150 316 L 150 214 L 250 214 Z M 250 214 L 250 44 L 350 44 Z" fill-opacity="0.32" style="fill: var(--muted, #6b7280)" />
+  <path d="M 430 350 L 430 316 L 530 316 Z M 430 316 L 430 214 L 530 214 Z M 430 214 L 430 44 L 530 44 Z" fill-opacity="0.32" style="fill: var(--muted, #6b7280)" />
+  <!-- 月牙 -->
+  <path d="M 50 350 Q 100 350 150 316 Z M 150 316 Q 200 282 250 214 Z M 250 214 Q 300 146 350 44 Z" fill-opacity="0.85" style="fill: var(--good, #16a34a)" />
+  <!-- 平移的对应高度 -->
+  <path d="M 350 44 H 430 M 250 214 H 430 M 150 316 H 430" fill="none" stroke-width="1" stroke-dasharray="3 4" style="stroke: var(--muted, #6b7280)" />
+  <!-- 阶梯轮廓、坐标轴 -->
+  <path d="M 50 316 H 150 V 214 H 250 V 44 H 350 V 350" fill="none" stroke="currentColor" stroke-width="1.6" />
+  <path d="M 50 350 L 150 316 L 250 214 L 350 44" fill="none" stroke="currentColor" stroke-width="0.8" />
+  <path d="M 50 350 Q 200 350 350 44" fill="none" stroke-width="2" style="stroke: var(--accent, #2563eb)" />
+  <path d="M 50 30 V 350 H 372" fill="none" stroke="currentColor" stroke-width="1.2" />
+  <path d="M 150 350 V 355 M 250 350 V 355 M 350 350 V 355 M 45 316 H 50 M 45 214 H 50 M 45 44 H 50" fill="none" stroke="currentColor" stroke-width="1.2" />
+  <text x="50" y="370" text-anchor="middle" fill="currentColor">0</text>
+  <text x="150" y="370" text-anchor="middle" fill="currentColor">1</text>
+  <text x="250" y="370" text-anchor="middle" fill="currentColor">2</text>
+  <text x="350" y="370" text-anchor="middle" fill="currentColor">3</text>
+  <text x="40" y="320.5" text-anchor="end" fill="currentColor">1</text>
+  <text x="40" y="218.5" text-anchor="end" fill="currentColor">4</text>
+  <text x="40" y="48.5" text-anchor="end" fill="currentColor">9</text>
+  <!-- 右列 -->
+  <rect x="430" y="44" width="100" height="306" fill="none" stroke="currentColor" stroke-width="1.2" />
+  <path d="M 430 350 L 530 316 M 430 316 L 530 214 M 430 214 L 530 44" fill="none" stroke="currentColor" stroke-width="0.8" />
+  <text x="480" y="370" text-anchor="middle" fill="currentColor">宽 1</text>
+  <text x="538" y="201" fill="currentColor">高 9</text>
+  <!-- 说明 -->
+  <text x="296" y="286" text-anchor="middle" style="fill: var(--accent, #2563eb)">曲线下面 9</text>
+  <text x="66" y="150" style="fill: var(--good, #16a34a)">月牙，每个 1/6</text>
+  <path d="M 166 146 L 296 141" fill="none" stroke-width="1" style="stroke: var(--good, #16a34a)" />
+  <text x="66" y="92" fill="currentColor">三角形，共 9/2</text>
+  <path d="M 166 88 L 268 88" fill="none" stroke="currentColor" stroke-width="1" />
+  <text x="356" y="70" style="fill: var(--accent, #2563eb)"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">x</tspan>²</text>
+  <text x="330" y="394" text-anchor="middle" fill="currentColor">阶梯的面积 14 = 9 + 9/2 + 3 × 1/6</text>
+</svg>
