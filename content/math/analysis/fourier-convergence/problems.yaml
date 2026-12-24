@@ -82,6 +82,8 @@
 
     所以和是${\frac{\pi^2}{6}\approx1.645}$，填 `pi^2/6`。
 
+    四次方、六次方，所有偶数次方的倒数之和，[欧拉-麦克劳林公式](lesson:math.analysis.euler-maclaurin#thm-even-zeta)一节一次算完。
+
 - id: p4
   tier: medium
   statement: |

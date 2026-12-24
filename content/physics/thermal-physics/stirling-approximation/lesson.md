@@ -5,7 +5,7 @@ title: |
 goal: |
   会用斯特林公式近似阶乘，并说明为什么大系统的多重性集中在最可能的宏观态附近。
 prerequisites: [physics.thermal-physics.microstates, math.probability.central-limit-theorem]
-minutes: 70
+minutes: 71
 summary: |
   $N$大时${\ln N!\approx N\ln N-N}$；两能级系统的多重性集中在一半附近，相对宽度约$\frac1{\sqrt N}$。
 status: reviewed
@@ -99,7 +99,7 @@ $$
 
 读法：比$N^Ne^{-N}$多出的$\sqrt{2\pi N}$，是峰的宽度带来的。1730 年前后，棣莫弗（de Moivre）得到了这个形状，斯特林（James Stirling）定出了$\sqrt{2\pi}$。换一条路怎样定出它，见第 5 题。
 
-它准得出奇。${10!=3628800}$，公式给出 3598696，只小 0.8%。$N$大时，相对误差约是$\frac1{12N}$，第 5 题证明它至多约这么大。
+它准得出奇。${10!=3628800}$，公式给出 3598696，只小 0.8%。$N$大时，相对误差约是$\frac1{12N}$，第 5 题证明它至多约这么大。这个$\frac1{12}$从哪里来，见[欧拉-麦克劳林公式](lesson:math.analysis.euler-maclaurin)例 2。
 
 边界情况：${N=1}$时给出 0.92，也只差 8%。${N=0}$时公式给不出${0!=1}$，不能用。
 

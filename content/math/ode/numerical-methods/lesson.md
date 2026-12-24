@@ -82,7 +82,7 @@ $$
 
 为什么这样定义：起点的斜率只代表这一步的开头，加上终点的，就照顾到了两头。学过:term[定积分]{id="math.calculus.definite-integral"}（definite integral）的话，可以这样看：$y$在这一步里的增量，是斜率$y'$的积分。欧拉法用矩形的面积代替它，这里改用梯形公式（trapezoidal rule）。
 
-边界情况：每一步要算两次$f$，是欧拉法的两倍。$f$只依赖$x$时，它就是对$f$用梯形公式。
+边界情况：每一步要算两次$f$，是欧拉法的两倍。$f$只依赖$x$时，它就是对$f$用梯形公式。一步步接起来，就是算积分的[梯形法](lesson:math.analysis.euler-maclaurin#def-trapezoidal-rule)。
 
 ::anchor{id="def-rk4"}
 每一步算四个斜率：$k_1=f(x_n,y_n)$，$k_2=f\bigl(x_n+\frac h2,\,y_n+\frac h2k_1\bigr)$，$k_3=f\bigl(x_n+\frac h2,\,y_n+\frac h2k_2\bigr)$，$k_4=f(x_n+h,\,y_n+hk_3)$，再令$y_{n+1}=y_n+\frac h6(k_1+2k_2+2k_3+k_4)$，这叫作:term[四阶龙格-库塔法]{id="math.ode.rk4"}（classical fourth-order Runge-Kutta method，RK4）。

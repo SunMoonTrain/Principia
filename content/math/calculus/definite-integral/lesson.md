@@ -5,7 +5,7 @@ title: |
 goal: |
   会把曲边梯形的面积写成黎曼和的极限，并用几何意义求简单的定积分。
 prerequisites: [math.calculus.continuity, math.calculus.limits-at-infinity]
-minutes: 30
+minutes: 31
 summary: |
   取点求和得黎曼和，分割越来越细时，黎曼和的极限就是定积分。
 status: reviewed
@@ -38,7 +38,7 @@ $$
 1^2+2^2+\cdots+n^2=\frac{n(n+1)(2n+1)}6 .
 $$
 
-于是
+它怎样推出来，三次方、四次方又怎样，见[伯努利数与幂求和](lesson:math.analysis.bernoulli-numbers)。这里直接拿来用。于是
 
 $$
 S_n=\sum_{k=1}^n\Bigl(\frac kn\Bigr)^2\cdot\frac1n=\frac{1^2+2^2+\cdots+n^2}{n^3}=\frac{(n+1)(2n+1)}{6n^2}.
