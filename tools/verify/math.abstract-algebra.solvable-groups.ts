@@ -138,24 +138,90 @@ function p1(): number[] {
 
 /* ---------- p2：五种规矩，群按「座位的置换」真的造出来 ---------- */
 
-function p2(): number[] {
-  const S5 = allPerms(5);
-  const A = S5.map((p) => [...p, 5]);
-  const D = S5.filter(isEven).map((p) => [...p, 5, 6]);
-  // B：座位 0..7，沙发 k 的两个座位是 2k、2k+1。每对搭档换完仍同坐一张沙发。
-  const sofa = (s: number): number => Math.floor(s / 2);
-  const B = allPerms(8).filter((p) => [0, 2, 4, 6].every((s) => sofa(p[s]) === sofa(p[s + 1])));
-  // E：头两把椅子上的人只在头两把上换，其余三人在后三把上换。
-  const E = S5.filter((p) => p[0] < 2 && p[1] < 2);
-  assert(A.length === 120 && B.length === 384 && D.length === 60 && E.length === 12, 'p2：群的元素个数');
-  // C：三张桌子各自独立地换，群是三个 S_3 的直积；换位子逐桌算，所以导出列逐桌取。
-  // 另把 216 个元素整个造出来，直接算一遍。
-  const S3 = allPerms(3);
-  const C: Perm[] = [];
-  for (const a of S3) for (const b of S3) for (const c of S3) {
-    C.push([...a, ...b.map((v) => v + 3), ...c.map((v) => v + 6)]);
+/** blocks 张桌子、每张 size 个座位，原来同桌的始终同桌：先换桌子，再在各桌里换。 */
+function wreath(blocks: number, size: number): Perm[] {
+  const inner = allPerms(size);
+  const out: Perm[] = [];
+  for (const top of allPerms(blocks)) {
+    const rec = (b: number, p: Perm): void => {
+      if (b === blocks) {
+        out.push(p);
+        return;
+      }
+      for (const q of inner) rec(b + 1, [...p, ...q.map((v) => top[b] * size + v)]);
+    };
+    rec(0, []);
   }
-  return [A, B, C, D, E].flatMap((G, i) => (isSolvable(G) ? [i + 1] : []));
+  return out;
+}
+
+/** 桌子的置换：这个群到 S_blocks 的同态。 */
+const onBlocks = (p: Perm, blocks: number, size: number): Perm =>
+  Array.from({ length: blocks }, (_, b) => Math.floor(p[b * size] / size));
+
+/** 全部换位子生成的子群；和 derived 同一个定义，置换编成一个整数，几千个元素也算得动。 */
+function derivedFast(G: Perm[]): Perm[] {
+  const n = G[0].length;
+  const inv = G.map(inverse);
+  const seen = new Map<number, Perm>();
+  for (let i = 0; i < G.length; i++) for (let j = 0; j < G.length; j++) {
+    const a = G[i];
+    const b = G[j];
+    const ai = inv[i];
+    const bi = inv[j];
+    let k = 0;
+    for (let x = 0; x < n; x++) k = k * 10 + a[b[ai[bi[x]]]];
+    if (!seen.has(k)) seen.set(k, comm(a, b));
+  }
+  // 逐个加进生成元，已经在里面的跳过，免得生成元太多。
+  let H = [identity(n)];
+  let has = new Set(H.map(keyOf));
+  const gens: Perm[] = [];
+  for (const c of seen.values()) {
+    if (has.has(keyOf(c))) continue;
+    gens.push(c);
+    H = closure(n, gens);
+    has = new Set(H.map(keyOf));
+  }
+  return H;
+}
+
+function p2(): number[] {
+  const A = allPerms(5).filter(isEven);
+  const B = wreath(4, 2);
+  const C = wreath(3, 3);
+  const D = wreath(5, 2);
+  const S4 = allPerms(4);
+  const E = S4.flatMap((a) => S4.map((b) => [...a, ...b.map((v) => v + 4)]));
+  const groups = [A, B, C, D, E];
+  // 选项里写的种数。B 另从 8! 种坐法里按「每对始终同坐一张沙发」筛一遍。
+  assert(groups.map((G) => G.length).join() === '60,384,1296,3840,576', 'p2：选项里的种数');
+  const sofa = (s: number): number => Math.floor(s / 2);
+  assert(sameSet(B, allPerms(8).filter((p) => [0, 2, 4, 6].every((s) => sofa(p[s]) === sofa(p[s + 1])))), 'p2：选项 B 的群');
+  for (const G of groups) assert(new Set(G.map(keyOf)).size === G.length, 'p2：有重复的换法');
+
+  // 办法一：照定义穷举全部换位子，一次次取下去。
+  const first = groups.map((G) => {
+    let H = G;
+    for (;;) {
+      const K = derivedFast(H);
+      if (K.length === H.length) return H.length === 1;
+      H = K;
+    }
+  });
+  // 办法二：拆成两层，看桌子的换法和桌子不动时的换法各自可不可解。
+  const split = (G: Perm[], blocks: number, size: number): boolean => {
+    const image = new Map(G.map((p) => [keyOf(onBlocks(p, blocks, size)), onBlocks(p, blocks, size)]));
+    const kernel = G.filter((p) => isId(onBlocks(p, blocks, size)));
+    assert(image.size * kernel.length === G.length, 'p2：核和像的个数');
+    return isSolvable([...image.values()]) && isSolvable(kernel);
+  };
+  // A 只有一层；它的生成元的换位子已经生成整个 A，所以换位子群就是自己。
+  const g = [cyc(5, [1, 2, 3]), cyc(5, [1, 4, 5]), cyc(5, [2, 4, 3])];
+  const perfect = closure(5, g.flatMap((x) => g.map((y) => comm(x, y)))).length === 60;
+  const second = [!perfect, split(B, 4, 2), split(C, 3, 3), split(D, 5, 2), split(E, 2, 4)];
+  assert(first.join() === second.join(), 'p2：两种办法不一致');
+  return first.flatMap((ok, i) => (ok ? [i + 1] : []));
 }
 
 /* ---------- p3：照题面编段 ---------- */
@@ -195,6 +261,14 @@ function p3(): number[] {
     }
   }
   assert(bad, 'p3：看过纸条再配对时，4 张就够了，题面有第二种读法');
+  // 解答里那四张纸条：照次序编出 (1 2)(3 4)；怎样配对，四个杯子都不在原位。
+  const w = [cyc(4, [1, 2]), cyc(4, [1, 3]), cyc(4, [1, 4]), cyc(4, [2, 3, 4])];
+  assert(same(segment(w[0], w[1]), cyc(4, [1, 3, 2])) && same(segment(w[2], w[3]), cyc(4, [1, 4, 3])), 'p3：两段');
+  assert(same(segment(segment(w[0], w[1]), segment(w[2], w[3])), cyc(4, [1, 2], [3, 4])), 'p3：四张纸条的结果');
+  for (const [i, j, k, l] of allPerms(4)) {
+    const r = segment(segment(w[i], w[j]), segment(w[k], w[l]));
+    assert(r.every((x, y) => x !== y), 'p3：换个配法，应当没有一个杯子在原位');
+  }
   return [slips, moves];
 }
 
@@ -213,8 +287,35 @@ function p4(): number[] {
   assert(new Set(G.map(keyOf)).size === 20, 'p4：表里应有 20 种不同的换法');
   assert(closure(5, G).length === 20, 'p4：表里的 20 种换法应是一个群');
   const D1 = derived(G);
-  const D2 = derived(D1);
-  return [D1.length, D2.length];
+  // 知道哪几个根（逐个试全部子集）就够：表里让它们都留在原位的换法只有「不动」一种。
+  const enough = (known: number[]): boolean => G.filter((p) => known.every((x) => p[x] === x)).length === 1;
+  const subsets = Array.from({ length: 32 }, (_, bits) => identity(5).filter((x) => (bits >> x) & 1));
+  const need = [0, 1, 2, 3, 4, 5].find((k) => subsets.filter((K) => K.length === k).every(enough))!;
+  assert(subsets.filter((K) => K.length < need).every((K) => !enough(K)), 'p4：再少一个根，哪几个都不够');
+  // 另一种办法：写成 x ↦ mx + t，换位子直接用 (m, t) 算，留在原位的解方程。
+  const shifts = new Set<number>();
+  let most = 0;
+  const inv5 = [0, 1, 3, 2, 4];
+  type Affine = [number, number];
+  const mul = ([m, t]: Affine, [n, u]: Affine): Affine => [(m * n) % 5, (m * u + t) % 5];
+  const back = ([m, t]: Affine): Affine => [inv5[m], (5 * 5 - inv5[m] * t) % 5];
+  const all: Affine[] = [1, 2, 3, 4].flatMap((m) => [0, 1, 2, 3, 4].map((t): Affine => [m, t]));
+  for (const a of all) {
+    // m ≠ 1 时解 (m − 1)x = −t，只有 x = −t(m − 1)⁻¹ 一个；m = 1、t ≠ 0 时没有解。
+    if (a[0] !== 1) {
+      const x = ((5 - a[1]) * inv5[a[0] - 1]) % 5;
+      assert((a[0] * x + a[1]) % 5 === x, 'p4：解方程');
+      most = 1;
+    }
+    for (const b of all) {
+      const c = mul(mul(a, b), mul(back(a), back(b)));
+      assert(c[0] === 1, 'p4：换位子的 m 应是 1');
+      shifts.add(c[1]);
+    }
+  }
+  // 不是「不动」的换法至多让 most 个字母留在原位，所以要知道 most + 1 个根。
+  assert(shifts.size === D1.length && most + 1 === need, 'p4：两种办法不一致');
+  return [D1.length, need];
 }
 
 /* ---------- 讲解 ---------- */
@@ -375,48 +476,67 @@ function checkHard(): void {
     assert(new Set(col.map((p) => p[0])).size === 5, '第 4 题：每组的 t 各不相同');
   });
   const F20 = cols.flat();
+  // 第 4 题的解答：x⁵ = 2 的任意两个根相除得 ζ，ζ 的各次幂乘其中一个根，得到全部五个根。
+  const roots = identity(5).map((j) => [2 ** 0.2 * Math.cos((2 * Math.PI * j) / 5), 2 ** 0.2 * Math.sin((2 * Math.PI * j) / 5)]);
+  const times = ([a, b]: number[], [c, d]: number[]): number[] => [a * c - b * d, a * d + b * c];
+  assert(roots.filter((r) => Math.abs(r[1]) < 1e-9).length === 1, '第 4 题：x⁵ = 2 只有一个实数根');
+  for (const r of roots) for (const s of roots) {
+    if (r === s) continue;
+    const n = s[0] ** 2 + s[1] ** 2;
+    const zeta = times(r, [s[0] / n, -s[1] / n]);
+    const got = [s];
+    for (let j = 1; j < 5; j++) got.push(times(got[j - 1], zeta));
+    assert(roots.every((x) => got.some((y) => Math.hypot(x[0] - y[0], x[1] - y[1]) < 1e-9)), '第 4 题：两个根算出全部五个');
+  }
 
-  // 第 5 题（2）：S4 的一串 1、2、4、12、24，相邻的比是素数，前一个在后一个里正规。
-  const chain = [
-    [identity(4)],
-    [identity(4), cyc(4, [1, 2], [3, 4])],
-    V4(4),
-    S4.filter(isEven),
-    S4,
-  ];
+  // 第 5 题（1）：V 里 2 个元素的子群有三个；S4 的一串 1、2、4、12、24，相邻的比是素数，前一个在后一个里正规。
+  const twos = V4(4).filter((p) => !isId(p)).map((p) => [identity(4), p]);
+  assert(twos.length === 3 && twos.every((H) => isNormal(H, V4(4)) && sameSet(closure(4, [H[1]]), H)), '第 5 题（1）');
+  const chain = [[identity(4)], [identity(4), cyc(4, [1, 2], [3, 4])], V4(4), S4.filter(isEven), S4];
   for (let i = 0; i + 1 < chain.length; i++) {
     assert([2, 3].includes(chain[i + 1].length / chain[i].length) && isNormal(chain[i], chain[i + 1]), '第 5 题：素数的一串');
   }
-
-  // 第 6 题（1）和提示里逐步追的五行。
-  const s = cyc(5, [1, 2, 3, 4, 5]);
-  const t = cyc(5, [1, 2, 4, 5, 3]);
-  const target = cyc(5, [1, 5, 2, 4, 3]);
-  assert(same(comm(s, t), target), '第 6 题（1）');
-  const rows = ['13245', '54312', '21534', '42123', '35451'];
-  for (const row of rows) {
-    const path5 = [Number(row[0]) - 1];
-    for (const g of [inverse(t), inverse(s), t, s]) path5.push(g[path5[path5.length - 1]]);
-    assert(path5.map((x) => x + 1).join('') === row, '第 6 题：逐步追的行');
+  // 第 5 题（2）：列出 S4、A4 的全部子群（都由至多两个元素生成），指数是素数的正规子群各只有一个。
+  const subgroups = (G: Perm[]): Perm[][] => {
+    const m = new Map<string, Perm[]>();
+    for (const a of G) for (const b of G) {
+      const H = closure(4, [a, b]);
+      m.set(H.map(keyOf).sort().join(';'), H);
+    }
+    return [...m.values()];
+  };
+  const primeStep = (G: Perm[]): Perm[][] => subgroups(G).filter((H) => [2, 3].includes(G.length / H.length) && isNormal(H, G));
+  assert(subgroups(S4).length === 30 && subgroups(chain[3]).length === 10, '第 5 题：S4 有 30 个子群，A4 有 10 个');
+  const step1 = primeStep(S4);
+  const step2 = primeStep(chain[3]);
+  assert(step1.length === 1 && sameSet(step1[0], chain[3]) && step2.length === 1 && sameSet(step2[0], V4(4)), '第 5 题（2）');
+  // 第 5 题（3）参考解答的第二种证法：含换位子群的真子群里取元素最多的，正规，指数是素数（S4 的每个子群都试）。
+  for (const G of subgroups(S4).filter((H) => H.length > 1)) {
+    const D = derived(G);
+    const has = (H: Perm[], K: Perm[]): boolean => K.every((x) => H.some((y) => same(x, y)));
+    const mid = subgroups(G).filter((H) => H.length < G.length && has(H, D));
+    const most = Math.max(...mid.map((H) => H.length));
+    assert(mid.filter((H) => H.length === most).every((H) => [2, 3].includes(G.length / most) && isNormal(H, G)), '第 5 题（3）');
   }
-  // 第 6 题（3）（4）：照归纳真的写出程序，k = 0..2，全部 24 个 5-轮换、全部输入。
+  const keepU = S4.filter((s) => pairValue([[1, 2], [3, 4]], s) === pairValue([[1, 2], [3, 4]], identity(4)));
+  assert(keepU.length === 8 && closure(4, keepU).length === 8 && !isNormal(keepU, S4), '第 5 题（2）：8 种的子群不正规');
+
+  // 第 6 题（1）。
+  const s6 = cyc(5, [1, 2, 4]);
+  const t6 = cyc(5, [1, 3, 5]);
+  assert(same(comm(s6, t6), cyc(5, [1, 2, 3])), '第 6 题（1）');
+  // 第 6 题（2）（3）：照归纳真的写出程序，k = 0..3，S5 的全部 3-轮换、全部输入。
   type Instr = { bit: number; one: Perm; zero: Perm };
-  const fiveCycles = S5.filter((p) => {
-    let x = 0;
-    let len = 0;
-    do {
-      x = p[x];
-      len++;
-    } while (x !== 0);
-    return len === 5;
-  });
   const conj = (g: Perm, x: Perm): Perm => compose(compose(g, x), inverse(g));
+  const threes = S5.filter((p) => p.filter((x, i) => x !== i).length === 3);
   const program = (rho: Perm, k: number, from: number): Instr[] => {
     if (k === 0) return [{ bit: from, one: rho, zero: e5 }];
-    const theta = S5.find((g) => same(conj(g, target), rho));
-    if (!theta) throw new Error('第 6 题：找不到换标签的 θ');
-    const s1 = conj(theta, s);
-    const t1 = conj(theta, t);
+    const a = rho.findIndex((x, i) => x !== i);
+    const b = rho[a];
+    const c = rho[b];
+    const [p, q] = e5.filter((x) => ![a, b, c].includes(x));
+    const s1 = cyc(5, [a + 1, b + 1, p + 1]);
+    const t1 = cyc(5, [a + 1, c + 1, q + 1]);
     const half = 2 ** (k - 1);
     return [
       ...program(inverse(t1), k - 1, from + half),
@@ -430,8 +550,8 @@ function checkHard(): void {
     for (const ins of prog) p = compose((bits >> ins.bit) & 1 ? ins.one : ins.zero, p);
     return p;
   };
-  assert(fiveCycles.length === 24, '第 6 题：5-轮换有 24 个');
-  for (const rho of fiveCycles) for (let k = 0; k <= 2; k++) {
+  assert(threes.length === 20, '第 6 题：S5 的 3-轮换有 20 个');
+  for (const rho of threes) for (let k = 0; k <= 3; k++) {
     const n = 2 ** k;
     const prog = program(rho, k, 0);
     const not = program(inverse(rho), k, 0);
@@ -440,35 +560,87 @@ function checkHard(): void {
     assert(prog.length === 4 ** k && not.length === 4 ** k, '第 6 题：指令条数');
     for (let bits = 0; bits < 2 ** n; bits++) {
       const all = bits === 2 ** n - 1;
-      assert(same(run(prog, bits), all ? rho : e5), '第 6 题（3）');
-      assert(same(run(not, bits), all ? e5 : rho), '第 6 题（4）');
+      assert(same(run(prog, bits), all ? rho : e5), '第 6 题（2）');
+      assert(same(run(not, bits), all ? e5 : rho), '第 6 题（3）');
     }
   }
+  assert(2 ** 8 === 256 && 4 ** 8 === 65536 && 256 ** 2 === 65536, '第 6 题（2）：256 位');
+  // 第 6 题（4）：四个杯子，每一层能换出来的全部结果。
+  let reach: Perm[] = S4;
+  const sizes: number[] = [];
+  for (let k = 1; k <= 3; k++) {
+    const m = new Map<string, Perm>();
+    for (const a of reach) for (const b of reach) m.set(keyOf(comm(a, b)), comm(a, b));
+    reach = [...m.values()];
+    sizes.push(reach.length);
+  }
+  assert(sizes.join() === '12,4,1', '第 6 题（4）：第 3 层只剩不动');
+  // 四个杯子、4 位输入：第 1 层用 [(a b), (a c)] = (a b c) 换出指定的 3-轮换，第 2 层换出 (1 2)(3 4)，真的跑全部 16 种输入。
+  const two4 = (a: number, b: number, c: number, from: number): Instr[] => {
+    const u = cyc(4, [a, b]);
+    const w = cyc(4, [a, c]);
+    return [w, u, w, u].map((one, i) => ({ bit: from + (i % 2 ? 0 : 1), one, zero: identity(4) }));
+  };
+  const four = [...two4(1, 4, 2, 2), ...two4(1, 3, 2, 0), ...two4(1, 2, 4, 2), ...two4(1, 2, 3, 0)];
+  for (let bits = 0; bits < 16; bits++) {
+    const got = four.reduce((p, ins) => compose((bits >> ins.bit) & 1 ? ins.one : ins.zero, p), identity(4));
+    assert(same(got, bits === 15 ? cyc(4, [1, 2], [3, 4]) : identity(4)), '第 6 题（4）：四个杯子管得了 4 位');
+  }
+  // 参考解答：不平分时不会停。
+  assert(same(comm(cyc(4, [1, 2], [3, 4]), cyc(4, [1, 2, 3])), cyc(4, [1, 3], [2, 4])), '第 6 题（4）：不平分的绕法');
+  // 解答：V 里不是 e 的元素和 3-轮换的换位子仍在 V 里，又不是 e。
+  const V6 = V4(4);
+  for (const v of V6) for (const c of three4) {
+    if (!isId(v)) assert(!isId(comm(v, c)) && V6.some((w) => same(w, comm(v, c))), '第 6 题（4）：换位子留在 V 里，又不是 e');
+  }
+  // 解答：一位一位加的程序真的写出来，1 到 8 位的全部输入都跑；条数另用 3·2^(n−1) − 2 算一遍，8 位是 382 条。
+  const undo = (prog: Instr[]): Instr[] =>
+    [...prog].reverse().map((ins) => ({ bit: ins.bit, one: inverse(ins.one), zero: inverse(ins.zero) }));
+  const c6 = cyc(4, [1, 2, 3]);
+  let slow: Instr[] = [{ bit: 0, one: V6[1], zero: identity(4) }];
+  for (let n = 1; n <= 8; n++) {
+    if (n > 1) {
+      const add: Instr[] = [{ bit: n - 1, one: c6, zero: identity(4) }];
+      slow = [...undo(add), ...undo(slow), ...add, ...slow];
+    }
+    assert(slow.length === 3 * 2 ** (n - 1) - 2, '第 6 题（4）：一位一位加的条数');
+    for (let bits = 0; bits < 2 ** n; bits++) {
+      const got = slow.reduce((p, ins) => compose((bits >> ins.bit) & 1 ? ins.one : ins.zero, p), identity(4));
+      assert(isId(got) === (bits !== 2 ** n - 1), '第 6 题（4）：一位一位加，查得出');
+    }
+  }
+  assert(slow.length === 382, '第 6 题（4）：8 位的条数');
+  // 提示里写的是 32 位：程序太长，只由 L → 2L + 2 接着数条数。
+  let count = slow.length;
+  for (let n = 9; n <= 32; n++) count = 2 * count + 2;
+  assert(count === 6442450942 && 4 ** 5 === 1024, '第 6 题（4）：32 位的条数');
 
-  // 第 7 题（2）：A4 里 2 个、3 个元素的子群都不正规；两个共轭的式子。
+  // 第 7 题（2）：A4、S4 里 2 个、3 个元素的子群都不正规；几个共轭的式子。（3）A3 在 S3 里正规。
   const A4 = S4.filter(isEven);
-  for (const g of A4) {
+  for (const G of [A4, S4]) for (const g of G) {
     const H = closure(4, [g]);
-    if (H.length === 2 || H.length === 3) assert(!isNormal(H, A4), '第 7 题：A4 里素数个元素的子群不正规');
+    if (H.length === 2 || H.length === 3) assert(!isNormal(H, G), '第 7 题：素数个元素的子群不正规');
   }
   for (const p of S4) {
     const [a, b, c, d] = p.map((x) => x + 1);
+    assert(same(conj(cyc(4, [a, b, c]), cyc(4, [a, b])), cyc(4, [b, c])), '第 7 题：对换的情形');
     assert(same(conj(cyc(4, [a, b, c]), cyc(4, [a, b], [c, d])), cyc(4, [b, c], [a, d])), '第 7 题：2 个元素的情形');
     assert(same(conj(cyc(4, [a, b], [c, d]), cyc(4, [a, b, c])), cyc(4, [b, a, d])), '第 7 题：3 个元素的情形');
   }
+  assert(isNormal(allPerms(3).filter(isEven), allPerms(3)), '第 7 题（3）：A3 在 S3 里正规');
 
-  // 第 8 题：c − d 记成 10 条连线上的系数 ±1；(c − d)² 相同当且仅当 c − d 相差一个正负号。
+  // 第 8 题：P − T 记成 10 条连线上的系数 ±1；(P − T)² 相同当且仅当 P − T 相差一个正负号。
   const edge = (i: number, j: number): string => [i, j].sort().join('');
-  const cEdges = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0]];
-  const dEdges = [[0, 2], [2, 4], [4, 1], [1, 3], [3, 0]];
+  const pEdges = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0]];
+  const tEdges = [[0, 2], [2, 4], [4, 1], [1, 3], [3, 0]];
   const value = (g: Perm): string => {
-    const plus = cEdges.map(([i, j]) => edge(g[i], g[j])).sort().join(' ');
-    const minus = dEdges.map(([i, j]) => edge(g[i], g[j])).sort().join(' ');
+    const plus = pEdges.map(([i, j]) => edge(g[i], g[j])).sort().join(' ');
+    const minus = tEdges.map(([i, j]) => edge(g[i], g[j])).sort().join(' ');
     return [plus, minus].sort().join(' | ');
   };
   const vals = S5.map(value);
   assert(new Set(vals).size === 6, '第 8 题（1）：恰好 6 个值');
-  assert(new Set(S5.map((g) => cEdges.map(([i, j]) => edge(g[i], g[j])).sort().join(' '))).size === 12, '第 8 题（1）：12 圈');
+  assert(new Set(S5.map((g) => pEdges.map(([i, j]) => edge(g[i], g[j])).sort().join(' '))).size === 12, '第 8 题（1）：12 圈');
   const stab = S5.filter((g) => value(g) === value(e5));
   assert(stab.length === 20 && sameSet(stab, F20), '第 8 题（1）：不变的换法正是第 4 题的 20 种');
   // （2）值的换法组成的群：同态 S5 → S6 的核和像。
@@ -476,7 +648,7 @@ function checkHard(): void {
   const repOf = names.map((v) => S5[vals.indexOf(v)]);
   const phi = (g: Perm): Perm => repOf.map((h) => names.indexOf(value(compose(g, h))));
   assert(S5.filter((g) => isId(phi(g))).length === 1, '第 8 题（2）：核是 {e}');
-  // （3）A5 到任何群的同态，像等于自己的换位子群；这里核 A5' = A5。
+  // （3）k = 2：核含 S5' = A5，又只有 60 个元素。k ≥ 3：A5 到任何群的同态，像等于自己的换位子群；这里核 A5' = A5。
   assert(sameSet(derived(A5), A5), "第 8 题（3）：A5' = A5");
 }
 
@@ -508,9 +680,9 @@ export const verification: Verification = {
   lesson: 'math.abstract-algebra.solvable-groups',
   notes: {
     p1: '照四步更新位置和朝向，真的走 10 遍，量离出发点的距离。',
-    p2: '五种规矩各造出全部座位置换（B 从 8! 种里筛出 384 种），穷举换位子、求生成的子群，看降不降到 1 个元素。',
-    p3: '从 24 种换法出发，逐层列出「做甲、做乙、撤回甲、撤回乙」的全部结果，到只剩恒等；另核魔术师看过纸条再配对时 4 张仍不够。',
-    p4: '把表里 20 行读成换法，核它是群，穷举换位子求两次换位子群。',
+    p2: '五种规矩各造出全部座位置换（个数和选项里写的一致）。办法一：穷举全部换位子，求生成的子群，看降不降到 1 个元素。办法二：拆成桌子的换法和桌子不动时的换法，两层各自判。',
+    p3: '从 24 种换法出发，逐层列出「做甲、做乙、撤回甲、撤回乙」的全部结果，到只剩恒等；另核魔术师看过纸条再配对时 4 张仍不够，解答里那四张纸条怎样配都露馅。',
+    p4: '把表里 20 种换法读成置换，核它是群，穷举换位子求换位子群，逐个试字母的全部子集，看让它们都不动的换法是不是只有一种。另写成 x ↦ mx + t，用 (m, t) 再算一遍。',
   },
   compute() {
     checkLesson();

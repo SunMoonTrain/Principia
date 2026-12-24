@@ -5,10 +5,10 @@ title: |
 goal: |
   会用换位子群或一串子群判断一个群是否可解，并证明$n\ge5$时$S_n$不可解。
 prerequisites: [math.abstract-algebra.isomorphism-theorems, math.abstract-algebra.permutation-parity]
-minutes: 69
+minutes: 78
 summary: |
   一次次取换位子群能取到$\{e\}$的群是可解群；${n\ge5}$时$S_n$不可解。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -31,7 +31,7 @@ $$
 
 先按$\tau$换、再按$\sigma$换，就是按$\sigma\tau$换一次。所以$\varphi$是:term[同态]{id="math.abstract-algebra.homomorphism"}（homomorphism）。把三个值编号 1、2、3，它从$S_4$到$S_3$。
 
-$\varphi$的像是$S_3$的:term[子群]{id="math.abstract-algebra.subgroup"}（subgroup），含$e$和两个对换。元素不止两个，个数又是偶数，还整除 6，只能是 6。所以$\varphi$是满射（surjective）。
+$\varphi$的像是$S_3$的:term[子群]{id="math.abstract-algebra.subgroup"}（subgroup），含$e$和两个对换。每个对换和$e$组成 2 个元素的子群。由[拉格朗日定理](lesson:math.abstract-algebra.cosets-lagrange#thm-lagrange)，像的元素个数是 2 的倍数，又整除 6。元素不止两个，所以只能是 6 个，$\varphi$是满射（surjective）。
 
 再看哪些换法让三个值都不动，也就是$\varphi$的:term[核]{id="math.abstract-algebra.kernel"}（kernel）。记
 
@@ -47,7 +47,7 @@ $$
 一般地，$V$的四个元素依次把 1 送到 1、2、3、4，所以有${\rho\in V}$使${\rho(1)=\sigma(1)}$。$\rho^{-1}\sigma$也让三个值都不动，又不动 1。由上一段，${\rho^{-1}\sigma=e}$，即${\sigma=\rho\in V}$。
 :::
 
-所以$V$是$S_4$的:term[正规子群]{id="math.abstract-algebra.normal-subgroup"}（normal subgroup）。由[同态基本定理](lesson:math.abstract-algebra.isomorphism-theorems#thm-first-isomorphism)，$S_4/V$:term[同构]{id="math.abstract-algebra.isomorphism"}（isomorphism）于$S_3$。24 种换法里，三个值只看得见 6 种。
+所以$V$是$S_4$的:term[正规子群]{id="math.abstract-algebra.normal-subgroup"}（normal subgroup）。由:term[同态基本定理]{id="math.abstract-algebra.first-isomorphism-theorem"}（fundamental homomorphism theorem，[定理和证明](lesson:math.abstract-algebra.isomorphism-theorems#thm-first-isomorphism)），$S_4/V$:term[同构]{id="math.abstract-algebra.isomorphism"}（isomorphism）于$S_3$。24 种换法里，三个值只看得见 6 种。
 
 $S_3$还不能交换，再拆一层。$V$里都是:term[偶置换]{id="math.abstract-algebra.even-permutation"}（even permutation），所以它含于:term[交错群]{id="math.abstract-algebra.alternating-group"}（alternating group）$A_4$。于是有一串子群
 
@@ -61,7 +61,9 @@ $$
 
 24 种换法不能随便交换次序。拆成三层以后，每一层都能交换。
 
-四次方程的解法也是这样分层的。$u,v,w$是一个三次方程的三个根，它的系数能由四次方程的系数算出来。先解出它们，剩下的只有$V$这一层，解几个二次方程就够了。
+四次方程的解法也是这样分层的。把四个字母看成方程的四个根，首项系数取 1。$u,v,w$是一个三次方程的三个根，它的系数能由四次方程的系数算出来。
+
+先解出$u,v,w$，剩下的只有$V$这一层。例如$x_1x_2$和$x_3x_4$，它们的和是$u$，积是四次方程的常数项。和、积都知道了，它们就是一个二次方程的两根。再这样解几个二次方程，就够了。
 
 ### 可解群
 
@@ -78,7 +80,7 @@ $V$是阿贝尔群，所以$N$在$V$里正规。它在$A_4$里却不正规。用
 
 照定义，插进$N$以后的这一串仍然合格。
 
-要说明一个群可解，找出一串就行。要说明$S_5$不可解，却得说明怎样找都找不到。一串串地试是试不完的，得有一个只看$G$自己的办法。
+要说明一个群可解，找出一串就行。要说明$S_5$不可解，却得说明怎样找都找不到。一串串地试太费事，元素个数一换又得从头来。最好有一个只看$G$自己的办法。
 
 ### 换位子
 
@@ -91,7 +93,7 @@ $$
 ::anchor{id="def-commutator"}
 设$a$、$b$是:term[群]{id="math.abstract-algebra.group"}$G$的元素。元素$aba^{-1}b^{-1}$叫作$a$和$b$的:term[换位子]{id="math.abstract-algebra.commutator"}（commutator），记作$[a,b]$。
 
-为什么这样定义：先后做了两步，撤回时该倒着来，${(ab)^{-1}=b^{-1}a^{-1}}$。换位子偏偏照原来的次序撤回，没有抵消干净的那一点，就是次序带来的差别。边界情况：${[a,b]=e}$当且仅当${ab=ba}$。
+为什么这样定义：求逆要把次序倒过来写，${(ab)^{-1}=b^{-1}a^{-1}}$。换位子偏偏照原来的次序写成$a^{-1}b^{-1}$，和$ab$乘起来就不一定抵消得干净。剩下的那一点，就是次序带来的差别。边界情况：${[a,b]=e}$当且仅当${ab=ba}$。
 
 方括号在这里装着两个元素，和:term[剩余类]{id="math.abstract-algebra.residue-class"}（residue class）$[a]$不是一回事。有的书把$a^{-1}b^{-1}ab$记作$[a,b]$，读的时候要留意。
 
@@ -127,7 +129,9 @@ $$
 所以$G/N$是阿贝尔群，当且仅当每个换位子都在$N$里。$N$是子群，含全部换位子，就含它们的积，也就含$G'$。反过来，含$G'$当然含每个换位子。
 :::
 
-拿:term[二面体群]{id="math.abstract-algebra.dihedral-group"}（dihedral group）$D_n$（${n\ge3}$）试一试。$r$是转$\frac{360^\circ}n$，$s$是一个翻折。翻过来、转、再翻回去，转向就反了，所以${srs^{-1}=r^{-1}}$，${sr^{-k}s^{-1}=r^k}$。于是
+[正规子群与商群](lesson:math.abstract-algebra.normal-subgroups)例 1 里，正方形的杯垫有 8 种挪法。商掉四个旋转，剩下的商群就能交换。是不是商多了？
+
+不妨对一般的:term[二面体群]{id="math.abstract-algebra.dihedral-group"}（dihedral group）$D_n$（${n\ge3}$）算，杯垫是${n=4}$。$r$是转$\frac{360^\circ}n$，$s$是一个翻折。翻过来、转、再翻回去，转向就反了，所以${srs^{-1}=r^{-1}}$，${sr^{-k}s^{-1}=r^k}$。于是
 
 $$
 [r^k,s]=r^k\,(sr^{-k}s^{-1})=r^{2k}.
@@ -137,7 +141,7 @@ $D_n'$因此含$\langle r^2\rangle$。反过来，$\langle r^2\rangle$正规：�
 
 在$D_n/\langle r^2\rangle$里，$r$和$r^{-1}$落在同一个陪集。由${sr=r^{-1}s}$，$s$和$r$的陪集可以交换，商群是阿贝尔群。所以${D_n'=\langle r^2\rangle}$。
 
-转动都由$r$的幂给出，彼此可交换，所以${\{e\}\le D_n'\le D_n}$这一串合格，$D_n$可解。[正规子群与商群](lesson:math.abstract-algebra.normal-subgroups)例 1 的杯垫是${n=4}$。那里商掉四个旋转，剩下的商群能交换。其实只商掉$e$和$r^2$两个，就已经够了。
+转动都由$r$的幂给出，彼此可交换，所以${\{e\}\le D_n'\le D_n}$这一串合格，$D_n$可解。回到杯垫：$D_4'$只有$e$和$r^2$两个元素。商掉这两个就已经够了，四个旋转确实商多了。
 
 ### 一次次取下去
 
@@ -146,7 +150,7 @@ $D_n'$因此含$\langle r^2\rangle$。反过来，$\langle r^2\rangle$正规：�
 ::anchor{id="def-derived-series"}
 设$G$是:term[群]{id="math.abstract-algebra.group"}。规定${G^{(0)}=G}$，${G^{(k+1)}=(G^{(k)})'}$（${k=0,1,2,\dots}$）。这一串:term[子群]{id="math.abstract-algebra.subgroup"}叫作$G$的导出列（derived series）。
 
-为什么这样定义：每一步都取最省的，商掉的刚好够用。边界情况：若${G'=G}$，这一串就停在$G$，永远不变小。
+为什么这样定义：每一步都取最省的，商掉的刚好够用。边界情况：若${G'=G}$，这一串就停在$G$，永远不变小。无限群里，这一串也可能一直变小，却永远到不了$\{e\}$，这里不举例。
 
 ::anchor{id="thm-solvable-derived"}
 **定理**　群$G$是:term[可解群]{id="math.abstract-algebra.solvable-group"}，当且仅当有自然数$m$使${G^{(m)}=\{e\}}$。
@@ -173,7 +177,9 @@ $$
 由同一条定理，每个$G^{(k+1)}$在$G^{(k)}$里正规，商群是阿贝尔群。所以$G$可解。
 :::
 
-有了它，不必再去找一串子群。只要老老实实算换位子群，看它会不会停住。
+有了它，不必再去找一串子群。只要老老实实算换位子群，看有限次以后到不到得了$\{e\}$。
+
+:term[有限群]{id="math.abstract-algebra.finite-group"}（finite group）里，这一串每变一次就少一些元素，所以有限步以后一定停住。停在$\{e\}$就可解，停在别处就不可解。
 
 算$S_n$要先认识$A_n$由什么拼成。
 
@@ -252,7 +258,15 @@ $$
 由导出列的判别，$G$可解。
 :::
 
-边界情况：两个条件一个也不能少。取${N=\{e\}}$，$N$总是可解的。取${N=G}$，$G/N$只有一个元素，也总是可解的。这两种情形各自都有一个条件自动成立，$G$却可以不可解，例子下面就有。
+边界情况：两个条件一个也不能少。取${N=\{e\}}$，$N$总是可解的。取${N=G}$，$G/N$只有一个元素，也总是可解的。两种情形各有一个条件自动成立，$G$却可以不可解，下面要证的$S_5$就是。
+
+拿一个列不完的群试一试。一张纸平放在桌面上，可以滑、可以转，不许翻面，桌面当成无限大。全体这样的动作接连做，组成一个无限群$G$。纸上每一点都落在同样地方的，算同一个动作。
+
+$G$不能交换：先往右滑、再绕桌角转，和先转后滑，纸落在不同的地方。
+
+每个动作把纸转过一个角度，相差整圈的算同一个角度。两个动作接连做，角度相加，所以取角度是同态。它的核里，动作只滑不转，先滑哪一下都一样，核是:term[阿贝尔群]{id="math.abstract-algebra.abelian-group"}。角度相加也不计次序，所以像也是阿贝尔群。
+
+由:term[同态基本定理]{id="math.abstract-algebra.first-isomorphism-theorem"}，商掉核得到的商群:term[同构]{id="math.abstract-algebra.isomorphism"}于像。两头都可解，拼起来，$G$就可解。这里没有列元素，也没有算一个换位子。
 
 ### 五个元素起，拆不开了
 
@@ -264,7 +278,11 @@ $$
 (a\ b\ c)=[x,y]=x\cdot(yx^{-1}y^{-1}).
 $$
 
-第二个因子是$x^{-1}$换了标签。取${x=(a\ b\ p)}$，则${x^{-1}=(p\ b\ a)}$。把里面的$a$换成$c$，别的不变，它就成了$(p\ b\ c)$。
+第二个因子是$x^{-1}$的:term[共轭]{id="math.abstract-algebra.conjugate"}。由[换标签的定理](lesson:math.abstract-algebra.symmetric-groups#thm-relabel)，它就是把$x^{-1}$里的每个数换成$y$送它去的数。
+
+$x$怎样取？$(a\ b\ c)$把$a$送到$b$。先让$x$也做这一步。再添一个帮手$p$凑成 3-轮换，就是${x=(a\ b\ p)}$。
+
+于是${x^{-1}=(p\ b\ a)}$，里面还没有$c$。把$a$换成$c$，别的不变，它就成了$(p\ b\ c)$。
 
 所以要找的$y$，得把$a$送到$c$，又不动另外两个数。
 
@@ -387,7 +405,9 @@ $P$又是$S_k$的:term[子群]{id="math.abstract-algebra.subgroup"}。$S_4$可�
 
 这说明:term[偶置换]{id="math.abstract-algebra.even-permutation"}一个值也不动，特别是不改变$f$。任取两个:term[奇置换]{id="math.abstract-algebra.odd-permutation"}$\sigma$、$\tau$。$\sigma^{-1}\tau$是偶置换，不改变$f$，所以两者把$f$变成同一个式子。于是$f$至多取两个值，和${k\ge3}$矛盾。
 
-所以五个字母的式子，要么取 1 个或 2 个值，要么至少取 5 个。取 1 个值的如${x_1+x_2+x_3+x_4+x_5}$。取 5 个值的如$x_1$本身。拉格朗日在四次方程里用的那种式子，到五次就造不出来了。
+所以五个字母的式子，要么取 1 个或 2 个值，要么至少取 5 个。取 1 个值的如${x_1+x_2+x_3+x_4+x_5}$。取 5 个值的如$x_1$本身。
+
+拉格朗日在四次方程里靠的是取 3 个值的式子。换成五个字母，取 3 个值的造不出来，取 4 个值的也造不出来。
 
 ## 常见误区
 
