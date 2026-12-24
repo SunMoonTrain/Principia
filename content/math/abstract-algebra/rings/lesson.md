@@ -5,10 +5,10 @@ title: |
 goal: |
   会验证环的公理，并在$\Z_n$、多项式环和矩阵环里找出可逆元和零因子。
 prerequisites: [math.abstract-algebra.groups, math.abstract-algebra.modular-arithmetic, math.linear-algebra.matrices]
-minutes: 74
+minutes: 81
 summary: |
-  环里能加、减、乘；可逆元能撤回，零因子撤不回。
-status: written
+  环里能加、减、乘；可逆元能撤回，零因子至少有一边撤不回。
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -67,7 +67,7 @@ $$
 
 左边的就不行：取$h$是平方，$f$、$g$都是恒等映射。$h(f+g)$在$x$处的值是$4x^2$。$hf+hg$的值却是$2x^2$。少了一条分配律，它就不是环。
 
-「环」的德文是 Ring。它出自希尔伯特（David Hilbert）1897 年的《数论报告》，当时说的是某些数组成的集合。
+「环」的德文是 Ring。它出自希尔伯特（David Hilbert）1897 年的《数论报告》，当时指的是一类由数构成的集合。
 
 ::anchor{id="def-ring-conventions"}
 本领域的约定：环都有$1$；乘法不要求交换；也不排除${1=0}$。
@@ -83,7 +83,7 @@ $$
 ::anchor{id="def-commutative-ring"}
 设$R$是:term[环]{id="math.abstract-algebra.ring"}。若对所有${a,b\in R}$都有${ab=ba}$，就说$R$是:term[交换环]{id="math.abstract-algebra.commutative-ring"}（commutative ring）。
 
-为什么单独起名：${(a+b)^2=a^2+2ab+b^2}$这类公式，到了交换环里才放心用。「交换」说的是乘法，环的加法本来就交换。$\Z$是交换环，下面的矩阵环不是。
+为什么单独起名：${(a+b)^2=a^2+2ab+b^2}$这类公式，到了交换环里才放心用。「交换」说的是乘法，环的加法本来就交换。$\Z$是交换环，实数的二阶矩阵组成的环不是，下面会看到。
 
 第二个例子是$\Z_n$，开头的$\Z_{12}$就是其中一个。
 
@@ -126,7 +126,7 @@ $$
 
 所以结合律成立。分配律、交换律由系数的运算律得到，$1$是常数$1$。它是交换环。系数取自别的环的情形，留到[多项式环与带余除法](lesson:math.abstract-algebra.polynomial-rings)。
 
-第四个例子是矩阵。[矩阵与矩阵乘法](lesson:math.linear-algebra.matrices#thm-product-laws)证过运算律，那里的数是实数。例 2 要用元素取自$\Z_{26}$的矩阵，所以在一般的环上重证一遍。
+第四个例子是矩阵。[矩阵与矩阵乘法](lesson:math.linear-algebra.matrices#thm-product-laws)证过实数矩阵的运算律。例 2 要用元素取自$\Z_{26}$的矩阵。换了数，运算律还在吗？
 
 ::anchor{id="thm-matrix-ring"}
 **定理**　设$R$是环。元素取自$R$的二阶方阵，按对应位置相加，乘积第$i$行第$j$列的元素规定为${a_{i1}b_{1j}+a_{i2}b_{2j}}$。它们组成环，叫作$R$上的二阶矩阵环（matrix ring），记作$M_2(R)$。
@@ -134,13 +134,13 @@ $$
 :::proof
 **证明**：加法逐个位置进行，每个位置都是$R$的加法，所以对加法是阿贝尔群。$0$是四个元素都为$0$的矩阵。
 
-再看结合律。取定第$i$行第$j$列。$(AB)C$在这里的元素，用$R$的分配律和结合律拆开，是
+再看结合律。取定第$i$行第$j$列，用$R$的分配律和结合律拆括号。$(AB)C$在这里的元素是
 
 $$
-\sum_{l=1}^2\Bigl(\sum_{k=1}^2a_{ik}b_{kl}\Bigr)c_{lj}=\sum_{k,l}a_{ik}b_{kl}c_{lj}.
+\sum_{k,l}a_{ik}b_{kl}c_{lj},
 $$
 
-$A(BC)$在这个位置上拆开，也是这四项之和。两条分配律同样逐个位置拆开。
+这里$k$、$l$各取 1、2，共四项。$A(BC)$在这里拆开，也是这四项。两条分配律同样逐个位置拆开。
 
 乘法的$1$是
 
@@ -151,18 +151,26 @@ $$
 里面的$1$、$0$是$R$的。逐个位置乘出来，${IA=A=AI}$。
 :::
 
-证明里没有对调过两个因子的次序，所以$R$不必交换。$n$阶方阵一样，记作$M_n(R)$。
+证明只用了环的公理，没有用到实数特有的性质。它也没有对调过两个因子的次序，所以$R$不必交换。$n$阶方阵一样，记作$M_n(R)$。
 
-$R$交换，$M_2(R)$也未必交换。只要$R$里${1\ne0}$，就有
+$R$交换，$M_2(R)$也未必交换。设$R$里${1\ne0}$，取
 
 $$
-\begin{pmatrix}0&1\\0&0\end{pmatrix}\begin{pmatrix}0&0\\1&0\end{pmatrix}=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
-\begin{pmatrix}0&0\\1&0\end{pmatrix}\begin{pmatrix}0&1\\0&0\end{pmatrix}=\begin{pmatrix}0&0\\0&1\end{pmatrix}.
+P=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad Q=\begin{pmatrix}0&0\\1&0\end{pmatrix}.
 $$
+
+乘出来，
+
+$$
+PQ=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+QP=\begin{pmatrix}0&0\\0&1\end{pmatrix}.
+$$
+
+拿它们试试开头的公式。两个矩阵自乘都得零矩阵，所以${P^2+2PQ+Q^2}$只剩$2PQ$，右下角是 0。真的去乘，$(P+Q)^2$是$PQ+QP$，右下角却是$1$。公式错在把$QP$当成了$PQ$。
 
 ### 从公理推出来的规矩
 
-公理里只说$0$是加法的:term[单位元]{id="math.abstract-algebra.identity-element"}，没有提它在乘法里怎样。「乘$0$得$0$」「负负得正」是推出来的。
+负负得正，是规定，还是定理？翻一翻公理，里面没有这一条。公理只说$0$是加法的:term[单位元]{id="math.abstract-algebra.identity-element"}，连它在乘法里怎样也没有提。其实「乘$0$得$0$」「负负得正」都推得出来。
 
 ::anchor{id="thm-ring-basic"}
 **定理**　设$R$是:term[环]{id="math.abstract-algebra.ring"}，${a,b\in R}$。则 (1) ${0a=a0=0}$；(2) ${(-a)b=a(-b)=-(ab)}$；(3) ${(-a)(-b)=ab}$。
@@ -236,17 +244,21 @@ $b$只有一个：若$b'$也合要求，则${b=b(ab')=(ba)b'=b'}$。
 
 读法：乘上$a$，再乘$a^{-1}$，回到原样。$\Z$的可逆元是$1$和$-1$。$\Q$的可逆元是全体非零有理数。
 
-有的书把可逆元叫作「单位」。它和:term[单位元]{id="math.abstract-algebra.identity-element"}$1$是两回事：$\Z$里的$-1$可逆，但不是单位元。本领域说「可逆元」。
+有的书把可逆元叫作「单位」，[陪集与拉格朗日定理](lesson:math.abstract-algebra.cosets-lagrange#def-unit-group)里也这样叫。它和:term[单位元]{id="math.abstract-algebra.identity-element"}$1$是两回事：$\Z$里的$-1$可逆，但不是单位元。从这里起都说「可逆元」。
 
 边界情况：$0$乘什么都得$0$。所以$0$可逆，当且仅当${1=0}$，也就是:term[零环]{id="math.abstract-algebra.zero-ring"}。
 
-为什么两边都要：不交换时，一边撤得回，另一边未必。看整数数列${(u_1,u_2,u_3,\dots)}$的集合，数列逐项相加。设$R$由保持加法的映射$f$组成，即${f(u+v)=f(u)+f(v)}$。
+为什么两边都要：不交换时，一边撤得回，另一边未必。拿一列整数${(u_1,u_2,u_3,\dots)}$来试。在最前面添一个$0$，再去掉第一项，回到原样。倒过来，先去掉第一项，再添一个$0$，原来的第一项就丢了。
 
-两个映射相加，是把得到的数列相加。乘法取复合。这一回左边的括号也能拆，${h(f+g)=hf+hg}$，因为$h$保持加法。所以$R$是环，$1$是恒等映射。
+这两个动作都是把数列变成数列的映射。它们住在哪个环里？数列逐项相加，只收保持加法的映射$f$，即${f(u+v)=f(u)+f(v)}$。
 
-设$S$在数列最前面添一个$0$，$T$去掉第一项。它们都在$R$里。先添后去，回到原样，${TS=1}$。先去后添，第一项变成了$0$，${ST\ne1}$。
+两个映射相加，是把得到的数列相加。乘法取复合。保持加法的映射，相加、复合以后仍保持加法。
 
-假如$S$有逆元，在${TS=1}$两边右乘这个逆元，就知道它只能是$T$。那么$ST$也该是$1$，矛盾，所以$S$不可逆。$T$也不可逆，道理一样。它丢掉的那一项，确实找不回来。
+前面讲分配律时，左边的括号拆不开，坏在平方不保持加法。这里的$h$保持加法，所以${h(f+g)=hf+hg}$。这些映射组成环，$1$是恒等映射。
+
+添$0$的记作$S$，去掉第一项的记作$T$。它们都保持加法，都在这个环里。刚才试出来的就是${TS=1}$，${ST\ne1}$。这和[群的定义](lesson:math.abstract-algebra.groups)第 7 题的添字、删字是同一个道理，这一回多了加法。
+
+假如$S$有逆元，在${TS=1}$两边右乘这个逆元，就知道它只能是$T$。那么$ST$也该是$1$，矛盾，所以$S$不可逆。$T$也不可逆，道理一样。
 
 ::anchor{id="thm-units-group"}
 **定理**　设$R$是环。$R^\times$对$R$的乘法成:term[群]{id="math.abstract-algebra.group"}，单位元是$1$，并且${(ab)^{-1}=b^{-1}a^{-1}}$。
@@ -265,7 +277,11 @@ $$
 
 读法：能撤回的两步接连做，倒着撤就行。$R$取$\Z_n$，这个群就是[陪集与拉格朗日定理](lesson:math.abstract-algebra.cosets-lagrange#def-unit-group)里的$\Z_n^\times$。
 
-二阶矩阵有一条好用的判别法。
+二阶矩阵有一条好用的判别法。想法是给$\begin{pmatrix}a&b\\c&d\end{pmatrix}$右边配一个矩阵，让乘积只剩主对角线。
+
+右上角是第一行$(a,b)$乘配上去的第二列。这一列取$-b$、$a$，得到${-ab+ba}$。元素可以交换时，它就是$0$。
+
+左下角是第二行$(c,d)$乘第一列。第一列取$d$、$-c$，也得$0$。两列拼起来，就是下面证明里的$A'$。
 
 ::anchor{id="thm-matrix-unit"}
 **定理**　设$R$是:term[交换环]{id="math.abstract-algebra.commutative-ring"}，${A=\begin{pmatrix}a&b\\c&d\end{pmatrix}}$的元素取自$R$，记${\Delta=ad-bc}$。$A$在$M_2(R)$里可逆，当且仅当$\Delta$在$R$里可逆。这时${A^{-1}=\Delta^{-1}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}}$，即括号里每个元素都乘$\Delta^{-1}$。
@@ -279,7 +295,7 @@ $$
 
 $A'A$乘出来也一样。$\Delta$可逆时，把$A'$的每个元素都乘$\Delta^{-1}$，两个乘积就都变成单位矩阵。所以$A$可逆，逆元就是定理里写的。
 
-反过来，设$A$可逆，${AB=I}$，${B=\begin{pmatrix}e&f\\g&h\end{pmatrix}}$。把$AB$的四个元素照同样的式子交叉相乘再相减：
+反过来，要由矩阵可逆，推出$\Delta$这一个元素可逆。为此先说明一件事：两个矩阵相乘，$\Delta$也跟着相乘。设${B=\begin{pmatrix}e&f\\g&h\end{pmatrix}}$。$AB$的四个元素，也照${ad-bc}$那样交叉相乘再相减：
 
 $$
 \begin{aligned}
@@ -289,7 +305,7 @@ $$
 \end{aligned}
 $$
 
-${AB=I}$，所以左边是${1\cdot1-0\cdot0=1}$。这说明$eh-fg$是$\Delta$的逆元。
+$A$可逆时，取$B$是它的逆元，${AB=I}$。对$I$算，得到${1\cdot1-0\cdot0=1}$，所以${\Delta\,(eh-fg)=1}$。$R$交换，$eh-fg$就是$\Delta$的逆元。
 :::
 
 读法：矩阵能不能撤回，看一个数能不能撤回。实数里非零就可逆，条件是${\Delta\ne0}$。换成$\Z_{26}$，条件就严了，见例 2。
@@ -303,7 +319,7 @@ $\Z_{12}$里${[4][6]=[0]}$，两个因子都不是$0$。开头那道方程就是
 ::anchor{id="def-zero-divisor"}
 设$R$是:term[环]{id="math.abstract-algebra.ring"}，${a\in R}$，${a\ne0}$。若有${b\in R}$，${b\ne0}$，使${ab=0}$或${ba=0}$，就说$a$是$R$的:term[零因子]{id="math.abstract-algebra.zero-divisor"}（zero divisor）。
 
-为什么起名：乘上零因子会丢掉信息。比如有非零的$b$使${ab=0}$。$a$乘$b$和乘$0$，得数一样。只看得数，分不清原来是谁。
+为什么起名：乘上零因子，至少有一边会丢掉信息。比如有非零的$b$使${ab=0}$。从左边乘$a$，$b$和$0$的得数一样。只看得数，分不清原来是谁。
 
 边界情况：$0$不算零因子，有的书算。零因子也可以自己配自己，矩阵$\begin{pmatrix}0&1\\0&0\end{pmatrix}$的平方就是$0$。
 
@@ -408,7 +424,9 @@ $[a]$是零因子时，编号的差等于表里配的那个数，两个音就撞
 
 ### 例 2　希尔的矩阵密码
 
-1929 年，希尔（Lester Hill）在《美国数学月刊》上提出，把几个字母编成一组，用矩阵一起加密。下面取最小的一组，两个字母。A 到 Z 编号 0 到 25，两个编号写成一列，左乘一个元素取自$\Z_{26}$的矩阵。本例省去方括号。
+1929 年，希尔（Lester Hill）在《美国数学月刊》上提出，把几个字母编成一组，用一组一次式一起加密。今天把它写成矩阵。
+
+下面取两个字母一组。A 到 Z 编号 0 到 25，两个编号写成一列，左乘一个元素取自$\Z_{26}$的矩阵。本例省去方括号。
 
 (1) ${K=\begin{pmatrix}3&3\\2&5\end{pmatrix}}$能当密钥吗？能的话，把 HI 加密，再求解密用的矩阵。
 
@@ -456,4 +474,4 @@ $$
 
 - 「:term[环]{id="math.abstract-algebra.ring"}里两边有同一个非零的因子，就能约掉。」不对：$\Z_{12}$里${[8][1]=[8][4]}$，可${[1]\ne[4]}$。因子是:term[可逆元]{id="math.abstract-algebra.unit"}时可以约，两边乘它的:term[逆元]{id="math.abstract-algebra.inverse-element"}就行。
 - 「对加、减、乘封闭的子集就是:term[子环]{id="math.abstract-algebra.subring"}。」不对，还要含有大环的那个$1$。$\{0\}$对加、减、乘都封闭，却不是$\Z$的子环。
-- 「不可逆的非零元素就是:term[零因子]{id="math.abstract-algebra.zero-divisor"}。」在$\Z_n$里对，在一般的环里不对。多项式$x$在$\R[x]$里不可逆，也不是零因子。
+- 「两个可逆元相加，还是可逆元。」不对：$\Z$里$1$可逆，${1+1=2}$却不可逆。可逆元对乘法成:term[群]{id="math.abstract-algebra.group"}，对加法没有这个保证。

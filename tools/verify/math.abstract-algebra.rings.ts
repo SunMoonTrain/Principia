@@ -28,14 +28,23 @@ const fsub = (a: Frac, b: Frac): Frac => frac(a[0] * b[1] - b[0] * a[1], a[1] * 
 const fadd = (a: Frac, b: Frac): Frac => frac(a[0] * b[1] + b[0] * a[1], a[1] * b[1]);
 const fmul = (a: Frac, b: Frac): Frac => frac(a[0] * b[0], a[1] * b[1]);
 
-/** 在一组样本上查：含 1，任两个样本的和、差、积都留在集合里。 */
-function closedOnSamples(samples: readonly Frac[], inside: (x: Frac) => boolean): boolean {
-  if (!inside([1, 1])) return false;
-  for (const x of samples)
-    for (const y of samples)
-      if (!inside(fadd(x, y)) || !inside(fsub(x, y)) || !inside(fmul(x, y))) return false;
-  return true;
+/** 从 1 和 0.3 起真的按键：先按出 0.1，再逐次乘 0.1，然后一位一位加上去。按得出目标就返回 true，小数点后至多试 digits 位。 */
+function pressTo(target: Frac, digits: number): boolean {
+  const one = frac(1, 1);
+  const three = frac(3, 10);
+  let unit = fsub(fsub(fsub(one, three), three), three);
+  const tenth = unit;
+  let sum = one;
+  while (fsub(target, sum)[0] >= 0) sum = fadd(sum, one);
+  sum = fsub(sum, one);
+  for (let k = 0; k < digits; k++) {
+    if (same(sum, target)) return true;
+    while (fsub(target, fadd(sum, unit))[0] >= 0) sum = fadd(sum, unit);
+    unit = fmul(unit, tenth);
+  }
+  return same(sum, target);
 }
+const same = (a: Frac, b: Frac): boolean => a[0] === b[0] && a[1] === b[1];
 
 /** 有限环：元素编号 0..size-1，查「非零、又不是零因子的元素是否都可逆」。 */
 function finiteRingOk(size: number, zero: number, one: number, mul: (a: number, b: number) => number): boolean {
@@ -56,47 +65,34 @@ export const verification: Verification = {
   lesson: 'math.abstract-algebra.rings',
   notes: {
     p1:
-      '逐个圈子用精确算术查「含 1，和、差、积不出圈」。A：分母只含 2、5；C：分母是奇数；各取分子 -12..12、几十个分母的样本两两试，都不出圈（一般地，和、差、积的分母整除原来两个分母之积）。' +
-      'B：1/3 自乘得 1/9，出圈。D：∛2 自乘得 ∛4，若 ∛4 = a+b∛2，两边乘 ∛2 推出 -b³=2，整数里无解；另用小整数搜一遍也没有。E：1 和 √2 的平方都是有理数，(1+√2)² = 3+2√2 不是。',
+      '办法一：用精确分数模拟按键，1-0.3-0.3-0.3 得 0.1，逐次乘 0.1，一位一位加上去，至多到小数点后 6 位，看凑不凑得出五个数（0 由 1-1 得到）。' +
+      '办法二：从 1、0.3 起把加、减、乘做三轮，得到的数约分后分母都不含 3；一般地，和、差、积的分母整除原来两个分母之积，所以分母含 3 的数按不出来。两种办法的结论要一致。',
     p2: '在 {0,2,4,6,8} 里逐个试谁乘每个元素都不变，再逐个试谁和 2 相乘得到它；两步都核对只有一个。',
     p3:
-      'B 有 24 个元素，穷举。A：2 在实数里只有 1/2 能抵消，1/2 不能写成 a+b√2（a、b 整数）；它又不是零因子，所以不合。C：(2,1) 乘 (x,y) 得 (2x,y)，既乘不出 (1,1)，也乘不出 (0,0)（除非 (x,y) 是零），不合。' +
-      'D：元素取 -2..2 的全部非零矩阵，行列式非零的写出两边逆，为零的写出两边都抵消成零的非零矩阵。E：a、b 取分子分母不大的有理数，(a+b√2)(a-b√2)=a²-2b² 不为零，逆元在集合里。',
+      'A：f(x)=x。对样本点 x=±1/m，x·g(x)=0 逼出 g(x)=0，这些点趋于 0，连续的 g 在 0 处也是 0，所以 f 不是零因子；f(0)=0，没有逆元，不合。B：每个函数由各点的值定，只看有没有零点；在 5 个点、每点取 -1、0、2 的全部 3⁵ 个函数上，照「零点处取 1、别处取 0」配对，或取倒数，都核对过。' +
+      'C：(2,1) 乘 (x,y) 得 (2x,y)，既乘不出 (1,1)，也乘不出 (0,0)（除非 (x,y) 是零），不合。D 有 24 个元素，穷举。E：元素取 -2..2 的全部非零矩阵，行列式非零的写出两边逆，为零的写出两边都抵消成零的非零矩阵。',
     p4:
       '26⁴ = 456976 个矩阵全部试一遍：左乘列 (3,4) 得 (23,25)，左乘列 (0,17) 得 (16,23)；核对合适的恰好一个，并穷举核对它在 Z_26 上有两边逆。行向量的读法另算一遍，结果写进抛错信息以便对照。',
   },
   compute() {
     // p1
-    const samplesWith = (inside: (x: Frac) => boolean): Frac[] => {
-      const out: Frac[] = [];
-      for (let q = 1; q <= 50; q++)
-        for (let p = -12; p <= 12; p += 5) {
-          const x = frac(p, q);
-          if (inside(x)) out.push(x);
-        }
-      return out;
-    };
-    const finiteDecimal = (x: Frac): boolean => {
-      let q = x[1];
-      while (q % 2 === 0) q /= 2;
-      while (q % 5 === 0) q /= 5;
-      return q === 1;
-    };
-    const thirds = (x: Frac): boolean => 3 % x[1] === 0;
-    const oddDen = (x: Frac): boolean => x[1] % 2 === 1;
+    const targets: Frac[] = [frac(1, 8), frac(1, 3), frac(7, 100), frac(5, 12), frac(33, 48)];
+    const pressed = targets.map((x) => pressTo(x, 6));
+    let pool: Frac[] = [frac(1, 1), frac(3, 10)];
+    for (let round = 0; round < 3; round++) {
+      const next = new Map<string, Frac>(pool.map((x) => [x.join('/'), x]));
+      for (const x of pool)
+        for (const y of pool)
+          for (const z of [fadd(x, y), fsub(x, y), fmul(x, y)]) next.set(z.join('/'), z);
+      pool = [...next.values()];
+    }
+    if (pool.some((x) => x[1] % 3 === 0)) throw new Error('p1：按出了分母含 3 的数');
     const p1: number[] = [];
-    if (closedOnSamples(samplesWith(finiteDecimal), finiteDecimal)) p1.push(1);
-    if (closedOnSamples(samplesWith(thirds), thirds)) p1.push(2);
-    if (closedOnSamples(samplesWith(oddDen), oddDen)) p1.push(3);
-    // D：t=∛2。若 t²=a+bt，乘 t 得 2=at+bt²=ab+(a+b²)t；t 是无理数，所以 a+b²=0、ab=2，即 -b³=2，整数 b 不存在。
-    let cubeOk = false;
-    for (let b = -10; b <= 10; b++) if (-(b ** 3) === 2) cubeOk = true;
-    for (let a = -200; a <= 200; a++)
-      for (let b = -200; b <= 200; b++) if (Math.abs(a + b * Math.cbrt(2) - Math.cbrt(4)) < 1e-9) cubeOk = true;
-    if (cubeOk) p1.push(4);
-    // E：u+v√2 的平方是 u²+2v²+2uv√2，有理当且仅当 uv=0。1（v=0）、√2（u=0）都在，和 1+√2 不在。
-    const squareRational = (u: number, v: number): boolean => u * v === 0;
-    if (squareRational(1, 0) && squareRational(0, 1) && squareRational(1, 1)) p1.push(5);
+    targets.forEach((x, i) => {
+      const blocked = x[1] % 3 === 0;
+      if (pressed[i] === blocked) throw new Error(`p1：选项 ${i + 1} 两种办法对不上`);
+      if (pressed[i]) p1.push(i + 1);
+    });
 
     // p2
     const evens = [0, 2, 4, 6, 8];
@@ -107,17 +103,23 @@ export const verification: Verification = {
 
     // p3
     const p3: number[] = [];
-    // A：2·(a+b√2)=1 要 2a=1、2b=0，整数里没有；实数里非零数之积非零。
-    let twoInvertible = false;
-    for (let a = -50; a <= 50; a++) if (2 * a === 1) twoInvertible = true;
-    if (twoInvertible) p3.push(1);
-    // B：编号 6 个 × 4 个
-    const mulB = (s: number, t: number): number => {
-      const u = mod(Math.floor(s / 4) * Math.floor(t / 4), 6);
-      const v = mod((s % 4) * (t % 4), 4);
-      return u * 4 + v;
-    };
-    if (finiteRingOk(24, 0, 5, mulB)) p3.push(2);
+    // A：f(x)=x。样本点上 x·v=0 只有 v=0；这些点趋于 0，所以连续的 g 在 0 处也只能取 0。f(0)=0，没有 v 使 0·v=1。
+    let xIsZeroDivisor = false;
+    for (let m = 1; m <= 50; m++) for (const x of [1 / m, -1 / m]) for (let v = -5; v <= 5; v++) if (v !== 0 && x * v === 0) xIsZeroDivisor = true;
+    let xInvertible = true;
+    for (const x of [0, 1, 2]) if (![-2, -1, -0.5, 0, 0.5, 1, 2].some((v) => x * v === 1)) xInvertible = false;
+    if (xIsZeroDivisor || xInvertible) p3.push(1);
+    // B：5 个点上的全部非零函数
+    let bOk = true;
+    for (let code = 0; code < 3 ** 5; code++) {
+      const f = Array.from({ length: 5 }, (_unused, i) => [-1, 0, 2][Math.floor(code / 3 ** i) % 3]);
+      if (f.every((v) => v === 0)) continue;
+      const g = f.map((v) => (v === 0 ? 1 : 0));
+      const zeroDivisor = g.some((v) => v !== 0) && f.every((v, i) => v * g[i] === 0);
+      const unit = f.every((v) => v !== 0 && v * (1 / v) === 1);
+      if (zeroDivisor === unit) bOk = false;
+    }
+    if (bOk) p3.push(2);
     // C：看 (2,1)
     let cUnit = false;
     let cZero = false;
@@ -127,7 +129,11 @@ export const verification: Verification = {
         if ((x !== 0 || y !== 0) && 2 * x === 0 && y === 0) cZero = true;
       }
     if (cUnit || cZero) p3.push(3);
-    // D
+    // D：编号 6 个 × 4 个
+    const mulD = (s: number, u: number): number =>
+      mod(Math.floor(s / 4) * Math.floor(u / 4), 6) * 4 + mod((s % 4) * (u % 4), 4);
+    if (finiteRingOk(24, 0, 5, mulD)) p3.push(4);
+    // E
     type M = readonly [number, number, number, number];
     const mul = (a: M, b: M): M => [
       a[0] * b[0] + a[1] * b[2],
@@ -137,7 +143,7 @@ export const verification: Verification = {
     ];
     const isMul = (m: M, c: number): boolean => m[0] === c && m[3] === c && m[1] === 0 && m[2] === 0;
     const isZero = (m: M): boolean => m.every((v) => v === 0);
-    let dOk = true;
+    let eOk = true;
     const r = [-2, -1, 0, 1, 2];
     for (const a of r)
       for (const b of r)
@@ -149,13 +155,8 @@ export const verification: Verification = {
             const s = a * d - b * c;
             // s≠0 时 adj/s 是两边逆；s=0 时 adj 非零、两边都乘成零
             const good = isMul(mul(m, adj), s) && isMul(mul(adj, m), s) && (s !== 0 || !isZero(adj));
-            if (!good) dOk = false;
+            if (!good) eOk = false;
           }
-    if (dOk) p3.push(4);
-    // E：a=p/q、b=s/q，a²-2b² 的分子 p²-2s² 只在 p=s=0 时为零
-    let eOk = true;
-    for (let p = -60; p <= 60; p++)
-      for (let s = -60; s <= 60; s++) if ((p !== 0 || s !== 0) && p * p - 2 * s * s === 0) eOk = false;
     if (eOk) p3.push(5);
 
     // p4
