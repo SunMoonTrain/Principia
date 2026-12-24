@@ -820,3 +820,48 @@ glossary:
       不只有单位元、并且正规子群只有$\{e\}$和自己的群。阿贝尔的单群恰好是素数个元素的循环群。
     definedIn: math.abstract-algebra.sylow-applications
     anchor: def-simple-group
+  - id: math.abstract-algebra.polynomial-ring
+    zh: |
+      多项式环
+    en: |
+      polynomial ring
+    brief: |
+      系数取自交换环$R$的多项式组成的交换环，记作$R[x]$。系数都相等才算同一个多项式，加法、乘法照中学那样算。
+    definedIn: math.abstract-algebra.polynomial-rings
+    anchor: def-polynomial-ring
+  - id: math.abstract-algebra.polynomial-degree
+    zh: |
+      次数
+    en: |
+      degree
+    brief: |
+      非零多项式里，系数不为$0$的最高次项是几次，次数就是几，记作$\deg f$。零多项式没有次数。
+    definedIn: math.abstract-algebra.polynomial-rings
+    anchor: def-degree
+  - id: math.abstract-algebra.monic-polynomial
+    zh: |
+      首一多项式
+    en: |
+      monic polynomial
+    brief: |
+      最高次项的系数是$1$的非零多项式，如$x^2+3x$。
+    definedIn: math.abstract-algebra.polynomial-rings
+    anchor: def-monic
+  - id: math.abstract-algebra.lagrange-interpolation
+    zh: |
+      拉格朗日插值
+    en: |
+      Lagrange interpolation
+    brief: |
+      在域的$n+1$个不同的点处任意指定值，恰有一个多项式取到它们，它是$0$或次数不超过$n$。拉格朗日插值写出它的式子。
+    definedIn: math.abstract-algebra.polynomial-rings
+    anchor: thm-interpolation
+  - id: math.abstract-algebra.polynomial-gcd
+    zh: |
+      最大公因式
+    en: |
+      greatest common divisor of polynomials
+    brief: |
+      系数在同一个域里、不全为$0$的两个多项式，公因式里次数最高且首一的那一个，可以用辗转相除求出。
+    definedIn: math.abstract-algebra.polynomial-rings
+    anchor: def-polynomial-gcd
