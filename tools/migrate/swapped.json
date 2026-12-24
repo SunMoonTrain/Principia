@@ -27,5 +27,8 @@
   {"lesson":"math.probability.random-variables","problem":"p1","at":"2026-12-24T08:23:19.376Z"},
   {"lesson":"math.probability.random-variables","problem":"p2","at":"2026-12-24T08:23:19.376Z"},
   {"lesson":"math.probability.probability-axioms","problem":"p1","at":"2026-12-24T08:23:19.376Z"},
-  {"lesson":"math.probability.probability-axioms","problem":"p3","at":"2026-12-24T08:23:19.376Z"}
+  {"lesson":"math.probability.probability-axioms","problem":"p3","at":"2026-12-24T08:23:19.376Z"},
+  {"lesson":"math.linear-algebra.rank-nullity","problem":"p6","at":"2026-12-24T08:40:01.808Z"},
+  {"lesson":"math.probability.linearity-of-expectation","problem":"p7","at":"2026-12-24T08:41:35.025Z"},
+  {"lesson":"math.probability.poisson-process","problem":"p6","at":"2026-12-24T08:41:35.025Z"}
 ]

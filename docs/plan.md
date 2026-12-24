@@ -3365,6 +3365,9 @@ math.analysis.completeness:
     - 剩下 1076 道分成 111 组、14 波，同一波里一个领域最多一组。流程加了「复试」；用过的点子登记在`docs/briefs/swap-ideas.md`。
     - `tools/verify/lib.ts`的`rootsOf`漏根：根正好落在格点上时，相邻两格的端点差一个舍入误差。已改成两格共用同一个数，用到它的 36 个脚本重跑一致。
     - `trig-construction`第 7 题换掉以后，讲解补了一段：单位圆上的弧长就是级数定义的角。
+  - 用户自己的三道题（2026-12-24，sw005–sw007），都试做、定稿过：
+    - `linearity-of-expectation`第 7 题、`poisson-process`第 6 题：用户研究过的刷套装。前一道用最大最小等式，集齐全部、任意$k$件、指定的$K$件里的$k$件是同一个式子；后一道把次数换成时间，各件独立，只算一个积分。两道互相链接，要改一起改。
+    - `rank-nullity`第 6 题：用户说「量纲分析和线性代数密切相关」，写成泰勒凭照片估第一颗原子弹的当量，零化度就是没有单位的组合的个数。全站只有这里讲量纲分析。第四波换这一节时只剩第 2 题。
 - 批次 31、32（2026-12-23 你定的范围，两批同时写）：
   - 批次 31：量子力学剩下的 27 节、热学剩下的 3 节；批次 32：微分几何剩下的 15 节、广义相对论剩下的 18 节。四份决定稿在 `docs/decisions/batch-31-*.md`、`batch-32-*.md`，各由没参与起草的会话核过一遍，共改了 74 处；你当天都照推荐批了。
   - 新建八节（写成 `written` 以后撤不回），全站 726 节：量子力学 `composite-systems`「两个系统合起来」、`bloch-electrons`「能带中的电子与有效质量」、`spin-orbit-coupling`「自旋-轨道耦合」，热学 `white-dwarfs`「白矮星与钱德拉塞卡极限」，微分几何 `tensor-covariant-derivative`「张量的协变导数」、`integration-on-manifolds`「定向与流形上的积分」，广义相对论 `gravitational-wave-sources`「引力波的产生与双星并合」、`gravitational-lensing`「引力透镜」。批次 31 变成 34 节、8 波，批次 32 变成 37 节、14 波。

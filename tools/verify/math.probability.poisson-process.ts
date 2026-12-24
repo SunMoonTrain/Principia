@@ -237,32 +237,47 @@ function lessonNumbers(): string[] {
     }
     out.push(`p5 夹逼：${rows.join('；')}`);
   }
-  // p6：在切碎的模型里模拟，条件是 (0,t] 里恰 2 个
+  // p6：刷套装。次数按「已有哪几件」逐状态推算（不换成时间），和换成时间以后的积分比
   {
-    const r = rng(7);
-    const lam = 1;
-    const t = 2;
-    const n = 2000;
-    const q = (lam * t) / n;
-    const a = 0.6;
-    const b = 1.5;
-    let cond = 0;
-    let hit = 0;
-    let cond1 = 0;
-    let hit1 = 0;
-    for (let i = 0; i < 300_000; i++) {
-      const times: number[] = [];
-      for (let k = 0; k < n; k++) if (r() < q) times.push(((k + 0.5) / n) * t);
-      if (times.length === 1) {
-        cond1++;
-        if (times[0] <= 0.5) hit1++;
-      }
-      if (times.length === 2) {
-        cond++;
-        if (times[0] <= a && times[1] <= b) hit++;
-      }
-    }
-    out.push(`p6 模拟（λ=1, t=2）：P(S1≤0.5 | N=1) ≈ ${(hit1 / cond1).toFixed(4)}（s/t = 0.25）；P(S1≤0.6, S2≤1.5 | N=2) ≈ ${(hit / cond).toFixed(4)}（(2ab−a²)/t² = ${((2 * a * b - a * a) / (t * t)).toFixed(4)}）`);
+    const draws = (p: number[], k: number): number => {
+      const memo = new Map<number, number>();
+      const f = (have: number): number => {
+        if (p.filter((_, i) => (have >> i) & 1).length >= k) return 0;
+        const old = memo.get(have);
+        if (old !== undefined) return old;
+        let num = 1;
+        let hitNew = 0;
+        p.forEach((pi, i) => {
+          if ((have >> i) & 1) return;
+          hitNew += pi;
+          num += pi * f(have | (1 << i));
+        });
+        const v = num / hitNew;
+        memo.set(have, v);
+        return v;
+      };
+      return f(0);
+    };
+    const integral = (tail: (t: number) => number, H: number): number => {
+      const M = 1_000_000;
+      let s = 0;
+      for (let i = 0; i < M; i++) s += tail(((i + 0.5) / M) * H);
+      return (s * H) / M;
+    };
+    const c = 1 / 10;
+    const rare = 1 / 50;
+    const has = (p: number, t: number): number => 1 - Math.exp(-p * t);
+    const any4 = integral((t) => 1 - has(c, t) ** 4 - 4 * (1 - has(c, t)) * has(c, t) ** 3 * has(rare, t), 2000);
+    const common4 = integral((t) => 1 - has(c, t) ** 4, 2000);
+    const all5 = integral((t) => 1 - has(c, t) ** 4 * has(rare, t), 2000);
+    const five = [c, c, c, c, rare];
+    out.push(
+      `p6（4）逐状态推算 / 积分：任意 4 件 ${draws(five, 4).toFixed(6)} / ${any4.toFixed(6)}；只等 4 件常见的 ${draws([c, c, c, c], 4).toFixed(6)} / ${common4.toFixed(6)}；5 件全齐 ${draws(five, 5).toFixed(6)} / ${all5.toFixed(6)}`,
+    );
+    const q = 0.999 / 107;
+    const odd = integral((t) => 1 - has(0.001, t) * has(q, t) ** 107, 40_000);
+    const even = integral((t) => 1 - has(1 / 108, t) ** 108, 40_000);
+    out.push(`p6 108 件：一件 0.001 时积分 ${odd.toFixed(3)}，等可能时 ${even.toFixed(3)}`);
   }
   // p7：泊松 6 的尾巴
   const tails = [6, 10, 11, 12, 13].map((c) => `P(X>${c}) = ${(1 - poiCdf(6, c)).toFixed(5)}`);
