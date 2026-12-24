@@ -166,8 +166,9 @@ export const verification: Verification = {
   lesson: 'math.pde.associated-legendre',
   notes: {
     p1:
-      '题面给的 P₃ 求两次导、乘 (1 − x²)^{2/2}，取 x = ½；P₃ 另由勒让德方程的递推得到，两者系数核对；' +
-      '|P₃²(½)| 再用拉普拉斯积分 (5!/(3!π))|∫₀^π (½ + i(√3/2)cos t)³cos 2t dt| 核；r³P₃²(cosθ)cos2φ 用三维差分查 Δu = 0。',
+      'P_l^m 的零点就是 P_l^{(m)} 的零点，P_l^{(m)} 是盖根鲍尔多项式 C_{l−m}^{(m+1/2)} 的倍数（l ≤ 7 时和按定义算的 P_l^m 核对过比值是常数）。' +
+      '取 m = 150，用三项递推在 cosθ 的 20 万个格点上数变号次数，从 l = 150 起找变号 50 次的 l，得 200。' +
+      '径向不用公式：令 s = ln r，R″ + R′ = l(l+1)R，从 r = 2600 往里积（往里增长的正是远处趋于零的那个解，别的成分被压到 10⁻²⁰ 以下），取 R(1748)/R(1792)，再和 (1792/1748)^{201} 核对。',
     p2:
       'A：P₄³(cosθ)/(sin³θ cosθ) 在 60 个 θ 上是同一个非零常数，另用拉普拉斯积分核 3 个点。' +
       'B：高斯-勒让德求积，另查 l ≤ 7、固定 m 的所有 l ≠ l′ 都是零（对照）。' +
@@ -194,14 +195,41 @@ export const verification: Verification = {
         }
 
     // ---- p1 ----
-    const given: Poly = [0, -3 / 2, 0, 5 / 2];
-    const fromEq = legendreFromEquation(3);
-    given.forEach((v, j) => check(Math.abs(v - fromEq[j]) < 1e-12, 'p1：题面给的 P₃ 和勒让德方程的多项式解不一致'));
-    const p1 = (1 - 0.25) * polyAt(polyD(polyD(given)), 0.5);
-    check(Math.abs(Math.abs(p1) - laplaceIntegral(3, 2, 0.5)) < 1e-10, 'p1：和拉普拉斯积分对不上');
-    const P32 = assoc(3, 2);
-    const u1 = sph((r, th, ph) => r ** 3 * P32(Math.cos(th)) * Math.cos(2 * ph));
-    for (const p of PTS) check(Math.abs(laplacian(u1, ...p)) < 1e-4, 'p1：r³P₃²cos2φ 不满足 Δu = 0');
+    /** 盖根鲍尔多项式 C_k^{(a)}(x)，三项递推；P_l^{(m)} 是 C_{l−m}^{(m+1/2)} 的倍数。 */
+    const gegenbauer = (k: number, a: number, x: number): number => {
+      let prev = 1;
+      if (k === 0) return prev;
+      let cur = 2 * a * x;
+      for (let j = 2; j <= k; j++) {
+        const next = (2 * x * (j + a - 1) * cur - (j + 2 * a - 2) * prev) / j;
+        prev = cur;
+        cur = next;
+      }
+      return cur;
+    };
+    for (let l = 1; l <= 7; l++)
+      for (let m = 0; m <= l; m++) {
+        const q = [-0.71, 0.13, 0.62].map((x) => assoc(l, m)(x) / ((1 - x * x) ** (m / 2) * gegenbauer(l - m, m + 0.5, x)));
+        check(q.every((v) => Math.abs(v - q[0]) < 1e-8 * Math.abs(q[0])), `p1：l = ${l}、m = ${m} 时盖根鲍尔多项式和定义对不上`);
+      }
+    const signChanges = (l: number, m: number): number => {
+      let count = 0;
+      let last = 0;
+      for (let i = 0; i < 200_000; i++) {
+        const s = Math.sign(gegenbauer(l - m, m + 0.5, -1 + (2 * i + 1) / 200_000));
+        if (last !== 0 && s !== 0 && s !== last) count++;
+        if (s !== 0) last = s;
+      }
+      return count;
+    };
+    let l1 = 150;
+    while (l1 < 400 && signChanges(l1, 150) < 50) l1 += 1;
+    check(l1 === 200 && signChanges(l1, 150) === 50, `p1：m = 150、变号 50 次的 l 是 ${l1}`);
+    const radial = (_s: number, Y: number[]): number[] => [Y[1], l1 * (l1 + 1) * Y[0] - Y[1]];
+    const at1792 = rk4Vec(radial, Math.log(2600), [1, 0], Math.log(1737 + 55), 20_000);
+    const at1748 = rk4Vec(radial, Math.log(1737 + 55), at1792, Math.log(1737 + 11), 20_000);
+    const p1 = at1748[0] / at1792[0];
+    check(Math.abs(p1 / (1792 / 1748) ** (l1 + 1) - 1) < 1e-8, `p1：径向方程给出 ${p1}`);
 
     // ---- p2 ----
     const p2: number[] = [];

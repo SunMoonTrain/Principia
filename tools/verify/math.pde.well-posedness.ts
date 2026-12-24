@@ -48,18 +48,14 @@ function rk4First(k: number, y0: number, T: number, steps = 20000): number {
   return y;
 }
 
-/**
- * u_tt = −u_xx、u(x,0) = 0、u_t(x,0) = g(x) 的解按 t 展开：由方程逐次求出 ∂_t^m u(x,0)，
- * 奇数阶 ∂_t^{2k+1} u(x,0) = (−1)^k g^{(2k)}(x)，偶数阶为 0。derivs(m, x) 是 g 的 m 阶导数。
- */
-function cauchySeries(derivs: (m: number, x: number) => number, x: number, t: number, terms = 60): number {
-  let sum = 0;
-  let coef = t; // t^{2k+1}/(2k+1)!
-  for (let k = 0; k < terms; k++) {
-    sum += (k % 2 === 0 ? 1 : -1) * derivs(2 * k, x) * coef;
-    coef *= (t * t) / ((2 * k + 2) * (2 * k + 3));
-  }
-  return sum;
+/** 正向的热方程 u_t = D·u_xx（0 < x < 1，两端为 0）的显式差分，N 段，推进 T 秒，返回各格点的值。 */
+function heatForward(D: number, phi: F1, T: number, N: number): number[] {
+  const h = 1 / N;
+  const steps = Math.ceil((D * T) / (0.25 * h * h));
+  const r = (D * T) / steps / (h * h);
+  let u = Array.from({ length: N + 1 }, (_, j) => (j === 0 || j === N ? 0 : phi(j * h)));
+  for (let s = 0; s < steps; s++) u = u.map((v, j) => (j === 0 || j === N ? 0 : v + r * (u[j + 1] - 2 * v + u[j - 1])));
+  return u;
 }
 
 /** u 在 (x, t) 处的 u_xx 与 u_tt（五点差分）。 */
@@ -114,8 +110,9 @@ export const verification: Verification = {
   lesson: 'math.pde.well-posedness',
   notes: {
     p1:
-      'n = 5：由方程和初始条件逐次求出 t = 0 处对 t 的各阶偏导数（奇数阶 (−1)^k g^{(2k)}，g = ⅕sin 5x），把解按 t 展开成幂级数，代 x = π/10、t = 1（60 项）。' +
-      '另用四阶龙格-库塔解 T″ = 25T、T(0) = 0、T′(0) = 1/5，乘 sin 5x 核对；再在 25 个随机点用五点差分核对级数的和满足 u_tt + u_xx = 0，用差分核对 t = 0 处 u = 0、u_t = ⅕sin 5x。',
+      '往回推：振幅满足 A′ = Dk²A、A(0) = 1，k = 15π、D = 2.3×10⁻⁵（四阶龙格-库塔），最低温度是 −A·max sin kx，二分求它碰到 −273 的时刻。' +
+      '另外正着算：从 273·sin 15πx 出发，用显式差分解 u_t = D·u_xx（600 段，两端 0）推进同样长的时间，振幅应回到 1、形状应是 sin 15πx（误差小于 2×10⁻³）；' +
+      '再把开始的振幅加大一成，同样的时间以后振幅超过 1，说明更早的时刻配不上现在的温度。',
     p2:
       '改动按处处相差的上确界量。A：「一列初值和解都只改 1/n」推不出连续依赖：反向热方程配初值 (e^{−1}/n)sin x，0 ≤ t ≤ 1 上解的改动不超过 1/n，可同一个方程配 (1/n)sin nx，t = 1 时改动是 e^{n²}/n（n = 1…8 都大于 1、越来越大），不连续依赖；所以只凭一列推不出，错。' +
       'B：w = u − v 沿 x − 3t = 常数满足 dw/dt = 2w（四阶龙格-库塔，200 个随机的 |w₀| ≤ 0.1），0 ≤ t ≤ 1 上的最大值不超过 0.1e²，w₀ = 0.1 时正好取到，对。' +
@@ -132,25 +129,23 @@ export const verification: Verification = {
   },
   compute() {
     // ---- p1 ----
-    const n1 = 5;
-    const derivG = (m: number, x: number): number => {
-      // g = (1/n) sin nx 的 m 阶导数：n^{m−1} sin(nx + mπ/2)
-      const s = [Math.sin(n1 * x), Math.cos(n1 * x), -Math.sin(n1 * x), -Math.cos(n1 * x)][m % 4];
-      return n1 ** (m - 1) * s;
-    };
-    const u1 = (x: number, t: number): number => cauchySeries(derivG, x, t);
-    const p1 = u1(Math.PI / 10, 1);
-    const [T1] = rk4Second(n1 * n1, 0, 1 / n1, 1, 100000);
-    check(near(p1, T1 * Math.sin((n1 * Math.PI) / 10), 1e-9), `p1：幂级数 ${p1} 和龙格-库塔 ${T1} 对不上`);
-    const r = rng(5);
-    for (let k = 0; k < 25; k++) {
-      const x = -3 + 6 * r();
-      const t = -0.6 + 1.2 * r();
-      const { xx, tt } = secondDerivatives(u1, x, t);
-      check(Math.abs(tt + xx) < 1e-5 * (1 + Math.abs(tt)), `p1：(${x}, ${t}) 处 u_tt + u_xx = ${tt + xx}`);
-      check(Math.abs(u1(x, 0)) < 1e-14, 'p1：u(x, 0) 应为 0');
-      const ut = (u1(x, 1e-4) - u1(x, -1e-4)) / 2e-4;
-      check(Math.abs(ut - Math.sin(5 * x) / 5) < 1e-7, 'p1：u_t(x, 0) 应为 sin 5x / 5');
+    const D1 = 2.3e-5;
+    const k1 = 15 * Math.PI;
+    const amp1 = (s: number): number => rk4First(D1 * k1 * k1, 1, s, 2000);
+    let lo1 = 0;
+    let hi1 = 1000;
+    for (let i = 0; i < 80; i++) {
+      const m = (lo1 + hi1) / 2;
+      if (amp1(m) <= 273) lo1 = m;
+      else hi1 = m;
+    }
+    const p1 = (lo1 + hi1) / 2;
+    {
+      const N = 600;
+      const now = heatForward(D1, (x) => 273 * Math.sin(k1 * x), p1, N);
+      now.forEach((v, j) => check(Math.abs(v - Math.sin((k1 * j) / N)) < 2e-3, `p1：正着推进以后，第 ${j} 个格点是 ${v}`));
+      const colder = heatForward(D1, (x) => 1.1 * 273 * Math.sin(k1 * x), p1, N);
+      check(Math.max(...colder) > 1.05, 'p1：开始时更冷，现在的起伏应当更大');
     }
 
     // ---- p2 ----

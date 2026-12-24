@@ -108,7 +108,7 @@ $$
 由[伽马函数](lesson:math.analysis.gamma-function#thm-gamma-recursion)一节的定理 2，两者在:term[正实轴]{id="math.complex-analysis.real-axis"}（positive real axis）上相等。特别是在点$1+\frac1k$（${k=1,2,\dots}$）上相等，这列点收敛到$1$。右半平面是:term[区域]{id="math.complex-analysis.domain"}，由:term[唯一性定理]{id="math.complex-analysis.identity-theorem"}，两者在整个右半平面上相等。
 :::
 
-为什么这样证：唯一性定理把正实轴上的等式，直接推到整个右半平面。不必对复数再做一遍:term[分部积分]{id="math.calculus.integration-by-parts"}（integration by parts）。
+为什么这样证：唯一性定理把正实轴上的等式，直接推到整个右半平面。不必对复数再做一遍分部积分（integration by parts）。
 
 ### 延拓到去掉非正整数的平面
 

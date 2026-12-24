@@ -4,7 +4,7 @@
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { converges, partialSums, richardson } from './math.analysis._numeric.ts';
+import { converges, partialSums, richardson, simpson } from './math.analysis._numeric.ts';
 
 export const verification: Verification = {
   lesson: 'math.analysis.series-cauchy',
@@ -15,8 +15,8 @@ export const verification: Verification = {
       '各项为正，固定 m 时 a_{m+1}+…+a_n 随 n 增大、趋于尾和 Σ_{k>m} a_k（取不到），所以条件 ⟺ 对所有 m ≥ N，尾和 ≤ 0.001。' +
       '尾和用 400 项算（余下的小于 2⁻⁴⁰⁰），m 从 N 查到 N + 200；再找出 N − 1 时一个具体的 m、n，和确实超过 0.001。',
     p4:
-      '极值分两半。界：n 从 5 扫到 2×10⁶，取 |a₅+…+aₙ| 的最大值；n 更大时，交错级数的余项不超过下一项的绝对值，' +
-      '|a₅+…+aₙ| ≤ |极限| + 1/(2×10⁶)，脚本核对这个数小于扫到的最大值。取得到：最大值出现在 n = 5。',
+      '两种办法。一：T_m 逐项相加（m = 250·2ⁱ，i = 0…5，最多加到约 6.4×10⁷ 项），误差约是 c/(m ln m)，看它离 ln 2 越来越近；再对 m ln m 的倒数做线性外推。' +
+      '二：不加项，用欧拉-麦克劳林公式 T_m ≈ ∫ₘ^{m²} f + (f(m²) − f(m))/2 + (f′(m²) − f′(m))/12，f(x) = 1/(x ln x)，积分用代换 x = eᵘ 后的辛普森公式数值算，m 取到 10⁸。',
   },
   compute() {
     // p1：aₙ = 1/(n(n+2))
@@ -64,30 +64,32 @@ export const verification: Verification = {
     }
     if (!witness) throw new Error('p3：N − 1 时没找到超过 0.001 的和');
 
-    // p4：aₖ = (−1)^{k+1}/(2k − 1)，n ≥ 5 时 |a₅+…+aₙ| 的最大值
-    const a4 = (k: number): number => (-1) ** (k + 1) / (2 * k - 1);
-    let block = 0;
-    let best = 0;
-    let bestAt = 0;
-    const last = 2_000_000;
-    let previous = 0;
-    for (let n = 5; n <= last + 1; n++) {
-      previous = block;
-      block += a4(n);
-      if (n <= last && Math.abs(block) > best) {
-        best = Math.abs(block);
-        bestAt = n;
-      }
-    }
-    const limit = (block + previous) / 2;
-    if (!(Math.abs(limit) + 1 / last < best)) throw new Error('p4：n 很大时的界没有小于扫到的最大值');
-    if (bestAt !== 5) throw new Error(`p4：最大值不在 n = 5，而在 n = ${bestAt}`);
+    // p4：T_m = Σ_{k=m+1}^{m²} 1/(k ln k)，m → ∞
+    const f4 = (x: number): number => 1 / (x * Math.log(x));
+    const df4 = (x: number): number => -(Math.log(x) + 1) / (x * Math.log(x)) ** 2;
+    const direct = (m: number): number => {
+      let s = 0;
+      for (let k = m * m; k > m; k--) s += f4(k);
+      return s;
+    };
+    const ms = [250, 500, 1000, 2000, 4000, 8000];
+    const T = ms.map(direct);
+    // 误差的主要部分和 1/(m ln m) 成正比：用最后两个值外推
+    const w = ms.map(f4);
+    const p4 = (T[5] * w[4] - T[4] * w[5]) / (w[4] - w[5]);
+    // 办法二：∫ dx/(x ln x) 换成 ∫ du/u，数值积分
+    const byIntegral = (m: number): number => {
+      const L = Math.log(m);
+      return simpson((u) => 1 / u, L, 2 * L, 2000) + (f4(m * m) - f4(m)) / 2 + (df4(m * m) - df4(m)) / 12;
+    };
+    if (Math.abs(byIntegral(1000) - T[2]) > 1e-9) throw new Error('p4：m = 1000 时两种办法不一致');
+    if (Math.abs(byIntegral(1e8) - p4) > 1e-7) throw new Error('p4：两种办法的极限不一致');
 
     return {
       p1: { type: 'tuple', value: [s8, S1] },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: N3 },
-      p4: { type: 'number', value: best },
+      p4: { type: 'number', value: p4 },
     };
   },
 };

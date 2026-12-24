@@ -5,24 +5,28 @@
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { MU0, agree, chosen, integrate } from './physics.electromagnetism._es.ts';
+import { MU0, agree, bisect, chosen, integrate } from './physics.electromagnetism._es.ts';
 
 export const verification: Verification = {
   lesson: 'physics.electromagnetism.inductance',
   notes: {
-    p1: 'μ₀N²πR²/l；和能量核对：取 I = 1 A，管内 B = μ₀NI/l，W = B²/(2μ₀)·πR²l，L = 2W/I²。',
+    p1: '按比例算：匝数 k 倍、直径 1/4 时 L 变成 k/16 倍，k = 16，线长 16/4 = 4 倍；和能量核对：取线长 100 m、线径 0.2 mm，在半径 4 mm 的筒上密绕，N = 线长/(2πr)，l = N·线径，取 I = 1 A，管内 B = μ₀NI/l，W = B²/(2μ₀)·πr²l，L = 2W/I²；半径改成 1 mm，用二分法找使 L 相同的线长。',
     p2: '逐条用例子（取 N = 400、l = 0.3 m、R = 1 cm 的长螺线管）：A 电流加倍，L = NΦ/I 不变（错）；B dI/dt 不变，ℰ = −L dI/dt 不变（对）；C l 加倍，μ₀N²A/l 减半（对）；D 恒定电流时能量 ½LI² ≠ 0（错）；E 能量是 ½LI²，不是 LI²（错）。',
     p3: 'μ₀N²h ln(b/a)/(2π)；和能量核对：环里 B = μ₀NI/(2πs)，对矩形截面数值积分 B²/(2μ₀)·2πs·h ds，L = 2W/I²。',
     p4: '磁链：N = Bl/(μ₀I)，Φ = BπR²，L = NΦ/I；和能量核对：W = B²/(2μ₀)·πR²l，L = 2W/I²。',
   },
   compute() {
     // p1
-    const N1 = 500;
-    const l1 = 0.25;
-    const R1 = 0.01;
-    const Bin = (MU0 * N1 * 1) / l1;
-    const W1 = ((Bin * Bin) / (2 * MU0)) * Math.PI * R1 * R1 * l1;
-    const p1 = agree(2 * W1 * 1e3, ((MU0 * N1 * N1 * Math.PI * R1 * R1) / l1) * 1e3, 'p1', 1e-12);
+    const wound = (wire: number, r: number) => {
+      const N1 = wire / (2 * Math.PI * r);
+      const l1 = N1 * 2e-4;
+      const Bin = (MU0 * N1 * 1) / l1;
+      return 2 * ((Bin * Bin) / (2 * MU0)) * Math.PI * r * r * l1;
+    };
+    const L1 = wound(100, 0.004);
+    const wire2 = bisect((w) => wound(w, 0.001) / L1 - 1, 1, 5000);
+    const turns = 1 / (1 / 4) ** 2;
+    const p1 = agree(wire2 / 100, turns * (1 / 4), 'p1', 1e-9);
 
     // p2
     const N = 400;

@@ -25,26 +25,55 @@
 - id: p2
   tier: easy
   statement: |
-    求圆柱面${\vb r(\varphi,z)=(2\cos\varphi,\ 2\sin\varphi,\ z)}$的面积，其中${0\le\varphi\le2\pi}$，${0\le z\le3}$。（可以填含$\pi$的式子，填小数时保留两位小数）
+    两栋房子的地基一样，都是长 12 米、宽 8 米的长方形，屋檐和墙齐平。一栋盖两面坡的屋顶，两头是竖直的山墙。另一栋盖四面坡的屋顶，四边都往里斜。两栋的屋面处处和水平面成$30°$角。
+
+    只算屋面，山墙不铺瓦，瓦的搭接也不管。下面哪些说法对？（多选）
   answer:
-    type: number
-    value: 12*pi
-  tolerance: { abs: 0.005 }
+    type: choice
+    multiple: true
+    options:
+      - |
+        四面坡的屋顶多出两面坡，用的瓦更多。
+      - |
+        两栋房子用的瓦一样多。
+      - |
+        两栋的屋面都改成和水平面成$45°$角，每一栋用的瓦都变成原来的$\sqrt{\frac32}$倍（约 1.22 倍）。
+      - |
+        四面坡的屋顶屋脊短，用的瓦更少。
+      - |
+        两栋的屋面都改成和水平面成$60°$角，角度是原来的 2 倍，用的瓦也是原来的 2 倍。
+    value: [2, 3]
   hints:
     - |
-      先求$\vb r_\varphi\times\vb r_z$的长度。
+      把屋面看成函数${z=f(x,y)}$的图像，$(x,y)$在地基上变化。每一小块屋面，和它底下那一小块地基比，面积是几倍？
     - |
-      ${\vb r_\varphi=(-2\sin\varphi,\ 2\cos\varphi,\ 0)}$，${\vb r_z=(0,0,1)}$，叉积是${(2\cos\varphi,\ 2\sin\varphi,\ 0)}$。
+      单看一面坡，让$x$轴的水平方向正对着上坡。屋面和水平面的夹角记作$\alpha$，那么两个偏导数（partial derivative）是${f_x=\tan\alpha}$，${f_y=0}$。面积元是
+
+      $$
+      \sqrt{1+\tan^2\alpha}\,\dd x\dd y=\frac{\dd x\dd y}{\cos\alpha} .
+      $$
+
+      换一面坡，这个倍数会变吗？
     - |
-      叉积的长度是$2$，面积是${\int_0^3\int_0^{2\pi}2\,\dd\varphi\dd z=12\pi\approx37.70}$。
+      面积元只看$\alpha$，不看坡朝哪边。两栋的屋面都正好盖住同一块地基，面积都是$\frac{96}{\cos\alpha}$平方米。所以一样多，选项 B 对，选项 A、D 错。
+
+      从$30°$改成$45°$，倍数是${\frac{\cos30°}{\cos45°}=\sqrt{\frac32}\approx1.22}$，选项 C 对。
+
+      改成$60°$，倍数是${\frac{\cos30°}{\cos60°}=\sqrt3\approx1.73}$，不是 2，选项 E 错。选 B、C。
   solution: |
-    ${|\vb r_\varphi\times\vb r_z|=|(2\cos\varphi,\ 2\sin\varphi,\ 0)|=2}$，所以面积是
+    单看一面坡，它是函数${z=f(x,y)}$的图像，和水平面成$\alpha$角。让$x$轴正对着上坡，那么${f_x=\tan\alpha}$，${f_y=0}$。面积元是
 
     $$
-    \int_0^3\int_0^{2\pi}2\,\dd\varphi\dd z=12\pi\approx37.70 .
+    \sqrt{1+f_x^2+f_y^2}\,\dd x\dd y=\sqrt{1+\tan^2\alpha}\,\dd x\dd y=\frac{\dd x\dd y}{\cos\alpha} .
     $$
 
-    它正是周长$4\pi$乘高$3$。把圆柱面剪开铺平，得到的长方形就是这样大。
+    每面坡都这样，不管朝哪边。几面坡底下的地合起来，正好是整块地基，不重也不漏。所以整个屋面的面积就是地基的 96 平方米除以$\cos\alpha$。
+
+    - 选项 B 对，选项 A、D 错。两种屋顶都约是 110.9 平方米。
+    - 选项 C 对。从$30°$改成$45°$，变成原来的${\frac{\cos30°}{\cos45°}=\sqrt{\frac32}\approx1.22}$倍。
+    - 选项 E 错。从$30°$改成$60°$，变成原来的${\frac{\cos30°}{\cos60°}=\sqrt3\approx1.73}$倍。
+
+    直觉盯着多出来的两面坡，忘了另外两面坡也被它们切小了。铺瓦的人只要知道地基多大、坡有多陡，不必问屋顶是什么样式。
 
 - id: p3
   tier: medium
@@ -74,70 +103,113 @@
 - id: p4
   tier: medium
   statement: |
-    求圆锥面${z=\sqrt{x^2+y^2}}$在${z\le2}$的那一部分的面积。（可以填精确的式子，也可以保留两位小数）
+    1692 年，伽利略的学生维维亚尼（Vincenzo Viviani）公开出了一道难题。一个半球形的圆顶，要开四扇一样大的窗。剩下的顶面要正好和一个正方形一样大，画得出这个正方形的边长，面积里一点$\pi$也不留。
+
+    有一种开法是这样的。圆顶取球面${x^2+y^2+z^2=1}$在${x\ge0}$的一半，$x$轴朝上。这样放，两根圆柱${x^2+y^2\le y}$和${x^2+y^2\le-y}$就都沿着$z$轴的方向，好用例 1 的参数。每根从前后两面各切掉一块，一共四扇窗。
+
+    剩下的顶面，面积是多少？
   answer:
     type: number
-    value: 4*sqrt(2)*pi
-  tolerance: { abs: 0.005 }
+    value: 4
   hints:
     - |
-      用参数${\vb r(s,\varphi)=(s\cos\varphi,\ s\sin\varphi,\ s)}$，${0\le s\le2}$，${0\le\varphi\le2\pi}$。
+      四扇窗互相对称，先求一扇：球面上落在${x^2+y^2\le y}$里，并且${x\ge0}$、${z\ge0}$的那一块。用例 1 的参数$\theta$、$\varphi$，写出它们的范围。
     - |
-      ${|\vb r_s\times\vb r_\varphi|=|(-s\cos\varphi,\ -s\sin\varphi,\ s)|=\sqrt2\,s}$。
+      球面上${x^2+y^2=\sin^2\theta}$，${y=\sin\theta\sin\varphi}$。条件${x^2+y^2\le y}$就是${\sin\theta\le\sin\varphi}$。
+
+      这一块上，两个角都在$0$和$\frac\pi2$之间，所以条件就是${\theta\le\varphi}$。
     - |
-      面积是${\int_0^{2\pi}\int_0^2\sqrt2\,s\,\dd s\dd\varphi=2\pi\cdot2\sqrt2=4\sqrt2\,\pi\approx17.77}$。
+      一扇窗的面积是
+
+      $$
+      \int_0^{\pi/2}\int_0^\varphi\sin\theta\,\dd\theta\dd\varphi=\int_0^{\pi/2}(1-\cos\varphi)\,\dd\varphi=\frac\pi2-1 .
+      $$
+
+      四扇是${2\pi-4}$，圆顶是$2\pi$，剩下${2\pi-(2\pi-4)=4}$。
   solution: |
-    ${|\vb r_s\times\vb r_\varphi|=\sqrt2\,s}$，所以面积是
+    四扇窗互相对称，取三个坐标都不为负的那一扇。用例 1 的参数，这时两个角都在$0$和$\frac\pi2$之间。球面上${x^2+y^2=\sin^2\theta}$，${y=\sin\theta\sin\varphi}$，所以
 
     $$
-    \int_0^{2\pi}\int_0^2\sqrt2\,s\,\dd s\dd\varphi=4\sqrt2\,\pi\approx17.77 .
+    x^2+y^2\le y\iff\sin\theta\le\sin\varphi\iff\theta\le\varphi .
     $$
 
-    也可以把圆锥面剪开，铺平成扇形。扇形的半径是母线长$2\sqrt2$，弧长是$4\pi$，面积是${\frac12\cdot2\sqrt2\cdot4\pi}$，结果一致。
+    面积元是$\sin\theta\,\dd\theta\dd\varphi$，一扇窗的面积是
+
+    $$
+    \int_0^{\pi/2}\int_0^\varphi\sin\theta\,\dd\theta\dd\varphi=\int_0^{\pi/2}(1-\cos\varphi)\,\dd\varphi=\frac\pi2-1 .
+    $$
+
+    圆顶的面积是$2\pi$，剩下${2\pi-4\bigl(\frac\pi2-1\bigr)=4}$。
+
+    它正好等于边长为$2$的正方形，边长就是圆顶的直径。面积公式里有$\pi$的东西，挖掉几块弯的，剩下的可以一点$\pi$也没有。窗在球面上弯弯曲曲，搬到参数平面上，只是直线${\theta=\varphi}$切出的一个三角形。
 
 - id: p5
   tier: hard
   statement: |
-    $f(x,y)$在有界区域$D$上有连续的偏导数（partial derivative）。证明它的图像的面积是
+    1868 年，塞雷（Joseph Serret）的微积分教程这样定义曲面的面积。在曲面上取许多点，连成一张由小三角形拼成的折面。让三角形越来越小，折面面积的极限就是曲面的面积。1880 年，施瓦茨（Hermann Schwarz）在一封信里，拿圆柱面试了试这个定义。
+
+    圆柱面的半径和高都是$1$，侧面积是$2\pi$。用$m+1$个水平的圆把它等分成$m$层。每个圆上取$n$个等分点（${n\ge3}$），相邻两个圆上的点错开半格。每个圆上相邻的两点，和相邻的圆上正对它们中间的那一点，连成一个三角形。
+
+    （1）证明折面的面积是
 
     $$
-    \iint_D\sqrt{1+f_x^2+f_y^2}\,\dd x\dd y .
+    S=2n\sin\frac\pi n\cdot\sqrt{1+m^2\Bigl(1-\cos\frac\pi n\Bigr)^2} .
     $$
 
-    再证明图像的面积不小于$D$的面积，并说明什么时候相等。
+    （2）层数$m$分别取成$n$的一次方、平方、立方。$n$越来越大时，折面的面积各趋于多少？
+
+    （3）三种取法里，三角形的顶点都在圆柱面上，边长都趋于零。塞雷的定义站得住吗？说出原因。本节改用$\vb r_u\Delta u$、$\vb r_v\Delta v$作边的小平行四边形，差别在哪里？
   hints:
     - |
-      用$x$、$y$本身作参数：${\vb r(x,y)=\bigl(x,y,f(x,y)\bigr)}$。
+      （1）三角形都全等。求出一个的底和高，再数一数有多少个。
+
+      （2）用${1-\cos t\approx\frac{t^2}2}$，看根号里的第二项变成什么。
+
+      （3）三角形很小的时候，它是贴着圆柱面，还是斜着戳在那里？
     - |
-      ${\vb r_x=(1,0,f_x)}$，${\vb r_y=(0,1,f_y)}$，求它们叉积的长度。
+      （1）底是圆的一条弦，长$2\sin\frac\pi n$。高是从弦的中点到顶点的线段，它竖直方向走$\frac1m$，水平方向走$1-\cos\frac\pi n$。
 
-      比较面积时，看被积函数和$1$哪个大。
+      （2）${m\Bigl(1-\cos\frac\pi n\Bigr)\approx\frac{\pi^2m}{2n^2}}$。
+
+      （3）高这条线段和竖直方向的夹角，正切是$m\Bigl(1-\cos\frac\pi n\Bigr)$。圆柱面的切平面全是竖直的。
     - |
-      取${\vb r(x,y)=\bigl(x,y,f(x,y)\bigr)}$，${(x,y)\in D}$。不同的$(x,y)$给出不同的点。按叉积的定义，
+      （1）看一个三角形。底边是圆上相邻两点连的弦，长$2\sin\frac\pi n$。弦的中点离轴$\cos\frac\pi n$。
+
+      顶点在相邻的圆上，正对弦的中点，离轴是$1$。所以从弦的中点到顶点，竖直方向走$\frac1m$，水平方向走$1-\cos\frac\pi n$。这条线段和弦垂直，就是三角形的高。
 
       $$
-      \vb r_x\times\vb r_y=(1,0,f_x)\times(0,1,f_y)=(-f_x,\ -f_y,\ 1) .
+      \text{高}=\sqrt{\frac1{m^2}+\Bigl(1-\cos\frac\pi n\Bigr)^2} .
       $$
 
-      第三个分量是$1$，所以它从不为零，图像是光滑曲面。叉积的长度是$\sqrt{1+f_x^2+f_y^2}$，代进面积公式，就是要证的式子。
-
-      再比较面积。${f_x^2+f_y^2\ge0}$，被积函数处处不小于$1$，所以
+      每一层里，上面的圆有$n$条弦，下面的圆也有$n$条，一共$2n$个三角形。$m$层共$2mn$个，全都全等。总面积是
 
       $$
-      \iint_D\sqrt{1+f_x^2+f_y^2}\,\dd x\dd y\ge\iint_D1\,\dd x\dd y ,
+      2mn\cdot\sin\frac\pi n\cdot\sqrt{\frac1{m^2}+\Bigl(1-\cos\frac\pi n\Bigr)^2} .
       $$
 
-      右边就是$D$的面积。
+      把$m$乘进根号，就是要证的式子。
 
-      什么时候相等？两边之差是$\sqrt{1+f_x^2+f_y^2}-1$的积分，这个函数连续，又处处不小于零。只要它在一点大于零，附近一小片上都大于零，积分就大于零。所以相等时它处处是零，即${f_x=f_y=0}$。
+      （2）${n\to\infty}$时，$2n\sin\frac\pi n$趋于$2\pi$。根号里要看$m\bigl(1-\cos\frac\pi n\bigr)$，它和$\frac{\pi^2m}{2n^2}$的比趋于$1$。
 
-      $D$连成一片，偏导数处处为零的函数在它上面是常数。所以相等当且仅当图像是一块水平的平面。
+      - ${m=n}$时，它趋于$0$。折面的面积趋于$2\pi$，是对的。
+      - ${m=n^2}$时，它趋于$\frac{\pi^2}2$。折面的面积趋于${2\pi\sqrt{1+\frac{\pi^4}4}\approx31.6}$，约是真面积的 5 倍。
+      - ${m=n^3}$时，它趋于无穷。折面的面积也趋于无穷。
+
+      （3）站不住。同一个圆柱面，三种取法给出三个结果，只有第一个是对的，另外两个都大了。
+
+      三种取法里，底和高都趋于零，边长也就趋于零。可是三角形的方向不一定对。高和竖直方向的夹角，正切是$m\bigl(1-\cos\frac\pi n\bigr)$，圆柱面的切平面却全是竖直的。
+
+      ${m=n^2}$时，这个角趋于约$78.5°$，三角形差不多躺平了。折面像压扁的纸灯笼，全是横着的皱褶。${m=n^3}$时，角趋于$90°$。顶点贴着圆柱面，三角形却没有贴着，皱褶里多出来的面积怎样变小都消不掉。
+
+      本节的小平行四边形，两条边是切向量的倍数，所以它从一开始就躺在切平面里，方向不会错。小块越小，它和曲面贴得越紧，加起来的就是真的面积。
+
+      塞雷是照着弧长的办法推广的。光滑曲线上两点靠近时，弦的方向自然趋于切线的方向，所以用折线量弧长没有问题。曲面上三点靠近时，它们定出的平面不一定趋于切平面。
   reference: |
-    $\vb r(x,y)=\bigl(x,y,f(x,y)\bigr)$，$\vb r_x=(1,0,f_x)$，$\vb r_y=(0,1,f_y)$，$\vb r_x\times\vb r_y=(0\cdot f_y-f_x\cdot1,\ f_x\cdot0-1\cdot f_y,\ 1\cdot1-0\cdot0)=(-f_x,-f_y,1)$。它从不为零，所以图像是光滑曲面，面积$\iint_D\sqrt{1+f_x^2+f_y^2}\,\dd x\dd y$。
+    （1）底$2\sin\frac\pi n$。弦的中点离轴$\cos\frac\pi n$，顶点离轴$1$、和弦的中点在同一个过轴的平面里，高度差$\frac1m$，所以高是$\sqrt{\frac1{m^2}+(1-\cos\frac\pi n)^2}$。每层$2n$个三角形，共$2mn$个，$S=2mn\sin\frac\pi n\sqrt{\frac1{m^2}+(1-\cos\frac\pi n)^2}=2n\sin\frac\pi n\sqrt{1+m^2(1-\cos\frac\pi n)^2}$。
 
-    $\sqrt{1+f_x^2+f_y^2}\ge1$，所以面积$\ge\iint_D\dd x\dd y$，即$D$的面积。被积函数连续，相等时它必须处处等于$1$，即$f_x=f_y=0$，$f$在（连通的）$D$上是常数，图像是水平的平面。
+    （2）$2n\sin\frac\pi n\to2\pi$，$n^2(1-\cos\frac\pi n)\to\frac{\pi^2}2$。$m=n$：$2\pi$。$m=n^2$：$2\pi\sqrt{1+\frac{\pi^4}4}\approx31.64$。$m=n^3$：$+\infty$。
 
-    几何上，$\frac1{\sqrt{1+f_x^2+f_y^2}}$是法向量$(-f_x,-f_y,1)$和$z$轴夹角的余弦：一小块斜面投影到$xy$平面上，面积要乘这个余弦，反过来就要除以它。
+    （3）站不住：极限随取法变，只有$m=n$给出$2\pi$。要点：$m=n^2$、$m=n^3$时，三角形的边长趋于零，方向却不趋于切平面。它的高和竖直方向夹角的正切是$m(1-\cos\frac\pi n)$，$m=n^2$时趋于$\frac{\pi^2}2$（约$78.5°$）。$\vb r_u$、$\vb r_v$是切向量，平行四边形在切平面里。答到「三角形不贴着曲面，切平面里的平行四边形贴着」就算答到。能和弧长对比（弦的方向自动趋于切线方向）更好。
 
 - id: p6
   tier: hard

@@ -1,5 +1,5 @@
 // 独立验算 math.calculus-of-variations.beltrami-identity 的 p1–p4（简单题、中等题）。
-// 贝尔特拉米恒等式的两题沿数值积分出的极值曲线检查 F − y′F_{y′} 是否守恒；
+// 水面一题沿弧长数值积分出整条曲线，另把水面切成薄层直接最小化能量；选择题沿数值积分出的极值曲线检查 F − y′F_{y′} 是否守恒；
 // 最速降线、悬链面两题不用欧拉-拉格朗日方程：把曲线换成折线，直接对折线的顶点求总时间、总面积的极小（牛顿法），
 // 折线段数取 100 和 200 做理查森外推；再和摆线、悬链线的手推结果核对。
 // 单独运行：npx tsx tools/verify/math.calculus-of-variations.beltrami-identity.ts
@@ -11,12 +11,10 @@ import {
   bisect,
   chosen,
   derivative,
-  eulerLagrangeAccel,
   extremalFlow,
   integrate,
   integrateTo,
   richardson,
-  secondDerivative,
   solveTridiagonal,
   type Integrand,
   type Vec,
@@ -112,22 +110,33 @@ function catenoidWaist(a: number, R: number, N: number): number {
 export const verification: Verification = {
   lesson: 'math.calculus-of-variations.beltrami-identity',
   notes: {
-    p1: '先验证 y = x^{2/3} 确是极值曲线（数值的欧拉-拉格朗日方程给出的 y″ 和它的 y″ 一致），再在 x = 0.5、1、2、3 处数值求 F − y′F_{y′}，四处一样；和 −y y′² = −4/9 核对。',
+    p1: '不用守恒量。一是由欧拉-拉格朗日方程 σκ = ρgy，从远处（y = 10⁻⁶ 毫米，倾角取线性化的衰减解）沿水面按弧长用 RK4 积到竖直；二是把水面切成水平的薄层，每一层各自选水平伸出多少使能量最小，二分出最省的伸出量降到 0（水面竖直）的高度。两者核对；和 √(2σ/ρg) 核对。',
     p2: '对每个 F，从 (1, 1)、斜率 0.3 出发按数值的欧拉-拉格朗日方程积分到 x = 1.5，沿途六个点算 F − y′F_{y′}：A、C、E 守恒（相对变化小于 10⁻⁹），B、D 不守恒。',
     p3: '一是不用变分法，把轨道换成 N 段折线（N = 100、200，外推），直接对顶点高度求总时间的极小；二是由端点定出摆线 r = 2、θ_B = π/2，沿摆线数值积分 ds/v。两者核对（相对 10⁻⁷）；和 θ_B√(r/g) 核对。',
     p4: '一是从圆柱面出发，对折线绕轴转出的面积求极小（N = 100、200，外推），读出中点的半径，得到的是较粗、稳定的那个；二是二分解 c cosh(1/(2c)) = 1 的较大根。两者核对。',
   },
   compute() {
-    // p1：F = y y′²
-    const F1: Integrand = (_x, y, p) => y * p * p;
-    const curve = (x: number): number => x ** (2 / 3);
-    const H1 = [0.5, 1, 2, 3].map((x) => {
-      const y = curve(x);
-      const p = derivative(curve, x);
-      if (Math.abs(eulerLagrangeAccel(F1, x, y, p) - secondDerivative(curve, x)) > 1e-6) throw new Error('p1 x^{2/3} 不是极值曲线');
-      return F1(x, y, p) - p * derivative((s) => F1(x, y, p + s), 0);
-    });
-    const p1 = agree(H1.reduce((u, v) => agree(u, v, 'p1 不同的点')), -4 / 9, 'p1 常数');
+    // p1：杯壁处的水面，长度以 mm 为单位，σ/(ρg) = a²
+    const a2 = (0.073 / 9800) * 1e6;
+    // 一：dφ/ds = y/a²，dy/ds = sinφ（φ 是倾角），所以 dy/dφ = a² sinφ / y；这里按弧长 s 走
+    let phi = 1e-6 / Math.sqrt(a2);
+    let yy = 1e-6;
+    const ds = 1e-3;
+    const f = (st: Vec): Vec => [Math.sin(st[1]), st[0] / a2];
+    const rk = (st: Vec, step: number): Vec => {
+      const k1 = f(st);
+      const k2 = f(st.map((v, i) => v + (step / 2) * k1[i]));
+      const k3 = f(st.map((v, i) => v + (step / 2) * k2[i]));
+      const k4 = f(st.map((v, i) => v + step * k3[i]));
+      return st.map((v, i) => v + (step / 6) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]));
+    };
+    while (rk([yy, phi], ds)[1] < Math.PI / 2) [yy, phi] = rk([yy, phi], ds);
+    const last = bisect((e) => rk([yy, phi], e)[1] - Math.PI / 2, 0, ds);
+    const climbed = rk([yy, phi], last)[0];
+    // 二：把水面切成水平的薄层，高度 dy 的一层水平伸出 s·dy，能量（除以 σ）是 √(1 + s²) − s + s·y²/(2a²)，
+    // 每一层各自选 s 使能量最小。越高越不肯往外伸，最省的 s 正好降到 0 的高度，水面就竖直了
+    const wall = bisect((y) => derivative((s) => Math.sqrt(1 + s * s) - s + (s * y * y) / (2 * a2), 0), 1, 8);
+    const p1 = agree(agree(climbed, wall, 'p1 两种算法', 1e-6), 1000 * Math.sqrt((2 * 0.073) / 9800), 'p1 高度', 1e-6);
 
     // p2
     const options: Integrand[] = [

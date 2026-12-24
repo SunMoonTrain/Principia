@@ -66,8 +66,9 @@ export const verification: Verification = {
   lesson: 'math.pde.heat-kernel',
   notes: {
     p1:
-      '取 D = 1×10⁻⁵ m²/s，对 t 用数值积分算热核的 ∫x²K dx，宽度取它的平方根（就是 √(2Dt)），' +
-      '二分求宽度为 0.01 m、0.03 m 的两个时刻，相减；另按 t = L²/(2D) 直接算对照（5 s、45 s）。',
+      '单位取英尺、年、华氏度。初温 x > 0 处 +7000、x < 0 处 −7000，D = 400，按定义数值积分 u(100, t)（和误差函数公式无关），' +
+      '接触面处的梯度取 u(100, t)/100，二分求它等于 1/50 的 t，换成百万年；另核对 u(0, t) = 0，并和 t = (7000·50)²/(400π) 对照到相对误差 10⁻⁶。' +
+      '再用显式差分解 x > 0 的半无界问题（端点保持 0，初温 7000，深 4×10⁶ 英尺分 800 格），推进到这个时刻，地面处的梯度和 1/50 相差不到 1%。',
     p2:
       'u 一律按定义数值积分 ∫K(x − y, t)φ(y)dy。' +
       'A：φ 取周期 2π 的方波加 0.3cos x（有跳跃），D = 0.7，t = 0.05、0.5、3，x 取 −2.3、0.4、1.9，u(x + 2π, t) 与 u(x, t) 相差都小于 10⁻¹²，对。' +
@@ -75,8 +76,8 @@ export const verification: Verification = {
       'D = 1，t = 0.01、0.1、1、10，u(x₀, t) 和平均比：1_(0,1) 在后三个时刻差 0.0127、0.240、0.412（t = 0.01 时只差 8×10⁻¹³），' +
       '另一个四个时刻差 5×10⁻⁴、0.017、0.207、0.458；有相差超过 10⁻⁶ 的，不是对每个 t 都相等，错；' +
       '对照：对称的阶跃 u(x₀, t) 恒为 1/2（相差小于 10⁻⁹），检查认得出相等。' +
-      'C：φ 取 [−1, 1] 上的 1 − |y|（和 cos²(πy/2)），在对数尺度上积分（先减去被积函数对数的最大值），' +
-      'D = 0.01、1、100 时 u(5, 0.01) 都是正数（D = 1、φ = 1 − |y| 时约 10^{−178}），不等于 0，错。' +
+      'C：φ 取 [−1, 1] 上的 1 − |y|、y² 和 1 三种，D = 1，t 从 10⁻⁴ 到 10² 按等比取 121 个时刻算 u(0, t)：1 − |y| 和 1 的一直下降，' +
+      'y² 的先升后降（t = 10⁻⁴ 时约 2×10⁻⁴，最高约 0.214，在 t ≈ 0.28 附近），不是一直下降，错；另用 y² 的小 t 展开 u(0, t) ≈ 2Dt 核对头一个时刻。' +
       'D：φ 取阶跃、arctan x、截在 [−3, 3] 里的 floor x 三个单调不减的函数，D = 1，t = 0.01、0.1、1，' +
       '在 [−6, 6] 上每隔 0.05 取点，相邻两点的 u 都不减（差不小于 −10⁻¹²）；另取不单调的 φ = 1_[0,1] 核对这个检查能查出减少，对。' +
       'E：φ 取 1_[0,2] 和 e^{−|x|}，D = 1，t = 0.1、1、5，对 x 在 [−60, 60] 上积分 u，都等于 ∫φ（2 和 2），相差小于 10⁻⁸，对。所以选 A、D、E。',
@@ -89,16 +90,24 @@ export const verification: Verification = {
   },
   compute() {
     // ---- p1 ----
-    const D1 = 1e-5;
-    const width = (t: number): number => {
-      const s = Math.sqrt(4 * D1 * t);
-      return Math.sqrt(integrate((x) => x * x * K(x, t, D1), -14 * s, 14 * s, [], s / 8));
-    };
-    const t1a = solveLevel(width, 0.01, 0.01, 1000);
-    const t1b = solveLevel(width, 0.03, 0.01, 1000);
-    const p1 = t1b - t1a;
-    const p1Formula = 0.03 ** 2 / (2 * D1) - 0.01 ** 2 / (2 * D1);
+    const D1 = 400; // 平方英尺每年
+    const u1 = (x: number, t: number): number =>
+      heatSolution((y) => (y > 0 ? 7000 : -7000), x, t, D1, { breaksOf: (a, b) => [0].filter((p) => p > a && p < b) });
+    const years = solveLevel((t) => u1(100, t) / 100, 1 / 50, 1e6, 1e10);
+    if (Math.abs(u1(0, years)) > 1e-6) throw new Error('p1：接触面的温度应当一直是 0');
+    const p1 = years / 1e6;
+    const p1Formula = (7000 * 50) ** 2 / (400 * Math.PI) / 1e6;
     if (Math.abs(p1 - p1Formula) > 1e-6 * p1Formula) throw new Error(`p1：数值 ${p1} 和公式 ${p1Formula} 对不上`);
+    {
+      const N = 800;
+      const h = 4e6 / N;
+      const steps = Math.ceil((D1 * years) / (0.25 * h * h));
+      const r = (D1 * years) / steps / (h * h);
+      let v: number[] = Array.from({ length: N + 1 }, (_, j) => (j === 0 ? 0 : 7000));
+      for (let s = 0; s < steps; s++) v = v.map((c, j) => (j === 0 ? 0 : j === N ? 7000 : c + r * (v[j + 1] - 2 * c + v[j - 1])));
+      const slope = (4 * v[1] - v[2]) / (2 * h);
+      if (Math.abs(slope * 50 - 1) > 0.01) throw new Error(`p1：差分算出的地面梯度 ${slope} 不是 1/50`);
+    }
 
     // ---- p2 ----
     const truth: boolean[] = [];
@@ -146,28 +155,18 @@ export const verification: Verification = {
       if (Math.abs(u01 - 0.48733) > 1e-4) throw new Error(`B：1_(0,1) 在 t = 0.1 时 u(0, t) = ${u01}，和 0.4873 对不上`);
       truth.push(alwaysAverage);
     }
-    // C：远处在很短的时间里是不是一点都没热
+    // C：初温只在 [−1, 1] 上不为零（不小于零）时，正中间的温度是不是一直下降
     {
-      const t = 0.01;
-      const xFar = 5;
-      let allPositive = true;
-      const phiLogs = [(y: number): number => Math.log(1 - Math.abs(y)), (y: number): number => 2 * Math.log(Math.cos((Math.PI * y) / 2))];
-      phiLogs.forEach((phiLog, which) => {
-        for (const D of [0.01, 1, 100]) {
-          const logIntegrand = (y: number): number => -((xFar - y) ** 2) / (4 * D * t) - 0.5 * Math.log(4 * Math.PI * D * t) + phiLog(y);
-          // 被积函数对数的最大值（在 (−1, 1) 里粗扫）
-          let M = -Infinity;
-          for (let k = 1; k < 20000; k++) M = Math.max(M, logIntegrand(-1 + k / 10000));
-          const I = integrate((y) => Math.exp(logIntegrand(y) - M), -1, 1, [0], 1e-3);
-          if (!(I > 0)) allPositive = false;
-          if (which === 0 && D === 1) {
-            // 手估：y 靠近 1 时被积函数约 e^{−400−200s}·s/√(0.04π)（s = 1 − y），积出来约 e^{−400}·7×10⁻⁵，log10 约 −178
-            const log10u = (M + Math.log(I)) / Math.LN10;
-            if (!(log10u > -180 && log10u < -176)) throw new Error(`C：D = 1 时 log10 u = ${log10u}，和手估的 −178 左右不符`);
-          }
-        }
-      });
-      truth.push(!allPositive); // 选项说 u(5, 0.01) = 0
+      const D = 1;
+      const ts = Array.from({ length: 121 }, (_, k) => 10 ** (-4 + k / 20));
+      const middle = (phi: F1): number[] =>
+        ts.map((t) => heatSolution(phi, 0, t, D, { lo: -1, hi: 1, breaksOf: (a, b) => [0].filter((p) => p > a && p < b) }));
+      const falling = (us: number[]): boolean => us.every((v, i) => i === 0 || v - us[i - 1] < 1e-12);
+      const square = middle((y) => y * y);
+      // 小 t 时 ∫K(−y, t)y²dy ≈ 2Dt
+      if (Math.abs(square[0] / (2 * D * ts[0]) - 1) > 1e-6) throw new Error(`C：φ = y² 时 u(0, 10⁻⁴) = ${square[0]}，不是约 2Dt`);
+      if (!falling(middle((y) => 1 - Math.abs(y))) || !falling(middle(() => 1))) throw new Error('C：1 − |y| 和 1 的正中间应当一直下降');
+      truth.push(falling(square));
     }
     // D：单调不减的初温
     {

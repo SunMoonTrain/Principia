@@ -66,20 +66,26 @@ function close(a: number, b: number, tol = 1e-9): boolean {
 export const verification: Verification = {
   lesson: 'math.complex-analysis.real-integrals',
   notes: {
-    p1: '（甲）在 [0, 2π] 上直接数值积分 1/(3 + sin θ)；（乙）乘 2iz 后分母是 z² + 6iz − 1，求根（i(−3 ± 2√2)），单位圆里的一个用小圆求留数，乘 2πi。两条路对上，结果是 π/√2。',
+    p1: '（甲）在 [0, 2π] 上直接数值积分 1/(1 + sin²θ)；（乙）分母化成 z⁴ − 6z² + 1，求根（±(√2 ± 1)），单位圆里的两个用小圆求留数，乘 2πi。两条路对上，结果是 √2π。另核题面的转速比：由万向节的转角关系 tan φ = tan θ/cos 45° 的数值导数（θ 从转得最快处算起时），和 √2/(1 + sin²θ) 在几个角上对上，最大 √2、最小 √2/2。',
     p2: '逐项查定理的两个条件：分母比分子至少高 2 次（看系数数组的长度），分母没有实根（polyRoots 的根虚部都不为 0）。只 A、D 满足；A、D 再用留数和 x = tan t 数值积分核对相等。B 只高一次：∫_0^b x³/(x⁴+1) dx 在 b = 10²、10⁴ 处随 ln b 增长（发散）；C 在 ±2 有实根：∫_{2+ε}^3 dx/(x² − 4) 在 ε = 10⁻³、10⁻⁶ 处随 ln(1/ε) 增长（发散）。',
     p3: '（甲）x = tan t 换到 (−π/2, π/2) 上数值积分；（乙）分母展开成 z⁴ + 5z² + 4，上半平面的根 i、2i 用小圆求留数，乘 2πi。两条路对上，结果是 π/3。',
     p4: '（甲）在 [0, 2π] 上直接数值积分 cos 2θ/(5 − 4 cos θ)；（乙）F 按 cos 2θ = 2cos²θ − 1 复合出来（化简后分子是 (z² + z⁻²)/2），5 − 4 cos θ 乘 z 后是 −(2z² − 5z + 2)，候选奇点是 2z² − 5z + 2 的根和 0（z⁻² 与 1/(iz) 带来的），单位圆里的 0、1/2 用小圆求留数，乘 2πi。两条路对上，结果是 π/6。',
   },
   compute() {
     // p1
-    const p1Num = integrate((t) => 1 / (3 + Math.sin(t)), 0, 2 * Math.PI);
+    const p1Num = integrate((t) => 1 / (1 + Math.sin(t) ** 2), 0, 2 * Math.PI);
     const p1Res = periodByResidues(
-      (s) => cx(1).div(s.add(3)),
-      [...polyRoots([cx(1), cx(0, 6), cx(-1)]), cx(0)],
+      (s) => cx(1).div(s.mul(s).add(1)),
+      [...polyRoots([1, 0, -6, 0, 1]), cx(0)],
     );
+    // 题面的转速比：转角关系 tan φ = tan θ / cos β，β = 45°，对 θ 数值求导
+    const outAngle = (t: number) => Math.atan2(Math.sin(t), Math.cos(t) * Math.cos(Math.PI / 4));
+    for (const t of [0, 0.4, 0.9, 1.3, 2.2]) {
+      const rate = (outAngle(t + 1e-5) - outAngle(t - 1e-5)) / 2e-5;
+      if (!close(rate, Math.SQRT2 / (1 + Math.sin(t) ** 2), 1e-8)) throw new Error(`p1 题面的转速比在 θ = ${t} 处不对`);
+    }
     if (!close(p1Num, p1Res.re, 1e-9) || Math.abs(p1Res.im) > 1e-9) throw new Error(`p1 两条路不一致：${p1Num} 与 ${p1Res.toString()}`);
-    if (!close(p1Num, Math.PI / Math.SQRT2, 1e-12)) throw new Error('p1 和 π/√2 对不上');
+    if (!close(p1Num, Math.SQRT2 * Math.PI, 1e-12)) throw new Error('p1 和 √2π 对不上');
 
     // p2：P、Q 的系数从最高次排起
     const opts: { P: number[]; Q: number[] }[] = [

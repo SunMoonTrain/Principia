@@ -1,28 +1,59 @@
 - id: p1
   tier: easy
   statement: |
-    两端固定的弦长$1.5\,\mathrm m$，弦上的波速是$180\,\mathrm{m/s}$。求它的第$2$个:term[简正模]{id="math.pde.normal-mode"}的角频率。（保留三位有效数字）
+    1715 年，泰勒（就是泰勒公式的那位）在书里算弦的音高。他先认定了一件事：弦上各点总是同时经过平衡位置。也就是说，弦来回摆动时，总有一刻整根是直的。
+
+    两端固定的弦满足${u_{tt}=c^2u_{xx}}$，从静止放开。开始的形状是下面哪几种时，以后真有一刻整根弦是直的？$a$是很小的正数。
   answer:
-    type: number
-    value: 2*pi*180/1.5
-    unit: |
-      $\mathrm{rad/s}$
-  tolerance: { abs: 0.5 }
+    type: choice
+    multiple: true
+    options:
+      - |
+        $a\bigl(\sin\frac{\pi x}L+\frac12\sin\frac{3\pi x}L\bigr)$
+      - |
+        $a\bigl(\sin\frac{2\pi x}L+\frac12\sin\frac{3\pi x}L\bigr)$
+      - |
+        $a\bigl(\sin\frac{2\pi x}L+\frac12\sin\frac{6\pi x}L\bigr)$
+      - |
+        $a\bigl(\sin\frac{\pi x}L+\frac1{100}\sin\frac{2\pi x}L\bigr)$
+      - |
+        $a\bigl(\sin\frac{4\pi x}L+\frac12\sin\frac{6\pi x}L\bigr)$
+    value: [1, 3]
   hints:
     - |
-      第$n$个简正模是$(A_n\cos\omega_nt+B_n\sin\omega_nt)\sin\frac{n\pi x}L$。它的角频率$\omega_n$和弦长、波速、$n$是什么关系？
+      从静止放开，每个:term[简正模]{id="math.pde.normal-mode"}各乘上自己的$\cos\omega_nt$。整根弦是直的，对这些余弦有什么要求？
     - |
-      ${\omega_n=\frac{n\pi c}L}$，这里${n=2}$，弦长和波速由题目给出。
+      两个简正模的形状不成比例，抵消不了，所以两个余弦得在同一刻都是零。
+
+      记${\theta=\frac{\pi ct}L}$，第$n$个余弦就是$\cos n\theta$。选项 A 要${\cos\theta=\cos3\theta=0}$，选项 B 要${\cos2\theta=\cos3\theta=0}$。
     - |
-      ${\omega_2=\frac{2\pi\times180}{1.5}\,\mathrm{rad/s}=240\pi\,\mathrm{rad/s}\approx754\,\mathrm{rad/s}}$。
+      记${\theta=\frac{\pi ct}L}$，两个简正模的余弦$\cos n\theta$要同时为零。
+
+      - 选项 A：${\theta=\frac\pi2}$时，$\cos\theta$和$\cos3\theta$都是零，对。
+      - 选项 B：${\cos2\theta=0}$时，$\theta$是$\frac\pi4$的奇数倍。$3\theta$也是，所以${\cos3\theta=\pm\frac{\sqrt2}2}$，不对。
+      - 选项 C：${\theta=\frac\pi4}$时，$\cos2\theta$和$\cos6\theta$都是零，对。
+      - 选项 D：${\cos\theta=0}$时${\cos2\theta=2\cos^2\theta-1=-1}$，不对。
+      - 选项 E：把$2\theta$当成新的$\theta$，就是选项 B，不对。
+
+      选 A、C。
   solution: |
-    分离变量时，第$n$个乘积解的时间因子满足${T''+\bigl(\frac{n\pi c}L\bigr)^2T=0}$。所以角频率是${\omega_n=\frac{n\pi c}L}$，
+    从静止放开，形状里的$\sin\frac{n\pi x}L$以后各乘$\cos\frac{n\pi ct}L$。记${\theta=\frac{\pi ct}L}$，余弦就是$\cos n\theta$。不同的$\sin\frac{n\pi x}L$两两正交，所以整根弦是直的，当且仅当出现的余弦全是零。
 
-    $$
-    \omega_2=\frac{2\pi\times180}{1.5}\,\mathrm{rad/s}=240\pi\,\mathrm{rad/s}\approx754\,\mathrm{rad/s} .
-    $$
+    选项 A 对。${\theta=\frac\pi2}$时，$\cos\theta$和$\cos3\theta$都是零。这是${t=\frac L{2c}}$的时候。
 
-    对应的频率是${\frac{\omega_2}{2\pi}=120\,\mathrm{Hz}}$，是基频$60\,\mathrm{Hz}$的 2 倍。
+    选项 B 不对。${\cos2\theta=0}$时，$\theta$是$\frac\pi4$的奇数倍。$3\theta$也是$\frac\pi4$的奇数倍，${\cos3\theta=\pm\frac{\sqrt2}2}$。
+
+    选项 C 对。${\theta=\frac\pi4}$时，$\cos2\theta$和$\cos6\theta$都是零。这是${t=\frac L{4c}}$的时候。
+
+    选项 D 不对。${\cos\theta=0}$时，${\cos2\theta=2\cos^2\theta-1=-1}$。
+
+    选项 E 不对。把$2\theta$当成新的$\theta$，两个余弦就和选项 B 一样，不能同时为零。选 A、C。
+
+    其实可以一眼判完，把出现的每个$n$写成$2^k$乘奇数。各项的$k$都相同时，${\theta=\frac\pi{2^{k+1}}}$那一刻全直。有两项的$k$不同，就没有这样的一刻。
+
+    选项 A 的两个$n$都是奇数，选项 C 的都是$2$乘奇数，别的选项里两个$k$都不同。
+
+    所以泰勒认定的事，单个简正模总是对的，别的就不一定了。选项 D 里第 2 个简正模只掺进百分之一，看着和一个简正模没有两样，却再也没有一刻是全直的。三十多年以后，达朗贝尔直接去解方程，才说明用不着先认定这件事。
 
 - id: p2
   tier: easy

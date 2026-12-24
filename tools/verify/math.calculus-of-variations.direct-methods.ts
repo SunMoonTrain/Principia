@@ -1,7 +1,7 @@
 // 独立验算 math.calculus-of-variations.direct-methods 的 p1–p4（简单题、中等题）。
 // 里茨近似一是把 J 在 y = Σc_iφ_i 上数值积分、直接对系数求极小（一元时黄金分割，多元时求二次函数的驻点）；
-// 二是用多项式精确积分写出方程组 A c = b 再解。关于里茨方法的说法，在 p1 的泛函上用 1、2、3 个基函数实际算一遍，
-// 再和离散成节点值的完整问题（不用欧拉-拉格朗日方程）比较。
+// 二是用多项式精确积分写出方程组 A c = b 再解。氢分子一题逐个检验「真正的值不高于计算值」允许的情形；
+// 精确解恰好是基函数组合的那题，再和离散成节点值的完整问题（不用欧拉-拉格朗日方程）比较。
 // 单独运行：npx tsx tools/verify/math.calculus-of-variations.direct-methods.ts
 
 import { fileURLToPath } from 'node:url';
@@ -10,6 +10,7 @@ import {
   agree,
   chosen,
   derivative,
+  discreteExtremal,
   discretize,
   goldenMin,
   integrate,
@@ -20,7 +21,6 @@ import {
   polyScale,
   quadraticStationary,
   richardson,
-  secondDerivative,
   solve,
   type Integrand,
   type Vec,
@@ -51,10 +51,10 @@ function fullMinimum(F: Integrand, N: number): number {
 export const verification: Verification = {
   lesson: 'math.calculus-of-variations.direct-methods',
   notes: {
-    p1: '一是对 J(c) = J[c·x(1 − x)]（数值积分）黄金分割求极小；二是 c = ∫xφ/∫φ′²，两个积分按多项式精确算（1/12 ÷ 1/3）。两者核对；和 1/4 核对。',
-    p2: '在 p1 的泛函上实际算：1、2、3 个基函数 x(1 − x)·x^k 的里茨值依次不增，都不小于完整问题离散后的极小值（A、B 对）；一项近似 x(1 − x)/4 的 y″ = −1/2 ≠ −x，不满足方程（C 错）；∫y′²、y(0) = 0、y(1) = 1 在 y = x 处取到 1，任意扰动都不更小（D 错）；三项近似的 J(c) 对 c 的梯度的二阶差分为零，即梯度是 c 的一次函数（E 对）。',
+    p1: '两个基函数各做一次：一是对 J(c) = J[cφ]（数值积分）黄金分割求极小；二是 −b²/A，A = ∫φ′²、b = ∫xφ 按多项式精确积分。两者核对；和 −1/48、−3/160 核对，并核对精确解的最高点约在 0.58。',
+    p2: '把「真正的最低能量 E ≤ 计算值」当作唯一的约束，在 E 的网格上逐个检验：A、B 要对每个（某个）允许的 E 成立，C 看允许的 E 和实验值的差是否总远大于误差，D 看加基函数后不升的计算值离实验值会不会更近，E 把计算值换成 −36110.0 再看实验值是否一定被排除。加基函数不升这一条，另在 p1 的泛函上用 1、2、3 个基函数实际算过。',
     p3: '一是在 c₁φ₁ + c₂φ₂ 上数值积分 J、求二次函数的驻点；二是多项式精确积分写出 2 × 2 方程组再解。两者核对；和 −1/45 核对（两个基函数正好张出精确解 (x − x³)/6，所以它也等于完整问题离散后外推的极小值，一并核过）。',
-    p4: '同 p1 的两种算法（∫(1 + x)φ′² = 1/2，∫φ = 1/6，极小值 −b²/A）；和 −1/18 核对。',
+    p4: '一是对 J(c)（y = 1 + c·x(1 − x)，数值积分）黄金分割求极小；二是 J(c) 的多项式系数精确积分，配方。两者核对；和 c = −5/2、80·y(½) = 30 核对。另把完整问题离散成节点值求驻点，核对解答里的精确值 80/cosh(√10/2) ≈ 31.6，并核对 3 厘米粗时约 1/4600。',
   },
   compute() {
     const F1: Integrand = (x, y, p) => p * p - 2 * x * y;
@@ -62,28 +62,38 @@ export const verification: Verification = {
     const phiPoly: Vec = [0, 1, -1];
 
     // p1
-    const cGolden = goldenMin((c) => J(F1)((x) => c * phi(x)), -2, 2);
-    const cExact = polyInt01(polyMul([0, 1], phiPoly)) / polyInt01(polyMul(polyDer(phiPoly), polyDer(phiPoly)));
-    const p1 = agree(agree(cGolden, cExact, 'p1 两种算法', 1e-6), 1 / 4, 'p1 c');
+    const phi2: Fn = (x) => x * x * (1 - x);
+    const twice = (
+      [
+        [phi, phiPoly],
+        [phi2, [0, 0, 1, -1]],
+      ] as [Fn, Vec][]
+    ).map(([f, poly]) => {
+      const Jc = (c: number): number => J(F1)((x) => c * f(x));
+      const A = polyInt01(polyMul(polyDer(poly), polyDer(poly)));
+      const b = polyInt01(polyMul([0, 1], poly));
+      return agree(Jc(goldenMin(Jc, -2, 2)), -(b * b) / A, 'p1 两种算法', 1e-6);
+    });
+    agree(twice[0], -1 / 48, 'p1 左右对称的');
+    agree(twice[1], -3 / 160, 'p1 偏右的');
+    const top = goldenMin((x) => -(x - x ** 3) / 6, 0, 1);
+    if (Math.abs(top - 0.58) > 0.005) throw new Error('p1 精确解的最高点不在约 0.58');
 
     // p2
     const basis = [0, 1, 2].map((k) => (x: number) => x * (1 - x) * x ** k);
     const ritzValues = [1, 2, 3].map((n) => ritzNumeric(F1, basis.slice(0, n))[1]);
-    const full = fullMinimum(F1, 64);
-    const A2 = ritzValues.every((v) => v >= full - 1e-9);
-    const B2 = ritzValues.every((v, i) => i === 0 || v <= ritzValues[i - 1] + 1e-12);
-    const oneTerm: Fn = (x) => phi(x) * ritzNumeric(F1, basis.slice(0, 1))[0][0];
-    const C2 = [0.2, 0.5, 0.8].every((x) => Math.abs(secondDerivative(oneTerm, x) + x) < 1e-6);
-    const Jd = J((_x, _y, p) => p * p);
-    const perturbations: Fn[] = [(x) => Math.sin(Math.PI * x), (x) => x * (1 - x) * (x - 0.3), (x) => Math.sin(3 * Math.PI * x) * x];
-    const attained = Math.abs(Jd((x) => x) - 1) < 1e-9 && perturbations.every((eta) => [0.3, -0.05, 0.01].every((e) => Jd((x) => x + e * eta(x)) > 1));
-    const D2 = !attained;
-    const Jc3 = (c: Vec): number => J(F1)((x) => basis.reduce((s, b, i) => s + c[i] * b(x), 0));
-    const grad = (c: Vec): Vec => c.map((_, i) => (Jc3(c.map((v, k) => (k === i ? v + 1 : v))) - Jc3(c.map((v, k) => (k === i ? v - 1 : v)))) / 2);
-    const g0 = grad([0.1, -0.2, 0.3]);
-    const g1 = grad([0.6, 0.1, -0.4]);
-    const g2 = grad([1.1, 0.4, -1.1]);
-    const E2 = g0.every((v, i) => Math.abs(v - 2 * g1[i] + g2[i]) < 1e-9);
+    if (!ritzValues.every((v, i) => i === 0 || v <= ritzValues[i - 1] + 1e-12)) throw new Error('p2 加基函数以后升高了');
+    const measured = -36113.6;
+    const err = 0.3;
+    // 真正的最低能量 E 允许取的值：不高于计算值
+    const allowed = (computed: number): number[] => Array.from({ length: 4001 }, (_, i) => -36140 + i / 100).filter((E) => E <= computed + 1e-9);
+    const near = (u: number, v: number): boolean => Math.abs(u - v) < 1e-6;
+    const real = allowed(-36117.4);
+    const A2 = real.every((E) => near(E, -36117.4));
+    const B2 = real.some((E) => near(E, measured));
+    const C2 = real.every((E) => Math.abs(E - measured) > 10 * err);
+    const D2 = [0, 0.1, 1, 5].every((drop) => Math.abs(-36117.4 - drop - measured) >= Math.abs(-36117.4 - measured) - 1e-9);
+    const E2 = allowed(-36110.0).every((E) => Math.abs(E - measured) > err);
     const p2 = chosen([A2, B2, C2, D2, E2]);
 
     // p3
@@ -98,15 +108,21 @@ export const verification: Verification = {
     agree(fullMinimum(F1, 64), p3, 'p3 和完整问题', 1e-6);
 
     // p4
-    const F4: Integrand = (x, y, p) => (1 + x) * p * p - 2 * y;
-    const J4 = (c: number): number => J(F4)((x) => c * phi(x));
-    const viaGolden = J4(goldenMin(J4, -2, 2));
-    const A4 = polyInt01(polyMul([1, 1], polyMul(polyDer(phiPoly), polyDer(phiPoly))));
-    const b4 = polyInt01(phiPoly);
-    const p4 = agree(agree(viaGolden, -(b4 * b4) / A4, 'p4 两种算法', 1e-6), -1 / 18, 'p4 极小值');
+    const F4: Integrand = (_x, y, p) => p * p + 10 * y * y;
+    const shape4 = (c: number): Fn => (x) => 1 + c * phi(x);
+    const cNum = goldenMin((c) => J(F4)(shape4(c)), -5, 5);
+    const quad = polyInt01(polyAdd(polyMul(polyDer(phiPoly), polyDer(phiPoly)), polyScale(polyMul(phiPoly, phiPoly), 10)));
+    const lin = polyInt01(polyScale(phiPoly, 20));
+    const cExact = agree(-lin / (2 * quad), -5 / 2, 'p4 c');
+    agree(cNum, cExact, 'p4 两种算法', 1e-6);
+    const p4 = agree(80 * shape4(cExact)(0.5), 30, 'p4 温度');
+    const middle = 80 * discreteExtremal(F4, 0, 1, 40, 1, 1)(0.5);
+    agree(middle, 80 / Math.cosh(Math.sqrt(10) / 2), 'p4 完整问题', 1e-4);
+    if (Math.abs(middle - 31.6) > 0.05) throw new Error('p4 精确值不是约 31.6');
+    if (Math.abs(Math.cosh(Math.sqrt(10 / 0.03) / 2) - 4600) > 50) throw new Error('p4 细棒不是约 1/4600');
 
     return {
-      p1: { type: 'number', value: p1 },
+      p1: { type: 'tuple', value: twice },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: p3 },
       p4: { type: 'number', value: p4 },

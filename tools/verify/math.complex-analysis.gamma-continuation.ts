@@ -11,7 +11,7 @@
 // 三条路都不用本节的延拓式 Γ(z) = Γ(z + n)/(z(z + 1)⋯(z + n − 1))。
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { circleIntegral, Complex, cexp, cpow, csin, cx, integrate } from './math.complex-analysis._complex.ts';
+import { circleIntegral, Complex, cexp, cpow, csin, cx, integrate, polyRoots } from './math.complex-analysis._complex.ts';
 
 const PI = Math.PI;
 
@@ -101,10 +101,24 @@ function residueOfGamma(a: number, gamma: (z: Complex) => Complex): Complex {
   return x;
 }
 
+/** 沿 |z + 1| = R 走一圈，h(z) 绕原点几圈（h 全纯时就是圆里的零点个数）。 */
+function windingOf(h: (z: Complex) => Complex, R: number): number {
+  const N = 720;
+  const at = (j: number) => h(new Complex(-1 + R * Math.cos((2 * PI * j) / N), R * Math.sin((2 * PI * j) / N)));
+  let total = 0;
+  let prev = at(0.5);
+  for (let j = 1; j <= N; j++) {
+    const next = at(j + 0.5);
+    total += next.div(prev).arg();
+    prev = next;
+  }
+  return Math.round(total / (2 * PI));
+}
+
 export const verification: Verification = {
   lesson: 'math.complex-analysis.gamma-continuation',
   notes: {
-    p1: 'Γ(−7/2) 用汉克尔围道算 1/Γ 再取倒数（不用递推公式），和兰乔斯近似加余元公式核对；手算核对：Γ(1/2)/((−7/2)(−5/2)(−3/2)(−1/2)) = 16√π/105 ≈ 0.270088。',
+    p1: '两种办法数 Γ(z + 3) = 6Γ(z) 的解：（甲）不用递推公式，在圆周 |z + 1| = 2.5、3.5 上算 h(z) = Γ(z + 3)/Γ(z) − 6 绕原点的圈数（1/Γ 用汉克尔围道，另用兰乔斯近似再数一遍）；h 在 0、−1、−2 处可去、极限是 −6，不会混进零点，圆外 |z(z + 1)(z + 2)| ≥ |z + 1|³ − |z + 1| > 6，没有解；（乙）用 polyRoots 求 z(z + 1)(z + 2) = 6 的根，去掉非正整数，核对互不相同，逐个代回 Γ 验证。都是 3 个：1、−2 ± √2 i。',
     p2: '逐项判：A 算 Γ(−1/3)（汉克尔围道）≈ −4.0624，而 −(1/3)Γ(2/3)（直接积分）≈ −0.4514，不等（应为 −3Γ(2/3)）；B 在 −1/2、−1/3、−2.7 + 0.4i、−0.2 − 1.1i 处 1/Γ 都不为 0、Γ 有有限值（Γ(−1/2) = −2√π），所以左半平面上有定义的点很多，B 错；C 在 |z + 3| = 0.3、0.15 上积分除以 2πi 得 −1/6，对；D 在 Re z = 1/2 > 0 上直接积 ∫_0^∞ t^{−1/2+i}e^{−t} dt（|t^{−1/2+i}| = t^{−1/2} 在 0 附近可积，绝对收敛），和汉克尔围道、兰乔斯近似给的 Γ(1/2 + i) 对上，对。',
     p3: '先按定义在 |z| = N + 1/2 上积 Γ（N = 0…8，圆周梯形公式 4096 点，Γ 用兰乔斯近似，与汉克尔围道在检验点上核过）除以 2πi，再在每个 −k 处用小圆积分求留数，核对 I_N 等于 k = 0…N 的留数之和；留数按 1/k! 衰减，把 k = 0…25 的留数加起来就是极限，和 e^{−1} 对上（手算：留数 (−1)^k/k!，∑ = e^{−1}）。',
     p4: 'Γ(2 + i) 用直接积分（Re = 2 > 0），Γ(i) 用汉克尔围道（Re = 0，积分不收敛），相除；再用兰乔斯近似的比值核对；手算：Γ(2 + i) = (1 + i)·i·Γ(i)，比值 −1 + i。',
@@ -113,10 +127,24 @@ export const verification: Verification = {
     crossCheck();
 
     // p1
-    const g1 = cx(1).div(recipGammaHankel(cx(-3.5)));
-    if (!g1.isClose(gammaLanczos(cx(-3.5)), 1e-11)) throw new Error('p1 两种算法对不上');
-    if (!g1.isClose(cx((16 * Math.sqrt(PI)) / 105), 1e-11)) throw new Error('p1 和手算的 16√π/105 对不上');
-    if (Math.abs(g1.im) > 1e-13) throw new Error('p1 应是实数');
+    const windings = [2.5, 3.5].flatMap((R) => [
+      windingOf((z) => recipGammaHankel(z).div(recipGammaHankel(z.add(3))).sub(6), R),
+      windingOf((z) => gammaLanczos(z.add(3)).div(gammaLanczos(z)).sub(6), R),
+    ]);
+    const p1a = windings[0];
+    if (windings.some((w) => w !== p1a)) throw new Error(`p1 圈数对不上：${windings.join('，')}`);
+    for (const k of [0, -1, -2]) {
+      const near = gammaLanczos(cx(k + 1e-6 + 3)).div(gammaLanczos(cx(k + 1e-6)));
+      if (near.abs() > 1e-4) throw new Error(`p1：Γ(z + 3)/Γ(z) 在 ${k} 附近应当趋于 0`);
+    }
+    const roots = polyRoots([1, 3, 2, -6]);
+    const inD = roots.filter((z) => !(Math.abs(z.im) < 1e-9 && z.re < 0.5 && Math.abs(z.re - Math.round(z.re)) < 1e-9));
+    inD.forEach((z, i) => {
+      if (inD.some((w, j) => j !== i && w.sub(z).abs() < 0.1)) throw new Error('p1 有重根');
+      if (!gammaLanczos(z.add(3)).isClose(gammaLanczos(z).scale(6), 1e-8)) throw new Error(`p1：${z.toString(6)} 代回去不成立`);
+    });
+    if (!inD.some((z) => z.isClose(cx(-2, Math.SQRT2), 1e-9))) throw new Error('p1：−2 + √2 i 应当是解');
+    if (inD.length !== p1a) throw new Error(`p1 两种数法对不上：${p1a} 与 ${inD.length}`);
 
     // p2
     const truth: boolean[] = [];
@@ -184,7 +212,7 @@ export const verification: Verification = {
     if (!ratio.isClose(cx(-1, 1), 1e-10)) throw new Error('p4 和手算的 −1 + i 对不上');
 
     return {
-      p1: { type: 'number', value: g1.re },
+      p1: { type: 'number', value: p1a },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: limit.re },
       p4: { type: 'tuple', value: [ratio.re, ratio.im] },

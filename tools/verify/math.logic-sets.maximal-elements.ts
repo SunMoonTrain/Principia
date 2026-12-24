@@ -33,61 +33,66 @@ function greatestOf<T>(s: T[], le: Le<T>): T[] {
 function leastOf<T>(s: T[], le: Le<T>): T[] {
   return s.filter((l) => s.every((x) => le(l, x)));
 }
-/** S 在 P 里的上界：P 的元素 u，S 的每个 x 都有 x ⪯ u。 */
-function upperBoundsOf<T>(p: T[], s: T[], le: Le<T>): T[] {
-  return p.filter((u) => s.every((x) => le(x, u)));
-}
-/** S 在 P 里的上确界：上界组成的集合的最小元；没有就返回 null。 */
-function supOf<T>(p: T[], s: T[], le: Le<T>): T | null {
-  const least = leastOf(upperBoundsOf(p, s, le), le);
-  return least.length === 0 ? null : least[0];
-}
 
 const divides: Le<number> = (a, b) => b % a === 0;
 
-/** 选项序号（从 1 开始）里判为真的那些。 */
-function trueOptions(results: boolean[]): number[] {
-  return results.flatMap((t, i) => (t ? [i + 1] : []));
-}
+// ---- p1：2010 年温哥华冬奥会六国的金、银、铜牌 ----
 
-// ---- p4：在 {0, …, n−1} 上枚举全部偏序（n ≤ 5），up[a] 的第 b 位为 1 表示 a ⪯ b ----
+const MEDALS: { name: string; g: number; s: number; b: number }[] = [
+  { name: '加拿大', g: 14, s: 7, b: 5 },
+  { name: '德国', g: 10, s: 13, b: 7 },
+  { name: '美国', g: 9, s: 15, b: 13 },
+  { name: '挪威', g: 9, s: 8, b: 6 },
+  { name: '瑞士', g: 6, s: 0, b: 3 },
+  { name: '中国', g: 5, s: 2, b: 4 },
+];
+/** 题面表格里的三个数。 */
+const TABLE = ['14,21,26', '10,23,30', '9,24,37', '9,17,23', '6,6,9', '5,7,11'];
 
-function* allPosets(n: number): Generator<number[]> {
-  // 每一对 a < b（按编号）有三种：不可比、a ≺ b、b ≺ a；自反性直接放进去，反对称性由这个写法保证，再查传递性
-  const pairs: [number, number][] = [];
-  for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) pairs.push([a, b]);
-  const total = 3 ** pairs.length;
-  for (let code = 0; code < total; code++) {
-    const up = Array.from({ length: n }, (_, a) => 1 << a);
-    let c = code;
-    for (const [a, b] of pairs) {
-      const t = c % 3;
-      c = (c - t) / 3;
-      if (t === 1) up[a] |= 1 << b;
-      if (t === 2) up[b] |= 1 << a;
+// ---- p4：32 人的淘汰赛 ----
+
+/** 照赛果写出「谁赢了谁」。第 i 个位置的人，每轮由编号小的赢（只看赛果的样子，编号不表示别的强弱）。 */
+function knockout(n: number): number[] {
+  const beatenBy = new Array<number>(n).fill(-1);
+  let alive = Array.from({ length: n }, (_, i) => i);
+  while (alive.length > 1) {
+    const next: number[] = [];
+    for (let i = 0; i < alive.length; i += 2) {
+      beatenBy[alive[i + 1]] = alive[i];
+      next.push(alive[i]);
     }
-    let ok = true;
-    for (let a = 0; a < n && ok; a++)
-      for (let b = 0; b < n && ok; b++) if ((up[a] >> b) & 1 && (up[b] & ~up[a]) !== 0) ok = false; // a ⪯ b 时 b 上面的都要在 a 上面
-    if (ok) yield up;
+    alive = next;
   }
+  return beatenBy;
 }
-
-/** 已知的带标号偏序个数（n = 0..5）：1, 1, 3, 19, 219, 4231，用来核对枚举没有漏。 */
-const LABELED_POSETS = [1, 1, 3, 19, 219, 4231];
-
-type SubsetInfo = { mask: number; max: number[]; greatest: number | null; sup: number | null };
-
-function subsetInfos(n: number, up: number[]): SubsetInfo[] {
-  const le: Le<number> = (a, b) => ((up[a] >> b) & 1) === 1;
-  const P = Array.from({ length: n }, (_, i) => i);
-  const out: SubsetInfo[] = [];
-  for (let mask = 1; mask < 1 << n; mask++) {
-    const s = P.filter((i) => (mask >> i) & 1);
-    const g = greatestOf(s, le);
-    if (g.length > 1) throw new Error('p4：最大元不唯一');
-    out.push({ mask, max: maximalOf(s, le), greatest: g.length ? g[0] : null, sup: supOf(P, s, le) });
-  }
+/** 由赛果推得出 b 比 a 强，或者是同一个人。 */
+function weakerOrSame(beatenBy: number[]): Le<number> {
+  return (a, b) => {
+    for (let x = a; x !== -1; x = beatenBy[x]) if (x === b) return true;
+    return false;
+  };
+}
+/** 第二种办法：枚举全部强弱次序，留下和赛果合得上的，收集排在第 rank 名的人（只对 8 个人做）。 */
+function canBeRank(beatenBy: number[], rank: number): Set<number> {
+  const n = beatenBy.length;
+  const out = new Set<number>();
+  const order: number[] = [];
+  const placed = new Array<boolean>(n).fill(false);
+  const go = (): void => {
+    if (order.length === n) {
+      out.add(order[rank - 1]);
+      return;
+    }
+    for (let x = 0; x < n; x++) {
+      if (placed[x] || (beatenBy[x] !== -1 && !placed[beatenBy[x]])) continue;
+      placed[x] = true;
+      order.push(x);
+      go();
+      order.pop();
+      placed[x] = false;
+    }
+  };
+  go();
   return out;
 }
 
@@ -95,8 +100,9 @@ export const verification: Verification = {
   lesson: 'math.logic-sets.maximal-elements',
   notes: {
     p1:
-      '照定义在 9 个数里逐个查：m 是极大元指集合里被 m 整除的只有 m 自己，极小元指集合里整除 m 的只有 m 自己；先核对整除在这 9 个数上确实自反、反对称、传递。' +
-      '极大元是 12、30，极小元是 2、3、5。',
+      '由六国的金、银、铜牌算出表里的三个数，和题面核对；照定义查三个数逐个比较是偏序，再逐个找极大元（加拿大、德国、美国）、极小元（瑞士、中国）。' +
+      '另一种办法：对每一对国家，在很多组满足 g ≥ s ≥ b ≥ 0 的分值下比总分，x 总不超过 y 当且仅当 x ⪯ y，由此再求一遍。' +
+      '并核对解答的话：这些分值下（g > 0），德国从来排不到第一，总有加拿大或美国在它前面。',
     p2:
       '照定义：在 1..20000 里找 12、18、30 的全部上界（被三个数都整除的数），上确界是上界里整除其他所有上界的那一个；下界（三个数的公因数）都不超过 12，下确界是其中被其他所有下界整除的那一个。' +
       '另用辗转相除算出的最小公倍数、最大公因数核对。窗口以外的上界 n 除以 180 的余数也是公倍数、又小于 180，只能是 0，所以 180 整除每个上界。',
@@ -104,20 +110,29 @@ export const verification: Verification = {
       '枚举 {1,…,6} 的 63 个非空子集（用二进制掩码），留下元素之和不超过 8 的，照定义逐个查它是不是其中的极大元（真包含它的都不在里面）。' +
       '另换一种数法核对：极大等价于添上任何一个不在里面的数和就超过 8，只要看最小的缺数。极大元是 {2,6}、{3,5}、{1,6}、{1,3,4}、{1,2,4}、{1,2,5}、{1,2,3}。',
     p4:
-      '枚举 1 到 5 个元素的全部带标号偏序（1、3、19、219、4231 个，个数和已知的一致），在每个偏序集里对全部非空子集 S、T 照定义逐条找反例。' +
-      '没有反例的 A、B、D 对任意偏序集可以直接证：A 若 m ⪯ x，极大性给 x = m，于是每个与 m 可比的 x 都有 x ⪯ m；B 上确界是上界，属于 S 就是最大元；D S 的上界都是 T 的上界，所以 sup S 是 T 的上界，sup T ⪯ sup S。' +
-      'C 的反例：两个不可比的元素，S = {a}、T = {b}。E 在有限偏序集里找不到反例（非空有限偏序集都有极大元），要用无限的：S = ℕ ∪ {∞}（∞ 比每个自然数都大）有最大元 ∞，T = ℕ 的每个 n 都小于 T 里的 n + 1，没有极大元；' +
-      '[0, 1] 和 [0, 1) 也是一例。T = ∅ 在题里已排除。',
+      '造出 32 人五轮淘汰赛的赛果，「由赛果推得出更强」照输赢一路往上追，核对它是偏序。去掉冠军，照定义数极大元，得 5。' +
+      '可能是第三强：已知比他强的人恰好 1 个或 2 个（不算他自己），逐人数，得 15；再对每个这样的人排出一个和赛果合得上、他是第三的强弱次序。' +
+      '另一种办法：8 个人时枚举和赛果合得上的全部强弱次序，收集第二名和第三名，得 3 和 6，和 C(3,1)、C(3,1)+C(3,2) 一致；32 个人对应 C(5,1) = 5、C(5,1)+C(5,2) = 15。' +
+      '第二强拿到亚军的机会 16/31：他只要不和冠军同半区。',
   },
   compute() {
     // p1
-    const A1 = [2, 3, 4, 5, 6, 10, 12, 15, 30];
     const same = (a: number, b: number): boolean => a === b;
-    if (!isPartialOrder(A1, divides, same)) throw new Error('p1 整除在这 9 个数上应是偏序');
-    const max1 = maximalOf(A1, divides);
-    const min1 = minimalOf(A1, divides);
-    if (max1.join(',') !== '12,30' || min1.join(',') !== '2,3,5')
-      throw new Error(`p1 极大元 ${max1.join(',')}，极小元 ${min1.join(',')}`);
+    const triples = MEDALS.map((m) => [m.g, m.g + m.s, m.g + m.s + m.b]);
+    if (triples.some((t, i) => t.join(',') !== TABLE[i])) throw new Error('p1 表里的数和奖牌数对不上');
+    const six = [0, 1, 2, 3, 4, 5];
+    const le1: Le<number> = (x, y) => triples[x].every((v, k) => v <= triples[y][k]);
+    if (!isPartialOrder(six, le1, same)) throw new Error('p1 应是偏序');
+    const max1 = maximalOf(six, le1);
+    const min1 = minimalOf(six, le1);
+    // 另一种办法：枚举分值 g ≥ s ≥ b ≥ 0
+    const weights: [number, number, number][] = [];
+    for (let g = 1; g <= 40; g++) for (let s = 0; s <= g; s++) for (let b = 0; b <= s; b++) weights.push([g, s, b]);
+    const score = (i: number, [g, s, b]: [number, number, number]): number => MEDALS[i].g * g + MEDALS[i].s * s + MEDALS[i].b * b;
+    const leByScore: Le<number> = (x, y) => weights.every((w) => score(x, w) <= score(y, w));
+    for (const x of six) for (const y of six) if (le1(x, y) !== leByScore(x, y)) throw new Error('p1 两种办法不一致');
+    if (weights.some((w) => score(1, w) >= Math.max(score(0, w), score(2, w)))) throw new Error('p1 德国应总排在加拿大或美国后面');
+    if (max1.join() !== '0,1,2' || min1.join() !== '4,5') throw new Error(`p1 极大元 ${max1.join()}，极小元 ${min1.join()}`);
     const p1: [number, number] = [max1.length, min1.length];
 
     // p2
@@ -153,54 +168,35 @@ export const verification: Verification = {
     const p3 = max3.length;
 
     // p4
-    const alive = [true, true, true, true, true]; // A..E 还没找到反例
-    for (let n = 1; n <= 5; n++) {
-      let count = 0;
-      for (const up of allPosets(n)) {
-        count++;
-        const le: Le<number> = (a, b) => ((up[a] >> b) & 1) === 1;
-        const infos = subsetInfos(n, up);
-        const byMask = new Map(infos.map((s) => [s.mask, s]));
-        for (const S of infos) {
-          const els = Array.from({ length: n }, (_, i) => i).filter((i) => (S.mask >> i) & 1);
-          // A：m 是 S 的极大元、S 的每个元素都与 m 可比 ⇒ m 是最大元
-          for (const m of S.max) if (els.every((x) => le(x, m) || le(m, x)) && S.greatest !== m) alive[0] = false;
-          // B：sup S 存在且属于 S ⇒ 是最大元
-          if (S.sup !== null && (S.mask >> S.sup) & 1 && S.greatest !== S.sup) alive[1] = false;
-          for (const T of infos) {
-            // C：S、T 都有最大元 ⇒ S ∪ T 有最大元
-            if (S.greatest !== null && T.greatest !== null && byMask.get(S.mask | T.mask)!.greatest === null) alive[2] = false;
-            if ((T.mask & ~S.mask) === 0) {
-              // D：T ⊆ S、两个上确界都存在 ⇒ sup T ⪯ sup S
-              if (S.sup !== null && T.sup !== null && !le(T.sup, S.sup)) alive[3] = false;
-              // E：S 有最大元、T ⊆ S ⇒ T 有极大元（有限时总成立，见下面的无限反例）
-              if (S.greatest !== null && T.max.length === 0) alive[4] = false;
-            }
-          }
-        }
-      }
-      if (count !== LABELED_POSETS[n]) throw new Error(`p4：${n} 个元素的偏序数出 ${count} 个`);
+    const result = knockout(32);
+    const le32 = weakerOrSame(result);
+    const players = Array.from({ length: 32 }, (_, i) => i);
+    if (!isPartialOrder(players, le32, same)) throw new Error('p4 应是偏序');
+    const champion = greatestOf(players, le32);
+    if (champion.length !== 1) throw new Error('p4 冠军应是最大元');
+    const others = players.filter((x) => x !== champion[0]);
+    const seconds = maximalOf(others, le32);
+    const above = (x: number): number[] => players.filter((y) => y !== x && le32(x, y));
+    const thirds = players.filter((x) => above(x).length >= 1 && above(x).length <= 2);
+    for (const x of thirds) {
+      // 他上面的人排最前；只有冠军时，另挑一个输给冠军的排第二；其余的人照上面人数从少到多排，就和赛果合得上
+      const top = above(x).sort((a, b) => above(a).length - above(b).length);
+      if (top.length === 1) top.push(seconds.find((y) => y !== x)!);
+      const rest = players.filter((y) => y !== x && !top.includes(y)).sort((a, b) => above(a).length - above(b).length);
+      const order = [...top, x, ...rest];
+      if (order.length !== 32 || order[2] !== x) throw new Error('p4 排出的次序不对');
+      if (order.some((y, i) => result[y] !== -1 && order.indexOf(result[y]) > i)) throw new Error('p4 排出的次序和赛果矛盾');
     }
-    // C 的具体反例：两个不可比的元素 0、1（up[0] = {0}，up[1] = {1}），S = {0}、T = {1} 都有最大元，S ∪ T 没有
-    const antichain = subsetInfos(2, [0b01, 0b10]);
-    const [c0, c1, c01] = [0b01, 0b10, 0b11].map((mask) => antichain.find((s) => s.mask === mask)!);
-    if (!(c0.greatest === 0 && c1.greatest === 1 && c01.greatest === null)) throw new Error('p4 C 的反例没起作用');
-    if (!alive[4]) throw new Error('p4 E 在有限偏序集里不应有反例');
-    // E 的无限反例：P = ℕ ∪ {∞}，用 Infinity 表示 ∞；S = P，T = ℕ
-    const le4: Le<number> = (a, b) => a <= b;
-    const sample = [...Array.from({ length: 2000 }, (_, i) => i), Infinity];
-    if (!sample.every((x) => le4(x, Infinity))) throw new Error('p4 E：∞ 应是 S 的最大元');
-    // T 的每个 n 都有 T 里比它大的 n + 1（所以没有一个是极大元）
-    if (!sample.filter((x) => x !== Infinity).every((n) => le4(n, n + 1) && n + 1 !== n && n + 1 !== Infinity))
-      throw new Error('p4 E：ℕ 的每个数都应小于下一个数');
-    alive[4] = false;
-    const p4 = trueOptions(alive);
+    const small = knockout(8);
+    if (canBeRank(small, 2).size !== 3 || canBeRank(small, 3).size !== 6) throw new Error('p4 8 个人时枚举的结果不对');
+    const p4: [number, number] = [seconds.length, thirds.length];
+    if (p4[0] !== 5 || p4[1] !== 5 + (5 * 4) / 2) throw new Error('p4 两种办法不一致');
 
     return {
       p1: { type: 'tuple', value: p1 },
       p2: { type: 'tuple', value: p2 },
       p3: { type: 'number', value: p3 },
-      p4: { type: 'choice', value: p4 },
+      p4: { type: 'tuple', value: p4 },
     };
   },
 };

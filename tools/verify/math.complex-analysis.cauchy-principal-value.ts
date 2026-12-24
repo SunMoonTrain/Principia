@@ -5,7 +5,7 @@
 // 单独运行：npx tsx tools/verify/math.complex-analysis.cauchy-principal-value.ts
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { arc, circleIntegral, Complex, cexp, contourIntegral, cx, extrapolateC, I, integrate } from './math.complex-analysis._complex.ts';
+import { arc, circleIntegral, Complex, cexp, contourIntegral, cx, I, integrate } from './math.complex-analysis._complex.ts';
 
 /** [lo, hi]（0 < lo < hi）上的积分：按 lo·10^k 分成几何级数的几段，每段用双指数求积，lo 很小时也不丢精度。 */
 function integrateGeometric(f: (t: number) => number, lo: number, hi: number): number {
@@ -70,30 +70,49 @@ function cosTail(g: (x: number) => number, x0: number, N: number): number {
 export const verification: Verification = {
   lesson: 'math.complex-analysis.cauchy-principal-value',
   notes: {
-    p1: '按定义沿题给曲线积：γ_ε 取 z = 1 + εe^{it}，t 从 π 减到 0（起点 1 − ε、经过上方 1 + iε、终点 1 + ε，确是顺时针），contourIntegral 求 ∫(z+3)/(z²−1)dz，ε = 1/32·2^{−k} 上理查森外推到 ε → 0⁺；另用 |z−1| = 0.5 的整圆周积分除以 2 再取负（顺时针半圈）核对。',
+    p1: '（甲）真的造出满足题设的函数，按定义算主值：f = c/z + αh(z)，h 依次取整函数 e^z、cos z、(1 + i)z² + e^{−2z}，c、α 由「沿上、下半单位圆周的数值积分等于题给的两个数」解二元一次方程组得到，再用配对的截断 ∫_ε^1 (f(t) + f(−t))dt（ε = 10⁻³、10⁻⁶）算主值的实部、虚部，三个不同的 f 要给出同一个数；（乙）小半圆引理：主值 = 上半圆的积分 + (下 − 上)/2。两条路对上。',
     p2: '四个选项都按定义算截断 I(ε) = ∫_a^{−ε} + ∫_ε^b（奇点在 0），两侧对称的部分配对成 ∫_ε^m (f(t)+f(−t))dt，ε = 10⁻³…10⁻⁸ 看是否稳定；ε = 10⁻²、10⁻³ 时再不配对地两侧分开积核对。另看配对和 s(t) = f(t)+f(−t)：有界则主值存在，t·s(t) 趋于非零常数（不变号）则不存在，两种判法要一致。例子：A cos x/x² 在 [−1,1]（s = 2cos t/t²）；B 1/x³ 在 [−1,2]（s ≡ 0，剩 ∫_1^2）；C 1/|x| 在 [−1,1]（s = 2/t）；D e^x/x 在 [−1,1]（s = 2sinh t/t）。',
     p3: '偶函数，主值 = 2[∫_0^{1/2} f + ∫_0^{1/2}(f(1+t)+f(1−t))dt + ∫_{3/2}^{+∞} f]，配对和照 x² − 1 = (x−1)(x+1) 写成 (cos(1+t)/(2+t) − cos(1−t)/(2−t))/t 免得 t 很小时丢有效数字（在 t = 0.1、0.25、0.4 处和直接相加的写法核对）；最后一段在 [kπ,(k+1)π] 上逐段积到 Nπ（N = 1000、2000 两次核对）加分部积分的尾项；再用「e^{iz}/(z²−1) 在 ±1 处的小圆周积分之和的一半」（两个半圈）的实部核对。',
     p4: '换元 u = 2x 得 ∫_0^∞ 4 sin u/(u(u²+4)) du，[kπ,(k+1)π] 上逐段双指数求积到 Nπ（N = 1000、2000）加尾项 (−1)^N(g − g″)；再用 e^{2iz}/(z(z²+1)) 在 i 处整圈、在 0 处半圈的小圆周积分（主值 = 2πi·Res_i + πi·Res_0）取虚部的一半核对。',
   },
   compute() {
-    // p1：沿题给的顺时针上半圆周按定义积，再外推 ε → 0⁺。
-    const f1 = (z: Complex) => z.add(3).div(z.mul(z).sub(1));
-    const g1 = (eps: number) => {
-      const r = contourIntegral(f1, arc(1, eps, Math.PI, 0));
-      if (!r.converged) throw new Error(`p1：ε = ${eps} 时曲线积分没有收敛`);
+    // p1：造三个满足题设的函数，各按定义算主值。
+    const upper = cx(7, -4); // 沿上半单位圆周
+    const lower = cx(1, 6); // 沿下半单位圆周
+    const upPath = arc(0, 1, Math.PI, 0);
+    const downPath = arc(0, 1, Math.PI, 2 * Math.PI);
+    for (const [path, sign] of [[upPath, 1], [downPath, -1]] as const) {
+      const ends = path.z(path.t0).isClose(cx(-1), 1e-12) && path.z(path.t1).isClose(cx(1), 1e-12);
+      if (!ends || !(sign * path.z((path.t0 + path.t1) / 2).im > 0)) throw new Error('p1：曲线的起点、终点或经过的位置和题意不符');
+    }
+    const along = (f: (z: Complex) => Complex, path: typeof upPath) => {
+      const r = contourIntegral(f, path);
+      if (!r.converged) throw new Error('p1：曲线积分没有收敛');
       return r.value;
     };
-    const path = arc(1, 0.01, Math.PI, 0);
-    const start = path.z(path.t0);
-    const mid = path.z((path.t0 + path.t1) / 2);
-    const end = path.z(path.t1);
-    if (!(start.isClose(cx(0.99)) && end.isClose(cx(1.01)) && mid.im > 0)) throw new Error('p1：曲线的起点、终点或经过的位置和题意不符');
-    const p1lim = extrapolateC(g1, 1 / 32, 6);
-    if (!p1lim.converged) throw new Error('p1：ε → 0⁺ 的外推没有收敛');
-    const p1 = p1lim.value;
-    const p1check = circleIntegral(f1, 1, 0.5).scale(-0.5);
-    if (!p1.isClose(p1check, 1e-8)) throw new Error(`p1：直接积分 ${p1} 和半圈留数 ${p1check} 对不上`);
-    console.log(`    p1：ε = 0.1、0.01 时 ${g1(0.1).toString(8)}，${g1(0.01).toString(8)}；外推 ${p1.toString(10)}`);
+    const inv = (z: Complex) => cx(1).div(z);
+    const entire: ((z: Complex) => Complex)[] = [
+      (z) => cexp(z),
+      (z) => cexp(I.mul(z)).add(cexp(I.mul(z).neg())).scale(0.5), // cos z
+      (z) => z.mul(z).mul(cx(1, 1)).add(cexp(z.scale(-2))),
+    ];
+    const p1vals = entire.map((h) => {
+      // c·u1 + α·u2 = upper，c·l1 + α·l2 = lower
+      const [u1, u2, l1, l2] = [along(inv, upPath), along(h, upPath), along(inv, downPath), along(h, downPath)];
+      const det = u1.mul(l2).sub(u2.mul(l1));
+      const c = upper.mul(l2).sub(u2.mul(lower)).div(det);
+      const alpha = u1.mul(lower).sub(l1.mul(upper)).div(det);
+      if (c.abs() < 1e-6) throw new Error('p1：0 应是一阶极点');
+      const f = (z: Complex) => c.div(z).add(h(z).mul(alpha));
+      const pv = (eps: number) =>
+        new Complex(truncatedPV((x) => f(cx(x)).re, -1, 1, 0, eps), truncatedPV((x) => f(cx(x)).im, -1, 1, 0, eps));
+      if (!pv(1e-3).isClose(pv(1e-6), 1e-1)) throw new Error('p1：截断没有稳定');
+      return pv(1e-8);
+    });
+    const p1 = p1vals[0];
+    for (const v of p1vals) if (!v.isClose(p1, 1e-6)) throw new Error(`p1：不同的 f 给出不同的主值（${p1vals.join('；')}）`);
+    const p1check = upper.add(lower.sub(upper).scale(0.5));
+    if (!p1.isClose(p1check, 1e-6)) throw new Error(`p1：按定义算的 ${p1} 和半圈留数 ${p1check} 对不上`);
 
     // p2：按定义看截断是否稳定。
     const opts: { name: string; f: (x: number) => number; a: number; b: number }[] = [

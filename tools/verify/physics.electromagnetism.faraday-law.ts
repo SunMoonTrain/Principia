@@ -1,11 +1,12 @@
 // 独立验算 physics.electromagnetism.faraday-law 的 p1–p4（简单题、中等题）。
-// 两套算法：一是讲解里的式子（ℰ = −N dΦ/dt、动生电动势 BLv、收尾速度 mgR/(B²L²)、转动线圈的峰值 NBAω）；
-// 二是不用这些式子：磁通量对时间数值求导；用龙格-库塔法积分杆的运动方程到收尾；选择题用具体的磁场分布数值算磁通量、看电动势和力的符号。
+// 两套算法：一是讲解里的式子（ℰ = −N dΦ/dt、动生电动势 BLv、收尾速度 mgR/(B²L²)）解出来的答案；
+// 二是另算一遍：模拟线圈翻身，由磁通量的数值差分求电动势，再用二分法找磁倾角；由电流求感生电场，沿长方形积一圈；用龙格-库塔法积分杆的运动方程到收尾；
+// 选择题用具体的磁场分布数值算磁通量、看电动势和力的符号。
 // 单独运行：npx tsx tools/verify/physics.electromagnetism.faraday-law.ts
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { MU0, agree, check, chosen, integrate, integrate2, rk4 } from './physics.electromagnetism._es.ts';
+import { type V3, MU0, agree, bisect, check, chosen, dot, integrate, integrate2, rk4 } from './physics.electromagnetism._es.ts';
 
 /** 半径 a、在 z = 0 平面里的圆，被位于 (0, 0, h)、磁矩 m ẑ 的磁偶极子的磁场穿过的磁通量（对圆面数值积分）。 */
 function dipoleFlux(m: number, h: number, a: number): number {
@@ -34,19 +35,32 @@ function mutual(a: number, b: number, z: number): number {
 export const verification: Verification = {
   lesson: 'physics.electromagnetism.faraday-law',
   notes: {
-    p1: 'NAΔB/Δt；和 Φ(t) = NAB(t) 对时间中心差分核对。',
+    p1: '两次平均电动势是 2NAB竖/T、2NAB平/T，磁倾角 = arctan 2.47；和模拟核对：取磁倾角 θ，让线圈的法线分别绕水平轴、竖直轴转半圈，把 −dΦ/dt（差分）对时间求平均，二分法找使两个平均值之比为 2.47 的 θ。',
     p2: '逐条用例子：A 平移时穿过线圈的磁通量不变（取两个位置积分，相等），没有电动势（错）；B 把磁铁看成磁矩向下的磁偶极子，从上方靠近水平线圈，数值积分出磁通量随高度的变化，ℰ = −dΦ/dt 按右手定则（法线向上）为正，即从上往下看逆时针（对）；C 铜环向磁铁中部下落，穿过它的磁通量增大，感应电流的焦耳热只能来自动能，磁力和速度反向，向上（对）；D Φ = BA cos ωt 为零时 |ℰ| = BAω 最大（错）；E 用诺伊曼公式算两个同轴线圈的互感 M(z)，dM/dz < 0；接通时感应电流和原电流反向，F = I₁I₂ dM/dz > 0，被推开（对）。',
     p3: 'mgR/(B²L²)；和龙格-库塔法积分 m dv/dt = mg − B²L²v/R、积到 50 倍时间常数读速度核对。',
-    p4: 'NBAω，ω = 1500 × 2π/60；和 Φ(t) = NBA cos ωt 在一个周期里中心差分求 −dΦ/dt 的最大值核对。',
+    p4: 'dB/dt = IR/A，换成每分钟多少 nT；和感生电场核对：两根很长的平行面电流带（z = ±H）变化时，中间的磁场匀强，磁矢势 A 由细导线逐条相加得到，E = −∂A/∂t，沿长方形四条边把 E·dl 积一圈，除以电阻得电流；电流和变化率成正比，由此反推 20 mA 要的变化率。',
   },
   compute() {
     // p1
-    const N1 = 200;
-    const A1 = 5.0e-4;
-    const Bt = (t: number) => (0.4 * t) / 0.05;
-    const dt = 1e-4;
-    const emf1 = (N1 * A1 * (Bt(0.025 + dt) - Bt(0.025 - dt))) / (2 * dt);
-    const p1 = agree(Math.abs(emf1), (N1 * A1 * 0.4) / 0.05, 'p1', 1e-9);
+    // x 向东、y 向北、z 向上；N、A、T、地磁场的大小随便取，不影响比值
+    const N1 = 137;
+    const A1 = 0.02;
+    const T1 = 0.3;
+    const meanEmf = (Bv: V3, normal: (angle: number) => V3) => {
+      const flux = (t: number) => N1 * A1 * dot(Bv, normal((Math.PI * t) / T1));
+      const n = 2000;
+      let sum = 0;
+      for (let i = 0; i < n; i++) sum += -(flux(((i + 1) * T1) / n) - flux((i * T1) / n)) / (T1 / n);
+      return Math.abs(sum / n);
+    };
+    const ratio = (dip: number) => {
+      const Bv: V3 = [0, 5e-5 * Math.cos(dip), -5e-5 * Math.sin(dip)];
+      const flat = meanEmf(Bv, (x) => [Math.sin(x), 0, Math.cos(x)]); // 平放，绕水平轴翻
+      const upright = meanEmf(Bv, (x) => [Math.sin(x), Math.cos(x), 0]); // 竖着朝北，绕竖直轴转
+      return flat / upright;
+    };
+    const dip1 = bisect((x) => ratio(x) - 2.47, 0.1, 1.5);
+    const p1 = agree((dip1 * 180) / Math.PI, (Math.atan(2.47) * 180) / Math.PI, 'p1', 1e-9);
 
     // p2
     const Bu = 0.3;
@@ -83,19 +97,27 @@ export const verification: Verification = {
     const p3 = agree(v, (m3 * g * R3) / (B3 * B3 * L3 * L3), 'p3', 1e-9);
 
     // p4
-    const N4 = 50;
-    const B4 = 0.3;
-    const A4 = 0.2 * 0.1;
-    const w = (1500 * 2 * Math.PI) / 60;
-    const Phi = (t: number) => N4 * B4 * A4 * Math.cos(w * t);
-    let emax = 0;
-    const T = (2 * Math.PI) / w;
-    for (let k = 0; k < 20000; k++) {
-      const t = (k / 20000) * T;
-      const e = -(Phi(t + 1e-7) - Phi(t - 1e-7)) / 2e-7;
-      emax = Math.max(emax, Math.abs(e));
-    }
-    const p4 = agree(emax, N4 * B4 * A4 * w, 'p4', 1e-6);
+    const len = 160e3;
+    const depth = 100e3;
+    const R4 = 3.0e3;
+    const I4 = 20e-3;
+    // 长方形在 x–z 平面里（x 沿电报线，z 从 −depth/2 到 depth/2）；z = ±H 处两层面电流沿 ±x，每米 ±K，中间的磁场沿 y、匀强
+    const H4 = 1e6;
+    // 每米电流 K 时的 A_x(z)：沿 x 的细导线逐条相加，y = H tan u 把无限宽的面换成有限区间
+    const Ax = (K: number, z: number) =>
+      ((MU0 * K) / (2 * Math.PI)) *
+      integrate((u) => {
+        const y = H4 * Math.tan(u);
+        return (0.5 * Math.log((y * y + (z + H4) ** 2) / (y * y + (z - H4) ** 2)) * H4) / Math.cos(u) ** 2;
+      }, -Math.PI / 2, Math.PI / 2, 64, 16);
+    const zTop = depth / 2;
+    // 磁场（−∂A_x/∂z 的大小）在长方形里处处一样
+    const By = (z: number) => Math.abs(Ax(1, z + 1e3) - Ax(1, z - 1e3)) / 2e3;
+    check(Math.abs(By(0) - By(0.9 * zTop)) < 1e-6 * By(0), 'p4：磁场匀强');
+    const Krate = 1; // 每秒每米增加 1 A
+    const emf4 = Math.abs(len * -Ax(Krate, -zTop) - len * -Ax(Krate, zTop)); // 上、下两边反向走；竖直的两边 E 垂直于边
+    const rateFor = ((I4 * R4) / emf4) * By(0) * Krate; // T/s
+    const p4 = agree(rateFor * 60 * 1e9, ((I4 * R4) / (len * depth)) * 60 * 1e9, 'p4', 1e-5);
 
     return {
       p1: { type: 'number', value: p1 },

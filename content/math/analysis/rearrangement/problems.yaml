@@ -1,36 +1,41 @@
 - id: p1
   tier: easy
   statement: |
-    把交错调和级数$1-\frac12+\frac13-\frac14+\cdots$按「两正一负」:term[重排]{id="math.analysis.rearrangement"}，即依次取两个正项、一个负项：
+    1837 年，狄利克雷（Peter Gustav Lejeune Dirichlet）把两个级数摆在一起：
 
     $$
-    1+\frac13-\frac12+\frac15+\frac17-\frac14+\cdots
+    \begin{aligned}
+    &1-\frac12+\frac13-\frac14+\frac15-\frac16+\cdots\\
+    &1+\frac13-\frac12+\frac15+\frac17-\frac14+\cdots
+    \end{aligned}
     $$
 
-    求重排后的级数的第$6$个:term[部分和]{id="math.analysis.partial-sum"}$T_6$。（可以填分数，填小数时保留三位小数）
+    第二个是第一个的:term[重排]{id="math.analysis.rearrangement"}（rearrangement），每次取两个正项、一个负项。项一个不多、一个不少，和却从约$0.693$变成约$1.040$。多出来的$0.347$是从哪里来的？
+
+    两个级数都加到$-\frac1{200}$为止，这一项也加上。这时第二个比第一个多用了几项？多用的项里，最大的是几分之一？依次填项数和这个分母。
   answer:
-    type: number
-    value: 389/420
-  tolerance: { abs: 0.0005 }
+    type: tuple
+    value: [100, 201]
+    exact: true
   hints:
     - |
-      前$6$项正好是两组，每组两个正项、一个负项。
+      两边都恰好用完了$-\frac12$到$-\frac1{200}$这些负项。只要比正项。
     - |
-      两组分别是$1+\frac13-\frac12$和$\frac15+\frac17-\frac14$，分别算出来再相加。
+      $-\frac1{200}$是第$100$个负项。第一个级数里，这时用了几个正项？第二个级数里呢？
     - |
-      两组分别是
+      $-\frac1{200}$是第$100$个负项。两边的负项都是$-\frac12,-\frac14,\dots,-\frac1{200}$，一样多。
 
-      $$
-      1+\frac13-\frac12=\frac56,\qquad\frac15+\frac17-\frac14=\frac{28+20-35}{140}=\frac{13}{140}.
-      $$
+      第一个级数每个负项前面配一个正项，用了$100$个正项：$1,\frac13,\dots,\frac1{199}$。第二个级数每个负项前面配两个正项，用了$200$个：$1,\frac13,\dots,\frac1{399}$。
 
-      所以${T_6=\frac56+\frac{13}{140}=\frac{350+39}{420}=\frac{389}{420}\approx0.926}$。
-
-      和例 1 反过来，这里正项用得快。原级数前 6 项之和是$\frac{37}{60}$，约$0.617$，比$T_6$小不少。
+      所以第二个多用了$100$项：$\frac1{201},\frac1{203},\dots,\frac1{399}$，最大的是$\frac1{201}$。填 100 和 201。
   solution: |
-    两组分别是$\frac56$和$\frac{13}{140}$，所以${T_6=\frac{389}{420}\approx0.926}$。
+    两边都用了 100 个负项。正项第一个用了 100 个，到$\frac1{199}$为止，第二个用了 200 个，到$\frac1{399}$为止。多用的是$\frac1{201},\frac1{203},\dots,\frac1{399}$，共 100 项。填 `100, 201`。
 
-    原级数前$6$项之和约是$0.617$。正项提前来了，部分和就偏大。
+    多出来的$0.347$，就是从后面提前借来的这些项。它们加起来约是$0.347$。
+
+    再往后加，借来的项越来越小，项数却越来越多。加到第$k$个负项时，借来的也有这么多项，每项都在$\frac1{4k}$和$\frac1{2k}$之间。合起来总在$\frac14$和$\frac12$之间。这笔账一直拖着，永远还不清，所以和变了。
+
+    换成:term[绝对收敛]{id="math.analysis.absolute-convergence"}（absolute convergence）的级数，靠后的项不管借多少，加起来也趋于$0$，和就不变。这正是定理 1 的道理。
 
 - id: p2
   tier: easy

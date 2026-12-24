@@ -4,7 +4,7 @@
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { d1, d2, rk4Accurate, rk4Vec, simpson } from './math.ode._numeric.ts';
+import { d1, d2, rk4Vec, simpson } from './math.ode._numeric.ts';
 
 /** 一个斯图姆-刘维尔问题：−(p y′)′ + q y = λ w y，a ≤ x ≤ b；两端 A·y + B·y′ = 0。 */
 interface Problem {
@@ -143,9 +143,9 @@ export const verification: Verification = {
   lesson: 'math.pde.sturm-liouville-problems',
   notes: {
     p1:
-      '把原方程乘 μ(x)，和 −(p y′)′ + q y − λ w y = −(p y″ + p′ y′ − q y + λ w y) 逐项比较：p = μ、p′ = 2xμ、q = 0、w = μ。' +
-      '四阶龙格-库塔（外推）解 μ′ = 2xμ、μ(0) = 1 得 μ(1)；再用三个试验函数、四个 λ、9 个点数值核对这样的 p、q、w 给出同一个方程。' +
-      '唯一性：比较 λ 的系数得 w = μ，比较 y″、y′ 的系数定出 p 到只差一个常数倍，p(0) = 1 定死。',
+      '两张照片按质量加权正交：3·2·m + 5·(−1)·M + 3·2·m = 0，二分求 M/m。' +
+      '另外从运动方程做：轻弦、张力处处一样，珠子受的回复力和相邻珠子的位移差成正比。先设间距相等（四段的弹性系数都是 1，两边质量 1），由第一张照片的左边一颗定出 ω²，' +
+      '再由中间一颗定出 M，和上面一致；把 M 代回去，两张照片都满足 K v = ω² M v，ω² 是 1/3 和 5/2，确实快慢不同。这也说明题面的两张照片真的拍得到。',
     p2:
       '逐条判。A：用试验函数核对 p = 1 + x、q = 0、w = 1 和原方程是同一个，且 p、w 在 [0, 1] 上为正，对。' +
       'B：打靶（y′(0) = 0 起，残差 y(1) + 2y′(1)）求出 λ ∈ [−20, 200] 的全部特征值，两两算 ∫yz dx 的夹角余弦（辛普森 400 段），都 < 10⁻⁶，对。' +
@@ -161,12 +161,30 @@ export const verification: Verification = {
   },
   compute() {
     // ---- p1 ----
-    const mu1 = rk4Accurate((x, m) => 2 * x * m, 0, 1, 1);
-    const mu = (x: number): number => Math.exp(x * x);
-    if (Math.abs(mu(1) - mu1) > 1e-9) throw new Error(`p1：积分因子 ${mu1} 和 exp(x²) 对不上`);
-    if (!isSameEquation({ p: mu, q: () => 0, w: mu }, (x, y, y1, y2, lam) => y2 + 2 * x * y1 + lam * y, mu, seq(-1, 1, 9)))
-      throw new Error('p1：p = w = exp(x²)、q = 0 没有给出原方程');
-    const p1 = mu1;
+    const photo1 = [3, 5, 3];
+    const photo2 = [2, -1, 2];
+    const weighted = (M: number): number => [1, M, 1].reduce((s, m, j) => s + m * photo1[j] * photo2[j], 0);
+    let loM = 0;
+    let hiM = 100;
+    for (let i = 0; i < 100; i++) {
+      const m = (loM + hiM) / 2;
+      if (weighted(m) > 0) loM = m;
+      else hiM = m;
+    }
+    const p1 = (loM + hiM) / 2;
+    {
+      // 回复力：第 j 颗珠子受 2v_j − v_{j−1} − v_{j+1}（两端固定）
+      const force = (v: number[]): number[] => v.map((x, j) => 2 * x - (v[j - 1] ?? 0) - (v[j + 1] ?? 0));
+      const w2 = force(photo1)[0] / photo1[0];
+      const M = force(photo1)[1] / (w2 * photo1[1]);
+      if (Math.abs(M - p1) > 1e-12 * p1) throw new Error(`p1：运动方程给出 ${M}，正交给出 ${p1}`);
+      const speeds = [photo1, photo2].map((v) => {
+        const lam = force(v).map((f, j) => f / ([1, M, 1][j] * v[j]));
+        if (Math.max(...lam) - Math.min(...lam) > 1e-12) throw new Error('p1：照片不是一种振动的形状');
+        return lam[0];
+      });
+      if (Math.abs(speeds[0] - speeds[1]) < 1e-3) throw new Error('p1：两种振动应当快慢不同');
+    }
 
     // ---- p2 ----
     const truth: boolean[] = [];

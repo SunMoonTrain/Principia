@@ -74,17 +74,32 @@ function mlBound(P: number[], Q: number[], R: number): number {
 export const verification: Verification = {
   lesson: 'math.complex-analysis.jordan-lemma',
   notes: {
-    p1: '被积函数是偶函数，算 2∫_0^∞ x sin x/(x²+4) dx：[kπ,(k+1)π] 上逐段双指数求积到 Nπ（N = 1000、2000 两次核对），尾项用分部积分的渐近式 (−1)^N(g − g″)；再用「2πi·上半平面留数和」的虚部（留数用小圆周积分求）核对。',
+    p1: '照题意先找 a，再算第二个积分，两条路各做一遍。（甲）实积分：2∫_0^∞ x sin x/(x²+a²) dx 按 [kπ,(k+1)π] 逐段双指数求积（N = 300）加分部积分的尾项，对 a 二分到它等于 1；第二个积分令 u = 2x，化成 2∫_0^∞ u sin u/(u²+4a²) du，N = 1000、2000 两次核对。（乙）两个积分都换成「2πi·上半平面留数和」的虚部（留数用小圆周积分求），同样二分求 a。两条路的 a、答案都要对上，并和 1/π 对上。',
     p2: '对每个选项：Q 没有实根（题设可用）；ML 界 πR·max_{C_R}|P/Q| 在 R = 10²、10³、10⁴ 处的值，趋于 0 的只用 ML 就够，趋于非零常数的（分母只比分子高 1 次）要若尔当引理；另外直接积 C_R 上的 (P/Q)e^{iλz}（R = 20、40、80），确认四个都趋于 0。',
     p3: '偶函数，2∫_0^∞ x³ sin x/(x⁴+1) dx，同 p1 的实积分算法；留数和（e^{iπ/4}、e^{3iπ/4} 两个单极点，小圆周积分）核对。',
     p4: '直接算 ∫_0^∞ x³ sin x/(x²+1)² dx，同 p1 的实积分算法；再用 i 处二阶极点的小圆周积分得 ∫_{−∞}^{∞} 的值，取一半（被积函数是偶函数）核对。',
   },
   compute() {
     // p1
-    const g1 = (x: number) => x / (x * x + 4);
-    const p1 = 2 * sinIntegralChecked(g1, 'p1');
-    const p1Res = residueSumUpper([1, 0], [1, 0, 4]).im;
+    // 积分随 a 增大而减小，在 [0.5, 3] 上二分，求使 F(a) = 1 的 a
+    const solveA = (F: (a: number) => number, label: string): number => {
+      let lo = 0.5;
+      let hi = 3;
+      if (!(F(lo) > 1 && F(hi) < 1)) throw new Error(`p1 ${label}：[0.5, 3] 两端没有夹住 1`);
+      for (let k = 0; k < 45; k++) {
+        const mid = (lo + hi) / 2;
+        if (F(mid) > 1) lo = mid;
+        else hi = mid;
+      }
+      return (lo + hi) / 2;
+    };
+    const aReal = solveA((a) => 2 * sinIntegralHalfLine((x) => x / (x * x + a * a), 300), '实积分');
+    const p1 = 2 * sinIntegralChecked((u) => u / (u * u + 4 * aReal * aReal), 'p1');
+    const aRes = solveA((a) => residueSumUpper([1, 0], [1, 0, a * a]).im, '留数');
+    const p1Res = residueSumUpper([1, 0], [1, 0, 4 * aRes * aRes]).im;
+    if (Math.abs(aReal - aRes) > 1e-8) throw new Error(`p1：两条路求出的 a 对不上（${aReal}，${aRes}）`);
     if (Math.abs(p1 - p1Res) > 1e-8) throw new Error(`p1：实积分 ${p1} 和留数 ${p1Res} 对不上`);
+    if (Math.abs(p1 - 1 / Math.PI) > 1e-8) throw new Error(`p1：${p1} 和 1/π 对不上`);
 
     // p2
     const opts: { P: number[]; Q: number[]; lambda: number }[] = [

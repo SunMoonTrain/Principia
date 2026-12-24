@@ -133,22 +133,34 @@ function quarticMinus(c: bigint): Poly {
   return [frac(-c), frac(0n), frac(-4n), frac(0n), frac(1n)];
 }
 
-// ---- p3：对任意映射、任意子集都成立的说法 ----
+// ---- p3：四份抄件定不定得下来 ----
+// 国家只分四种：说不说英语、在不在欧洲，四种情形各取一个；另加一个「不说英语、在欧洲」的国家，免得同一种里只有一个国家。
 
-type Case3 = { f: FiniteMap; A1: Set<number>; A2: Set<number>; B1: Set<number>; B2: Set<number> };
+const COUNTRIES = [1, 2, 3, 4, 5];
+const ENGLISH = new Set([1, 2]); // 1：说英语、在欧洲；2：说英语、不在欧洲
+const EUROPE = new Set([1, 3, 4]); // 3、4：不说英语、在欧洲；5：两样都不是
 
-const P3_OPTIONS: ((c: Case3) => boolean)[] = [
-  // A. f(A1) ∖ f(A2) ⊆ f(A1 ∖ A2)
-  ({ f, A1, A2 }) => isSubset(difference(image(f, A1), image(f, A2)), image(f, difference(A1, A2))),
-  // B. f(A1 ∖ A2) ⊆ f(A1) ∖ f(A2)
-  ({ f, A1, A2 }) => isSubset(image(f, difference(A1, A2)), difference(image(f, A1), image(f, A2))),
-  // C. f⁻¹(B1 ∖ B2) = f⁻¹(B1) ∖ f⁻¹(B2)
-  ({ f, B1, B2 }) => equal(preimage(f, difference(B1, B2)), difference(preimage(f, B1), preimage(f, B2))),
-  // D. 若 f⁻¹(B1) ⊆ f⁻¹(B2)，则 B1 ⊆ B2
-  ({ f, B1, B2 }) => !isSubset(preimage(f, B1), preimage(f, B2)) || isSubset(B1, B2),
-  // E. 若 B1 ∩ B2 = ∅，则 f⁻¹(B1) ∩ f⁻¹(B2) = ∅
-  ({ f, B1, B2 }) => intersection(B1, B2).size > 0 || intersection(preimage(f, B1), preimage(f, B2)).size === 0,
+interface Town {
+  f: FiniteMap;
+  farm: Set<number>;
+  read: Set<number>;
+}
+
+/** 五个选项：照定义从整个镇算出要找的那一样。 */
+const P3_TARGETS: ((t: Town) => Set<number>)[] = [
+  ({ f, farm }) => image(f, difference(new Set(f.domain), farm)), // A. 不务农的人的出生国清单
+  ({ f, farm }) => image(f, intersection(farm, preimage(f, EUROPE))), // B. 务农的人里，出生在欧洲的人的出生国清单
+  ({ f }) => preimage(f, difference(ENGLISH, EUROPE)), // C. 出生在英语国家、但不在欧洲的人的名单
+  ({ f, farm, read }) => image(f, difference(farm, read)), // D. 务农而不识字的人的出生国清单
+  ({ f, farm }) => intersection(farm, preimage(f, EUROPE)), // E. 务农的人里，出生在欧洲的人的名单
 ];
+
+const show = (s: Set<number>): string => [...s].sort((a, b) => a - b).join(',');
+
+/** 四份抄件。 */
+function copies({ f, farm, read }: Town): Set<number>[] {
+  return [image(f, farm), image(f, read), preimage(f, ENGLISH), preimage(f, EUROPE)];
+}
 
 /** X = {1,…,nx}、Y = {1,…,ny} 上的全部映射（nx 可以是 0：那时只有一个空映射；ny = 0 而 nx > 0 时没有映射）。 */
 function allMaps(nx: number, ny: number): FiniteMap[] {
@@ -178,9 +190,9 @@ export const verification: Verification = {
       '另令 u = x² ≥ 0 手算：u² − 4u − c = 0，u = 2 ± √(4 + c)；c = 0 时 u = 0、4，x = 0、±2；c = −4 时只有 u = 2，x = ±√2；c = −5 时判别式为负，没有 u。' +
       '再在 [−3, 3] 上以 1/1000 为步长扫一遍，f 的最小值是 −4，和 c = −5 无解一致。',
     p3:
-      '枚举 |X|、|Y| 各从 0 到 3 的全部映射 f 和全部子集组 (A1, A2)、(B1, B2)，五个说法逐组照定义判，组组成立的才算一定成立。' +
-      '有限枚举够用：A、C、E 若在某个映射上不成立，取出那个出问题的点 x（或 y = f(x) 的一个原像）单独留下，X、Y 各剩一个元素，反例还在，所以在一个元素的情形就会出现；B、D 不成立的反例在枚举里找到。' +
-      '反例：B 取 X = {1,2}、f 恒为 1、A1 = {1}、A2 = {2}（左边 {1}，右边 ∅）；D 取 X = {1}、Y = {1,2}、f(1) = 1、B1 = {2}、B2 = ∅（两个原像都是 ∅，而 2 不属于 ∅）。',
+      '枚举 0 到 3 个人的全部镇：每人出生国 5 种（说不说英语、在不在欧洲的四种情形都有）、务不务农、识不识字。把四份抄件相同的镇归在一起，要找的那一样在每一组里都相同，才算推得出。' +
+      '另一种办法：推得出的 B、C 直接由抄件算（B 是第一份里留下欧洲国家，C 是第三份划去第四份），逐镇核对；推不出的 A、D、E 用解答里写的两人镇核对，抄件相同而结果不同。' +
+      'B、C 对任意多的人也成立：f(A ∩ f⁻¹(E)) = f(A) ∩ E，f⁻¹(G ∖ E) = f⁻¹(G) ∖ f⁻¹(E)。',
     p4:
       '枚举 X = {1,…,10} 的全部 2¹⁰ = 1024 个子集 A，照定义先算 f(A)（f(n) 是 n 的正因数个数，逐个试除），再算 f⁻¹(f(A))，数恰好等于 A 的个数。' +
       '另按 {1}、{2}、{3}、{4} 的原像核对：f 的值是 1、2、3、4，这四个集合的原像是 {1}、{2,3,5,7}、{4,9}、{6,8,10}，满足条件的 A 就是其中若干块的并（含 ∅），共 2⁴ 个。',
@@ -223,31 +235,38 @@ export const verification: Verification = {
     if (min2 < -4 - 1e-9 || min2 > -4 + 1e-5) throw new Error('p2：f 的最小值不是 −4');
 
     // ---- p3 ----
-    const verdict = P3_OPTIONS.map(() => true);
-    let cases = 0;
-    for (let nx = 0; nx <= 3; nx++)
-      for (let ny = 0; ny <= 3; ny++) {
-        const subsX = subsetsOf(range(1, nx));
-        const subsY = subsetsOf(range(1, ny));
-        for (const f of allMaps(nx, ny))
-          for (const A1 of subsX)
-            for (const A2 of subsX)
-              for (const B1 of subsY)
-                for (const B2 of subsY) {
-                  cases++;
-                  P3_OPTIONS.forEach((opt, i) => {
-                    if (!opt({ f, A1, A2, B1, B2 })) verdict[i] = false;
-                  });
-                }
-      }
-    if (cases < 100000) throw new Error('p3：枚举的组数比预期少');
-    // notes 里写的反例要真的起作用
-    const const1: FiniteMap = { domain: [1, 2], rule: () => 1 };
-    const none = new Set<number>();
-    if (P3_OPTIONS[1]({ f: const1, A1: new Set([1]), A2: new Set([2]), B1: none, B2: none })) throw new Error('p3：B 的反例没起作用');
-    const oneToOne: FiniteMap = { domain: [1], rule: () => 1 };
-    if (P3_OPTIONS[3]({ f: oneToOne, A1: none, A2: none, B1: new Set([2]), B2: none })) throw new Error('p3：D 的反例没起作用');
+    const verdict = P3_TARGETS.map(() => true);
+    for (let nx = 0; nx <= 3; nx++) {
+      const seen = new Map<string, string[]>();
+      const subsX = subsetsOf(range(1, nx));
+      for (const f of allMaps(nx, COUNTRIES.length))
+        for (const farm of subsX)
+          for (const read of subsX) {
+            const town: Town = { f, farm, read };
+            const got = copies(town);
+            const key = got.map(show).join('|');
+            const targets = P3_TARGETS.map((t) => show(t(town)));
+            const first = seen.get(key);
+            if (!first) seen.set(key, targets);
+            else targets.forEach((t, i) => (verdict[i] &&= t === first[i]));
+            // 推得出的两项：直接由抄件算
+            if (show(intersection(got[0], EUROPE)) !== targets[1]) throw new Error('p3：B 由抄件算出的不对');
+            if (show(difference(got[2], got[3])) !== targets[2]) throw new Error('p3：C 由抄件算出的不对');
+          }
+    }
     const p3 = trueOptions(verdict);
+    // 解答里写的两人镇：1 是甲，2 是乙；国家 3 当德国，4 当法国
+    const born = (a: number, b: number): FiniteMap => ({ domain: [1, 2], rule: (x) => (x === 1 ? a : b) });
+    const [none, jia, yi] = [new Set<number>(), new Set([1]), new Set([2])];
+    const pairs: [number, Town, Town][] = [
+      [0, { f: born(3, 3), farm: jia, read: none }, { f: born(3, 4), farm: jia, read: none }],
+      [3, { f: born(3, 3), farm: jia, read: jia }, { f: born(3, 3), farm: yi, read: jia }],
+      [4, { f: born(3, 3), farm: jia, read: jia }, { f: born(3, 3), farm: yi, read: jia }],
+    ];
+    for (const [i, s, t] of pairs) {
+      if (copies(s).map(show).join('|') !== copies(t).map(show).join('|')) throw new Error(`p3：选项 ${i + 1} 的两个镇抄件应相同`);
+      if (show(P3_TARGETS[i](s)) === show(P3_TARGETS[i](t))) throw new Error(`p3：选项 ${i + 1} 的两个镇结果应不同`);
+    }
 
     // ---- p4 ----
     const X4 = range(1, 10);

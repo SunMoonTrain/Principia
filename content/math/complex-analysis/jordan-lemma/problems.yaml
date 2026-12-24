@@ -1,34 +1,44 @@
 - id: p1
   tier: easy
   statement: |
-    求$\int_{-\infty}^{+\infty}\frac{x\sin x}{x^2+4}\,\dd x$。（可以填精确的式子，也可以保留三位小数）
+    $a$是一个没有告诉你的正数。只知道
+
+    $$
+    \int_{-\infty}^{+\infty}\frac{x\sin x}{x^2+a^2}\,\dd x=1 .
+    $$
+
+    求$\int_{-\infty}^{+\infty}\frac{x\sin2x}{x^2+a^2}\,\dd x$。（可以填精确的式子，也可以保留三位小数）
   answer:
     type: number
-    value: pi*exp(-2)
+    value: 1/pi
   tolerance: { abs: 0.0005 }
   hints:
     - |
-      看分母的次数和根，讲解里哪条定理管它？先求$\sin x$换成$e^{ix}$的积分，再取虚部。
+      两个积分只差$\sin$里的倍数。用讲解里傅里叶型积分的定理，对一般的${\lambda>0}$算出$\int_{-\infty}^{+\infty}\frac{x\sin\lambda x}{x^2+a^2}\,\dd x$，$a$先留在式子里。
     - |
-      $\frac{ze^{iz}}{z^2+4}$在上半平面里只有一阶极点$2i$。留数可以用$\frac{p(a)}{q'(a)}$算。
+      $\frac{ze^{i\lambda z}}{z^2+a^2}$在上半平面里只有一阶极点$ai$，留数是$\frac{e^{-\lambda a}}2$。所以带$\sin\lambda x$的积分是$\pi e^{-\lambda a}$。
     - |
-      留数是${\frac{2ie^{i\cdot2i}}{2\cdot2i}=\frac{e^{-2}}2}$，所以
+      ${\lambda=1}$时是${\pi e^{-a}=1}$，所以${e^{-a}=\frac1\pi}$。
 
-      $$
-      \int_{-\infty}^{+\infty}\frac{xe^{ix}}{x^2+4}\,\dd x=2\pi i\cdot\frac{e^{-2}}2=\pi ie^{-2}.
-      $$
-
-      取虚部，所求的积分是${\pi e^{-2}\approx0.425}$。
+      ${\lambda=2}$时是${\pi e^{-2a}=\pi(e^{-a})^2=\pi\cdot\frac1{\pi^2}=\frac1\pi\approx0.318}$。
   solution: |
-    分母$x^2+4$没有实根，次数比分子高一次。$\sin x$是$e^{ix}$的虚部，取${\lambda=1}$。由讲解里傅里叶型积分的定理，$\int_{-\infty}^{+\infty}\frac{xe^{ix}}{x^2+4}\,\dd x$收敛，等于$2\pi i$乘上半平面里的留数之和。
-
-    上半平面里分母只有根$2i$，是单零点。由极点处留数的定理，$\frac{ze^{iz}}{z^2+4}$在$2i$处的留数是
+    设${\lambda>0}$。分母$x^2+a^2$没有实根，次数比分子高一次，用讲解里傅里叶型积分的定理。上半平面里分母只有根$ai$，是单零点。由极点处留数的定理，$\frac{ze^{i\lambda z}}{z^2+a^2}$在那里的留数是
 
     $$
-    \frac{2ie^{i\cdot2i}}{2\cdot2i}=\frac{e^{-2}}2 .
+    \frac{ai\,e^{i\lambda\cdot ai}}{2ai}=\frac{e^{-\lambda a}}2 .
     $$
 
-    所以${\int_{-\infty}^{+\infty}\frac{xe^{ix}}{x^2+4}\,\dd x=\pi ie^{-2}}$。取虚部，所求的积分是${\pi e^{-2}\approx0.425}$。
+    乘$2\pi i$，再取虚部，
+
+    $$
+    \int_{-\infty}^{+\infty}\frac{x\sin\lambda x}{x^2+a^2}\,\dd x=\pi e^{-\lambda a}.
+    $$
+
+    已知${\lambda=1}$时它是$1$，所以${e^{-a}=\frac1\pi}$。${\lambda=2}$时，它是${\pi(e^{-a})^2=\frac1\pi\approx0.318}$。
+
+    正弦快了一倍，积分既不加倍也不减半。$\lambda$每多$1$，积分就多乘一次$e^{-a}$。这里的$a$，正是极点离实轴的距离。
+
+    所以知道${\lambda=1}$时的积分，别的$\lambda$也就都知道了。$a$是多少不必去求（它是$\ln\pi$）。
 
 - id: p2
   tier: easy

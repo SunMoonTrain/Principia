@@ -4,41 +4,7 @@
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { d1, d2, rk4Vec, simpson } from './math.ode._numeric.ts';
-
-/** 打靶：X'' + λX = 0，X(0) = 0、X'(0) = 1，用四阶龙格-库塔积到 b，返回 X(b)。 */
-function shootDirichlet(lambda: number, b: number, steps = 1500): number {
-  return rk4Vec((_x, Y) => [Y[1], -lambda * Y[0]], 0, [0, 1], b, steps)[0];
-}
-
-/** 在 [lo, hi] 上粗扫 g 的变号，再二分，返回所有零点（升序）。 */
-function scanRoots(g: (s: number) => number, lo: number, hi: number, step: number): number[] {
-  const roots: number[] = [];
-  let a = lo;
-  let ga = g(a);
-  for (let b = lo + step; b <= hi + 1e-12; b += step) {
-    const gb = g(b);
-    if (ga === 0) roots.push(a);
-    else if (ga * gb < 0) {
-      let l = a;
-      let r = b;
-      let gl = ga;
-      for (let k = 0; k < 60; k++) {
-        const m = (l + r) / 2;
-        const gm = g(m);
-        if (gl * gm <= 0) r = m;
-        else {
-          l = m;
-          gl = gm;
-        }
-      }
-      roots.push((l + r) / 2);
-    }
-    a = b;
-    ga = gb;
-  }
-  return roots;
-}
+import { d1, d2, simpson } from './math.ode._numeric.ts';
 
 /**
  * 杆 [0, π] 上 u_t = u_xx 的显式差分（N 段，dt ≤ 0.4h²），推进到 tEnd。
@@ -75,9 +41,9 @@ export const verification: Verification = {
   lesson: 'math.pde.separation-of-variables',
   notes: {
     p1:
-      '不用公式，直接打靶：对每个 λ 解 X″ + λX = 0、X(0) = 0、X′(0) = 1（四阶龙格-库塔，1500 步），看 X(3) 何时为零；' +
-      '在 λ ∈ [−20, 40] 上以 0.05 为步粗扫变号再二分。λ ≤ 0 一段没有零点（只有零解），零点依次约为 1.0966、4.3865、9.8696、17.546，' +
-      '取第二个，并和 (nπ/3)² 核对到相对误差 10⁻⁸。',
+      '甲和五根杆的初温，正弦系数都用辛普森公式（4000 段）数值算到 n = 20，热量 Q(t) = Σ b_n e^{−n²t} ∫₀^π sin nx dx。' +
+      '先查五根开始时处处 ≥ 0、热量都比甲多；再在 t ∈ [0, 0.4] 上每隔 0.001 看它减甲是否变负，t 更大时看 (Q − Q甲)e^t 的极限的正负（极限是零时各项都不小于零，不会变负）。' +
+      '另用显式差分（200 段，两端 0）直接推进六根杆、梯形公式求热量，在 t = 0.1、0.13、0.145、0.2、0.4 上看谁比甲少，判出的选项和级数一致；A、E 反超的时刻二分得 0.1373。',
     p2:
       '对每个选项分别取 L = 1、L = 2.7：五点差分求 X″，在 [0.1L, 0.9L] 的 9 个点上检查 −X″/X 是同一个常数 λ（X 为常数 1 时 X″ = 0，λ = 0），' +
       '再查 X(0) = 0、X′(L) = 0（差分步长 1e−4）且 X 不恒为零。A：X′(L) = −π/L ≠ 0；B、D：X(0) = 1 ≠ 0；C、E：都满足。',
@@ -91,14 +57,57 @@ export const verification: Verification = {
   },
   compute() {
     // ---- p1 ----
-    const roots = scanRoots((lam) => shootDirichlet(lam, 3), -20, 40, 0.05);
-    if (roots.length < 2) throw new Error('p1：没找到两个特征值');
-    if (roots[0] <= 0) throw new Error('p1：λ ≤ 0 出现了非零解');
-    roots.forEach((lam, i) => {
-      const exact = ((i + 1) * Math.PI / 3) ** 2;
-      if (Math.abs(lam - exact) > 1e-8 * exact) throw new Error(`p1：第 ${i + 1} 个特征值 ${lam} 和 ${exact} 对不上`);
+    const jia = (x: number): number => 100 * Math.sin(x);
+    const rods: ((x: number) => number)[] = [
+      (x) => 90 * Math.sin(x) + 90 * Math.sin(3 * x),
+      (x) => 100 * Math.sin(x) + 30 * Math.sin(3 * x),
+      (x) => 110 * Math.sin(x) - 10 * Math.sin(3 * x),
+      (x) => 100 * Math.sin(x) + 60 * Math.sin(5 * x),
+      (x) => 99 * Math.sin(x) + 9 * Math.sin(3 * x),
+    ];
+    /** 热量按 e^{−n²t} 分项的系数 c_n = b_n ∫₀^π sin nx dx，n = 1…20。 */
+    const heatTerms = (phi: (x: number) => number): number[] =>
+      Array.from({ length: 20 }, (_, i) => {
+        const n = i + 1;
+        const bn = (2 / Math.PI) * simpson((x) => phi(x) * Math.sin(n * x), 0, Math.PI, 4000);
+        return bn * simpson((x) => Math.sin(n * x), 0, Math.PI, 4000);
+      });
+    /** 差分推进到 t 时刻，梯形公式求热量。 */
+    const heatByFD = (phi: (x: number) => number, t: number): number => {
+      const u = heatFD(phi, 0, 0, t, 200);
+      let s = 0;
+      for (let j = 1; j < 200; j++) s += u((j * Math.PI) / 200);
+      return (s * Math.PI) / 200;
+    };
+    const cJia = heatTerms(jia);
+    const fdTimes = [0.1, 0.13, 0.145, 0.2, 0.4];
+    const fdJia = fdTimes.map((t) => heatByFD(jia, t));
+    const p1: number[] = [];
+    rods.forEach((phi, idx) => {
+      for (let j = 0; j <= 2000; j++) if (phi((j * Math.PI) / 2000) < -1e-9) throw new Error(`p1：第 ${idx + 1} 根开始时有低于 0 度的地方`);
+      const diff = heatTerms(phi).map((c, i) => c - cJia[i]);
+      const gap = (t: number): number => diff.reduce((s, c, i) => s + c * Math.exp(-((i + 1) ** 2) * t), 0);
+      if (!(gap(0) > 1)) throw new Error(`p1：第 ${idx + 1} 根开始时的热量应当比甲多`);
+      let below = false;
+      for (let i = 0; i <= 400; i++) if (gap(i / 1000) < -1e-6) below = true;
+      if (Math.abs(diff[0]) < 1e-6) {
+        if (diff.some((c) => c < -1e-6)) throw new Error(`p1：第 ${idx + 1} 根要另外判`);
+      } else if (diff[0] < 0 !== below) throw new Error(`p1：第 ${idx + 1} 根，很久以后的正负和 t ≤ 0.4 时判的不同`);
+      const belowFD = fdTimes.map((t, i) => heatByFD(phi, t) - fdJia[i] < -1e-6);
+      if (belowFD.some(Boolean) !== below) throw new Error(`p1：第 ${idx + 1} 根，差分和级数判的不同`);
+      if (below) {
+        let lo = 0;
+        let hi = 0.4;
+        for (let i = 0; i < 60; i++) {
+          const m = (lo + hi) / 2;
+          if (gap(m) > 0) lo = m;
+          else hi = m;
+        }
+        if (Math.abs(lo - 0.1373) > 1e-4) throw new Error(`p1：第 ${idx + 1} 根反超的时刻 ${lo} 和解答写的 0.137 对不上`);
+        if (belowFD.join() !== 'false,false,true,true,true') throw new Error(`p1：第 ${idx + 1} 根，差分给出的反超时刻不在 0.13 和 0.145 之间`);
+        p1.push(idx + 1);
+      }
     });
-    const p1 = roots[1];
 
     // ---- p2 ----
     const options: ((x: number, L: number) => number)[] = [
@@ -148,7 +157,7 @@ export const verification: Verification = {
     if (Math.abs(fd4 - p4) > 1e-4) throw new Error(`p4：差分 ${fd4} 和级数 ${p4} 对不上`);
 
     return {
-      p1: { type: 'number', value: p1 },
+      p1: { type: 'choice', value: p1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: p3 },
       p4: { type: 'number', value: p4 },

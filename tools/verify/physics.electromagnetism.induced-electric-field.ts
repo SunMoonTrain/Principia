@@ -27,18 +27,27 @@ function solenoidA(R: number, K: number, s: number): number {
 export const verification: Verification = {
   lesson: 'physics.electromagnetism.induced-electric-field',
   notes: {
-    p1: 'E = (R²/2s)dB/dt；和由电流直接算磁矢势核对：dK/dt = (dB/dt)/μ₀，管外 E = −∂A_ψ/∂t，A 由各圆线圈的 ∮dl′/|r − r′| 沿轴积分得出。',
+    p1: '变化率相等：1.0 T/T = 2πf·B₀；和由电流直接算磁矢势核对：两个线圈都当作半径 0.2 m 的长螺线管，K(t) = B(t)/μ₀，离轴 0.08 m 和 0.05 m 处 E = −∂A_ψ/∂t，正弦的一份在一个周期里扫出峰值，再求均匀降到零的一份与它相等的时间，两处答案相同。',
     p2: '逐条用例子：A 管里的感生电场 E = (k/2)(−y, x, 0)，中心差分求散度为零（对）；B 沿管外的圆积分 E·dl = −dΦ/dt ≠ 0（错）；C 管外 E = (R²/2s)dB/dt ≠ 0，静止电子受力 −eE（对）；D 套在管外的两个圆（半径 2R、5R）电动势都是 −πR² dB/dt，和面积无关（错）；E dB/dt < 0 时 E_ψ = −(s/2)dB/dt > 0，从 +z 一侧看逆时针（对）。',
     p3: 'e·dΦ/dt = e·πr²Δ⟨B⟩/Δt；和沿轨道分 3600 段把切向力 eE_ψ 做的功相加核对（E_ψ 取轨道上的 −(1/2πr)dΦ/dt），单位 eV。',
     p4: 'dB/dt = μ₀n dI/dt，E = (R²/2s)dB/dt；和由电流直接算磁矢势、E = −∂A/∂t 核对。',
   },
   compute() {
     // p1
-    const R1 = 0.03;
-    const s1 = 0.06;
-    const dBdt1 = 0.2;
-    const E1 = solenoidA(R1, dBdt1 / MU0, s1); // A 对 K 是线性的：用 dK/dt 代 K 就是 ∂A/∂t
-    const p1 = agree(Math.abs(E1) * 1e3, ((R1 * R1) / (2 * s1)) * dBdt1 * 1e3, 'p1', 1e-7);
+    const w1 = 2 * Math.PI * 50;
+    const fallTime = (s: number) => {
+      const unitA = Math.abs(solenoidA(0.2, 1 / MU0, s)); // 管内磁场 1 T 时的 A，A 对磁场是线性的
+      const dt = 1e-6;
+      let peak = 0;
+      for (let i = 0; i < 2000; i++) {
+        const t = (i / 2000) * 0.02;
+        peak = Math.max(peak, Math.abs((unitA * 0.12 * (Math.sin(w1 * (t + dt)) - Math.sin(w1 * (t - dt)))) / (2 * dt)));
+      }
+      return (unitA * 1.0) / peak; // 均匀降到零：E = A/T = 峰值
+    };
+    const t1 = fallTime(0.08);
+    check(Math.abs(fallTime(0.05) - t1) < 1e-9 * t1, 'p1：和离轴多远无关');
+    const p1 = agree(t1 * 1e3, (1.0 / (w1 * 0.12)) * 1e3, 'p1', 1e-6);
 
     // p2
     const k = 0.7;

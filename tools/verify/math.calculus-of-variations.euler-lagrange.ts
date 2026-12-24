@@ -37,16 +37,31 @@ function bothWays(F: Integrand, a: number, ya: number, b: number, yb: number, x:
 export const verification: Verification = {
   lesson: 'math.calculus-of-variations.euler-lagrange',
   notes: {
-    p1: '一是把 J 离散成节点值的二次函数直接求驻点（40 段、80 段外推）；二是由 F 数值地写出欧拉-拉格朗日方程打靶。读出 x = ½ 处的值，两者核对；和 y = x²/2 + 3x/2 核对。',
+    p1: '极值曲线上的 J 一是把泛函离散成节点值的二次函数直接求极小（84 段、168 段外推），二是由 F 数值地写出欧拉-拉格朗日方程打靶，同时沿曲线积分出 J。两者核对；照直线游的 J 数值积分，相除后和 49π²/8 核对。另核对解答里的 k、最远的偏离和路线的长。',
     p2: '对 J[y + εη] 数值积分，再对 ε 在 0 处数值求导；和 ∫2y′η′ dx 手算的 −2/3 核对。',
     p3: '一是离散求驻点，算出最小的 J（40 段、80 段外推）；二是打靶得到极值曲线，同时沿它积分出 J。两者核对；和 y = ln x、J = 1 核对。',
     p4: '同 p1 的两种算法；和 y = x³/3 + 2x/3 核对。',
   },
   compute() {
-    // p1：F = y′² + 2y，y(0) = 0、y(1) = 2
-    const F1: Integrand = (_x, y, p) => p * p + 2 * y;
-    const [d1, s1] = bothWays(F1, 0, 0, 1, 2, 0.5);
-    const p1 = agree(agree(d1, s1, 'p1 两种算法'), 1 / 8 + 3 / 4, 'p1 y(½)');
+    // p1：F = (y′ − u(x))²，y(0) = y(21) = 0，照直线游（y ≡ 0）的 J 除以极小的 J
+    const tide = (x: number): number => 3 * Math.sin((Math.PI * x) / 6);
+    const F1: Integrand = (x, _y, p) => (p - tide(x)) ** 2;
+    const least = (N: number): number => {
+      const d = discretize(F1, 0, 21, N, 0, 0);
+      return d.J(quadraticStationary(d.J, d.count));
+    };
+    const slope1 = findSlope(F1, 0, 0, 21, 0);
+    const leastJ = agree(richardson(least(84), least(168)), shootTo(F1, 0, 0, slope1, 21)[2], 'p1 两种算法', 1e-4);
+    const straightJ = agree(integrate((x) => tide(x) ** 2, 0, 21), 94.5, 'p1 照直线游的 J');
+    agree(leastJ, 108 / (7 * Math.PI ** 2), 'p1 最省的 J', 1e-4);
+    agree(slope1, -6 / (7 * Math.PI), 'p1 k', 1e-5);
+    agree(straightJ / leastJ, (49 * Math.PI ** 2) / 8, 'p1 倍数', 1e-3);
+    const p1 = straightJ / shootTo(F1, 0, 0, slope1, 21)[2];
+    const track = (x: number): number => (18 / Math.PI) * (1 - Math.cos((Math.PI * x) / 6)) + slope1 * x;
+    const farthest = Math.max(...Array.from({ length: 2101 }, (_, i) => Math.abs(track(i / 100))));
+    if (Math.abs(farthest - 9.85) > 0.01) throw new Error('p1 最远的偏离不是约 10 千米');
+    const route = integrate((x) => Math.hypot(33 / 21, tide(x) + slope1), 0, 21);
+    if (Math.abs(route - 53.4) > 0.1) throw new Error('p1 路线不是约 53 千米');
 
     // p2：J = ∫ y′²，y = x²，η = x(1 − x)
     const J2 = (eps: number): number => integrate((x) => derivative((s) => s * s + eps * s * (1 - s), x) ** 2, 0, 1);

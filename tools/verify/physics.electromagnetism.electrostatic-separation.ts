@@ -5,7 +5,7 @@
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { EPS0, K_EXACT, agree, check, chosen, dot, fieldAt, integrate, legendre, type Charge, type V3 } from './physics.electromagnetism._es.ts';
+import { EPS0, K_EXACT, agree, bisect, check, chosen, dot, fieldAt, integrate, legendre, norm, type Charge, type V3 } from './physics.electromagnetism._es.ts';
 
 /** 远处一对点电荷 +Q（z = −L）、−Q（z = +L）在原点产生沿 +z 的电场 E₀，连同半径 R 的球的镜像电荷（总量为零，所以球不带电、电势为零）。 */
 function farPairWithImages(E0: number, R: number, L: number): Charge[] {
@@ -21,7 +21,7 @@ function farPairWithImages(E0: number, R: number, L: number): Charge[] {
 export const verification: Verification = {
   lesson: 'physics.electromagnetism.electrostatic-separation',
   notes: {
-    p1: 'p = 4πε₀R³E₀；和镜像算法核对：匀强电场换成 z = ∓L 处的 ±Q（L = 10⁴R，原点电场为 E₀），每个配一个接地球的镜像电荷，两个镜像电荷的电偶极矩 Σqz。',
+    p1: '球面上 |E| = 3E₀|cosθ| > E₀ 的部分占 1 − 1/3；和镜像算法核对：匀强电场换成 z = ∓L 处的 ±Q（L = 10⁴R，原点电场为 E₀），每个配一个接地球的镜像电荷，把球面上的电场逐点相加，用二分法找上、下半球面上 |E| = E₀ 的角度，两块球冠的面积占 [(1 − cosθ₁) + (1 + cosθ₂)]/2。',
     p2: 'A：用递推算 P_l(1)，l = 0…30 都是 1（对）；B：B_l/r^{l+1} 在 r → 0 时发散，包含原点的区域里只能为零（对）；C：A₂r²P₂ 在 r = 10³ 处远大于 r = 1 处，不趋于零（反例）；D：常数在 [−1, 1] 上和 P₁…P₁₀ 的积分都为零，只剩 l = 0（对）；E：θ = 0.7 处 P₂(cosθ) ≠ cos²θ（反例）。',
     p3: '把 σ = 3ε₀E₀cosθ 在 θ < π/2 上积分得 3πε₀E₀R²；和镜像算法核对：σ = ε₀E·r̂，E 由远处 ±Q 和两个镜像电荷逐点相加，在半个球面上数值积分（L = 10⁴R）。',
     p4: 'V₀cos²θ = V₀(P₀ + 2P₂)/3，球外 φ = V₀[(R/r)/3 + (2/3)(R/r)³P₂]，r = 2R、θ = 0 处是 V₀/4；和球外狄利克雷问题的泊松积分 φ(x) = (|x|² − R²)/(4πR)∮φ(y)/|x − y|³ dS 数值积分核对（先拿常数边界值检验积分式给出 V₀R/r）。',
@@ -32,8 +32,10 @@ export const verification: Verification = {
     const E01 = 1.0e5;
     const cs1 = farPairWithImages(E01, R1, 1e4 * R1);
     check(Math.abs(fieldAt(cs1.slice(0, 2), [0, 0, 0])[2] - E01) < 1e-12 * E01, 'p1：原点电场是 E₀');
-    const pImages = cs1.slice(2).reduce((s, c) => s + c.q * c.r[2], 0);
-    const p1 = agree(pImages, 4 * Math.PI * EPS0 * R1 ** 3 * E01, 'p1', 1e-10);
+    const excess = (th: number) => norm(fieldAt(cs1, [R1 * Math.sin(th), 0, R1 * Math.cos(th)])) - E01;
+    const th1 = bisect(excess, 0.1, Math.PI / 2);
+    const th2 = bisect(excess, Math.PI / 2, Math.PI - 0.1);
+    const p1 = agree((1 - Math.cos(th1) + 1 + Math.cos(th2)) / 2, 1 - 1 / 3, 'p1', 1e-6);
 
     // p2
     const A2 = Array.from({ length: 31 }, (_, l) => legendre(l, 1)).every((v) => Math.abs(v - 1) < 1e-12);

@@ -63,7 +63,30 @@ function p1E(): SampledMap {
   return { entries, exhaustive: true };
 }
 
-// ---- p2、p4：有限集之间的映射写成像的数组，逐个枚举 ----
+// ---- p2：n 根针的电报机有几种信号 ----
+
+/** 逐个列出信号：挑一对电线（不计先后），再定电流往哪个方向流。 */
+function signals(n: number): string[] {
+  const out: string[] = [];
+  for (let i = 1; i <= n; i++) for (let j = i + 1; j <= n; j++) out.push(`${i}→${j}`, `${j}→${i}`);
+  return out;
+}
+
+/**
+ * 字母到信号有没有单射：给字母一个一个挑还没用过的信号，挑得完就造出了单射。
+ * 信号不够时，由抽屉原理没有单射，挑法再聪明也一样。
+ */
+function injectionExists(letters: number, sig: string[]): boolean {
+  const used = new Set<string>();
+  for (let k = 0; k < letters; k++) {
+    const free = sig.find((s) => !used.has(s));
+    if (free === undefined) return false;
+    used.add(free);
+  }
+  return used.size === letters;
+}
+
+// ---- p4：有限集之间的映射写成像的数组，逐个枚举 ----
 
 /** 从 {0,…,m−1} 到 {0,…,n−1} 的全部映射（m = 0 时恰有一个空映射；m > 0、n = 0 时没有）。 */
 function allMaps(m: number, n: number): number[][] {
@@ -147,7 +170,8 @@ export const verification: Verification = {
       '照定义找两个不同的元素像相同。A 在 −300 到 300 的整数上没有相同的像；(n+1)³ − n³ = 3n² + 3n + 1 = 3(n + 1/2)² + 1/4 > 0，第二个分量严格增，所以不同的 n 像不同。' +
       'B 有 −2、−1 都到 0；C 有 (2, 0)、(0, 1) 都到 4；D 把五个元素全算出来是 0、3、1、4、2，两两不同；E 把 8 个子集全算出来，{3} 和 {1, 2} 都到 3。所以只有 A、D 是单射。',
     p2:
-      '把 {1,2,3} 到 {1,2,3,4,5} 的映射写成像的三元组，枚举全部 5³ = 125 个，数三个像两两不同的；另用依次选取核对：5 × 4 × 3 = 60。',
+      '逐个列出 n 根针的信号（哪一对电线、往哪个方向流），五根针数出 20 种；另用 n(n−1)（先挑流出去的，再挑流回来的）核对（六根针 30 种）。' +
+      '再对 n = 1, 2, … 给 26 个字母逐个挑没用过的信号，第一个挑得完的 n 是 6；另由 n(n−1) ≥ 26 反解核对。',
     p3:
       '对每个整数 a（−5 到 5）和每个 y 精确地数方程 f(x) = y 的解：x ≤ 1 的一段解是 x = y − a，要 y ≤ 1 + a；x > 1 的一段解是 x = (y + 5)/3，要 y > −2。' +
       '解数作为 y 的函数只在 −2 和 1 + a（都是整数）处变，y 取 −20 到 20 的全部整数和半整数就查遍了各段和分界点。对每个 y 至多一个解就是单射，至少一个解就是满射。' +
@@ -174,8 +198,24 @@ export const verification: Verification = {
     const p1 = trueOptions(hits.map((h) => h === null));
 
     // p2
-    const p2 = allMaps(3, 5).filter((f) => injectiveOn(f, [0, 1, 2])).length;
-    if (allMaps(3, 5).length !== 125 || p2 !== 5 * 4 * 3) throw new Error('p2 枚举和依次选取不一致');
+    const five = signals(5);
+    if (new Set(five).size !== five.length) throw new Error('p2 列出的信号有重复');
+    let needles = 1;
+    while (!injectionExists(26, signals(needles))) needles++;
+    for (const n of ints(1, 8)) if (signals(n).length !== n * (n - 1)) throw new Error('p2 信号数应是 n(n−1)');
+    if (needles !== Math.ceil((1 + Math.sqrt(1 + 4 * 26)) / 2)) throw new Error('p2 两种办法不一致');
+    const p2: [number, number] = [five.length, needles];
+    // 解答末尾：五格、每格两种状态，信号够 26 个字母用
+    const fiveUnits = ints(0, 1).flatMap((a) => ints(0, 1).flatMap((b) => ints(0, 1).flatMap((c) => ints(0, 1).flatMap((d) => ints(0, 1).map((e) => `${a}${b}${c}${d}${e}`)))));
+    if (fiveUnits.length !== 32 || !injectionExists(26, fiveUnits)) throw new Error('p2 解答里五格电码的话不对');
+
+    // p8（1）的例子：0 只取到一次，1/2 取到两次，每个值都取到
+    const f8 = (x: number): number => (x <= 1 ? x : x - 1);
+    for (const k of ints(-400, 400)) {
+      const y = k / 8;
+      const sols = [...new Set([y, y + 1])].filter((x) => f8(x) === y);
+      if (sols.length !== (y > 0 && y <= 1 ? 2 : 1)) throw new Error('p8（1）的例子解数不对');
+    }
 
     // p3
     const injective: number[] = [];
@@ -206,7 +246,7 @@ export const verification: Verification = {
 
     return {
       p1: { type: 'choice', value: p1 },
-      p2: { type: 'number', value: p2 },
+      p2: { type: 'tuple', value: p2 },
       p3: { type: 'tuple', value: p3 },
       p4: { type: 'choice', value: p4 },
     };

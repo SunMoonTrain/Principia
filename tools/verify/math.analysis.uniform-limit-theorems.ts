@@ -4,66 +4,37 @@
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { grid, richardson, simpson, supAbs } from './math.analysis._numeric.ts';
+import { grid, richardson, seededRandom, simpson } from './math.analysis._numeric.ts';
 
 const BIG = 1e15;
 
-/** p2 用的检验函数列：区间、通项，以及每个 fₙ 自己的性质（这些是初等函数，性质直接写出）。 */
-interface Example {
-  name: string;
-  a: number;
-  b: number;
-  f: (n: number, x: number) => number;
-  continuous: boolean;
-  differentiable: boolean;
-  integrable: boolean;
-}
-
-const examples: Example[] = [
-  { name: 'xⁿ，[0, 1]', a: 0, b: 1, f: (n, x) => x ** n, continuous: true, differentiable: true, integrable: true },
-  { name: '√(x² + 1/n²)，[−1, 1]', a: -1, b: 1, f: (n, x) => Math.sqrt(x * x + 1 / (n * n)), continuous: true, differentiable: true, integrable: true },
-  { name: 'sin(nx)/n，[0, 1]', a: 0, b: 1, f: (n, x) => Math.sin(n * x) / n, continuous: true, differentiable: true, integrable: true },
-  { name: 'nx(1 − x²)ⁿ，[0, 1]', a: 0, b: 1, f: (n, x) => n * x * (1 - x * x) ** n, continuous: true, differentiable: true, integrable: true },
-  { name: '[x ≥ 1/2] + x/n，[0, 1]', a: 0, b: 1, f: (n, x) => (x >= 0.5 ? 1 : 0) + x / n, continuous: false, differentiable: false, integrable: true },
-  { name: 'xⁿ/n，[0, 1]', a: 0, b: 1, f: (n, x) => x ** n / n, continuous: true, differentiable: true, integrable: true },
+/** p2 用的「一天」：真实气温，和记录的误差（处处不超过 1/n 度）。 */
+const truths: { name: string; f: (t: number) => number }[] = [
+  { name: '全天 30 度', f: () => 30 },
+  { name: '只在正午碰到 0 度', f: (t) => 1 + Math.cos((Math.PI * t) / 12) },
+  { name: '14 点最热', f: (t) => 25 + 8 * Math.cos((Math.PI * (t - 14)) / 12) },
+];
+const errors: { name: string; error: (n: number, t: number) => number }[] = [
+  { name: '总偏高', error: (n) => 1 / n },
+  { name: '慢慢涨', error: (n, t) => t / (24 * n) },
+  { name: '又小又急', error: (n, t) => Math.sin(n * n * (t - 12)) / n },
 ];
 
-/** 一个检验函数列的数值性质：一致收敛？极限函数连续？可导？积分收敛到极限函数的积分？ */
-function analyse(e: Example): { uniform: boolean; limitContinuous: boolean; limitDifferentiable: boolean; integralsConverge: boolean } {
-  const xs = grid(e.a, e.b, 200_000);
-  const lim = (x: number): number => e.f(BIG, x);
-  for (const x of xs) {
-    if (Math.abs(e.f(BIG, x) - e.f(10 * BIG, x)) > 1e-6) throw new Error(`p2：${e.name} 在 x = ${x} 处 N = 10¹⁵ 还没收敛`);
+/** 从曲线 g 读出五个量：最高温出现的时刻、最高温、0 度的次数、高于 30 度的小时数、平均气温。 */
+function readings(g: (t: number) => number): number[] {
+  const ts = grid(0, 24, 240_000);
+  const vs = ts.map(g);
+  let top = 0;
+  vs.forEach((v, i) => {
+    if (v > vs[top] + 1e-13) top = i;
+  });
+  let zeros = 0;
+  for (let i = 0; i < vs.length; i++) {
+    if (Math.abs(vs[i]) < 1e-12) zeros++;
+    else if (i > 0 && Math.abs(vs[i - 1]) >= 1e-12 && vs[i] * vs[i - 1] < 0) zeros++;
   }
-  const ns = [10, 100, 1000, 10_000, 100_000];
-  const sups = ns.map((n) => supAbs((x) => e.f(n, x) - lim(x), xs));
-  const uniform = sups.every((v, k) => k === 0 || v <= sups[k - 1] * 1.0001 + 1e-12) && sups[sups.length - 1] < 1e-2;
-
-  // 极限函数连续：相邻取样点的最大落差随取样加密变小、最后小于 10⁻²
-  const jumps = [1000, 10_000, 100_000].map((K) => {
-    const g = grid(e.a, e.b, K);
-    let m = 0;
-    for (let i = 1; i < g.length; i++) m = Math.max(m, Math.abs(lim(g[i]) - lim(g[i - 1])));
-    return m;
-  });
-  const limitContinuous = jumps.every((v, k) => k === 0 || v <= jumps[k - 1] + 1e-12) && jumps[jumps.length - 1] < 1e-2;
-
-  // 极限函数可导：在 201 个点上看差商（端点只看一侧），h = ±10⁻³、±10⁻⁴、±10⁻⁵ 的差商相差都不到 10⁻²
-  const limitDifferentiable = grid(e.a, e.b, 200).every((x) => {
-    const qs: number[] = [];
-    for (const h of [1e-3, 1e-4, 1e-5]) {
-      if (x + h <= e.b) qs.push((lim(x + h) - lim(x)) / h);
-      if (x - h >= e.a) qs.push((lim(x) - lim(x - h)) / h);
-    }
-    return Math.max(...qs) - Math.min(...qs) < 1e-2;
-  });
-
-  // ∫fₙ → ∫f：辛普森 10⁶ 段，n = 10³、10⁴、10⁵ 时的差一路变小、最后小于 10⁻³
-  const If = simpson(lim, e.a, e.b, 1_000_000);
-  const gaps = [1000, 10_000, 100_000].map((n) => Math.abs(simpson((x) => e.f(n, x), e.a, e.b, 1_000_000) - If));
-  const integralsConverge = gaps.every((v, k) => k === 0 || v <= gaps[k - 1] + 1e-9) && gaps[gaps.length - 1] < 1e-3;
-
-  return { uniform, limitContinuous, limitDifferentiable, integralsConverge };
+  const hot = (vs.filter((v) => v > 30 + 1e-12).length / vs.length) * 24;
+  return [ts[top], vs[top], zeros, hot, simpson(g, 0, 24, 240_000) / 24];
 }
 
 export const verification: Verification = {
@@ -71,9 +42,8 @@ export const verification: Verification = {
   notes: {
     p1: '辛普森公式（每个周期至少 40 段）算 n = 10⁴、10⁵ 时的积分，两者相差不到 10⁻⁶，取 n = 10⁵ 的值。',
     p2:
-      '在 6 个检验函数列上逐条找反例：xⁿ、√(x² + 1/n²)（[−1, 1]）、sin(nx)/n、nx(1 − x²)ⁿ、[x ≥ 1/2] + x/n、xⁿ/n（未注明的都在 [0, 1] 上）。' +
-      '逐点极限取 N = 10¹⁵；一致收敛看 n = 10…10⁵ 时 sup|fₙ − f| 一路不增、最后小于 10⁻²；极限连续看相邻取样点的落差随取样加密变小；' +
-      '极限可导看 201 个点上 h = ±10⁻³…±10⁻⁵ 的差商是否一致；积分看 n = 10³…10⁵ 时 |∫fₙ − ∫f| 一路变小、最后小于 10⁻³。满足条件、结论不成立的就是反例；没找到反例的说法算对。',
+      '两种办法。一：三种真实气温配三种误差（总偏高、慢慢涨、又小又急，都不超过 1/n 度），在 24 万个等分点上读出五个量，n = 10、30、100 时和真值比；有一种配法的差不缩小，这个量就靠不住。' +
+      '二：不靠取样读数。没选的三个，把解答里的反例代 n = 10⁶，直接由式子判差不缩小；选出的两个，取 200 组随机误差，核对差都不超过 1/n。',
     p3: '∫₀¹fₙ 用辛普森公式（2×10⁵ 段）算 n = 1000·2ⁱ，再做 Richardson 外推；逐点极限取 N = 10¹⁵，在取样点上都是 0，再用辛普森公式积分。',
     p4: 'fₙ′(1) 用左差商 (fₙ(1) − fₙ(1 − h))/h 对 h = 1/(1000n·2ⁱ) 做 Richardson 外推，n = 10、100、1000 都一样，取极限；f 取 N = 10¹⁵ 时的 f_N，同样算左导数（h = 1/(1000·2ⁱ)）。',
   },
@@ -84,22 +54,42 @@ export const verification: Verification = {
     const I5 = I(100_000);
     if (Math.abs(I4 - I5) > 1e-6) throw new Error('p1：n = 10⁴、10⁵ 时的积分相差太大');
 
-    // p2
-    const facts = examples.map(analyse);
-    const statements = [
-      // A：连续 + 一致收敛 ⇒ 极限连续
-      (e: Example, r: ReturnType<typeof analyse>) => !(e.continuous && r.uniform) || r.limitContinuous,
-      // B：连续 + 逐点收敛 ⇒ 极限连续（6 个例子都逐点收敛，analyse 里已核对）
-      (e: Example, r: ReturnType<typeof analyse>) => !e.continuous || r.limitContinuous,
-      // C：可导 + 一致收敛 ⇒ 极限可导
-      (e: Example, r: ReturnType<typeof analyse>) => !(e.differentiable && r.uniform) || r.limitDifferentiable,
-      // D：可积 + 一致收敛 ⇒ 积分收敛
-      (e: Example, r: ReturnType<typeof analyse>) => !(e.integrable && r.uniform) || r.integralsConverge,
-    ];
-    const p2: number[] = [];
-    statements.forEach((holds, i) => {
-      if (examples.every((e, k) => holds(e, facts[k]))) p2.push(i + 1);
-    });
+    // p2：哪些量一定趋于真实的值
+    const ns2 = [10, 30, 100];
+    const reliable = [true, true, true, true, true];
+    for (const truth of truths) {
+      const real = readings(truth.f);
+      for (const err of errors) {
+        const gaps = ns2.map((n) => readings((t) => truth.f(t) + err.error(n, t)).map((v, i) => Math.abs(v - real[i])));
+        for (let i = 0; i < 5; i++) {
+          if (!(gaps[2][i] < 1e-9 || gaps[2][i] < gaps[0][i] / 2)) reliable[i] = false;
+        }
+        for (const i of [1, 4]) {
+          if (gaps.some((g, j) => g[i] > 1 / ns2[j] + 1e-9)) throw new Error(`p2：${truth.name}、${err.name} 时第 ${i + 1} 个量的差超过 1/n`);
+        }
+      }
+    }
+    const p2 = reliable.flatMap((v, i) => (v ? [i + 1] : []));
+    // 办法二：n 取到 10⁶，不取样读数，直接由式子判。A：30 + t/(24n) 处处上升，最高在 24 点，真值是 0 点。
+    // C：1 + cos 的最小值是 0，加上 1/n 后最小值大于 0，0 度的次数由 1 变 0。D：30 不高于 30，30 + 1/n 全天高于 30，小时数由 0 变 24。
+    // B、E：误差取 200 组随机的三角函数（振幅之和不超过 1/n），差都不超过 1/n。
+    const big = 1e6;
+    const bad = new Set<number>();
+    if (24 / (24 * big) > 0) bad.add(1);
+    if (1 + Math.cos(Math.PI) === 0 && 1 + Math.cos(Math.PI) + 1 / big > 0) bad.add(3);
+    if (30 + 1 / big > 30) bad.add(4);
+    const random = seededRandom(1204);
+    const truth = truths[2].f;
+    const hours = grid(0, 24, 2400);
+    const meanOf = (g: (t: number) => number): number => simpson(g, 0, 24, 2400) / 24;
+    for (let trial = 0; trial < 200; trial++) {
+      const n = 1 + Math.floor(random() * 1000);
+      const waves = Array.from({ length: 4 }, () => [random() / (4 * n), random() * 40, random() * 7]);
+      const g = (t: number): number => truth(t) + waves.reduce((sum, [a, b, c]) => sum + a * Math.sin(b * t + c), 0);
+      if (Math.abs(Math.max(...hours.map(g)) - Math.max(...hours.map(truth))) > 1 / n) bad.add(2);
+      if (Math.abs(meanOf(g) - meanOf(truth)) > 1 / n) bad.add(5);
+    }
+    if ([1, 2, 3, 4, 5].some((k) => bad.has(k) === p2.includes(k))) throw new Error('p2：两种办法不一致');
 
     // p3：fₙ(x) = nx(1 − x²)ⁿ
     const f3 = (n: number, x: number): number => n * x * (1 - x * x) ** n;

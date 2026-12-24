@@ -171,8 +171,9 @@ export const verification: Verification = {
   lesson: 'math.pde.string-modes',
   notes: {
     p1:
-      '不用 ω_n = nπc/L：打靶解 X″ + λX = 0、X(0) = 0、X′(0) = 1（四阶龙格-库塔），把 λL² 在 [−50, 1000] 上粗扫 X(1.5) 的变号再二分，λ ≤ 0 一段没有零点，' +
-      '取第二个特征值，ω₂ = c√λ₂ = 180√λ₂（约 240π）。另用差分格式（600 段）从初始形状 sin(2πx/1.5)、静止开始推进，读 x = L/4 处相邻两次过零的时间差 Δt，π/Δt 和它相差小于 10⁻⁴（相对）。',
+      '取 a = 1，对 (L, c) = (1, 1)、(2.3, 0.7) 各判一遍。静止放开时 u(x, t) = ½[φ̃(x − ct) + φ̃(x + ct)]（奇延拓、周期 2L），记 M(t) = max_x |u|（x 取 41 点）。' +
+      '运动以 2L/c 为周期，所以在 (0, 2L/c] 上以周期的 1/4800 为步扫 M，在局部极小处黄金分割，最小值小于 10⁻⁹ 才算整根是直的：A、C 是，B、D、E 的最小值依次约 0.35、0.01、0.35。' +
+      '另用差分格式（240 段）直接推进一个周期，记每一步的 max|u|，A、C 的最小值小于 0.003，其余都大于 0.005，判断一致。',
     p2:
       '取 (L, c) = (1, 1) 和 (2.3, 0.7)。A、B、D 按定义判：对 n = 1…8 在 19 × 41 个格点上最小二乘拟合 (A cos ω_n t + B sin ω_n t) sin(nπx/L)（ω_n 用打靶算出的 c√λ_n），' +
       '残差的均方根不到 u 的 10⁻⁶（打靶的特征值有约 10⁻¹⁰ 的相对误差）、A、B 不全为零才算简正模。A：拟合 n = 3、A = cos 1、B = −sin 1，对；B：方程残差不为零（u_tt 是 c²u_xx 的 4 倍），错；D：满足方程、但 u(L, t) = cos(πct/2L) ≠ 0，错。' +
@@ -189,26 +190,57 @@ export const verification: Verification = {
       '同时核对 T = 2L/c = 1 也是周期、0.25 不是。另用差分格式（400 段）推进到 t = 1.2，每一步记形状和初始形状的最大差，t > 0.05 后第一次小于 10⁻³·a 的局部极小在 0.5 附近（差小于 10⁻³）。',
   },
   compute() {
-    // ---- p1：L = 1.5，c = 180 ----
-    const L1 = 1.5;
-    const c1 = 180;
-    const lam1 = eigenvalues(L1, 2);
-    const p1 = c1 * Math.sqrt(lam1[1]);
-    {
-      const N = 600;
-      const j = N / 4;
-      const crossings: number[] = [];
-      let lastT = 0;
-      let lastU = 0;
-      waveFD(c1, L1, (x) => Math.sin((2 * Math.PI * x) / L1), () => 0, N, 0.02, (t, u) => {
-        if (t > 0 && lastU * u[j] < 0) crossings.push(lastT + ((t - lastT) * lastU) / (lastU - u[j]));
-        lastT = t;
-        lastU = u[j];
+    // ---- p1：哪几种形状松手以后有一刻整根是直的 ----
+    const shapes1: ((s: number) => number)[] = [
+      (s) => Math.sin(Math.PI * s) + Math.sin(3 * Math.PI * s) / 2, // s = x/L
+      (s) => Math.sin(2 * Math.PI * s) + Math.sin(3 * Math.PI * s) / 2,
+      (s) => Math.sin(2 * Math.PI * s) + Math.sin(6 * Math.PI * s) / 2,
+      (s) => Math.sin(Math.PI * s) + Math.sin(2 * Math.PI * s) / 100,
+      (s) => Math.sin(4 * Math.PI * s) + Math.sin(6 * Math.PI * s) / 2,
+    ];
+    const p1: number[] = [];
+    shapes1.forEach((shape, idx) => {
+      const verdicts = (
+        [
+          [1, 1],
+          [2.3, 0.7],
+        ] as [number, number][]
+      ).map(([L, c]) => {
+        const ext = oddPeriodic((x) => shape(x / L), L);
+        const M = (t: number): number => {
+          let worst = 0;
+          for (let i = 1; i < 41; i++) {
+            const x = (L * i) / 41;
+            worst = Math.max(worst, Math.abs(ext(x - c * t) + ext(x + c * t)) / 2);
+          }
+          return worst;
+        };
+        const dt = (2 * L) / c / 4800;
+        let best = Number.POSITIVE_INFINITY;
+        for (let k = 1; k <= 4800; k++) {
+          if (!(M(k * dt) <= M((k - 1) * dt) && M(k * dt) <= M((k + 1) * dt))) continue;
+          let lo = (k - 1) * dt;
+          let hi = (k + 1) * dt;
+          const g = 0.6180339887498949;
+          for (let it = 0; it < 80; it++) {
+            const m1 = hi - g * (hi - lo);
+            const m2 = lo + g * (hi - lo);
+            if (M(m1) < M(m2)) hi = m2;
+            else lo = m1;
+          }
+          best = Math.min(best, M((lo + hi) / 2));
+        }
+        let bestFD = Number.POSITIVE_INFINITY;
+        waveFD(c, L, (x) => shape(x / L), () => 0, 240, (2 * L) / c, (t, u) => {
+          if (t > 0) bestFD = Math.min(bestFD, Math.max(...u.map(Math.abs)));
+        });
+        const straight = best < 1e-9;
+        check(straight ? bestFD < 3e-3 : bestFD > 5e-3 && best > 5e-3, `p1 选项 ${idx + 1}：公式的最小值 ${best}，差分的最小值 ${bestFD}`);
+        return straight;
       });
-      check(crossings.length >= 2, 'p1 差分：至少两次过零');
-      const wFD = Math.PI / (crossings[1] - crossings[0]);
-      check(Math.abs(wFD - p1) < 1e-4 * p1, `p1 差分 ${wFD} 和打靶 ${p1}`);
-    }
+      check(verdicts[0] === verdicts[1], `p1 选项 ${idx + 1}：两组 (L, c) 判得不一样`);
+      if (verdicts[0]) p1.push(idx + 1);
+    });
 
     // ---- p2 ----
     const opts: ((L: number, c: number) => F2)[] = [
@@ -345,7 +377,7 @@ export const verification: Verification = {
     }
 
     return {
-      p1: { type: 'number', value: p1 },
+      p1: { type: 'choice', value: p1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: p3 },
       p4: { type: 'number', value: p4 },

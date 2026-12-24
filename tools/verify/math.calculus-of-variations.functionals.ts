@@ -12,16 +12,45 @@ const g = 9.8;
 export const verification: Verification = {
   lesson: 'math.calculus-of-variations.functionals',
   notes: {
-    p1: '对 y = x² 直接数值积分 ∫₀¹ (y′² + xy) dx（y′ 数值求导）；和 4/3 + 1/4 核对。',
+    p1: '一是对两个形状分段数值积分牛顿的 D[z]（z′ 数值求导）；二是照牛顿的模型直接撒粒子：在底面的圆盘上按环均匀取粒子，由表面的倾角算反射后的方向，把沿轴的动量变化加起来，再和平头圆柱比。两者核对；和 2/5 − 1/2 核对，并核对半球也是 1/2。',
     p2: '取一个具体的 y（sin 2x + x），把五条规则各作用一次，看结果是一个数还是一个函数：A、B、D 得到数，C、E 得到 x 的函数。',
     p3: '一是对直线 y = x/2 数值积分讲解里的 T[y]（令 x = s² 去掉起点处的反常）；二是直接模拟小球沿斜面无摩擦地由静止滑下，到 B 的时刻用二分定出。两者核对；和 √(10/g) 核对。',
     p4: '对每个 ε 数值积分 Φ(ε) = 2π∫ y√(1 + y′²) dx（y′ 数值求导），再对 ε 在 0 处数值求导；和 2π∫cos(πx/2) dx = 8 核对。',
   },
   compute() {
-    // p1
-    const y1 = (x: number): number => x * x;
-    const J1 = integrate((x) => derivative(y1, x) ** 2 + x * y1(x), 0, 1);
-    const p1 = agree(J1, 4 / 3 + 1 / 4, 'p1 J[x²]');
+    // p1：牛顿的头部，圆台减圆锥
+    const cone = (r: number): number => 1 - r;
+    const frustum = (r: number): number => (r <= 0.5 ? 1 : 2 * (1 - r));
+    const drag = (z: (r: number) => number, cuts: number[]): number =>
+      cuts.slice(1).reduce((s, b, i) => {
+        const a = cuts[i];
+        const pad = (b - a) * 1e-9;
+        const slope = (r: number): number => {
+          const h = Math.min(1e-3, (r - a) / 3, (b - r) / 3);
+          return (z(r + h) - z(r - h)) / (2 * h);
+        };
+        return s + integrate((r) => (2 * r) / (1 + slope(r) ** 2), a + pad, b - pad);
+      }, 0);
+    // 粒子沿 −z 方向（单位速度）撞上来，照镜面反射；沿轴的动量变化除以平头时的 2
+    const particles = (z: (r: number) => number, n: number): number => {
+      let push = 0;
+      let count = 0;
+      for (let i = 0; i < n; i++) {
+        const r = (i + 0.5) / n;
+        const slope = (z(r + 1e-7) - z(r - 1e-7)) / 2e-7;
+        const len = Math.hypot(slope, 1);
+        const normal = [-slope / len, 1 / len];
+        const vn = -normal[1]; // v·n，v = (0, −1)
+        const vz = -1 - 2 * vn * normal[1];
+        push += (r * (vz + 1)) / 2;
+        count += r;
+      }
+      return push / count;
+    };
+    const diff = drag(frustum, [0, 0.5, 1]) - drag(cone, [0, 1]);
+    const shot = particles(frustum, 20000) - particles(cone, 20000);
+    const p1 = agree(agree(diff, shot, 'p1 两种算法'), 2 / 5 - 1 / 2, 'p1 圆台减圆锥');
+    agree(integrate((r) => 2 * r * (1 - r * r), 0, 1), 1 / 2, 'p1 半球');
 
     // p2：结果是数（number）还是函数
     const y = (x: number): number => Math.sin(2 * x) + x;

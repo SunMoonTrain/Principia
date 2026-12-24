@@ -5,7 +5,7 @@
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { K8988, K_EXACT, agree, check, chosen, integrate, legendre, potentialAt, type Charge, type V3 } from './physics.electromagnetism._es.ts';
+import { K8988, K_EXACT, agree, bisect, check, chosen, integrate, legendre, potentialAt, type Charge, type V3 } from './physics.electromagnetism._es.ts';
 
 /** 点电荷系的电四极矩 Q_ij = Σq(3x_ix_j − r²δ_ij)。 */
 function quadrupole(cs: Charge[]): number[][] {
@@ -24,7 +24,7 @@ function quadrupole(cs: Charge[]): number[][] {
 export const verification: Verification = {
   lesson: 'physics.electromagnetism.multipole-expansion',
   notes: {
-    p1: '总电荷 Q = q，电偶极矩 p = 2q·0.02 + (−q)(−0.02) = 0.06q m，偶极项比单极项 = p/(Qr)；和从轴上精确电势分离 1/z² 的系数核对（z = 10⁶ m 处 z²(φ/k − Q/z)）。',
+    p1: '替身的电荷 Q = q，位置 Σqz/Q = 0.06 m；和精确电势核对：在 60° 方向、r = 10⁵ m 处，用二分法找替身的位置，使 r²(精确电势 − 替身的电势) 为零。',
     p2: 'A：±d/2 处两个 q 的 Σqz = 0（对）；B：(0.3, 0.2, 0.1) 处的点电荷 Q_xx ≠ 0（反例）；C：均匀球面（圆环积分）在 r = 2、3 处的电势正好是 kQ/r，没有更高的项（对）；D：+q、−2q、+q 的直线四极子 φ·r² 随 r 增大趋于零，按 1/r³ 衰减（反例）；E：同一个四极子 p = 0 而 Q_zz = 4qd²（反例）。',
     p3: 'Q_zz = ∫(3z′² − z′²)λdz′ = λL³/6，四极项/单极项 = Q_zz/(2Qr²)；和从轴上精确电势 kλ ln((z + L/2)/(z − L/2)) 分离 1/z³ 的系数核对（z = 10³L）。',
     p4: 'Q = 0、p = 0，Q_xx = 6qa²，x 轴上四极项 kQ_xx/(2r³)；和勒让德形式 (k/r³)Σqᵢrᵢ²P₂(cosγᵢ) 核对，再检验它和精确电势只差 a²/r² 量级（k = 8.988×10⁹）。',
@@ -38,9 +38,10 @@ export const verification: Verification = {
     ];
     const Q1 = cs1.reduce((s, c) => s + c.q, 0);
     const pz = cs1.reduce((s, c) => s + c.q * c.r[2], 0);
-    const z = 1e6;
-    const c1 = z * z * (potentialAt(cs1, [0, 0, z], 1) - Q1 / z);
-    const p1 = agree(c1 / (Q1 * 1), pz / (Q1 * 1), 'p1', 1e-6);
+    const r1 = 1e5;
+    const far: V3 = [r1 * Math.sin(Math.PI / 3), 0, r1 * Math.cos(Math.PI / 3)];
+    const misfit = (z0: number) => r1 * r1 * (potentialAt(cs1, far, 1) - potentialAt([{ q: Q1, r: [0, 0, z0] }], far, 1));
+    const p1 = agree(bisect(misfit, -1, 1) * 100, (pz / Q1) * 100, 'p1', 1e-5);
 
     // p2
     const A2 = Math.abs(1 * 0.5 + 1 * -0.5) < 1e-15;

@@ -62,77 +62,99 @@
 - id: p3
   tier: medium
   statement: |
-    下面哪些等式对任何集合$A$、$B$、$C$都成立？
+    一台算集合的计算器，$\cup$、$\cap$、补集的键全坏了，只剩一个$\setminus$。每按一次，从手里已有的集合中挑两个$X$、$Y$，得到$X\setminus Y$。得到的集合也留在手里，可以接着用，按多少次都行。
+
+    一开始手里只有$A$、$B$、$C$三个集合。下面哪些集合，有一套按法，不管这三个集合是什么，都算得出来？
   answer:
     type: choice
     multiple: true
     options:
       - |
-        ${A\setminus(B\cup C)=(A\setminus B)\cap(A\setminus C)}$
+        ${A\cup B}$
       - |
-        ${A\setminus(A\setminus B)=A\cap B}$
+        ${A\cap B}$
       - |
-        ${(A\setminus B)\cup B=A}$
+        ${(A\cup B)\setminus C}$
       - |
-        ${A\cap(B\setminus C)=(A\cap B)\setminus C}$
+        ${(A\setminus B)\cup(B\setminus A)}$
       - |
-        ${A\cup(B\setminus C)=(A\cup B)\setminus C}$
-    value: [1, 2, 4]
+        ${(A\cap B)\cup(A\cap C)}$
+    value: [2, 5]
   hints:
     - |
-      觉得成立的，逐个元素把两边翻译成命题来比。觉得不成立的，举一个反例（counterexample），用只有一两个元素的集合试。
+      先按几次试试，看手里都多出了什么集合。每按一次，得到的集合和被减的那个$X$，谁包含谁？
     - |
-      选项 C 的左边一定包含$B$，右边却不一定。选项 E 的右边一定和$C$:term[不相交]{id="math.logic-sets.disjoint"}，左边却包含整个$A$。
+      $X\setminus Y$总是$X$的子集。一次一次追回去，手里的每个集合，和开头的三个是什么关系？拿${A=\{1\}}$、${B=\{2\}}$、${C=\varnothing}$查一查各个选项。
 
-      选项 B：一个元素属于左边，就是它属于$A$，而且「属于$A$、不属于$B$」不成立。
+      再看选项 B：从$A$里去掉「$A$里不属于$B$的」，剩下什么？选项 E 可以先用分配律改写。
     - |
-      选项 A 成立：两边的元素都是属于$A$、不属于$B$、也不属于$C$的那些。
+      每按一次，得到的$X\setminus Y$都是$X$的子集。而$X$要么是开头的三个之一，要么也是这样按出来的。一次一次追回去，手里的每个集合，都是$A$、$B$、$C$中某一个的子集。
 
-      选项 B 成立。一个元素属于左边，就是它属于$A$，而且「属于$A$、不属于$B$」不成立。它既然属于$A$，不成立的只能是「不属于$B$」。所以它同时属于$A$、$B$。
+      取${A=\{1\}}$，${B=\{2\}}$，${C=\varnothing}$。选项 A、C、D 都等于$\{1,2\}$，不是其中任何一个的子集。所以怎么按也得不到，这三项都不行。
 
-      反过来，同时属于$A$、$B$的元素不在$A\setminus B$里，所以留在左边。
+      选项 B 按两次就行：${A\setminus(A\setminus B)=A\cap B}$。$A$的元素里，不属于$B$的都去掉了，剩下的正是也属于$B$的。
 
-      选项 C 不成立。取${A=\varnothing}$，${B=\{1\}}$。左边是$\{1\}$，右边是$\varnothing$。
+      选项 E 由分配律等于$A\cap(B\cup C)$。先按出$A\setminus B$，再从里面去掉$C$。剩下的元素只属于$A$，另外两个集合都不沾。最后从$A$里去掉它们：
 
-      选项 D 成立：两边的元素都是属于$A$、属于$B$、不属于$C$的那些。
+      $$
+      A\setminus\bigl((A\setminus B)\setminus C\bigr) .
+      $$
 
-      选项 E 不成立。取${A=C=\{1\}}$，${B=\varnothing}$。左边是$\{1\}$，右边是$\varnothing$。所以选 A、B、D。
+      剩下的正是$A$里至少属于$B$、$C$之一的元素。所以选 B、E。
   solution: |
-    选项 A 成立。$x$属于左边，就是${x\in A}$，且${\neg(x\in B\lor x\in C)}$。由德摩根律，后一半就是$x$既不属于$B$，也不属于$C$。所以$x$同时属于$A\setminus B$和$A\setminus C$，每一步都可以倒过来。
+    $X\setminus Y$总是$X$的子集。一次一次追回去，不管怎样按，手里的每个集合都是$A$、$B$、$C$中某一个的子集。
 
-    选项 B 成立。$x$属于左边，就是${x\in A}$，且${\neg(x\in A\land x\notin B)}$。由德摩根律，后一半就是${x\notin A}$或${x\in B}$。能和${x\in A}$同时成立的只有${x\in B}$，所以左边是$A\cap B$。
+    取${A=\{1\}}$，${B=\{2\}}$，${C=\varnothing}$。选项 A、C、D 都等于$\{1,2\}$，不是其中任何一个的子集，所以都算不出来。
 
-    选项 C 不成立。左边其实是$A\cup B$。取${A=\varnothing}$，${B=\{1\}}$。左边是$\{1\}$，右边是$\varnothing$。
+    选项 B 算得出：${A\setminus(A\setminus B)=A\cap B}$。去掉$A$里不属于$B$的，留下的就是也属于$B$的。
 
-    选项 D 成立。两边都由属于$A$、属于$B$、不属于$C$的元素组成。
+    选项 E 看着有一个$\cup$，照样算得出。由分配律，它等于$A\cap(B\cup C)$，每个元素都在$A$里。$(A\setminus B)\setminus C$里的元素只属于$A$，另外两个集合都不沾。从$A$里去掉它们，得到的就是选项 E。
 
-    选项 E 不成立。右边和$C$不相交，左边却包含$A$。取${A=C=\{1\}}$，${B=\varnothing}$。左边是$\{1\}$，右边是$\varnothing$。
-
-    所以选 A、B、D。
+    所以选 B、E。$\cap$键坏了不要紧，$\cup$键坏了就真的没法补：$\setminus$只会往下减，减不出比原来三个都宽的集合。
 
 - id: p4
   tier: medium
   statement: |
-    设${A=[-3,2)}$，${B=(0,5]}$。集合${(A\setminus B)\cup(B\setminus A)}$叫作$A$与$B$的对称差（symmetric difference）。它里面有几个整数？
+    1885 年，写《爱丽丝漫游奇境》的卡罗尔（Lewis Carroll）出了一本数学谜题集，里面有一题说的是伦敦切尔西的伤残老兵。
+
+    这些老兵里，70% 丢了一只眼睛，75% 丢了一只耳朵，80% 丢了一条胳膊，85% 丢了一条腿。四样都丢了的，至少占百分之几？
   answer:
     type: number
-    value: 8
+    value: 10
     exact: true
+    unit: |
+      %
   hints:
     - |
-      在数轴上画出两个区间，分别求出:term[差集]{id="math.logic-sets.set-difference"}$A\setminus B$和$B\setminus A$。端点要逐个看，它属不属于$A$，属不属于$B$。
+      四个百分数怎样重叠，题里没有说。直接想「四样都丢了」的人不好想，换到:term[补集]{id="math.logic-sets.complement"}去想：不是四样都丢的，是些什么人？
     - |
-      $A\setminus B$是$A$里不大于 0 的部分。$B\setminus A$是$B$里不小于 2 的部分。0 属于$B$吗？2 属于$A$吗？
-    - |
-      0 不属于$B$，所以留在$A\setminus B$里，${A\setminus B=[-3,0]}$。2 不属于$A$，所以留在$B\setminus A$里，${B\setminus A=[2,5]}$。
+      把丢了眼睛、耳朵、胳膊、腿的人组成的集合，依次记作$A,B,C,D$。由:term[德摩根律]{id="math.logic-sets.de-morgan-laws"}，不属于$A\cap B\cap C\cap D$，就是至少不属于其中的一个。
 
-      前者里的整数是 −3、−2、−1、0，后者里的是 2、3、4、5，共 8 个。
+      四个补集各占百分之几？它们并起来，最多占百分之几？
+    - |
+      把丢了眼睛、耳朵、胳膊、腿的人组成的集合，依次记作$A,B,C,D$。接连用:term[德摩根律]{id="math.logic-sets.de-morgan-laws"}，
+
+      $$
+      (A\cap B\cap C\cap D)^{\mathrm c}=A^{\mathrm c}\cup B^{\mathrm c}\cup C^{\mathrm c}\cup D^{\mathrm c} .
+      $$
+
+      右边四个集合依次占 30%、25%、20%、15%。并起来，最多占${30+25+20+15=90}$个百分点。所以四样都丢了的至少占 10%。
+
+      10% 也真的做得到，只要右边四个集合两两不相交，也就是每个人至多有一样没丢。所以填 10。
   solution: |
-    $A$、$B$在$(0,2)$上重叠。$A\setminus B$由$A$中不属于$(0,5]$的数组成。0 不属于$B$，所以留下，${A\setminus B=[-3,0]}$。
+    把丢了眼睛、耳朵、胳膊、腿的人组成的集合，依次记作$A,B,C,D$。接连用:term[德摩根律]{id="math.logic-sets.de-morgan-laws"}，
 
-    $B\setminus A$由$B$中不属于$[-3,2)$的数组成。2 不属于$A$，所以留下，${B\setminus A=[2,5]}$。
+    $$
+    (A\cap B\cap C\cap D)^{\mathrm c}=A^{\mathrm c}\cup B^{\mathrm c}\cup C^{\mathrm c}\cup D^{\mathrm c} .
+    $$
 
-    对称差是${[-3,0]\cup[2,5]}$，其中的整数是 −3、−2、−1、0、2、3、4、5，共 8 个。漏掉 0 或 2，就会少数一个。
+    不是四样都丢的，就是有一样没丢的。眼睛都在的占 30%，耳朵都在的占 25%，胳膊都在的占 20%，腿都在的占 15%。
+
+    四种人并起来，最多占 90%，所以四样都丢了的至少占 10%。每个人至多有一样没丢时，正好是 10%。
+
+    卡罗尔书里的解法更短。设有 100 个人，一共丢了${70+75+80+85=310}$样。每人先算 3 样，才 300 样，还多出 10 样。一个人至多丢 4 样，所以至少有 10 个人丢了 4 样。
+
+    四个数里最小的也有 70%，都丢了的却可以只有 10%。反过来，四个数谁也没到 100%，也已经保证了有人四样全丢。
 
 - id: p5
   tier: hard

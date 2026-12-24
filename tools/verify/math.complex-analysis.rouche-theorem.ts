@@ -10,7 +10,7 @@ export const verification: Verification = {
   notes: {
     p1: '三条路互相核对：(1) Aberth 同时迭代求 z⁸ − 7z⁶ + 2 的 8 个根，数 |z| < 1 里的个数，并核对没有根离单位圆小于 10⁻³；(2) 单位圆上 1024 点梯形公式积 p′/p（p′ 按系数求导），除以 2πi；(3) 像曲线 p(e^{it}) 绕原点的圈数（累计辐角增量）。三者都要是同一个整数。另外在圆周上 20000 个点核对 |z⁸ + 2| < |7z⁶|（最大比值应为 3/7），作为儒歇定理那条路的旁证。',
     p2: '对四个候选 f（z⁴、6z、6z + 3、3），g = p − f，在 |z| = 2 上取 200000 个等分点算 |f| − |g| 的最小值，最小值大于 0 的才算「处处 |g| < |f|」；不满足的还要找出一个具体的反例点（|g| ≥ |f|）。只有一项满足时才给答案。再核对这一项的 f 在 |z| < 2 里的根数（按重数）和 p 本身的根数（Aberth 求根、像曲线圈数两条路）一致。',
-    p3: '三条路核对：(1) Aberth 求 z⁵ − 6z² + 2 的 5 个根，数 1 < |z| < 2 里的个数，核对没有根离两个圆周小于 10⁻³；(2) 两个圆周 |z| = 2、|z| = 1 上各积 p′/p 除以 2πi，相减；(3) 两个圆周上像曲线绕原点的圈数相减。另外在两个圆周上核对占优的项：|z| = 2 上 |−6z² + 2| < |z⁵|，|z| = 1 上 |z⁵ + 2| < |6z²|，并核对单位圆上 p 不为零（圆环是开的，圆周上的根不能算进去也不能漏）。',
+    p3: '对五个多项式各数单位圆里的根，三条路核对：(1) Aberth 求全部根，数 |z| < 1 的，核对没有根离单位圆小于 10⁻³；(2) 单位圆上积 p′/p 除以 2πi；(3) 像曲线绕原点的圈数。圆里恰有「次数减 1」个的入选。再核对每个多项式都有一项的系数大于其余各项系数的绝对值之和，它的次数等于圆里的根数（儒歇定理那条路）。题面、解答里的数也核：φ²⁰、φ³⁰，选项 A 圆外那个根的十次、二十次幂与各根幂和（用整数递推算）之差趋于 0。',
     p4: '根的个数三条路核对：(1) 单位圆上梯形公式积 h′/h，h(z) = e^z − 4z²，h′ 用小圆上的柯西积分数值求（derivativeC），除以 2πi；(2) 像曲线 h(e^{it}) 绕原点的圈数；(3) 在 [−1, 1]² 的格点上撒初值用 Muller 法求 h 的零点，去重后数 |z| < 1 的个数（每个零点核对 h′ ≠ 0，所以是单零点，按阶计就是个数）。实根：数出的零点里虚部绝对值小于 10⁻¹² 的个数，再用 (−1, 1) 上 e^x − 4x² 的变号次数（4000 等分）核对；单位圆上 |e^z| = e^{cos t} ≤ e < 4 = |4z²| 也在 20000 个点上核对。',
   },
   compute() {
@@ -58,20 +58,35 @@ export const verification: Verification = {
     if (countF !== countP2 || Math.round(windP2) !== countP2) throw new Error(`p2：f 的根数 ${countF}、p 的根数 ${countP2}、圈数 ${windP2} 对不上`);
 
     // ---- p3 ----
-    const c3 = [1, 0, 0, -6, 0, 2]; // z⁵ − 6z² + 2
-    const roots3 = polyRoots(c3);
-    for (const z of roots3) {
-      if (Math.abs(z.abs() - 1) < 1e-3 || Math.abs(z.abs() - 2) < 1e-3) throw new Error(`p3：根 ${z.toString(8)} 离圆周太近`);
-    }
-    const count3 = roots3.filter((z) => z.abs() > 1 && z.abs() < 2).length;
-    const ap3 = argPrinciplePoly(c3, 2) - argPrinciplePoly(c3, 1);
-    const p3z = (z: Complex) => polyEval(c3, z);
-    const wind3 = windingNumber(mapPath(p3z, circle(0, 2)), 0) - windingNumber(mapPath(p3z, circle(0, 1)), 0);
-    if (!nearInt(ap3) || !nearInt(wind3)) throw new Error(`p3：积分 ${ap3}、圈数 ${wind3} 不是整数`);
-    if (Math.round(ap3) !== count3 || Math.round(wind3) !== count3) throw new Error(`p3：根数 ${count3}、积分 ${ap3}、圈数 ${wind3} 对不上`);
-    const ratio3a = maxRatioOnCircle((z) => polyEval([-6, 0, 2], z), (z) => polyEval([1, 0, 0, 0, 0, 0], z), 2);
-    const ratio3b = maxRatioOnCircle((z) => polyEval([1, 0, 0, 0, 0, 2], z), (z) => polyEval([-6, 0, 0], z), 1);
-    if (!(ratio3a < 1) || !(ratio3b < 1)) throw new Error(`p3：占优的项不成立（${ratio3a}、${ratio3b}）`);
+    const opts3: number[][] = [
+      [1, -4, 1, 1], // x³ − 4x² + x + 1
+      [1, -1, -6, 0, 1], // x⁴ − x³ − 6x² + 1
+      [1, -1, -1, 5], // x³ − x² − x + 5
+      [1, -2, 0, 7, -1], // x⁴ − 2x³ + 7x − 1
+      [1, -5, 0, 1, 0, -2], // x⁵ − 5x⁴ + x² − 2
+    ];
+    const good3: number[] = [];
+    opts3.forEach((c, i) => {
+      const n = c.length - 1;
+      const inside = countInDisc(polyRoots(c), 1);
+      const ap = argPrinciplePoly(c, 1);
+      const wind = windingNumber(mapPath((z) => polyEval(c, z), circle(0, 1)), 0);
+      if (!nearInt(ap) || !nearInt(wind) || Math.round(ap) !== inside || Math.round(wind) !== inside) {
+        throw new Error(`p3 选项 ${i + 1}：根数 ${inside}、积分 ${ap}、圈数 ${wind} 对不上`);
+      }
+      const total = c.reduce((s, x) => s + Math.abs(x), 0);
+      const top = c.findIndex((x) => 2 * Math.abs(x) > total);
+      if (top < 0 || n - top !== inside) throw new Error(`p3 选项 ${i + 1}：占上风的那一项和圆里的根数 ${inside} 对不上`);
+      if (inside === n - 1) good3.push(i + 1);
+    });
+    // 题面、解答里的数
+    const phi = (1 + Math.sqrt(5)) / 2;
+    if (Math.abs(phi ** 20 - 15126.99993) > 5e-6 || Math.abs(phi ** 30 - 1860497.9999995) > 1e-7) throw new Error('p3 题面里黄金比的幂不对');
+    const alpha = polyRoots(opts3[0]).find((z) => z.abs() > 1)!.re;
+    const sums = [3, 4, 14]; // 选项 A 各根的 0、1、2 次幂之和，往后 s_n = 4s_{n−1} − s_{n−2} − s_{n−3}
+    for (let n = 3; n <= 20; n++) sums.push(4 * sums[n - 1] - sums[n - 2] - sums[n - 3]);
+    const gaps3 = [10, 20].map((n) => Math.abs(alpha ** n - sums[n]));
+    if (!(gaps3[0] < 0.05 && gaps3[1] < 0.003)) throw new Error(`p3 选项 A 的幂没有靠近整数（${gaps3.join('，')}）`);
 
     // ---- p4 ----
     const h4 = (z: Complex) => cexp(z).sub(z.mul(z).scale(4)); // e^z − 4z²
@@ -109,7 +124,7 @@ export const verification: Verification = {
     return {
       p1: { type: 'number', value: count1 },
       p2: { type: 'choice', value: good2 },
-      p3: { type: 'number', value: count3 },
+      p3: { type: 'choice', value: good3 },
       p4: { type: 'tuple', value: [ap4, real4] },
     };
   },

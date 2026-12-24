@@ -255,7 +255,7 @@
 
     （2）球外，每个均匀带电球的电场都和电荷集中在它的球心一样。两个等量异号的点电荷错开$\boldsymbol{\delta}$，就是电偶极矩为$\vb p=\frac43\pi R^3\rho\boldsymbol{\delta}=\frac43\pi R^3\vb P$的电偶极子。$\boldsymbol{\delta}\to\vb 0$时它是理想电偶极子，球外的电场就是位于球心的这个电偶极子的电场。
 
-    （3）两个球错开以后，表面上露出一层：沿$\uv n$方向，正电荷多出厚$\delta\cos\theta$的一层，面密度是$\rho\delta\cos\theta=P\cos\theta$，和$\sigma_{\mathrm b}=\vb P\cdot\uv n$一致。体内两个球重叠，$\rho_{\mathrm b}=0$。这和[分离变量法解静电问题](lesson:physics.electromagnetism.electrostatic-separation)第 6 题的球面电荷$\sigma_0\cos\theta$是同一种分布，球里的电场$-\frac{\sigma_0}{3\varepsilon_0}\uv z$也对得上。
+    （3）两个球错开以后，表面上露出一层：沿$\uv n$方向，正电荷多出厚$\delta\cos\theta$的一层，面密度是$\rho\delta\cos\theta=P\cos\theta$，和$\sigma_{\mathrm b}=\vb P\cdot\uv n$一致。体内两个球重叠，$\rho_{\mathrm b}=0$。这和[分离变量法解静电问题](lesson:physics.electromagnetism.electrostatic-separation)例 1 的球面电荷是同一种分布：把那里的$\frac{3\varepsilon_0V_0}{R}$记作$\sigma_0$，面电荷密度就是$\sigma_0\cos\theta$，球里的电场$-\frac{V_0}{R}\uv z=-\frac{\sigma_0}{3\varepsilon_0}\uv z$也对得上。
 
 - id: p7
   tier: thinking

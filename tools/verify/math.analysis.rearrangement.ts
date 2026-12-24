@@ -35,7 +35,9 @@ function blockSums(a: (n: number) => number, positive: (n: number) => boolean, p
 export const verification: Verification = {
   lesson: 'math.analysis.rearrangement',
   notes: {
-    p1: '按「两正一负」的规则从正项 1, 1/3, 1/5, … 和负项 −1/2, −1/4, … 里依次取，前 6 项逐项相加。',
+    p1:
+      '两种办法。一：照「一正一负」「两正一负」的规则一项一项取，各取到 −1/200 为止，比较两边用过的分母的集合，数第二边多出来的、找其中最小的分母。' +
+      '二：不模拟，由 −1/200 是第 100 个负项推：两边各用 100·1、100·2 个正项，第 j 个正项的分母是 2j − 1。',
     p2:
       '在两种重排上找反例：「两正一负」「一正两负」（正项、负项各按原来的顺序取）。各算 2×10⁶ 段，段末的部分和按批次 1 的判据看收不收敛' +
       '（项趋于 0，段末部分和收敛就是整个重排收敛），收敛时和原级数的和（第 2×10⁶、2×10⁶+1 个部分和的平均）比，差超过 10⁻⁴ 就算和变了。' +
@@ -44,18 +46,31 @@ export const verification: Verification = {
     p4: 'cₙ = Σ_{k=0}^{n} aₖ b_{n−k} 直接算；Σcₙ 加到 n = 200（cₙ 按 (1/2)ⁿ 的速度变小，余下的可以忽略）。',
   },
   compute() {
-    // p1：交错调和级数「两正一负」，前 6 项
+    // p1：两个级数都取到 −1/200 为止
     const pos = (k: number): number => 1 / (2 * k - 1);
     const neg = (k: number): number => -1 / (2 * k);
-    const seq: number[] = [];
-    let ip = 1;
-    let ineg = 1;
-    while (seq.length < 6) {
-      seq.push(pos(ip++));
-      if (seq.length < 6) seq.push(pos(ip++));
-      if (seq.length < 6) seq.push(neg(ineg++));
-    }
-    const T6 = seq.reduce((s, v) => s + v, 0);
+    const usedUntil = (positivesPerNegative: number, lastEven: number): Set<number> => {
+      const used = new Set<number>();
+      let odd = 1;
+      let even = 2;
+      while (!used.has(lastEven)) {
+        for (let i = 0; i < positivesPerNegative; i++) {
+          used.add(odd);
+          odd += 2;
+        }
+        used.add(even);
+        even += 2;
+      }
+      return used;
+    };
+    const first = usedUntil(1, 200);
+    const second = usedUntil(2, 200);
+    if ([...first].some((d) => !second.has(d))) throw new Error('p1：第一个级数里有第二个没用到的项');
+    const extra = [...second].filter((d) => !first.has(d));
+    const p1 = [extra.length, Math.min(...extra)];
+    const negatives = 200 / 2;
+    const byCount = [negatives * 2 - negatives * 1, 2 * (negatives * 1 + 1) - 1];
+    if (p1.join() !== byCount.join()) throw new Error('p1：两种办法不一致');
 
     // p2：哪些级数不论怎样重排和都不变
     const candidates = [
@@ -113,7 +128,7 @@ export const verification: Verification = {
     for (let n = 0; n <= 200; n++) total += c(n);
 
     return {
-      p1: { type: 'number', value: T6 },
+      p1: { type: 'tuple', value: p1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'tuple', value: runs },
       p4: { type: 'tuple', value: [c(2), total] },

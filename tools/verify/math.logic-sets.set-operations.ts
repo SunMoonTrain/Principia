@@ -84,31 +84,57 @@ const P2_OPTIONS: ((u: FinSet, a: FinSet) => boolean)[] = [
   (u, a) => equal(complement(u, complement(u, a)), a), // E. (Aᶜ)ᶜ = A
 ];
 
-// ---- p3：对任何集合 A、B、C 都成立的等式 ----
+// ---- p3：只剩一个 ∖ 键，从 A、B、C 出发算得出哪些集合 ----
+// 由 A、B、C 用集合运算写出的集合，由「属于 A、B、C 的 8 种情形里，哪几种算在内」定下来，存成 8 位的数：
+// 第 i 位对应的情形是「i 的二进制第 0、1、2 位各说属不属于 A、B、C」。对任何 A、B、C 都成立的等式，就是两个 8 位数相同。
 
-const P3_OPTIONS: ((a: FinSet, b: FinSet, c: FinSet) => boolean)[] = [
-  (a, b, c) => equal(difference(a, union(b, c)), intersection(difference(a, b), difference(a, c))), // A
-  (a, b) => equal(difference(a, difference(a, b)), intersection(a, b)), // B
-  (a, b) => equal(union(difference(a, b), b), a), // C
-  (a, b, c) => equal(intersection(a, difference(b, c)), difference(intersection(a, b), c)), // D
-  (a, b, c) => equal(union(a, difference(b, c)), difference(union(a, b), c)), // E
+function mask3(pred: (a: boolean, b: boolean, c: boolean) => boolean): number {
+  let m = 0;
+  for (let i = 0; i < 8; i++) if (pred((i & 1) !== 0, (i & 2) !== 0, (i & 4) !== 0)) m |= 1 << i;
+  return m;
+}
+
+const P3_START = [mask3((a) => a), mask3((_a, b) => b), mask3((_a, _b, c) => c)];
+
+const P3_OPTIONS: number[] = [
+  mask3((a, b) => a || b), // A. A ∪ B
+  mask3((a, b) => a && b), // B. A ∩ B
+  mask3((a, b, c) => (a || b) && !c), // C. (A ∪ B) ∖ C
+  mask3((a, b) => (a && !b) || (b && !a)), // D. (A ∖ B) ∪ (B ∖ A)
+  mask3((a, b, c) => (a && b) || (a && c)), // E. (A ∩ B) ∪ (A ∩ C)
 ];
 
-// ---- p4：区间用端点和开闭判断，整数的属于关系是精确的 ----
+/** 从开头三个出发，反复按 ∖，直到手里不再多出新的集合。 */
+function closureUnderDifference(start: number[]): Set<number> {
+  const have = new Set(start);
+  let grew = true;
+  while (grew) {
+    grew = false;
+    for (const x of [...have])
+      for (const y of [...have]) {
+        const d = x & ~y;
+        if (!have.has(d)) {
+          have.add(d);
+          grew = true;
+        }
+      }
+  }
+  return have;
+}
 
-/** A = [−3, 2)：−3 ≤ x < 2。 */
-function inA4(x: number): boolean {
-  return -3 <= x && x < 2;
-}
-/** B = (0, 5]：0 < x ≤ 5。 */
-function inB4(x: number): boolean {
-  return 0 < x && x <= 5;
-}
-/** (A ∖ B) ∪ (B ∖ A)：照题面的式子先算两个差集，再取并。 */
-function inSymDiff4(x: number): boolean {
-  const aMinusB = inA4(x) && !inB4(x);
-  const bMinusA = inB4(x) && !inA4(x);
-  return aMinusB || bMinusA;
+// ---- p4：四个集合的交至少有多大 ----
+
+const P4_PERCENT = [70, 75, 80, 85];
+
+/** 第一种办法：100 个人，逐个添集合。交有 i 个人时，再和 s 个人的集合相交，可能的人数是 max(0, i+s−100) 到 min(i, s)。 */
+function possibleIntersections(sizes: number[], n: number): Set<number> {
+  let now = new Set([n]);
+  for (const s of sizes) {
+    const next = new Set<number>();
+    for (const i of now) for (let k = Math.max(0, i + s - n); k <= Math.min(i, s); k++) next.add(k);
+    now = next;
+  }
+  return now;
 }
 
 export const verification: Verification = {
@@ -122,12 +148,12 @@ export const verification: Verification = {
       '反例：A 取 A = {1}（A ∖ ∅ = {1} ≠ ∅），C 取 A = {1}（A ∩ ∅ = ∅ ≠ {1}），D 任何 A 都不成立（A ∖ A = ∅，而 {∅} 有一个元素 ∅）；' +
       'A、C 只在 A = ∅ 时成立（U = ∅ 时 A 只能是 ∅），所以要用非空的 A 才找得到反例。',
     p3:
-      '取 U = {1,2,3}，枚举 A、B、C 的全部 8×8×8 = 512 组子集，五个等式逐组按定义算两边比较。这类只用 ∪、∩、∖ 的等式逐元素判断，' +
-      '每个元素属于 A、B、C 的 8 种情形在 512 组里都出现，组组成立就是恒成立。' +
-      '反例：C 取 A = ∅、B = {1}（左边 {1}，右边 ∅；一般左边是 A ∪ B）；E 取 A = {1}、B = ∅、C = {1}（左边 {1}，右边 ∅）。',
+      '一个由 A、B、C 写出的集合，用「属于 A、B、C 的 8 种情形里哪几种算在内」记成 8 位的数。从 A、B、C 三个数出发，反复做 x ∖ y，直到不再多出新的（闭包），看选项在不在里面。' +
+      '另一种办法：算得出的都是 A、B、C 中某一个的子集，选项 A、C、D 在 A = {1}、B = {2}、C = ∅ 时等于 {1,2}，不满足；' +
+      'B、E 用有限集合照写出的按法 A∖(A∖B)、A∖((A∖B)∖C) 在 {1,2,3} 的 512 组子集上逐组核对。',
     p4:
-      'A = [−3,2) 写成 −3 ≤ x < 2，B = (0,5] 写成 0 < x ≤ 5，照题面先算 A ∖ B、B ∖ A 再取并；对 −50 到 50 的整数逐个判断属于关系（整数比较是精确的），数属于的个数。' +
-      '另在 [−6,8] 上按 1/1000 的步长取点，核对这个集合就是 [−3,0] ∪ [2,5]（端点 0、2 属于，开端点不进来），其中整数 −3,−2,−1,0,2,3,4,5 共 8 个。',
+      '两种办法。一，设 100 个人，逐个添集合，把交的人数的全部可能递推出来（交有 i 人，再和 s 人的集合相交，人数可以是 max(0, i+s−100) 到 min(i, s) 里的任何整数），取最小的。' +
+      '二，补集占 30%、25%、20%、15%，并起来至多 90%，交至少 10%；再照这个排法造出 100 个人（每人至多缺一样），逐人核对四个百分数和四样全占的人数。',
   },
   compute() {
     // p1
@@ -149,29 +175,43 @@ export const verification: Verification = {
     const p2 = trueOptions(p2Results);
 
     // p3
-    const U3 = set(1, 2, 3);
-    const subs3 = subsetsOf(U3);
-    const p3Results = P3_OPTIONS.map((opt) => subs3.every((a) => subs3.every((b) => subs3.every((c) => opt(a, b, c)))));
-    if (P3_OPTIONS[2](EMPTY, set(1), EMPTY)) throw new Error('p3 C 的反例没起作用');
-    if (P3_OPTIONS[4](set(1), EMPTY, set(1))) throw new Error('p3 E 的反例没起作用');
+    const reach = closureUnderDifference(P3_START);
+    const p3Results = P3_OPTIONS.map((m) => reach.has(m));
+    // 另一种办法：必要条件「是某一个的子集」，充分性用写出的按法
+    for (const m of reach) if (!P3_START.some((s) => (m & ~s) === 0)) throw new Error('p3 算得出的集合应是 A、B、C 之一的子集');
+    P3_OPTIONS.forEach((m, i) => {
+      if (P3_START.some((s) => (m & ~s) === 0) !== p3Results[i]) throw new Error(`p3 选项 ${i + 1} 两种办法不一致`);
+    });
+    const subs3 = subsetsOf(set(1, 2, 3));
+    for (const a of subs3)
+      for (const b of subs3)
+        for (const c of subs3) {
+          if (!equal(difference(a, difference(a, b)), intersection(a, b))) throw new Error('p3 B 的按法不对');
+          if (!equal(difference(a, difference(difference(a, b), c)), union(intersection(a, b), intersection(a, c))))
+            throw new Error('p3 E 的按法不对');
+        }
+    const [ax, bx, cx] = [set(1), set(2), EMPTY];
+    const both = set(1, 2);
+    if (
+      !equal(union(ax, bx), both) ||
+      !equal(difference(union(ax, bx), cx), both) ||
+      !equal(union(difference(ax, bx), difference(bx, ax)), both)
+    )
+      throw new Error('p3 A、C、D 的反例不对');
     const p3 = trueOptions(p3Results);
 
     // p4
-    let p4 = 0;
-    const ints: number[] = [];
-    for (let k = -50; k <= 50; k++) {
-      if (inSymDiff4(k)) {
-        p4++;
-        ints.push(k);
-      }
-    }
-    if (ints.join(',') !== '-3,-2,-1,0,2,3,4,5') throw new Error(`p4 数出的整数是 ${ints.join(',')}`);
-    // 核对集合的形状：[−3,0] ∪ [2,5]，用整数步长 /1000 避免浮点误差
-    for (let m = -6000; m <= 8000; m++) {
-      const x = m / 1000;
-      const expected = (m >= -3000 && m <= 0) || (m >= 2000 && m <= 5000);
-      if (inSymDiff4(x) !== expected) throw new Error(`p4 在 x = ${x} 处和 [−3,0] ∪ [2,5] 不一致`);
-    }
+    const p4 = Math.min(...possibleIntersections(P4_PERCENT, 100));
+    const lacking = P4_PERCENT.map((s) => 100 - s);
+    if (100 - lacking.reduce((x, y) => x + y, 0) !== p4) throw new Error('p4 两种办法不一致');
+    // 造出这 100 个人：依次让 30、25、20、15 个人缺一样，互不重叠
+    const people = lacking.flatMap((count, which) => Array.from({ length: count }, () => [0, 1, 2, 3].map((k) => k !== which)));
+    while (people.length < 100) people.push([true, true, true, true]);
+    if (people.length !== 100) throw new Error('p4 造出的人数不是 100');
+    P4_PERCENT.forEach((s, k) => {
+      if (people.filter((q) => q[k]).length !== s) throw new Error('p4 造出的例子和题面的百分数不符');
+    });
+    if (people.filter((q) => q.every(Boolean)).length !== p4) throw new Error('p4 造出的例子没有取到最小');
 
     return {
       p1: { type: 'number', value: p1 },

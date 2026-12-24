@@ -1,34 +1,42 @@
 - id: p1
   tier: easy
   statement: |
-    半径$3.0\,\mathrm{cm}$的长螺线管里，磁场以$0.20\,\mathrm{T/s}$的速率均匀增加。求离轴$6.0\,\mathrm{cm}$处感生电场的大小，以$\mathrm{mV/m}$为单位，保留三位有效数字。
+    十九世纪，林赛勋爵（Lord Lindsay）造了一块大电磁铁，磁场极强，设为$1.0\,\mathrm T$。人把头伸进两极之间，什么也没觉出来。1910 年，汤普森（Silvanus Thompson）让人闭着眼，把头伸进通着$50\,\mathrm{Hz}$交流电（alternating current）的大线圈。那里的磁场$B_0\sin\omega t$弱得多，取${B_0=0.12\,\mathrm T}$，人却看见了一片闪烁的光。
+
+    头放在林赛的磁铁里不动，把磁场均匀地降到零。要在多少毫秒里降完，眼睛那里的感生电场才和汤普森线圈里的峰值一样强？保留三位有效数字。
+
+    两处的磁场都看成匀强的，感生电场都绕着头的中轴转圈。眼睛离轴多远没有给。
   answer:
     type: number
-    value: 0.030^2/(2*0.060)*0.20*1e3
+    value: 1.0/(2*pi*50*0.12)*1e3
     unit: |
-      $\mathrm{mV/m}$
+      $\mathrm{ms}$
   tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      先看$6.0\,\mathrm{cm}$在管内还是管外。取以轴为心、过这一点的圆，它围住多少磁通量？
+      眼睛那里的感生电场，由磁场的大小决定，还是由磁场变得多快决定？
     - |
-      圆在管外，围住整个管里的磁通量，所以${2\pi sE=\pi R^2\dv Bt}$，也就是${E=\frac{R^2}{2s}\dv Bt}$。
+      眼睛离轴$s$，感生电场的大小是${\frac s2\Bigl|\dv Bt\Bigr|}$。两次的$s$一样，所以只要比$\Bigl|\dv Bt\Bigr|$。$B_0\sin\omega t$变得最快时，变化率是$\omega B_0$。
     - |
-      代入数字：
+      汤普森线圈里，变化率的峰值是
 
       $$
-      E=\frac{(0.030)^2}{2\times0.060}\times0.20\,\mathrm{V/m}=1.50\times10^{-3}\,\mathrm{V/m} .
+      \omega B_0=2\pi\times50\times0.12\,\mathrm{T/s}\approx37.7\,\mathrm{T/s} .
       $$
 
-      就是$1.50\,\mathrm{mV/m}$，填 1.50。
+      林赛的磁场均匀地降，变化率是$1.0\,\mathrm T$除以时间。两者相等，时间是${\frac{1.0}{37.7}\,\mathrm s\approx26.5\,\mathrm{ms}}$，填 26.5。
   solution: |
-    管外以轴为心的圆，围住整个管里的磁通量$\pi R^2B$。所以${2\pi sE=\pi R^2\dv Bt}$，
+    眼睛离轴$s$，感生电场的大小是${\frac s2\Bigl|\dv Bt\Bigr|}$。两次的$s$一样，只要变化率相同就行，所以用不着知道它。
+
+    汤普森线圈里，变化率的峰值是${\omega B_0=2\pi\times50\times0.12\,\mathrm{T/s}\approx37.7\,\mathrm{T/s}}$。林赛的磁场要在$T$时间里均匀降到零：
 
     $$
-    E=\frac{R^2}{2s}\dv Bt=\frac{(0.030)^2}{2\times0.060}\times0.20\,\mathrm{V/m}=1.50\,\mathrm{mV/m} .
+    \frac{1.0\,\mathrm T}{T}=37.7\,\mathrm{T/s},\qquad T\approx26.5\,\mathrm{ms} .
     $$
 
-    这里没有磁场，电场是管里的磁场变化产生的。
+    磁场再强，稳稳地放着，也没有感生电场，推不动静止的电荷。头伸进去的时候，头上的磁场倒是在变。可是花一秒钟伸进去，变化率也只有约$1\,\mathrm{T/s}$，不到汤普森线圈的百分之三。
+
+    弱的磁场每秒来回 50 次，感生电场在视网膜里推起电流，闭着眼也会看见光。觉得出来的不是磁场，是磁场的变化。
 
 - id: p2
   tier: easy
