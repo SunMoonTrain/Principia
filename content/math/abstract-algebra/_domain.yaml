@@ -640,3 +640,48 @@ glossary:
       环里的非零元素$a$，有非零的$b$使$ab=0$或$ba=0$。这里$0$不算零因子。可逆元都不是零因子。
     definedIn: math.abstract-algebra.rings
     anchor: def-zero-divisor
+  - id: math.abstract-algebra.integral-domain
+    zh: |
+      整环
+    en: |
+      integral domain
+    brief: |
+      $1\ne0$、任意两个非零元素之积都不是$0$的交换环，如$\Z$；$\Z_6$不是，因为$[2][3]=[0]$。
+    definedIn: math.abstract-algebra.integral-domains
+    anchor: def-integral-domain
+  - id: math.abstract-algebra.field
+    zh: |
+      域
+    en: |
+      field
+    brief: |
+      $1\ne0$、每个非零元素都可逆的交换环，如$\Q$、$\R$：加、减、乘都做得成，除以非零的元素也做得成。
+    definedIn: math.abstract-algebra.integral-domains
+    anchor: def-field
+  - id: math.abstract-algebra.fraction-field
+    zh: |
+      分式域
+    en: |
+      field of fractions
+    brief: |
+      由整环$D$的元素造出的全体分数$\frac ab$（$b\ne0$）组成的域，$\frac ab=\frac cd$当且仅当$ad=bc$；$\Z$的分式域是$\Q$。
+    definedIn: math.abstract-algebra.integral-domains
+    anchor: def-fraction-field
+  - id: math.abstract-algebra.characteristic
+    zh: |
+      特征
+    en: |
+      characteristic
+    brief: |
+      环里使$n$个$1$相加得$0$的最小正整数$n$；没有这样的$n$时，说特征是$0$。如$\Z_n$的特征是$n$，$\Q$的是$0$。
+    definedIn: math.abstract-algebra.integral-domains
+    anchor: def-characteristic
+  - id: math.abstract-algebra.wilson-theorem
+    zh: |
+      威尔逊定理
+    en: |
+      Wilson's theorem
+    brief: |
+      设$p$是素数，则$(p-1)!\equiv-1\pmod p$。反过来，$n\ge2$且$(n-1)!\equiv-1\pmod n$时，$n$是素数。
+    definedIn: math.abstract-algebra.integral-domains
+    anchor: thm-wilson
