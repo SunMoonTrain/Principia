@@ -1,55 +1,67 @@
 // 独立验算 physics.optics.single-slit-diffraction 的 p1–p4（简单题、中等题）。
-// 两套算法：一是讲解里的式子（暗纹 a sinθ = mλ、小角度时中央亮纹宽 2λL/a、I = I₀(sinβ/β)²）；
+// 两套算法：一是讲解里的式子（暗纹 a sinθ = mλ、小角度时中央亮纹张的角 2λ/a、I = I₀(sinβ/β)²）；
 // 二是不用这些式子：把缝分成 4000 段，各段的次波直接相加（振幅关于缝中心对称，是实数、过暗纹时变号），
-// 在 sinθ 上二分出暗纹，再按精确几何 y = L·tanθ 换到屏上（和小角度的公式差约 θ² 量级，容差相应放宽，返回公式的值）。
+// 在 sinθ 上二分出暗纹（和小角度的公式差约 θ² 量级，容差相应放宽，返回公式的值）。
 // 选择题用具体例子逐条核对。
 // 单独运行：npx tsx tools/verify/physics.optics.single-slit-diffraction.ts
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { agree, bisect, check, chosen, slitRelIntensity, symmetricSum } from './physics.optics._op.ts';
+import { agree, argmax, bisect, check, chosen, deg, phasorIntensity, slitRelIntensity, symmetricSum } from './physics.optics._op.ts';
 
 const N = 4000;
 /** 宽 a 的缝在 sinθ = s 方向上的振幅（相对值，带号）。 */
 const amp = (a: number, lambda: number, s: number) => symmetricSum(N, (2 * Math.PI * (a / N) * s) / lambda) / N;
 /** 第 m 条暗纹的 sinθ（在相邻两个暗纹之间二分）。 */
 const darkS = (a: number, lambda: number, m: number) => bisect((s) => amp(a, lambda, s), ((m - 0.5) * lambda) / a, ((m + 0.5) * lambda) / a);
+/** 中央亮纹张的角（弧度），由二分出的第一条暗纹直接换成角度，不用小角度近似。 */
+const fullAngle = (a: number, lambda: number) => 2 * Math.asin(darkS(a, lambda, 1));
 
 export const verification: Verification = {
   lesson: 'physics.optics.single-slit-diffraction',
   notes: {
-    p1: '2λL/a；和次波直接相加核对：缝分成 4000 段，在 sinθ 上二分出第一条暗纹，屏上位置 L·tanθ 的 2 倍（和小角度公式差约 2×10⁻⁶）。',
-    p2: '逐条用例子（次波直接相加）：A 缝宽从 0.30 mm 减半，算出的中央亮纹宽从 5.89 mm 变成 11.78 mm，加倍（错）；B 第一、二条暗纹在 sinθ = λ/a、2λ/a，中央亮纹宽 2λ/a、两侧亮纹宽 λ/a（对）；C 中央亮纹的半角宽 arcsin(λ/a) 和屏距无关（错）；D 589 nm 换成 650 nm，第一条暗纹的 sinθ 变大（对）；E 缝宽 0.8λ 时，sinθ 从 0 到 1 光强单调下降，最暗在 sinθ = 1、仍有中央的 0.055，没有零点（对）。',
+    p1: 'a = 2λ/θ，θ = 0.52° 换成弧度；和次波相加核对：对缝宽二分，使次波直接相加得到的两侧第一条暗纹正好张 0.52°（不用小角度近似，差约 10⁻⁵）。',
+    p2: '波长取 10.7 cm（2800 MHz），由上下 0.85°、左右 3.2° 二分出天线的高和宽，和 a = 2λ/θ 核对，再逐条试（次波直接相加）：A 高约 14.4 m、宽约 3.8 m，比 3.76，竖着长（对；手册的角多半按半功率量，两个角量法相同，比值不受影响）；B 高加倍，上下的角变成 0.425°（对）；C 宽减半，左右的角变成 6.4°，更宽（错）；D 只留上半截的次波相加，两侧第一个暗处仍关于原方向对称，上下的角变成 1.70°（错）；E 100 千米外，上下两条边线的高度差约 1.48 千米（错）。',
     p3: 'a = 2λL/(18.0 mm/2)；和次波相加核对：第二条暗纹在屏上 9.0 mm 处，按精确几何 sinθ = sin(arctan(9.0/1200))，再由二分出的第二条暗纹位置反推缝宽（差约 3×10⁻⁵，返回公式的值）。',
-    p4: '(sinβ/β)²，β = π/2；和次波相加核对：在跨缝相位差为 π 的方向上把 4000 段次波相加，振幅平方除以中央的。',
+    p4: '100·(1/2)²·(sinβ/β)²，β = π/2，即 100/π²；和次波相加核对：整条缝分成 4000 段，在第一条暗纹方向上全部相加得 0，只加前 2000 段，模平方除以正前方全缝的，乘 100。',
   },
   compute() {
     // p1（mm）
-    const lam1 = 589e-9;
-    const a1 = 0.3e-3;
-    const L1 = 1.5;
-    const formula1 = ((2 * lam1 * L1) / a1) * 1000;
-    const s1 = darkS(a1, lam1, 1);
-    const width1 = 2 * L1 * Math.tan(Math.asin(s1)) * 1000;
-    agree(width1, formula1, 'p1 中央亮纹宽（精确几何）', 1e-5);
+    const lam1 = 550e-9;
+    const target = 0.52 * deg;
+    const formula1 = ((2 * lam1) / target) * 1000;
+    const a1 = bisect((a) => fullAngle(a, lam1) - target, 0.05e-3, 0.3e-3);
+    agree(a1 * 1000, formula1, 'p1 缝宽（不用小角度近似）', 1e-4);
     const p1 = formula1;
 
     // p2
-    const w = (a: number, l: number) => 2 * L1 * Math.tan(Math.asin(darkS(a, l, 1))) * 1000;
-    const wFull = w(0.3e-3, lam1);
-    const wHalf = w(0.15e-3, lam1);
-    check(Math.abs(wFull - 5.89) < 0.01 && Math.abs(wHalf - 11.78) < 0.01, 'A：5.89、11.78 mm');
-    const optA = Math.abs(wHalf / wFull - 0.5) < 0.01;
-    const d1 = darkS(0.3e-3, lam1, 1);
-    const d2 = darkS(0.3e-3, lam1, 2);
-    const optB = Math.abs(2 * d1 / (d2 - d1) - 2) < 1e-6;
-    const optC = false; // 暗纹由 sinθ 决定，和屏距无关；屏远了只是在屏上更宽
-    check(Math.abs(darkS(0.3e-3, lam1, 1) - lam1 / 0.3e-3) < 1e-12, 'C：第一条暗纹的方向和屏距无关');
-    const optD = darkS(0.3e-3, 650e-9, 1) > darkS(0.3e-3, lam1, 1);
-    let minI = Infinity;
-    for (let k = 0; k <= 1000; k++) minI = Math.min(minI, slitRelIntensity(0.8 * lam1, lam1, k / 1000, N));
-    check(Math.abs(minI - 0.0547) < 1e-3, 'E：缝宽 0.8λ 时最暗在 sinθ = 1，光强 0.055');
-    const optE = minI > 0;
+    const lam2 = 2.998e8 / 2800e6;
+    const sizeFor = (ang: number) => bisect((a) => fullAngle(a, lam2) - ang, 1, 40);
+    const high = sizeFor(0.85 * deg);
+    const wide = sizeFor(3.2 * deg);
+    // 另一套算法：小角度的式子 a = 2λ/θ
+    agree(high, (2 * lam2) / (0.85 * deg), 'p2 天线的高（和小角度的式子比）', 1e-3);
+    agree(wide, (2 * lam2) / (3.2 * deg), 'p2 天线的宽（和小角度的式子比）', 1e-3);
+    check(Math.abs(high / wide - 3.76) < 0.01, 'A：高宽之比 3.76');
+    const optA = high > wide && Math.abs(high / wide - 4) < 0.5;
+    const optB = Math.abs(fullAngle(2 * high, lam2) / (0.85 * deg) - 0.5) < 1e-3;
+    const narrower = fullAngle(wide / 2, lam2) / deg;
+    check(Math.abs(narrower - 6.4) < 0.01, 'C：宽减半，左右张 6.4°');
+    const optC = narrower < 3.2;
+    // D：只留上半截（离中点 0 到 high/2）的次波直接相加，在上下两侧各二分出光强的第一个暗处
+    const upperHalf = (s: number) =>
+      phasorIntensity(Array.from({ length: N }, (_, j): [number, number] => [1 / N, (2 * Math.PI * ((j + 0.5) / N) * (high / 2) * s) / lam2]));
+    const sEdge = lam2 / (high / 2);
+    const minNear = (s0: number) => argmax((s) => -upperHalf(s), s0 - 0.3 * sEdge, s0 + 0.3 * sEdge);
+    const up = Math.asin(minNear(sEdge)) / deg;
+    const down = Math.asin(minNear(-sEdge)) / deg;
+    check(upperHalf(Math.sin(up * deg)) < 1e-9 && upperHalf(Math.sin(down * deg)) < 1e-9, 'D：两侧都是暗处');
+    check(Math.abs(up + down) < 1e-3, 'D：波束仍朝原来的方向');
+    check(Math.abs(up - down - 1.7) < 0.01, 'D：遮住下半截，上下张 1.70°');
+    const optD = up - down < 0.85;
+    const cover = 2 * 100e3 * Math.tan((0.85 / 2) * deg);
+    check(Math.abs(cover - 1484) < 2, 'E：100 千米外罩住约 1.48 千米');
+    const optE = cover < 200;
     const p2 = chosen([optA, optB, optC, optD, optE]);
 
     // p3（mm）
@@ -64,10 +76,16 @@ export const verification: Verification = {
     const p3 = formula3;
 
     // p4
-    const formula4 = (Math.sin(Math.PI / 2) / (Math.PI / 2)) ** 2;
+    const formula4 = 100 * (1 / 2) ** 2 * (Math.sin(Math.PI / 2) / (Math.PI / 2)) ** 2;
     const a4 = 1e-4;
     const lam4 = 500e-9;
-    const p4 = agree(slitRelIntensity(a4, lam4, lam4 / (2 * a4), N), formula4, 'p4 光强之比', 1e-6);
+    const sDark = lam4 / a4;
+    const pieces = (n: number, s: number): [number, number][] =>
+      Array.from({ length: n }, (_, j) => [1 / N, (2 * Math.PI * ((j + 0.5) * a4) * s) / (N * lam4)]);
+    check(phasorIntensity(pieces(N, sDark)) < 1e-20, 'p4 全缝时那里是暗纹');
+    check(Math.abs(phasorIntensity(pieces(N, 0)) - 1) < 1e-9, 'p4 全缝时正前方是 1');
+    const p4 = agree(100 * phasorIntensity(pieces(N / 2, sDark)), formula4, 'p4 遮掉一半以后的读数', 1e-6);
+    agree(100 * 0.25 * slitRelIntensity(a4 / 2, lam4, sDark, N), formula4, 'p4 按半条缝自己的衍射算', 1e-6);
 
     return {
       p1: { type: 'number', value: p1 },

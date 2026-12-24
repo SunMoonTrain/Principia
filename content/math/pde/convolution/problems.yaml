@@ -142,40 +142,58 @@
 - id: p4
   tier: medium
   statement: |
-    设${f(x)=e^{-|x|}}$。${|x|<1}$时${g(x)=1}$，其余为$0$。
+    经济学家库兹涅茨（Simon Kuznets）从五个国家的旧数据里，看出一种二十年上下起伏一次的长波。1968 年，豪里（E. Philip Howrey）说，这长波可能是处理数据的手法自己造出来的。
 
-    记${h=g*f}$，$\hat h$是它的傅里叶变换。求$\hat h\bigl(\frac\pi2\bigr)$。（保留四位小数）
+    手法分两步。先把每一年的数换成前后共五年的平均，再拿五年后的平均减去五年前的平均。把时间看成连续的，单位是年，$f$就变成了$D$：
+
+    $$
+    F(x)=\frac15\int_{x-5/2}^{x+5/2}f(s)\dd s,\qquad D(x)=F(x+5)-F(x-5) .
+    $$
+
+    喂进去${f(x)=\cos\frac{2\pi x}T}$，它的振幅是$1$，每$T$年起伏一次。${T=20}$和${T=10}$时，$D$的振幅各是多少？依次填两个数。（保留两位小数）
   answer:
-    type: number
-    value: 32/(pi*(4+pi^2))
-  tolerance: { abs: 0.00005 }
+    type: tuple
+    value: [4*sqrt(2)/pi, 0]
+  tolerance: { abs: 0.005 }
   hints:
     - |
-      先求出$h$再做变换很麻烦。$g$、$f$满足卷积定理的条件吗？
+      第一步是和一个矩形做卷积。纯粹的余弦抹开以后还是同一个周期的余弦，只是变矮了。第二步拿两条错开的余弦相减，要看它们错开了几分之几个周期。
     - |
-      两者都绝对可积，$g$有界，所以${\hat h=\hat g\hat f}$。
-
-      由例 1，${\hat g(\xi)=\frac{2\sin\xi}\xi}$。由[傅里叶变换](lesson:math.pde.fourier-transform)一节例 1（$a=1$），${\hat f(\xi)=\frac2{1+\xi^2}}$。
-    - |
-      代入${\xi=\frac\pi2}$，
+      记${\xi=\frac{2\pi}T}$。余弦不绝对可积，卷积定理用不上，直接照定义积，
 
       $$
-      \hat g\Bigl(\frac\pi2\Bigr)=\frac4\pi,\qquad\hat f\Bigl(\frac\pi2\Bigr)=\frac2{1+\pi^2/4}=\frac8{4+\pi^2} .
+      F(x)=\frac{\sin(5\xi/2)}{5\xi/2}\cos\xi x .
       $$
 
-      所以${\hat h\bigl(\frac\pi2\bigr)=\frac{32}{\pi(4+\pi^2)}\approx0.7344}$。
+      又${\cos\xi(x+5)-\cos\xi(x-5)=-2\sin5\xi\sin\xi x}$。
+    - |
+      所以$D$的振幅是${2|\sin5\xi|\cdot\frac{|\sin(5\xi/2)|}{5\xi/2}}$。
+
+      ${T=20}$时${5\xi=\frac\pi2}$，振幅是${2\times\frac{\sin(\pi/4)}{\pi/4}=\frac{4\sqrt2}\pi\approx1.80}$。
+
+      ${T=10}$时${5\xi=\pi}$，它的正弦是零，所以振幅是$0$。
   solution: |
-    $g$、$f$都绝对可积，$g$有界。由卷积定理，${\hat h(\xi)=\hat g(\xi)\hat f(\xi)}$。
-
-    由例 1，${\hat g(\xi)=\frac{2\sin\xi}\xi}$，所以${\hat g\bigl(\frac\pi2\bigr)=\frac2{\pi/2}=\frac4\pi}$。
-
-    由[傅里叶变换](lesson:math.pde.fourier-transform)一节例 1（$a=1$），${\hat f(\xi)=\frac2{1+\xi^2}}$，所以${\hat f\bigl(\frac\pi2\bigr)=\frac8{4+\pi^2}}$。
-
-    相乘，
+    记${\xi=\frac{2\pi}T}$。先做第一步，
 
     $$
-    \hat h\Bigl(\frac\pi2\Bigr)=\frac4\pi\cdot\frac8{4+\pi^2}=\frac{32}{\pi(4+\pi^2)}\approx0.7344 .
+    F(x)=\frac{\sin\xi(x+\frac52)-\sin\xi(x-\frac52)}{5\xi}=\frac{\sin(5\xi/2)}{5\xi/2}\cos\xi x .
     $$
+
+    前面的因子，就是宽$5$、高$\frac15$的矩形的傅里叶变换。再做第二步，
+
+    $$
+    D(x)=-2\sin5\xi\cdot\frac{\sin(5\xi/2)}{5\xi/2}\,\sin\xi x .
+    $$
+
+    ${T=20}$时，两份平均错开十年，正好半个周期，一峰一谷，相减就加倍。平均只把它压矮到约$0.90$，所以振幅是${\frac{4\sqrt2}\pi\approx1.80}$，反而比原来大。
+
+    ${T=10}$时，两份平均错开整整一个周期，处处相等，相减得$0$。五年一次的起伏，在第一步就被抹平了。
+
+    周期很长的起伏也会变小，因为相隔十年的两份平均差得不多。${T=100}$时，振幅只剩约$0.62$。
+
+    杂乱无章的数据里，各种周期都有一点。照这个手法过一遍，放得最大的恰好是二十年上下的那一份。所以单凭处理以后的曲线，分不清二十年的长波是经济里的，还是手法造的。
+
+    两步合起来，其实是和一个函数做卷积。它由两个宽$5$的矩形组成，中心在$\mp5$处，左边的高$\frac15$，右边的翻到下面。
 
 - id: p5
   tier: hard

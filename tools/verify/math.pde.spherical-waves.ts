@@ -116,8 +116,9 @@ export const verification: Verification = {
       'c = 1，φ = e^{−r²}，ψ = 0：办法一在 r = 10⁻³、5×10⁻⁴ 算 w/r，两点外推到 r → 0⁺；办法二基尔霍夫公式在原点算 ∂t[t·M_φ(0, t)]，并在离原点 10⁻³ 的一般方向的点上再算一次；' +
       '办法三差分（R = 12，Δr = 10⁻³）原点外推。三者差小于 10⁻⁵，交的是办法一的值。',
     p4:
-      'c = 2，φ = 0，ψ = e^{−r²}：办法一 u(1, ½) = (1/4)∫₀²s e^{−s²}ds；办法二基尔霍夫公式 u = t·M_ψ(x, 1)，x 取 (1, 1, 1)/√3（|x| = 1，不在极轴上）；' +
-      '办法三差分（R = 12，Δr = 10⁻³）读 r = 1。三者差小于 10⁻⁵，交的是办法一的值。',
+      '办法一：由录音反推。对半径 a、内外压差 p₀，用达朗贝尔公式在 r = 1.7 处密扫 t，量出响的时长和最高值，解出和录音一致的 a（二分）、p₀（按比例），又核对波形中间是直线、最低是 −150。' +
+      '办法二：不用球对称的化简，用基尔霍夫公式 u = ∂t[t·M_φ(x, ct)]。φ 是球的示性函数，球面上落在球里的份额由球冠的面积给出，在五个时刻和办法一比。' +
+      '办法三：把球的边抹成光滑的窄坡，用差分格式解 w_tt = c²w_rr，读 r = 1.7 处的波形，避开边缘的三个时刻和办法一差小于 1%。',
   },
   compute() {
     // p1
@@ -227,25 +228,66 @@ export const verification: Verification = {
     check(Math.abs(k3off - p3) < 1e-5, `p3 离原点 10⁻³ 处 ${k3off} 和办法一 ${p3}`);
     check(Math.abs(fd3 - p3) < 1e-5, `p3 差分 ${fd3} 和办法一 ${p3}`);
 
-    // p4：c = 2，φ = 0，ψ = e^{−r²}
-    const psi4: F1 = (r) => Math.exp(-r * r);
-    const p4 = sphericalDalembert(2, zero, psi4, 1, 0.5);
-    const s = 1 / Math.sqrt(3);
-    const k4 = kirchhoff(2, zero3, phi3d, s, s, s, 0.5);
-    const fd4 = radialFD(2, zero, psi4, 12, 1e-3, 0.5)(1);
-    check(Math.abs(k4 - p4) < 1e-5, `p4 基尔霍夫 ${k4} 和办法一 ${p4}`);
-    check(Math.abs(fd4 - p4) < 1e-5, `p4 差分 ${fd4} 和办法一 ${p4}`);
+    // p4：c = 340，r = 1.7，时长 1 ms，最高 150、最低 −150
+    const c4 = 340;
+    const r0 = 1.7;
+    const ballU = (a: number, p0: number, t: number): number => sphericalDalembert(c4, (s) => (s < a ? p0 : 0), zero, r0, t);
+    const durationOf = (a: number): number => {
+      // 开始、结束各在 u 由 0 跳起、跳回 0 的地方，二分
+      const mid = r0 / c4;
+      const on = (t: number): boolean => Math.abs(ballU(a, 1, t)) > 1e-12;
+      const edge = (lo: number, hi: number, onAtHi: boolean): number => {
+        for (let k = 0; k < 60; k++) {
+          const m = (lo + hi) / 2;
+          if (on(m) === onAtHi) hi = m;
+          else lo = m;
+        }
+        return (lo + hi) / 2;
+      };
+      return edge(mid * 1.0001, 2 * mid, false) - edge(0, mid * 0.9999, true);
+    };
+    let [aLo, aHi] = [0.01, 1];
+    for (let k = 0; k < 60; k++) {
+      const m = (aLo + aHi) / 2;
+      if (durationOf(m) < 1e-3) aLo = m;
+      else aHi = m;
+    }
+    const a4 = (aLo + aHi) / 2;
+    const tOn = (r0 - a4) / c4 + 1e-12;
+    const tOff = (r0 + a4) / c4 - 1e-12;
+    const p04 = 150 / ballU(a4, 1, tOn);
+    check(Math.abs(ballU(a4, p04, tOff) + 150) < 1e-4, 'p4 最低是 −150');
+    // 基尔霍夫：以话筒为心、半径 ρ 的球面落在球里的份额 = (1 − cosθ)/2，cosθ = (ρ² + r₀² − a²)/(2ρr₀)
+    const share = (rho: number): number => Math.max(0, (1 - (rho * rho + r0 * r0 - a4 * a4) / (2 * rho * r0)) / 2);
+    const kirch = (t: number): number => {
+      const h = 1e-8;
+      return (p04 * ((t + h) * share(c4 * (t + h)) - (t - h) * share(c4 * (t - h)))) / (2 * h);
+    };
+    for (const q of [0.1, 0.3, 0.5, 0.7, 0.9]) {
+      const t = tOn + q * (tOff - tOn);
+      check(Math.abs(ballU(a4, p04, t) - 150 * (1 - 2 * q)) < 1e-4, 'p4 波形是直线');
+      check(Math.abs(kirch(t) - ballU(a4, p04, t)) < 1e-2, `p4 基尔霍夫 ${kirch(t)} 和办法一 ${ballU(a4, p04, t)}`);
+    }
+    const edgeW = 0.02;
+    const smooth: F1 = (s) => {
+      const y = (s - a4) / edgeW;
+      return y < -1 ? p04 : y > 1 ? 0 : p04 * (0.5 - 0.75 * y + 0.25 * y ** 3);
+    };
+    const fd4 = [1.6, 1.7, 1.8].map((ct) => radialFD(1, smooth, zero, 4, 1e-3, ct)(1.7));
+    [1.6, 1.7, 1.8].forEach((ct, k) => {
+      check(Math.abs(fd4[k] - ballU(a4, p04, ct / c4)) < 1.5, `p4 差分 ${fd4[k]} 和办法一 ${ballU(a4, p04, ct / c4)}`);
+    });
 
     console.log(
       `  （核对：p2 残差 A ${resA.toExponential(2)}、B ${resB.toExponential(2)}、C ${resC.toExponential(2)}、D ${resD.toExponential(2)}；` +
-        `p3 基尔霍夫 ${k3.toPrecision(10)}、偏离原点 ${k3off.toPrecision(10)}、差分 ${fd3.toPrecision(10)}；p4 基尔霍夫 ${k4.toPrecision(10)}、差分 ${fd4.toPrecision(10)}）`,
+        `p3 基尔霍夫 ${k3.toPrecision(10)}、偏离原点 ${k3off.toPrecision(10)}、差分 ${fd3.toPrecision(10)}；p4 半径 ${a4.toPrecision(8)} 米、压差 ${p04.toPrecision(8)}，差分 ${fd4.map((v) => v.toFixed(2)).join('、')}）`,
     );
 
     return {
       p1: { type: 'number', value: p1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: p3 },
-      p4: { type: 'number', value: p4 },
+      p4: { type: 'tuple', value: [100 * a4, p04] },
     };
   },
 };

@@ -5,7 +5,7 @@ title: |
 goal: |
   会用双射说明两个集合「一样多」，并证明$\Z$和$\N\times\N$都是可数集。
 prerequisites: [math.logic-sets.composition-inverse, math.logic-sets.induction]
-minutes: 37
+minutes: 38
 summary: |
   两个集合之间有双射就叫等势；$\Z$和$\N\times\N$都与$\N$等势，是可数集。
 status: reviewed
@@ -97,7 +97,7 @@ $\N$却和自己的真子集$\N^+$等势，所以不是有限集。
 
 为什么这样定义：$n\mapsto n+1$是$\N\to\N^+$的:term[双射]{id="math.logic-sets.bijective"}。所以$A$可数，就是有从$\N^+$到$A$的双射。也就是说，$A$的元素能不重复、不遗漏地排成一列$a_1,a_2,a_3,\dots$。
 
-「排成一列」只管编号，不管谁大谁小、谁快谁慢。[无穷小的比较](lesson:math.calculus.infinitesimal-orders)第 7 题问的是按快慢来排，和这里不同。
+「排成一列」只管编号，不管谁大谁小、谁快谁慢。[无穷小的比较](lesson:math.calculus.infinitesimal-orders)第 7 题里任给的那一列无穷小，也只是编了号，不要求后一个比前一个高阶。
 
 另起「至多可数」这个名，是因为有限集和可数集常要合起来说。例如可数集的:term[子集]{id="math.logic-sets.subset"}不是有限集就是可数集，见[可数集的子集与有理数集](lesson:math.logic-sets.countable-subsets)。
 

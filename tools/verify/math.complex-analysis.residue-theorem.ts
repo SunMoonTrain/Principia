@@ -30,16 +30,38 @@ function residueAt(g: (z: Complex) => Complex, a: Complex | number, r1: number, 
 export const verification: Verification = {
   lesson: 'math.complex-analysis.residue-theorem',
   notes: {
-    p1: '在 |z − 1| = 0.5、0.25 两个小圆上按定义积分（折线和外推，圆周梯形公式核对）再除以 2πi，取的就是 (z − 1)^{−1} 的系数；不用一阶极点的公式。手算核对：(1 + 2)/(1 + 3) = 3/4。',
+    p1: '拿四个符合条件的偶函数来算（都在 5 处留数为 3，极点阶数、0 处的奇点各不相同，其中一个在 0 处是本性奇点）：在以 −5、0 为圆心的两个小圆上按定义积分（折线和外推，圆周梯形公式核对）再除以 2πi，四个函数要给出同样的两个数。再用另一条路核对：偶函数绕原点转半圈不变，所以 −5 处的留数等于直接按极点公式 lim (z + 5)f(z) 从各部分读出的 −3；三处留数之和等于沿 |z| = 7 的积分除以 2πi，应是 0。',
     p2: '四个函数各在 |z| = 0.5、0.25 上积分除以 2πi 求在 0 的留数（选项 C 的另一个极点 2 在圆外），|留数| < 1e-10 的算「留数为 0」。手算核对：e^z/z² 的留数 1，sin z/z² 的 1，1/(z(z − 2)) 的 −1/2，cos z/z² 的 0。',
     p3: '直接按定义求 ∮_{|z|=2}（折线和外推、梯形公式核对），不用留数；另用留数定理核对：圆里只有 1 这个二阶极点（−3 在圆外），在 1 的留数 = (z²/(z + 3))′|_{z=1} = 7/16，积分 = 7πi/8。',
     p4: '直接按定义求 ∮_{|z−1|=1}（折线和外推、梯形公式核对）。另用 polyRoots 求 z⁴ + 1 的四个根，|z − 1| < 1 的只有 e^{±iπ/4}（离 1 约 0.765，另两个约 1.848），各点留数 1/(4a³) = −a/4，和为 −√2/4，积分 = −(√2/2)πi，和直接积出的核对。',
   },
   compute() {
     // p1
-    const f1 = (z: Complex) => z.add(2).div(z.sub(1).mul(z.add(3)));
-    const p1 = residueAt(f1, 1, 0.5, 0.25);
-    if (!p1.isClose(cx(0.75), 1e-10)) throw new Error('p1 和手算的 3/4 对不上');
+    const sq = (z: Complex) => z.mul(z);
+    const base = (z: Complex) => cx(30).div(sq(z).sub(25)); // 3/(z − 5) − 3/(z + 5)
+    const evens: ((z: Complex) => Complex)[] = [
+      base,
+      (z) => base(z).add(cx(7).div(sq(z))), // 0 处加一个二阶极点
+      (z) => base(z).add(cexp(cx(1).div(sq(z)))), // 0 处加一个本性奇点
+      (z) => base(z).mul(ccos(z)).div(Math.cos(5)).add(cx(1).div(sq(z.sub(5)))).add(cx(1).div(sq(z.add(5)))), // ±5 处改成二阶极点
+    ];
+    let p1: [number, number] | null = null;
+    for (const f of evens) {
+      const z0 = new Complex(1.3, 2.1);
+      if (!f(z0).isClose(f(z0.neg()), 1e-12)) throw new Error('p1：取的函数不是偶函数');
+      const at5 = residueAt(f, 5, 1, 0.5);
+      const atm5 = residueAt(f, -5, 1, 0.5);
+      const at0 = residueAt(f, 0, 2, 1);
+      if (!at5.isClose(cx(3), 1e-9)) throw new Error('p1：取的函数在 5 处的留数不是 3');
+      const total = onCircle(f, 0, 7).div(twoPiI);
+      if (!total.isClose(at5.add(atm5).add(at0), 1e-8) || total.abs() > 1e-8) throw new Error('p1：大圆积分和三处留数之和对不上');
+      const pair: [number, number] = [Math.round(atm5.re), Math.round(at0.re)];
+      if (!atm5.isClose(cx(pair[0]), 1e-9) || !at0.isClose(cx(pair[1]), 1e-9)) throw new Error('p1：留数不是整数');
+      if (p1 && (p1[0] !== pair[0] || p1[1] !== pair[1])) throw new Error('p1：不同的函数给出不同的答案');
+      p1 = pair;
+    }
+    // 极点公式核对第一个函数
+    if (!base(cx(-5 + 1e-7)).scale(1e-7).isClose(cx(-3), 1e-6)) throw new Error('p1 和极点公式对不上');
 
     // p2
     const opts: ((z: Complex) => Complex)[] = [
@@ -76,7 +98,7 @@ export const verification: Verification = {
     if (!p4.isClose(twoPiI.mul(sumRes), 1e-9)) throw new Error('p4 直接积分和留数定理对不上');
 
     return {
-      p1: { type: 'number', value: p1.re },
+      p1: { type: 'tuple', value: p1! },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'tuple', value: [p3.re, p3.im] },
       p4: { type: 'tuple', value: [p4.re, p4.im] },

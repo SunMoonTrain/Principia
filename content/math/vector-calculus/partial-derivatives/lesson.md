@@ -204,7 +204,7 @@ ${f_{xx}+f_{yy}=0}$说的是：在原点以外的每一点，沿$x$方向的弯�
 
 - 「$\pdv{x}{r}$和$\pdv{r}{x}$互为倒数。」用:term[极坐标]{id="math.calculus.polar-coordinates"}（polar coordinates）看，${x=r\cos\theta}$，${y=r\sin\theta}$。固定$\theta$，得${\pdv{x}{r}=\cos\theta}$。再由${r=\sqrt{x^2+y^2}}$，固定$y$，得${\pdv{r}{x}=\frac xr=\cos\theta}$。
 
-  乘积是$\cos^2\theta$，一般不是 1。两个:term[偏导数]{id="math.vector-calculus.partial-derivative"}保持不变的量不同，前一个是$\theta$，后一个是$y$。所以不能像分数一样约分（第 7 题）。
+  乘积是$\cos^2\theta$，一般不是 1。两个:term[偏导数]{id="math.vector-calculus.partial-derivative"}保持不变的量不同，前一个是$\theta$，后一个是$y$，所以不能像分数一样约分。保持不变的量一换，偏导数的值就跟着变，见第 7 题。
 - 「偏导数都存在，函数就:term[连续]{id="math.vector-calculus.continuous"}。」讲解里补上${f(0,0)=0}$的$\frac{xy}{x^2+y^2}$就是反例。
 - 「:term[混合偏导数]{id="math.vector-calculus.mixed-partial-derivative"}总是相等。」:term[施瓦茨定理]{id="math.vector-calculus.schwarz-theorem"}要它们在这一点连续。去掉这个条件，两个都存在也可能不相等，见第 6 题。
 - 「$f_{xy}$是先对$y$、再对$x$求导。」下标从左往右读，${f_{xy}=(f_x)_y}$，先对$x$。从右往左读的是分式记号$\frac{\partial^2f}{\partial y\,\partial x}$。

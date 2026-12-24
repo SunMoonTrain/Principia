@@ -3408,6 +3408,12 @@ math.analysis.completeness:
     - `nonlinear-oscillators`第 8 题（1645 年里乔利数摆）是复试会话整题重写的，没有再请别的会话试做，主会话另算过三个数。
     - `integrable-functions`、`relativistic-doppler`、`relativistic-action`讲解各改了一句，指向换掉的题的话跟着改。
     - 正确选项：数学分析 A 9、B 7、C 17、D 12、E 18，狭义相对论 A 8、B 12、C 8、D 13、E 8，振动与波 A 9、B 12、C 12、D 10、E 14，收尾配平时管。
+  - 换题第七到十一波的四组（2026-12-24，sw703、sw804、sw1005、sw1106）：力学、光学、偏微分方程、复分析，16 节 38 道，试做评「一般」的都改完复试。
+    - 逐处核对了 171 处指向换过的题的引用，五处对不上，已改：`coulomb-law`第 8 题、`countable-sets`讲解、`ray-transfer-matrices`第 8 题、`differentiability`一处、`partial-derivatives`讲解。另改了`maximum-modulus`、`fabry-perot`各一处。
+    - `diffraction-gratings`第 6 题照单子的条件（第 3 题换了就不用改）留着，单子上算「不用换」1 道。
+    - `rotation-law`第 1 题（双子座 8 号）是复试会话重写的，没有再请别的会话试做，主会话另算过。
+    - 微积分 sw702 的出题会话被安全检查叫停（`general_harms`），去掉疑似触发的题材（二战高射炮瞄准）以后另派会话接着写。
+    - 正确选项：牛顿力学 A 17、B 26、C 20、D 21、E 21，光学 A 16、B 11、C 11、D 12、E 9，复分析 A 10、B 13、C 11、D 12、E 5，收尾配平时管。
 - 批次 31、32（2026-12-23 你定的范围，两批同时写）：
   - 批次 31：量子力学剩下的 27 节、热学剩下的 3 节；批次 32：微分几何剩下的 15 节、广义相对论剩下的 18 节。四份决定稿在 `docs/decisions/batch-31-*.md`、`batch-32-*.md`，各由没参与起草的会话核过一遍，共改了 74 处；你当天都照推荐批了。
   - 新建八节（写成 `written` 以后撤不回），全站 726 节：量子力学 `composite-systems`「两个系统合起来」、`bloch-electrons`「能带中的电子与有效质量」、`spin-orbit-coupling`「自旋-轨道耦合」，热学 `white-dwarfs`「白矮星与钱德拉塞卡极限」，微分几何 `tensor-covariant-derivative`「张量的协变导数」、`integration-on-manifolds`「定向与流形上的积分」，广义相对论 `gravitational-wave-sources`「引力波的产生与双星并合」、`gravitational-lensing`「引力透镜」。批次 31 变成 34 节、8 波，批次 32 变成 37 节、14 波。

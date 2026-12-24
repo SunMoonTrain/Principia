@@ -361,7 +361,7 @@
 
       例 2 算过${g'(0)=0}$。可见导函数可以处处存在，却不连续。
 
-      （2）不会。可以证明，导函数能取到任意两个函数值之间的每一个值。这叫作达布定理（Darboux's theorem），完整的证明见[中值定理的证明](lesson:math.analysis.mean-value-proofs)第 5 题。
+      （2）不会。可以证明，导函数能取到任意两个函数值之间的每一个值。这叫作达布定理（Darboux's theorem），用最小值的完整证明见[极值与费马定理](lesson:math.calculus.local-extrema)第 5 题。[中值定理的证明](lesson:math.analysis.mean-value-proofs)第 5 题换了一条路，用弦来证。
 
       关键的一步是这样：设$F$处处可导，${p<q}$，${F'(p)<c<F'(q)}$。令${G(x)=F(x)-cx}$，则${G'(p)<0<G'(q)}$。$G$可导，所以连续。由[最值定理](lesson:math.calculus.closed-interval-properties#thm-extreme-value)（extreme value theorem），它在$[p,q]$上取得到最小值。
 

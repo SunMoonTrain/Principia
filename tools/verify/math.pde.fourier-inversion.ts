@@ -70,10 +70,6 @@ function symmetricLimitAt0(F: CFun): { limit: C; atR: number[] } {
 
 const real = (f: (x: number) => number): CFun => (x) => [f(x), 0];
 const dist = (a: C, b: C): number => Math.hypot(a[0] - b[0], a[1] - b[1]);
-const cdiv = (a: C, b: C): C => {
-  const d = b[0] * b[0] + b[1] * b[1];
-  return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d];
-};
 
 // 检验用的频率：[−12, 12] 上 41 个点，避开整齐的数。
 const XIS = Array.from({ length: 41 }, (_, k) => -12 + 0.6 * k + 0.017);
@@ -91,8 +87,10 @@ export const verification: Verification = {
   lesson: 'math.pde.fourier-inversion',
   notes: {
     p1:
-      'f = 3e^{−2x}（x>0）、e^{x}（x≤0）。先按定义数值积分出 f̂（[−45, 45]，0 处分段），和审查自己积出的 3/(2+iξ) + 1/(1−iξ) 在 41 个 ξ 上核对（差 < 1e−12）；' +
-      '再对这个 f̂ 在 [−R, R] 上数值积分，R = 50、100、…、800 用 Richardson 外推 R→∞（虚部是奇函数，对称积分为 0）。得 2 =（3+1）/2，不是 f(0) = 1。',
+      '题面的五个读数（x = 3 缺）由「给出的值是左右两边的平均」列出五个方程，五个未知数，高斯消元求出各级的高，取整得五位数。' +
+      '另一条路：不用「平均」。反演积分对各级的高是线性的，' +
+      '先对每一级单独的矩形，数值积分 (1/π)∫₀^R [sin ξ(k−x) − sin ξ(k−1−x)]/ξ dξ（R = 20π·2^k，Richardson 外推），得 6×5 的响应；' +
+      '再穷举 10⁵ 个五位数，读数全对得上的只有一个。又核对 x = 3 处是 2.5，六个数正负相间加起来是 0。',
     p2:
       'A：f = e^{−(x−1)²} 按定义数值积分，|f̂(ξ)| 在 [−12, 12] 的 41 个点和 ξ = 0 上比，ξ≠0 处都严格小于 |f̂(0)| = √π（f ≥ 0 时 |f̂(ξ)| ≤ ∫f = f̂(0)），真。' +
       'B：f = e^{−x²}cos 5x，数值积分得 f̂(0) ≈ 0.0034 < f̂(5) ≈ 0.886，假。' +
@@ -109,18 +107,42 @@ export const verification: Verification = {
   },
   compute() {
     // p1
-    const f1 = real((x) => (x > 0 ? 3 * Math.exp(-2 * x) : Math.exp(x)));
-    const F1: CFun = (xi) => {
-      const a = cdiv([3, 0], [2, xi]);
-      const b = cdiv([1, 0], [1, -xi]);
-      return [a[0] + b[0], a[1] + b[1]];
-    };
-    const gap1 = closedFormGap(f1, -45, 45, [0], F1);
-    if (gap1 > 1e-12) throw new Error(`p1 闭式和数值变换差 ${gap1}`);
-    const s1 = symmetricLimitAt0(F1);
-    if (Math.abs(s1.limit[1]) > 1e-12) throw new Error('p1 虚部不为 0');
-    checks.p1_gap = gap1;
-    checks.p1_atR = s1.atR.map((v) => v.toFixed(6)).join(', ');
+    const seen: [number, number][] = [[0, 1.5], [1, 2], [2, 2.5], [4, 3], [5, 2.5]]; // [x, 给出的值]
+    // 办法一：x 处的值是第 x 级和第 x+1 级的平均（第 0 级、第 6 级是零），五元一次方程组
+    const M1 = seen.map(([x, v]) => [...Array.from({ length: 5 }, (_, j) => (j + 1 === x || j === x ? 0.5 : 0)), v]);
+    for (let i = 0; i < 5; i++) {
+      let piv = i;
+      for (let r = i + 1; r < 5; r++) if (Math.abs(M1[r][i]) > Math.abs(M1[piv][i])) piv = r;
+      [M1[i], M1[piv]] = [M1[piv], M1[i]];
+      if (Math.abs(M1[i][i]) < 1e-12) throw new Error('p1 方程组解不唯一');
+      for (let r = 0; r < 5; r++) {
+        if (r === i) continue;
+        const k = M1[r][i] / M1[i][i];
+        for (let c = i; c <= 5; c++) M1[r][c] -= k * M1[i][c];
+      }
+    }
+    const digits = M1.map((row, i) => row[5] / row[i]);
+    const p1 = digits.reduce((acc, d) => acc * 10 + Math.round(d), 0);
+    if (digits.some((d) => Math.abs(d - Math.round(d)) > 1e-12)) throw new Error('p1 解出的不是整数');
+    // 办法二：每一级单独的矩形在六个点上的反演积分（x 是整数，沿 R = 2πn 取值，误差是 1/R 的光滑函数，可以外推）
+    const sinOver = (m: number, xi: number): number => (xi === 0 ? m : Math.sin(m * xi) / xi);
+    const response = Array.from({ length: 6 }, (_, x) =>
+      Array.from({ length: 5 }, (_, j) =>
+        richardson((R) => gaussLegendre((xi) => sinOver(j + 1 - x, xi) - sinOver(j - x, xi), panels(0, R, 0.5), RULE) / Math.PI, 20 * Math.PI, 5),
+      ),
+    );
+    const at = (x: number, ds: number[]): number => ds.reduce((acc, d, j) => acc + d * response[x][j], 0);
+    const fits: number[] = [];
+    for (let n = 0; n < 100000; n++) {
+      const ds = [1e4, 1e3, 100, 10, 1].map((q) => Math.floor(n / q) % 10);
+      if (seen.every(([x, v]) => Math.abs(at(x, ds) - v) < 1e-6)) fits.push(n);
+    }
+    if (fits.length !== 1 || fits[0] !== p1) throw new Error(`p1 穷举得 ${fits.join(', ')}，方程组得 ${p1}`);
+    const six = [0, 1, 2, 3, 4, 5].map((x) => at(x, digits));
+    if (Math.abs(six[3] - 2.5) > 1e-6) throw new Error(`p1 x = 3 处是 ${six[3]}`);
+    if (Math.abs(six.reduce((acc, v, x) => acc + (x % 2 ? -v : v), 0)) > 1e-6) throw new Error('p1 正负相间的和不是 0');
+    checks.p1_values = six.map((v) => v.toFixed(9)).join(', ');
+    checks.p1_fits = fits.join(', ');
 
     // p2
     const XI_FINE = [...XIS, -0.3, -0.1, -0.01, 0.01, 0.1, 0.3];
@@ -215,7 +237,7 @@ export const verification: Verification = {
     checks.p4_gap = gap4;
 
     return {
-      p1: { type: 'number', value: s1.limit[0] },
+      p1: { type: 'number', value: p1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: r3[0] },
       p4: { type: 'number', value: r4[0] },

@@ -184,7 +184,7 @@ $$
 \frac{0.025\,\mathrm{nm}}{29.8}\approx8.4\times10^{-4}\,\mathrm{nm} .
 $$
 
-和波长相比，${\frac\lambda{\Delta\lambda}\approx6\times10^5}$。[衍射光栅](lesson:physics.optics.diffraction-gratings)第 4 题里有一块宽$5\,\mathrm{cm}$的:term[光栅]{id="physics.optics.diffraction-grating"}，它在第一级的这个数，只有这里的十分之一。
+和波长相比，${\frac\lambda{\Delta\lambda}\approx6\times10^5}$。[衍射光栅](lesson:physics.optics.diffraction-gratings)第 4 题里每毫米$1200$条线的那块:term[光栅]{id="physics.optics.diffraction-grating"}，它在第一级的这个数，只有这里的十分之一。
 
 代价是自由光谱范围只有$0.025\,\mathrm{nm}$。测量前要先用光栅或棱镜，把光大致分开。
 

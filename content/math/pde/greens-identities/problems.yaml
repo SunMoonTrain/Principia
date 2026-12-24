@@ -1,32 +1,45 @@
 - id: p1
   tier: easy
   statement: |
-    $V$是球${|\vb r|<3}$，这里${\vb r=(x,y,z)}$。设${u=x^2+yz}$。求球面上的点$(1,2,2)$处的:term[法向导数]{id="math.pde.normal-derivative"}$\pdv un$。（保留三位小数）
+    一只箱子封死了，里面塞满保温棉，某处藏着一盏很小的灯，一直亮着。各处的温度$u$早就不再变化。取适当的单位，箱子里${-\Delta u=f}$，$f$只在灯占的一小块地方不为零。
+
+    不许拆箱，只能在表面$S$上量$u$和:term[法向导数]{id="math.pde.normal-derivative"}$\pdv un$。原点取在箱子正中，表面上的点记作$(x,y,z)$，$\vb n$的$x$分量记作$n_x$。量完各处，加起来得到
+
+    $$
+    \oint_S\pdv un\,\dd a=-20,\qquad\oint_Sx\pdv un\,\dd a=-14,\qquad\oint_Su\,n_x\,\dd a=16 .
+    $$
+
+    灯的$x$坐标是多少？
   answer:
     type: number
-    value: 10/3
-  tolerance: { abs: 0.0005 }
+    value: 3/2
   hints:
     - |
-      ${\pdv un=\nabla u\cdot\vb n}$：先求这一点的$\nabla u$和单位外法向$\vb n$，再求点积（dot product）。
+      ${v=1}$和${v=x}$都是调和函数。把它们放进:term[格林第二恒等式]{id="math.pde.greens-identities"}（Green's second identity），左边各剩下什么？
     - |
-      ${\nabla u=(2x,z,y)}$。球面${|\vb r|=3}$上，${\vb n=\frac{\vb r}3}$。
-    - |
-      在$(1,2,2)$处，${\nabla u=(2,2,2)}$，${\vb n=\frac13(1,2,2)}$。所以
+      ${v=x}$时，${\pdv vn=\nabla x\cdot\vb n=n_x}$。由定理 2，
 
       $$
-      \pdv un=\frac{2+4+4}3=\frac{10}3\approx3.333 .
+      \iiint_Vx\Delta u\,\dd V=\oint_S\Bigl(x\pdv un-u\,n_x\Bigr)\dd a .
       $$
+
+      灯很小，$f$只在它那里不为零。把$f$的总量记作$P$，左边就是$P$乘灯的$x$坐标，再变号。
+    - |
+      取${v=1}$，得${-P=-20}$，${P=20}$。灯的$x$坐标记作$x_0$，取${v=x}$，得${-x_0P=-14-16=-30}$。所以${x_0=\frac{30}{20}=\frac32}$。
   solution: |
-    ${\nabla u=(2x,z,y)}$，在$(1,2,2)$处是$(2,2,2)$。
-
-    球面${|\vb r|=3}$上，单位外法向是$\frac{\vb r}3$，在这一点是$\frac13(1,2,2)$。所以
+    记灯的$x$坐标是$x_0$。再记${P=\iiint_Vf\,\dd V}$，这是灯每秒发热的总量。对$u$和调和的$v$用定理 2，左边只剩$v\Delta u$，
 
     $$
-    \pdv un=\nabla u\cdot\vb n=\frac{2+4+4}3=\frac{10}3\approx3.333 .
+    -\iiint_Vvf\,\dd V=\oint_S\Bigl(v\pdv un-u\pdv vn\Bigr)\dd a .
     $$
 
-    它是正的：从球里往外走，穿过这一点时，$u$在变大。
+    取${v=1}$，得${-P=-20}$，所以${P=20}$。
+
+    取${v=x}$，这时${\pdv vn=n_x}$。灯很小，左边是$-x_0P$。右边是${-14-16=-30}$。所以${x_0=\frac{30}{20}=\frac32}$。
+
+    容易想到的办法，是看热从表面的哪里流出来，按流出的多少求平均位置，得${\frac{-14}{-20}=0.7}$。这不对。离灯近的那一头表面也更热，这份线索漏掉了，它就在$\oint_Su\,n_x\,\dd a$里。两份合起来才是灯的位置。
+
+    再取${v=y}$、${v=z}$，另外两个坐标也有了。箱子是什么形状，表面怎样散热，都不用知道。
 
 - id: p2
   tier: easy
@@ -92,41 +105,64 @@
 - id: p3
   tier: medium
   statement: |
-    $V$是长方体
+    1906 年，斯特拉特（Robert John Strutt）量了许多岩石里的镭。镭一直在发热。他想知道，要是整个地球都像这些岩石，会怎么样。
 
-    $$
-    0<x<1,\qquad0<y<2,\qquad0<z<3 .
-    $$
+    用今天的数来算，都取整了。岩石每立方米每秒发热$2.5\times10^{-6}\,\mathrm J$，:term[热导率]{id="math.pde.thermal-conductivity"}（thermal conductivity）是$2.5\,\mathrm{W/(m\cdot K)}$。从地面往下，每深$1\,\mathrm{km}$，温度升高$25$度。
 
-    $u$的二阶偏导数在$V$连同边界上连续，里面${-\Delta u=xy}$。顶面${z=3}$上${\pdv un=c}$，$c$是常数。其余五个面上${\pdv un=0}$。$c$只能是多少？
+    把地球看成半径$6371\,\mathrm{km}$的球，设各处的温度已经不再变化。
+
+    （1）要是整个地球都这样发热，每秒发出的热，是每秒从地面流走的多少倍？
+
+    （2）要让两边相等，只好让发热的岩石全在最外面的一层里，更深的地方完全不发热。这一层厚多少千米？
+
+    依次填两个数，都保留两位有效数字。
   answer:
-    type: number
-    value: -3/2
+    type: tuple
+    value: [2.5e-6*6371000/(3*2.5*0.025), 6371*(1-(1-3*25/6371)^(1/3))]
+  tolerance: { rel: 1.0e-2 }
   hints:
     - |
-      用相容条件${\oint_{\partial V}h\,\dd a=-\iiint_Vf\,\dd V}$。这里${f=xy}$，$h$只在顶面不为零。
+      相容条件说的就是这笔账：里面发出的，要等于表面流走的。往下走温度升高，那么地面上的$\pdv un$是正的还是负的？
     - |
-      顶面的面积是$2$，所以左边是$2c$。右边的三重积分（triple integral）可以拆开：
+      地面上${\pdv un=-0.025\,\mathrm{K/m}}$。每平方米每秒流走的热是
 
       $$
-      \iiint_Vxy\,\dd V=\int_0^1x\,\dd x\int_0^2y\,\dd y\int_0^3\dd z .
+      -\kappa\pdv un=2.5\times0.025=0.0625\,\mathrm J .
       $$
+
+      地球的半径记作$R$，每立方米每秒发的热记作$q$。整个球每秒发热$\frac43\pi R^3q$，表面的面积是$4\pi R^2$。
     - |
-      三重积分是${\frac12\times2\times3=3}$。所以${2c=-3}$，${c=-\frac32}$。
+      （1）摊到每平方米地面上，整个球每秒发热${\frac{qR}3=\frac{2.5\times10^{-6}\times6.371\times10^6}3\approx5.31\,\mathrm J}$，是$0.0625\,\mathrm J$的约$85$倍。
+
+      （2）层比地球薄得多，先当成平的。每平方米地面下，厚$H$的一层每秒发热$qH$。所以${H\approx\frac{0.0625}{2.5\times10^{-6}}=2.5\times10^4\,\mathrm m}$，约$25\,\mathrm{km}$。照球壳的体积细算是$25.1\,\mathrm{km}$，两位有效数字还是$25$。
   solution: |
-    由相容条件，${\oint_{\partial V}h\,\dd a=-\iiint_Vxy\,\dd V}$。
-
-    先看左边。$h$只在顶面上不为零，顶面的面积是${1\times2=2}$，所以左边是$2c$。
-
-    再看右边，
+    里面每立方米每秒发热$q$，方程是${-\Delta u=\frac q\kappa}$。由定理 4 的相容条件，两边乘上$\kappa$，
 
     $$
-    \iiint_Vxy\,\dd V=\int_0^1x\,\dd x\int_0^2y\,\dd y\int_0^3\dd z=\frac12\times2\times3=3 .
+    -\oint_{\partial V}\kappa\pdv un\,\dd a=\iiint_Vq\,\dd V .
     $$
 
-    所以${2c=-3}$，${c=-\frac32}$。
+    左边是每秒从地面流走的热，右边是里面每秒发出的热。往下走温度升高，往外走就降低，所以地面上${\pdv un=-0.025\,\mathrm{K/m}}$。每平方米地面每秒流走${2.5\times0.025=0.0625\,\mathrm J}$。
 
-    把$u$看成温度，${f=xy}$就是热源，里面在发热。五个面绝热，热量只能从顶面流走。所以在顶面上，$u$往外变小，$c$是负的。
+    （1）记地球的半径是$R$。整个地球都发热时，摊到每平方米地面上，每秒是
+
+    $$
+    \frac{\frac43\pi R^3q}{4\pi R^2}=\frac{qR}3\approx5.31\,\mathrm J ,
+    $$
+
+    是流走的约$85$倍。相容条件差得这么远，温度不可能不变。
+
+    （2）发热的只有外面厚$H$的一层，体积是${\frac43\pi\bigl[R^3-(R-H)^3\bigr]}$。让它的发热等于流走的，
+
+    $$
+    R^3-(R-H)^3=3R^2\cdot\frac{0.0625}q ,
+    $$
+
+    解得${H\approx25.1\,\mathrm{km}}$，两位有效数字是$25$。
+
+    只量地面的岩石和矿井里的温度，就知道脚下的石头不能一直这样到底。斯特拉特照当时的数，得到约 45 英里，合七十多千米，同样只是薄薄一层。
+
+    这是粗算。地球其实还在变凉，流走的热里有一部分是早先存下的。
 
 - id: p4
   tier: medium

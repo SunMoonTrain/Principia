@@ -112,7 +112,10 @@ export const gaps: Record<string, number> = {};
 export const verification: Verification = {
   lesson: 'math.pde.fourier-transform',
   notes: {
-    p1: '矩形 f = 1（|x|<3）按定义在 [−3, 3] 上数值积分 ∫ e^{−iξx} dx，ξ = π/6；虚部算出 0，取实部（与 2sin(3ξ)/ξ = 12/π 对照）。',
+    p1:
+      '角度以角分为单位，ξ 取 2π·2750/2.4 除以 3437.75。变换都按定义数值积分，不用现成的公式：' +
+      '（1）固定 ξ，从小往大扫矩形的宽 a，找 |f̂| 头一次到 0 的 a（二分）；（2）固定 ξ，两团各取矩形、三角形、左右不对称的三种 g，从团宽起往大扫中心间隔 d，找 |f̂| 的头一个零点。' +
+      '再反过来固定 a、d，从 B = 0 往大扫基线，核对头一个零点在 2750 米，并看 5400 米处带子和两团的读数。',
     p2:
       '在 3 个检验函数 e^{−(x−0.5)²}(1+x)、(1+x)·max(0,1−|x−0.3|)、e^{−|x|}(2+sin x)（都不对称、连续、分段光滑，导数也绝对可积）和 ξ ∈ [−5, 5] 的 27 个点上，' +
       '把选项左边的变换按定义数值积分，和右边的式子比：B 差 < 1e−9；C 与 f̂(ξ+3) 差到 O(1)（与 f̂(ξ−3) 一致）；D 与 −iξf̂ 差到 O(1)（与 +iξf̂ 一致）；E 与 2f̂(2ξ) 差到 O(1)（与 ½f̂(ξ/2) 一致）。' +
@@ -122,9 +125,55 @@ export const verification: Verification = {
   },
   compute() {
     // p1
-    const r1 = transform(real((x) => (Math.abs(x) < 3 ? 1 : 0)), Math.PI / 6, -3, 3);
-    if (Math.abs(r1[1]) > 1e-12) throw new Error('p1 虚部不为 0');
-    if (Math.abs(r1[0] - 12 / Math.PI) > 1e-12) throw new Error('p1 与 12/π 不符');
+    const xiAt = (B: number): number => (2 * Math.PI * B) / 2.4 / 3437.75; // 每角分
+    const xi1 = xiAt(2750);
+    /** g 的头一个变号点：从 lo 起每步 step 扫，再二分。 */
+    const firstRoot = (g: (s: number) => number, lo: number, step: number, hi: number): number => {
+      let a = lo;
+      let ga = g(a);
+      for (let b = lo + step; b <= hi; b += step) {
+        const gb = g(b);
+        if (ga * gb <= 0) {
+          let [l, r] = [a, b];
+          for (let k = 0; k < 60; k++) {
+            const m = (l + r) / 2;
+            if (g(m) * ga > 0) l = m;
+            else r = m;
+          }
+          return (l + r) / 2;
+        }
+        a = b;
+        ga = gb;
+      }
+      throw new Error('p1 没有扫到零点');
+    };
+    const strip = (a: number, xi: number): number => transform(real(() => 1), xi, -a / 2, a / 2)[0] / a;
+    const width = firstRoot((a) => strip(a, xi1), 0.05, 0.05, 6);
+    // 一团的分布：宽 w、放在中间；第三种左右不对称
+    const blobs: { w: number; g: (x: number) => number }[] = [
+      { w: 0.8, g: () => 1 },
+      { w: 1.2, g: (x) => 1 - Math.abs(x) / 0.6 },
+      { w: 1.0, g: (x) => (0.5 + x) * (0.5 - x) * (1 + 1.5 * x) },
+    ];
+    /** 两团的变换除掉一团的变换（平移的那两个因子之和），取实部；都按定义积分。 */
+    const pair = (b: { w: number; g: (x: number) => number }, d: number, xi: number): { ratio: number; mod: number } => {
+      const one = transform(real(b.g), xi, -b.w / 2, b.w / 2, [0]);
+      const L = transform(real((x) => b.g(x + d / 2)), xi, -d / 2 - b.w / 2, -d / 2 + b.w / 2, [-d / 2]);
+      const R = transform(real((x) => b.g(x - d / 2)), xi, d / 2 - b.w / 2, d / 2 + b.w / 2, [d / 2]);
+      const sum: C = [L[0] + R[0], L[1] + R[1]];
+      const m2 = one[0] ** 2 + one[1] ** 2;
+      if (m2 < 1e-6) throw new Error('p1 一团自己的变换为 0');
+      return { ratio: (sum[0] * one[0] + sum[1] * one[1]) / m2, mod: Math.hypot(...sum) };
+    };
+    const gapsD = blobs.map((b) => firstRoot((d) => pair(b, d, xi1).ratio, b.w, 0.05, 6));
+    for (const [k, d] of gapsD.entries()) {
+      if (Math.abs(d - gapsD[0]) > 1e-9) throw new Error('p1 间隔和团的形状有关');
+      if (pair(blobs[k], d, xi1).mod > 1e-9) throw new Error('p1 两团的 |f̂| 不为 0');
+      const B0 = firstRoot((B) => pair(blobs[k], d, xiAt(B)).ratio, 10, 50, 5000);
+      if (Math.abs(B0 - 2750) > 1e-6) throw new Error(`p1 两团的头一个零点在 ${B0} 米`);
+    }
+    if (Math.abs(firstRoot((B) => strip(width, xiAt(B)), 10, 50, 5000) - 2750) > 1e-6) throw new Error('p1 带子的头一个零点不在 2750 米');
+    if (Math.abs(strip(width, xiAt(5400))) > 0.03 || pair(blobs[0], gapsD[0], xiAt(5400)).ratio > -1.99) throw new Error('p1 5400 米处');
 
     // p2
     const A1 = maxGap(ODD, (t, xi) => fhat(t, -xi), (t, xi) => {
@@ -171,7 +220,7 @@ export const verification: Verification = {
     if (Math.abs(r4[0] - 4 / Math.PI ** 2) > 1e-12) throw new Error('p4 与 4/π² 不符');
 
     return {
-      p1: { type: 'number', value: r1[0] },
+      p1: { type: 'tuple', value: [width, gapsD[0]] },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: r3[0] },
       p4: { type: 'number', value: r4[0] },

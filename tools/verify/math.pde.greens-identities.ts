@@ -167,8 +167,9 @@ export const verification: Verification = {
   lesson: 'math.pde.greens-identities',
   notes: {
     p1:
-      '外法向取 |r|² − 9 的梯度方向（归一化），即 (1, 2, 2)/3；∇u 用四阶中心差分，点乘得法向导数。' +
-      '另从球里面沿外法向用单侧差分 [3u(P) − 4u(P − hn) + u(P − 2hn)]/(2h) 核对。',
+      '办法一：在 {1, x} 上写出第二恒等式，由三个量解出灯的 x 坐标。' +
+      '办法二：真造一个例子。球 |r| < a 的表面按 ∂u/∂n = −βu 散热，点源强 20 放在 (1.5, 0.4, −0.3)，用球谐展开写出 u，在球面上数值积分三个量；取 βa = 7/8 时正好是题面的 −20、−14、16，说明数据取得到。' +
+      '再换 a、β、灯的位置各三组，由数值积分反推的位置都对。',
     p2:
       'A：反例 u = x，单位球里 Δu = 0，(1, 0, 0) 处法向导数是 1，错。' +
       'B：四块区域（半径 1.3、球心不在原点的球，长方体，球壳 1 < r < 2，分开的两个球）上各取 −Δu = 1 的函数' +
@@ -178,10 +179,8 @@ export const verification: Verification = {
       '另取不调和的 u = x² 在椭圆上得非零值，说明检验有分辨力；对。' +
       'E：反例 u = 1，单位球里 Δu = 0，∮u∂u/∂n = 0，u 不恒为 0，错。',
     p3:
-      '通量的总和：c·(顶面面积) = ∭Δu = −∭xy，体积分、面积都数值算，解出 c。' +
-      '再造一个满足全部条件的 u 核对取得到：u = c z²/6 + v(x, y)，v 是 −v_xx − v_yy = xy − 1/2、四边法向导数为 0 的余弦级数' +
-      '（x、y 的偶延拓的余弦级数相乘，每一项除以特征值），在 8 个内点核对 −Δu = xy（截断的级数误差小于 2×10⁻³），六个面上核对法向导数。' +
-      '另用有限体积法（8×16×24 个格子）把方程连同边界条件离散成线性方程组，共轭梯度法只在 c = 算出的值时能把残差降到 0，c 偏 0.1 时残差留下非零的常数。',
+      '（1）按球壳数值积分整个球的发热，除以表面流走的热（球面数值积分）。' +
+      '（2）二分厚度 H，使外层的发热等于流走的；再解径向方程核对：u′(r) 由里往外数值积分，地面处的 −κu′ 等于 0.0625，地面往下每千米正好升 25 度，层以下 u′ = 0。平的近似给 25.0 千米。',
     p4:
       'u 调和、球面上等于 x²：u = 1/3 + x² − r²/3（差分核对 Δu = 0、球面上等于 x²；另用三维泊松积分在三个内点核对），' +
       '直接求 ∮(x² − y²)∂u/∂n。再和第二恒等式给的 ∮x²·∂(x² − y²)/∂n = 2(4π/5 − 4π/15) 核对，题面给的两个积分也数值核对。',
@@ -190,18 +189,45 @@ export const verification: Verification = {
     const rand = seededRandom(20261125);
 
     // ---------------- p1 ----------------
-    const u1: F3 = ([x, y, z]) => x * x + y * z;
-    const P: V3 = [1, 2, 2];
-    check(Math.abs(Math.hypot(...P) - 3) < 1e-12, 'p1 点在球面上');
-    const gN = grad3(([x, y, z]) => x * x + y * y + z * z - 9, P);
-    const lN = Math.hypot(...gN);
-    const n1: V3 = [gN[0] / lN, gN[1] / lN, gN[2] / lN];
-    check(dot3(n1, P) > 0, 'p1 法向朝外');
-    const p1 = dot3(grad3(u1, P), n1);
-    const inside = (d: number): number => u1([P[0] - d * n1[0], P[1] - d * n1[1], P[2] - d * n1[2]]);
-    const h1 = 1e-3;
-    const oneSided = (3 * inside(0) - 4 * inside(h1) + inside(2 * h1)) / (2 * h1);
-    check(Math.abs(oneSided - p1) < 1e-9, `p1 单侧差分 ${oneSided}、梯度点乘 ${p1}`);
+    const locate = (I0: number, Ix: number, Jx: number): number => (Ix - Jx) / I0; // −P = I0，−x₀P = Ix − Jx
+    const p1 = locate(-20, -14, 16);
+    /** 球里点源、表面 ∂u/∂n = −βu：u = P[1/(4π|r − s|) + Σ c_l r^l P_l(cosγ)]，逐阶解 c_l，再在球面上积三个量。 */
+    const lampData = (a: number, beta: number, s: V3, P: number): V3 => {
+      const d = Math.hypot(...s);
+      const LMAX = 80;
+      const pts = sphere([0, 0, 0], a);
+      let I0 = 0;
+      let Ix = 0;
+      let Jx = 0;
+      for (const q of pts) {
+        const cg = dot3(q.p, s) / (a * d);
+        let [pm, pl] = [0, 1]; // P_{l−1}、P_l
+        let u = 0;
+        let un = 0;
+        for (let l = 0; l <= LMAX; l++) {
+          // 源的第 l 阶在 r 处是 d^l/(4π r^{l+1})
+          const src = d ** l / (4 * Math.PI * a ** (l + 1));
+          const dsrc = (-(l + 1) * src) / a;
+          const reg = -(dsrc + beta * src) / (l / a + beta); // c_l a^l
+          u += P * (src + reg) * pl;
+          un += P * (dsrc + (l / a) * reg) * pl;
+          [pm, pl] = [pl, ((2 * l + 1) * cg * pl - l * pm) / (l + 1)];
+        }
+        I0 += q.w * un;
+        Ix += q.w * q.p[0] * un;
+        Jx += q.w * u * q.n[0];
+      }
+      return [I0, Ix, Jx];
+    };
+    const ex1 = lampData(4, 7 / 32, [1.5, 0.4, -0.3], 20);
+    check(Math.abs(ex1[0] + 20) < 1e-8 && Math.abs(ex1[1] + 14) < 1e-8 && Math.abs(ex1[2] - 16) < 1e-8, `p1 造的例子 ${ex1.join('、')}`);
+    for (const [a, beta, s, P] of [
+      [3, 0.2, [1.1, -0.7, 0.2], 5],
+      [5, 2, [-2.3, 0.6, 1.4], 12],
+      [2, 0.05, [0.4, 0.3, -0.9], 1],
+    ] as [number, number, V3, number][]) {
+      check(Math.abs(locate(...lampData(a, beta, s, P)) - s[0]) < 1e-6, 'p1 别的球、别的灯');
+    }
 
     // ---------------- p2 ----------------
     // 随机的调和多项式（次数不超过 3）
@@ -312,137 +338,32 @@ export const verification: Verification = {
     });
 
     // ---------------- p3 ----------------
-    const dims: V3 = [1, 2, 3];
-    const volXY = quad((x) => quad((y) => quad(() => x * y, 0, dims[2]), 0, dims[1]), 0, dims[0]);
-    const top = box(dims)[5]; // z = 3 那一面
-    check(top.every((s) => s.p[2] === 3 && s.n[2] === 1), 'p3 顶面取对了');
-    const areaTop = surfaceIntegral(top, () => 1);
-    const p3 = -volXY / areaTop;
-
-    // 满足全部条件的例子：u = c z²/6 + v(x, y)
-    const M = 60;
-    const coefX = (m: number): number => (m === 0 ? 1 / 2 : m % 2 === 1 ? -4 / (m * m * Math.PI * Math.PI) : 0); // x = Σ coefX cos(mπx)
-    const coefY = (n: number): number => (n === 0 ? 1 : n % 2 === 1 ? -8 / (n * n * Math.PI * Math.PI) : 0); // y = Σ coefY cos(nπy/2)
-    // 先核对两个余弦级数
-    for (const x of [0.13, 0.5, 0.82]) {
-      let s = 0;
-      for (let m = 0; m < 4000; m++) s += coefX(m) * Math.cos(m * Math.PI * x);
-      check(Math.abs(s - x) < 1e-3, `p3 x 的余弦级数 ${s}`);
+    const RE = 6.371e6;
+    const qRock = 2.5e-6;
+    const kRock = 2.5;
+    const grad = 25 / 1000;
+    const heatFrom = (r0: number): number => quad((r) => 4 * Math.PI * r * r * qRock, r0, RE, 20);
+    const lost = surfaceIntegral(sphere([0, 0, 0], RE), () => kRock * grad);
+    const ratio3 = heatFrom(0) / lost;
+    let [hLo, hHi] = [0, RE];
+    for (let k = 0; k < 200; k++) {
+      const m = (hLo + hHi) / 2;
+      if (heatFrom(RE - m) < lost) hLo = m;
+      else hHi = m;
     }
-    for (const y of [0.3, 1.1, 1.9]) {
-      let s = 0;
-      for (let n = 0; n < 4000; n++) s += coefY(n) * Math.cos((n * Math.PI * y) / 2);
-      check(Math.abs(s - y) < 1e-3, `p3 y 的余弦级数 ${s}`);
+    const H3 = (hLo + hHi) / 2;
+    // 径向方程 −(1/r²)(r²u′)′ = q/κ，从球心往外用四阶龙格-库塔积 y = r²u′
+    let y3 = 0;
+    const N3 = 20000;
+    const r3 = RE - H3;
+    const dr3 = H3 / N3;
+    const rhs = (r: number): number => (-r * r * qRock) / kRock;
+    for (let i = 0; i < N3; i++) {
+      const r = r3 + i * dr3;
+      y3 += (dr3 * (rhs(r) + 4 * rhs(r + dr3 / 2) + rhs(r + dr3))) / 6;
     }
-    // −Δv 逐项是 coefX·coefY·cos·cos（去掉常数项），和 xy − 1/2 比；u 的法向导数逐项是正弦，在边上恰为 0
-    let worst3 = 0;
-    for (let k = 0; k < 8; k++) {
-      const x = 0.15 + 0.7 * rand();
-      const y = 0.3 + 1.4 * rand();
-      let minusLapV = 0;
-      for (let m = 0; m < 1200; m++) {
-        const cm = coefX(m);
-        if (cm === 0) continue;
-        const cx = Math.cos(m * Math.PI * x);
-        for (let n = 0; n < 1200; n++) {
-          if (m === 0 && n === 0) continue;
-          const cn = coefY(n);
-          if (cn === 0) continue;
-          const lambda = (m * Math.PI) ** 2 + ((n * Math.PI) / 2) ** 2;
-          const a = (cm * cn) / lambda; // v 的系数
-          minusLapV += a * lambda * cx * Math.cos((n * Math.PI * y) / 2);
-        }
-      }
-      const minusLapU = -p3 / 3 + minusLapV;
-      worst3 = Math.max(worst3, Math.abs(minusLapU - x * y));
-    }
-    check(worst3 < 2e-3, `p3 例子的残差 ${worst3}`);
-    const v3 = (x: number, y: number, which: 'x' | 'y'): number => {
-      let s = 0;
-      for (let m = 0; m < M; m++) {
-        for (let n = 0; n < M; n++) {
-          if (m === 0 && n === 0) continue;
-          const a = (coefX(m) * coefY(n)) / ((m * Math.PI) ** 2 + ((n * Math.PI) / 2) ** 2);
-          s -=
-            which === 'x'
-              ? a * m * Math.PI * Math.sin(m * Math.PI * x) * Math.cos((n * Math.PI * y) / 2)
-              : a * ((n * Math.PI) / 2) * Math.cos(m * Math.PI * x) * Math.sin((n * Math.PI * y) / 2);
-        }
-      }
-      return s;
-    };
-    for (const t of [0.2, 0.6, 0.9]) {
-      for (const side of [0, 1]) {
-        check(Math.abs(v3(side, 2 * t, 'x')) < 1e-12, 'p3 例子 x 面上法向导数');
-        check(Math.abs(v3(t, 2 * side, 'y')) < 1e-12, 'p3 例子 y 面上法向导数');
-      }
-    }
-    const dz = (z: number): number => (p3 * z) / 3; // u_z
-    check(dz(0) === 0 && Math.abs(dz(3) - p3) < 1e-12, 'p3 例子 z 面上法向导数');
-
-    // 有限体积法：每个格子 −(流出的通量之和) = xy 在格子上的平均 × 体积，边界面上的通量直接给定
-    const Nc: V3 = [8, 16, 24];
-    const hc: V3 = [dims[0] / Nc[0], dims[1] / Nc[1], dims[2] / Nc[2]];
-    const total = Nc[0] * Nc[1] * Nc[2];
-    const idx = (i: number, j: number, k: number): number => i + Nc[0] * (j + Nc[1] * k);
-    const apply = (u: Float64Array): Float64Array => {
-      const out = new Float64Array(total);
-      for (let k = 0; k < Nc[2]; k++)
-        for (let j = 0; j < Nc[1]; j++)
-          for (let i = 0; i < Nc[0]; i++) {
-            const me = idx(i, j, k);
-            let s = 0;
-            const nb = (ii: number, jj: number, kk: number, area: number, h: number): void => {
-              if (ii < 0 || jj < 0 || kk < 0 || ii >= Nc[0] || jj >= Nc[1] || kk >= Nc[2]) return;
-              s += (area / h) * (u[me] - u[idx(ii, jj, kk)]);
-            };
-            nb(i - 1, j, k, hc[1] * hc[2], hc[0]);
-            nb(i + 1, j, k, hc[1] * hc[2], hc[0]);
-            nb(i, j - 1, k, hc[0] * hc[2], hc[1]);
-            nb(i, j + 1, k, hc[0] * hc[2], hc[1]);
-            nb(i, j, k - 1, hc[0] * hc[1], hc[2]);
-            nb(i, j, k + 1, hc[0] * hc[1], hc[2]);
-            out[me] = s;
-          }
-      return out;
-    };
-    const residualFor = (c: number): number => {
-      const b = new Float64Array(total);
-      for (let k = 0; k < Nc[2]; k++)
-        for (let j = 0; j < Nc[1]; j++)
-          for (let i = 0; i < Nc[0]; i++) {
-            b[idx(i, j, k)] = (i + 0.5) * hc[0] * (j + 0.5) * hc[1] * hc[0] * hc[1] * hc[2] + (k === Nc[2] - 1 ? c * hc[0] * hc[1] : 0);
-          }
-      // 共轭梯度；方程组的矩阵对称半正定，零空间是常数
-      const u = new Float64Array(total);
-      let r = Float64Array.from(b);
-      let p = Float64Array.from(r);
-      let rr = r.reduce((s, x) => s + x * x, 0);
-      let best = Math.sqrt(rr);
-      for (let it = 0; it < 400 && rr > 1e-28; it++) {
-        const Ap = apply(p);
-        let pAp = 0;
-        for (let q = 0; q < total; q++) pAp += p[q] * Ap[q];
-        if (pAp <= 0) break;
-        const alpha = rr / pAp;
-        for (let q = 0; q < total; q++) {
-          u[q] += alpha * p[q];
-          r[q] -= alpha * Ap[q];
-        }
-        const rr2 = r.reduce((s, x) => s + x * x, 0);
-        const beta = rr2 / rr;
-        rr = rr2;
-        best = Math.min(best, Math.sqrt(rr));
-        const next = new Float64Array(total);
-        for (let q = 0; q < total; q++) next[q] = r[q] + beta * p[q];
-        p = next;
-        r = Float64Array.from(r);
-      }
-      return best;
-    };
-    const resGood = residualFor(p3);
-    const resBad = residualFor(p3 + 0.1);
-    check(resGood < 1e-10 && resBad > 1e-4, `p3 有限体积法的残差：c 对时 ${resGood}、偏 0.1 时 ${resBad}`);
+    check(Math.abs(y3 / RE ** 2 + grad) < 1e-9, `p3 地面的 u′ = ${y3 / RE ** 2}`);
+    check(Math.abs(H3 / 1000 - 25) < 0.2, 'p3 平的近似');
 
     // ---------------- p4 ----------------
     const u4: F3 = ([x, y, z]) => 1 / 3 + x * x - (x * x + y * y + z * z) / 3;
@@ -467,14 +388,14 @@ export const verification: Verification = {
     check(Math.abs(viaIdentity - 2 * (x4 - x2y2)) < 1e-8 && Math.abs(viaIdentity - p4) < 1e-8, `p4 第二恒等式 ${viaIdentity}、直接算 ${p4}`);
 
     console.log(
-      `  （核对：p1 单侧差分 ${oneSided.toPrecision(10)}；p2 B 最大偏差 ${maxB.toExponential(1)}、C 调和函数总通量最大 ${maxC.toExponential(1)}、D 最大 ${maxD.toExponential(1)}（不调和的对照 ${nonHarmonic.toPrecision(4)}）；` +
-        `p3 例子残差 ${worst3.toExponential(1)}、有限体积法残差 ${resGood.toExponential(1)} 和 ${resBad.toExponential(1)}；p4 直接算 ${p4.toPrecision(12)}、第二恒等式 ${viaIdentity.toPrecision(12)}）`,
+      `  （核对：p1 造的例子 ${ex1.map((v) => v.toPrecision(8)).join('、')}；p2 B 最大偏差 ${maxB.toExponential(1)}、C 调和函数总通量最大 ${maxC.toExponential(1)}、D 最大 ${maxD.toExponential(1)}（不调和的对照 ${nonHarmonic.toPrecision(4)}）；` +
+        `p3 倍数 ${ratio3.toPrecision(8)}、厚 ${(H3 / 1000).toPrecision(8)} 千米；p4 直接算 ${p4.toPrecision(12)}、第二恒等式 ${viaIdentity.toPrecision(12)}）`,
     );
 
     return {
       p1: { type: 'number', value: p1 },
       p2: { type: 'choice', value: p2 },
-      p3: { type: 'number', value: p3 },
+      p3: { type: 'tuple', value: [ratio3, H3 / 1000] },
       p4: { type: 'number', value: p4 },
     };
   },

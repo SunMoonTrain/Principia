@@ -79,8 +79,9 @@ export const verification: Verification = {
       'g = e^{−x²}，(h*g)(0) = ∫ h(y) g(−y) dy，h(y) = ∫ g(z) g(y−z) dz，两层都在 [−9, 9] 上分段数值积分（段宽 0.25，尾巴 < e^{−81}），不用高斯卷高斯的公式；' +
       '对照：∫g = √π，三重卷积是方差 3/2 的高斯，在 0 处为 π^{3/2}/√(3π) = π/√3。',
     p4:
-      'h(x) = ∫_{−1}^{1} e^{−|x−y|} dy 按定义数值积分（y = x 处分段），再对 h(x)e^{−iξx} 在 [−45, 45] 上数值积分（±1 处分段），ξ = π/2，不用卷积定理；' +
-      '虚部算出 0（h 是偶函数）。对照：卷积定理 ĝf̂ = (2 sin ξ/ξ)(2/(1+ξ²)) = 32/(π(4+π²))。',
+      '两步都按定义数值积分：F 是 [x − 5/2, x + 5/2] 上的平均，D = F(x+5) − F(x−5)，在一个周期上密取 x 看 |D| 的最大值（黄金分割细化）。' +
+      '另一条路：把两步合成一个核 h（(−7.5, −2.5) 上 1/5、(2.5, 7.5) 上 −1/5），和复指数 e^{iξs} 做卷积，模就是振幅。两者差小于 10⁻¹²。' +
+      '又扫周期 4 到 200 年，振幅最大处约在 21.7 年。',
   },
   compute() {
     // p1
@@ -183,22 +184,47 @@ export const verification: Verification = {
     if (Math.abs(r3 - ref3) > 1e-12) throw new Error(`p3 与 π/√3 差 ${r3 - ref3}`);
 
     // p4
-    const xi = Math.PI / 2;
-    const h4 = (x: number): number => integrate((y) => Math.exp(-Math.abs(x - y)), -1, 1, [x], 0.25);
-    const pts4 = panels(-45, 45, 0.25, [-1, 1]);
-    const re4 = gaussLegendre((x) => h4(x) * Math.cos(xi * x), pts4, RULE);
-    const im4 = -gaussLegendre((x) => h4(x) * Math.sin(xi * x), pts4, RULE);
-    if (Math.abs(im4) > 1e-12) throw new Error(`p4 虚部 ${im4}`);
-    const ref4 = 32 / (Math.PI * (4 + Math.PI ** 2));
-    if (Math.abs(re4 - ref4) > 1e-12) throw new Error(`p4 与卷积定理 ${ref4} 差 ${re4 - ref4}`);
+    const twoStep = (T: number, x: number): number => {
+      const f = (s: number): number => Math.cos((2 * Math.PI * s) / T);
+      const F = (c: number): number => integrate(f, c - 2.5, c + 2.5, [], 0.5) / 5;
+      return F(x + 5) - F(x - 5);
+    };
+    const ampScan = (T: number): number => {
+      let best = 0;
+      let at = 0;
+      for (let k = 0; k < 400; k++) {
+        const v = Math.abs(twoStep(T, (T * k) / 400));
+        if (v > best) [best, at] = [v, (T * k) / 400];
+      }
+      let [l, r] = [at - T / 400, at + T / 400];
+      for (let k = 0; k < 60; k++) {
+        const [a, b] = [l + 0.382 * (r - l), l + 0.618 * (r - l)];
+        if (Math.abs(twoStep(T, a)) > Math.abs(twoStep(T, b))) r = b;
+        else l = a;
+      }
+      return Math.abs(twoStep(T, (l + r) / 2));
+    };
+    // 核 h 和 e^{iξs} 的卷积在 0 处的值 ∫ e^{−iξy}h(y)dy，取模
+    const ampKernel = (T: number): number => {
+      const w = (2 * Math.PI) / T;
+      const part = (g: F1): number => (integrate(g, -7.5, -2.5, [], 0.25) - integrate(g, 2.5, 7.5, [], 0.25)) / 5;
+      return Math.hypot(part((y) => Math.cos(w * y)), part((y) => Math.sin(w * y)));
+    };
+    const r4 = [20, 10].map(ampScan);
+    [20, 10].forEach((T, k) => {
+      if (Math.abs(ampKernel(T) - r4[k]) > 1e-12) throw new Error(`p4 T = ${T}：${r4[k]} 和 ${ampKernel(T)}`);
+    });
+    let peak = [0, 0];
+    for (let T = 4; T <= 200; T += 0.01) if (ampKernel(T) > peak[0]) peak = [ampKernel(T), T];
+    if (Math.abs(peak[1] - 21.7) > 0.1) throw new Error(`p4 最大处 ${peak[1]} 年`);
     checks.p3 = `数值 ${r3.toPrecision(15)}，π/√3 = ${ref3.toPrecision(15)}`;
-    checks.p4 = `数值 ${re4.toPrecision(15)}（虚部 ${im4.toExponential(1)}），32/(π(4+π²)) = ${ref4.toPrecision(15)}`;
+    checks.p4 = `振幅 ${r4.map((v) => v.toFixed(9)).join('、')}；T = 5、100 年时 ${ampKernel(5).toFixed(6)}、${ampKernel(100).toFixed(4)}；最大 ${peak[0].toFixed(4)} 在 ${peak[1].toFixed(1)} 年`;
 
     return {
       p1: { type: 'number', value: r1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: r3 },
-      p4: { type: 'number', value: re4 },
+      p4: { type: 'tuple', value: r4 },
     };
   },
 };

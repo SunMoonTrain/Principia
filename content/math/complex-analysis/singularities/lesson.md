@@ -5,7 +5,7 @@ title: |
 goal: |
   会用洛朗级数把孤立奇点分成可去奇点、极点和本性奇点。
 prerequisites: [math.complex-analysis.laurent-series, math.complex-analysis.identity-theorem]
-minutes: 39
+minutes: 42
 summary: |
   主部为$0$是可去奇点，有限项是极点，无穷多项是本性奇点。
 status: reviewed
@@ -168,7 +168,18 @@ $$
 
 读法：随便指定一个数，在本性奇点附近，不管离它多近，$f$的值都能要多接近这个数就多接近。
 
-证明见第 5 题，技巧和[刘维尔定理与代数基本定理](lesson:math.complex-analysis.liouville)一节第 5 题（2）相同。
+:::proof
+**证明**：假如定理对某个$w_0$、某个$\varepsilon$不成立。那么$a$有一个去心圆盘，里面处处${|f(z)-w_0|\ge\varepsilon}$。于是${g=\frac1{f-w_0}}$在那里:term[全纯]{id="math.complex-analysis.holomorphic-function"}，${|g|\le\frac1\varepsilon}$。这个技巧和[刘维尔定理与代数基本定理](lesson:math.complex-analysis.liouville)一节第 5 题（2）相同。
+
+由可去奇点定理，$g$在$a$处补上一个值以后也全纯。去心圆盘里${f=w_0+\frac1g}$，分两种情形：
+
+- ${g(a)\ne0}$。这时$\frac1g$在这一点附近有界，$f$也就有界。所以$a$是$f$的可去奇点。
+- ${g(a)=0}$。$g$在去心圆盘里不为$0$，所以$a$是它的零点，阶数记作$m$。由极点的阶的定理，$a$是${f-w_0}$的$m$阶极点。加一个常数不改变主部，所以$a$也是$f$的$m$阶极点。
+
+两种情形都和$a$是本性奇点矛盾。
+:::
+
+定理只说凑得近。能不能真的取到，见第 5 题。
 
 ## 几何图像
 
