@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 290" width="680" height="290" font-size="14" fill="currentColor">
+  <!-- 四旋翼俯视：四个桨从右上角起逆时针编 1 到 4，加号是加拉力，减号是减拉力 -->
+  <text x="340" y="22" text-anchor="middle">从上往下看，机头朝上</text>
+  <g>
+    <line x1="48" y1="74" x2="136" y2="162" stroke="currentColor" stroke-width="3" stroke-opacity="0.35" />
+    <line x1="136" y1="74" x2="48" y2="162" stroke="currentColor" stroke-width="3" stroke-opacity="0.35" />
+    <path d="M92 96 L84 110 L100 110 Z" fill-opacity="0.6" />
+    <circle cx="136" cy="74" r="21" style="fill: var(--accent, #2563eb)" />
+    <path d="M128 74 H144 M136 66 V82" style="stroke: var(--bg, #ffffff)" stroke-width="3" fill="none" />
+    <text x="165" y="64" text-anchor="middle" font-size="12">1</text>
+    <circle cx="48" cy="74" r="21" style="fill: var(--accent, #2563eb)" />
+    <path d="M40 74 H56 M48 66 V82" style="stroke: var(--bg, #ffffff)" stroke-width="3" fill="none" />
+    <text x="19" y="64" text-anchor="middle" font-size="12">2</text>
+    <circle cx="48" cy="162" r="21" style="fill: var(--accent, #2563eb)" />
+    <path d="M40 162 H56 M48 154 V170" style="stroke: var(--bg, #ffffff)" stroke-width="3" fill="none" />
+    <text x="19" y="182" text-anchor="middle" font-size="12">3</text>
+    <circle cx="136" cy="162" r="21" style="fill: var(--accent, #2563eb)" />
+    <path d="M128 162 H144 M136 154 V170" style="stroke: var(--bg, #ffffff)" stroke-width="3" fill="none" />
+    <text x="165" y="182" text-anchor="middle" font-size="12">4</text>
+    <text x="92" y="212" text-anchor="middle">上升<tspan dx="6" font-weight="700">u</tspan></text>
+  </g>
+  <g>
+    <line x1="213" y1="74" x2="301" y2="162" stroke="currentColor" stroke-width="3" stroke-opacity="0.35" />
+    <line x1="301" y1="74" x2="213" y2="162" stroke="currentColor" stroke-width="3" stroke-opacity="0.35" />
+    <path d="M257 96 L249 110 L265 110 Z" fill-opacity="0.6" />
+    <circle cx="301" cy="74" r="21" style="fill: var(--accent, #2563eb)" />
+    <path d="M293 74 H309 M301 66 V82" style="stroke: var(--bg, #ffffff)" stroke-width="3" fill="none" />
+    <text x="330" y="64" text-anchor="middle" font-size="12">1</text>
+    <circle cx="213" cy="74" r="21" style="fill: var(--bg, #ffffff)" stroke="currentColor" stroke-width="1.6" />
+    <path d="M205 74 H221" stroke="currentColor" stroke-width="3" fill="none" />
+    <text x="184" y="64" text-anchor="middle" font-size="12">2</text>
+    <circle cx="213" cy="162" r="21" style="fill: var(--bg, #ffffff)" stroke="currentColor" stroke-width="1.6" />
+    <path d="M205 162 H221" stroke="currentColor" stroke-width="3" fill="none" />
+    <text x="184" y="182" text-anchor="middle" font-size="12">3</text>
+    <circle cx="301" cy="162" r="21" style="fill: var(--accent, #2563eb)" />
+    <path d="M293 162 H309 M301 154 V170" style="stroke: var(--bg, #ffffff)" stroke-width="3" fill="none" />
+    <text x="330" y="182" text-anchor="middle" font-size="12">4</text>
+    <text x="257" y="212" text-anchor="middle">左右倾<tspan dx="6" font-weight="700">x</tspan></text>
+  </g>
+  <g>
+    <line x1="378" y1="74" x2="466" y2="162" stroke="currentColor" stroke-width="3" stroke-opacity="0.35" />
+    <line x1="466" y1="74" x2="378" y2="162" stroke="currentColor" stroke-width="3" stroke-opacity="0.35" />
+    <path d="M422 96 L414 110 L430 110 Z" fill-opacity="0.6" />
+    <circle cx="466" cy="74" r="21" style="fill: var(--accent, #2563eb)" />
+    <path d="M458 74 H474 M466 66 V82" style="stroke: var(--bg, #ffffff)" stroke-width="3" fill="none" />
+    <text x="495" y="64" text-anchor="middle" font-size="12">1</text>
+    <circle cx="378" cy="74" r="21" style="fill: var(--accent, #2563eb)" />
+    <path d="M370 74 H386 M378 66 V82" style="stroke: var(--bg, #ffffff)" stroke-width="3" fill="none" />
+    <text x="349" y="64" text-anchor="middle" font-size="12">2</text>
+    <circle cx="378" cy="162" r="21" style="fill: var(--bg, #ffffff)" stroke="currentColor" stroke-width="1.6" />
+    <path d="M370 162 H386" stroke="currentColor" stroke-width="3" fill="none" />
+    <text x="349" y="182" text-anchor="middle" font-size="12">3</text>
+    <circle cx="466" cy="162" r="21" style="fill: var(--bg, #ffffff)" stroke="currentColor" stroke-width="1.6" />
+    <path d="M458 162 H474" stroke="currentColor" stroke-width="3" fill="none" />
+    <text x="495" y="182" text-anchor="middle" font-size="12">4</text>
+    <text x="422" y="212" text-anchor="middle">前后倾<tspan dx="6" font-weight="700">y</tspan></text>
+  </g>
+  <g>
+    <line x1="543" y1="74" x2="631" y2="162" stroke="currentColor" stroke-width="3" stroke-opacity="0.35" />
+    <line x1="631" y1="74" x2="543" y2="162" stroke="currentColor" stroke-width="3" stroke-opacity="0.35" />
+    <path d="M587 96 L579 110 L595 110 Z" fill-opacity="0.6" />
+    <circle cx="631" cy="74" r="21" style="fill: var(--accent, #2563eb)" />
+    <path d="M623 74 H639 M631 66 V82" style="stroke: var(--bg, #ffffff)" stroke-width="3" fill="none" />
+    <text x="660" y="64" text-anchor="middle" font-size="12">1</text>
+    <circle cx="543" cy="74" r="21" style="fill: var(--bg, #ffffff)" stroke="currentColor" stroke-width="1.6" />
+    <path d="M535 74 H551" stroke="currentColor" stroke-width="3" fill="none" />
+    <text x="514" y="64" text-anchor="middle" font-size="12">2</text>
+    <circle cx="543" cy="162" r="21" style="fill: var(--accent, #2563eb)" />
+    <path d="M535 162 H551 M543 154 V170" style="stroke: var(--bg, #ffffff)" stroke-width="3" fill="none" />
+    <text x="514" y="182" text-anchor="middle" font-size="12">3</text>
+    <circle cx="631" cy="162" r="21" style="fill: var(--bg, #ffffff)" stroke="currentColor" stroke-width="1.6" />
+    <path d="M623 162 H639" stroke="currentColor" stroke-width="3" fill="none" />
+    <text x="660" y="182" text-anchor="middle" font-size="12">4</text>
+    <text x="587" y="212" text-anchor="middle">转向<tspan dx="6" font-weight="700">t</tspan></text>
+  </g>
+  <path d="M30 228 V238 H154 V228" fill="none" stroke="currentColor" stroke-width="1.4" />
+  <text x="92" y="262" text-anchor="middle">1 维</text>
+  <path d="M195 228 V238 H484 V228" fill="none" stroke="currentColor" stroke-width="1.4" />
+  <text x="339.5" y="262" text-anchor="middle">2 维</text>
+  <path d="M525 228 V238 H649 V228" fill="none" stroke="currentColor" stroke-width="1.4" />
+  <text x="587" y="262" text-anchor="middle">1 维</text>
+</svg>

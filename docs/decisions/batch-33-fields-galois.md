@@ -23,6 +23,14 @@
 - 特征 p 讲到哪、「群可解推出根式可解」只叙述、`S_5` 的证法不走柯西定理、`galois-correspondence` 加挂 `constructibility`：四件都照推荐。
 - 第 9 节「设计上的意见」全部采纳，逐条照改，下面抄一遍要点；写稿时发现行不通的，写明理由另想。
 
+写到这一批时已经变了的（2026-12-25 记）：
+
+- `finite-abelian-groups` 里已经证了「$p$ 是素数时 $\Z_p^\times$ 是循环群」（`thm-prime-units-cyclic`），根的个数当场证。`finite-fields` 只引它，证一般的有限域；推论 `thm-zp-units-cyclic` 不再另立。
+- `finite-abelian-groups#thm-exponent`（最大的阶是每个阶的倍数）、`#thm-cyclic-criterion` 可引。
+- 「每个类的 $p$ 次方是它自己」写在 `integral-domains#thm-freshman-dream` 后面的正文里，没有单独的锚点。
+- `solvable-groups` 第 4、5、7、8 题用过伽罗瓦的 20 种换法、四次方程的 24→12→4→2→1、费拉里 1540 年、凯莱 1861 年的六次方程，伽罗瓦线上的节回指，别重做。
+- `ideals` 第 8 题用过柯西的 $\R[x]/(x^2+1)$ 和科克尔的 $j$。
+
 采纳的设计意见：
 
 - galois-correspondence p2：第 6 题的提示会写出 2^n-1，等于给了答案。建议改问 Q 和 Q(√2,√3,√5) 之间两头也算一共有几个域，答案 16

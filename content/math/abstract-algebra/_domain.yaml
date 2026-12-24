@@ -703,3 +703,120 @@ glossary:
       群$G$里有限个换位子$aba^{-1}b^{-1}$之积（$e$也算）组成的正规子群$G'$，也叫导群。$N$正规时，$G/N$是阿贝尔群当且仅当$G'\subseteq N$。
     definedIn: math.abstract-algebra.solvable-groups
     anchor: def-derived-subgroup
+  - id: math.abstract-algebra.integral-domain
+    zh: |
+      整环
+    en: |
+      integral domain
+    brief: |
+      $1\ne0$、任意两个非零元素（可以相同）之积都不是$0$的交换环，如$\Z$；$\Z_6$不是，因为$[2][3]=[0]$。
+    definedIn: math.abstract-algebra.integral-domains
+    anchor: def-integral-domain
+  - id: math.abstract-algebra.field
+    zh: |
+      域
+    en: |
+      field
+    brief: |
+      $1\ne0$、每个非零元素都可逆的交换环，如$\Q$、$\R$：加、减、乘都做得成，除以非零的元素也做得成。
+    definedIn: math.abstract-algebra.integral-domains
+    anchor: def-field
+  - id: math.abstract-algebra.fraction-field
+    zh: |
+      分式域
+    en: |
+      field of fractions
+    brief: |
+      由整环$D$的元素造出的全体分数$\frac ab$（$b\ne0$）组成的域，$\frac ab=\frac cd$当且仅当$ad=bc$；$\Z$的分式域是$\Q$。
+    definedIn: math.abstract-algebra.integral-domains
+    anchor: def-fraction-field
+  - id: math.abstract-algebra.characteristic
+    zh: |
+      特征
+    en: |
+      characteristic
+    brief: |
+      环里使$n$个$1$相加得$0$的最小正整数$n$；没有这样的$n$时，说特征是$0$。如$\Z_n$的特征是$n$，$\Q$的是$0$。
+    definedIn: math.abstract-algebra.integral-domains
+    anchor: def-characteristic
+  - id: math.abstract-algebra.wilson-theorem
+    zh: |
+      威尔逊定理
+    en: |
+      Wilson's theorem
+    brief: |
+      设$p$是素数，则$(p-1)!\equiv-1\pmod p$。反过来，$n\ge2$且$(n-1)!\equiv-1\pmod n$时，$n$是素数。
+    definedIn: math.abstract-algebra.integral-domains
+    anchor: thm-wilson
+  - id: math.abstract-algebra.ideal
+    zh: |
+      理想
+    en: |
+      ideal
+    brief: |
+      环$R$的加法子群$I$，里面的元素从左、右乘上$R$的任何元素都还在$I$里。把$I$看成$0$，就得到商环。
+    definedIn: math.abstract-algebra.ideals
+    anchor: def-ideal
+  - id: math.abstract-algebra.principal-ideal
+    zh: |
+      主理想
+    en: |
+      principal ideal
+    brief: |
+      交换环里一个元素$a$的全体倍数${(a)=\{ra:r\in R\}}$，是含有$a$的最小的理想。
+    definedIn: math.abstract-algebra.ideals
+    anchor: def-principal-ideal
+  - id: math.abstract-algebra.quotient-ring
+    zh: |
+      商环
+    en: |
+      quotient ring
+    brief: |
+      设$I$是环$R$的理想。全体陪集$a+I$按代表元相加、相乘组成的环，记作$R/I$；例如$\Z/(n)=\Z_n$，$n$是正整数。
+    definedIn: math.abstract-algebra.ideals
+    anchor: def-quotient-ring
+  - id: math.abstract-algebra.ring-homomorphism
+    zh: |
+      环同态
+    en: |
+      ring homomorphism
+    brief: |
+      环到环的映射，保持加法和乘法，并且把$1$送到$1$。它的核（送到$0$的全体元素）是理想。
+    definedIn: math.abstract-algebra.ideals
+    anchor: def-ring-homomorphism
+  - id: math.abstract-algebra.ring-isomorphism
+    zh: |
+      环同构
+    en: |
+      ring isomorphism
+    brief: |
+      双射的环同态。两个环之间有环同构，就说它们同构：只差元素的名字，加法和乘法都一样。
+    definedIn: math.abstract-algebra.ideals
+    anchor: def-ring-isomorphism
+  - id: math.abstract-algebra.elementary-divisor
+    zh: |
+      初等因子
+    en: |
+      elementary divisor
+    brief: |
+      有限阿贝尔群（不止一个元素）同构于$\Z_{q_1}\times\dots\times\Z_{q_s}$，各$q_i$是素数的正整数次幂时，这些$q_i$叫它的初等因子；不计次序由群定死。
+    definedIn: math.abstract-algebra.finite-abelian-groups
+    anchor: def-elementary-divisors
+  - id: math.abstract-algebra.invariant-factor
+    zh: |
+      不变因子
+    en: |
+      invariant factor
+    brief: |
+      有限阿贝尔群（不止一个元素）同构于$\Z_{d_1}\times\dots\times\Z_{d_t}$，$d_1>1$，前一个整除后一个时，这些$d_j$叫它的不变因子，由群定死。
+    definedIn: math.abstract-algebra.finite-abelian-groups
+    anchor: def-invariant-factors
+  - id: math.abstract-algebra.simple-group
+    zh: |
+      单群
+    en: |
+      simple group
+    brief: |
+      不只有单位元、并且正规子群只有$\{e\}$和自己的群。阿贝尔的单群恰好是素数个元素的循环群。
+    definedIn: math.abstract-algebra.sylow-applications
+    anchor: def-simple-group
