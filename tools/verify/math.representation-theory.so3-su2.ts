@@ -47,23 +47,36 @@ function conjugation(U: CMat): Mat {
 }
 
 // ---------------------------------------------------------------------------
-// p1：迹是 2x0。随便取三十个方向补足另外三个数，造出 SU(2) 的矩阵，
-// 每个都真的去转空间，从 3×3 矩阵上量转角（0 到 180 度，就是最少要转的度数）。
+// p1：盘子绕竖直的轴每次多转 1 度，一直转到两圈以前，记下每一度的 3×3 矩阵（照片）和证人的迹。
+// 证人用两种办法跟：（一）把转 1 度的 SU(2) 矩阵一次次乘上去；（二）从 3×3 矩阵读出两个相反的
+// 四元数，每步取离前一个近的那个。两种跟法都要给出同样的迹。再在所有的成对度数里，挑第一只的迹是
+// -1、第二只的迹是 1、两张照片一样、第一只不到一圈的。照片一样另用红点的位置核一遍。
 // ---------------------------------------------------------------------------
 
-function p1Angle(): number {
-  const rnd = rng(1843);
-  const x0 = -0.5176 / 2;
-  const angles = Array.from({ length: 30 }, () => {
-    const n = unitVector(rnd);
-    const U = special([x0, ...scale(Math.sqrt(1 - x0 * x0), n)]);
-    if (Math.abs(U[0][0][0] + U[1][1][0] + 0.5176) > 1e-12) throw new Error('p1：迹不对');
-    const R = conjugation(U);
-    if (maxDiff(matMul(R, transpose(R)), identity(3)) > 1e-12 || Math.abs(det(R) - 1) > 1e-12) throw new Error('p1：不是转动');
-    return angleOf(R) / degree;
-  });
-  if (Math.max(...angles) - Math.min(...angles) > 1e-9) throw new Error('p1：转角和转轴有关');
-  return angles[0];
+function p1Angles(): number[] {
+  const z: Vec = [0, 0, 1];
+  const dot0: Vec = [1, 0, 0];
+  const step = special([Math.cos(degree / 2), 0, 0, Math.sin(degree / 2)]);
+  let U = special([1, 0, 0, 0]);
+  let q: Vec = [1, 0, 0, 0];
+  const states: { t: number; R: Mat; tr: number }[] = [];
+  for (let t = 1; t < 720; t++) {
+    U = cmatMul(step, U);
+    const R = turn(z, t * degree);
+    if (maxDiff(conjugation(U), R) > 1e-9) throw new Error('p1：矩阵没有跟着盘子');
+    const next = quaternionOf(R);
+    q = dot(next, q) < 0 ? scale(-1, next) : next;
+    const tr = U[0][0][0] + U[1][1][0];
+    if (Math.abs(tr - 2 * q[0]) > 1e-9) throw new Error('p1：两种跟法的迹不一样');
+    states.push({ t, R, tr });
+  }
+  const first = states.filter((s) => s.t < 360 && Math.abs(s.tr + 1) < 1e-9);
+  const second = states.filter((s) => Math.abs(s.tr - 1) < 1e-9);
+  const pairs = first.flatMap((a) => second.filter((b) => maxDiff(a.R, b.R) < 1e-9).map((b) => [a, b]));
+  if (pairs.length !== 1) throw new Error(`p1：合条件的有 ${pairs.length} 对`);
+  const [a, b] = pairs[0];
+  if (norm(matVec(a.R, dot0).map((x, i) => x - matVec(b.R, dot0)[i])) > 1e-9) throw new Error('p1：红点不在同一处');
+  return [a.t, b.t];
 }
 
 // ---------------------------------------------------------------------------
@@ -111,7 +124,7 @@ function p2Untangles(): number[] {
     [[x, 360], [y, 360]],
     [[z, 180], [y, 180], [x, 180]],
     [[x, 180], [y, 180], [z, 180]],
-    [[x, 180], [y, 360], [x, 180]],
+    [[x, 180], [y, 180], [x, 180], [y, 180]],
   ];
   const rnd = rng(1935);
   const u = unitVector(rnd);
@@ -122,13 +135,22 @@ function p2Untangles(): number[] {
   if (signs[0].some((s, i) => s !== signs[1][i])) throw new Error('p2：换一副右手系，结果变了');
   // 夹在两头的对照：同一根轴转一圈解不开，转两圈解得开。
   if (endSign([[z, 360]], frames[1]) !== -1 || endSign([[z, 720]], frames[1]) !== 1) throw new Error('p2：对照不对');
+  // 第二种办法：把每一次转动直接写成 SU(2) 的矩阵，依次左乘，看乘出来的迹是 2 还是 -2。
+  options.forEach((moves, i) => {
+    const product = moves.reduce((acc, [axis, angle]) => {
+      const h = (angle * degree) / 2;
+      return cmatMul(special([Math.cos(h), ...scale(Math.sin(h), identity(3)[axis])]), acc);
+    }, special([1, 0, 0, 0]));
+    if (Math.abs(product[0][0][0] + product[1][1][0] - 2 * signs[0][i]) > 1e-9) throw new Error('p2：两种办法不一样');
+  });
   return signs[0].flatMap((s, i) => (s > 0 ? [i + 1] : []));
 }
 
 // ---------------------------------------------------------------------------
 // p3：两根轴夹 φ，直接乘 3×3 矩阵得一轮。五轮回到原样，就是一轮的转角是 72 或 144 度；
 // 在 0 到 180 度里扫 φ、二分。再把矩阵连乘，查第一到第四轮都没回去、第五轮回去了。
-// 图纸上的 90 度也连乘一遍，应是第三轮头一次回去。
+// 没有掰的时候夹 90 度，也连乘一遍，应是第三轮头一次回去。
+// 另用 SU(2) 的矩阵连乘五轮，查同一个夹角上乘出来是 I 或 -I。
 // ---------------------------------------------------------------------------
 
 const oneRound = (phi: number): Mat => matMul(turn([Math.cos(phi), Math.sin(phi), 0], 90 * degree), turn([1, 0, 0], 90 * degree));
@@ -143,59 +165,107 @@ function firstReturn(M: Mat): number {
 }
 
 function p3Angle(): number {
-  if (firstReturn(oneRound(90 * degree)) !== 3) throw new Error('p3：图纸上不是三轮');
+  if (firstReturn(oneRound(90 * degree)) !== 3) throw new Error('p3：没掰时不是三轮');
   const found = [72, 144].flatMap((a) => rootsOf((phi) => angleOf(oneRound(phi * degree)) / degree - a, 0.01, 180));
   if (found.some((phi) => firstReturn(oneRound(phi * degree)) !== 5)) throw new Error('p3：不是第五轮头一次回去');
   const allowed = found.filter((phi) => phi <= 90);
   if (allowed.length !== 1) throw new Error(`p3：不超过 90 度的有 ${allowed.length} 个：${found.join('、')}`);
+  const c = Math.SQRT1_2;
+  const phi = allowed[0] * degree;
+  const round = cmatMul(special([c, c * Math.cos(phi), c * Math.sin(phi), 0]), special([c, c, 0, 0]));
+  let five = special([1, 0, 0, 0]);
+  for (let k = 0; k < 5; k++) five = cmatMul(round, five);
+  if (Math.abs(Math.abs(five[0][0][0] + five[1][1][0]) - 2) > 1e-9) throw new Error('p3：SU(2) 里五轮没有回去');
   return allowed[0];
 }
 
 // ---------------------------------------------------------------------------
-// p4：24 个顶点逐个去转空间，3×3 矩阵两两比，数不同的；转 180 度的就是平方为单位阵、自己不是的。
-// 对照：正四面体四个顶点取 (1,1,1) 等，逐个查这些转动是不是都把它转回原地，
-// 再把四个顶点的 24 种排列逐个试，数出来的转动个数应当一样。
+// p4：每种正立体写出顶点。取一个顶点和它的两个相邻顶点，试着送到每一个顶点和它的每一对相邻顶点，
+// 定下的线性变换是转动、又把顶点都送回顶点的，就算一种转法。每种转法读出两个四元数，数不同的点。
+// 对照：另用两个四元数反复相乘，生成的点数应当一样；24 个点应是 ±1、±i、±j、±k 和 16 个半的；
+// 正方体的 48 个点应是这 24 个，加上它们乘 (1+i)/√2。
 // ---------------------------------------------------------------------------
 
-function p4Counts(): number[] {
-  const vertices: Vec[] = [];
-  for (let k = 0; k < 4; k++) for (const s of [1, -1]) vertices.push([0, 1, 2, 3].map((j) => (j === k ? s : 0)));
-  for (let m = 0; m < 16; m++) vertices.push([0, 1, 2, 3].map((j) => ((m >> j) & 1 ? 0.5 : -0.5)));
-  if (vertices.length !== 24) throw new Error('p4：顶点不是 24 个');
-  const turns: Mat[] = [];
-  for (const v of vertices) {
-    const R = conjugation(special(v));
-    if (turns.every((T) => maxDiff(T, R) > 1e-9)) turns.push(R);
-  }
-  const half = turns.filter((R) => maxDiff(R, identity(3)) > 1e-9 && maxDiff(matMul(R, R), identity(3)) < 1e-9);
+const near = (a: Vec, b: Vec): boolean => a.every((x, i) => Math.abs(x - b[i]) < 1e-9);
+const distinct = (points: Vec[]): Vec[] => points.filter((p, i) => points.findIndex((r) => near(r, p)) === i);
+const samePoints = (a: Vec[], b: Vec[]): boolean => a.length === b.length && a.every((p) => b.some((r) => near(p, r)));
 
-  const corners: Vec[] = [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]];
-  const at = (p: Vec): number => corners.findIndex((c) => norm(c.map((x, i) => x - p[i])) < 1e-9);
-  if (turns.some((R) => corners.some((c) => at(matVec(R, c)) < 0))) throw new Error('p4：有的转动不保正四面体');
-  let symmetries = 0;
-  for (let a = 0; a < 4; a++)
-    for (let b = 0; b < 4; b++)
-      for (let c = 0; c < 4; c++) {
-        if (a === b || b === c || a === c) continue;
-        // 前三个顶点线性无关，它们的去处定下一个线性变换。
-        const A = matMul(transpose([corners[a], corners[b], corners[c]]), inverse(transpose(corners.slice(0, 3))));
-        if (maxDiff(matMul(A, transpose(A)), identity(3)) < 1e-9 && det(A) > 0) symmetries++;
+/** 两个四元数相乘：借 SU(2) 的矩阵乘法，再把四个数读回来。 */
+function times(p: Vec, q: Vec): Vec {
+  const M = cmatMul(special(p), special(q));
+  return [M[0][0][0], -M[1][0][1], M[1][0][0], -M[0][0][1]];
+}
+
+function generated(generators: Vec[]): Vec[] {
+  const points: Vec[] = [[1, 0, 0, 0]];
+  for (let k = 0; k < points.length; k++)
+    for (const g of generators) {
+      const next = times(g, points[k]);
+      if (!points.some((p) => near(p, next))) points.push(next);
+      if (points.length > 500) throw new Error('p4：生成的点太多');
+    }
+  return points;
+}
+
+function solidRotations(corners: Vec[]): Mat[] {
+  const distance = (a: Vec, b: Vec): number => norm(a.map((x, i) => x - b[i]));
+  const edge = Math.min(...corners.slice(1).map((c) => distance(c, corners[0])));
+  const next = (c: Vec): Vec[] => corners.filter((d) => Math.abs(distance(c, d) - edge) < 1e-9);
+  const [a, b] = next(corners[0]);
+  const back = inverse(transpose([corners[0], a, b]));
+  const out: Mat[] = [];
+  for (const c of corners)
+    for (const d of next(c))
+      for (const e of next(c)) {
+        if (d === e) continue;
+        const R = matMul(transpose([c, d, e]), back);
+        if (maxDiff(matMul(R, transpose(R)), identity(3)) > 1e-9 || det(R) < 0) continue;
+        if (corners.every((p) => corners.some((r) => near(matVec(R, p), r)))) out.push(R);
       }
-  if (symmetries !== turns.length) throw new Error(`p4：正四面体的转动有 ${symmetries} 个`);
-  return [turns.length, half.length];
+  return out;
+}
+
+function p4Counts(): number[] {
+  const signs = [1, -1];
+  const g = (1 + Math.sqrt(5)) / 2;
+  const cube: Vec[] = signs.flatMap((x) => signs.flatMap((y) => signs.map((z) => [x, y, z])));
+  const tetrahedron = cube.filter(([x, y, z]) => x * y * z > 0);
+  const dodecahedron = [
+    ...cube,
+    ...signs.flatMap((s) => signs.flatMap((t) => [[0, s / g, t * g], [s / g, t * g, 0], [t * g, 0, s / g]])),
+  ];
+  const points = [tetrahedron, cube, dodecahedron].map((corners) =>
+    distinct(solidRotations(corners).flatMap((R) => [quaternionOf(R), scale(-1, quaternionOf(R))])),
+  );
+
+  const half: Vec = [0.5, 0.5, 0.5, 0.5];
+  const r = Math.SQRT1_2;
+  const groups = [
+    generated([half, [0, 1, 0, 0]]),
+    generated([half, [r, r, 0, 0]]),
+    generated([half, [g / 2, 1 / (2 * g), 0.5, 0]]),
+  ];
+  if (groups.some((G, i) => G.length !== points[i].length)) throw new Error(`p4：生成的点数是 ${groups.map((G) => G.length).join('、')}`);
+
+  const listed: Vec[] = [];
+  for (let k = 0; k < 4; k++) for (const s of signs) listed.push([0, 1, 2, 3].map((j) => (j === k ? s : 0)));
+  for (let m = 0; m < 16; m++) listed.push([0, 1, 2, 3].map((j) => ((m >> j) & 1 ? 0.5 : -0.5)));
+  if (!samePoints(points[0], listed)) throw new Error('p4：正四面体的 24 个点不对');
+  if (!samePoints(points[1], [...listed, ...listed.map((q) => times(q, [r, r, 0, 0]))])) throw new Error('p4：48 个点不是两套拼成的');
+  return points.map((p) => p.length);
 }
 
 export const verification: Verification = {
   lesson: 'math.representation-theory.so3-su2',
   notes: {
-    p1: '取三十个随机的转轴，各造一个迹为 -0.5176 的 SU(2) 矩阵，真的去转空间，从 3×3 矩阵上量出 0 到 180 度的转角；四舍五入是 150。',
-    p2: '每种转法切成一度一步的 3×3 矩阵，每步从两个相反的四元数里取离前一个近的，走完停在 1 的解得开；换一副右手系重做一遍。',
-    p3: '两个 3×3 矩阵相乘得一轮，扫两轴的夹角，二分出一轮转 72 或 144 度的地方，再连乘核对第五轮才头一次回去。',
-    p4: '24 个四元数逐个化成 3×3 矩阵，两两比较数不同的，再数平方为单位阵的；另把正四面体四个顶点的排列逐个试，转动个数一致。',
+    p1: '盘子一度一度地转到两圈以前，SU(2) 的矩阵用逐步相乘、取较近的四元数两种办法跟；迹依次是 -1 和 1、3×3 矩阵一样、第一只不到一圈的，只有一对度数。',
+    p2: '每种转法切成一度一步的 3×3 矩阵，每步从两个相反的四元数里取离前一个近的，走完停在 1 的解得开；换一副右手系重做一遍，再把几个 SU(2) 矩阵直接相乘对照。',
+    p3: '两个 3×3 矩阵相乘得一轮，扫两轴的夹角，二分出一轮转 72 或 144 度的地方，再连乘核对第五轮才头一次回去；另用 SU(2) 矩阵连乘五轮对照。',
+    p4: '由三种正立体的顶点找出全部转法，每种读出两个四元数，数不同的点；另用两个四元数反复相乘生成，点数一致。',
   },
   compute() {
     return {
-      p1: { type: 'number', value: p1Angle() },
+      p1: { type: 'tuple', value: p1Angles() },
       p2: { type: 'choice', value: p2Untangles() },
       p3: { type: 'number', value: p3Angle() },
       p4: { type: 'tuple', value: p4Counts() },
