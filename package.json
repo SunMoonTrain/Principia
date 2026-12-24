@@ -22,6 +22,7 @@
     "verify": "tsx tools/verify/index.ts",
     "listings": "tsx tools/listings/index.ts",
     "statements": "tsx tools/statements/index.ts",
+    "migrate": "tsx tools/migrate/index.ts",
     "check": "tsx tools/check/lesson.ts",
     "check:page": "tsx tools/check/page.ts",
     "test": "vitest run",

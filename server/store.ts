@@ -27,7 +27,7 @@ const ISSUES_HEADER = '# 你标的「内容有误」。网站只往后追加；�
 /** 这些字段是你写的文字，可能多行、带公式，一律写成块写法（|），和内容文件的文字字段一样。 */
 const TEXT_KEYS = new Set(['comment', 'quote', 'note']);
 
-function toYaml(value: unknown): string {
+export function toYaml(value: unknown): string {
   const doc = new Document(value);
   visit(doc, {
     Pair(_, pair) {
@@ -62,7 +62,7 @@ function serializeLessons(lessons: LessonsFile): string {
   return LESSONS_HEADER + toYaml(sorted);
 }
 
-function serializeProblems(domain: string, problems: ProblemsFile): string {
+export function serializeProblems(domain: string, problems: ProblemsFile): string {
   const sorted = Object.fromEntries(
     Object.keys(problems)
       .sort()
