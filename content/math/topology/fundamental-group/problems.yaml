@@ -144,7 +144,7 @@
     G=\{(a,b):a\in\pi_1(X,x_0),\ b\in\pi_1(Y,y_0)\}.
     $$
 
-    $G$按分量相乘，即${(a,b)(a',b')=(aa',bb')}$，可以直接承认它是群（group）。
+    $G$按分量相乘，即${(a,b)(a',b')=(aa',bb')}$，可以直接承认它是群（group），理由见[群的直积](lesson:math.abstract-algebra.direct-products#def-direct-product)。
 
     （1）证明${\Phi([\gamma])=\bigl([\mathrm{pr}_1\circ\gamma],\ [\mathrm{pr}_2\circ\gamma]\bigr)}$是从$\pi_1(X\times Y,(x_0,y_0))$到$G$的同构（isomorphism）。
 
