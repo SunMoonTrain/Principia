@@ -1,70 +1,113 @@
 - id: p1
   tier: easy
   statement: |
-    求$\cosh(\ln2)$。
+    1692 年，莱布尼茨（Leibniz）在《学者杂志》上说，出远门丢了对数表不要紧，挂一条链子就能查对数。
+
+    贴着墙挂一条项链，在墙上画好坐标轴，使它的形状正好是${y=10\cosh\frac x{10}}$，单位是厘米。要查$\ln3$，就在项链右半边找到纵坐标是某个数的点，量出它的横坐标，再除以$10$。
+
+    这个纵坐标是多少厘米？只用加减乘除就算得出来。（可以填分数，也可以保留一位小数）
   answer:
     type: number
-    value: 5/4
+    value: 50/3
+    unit: |
+      厘米
+  tolerance: { abs: 0.05 }
   hints:
     - |
-      按定义，${\cosh x=\frac{e^x+e^{-x}}2}$。
+      要找的点，横坐标是$10\ln3$。把它代进曲线的式子。
     - |
-      ${e^{\ln2}=2}$，${e^{-\ln2}=\frac12}$。
+      ${y=10\cosh(\ln3)}$。按定义，它只用到$e^{\ln3}$和$e^{-\ln3}$。
     - |
-      ${\cosh(\ln2)=\frac12\bigl(2+\frac12\bigr)=\frac54}$。
+      ${e^{\ln3}=3}$，${e^{-\ln3}=\frac13}$，所以${y=10\times\frac12\bigl(3+\frac13\bigr)=\frac{50}3\approx16.7}$厘米。
   solution: |
-    ${e^{\ln2}=2}$，${e^{-\ln2}=\frac12}$。双曲余弦是两者的平均，所以
+    横坐标除以$10$要等于$\ln3$，所以横坐标是$10\ln3$。${e^{\ln3}=3}$，${e^{-\ln3}=\frac13}$，双曲余弦（hyperbolic cosine）是两者的平均，纵坐标是
 
     $$
-    \cosh(\ln2)=\frac{2+\frac12}2=\frac54 .
+    y=10\cosh(\ln3)=10\times\frac{3+\frac13}2=\frac{50}3\approx16.7 .
     $$
+
+    自己挂一条试试，横轴要画在项链最低点下面$10$厘米，因为${x=0}$时${y=10}$。
+
+    算这个数，用不着知道$\ln3$是多少。在项链上找到纵坐标是$16.7$厘米的点，横着一量，大约是 11 厘米，除以$10$就是${\ln3\approx1.10}$。
+
+    换成别的数$N$（${N>1}$）也一样，去找纵坐标是$5\bigl(N+\frac1N\bigr)$厘米的点。一条挂好的项链，就是一张对数表。
 
 - id: p2
   tier: easy
   statement: |
-    $f(x)=\tanh x$，求$f'(\ln3)$。
+    在曲线${y=\cosh x}$上取一点$P$。从$P$竖直往下，碰到横轴的点记作$Q$。过$P$作曲线的切线，量一量$Q$到切线的距离。
+
+    $P$从最低点出发，沿曲线往右上方一直走，越走越高，切线也越来越陡。$Q$到切线的距离怎样变？
   answer:
-    type: number
-    value: 9/25
+    type: choice
+    multiple: false
+    options:
+      - |
+        越来越大，要多大有多大
+      - |
+        越来越大，但总不超过某个数
+      - |
+        一直不变
+      - |
+        先变大，再变小
+      - |
+        越来越小，趋于零
+    value: 3
   hints:
     - |
-      $(\tanh x)'=1-\tanh^2x$。
+      设$P$的横坐标是$t$。$PQ$有多长？切线的斜率是多少？
     - |
-      $\tanh(\ln3)=\frac{3-\frac13}{3+\frac13}$。
+      ${PQ=\cosh t}$，切线的斜率是$\sinh t$。设切线和水平方向的夹角是$\theta$，$Q$到切线的距离就是$PQ\cos\theta$。
     - |
-      ${\tanh(\ln3)=\frac45}$，所以${f'(\ln3)=1-\frac{16}{25}=\frac9{25}}$。
+      ${\tan\theta=\sinh t}$，所以${\cos\theta=\frac1{\sqrt{1+\sinh^2t}}=\frac1{\cosh t}}$。
+
+      距离是${\cosh t\cdot\frac1{\cosh t}=1}$，和$t$没有关系，选 C。
   solution: |
-    先算函数值。${e^{\ln3}=3}$，${e^{-\ln3}=\frac13}$，所以
+    设$P$的横坐标是$t$。${PQ=\cosh t}$，切线的斜率是${(\cosh t)'=\sinh t}$。
+
+    从$Q$向切线作垂线，得到一个直角三角形，斜边是$PQ$。切线和水平方向的夹角记作$\theta$，垂线和竖直方向的夹角也是$\theta$。所以距离是$PQ\cos\theta$。由${\tan\theta=\sinh t}$和定理 1，
 
     $$
-    \tanh(\ln3)=\frac{3-\frac13}{3+\frac13}=\frac45 .
+    \cos\theta=\frac1{\sqrt{1+\tan^2\theta}}=\frac1{\sqrt{1+\sinh^2t}}=\frac1{\cosh t} .
     $$
 
-    再代进导数的公式，${f'(\ln3)=1-\tanh^2(\ln3)=1-\frac{16}{25}=\frac9{25}}$。
+    距离是${\cosh t\cdot\frac1{\cosh t}=1}$，选 C。
+
+    $P$的纵坐标就算到了一万，这段距离还是$1$。$P$升高，把距离拉大。切线变陡，又把距离拉小，两样正好抵消。换成链条${y=a\cosh\frac xa}$，图形整个放大到$a$倍，这段距离就一直是$a$。
 
 - id: p3
   tier: medium
   statement: |
-    已知$\sinh x=\frac43$。求$x$和$\cosh x$，依次填写。（可以填精确的式子，也可以保留三位小数）
+    不少网页地图用的是墨卡托投影（Mercator projection），越靠近两极，东西画得越大。取图上赤道长度的$\frac1{2\pi}$作单位。图上离赤道$y$的地方，长度放大到赤道处的$\cosh y$倍。
+
+    北纬$60^\circ$处正好放大到$2$倍。从赤道到北纬$60^\circ$，在图上有一段距离。从北纬$60^\circ$再往北，在图上走同样长的一段，那里放大到几倍？
   answer:
-    type: tuple
-    value: [ln(3), 5/3]
-  tolerance: { abs: 0.0005 }
+    type: number
+    value: 7
+    unit: |
+      倍
+    exact: true
   hints:
     - |
-      先由${\cosh^2x-\sinh^2x=1}$求$\cosh x$，开方时想想该取哪个符号。再用${\cosh x+\sinh x=e^x}$求$x$。
+      赤道到北纬$60^\circ$的图上距离记作$y$。${\cosh y=2}$，要求的是$\cosh2y$。不必求出$y$，先想想$e^y$是多少。
     - |
-      $\cosh x=\sqrt{1+\frac{16}9}$。
+      ${\sinh y=\sqrt{\cosh^2y-1}=\sqrt3}$，所以${e^y=\cosh y+\sinh y=2+\sqrt3}$，${e^{-y}=2-\sqrt3}$。
     - |
-      ${\cosh x=\frac53\approx1.667}$。于是${e^x=\frac53+\frac43=3}$，${x=\ln3\approx1.099}$。
+      两边平方，${e^{2y}=7+4\sqrt3}$，${e^{-2y}=7-4\sqrt3}$。
+
+      两者的平均是$7$，所以${\cosh2y=7}$，放大到$7$倍。
   solution: |
-    $\cosh x$总不小于$1$，开方取正号，
+    赤道到北纬$60^\circ$的图上距离记作$y$。${\cosh y=2}$，要求的是$\cosh2y$。由定理 1，${\sinh y=\sqrt{4-1}=\sqrt3}$。于是
 
     $$
-    \cosh x=\sqrt{1+\sinh^2x}=\sqrt{1+\frac{16}9}=\frac53\approx1.667 .
+    e^y=\cosh y+\sinh y=2+\sqrt3,\qquad e^{-y}=\cosh y-\sinh y=2-\sqrt3 .
     $$
 
-    两者相加，${e^x=\cosh x+\sinh x=3}$，所以${x=\ln3\approx1.099}$。这里不用另给$x$的正负：$\sinh x$是严格递增的，一个值只对应一个$x$。
+    平方得${e^{2y}=7+4\sqrt3}$，${e^{-2y}=7-4\sqrt3}$，它们的平均就是${\cosh2y=7}$。
+
+    第一段路放大到$2$倍，第二段路不是再翻一倍变成$4$倍，而是一下到了$7$倍。这张地图上，纬度$\varphi$处放大到$\frac1{\cos\varphi}$倍。由${\cos\varphi=\frac17}$，走到的地方大约是北纬$81.8^\circ$。
+
+    图上两段一样长，地上第一段跨了 60 度，第二段只跨了不到 22 度。打开网页地图，往北拖一拖，看比例尺怎样变，就能对上。
 
 - id: p4
   tier: medium

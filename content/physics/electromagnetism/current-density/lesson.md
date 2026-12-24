@@ -263,6 +263,6 @@ $$
 ## 常见误区
 
 - 「:term[电流]{id="physics.electromagnetism.electric-current"}有方向，所以电流是矢量。」电流是穿过一个曲面的:term[电荷]{id="physics.electromagnetism.electric-charge"}流量，是一个有正负的数。描述各处流向的矢量是:term[电流密度]{id="physics.electromagnetism.current-density"}。几根导线在一点汇合时，电流按数相加，不按平行四边形法则相加。
-- 「通了电，导线里的电子就一齐飞快地往前跑。」电子杂乱运动的速率确实很大，可是朝四面八方都有。整体向前的:term[漂移速度]{id="physics.electromagnetism.drift-velocity"}，每秒不到一毫米（例 1）。那么灯为什么一按就亮，见第 8 题。
+- 「通了电，导线里的电子就一齐飞快地往前跑。」电子杂乱运动的速率确实很大，可是朝四面八方都有，整体向前的:term[漂移速度]{id="physics.electromagnetism.drift-velocity"}，每秒不到一毫米（例 1）。灯却一按就亮，道理和第 8 题的人链一样。
 - 「:term[导体]{id="physics.electromagnetism.conductor"}内部没有:term[电场]{id="physics.electromagnetism.electric-field"}，所以载流的导线里也没有电场。」那是:term[静电平衡]{id="physics.electromagnetism.electrostatic-equilibrium"}时的结论。导线里有电流时，电场是$\frac{\vb J}{\sigma}$，不为零。
 - 「电流流过:term[电阻]{id="physics.electromagnetism.resistance"}会被消耗掉一部分，流出的比流进的少。」:term[恒定电流]{id="physics.electromagnetism.steady-current"}时，穿过一段导线各个截面的电流都相同。消耗的是能量，变成了:term[焦耳热]{id="physics.electromagnetism.joule-heating"}，不是电荷。

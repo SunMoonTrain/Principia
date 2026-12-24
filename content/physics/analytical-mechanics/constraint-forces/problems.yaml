@@ -1,112 +1,145 @@
 - id: p1
   tier: easy
   statement: |
-    单摆的绳长${l=1\,\mathrm{m}}$，摆球质量${m=0.5\,\mathrm{kg}}$，摆球经过最低点时速率是$2\,\mathrm{m/s}$。用讲解里由乘子得到的结果，求此刻绳子的拉力，取${g=9.8\,\mathrm{m/s^2}}$。
+    行李秤下面用细绳吊一瓶水，静止时读数是 1.00 千克。手捏住秤的上端不动，让瓶子在一个竖直平面里摆起来，然后不再去推它。
+
+    读数忽大忽小，最小是 0.80 千克。没有量绳子多长，也没有量摆得多高。最大的读数是多少千克？
+
+    把瓶子当作单摆的摆球，秤和绳很轻，空气阻力不计。秤显示的千克数，是拉力除以$g$。
   answer:
     type: number
-    value: 6.9
+    value: 1.4
     unit: |
-      $\mathrm{N}$
+      $\mathrm{kg}$
   hints:
     - |
-      讲解里用极坐标$(r,\theta)$、约束${f=r-l}$，由乘子得到了拉力。最低点的$\theta$是多少？
+      秤量的就是:term[约束力]{id="physics.analytical-mechanics.constraint-force"}：拉力等于$-\lambda$。它在摆动的哪一处最小，哪一处最大？
     - |
-      拉力是${-\lambda=ml\dot\theta^2+mg\cos\theta}$。最低点处${\theta=0}$。速率是${v=l\dot\theta}$，所以${ml\dot\theta^2=\frac{mv^2}{l}}$。
+      记最大的摆角为$\theta_0$。讲解给出拉力${ml\dot\theta^2+mg\cos\theta}$，摆动越靠近最低点，这两项都越大。
+
+      在最高处${\dot\theta=0}$，由最小读数得到$\cos\theta_0$。最低点的$l\dot\theta^2$再由能量守恒求。
     - |
-      拉力是
+      瓶子荡到最高处时停了一下，${\dot\theta=0}$，拉力是$mg\cos\theta_0$。读数是静止时的 0.80 倍，所以${\cos\theta_0=0.80}$。
+
+      从最高处到最低点，由能量守恒，
 
       $$
-      \frac{mv^2}{l}+mg=\frac{0.5\times2^2}{1}+0.5\times9.8=2+4.9=6.9\,\mathrm{N} ,
+      l\dot\theta^2=2g(1-\cos\theta_0)=0.40\,g .
       $$
 
-      填 6.9。
+      最低点的拉力是${ml\dot\theta^2+mg=1.40\,mg}$。最大读数是 1.40 千克，填 1.4。
   solution: |
-    最低点处${\theta=0}$，而${v=l\dot\theta}$，所以
+    最高处${\dot\theta=0}$，拉力是$mg\cos\theta_0$，所以${\cos\theta_0=0.80}$。最低点的拉力是
 
     $$
-    -\lambda=ml\dot\theta^2+mg\cos\theta=\frac{mv^2}{l}+mg=6.9\,\mathrm{N} .
+    mg+2mg(1-\cos\theta_0)=mg(3-2\cos\theta_0)=1.40\,mg .
     $$
 
-    其中$4.9\,\mathrm{N}$托住重力，多出来的$2\,\mathrm{N}$使摆球转弯。
+    很多人会猜 1.20：下面少了 0.20，上面就多 0.20。其实多出来的是少掉的两倍。绳子多长都一样：只要摆角不超过$90^\circ$，最大读数加上两倍的最小读数，就是静止时的 3 倍。提着一瓶水就能试。
+
+    把瓶子拉到水平再松手，最小读数是零，最大读数就是静止时的 3 倍。惠更斯（Christiaan Huygens）1673 年出版《摆钟》，全书最后一条定理说的就是这个 3 倍。
 
 - id: p2
   tier: easy
   statement: |
-    关于:term[带乘子的拉格朗日方程]{id="physics.analytical-mechanics.lagrange-equations-with-multipliers"}，下面哪些说法正确？
+    1854 年，波根多夫（Johann Christian Poggendorff）发表了一个实验。他把一台阿特伍德机挂在天平的一头，用细线把重的一块拴在滑轮的轴上，不让它往下掉。配平天平，再烧断细线，重的一块下降，轻的一块上升。
+
+    两块的质量是${m_1>m_2}$，绳和滑轮很轻，摩擦不计。位置$x_1$、$x_2$都从滑轮向下量，两个都留着。约束写成${f=x_1+x_2-l=0}$，配一个乘子$\lambda$。
+
+    只看细线刚断、天平还没来得及歪的那一刻。下面哪些说法对？
   answer:
     type: choice
     multiple: true
     options:
       - |
-        把约束${r-R=0}$改写成${2(r-R)=0}$，乘子$\lambda$变成原来的一半，约束力不变
+        挂着的东西一样没少，所以天平不动
       - |
-        约束${r=R}$也可以写成${(r-R)^2=0}$，结果一样
+        重的一块在往下掉，所以天平的这一头沉下去
       - |
-        乘子$\lambda$一般随时间变化，要和坐标一起解出来
+        天平的这一头翘起来
       - |
-        乘子只能处理:term[完整约束]{id="physics.analytical-mechanics.holonomic-constraint"}，处理不了速度之间的约束
-    value: [1, 3]
+        两块一上一下，所以两个方程右边的乘子项一正一负
+      - |
+        两段绳子拉滑轮的力合起来是$-2\lambda$
+    value: [3, 5]
   hints:
     - |
-      :term[广义约束力]{id="physics.analytical-mechanics.generalized-constraint-force"}是$\lambda\frac{\partial f}{\partial q_j}$。想想每种改写对$\frac{\partial f}{\partial q_j}$有什么影响。
+      天平感觉到的，是滑轮的轴往下拉它的力。细线断开以前，两块都静止，这个力是$(m_1+m_2)g$。
+
+      断开以后，轴上只剩两段绳子的拉力。用乘子把它求出来。
     - |
-      A、B 里，写法各改成了什么样？在满足约束的位置上，算一算$f$对$r$的导数。
+      ${L=\frac12m_1\dot x_1^2+\frac12m_2\dot x_2^2+m_1gx_1+m_2gx_2}$。写出两个方程，右边是$\lambda\frac{\partial f}{\partial x_1}$和$\lambda\frac{\partial f}{\partial x_2}$。
 
-      D 里，约束${\sum_ja_j\dot q_j+a_0=0}$给出的虚位移满足${\sum_ja_j\delta q_j=0}$，讲解的论证还能不能照走？
+      再由约束得到${\ddot x_2=-\ddot x_1}$，解出$\lambda$。
     - |
-      A 对：$\frac{\partial f}{\partial r}$变成 2，$\lambda$减半，乘积不变。
+      ${f=x_1+x_2-l}$对$x_1$、$x_2$的导数都是 1，两个方程是
 
-      B 错：$(r-R)^2$对$r$的导数是$2(r-R)$，在约束上处处是零。乘子项总是零，表示不了任何力。
+      $$
+      m_1\ddot x_1-m_1g=\lambda,\qquad m_2\ddot x_2-m_2g=\lambda .
+      $$
 
-      C 对：比如单摆的${\lambda=-ml\dot\theta^2-mg\cos\theta}$，就随时间变。
+      右边是同一个$\lambda$，D 错。它是绳子对每一块的力沿向下方向的分量，绳子往上拉，所以${\lambda<0}$，每段的拉力是$-\lambda$。滑轮上绕着两段绳子，共受$-2\lambda$，E 对。
 
-      D 错：速度约束同样给出${E_j=\lambda a_j}$，冰刀就是这样处理的。所以选 A、C。
+      代入${\ddot x_2=-\ddot x_1}$，解出
+
+      $$
+      -2\lambda=\frac{4m_1m_2}{m_1+m_2}\,g .
+      $$
+
+      和原来的$(m_1+m_2)g$比，差是$\frac{(m_1-m_2)^2}{m_1+m_2}g$，大于零。天平这一头受的力变小了，所以它翘起来。C 对，A、B 错。
+
+      所以选 C、E。
   solution: |
-    选 A、C。
+    选 C、E。两个方程右边都是$\lambda$，解出来
 
-    A 对：梯度变为原来的 2 倍，$\lambda$就减半，力不变。
+    $$
+    -2\lambda=\frac{4m_1m_2}{m_1+m_2}\,g<(m_1+m_2)g .
+    $$
 
-    B 错：$(r-R)^2$的梯度在约束上处处为零，方法失效。
+    两块的质量之比是${3:1}$时，天平只感觉到原来的四分之三。
 
-    C 对：$\lambda$是未知函数，要和运动一起解出来。
+    A 错在把天平当成数东西的。它量的是力，力要看里面的东西怎样加速。两块合起来的质心正在加速下降，托着它们的力就比总重力小。
 
-    D 错：速度之间的约束同样能配乘子。论证只用到「冻结时间后虚位移满足一个线性条件」。
+    B 错：重的一块往下掉，正是因为绳子没有把它托住。一样东西没少，却真的轻了，波根多夫在天平上看到的就是这件事。
 
 - id: p3
   tier: medium
   statement: |
-    质量$m$的珠子套在半径$R$的光滑竖直圆环上，从和最低点成${\theta_0=\frac{2\pi}{3}}$的位置由静止释放。珠子滑到某处时，圆环对它的力为零。求珠子在该处的速率，以$\sqrt{gR}$为单位，保留三位有效数字。
+    一个质量$M$的光滑圆环，用细线吊在天花板下，环面竖直。两颗小珠子套在环上，质量都是$m$。它们紧挨着环顶，从静止放开，一左一右对称地滑下去。
+
+    两颗珠子一直在往下滑，圆环却可能在半路往上跳。$m$要超过$M$的多少倍，圆环才会跳起来？
   answer:
     type: number
-    value: sqrt(1/3)
-    unit: |
-      $\sqrt{gR}$
-  tolerance: { rel: 5.0e-3 }
+    value: 3/2
   hints:
     - |
-      分两步。先用乘子求出圆环的力随$\theta$的变化，找到力为零的位置。再求珠子到那里时的速率。
+      圆环能不能跳，看两颗珠子推它的力。先当作圆环不动，用乘子求出圆环对每颗珠子的力，再反过来。什么时候这个力帮着把环往上抬？
     - |
-      例 1 得到${\lambda=-mg(3\cos\theta-2\cos\theta_0)}$，所以力为零处${\cos\theta=\frac23\cos\theta_0}$。
+      珠子从顶点附近静止滑下，和例 2 一样。$\theta$从竖直向上量起，圆环沿半径向外推珠子的力是${\lambda=mg(3\cos\theta-2)}$。
 
-      速率由${R\dot\theta^2=2g(\cos\theta-\cos\theta_0)}$给出。它来自$\theta$的方程，也就是能量守恒。
+      ${\cos\theta<\frac23}$时它变成负的：圆环把珠子往里拉，珠子就把圆环往外拉。这个往外的力，竖直方向的分量是多少？
     - |
-      ${\cos\theta_0=-\frac12}$，令${\lambda=0}$得${\cos\theta=-\frac13}$。这时$\theta$约是$109.5^\circ$，比释放角$120^\circ$小，确实在运动范围内。
-
-      速率的平方是
+      珠子对圆环的力沿半径向外，大小是${-\lambda=mg(2-3\cos\theta)}$。它竖直向上的分量要乘以$\cos\theta$。左右两颗的水平分量抵消，竖直分量相加，向上的力一共是
 
       $$
-      v^2=R^2\dot\theta^2=2gR(\cos\theta-\cos\theta_0)=2gR\Bigl(-\frac13+\frac12\Bigr)=\frac{gR}{3} .
+      F=2mg(2-3\cos\theta)\cos\theta .
       $$
 
-      所以${v=\sqrt{\frac13}\sqrt{gR}\approx0.577\sqrt{gR}}$，填 0.577。
+      ${0<\cos\theta<\frac23}$时它是正的。记${u=\cos\theta}$，看$2u-3u^2$。它在${u=\frac13}$处最大，等于$\frac13$，所以${F_{\max}=\frac23mg}$。
+
+      圆环要跳起来，$F_{\max}$得超过它的重力$Mg$，也就是${m>\frac32M}$。填`3/2`或 1.5。
   solution: |
-    力为零处${\cos\theta=\frac23\cos\theta_0=-\frac13}$。由${v^2=2gR(\cos\theta-\cos\theta_0)}$，
+    珠子对圆环向上的合力是
 
     $$
-    v^2=2gR\Bigl(-\frac13+\frac12\Bigr)=\frac{gR}{3},\qquad v\approx0.577\sqrt{gR} .
+    F=-2\lambda\cos\theta=2mg(2-3\cos\theta)\cos\theta .
     $$
 
-    在这一点，珠子转弯需要的向心力，恰好全由重力沿半径的分量提供，圆环不用出力。
+    它在${\cos\theta=\frac13}$处最大，等于$\frac23mg$。超过$Mg$才跳得起来，所以$m$要超过$\frac32M$。
+
+    直觉会说，东西往下滑，只会把环往下压。刚开始确实这样。珠子快起来以后，圆环得往里拉住它们，才能让它们拐弯，自己就被往外拽。珠子这时还在上半圈，往外也就是往上。
+
+    雪包只能推，孩子滑到${\cos\theta=\frac23}$就飞走了。圆环两边都能使力，珠子飞不走，就把环带了起来。
 
 - id: p4
   tier: medium

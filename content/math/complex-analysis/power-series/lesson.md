@@ -92,7 +92,7 @@ $$
 
 为什么这样定义：一个级数的:term[收敛圆盘]{id="math.complex-analysis.disc-of-convergence"}可能盖不住整个$D$，像上面的$\frac1z$。所以不要求一个级数管到底，只要求每一点附近各有一个。
 
-边界情况：实函数无穷次可导，还不能保证这样表示，例子是[泰勒级数](lesson:math.calculus.taylor-series#thm-taylor-series-sum)一节的$e^{-1/x^2}$。把它换成复变量以后，在原点附近会怎样，见第 7 题。
+边界情况：实函数无穷次可导，还不能保证这样表示，例子是[泰勒级数](lesson:math.calculus.taylor-series#thm-taylor-series-sum)一节的$e^{-1/x^2}$。换成复变量，沿虚轴靠近$0$，它却是${e^{1/y^2}\to+\infty}$。所以它在$0$处不全纯。
 
 ::anchor{id="thm-holomorphic-analytic"}
 **定理**　$f$在开集$D$上:term[全纯]{id="math.complex-analysis.holomorphic-function"}，当且仅当$f$在$D$上解析。

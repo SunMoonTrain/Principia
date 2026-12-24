@@ -1,7 +1,7 @@
 // 独立验算 physics.oscillations-waves.superposition-beats 的 p1–p4（简单题、中等题）。
-// 两套算法：一是讲解里的拍频 |f1 − f2|、合振幅在 |A1 − A2| 和 A1 + A2 之间、李萨如图形的切点数之比等于频率之比；
-// 二是直接对叠加后的 x(t) 采样：数包络的极小值、找 |x(t)| 的各个峰值，或者对候选频率画出李萨如图形、数它碰到
-// 竖直边和水平边的次数。椭圆的选择题用 x ẏ − y ẋ 的符号判转向、用 ⟨xy⟩ 和二阶矩矩阵的本征值判轴向和扁的程度。
+// 两套算法：一是讲解里的拍频 |f1 − f2|、合振幅在 |A1 − A2| 和 A1 + A2 之间、φ 每变 2π 图形重复一次；
+// 二是直接把两个旋转矢量加起来：数合矢量长度的极小值，找相邻两次最长的时刻，或者对候选频率采样光点的轨迹、
+// 数它和开口朝上的抛物线重合几次。椭圆的选择题用 x ẏ − y ẋ 的符号判转向、用 ⟨xy⟩ 和二阶矩矩阵的本征值判轴向和扁的程度。
 // 单独运行：npx tsx tools/verify/physics.oscillations-waves.superposition-beats.ts
 
 import { fileURLToPath } from 'node:url';
@@ -28,44 +28,30 @@ function ellipseShape(A: number, B: number, phi: number): { xy: number; ratio: n
   return { xy: sxy / n, ratio: Math.sqrt(Math.max(tr / 2 - disc, 0) / (tr / 2 + disc)) };
 }
 
-/** 一个周期里 cos(2πft + φ) 的极大值个数（数导数由正变负）。 */
-function countMaxima(f: number, phase: number, T: number): number {
-  const n = Math.ceil(T * f * 400);
-  let c = 0;
-  let prev = -Math.sin(phase);
-  for (let i = 1; i <= n; i++) {
-    const d = -Math.sin(2 * Math.PI * f * ((i * T) / n) + phase);
-    if (prev > 0 && d <= 0) c++;
-    prev = d;
-  }
-  return c;
-}
-
-const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
-
 export const verification: Verification = {
   lesson: 'physics.oscillations-waves.superposition-beats',
   notes: {
-    p1: '拍频 |260 − 256| = 4；和对 cos(2π·256t) + cos(2π·260t) 逐个载波周期取 |x| 的最大值当包络、数 1 s 里包络的极小值核对。',
+    p1: 'f/25 = 4，f = 100；和对 25 Hz 到 400 Hz 每隔 1 Hz 的候选 f，叠加频率 f 和 0.96f 的两个旋转矢量，数 1 s 里合矢量长度的极小值核对：4 次而且到 1 s 时正好回到最响的，只有 100 Hz。',
     p2: '取 A = 1、B = 2：A φ = π/2 时 x ẏ − y ẋ = −ABω < 0，顺时针（错）；B φ = 0 时 y/x 恒为 2，x = 0 时 y = 0（对）；C φ = π/4 时 ⟨xy⟩ ≠ 0，轴是斜的（错）；D φ 取一周上 720 个值，x² + y² 都不是常数（对）；E φ 由 0 到 π/2，短轴与长轴之比由 0 单调增到 1/2，越来越圆（错）。',
-    p3: '最大 3 + 2，最小 3 − 2；和在一个拍的周期（0.25 s）里找 x(t) 的所有极值点（二分 ẋ = 0），取 |x| 的最大值和最小值核对。',
-    p4: '切点数之比等于频率之比：f_y/f_x = 4/3，f_y = 400 Hz；和对 10 Hz 到 1000 Hz 的每个整十候选频率，在图形的一个周期里数 x、y 各取极大值几次（碰到竖直边、水平边的次数），只有 400 Hz 是 3 次、4 次。',
+    p3: '(L + S)/(L − S) = 45/25，L/S = 3.5；拍的周期 1/(1/12 − 1/12.42) h = 14.786 天。和直接叠加两个余弦、找相邻两次包络最大的时刻、量最大和最小的涨落之比是 45 : 25 核对。',
+    p4: '|Δf| = 1/4 Hz，锉过以后频率升高而 |Δf| 不变，由 869.75 变为 870.25；和对候选频率逐个画图形、算它和 y = 2x² − 1 的均方差，数 40 s 里均方差降到零附近几次核对（869.75 和 870.25 都是 10 次，别的候选都不是每 4.0 s 一次），两个数里小的在锉前、大的在锉后。另核对这两个频率画出的图形每一刻都相同。',
   },
   compute() {
     // p1
-    const f1 = 256;
-    const f2 = 260;
-    const fc = (f1 + f2) / 2;
-    const x1 = (t: number) => Math.cos(2 * Math.PI * f1 * t) + Math.cos(2 * Math.PI * f2 * t);
-    const env: number[] = [];
-    for (let c = 0; c < fc; c++) {
-      let mx = 0;
-      for (let j = 0; j < 400; j++) mx = Math.max(mx, Math.abs(x1((c + j / 400) / fc)));
-      env.push(mx);
-    }
-    let beats = 0;
-    for (let i = 1; i < env.length - 1; i++) if (env[i] < env[i - 1] && env[i] <= env[i + 1] && env[i] < 0.5) beats++;
-    const p1 = agree(beats, Math.abs(f2 - f1), 'p1 每秒的拍数', 0);
+    const dipsIn1s = (f: number) => {
+      // 包络 = 两个旋转矢量之和的长度，在 [0, 1) 上取样数极小值
+      const N = 4000;
+      const env = (i: number) => Math.hypot(Math.cos((2 * Math.PI * f * i) / N) + Math.cos((2 * Math.PI * 0.96 * f * i) / N), Math.sin((2 * Math.PI * f * i) / N) + Math.sin((2 * Math.PI * 0.96 * f * i) / N));
+      let c = 0;
+      for (let i = 0; i < N; i++) if (env(i) < env(i - 1) && env(i) <= env(i + 1) && env(i) < 0.1) c++;
+      return { c, end: env(N) };
+    };
+    const fits = Array.from({ length: 376 }, (_, i) => 25 + i).filter((f) => {
+      const r = dipsIn1s(f);
+      return r.c === 4 && Math.abs(r.end - 2) < 1e-9; // 1 s 正好 4 次：到 1 s 又回到最响
+    });
+    check(fits.length === 1, 'p1 只有一个候选频率符合');
+    const p1 = agree(fits[0], 4 * 25, 'p1 高的频率', 0);
 
     // p2
     const A = 1;
@@ -88,31 +74,47 @@ export const verification: Verification = {
     const optE = ratios.every((r, i) => i === 0 || r < ratios[i - 1]);
     const p2 = chosen([optA, optB, optC, optD, optE]);
 
-    // p3（mm）
-    const W1 = 2 * Math.PI * 500;
-    const W2 = 2 * Math.PI * 504;
-    const x3 = (t: number) => 3 * Math.cos(W1 * t) + 2 * Math.cos(W2 * t);
-    const dx3 = (t: number) => -3 * W1 * Math.sin(W1 * t) - 2 * W2 * Math.sin(W2 * t);
-    const peaks: number[] = [];
-    const step = 1e-6;
-    for (let t = -1e-4; t < 0.2501; t += step) if (dx3(t) * dx3(t + step) < 0) peaks.push(Math.abs(x3(bisect(dx3, t, t + step))));
-    const p3: number[] = [agree(Math.max(...peaks), 3 + 2, 'p3 最大值', 1e-9), agree(Math.min(...peaks), 3 - 2, 'p3 最小值', 1e-9)];
+    // p3（倍数，天数）
+    const L = (45 + 25) / 2;
+    const S = (45 - 25) / 2;
+    const tide = (t: number) => Math.hypot(L * Math.cos((2 * Math.PI * t) / 12.42) + S * Math.cos((2 * Math.PI * t) / 12), L * Math.sin((2 * Math.PI * t) / 12.42) + S * Math.sin((2 * Math.PI * t) / 12));
+    const slope = (t: number) => (tide(t + 1e-3) - tide(t - 1e-3)) / 2e-3;
+    const neap = bisect(slope, 100, 250);
+    const spring = bisect(slope, 270, 430);
+    check(Math.abs(tide(spring) / tide(neap) - 45 / 25) < 1e-6, 'p3 大潮和小潮之比');
+    const p3: number[] = [agree(L / S, (9 + 5) / (9 - 5), 'p3 倍数', 1e-12), agree(spring / 24, 1 / (1 / 12 - 1 / 12.42) / 24, 'p3 天数', 1e-6)];
 
     // p4（Hz）
-    const fx = 300;
-    const hits = [];
-    for (let fy = 10; fy <= 1000; fy += 10) {
-      const T = 1 / gcd(fx, fy);
-      if (countMaxima(fx, 0.17, T) === 3 && countMaxima(fy, 0.4, T) === 4) hits.push(fy); // 初相取得让极大值不落在区间端点
-    }
-    check(hits.length === 1, 'p4 只有一个候选频率符合');
-    const p4 = agree(hits[0], (fx * 4) / 3, 'p4 竖直方向的频率', 1e-12);
+    const ups = (fy: number) => {
+      // 每 0.01 s 看一次：在标准音叉的一个周期里，y 和 2x² − 1 的差的平方和，数它降到极小、接近零的次数
+      const err = (t0: number) => {
+        let e = 0;
+        for (let j = 0; j < 40; j++) {
+          const t = t0 + j / 40 / 435;
+          e += (Math.cos(2 * Math.PI * fy * t) - (2 * Math.cos(2 * Math.PI * 435 * t) ** 2 - 1)) ** 2;
+        }
+        return e / 40;
+      };
+      let c = 0;
+      for (let i = 200; i < 4200; i++) {
+        const e = err(i / 100);
+        if (e < 0.01 && e < err((i - 1) / 100) && e <= err((i + 1) / 100)) c++;
+      }
+      return c; // 2 s 到 42 s
+    };
+    const cands = Array.from({ length: 41 }, (_, i) => 869.5 + i * 0.025).filter((f) => ups(f) === 10 && ups(f + 0.0125) !== ups(f - 0.0125));
+    check(cands.length === 2, 'p4 每 4.0 s 出现一次的候选只有两个');
+    const p4 = [agree(cands[0], 2 * 435 - 1 / 4, 'p4 锉前', 1e-9), agree(cands[1], 2 * 435 + 1 / 4, 'p4 锉后', 1e-9)];
+    // Δf 变号，相位差由 φ 变成 −φ：两条轨迹 (cos θ, cos(2θ ± φ)) 上的点集相同，图形看不出偏高还是偏低
+    const pts = (phi: number) => Array.from({ length: 360 }, (_, j) => (2 * Math.PI * j) / 360).map((th) => [Math.cos(th), Math.cos(2 * th + phi)]);
+    const same = [0.4, 1.3, 2.6].every((phi) => pts(phi).every(([x, y]) => pts(-phi).some(([u, v]) => Math.hypot(x - u, y - v) < 1e-9)));
+    check(same, 'p4 偏高、偏低的图形相同');
 
     return {
       p1: { type: 'number', value: p1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'tuple', value: p3 },
-      p4: { type: 'number', value: p4 },
+      p4: { type: 'tuple', value: p4 },
     };
   },
 };

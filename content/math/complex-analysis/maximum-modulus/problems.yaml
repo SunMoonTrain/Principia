@@ -134,7 +134,7 @@
     （3）如果单位圆盘里有某个${z_0\ne0}$，使${|f(z_0)|=|z_0|}$，$f$是什么样的？
   hints:
     - |
-      （1）$g$在$0$处连续、在别处全纯，用[高阶导数与莫雷拉定理](lesson:math.complex-analysis.higher-derivatives)第 8 题。
+      （1）$g$在$0$处连续、在别处全纯，用[高阶导数与莫雷拉定理](lesson:math.complex-analysis.higher-derivatives#thm-morera)一节里莫雷拉定理后面的那条结论。
 
       （2）对$g$用圆盘上的估计。
 
@@ -150,7 +150,7 @@
       g(z)=\frac{f(z)-f(0)}{z-0}\to f'(0)=g(0) .
       $$
 
-      $g$在$0$处连续。在别处，它是两个全纯函数的商，分母不为$0$，所以全纯。[高阶导数与莫雷拉定理](lesson:math.complex-analysis.higher-derivatives)第 8 题说：在开集上连续、除一点外全纯的函数，在那一点也全纯。所以$g$在单位圆盘上全纯。
+      $g$在$0$处连续。在别处，它是两个全纯函数的商，分母不为$0$，所以全纯。[高阶导数与莫雷拉定理](lesson:math.complex-analysis.higher-derivatives#thm-morera)一节说过：在开集上连续、除一点外全纯的函数，在那一点也全纯。所以$g$在单位圆盘上全纯。
 
       （2）取定单位圆盘里的一点$z$，再取$r$满足${|z|<r<1}$。圆周${|w|=r}$上，
 

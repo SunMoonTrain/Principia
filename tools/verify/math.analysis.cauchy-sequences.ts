@@ -40,7 +40,7 @@ export const verification: Verification = {
     p2:
       '把四个选项的量词在有限窗口里实现（「每个 N」取 10、10²…10⁶，「存在 m, n > N」在 (N, N + 10⁵] 里找，ε 取 1、0.1、0.01、0.001，选项 B 的「每个 ε」再加 10、100），' +
       '在 9 个检验数列上和「不是柯西列」的真值对照：柯西列 1/n、(−1)ⁿ/n、Σ1/k²、常数 1；不是柯西列的 (−1)ⁿ、√n、调和级数部分和 Hₙ、sin n、n。真值用收敛判据（[m, 2m] 上的振幅一路缩小到 10⁻² 以下）算。',
-    p3: '从 a₁ = 1 按递推式迭代 200 次，取最后一项。',
+    p3: '两种情形（900 先、300 先）各用两种办法。办法一：按「前两个价的正中间」迭代 200 次。办法二：相邻两次之差是公比 −1/2 的等比数列，把差从第一个价起加起来。再核对摊主先开口时接下来三次报价是题面写的 600、450、525。',
     p4:
       'A、B 直接算前 2×10⁶ 项用收敛判据；C、D 是「满足条件的任意数列」，用 aₙ₊₁ = aₙ + sₙbₙ（bₙ = 1/n 或 1/n²）构造检验数列，' +
       'sₙ 取全是 +1、正负交替、随机 ±1、[−1, 1] 里的随机数、sin n 的符号五种，有一个发散就不选，都收敛才选。',
@@ -83,9 +83,17 @@ export const verification: Verification = {
     if (notCauchy.join() !== [false, false, false, false, true, true, true, true, true].join()) throw new Error('p2：检验数列的真值和预想的不一样');
     const p2 = options.flatMap((opt, i) => (tests.every((v, j) => opt(v) === notCauchy[j]) ? [i + 1] : []));
 
-    // p3：a₁ = 1，aₙ₊₁ = 1/(2 + aₙ)
-    let a = 1;
-    for (let n = 1; n < 200; n++) a = 1 / (2 + a);
+    // p3：轮流报价，每次报前两个价的正中间
+    const haggle = (first: number, second: number): number => {
+      const bids = [first, second];
+      while (bids.length < 200) bids.push((bids[bids.length - 1] + bids[bids.length - 2]) / 2);
+      if (first === 900 && bids.slice(2, 5).join() !== '600,450,525') throw new Error('p3：开头几次报价和题面不一样');
+      let telescoped = first;
+      for (let k = 0; k < 200; k++) telescoped += (second - first) * (-0.5) ** k;
+      if (Math.abs(bids[bids.length - 1] - telescoped) > 1e-9) throw new Error('p3：两种办法不一致');
+      return bids[bids.length - 1];
+    };
+    const p3 = [haggle(900, 300), haggle(300, 900)];
 
     // p4
     const p4: number[] = [];
@@ -120,7 +128,7 @@ export const verification: Verification = {
     return {
       p1: { type: 'number', value: p1 },
       p2: { type: 'choice', value: p2 },
-      p3: { type: 'number', value: a },
+      p3: { type: 'tuple', value: p3 },
       p4: { type: 'choice', value: p4 },
     };
   },

@@ -33,14 +33,53 @@ function extremumKind(f: (x: number) => number, x0: number): 'max' | 'min' | nul
 export const verification: Verification = {
   lesson: 'math.calculus.local-extrema',
   notes: {
-    p1: '导数按定义外推，在 [−10, 10] 上对数值导数求根。',
+    p1: '用低精度的太阳位置公式算北京冬至前后每天的日出、日落时刻，数值求白天最短的时刻、那时日出和日落每天的变化、日落最早的日子，逐个核对选项；另由 L′ = 0 推出日落和日出变化率相同，两种做法比对。',
     p2: '按本节「极值点」的定义（有一个邻域，里面都 f(x) ≤ f(0) 或都 ≥ f(0)，不要求严格）逐个检查五个函数，邻域半径取 10⁻¹ 到 10⁻⁶。',
     p3: '数值导数在 [−10, 10] 上求根得驻点，用邻域取样判断哪个是极大值点，取那里的函数值。',
     p4: '条件「f(2) = −4、f′(2) = 0」对 (a, b) 是一次的：在三组 (a, b) 上数值求出两个条件的值，解二元一次方程组；再用邻域取样确认 x = 2 确实是极值点。',
   },
   compute() {
-    const f1 = (x: number): number => x ** 3 - 9 * x * x + 24 * x - 5;
-    const p1 = rootsOf((x) => derivativeAt(f1, x), -10, 10, 2001).map((r) => roundTo(r, 9));
+    // 冬至前后北京的日出、日落时刻（分钟）。太阳位置用低精度的历算式子，日出日落取太阳中心在地平线下 0.833°。
+    const DEG = Math.PI / 180;
+    const sunEvent = (day: number, side: 1 | -1): number => {
+      const noon = 12 - 116.4 / 15;
+      let t = noon;
+      for (let i = 0; i < 10; i++) {
+        const n = day + t / 24;
+        const L = 280.46 + 0.9856474 * n;
+        const g = (357.528 + 0.9856003 * n) * DEG;
+        const lam = (L + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * DEG;
+        const eps = 23.439 * DEG;
+        const ra = Math.atan2(Math.cos(eps) * Math.sin(lam), Math.cos(lam)) / DEG;
+        const dec = Math.asin(Math.sin(eps) * Math.sin(lam));
+        const eot = ((((L - ra) % 360) + 540) % 360) - 180;
+        const cosH = (Math.sin(-0.833 * DEG) - Math.sin(39.9 * DEG) * Math.sin(dec)) / (Math.cos(39.9 * DEG) * Math.cos(dec));
+        t = noon - eot / 15 + (side * Math.acos(cosH)) / DEG / 15;
+      }
+      return (t + 8) * 60;
+    };
+    const day0 = Date.UTC(2025, 10, 20) / 864e5 + 2440587.5 - 2451545;
+    const rise = (d: number): number => sunEvent(day0 + d, -1);
+    const set = (d: number): number => sunEvent(day0 + d, 1);
+    const argmin = (f: (d: number) => number): number => {
+      let best = 0;
+      for (let k = 0; k <= 6000; k++) if (f(k / 100) < f(best)) best = k / 100;
+      return best;
+    };
+    const solstice = argmin((d) => set(d) - rise(d));
+    const rate = (f: (d: number) => number): number => (f(solstice + 0.5) - f(solstice - 0.5));
+    const riseRate = rate(rise);
+    const setRate = rate(set);
+    // 做法一：只用题面的数，费马定理给出 L′ = 0，日落的变化率等于日出的变化率 +0.5 分钟。做法二：直接由历算数出来。
+    const near = (v: number, w: number): boolean => Math.abs(v - w) < 0.1;
+    if (!near(riseRate, 0.5)) throw new Error('p1：题面的「每天推迟约半分钟」不对');
+    const claims: [number, 'before' | 'at' | 'after'][] = [[0, 'at'], [-0.5, 'after'], [-1, 'after'], [1, 'before'], [0.5, 'before']];
+    const earliest = argmin(set);
+    const where = Math.abs(earliest - solstice) < 1 ? 'at' : earliest < solstice ? 'before' : 'after';
+    const byData = claims.flatMap(([r, w], k) => (near(setRate, r) && w === where ? [k + 1] : []));
+    const byFermat = claims.flatMap(([r, w], k) => (near(0.5, r) && w === 'before' ? [k + 1] : []));
+    if (byData.join() !== byFermat.join()) throw new Error('p1：两种算法不一致');
+    const p1 = byData;
 
     const fs: ((x: number) => number)[] = [(x) => x ** 4, (x) => x ** 3 + x, (x) => Math.abs(x) + x, (x) => 1 / (1 + x * x), (x) => x * x - 2 * x];
     const p2 = fs.flatMap((f, i) => (extremumKind(f, 0) !== null ? [i + 1] : []));
@@ -63,7 +102,7 @@ export const verification: Verification = {
     const p4 = [a, b];
 
     return {
-      p1: { type: 'set', value: p1 },
+      p1: { type: 'choice', value: p1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: p3 },
       p4: { type: 'tuple', value: p4 },

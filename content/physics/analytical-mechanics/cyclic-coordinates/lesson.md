@@ -69,7 +69,7 @@ $$
 用的时候要留心三件事：
 
 - 判断的是整个$L$不含$q_j$，动能、势能都要看。单看势能不够。
-- 一个坐标是不是循环坐标，取决于坐标怎么选。平面上的自由质点用直角坐标时，$x$、$y$都是循环坐标。换成极坐标，就不再两个都是，见第 2 题。例 2 是一个反过来的例子。
+- 一个坐标是不是循环坐标，取决于坐标怎么选。平面上的自由质点用直角坐标时，$x$、$y$都是循环坐标。换成极坐标，就只剩$\varphi$是，$r$出现在动能的$\frac12mr^2\dot\varphi^2$里。例 2 是一个反过来的例子。
 - 有不保守的:term[主动力]{id="physics.analytical-mechanics.applied-force"}（applied force）时，方程右边多出它的:term[广义力]{id="physics.analytical-mechanics.generalized-force"}（generalized force）$Q_j'$。这时${\dot p_j=Q_j'}$，$Q_j'$不为零，$p_j$就不守恒。斜面在有摩擦的地面上滑动时，两个物体的水平总动量就会变。
 
 ### 有心力：守恒的角动量与降阶

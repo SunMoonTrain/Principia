@@ -1,12 +1,12 @@
 // 独立验算 physics.oscillations-waves.driven-oscillations 的 p1–p4（简单题、中等题）。
 // 两套算法：一是讲解里的稳态复振幅 (F0/m)/(ω0² − ω² + iγω)、Q = ω0/γ；二是不用这些式子，直接对运动方程做数值计算：
 // 稳态用「打靶」求——积分一个驱动周期，周期解满足 y(T) = y(0)，一周期的映射是仿射的，解一个 2×2 方程组即得；
-// 平均功率由稳态的振幅和相位算 ½F0ωA sin(−φ)，再二分出降到一半的两个角频率；衰减由积分自由振动、量极大值得到。
+// 相位差、峰宽都从打靶的结果量出；衰减由积分自由振动、量极大值得到。
 // 单独运行：npx tsx tools/verify/physics.oscillations-waves.driven-oscillations.ts
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { agree, bisect, check, chosen, maxima, oscillator, periodOf, rk4, solveLinear, steadyState, wrapAngle } from './physics.oscillations-waves._ow.ts';
+import { agree, bisect, check, chosen, maxima, oscillator, periodOf, rk4, solveLinear, wrapAngle } from './physics.oscillations-waves._ow.ts';
 
 /** 打靶求稳态：x ≈ A cos(ωt + φ)。 */
 function shoot(m: number, b: number, k: number, F0: number, omega: number): { A: number; phi: number } {
@@ -28,59 +28,54 @@ function shoot(m: number, b: number, k: number, F0: number, omega: number): { A:
   return { A: Math.hypot(x0, v0 / omega), phi: Math.atan2(-v0 / omega, x0) };
 }
 
-/** 平均功率 ½F0ωA sin(−φ)。 */
-function power(m: number, b: number, k: number, F0: number, omega: number): number {
-  const { A, phi } = shoot(m, b, k, F0, omega);
-  return 0.5 * F0 * omega * A * Math.sin(-phi);
-}
-
-/** 平均功率降到 ω0 处一半的两个角频率之差。 */
-function halfWidth(m: number, b: number, k: number): number {
-  const w0 = Math.sqrt(k / m);
-  const pmax = power(m, b, k, 1, w0);
-  check(power(m, b, k, 1, w0 * 0.999) < pmax && power(m, b, k, 1, w0 * 1.001) < pmax, '平均功率在 ω0 处最大');
-  const lo = bisect((w) => power(m, b, k, 1, w) - pmax / 2, w0 / 2, w0);
-  const hi = bisect((w) => power(m, b, k, 1, w) - pmax / 2, w0, 2 * w0);
-  return hi - lo;
-}
-
 export const verification: Verification = {
   lesson: 'physics.oscillations-waves.driven-oscillations',
   notes: {
-    p1: 'ω0 = 20 rad/s，γ = 0.8 s⁻¹，Q = 25；和数值求平均功率曲线（打靶求稳态），二分出半功率的两个角频率，ω0/Δω 核对。',
-    p2: '在 m = 1、k = 1 的振子上打靶求稳态：A b = 0.2、ω = 0.01 时振幅和 F0/k 差 0.01% 量级、相位差 0.002（对）；B b 由 0.2 减到 0.1，半功率宽度减半（错）；C ω 由 20 加到 40，振幅之比 0.2502（对）；D b = 1、ω = 1.5 从静止积分 60 s 后量周期，正是驱动周期 2π/1.5（错）；E ω = ω0 时速度的相位 φ + π/2 = 0（对）。',
-    p3: 'F0/m = 2，(ω0² − ω², γω) = (−225, 50)，A = 2/√53125 m；和 RK4 从静止积分到暂态衰减完、在 4 个周期上投影核对。',
+    p1: '六个人的体重是 60F0，钟在最远处的回复力是 kA = QF0，所以 Q ≥ 60；和取 m = k = F0 = 1，改变阻尼、打靶求稳态振幅，二分出 kA 正好等于 60F0 时的 Q 核对。',
+    p2: '取 m = 1，固有频率 49、50、51 Hz，Q = 200，驱动 50 Hz，打靶求稳态：A 从静止积分 30 s 后量 49 Hz、51 Hz 两片的周期，都是 1/50 s（错）；B 49 Hz 和 51 Hz 两片的相位差 166°（对）；C 50 Hz 那片的位移落后 π/2，最远时驱动力为零（错）；D 驱动 50.25 Hz，50 Hz、50.5 Hz 两片的振幅是各自对准时的 0.446、0.452，和 1/√5 比（错）；E Q 由 200 变为 2000，自由振动的衰减时间变为 10 倍（对）。另核对 Q = 2000 时落在两片中间只剩约 1/20。',
+    p3: '以静态位移为单位，ω = 5ω0 时振幅 1/√(24² + 0.05²)，ω = ω0 时是 100，相除得 2400.005；和打靶求两种稳态振幅再相除核对。',
     p4: '振幅 e^{−γt/2}，2.0 s 降为 1/e，γ = 1.0 s⁻¹，Q = 2π × 440/1.0；和取 b/m = 1 积分自由振动、由相隔 100 个周期的两个极大值之比量出 1/e 时间（2.0 s）核对。',
   },
   compute() {
     // p1
-    const p1 = agree(Math.sqrt(200 / 0.5) / halfWidth(0.5, 0.4, 200), Math.sqrt(200 / 0.5) / (0.4 / 0.5), 'p1 品质因数', 1e-8);
+    const Qmin = bisect((Q) => shoot(1, 1 / Q, 1, 1, 1).A - 6 * 10, 5, 500);
+    const p1 = agree(Qmin, 6 * 10, 'p1 品质因数', 1e-7);
 
     // p2
-    const sA = shoot(1, 0.2, 1, 1, 0.01);
-    const optA = Math.abs(sA.A - 1) < 1e-3 && Math.abs(sA.phi) < 0.01;
-    const optB = halfWidth(1, 0.1, 1) > halfWidth(1, 0.2, 1);
-    check(Math.abs(halfWidth(1, 0.1, 1) / halfWidth(1, 0.2, 1) - 0.5) < 1e-8, 'p2 B 半功率宽度正比于阻尼');
-    const ratioC = shoot(1, 0.2, 1, 1, 40).A / shoot(1, 0.2, 1, 1, 20).A;
-    const optC = Math.abs(ratioC - 0.25) < 0.01;
-    const fD = oscillator(1, 1, 1, (t) => Math.cos(1.5 * t));
-    const y60 = rk4(fD, [0, 0], 0, 60, 60000);
-    const TD = periodOf(fD, y60, 0, 1e-4, 5, 60);
-    check(Math.abs(TD - (2 * Math.PI) / 1.5) < 1e-8, 'p2 D 稳态的周期就是驱动周期');
-    const optD = TD > (2 * Math.PI) / 1.5 + 1e-6 && TD < 2 * Math.PI - 1e-6;
-    const sE = shoot(1, 0.2, 1, 1, 1);
-    const optE = Math.abs(wrapAngle(sE.phi + Math.PI / 2)) < 1e-9;
+    const Q2 = 200;
+    const w50 = 2 * Math.PI * 50;
+    const reed = (f0: number, F0 = 1, Q = Q2, w = w50) => shoot(1, (2 * Math.PI * f0) / Q, (2 * Math.PI * f0) ** 2, F0, w);
+    const steadyFreq = (f0: number) => {
+      const wr = 2 * Math.PI * f0;
+      const f = oscillator(1, wr / Q2, wr * wr, (t) => Math.cos(w50 * t));
+      return 1 / periodOf(f, rk4(f, [0, 0], 0, 30, 30 * 50 * 400), 0, 1 / 50 / 400, 5, 30);
+    };
+    const [n49, n51] = [steadyFreq(49), steadyFreq(51)];
+    check(Math.abs(n49 / 50 - 1) < 1e-6 && Math.abs(n51 / 50 - 1) < 1e-6, 'p2 A 稳态的频率是驱动频率');
+    const optA = Math.abs(n51 - n49 - 2) < 0.1;
+    const dPhase = Math.abs(wrapAngle(reed(49).phi - reed(51).phi));
+    const optB = dPhase > (160 * Math.PI) / 180;
+    check(Math.abs((-reed(49).phi * 180) / Math.PI - 173) < 0.5 && Math.abs((-reed(51).phi * 180) / Math.PI - 7) < 0.5, 'p2 B 两片各落后 173°、7°');
+    const optC = Math.abs(Math.cos(reed(50).phi)) > 0.99; // 位移最大时驱动力是 F0 cos φ
+    check(Math.abs(reed(50).phi + Math.PI / 2) < 1e-6, 'p2 C 落后 π/2');
+    // 机器 50.25 Hz 时，固有频率 f0 的一片的振幅和它对准时之比
+    const rel = (f0: number, Q = Q2) => reed(f0, 1, Q, 2 * Math.PI * 50.25).A / reed(f0, 1, Q, 2 * Math.PI * f0).A;
+    check([50, 50.5].every((f0) => Math.abs(rel(f0) - 1 / Math.sqrt(5)) < 0.006), 'p2 D 约 0.45，和 1/√5 比');
+    check([47, 48, 49, 49.5, 51, 52, 53].every((f0) => rel(f0) < 0.2), 'p2 D 别的片都弱得多');
+    check(Math.abs(rel(50, 2000) - 1 / 20) < 1e-3, 'p2 D Q = 2000 时只剩约 1/20');
+    const optD = Math.max(rel(50), rel(50.5)) < 0.1;
+    const decay = (Q: number) => {
+      const mx = maxima(oscillator(1, w50 / Q, w50 * w50), [1, 0], 0, 1, 1 / 50 / 400, 41);
+      return -(mx[40].t - mx[0].t) / Math.log(mx[40].value / mx[0].value);
+    };
+    const optE = Math.abs(decay(2000) / decay(200) - 10) < 1e-3;
     const p2 = chosen([optA, optB, optC, optD, optE]);
 
-    // p3（cm）
-    const m3 = 0.1;
-    const b3 = 0.2;
-    const k3 = 40;
-    const w3 = 25;
-    const g3 = b3 / m3;
-    const A3 = 0.2 / m3 / Math.hypot(k3 / m3 - w3 * w3, g3 * w3);
-    check(Math.abs(shoot(m3, b3, k3, 0.2, w3).A - A3) < 1e-9 * A3, 'p3 打靶和式子一致');
-    const p3 = agree(steadyState(m3, b3, k3, 0.2, w3).A * 100, A3 * 100, 'p3 稳态振幅', 1e-7);
+    // p3
+    check([1, 1000].every((Q) => Math.abs(24 * shoot(1, 1 / Q, 1, 1, 5).A - 1) < 0.03), 'p3 1/24 几乎和 Q 无关');
+    const slow = shoot(1, 1 / 100, 1, 1, 1).A;
+    const fast = shoot(1, 1 / 100, 1, 1, 5).A;
+    const p3 = agree(slow / fast, 100 * Math.hypot(1 - 25, 5 / 100), 'p3 振幅之比', 1e-7);
 
     // p4
     const w0 = 2 * Math.PI * 440;

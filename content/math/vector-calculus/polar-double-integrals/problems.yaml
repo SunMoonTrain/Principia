@@ -47,50 +47,83 @@
 - id: p3
   tier: medium
   statement: |
-    $D$是圆盘${x^2+y^2\le4}$。求$\iint_De^{-(x^2+y^2)}\,\dd A$。（可以填精确的式子，也可以保留三位小数）
+    1951 年，经济学家克拉克（Colin Clark）发现，许多城市的人口密度都差不多照$Ae^{-br}$往外减小，$r$是到市中心的英里数。他算出伦敦的$b$：1801 年是 1.26，1939 年是 0.23。
+
+    这期间，伦敦从约 110 万人涨到约 860 万人。把城市看成铺满整个平面，照这个式子，1939 年市中心的人口密度$A$是 1801 年的多少倍？（保留两位有效数字）
   answer:
     type: number
-    value: pi*(1 - exp(-4))
-  tolerance: { abs: 0.0005 }
+    value: (860/110)*(0.23/1.26)^2
+  tolerance: { abs: 0.005 }
   hints:
     - |
-      被积函数只和$r$有关，换成极坐标。圆盘的半径是多少？
+      总人口是密度在整个平面上的反常二重积分。先用$A$和$b$把它写出来。
     - |
-      原式是$\int_0^{2\pi}\int_0^2e^{-r^2}r\,\dd r\dd\theta$。${-\frac12e^{-r^2}}$是里层的一个原函数。
+      总人口是$2\pi A\int_0^\infty re^{-br}\dd r$。对${-\bigl(\frac rb+\frac1{b^2}\bigr)e^{-br}}$求导，看看得到什么。
     - |
-      里层是${\bigl[-\frac12e^{-r^2}\bigr]_0^2=\frac12\bigl(1-e^{-4}\bigr)}$。外层乘上$2\pi$，得${\pi\bigl(1-e^{-4}\bigr)\approx3.084}$。
+      ${-\bigl(\frac rb+\frac1{b^2}\bigr)e^{-br}}$的导数是$re^{-br}$。它在${r=0}$处是$-\frac1{b^2}$，${r\to\infty}$时趋于零。所以积分是$\frac1{b^2}$。
+
+      总人口${N=\frac{2\pi A}{b^2}}$，于是${A=\frac{Nb^2}{2\pi}}$。两个年份相比，$2\pi$约去，
+
+      $$
+      \frac{860}{110}\cdot\Bigl(\frac{0.23}{1.26}\Bigr)^2\approx7.82\times0.0333\approx0.26 .
+      $$
   solution: |
-    换成极坐标，
+    先求总人口。换成极坐标，
 
     $$
-    \int_0^{2\pi}\int_0^2e^{-r^2}r\,\dd r\dd\theta=2\pi\cdot\frac12\bigl(1-e^{-4}\bigr)=\pi\bigl(1-e^{-4}\bigr)\approx3.084 .
+    N=\int_0^{2\pi}\int_0^\infty Ae^{-br}\,r\,\dd r\dd\theta=2\pi A\Bigl[-\Bigl(\frac rb+\frac1{b^2}\Bigr)e^{-br}\Bigr]_0^\infty=\frac{2\pi A}{b^2} .
     $$
 
-    整个平面上的积分是${\pi\approx3.142}$，半径为$2$的圆盘已经占去约$98\%$。
+    所以${A=\frac{Nb^2}{2\pi}}$。1939 年的$A$除以 1801 年的，是${\frac{860}{110}\cdot\bigl(\frac{0.23}{1.26}\bigr)^2\approx0.26}$。
+
+    人多到了将近 8 倍，照这个式子，市中心反而只剩原来约四分之一那么挤。$b$小了，城市摊得更开，而外圈的一环比里圈的一环大得多，装得下多出来的人。要是漏掉面积元里的$r$，会算出 1.4 倍，以为市中心更挤了。
 
 - id: p4
   tier: medium
   statement: |
-    $D$由第一象限里（含坐标轴上）满足${1\le x^2+y^2\le4}$的点组成。求$\iint_D\sqrt{x^2+y^2}\,\dd A$。（可以填精确的式子，也可以保留三位小数）
+    写游戏时，要在半径为$1$的圆盘里随机撒金币，撒得处处一样密：落进任何一块区域的机会，都和那块的面积成正比。
+
+    电脑每撒一枚，就给出三个 0 到 1 之间的随机数$u$、$v$、$w$。它们互不相干，落在哪里都一样可能。要由它们定出金币的极坐标$(r,\theta)$。
+
+    除了选项 C，别的选项里都取${\theta=2\pi w}$。哪些办法撒得均匀？
   answer:
-    type: number
-    value: 7*pi/6
-  tolerance: { abs: 0.0005 }
+    type: choice
+    multiple: true
+    options:
+      - |
+        ${r=u}$
+      - |
+        $r$取$u$、$v$里较大的一个
+      - |
+        ${r=\sqrt u}$，${\theta=2\pi u}$
+      - |
+        ${r=\frac{u+v}2}$
+      - |
+        ${r=u+v}$，超过$1$时改取${r=2-(u+v)}$
+    value: [2, 5]
   hints:
     - |
-      换成极坐标，$\sqrt{x^2+y^2}$就是$r$。别忘了面积元里还有一个$r$。
+      均匀的话，落进半径为$\rho$的同心圆盘的机会应当是多少？别忘了，光看$r$还不够，$\theta$也要看。
     - |
-      原式是$\int_0^{\pi/2}\int_1^2r\cdot r\,\dd r\dd\theta$。先算里层的$\int_1^2r^2\dd r$。
+      机会应当是${\frac{\pi\rho^2}\pi=\rho^2}$。先拿${\rho=\frac12}$试，得$\frac14$的才可能对。$r$用到两个随机数时，把$(u,v)$看成单位正方形里的一点，机会就是一块图形的面积。
     - |
-      里层是${\frac{8-1}3=\frac73}$，外层乘上$\frac\pi2$，得${\frac\pi2\cdot\frac73=\frac{7\pi}6\approx3.665}$。
+      均匀时，${r\le\rho}$的机会是$\rho^2$。
+
+      - 选项 A：机会是$\rho$，不对。一半的金币挤在只占四分之一面积的内圆盘里。
+      - 选项 B：较大的一个不超过$\rho$，就是两个都不超过$\rho$。点$(u,v)$落在边长为$\rho$的正方形里，机会是$\rho^2$。
+      - 选项 C：${\sqrt u\le\rho}$的机会是$\rho^2$。可$r$和$\theta$用了同一个$u$，金币全落在一条螺线上，不均匀。
+      - 选项 D：取${\rho=\frac12}$，条件是${u+v\le1}$，占正方形的一半，不是$\frac14$。
+      - 选项 E：条件是${u+v\le\rho}$或${u+v\ge2-\rho}$。它们是正方形两个对角上的直角三角形，面积各是$\frac{\rho^2}2$，合起来是$\rho^2$。
+
+      选项 B、E 里，$\theta$和$r$互不相干，在一圈上处处一样可能。所以极坐标矩形分到的机会，是${(r_2^2-r_1^2)\frac{\Delta\theta}{2\pi}}$，正好是它的面积除以$\pi$。选 B、E。
   solution: |
-    区域在极坐标下是${1\le r\le2}$、${0\le\theta\le\frac\pi2}$，被积函数是$r$，
+    半径为$\rho$的同心圆盘占总面积的$\rho^2$，均匀时落进去的机会也该是$\rho^2$。A 是$\rho$，不对。D 在${\rho=\frac12}$时是$\frac12$，也不对。C 的$r$没有问题，可$\theta$跟着$r$走，金币全落在一条螺线上。
 
-    $$
-    \int_0^{\pi/2}\int_1^2r\cdot r\,\dd r\dd\theta=\frac\pi2\cdot\frac73=\frac{7\pi}6\approx3.665 .
-    $$
+    把$(u,v)$看成单位正方形里的一点。B 要求它落在边长为$\rho$的小正方形里，面积是$\rho^2$。E 要求它落在两个对角上的小三角形里，面积合起来也是$\rho^2$。
 
-    除以区域的面积$\frac{3\pi}4$，得到离原点的平均距离${\frac{14}9\approx1.56}$。它比$1.5$大一点，因为外圈占的面积更多。
+    B、E 里$\theta$又和$r$互不相干，所以每一个极坐标矩形分到的机会都和面积成正比。选 B、E。
+
+    A 最顺手，撒出来却是中间密、外面稀。同样宽的一圈，越往外越大，$r$大的应当更常取到。这正是面积元$r\,\dd r\dd\theta$里的那个$r$。
 
 - id: p5
   tier: hard

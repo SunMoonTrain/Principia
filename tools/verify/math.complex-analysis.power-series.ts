@@ -16,13 +16,32 @@ function radiusFromFunction(f: (z: Complex) => Complex, c: number, r: number, st
 export const verification: Verification = {
   lesson: 'math.complex-analysis.power-series',
   notes: {
-    p1: '在半径 1.9 的圆周上采样求 1/(z² + 4) 的泰勒系数，偶次项按步长 2 求系数比外推，不找分母的零点。',
+    p1: '两种办法：由两个距离用二分法找根 p + qi（到 0 是 13、到 14 是 15），最小半径就是 q；再由 b = −2p、c = p² + q² 写出函数，只从泰勒系数求收敛半径（根是共轭的一对，a_n² − a_{n−1}a_{n+1} 恰好按 R^{−2n} 衰减），核对两次测量，并在实轴上扫一遍中心找最小值。',
     p2: '以 1 为中心、半径 1.9 采样求 e^z/(z − 3) 的系数，系数比外推出收敛半径，再看是哪个选项。',
     p3: '按定义求 ∮ e^{2z}/z⁴ dz（折线和外推，圆周梯形公式核对），再除以 2πi。',
     p4: '在半径 3 的圆周上采样求 z/sin z 的系数（圆上碰不到 0），偶次项按步长 2 外推。',
   },
   compute() {
-    const p1 = radiusFromFunction((z) => cx(1).div(z.mul(z).add(4)), 0, 1.9, 2);
+    // 圆 |w| = 13 上半部分的点 13e^{iθ} 到 14 的距离随 θ 增大，二分找距离为 15 的
+    let lo = 0;
+    let hi = Math.PI;
+    for (let k = 0; k < 200; k++) {
+      const m = (lo + hi) / 2;
+      if (Math.hypot(13 * Math.cos(m) - 14, 13 * Math.sin(m)) < 15) lo = m;
+      else hi = m;
+    }
+    const p = 13 * Math.cos(lo);
+    const p1 = 13 * Math.sin(lo);
+    const f = (z: Complex) => cx(1).div(z.mul(z).add(z.scale(-2 * p)).add(p * p + p1 * p1));
+    const radiusAt = (c: number): number => {
+      const t = taylorCoefficients(f, c, 12, 6, 512).map((v) => v.re * 1e4);
+      const d = (n: number) => t[n] * t[n] - t[n - 1] * t[n + 1];
+      return Math.sqrt(d(3) / d(4));
+    };
+    if (Math.abs(radiusAt(0) - 13) > 1e-5 || Math.abs(radiusAt(14) - 15) > 1e-5) throw new Error('p1：和两次测量对不上');
+    let least = Infinity;
+    for (let k = -200; k <= 400; k++) least = Math.min(least, radiusAt(k / 20));
+    if (Math.abs(least - p1) > 1e-4) throw new Error(`p1：扫描得到的最小半径 ${least} 和 ${p1} 不一致`);
     const R2 = radiusFromFunction((z) => cexp(z).div(z.sub(3)), 1, 1.9, 1);
     const options = [1, 2, 3, Infinity];
     const p2 = options.map((v, i) => (Math.abs(v - R2) < 1e-6 ? i + 1 : 0)).filter((i) => i > 0);

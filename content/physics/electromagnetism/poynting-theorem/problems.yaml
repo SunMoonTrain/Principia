@@ -254,7 +254,7 @@
 - id: p7
   tier: thinking
   statement: |
-    用两根平行的、各长$1\,\mathrm m$的导线，把电池和灯泡连起来（见[电流与欧姆定律](lesson:physics.electromagnetism.current-density)第 8 题）。
+    用两根平行的、各长$1\,\mathrm m$的导线，把电池和灯泡连起来。
 
     （1）电流稳定以后，能量沿什么路径从电池到灯泡？
 

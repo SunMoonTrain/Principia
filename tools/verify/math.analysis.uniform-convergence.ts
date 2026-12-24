@@ -4,7 +4,7 @@
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { grid, logGrid, supAbs } from './math.analysis._numeric.ts';
+import { grid, logGrid, seededRandom, supAbs } from './math.analysis._numeric.ts';
 
 /** [0, 1] 上的取样点：2×10⁵ 等分，再在 0 和 1 附近按对数加密。 */
 function unitSamples(): number[] {
@@ -20,7 +20,9 @@ export const verification: Verification = {
     p2:
       '逐点极限取 N = 10¹⁵ 时的 f_N(x)（核对它和 f_{10N} 相差不到 10⁻⁶）；对 n = 10, 10², …, 10⁵ 算 sup|fₙ − f|：' +
       '[0, 1] 上 2×10⁵ 等分，再在 0、1 附近按对数加密，取样后细找。上确界一路不增、最后小于 10⁻² 的算一致收敛。',
-    p3: '在 [−L, L] 上取样并细找 |f₂₅| 的上确界，L = 10、100、1000 结果相同（远处 |f₂₅(x)| ≤ 1/(25|x|)）。',
+    p3:
+      '办法一：连续的 g 在 0 附近两侧的取值都挤向 g(0)，距离至少是 max(|g(0) − 1|, |g(0) + 1|)，在 g(0) ∈ [−3, 3] 上三分求最小值；再核对 g = 0 时距离正好是它。' +
+      '办法二：在 −1、1 之间随机取 200 组正弦波的振幅（最多 80 个波，再加上方波的傅里叶部分和），在靠近 0 加密的格点上直接量，没有一个低于它。',
     p4:
       '对 n = 1…3000 在 [0.1, 1] 上取样并细找 gₙ 的上确界 s(n)，找最后一个 s(n) ≥ 0.05 的 n，N 就是它加 1；' +
       '再核对 n 从 N 到 3000、以及按对数取到 10⁷ 的 n，s(n) 都小于 0.05。',
@@ -50,10 +52,34 @@ export const verification: Verification = {
       if (uniform) p2.push(i + 1);
     });
 
-    // p3：x/(4 + 25x²) 在 ℝ 上
-    const f3 = (x: number): number => x / (4 + 25 * x * x);
-    const sups3 = [10, 100, 1000].map((L) => supAbs(f3, grid(-L, L, 400_000)));
-    if (Math.max(...sups3) - Math.min(...sups3) > 1e-12) throw new Error('p3：上确界随范围变化');
+    // p3：连续函数 g 离方波的上确界距离，最小是多少
+    const bound = (v: number): number => Math.max(Math.abs(v - 1), Math.abs(v + 1), Math.abs(v));
+    let l3 = -3;
+    let r3 = 3;
+    for (let k = 0; k < 200; k++) {
+      const m1 = l3 + (r3 - l3) / 3;
+      const m2 = r3 - (r3 - l3) / 3;
+      if (bound(m1) < bound(m2)) r3 = m2;
+      else l3 = m1;
+    }
+    const p3 = Math.round(bound((l3 + r3) / 2) * 1e9) / 1e9;
+    const half = [...logGrid(1e-9, 3.14, 1500)];
+    const xs3 = [...half.map((x) => -x), ...half];
+    const distance = (g: (x: number) => number): number => {
+      let best = 0;
+      for (const x of xs3) best = Math.max(best, Math.abs(g(x) - Math.sign(x)));
+      return best;
+    };
+    if (Math.abs(distance(() => 0) - p3) > 1e-12) throw new Error('p3：g = 0 时的距离不是最小值');
+    const rand = seededRandom(505);
+    for (let trial = 0; trial < 200; trial++) {
+      const N = 1 + Math.floor(rand() * 80);
+      const amp = Array.from({ length: N }, (_, i) =>
+        trial < 40 ? (i % 2 === 0 ? 4 / (Math.PI * (i + 1)) : 0) : (2 * rand() - 1) / (i + 1),
+      );
+      const d = distance((x) => amp.reduce((sum, a, i) => sum + a * Math.sin((i + 1) * x), 0));
+      if (d < p3 - 1e-6) throw new Error(`p3：找到更近的 g，距离 ${d}`);
+    }
 
     // p4：gₙ(x) = nx/(1 + n²x²) 在 [0.1, 1] 上
     const xs4 = grid(0.1, 1, 9000);
@@ -68,7 +94,7 @@ export const verification: Verification = {
     return {
       p1: { type: 'number', value: n1 },
       p2: { type: 'choice', value: p2 },
-      p3: { type: 'number', value: sups3[0] },
+      p3: { type: 'number', value: p3 },
       p4: { type: 'number', value: N4 },
     };
   },

@@ -1,12 +1,13 @@
 // 独立验算 physics.newtonian-mechanics.momentum-conservation 的 p1–p4（简单题、中等题）。
-// 两套算法：一是质心的定义、动量守恒的式子；二是不用守恒式：p1 先求两个质点的质心再和第三个合并，
-// p3、p4 把爆炸、发射时一对等大反向的内力随时间的变化交给四阶龙格-库塔法积分，从模拟里读出另一块的速度。
-// 选择题用具体例子逐条核对。
+// 两套算法：一是质心的定义、动量守恒的式子；二是不用守恒式：p1 把躯干和两条手臂当作三个质点，让举手的力（内力）
+// 按一个光滑的程序变化，用四阶龙格-库塔法积分整个跳跃，读出躯干的最高位置；p3、p4 把爆炸、发射时一对等大反向的
+// 内力随时间的变化交给四阶龙格-库塔法积分，从模拟里读出另一块的速度。选择题逐条算碰撞前后带方向的总动量，
+// 再对每一条问「有没有一对等大反向的冲量能让两球这样变」。
 // 单独运行：npx tsx tools/verify/physics.newtonian-mechanics.momentum-conservation.ts
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { agree, bisect, check, chosen, rk4, solveLinear } from './physics.newtonian-mechanics._nm.ts';
+import { agree, bisect, check, chosen, rk4, rk4Until, solveLinear } from './physics.newtonian-mechanics._nm.ts';
 
 /** 两块碎片：一对等大反向的内力 (Ax, Ay)·sin(πt/τ)，积分后返回两块的速度 [vx1, vy1, vx2, vy2]。 */
 function explode(m1: number, m2: number, v0: [number, number], Ax: number, Ay: number): number[] {
@@ -21,42 +22,31 @@ function explode(m1: number, m2: number, v0: [number, number], Ax: number, Ay: n
 export const verification: Verification = {
   lesson: 'physics.newtonian-mechanics.momentum-conservation',
   notes: {
-    p1: 'r_C = Σmᵢrᵢ/M = (4/3, 3/2)，|r_C| = √(16/9 + 9/4)；和分组核对：先求 1 kg、2 kg 两球的质心，3 kg 的放在它和第三个球之间按质量反比分点。',
-    p2: '逐条用例子：A 两球之间的弹簧力随便多大，模拟前后总动量都不变（对）；B 1 kg 以 0、3 kg 以 4 m/s 运动，质心速度 3 m/s，不是平均值 2 m/s（错）；C 两球动量改变 −4、+4（对）；D 两球以 1、3 m/s 同向匀速，总动量守恒，质心以 2 m/s 运动（错）；E 四个质点分两组，两组质心再求质心，和直接求的一样（对）。',
+    p1: '一条手臂 5%、质心升高 60 cm：整个人的质心相对躯干多升 0.05 × 60 cm，躯干就低这么多；和模拟核对：躯干和手臂都受重力，举手的一对内力由 h(t) 的加速度定出，两种跳法各积分一次，在躯干升到最高时比较。',
+    p2: '取甲球原来的方向为正，比较带方向的动量之和：A 6 与 6、B 6 与 2、C 9 与 9、D 10 与 4、E 19 与 19，所以编的是 B、D；和冲量核对：甲、乙的动量改变 A −14 与 +14、B −16 与 +12、C −7 与 +7、D −13 与 +7、E −9 与 +9，不等大反向的就是编的。',
     p3: '另一块的速度 = (3.0 × (4, 0) − 1.0 × (0, 6))/2.0 = (6, −3)，速率 √45；和模拟核对：一对内力 (Ax, Ay)·sin(πt/τ)，解出让 1 kg 那块变成 (0, 6) 的 Ax、Ay，读出 2 kg 那块的速度。',
     p4: '水平方向动量守恒：2000v = 10 × 600 cos60°；和模拟核对：水平方向一对内力，二分出让炮弹的水平速度达到 300 m/s 的力，读出炮车的速度。',
   },
   compute() {
-    // p1（m）
-    const ms = [1, 2, 3];
-    const xs = [0, 4, 0];
-    const ys = [0, 0, 3];
-    const M = ms[0] + ms[1] + ms[2];
-    const cx = (ms[0] * xs[0] + ms[1] * xs[1] + ms[2] * xs[2]) / M;
-    const cy = (ms[0] * ys[0] + ms[1] * ys[1] + ms[2] * ys[2]) / M;
-    const m12 = ms[0] + ms[1];
-    const c12x = xs[0] + (ms[1] / m12) * (xs[1] - xs[0]);
-    const c12y = ys[0] + (ms[1] / m12) * (ys[1] - ys[0]);
-    const gx = c12x + (ms[2] / M) * (xs[2] - c12x);
-    const gy = c12y + (ms[2] / M) * (ys[2] - c12y);
-    const p1 = agree(Math.hypot(gx, gy), Math.hypot(cx, cy), 'p1 质心到原点的距离', 1e-12);
+    // p1（cm）
+    const frac = 0.05;
+    const lift = 60;
+    const p1 = agree(peakTrunk(1, frac, lift) - peakTrunk(2, frac, lift), frac * (2 * lift - lift), 'p1 指尖的高度差', 1e-6);
 
-    // p2
-    const s = explode(1, 2, [0, 0], 37, -11);
-    const optA = Math.abs(1 * s[0] + 2 * s[2]) < 1e-9 && Math.abs(1 * s[1] + 2 * s[3]) < 1e-9;
-    const vC = (1 * 0 + 3 * 4) / 4;
-    const optB = Math.abs(vC - (0 + 4) / 2) < 1e-12;
-    const optC = Math.abs(-4 + 4) < 1e-12; // 两球的动量改变 −4、+4
-    const vC2 = (1 * 1 + 1 * 3) / 2;
-    const optD = vC2 === 0;
-    const pm = [1, 2, 3, 4];
-    const px = [0, 1, 5, -2];
-    const all = (pm[0] * px[0] + pm[1] * px[1] + pm[2] * px[2] + pm[3] * px[3]) / 10;
-    const gA = (pm[0] * px[0] + pm[1] * px[1]) / 3;
-    const gB = (pm[2] * px[2] + pm[3] * px[3]) / 7;
-    const optE = Math.abs((3 * gA + 7 * gB) / 10 - all) < 1e-12;
-    check(!optB && !optD, 'B、D 的反例成立');
-    const p2 = chosen([optA, optB, optC, optD, optE]);
+    // p2：[甲前, 乙前, 甲后, 乙后]，甲球原来的方向为正
+    const records = [
+      [12, -6, -2, 8],
+      [10, -4, -6, 8],
+      [9, 0, 2, 7],
+      [10, 0, -3, 7],
+      [14, 5, 5, 14],
+    ];
+    const bySum = records.map(([a, b, c, d]) => a + b !== c + d);
+    const byImpulse = records.map(([a, b, c, d]) => c - a !== -(d - b));
+    check(bySum.every((x, i) => x === byImpulse[i]), 'p2 两种判法一致');
+    // 编的两条，不管方向相加时前后相等，正是错误直觉会放过的
+    check(records.every(([a, b, c, d], i) => !bySum[i] || Math.abs(a) + Math.abs(b) === Math.abs(c) + Math.abs(d)), 'p2 编的两条份数直接相加前后相等');
+    const p2 = chosen(byImpulse);
 
     // p3（m/s）
     const ex = explode(1, 2, [4, 0], 1, 0);
@@ -90,6 +80,27 @@ export const verification: Verification = {
     };
   },
 };
+
+/**
+ * 跳起摸高：躯干和两条手臂是三个质点（质量占体重 1 − 2f、f、f），都受重力。离地后举起 n 条手臂，举着的手臂相对
+ * 躯干的高度按 h(t) = L·(1 − cos(πt/T))/2 从 0 升到 L，内力由相对加速度定出。返回躯干在举完以后的最高位置（cm）。
+ * 离地时全身的速度相同，h′(0) = 0。不用「质心的运动不变」这句话。
+ */
+function peakTrunk(n: number, f: number, L: number): number {
+  const g = 980;
+  const v0 = 300;
+  const T = 0.25; // 举手用的时间，比升到最高的时间 v0/g 短
+  const hdd = (t: number) => ((L / 2) * (Math.PI / T) ** 2) * Math.cos((Math.PI * t) / T);
+  // 每条举着的手臂受力 N − f g = f (a + h″)，其余部分（质量 1 − n f）受重力和 −nN，消去 N
+  const mBody = 1 - n * f;
+  const rising = (t: number) => {
+    // a 是躯干的加速度：mBody·a = −mBody·g − n·f·(a + h″ + g)
+    return -(mBody * g + n * f * (hdd(t) + g)) / (mBody + n * f);
+  };
+  const s = rk4((t, y) => [y[1], rising(t)], [0, v0], 0, T, 4000);
+  const top = rk4Until((_t, y) => [y[1], -g], s, T, 1e-3, 1e7, (_t, y) => -y[1]);
+  return top.y[0];
+}
 
 /** 一维：一对等大反向的内力 A·sin(πt/τ)，两者原来静止，返回 [炮弹的速度, 炮车的速度]。 */
 function explodeX(m1: number, m2: number, A: number): number[] {

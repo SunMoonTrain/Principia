@@ -128,7 +128,7 @@ $$
 补的值是极限${\lim_{z\to a}\frac1{f(z)}=0}$。补好的$\frac1f$不恒为零，所以$a$是它的零点，阶数记作$m$。由上一条定理，$a$是$f$的$m$阶极点。
 :::
 
-为什么有用：$\frac1z$、$\frac{\sin z}{z^2}$在$0$处「补上什么值都不连续」，见[古尔萨定理](lesson:math.complex-analysis.goursat)一节和[高阶导数与莫雷拉定理](lesson:math.complex-analysis.higher-derivatives)一节第 8 题。现在知道原因了：$0$是它们的一阶极点。
+为什么有用：$\frac1z$在$0$处「补上什么值都不连续」，见[古尔萨定理](lesson:math.complex-analysis.goursat)一节。$\frac{\sin z}{z^2}$也是这样，它是$\frac1z$乘以一个趋于$1$的数。现在知道原因了：$0$是它们的一阶极点。
 
 它也说明了[收敛半径](lesson:math.complex-analysis.power-series#thm-radius-nearest)（radius of convergence）为什么停在某些点上。上面的$\frac z{\sin z}$，在$k\pi$处是一阶极点，$k$是非零整数。离$0$最近的是$\pm\pi$，收敛半径就是$\pi$。$\frac z{e^z-1}$也一样，离$0$最近的极点是$\pm2\pi i$。
 
@@ -157,7 +157,7 @@ $$
 | 极点 | 有限项 | :term[模]{id="math.complex-analysis.modulus"}趋于$+\infty$ | $\frac1z$ |
 | 本性奇点 | 无穷多项 | 无界，模又不趋于$+\infty$ | $e^{1/z}$ |
 
-再看一个例子。$e^{-1/z^2}$的:term[洛朗级数]{id="math.complex-analysis.laurent-series"}是$\sum_{n\ge0}\frac{(-1)^n}{n!}z^{-2n}$，有无穷多个负次幂，所以$0$是本性奇点。沿:term[实轴]{id="math.complex-analysis.real-axis"}靠近$0$，它趋于$0$。沿:term[虚轴]{id="math.complex-analysis.imaginary-axis"}（imaginary axis）靠近，它却是${e^{1/y^2}\to+\infty}$，见[全纯函数的幂级数展开](lesson:math.complex-analysis.power-series)一节第 7 题。
+再看一个例子。$e^{-1/z^2}$的:term[洛朗级数]{id="math.complex-analysis.laurent-series"}是$\sum_{n\ge0}\frac{(-1)^n}{n!}z^{-2n}$，有无穷多个负次幂，所以$0$是本性奇点。沿:term[实轴]{id="math.complex-analysis.real-axis"}靠近$0$，它趋于$0$。沿:term[虚轴]{id="math.complex-analysis.imaginary-axis"}（imaginary axis）靠近，它却是${e^{1/y^2}\to+\infty}$，见[全纯函数的幂级数展开](lesson:math.complex-analysis.power-series#def-analytic)一节。
 
 和实函数的间断点（point of discontinuity）比一比。可去奇点像可去间断点（removable discontinuity，见[连续与间断](lesson:math.calculus.continuity#def-removable)），都是补上一个值就好。
 

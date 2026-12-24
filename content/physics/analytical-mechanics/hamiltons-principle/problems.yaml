@@ -1,104 +1,130 @@
 - id: p1
   tier: easy
   statement: |
-    质量$2\,\mathrm{kg}$的自由质点沿直线运动，真实运动是匀速的。${t=0}$时它在${x=0}$。${t=1.5\,\mathrm{s}}$时它在${x=3\,\mathrm{m}}$。
+    一页旧作业：小球竖直抛出，原地接住，不计空气阻力。真实路径是$y(t)$，$\eta(t)$是两端为零的一个变动。有人算了三条路径${y+\varepsilon\eta}$的:term[作用量]{id="physics.analytical-mechanics.action"}，其中一格被咖啡洇掉了：
 
-    求真实路径的:term[作用量]{id="physics.analytical-mechanics.action"}$S=\int L\,\dd t$。
+    - ${\varepsilon=0}$，就是真实路径：看不清
+    - ${\varepsilon=1}$：$-4.0\,\mathrm{J\cdot s}$
+    - ${\varepsilon=2}$：$5.0\,\mathrm{J\cdot s}$
+
+    纸上没有写球的质量，也没有写$\eta$是什么。洇掉的那个数是多少？
   answer:
     type: number
-    value: 6
+    value: -7
     unit: |
       $\mathrm{J\cdot s}$
   hints:
     - |
-      自由质点的${L=\frac12m\dot x^2}$。先求出匀速运动的速度。
+      ${L=\frac12m\dot y^2-mgy}$。把${y+\varepsilon\eta}$代进去，$S$作为$\varepsilon$的函数是什么样子？
     - |
-      速度是${v=\frac{3}{1.5}=2\,\mathrm{m/s}}$。$L$在整段时间里是常数$\frac12mv^2$。
+      $L$里最高是二次，所以${S(\varepsilon)=S_0+a\varepsilon+b\varepsilon^2}$，三个数都不知道，却只剩两个数据。
+
+      真实路径上${\varepsilon=0}$，:term[哈密顿原理]{id="physics.analytical-mechanics.hamiltons-principle"}说那里的导数是多少？
     - |
-      常数的积分就是它乘上时间：
+      哈密顿原理说，$S$在${\varepsilon=0}$处的导数是零，所以${a=0}$。剩下${S(\varepsilon)=S_0+b\varepsilon^2}$，两个数据给出
 
       $$
-      S=\frac12mv^2\cdot T=\frac12\times2\times2^2\times1.5=6\,\mathrm{J\cdot s} .
+      S_0+b=-4.0,\qquad S_0+4b=5.0 .
       $$
 
-      填 6。
+      相减得${3b=9.0}$，${b=3.0}$，所以${S_0=-7.0\,\mathrm{J\cdot s}}$。填 -7。
   solution: |
-    $L$是常数$\frac12mv^2$，乘上时间就是${S=\frac12mv^2T=6\,\mathrm{J\cdot s}}$。
+    ${S(\varepsilon)=S_0+b\varepsilon^2}$，没有一次项。由${S_0+b=-4.0}$和${S_0+4b=5.0}$，得${b=3.0}$。所以${S_0=-7.0\,\mathrm{J\cdot s}}$。
 
-    自由质点的作用量，就是动能乘以走这段路用的时间。
+    两个数定三个未知数，本来不够。补上的那个条件，就是「真实路径让作用量取驻值」。按直线往回推会得到$-13$，错在以为每退一步少掉的一样多。越靠近真实路径，作用量变得越慢，到了那里就平了。
 
 - id: p2
   tier: easy
   statement: |
-    设系统受完整的理想约束，主动力都是保守力。关于:term[哈密顿原理]{id="physics.analytical-mechanics.hamiltons-principle"}，下面哪些说法正确？
+    把:term[作用量]{id="physics.analytical-mechanics.action"}当作给每条路径打的分。竖直抛出的球，打分的规则是${L=\frac12m\dot y^2-mgy}$，两端固定，球走的是分数取驻值的那条路。
+
+    现在让你来改规则。每次只改一处，两端照旧固定，球照旧走分数取驻值的路。改哪几处，球就走上另一条路了？
   answer:
     type: choice
     multiple: true
     options:
       - |
-        在端点和起止时间都固定的路径里，真实运动让作用量取驻值
+        $L$整个乘以 2
       - |
-        真实运动总是让作用量取最小值
+        $L$整个变号，成为$-L$
       - |
-        给拉格朗日量加上任意函数$F(q,t)$对时间的全导数，运动方程不变
+        $L$加上$mgy$
       - |
-        参与比较的路径可以从不同的位置出发
-    value: [1, 3]
+        $L$加上$mu\dot y$，$u$是一个常数速度
+      - |
+        $L$加上$mgt\dot y$
+    value: [3, 5]
   hints:
     - |
-      回想谐振子的例子：时间间隔变长以后，真实路径还是极小吗？参与比较的路径要满足什么条件？
+      路变不变，要看驻值条件变不变，不是看分数变不变。加上去的项，如果对每条参与比较的路径都一样多，就没有影响。
     - |
-      谐振子的时间间隔超过半个周期时，有的变动让作用量变小。C 要看全导数的积分剩下什么。
+      乘 2、变号以后，原来${\delta S=0}$的路还是不是？
+
+      后三个选项，试着把加上的项写成某个$F(y,t)$对时间的全导数。写不成的，就写出新的:term[拉格朗日方程]{id="physics.analytical-mechanics.lagrange-equations"}。
     - |
-      A 对，这就是哈密顿原理的内容。
+      A、B 不变：$\delta S$乘以 2 或变号，原来是零的还是零。
 
-      B 错：只保证是驻值。谐振子的时间间隔超过$\frac{\pi}{\omega}$时，真实路径就不是最小。
+      C 变了：剩下${L=\frac12m\dot y^2}$，方程是${\ddot y=0}$，球匀速走。
 
-      C 对：全导数的积分只剩端点处的值，端点固定时是常数。
+      D 不变：${mu\dot y=\dv{}{t}(muy)}$，积分只剩两端的值，对每条路径都一样。
 
-      D 错：起点、终点和起止时间都要固定。不然分部积分的端点项一般不为零。
+      E 变了：$\frac{\partial L}{\partial\dot y}$成了$m\dot y+mgt$，方程是${m\ddot y+mg+mg=0}$。也就是${\ddot y=-2g}$。
 
-      答案是 A、C。
+      所以选 C、E。
   solution: |
-    选 A、C。
+    选 C、E。C 把重力关掉了，球匀速走。E 把重力加了一倍，${\ddot y=-2g}$。
 
-    B 错，因为真实路径只保证是驻值。D 错，因为参与比较的路径，两端都必须固定。C 对，因为全导数只让作用量多出一个由端点定下的常数。
+    B 最容易选错。变号以后，原来分数最低的路变成了分数最高的。可是球要的是驻值，最低、最高都算，它照走原来的路。
+
+    D 和 E 只差一个$t$。$mu\dot y$的积分只看两端，$mgt\dot y$却不是。由${mgt\dot y=\dv{}{t}(mgty)-mgy}$，加上它就等于又加了一份$-mgy$，凭空多出一份重力。
 
 - id: p3
   tier: medium
   statement: |
-    谐振子的${L=\frac12m\dot x^2-\frac12m\omega^2x^2}$，${\omega=2\,\mathrm{rad/s}}$。真实路径$x(t)$的两端固定在${t=0}$和${t=T}$。
+    1746 年，柏林科学院院长莫佩尔蒂（Pierre Louis Maupertuis）宣布，自然界用去的作用量总是尽可能小。
 
-    考虑变动${\eta(t)=\sin\frac{2\pi t}{T}}$。$T$超过多少秒时，沿这个方向变动会让:term[作用量]{id="physics.analytical-mechanics.action"}变小？写成准确值，或保留三位有效数字。
+    1751 年，柯尼希（Samuel König）搬出一封信，据说是莱布尼茨写的。信里说，作用量通常不是最小，就是最大。
+
+    拿这一节的$S$来试一试。弹簧振子的周期是 3.0 秒，取它一段 5.0 秒的真实运动，记${T=5.0\,\mathrm{s}}$。给真实路径加上一点点${\varepsilon\eta_n}$，其中${\eta_n=\sin\frac{n\pi t}{T}}$，看:term[作用量]{id="physics.analytical-mechanics.action"}变大还是变小。
+
+    从${n=1}$起一个一个试。试到第几个，就能断定这段运动的作用量既不是最小，也不是最大？
   answer:
     type: number
-    value: pi
-    unit: |
-      $\mathrm{s}$
-  tolerance: { rel: 5.0e-3 }
+    value: 4
+    exact: true
   hints:
     - |
-      $L$是二次式，真实路径的$\delta S$又是零，所以
+      要断定它不是最小，得试出一个什么样的$n$？要断定它也不是最大，只有这样的$n$够不够？
 
-      $$
-      S[x+\varepsilon\eta]-S[x]=\varepsilon^2\int_0^T\Bigl(\frac12m\dot\eta^2-\frac12m\omega^2\eta^2\Bigr)\dd t .
-      $$
-
-      看这个积分什么时候变成负的。
+      真实路径的$\delta S$是零，所以作用量是变大还是变小，看$\varepsilon^2$那一项的正负。
     - |
-      ${\dot\eta=\frac{2\pi}{T}\cos\frac{2\pi t}{T}}$。在一个整周期上，$\sin^2$和$\cos^2$的积分都是$\frac{T}{2}$。
+      只要有一个$n$让作用量变小，它就不是最小。再有一个$n$让作用量变大，它也就不是最大。
+
+      $\varepsilon^2$的系数是$\int_0^T\bigl(\frac12m\dot\eta_n^2-\frac12m\omega^2\eta_n^2\bigr)\dd t$。
+
+      $\dot\eta_n$带出因子$\frac{n\pi}{T}$。从$0$积到$T$，正弦的平方和余弦的平方都得$\frac T2$。
     - |
-      代进去，积分等于
+      代进去，$\varepsilon^2$的系数是
 
       $$
-      \frac12m\cdot\frac{T}{2}\Bigl(\frac{4\pi^2}{T^2}-\omega^2\Bigr)=\frac{mT}{4}\Bigl(\frac{4\pi^2}{T^2}-\omega^2\Bigr) .
+      \frac{mT}{4}\Bigl(\frac{n^2\pi^2}{T^2}-\omega^2\Bigr) .
       $$
 
-      ${T>\frac{2\pi}{\omega}}$时它是负的。代入${\omega=2\,\mathrm{rad/s}}$，临界值是$\pi\,\mathrm{s}$，填 `pi` 或 3.14。
+      周期是 3.0 秒，${\omega=\frac{2\pi}{3.0}\,\mathrm{rad/s}}$。系数小于零，要
+
+      $$
+      n<\frac{\omega T}{\pi}=\frac{2\times5.0}{3.0}\approx3.3 .
+      $$
+
+      所以${n=1}$就让作用量变小，它不是最小。${n=2,3}$还是变小，真实路径看着倒像是最大。到${n=4}$，作用量变大，它也不是最大。填 4。
   solution: |
-    沿这个$\eta$变动，作用量的变化是$\varepsilon^2\cdot\frac{mT}{4}\bigl(\frac{4\pi^2}{T^2}-\omega^2\bigr)$。${T>\frac{2\pi}{\omega}=\pi\,\mathrm{s}\approx3.14\,\mathrm{s}}$时，它是负的。
+    作用量的变化是$\varepsilon^2\cdot\frac{mT}{4}\bigl(\frac{n^2\pi^2}{T^2}-\omega^2\bigr)$。${n=1,2,3}$时它小于零，${n=4}$时头一次大于零。填 4。
 
-    讲解里用的是$\sin\frac{\pi t}{T}$，临界值是$\frac{\pi}{\omega}$，来得更早。扭得越密的变动，动能那一项越大，要等更久才会让作用量变小。
+    第一个就推翻了「总是最小」。头三个又都像在替「最大」说话，试到第三个就停手的人会信了它。
+
+    其实真实路径像山口，有的方向往下，有的方向往上，既不是最小，也不是最大。信里留了「通常」两个字，这一段运动就在通常之外。今天只说作用量取驻值，道理就在这里。
+
+    这里试的是哈密顿的作用量，他们当年说的作用量是另一种定义。那时争的主要也是谁先发现。1752 年，科学院判定信是伪造的，伏尔泰（Voltaire）写小册子嘲笑莫佩尔蒂。这位柯尼希，就是[柯尼希定理](lesson:physics.newtonian-mechanics.center-of-mass-frame)的那一位。
 
 - id: p4
   tier: medium
@@ -202,58 +228,88 @@
 - id: p6
   tier: hard
   statement: |
-    计算机里没有连续的时间，只能一步一步地算。把时间区间$[0,T]$等分成$N$段，每段长${\Delta t=\frac{T}{N}}$。
+    哈雷彗星 1910 年回来以前，科威尔（Philip Cowell）和克罗姆林（Andrew Crommelin）用手算预报它的归期。他们从 1835 年那次算起，一步一步往后推，算到 1910 年。彗星在太阳附近时，一步是 2 天。飞远了，步长加倍再加倍，直到一步 256 天。
 
-    单个质点的一维路径，用各时刻的位置$x_0,x_1,\dots,x_N$近似，$x_0$、$x_N$固定。势能是$V(x)$，$V'$连续。:term[作用量]{id="physics.analytical-mechanics.action"}近似为
-
-    $$
-    S(x_1,\dots,x_{N-1})=\sum_{k=0}^{N-1}\Bigl[\frac12m\Bigl(\frac{x_{k+1}-x_k}{\Delta t}\Bigr)^2-V(x_k)\Bigr]\Delta t .
-    $$
-
-    证明：$S$作为$N-1$元函数的驻点满足
+    步长怎么能放得这么大？把时间切成每段$\Delta t$，$x_k$是第$k$个时刻的位置。用和式代替:term[作用量]{id="physics.analytical-mechanics.action"}，对各个$x_k$取驻值，做法见[第一变分与欧拉-拉格朗日方程](lesson:math.calculus-of-variations.euler-lagrange)第 7 题。得到的是
 
     $$
-    m\,\frac{x_{k+1}-2x_k+x_{k-1}}{\Delta t^2}=-V'(x_k),\qquad k=1,\dots,N-1,
+    m\,\frac{x_{k+1}-2x_k+x_{k-1}}{\Delta t^2}=-V'(x_k) .
     $$
 
-    并说明${\Delta t\to0}$时它变成什么方程。
+    知道前两个位置，就能推出下一个。他们用的也是这一类办法。先拿弹簧振子${V=\frac12m\omega^2x^2}$来试。
+
+    （1）求形如${x_k=\cos k\varphi}$的解，证明${\sin\frac\varphi2=\frac{\omega\Delta t}{2}}$，其中${0<\varphi\le\pi}$。取${\Delta t=\frac1\omega}$，算出来的振子几步摆完一个来回？真的振子呢？
+
+    （2）证明：${\Delta t<\frac2\omega}$时，不论$x_0$、$x_1$是多少，算出来的振子都不会越摆越大。${\Delta t>\frac2\omega}$时会怎样？
+
+    （3）彗星不是弹簧振子，只作粗略的估计。把$\omega$取作离太阳同样远的圆轨道的角速度。离太阳$r$天文单位处，$\frac1\omega$约是$58\,r^{3/2}$天。
+
+    彗星最近时${r\approx0.59}$，步长开始用 256 天时${r\approx18}$。两处的$\omega\Delta t$各是多少？要是从头到尾都用 256 天，或者都用 2 天，会怎样？
   hints:
     - |
-      驻点就是所有偏导数$\frac{\partial S}{\partial x_k}$都为零的点。数一数，$x_k$出现在和式的哪几项里。
+      把$V'$代进去，方程成了${x_{k+1}-2x_k+x_{k-1}=-(\omega\Delta t)^2x_k}$。（1）用和差化积，把$\cos(k+1)\varphi+\cos(k-1)\varphi$合起来。
+
+      （2）的后一半，余弦的解没有了，试试每一步乘上同一个数的解。
     - |
-      $x_k$只出现在三处：
+      （1）${\cos(k+1)\varphi+\cos(k-1)\varphi=2\cos k\varphi\cos\varphi}$，再用${1-\cos\varphi=2\sin^2\frac\varphi2}$。
 
-      - 第$k-1$项的动能$\frac12m\frac{(x_k-x_{k-1})^2}{\Delta t}$。
-      - 第$k$项的动能$\frac12m\frac{(x_{k+1}-x_k)^2}{\Delta t}$。
-      - 第$k$项的势能$-V(x_k)\Delta t$。
+      （2）$\sin k\varphi$也是解。两个解怎样组合，才能凑出任意的$x_0$、$x_1$？步长太大时，试${x_k=(-s)^k}$，${s>0}$。
+
+      （3）先算$\frac1\omega$是多少天，再和步长比。界限是${\omega\Delta t=2}$。
     - |
-      取${1\le k\le N-1}$。含$x_k$的只有三处：前一段的动能、后一段的动能，和势能$-V(x_k)\Delta t$。逐项求偏导数：
+      （1）代入${V'(x)=m\omega^2x}$，方程是
 
       $$
-      \frac{\partial S}{\partial x_k}=m\frac{x_k-x_{k-1}}{\Delta t}-m\frac{x_{k+1}-x_k}{\Delta t}-V'(x_k)\,\Delta t .
+      x_{k+1}-2x_k+x_{k-1}=-(\omega\Delta t)^2x_k .
       $$
 
-      令它为零，两边除以$-\Delta t$，再移项，就是
+      取${x_k=\cos k\varphi}$，左边等于
 
       $$
-      m\,\frac{x_{k+1}-2x_k+x_{k-1}}{\Delta t^2}=-V'(x_k) .
+      2\cos k\varphi\,(\cos\varphi-1)=-4\sin^2\frac\varphi2\,\cos k\varphi .
       $$
 
-      再看${\Delta t\to0}$。设各$x_k$是一条二阶可导的路径$x(t)$在${t_k=k\Delta t}$处的值。由泰勒公式（Taylor's formula），
+      要它对每个$k$都等于右边，就得${4\sin^2\frac\varphi2=(\omega\Delta t)^2}$。${0<\varphi\le\pi}$时$\sin\frac\varphi2$是正的，开方就是要证的式子。
+
+      取${\Delta t=\frac1\omega}$，则${\sin\frac\varphi2=\frac12}$，${\varphi=\frac\pi3}$。正好 6 步一个来回：$1,\frac12,-\frac12,-1,-\frac12,\frac12$，又回到 1。
+
+      真的振子一个周期是$\frac{2\pi}\omega$，合$2\pi$步，约 6.28 步。步子这么粗，周期也只短了不到 5%。
+
+      （2）${\omega\Delta t<2}$时，由（1）能解出$\varphi$，而且${0<\varphi<\pi}$。同样的算法说明$\sin k\varphi$也是解，所以
 
       $$
-      x(t_k\pm\Delta t)=x(t_k)\pm\dot x(t_k)\Delta t+\frac12\ddot x(t_k)\Delta t^2+o(\Delta t^2) .
+      x_k=A\cos k\varphi+B\sin k\varphi
       $$
 
-      两式相加，再减去$2x(t_k)$，一次项抵消。除以$\Delta t^2$，左边的分式就趋于$\ddot x(t_k)$。
+      也是解。取${A=x_0}$，${B=\frac{x_1-x_0\cos\varphi}{\sin\varphi}}$，头两个位置就都对上了。
 
-      所以方程变成${m\ddot x=-V'(x)}$。这正是由${L=\frac12m\dot x^2-V(x)}$得到的:term[拉格朗日方程]{id="physics.analytical-mechanics.lagrange-equations"}。
+      方程由前两个数定出下一个，所以算出来的只能是它。它的绝对值不超过${|A|+|B|}$，不会越摆越大。
 
-      可见哈密顿原理就像多元函数求驻点，只是变量有无穷多个。
+      ${\omega\Delta t>2}$时，试${x_k=(-s)^k}$。代进去，约掉$(-s)^k$，得
 
-      这个差分格式在模拟里也常用：知道$x_{k-1}$和$x_k$，就能算出$x_{k+1}$。步长取得够小时，能量的误差通常只是来回起伏，长时间下来也不会越积越大。这一点这里不证。
+      $$
+      s+\frac1s=(\omega\Delta t)^2-2>2 .
+      $$
+
+      它有两个正根，乘积是 1，一个大于 1，记作$s$，另一个是$\frac1s$。所以算出来的是${x_k=C(-s)^k+D(-\frac1s)^k}$，两个系数由$x_0$、$x_1$定。
+
+      只要${C\ne0}$，$x_k$就一正一负地来回跳，绝对值越来越大，趋于无穷。真的振子可不会这样，这是步子太大造出来的。恰好${\omega\Delta t=2}$时，$(-1)^k$和$k(-1)^k$都是解，后一个也会越来越大。
+
+      （3）在最近处，${\frac1\omega\approx58\times0.59^{3/2}\approx26}$天，${\omega\Delta t\approx\frac{2}{26}\approx0.08}$。在 18 天文单位处，${\frac1\omega\approx58\times18^{3/2}\approx4400}$天，${\omega\Delta t\approx\frac{256}{4400}\approx0.06}$。
+
+      步长差了 128 倍，$\omega\Delta t$却差不多，都离 2 很远。要紧的不是一步有多少天，是一步占了当地「一圈」的几分之几。
+
+      都用 256 天，到了太阳附近，${\omega\Delta t\approx\frac{256}{26}\approx10}$，远远超过 2，算出来的彗星不知会飞到哪里去。都用 2 天倒是稳当，可是 75 年左右一圈，要用手算约一万四千步。
+
+      他们的算法比这里的多带几项修正，每一步算得更准。预报的日子，只比彗星真正过近日点早了约三天。
   reference: |
-    $x_k$只出现在第$k-1$、$k$项：$\frac{\partial S}{\partial x_k}=m\frac{x_k-x_{k-1}}{\Delta t}-m\frac{x_{k+1}-x_k}{\Delta t}-V'(x_k)\Delta t=0$，即$m\frac{x_{k+1}-2x_k+x_{k-1}}{\Delta t^2}=-V'(x_k)$。二阶差商在$\Delta t\to0$时趋于$\ddot x$，得$m\ddot x=-V'(x)$，即拉格朗日方程。哈密顿原理是多元驻点问题的连续极限。
+    （1）代入得$-4\sin^2\frac\varphi2\cos k\varphi=-(\omega\Delta t)^2\cos k\varphi$，故$\sin\frac\varphi2=\frac{\omega\Delta t}2$。$\Delta t=\frac1\omega$时$\varphi=\frac\pi3$，6 步一个来回，真的是$2\pi\approx6.28$步。
+
+    （2）$\omega\Delta t<2$时$0<\varphi<\pi$，通解$A\cos k\varphi+B\sin k\varphi$能配任意$x_0$、$x_1$（$\sin\varphi\ne0$），递推唯一，所以有界。$\omega\Delta t>2$时$x_k=C(-s)^k+D(-1/s)^k$，$s+\frac1s=(\omega\Delta t)^2-2>2$，$s>1$，$C\ne0$时无界；$C=0$是例外的初值。等于 2 时有$k(-1)^k$，也无界。
+
+    （3）0.59 天文单位处$\frac1\omega\approx26$天，$\omega\Delta t\approx0.08$；18 天文单位处约 4400 天，$\omega\Delta t\approx0.06$。全用 256 天，近日点附近$\omega\Delta t\approx10>2$，发散；全用 2 天，一圈约一万四千步。量级对就行。
+
+    史实：步长 2 天到 256 天见两人 1910 年的论文《论哈雷彗星的回归》。他们预报 4 月 17 日前后过近日点，实际是 4 月 20 日。他们的办法用二阶差分外推，带高阶修正，不是恰好这个格式。
 
 - id: p7
   tier: thinking

@@ -1,41 +1,105 @@
 - id: p1
   tier: easy
   statement: |
-    设$f(x)=x^2$（$-\pi\le x\le\pi$）。求它的:term[傅里叶系数]{id="math.analysis.fourier-coefficients"}$a_0$。（可以填精确的式子，也可以保留三位小数）
+    手机上网时，基站把几百路信号叠在一起同时发。收到的一小段，换算到$[-\pi,\pi]$上，是
+
+    $$
+    f(x)=c_1\cos x+c_2\cos2x+\cdots+c_{600}\cos600x .
+    $$
+
+    要传的数就是这些$c_n$（这里简化了）。手机算$\frac1\pi\int_{-\pi}^{\pi}f(x)\cos7x\dd x$，读出$c_7$。
+
+    路上，$f$里会混进别的东西。下面五样里，哪几样混进来，读出的$c_7$仍然一点不错？
   answer:
-    type: number
-    value: 2*pi^2/3
-  tolerance: { abs: 0.0005 }
+    type: choice
+    multiple: true
+    options:
+      - |
+        很弱的$0.1\cos6.5x$，频率和哪一路都不同
+      - |
+        一声短促的「咔嗒」：在$[0,0.1]$上加$1$，别处不加
+      - |
+        $100\cos8x$，隔壁第$8$路忽然强了许多
+      - |
+        第$7$路自己的回声，晚到了一点：$0.5\cos7(x-0.1)$
+      - |
+        $5\sin7x$，频率和第$7$路一模一样
+    value: [3, 5]
   hints:
     - |
-      在$a_n$的公式里取${n=0}$，$\cos0x$是多少？
+      混进来的东西记作$u(x)$。积分可以拆成两份，读数只多出$\frac1\pi\int_{-\pi}^{\pi}u(x)\cos7x\dd x$。它在哪几个选项里是$0$？
     - |
-      ${\cos0x=1}$，所以${a_0=\frac1\pi\int_{-\pi}^{\pi}x^2\dd x}$。
+      先看定理 1 管得住哪几个。$\cos6.5x$在三角函数系里吗？D 可以用和角公式展开。
     - |
-      ${a_0=\frac1\pi\int_{-\pi}^{\pi}x^2\dd x=\frac1\pi\cdot\frac{2\pi^3}{3}=\frac{2\pi^2}{3}\approx6.580}$。
-  solution: |
-    ${a_0=\frac1\pi\int_{-\pi}^{\pi}x^2\dd x=\frac{2\pi^2}{3}\approx6.580}$，填 `2*pi^2/3`。
+      混进来的东西记作$u$，读数多出$\frac1\pi\int_{-\pi}^{\pi}u(x)\cos7x\dd x$。
 
-    级数的常数项是它的一半$\frac{\pi^2}3$，正是$x^2$在$[-\pi,\pi]$上的平均值。
+      C、E 不影响。$\cos8x$和$\sin7x$都是三角函数系里和$\cos7x$不同的函数。由定理 1，它们和$\cos7x$正交，前面乘多大的数都一样。
+
+      A 有影响。用积化和差，
+
+      $$
+      \int_{-\pi}^{\pi}\cos6.5x\cos7x\dd x=\frac{\sin0.5\pi}{0.5}+\frac{\sin13.5\pi}{13.5}=2-\frac1{13.5} ,
+      $$
+
+      不是$0$。
+
+      B 有影响，多出${\frac1\pi\int_0^{0.1}\cos7x\dd x=\frac{\sin0.7}{7\pi}}$，不是$0$。
+
+      D 有影响。${\cos7(x-0.1)=\cos0.7\cos7x+\sin0.7\sin7x}$，读数多出$0.5\cos0.7$。
+
+      所以选 C、E。
+  solution: |
+    读数多出的是$\frac1\pi\int_{-\pi}^{\pi}u(x)\cos7x\dd x$，$u$是混进来的东西。由定理 1，$\cos8x$、$\sin7x$都和$\cos7x$正交，所以 C、E 不影响。
+
+    A 多出约 0.061，B 多出约 0.029，D 多出约 0.382，都不是 0。
+
+    隔壁一路再强也不碍事，很弱的$\cos6.5x$反而碍事。别的频率碍不碍事，不看强弱，看它在这一段里振动的次数是不是整数。
+
+    4G 就是这样定的：每段约 66.7 微秒，相邻两路相差 15 千赫，一段里正好多振一次。同一个频率上，$\cos$和$\sin$还能各送一个数。
 
 - id: p2
   tier: easy
   statement: |
-    设${f(x)=3+2\cos4x-\sin5x}$。求它的傅里叶系数，依次填$a_0$、$a_4$。
+    1714 年，小提琴家塔尔蒂尼（Giuseppe Tartini）同时拉响两个音，却听见了第三个音，比两个都低。琴上没有人在拉这个音。
+
+    亥姆霍兹（Hermann von Helmholtz）后来的一种解释是，耳朵会把声音稍稍弄走样。设传进来的是${s=\cos4x+\cos5x}$，到了耳朵里变成${f=s+0.1s^2}$（式子和数是设的）。
+
+    求$f$的:term[傅里叶系数]{id="math.analysis.fourier-coefficients"}。不算$a_0$，不等于 0 的$a_n$里，$n$最小的是哪一个？依次填这个$n$和$a_n$的值。
   answer:
     type: tuple
-    value: [6, 2]
+    value: [1, 1/10]
   hints:
     - |
-      $f$是三角多项式，用定理 2。注意常数项和$a_0$的关系。
+      把$s^2$展开，用积化和差公式写成三角多项式。定理 2 说，系数可以直接读出来。
     - |
-      傅里叶级数的常数项是$\frac{a_0}{2}$。
+      ${s^2=\cos^24x+\cos^25x+2\cos4x\cos5x}$。最后一项等于哪两个余弦之和？
     - |
-      由定理 2，$f$的傅里叶系数就是它自己的系数。常数项${\frac{a_0}{2}=3}$，所以${a_0=6}$。$\cos4x$的系数是$2$，所以${a_4=2}$。
+      逐项化开：
 
-      也可以直接积分。$2\cos4x$和$\sin5x$在一个周期上的积分都是 0，所以${a_0=\frac1\pi\cdot3\cdot2\pi=6}$。
+      $$
+      \begin{aligned}
+      \cos^24x&=\tfrac12+\tfrac12\cos8x,\\
+      \cos^25x&=\tfrac12+\tfrac12\cos10x,\\
+      2\cos4x\cos5x&=\cos x+\cos9x.
+      \end{aligned}
+      $$
+
+      所以
+
+      $$
+      \begin{aligned}
+      f(x)={}&0.1+0.1\cos x+\cos4x+\cos5x\\
+      &+0.05\cos8x+0.1\cos9x+0.05\cos10x .
+      \end{aligned}
+      $$
+
+      由定理 2，系数直接读出来。不算$a_0$，最小的$n$是 1，${a_1=0.1}$。答案是$(1,\ 0.1)$。
   solution: |
-    常数项${\frac{a_0}{2}=3}$，所以${a_0=6}$。$\cos4x$的系数是$2$，所以${a_4=2}$。填 `6, 2`。
+    $s^2$里的交叉项是${2\cos4x\cos5x=\cos x+\cos9x}$。其余的项只含常数、$\cos8x$和$\cos10x$。由定理 2，最小的$n$是 1，${a_1=0.1}$。填 `1, 0.1`。
+
+    传进来的只有$4$和$5$，耳朵里却多出了$1$，正好是两者之差。这就是比两个音都低的第三个音，现在叫差音（difference tone）。
+
+    它对音准很敏感。每秒$400$次和$500$次的两个音，差音是$100$次。高的那个偏到$505$次，只偏了 1%，差音就到了$105$次，偏了 5%。
 
 - id: p3
   tier: medium

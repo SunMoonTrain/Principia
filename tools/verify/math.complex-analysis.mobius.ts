@@ -8,13 +8,19 @@ import { Complex, cx, I, imageOfCircleLine, INF, isInf, Mobius, mobiusFromPoints
 export const verification: Verification = {
   lesson: 'math.complex-analysis.mobius',
   notes: {
-    p1: '直接做复数除法 (1 − i)/(1 + i)。',
+    p1: '两种办法：从 5 起把 y = 1/(1 − x) 反解成 x = 1 − 1/y，一下一下倒推 100 次；系数矩阵连乘 100 次得到总的变换，求逆再代入 5。都不用「三下回原处」。',
     p2: '对每个函数，用三个点的像拟合一个分式线性变换（mobiusFromPoints，解线性方程组；三点的像重合时拟合不出来），再在另外 5 个点上核对和原函数一致才算。',
     p3: '圆上取三点 1、3、2 + i，求它们在 1/z 下的像，过三个像点作圆（imageOfCircleLine），不用圆心、半径的公式。',
     p4: '由三对点 0 ↦ i、1 ↦ 1、∞ ↦ −1 解出系数（mobiusFromPoints，不用交比），再代入 −1。',
   },
   compute() {
-    const p1 = cx(1, -1).div(cx(1, 1));
+    let p1 = 5;
+    for (let k = 0; k < 100; k++) p1 = 1 - 1 / p1;
+    const key = new Mobius(0, 1, -1, 1);
+    let total = key;
+    for (let k = 1; k < 100; k++) total = key.compose(total);
+    const back = total.inverse().apply(5);
+    if (isInf(back) || !back.isClose(cx(p1), 1e-9)) throw new Error('p1：两种办法不一致');
 
     const fs: ((z: Complex) => Complex)[] = [(z) => z.scale(2).add(1).div(z.add(3)), (z) => z.add(1).div(z.scale(2).add(2)), (z) => cx(1).div(z), (z) => z.mul(z)];
     const fitPts = [cx(0.3, 0.1), cx(-1.7, 0.4), cx(2.2, -0.9)];
@@ -44,7 +50,7 @@ export const verification: Verification = {
     const p4 = T.apply(cx(-1));
     if (isInf(p4)) throw new Error('p4：T(−1) 不应是 ∞');
     return {
-      p1: { type: 'tuple', value: [p1.re, p1.im] },
+      p1: { type: 'number', value: p1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'tuple', value: [img.center.re, img.radius] },
       p4: { type: 'tuple', value: [p4.re, p4.im] },

@@ -1,7 +1,8 @@
 // 独立验算 physics.newtonian-mechanics.rockets 的 p1–p4（简单题、中等题）。
 // 两套算法：一是讲解里的式子（反冲、火箭方程、推力 u|dm/dt|）；二是不用这些式子：
 // p1 把枪和子弹之间一对内力交给四阶龙格-库塔法积分；p3 把燃气一小份一小份地喷出，每一份单独用动量守恒，
-// 喷到速度达到 5.0 km/s 为止；p4 把竖直起飞的速度积分一小段，数值求导得 t = 0 的加速度。选择题用具体例子逐条核对。
+// 喷到速度达到 11.3 km/s 为止；p4 让火箭斜着飞，积分火箭的运动，由数值求导的加速度减去重力加速度得座椅的力。
+// 选择题用具体例子逐条核对。
 // 单独运行：npx tsx tools/verify/physics.newtonian-mechanics.rockets.ts
 
 import { fileURLToPath } from 'node:url';
@@ -20,9 +21,9 @@ export const verification: Verification = {
   lesson: 'physics.newtonian-mechanics.rockets',
   notes: {
     p1: 'v = mv_弹/M = 0.010 × 800/4.0；和积分核对：枪和子弹之间一对内力 A sin(πt/τ)，二分出让子弹达到 800 m/s 的 A，读出枪的速度。',
-    p2: '逐条用例子（u = 2 km/s）：A 质量比都是 4、每秒喷出 1 kg 和 10 kg 两种烧法，积分出的末速度相同（对）；B 同一例子，烧得快并不更快（错）；C u ln R² = 2u ln R，R = 3 时 4.39 km/s 两边相等（对）；D 每秒喷出 1 kg、m₀ = 10 kg，第 0 s、第 5 s 的加速度 0.2、0.4 km/s²（错）；E u ln 2 = 0.693u（对）。',
-    p3: '燃料比例 1 − e^{−Δv/u} = 1 − e^{−2.5}；和逐份喷气核对：每次喷出 m₀ 的 10⁻⁶，每一份单独用动量守恒（Δv = u·δ/m），喷到速度达到 5.0 km/s，剩下的质量就是燃料烧完时的质量。',
-    p4: 'a = (u|dm/dt| − m₀g)/m₀ = (6.0 − 4.9) × 10⁶/5.0 × 10⁵；和求导核对：m dv/dt = u|dm/dt| − mg 积到 t = 0.001 s，v/t 和二阶差分外推到 t = 0。',
+    p2: '逐条用例子（u = 2 km/s）：A 从静止出发积分，质量剩 1/3 和 1/10 时比较动量 mv，后一个小（错），两个动量又和 u ln R / R 核对；B 质量比 5 的火箭，漆少 1 kg、燃料加 3 kg 各积分一次，前一种的末速度大（对），和直接比质量比 999/199 > 1003/200 的结论相同，又核对燃料加 4 kg 时两者多得的速度相差不到百分之一；C u ln R² = 2u ln R，R = 3 时 4.39 km/s 两边相等（对）；D 每秒喷出 1 kg、m₀ = 10 kg，第 0 s、第 5 s 的加速度 0.2、0.4 km/s²（错）；E u ln 2 = 0.693u（对）。',
+    p3: '燃料 = e^{Δv/u} − 1 = e^{11.3/3.54} − 1（t）；和逐份喷气核对：从末质量 1 倒着加，每次加上剩余质量的 10⁻⁶，每一份单独用动量守恒，加到速度的增加满 11.3 km/s。',
+    p4: 'F/(mg)：四台时 F = 4 × 7.8 × 10⁶ N，五台时 5 × 7.8 × 10⁶ N，m 都是 1.10 × 10⁶ − 4 × 2600 × 26 kg；和积分核对：推力和水平成 25°，二维积分到燃料用完（四台 26 s，五台 20.8 s），由末尾两步的速度差求加速度，减去重力加速度取大小。',
   },
   compute() {
     // p1（m/s）
@@ -38,10 +39,14 @@ export const verification: Verification = {
 
     // p2
     const u = 2;
-    const slow = burn(40, 10, u, 1);
-    const fast = burn(40, 10, u, 10);
-    const optA = Math.abs(slow - fast) < 1e-6;
-    const optB = fast > slow + 1e-6;
+    const third = agree((1 / 3) * burn(30, 10, u, 1), (u * Math.log(3)) / 3, 'A 剩 1/3 时的动量', 1e-6);
+    const tenth = agree((1 / 10) * burn(100, 10, u, 1), (u * Math.log(10)) / 10, 'A 剩 1/10 时的动量', 1e-6);
+    const optA = tenth > third;
+    const base = burn(1000, 200, u, 1);
+    const lighter = burn(999, 199, u, 1) - base;
+    const optB = lighter > burn(1003, 200, u, 1) - base; // 漆少 1 kg，比燃料多 3 kg 快
+    check(optB === 999 / 199 > 1003 / 200, 'B 由质量比直接比较，结论相同');
+    check(Math.abs(lighter / (burn(1004, 200, u, 1) - base) - 1) < 0.01, 'B 要多装约 4 kg 燃料才抵得上');
     const optC = Math.abs(2 * u * Math.log(3) - u * Math.log(9)) < 1e-12;
     const aAt = (t: number) => (u * 1) / (10 - 1 * t);
     const optD = Math.abs(aAt(0) - aAt(5)) < 1e-12;
@@ -49,40 +54,51 @@ export const verification: Verification = {
     check(aAt(5) > aAt(0), 'D 的加速度在变大');
     const p2 = chosen([optA, optB, optC, optD, optE]);
 
-    // p3（%）
-    const uu = 2;
-    const target = 5;
-    const delta = 1e-6;
+    // p3（t）：倒着算，从剩下的 1 t 开始，把喷掉的燃气一份份加回去
+    const uu = 3.54;
+    const target = 11.3;
     let m = 1;
     let v = 0;
+    const eps = 1e-6;
     while (v < target) {
-      const dv = (uu * delta) / m;
+      const dm = m * eps;
+      const dv = (uu * dm) / (m + dm / 2); // 这一份喷出时火箭的平均质量
       if (v + dv >= target) {
-        // 最后一份只喷够需要的那一点
-        m -= ((target - v) * m) / uu;
-        v = target;
+        m += (dm * (target - v)) / dv;
         break;
       }
       v += dv;
-      m -= delta;
+      m += dm;
     }
-    const p3 = agree(100 * (1 - m), 100 * (1 - Math.exp(-target / uu)), 'p3 燃料占的比例', 1e-5);
+    const p3 = agree(m - 1, Math.exp(target / uu) - 1, 'p3 燃料的质量', 1e-6);
 
-    // p4（m/s²）
-    const m0 = 5e5;
-    const rate = 2e3;
-    const ue = 3e3;
-    const vAt = (t: number) => rk4((s) => [(ue * rate) / (m0 - rate * s) - g], [0], 0, t, 200)[0];
-    const h = 1e-3;
-    const aNum = 2 * (vAt(h) / h) - vAt(2 * h) / (2 * h); // v/t 的理查森外推，消去 O(t) 项
-    const formula4 = (ue * rate - m0 * g) / m0;
-    const p4 = agree(aNum, formula4, 'p4 刚起飞时的加速度', 1e-6);
+    // p4（座椅的力是体重的几倍）
+    const mCut = 1.1e6;
+    const rate = 2.6e3;
+    const ue = 3.0e3;
+    const mEnd = mCut - 4 * rate * 26;
+    const seat = (n: number): number => {
+      const tEnd = (mCut - mEnd) / (n * rate);
+      const th = (25 * Math.PI) / 180;
+      const rhs = (t: number): number[] => {
+        const a = (n * rate * ue) / (mCut - n * rate * t);
+        return [a * Math.cos(th), a * Math.sin(th) - g];
+      };
+      const h = 1e-3;
+      const v1 = rk4(rhs, [2000, 1000], 0, tEnd - h, 4000);
+      const v2 = rk4(rhs, v1, tEnd - h, tEnd, 10);
+      return Math.hypot((v2[0] - v1[0]) / h, (v2[1] - v1[1]) / h + g) / g;
+    };
+    const f4 = (n: number) => (n * rate * ue) / mEnd / g;
+    agree(seat(4), f4(4), 'p4 关掉一台', 1e-4);
+    agree(seat(5), f4(5), 'p4 一直不关', 1e-4);
+    const p4 = [f4(4), f4(5)];
 
     return {
       p1: { type: 'number', value: p1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: p3 },
-      p4: { type: 'number', value: p4 },
+      p4: { type: 'tuple', value: p4 },
     };
   },
 };

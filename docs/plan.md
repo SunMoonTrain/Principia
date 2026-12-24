@@ -3384,6 +3384,10 @@ math.analysis.completeness:
   - 换题第四波的光学、线性代数，第五波的常微分方程、热学（2026-12-24，sw404、sw408、sw506、sw508）：20 节 40 道，试做评「一般」的都改完复试，全部「想做」。`vector-spaces`第 4、6 题因为撞车又换过一次（按键电话的双音、德恩 1903 年的剪纸问题），另请会话只看题面做过。
     - 双筒望远镜里棱镜倒像的两问（为什么不镀膜、为什么两块互相垂直）随`optical-instruments`第 7 题换掉，全站没有别处讲了，想留可以写进`total-internal-reflection`。
     - `exact-equations`第 1、4 题都是「哪些恰当」的多选，以后换第 4 题时宜换题型。
+  - 换题第四到六波的八组（2026-12-24，sw401、sw402、sw403、sw505、sw507、sw606、sw607、sw608）：电磁学、微积分、力学、数学分析、分析力学、多变量微积分、复分析、振动与波，33 节 82 道，试做评「一般」的都改完复试，全部「想做」。`poynting-theorem`、`maximum-modulus`、`singularities`只改了引用。
+    - `laplace-equation`第 218 行引复分析调和函数第 7 题（1），那题已换，等 sw708 并回以后改，全文见`docs/reviews/swap-sw607.md`「要改的引用」第 6 条。
+    - `volumes`第 1 题的草案也是酒桶，`lagrange-multipliers`第 8 题已经用了开普勒的酒桶，换那一题时避开。
+    - 复分析的多选正确选项 E 偏少（2 个），微积分的单选 A 14、E 6，收尾配平时管。
 - 批次 31、32（2026-12-23 你定的范围，两批同时写）：
   - 批次 31：量子力学剩下的 27 节、热学剩下的 3 节；批次 32：微分几何剩下的 15 节、广义相对论剩下的 18 节。四份决定稿在 `docs/decisions/batch-31-*.md`、`batch-32-*.md`，各由没参与起草的会话核过一遍，共改了 74 处；你当天都照推荐批了。
   - 新建八节（写成 `written` 以后撤不回），全站 726 节：量子力学 `composite-systems`「两个系统合起来」、`bloch-electrons`「能带中的电子与有效质量」、`spin-orbit-coupling`「自旋-轨道耦合」，热学 `white-dwarfs`「白矮星与钱德拉塞卡极限」，微分几何 `tensor-covariant-derivative`「张量的协变导数」、`integration-on-manifolds`「定向与流形上的积分」，广义相对论 `gravitational-wave-sources`「引力波的产生与双星并合」、`gravitational-lensing`「引力透镜」。批次 31 变成 34 节、8 波，批次 32 变成 37 节、14 波。

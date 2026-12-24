@@ -297,5 +297,5 @@ ${h\to0}$时，$\varphi(g(h))$趋于$\varphi(0)$，所以右边趋于 0。在${g
 ## 常见误区
 
 - 「用直线代替曲线，误差$r(h)$趋于$0$，就是:term[可导]{id="math.analysis.differentiable-function"}。」不够：只要$f$在$a$处:term[连续]{id="math.analysis.continuous-function"}，不管$A$取什么数，误差都趋于 0。可导要的是误差除以$h$以后还趋于 0。
-- 「对称差商（symmetric difference quotient）$\frac{f(a+h)-f(a-h)}{2h}$有:term[极限]{id="math.analysis.function-limit"}，$f$就在$a$处可导。」不对：$|x|$在$0$处的对称差商恒为$0$，它却不可导。反过来，可导时对称差商一定趋于$f'(a)$，算法和第 4 题一样。
+- 「对称差商（symmetric difference quotient）$\frac{f(a+h)-f(a-h)}{2h}$有:term[极限]{id="math.analysis.function-limit"}，$f$就在$a$处可导。」不对：$|x|$在$0$处的对称差商恒为$0$，它却不可导。反过来，可导时对称差商一定趋于$f'(a)$，这是第 6 题（1）的特例。
 - 「在一点可导，在它附近也可导。」不对，反例见[导数的定义](lesson:math.calculus.derivative)第 5 题：有理数处取$x^2$，无理数处取$0$。${\bigl|\frac{f(h)}{h}\bigr|\le|h|}$，所以它在 0 处可导。在别的点$a$，沿有理数列函数值趋于$a^2$，沿无理数列却趋于 0，连连续都谈不上。

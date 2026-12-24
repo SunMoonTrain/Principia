@@ -1,29 +1,32 @@
 // 独立验算 physics.newtonian-mechanics.work-energy 的 p1–p4（简单题、中等题）。
-// 两套算法：一是讲解里的式子（W = F·Δr、∫F dx、动能定理、P = F·v）；二是不用这些式子：
-// p1 让雪橇按一个不均匀的 x(t) 走，把功率 F·v 对时间数值积分；p3 把运动方程交给四阶龙格-库塔法积到 x = 3；
-// p4 把钢索做的总功按「动能的增加 + 重力势能的增加」写成时间的函数，再数值求导得功率。选择题用具体例子逐条核对。
+// 两套算法：一是讲解里的式子（∫F dx、动能定理、P = F·v）；二是不用这些式子：
+// p1 两辆车用同一个减速度各自积分，慢车停下的地方就是障碍，读出快车到那里的速度；p3 把弹丸的运动方程交给四阶龙格-库塔法
+// 积到枪口；p4 把钢索做的总功按「动能的增加 + 重力势能的增加」写成时间的函数，再数值求导得功率。选择题用具体例子逐条核对。
 // 单独运行：npx tsx tools/verify/physics.newtonian-mechanics.work-energy.ts
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { agree, check, chosen, deg, deriv, integrate, linear, rk4Until } from './physics.newtonian-mechanics._nm.ts';
+import { agree, check, chosen, deriv, linear, rk4Until } from './physics.newtonian-mechanics._nm.ts';
 
 const g = 9.8;
 
 export const verification: Verification = {
   lesson: 'physics.newtonian-mechanics.work-energy',
   notes: {
-    p1: 'W = F d cos30° = 80 × 10 × cos30°；和积分核对：雪橇按 x(t) = 10 sin(πt/2)（0 ≤ t ≤ 1 s）走 10 m，功率 F·v = 80 cos30° · ẋ 对时间求积。',
+    p1: 'v = √(120² − 100²) km/h；和积分核对：减速度取 7 m/s²（结果和它无关，另取 4 m/s² 再算一次），慢车积到停下得障碍的位置，快车积到那里读出速度。',
     p2: '逐条用例子：A 推力 10 N、摩擦力 4 N 推箱子走 1 m，摩擦力做 −4 J，动能却增加 6 J（错）；B 匀速圆周运动，合力做功 0，速度方向变了（错）；C 竖直上抛回到原处，动能相同，模拟里重力做的功为 0（对）；D P = Fv、P 不变，v 从 10 到 20 m/s 时 F 从 P/10 降到 P/20（对）；E 上抛回到原处，重力 mg 走过路程 2h，做功却是 0（错）。',
-    p3: 'W = ∫₁³ 3x² dx = 26 J，v = √(2W/m)；和积分核对：2.0 ẍ = 3x² 从 x = 1、v = 0 积到 x = 3。',
+    p3: 'W = 69800 mg x₀ ln(L/x₀)，v = √(2W/m)；和积分核对：ẍ = 69800 g x₀/x 从 x₀ = 0.0667 m、v = 0 积到 x = 1.143 m。',
     p4: 'T = m(g + a)，P = T·at；和求导核对：钢索做的总功 W(t) = ½m(at)² + mg·½at²，在 t = 3 s 数值求导。',
   },
   compute() {
-    // p1（J）
-    const F = 80;
-    const th = 30 * deg;
-    const W1 = integrate((t) => F * Math.cos(th) * 10 * (Math.PI / 2) * Math.cos((Math.PI * t) / 2), 0, 1);
-    const p1 = agree(W1, F * 10 * Math.cos(th), 'p1 拉力的功', 1e-12);
+    // p1（km/h）
+    const crash = (a: number): number => {
+      const slow = rk4Until(linear(() => -a), [0, 100 / 3.6], 0, 1e-3, 1e7, (_t, s) => -s[1]);
+      const fast = rk4Until(linear(() => -a), [0, 120 / 3.6], 0, 1e-3, 1e7, (_t, s) => s[0] - slow.y[0]);
+      return fast.y[1] * 3.6;
+    };
+    agree(crash(4), crash(7), 'p1 和减速度的大小无关', 1e-9);
+    const p1 = agree(crash(7), Math.sqrt(120 ** 2 - 100 ** 2), 'p1 快车撞上时的车速', 1e-9);
 
     // p2
     const optA = 10 * 1 - 4 * 1 < 0; // 合力做 6 J，动能增加
@@ -39,10 +42,11 @@ export const verification: Verification = {
     const p2 = chosen([optA, optB, optC, optD, optE]);
 
     // p3（m/s）
-    const m = 2;
-    const e = rk4Until(linear((_t, x) => (3 * x * x) / m), [1, 0], 0, 1e-4, 1e7, (_t, s) => s[0] - 3);
-    const W3 = 3 ** 3 - 1 ** 3;
-    const p3 = agree(e.y[1], Math.sqrt((2 * W3) / m), 'p3 速率', 1e-9);
+    const k = 69800;
+    const x0 = 0.0667;
+    const L = 1.143;
+    const e = rk4Until(linear((_t, x) => (k * g * x0) / x), [x0, 0], 0, 1e-7, 1e7, (_t, s) => s[0] - L);
+    const p3 = agree(e.y[1], Math.sqrt(2 * k * g * x0 * Math.log(L / x0)), 'p3 出枪口的速率', 1e-8);
 
     // p4（W）
     const M = 500;

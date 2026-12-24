@@ -1,91 +1,158 @@
 - id: p1
   tier: easy
   statement: |
-    质量${m=0.5\,\mathrm{kg}}$的质点在平面上运动，用极坐标写出${L=\frac12m(\dot r^2+r^2\dot\varphi^2)-V(r)}$。某一时刻${r=2\,\mathrm{m}}$、${\dot\varphi=3\,\mathrm{rad/s}}$。求和$\varphi$对应的:term[广义动量]{id="physics.analytical-mechanics.generalized-momentum"}$p_\varphi$。
+    两辆一样的自行车，骑车的两个人也一样重。甲换上轻一些的轮圈和轮胎，减掉 0.50 千克。乙不换轮子，只在车架上减。
+
+    两人都坐在车上，从静止起，被同样大小的力往前推了同样长的时间。要两辆车最后一样快，乙得从车架上减掉多少千克？先猜一个数，再算。
+
+    轮圈和轮胎当作全集中在轮子的边上，轮子其余的部分算在车架里。推力水平，作用在车架上。路是平的，轮子不打滑，别的阻力不计。
   answer:
     type: number
-    value: 6
+    value: 1
     unit: |
-      $\mathrm{kg\cdot m^2/s}$
+      $\mathrm{kg}$
   hints:
     - |
-      用定义${p_\varphi=\frac{\partial L}{\partial\dot\varphi}}$。
+      取车往前走的距离$x$作广义坐标，和它对应的是:term[广义动量]{id="physics.analytical-mechanics.generalized-momentum"}$p_x$。推力是主动力，所以$\dot p_x$就等于推力。推完以后，两辆车的$p_x$谁大？
     - |
-      只有$\frac12mr^2\dot\varphi^2$这一项含$\dot\varphi$，所以${p_\varphi=mr^2\dot\varphi}$。
-    - |
-      ${p_\varphi=0.5\times2^2\times3=6\,\mathrm{kg\cdot m^2/s}}$，填 6。它是质点对原点的角动量。
-  solution: |
-    ${p_\varphi=mr^2\dot\varphi=0.5\times4\times3=6\,\mathrm{kg\cdot m^2/s}}$。
+      两辆车的$p_x$一样大。要算$p_x$，先把动能全用$\dot x$写出来。
 
-    它是对原点的角动量，不是质量乘角速度。漏掉$r^2$，连单位都不对。
+      轮边上的质量一边前进，一边绕轮心转。不打滑，它绕轮心转的速率也是$\dot x$。由[柯尼希定理](lesson:physics.newtonian-mechanics.center-of-mass-frame)，它的动能是前进的一份加上转动的一份。
+    - |
+      轮边的质量记作$m$，两份动能都是$\frac12m\dot x^2$，合起来是$m\dot x^2$。其余的质量记作$M$，连人一起。平路上势能是常数，所以
+
+      $$
+      L=\frac12(M+2m)\dot x^2+\text{常数},\qquad p_x=(M+2m)\dot x .
+      $$
+
+      推力记作$F$，推了时间$t$。${\dot p_x=F}$，从静止起，所以两辆车都有${(M+2m)\dot x=Ft}$。
+
+      要$\dot x$一样，两辆车的$M+2m$就得减得一样多。甲让$m$少了 0.50 千克，$M+2m$少了 1.0 千克。乙只减$M$，就得减 1.0 千克。填 1。
+  solution: |
+    ${p_x=(M+2m)\dot x}$，推完以后都等于$Ft$。轮边的质量在里面算两遍，所以甲减 0.50 千克，乙得减 1.0 千克。人有多重、轮子多大、推多久，都不用知道。
+
+    骑车的人有句老话：轮圈上省一克，抵得上车架上省两克。起步、加速时，这话是对的。匀速爬坡时要付的是重力势能，那里一克就是一克。
+
+    $x$就是普通的位置，$p_x$却不是普通的动量。两辆车最后一样快，甲的车比乙的重 0.50 千克，普通的动量更大。
+
+    推得一样，动量怎么会不同？地面的静摩擦力拉着轮边，让轮子转起来，也就往后拖了车一把。轮边越重，拖得越多。$p_x$已经把转动的一份算进去了，所以只看推力就够。
 
 - id: p2
   tier: easy
   statement: |
-    下面哪些坐标是:term[循环坐标]{id="physics.analytical-mechanics.cyclic-coordinate"}？
+    1957 年 11 月，苏联发射了第二颗人造卫星。跟踪它的人发现，轨道平面自己在转，每天都向西挪几度。原因在地球身上：它不是正球，赤道鼓出来一圈。
+
+    取不转的参考系，原点在地心。$r$是卫星到地心的距离，$\theta$是和地轴的夹角，$\varphi$是绕地轴转过的角。不计空气阻力，先当作地球别处都规整，只有赤道这一圈鼓包，
+
+    $$
+    L=\frac12m\bigl(\dot r^2+r^2\dot\theta^2+r^2\sin^2\theta\,\dot\varphi^2\bigr)-V(r,\theta) .
+    $$
+
+    和$\varphi$对应的:term[广义动量]{id="physics.analytical-mechanics.generalized-momentum"}记作$p_\varphi$。后来的卫星把地球看得更细，$V$里就得一项一项往上加。下面哪些说法对？
   answer:
     type: choice
     multiple: true
     options:
       - |
-        单摆${L=\frac12ml^2\dot\theta^2+mgl\cos\theta}$里的$\theta$
+        地球只有这一圈鼓包时，轨道平面在转，所以卫星绕地轴的角动量也在变
       - |
-        平面上的自由质点用极坐标，${L=\frac12m(\dot r^2+r^2\dot\varphi^2)}$里的$r$
+        1959 年，人们由先锋 1 号卫星发现，地球南北也不对称，有点像一只梨，梗在北极。把这一点也算进去，$p_\varphi$就不守恒了
       - |
-        选项 B 的同一个拉格朗日量里的$\varphi$
+        后来的卫星又量出，赤道本身也不是正圆，是稍稍压扁的一圈。把这一点也算进去，$p_\varphi$一般就不守恒了
       - |
-        光滑地面上的斜面和滑块（讲拉格朗日方程时的例 1）里斜面的位置$X$
-    value: [3, 4]
+        地球只有这一圈鼓包时，卫星离地心越近，$\dot\varphi$就越大
+      - |
+        把月亮的引力也算进去，$p_\varphi$一般就不守恒了
+    value: [3, 5]
   hints:
     - |
-      看整个:term[拉格朗日量]{id="physics.analytical-mechanics.lagrangian"}里有没有这个坐标本身，它的速度不算。
+      $p_\varphi$守不守恒，只看一件事：$L$里有没有$\varphi$。每加一样东西，就想一想，把它绕地轴转一个角，看得出来吗？
     - |
-      A、B、C 都把$L$写出来了，动能、势能逐项找。D 里的$L$，在[拉格朗日方程](lesson:physics.analytical-mechanics.lagrange-equations)例 1 里。
+      ${p_\varphi=mr^2\sin^2\theta\,\dot\varphi}$，它就是绕地轴的角动量。
+
+      判断 A，看只有鼓包时$\varphi$在不在$L$里。判断 D，看上面的式子里除了$r$还有谁在变。
+
+      判断 B、C、E，看新加的那一项势能：同样的$r$和$\theta$，换一个$\varphi$，它变不变？
     - |
-      A 不是：势能里有$\cos\theta$。
+      只有鼓包时，$L$里没有$\varphi$，所以$p_\varphi$守恒。它就是绕地轴的角动量，A 错。
 
-      B 不是：$r$虽然不在势能里，却在动能的$\frac12mr^2\dot\varphi^2$里。
+      B 错：梗在北极的梨，绕地轴转多少度都是原样。新加的势能里多了$\theta$的变化，还是没有$\varphi$。
 
-      C 是：$L$只含$\dot\varphi$，不含$\varphi$。
+      C 对：压扁的赤道有长有短。离地心一样远、纬度也一样，对着长的一头还是短的一头，势能却不同。所以$V$里有了$\varphi$。
 
-      D 是：例 1 的$L$只含$\dot X$，不含$X$。所以选 C、D。
+      D 错：$r$变小的时候，$\sin\theta$可以变大，$\dot\varphi$就不一定变大。
+
+      E 对：月亮总在某一个方向上，卫星转到朝着它还是背着它，势能不一样。所以选 C、E。
   solution: |
-    选 C、D。
+    选 C、E。地球不圆，不一定碍事。绕地轴转一转就看得出来的不圆，才会破坏$p_\varphi$的守恒。
 
-    A 错：$\theta$在势能$-mgl\cos\theta$里。摆到不同的角度，高度不同。
+    A 错得很自然。轨道平面在转，说明角动量这个矢量确实在变。可是它像陀螺的轴那样绕着地轴转，沿地轴的分量一点没变。
 
-    B 错：$r$在动能里。只看势能就会判错。
+    B 里的梨和赤道的鼓包一样，绕着地轴转都是原样，$V$里没有$\varphi$。C 里压扁的赤道转过一个角就变了样，它还跟着地球自转，$V$里连时间也有了。
 
-    C 对：$L$里只有$\dot\varphi$。
+    D 错：卫星飞到高纬度时$\sin\theta$小，这时离地心就算远一些，$\dot\varphi$照样可以更大。
 
-    D 对：斜面整个往旁边挪一段，动能、势能都不变，所以$L$不含$X$。
+    人不必离开地面，单看卫星怎么走，就摸得出地球的形状。第二颗人造卫星的轨道平面转得比预料的慢了一点，人们由此看出，地球没有原先以为的那么扁。
 
 - id: p3
   tier: medium
   statement: |
-    光滑水平桌面上的小球系在细绳一端，绳穿过桌面中央的小孔。桌下的人慢慢拉绳，使小球到小孔的距离从$r_1$变成${r_2=\frac{r_1}{2}}$。拉得很慢，$\dot r$可以忽略，小球始终近似做圆周运动。小球的动能变为原来的几倍？
+    1679 年 11 月，牛顿写信给胡克（Robert Hooke），随手画了一条线。从高处落下的东西，要是能一直落进地球里，会转着圈落到地心。胡克回信说不对，没有阻力的话，它走的像一个椭圆。
+
+    算一算它离地心还差多远。在赤道的地面上松开一块石头，它可以毫无阻碍地穿过地球。松手前，它跟着地球自转，角速度是$7.29\times10^{-5}\,\mathrm{rad/s}$。
+
+    把地球当作半径$6370\,\mathrm{km}$的均匀球体。在地球里面，引力指向地心，大小和到地心的距离成正比，到地面时是每千克$9.8\,\mathrm{N}$。石头离地心最近时有多远？以$\mathrm{km}$为单位，保留三位有效数字。
   answer:
     type: number
-    value: 4
+    value: 6370*7.29e-5*sqrt(6.37e6/9.8)
+    unit: |
+      $\mathrm{km}$
+  tolerance: { rel: 5.0e-3 }
   hints:
     - |
-      把$r(t)$看成人规定好的时间函数，这是:term[非定常约束]{id="physics.analytical-mechanics.rheonomic-constraint"}（rheonomic constraint）。这样只剩一个广义坐标$\varphi$。看$L$里有没有$\varphi$。
-    - |
-      ${L=\frac12m\bigl(\dot r^2+r^2\dot\varphi^2\bigr)}$，$\varphi$是:term[循环坐标]{id="physics.analytical-mechanics.cyclic-coordinate"}，所以${p_\varphi=mr^2\dot\varphi}$守恒。
+      用不转的参考系，在赤道平面里取极坐标，原点在地心。松手的那一刻，石头不是静止的，它的$p_\varphi$是多少？
 
-      $\dot r$可以忽略时，动能约是$\frac12mr^2\dot\varphi^2$。用$p_\varphi$把$\dot\varphi$换掉。
+      离地心最近的那一刻，$\dot r$是多少？
     - |
-      换掉$\dot\varphi$，得${T\approx\frac{p_\varphi^2}{2mr^2}}$。$p_\varphi$不变，所以$T$和$r^2$成反比：
+      记地球半径为$R$，自转角速度为$\omega$。再记${k=\frac gR}$，势能就是$\frac12mkr^2$。$\varphi$是:term[循环坐标]{id="physics.analytical-mechanics.cyclic-coordinate"}，所以$r^2\dot\varphi$一直等于$R^2\omega$。
+
+      能量也守恒。松手时和离地心最近时${\dot r=0}$，能量都只剩两项：$\frac12mr^2\dot\varphi^2$和$\frac12mkr^2$。
+    - |
+      用${\dot\varphi=\frac{R^2\omega}{r^2}}$换掉$\dot\varphi$。最近的距离记作$b$，两处的能量相等：
 
       $$
-      \frac{T_2}{T_1}=\Bigl(\frac{r_1}{r_2}\Bigr)^2=4 .
+      \frac{R^4\omega^2}{b^2}+kb^2=R^2\omega^2+kR^2 .
       $$
 
-      填 4。动能增加，是因为拉绳的人做了功。
+      移项，分解因式：
+
+      $$
+      (R^2-b^2)\Bigl(\frac{R^2\omega^2}{b^2}-k\Bigr)=0 .
+      $$
+
+      ${b=R}$是出发的地方。另一个解是
+
+      $$
+      b=\frac{R\omega}{\sqrt k}=R\omega\sqrt{\frac Rg} .
+      $$
+
+      代入数值，
+
+      $$
+      \omega\sqrt{\frac Rg}=7.29\times10^{-5}\times\sqrt{\frac{6.37\times10^6}{9.8}}\approx0.05877 ,
+      $$
+
+      所以${b\approx0.05877\times6370\,\mathrm{km}\approx374\,\mathrm{km}}$，填 374。
   solution: |
-    ${p_\varphi=mr^2\dot\varphi}$守恒，${T\approx\frac{p_\varphi^2}{2mr^2}}$。半径减半，动能变为原来的 4 倍。
+    $p_\varphi$和能量都守恒，${\dot r=0}$的两处距离是$R$和
 
-    约束随时间变，小球的能量不守恒，角动量却守恒。多出来的动能，来自拉绳的人做的功。
+    $$
+    b=R\omega\sqrt{\frac Rg}\approx374\,\mathrm{km} .
+    $$
+
+    松手前，石头就跟着地球向东转，每秒约 460 米，所以${p_\varphi\ne0}$。没有阻力，这个量丢不掉，石头就到不了地心。牛顿的图错在这里。照这个模型，石头走的正是一个以地心为中心的椭圆，长、短半轴是$6370\,\mathrm{km}$和$374\,\mathrm{km}$。
+
+    胡克也说，有阻力就是另一回事，石头会一圈圈绕着落向地心。这次通信以后，牛顿重新认真去想天体怎样绕中心运动。后来有了《自然哲学的数学原理》。
 
 - id: p4
   tier: medium

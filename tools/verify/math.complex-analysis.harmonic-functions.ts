@@ -3,7 +3,7 @@
 // 单独运行：npx tsx tools/verify/math.complex-analysis.harmonic-functions.ts
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { harmonicConjugateIncrement, laplacian } from './math.complex-analysis._complex.ts';
+import { harmonicConjugateIncrement } from './math.complex-analysis._complex.ts';
 
 /** 二分法求 [a, b] 里 g 的零点（两端异号）。 */
 function bisect(g: (t: number) => number, a: number, b: number): number {
@@ -39,24 +39,49 @@ export const verification: Verification = {
   lesson: 'math.complex-analysis.harmonic-functions',
   notes: {
     p1: '共轭调和函数沿线段积出来：v(1, π/2) − v(0, 0) = ∫(−u_y dx + u_x dy)（偏导数数值求，harmonicConjugateIncrement），不先猜全纯函数。',
-    p2: '在 6 个点（避开原点）上数值求 ∇²（五点差分外推），处处为 0 才算调和。',
+    p2: '两种办法：把「调和」写成 101 个系数的 99 个线性方程，消元求秩，自由的个数是 101 减秩；把每个方程连起来的两个系数归到一组，数组数。',
     p3: '同 p1，沿 (0, 0) 到 (1, 1) 的线段积。',
     p4: '在单位圆上找 u = 0、v = 0 的方向（细分加二分），两两求方向差（模 π，取到 [0, π/2]），取最小值。',
   },
   compute() {
     const p1 = harmonicConjugateIncrement((x, y) => Math.exp(x) * Math.cos(y), [0, 0], [1, Math.PI / 2]);
 
-    const fs: ((x: number, y: number) => number)[] = [(x, y) => x * x + y * y, (x, y) => Math.exp(x) * Math.sin(y), (x, y) => Math.log(x * x + y * y), (x, y) => x ** 3 - y ** 3];
-    const pts: [number, number][] = [
-      [0.3, 0.8],
-      [-1.2, 0.5],
-      [2, -1],
-      [0.7, -0.4],
-      [-0.6, -1.5],
-      [1.1, 1.3],
-    ];
-    const p2 = fs.map((u, i) => (pts.every(([x, y]) => Math.abs(laplacian(u, x, y)) < 1e-6) ? i + 1 : 0)).filter((i) => i > 0);
-
+    const rank = (rows: number[][]): number => {
+      const m = rows.map((r) => [...r]);
+      let rk = 0;
+      for (let c = 0; c < m[0].length && rk < m.length; c++) {
+        let best = rk;
+        for (let i = rk + 1; i < m.length; i++) if (Math.abs(m[i][c]) > Math.abs(m[best][c])) best = i;
+        if (Math.abs(m[best][c]) < 1e-9) continue;
+        [m[rk], m[best]] = [m[best], m[rk]];
+        for (let i = rk + 1; i < m.length; i++) {
+          const q = m[i][c] / m[rk][c];
+          for (let k = c; k < m[i].length; k++) m[i][k] -= q * m[rk][k];
+        }
+        rk++;
+      }
+      return rk;
+    };
+    // n 次齐次式 Σ a_k x^{n−k} y^k：逐个单项式求 u_xx + u_yy，收集同类项；每行除以最大的系数
+    const equations = (n: number): number[][] => {
+      const rows = Array.from({ length: n - 1 }, () => new Array<number>(n + 1).fill(0));
+      for (let k = 0; k <= n; k++) {
+        const px = n - k;
+        if (px >= 2) rows[k][k] += px * (px - 1); // x^{px−2} y^k
+        if (k >= 2) rows[k - 2][k] += k * (k - 1); // x^{px} y^{k−2}
+      }
+      return rows.map((r) => r.map((v) => v / Math.max(...r.map(Math.abs))));
+    };
+    const eq = equations(100);
+    const p2 = 101 - rank(eq);
+    // 第二种办法：每个方程把两个系数连在一起，连到一起的定一个就全定，数有几组
+    const group = Array.from({ length: 101 }, (_, k) => k);
+    for (const r of eq) {
+      const linked = r.map((v, k) => (v !== 0 ? k : -1)).filter((k) => k >= 0);
+      const [to, ...rest] = linked.map((k) => group[k]);
+      for (let k = 0; k <= 100; k++) if (rest.includes(group[k])) group[k] = to;
+    }
+    if (new Set(group).size !== p2) throw new Error('p2：两种办法不一致');
     const p3 = harmonicConjugateIncrement((x, y) => x * x - y * y + 3 * y, [0, 0], [1, 1]);
 
     const du = zeroDirections((x, y) => x ** 3 - 3 * x * y * y);
@@ -72,7 +97,7 @@ export const verification: Verification = {
     }
     return {
       p1: { type: 'number', value: p1 },
-      p2: { type: 'choice', value: p2 },
+      p2: { type: 'number', value: p2 },
       p3: { type: 'number', value: p3 },
       p4: { type: 'number', value: p4 },
     };
