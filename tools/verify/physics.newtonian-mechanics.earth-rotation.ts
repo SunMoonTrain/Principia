@@ -1,13 +1,13 @@
 // 独立验算 physics.newtonian-mechanics.earth-rotation 的 p1–p4（简单题、中等题）。
-// 两套算法：一是讲解里的结论（傅科摆以 ω|sin λ| 转、水平运动受的科里奥利力 2mωv′|sin λ|、铅垂线偏角的近似式）；
+// 两套算法：一是讲解里的结论（傅科摆以 ω|sin λ| 转、水平运动受的科里奥利力 2mωv′|sin λ|）；
 // 二是不用这些结论：傅科摆在地面参考系里积分摆球的水平运动，科里奥利力用完整的 ω（竖直、水平两个分量）按分量算叉积，
-// 量出摆动平面转动的快慢；列车的科里奥利力按东、北、上三个分量算叉积；铅垂线的方向把吸引和离心力按矢量相加。
-// 选择题用具体例子逐条核对。
+// 量出摆动平面转动的快慢，再解出转得和题面一样快的纬度；列车的科里奥利力按东、北、上三个分量算叉积；
+// 炮弹的偏移在地面参考系里一步步积分。选择题用具体例子逐条核对。
 // 单独运行：npx tsx tools/verify/physics.newtonian-mechanics.earth-rotation.ts
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { agree, check, chosen, cross, deg, rk4Step, rk4Until, scale, type V3 } from './physics.newtonian-mechanics._nm.ts';
+import { agree, check, chosen, cross, deg, rk4Step, scale, type V3 } from './physics.newtonian-mechanics._nm.ts';
 
 const DAY = 86164;
 const OMEGA = (2 * Math.PI) / DAY;
@@ -72,48 +72,54 @@ function foucaultRate(latDeg: number, hours: number): number {
 export const verification: Verification = {
   lesson: 'physics.newtonian-mechanics.earth-rotation',
   notes: {
-    p1: 'T = 86164 s / sin 39.9°；和积分核对：地面参考系里积分摆球 2 小时，科里奥利力用完整的 ω 按分量算，量出摆动平面转动的角速度（顺时针），转一圈的时间。',
-    p2: '逐条用例子：A 南纬 30° 向北运动，−2ω × v′ 的水平分量指向西，是前进方向的左边（对）；B 积分量出北纬 30°、60° 的傅科摆转动的角速度，60° 的大（对）；C 球对称模型（g₀ = 9.8）把吸引和离心力按矢量相加，赤道上 9.766、两极 9.800，赤道的小（错）；D 北半球（科里奥利参数取 0.1）空气受指向低压中心的力、由静止开始流向中心，积分后绕中心的角动量为正，逆时针（错）；E 北纬 90° 积分量出转一圈 86164 s，约一天（对）。',
+    p1: 'sin λ = 11.9°/h ÷ (360°/86164 s)；和积分核对：地面参考系里积分摆球 1 小时，科里奥利力用完整的 ω 按分量算，量出摆动平面转动的角速度，用割线法解出每小时顺时针转 11.9° 的纬度。',
+    p2: '逐条用例子算 −2ω × v′ 的东、北分量：A 北纬 45° 向东流，水平分量不是零（错）；B 北纬 10°、45°、80° 朝 8 个方向流，水面垂直于重力和科里奥利力的合力，量右岸比左岸高多少，都是正的（对）；C 在惯性系里算向东流的水，绕地轴的圆周运动每千克多要的向心力，去掉 v′²/r，乘 sin λ，和叉积的水平分量一致，都是 ωv′ sin λ 的 2 倍（错）；D 赤道上向北流，三个分量都是零（对）；E 水面垂直于重力和科里奥利力的合力，质量取 1 和 2，斜的角度一样（错）。',
     p3: '2mωv sin40°；和分量核对：列车朝东、朝北、朝东北行驶时，在东、北、上坐标里算 −2mω × v′，水平分量的大小都一样。',
-    p4: '吸引 −g₀r̂ 加离心力 ω²R cos λ（背离地轴），按矢量相加后和 −r̂ 的夹角（精确值 0.09913°）；和讲解的近似式 (ω²R/g₀) sin λ cos λ = 0.09896° 比较，差 0.17%。返回的是精确值。',
+    p4: 'ωv′t² sin λ，v′ = 370 m ÷ 2 s；和积分核对：在东、北两个方向积分 −2ω × v′（只留水平运动，2 s），量出向东的位移。',
   },
   compute() {
-    // p1（小时）
-    const rate1 = foucaultRate(39.9, 2);
-    check(rate1 < 0, 'p1 北半球顺时针转');
-    const p1 = agree((2 * Math.PI) / Math.abs(rate1) / 3600, DAY / Math.sin(39.9 * deg) / 3600, 'p1 北京的傅科摆', 1e-6);
+    // p1（度）：割线法解 rate(λ) = −11.9°/h
+    const target = (-11.9 * deg) / 3600;
+    let l0 = 40;
+    let l1 = 60;
+    let f0 = foucaultRate(l0, 1) - target;
+    let f1 = foucaultRate(l1, 1) - target;
+    for (let i = 0; i < 8 && Math.abs(f1) > 1e-15 && f1 !== f0; i++) {
+      const l2 = l1 - (f1 * (l1 - l0)) / (f1 - f0);
+      l0 = l1;
+      f0 = f1;
+      l1 = l2;
+      f1 = foucaultRate(l1, 1) - target;
+    }
+    const p1 = agree(l1, Math.asin((11.9 * DAY) / (360 * 3600)) / deg, 'p1 都柏林的纬度', 1e-6);
 
-    // p2
-    const fA = scale(-2, cross(omegaAt(-30), [0, 1, 0]));
-    const left = cross([0, 0, 1], [0, 1, 0]); // 前进方向（北）的左边
-    const optA = fA[0] * left[0] + fA[1] * left[1] > 0;
-    const optB = Math.abs(foucaultRate(60, 1)) > Math.abs(foucaultRate(30, 1));
-    const gEff = (latDeg: number) => {
-      const lat = latDeg * deg;
-      const R = 6.37e6;
-      const rhat: V3 = [Math.cos(lat), 0, Math.sin(lat)]; // 地心系：x 在赤道面里，z 沿地轴
-      const cf: V3 = [OMEGA * OMEGA * R * Math.cos(lat), 0, 0];
-      const v: V3 = [-9.8 * rhat[0] + cf[0], -9.8 * rhat[1] + cf[1], -9.8 * rhat[2] + cf[2]];
-      return Math.hypot(...v);
+    // p2：−2ω × v′ 的（东、北、上）分量，流速取 1 m/s
+    const cor = (latDeg: number, dir: V3): V3 => scale(-2, cross(omegaAt(latDeg), dir));
+    const N: V3 = [0, 1, 0];
+    const E: V3 = [1, 0, 0];
+    const small = 1e-12;
+    const optA = Math.hypot(cor(45, E)[0], cor(45, E)[1]) < small;
+    // B：水面上沿右边方向走一步，高度的变化使位移垂直于合力（重力 + 科里奥利力）
+    const riseToRight = (latDeg: number, th: number) => {
+      const c = cor(latDeg, [Math.cos(th), Math.sin(th), 0]);
+      const F: V3 = [c[0], c[1], c[2] - 9.8];
+      return -(F[0] * Math.sin(th) - F[1] * Math.cos(th)) / F[2];
     };
-    const optC = gEff(0) > gEff(90);
-    // D：北半球，f = 2ω_z 取 0.1，指向原点、大小 1 的力，从 (10, 0) 由静止出发
-    const f = 0.1;
-    const typhoon = rk4Until(
-      (_t, s) => {
-        const r = Math.hypot(s[0], s[1]);
-        return [s[2], s[3], -s[0] / r + f * s[3], -s[1] / r - f * s[2]];
-      },
-      [10, 0, 0, 0],
-      0,
-      1e-3,
-      1e7,
-      (_t, s) => 5 - Math.hypot(s[0], s[1]),
-    ).y;
-    const optD = typhoon[0] * typhoon[3] - typhoon[1] * typhoon[2] < 0; // 角动量为负才是顺时针
-    const tPole = (2 * Math.PI) / Math.abs(foucaultRate(90, 1));
-    const optE = Math.abs(tPole / 86400 - 1) < 0.01;
-    check(Math.abs(tPole / DAY - 1) < 1e-6, 'p2 E 北极转一圈 86164 s');
+    const optB = [10, 45, 80].every((lat) => Array.from({ length: 8 }, (_v, k) => riseToRight(lat, (k * Math.PI) / 4)).every((x) => x > small));
+    // C：惯性系里绕地轴的圆周运动，流速取 1 m/s，离地轴 r
+    const lat = 45;
+    const r = 6.37e6 * Math.cos(lat * deg);
+    const extra = ((OMEGA * r + 1) ** 2 / r - OMEGA ** 2 * r - 1 / r) * Math.sin(lat * deg);
+    const south = agree(-cor(lat, E)[1], extra, 'p2 C 每千克水被推向南岸的力', 1e-6);
+    const optC = Math.abs(south / (OMEGA * Math.sin(lat * deg)) - 1) < 1e-3;
+    const optD = Math.hypot(...cor(0, N)) < small;
+    // E：合力（重力 + 科里奥利力）和竖直方向的夹角，就是水面横着斜的角度
+    const tilt = (m: number) => {
+      const c = cor(45, N);
+      return Math.atan2(m * Math.hypot(c[0], c[1]), m * 9.8 - m * c[2]);
+    };
+    const optE = Math.abs(tilt(2) / tilt(1) - 2) < 1e-3;
+    check(Math.abs(tilt(2) - tilt(1)) < 1e-18, 'p2 E 水面斜的角度和水量无关');
     const p2 = chosen([optA, optB, optC, optD, optE]);
 
     // p3（N）
@@ -128,18 +134,23 @@ export const verification: Verification = {
     check(Math.abs(horiz([0, 1, 0]) - h1) < 1e-9 * h1 && Math.abs(horiz([Math.SQRT1_2, Math.SQRT1_2, 0]) - h1) < 1e-9 * h1, 'p3 朝向不影响水平分量');
     const p3 = agree(h1, 2 * m3 * 7.29e-5 * v3 * Math.sin(40 * deg), 'p3 列车受的科里奥利力的水平分量', 1e-12);
 
-    // p4（度）
-    const lat = 45 * deg;
-    const w4 = 7.29e-5;
-    const R4 = 6.37e6;
-    const rhat: V3 = [Math.cos(lat), 0, Math.sin(lat)];
-    const geff: V3 = [-9.8 * rhat[0] + w4 * w4 * R4 * Math.cos(lat), 0, -9.8 * rhat[2]];
-    const cosA = -(geff[0] * rhat[0] + geff[2] * rhat[2]) / Math.hypot(...geff);
-    const exact = Math.atan2(Math.sqrt(Math.max(0, 1 - cosA * cosA)), cosA) / deg;
-    const viaAtan = Math.atan((w4 * w4 * R4 * Math.sin(lat) * Math.cos(lat)) / (9.8 - w4 * w4 * R4 * Math.cos(lat) ** 2)) / deg;
-    const p4 = agree(exact, viaAtan, 'p4 铅垂线的偏角', 1e-9);
-    const approx = ((w4 * w4 * R4) / 9.8) * Math.sin(lat) * Math.cos(lat) / deg;
-    check(Math.abs(p4 / approx - 1) < 0.002, 'p4 精确值和近似式相差不到 0.2%');
+    // p4（cm）：只留水平运动，出发时朝正北
+    const v4 = 370 / 2;
+    const W4 = omegaAt(44.5, 7.29e-5);
+    let s4 = [0, 0, 0, v4];
+    const n4 = 2000;
+    for (let i = 0; i < n4; i++) {
+      s4 = rk4Step(
+        (_t: number, s: number[]) => {
+          const c = cross(W4, [s[2], s[3], 0]);
+          return [s[2], s[3], -2 * c[0], -2 * c[1]];
+        },
+        0,
+        s4,
+        2 / n4,
+      );
+    }
+    const p4 = agree(s4[0] * 100, 7.29e-5 * v4 * 4 * Math.sin(44.5 * deg) * 100, 'p4 炮弹向东偏', 1e-6);
 
     return {
       p1: { type: 'number', value: p1 },

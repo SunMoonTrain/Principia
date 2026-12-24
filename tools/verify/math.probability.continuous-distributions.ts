@@ -5,8 +5,8 @@
 // 数值题每题走两三条路，都对上才交出答案：
 //   甲：手推的原函数代上下限，用有理数（BigInt 分子分母）算，不经浮点；
 //   乙：直接对密度做数值积分（复合辛普森，在密度的间断点、折点处分段），不用甲的原函数；
-//   丙：造一个服从这个分布的随机变量再数样本点：Ω 取 (0, 1) 里 N 个等距的中点、等可能，
-//       X(ω) = F^{-1}(ω)（F 由乙的数值积分得到，再二分求逆），数事件里的样本点、求 |X| 的平均。
+//   丙：照题意造出随机变量再数：p1、p4 的 Ω 取 (0, 1) 里 N 个等距的中点、等可能，数事件里的样本点、求平均；
+//       p3 用固定种子的伪随机数一次次地抹掉尾数、四舍五入，看总数。
 // 选择题 p2 逐个选项数值地查「处处非负」和「积分为 1」：非负在支撑上的细格点上查，
 // 积分对有限区间用辛普森，对 [c, +∞) 换元 x = c/t 变成 (0, 1] 上的积分再用中点公式，
 // 并核对截断积分 ∫_c^R 随 R 增大单调地趋于同一个值。
@@ -90,32 +90,14 @@ function tailIntegral(f: (x: number) => number, c: number, n = 200_000): number 
   return s / n;
 }
 
-// ---- 丙：按分布函数的逆造随机变量 ----
-
-/** F 在 [lo, hi] 上连续、单调不减，F(lo)=0、F(hi)=1；返回 Ω = {(i+½)/N} 上 X = F^{-1}(ω) 的值。 */
-function sampleByInverse(F: (x: number) => number, lo: number, hi: number, N: number): Float64Array {
-  const xs = new Float64Array(N);
-  for (let i = 0; i < N; i++) {
-    const u = (i + 0.5) / N;
-    let a = lo;
-    let b = hi;
-    for (let k = 0; k < 80; k++) {
-      const m = (a + b) / 2;
-      if (F(m) >= u) b = m;
-      else a = m;
-    }
-    xs[i] = (a + b) / 2;
-  }
-  return xs;
-}
-
 function closeTo(name: string, exact: number, other: number, tol: number): void {
   if (!(Math.abs(exact - other) <= tol)) throw new Error(`${name}：两条路对不上，${exact} 和 ${other}`);
 }
 
-// ---- p1：[0,1] 上 f = 4x³，求 P(X > ½) ----
+// ---- p1：墙立了 8 年，U = 8/一生 在 [0,1] 上均匀；还能再立 T = 8/U − 8 年，求 P(8/3 < T < 24)、P(T > 20) ----
 
-const f1 = (x: number): number => (x >= 0 && x <= 1 ? 4 * x ** 3 : 0);
+/** T 的密度（由 P(T > t) = P(U < 8/(t+8)) 求导），只用在乙里。 */
+const fT = (t: number): number => 8 / (t + 8) ** 2;
 
 // ---- p2：五个候选函数（只写一段，其余处为 0） ----
 
@@ -167,7 +149,7 @@ function checkCandidate(c: Candidate): P2Check {
   return { minValue, integral };
 }
 
-// ---- p3：[a,b] 上均匀分布，E = 5、Var = 3 ----
+// ---- p3：温哥华指数：每次抹掉的点数在 [0, 0.001] 上均匀，由少掉的 574.081 点求次数；改成四舍五入时总误差的标准差 ----
 
 /** 乙：对密度 1/(b−a) 数值积分求 E、Var，不用公式。 */
 function uniformMoments(a: number, b: number): { mean: number; variance: number } {
@@ -177,27 +159,16 @@ function uniformMoments(a: number, b: number): { mean: number; variance: number 
   return { mean, variance: second - mean * mean };
 }
 
-/** 牛顿法解 E(a,b)=5、Var(a,b)=3，雅可比用差商；从给定的初值出发。 */
-function newtonP3(a0: number, b0: number): [number, number] {
-  let a = a0;
-  let b = b0;
-  for (let it = 0; it < 60; it++) {
-    const m = uniformMoments(a, b);
-    const r1 = m.mean - 5;
-    const r2 = m.variance - 3;
-    if (Math.abs(r1) < 1e-13 && Math.abs(r2) < 1e-13) break;
-    const h = 1e-6;
-    const ma = uniformMoments(a + h, b);
-    const mb = uniformMoments(a, b + h);
-    const j11 = (ma.mean - m.mean) / h;
-    const j12 = (mb.mean - m.mean) / h;
-    const j21 = (ma.variance - m.variance) / h;
-    const j22 = (mb.variance - m.variance) / h;
-    const det = j11 * j22 - j12 * j21;
-    a -= (r1 * j22 - r2 * j12) / det;
-    b -= (j11 * r2 - j21 * r1) / det;
-  }
-  return [a, b];
+/** 固定种子的伪随机数（mulberry32），结果可以重跑。 */
+function rng(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
 }
 
 // ---- p4：[-1,2] 上均匀分布，求 E(|X|) ----
@@ -206,35 +177,39 @@ export const verification: Verification = {
   lesson: 'math.probability.continuous-distributions',
   notes: {
     p1:
-      '甲：原函数 x⁴，P(X>½) = 1⁴ − (½)⁴ = 15/16，用分数算；先核对 ∫₀¹4x³ = 1、f ≥ 0，确是密度。' +
-      '乙：对 4x³ 在 [½,1] 上做辛普森。丙：F(x) 由乙的数值积分得到（不用 x⁴）再二分求逆，Ω 取 (0,1) 里 2 万个中点，数 X>½ 的样本点占多少，差不过 1e-4。',
+      '甲：再立 t 年对应 U = 8/(t+8)，均匀分布的概率是区间长，用分数算出 3/4 − 1/4 = 1/2 和 8/28 = 2/7。' +
+      '乙：对 T 的密度 8/(t+8)² 数值积分：[8/3, 24] 用辛普森，[20, +∞) 换元后用中点公式。丙：U 取 (0,1) 里 20 万个中点，直接算 T = 8/U − 8，数落在范围里的占多少，差不过 1e-5。',
     p2:
       '五个选项逐个查：在支撑上 20 万个格点查 f ≥ 0（[c,+∞) 上按几何间隔查到 10⁶），再求 ∫f。' +
       '有限区间用辛普森（A、B 在 0 处分段）；[c,+∞) 换元 x = c/t 后用中点公式，并核对截断积分 ∫_c^R（R = 10 到 10⁵）单调地趋于它。' +
       'A 是复核时照修订后的选项改的（3x²/2，−1 ≤ x ≤ 1），另用分数核 x³/2 在 ±1 处的差是 1，并查出它在 |x| > √(2/3) 处大于 1。' +
       '结果：A ∫ = 1、非负；B ∫ = 1、非负；C ∫ = 1，可在 (π, 3π/2) 上取负值（最小值 −1），不是密度；D ∫ = ½，不是；E ∫ = 1、非负。所以 A、B、E。',
     p3:
-      '甲：均匀分布 E = (a+b)/2、Var = (b−a)²/12（讲解给的公式），解 a+b = 10、(b−a)² = 36、b>a，得 a = 2、b = 8，用分数核。' +
-      '乙：不用公式，对密度 1/(b−a) 数值积分求 E、Var，用牛顿法（差商雅可比）从 (0,10)、(4,4.5)、(−3,20) 三个初值解两个方程，都收敛到 (2, 8)；' +
-      '再沿 E = 5 的一族 [5−h, 5+h] 扫 h，Var 随 h 严格增，只在 h = 3 处等于 3，解唯一。',
+      '甲：定理 2 给出每次平均抹掉 0.0005、每次误差的方差 0.001²/12；(1098.892 − 524.811)/0.0005 = 1148162 次，用分数算，标准差是 0.001·√(1148162/12)。' +
+      '乙：不用公式，对密度数值积分求期望、方差，再算一遍。' +
+      '丙：固定种子照题意模拟：115 万次抹掉的点数加起来约 574；四舍五入的总误差模拟 60 轮，均方根和甲相差在 4 个标准误以内。',
     p4:
       '甲：密度 1/3，E(|X|) = (1/3)(∫_{−1}^0(−x)dx + ∫_0^2 x dx) = (1/3)(½ + 2) = 5/6，用分数算。' +
       '乙：|x|/3 在 [−1,0]、[0,2] 上分段做辛普森。丙：X = −1 + 3ω，Ω 取 (0,1) 里 20 万个中点，求 |X| 的平均。三者差不过 1e-6。',
   },
   compute() {
     // ---- p1 ----
-    const F1exact = (x: Frac): Frac => x.pow(4);
-    const total1 = F1exact(Q(1)).sub(F1exact(Q(0)));
-    if (!total1.eq(Q(1))) throw new Error('p1：4x³ 在 [0,1] 上积分不是 1');
-    const p1 = F1exact(Q(1)).sub(F1exact(Q(1, 2)));
-    closeTo('p1 甲、乙', p1.toNumber(), simpson(f1, 0.5, 1), 1e-12);
-    closeTo('p1 归一（乙）', 1, simpson(f1, 0, 1), 1e-12);
+    const uAt = (t: Frac): Frac => Q(8).div(t.add(Q(8))); // 再立 t 年时 U 的值
+    const p1hit = uAt(Q(8, 3)).sub(uAt(Q(24)));
+    const p1long = uAt(Q(20));
+    closeTo('p1 说中 甲、乙', p1hit.toNumber(), simpson(fT, 8 / 3, 24), 1e-10);
+    closeTo('p1 再立 20 年以上 甲、乙', p1long.toNumber(), tailIntegral(fT, 20), 1e-9);
     {
-      const F = (x: number): number => (x <= 0 ? 0 : x >= 1 ? 1 : simpson(f1, 0, x, 200));
-      const xs = sampleByInverse(F, 0, 1, 20_000);
-      let c = 0;
-      for (const x of xs) if (x > 0.5) c++;
-      closeTo('p1 甲、丙', p1.toNumber(), c / xs.length, 1e-4);
+      const N = 200_000;
+      let hit = 0;
+      let long = 0;
+      for (let i = 0; i < N; i++) {
+        const t = 8 / ((i + 0.5) / N) - 8;
+        if (t > 8 / 3 && t < 24) hit++;
+        if (t > 20) long++;
+      }
+      closeTo('p1 说中 甲、丙', p1hit.toNumber(), hit / N, 1e-5);
+      closeTo('p1 再立 20 年以上 甲、丙', p1long.toNumber(), long / N, 1e-5);
     }
 
     // ---- p2 ----
@@ -252,36 +227,34 @@ export const verification: Verification = {
     if (!(Math.abs(checks[3].integral - 0.5) < 1e-6 && checks[3].minValue >= 0)) throw new Error('p2：D 的毛病没查对');
 
     // ---- p3 ----
-    // 甲：a + b = 10，(b − a)² = 36，b > a
-    const sum = Q(10);
-    const width = Q(6); // √36，取正
-    const a3 = sum.sub(width).div(Q(2));
-    const b3 = sum.add(width).div(Q(2));
-    if (!a3.add(b3).div(Q(2)).eq(Q(5)) || !b3.sub(a3).pow(2).div(Q(12)).eq(Q(3))) throw new Error('p3：甲解出的 a、b 不满足条件');
-    // 乙：数值积分 + 牛顿法，三个初值
-    for (const [a0, b0] of [
-      [0, 10],
-      [4, 4.5],
-      [-3, 20],
-    ]) {
-      const [a, b] = newtonP3(a0, b0);
-      closeTo(`p3 a（初值 ${a0},${b0}）`, a3.toNumber(), a, 1e-7);
-      closeTo(`p3 b（初值 ${a0},${b0}）`, b3.toNumber(), b, 1e-7);
-    }
+    // 甲：定理 2 的公式，次数用分数算
+    const lost = Q(1098892, 1000).sub(Q(524811, 1000));
+    const times = lost.div(Q(1, 2000)); // 平均每次抹掉 0.001/2
+    if (!times.eq(Q(1148162))) throw new Error(`p3：次数是 ${times}`);
+    const n3 = times.toNumber();
+    const sd3 = 0.001 * Math.sqrt(n3 / 12);
+    // 乙：对密度数值积分
     {
-      // 沿 E = 5 的一族扫：Var 严格增，只穿过 3 一次
-      let prev = -Infinity;
-      let crossings = 0;
-      let lastSign = 0;
-      for (let h = 0.01; h <= 20; h += 0.01) {
-        const v = uniformMoments(5 - h, 5 + h).variance;
-        if (!(v > prev)) throw new Error('p3：Var 不是随 h 严格增');
-        prev = v;
-        const sign = Math.sign(v - 3);
-        if (lastSign !== 0 && sign !== lastSign) crossings++;
-        lastSign = sign;
+      const cut = uniformMoments(0, 0.001);
+      const round = uniformMoments(-0.0005, 0.0005);
+      closeTo('p3 次数 甲、乙', n3, lost.toNumber() / cut.mean, 1e-3);
+      closeTo('p3 标准差 甲、乙', sd3, Math.sqrt(n3 * round.variance), 1e-9);
+      closeTo('p3 四舍五入的期望', 0, round.mean, 1e-15);
+    }
+    // 丙：照题意模拟
+    {
+      const r = rng(19831125);
+      let cutSum = 0;
+      for (let i = 0; i < n3; i++) cutSum += 0.001 * r();
+      closeTo('p3 抹掉的总点数 甲、丙', lost.toNumber(), cutSum, 4 * sd3);
+      const rounds = 60;
+      let sq = 0;
+      for (let k = 0; k < rounds; k++) {
+        let e = 0;
+        for (let i = 0; i < n3; i++) e += 0.001 * r() - 0.0005;
+        sq += e * e;
       }
-      if (crossings !== 1) throw new Error(`p3：Var = 3 有 ${crossings} 个解`);
+      closeTo('p3 标准差 甲、丙', sd3, Math.sqrt(sq / rounds), (4 * sd3) / Math.sqrt(2 * rounds));
     }
 
     // ---- p4 ----
@@ -297,9 +270,9 @@ export const verification: Verification = {
     }
 
     return {
-      p1: { type: 'number', value: p1.toNumber() },
+      p1: { type: 'tuple', value: [p1hit.toNumber(), p1long.toNumber()] },
       p2: { type: 'choice', value: chosen },
-      p3: { type: 'tuple', value: [a3.toNumber(), b3.toNumber()] },
+      p3: { type: 'tuple', value: [n3 / 10000, sd3] },
       p4: { type: 'number', value: p4.toNumber() },
     };
   },

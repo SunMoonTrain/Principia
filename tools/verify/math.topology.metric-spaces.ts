@@ -10,7 +10,54 @@ function trueOptions(results: boolean[]): number[] {
   return results.flatMap((t, i) => (t ? [i + 1] : []));
 }
 
-// ---- p1、p3：ℝⁿ 上的三种度量 ----
+// ---- p1：巴黎星形铁路，由城与城之间的路程倒推到巴黎的路程 ----
+// 题面给的数（千米）。各条干线只在巴黎碰头，四座城都在干线上、都不是巴黎。
+
+const P1 = { lyonLille: 762, lyonStras: 1013, lilleStras: 753, lyonMars: 352, strasMars: 1365 };
+
+interface Stop {
+  line: number;
+  toParis: number;
+}
+
+/** 照定义：同一条干线上相减，不同的干线上相加。 */
+function rail(a: Stop, b: Stop): number {
+  return a.line === b.line ? Math.abs(a.toParis - b.toParis) : a.toParis + b.toParis;
+}
+
+/** 到 a 的路程恰好是 dist 的所有可能位置（到巴黎的路程是正数）。干线编号 0 到 3，不多于四座城，够用。 */
+function placesAt(a: Stop, dist: number): Stop[] {
+  const out: Stop[] = [];
+  for (let line = 0; line < 4; line++) {
+    const kms = line === a.line ? [a.toParis - dist, a.toParis + dist] : [dist - a.toParis];
+    for (const toParis of kms) if (toParis > 0) out.push({ line, toParis });
+  }
+  return out;
+}
+
+/** 办法一：谁和谁同线、各在哪里都不假定，全部试遍。里昂放在 0 号干线，到巴黎的路程取半千米的倍数。返回所有合表的 (里昂到巴黎, 马赛到里尔)。 */
+function p1BySearch(): string[] {
+  const found = new Set<string>();
+  for (let h = 1; h <= 6000; h++) {
+    const lyon: Stop = { line: 0, toParis: h / 2 };
+    for (const lille of placesAt(lyon, P1.lyonLille))
+      for (const stras of placesAt(lyon, P1.lyonStras)) {
+        if (rail(lille, stras) !== P1.lilleStras) continue;
+        for (const mars of placesAt(lyon, P1.lyonMars)) if (rail(mars, stras) === P1.strasMars) found.add(`${lyon.toParis},${rail(mars, lille)}`);
+      }
+  }
+  return [...found];
+}
+
+/** 办法二：三角不等式。三个距离都不取等号，巴黎就是三条路的交点；马赛、里昂、斯特拉斯堡取等号，里昂就在路上。 */
+function p1ByTriangle(): number[] {
+  const { lyonLille: x, lyonStras: y, lilleStras: z, lyonMars: m } = P1;
+  if (!(x + y > z && x + z > y && y + z > x)) throw new Error('p1：三座城里有两座同线');
+  if (m + y !== P1.strasMars) throw new Error('p1：里昂不在马赛去斯特拉斯堡的路上');
+  return [(x + y - z) / 2, m + x];
+}
+
+// ---- p3：ℝⁿ 上的三种度量 ----
 
 function d1(x: number[], y: number[]): number {
   return x.reduce((s, xi, i) => s + Math.abs(xi - y[i]), 0);
@@ -83,8 +130,8 @@ export const verification: Verification = {
   lesson: 'math.topology.metric-spaces',
   notes: {
     p1:
-      '照定义逐坐标算：x − y = (−4, −4, 7)，d₁ 是绝对值之和 4 + 4 + 7 = 15，d₂ = √(16 + 16 + 49) = √81 = 9，d_∞ 是绝对值的最大者 7。' +
-      '脚本按三个公式直接算，再核对 d₂ 恰为整数。',
+      '办法一：不假定谁和谁同线，里昂到巴黎的路程取 0.5 到 3000 千米里每个半千米的倍数，另三座城由到里昂的路程列出所有可能的位置，留下和表里五个数全合的，只剩一组。' +
+      '办法二：里昂、里尔、斯特拉斯堡之间三角不等式都不取等号，巴黎是三条路的交点，(762 + 1013 − 753)/2 = 511；1365 = 352 + 1013 取等号，里昂在路上，马赛到里尔 352 + 762 = 1114。',
     p2:
       '在检验点集（−4 到 4 步长 1/8 共 65 个二进制精确的数，加 ±√2、π、−e、0.3、−0.7、10⁻³、2500、−1000）上，' +
       '对每个候选函数逐个查 d(x,x)=0、x≠y 时 d(x,y)>0、对称、全部有序三元组的三角不等式（浮点余量 10⁻⁹）。' +
@@ -99,10 +146,10 @@ export const verification: Verification = {
   },
   compute() {
     // ---- p1 ----
-    const x1 = [1, -2, 3];
-    const y1 = [5, 2, -4];
-    const p1 = [d1(x1, y1), d2(x1, y1), dInf(x1, y1)];
-    if (!Number.isInteger(p1[1])) throw new Error('p1：d₂ 不是整数');
+    const p1 = p1ByTriangle();
+    const all = p1BySearch();
+    console.log(`    p1 合表的（里昂到巴黎, 马赛到里尔）：${all.join('；')}`);
+    if (all.length !== 1 || all[0] !== p1.join(',')) throw new Error('p1：两种办法不一致，或者答案不唯一');
 
     // ---- p2 ----
     const pts = testPoints();

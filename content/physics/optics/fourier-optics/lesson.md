@@ -87,7 +87,7 @@ $$
 
 为什么这样定义：时间上振荡的频率，说的是每秒重复几次。空间频率说的是，孔径函数沿$x$每单位长度起伏几次。周期为$d$的结构，除了不起伏的常数部分，最低的空间频率是$\frac1d$。这个频率送出的光，就是:term[光栅方程]{id="physics.optics.grating-equation"}（grating equation）里的第一级。
 
-边界情况：$|\sin\theta|$不能超过 1，所以太高的空间频率要另外想，见第 2 题。
+边界情况：$|\sin\theta|$不能超过 1，所以太高的空间频率要另外想，见第 1 题。
 
 ### 卷积定理
 
@@ -99,7 +99,7 @@ $$
 
 光强正比于$\Bigl(\frac{\sin\beta}\beta\Bigr)^2\cos^2\gamma$，${\gamma=\frac{\pi d\sin\theta}\lambda}$。前一个是单缝因子，后一个是:term[双缝干涉]{id="physics.optics.interference"}（double-slit interference）的因子。
 
-$N$条缝也是这样，提出同一个$T_1$，剩下的因子只看各条缝在哪里。[衍射光栅](lesson:physics.optics.diffraction-gratings#thm-n-slit)里单缝因子乘多缝因子，来历就在这里，证明见第 5 题。
+$N$条缝也是这样。中心在$x_j$的那条缝，变换是$T_1(q)e^{-iqx_j}$。相加时提出$T_1$，剩下的因子只看各条缝在哪里。[衍射光栅](lesson:physics.optics.diffraction-gratings#thm-n-slit)里单缝因子乘多缝因子，来历就在这里。
 
 ::anchor{id="def-convolution"}
 设函数$f$、$g$有界、可积，都只在有限的范围里不为零。${(f*g)(x)=\int_{-\infty}^{\infty}f(x-x')g(x')\,\dd x'}$叫作$f$和$g$的卷积（convolution）。
@@ -137,7 +137,7 @@ $$
 读法：挡住一根细丝，和只放过同样宽的一条缝，从旁边的方向看，光是一样的。
 
 :::proof
-**证明思路**：两个屏的:term[孔径函数]{id="physics.optics.aperture-function"}加起来处处是 1，傅里叶变换又是线性的。推导见第 5 题。
+**证明思路**：两个屏的:term[孔径函数]{id="physics.optics.aperture-function"}加起来处处是 1，变换之和就是没有遮挡时的变换。它在旁边的方向上是 0，两个变换在那里只差一个负号，光强就相同。
 :::
 
 边界情况：原方向附近不同，那里还有没被挡住的直射光。定理要求光束的边缘逐渐变暗，激光束就是这样。边缘太锐，光束自己的:term[衍射]{id="physics.optics.diffraction"}会混到旁边的方向上来。

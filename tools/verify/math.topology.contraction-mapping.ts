@@ -89,23 +89,46 @@ function p1(): number[] {
   return trueOptions(options.map(judgeP1));
 }
 
-// ---- p2：事前估计 d(x_n, x*) ≤ αⁿ/(1 − α)·d(x0, x1) ----
-// α = 1/3、d(x0, x1) = 2：上界 = (1/3)ⁿ/(2/3)·2 = 3^(1−n)。要 3^(1−n) < 10⁻³，即 3^(n−1) > 1000，用整数比较。
-// 再拿 ℝ 上的 f(x) = x/3、x0 = 3 核对：x1 = 1，d(x0, x1) = 2，x* = 0，d(x_n, x*) = 3^(1−n)，恰好等于事前估计。
+// ---- p2：五个人、一只猴子和一堆椰子 ----
+// 一个人动手：给猴子 1 个，剩下的平分成 5 份，拿走 1 份，堆里剩 f(x) = 4(x − 1)/5。五个人动过手，早上又正好平分成 5 份。
+// 不动点：f(x) = (4/5)x − 4/5 是一次函数，由 f(0) 和斜率解出；再从几个起点迭代核对。
+// 椰子数：办法一从 1 起逐个照故事模拟；办法二从早上的 5k 个往回倒推。五夜要 x + 4 是 3125 的倍数，早上那次再把间隔变成 15625。
 
-function p2(): number {
-  let n = 1;
-  while (!(3n ** BigInt(n - 1) > 1000n)) n++;
-  // 例子核对：上界取得到，所以 n − 1 时真的还不够
-  let x = 3;
-  const xs = [x];
-  for (let k = 0; k < n; k++) {
-    x = x / 3;
-    xs.push(x);
+function p2(): number[] {
+  const f = (x: number): number => (4 / 5) * (x - 1);
+  const slope = f(1) - f(0);
+  const fixed = Math.round((f(0) / (1 - slope)) * 1e9) / 1e9;
+  for (const x0 of [-1000, 0, 7, 1e6]) {
+    let x = x0;
+    for (let k = 0; k < 400; k++) x = f(x);
+    if (Math.abs(x - fixed) > 1e-9) throw new Error(`p2：从 ${x0} 出发迭代没有靠近 ${fixed}`);
   }
-  const bound = (k: number): number => (1 / 3) ** k / (2 / 3) * 2;
-  if (Math.abs(xs[n] - bound(n)) > 1e-15 || !(xs[n] < 1e-3) || !(xs[n - 1] >= 1e-3)) throw new Error('p2：例子和估计对不上');
-  return n;
+  // 办法一：逐个模拟，全用整数
+  const works = (n: number): boolean => {
+    let pile = n;
+    for (let man = 0; man < 5; man++) {
+      pile -= 1; // 给猴子
+      if (pile < 0 || pile % 5 !== 0) return false;
+      pile -= pile / 5; // 藏起一份
+    }
+    return pile > 0 && pile % 5 === 0;
+  };
+  const found: number[] = [];
+  for (let n = 1; found.length < 3; n++) if (works(n)) found.push(n);
+  // 办法二：从早上的 5k 个倒推，前一堆 = 剩下的 × 5/4 + 1，每一步都要是整数，取最小的 k
+  let back = 0;
+  for (let k = 1; back === 0; k++) {
+    let pile = 5 * k;
+    let ok = true;
+    for (let man = 0; man < 5 && ok; man++) {
+      if (pile % 4 !== 0) ok = false;
+      else pile = (pile / 4) * 5 + 1;
+    }
+    if (ok) back = pile;
+  }
+  if (back !== found[0]) throw new Error(`p2：模拟得 ${found[0]}，倒推得 ${back}`);
+  if (found.some((n, i) => n !== fixed + 3125 + 15625 * i)) throw new Error('p2：解不是 −4 + 3125 + 15625i');
+  return [fixed, found[0]];
 }
 
 // ---- p3：x = 2 + ln x 在 [2,4] 里的解 ----
@@ -201,8 +224,8 @@ export const verification: Verification = {
       '和手算的 sup|f\'| 对照。A 斜率 1/2 但 f(1) = 5/4 出了 [0,1]；B 映进自己，x = 1、y = 0.99 时差商 1.99；C 像在 [0,1/9]、差商 ≤ 2/3；' +
       'D 像 ≥ √2、导数 ≤ 1/(2√2)；E 导数 1/3 + cos x/2 在 [−1/6, 5/6] 里。所以 C、D、E。',
     p2:
-      '事前估计的右边是 (1/3)ⁿ/(2/3)·2 = 3^(1−n)，要 3^(n−1) > 1000（BigInt 比较）：3⁶ = 729 不够，3⁷ = 2187 够，n = 8。' +
-      '拿 ℝ 上 f(x) = x/3、x0 = 3（x1 = 1，x* = 0）核对：d(x_n, x*) = 3^(1−n) 恰好等于估计，n = 7 时 1/729 ≥ 10⁻³，n = 8 时 1/2187 < 10⁻³。',
+      '不动点由一次函数的斜率和截距解出，再从 −1000、0、7、10⁶ 各迭代 400 次，都靠近 −4。椰子数一是从 1 起逐个照故事模拟（全用整数），最小的是 3121；' +
+      '一是从早上的 5k 个倒推，每一步乘 5/4 加 1 都要是整数，最小的 k 给出的也是 3121。前三个解是 3121、18746、34371，都是 −4 加 3125 的倍数（早上还要平分，所以间隔是 15625）。',
     p3:
       'g(x) = 2 + ln x 把 [2,4] 映进 [2 + ln 2, 2 + ln 4] ≈ [2.6931, 3.3863]，|g\'| = 1/x ≤ 1/2；从 x0 = 2、3、4 各迭代到相邻两项差 < 10⁻¹⁴，' +
       '都和牛顿法解 x − ln x − 2 = 0 得的 3.1461932206… 一致（题面要三位小数，即 3.146）。h(x) = x − ln x − 2 在 0⁺ 为正、h(1) = −1，(0,1) 里另有一个解，和题面一致。',
@@ -214,7 +237,7 @@ export const verification: Verification = {
   compute() {
     return {
       p1: { type: 'choice', value: p1() },
-      p2: { type: 'number', value: p2() },
+      p2: { type: 'tuple', value: p2() },
       p3: { type: 'number', value: p3() },
       p4: { type: 'tuple', value: p4() },
     };
