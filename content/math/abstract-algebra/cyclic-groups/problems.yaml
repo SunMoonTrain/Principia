@@ -188,7 +188,7 @@
 
     公开取定素数$p$和$\Z_p$的一个非零类$[g]$。甲私下选整数$a$，公开$[g]^a$。乙私下选整数$b$，公开$[g]^b$。两人各用自己的数，都能算出$[g]^{ab}$。
 
-    $p$很大时，旁人只看公开的数，用普通的计算机至今没有快的办法算出$[g]^{ab}$。$\Z_p$的非零类对乘法成:term[群]{id="math.abstract-algebra.group"}，理由和[子群与循环群](lesson:math.abstract-algebra.subgroups)第 4 题里的$\Z_{41}$一样。可以证明（这里不证），它是$p-1$阶:term[循环群]{id="math.abstract-algebra.cyclic-group"}。
+    $p$很大时，旁人只看公开的数，用普通的计算机至今没有快的办法算出$[g]^{ab}$。$\Z_p$的非零类对乘法成:term[群]{id="math.abstract-algebra.group"}，理由和[子群与循环群](lesson:math.abstract-algebra.subgroups)第 4 题里的$\Z_{41}$一样。可以证明（见[有限阿贝尔群的结构](lesson:math.abstract-algebra.finite-abelian-groups#thm-prime-units-cyclic)），它是$p-1$阶:term[循环群]{id="math.abstract-algebra.cyclic-group"}。
 
     （1）取${p=23}$。这个群有几个:term[生成元]{id="math.abstract-algebra.generator"}？取${[g]=[2]}$时，$[g]^a$能取几个不同的值？
 
