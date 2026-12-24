@@ -179,7 +179,7 @@ $$
 
 百万分之几秒听上去很小。可是 GPS 靠钟的读数测距离，光在$7.2\,\mu\mathrm s$里要走两千多米。所以卫星的钟必须修正。
 
-引力对钟也有影响。卫星所在处的引力比地面弱，这使卫星的钟快一些，而且这个效应更大，见[全球定位系统里的相对论](lesson:physics.general-relativity.gps-clocks)。
+引力对钟也有影响。卫星在高处，这使卫星的钟快一些，而且这个效应更大，见[全球定位系统里的相对论](lesson:physics.general-relativity.gps-clocks)。
 
 ## 常见误区
 

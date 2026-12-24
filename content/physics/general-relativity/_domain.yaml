@@ -18,7 +18,7 @@ glossary:
     en: |
       equivalence principle
     brief: |
-      均匀引力场里做的实验，和远离天体、匀加速的参考系里做的分不出来。
+      静止在均匀引力场$\vb g$里的实验室，和远离天体、以加速度$-\vb g$平动的实验室，做同样的实验，结果都一样。
     definedIn: physics.general-relativity.equivalence-principle
     anchor: def-equivalence-principle
   - id: physics.general-relativity.weak-equivalence-principle
