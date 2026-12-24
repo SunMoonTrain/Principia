@@ -33,8 +33,8 @@ export const verification: Verification = {
     const theirs = ([P, Q, R]: boolean[]): boolean => !P && !Q && !R;
     const pulsifer = [true, true, false];
     const byTable = [
-      equivalent(his, ([P, Q, R]) => !P && !Q && !R, 3), // A
-      equivalent(theirs, ([P, Q, R]) => !(P || Q || R), 3), // B
+      equivalent(theirs, ([P, Q, R]) => !(P || Q || R), 3), // A
+      equivalent(his, ([P, Q, R]) => !P && !Q && !R, 3), // B
       equivalent(his, theirs, 3), // C
       !his(pulsifer) && !theirs(pulsifer), // D
       rows(3).every((v) => !theirs(v) || his(v)), // E
@@ -44,8 +44,8 @@ export const verification: Verification = {
     const hisN = (n: number): boolean => n < 3;
     const theirsN = (n: number): boolean => n === 0;
     const byCount = [
-      counts.every((n) => hisN(n) === (n === 0)), // A 的式子说的是一样也没有
-      counts.every((n) => theirsN(n) === !(n >= 1)), // B 的式子说的是并非至少有一样
+      counts.every((n) => theirsN(n) === !(n >= 1)), // A 的式子说的是并非至少有一样
+      counts.every((n) => hisN(n) === (n === 0)), // B 的式子说的是一样也没有
       counts.every((n) => hisN(n) === theirsN(n)),
       !hisN(2) && !theirsN(2), // 普尔西弗占了两样
       counts.every((n) => !theirsN(n) || hisN(n)),

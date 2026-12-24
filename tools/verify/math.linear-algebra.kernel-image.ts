@@ -45,10 +45,10 @@ export const verification: Verification = {
     const rest = [0, 0.59, 0.11];
     const schemes: Mat[] = [
       [minusY(red)],
-      [minusY(red), minusY(blue)],
       [minusY(red), rest],
-      [minusY(red), polyAdd(red, y), rest],
+      [minusY(red), minusY(blue)],
       [polyAdd(red, scale(-1, green)), polyAdd(green, scale(-1, blue))],
+      [minusY(red), polyAdd(red, y), rest],
     ];
     const p1 = schemes.flatMap((extra, i) => {
       const A: Mat = [y, ...extra];

@@ -26,7 +26,7 @@ export const verification: Verification = {
   lesson: 'physics.optics.aberrations',
   notes: {
     p1: 'f_蓝 − f_黄 = 300 × 0.517/0.527 − 300；和精确追光线核对：同一块双凸薄透镜（两面半径 ±310.2 mm，厚度为零），折射率换成 1.517、1.527，平行光逐面折射，外推到近轴，两个交轴点相减。用一阶近似 −f·Δn/(n − 1) 得 −5.80，也在容差以内。',
-    p2: '逐条用例子：A 抛物面镜 f = 1 m，正对着来的光，高 ±0.1、0.05 m 的光线到焦平面都在 0；斜 0.5° 来的光，同样几条光线的落点差约 0.06 mm（错）；B 蓝、绿、红三种光都能让黑白胶卷感光，焦点各不相同，屏放在绿光焦点处，蓝光、红光的光斑不为零（错）；C n_C = 1.514、n_F = 1.522 的双凸透镜，屏在两个焦点以前，红光的光斑大，在两个焦点以后，蓝光的光斑大，另外给每种光加上同样大小的太阳像，大小次序不变（对）；D 红、绿焦点分别在视网膜处和前面，加负光焦度后两个焦点都后移，视网膜落到两者正中（对）；E 光圈减半，近轴焦距之差不变（错）。',
+    p2: '逐条用例子：A n_C = 1.514、n_F = 1.522 的双凸透镜，屏在两个焦点以前，红光的光斑大，在两个焦点以后，蓝光的光斑大，另外给每种光加上同样大小的太阳像，大小次序不变（对）；B 抛物面镜 f = 1 m，正对着来的光，高 ±0.1、0.05 m 的光线到焦平面都在 0；斜 0.5° 来的光，同样几条光线的落点差约 0.06 mm（错）；C 蓝、绿、红三种光都能让黑白胶卷感光，焦点各不相同，屏放在绿光焦点处，蓝光、红光的光斑不为零（错）；D 红、绿焦点分别在视网膜处和前面，加负光焦度后两个焦点都后移，视网膜落到两者正中（对）；E 光圈减半，近轴焦距之差不变（错）。',
     p3: '4h²/f = f/V，直径 2h = 28/√60 = 3.615 m；另一种办法：颜色的错开用焦距对折射率的数值微分，在直径上二分到两种错开相等。再和精确追光线核对：n = 1.55 的平凸透镜（平面朝左、厚度为零），高 0.05 m 的平行光交轴点比近轴焦点近 3.97h²/f（题面取 4）；阿贝数 60 时，折射率在 d 线两边按 30%、70% 分开，直接算两个近轴焦点之差；在直径上二分，得 3.604 m，也在容差以内。解答里的 1300 倍、0.36 mm、牛顿的 5449 和 1200 一并核对。',
     p4: 'V₂ = 59.0 × (1 − 21/50)；和具体玻璃核对：冕牌 n_d = 1.52、火石 n_d = 1.62，由 f₁ = 21、总焦距 50 定出两块的形状因子，在火石的 n_F − n_C 上二分，使双透镜对 C、F 两线的光焦度相等，再换成阿贝数；火石的 n_d 换成 1.58 结果不变。',
   },
@@ -43,20 +43,20 @@ export const verification: Verification = {
     const p1 = agree(focusOf(1.527) - focusOf(1.517), p1Formula, 'p1 银版要挪的距离', 1e-5);
 
     // p2
+    const near = (n: number) => paraxialLimit((h) => lensCross(n, h), 1e-2);
+    const [fR, fG, fB] = [near(1.514), near(1.518), near(1.522)];
+    const blur = (f: number, screen: number, D = 1) => (D * Math.abs(screen - f)) / f;
+    const sun = 0.009 * fG;
+    const [before, after] = [fB - 0.3, fR + 0.3];
+    const optA = blur(fR, before) + sun > blur(fB, before) + sun && blur(fB, after) + sun > blur(fR, after) + sun;
     const heights = [0.1, 0.05, -0.05, -0.1];
     const spread = (th: number) => {
       const y = heights.map((h) => parabolaSpot(1, h, th));
       return Math.max(...y) - Math.min(...y);
     };
-    check(spread(0) < 1e-12, 'A：正对着来的光聚到一点');
-    const optA = spread((0.5 * Math.PI) / 180) < 1e-9;
-    const near = (n: number) => paraxialLimit((h) => lensCross(n, h), 1e-2);
-    const [fR, fG, fB] = [near(1.514), near(1.518), near(1.522)];
-    const blur = (f: number, screen: number, D = 1) => (D * Math.abs(screen - f)) / f;
-    const optB = blur(fR, fG) < 1e-9 && blur(fB, fG) < 1e-9;
-    const sun = 0.009 * fG;
-    const [before, after] = [fB - 0.3, fR + 0.3];
-    const optC = blur(fR, before) + sun > blur(fB, before) + sun && blur(fB, after) + sun > blur(fR, after) + sun;
+    check(spread(0) < 1e-12, 'B：正对着来的光聚到一点');
+    const optB = spread((0.5 * Math.PI) / 180) < 1e-9;
+    const optC = blur(fR, fG) < 1e-9 && blur(fB, fG) < 1e-9;
     // D：眼睛的光焦度 60 D（红）、60.5 D（绿），视网膜正好在红光焦点处；加 −0.25 D，红光焦点移到视网膜后、绿光仍在前，两边一样远
     const retina = 1 / 60;
     const [r2, g2] = [1 / (60 - 0.25), 1 / (60.5 - 0.25)];

@@ -15,7 +15,7 @@ export const verification: Verification = {
       '部分和溢出成无穷或 NaN 的直接算发散。',
     p3:
       'π 的小数用马青公式（大整数）算 4000 位。每种系数取 ln aₙ：一是看 n ∈ [m, 2m] 上 aₙ^{1/n} 的最大值离 1 是否不到 0.02；' +
-      '二是看 aₙxⁿ 在 x = 0.95 时是否很小、在 x = 1.05 时是否很大。两种判断一致才算。C、E 取 m = 2000，别的取 m = 2×10⁶（B 从第 10⁶ 位以后全是 0）。',
+      '二是看 aₙxⁿ 在 x = 0.95 时是否很小、在 x = 1.05 时是否很大。两种判断一致才算。C、D 取 m = 2000，别的取 m = 2×10⁶（B 从第 10⁶ 位以后全是 0）。',
     p4:
       '直接加到第 200 项，按每家 n 个孩子、n − 1 个女孩分别算总人数之比和每家比例的平均；' +
       '另用积分核对：第二个数是 1 − ∫₀^{1/2} dx/(1 − x)；第一个数用 Σ xⁿ 在 1/2 处的导数核对。',
@@ -56,8 +56,8 @@ export const verification: Verification = {
       { m: 2_000_000, log: (n) => n * Math.log(10) + lead },
       { m: 2_000_000, log: (n) => (n <= 1_000_000 ? Math.log(9) : -Infinity) },
       { m: 2000, log: (n) => Math.log(Number(piDigits[n - 1])) },
-      { m: 2_000_000, log: (n) => (isSquare(n) ? n * Math.log(2) : -Infinity) },
       { m: 2000, log: (n) => Math.log(digitSum[n]) },
+      { m: 2_000_000, log: (n) => (isSquare(n) ? n * Math.log(2) : -Infinity) },
     ];
     const p3: number[] = [];
     logs.forEach(({ m, log }, i) => {

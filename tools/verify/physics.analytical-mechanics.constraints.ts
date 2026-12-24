@@ -43,16 +43,16 @@ function roll(c: Cart, d1: number, d2: number): Cart {
 /** 五个选项的读数（指向用相对车身的方向的余弦、正弦表示，x 轴朝东，y 轴朝北）。 */
 const readings: ((c: Cart) => Vec)[] = [
   (c) => {
-    const a = Math.atan2(-c.y, -c.x) - c.theta; // 出发点相对车身的方向
+    const a = -Math.PI / 2 - c.theta; // 南方相对车身的方向
     return [Math.cos(a), Math.sin(a)];
   },
   (c) => [Math.hypot(c.x, c.y)],
   (c) => {
-    const a = -Math.PI / 2 - c.theta; // 南方相对车身的方向
+    const a = Math.atan2(-c.y, -c.x) - c.theta; // 出发点相对车身的方向
     return [Math.cos(a), Math.sin(a)];
   },
-  (c) => [c.x],
   (c) => [c.path],
+  (c) => [c.x],
 ];
 
 const spread = (a: Vec, b: Vec): number => Math.max(...a.map((ai, i) => Math.abs(ai - b[i])));

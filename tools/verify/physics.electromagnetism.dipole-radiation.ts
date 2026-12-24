@@ -71,7 +71,7 @@ export const verification: Verification = {
   lesson: 'physics.electromagnetism.dipole-radiation',
   notes: {
     p1: 'p₀ = q₀d，⟨P⟩ = μ₀p₀²ω⁴/(12πc)，除以 736 W；和数值核对：由推迟势求出完整的 E、B，平均坡印亭矢量在半径 5λ 的球面上积分。',
-    p2: '逐条用例子（λ = 300 m）：A 100λ 和 200λ 处电场振幅之比是 2（错）；B 100λ 处 30° 和 90° 的平均能流之比是 1/4（错）；C、D 两个相距 0.5 m 的偶极子反向、同向，球面积分的功率是一个的约 0 倍、4 倍（C 错，D 对）；E 4 m 和 8 m 处完整电场的振幅之比是 8.1（对）。',
+    p2: '逐条用例子（λ = 300 m）：A 100λ 和 200λ 处电场振幅之比是 2（错）；B 100λ 处 30° 和 90° 的平均能流之比是 1/4（错）；C、D 两个相距 0.5 m 的偶极子同向、反向，球面积分的功率是一个的 4 倍、约 0 倍（C 对，D 错）；E 4 m 和 8 m 处完整电场的振幅之比是 8.1（对）。',
     p3: 'N = 32π³(n−1)²z/(3λ⁴ ln(1/0.80))；和数值核对：一个分子的散射功率用球面积分求，dI/dz = −N·P(I) 用龙格-库塔法积过 8.3 km，对 N 二分，使强度剩 0.80。',
     p4: 'E = μ₀I₀Lω/(4πr)；和数值核对：p₀ = I₀L/ω，由推迟势求 r = 10 km、θ = 90° 处的完整电场，用相差四分之一周期的两个时刻合成振幅。',
   },
@@ -113,13 +113,13 @@ export const verification: Verification = {
       return integrate2(flux, 0, Math.PI, 0, 2 * Math.PI, 1, 16);
     };
     const single = pairPower(0);
-    const rC = pairPower(-1) / single;
-    const rD = pairPower(1) / single;
-    check(rC < 1e-3, 'p2 C 的倍数');
-    const C = Math.abs(rC - 0.25) < 0.02;
-    const D = Math.abs(rD - 4) < 0.01;
+    const rC = pairPower(1) / single;
+    const rD = pairPower(-1) / single;
+    const C = Math.abs(rC - 4) < 0.01;
+    check(rD < 1e-3, 'p2 D 的倍数');
+    const D = Math.abs(rD - 0.25) < 0.02;
     const E = Math.abs(dd.ampEz([8, 0, 0]) / dd.ampEz([4, 0, 0]) - 1 / 8) < 0.005;
-    check(!A && !B && !C && D && E, 'p2');
+    check(!A && !B && C && !D && E, 'p2');
     const p2 = chosen([A, B, C, D, E]);
 
     // p3

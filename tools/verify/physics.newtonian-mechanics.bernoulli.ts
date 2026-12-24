@@ -16,7 +16,7 @@ export const verification: Verification = {
   lesson: 'physics.newtonian-mechanics.bernoulli',
   notes: {
     p1: '((4607/3312)² − 1)·v1²/(2g)，v1 = 1.0 m/s；和数值核对：水面上的一小块水两端压强相同，只受重力，沿一条平缓的坡用运动方程从 1.0 m/s 往下积，积到截面积（取水口的流量除以流速）缩到 3312 时停下，读出下降的高度。漏掉 v1² 会得 9.87 cm，容差分得开。',
-    p2: '深 h 处小孔的速率，托里拆利是 √(2gh)，牛顿第一版是 √(gh)，各实验照两个速率各预言一次，结果不同才能分出对错：A 竖直上抛积到最高点，升到 h 和 h/2（能）；B 平抛积到落地，距离差 √2 倍（能）；C 换水银，两种说法都不变（不能）；D 深度 4 倍，两种说法都是 2 倍（不能）；E 水箱粗一倍，两种说法都不变（不能）。',
+    p2: '深 h 处小孔的速率，托里拆利是 √(2gh)，牛顿第一版是 √(gh)，各实验照两个速率各预言一次，结果不同才能分出对错：A 竖直上抛积到最高点，升到 h 和 h/2（能）；B 换水银，两种说法都不变（不能）；C 平抛积到落地，距离差 √2 倍（能）；D 深度 4 倍，两种说法都是 2 倍（不能）；E 水箱粗一倍，两种说法都不变（不能）。',
     p3: '水平射程 √(2gh)·√(2H/g) = 2√(hH)；和用 RK4 积分平抛运动、在落地时停下核对。',
     p4: 'p2 = p1 + ½ρ(v1² − v2²) − ρg·12，v2 = 2v1；和逐项算「一小块体积 ΔV 的水：压力做的功 (p1 − p2)ΔV = 动能增加 + 重力势能增加」核对。',
   },
@@ -40,10 +40,10 @@ export const verification: Verification = {
     const rise = (law: Law) => rk4Until((_t, s) => [s[1], -g], [0, law(0.5, 1e3, 1)], 0, 1e-3, 1e6, (_t, s) => -s[1]).y[0];
     const reach = (law: Law) => rk4Until((_t, s) => [s[2], s[3], 0, -g], [0, 0.6, law(0.5, 1e3, 1), 0], 0, 1e-3, 1e6, (_t, s) => -s[1]).y[0];
     check(Math.abs(rise(torricelli) - 0.5) < 1e-6 && Math.abs(rise(newton1687) - 0.25) < 1e-6, 'p2 A 升到 h 和 h/2');
-    check(Math.abs(reach(torricelli) / reach(newton1687) - Math.SQRT2) < 1e-6, 'p2 B 距离差 √2 倍');
+    check(Math.abs(reach(torricelli) / reach(newton1687) - Math.SQRT2) < 1e-6, 'p2 C 距离差 √2 倍');
     const optA = differs(rise);
-    const optB = differs(reach);
-    const optC = differs((law) => law(0.5, 13.6e3, 1) / law(0.5, 1e3, 1));
+    const optB = differs((law) => law(0.5, 13.6e3, 1) / law(0.5, 1e3, 1));
+    const optC = differs(reach);
     const optD = differs((law) => law(2.0, 1e3, 1) / law(0.5, 1e3, 1));
     const optE = differs((law) => law(0.5, 1e3, 4) / law(0.5, 1e3, 1));
     const p2 = chosen([optA, optB, optC, optD, optE]);

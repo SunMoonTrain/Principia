@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 440" width="660" height="440" font-size="14" fill="currentColor">
+  <!-- Z_12 的乘法表。格宽 32、高 30，左上角在 (56, 60)。结果是 0 的格涂强调色：第 0 行、第 0 列浅，其余深。结果是 1 的格画粗框。行头 1、5、7、11 画圆圈。 -->
+  <rect x="56" y="60" width="384" height="30" style="fill: var(--accent, #2563eb)" fill-opacity="0.12" />
+  <rect x="56" y="90" width="32" height="330" style="fill: var(--accent, #2563eb)" fill-opacity="0.12" />
+  <path d="M248 120h32v30h-32z M184 150h32v30h-32z M312 150h32v30h-32z M152 180h32v30h-32z M248 180h32v30h-32z M344 180h32v30h-32z M120 240h32v30h-32z M184 240h32v30h-32z M248 240h32v30h-32z M312 240h32v30h-32z M376 240h32v30h-32z M152 300h32v30h-32z M248 300h32v30h-32z M344 300h32v30h-32z M184 330h32v30h-32z M312 330h32v30h-32z M248 360h32v30h-32z" style="fill: var(--accent, #2563eb)" fill-opacity="0.42" />
+  <path d="M91 93h26v24h-26z M219 213h26v24h-26z M283 273h26v24h-26z M411 393h26v24h-26z" fill="none" stroke="currentColor" stroke-width="2.2" />
+  <path d="M56 32V420 M20 60H440" fill="none" stroke="currentColor" stroke-width="1.5" />
+  <path d="M440 60V420 M56 420H440" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.5" />
+  <g fill="none" stroke="currentColor" stroke-width="1.3">
+    <circle cx="38" cy="105" r="11" />
+    <circle cx="38" cy="225" r="11" />
+    <circle cx="38" cy="285" r="11" />
+    <circle cx="38" cy="405" r="11" />
+  </g>
+  <g text-anchor="middle" font-weight="bold">
+    <text x="38" y="51">×</text>
+    <text y="51"><tspan x="72">0</tspan><tspan x="104">1</tspan><tspan x="136">2</tspan><tspan x="168">3</tspan><tspan x="200">4</tspan><tspan x="232">5</tspan><tspan x="264">6</tspan><tspan x="296">7</tspan><tspan x="328">8</tspan><tspan x="360">9</tspan><tspan x="392">10</tspan><tspan x="424">11</tspan></text>
+    <text x="38" y="80">0</text>
+    <text x="38" y="110">1</text>
+    <text x="38" y="140">2</text>
+    <text x="38" y="170">3</text>
+    <text x="38" y="200">4</text>
+    <text x="38" y="230">5</text>
+    <text x="38" y="260">6</text>
+    <text x="38" y="290">7</text>
+    <text x="38" y="320">8</text>
+    <text x="38" y="350">9</text>
+    <text x="38" y="380">10</text>
+    <text x="38" y="410">11</text>
+  </g>
+  <g text-anchor="middle">
+    <text y="80"><tspan x="72">0</tspan><tspan x="104">0</tspan><tspan x="136">0</tspan><tspan x="168">0</tspan><tspan x="200">0</tspan><tspan x="232">0</tspan><tspan x="264">0</tspan><tspan x="296">0</tspan><tspan x="328">0</tspan><tspan x="360">0</tspan><tspan x="392">0</tspan><tspan x="424">0</tspan></text>
+    <text y="110"><tspan x="72">0</tspan><tspan x="104">1</tspan><tspan x="136">2</tspan><tspan x="168">3</tspan><tspan x="200">4</tspan><tspan x="232">5</tspan><tspan x="264">6</tspan><tspan x="296">7</tspan><tspan x="328">8</tspan><tspan x="360">9</tspan><tspan x="392">10</tspan><tspan x="424">11</tspan></text>
+    <text y="140"><tspan x="72">0</tspan><tspan x="104">2</tspan><tspan x="136">4</tspan><tspan x="168">6</tspan><tspan x="200">8</tspan><tspan x="232">10</tspan><tspan x="264">0</tspan><tspan x="296">2</tspan><tspan x="328">4</tspan><tspan x="360">6</tspan><tspan x="392">8</tspan><tspan x="424">10</tspan></text>
+    <text y="170"><tspan x="72">0</tspan><tspan x="104">3</tspan><tspan x="136">6</tspan><tspan x="168">9</tspan><tspan x="200">0</tspan><tspan x="232">3</tspan><tspan x="264">6</tspan><tspan x="296">9</tspan><tspan x="328">0</tspan><tspan x="360">3</tspan><tspan x="392">6</tspan><tspan x="424">9</tspan></text>
+    <text y="200"><tspan x="72">0</tspan><tspan x="104">4</tspan><tspan x="136">8</tspan><tspan x="168">0</tspan><tspan x="200">4</tspan><tspan x="232">8</tspan><tspan x="264">0</tspan><tspan x="296">4</tspan><tspan x="328">8</tspan><tspan x="360">0</tspan><tspan x="392">4</tspan><tspan x="424">8</tspan></text>
+    <text y="230"><tspan x="72">0</tspan><tspan x="104">5</tspan><tspan x="136">10</tspan><tspan x="168">3</tspan><tspan x="200">8</tspan><tspan x="232">1</tspan><tspan x="264">6</tspan><tspan x="296">11</tspan><tspan x="328">4</tspan><tspan x="360">9</tspan><tspan x="392">2</tspan><tspan x="424">7</tspan></text>
+    <text y="260"><tspan x="72">0</tspan><tspan x="104">6</tspan><tspan x="136">0</tspan><tspan x="168">6</tspan><tspan x="200">0</tspan><tspan x="232">6</tspan><tspan x="264">0</tspan><tspan x="296">6</tspan><tspan x="328">0</tspan><tspan x="360">6</tspan><tspan x="392">0</tspan><tspan x="424">6</tspan></text>
+    <text y="290"><tspan x="72">0</tspan><tspan x="104">7</tspan><tspan x="136">2</tspan><tspan x="168">9</tspan><tspan x="200">4</tspan><tspan x="232">11</tspan><tspan x="264">6</tspan><tspan x="296">1</tspan><tspan x="328">8</tspan><tspan x="360">3</tspan><tspan x="392">10</tspan><tspan x="424">5</tspan></text>
+    <text y="320"><tspan x="72">0</tspan><tspan x="104">8</tspan><tspan x="136">4</tspan><tspan x="168">0</tspan><tspan x="200">8</tspan><tspan x="232">4</tspan><tspan x="264">0</tspan><tspan x="296">8</tspan><tspan x="328">4</tspan><tspan x="360">0</tspan><tspan x="392">8</tspan><tspan x="424">4</tspan></text>
+    <text y="350"><tspan x="72">0</tspan><tspan x="104">9</tspan><tspan x="136">6</tspan><tspan x="168">3</tspan><tspan x="200">0</tspan><tspan x="232">9</tspan><tspan x="264">6</tspan><tspan x="296">3</tspan><tspan x="328">0</tspan><tspan x="360">9</tspan><tspan x="392">6</tspan><tspan x="424">3</tspan></text>
+    <text y="380"><tspan x="72">0</tspan><tspan x="104">10</tspan><tspan x="136">8</tspan><tspan x="168">6</tspan><tspan x="200">4</tspan><tspan x="232">2</tspan><tspan x="264">0</tspan><tspan x="296">10</tspan><tspan x="328">8</tspan><tspan x="360">6</tspan><tspan x="392">4</tspan><tspan x="424">2</tspan></text>
+    <text y="410"><tspan x="72">0</tspan><tspan x="104">11</tspan><tspan x="136">10</tspan><tspan x="168">9</tspan><tspan x="200">8</tspan><tspan x="232">7</tspan><tspan x="264">6</tspan><tspan x="296">5</tspan><tspan x="328">4</tspan><tspan x="360">3</tspan><tspan x="392">2</tspan><tspan x="424">1</tspan></text>
+  </g>
+  <rect x="464" y="96" width="26" height="24" style="fill: var(--accent, #2563eb)" fill-opacity="0.42" />
+  <text x="500" y="113">两个非零类，积是 0</text>
+  <rect x="465" y="147" width="24" height="22" fill="none" stroke="currentColor" stroke-width="2.2" />
+  <text x="500" y="163">积是 1</text>
+  <circle cx="477" cy="208" r="11" fill="none" stroke="currentColor" stroke-width="1.3" />
+  <text x="500" y="213">行头是可逆元</text>
+  <text x="464" y="268">第 5 行：12 个类</text>
+  <text x="464" y="291">各出现一次</text>
+  <text x="464" y="335">第 8 行：只有</text>
+  <text x="464" y="358">0、8、4，各四次</text>
+</svg>

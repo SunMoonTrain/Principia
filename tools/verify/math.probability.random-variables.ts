@@ -188,9 +188,9 @@ export const verification: Verification = {
     const dice = Object.keys(DICE) as Die[];
     if (dice.some((d) => DICE[d].reduce((s, x) => s + x, 0) !== 21)) throw new Error('p2：有一颗骰子的点数之和不是 21');
     const p2 = trueOptions([
+      winPairs('red', 'green') > 18,
       winPairs('red', 'blue') > 18,
       winPairs('blue', 'green') > 18,
-      winPairs('red', 'green') > 18,
       dice.some((first) => dice.every((second) => second === first || winPairs(second, first) <= 18)),
     ]);
 

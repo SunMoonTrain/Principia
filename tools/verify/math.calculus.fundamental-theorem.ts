@@ -25,8 +25,8 @@ function keelingChoices(): number[] {
     if (Math.abs(net - (reading(hi) - reading(lo))) > 1e-4) throw new Error('p2：净吸走的总量不等于读数之差');
     const now = [
       q(hi) <= Math.min(...grid) + 1e-3,
-      q(lo) >= Math.max(...grid) - 1e-3,
       Math.abs(q(lo) - p(lo)) < 1e-3,
+      q(lo) >= Math.max(...grid) - 1e-3,
       summer.every((v, i) => i === 0 || v > summer[i - 1]),
       net > 0,
     ];

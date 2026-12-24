@@ -32,10 +32,10 @@ export const verification: Verification = {
     const timesI = (z: Cx): Cx => cmul([0, 1], z);
     const turns: ((a: Cx, b: Cx) => [Cx, Cx])[] = [
       (a, b) => [neg(b), a],
-      (a, b) => [neg(cconj(b)), cconj(a)],
       (a, b) => [timesI(a), timesI(b)],
-      (a, b) => [timesI(a), neg(timesI(b))],
+      (a, b) => [neg(cconj(b)), cconj(a)],
       (a, b) => [timesI(cconj(b)), neg(timesI(cconj(a)))],
+      (a, b) => [timesI(a), neg(timesI(b))],
     ];
     const rand = rng(1404);
     const draw = (): Cx => [rand() * 6 - 3, rand() * 6 - 3];

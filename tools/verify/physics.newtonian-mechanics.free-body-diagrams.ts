@@ -15,7 +15,7 @@ export const verification: Verification = {
   lesson: 'physics.newtonian-mechanics.free-body-diagrams',
   notes: {
     p1: '人数是 5200g·sin60°/600 和 5200g/600 往上取整；和方程组核对：取水平、竖直坐标轴，解出匀速往上推的力 F 和支持力 N，人数从 1 往上试，（2）把 0° 到 89.9° 的坡都试一遍。帕普斯的 300 人、2600 多人，解答里的 81.5°、114 人也一起核对。',
-    p2: '积分核对：猴子、重物各 1 kg，绳子是很硬的弹簧，只能拉。猴子先加速爬、再匀速爬、松手、再抓住：重物一直上升到猴子松手（A、C 错），两者的高度、速度始终相同（B、D 对）；匀速爬时拉力等于 mg（E 错）。',
+    p2: '积分核对：猴子、重物各 1 kg，绳子是很硬的弹簧，只能拉。猴子先加速爬、再匀速爬、松手、再抓住：重物一直上升到猴子松手（B、C 错），两者的高度、速度始终相同（A、D 对）；匀速爬时拉力等于 mg（E 错）。',
     p3: 'T = 2m₁m₂g/(m₁ + m₂)；和方程组核对：未知数 a、T，两个物体各列一个方程。',
     p4: '慢拉：上面的线先到 30 N，手的力 30 − mg = 10.4 N；猛扯：ma = mg + 30 − T，T < 30，所以 a > g。和积分核对：线是劲度系数 3000 N/m 的弹簧，手的力每秒加 r。r = 0.01 时上面先断，手的力约 10.4 N；二分出两根线正好同时到 30 N 的 r，那时的加速度是 g，再快就是下面先断、加速度更大。',
   },
@@ -61,8 +61,8 @@ export const verification: Verification = {
       dv = Math.max(dv, Math.abs(vm - vw));
       if (t > 0.1 && t < 2) lowest = lowest === 0 ? yw : Math.min(lowest, yw);
     }
-    const optA = lowest < 0;
-    const optB = lowest > 0 && dv < 1e-9;
+    const optA = lowest > 0 && dv < 1e-9;
+    const optB = lowest < 0;
     const optC = Math.abs(lowest) < 1e-9;
     const optD = gap < 1e-9;
     const optE = steady / count > g * 1.001;
