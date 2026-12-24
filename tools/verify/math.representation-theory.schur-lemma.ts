@@ -31,7 +31,7 @@ function random(seed: number): () => number {
 }
 
 // ---------------------------------------------------------------------------
-// p1：薄片上的蜡化成圆还是椭圆
+// p1：石英垂直于主轴的那片，和三种晶体的三片
 // ---------------------------------------------------------------------------
 /** 绕过原点的轴转 deg 度。 */
 function rotation(axis: V3, deg: number): Mat {
@@ -67,44 +67,102 @@ function sheet(k: Mat, normal: V3): Mat {
   const basis = [u, v];
   return basis.map((a) => basis.map((b) => form(a, b) - (form(a, n) * form(n, b)) / form(n, n)));
 }
+/** 蜡的边界在片子里最远处是最近处的几倍：等温线是 q⁻¹ 定的椭圆，轴长之比是特征值之比的平方根。反对称的一份不影响等温线。 */
+function stretch(q: Mat): number {
+  const [a, b, d] = [q[0][0], (q[0][1] + q[1][0]) / 2, q[1][1]];
+  const r = Math.hypot((a - d) / 2, b);
+  return Math.sqrt(((a + d) / 2 + r) / ((a + d) / 2 - r));
+}
+/** 换先后的条件写成 9 个未知数的一次方程，返回解空间的一组基（3 阶矩阵）。 */
+function commutant(gens: Mat[]): Mat[] {
+  const rows: number[][] = [];
+  for (const g of gens)
+    for (let i = 0; i < 3; i++)
+      for (let j = 0; j < 3; j++) {
+        const row = Array.from({ length: 9 }, () => 0);
+        for (let k = 0; k < 3; k++) {
+          row[3 * k + j] += g[i][k];
+          row[3 * i + k] -= g[k][j];
+        }
+        rows.push(row);
+      }
+  const pivots: number[] = [];
+  let r = 0;
+  for (let c = 0; c < 9 && r < rows.length; c++) {
+    let p = r;
+    for (let i = r; i < rows.length; i++) if (Math.abs(rows[i][c]) > Math.abs(rows[p][c])) p = i;
+    if (Math.abs(rows[p][c]) < 1e-9) continue;
+    [rows[r], rows[p]] = [rows[p], rows[r]];
+    const lead = rows[r][c];
+    rows[r] = rows[r].map((e) => e / lead);
+    for (let i = 0; i < rows.length; i++) {
+      const f = rows[i][c];
+      if (i !== r && f !== 0) rows[i] = rows[i].map((e, k) => e - f * rows[r][k]);
+    }
+    pivots.push(c);
+    r++;
+  }
+  return Array.from({ length: 9 }, (_x, c) => c).filter((c) => !pivots.includes(c)).map((free) => {
+    const v = Array.from({ length: 9 }, () => 0);
+    v[free] = 1;
+    pivots.forEach((c, i) => { v[c] = -rows[i][free]; });
+    return [v.slice(0, 3), v.slice(3, 6), v.slice(6, 9)];
+  });
+}
 function p1(): number[] {
   const x: V3 = [1, 0, 0];
+  const y: V3 = [0, 1, 0];
   const z: V3 = [0, 0, 1];
-  const oblique: V3[] = [[1, 2, 3], [0.3, -1.1, 0.7], [1, 1, 1], [1, 1, 0], [0, 0, 1]];
-  const slabs: { gens: Mat[]; order: number; normals: V3[] }[] = [
-    { gens: [rotation(z, 90), rotation(x, 90)], order: 24, normals: oblique },
-    // 片子含着主轴：法向和主轴垂直，取几个方向
-    { gens: [rotation(z, 60), rotation(x, 180)], order: 12, normals: [[1, 0, 0], [0, 1, 0], [0.4, 0.9, 0]] },
-    { gens: [rotation(z, 120), rotation(x, 180)], order: 6, normals: [z] },
-    { gens: [rotation(z, 180), rotation(x, 180)], order: 4, normals: [z] },
-    { gens: [rotation(z, 90), rotation(x, 180)], order: 8, normals: [z] },
+  const tilt = (n: V3, axis: V3, deg: number): V3 => {
+    const m = rotation(axis, deg);
+    return [dot(m[0] as unknown as V3, n), dot(m[1] as unknown as V3, n), dot(m[2] as unknown as V3, n)];
+  };
+  const oblique = [x, y, z].map((n) => tilt(tilt(n, [1, 2, 3], 37), [2, -1, 1], 71));
+  const crystals: { gens: Mat[]; order: number; triples: V3[][] }[] = [
+    { gens: [rotation(z, 90), rotation(x, 90)], order: 24, triples: [[x, y, z], oblique] }, // 食盐
+    { gens: [rotation(z, 120), rotation(x, 180)], order: 6, triples: [0, 17, 45].map((t) => [tilt(x, z, t), tilt(y, z, t), z]) }, // 石英
+    { gens: [rotation(z, 180), rotation(x, 180)], order: 4, triples: [[x, y, z], oblique] }, // 文石
   ];
   const rnd = random(20261225);
-  return slabs.flatMap(({ gens, order, normals }, i) => {
+  // 办法一：随机的正定矩阵按群平均。办法二：直接解换先后的方程组，取解空间里正定的随机组合。
+  const byAverage = (gens: Mat[], order: number): Mat => {
     const group = generate(gens);
-    assert(group.length === order, `p1 第 ${i + 1} 种晶体的转动应有 ${order} 个，算出 ${group.length}`);
-    let round = true;
-    for (let trial = 0; trial < 40; trial++) {
-      // 任取一个正定的对称矩阵，按群平均一遍，就得到「只满足这些对称」的一般的导热矩阵
-      const b: Mat = Array.from({ length: 3 }, () => Array.from({ length: 3 }, () => rnd() - 0.5));
-      const pos = mmul(b, transpose(b)).map((r, a) => r.map((e, j) => e + (a === j ? 0.1 : 0)));
-      const k: Mat = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
-      for (const g of group) {
-        const moved = mmul(mmul(g, pos), transpose(g));
-        moved.forEach((r, a) => r.forEach((e, j) => { k[a][j] += e / group.length; }));
-      }
-      for (const g of group) assert(same(mmul(g, k), mmul(k, g)), 'p1 平均以后没有和转动换先后');
-      for (const n of normals) {
-        const q = sheet(k, n);
-        if (Math.abs(q[0][0] - q[1][1]) > 1e-9 || Math.abs(q[0][1] + q[1][0]) > 1e-9) round = false;
-      }
+    assert(group.length === order, `p1 的转动应有 ${order} 个，算出 ${group.length}`);
+    const b: Mat = Array.from({ length: 3 }, () => Array.from({ length: 3 }, () => rnd() - 0.5));
+    const pos = mmul(b, transpose(b)).map((r, a) => r.map((e, j) => e + (a === j ? 0.1 : 0)));
+    const k: Mat = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+    for (const g of group)
+      mmul(mmul(g, pos), transpose(g)).forEach((r, a) => r.forEach((e, j) => { k[a][j] += e / group.length; }));
+    return k;
+  };
+  const bySolving = (gens: Mat[]): Mat => {
+    const k: Mat = [[5, 0, 0], [0, 5, 0], [0, 0, 5]];
+    for (const m of commutant(gens)) {
+      const w = rnd() - 0.5;
+      m.forEach((r, a) => r.forEach((e, j) => { k[a][j] += w * e; }));
     }
-    return round ? [i + 1] : [];
+    return k;
+  };
+  const answers = [byAverage, bySolving].map((make) => {
+    let widest = 0;
+    let out = 0;
+    crystals.forEach(({ gens, order, triples }, i) => {
+      let allEllipses = false;
+      for (let trial = 0; trial < 40; trial++) {
+        const k = make(gens, order);
+        if (i === 1) widest = Math.max(widest, stretch(sheet(k, z)));
+        for (const t of triples) if (t.every((n) => stretch(sheet(k, n)) > 1 + 1e-6)) allEllipses = true;
+      }
+      if (!allEllipses) out++;
+    });
+    return [Number(widest.toFixed(6)), out];
   });
+  assert(answers[0].every((v, i) => v === answers[1][i]), 'p1 两种办法不一致');
+  return answers[0];
 }
 
 // ---------------------------------------------------------------------------
-// p2：25 个权重，和转 90°、照镜子换先后
+// p2：3×3、5×5 的权重表，和转 90°、照镜子换先后
 // ---------------------------------------------------------------------------
 function rank(rows: number[][]): number {
   const w = rows.map((r) => [...r]);
@@ -122,18 +180,21 @@ function rank(rows: number[][]): number {
   }
   return rk;
 }
-function p2(): number[] {
+/** 办法一：逐格试照片，列方程，数自由的权重。m 是表的边长。 */
+function byPhotos(m: number): number[] {
+  const half = (m - 1) / 2;
+  const cells = m * m;
   // 用小照片直接试：只有一个亮点、别处全黑的 H×W 照片，亮点取遍每一格。滤镜和转、照镜子都是线性的，够了。
   const [H, W] = [6, 7];
   type Photo = Map<string, number>;
   const key = (r: number, c: number): string => `${r},${c}`;
-  /** 滤镜的结果，每个像素写成 25 个权重的一次式：只有一个亮点时就是「用到第几个权重」，用不到记 −1。 */
+  /** 滤镜的结果，每个像素写成各个权重的一次式：只有一个亮点时就是「用到第几个权重」，用不到记 −1。 */
   const filter = (lit: [number, number], h: number, w: number): Photo => {
     const out: Photo = new Map();
     for (let r = 0; r < h; r++)
       for (let c = 0; c < w; c++) {
-        const [dr, dc] = [lit[0] - r + 2, lit[1] - c + 2];
-        out.set(key(r, c), dr >= 0 && dr < 5 && dc >= 0 && dc < 5 ? 5 * dr + dc : -1);
+        const [dr, dc] = [lit[0] - r + half, lit[1] - c + half];
+        out.set(key(r, c), dr >= 0 && dr < m && dc >= 0 && dc < m ? m * dr + dc : -1);
       }
     return out;
   };
@@ -152,7 +213,7 @@ function p2(): number[] {
             const [r2, c2] = move(r, c, H, W);
             const j = then.get(key(r2, c2)) ?? -1;
             if (i === j) continue;
-            const row = Array.from({ length: 25 }, () => 0);
+            const row = Array.from({ length: cells }, () => 0);
             if (i >= 0) row[i] += 1;
             if (j >= 0) row[j] -= 1;
             eqs.push(row);
@@ -162,7 +223,34 @@ function p2(): number[] {
   };
   const turned = equations(turn, true);
   const both = [...turned, ...equations(mirror, false)];
-  return [25 - rank(turned), 25 - rank(both)];
+  return [cells - rank(turned), cells - rank(both)];
+}
+/** 办法二：表上的格子，转 90°、照镜子能互相到的归一组，数组数。 */
+function byOrbits(m: number): number[] {
+  const turn = (r: number, c: number): number => m * c + (m - 1 - r);
+  const mirror = (r: number, c: number): number => m * r + (m - 1 - c);
+  return [[turn], [turn, mirror]].map((moves) => {
+    const seen = new Set<number>();
+    let groups = 0;
+    for (let start = 0; start < m * m; start++) {
+      if (seen.has(start)) continue;
+      groups++;
+      const todo = [start];
+      while (todo.length > 0) {
+        const at = todo.pop() as number;
+        if (seen.has(at)) continue;
+        seen.add(at);
+        for (const move of moves) todo.push(move(Math.floor(at / m), at % m));
+      }
+    }
+    return groups;
+  });
+}
+function p2(): number[] {
+  const photos = [3, 5].flatMap(byPhotos);
+  const orbits = [3, 5].flatMap(byOrbits);
+  assert(photos.every((v, i) => v === orbits[i]), 'p2 两种办法不一致');
+  return photos;
 }
 
 // ---------------------------------------------------------------------------
@@ -238,14 +326,14 @@ function p4(): number[] {
 export const verification: Verification = {
   lesson: 'math.representation-theory.schur-lemma',
   notes: {
-    p1: '由题面的转动生成群，把随机的正定导热矩阵按群平均，解「薄片法向热流为 0」得到片内的 2 阶矩阵，看是不是各向同性',
-    p2: '拿只有一个亮点的 6×7 照片逐格试，列出 25 个权重要满足的全部一次方程，25 减去秩',
+    p1: '由题面的转动生成群，把随机的正定导热矩阵按群平均；另一种办法直接解换先后的方程组。都解「薄片法向热流为 0」得到片内的矩阵，算最远与最近之比，再看三片能不能同时是椭圆',
+    p2: '3×3、5×5 各拿只有一个亮点的 6×7 照片逐格试，列出权重要满足的全部一次方程，格数减去秩；另一种办法数格子在转动、照镜子下分成几组',
     p3: '30 格逐个 k 直接平均，照题面的定义逐格比亮暗',
     p4: '枚举 4^4 种标法挑出能乘的，解 4 元复系数方程组；再在实数的标法里找和 7 标数总相同的末位',
   },
   compute() {
     return {
-      p1: { type: 'choice', value: p1() },
+      p1: { type: 'tuple', value: p1() },
       p2: { type: 'tuple', value: p2() },
       p3: { type: 'tuple', value: p3() },
       p4: { type: 'tuple', value: p4() },
