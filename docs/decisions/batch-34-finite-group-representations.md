@@ -33,6 +33,7 @@
 - `characters` 第 8 题让读者在 $S_3$ 上由弗罗贝尼乌斯的乘法规矩定出三行特征标，`regular-representation` 第 8 题的草案和它撞了：写那一节时换掉，或者只留「维数从哪里看出来」。它的例 2 已把六个面拆成 3+1+2，`orthogonality-relations` 例 2 直接引，别从头再拆；`orthogonality-relations` 第 2 题的选项 $(2,0,2)$ 也撞了，换掉。
 - `orthogonality-relations` 已写完：`regular-representation` 第 2 题草案「100 个元素的群，维数都不超过 9」和它第 2 题的一个选项同一个道理，换掉；它的例 1、例 2 已得出立方体 24 个旋转的平凡、2 维和两个 3 维共四个不可约特征标，`character-tables` 只差一个 1 维的，回指；它第 5 题（4）已由迹求出正十二面体各种轴的根数和 60 个转动，`character-tables` 第 6 题别再问。
 - `regular-representation` 已写完：讲解写出了 $S_3$ 的 $3\times3$ 表；立方体第五个不可约表示只说是 1 维；第 1 题用了弗罗贝尼乌斯 1896 年 4 月 26 日那封信里的 $S_5$，`character-tables` 第 6 题的开头别再从那封信讲起，也别再问维数；第 8 题说了 $D_4$、$Q_8$ 的特征标表每一格都相同（没有写出表），`character-tables` 例 2 照样写表，第 8 题（3）和它第 8 题（2）是亲戚，回指。`projection-operators` 第 6 题的循环行列式撞它第 4 题（陶斯基–托德），换掉；`young-diagrams` 第 8 题、`tensor-products` 第 5 题也先读它。
+- `character-tables` 已写完：锚点 `def-character-table`、`def-lift`、`thm-lift`、`thm-one-dimensional`、`thm-twist`、`def-sign-representation`、`thm-read-normal`、`thm-real-table` 等。讲解有 $S_4$ 的五行和 $D_4$、$Q_8$ 的表，例 2 写了平方那一行，点明 $s$ 做两次得 $I$、$\mathbf j$ 做两次得 $-I$；$Q_8$ 的 2 维表示写不成实矩阵只说「不证」，留给 `tensor-products` 第 5 题，那边从这里接着问，别当新发现。用掉了 42 个元素的假表、哈密顿的二十面体算法、伯恩赛德两版序言和 16 的倍数、西尔维斯特的六队赛程。
 - 术语「旋转群」专指 $\SO(3)$，别的写「立方体的 24 个旋转组成的群」。
 - 宏已补：`\Z`、`\Q`、`\T`、`\HT`、`\vb`、`\uv`、`\sgn`、`\im`、`\ord`、`\normal`、`\Sym`、`\SL`、`\dd`、`\dv`、`\pdv`、`\Re`、`\Im`、`\ket` 等。
 

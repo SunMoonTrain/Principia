@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 340" width="660" height="340" font-size="14" fill="currentColor">
+  <!-- 倒格子 b1 = (120, 向下 60)，b2 = (0, 向上 120)，原点 (330, 170)，和 oblique.svg 的右幅同形。
+       六个最近的倒格点 (0, ±120)、(±120, ±60)。垂直平分线：y = ±60，2|x| + |y| = 150。
+       六边形顶点 (±45, ±60)、(±75, 0)。k0 = (30, 向上 60)，G = (0, 向下 120)，k = (30, 向下 60)，两支都长 67.1。 -->
+  <path d="M285 110H375L405 170L375 230H285L255 170Z" fill="var(--accent, #2563eb)" fill-opacity="0.16" stroke="var(--accent, #2563eb)" stroke-width="1.600"/>
+  <g fill="none" stroke="currentColor" stroke-width="1.100" stroke-dasharray="4 4" stroke-opacity="0.6">
+    <path d="M330 170V50M330 170V290M330 170L450 230M330 170L450 110M330 170L210 110M330 170L210 230"/>
+  </g>
+  <path d="M90 50h0M90 170h0M90 290h0M210 110h0M210 230h0M330 50h0M330 170h0M330 290h0M450 110h0M450 230h0M570 50h0M570 170h0M570 290h0" fill="none" stroke="var(--good, #16a34a)" stroke-width="10" stroke-linecap="round"/>
+  <g fill="none" stroke="currentColor" stroke-width="2.200">
+    <path d="M330 170L359.100 111.800M350.500 118L359.100 111.800L359.900 122.300"/>
+    <path d="M330 170L359.100 228.200M350.500 222L359.100 228.200L359.900 217.700"/>
+  </g>
+  <path d="M364 114V226M359 217L364 226L369 217" fill="none" stroke="var(--danger, #dc2626)" stroke-width="2.200"/>
+  <text x="366" y="101" font-weight="bold">k<tspan font-size="10" dy="4">0</tspan></text>
+  <text x="366" y="250" font-weight="bold">k</text>
+  <text x="371" y="175" font-weight="bold" fill="var(--danger, #dc2626)">G</text>
+  <text x="303" y="175" text-anchor="middle">原点</text>
+  <text x="470" y="175" text-anchor="middle">布里渊区的边在</text>
+  <text x="470" y="197" text-anchor="middle">虚线的正中间</text>
+</svg>

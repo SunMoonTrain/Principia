@@ -25,6 +25,12 @@
 
 用户点头以前，不建目录，不写正文。
 
+写到后面几节时已经变了的（2026-12-25 记）：
+
+- `crystal-diffraction` 已写完：倒格子一律 $\vb a_i\cdot\vb b_j=2\pi\delta_{ij}$，相位写 $e^{-i\vb q\cdot\vb r}$，${\vb q=\vb k-\vb k_0}$。锚点 `def-lattice`（蜂窝不是点阵、一格两个碳原子已讲）、`thm-lattice-sum`、`def-reciprocal-lattice`、`thm-laue-condition`、`thm-bragg`、`def-structure-factor`、`def-brillouin-zone`、`thm-zone-boundary`。它把「抖动会不会把斑点抖糊」许诺给 `phonons`。用掉了赫尔的铁粉、费米的石墨滤中子、氯化钾、比尔登和密立根、准晶、鲍林和帕特森、劳厄和布拉格的硫化锌、火星土、手机屏。
+- `landau-theory` 已写完：锚点 `def-order-parameter`、`def-spontaneous-symmetry-breaking`、`def-landau-free-energy`、`thm-landau-continuous`、`thm-cubic-jump`、`def-gradient-energy`、`thm-correlation-function`、`def-correlation-length`、`thm-ginzburg-criterion`。冷的一侧关联长度变短只对只能朝上朝下的成立，方向的起伏按 $\frac1r$ 变小，后面讲超流、磁铁、希格斯时别说反。用掉了液晶、临界乳光、铝和液氦的热容、体心立方的三角形、居里、一层氦。
+- `meissner-effect` 已写完：锚点 `def-perfect-conductor`、`def-meissner-effect`、`def-critical-field`、`thm-condensation-energy`、`thm-latent-heat`、`def-london-equation`、`thm-penetration`。用掉了两根圆柱之间的线圈、昂内斯的铅线、旧表里锡的一行、转动的铌球（引力探测器 B）、水银薄膜、伦敦兄弟的电的一半、悬浮的磁铁。
+
 写稿子的会话定的（能撤，不同意直接改）：
 
 - `topological-insulators` 拆成两节，多一个 id `chern-insulators`。两份核稿都说现在就拆。

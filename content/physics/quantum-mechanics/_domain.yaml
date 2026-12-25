@@ -1874,3 +1874,48 @@ glossary:
       把长$L$的一段首尾接成一圈，$x$和$x+L$当作同一点。晶体有$N$格、每格长$a$时，$L=Na$。只问内部的性质时，常用它代替真的边界。
     definedIn: physics.quantum-mechanics.band-structure
     anchor: def-periodic-boundary
+  - id: physics.quantum-mechanics.annihilation-operator
+    zh: |
+      湮灭算符
+    en: |
+      annihilation operator
+    brief: |
+      从一个取定的单粒子状态里取走一个粒子的算符。那个状态里有$n$个玻色子时，还要乘$\sqrt n$。那里一个也没有时，结果是零矢量。
+    definedIn: physics.quantum-mechanics.second-quantization
+    anchor: def-annihilation-operator
+  - id: physics.quantum-mechanics.creation-operator
+    zh: |
+      产生算符
+    en: |
+      creation operator
+    brief: |
+      往一个取定的单粒子状态里添一个粒子的算符，是湮灭算符的共轭转置。费米子的状态里已经有一个时，结果是零矢量。
+    definedIn: physics.quantum-mechanics.second-quantization
+    anchor: def-creation-operator
+  - id: physics.quantum-mechanics.fermi-sea
+    zh: |
+      费米海
+    en: |
+      Fermi sea
+    brief: |
+      一群同种的费米子互相没有作用时，从能量最低的单粒子状态往上，一个状态放一个，把粒子放完为止，得到的状态。
+    definedIn: physics.quantum-mechanics.second-quantization
+    anchor: def-fermi-sea
+  - id: physics.quantum-mechanics.field-operator
+    zh: |
+      场算符
+    en: |
+      field operator
+    brief: |
+      $\hat\psi(\mathbf r)=\sum_j\psi_j(\mathbf r)\hat a_j$，在$\mathbf r$处取走一个粒子的算符。$\psi_j$是单粒子状态的正交规范基，$\hat a_j$是相应的湮灭算符。
+    definedIn: physics.quantum-mechanics.second-quantization
+    anchor: def-field-operator
+  - id: physics.quantum-mechanics.second-quantization
+    zh: |
+      二次量子化
+    en: |
+      second quantization
+    brief: |
+      用占据数写许多全同粒子的状态，用产生、湮灭算符写物理量的一套写法。它没有量子化两遍，粒子数能变时也写得下去。
+    definedIn: physics.quantum-mechanics.second-quantization
+    anchor: def-second-quantization
