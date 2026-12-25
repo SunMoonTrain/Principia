@@ -338,3 +338,48 @@ glossary:
       平方和为$1$的$a+b\,\mathbf i+c\,\mathbf j+d\,\mathbf k$，系数是实数。写成$\cos\frac\theta2+\sin\frac\theta2\,\uv n$，记的是绕$\uv n$转$\theta$。
     definedIn: math.representation-theory.so3-su2
     anchor: def-unit-quaternion
+  - id: math.representation-theory.character
+    zh: |
+      特征标
+    en: |
+      character
+    brief: |
+      表示$V$的特征标$\chi_V$，在群元素$g$处取矩阵$\rho(g)$的迹。换基不变，同一个共轭类里取同一个值。
+    definedIn: math.representation-theory.characters
+    anchor: def-character
+  - id: math.representation-theory.class-function
+    zh: |
+      类函数
+    en: |
+      class function
+    brief: |
+      有限群$G$上取复数值的函数$f$，对任意$g,h$都有$f(hgh^{-1})=f(g)$，也就是在每个共轭类上只取一个值。
+    definedIn: math.representation-theory.characters
+    anchor: def-class-function
+  - id: math.representation-theory.dual-representation
+    zh: |
+      对偶表示
+    en: |
+      dual representation
+    brief: |
+      把表示的每个矩阵$\rho(g)$换成$(\rho(g)^{-1})\T$得到的表示，记作$V^*$。有限群时，特征标是原来的共轭。
+    definedIn: math.representation-theory.characters
+    anchor: def-dual-representation
+  - id: math.representation-theory.orthogonality-relations
+    zh: |
+      正交关系
+    en: |
+      orthogonality relations
+    brief: |
+      有限群的两个不可约表示，特征标的内积$\frac1{\lvert G\rvert}\sum_g\overline{\chi_V(g)}\chi_W(g)$在等价时是$1$，不等价时是$0$。
+    definedIn: math.representation-theory.orthogonality-relations
+    anchor: thm-first-orthogonality
+  - id: math.representation-theory.multiplicity
+    zh: |
+      重数
+    en: |
+      multiplicity
+    brief: |
+      有限群的表示$V$拆成不可约表示的直和，和不可约表示$U$等价的份数。它等于特征标的内积$\langle\chi_U,\chi_V\rangle$，和怎样拆无关。
+    definedIn: math.representation-theory.orthogonality-relations
+    anchor: def-multiplicity

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 370" width="680" height="370" font-size="16" fill="currentColor">
+  <!-- D4 的 2 维表示，三组基。列：e、r²、r、s、rs。乙：横竖两轴；丙：两条对角线；丁：(1,0) 和 (1,1)。迹：2、-2、0、0、0 -->
+  <g text-anchor="middle" font-size="15">
+    <text x="164" y="32">e</text>
+    <text x="276" y="32">r²</text>
+    <text x="388" y="32">r</text>
+    <text x="500" y="32">s</text>
+    <text x="612" y="32">rs</text>
+    <text x="62" y="97">乙的册子</text>
+    <text x="62" y="181">丙的册子</text>
+    <text x="62" y="265">丁的册子</text>
+    <text x="62" y="337">迹</text>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.3">
+    <path d="M135 66 L128 66 L128 118 L135 118 M193 66 L200 66 L200 118 L193 118" />
+    <path d="M247 66 L240 66 L240 118 L247 118 M305 66 L312 66 L312 118 L305 118" />
+    <path d="M359 66 L352 66 L352 118 L359 118 M417 66 L424 66 L424 118 L417 118" />
+    <path d="M471 66 L464 66 L464 118 L471 118 M529 66 L536 66 L536 118 L529 118" />
+    <path d="M583 66 L576 66 L576 118 L583 118 M641 66 L648 66 L648 118 L641 118" />
+    <path d="M135 150 L128 150 L128 202 L135 202 M193 150 L200 150 L200 202 L193 202" />
+    <path d="M247 150 L240 150 L240 202 L247 202 M305 150 L312 150 L312 202 L305 202" />
+    <path d="M359 150 L352 150 L352 202 L359 202 M417 150 L424 150 L424 202 L417 202" />
+    <path d="M471 150 L464 150 L464 202 L471 202 M529 150 L536 150 L536 202 L529 202" />
+    <path d="M583 150 L576 150 L576 202 L583 202 M641 150 L648 150 L648 202 L641 202" />
+    <path d="M135 234 L128 234 L128 286 L135 286 M193 234 L200 234 L200 286 L193 286" />
+    <path d="M247 234 L240 234 L240 286 L247 286 M305 234 L312 234 L312 286 L305 286" />
+    <path d="M359 234 L352 234 L352 286 L359 286 M417 234 L424 234 L424 286 L417 286" />
+    <path d="M471 234 L464 234 L464 286 L471 286 M529 234 L536 234 L536 286 L529 286" />
+    <path d="M583 234 L576 234 L576 286 L583 286 M641 234 L648 234 L648 286 L641 286" />
+  </g>
+  <!-- 主对角线，强调色 -->
+  <g text-anchor="middle" font-weight="700" style="fill: var(--accent, #2563eb)">
+    <text x="147" y="86">1</text><text x="181" y="112">1</text>
+    <text x="259" y="86">−1</text><text x="293" y="112">−1</text>
+    <text x="371" y="86">0</text><text x="405" y="112">0</text>
+    <text x="483" y="86">−1</text><text x="517" y="112">1</text>
+    <text x="595" y="86">0</text><text x="629" y="112">0</text>
+    <text x="147" y="170">1</text><text x="181" y="196">1</text>
+    <text x="259" y="170">−1</text><text x="293" y="196">−1</text>
+    <text x="371" y="170">0</text><text x="405" y="196">0</text>
+    <text x="483" y="170">0</text><text x="517" y="196">0</text>
+    <text x="595" y="170">−1</text><text x="629" y="196">1</text>
+    <text x="147" y="254">1</text><text x="181" y="280">1</text>
+    <text x="259" y="254">−1</text><text x="293" y="280">−1</text>
+    <text x="371" y="254">−1</text><text x="405" y="280">1</text>
+    <text x="483" y="254">−1</text><text x="517" y="280">1</text>
+    <text x="595" y="254">1</text><text x="629" y="280">−1</text>
+  </g>
+  <!-- 主对角线以外 -->
+  <g text-anchor="middle">
+    <text x="181" y="86">0</text><text x="147" y="112">0</text>
+    <text x="293" y="86">0</text><text x="259" y="112">0</text>
+    <text x="405" y="86">−1</text><text x="371" y="112">1</text>
+    <text x="517" y="86">0</text><text x="483" y="112">0</text>
+    <text x="629" y="86">−1</text><text x="595" y="112">−1</text>
+    <text x="181" y="170">0</text><text x="147" y="196">0</text>
+    <text x="293" y="170">0</text><text x="259" y="196">0</text>
+    <text x="405" y="170">−1</text><text x="371" y="196">1</text>
+    <text x="517" y="170">1</text><text x="483" y="196">1</text>
+    <text x="629" y="170">0</text><text x="595" y="196">0</text>
+    <text x="181" y="254">0</text><text x="147" y="280">0</text>
+    <text x="293" y="254">0</text><text x="259" y="280">0</text>
+    <text x="405" y="254">−2</text><text x="371" y="280">1</text>
+    <text x="517" y="254">−2</text><text x="483" y="280">0</text>
+    <text x="629" y="254">0</text><text x="595" y="280">−1</text>
+  </g>
+  <line x1="24" y1="304" x2="656" y2="304" stroke="currentColor" stroke-width="1.2" />
+  <g text-anchor="middle" font-size="19" font-weight="700" style="fill: var(--accent, #2563eb)">
+    <text x="164" y="338">2</text>
+    <text x="276" y="338">−2</text>
+    <text x="388" y="338">0</text>
+    <text x="500" y="338">0</text>
+    <text x="612" y="338">0</text>
+  </g>
+</svg>
