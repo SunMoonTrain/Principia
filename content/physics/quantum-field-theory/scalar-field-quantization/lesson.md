@@ -5,10 +5,10 @@ title: |
 goal: |
   会把标量场拆成一个个振子，说明粒子就是振子升了一级，并由复场的守恒流认出反粒子。
 prerequisites: [physics.quantum-field-theory.klein-paradox, physics.quantum-mechanics.second-quantization, physics.analytical-mechanics.field-lagrangian, physics.analytical-mechanics.noether-theorem, physics.analytical-mechanics.small-oscillations]
-minutes: 120
+minutes: 130
 summary: |
   场拆成许多振子，一个振子升一级就多一个粒子。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -69,7 +69,15 @@ $$
 
 它从 1 降到 0，又回到 1。这一份整个搬到右边，再整个搬回来。
 
-这件事见过。[一个粒子在两个格子之间跳](lesson:physics.quantum-mechanics.second-quantization)，算出来也是这样，跳动的能量$J$就是这里的$\frac{\omega_--\omega_+}2$。一份能量换了振子，和一个粒子换了格子，算式一个字也不差。
+换一个样子看。一个粒子，只有左、右两个格子。照[跳动的能量](lesson:physics.quantum-mechanics.second-quantization#thm-hopping-energy)那样写，只是格子不围成圈：
+
+$$
+-J\bigl(\hat c_{\text左}^\dagger\hat c_{\text右}+\hat c_{\text右}^\dagger\hat c_{\text左}\bigr) .
+$$
+
+左右相加的状态，能量是$-J$，相减的是$+J$。从左边出发，还在左边的机会也是$\cos^2Jt$。这个$J$，就是前面的$\frac{\omega_--\omega_+}2$。
+
+一份能量换了振子，和一个粒子换了格子，在这个近似里是同一个算式。
 
 圣塔芭芭拉的薄片旁边，接着一个小小的超导电路，它也存得下一份能量。他们真的看到，一份能量在薄片和电路之间来回搬了好几趟。
 
@@ -127,15 +135,17 @@ $$
 
 $|\Psi|^2$是概率密度，说的是第 1 个球正好偏$\phi_1$、第 2 个球正好偏$\phi_2$……的机会。
 
-现在考自己一句：第 7 个球的波函数，长什么样？
+现在考自己一句：第 7 个球的波函数，长什么样？试试从$\Psi$里单独挑出$\phi_7$的那一份，想过再往下读。
 
-一般没有这样东西。球和邻居连着，$\Psi$拆不成每个球各一个函数的乘积。这就是纠缠（entanglement）。能拆开的是简正坐标，最低的状态是
+一般挑不出来，没有这样东西。球和邻居连着，$\Psi$拆不成每个球各一个函数的乘积。这就是纠缠（entanglement）。能拆开的是简正坐标，最低的状态是
 
 $$
 \Psi_0\propto\exp\Bigl(-\frac12\sum_k\omega_k\Theta_k^2\Bigr) ,
 $$
 
-每个$\Theta_k$各有一个钟形，$\phi_7$没有。第 7 个球只有位移的概率分布，去量它，读数时大时小。
+每个$\Theta_k$各占一个因子，$\phi_7$没有自己的因子。第 7 个球只有位移的概率分布：去量它，读数时大时小，平均是 0，画出来也是一个钟形。
+
+把每个球的分布都给你，还是拼不回$\Psi$。球和球之间怎样牵连，不在里面。
 
 连成场以后，$\Psi$的变量成了一整条曲线。每一条曲线$\phi(x)$，配一个振幅。这样的东西写不下，所以下面只用算符。
 
@@ -143,9 +153,15 @@ $$
 
 ### 从一串球到场
 
-取[粘在海绵上的弦](lesson:physics.analytical-mechanics.field-lagrangian)，那一节例 1 写过它。先退回一串球：$N$个，${N\ge3}$，间距$a$，首尾相接围成一圈。围成圈，波才能一直往一个方向走。
+取[粘在海绵上的弦](lesson:physics.analytical-mechanics.field-lagrangian)，那一节例 1 写过它。先退回一串球：$N$个，${N\ge3}$，间距$a$，首尾相接围成一圈。围成圈，波才能一直往一个方向走。（$a$是间距，戴帽子的$\hat a$才是湮灭算符。）
 
-弦的张力是$T$，线密度是$\mu$，每单位长度的海绵给出回复力$-\kappa y$。把位移乘上$\sqrt T$，记作$\phi$，再把弦上的波速取作 1。这时拉格朗日量只剩一个参数：
+弦的张力是$T$，线密度是$\mu$，每单位长度的海绵给出回复力$-\kappa y$。（从这里起$T$是张力，不再是那个矩阵。）第$j$个球偏了$y_j$，拉格朗日量是
+
+$$
+L=\sum_ja\Bigl[\tfrac12\mu\dot y_j^2-\tfrac12T\Bigl(\frac{y_{j+1}-y_j}a\Bigr)^2-\tfrac12\kappa y_j^2\Bigr] .
+$$
+
+把位移乘上$\sqrt T$，记作$\phi_j$。三项的系数各除以$T$，第二个成了 1。弦上的波速是$\sqrt{\frac T\mu}$，把它取作 1，第一个${\frac\mu T}$也成了 1。只剩一个参数：
 
 $$
 L=\sum_ja\Bigl[\tfrac12\dot\phi_j^2-\tfrac12\Bigl(\frac{\phi_{j+1}-\phi_j}a\Bigr)^2-\tfrac12m^2\phi_j^2\Bigr] ,\qquad m^2=\frac\kappa T .
@@ -193,7 +209,7 @@ $$
 
 为什么这样定：它就是一格一个振子，格子缩小的极限。
 
-边界情况：格子真的缩成一点时，那里的读数散得没有边。所以$\hat\phi(\vb x)$要在一小块地方上平均了才好用，第 4 题接着算。
+边界情况：真的仪器总有大小，量到的是$\hat\phi(\vb x)$在一小块地方上的平均。这块地方缩成一点时会出什么事，第 4 题去算。
 
 ### 场就是一堆振子
 
@@ -203,7 +219,7 @@ $$
 \hat H=\int\Bigl(\tfrac12\hat\pi^2+\tfrac12|\nabla\hat\phi|^2+\tfrac12m^2\hat\phi^2\Bigr)\dd^3x .
 $$
 
-取边长$L$的箱子，体积${V=L^3}$，对边首尾相接。波矢$\vb k$的三个分量都是$\frac{2\pi}L$的整数倍。
+取边长$L$的箱子，体积${V=L^3}$，对边首尾相接。（从这里起$L$是长度，$V$是体积，和前面的不同。）波矢$\vb k$的三个分量都是$\frac{2\pi}L$的整数倍。
 
 波长相同的驻波有两种，$\cos$和$\sin$，频率一样。把它们合成往两头走的行波，更好用。于是照${e^{i\vb k\cdot\vb x}}$展开，记${\omega_k=\sqrt{|\vb k|^2+m^2}}$：
 
@@ -226,13 +242,7 @@ $$
 \hat\Phi_{\vb k}=\frac1{\sqrt V}\int\hat\phi\,e^{-i\vb k\cdot\vb x}\,\dd^3x,\qquad \hat P_{\vb k}=\frac1{\sqrt V}\int\hat\pi\,e^{-i\vb k\cdot\vb x}\,\dd^3x .
 $$
 
-$\hat\phi$是厄米的，所以${\hat\Phi_{\vb k}^\dagger=\hat\Phi_{-\vb k}}$，$\hat P$也一样。由场的对易关系，
-
-$$
-\comm{\hat\Phi_{\vb k}}{\hat P_{\vb k'}^\dagger}=\frac1V\int i\,e^{i(\vb k'-\vb k)\cdot\vb x}\,\dd^3x=i\delta_{\vb k\vb k'} .
-$$
-
-照规定，${\hat a_{\vb k}=\sqrt{\frac{\omega_k}2}\bigl(\hat\Phi_{\vb k}+\frac i{\omega_k}\hat P_{\vb k}\bigr)}$。反过来解，
+$\hat\phi$是厄米的，所以${\hat\Phi_{\vb k}^\dagger=\hat\Phi_{-\vb k}}$，$\hat P$也一样。由场的对易关系，不同的平面波正交，得${\comm{\hat\Phi_{\vb k}}{\hat P_{\vb k'}^\dagger}=i\delta_{\vb k\vb k'}}$。照规定，${\hat a_{\vb k}=\sqrt{\frac{\omega_k}2}\bigl(\hat\Phi_{\vb k}+\frac i{\omega_k}\hat P_{\vb k}\bigr)}$。反过来解，
 
 $$
 \hat\Phi_{\vb k}=\frac{\hat a_{\vb k}+\hat a_{-\vb k}^\dagger}{\sqrt{2\omega_k}},\qquad \hat P_{\vb k}=-i\sqrt{\frac{\omega_k}2}\bigl(\hat a_{\vb k}-\hat a_{-\vb k}^\dagger\bigr) ,
@@ -269,9 +279,11 @@ $$
 
 ### 升一档，就是多一个粒子
 
-一档的能量是$\omega_k$，它有没有动量？动量是平移对称给出来的守恒量，用诺特定理（Noether's theorem）[去找](lesson:physics.analytical-mechanics.noether-theorem#def-noether)。
+一档有能量$\omega_k$。它有没有动量，够不够格叫粒子？质量是$m$的粒子要合${E^2-|\vb p|^2=m^2}$，光有能量不算数。先猜：一档该带多少动量？
 
-把场的整个图样沿单位矢量$\vb n$挪动$s$，$L$不变。这就是把$\phi(\vb x)$换成${\phi(\vb x-s\vb n)}$。每一点的$\phi$是一个坐标，挪动的快慢是${-\vb n\cdot\nabla\phi}$。
+动量是平移对称给出来的守恒量，用诺特定理（Noether's theorem）[去找](lesson:physics.analytical-mechanics.noether-theorem#def-noether)。
+
+把场的整个图样沿单位矢量$\vb n$挪动$s$，拉格朗日量不变。这就是把$\phi(\vb x)$换成${\phi(\vb x-s\vb n)}$。每一点的$\phi$是一个坐标，挪动的快慢是${-\vb n\cdot\nabla\phi}$。
 
 照定理，把动量乘上快慢，逐点加起来。对各个方向合起来写：
 
@@ -283,22 +295,16 @@ $$
 **定理（场的动量）**　自由的实:term[标量场]{id="physics.quantum-field-theory.scalar-field"}放在对边相接的箱子里，${m>0}$，$\hat a_{\vb k}$照平面波展开规定。那么平移对称给出的动量是${\hat{\vb P}=\sum_{\vb k}\vb k\,\hat a_{\vb k}^\dagger\hat a_{\vb k}}$。补回$\hbar$，每一档的动量是$\hbar\vb k$。
 
 :::proof
-**证明**：用上一条证明里的$\hat\Phi_{\vb k}$、$\hat P_{\vb k}$，${\hat{\vb P}=-\sum_{\vb k}i\vb k\,\hat P_{\vb k}^\dagger\hat\Phi_{\vb k}}$。把它们换成$\hat a$，
+**证明**：用上一条证明里的$\hat\Phi_{\vb k}$、$\hat P_{\vb k}$，${\hat{\vb P}=-\sum_{\vb k}i\vb k\,\hat P_{\vb k}^\dagger\hat\Phi_{\vb k}}$。换成$\hat a$以后，会有$\hat a_{-\vb k}\hat a_{\vb k}$、$\hat a_{\vb k}^\dagger\hat a_{-\vb k}^\dagger$这样的项。它们在$\vb k$换成$-\vb k$时不变，乘上$\vb k$求和得 0。剩下的是
 
 $$
-\hat{\vb P}=\sum_{\vb k}\frac{\vb k}2\bigl(\hat a_{\vb k}^\dagger\hat a_{\vb k}-\hat a_{-\vb k}\hat a_{-\vb k}^\dagger+\hat a_{\vb k}^\dagger\hat a_{-\vb k}^\dagger-\hat a_{-\vb k}\hat a_{\vb k}\bigr) .
+\hat{\vb P}=\sum_{\vb k}\frac{\vb k}2\bigl(\hat a_{\vb k}^\dagger\hat a_{\vb k}-\hat a_{-\vb k}\hat a_{-\vb k}^\dagger\bigr)=\sum_{\vb k}\frac{\vb k}2\bigl(\hat a_{\vb k}^\dagger\hat a_{\vb k}+\hat a_{\vb k}\hat a_{\vb k}^\dagger\bigr) .
 $$
 
-后两项里$\vb k$换成$-\vb k$不变，乘上$\vb k$再求和，得 0。第二项里把$-\vb k$改叫$\vb k$，成了${+\hat a_{\vb k}\hat a_{\vb k}^\dagger}$。它比第一项多 1。多出的${\frac12\sum\vb k}$两两抵消，剩下的就是结论。
+换一次次序多出的${\frac12\sum\vb k}$，两两抵消，就是结论。
 :::
 
-把两条定理放在一起看。第$\vb k$架梯子每升一档，能量多$\omega_k$，动量多$\vb k$，而且
-
-$$
-\omega_k^2-|\vb k|^2=m^2 .
-$$
-
-能量、动量满足这个式子的东西，相对论里只有一个名字：一个质量是$m$的粒子。升一档，就是多出了一个粒子。
+把两条定理放在一起看。第$\vb k$架梯子每升一档，能量多$\omega_k$，动量多$\vb k$。${\omega_k^2-|\vb k|^2=m^2}$，对上了。升一档，就是多出了一个质量是$m$的粒子。
 
 ::anchor{id="def-field-quantum"}
 自由的:term[量子场]{id="physics.quantum-field-theory.quantum-field"}里，一个模式的振子每升一级添上的那一份，叫作:term[场的量子]{id="physics.quantum-field-theory.field-quantum"}（quantum of the field）。标量场的一份带能量${\omega_k=\sqrt{|\vb k|^2+m^2}}$、动量$\vb k$，就是一个质量为$m$、没有自旋的粒子。
@@ -362,7 +368,7 @@ $\hat\psi$正是二次量子化（second quantization）里的[场算符](lesson
 
 只有一份时，状态记作$\ket1$，那么${\psi(\vb x,t)=\mel0{\hat\psi(\vb x,t)}1}$就是量子力学里那个粒子的波函数。它说的是，这一份在各个$\vb k$上怎样分配。
 
-这样做丢掉了多大一点？相对误差约是$\frac{|\vb k|^2}{m^2}$，也就是速度和光速之比的平方。粒子一快，或者一变多变少，就得回到$\hat\phi$。
+这样做丢掉了多大一点？动能和系数的相对误差，都不超过$\frac{|\vb k|^2}{m^2}$，也就是速度和光速之比的平方。时间很长时，相位里的小差别会攒起来，要另外算。粒子一快，或者一变多变少，就得回到$\hat\phi$。
 
 ### 每个对称，一份流
 
@@ -442,17 +448,33 @@ $$
 
 读法：$\hat a$那一种，每份带荷$+1$。$\hat b$那一种，每份带荷$-1$。两种一样重，能量都是正的。
 
-展开式也换了样子，一半归$\hat a$，一半归$\hat b$：
+展开式也换了样子。把两个实场的展开代进${\phi=\frac1{\sqrt2}(\phi_1+i\phi_2)}$，两半的系数分别是
+
+$$
+\tfrac1{\sqrt2}(\hat a_{1\vb k}+i\hat a_{2\vb k})=\hat a_{\vb k},\qquad \tfrac1{\sqrt2}(\hat a_{1\vb k}^\dagger+i\hat a_{2\vb k}^\dagger)=\hat b_{\vb k}^\dagger .
+$$
+
+取共轭转置时$i$要变号，所以第二个不是$\hat a_{\vb k}^\dagger$。于是
 
 $$
 \hat\phi(\vb x,t)=\sum_{\vb k}\frac1{\sqrt{2\omega_kV}}\bigl(\hat a_{\vb k}e^{-i\omega_kt+i\vb k\cdot\vb x}+\hat b_{\vb k}^\dagger e^{i\omega_kt-i\vb k\cdot\vb x}\bigr) .
 $$
 
-旧账可以结了。负根的波$e^{+i\omega_kt}$，说的是$\hat b$那一种粒子。它的荷是$-1$，能量是$+\omega_k$。$\rho$取负值，说的是那里$\hat b$种的多，不是有什么负的概率。
+旧账可以结了。负根的波$e^{+i\omega_kt}$，说的是$\hat b$那一种粒子。它的荷是$-1$，能量是$+\omega_k$。总量$Q$是负的，就是$\hat b$种的多，不是有什么负的概率。
 
-它为什么是电荷？让粒子处在静电势能$V$里，$\dot\phi$要换成${\dot\phi+iV\phi}$。[台阶那里](lesson:physics.quantum-field-theory.klein-paradox#thm-charge-flow)的$D\psi$就是这样写的。展开$\mathcal L$，$V$的一次项是$-V\rho$。
+一处一处地看，还要当心。取一个$\hat a$种的粒子，把波矢大小是 0 和$3m$的两种叠加起来，机会各半。这时有一条条窄带，那里的$\rho$反复去量，平均是负的。每条宽约$\frac{0.36}m$。
 
-$\mathcal L$是动能减势能，所以多出的势能密度是$V\rho$。电荷放在电场里，付的正是这样一份。$\rho$乘上一个粒子的电荷，就是电荷密度。
+那里并没有$\hat b$种的粒子。在比$\frac1m$还小的一块里，「这里有几个」[本来就说不准](lesson:physics.quantum-field-theory.klein-paradox#def-reduced-compton-wavelength)。说得准的是总数，$Q$正好是 1。
+
+它为什么是电荷？让粒子处在静电势能里，记作$U$（台阶那里写作$V$，这里$V$是体积）。$\dot\phi$要换成${D\phi=\dot\phi+iU\phi}$，[那里](lesson:physics.quantum-field-theory.klein-paradox#thm-charge-flow)的$D\psi$就是这样写的。
+
+代进$\mathcal L$，多出两项：一次项$-U\rho$，和一个含$U^2$的。一次项里有$\dot\phi$，不是普通的势能，不能直接当成付出的能量。换成用动量密度${\pi=(D\phi)^*}$去写能量，$U^2$那一项正好消掉：
+
+$$
+\mathcal H=\pi^*\pi+|\nabla\phi|^2+m^2|\phi|^2+U\rho .
+$$
+
+这里的$\rho$也和那里一样，$\dot\phi$都换成了$D\phi$。多出来的就是$U\rho$，电荷放在电势里，付的正是这样一份。所以$\rho$乘上一个粒子的电荷，就是电荷密度。
 
 ::anchor{id="def-antiparticle"}
 质量相同、守恒的荷样样相反的两种粒子，互相叫作对方的:term[反粒子]{id="physics.quantum-field-theory.antiparticle"}（antiparticle）。复标量场的两种:term[场的量子]{id="physics.quantum-field-theory.field-quantum"}就是一对。实标量场只有一种量子，没有这样的荷，它的反粒子就是它自己。
@@ -470,19 +492,19 @@ $\mathcal L$是动能减势能，所以多出的势能密度是$V\rho$。电荷�
 ::anchor{id="def-field-vacuum"}
 对每个模式的湮灭算符都有${\hat a_{\vb k}\ket0=0}$的状态，叫作自由场的:term[真空]{id="physics.quantum-field-theory.vacuum"}（vacuum）。复:term[标量场]{id="physics.quantum-field-theory.scalar-field"}还要${\hat b_{\vb k}\ket0=0}$。
 
-读法：一个粒子也没有，能量最低。
+读法：一个粒子也没有，能量最低。它就是[福克空间](lesson:physics.quantum-mechanics.second-quantization#def-fock-space)（Fock space）最底下的那个真空态。
 
 为什么单独起名：它是一个状态，不是零。场还在，每个振子还带着最低一级的抖动。
 
 边界情况：它只说自己比别的状态低，能量的零点取在哪里，另外再定。
 
-去量$\hat\phi(\vb x)$，平均得 0，因为$\hat a$、$\hat a^\dagger$各改动一级，和原来的状态正交。平方的平均却不是 0：
+去量$\hat\phi(\vb x)$，平均得 0。每个振子停在最低一级，都是左右对称的钟形，偏正、偏负的机会一样。平方的平均却不是 0：
 
 $$
 \mel0{\hat\phi(\vb x)^2}0=\sum_{\vb k}\frac1{2\omega_kV} .
 $$
 
-球只有$N$个时，这是有限的数。连成场，波长没有下限，加起来是无穷大。能量也是，$\sum_{\vb k}\frac12\omega_k$是无穷大。
+球只有$N$个时，这是有限的数。连成场会怎样，第 4 题去看。能量更直白：波长没有下限，$\sum_{\vb k}\frac12\omega_k$加起来是无穷大。
 
 现在的办法很省事。能量只看差，把最低的那一份减掉，从真空算起：
 
@@ -494,9 +516,9 @@ $$
 
 ### 把箱子放大
 
-碰撞的实验里没有箱子。最后把$V$放大到无穷，写下以后要用的式子。
+碰撞的实验里没有箱子，要把$V$放大到无穷。
 
-$\vb k$越来越密，每一小块${\dd^3k}$里有${\frac{V\dd^3k}{(2\pi)^3}}$个。算符也跟着改大小，把$\sqrt V\hat a_{\vb k}$改记作$\hat a_{\vb p}$：
+$\vb k$越来越密，每一小块${\dd^3k}$里有${\frac{V\dd^3k}{(2\pi)^3}}$个。求和换成积分，多出一个$V$，和展开式里的$\frac1{\sqrt V}$合成$\sqrt V$。把它并进算符，$\sqrt V\hat a_{\vb k}$改记作$\hat a_{\vb p}$：
 
 $$
 \hat\phi(\vb x)=\int\frac{\dd^3p}{(2\pi)^3}\frac1{\sqrt{2E_p}}\bigl(\hat a_{\vb p}e^{i\vb p\cdot\vb x}+\hat a_{\vb p}^\dagger e^{-i\vb p\cdot\vb x}\bigr),\qquad E_p=\sqrt{|\vb p|^2+m^2} .
@@ -507,7 +529,7 @@ $$
 
 读法：$V\delta_{\vb k\vb k'}$变成了$(2\pi)^3\delta^3$。总数还是数得出，把$\hat a_{\vb p}^\dagger\hat a_{\vb p}$乘上$\frac{\dd^3p}{(2\pi)^3}$加起来就行。
 
-为什么乘$\sqrt{2E_p}$：这样一来，${\mel0{\hat\phi(\vb x,t)}{\vb p}}$正好是${e^{-iE_pt+i\vb p\cdot\vb x}}$，前面干干净净，换惯性系也不变。
+为什么乘$\sqrt{2E_p}$：这样一来，${\mel0{\hat\phi(\vb x,t)}{\vb p}}$正好是${e^{-iE_pt+i\vb p\cdot\vb x}}$，换惯性系也不变。
 
 边界情况：$\ket{\vb p}$的长度是无穷大，不是真的状态，要叠加成波包才是。
 
@@ -546,7 +568,7 @@ sliders:
 
 ### 例 1　把一片薄片冷到底
 
-2010 年的那片薄片，胀缩的频率约$6.0\,\mathrm{GHz}$。
+2010 年的那片薄片，胀缩的频率约$6.2\,\mathrm{GHz}$。
 
 （1）在$295\,\mathrm K$的室温里，这个简正模平均有几份？
 
@@ -554,23 +576,23 @@ sliders:
 
 （3）实验里的冰箱是$25\,\mathrm{mK}$，这时该剩几份？为什么偏要挑每秒六十亿次的东西，拿一根每秒振 100 次的琴弦行不行？
 
-**为什么想到这么做**：整片的胀缩是一架梯子，档距是$h\nu$。温度给得起几档，就看$\kB T$和$h\nu$谁大。热平衡时平均的份数，[热学里算过](lesson:physics.thermal-physics.einstein-solid#thm-oscillator-mean-energy)，这里当已知：
+**为什么想到这么做**：整片的胀缩是一架梯子，档距是$h\nu$。温度给得起几档，就看$\kB T$和$h\nu$谁大（$T$在这里是温度）。:term[热平衡]{id="physics.thermal-physics.thermal-equilibrium"}（thermal equilibrium）时平均的份数，[热学里算过](lesson:physics.thermal-physics.einstein-solid#thm-oscillator-mean-energy)，这里当已知：
 
 $$
 \bar n=\frac1{e^{h\nu/\kB T}-1} .
 $$
 
-**推导**：一档的能量${h\nu\approx25\,\mathrm{\mu eV}}$，换成温度是${\frac{h\nu}{\kB}\approx0.288\,\mathrm K}$。
+**推导**：一档的能量${h\nu\approx26\,\mathrm{\mu eV}}$，换成温度是${\frac{h\nu}{\kB}\approx0.298\,\mathrm K}$。
 
-（1）${\frac{0.288}{295}}$很小，${\bar n\approx\frac{295}{0.288}\approx1.0\times10^3}$。一千份里多一份，看不出来。
+（1）${\frac{0.298}{295}}$很小，${\bar n\approx\frac{295}{0.298}\approx9.9\times10^2}$。一千份里多一份，看不出来。
 
 （2）${\bar n=0.07}$时，${e^{h\nu/\kB T}=1+\frac1{0.07}\approx15.3}$，取对数得 2.73，
 
 $$
-T=\frac{0.288\,\mathrm K}{2.73}\approx0.11\,\mathrm K .
+T=\frac{0.298\,\mathrm K}{2.73}\approx0.11\,\mathrm K .
 $$
 
-（3）$25\,\mathrm{mK}$时，指数是 11.5，${\bar n\approx1\times10^{-5}}$。照理几乎总在最低一级。他们用超导电路去探，只敢说不超过$0.07$份，这已经是说，九成三以上的机会停在最低一级。
+（3）$25\,\mathrm{mK}$时，指数是 11.9，${\bar n\approx7\times10^{-6}}$。照理几乎总在最低一级。他们用超导电路去探，只敢说不超过$0.07$份，这已经是说，九成三以上的机会停在最低一级。
 
 琴弦的一档只值$4.8\times10^{-9}\,\mathrm K$。要冷到同样的程度，得到$1.8\times10^{-9}\,\mathrm K$，冰箱差一千万倍。档距要大，就得振得快，薄片也就得薄。
 
@@ -606,17 +628,19 @@ $$
 \end{aligned}
 $$
 
-右边多出一项，电荷就会凭空变多变少。所以只要电荷守恒，两个质量就得分毫不差。$\pi^+$、$\pi^-$的质量相等，不是谁调出来的。
+右边多出一项，电荷就会凭空变多变少。所以只要电荷守恒，两个质量就得分毫不差。
 
-（3）1971 年，艾尔斯（David Ayres）等人拿两种$\pi$介子来比，质量相差${(2\pm5)\times10^{-4}}$，约合${0.03\pm0.07\,\mathrm{MeV}}$，和 0 相合。寿命都约是$26\,\mathrm{ns}$，相差${(5.5\pm7.1)\times10^{-4}}$，也看不出差别。
+两个实场一样重，才合得成一个转圈的场。它的两种量子共用一个$m$，所以$\pi^+$、$\pi^-$一样重，不是谁调出来的。
 
-$\pi^0$却轻了$4.59\,\mathrm{MeV}$，是带电的一对的百分之三。它不在那个圈里，没有谁管着它。
+（3）1971 年，艾尔斯（David Ayres）等人拿两种$\pi$介子来比，质量相差${(2\pm5)\times10^{-4}}$，约合${0.03\pm0.07\,\mathrm{MeV}}$，和 0 相合。寿命都约是$26\,\mathrm{ns}$，相差${(5.5\pm7.1)\times10^{-4}}$，也看不出差别。2019 年，有人把两种介子的质量比得更细，只差百万分之几，也说和 0 相合。
+
+$\pi^0$却轻了$4.59\,\mathrm{MeV}$，是带电的一对的百分之三。它不在那个圈里，没有哪条严格的对称叫它一样重。差得这样少，另有一个近似的对称在管，这里不讲。
 
 寿命相等，自由的场说不出，因为自由的粒子不衰变。那要靠[狄拉克场](lesson:physics.quantum-field-theory.dirac-field)那一节的 CPT 定理（CPT theorem）。
 
 ## 常见误区
 
 - 「量子化，就是把空间或者时间切成一格一格。」切成格子只是推导时的脚手架，$a$最后趋于 0。一份一份的，是每个模式的能量。空间和时间在这里一直是连续的。
-- 「粒子是场里的一个小鼓包。」把场推出一个鼓包，说的是位移的平均值。多一个粒子，说的是梯子升了一档。两件事不一样，第 2 题就在分它们。
+- 「粒子是场里的一个小鼓包。」鼓包说的是位移，多一个粒子说的是梯子升了一档，是两件事。梯子升了档，位移会怎样，第 2 题拿 8 个球去试。
 - 「:term[反粒子]{id="physics.quantum-field-theory.antiparticle"}的能量是负的。」负的是荷。造一个$\hat b$种的粒子，要付$+\omega_k$，和造$\hat a$种的一样贵。
 - 「不带电的粒子，都是自己的反粒子。」$K^0$介子不带电，却有另一种守恒的荷，叫奇异数（strangeness），强作用和电磁作用里都不变。$K^0$和$\bar K^0$的一正一负，所以是两种粒子，要用复场来装。

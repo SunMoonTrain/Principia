@@ -1,5 +1,5 @@
 // 独立验算 physics.quantum-field-theory.scalar-field-quantization 的 p1–p4（简单题、中等题）。
-// 第 1 题逐个数正负电荷和能量；第 2 题在福克空间里直接作用算符，算 8 个球在几个时刻的平均和散开；
+// 第 1 题先逐种列出只碎一个反质子时的碎片，找看得见的能量最大多少，再逐个数正负电荷和能量；第 2 题在福克空间里直接作用算符，算 8 个球在几个时刻的平均和散开；
 // 第 3 题从两级方程一步步积分，找第一次搬完的时刻；第 4 题对各个波矢的零点抖动数值积分，窗口取两种形状。
 // 单独运行：npx tsx tools/verify/physics.quantum-field-theory.scalar-field-quantization.ts
 
@@ -107,13 +107,28 @@ function windowVariance(m: number, L: number, shape: (u: number) => number): num
 export const verification: Verification = {
   lesson: 'physics.quantum-field-theory.scalar-field-quantization',
   notes: {
-    p1: '逐个试正、负 π 的个数：电荷总和是 0，静能加起来不超过 2×938.3。最多 12 个；只看能量会得 13（常见的错），电荷凑不平。',
+    p1: '（1）照「只碎反质子一个」逐种列出碎片（带电的 π 奇数个、π⁰ 若干、动能随便分），看得见的能量最大是 938.3；826 装得下，1300 装不下。（2）逐个试正、负 π 的个数：电荷总和是 0，静能加起来不超过 2×938.3。最多 12 个；只看能量会得 13（常见的错），电荷凑不平。',
     p2: '在 k、−k 两个模式的福克空间里直接作用位移算符，5 种状态、7 个时刻、8 个球逐个算平均和方差。选 B、C、E；C 里第 2、6 个球（从 0 编号）的方差和真空一样。',
-    p3: '由第一份 0.714 μs 定出 g，两级方程一步步积分，七次相加 2.8688，照题面填 2.87；（2）按份数 1 到 30 逐个算接满的时刻，和 0.319 最近的是 5 份（0.31931），4 份是 0.357，6 份是 0.291。常见的错：七次等长得 5.00，时间正比于 1/n 得 1.85。',
-    p4: '波矢积分直接数值算，窗口取高斯和另一种平滑形状，比值一样：0.5 和 0.353553（mL 取 10⁴）。照题面填 0.500、0.354。有质量那一种正好是「互不相干」的 1/√8。',
+    p3: '由第一份 0.714 μs 定出 g，两级方程一步步积分，七次相加 2.8688，照题面填 2.87；（2）按份数 1 到 30 逐个算接满的时刻，和 0.319 最近的是 5 份（0.31931），4 份是 0.357，6 份是 0.291；0.300 离每一档都差 0.008 以上，超过读数的 0.001，所以不可能。常见的错：七次等长得 5.00，时间正比于 1/n 得 1.85。',
+    p4: '波矢积分直接数值算，窗口取高斯和另一种平滑形状，每边减半，比值一样：大窗口 2.828427（mL 取 10⁴）、小窗口 2.000000（mL 取 10⁻⁴，和 m = 0 一致）。照题面填 2.828、2.000。两空填反、或两空都填 √8（当作处处互不相干），都判错。另核过 mL 从 1 起连着减半 12 次，标准差每次都变大，没有停下。',
   },
   compute() {
     // ---------- p1 ----------
+    // 照那个人的说法，只碎反质子一个。逐种列出碎片：几个带电的 π（看得见）、几个 π⁰（看不见），动能怎样分给两拨，
+    // 总能量守恒，看得见的那一份最多能有多大。
+    let most = 0;
+    for (let charged = 1; charged <= 7; charged += 2) {
+      // 反质子带 −1，带电的 π 是奇数个
+      for (let neutral = 0; neutral <= 7; neutral++) {
+        const kinetic = 938.3 - charged * 139.6 - neutral * 135.0;
+        if (kinetic < 0 || charged + neutral < 2) continue;
+        for (let s = 0; s <= 100; s++) {
+          const share = neutral === 0 ? 1 : s / 100;
+          most = Math.max(most, charged * 139.6 + share * kinetic);
+        }
+      }
+    }
+    check(826 <= most && 1300 > most, 'p1：826 还能照他说的解释，1300 不能');
     let p1 = 0;
     for (let plus = 0; plus < 20; plus++) {
       for (let minus = 0; minus < 20; minus++) {
@@ -153,20 +168,25 @@ export const verification: Verification = {
     for (let n = 1; n <= 7; n++) total += swapTime(g, n);
     let best = 1;
     for (let n = 1; n <= 30; n++) if (Math.abs(swapTime(g, n) - 0.319) < Math.abs(swapTime(g, best) - 0.319)) best = n;
+    /** 读数准到 0.001 时，和某个整数份数对得上吗。 */
+    const readable = (t: number) => Array.from({ length: 30 }, (_, i) => swapTime(g, i + 1)).some((x) => Math.abs(x - t) <= 0.001);
+    const impossible = [0.319, 0.3].filter((t) => !readable(t));
+    check(impossible.length === 1, 'p3：两个时间里恰有一个不可能');
 
     // ---------- p4 ----------
     const gauss = (u: number) => Math.exp((-u * u) / 2);
     const other = (u: number) => (1 + (u * u) / 3) * Math.exp((-u * u) / 1.5);
-    const ratio = (m: number, L: number, f: (u: number) => number) => Math.sqrt(windowVariance(m, 2 * L, f) / windowVariance(m, L, f));
-    const p4 = [ratio(0, 1, gauss), ratio(1, 1e4, gauss)];
-    agree(ratio(0, 1, other), p4[0]!, 'p4：没有质量，换一种窗口', 1e-8);
-    agree(ratio(1, 1e4, other), p4[1]!, 'p4：有质量，换一种窗口', 1e-6);
-    check(p4[0]! > p4[1]!, 'p4：没有质量时降得慢');
+    const ratio = (m: number, L: number, f: (u: number) => number) => Math.sqrt(windowVariance(m, L / 2, f) / windowVariance(m, L, f));
+    const p4 = [ratio(1, 1e4, gauss), ratio(1, 1e-4, gauss)];
+    agree(ratio(1, 1e4, other), p4[0]!, 'p4：大窗口，换一种窗口', 1e-6);
+    agree(ratio(1, 1e-4, other), p4[1]!, 'p4：小窗口，换一种窗口', 1e-6);
+    agree(ratio(0, 1, gauss), p4[1]!, 'p4：小窗口和没有质量时一样', 1e-6);
+    for (let i = 0; i < 12; i++) check(ratio(1, 2 ** -i, gauss) > 1.9, 'p4：一直减半，一直变大');
 
     return {
-      p1: { type: 'number', value: p1 },
+      p1: { type: 'tuple', value: [most, p1] },
       p2: { type: 'choice', value: p2 },
-      p3: { type: 'tuple', value: [total, best] },
+      p3: { type: 'tuple', value: [total, impossible[0]!, best] },
       p4: { type: 'tuple', value: p4 },
     };
   },
