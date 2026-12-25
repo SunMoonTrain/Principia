@@ -5,10 +5,10 @@ title: |
 goal: |
   会把电磁场量子化，算出原子放光的速率正比于光子数加一，由此得到自发辐射的寿命，并说出哪些实验真的非有光子不可。
 prerequisites: [physics.quantum-field-theory.scalar-field-quantization, physics.quantum-mechanics.radiative-transitions]
-minutes: 112
+minutes: 116
 summary: |
   原子往有$n$个光子的模式里放光，速率正比于$n+1$。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -50,25 +50,21 @@ $$
 
 [数空腔里的模式](lesson:physics.thermal-physics.blackbody-radiation#thm-cavity-modes)时乘的那个 2，就是这两种。那里数的是驻波，这里换成行波，一共有多少个不变。
 
-这一对也可以合成${\frac1{\sqrt2}(\vb e_{\vb k1}\pm i\vb e_{\vb k2})}$。那是[圆偏振](lesson:physics.quantum-mechanics.radiative-transitions#thm-dipole-selection)（circular polarization）的两种，电场转着圈。
+这一对也可以合成${\frac1{\sqrt2}(\vb e_{\vb k1}\pm i\vb e_{\vb k2})}$。那是:term[圆偏振]{id="physics.optics.circular-polarization"}（circular polarization）的两种，电场转着圈，[原子的辐射跃迁](lesson:physics.quantum-mechanics.radiative-transitions)里见过。
 
-一个模式和标量场的一个模式比，差在哪里？[电磁场的拉格朗日量](lesson:physics.analytical-mechanics.field-lagrangian)（Lagrangian）是
+[电磁场的拉格朗日量](lesson:physics.analytical-mechanics.field-lagrangian)（Lagrangian）是下面这个，那一节第 8 题用过：
 
 $$
 L=\frac12\int\bigl(|\boldsymbol{\mathcal E}|^2-|\vb B|^2\bigr)\,\dd^3x .
 $$
 
-那一节第 8 题用过它。把沿$\vb e_{\vb k\lambda}$的分量记作$A_{\vb k\lambda}$。${\boldsymbol{\mathcal E}=-\dot{\vb A}}$，所以$|\boldsymbol{\mathcal E}|^2$给出$|\dot A_{\vb k\lambda}|^2$。
-
-$\vb B$是旋度，每个平面波多出一个$i\vb k\times$。$\vb e_{\vb k\lambda}$垂直于$\vb k$，叉乘以后长度正好是$|\vb k|$，两种偏振的仍旧互相垂直。所以$|\vb B|^2$给出$|\vb k|^2|A_{\vb k\lambda}|^2$，没有交叉的项。
-
-两种偏振就这样分开了，各成一份
+把沿$\vb e_{\vb k\lambda}$的分量记作$A_{\vb k\lambda}$，电场给出$|\dot A_{\vb k\lambda}|^2$。取旋度，每个平面波多出一个$i\vb k\times$。$\vb e_{\vb k\lambda}$垂直于$\vb k$，叉乘只把长度变成$|\vb k|$倍，两种偏振的仍旧互相垂直。所以两种偏振没有交叉的项，各成一份
 
 $$
 \frac12\sum_{\vb k}\bigl(|\dot A_{\vb k\lambda}|^2-|\vb k|^2|A_{\vb k\lambda}|^2\bigr) .
 $$
 
-这正是${m=0}$的标量场。原来管「海绵有多硬」的那一项没有了，只剩邻居之间的拉扯。光就是两份没有质量的标量场，加上两个方向。
+标量场里管海绵有多硬的$m^2$那一项，这里没有。所以这正是${m=0}$的标量场。光就是两份没有质量的标量场，加上两个方向。
 
 ::anchor{id="thm-photon-oscillators"}
 **定理（光也是一堆振子）**　没有电荷的电磁场取库仑规范，放在体积$V$、对边相接的箱子里，去掉${\vb k=0}$，$A_{\vb k\lambda}$和它的动量照:term[量子场]{id="physics.quantum-field-theory.quantum-field"}（quantum field）的规矩取对易关系。那么每个模式有一对算符，${\comm{\hat a_{\vb k\lambda}}{\hat a_{\vb k'\lambda'}^\dagger}=\delta_{\vb k\vb k'}\delta_{\lambda\lambda'}}$，两个$\hat a$之间对易，${\hat H=\sum_{\vb k,\lambda}\omega_k\bigl(\hat a_{\vb k\lambda}^\dagger\hat a_{\vb k\lambda}+\frac12\bigr)}$，${\omega_k=|\vb k|}$。补回单位，是${\hat H=\sum_{\vb k,\lambda}\hbar\omega_k\bigl(\hat a_{\vb k\lambda}^\dagger\hat a_{\vb k\lambda}+\frac12\bigr)}$，${\omega_k=c|\vb k|}$。
@@ -104,11 +100,9 @@ $$
 
 先升哪架梯子，结果都一样。所以光子是[玻色子](lesson:physics.quantum-field-theory.scalar-field-quantization#thm-quanta-bosons)（boson），道理和标量场的一样。
 
-光子还有自旋（spin）。圆偏振的一份，顺着运动方向的自旋是$+1$或$-1$，补回单位是$\pm\hbar$。这里只说不证，要用转动不变去算。
+光子还有自旋（spin）。:term[圆偏振]{id="physics.optics.circular-polarization"}的一份，顺着运动方向的自旋是$\pm\hbar$，没有 0 那一种。少的正是被规范去掉的第三个方向。这里只说不证，要用转动不变去算。
 
-自旋是 1 的粒子，本该有$+1$、0、$-1$三种。光子偏偏没有 0。
-
-有质量的粒子可以停下来，停下来就分不出哪个方向特别，三种缺不得。光子停不下来，才少得了一种。少的正是被规范去掉的第三个方向。
+自旋是 1 的粒子，本该有三种。有质量的可以停下来，停下来就分不出哪个方向特别，三种缺不得。光子停不下来，才少得了一种。
 
 ### 漆黑的盒子里，电场是多少
 
@@ -167,7 +161,11 @@ ${n+1}$拆成两半看。$n$那一半跟着照来的光走，就是受激辐射�
 
 单独一个模式，末态只有一个，概率会来回变，说不上速率。要有速率，得让一片频率、各个方向的模式一起来，再用[黄金规则](lesson:physics.quantum-mechanics.fermi-golden-rule#thm-golden-rule)（Fermi's golden rule）。
 
-设照来的光朝各个方向、各种偏振一样多，频率连成一片。原子的频率附近，每个模式平均有$\bar n$个光子。把各个模式的份数换成$\bar n$，再加起来。一个光子也没有时加出来的总数记作$A$，那么
+设照来的光朝各个方向、各种偏振一样多，频率连成一片。原子的频率附近，每个模式平均有$\bar n$个光子。
+
+一个模式出的力是$g^2(n+1)$，对$n$是一次的。个数忽多忽少，取平均以后只留下$g^2(\bar n+1)$，起伏有多大都不要紧。黄金规则只用到原子频率附近的模式，那里的$\bar n$几乎不变，可以提到求和外面。
+
+剩下的求和，和一个光子也没有时一样，总数记作$A$。那么
 
 $$
 \text{放光的速率}=A(\bar n+1),\qquad \text{吸收的速率}=A\bar n .
@@ -237,11 +235,15 @@ $$
 [黄金规则那一节](lesson:physics.quantum-mechanics.fermi-golden-rule)也说，原子放光要把光也算进来，那时还做不到。现在开头的问题可以答全：
 
 - 「2p，没有光子」本来就不是整个系统的定态。
-- 和它能量一样的「1s，一个光子」多得数不清，往哪边飞的都有。掺进去的各份很快对不上步子，回不来，这就是[指数衰变](lesson:physics.quantum-mechanics.fermi-golden-rule#thm-exponential-decay)。
+- 和它能量差不多的「1s，一个光子」多得数不清，往哪边飞的都有。
+
+为什么掺进去就回不来？各份光子的频率略有高低，相位转得有快有慢。刚掺进去时步子一致，过一会儿就散了。要回到「2p，没有光子」，各份的振幅得加在一起，步子一散，加起来几乎全抵消。
+
+四周空旷时，频率连成一片，散了的步子再也凑不齐。只出不回，这就是[指数衰变](lesson:physics.quantum-mechanics.fermi-golden-rule#thm-exponential-decay)。
 
 所以谁也没有来碰它。是我们从前写漏了一项，把一个会变的状态当成了定态。
 
-常听人说，是真空的抖动把原子推了下来。这句话对几分，第 8 题去算。
+常听人说，是:term[真空]{id="physics.quantum-field-theory.vacuum"}的抖动把原子推了下来。这句话对几分，第 8 题去算。
 
 原子还可以放出一个光子，再自己收回来。这不改变它在哪一级，却会把能级挪动一点，见[兰姆移位](lesson:physics.quantum-field-theory.lamb-shift)。
 
@@ -289,7 +291,7 @@ $$
 
 读法：$|\alpha|$管波有多高，$\alpha$的辐角管波走到哪一步。抖动总是真空的那么一点，不随波变大。
 
-平均有$\bar n$个光子时，波高是抖动的$2\sqrt{\bar n}$倍。电台的一个模式里有几十亿个，抖动就看不见了，剩下的是麦克斯韦的波。
+平均有$\bar n$个光子时，波高是抖动的$2\sqrt{\bar n}$倍。电台的电波，边长一个波长的方块里就有几十亿个，抖动就看不见了，剩下的是麦克斯韦的波。
 
 光子数却说不定。平均 4 个时，正好数到 4 个的机会只有约$0.20$，一个也没有的机会还有约$0.018$。个数的标准差是$\sqrt{\bar n}$，光越强，相对的起伏越小。所以强的激光照在探测器上，看着又稳又匀。
 
@@ -328,7 +330,7 @@ $\hat a$管照来的光。$\hat v$管另一个入口，那里空着，$\hat v$�
 :::proof
 **证明**：${\hat b_2\hat b_1=\frac12(\hat a^2-\hat v^2)}$，$\hat v$那一项得 0。所以${p_{12}\propto\frac14\expval{\hat a^\dagger\hat a^\dagger\hat a\hat a}}$。两边各自响的，都正比于$\frac12\expval{\hat a^\dagger\hat a}$。在$\ket n$里连取两个，长度的平方是$n(n-1)$，相除就是第一条。
 
-照来的是相干态时，$\hat b_1$、$\hat b_2$作用上去，都是乘上$\frac\alpha{\sqrt2}$。同时满足这两条的，就是两个出口各一个相干态的乘积。
+照来的是相干态时，$\hat b_1$、$\hat b_2$作用上去，都是乘上$\frac\alpha{\sqrt2}$。把状态按两个出口的光子数展开，照单个模式那样逐项比较。同时满足这两条的只有一个，不计整个的相位。它就是两个出口各一个相干态的乘积。
 :::
 
 读法：要两边都响，得有两个光子可取。先取走一个，再取时只剩${n-1}$个。
@@ -337,7 +339,7 @@ $\hat a$管照来的光。$\hat v$管另一个入口，那里空着，$\hat v$�
 | --- | --- |
 | 正好 1 个光子 | 0 |
 | 正好$n$个光子 | $1-\frac1n$ |
-| 相干态，不论多亮多暗 | 1 |
+| 相干态 | 1 |
 | 经典的波 | 不小于 1 |
 
 比 1 小，经典的波就怎么也凑不出来。这才是非有光子不可的地方。
@@ -354,13 +356,13 @@ $\hat a$管照来的光。$\hat v$管另一个入口，那里空着，$\hat v$�
 
 ![三幅并排的图，竖轴都是电场，横轴是时间。第一幅是真空，一条水平线在 0 上，上下各有一条浅蓝色的窄带。第二幅是正好 1 个光子，也是 0 上的水平线，浅蓝色的带比第一幅宽。第三幅是相干态，平均 4 个光子，线是一起一伏的波，浅蓝色的带跟着它起伏，上下的宽度和真空的一样](three-states.svg)
 
-同一处的电场，随时间怎样变。粗线是平均，浅色的带是读数的标准差。1 个光子不是一列小小的波，它只让抖动变大，是真空的$\sqrt3$倍。相干态才有波，抖动却和真空一样。
+同一处的电场，随时间怎样变。粗线是平均，浅色的带是读数的标准差。1 个光子不是一列小小的波，它只让抖动变大，是:term[真空]{id="physics.quantum-field-theory.vacuum"}的$\sqrt3$倍。:term[相干态]{id="physics.quantum-field-theory.coherent-state"}才有波，抖动却和真空一样。
 
 ## 例题
 
 ### 例 1　一个数定下的寿命
 
-原子放一次光要等几纳秒。可是原子里的电子，绕一圈只要$10^{-16}$秒上下。为什么要等这么多圈？只用$\alpha$和电子的质量$m$，写出氢的 2p 放光的速率，再换成秒。
+氢的 2p 放一次光，要等一两纳秒。可是它放出的光，抖一下只要$4\times10^{-16}$秒。为什么要等这么多下？只用$\alpha$和电子的质量$m$，写出氢的 2p 放光的速率，再换成秒。
 
 已知玻尔半径（Bohr radius）${a=\frac1{\alpha m}}$，2p 比 1s 高${\frac38\alpha^2m}$，${|\vb r_{21}|^2=\frac{2^{15}}{3^{10}}a^2}$。最后一个数就是[那里算过的](lesson:physics.quantum-mechanics.radiative-transitions)${(0.745a)^2}$。原子核当作不动。
 
@@ -382,7 +384,7 @@ $$
 
 除以${\hbar=6.582\times10^{-22}\,\mathrm{MeV\cdot s}}$，得${A\approx6.27\times10^8\,\mathrm{s^{-1}}}$，寿命约$1.595\,\mathrm{ns}$。把原子核也在动算进去，是$1.596\,\mathrm{ns}$。
 
-1966 年，比克尔和古德曼（Bickel、Goodman）让高速的氢离子穿过一层薄箔，出来时有的带着激发的电子。一路飞，一路暗下去，由暗下去的快慢就读出寿命。他们量到约$1.60\,\mathrm{ns}$（暂找不到来源），算的和量的对得上。
+1966 年，比克尔和古德曼（Bickel、Goodman）让高速的氢离子穿过一层薄箔，出来时有的带着激发的电子。一路飞，一路暗下去，由暗下去的快慢就读出寿命。他们量到$1.600\,\mathrm{ns}$，误差$0.004$，算的和量的对得上。
 
 再拿它和频率比：
 
@@ -390,11 +392,13 @@ $$
 \frac A\omega=\Bigl(\frac23\Bigr)^8\cdot\frac83\,\alpha^3\approx0.10\,\alpha^3\approx4\times10^{-8} .
 $$
 
-所以要等那么多圈，是因为$\alpha$小，而且要乘三次。假如电荷大到 10 倍，$\alpha$就大到 100 倍。照这个式子粗估，2p 只晃三四圈就散了，谱线糊成宽宽的一片。原子有一条条分明的光谱，靠的是电磁作用很弱。
+所以要等那么多下，是因为$\alpha$小，而且要乘三次。
+
+假如电荷大到 10 倍，$\alpha$就大到 100 倍。照这个式子粗估，2p 放的光只抖约四下就散了，谱线的宽是频率的百分之四。真的氢，这个数是亿分之四。谱线这样细，靠的是电磁作用很弱。
 
 ### 例 2　把激光调暗，够不够
 
-量子密钥分发（quantum key distribution）要求一个脉冲只带一个光子。带了两个，偷听的人就能扣下一个，不留痕迹。实际做的时候，常常是把激光调暗，平均每个脉冲只有$0.1$个光子。
+量子密钥分发（quantum key distribution）要求一个脉冲只带一个光子。带了两个，偷听的人就能扣下一个，不留痕迹。实际做的时候，早年常常是把激光调暗，平均每个脉冲只有$0.1$个光子。
 
 （1）不空的脉冲里，有几成带着两个以上？（2）调到平均$0.01$个，好多少，代价是什么？（3）换成单个原子放出的光子呢？脉冲当作:term[相干态]{id="physics.quantum-field-theory.coherent-state"}。
 
@@ -410,10 +414,10 @@ $$
 
 （3）一个原子放完一个光子，就落了下去，要重新激发，才放得出第二个。所以一次激发至多一个，不必靠调暗。
 
-调暗了，两个一起来的变少，一个单独来的也变少。安全是拿速度换来的，而且永远换不到底。一个原子放光，却生来就是一个一个的。
+单靠调暗，两个一起来的变少，一个单独来的也变少，安全要拿速度去换。一个原子放光，却生来就是一个一个的。
 
 ## 常见误区
 
 - 「光子放出来以前，已经藏在原子里。」原子里没有光子。$\hat a^\dagger$让光的一架梯子升一档，光子是这一下才有的。原子少掉的是能量。
 - 「有光照着时，就只剩受激辐射。」${n+1}$里的 1 一直都在。光很强时，它只是相对显得小。照来的光不管的那些模式，也各有自己的 1。
-- 「真空里电场在抖，拿个好天线就能收出能量来。」真空已经是最低的一级，没有更低的地方可去，一点也取不出来。
+- 「:term[真空]{id="physics.quantum-field-theory.vacuum"}里电场在抖，拿个好天线就能收出能量来。」盒子和里面的东西都不动时，真空已经是最低的一级。没有更低的地方可去，一点也取不出来。
