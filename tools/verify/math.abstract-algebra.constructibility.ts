@@ -4,11 +4,13 @@
 //
 // p1 五个数都是代数整数。把里面每个根号的各种取法全列出来，得到一组含它的数；含这个数、
 //    并且各初等对称式都是整数的最小子集，就是它的全部共轭，个数就是次数。次数 1、2 的作得出，次数含因数 3 的作不出。
-// p2 正方形：从 1 起一次次作直角三角形，√n 逐个画出来。正方体：n 不是立方数时，找一个素数 p ≡ 1 (mod 3)，
-//    使 n 模 p 不是立方，作为 x³ − n 没有有理根的凭据；找不到凭据的再查是不是立方数。
+// p2 第一种算法：把 √n、∛n 的各种取法全列出来，照 p1 的办法数出次数，次数 1、2 的作得出，次数 3 的作不出。
+//    第二种：正方形用半圆真作一遍（直径 1 + n，分点处的高的平方恰好是 n）；正方体找一个素数 p ≡ 1 (mod 3)，
+//    使 n 模 p 不是立方，作为 x³ − n 没有有理根的凭据，找不到凭据的再查是不是立方数。
 // p3 下界：从 72°、60° 出发，在 360 行里反复加、减、平分、加倍，看走得到哪几行。
 //    上界：直接数弦长 2sin(θ/2) 的共轭有几个，次数不是 2 的幂的作不出。两边相等才算数。
-// p4 第一种算法：五个素数的非空子集逐个相乘。第二种：在 30 万以内逐个数奇数 n，看 φ(n) 是不是 2 的幂，和第一种对照。
+// p4 第一种算法：五百万以内用 φ(n) 是 2 的幂判断作得出，直接找三个挨着的。
+//    第二种：费马素数的子集之积配上 2 的幂，中间是偶数、是奇数两种情形分别查。
 //
 // 另外核讲解、例题（checkLesson）和难题、思考题（checkOtherNumbers）里的数，不对时直接抛错。
 
@@ -79,22 +81,28 @@ function disguisedNumbers(): number[] {
   return degrees.flatMap((d, i) => (d <= 2 ? [i + 1] : []));
 }
 
-function enlargements(): number[] {
-  let squares = 0;
-  let hypotenuse = 1;
-  for (let n = 1; n <= 100; n++) {
-    if (near(hypotenuse ** 2, n)) squares++;
-    hypotenuse = Math.hypot(hypotenuse, 1);
-  }
+function squaresAndCubes(): number[] {
   const primes = range(2000).filter((p) => p > 3 && p % 3 === 1 && range(p).every((d) => d < 2 || p % d !== 0));
-  let cubes = 0;
-  for (let n = 1; n <= 100; n++) {
+  const multiples = range(99).map((i) => i + 2); // 2 到 100
+  // 第一种：数次数
+  const squareDegrees = multiples.map((n) => degree(range(2).map((k) => mul(real(Math.sqrt(n)), unit(k, 2)))));
+  const cubeDegrees = multiples.map((n) => degree(range(3).map((k) => mul(real(Math.cbrt(n)), unit(k, 3)))));
+  check(squareDegrees.every((d) => d <= 2) && cubeDegrees.every((d) => d === 1 || d === 3), 'p2：有次数判断不了的数');
+  const byDegree = [squareDegrees, cubeDegrees].map((list) => list.filter((d) => d <= 2).length);
+  // 第二种：正方形，以 (−1,0) 到 (n,0) 为直径的圆交纵轴，高的平方用整数算；正方体，用模素数的凭据
+  const squares = multiples.filter((n) => (n + 1) ** 2 - (n - 1) ** 2 === 4 * n).length;
+  const cubes = multiples.filter((n) => {
     const certificate = primes.some((p) => n % p !== 0 && !range(p).some((x) => (x * x * x) % p === n % p));
     const isCube = range(5).some((x) => x ** 3 === n);
     check(certificate !== isCube, `p2：n = ${n} 判断不了`);
-    if (!certificate) cubes++;
-  }
-  return [squares, cubes];
+    return !certificate;
+  });
+  check(cubes.join() === '8,27,64' && byDegree.join() === [squares, cubes.length].join(), 'p2：两种算法');
+  // 解答里的数：平方数 9 个；1.26 那一段
+  check(multiples.filter((n) => Number.isInteger(Math.sqrt(n))).length === 9, 'p2：平方数');
+  check(126 ** 3 === 2_000_376, 'p2：1.26 的立方');
+  check(1.26 - Math.cbrt(2) < 1e-4 && 1.26 > Math.cbrt(2), 'p2：1 米的棱多出不到 0.1 毫米');
+  return [squares, cubes.length];
 }
 
 /** 弦表里第 k 行（圆心角 k/2 度）的弦长 2sin(k·π/720) 在 Q 上的次数：写成 2cos(2π·m/1440)，数共轭 */
@@ -120,18 +128,42 @@ function chordTable(): number {
 }
 
 const FERMAT = [3n, 5n, 17n, 257n, 65537n];
-function oddPolygons(): number[] {
-  const products = new Set<bigint>();
-  for (let mask = 1; mask < 32; mask++) products.add(FERMAT.reduce((x, p, i) => ((mask >> i) & 1 ? x * p : x), 1n));
-  const limit = 300_000;
-  const phi = range(limit + 1);
-  for (let p = 2; p <= limit; p++) if (phi[p] === p) for (let k = p; k <= limit; k += p) phi[k] = ((phi[k] as number) / p) * (p - 1);
-  const small = range(limit + 1).filter((n) => n >= 3 && n % 2 === 1 && powerOfTwo(phi[n] as number));
-  const expected = [...products].filter((x) => x <= BigInt(limit)).map(Number);
-  check(small.length === expected.length && expected.every((x) => small.includes(x)), 'p4：和 φ(n) 对不上');
-  const largest = [...products].reduce((x, y) => (x > y ? x : y));
-  check(largest === 2n ** 32n - 1n, 'p4：最大的一个');
-  return [products.size, Number(largest)];
+const oddProducts = (primes: bigint[]): Set<bigint> =>
+  new Set(range(2 ** primes.length).map((mask) => primes.reduce((x, p, i) => ((mask >> i) & 1 ? x * p : x), 1n)));
+const divides = (odd: Set<bigint>, n: bigint): boolean => {
+  let m = n;
+  while (m % 2n === 0n) m /= 2n;
+  return odd.has(m);
+};
+
+function nextTriple(): number {
+  // 第一种：φ(n) 是 2 的幂
+  const limit = 5_000_000;
+  const phi = new Uint32Array(limit + 2).map((_, i) => i);
+  for (let p = 2; p <= limit + 1; p++) if (phi[p] === p) for (let k = p; k <= limit + 1; k += p) phi[k] = ((phi[k] as number) / p) * (p - 1);
+  const good = (n: number): boolean => powerOfTwo(phi[n] as number);
+  // 高斯的表：300 以内从 2 起 38 个，末尾四个
+  const table = range(300).filter((n) => n >= 2 && good(n));
+  check(table.length === 38 && table.slice(-4).join() === '255,256,257,272', 'p4：高斯的表');
+  const middles = range(limit + 1).filter((n) => n >= 3 && good(n - 1) && good(n) && good(n + 1));
+  check(middles.join() === '3,4,5,16,256,65536', `p4：三个挨着的 ${middles.join()}`);
+  // 第二种：子集之积
+  const odd = oddProducts(FERMAT);
+  const list = [...odd].filter((x) => x > 257n && x <= 65537n).sort((x, y) => Number(x - y));
+  check(list.join() === '771,1285,3855,4369,13107,21845,65535,65537', 'p4：奇数的表');
+  const even = [...odd].filter((x) => x >= 257n && odd.has(x + 2n) && divides(odd, x + 1n)).map((x) => x + 1n);
+  check(even.length === 1, 'p4：中间是偶数');
+  const halves = list.slice(0, -1).map((n) => ((n - 1n) % 4n === 2n ? (n - 1n) / 2n : (n + 1n) / 2n));
+  check(halves.join() === '385,643,1927,2185,6553,10923,32767' && !halves.some((x) => odd.has(x)) && !odd.has(129n), 'p4：中间是奇数');
+  // 再往后没有：先把 F0 到 F8 都当素数，中间是偶数的恰好是 2^(2^m)，F_m 前面的全用上；而 F5 有因数 641
+  const all = range(9).map((i) => 2n ** (2n ** BigInt(i)) + 1n);
+  const wide = oddProducts(all);
+  const evenAll = [...wide].filter((x) => wide.has(x + 2n) && divides(wide, x + 1n)).map((x) => x + 1n);
+  check(evenAll.join() === all.map((f) => f - 1n).join(), 'p4：假如都是素数');
+  check([...wide].filter((x) => x > 1n && divides(wide, x - 1n) && divides(wide, x + 1n)).join() === '3,5', 'p4：中间是奇数的到 5 为止');
+  check((all[5] as bigint) % 641n === 0n, 'p4：641');
+  check(Number(even[0]) === middles.at(-1), 'p4：两种算法');
+  return Number(even[0]);
 }
 
 function checkLesson(): void {
@@ -183,36 +215,55 @@ function checkOtherNumbers(): void {
     return [X - 4 * k, Y + 4 * y5 * k];
   };
   check(Math.hypot(...sub(reflect([1, 0]), [0, y5])) < 1e-12 && Math.hypot(...sub(reflect([1, 1 / 3]), [x5, 2 / 3])) < 1e-12, 'p5：翻折');
-  // p6：g 只有两个实根；t³ − 8t − 16 没有有理根，t 是两实根之和的平方；f 的四个根
-  const g = (x: number): number => x ** 4 - 4 * x + 2;
-  const root = (lo: number, hi: number): number => {
+  // p6：f = x⁴ − 4x − 1、g = x⁴ − 4x + 1 的实根；f 的根的式子；两个三次方程
+  const quartic = (c: number) => (x: number): number => x ** 4 - 4 * x + c;
+  const root = (h: (x: number) => number, lo: number, hi: number): number => {
     let [a, b] = [lo, hi];
     for (let i = 0; i < 100; i++) {
       const mid = (a + b) / 2;
-      if (g(a) * g(mid) <= 0) b = mid;
+      if (h(a) * h(mid) <= 0) b = mid;
       else a = mid;
     }
     return a;
   };
-  const [r1, r2] = [root(0, 1), root(1, 2)];
-  check(r1.toFixed(3) === '0.518' && r2.toFixed(3) === '1.363' && g(1) < 0, 'p6：g 的根');
-  const t6 = (r1 + r2) ** 2;
-  check(near(t6 ** 3 - 8 * t6 - 16, 0), 'p6：t');
-  const cubic = (n: number): number => n ** 3 - 8 * n - 16;
-  check([1, 2, 4, 8, 16].every((n) => cubic(n) !== 0 && cubic(-n) !== 0), 'p6：有理根');
-  check([1, 2, -1, -2].map(cubic).join() === '-23,-24,-9,-8', 'p6：代入的值');
-  check([1, -1].every((s) => near((2 + s * Math.SQRT2) ** 2 - 4 * (2 + s * Math.SQRT2) + 2, 0)), 'p6：f 的根');
+  const [f1, f2] = [root(quartic(-1), -1, 0), root(quartic(-1), 1, 2)];
+  const [g1, g2] = [root(quartic(1), 0, 1), root(quartic(1), 1, 2)];
+  check(`${f1.toFixed(3)},${f2.toFixed(3)},${g1.toFixed(3)},${g2.toFixed(3)}` === '-0.249,1.663,0.251,1.493', 'p6：实根');
+  // x⁴ − 4x + c 在 x < 1 递减、x > 1 递增，所以恰有两个实根
+  const inner = Math.sqrt(4 * Math.SQRT2 - 2);
+  check(near(f1, (Math.SQRT2 - inner) / 2) && near(f2, (Math.SQRT2 + inner) / 2), 'p6：f 的根的式子');
+  const cubic = (s: number) => (t: number): number => t ** 3 + s * 4 * t - 16;
+  check(near(cubic(-1)((g1 + g2) ** 2), 0) && near(cubic(1)((f1 + f2) ** 2), 0) && near((f1 + f2) ** 2, 2), 'p6：t');
+  check((g1 + g2).toFixed(4) === '1.7444' && ((g1 + g2) ** 2).toFixed(4) === '3.0428', 'p6：t 的数');
+  check([1, 2, 4, 8, 16].every((n) => cubic(-1)(n) !== 0 && cubic(-1)(-n) !== 0), 'p6：有理根');
+  check([1, 2, -1, -2].map(cubic(-1)).join() === '-19,-16,-13,-16', 'p6：代入的值');
+  // 不可约：g(x+1) = x⁴ + 4x³ + 6x² − 2；f 没有有理根，也不是两个整系数二次式之积
+  for (const x of [-2, 0, 1, 3, 7]) check(quartic(1)(x + 1) === x ** 4 + 4 * x ** 3 + 6 * x * x - 2, 'p6：g(x+1)');
+  check(quartic(-1)(1) === -4 && quartic(-1)(-1) === 4, 'p6：f(±1)');
+  for (const [v, w] of [[1, -1], [-1, 1]] as const) for (let u = -9; u <= 9; u++) check(!(v + w === u * u && u * (w - v) === -4), 'p6：f 可约');
   // p7：甲的和；丙的抛物线，任意角
   check(near(range(40).reduce((s, k) => s + 4 ** -(k + 1), 0), 1 / 3), 'p7：1/3');
   for (const angle of [0, 10, 60, 90, 137, 180]) {
     const c = Math.cos(rad(angle / 3));
     const [a, b] = [-Math.cos(rad(angle)) / 4, -7 / 4];
+    const [p7, q7] = [Math.cos(rad(angle)) / 8, 7 / 8]; // 圆心
+    check(near(c ** 3 + (1 - 2 * q7) * c - 2 * p7, 0) && near(Math.hypot(c - p7, c * c - q7), Math.hypot(p7, q7)), `p7：圆心，${angle}°`);
     check(near(c * c + c ** 4 + a * c + b * c * c, 0), `p7：抛物线，${angle}°`);
-    check([120, 240].every((d) => Math.cos(rad(angle / 3 + d)) <= c + 1e-12), 'p7：取最大的一个');
+    // 比另外两个根大，也比原点（横坐标 0）靠右
+    check(c > 0 && [120, 240].every((d) => Math.cos(rad(angle / 3 + d)) <= c + 1e-12), 'p7：取最大的一个');
+    // 参考解答：取 x = 2cosφ，圆心是 (cos3φ, 2)
+    const [x7, p2] = [2 * c, Math.cos(rad(angle))];
+    check(near(Math.hypot(x7 - p2, x7 * x7 - 2), Math.hypot(p2, 2)), `p7：圆心，2 倍，${angle}°`);
   }
   // p8：格里森的正七边形；次数
   const phi = Math.acos(1 / (2 * Math.sqrt(7))) / 3;
   check(near((2 * Math.sqrt(7) * Math.cos(phi) - 1) / 3, 2 * Math.cos((2 * Math.PI) / 7)), 'p8：正七边形');
+  for (const u of [-3, 0.5, 2]) {
+    const x = (u - 1) / 3;
+    check(near(27 * (x ** 3 + x * x - 2 * x - 1), u ** 3 - 21 * u - 7), 'p8：消去平方项');
+  }
+  const k8 = 2 * Math.sqrt(7);
+  check(near(k8 ** 3 / (21 * k8), 4 / 3) && near(k8 ** 3 / 4, 14 * Math.sqrt(7)) && ((3 * phi * 180) / Math.PI).toFixed(1) === '79.1', 'p8：k');
   check(Math.cos((4 * Math.PI) / 7) < 0 && Math.cos((6 * Math.PI) / 7) < 0 && phi < rad(30), 'p8：正根只有一个');
 }
 
@@ -220,18 +271,18 @@ export const verification: Verification = {
   lesson: 'math.abstract-algebra.constructibility',
   notes: {
     p1: '列出根号各种取法得到的数，找系数为整数的最小一组共轭，数出次数 2、2、6、6、1。',
-    p2: '√n 用一串直角三角形逐个作；x³ − n 用模素数的凭据判没有有理根。',
+    p2: '√n、∛n 各数一遍次数；另用半圆作 √n，用模素数的凭据判 x³ − n 没有有理根。',
     p3: '从 72°、60° 加减平分走得到的行数，和弦长次数是 2 的幂的行数，两边相等。',
-    p4: '非空子集逐个相乘；另在 30 万以内用 φ(n) 是 2 的幂对照。',
+    p4: '五百万以内用 φ(n) 是 2 的幂直接找；另用费马素数的子集之积分奇偶查。',
   },
   compute() {
     checkLesson();
     checkOtherNumbers();
     return {
       p1: { type: 'choice', value: disguisedNumbers() },
-      p2: { type: 'tuple', value: enlargements() },
+      p2: { type: 'tuple', value: squaresAndCubes() },
       p3: { type: 'number', value: chordTable() },
-      p4: { type: 'tuple', value: oddPolygons() },
+      p4: { type: 'number', value: nextTriple() },
     };
   },
 };
