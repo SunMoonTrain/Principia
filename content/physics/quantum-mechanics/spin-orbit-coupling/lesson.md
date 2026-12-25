@@ -87,7 +87,7 @@ $$
 
 边界情况：速度的方向不变，只有快慢在变时，没有托马斯进动。速率比光速低得多时，它也很慢，每绕一圈只偏转约$\frac{v^2}{2c^2}$圈。
 
-托马斯（Llewellyn Thomas）1926 年算出了这一半。这是相对论的结论，这里不证。
+托马斯（Llewellyn Thomas）1926 年算出了这一半。这是相对论的结论，这里不证，推导见[洛伦兹群](lesson:math.representation-theory.lorentz-group#thm-thomas-rate)。
 
 它也不是为了对上实验凑出来的。狄拉克（Paul Dirac）1928 年写出了电子的相对论方程。由那个方程，不用另外考虑这件事，直接就得到带$\frac12$的式子。
 
