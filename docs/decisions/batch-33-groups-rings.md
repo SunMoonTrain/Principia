@@ -32,6 +32,8 @@
 - `euclidean-domains` 第 7 题讲过旺策尔 1847 年 3 月 15 日和库默尔的 23，第 6 题讲过 $\{a+b\sqrt{-3}\}$ 里没有最大公因数，第 8 题讲过莫茨金；`maximal-ideals` 第 7 题讲过戴德金和 $\{a+b\sqrt{-3}\}$ 里拆不开的 $(2)$。
 - `maximal-ideals` 的锚点：`thm-polynomial-quotient`、`thm-prime-quotient`、`thm-maximal-quotient`、`thm-maximal-prime`、`thm-field-hom-injective`、`thm-contained-in-maximal`；它许诺「哪些 $f$ 使 $F[x]/(f)$ 是域」由 `irreducibility` 回答。
 - 选择题的 A、C、E 组合在本领域已有 4 道，别再用。
+- `unique-factorization` 已写完：锚点 `def-irreducible-element`、`def-prime-element`、`thm-pid-irreducible`、`def-ufd`、`thm-pid-ufd`、`thm-polynomial-ufd`、`thm-gaussian-primes` 等；它说「$\Z[x]$ 不是主理想整环，分解却照样唯一」留给 `irreducibility`。用掉了莱默的素数表、梅钦的公式、策梅洛的证明、戴德金的十五个数、$\cos^2x$ 的两种分解。
+- `irreducibility` 开头的 $x^4+4$ 在复分析 `liouville` 例 2 分解过，它的题还用过兰德里和奥里弗耶的 $2^{58}+1$，回指，别从头讲。
 
 采纳的设计意见：
 
