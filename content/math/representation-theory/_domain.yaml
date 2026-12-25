@@ -572,3 +572,174 @@ glossary:
       算子和有限群$G$的表示交换，某个特征值的全部特征向量连同$\vb 0$组成的表示却可约。重数比$G$逼出来的多，换更大的群看未必偶然。
     definedIn: math.representation-theory.projection-operators
     anchor: def-accidental-degeneracy
+  - id: math.representation-theory.point-group
+    zh: |
+      点群
+    en: |
+      point group
+    brief: |
+      把分子每个原子的平衡位置都送到同种原子平衡位置的三阶正交矩阵，全体组成的群。原点在质心，同种指元素和质量都相同。
+    definedIn: math.representation-theory.molecular-vibrations
+    anchor: def-point-group
+  - id: math.representation-theory.mulliken-symbol
+    zh: |
+      马利肯记号
+    en: |
+      Mulliken symbol
+    brief: |
+      点群的不可约表示的名字：1 维用$A$或$B$，2 维用$E$，3 维用$T$。点群里有反演时，反演下不变的加下标$g$，变号的加$u$。
+    definedIn: math.representation-theory.molecular-vibrations
+    anchor: def-mulliken-symbol
+  - id: math.representation-theory.infrared-active
+    zh: |
+      红外活性
+    en: |
+      infrared active
+    brief: |
+      孤立分子的一组简正模振动时，电偶极矩在位移的一次项上跟着变，就说它有红外活性。它能吸收同一频率的红外光。
+    definedIn: math.representation-theory.molecular-vibrations
+    anchor: def-infrared-active
+  - id: math.representation-theory.raman-active
+    zh: |
+      拉曼活性
+    en: |
+      Raman active
+    brief: |
+      孤立分子的一组简正模振动时，极化率在位移的一次项上跟着变，就说它有拉曼活性。散射光里会多出和入射光差这个频率的线。
+    definedIn: math.representation-theory.molecular-vibrations
+    anchor: def-raman-active
+  - id: math.representation-theory.mutual-exclusion-rule
+    zh: |
+      互斥规则
+    en: |
+      rule of mutual exclusion
+    brief: |
+      孤立的分子有反演中心时，没有一组简正模既有红外活性，又有拉曼活性。一组简正模也可以两样都没有。
+    definedIn: math.representation-theory.molecular-vibrations
+    anchor: thm-mutual-exclusion
+  - id: math.representation-theory.clebsch-gordan-decomposition
+    zh: |
+      克莱布什-戈尔丹分解
+    en: |
+      Clebsch–Gordan decomposition
+    brief: |
+      $\SU(2)$的$V_{j_1}\otimes V_{j_2}$等价于各$V_j$一份的直和，$j$从$\lvert j_1-j_2\rvert$隔 1 取到$j_1+j_2$。
+    definedIn: math.representation-theory.clebsch-gordan
+    anchor: thm-clebsch-gordan
+  - id: math.representation-theory.isospin
+    zh: |
+      同位旋
+    en: |
+      isospin
+    brief: |
+      把质子、中子看成一种粒子的两个状态，$\SU(2)$只搅动粒子的种类时，不可约表示$V_T$的编号$T$。它和空间的转动无关。
+    definedIn: math.representation-theory.clebsch-gordan
+    anchor: def-isospin
+  - id: math.representation-theory.partition
+    zh: |
+      分拆
+    en: |
+      partition
+    brief: |
+      把正整数$n$写成若干个正整数之和，不计次序，约定从大到小写。$n$的分拆有几个，$S_n$的不可约表示就有几种。
+    definedIn: math.representation-theory.young-diagrams
+    anchor: def-partition
+  - id: math.representation-theory.young-diagram
+    zh: |
+      杨图
+    en: |
+      Young diagram
+    brief: |
+      把$n$的分拆$(\lambda_1,\dots,\lambda_k)$画成$k$行格子，第$i$行$\lambda_i$格，左边对齐，长的在上。每个图配$S_n$的一种不可约表示。
+    definedIn: math.representation-theory.young-diagrams
+    anchor: def-young-diagram
+  - id: math.representation-theory.standard-young-tableau
+    zh: |
+      标准杨表
+    en: |
+      standard Young tableau
+    brief: |
+      在$n$格的杨图里填 1 到$n$，每个数用一次，每行从左到右变大，每列从上到下变大。张数等于这个图对应的表示的维数。
+    definedIn: math.representation-theory.young-diagrams
+    anchor: def-standard-tableau
+  - id: math.representation-theory.hook-length
+    zh: |
+      钩长
+    en: |
+      hook length
+    brief: |
+      $n$格的杨图里，一格的钩长是它自己、同一行右边、同一列下边一共的格数。$n!$除以全部钩长之积，得标准杨表的张数。
+    definedIn: math.representation-theory.young-diagrams
+    anchor: def-hook-length
+  - id: math.representation-theory.tensor-operator
+    zh: |
+      张量算符
+    en: |
+      tensor operator
+    brief: |
+      $2k+1$个算符，转动时像自旋$k$的表示的基$\ket{k,q}$那样互相变，就是一组$k$阶的。$k=0$的不随转动变，$k=1$的是矢量。
+    definedIn: math.representation-theory.wigner-eckart
+    anchor: def-tensor-operator
+  - id: math.representation-theory.wigner-eckart-theorem
+    zh: |
+      维格纳-埃卡特定理
+    en: |
+      Wigner–Eckart theorem
+    brief: |
+      张量算符在两架角动量梯子之间的矩阵元，等于克莱布什-戈尔丹系数乘一个和$m$、$m'$、$q$无关的数。
+    definedIn: math.representation-theory.wigner-eckart
+    anchor: thm-wigner-eckart
+  - id: math.representation-theory.reduced-matrix-element
+    zh: |
+      约化矩阵元
+    en: |
+      reduced matrix element
+    brief: |
+      维格纳-埃卡特定理里，矩阵元除掉克莱布什-戈尔丹系数以后剩下的数，和$m$、$m'$、$q$无关。各书的约定可以差一个倍数。
+    definedIn: math.representation-theory.wigner-eckart
+    anchor: def-reduced-matrix-element
+  - id: math.representation-theory.projection-theorem
+    zh: |
+      投影定理
+    en: |
+      projection theorem
+    brief: |
+      $j\ge\frac12$的一架角动量梯子里面，任何矢量算符的矩阵元都是$\hat{\mathbf J}$的矩阵元乘同一个数。
+    definedIn: math.representation-theory.wigner-eckart
+    anchor: thm-projection
+  - id: math.representation-theory.riemann-silberstein-vector
+    zh: |
+      黎曼-西尔伯斯坦矢量
+    en: |
+      Riemann–Silberstein vector
+    brief: |
+      由同一处、同一刻的电场和磁场合成的复矢量$\vb E+ic\vb B$。沿一根轴推进，它就像绕那根轴转了一个虚的角。
+    definedIn: math.representation-theory.lorentz-representations
+    anchor: def-riemann-silberstein
+  - id: math.representation-theory.complexification
+    zh: |
+      复化
+    en: |
+      complexification
+    brief: |
+      把实李代数的系数放宽到复数，由形如$X+iY$的式子组成的复李代数，括号照复数系数展开。$X$、$Y$取自原来的李代数。
+    definedIn: math.representation-theory.lorentz-representations
+    anchor: def-complexification
+  - id: math.representation-theory.weyl-spinor
+    zh: |
+      外尔旋量
+    en: |
+      Weyl spinor
+    brief: |
+      两个复分量的量。坐标照$A\in\SL(2,\C)$变时，右手的乘$A$，左手的乘$(A\HT)^{-1}$。只看空间转动，两种没有分别。
+    definedIn: math.representation-theory.lorentz-representations
+    anchor: def-weyl-spinor
+  - id: math.representation-theory.dirac-spinor
+    zh: |
+      狄拉克旋量
+    en: |
+      Dirac spinor
+    brief: |
+      一个左手外尔旋量和一个右手外尔旋量排成的四个复分量，记作$(\psi_L,\psi_R)$。它不是四维矢量。照镜子时，两份对调。
+    definedIn: math.representation-theory.lorentz-representations
+    anchor: def-dirac-spinor

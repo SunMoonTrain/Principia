@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 90 640 220" width="640" height="220" font-size="14" fill="currentColor">
+  <!-- 圆心 (320, -70)，半径 260，最低点 y=190；板面 y=230，d=40 像素。r=90 像素处球面 y=173.9，h 约 56 像素。 -->
+  <path d="M140 117.6A260 260 0 0 0 500 117.6" fill="none" stroke="currentColor" stroke-width="2.4"/>
+  <path d="M130 232.5L510 232.5" fill="none" stroke="currentColor" stroke-width="5"/>
+  <text x="290" y="120">半径是<tspan dx="4" font-style="italic">R</tspan><tspan dx="4">的球</tspan></text>
+  <path d="M320 193L320 227" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <path d="M316 200L320 192L324 200" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <path d="M316 220L320 228L324 220" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <text x="302" y="215" font-style="italic">d</text>
+  <path d="M400 177.4A260 260 0 0 0 420 170" fill="none" stroke="var(--accent, #2563eb)" stroke-width="6"/>
+  <path d="M400 232.5L420 232.5" fill="none" stroke="var(--accent, #2563eb)" stroke-width="7"/>
+  <path d="M410 180L410 226" fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.4"/>
+  <path d="M406 187L410 179L414 187" fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.4"/>
+  <path d="M406 219L410 227L414 219" fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.4"/>
+  <text x="422" y="209" font-style="italic" fill="var(--accent, #2563eb)">h</text>
+  <path d="M320 240L320 262" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+  <path d="M410 240L410 262" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+  <path d="M322 256L408 256" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <path d="M330 252L321 256L330 260" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <path d="M400 252L409 256L400 260" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <text x="361" y="276" font-style="italic">r</text>
+  <text x="136" y="296"><tspan font-style="italic">h</tspan><tspan dx="4">=</tspan><tspan dx="4" font-style="italic">d</tspan><tspan dx="4">+</tspan><tspan dx="4" font-style="italic">r</tspan><tspan dx="1">² / 2</tspan><tspan dx="1" font-style="italic">R</tspan></text>
+</svg>

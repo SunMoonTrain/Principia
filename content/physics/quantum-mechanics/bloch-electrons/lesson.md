@@ -5,7 +5,7 @@ title: |
 goal: |
   会由能带求电子的平均速度和有效质量，并说明电子和空穴在外力下怎样运动。
 prerequisites: [physics.quantum-mechanics.band-structure, physics.quantum-mechanics.finite-well]
-minutes: 129
+minutes: 130
 summary: |
   不换能带时，速度看$E(k)$的斜率，力推着$k$走；空位像正电荷。
 status: reviewed
@@ -146,7 +146,7 @@ $$
 v=\frac1\hbar\dv Ek,\qquad \hbar\dv kt=F .
 $$
 
-力随地方、随时间慢慢地变时，$F$取波包所在的那一处、那一刻的。在磁场$\vb B$里，$F$取电子受的洛伦兹力（Lorentz force）$-e\vb v\times\vb B$。这两句当已知，要证得多做不少准备。
+力随地方、随时间慢慢地变时，$F$取波包所在的那一处、那一刻的。在磁场$\vb B$里，$F$取电子受的洛伦兹力（Lorentz force）$-e\vb v\times\vb B$。这两句当已知，要证得多做不少准备。磁场里电子怎样转圈，见[费米面与量子振荡](lesson:physics.condensed-matter.fermi-surfaces#thm-two-orbits)。
 
 ### 有效质量
 
