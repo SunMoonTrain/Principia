@@ -221,6 +221,33 @@ glossary:
       $\lambda=\sqrt{\frac m{\mu_0n_{\mathrm s}e^2}}$。照伦敦方程，平行于表面的恒定磁场钻进厚的超导体，每深入$\lambda$变为$\frac1e$。
     definedIn: physics.condensed-matter.meissner-effect
     anchor: thm-penetration
+  - id: physics.condensed-matter.phonon
+    zh: |
+      声子
+    en: |
+      phonon
+    brief: |
+      晶体的一个简正模的一份振动能量，大小是$\hbar\omega$，$\omega$是它的角频率。简正模升几级，就多几个声子。个数随温度变。
+    definedIn: physics.condensed-matter.phonons
+    anchor: def-phonon
+  - id: physics.condensed-matter.acoustic-branch
+    zh: |
+      声学支
+    en: |
+      acoustic branch
+    brief: |
+      晶体振动的频率随波矢变的曲线里，波矢趋于 0 时频率也趋于 0 的那几支。三维晶体有 3 支，长波的就是声音。
+    definedIn: physics.condensed-matter.phonons
+    anchor: def-acoustic-optical
+  - id: physics.condensed-matter.optical-branch
+    zh: |
+      光学支
+    en: |
+      optical branch
+    brief: |
+      晶体振动的频率随波矢变的曲线里，波矢趋于 0 时频率不趋于 0 的那几支。长波时，一个原胞里的原子互相错动。
+    definedIn: physics.condensed-matter.phonons
+    anchor: def-acoustic-optical
   - id: physics.condensed-matter.tight-binding-approximation
     zh: |
       紧束缚近似

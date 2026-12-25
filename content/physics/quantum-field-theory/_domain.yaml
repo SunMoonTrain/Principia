@@ -55,4 +55,103 @@ macros:
     ^{\mathsf{H}}
   \sgn: |
     \operatorname{sgn}
-glossary: []
+glossary:
+  - id: physics.quantum-field-theory.reduced-compton-wavelength
+    zh: |
+      约化康普顿波长
+    en: |
+      reduced Compton wavelength
+    brief: |
+      质量是$m$的粒子（${m>0}$）的长度$\bar\lambda=\frac\hbar{mc}$，电子的是$386\,\mathrm{fm}$。位置要定到比它还准，就可能造出新的粒子。
+    definedIn: physics.quantum-field-theory.klein-paradox
+    anchor: def-reduced-compton-wavelength
+  - id: physics.quantum-field-theory.klein-gordon-equation
+    zh: |
+      克莱因-戈尔登方程
+    en: |
+      Klein–Gordon equation
+    brief: |
+      没有自旋的粒子的相对论方程，由$E^2=p^2c^2+m^2c^4$把能量、动量换成求导得来；有静电势能$V$时，$E$换成$E-V$。
+    definedIn: physics.quantum-field-theory.klein-paradox
+    anchor: def-klein-gordon
+  - id: physics.quantum-field-theory.klein-paradox
+    zh: |
+      克莱因佯谬
+    en: |
+      Klein paradox
+    brief: |
+      静电势能的台阶高过$E+mc^2$（$E$含静能）时，墙里又有不衰减的波。说的是正反粒子成对产生，不是一个粒子穿了过去。
+    definedIn: physics.quantum-field-theory.klein-paradox
+    anchor: def-klein-paradox
+  - id: physics.quantum-field-theory.schwinger-field
+    zh: |
+      临界电场
+    en: |
+      Schwinger critical field
+    brief: |
+      $\mathcal E_{\mathrm c}=\frac{m^2c^3}{e\hbar}$，电子的约$1.32\times10^{18}\,\mathrm{V/m}$。静电场远弱于它时，真空造对的机会按指数变小。
+    definedIn: physics.quantum-field-theory.klein-paradox
+    anchor: def-schwinger-field
+  - id: physics.quantum-field-theory.natural-units
+    zh: |
+      自然单位
+    en: |
+      natural units
+    brief: |
+      取$\hbar=c=1$的单位制：质量、动量、能量同一种单位，长度、时间是能量的倒数。换回来用$\hbar c=197.327\,\mathrm{MeV\cdot fm}$。
+    definedIn: physics.quantum-field-theory.klein-paradox
+    anchor: def-natural-units
+  - id: physics.quantum-field-theory.scalar-field
+    zh: |
+      标量场
+    en: |
+      scalar field
+    brief: |
+      每一点、每一时刻只有一个数的场，换惯性系时，同一个事件上的数不变。取实数或复数。它的量子没有自旋。
+    definedIn: physics.quantum-field-theory.scalar-field-quantization
+    anchor: def-scalar-field
+  - id: physics.quantum-field-theory.quantum-field
+    zh: |
+      量子场
+    en: |
+      quantum field
+    brief: |
+      把场在每一点的值当作算符。实标量场里，$\hat\phi(\mathbf x)$是那一点的位移，$\mathbf x$是编号，不是粒子的位置。
+    definedIn: physics.quantum-field-theory.scalar-field-quantization
+    anchor: def-quantum-field
+  - id: physics.quantum-field-theory.field-quantum
+    zh: |
+      场的量子
+    en: |
+      quantum of the field
+    brief: |
+      自由的场里，一个模式的振子每升一级添上的一份。能量、动量都合一个粒子的，这一份就是一个粒子。
+    definedIn: physics.quantum-field-theory.scalar-field-quantization
+    anchor: def-field-quantum
+  - id: physics.quantum-field-theory.conserved-current
+    zh: |
+      守恒流
+    en: |
+      conserved current
+    brief: |
+      处处满足$\frac{\partial\rho}{\partial t}+\nabla\cdot\mathbf j=0$的一对$(\rho,\mathbf j)$。流不从边界漏走时，$\rho$的总量不变，叫作荷。
+    definedIn: physics.quantum-field-theory.scalar-field-quantization
+    anchor: def-conserved-current
+  - id: physics.quantum-field-theory.antiparticle
+    zh: |
+      反粒子
+    en: |
+      antiparticle
+    brief: |
+      和一种粒子质量相同、守恒的荷样样相反的粒子，能量照样是正的。什么荷也没有的粒子，反粒子可以就是它自己。
+    definedIn: physics.quantum-field-theory.scalar-field-quantization
+    anchor: def-antiparticle
+  - id: physics.quantum-field-theory.vacuum
+    zh: |
+      真空
+    en: |
+      vacuum
+    brief: |
+      量子场能量最低的状态，一个粒子也没有。自由场的每个振子都在最低一级，场的平均值是 0，平方的平均值不是 0。
+    definedIn: physics.quantum-field-theory.scalar-field-quantization
+    anchor: def-field-vacuum

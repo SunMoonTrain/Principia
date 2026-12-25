@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" font-size="14" fill="currentColor">
+  <!-- 每幅宽 170，镜子在中间竖着。入射、出射都和镜面成 45 度。蓝线从左下来，绿虚线从右下来。
+       为了看清，两条线的反射点上下错开 10 px。 -->
+  <defs>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--accent, #2563eb)"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--good, #15803d)"/></marker>
+  </defs>
+  <g stroke="currentColor" stroke-width="4">
+    <path d="M85 50L85 170M255 50L255 170M425 50L425 170M595 50L595 170"/>
+  </g>
+  <g font-size="12" text-anchor="middle">
+    <text x="28" y="40">出口 2</text><text x="142" y="40">出口 1</text>
+    <text x="198" y="40">出口 2</text><text x="312" y="40">出口 1</text>
+    <text x="368" y="40">出口 2</text><text x="482" y="40">出口 1</text>
+    <text x="538" y="40">出口 2</text><text x="652" y="40">出口 1</text>
+  </g>
+  <g fill="none" stroke-width="2.4" stroke="var(--accent, #2563eb)">
+    <path d="M25 165L135 55" marker-end="url(#ab)"/>
+    <path d="M195 165L252 108L199 55" marker-end="url(#ab)"/>
+    <path d="M365 165L475 55" marker-end="url(#ab)"/>
+    <path d="M535 165L592 108L539 55" marker-end="url(#ab)"/>
+  </g>
+  <g fill="none" stroke-width="2.4" stroke="var(--good, #15803d)" stroke-dasharray="7 4">
+    <path d="M145 172L88 115L148 55" marker-end="url(#ag)"/>
+    <path d="M305 173L187 55" marker-end="url(#ag)"/>
+    <path d="M485 165L375 55" marker-end="url(#ag)"/>
+    <path d="M655 165L598 108L651 55" marker-end="url(#ag)"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="85" y="198">都从出口 1 出</text>
+    <text x="255" y="198">都从出口 2 出</text>
+    <text x="425" y="198">都穿过</text>
+    <text x="595" y="198">都弹回</text>
+  </g>
+  <g text-anchor="middle" font-size="16">
+    <text x="85" y="224">+½</text><text x="255" y="224">−½</text><text x="425" y="224">−½</text><text x="595" y="224">+½</text>
+  </g>
+  <path d="M370 236L370 243L650 243L650 236" fill="none" stroke="currentColor"/>
+  <text x="510" y="262" text-anchor="middle">结果一样：一边一个</text>
+  <text x="510" y="284" text-anchor="middle" font-size="13">玻色子相加得 0，费米子换次序变号，加成一份</text>
+</svg>

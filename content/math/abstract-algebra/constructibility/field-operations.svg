@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" fill="currentColor" font-family="serif" font-size="17">
+  <g stroke="currentColor" stroke-width="1.5" fill="none">
+    <path d="M 40 210 L 262 210"/>
+    <path d="M 60 230 L 60 60"/>
+    <path d="M 60 150 L 150 210"/>
+    <path d="M 330 210 L 590 210"/>
+    <path d="M 340 210 A 120 120 0 0 1 580 210"/>
+    <path d="M 340 204 L 340 216"/>
+    <path d="M 400 204 L 400 216"/>
+    <path d="M 580 204 L 580 216"/>
+  </g>
+  <g stroke="var(--accent, #2563eb)" stroke-width="2.5" fill="none">
+    <path d="M 60 90 L 240 210"/>
+    <path d="M 400 210 L 400 106.08"/>
+  </g>
+  <g>
+    <circle cx="60" cy="210" r="3"/>
+    <circle cx="60" cy="150" r="3"/>
+    <circle cx="60" cy="90" r="3"/>
+    <circle cx="150" cy="210" r="3"/>
+    <circle cx="240" cy="210" r="3"/>
+    <circle cx="400" cy="106.08" r="3"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="46" y="230">0</text>
+    <text x="44" y="156">1</text>
+    <text x="44" y="96" font-style="italic">b</text>
+    <text x="150" y="234" font-style="italic">a</text>
+    <text x="240" y="234" font-style="italic">ab</text>
+    <text x="370" y="234">1</text>
+    <text x="490" y="234" font-style="italic">a</text>
+    <text x="422" y="168">√<tspan font-style="italic">a</tspan></text>
+  </g>
+  <g text-anchor="middle" font-size="15">
+    <text x="150" y="30">作积</text>
+    <text x="460" y="30">开平方</text>
+  </g>
+</svg>
