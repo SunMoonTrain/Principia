@@ -30,6 +30,8 @@
 - `representations` 第 7 题证过 $Q_8$ 没有忠实的 3 阶实表示，用到 $\mathbf i$ 和 $-\mathbf i$ 是同一个转动；`so3-su2` 别再问。
 - `so3-su2` 已写完：第 2 题正确选项变成 B、D，字母表里 E 少一个；已用掉盘子和 SU(2) 证人、皮带、两根轴掰到 67.5°、施莱夫利的六个数、手机翻面、阿尔特曼、狄拉克的绳子、亚当斯的专利。
 - `su2-representations` 已写完：锚点 `def-spin-j-representation`、`thm-derived-representation`、`thm-su2-classification`、`thm-su2-character`、`thm-weights-determine`、`thm-su2-completely-reducible` 等。权的方向：最高一级是 $z_2^{2j}$。用掉了碳-14 的账、斯莱特的 120 个状态和对角线之和、随机翻滚的皮球 $126.5^\circ$、贝特的稀土离子、马约拉纳的星、拉卡用大群分开两个 $^2$D。
+- `lorentz-group` 已写完：锚点 `def-boost`、`def-lorentz-group`、`def-proper-orthochronous`、`thm-boost-rotation`、`thm-four-components`、`thm-lorentz-noncompact`、`thm-wigner-rotation`、`thm-lorentz-algebra`、`thm-thomas-rate`、`thm-sl2c-cover`（没有 `thm-lorentz-dimension`）。推进是 $e^{-\zeta K_x}$，对应 $e^{-\zeta\sigma_x/2}$，覆盖映射记作 $\Psi$。它说「不紧会带来什么」留给 `lorentz-representations`。
+- `spherical-harmonics-so3` 已写完：锚点 `def-sphere-representation`、`thm-hl-irreducible`、`thm-sphere-decomposition`、`def-rotation-matrix-elements`、`thm-d00-legendre`、`thm-rotational-invariants`、`thm-commuting-operators-on-sphere`。用掉了高斯和罗斯的磁极、魔角和转子套转子、昂加尔的怪定理、迪特金的 32 个点、福克的四维球面、三维碗和立方盒子的能级重合、微波背景的四极。
 - `lie-algebras` 第 6 题讲过玻恩和约旦、外尔 1927 年；第 7 题讲过恩格尔 1892 年；第 8 题讲过 1958 年的陀螺仪。
 
 采纳的设计意见：

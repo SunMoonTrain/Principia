@@ -46,6 +46,100 @@ macros:
   \sgn: |
     \operatorname{sgn}
 glossary:
+  - id: physics.condensed-matter.lattice
+    zh: |
+      点阵
+    en: |
+      lattice
+    brief: |
+      三个线性无关的矢量各乘整数再相加，得到的点的全体。站在每个格点上看，四周都一样。平面里取两个矢量。
+    definedIn: physics.condensed-matter.crystal-diffraction
+    anchor: def-lattice
+  - id: physics.condensed-matter.primitive-cell
+    zh: |
+      原胞
+    en: |
+      primitive cell
+    brief: |
+      挪过全部格矢，正好不重不漏铺满空间的一块（边界不计）。一个原胞摊到一个格点，形状不唯一，体积唯一。
+    definedIn: physics.condensed-matter.crystal-diffraction
+    anchor: def-primitive-cell
+  - id: physics.condensed-matter.body-centered-cubic
+    zh: |
+      体心立方
+    en: |
+      body-centered cubic
+    abbr: |
+      bcc
+    brief: |
+      格点在立方体的顶点和正中心的点阵，一个立方体摊到 2 个格点。
+    definedIn: physics.condensed-matter.crystal-diffraction
+    anchor: def-cubic-lattices
+  - id: physics.condensed-matter.face-centered-cubic
+    zh: |
+      面心立方
+    en: |
+      face-centered cubic
+    abbr: |
+      fcc
+    brief: |
+      格点在立方体的顶点和每个面的中心的点阵，一个立方体摊到 4 个格点。
+    definedIn: physics.condensed-matter.crystal-diffraction
+    anchor: def-cubic-lattices
+  - id: physics.condensed-matter.reciprocal-lattice
+    zh: |
+      倒格子
+    en: |
+      reciprocal lattice
+    brief: |
+      和每个格矢$\vb R$的点积都是$2\pi$整数倍的矢量$\vb G$的全体，自己也是点阵。弹性衍射的强斑点只在波矢改变$\vb G$的方向。
+    definedIn: physics.condensed-matter.crystal-diffraction
+    anchor: def-reciprocal-lattice
+  - id: physics.condensed-matter.laue-condition
+    zh: |
+      劳厄条件
+    en: |
+      Laue condition
+    brief: |
+      原子不动、只散射一次、散射是弹性的大晶体，波矢的改变$\vb k-\vb k_0$等于倒格矢时，各格散射的波才同相。
+    definedIn: physics.condensed-matter.crystal-diffraction
+    anchor: thm-laue-condition
+  - id: physics.condensed-matter.lattice-planes
+    zh: |
+      晶面
+    en: |
+      lattice planes
+    brief: |
+      垂直于倒格矢$\vb G_0$、相隔$\frac{2\pi}{|\vb G_0|}$的一族平面，$\vb G_0$是同方向里最短的。全部格点都在上面，没有一层是空的。
+    definedIn: physics.condensed-matter.crystal-diffraction
+    anchor: def-lattice-planes
+  - id: physics.condensed-matter.braggs-law
+    zh: |
+      布拉格定律
+    en: |
+      Bragg's law
+    brief: |
+      间距$d$的一族晶面，光和晶面夹角$\theta$满足$2d\sin\theta=n\lambda$（$n$是正整数）时，各层反射的光同相。偏转角是$2\theta$。
+    definedIn: physics.condensed-matter.crystal-diffraction
+    anchor: thm-bragg
+  - id: physics.condensed-matter.structure-factor
+    zh: |
+      结构因子
+    en: |
+      structure factor
+    brief: |
+      一格里各原子散射的波之和$S(\vb G)=\sum_jf_je^{-i\vb G\cdot\vb r_j}$，$f_j$是单个原子的散射振幅。斑点的强弱看$|S|^2$。
+    definedIn: physics.condensed-matter.crystal-diffraction
+    anchor: def-structure-factor
+  - id: physics.condensed-matter.brillouin-zone
+    zh: |
+      布里渊区
+    en: |
+      Brillouin zone
+    brief: |
+      倒格子的空间里，到原点不比到别的倒格点远的点的全体。这里指第一布里渊区，一维时是$-\frac\pi a$到$\frac\pi a$。
+    definedIn: physics.condensed-matter.crystal-diffraction
+    anchor: def-brillouin-zone
   - id: physics.condensed-matter.order-parameter
     zh: |
       序参量
