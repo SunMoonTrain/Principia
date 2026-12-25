@@ -155,3 +155,12 @@ glossary:
       量子场能量最低的状态，一个粒子也没有。自由场的每个振子都在最低一级，场的平均值是 0，平方的平均值不是 0。
     definedIn: physics.quantum-field-theory.scalar-field-quantization
     anchor: def-field-vacuum
+  - id: physics.quantum-field-theory.coherent-state
+    zh: |
+      相干态
+    en: |
+      coherent state
+    brief: |
+      光的一个模式里，取走一个光子后只多乘一个数的归一化状态。电场的平均像经典的波，光子数是泊松分布，真空也算一个。
+    definedIn: physics.quantum-field-theory.photon-field
+    anchor: def-coherent-state

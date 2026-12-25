@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" fill="currentColor" font-family="sans-serif" font-size="14" text-anchor="middle">
+<line x1="70" y1="120" x2="628" y2="120" stroke="currentColor" stroke-width="1.5"/><text x="36" y="96" font-size="15">红外</text>
+<path d="M70,120v5M132,120v5M194,120v5M256,120v5M318,120v5M380,120v5M442,120v5M504,120v5M566,120v5M628,120v5" fill="none" stroke="currentColor" stroke-width="1"/>
+<line x1="70" y1="250" x2="628" y2="250" stroke="currentColor" stroke-width="1.5"/><text x="36" y="226" font-size="15">拉曼</text>
+<path d="M70,250v5M132,250v5M194,250v5M256,250v5M318,250v5M380,250v5M442,250v5M504,250v5M566,250v5M628,250v5" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="70" y="272" font-size="13">0</text><text x="194" y="272" font-size="13">200</text><text x="318" y="272" font-size="13">400</text><text x="442" y="272" font-size="13">600</text><text x="566" y="272" font-size="13">800</text>
+<text x="600" y="292" font-size="13">单位：每厘米</text>
+<line x1="264.7" y1="120" x2="264.7" y2="60" stroke="var(--accent, #2563eb)" stroke-width="3"/><line x1="264.7" y1="126" x2="264.7" y2="184" stroke="var(--muted, #6b7280)" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="542.4" y1="120" x2="542.4" y2="60" stroke="var(--accent, #2563eb)" stroke-width="3"/><line x1="542.4" y1="126" x2="542.4" y2="184" stroke="var(--muted, #6b7280)" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="559.8" y1="120" x2="559.8" y2="60" stroke="var(--accent, #2563eb)" stroke-width="3"/><line x1="559.8" y1="126" x2="559.8" y2="184" stroke="var(--muted, #6b7280)" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="205.2" y1="250" x2="205.2" y2="190" stroke="var(--accent, #2563eb)" stroke-width="3"/>
+<line x1="264.7" y1="250" x2="264.7" y2="190" stroke="var(--accent, #2563eb)" stroke-width="3"/>
+<line x1="354.6" y1="250" x2="354.6" y2="190" stroke="var(--accent, #2563eb)" stroke-width="3"/>
+<line x1="542.4" y1="250" x2="542.4" y2="190" stroke="var(--accent, #2563eb)" stroke-width="3"/>
+<line x1="559.8" y1="250" x2="559.8" y2="190" stroke="var(--accent, #2563eb)" stroke-width="3"/>
+<text x="264.7" y="32">T₂</text><text x="264.7" y="51" font-size="13">314</text><text x="551.1" y="32">T₂</text><text x="551.1" y="51" font-size="13">762、790</text>
+<text x="205.2" y="164">E</text><text x="205.2" y="183" font-size="13">218</text><text x="354.6" y="164">A₁</text><text x="354.6" y="183" font-size="13">459</text><text x="287" y="164">T₂</text><text x="287" y="183" font-size="13">314</text><text x="595.8" y="164">T₂</text><text x="595.8" y="183" font-size="13">762、790</text>
+</svg>

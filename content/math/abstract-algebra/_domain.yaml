@@ -1094,3 +1094,84 @@ glossary:
       形如$2^{2^m}+1$的素数，$m$是非负整数。已知的只有 3、5、17、257、65537。
     definedIn: math.abstract-algebra.constructibility
     anchor: def-fermat-prime
+  - id: math.abstract-algebra.field-automorphism
+    zh: |
+      域的自同构
+    en: |
+      field automorphism
+    brief: |
+      域到它自己的环同构：一一对应，并且保持加法、乘法。例如$\Q(\sqrt2)$上把$a+b\sqrt2$送到$a-b\sqrt2$，$a$、$b$是有理数。
+    definedIn: math.abstract-algebra.galois-groups
+    anchor: def-field-automorphism
+  - id: math.abstract-algebra.galois-group
+    zh: |
+      伽罗瓦群
+    en: |
+      Galois group
+    brief: |
+      设$E/F$是域扩张。$E$的自同构里不动$F$的每个元素的，对复合组成的群，记作$\Gal(E/F)$。$E$是$f$的分裂域时，也叫$f$在$F$上的伽罗瓦群。
+    definedIn: math.abstract-algebra.galois-groups
+    anchor: def-galois-group
+  - id: math.abstract-algebra.finite-field
+    zh: |
+      有限域
+    en: |
+      finite field
+    brief: |
+      只有有限个元素的域。元素个数总是素数的幂；对每个素数幂$q$，不计同构恰有一个，记作$\mathbb F_q$，也叫伽罗瓦域。
+    definedIn: math.abstract-algebra.finite-fields
+    anchor: def-finite-field
+  - id: math.abstract-algebra.primitive-element
+    zh: |
+      本原元
+    en: |
+      primitive element
+    brief: |
+      有限域里的一个元素，它的各次幂走遍全部非零元素。每个有限域都有本原元。
+    definedIn: math.abstract-algebra.finite-fields
+    anchor: def-primitive-element
+  - id: math.abstract-algebra.frobenius-map
+    zh: |
+      弗罗贝尼乌斯映射
+    en: |
+      Frobenius map
+    brief: |
+      在特征是素数$p$的域里，把每个$a$送到$a^p$的映射。它保持加法和乘法；域有限时，它是一一对应。
+    definedIn: math.abstract-algebra.finite-fields
+    anchor: def-frobenius
+  - id: math.abstract-algebra.normal-extension
+    zh: |
+      正规扩张
+    en: |
+      normal extension
+    brief: |
+      这样的代数扩张$E/F$：$F[x]$里的不可约多项式只要在$E$里有一个根，就在$E$上拆成一次因式之积。$\Q(\sqrt2)/\Q$是，$\Q(\sqrt[3]2)/\Q$不是。
+    definedIn: math.abstract-algebra.galois-extensions
+    anchor: def-normal-extension
+  - id: math.abstract-algebra.separable-extension
+    zh: |
+      可分扩张
+    en: |
+      separable extension
+    brief: |
+      这样的代数扩张$E/F$：$E$的每个元素在$F$上的极小多项式，在分裂域里都没有重根。$F$的特征是 0 时自动成立。
+    definedIn: math.abstract-algebra.galois-extensions
+    anchor: def-separable
+  - id: math.abstract-algebra.galois-extension
+    zh: |
+      伽罗瓦扩张
+    en: |
+      Galois extension
+    brief: |
+      正规并且可分的有限扩张。等价的说法：$|\Gal(E/F)|=[E:F]$。$F$的特征是 0 时，就是某个多项式在$F$上的分裂域。
+    definedIn: math.abstract-algebra.galois-extensions
+    anchor: def-galois-extension
+  - id: math.abstract-algebra.fixed-field
+    zh: |
+      固定域
+    en: |
+      fixed field
+    brief: |
+      设$E/F$是域扩张，$H$是$\Gal(E/F)$的子群。$E$里被$H$的每个元素都保持不动的元素组成的子域，记作$E^H$。
+    definedIn: math.abstract-algebra.galois-extensions
+    anchor: def-fixed-field
