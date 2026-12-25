@@ -25,6 +25,7 @@
 
 写到后面几节时已经变了的（2026-12-25 记）：
 
+- `clebsch-gordan` 已写完（87 分钟）：锚点 `thm-tensor-derivative`、`thm-clebsch-gordan`、`thm-coupling-complete`、`thm-highest-weight-polynomial`、`thm-invariant-pairing`、`thm-symmetric-square-su2`、`thm-spin-half-power`、`def-isospin`（编号写 $T$，质子为 $+\frac12$）。例 2 已用过「编号不同的两份之间是零，编号相同的只剩一个数」，`wigner-eckart` 从这里接，例 2 的 $9:2:1$ 和第 4 题的四个反应不要再出。行列式 $z_1w_2-z_2w_1$ 在行列式为 1 的复矩阵下也不变，第 6 题第（1）问证过，`lorentz-representations` 可引。用掉了钙的 d、p 电子、岸边打转的叶子（九个数拆成 1、3、5）、铋的核自旋、萘和蒽、检验同位旋的反应、双中子、乱指的箭头。
 - `clebsch-gordan` 要还 `tensor-products` 第 3 题「第 1 组和第 $l$ 组怎样拆」（那里当已知）；引 `thm-tensor-multiplicity`、`thm-hom-tensor`（3）时要自己说一句把平均换成积分。$V_1$ 的平方拆成 $1+3+5$ 在 `tensor-products` 里对立方体拆过，回指。
 - `matrix-lie-groups` 已证 $\SU(2)$ 就是 $S^3$（`thm-su2-sphere`），例 2 推出欧拉的四平方恒等式、离 $I$ 最远的是 $-I$。
 - `lie-algebras` 已写出 $L_x,L_y,L_z$ 的矩阵和三条对易关系（没有加锚点，`def-so3-generators` 仍归 `so3-su2`）、$\SO(n)$ 的指数映射满射、`thm-unitary-diagonalizable`；许诺「李代数同态未必有群的同态和它对应」由 `su2-representations` 兑现。
