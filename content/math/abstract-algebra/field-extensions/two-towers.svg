@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" fill="currentColor" font-family="serif" font-size="17">
+  <g stroke="currentColor" stroke-width="1.5" fill="none">
+    <path d="M 142 268 L 82 182"/>
+    <path d="M 168 268 L 228 182"/>
+    <path d="M 82 150 L 142 64"/>
+    <path d="M 228 150 L 168 64"/>
+    <path d="M 462 268 L 402 182"/>
+    <path d="M 488 268 L 548 182"/>
+    <path d="M 402 150 L 462 64"/>
+    <path d="M 548 150 L 488 64"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="155" y="290">ℚ</text>
+    <text x="72" y="172">ℚ(√2)</text>
+    <text x="238" y="172">ℚ(√3)</text>
+    <text x="155" y="52">ℚ(√2, √3)</text>
+    <text x="475" y="290">ℚ</text>
+    <text x="392" y="172">ℚ(√2)</text>
+    <text x="558" y="172">ℚ(∛2)</text>
+    <text x="475" y="52">ℚ(√2, ∛2)</text>
+  </g>
+  <g text-anchor="middle" font-size="18" font-weight="bold" fill="var(--accent, #2563eb)">
+    <text x="97" y="238">2</text>
+    <text x="213" y="238">2</text>
+    <text x="97" y="106">2</text>
+    <text x="213" y="106">2</text>
+    <text x="417" y="238">2</text>
+    <text x="533" y="238">3</text>
+    <text x="417" y="106">3</text>
+    <text x="533" y="106">2</text>
+  </g>
+  <g text-anchor="middle" font-size="15">
+    <text x="155" y="172">总次数 4</text>
+    <text x="475" y="172">总次数 6</text>
+  </g>
+</svg>

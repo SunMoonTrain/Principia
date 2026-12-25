@@ -437,3 +437,84 @@ glossary:
       给紧群的各部分配的份量，总份量为$1$，左右乘一个元素都不变，恰有一种。用它可以对整个群求平均。
     definedIn: math.representation-theory.su2-representations
     anchor: def-haar-measure
+  - id: math.representation-theory.lorentz-group
+    zh: |
+      洛伦兹群
+    en: |
+      Lorentz group
+    brief: |
+      保持时空间隔的线性变换组成的群，即满足$\Lambda\T\eta\Lambda=\eta$的四阶实矩阵全体，记作$\mathrm O(1,3)$。它有六维，分四块。
+    definedIn: math.representation-theory.lorentz-group
+    anchor: def-lorentz-group
+  - id: math.representation-theory.proper-orthochronous-lorentz-group
+    zh: |
+      正规正时洛伦兹群
+    en: |
+      proper orthochronous Lorentz group
+    brief: |
+      洛伦兹群里行列式为$1$、左上角的数不小于$1$的矩阵全体，记作$\SO^+(1,3)$，也就是由推进和转动乘出来的那些。
+    definedIn: math.representation-theory.lorentz-group
+    anchor: def-proper-orthochronous
+  - id: math.representation-theory.wigner-rotation
+    zh: |
+      维格纳转动
+    en: |
+      Wigner rotation
+    brief: |
+      几次推进的乘积写成一次推进再接一个空间转动，这个转动就是。几次推进都沿同一条直线时，它是不转。
+    definedIn: math.representation-theory.lorentz-group
+    anchor: def-wigner-rotation
+  - id: math.representation-theory.character-table
+    zh: |
+      特征标表
+    en: |
+      character table
+    brief: |
+      有限群的不可约特征标一个一行，共轭类一个一列，格子里填特征标在这一类上的值。行数等于列数。
+    definedIn: math.representation-theory.character-tables
+    anchor: def-character-table
+  - id: math.representation-theory.lift
+    zh: |
+      提升
+    en: |
+      lift
+    brief: |
+      有满的群同态$q:G\to H$和$H$的表示$\rho$时，给$G$的元素$g$配$\rho(q(g))$，得到的$G$的表示。常取$H=G/N$。
+    definedIn: math.representation-theory.character-tables
+    anchor: def-lift
+  - id: math.representation-theory.commutator-subgroup
+    zh: |
+      换位子群
+    en: |
+      commutator subgroup
+    brief: |
+      群$G$里有限个形如$aba^{-1}b^{-1}$的元素之积，连同单位元，组成的正规子群$G'$。$G$的一维表示在它上面都取$1$。
+    definedIn: math.representation-theory.character-tables
+    anchor: def-commutator-subgroup
+  - id: math.representation-theory.sign-representation
+    zh: |
+      符号表示
+    en: |
+      sign representation
+    brief: |
+      $n\ge2$时$S_n$的一种一维表示：偶置换配$1$，奇置换配$-1$，记作$\sgn$。
+    definedIn: math.representation-theory.character-tables
+    anchor: def-sign-representation
+  - id: math.representation-theory.wigner-d-matrix
+    zh: |
+      维格纳$D$矩阵
+    en: |
+      Wigner D-matrix
+    brief: |
+      自旋$j$的表示里，$\SU(2)$的元素$U$在各个权的正交规范基$\ket{j,m}$下的矩阵$D^j(U)$，基的相位使升降的系数都不为负。
+    definedIn: math.representation-theory.spherical-harmonics-so3
+    anchor: def-rotation-matrix-elements
+  - id: math.representation-theory.angular-power-spectrum
+    zh: |
+      角功率谱
+    en: |
+      angular power spectrum
+    brief: |
+      球面上的函数按$Y_l^m$展开，系数是$a_{lm}$时，$C_l=\frac1{2l+1}\sum_m\lvert a_{lm}\rvert^2$，它不随坐标轴的取法变。
+    definedIn: math.representation-theory.spherical-harmonics-so3
+    anchor: def-angular-power-spectrum
