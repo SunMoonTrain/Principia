@@ -122,7 +122,7 @@ $Rt$是平均值。单看一个原子的某一次照射，碰巧合成的电场�
 
 读法：同一个电场，对低能级的原子是往上推，对高能级的原子是往下推。
 
-为什么要单独起名：平常说光照东西，只想到光被吸走。这里光反而多了。多出的光子和推它的光一模一样，频率、方向、偏振、步调都相同。这要把光也照量子力学处理才推得出，这里不证。
+为什么要单独起名：平常说光照东西，只想到光被吸走。这里光反而多了。多出的光子和推它的光一模一样，频率、方向、偏振、步调都相同。这要把光也照量子力学处理才推得出，见[光子场和自发辐射](lesson:physics.quantum-field-theory.photon-field#thm-n-plus-one)。
 
 边界情况：四周没有光，就没有受激辐射。
 
@@ -235,7 +235,7 @@ $A$是单位时间里的概率，不是概率，所以可以比 1 大得多。�
 
 那么没有光时，到底是谁推的？光也是一堆振子，[空腔里的每个模式都是一个](lesson:physics.thermal-physics.blackbody-radiation#def-cavity-mode)。振子的最低一级还有:term[零点能]{id="physics.quantum-mechanics.zero-point-energy"}（zero-point energy），电场并不老老实实地等于 0。所以「没有光」的真空也不是什么都没有。
 
-真要算，得把原子和电磁场合起来，都照量子力学处理。末态是落下来的原子，加上一个朝某个方向飞、有某种偏振的光子。这样的末态极多，用[黄金规则](lesson:physics.quantum-mechanics.fermi-golden-rule#thm-golden-rule)就能算，得到的正是上面的$A_{21}$。这一步这里只指出，不算。
+真要算，得把原子和电磁场合起来，都照量子力学处理。末态是落下来的原子，加上一个朝某个方向飞、有某种偏振的光子。这样的末态极多，用[黄金规则](lesson:physics.quantum-mechanics.fermi-golden-rule#thm-golden-rule)就能算，得到的正是上面的$A_{21}$。这一步这里只指出，算法见[光子场和自发辐射](lesson:physics.quantum-field-theory.photon-field#thm-spontaneous-emission)。
 
 各个方向、两种偏振的光子，[一组一组地加](lesson:physics.quantum-mechanics.fermi-golden-rule#thm-golden-rule-groups)，每组条件里的$\tau$都是合起来的$\tau$。
 

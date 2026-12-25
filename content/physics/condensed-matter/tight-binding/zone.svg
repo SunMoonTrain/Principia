@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 340" width="660" height="340" font-size="14" fill="currentColor">
+  <!-- 倒格矢最短的长 110，方向 -30、30、90……度。布里渊区是正六边形，中心到角 110/√3 = 63.5，角在 0、60……度。
+       b1 在 -30 度，b2 在 90 度，K = (b1 - b2)/3 在 -60 度。 -->
+  <path d="M331.8 225L363.5 170L331.8 115L268.2 115L236.5 170L268.2 225Z" fill="var(--accent, #2563eb)" fill-opacity="0.16" stroke="var(--accent, #2563eb)" stroke-width="1.600"/>
+  <path d="M300 170h0M395.3 225h0M395.3 115h0M300 60h0M204.7 115h0M204.7 225h0M300 280h0" fill="none" stroke="var(--good, #16a34a)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M300 170L390.1 222M385.4 214.3L390.1 222L381.1 221.8M300 170L300 66M295.7 73.9L300 66L304.3 73.9" fill="none" stroke="currentColor" stroke-width="2.200"/>
+  <path d="M331.8 225h0M331.8 115h0M236.5 170h0" fill="none" stroke="var(--danger, #dc2626)" stroke-width="12" stroke-linecap="round"/>
+  <g fill="var(--bg, #ffffff)" stroke="var(--danger, #dc2626)" stroke-width="2.200">
+    <circle cx="363.5" cy="170" r="5.500"/><circle cx="268.2" cy="115" r="5.500"/><circle cx="268.2" cy="225" r="5.500"/>
+  </g>
+  <g font-weight="bold">
+    <text x="405.3" y="230">b<tspan font-size="10" dy="4">1</tspan></text>
+    <text x="312" y="65">b<tspan font-size="10" dy="4">2</tspan></text>
+    <text x="341.8" y="241" fill="var(--danger, #dc2626)">K</text>
+    <text x="258.2" y="107" text-anchor="end" fill="var(--danger, #dc2626)">−K</text>
+  </g>
+  <text x="292" y="190" text-anchor="end">原点</text>
+  <path d="M480 90h0" fill="none" stroke="var(--good, #16a34a)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M480 125h0" fill="none" stroke="var(--danger, #dc2626)" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="480" cy="160" r="5.500" fill="var(--bg, #ffffff)" stroke="var(--danger, #dc2626)" stroke-width="2.200"/>
+  <text x="496" y="95">倒格点</text>
+  <text x="496" y="130">和 K 同一批状态</text>
+  <text x="496" y="165">和 −K 同一批状态</text>
+</svg>
