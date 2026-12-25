@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" font-size="14" fill="currentColor">
+  <!-- 左图：k 朝右，d 长 130 像素，和 k 成 55 度，在 e1 上的投影长 106.5。右图：半径是 100 乘 sin²θ，d 竖直。 -->
+  <path d="M100 190L276 190" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  <path d="M267 185L276 190L267 195" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  <text x="284" y="195" font-weight="bold">k</text>
+  <path d="M100 190L100 50" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  <path d="M95 59L100 50L105 59" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  <text x="94" y="38"><tspan font-weight="bold">e</tspan><tspan font-size="11" dy="4">1</tspan></text>
+  <circle cx="100" cy="190" r="8" fill="var(--bg, #ffffff)" stroke="currentColor" stroke-width="1.6"/>
+  <circle cx="100" cy="190" r="2.6" fill="currentColor"/>
+  <text x="56" y="222"><tspan font-weight="bold">e</tspan><tspan font-size="11" dy="4">2</tspan><tspan dy="-4" dx="4">指向纸外</tspan></text>
+  <path d="M106 181L174.6 83.5" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.4"/>
+  <path d="M173.5 94L174.6 83.5L165.3 88.3" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.4"/>
+  <text x="181" y="82" font-weight="bold" fill="var(--accent, #2563eb)">d</text>
+  <path d="M164 83.5L108 83.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <path d="M130 190A30 30 0 0 0 117.2 165.4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <text x="134" y="172" font-style="italic">θ</text>
+  <path d="M84 83.5L84 190" fill="none" stroke="var(--good, #15803d)" stroke-width="3"/>
+  <text x="28" y="136" fill="var(--good, #15803d)"><tspan font-style="italic">d</tspan><tspan dx="3">sin</tspan><tspan dx="3" font-style="italic">θ</tspan></text>
+  <text x="66" y="270">只有绿色的一段使得上劲</text>
+  <path d="M460.0 150.0 L460.1 149.2 L460.5 147.0 L461.7 143.5 L464.0 139.0 L467.5 133.8 L472.5 128.3 L478.9 123.1 L486.6 118.3 L495.4 114.6 L505.0 112.3 L515.0 111.5 L525.0 112.5 L534.4 115.3 L543.0 119.8 L550.1 125.9 L555.5 133.2 L558.9 141.4 L560.0 150.0 L558.9 158.6 L555.5 166.8 L550.1 174.1 L543.0 180.2 L534.4 184.7 L525.0 187.5 L515.0 188.5 L505.0 187.7 L495.4 185.4 L486.6 181.7 L478.9 176.9 L472.5 171.7 L467.5 166.2 L464.0 161.0 L461.7 156.5 L460.5 153.0 L460.1 150.8 L460.0 150.0 L459.9 150.8 L459.5 153.0 L458.3 156.5 L456.0 161.0 L452.5 166.2 L447.5 171.7 L441.1 176.9 L433.4 181.7 L424.6 185.4 L415.0 187.7 L405.0 188.5 L395.0 187.5 L385.6 184.7 L377.0 180.2 L369.9 174.1 L364.5 166.8 L361.1 158.6 L360.0 150.0 L361.1 141.4 L364.5 133.2 L369.9 125.9 L377.0 119.8 L385.6 115.3 L395.0 112.5 L405.0 111.5 L415.0 112.3 L424.6 114.6 L433.4 118.3 L441.1 123.1 L447.5 128.3 L452.5 133.8 L456.0 139.0 L458.3 143.5 L459.5 147.0 L459.9 149.2 L460.0 150.0 Z" fill="var(--good, #15803d)" fill-opacity="0.16" stroke="var(--good, #15803d)" stroke-width="1.8"/>
+  <path d="M460 195L460 105" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.4"/>
+  <path d="M455 114L460 105L465 114" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.4"/>
+  <text x="455" y="94" font-weight="bold" fill="var(--accent, #2563eb)">d</text>
+  <text x="425" y="60">朝这边没有光</text>
+  <text x="572" y="155">最强</text>
+  <text x="318" y="155">最强</text>
+  <text x="358" y="270">曲线离中心多远，那边就有多强</text>
+</svg>
