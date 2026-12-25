@@ -1094,3 +1094,30 @@ glossary:
       形如$2^{2^m}+1$的素数，$m$是非负整数。已知的只有 3、5、17、257、65537。
     definedIn: math.abstract-algebra.constructibility
     anchor: def-fermat-prime
+  - id: math.abstract-algebra.finite-field
+    zh: |
+      有限域
+    en: |
+      finite field
+    brief: |
+      只有有限个元素的域。元素个数总是素数的幂；对每个素数幂$q$，不计同构恰有一个，记作$\mathbb F_q$，也叫伽罗瓦域。
+    definedIn: math.abstract-algebra.finite-fields
+    anchor: def-finite-field
+  - id: math.abstract-algebra.primitive-element
+    zh: |
+      本原元
+    en: |
+      primitive element
+    brief: |
+      有限域里的一个元素，它的各次幂走遍全部非零元素。每个有限域都有本原元。
+    definedIn: math.abstract-algebra.finite-fields
+    anchor: def-primitive-element
+  - id: math.abstract-algebra.frobenius-map
+    zh: |
+      弗罗贝尼乌斯映射
+    en: |
+      Frobenius map
+    brief: |
+      在特征是素数$p$的域里，把每个$a$送到$a^p$的映射。它保持加法和乘法；域有限时，它是一一对应。
+    definedIn: math.abstract-algebra.finite-fields
+    anchor: def-frobenius
