@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" width="680" height="320" font-size="15" fill="currentColor">
+  <!-- 下排 j = 1 在 y = 250，上排 j' = 2 在 y = 60。m 每差 1，横向差 110。线宽 = 系数的平方乘 6（像素） -->
+  <g>
+    <line x1="410" y1="250" x2="520" y2="60" stroke-width="6" style="stroke: var(--accent, #2563eb)" />
+    <line x1="410" y1="250" x2="410" y2="60" stroke-width="3" stroke="currentColor" />
+    <line x1="410" y1="250" x2="300" y2="60" stroke-width="1" style="stroke: #d97706" />
+    <line x1="300" y1="250" x2="410" y2="60" stroke-width="3" style="stroke: var(--accent, #2563eb)" />
+    <line x1="300" y1="250" x2="300" y2="60" stroke-width="4" stroke="currentColor" />
+    <line x1="300" y1="250" x2="190" y2="60" stroke-width="3" style="stroke: #d97706" />
+    <line x1="190" y1="250" x2="300" y2="60" stroke-width="1" style="stroke: var(--accent, #2563eb)" />
+    <line x1="190" y1="250" x2="190" y2="60" stroke-width="3" stroke="currentColor" />
+    <line x1="190" y1="250" x2="80" y2="60" stroke-width="6" style="stroke: #d97706" />
+  </g>
+  <g stroke="currentColor" stroke-width="3">
+    <line x1="54" y1="60" x2="106" y2="60" />
+    <line x1="164" y1="60" x2="216" y2="60" />
+    <line x1="274" y1="60" x2="326" y2="60" />
+    <line x1="384" y1="60" x2="436" y2="60" />
+    <line x1="494" y1="60" x2="546" y2="60" />
+    <line x1="164" y1="250" x2="216" y2="250" />
+    <line x1="274" y1="250" x2="326" y2="250" />
+    <line x1="384" y1="250" x2="436" y2="250" />
+  </g>
+  <g font-size="14">
+    <text x="501.5" y="112.5">6</text>
+    <text x="419.0" y="112.5">3</text>
+    <text x="336.5" y="112.5">1</text>
+    <text x="391.5" y="112.5">3</text>
+    <text x="309.0" y="112.5">4</text>
+    <text x="226.5" y="112.5">3</text>
+    <text x="281.5" y="112.5">1</text>
+    <text x="199.0" y="112.5">3</text>
+    <text x="116.5" y="112.5">6</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="80" y="44">−2</text>
+    <text x="190" y="44">−1</text>
+    <text x="300" y="44">0</text>
+    <text x="410" y="44">1</text>
+    <text x="520" y="44">2</text>
+    <text x="190" y="276">−1</text>
+    <text x="300" y="276">0</text>
+    <text x="410" y="276">1</text>
+    <text x="300" y="304">m（j = 1 的三级）</text>
+    <text x="300" y="18">m′（j′ = 2 的五级）</text>
+  </g>
+  <g stroke-width="4">
+    <line x1="576" y1="120" x2="606" y2="120" style="stroke: var(--accent, #2563eb)" />
+    <line x1="576" y1="150" x2="606" y2="150" stroke="currentColor" />
+    <line x1="576" y1="180" x2="606" y2="180" style="stroke: #d97706" />
+  </g>
+  <text x="614" y="125">q = 1</text>
+  <text x="614" y="155">q = 0</text>
+  <text x="614" y="185">q = −1</text>
+</svg>
