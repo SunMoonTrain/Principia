@@ -3468,6 +3468,7 @@ math.analysis.completeness:
     - `lorentz-group`：决定稿说「直到 1926 年才有人觉得陀螺会歪」不对，1913 年博雷尔、弗普尔和丹尼尔已经算过，题目照查到的改。`su2-representations` 第 1 题：派下去的「氮核的账」和量子力学 `identical-particles` 第 7 题重了，修订的会话查出来，换成碳-14 的 β 衰变。
     - 旧小节回指：`spin-orbit-coupling` 讲托马斯进动的「这里不证」接到 `lorentz-group#thm-thomas-rate`。
     - 第七波写完（2026-12-25）：`field-extensions` 101 分钟、`character-tables` 92、`spherical-harmonics-so3` 95。初审重要问题共 5 条，都改了，都是两轮修订。`field-extensions` 第 8 题原来写「$e+\pi$ 是不是超越数，到今天没有人知道」，2026 年 12 月 OpenAI 公布了沙努埃尔猜想的 Lean 证明，两组人独立重跑通过、没有同行评审，照这个分寸写；会过时的话集中在第 3 级提示末尾。`spherical-harmonics-so3` 第 6 题迪特金的 32 个点只有搜索摘要，题面没有写年份。
+    - 第八波写完 4 节（2026-12-25）：`splitting-fields` 98 分钟、`constructibility` 92、`tensor-products` 97、`projection-operators` 126。四节的初稿都换过几道偏平的题，`projection-operators` 改了三轮，别的一两轮，都由新开的会话复核通过。没核到底的：`constructibility` 第 7 题 1775 年巴黎科学院的原书没有打开，只读了两篇研究它的论文；`tensor-products` 第 8 题麦凯 1979 年的图、第 7 题氯酸钠的空间群只有搜索摘要；`projection-operators` 第 8 题陈金全等人 1977 年的文章只有检索结果。前两节过了整套检查。
 - 批次 31、32（2026-12-23 你定的范围，两批同时写）：
   - 批次 31：量子力学剩下的 27 节、热学剩下的 3 节；批次 32：微分几何剩下的 15 节、广义相对论剩下的 18 节。四份决定稿在 `docs/decisions/batch-31-*.md`、`batch-32-*.md`，各由没参与起草的会话核过一遍，共改了 74 处；你当天都照推荐批了。
   - 新建八节（写成 `written` 以后撤不回），全站 726 节：量子力学 `composite-systems`「两个系统合起来」、`bloch-electrons`「能带中的电子与有效质量」、`spin-orbit-coupling`「自旋-轨道耦合」，热学 `white-dwarfs`「白矮星与钱德拉塞卡极限」，微分几何 `tensor-covariant-derivative`「张量的协变导数」、`integration-on-manifolds`「定向与流形上的积分」，广义相对论 `gravitational-wave-sources`「引力波的产生与双星并合」、`gravitational-lensing`「引力透镜」。批次 31 变成 34 节、8 波，批次 32 变成 37 节、14 波。
