@@ -5,10 +5,10 @@ title: |
 goal: |
   知道有限域的元素个数恰好是素数的幂，会构造$\mathbb{F}_4$、$\mathbb{F}_8$并在其中计算，并证明有限域的非零元素组成循环群。
 prerequisites: [math.abstract-algebra.splitting-fields, math.abstract-algebra.cyclic-groups]
-minutes: 85
+minutes: 91
 summary: |
   有限域有素数幂个元素，不计同构各恰一个，非零元素成循环群。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -48,7 +48,7 @@ $$
 | $a$ | $0$ | $a$ | $b$ | $1$ |
 | $b$ | $0$ | $b$ | $1$ | $a$ |
 
-$a$和$b$互为倒数，除法做得成。可是「只能这样」还不等于「这样就行」：结合律、分配律都没有查。
+$a$和$b$互为倒数，除法做得成。加法照这样定，乘法就没得选。可是「只能这样」还不等于「这样就行」：结合律、分配律都没有查。
 
 好在这张表早就见过。乘法只用了一条规矩：见到$a^2$，换成${a+1}$。这正是在${\Z_2[x]/(x^2+x+1)}$里算。
 
@@ -134,7 +134,9 @@ $$
 
 倒数也一样，${\frac1{\alpha^k}=\alpha^{7-k}}$。这和从前用对数表把乘法变成加法是一个道理。
 
-这张表得来太顺，要留个心眼。[分裂域](lesson:math.abstract-algebra.splitting-fields)里用$x^2+1$给$\Z_3$造过 9 个元素的域。那里$x$的类记作$\beta$，${\beta^2=-1}$，${\beta^4=1}$。它的幂只有 4 个，另外 4 个不是 0 的数走不到。
+这张表得来太顺，要留个心眼。[分裂域](lesson:math.abstract-algebra.splitting-fields)里用$x^2+1$给$\Z_3$造过 9 个元素的域。
+
+那里$x$的类记作$\beta$。${\beta^2=-1}$，所以${\beta^4=1}$。它的幂只有 4 个，另外 4 个不是 0 的数走不到。
 
 换一个数就行：${(\beta+1)^2=2\beta}$，${(\beta+1)^4=-4=-1}$，要到 8 次方才回到 1。
 
@@ -196,11 +198,11 @@ $$
 
 读法：$q$个根凑在一起，自己就是一个域，不用再添别的。
 
-这个证明没有用到不可约多项式。反过来，以后倒能由它推出：每个次数的不可约多项式都有。
+这个证明不必先知道有没有$n$次的不可约多项式。反过来，以后倒能由它推出：每个次数的都有。
 
 「$q$是素数幂」用了两次。一次是导数变成$-1$，一次是$q$次方保持加法。
 
-造法不同，造出来的会不会是不同的域？
+造法却不止一种。${x^3+x^2+1}$在$\Z_2$里也没有根，用它也造得出 8 个元素的域。同样是 010 乘 100，那边得 101，这边得 011。造出来的会不会是两个不同的域？
 
 ::anchor{id="thm-finite-field-unique"}
 **定理**　设$K$、$L$是两个:term[有限域]{id="math.abstract-algebra.finite-field"}，元素个数相同。则$K$与$L$之间有:term[环同构]{id="math.abstract-algebra.ring-isomorphism"}（ring isomorphism）。
@@ -216,7 +218,7 @@ $$
 ::anchor{id="def-fq"}
 设$q$是素数的幂。有$q$个元素的域不计同构只有一个，记作$\mathbb F_q$，也叫$q$个元素的伽罗瓦域（Galois field）。${q=p}$是素数时，$\mathbb F_p$就是$\Z_p$。
 
-读法：只要报出元素个数，是哪个域就定了。用哪个不可约多项式去造，只影响元素怎样写。
+读法：只要报出元素个数，是哪个域就定了，不计同构。可是 010 乘 100，两边的得数明明不一样。这笔账怎么算，留给第 8 题。
 
 群没有这样干脆。4 个元素的群，不计同构有两种。4 个元素的域只有一个。
 
@@ -228,7 +230,9 @@ $$
 
 回到记下的问题。$\mathbb F_8$里，$\alpha$的幂走遍了 7 个不是 0 的数。换成别的:term[有限域]{id="math.abstract-algebra.finite-field"}，总有这样一个数吗？
 
-逐个去试，看不出为什么一定有。换一个问法：数人头。在 7 个或者$q-1$个元素里，第一次回到 1 要走$d$步的，有几个？
+一个个去找，看不出为什么一定有。换一个问法：数人头。在$q-1$个元素里，第一次回到 1 要走$d$步的，有几个？
+
+要是每种步数的人数都有上限，上限加起来又刚好等于总人数，那就每一种都得满员。走满全圈的那一种，也就缺不了。
 
 ::anchor{id="thm-multiplicative-group-cyclic"}
 **定理**　设$F$是:term[域]{id="math.abstract-algebra.field"}，$G$由$F$的有限个非零元素组成，对乘法成群。则$G$是:term[循环群]{id="math.abstract-algebra.cyclic-group"}（cyclic group）。特别地，有限域$\mathbb F_q$的全体非零元素，组成$q-1$个元素的循环群。
@@ -240,9 +244,11 @@ $$
 
 设$g$的阶是$d$。它的$d$个幂${1,g,\dots,g^{d-1}}$各不相同，都满足${x^d=1}$。$x^d-1$[至多有$d$个根](lesson:math.abstract-algebra.polynomial-rings#thm-root-count)，已经被它们占满了。
 
-所以阶是$d$的元素，全在这$d$个幂里。$d$个元素的循环群，[恰有$\varphi(d)$个生成元](lesson:math.abstract-algebra.cyclic-groups#thm-generators)。于是这时${\psi(d)=\varphi(d)}$。
+所以阶是$d$的元素，全在这$d$个幂里。$d$个元素的循环群，[单个元素就能生成它的，恰有$\varphi(d)$个](lesson:math.abstract-algebra.cyclic-groups#thm-generators)。于是这时${\psi(d)=\varphi(d)}$。
 
-**合起来刚好用满。** 把同样的分组用到$\Z_m$上。$\Z_m$里阶是$d$的元素恰有$\varphi(d)$个，见[循环群的子群](lesson:math.abstract-algebra.cyclic-groups)第 5 题。所以
+**合起来刚好用满。** 把同样的分组用到$\Z_m$上。$d$是$m$的正因数时，$d$个元素的:term[子群]{id="math.abstract-algebra.subgroup"}（subgroup）[恰有一个](lesson:math.abstract-algebra.cyclic-groups#thm-cyclic-subgroups)，它是循环的。
+
+阶是$d$的元素，每一个都生成这个子群。所以它们恰好就是这个子群的:term[生成元]{id="math.abstract-algebra.generator"}（generator），有$\varphi(d)$个。于是
 
 $$
 \sum_{d\mid m}\psi(d)=m=\sum_{d\mid m}\varphi(d).
@@ -251,7 +257,16 @@ $$
 左边每一项都不超过右边对应的一项，和却相等，所以项项相等。取${d=m}$，得${\psi(m)=\varphi(m)\ge1}$。阶是$m$的元素真的有，它生成$G$。
 :::
 
-读法：域里的方程根不会太多，每种阶的元素也就不会太多。人数要凑满，哪一种都不能缺，走满全圈的也就缺不了。
+读法：域里的方程根不会太多，每种阶的元素也就不会太多。人数又要凑满，所以$m$的每个因数都有元素拿它当阶。
+
+拿 9 个元素的域数一次。不是 0 的有 8 个，还是用${\beta^2=-1}$的那个$\beta$来写：
+
+| 阶 | 1 | 2 | 4 | 8 |
+| --- | --- | --- | --- | --- |
+| 元素 | $1$ | $-1$ | $\pm\beta$ | $\pm1\pm\beta$ |
+| 个数 | 1 | 1 | 2 | 4 |
+
+$\varphi$在 1、2、4、8 处的值正是 1、1、2、4，加起来是 8。走得满 8 步的，有 4 个。
 
 「域」不能省。换成$\Z_8$，1、3、5、7 的平方都是 1，${x^2=1}$有四个解。这四个数对乘法成群，没有谁走得遍。
 
@@ -346,16 +361,18 @@ $f$的系数在$\Z_p$里，$\sigma$不动它们。把$\sigma$用在${f(\beta)=0}
 
 再说明它们各不相同。假如${\beta^{p^i}=\beta^{p^j}}$，${0\le i<j\le n-1}$，记${m=j-i}$。$\sigma$是单射，两边各退回$i$步，得${\beta^{p^m}=\beta}$。
 
-所以做$m$次$\sigma$，$\beta$不动。$\Z_p$的元素也不动，于是整个域的元素都不动。可${0<m<n}$，刚证过这不可能。
+所以做$m$次$\sigma$，$\beta$不动。$\Z_p$的元素也不动。
+
+域里每个元素都是$\beta$的多项式，系数在$\Z_p$里。做$m$次$\sigma$仍保持加法和乘法，所以每个元素都不动。可${0<m<n}$，刚证过这不可能。
 
 $n$次多项式有了$n$个不同的根，就分裂了。
 :::
 
-读法：在$\Z_p$上，添一个根，全部的根跟着就来，每个是前一个的$p$次方。
+读法：$\Z_p$上的不可约多项式，添进一个根，全部的根跟着就来，每个是前一个的$p$次方。
 
-所以[分裂域](lesson:math.abstract-algebra.splitting-fields)那一节的梯子，在$\Z_p$上只有一级。特征$p$的域上可以有「不可约却有重根」的怪事，$\Z_p$上也没有。
+所以[分裂域](lesson:math.abstract-algebra.splitting-fields)那一节的梯子，从$\Z_p$上的不可约多项式搭起，只有一级。可约的不一定，几个因式的根可能要分几次添。特征$p$的域上可以有「不可约却有重根」的怪事，$\Z_p$上没有。
 
-$\sigma$这样的映射，把域原样搬到自己。它连同接连做的结果合起来是什么，在[伽罗瓦群](lesson:math.abstract-algebra.galois-groups)里会有名字。
+把域原样搬到自己、加法和乘法都保持的一一对应，叫自同构（automorphism）。$\sigma$就是一个，$\Z_p$的元素它还一个不动。[伽罗瓦群](lesson:math.abstract-algebra.galois-groups)里装的，正是这样的自同构。
 
 ## 几何图像
 
@@ -411,6 +428,8 @@ $$
 
 在$\mathbb F_8$里，$\alpha$有 7 个不同的幂，所以这样至多管 7 块数据盘。换成 256 个元素的域，拿一个:term[本原元]{id="math.abstract-algebra.primitive-element"}当$\alpha$，就能管 255 块。
 
+开头的二维码也是这样补的。每个字节是一个数，另外印上几个校验字节，各给一个方程。商标盖坏的那几个字节就是未知数。手机事先不知道坏的是哪几个，连位置也要解出来，所以校验字节得多备一些。
+
 ### 例 2　加密标准里的一次乘法
 
 高级加密标准 AES（Advanced Encryption Standard）2001 年发布，网页、无线网天天在用。它把一个字节的 8 个比特看成$\Z_2$上次数低于 8 的多项式，在
@@ -454,4 +473,4 @@ AES 里有一步要对字节求倒数，解密时还要倒回来。标准里的�
 - 「$\mathbb F_9$就是$\Z_9$。」不对。$\Z_9$里${3\times3=0}$，它不是域。$\mathbb F_9$里 1 加三次就回到 0。
 - 「$\mathbb F_{16}$的元素是$\mathbb F_{32}$的一半，所以在里面。」不对。${16=2^4}$，${32=2^5}$，4 不整除 5。$\mathbb F_{32}$里只有两个子域：$\mathbb F_2$和它自己。
 - 「不可约多项式的根都是:term[本原元]{id="math.abstract-algebra.primitive-element"}。」不对。$\Z_3$上$x^2+1$的根，4 次方就是 1，走不遍 8 个非零元素。本原元一定有，不一定是$x$的类。
-- 「$q$个元素的:term[有限域]{id="math.abstract-algebra.finite-field"}里，1 要加$q$次才回到 0。」不对。加$p$次就回到 0，$q$是$p$的幂。要走长路的是乘法，不是加法。
+- 「256 个元素的:term[有限域]{id="math.abstract-algebra.finite-field"}里，1 要加 256 次才回到 0。」不对。256 是 2 的幂，1 加 1 就是 0。走得远的是乘法，本原元要乘 255 次才回到 1。

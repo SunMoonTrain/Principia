@@ -2,11 +2,12 @@
 // 只按题意计算，不读标准答案；比对在 lib.ts 的 runVerification 里做。
 // 单独运行：npx tsx tools/verify/math.abstract-algebra.finite-fields.ts
 //
-// p1 从 26、33 起逐个数试：n 是素数时 Z_n 是域；不然找同次数的不可约多项式，找不到就要求 n 有两个不同的素因数。
+// p1 从 26、33、32 起逐个数试：n 是素数时 Z_n 是域；不然找同次数的不可约多项式，找不到就要求 n 有两个不同的素因数。
 // p2 真的造出 64 个元素的域（x⁶ + x + 1），把 64 个元素逐个代进三个方程数解；换一个不可约多项式再数一遍。
 // p3 在 Z_7[x]/(x³ − 2) 里反复相乘，数 i、i − 1 的幂各有几个不同的；另核 −i(i − 1) = i − i² 的幂走遍 342 个。
 // p4 n ≤ 14 时把 n 次多项式全部走一遍（在移位寄存器里真走），不可约由试除判定；
 //    n ≤ 20 再用整数判：有没有 2ⁿ − 1 的真因数 m，使 2 模 m 的阶恰是 n（有就有不可约却走不满的）。
+//    第二空 n = 11 的最少步数，同样两种办法各算一遍。
 //
 // 另外核讲解、例题、图（checkLesson）和各题解答、难题、思考题（checkOtherNumbers）里的数，不对时直接抛错。
 
@@ -134,6 +135,10 @@ function fieldExists(n: number): boolean {
 const toAdd = (n: number): number => {
   let k = 0;
   while (!fieldExists(n + k)) k++;
+  // 另一种办法：列出 64 以内的素数幂，取第一个不小于 n 的
+  const powers: number[] = [];
+  for (let p = 2; p <= 64; p++) if (isPrime(p)) for (let q = p; q <= 64; q *= p) powers.push(q);
+  check(Math.min(...powers.filter((q) => q >= n)) === n + k, 'p1：两种办法不一致');
   return k;
 };
 
@@ -181,6 +186,13 @@ function shortCycle(n: number): number | null {
     if (k === n) return m;
   }
   return null;
+}
+/** 11 次的不可约多项式里最少走几步：全部真走一遍；再用 2047 的因数里 2 的阶恰是 11 的最小一个核对。 */
+function shortestWalk(n: number): number {
+  let best = Infinity;
+  for (let f = (1 << n) | 1; f < 2 << n; f += 2) if (irreducible2(f)) best = Math.min(best, steps2(f));
+  check(best === shortCycle(n), `p4：最少的步数，n = ${n}`);
+  return best;
 }
 function fullDegrees(): number[] {
   const out: number[] = [];
@@ -328,8 +340,10 @@ function checkOtherNumbers(): void {
     for (let d = 1; d <= n; d++) if (n % d === 0) s += d * (N[d] as number);
     check(s === 2 ** n, 'p5：和式');
     const chance = (n * (N[n] as number)) / 2 ** n;
+    if (n === 6) check(6 * 9 === 64 - 2 - 2 - 6, 'p5：N₆');
     if (n > 1) check(chance <= 1 && chance > 1 - 2 * 2 ** (-n / 2), 'p5：误差的界');
   }
+  check(Math.round(Math.log(2 ** 100)) === 69 && 100 > Math.log(2 ** 100), 'p5：素数的机会约 1/69，比 1/100 大');
   // p6：圆上的点数，右边取遍非零元素
   const circle = (K: Quot): number => {
     check(isField(K), 'p6：不是域');
@@ -347,6 +361,22 @@ function checkOtherNumbers(): void {
   const circles = [3, 5, 7, 11, 13].map((p) => quot(p, [0]));
   circles.push(quot(3, [1, 0]), quot(5, [2, 0]), quot(3, [1, 2, 0]));
   check(circles.map(circle).join() === '4,4,8,12,12,8,24,28', 'p6：点数');
+  // p6（4）：高斯日记的曲线 x² + y² + x²y² = 1。除以 4 余 3 时和圆一样多；余 1 的素数用 p = a² + b² 的式子
+  const diary = (K: Quot): number => {
+    const squares = K.all.map((e) => K.mul(e, e));
+    let count = 0;
+    for (const u of squares) for (const v of squares) if (same(K.add(K.add(u, v), K.mul(u, v)), K.one)) count++;
+    return count;
+  };
+  for (const p of [3, 7, 11, 19, 23]) check(diary(quot(p, [0])) === p + 1, `p6：日记的曲线，p = ${p}`);
+  check(diary(quot(3, [1, 2, 0])) === 28, 'p6：日记的曲线，27 个元素');
+  for (const [p, expected] of [[5, 4], [13, 4], [17, 12], [29, 36]] as const) {
+    check(diary(quot(p, [0])) === expected, `p6：日记的曲线，p = ${p}`);
+    const formula: number[] = [];
+    for (let a = -p; a <= p; a++)
+      for (let b = 2; b < p; b += 2) if (a * a + b * b === p && mod(a - 1 - b, 4) === 0) formula.push((a - 1) ** 2 + b * b - 4);
+    check(formula.join() === String(expected), `p6：日记里的式子，p = ${p}`);
+  }
   // p7：花色、大小、章两两配得开；五天分组；再补一套（任何排法，回溯）补不成
   const F4 = quot(2, [1, 1]);
   const code = (e: El): number => (e[0] as number) + 2 * (e[1] as number);
@@ -387,6 +417,7 @@ function checkOtherNumbers(): void {
   const aes = byteMul(0x11b);
   const qr = byteMul(0x11d);
   check(aes(0x57, 0x83) === 0xc1 && qr(0x57, 0x83) === 0x31, 'p8：57·83');
+  for (let a = 0; a < 256; a++) check(aes(1, a) === a && qr(1, a) === a, 'p8：01 乘任何字节，两边都原样不动');
   const orderOf = (mul: (u: number, v: number) => number, a: number): number => {
     let k = 1;
     for (let b = a; b !== 1; b = mul(b, a)) k++;
@@ -401,8 +432,27 @@ function checkOtherNumbers(): void {
   const roots = Array.from({ length: 256 }, (_, r) => r).filter((r) => evalAt(r, 0x11d) === 0);
   check(roots.map((r) => r.toString(16)).join() === '3,5,11,1a,4c,5f,e5,fb', 'p8：八个根');
   const move = (u: number): number => evalAt(3, u);
-  const threes = Array.from({ length: 8 }, (_, k) => move(1 << k).toString(16));
-  check(threes.join() === '1,3,5,f,11,33,55,ff', 'p8：03 的幂');
+  const threes = Array.from({ length: 9 }, (_, k) => evalAt(3, 1 << k).toString(16));
+  check(threes.join() === '1,3,5,f,11,33,55,ff,1a', 'p8：03 的幂');
+  const bytePow = (mul: (u: number, v: number) => number, a: number, k: number): number => {
+    let r = 1;
+    for (let i = 0; i < k; i++) r = mul(r, a);
+    return r;
+  };
+  check(bytePow(aes, 2, 51) === 1 && bytePow(aes, 2, 102) === 1, 'p8：芯片里 02 的 51、102 次方');
+  check(bytePow(qr, 2, 51) === 0x0a && bytePow(qr, 2, 102) === 0x44, 'p8：二维码里 02 的 51、102 次方');
+  for (const mul of [aes, qr]) {
+    const small = new Set<number>();
+    for (let a = 1; a < 256; a++) {
+      const b = bytePow(mul, a, 17);
+      const c = bytePow(mul, b, 5);
+      small.add(b);
+      check(bytePow(mul, b, 16) === b && bytePow(mul, c, 4) === c, 'p8：落在小域里');
+      const inverseB = mul(bytePow(mul, b, 4), bytePow(mul, c, 2));
+      check(mul(b, inverseB) === 1 && mul(a, mul(bytePow(mul, a, 16), inverseB)) === 1, 'p8：由小域的倒数得 1/a');
+    }
+    check(small.size === 15, 'p8：17 次方的值恰有 15 个');
+  }
   check(move(0x57) === 0x43 && move(0x83) === 0xfd && aes(0x43, 0xfd) === 0x23 && move(0x31) === 0x23, 'p8：换过去再乘');
   for (let u = 0; u < 256; u += 7)
     for (let v = 0; v < 256; v += 5) check(move(qr(u, v)) === aes(move(u), move(v)), 'p8：保持乘法');
@@ -411,10 +461,10 @@ function checkOtherNumbers(): void {
 export const verification: Verification = {
   lesson: 'math.abstract-algebra.finite-fields',
   notes: {
-    p1: '从 26、33 起逐个数造域，造不出的有两个不同的素因数。',
+    p1: '从 26、33、32 起逐个数造域，造不出的有两个不同的素因数；再和 64 以内的素数幂表对。',
     p2: '造出 64 个元素的域，逐个元素代进方程；用两个不同的不可约多项式各数一遍。',
     p3: '在 Z_7[x]/(x³ − 2) 里反复相乘，数不同的幂。',
-    p4: 'n ≤ 14 把不可约多项式逐个真走一遍；n ≤ 20 查有没有 2 模 m 的阶恰是 n 的真因数 m。',
+    p4: 'n ≤ 14 把不可约多项式逐个真走一遍；n ≤ 20 查有没有 2 模 m 的阶恰是 n 的真因数 m。11 次的最少步数也用这两种办法各算一遍。',
   },
   compute() {
     checkLesson();
@@ -422,10 +472,10 @@ export const verification: Verification = {
     const [first, second] = [solutions([1, 1, 0, 0, 0, 0]), solutions([1, 0, 0, 1, 0, 0])];
     check(first.join() === second.join(), 'p2：两个多项式数得不一样');
     return {
-      p1: { type: 'tuple', value: [toAdd(26), toAdd(33)] },
+      p1: { type: 'tuple', value: [toAdd(26), toAdd(33), toAdd(32)] },
       p2: { type: 'tuple', value: first },
       p3: { type: 'tuple', value: galois() },
-      p4: { type: 'number', value: fullDegrees().length },
+      p4: { type: 'tuple', value: [fullDegrees().length, shortestWalk(11)] },
     };
   },
 };
