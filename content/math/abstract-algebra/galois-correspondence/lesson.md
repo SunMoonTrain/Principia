@@ -5,10 +5,10 @@ title: |
 goal: |
   会写出伽罗瓦扩张的中间域与伽罗瓦群的子群之间的一一对应，并用正规子群认出哪些中间域仍是伽罗瓦扩张。
 prerequisites: [math.abstract-algebra.galois-extensions, math.abstract-algebra.constructibility, math.abstract-algebra.isomorphism-theorems]
-minutes: 91
+minutes: 97
 summary: |
   伽罗瓦扩张的中间域，和伽罗瓦群的子群一一对应，大小颠倒。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -50,7 +50,9 @@ $e$什么都不动。$\sigma$只把$\sqrt2$变号。$\tau$只把$\sqrt3$变号�
 
 第一问，从域出发。中间域$K$交给不动它的那些:term[自同构]{id="math.abstract-algebra.field-automorphism"}（automorphism），再看它们挪不动什么，回得到$K$吗？
 
-回得到。[$E/K$也是伽罗瓦扩张](lesson:math.abstract-algebra.galois-extensions#thm-galois-intermediate)，[挪不动的就恰好是$K$](lesson:math.abstract-algebra.galois-extensions#thm-galois-equivalent)，一个不多。所以不同的域，不动它们的子群也不同。
+回得到。[$E/K$也是伽罗瓦扩张](lesson:math.abstract-algebra.galois-extensions#thm-galois-intermediate)，[挪不动的就恰好是$K$](lesson:math.abstract-algebra.galois-extensions#thm-galois-equivalent)，一个不多。
+
+白话说，底下从$\Q$换成$K$，自同构照样一个不少。$K$以外的每个数，都有一个不动$K$的自同构挪得动它。所以不同的域，不动它们的子群也不同。
 
 第二问，从子群出发。取$H$的固定域，再问哪些自同构不动这个域，回得到$H$吗？$H$的元素当然都不动它。怕的是还有别的：$H$太小，挪不动的数又太少，结果群里更多的元素也不动它们。
 
@@ -154,7 +156,7 @@ $$
 ::anchor{id="def-galois-correspondence"}
 设$E/F$是:term[伽罗瓦扩张]{id="math.abstract-algebra.galois-extension"}（Galois extension），${G=\Gal(E/F)}$。把$G$的:term[子群]{id="math.abstract-algebra.subgroup"}$H$送到它的:term[固定域]{id="math.abstract-algebra.fixed-field"}$E^H$，把中间域$K$（${F\subseteq K\subseteq E}$）送到$\Gal(E/K)$，这一对映射叫作:term[伽罗瓦对应]{id="math.abstract-algebra.galois-correspondence"}（Galois correspondence）。
 
-读法：群那边问「谁不动」，域那边问「动不了什么」。
+读法：从域到群，问哪些自同构不动它。从群到域，问哪些数它挪不动。
 
 为什么这样定：一个中间域有无穷多个数，抓不住。不动它的:term[自同构]{id="math.abstract-algebra.field-automorphism"}只有有限个，抓得住。
 
@@ -248,7 +250,7 @@ $\Q(\omega)$却怎么也搬不走。$\omega$只能去$\omega$或$\omega^2$，两
 [正规扩张与可分扩张](lesson:math.abstract-algebra.galois-extensions#thm-galois-intermediate)留下过一个问题。$E/F$是伽罗瓦扩张，上半截$E/K$总也是。下半截$K/F$什么时候是？答案就在「搬不搬得走」。
 
 ::anchor{id="thm-normal-intermediate"}
-**定理**　设$E/F$是伽罗瓦扩张，${G=\Gal(E/F)}$，中间域$K$对应子群$H$。则$K/F$是伽罗瓦扩张，当且仅当$H$是$G$的正规子群。这时，把${\sigma\in G}$限制到$K$上，得到:term[同构]{id="math.abstract-algebra.isomorphism"}（isomorphism）${G/H\cong\Gal(K/F)}$。
+**定理**　设$E/F$是伽罗瓦扩张，${G=\Gal(E/F)}$，中间域$K$对应子群$H$。则$K/F$是伽罗瓦扩张，当且仅当$H$是$G$的正规子群。这时，把${\sigma\in G}$限制到$K$上，得到:term[同构]{id="math.abstract-algebra.isomorphism"}（isomorphism）${G/H\cong\Gal(K/F)}$，左边是:term[商群]{id="math.abstract-algebra.quotient-group"}（quotient group）。
 
 :::proof
 **证明**：$H$正规，就是对每个${\sigma\in G}$都有${\sigma H\sigma^{-1}=H}$。不同的子群对应不同的域。所以由[搬动的定理](lesson:math.abstract-algebra.galois-correspondence#thm-conjugate-intermediate)，这等于说对每个$\sigma$都有${\sigma(K)=K}$。下面把它和「$K/F$是伽罗瓦扩张」连起来。
@@ -274,9 +276,11 @@ $$
 全是等号。${|\Gal(K/F)|=[K:F]}$，所以[$K/F$是伽罗瓦扩张](lesson:math.abstract-algebra.galois-extensions#thm-galois-equivalent)。$\rho$的像又是整个$\Gal(K/F)$，所以${G/H\cong\Gal(K/F)}$。
 :::
 
-读法：谁也搬不走的域，在底下的域上才是伽罗瓦扩张。它自己的群，就是大群把$H$看成一团以后剩下的:term[商群]{id="math.abstract-algebra.quotient-group"}（quotient group）。
+读法：谁也搬不走的域，在底下的域上才是伽罗瓦扩张。它自己的群，就是大群把$H$看成一团以后剩下的商群。
 
-「正规子群」和「:term[正规扩张]{id="math.abstract-algebra.normal-extension"}（normal extension）」用同一个词，不是偷懒。同一件事，一个从群这边看，一个从域这边看。
+两种斜杠别看混。$G/H$的斜杠是商群，$K/F$的斜杠是扩张。
+
+「正规子群」和「:term[正规扩张]{id="math.abstract-algebra.normal-extension"}（normal extension）」在这里碰了头。同一件事，一个从群这边看，一个从域这边看。
 
 边界情况：$\{e\}$和整个$G$总是正规的。对应的$E/F$和$F/F$也确实都是伽罗瓦扩张。
 
@@ -295,6 +299,12 @@ $$
 群里一共$p-1$个元素。$p$是费马素数时，这个数是 2 的幂。
 
 个数是 2 的幂，是不是就能一半一半地减下去？这要证。倒过来看顺手一些：从小的子群起，每次翻一倍。
+
+拿${p=17}$动手试一次，数都除以 17 取余数。从$\pm1$起，也就是 1 和 16。在外面找一个数，要它的平方落在里面：${4^2=16}$。拿 4 去乘手里的两个，得到 4 和 13，并进来就有四个。
+
+再找一个，${2^2=4}$。拿 2 去乘手里的四个，又多出 2、15、8、9，成了八个。再找一个，${3^2=9}$。拿 3 去乘这八个，16 个就全了。
+
+三次是同一手。找一个在外面、平方却在里面的数，用它把手里的一块乘一遍，再把两块并起来。这样的数是不是每次都找得到？
 
 ::anchor{id="thm-abelian-doubling"}
 **引理**　设$G$是:term[阿贝尔群]{id="math.abstract-algebra.abelian-group"}（abelian group），元素个数是 2 的幂，$H$是它的子群，${H\ne G}$。则有$G$的子群$H'$，${H\subset H'}$，${|H'|=2|H|}$。
@@ -348,19 +358,19 @@ $\sqrt d$是实数，不是 0，所以${d>0}$。
 
 对照一下必要的那一半。[作得出，就要${p-1}$是 2 的幂](lesson:math.abstract-algebra.constructibility#thm-prime-polygon)，那里只数了:term[次数]{id="math.abstract-algebra.extension-degree"}。次数对了还不够，那一节第 6 题就有次数是 4、却作不出的数。费马素数过得了关，靠的是整个群的元素个数都是 2 的幂，中间的子群一层也不缺。
 
-证明只说这一串域有，没有把平方根写出来。写出来是什么样子，见例 2。
+拿 17 走一遍，每一层是怎样的平方根，见例 2。
 
 ## 几何图像
 
-![左右两张图，各有四层。左图是子群：最上面是 D₄，第二层从左到右是 ⟨r², s⟩、⟨r⟩、⟨r², rs⟩，第三层是 ⟨s⟩、⟨r²s⟩、⟨r²⟩、⟨rs⟩、⟨r³s⟩，最下面是 e。右图是域，同一个位置上：最上面是 Q，第二层是 Q(√2)、Q(i)、Q(i√2)，第三层是 Q(a)、Q(ia)、Q(√2, i)、Q((1+i)a)、Q((1−i)a)，最下面是 E。两边的连线完全一样，第三层左右两头的四个子群和四个域没有加框，其余都加了框](lattices.svg)
+![左右两张图。左图是子群：最上面是 S₃，左侧较高处是「转圈」，中间较低处并排是「不动 a」「不动 aω」「不动 aω²」，最下面是 e。右图是域，同一个位置上：最上面是 Q，左侧较高处是 Q(ω)，较低处并排是 Q(a)、Q(aω)、Q(aω²)，最下面是 E。两边的连线完全一样。从最上面到左侧的线标 2，从左侧到最下面的线标 3；从最上面到右侧三个的线标 3，从右侧三个到最下面的线标 2。最上面、左侧、最下面的加了框，右侧三个没有加框](cubic-lattices.svg)
 
-这是例 1 的结果，${a=\sqrt[4]2}$，${E=\Q(a,i)}$。左边是$D_4$的 10 个:term[子群]{id="math.abstract-algebra.subgroup"}，大的画在上面。右边是 10 个:term[域]{id="math.abstract-algebra.field"}，小的画在上面。同一个位置上的，互相对应。
+这是${x^3-2}$的六行表，${a=\sqrt[3]2}$，${E=\Q(a,\omega)}$。左边是$S_3$的 6 个:term[子群]{id="math.abstract-algebra.subgroup"}，大的画在上面。右边是 6 个:term[域]{id="math.abstract-algebra.field"}，小的画在上面。同一个位置上的，互相对应。
 
-尖括号表示生成的子群，例如$\langle r^2,s\rangle$就是由$r^2$和$s$生成的那一个。
+标着「转圈」的，由$e$和两种转圈组成。线旁的数是倍数：左边是元素个数的几倍，右边是:term[次数]{id="math.abstract-algebra.extension-degree"}的几倍。三条并排的线倍数一样，只标了最外面的一条。从顶上走到底下，不管走哪条路，乘起来都是 6。
 
-每条线都是 2 倍：左边是元素个数的 2 倍，右边是:term[次数]{id="math.abstract-algebra.extension-degree"}的 2 倍。两张图的线一条不差，只是左边越往上越大，右边越往下越大。
+两张图的线一条不差，只是左边越往上越大，右边越往下越大。
 
-加了框的，左边是:term[正规子群]{id="math.abstract-algebra.normal-subgroup"}，右边是$\Q$的:term[伽罗瓦扩张]{id="math.abstract-algebra.galois-extension"}。
+加了框的，左边是:term[正规子群]{id="math.abstract-algebra.normal-subgroup"}，右边是$\Q$的:term[伽罗瓦扩张]{id="math.abstract-algebra.galois-extension"}。没有加框的三个域，就是转一圈会互相搬来搬去的那三个。
 
 ## 例题
 
@@ -383,7 +393,9 @@ $\sqrt d$是实数，不是 0，所以${d>0}$。
 
 4 个元素的，要是里面有阶为 4 的元素，就是$\langle r\rangle$。要是没有，除了$e$的三个元素里至少有两个翻折。两个不同的翻折相乘，是不等于$e$的旋转，阶又不是 4，只能是$r^2$。
 
-所以它由$r^2$和翻折组成，有两个：$\{e,r^2,s,r^2s\}$和$\{e,r^2,rs,r^3s\}$。一共${1+5+3+1=10}$个。
+所以它由$e$、$r^2$和两个翻折组成。里面有$s$，乘上$r^2$，就带上$r^2s$。有$rs$，就带上$r^3s$。四个翻折只能这样配成两对。
+
+于是这样的子群有两个：$\{e,r^2,s,r^2s\}$和$\{e,r^2,rs,r^3s\}$。连上$\langle r\rangle$，4 个元素的有三个。一共${1+5+3+1=10}$个。
 
 **再求:term[固定域]{id="math.abstract-algebra.fixed-field"}。** 找不动的数有个办法：把$a$在$H$下的像加起来。$H$的元素只会让各项换位置，和总不动。拿$\{e,rs\}$来说，$a$的两个像加起来，是${a+ia=(1+i)a}$。
 
@@ -414,6 +426,12 @@ $\sqrt d$是实数，不是 0，所以${d>0}$。
 
 剩下四个不正规。算得${rsr^{-1}=r^2s}$，所以$\{e,s\}$:term[共轭]{id="math.abstract-algebra.conjugate"}以后成了$\{e,r^2s\}$。同样$\{e,rs\}$成了$\{e,r^3s\}$。所以这四个域不是$\Q$的伽罗瓦扩张，另外六个是。
 
+把结果画成两张图，画法和上面三次根的一样：
+
+![左右两张图，各有四层。左图是子群：最上面是 D₄，第二层从左到右是 ⟨r², s⟩、⟨r⟩、⟨r², rs⟩，第三层是 ⟨s⟩、⟨r²s⟩、⟨r²⟩、⟨rs⟩、⟨r³s⟩，最下面是 e。右图是域，同一个位置上：最上面是 Q，第二层是 Q(√2)、Q(i)、Q(i√2)，第三层是 Q(a)、Q(ia)、Q(√2, i)、Q((1+i)a)、Q((1−i)a)，最下面是 E。两边的连线完全一样，第三层左右两头的四个子群和四个域没有加框，其余都加了框](lattices.svg)
+
+尖括号表示生成的子群，例如$\langle r^2,s\rangle$就是由$r^2$和$s$生成的那一个。这回每条线都是 2 倍，所以没有标数。
+
 **这意味着什么**：再挑多少个数也没有第 11 个。开头的${3-7\sqrt2\,i}$落在$\Q(\sqrt2\,i)$里。${\sqrt[4]2+i}$除了$e$谁都挪得动，它生成的就是整个$E$。
 
 [正规扩张与可分扩张](lesson:math.abstract-algebra.galois-extensions)第 5 题里有两件像得出奇的事。一件在域里：${\Q\subset\Q(\sqrt2)\subset\Q(a)}$，一级一级都正规，合起来却不正规。一件在群里：
@@ -428,7 +446,7 @@ $$
 
 ### 例 2　高斯的正十七边形
 
-$\cos\frac{2\pi}{17}$怎样写成平方根？[尺规作图问题](lesson:math.abstract-algebra.constructibility#def-fermat-prime)抄过高斯 1796 年发现的那个式子。现在自己把它找出来。
+$\cos\frac{2\pi}{17}$怎样写成平方根？[尺规作图问题](lesson:math.abstract-algebra.constructibility#def-fermat-prime)抄过高斯写出的那个式子。现在自己把它找出来。
 
 **为什么想到这么做**：上面的证明已经指了路。$\Z_{17}^\times$有 16 个元素，找一串:term[子群]{id="math.abstract-algebra.subgroup"}，16、8、4、2，每减一半就解一个二次方程。每一层都像例 1 那样，把$\zeta$在子群下的像加起来，和就在:term[固定域]{id="math.abstract-algebra.fixed-field"}里。
 
@@ -455,7 +473,9 @@ $$
 
 乘起来有 64 项，每项是某个$\zeta^n$。没有一项是 1：两个指数要是互为相反数，它们就在同一组里，因为$-1$在 8 个元素的子群里。
 
-$\sigma_3$把$A$、$B$对调，所以 64 项整个不变，只是换了位置。反复用它，每个根又能一步步送到别的根。所以 16 个根出现得一样多，各 4 次，${AB=-4}$。
+16 个根各出现几次，不必真的去乘。$\sigma_3$把$A$、$B$对调，所以 64 项整个不变，只是换了位置。它又把每个$\zeta$换成$\zeta^3$，所以这两样的个数相同。
+
+再用一次，$\zeta^9$也是这么多。照上面那一圈走下去，16 个根出现得一样多，各${64\div16=4}$次，${AB=-4}$。
 
 所以$A$、$B$是${x^2+x-4=0}$的两个根。按一下计算器，正的是$A$：
 
@@ -469,9 +489,18 @@ $$
 u=\zeta+\zeta^{13}+\zeta^{16}+\zeta^4,\qquad w=\zeta^3+\zeta^5+\zeta^{14}+\zeta^{12}.
 $$
 
-$A$的另一半是${v=\zeta^9+\zeta^{15}+\zeta^8+\zeta^2}$。${u+v=A}$。$uv$有 16 项，写出来，正好 16 个根各出现一次，所以${uv=-1}$。于是$u$、$v$是${x^2-Ax-1=0}$的根。
+$A$的另一半是${v=\zeta^9+\zeta^{15}+\zeta^8+\zeta^2}$。${u+v=A}$。$uv$有 16 项。拿$u$的指数 1、13、16、4 依次去加$v$的 9、15、8、2，除以 17 取余数，得到
 
-用$\sigma_3$作用一次，$u$变成$w$。同时$A$变成$B$，方程的系数跟着换。所以${x^2-Bx-1=0}$有一个根是$w$。$u$、$w$都是正的，取正根：
+$$
+\begin{aligned}
+&10,\ 16,\ 9,\ 3;\qquad 5,\ 11,\ 4,\ 15;\\
+&8,\ 14,\ 7,\ 1;\qquad 13,\ 2,\ 12,\ 6.
+\end{aligned}
+$$
+
+正好 16 个根各出现一次，所以${uv=-1}$。于是$u$、$v$是${x^2-Ax-1=0}$的根。
+
+用$\sigma_3$作用一次，$u$变成$w$。同时$A$变成$B$，方程的系数跟着换。所以${x^2-Bx-1=0}$有一个根是$w$。把四个余弦加一加，$u$、$w$都是正的，所以都取正根：
 
 $$
 u=\frac{A+\sqrt{A^2+4}}2\approx2.0495,\qquad w=\frac{B+\sqrt{B^2+4}}2\approx0.3442.
@@ -495,13 +524,34 @@ $$
 4u=-1+\sqrt{17}+\sqrt{34-2\sqrt{17}},\qquad 4w=-1-\sqrt{17}+\sqrt{34+2\sqrt{17}}.
 $$
 
-上一个式子乘以 8，左边是$16\cos\frac{2\pi}{17}$，右边是${4u+\sqrt{16u^2-64w}}$。$4u$就是高斯式子的第一行。
+把第三层$2\cos\frac{2\pi}{17}$的式子乘以 8：
 
-后一项把$u$、$w$代进去展开，要用一次${(1+\sqrt{17})\sqrt{34-2\sqrt{17}}=4\sqrt{34+2\sqrt{17}}}$，两边平方就验得出。化出来正是第二行。
+$$
+16\cos\frac{2\pi}{17}=4u+4\sqrt{u^2-4w}=4u+\sqrt{16u^2-64w}.
+$$
+
+$4u$就是高斯式子的第一行。
+
+再看后一项。记${P=\sqrt{34-2\sqrt{17}}}$，${Q=\sqrt{34+2\sqrt{17}}}$，代进去展开：
+
+$$
+\begin{aligned}
+16u^2&=52-4\sqrt{17}+2(\sqrt{17}-1)P,\\
+64w&=-16-16\sqrt{17}+16Q.
+\end{aligned}
+$$
+
+两边平方验得出，${(1+\sqrt{17})P=4Q}$。所以${(\sqrt{17}-1)P=4Q-2P}$。代进第一式，再相减：
+
+$$
+16u^2-64w=4\bigl(17+3\sqrt{17}-P-2Q\bigr).
+$$
+
+开平方，得到$2\sqrt{17+3\sqrt{17}-P-2Q}$，正是第二行。
 
 **这意味着什么**：那一长串根号不是撞出来的。最里面的$\sqrt{17}$是第一层，往外两个根号是第二层，最外面的是第三层。子群减半三次，根号就套三层。
 
-难的一步在排次序。照 1、2、3 的次序看，16 个根只是一圈点。照 3 的幂排，一串子群才露了出来。
+难的一步在排次序。照 3 的幂排成一圈，那一串子群就是隔一个、隔三个、隔七个地取。
 
 ## 常见误区
 

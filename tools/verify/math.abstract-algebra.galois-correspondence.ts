@@ -2,10 +2,10 @@
 // 只按题意计算，不读标准答案；比对在 lib.ts 的 runVerification 里做。
 // 单独运行：npx tsx tools/verify/math.abstract-algebra.galois-correspondence.ts
 //
-// p1 不用「循环群」和「子群个数是正因数个数」：在 Z_p^× 里从单个元素的闭包出发，反复取两个子群的并的闭包，直到不再多出来。
+// p1 次数：直接数 cos(2π/257) 有几个不同的像；再在子群里从 {±1} 起一次翻一倍，数翻几次到顶，翻的倍数乘起来要和它一样。域的个数不用「循环群」和「子群个数是正因数个数」：在 Z_p^× 里从单个元素的闭包出发，反复取两个子群的并的闭包，直到不再多出来。
 // p2 群里的 8 个自同构写成三个正负号，256 个子集逐个查是不是子群；另外从域这一边直接列出 16 个域核一遍。
-// p3 三条假的直接在具体的域里找反例，不用基本定理；两条真的在一批有限群上查，群里取遍每个平方是恒等的元素当复共轭。
-// p4 在 Z[x]/(x¹⁹ − 1) 里用整数准确乘开，再用浮点数代进去核。
+// p3 两条假的直接在具体的域里找反例，不用基本定理；三条真的在一批有限群上查，群里取遍每个平方是恒等的元素当复共轭。
+// p4 在 Z[x]/(x¹⁹ − 1) 里用整数准确乘开；（1）的整数另外在 −200 到 200 里逐个试计算器的游戏，再用浮点数代进方程核。
 //
 // 另外核讲解、例题（checkLesson）和各题解答、难题、思考题（checkOtherNumbers）里的数，不对时直接抛错。
 
@@ -112,6 +112,31 @@ function permutationGroup(name: string, gens: number[][]): Group {
 
 const fieldCount = (p: number): number => subgroups(units(p)).length;
 
+function cosineDegree(p: number): number {
+  // cos(2π/p) 的像是 cos(2πb/p)，不同的像有几个，次数就是几
+  const images = new Set(Array.from({ length: p - 1 }, (_, i) => Math.cos((2 * Math.PI * (i + 1)) / p).toFixed(9)));
+  let layers = 0;
+  for (let d = images.size; d > 1; d /= 2) {
+    check(d % 2 === 0, 'p1：次数是 2 的幂');
+    layers++;
+  }
+  // 群这一边：从 {±1} 起，每次找一个恰好 2 倍大、含住它的子群。units 的编号 i 就是数 i + 1
+  const all = subgroups(units(p));
+  let H = [0, p - 2];
+  let steps = 0;
+  for (;;) {
+    const next = all.find((K) => K.length === 2 * H.length && H.every((h) => K.includes(h)));
+    if (!next) break;
+    H = next;
+    steps++;
+  }
+  check(H.length === p - 1 && steps === layers, 'p1：两边的层数一样');
+  check(2 ** steps === images.size, 'p1：翻的倍数就是次数');
+  // 解答里的「正好七层」
+  if (p === 257) check(layers === 7, 'p1：七层');
+  return images.size;
+}
+
 // ---------------------------------------------------------------------------
 // p2
 // ---------------------------------------------------------------------------
@@ -141,8 +166,8 @@ function threeRoots(): number {
 // p3
 // ---------------------------------------------------------------------------
 
-/** 选项 D、E 只说到群的个数、可不可交换、复共轭：群里每个平方是恒等的元素都当一次复共轭来查。 */
-function trueForEveryGroup(): { odd: boolean; abelian: boolean } {
+/** 选项 B、C、D 只说到群的个数、可不可交换、复共轭：群里每个平方是恒等的元素都当一次复共轭来查。 */
+function trueForEveryGroup(): { four: boolean; odd: boolean; abelian: boolean } {
   const groups: Group[] = [
     ...Array.from({ length: 38 }, (_, i) => units(i + 3)),
     permutationGroup('Z₃', [[1, 2, 0]]),
@@ -153,23 +178,25 @@ function trueForEveryGroup(): { odd: boolean; abelian: boolean } {
     permutationGroup('A₄', [[1, 2, 0, 3], [1, 0, 3, 2]]),
     permutationGroup('S₄', [[1, 2, 3, 0], [1, 0, 2, 3]]),
   ];
+  let four = true;
   let odd = true;
   let abelian = true;
   for (const G of groups)
     for (let c = 0; c < G.size; c++) {
       if (G.mul(c, c) !== 0) continue;
+      if (G.size === 4 && !isNormal(G, closure(G, [c]))) four = false;
       if (G.size % 2 === 1 && c !== 0) odd = false;
       if (isAbelian(G) && !isNormal(G, closure(G, [c]))) abelian = false;
     }
-  return { odd, abelian };
+  return { four, odd, abelian };
 }
 
 function realSubfield(): number[] {
-  // A：x³ − 2 的分裂域。K 装得下实根 ∛2，装不下另外两个根，因为它们不是实数
+  // 解答里的话：x³ − 2 的分裂域，K 装得下实根 ∛2，装不下另外两个根，因为它们不是实数
   const cbrt2 = 2 ** (1 / 3);
   const others = [1, 2].map((k) => cbrt2 * Math.sin((2 * Math.PI * k) / 3));
-  const a = others.every((im) => near(im, 0));
-  // B：Q(e^{2πi/5})。2 次的数 x 满足 [Q(x) : Q] = 2，也就是在 4 个自同构下只有两个不同的像。
+  check(others.every((im) => !near(im, 0)), 'p3：6 次时 K 不是伽罗瓦扩张');
+  // A：Q(e^{2πi/5})。2 次的数 x 满足 [Q(x) : Q] = 2，也就是在 4 个自同构下只有两个不同的像。
   // 用基 ζ, ζ², ζ³, ζ⁴ 写系数，自同构只是把系数换位，所以逐个小整数系数查：像恰好两个的，都是实数
   let imaginaryQuadratic = false;
   const range = [-2, -1, 0, 1, 2];
@@ -178,14 +205,14 @@ function realSubfield(): number[] {
     const images = new Set([1, 2, 3, 4].map((k) => [1, 2, 3, 4].map((j) => v[(j * k) % 5]).join()));
     if (images.size === 2 && !(c1 === c4 && c2 === c3)) imaginaryQuadratic = true;
   }
-  // C：L = Q(ω∛2)，基是 1, ω∛2, ω²∛4。虚部 (√3/2)(b∛2 − c∛4) 是 0 时 b = c∛2，有理数里只有 b = c = 0，
+  // E：L = Q(ω∛2)，基是 1, ω∛2, ω²∛4。虚部 (√3/2)(b∛2 − c∛4) 是 0 时 b = c∛2，有理数里只有 b = c = 0，
   // 所以 L₀ = Q，[L : L₀] = 3。在小的有理系数里查一遍
   let onlyRational = true;
   for (let b = -30; b <= 30; b++) for (let c = -30; c <= 30; c++)
     if ((b !== 0 || c !== 0) && near(b * cbrt2 - c * cbrt2 ** 2, 0)) onlyRational = false;
   const degreeOverReal = onlyRational ? 3 : 2;
-  const { odd, abelian } = trueForEveryGroup();
-  return [a, imaginaryQuadratic, degreeOverReal === 2, odd, abelian].flatMap((ok, i) => (ok ? [i + 1] : []));
+  const { four, odd, abelian } = trueForEveryGroup();
+  return [imaginaryQuadratic, four, odd, abelian, degreeOverReal === 2].flatMap((ok, i) => (ok ? [i + 1] : []));
 }
 
 // ---------------------------------------------------------------------------
@@ -225,7 +252,18 @@ function gaussCubic(): number[] {
     const x = v.reduce((sum, k, e) => sum + k * Math.cos((2 * Math.PI * e) / n), 0);
     check(near(x ** 3 + a * x * x + b * x + c, 0), 'p4：浮点数代入');
   }
-  return cubic;
+  // r 含 ζ，s 含 ζ²，t 含 ζ⁴：r² + s、s² + t、t² + r 是同一个整数
+  const sums = [add(mul(r, r), s), add(mul(s, s), t), add(mul(t, t), r)].map(toInteger);
+  check(sums.every((k) => k === sums[0]), 'p4：三条等式');
+  // 计算器的游戏：从 2.5070186441 起，平方，用整数 k 减去它，做三次。回得来的 k 只有一个
+  const start = 2.5070186441;
+  const back = Array.from({ length: 401 }, (_, i) => i - 200).filter((k) => {
+    let x = start;
+    for (let j = 0; j < 3; j++) x = k - x * x;
+    return near(x, start, 1e-6);
+  });
+  check(back.join() === String(sums[0]), 'p4：计算器的游戏');
+  return [sums[0] as number, ...cubic];
 }
 
 // ---------------------------------------------------------------------------
@@ -302,12 +340,20 @@ function checkLesson(): void {
   const [A, B, u, w, v, big] = [period(0, 2), period(1, 2), period(0, 4), period(1, 4), period(2, 4), period(0, 8)] as [number, number, number, number, number, number];
   const s17 = Math.sqrt(17);
   check(near(A + B, -1) && near(A * B, -4) && near(A, (s17 - 1) / 2), '例 2：第一层');
+  check([1, 13, 16, 4].flatMap((x) => [9, 15, 8, 2].map((y) => (x + y) % 17)).join() === '10,16,9,3,5,11,4,15,8,14,7,1,13,2,12,6', '例 2：uv 的 16 个指数');
+  let block = [1, 16];
+  for (const [y, size] of [[4, 4], [2, 8], [3, 16]] as [number, number][]) {
+    check(!block.includes(y) && block.includes((y * y) % 17), '翻倍：在外面，平方在里面');
+    block = [...block, ...block.map((x) => (x * y) % 17)];
+    check(new Set(block).size === size, '翻倍：17');
+  }
   check(near(u + v, A) && near(u * v, -1) && near(u, (A + Math.sqrt(A * A + 4)) / 2) && near(w, (B + Math.sqrt(B * B + 4)) / 2), '例 2：第二层');
   check(u.toFixed(4) === '2.0495' && w.toFixed(4) === '0.3442' && big.toFixed(4) === '1.8649', '例 2：近似值');
   check(near(big * period(4, 8), w) && near(big, (u + Math.sqrt(u * u - 4 * w)) / 2), '例 2：第三层');
   const p = Math.sqrt(34 - 2 * s17);
   const q = Math.sqrt(34 + 2 * s17);
   check(near(4 * u, -1 + s17 + p) && near(4 * w, -1 - s17 + q) && near((1 + s17) * p, 4 * q), '例 2：4u、4w');
+  check(near(16 * u * u, 52 - 4 * s17 + 2 * (s17 - 1) * p) && near(64 * w, -16 - 16 * s17 + 16 * q), '例 2：16u²、64w');
   check(near(16 * u * u - 64 * w, 4 * (17 + 3 * s17 - p - 2 * q)), '例 2：第二行');
   check(near(8 * big, 4 * u + 2 * Math.sqrt(17 + 3 * s17 - p - 2 * q)), '例 2：高斯的式子');
 }
@@ -317,11 +363,12 @@ function checkLesson(): void {
 // ---------------------------------------------------------------------------
 
 function checkOtherNumbers(): void {
-  // p4 提示：QR = 3P + Q + 2R；三个根
+  // p4 提示：第一组的 1 加第一组，落在三组里 2、1、2 个；三个根；平方和 13、立方和 2；误差 56 倍
   const groups = [[1, 8, 7, 18, 11, 12], [2, 16, 14, 17, 3, 5], [4, 13, 9, 15, 6, 10]] as [number[], number[], number[]];
   const [P, Q, R] = groups.map((g) => g.reduce((sum, e) => sum + Math.cos((2 * Math.PI * e) / 19), 0)) as [number, number, number];
-  check(near(Q * R, 3 * P + Q + 2 * R) && near(P * Q * R, 7), 'p4：QR');
-  check([P, Q, R].map((x) => x.toFixed(3)).sort().join() === '-1.222,-2.285,2.507', 'p4：三个根');
+  check(groups[0].map((e) => (1 + e) % 19).join() === '2,9,8,0,12,13' && near(P * P, 6 + 2 * P + Q + 2 * R), 'p4：P²');
+  check(near(P * P + Q * Q + R * R, 13) && near(P ** 3 + Q ** 3 + R ** 3, 2) && near(Math.abs(8 * P * Q * R), 56), 'p4：平方和、立方和');
+  check([P, Q, R].map((x) => x.toFixed(3)).join() === '-1.222,2.507,-2.285' && Q.toFixed(10) === '2.5070186441', 'p4：三个根');
 
   // p5：g = x⁴ − 4x + 1 的四个根，六个和，三个平方
   let z: C[] = [0, 1, 2, 3].map((k) => cPow([0.4, 0.9], k));
@@ -377,22 +424,53 @@ function checkOtherNumbers(): void {
   check(cNear(cMul(cAdd([1, 0], zeta), S), [-1, 0]) && near(S[0], -0.5) && S[1].toFixed(4) === '0.0935', 'p8：S');
   const images = Array.from({ length: 16 }, (_, b) => [1, 3, 5, 7, 9, 11, 13, 15].map((k) => turn(k * (b + 1), 17)).reduce(cAdd));
   check(distinct(images).length === 16, 'p8：S 是 16 次的');
-  check(Math.log2(65536 / 2) === 15 && Math.log2(256 / 2) === 7, 'p8、p1：层数');
+  // 第（3）（4）问：每层的方程个数、每层从头算一个要归组的得数。定住一个指数，去加另一半的每个指数
+  const layers = (p: number): { count: number; equations: number; sums: number } => {
+    const m = p - 1;
+    const ring = [1];
+    while (ring.length < m) ring.push(((ring[ring.length - 1] as number) * 3) % p);
+    check(new Set(ring).size === m, 'p8：3 的幂走遍');
+    const place = new Map(ring.map((e, i) => [e, i]));
+    const period = (start: number, step: number): number =>
+      ring.reduce((sum, e, i) => (i % step === start ? sum + Math.cos((2 * Math.PI * e) / p) : sum), 0);
+    let [count, equations, sums] = [0, 0, 0];
+    for (let parents = 1; m / parents > 2; parents *= 2) {
+      const step = 2 * parents;
+      const tally = new Map<number, number>();
+      const half = ring.filter((_, i) => i % step === parents);
+      for (const e of half) {
+        const at = place.get((1 + e) % p);
+        if (at === undefined) throw new Error('p8：乘积里出现了 1');
+        tally.set(at % step, (tally.get(at % step) ?? 0) + 1);
+      }
+      check([...tally].every(([k, n]) => tally.get((k + parents) % step) === n), 'p8：归组以后是上一层周期的组合');
+      if (p === 257) {
+        const product = [...tally].reduce((sum, [k, n]) => sum + n * period(k, step), 0);
+        check(near(period(0, step) * period(parents, step), product, 1e-7), 'p8：归组的结果');
+      }
+      count++;
+      equations += parents;
+      sums += half.length;
+    }
+    return { count, equations, sums };
+  };
+  check(Object.values(layers(257)).join() === '7,127,254', 'p8：257');
+  check(Object.values(layers(65537)).join() === '15,32767,65534' && Math.round(32767 / 3650) === 9, 'p8：65537');
 }
 
 export const verification: Verification = {
   lesson: 'math.abstract-algebra.galois-correspondence',
   notes: {
-    p1: '在 Z₂₅₇^×、Z₆₁^× 里取闭包，直接数子群，不用循环群的定理。',
+    p1: '数 cos(2π/257) 有几个像，再从 {±1} 起在子群里一次翻一倍，两边对上；域的个数在 Z₂₅₇^×、Z₆₁^× 里取闭包，直接数子群，不用循环群的定理。',
     p2: '256 个子集逐个查；再从域这一边由 √d 列一遍，都是同一个数。',
-    p3: 'A、B、C 的反例是 x³ − 2 的分裂域、Q(e^{2πi/5})、Q(ω∛2)，直接在域里算；D、E 在 45 个有限群上取遍可能的复共轭。',
-    p4: '在 Z[x]/(x¹⁹ − 1) 里用整数准确乘开。',
+    p3: 'A、E 的反例是 Q(e^{2πi/5})、Q(ω∛2)，直接在域里算；B、C、D 在 45 个有限群上取遍可能的复共轭。',
+    p4: '在 Z[x]/(x¹⁹ − 1) 里用整数准确乘开；减去的整数再从 −200 到 200 逐个试一遍。',
   },
   compute() {
     checkLesson();
     checkOtherNumbers();
     return {
-      p1: { type: 'tuple', value: [fieldCount(257), fieldCount(61)] },
+      p1: { type: 'tuple', value: [cosineDegree(257), fieldCount(257), fieldCount(61)] },
       p2: { type: 'number', value: threeRoots() },
       p3: { type: 'choice', value: realSubfield() },
       p4: { type: 'tuple', value: gaussCubic() },
