@@ -221,3 +221,39 @@ glossary:
       $\lambda=\sqrt{\frac m{\mu_0n_{\mathrm s}e^2}}$。照伦敦方程，平行于表面的恒定磁场钻进厚的超导体，每深入$\lambda$变为$\frac1e$。
     definedIn: physics.condensed-matter.meissner-effect
     anchor: thm-penetration
+  - id: physics.condensed-matter.frustration
+    zh: |
+      阻挫
+    en: |
+      frustration
+    brief: |
+      自旋之间的键围成一圈，想拧反的有奇数根，怎样排都至少有一根不满意。这里自旋只取两个相反的方向，没有外场。
+    definedIn: physics.condensed-matter.spin-glasses
+    anchor: def-frustration
+  - id: physics.condensed-matter.overlap
+    zh: |
+      重合度
+    en: |
+      overlap
+    brief: |
+      同样$N$个自旋的两种排法$s$、$t$有多像，$q=\frac1N\sum_is_it_i$，自旋取$\pm1$。1 是一模一样，$-1$是处处相反。
+    definedIn: physics.condensed-matter.spin-glasses
+    anchor: def-overlap
+  - id: physics.condensed-matter.spin-glass
+    zh: |
+      自旋玻璃
+    en: |
+      spin glass
+    brief: |
+      键的正负杂乱而固定的磁性系统，冷到某个温度以下，没有外场时自旋各自停在固定的方向，却没有整齐的次序，平均自旋是 0。
+    definedIn: physics.condensed-matter.spin-glasses
+    anchor: def-spin-glass
+  - id: physics.condensed-matter.hopfield-network
+    zh: |
+      霍普菲尔德网络
+    en: |
+      Hopfield network
+    brief: |
+      把要存的图按$J_{ij}=\frac1N\sum_\mu\xi_i^\mu\xi_j^\mu$写进键里，再一格一格地听别的格子拉它，由残缺的图认回原图。
+    definedIn: physics.condensed-matter.spin-glasses
+    anchor: def-hopfield-network
