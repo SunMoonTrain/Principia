@@ -2,8 +2,8 @@
 // 只按题意计算，不读标准答案；比对在 lib.ts 的 runVerification 里做。
 // 单独运行：npx tsx tools/verify/math.abstract-algebra.field-extensions.ts
 //
-// p1 在 1、√2、√3、√5、√6、√10、√15、√30 上写坐标，三个根号反复相乘，求张成的空间在 Q 上的秩；
-//    另数一个生成元 √24 + 2√40 + 3√60 在 √2、√3、√5 各自变号之下取几个不同的值。
+// p1 两组根号各算一遍：在 1、√2、√3、√5、√6、√10、√15、√30 上写坐标，三个根号反复相乘，求张成的空间在 Q 上的秩；
+//    另数一个生成元（三个根号乘以 1、2、3 再相加）在 √2、√3、√5 各自变号之下取几个不同的值。
 // p2 在 Q[t]/(t³ − 3) 里代 t，比 1、t、t² 前的系数；另用 (x³ − 3)(x − c) 的展开，由 x³ 前的 −7 定出 c。
 // p3 整数 a、b、c 从 −60 到 60 逐个试近似值，合格的再在 Q[s]/(s³ − 28) 里准确地平方一遍，只许剩一组。
 // p4 n 是角的阶（θ = 360°·k/n）。第一种算法：看 k ≡ ±1 (mod n)、与 4n 互质的自同构动不动 sinθ。
@@ -104,21 +104,29 @@ function algebraRank(generators: Vec[], mul: (x: Vec, y: Vec) => Vec, one: Vec):
 // p1
 // ---------------------------------------------------------------------------
 
-function threeRootsDegree(): number {
+/** 三个根号写成 [位, 系数]：位 0、1、2 依次是 √2、√3、√5，例如 √24 = 2√6 是 [0b011, 2]。 */
+function threeRootsDegree(squares: number[], roots: [number, number][]): number {
   const mul = rootMul([2, 3, 5]);
   const unit = (k: number, c: number): Vec => Array.from({ length: 8 }, (_, i) => q(i === k ? c : 0));
-  // √24 = 2√6，√40 = 2√10，√60 = 2√15；位 0、1、2 依次是 √2、√3、√5
-  const gens = [unit(0b011, 2), unit(0b101, 2), unit(0b110, 2)];
-  [24, 40, 60].forEach((n, i) => check(sameVec(mul(gens[i] as Vec, gens[i] as Vec), unit(0, n)), `p1：√${n}`));
+  const gens = roots.map(([k, c]) => unit(k, c));
+  squares.forEach((n, i) => check(sameVec(mul(gens[i] as Vec, gens[i] as Vec), unit(0, n)), `p1：√${n}`));
   const byRank = algebraRank(gens, mul, unit(0, 1));
   const values = new Set<string>();
-  for (const a of [1, -1])
-    for (const b of [1, -1])
-      for (const c of [1, -1])
-        values.add((a * b * Math.sqrt(24) + 2 * a * c * Math.sqrt(40) + 3 * b * c * Math.sqrt(60)).toFixed(8));
+  for (const flip of [0, 1, 2, 3, 4, 5, 6, 7]) {
+    // flip 的二进制位说明 √2、√3、√5 哪几个变号
+    const sign = (k: number): number => ([1, 2, 4].filter((bit) => k & flip & bit).length % 2 ? -1 : 1);
+    values.add(
+      squares.reduce((s, n, i) => s + (i + 1) * sign((roots[i] as [number, number])[0]) * Math.sqrt(n), 0).toFixed(8),
+    );
+  }
   check(values.size === byRank, 'p1：两种算法不一致');
   return byRank;
 }
+
+const beforeAndAfter = (): number[] => [
+  threeRootsDegree([24, 40, 60], [[0b011, 2], [0b101, 2], [0b110, 2]]),
+  threeRootsDegree([2, 3, 5], [[0b001, 1], [0b010, 1], [0b100, 1]]),
+];
 
 // ---------------------------------------------------------------------------
 // p2
@@ -235,8 +243,9 @@ function checkLesson(): void {
   check(sameVec(power(49), s.map((x) => mulQ(x, q(16)))), '例 1：s⁴⁹ = 16s');
   check(algebraRank([power(4)], semitone, one) === 3 && algebraRank([power(7)], semitone, one) === 12, '例 1：次数');
 
-  // 例 2
+  // 「分母总能去掉」的开头：(1 + t)(1 − t + t²) = 3；例 2
   const cube2 = pureMul(3, 2);
+  check(sameVec(cube2(ints(1, 1, 0), ints(1, -1, 1)), ints(3, 0, 0)), '(1 + t)(1 − t + t²) = 3');
   const beta = ints(1, 1, 1);
   const beta2 = cube2(beta, beta);
   const beta3 = cube2(beta2, beta);
@@ -280,6 +289,10 @@ function checkOtherNumbers(): void {
   const square = [0, 3, 5, 6].reduce<Vec>((v, k) => addVec(v, unit(k), q(k === 0 ? 10 : 2)), unit(0).map(() => q(0)));
   check(sameVec(mul(answer, answer), square), 'p1：平方');
   check(algebraRank([answer], mul, unit(0)) === 8, 'p1：答案的次数');
+
+  // p4 选项 B：y = 2 sin 36° 是 y⁴ − 5y² + 5 的根，(2y² − 5)² = 5
+  const y36 = 2 * Math.sin(Math.PI / 5);
+  check(near(y36 ** 4 - 5 * y36 ** 2 + 5, 0) && near(y36 ** 2, (5 - Math.sqrt(5)) / 2), 'p4：2 sin 36°');
 
   // p5（3）：截到第 5^N 位，误差在 q⁻⁵ 和 2q⁻⁵ 之间：下一个 1 在第 5^{N+1} = 5·5^N 位
   for (let N = 0; N < 8; N++) check(5 ** (N + 1) === 5 * 5 ** N, 'p5：位数');
@@ -329,6 +342,11 @@ function checkOtherNumbers(): void {
   const B = Math.sqrt(11 + 2 * r29) + Math.sqrt(16 - 2 * r29 + 2 * Math.sqrt(55 - 10 * r29));
   const f = (x: number): number => x ** 4 - 54 * x * x - 40 * x + 269;
   check(near(A, 7.381175940895, 1e-11) && near(B, A, 1e-11) && near(f(A), 0, 1e-8), 'p7：A、B');
+  // p7（2）：p = 11 + 2√29、m = 11 − 2√29，在 a + b√29 里准确地算 p + m、pm、5m；拆开的两步用小数看
+  check(11 * 11 - 4 * 29 === 5 && 5 * 11 === 55 && 5 * 2 === 10 && 5 + 11 === 16, 'p7：pm = 5');
+  const [rp, rm] = [Math.sqrt(11 + 2 * r29), Math.sqrt(11 - 2 * r29)];
+  check(near((r5 + rm) ** 2, 16 - 2 * r29 + 2 * Math.sqrt(55 - 10 * r29)) && near(rp + r5 + rm, B), 'p7：拆开');
+  check(near((rp + rm) ** 2, 22 + 2 * r5), 'p7：头尾之和');
   const roots = [r5, -r5].flatMap((r) => [r - Math.sqrt(22 + 2 * r), r + Math.sqrt(22 + 2 * r)]).sort((x, y) => x - y);
   check(roots.every((r) => near(f(r), 0, 1e-8)) && roots.map((r) => r.toFixed(2)).join() === '-6.42,-2.91,1.95,7.38', 'p7：根');
   const sum = (xs: number[]): bigint => xs.reduce((acc, x) => acc + scaledRoot(BigInt(1_000_000 + x), 45), 0n);
@@ -350,7 +368,7 @@ function checkOtherNumbers(): void {
 export const verification: Verification = {
   lesson: 'math.abstract-algebra.field-extensions',
   notes: {
-    p1: '三个根号写成 1、√2、√3、√5 等八个数的坐标，反复相乘求秩；另数生成元变号后的不同值。',
+    p1: '开方前、开方后各算一遍：三个根号写成 1、√2、√3、√5 等八个数的坐标，反复相乘求秩；另数生成元变号后的不同值。',
     p2: '在 Q[t]/(t³ − 3) 里代入比系数；另展开 (x³ − 3)(x − 7)。',
     p3: '逐个试 −60 到 60 的整数，再在 Q[s]/(s³ − 28) 里准确平方。',
     p4: '看固定 cosθ 的自同构动不动 sinθ；另找 m 使 cos(mθ) = sinθ，找不到的比次数。',
@@ -359,7 +377,7 @@ export const verification: Verification = {
     checkLesson();
     checkOtherNumbers();
     return {
-      p1: { type: 'number', value: threeRootsDegree() },
+      p1: { type: 'tuple', value: beforeAndAfter() },
       p2: { type: 'tuple', value: inkedCoefficients() },
       p3: { type: 'tuple', value: ramanujan() },
       p4: { type: 'choice', value: sineAngles() },

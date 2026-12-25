@@ -5,15 +5,15 @@ title: |
 goal: |
   会求代数元的极小多项式和扩张的次数，用次数的乘法公式计算，并证明代数数的和、差、积、商仍是代数数。
 prerequisites: [math.abstract-algebra.irreducibility, math.linear-algebra.vector-spaces, math.complex-analysis.complex-roots]
-minutes: 97
+minutes: 101
 summary: |
   有限扩张${F\subseteq K\subseteq E}$里，${[E:F]=[E:K][K:F]}$，元素都是代数元。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
 
-$\sqrt2+\sqrt3$约是 3.1463，离$\pi$只差 0.0047。哲学家波普尔（Karl Popper）猜，柏拉图也许知道这件事，说不定还拿它当圆周率。他自己也说，没有直接的证据。
+$\sqrt2+\sqrt3$约是 3.1463，离$\pi$只差 0.0047。哲学家波普尔（Karl Popper）猜，柏拉图也许知道这件事，却定不下来：两个数究竟相等，还是只差一点？波普尔自己也说，没有直接的证据。
 
 把这个数记作$\theta$。只给你$\theta$和全体有理数，只许加减乘除。能不能把$\sqrt2$单独算出来？两个数已经加在一起了，看着分不开。
 
@@ -87,18 +87,37 @@ $\Q(\sqrt2)$和$\Q(\sqrt2,\sqrt3)$都有无穷多个元素，数个数分不出�
 这就是[维数](lesson:math.linear-algebra.vector-spaces)（dimension）。那里已经把复数全体看成实数上的二维向量空间（vector space）。现在让系数取自任何一个:term[域]{id="math.abstract-algebra.field"}。
 
 ::anchor{id="def-vector-space-over-field"}
-设$F$是域。把[向量空间的定义](lesson:math.linear-algebra.vector-spaces#def-vector-space)里的「实数」都换成「$F$的元素」，别的一字不改，满足它的$V$叫作$F$上的向量空间。线性组合（linear combination）、生成（span）、线性无关（linearly independent）、基（basis）的定义也照样换，系数都取自$F$。
+设$F$是域。把[向量空间的定义](lesson:math.linear-algebra.vector-spaces#def-vector-space)里的「实数」都换成「$F$的元素」，别的一字不改，满足它的$V$叫作$F$上的向量空间。线性组合（linear combination）、生成（span）、线性无关（linearly independent）、基（basis）、子空间（subspace）的定义也照样换，系数都取自$F$。
 
 读法：里面的东西能相加，能乘以$F$的元素，运算律和从前一样。
 
 为什么这样换：若$E/F$是:term[域扩张]{id="math.abstract-algebra.field-extension"}，$E$的元素能相加，也能乘以$F$的元素。八条运算律都是域里本来就有的。所以$E$是$F$上的向量空间，$E$自己的那一大半乘法先放着不用。
 
-换了系数，从前的定理还能用吗？它们的证明只对实数、复数说过话。这里要用的有三件，都重新走一遍，会发现只用到加减乘除。
+换了系数，从前的定理还能用吗？它们的证明只对实数、复数说过话。可是翻开来看，这里要用的那几条，证明只用到加减乘除，照搬就行。
+
+所以由有限个向量生成的空间，还是有一组基，任何两组基里的向量一样多。这个个数就是它在$F$上的维数。照搬的证明写在[后面](lesson:math.abstract-algebra.field-extensions#thm-dimension-over-field)，先拿维数来用。
+
+### 扩张的次数
+
+::anchor{id="def-extension-degree"}
+设$E/F$是:term[域扩张]{id="math.abstract-algebra.field-extension"}。$E$看作$F$上的向量空间，它的维数叫作:term[扩张的次数]{id="math.abstract-algebra.extension-degree"}（degree of an extension），记作$[E:F]$。维数有限，就说$E/F$是:term[有限扩张]{id="math.abstract-algebra.finite-extension"}（finite extension）；$E$作为$F$上的向量空间，不能由有限个元素生成，就说次数是无穷。
+
+读法：写清$E$的一个元素，要用$F$的几个元素，次数就是几。
+
+例如${[\C:\R]=2}$，一组基是$1$、$i$。又如${[\Q(\sqrt2):\Q]=2}$，一组基是$1$、$\sqrt2$。
+
+「有限」说的是维数，不是元素的个数。$\Q(\sqrt2)/\Q$是有限扩张，$\Q(\sqrt2)$却有无穷多个元素。
+
+边界情况：${[E:F]=1}$，当且仅当${E=F}$。一维时，1 不是 0，自己就是一组基，所以$E$的元素都是$F$的元素乘以 1。
+
+### 照搬三件事
+
+刚才说从前的证明可以照搬，现在兑现，一共三件事。信得过的话，下面两个证明可以先跳过，回头再看。
 
 第一件，方程比未知数少，就有余地。
 
 ::anchor{id="thm-underdetermined-system"}
-**定理**　设$F$是域，${0\le m<n}$。系数取自$F$的齐次线性方程组（homogeneous linear system），若有$m$个方程、$n$个未知数，则在$F$里有不全为$0$的解。
+**定理**　设$F$是:term[域]{id="math.abstract-algebra.field"}，${0\le m<n}$。系数取自$F$的齐次线性方程组（homogeneous linear system），若有$m$个方程、$n$个未知数，则在$F$里有不全为$0$的解。
 
 :::proof
 **证明**：对$m$归纳。没有方程时，未知数都取 1 就行。
@@ -115,7 +134,7 @@ $\Q(\sqrt2)$和$\Q(\sqrt2,\sqrt3)$都有无穷多个元素，数个数分不出�
 第二件，维数说得清。
 
 ::anchor{id="thm-dimension-over-field"}
-**定理**　设$V$是域$F$上的向量空间，由$k$个向量生成。则 (1) $V$里多于$k$个的向量，总是线性相关（linearly dependent）的；(2) $V$的每个子空间（subspace）都有一组基，至多有$k$个向量，$V$自己也在内；(3) $V$的任何两组基，向量的个数相同。这个个数叫作$V$在$F$上的维数。
+**定理**　设$V$是域$F$上的向量空间，由$k$个向量生成。则 (1) $V$里多于$k$个的向量，总是线性相关（linearly dependent）的；(2) $V$的每个子空间都有一组基，至多有$k$个向量，$V$自己也在内；(3) $V$的任何两组基，向量的个数相同。这个个数叫作$V$在$F$上的维数。
 
 :::proof
 **证明**：(1) 设$v_1,\dots,v_k$生成$V$。另取$n$个向量$w_1,\dots,w_n$，${n>k}$。每个$w_j$写成${a_{1j}v_1+\dots+a_{kj}v_k}$。于是
@@ -139,18 +158,7 @@ $$
 
 第三件，$V$的每个元素用一组基来写，系数只有一种取法。[原来的证明](lesson:math.linear-algebra.linear-independence#thm-unique-coefficients)只是把两种写法相减，换成任何域都一字不差。
 
-### 扩张的次数
-
-::anchor{id="def-extension-degree"}
-设$E/F$是:term[域扩张]{id="math.abstract-algebra.field-extension"}。$E$看作$F$上的向量空间，它的维数叫作:term[扩张的次数]{id="math.abstract-algebra.extension-degree"}（degree of an extension），记作$[E:F]$。维数有限，就说$E/F$是:term[有限扩张]{id="math.abstract-algebra.finite-extension"}（finite extension）；$E$不能由有限个元素生成，就说次数是无穷。
-
-读法：写清$E$的一个元素，要用$F$的几个元素，次数就是几。
-
-例如${[\C:\R]=2}$，一组基是$1$、$i$。又如${[\Q(\sqrt2):\Q]=2}$，一组基是$1$、$\sqrt2$。
-
-「有限」说的是维数，不是元素的个数。$\Q(\sqrt2)/\Q$是有限扩张，$\Q(\sqrt2)$却有无穷多个元素。
-
-边界情况：${[E:F]=1}$，当且仅当${E=F}$。一维时，1 不是 0，自己就是一组基，所以$E$的元素都是$F$的元素乘以 1。
+### 一层一层地添
 
 现在量$\Q(\sqrt2,\sqrt3)$。它是分两步造出来的，先添$\sqrt2$，再添$\sqrt3$。第一步的次数是 2。第二步呢？
 
@@ -165,7 +173,7 @@ $$
 2 乘 2 得 4。这个「乘」总是对的。
 
 ::anchor{id="thm-tower"}
-**定理（次数的乘法公式，tower law）**　设$F$、$K$、$E$是:term[域]{id="math.abstract-algebra.field"}，${F\subseteq K\subseteq E}$。则$E/F$是有限扩张，当且仅当$K/F$和$E/K$都是有限扩张。这时${[E:F]=[E:K]\,[K:F]}$。所以$E/F$有限时，$[K:F]$和$[E:K]$都整除$[E:F]$。
+**定理（次数的乘法公式，tower law）**　设$F$、$K$、$E$是:term[域]{id="math.abstract-algebra.field"}，${F\subseteq K\subseteq E}$。则$E/F$是:term[有限扩张]{id="math.abstract-algebra.finite-extension"}，当且仅当$K/F$和$E/K$都是有限扩张。这时${[E:F]=[E:K]\,[K:F]}$。所以$E/F$有限时，$[K:F]$和$[E:K]$都整除$[E:F]$。
 
 :::proof
 **证明**：先设两层都有限。取$K$在$F$上的一组基$\alpha_1,\dots,\alpha_m$。再取$E$在$K$上的一组基$\beta_1,\dots,\beta_n$。下面证明，$mn$个积$\alpha_i\beta_j$是$E/F$的一组基。
@@ -183,7 +191,7 @@ $$
 反过来，设$E/F$有限。$K$是$E$的子空间，[所以维数也有限](lesson:math.abstract-algebra.field-extensions#thm-dimension-over-field)。$E$在$F$上由有限个元素生成，在$K$上更由它们生成，系数的范围只宽不窄。所以两层都有限。
 :::
 
-读法：一层一层地添，次数一层一层地乘。
+读法：每往上添一层，总次数就乘上这一层的次数。
 
 中间域（intermediate field）的次数只能是总次数的因数，这一句最有用。${[\Q(\theta):\Q]=4}$，所以两者之间的域，在$\Q$上的次数只能是 1、2、4，不会有 3 的。
 
@@ -224,7 +232,7 @@ $E$是:term[域]{id="math.abstract-algebra.field"}，没有:term[零因子]{id="
 ::anchor{id="def-minimal-polynomial"}
 设$\alpha$是$F$上的代数元。$F[x]$里以$\alpha$为根的首一多项式中，次数最低的恰有一个，叫作$\alpha$在$F$上的:term[极小多项式]{id="math.abstract-algebra.minimal-polynomial"}（minimal polynomial）。它的次数叫作$\alpha$在$F$上的次数。
 
-读法：它就是上一条定理里的$m$。别的方程都是它的倍数，次数当然比它低不了。
+读法：它就是上一条定理里的$m$。以$\alpha$为根的非零多项式都是它的倍数，次数不会比它低。次数和它一样、又首一的，只有它自己。
 
 为什么要首一：不然乘上一个非零常数又是一个，「恰有一个」就说不成了。
 
@@ -238,7 +246,7 @@ $E$是:term[域]{id="math.abstract-algebra.field"}，没有:term[零因子]{id="
 
 ### 分母总能去掉
 
-现在回答除法的问题。${1+t+t^2}$的倒数，写不写得成${a+bt+ct^2}$？拿${t-1}$去乘，正好是${t^3-1=1}$，所以倒数是${t-1}$。这一次是凑出来的，一般的也行。
+现在回答除法的问题。${1+t}$的倒数，写不写得成${a+bt+ct^2}$？拿${1-t+t^2}$去乘，正好是${1+t^3=3}$，所以倒数是$\frac{1-t+t^2}3$。这一次是凑出来的，一般的也行。
 
 ::anchor{id="thm-simple-algebraic"}
 **定理**　设$E/F$是:term[域扩张]{id="math.abstract-algebra.field-extension"}，${\alpha\in E}$在$F$上是代数的，:term[极小多项式]{id="math.abstract-algebra.minimal-polynomial"}是$m$，${\deg m=n}$。则把$g$的类送到$g(\alpha)$，是${F[x]/(m)\to F(\alpha)}$的:term[环同构]{id="math.abstract-algebra.ring-isomorphism"}（ring isomorphism），它不动$F$的元素。并且${1,\alpha,\dots,\alpha^{n-1}}$是$F(\alpha)$在$F$上的一组基，所以${[F(\alpha):F]=n}$。
@@ -248,10 +256,10 @@ $E$是:term[域]{id="math.abstract-algebra.field"}，没有:term[零因子]{id="
 
 $m$不可约，[所以$F[x]/(m)$是域](lesson:math.abstract-algebra.irreducibility#thm-irreducible-quotient-field)，$R$也就是:term[域]{id="math.abstract-algebra.field"}。它含有$F$和$\alpha$，因此含有$F(\alpha)$。反过来，$F(\alpha)$含有每个$g(\alpha)$。所以${R=F(\alpha)}$。
 
-在$F[x]/(m)$里，[每个元素恰有一种办法写成余式，也就是次数小于$n$的多项式的类](lesson:math.abstract-algebra.maximal-ideals#thm-polynomial-quotient)。搬到$F(\alpha)$里，就是说那$n$个幂是一组基。
+在$F[x]/(m)$里，[每个元素恰有一种办法写成余式，也就是 0 或次数小于$n$的多项式的类](lesson:math.abstract-algebra.maximal-ideals#thm-polynomial-quotient)。搬到$F(\alpha)$里，就是说那$n$个幂是一组基。
 :::
 
-读法：$\alpha$满足的最低次方程是几次，添进它就添出几维。$F(\alpha)$的每个元素，都是一个:term[次数]{id="math.abstract-algebra.polynomial-degree"}小于$n$的多项式在$\alpha$处的值，分母总能去掉。真要动手去掉，用[不可约多项式](lesson:math.abstract-algebra.irreducibility#thm-irreducible-quotient-field)里辗转相除的办法。
+读法：$\alpha$满足的最低次方程是几次，添进它就添出几维。$F(\alpha)$的每个元素，都是一个多项式在$\alpha$处的值，这个多项式是 0 或者:term[次数]{id="math.abstract-algebra.polynomial-degree"}小于$n$。分母总能去掉。真要动手去掉，用[不可约多项式](lesson:math.abstract-algebra.irreducibility#thm-irreducible-quotient-field)里辗转相除的办法。
 
 「代数的」不能省。$\alpha$是超越元时，除了零多项式，没有$g$使${g(\alpha)=0}$。所以${1,\alpha,\alpha^2,\dots}$里任取有限个都线性无关，次数是无穷。
 
@@ -259,7 +267,11 @@ $m$不可约，[所以$F[x]/(m)$是域](lesson:math.abstract-algebra.irreducibil
 
 现在可以收网了。${[\Q(\sqrt[3]2):\Q]=3}$，${[\Q(\sqrt2):\Q]=2}$。假如从$\sqrt[3]2$算得出$\sqrt2$，添$\sqrt2$得到的域就夹在中间，2 就该整除 3。所以算不出，不管怎样加减乘除。
 
-把两个数都添进来，$\Q(\sqrt2,\sqrt[3]2)$的次数是几？2 和 3 都整除它，所以 6 整除它。先添$\sqrt[3]2$，再添$\sqrt2$，第二步的次数不超过 2，所以总次数又不超过 6。只能是 6。
+把两个数都添进来，$\Q(\sqrt2,\sqrt[3]2)$的次数是几？2 和 3 都整除它，所以 6 整除它。
+
+再从上面卡住。先添$\sqrt[3]2$，再添$\sqrt2$。${x^2-2}$的系数也在$\Q(\sqrt[3]2)$里，所以$\sqrt2$在那里的极小多项式整除它。
+
+于是第二步的次数不超过 2，总次数就不超过 6。只能是 6。
 
 再看$\theta$。已经知道它的次数是 4，也就是说，它的极小多项式是四次的。算一算四次方：
 
@@ -281,7 +293,7 @@ $$
 
 ${F\subseteq F(\alpha)\subseteq E}$，由[次数的乘法公式](lesson:math.abstract-algebra.field-extensions#thm-tower)，$[F(\alpha):F]$整除$n$。它正是$\alpha$的次数。
 
-(2) 一个一个地添。添$\alpha_i$以前的:term[域]{id="math.abstract-algebra.field"}记作$K$，它含有$F$。$\alpha_i$在$F$上的:term[极小多项式]{id="math.abstract-algebra.minimal-polynomial"}，系数也在$K$里。所以在$K$上，它的次数不会更高。
+(2) 一个一个地添。添$\alpha_i$以前的:term[域]{id="math.abstract-algebra.field"}记作$K$，它含有$F$。$\alpha_i$在$F$上的:term[极小多项式]{id="math.abstract-algebra.minimal-polynomial"}，系数也在$K$里。它在$K$上的极小多项式整除这一个，所以在$K$上，它的次数不会更高。
 
 每一步的次数都有限，都不超过$\alpha_i$在$F$上的次数。乘起来就是总次数。
 :::
@@ -337,7 +349,7 @@ $$
 
 1 是「一个 1」，写成 11。11 是「两个 1」，写成 21。康威（John Conway）证明，写到后面，每个数的长度约是前一个的 1.3036 倍。这个倍数的准确值是代数数，次数是 71。
 
-超越数呢？那道题说过，代数数排得成一列，实数排不成，所以超越数一定有，而且多得多。可它没有指出一个来。怎样真的写出一个，见第 5 题。
+超越数呢？那道题说过，代数数排得成一列，实数排不成，所以超越数一定有。可它没有指出一个来。怎样真的写出一个，见第 5 题。
 
 名气最大的两个都是超越数。$e$由埃尔米特（Charles Hermite）1873 年证出，$\pi$由林德曼（Ferdinand von Lindemann）1882 年证出。这是定理，这里不证。
 
@@ -361,7 +373,7 @@ $$
 
 他拿算盘开了两次平方、一次立方，算到二十多位。
 
-(1) $s$在$\Q$上的次数是几？他一共开了三次根，每开一次，数系的次数变成原来的几倍？
+(1) $s$在$\Q$上的次数是几？他一共开了三回方，每开一回，数系的次数变成原来的几倍？
 
 (2) 只告诉你一个五度的频率之比$s^7$，用有理数和四则运算，算得回$s$吗？换成大三度的$s^4$呢？
 
