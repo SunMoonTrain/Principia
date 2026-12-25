@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" width="640" height="330" font-size="14" fill="currentColor">
+  <!-- 四行，原子的平衡位置 x = 190 + 55 i（i = 0..7）。偶数是钠（小圆，空心），奇数是氯（大圆，实心）。
+       箭头是某一刻的位移，画在原子上方，长短只在同一行里可比。
+       甲：都向右 22。乙：钠向右 27.7、氯向左 18，比是 35.45 比 22.99。丙：钠不动，氯轮流 ±24。丁：氯不动，钠轮流 ±24。 -->
+  <g fill="none" stroke="currentColor" stroke-width="1.200" stroke-opacity="0.45">
+    <path d="M170 62H595M170 137H595M170 212H595M170 287H595"/>
+  </g>
+  <g fill="var(--bg, #ffffff)" stroke="currentColor" stroke-width="1.800">
+    <circle cx="190" cy="62" r="7"/><circle cx="300" cy="62" r="7"/><circle cx="410" cy="62" r="7"/><circle cx="520" cy="62" r="7"/>
+    <circle cx="190" cy="137" r="7"/><circle cx="300" cy="137" r="7"/><circle cx="410" cy="137" r="7"/><circle cx="520" cy="137" r="7"/>
+    <circle cx="190" cy="212" r="7"/><circle cx="300" cy="212" r="7"/><circle cx="410" cy="212" r="7"/><circle cx="520" cy="212" r="7"/>
+    <circle cx="190" cy="287" r="7"/><circle cx="300" cy="287" r="7"/><circle cx="410" cy="287" r="7"/><circle cx="520" cy="287" r="7"/>
+  </g>
+  <g fill="currentColor">
+    <circle cx="245" cy="62" r="11"/><circle cx="355" cy="62" r="11"/><circle cx="465" cy="62" r="11"/><circle cx="575" cy="62" r="11"/>
+    <circle cx="245" cy="137" r="11"/><circle cx="355" cy="137" r="11"/><circle cx="465" cy="137" r="11"/><circle cx="575" cy="137" r="11"/>
+    <circle cx="245" cy="212" r="11"/><circle cx="355" cy="212" r="11"/><circle cx="465" cy="212" r="11"/><circle cx="575" cy="212" r="11"/>
+    <circle cx="245" cy="287" r="11"/><circle cx="355" cy="287" r="11"/><circle cx="465" cy="287" r="11"/><circle cx="575" cy="287" r="11"/>
+  </g>
+  <g fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.400">
+    <path d="M179 40H201M195 36L201 40L195 44M234 40H256M250 36L256 40L250 44M289 40H311M305 36L311 40L305 44M344 40H366M360 36L366 40L360 44M399 40H421M415 36L421 40L415 44M454 40H476M470 36L476 40L470 44M509 40H531M525 36L531 40L525 44M564 40H586M580 36L586 40L580 44"/>
+    <path d="M176.100 115H203.900M197.900 111L203.900 115L197.900 119M286.100 115H313.900M307.900 111L313.900 115L307.900 119M396.100 115H423.900M417.900 111L423.900 115L417.900 119M506.100 115H533.900M527.900 111L533.900 115L527.900 119"/>
+    <path d="M254 115H236M242 111L236 115L242 119M364 115H346M352 111L346 115L352 119M474 115H456M462 111L456 115L462 119M584 115H566M572 111L566 115L572 119"/>
+    <path d="M233 190H257M251 186L257 190L251 194M367 190H343M349 186L343 190L349 194M453 190H477M471 186L477 190L471 194M587 190H563M569 186L563 190L569 194"/>
+    <path d="M178 265H202M196 261L202 265L196 269M312 265H288M294 261L288 265L294 269M398 265H422M416 261L422 265L416 269M532 265H508M514 261L508 265L514 269"/>
+  </g>
+  <text x="20" y="57">甲　一起走</text>
+  <text x="20" y="132">乙　对着走</text>
+  <text x="20" y="199">丙　邻格反向，</text>
+  <text x="20" y="222">只有氯动</text>
+  <text x="20" y="274">丁　邻格反向，</text>
+  <text x="20" y="297">只有钠动</text>
+</svg>

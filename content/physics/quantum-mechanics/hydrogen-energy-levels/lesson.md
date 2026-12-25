@@ -316,7 +316,7 @@ $l$怎样管着角动量，以后在[角动量算符](lesson:physics.quantum-mec
 
 第二处的毛病出在方程里。我们的势能只有静电吸引，没有把电磁场也算进来。在这个方程里，每个定态都永远不变。
 
-把电磁场也照量子力学来处理，:term[激发态]{id="physics.quantum-mechanics.excited-state"}（excited state）才会自己发光。这一步这里不证。自发的:term[跃迁]{id="physics.quantum-mechanics.transition"}（transition）有多快，哪些会发生，见[原子的辐射跃迁与选择定则](lesson:physics.quantum-mechanics.radiative-transitions)。
+把电磁场也照量子力学来处理，:term[激发态]{id="physics.quantum-mechanics.excited-state"}（excited state）才会自己发光。这一步见[光子场和自发辐射](lesson:physics.quantum-field-theory.photon-field)。自发的:term[跃迁]{id="physics.quantum-mechanics.transition"}（transition）有多快，哪些会发生，见[原子的辐射跃迁与选择定则](lesson:physics.quantum-mechanics.radiative-transitions)。
 
 那么原子为什么不塌？辐射要带走能量，原子的能量就得降低。1s 已经是最低的:term[能级]{id="physics.quantum-mechanics.energy-level"}，没有更低的地方可去。
 
