@@ -1175,3 +1175,21 @@ glossary:
       设$E/F$是域扩张，$H$是$\Gal(E/F)$的子群。$E$里被$H$的每个元素都保持不动的元素组成的子域，记作$E^H$。
     definedIn: math.abstract-algebra.galois-extensions
     anchor: def-fixed-field
+  - id: math.abstract-algebra.galois-correspondence
+    zh: |
+      伽罗瓦对应
+    en: |
+      Galois correspondence
+    brief: |
+      设$E/F$是伽罗瓦扩张。把$\Gal(E/F)$的子群$H$送到固定域$E^H$，把中间域$K$送到$\Gal(E/K)$，这一对映射互逆。
+    definedIn: math.abstract-algebra.galois-correspondence
+    anchor: def-galois-correspondence
+  - id: math.abstract-algebra.galois-fundamental-theorem
+    zh: |
+      伽罗瓦基本定理
+    en: |
+      fundamental theorem of Galois theory
+    brief: |
+      设$E/F$是伽罗瓦扩张。它的中间域和$\Gal(E/F)$的子群一一对应，包含关系颠倒；子群的指数等于中间域在$F$上的次数。
+    definedIn: math.abstract-algebra.galois-correspondence
+    anchor: thm-galois-correspondence

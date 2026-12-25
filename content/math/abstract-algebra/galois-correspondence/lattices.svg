@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 370" fill="currentColor" font-family="serif" font-size="15">
+  <g stroke="var(--muted, #888888)" stroke-width="1.3" fill="none">
+    <path d="M 150 70 L 70 126 M 150 70 L 150 126 M 150 70 L 230 126"/>
+    <path d="M 70 154 L 32 216 M 70 154 L 91 216 M 70 154 L 150 216 M 150 154 L 150 216 M 230 154 L 150 216 M 230 154 L 209 216 M 230 154 L 268 216"/>
+    <path d="M 32 244 L 150 306 M 91 244 L 150 306 M 150 244 L 150 306 M 209 244 L 150 306 M 268 244 L 150 306"/>
+    <path d="M 486 70 L 398 126 M 486 70 L 486 126 M 486 70 L 574 126"/>
+    <path d="M 398 154 L 343 216 M 398 154 L 406 216 M 398 154 L 486 216 M 486 154 L 486 216 M 574 154 L 486 216 M 574 154 L 565 216 M 574 154 L 639 216"/>
+    <path d="M 343 244 L 486 306 M 406 244 L 486 306 M 486 244 L 486 306 M 565 244 L 486 306 M 639 244 L 486 306"/>
+  </g>
+  <g stroke="var(--accent, #2563eb)" stroke-width="1.8" fill="none">
+    <rect x="131" y="42" width="38" height="28" rx="5"/>
+    <rect x="41" y="126" width="58" height="28" rx="5"/>
+    <rect x="131" y="126" width="38" height="28" rx="5"/>
+    <rect x="198" y="126" width="64" height="28" rx="5"/>
+    <rect x="129" y="216" width="42" height="28" rx="5"/>
+    <rect x="136" y="306" width="28" height="28" rx="5"/>
+    <rect x="471" y="42" width="30" height="28" rx="5"/>
+    <rect x="369" y="126" width="58" height="28" rx="5"/>
+    <rect x="463" y="126" width="46" height="28" rx="5"/>
+    <rect x="542" y="126" width="64" height="28" rx="5"/>
+    <rect x="451" y="216" width="70" height="28" rx="5"/>
+    <rect x="472" y="306" width="28" height="28" rx="5"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="150" y="22">子群，大的在上</text>
+    <text x="486" y="22">域，小的在上</text>
+    <text x="150" y="61">D₄</text>
+    <text x="70" y="145">⟨r², s⟩</text>
+    <text x="150" y="145">⟨r⟩</text>
+    <text x="230" y="145">⟨r², rs⟩</text>
+    <text x="32" y="235">⟨s⟩</text>
+    <text x="91" y="235">⟨r²s⟩</text>
+    <text x="150" y="235">⟨r²⟩</text>
+    <text x="209" y="235">⟨rs⟩</text>
+    <text x="268" y="235">⟨r³s⟩</text>
+    <text x="150" y="325">e</text>
+    <text x="486" y="61">Q</text>
+    <text x="398" y="145">Q(√2)</text>
+    <text x="486" y="145">Q(i)</text>
+    <text x="574" y="145">Q(i√2)</text>
+    <text x="343" y="235">Q(a)</text>
+    <text x="406" y="235">Q(ia)</text>
+    <text x="486" y="235">Q(√2, i)</text>
+    <text x="565" y="235">Q((1+i)a)</text>
+    <text x="639" y="235">Q((1−i)a)</text>
+    <text x="486" y="325">E</text>
+    <text x="340" y="360" font-size="14">加框：左边是正规子群，右边是 Q 的伽罗瓦扩张</text>
+  </g>
+</svg>
