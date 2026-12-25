@@ -930,3 +930,68 @@ glossary:
       整环里两个元素只差一个可逆的因子，就说它们相伴。整数里就是相等或互为相反数。
     definedIn: math.abstract-algebra.euclidean-domains
     anchor: def-associate
+  - id: math.abstract-algebra.irreducible-element
+    zh: |
+      不可约元
+    en: |
+      irreducible element
+    brief: |
+      整环里不是$0$、也不可逆的元素，每次写成两个元素之积，总有一个可逆。$\Z$里就是素数和它们的相反数。
+    definedIn: math.abstract-algebra.unique-factorization
+    anchor: def-irreducible-element
+  - id: math.abstract-algebra.prime-element
+    zh: |
+      素元
+    en: |
+      prime element
+    brief: |
+      整环里不是$0$、也不可逆的元素，整除一个积，就整除其中至少一个因子。素元都不可约，反过来不一定。
+    definedIn: math.abstract-algebra.unique-factorization
+    anchor: def-prime-element
+  - id: math.abstract-algebra.unique-factorization-domain
+    zh: |
+      唯一分解整环
+    en: |
+      unique factorization domain
+    abbr: |
+      UFD
+    brief: |
+      非零、不可逆的元素都是有限个不可约元之积的整环，并且不计次序和相伴，写法只有一种。主理想整环都是。
+    definedIn: math.abstract-algebra.unique-factorization
+    anchor: def-ufd
+  - id: math.abstract-algebra.irreducible-polynomial
+    zh: |
+      不可约多项式
+    en: |
+      irreducible polynomial
+    brief: |
+      系数取自域$F$、次数不小于 1，写不成$F[x]$里两个次数更低的多项式之积。是不是不可约，要看$F$是哪个域。
+    definedIn: math.abstract-algebra.irreducibility
+    anchor: def-irreducible-polynomial
+  - id: math.abstract-algebra.primitive-polynomial
+    zh: |
+      本原多项式
+    en: |
+      primitive polynomial
+    brief: |
+      非零的整系数多项式，没有素数整除它的全部系数。这里不是有限域里「根是本原元」的那个意思。
+    definedIn: math.abstract-algebra.irreducibility
+    anchor: def-primitive-polynomial
+  - id: math.abstract-algebra.gauss-lemma
+    zh: |
+      高斯引理
+    en: |
+      Gauss's lemma
+    brief: |
+      两个本原多项式之积还是本原的。所以整系数多项式在$\Q$上能拆成两个次数更低的，在整系数里就也能。
+    definedIn: math.abstract-algebra.irreducibility
+    anchor: thm-gauss-lemma
+  - id: math.abstract-algebra.eisenstein-criterion
+    zh: |
+      艾森斯坦判别法
+    en: |
+      Eisenstein's criterion
+    brief: |
+      次数不小于 1 的整系数多项式，若有素数$p$不整除首项系数，整除其余系数，$p^2$不整除常数项，则在$\Q$上不可约。
+    definedIn: math.abstract-algebra.irreducibility
+    anchor: thm-eisenstein

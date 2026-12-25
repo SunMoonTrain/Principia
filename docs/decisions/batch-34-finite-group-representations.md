@@ -14,12 +14,12 @@
 
 ## 批准和补充
 
-2026-12-25 起草、核稿完。**等用户定的**：两个新建的小节（`molecular-vibrations`、`lorentz-representations`），和写足会超过 130 分钟的几节准不准超。用户答了写在这里。
+2026-12-25 起草、核稿完。用户当天答「都新建」：`molecular-vibrations`、`lorentz-representations` 两节都建，大纲已落盘（第 2 节的标题、goal、前置照稿改完，已写小节层级一节不变，多余前置 0）。「准不准超 130 分钟」没有请用户定：前几波原来担心超的都没有超，照旧守 130，真有哪节写足超了再问。
 
 写代码的会话定的（能撤）：
 
 - `representations` 第 7 题不用哈密顿走过布鲁厄姆桥、也不用他找三元数，换成转动立体图形用的四元数（$i$ 和 $-i$ 是同一个转动）。
-- 点群记号挪到 `molecular-vibrations` 开头（用户同意新建这一节的话），`character-tables` 里 $A_4$ 只在例题里造。
+- 点群记号挪到 `molecular-vibrations` 开头（用户已同意新建），`character-tables` 里 $A_4$ 只在例题里造。
 - 第 9 节「设计上的意见」全部采纳，逐条照改，下面抄一遍要点；写稿时发现行不通的，写明理由另想。
 
 写到后面几节时已经变了的（2026-12-25 记）：
@@ -95,7 +95,7 @@
 
 ## 2. 大纲改动清单
 
-### 2.1 新建的 id（撤不回，等用户定）
+### 2.1 新建的 id（用户 2026-12-25 同意，已建）
 
 **`math.representation-theory.molecular-vibrations`「分子的简正模与选择定则」**，挂 `projection-operators`、`tensor-products`、分析力学 `small-oscillations`、电磁学 `polarization`，第 22 层。
 
