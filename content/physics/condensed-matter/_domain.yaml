@@ -1,0 +1,48 @@
+id: physics.condensed-matter
+title: |
+  凝聚态物理
+proofPolicy: sketch
+macros:
+  \ket: |
+    \left|#1\right\rangle
+  \bra: |
+    \left\langle #1\right|
+  \braket: |
+    \left\langle #1\middle| #2\right\rangle
+  \mel: |
+    \left\langle #1\middle| #2\middle| #3\right\rangle
+  \expval: |
+    \left\langle #1\right\rangle
+  \comm: |
+    \left[#1,#2\right]
+  \dd: |
+    \mathop{}\!\mathrm{d}
+  \dv: |
+    \frac{\mathrm{d} #1}{\mathrm{d} #2}
+  \pdv: |
+    \frac{\partial #1}{\partial #2}
+  \vb: |
+    \mathbf{#1}
+  \uv: |
+    \hat{\mathbf{#1}}
+  \Re: |
+    \operatorname{Re}
+  \Im: |
+    \operatorname{Im}
+  \tr: |
+    \operatorname{tr}
+  \lap: |
+    \nabla^2
+  \kB: |
+    k_{\mathrm{B}}
+  \C: |
+    \mathbb{C}
+  \R: |
+    \mathbb{R}
+  \Z: |
+    \mathbb{Z}
+  \T: |
+    ^{\mathsf{T}}
+  \sgn: |
+    \operatorname{sgn}
+glossary: []

@@ -35,6 +35,18 @@
 - 篇幅的线是 130 分钟（你 2026-12-23 定的）：过了才问拆不拆。过线而你定了留着的：`radiative-transitions` 135、`stokes-on-manifolds` 136。贴着线的：`black-holes` 6758 字、`kerr-black-holes` 6759 字，再加一两个字就要重数。
 - 全站还剩抽象代数、群表示论，见下面批次 33、34。
 
+### 批次 35：新领域「数论」（在设计）
+
+- 用户 2026-12-25 定的：「加这两节 可以再加数论篇章 讲一讲初等数论 解析数论 以及这半年来 ai 在数论上的巨大成就」，随后又说「还有朗道西格尔零点猜想 据说被压缩到了三页证明 解析数论的入门习题的级别」。「这两节」是连分数与最佳逼近、循环连分数与佩尔方程，原来打算分放数学分析、抽象代数，有了新领域就都放数论。
+- 先联网核实 AI 的成果，再出小节清单 `docs/decisions/batch-35-number-theory.md` 给用户过目；小节 id 撤不回，用户点头才建。
+- 黎曼猜想等的地位有变，全站说「至今没有解决」的旧句子核实以后要改。
+
+### 批次 36、37：新领域「量子场论」「凝聚态物理」（在写）
+
+- 用户 2026-12-25 定的：「物理学可以加一加量子场论和凝聚态物理相关的内容」。
+- 决定稿 `docs/decisions/batch-36-quantum-field-theory.md`、`batch-37-condensed-matter.md`。用户 2026-12-25 答「照推荐全建」：量子场论 21 节，接在量子力学后面 2 节（`second-quantization`、`path-integrals`），凝聚态 24 节（含 `spin-glasses`），大纲当天落盘。从 `scalar-field-quantization` 起用自然单位。「黑洞会不会发光」这一批不加。
+- 前置已齐、可以先写的 8 节：`second-quantization`、`klein-paradox`、`path-integrals`、`crystal-diffraction`、`pn-junction`、`landau-theory`、`meissner-effect`、`berry-phase`。
+
 ### 批次 33、34：抽象代数 23 节、群表示论 21 节（在写）
 
 - 用户 2026-12-25 定的：「全部做完了就写抽象代数和群表示论」。换题和新加的两节做完就开写，两个领域剩下的都写。

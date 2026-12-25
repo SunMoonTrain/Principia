@@ -3,6 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "description": "只给自己用的本地数学物理学习网站",
+  "license": "MIT",
   "type": "module",
   "workspaces": [
     "packages/*"
