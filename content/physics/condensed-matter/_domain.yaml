@@ -302,3 +302,48 @@ glossary:
       把要存的图按$J_{ij}=\frac1N\sum_\mu\xi_i^\mu\xi_j^\mu$写进键里，再一格一格地听别的格子拉它，由残缺的图认回原图。
     definedIn: physics.condensed-matter.spin-glasses
     anchor: def-hopfield-network
+  - id: physics.condensed-matter.relaxation-time
+    zh: |
+      弛豫时间
+    en: |
+      relaxation time
+    brief: |
+      没有电场时，碰撞使电子的平均动量照$\dv{\vb p}t=-\frac{\vb p}\tau$减小，$\tau$就是它。它量定向动量丢得多快，不数撞了几次。
+    definedIn: physics.condensed-matter.electrical-resistivity
+    anchor: def-relaxation-time
+  - id: physics.condensed-matter.thomas-fermi-screening
+    zh: |
+      托马斯-费米屏蔽
+    en: |
+      Thomas–Fermi screening
+    brief: |
+      冷的电子气体围到电荷旁边，把它的电势变成$\frac1re^{-r/\lambda_{\mathrm{TF}}}$的样子。推导要电势弱、变得慢，金属里只作估计。
+    definedIn: physics.condensed-matter.electrical-resistivity
+    anchor: thm-thomas-fermi-screening
+  - id: physics.condensed-matter.quasiparticle
+    zh: |
+      准粒子
+    en: |
+      quasiparticle
+    brief: |
+      有相互作用的许多费米子冷到极低时，波矢确定、能量离费米能$\varepsilon$、寿命比$\frac\hbar\varepsilon$长得多的激发，可以一个个地数。
+    definedIn: physics.condensed-matter.electrical-resistivity
+    anchor: def-quasiparticle
+  - id: physics.condensed-matter.matthiessens-rule
+    zh: |
+      马西森定则
+    en: |
+      Matthiessen's rule
+    brief: |
+      杂质少时，金属的电阻率近似等于杂质的一份加声子的一份，前者和温度无关，后者和杂质无关。实际常差百分之几。
+    definedIn: physics.condensed-matter.electrical-resistivity
+    anchor: thm-matthiessens-rule
+  - id: physics.condensed-matter.residual-resistivity
+    zh: |
+      剩余电阻率
+    en: |
+      residual resistivity
+    brief: |
+      不超导的金属冷到接近绝对零度时剩下的电阻率，来自杂质和排错的位置。
+    definedIn: physics.condensed-matter.electrical-resistivity
+    anchor: def-residual-resistivity
