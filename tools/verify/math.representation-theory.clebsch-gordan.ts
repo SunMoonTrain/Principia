@@ -80,31 +80,84 @@ function levels(twiceJ: number, twiceI: number): number {
   return values.filter((x, i) => i === 0 || x - values[i - 1] > 1e-7).length;
 }
 
+/** 总的 z 分量取 M 的次数减去取 M+1 的次数，就是编号 M 的份数。数份数不是 0 的编号。 */
+function distinctTotals(twiceJ: number, twiceI: number): number {
+  const times = new Map<number, number>();
+  for (let a = -twiceJ; a <= twiceJ; a += 2) for (let b = -twiceI; b <= twiceI; b += 2) times.set(a + b, (times.get(a + b) ?? 0) + 1);
+  return [...times.keys()].filter((M) => M >= 0 && (times.get(M) ?? 0) > (times.get(M + 2) ?? 0)).length;
+}
+
 function p1(): number[] {
   const seen = [[1, 2], [3, 4], [5, 6]];
   let least = 0;
   while (!seen.every(([twiceJ, count]) => levels(twiceJ, least) === count)) if (++least > 20) throw new Error('p1：找不到 I');
   // 「至少」：再大的 I 也都合得上这三个个数，所以单凭个数定不下来。
   for (let n = least; n <= 12; n++) if (!seen.every(([twiceJ, count]) => levels(twiceJ, n) === count)) throw new Error('p1：更大的 I 不合');
-  let twiceJ = 1;
-  while (levels(twiceJ, 9) === twiceJ + 1) if ((twiceJ += 2) > 21) throw new Error('p1：找不到 J');
-  return [least / 2, twiceJ / 2];
+  // （2）真的 I 是 9/2。J 取半整数，从小往大试：和这个能级的级数合得上的 I，头一次只剩一个。
+  for (let twiceJ = 1; twiceJ <= 21; twiceJ += 2) {
+    const count = levels(twiceJ, 9);
+    const fits = Array.from({ length: 25 }, (_, n) => n).filter((n) => levels(twiceJ, n) === count);
+    // 另一种算法：总的 z 分量取各个值的次数，相邻相减，数出有几种编号。
+    if (count !== distinctTotals(twiceJ, 9)) throw new Error('p1：两种数法不一样');
+    if (fits.length === 1 && fits[0] === 9) return [least / 2, twiceJ / 2];
+  }
+  throw new Error('p1：找不到 J');
 }
 
 // ---------------------------------------------------------------------------
-// p2：三份乘起来，不变的向量就是 z 分量、升、降三个算符都送成 0 的向量。
-// 三个矩阵上下叠起来，求零空间的维数。
+// p2：三个编号都是 j。不变的状态就是 z 分量、升、降三个算符都送成 0 的向量，解方程组找出来，再真的对调两个因子看正负号。
+// 另一种算法：在 SU(2) 上求平均。个数是 χ(U)³ 的平均，对调两个在不变的状态上的迹是 χ(U²)χ(U) 的平均。
 // ---------------------------------------------------------------------------
 
-function invariants(...twice: number[]): number {
-  const total = twice.map(spin).reduce(together);
-  const stacked = [...total.z, ...total.up, ...total.down];
-  return total.z.length - rref(stacked, 1e-9).pivots.length;
+/** 三份 V_j 里不变的状态有几维，三种对调各乘上几。没有时正负号是空的。 */
+function triple(twice: number): { count: number; signs: number[] } {
+  const d = twice + 1;
+  const total = [twice, twice, twice].map(spin).reduce(together);
+  const { R, pivots } = rref([...total.z, ...total.up, ...total.down], 1e-9);
+  const free = Array.from({ length: d ** 3 }, (_, c) => c).filter((c) => !pivots.includes(c));
+  if (free.length !== 1) return { count: free.length, signs: [] };
+  const v = new Array<number>(d ** 3).fill(0);
+  v[free[0]] = 1;
+  pivots.forEach((c, r) => (v[c] = -R[r][free[0]]));
+  const at = (a: number, b: number, c: number): number => v[(a * d + b) * d + c];
+  const swaps = [(a: number, b: number, c: number) => at(b, a, c), (a: number, b: number, c: number) => at(a, c, b), (a: number, b: number, c: number) => at(c, b, a)];
+  const signs = swaps.map((swapped) => {
+    for (const sign of [1, -1]) {
+      let gap = 0;
+      for (let a = 0; a < d; a++) for (let b = 0; b < d; b++) for (let c = 0; c < d; c++) gap = Math.max(gap, Math.abs(swapped(a, b, c) - sign * at(a, b, c)));
+      if (gap < 1e-9) return sign;
+    }
+    throw new Error('p2：对调以后不是原来的倍数');
+  });
+  return { count: 1, signs };
+}
+
+/** 只和转角有关的函数在 SU(2) 上的平均，转角 0 到 2π，份量正比于 sin²(θ/2)。被积的是三角多项式，等分求和没有误差。 */
+function average(f: (theta: number) => number): number {
+  const n = 400;
+  let sum = 0;
+  for (let k = 0; k < n; k++) {
+    const theta = (4 * Math.PI * k) / n;
+    sum += f(theta) * 2 * Math.sin(theta / 2) ** 2;
+  }
+  return sum / n;
 }
 
 function p2(): number[] {
-  const options = [[5, 3, 2], [4, 4, 6], [2, 2, 1], [3, 3, 3], [6, 2, 2]];
-  return options.flatMap((three, i) => (invariants(...three) > 0 ? [i + 1] : []));
+  const trace = (twice: number, theta: number): number =>
+    Array.from({ length: twice + 1 }, (_, k) => Math.cos((twice / 2 - k) * theta)).reduce((x, y) => x + y, 0);
+  const table = Array.from({ length: 7 }, (_, twice) => {
+    const found = triple(twice);
+    const count = average((t) => trace(twice, t) ** 3);
+    const swapped = average((t) => trace(twice, 2 * t) * trace(twice, t));
+    if (Math.abs(count - found.count) > 1e-9) throw new Error('p2：个数两种算法不一样');
+    if (found.signs.some((sign) => Math.abs(sign - swapped) > 1e-9)) throw new Error('p2：正负号两种算法不一样');
+    return found;
+  });
+  const every = (twice: number, sign: number): boolean => table[twice].count > 0 && table[twice].signs.every((x) => x === sign);
+  // E 说的是每个 j，在 j = 0 到 3 里找反例。
+  const options = [every(2, -1), every(4, 1), table[3].count > 0, table[1].count > 0, table.every((t) => t.signs.every((x) => x === 1))];
+  return options.flatMap((ok, i) => (ok ? [i + 1] : []));
 }
 
 // ---------------------------------------------------------------------------
@@ -187,14 +240,28 @@ function commutingRules(from: Spin, to: Spin): { dimension: number; rule: Matrix
   return { dimension: free.length, rule: Array.from({ length: m }, (_, i) => solution.slice(i * n, (i + 1) * n)) };
 }
 
+/** 总同位旋的平方是 T² = (升降 + 降升)/2 + z²。π 和核子里 T = 1/2 的一份用 (15/4 − T²)/3 投出来，两个核子里 T = 1 的一份用 T²/2。 */
+function shares(): { ratio: number; half: number } {
+  const times = (A: Matrix, B: Matrix): Matrix => A.map((row) => B[0].map((_, j) => row.reduce((s, x, k) => s + x * B[k][j], 0)));
+  const square = (s: Spin): Matrix => {
+    const [a, b, c] = [times(s.up, s.down), times(s.down, s.up), times(s.z, s.z)];
+    return a.map((row, i) => row.map((x, j) => (x + b[i][j]) / 2 + c[i][j]));
+  };
+  const pionNucleon = square(together(spin(2), spin(1)));
+  const project = (i: number): number => (15 / 4 - pionNucleon[i][i]) / 3;
+  const pair = square(together(spin(1), spin(1)));
+  // 次序：π+n（氚核）是 1，π0p（氦-3）是 2；pp 是 0，np 是 2。
+  return { ratio: project(1) / project(2), half: pair[2][2] / pair[0][0] };
+}
+
 function p4(): number[] {
   const [scalar, nucleon, pion] = [0, 1, 2].map(spin);
   // 核子：0 是 p（氦-3），1 是 n（氚核）。π：0、1、2 依次是 π+、π0、π-。
-  // （1）p d → 核 + π，出去的编号是 2 × π + 核。
+  // （2）p d → 核 + π，出去的编号是 2 × π + 核。
   const first = commutingRules(together(nucleon, scalar), together(pion, nucleon));
-  // （2）两个核子 → d + π，进来的编号是 2 × 前一个 + 后一个。
+  // （3）两个核子 → d + π，进来的编号是 2 × 前一个 + 后一个。
   const second = commutingRules(together(nucleon, nucleon), together(scalar, pion));
-  // （3）d d → α + π0。
+  // （1）d d → α + π0。
   const third = commutingRules(together(scalar, scalar), together(scalar, pion));
   if (first.dimension !== 1 || second.dimension !== 1) throw new Error('p4：规则不止一个倍数');
   const tritonPlus = first.rule[2 * 0 + 1][0] ** 2;
@@ -202,17 +269,21 @@ function p4(): number[] {
   const protonProton = second.rule[0][2 * 0 + 0] ** 2;
   const neutronProton = second.rule[1][2 * 1 + 0] ** 2;
   const none = third.rule.flat().reduce((s, x) => s + x * x, 0);
-  if (third.dimension !== 0 || none !== 0) throw new Error('p4：（3）应当只有零');
-  return [tritonPlus / heliumZero, neutronProton / protonProton, none];
+  if (third.dimension !== 0 || none !== 0) throw new Error('p4：（1）应当只有零');
+  // 另一种算法：先照题意取开头的状态，用总同位旋的平方造投影，再读出各种末态占多少。
+  const share = shares();
+  const same = (x: number, y: number): boolean => Math.abs(x - y) < 1e-9;
+  if (!same(share.ratio, tritonPlus / heliumZero) || !same(share.half, neutronProton / protonProton)) throw new Error('p4：两种算法不一样');
+  return [none, tritonPlus / heliumZero, neutronProton / protonProton];
 }
 
 export const verification: Verification = {
   lesson: 'math.representation-theory.clebsch-gordan',
   notes: {
-    p1: '把两份角动量的点积写成矩阵求特征值，不同的特征值有几个，就分成几级；I 从 0 起逐个试，另核对更大的 I 也合得上。没有用三角形规则。',
-    p2: '三份的角动量矩阵相加，解「z 分量、升、降都送成 0」的方程组，看有没有非零解。',
+    p1: '把两份角动量的点积写成矩阵求特征值，不同的特征值有几个，就分成几级；I 从 0 起逐个试，另核对更大的 I 也合得上。（2）真的 I 取 9/2，J 从小往大试，直到合得上的 I 只剩一个；级数另用总 z 分量的次数相减再数一遍。没有用三角形规则。',
+    p2: '三份的角动量矩阵相加，解「z 分量、升、降都送成 0」的方程组，再真的对调两个因子读正负号；另在 SU(2) 上对特征标求平均，个数和正负号都一样。E 在 j = 0 到 3 里找反例。',
     p3: '把 945 种、135135 种连法全列出来，逐对查交叉；另对 6 个、10 个自旋解方程求总自旋为 0 的空间的维数，和不交叉的种数一样。',
-    p4: '把散射规则的每一格当未知数，解「和同位旋三个算符换先后」的方程组，读出两格平方之比。没有查系数表。',
+    p4: '把散射规则的每一格当未知数，解「和同位旋三个算符换先后」的方程组，读出两格平方之比；另用总同位旋的平方造投影，读出各种末态占多少。没有查系数表。',
   },
   compute() {
     return {

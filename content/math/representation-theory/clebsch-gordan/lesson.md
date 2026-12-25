@@ -5,17 +5,17 @@ title: |
 goal: |
   会用特征标推出两个$\SU(2)$不可约表示的张量积怎样分解（三角形规则）。
 prerequisites: [math.representation-theory.su2-representations, math.representation-theory.tensor-products, physics.quantum-mechanics.adding-angular-momenta]
-minutes: 84
+minutes: 87
 summary: |
   $V_{j_1}\otimes V_{j_2}$里，$j$从两者之差隔 1 取到两者之和，各一份。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
 
 1952 年，芝加哥的费米（Enrico Fermi）小组报告，他们让 π 介子（pion）去撞氢里的质子。带正电的 π 被散射的机会，约是带负电的三倍。
 
-那时谁也不懂核力，算不出一次散射有多强。可是布吕克纳（Keith Brueckner）的一份预印本刚送到。费米看过以后，走出实验室想了二十分钟，回来说：三种结果的机会，会是 9 比 2 比 1。
+那时谁也不懂核力，算不出一次散射有多强。据同事安德森（Herbert Anderson）回忆，量出这个结果的当天，布吕克纳（Keith Brueckner）的一份预印本刚好送到。费米看过，回办公室想了二十分钟，出来说：三种结果的机会，会是 9 比 2 比 1。
 
 不懂力，怎么算得出比？
 
@@ -56,7 +56,7 @@ $$
 :term[张量积]{id="math.representation-theory.tensor-product-representation"}（tensor product of representations）的定义只说了一件事：同一个转动，两边一起做。看它起步的速度，就知道了。
 
 ::anchor{id="thm-tensor-derivative"}
-**定理**　设$G$是:term[矩阵李群]{id="math.representation-theory.matrix-lie-group"}（matrix Lie group），$V$、$W$是它的连续有限维:term[表示]{id="math.representation-theory.representation"}（representation），$\rho$、$\rho'$依次是它们的同态。则对$G$的:term[李代数]{id="math.representation-theory.lie-algebra"}（Lie algebra）里的每个$X$，${(\rho\otimes\rho')_*(X)=\rho_*(X)\otimes I+I\otimes\rho'_*(X)}$。
+**定理**　设$G$是:term[矩阵李群]{id="math.representation-theory.matrix-lie-group"}（matrix Lie group），$V$、$W$是它的连续有限维:term[表示]{id="math.representation-theory.representation"}（representation），$\rho$、$\rho'$依次是它们的同态。则对$G$的:term[李代数]{id="math.representation-theory.lie-algebra"}（Lie algebra）里的每个$X$，${(\rho\otimes\rho')_*(X)=\rho_*(X)\otimes I+I\otimes\rho'_*(X)}$。右下角的星号，指[表示的导数](lesson:math.representation-theory.su2-representations#thm-derived-representation)。
 
 :::proof
 **证明**：取${\vb v\in V}$，${\vb w\in W}$。照定义，$e^{tX}$把$\vb v\otimes\vb w$变成${\rho(e^{tX})\vb v\otimes\rho'(e^{tX})\vb w}$。
@@ -84,7 +84,7 @@ $$
 **定理（:term[克莱布什-戈尔丹分解]{id="math.representation-theory.clebsch-gordan-decomposition"}，Clebsch–Gordan decomposition）**　设$j_1$、$j_2$各是${0,\frac12,1,\frac32,\dots}$中的一个。作为$\SU(2)$的:term[表示]{id="math.representation-theory.representation"}（representation），$V_{j_1}\otimes V_{j_2}$:term[等价]{id="math.representation-theory.equivalent-representations"}（equivalent）于各$V_j$恰取一份的直和，$j$取${\lvert j_1-j_2\rvert}$、${\lvert j_1-j_2\rvert+1}$、……、${j_1+j_2}$，隔 1 一个。
 
 :::proof
-**证明**：对调两个因子，表示不变，所以设${j_1\ge j_2}$。仍记${\varphi=\frac\theta2}$。小的那个特征标，是各个${e^{-2im\varphi}}$之和。这里$m$从$-j_2$隔 1 取到$j_2$。
+**证明**：对调两个因子，得到等价的表示，所以设${j_1\ge j_2}$。仍记${\varphi=\frac\theta2}$。小的那个:term[特征标]{id="math.representation-theory.character"}（character），是各个${e^{-2im\varphi}}$之和。这里$m$从$-j_2$隔 1 取到$j_2$。
 
 $m$和$-m$成对，所以它也等于${\sum_m\cos2m\varphi}$。再乘上$\sin(2j_1+1)\varphi$。由和角公式，
 
@@ -100,29 +100,30 @@ $$
 
 ${j_1\ge j_2}$，所以${j=j_1+m}$都不小于 0。右边每一项就是$\sin\varphi\,\chi_j$。${0<\theta<2\pi}$时，除掉$\sin\varphi$，得${\chi_{j_1}\chi_{j_2}=\sum_j\chi_j}$。两边都是连续函数，所以两头也成立。
 
-:term[特征标]{id="math.representation-theory.character"}（character）相同，由[数权的那条定理](lesson:math.representation-theory.su2-representations#thm-weights-determine)，两边等价。
+特征标相同，由[数权的那条定理](lesson:math.representation-theory.su2-representations#thm-weights-determine)，两边等价。
 :::
 
 读法：小的那一份有$2j_2+1$个:term[权]{id="math.representation-theory.weight"}（weight）。每个权把大的编号挪一次，挪到哪里，哪里就有一份。最多加上$j_2$，最少减去$j_2$，所以两头是和与差。
 
-它又叫三角形规则（triangle rule）。长是$j_1$、$j_2$、$j$的三根木条，要能首尾相接，压扁了也算。这只用来记两头，中间的编号还得隔 1 取一个。
+它又叫三角形规则（triangle rule）。$j_1$、$j_2$、$j$像三角形的三条边，哪一条都不超过另两条之和，压扁了也算。
 
-维数对得上，量子力学那一节已经加过。边界情况还有几个：
+回头看费米的实验。后面会说到，π 介子的编号是 1。质子和中子合称核子（nucleon），编号是$\frac12$。
+
+$V_1\otimes V_{1/2}$只拆得出两份，编号是$\frac32$和$\frac12$。所以取定能量、方向和自旋以后，散射只剩两个数，见例 2。核力再复杂也这样，只要它分不清电荷。
+
+边界情况：
 
 - ${j_2=0}$时只有一份，就是$V_{j_1}$自己。乘上:term[平凡表示]{id="math.representation-theory.trivial-representation"}（trivial representation），什么也没变。
-- 忘了先排大小也不会错。拿${j_1=0}$、${j_2=1}$来试，右边是${-\sin\varphi+\sin\varphi+\sin3\varphi}$。前两项抵消，仍旧只剩$V_1$。
-- 两个都是整数时，每一份都能给:term[旋转群]{id="math.representation-theory.rotation-group"}（rotation group）$\SO(3)$用，规则照旧。两个都是半整数时，单独一个不能给它用，乘起来却个个能用，两个负号抵消了。
-- 一个整数配一个半整数，拆出来的全是半整数。
+- $j_1$、$j_2$都是整数时，每一份都能给:term[旋转群]{id="math.representation-theory.rotation-group"}（rotation group）$\SO(3)$用，规则照旧。
+- 设$l$是正整数，拿$V_1$去乘$V_l$。拆出来是三份，编号是$l$自己，加上大 1 和小 1 的两个。[张量积](lesson:math.representation-theory.tensor-products)第 3 题把这条规律当已知，现在补上了证明。
 
-拿$V_1$去乘$V_l$，$l$是正整数，拆出来是三份。编号是$l$自己，加上大 1 和小 1 的两个。[张量积](lesson:math.representation-theory.tensor-products)第 3 题把这条规律当已知，用它推过晶体里的能级，现在补上了证明。
+别的群没有这样干净。[$A_4$的 3 维表示](lesson:math.representation-theory.tensor-products#thm-tensor-multiplicity)自己乘自己，里面它自己就有两份。$\SU(2)$的两个:term[不可约表示]{id="math.representation-theory.irreducible-representation"}（irreducible representation）相乘，从来不重。所以报出$j$和$m$，就指明了是哪个状态。
 
-有限群是[拿内积来数份数](lesson:math.representation-theory.tensor-products#thm-tensor-multiplicity)。那条定理只写了有限群，把求和换成$\SU(2)$上的平均，也说得通。$\chi_j$两两正交，长度是 1，所以${\int\chi_j\chi_{j_1}\chi_{j_2}\,\dd U}$就是$V_j$的份数。三角形规则说，它不是 1 就是 0。
+### 441 个状态，21 架梯子
 
-别的群没有这样干净。[$A_4$的 3 维表示](lesson:math.representation-theory.tensor-products#thm-tensor-multiplicity)自己乘自己，里面它自己就有两份。$\SU(2)$的两个不可约表示相乘，从来不重。所以报出$j$和$m$，就指明了是哪个状态。
+编号一大，差别就看得出来。$V_{10}\otimes V_{10}$有 441 个状态。一级一级降，要先后找 21 架梯子的顶，每找一架，都得和已经降出来的那些正交。照三角形规则，一眼就看出从 0 到 20 各一架。
 
-### 还一笔账
-
-量子力学那一节把[角动量耦合的定理](lesson:physics.quantum-mechanics.adding-angular-momenta#thm-angular-momentum-addition)写了出来，没有证。难处是说清每个$j$都有，又只出现一次。现在一句一句对。
+量子力学那一节写过[角动量耦合的定理](lesson:physics.quantum-mechanics.adding-angular-momenta#thm-angular-momentum-addition)，说的就是这件事，当时没有证。现在证得出来了。
 
 ::anchor{id="thm-coupling-complete"}
 **定理（角动量的耦合，coupling of angular momenta）**　设系统 1 的状态空间是一架$2j_1+1$级的梯子，系统 2 的是一架$2j_2+1$级的梯子，两者分得清，$2j_1$、$2j_2$都是非负整数。$\hat{\vb J}_1$、$\hat{\vb J}_2$依次是两者的角动量算符，${\hat{\vb J}=\hat{\vb J}_1+\hat{\vb J}_2}$。则$\hat J^2$的本征值恰好是$j(j+1)\hbar^2$，$j$从${\lvert j_1-j_2\rvert}$隔 1 取到${j_1+j_2}$，每个$j$恰好有一架$2j+1$级的梯子。$j$、$m$取定以后，$\hat J^2$、$\hat J_z$共同的归一化本征态$\ket{j,m}$不计相位恰好有一个，它们合起来是正交规范基。
@@ -141,13 +142,11 @@ $j$不同，$j(j+1)$就不同。所以$\hat J^2$取$j(j+1)\hbar^2$的状态，�
 $\hat J^2$、$\hat J_z$都是厄米算符，本征值有一个不同，两个状态就正交。个数是各份维数之和，等于整个空间的维数，所以它们是正交规范基。
 :::
 
-读法：那边要把每一级的状态仔细数过，这里只比了两列迹。数状态的活，由:term[特征标]{id="math.representation-theory.character"}（character）包办了。
-
-编号一大，差别就看得出来。$V_{10}\otimes V_{10}$有 441 个状态。一级一级降，要先后找 21 架梯子的顶，每找一架，都得和已经降出来的那些正交。照三角形规则，一眼就看出从 0 到 20 各一架。
+读法：两份角动量合起来，每个许可的$j$都有，又都只有一架梯子。不必把每一级的状态仔细数过，比两列迹就够了。
 
 ### 每配掉一对，少 1
 
-三份在哪里，还没有指出来。把状态写成多项式，最高的一级能直接写出来。
+有哪几份知道了，每一份在哪里还没有指出来。把状态写成多项式，最高的一级能直接写出来。
 
 前一份$V_{j_1}$照旧用变量$z_1$、$z_2$。后一份$V_{j_2}$换用$w_1$、$w_2$，免得混。把$p\otimes q$对应到乘积${p(z_1,z_2)\,q(w_1,w_2)}$，两边的单项式一一配上。
 
@@ -175,7 +174,9 @@ $$
 
 $z_2$、$w_2$的权都是$\frac12$，行列式的权是 0，权相加。所以$P_k$的权是${\frac{2j_1-k}2+\frac{2j_2-k}2=j}$。
 
-把$P_k$照各份分开。每一块的权都是$j$，升一次都是 0。这样的向量，只有$V_j$那一份的最高一级才有。所以$P_k$全在$V_j$里。
+把$P_k$照各份分开。每一块的权都是$j$，升一次都是 0。在编号是$j'$的那一份里，升一次得 0 的只有最高一级，它的权是$j'$。编号不是$j$的份里，就算有权$j$的一级，它也不在顶上，升了不会是 0。
+
+所以不是零的块，只能在$V_j$那一份里，正是它最高的一级。$P_k$是几个非零多项式之积，不是零，所以最高的一级就是它的倍数。
 :::
 
 读法：每配掉一对单态，总的编号就少 1。一对也不配，是$j_1+j_2$。小的那一份全配光，就到了两者之差。三角形规则的两头，这里看得见。
@@ -251,7 +252,7 @@ $V_j$乘上$V_{1/2}$，编号大半格、小半格的各有一份。${j=0}$时�
 设对$n$成立。$V_{1/2}^{\otimes n}$里的每一份，再乘上一个$V_{1/2}$，编号大半格、小半格的各给出一份，小到零以下的不算。所以每种$n$步的走法，恰好接上每个许可的下一步。
 :::
 
-读法：份数就是路的条数。每走一条路，是一种不同的合法。
+读法：份数就是路的条数。每条路是一种不同的合成办法。
 
 例如${n=4}$，停在 0 的有 2 条，停在 1 的有 3 条，停在 2 的有 1 条。维数是${2\times1+3\times3+1\times5=16}$，正好是$2^4$。
 
@@ -268,7 +269,9 @@ $V_j$乘上$V_{1/2}$，编号大半格、小半格的各有一份。${j=0}$时�
 
 读法：转的是「是质子还是中子」，不是空间里的方向。所以它虽然带一个「旋」字，和转动没有关系。
 
-质子、中子是$V_{1/2}$，:term[权]{id="math.representation-theory.weight"}（weight）依次是$\frac12$、$-\frac12$。三种 π 介子是$V_1$，带正电的权是 1，不带电的是 0，带负电的是$-1$。有的书把质子和中子的正负号取反。
+质子、中子是$V_{1/2}$，:term[权]{id="math.representation-theory.weight"}（weight）依次是$\frac12$、$-\frac12$。有的书把两个正负号取反。
+
+三种 π 介子几乎一样重，核力又把它们互相变来变去，所以归成一份。三维的不可约表示只有$V_1$。带正电的权是 1，不带电的是 0，带负电的是$-1$。
 
 为什么这样定义：「核力分不清电荷」写成式子，就是它和这个$\SU(2)$的每个元素能换先后。前面的定理于是全部能用，一个字也不必改。
 
@@ -319,7 +322,7 @@ $$
 
 再看规则。应力是对称矩阵，只有$V_0$和$V_2$。规则和转动能换先后，由[舒尔引理](lesson:math.representation-theory.schur-lemma#thm-schur)，不:term[等价]{id="math.representation-theory.equivalent-representations"}（equivalent）的两份之间只能是零。等价的，[只差一个倍数](lesson:math.representation-theory.schur-lemma#thm-hom-dimension)。
 
-所以${V_0\to V_0}$一个数，${V_2\to V_2}$一个数，一共两个。这是在复数上数的，[实数上个数一样](lesson:math.representation-theory.tensor-products#thm-invariant-tensors)，张量积那一节说过理由。
+所以${V_0\to V_0}$一个数，${V_2\to V_2}$一个数，一共两个。这是在复数上数的，[实数上个数一样](lesson:math.representation-theory.tensor-products#thm-invariant-tensors)，张量积那一节说过理由。那条理由只看方程的系数，群有没有限不要紧。
 
 $V_1$那一份无处可去，只能送成零。所以光打转不引起内摩擦，费力的是边拉边压的那一块。
 
@@ -335,7 +338,11 @@ $$
 
 $\mathrm n$是中子。设核力分不清电荷，又假设在那个能量上，只有总:term[同位旋]{id="math.representation-theory.isospin"}（isospin）$\frac32$的一份在起作用。三种机会的比是多少？
 
-**为什么想到这么做**：取定能量和散射的方向，散射就是一个线性算子$S$。它作用在 π 和核子的种类上，和同位旋的$\SU(2)$能换先后。力的细节再复杂，:term[舒尔引理]{id="math.representation-theory.schur-lemma"}（Schur's lemma）也只给它留下很少几个数。
+**为什么想到这么做**：机会既和方向有关，又和核子的自旋有关。先把它们都取定：能量多少，往哪个方向弹，碰撞前后自旋各是什么。
+
+这样一来，剩下能变的只有粒子的种类。散射就是一个线性算子$S$，只作用在 π 和核子的种类上，和同位旋的$\SU(2)$能换先后。力的细节再复杂，:term[舒尔引理]{id="math.representation-theory.schur-lemma"}（Schur's lemma）也只给它留下很少几个数。
+
+这里的$S$只管散射开的那一份，没有散射就是 0。
 
 **推导**：π 是$V_1$，核子是$V_{1/2}$，${V_1\otimes V_{1/2}=V_{3/2}\oplus V_{1/2}}$，各一份。由[几份互不等价时的那条定理](lesson:math.representation-theory.schur-lemma#thm-intertwiner-blocks)，$S$在两份上各乘一个数。照假设，在$V_{1/2}$上乘 0，在$V_{3/2}$上乘$a$。
 
@@ -353,11 +360,15 @@ $$
 S\ket{\pi^-\mathrm p}=\sqrt{\tfrac13}\,a\,\ket{\tfrac32,-\tfrac12}=\tfrac{\sqrt2}3\,a\,\ket{\pi^0\mathrm n}+\tfrac13\,a\,\ket{\pi^-\mathrm p}.
 $$
 
-机会是振幅的模平方。第一种是$\lvert a\rvert^2$，后两种是它的$\frac29$和$\frac19$。比就是${9:2:1}$。带负电的 π 合起来是 3，带正电的是 9，正好三倍。
+机会是振幅的模平方。第一种是$\lvert a\rvert^2$，后两种是它的$\frac29$和$\frac19$。比就是${9:2:1}$。
+
+换一个方向、换一种自旋，$a$会变，比不变。所以各个方向、各种自旋加起来，还是这个比。
+
+带负电的 π 合起来是 3，带正电的是 9，正好三倍。
 
 **白话**：力全藏在$a$里，一除就约掉了。剩下的比，只是「从 1 和$\frac12$里取出$\frac32$」的算术。
 
-三倍不是对称自己给的，它还靠「只有$\frac32$管事」这条假设。布吕克纳猜那里有一个同位旋$\frac32$的共振，在它附近，这条假设才好用。能量低得多时，两份都有份，比就不是这个数。
+三倍不是对称自己给的，它还靠「只有$\frac32$管事」这条假设。布吕克纳猜那里有一个同位旋$\frac32$的共振（resonance），在它附近，这条假设才好用。能量低得多时，两份都有份，比就不是这个数。
 
 ## 常见误区
 
