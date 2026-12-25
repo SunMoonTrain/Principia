@@ -49,7 +49,7 @@ export const verification: Verification = {
   lesson: 'physics.condensed-matter.crystal-diffraction',
   notes: {
     p1: '像素的间隔由墙上的距离反求：55.1 μm，460.7，填 460（四舍五入到两位）。第二空：一个亮方格里逐点扫，只有正中心多一个亮点的排法，2×2 以内试遍 0/1 之外的一般明暗，只有棋盘，重复的一块最少 2 个像素。常见的错：把 1.93 cm 当成到淡点的距离得 326 或 651；第二空填 4、5；都判错。',
-    p2: '4×4×4 个立方体的棋盘，逐个离子加。(111) 处的光强：A 0.444、B 0、C 0.199、D 0、E 0.00044，所以 B、D、E。',
+    p2: '4×4×4 个立方体的棋盘，逐个离子加，(111) 和 (200) 的光强相比：中子氯化钾 0.199、中子氟化锂 4.05、中子溴化铷 0.00044、X 射线氟化钠 0、X 射线氟化锂 0.444。再用一格两个离子的式子算一遍，一致。D 另查：X 射线下氟化钠看得见的反射，和边长减半的简单立方完全一样，氯化钾也这样。所以 A、B、D。',
     p3: '三种点阵各自逐点加出哪些圈亮，再用一个边长去对七个角。体心最多差 0.05°，简单立方、面心对不上（差 1° 以上）。最近的距离 0.248。常见的错：当成简单立方 0.203，把边长当答案 0.287，把 2θ 当 θ 得 0.126，都判错。',
     p4: '把黏度逐步加大，重算 e、阿伏伽德罗常量、层间距、波长，到 0.15406 为止：0.417，填 0.42。常见的错：不开立方根 0.14，忘了 2/3 次方 0.63，直接答 0.21，都判错。',
   },
@@ -88,13 +88,33 @@ export const verification: Verification = {
           }
 
     // ---------- p2 ----------
-    const g111: Vec = [2 * Math.PI, 2 * Math.PI, 2 * Math.PI];
-    const light = (f1: number, f2: number) => brightness(block(chessboard(f1, f2), 4), g111);
-    const seen = [light(2, 10), light(10, 10), light(3.67, 9.58), light(36, 36), light(7.09, 6.8)];
-    agree(seen[0], 0.4444, 'p2 A：氟化锂', 1e-3);
-    agree(seen[2], 0.199, 'p2 C：氯化钾、中子', 1e-2);
-    agree(seen[4], 4.36e-4, 'p2 E：溴化铷、中子', 1e-2);
-    const p2 = chosen(seen.map((s) => s < 0.01));
+    // (111) 和 (200) 的光强之比：逐个离子加一遍，再用 ((f1 − f2)/(f1 + f2))² 算一遍
+    const at = (h: number, k: number, l: number): Vec => [2 * Math.PI * h, 2 * Math.PI * k, 2 * Math.PI * l];
+    const ratio = (f1: number, f2: number, what: string) => {
+      const salt = block(chessboard(f1, f2), 4);
+      const summed = brightness(salt, at(1, 1, 1)) / brightness(salt, at(2, 0, 0));
+      check(Math.abs(summed - ((f1 - f2) / (f1 + f2)) ** 2) < 1e-9, `p2：${what}，两种算法一致`);
+      return summed;
+    };
+    const lost = 0.01;
+    // 看上去像边长减半的简单立方：看得见的反射正好是三个数全为偶数的
+    const looksSimple = (f1: number, f2: number) => {
+      const salt = block(chessboard(f1, f2), 2);
+      for (let h = 0; h <= 4; h++)
+        for (let k = 0; k <= 4; k++)
+          for (let l = 0; l <= 4; l++)
+            if (brightness(salt, at(h, k, l)) > 1e-6 !== (h % 2 === 0 && k % 2 === 0 && l % 2 === 0)) return false;
+      return true;
+    };
+    check(ratio(18, 18, 'X 射线、氯化钾') < lost && looksSimple(18, 18), 'p2 题干：X 射线下氯化钾没有 (111)，像简单立方');
+    check(ratio(10, 18, 'X 射线、氯化钠') > lost && !looksSimple(10, 18), 'p2 题干：食盐有 (111)');
+    const p2 = chosen([
+      ratio(3.67, 9.58, '中子、氯化钾') > lost,
+      ratio(-1.9, 5.65, '中子、氟化锂') > 1,
+      ratio(36, 36, 'X 射线、溴化铷') < lost && ratio(7.09, 6.8, '中子、溴化铷') > lost,
+      looksSimple(10, 10),
+      ratio(2, 10, 'X 射线、氟化锂') < lost,
+    ]);
 
     // ---------- p3 ----------
     const bases: Record<string, Atom[]> = {
