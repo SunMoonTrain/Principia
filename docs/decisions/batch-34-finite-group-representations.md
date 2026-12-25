@@ -31,6 +31,7 @@
 - `schur-lemma`、`maschke-theorem` 已写完（2026-12-25）。`schur-lemma` 第 1 题也改成填数，字母表里它的 A、C、E 空出来了。可引：`thm-schur`、`thm-schur-scalar`、`thm-hom-dimension`、`thm-intertwiner-blocks`、`thm-abelian-one-dimensional`、`thm-cyclic-irreducibles`、`thm-bit-irreducibles`、`thm-center-scalar`。
 - 已用掉的题材：石英涂蜡、照片滤镜、条纹拍糊、狄利克雷的末位 7、伯努利的两个球、孔多塞的 81 张票、弗罗贝尼乌斯的三种数系和八元数、纳维和泊松与格林的弹性数（`tensor-products` 第 1 题别再从头讲）；虫蛀的册子补缺页、五只虫子、钨的 109.5°、铁单晶的 3:4、马施克的原定理、星期几的平均、赫尔维茨、叠印病毒照片。
 - `characters` 第 8 题让读者在 $S_3$ 上由弗罗贝尼乌斯的乘法规矩定出三行特征标，`regular-representation` 第 8 题的草案和它撞了：写那一节时换掉，或者只留「维数从哪里看出来」。它的例 2 已把六个面拆成 3+1+2，`orthogonality-relations` 例 2 直接引，别从头再拆；`orthogonality-relations` 第 2 题的选项 $(2,0,2)$ 也撞了，换掉。
+- `orthogonality-relations` 已写完：`regular-representation` 第 2 题草案「100 个元素的群，维数都不超过 9」和它第 2 题的一个选项同一个道理，换掉；它的例 1、例 2 已得出立方体 24 个旋转的平凡、2 维和两个 3 维共四个不可约特征标，`character-tables` 只差一个 1 维的，回指；它第 5 题（4）已由迹求出正十二面体各种轴的根数和 60 个转动，`character-tables` 第 6 题别再问。
 - 术语「旋转群」专指 $\SO(3)$，别的写「立方体的 24 个旋转组成的群」。
 - 宏已补：`\Z`、`\Q`、`\T`、`\HT`、`\vb`、`\uv`、`\sgn`、`\im`、`\ord`、`\normal`、`\Sym`、`\SL`、`\dd`、`\dv`、`\pdv`、`\Re`、`\Im`、`\ket` 等。
 

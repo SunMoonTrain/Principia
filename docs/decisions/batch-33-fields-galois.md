@@ -29,6 +29,8 @@
 - `finite-abelian-groups#thm-exponent`（最大的阶是每个阶的倍数）、`#thm-cyclic-criterion` 可引。
 - 「每个类的 $p$ 次方是它自己」写在 `integral-domains#thm-freshman-dream` 后面的正文里，没有单独的锚点。
 - `solvable-groups` 第 4、5、7、8 题用过伽罗瓦的 20 种换法、四次方程的 24→12→4→2→1、费拉里 1540 年、凯莱 1861 年的六次方程，伽罗瓦线上的节回指，别重做。
+- `orthogonality-relations`（群表示论）第 1 题用过拉格朗日 1770 年前后的 $(x+\omega y+\omega^2z)^3$，问的是符号表示的重数和 $-27$；`radical-extensions` 第 5 题草案问 $t^3$ 在不在域 $F$ 里，不是一问，可以留，回指一句，别从头介绍他。
+- `unique-factorization` 用过梅钦、策梅洛、戴德金的十五个数；`maximal-ideals` 第 6 题用过奇波拉的开平方。
 - `ideals` 第 8 题用过柯西的 $\R[x]/(x^2+1)$ 和科克尔的 $j$。
 
 采纳的设计意见：
