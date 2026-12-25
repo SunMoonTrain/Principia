@@ -930,3 +930,32 @@ glossary:
       整环里两个元素只差一个可逆的因子，就说它们相伴。整数里就是相等或互为相反数。
     definedIn: math.abstract-algebra.euclidean-domains
     anchor: def-associate
+  - id: math.abstract-algebra.irreducible-element
+    zh: |
+      不可约元
+    en: |
+      irreducible element
+    brief: |
+      整环里不是$0$、也不可逆的元素，每次写成两个元素之积，总有一个可逆。$\Z$里就是素数和它们的相反数。
+    definedIn: math.abstract-algebra.unique-factorization
+    anchor: def-irreducible-element
+  - id: math.abstract-algebra.prime-element
+    zh: |
+      素元
+    en: |
+      prime element
+    brief: |
+      整环里不是$0$、也不可逆的元素，整除一个积，就整除其中至少一个因子。素元都不可约，反过来不一定。
+    definedIn: math.abstract-algebra.unique-factorization
+    anchor: def-prime-element
+  - id: math.abstract-algebra.unique-factorization-domain
+    zh: |
+      唯一分解整环
+    en: |
+      unique factorization domain
+    abbr: |
+      UFD
+    brief: |
+      非零、不可逆的元素都是有限个不可约元之积的整环，并且不计次序和相伴，写法只有一种。主理想整环都是。
+    definedIn: math.abstract-algebra.unique-factorization
+    anchor: def-ufd
