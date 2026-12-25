@@ -4,8 +4,10 @@
 //
 // p1 把 1 放进素数表，五句话各自在一段范围里逐个找反例；没有反例的 A、B、C 另有理由：
 //   A：1 整除一切整数。B：原来的分解照样是分解。C：别的素数照旧，1 = 1² + 0²。
-// p2 把 81 拆成两块的办法全列出来，只留两块都拆不动的；拆不拆得动也靠逐个试除。
-// p3 斜边 769 的全部整数直角三角形，直接枚举短边。
+// p2 从 81 起，每次除掉一个拆不动的因数，一直拆到 ±1，把出现过的块数全收下来；拆不拆得动靠逐个试除。
+//    另一种算法只看范数：先求出全部拆不动的数的范数，再数 3^8 怎样凑，三块那种另查。
+// p3 一种算法用大整数直接乘 (x ± i)^|m| (y ± i)^|n|，看实部、虚部是不是有一个为 0 或绝对值相等，系数到 ±24；
+//    另一种看 x² + 1、y² + 1 的奇素因数（连同它们落在哪一边），系数不设限。
 // p4 每 n 格空 1 格的正方形空位网：把 Z² 的指数 n 的子群逐个列出（埃尔米特标准形），
 //    看转 90° 以后是不是自己；另由边矢量 (a, b)、a² + b² = n 数一遍。两种数法比到 n = 200，找最小值用第二种。
 //
@@ -95,6 +97,71 @@ function twoBlocks(z: Pair, m: number): [Pair, Pair][] {
     const v = quotient(z, u, m);
     return v !== null && irreducible(u, m) && irreducible(v, m) ? [[u, v]] : [];
   });
+}
+
+/** 把 z 拆成不可约元之积，块数的全体。同一个数只算一次；相伴的（差正负号）合并。 */
+function blockCounts(z: Pair, m: number, bricks: Pair[], memo = new Map<string, Set<number>>()): Set<number> {
+  const rep: Pair = z[0] < 0 || (z[0] === 0 && z[1] < 0) ? [0 - z[0], 0 - z[1]] : z;
+  const key = String(rep);
+  const known = memo.get(key);
+  if (known) return known;
+  const out = new Set<number>();
+  if (norm(rep, m) === 1) out.add(0);
+  else
+    for (const u of bricks) {
+      const v = quotient(rep, u, m);
+      if (v !== null) for (const k of blockCounts(v, m, bricks, memo)) out.add(k + 1);
+    }
+  memo.set(key, out);
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// p3
+// ---------------------------------------------------------------------------
+
+const PAIRS: Pair[] = [[2, 3], [3, 7], [5, 7], [5, 239], [4, 13]];
+
+/** (x ± i)^|m|，m < 0 时用共轭；大整数。 */
+function bigPower(x: number, m: number): [bigint, bigint] {
+  let [a, b] = [1n, 0n];
+  const s = m < 0 ? -1n : 1n;
+  for (let k = 0; k < Math.abs(m); k++) [a, b] = [a * BigInt(x) - b * s, a * s + b * BigInt(x)];
+  return [a, b];
+}
+
+/** 系数在 ±top 以内，有没有配成的（m ≥ 0 就够，整个反号不影响）。 */
+function pairedBySearch([x, y]: Pair, top: number): boolean {
+  for (let m = 0; m <= top; m++) {
+    const [a, b] = bigPower(x, m);
+    for (let n = -top; n <= top; n++) {
+      if (m === 0 && n === 0) continue;
+      const [c, d] = bigPower(y, n);
+      const [re, im] = [a * c - b * d, a * d + b * c];
+      if (re === 0n || im === 0n || re === im || re === -im) return true;
+    }
+  }
+  return false;
+}
+
+/** x² + 1 的奇素因数，带正负号的次数；正负号记 x 模 p 落在两个平方根里的哪一个。 */
+function sides(x: number): Map<number, number> {
+  const out = new Map<number, number>();
+  let rest = x * x + 1;
+  while (rest % 2 === 0) rest /= 2;
+  for (let p = 3; rest > 1; p += 2)
+    while (rest % p === 0) {
+      rest /= p;
+      out.set(p, (out.get(p) ?? 0) + (2 * (x % p) < p ? 1 : -1));
+    }
+  return out;
+}
+
+/** 有不全为 0 的 m、n 使 m·u + n·v = 0，也就是两列成比例。 */
+function pairedByPrimes([x, y]: Pair): boolean {
+  const [u, v] = [sides(x), sides(y)];
+  const rows = [...new Set([...u.keys(), ...v.keys()])].map((p): Pair => [u.get(p) ?? 0, v.get(p) ?? 0]);
+  return rows.every((r) => rows.every((s) => r[0] * s[1] === r[1] * s[0]));
 }
 
 // ---------------------------------------------------------------------------
@@ -216,9 +283,30 @@ function checkOtherNumbers(): void {
   for (const n of [3, 27, 243, 2187]) check(!powers.includes(n), 'p2：取不到的范数');
   check(powers.filter((n) => n === 81).length === 6 && powers.filter((n) => n === 9).length === 2, 'p2：范数 81、9');
 
-  // p3：65 是四个三角形的斜边
-  const legs65 = Array.from({ length: 64 }, (_, k) => k + 1).filter((a) => 2 * a * a < 65 * 65 && Number.isInteger(Math.sqrt(65 * 65 - a * a)));
-  check(legs65.length === 4, 'p3：65');
+  // p2：范数 729 的只有 ±27 和 3 的倍数，都拆得开
+  check(disk(729, 14).filter((z) => norm(z, 14) === 729).every((z) => !irreducible(z, 14)), 'p2：范数 729');
+  // 讲解里的 R：范数不超过 1000 的数，块数都只有一种（卡利茨的判据说它合格）
+  const bricks5 = disk(1000, 5).filter((z) => irreducible(z, 5));
+  const memo5 = new Map<string, Set<number>>();
+  check(disk(1000, 5).every((z) => blockCounts(z, 5, bricks5, memo5).size === 1), 'p2：R 里的块数');
+
+  // p3：三个乘积；斯托默的四对（到 1500）；计算器上的 450 度
+  const product = (x: number, m: number, y: number, n: number): string => {
+    const [a, b] = bigPower(x, m);
+    const [c, d] = bigPower(y, n);
+    return a * c - b * d + ',' + (a * d + b * c);
+  };
+  check(product(2, 1, 3, 1) === '5,5' && product(3, 2, 7, 1) === '50,50' && product(5, 4, 239, -1) === '114244,114244', 'p3：乘积');
+  const found: string[] = [];
+  const cache = new Map(Array.from({ length: 1499 }, (_, k) => [k + 2, sides(k + 2)] as const));
+  for (let x = 2; x <= 1500; x++)
+    for (let y = x + 1; y <= 1500; y++) {
+      const [u, v] = [cache.get(x) as Map<number, number>, cache.get(y) as Map<number, number>];
+      if (u.size === v.size && [...u.keys()].every((p) => v.has(p)) && pairedByPrimes([x, y])) found.push(x + ',' + y);
+    }
+  check(found.join(' ') === '2,3 2,7 3,7 5,239', 'p3：四对');
+  const gap = Math.abs(((33 * Math.atan(1 / 4) - 3 * Math.atan(1 / 13)) * 180) / Math.PI - 450);
+  check(gap > 1e-6 && gap < 1e-4, 'p3：450 度');
 
   // p5：正整数解；y 逐个试，x 到三百万
   const solutions = (k: number): string => {
@@ -230,6 +318,7 @@ function checkOtherNumbers(): void {
     return out.join(' ');
   };
   check(solutions(26) === '1,3 207,35' && solutions(2) === '5,3', 'p5：解');
+  check(Array.from({ length: 8 }, (_, k) => (k + 3) ** 3 - 26).join() === '1,38,99,190,317,486,703,974', 'p5：逐个代');
   check(!disk(3, 26).some((z) => norm(z, 26) === 3), 'p5：范数 3');
   // 「能不能这样推，只看分解是不是唯一」的反例：a² − ab + b² = 1 的六个可逆元，立方只有 ±1
   const omega = (z: Pair, w: Pair): Pair => [z[0] * w[0] - z[1] * w[1], z[0] * w[1] + z[1] * w[0] - z[1] * w[1]];
@@ -243,6 +332,20 @@ function checkOtherNumbers(): void {
     const top = ((a * c - b * d) * Math.cos((m + n) * x) + (a * d + b * c) * Math.sin((m + n) * x)) / 2;
     const low = ((a * c + b * d) * Math.cos((m - n) * x) + (b * c - a * d) * Math.sin((m - n) * x)) / 2;
     check(Math.abs(left - top - low) < 1e-9, 'p6：积化和差');
+  }
+
+  // p6（4）：z = cos x + i sin x，三个式子取点核
+  const over = ([p, q]: Pair, [r, s]: Pair): Pair => [(p * r + q * s) / (r * r + s * s), (q * r - p * s) / (r * r + s * s)];
+  for (const x of [0.3, 1.1, 2.7, 5.2]) {
+    const z: Pair = [Math.cos(x), Math.sin(x)];
+    const plus: Pair = [z[0], z[1] + 1];
+    const minus: Pair = [z[0], z[1] - 1];
+    const twoIz: Pair = [-2 * z[1], 2 * z[0]];
+    const near = (w: Pair, real: number): boolean => Math.hypot(w[0] - real, w[1]) < 1e-12;
+    check(near(over(times(plus, minus, 1), [2 * z[0], 2 * z[1]]), Math.cos(x)), 'p6：cos x');
+    check(near(over(times(plus, plus, 1), twoIz), 1 + Math.sin(x)), 'p6：1 + sin x');
+    const square = over(times(minus, minus, 1), twoIz);
+    check(near([0 - square[0], 0 - square[1]], 1 - Math.sin(x)), 'p6：1 − sin x');
   }
 
   // p7：五行关系、认领的三个、理想里的数
@@ -282,8 +385,8 @@ export const verification: Verification = {
   lesson: 'math.abstract-algebra.unique-factorization',
   notes: {
     p1: '素数表取到 60（含 1），整数取 −20 到 20，2 到 60 的写法最多取 8 个因子；D 的反例是 2 = 1·2，E 的反例是 Z_1',
-    p2: '范数不超过 6561 的数全部试除一遍，两块都拆不动的只有 5 ± 2√−14（连同相反数）',
-    p3: '短边从 1 数到 768',
+    p2: '81 的不可约因数逐个除下去，块数只出现 2 和 4；再按范数凑一遍，三块凑不成',
+    p3: '系数到 ±24 用大整数逐个乘；另按 x² + 1 的素因数判，系数不设限。两种算法一致',
     p4: '指数 n 的子群逐个转 90°，和数边矢量的办法比到 n = 200；最小的 n 从 1 往上数',
   },
   compute() {
@@ -293,18 +396,30 @@ export const verification: Verification = {
     const p1 = statements();
 
     check(irreducible([3, 0], 14), 'p2：3 应当拆不动');
-    const blocks = twoBlocks([81, 0], 14).flat();
-    const positive = [...new Set(blocks.filter(([a, b]) => a > 0 && b > 0).map(String))];
-    check(positive.length === 1, 'p2：答案不止一组');
-    const p2 = (positive[0] as string).split(',').map(Number);
+    const bricks = disk(6561, 14).filter((z) => quotient([81, 0], z, 14) !== null && irreducible(z, 14));
+    const counts = [...blockCounts([81, 0], 14, bricks)].sort((a, b) => a - b);
+    // 只看范数再算一遍：每块 9 或 81，j 块 9、k 块 81，9^j · 81^k = 81²
+    const norms = [...new Set(bricks.map((z) => norm(z, 14)))].sort((a, b) => a - b);
+    check(norms.join() === '9,81', 'p2：不可约因数的范数');
+    const nines = bricks.filter((z) => norm(z, 14) === 9);
+    const big = bricks.filter((z) => norm(z, 14) === 81);
+    const byNorm: number[] = [];
+    for (let j = 0; j <= 4; j++)
+      for (let k = 0; k <= 2; k++) {
+        if (9 ** j * 81 ** k !== 6561) continue;
+        // 逐个乘出来，看有没有等于 81 的
+        let reach: Pair[] = [[1, 0]];
+        for (let s = 0; s < j + k; s++) reach = reach.flatMap((z) => (s < j ? nines : big).map((w) => times(z, w, 14)));
+        if (reach.some((z) => same(z, [81, 0]))) byNorm.push(j + k);
+      }
+    check(byNorm.sort((a, b) => a - b).join() === counts.join(), 'p2：两种算法不一致');
+    const p2 = [Math.min(...counts), Math.max(...counts), counts.length];
 
-    check(!Number.isInteger(Math.sqrt(769 ** 2 - 541 ** 2)) && isPrime(769), 'p3：题面');
-    const legs: Pair[] = [];
-    for (let a = 1; a < 769; a++) {
-      const b = Math.round(Math.sqrt(769 ** 2 - a * a));
-      if (a < b && a * a + b * b === 769 ** 2) legs.push([a, b]);
-    }
-    check(legs.length === 1, 'p3：三角形不止一个');
+    const p3 = PAIRS.flatMap((pair, k) => {
+      const yes = pairedBySearch(pair, 24);
+      check(yes === pairedByPrimes(pair), `p3：${String(pair)} 两种算法不一致`);
+      return yes ? [k + 1] : [];
+    });
 
     for (let n = 1; n <= 200; n++) check(squareSublattices(n) === byEdges(n), `p4：n = ${n} 两种数法不一致`);
     let least = 1;
@@ -314,7 +429,7 @@ export const verification: Verification = {
     return {
       p1: { type: 'choice', value: p1 },
       p2: { type: 'tuple', value: p2 },
-      p3: { type: 'tuple', value: legs[0] as Pair },
+      p3: { type: 'choice', value: p3 },
       p4: { type: 'tuple', value: [squareSublattices(65), least] },
     };
   },
