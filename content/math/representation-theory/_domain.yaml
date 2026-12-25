@@ -605,6 +605,6 @@ glossary:
     en: |
       hook length
     brief: |
-      杨图里一格的钩长，是它自己、同一行右边的格子、同一列下边的格子一共的格数。$n!$除以全部钩长之积，得标准杨表的张数。
+      $n$格的杨图里，一格的钩长是它自己、同一行右边、同一列下边一共的格数。$n!$除以全部钩长之积，得标准杨表的张数。
     definedIn: math.representation-theory.young-diagrams
     anchor: def-hook-length

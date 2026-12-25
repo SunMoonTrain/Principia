@@ -1,6 +1,6 @@
 // 独立验算 math.representation-theory.young-diagrams 的 p1–p4（简单题、中等题）。
 // 只按题意计算，不读标准答案；比对在 lib.ts 的 runVerification 里做。
-// 讲解用杨图、钩长公式和份数公式。这里全不用它们：p1 数类和张成几维，p2、p3 真的去唱票、去排队，p4 一步一步推概率。
+// 讲解用杨图、钩长公式和份数公式。答案不靠它们：p1 数类和张成几维，p2、p3 真的去唱票、去排队，p4 一步一步推概率。p1、p4 另用第二种办法核对。
 // 单独运行：npx tsx tools/verify/math.representation-theory.young-diagrams.ts
 
 import { fileURLToPath } from 'node:url';
@@ -11,7 +11,7 @@ function assert(ok: boolean, what: string): void {
 }
 
 // ---------------------------------------------------------------------------
-// p1：S_7 有几种不可约表示，d 种状态的七重张量积里出现几种
+// p1：S_7 有几种不可约表示，六种状态时缺几种，几种状态时恰好出现 11 种
 // ---------------------------------------------------------------------------
 type Perm = readonly number[];
 
@@ -81,13 +81,25 @@ function kinds(n: number): { classes: number; appearing: number[] } {
   return { classes: list.length, appearing };
 }
 
+/** 把 n 写成至多 parts 个正整数之和、不计次序，有几种。 */
+function partitions(n: number, parts: number, largest = n): number {
+  if (n === 0) return 1;
+  if (parts === 0) return 0;
+  let many = 0;
+  for (let first = Math.min(n, largest); first > 0; first--) many += partitions(n - first, parts - 1, first);
+  return many;
+}
+
 function p1(): number[] {
   const three = kinds(3);
   assert(three.classes === 3 && three.appearing.slice(0, 3).join() === '1,2,3', 'p1：三样东西，两种状态时应当有两种');
   const { classes, appearing } = kinds(7);
-  const least = appearing.findIndex((k) => k === classes) + 1;
-  assert(least > 0, 'p1：状态够多时应当全部出现');
-  return [classes, appearing[1], least];
+  // 第二种办法：数行数不超过 d 的图
+  appearing.forEach((k, i) => assert(k === partitions(7, i + 1), `p1：${i + 1} 种状态时两种办法不一致`));
+  assert(classes === partitions(7, 7), 'p1：总数两种办法不一致');
+  const eleven = appearing.flatMap((k, i) => (k === 11 ? [i + 1] : []));
+  assert(eleven.length === 1, 'p1：恰好露出 11 种的状态数应当只有一个');
+  return [classes, classes - appearing[5], eleven[0]];
 }
 
 // ---------------------------------------------------------------------------
@@ -140,7 +152,7 @@ function p3(): number {
 }
 
 // ---------------------------------------------------------------------------
-// p4：盯住一张牌，一步一步推它在 52 个位置上的概率
+// p4：一步一步推一张牌在 52 个位置上的概率。每张牌都一样，乘 52 就是平均有几张在老位置
 // ---------------------------------------------------------------------------
 function p4(): number[] {
   const n = 52;
@@ -159,18 +171,25 @@ function p4(): number[] {
     home.push(where[0]);
   }
   assert(Math.abs(where.reduce((a, b) => a + b, 0) - 1) < 1e-9, 'p4：概率加起来是 1');
-  const q = (home[1] - 1 / n) / (1 - 1 / n);
-  home.forEach((p, k) => assert(Math.abs(p - 1 / n - (1 - 1 / n) * q ** k) < 1e-9, 'p4：题面给的样子对不上'));
-  return [home[50], home.findIndex((p) => p - 1 / n < 0.01)];
+  // 第二种办法：只分「在老位置」「不在」两种情形来推，不用 52 个位置
+  let stay = 1;
+  home.forEach((p, k) => {
+    if (k > 0) stay = stay * (1 - (2 * (n - 1)) / n ** 2) + (1 - stay) * (2 / n ** 2);
+    assert(Math.abs(p - stay) < 1e-9, 'p4：两种办法不一致');
+  });
+  const average = home.map((p) => n * p);
+  const enough = average.findIndex((m) => m - 1 < 1);
+  assert(average.slice(enough).every((m) => m - 1 < 1), 'p4：以后不应当再多出 1 张');
+  return [average[50], enough];
 }
 
 export const verification: Verification = {
   lesson: 'math.representation-theory.young-diagrams',
   notes: {
-    p1: '列出 S₇ 的 5040 个置换，按圈的长短归类。每一类的元素加起来得一个算符，这些算符在 d^7 维空间里张成几维，就出现几种不可约表示；维数用 tr(K_a K_b) 的整数矩阵求秩。d 从 1 走到 8。',
+    p1: '列出 S₇ 的 5040 个置换，按圈的长短归类。每一类的元素加起来得一个算符，这些算符在 d^7 维空间里张成几维，就出现几种不可约表示；维数用 tr(K_a K_b) 的整数矩阵求秩，d 从 1 走到 8。再数至多 d 项的分拆，逐个对上。',
     p2: '280 种唱票次序全部走一遍，每唱一张都比较三个人的票数。',
     p3: '34650 种分排的办法全部走一遍，真的排各列，核对各排没有乱，再数不同的结果。',
-    p4: '在 52 个位置上一步一步推概率，直接读第 50 步，再找第一个多出不到 0.01 的步数。顺带核对了题面给的公式的样子。',
+    p4: '在 52 个位置上一步一步推一张牌的概率，乘 52 得平均张数，直接读第 50 步，再找第一个多出不到 1 张的步数。再用「在、不在老位置」两种情形的递推核对每一步。',
   },
   compute() {
     return {

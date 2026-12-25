@@ -5,10 +5,10 @@ title: |
 goal: |
   会用杨图列出对称群的不可约表示，用钩长公式求出它们的维数，并说明几个同样的东西合在一起时有哪几种对称型。
 prerequisites: [math.representation-theory.tensor-products]
-minutes: 90
+minutes: 102
 summary: |
   $S_n$的不可约表示和$n$格的杨图一一对应，维数由钩长算出。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -17,7 +17,7 @@ status: written
 
 他去问冯·诺伊曼（John von Neumann）。冯·诺伊曼叫他去读舒尔（Issai Schur）讲:term[特征标]{id="math.representation-theory.character"}（character）的文章。26 日，任意$n$个电子的论文也交了出去，前后只隔两个星期。
 
-那里面的答案简单得出奇。把$n$写成几个正整数之和，有几种写法，$n$个一样的东西就有几种对称型。拆一个整数，凭什么管得住电子？
+那里面的答案简单得出奇。把$n$写成几个正整数之和，有几种写法，$n$个一样的东西最多就有几种对称型。拆一个整数，凭什么管得住电子？
 
 ## 讲解
 
@@ -145,7 +145,7 @@ $(2,1,1)$就是两个 1、一个 2、一个 3，排成词有 12 种。$(4)$是�
 ::anchor{id="def-word-representation"}
 设${\lambda=(\lambda_1,\dots,\lambda_k)}$是$n$的分拆。取全部由$\lambda_1$个 1、$\lambda_2$个 2……$\lambda_k$个$k$排成的词，$S_n$照换位置的办法调换它们，得到的:term[置换表示]{id="math.representation-theory.permutation-representation"}（permutation representation）记作$M^\lambda$。
 
-读法：第一行越长，相同的字母越多，对调越看不出来。
+读法：一行有多长，那个字母就重复几次。对调两个相同的字母，看不出来。
 
 边界情况：$M^{(n)}$只有一个词，就是$\mathbf1$。$M^{(1,\dots,1)}$里字母各不相同，每个词由 12…$n$换一次得来，它就是:term[正则表示]{id="math.representation-theory.regular-representation"}（regular representation）。
 
@@ -189,11 +189,23 @@ $$
 ::anchor{id="thm-specht"}
 **定理**　设${n\ge1}$。把$n$的分拆排成一列，第一行长的在前，第一行一样长就比第二行，照此往下。则每个$M^\lambda$里，恰有一种:term[不可约表示]{id="math.representation-theory.irreducible-representation"}没有在前面的各个$M^\mu$里出现过，而且它在$M^\lambda$里只有一份，记作$S^\lambda$。不同的$\lambda$给出不:term[等价]{id="math.representation-theory.equivalent-representations"}的$S^\lambda$，$S_n$的每种不可约表示都等价于其中一个。
 
-这是定理，这里不证。${n=4}$的已经在上面逐个对过了。
+这是定理，这里不证。
+
+这一节一共有五条定理只叙述、不证，各拿小的图核对：
+
+- 每个图配一种，就是上面这一条。${n=4}$的，刚才逐个对过了。
+- 怎样把$S^\lambda$挑出来。拿三个电子的 8 维空间验。
+- 撤走一个东西以后怎样拆。拿$S_4$的两种迹验。
+- 维数的公式。拿四个小图验，两行的图在第 5 题里证。
+- 图翻过来是哪一种。拿$S_4$的五种验。
+
+别的定理，都从这五条和前面的小节推出来，写了证明。
 
 读法：一个:term[杨图]{id="math.representation-theory.young-diagram"}，一种对称型，不重也不漏。$S^\lambda$的上标写着图，指的是一种对称型。$S_n$的下标写着数，指的是群。
 
-为什么要照这个次序：第一行长的，相同的字母多，词最少，只容得下最简单的对称型。字母越分越散，新的才一种一种冒出来。
+为什么要照这个次序：$M^\lambda$里装的对称型，除了$S^\lambda$自己，图都排在$\lambda$前面。照这个次序走到$\lambda$，别的都见过了，新的只剩一种。
+
+倒过来就不灵。要是从$(1,1,1,1)$看起，五种一齐冒出来，分不清谁配谁。
 
 三种有名字的，现在能认出来。
 
@@ -212,9 +224,22 @@ $$
 
 ### 行里相加，列里相减
 
-知道有这么一份，怎样把它从$M^\lambda$里挑出来？1900 年，杨（Alfred Young）给出一个办法。他是英国人，后来当了乡村牧师。
+知道有这么一份，怎样把它从$M^\lambda$里挑出来？先拿三个不同的字母试。1、2、3 有六种排法，张成 6 维，就是$S_3$的:term[正则表示]{id="math.representation-theory.regular-representation"}。里面混着三样：一份$\mathbf1$，一份$\sgn$，两份$V_{\mathrm{std}}$。
 
-不变的好办，把换位置的结果全加起来。变号的也好办，加的时候各乘上符号。夹在中间的，两样都做一点：行里相加，列里相减。
+怎样只留中间那样？两头的各有一个弱点。
+
+- 对调第 1、第 2 个位置，和原来的相加。在$\sgn$里，对调要变号，加起来是 0。
+- 对调第 1、第 3 个位置，从原来的里减去。在$\mathbf1$里，对调什么也没变，减出来是 0。
+
+两步接着做，两头都没了。拿 123 试一次。第一步得$123+213$，第二步得
+
+$$
+123+213-321-312 .
+$$
+
+系数加起来是 0，$\mathbf1$不在里面了。各乘上排列的符号再加，是${1-1+1-1=0}$，$\sgn$也不在里面了。剩下的全在中间那样里。
+
+1900 年，杨（Alfred Young）给出的办法就是这样：行里相加，列里相减。他是英国人，后来当了乡村牧师。
 
 ::anchor{id="def-young-symmetrizer"}
 设$S_n$在$V$上有一个:term[表示]{id="math.representation-theory.representation"}，在$n$格的:term[杨图]{id="math.representation-theory.young-diagram"}$\lambda$里填 1 到$n$，每个数用一次，记作$T$。算子$c_T$分两步做：先取全部只在各行之内调换数的置换，各作用一遍，加起来；再取全部只在各列之内调换数的置换，各作用一遍，乘上自己的符号，加起来。$c_T$叫作杨对称化子（Young symmetrizer）。
@@ -223,17 +248,7 @@ $$
 
 先看${n=2}$。图是一行时，$c_T$把${\vb v\otimes\vb w}$变成${\vb v\otimes\vb w+\vb w\otimes\vb v}$，落进:term[对称平方]{id="math.representation-theory.symmetric-square"}（symmetric square）。图是一列时，中间换成减号，落进:term[反对称平方]{id="math.representation-theory.alternating-square"}（alternating square）。
 
-再看${n=3}$，图是$(2,1)$，第一行填 1、2，第二行填 3。第一步加上对调位置 1、2 的结果，第二步减去对调位置 1、3 的结果。作用在词上，
-
-$$
-\begin{aligned}
-112&\ \longmapsto\ 2(112-211),\\
-123&\ \longmapsto\ 123+213-321-312,\\
-111&\ \longmapsto\ 0 .
-\end{aligned}
-$$
-
-第一行出来的，正是开头那个$\vb u$的 2 倍。
+再看${n=3}$，图是$(2,1)$，第一行填 1、2，第二行填 3。对 123 做的正是刚才那两步。换成 112，得$2(112-211)$。朝上写 1，朝下写 2，这就是开头那个$\vb u$的 2 倍。
 
 ::anchor{id="thm-young-symmetrizer"}
 **定理**　设$S_n$在有限维空间$V$上有一个表示，$T$是$n$格的杨图$\lambda$的一种填法，$c_T$是它的杨对称化子。则$c_T$的像的维数，等于$S^\lambda$在$V$里的:term[重数]{id="math.representation-theory.multiplicity"}（multiplicity）。从像里任取一个不为零的向量，让$S_n$挪动它，张成的子空间恰是一份$S^\lambda$。
@@ -242,16 +257,16 @@ $$
 
 读法：$c_T$从每一份$S^\lambda$里各挑出一个方向，别的对称型一律清零。
 
-拿 8 维空间验一次，还用上面那个$T$。朝上写 1，朝下写 2。111 和 222 变成 0。
+拿 8 维空间验一次，还用上面那个$T$。111 和 222 变成 0。
 
 - 112、121、211 依次变成${112-211}$的$2,-1,-1$倍。
 - 122、212、221 依次变成${122-221}$的$1,1,-2$倍。
 
 像是 2 维，$V_{\mathrm{std}}$正好两份。
 
-为什么要先行后列，不能只做一样：只做列，三个字母的词里还混着$\sgn$。只做行，还混着$\mathbf1$。
+为什么两样都要做：看刚才的 123，只做列，还混着$\sgn$。只做行，还混着$\mathbf1$。先后只是约定，先列后行也挑得出同一种对称型，方向一般不同。
 
-边界情况：格子里的数换个填法，$c_T$会变，挑出的方向也变，挑的还是同一种对称型。
+边界情况：格子里的数换个填法，$c_T$一般会变，挑出的方向也跟着变，挑的还是同一种对称型。只有一行或一列的图，怎样填都是同一个。
 
 ### 竖着的格子，要靠状态撑起来
 
@@ -272,6 +287,8 @@ $$
 再设行数不超过$d$。$M^\lambda$的词用到的字母不多于$d$个，全在$V^{\otimes n}$里。所以$M^\lambda$是$V^{\otimes n}$的一部分，它里面有$S^\lambda$。
 :::
 
+这个证明用到了$S^\lambda$的来历和杨对称化子那两条，它们都没有证。${n=3}$时，下面用迹另算一遍。
+
 边界情况：${d=1}$时，只有一行的图。全是同一个状态，怎样换都看不出。
 
 ${n=3}$时，各有几份，用迹就算得出来。$S_3$的不动、对调、轮换，迹依次是$d^3,d^2,d$。和三行做内积，份数是
@@ -290,13 +307,14 @@ $$
 
 $S^\lambda$是几维？${n=4}$有表可查，再大就没有了。换个办法，从小往大长。
 
-让$S_4$只调换前三个，第四个站着不动，剩下的就是$S_3$。把两种$S^\lambda$在$S_3$的不动、对调、轮换三类上的迹抄出来，对着$S_3$的表拆：
+让$S_4$只调换前三个，第四个站着不动，剩下的就是$S_3$。拿$S^{(3,1)}$做一遍。前三个里不动、对调两个、轮换三个，放在$S_4$里，还是不动、对调两个、轮换三个。所以从$S_4$的表里照抄这三格，迹是$(3,1,0)$。
+
+和$\mathbf1$做内积，${\tfrac16(3+3\cdot1+2\cdot0)=1}$，里面有一份$\mathbf1$。减去它的$(1,1,1)$，剩下$(2,0,-1)$。这正是$S_3$的$V_{\mathrm{std}}$那一行。
+
+$S^{(2,2)}$也照抄，直接就是$(2,0,-1)$。所以只看$S_3$时，
 
 $$
-\begin{array}{lll}
-S^{(3,1)}:&(3,1,0)=(1,1,1)+(2,0,-1)&\text{拆成 }S^{(3)}\oplus S^{(2,1)},\\
-S^{(2,2)}:&(2,0,-1)&\text{就是一份 }S^{(2,1)} .
-\end{array}
+S^{(3,1)}\cong S^{(3)}\oplus S^{(2,1)},\qquad S^{(2,2)}\cong S^{(2,1)} .
 $$
 
 再看图。$(3,1)$拿掉一格，可以变成$(3)$，也可以变成$(2,1)$。$(2,2)$只能拿掉右下角，变成$(2,1)$。
@@ -344,8 +362,23 @@ $$
 
 $(3,2)$的表，一张一张写，有五张。格子有十几个时，动辄几百张，写不过来。能不能看着图就算出张数？
 
+不管大小随便填，有$n!$种。先看它是张数的几倍：
+
+$$
+\begin{array}{ll}
+(2,1):&6\div2=3\\
+(3,1):&24\div3=8\\
+(2,2):&24\div2=12\\
+(3,2):&120\div5=24
+\end{array}
+$$
+
+这些数藏在图上哪里？看$(2,1)$。站在左上角那一格，往右、往下看，连自己看见 3 格。
+
+$(3,1)$也这样看。左上角看见 4 格，它右边那一格看见 2 格，别的两格只看见自己，${4\times2=8}$。另外两个图是不是也这样？先给看见的格数起个名字。
+
 ::anchor{id="def-hook-length"}
-取杨图$\lambda$的一格。这一格自己，加上同一行里在它右边的格子，加上同一列里在它下边的格子，一共的格数，叫作这一格的:term[钩长]{id="math.representation-theory.hook-length"}（hook length）。
+取:term[杨图]{id="math.representation-theory.young-diagram"}$\lambda$的一格。这一格自己，加上同一行里在它右边的格子，加上同一列里在它下边的格子，一共的格数，叫作这一格的:term[钩长]{id="math.representation-theory.hook-length"}（hook length）。
 
 $(3,2)$各格的钩长，写进格子里是
 
@@ -364,7 +397,13 @@ $$
 
 读法：$n!$是随便填的办法数。钩子越长，要守的大小规矩越多，留下的就越少。
 
-验三个。$(3,2)$是${120\div(4\cdot3\cdot1\cdot2\cdot1)=5}$。$(3,1)$的钩长是$4,2,1,1$，得${24\div8=3}$。$(2,2)$的是$3,2,2,1$，得${24\div12=2}$。
+拿前面四个倍数来验。钩长乘起来，依次是
+
+$$
+3\cdot1\cdot1=3,\quad4\cdot2\cdot1\cdot1=8,\quad3\cdot2\cdot2\cdot1=12,\quad4\cdot3\cdot1\cdot2\cdot1=24 ,
+$$
+
+四个都对上了。
 
 单看式子，连它除得尽都不明显。可是左边是维数，非是整数不可，所以$n!$总能被全部钩长之积除尽。
 
@@ -373,7 +412,7 @@ $$
 $S_4$的维数是$1,3,2,3,1$，前后对称。图也一样：$(3,1)$沿对角线翻过来，就是$(2,1,1)$。
 
 ::anchor{id="def-conjugate-partition"}
-把杨图$\lambda$的行改成列、列改成行，得到的杨图叫作$\lambda$的转置（conjugate partition），记作$\lambda'$。
+把:term[杨图]{id="math.representation-theory.young-diagram"}$\lambda$的行改成列、列改成行，得到的杨图叫作$\lambda$的转置（conjugate partition），记作$\lambda'$。
 
 比如$(4)$的转置是$(1,1,1,1)$，$(2,2)$的是它自己。
 
@@ -382,7 +421,11 @@ $S_4$的维数是$1,3,2,3,1$，前后对称。图也一样：$(3,1)$沿对角线
 
 这是定理，这里不证。$S_4$的五种，由上面的对照逐个看得出来。$\mathbf1$和$\sgn$互换，两种 3 维的互换，$W$不变。
 
-读法：行里相加，列里相减。把行和列对调，加减也对调，整本册子就乘上了符号。
+读法：图沿对角线翻过来，整本册子就乘上符号。
+
+为什么会这样，回头看[杨对称化子](lesson:math.representation-theory.young-diagrams#def-young-symmetrizer)。要从$V\otimes\sgn$里挑$S^\lambda$，照样行里相加，列里相减。可是乘上$\sgn$以后，每个置换多带一个自己的符号。放回$V$里看，做的就成了行里相减，列里相加。
+
+把图翻过来，行变成列，列变成行。于是做的正是$\lambda'$的那两步，只是先列后行，先后又不影响挑中哪一种。所以在$V\otimes\sgn$里取一份$S^\lambda$。放回$V$里看，它就是一份$S^{\lambda'}$。
 
 有了它，两种对称型怎样拼到一起，就说得清了。
 
@@ -394,7 +437,7 @@ $S_4$的维数是$1,3,2,3,1$，前后对称。图也一样：$(3,1)$沿对角线
 读法：要整个不变，两边的图得一样。要整个变号，两边的图得互为转置。
 
 :::proof
-**证明**：[$S_n$的特征标全是实数](lesson:math.representation-theory.character-tables#thm-real-table)，所以$S^\lambda$和它的:term[对偶表示]{id="math.representation-theory.dual-representation"}（dual representation）迹处处相同，两者等价。由[乘积里的平凡表示](lesson:math.representation-theory.tensor-products#thm-trivial-in-product)，$S^\lambda\otimes S^\mu$里最多有一份$\mathbf1$。有一份当且仅当${S^\mu\cong S^\lambda}$，也就是${\mu=\lambda}$。
+**证明**：$S_n$里，一个置换和它的逆轮换型相同，所以共轭，[特征标全是实数](lesson:math.representation-theory.character-tables#thm-real-table)。因此$S^\lambda$和它的:term[对偶表示]{id="math.representation-theory.dual-representation"}（dual representation）迹处处相同，两者等价。由[乘积里的平凡表示](lesson:math.representation-theory.tensor-products#thm-trivial-in-product)，${S^\lambda\otimes S^\mu}$里最多有一份$\mathbf1$。有一份当且仅当${S^\mu\cong S^\lambda}$，也就是${\mu=\lambda}$。
 
 再看$\sgn$。整个乘积再乘上$\sgn$，里面的$\sgn$就变成$\mathbf1$，份数不变。由[转置的定理](lesson:math.representation-theory.young-diagrams#thm-transpose)，乘上以后是${S^\lambda\otimes S^{\mu'}}$。它里面有$\mathbf1$，当且仅当${\mu'=\lambda}$，两边再转置一次，就是${\mu=\lambda'}$。
 :::
@@ -458,7 +501,7 @@ $$
 
 ### 例 2　三种甲烷
 
-甲烷（methane）的分子里有四个氢原子。每个氢原子核是一个质子，:term[自旋]{id="physics.quantum-mechanics.spin"}也只有朝上、朝下两种。同样是甲烷，气体里却混着三种，核的自旋不一样，彼此变得很慢。
+甲烷（methane）的分子里有四个氢原子。每个氢原子核是一个质子，:term[自旋]{id="physics.quantum-mechanics.spin"}也只有朝上、朝下两种。同样是甲烷，却混着三种，核的自旋不一样。在低温的固体里，从一种变成另一种，常要以小时计。
 
 为什么是三种？各占几维？
 
@@ -496,7 +539,7 @@ $$
 (4)\leftrightarrow(1,1,1,1),\qquad(3,1)\leftrightarrow(2,1,1),\qquad(2,2)\leftrightarrow(2,2).
 $$
 
-**白话**：核的自旋很微弱，平时谁也不理它。可是它的对称型，管着整个分子能怎样转。要从一种甲烷变成另一种，两部分得一起变，所以变得慢。
+**白话**：核的自旋和分子别的部分牵连很弱，平时可以不管。可是它的对称型，管着整个分子能怎样转。要从一种甲烷变成另一种，两部分得一起变，牵连又弱，所以变得慢。
 
 ## 常见误区
 
@@ -505,4 +548,4 @@ $$
   两边只是个数相同。$(4)$当轮换型，是四个轮换一圈，动得最厉害。$S^{(4)}$却是什么都不动的$\mathbf1$。
 - 「三个电子合起来的整个状态，可以是$(2,1)$这种对称型。」不行，整个状态只许是一列。单说自旋，或者单说位置，才可以是$(2,1)$。
 
-  两个$(2,1)$乘起来是 4 维，里面恰好有一份$\sgn$。真的状态用的就是这一份。
+  两个$(2,1)$乘起来是 4 维，里面恰好有一份$\sgn$。自旋是$(2,1)$的真状态，用的就是这一份。
