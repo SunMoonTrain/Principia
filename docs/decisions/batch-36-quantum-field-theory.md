@@ -24,6 +24,11 @@
 
 用户答复（2026-12-25）：「照推荐全建」。23 个 id 全建，从第二节起用自然单位，「黑洞会不会发光」这一批不加。大纲当天落盘，全站 777 节，多余前置 0，已写小节层级不变。写作和抽象代数、群表示论同时进行。
 
+写到后面几节时已经变了的（2026-12-25 记）：
+
+- `second-quantization` 已写完：锚点 `def-fock-space`、`def-annihilation-operator`、`def-creation-operator`、`thm-boson-ladder`、`thm-boson-commutators`、`def-fermion-ordering`、`thm-fermion-anticommutators`、`thm-one-body-operator`、`thm-two-body-operator`、`def-fermi-sea`、`def-fermi-sea-hole`（要求箱子首尾相接）、`thm-operator-basis-change`、`def-field-operator`、`thm-lattice-momentum`、`thm-hopping-energy`（跳动的能量记作 $J$）、`thm-field-equation`。它许诺：受激辐射的 $n+1$ 倍在 `photon-field`，振子升到第 $n$ 级就是 $n$ 个粒子在 `scalar-field-quantization`，电子自己的那一份怎样对付在 `lamb-shift`。第 7 题（4）用一个振子配方，看见「推自己」和「互相推」一起出来，`propagators` 接着讲时回指。
+- `klein-paradox` 已写完：锚点 `def-reduced-compton-wavelength`、`def-klein-gordon`、`thm-charge-flow`、`thm-klein-step`、`thm-pair-exponent`、`def-schwinger-field`、`def-natural-units`（怎样换单位在这里讲，后面只引）。场强写花体 $\mathcal E$，能量写 $E$。它把「漏到光锥外面」许诺给 `propagators`，第 8 题用了费曼 1986 年的演讲。用掉了玻尔的界线、u 夸克和粲夸克、伽莫夫的骷髅、达姆施塔特的正电子线、E144、漏看群速度的教科书。
+
 我替用户定的小事，照推荐写进了正文，不同意直接改：标题、次序、分段、前置、每节分钟、哪道题放哪一节。这些写成以前都改得动。
 
 ---
