@@ -41,10 +41,11 @@
 - 先联网核实 AI 的成果，再出小节清单 `docs/decisions/batch-35-number-theory.md` 给用户过目；小节 id 撤不回，用户点头才建。
 - 黎曼猜想等的地位有变，全站说「至今没有解决」的旧句子核实以后要改。
 
-### 批次 36、37：新领域「量子场论」「凝聚态物理」（在设计）
+### 批次 36、37：新领域「量子场论」「凝聚态物理」（在写）
 
 - 用户 2026-12-25 定的：「物理学可以加一加量子场论和凝聚态物理相关的内容」。
-- 清单写在 `docs/decisions/batch-36-quantum-field-theory.md`、`batch-37-condensed-matter.md`，出来后给用户过目；小节 id 撤不回，用户点头才建。量子场论的 id `quantum-field-theory` 是批次 0 就定好的。
+- 决定稿 `docs/decisions/batch-36-quantum-field-theory.md`、`batch-37-condensed-matter.md`。用户 2026-12-25 答「照推荐全建」：量子场论 21 节，接在量子力学后面 2 节（`second-quantization`、`path-integrals`），凝聚态 24 节（含 `spin-glasses`），大纲当天落盘。从 `scalar-field-quantization` 起用自然单位。「黑洞会不会发光」这一批不加。
+- 前置已齐、可以先写的 8 节：`second-quantization`、`klein-paradox`、`path-integrals`、`crystal-diffraction`、`pn-junction`、`landau-theory`、`meissner-effect`、`berry-phase`。
 
 ### 批次 33、34：抽象代数 23 节、群表示论 21 节（在写）
 
