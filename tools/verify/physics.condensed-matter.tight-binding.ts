@@ -70,26 +70,31 @@ function stay(points: P[], start: number[], t: number, time: number): number {
   return start.reduce((s, v, i) => s + (v !== 0 ? re[i] ** 2 + im[i] ** 2 : 0), 0) / total;
 }
 
-/** 碳管 (n, m)（格矢夹角 60°，长 √3，相邻的碳相距 1）：绕一圈相位是 2π 整数倍的那些 k 里，|f| 最小是多少。 */
-function tube(n: number, m: number): { around: number; full: number; line: number } {
+/** 数值找出的几个相碰处，和那里圆锥的斜率。 */
+const ZEROS: P[] = [];
+for (let i = 0; i < 24; i++) {
+  const p = descend(size, 3 * Math.cos((i * Math.PI) / 12), 3 * Math.sin((i * Math.PI) / 12));
+  if (size(...p) < 1e-9 && !ZEROS.some((q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 1e-6)) ZEROS.push(p);
+}
+const SLOPE = size(ZEROS[0][0] + 1e-6, ZEROS[0][1]) / 1e-6;
+
+/**
+ * 碳管 (n, m)（格矢夹角 60°，长 √3，相邻的碳相距 1）：绕一圈相位是 2π 整数倍的那些 k 里，|f| 最小是多少。
+ * line 照圆锥算；scan 为真时，full 照没有近似的 |f| 逐点扫。
+ */
+function tube(n: number, m: number, scan = true): { around: number; full: number; line: number } {
   const c: P = [S3 * n + (S3 / 2) * m, 1.5 * m];
   const around = Math.hypot(...c);
   const [ux, uy] = [c[0] / around, c[1] / around];
   let full = Infinity;
-  // 直线能带：到最近一个相碰处的距离，乘上圆锥的斜率（数值量出）
-  const zeros: P[] = [];
-  for (let i = 0; i < 24; i++) {
-    const p = descend(size, 3 * Math.cos((i * Math.PI) / 12), 3 * Math.sin((i * Math.PI) / 12));
-    if (size(...p) < 1e-9) zeros.push(p);
-  }
+  // 直线能带：到最近一个相碰处的距离，乘上圆锥的斜率
   let off = Infinity;
   for (let j = -n - m; j <= n + m; j++) {
     const along = (2 * Math.PI * j) / around;
-    for (let s = -4; s <= 4; s += 0.002) full = Math.min(full, size(along * ux - s * uy, along * uy + s * ux));
-    for (const [x, y] of zeros) off = Math.min(off, Math.abs(x * ux + y * uy - along));
+    if (scan) for (let s = -4; s <= 4; s += 0.002) full = Math.min(full, size(along * ux - s * uy, along * uy + s * ux));
+    for (const [x, y] of ZEROS) off = Math.min(off, Math.abs(x * ux + y * uy - along));
   }
-  const slope = size(zeros[0][0] + 1e-6, zeros[0][1]) / 1e-6;
-  return { around, full, line: off * slope };
+  return { around, full, line: off * SLOPE };
 }
 
 export const verification: Verification = {
@@ -97,7 +102,7 @@ export const verification: Verification = {
   notes: {
     p1: '三角格子的一格里撒点往离分子最远处走，停在两个不同的点上，相距是分子间隔的 1/√3，各有三个邻居，是蜂窝。两张蜂窝形状一样，速度正比于跳动的能量乘间隔，得 0.2602，填 0.26。常见的错：第一空填 1、3；把 1.92 nm 当成相邻落脚点的间隔得 0.45；都判错。',
     p2: '排一片笼目，照薛定谔方程逐步走。交替时留在六个角上的概率一直是 1，能量 E0 + 2t，t 加倍也一样；同号时 3ħ/t 以后只剩 3%；方格子的小方格只剩 1%。所以 B、C。',
-    p3: '绕一圈相位是 2π 整数倍的 k 里逐点扫。(10,10) 能隙是 0，另外两根照圆锥的斜率算，直径用各自的是 0.562、0.565，用题面的 1.36 nm 都是 0.564，照没有近似的能带扫是 0.558、0.572，都舍入成 0.56 或 0.57，在容差里。常见的错：少算一半 0.28，判错。',
+    p3: '绕一圈相位是 2π 整数倍的 k 里逐点扫。(13,7) 能隙是 0，(12,8)、(15,4) 不是。由能隙求 t：两根有能隙的管子各算出「t 取 1 时能隙乘直径」，照圆锥算是同一个数，照没有近似的能带扫差不到 2%，量到的 0.60 × 1.4 除以它得 2.958，填 3.0、2.96 都判对。常见的错：少算一半 5.9，判错。机会：n、m 从 1 到 30 的 900 根逐根看相碰处在不在允许的线上，300 根是金属；n、m 不超过 8 的再逐点扫一遍，判得一样。',
     p4: '倒格子的一格里均匀取 900 万个 k，间隔在 2t 的一小格里最多（不是最大的 6t）；再精确找到梯度为 0 的那一点，间隔正好 2t，得 2.8506，填 2.85。常见的错：当成 t 得 5.70，当成 6t 得 0.95，都判错。',
   },
   compute() {
@@ -165,14 +170,24 @@ export const verification: Verification = {
     ]);
 
     // ---------- p3 ----------
-    const tubes = [[10, 10], [12, 8], [15, 4]].map(([n, m]) => ({ n, ...tube(n, m) }));
+    const tubes = [[13, 7], [12, 8], [15, 4]].map(([n, m]) => ({ n, ...tube(n, m) }));
+    // 直径（nm）：题面说三根都约 1.37
+    check(tubes.every((s) => Math.abs((s.around * 0.142) / Math.PI - 1.37) < 0.015), 'p3：三根的直径都约 1.37 nm');
     const metal = tubes.filter((s) => s.line < 1e-6);
     check(metal.length === 1 && metal[0].full < 0.01, 'p3：正好一根是金属');
-    const gaps = tubes.filter((s) => s.line >= 1e-6).map((s) => ({ n: s.n, line: 2 * 2.7 * s.line, full: 2 * 2.7 * s.full, wide: (s.around * 0.142) / Math.PI }));
-    check(gaps.every((g) => Math.abs(g.full / g.line - 1) < 0.02), 'p3：直线能带和没有近似的能带差不到 2%');
-    // 题面给的直径是 1.36 nm，两根都用它
-    const byWidth = gaps.map((g) => (g.line * g.wide) / 1.36);
-    agree(byWidth[0], byWidth[1], 'p3：直径取成一样时，两根的能隙一样', 1e-9);
+    // t 取 1 eV 时，能隙乘直径（eV·nm）；量到的 0.60 eV × 1.4 nm 除以它就是 t
+    const each = tubes.filter((s) => s.line >= 1e-6).map((s) => ({ line: (2 * s.line * s.around * 0.142) / Math.PI, full: (2 * s.full * s.around * 0.142) / Math.PI }));
+    check(each.every((g) => Math.abs(g.full / g.line - 1) < 0.02), 'p3：直线能带和没有近似的能带差不到 2%');
+    agree(each[0].line, each[1].line, 'p3：有能隙的管子，能隙乘直径是同一个数', 1e-9);
+    const hop = (0.6 * 1.4) / each[0].line;
+    // 随便取 n、m：逐根数金属管
+    let metals = 0;
+    for (let n = 1; n <= 30; n++)
+      for (let m = 1; m <= 30; m++) {
+        const zero = tube(n, m, false).line < 1e-6;
+        if (zero) metals++;
+        if (n <= 8 && m <= 8) check(tube(n, m).full < 0.01 === zero, 'p3：逐点扫和看线判得一样');
+      }
 
     // ---------- p4 ----------
     // 两带的间隔（以 t 为单位）分成小格，数哪一格里的 k 最多；k 均匀铺满倒格子的一格
@@ -197,7 +212,7 @@ export const verification: Verification = {
     return {
       p1: { type: 'tuple', value: [spots.length, ratio] },
       p2: { type: 'choice', value: p2 },
-      p3: { type: 'tuple', value: [metal[0].n, byWidth[0]] },
+      p3: { type: 'tuple', value: [metal[0].n, hop, metals / 900] },
       p4: { type: 'number', value: p4 },
     };
   },
