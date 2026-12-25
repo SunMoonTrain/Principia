@@ -1,8 +1,9 @@
 // 独立验算 physics.quantum-mechanics.second-quantization 的 p1–p4（简单题、中等题）。
 // 费米子的算符不用讲解的符号公式，用「逐个对换、数换了几次」的办法作用在占据表上；玻色子的机会不用算符，
 // 直接在「1 号、2 号……」的张量积里对称化、再逐个分量取模平方。
-// p1 把一圈 101 个原子的占据表逐项踢一遍，数没有变成 0 的项；另用集合的差再数一次；
-// p2 四个费米子状态的 16 维矩阵，查对易、平方、本征多项式；玻色子的 C 用两个粒子的对称张量，D 在截断的矩阵里查残差；
+// p1 把一圈 101 个、201 个原子的占据表逐项踢一遍，数没有变成 0 的项；另用集合的差再数一次；
+// p2 四个费米子状态的 16 维矩阵，查对易、平方、本征多项式；C、D 用两个粒子的张量逐个粒子问在不在，另外
+// C 用产生算符的二项展开，D 用 16 维矩阵里的占据数算符各核一遍；
 // p3 每个 n 逐步作用算符、记下长度的平方，对 n 直接求和到 400；再用题给的三个和核对；
 // p4 三个光子编号，27 个张量分量对称化以后逐个取模平方；另把三个产生算符的乘积展开成多项式再算一遍。
 // 单独运行：npx tsx tools/verify/physics.quantum-mechanics.second-quantization.ts
@@ -82,18 +83,20 @@ const abs2 = (a: C): number => a[0] * a[0] + a[1] * a[1];
 export const verification: Verification = {
   lesson: 'physics.quantum-mechanics.second-quantization',
   notes: {
-    p1: '逐个踢，只有编号 48、49、50 的三个落到海外面，填 3；整圈 101 个里别的 98 个落点都有人。数成移动后多出来的编号也是 3。',
-    p2: 'A 16 维矩阵里对易子为 0、平方为 0（对）；B ĉ₁ĉ₂ + ĉ₂ĉ₁ = 0，可是 n̂₁n̂₂ − n̂₂n̂₁ = 0，反对易子不是 0（错）；C 两个粒子的对称张量投影到 (|1⟩+|2⟩)/√2，个数是 0、1、2 的机会依次是 1/2、0、1/2（对）；D n = 0–8，g 取 0.1、1、−3，ε 取 0、1、−2，Ĥ|n⟩ 减去它沿 |n⟩ 的部分都不是 0（对）；E 换三种次序，矩阵元有变号的，本征多项式不变（错）。',
+    p1: '一次踢一个。101 个原子时，只有编号 48、49、50 的三个落到海外面；201 个时是 98、99、100 三个。填 3、3。数成移动后多出来的编号也都是 3。',
+    p2: 'A 16 维矩阵里对易子为 0、平方为 0（对）；B ĉ₁ĉ₂ + ĉ₂ĉ₁ = 0，可是 n̂₁n̂₂ − n̂₂n̂₁ = 0，反对易子不是 0（错）；C 两个玻色子都在 |1⟩ 里，投影到 (|1⟩+|2⟩)/√2，个数是 0、1、2 的机会依次是 1/4、1/2、1/4（对）；D 两个费米子的反对称张量投影到 (3|1⟩+4|2⟩)/5，读到 1 个的机会是 1，16 维矩阵里占据数算符作用上去也正好乘 1（对）；E 换三种次序，矩阵元有变号的，本征多项式不变（错）。',
     p3: '直接求和到 n = 400：2、13/3、10/3，三位有效数字填 2.00、4.33、3.33。常见错：以为取走一个就少一个，填 0、1、1；忘了筛选只按 |n⟩ 改个数，都在容差以外；（2）（3）填反也判错。',
-    p4: '张量积里对称化、27 个分量取模平方：1/3、2/3、0。展开产生算符的乘积得同样三个数。各走各的小球是 2/9、1/9、2/3。',
+    p4: '张量积里对称化、27 个分量取模平方，照「两个一处、各一个、全在一处」排：0、1/3、2/3。展开产生算符的乘积得同样三个数。各走各的小球是 2/3、2/9、1/9。',
   },
   compute() {
     // ---------- p1 ----------
-    const sea = Array.from({ length: 101 }, (_v, i) => i - 50);
-    const kicked = sea.filter((k) => create(k + 3, remove(k, { sign: 1, list: sea })) !== null);
-    const p1 = kicked.length;
-    agree(p1, sea.map((k) => k + 3).filter((k) => !sea.includes(k)).length, 'p1 两种数法');
-    check(kicked.join() === '48,49,50', 'p1 接得住的是编号最大的三个');
+    const p1 = [50, 100].map((top) => {
+      const sea = Array.from({ length: 2 * top + 1 }, (_v, i) => i - top);
+      const kicked = sea.filter((k) => create(k + 3, remove(k, { sign: 1, list: sea })) !== null);
+      agree(kicked.length, sea.map((k) => k + 3).filter((k) => !sea.includes(k)).length, `p1 填到 ${top}：两种数法`);
+      check(kicked.join() === [top - 2, top - 1, top].join(), `p1 填到 ${top}：接得住的是编号最大的三个`);
+      return kicked.length;
+    });
 
     // ---------- p2 ----------
     const c = [0, 1, 2, 3].map(lower);
@@ -106,32 +109,34 @@ export const verification: Verification = {
     const optB = size(add(mul(n[0]!, n[1]!), mul(n[1]!, n[0]!))) === 0;
     check(size(add(mul(n[0]!, n[1]!), mul(n[1]!, n[0]!), -1)) === 0, 'p2 B：两个占据数算符对易');
 
-    // C：对称张量 (|1⟩|2⟩+|2⟩|1⟩)/√2，逐个粒子问在不在 (|1⟩+|2⟩)/√2 里
-    const h = Math.SQRT1_2;
-    const psi = [[0, h], [h, 0]];
-    const plusMinus = [[h, h], [h, -h]]; // 第 0 行是 +，第 1 行是 −
-    const chance = [0, 0, 0];
-    for (const a of [0, 1]) {
-      for (const b of [0, 1]) {
-        let amp = 0;
-        for (const i of [0, 1]) for (const j of [0, 1]) amp += plusMinus[a]![i]! * plusMinus[b]![j]! * psi[i]![j]!;
-        const count = Number(a === 0) + Number(b === 0);
-        chance[count] = chance[count]! + amp * amp;
+    // C、D：两个粒子的张量，逐个粒子问在不在取定的状态里；count[m] 是读到 m 个的机会
+    const readings = (psi: Mat, [x, y]: [number, number]): number[] => {
+      const basis = [[x, y], [y, -x]]; // 第 0 行是取定的状态，第 1 行和它正交
+      const chance = [0, 0, 0];
+      for (const a of [0, 1]) {
+        for (const b of [0, 1]) {
+          let amp = 0;
+          for (const i of [0, 1]) for (const j of [0, 1]) amp += basis[a]![i]! * basis[b]![j]! * psi[i]![j]!;
+          const count = Number(a === 0) + Number(b === 0);
+          chance[count] = chance[count]! + amp * amp;
+        }
       }
-    }
-    agree(chance[0]! + chance[2]!, 1, 'p2 C：只会读到 0 个或 2 个');
-    const optC = chance[1]! < 1e-12;
-
-    // D：个数确定的状态作用以后，减去沿自己的部分，还剩多长
-    const N = 12;
-    const residual = (eps: number, g: number, k: number): number => {
-      const out = new Array<number>(N).fill(0);
-      out[k] = eps * k;
-      out[k + 1] = g * Math.sqrt(k + 1);
-      if (k > 0) out[k - 1] = g * Math.sqrt(k);
-      return Math.hypot(...out.map((v, i) => (i === k ? 0 : v)));
+      return chance;
     };
-    const optD = [0.1, 1, -3].every((g) => [0, 1, -2].every((e) => [0, 1, 2, 3, 4, 5, 6, 7, 8].every((k) => residual(e, g, k) > 1e-6)));
+    const h = Math.SQRT1_2;
+    // C：|1⟩|1⟩；另用 (b₊† + b₋†)²/(2√2) 展开，b₊†b₋† 的系数平方就是读到 1 个的机会
+    const both = readings([[1, 0], [0, 0]], [h, h]);
+    agree(both[1]!, (2 / (2 * Math.SQRT2)) ** 2, 'p2 C：张量和展开一致');
+    const optC = Math.abs(both[1]! - 0.5) < 1e-12;
+
+    // D：(|1⟩|2⟩−|2⟩|1⟩)/√2；另用 16 维矩阵里 f̂†f̂ 作用在 ĉ₁†ĉ₂†|0⟩ 上，f̂ = (3ĉ₁+4ĉ₂)/5
+    const pair = readings([[0, h], [-h, 0]], [0.6, 0.8]);
+    const f = c[0]!.map((r, i) => r.map((v, j) => 0.6 * v + 0.8 * c[1]![i]![j]!));
+    const filled = pair12.map((r) => [r[0]!]);
+    check(size(filled) === 1, 'p2 D：两个状态各放一个');
+    const countsOne = size(add(mul(mul(transpose(f), f), filled), filled, -1)) < 1e-12;
+    check(countsOne === Math.abs(pair[1]! - 1) < 1e-12, 'p2 D：张量和占据数算符一致');
+    const optD = Math.abs(pair[1]! - 1) < 1e-12 && countsOne;
 
     // E：同一个 h_ij（实对称），单粒子状态换一种次序编号
     const hop = [[0.3, 1.1, -0.4, 0.7], [1.1, -0.8, 0.9, 0.2], [-0.4, 0.9, 1.5, -1.3], [0.7, 0.2, -1.3, 0.6]];
@@ -184,7 +189,7 @@ export const verification: Verification = {
           for (const p of perms) amp = cadd(amp, cmul(cmul(u(p[0]!, a), u(p[1]!, b)), u(p[2]!, d)));
           const w = abs2(amp) / 6;
           const kinds = new Set([a, b, d]).size;
-          const slot = kinds === 3 ? 0 : kinds === 1 ? 1 : 2;
+          const slot = kinds === 2 ? 0 : kinds === 3 ? 1 : 2;
           p4[slot] = p4[slot]! + w;
           // 展开 (Σ u_{0a}â†_a)(Σ u_{1b}â†_b)(Σ u_{2d}â†_d)
           const key = [a, b, d].sort((x, y) => x - y).join('');
@@ -196,14 +201,14 @@ export const verification: Verification = {
     for (const [key, amp] of poly) {
       const counts = [0, 1, 2].map((k) => [...key].filter((s) => Number(s) === k).length);
       const fact = counts.reduce((s, k) => s * [1, 1, 2, 6][k]!, 1);
-      const slot = Math.max(...counts) === 1 ? 0 : Math.max(...counts) === 3 ? 1 : 2;
+      const slot = Math.max(...counts) === 2 ? 0 : Math.max(...counts) === 1 ? 1 : 2;
       again[slot] = again[slot]! + abs2(amp) * fact;
     }
     p4.forEach((v, i) => check(Math.abs(v - again[i]!) < 1e-12, `p4 第 ${i + 1} 个数两种算法一致`));
     agree(p4[0]! + p4[1]! + p4[2]!, 1, 'p4 三个机会合起来是 1');
 
     return {
-      p1: { type: 'number', value: p1 },
+      p1: { type: 'tuple', value: p1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'tuple', value: p3 },
       p4: { type: 'tuple', value: p4 },
