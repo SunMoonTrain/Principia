@@ -437,3 +437,21 @@ glossary:
       给紧群的各部分配的份量，总份量为$1$，左右乘一个元素都不变，恰有一种。用它可以对整个群求平均。
     definedIn: math.representation-theory.su2-representations
     anchor: def-haar-measure
+  - id: math.representation-theory.wigner-d-matrix
+    zh: |
+      维格纳$D$矩阵
+    en: |
+      Wigner D-matrix
+    brief: |
+      自旋$j$的表示里，$\SU(2)$的元素$U$在各个权的正交规范基$\ket{j,m}$下的矩阵$D^j(U)$，基的相位使升降的系数都不为负。
+    definedIn: math.representation-theory.spherical-harmonics-so3
+    anchor: def-rotation-matrix-elements
+  - id: math.representation-theory.angular-power-spectrum
+    zh: |
+      角功率谱
+    en: |
+      angular power spectrum
+    brief: |
+      球面上的函数按$Y_l^m$展开，系数是$a_{lm}$时，$C_l=\frac1{2l+1}\sum_m\lvert a_{lm}\rvert^2$，它不随坐标轴的取法变。
+    definedIn: math.representation-theory.spherical-harmonics-so3
+    anchor: def-angular-power-spectrum
