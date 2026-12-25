@@ -3444,6 +3444,9 @@ math.analysis.completeness:
   - 选择题配平（2026-12-25）：换过的题里 100 道调了选项次序（95 节），题干和选项文字没动，没换过的题一道没碰（作答记录按选项号存）。各领域正确字母相差不超过 2；单变量微积分差 3、变分法差 4、复分析差 6，能动的题不够，已是最小。单个字母匀了以后，多选的答案组合还扎堆（光学 9 道 CD、线性代数 11 道 BE、分析力学 8 道 CE），线性代数、数学分析、光学、分析力学、狭义相对论五个领域又调一遍，任何组合不超过 4 次。以后写新领域，字母表排好以后也看一眼组合。整套检查 199 项全过。
   - 换题的尾巴（2026-12-25）：后来单独重写、没有别的会话试做过的 10 道盲做一遍，答案全对，全部「想做」。`poisson-equation` 第 1 题答案单位改成「个」（3.62×10⁷），`nonlinear-oscillators` 第 8 题（3）换掉，另三道改字句。`continuous-distributions` 第 4 题换成拉普拉斯 1776 年拿 45° 当彗星轨道倾角的标准（平均夹角其实是 1 弧度），这道不在单子上。`total-internal-reflection` 讲解补了波罗棱镜一段。
   - 批次 36 量子场论、37 凝聚态物理（2026-12-25，你点的）：两个新领域，照两份决定稿「照推荐全建」，共 47 节，全站 777 节。`quantum-field-theory` 从 `scalar-field-quantization` 起用自然单位，和旧节对照的定理两种单位都写，和实验比的数都换回 SI。共用的二次量子化、路径积分接在量子力学后面。
+    - 凝聚态第一批 3 节写完（2026-12-25）：`crystal-diffraction` 130 分钟（正好在线上）、`landau-theory` 126、`meissner-effect` 115。初审重要问题共 7 条，都改了。没核到底的史料：劳厄底片上缺 (11,3,4)、(7,9,4) 两个斑点只见过一处转述；黄铜 733 K、铜金 663 K 只见搜索摘要。
+    - 布里渊区在两个领域各有一条术语：量子力学的是一维，凝聚态的是三维，各节标自己领域的。原胞的英文用 primitive cell，决定稿写的 unit cell 不用。
+    - 验算脚本的比较函数（`tools/verify/lib.ts` 的 `close`）原来有绝对容差 1e-9，标准答案很小时什么数都算一致；改成绝对值小于 0.001 的只看相对误差。改的那天全站没有一道题受影响。
   - 协议（2026-12-25，你定的）：代码用 MIT（`LICENSE`），`content/`、`docs/` 用 CC BY 4.0（`LICENSE-CONTENT`），`progress/` 不授权。范围和署名写法见 README「协议」。以后引进别人的图、文字、代码，先看协议合不合。
   - 批次 33（抽象代数 23 节）、34（群表示论）2026-12-25 开写。大纲改动照四份决定稿第 2 节落盘。新建两节 `molecular-vibrations`「分子的简正模与选择定则」、`lorentz-representations`「洛伦兹群的有限维表示」你当天答「都新建」，全站 730 节；`lorentz-group` 的标题改成「洛伦兹群」。第一波 7 节都不受影响：`burnside`、`direct-products`、`solvable-groups`、`sylow`、`rings`、`representations`、`matrix-lie-groups`。
     - 第一波写完（2026-12-25）：`burnside` 62 分钟、`direct-products` 103、`solvable-groups` 78、`sylow` 88、`rings` 81、`representations` 111、`matrix-lie-groups` 118。初审重要问题共 12 条，都改了；56 道题初稿 32 道评「想做」，其余的改写、复试，定稿全部「想做」。
@@ -3460,6 +3463,10 @@ math.analysis.completeness:
     - `euclidean-domains` 第 2 题的格点数表说是出自 1932 年《直观几何》，没有查到来源，题里括注；六个数用脚本数过。`maximal-ideals` 写稿时查出决定稿把戴德金 1871 年素理想的定义说反了，已照查到的写。
     - 第五波写完（2026-12-25）：`unique-factorization` 87 分钟（原来估 125）、`orthogonality-relations` 108。初审重要问题共 3 条，都改了；前一节两轮修订，后一节一轮。
     - `orthogonality-relations` 第 8 题：668 阶的 ±1 方阵 2026 年 8 月 12 日有人公布，另外四人验算过，依据是没有经过同行评审的预印本（arXiv 2610.27175）；维基百科条目当时还写着没有解决。水手 9 号「每 6 个比特切一段」由码的参数得来，没有读到星上编码器的原始说明；常见的「每个像素 64 级」和宇航局的文件（9 个比特、512 级）不合，没有采用。
+    - 第六波写完（2026-12-25）：`irreducibility` 100 分钟、`regular-representation` 94、`su2-representations` 112、`lorentz-group` 100。初审重要问题共 8 条，都改了，四节都是两轮修订。原来最担心超线的 `su2-representations` 没有超。
+    - `lorentz-group`：决定稿说「直到 1926 年才有人觉得陀螺会歪」不对，1913 年博雷尔、弗普尔和丹尼尔已经算过，题目照查到的改。`su2-representations` 第 1 题：派下去的「氮核的账」和量子力学 `identical-particles` 第 7 题重了，修订的会话查出来，换成碳-14 的 β 衰变。
+    - 旧小节回指：`spin-orbit-coupling` 讲托马斯进动的「这里不证」接到 `lorentz-group#thm-thomas-rate`。
+    - 第七波写完（2026-12-25）：`field-extensions` 101 分钟、`character-tables` 92、`spherical-harmonics-so3` 95。初审重要问题共 5 条，都改了，都是两轮修订。`field-extensions` 第 8 题原来写「$e+\pi$ 是不是超越数，到今天没有人知道」，2026 年 12 月 OpenAI 公布了沙努埃尔猜想的 Lean 证明，两组人独立重跑通过、没有同行评审，照这个分寸写；会过时的话集中在第 3 级提示末尾。`spherical-harmonics-so3` 第 6 题迪特金的 32 个点只有搜索摘要，题面没有写年份。
 - 批次 31、32（2026-12-23 你定的范围，两批同时写）：
   - 批次 31：量子力学剩下的 27 节、热学剩下的 3 节；批次 32：微分几何剩下的 15 节、广义相对论剩下的 18 节。四份决定稿在 `docs/decisions/batch-31-*.md`、`batch-32-*.md`，各由没参与起草的会话核过一遍，共改了 74 处；你当天都照推荐批了。
   - 新建八节（写成 `written` 以后撤不回），全站 726 节：量子力学 `composite-systems`「两个系统合起来」、`bloch-electrons`「能带中的电子与有效质量」、`spin-orbit-coupling`「自旋-轨道耦合」，热学 `white-dwarfs`「白矮星与钱德拉塞卡极限」，微分几何 `tensor-covariant-derivative`「张量的协变导数」、`integration-on-manifolds`「定向与流形上的积分」，广义相对论 `gravitational-wave-sources`「引力波的产生与双星并合」、`gravitational-lensing`「引力透镜」。批次 31 变成 34 节、8 波，批次 32 变成 37 节、14 波。

@@ -995,3 +995,66 @@ glossary:
       次数不小于 1 的整系数多项式，若有素数$p$不整除首项系数，整除其余系数，$p^2$不整除常数项，则在$\Q$上不可约。
     definedIn: math.abstract-algebra.irreducibility
     anchor: thm-eisenstein
+  - id: math.abstract-algebra.field-extension
+    zh: |
+      域扩张
+    en: |
+      field extension
+    brief: |
+      域$F$含在域$E$里，加法、乘法就是$E$的，记作$E/F$。这里的斜杠念「在……上」，不是作商。
+    definedIn: math.abstract-algebra.field-extensions
+    anchor: def-field-extension
+  - id: math.abstract-algebra.extension-degree
+    zh: |
+      扩张的次数
+    en: |
+      degree of an extension
+    brief: |
+      域扩张$E/F$里，$E$看作$F$上的向量空间的维数，记作$[E:F]$，可以是无穷。例如${[\C:\R]=2}$。
+    definedIn: math.abstract-algebra.field-extensions
+    anchor: def-extension-degree
+  - id: math.abstract-algebra.finite-extension
+    zh: |
+      有限扩张
+    en: |
+      finite extension
+    brief: |
+      次数$[E:F]$有限的域扩张。有限说的是维数，不是元素的个数。
+    definedIn: math.abstract-algebra.field-extensions
+    anchor: def-extension-degree
+  - id: math.abstract-algebra.algebraic-element
+    zh: |
+      代数元
+    en: |
+      algebraic element
+    brief: |
+      设$E/F$是域扩张。$E$的元素若是某个系数取自$F$的非零多项式的根，就是$F$上的代数元。换了$F$，结论会变。
+    definedIn: math.abstract-algebra.field-extensions
+    anchor: def-algebraic-element
+  - id: math.abstract-algebra.minimal-polynomial
+    zh: |
+      极小多项式
+    en: |
+      minimal polynomial
+    brief: |
+      $F$上的代数元$\alpha$，在$F[x]$里以它为根的首一多项式中次数最低的那一个。它在$F$上不可约。
+    definedIn: math.abstract-algebra.field-extensions
+    anchor: def-minimal-polynomial
+  - id: math.abstract-algebra.algebraic-number
+    zh: |
+      代数数
+    en: |
+      algebraic number
+    brief: |
+      是某个非零的有理系数多项式的根的复数，如$\sqrt2$、$i$。和、差、积、商（除数不为 0）还是代数数。
+    definedIn: math.abstract-algebra.field-extensions
+    anchor: def-algebraic-number
+  - id: math.abstract-algebra.transcendental-number
+    zh: |
+      超越数
+    en: |
+      transcendental number
+    brief: |
+      不是代数数的复数，非零的有理系数多项式都不以它为根。$e$和$\pi$都是。
+    definedIn: math.abstract-algebra.field-extensions
+    anchor: def-transcendental-number
