@@ -302,3 +302,30 @@ glossary:
       把要存的图按$J_{ij}=\frac1N\sum_\mu\xi_i^\mu\xi_j^\mu$写进键里，再一格一格地听别的格子拉它，由残缺的图认回原图。
     definedIn: physics.condensed-matter.spin-glasses
     anchor: def-hopfield-network
+  - id: physics.condensed-matter.fermi-surface
+    zh: |
+      费米面
+    en: |
+      Fermi surface
+    brief: |
+      电子从低往高填进晶体的能带，有能带只填了一部分时，$\vb k$空间里占着的和空着的状态的分界面。面上的能量处处是费米能。
+    definedIn: physics.condensed-matter.fermi-surfaces
+    anchor: def-crystal-fermi-surface
+  - id: physics.condensed-matter.cyclotron-mass
+    zh: |
+      回旋质量
+    en: |
+      cyclotron mass
+    brief: |
+      磁场里电子沿闭的等能线转圈，角频率写成$\frac{eB}{m_{\mathrm c}}$时的$m_{\mathrm c}$，由等能线圈住的面积随能量变的快慢定。
+    definedIn: physics.condensed-matter.fermi-surfaces
+    anchor: def-cyclotron-mass
+  - id: physics.condensed-matter.quantum-oscillations
+    zh: |
+      量子振荡
+    en: |
+      quantum oscillations
+    brief: |
+      很低的温度下，金属的磁性、电阻等随$\frac1B$等间隔地来回变，间隔由费米面垂直于磁场的极大、极小截面积定。
+    definedIn: physics.condensed-matter.fermi-surfaces
+    anchor: def-quantum-oscillations
