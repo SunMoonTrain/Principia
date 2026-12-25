@@ -372,7 +372,7 @@ $n$次多项式有了$n$个不同的根，就分裂了。
 
 所以[分裂域](lesson:math.abstract-algebra.splitting-fields)那一节的梯子，从$\Z_p$上的不可约多项式搭起，只有一级。可约的不一定，几个因式的根可能要分几次添。特征$p$的域上可以有「不可约却有重根」的怪事，$\Z_p$上没有。
 
-把域原样搬到自己、加法和乘法都保持的一一对应，叫自同构（automorphism）。$\sigma$就是一个，$\Z_p$的元素它还一个不动。[伽罗瓦群](lesson:math.abstract-algebra.galois-groups)里装的，正是这样的自同构。
+把域原样搬到自己、加法和乘法都保持的一一对应，叫自同构（automorphism）。$\sigma$就是一个，$\Z_p$的元素它还一个不动。[伽罗瓦群](lesson:math.abstract-algebra.galois-groups#def-field-automorphism)里装的，正是这样的自同构。
 
 ## 几何图像
 
