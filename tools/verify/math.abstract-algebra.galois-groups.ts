@@ -2,10 +2,10 @@
 // 只按题意计算，不读标准答案；比对在 lib.ts 的 runVerification 里做。
 // 单独运行：npx tsx tools/verify/math.abstract-algebra.galois-groups.ts
 //
-// p1 在 Q[ζ]/(ζ⁴ + ζ³ + ζ² + ζ + 1) 里，把 ζ 换成四个根中的一个，准确算出整行，看选项在不在里面。
+// p1 在 720 种排法里，逐个试第一行：每一行（错开若干位）都是 Q[ζ₇] 的换法，并且开头是 ζ、ζ³ 的恰有一种；另用「每次乘 3」算一遍。
 // p2 在 Q[t]/(t⁴ − 20t² + 90) 里，四个根都写成 t 的多项式；把 t 换成另一个根，准确算出其余的根去了哪里。
-// p3 数素数：(x³ − 2)(x³ − 3) 模 p 完全拆开的素数所占的比例是 1/|群|；另在 9 种配对里数保住全部关系的换法。
-// p4 在 Q[√2, √3, √7] 里准确乘开四个因子。
+// p3 数保住已知关系的换法；另数素数：六次多项式模 p 完全拆开的素数所占的比例是 1/|群|。
+// p4 在 Z[√2, √3, √7][x] 里准确乘开八个一次因式，读常数项；另照海伦四个因子之积的平方算一遍。
 //
 // 另外核讲解、例题（checkLesson）和各题解答、难题、思考题（checkOtherNumbers）里的数，不对时直接抛错。
 
@@ -84,15 +84,29 @@ function rootDensity(f: Poly, count: number, limit: number): number {
 // p1
 // ---------------------------------------------------------------------------
 
-function fifthRoots(): number[] {
-  const R = quotientRing([1, 1, 1, 1, 1]);
+function firstRow(): number[] {
+  const R = quotientRing([1, 1, 1, 1, 1, 1, 1]);
   const power = (k: number): Poly => R.norm([...Array.from({ length: k }, () => 0), 1]);
-  // 选项里每一行的指数，照题面抄
-  const rows = [[2, 4, 1, 3], [2, 3, 4, 1], [4, 2, 3, 1], [2, 1, 4, 3], [4, 3, 2, 1]];
-  const genuine = [1, 2, 3, 4].map((k) => [1, 2, 3, 4].map((e) => R.substitute(power(e), power(k))));
-  return rows.flatMap((row, i) =>
-    genuine.some((g) => g.every((v, j) => R.same(v, power(row[j] as number)))) ? [i + 1] : [],
+  // 六个换法：ζ 换成 ζ^k，准确算出 ζ^e 去了哪里
+  const genuine = [1, 2, 3, 4, 5, 6].map((k) =>
+    [1, 2, 3, 4, 5, 6].map((e) => {
+      const to = R.substitute(power(e), power(k));
+      return [1, 2, 3, 4, 5, 6].findIndex((g) => R.same(to, power(g))) + 1;
+    }).join(),
   );
+  // 一行 row 当第一行：错开 s 位，把 row[j] 换成 row[j + s]，写成「1 到 6 各换成谁」
+  const shifted = (row: number[], s: number): string =>
+    [1, 2, 3, 4, 5, 6].map((e) => row[(row.indexOf(e) + s) % 6]).join();
+  const good = permutations(6)
+    .map((p) => p.map((x) => x + 1))
+    .filter((row) => row[0] === 1 && [0, 1, 2, 3, 4, 5].every((s) => genuine.includes(shifted(row, s))));
+  // 合格的第一行只有两种（乘 3、乘 5），圆周次序和 1、2 开头的都不行
+  check(good.map((r) => r.join()).sort().join('|') === '1,3,2,6,4,5|1,5,4,6,2,3', 'p1：合格的第一行');
+  const byCubes = [1];
+  while (byCubes.length < 6) byCubes.push(mod(3 * (byCubes[byCubes.length - 1] as number), 7));
+  const rows = good.filter((row) => row[1] === 3);
+  check(rows.length === 1 && (rows[0] as number[]).join() === byCubes.join(), 'p1：两种算法一致');
+  return (rows[0] as number[]).slice(2);
 }
 
 // ---------------------------------------------------------------------------
@@ -125,18 +139,25 @@ function numberedRoots(): number[] {
 // p3
 // ---------------------------------------------------------------------------
 
-function twoCubics(): number {
-  // 六个根 ω^i∛2（0、1、2）、ω^j∛3（3、4、5）。两根之比 ω 由两边共用：
-  // 换法保住 r₁/r₀ = r₂/r₁ = r₄/r₃ = r₅/r₄ 才行
+function threePairs(): number[] {
   const s3 = permutations(3);
-  const count = s3
-    .flatMap((a) => s3.map((b) => [a, b] as const))
-    .filter(([a, b]) => mod((a[1] as number) - (a[0] as number), 3) === mod((b[1] as number) - (b[0] as number), 3)).length;
-  // 这样数出来的是上界；次数由素数的比例定
-  const f = [6, 0, 0, -5, 0, 0, 1];
-  const density = rootDensity(f, 6, 14000);
-  check(Math.abs(density * count - 1) < 0.12, `p3：比例 ${density}`);
-  return count;
+  const at = (p: number[], i: number): number => p[i] as number;
+  const pairs = s3.flatMap((a) => s3.map((b) => [a, b] as const));
+  const counts = [
+    // x³ − 3：两组根的公比 ω 由两边共用
+    pairs.filter(([a, b]) => mod(at(a, 1) - at(a, 0), 3) === mod(at(b, 1) - at(b, 0), 3)).length,
+    // x³ − 4：∛4·ω^(2i) 是 ∛2·ω^i 的平方，左边一定，右边就定了
+    pairs.filter(([a, b]) => [0, 1, 2].every((i) => at(b, mod(2 * i, 3)) === mod(2 * at(a, i), 3))).length,
+    // x³ − 3x + 1：后一个根是前一个的平方减 2，只能转
+    pairs.filter(([, b]) => [0, 1, 2].every((i) => at(b, (i + 1) % 3) === (at(b, i) + 1) % 3)).length,
+  ];
+  // 这样数出来的是上界；准不准由素数的比例定
+  const sextics = [[6, 0, 0, -5, 0, 0, 1], [8, 0, 0, -6, 0, 0, 1], [-2, 6, 0, -1, -3, 0, 1]];
+  sextics.forEach((f, i) => {
+    const density = rootDensity(f, 6, 14000);
+    check(Math.abs(density * (counts[i] as number) - 1) < 0.15, `p3：第 ${i + 1} 个，比例 ${density}`);
+  });
+  return counts;
 }
 
 // ---------------------------------------------------------------------------
@@ -155,12 +176,34 @@ const surdMul = (x: number[], y: number[]): number[] => {
   );
   return z;
 };
-function heron(): number {
+function constantTerm(): number {
+  const zero = Array.from({ length: 8 }, () => 0);
   const side = (sa: number, sb: number, sc: number): number[] => [0, sa, sb, 0, sc, 0, 0, 0];
-  const product = [side(1, 1, 1), side(-1, 1, 1), side(1, -1, 1), side(1, 1, -1)].reduce(surdMul);
-  check(product.slice(1).every((c) => c === 0), 'p4：根号全消掉');
-  check(Math.sqrt(2) + Math.sqrt(3) > Math.sqrt(7), 'p4：是三角形');
-  return product[0] as number;
+  const signs = [1, -1].flatMap((a) => [1, -1].flatMap((b) => [1, -1].map((c) => side(a, b, c))));
+  // 八个根互不相同
+  const value = (x: number[]): number => (x[1] as number) * Math.sqrt(2) + (x[2] as number) * Math.sqrt(3) + (x[4] as number) * Math.sqrt(7);
+  const sorted = signs.map(value).sort((x, y) => x - y);
+  check(sorted.every((v, i) => i === 0 || v - (sorted[i - 1] as number) > 0.1), 'p4：八个根互不相同');
+  // 乘开 ∏(x − 根)，系数是 Z[√2, √3, √7] 的元素
+  const product = signs.reduce<number[][]>((poly, root) => {
+    const next = Array.from({ length: poly.length + 1 }, () => [...zero]);
+    poly.forEach((c, k) => {
+      const low = surdMul(c, root);
+      c.forEach((v, i) => ((next[k + 1] as number[])[i] = ((next[k + 1] as number[])[i] as number) + v));
+      low.forEach((v, i) => ((next[k] as number[])[i] = ((next[k] as number[])[i] as number) - v));
+    });
+    return next;
+  }, [[1, 0, 0, 0, 0, 0, 0, 0]]);
+  check(product.every((c) => c.slice(1).every((v) => v === 0)), 'p4：系数都是有理数');
+  const f = product.map((c) => c[0] as number);
+  // 分裂域是 8 次的：模 p 完全拆开的素数占 1/8，所以八个根都在一个 8 次的域里
+  check(orderIs(f, 8, 14000), 'p4：八次');
+  // 海伦的四个因子
+  const heron = [side(1, 1, 1), side(-1, 1, 1), side(1, -1, 1), side(1, 1, -1)].reduce(surdMul);
+  check(heron.slice(1).every((c) => c === 0) && heron[0] === 20, 'p4：16S² = 20');
+  check([side(1, 1, 1), side(-1, 1, 1), side(1, -1, 1), side(1, 1, -1)].map((x) => value(x).toFixed(2)).join() === '5.79,2.96,2.33,0.50', 'p4：四个因子');
+  check((heron[0] as number) ** 2 === f[0], 'p4：两种算法一致');
+  return f[0] as number;
 }
 
 // ---------------------------------------------------------------------------
@@ -209,10 +252,6 @@ function checkLesson(): void {
     [0, 1, 2].every((i) => R.same(next(roots[p[i] as number] as Poly), roots[p[(i + 1) % 3] as number] as Poly)));
   check(cyclic.length === 3, '例 2：对调都露馅');
 
-  // ⁴√2 那个反例；7 次单位根的两圈
-  const step = (k: number): number => mod(2 * k, 7);
-  check([1, 2, 4].map(step).join() === '2,4,1' && [3, 6, 5].map(step).join() === '6,5,3', '两圈');
-
   // x⁴ + px² + qx + r，p = −7、q = −3、r = 1：判别式、三次预解式模 2、两个因数 4 和 3 都整除阶
   const [p, q, s] = [-7, -3, 1];
   const disc = 16 * p ** 4 * s - 4 * p ** 3 * q ** 2 - 128 * p ** 2 * s ** 2 + 144 * p * q ** 2 * s - 27 * q ** 4 + 256 * s ** 3;
@@ -239,8 +278,8 @@ function checkLesson(): void {
 // ---------------------------------------------------------------------------
 
 function checkOtherNumbers(): void {
-  // p1 解答：ζ、ζ²、ζ⁴、ζ³ 每个是前一个的平方
-  check([1, 2, 4, 3].every((e, i, row) => mod(2 * e, 5) === row[(i + 1) % 4]), 'p1：伽罗瓦的次序');
+  // p1 解答：从 ζ、ζ² 开头，每次平方，三步就回头
+  check([1, 2, 4].every((e, i, row) => mod(2 * e, 7) === row[(i + 1) % 3]), 'p1：乘 2 走不遍');
 
   // p3 解答：36 种里坏掉的 18 种，都是一边奇一边偶
   const parity = (a: number[]): number => a.reduce((n, x, i) => n + a.slice(i + 1).filter((y) => y < x).length, 0) % 2;
@@ -251,6 +290,14 @@ function checkOtherNumbers(): void {
   // p4 解答：S² = 5/4，照秦九韶的次序也算一遍
   const [a2, b2, c2] = [2, 3, 7];
   check((a2 * c2 - ((a2 + c2 - b2) / 2) ** 2) / 4 === 5 / 4 && 20 / 16 === 5 / 4, 'p4：面积');
+
+  // p6（1）：四个自同构写成四个根的置换
+  const rootsOf = (list: [number, number][]): string[] =>
+    [[1, 1], [-1, 1], [1, -1], [-1, -1]].map(([s, t]) =>
+      list.map(([x, y]) => list.findIndex(([u, v]) => u === x * (s as number) && v === y * (t as number)) + 1).join(''));
+  check(rootsOf([[1, 0], [-1, 0], [0, 1], [0, -1]]).join() === '1234,2134,1243,2143', 'p6：左边');
+  check(rootsOf([[1, 1], [-1, -1], [1, -1], [-1, 1]]).join() === '1234,4321,3412,2143', 'p6：右边');
+  check(orderIs([1, 0, -10, 0, 1], 4), 'p6：x⁴ − 10x² + 1');
 
   // p6：参考解答里的例子；四次的四种阶
   check(orderIs([0, -2, 6, 1, -5, 0, 1], 6, 14000), 'p6：例子');
@@ -283,19 +330,19 @@ function checkOtherNumbers(): void {
 export const verification: Verification = {
   lesson: 'math.abstract-algebra.galois-groups',
   notes: {
-    p1: '在 Q[ζ] 里把 ζ 换成每个根，准确算出整行，和选项比。',
+    p1: '在全部排法里找每次错开都合格的第一行；另用每次乘 3 算一遍。',
     p2: '四个根写成 t 的多项式，t 换成 3 号根，准确算出其余的去处。',
-    p3: '数保住公比的换法；另数模 p 完全拆开的素数的比例。',
-    p4: '在 Z[√2, √3, √7] 里准确乘开四个因子。',
+    p3: '数保住已知关系的换法；另数模 p 完全拆开的素数的比例。',
+    p4: '在 Z[√2, √3, √7][x] 里准确乘开八个一次因式；另算海伦四个因子之积的平方。',
   },
   compute() {
     checkLesson();
     checkOtherNumbers();
     return {
-      p1: { type: 'choice', value: fifthRoots() },
+      p1: { type: 'tuple', value: firstRow() },
       p2: { type: 'tuple', value: numberedRoots() },
-      p3: { type: 'number', value: twoCubics() },
-      p4: { type: 'number', value: heron() },
+      p3: { type: 'tuple', value: threePairs() },
+      p4: { type: 'number', value: constantTerm() },
     };
   },
 };

@@ -1,10 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" fill="currentColor" font-family="serif" font-size="17">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 258" fill="currentColor" font-family="serif" font-size="17">
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent, #2563eb)"/>
-    </marker>
-    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--danger, #dc2626)"/>
     </marker>
   </defs>
   <g stroke="var(--muted, #888888)" stroke-width="1.2" fill="none">
@@ -19,8 +16,8 @@
     <path d="M 50.8 160 A 65 65 0 0 0 105 214.2" marker-end="url(#a)"/>
     <path d="M 125 214.2 A 65 65 0 0 0 179.3 160" marker-end="url(#a)"/>
     <path d="M 340 96 L 340 204" marker-start="url(#a)" marker-end="url(#a)"/>
+    <path d="M 629.3 140 A 65 65 0 0 0 575 85.8" marker-start="url(#a)" marker-end="url(#a)"/>
   </g>
-  <path d="M 629.3 140 A 65 65 0 0 0 575 85.8" stroke="var(--danger, #dc2626)" stroke-width="2.2" fill="none" marker-start="url(#b)" marker-end="url(#b)"/>
   <g>
     <circle cx="180" cy="150" r="4.5"/><circle cx="115" cy="85" r="4.5"/><circle cx="50" cy="150" r="4.5"/><circle cx="115" cy="215" r="4.5"/>
     <circle cx="405" cy="150" r="4.5"/><circle cx="340" cy="85" r="4.5"/><circle cx="275" cy="150" r="4.5"/><circle cx="340" cy="215" r="4.5"/>
@@ -32,14 +29,8 @@
     <text x="647" y="155">α</text><text x="565" y="72">iα</text><text x="479" y="155">−α</text><text x="565" y="240">−iα</text>
   </g>
   <g text-anchor="middle">
-    <text x="115" y="32">查不出来</text>
-    <text x="340" y="32">查不出来</text>
-    <text x="565" y="32">露馅</text>
-  </g>
-  <g text-anchor="middle" font-size="15">
-    <text x="115" y="272">转 90°</text>
-    <text x="340" y="272">上下翻</text>
-    <text x="565" y="272">α + (−α) = 0 变成</text>
-    <text x="565" y="292">iα + (−α) = 0</text>
+    <text x="115" y="32">转 90°</text>
+    <text x="340" y="32">上下翻</text>
+    <text x="565" y="32">只换相邻两个</text>
   </g>
 </svg>
