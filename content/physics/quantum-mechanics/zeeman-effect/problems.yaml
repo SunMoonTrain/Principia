@@ -286,7 +286,7 @@
 
       这里的弱，是和这两级之差比，它折成频率约是$1.77\,\mathrm{GHz}$。所以磁场要远小于$0.1\,\mathrm T$。
   reference: |
-    （1）对易关系的来历要说：$\hat{\vb J}_2$和$\hat{\vb J}_1$对易。$a_m/c_m$为常数的一步是关键。$\hat J_+$往左作用时只在同一架梯子里走，不用插入别的$j$，说到更好。用维格纳-埃卡特定理直接写$\expval{V_z}\propto m$的，要写明那是没有证的定理，扣一部分。
+    （1）对易关系的来历要说：$\hat{\vb J}_2$和$\hat{\vb J}_1$对易。$a_m/c_m$为常数的一步是关键。$\hat J_+$往左作用时只在同一架梯子里走，不用插入别的$j$，说到更好。用维格纳-埃卡特定理直接写$\expval{V_z}\propto m$的，要写明那是链外的定理，证明见[维格纳-埃卡特定理](lesson:math.representation-theory.wigner-eckart#thm-projection)，扣一部分。
 
     （2）$v=\hbar\frac{j(j+1)+j_1(j_1+1)-j_2(j_2+1)}{2j(j+1)}$。$\hat J_2^2=(\hat{\vb J}-\hat{\vb J}_1)^2$，$\hat{\vb J}\cdot\hat{\vb J}_1$两个次序相同，因为同一分量对易。
 

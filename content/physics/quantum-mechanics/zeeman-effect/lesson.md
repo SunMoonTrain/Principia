@@ -5,7 +5,7 @@ title: |
 goal: |
   会求弱磁场和强磁场下氢原子能级的分裂。
 prerequisites: [physics.quantum-mechanics.fine-structure, physics.quantum-mechanics.radiative-transitions]
-minutes: 120
+minutes: 121
 summary: |
   磁场比自旋-轨道耦合弱得多时，能级移动$g_J\mu_{\mathrm B}m_jB$；强得多时约移动$\mu_{\mathrm B}B(m_l+2m_s)$。
 status: reviewed
@@ -132,7 +132,7 @@ $\hat J_z$合格，它是$\hat L_z$和$\hat S_z$之和，和两者都对易。�
 
 好几个电子的原子里，$g_J$真的可以是 0，也可以是负的，见第 5 题。是 0 时，这一级在弱磁场里一阶不分开。只有一个外层电子时，下面的式子给出的$g_J$，最小是$\frac23$，最大是 2。
 
-移动为什么总正比于$m_j$？一般的道理见第 5 题。一个电子的情形，可以直接算出来。
+移动为什么总正比于$m_j$？一般的道理见第 5 题，更一般的见[维格纳-埃卡特定理](lesson:math.representation-theory.wigner-eckart#thm-projection)。一个电子的情形，可以直接算出来。
 
 ::anchor{id="thm-lande"}
 **定理（一个电子的朗德 g 因子）**　设一个电子在:term[中心势]{id="physics.quantum-mechanics.central-potential"}（central potential）里，原子核不动，它的磁矩不计，沿$z$轴加上匀强静磁场$B$，电子的 g 因子取 2，丢掉和$B^2$成正比的项。看$l$、$j$取定的一级，没有磁场时它的$2j+1$个状态能量相同，$\mu_{\mathrm B}B$远小于它和$l$相同的别的能级之差，好的零级状态存在，只算一阶。那么$J_z$读到$m_j\hbar$的状态，能量移动${g_J\mu_{\mathrm B}m_jB}$，${g_J=1+\frac{j(j+1)+\frac34-l(l+1)}{2j(j+1)}}$。具体说，${j=l+\frac12}$时${g_J=1+\frac1{2l+1}}$，${l\ge1}$、${j=l-\frac12}$时${g_J=1-\frac1{2l+1}}$。
