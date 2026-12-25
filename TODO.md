@@ -33,13 +33,13 @@
 
 - 范围是你 2026-12-23 定的，两批同时写，2026-12-24 写完、审完、收尾完：批次 31 共 34 节（量子力学 30、热学 4），批次 32 共 37 节（微分几何 17、广义相对论 20）。四个领域都齐了。决定稿 `docs/decisions/batch-31-*.md`、`batch-32-*.md`，开头「批准和补充」为准；经过见 plan.md「批次 31、32」一项。
 - 篇幅的线是 130 分钟（你 2026-12-23 定的）：过了才问拆不拆。过线而你定了留着的：`radiative-transitions` 135、`stokes-on-manifolds` 136。贴着线的：`black-holes` 6758 字、`kerr-black-holes` 6759 字，再加一两个字就要重数。
-- 全站还剩抽象代数 23 节、群表示论 19 节，见下面批次 33、34。
+- 全站还剩抽象代数、群表示论，见下面批次 33、34。
 
-### 批次 33、34：抽象代数 23 节、群表示论 19 节（开写了）
+### 批次 33、34：抽象代数 23 节、群表示论 21 节（在写）
 
 - 用户 2026-12-25 定的：「全部做完了就写抽象代数和群表示论」。换题和新加的两节做完就开写，两个领域剩下的都写。
 - 决定稿四份先起草：`docs/decisions/batch-33-groups-rings.md`、`batch-33-fields-galois.md`、`batch-34-finite-group-representations.md`、`batch-34-lie-groups.md`。核完给用户过目，撤不回的（新建 id）等用户定。
-- 大纲 28 节目标、20 节前置 2026-12-25 已落盘；`projection-operators`、`lorentz-group` 两节和新建的两节等用户定。第一波 7 节写完（2026-12-25）：`burnside`、`direct-products`、`solvable-groups`、`sylow`、`rings`、`representations`、`matrix-lie-groups`。第二波 6 节写完（同一天）：`finite-abelian-groups`、`sylow-applications`、`integral-domains`、`ideals`、`irreducible-representations`、`lie-algebras`。第三波 4 节写完（同一天）：`polynomial-rings`、`schur-lemma`、`maschke-theorem`、`so3-su2`。第四波 3 节写完（同一天）：`maximal-ideals`、`euclidean-domains`、`characters`。第五波 2 节写完（同一天）：`unique-factorization`、`orthogonality-relations`。在写：`irreducibility`、`regular-representation`、`su2-representations`。
+- 大纲 28 节目标、20 节前置 2026-12-25 已落盘；用户 2026-12-25 答「都新建」，`molecular-vibrations`、`lorentz-representations` 两节的大纲和 `projection-operators`、`lorentz-group` 的改动同日落盘，全站 730 节。第一波 7 节写完（2026-12-25）：`burnside`、`direct-products`、`solvable-groups`、`sylow`、`rings`、`representations`、`matrix-lie-groups`。第二波 6 节写完（同一天）：`finite-abelian-groups`、`sylow-applications`、`integral-domains`、`ideals`、`irreducible-representations`、`lie-algebras`。第三波 4 节写完（同一天）：`polynomial-rings`、`schur-lemma`、`maschke-theorem`、`so3-su2`。第四波 3 节写完（同一天）：`maximal-ideals`、`euclidean-domains`、`characters`。第五波 2 节写完（同一天）：`unique-factorization`、`orthogonality-relations`。在写：`irreducibility`、`regular-representation`、`su2-representations`、`lorentz-group`。
 - 题目照换题的口味出：有趣，每节至少 3 道历史题；可以联网核史料（用户 2026-12-25 定的）。
 
 ### 数学分析加两节：伯努利数、欧拉-麦克劳林公式（写完了）

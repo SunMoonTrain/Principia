@@ -1,9 +1,9 @@
 ---
 id: math.representation-theory.lorentz-group
 title: |
-  洛伦兹群及其表示
+  洛伦兹群
 goal: |
-  会写出洛伦兹群的李代数，并知道它的有限维表示可以用两个$\su(2)$表示来标记。
-prerequisites: [math.representation-theory.su2-representations, physics.special-relativity.lorentz-transformation]
+  会写出洛伦兹群的四块和李代数，说明两次推进合起来为什么会多出一个转动，并说明$\SL(2,\C)$是它的单位元那一块的二重覆盖。
+prerequisites: [math.representation-theory.so3-su2, physics.special-relativity.four-vectors, physics.special-relativity.velocity-transformation]
 status: outline
 ---
