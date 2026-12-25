@@ -31,6 +31,8 @@
 - `solvable-groups` 第 4、5、7、8 题用过伽罗瓦的 20 种换法、四次方程的 24→12→4→2→1、费拉里 1540 年、凯莱 1861 年的六次方程，伽罗瓦线上的节回指，别重做。
 - `orthogonality-relations`（群表示论）第 1 题用过拉格朗日 1770 年前后的 $(x+\omega y+\omega^2z)^3$，问的是符号表示的重数和 $-27$；`radical-extensions` 第 5 题草案问 $t^3$ 在不在域 $F$ 里，不是一问，可以留，回指一句，别从头介绍他。
 - `unique-factorization` 用过梅钦、策梅洛、戴德金的十五个数；`maximal-ideals` 第 6 题用过奇波拉的开平方。
+- `irreducibility` 已写完：锚点 `thm-low-degree`、`thm-rational-root`、`thm-gauss-factor`、`thm-eisenstein`、`thm-reduction-mod-p`、`thm-prime-cyclotomic`、`thm-irreducible-quotient-field`、`thm-substitution-irreducible`。求逆元用过 $\alpha^3=\alpha+1$ 时的 $\frac1{\alpha^2+1}$ 和 $\frac1{\beta^2-\beta+1}$，这两个数别再用；例 1 是海亚姆的四分之一圆，说直尺圆规作不出来的证明见 `constructibility`，那一节回指；$x^4-7x^2-3x+1$ 模每个素数都拆得开，说要用伽罗瓦群，留给 `galois-groups`。
+- **`field-extensions` 第 8 题「到今天没有人知道是哪一个」过时了**：2026 年 12 月 OpenAI 公布了沙努埃尔猜想的 Lean 证明，至少两方独立重跑通过，没有同行评审（查证见批次 35 的来源登记）。由它推出 $e+\pi$、$e\pi$ 都是超越数。题照留（初等的论证只说得出「至少一个」，正是好处），末句照这个地位写。
 - `ideals` 第 8 题用过柯西的 $\R[x]/(x^2+1)$ 和科克尔的 $j$。
 
 采纳的设计意见：
