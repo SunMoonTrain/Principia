@@ -35,7 +35,9 @@
 - 篇幅的线是 130 分钟（你 2026-12-23 定的）：过了才问拆不拆。过线而你定了留着的：`radiative-transitions` 135、`stokes-on-manifolds` 136。贴着线的：`black-holes` 6758 字、`kerr-black-holes` 6759 字，再加一两个字就要重数。
 - 全站还剩抽象代数、群表示论，见下面批次 33、34。
 
-### 批次 35：新领域「数论」（在设计）
+### 批次 35：新领域「数论」（清单做好了，暂时不写）
+
+- 用户 2026-12-25 说：「额度不太够用了 先记着 等我额度刷新了我让你干」，又说「数论暂时不写 其他继续」。**等用户说开始再动**。清单 35 节、约 65 小时，还没有点头：小节 id 撤不回，开写以前先问两件（`docs/decisions/batch-35-number-theory.md` 第 6 节）：35 节建不建；机器核过、没有人读懂的结果当定理用还是当猜想写。AI 成果的状态每天在变，开写时照 `docs/briefs/number-theory-ai-sources.md` 重核一遍。
 
 - 用户 2026-12-25 定的：「加这两节 可以再加数论篇章 讲一讲初等数论 解析数论 以及这半年来 ai 在数论上的巨大成就」，随后又说「还有朗道西格尔零点猜想 据说被压缩到了三页证明 解析数论的入门习题的级别」。「这两节」是连分数与最佳逼近、循环连分数与佩尔方程，原来打算分放数学分析、抽象代数，有了新领域就都放数论。
 - 先联网核实 AI 的成果，再出小节清单 `docs/decisions/batch-35-number-theory.md` 给用户过目；小节 id 撤不回，用户点头才建。
@@ -45,13 +47,13 @@
 
 - 用户 2026-12-25 定的：「物理学可以加一加量子场论和凝聚态物理相关的内容」。
 - 决定稿 `docs/decisions/batch-36-quantum-field-theory.md`、`batch-37-condensed-matter.md`。用户 2026-12-25 答「照推荐全建」：量子场论 21 节，接在量子力学后面 2 节（`second-quantization`、`path-integrals`），凝聚态 24 节（含 `spin-glasses`），大纲当天落盘。从 `scalar-field-quantization` 起用自然单位。「黑洞会不会发光」这一批不加。
-- 前置已齐、可以先写的 8 节：`second-quantization`、`klein-paradox`、`path-integrals`、`crystal-diffraction`、`pn-junction`、`landau-theory`、`meissner-effect`、`berry-phase`。
+- 在写：`second-quantization`、`klein-paradox`、`crystal-diffraction`、`landau-theory`、`meissner-effect`。前置已齐、可以先写的 8 节：`second-quantization`、`klein-paradox`、`path-integrals`、`crystal-diffraction`、`pn-junction`、`landau-theory`、`meissner-effect`、`berry-phase`。
 
 ### 批次 33、34：抽象代数 23 节、群表示论 21 节（在写）
 
 - 用户 2026-12-25 定的：「全部做完了就写抽象代数和群表示论」。换题和新加的两节做完就开写，两个领域剩下的都写。
 - 决定稿四份先起草：`docs/decisions/batch-33-groups-rings.md`、`batch-33-fields-galois.md`、`batch-34-finite-group-representations.md`、`batch-34-lie-groups.md`。核完给用户过目，撤不回的（新建 id）等用户定。
-- 大纲 28 节目标、20 节前置 2026-12-25 已落盘；用户 2026-12-25 答「都新建」，`molecular-vibrations`、`lorentz-representations` 两节的大纲和 `projection-operators`、`lorentz-group` 的改动同日落盘，全站 730 节。第一波 7 节写完（2026-12-25）：`burnside`、`direct-products`、`solvable-groups`、`sylow`、`rings`、`representations`、`matrix-lie-groups`。第二波 6 节写完（同一天）：`finite-abelian-groups`、`sylow-applications`、`integral-domains`、`ideals`、`irreducible-representations`、`lie-algebras`。第三波 4 节写完（同一天）：`polynomial-rings`、`schur-lemma`、`maschke-theorem`、`so3-su2`。第四波 3 节写完（同一天）：`maximal-ideals`、`euclidean-domains`、`characters`。第五波 2 节写完（同一天）：`unique-factorization`、`orthogonality-relations`。在写：`irreducibility`、`regular-representation`、`su2-representations`、`lorentz-group`。
+- 大纲 28 节目标、20 节前置 2026-12-25 已落盘；用户 2026-12-25 答「都新建」，`molecular-vibrations`、`lorentz-representations` 两节的大纲和 `projection-operators`、`lorentz-group` 的改动同日落盘，全站 730 节。第一波 7 节写完（2026-12-25）：`burnside`、`direct-products`、`solvable-groups`、`sylow`、`rings`、`representations`、`matrix-lie-groups`。第二波 6 节写完（同一天）：`finite-abelian-groups`、`sylow-applications`、`integral-domains`、`ideals`、`irreducible-representations`、`lie-algebras`。第三波 4 节写完（同一天）：`polynomial-rings`、`schur-lemma`、`maschke-theorem`、`so3-su2`。第四波 3 节写完（同一天）：`maximal-ideals`、`euclidean-domains`、`characters`。第五波 2 节写完（同一天）：`unique-factorization`、`orthogonality-relations`。第六波 4 节写完（同一天）：`irreducibility`、`regular-representation`、`su2-representations`、`lorentz-group`。在写：`field-extensions`、`character-tables`、`spherical-harmonics-so3`。
 - 题目照换题的口味出：有趣，每节至少 3 道历史题；可以联网核史料（用户 2026-12-25 定的）。
 
 ### 数学分析加两节：伯努利数、欧拉-麦克劳林公式（写完了）
