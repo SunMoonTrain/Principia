@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 310" width="660" height="310" font-size="14" fill="currentColor">
+  <!-- 左：a1 = (50, 0)，a2 = (25, 向上 50)，1 格 50 像素代表 0.20 mm。
+       右：b1 = (50, 向下 25)，b2 = (0, 向上 50)，50 像素代表 8.0 mm。a1·b2 = 0，a2·b1 = 25*50 - 50*25 = 0。 -->
+  <path d="M40 100h0M65 50h0M40 200h0M65 150h0M90 100h0M115 50h0M65 250h0M90 200h0M115 150h0M140 100h0M165 50h0M115 250h0M140 200h0M165 150h0M190 100h0M215 50h0M165 250h0M190 200h0M215 150h0M240 100h0M265 50h0M215 250h0M240 200h0M265 150h0M290 100h0M265 250h0M290 200h0" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+  <path d="M395 250h0M395 200h0M395 150h0M395 100h0M395 50h0M445 225h0M445 175h0M445 125h0M445 75h0M495 250h0M495 200h0M495 150h0M495 100h0M495 50h0M545 225h0M545 175h0M545 125h0M545 75h0M595 250h0M595 200h0M595 150h0M595 100h0M595 50h0" fill="none" stroke="var(--good, #16a34a)" stroke-width="9" stroke-linecap="round"/>
+  <g fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.4">
+    <path d="M165 150H208M199 145L208 150L199 155"/>
+    <path d="M165 150L186.900 106.300M178.400 112.100L186.900 106.300L187.400 116.600"/>
+    <path d="M495 150L538.700 171.900M532.900 163.400L538.700 171.900L528.400 172.400"/>
+    <path d="M495 150V107M490 116L495 107L500 116"/>
+  </g>
+  <g font-weight="bold" fill="var(--accent, #2563eb)">
+    <text x="183" y="169">a<tspan font-size="10" dy="4">1</tspan></text>
+    <text x="153" y="126">a<tspan font-size="10" dy="4">2</tspan></text>
+    <text x="507" y="177">b<tspan font-size="10" dy="4">1</tspan></text>
+    <text x="471" y="130">b<tspan font-size="10" dy="4">2</tspan></text>
+  </g>
+  <text x="165" y="292" text-anchor="middle">扯斜的纱布上的小孔</text>
+  <text x="495" y="292" text-anchor="middle">墙上的亮点</text>
+</svg>
