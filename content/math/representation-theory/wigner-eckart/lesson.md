@@ -5,10 +5,10 @@ title: |
 goal: |
   会识别张量算符，用维格纳-埃卡特定理把矩阵元拆成几何部分和约化矩阵元，并由它读出选择定则。
 prerequisites: [math.representation-theory.clebsch-gordan, math.representation-theory.spherical-harmonics-so3, physics.quantum-mechanics.radiative-transitions]
-minutes: 79
+minutes: 86
 summary: |
-  矩阵元等于克莱布什-戈尔丹系数乘一个和$m$、$m'$、$q$无关的数。
-status: written
+  张量算符的矩阵元是克莱布什-戈尔丹系数乘一个和$m,m',q$无关的数。
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -25,7 +25,7 @@ status: written
 
 先看一件做过的事。氢原子从 2p 落到 1s，放光的强弱由矩阵元（matrix element）$\mel{1\mathrm s}{\hat{\vb r}}{2\mathrm p,m}$定。$\hat{\vb r}$有三个分量，$m$有三个，所以是九个积分。
 
-[那一节的例 1](lesson:physics.quantum-mechanics.radiative-transitions)只算了一个，是$z$配${m=0}$，约为$0.745\,a_\mu$。把它记作$c$。
+[辐射跃迁](lesson:physics.quantum-mechanics.radiative-transitions)例 1 只积了一个，是$z$配${m=0}$，约为$0.745\,a_\mu$。把它记作$c$。
 
 别的八个要不要再积？2p 的三个波函数，是同一个只和$r$有关的函数，依次乘上
 
@@ -68,7 +68,9 @@ $g$取$rY_1^m$，也就是上面配好的三个，差一个公共的倍数。它
 
 为什么说「一组」：单看一个算符，往往说不出它是几阶。要看它转起来和谁搅在一起，搅到的全部收齐，才算一组。
 
-原子的状态空间是无穷维的。用的时候，取一个能级的几个状态当$V$，另一个能级的当$W$。算符先在$V$上作用，再只留下落在$W$里的部分。只留$W$的这一步和转动能换先后，所以前面的式子照样成立。
+原子的状态空间是无穷维的。用的时候，取一个能级的几个状态当$V$，另一个能级的当$W$。算符先在$V$上作用，再只留下落在$W$里的部分。
+
+转动不会把$W$里的状态带出去，也不会把$W$以外、和它正交的带进来。所以只留$W$的这一步和转动能换先后，前面的式子照样成立。
 
 例子：
 
@@ -83,21 +85,29 @@ $g$取$rY_1^m$，也就是上面配好的三个，差一个公共的倍数。它
 
 读法：箭头还是那支箭头，只是换了一组基来报分量，好和$m$对上号。负号从$Y_1^1$来，换别的约定，后面的系数就对不上。
 
+为什么是一阶：$\hat{\vb r}$的三个分量照这样配，前面看过，用的是矩阵$D^1$。别的矢量算符，三个分量转起来是同一张$R$。照同样的系数配，搅法也就一样。
+
 ### 查三条就够
+
+45 个数要是全拴在一起，就该能从一个数出发，一级一级降出别的，连系数表也不查。例 1 就这样做，用的是下面几条式子。拿到一组算符，要验它合不合定义，也用这几条。
 
 $U$有无穷多个，没法一个个去试。照[李代数的老办法](lesson:math.representation-theory.su2-representations#thm-derived-representation)，只看起步。
 
 ::anchor{id="thm-tensor-operator-commutators"}
-**定理**　设$V$、$W$是$\SU(2)$的连续有限维:term[表示]{id="math.representation-theory.representation"}（representation），$\hat T_k,\dots,\hat T_{-k}$是$V$到$W$的$2k+1$个线性算符。它们组成$k$阶的:term[张量算符]{id="math.representation-theory.tensor-operator"}，当且仅当对每个$q$都有${\comm{\hat J_z}{\hat T_q}=\hbar q\,\hat T_q}$和${\comm{\hat J_\pm}{\hat T_q}=\hbar\sqrt{k(k+1)-q(q\pm1)}\;\hat T_{q\pm1}}$。这里$\comm{\hat J}{\hat T}$指$\hat J\hat T-\hat T\hat J$，前一个$\hat J$作用在$W$上，后一个作用在$V$上。
+**定理**　设$V$、$W$是$\SU(2)$的连续有限维:term[表示]{id="math.representation-theory.representation"}（representation），$\hat T_k,\dots,\hat T_{-k}$是$V$到$W$的$2k+1$个线性算符。它们组成$k$阶的:term[张量算符]{id="math.representation-theory.tensor-operator"}，当且仅当对每个$q$都有${\comm{\hat J_z}{\hat T_q}=\hbar q\,\hat T_q}$和${\comm{\hat J_\pm}{\hat T_q}=\hbar\sqrt{k(k+1)-q(q\pm1)}\;\hat T_{q\pm1}}$，系数是 0 时，右边就是 0。这里$\comm{\hat J}{\hat T}$指$\hat J\hat T-\hat T\hat J$，前一个$\hat J$作用在$W$上，后一个作用在$V$上。
 
 :::proof
 **证明**：$V$到$W$的全体线性算符，照[${U\cdot\hat T=U\hat TU^{-1}}$](lesson:math.representation-theory.tensor-products#thm-hom-tensor)也是一个表示。取${U=e^{ts_a}}$，在${t=0}$处求导，再乘上$i\hbar$。得到的作用是${\hat T\mapsto\hat J_a\hat T-\hat T\hat J_a}$。
 
-取:term[自旋$j$的表示]{id="math.representation-theory.spin-j-representation"}（spin-$j$ representation），编号是$k$。设线性映射$\Phi$把它的基矢$\ket{k,q}$送到$\hat T_q$。定义说的，正是$\Phi$和每个$U$能换先后。
+取:term[自旋$j$的表示]{id="math.representation-theory.spin-j-representation"}（spin-$j$ representation），编号是$k$。让线性映射$\Phi$把它的基矢$\ket{k,q}$送到$\hat T_q$。$\Phi$就是一张对照表，左边是状态，右边是算符。
 
-$\ket{k,q}$在升、降和$\hat J_z$下，就是照定理里的几个系数变的。所以那几条对易关系说的，是$\Phi$和三个$\hat J_a$能换先后。
+定义说的，正是$\Phi$和每个$U$能换先后。先转$\ket{k,q}$再查对照表，和先查对照表再转算符，结果一样。
 
-和每个$U$能换先后，求导就得后一句。反过来，和$\hat J_a$能换先后，也就和它们的线性组合、和组合的指数能换先后。$\SU(2)$的[每个元素都是这样的指数](lesson:math.representation-theory.so3-su2#thm-su2-explicit)。
+升、降和$\hat J_z$作用在$\ket{k,q}$上，得到的正是定理里的几个系数。所以那几条对易关系说的，是$\Phi$和三个$\hat J_a$能换先后。
+
+剩下只要说明，两种「能换先后」是一回事。和每个$U$能换先后，就和每个$e^{ts_a}$能换先后。两边在${t=0}$处求导，便和每个$\hat J_a$能换先后。
+
+反过来，和三个$\hat J_a$能换先后，也就和它们的线性组合、和组合的指数能换先后。$\SU(2)$的[每个元素都是这样的指数](lesson:math.representation-theory.so3-su2#thm-su2-explicit)。
 :::
 
 读法：算符和$\hat J$的对易子，就是算符自己的升降。$\hat T_q$带着$q$这么多的:term[权]{id="math.representation-theory.weight"}（weight）。
@@ -137,6 +147,8 @@ $j'$在范围里时，取出${J=j'}$的那一份。把它的$\ket{J,M}$和第二
 最后把乘积展开成${\ket{j,m}\otimes\ket{k,q}=\sum_{J,M}\braket{jm;kq}{JM}\ket{J,M}}$，系数是实数，两种写法的展开用同一张表。作用$S$，只剩${J=j'}$的项。取$\ket{\alpha',j',m'}$的分量，就是$\braket{jm;kq}{j'm'}\,r$。
 :::
 
+照证明里的记号，拿一格当场对一下，取${j=k=1}$、${j'=0}$。展开$\ket{1,1}\otimes\ket{1,-1}$，$\ket{0,0}$前面的系数是$\frac1{\sqrt3}$。别的两份，编号是 1 和 2，被$S$送成零。所以$\hat T^1_{-1}\ket{\alpha,1,1}$落在第二架梯子里的部分，正是$\frac r{\sqrt3}\ket{\alpha',0,0}$。
+
 ::anchor{id="def-reduced-matrix-element"}
 设$j'$在${\lvert j-k\rvert,\dots,j+k}$里。维格纳-埃卡特定理里那个和$m$、$m'$、$q$都无关的数$\langle\alpha'j'\Vert\hat T^k\Vert\alpha j\rangle$，叫作$\hat T^k$在这两架梯子之间的:term[约化矩阵元]{id="math.representation-theory.reduced-matrix-element"}（reduced matrix element）。
 
@@ -148,13 +160,15 @@ $j'$在范围里时，取出${J=j'}$的那一份。把它的$\ket{J,M}$和第二
 
 对应的三个矩阵元是$-c$、$c$、$-c$。所以约化矩阵元是$-\sqrt3\,c$，一个数管住九个。
 
-再试一个没见过底的。氢的 3d 落到 2p，${j=2}$，${j'=1}$，${k=1}$，一共 45 个数。从${m=0}$出发，三个系数的平方是
+再试一个大一点的。氢的 3d 落到 2p，${j=2}$，${j'=1}$，${k=1}$，一共 45 个数。从${m=0}$出发，三个系数的平方是
 
 $$
 \braket{2\,0;1\,0}{1\,0}^2=\tfrac25,\qquad\braket{2\,0;1\,{\pm1}}{1\,{\pm1}}^2=\tfrac1{10} .
 $$
 
-所以落到${m'=0}$、1、$-1$的机会是 4 比 1 比 1。[辐射跃迁](lesson:physics.quantum-mechanics.radiative-transitions)第 5 题（3）在球面上积分，得到$\frac4{15}$、$\frac1{15}$、$\frac1{15}$，正是这个比。这里一个积分也没做。
+它们在系数表上查得到。不查表也求得出：把$V_2\otimes V_1$里的$\ket{1,1}$写成三项之和，升一次必须得 0，三项的比就定了。再往下降，就有$\ket{1,0}$和$\ket{1,-1}$。
+
+比一比三个平方，落到${m'=0}$、1、$-1$的机会是 4 比 1 比 1。[辐射跃迁](lesson:physics.quantum-mechanics.radiative-transitions)第 5 题（3）在球面上积分，得到$\frac4{15}$、$\frac1{15}$、$\frac1{15}$，正是这个比。这里一个积分也没做。
 
 两处要当心：
 
@@ -211,7 +225,7 @@ $$
 \hat{\vb J}\cdot\hat{\vb S}=\tfrac12(\hat J^2+\hat S^2-\hat L^2)=\tfrac{\hbar^2}2\Bigl(\tfrac34+\tfrac34-2\Bigr)=-\tfrac{\hbar^2}4 .
 $$
 
-除以$\frac34\hbar^2$，${g=-\frac13}$。自旋平均起来朝着总角动量的反面，只有三分之一长。[角动量相加](lesson:physics.quantum-mechanics.adding-angular-momenta)例 2 由系数算出，自旋朝上的机会是$\frac13$，朝下的是$\frac23$，说的是同一件事。
+除以$\frac34\hbar^2$，${g=-\frac13}$。自旋平均起来朝着总角动量的反面，只有三分之一长。[角动量相加](lesson:physics.quantum-mechanics.adding-angular-momenta)例 2 由系数也看得出，这个状态里的自旋多半朝着反面。
 
 磁场里原子的能级分开多少，靠一个朗德因子（Landé g-factor）。[塞曼效应](lesson:physics.quantum-mechanics.zeeman-effect)第 5 题用对易子一步步推出了一般的式子。它就是这里的$g$，$\hat{\vb V}$取轨道加两倍自旋。
 
@@ -228,6 +242,8 @@ $$
 
 为什么要减$r^2$：不减的话，圆球也有数，看不出圆不圆。减了，也才是干干净净的二阶。
 
+旁白：电磁学的[多极展开](lesson:physics.electromagnetism.multipole-expansion)也有:term[电四极矩]{id="physics.electromagnetism.quadrupole-moment"}。那里用直角坐标写，是$Q_{ij}$。这里换成了和$m$对得上号的五个。
+
 $r^kY_k^\mu$换成更大的$k$，说的是更细的花样。那么一个自旋是$j$的东西，最细能有什么花样？
 
 ::anchor{id="thm-multipole-bound"}
@@ -237,9 +253,9 @@ $r^kY_k^\mu$换成更大的$k$，说的是更细的花样。那么一个自旋�
 **证明**：取${j'=j}$。三角形规则要${\lvert j-k\rvert\le j}$，也就是${k\le2j}$。
 :::
 
-读法：梯子只有$2j+1$级，$m$最多变$2j$。$\hat T^k_k$要一步跨$k$级，跨不过去。它是 0，同一组的别的也只好是 0。
+读法：梯子只有$2j+1$级，$m$最多变$2j$。$\hat T^k_k$要一步跨$k$级，跨不过去。它是 0，照对易关系一级一级降下去，同一组的别的也都是 0。
 
-所以质子的那一栏空着。它的自旋是$\frac12$，${2j=1}$，二阶的一概是 0。自旋是 0 的核更干脆，连一阶的磁矩（magnetic moment）也没有。氘核的自旋是 1，${2j=2}$，四极矩正好够得着，再往上就没有了。
+所以质子的那一栏空着。它的自旋是$\frac12$，${2j=1}$，二阶的一概是 0。氘核的自旋是 1，${2j=2}$，四极矩够得着。
 
 边界情况：$k$不超过$2j$时，也不保证不是 0，那要看东西本身。
 
@@ -305,7 +321,7 @@ ${m=\pm1}$时，${3z^2-r^2}$的平均是正的，电荷沿$z$轴拉长。${m=0}$
 
 ### 例 2　不带电的磁铁
 
-中子不带电，却是一块小磁铁。以核磁子（nuclear magneton）为单位，质子的磁矩是 2.793，中子的是$-1.913$，两者之比是$-0.685$。不带电的凭什么有磁矩，又凭什么约是三分之二？
+中子不带电，却是一块小磁铁。以核磁子（nuclear magneton）为单位，质子的磁矩（magnetic moment）是 2.793，中子的是$-1.913$，两者之比是$-0.685$。不带电的凭什么有磁矩，又凭什么约是三分之二？
 
 1964 年，夸克（quark）刚提出来，贝格（Mirza Bég）、本杰明·李（Benjamin Lee）和派斯（Abraham Pais）就由对称算出了这个比。下面照夸克的说法重走一遍。
 

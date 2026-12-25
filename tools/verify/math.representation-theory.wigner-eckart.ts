@@ -82,22 +82,34 @@ function tensorOperators(twiceJ: number, twiceK: number, twiceTo: number): ((to:
 }
 
 // ---------------------------------------------------------------------------
-// p1：把合得上转动的算符全部解出来，看题里的那个数是不是对每个解都是 0。
+// p1：把合得上转动的算符全部解出来，看题里的那个数是不是对每个解都是 0。是 0 而表里填了不是 0 的数，就是抄错的。
+// 前五格是「m 取最大时的平均值」。另用一种办法核：两头都是 j 时，k 阶的一组有没有，数 V_j ⊗ V_k ⊗ V_j 里不变的有几维。
 // ---------------------------------------------------------------------------
 
+/** 几份编号（给两倍）的张量积里，不变的有几维：总 z 分量取 0 的次数减去取 1 的次数。 */
+function invariant(parts: number[]): number {
+  let counts = new Map([[0, 1]]);
+  for (const twice of parts) {
+    const next = new Map<number, number>();
+    for (const [M, n] of counts) for (let m = -twice; m <= twice; m += 2) next.set(M + m, (next.get(M + m) ?? 0) + n);
+    counts = next;
+  }
+  return (counts.get(0) ?? 0) - (counts.get(2) ?? 0);
+}
+
 function p1(): number[] {
-  const always = (ops: ReturnType<typeof tensorOperators>, value: (t: (to: number, q: number, from: number) => number) => number): boolean =>
-    ops.every((t) => Math.abs(value(t)) < 1e-9);
-  const options = [
-    always(tensorOperators(3, 6, 3), (t) => t(1, 0, 1)),
-    always(tensorOperators(1, 4, 3), (t) => t(1, 1, -1)),
-    // 状态 (|1,1> + |1,-1>)/√2 的平均值，四项都写上。
-    always(tensorOperators(2, 4, 2), (t) => (t(2, 2, 2) + t(2, 2, -2) + t(-2, 2, 2) + t(-2, 2, -2)) / 2),
-    always(tensorOperators(2, 2, 2), (t) => t(0, 0, 0)),
-    // Σ(3z²−r²) 是二阶的 q = 0 分量。
-    always(tensorOperators(1, 4, 1), (t) => t(1, 0, 1)),
-  ];
-  return options.flatMap((zero, i) => (zero ? [i + 1] : []));
+  // [两倍的自旋, 阶]：氯-35 磁八极、氘核磁八极、碳-12 自旋 2 的电四极、铥-169 基态电四极、碳-12 基态磁矩。
+  const rows: [number, number][] = [[3, 3], [2, 3], [4, 2], [1, 2], [0, 1]];
+  const mustVanish = rows.map(([twiceJ, k]) => {
+    const zero = tensorOperators(twiceJ, 2 * k, twiceJ).every((t) => Math.abs(t(twiceJ, 0, twiceJ)) < 1e-9);
+    if (zero !== (invariant([twiceJ, 2 * k, twiceJ]) === 0)) throw new Error(`p1：两种办法不一样（2j = ${twiceJ}，k = ${k}）`);
+    return zero;
+  });
+  const vector = tensorOperators(2, 2, 2);
+  // 两个能级之间，j = 1 到 j = 1、一阶的不变维数是 1，所以解就是 J 自己的倍数，它在 m = 0 上是 0。
+  if (vector.length !== 1 || invariant([2, 2, 2]) !== 1 || spin(2).z[1][1] !== 0) throw new Error('p1：最后一格的两种办法不一样');
+  mustVanish.push(vector.every((t) => Math.abs(t(0, 0, 0)) < 1e-9));
+  return mustVanish.flatMap((zero, i) => (zero ? [i + 1] : []));
 }
 
 // ---------------------------------------------------------------------------
@@ -113,16 +125,7 @@ function p2(): number[] {
   if (size(lower) !== 16 || size(upper) !== 32) throw new Error('p2：题面给的状态数不对');
   const whole = lower.reduce((s, f) => s + upper.reduce((t, g) => t + tensorOperators(f, 2, g).length, 0), 0);
 
-  // 不变的规则有几维：下面 ⊗ 光 ⊗ 上面里，总 z 分量取 0 的次数减去取 1 的次数。
-  const invariant = (parts: number[]): number => {
-    let counts = new Map([[0, 1]]);
-    for (const twice of parts) {
-      const next = new Map<number, number>();
-      for (const [M, n] of counts) for (let m = -twice; m <= twice; m += 2) next.set(M + m, (next.get(M + m) ?? 0) + n);
-      counts = next;
-    }
-    return (counts.get(0) ?? 0) - (counts.get(2) ?? 0);
-  };
+  // 下面 ⊗ 光 ⊗ 上面里数不变的规则。
   if (invariant([7, 1, 2, 7, 3]) !== whole) throw new Error('p2：两种数法不一样');
 
   const electron = tensorOperators(1, 2, 3);
@@ -144,30 +147,43 @@ function p2(): number[] {
 // ---------------------------------------------------------------------------
 // p3：状态直接写成「轨道 ⊗ 自旋」。光只碰轨道：从 3s、自旋朝下，吸收使 m 加 1 的光子，得到轨道 m=1、自旋朝下。
 // 用总角动量的平方把其中某一个 j 的一份投出来。放光也只碰轨道，三种 q 都收：落回自旋朝上的机会就是朝上那一份的平方和。
+// 第三个数：两级上的原子各能吸收多少，比一比。拨到朝上以后吸收变少的，光越来越亮。
 // ---------------------------------------------------------------------------
 
 function p3(): number[] {
   const total = square(together(spin(2), spin(1)));
-  const start = [0, 1, 0, 0, 0, 0]; // 次序：轨道 m = 1、0、-1，每个里自旋先上后下
-  const photons = (j: number): number => {
+  // 次序：轨道 m = 1、0、-1，每个里自旋先上后下。吸收以后轨道是 m = 1，自旋照旧。
+  const spinUp = [1, 0, 0, 0, 0, 0];
+  const spinDown = [0, 1, 0, 0, 0, 0];
+  const project = (j: number, start: number[]): number[] => {
     const other = j === 0.5 ? 1.5 : 0.5;
     const projector = plus(total, identity(6), -other * (other + 1)).map((row) => row.map((x) => x / (j * (j + 1) - other * (other + 1))));
-    const state = apply(projector, start);
+    return apply(projector, start);
+  };
+  const photons = (j: number): number => {
+    const state = project(j, spinDown);
     const up = state.reduce((s, x, i) => (i % 2 === 0 ? s + x * x : s), 0) / dot(state, state);
     // 每次落在朝下的，又回到同一个起点：把「恰好第 n 次才成功」逐项加起来。
     let mean = 0;
     for (let n = 1, still = 1; n <= 400; n++, still *= 1 - up) mean += n * still * up;
     return mean;
   };
-  return [photons(0.5), photons(1.5)];
+  // 吸收的强弱正比于投到那一级上的平方和。
+  const absorbed = (j: number, start: number[]): number => dot(project(j, start), project(j, start));
+  const brighter = [0.5, 1.5].flatMap((j, i) => (absorbed(j, spinUp) < absorbed(j, spinDown) - 1e-9 ? [i + 1] : []));
+  if (brighter.length !== 1) throw new Error('p3：越来越亮的不是恰好一条');
+  return [photons(0.5), photons(1.5), brighter[0]];
 }
 
 // ---------------------------------------------------------------------------
 // p4：L ⊗ S 里先找出编号 J、m = J 的状态（z 分量是 J、升一次得 0），降下来得到整个能级。
 // 直接求 Lz + 2Sz 在各个 m 上的平均值，除以 m 得 g；每个 m 都得同一个 g。
+// J = 0 只有一个状态：直接看 Lz + 2Sz 的平均值，是 0。
+// 第四个数是选前提，把另两条排除：第 1 条，把自旋的倍数换一遍，铕总是 0，镝只在 2 附近对得上；第 3 条，L + 2S 的三个分量合乎矢量的对易关系。
+// 另核 Lz + 2Sz 真的把 J = 0 的状态送到别的 J 去（第 2 条会坏的来源）。
 // ---------------------------------------------------------------------------
 
-function moment(twiceL: number, twiceS: number, twiceJ: number): number {
+function moment(twiceL: number, twiceS: number, twiceJ: number, spinWeight = 2): number {
   const [L, S] = [spin(twiceL), spin(twiceS)];
   const both = together(L, S);
   const n = both.z.length;
@@ -177,7 +193,13 @@ function moment(twiceL: number, twiceS: number, twiceJ: number): number {
   let v = new Array<number>(n).fill(0);
   v[free[0]] = 1;
   pivots.forEach((c, r) => (v[c] = -R[r][free[0]]));
-  const magnet = plus(kron(L.z, identity(twiceS + 1)), kron(identity(twiceL + 1), S.z), 2);
+  const magnet = plus(kron(L.z, identity(twiceS + 1)), kron(identity(twiceL + 1), S.z), spinWeight);
+  if (twiceJ === 0) {
+    const pushed = apply(magnet, v);
+    if (Math.abs(dot(v, pushed)) > 1e-9) throw new Error('p4：J = 0 的平均值不是 0');
+    if (spinWeight !== 1 && dot(pushed, pushed) < 1e-3) throw new Error('p4：L + 2S 没有把 J = 0 的状态送出去');
+    return 0;
+  }
   const ratios: number[] = [];
   for (let twiceM = twiceJ; twiceM >= -twiceJ; twiceM -= 2) {
     ratios.push(dot(v, apply(magnet, v)) / dot(v, v) / (twiceM / 2));
@@ -188,20 +210,49 @@ function moment(twiceL: number, twiceS: number, twiceJ: number): number {
   return ratios[0] * Math.sqrt(J * (J + 1));
 }
 
+/** 量到的数和算出的对不对得上（一成以内），再排除三条前提里的两条。 */
+function brokenPremise(values: number[]): number {
+  const measured = [10.6, 1.5, 3.4];
+  const off = values.map((x, i) => Math.abs(x - measured[i]) > 0.1 * measured[i]);
+  if (off.join() !== 'false,true,true') throw new Error('p4：对不上的不是钐和铕');
+  // 第 1 条：自旋的倍数从 0 到 4 每隔 0.05 换一遍。铕换成几倍都是 0，补不回来；镝只在 2 附近才对得上。
+  const fits: number[] = [];
+  for (let step = 0; step <= 80; step++) {
+    const weight = step / 20;
+    if (Math.abs(moment(6, 6, 0, weight)) > 1e-9) throw new Error('p4：换了自旋的倍数，铕不是 0');
+    if (Math.abs(moment(10, 5, 15, weight) - measured[0]) < 0.01 * measured[0]) fits.push(weight);
+  }
+  if (!fits.includes(2) || fits.some((x) => Math.abs(x - 2) > 0.1)) throw new Error('p4：镝不要求自旋加倍');
+  // [J+, Vz] = −(V+)、[Jz, V+] = V+：L + 2S 是矢量算符（取镝、钐的 L、S 来核）。
+  const [L, S] = [spin(10), spin(5)];
+  const both = together(L, S);
+  const mix = (l: Matrix, s: Matrix): Matrix => plus(kron(l, identity(6)), kron(identity(11), s), 2);
+  const [Vz, Vup] = [mix(L.z, S.z), mix(L.up, S.up)];
+  const commutator = (A: Matrix, B: Matrix): Matrix => plus(times(A, B), times(B, A), -1);
+  const vector = [plus(commutator(both.up, Vz), Vup), plus(commutator(both.z, Vup), Vup, -1)].every((M) => M.flat().every((x) => Math.abs(x) < 1e-9));
+  if (!vector) throw new Error('p4：L + 2S 不是矢量算符');
+  return 2;
+}
+
+function p4(): number[] {
+  const values = [moment(10, 5, 15), moment(10, 5, 5), moment(6, 6, 0)];
+  return [...values, brokenPremise(values)];
+}
+
 export const verification: Verification = {
   lesson: 'math.representation-theory.wigner-eckart',
   notes: {
-    p1: '把每个分量的每一格当未知数，解「和三个角动量的对易子照 V_k 混合」的方程组，求出全部合得上转动的算符，再看题里的数是不是对每个解都是 0。没有用选择定则，也没有查系数表。',
+    p1: '把每个分量的每一格当未知数，解「和三个角动量的对易子照 V_k 混合」的方程组，求出全部合得上转动的算符，再看题里的数是不是对每个解都是 0；另在三份的张量积里数总 z 分量的次数，核对有没有这样的算符。没有用选择定则，也没有查系数表。',
     p2: '（1）F、F′ 一对一对解方程，解空间的维数相加；另在五份的张量积里数总 z 分量的次数，相减得同一个数。（2）只解电子的方程，再乘上原子核的恒等矩阵，核对它满足整个原子的方程。',
-    p3: '状态写成「轨道 ⊗ 自旋」，用总角动量的平方投出 j 的一份，读自旋朝上占多少；光子个数按「恰好第 n 次才成功」逐项相加。',
-    p4: '在 L ⊗ S 里解出最高的状态，逐级降下来，直接求 Lz + 2Sz 的平均值，除以 m 得 g，各个 m 都核对过。没有套朗德的式子。',
+    p3: '状态写成「轨道 ⊗ 自旋」，用总角动量的平方投出 j 的一份，读自旋朝上占多少；光子个数按「恰好第 n 次才成功」逐项相加；第三个数比较自旋朝上、朝下时各能吸收多少。',
+    p4: '在 L ⊗ S 里解出最高的状态，逐级降下来，直接求 Lz + 2Sz 的平均值，除以 m 得 g，各个 m 都核对过；铕的 J = 0 直接求平均。没有套朗德的式子。第四个数是选前提，脚本核了对不上的是后两种、L + 2S 是矢量算符，自旋换成别的倍数铕仍是 0、镝反而对不上，所以剩第 2 条。',
   },
   compute() {
     return {
       p1: { type: 'choice', value: p1() },
       p2: { type: 'tuple', value: p2() },
       p3: { type: 'tuple', value: p3() },
-      p4: { type: 'tuple', value: [moment(10, 5, 15), moment(10, 5, 5)] },
+      p4: { type: 'tuple', value: p4() },
     };
   },
 };
