@@ -572,3 +572,21 @@ glossary:
       算子和有限群$G$的表示交换，某个特征值的全部特征向量连同$\vb 0$组成的表示却可约。重数比$G$逼出来的多，换更大的群看未必偶然。
     definedIn: math.representation-theory.projection-operators
     anchor: def-accidental-degeneracy
+  - id: math.representation-theory.clebsch-gordan-decomposition
+    zh: |
+      克莱布什-戈尔丹分解
+    en: |
+      Clebsch–Gordan decomposition
+    brief: |
+      $\SU(2)$的$V_{j_1}\otimes V_{j_2}$等价于各$V_j$一份的直和，$j$从$\lvert j_1-j_2\rvert$隔 1 取到$j_1+j_2$。
+    definedIn: math.representation-theory.clebsch-gordan
+    anchor: thm-clebsch-gordan
+  - id: math.representation-theory.isospin
+    zh: |
+      同位旋
+    en: |
+      isospin
+    brief: |
+      把质子、中子看成一种粒子的两个状态，$\SU(2)$只搅动粒子的种类时，不可约表示$V_T$的编号$T$。它和空间的转动无关。
+    definedIn: math.representation-theory.clebsch-gordan
+    anchor: def-isospin
