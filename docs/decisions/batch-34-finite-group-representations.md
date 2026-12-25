@@ -24,6 +24,8 @@
 
 写到后面几节时已经变了的（2026-12-25 记）：
 
+- `tensor-products` 已写完（97 分钟）：锚点 `def-tensor-representation`、`thm-tensor-character`、`thm-tensor-multiplicity`、`thm-hom-tensor`、`thm-trivial-in-product`、`def-symmetric-square`、`thm-square-characters`、`thm-invariant-tensors`、`thm-powers-contain-all`。`thm-tensor-character`、`thm-square-characters`、`def-symmetric-square` 对无限群成立；`thm-tensor-multiplicity`、`thm-hom-tensor`（3）、`thm-trivial-in-product` 只写了有限群。它许诺：三个以上的因子还有别的份，归 `young-diagrams`。用掉了 $D_4$ 连乘 10 次、巴斯德的磁铁、贝特第 3、5、17 组能级、基斯的水晶和电气石、弗罗贝尼乌斯–舒尔的正负号、布劳尔 1964 年的界、居里的 432 类、麦凯的图。
+- `projection-operators` 已写完（126 分钟）：锚点 `def-isotypic-component`、`thm-isotypic-decomposition`、`thm-projection-formula`、`thm-isotypic-orthogonal`、`def-symmetry-adapted-basis`、`thm-transfer-operator`、`thm-symmetry-commutes`、`thm-commuting-block`、`thm-forced-degeneracy`、`def-accidental-degeneracy`、`thm-ring-modes`、`thm-ring-pairs`。它把「质量不全相同」许诺给 `molecular-vibrations`；第 8 题已用一整类的和把表示分开，还证了总有一组系数够用，`young-diagrams` 别再问。用掉了正方体八角取平均、费希尔的马铃薯、莫比乌斯环、正四面体六弹簧的 $1:\sqrt2:2$、连五边形中点、编钟和茶杯、正方形架子的第三个 $2k$、陈金全的类算符。
 - `irreducible-representations` 的锚点 `thm-shear-not-reducible` 改名 `thm-shear-not-completely-reducible`；标准表示不可约是 `thm-standard-irreducible`，讲解里已证全。
 - 它的第 1、2 题都改成填数，字母表里 `irreducible-representations` p1 的 A、D 和 `representations` p4 的 B、D、E 空出来了，后面的节照着凑。
 - 它讲解末尾把「有限群会不会也拆不干净」许诺给 `maschke-theorem`；例 1 把一个向量转四次相加、加减相间，是求平均的先声，可以回指。
