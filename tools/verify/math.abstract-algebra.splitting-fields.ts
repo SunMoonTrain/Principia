@@ -3,7 +3,8 @@
 // 单独运行：npx tsx tools/verify/math.abstract-algebra.splitting-fields.ts
 //
 // p1 除掉有理根，余下的二次式看判别式；另数素数：f 模 p 完全拆开的素数所占的比例是 1/[E:Q]。
-// p2 在 Z_5[x] 里用试除法把 x⁵ − 3 拆到底，次数是各不可约因式次数的最小公倍数。
+// p2 在 Z_5[x] 里用试除法把 x⁵ − 3、x⁵ − x − 3 拆到底，次数是各不可约因式次数的最小公倍数；
+//    另求最小的 k，使 5^k 个元素的域里有 f 的全部根（反复取五次方，不做分解）。
 // p3 在 Q[r, i]/(r⁸ − 2, i² + 1)、Q[r, s, i]/(r⁸ − 3, s² − 2, i² + 1) 里由 r、ζ₈ 反复相乘求秩；
 //    另数素数：x⁸ − a 模 p 完全拆开的比例。
 // p4 整数 a、b、c 从 −40 到 40 逐个试近似值，合格的再在 Q[s]/(s⁶ − 7s⁴ + 14s² − 7) 里准确代回方程，只许剩一组。
@@ -232,11 +233,33 @@ function girard(): number {
 // p2
 // ---------------------------------------------------------------------------
 
-function overFive(): number {
-  const f = [2, 0, 0, 0, 0, 1];
-  const product = factorP(f, 5).reduce<Poly>((h, g) => mulP(h, g, 5), [1]);
-  check(product.join() === f.join(), 'p2：因式乘回去');
-  return splitDegreeP(f, 5);
+/** 不分解：最小的 k，使 f 整除 (x^(5^k) − x)⁵，也就是 5^k 个元素的域里有 f 的全部根。五次以内的多项式，重数不超过 5。 */
+function frobeniusDegree(f: Poly, p: number): number {
+  const rem = (g: Poly): Poly => divP(g, f, p)[1];
+  const pth = (g: Poly): Poly => {
+    let r: Poly = [1];
+    for (let i = 0; i < p; i++) r = rem(mulP(r, g, p));
+    return r;
+  };
+  let power = rem([0, 1]);
+  for (let k = 1; k <= 120; k++) {
+    power = pth(power);
+    const size = Math.max(power.length, 2);
+    const minusX = trim(Array.from({ length: size }, (_, i) => mod((power[i] ?? 0) - (i === 1 ? 1 : 0), p)));
+    if (pth(minusX).length === 0) return k;
+  }
+  throw new Error('p2：没有找到 k');
+}
+
+function overFive(): number[] {
+  return [[2, 0, 0, 0, 0, 1], [2, -1, 0, 0, 0, 1]].map((raw) => {
+    const f = raw.map((c) => mod(c, 5));
+    const product = factorP(f, 5).reduce<Poly>((h, g) => mulP(h, g, 5), [1]);
+    check(product.join() === f.join(), 'p2：因式乘回去');
+    const degree = splitDegreeP(f, 5);
+    check(frobeniusDegree(f, 5) === degree, 'p2：两种算法');
+    return degree;
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -338,8 +361,12 @@ function checkLesson(): void {
   check(factorP([1, 0, 1], 3).length === 1 && splitDegreeP([1, 0, 1], 3) === 2, 'Z_3 上的 x² + 1');
   check([0, 1, 2].map((x) => (x * x + 1) % 3).join() === '1,2,2', 'Z_3 上的值');
 
-  // 例 1（2）：判别式、三个根，全在 Z[α] 里算
+  // Q(√3) 里没有 √2：2 = a² + 3b²、ab = 0 没有有理数解，等于说 2 和 2/3 都不是平方数
+  check([2, 6].every((n) => !Number.isInteger(Math.sqrt(n))), '搬不过去');
+
+  // 例 1（2）：判别式、三个根，全在 Z[α] 里算。两根之差就是 root
   const root = [-4, 1, 2];
+  check(sameZ(addZ([-2, 0, 1], [2, -1, -1], -1), root), '例 1：两根之差');
   check(sameZ(cubicMul(root, root), [12, 0, -3]), '例 1：12 − 3α² 是平方');
   for (const beta of [[0, 1, 0], [-2, 0, 1], [2, -1, -1]]) {
     const cube = cubicMul(cubicMul(beta, beta), beta);
@@ -367,16 +394,27 @@ function checkLesson(): void {
 // ---------------------------------------------------------------------------
 
 function checkOtherNumbers(): void {
-  // p1 解答；p2 题干里的 20
+  // p1 解答；p2 解答里的 20、代 0 到 4 都得 2、α + 1 也是根
   check(sameZ(mulZ(mulZ([-1, 1], [-1, 1]), [3, 2, 1]), [3, -4, 0, 0, 1]), 'p1：因式');
   const fifth = primesUpTo(1_000_000);
   const hits = fifth.filter((p) => p % 5 === 1 && powMod(3, (p - 1) / 5, p) === 1).length;
   check(near1over(hits / fifth.length, 20), 'p2：20');
+  check([0, 1, 2, 3, 4].every((x) => mod(x ** 5 - x - 3, 5) === 2), 'p2：没有根');
+  const shifted = [1, 5, 10, 10, 5, 1].map((c, k) => c - (k <= 1 ? 1 : 0) - (k === 0 ? 3 : 0));
+  check(shifted.map((c) => mod(c, 5)).join() === '2,4,0,0,0,1', 'p2：α + 1');
+  // 题面：两个多项式的实根各只有一个。x⁵ − 3 递增；x⁵ − x − 3 的极大值在 x = −5^(−1/4)，是负的
+  const top = -(5 ** -0.25);
+  check(near(5 * top ** 4, 1) && top ** 5 - top - 3 < 0, 'p2：x⁵ − x − 3 的实根');
+  for (const f of [[-3, 0, 0, 0, 0, 1], [-3, -1, 0, 0, 0, 1]]) {
+    let changes = 0;
+    for (let k = -4000; k < 4000; k++) if (evalZ(f, k / 1000) < 0 !== evalZ(f, (k + 1) / 1000) < 0) changes++;
+    check(changes === 1, 'p2：实根个数');
+  }
 
-  // p5：12 = [Q(∛2, √5, ω) : Q]；48、90 不整除 120，12 整除；可约的四次多项式也能到 4 次
+  // p5：12 = [Q(∛2, √5, ω) : Q]；48 不整除 120，12、30 整除；可约的四次多项式也能到 4 次
   const twelve = mulZ([-2, 0, 0, 1], [-5, 0, 1]);
   check(near1over(splitDensity(twelve, 5, 12000), 12), 'p5：12');
-  check(120 % 12 === 0 && 120 % 48 !== 0 && 120 % 90 !== 0, 'p5：整除');
+  check(120 % 12 === 0 && 120 % 48 !== 0 && 120 % 30 === 0, 'p5：整除');
   check(near1over(splitDensity(mulZ([-2, 0, 1], [-3, 0, 1]), 4, 6000), 4), 'p5：反例');
 
   // p6：两个等差数列，按降幂乘
@@ -384,16 +422,27 @@ function checkOtherNumbers(): void {
     const n = f.length - 1;
     return addZ(f.map((c, k) => c * (a + d * (n - k))), []);
   };
-  const cubic = [-2, 5, -4, 1];
-  check(sameZ(cubic, mulZ(mulZ([-1, 1], [-1, 1]), [-2, 1])), 'p6：因式');
-  check(sameZ(hudde(cubic, 3, -1), [0, 5, -8, 3]) && sameZ(hudde(cubic, 0, 1), [-6, 10, -4]), 'p6：两次相乘');
-  check(sameZ([-6, 10, -4], mulZ([-1, 1], [-3, 2]).map((c) => -2 * c)) && evalZ(cubic, 1.5) === -0.125, 'p6：两个根');
+  const cubic = [16, -12, 0, 1];
+  check(sameZ(cubic, mulZ(mulZ([-2, 1], [-2, 1]), [4, 1])), 'p6：因式');
+  check(sameZ(hudde(cubic, 3, -1), [0, -12, 0, 3]) && sameZ(hudde(cubic, 0, 1), [48, -24]), 'p6：两次相乘');
+  check(sameZ(hudde(cubic, 2, -1), [-16, 0, 0, 2]), 'p6：乘 2、1、0、−1');
+  check([0, 2, -2].every((x) => evalZ([0, -12, 0, 3], x) === 0), 'p6：三个根');
+  // 第（4）问：x³ + px + q 有重根，当且仅当 4p³ + 27q² = 0。逐个 p、q，拿 f' 的根 x = ±√(−p/3) 代回去看
+  for (let p = -30; p <= 30; p++)
+    for (let c = -120; c <= 120; c++) {
+      if (p === 0) continue;
+      const a = Math.sqrt(Math.abs(p) / 3);
+      const repeated = p < 0 && [a, -a].some((x) => near(x ** 3 + p * x + c, 0, 1e-9));
+      check(repeated === (4 * p ** 3 + 27 * c * c === 0), `p6：判别 ${p}, ${c}`);
+      const r = (-3 * c) / (2 * p);
+      check(near(r ** 3 + p * r + c, (-c * (4 * p ** 3 + 27 * c * c)) / (8 * p ** 3), 1e-6), 'p6：代回去');
+    }
   // 边界：f = x³ 乘 0、1、2、3，新方程整个是 0，不能说 0 是它的二重根
   check(hudde([0, 0, 0, 1], 0, 1).length === 0, 'p6：零多项式');
-  // 单根 0 总混进去，别的单根只在公差是 0 时混进去；三重根至少剩二重
+  // 单根 0 总混进去，别的单根只在公差是 0 时混进去；(x − 1)³ 整除 f 时 (x − 1)² 整除新的多项式
   for (const [a, d] of [[0, 1], [5, -2], [1, 3], [4, 0]] as const) {
     check(evalZ(hudde([0, -2, -1, 1], a, d), 0) === 0, 'p6：单根 0');
-    check((evalZ(hudde(cubic, a, d), 2) === 0) === (d === 0), 'p6：单根 2');
+    check((evalZ(hudde(cubic, a, d), -4) === 0) === (d === 0), 'p6：单根 −4');
     const g = hudde(mulZ(mulZ([-1, 1], [1, -2, 1]), [-3, 1]), a, d);
     check(evalZ(g, 1) === 0 && evalZ(derivative(g), 1) === 0, 'p6：三重根');
   }
@@ -402,6 +451,7 @@ function checkOtherNumbers(): void {
   const g7 = [2, 3, 2, 1];
   check(sameZ(addZ([4, 0, 3, 0, 1], mulZ([-2, 1], g7), -1), [8, 4, 4]), 'p7：第一步');
   check(sameZ(mulZ([1, 1], [2, 1, 1]), g7) && sameZ(mulZ([2, 1, 1], [2, -1, 1]), [4, 0, 3, 0, 1]), 'p7：因式');
+  check(sameZ(mulZ(g7, [2, -1, 1]), mulZ([1, 1], [4, 0, 3, 0, 1])), 'p7：乘积是 (α + 1)f(α)');
   check(sameZ(derivative([4, 0, -4, 0, 1]), mulZ([0, 4], [-2, 0, 1])), 'p7：导数');
 
   // p4、p8：三条弦；3t − t³ = s；y 的三次方程没有有理根；五边形
@@ -416,7 +466,7 @@ export const verification: Verification = {
   lesson: 'math.abstract-algebra.splitting-fields',
   notes: {
     p1: '综合除法除掉有理根，看余下二次式的判别式；另数模 p 完全拆开的素数的比例。',
-    p2: '在 Z_5[x] 里试除到底，取因式次数的最小公倍数。',
+    p2: '在 Z_5[x] 里试除到底，取因式次数的最小公倍数；另反复取五次方，求最小的 k，使 5^k 个元素的域里有全部的根。',
     p3: '在带 r、√2、i 的代数里反复相乘求秩；另数到两百万以内的素数的比例。',
     p4: '逐个试整数系数，再在 Q[s]/(s⁶ − 7s⁴ + 14s² − 7) 里准确代回方程。',
   },
@@ -425,7 +475,7 @@ export const verification: Verification = {
     checkOtherNumbers();
     return {
       p1: { type: 'number', value: girard() },
-      p2: { type: 'number', value: overFive() },
+      p2: { type: 'tuple', value: overFive() },
       p3: { type: 'tuple', value: eighthRoots() },
       p4: { type: 'tuple', value: heptagon() },
     };
