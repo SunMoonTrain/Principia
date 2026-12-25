@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270" fill="currentColor" font-family="sans-serif" font-size="15" text-anchor="middle">
+<polygon points="115.0,66.0 61.3,159.0 168.7,159.0" fill="none" stroke="var(--muted, #6b7280)" stroke-width="2"/>
+<circle cx="115.0" cy="66.0" r="8" fill="var(--bg, #fff)" stroke="currentColor" stroke-width="2"/><line x1="115.0" y1="57.0" x2="115.0" y2="28.0" stroke="var(--accent, #2563eb)" stroke-width="2.6"/><polygon points="115.0,17.0 120.0,28.0 110.0,28.0" fill="var(--accent, #2563eb)"/>
+<circle cx="61.3" cy="159.0" r="8" fill="var(--bg, #fff)" stroke="currentColor" stroke-width="2"/><line x1="53.5" y1="163.5" x2="28.4" y2="178.0" stroke="var(--accent, #2563eb)" stroke-width="2.6"/><polygon points="18.9,183.5 25.9,173.7 30.9,182.3" fill="var(--accent, #2563eb)"/>
+<circle cx="168.7" cy="159.0" r="8" fill="var(--bg, #fff)" stroke="currentColor" stroke-width="2"/><line x1="176.5" y1="163.5" x2="201.6" y2="178.0" stroke="var(--accent, #2563eb)" stroke-width="2.6"/><polygon points="211.1,183.5 199.1,182.3 204.1,173.7" fill="var(--accent, #2563eb)"/>
+<text x="115" y="234">呼吸</text><text x="115" y="257" font-size="14">ω² = 3k/m</text>
+<polygon points="340.0,66.0 286.3,159.0 393.7,159.0" fill="none" stroke="var(--muted, #6b7280)" stroke-width="2"/>
+<circle cx="340.0" cy="66.0" r="8" fill="var(--bg, #fff)" stroke="currentColor" stroke-width="2"/><line x1="340.0" y1="57.0" x2="340.0" y2="28.0" stroke="var(--accent, #2563eb)" stroke-width="2.6"/><polygon points="340.0,17.0 345.0,28.0 335.0,28.0" fill="var(--accent, #2563eb)"/>
+<circle cx="286.3" cy="159.0" r="8" fill="var(--bg, #fff)" stroke="currentColor" stroke-width="2"/><line x1="294.1" y1="163.5" x2="319.2" y2="178.0" stroke="var(--accent, #2563eb)" stroke-width="2.6"/><polygon points="328.7,183.5 316.7,182.3 321.7,173.7" fill="var(--accent, #2563eb)"/>
+<circle cx="393.7" cy="159.0" r="8" fill="var(--bg, #fff)" stroke="currentColor" stroke-width="2"/><line x1="385.9" y1="163.5" x2="360.8" y2="178.0" stroke="var(--accent, #2563eb)" stroke-width="2.6"/><polygon points="351.3,183.5 358.3,173.7 363.3,182.3" fill="var(--accent, #2563eb)"/>
+<text x="340" y="234">二重的一种</text><text x="340" y="257" font-size="14">ω² = 3k/(2m)</text>
+<polygon points="565.0,66.0 511.3,159.0 618.7,159.0" fill="none" stroke="var(--muted, #6b7280)" stroke-width="2"/>
+<circle cx="565.0" cy="66.0" r="8" fill="var(--bg, #fff)" stroke="currentColor" stroke-width="2"/><line x1="574.0" y1="66.0" x2="603.0" y2="66.0" stroke="var(--accent, #2563eb)" stroke-width="2.6"/><polygon points="614.0,66.0 603.0,71.0 603.0,61.0" fill="var(--accent, #2563eb)"/>
+<circle cx="511.3" cy="159.0" r="8" fill="var(--bg, #fff)" stroke="currentColor" stroke-width="2"/><line x1="506.8" y1="166.8" x2="492.3" y2="191.9" stroke="var(--accent, #2563eb)" stroke-width="2.6"/><polygon points="486.8,201.4 488.0,189.4 496.6,194.4" fill="var(--accent, #2563eb)"/>
+<circle cx="618.7" cy="159.0" r="8" fill="var(--bg, #fff)" stroke="currentColor" stroke-width="2"/><line x1="614.2" y1="151.2" x2="599.7" y2="126.1" stroke="var(--accent, #2563eb)" stroke-width="2.6"/><polygon points="594.2,116.6 604.0,123.6 595.4,128.6" fill="var(--accent, #2563eb)"/>
+<text x="565" y="234">二重的另一种</text><text x="565" y="257" font-size="14">ω² = 3k/(2m)</text>
+</svg>
