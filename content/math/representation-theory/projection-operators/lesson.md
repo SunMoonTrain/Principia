@@ -5,10 +5,10 @@ title: |
 goal: |
   会用投影算符把表示空间分解成各个不可约分量，并用它把和对称操作交换的矩阵化成小块，求出弹簧系统的简正模。
 prerequisites: [math.representation-theory.character-tables, physics.oscillations-waves.normal-modes]
-minutes: 109
+minutes: 126
 summary: |
   照特征标加权求平均，就把空间按种类拆开，大矩阵化成小块。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -57,6 +57,8 @@ $$
 ### 先把同一种的放在一起
 
 动手以前，先问该拆出什么。立方体框架有十二根杆，[正交关系](lesson:math.representation-theory.orthogonality-relations)例 2 数出，十二个读数拆成${1+3+2+3'+3'}$。其中$3'$来了两份。
+
+那一节只数出了份数，没有找出$3'$在哪里。一份好找：四根竖杆依次写$1,-1,1,-1$，横杆全写 0。另外两个方向各照做一个，三个花样张成一份$3'$。还有一份藏在别处，后面再找。
 
 同一种来了两份，再分成哪两份，办法有无穷多种，[舒尔引理](lesson:math.representation-theory.schur-lemma)第 5 题（3）求过。可是两份合起来的那 6 维呢，也要看谁来拆吗？
 
@@ -150,6 +152,7 @@ $$
 
 - 上面的横线省不得。记${\omega=e^{2\pi i/3}}$，拿$\Z_3$的 1 维表示${\chi_1([j])=\omega^j}$来试。用$\chi_1$自己当权，得${\frac13(1+\omega^2+\omega^4)=0}$，该留的反而全扔了。$\chi_i$全是实数时，两种写法才没有差别。
 - $P_i$只认种类。一种里有两份时，它把两份一起端出来，不管怎样分。
+- $V$里没有这一种时，$P_i$就是零。拿:term[符号表示]{id="math.representation-theory.sign-representation"}（sign representation）那一行去投骰子的六个数，得到的全是 0。
 - 群要有限，才除得了$\lvert G\rvert$。平面的全体转动这样的群，要把求和换成积分，[马施克定理](lesson:math.representation-theory.maschke-theorem)第 7 题做过一次。
 
 这样拆出来的几份，还互相垂直。
@@ -209,7 +212,11 @@ ${k=l}$的几个加起来，${P^{(i)}_{11}+\dots+P^{(i)}_{d_id_i}}$，权就成�
 
 读法：先找齐各份的 1 号位，再让每个 1 号位把自己的 2 号位、3 号位领出来。
 
-它确实是基，而且步调一致。照上面的定理，任取一种拆法，各份的 1 号位张成$P^{(i)}_{11}$的像。换一组$\vb v_{a,1}$，不过是把各份的 1 号位重新组合。其余的号位跟着用同样的系数组合，所以取定$a$的那$d_i$个，仍旧张成一份，矩阵还是$\rho^{(i)}(g)$。
+它确实是基，而且步调一致。先任取一种拆法，把每份的号位都排好。照上面的定理，$P^{(i)}_{11}$只留下各份的 1 号位，别的全清空。所以它的像正好由这$m_i$个 1 号位张成。
+
+你挑的$\vb v_{1,1},\dots,\vb v_{m_i,1}$，不一定就是它们，也可能是组合，比如「第一份加第二份」。这不要紧。$P^{(i)}_{k1}$是线性的，1 号位怎样组合，$k$号位就用同样的系数组合。
+
+第一份和第二份，被群挪起来步调一致。把两份的同一号位相加，得到的$d_i$个向量，挪起来还是这个步调。所以取定$a$的那$d_i$个张成一份，矩阵还是$\rho^{(i)}(g)$。组合的系数可以倒着解回去，所以合起来仍旧是基。
 
 ### 大矩阵化成小块
 
@@ -240,6 +247,27 @@ $$
 
 十二根杆的规则，写出来是十二阶矩阵。照这条定理，$1,3,2$三种各只剩一个数，$3'$剩一个二阶的小矩阵。它的两个特征值，各重复三遍。
 
+算一次看看。规则取「每根杆上的数，换成和它有公共端点的四根杆之和」。$3'$的三个号位，正好配三根面心轴，拿竖直的那根当 1 号位。
+
+前面找到的那一份里，1 号位就是竖杆的那个花样。它满足两条：绕竖轴转$90^\circ$，全变号。绕水平的棱中点轴转$180^\circ$，不变。两份步调一致，另一份的 1 号位也得这样。
+
+另外三种里没有这样的花样。在十二根杆上照这两条去填，只有两个花样和它们的组合：
+
+- $\vb a$：四根竖杆依次是$1,-1,1,-1$，横杆全是 0。
+- $\vb b$：上面一圈四根横杆依次是$1,-1,1,-1$，下面一圈各和正上方那根反号，竖杆全是 0。
+
+第二个就是藏着的那一份。现在用规则。先看$\vb a$：每根横杆两头各接一根竖杆，一正一负，抵消。每根竖杆的四个邻居全是横杆，全是 0，所以$\vb a$变成$\vb 0$。
+
+再看$\vb b$：每根横杆的邻居里，两根竖杆是 0，同一圈的两根都和它反号。所以它变成自己的$-2$倍。每根竖杆的上头接着一正一负，下头也是，得 0。小矩阵就是
+
+$$
+M=\begin{pmatrix}0&0\\0&-2\end{pmatrix}.
+$$
+
+两个特征值是 0 和$-2$，各重复三遍。$1,3,2$那三种，照样各挑一个花样，算出来依次乘$4,2,-2$。十二阶的矩阵，几步加减就算完了。
+
+小矩阵恰好是对角的，也有来历。框架上每根杆，都可以和正对着中心的那根对调。规则不变，$\vb a$不变，$\vb b$却变号，所以两个混不到一起。这个动作不在 24 个转动里。
+
 ::anchor{id="thm-forced-degeneracy"}
 **定理**　设$V$是有限群$G$的表示，线性算子$K$和每个$\rho(g)$都交换。则$K$的每个特征值$\lambda$，满足${K\vb v=\lambda\vb v}$的向量组成:term[不变子空间]{id="math.representation-theory.invariant-subspace"}（invariant subspace）。它的维数，是几个$d_i$之和，至少是其中一个。
 
@@ -263,12 +291,14 @@ $$
 
 改一条规则：每个面换成另外五个面的平均。这时${\alpha=0}$，${\beta=\gamma=\frac15}$，三个数是$1,-\frac15,-\frac15$。$-\frac15$成了 5 重。可是立方体的转动里，:term[不可约表示]{id="math.representation-theory.irreducible-representation"}（irreducible representation）最多 3 维，逼不出 5 重来。
 
+前面十二根杆的$-2$也是这样，2 维的一份和 3 维的一份撞在一起。
+
 ::anchor{id="def-accidental-degeneracy"}
 设$V$是有限群$G$的:term[表示]{id="math.representation-theory.representation"}（representation），线性算子$K$和每个$\rho(g)$都交换，$\lambda$是$K$的一个特征值。属于$\lambda$的特征向量连同$\vb 0$组成:term[不变子空间]{id="math.representation-theory.invariant-subspace"}（invariant subspace），如果它可约，就说$\lambda$有相对于$G$的:term[偶然简并]{id="math.representation-theory.accidental-degeneracy"}（accidental degeneracy）。
 
 读法：群没有要求它们相等，它们却相等了。重数比群逼出来的多。
 
-为什么要说「相对于$G$」：上面的 5 重，对 24 个转动是偶然的。换一个群看就不偶然。「另外五个面的平均」不管谁和谁相邻，所以六个面随意调换，规则都不变。对$S_6$来说，这 5 维是:term[标准表示]{id="math.representation-theory.standard-representation"}（standard representation），不可约。
+为什么要说「相对于$G$」：上面的 5 重，对 24 个转动是偶然的。换一个群看就不偶然。「另外五个面的平均」不管谁和谁相邻，所以六个面随意调换，规则都不变。对$S_6$来说，这 5 维是:term[标准表示]{id="math.representation-theory.standard-representation"}（standard representation），不可约，见[不可约表示](lesson:math.representation-theory.irreducible-representations#thm-standard-irreducible)。
 
 边界情况：特征空间本身不可约，就不算偶然，哪怕它有 3 重。
 
@@ -288,7 +318,7 @@ $K$是实对称矩阵。${K\vb a=m\omega^2\vb a}$时，${\vb x=\vb a\cos(\omega 
 
 对称操作怎样作用？设$g$是一个转动或者照镜子，把平衡位置的整个架子送回自己。它把一号球的位置送到二号球，就把一号球的位移也转过来，交给二号球。
 
-这样得到$\vb x$的空间上的一个正交矩阵$O_g$。全体$O_g$给出一个:term[表示]{id="math.representation-theory.representation"}（representation）。
+这样得到$\vb x$的空间上的一个正交矩阵$O_g$。全体$O_g$给出一个:term[表示]{id="math.representation-theory.representation"}（representation）。用前面的定理时，把$\vb x$的分量也许取复数，$O_g$、$K$照旧，算完再取实的。
 
 ::anchor{id="thm-symmetry-commutes"}
 **定理**　设小球质量都相同，势能是$\frac12\vb x\T K\vb x$，$K$是实对称矩阵。$O$是正交矩阵，对每个$\vb x$，$O\vb x$和$\vb x$的势能都相同。则${KO=OK}$。
@@ -310,7 +340,7 @@ $K$是实对称矩阵。${K\vb a=m\omega^2\vb a}$时，${\vb x=\vb a\cos(\omega 
 3. 用:term[投影算符]{id="math.representation-theory.projection-operator"}（projection operator）、转移算符，挑出每一种的 1 号位。
 4. 只在 1 号位上算$K$，得到$m_i$阶的小矩阵，求它的特征值$m\omega^2$。
 
-整体平移、整体转一点点，都不拉伸弹簧，对应的特征值是 0。它们不算振动，可以先挑出去。
+架子没有连到墙、钉子这些不动的东西上时，整体平移、整体转一点点，都不拉伸弹簧。它们对应的特征值是 0，不算振动，可以先挑出去。
 
 ### 一圈小球
 
@@ -345,9 +375,11 @@ $$
 
 六个球时，$k$从 0 到 5，特征值依次是${0,\kappa,3\kappa,4\kappa,3\kappa,\kappa}$。${k=0}$是整圈一起滑，不算振动。
 
-$k$和${n-k}$的特征值总相同。单看$\Z_n$，两个花样属于两种不:term[等价]{id="math.representation-theory.equivalent-representations"}（equivalent）的 1 维:term[表示]{id="math.representation-theory.representation"}（representation），这个重合是偶然的。${k=0}$和${k=\frac n2}$除外，它们没有另一个可配。又该问那句话了：漏看了什么对称？
+$k$和${n-k}$的特征值总相同。${k=0}$和${k=\frac n2}$除外，它们没有另一个可配。单看$\Z_n$，两个花样属于两种不:term[等价]{id="math.representation-theory.equivalent-representations"}（equivalent）的 1 维:term[表示]{id="math.representation-theory.representation"}（representation），照定义，这个重合是偶然的。又该问那句话了：漏看了什么对称？
 
 圈还能翻过来，$x_j$换成$-x_{-j}$，$K$也不变。转动连同翻面，组成$D_n$。
+
+[正则表示](lesson:math.representation-theory.regular-representation)第 3 题（2）里也有这种配对，那里的理由是矩阵是实对称的。两个理由是一回事。和挪一格交换的矩阵，每一格填几，只看从行号往前数几格到列号。它又对称，所以往前几格、往后几格的数相同，自动就和翻面交换。
 
 ::anchor{id="thm-ring-pairs"}
 **定理**　设${0<k<\frac n2}$。则$\vb u_k$、$\vb u_{n-k}$张成的平面，在$D_n$下不变而且不可约。所以和$D_n$的每个元素都交换的线性算子，在这个平面上只是乘一个数。
@@ -374,7 +406,7 @@ $k$和${n-k}$的特征值总相同。单看$\Z_n$，两个花样属于两种不:
 
 ![三个小球排成正三角形的三种振动，每个球上画一支箭头，表示同一时刻的位移，九支箭头一样长。左图标着呼吸，三支箭头都从中心指向外，角频率平方等于 3k 除以 m。中图标着二重的一种，上面的球朝正上，左下的球朝右下，右下的球朝左下。右图标着二重的另一种，上面的球朝正右，左下的球朝左下，右下的球朝左上。后两幅的角频率平方都等于 3k 除以 2m](triangle-modes.svg)
 
-例 2 要求的三种花样。中图绕着竖直的对称轴照镜子不变，右图照了就整个反号。后两幅的三支箭头加起来是 0，没有夹带整体平移。
+例 2 要求的三种花样。中图对着竖直的对称轴照镜子，不变。右图照了，就整个反号。后两幅的三支箭头加起来是 0，没有夹带整体平移。
 
 ## 例题
 
@@ -441,9 +473,19 @@ $$
 
 第三步，挑向量。$\mathbf1$的那一份谁都不动：三个$r_j$相等，$t_j$都是 0，这是呼吸。$\sgn$的那一份，转动不变、翻折变号：三个$t_j$相等，这是整体转动。
 
-$V_{\mathrm{std}}$取一本册子，使过 1 号的翻折$s$是$\begin{pmatrix}1&0\\0&-1\end{pmatrix}$。这样，1 号位就是$V_{\mathrm{std}}$的:term[同型分量]{id="math.representation-theory.isotypic-component"}（isotypic component）里$s$不动的向量。
+$V_{\mathrm{std}}$有两份，用转移算符挑 1 号位。取一本册子，过 1 号的翻折$s$是$\begin{pmatrix}1&0\\0&-1\end{pmatrix}$，留住 1 号位，把 2 号位变号。转$120^\circ$就用平面上转这么多的矩阵。
 
-向外的部分要${r_2=r_3}$。沿圆周的部分要${t_1=0}$，${t_3=-t_2}$。再去掉呼吸和整体转动，要求三个$r_j$之和、三个$t_j$之和都是 0。只剩两个方向：
+左上角那一格，在$e$、$s$上是 1，在另外两个转动、两个翻折上都是$-\frac12$。所以
+
+$$
+P_{11}=\tfrac26\Bigl(e+s-\tfrac12(\text{另外四个相加})\Bigr).
+$$
+
+先只让 1 号球向外动 1。$e$、$s$把它留在 1 号，另外四个把它送到 2 号两次、3 号两次。加权以后，三个$r_j$是$\frac23,-\frac13,-\frac13$。
+
+再只让 2 号球沿圆周动 1。$e$把它留在 2 号，$s$把它送到 3 号还变号。两个转动把它送到 1、3 号，两个翻折把它变号，送到 1、2 号。加权以后，三个$t_j$是$0,\frac12,-\frac12$。
+
+$V_{\mathrm{std}}$只有两份，1 号位也就两个方向，已经齐了。去掉倍数：
 
 $$
 \begin{aligned}
@@ -452,7 +494,9 @@ $$
 \end{aligned}
 $$
 
-第四步，在这两个向量上算$K$，本该是二阶的小矩阵。可是整体向上平移一格，也被$s$留住，也在这两个的组合里。三个球都向上 1，写成$r_j$、$t_j$，正是$\frac12\vb a-\frac{\sqrt3}2\vb b$。它的特征值是 0。
+第四步，在这两个向量上算$K$，本该是二阶的小矩阵。可是整体平移也是一份$V_{\mathrm{std}}$，向上的那个被$s$留住，正在 1 号位上，也是这两个的组合。
+
+三个球都向上 1，写成$r_j$、$t_j$，正是$\frac12\vb a-\frac{\sqrt3}2\vb b$。它的特征值是 0。
 
 $K$是对称矩阵，另一个特征向量和它垂直。$\vb a$、$\vb b$长度的平方是 6 和 2，互相垂直。${\vb a+c\,\vb b}$和平移垂直，要${3-\sqrt3c=0}$，所以${c=\sqrt3}$。
 

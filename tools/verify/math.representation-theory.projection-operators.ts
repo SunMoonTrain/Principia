@@ -92,19 +92,23 @@ function p1(): number[] {
 }
 
 // ---------------------------------------------------------------------------
-// p2：72 格的表。和全部行列调换都能换先后的矩阵，由「两格的关系」的四个轨道张成；
-// 取一个一般的组合求特征值，重数就是各份的维数，再把一张具体的表投到各份上
+// p2：108 个产量，编号是（品种 v、第几块地 q、哪种肥 h）。
+// 办法一：数「两行的关系」有几种轨道，取一个和全部调换都能换先后的 108 阶矩阵求特征值，重数是各份的维数。
+// 办法二：直接造求平均的投影，迹是各份的维数。
 // ---------------------------------------------------------------------------
 function p2(): number[] {
-  const R = 12;
-  const C = 6;
-  const cells = Array.from({ length: R * C }, (_, i) => [Math.floor(i / C), i % C]);
-  // 相邻两行、相邻两列对换生成全部调换；数它们在「格的有序对」上的轨道
-  const gens: number[][] = [];
+  const V = 12;
+  const Q = 3;
+  const H = 3;
+  const N = V * Q * H;
+  const rows = Array.from({ length: N }, (_, i) => [Math.floor(i / (Q * H)), Math.floor(i / H) % Q, i % H]);
+  const at = (v: number, q: number, h: number): number => (v * Q + q) * H + h;
   const swap = (x: number, k: number): number => (x === k ? k + 1 : x === k + 1 ? k : x);
-  for (let k = 0; k + 1 < R; k++) gens.push(cells.map(([r, c]) => swap(r, k) * C + c));
-  for (let k = 0; k + 1 < C; k++) gens.push(cells.map(([r, c]) => r * C + swap(c, k)));
-  const N = R * C;
+  const gens: number[][] = [];
+  for (let k = 0; k + 1 < V; k++) gens.push(rows.map(([v, q, h]) => at(swap(v, k), q, h)));
+  for (let k = 0; k + 1 < H; k++) gens.push(rows.map(([v, q, h]) => at(v, q, swap(h, k))));
+  // 每个品种的 3 块地各自随便调换
+  for (let w = 0; w < V; w++) for (let k = 0; k + 1 < Q; k++) gens.push(rows.map(([v, q, h]) => at(v, v === w ? swap(q, k) : q, h)));
   const orbit = new Int32Array(N * N).fill(-1);
   let orbits = 0;
   for (let s = 0; s < N * N; s++) {
@@ -117,47 +121,49 @@ function p2(): number[] {
     }
     orbits++;
   }
-  assert(orbits === 4, 'p2：两格之间的关系有四种，所以拆成四份两两不等价的');
-  const weight = [0.3, 1.1, 2.7, -0.9];
-  const m = cells.map((_x, i) => cells.map((_y, j) => weight[orbit[i * N + j]]));
+  assert(orbits === 6, 'p2：两行之间的关系有六种，所以拆成六份两两不等价的');
+  const weight = [0.3, 1.1, 2.7, -0.9, 0.47, 1.93];
+  const m = rows.map((_x, i) => rows.map((_y, j) => weight[orbit[i * N + j]]));
   const { values, vectors } = symmetricEigen(m);
   const parts = groups(values);
-  assert(parts.length === 4, 'p2：四个不同的特征值');
-
-  // 造一张表：第 1 行平均 27，第 1 列平均 29，全表平均 26，左上角 31，别处随手填
-  const t = cells.map(([r, c]) => 26 + ((r * 7 + c * 5 + r * c) % 11) - 5);
-  const at = (r: number, c: number): number => r * C + c;
-  t[at(0, 0)] = 31;
-  const sum = (f: (r: number, c: number) => boolean): number => cells.reduce((s, [r, c], i) => s + (f(r, c) ? t[i] : 0), 0);
-  t[at(0, 1)] += 27 * C - sum((r) => r === 0);
-  t[at(1, 0)] += 29 * R - sum((_r, c) => c === 0);
-  t[at(1, 1)] += 26 * N - sum(() => true);
-  const project = (part: readonly number[]): number[] => {
-    const out = cells.map(() => 0);
-    for (const k of part) {
-      const dot = vectors[k].reduce((s, x, i) => s + x * t[i], 0);
-      vectors[k].forEach((x, i) => { out[i] += dot * x; });
-    }
-    return out;
-  };
-  const same = (x: readonly number[], f: (i: number) => number): boolean => x.every((y, i) => near(y, x[f(i)], 1e-7));
-  let grand = 0;
-  let row = 0;
-  let column = 0;
-  let mixed = 0;
-  let cell = Number.NaN;
+  assert(parts.length === 6, 'p2：六个不同的特征值');
+  // 认出每一份：它的向量只随哪些编号变
+  const dims = new Map<string, number>();
   for (const part of parts) {
-    const x = project(part);
-    const byRow = same(x, (i) => at(cells[i][0], 0)); // 每一行里处处相同：只看品种
-    const byColumn = same(x, (i) => at(0, cells[i][1])); // 每一列里处处相同：只看肥料
-    if (byRow && byColumn) { grand = part.length; assert(near(x[0], 26, 1e-7), 'p2：总平均'); }
-    else if (byRow) row = part.length;
-    else if (byColumn) column = part.length;
-    else { mixed = part.length; cell = x[0]; }
+    const depends = [0, 1, 2].map((axis) => part.some((k) => rows.some((r, i) => {
+      const other = [...r];
+      other[axis] = (r[axis] + 1) % [V, Q, H][axis];
+      return Math.abs(vectors[k][i] - vectors[k][at(other[0], other[1], other[2])]) > 1e-6;
+    })));
+    dims.set(depends.map((x, i) => (x ? 'vqh'[i] : '')).join(''), part.length);
   }
-  assert(grand === 1 && grand + row + column + mixed === N, 'p2：四份的维数加起来是 72');
-  assert(near(cell, Math.round(cell), 1e-7), 'p2：应当是整数');
-  return [row, column, mixed, Math.round(cell)];
+  // 办法二：把「对某些编号求平均」写成矩阵，投影是它们的加减，迹就是维数
+  const mean = (same: (i: number, j: number) => boolean): number[][] =>
+    rows.map((_x, i) => {
+      const line = rows.map((_y, j) => (same(i, j) ? 1 : 0));
+      const n = line.reduce((s: number, x) => s + x, 0);
+      return line.map((x) => x / n);
+    });
+  const trace = (x: number[][]): number => x.reduce((s, r, i) => s + r[i], 0);
+  const all = trace(mean(() => true));
+  const byV = trace(mean((i, j) => rows[i][0] === rows[j][0]));
+  const byH = trace(mean((i, j) => rows[i][2] === rows[j][2]));
+  const byVH = trace(mean((i, j) => rows[i][0] === rows[j][0] && rows[i][2] === rows[j][2]));
+  const byPatch = trace(mean((i, j) => rows[i][0] === rows[j][0] && rows[i][1] === rows[j][1]));
+  const variety = byV - all;
+  const manure = byH - all;
+  const mixed = byVH - byV - byH + all;
+  const luck = N - byPatch - byVH + byV;
+  assert(near(variety, dims.get('v') ?? 0) && near(manure, dims.get('h') ?? 0), 'p2：两种办法的维数一样');
+  assert(near(mixed, dims.get('vh') ?? 0) && near(luck, dims.get('vqh') ?? 0), 'p2：两种办法的维数一样');
+  assert(near(luck, 48), 'p2：题干说运气那一份 48 维');
+  // 题面的四个平方和，由费希尔书里印的几个数加减得来：71.699、61.078、43.638、.3495，和 48 维上每维 .1683
+  const luckSquares = 0.1683 * 48;
+  const mixedSquares = 71.699 - 61.078 - 0.3495 - luckSquares;
+  assert(near(luckSquares, 8.08, 0.005) && near(mixedSquares, 2.19, 0.005), 'p2：题面的平方和');
+  // 书里比较这两份用的是 z = 0.2623，也就是两个每维平均之比取对数的一半
+  assert(near(Math.log(luckSquares / 48 / (mixedSquares / 22)) / 2, 0.2623, 0.001), 'p2：和书里的 z 对得上');
+  return [variety, manure, mixed].map((x) => Math.round(x)).concat((2.19 / Math.round(mixed)) / (8.08 / Math.round(luck)));
 }
 
 // ---------------------------------------------------------------------------
@@ -218,16 +224,26 @@ function p4(): number[] {
     assert(near(r, Math.round(r), 1e-4), 'p4：频率平方的比应当很接近整数');
     return Math.sqrt(Math.round(r));
   };
-  return [ratio(squares[1]), ratio(squares[2])];
+  // 另一种办法：只看六根弹簧的伸长，两根有公共的球时夹角 60 度
+  const pairs = [0, 1, 2, 3].flatMap((a) => [0, 1, 2, 3].filter((b) => b > a).map((b) => [a, b]));
+  const springs = pairs.map((x, i) => pairs.map((y, j) => (i === j ? 2 : x.some((c) => y.includes(c)) ? 0.5 : 0)));
+  const six = symmetricEigen(springs).values;
+  assert(near(six[2] / six[0], ratio(squares[1]) ** 2, 1e-9) && near(six[5] / six[0], ratio(squares[2]) ** 2, 1e-9), 'p4：两种办法的比一样');
+  // 频率的比换成八度、半音
+  const semitones = (r: number): number => 12 * Math.log2(r);
+  const octaves = semitones(ratio(squares[2])) / 12;
+  const middle = semitones(ratio(squares[1]));
+  assert(near(octaves, Math.round(octaves)) && near(middle, Math.round(middle)), 'p4：应当是整数');
+  return [Math.round(octaves), Math.round(middle)];
 }
 
 export const verification: Verification = {
   lesson: 'math.representation-theory.projection-operators',
   notes: {
-    p1: '合规矩的写法有 1152 种，全部列出来，每一种照题意走 100 步、101 步，看原来写 1 的角。',
-    p2: '用相邻行、列的对换数「两格的关系」有四种；取一个和全部调换都能换先后的 72 阶矩阵，数值求特征值，重数是各份的维数。再造一张满足题面四个平均的表，投到特征子空间上读那一格。',
+    p1: '合规矩的写法有 1152 种，全部列出来，每一种照题意走 100 步、101 步，换过以后看原来写 1 的角。',
+    p2: '用题面说的调换数「两行的关系」有六种；取一个和全部调换都能换先后的 108 阶矩阵，数值求特征值，重数是各份的维数。再用求平均的矩阵的迹算一遍维数。题面的平方和由费希尔书里印的数加减核过，并和他的 z 值对上。',
     p3: '四阶矩阵（接头填 -1 或 1）用雅可比转动求特征值，从低到高每级放两个，减去 -n。先用六个原子核对题干里的 2。',
-    p4: '弹性能对十二个坐标做两次差分得十二阶矩阵，数值求特征值：六个零，2 重、3 重、1 重，取频率的比。',
+    p4: '弹性能对十二个坐标做两次差分得十二阶矩阵，数值求特征值：六个零，2 重、3 重、1 重。再用六根弹簧的六阶矩阵核一遍，频率的比换成八度和半音。',
   },
   compute() {
     return {
