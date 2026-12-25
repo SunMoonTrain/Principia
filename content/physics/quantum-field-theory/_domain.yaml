@@ -164,3 +164,12 @@ glossary:
       光的一个模式里，取走一个光子后只多乘一个数的归一化状态。电场的平均像经典的波，光子数是泊松分布，真空也算一个。
     definedIn: physics.quantum-field-theory.photon-field
     anchor: def-coherent-state
+  - id: physics.quantum-field-theory.casimir-effect
+    zh: |
+      卡西米尔效应
+    en: |
+      Casimir effect
+    brief: |
+      真空里不带电的物体彼此有力，可由电磁场的零点能随位置的变化算出。两块理想导体平行板相吸，绝对零度时压强是$\frac{\pi^2\hbar c}{240d^4}$。
+    definedIn: physics.quantum-field-theory.casimir-effect
+    anchor: def-casimir-effect
