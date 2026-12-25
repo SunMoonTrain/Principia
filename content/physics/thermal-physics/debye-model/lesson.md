@@ -25,7 +25,7 @@ status: reviewed
 
 小的例子见过。[两个物块](lesson:physics.oscillations-waves.normal-modes#thm-mode-superposition)用弹簧连着，运动看上去很乱，拆开来只是两个简正模（normal mode）。[一维链](lesson:physics.oscillations-waves.beaded-string#thm-chain-modes)上有$N$个小球，都只朝一个方向动，正好有$N$个简正模。
 
-晶体里有$N$个原子，每个能朝三个方向动。原子只在平衡位置附近微微振动时，回复力和位移成正比，整块晶体就有$3N$个简正模。这是同一个道理的推广，这里当作已知。
+晶体里有$N$个原子，每个能朝三个方向动。原子只在平衡位置附近微微振动时，回复力和位移成正比，整块晶体就有$3N$个简正模。这是同一个道理的推广，这里当作已知，来历见[晶格振动与声子](lesson:physics.condensed-matter.phonons#thm-lattice-oscillators)。
 
 一个简正模里，全部原子按同一个$\cos(\omega t+\varphi)$动，$\omega$是它的角频率（angular frequency）。它相当于一个振子（oscillator），各个简正模又互不影响。于是一大堆牵连着的原子，换成了$3N$个互不相干的振子。
 
@@ -33,7 +33,7 @@ status: reviewed
 
 [爱因斯坦固体](lesson:physics.thermal-physics.einstein-solid)也有$3N$个振子，那里让它们的频率全都一样。这里频率有高有低，别的照旧。角频率是$\omega$的一个，能量一份一份地变，一份是${\hbar\omega=h\nu}$。这仍是模型的设定。
 
-光的一份叫光子，晶体振动的一份也有名字，叫声子（phonon）。下面用不到它。
+光的一份叫光子，晶体振动的一份也有名字，叫声子（phonon）。下面用不到它，怎样单独看见一份，见[晶格振动与声子](lesson:physics.condensed-matter.phonons#def-phonon)。
 
 [温度为$T$时一个振子的热容](lesson:physics.thermal-physics.einstein-solid#thm-oscillator-heat-capacity)已经会算，是$\kB$乘上一个折扣。把$3N$个加起来，就是整块晶体的:term[热容]{id="physics.thermal-physics.heat-capacity"}。只剩一件事不知道：各种频率各有多少个。
 
