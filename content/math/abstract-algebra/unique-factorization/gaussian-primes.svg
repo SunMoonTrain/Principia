@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 450" width="640" height="450" font-size="14" fill="currentColor">
+  <!-- 每格 20，原点 (215, 215)，a、b 从 -9 到 9；涂色的是高斯整数环的不可约元，由脚本逐个判断。 -->
+  <g fill="none" stroke="currentColor" stroke-opacity="0.13"><path d="M25 25V405M25 25H405" /><path d="M45 25V405M25 45H405" /><path d="M65 25V405M25 65H405" /><path d="M85 25V405M25 85H405" /><path d="M105 25V405M25 105H405" /><path d="M125 25V405M25 125H405" /><path d="M145 25V405M25 145H405" /><path d="M165 25V405M25 165H405" /><path d="M185 25V405M25 185H405" /><path d="M205 25V405M25 205H405" /><path d="M225 25V405M25 225H405" /><path d="M245 25V405M25 245H405" /><path d="M265 25V405M25 265H405" /><path d="M285 25V405M25 285H405" /><path d="M305 25V405M25 305H405" /><path d="M325 25V405M25 325H405" /><path d="M345 25V405M25 345H405" /><path d="M365 25V405M25 365H405" /><path d="M385 25V405M25 385H405" /><path d="M405 25V405M25 405H405" /></g>
+  <path d="M25 215H405M215 25V405" fill="none" stroke="currentColor" stroke-opacity="0.55" />
+  <g fill-opacity="0.42">
+    <rect x="127" y="27" width="16" height="16" /><rect x="287" y="27" width="16" height="16" /><rect x="67" y="47" width="16" height="16" /><rect x="107" y="47" width="16" height="16" /><rect x="147" y="47" width="16" height="16" /><rect x="267" y="47" width="16" height="16" />
+    <rect x="307" y="47" width="16" height="16" /><rect x="347" y="47" width="16" height="16" /><rect x="47" y="67" width="16" height="16" /><rect x="167" y="67" width="16" height="16" /><rect x="207" y="67" width="16" height="16" /><rect x="247" y="67" width="16" height="16" />
+    <rect x="367" y="67" width="16" height="16" /><rect x="107" y="87" width="16" height="16" /><rect x="187" y="87" width="16" height="16" /><rect x="227" y="87" width="16" height="16" /><rect x="307" y="87" width="16" height="16" /><rect x="47" y="107" width="16" height="16" />
+    <rect x="87" y="107" width="16" height="16" /><rect x="127" y="107" width="16" height="16" /><rect x="167" y="107" width="16" height="16" /><rect x="247" y="107" width="16" height="16" /><rect x="287" y="107" width="16" height="16" /><rect x="327" y="107" width="16" height="16" />
+    <rect x="367" y="107" width="16" height="16" /><rect x="27" y="127" width="16" height="16" /><rect x="107" y="127" width="16" height="16" /><rect x="187" y="127" width="16" height="16" /><rect x="227" y="127" width="16" height="16" /><rect x="307" y="127" width="16" height="16" />
+    <rect x="387" y="127" width="16" height="16" /><rect x="47" y="147" width="16" height="16" /><rect x="167" y="147" width="16" height="16" /><rect x="207" y="147" width="16" height="16" /><rect x="247" y="147" width="16" height="16" /><rect x="367" y="147" width="16" height="16" />
+    <rect x="67" y="167" width="16" height="16" /><rect x="107" y="167" width="16" height="16" /><rect x="147" y="167" width="16" height="16" /><rect x="267" y="167" width="16" height="16" /><rect x="307" y="167" width="16" height="16" /><rect x="347" y="167" width="16" height="16" />
+    <rect x="87" y="187" width="16" height="16" /><rect x="127" y="187" width="16" height="16" /><rect x="287" y="187" width="16" height="16" /><rect x="327" y="187" width="16" height="16" /><rect x="67" y="207" width="16" height="16" /><rect x="147" y="207" width="16" height="16" />
+    <rect x="267" y="207" width="16" height="16" /><rect x="347" y="207" width="16" height="16" /><rect x="87" y="227" width="16" height="16" /><rect x="127" y="227" width="16" height="16" /><rect x="287" y="227" width="16" height="16" /><rect x="327" y="227" width="16" height="16" />
+    <rect x="67" y="247" width="16" height="16" /><rect x="107" y="247" width="16" height="16" /><rect x="147" y="247" width="16" height="16" /><rect x="267" y="247" width="16" height="16" /><rect x="307" y="247" width="16" height="16" /><rect x="347" y="247" width="16" height="16" />
+    <rect x="47" y="267" width="16" height="16" /><rect x="167" y="267" width="16" height="16" /><rect x="207" y="267" width="16" height="16" /><rect x="247" y="267" width="16" height="16" /><rect x="367" y="267" width="16" height="16" /><rect x="27" y="287" width="16" height="16" />
+    <rect x="107" y="287" width="16" height="16" /><rect x="187" y="287" width="16" height="16" /><rect x="227" y="287" width="16" height="16" /><rect x="307" y="287" width="16" height="16" /><rect x="387" y="287" width="16" height="16" /><rect x="47" y="307" width="16" height="16" />
+    <rect x="87" y="307" width="16" height="16" /><rect x="127" y="307" width="16" height="16" /><rect x="167" y="307" width="16" height="16" /><rect x="247" y="307" width="16" height="16" /><rect x="287" y="307" width="16" height="16" /><rect x="327" y="307" width="16" height="16" />
+    <rect x="367" y="307" width="16" height="16" /><rect x="107" y="327" width="16" height="16" /><rect x="187" y="327" width="16" height="16" /><rect x="227" y="327" width="16" height="16" /><rect x="307" y="327" width="16" height="16" /><rect x="47" y="347" width="16" height="16" />
+    <rect x="167" y="347" width="16" height="16" /><rect x="207" y="347" width="16" height="16" /><rect x="247" y="347" width="16" height="16" /><rect x="367" y="347" width="16" height="16" /><rect x="67" y="367" width="16" height="16" /><rect x="107" y="367" width="16" height="16" />
+    <rect x="147" y="367" width="16" height="16" /><rect x="267" y="367" width="16" height="16" /><rect x="307" y="367" width="16" height="16" /><rect x="347" y="367" width="16" height="16" /><rect x="127" y="387" width="16" height="16" /><rect x="287" y="387" width="16" height="16" />
+  </g>
+  <g style="fill: var(--accent, #2563eb)">
+    <rect x="187" y="167" width="16" height="16" /><rect x="227" y="167" width="16" height="16" /><rect x="167" y="187" width="16" height="16" /><rect x="247" y="187" width="16" height="16" />
+    <rect x="167" y="227" width="16" height="16" /><rect x="247" y="227" width="16" height="16" /><rect x="187" y="247" width="16" height="16" /><rect x="227" y="247" width="16" height="16" />
+  </g>
+  <g style="fill: var(--bg, #ffffff)" stroke="currentColor" stroke-width="2.5">
+    <rect x="188" y="188" width="14" height="14" /><rect x="228" y="188" width="14" height="14" /><rect x="188" y="228" width="14" height="14" /><rect x="228" y="228" width="14" height="14" />
+  </g>
+  <g font-size="12"><text x="35" y="423" text-anchor="middle">−9</text><text x="17" y="399" text-anchor="end">−9</text><text x="95" y="423" text-anchor="middle">−6</text><text x="17" y="339" text-anchor="end">−6</text><text x="155" y="423" text-anchor="middle">−3</text><text x="17" y="279" text-anchor="end">−3</text><text x="275" y="423" text-anchor="middle">3</text><text x="17" y="159" text-anchor="end">3</text><text x="335" y="423" text-anchor="middle">6</text><text x="17" y="99" text-anchor="end">6</text><text x="395" y="423" text-anchor="middle">9</text><text x="17" y="39" text-anchor="end">9</text><text x="215" y="423" text-anchor="middle">0</text><text x="17" y="219" text-anchor="end">0</text></g>
+  <text x="215" y="445" text-anchor="middle" font-size="13">实部 a（横）、虚部 b（纵）</text>
+  <g>
+    <rect x="445" y="110" width="16" height="16" style="fill: var(--accent, #2563eb)" />
+    <text x="471" y="123">2 + i 和 2 − i</text>
+    <text x="471" y="145">两家，共 8 个</text>
+    <rect x="446" y="181" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" />
+    <text x="471" y="193">1 + i</text>
+    <text x="471" y="215">一家 4 个</text>
+    <rect x="445" y="250" width="16" height="16" fill-opacity="0.42" />
+    <text x="471" y="263">其余的不可约元</text>
+  </g>
+</svg>

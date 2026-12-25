@@ -383,6 +383,24 @@ glossary:
       完全可约的表示$V$拆成不可约表示的直和，和不可约表示$U$等价的份数，和怎样拆无关。有限群时，它等于特征标的内积$\langle\chi_U,\chi_V\rangle$。
     definedIn: math.representation-theory.orthogonality-relations
     anchor: def-multiplicity
+  - id: math.representation-theory.regular-representation
+    zh: |
+      正则表示
+    en: |
+      regular representation
+    brief: |
+      有限群$G$以自己的元素编号一组基$\vb e_h$，规定$g\,\vb e_h=\vb e_{gh}$得到的表示，记作$V_{\mathrm{reg}}$，维数是$\lvert G\rvert$。
+    definedIn: math.representation-theory.regular-representation
+    anchor: def-regular-representation
+  - id: math.representation-theory.group-determinant
+    zh: |
+      群行列式
+    en: |
+      group determinant
+    brief: |
+      给有限群$G$的每个元素$g$配一个变量$x_g$，第$g$行第$h$列填$x_{gh^{-1}}$，所得方阵的行列式，记作$\Theta_G$。
+    definedIn: math.representation-theory.regular-representation
+    anchor: def-group-determinant
   - id: math.representation-theory.lie-algebra-representation
     zh: |
       李代数的表示

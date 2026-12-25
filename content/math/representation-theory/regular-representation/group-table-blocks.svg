@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" font-size="15" fill="currentColor">
+  <!-- 左：第 g 行第 h 列填 gh^{-1} 的号码，元素排成 e,(123),(132),(23),(13),(12)，先做右边。格子边长 40 -->
+  <text x="160" y="32" text-anchor="middle">六个元素照乘法表</text>
+  <g fill-opacity="0.38" stroke="none">
+    <path fill="var(--accent, #2563eb)" d="M40 50h40v40h-40zM80 90h40v40h-40zM120 130h40v40h-40zM160 170h40v40h-40zM200 210h40v40h-40zM240 250h40v40h-40z"/>
+    <path fill="#16a34a" d="M120 50h40v40h-40zM40 90h40v40h-40zM80 130h40v40h-40zM200 170h40v40h-40zM240 210h40v40h-40zM160 250h40v40h-40z"/>
+    <path fill="#eab308" d="M80 50h40v40h-40zM120 90h40v40h-40zM40 130h40v40h-40zM240 170h40v40h-40zM160 210h40v40h-40zM200 250h40v40h-40z"/>
+    <path fill="#dc2626" d="M160 50h40v40h-40zM200 90h40v40h-40zM240 130h40v40h-40zM40 170h40v40h-40zM80 210h40v40h-40zM120 250h40v40h-40z"/>
+    <path fill="#9333ea" d="M200 50h40v40h-40zM240 90h40v40h-40zM160 130h40v40h-40zM120 170h40v40h-40zM40 210h40v40h-40zM80 250h40v40h-40z"/>
+    <path fill="#6b7280" d="M240 50h40v40h-40zM160 90h40v40h-40zM200 130h40v40h-40zM80 170h40v40h-40zM120 210h40v40h-40zM40 250h40v40h-40z"/>
+  </g>
+  <path d="M40 50h240M40 50v240M40 90h240M80 50v240M40 130h240M120 50v240M40 170h240M160 50v240M40 210h240M200 50v240M40 250h240M240 50v240M40 290h240M280 50v240" stroke="currentColor" stroke-opacity="0.45" fill="none"/>
+  <g>
+    <text y="75" x="56 96 136 176 216 256">132456</text>
+    <text y="115" x="56 96 136 176 216 256">213645</text>
+    <text y="155" x="56 96 136 176 216 256">321564</text>
+    <text y="195" x="56 96 136 176 216 256">465123</text>
+    <text y="235" x="56 96 136 176 216 256">546312</text>
+    <text y="275" x="56 96 136 176 216 256">654231</text>
+  </g>
+  <text x="320" y="176" text-anchor="middle" font-size="22">→</text>
+  <!-- 右：换基以后的四块，1、1、2、2 -->
+  <text x="480" y="32" text-anchor="middle">换一组基以后</text>
+  <g stroke="none">
+    <path fill="var(--accent, #2563eb)" fill-opacity="0.2" d="M360 50h40v40h-40z"/>
+    <path fill="var(--accent, #2563eb)" fill-opacity="0.2" d="M400 90h40v40h-40z"/>
+    <path fill="var(--accent, #2563eb)" fill-opacity="0.55" d="M440 130h80v80h-80zM520 210h80v80h-80z"/>
+  </g>
+  <path d="M360 50h240M360 50v240M360 90h240M400 50v240M360 130h240M440 50v240M360 170h240M480 50v240M360 210h240M520 50v240M360 250h240M560 50v240M360 290h240M600 50v240" stroke="currentColor" stroke-opacity="0.18" fill="none"/>
+  <path d="M360 50h40v40h-40zM400 90h40v40h-40zM440 130h80v80h-80zM520 210h80v80h-80zM360 50h240v240h-240z" stroke="currentColor" stroke-width="1.6" fill="none"/>
+  <g font-size="14">
+    <text x="410" y="75">平凡</text>
+    <text x="450" y="115">符号</text>
+    <text x="530" y="176">标准</text>
+    <text x="506" y="256" text-anchor="end">标准</text>
+  </g>
+  <text x="480" y="318" text-anchor="middle" font-size="14">空白处全是 0</text>
+</svg>
