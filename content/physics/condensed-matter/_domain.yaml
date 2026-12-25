@@ -45,4 +45,40 @@ macros:
     ^{\mathsf{T}}
   \sgn: |
     \operatorname{sgn}
-glossary: []
+glossary:
+  - id: physics.condensed-matter.order-parameter
+    zh: |
+      序参量
+    en: |
+      order parameter
+    brief: |
+      量次序有多少的宏观量。相变时更对称的一侧平衡值是 0，另一侧不是 0，而且随破掉的那种变换一起变，如铁磁体的平均自旋。
+    definedIn: physics.condensed-matter.landau-theory
+    anchor: def-order-parameter
+  - id: physics.condensed-matter.spontaneous-symmetry-breaking
+    zh: |
+      自发对称破缺
+    en: |
+      spontaneous symmetry breaking
+    brief: |
+      能量在某种变换下不变，外面也没有偏向，很大的系统平衡时却停在一个经这种变换会变的状态。
+    definedIn: physics.condensed-matter.landau-theory
+    anchor: def-spontaneous-symmetry-breaking
+  - id: physics.condensed-matter.landau-free-energy
+    zh: |
+      朗道自由能
+    en: |
+      Landau free energy
+    brief: |
+      相变附近，把单位体积的自由能按序参量的幂展开，只留对称性许可的最低几次，得到的式子。
+    definedIn: physics.condensed-matter.landau-theory
+    anchor: def-landau-free-energy
+  - id: physics.condensed-matter.correlation-length
+    zh: |
+      关联长度
+    en: |
+      correlation length
+    brief: |
+      序参量偏离平均值的起伏，大约在这么远以内一起偏高、一起偏低。靠近连续相变点时越来越长。
+    definedIn: physics.condensed-matter.landau-theory
+    anchor: def-correlation-length
