@@ -5,10 +5,10 @@ title: |
 goal: |
   会把角动量的升降算符构造看成$\su(2)$不可约表示的分类，写出它们的特征标，并说明为什么$\SU(2)$有半整数自旋而$\SO(3)$没有。
 prerequisites: [math.representation-theory.so3-su2, math.representation-theory.orthogonality-relations, physics.quantum-mechanics.angular-momentum]
-minutes: 100
+minutes: 112
 summary: |
   $\SU(2)$的连续有限维不可约表示，每个维数恰有一种。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -50,6 +50,8 @@ $$
 
 它确实留得住。$U^{-1}\vb z$的两个分量，都是$z_1$、$z_2$的一次式，换了变量，次数不变。单项式$z_1^az_2^b$满足${a+b=2j}$的有$2j+1$个，它们是一组基。
 
+它也守乘法。作用在函数上的那条定义，说的是有限集上的函数。可是核乘法的那几步没有用到有限，照抄就行。这里只取多项式，所以空间还是有限维的。
+
 读法：把多项式里的两个变量，照同一个$U$一齐换掉。前面几节的$V_1$、$V_2$只是编号，这里的下标是自旋。
 
 为什么只收同一个次数的：换变量不改变次数，不同次数的混在一起，一定拆得开。为什么编号取次数的一半：后面会看到，它正是绕$z$轴的读数里最大的一个。
@@ -62,13 +64,19 @@ $$
 
 系数正是$U$的两列。所以让$\C^2$的两个基向量依次对应$z_2$、$-z_1$，两边的矩阵就一样。可见$V_{1/2}$和$\C^2$:term[等价]{id="math.representation-theory.equivalent-representations"}（equivalent）。
 
-${j=1}$时是二次式，三维。后面会证明，它就是空间的转动。眼下先看一个现成的对法：空间的点$(x,y,z)$对应二次式
+${j=1}$时是二次式，三维。它会不会就是空间的转动？要给空间的每个点$(x,y,z)$配一个二次式，点转了，二次式也照样转。
+
+让$\SU(2)$来转一个点，要先把点写成[二阶矩阵$\vb x\cdot\boldsymbol\sigma$](lesson:math.representation-theory.so3-su2#thm-su2-to-so3)，转动是${U(\vb x\cdot\boldsymbol\sigma)U^{-1}}$。拿它乘一下$\vb z$，得到另一个二维的向量。两个向量并排放，取行列式，正好是$z_1$、$z_2$的二次式：
 
 $$
-(x+iy)\,z_1^2-2z\,z_1z_2-(x-iy)\,z_2^2 .
+\det\begin{pmatrix}z_1&z\,z_1+(x-iy)\,z_2\\z_2&(x+iy)\,z_1-z\,z_2\end{pmatrix}=(x+iy)\,z_1^2-2z\,z_1z_2-(x-iy)\,z_2^2 .
 $$
 
-前面算过，绕$z$轴转，$z_1^2$乘上了$e^{i\theta}$。这正好等于把$x+iy$乘上$e^{i\theta}$，中间一项不变。二次式转了，点也照样转了。
+点转了以后，第二列成了${U(\vb x\cdot\boldsymbol\sigma)U^{-1}\vb z}$。第一列写成${UU^{-1}\vb z}$，两列都提出左边的$U$，它的行列式是 1。剩下的，就是原来的二次式把$\vb z$换成$U^{-1}\vb z$。
+
+拿绕$z$轴的来对一遍。点转了，$x+iy$乘上$e^{i\theta}$，坐标$z$不变。二次式里$z_1^2$也正是乘上$e^{i\theta}$，$z_1z_2$不变。
+
+让三个坐标也取复数，二次式的三个系数就能取遍一切值，每个二次式恰好来自一个$(x,y,z)$。所以$V_1$就是$\C^3$上的转动。
 
 留意次序：和$(1,0)$对应的是$z_2$，不是$z_1$。这是因为变量用$U^{-1}$来换，后面一直照这个次序。
 
@@ -100,6 +108,16 @@ $V_{3/2}$转一圈变号，不是开头要找的东西。可它只是我们随�
 $\SU(2)$有无穷多个元素，一个一个去查，查不完。[李代数与指数映射](lesson:math.representation-theory.lie-algebras)的办法是只看起步。这里起步的方向，都由三个[生成元](lesson:math.representation-theory.so3-su2#def-su2-generators)$s_x$、$s_y$、$s_z$配出来。
 
 从这里起，说到:term[矩阵李群]{id="math.representation-theory.matrix-lie-group"}（matrix Lie group）的:term[表示]{id="math.representation-theory.representation"}，都指连续的：矩阵的每个数随群的元素连续地变。不连续的也造得出来，那种表示求不了导，也求不了积分，这里不管。
+
+先拿$V_{3/2}$绕$z$轴试一次。四个单项式从$z_1^3$排到$z_2^3$，前面算过它们各乘上什么。在${\theta=0}$处求导，得到起步的速度，是一个对角矩阵：
+
+$$
+\begin{pmatrix}\frac{3i}2&&&\\&\frac i2&&\\&&-\frac i2&\\&&&-\frac{3i}2\end{pmatrix}.
+$$
+
+把对角元都写成$-im$。这四个$m$从$-\frac32$到$\frac32$，隔 1 一个。一个连着转的矩阵，起步的那一刻只剩四个数。另两根轴也这样求导，就得到三个四阶矩阵。
+
+这三个矩阵不能随便取。群里的矩阵守乘法，求导以后还剩下什么规矩？
 
 ::anchor{id="def-lie-algebra-representation"}
 设$\mathfrak g$是实:term[李代数]{id="math.representation-theory.lie-algebra"}（Lie algebra），$V$是有限维的复向量空间，不是零空间。给每个${X\in\mathfrak g}$配一个$V$上的线性算子$\varphi(X)$，它随$X$实线性地变，并且${\varphi([X,Y])=\varphi(X)\varphi(Y)-\varphi(Y)\varphi(X)}$，就说$\varphi$是$\mathfrak g$的一个表示，叫作:term[李代数的表示]{id="math.representation-theory.lie-algebra-representation"}（representation of a Lie algebra）。
@@ -138,6 +156,8 @@ $\SU(2)$有无穷多个元素，一个一个去查，查不完。[李代数与�
 
 读法：李代数只管起步，不知道走满一圈该不该回来。同一个起步，在$\SU(2)$里走得通，在$\SO(3)$里走不通。
 
+「转一圈变不变号」那里，是先有$\SU(2)$的表示，再问它能不能给空间的转动用。这里新的一点是：单从$\so(3)$的李代数看，这个表示毫无毛病，三条括号都守。毛病只有走满一圈才看得见。
+
 什么样的群总走得通？连通而且每个圈都缩得掉的群，叫:term[单连通]{id="math.topology.simply-connected"}（simply connected）的。对这样的群，李代数的每个有限维表示都来自群。这是定理，这里不证，也用不着：$V_j$本来就直接写在群上。
 
 ### 换成物理学家的样子
@@ -161,13 +181,22 @@ $$
 ::anchor{id="def-weight"}
 设$\rho$是$\SU(2)$的连续:term[表示]{id="math.representation-theory.representation"}，${\hat J_z=i\hbar\rho_*(s_z)}$。$\frac1\hbar\hat J_z$的特征值$m$，叫作这个表示的:term[权]{id="math.representation-theory.weight"}（weight）。属于$m$的特征空间的维数，叫作权$m$出现的次数。
 
-读法：在权是$m$的方向上，转$\theta$只是乘$e^{-im\theta}$。为什么挑$z$轴：三根轴一般不能同时对角化，只好先挑定一根。这样，表示就成了一张清单，记下每个数转得多快。
+读法：在权是$m$的方向上，转$\theta$只是乘$e^{-im\theta}$。前面给$V_{3/2}$求导时冒出来的四个$m$，就是它的权。为什么挑$z$轴：三根轴一般不能同时对角化，只好先挑定一根。这样，表示就成了一张清单，记下每个数转得多快。
 
 例子：$z_1^az_2^b$乘上的是$e^{i(a-b)\theta/2}$，权是$\frac{b-a}2$。所以$V_j$的权从$-j$到$j$，隔 1 一个，各出现一次。最高的是$z_2^{2j}$，最低的是$z_1^{2j}$。
 
 边界情况：权只能是整数，或者整数加$\frac12$。转两圈回到$I$，所以${e^{-4\pi im}=1}$。
 
-再看升降算符。对$p(e^{-ts_a}\vb z)$在${t=0}$处求导，用链式法则，得
+再看升降算符。它们由$s_x$、$s_y$两个方向配成，先求这两个方向起步的速度。$e^{-ts_a}$起步时是${I-ts_a}$，其中${-s_a=\frac i2\sigma_a}$。所以只看$t$的一次项，变量是这样换的：
+
+$$
+\begin{aligned}
+s_x:&\quad z_1\to z_1+\tfrac{it}2z_2,&z_2&\to z_2+\tfrac{it}2z_1,\\
+s_y:&\quad z_1\to z_1+\tfrac t2z_2,&z_2&\to z_2-\tfrac t2z_1.
+\end{aligned}
+$$
+
+代进$p$，在${t=0}$处求导。由链式法则，每个变量的增量乘上对它的偏导数，再相加：
 
 $$
 \rho_*(s_x)p=\frac i2\Bigl(z_2\pdv p{z_1}+z_1\pdv p{z_2}\Bigr),\qquad
@@ -180,7 +209,7 @@ $$
 \hat J_+p=-\hbar\,z_2\pdv p{z_1},\qquad \hat J_-p=-\hbar\,z_1\pdv p{z_2}.
 $$
 
-升一次，就是把一个$z_1$换成$z_2$，权加 1。降一次反过来。
+升一次，就是把一个$z_1$换成$z_2$，权加 1。降一次反过来。前面说过，$z_2$对应$(1,0)$，在上面一级。所以往上走是换成$z_2$，不是反过来。
 
 ::anchor{id="thm-spin-j-irreducible"}
 **定理**　每个$V_j$都是$\SU(2)$的:term[不可约表示]{id="math.representation-theory.irreducible-representation"}（irreducible representation）。
@@ -203,7 +232,7 @@ $$
 
 $V_{3/2}$果然拆不开。会不会还有别的？有限群里，要紧的工具是[对群求平均](lesson:math.representation-theory.maschke-theorem#thm-averaging)。$\SU(2)$有无穷多个元素，没法加起来除以个数。
 
-那里也说过，要紧的不是个数。能给群的各部分配上份量，总份量有限，整体挪一挪，份量不变，就行。$\SU(2)$是四维空间里的单位球面$S^3$，见[$\SU(2)$的写法](lesson:math.representation-theory.matrix-lie-groups#thm-su2-sphere)。左乘一个元素，会把球面挪成什么样？
+[马施克定理](lesson:math.representation-theory.maschke-theorem)第 7 题说过，要紧的不是个数。能给群的各部分配上份量，总份量有限，整体挪一挪，份量不变，就行。$\SU(2)$是四维空间里的单位球面$S^3$，见[$\SU(2)$的写法](lesson:math.representation-theory.matrix-lie-groups#thm-su2-sphere)。左乘一个元素，会把球面挪成什么样？
 
 看比球面大一点的集合$\mathbb H$，它由全体$\begin{pmatrix}a&-\bar b\\b&\bar a\end{pmatrix}$组成。这里$a$、$b$是任意复数。它是四维的实空间，行列式${\lvert a\rvert^2+\lvert b\rvert^2}$正好是长度的平方。
 
@@ -222,7 +251,11 @@ $V_{3/2}$果然拆不开。会不会还有别的？有限群里，要紧的工�
 :::proof
 **证明**：前两条是积分的性质。$f$在某一点大于 0，由连续性，它在附近一小块上大于某个正数，所以平均是正数。
 
-左乘$V$是四维空间里不改变长度的线性变换，矩阵是正交矩阵，行列式是 1 或$-1$。它把$B$变成自己。[换元公式](lesson:math.vector-calculus.change-of-variables#thm-change-of-variables)（change of variables formula）照样推广到四重积分，雅可比行列式的绝对值是 1，所以积分不变。右乘也这样。
+左乘$V$是四维空间里不改变长度的线性变换，矩阵是正交矩阵，行列式是 1 或$-1$。它把$B$变成自己。被积函数在球心可以不连续，所以先挖掉球心周围半径为$\varepsilon$的小球。剩下的壳也变成自己，函数在壳上连续。
+
+[换元公式](lesson:math.vector-calculus.change-of-variables#thm-change-of-variables)（change of variables formula）照样推广到四重积分。雅可比行列式的绝对值是 1，所以壳上的积分不变。
+
+$f$在球面上连续，球面有界又是闭的，所以被积函数有界。$\varepsilon$趋于 0 时，小球里的那份积分也趋于 0。所以整个积分不变。右乘也这样。
 :::
 
 读法：$\frac1{\lvert G\rvert}\sum_{g\in G}$能做的事，它都能做。「换个次序，和不变」成了「把球转一下，积分不变」。
@@ -231,12 +264,10 @@ $V_{3/2}$果然拆不开。会不会还有别的？有限群里，要紧的工�
 
 有限群里，二维的:term[不可约表示]{id="math.representation-theory.irreducible-representation"}写成酉矩阵，[每一格的模平方平均起来正是$\frac12$](lesson:math.representation-theory.orthogonality-relations#thm-matrix-orthogonality)。求和换成积分，数还对得上。
 
-别的:term[紧群]{id="math.representation-theory.compact-group"}（compact group）也有这样的平均。
-
 ::anchor{id="def-haar-measure"}
-设$G$是紧群。给$G$上每个连续函数$f$配一个数，使它对$f$线性，${f\ge0}$时不小于 0，${f=1}$时是 1，并且$f(g)$换成$f(hg)$、$f(gh)$时不变。这样的配法恰有一种，相应的份量叫作$G$的:term[哈尔测度]{id="math.representation-theory.haar-measure"}（Haar measure），总份量取作 1。
+每个:term[紧群]{id="math.representation-theory.compact-group"}（compact group）的各部分，都恰有一种办法配上份量，使总份量是 1，左乘、右乘一个元素都不变，这样的份量叫作它的:term[哈尔测度]{id="math.representation-theory.haar-measure"}（Haar measure）。
 
-「恰有一种」是定理，这里不证，也不用。$\SU(2)$的已经亲手造出来了。为什么要「紧」：整数加法群不紧，每个整数份量得一样，总份量不是 0 就是无穷。
+这是定理，这里不证，也不用，$\SU(2)$的已经亲手造出来了。「紧」去不掉：整数加法群不紧，每个整数份量得一样，总份量不是 0 就是无穷。
 
 ### 有限群的证明搬过来
 
@@ -271,13 +302,19 @@ $$
 :::proof
 **证明**：设$V$是这样的:term[表示]{id="math.representation-theory.representation"}。取:term[不变内积]{id="math.representation-theory.invariant-inner-product"}，三个$\hat J_a$就是一组角动量算符。$V$是有限维的，$\hat J^2$和$\hat J_z$对易，所以[有共同的本征态](lesson:physics.quantum-mechanics.generalized-uncertainty#thm-common-eigenbasis)（eigenstate）。取一个。
 
-有限维时，升降可以反复作用，量子力学里那两条定理的条件都满足。由[取值的那一条](lesson:physics.quantum-mechanics.angular-momentum#thm-angular-spectrum)，从它反复升降，得到一架$2k+1$级的梯子，$2k$是非负整数。再由[升降的系数](lesson:physics.quantum-mechanics.angular-momentum#thm-angular-ladder-coefficients)，可以取归一化的$\ket{k,m}$，使
+有限维时，升降可以反复作用，量子力学里那两条定理的条件都满足。
+
+[头一条](lesson:physics.quantum-mechanics.angular-momentum#thm-angular-spectrum)说：从一个共同的本征态反复升降，两头都会停。得到的是一架$2k+1$级的梯子，$2k$是非负整数。各级的$m$从$-k$到$k$，隔 1 一个。
+
+[另一条](lesson:physics.quantum-mechanics.angular-momentum#thm-angular-ladder-coefficients)说：升降一次乘上的数，模由$k$和$m$定死，相位可以配好。所以能取归一化的$\ket{k,m}$，使
 
 $$
 \hat J_\pm\ket{k,m}=\hbar\sqrt{k(k+1)-m(m\pm1)}\,\ket{k,m\pm1},\qquad \hat J_z\ket{k,m}=m\hbar\ket{k,m}.
 $$
 
-它们张成子空间$W$。升降、取$\hat J_z$都不出$W$，所以三个$\rho_*(s_a)$也留得住它。由表示的导数那条定理，它对$\SU(2)$不变。$V$不可约，所以${W=V}$，梯子就是全部。
+它们张成子空间$W$。各级的$\hat J_z$特征值不同，所以线性无关，$W$是$2k+1$维。
+
+升降、取$\hat J_z$都不出$W$，所以三个$\rho_*(s_a)$也留得住它。由表示的导数那条定理，它对$\SU(2)$不变。$V$不可约，所以${W=V}$，梯子就是全部。
 
 可见三个$\rho_*(s_a)$的矩阵，完全由$k$定下来。$k$又由维数$2k+1$定下来。$V_k$也不可约，维数也是$2k+1$，照样取一组基，三个矩阵一模一样。所以两边的导数等价，$\SU(2)$连通，两边的表示也就等价。
 
@@ -331,7 +368,9 @@ ${\theta=0}$、$2\pi$时，直接代进前一式。
 :::proof
 **证明**：记${\varphi=\frac\theta2}$。四维空间的点写成$(x_1,\vb y)$，$\vb y$有三个坐标，长度记作$s$。$U$的第一个坐标是$\cos\varphi$。朝它的方向走到离球心$r$处，就有${x_1=r\cos\varphi}$，${s=r\sin\varphi}$。
 
-被积函数只和$x_1$、$s$有关。先对$\vb y$的方向积分。长度是$s$的那一层，是普通空间里的球面，面积$4\pi s^2$。再把$(x_1,s)$换成极坐标$(r,\varphi)$，${0\le\varphi\le\pi}$：
+被积函数只和$x_1$、$s$有关。先对$\vb y$的方向积分。长度在$s$到${s+\dd s}$之间的那些，是普通空间里薄薄的一层球壳，体积是$4\pi s^2\,\dd s$。函数在同一个球面上不变，所以三重积分缩成对$s$的一重。
+
+再把$(x_1,s)$换成极坐标$(r,\varphi)$，${0\le\varphi\le\pi}$：
 
 $$
 \int_Bf\,\dd^4x=\int_0^1\!\!\int_0^\pi f\cdot4\pi r^2\sin^2\varphi\;r\,\dd\varphi\,\dd r=\pi\int_0^\pi f\sin^2\varphi\,\dd\varphi .
@@ -371,7 +410,7 @@ $n(j)$减去$n(j+1)$，只剩$c_j$。次数都相同，份数就都相同，两�
 
 读法：最高的权说出最大的那架梯子。拿走它，再看剩下的最高一级，一架一架地拿，直到拿完。
 
-拿它看$V_1$。它的特征标和空间转动的一样，所以它就是$\C^3$上的转动。二次式的三个系数，换一组基，就是空间里一支箭头的三个分量，前面那个现成的对法不是碰巧。
+拿它看$V_1$。它的特征标和空间转动的一样，所以它就是$\C^3$上的转动。开头为了看出这件事，要凑一个行列式。现在比一比两列数就够了，不必去找对法。
 
 ## 几何图像
 
@@ -395,7 +434,7 @@ $n(j)$减去$n(j+1)$，只剩$c_j$。次数都相同，份数就都相同，两�
 
 **为什么想到这么做**：绕$y$轴转的$4\times4$矩阵，直接去取指数很麻烦。写成多项式，只要把变量换一换，乘开就行。
 
-**推导**：先定一组正交规范基。从$z_2^3$开始往下降，每一级除以升降的系数，得到
+**推导**：$V_{3/2}$有:term[不变内积]{id="math.representation-theory.invariant-inner-product"}（invariant inner product），乘一个倍数，使$z_2^3$的长度是 1。照它取一组正交规范基。从$z_2^3$开始往下降，每一级除以升降的系数，得到
 
 $$
 \ket{\tfrac32}=z_2^3,\quad\ket{\tfrac12}=-\sqrt3\,z_1z_2^2,\quad\ket{-\tfrac12}=\sqrt3\,z_1^2z_2,\quad\ket{-\tfrac32}=-z_1^3 .
