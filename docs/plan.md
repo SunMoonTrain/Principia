@@ -3460,6 +3460,9 @@ math.analysis.completeness:
     - `euclidean-domains` 第 2 题的格点数表说是出自 1932 年《直观几何》，没有查到来源，题里括注；六个数用脚本数过。`maximal-ideals` 写稿时查出决定稿把戴德金 1871 年素理想的定义说反了，已照查到的写。
     - 第五波写完（2026-12-25）：`unique-factorization` 87 分钟（原来估 125）、`orthogonality-relations` 108。初审重要问题共 3 条，都改了；前一节两轮修订，后一节一轮。
     - `orthogonality-relations` 第 8 题：668 阶的 ±1 方阵 2026 年 8 月 12 日有人公布，另外四人验算过，依据是没有经过同行评审的预印本（arXiv 2610.27175）；维基百科条目当时还写着没有解决。水手 9 号「每 6 个比特切一段」由码的参数得来，没有读到星上编码器的原始说明；常见的「每个像素 64 级」和宇航局的文件（9 个比特、512 级）不合，没有采用。
+    - 第六波写完（2026-12-25）：`irreducibility` 100 分钟、`regular-representation` 94、`su2-representations` 112、`lorentz-group` 100。初审重要问题共 8 条，都改了，四节都是两轮修订。原来最担心超线的 `su2-representations` 没有超。
+    - `lorentz-group`：决定稿说「直到 1926 年才有人觉得陀螺会歪」不对，1913 年博雷尔、弗普尔和丹尼尔已经算过，题目照查到的改。`su2-representations` 第 1 题：派下去的「氮核的账」和量子力学 `identical-particles` 第 7 题重了，修订的会话查出来，换成碳-14 的 β 衰变。
+    - 旧小节回指：`spin-orbit-coupling` 讲托马斯进动的「这里不证」接到 `lorentz-group#thm-thomas-rate`。
 - 批次 31、32（2026-12-23 你定的范围，两批同时写）：
   - 批次 31：量子力学剩下的 27 节、热学剩下的 3 节；批次 32：微分几何剩下的 15 节、广义相对论剩下的 18 节。四份决定稿在 `docs/decisions/batch-31-*.md`、`batch-32-*.md`，各由没参与起草的会话核过一遍，共改了 74 处；你当天都照推荐批了。
   - 新建八节（写成 `written` 以后撤不回），全站 726 节：量子力学 `composite-systems`「两个系统合起来」、`bloch-electrons`「能带中的电子与有效质量」、`spin-orbit-coupling`「自旋-轨道耦合」，热学 `white-dwarfs`「白矮星与钱德拉塞卡极限」，微分几何 `tensor-covariant-derivative`「张量的协变导数」、`integration-on-manifolds`「定向与流形上的积分」，广义相对论 `gravitational-wave-sources`「引力波的产生与双星并合」、`gravitational-lensing`「引力透镜」。批次 31 变成 34 节、8 波，批次 32 变成 37 节、14 波。
