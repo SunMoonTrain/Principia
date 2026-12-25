@@ -5,10 +5,10 @@ title: |
 goal: |
   会由磁场里的轨道和量子条件推出振荡的周期，并由周期量出费米面的截面积。
 prerequisites: [physics.condensed-matter.tight-binding, physics.thermal-physics.fermi-gas, physics.quantum-mechanics.aharonov-bohm, physics.quantum-mechanics.wkb-approximation]
-minutes: 103
+minutes: 114
 summary: |
   磁性对$\frac1B$等间隔地摆，间隔给出费米面最胖、最细处的截面积。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -43,6 +43,14 @@ status: written
 - 每个能带不是全满就是全空时，没有这样的面。这样的晶体是绝缘体（insulator）。
 - 几个能带都只填了一部分时，面有好几片，各画各的。
 - $\vb k$差一个倒格矢，说的是同一批状态。面可以只在布里渊区里画，也可以一格一格地重复着画出去。后一种画法看得出哪里连着。
+
+![一片剖面图，横着并排两只大球，占着的地方涂了淡色。左边的球心和右边的球心各有一个圆点，右边的旁边写着隔壁的中心。两只球中间由一截细脖子接通，两只球的外侧也各有一截脖子，通到画外。正中间有一条竖的虚线，写着布里渊区的边。左边球心处画了一条贯穿上下的竖红线，写着肚子。脖子最细处画了一条短的竖绿线，写着脖子。右下角有一个朝右的箭头，写着 B](copper.svg)
+
+铜的费米面，过球心切开的一片。描出的线是费米面，涂了淡色的是占着的状态。这是用紧束缚的模型算出来的示意图，肚子和脖子的粗细照铜的调好。
+
+左边的大球属于这一格，右边的是隔壁一格的同一份，两只在布里渊区的边上接通。八截脖子里，这一片只切到两截。
+
+磁场朝右时，垂直于它一片一片地切。红线是过球心的一片，比紧挨着它的都大，叫它肚子。绿线是脖子最细的一片，比紧挨着它的都小。这两片后面要派大用场。
 
 离子能把这个面捏成各种样子。有一件事它捏不动。
 
@@ -111,7 +119,7 @@ $$
 \vb v=\frac1\hbar\nabla_{\vb k}E,\qquad \hbar\dv{\vb k}t=-e\,\vb v\times\vb B .
 $$
 
-$\nabla_{\vb k}$是对$\vb k$的三个分量求梯度（gradient）。[能带中的电子与有效质量](lesson:physics.quantum-mechanics.bloch-electrons)证过一维、恒力的情形，磁场里的这一句当已知用。这里也一样，不证。留在同一个能带里也是近似，磁场很强、两带靠得很近时会失效，第 6 题就是这样的事。
+$\nabla_{\vb k}$是对$\vb k$的三个分量求梯度（gradient）。[能带中的电子与有效质量](lesson:physics.quantum-mechanics.bloch-electrons)证过一维、恒力的情形，磁场里的这一句当已知用。这里也一样，不证。留在同一个能带里也是近似，磁场很强、两带靠得很近时会失效，这里先当它成立。
 
 由后一句立刻读出两件事。力垂直于$\vb B$，所以$\vb k$沿磁场的分量不变。力垂直于$\vb v$，而$\vb v$就是能量升得最快的方向，所以能量不变。
 
@@ -135,13 +143,17 @@ $\uv z\times$把平面里的箭头逆时针转$90^\circ$，添一个负号就是
 真实的圈有多大？铜的:term[费米面]{id="physics.condensed-matter.fermi-surface"}，半径约$1.3\times10^{10}\,\mathrm{m^{-1}}$。1 特斯拉时乘上$\frac\hbar{eB}$，约$9\,\mu\mathrm m$，横跨几万格。电子的波包比一格大得多，又比这一圈小得多，两句话才用得上。
 
 ::anchor{id="def-closed-orbit"}
-等能线绕一圈回到原处，叫闭轨道（closed orbit）。在一格一格重复着画的$\vb k$空间里，它从一格走进下一格，再也不回头，叫开轨道（open orbit）。
+在一格一格重复着画的$\vb k$空间里看等能线。绕一圈回到原处的，叫闭轨道（closed orbit）。从一格走进下一格，一直走下去，再也不回到原处的，叫开轨道（open orbit）。
 
 为什么要分：绕得回来，才谈得上转一圈要多久、圈住多大的面积。开轨道没有这些。
 
 闭轨道还分两种转向。磁场朝着我们，里面的能量比线上低，电子就逆时针转，和自由的电子一样。里面的能量比线上高，它就顺时针转，像一个带正电的粒子。后一种圈住的是空位，例如方格子填过一半以后的四个角落。
 
 ### 转一圈要多久
+
+后面会看到，电子越重，那种摆动越难听见。可是晶体里的电子，往不同的方向推，轻重可以不一样。这个「重」是哪一种重？
+
+摆动来自转圈。所以要问的是整整一圈转得快还是慢。先把转一圈的时间算出来。
 
 记$S$是等能线在$\vb k$空间里圈住的面积。许多书把它写成$A$，这里$\vb A$要留给矢势（vector potential）。
 
@@ -178,18 +190,20 @@ $T_{\mathrm c}$是时间，后面的$T$是温度，正体的$\mathrm T$是特斯
 自由的电子在磁场里只许有一级一级的能量。晶体里的电子也绕圈，圈接得上，波才接得上。这样想，就不必重新解方程。
 
 ::anchor{id="thm-onsager"}
-**定理（昂萨格的量子条件，Onsager's quantization condition）**　设匀强磁场$B$里的电子一直待在同一个能带里，照上面两句话走，自旋不计，不碰撞。$\vb k$的轨道是闭的，圈住的面积是$S$，处处离别的能带很远，轨道上和轨道里都没有别的能带碰上来。圈在垂直于磁场的一个方向上只折返两次，晶体每一点换到中心的正对面还是原来的样子。那么许可的面积是${S_n=\Bigl(n+\frac12\Bigr)\frac{2\pi eB}\hbar}$，$n$是不小于 0 的整数，$n$越大越准。
+**定理（昂萨格的量子条件，Onsager's quantization condition）**　设匀强磁场$B$里的电子一直待在同一个能带里，照上面两句话走，自旋不计，不碰撞。$\vb k$的轨道是闭的，圈住的面积是$S$，处处离别的能带很远，轨道上和轨道里都没有别的能带碰上来。圈在垂直于磁场的一个方向上只折返两次，晶体每一点换到中心的正对面还是原来的样子，晶体自己没有磁性。那么许可的面积是${S_n=\Bigl(n+\frac12\Bigr)\frac{2\pi eB}\hbar}$，$n$是不小于 0 的整数，$n$越大越准。
 
 :::proof
-**证明思路**：磁场沿$z$轴，取${\vb A=(0,Bx,0)}$。电子的电荷是$-e$，$\hbar\vb k$站在机械动量的位置上，所以正则动量（canonical momentum）是${\vb p=\hbar\vb k-e\vb A}$。写成分量，
+**证明思路**：磁场沿$z$轴，取${\vb A=(0,Bx,0)}$。真空里，电荷是$-e$的粒子，机械动量是正则动量（canonical momentum）$\vb p$加上$e\vb A$，磁力推的是机械动量。晶体里，磁力推的是$\hbar\vb k$，所以让它站在这个位置上，${\hbar\vb k=\vb p+e\vb A}$。写成分量，
 
 $$
 p_x=\hbar k_x,\qquad p_y=\hbar k_y-eBx .
 $$
 
-$\vb A$里没有$y$，$p_y$就不变。剩下的是一个沿$x$来回的运动，折返两次。[WKB 的量子化条件](lesson:physics.quantum-mechanics.wkb-approximation#thm-wkb-quantization)说，来回一趟，动量沿途积分得${\oint p_x\,\dd x=\bigl(n+\frac12\bigr)h}$。
+和前面的第二句话对一对。它的$y$分量是${\hbar\dv{k_y}t=eBv_x}$，所以$\hbar k_y-eBx$一直不变。$\vb A$里没有$y$，$p_y$本来就该不变，两边对上了。
 
-那里的动能是$\frac{p^2}{2m}$，这里换成了能带。要紧的只是两头。在折返的地方，能量对$k_x$的斜率是 0，附近照样是抛物线，照样各出一份$\frac\pi4$。
+剩下的是一个沿$x$来回的运动，折返两次。[WKB 的量子化条件](lesson:physics.quantum-mechanics.wkb-approximation#thm-wkb-quantization)说，来回一趟，动量沿途积分得${\oint p_x\,\dd x=\bigl(n+\frac12\bigr)h}$。
+
+那里的动能是$\frac{p^2}{2m}$，这里换成了能带。要紧的只是两头。在折返的地方，能量对$k_x$的斜率是 0。只要它在那里弯得不是 0，附近照样是抛物线，照样各出一份$\frac\pi4$。
 
 最后换成面积。$p_y$不变，所以${\dd x=\frac\hbar{eB}\,\dd k_y}$，
 
@@ -210,11 +224,17 @@ $$
 
 相邻两圈正好差一份[磁通量子](lesson:physics.quantum-mechanics.aharonov-bohm#def-flux-quantum)（magnetic flux quantum）。
 
-相位的账是这样的。绕一圈，$\vb k$那一项给出$\frac{2e\Phi}\hbar$。矢势那一项给出$-\frac{e\Phi}\hbar$，正是阿哈罗诺夫-玻姆的相位。两份合起来是$\frac{e\Phi}\hbar$，要等于$2\pi\bigl(n+\frac12\bigr)$。
+相位的账是这样的。每走一小步$\dd\vb r$，波的相位添上$\frac{\vb p\cdot\dd\vb r}\hbar$，而${\vb p=\hbar\vb k-e\vb A}$，所以有两份。
+
+先看$\vb k$那一份。拿自由的电子来说，真实的圈是半径$r$的圆，$\vb k$一直顺着路，大小是$\frac{eB}\hbar r$。积一圈，得${\frac{eB}\hbar r\cdot2\pi r}$，是$\frac{eB}\hbar$乘圆面积的两倍，也就是$\frac{2e\Phi}\hbar$。圈不圆时，由转$90^\circ$那条定理，也是面积的两倍。
+
+矢势那一份是$-\frac{e\Phi}\hbar$，正是阿哈罗诺夫-玻姆的相位。两份合起来是$\frac{e\Phi}\hbar$，要等于$2\pi\bigl(n+\frac12\bigr)$。
 
 拿自由的薄片核对。${S=\frac{2\pi mE}{\hbar^2}}$，代进去得${E=\frac{\hbar eB}m\bigl(n+\frac12\bigr)}$，和直接解方程的结果一点不差。间隔也对得上。相邻两圈的能量差${\hbar\omega_{\mathrm c}}$，就是$\frac h{T_{\mathrm c}}$，和[WKB 近似里相邻两级的间隔](lesson:physics.quantum-mechanics.wkb-approximation#thm-level-spacing)一样。
 
-更一般的写法是${S_n=(n+\gamma)\frac{2\pi eB}\hbar}$，定理里的${\gamma=\frac12}$。推导只看了能量$E(\vb k)$，没有管布洛赫态（Bloch state）自己绕一圈回来是不是原样。轨道圈住两带相碰的地方时，这一点就靠不住，$\gamma$可以是别的数，第 4 题由实验来读。
+更一般的写法是${S_n=(n+\gamma)\frac{2\pi eB}\hbar}$，定理里的${\gamma=\frac12}$。推导只看了能量$E(\vb k)$，没有管布洛赫态（Bloch state）自己绕一圈回来是不是原样。
+
+轨道圈住两带相碰的地方时，这一点就靠不住。晶体没有中心对称，或者自己带磁性时，也靠不住。那时$\gamma$可以是别的数，第 4 题由实验来读。
 
 （讲[贝里相位](lesson:physics.condensed-matter.berry-phase)的文章里，$\gamma$常常记绕一圈多出的相位本身，单位是弧度。和这里的$\gamma$不是一回事。）
 
@@ -227,6 +247,10 @@ $$
 $k_z$取定的一片里，费米面的切口面积是$S$。每当有一圈胀到这么大，正要越过费米面，它上面的电子就得倒进下面的圈里。薄片上那种一拱，就来一次。
 
 第$n$圈穿过去，是在${\frac1B=\bigl(n+\frac12\bigr)\frac{2\pi e}{\hbar S}}$。所以在$\frac1B$上，两次之间的间隔是$\frac{2\pi e}{\hbar S}$。
+
+薄片里算的是另一种情形。那里电子的个数定死，费米能自己跟着磁场上下跳。这里费米能不动，因为别的切片像一个大水库，哪一片多了、少了，都由它垫着。
+
+两种算法为什么给出同一个间隔？数的是同一件事：没有磁场时的那块面积$S$里，装得下几圈。每多装一圈，就摆一次。
 
 可是金属有厚度，$k_z$有很多很多个，每一片的$S$不一样大，各摆各的。加起来不就抹平了吗？
 
@@ -304,7 +328,9 @@ sliders:
       温度，用$X$来量（图上写作 s）
 :::
 
-薄片的磁矩。横轴（图上写作 x）是填满的级数$\nu$，它正比于$\frac1B$。纵轴（图上写作 y）是每个电子平均的磁矩，以$\frac{e\hbar}{2m}$为单位，只画来回摆的部分。画的这几次摆动里，$X$当作不变。
+薄片的磁矩。横轴（图上写作 x）是填满的级数$\nu$，它正比于$\frac1B$。纵轴（图上写作 y）是每个电子平均的磁矩，以$\frac{e\hbar}{2m}$为单位，只画来回摆的部分。
+
+画的这几次摆动里，$X$当作不变。还略去了一个小项，图上这一段里，它不超过$\frac18$个单位。
 
 冷的时候，它像锯齿。每填满一级，磁矩从一头猛地跳到另一头。把温度拖高，尖角先磨掉，成了正弦曲线，然后整条矮下去。
 
@@ -342,7 +368,9 @@ $$
 E=-2t_x\cos k_xa-2t_y\cos k_yb ,
 $$
 
-${t_x=0.25\,\mathrm{eV}}$，${t_y=0.025\,\mathrm{eV}}$。一摞里相邻的分子隔${a=0.73\,\mathrm{nm}}$，相邻两摞隔${b=0.77\,\mathrm{nm}}$。每格一个电子，填到${E=0}$。磁场 10 特斯拉，垂直于这个平面。
+${t_x=0.25\,\mathrm{eV}}$，${t_y=0.025\,\mathrm{eV}}$。一摞里每两个分子合成一格，一格长${a=0.73\,\mathrm{nm}}$。相邻两摞隔${b=0.77\,\mathrm{nm}}$。这里把一格当成一个落脚点，是简化。
+
+每格算一个能走的电荷，填到${E=0}$。磁场 10 特斯拉，垂直于这个平面。
 
 （1）:term[费米面]{id="physics.condensed-matter.fermi-surface"}是什么样？（2）电子在真实空间里怎样走？离开原来那一摞多远？（3）磁场加大，会怎样？
 
