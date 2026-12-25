@@ -5,7 +5,7 @@ title: |
 goal: |
   会用德拜模型求固体的热容，并推出低温下的$T^3$定律。
 prerequisites: [physics.thermal-physics.blackbody-radiation, physics.thermal-physics.third-law, physics.oscillations-waves.dispersion-relations]
-minutes: 80
+minutes: 81
 summary: |
   把晶体的振动当声波、共$3N$种；远低于$\theta_{\mathrm D}$时它给的热容和$T^3$成正比。
 status: reviewed
