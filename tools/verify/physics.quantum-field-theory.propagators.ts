@@ -1,5 +1,6 @@
 // 独立验算 physics.quantum-field-theory.propagators 的 p1–p4（简单题、中等题）。
-// 第 1 题照洛伦兹变换排两件事的先后，逐件记账数质子，飞船的速率用二分；第 2 题把两处的关联、对易子直接按动量积分（加高斯截断往 0 外推），不用贝塞尔函数的现成式子；
+// 第 1 题照洛伦兹变换排两件事的先后，逐件记账数质子和路上的电荷；第 2 题把两处的关联、对易子直接按动量积分（加高斯截断往 0 外推），不用贝塞尔函数的现成式子，
+// 「写得一样」的机会一处用抽样数出来，一处用反正弦的式子；
 // 第 3 题对汤川势做数值求导，系数从小 r/λ 往 0 外推，不用讲解的展开；第 4 题把飞着的小团在同一时刻切成薄片数源，不套 √(1−v²)。
 // 单独运行：npx tsx tools/verify/physics.quantum-field-theory.propagators.ts
 
@@ -21,6 +22,11 @@ function protonsBetween(v: number): number {
   return 1 + events[0]!.change;
 }
 
+/** 路上的介子带几份电荷：总数一直是 1，减去核子身上的。 */
+function chargeOnTheWay(v: number): number {
+  return 1 - protonsBetween(v);
+}
+
 /** 等间隔的辛普森求积。 */
 function simpsonSum(f: (x: number) => number, a: number, b: number, n: number): number {
   const h = (b - a) / n;
@@ -30,20 +36,50 @@ function simpsonSum(f: (x: number) => number, a: number, b: number, n: number): 
 }
 
 /**
- * D(t, r)，单位取 m = 1。对角度积完是 (1/4π²r)∫ p sin(pr)/E · e^{−iEt} dp，
+ * D(t, r)，单位取第 2 题的 m = 1（也可以换成别的质量）。对角度积完是 (1/4π²r)∫ p sin(pr)/E · e^{−iEt} dp，
  * 乘 e^{−εp²} 压住大动量（等于把仪器抹开一点点），再由两个 ε 往 0 外推。
  */
-function correlation(t: number, r: number): { re: number; im: number } {
+function correlation(t: number, r: number, m = 1): { re: number; im: number } {
   const at = (eps: number, part: (x: number) => number): number => {
     const top = Math.sqrt(40 / eps);
     const g = (p: number): number => {
-      const E = Math.sqrt(p * p + 1);
-      return ((p * Math.sin(p * r)) / E) * part(E * t) * Math.exp(-eps * p * p);
+      const E = Math.sqrt(p * p + m * m);
+      const weight = E > 0 ? p / E : 1;
+      return weight * Math.sin(p * r) * part(E * t) * Math.exp(-eps * p * p);
     };
     return simpsonSum(g, 0, top, 40000) / (4 * Math.PI ** 2 * r);
   };
   const limit = (part: (x: number) => number): number => 2 * at(0.0005, part) - at(0.001, part);
   return { re: limit(Math.cos), im: -limit(Math.sin) };
+}
+
+/** 两只仪器各在尺寸 a 的高斯小块里取平均，同一时刻读数的相关系数，m = 1。 */
+function readingCorrelation(r: number, a: number): number {
+  const top = 12 / a;
+  const weigh = (p: number): number => Math.exp(-a * a * p * p) / Math.sqrt(p * p + 1);
+  const cross = simpsonSum((p) => p * Math.sin(p * r) * weigh(p), 0, top, 20000) / r;
+  const own = simpsonSum((p) => p * p * weigh(p), 0, top, 20000);
+  return cross / own;
+}
+
+/** 真空里的读数是联合正态的。抽样数一数两边同号的局数占多少。 */
+function sameSignShare(rho: number, rounds: number): number {
+  let state = 20251225;
+  const random = (): number => {
+    state = (state + 0x6d2b79f5) | 0;
+    let z = Math.imul(state ^ (state >>> 15), 1 | state);
+    z = (z + Math.imul(z ^ (z >>> 7), 61 | z)) ^ z;
+    return (((z ^ (z >>> 14)) >>> 0) + 0.5) / 4294967296;
+  };
+  let same = 0;
+  for (let i = 0; i < rounds; i++) {
+    const size = Math.sqrt(-2 * Math.log(random()));
+    const angle = 2 * Math.PI * random();
+    const first = size * Math.cos(angle);
+    const second = rho * first + Math.sqrt(1 - rho * rho) * size * Math.sin(angle);
+    if (first * second > 0) same++;
+  }
+  return same / rounds;
 }
 
 /** 汤川势的力和平方反比的力之间的相对差别，x = r/λ。力用中心差分求。 */
@@ -75,28 +111,37 @@ function movingSource(v: number): number {
 export const verification: Verification = {
   lesson: 'physics.quantum-field-theory.propagators',
   notes: {
-    p1: '地面：甲先变，途中两个都是中子，0 个；飞船：乙先变，途中两个都是质子，2 个；二分得 0.5。填 1、1 或把速率填成 2 都判错。',
-    p2: '相距 3/m 同时：关联按动量积分得正数（约 3.4×10⁻⁴ m²），对易子为 0；换到速率 0.9 的惯性系，两处的 (t, r) 变了，关联仍是同一个数，对易子仍为 0。去掉反粒子那一份，剩下的对易子就是关联本身，不为 0。对的是 A、D。',
-    p3: '系数由数值求导外推得 1/2。实验室 2.236，木星 50.0。用准确的式子解木星那一处得 42.9，超出容差，所以题面「只留最低的次方」这句不能少。常见的错：漏掉系数里的 2，得 3.2、71；只看势、用一次方，得 10⁸、2.5×10²，都判错。',
-    p4: '切片数源得 0.81462；净的源 0.37077；907.8 C，两位是 910。照题面填 0.81、0.37、910 判对。把倍数当成 γ（1.23）或当成不变（0）都判错。',
+    p1: '地面：甲先变，途中两个都是中子，0 个；飞船：乙先变，途中两个都是质子，2 个，总电荷是 1，路上带 −1；二分得先后在速率 0.5 处颠倒（只写在解答里）。填 1、1、1 或 0、2、1 都判错。',
+    p2: '相距 3/m 同时：关联是正数（约 3.4×10⁻⁴ m²），对易子为 0。仪器取尺寸 0.3/m 的高斯小块，读数的相关系数约 0.003，同号的局数比一半多约千分之一；同号机会的反正弦式子拿 0.3 的相关系数抽样核过。没有质量时关联更大，同时和错开 1/m 的对易子仍为 0。对的是 A、D。',
+    p3: '系数由数值求导外推得 1/2。实验室 2.236，木星 50.0。用准确的式子解木星那一处得 42.9，容差放到 15%，也判对。常见的错：漏掉系数里的 2，得 3.2、71；只看势、用一次方，得 10⁸、2.5×10²，都判错。',
+    p4: '切片数源得 0.800；净的源 0.400；3728 C，两位是 3700。照题面填 0.80、0.40、3700 判对。把倍数当成 γ（1.25）或当成不变（0）都判错。',
   },
   compute() {
     // p1
     const turn = bisectN((v) => clock(v, 1, 2), 0.01, 0.99);
-    const p1 = [protonsBetween(0), protonsBetween(turn + 0.01), turn];
+    const p1 = [protonsBetween(0), protonsBetween(turn + 0.01), chargeOnTheWay(turn + 0.01)];
+    agree(turn, 0.5, 'p1：先后颠倒的速率', 1e-9);
+    check(chargeOnTheWay(0) === 1, 'p1：地面上看路上带 +1');
     check(protonsBetween(turn - 0.01) === 0, 'p1：速率不够时次序不变');
 
     // p2
     const still = correlation(0, 3);
-    const gamma = 1 / Math.sqrt(1 - 0.81);
-    const boosted = correlation(gamma * 0.9 * 3, gamma * 3);
+    const rho = readingCorrelation(3, 0.3);
+    const share = (x: number): number => 0.5 + Math.asin(x) / Math.PI;
+    // rho 太小，抽样分不清，换一个大的相关系数核反正弦的式子
+    check(Math.abs(sameSignShare(0.3, 1_000_000) - share(0.3)) < 2e-3, 'p2：抽样和反正弦的式子对得上');
+    const massless = correlation(0, 3, 0);
+    const masslessLater = correlation(1, 3, 0);
+    check(massless.re > still.re, 'p2：没有质量时关联更大');
+    const reacts = (d: { im: number }): boolean => Math.abs(2 * d.im) > 1e-7; // 反应和扰动都正比于对易子 2i Im D
     const claims = [
-      still.re > 1e-5,
-      false, // 单看乙的分布由乙处的算符定，和甲处的算符对易，甲读不读都一样
-      Math.abs(2 * still.im) > 1e-7, // 当时的反应正比于对易子 2i Im D
-      Math.abs(boosted.re / still.re - 1) < 1e-3 && Math.abs(boosted.im / still.re) < 1e-3,
-      Math.abs(still.re) < 1e-7, // 没有反粒子：对易子只剩一份 D，要它为 0 才对
+      share(rho) > 0.5 + 1e-4,
+      reacts(still), // 甲读不读，乙的分布要变，对易子得不是 0
+      reacts(still), // 甲推不推，乙的平均要变，也得靠对易子
+      Math.abs(rho) > 1e-3, // 两列有关联；单看一列是同一个正态分布
+      reacts(massless) || reacts(masslessLater),
     ];
+    check(Math.abs(correlation(3, 1).im) > 1e-3, 'p2：相隔类时，对易子不是 0');
     const p2 = claims.flatMap((ok, i) => (ok ? [i + 1] : []));
 
     // p3
@@ -110,9 +155,9 @@ export const verification: Verification = {
     agree(exact, 42.94, 'p3：木星用准确的式子', 0.01);
 
     // p4
-    const factor = movingSource(0.58);
-    const net = 79 - 77 - 2 * factor;
-    const coulomb = ((net * 5.0) / 197) * 6.022e23 * 1.602e-19;
+    const factor = movingSource(0.6);
+    const net = 82 - 80 - 2 * factor;
+    const coulomb = ((net * 20) / 207) * 6.022e23 * 1.602e-19;
 
     return {
       p1: { type: 'tuple', value: p1 },
