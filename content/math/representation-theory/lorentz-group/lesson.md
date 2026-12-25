@@ -5,10 +5,10 @@ title: |
 goal: |
   会写出洛伦兹群的四块和李代数，说明两次推进合起来为什么会多出一个转动，并说明$\SL(2,\C)$是它的单位元那一块的二重覆盖。
 prerequisites: [math.representation-theory.so3-su2, physics.special-relativity.four-vectors, physics.special-relativity.velocity-transformation]
-minutes: 89
+minutes: 100
 summary: |
   洛伦兹群有六维、四块；不共线的两次推进合起来多出转动。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -50,6 +50,8 @@ $$
 
 陀螺托在质心上，加速时没有力矩。船也只推不转。所以在船的坐标里，陀螺一直指着$y$轴。要问陀螺歪了多少，就是问船的坐标轴和地球的坐标轴差了多少。
 
+船还在飞时，和它比的是另一副坐标轴。那是把地球的坐标轴直直推进一次，带到和船一起走的惯性系里得来的。
+
 ### 不改动间隔的矩阵
 
 推进和转动混在一起乘，会乘出些什么？先把它们放进一个装得下的群里。
@@ -59,7 +61,7 @@ $$
 
 读法：[保持时空间隔的线性变换](lesson:physics.special-relativity.four-vectors#thm-metric-preserved)，恰好就是这些。它是群，在那一节第 5 题证过。条件是用等号写的，取极限以后还是等号，所以它是:term[矩阵李群]{id="math.representation-theory.matrix-lie-group"}（matrix Lie group）。
 
-为什么这样定义：:term[正交群]{id="math.representation-theory.orthogonal-group"}（orthogonal group）$\mathrm O(4)$的条件是${R\T IR=I}$，守住四个平方之和。这里把$I$换成$\eta$，只多了三个负号。后面的事全从这三个负号来。
+为什么这样定义：:term[正交群]{id="math.representation-theory.orthogonal-group"}（orthogonal group）$\mathrm O(4)$的条件是${R\T IR=I}$，守住四个平方之和。这里把$I$换成$\eta$，只多了三个负号。后面的新鲜事，都从这三个负号来。
 
 边界情况：平移不是线性的，不在里面。照镜子、把时间倒过来，都不改动间隔，所以都在里面。
 
@@ -92,7 +94,9 @@ $$
 **定理（先推进，再转动）**　$\SO^+(1,3)$的每个元素，恰有一种办法写成${\Lambda=RB(\boldsymbol\beta)}$，$R$是空间转动，$\boldsymbol\beta$的长度小于$1$。$\boldsymbol\beta$由第$0$行读出：${\beta_i=-\Lambda^0{}_i/\Lambda^0{}_0}$，其中$i$取$1$、$2$、$3$。
 
 :::proof
-**证明**：照定理里的式子取$\boldsymbol\beta$。前面那条等式除以$(\Lambda^0{}_0)^2$，得${1-\beta^2=(\Lambda^0{}_0)^{-2}}$。所以${\beta<1}$，它的$\gamma$正是$\Lambda^0{}_0$。于是$\Lambda$和$B(\boldsymbol\beta)$的第$0$行一样。
+**证明**：照定理里的式子取$\boldsymbol\beta$。讲定义以前，比较两边左上角的数，得过一条等式。它的两边除以$(\Lambda^0{}_0)^2$，得${1-\beta^2=(\Lambda^0{}_0)^{-2}}$。
+
+所以${\beta<1}$，它的$\gamma$正是$\Lambda^0{}_0$。于是$\Lambda$和$B(\boldsymbol\beta)$的第$0$行一样。
 
 令${R=\Lambda B(-\boldsymbol\beta)}$。它的第$0$行，和${B(\boldsymbol\beta)B(-\boldsymbol\beta)}$的一样。后者是单位矩阵，所以这一行是$(1,0,0,0)$。
 
@@ -132,7 +136,9 @@ $$
 
 ### 推起来没有尽头
 
-转动转满一圈就回来了。推进呢？[速度变换](lesson:physics.special-relativity.velocity-transformation#def-rapidity)里讲过快度（rapidity），${\tanh\varphi=\beta}$，沿同一条直线合成时它直接相加。这里改用$\zeta$记它。
+开头的两把推得越狠，陀螺歪得越多，后面会算出来。推得狠，有没有尽头？转动转满一圈就回来了，推进呢？
+
+[速度变换](lesson:physics.special-relativity.velocity-transformation#def-rapidity)里讲过快度（rapidity），${\tanh\varphi=\beta}$，沿同一条直线合成时它直接相加。这里改用$\zeta$记它。
 
 ::anchor{id="thm-boost-hyperbolic"}
 **定理**　设沿$x$轴推进的快度是$\zeta$，即${\beta=\tanh\zeta}$。则${\gamma=\cosh\zeta}$，${\gamma\beta=\sinh\zeta}$，推进矩阵左上角的二阶块是$\begin{pmatrix}\cosh\zeta&-\sinh\zeta\\-\sinh\zeta&\cosh\zeta\end{pmatrix}$。沿同一方向先推进$\zeta_1$、再推进$\zeta_2$，等于推进${\zeta_1+\zeta_2}$。
@@ -140,7 +146,9 @@ $$
 :::proof
 **证明**：这里${\cosh\zeta=\frac{e^\zeta+e^{-\zeta}}2}$，${\sinh\zeta=\frac{e^\zeta-e^{-\zeta}}2}$，分别叫作:term[双曲余弦]{id="math.calculus.hyperbolic-cosine"}（hyperbolic cosine）和:term[双曲正弦]{id="math.calculus.hyperbolic-sine"}（hyperbolic sine）。后者除以前者是$\tanh\zeta$，两者的平方相减是$1$。
 
-所以${1-\beta^2=\frac1{\cosh^2\zeta}}$，${\gamma=\cosh\zeta}$，${\gamma\beta=\sinh\zeta}$。相加的一条，在速度变换那一节证过。
+所以${1-\beta^2=\frac1{\cosh^2\zeta}}$，${\gamma=\cosh\zeta}$，${\gamma\beta=\sinh\zeta}$。
+
+再看相加。两个二阶块乘起来，左上角是${\cosh\zeta_1\cosh\zeta_2+\sinh\zeta_1\sinh\zeta_2}$。照双曲余弦、双曲正弦的式子展开，它就是$\cosh(\zeta_1+\zeta_2)$。右上角也这样展开，得到$-\sinh(\zeta_1+\zeta_2)$。
 :::
 
 读法：转动的矩阵里是余弦、正弦，绕着圈走。推进的矩阵里是双曲余弦、双曲正弦，一直往外走。
@@ -152,7 +160,9 @@ $$
 **证明**：沿$x$轴的推进都在里面，左上角的数是$\cosh\zeta$。$\zeta$没有上界，这个数也没有，所以群无界。紧的矩阵群都有界。
 :::
 
-白话：速度封了顶，推进却没有封顶。越推越接近光速，永远还能再推一把。$\mathrm O(4)$只差三个负号，却是紧的。不紧会带来什么，见[洛伦兹群的有限维表示](lesson:math.representation-theory.lorentz-representations)。
+白话：速度封了顶，推进却没有封顶。越推越接近光速，永远还能再推一把。照开头那样飞，陀螺歪的角封不封顶？这留给第 3 题。
+
+$\mathrm O(4)$只差三个负号，却是紧的。不紧会带来什么，见[洛伦兹群的有限维表示](lesson:math.representation-theory.lorentz-representations)。
 
 ### 多出来的转动
 
@@ -178,13 +188,21 @@ $$
 
 它也等于$RS$，$S$是$B(\boldsymbol\beta)$在这里的一块。$S$对称，迹是${2+(\gamma-1)=1+\gamma_1\gamma_2}$。
 
-$R$的角先记作$\alpha$。直接相乘，$RS$的迹是$\cos\alpha\,\tr S$。左下角减右上角，是$\sin\alpha\,\tr S$。拿去和$M$比，两个式子就出来了。
+$R$的角先记作$\alpha$。$S$对称，两个不在对角线上的数一样，所以写成${S=\begin{pmatrix}p&q\\q&r\end{pmatrix}}$。直接相乘，
+
+$$
+RS=\begin{pmatrix}p\cos\alpha-q\sin\alpha&q\cos\alpha-r\sin\alpha\\p\sin\alpha+q\cos\alpha&q\sin\alpha+r\cos\alpha\end{pmatrix}.
+$$
+
+对角线上的两个数相加，$q$的两项抵消，剩下$(p+r)\cos\alpha$。左下角减右上角，$q$又抵消，剩下$(p+r)\sin\alpha$。${p+r}$就是$S$的迹${1+\gamma_1\gamma_2}$。
+
+在$M$里，这两样是${\gamma_1+\gamma_2}$和$\gamma_1\beta_1\gamma_2\beta_2$。一比，两个式子就出来了。
 :::
 
 ::anchor{id="def-wigner-rotation"}
 把几次推进的乘积写成$RB(\boldsymbol\beta)$，其中的空间转动$R$叫作这几次推进的:term[维格纳转动]{id="math.representation-theory.wigner-rotation"}（Wigner rotation）。
 
-读法：两次推进里谁也没有转，乘起来却冒出一个转动。$\beta_1$、$\beta_2$都是正数时，$\alpha$是锐角。
+读法：两次推进里谁也没有转，乘起来却冒出一个转动。$\beta_1$、$\beta_2$都是正数时，$\sin\alpha$也是正数。
 
 要当心方向。$R$换的是坐标。坐标轴往一边转，坐标就往另一边变。船自己的$y$轴，在和地球平行的坐标轴里写出来，是$R$的第二行：
 
@@ -196,7 +214,19 @@ $$
 
 为什么要给它起名：它只由几次推进定下来，和船上有什么、陀螺怎样造都没有关系。
 
-边界情况：两次推进沿同一条直线时，乘积就是一次推进，没有多出转动。不在一条直线上就总有。换一下先后，合起来的速度方向就不同，所以两个矩阵不能交换。两个对称矩阵不能交换，乘积就不对称，不会只是一次推进。
+边界情况：两次推进沿同一条直线时，乘积就是一次推进，没有多出转动。不在一条直线上，就总有。
+
+:::proof
+**证明**：设两次推进是$B(\vb a)$和$B(\vb b)$，速度都不是零。$B(\vb b)$恰好不动这样的向量：没有时间分量，空间部分$\vb u$和$\vb b$垂直。
+
+为什么没有别的？取$x$轴沿$\vb b$。推进矩阵左上角的二阶块减去单位矩阵，行列式是${2-2\cosh\zeta}$，$\zeta$是$\vb b$的快度。这个数不是$0$，所以那里只有零向量不动。
+
+假如两次推进能交换，$B(\vb a)$就把这些向量送回它们自己中间。可是送过去以后，时间分量是$-\gamma\,\vb a\cdot\vb u$，$\gamma$是$\vb a$的洛伦兹因子。
+
+这个分量必须总是$0$。也就是说，和$\vb b$垂直的向量，都和$\vb a$垂直。所以$\vb a$和$\vb b$平行。
+
+所以不在一条直线上时，两个矩阵不能交换。两个对称矩阵不能交换，乘积就不对称，不会只是一次推进。
+:::
 
 [李代数与指数映射](lesson:math.representation-theory.lie-algebras)的开头有一件相像的事：手臂挥一圈回到原处，手腕没有扭，拇指却转了$90^\circ$。那里是手臂的方向绕了一圈，这里是船的速度绕了一圈。
 
@@ -223,7 +253,7 @@ $$
 把条件写到每一处：对角线上是$0$，第$0$行和第$0$列对称，剩下的三阶块反对称。对称的一份有三个数，反对称的一份也有三个数，正好由六个矩阵配出来。对易关系直接相乘就得到。
 :::
 
-读法：六维，三个管转动，三个管推进。群里每个元素用六个数说清，和前面数的一样。
+读法：六维，三个管转动，三个管推进。$\SO^+(1,3)$里每个元素用六个数说清，和分解成一次推进、一个转动时数的一样。
 
 转动和推进差在哪里？$L_x$反对称，$K_x$对称。${K_x^2=\operatorname{diag}(1,1,0,0)}$，级数照奇偶分开，得到
 
@@ -233,7 +263,7 @@ $$
 
 指数上的负号，是因为$\Lambda$换的是坐标。坐标轴照$X$动，坐标就乘$e^{-X}$。转动也一样：坐标轴绕$z$轴正转$\theta$，坐标乘$e^{-\theta L_z}$。
 
-前面的$R$是$e^{\alpha L_z}$，所以坐标轴倒转了$\alpha$。这和刚才说的顺时针对得上。
+开头两次推进多出的$R$是$e^{\alpha L_z}$，所以坐标轴倒转了$\alpha$。这和讲:term[维格纳转动]{id="math.representation-theory.wigner-rotation"}时说的顺时针对得上。
 
 最要紧的是${[K_x,K_y]=-L_z}$。两个推进的:term[对易子]{id="physics.quantum-mechanics.commutator"}（commutator）不是推进，是转动。所以推进自己不成群，非得把转动带上。两次小的推进，由[贝克-坎贝尔-豪斯多夫公式](lesson:math.representation-theory.lie-algebras#thm-bch)，
 
@@ -241,7 +271,7 @@ $$
 e^{-\zeta_2K_y}e^{-\zeta_1K_x}=e^{-\zeta_1K_x-\zeta_2K_y+\frac12\zeta_1\zeta_2L_z+\cdots}.
 $$
 
-多出来的角约是$\frac12\zeta_1\zeta_2$，也就是$\frac12\beta_1\beta_2$。前面$\sin\alpha$的式子在速度小时也给出它。
+多出来的角约是$\frac12\zeta_1\zeta_2$，也就是$\frac12\beta_1\beta_2$。先东后北那条定理里$\sin\alpha$的式子，在速度小时也给出它。
 
 那个负号，记着这个世界有一个不变的速度。快度约是$\frac vc$，所以按速度来量，推进的生成元是$\frac1cK_x$。两个这样的对易子是
 
@@ -263,7 +293,7 @@ $c$越大，右边越小。让$c$趋于无穷，右边成了$0$。伽利略变�
 
 取$x$轴沿这一刻的速度，$\gamma$、$\beta$就是船现在的。速率不变，小推进只能沿横向，大小记作$\delta$。
 
-由前面的定理，新的速度是${(\beta,\frac\delta\gamma,0)}$，方向转了${\dd\theta=\frac\delta{\gamma\beta}}$。多出来的角是
+由两次垂直推进的[那条定理](lesson:math.representation-theory.lorentz-group#thm-wigner-rotation)，新的速度是${(\beta,\frac\delta\gamma,0)}$。方向转了多少，是横向的$\frac\delta\gamma$除以纵向的$\beta$，所以${\dd\theta=\frac\delta{\gamma\beta}}$。多出来的角是
 
 $$
 \dd\alpha=\frac{\gamma\beta\,\delta}{1+\gamma}=\frac{\gamma^2\beta^2}{1+\gamma}\,\dd\theta=(\gamma-1)\,\dd\theta .
@@ -280,6 +310,8 @@ $$
 
 ### 装进两行两列
 
+${[K_x,K_y]=-L_z}$里的负号，前面是直接相乘得来的。换成两行两列的矩阵，它的来历一眼就看得见。高速飞过的球看上去是什么样子，也靠这样的矩阵来答，见第 6 题。
+
 $\SU(2)$两个对一个地盖住:term[旋转群]{id="math.representation-theory.rotation-group"}（rotation group）。:term[洛伦兹群]{id="math.representation-theory.lorentz-group"}也有这样一位搭档吗？
 
 那时用三个:term[泡利矩阵]{id="physics.quantum-mechanics.pauli-matrices"}（Pauli matrices），把空间的点写成${\vb x\cdot\boldsymbol\sigma=x\sigma_x+y\sigma_y+z\sigma_z}$，它的行列式是$-\lvert\vb x\rvert^2$。这回多了时间，就再添一个单位矩阵：
@@ -294,7 +326,7 @@ $$
 \det X=c^2t^2-x^2-y^2-z^2 ,
 $$
 
-正好是间隔。那么只要不改动行列式，又保持厄米，就是洛伦兹变换。左右一夹，写成$AXA\HT$，厄米就保住了。${\det A=1}$时，行列式也保住了。
+正好是间隔。那么一个线性变换，只要不改动行列式，又保持厄米，就是洛伦兹变换。左右一夹，写成$AXA\HT$，厄米就保住了。${\det A=1}$时，行列式也保住了。
 
 ::anchor{id="thm-sl2c-cover"}
 **定理**　设${A\in\SL(2,\C)}$。由${A(ct\,I+\vb x\cdot\boldsymbol\sigma)A\HT=ct'I+\vb x'\cdot\boldsymbol\sigma}$定出的四阶矩阵，记作$\Psi(A)$。则${\Psi:\SL(2,\C)\to\SO^+(1,3)}$是连续的满同态，核是$\{I,-I\}$，并且是:term[二重覆盖]{id="math.representation-theory.double-cover"}（double cover）。它在$\SU(2)$上就是$\SU(2)$到$\SO(3)$的那个$\Phi$，并且${\Psi(e^{-\zeta\sigma_x/2})=e^{-\zeta K_x}}$。
@@ -316,7 +348,9 @@ $$
 
 展开以后，正是沿$x$轴推进$\zeta$。别的方向，前后各夹一个转动就得到。每个元素都是$RB(\boldsymbol\beta)$，两个因子都在像里，所以$\Psi$是满射。
 
-最后看覆盖。在$RB(\boldsymbol\beta)$里，只取转动部分不到$180^\circ$的，它们组成开集$W$。这样的转动上方，[迹为正的矩阵恰有一个](lesson:math.representation-theory.so3-su2#thm-double-cover)，随$R$连续地变。推进上方取厄米的那个因子，随$\boldsymbol\beta$连续地变。
+最后看覆盖。在$RB(\boldsymbol\beta)$里，只取转动部分不到$180^\circ$的，它们组成开集$W$。这样的转动上方，[迹为正的矩阵恰有一个](lesson:math.representation-theory.so3-su2#thm-double-cover)，随$R$连续地变。
+
+推进上方也取迹为正的那个，就是厄米矩阵$e^{-\zeta\,\uv n\cdot\boldsymbol\sigma/2}$，$\uv n$是速度的方向。它的迹是$2\cosh\frac\zeta2$。这个矩阵随$\boldsymbol\beta$连续地变。
 
 两者乘起来，给$W$上方挑出连续的一片，记作$s$。$W$上方的$A$，不是$s(\Psi(A))$，就是它的相反数。差的正负号连续地变，又只有两种可能，所以$W$上方分成两片开集，各和$W$同胚。别处右乘一个元素搬过去就行。
 :::
@@ -339,11 +373,21 @@ $$
 
 :term[洛伦兹群]{id="math.representation-theory.lorentz-group"}有四块，虚线的地方没有路。左上角是:term[正规正时洛伦兹群]{id="math.representation-theory.proper-orthochronous-lorentz-group"}。慢慢加速、慢慢转身，走的都是这一块里的路。
 
-![两幅俯视图，上北右东。左图写着先往东、再往北，顺时针歪 12.7 度：一支长 0.6 的箭头向右，接一支长 0.48 的箭头向上，粗箭头从起点直指终点，标着 0.768。终点处两条虚线朝上、朝右，两支强调色的箭头标着船的北、船的东，比虚线顺时针偏一点。右图写着先往北、再往东，逆时针歪 12.7 度：0.6 的箭头向上，0.48 的箭头向右，粗箭头也标着 0.768，船的北、船的东比虚线逆时针偏一点](gyro-tilt.svg)
+![两幅俯视图，上北右东。左图写着先往东、再往北，顺时针歪 12.7 度：一支长 0.6 的箭头向右，接一支长 0.48 的箭头向上，粗箭头从起点直指终点，标着 0.768。终点处两条虚线朝上、朝右，代表把地球的北、东直直推进一次得到的轴，两支强调色的箭头标着船的北、船的东，比虚线顺时针偏一点。右图写着先往北、再往东，逆时针歪 12.7 度：0.6 的箭头向上，0.48 的箭头向右，粗箭头也标着 0.768，船的北、船的东比虚线逆时针偏一点](gyro-tilt.svg)
 
-这是开头的飞船在刹住以前的样子。细箭头是速度一步步怎样加上去，粗箭头是相对地球的总速度，都以光速为单位，照地球上量。强调色的箭头是船自己的坐标轴。
+这是开头的飞船在刹住以前的样子。细箭头是速度一步步怎样加上去，粗箭头是相对地球的总速度，都以光速为单位，照地球上量。
 
-两种先后，总速度一样大，方向差了$12.7^\circ$。船的坐标轴一个顺时针歪，一个逆时针歪，歪的也是这么多。
+两副坐标轴却是在和船一起走的惯性系里量的。虚线是把地球的东、北直直推进一次带过来的，算作和地球平行。强调色的箭头是船自己的坐标轴。两者的夹角，就是刹住以后看得见的那个角。
+
+从地球上量正在飞的船，还有长度收缩（length contraction）掺在里面，样子又不同。先东后北的船上，陀螺这时仍指着正北，只是短成原来的 0.8 倍。直着刹住以后，歪掉的角才露出来。
+
+两种先后，总速度一样大，方向差了$12.7^\circ$。船的坐标轴一个顺时针歪，一个逆时针歪，歪的也是这么多。这不是碰巧。推进的矩阵都对称，先东后北的乘积$RB(\boldsymbol\beta)$转置一下，就是先北后东的：
+
+$$
+B(\boldsymbol\beta)R^{-1}=R^{-1}B(R\boldsymbol\beta).
+$$
+
+所以先北后东时，总速度是$R\boldsymbol\beta$，正好是先东后北的那个速度转了一个$R$。多出的转动是$R^{-1}$，歪得一样多，方向相反。
 
 ## 例题
 
@@ -355,7 +399,7 @@ $$
 
 （2）换成先往北、再照船上看往东，结果有什么不同？
 
-**为什么想到这么做**：刹住以后，两边只差一个$R$。$R$里的角由前面的定理算出。速度从乘积的第$0$行读。
+**为什么想到这么做**：刹住以后，两边只差一个$R$。$R$里的角，由两次垂直推进的那条定理算出。速度从乘积的第$0$行读。
 
 **推导**：（1）两次的洛伦兹因子都是$\frac54$，${\gamma\beta=\frac34}$。代进去，
 
@@ -371,7 +415,11 @@ $$
 
 （2）把东和北对调，就是关于东北方向的那条线照一次镜子。总速度成了${(0.48,\ 0.6)}$，大小没有变，方向更靠北。照过镜子，顺时针成了逆时针。所以陀螺还是歪$12.68^\circ$，这回偏向西边。
 
-**白话**：没有谁转它，也没有力矩。陀螺一直照着船的坐标轴，指着船的正北。是三次推进合起来，自己多出了一个转动。换成小汽车的速度，这个角小得量不出来，可它不是$0$。
+**白话**：没有谁转它，也没有力矩。陀螺一直照着船的坐标轴，指着船的正北。是三次推进合起来，自己多出了一个转动。
+
+每推一次，新旧两副坐标轴都算互相平行。可是「平行」不能一站一站往下传。第一站和地球平行，第二站和第一站平行，第二站和地球却不平行。
+
+换成小汽车的速度，这个角小得量不出来，可它不是$0$。
 
 ### 例 2　大了一倍的分裂
 
@@ -379,11 +427,11 @@ $$
 
 电子绕原子核转圈，速率$v$远小于$c$，加速度的大小是$a$。跟着电子看，是带电的原子核绕着它转，所以电子处有磁场（magnetic field）。磁场使自旋的轴转动，方向和电子绕圈的方向相同，角速度是$\frac{va}{c^2}$。能级的分裂和自旋轴转动的角速度成正比。
 
-这几条都当作已知，来历见[自旋-轨道耦合](lesson:physics.quantum-mechanics.spin-orbit-coupling)。漏了什么？补上以后，分裂是原来的几分之几？
+这几条都当作已知，电子的:term[g 因子]{id="physics.quantum-mechanics.g-factor"}（g-factor）取$2$，来历见[自旋-轨道耦合](lesson:physics.quantum-mechanics.spin-orbit-coupling)。漏了什么？补上以后，分裂是原来的几分之几？
 
 **为什么想到这么做**：$\frac{va}{c^2}$是对着电子自己的坐标轴说的。那些坐标轴跟着电子拐弯，每一刻都只有小小的推进。它们自己转不转？
 
-**推导**：由前面的定理，电子的坐标轴往绕圈的反方向转，角速度是$\frac{va}{2c^2}$。从原子核看，自旋的轴转动的角速度，是两样合起来：
+**推导**：由匀速转圈的[那条定理](lesson:math.representation-theory.lorentz-group#thm-thomas-rate)，电子的坐标轴往绕圈的反方向转，角速度是$\frac{va}{2c^2}$。从原子核看，自旋的轴转动的角速度，是两样合起来：
 
 $$
 \frac{va}{c^2}-\frac{va}{2c^2}=\frac{va}{2c^2}.
@@ -391,7 +439,7 @@ $$
 
 正好是原来的一半。分裂和它成正比，也减到一半，和实测对上了。
 
-**白话**：漏掉的那一份和磁场没有关系，只因为电子在拐弯。$v$和$a$是多少都不必知道，所以各种原子、各个能级都恰好差一倍。1926 年，托马斯（Llewellyn Thomas）在《自然》杂志上发表了这个结果。
+**白话**：漏掉的那一份和磁场没有关系，只因为电子在拐弯。$v$和$a$是多少都不必知道。所以只要速率远小于光速，不论哪种原子、哪个能级，照当时的办法算出的分裂都大了一倍。1926 年，托马斯（Llewellyn Thomas）在《自然》杂志上发表了这个结果。
 
 ## 常见误区
 

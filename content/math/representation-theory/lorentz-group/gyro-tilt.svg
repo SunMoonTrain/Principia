@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" width="640" height="350" font-size="15" fill="currentColor">
   <!-- 俯视，上北右东。速度按 250 像素代表光速画。
        左：先东 0.6，再照船上看往北 0.6，合速度 (0.6, 0.48)，船的轴顺时针歪 12.68 度。
-       右：先北后东，合速度 (0.48, 0.6)，船的轴逆时针歪 12.68 度。轴长 65 -->
+       右：先北后东，合速度 (0.48, 0.6)，船的轴逆时针歪 12.68 度。轴长 65。
+       速度箭头照地球上量；两副坐标轴在和船一起走的惯性系里量 -->
   <defs>
     <marker id="g1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" /></marker>
     <marker id="g2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--accent, #2563eb)" /></marker>
@@ -53,5 +54,5 @@
   <text x="485" y="30" text-anchor="middle">先往北，再往东</text>
   <text x="485" y="52" text-anchor="middle">逆时针歪 12.7°</text>
 
-  <text x="320" y="340" text-anchor="middle">俯视，上北右东。虚线和地球的北、东平行</text>
+  <text x="320" y="340" text-anchor="middle">俯视，上北右东。虚线：把地球的北、东直直推进一次带过来的</text>
 </svg>
