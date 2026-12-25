@@ -33,6 +33,7 @@
 - `unique-factorization` 用过梅钦、策梅洛、戴德金的十五个数；`maximal-ideals` 第 6 题用过奇波拉的开平方。
 - `irreducibility` 已写完：锚点 `thm-low-degree`、`thm-rational-root`、`thm-gauss-factor`、`thm-eisenstein`、`thm-reduction-mod-p`、`thm-prime-cyclotomic`、`thm-irreducible-quotient-field`、`thm-substitution-irreducible`。求逆元用过 $\alpha^3=\alpha+1$ 时的 $\frac1{\alpha^2+1}$ 和 $\frac1{\beta^2-\beta+1}$，这两个数别再用；例 1 是海亚姆的四分之一圆，说直尺圆规作不出来的证明见 `constructibility`，那一节回指；$x^4-7x^2-3x+1$ 模每个素数都拆得开，说要用伽罗瓦群，留给 `galois-groups`。
 - **`field-extensions` 第 8 题「到今天没有人知道是哪一个」过时了**：2026 年 12 月 OpenAI 公布了沙努埃尔猜想的 Lean 证明，至少两方独立重跑通过，没有同行评审（查证见批次 35 的来源登记）。由它推出 $e+\pi$、$e\pi$ 都是超越数。题照留（初等的论证只说得出「至少一个」，正是好处），末句照这个地位写。
+- `field-extensions` 已写完：锚点 `def-field-extension`、`def-adjoin`、`def-extension-degree`、`thm-tower`、`thm-minimal-polynomial`、`thm-simple-algebraic`、`thm-finite-algebraic`、`thm-algebraic-subfield`、`thm-dimension-over-field` 等（`thm-field-hom-injective` 在 `maximal-ideals`）。用掉了婆什迦罗、拉马努金第 525 题、香克斯、刘维尔、朱载堉的半音；$x^4-10x^2+1$ 是 $\sqrt2+\sqrt3$ 的极小多项式。它许诺了两件：「有的五次方程，根不能只用有理数、四则运算和开方写出来」归 `quintic`；$[E:F]$ 和 $[G:H]$ 写法一样不是巧合，归 `galois-correspondence`。第 4 题的解答证过 $\cos20^\circ$ 的次数是 3，`constructibility` 回指，别重推。
 - `ideals` 第 8 题用过柯西的 $\R[x]/(x^2+1)$ 和科克尔的 $j$。
 
 采纳的设计意见：

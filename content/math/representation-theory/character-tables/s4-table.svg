@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 330" width="660" height="330" font-size="15" fill="currentColor">
+  <!-- 格子宽 76、高 40；列从 x=70 起，行从 y=80 起 -->
+  <g text-anchor="middle" font-size="14">
+    <text x="108" y="34" font-style="italic" font-size="16">e</text>
+    <text x="184" y="34">四个轮换</text>
+    <text x="260" y="34">两两对调</text>
+    <text x="336" y="34">三个轮换</text>
+    <text x="412" y="34">对调两个</text>
+  </g>
+  <text x="34" y="62" text-anchor="middle" font-size="14">几个</text>
+  <g text-anchor="middle" font-size="14">
+    <text x="108" y="62">1</text>
+    <text x="184" y="62">6</text>
+    <text x="260" y="62">3</text>
+    <text x="336" y="62">8</text>
+    <text x="412" y="62">6</text>
+  </g>
+  <g stroke="none">
+    <path fill="var(--accent, #2563eb)" fill-opacity="0.3" d="M70 80h380v120h-380z"/>
+    <path fill="#16a34a" fill-opacity="0.3" d="M70 200h380v40h-380z"/>
+    <path fill="#eab308" fill-opacity="0.35" d="M70 240h380v40h-380z"/>
+  </g>
+  <path d="M70 80h380M70 120h380M70 160h380M70 200h380M70 240h380M70 280h380M70 80v200M146 80v200M222 80v200M298 80v200M374 80v200M450 80v200" stroke="currentColor" stroke-opacity="0.45" fill="none"/>
+  <path d="M70 80h76v120h-76zM222 80h76v120h-76z" stroke="currentColor" stroke-width="3" fill="none"/>
+  <g text-anchor="middle" font-size="17">
+    <text x="108" y="106">1</text><text x="184" y="106">1</text><text x="260" y="106">1</text><text x="336" y="106">1</text><text x="412" y="106">1</text>
+    <text x="108" y="146">1</text><text x="184" y="146">−1</text><text x="260" y="146">1</text><text x="336" y="146">1</text><text x="412" y="146">−1</text>
+    <text x="108" y="186">2</text><text x="184" y="186">0</text><text x="260" y="186">2</text><text x="336" y="186">−1</text><text x="412" y="186">0</text>
+    <text x="108" y="226">3</text><text x="184" y="226">−1</text><text x="260" y="226">−1</text><text x="336" y="226">0</text><text x="412" y="226">1</text>
+    <text x="108" y="266">3</text><text x="184" y="266">1</text><text x="260" y="266">−1</text><text x="336" y="266">0</text><text x="412" y="266">−1</text>
+  </g>
+  <path d="M460 84q8 0 8 10v36q0 10 8 10q-8 0 -8 10v36q0 10 -8 10" stroke="currentColor" fill="none"/>
+  <text x="484" y="145">从 S<tspan font-size="11" dy="4">3</tspan><tspan dy="-4" dx="3">提升来的</tspan></text>
+  <text x="484" y="225">标准表示</text>
+  <text x="484" y="265">第四行乘上第二行</text>
+  <text x="260" y="310" text-anchor="middle" font-size="14">粗框里的数，两列相同</text>
+</svg>
