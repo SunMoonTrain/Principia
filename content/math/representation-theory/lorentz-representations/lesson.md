@@ -5,10 +5,10 @@ title: |
 goal: |
   会用两个$\su(2)$表示标记洛伦兹群的有限维不可约表示，认出旋量、四维矢量和电磁场各是哪一个，并说明为什么除了平凡的，它们都不是酉的。
 prerequisites: [math.representation-theory.lorentz-group, math.representation-theory.clebsch-gordan, physics.special-relativity.field-tensor]
-minutes: 94
+minutes: 103
 summary: |
   洛伦兹群的有限维不可约表示由两个自旋$(a,b)$标记，不平凡的都不酉。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -141,7 +141,11 @@ $$
 
 一个把上面的分量压小，一个把它拉大。换一组基，能不能把两种变成一样？
 
-不能。取${A=\begin{pmatrix}2i&0\\0&-\frac i2\end{pmatrix}}$，它的迹是$\frac32i$。换成第二种乘法，矩阵的迹却是$-\frac32i$。:term[等价]{id="math.representation-theory.equivalent-representations"}（equivalent）的表示，迹应当相同。
+不能。:term[等价]{id="math.representation-theory.equivalent-representations"}（equivalent）的表示，迹应当相同。
+
+二阶矩阵的行列式是 1 时，取逆不改变迹。所以$(A\HT)^{-1}$的迹，正好是$A$的迹取共轭。只要找一个迹不是实数的$A$，两种就分开了。
+
+例如${A=\begin{pmatrix}2i&0\\0&-\frac i2\end{pmatrix}}$，它的迹是$\frac32i$。换成第二种乘法，矩阵的迹是$-\frac32i$。
 
 ::anchor{id="def-weyl-spinor"}
 设${A\in\SL(2,\C)}$，坐标照$\Psi(A)$变。带两个复分量$\psi$的量，照${\psi\mapsto(A\HT)^{-1}\psi}$变的，叫作左手的:term[外尔旋量]{id="math.representation-theory.weyl-spinor"}（Weyl spinor）；照${\psi\mapsto A\psi}$变的，叫作右手的外尔旋量。
@@ -156,7 +160,9 @@ $$
 
 先看右手的。转动的$L_a$，作用是$s_a$。推进的$K_a$，作用是${\frac12\sigma_a=is_a}$。代进去，$A_a$的作用是零，$B_a$的作用是$s_a$。
 
-再看左手的。起步的速度$X$换成了$-X\HT$。$s_a$反厄米，不变。$\frac12\sigma_a$厄米，变号，所以$K_a$的作用是$-is_a$。
+再看左手的。${A=e^{tX}}$时，${(A\HT)^{-1}=e^{-tX\HT}}$。在${t=0}$处求导，起步的速度就由$X$换成了$-X\HT$。
+
+$s_a$反厄米，不变。$\frac12\sigma_a$厄米，变号，所以$K_a$的作用是$-is_a$。
 
 这回$B_a$的作用是零，$A_a$的作用是$s_a$。所以左手归前一份管，右手归后一份管。
 
@@ -164,12 +170,30 @@ $$
 
 一份给左手，一份给右手。把两种多要几个，乘起来，就得到更大的。做法和[克莱布什-戈尔丹分解](lesson:math.representation-theory.clebsch-gordan)里一样，用两组变量的多项式。
 
+想让$\vb w$的一次式正好是右手旋量，$\vb z$的一次式正好是左手旋量。[讲自旋$j$时](lesson:math.representation-theory.su2-representations#def-spin-j-representation)已经见过，多项式里的变量，要用矩阵的逆来换。右手的矩阵是$A$，所以$\vb w$用$A^{-1}$换。左手的矩阵是$(A\HT)^{-1}$，所以$\vb z$用$A\HT$换。
+
 ::anchor{id="def-ab-representation"}
 设$a$、$b$各是$0,\frac12,1,\frac32,\dots$中的一个，${\vb z=(z_1,z_2)}$，${\vb w=(w_1,w_2)}$是两组复变量。对$\vb z$是$2a$次齐次、对$\vb w$是$2b$次齐次的多项式全体，连同零多项式，记作$V_{(a,b)}$。${A\in\SL(2,\C)}$照${(A\cdot p)(\vb z,\vb w)=p(A\HT\vb z,A^{-1}\vb w)}$作用在上面，得到$(2a+1)(2b+1)$维的:term[表示]{id="math.representation-theory.representation"}（representation），叫作$(a,b)$表示。
 
 读法：前一个编号管$\vb z$，后一个编号管$\vb w$。每组变量都像[自旋$j$的表示](lesson:math.representation-theory.su2-representations#def-spin-j-representation)那样换，只是两组换得不一样。
 
-它守乘法。先做$A'$再做$A$，两组变量依次换成
+先拿$V_{(1/2,1/2)}$试一次。它由四个单项式张成，每组变量各出一个。沿$z$轴推进$\zeta$，两组变量换成
+
+$$
+(e^{-\zeta/2}z_1,\ e^{\zeta/2}z_2),\qquad(e^{\zeta/2}w_1,\ e^{-\zeta/2}w_2).
+$$
+
+配起来，
+
+$$
+z_1w_1\mapsto z_1w_1,\quad z_2w_2\mapsto z_2w_2,\quad z_1w_2\mapsto e^{-\zeta}z_1w_2,\quad z_2w_1\mapsto e^{\zeta}z_2w_1 .
+$$
+
+两个不动，一个乘$e^{-\zeta}$，一个乘$e^{\zeta}$。时空坐标沿$z$轴推进，也是这个样子。$x$和$y$不动。$ct+z$乘$e^{-\zeta}$，$ct-z$反过来。
+
+这不是碰巧。标上编号，就是要给四维矢量、电磁场这些量各找一个座位。「几何图像」里的格点图，画的就是这张座位表。
+
+再看一般的。它守乘法。先做$A'$再做$A$，两组变量依次换成
 
 $$
 A'\HT A\HT\vb z=(AA')\HT\vb z,\qquad A'^{-1}A^{-1}\vb w=(AA')^{-1}\vb w ,
@@ -179,11 +203,22 @@ $$
 
 为什么这样定义：两份$\su(2)$互不理睬，各自挑一个自旋，合起来就是两个编号。$A_a$只动$\vb z$那一份，像在$V_a$里一样。$B_a$只动$\vb w$那一份，像在$V_b$里一样。
 
+算一下就看得见。只看起步，两组变量改动的速度是
+
+| | $\vb z$ | $\vb w$ |
+| --- | --- | --- |
+| $L_a$ | $-s_a\vb z$ | $-s_a\vb w$ |
+| $K_a$ | $+is_a\vb z$ | $-is_a\vb w$ |
+
+多项式起步的变化，随这两个速度线性地变，所以配$A_a$、$B_a$时，把速度照样配就行。
+
+先配${A_a=\frac12(L_a+iK_a)}$。$\vb w$的两项抵消，$\vb z$剩下$-s_a\vb z$。换成${B_a=\frac12(L_a-iK_a)}$，正好反过来。
+
 边界情况：$V_{(0,0)}$是:term[平凡表示]{id="math.representation-theory.trivial-representation"}（trivial representation）。
 
-再看$V_{(0,1/2)}$，它由$\vb w$的一次式组成。[讲自旋$j$时](lesson:math.representation-theory.su2-representations#def-spin-j-representation)取过一组基$w_2$、$-w_1$。照那里的算法，矩阵就是$A$本身，只用到行列式是 1。
+再看$V_{(0,1/2)}$，它由$\vb w$的一次式组成。讲自旋$\frac12$时取过一组基，写成这里的字母，是$w_2$、$-w_1$。照那里的算法，矩阵就是$A$本身，只用到行列式是 1。
 
-所以$V_{(0,1/2)}$是右手旋量。同样，$V_{(1/2,0)}$是左手旋量。
+所以$V_{(0,1/2)}$是右手旋量。$\vb z$那边，只是矩阵换成了$(A\HT)^{-1}$，算法一样。所以$V_{(1/2,0)}$是左手旋量。
 
 ::anchor{id="thm-ab-irreducible"}
 **定理**　每个$V_{(a,b)}$都是$\SL(2,\C)$的:term[不可约表示]{id="math.representation-theory.irreducible-representation"}（irreducible representation）。编号不同的，互不:term[等价]{id="math.representation-theory.equivalent-representations"}。
@@ -204,7 +239,7 @@ $$
 :::proof
 **证明思路**：设$V$是这样的表示。求导，再放宽到复数，$V$上就有$A_a$、$B_a$各三个算子，两组互相可交换。
 
-先只看三个$A_a$。它们满足$\su(2)$的对易关系，所以$V$成了$\su(2)$的表示。这里要用一条没有证过的定理：[它来自$\SU(2)$的一个连续表示](lesson:math.representation-theory.su2-representations#thm-representation-not-lifted)，因为$\SU(2)$是:term[单连通]{id="math.topology.simply-connected"}（simply connected）的。那一节只叙述了它，这里也不证。
+先只看三个$A_a$。它们满足$\su(2)$的对易关系，所以$V$成了$\su(2)$的表示。这里要用一条没有证过的定理：[它来自$\SU(2)$的一个连续表示](lesson:math.representation-theory.su2-representations#thm-representation-not-lifted)，因为$\SU(2)$是:term[单连通]{id="math.topology.simply-connected"}（simply connected）的。那一节在这条反例后面叙述了它，没有证，这里也不证。
 
 承认了它，$V$在这三个算子之下就[拆得到底](lesson:math.representation-theory.su2-representations#thm-su2-completely-reducible)，[每一份是一架梯子](lesson:math.representation-theory.su2-representations#thm-su2-classification)。取其中一架，编号是$a$。看它的顶：:term[权]{id="math.representation-theory.weight"}（weight）是$a$，升一次得零。$V$里这样的向量全体，连同零向量，记作$T$。
 
@@ -291,9 +326,9 @@ $X$的空间是列和行的张量积，所以六个算子的作用和$V_{(1/2,1/
 这个等式还说，$A$在$\Pi W$上做的事，就是$(A\HT)^{-1}$在原处做的事。照$(a,b)$表示的定义，这时$\vb z$用$A^{-1}$来换。另一组$\vb w$用$A\HT$来换。把两组变量的名字对调，正是$V_{(b,a)}$。
 :::
 
-读法：$\Pi$是镜子在$V$上的替身。照一次镜子，左手的成了右手的。${a=b}$的，照完还是同一种。四维矢量就是这样，所以它不必成对出现。
+读法：$\Pi$是镜子在$V$上的替身。照一次镜子，左手的成了右手的。四维矢量照完还是四维矢量，所以它不必成对出现。
 
-只有左手旋量，就没有地方安放它的镜像。电子受的电磁力分不出左右，所以记电子得两份一起要。
+照这条定理，只有左手旋量，就没有地方安放它的镜像。电子受的电磁力分不出左右，所以记电子得两份一起要。
 
 ::anchor{id="def-dirac-spinor"}
 左手的:term[外尔旋量]{id="math.representation-theory.weyl-spinor"}（Weyl spinor）$\psi_L$和右手的外尔旋量$\psi_R$排成的四个复分量${\psi=(\psi_L,\psi_R)}$，换惯性系时照${\psi_L\mapsto(A\HT)^{-1}\psi_L}$、${\psi_R\mapsto A\psi_R}$变，叫作:term[狄拉克旋量]{id="math.representation-theory.dirac-spinor"}（Dirac spinor）。
@@ -302,7 +337,7 @@ $X$的空间是列和行的张量积，所以六个算子的作用和$V_{(1/2,1/
 
 为什么要四个数：两个给自旋，再乘二，给左和右。边界情况：它和四维矢量都有四个分量，变法却不同。不提镜子，它拆得开，四维矢量拆不开。
 
-1928 年，狄拉克（Paul Dirac）给电子写方程，用的正是这样四个数。电子有质量，也是它少不了两份的一个理由，见第 2 题。方程见[狄拉克方程](lesson:physics.quantum-field-theory.dirac-equation)。
+1928 年，狄拉克（Paul Dirac）给电子写方程，用的正是这样四个数。方程里的质量乘在什么数上，见第 2 题。方程见[狄拉克方程](lesson:physics.quantum-field-theory.dirac-equation)。
 
 左右和$(a,b)$的次序都是约定，各书不同。读别的书，先对这张表：
 
@@ -312,7 +347,7 @@ $X$的空间是列和行的张量积，所以六个算子的作用和$V_{(1/2,1/
 | 佩斯金、施罗德（Peskin, Schroeder） | $(\frac12,0)$ | $(0,\frac12)$ | ${(\psi_L,\psi_R)}$ |
 | 赖德（Ryder） | $(0,\frac12)$ | $(\frac12,0)$ | ${(\phi_R,\phi_L)}$ |
 
-有一条各书一样：把静止的粒子推得飞起来，自旋顺着运动方向时，右手的一份变大。拿不准就用它来认。还要看清矩阵换的是坐标还是粒子，两者的$\zeta$差一个负号。这里换的是坐标。
+这张表里的几家有一条一样：把静止的粒子推得飞起来，自旋顺着运动方向时，右手的一份变大。拿不准就用它来认。还要看清矩阵换的是坐标还是粒子，两者的$\zeta$差一个负号。这里换的是坐标。
 
 ### 换哪个内积都不行
 
@@ -322,7 +357,9 @@ $X$的空间是列和行的张量积，所以六个算子的作用和$V_{(1/2,1/
 **定理**　$\SL(2,\C)$的连续有限维:term[酉表示]{id="math.representation-theory.unitary-representation"}（unitary representation），每个元素的作用都是$I$。所以$V_{(a,b)}$里除了$V_{(0,0)}$，都没有:term[不变内积]{id="math.representation-theory.invariant-inner-product"}（invariant inner product）。$\SO^+(1,3)$的连续有限维酉表示，也都这样平凡。
 
 :::proof
-**证明**：记${N_s=\begin{pmatrix}1&s\\0&1\end{pmatrix}}$，$s$是复数。取${r>0}$，${D=\begin{pmatrix}r&0\\0&\frac1r\end{pmatrix}}$，直接相乘，
+**证明**：先找一种矩阵，推进能把它里面的数任意拉长，它的特征值却一直不变。酉表示里，这样的元素只好一动不动。上三角、对角线全是$1$的正合用。
+
+记${N_s=\begin{pmatrix}1&s\\0&1\end{pmatrix}}$，$s$是复数。取${r>0}$，${D=\begin{pmatrix}r&0\\0&\frac1r\end{pmatrix}}$，直接相乘，
 
 $$
 DN_sD^{-1}=N_{r^2s}.
@@ -349,11 +386,13 @@ $V_{(a,b)}$不可约，每个元素都作用成$I$时，只能是一维的，就
 
 读法：推进能把$N_s$里的$s$任意拉大、缩小，又不改变特征值。酉矩阵经不起这样拉，只好一动不动。
 
-这就是:term[洛伦兹群]{id="math.representation-theory.lorentz-group"}（Lorentz group）不紧带来的事。紧的群里，$D$的各次幂都有界，拉不动。
+这就是:term[洛伦兹群]{id="math.representation-theory.lorentz-group"}（Lorentz group）不紧才会有的事。紧的群里，元素的各次幂都有界，拉不动。
+
+可是光有「不紧」还不够。实数的加法也组成不紧的群，${k\ne0}$时，${x\mapsto e^{ikx}}$就是它的一个不平凡的一维酉表示。那里的元素两两可交换，谁也拉不长谁。
 
 边界情况：「有限维」去不掉。时空上平方可积的函数，照$f(\Lambda^{-1}x)$变。$\Lambda$的行列式是$1$，积分不变，内积也就不变。这是无穷维的酉表示，而且不平凡。
 
-「连续」是为了证明走得短，去掉它会怎样，这里不讨论。
+「连续」其实去得掉，结论照样对。只是证明要多绕几步，这里不证。
 
 场的分量不酉，不要紧。换个惯性系，电场的大小本来就会变，没有人要求它守恒。
 
