@@ -91,7 +91,7 @@ status: reviewed
 边界情况：
 
 - 墙无限高的盒子，点只出现在三个坐标都是正数的八分之一里，占着的是八分之一个球。改用[态密度](lesson:physics.thermal-physics.density-of-states)第 8 题的:term[周期性边界条件]{id="physics.quantum-mechanics.periodic-boundary-condition"}（periodic boundary condition），点就散布到各个方向，间隔加倍。这时占着的才是整个球。两种数法的$k_{\mathrm F}$相同。
-- 真实的金属里，离子的作用使能量还和方向有关，费米面就不是正圆的球面。铜的大体像球，有几处鼓出来，像短短的脖子。
+- 真实的金属里，离子的作用使能量还和方向有关，费米面就不是正圆的球面。铜的大体像球，有几处鼓出来，像短短的脖子，见[费米面与量子振荡](lesson:physics.condensed-matter.fermi-surfaces#def-crystal-fermi-surface)。
 
 现在换成能量。速率远小于光速时，${\varepsilon=\frac{\hbar^2k^2}{2m}}$，把$k_{\mathrm F}$代进去。
 
