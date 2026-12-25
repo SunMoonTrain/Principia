@@ -326,7 +326,7 @@ glossary:
     en: |
       quasiparticle
     brief: |
-      有相互作用的许多费米子冷到极低时，波矢确定、能量离费米能$\varepsilon$、寿命比$\frac\hbar\varepsilon$长得多的激发，可以一个个地数。
+      金属、液态氦-3 这类费米子系统冷到极低时，波矢确定、能量离费米能$\varepsilon$、寿命比$\frac\hbar\varepsilon$长得多的激发，可以一个个地数。
     definedIn: physics.condensed-matter.electrical-resistivity
     anchor: def-quasiparticle
   - id: physics.condensed-matter.matthiessens-rule
