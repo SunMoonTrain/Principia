@@ -96,7 +96,7 @@ $$
 - ${F=\Q}$时，「不动$\Q$」是白送的。1 送到 1，所以${1+1}$、${1+1+1}$都不动，相反数和商也不动。
 - 同一个$E$，$F$取得越大，不许动的数越多，群只会变小或不变。
 
-约定：对任何域扩张都写$\Gal(E/F)$。有的书只在$E/F$是伽罗瓦扩张（见[正规扩张与可分扩张](lesson:math.abstract-algebra.galois-extensions)）时才这样写，别的时候写$\Aut(E/F)$。
+约定：对任何域扩张都写$\Gal(E/F)$。有的书只在$E/F$是:term[伽罗瓦扩张]{id="math.abstract-algebra.galois-extension"}（Galois extension，见[正规扩张与可分扩张](lesson:math.abstract-algebra.galois-extensions)）时才这样写，别的时候写$\Aut(E/F)$。
 
 ### 根只能去根的位置
 

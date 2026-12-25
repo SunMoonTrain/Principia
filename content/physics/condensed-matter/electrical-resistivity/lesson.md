@@ -61,7 +61,7 @@ $$
 
 ![左右两幅。左边是两个一样大的圆，虚线圆写着没有电场，实线圆写着有电场，整个往右挪了一点，和电子受的力同向。两圆不重合的地方是左右两个月牙，右边的涂了浅色，左边的空着。右边月牙里有一根很短的黑箭头，写着只偏一点；一根长的蓝箭头从右边月牙指到左边月牙，写着拐个大弯。右边是一个直角三角形，横轴是一个电子撞完高出费米能多少，纵轴是另一个高出多少，两条直角边都是 ε，三角形里写着许可，斜边外面写着合起来超过 ε、能量不够](shift.svg)
 
-看左边一幅。球里面照旧占满，变了的只是两个月牙：前沿多了一层电子，后沿空出一层。碰撞就是把电子从前沿搬回后沿。这一层贴着费米面（Fermi surface），速率约是费米速率$v_{\mathrm F}$。
+看左边一幅。球里面照旧占满，变了的只是两个月牙：前沿多了一层电子，后沿空出一层。碰撞就是把电子从前沿搬回后沿。这一层贴着:term[费米面]{id="physics.condensed-matter.fermi-surface"}（Fermi surface），速率约是费米速率$v_{\mathrm F}$。
 
 只算这一层，对不对得上？费米能（Fermi energy）$\varepsilon_{\mathrm F}$处，每单位体积、每单位能量的状态数是${g=\frac{3n}{2\varepsilon_{\mathrm F}}}$，见[费米能的定理](lesson:physics.thermal-physics.fermi-gas#thm-fermi-energy)。和力成$\theta$角处，月牙的厚度折成能量是$e\mathcal E\tau v_{\mathrm F}\cos\theta$，电子顺着力的速度是$v_{\mathrm F}\cos\theta$。$\cos^2\theta$的平均是$\frac13$，所以电导率是
 
@@ -142,7 +142,7 @@ $$
 级数加倍，结局差不多变成四倍，越往后越准。只高出一级的，一种结局也没有，它撞不成。
 
 ::anchor{id="thm-no-empty-states"}
-**定理（互撞的机会）**　设自由电子气体在绝对零度，再添一个能量是${\varepsilon_{\mathrm F}+\varepsilon}$的电子，${0<\varepsilon\ll\varepsilon_{\mathrm F}}$。电子之间的作用够弱，互撞的速率可以照黄金规则算，费米面附近矩阵元的大小只看方向，几乎不随能量变。那么它每秒撞上别的电子的机会，和$\varepsilon^2$成正比。
+**定理（互撞的机会）**　设自由电子气体在绝对零度，再添一个能量是${\varepsilon_{\mathrm F}+\varepsilon}$的电子，${0<\varepsilon\ll\varepsilon_{\mathrm F}}$。电子之间的作用够弱，互撞的速率可以照黄金规则算，:term[费米面]{id="physics.condensed-matter.fermi-surface"}附近矩阵元的大小只看方向，几乎不随能量变。那么它每秒撞上别的电子的机会，和$\varepsilon^2$成正比。
 
 :::proof
 **证明思路**：能量都从$\varepsilon_{\mathrm F}$量起。搭档原来在$-y$，撞完两个电子在$\varepsilon_1$、$\varepsilon_2$，三个数都是正的。能量守恒给出${\varepsilon_1+\varepsilon_2=\varepsilon-y}$，所以
@@ -175,7 +175,7 @@ $$
 
 为什么拿$\frac\hbar\varepsilon$来比：活了$\tau$的状态，能量只准到[能级宽度](lesson:physics.quantum-mechanics.fermi-golden-rule#def-level-width)（level width）$\frac\hbar\tau$。它要比$\varepsilon$小得多，说「能量高出$\varepsilon$」才有意思。别的系统里，活得久、可以一个个数的激发，也常叫准粒子，能量从哪里量起，到那里再说。
 
-拿铜来算。高出$0.1\,\mathrm{eV}$的电子，照上面的折扣，$\frac\hbar\tau$约$2\times10^{-4}\,\mathrm{eV}$，差了几百倍。$\varepsilon$越小，$\frac\hbar\tau$按平方变小，比得越悬殊。越靠近费米面，它越像一个粒子。
+拿铜来算。高出$0.1\,\mathrm{eV}$的电子，照上面的折扣，$\frac\hbar\tau$约$2\times10^{-4}\,\mathrm{eV}$，差了几百倍。$\varepsilon$越小，$\frac\hbar\tau$按平方变小，比得越悬殊。越靠近:term[费米面]{id="physics.condensed-matter.fermi-surface"}，它越像一个粒子。
 
 可是$\varepsilon^2$那条定理设了作用够弱，铜里的排斥却和动能一样大。折扣还算数吗？
 
@@ -233,7 +233,7 @@ $$
 冷下来，声子冻住，电阻掉得更快。
 
 ::anchor{id="thm-low-temperature-resistivity"}
-**定理（低温的电阻率）**　设费米面是球面，声子合德拜模型（Debye model），处在平衡。电子一次只收或放一个声子，没有翻转过程，散射的强弱只看格子伸缩了百分之几，不看整块挪了多少。${T\ll\theta_{\mathrm D}}$，这时醒着的声子，波矢都比$k_{\mathrm F}$短得多。那么格子的抖动给出的电阻率和$T^5$成正比。
+**定理（低温的电阻率）**　设:term[费米面]{id="physics.condensed-matter.fermi-surface"}是球面，声子合德拜模型（Debye model），处在平衡。电子一次只收或放一个声子，没有翻转过程，散射的强弱只看格子伸缩了百分之几，不看整块挪了多少。${T\ll\theta_{\mathrm D}}$，这时醒着的声子，波矢都比$k_{\mathrm F}$短得多。那么格子的抖动给出的电阻率和$T^5$成正比。
 
 :::proof
 **证明思路**：只数幂次，分两头数。碰撞的次数给$T^3$，每次的效力给$T^2$。
@@ -284,7 +284,7 @@ $$
 五根丝，涨的几乎一样多。热带来的那一份，不管你原来有多脏。
 
 ::anchor{id="thm-matthiessens-rule"}
-**定理（:term[马西森定则]{id="physics.condensed-matter.matthiessens-rule"}，Matthiessen's rule）**　设杂质少，不改变能带和格子的振动。电子撞杂质、撞:term[声子]{id="physics.condensed-matter.phonon"}互不相干，两种速率在费米面上又各自处处相同。那么${\frac1\tau=\frac1{\tau_{\mathrm i}}+\frac1{\tau_{\mathrm{ph}}}}$，电阻率是${\rho=\rho_0+\rho_{\mathrm{ph}}(T)}$，$\rho_0$只看杂质，和温度无关，$\rho_{\mathrm{ph}}$和杂质无关。
+**定理（:term[马西森定则]{id="physics.condensed-matter.matthiessens-rule"}，Matthiessen's rule）**　设杂质少，不改变能带和格子的振动。电子撞杂质、撞:term[声子]{id="physics.condensed-matter.phonon"}互不相干，两种速率在:term[费米面]{id="physics.condensed-matter.fermi-surface"}上又各自处处相同。那么${\frac1\tau=\frac1{\tau_{\mathrm i}}+\frac1{\tau_{\mathrm{ph}}}}$，电阻率是${\rho=\rho_0+\rho_{\mathrm{ph}}(T)}$，$\rho_0$只看杂质，和温度无关，$\rho_{\mathrm{ph}}$和杂质无关。
 
 :::proof
 **证明**：撞杂质和收放声子，走到不同的末态。照[分组求和](lesson:physics.quantum-mechanics.fermi-golden-rule#thm-golden-rule-groups)，速率相加。${\rho=\frac m{ne^2}\cdot\frac1\tau}$，所以电阻率也相加。

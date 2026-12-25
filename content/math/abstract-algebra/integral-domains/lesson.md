@@ -38,7 +38,7 @@ status: reviewed
 
 读法：积是$0$，就必有一个因子是$0$。中学解方程，把左边分解成两个因式，再分别令它们等于$0$，靠的就是这句话。
 
-为什么这样定义：解方程、约分、造分数，都离不开它。$\Z$是整环，实系数多项式环$\R[x]$也是，理由见[环的定义](lesson:math.abstract-algebra.rings)例 1。名字里的「整」来自整数。
+为什么这样定义：解方程、约分、造分数，都离不开它。$\Z$是整环，实系数:term[多项式环]{id="math.abstract-algebra.polynomial-ring"}（polynomial ring）$\R[x]$也是，理由见[环的定义](lesson:math.abstract-algebra.rings)例 1。名字里的「整」来自整数。
 
 边界情况：
 
