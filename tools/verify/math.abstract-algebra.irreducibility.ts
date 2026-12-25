@@ -4,10 +4,13 @@
 //
 // p1 各位数字当系数，三次多项式在 Q 上可约恰好等于有有理根：分子、分母都逐个试到 60；
 //    另一种算法把它乘成整系数的 (ax + b)(cx² + dx + e)，在根的界里直接找。
-// p2 右边取 1 到 100，逐个试分母到 200 的分数；另由「代整数进去，值落在 1 到 100」数一遍。
+// p2 五种形状各取一批有理数当样本。第一种算法写出每个数满足的低次方程：有 1 次、2 次的就排除得掉；
+//    立方根的三次方程只要有一个不可约，就排除不掉。第二种算法在系数不超过 6 的整系数三次式里逐个代数值，
+//    看有没有不可约的以它为根。
 // p3 x^4 + c 在 Z[x] 里拆成首一的一次乘三次、二次乘二次，系数逐个找，从 5 往上数出前两个 c；
 //    另和「c = 4k^4」比到 2000。
-// p4 用多项式长除法由 x^n − 1 逐个除出 Φ_n，n 到 105；另把 (1 − x^n) 的乘积展开成幂级数截到 x^7。
+// p4 用多项式长除法由 x^n − 1 逐个除出 Φ_n，n 到 105，从低次往上找头一个绝对值大于 1 的系数；
+//    另把 (1 − x^n) 的乘积展开成幂级数截到 x^14，再找一遍。
 //
 // 另外核讲解、图、例题（checkLesson）和各题解答、难题、思考题（checkOtherNumbers）里的数，不对时直接抛错。
 // 系数从低次到高次存成数组，都是安全整数。
@@ -63,6 +66,44 @@ function splitsCubic(f: Poly, bound = 40): boolean {
     }
   }
   return false;
+}
+
+// ---------------------------------------------------------------------------
+// p2
+// ---------------------------------------------------------------------------
+
+type Shape = { value: (r: number, s: number) => number; equation: (r: number, s: number) => Poly };
+/** 选项的次序：立方根、有理数加立方根、平方根、有理数加平方根、有理数。r、s 在样本里取整数。 */
+const shapes: Shape[] = [
+  { value: (r) => Math.cbrt(r), equation: (r) => [-r, 0, 0, 1] },
+  { value: (r, s) => r + Math.cbrt(s), equation: (r, s) => [-(r ** 3) - s, 3 * r * r, -3 * r, 1] },
+  { value: (r) => Math.sqrt(r), equation: (r) => [-r, 0, 1] },
+  { value: (r, s) => r + Math.sqrt(s), equation: (r, s) => [r * r - s, -2 * r, 1] },
+  { value: (r) => r, equation: (r) => [-r, 1] },
+];
+const samples: [number, number][] = [0, 1, 2, 3].flatMap((r) => [0, 1, 2, 3, 4].map((s): [number, number] => [r, s]));
+
+/** 形状里有没有一个数，是某个不可约三次式的根：看它自己的方程。 */
+function escapesByEquation(shape: Shape): boolean {
+  return samples.some(([r, s]) => {
+    const f = shape.equation(r, s);
+    check(Math.abs(evaluate(f, shape.value(r, s))) < 1e-9, 'p2：方程写错了');
+    return f.length === 4 && !hasRationalRoot(f);
+  });
+}
+/** 同一件事，在系数的绝对值不超过 6 的整系数三次式里直接找。 */
+function escapesBySearch(shape: Shape): boolean {
+  return samples.some(([r, s]) => {
+    const x = shape.value(r, s);
+    for (let a = 1; a <= 6; a++)
+      for (let b = -6; b <= 6; b++)
+        for (let c = -6; c <= 6; c++) {
+          const d = -Math.round(((a * x + b) * x + c) * x);
+          const f: Poly = [d, c, b, a];
+          if (Math.abs(evaluate(f, x)) < 1e-9 && !hasRationalRoot(f, 60)) return true;
+        }
+    return false;
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -180,6 +221,10 @@ function checkLesson(): void {
   check(same(mul([1, 0, 1], [4, 1, -2]), [4, 1, 2, 1, -2]), '逆元：先乘开');
   // −2α⁴ + α³ + 2α² + α + 4，用 α³ = α + 1、α⁴ = α² + α 化简
   check(same(add(add([4, 1, 2], [1, 1]), [0, 1, 1], -2), [5]), '逆元：化简');
+  // 两个分数系数的一次式：(10x/3 − 5/2)(12x/5 + 18/5)，两边乘 30 再比
+  check(same(mul([-15, 20], [18, 12]), mul([30], [-9, 6, 8])), '本原多项式：积');
+  check(same(mul([5], [-3, 4]), [-15, 20]) && same(mul([6], [3, 2]), [18, 12]), '本原多项式：提常数');
+  check(same(mul(mul(mul([1, 1], [1, 1]), [1, 1]), [1, 1]).map((a, i) => (i === 0 ? a + 1 : a)), [2, 4, 6, 4, 1]), 'x 换成 x + 1');
   // 例 1：平方以后约去 x，换元，除法
   const left = mul([100, -10, 1], [100, -10, 1]);
   check(same(add(left, [10000, 0, 100], -1), [0, -2000, 200, -20, 1]), '例 1（1）');
@@ -222,12 +267,38 @@ function checkOtherNumbers(): void {
   const digits: number[] = [];
   for (let k = 0, n = lo; k <= 8; k++, n = (n % S) * 60n) digits.push(Number(n / S));
   check(digits.slice(0, 8).join() === '1,22,7,42,33,4,38,30', 'p2：六十进制');
-  // p5：Z_p 上总可约；整数里判据和直接找因子一致
-  for (const p of primesTo(13)) for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) check(shape([b * b, 0, a, 0, 1], p) !== '4', 'p5（2）');
-  for (let a = -12; a <= 12; a++)
-    for (let b = 0; b <= 12; b++)
-      check(splitsQuartic([b * b, 0, a, 0, 1]) === [2 * b - a, -2 * b - a, a * a - 4 * b * b].some(isSquare), `p5（1）：${a}, ${b}`);
-  check(!splitsQuartic([4, 0, 1, 0, 1]), 'p5（3）');
+  // p2：右边换成 1 到 100，有有理解的
+  const cubic = (c: number): Poly => [-c, 10, 2, 1];
+  check(!hasRationalRoot(cubic(20)) && !splitsCubic(cubic(20)), 'p2：原方程的三次式不可约');
+  const solvable: number[] = [];
+  for (let c = 1; c <= 100; c++) {
+    // 左边严格递增，x = 5 时已经超过 100
+    let found = false;
+    for (let s = 1; s <= 200; s++) for (let r = 1; r <= 5 * s; r++) if (scaledValue(cubic(c), r, s) === 0) found = true;
+    if (found) solvable.push(c);
+  }
+  check(solvable.join() === '13,36,75', 'p2：有有理解的右边');
+  // p1：三位合数里多项式不可约的
+  let composites = 0;
+  let whole = 0;
+  for (let n = 100; n < 1000; n++) {
+    if (Array.from({ length: 30 }, (_, d) => d + 2).every((d) => n % d !== 0)) continue;
+    composites++;
+    if (!hasRationalRoot(digitsPoly(n), 9)) whole++;
+  }
+  check(composites === 757 && whole === 610, `p1：${whole} / ${composites}`);
+  // p5（1）：三种写法各用得上哪几种
+  const squares = (p: number): Set<number> => new Set(Array.from({ length: p }, (_, t) => (t * t) % p));
+  const usable = (p: number): string => [2, -2, -1].filter((c) => squares(p).has(mod(c, p))).join();
+  check([3, 5, 7, 11, 13, 17].map(usable).join(' ') === '-2 -1 2 -2 -1 2,-2,-1', 'p5（1）');
+  // p5（2）（3）：x⁴ + 2ax² + b² 在 Z_p 上总可约，三个数里总有平方数；整数里判据和直接找因子一致
+  const three = (a: number, b: number): number[] => [2 * (b - a), -2 * (a + b), a * a - b * b];
+  for (const p of primesTo(31)) if (p > 2) for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) check(three(a, b).some((c) => squares(p).has(mod(c, p))), `p5：模 ${p}`);
+  for (const p of primesTo(13)) for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) check(shape([b * b, 0, 2 * a, 0, 1], p) !== '4', 'p5：模 p 出现整条');
+  for (let a = -30; a <= 30; a++)
+    for (let b = -15; b <= 15; b++)
+      if (b !== 0) check(splitsQuartic([b * b, 0, 2 * a, 0, 1]) === three(a, b).some(isSquare), `p5（3）：${a}, ${b}`);
+  check(three(-5, 1).join() === '12,8,24' && !splitsQuartic([1, 0, -10, 0, 1]), 'p5（4）');
   // p6：三位到五位的素数，多项式没有有理根；四位以内就是不可约
   for (let n = 101; n < 100000; n += 2) {
     if (n % 3 === 0 || n % 5 === 0 || n % 7 === 0) continue;
@@ -244,17 +315,18 @@ function checkOtherNumbers(): void {
   for (const p of primesTo(50)) for (let a = 0; a < p; a++) check(!(mod(3 * a, p) === 0 && mod(3 * a * a + 1, p) === 0), 'p7（4）');
   // p8
   const f: Poly = [1, 0, 0, 0, 1, 1];
-  check([0, 1, -1].map((m) => evaluate(f, m)).join() === '1,3,1', 'p8（2）：值');
-  const candidates: string[] = [];
-  for (const g1 of [1, -1, 3, -3])
-    for (const g2 of [1, -1]) {
-      const g = trim([1, (g1 - g2) / 2, (g1 + g2) / 2 - 1]);
-      if (g.length > 1 && Math.abs(g[g.length - 1] as number) === 1) candidates.push(g.join());
-    }
-  check(candidates.sort().join(' ') === ['1,1,-1', '1,-1,-1', '1,1,1'].sort().join(' '), 'p8（2）：三个候选');
-  check(same(mul([1, 1, 1], [1, -1, 0, 1]), f), 'p8（2）：分解');
-  check(same(add(f, mul([-1, -1, 1], [5, 3, 2, 1]), -1), [6, 8]), 'p8（2）：余式 8x + 6');
-  check(same(add(f, mul([-1, 1, 1], [-1, 1, 0, 1]), -1), [0, 2]), 'p8（2）：余式 2x');
+  const at = [-2, -1, 0, 1, 2];
+  check(at.map((m) => evaluate(f, m)).join() === '-15,1,1,3,49', 'p8（1）：f 的值');
+  check(at.map((m) => evaluate([1, 1, 1], m)).join() === '3,1,1,3,7', 'p8（1）：g 的值');
+  check(at.map((m) => evaluate([1, -1, 0, 1], m)).join() === '-5,1,1,1,7', 'p8（1）：h 的值');
+  check(same(mul([1, 1, 1], [1, -1, 0, 1]), f), 'p8（1）：分解');
+  // 首一的五次式由五个值定下：两个相减次数低于 5，又有五个根。系数在 −2 到 2 里再找一遍，只有这一个
+  let fits = 0;
+  for (let n = 0; n < 5 ** 5; n++) {
+    const g = [...Array.from({ length: 5 }, (_, k) => (Math.floor(n / 5 ** k) % 5) - 2), 1];
+    if (at.every((m) => evaluate(g, m) === evaluate(f, m))) fits++;
+  }
+  check(fits === 1 && 8 ** 11 === 8589934592, 'p8（1）（2）');
   for (let m = -200; m <= 200; m++) check((m * m + m + 2) % 2 === 0, 'p8（4）');
 }
 
@@ -262,9 +334,9 @@ export const verification: Verification = {
   lesson: 'math.abstract-algebra.irreducibility',
   notes: {
     p1: '分数根试到分子、分母 60，另直接找整系数的一次乘二次，两种算法一致',
-    p2: '分母试到 200 没有不是整数的根；代整数进去再数一遍，个数一样',
+    p2: '每种形状取 20 组整数样本；由它自己的方程判，和在系数不超过 6 的三次式里直接找，结论一致',
     p3: 'c 从 5 起逐个找因式；到 2000 为止和 4k^4 一致',
-    p4: '长除法逐个除出前 105 个；另用幂级数截到 x^7',
+    p4: '长除法逐个除出前 105 个；另用幂级数截到 x^14，头一个出格的系数一样',
   },
   compute() {
     checkLesson();
@@ -278,15 +350,11 @@ export const verification: Verification = {
       return split ? [] : [k + 1];
     });
 
-    let equations = 0;
-    for (let c = 1; c <= 100; c++) {
-      let found = false;
-      // 左边严格递增，x = 5 时已经超过 100
-      for (let s = 1; s <= 200; s++) for (let r = 1; r <= 5 * s; r++) if (scaledValue([-c, 10, 2, 1], r, s) === 0) found = true;
-      if (found) equations++;
-    }
-    const values = Array.from({ length: 201 }, (_, k) => evaluate([0, 10, 2, 1], k - 100)).filter((v) => v >= 1 && v <= 100);
-    check(new Set(values).size === equations, 'p2：两种算法不一致');
+    const p2 = shapes.flatMap((shape, k) => {
+      const escapes = escapesByEquation(shape);
+      check(escapes === escapesBySearch(shape), `p2：第 ${k + 1} 种形状两种算法不一致`);
+      return escapes ? [] : [k + 1];
+    });
 
     const bad: number[] = [];
     for (let c = 1; c <= 2000; c++) if (splitsQuartic([c, 0, 0, 0, 1])) bad.push(c);
@@ -294,19 +362,24 @@ export const verification: Verification = {
     const next = bad.filter((c) => c > 4).slice(0, 2);
 
     for (let n = 1; n <= 104; n++) check(cyclotomic(n).every((a) => Math.abs(a) <= 1), `p4：前 104 个里 n = ${n}`);
-    const p4 = cyclotomic(105)[7] as number;
-    // Φ_105 = ∏ (1 − x^d)^{μ(105/d)}，只留到 x^7
-    let series: Poly = [1, 0, 0, 0, 0, 0, 0, 0];
-    const cut = (f: Poly): Poly => f.slice(0, 8);
+    const firstOdd = (f: Poly): [number, number] => {
+      const k = f.findIndex((c) => Math.abs(c) > 1);
+      return [k, f[k] as number];
+    };
+    const p4 = firstOdd(cyclotomic(105));
+    // Φ_105 = ∏ (1 − x^d)^{μ(105/d)}，只留到 x^14
+    let series: Poly = [1, ...new Array<number>(14).fill(0)];
+    const cut = (f: Poly): Poly => f.slice(0, 15);
     for (const d of [3, 5, 7, 105]) series = cut(mul(series, [1, ...new Array<number>(d - 1).fill(0), -1]));
-    for (const d of [1, 15, 21, 35]) series = cut(mul(series, Array.from({ length: 8 }, (_, k) => (k % d === 0 ? 1 : 0))));
-    check(series[7] === p4, 'p4：两种算法不一致');
+    for (const d of [1, 15, 21, 35]) series = cut(mul(series, Array.from({ length: 15 }, (_, k) => (k % d === 0 ? 1 : 0))));
+    check(firstOdd(series).join() === p4.join(), 'p4：两种算法不一致');
+    check(p4.length === 2 && cyclotomic(105).slice(0, 8).join() === '1,1,1,0,0,-1,-1,-2', 'p4：低次系数');
 
     return {
       p1: { type: 'choice', value: p1 },
-      p2: { type: 'number', value: equations },
+      p2: { type: 'choice', value: p2 },
       p3: { type: 'tuple', value: next },
-      p4: { type: 'number', value: p4 },
+      p4: { type: 'tuple', value: p4 },
     };
   },
 };
