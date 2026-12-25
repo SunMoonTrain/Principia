@@ -58,10 +58,10 @@ const repeat = (pattern: number[], times: number): number[] => Array.from({ leng
 export const verification: Verification = {
   lesson: 'physics.condensed-matter.phonons',
   notes: {
-    p1: '基态波函数乘上 e^{ipx/ħ}，在格点上和原来的波函数叠一次，平方就是没有升级的机会；再把升到第 1、2、3 级的机会逐个积分加起来，一致。1.33%，13.5 千次。常见的错：能量用 ħω/2 得 2.65%，用 p²/m 得 2.65%，第二问忘了 ln 2 得 9.39，都判错。第一问不取指数得 1.34，也判错。',
-    p2: 'A：金刚石的四根键列出受力，三条光学支在原胞中心都不为 0。B：20 个原子的环，温度加倍，声子的平均数变大。C：两种原子的环整个对角化，轻的换得更轻，能隙的下沿不动。D：绝对零度声子数是 0，⟨u²⟩ 不是 0。E：晶体能给的波矢是 G 加减 K，比 |K| 大的多得是。所以 C、D。',
+    p1: '基态波函数乘上 e^{ipx/ħ}，在格点上和原来的波函数叠一次，平方就是没有升级的机会。升了级的那些次平均收多少：把升到第 n 级的机会乘 n 份逐个加起来，除以升级的机会；另用格点上的动能算出平均多收的能量，再除以升级的机会，一致。75.1 倍，13.5 千次。常见的错：当成每次正好一份得 74.6，忘了倒数得 0.0134，一份用 ħω/2 得 37.8，第二问忘了 ln 2 得 9.39，都判错。',
+    p2: 'A：金刚石的四根键列出受力，三条光学支在原胞中心都不为 0。B：20 个原子的环，温度在各频率之上很多，再加倍，声子的总数加倍，平均每个声子的能量不变。C：两种原子的环整个对角化，轻的换得更轻，能隙的下沿不动。D：一种原子的环整个对角化，再把德拜模型的频率逐个加：换重的以后，绝对零度抖动变小，高温时不变。E：取一个倒格矢，解出两粒射来的波矢，一粒丢一份、一粒得一份，波矢的改变相同。所以 C、D、E。',
     p3: '拉一拉链子得弹性模量，除以密度得声速，由题面的声速反求弹簧；再把 24 个离子的环整个对角化，取最高的频率。65.5 μm。常见的错：原子间距当成原胞的边长得 131 或 32.8，约化质量写成平均质量得 65.6（钾和氯差不多重，差千分之二，分不开，但差别在题面的位数以下），角频率当频率得 10.4。',
-    p4: '德拜模型的各种频率逐个加：铅每种振动分 kT，氦每种振动取零点能。0.097、0.28。铅不用高温近似、把余切双曲函数照实加，仍是 0.097。常见的错：只算一个方向得 0.056、0.16，铅忘了平方根得 0.0094，都判错。',
+    p4: '德拜模型的各种频率逐个加：氦每种振动取零点能，得 0.279。铅每种振动分 kT，用二分法找抖动占同样一份的温度，得 4.99 千开。另把余切双曲函数照实加，温度只差万分之几。常见的错：只算一个方向得 0.161（第二问不受影响），两种间距当成一样得 5.49 千开，忘了平方（和 T 成正比）得 1.73 千开，都判错。',
   },
   compute() {
     // ---------- p1 ----------
@@ -91,7 +91,29 @@ export const verification: Verification = {
       return re * re + im * im;
     };
     const jumped = 1 - chance(7e5, 0);
-    agree([1, 2, 3, 4].reduce((s, n) => s + chance(7e5, n), 0), jumped, 'p1：升到各级的机会加起来', 1e-7);
+    const upper = [1, 2, 3, 4].map((n) => chance(7e5, n));
+    agree(upper.reduce((s, c) => s + c, 0), jumped, 'p1：升到各级的机会加起来', 1e-7);
+    // 反冲能量由光子的动量算；升到第 n 级收 n 份
+    const recoil = (p * p) / (2 * ion);
+    const perJump = upper.reduce((s, c, i) => s + c * (i + 1) * h * 7e5, 0) / jumped / recoil;
+    // 第二条路：波函数乘上 e^{ipx/ħ} 以后的动能减去原来的动能，在格点上求导
+    const gain = (() => {
+      const len = Math.sqrt(hbar / (ion * 2 * Math.PI * 7e5));
+      const kick = (p * len) / hbar;
+      const step = 0.005;
+      const g = (y: number) => Math.PI ** -0.25 * Math.exp((-y * y) / 2);
+      let before = 0;
+      let after = 0;
+      for (let y = -10; y < 10; y += step) {
+        const [a, b] = [g(y), g(y + step)];
+        const [ca, cb] = [Math.cos(kick * y), Math.cos(kick * (y + step))];
+        const [sa, sb] = [Math.sin(kick * y), Math.sin(kick * (y + step))];
+        before += (b - a) ** 2 / step;
+        after += ((b * cb - a * ca) ** 2 + (b * sb - a * sa) ** 2) / step;
+      }
+      return ((after - before) / 2) * h * 7e5;
+    })();
+    agree(gain / jumped / recoil, perJump, 'p1：升级的那些次平均收多少，两条路', 1e-4);
     const half = bisectN((f) => chance(f, 0) - 0.5, 3e3, 7e5) / 1000;
 
     // ---------- p2 ----------
@@ -102,10 +124,12 @@ export const verification: Verification = {
     const diamond = eigenvalues(cell);
     const noOptical = diamond.filter((w2) => w2 > 1e-9).length === 0;
     check(diamond.filter((w2) => Math.abs(w2) < 1e-9).length === 3, 'p2 A：三条声学支从 0 开始');
-    // B：k_B T 用 ħ√(C/M) 作单位
+    // B：k_B T 用 ħ√(C/M) 作单位，频率最高是 2
     const modes = ring(repeat([1], 20), repeat([1], 20)).filter((w2) => w2 > 1e-9).map(Math.sqrt);
-    const count = (t: number) => modes.reduce((s, w) => s + (t === 0 ? 0 : 1 / Math.expm1(w / t)), 0);
-    const fixedCount = Math.abs(count(1) - count(2)) < 1e-6;
+    const count = (t: number) => modes.reduce((s, w) => s + 1 / Math.expm1(w / t), 0);
+    const heat = (t: number) => modes.reduce((s, w) => s + w / Math.expm1(w / t), 0);
+    agree(count(400) / count(200), 2, 'p2 B：声子的总数加倍', 1e-2);
+    const eachDoubles = Math.abs(heat(400) / count(400) / (heat(200) / count(200)) - 2) < 0.1;
     // C：12 个原胞，声学支占最低的 12 个，最高的那个就在边界上
     const edge = (light: number) => {
       const w2 = ring(repeat([light, 2], 12), repeat([1], 24));
@@ -113,13 +137,28 @@ export const verification: Verification = {
       return w2[11];
     };
     const edgeStays = Math.abs(edge(1) - edge(0.9)) < 1e-9 && Math.abs(edge(1) - edge(0.3)) < 1e-9;
-    // D：每种振动在绝对零度仍有 ħ/(2Mω) 的抖动
-    const zeroPoint = modes.reduce((s, w) => s + 1 / (2 * w * modes.length), 0);
-    const dimAtZero = count(0) === 0 && Math.exp(-zeroPoint) < 1;
-    // E：间距取 1 的一维晶体，波矢的改变是 2πn ± K
-    const K = 0.7;
-    const atMostK = [-2, -1, 0, 1, 2].every((n) => Math.abs(2 * Math.PI * n - K) <= K + 1e-12);
-    const p2 = chosen([noOptical, fixedCount, edgeStays, dimAtZero, atMostK]);
+    // D：换成 1.5 倍重的原子，弹簧不变。每种振动的 ⟨x²⟩ = (ħ/2Mω)coth(ħω/2kT)，ħ、弹簧取 1
+    const wobble = (mass: number, t: number) =>
+      ring(repeat([mass], 40), repeat([1], 40)).filter((w2) => w2 > 1e-9).reduce((s, w2) => {
+        const w = Math.sqrt(w2);
+        return s + (1 / (2 * mass * w)) * (t === 0 ? 1 : 1 / Math.tanh(w / (2 * t))) / 40;
+      }, 0);
+    // 再按德拜模型查一遍：频率的上限和 1/√M 成正比
+    const debyeWobble = (mass: number, t: number) => {
+      const top = 1 / Math.sqrt(mass);
+      return integrate((x) => (3 * x * x) * (1 / (2 * mass * x * top)) * (t === 0 ? 1 : 1 / Math.tanh((x * top) / (2 * t))), 1e-6, 1, 40, 16);
+    };
+    const isotope = [wobble, debyeWobble].every((f) => f(1.5, 0) < 0.95 * f(1, 0) && Math.abs(f(1.5, 100) / f(1, 100) - 1) < 1e-3);
+    // E：平面里，倒格矢 G=(2π,0)，K=(0.7,0.4)，一份能量 5（ħ²/2m 取 1）。改变都取 G−K，解射来的波矢
+    const q = [2 * Math.PI - 0.7, -0.4];
+    const incoming = (loss: number) => { // k₀² − |k₀+q|² = loss，k₀ 沿 q 的分量定，另加一点垂直的
+      const q2 = q[0] ** 2 + q[1] ** 2;
+      const s = -(loss + q2) / (2 * q2);
+      return [s * q[0] - 0.3 * q[1], s * q[1] + 0.3 * q[0]];
+    };
+    const lossOf = (k0: number[]) => k0[0] ** 2 + k0[1] ** 2 - (k0[0] + q[0]) ** 2 - (k0[1] + q[1]) ** 2;
+    const sameChange = Math.abs(lossOf(incoming(5)) - 5) < 1e-9 && Math.abs(lossOf(incoming(-5)) + 5) < 1e-9;
+    const p2 = chosen([noOptical, eachDoubles, edgeStays, isotope, sameChange]);
 
     // ---------- p3 ----------
     const u = 1.66054e-27; // 只用到两种质量之比和弹簧，答案和它无关
@@ -149,17 +188,18 @@ export const verification: Verification = {
       const sum = integrate((x) => 3 * x * x * (energy(x * wD) / (mass * dalton * (x * wD) ** 2)) * 1e22, 1e-9, 1, 40, 16);
       return Math.sqrt((3 * sum) / 1e22);
     };
-    const T = 600.6;
-    const lead = shake(207.2, 105, () => kB * T) / 0.35e-9;
-    const leadExact = shake(207.2, 105, (w) => (hb * w) / 2 / Math.tanh((hb * w) / (2 * kB * T))) / 0.35e-9;
-    agree(leadExact, lead, 'p4：铅在熔点，高温的式子够准', 2e-3);
     const helium = shake(4.003, 26, (w) => (hb * w) / 2) / 0.367e-9;
+    const lead = (T: number) => shake(207.2, 105, () => kB * T) / 0.35e-9;
+    const leadExact = (T: number) => shake(207.2, 105, (w) => (hb * w) / 2 / Math.tanh((hb * w) / (2 * kB * T))) / 0.35e-9;
+    const asWild = bisectN((T) => lead(T) - helium, 300, 20000);
+    agree(bisectN((T) => leadExact(T) - helium, 300, 20000), asWild, 'p4：这么热，高温的式子够准', 1e-3);
+    check(lead(2022) < helium, 'p4：沸点上的铅抖得也不如氦');
 
     return {
-      p1: { type: 'tuple', value: [100 * jumped, half] },
+      p1: { type: 'tuple', value: [perJump, half] },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'number', value: p3 },
-      p4: { type: 'tuple', value: [lead, helium] },
+      p4: { type: 'tuple', value: [helium, asWild / 1000] },
     };
   },
 };
