@@ -9,7 +9,8 @@
 // p1 五个域各写出一个生成元的全部共轭，乘成整系数多项式，再照上面判。
 // p2 在 Z₅[u] 里准确展开 (x − u)⁵(x + u)⁵，u¹⁰ = t；再逐个试 x = cu，数不同的根。
 // p3 数一个域里装得下几个根（每个域装的一样多），6 除以它；下界在 Q[t]/(t⁶ ∓ 3) 里准确验，上界用素数。
-// p4 拆不拆得开：直接找 p + q = n、4pq = 5 的有理数；伽罗瓦与否照上面判。
+// p4（1）对角线的域装得下极小多项式的几个根，用素数数；（2）直接找 p + q = n/2、4pq = 5/4 的正有理数；（3）照上面判。
+//    三问都在 checkOtherNumbers 里另用 n² − 5 是平方数、5 乘平方数各核一遍。
 //
 // 另外核讲解、例题（checkLesson）和各题解答、难题、思考题（checkOtherNumbers）里的数，不对时直接抛错。
 
@@ -156,17 +157,19 @@ function differentFields(): number[] {
 
 function twoLayerRoots(): number[] {
   const s5 = Math.sqrt(5);
+  // √((n + √5)/2) 的两倍，是首一整系数四次多项式的根，生成的域不变
+  const doubled = (n: number): Poly =>
+    minimalPolynomial([1, -1].flatMap((s) => [1, -1].map((e): C => [e * Math.sqrt(2 * n + 2 * s * s5), 0])), `p4：n = ${n}`);
   const splits: number[] = [];
   const galois: number[] = [];
   for (let n = 3; n <= 100; n++) {
-    // p + q = n、4pq = 5：p 是 4x² − 4nx + 5 的有理根，分子整除 5，分母整除 4
-    const rational = [1, 5].some((a) => [1, 2, 4].some((b) => 4 * a * a - 4 * n * a * b + 5 * b * b === 0));
+    // p + q = n/2、4pq = 5/4：p 是 16x² − 8nx + 5 的有理根，分子整除 5，分母整除 16
+    const rational = [1, 5].some((a) => [1, 2, 4, 8, 16].some((b) => 16 * a * a - 8 * n * a * b + 5 * b * b === 0));
     if (rational) splits.push(n);
-    const roots = [1, -1].flatMap((s) => [1, -1].map((e): C => [e * Math.sqrt(n + s * s5), 0]));
-    if (isGalois(minimalPolynomial(roots, `p4：n = ${n}`)) && !rational) galois.push(n);
+    else if (isGalois(doubled(n))) galois.push(n);
   }
   check(splits.join() === '3' && galois.join() === '5,85', `p4：${splits.join()}；${galois.join()}`);
-  return [splits.length, galois.length];
+  return [fewestRoots(doubled(5)), splits[0] as number, Math.max(...galois)];
 }
 
 // ---------------------------------------------------------------------------
@@ -225,13 +228,21 @@ function checkOtherNumbers(): void {
   const left = cAdd(cAdd(cMul(square, theta), cScale(theta, -3)), [-6, 0]);
   check(cNear(left, cMul(cAdd(cScale(square, 3), cScale(theta, 3)), omega)), 'p1：解出 ω');
 
-  // p4 解答：n = 3 的拆法；5k² − 1 是平方数只有 k = 1、17；正五边形的对角线
-  check(near(Math.sqrt(3 + Math.sqrt(5)), Math.sqrt(5 / 2) + Math.sqrt(1 / 2)), 'p4：n = 3');
+  // p4 解答：正五边形的边、对角线；边由对角线算出；n = 3 的拆法和黄金比；n² − 5 是平方数、5 乘平方数的 n；5k² − 1 是平方数的 k
+  const diagonal = Math.sqrt((5 + Math.sqrt(5)) / 2);
+  const side = Math.sqrt((5 - Math.sqrt(5)) / 2);
+  const golden = (1 + Math.sqrt(5)) / 2;
+  check(near(2 * Math.sin((2 * Math.PI) / 5), diagonal) && near(2 * Math.sin(Math.PI / 5), side), 'p4：正五边形的对角线和边');
+  check(near(diagonal ** 4 - 5 * diagonal ** 2 + 5, 0) && near(side, (2 * diagonal ** 2 - 5) / diagonal), 'p4：边由对角线算出');
+  check(near(Math.sqrt((3 + Math.sqrt(5)) / 2), golden) && near(Math.sqrt(5 / 4) + Math.sqrt(1 / 4), golden), 'p4：n = 3');
+  check(near(diagonal / side, golden), 'p4：对角线和边的比');
+  const range = Array.from({ length: 98 }, (_, i) => i + 3);
+  check(range.filter((n) => Number.isInteger(Math.sqrt(n * n - 5))).join() === '3', 'p4：平方数');
+  check(range.filter((n) => Number.isInteger(Math.sqrt((n * n - 5) / 5))).join() === '5,85', 'p4：5 乘平方数');
   const ks = Array.from({ length: 20 }, (_, i) => i + 1).filter((k) => Number.isInteger(Math.sqrt(5 * k * k - 1)));
   check(ks.join() === '1,17' && 5 * 17 * 17 - 1 === 38 ** 2, 'p4：k');
-  check(near(2 * Math.sin((2 * Math.PI) / 5), Math.sqrt((5 + Math.sqrt(5)) / 2)), 'p4：正五边形的对角线');
 
-  // p5（5）：正方形四个角编成 0 到 3，r 是加 1，s 是变号
+  // p5（4）：正方形四个角编成 0 到 3，r 是加 1，s 是变号
   const r = (x: number): number => mod(x + 1, 4);
   const rInverse = (x: number): number => mod(x - 1, 4);
   const s = (x: number): number => mod(-x, 4);
@@ -298,7 +309,7 @@ export const verification: Verification = {
     p1: '写出生成元的全部共轭，乘成整系数多项式；数模每个素数的根，有根必全是根才算。',
     p2: '在 Z₅ 上准确展开 (x − u)⁵(x + u)⁵，再数不同的根。',
     p3: '数一个域装得下几个根：下界在 Q[t]/(t⁶ ∓ 3) 里准确验，上界用素数。',
-    p4: '98 个 n 逐个找有理数的拆法，再用素数判伽罗瓦与否。',
+    p4: '用素数数对角线的域装几个根；98 个 n 逐个找有理数的拆法，再用素数判伽罗瓦与否。',
   },
   compute() {
     checkLesson();

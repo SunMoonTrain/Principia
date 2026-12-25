@@ -5,10 +5,10 @@ title: |
 goal: |
   会判断扩张是否正规、是否可分，并证明伽罗瓦扩张的伽罗瓦群的阶等于扩张的次数。
 prerequisites: [math.abstract-algebra.galois-groups]
-minutes: 92
+minutes: 98
 summary: |
   有限扩张正规又可分，自同构的个数才正好等于次数。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -40,15 +40,15 @@ $\Q(\sqrt[3]2)$在$\Q$上是 3 次的，自同构却只有一个，就是什么�
 
 盯住$\Q(\sqrt[3]2)$。自同构要把这个域搬回它自己。把要求放宽一点，只要求搬进$\C$：保持加法和乘法，有理数不动，落在哪里不管。
 
-[分裂域](lesson:math.abstract-algebra.splitting-fields#thm-extend-one-root)那一节数过，这样的搬法恰有三种，因为${x^3-2}$在$\C$里有三个不同的根。一种一种地看，这个域落到了哪里：
+[分裂域](lesson:math.abstract-algebra.splitting-fields#thm-extend-one-root)那一节数过，这样的搬法恰有三种，因为${x^3-2}$在$\C$里有三个不同的根。一种一种地看，$\sqrt[3]2$和它的平方$\sqrt[3]4$各搬到了哪里：
 
-| $\sqrt[3]2$送到 | 整个域落在 |
-| --- | --- |
-| $\sqrt[3]2$ | $\Q(\sqrt[3]2)$ |
-| $\sqrt[3]2\,\omega$ | $\Q(\sqrt[3]2\,\omega)$ |
-| $\sqrt[3]2\,\omega^2$ | $\Q(\sqrt[3]2\,\omega^2)$ |
+| 搬法 | $\sqrt[3]2$送到 | $\sqrt[3]4$送到 |
+| --- | --- | --- |
+| 第一种 | $\sqrt[3]2$ | $\sqrt[3]4$ |
+| 第二种 | $\sqrt[3]2\,\omega$ | $\sqrt[3]4\,\omega^2$ |
+| 第三种 | $\sqrt[3]2\,\omega^2$ | $\sqrt[3]4\,\omega$ |
 
-只有第一种落回原地。后两种落到了别的域上，那里面有不是实数的数。少掉的两个没有消失，它们走到外面去了。
+只有第一种落回原地。$\Q(\sqrt[3]2)$里全是实数，后两种却把$\sqrt[3]2$搬成了不是实数的数。少掉的两个没有消失，它们走到外面去了。
 
 再看$\Q(\sqrt2,\sqrt3)$。$\sqrt2$、$\sqrt3$怎样变号，都还在这个域里面，想走也走不出去。所以一个不少。
 
@@ -95,7 +95,7 @@ $\Q(\sqrt[3]2)$里，${x^3-2}$来了一个根，另外两个没有来。$\Q(\sqr
 先给「要来就全来」起个名字。
 
 ::anchor{id="def-algebraic-extension"}
-设$E/F$是:term[域扩张]{id="math.abstract-algebra.field-extension"}。若$E$的每个元素在$F$上都是代数的，就说$E/F$是代数扩张（algebraic extension）。
+设$E/F$是:term[域扩张]{id="math.abstract-algebra.field-extension"}。若$E$的每个元素在$F$上都是:term[代数的]{id="math.abstract-algebra.algebraic-element"}（algebraic），就说$E/F$是代数扩张（algebraic extension）。
 
 [有限扩张都是代数扩张](lesson:math.abstract-algebra.field-extensions#thm-finite-algebraic)。反过来不对，全体:term[代数数]{id="math.abstract-algebra.algebraic-number"}（algebraic number）在$\Q$上就不是有限的。
 
@@ -126,7 +126,9 @@ $\Q(\sqrt[3]2)$里，${x^3-2}$来了一个根，另外两个没有来。$\Q(\sqr
 
 两个根属于同一个不可约多项式。由[添一个根的引理](lesson:math.abstract-algebra.splitting-fields#thm-extend-one-root)，有:term[环同构]{id="math.abstract-algebra.ring-isomorphism"}${\psi:F(\beta)\to F(\gamma)}$。它不动$F$，把$\beta$送到$\gamma$。
 
-底下换成$F(\beta)$，$f$的分裂域还是$E$。底下换成$F(\gamma)$，$f$的分裂域是$E(\gamma)$。$\psi$不动$f$的系数。由[同构延拓定理](lesson:math.abstract-algebra.splitting-fields#thm-isomorphism-extension)，$\psi$延长成环同构${\sigma:E\to E(\gamma)}$。
+底下换成$F(\beta)$，$f$的分裂域还是$E$。底下换成$F(\gamma)$，再把$f$的根添进去，得到的是$E(\gamma)$。所以$f$在$F(\gamma)$上的分裂域就是它。
+
+$\psi$不动$f$的系数。由[同构延拓定理](lesson:math.abstract-algebra.splitting-fields#thm-isomorphism-extension)，$\psi$延长成环同构${\sigma:E\to E(\gamma)}$。
 
 $\sigma$不动$F$，所以把$f$的根送到它的根。这些根全在$E$里，$E$又由它们和底下的$F$生成。所以$\sigma$的像落在$E$里。${\gamma=\sigma(\beta)}$在像里，也就在$E$里。
 :::
@@ -135,7 +137,7 @@ $\sigma$不动$F$，所以把$f$的根送到它的根。这些根全在$E$里，
 
 再说一遍证明的窍门。$\gamma$要是在外面，就有一种搬法把$\beta$搬到外面。可是$E$由$f$的根撑起来，那些根怎么搬都在里面，整个$E$也就搬不出去。
 
-用一用。$\Q(\sqrt2,\sqrt3)$是${(x^2-2)(x^2-3)}$的分裂域，所以正规。随便从里面挑一个数，例如${\sqrt2+\sqrt3}$，它是${x^4-10x^2+1}$的根。不必去解，就知道另外三个根也都在里面。
+用一用。$\Q(\sqrt2,\sqrt3)$是${(x^2-2)(x^2-3)}$的分裂域，所以正规。随便从里面挑一个数，例如${\sqrt2+\sqrt3}$，[它的极小多项式是](lesson:math.abstract-algebra.field-extensions)${x^4-10x^2+1}$。不必去解，就知道另外三个根也都在里面。
 
 「有限」在这里不能省。一个多项式只有有限个根，由它们生成的扩张总是有限的。
 
@@ -216,17 +218,19 @@ ${1\le k\le p-1}$，所以$k$在$F$里不是 0，除得过去。于是$\alpha$�
 
 读法：$\Q$、$\R$、$\C$和它们的扩张，特征都是 0，「可分」这一条自动满足。
 
-这一节后面的例子都取特征 0 的域，要操心的就只剩缺不缺根。定理仍对一般的域说。
+讲解后面的例子和两道例题，都取特征 0 的域，要操心的就只剩缺不缺根。定理仍对一般的域说。
 
 ### 两样都不缺
 
 缺根和重根都治住，个数就该满了。把搬法再数一遍，这回要数得一个不少。
 
+路还是数上限的那一条，只把每一级的「至多」换成「恰有」。新的只有两处：右边是不是也有那么多个不同的根，爬上一级以后条件还在不在。
+
 ::anchor{id="thm-extension-count"}
 **定理**　设${\varphi:F\to F'}$是:term[域]{id="math.abstract-algebra.field"}之间的:term[环同构]{id="math.abstract-algebra.ring-isomorphism"}，${f\in F[x]}$，${\deg f\ge1}$，$f$的不可约因式都可分。设$E$是$f$在$F$上的:term[分裂域]{id="math.abstract-algebra.splitting-field"}，$E'$是$\varphi f$在$F'$上的分裂域。则在$F$上等于$\varphi$的:term[环同态]{id="math.abstract-algebra.ring-homomorphism"}${E\to E'}$恰有$[E:F]$个。
 
 :::proof
-**证明**：和[上限的证明](lesson:math.abstract-algebra.galois-extensions#thm-automorphism-bound)走同一条路，对$[E:F]$归纳，命题管所有的域、$\varphi$和$f$。次数是 1 时，只有$\varphi$自己。
+**证明**：照[上限的证明](lesson:math.abstract-algebra.galois-extensions#thm-automorphism-bound)，对$[E:F]$归纳，命题管所有的域、$\varphi$和$f$。次数是 1 时，只有$\varphi$自己。
 
 设次数${n\ge2}$。取$f$的一个不在$F$里的根$\alpha$。设它的:term[极小多项式]{id="math.abstract-algebra.minimal-polynomial"}是$m$，次数是$d$。
 
@@ -249,15 +253,17 @@ $f$在$F(\alpha)$上的不可约因式，每个都整除它在$F$上的某个不
 
 开头那张表里，两列相等的有四行。看一看，它们正好都是分裂域，另外两行都不是。以后见到$\Q$上的分裂域，求出次数，也就知道了:term[伽罗瓦群]{id="math.abstract-algebra.galois-group"}（Galois group）有几个元素。
 
-反过来呢？个数等于次数，是不是就一定正规、可分？要回答它，换一个角度看群。
+反过来呢？个数等于次数，是不是就一定正规、可分？这回手里只有自同构，没有多项式，得从自同构身上找线索。
 
 ### 谁也挪不动的数
+
+自同构少，不动的数就多。所以可以反过来，看哪些数不动，就知道自同构少没少。先看两个域。
 
 $\Q(\sqrt2)$的对调把${a+b\sqrt2}$送到${a-b\sqrt2}$，两个系数是有理数。不动的，是${b=0}$的那些，恰好就是有理数。
 
 $\Q(\sqrt[3]2)$的:term[自同构]{id="math.abstract-algebra.field-automorphism"}只有$e$，什么都不动。不动的数，是整个$\Q(\sqrt[3]2)$，比$\Q$大得多。
 
-自同构少了，挪不动的数就多。这给了量「少没少」的另一把尺子。
+前一个的自同构一个不少，不动的只有有理数。后一个少了两个，不动的就多出一大片。数个数是一把尺子，看不动的数是另一把。
 
 ::anchor{id="def-fixed-field"}
 设$E/F$是:term[域扩张]{id="math.abstract-algebra.field-extension"}，$H$是$\Gal(E/F)$的:term[子群]{id="math.abstract-algebra.subgroup"}（subgroup）。$E$里满足「对每个${\sigma\in H}$都有${\sigma(a)=a}$」的全体$a$，是$E$的一个含有$F$的子域，叫作$H$的:term[固定域]{id="math.abstract-algebra.fixed-field"}（fixed field），记作$E^H$。
@@ -278,7 +284,15 @@ $$
 
 把另外两个自同构也用上，$\sqrt6$也会变号。谁也挪不动的就只剩有理数。所以${E^{\Gal(E/\Q)}=\Q}$。
 
-两把尺子量出来的是同一件事。
+不动的只有有理数，还能用来造多项式。拿$\Q(\sqrt2)$里的${1+\sqrt2}$来说，它有两个像，自己和${1-\sqrt2}$。用它们作根，乘起来：
+
+$$
+(x-1-\sqrt2)(x-1+\sqrt2)=x^2-2x-1.
+$$
+
+根号不见了。对调只把两个因式换了位置，乘积没有变。所以每个系数都挪不动，都是有理数。
+
+现在把两把尺子放在一起。它们量出来的是同一件事，也正好就是「根都来齐，个个分得开」。四步证明里，(4) 推 (2) 用的就是刚才这一手，另外三步都从前面的定理来。
 
 ::anchor{id="thm-galois-equivalent"}
 **定理**　设$E/F$是:term[有限扩张]{id="math.abstract-algebra.finite-extension"}，${G=\Gal(E/F)}$。下面四条互相等价：(1) $E$是$F[x]$里某个:term[次数]{id="math.abstract-algebra.polynomial-degree"}不小于$1$的多项式在$F$上的:term[分裂域]{id="math.abstract-algebra.splitting-field"}，它的不可约因式都可分；(2) $E/F$正规并且可分；(3) ${|G|=[E:F]}$；(4) ${E^G=F}$。
@@ -298,13 +312,13 @@ $$
 
 **(4) 推 (2)。** 任取${\alpha\in E}$。$G$只有有限个元素，$\alpha$的像也就只有有限个。去掉重复的，记作$\alpha_1,\dots,\alpha_k$，$\alpha$自己也在里面。
 
-拿它们作根，拼成一个多项式：
+照${1+\sqrt2}$的样子，拿全部的像作根，拼成一个多项式：
 
 $$
 g=(x-\alpha_1)(x-\alpha_2)\cdots(x-\alpha_k).
 $$
 
-$G$的每个元素$\tau$都把这些像送到像，又是单射，所以只是把它们重新排列。因式换了次序，乘积不变。所以$\tau$不动$g$的系数。
+$G$的每个元素$\tau$都把这些像送到像，又是单射（injective），所以只是把它们重新排列。因式换了次序，乘积不变。所以$\tau$不动$g$的系数。
 
 系数都在$E^G$里，由 (4)，都在$F$里。$g$成了$F[x]$里的多项式，又以$\alpha$为根。所以$\alpha$的:term[极小多项式]{id="math.abstract-algebra.minimal-polynomial"}整除$g$。
 
@@ -331,7 +345,7 @@ $g$是不同的一次因式之积。极小多项式是它的因式，所以在$E
 
 读法：要找一个数满足的方程，把它的像全部找来，乘起来就是。
 
-例如${1+\sqrt2}$在$\Q(\sqrt2)$里有两个像，乘起来是${(x-1-\sqrt2)(x-1+\sqrt2)=x^2-2x-1}$。
+例如刚才乘出来的${x^2-2x-1}$，就是${1+\sqrt2}$在$\Q$上的极小多项式。
 
 ### 底下换一个域
 
@@ -358,11 +372,11 @@ $f$在$K$上的不可约因式，每个都整除它在$F$上的某个不可约�
 
 ## 几何图像
 
-![三幅小图并排，粗线圈住的是域里面的东西。第一幅标着缺根：三个点 a、aω、aω² 成一个正三角形，粗线只圈住右边的 a，两支虚线箭头从 a 出发，指到圈外的 aω 和 aω²。第二幅标着补齐：同样三个点，粗线把三个都圈在里面，两支实线箭头从 a 指到 aω 和 aω²。第三幅标着重根：粗线圈里只有一个点 α，点的外面套着两层细圈，写着三个根是同一个](missing.svg)
+![三幅小图并排，粗线圈住的是域里面的东西。第一幅标着缺根：三个点 a、aω、aω² 成一个正三角形，粗线只圈住右边的 a，两支虚线箭头从 a 出发，指到圈外的 aω 和 aω²，下面写着三个去处，两个在外面。第二幅标着补齐：同样三个点，粗线把三个都圈在里面，两支实线箭头从 a 指到 aω 和 aω²，下面写着三个去处，都在里面。第三幅标着重根：粗线圈里只有一个点 α，点的外面套着两层细圈，写着三个根是同一个](missing.svg)
 
 左、中两幅里，${a=\sqrt[3]2}$，三个点是${x^3-2}$的三个根，在复平面上成正三角形。粗线圈住的，是在域里面的根。
 
-左图的域是$\Q(a)$。$a$有三个去处，两个在圈外，落回来的只有一个。中图添上$\omega$，三个去处都在圈里。
+左图的域是$\Q(a)$。$a$有三个去处，两个在圈外，落回来的只有一个。中图添上$\omega$，三个去处都在圈里。两幅里，留在原地的那个去处都没有画箭头。
 
 右图是讲解里的$F(\alpha)$，$\alpha$是${x^3-t}$的根。这幅只是示意，$\alpha$不是复数。圈里不缺根，可是三个根叠成了一个点，去处也就只有一个。
 
@@ -396,7 +410,7 @@ $$
 
 ${1-\sqrt2}$是负数，后两个根不是实数，而$\Q(\gamma)$里全是实数。缺两个根，所以不是伽罗瓦扩张。$\gamma$的去处只有$\pm\gamma$，自同构只有 2 个。
 
-**这意味着什么**：两个域都是 4 次的，都是两层根号，看着没有分别。前一个，知道了对角线，边长用四则运算就算得出来，四个根彼此牵着。后一个，两个根在实数里，两个在外面，一开始就断了联系。
+**这意味着什么**：两个域都是 4 次的，都是两层根号，看着没有分别。前一个，知道了对角线，边长用四则运算就算得出来，四个根彼此牵着。后一个，两个根是实数，两个不是。从$\gamma$和有理数出发，只用四则运算，永远走不出实数，也就够不着另外两个。
 
 ### 例 2　分母里有两个根号
 
@@ -442,6 +456,6 @@ $$
 
 ## 常见误区
 
-- 「根添齐了，:term[自同构]{id="math.abstract-algebra.field-automorphism"}的个数就等于:term[扩张的次数]{id="math.abstract-algebra.extension-degree"}。」:term[特征]{id="math.abstract-algebra.characteristic"}是 0 时对，一般不对。取$\Z_p[t]$的:term[分式域]{id="math.abstract-algebra.fraction-field"}，添齐${x^p-t}$的根，得到$p$次扩张，自同构却只有一个。
+- 「$E/F$是:term[正规扩张]{id="math.abstract-algebra.normal-extension"}，$F$上的:term[不可约多项式]{id="math.abstract-algebra.irreducible-polynomial"}就都在$E$上分裂。」漏了「在$E$里有一个根」。$\Q(\sqrt2)/\Q$正规，${x^2-5}$在$\Q(\sqrt2)$里一个根也没有，照样拆不开。一个也不来，不算缺根。
 - 「:term[伽罗瓦扩张]{id="math.abstract-algebra.galois-extension"}里夹着的中间域，在底下那个域上也是伽罗瓦扩张。」$\Q(\sqrt[3]2)$夹在$\Q(\sqrt[3]2,\omega)/\Q$中间，它在$\Q$上就不是。能保证的是上半截。
 - 「正规、可分是域自己的脾气。」它们说的是一个扩张，要看底下是谁。$\Q(\sqrt[4]2)$在$\Q$上不正规。在$\Q(\sqrt2)$上，它是${x^2-\sqrt2}$的:term[分裂域]{id="math.abstract-algebra.splitting-field"}，就正规了。
