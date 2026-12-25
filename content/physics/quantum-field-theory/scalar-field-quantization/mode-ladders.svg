@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 340" width="660" height="340" font-size="14" fill="currentColor">
+  <!-- 取 m = 1，k = 0、0.75、1.5、2.25，档距是 √(1+k²) = 1.000、1.250、1.803、2.462，44 像素一份能量，最低一级在 y = 270。 -->
+  <path d="M46 270L46 40" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <path d="M41 48L46 38L51 48" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <text x="30" y="24">能量，从最低一级算起</text>
+  <path d="M96 270L96 84M164 270L164 84" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.45"/>
+  <path d="M96 270L164 270" fill="none" stroke="currentColor" stroke-width="2.6"/>
+  <path d="M96 226L164 226" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  <path d="M96 182L164 182" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  <path d="M96 138L164 138" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  <path d="M96 94L164 94" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  <circle cx="130" cy="270" r="8" fill="currentColor"/>
+  <text x="130" y="297" text-anchor="middle"><tspan font-style="italic">k</tspan> = 0</text>
+  <text x="130" y="322" text-anchor="middle">0 个粒子</text>
+  <path d="M236 270L236 95M304 270L304 95" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.45"/>
+  <path d="M236 270L304 270" fill="none" stroke="currentColor" stroke-width="2.6"/>
+  <path d="M236 215L304 215" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  <path d="M236 160L304 160" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  <path d="M236 105L304 105" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  <circle cx="270" cy="160" r="8" fill="var(--accent, #2563eb)"/>
+  <text x="270" y="297" text-anchor="middle"><tspan font-style="italic">k</tspan> = <tspan font-style="italic">k</tspan>₁</text>
+  <text x="270" y="322" text-anchor="middle" fill="var(--accent, #2563eb)">2 个粒子</text>
+  <path d="M376 270L376 101.4M444 270L444 101.4" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.45"/>
+  <path d="M376 270L444 270" fill="none" stroke="currentColor" stroke-width="2.6"/>
+  <path d="M376 190.7L444 190.7" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  <path d="M376 111.4L444 111.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  <circle cx="410" cy="270" r="8" fill="currentColor"/>
+  <text x="410" y="297" text-anchor="middle"><tspan font-style="italic">k</tspan> = 2<tspan font-style="italic">k</tspan>₁</text>
+  <text x="410" y="322" text-anchor="middle">0 个粒子</text>
+  <path d="M516 270L516 43.3M584 270L584 43.3" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.45"/>
+  <path d="M516 270L584 270" fill="none" stroke="currentColor" stroke-width="2.6"/>
+  <path d="M516 161.7L584 161.7" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  <path d="M516 53.3L584 53.3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  <circle cx="550" cy="161.7" r="8" fill="var(--accent, #2563eb)"/>
+  <text x="550" y="297" text-anchor="middle"><tspan font-style="italic">k</tspan> = 3<tspan font-style="italic">k</tspan>₁</text>
+  <text x="550" y="322" text-anchor="middle" fill="var(--accent, #2563eb)">1 个粒子</text>
+</svg>
