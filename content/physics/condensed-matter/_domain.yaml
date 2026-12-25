@@ -45,4 +45,179 @@ macros:
     ^{\mathsf{T}}
   \sgn: |
     \operatorname{sgn}
-glossary: []
+glossary:
+  - id: physics.condensed-matter.lattice
+    zh: |
+      点阵
+    en: |
+      lattice
+    brief: |
+      三个线性无关的矢量各乘整数再相加，得到的点的全体。站在每个格点上看，四周都一样。平面里取两个矢量。
+    definedIn: physics.condensed-matter.crystal-diffraction
+    anchor: def-lattice
+  - id: physics.condensed-matter.primitive-cell
+    zh: |
+      原胞
+    en: |
+      primitive cell
+    brief: |
+      挪过全部格矢，正好不重不漏铺满空间的一块（边界不计）。一个原胞摊到一个格点，形状不唯一，体积唯一。
+    definedIn: physics.condensed-matter.crystal-diffraction
+    anchor: def-primitive-cell
+  - id: physics.condensed-matter.body-centered-cubic
+    zh: |
+      体心立方
+    en: |
+      body-centered cubic
+    abbr: |
+      bcc
+    brief: |
+      格点在立方体的顶点和正中心的点阵，一个立方体摊到 2 个格点。
+    definedIn: physics.condensed-matter.crystal-diffraction
+    anchor: def-cubic-lattices
+  - id: physics.condensed-matter.face-centered-cubic
+    zh: |
+      面心立方
+    en: |
+      face-centered cubic
+    abbr: |
+      fcc
+    brief: |
+      格点在立方体的顶点和每个面的中心的点阵，一个立方体摊到 4 个格点。
+    definedIn: physics.condensed-matter.crystal-diffraction
+    anchor: def-cubic-lattices
+  - id: physics.condensed-matter.reciprocal-lattice
+    zh: |
+      倒格子
+    en: |
+      reciprocal lattice
+    brief: |
+      和每个格矢$\vb R$的点积都是$2\pi$整数倍的矢量$\vb G$的全体，自己也是点阵。弹性衍射的强斑点只在波矢改变$\vb G$的方向。
+    definedIn: physics.condensed-matter.crystal-diffraction
+    anchor: def-reciprocal-lattice
+  - id: physics.condensed-matter.laue-condition
+    zh: |
+      劳厄条件
+    en: |
+      Laue condition
+    brief: |
+      原子不动、只散射一次、散射是弹性的大晶体，波矢的改变$\vb k-\vb k_0$等于倒格矢时，各格散射的波才同相。
+    definedIn: physics.condensed-matter.crystal-diffraction
+    anchor: thm-laue-condition
+  - id: physics.condensed-matter.lattice-planes
+    zh: |
+      晶面
+    en: |
+      lattice planes
+    brief: |
+      垂直于倒格矢$\vb G_0$、相隔$\frac{2\pi}{|\vb G_0|}$的一族平面，$\vb G_0$是同方向里最短的。全部格点都在上面，没有一层是空的。
+    definedIn: physics.condensed-matter.crystal-diffraction
+    anchor: def-lattice-planes
+  - id: physics.condensed-matter.braggs-law
+    zh: |
+      布拉格定律
+    en: |
+      Bragg's law
+    brief: |
+      间距$d$的一族晶面，光和晶面夹角$\theta$满足$2d\sin\theta=n\lambda$（$n$是正整数）时，各层反射的光同相。偏转角是$2\theta$。
+    definedIn: physics.condensed-matter.crystal-diffraction
+    anchor: thm-bragg
+  - id: physics.condensed-matter.structure-factor
+    zh: |
+      结构因子
+    en: |
+      structure factor
+    brief: |
+      一格里各原子散射的波之和$S(\vb G)=\sum_jf_je^{-i\vb G\cdot\vb r_j}$，$f_j$是单个原子的散射振幅。斑点的强弱看$|S|^2$。
+    definedIn: physics.condensed-matter.crystal-diffraction
+    anchor: def-structure-factor
+  - id: physics.condensed-matter.brillouin-zone
+    zh: |
+      布里渊区
+    en: |
+      Brillouin zone
+    brief: |
+      倒格子的空间里，到原点不比到别的倒格点远的点的全体。这里指第一布里渊区，一维时是$-\frac\pi a$到$\frac\pi a$。
+    definedIn: physics.condensed-matter.crystal-diffraction
+    anchor: def-brillouin-zone
+  - id: physics.condensed-matter.order-parameter
+    zh: |
+      序参量
+    en: |
+      order parameter
+    brief: |
+      量次序有多少的宏观量。相变时更对称的一侧平衡值是 0，另一侧不是 0，而且随破掉的那种变换一起变，如铁磁体的平均自旋。
+    definedIn: physics.condensed-matter.landau-theory
+    anchor: def-order-parameter
+  - id: physics.condensed-matter.spontaneous-symmetry-breaking
+    zh: |
+      自发对称破缺
+    en: |
+      spontaneous symmetry breaking
+    brief: |
+      能量在某种变换下不变，外面也没有偏向，很大的系统平衡时却停在一个经这种变换会变的状态。
+    definedIn: physics.condensed-matter.landau-theory
+    anchor: def-spontaneous-symmetry-breaking
+  - id: physics.condensed-matter.landau-free-energy
+    zh: |
+      朗道自由能
+    en: |
+      Landau free energy
+    brief: |
+      相变附近，把单位体积的自由能按序参量的幂展开，只留对称性许可的最低几次，得到的式子。
+    definedIn: physics.condensed-matter.landau-theory
+    anchor: def-landau-free-energy
+  - id: physics.condensed-matter.correlation-length
+    zh: |
+      关联长度
+    en: |
+      correlation length
+    brief: |
+      序参量偏离平均值的起伏，大约在这么远以内一起偏高、一起偏低。靠近连续相变点时越来越长。
+    definedIn: physics.condensed-matter.landau-theory
+    anchor: def-correlation-length
+  - id: physics.condensed-matter.superconductivity
+    zh: |
+      超导
+    en: |
+      superconductivity
+    brief: |
+      材料冷到某一温度以下时的一种状态：直流电阻是 0，又有迈斯纳效应，把不太强的磁场赶出体外。只有前一条的叫理想导体。
+    definedIn: physics.condensed-matter.meissner-effect
+    anchor: def-superconductivity
+  - id: physics.condensed-matter.meissner-effect
+    zh: |
+      迈斯纳效应
+    en: |
+      Meissner effect
+    brief: |
+      外磁场不太强时，没有洞的一块材料变成超导体，就把磁场赶出体外，只留表面薄薄一层；先冷后加磁场，结果一样。
+    definedIn: physics.condensed-matter.meissner-effect
+    anchor: def-meissner-effect
+  - id: physics.condensed-matter.critical-field
+    zh: |
+      临界磁场
+    en: |
+      critical field
+    brief: |
+      顺着磁场放的超导长棒，外磁场加到这个大小，超导就忽然消失。它随温度升高而变小。只对磁场不会一条条钻进来的那一类说。
+    definedIn: physics.condensed-matter.meissner-effect
+    anchor: def-critical-field
+  - id: physics.condensed-matter.london-equation
+    zh: |
+      伦敦方程
+    en: |
+      London equation
+    brief: |
+      $\nabla\times\vb J=-\frac{n_{\mathrm s}e^2}m\vb B$，$n_{\mathrm s}$是每单位体积里参加超导的电子数。它是假设，适用于晶格不动、磁场不太强的超导体。
+    definedIn: physics.condensed-matter.meissner-effect
+    anchor: def-london-equation
+  - id: physics.condensed-matter.london-penetration-depth
+    zh: |
+      伦敦穿透深度
+    en: |
+      London penetration depth
+    brief: |
+      $\lambda=\sqrt{\frac m{\mu_0n_{\mathrm s}e^2}}$。照伦敦方程，平行于表面的恒定磁场钻进厚的超导体，每深入$\lambda$变为$\frac1e$。
+    definedIn: physics.condensed-matter.meissner-effect
+    anchor: thm-penetration

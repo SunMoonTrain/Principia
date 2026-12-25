@@ -87,7 +87,9 @@ export function rootsOf(f: (x: number) => number | null, lo: number, hi: number,
 }
 
 function close(x: number, a: number): boolean {
-  return Math.abs(x - a) <= Math.max(1e-9, 1e-6 * Math.abs(a));
+  // 标准答案很小时（如 6.9e-17）只看相对误差，不然什么数都算一致
+  const abs = a === 0 || Math.abs(a) >= 1e-3 ? 1e-9 : 0;
+  return Math.abs(x - a) <= Math.max(abs, 1e-6 * Math.abs(a));
 }
 
 type StandardAnswer =
