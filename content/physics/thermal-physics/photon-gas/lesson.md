@@ -156,7 +156,7 @@ $$
 边界情况：
 
 - 常温常压的:term[理想气体]{id="physics.thermal-physics.ideal-gas"}（ideal gas），$\mu$是负的。那里分子数给定，$\mu$由气体多密、多热来定。算出负的，靠的是气体稀薄和能量零点的约定。光子的${\mu=0}$来历不同，是因为个数不受限制。
-- $F$里没有:term[零点能]{id="physics.quantum-mechanics.zero-point-energy"}。频率随体积变，零点能也随体积变，照理还给压强添上一份，和温度无关。两块金属板相隔不到 1 微米时，确实量得到它，叫作卡西米尔效应（Casimir effect）。空腔有厘米那么宽时，这一份小得可以不管。
+- $F$里没有:term[零点能]{id="physics.quantum-mechanics.zero-point-energy"}。频率随体积变，零点能也随体积变，照理还给压强添上一份，和温度无关。两块金属板相隔不到 1 微米时，确实量得到它，叫作[卡西米尔效应](lesson:physics.quantum-field-theory.casimir-effect#def-casimir-effect)（Casimir effect）。空腔有厘米那么宽时，这一份小得可以不管。
 
 ### 从小孔漏出多少光
 

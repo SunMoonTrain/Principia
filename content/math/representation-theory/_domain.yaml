@@ -671,6 +671,42 @@ glossary:
       $n$格的杨图里，一格的钩长是它自己、同一行右边、同一列下边一共的格数。$n!$除以全部钩长之积，得标准杨表的张数。
     definedIn: math.representation-theory.young-diagrams
     anchor: def-hook-length
+  - id: math.representation-theory.tensor-operator
+    zh: |
+      张量算符
+    en: |
+      tensor operator
+    brief: |
+      $2k+1$个算符，转动时像自旋$k$的表示的基$\ket{k,q}$那样互相变，就是一组$k$阶的。$k=0$的不随转动变，$k=1$的是矢量。
+    definedIn: math.representation-theory.wigner-eckart
+    anchor: def-tensor-operator
+  - id: math.representation-theory.wigner-eckart-theorem
+    zh: |
+      维格纳-埃卡特定理
+    en: |
+      Wigner–Eckart theorem
+    brief: |
+      张量算符在两架角动量梯子之间的矩阵元，等于克莱布什-戈尔丹系数乘一个和$m$、$m'$、$q$无关的数。
+    definedIn: math.representation-theory.wigner-eckart
+    anchor: thm-wigner-eckart
+  - id: math.representation-theory.reduced-matrix-element
+    zh: |
+      约化矩阵元
+    en: |
+      reduced matrix element
+    brief: |
+      维格纳-埃卡特定理里，矩阵元除掉克莱布什-戈尔丹系数以后剩下的数，和$m$、$m'$、$q$无关。各书的约定可以差一个倍数。
+    definedIn: math.representation-theory.wigner-eckart
+    anchor: def-reduced-matrix-element
+  - id: math.representation-theory.projection-theorem
+    zh: |
+      投影定理
+    en: |
+      projection theorem
+    brief: |
+      $j\ge\frac12$的一架角动量梯子里面，任何矢量算符的矩阵元都是$\hat{\mathbf J}$的矩阵元乘同一个数。
+    definedIn: math.representation-theory.wigner-eckart
+    anchor: thm-projection
   - id: math.representation-theory.riemann-silberstein-vector
     zh: |
       黎曼-西尔伯斯坦矢量

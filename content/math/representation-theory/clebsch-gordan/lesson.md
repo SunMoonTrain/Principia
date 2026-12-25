@@ -5,7 +5,7 @@ title: |
 goal: |
   会用特征标推出两个$\SU(2)$不可约表示的张量积怎样分解（三角形规则）。
 prerequisites: [math.representation-theory.su2-representations, math.representation-theory.tensor-products, physics.quantum-mechanics.adding-angular-momenta]
-minutes: 87
+minutes: 88
 summary: |
   $V_{j_1}\otimes V_{j_2}$里，$j$从两者之差隔 1 取到两者之和，各一份。
 status: reviewed

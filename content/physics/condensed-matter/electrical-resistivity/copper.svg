@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-size="14" fill="currentColor">
+  <!-- 两轴都是对数。x = 90 + 470(lg T - 1)/(lg 400 - 1)，y = 330 - 56(lg ρ + 4)，ρ 以 10^-8 Ω·m 为单位。
+       数据：White & Woods 1959，纯度 99.999% 的铜，取自 NBS Technical Note 365（1968）第 37 页的表。
+       实心点是总的电阻率，空心圈减去了 0.0027。两条斜虚线：T^5 过 (25, 0.0025)，T 过 (200, 1.06)。 -->
+  <g fill="none" stroke="currentColor" stroke-width="0.800" stroke-opacity="0.2">
+    <path d="M90 274.0H560M90 218.0H560M90 162.0H560M90 106.0H560"/>
+  </g>
+  <path d="M90 34V330H574" fill="none" stroke="currentColor" stroke-width="1.400"/>
+  <path d="M178.3 330v5M295.1 330v5M383.4 330v5M471.7 330v5M560.0 330v5" fill="none" stroke="currentColor" stroke-width="1.400"/>
+  <path d="M90 249.8H346.7" fill="none" stroke="currentColor" stroke-width="1.400" stroke-dasharray="2 4"/>
+  <path d="M132.9 322.2L309.5 153.6" fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.600" stroke-dasharray="7 4"/>
+  <path d="M289.9 139.3L560.0 87.7" fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.600" stroke-dasharray="7 4"/>
+  <path d="M141.7 248.4h0M178.3 243.5h0M206.7 233.9h0M230.0 220.6h0M266.6 196.0h0M295.1 177.6h0M318.3 162.6h0M337.9 151.2h0M354.9 143.1h0M369.9 136.7h0M383.4 131.3h0M406.6 123.2h0M426.2 116.9h0M443.3 112.1h0M458.3 108.0h0M471.7 104.5h0M483.8 101.5h0M500.1 97.8h0M511.3 95.3h0M521.2 93.1h0" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+  <g fill="var(--bg, #ffffff)" stroke="currentColor" stroke-width="1.400">
+    <circle cx="141.7" cy="317.1" r="4"/>
+    <circle cx="178.3" cy="279.4" r="4"/>
+    <circle cx="206.7" cy="251.7" r="4"/>
+    <circle cx="230.0" cy="229.2" r="4"/>
+    <circle cx="266.6" cy="198.8" r="4"/>
+  </g>
+  <text x="90.0" y="352" text-anchor="middle">10</text>
+  <text x="178.3" y="352" text-anchor="middle">20</text>
+  <text x="295.1" y="352" text-anchor="middle">50</text>
+  <text x="383.4" y="352" text-anchor="middle">100</text>
+  <text x="471.7" y="352" text-anchor="middle">200</text>
+  <text x="560.0" y="352" text-anchor="middle">400</text>
+  <text x="80" y="335.0" text-anchor="end">0.0001</text>
+  <text x="80" y="279.0" text-anchor="end">0.001</text>
+  <text x="80" y="223.0" text-anchor="end">0.01</text>
+  <text x="80" y="167.0" text-anchor="end">0.1</text>
+  <text x="80" y="111.0" text-anchor="end">1</text>
+  <text x="325" y="382" text-anchor="middle">温度（K）</text>
+  <text x="90" y="22">电阻率（10⁻⁸ Ω·m）</text>
+  <text x="354.9" y="254.8">杂质的一份</text>
+  <text x="256.7" y="233.9" fill="var(--accent, #2563eb)">和 <tspan font-style="italic">T</tspan>⁵ 成正比</text>
+  <text x="284.4" y="127.1" text-anchor="end" fill="var(--accent, #2563eb)">和 <tspan font-style="italic">T</tspan> 成正比</text>
+</svg>
