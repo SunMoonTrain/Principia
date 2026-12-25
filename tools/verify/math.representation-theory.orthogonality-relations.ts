@@ -75,8 +75,61 @@ function commutant(gens: readonly Mat[]): number {
 }
 
 // ---------------------------------------------------------------------------
-// p1：d 次多项式里，对调任意两个字母都变号的占几维
+// p1：（1）d 次多项式里，对调任意两个字母都变号的占几维；（2）(t−t')² 是 [(x−y)(y−z)(z−x)]² 的几倍
 // ---------------------------------------------------------------------------
+/** 办法一：形式展开。多项式的系数写成 u+vω，u、v 是整数，ω²=−1−ω。键是三个指数。 */
+type Poly = Map<string, readonly [number, number]>;
+function pmul(p: Poly, q: Poly): Poly {
+  const out = new Map<string, readonly [number, number]>();
+  for (const [m, [a, b]] of p) for (const [n, [c, d]] of q) {
+    const e = n.split(',').map(Number);
+    const at = m.split(',').map((k, i) => Number(k) + e[i]).join();
+    const [u, v] = out.get(at) ?? [0, 0];
+    out.set(at, [u + a * c - b * d, v + a * d + b * c - b * d]);
+  }
+  for (const [m, [u, v]] of out) if (u === 0 && v === 0) out.delete(m);
+  return out;
+}
+const poly = (...terms: (readonly [string, readonly [number, number]])[]): Poly => new Map(terms);
+function squareRatio(): number {
+  const X = '1,0,0', Y = '0,1,0', Z = '0,0,1';
+  const w = [0, 1] as const, w2 = [-1, -1] as const, one = [1, 0] as const, minus = [-1, 0] as const;
+  const cube = (a: string, b: string, c: string): Poly => {
+    const line = poly([a, one], [b, w], [c, w2]);
+    return pmul(line, pmul(line, line));
+  };
+  const same = (p: Poly, q: Poly): boolean => p.size === q.size && [...p].every(([m, [u, v]]) => q.get(m)?.[0] === u && q.get(m)?.[1] === v);
+  const t = cube(X, Y, Z);
+  const other = cube(X, Z, Y);
+  assert(!same(t, other), "p1：t 和 t' 应当不同");
+  assert(same(t, cube(Y, Z, X)) && same(t, cube(Z, X, Y)), 'p1：轮换时 t 应当不变');
+  assert(same(other, cube(Y, X, Z)) && same(other, cube(Z, Y, X)), "p1：对调任意两个根都应当得到 t'");
+  const gap: Poly = new Map();
+  for (const m of new Set([...t.keys(), ...other.keys()])) {
+    const [a, b] = t.get(m) ?? [0, 0];
+    const [c, d] = other.get(m) ?? [0, 0];
+    if (a !== c || b !== d) gap.set(m, [a - c, b - d]);
+  }
+  const product = pmul(poly([X, one], [Y, minus]), pmul(poly([Y, one], [Z, minus]), poly([Z, one], [X, minus])));
+  const left = pmul(gap, gap);
+  const right = pmul(product, product);
+  const [lead, rest] = [...right][0];
+  const ratio = (left.get(lead) ?? [0, 0])[0] / rest[0];
+  assert(same(left, new Map([...right].map(([m, [u, v]]) => [m, [u * ratio, v * ratio] as const]))), 'p1：两个平方应当逐项成比例');
+  // 办法二：代几组实数，用浮点复数直接算
+  const W: C = [-0.5, Math.sqrt(3) / 2];
+  const value = (x: number, y: number, z: number): C => {
+    const s = add(add(real(x), mul(real(y), W)), mul(real(z), mul(W, W)));
+    return mul(s, mul(s, s));
+  };
+  for (const [x, y, z] of [[1, 0, -1], [2, 5, -3], [7, 1.5, 4]]) {
+    const g = sub(value(x, y, z), value(x, z, y));
+    const r = div(mul(g, g), real(((x - y) * (y - z) * (z - x)) ** 2));
+    assert(abs(sub(r, real(ratio))) < 1e-6, 'p1：代数进去的倍数和展开的不一致');
+  }
+  return ratio;
+}
+
 function antisymmetric(d: number): number {
   const monomials: number[][] = [];
   for (let a = 0; a <= d; a++) for (let b = 0; a + b <= d; b++) monomials.push([a, b, d - a - b]);
@@ -130,12 +183,13 @@ function p2(): number[] {
 
   // A：15 个矩阵至多张成 15 维，而 4 阶矩阵有 16 维。不可约时册子的页张满全部矩阵，张不满就一定可约
   const a = 15 < 4 * 4;
-  // B：立方体的 24 个旋转，迹加起来是 0，和它们都交换的只有数的倍数
-  const rz: Mat = [[real(0), real(-1), real(0)], [real(1), real(0), real(0)], [real(0), real(0), real(1)]];
-  const rx: Mat = [[real(1), real(0), real(0)], [real(0), real(0), real(-1)], [real(0), real(1), real(0)]];
-  const cube = generate([rz, rx], 24);
-  const cubeSum = cube.map(trace).reduce<C>((s, x) => add(s, x), [0, 0]);
-  const b = !(cube.length === 24 && abs(cubeSum) < EPS && commutant([rz, rx]) === 1);
+  // B：黄铁矿的 12 个转动，迹加起来是 0，和它们都交换的只有数的倍数
+  const half: Mat = [[real(1), real(0), real(0)], [real(0), real(-1), real(0)], [real(0), real(0), real(-1)]];
+  const cycle: Mat = [[real(0), real(0), real(1)], [real(1), real(0), real(0)], [real(0), real(1), real(0)]];
+  const pyrite = generate([half, cycle], 12);
+  const pyriteSum = pyrite.map(trace).reduce<C>((s, x) => add(s, x), [0, 0]);
+  assert(pyrite.length === 12, `p2：黄铁矿应有 12 个转动，实得 ${pyrite.length}`);
+  const b = !(abs(pyriteSum) < EPS && commutant([half, cycle]) === 1);
   // C：例子里找迹全是非零整数、又不可约的；另外模平方的平均至少是 1+3/n，大于 1
   const whole = (x: C): boolean => Math.abs(x[1]) < 1e-7 && Math.abs(x[0] - Math.round(x[0])) < 1e-7 && Math.abs(x[0]) > 0.5;
   assert(planar.some((p) => p.traces.length > 1 && p.traces.every(whole)), 'p2：C 说的情形应当真有');
@@ -232,14 +286,14 @@ function p4(): number[] {
 export const verification: Verification = {
   lesson: 'math.representation-theory.orthogonality-relations',
   notes: {
-    p1: '直接解「对调两个字母就变号」的线性方程组，求解空间的维数；另数三个指数互不相同的单项式有几组，两者相同。没有用迹。',
-    p2: '用「和全部页交换的矩阵占几维」判可约，不用迹。C、D 在 96 个 2 阶矩阵组成的群的全部二元生成子群（每个再配一份抄两遍的册子）上找反例；B 用立方体的旋转；A 用 15 页张不满 16 维；E 用 d/n 是整数、d²/n=1 在 n≤400 内枚举，另造六个元素的群左乘自己的册子。',
+    p1: '（1）直接解「对调两个字母就变号」的线性方程组，求解空间的维数；另数三个指数互不相同的单项式有几组，两者相同。没有用迹。（2）系数写成 u+vω 的整数，把两个平方完全展开，逐项成比例；另代三组实数用浮点复数算，倍数相同。顺便查了 t 在六种重排下只有两个样子。',
+    p2: '用「和全部页交换的矩阵占几维」判可约，不用迹。C、D 在 96 个 2 阶矩阵组成的群的全部二元生成子群（每个再配一份抄两遍的册子）上找反例；B 用黄铁矿的 12 个转动；A 用 15 页张不满 16 维；E 用 d/n 是整数、d²/n=1 在 n≤400 内枚举，另造六个元素的群左乘自己的册子。',
     p3: '用错排数精确数恰好对上 k 张的洗法，整数算平均；另按可重复地挑三张牌、三张都对上的机会逐项加，结果相同。',
     p4: '造出 64 个码字，发全 1 的那个，把错 7 位的 3365856 种情形全部枚举，取错码字的最高分，查 64 个得分的平方和都相同。',
   },
   compute() {
     return {
-      p1: { type: 'tuple', value: [2, 3, 5].map(antisymmetric) },
+      p1: { type: 'tuple', value: [antisymmetric(2), antisymmetric(3), squareRatio()] },
       p2: { type: 'choice', value: p2() },
       p3: { type: 'tuple', value: [2, 13, 52].map(ticket) },
       p4: { type: 'tuple', value: p4() },

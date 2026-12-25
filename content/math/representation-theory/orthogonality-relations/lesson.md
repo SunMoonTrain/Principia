@@ -5,16 +5,18 @@ title: |
 goal: |
   会用特征标的正交关系判断表示是否不可约，并求一个表示里各不可约表示出现的次数。
 prerequisites: [math.representation-theory.characters, math.representation-theory.schur-lemma]
-minutes: 100
+minutes: 108
 summary: |
-  不可约特征标正交规范；做内积就知道每种不可约表示各有几份。
-status: written
+  有限群的不可约特征标正交规范，做内积就知道每种有几份。
+status: reviewed
 proofPolicy: full
 ---
 
 ## 这一节要回答的问题
 
-1971 年 11 月，水手 9 号（Mariner 9）绕着火星，往地球发照片。信号极弱，比特常常收错。每个像素的明暗分成 64 级，本来 6 个比特就记得下，它却发 32 个。这 32 个里就算错了 7 个，地面还认得出原来是哪一级。
+1971 年 11 月，水手 9 号（Mariner 9）绕着火星，往地球发照片。信号极弱，比特常常收错。
+
+照片先变成一长串比特，每 6 个切成一段。6 个比特有 64 种样子，它却给每一段发 32 个比特。这 32 个里就算错了 7 个，地面还认得出原来是哪一种。
 
 它靠的是 64 串事先约好的码字（codeword）。任意取两串，要么恰好有一半位置不同，要么处处相反。这样整齐的一组码字，从哪里来？
 
@@ -38,7 +40,7 @@ $$
 
 任取两行来比，总是两个位置相同，两个位置不同。
 
-换成五个开关，状态有 32 种，:term[特征标]{id="math.representation-theory.character"}（character）也有 32 个。每个抄成一串，有 32 位，每位是 1 或$-1$。再添上每一串的相反数，一共 64 串。这就是水手 9 号用的那种码字。
+换成五个开关，状态有 32 种，不可约:term[特征标]{id="math.representation-theory.character"}（character）也有 32 个。每个抄成一串，有 32 位，每位是 1 或$-1$。再添上每一串的相反数，一共 64 串。这就是水手 9 号用的那种码字。
 
 为什么总是差一半？把两串逐位相乘。相同的位置得 1，不同的位置得$-1$。所以要说明的是，乘出来的那一串加起来等于 0。
 
@@ -65,7 +67,7 @@ $V^G$里的向量，谁也挪不动，所以$V^G$是:term[不变子空间]{id="m
 假如它是整个$V$，那么每个$\rho(g)$都是$I$，每条直线都不变。$V$不可约，自己就只能是一条直线。这就是平凡表示，和条件不合。
 :::
 
-拿立方体的 24 个旋转来试。它们在三维空间里的五种迹，是[特征标](lesson:math.representation-theory.characters)那一节例 1 算过的：
+拿立方体的 24 个旋转来试。它们在三维空间里不可约，[舒尔引理](lesson:math.representation-theory.schur-lemma)例 1 证过。五类旋转的迹，是[特征标](lesson:math.representation-theory.characters)那一节例 1 算过的：
 
 - 不转，1 个，迹是 3。
 - 绕面心轴转$90^\circ$，6 个，迹是 1。
@@ -106,6 +108,8 @@ $$
 
 每一类要乘上它有几个元素。
 
+边界情况：群只有单位元时，类函数只是一个数。内积就是两个数相乘，前一个取共轭。
+
 拿$D_4$来试。[四旋翼的三份](lesson:math.representation-theory.characters)，特征标是下面三行：
 
 $$
@@ -126,13 +130,21 @@ $$
 
 另外几对也算一算。和自己都是 1，和别的都是 0。三行就像三根互相垂直、长度都是 1 的坐标轴。这是碰巧吗？
 
-边界情况：$\mathbf1$也用来记:term[平凡表示]{id="math.representation-theory.trivial-representation"}（trivial representation）的特征标，处处是 1。和它做内积，就是求平均。
+$\mathbf1$也用来记:term[平凡表示]{id="math.representation-theory.trivial-representation"}（trivial representation）的特征标，处处是 1。和它做内积，就是求平均。
 
 所以前面的两件事可以改写。一件是${\dim V^G=\langle\mathbf1,\chi_V\rangle}$。另一件是，不和平凡表示:term[等价]{id="math.representation-theory.equivalent-representations"}（equivalent）的不可约特征标，都和$\mathbf1$垂直。
 
 ### 随手填一个矩阵，求平均
 
-要拿两个:term[表示]{id="math.representation-theory.representation"}（representation）来比，先在中间架一座桥。随手填一个矩阵$T$，它多半不守规矩。那就让全体元素各改一遍，再求平均。
+先看清要算的是什么。两个:term[特征标]{id="math.representation-theory.character"}（character）的内积，是两个迹相乘，前一个取共轭，再求平均。迹是对角线上几格之和。所以乘开以后，每一项都是两本册子各出一格，相乘，再求平均。
+
+一格一格去算，换一个群又得从头来。不如一次算一整张。
+
+两本册子记作$\rho$和$\sigma$。随手填一个矩阵$T$，算${\sigma(g)^{-1}T\rho(g)}$。它的每一格，都是由$\sigma(g)^{-1}$的一格乘$\rho(g)$的一格，再乘$T$里的一个数，加起来的。
+
+$\sigma(g)$是酉矩阵（unitary matrix）时，取逆就是取共轭转置，这正是要的那种乘积。所以先问：这一整张对全群求平均，还剩下什么？
+
+也可以这样看。$T$像是两个:term[表示]{id="math.representation-theory.representation"}（representation）中间架的一座桥，随手架的多半不守规矩。那就让全体元素各改一遍，再求平均。
 
 先在$D_4$的 2 维表示上做，两头都是它自己。取${T=\begin{pmatrix}a&b\\c&d\end{pmatrix}}$，算$\rho(g)^{-1}T\rho(g)$。八个元素只给出四种结果，每种两次：
 
@@ -175,9 +187,15 @@ ${W=V}$、${\sigma=\rho}$时，由[到自己去的只是乘一个数](lesson:mat
 
 ### 册子的每一格
 
-把$T$填得最省：只有一格是 1，别的全是 0。这时$\widetilde T$的每一格，就是两本册子里两格的乘积求平均。
+回到一格一格。拿$D_4$在平面上的:term[表示]{id="math.representation-theory.representation"}（representation）来翻，坐标轴取横的和竖的。盯住左上角那一格，从头翻到尾：在$e$、$r^2$和两个翻折处是$\pm1$，在另外四页是 0。平方的平均是$\frac48$，正是$\frac12$。
 
-取一组基，使每一页都是酉矩阵（unitary matrix）。[有限群总办得到](lesson:math.representation-theory.maschke-theorem#thm-unitarizable)。这样取逆就是取共轭转置，所以
+右上角那一格，恰好反过来：在这四页是 0，在另外四页是$\pm1$。平方的平均又是$\frac12$。两格相乘，页页是 0，平均当然是 0。
+
+$\frac12$从哪里来？换一本 3 维的册子，还是$\frac12$吗？
+
+把$T$填得最省：只有一格是 1，别的全是 0。这时$\widetilde T$的每一格，就只剩两本册子里两格的乘积求平均。
+
+取一组基，使每一页都是酉矩阵。[有限群总办得到](lesson:math.representation-theory.maschke-theorem#thm-unitarizable)。这样取逆就是取共轭转置，所以
 
 $$
 \bigl(\sigma(g)^{-1}\bigr)_{lk}=\overline{\sigma_{kl}(g)} .
@@ -202,7 +220,7 @@ $$
 ${\sigma=\rho}$时，${\widetilde T=\frac{\tr T}dI}$。$T$的迹在${k=m}$时是 1，否则是 0。$I$在这一格的数，${l=n}$时是 1，否则是 0。合起来就是要证的。
 :::
 
-拿$D_4$的 2 维:term[表示]{id="math.representation-theory.representation"}（representation）对一下。左上角那一格，在$e$、$r^2$和两个翻折处是$\pm1$，在另外四页是 0。平方的平均是$\frac48$，正是$\frac12$。
+所以刚才的$\frac12$，是因为册子是 2 维的。3 维的不可约册子写成酉矩阵，同样去算每一格，得$\frac13$。
 
 边界情况：要写成酉矩阵才对。[丁画的那两根斜轴](lesson:math.representation-theory.characters)，左上角在四种旋转和左右对调$s$这五页都是$\pm1$。八页的平方平均起来，至少是$\frac58$，已经不是$\frac12$了。
 
@@ -229,14 +247,16 @@ $$
 是同一本$d$维的册子时，只有${k=m}$的那些项不是 0。它们有$d$个，每个是$\frac1d$，加起来是 1。
 :::
 
-所以$D_4$的三行不是碰巧。1 维的情形更早就碰到过。[舒尔引理](lesson:math.representation-theory.schur-lemma)第 4 题里，凑狄利克雷的标法，用的就是「乘共轭，再求平均」。
+所以$D_4$的三行不是碰巧。1 维的情形更早就碰到过。[舒尔引理](lesson:math.representation-theory.schur-lemma)第 4 题里，凑狄利克雷（Lejeune Dirichlet）的标法，用的就是「乘共轭，再求平均」。
 
-1905 年，舒尔（Issai Schur）由那条引理出发，重新建立了弗罗贝尼乌斯的特征标理论。上面走的就是这条路。
+1905 年，舒尔（Issai Schur）由那条引理出发，重新建立了弗罗贝尼乌斯（Ferdinand Georg Frobenius）的特征标理论。上面走的就是这条路。
 
 垂直的向量挤不下太多。[特征标](lesson:math.representation-theory.characters)那一节问过，不可约特征标最多能有几个。现在可以回答一半。
 
 ::anchor{id="thm-irreducible-count-bound"}
 **定理**　有限群$G$的两两不等价的不可约表示，个数不超过$G$的共轭类（conjugacy class）的个数。
+
+读法：共轭类有几个，不可约的册子至多就有几种。
 
 :::proof
 **证明**：设$\chi_1,\dots,\chi_k$是两两不等价的不可约表示的特征标，${c_1\chi_1+\dots+c_k\chi_k=0}$。两边和$\chi_j$做内积，左边只剩$c_j$，所以${c_j=0}$。
@@ -248,14 +268,14 @@ $D_4$有 5 个共轭类。上升、倾斜、转向是三个，至多再有两个
 
 ### 每种各有几份
 
-有了互相垂直的坐标轴，一个向量在每根轴上占多少，做内积就知道。
+有了互相垂直的坐标轴，一个向量在每根轴上占多少，做内积就知道。有两笔欠账，都靠这一招来还。
 
 ::anchor{id="def-multiplicity"}
 设$G$是有限群，$V$是$G$的:term[表示]{id="math.representation-theory.representation"}（representation）。把$V$写成:term[不变子空间]{id="math.representation-theory.invariant-subspace"}（invariant subspace）的直和${V=W_1\oplus\dots\oplus W_k}$，每一份都不可约。设$U$是$G$的:term[不可约表示]{id="math.representation-theory.irreducible-representation"}（irreducible representation）。$W_1,\dots,W_k$里和$U$:term[等价]{id="math.representation-theory.equivalent-representations"}（equivalent）的份数，叫作$U$在$V$里的:term[重数]{id="math.representation-theory.multiplicity"}（multiplicity）。
 
 读法：拆到底以后，这一种零件有几个。一个也没有，重数就是 0。
 
-这个定义还欠一笔账。[马施克定理](lesson:math.representation-theory.maschke-theorem#thm-maschke)只说拆得开，没有说只有一种拆法。换个人来拆，数出来的份数会不会不同？
+第一笔账，就在这个定义里。[马施克定理](lesson:math.representation-theory.maschke-theorem#thm-maschke)只说拆得开，没有说只有一种拆法。换个人来拆，数出来的份数会不会不同？
 
 ::anchor{id="thm-multiplicity"}
 **定理**　设$V$是有限群$G$的表示，$U$是$G$的不可约表示。不管怎样把$V$拆成不可约的不变子空间的直和，$U$的重数都等于$\langle\chi_U,\chi_V\rangle$。
@@ -276,7 +296,7 @@ $$
 
 边界情况：定下来的是份数，不一定是那几个子空间。什么也不挪的群作用在$\C^2$上，任取两条不同的直线，都是一种拆法。不管怎样取，:term[平凡表示]{id="math.representation-theory.trivial-representation"}（trivial representation）总是两份。
 
-还欠着另一笔账。[特征标](lesson:math.representation-theory.characters)那一节说，有限群的两个表示特征标相同就等价，证明留到这里。
+第二笔账，是[特征标](lesson:math.representation-theory.characters)那一节欠下的。那里说，有限群的两个表示特征标相同就等价，证明留到这里。
 
 ::anchor{id="thm-same-character"}
 **定理**　设$V$、$W$是有限群$G$的两个表示，${\chi_V=\chi_W}$。则${V\cong W}$。
@@ -325,6 +345,8 @@ $$
 ::anchor{id="thm-schur-converse"}
 **定理**　设$V$是有限群$G$的表示。如果和每个$\rho(g)$都交换的线性算子只有$\lambda I$这一种，$\lambda$是复数，那么$V$不可约。
 
+读法：有限群的册子，要是只有数的倍数和它全册交换，就再也拆不开。
+
 :::proof
 **证明**：假如$V$可约，取一个:term[不变子空间]{id="math.representation-theory.invariant-subspace"}（invariant subspace）$W$，既不是只有零向量，也不是整个空间。由[平均投影的定理](lesson:math.representation-theory.maschke-theorem#thm-averaged-projection)，有一个到$W$的投影，和每个$\rho(g)$都交换。
 
@@ -360,6 +382,8 @@ $$
 
 3 又说明它拆成三份，各不相同。这正是四旋翼的上升、倾斜、转向。数一数两个角之间有几种关系，就知道四个桨的拉力有几份可拆。
 
+关系不超过三种时，几种关系就是几份。再多就未必，因为数出来的是平方和，见例 2。
+
 关系最少的情形最有用。
 
 ::anchor{id="thm-two-transitive"}
@@ -385,7 +409,7 @@ $S_n$调换$n$个坐标，当然合条件，所以$V_{\mathrm{std}}$不可约。
 
 ![一张 32 行 32 列的方格图，每格空白或者涂色，大块的花样里套着同样的小块花样。第一行全是空白。甲行和乙行两行用强调色的方框圈出。下面把这两行放大，上下对齐，再下面一行在两行相同的位置画上小方块。小方块有 16 个，写着相同的位置 16 个，不同的位置 16 个](codewords.svg)
 
-五个开关的群，32 个:term[特征标]{id="math.representation-theory.character"}（character），一行一个。空白是 1，涂色是$-1$。
+五个开关的群，32 个不可约:term[特征标]{id="math.representation-theory.character"}（character），一行一个。空白是 1，涂色是$-1$。
 
 下面把甲、乙两行抽出来对齐。相同的 16 处，不同的 16 处，相乘再相加，正好抵消。换任意两行来比，也总是一半对一半。这就是:term[正交关系]{id="math.representation-theory.orthogonality-relations"}（orthogonality relations）画出来的样子。
 
