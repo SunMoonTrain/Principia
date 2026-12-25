@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 350" width="660" height="350" font-size="14" fill="currentColor">
+  <!-- 一份 mc² 是 40 像素，斜率 0.4：灰带中线 y = 180 - 0.4 (x - 330)，上下各 40。能量线 y = 180，和上沿交于 x = 230，和下沿交于 x = 430。 -->
+  <path d="M60 248L600 32L600 112L60 328Z" fill="currentColor" fill-opacity="0.16"/>
+  <path d="M60 180L230 180" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.6"/>
+  <path d="M230 180L430 180" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.6" stroke-dasharray="6 5"/>
+  <path d="M430 180L600 180" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.6"/>
+  <path d="M230 290L430 290M230 283L230 297M430 283L430 297" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <path d="M520 64L520 144M514 64L526 64M514 144L526 144" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <text x="66" y="170" font-style="italic">E</text>
+  <text x="140" y="170" text-anchor="middle">正根</text>
+  <text x="545" y="202" text-anchor="middle">负根</text>
+  <text x="330" y="316" text-anchor="middle">2<tspan font-style="italic">mc</tspan>²/<tspan font-style="italic">F</tspan></text>
+  <text x="534" y="102">2<tspan font-style="italic">mc</tspan>²</text>
+  <path d="M60 335L610 335M603 331L611 335L603 339" fill="none" stroke="currentColor" stroke-width="1"/>
+  <text x="622" y="340" font-style="italic">x</text>
+</svg>

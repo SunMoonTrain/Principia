@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 344" width="660" height="344" font-size="14" fill="currentColor">
+  <!-- 能量 30 像素一份 mc²，能量 0 在 y = 250。E = 1.5 mc²，墙高 0.25、1.5、3.4 mc²。台阶在每幅左起 90 像素处。 -->
+  <!-- 左幅 x = 20..210 -->
+  <rect x="20" y="220" width="90" height="60" fill="currentColor" fill-opacity="0.16"/>
+  <rect x="110" y="212.5" width="100" height="60" fill="currentColor" fill-opacity="0.16"/>
+  <path d="M110 60L110 304" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <path d="M20 205L210 205" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.6"/>
+  <!-- 中幅 x = 235..425 -->
+  <rect x="235" y="220" width="90" height="60" fill="currentColor" fill-opacity="0.16"/>
+  <rect x="325" y="175" width="100" height="60" fill="currentColor" fill-opacity="0.16"/>
+  <path d="M325 60L325 304" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <path d="M235 205L325 205" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.6"/>
+  <path d="M325 205L425 205" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.6" stroke-dasharray="6 5"/>
+  <!-- 右幅 x = 450..640 -->
+  <rect x="450" y="220" width="90" height="60" fill="currentColor" fill-opacity="0.16"/>
+  <rect x="540" y="118" width="100" height="60" fill="currentColor" fill-opacity="0.16"/>
+  <path d="M540 60L540 304" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <path d="M450 205L640 205" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.6"/>
+  <text x="115" y="28" text-anchor="middle">低墙</text>
+  <text x="330" y="28" text-anchor="middle">中等的墙</text>
+  <text x="545" y="28" text-anchor="middle">高墙</text>
+  <text x="65" y="52" text-anchor="middle" font-size="13">墙外</text>
+  <text x="160" y="52" text-anchor="middle" font-size="13">墙里</text>
+  <text x="280" y="52" text-anchor="middle" font-size="13">墙外</text>
+  <text x="375" y="52" text-anchor="middle" font-size="13">墙里</text>
+  <text x="495" y="52" text-anchor="middle" font-size="13">墙外</text>
+  <text x="590" y="52" text-anchor="middle" font-size="13">墙里</text>
+  <text x="26" y="196" font-style="italic">E</text>
+  <text x="65" y="255" text-anchor="middle">2<tspan font-style="italic">mc</tspan>²</text>
+  <text x="65" y="180" text-anchor="middle">正根</text>
+  <text x="65" y="300" text-anchor="middle">负根</text>
+  <text x="160" y="192" text-anchor="middle">正根</text>
+  <text x="280" y="192" text-anchor="middle">正根</text>
+  <text x="375" y="160" text-anchor="middle">没有波</text>
+  <text x="495" y="192" text-anchor="middle">正根</text>
+  <text x="590" y="228" text-anchor="middle">负根</text>
+  <text x="115" y="332" text-anchor="middle">弹回一部分</text>
+  <text x="330" y="332" text-anchor="middle">全部弹回</text>
+  <text x="545" y="332" text-anchor="middle">墙里又有了波</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="currentColor" font-family="serif" font-size="17">
+  <g stroke="currentColor" stroke-width="1.5" fill="none">
+    <circle cx="340" cy="210" r="125"/>
+    <path d="M 60 210 L 520 210"/>
+    <path d="M 108.2 210 L 450.1 71.86"/>
+    <path d="M 224.1 163.17 L 340 210 L 390.84 95.81"/>
+    <path d="M 148.2 210 A 40 40 0 0 0 145.29 195.02"/>
+    <path d="M 372 210 A 32 32 0 0 0 353.02 180.77"/>
+  </g>
+  <path d="M 108.2 210 L 224.1 163.17" stroke="var(--accent, #2563eb)" stroke-width="4" fill="none"/>
+  <g>
+    <circle cx="108.2" cy="210" r="4"/>
+    <circle cx="224.1" cy="163.17" r="4"/>
+    <circle cx="390.84" cy="95.81" r="4"/>
+    <circle cx="340" cy="210" r="4"/>
+    <circle cx="465" cy="210" r="4"/>
+  </g>
+  <g text-anchor="middle">
+    <g font-style="italic">
+      <text x="106" y="234">C</text>
+      <text x="212" y="153">B</text>
+      <text x="386" y="78">A</text>
+      <text x="340" y="234">O</text>
+      <text x="480" y="232">E</text>
+    </g>
+    <text x="164" y="205" font-style="italic">θ</text>
+    <text x="386" y="188">3<tspan font-style="italic">θ</tspan></text>
+  </g>
+</svg>
