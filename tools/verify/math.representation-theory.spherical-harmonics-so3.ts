@@ -50,9 +50,12 @@ const rank = (rows: number[][]): number => rref(rows, 1e-7).pivots.length;
 // p1：只剩 m=0 又是正的一项，就是 c·cos(离新北极的角度)，c>0，所以新北极是花样最亮的一点。
 // 办法一：在球面上直接找最大值，经纬度格子一层一层加细。
 // 办法二：以新北极为 z 轴搭一副坐标，看 x、y 方向上的两个系数是不是 0。
+// 和罗斯那一处的夹角：先用球面三角的半正矢公式，由两处的经纬度算；
+// 再以罗斯那一处为 z 轴搭坐标，由花样在那里的值和朝北、朝东的斜率算。两个数要一样。
 // ---------------------------------------------------------------------------
 
 const GAUSS: Vec = [89.0, -178.7, 925.8];
+const ROSS = [70.1, -96.8];
 
 function p1(): number[] {
   const at = (lat: number, lon: number): Vec => [
@@ -80,7 +83,16 @@ function p1(): number[] {
   const east: Vec = [-Math.sin(lon * DEGREE), Math.cos(lon * DEGREE), 0];
   const south = at(lat - 90, lon);
   if (Math.abs(dot(GAUSS, east)) > 1e-3 || Math.abs(dot(GAUSS, south)) > 1e-3 || dot(GAUSS, at(lat, lon)) <= 0) throw new Error('p1：还剩别的系数');
-  return [lat, ((lon % 360) + 360) % 360];
+
+  const half = (d: number): number => Math.sin((d * DEGREE) / 2) ** 2;
+  const apart = (2 * Math.asin(Math.sqrt(half(lat - ROSS[0]) + Math.cos(lat * DEGREE) * Math.cos(ROSS[0] * DEGREE) * half(lon - ROSS[1])))) / DEGREE;
+  const h = 1e-4;
+  const value = (a: number, b: number): number => dot(GAUSS, at(ROSS[0] + a, ROSS[1] + b));
+  const north = (value(h, 0) - value(-h, 0)) / (2 * h * DEGREE);
+  const eastward = (value(0, h) - value(0, -h)) / (2 * h * DEGREE * Math.cos(ROSS[0] * DEGREE));
+  const again = Math.atan2(Math.hypot(north, eastward), value(0, 0)) / DEGREE;
+  if (Math.abs(apart - again) > 1e-5) throw new Error('p1：两种办法算出的夹角不一样');
+  return [lat, apart];
 }
 
 // ---------------------------------------------------------------------------
@@ -236,7 +248,7 @@ function p4(): number {
 export const verification: Verification = {
   lesson: 'math.representation-theory.spherical-harmonics-so3',
   notes: {
-    p1: '新北极是花样最大的一点：在经纬度格子上一层层加细，直接找最大值；再换到新轴的坐标里看另外两个系数是 0。',
+    p1: '新北极是花样最大的一点：在经纬度格子上一层层加细，直接找最大值；再换到新轴的坐标里看另外两个系数是 0。和罗斯那一处的夹角，由两处的经纬度用半正矢公式算，再由花样在那里的值和斜率另算一遍。',
     p2: '随机取 60 个转动，把转过的花样在 90 个点上的值排成行求秩，再把目标添进去看秩变不变；多取 40 个转动，秩不变。没有用不可约。',
     p3: '让连线真的绕轴转，等分一圈求平均，对四条连线同时求零点；两层转子对两个转角求二重平均。没有用平均等于乘积的公式。',
     p4: '24 个旋转（和连镜子的 48 个）各对全部单项式求平均、求秩，找第一个不一样大的次数；再在随机的转动里爬坡，确认那个九次花样转过以后到不了自己的镜像。没有用特征标。',

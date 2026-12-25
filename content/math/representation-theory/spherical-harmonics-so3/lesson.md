@@ -5,10 +5,10 @@ title: |
 goal: |
   会把球谐函数看成$\SO(3)$的不可约表示的基，并说明为什么这里只出现整数的角动量。
 prerequisites: [math.representation-theory.su2-representations, physics.quantum-mechanics.symmetries]
-minutes: 89
+minutes: 95
 summary: |
-  球面上每个整数$l$的不可约表示恰有一份，基是$Y_l^m$。
-status: written
+  球面上每个非负整数$l$的不可约表示恰有一份，基是$Y_l^m$。
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -31,7 +31,7 @@ $$
 \vb p\cdot(R^{-1}\uv n)=(R\vb p)\cdot\uv n .
 $$
 
-花样转了，三个系数排成的箭头跟着转，不多也不少。换一套坐标轴，三个数全变，箭头还是那一支，长度也没有变。
+花样转了，三个系数排成的箭头跟着转，不多也不少。换一套坐标轴，三个数一般都变，箭头还是那一支，长度也没有变。
 
 这种花样由$z$和$x\pm iy$配成。它们各乘一个常数，就是[球谐函数](lesson:math.pde.spherical-harmonics#def-spherical-harmonic)（spherical harmonic）$Y_1^0$、$Y_1^{\pm1}$。所以${l=1}$的三个数，换个写法，就是一支箭头的三个分量。
 
@@ -59,9 +59,11 @@ $$
 
 先后相乘的规矩，和有限集上的核法一样。换轴也用不着另外讲。把三根轴一起用$R$转过去，拿新轴读原来的花样，读到的正是旧轴下的$R^{-1}\cdot f$。轴往前转，和花样往回转，是一回事。
 
-两个函数的内积（inner product），取${\langle f,g\rangle=\oint\overline f\,g\,\dd a}$，在单位球面上按面积积分。转动不改变面积，所以${\langle R\cdot f,R\cdot g\rangle=\langle f,g\rangle}$。$W$带着它，是:term[酉表示]{id="math.representation-theory.unitary-representation"}（unitary representation）。
+后面要拆这个表示，也要找不变的长度，先备好两件事。
 
-这个表示也是连续的。取$W$的一组正交规范基（orthonormal basis）$e_1,\dots,e_d$，矩阵的数是$\langle e_i,R\cdot e_j\rangle$。球面有界又是闭的，$e_j$在上面一致连续（uniformly continuous）。$R$变一点点，$R\cdot e_j$处处只变一点点，积分也就只变一点点。
+一件是内积（inner product）。取${\langle f,g\rangle=\oint\overline f\,g\,\dd a}$，在单位球面上按面积积分。转动不改变面积，所以${\langle R\cdot f,R\cdot g\rangle=\langle f,g\rangle}$。$W$带着它，是:term[酉表示]{id="math.representation-theory.unitary-representation"}（unitary representation）。
+
+另一件是连续，$\SU(2)$的分类定理说的就是连续的表示。球面有界又是闭的，连续函数在上面一致连续（uniformly continuous）。所以$R$变一点点，$R\cdot f$处处只变一点点。取一组正交规范基（orthonormal basis）写成矩阵，里面的数都是内积，也就只变一点点。
 
 ### 次数挡住了去路
 
@@ -125,6 +127,10 @@ $\Phi$是满射，所以对$\SU(2)$不变和对$\SO(3)$不变是一回事。$H_l
 
 $\SO(3)$能用的$V_l$，都在球面上露了面。会不会有的露面两次？会不会还有别的，藏在更复杂的函数里？
 
+担心的是两种花样。一种斜着躺在$H_1$和$H_2$中间，两边都沾一点，转起来却自己留得住。一种根本不是多项式，哪个$H_l$里都没有它。
+
+办法是给每个$l$配一张筛子，只让$l$的那一份漏下来。拿一块拆不开的花样逐张去筛，看它在哪几张下面有东西。结果会是恰好一张。
+
 ::anchor{id="thm-sphere-decomposition"}
 **定理**　(1) 次数不超过$N$的多项式在单位球面上的值，全体是直和（direct sum）${H_0\oplus H_1\oplus\dots\oplus H_N}$。(2) 单位球面上连续函数的每个有限维:term[不变子空间]{id="math.representation-theory.invariant-subspace"}（invariant subspace），都是若干个不同的$H_l$的直和。
 
@@ -150,20 +156,20 @@ $$
 任取${g\in U}$。${g-P_jg}$的每一份都是 0，由其二，${g=P_jg}$，它在$H_j$里。$U$和$H_j$维数相同，所以${U=H_j}$。不同的两份只有公共元素 0，所以是不同的$H_l$。
 :::
 
-读法：转动搬得动的、有限维的花样，只有这些$H_l$和它们的拼盘。每个整数$l$恰好一份。
+读法：转动搬得动的、有限维的花样，只有这些$H_l$和它们的拼盘。每个非负整数$l$恰好一份。
 
 足够光滑的函数，也能[写成各个$l$的一份一份之和](lesson:math.pde.spherical-harmonics#thm-sh-expansion)，不过一般要无穷多份。
 
 半整数的一个也没有，理由现在一句话就说得完。绕任何一根轴转满一圈，球面上的每一点都回到原处，函数的值当然也回来。半整数的$V_j$转一圈却要[变号](lesson:math.representation-theory.su2-representations#thm-half-integer-not-so3)。
 
-量子力学的[角动量算符](lesson:physics.quantum-mechanics.angular-momentum)第 6 题，硬把${l=\frac12}$的函数写出来，算到一半才发现梯子搭不成。那里只排除了$\frac12$。这里所有的半整数一次说完：:term[自旋]{id="physics.quantum-mechanics.spin"}（spin）$\frac12$不可能是球面上的某种花样。
+量子力学的[角动量算符](lesson:physics.quantum-mechanics.angular-momentum)第 6 题走得更远：就算准许函数转一圈变号，${l=\frac12}$的梯子也搭不成。那里只算了$\frac12$。这里的函数都写在球面上，转一圈必定回来，所有的半整数就一次说完。:term[自旋]{id="physics.quantum-mechanics.spin"}（spin）$\frac12$不可能是球面上的某种花样。
 
 ### 新的五个数怎样由旧的来
 
 一组有五个数，另一组也有五个数，中间隔着一个五阶矩阵。给它起个名字，半整数的也一起说。
 
 ::anchor{id="def-rotation-matrix-elements"}
-设$j$是$0,\frac12,1,\dots$中的一个，$\ket{j,m}$是:term[自旋$j$的表示]{id="math.representation-theory.spin-j-representation"}（spin-$j$ representation）里权为$m$的正交规范基，相位照升降的系数都不为负来配。对${U\in\SU(2)}$，由${U\ket{j,m}=\sum_{m'}D^j_{m'm}(U)\ket{j,m'}}$定出的$2j+1$阶矩阵$D^j(U)$，叫作:term[维格纳$D$矩阵]{id="math.representation-theory.wigner-d-matrix"}（Wigner D-matrix）。
+设$j$是$0,\frac12,1,\dots$中的一个。在:term[自旋$j$的表示]{id="math.representation-theory.spin-j-representation"}（spin-$j$ representation）里取定一个:term[不变内积]{id="math.representation-theory.invariant-inner-product"}（invariant inner product）。$\ket{j,m}$是:term[权]{id="math.representation-theory.weight"}为$m$的正交规范基，相位照升降的系数都不为负来配。对${U\in\SU(2)}$，由${U\ket{j,m}=\sum_{m'}D^j_{m'm}(U)\ket{j,m'}}$定出的$2j+1$阶矩阵$D^j(U)$，叫作:term[维格纳$D$矩阵]{id="math.representation-theory.wigner-d-matrix"}（Wigner D-matrix）。
 
 读法：第$m$列说的是，原来在$m$这一级的状态，转过以后各级占多少。
 
@@ -173,7 +179,7 @@ $$
 R\cdot Y_l^m=\sum_{m'}D^l_{m'm}(R)\,Y_l^{m'} .
 $$
 
-为什么要配好相位：同一个权的基向量，乘上模为 1 的数还是正交规范的。相位不说定，矩阵就定不下来。只剩一个公共的相位没有定，它不影响矩阵。
+为什么要配好相位：同一个权的基向量，乘上模为 1 的数还是正交规范的。相位不说定，矩阵就定不下来。只剩一个公共的相位没有定，它不影响矩阵。不变内积也只差一个正的倍数，换一个，矩阵不变。
 
 一组的系数是$a_{lm}$，花样就是${f=\sum a_{lm}Y_l^m}$。转过以后，新的系数是
 
@@ -185,7 +191,9 @@ $$
 
 边界情况：绕$z$轴转$\alpha$时，矩阵是对角的，对角线上是$e^{-im\alpha}$。这时每个数只变相位，大小不变。两组只要北极相同，经度从哪里量起不要紧。
 
-北极一动，就搅起来了，拿${l=1}$写开来看。绕$y$轴转$\beta$，北极转到$(\sin\beta,0,\cos\beta)$。花样$z$就成了${z\cos\beta+x\sin\beta}$。这是中间的一列，另外两列照样算。
+北极一动，就搅起来了，拿${l=1}$写开来看。绕$y$轴转$\beta$，北极转到$(\sin\beta,0,\cos\beta)$。花样$z$就成了${z\cos\beta+x\sin\beta}$。
+
+再换回球谐函数，${z=\sqrt{\frac{4\pi}3}\,Y_1^0}$，${x=\sqrt{\frac{2\pi}3}\,(Y_1^{-1}-Y_1^1)}$。代进去，就是中间的一列。里面一正一负，是从$x$的这条式子里来的。另外两列照样算。
 
 行和列都从${m=1}$排到${m=-1}$。记${c=\cos\beta}$，${s=\sin\beta}$，结果是
 
@@ -199,7 +207,7 @@ $$
 **定理**　设$l$是非负整数，${R\in\SO(3)}$，$\beta$是$z$轴和转过以后的$z$轴$R\uv z$的夹角。则${D^l_{00}(R)=P_l(\cos\beta)}$。
 
 :::proof
-**证明**：看${R\cdot Y_l^0=\sum_{m'}D^l_{m'0}(R)Y_l^{m'}}$在北极$\uv z$处的值。${m'\ne0}$的$Y_l^{m'}$在北极是 0，右边只剩$D^l_{00}(R)\,Y_l^0(\uv z)$。
+**证明**：看${R\cdot Y_l^0=\sum_{m'}D^l_{m'0}(R)Y_l^{m'}}$在北极$\uv z$处的值。${m'\ne0}$的$Y_l^{m'}$含有因子$\sin\theta$，在北极是 0。右边只剩$D^l_{00}(R)\,Y_l^0(\uv z)$。
 
 左边是$Y_l^0(R^{-1}\uv z)$。这个函数是常数乘$P_l$，只看和$z$轴夹角的余弦，这里是
 
@@ -218,7 +226,7 @@ $$
 **定理**　设$f$是单位球面上的连续函数，${a_{lm}=\langle Y_l^m,f\rangle}$。对每个$l$，$\sum_{m=-l}^l\lvert a_{lm}\rvert^2$不因$f$换成$R\cdot f$而改变，${R\in\SO(3)}$。
 
 :::proof
-**证明**：$H_l$是:term[酉表示]{id="math.representation-theory.unitary-representation"}（unitary representation），$Y_l^m$是它的正交规范基，所以$D^l(R)$是酉矩阵（unitary matrix）。前面已经说过，取出$l$的一份和转动能换先后。所以新的$2l+1$个数，是旧的排成一列，左乘一个酉矩阵。长度的平方不变。
+**证明**：$H_l$是:term[酉表示]{id="math.representation-theory.unitary-representation"}（unitary representation），$Y_l^m$是它的正交规范基，所以$D^l(R)$是酉矩阵（unitary matrix）。取出$l$的一份和转动[能换先后](lesson:math.representation-theory.spherical-harmonics-so3#thm-sphere-decomposition)，见那条定理的证明。所以新的$2l+1$个数，是旧的排成一列，左乘一个酉矩阵。长度的平方不变。
 :::
 
 读法：每个$l$有自己的一份「长度」，换轴改不了它。
@@ -238,7 +246,9 @@ ${l=2}$的花样比箭头复杂。$f$是实的，就能写成${f(\uv n)=\uv n\T 
 
 它们的和是 0，自由的只有两个数。一个可以取特征值的平方和，它和五个数的平方和成正比。另一个可以取$Q$的行列式。
 
-所以${l=2}$的账要对两笔：平方和，行列式。两笔都对上，三个特征值就一样，两个花样一定能转到一起。五个数里，三个只说北极和经度取在哪里，真正属于天空的是两个。$l$再大，要对的账更多，这里不讲。
+所以${l=2}$的账要对两笔：平方和，行列式。特征值是一个三次方程的三个根，和、平方和、乘积一知道，方程的系数就定了。两笔都对上，三个特征值就一样，两个花样一定能转到一起。
+
+五个数里，三个只说北极和经度取在哪里，真正属于天空的是两个。$l$再大，要对的账更多，这里不讲。
 
 边界情况：$2z^2-x^2-y^2$和$\sqrt3(x^2-y^2)$，平方和一样。前一个绕$z$轴怎样转都不变，后一个绕哪根轴都没有这样的对称。行列式一个是 2，一个是 0。
 
@@ -246,7 +256,7 @@ ${l=2}$的花样比箭头复杂。$f$是实的，就能写成${f(\uv n)=\uv n\T 
 
 月亮的引力把地球拉长一点，坚实的地面也跟着起伏，一天两回，每回几十厘米。引力里起作用的，主要是${l=2}$的一层，有五种花样。随地球自转，它们有的半天一变，有的一天一变，有的要半个月。
 
-地面在每一种花样下要升多高？看上去要量五个系数，还要防着一种花样引起另一种起伏，那就是$5\times5$个数。1909 年，勒夫（Augustus Love）只用了一个数。凭什么？
+地面在每一种花样下要升多高？看上去要量五个系数，还要防着一种花样引起另一种起伏，那就是$5\times5$个数。1909 年，勒夫（Augustus Love）说，管地面升降的，一个数就够。凭什么？
 
 把地球设想成不自转的球，里面一层一层，每一层各处都一样，力变得又很慢。那么花样转一下，起伏也只是跟着转一下。地球认不出方向。
 
@@ -256,14 +266,16 @@ ${l=2}$的花样比箭头复杂。$f$是实的，就能写成${f(\uv n)=\uv n\T 
 :::proof
 **证明**：设$H_l$里被$T$变成 0 的函数组成$K$。怎样转都不出$K$，而$H_l$不可约。所以$K$只有两种可能，$\{0\}$或整个$H_l$。是后一种时，取${\lambda_l=0}$。
 
-是前一种时，$T(H_l)$是有限维的:term[不变子空间]{id="math.representation-theory.invariant-subspace"}（invariant subspace），和$H_l$:term[等价]{id="math.representation-theory.equivalent-representations"}（equivalent）。由球面函数的那条拆分定理，它是几个$H_k$的直和。它不可约，又和$H_l$等价，只能就是$H_l$。
+是前一种时，$T(H_l)$是有限维的:term[不变子空间]{id="math.representation-theory.invariant-subspace"}（invariant subspace），和$H_l$:term[等价]{id="math.representation-theory.equivalent-representations"}（equivalent）。由[球面函数的拆分](lesson:math.representation-theory.spherical-harmonics-so3#thm-sphere-decomposition)，它是几个$H_k$的直和。它不可约，又和$H_l$等价，只能就是$H_l$。
 
 于是$T$把$H_l$变成自己，又和转动能换先后。由[舒尔引理](lesson:math.representation-theory.schur-lemma#thm-schur-scalar)，它是乘一个数。
 :::
 
 读法：一台机器只要认不出方向，它对每一层花样就只能做一件事：整个乘一个数。层和层之间不会串，同一层的几种花样也不会厚此薄彼。
 
-拿一层处处听从引力的水来比，水面升 1 米的地方，地面升约 0.6 米。在设想的地球上，五种花样都是这个数，它叫作勒夫数（Love number）。真的地球稍扁，又在自转，几种花样的数略有出入，都离 0.6 不远。
+拿一层处处听从引力的水来比，水面升 1 米的地方，地面升约 0.6 米。在设想的地球上，五种花样都是这个数，它是勒夫数（Love number）里的一个。
+
+真的地球稍扁，又在自转，几种花样的数略有出入，多半离 0.6 不远。一天一变的里头有个别的，正好碰上液态地核的共振，差得就多了。
 
 手边还有两个例子。$\Delta_S$和转动能换先后，它在$H_l$上乘的是$-l(l+1)$。把每一点换到正对面，${f(\uv n)\to f(-\uv n)}$，也能换先后，乘的是$(-1)^l$。解微分方程和数次数得来的这两个数，都不可能和$m$有关。
 
@@ -338,7 +350,7 @@ $$
 
 邻居的方向，画成球面上的一张图，哪边有邻居，哪边就亮。每一团朝哪边歪，事先不知道。该去看第几层的系数？
 
-**为什么想到这么做**：排得正好时，这张图在正二十面体的 60 个旋转下都不变。取出$l$的一份和转动能换先后，所以每一份$P_lf$也都不变。$H_l$里要是没有不为零的不动的函数，那一层就一定是 0，看也白看。
+**为什么想到这么做**：排得正好时，这张图在正二十面体的 60 个旋转下都不变。取出$l$的一份和转动[能换先后](lesson:math.representation-theory.spherical-harmonics-so3#thm-sphere-decomposition)，所以每一份$P_lf$也都不变。$H_l$里要是没有不为零的不动的函数，那一层就一定是 0，看也白看。
 
 **推导**：不动的函数有几维，就是:term[平凡表示]{id="math.representation-theory.trivial-representation"}（trivial representation）在$H_l$里出现几次。60 个旋转是有限群，这个数是[特征标的平均](lesson:math.representation-theory.orthogonality-relations#thm-multiplicity)。转$\alpha$的:term[特征标]{id="math.representation-theory.character"}（character）[算过](lesson:math.representation-theory.su2-representations#thm-su2-character)，是
 
@@ -372,10 +384,10 @@ $$
 
 **白话**：正二十面体太圆了。拿粗到细的筛子一层层去筛，前五层都当它是个均匀的球。晶体里常见的立方体排法没有这么圆，${l=4}$的一层就露出来了。
 
-他们用的正是这样的不变量。模拟的液体冷到凝固点以下约一成，二十面体的朝向就开始隔着许多原子彼此看齐。
+模拟的液体冷到凝固点以下约一成，二十面体的朝向就开始隔着许多原子彼此看齐。两年后的长文里，他们用来分辨各种小团的，正是这样的平方和，还有一种三次的不变量。
 
 ## 常见误区
 
 - 「换了轴，$m$只是换了编号，还是原来那五个数。」例 1 里，一个 1 和四个 0，变成了五个都不是 0 的数。留得住的是整个$H_l$，不是单个的$Y_l^m$。
-- 「$H_2$拆不开，所以里面随便两个花样，都能互相转过去。」转不过去。$2z^2-x^2-y^2$绕一根轴对称，转到哪里都还绕一根轴对称，变不成$xy$。拆不开，说的是没有更小的:term[不变子空间]{id="math.representation-theory.invariant-subspace"}（invariant subspace），要转了再相加，才走得遍。
+- 「$H_2$拆不开，所以里面随便两个花样，都能互相转过去。」转不过去。$2z^2-x^2-y^2$绕一根轴对称，转到哪里都还绕一根轴对称，变不成$xy$。拆不开，说的是没有更小的:term[不变子空间]{id="math.representation-theory.invariant-subspace"}（invariant subspace），没有说光靠转动就能从一个走到另一个。
 - 「平方和不变，所以换轴只是五个数重新分一分，怎样分都行。」一次转动只有三个可以调的数，配不出五维里的每一种转法。行列式就是它碰不到的。
