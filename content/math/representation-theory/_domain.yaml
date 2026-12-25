@@ -518,3 +518,30 @@ glossary:
       球面上的函数按$Y_l^m$展开，系数是$a_{lm}$时，$C_l=\frac1{2l+1}\sum_m\lvert a_{lm}\rvert^2$，它不随坐标轴的取法变。
     definedIn: math.representation-theory.spherical-harmonics-so3
     anchor: def-angular-power-spectrum
+  - id: math.representation-theory.isotypic-component
+    zh: |
+      同型分量
+    en: |
+      isotypic component
+    brief: |
+      有限群的表示$V$里，和一个取定的不可约表示等价的不变子空间，全部加起来得到的子空间。它只由$V$定，不看怎样拆。
+    definedIn: math.representation-theory.projection-operators
+    anchor: def-isotypic-component
+  - id: math.representation-theory.projection-operator
+    zh: |
+      投影算符
+    en: |
+      projection operator
+    brief: |
+      有限群的$P_i=\frac{d_i}{\lvert G\rvert}\sum_g\overline{\chi_i(g)}\rho(g)$，$\chi_i$是$d_i$维的不可约特征标。它把向量投影到这一种的同型分量。
+    definedIn: math.representation-theory.projection-operators
+    anchor: thm-projection-formula
+  - id: math.representation-theory.accidental-degeneracy
+    zh: |
+      偶然简并
+    en: |
+      accidental degeneracy
+    brief: |
+      算子和有限群$G$的表示交换，某个特征值的全部特征向量连同$\vb 0$组成的表示却可约。重数比$G$逼出来的多，换更大的群看未必偶然。
+    definedIn: math.representation-theory.projection-operators
+    anchor: def-accidental-degeneracy
