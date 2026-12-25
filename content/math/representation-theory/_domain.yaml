@@ -383,3 +383,39 @@ glossary:
       有限群的表示$V$拆成不可约表示的直和，和不可约表示$U$等价的份数。它等于特征标的内积$\langle\chi_U,\chi_V\rangle$，和怎样拆无关。
     definedIn: math.representation-theory.orthogonality-relations
     anchor: def-multiplicity
+  - id: math.representation-theory.lie-algebra-representation
+    zh: |
+      李代数的表示
+    en: |
+      representation of a Lie algebra
+    brief: |
+      给李代数的每个$X$线性地配一个线性算子$\varphi(X)$，守住括号：$\varphi([X,Y])=\varphi(X)\varphi(Y)-\varphi(Y)\varphi(X)$。
+    definedIn: math.representation-theory.su2-representations
+    anchor: def-lie-algebra-representation
+  - id: math.representation-theory.spin-j-representation
+    zh: |
+      自旋$j$的表示
+    en: |
+      spin-$j$ representation
+    brief: |
+      $\SU(2)$的$2j+1$维不可约表示$V_j$，$j=0,\frac12,1,\dots$，可以写在两个复变量的$2j$次齐次多项式上。
+    definedIn: math.representation-theory.su2-representations
+    anchor: def-spin-j-representation
+  - id: math.representation-theory.weight
+    zh: |
+      权
+    en: |
+      weight
+    brief: |
+      $\SU(2)$的表示里，绕$z$轴转$\theta$时有的向量只乘上$e^{-im\theta}$，这样的$m$叫权。它是整数或整数加$\frac12$。
+    definedIn: math.representation-theory.su2-representations
+    anchor: def-weight
+  - id: math.representation-theory.haar-measure
+    zh: |
+      哈尔测度
+    en: |
+      Haar measure
+    brief: |
+      给紧群的各部分配的份量，总份量为$1$，左右乘一个元素都不变，恰有一种。用它可以对整个群求平均。
+    definedIn: math.representation-theory.su2-representations
+    anchor: def-haar-measure
