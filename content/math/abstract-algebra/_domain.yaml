@@ -1058,6 +1058,24 @@ glossary:
       不是代数数的复数，非零的有理系数多项式都不以它为根。$e$和$\pi$都是。
     definedIn: math.abstract-algebra.field-extensions
     anchor: def-transcendental-number
+  - id: math.abstract-algebra.splitting-field
+    zh: |
+      分裂域
+    en: |
+      splitting field
+    brief: |
+      设$f\in F[x]$的次数不小于 1。$F$的扩张$E$使$f$拆成一次因式之积，并且$E$由$F$和$f$的根生成，就叫$f$在$F$上的分裂域。
+    definedIn: math.abstract-algebra.splitting-fields
+    anchor: def-splitting-field
+  - id: math.abstract-algebra.formal-derivative
+    zh: |
+      形式导数
+    en: |
+      formal derivative
+    brief: |
+      系数取自任何域的多项式，照规矩把每项$ax^k$换成$kax^{k-1}$、常数换成 0，得到的多项式。不取极限。
+    definedIn: math.abstract-algebra.splitting-fields
+    anchor: def-formal-derivative
   - id: math.abstract-algebra.constructible-number
     zh: |
       可作图数

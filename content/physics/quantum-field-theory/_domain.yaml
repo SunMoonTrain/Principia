@@ -55,4 +55,49 @@ macros:
     ^{\mathsf{H}}
   \sgn: |
     \operatorname{sgn}
-glossary: []
+glossary:
+  - id: physics.quantum-field-theory.reduced-compton-wavelength
+    zh: |
+      约化康普顿波长
+    en: |
+      reduced Compton wavelength
+    brief: |
+      质量是$m$的粒子（${m>0}$）的长度$\bar\lambda=\frac\hbar{mc}$，电子的是$386\,\mathrm{fm}$。位置要定到比它还准，就可能造出新的粒子。
+    definedIn: physics.quantum-field-theory.klein-paradox
+    anchor: def-reduced-compton-wavelength
+  - id: physics.quantum-field-theory.klein-gordon-equation
+    zh: |
+      克莱因-戈尔登方程
+    en: |
+      Klein–Gordon equation
+    brief: |
+      没有自旋的粒子的相对论方程，由$E^2=p^2c^2+m^2c^4$把能量、动量换成求导得来；有静电势能$V$时，$E$换成$E-V$。
+    definedIn: physics.quantum-field-theory.klein-paradox
+    anchor: def-klein-gordon
+  - id: physics.quantum-field-theory.klein-paradox
+    zh: |
+      克莱因佯谬
+    en: |
+      Klein paradox
+    brief: |
+      静电势能的台阶高过$E+mc^2$（$E$含静能）时，墙里又有不衰减的波。说的是正反粒子成对产生，不是一个粒子穿了过去。
+    definedIn: physics.quantum-field-theory.klein-paradox
+    anchor: def-klein-paradox
+  - id: physics.quantum-field-theory.schwinger-field
+    zh: |
+      临界电场
+    en: |
+      Schwinger critical field
+    brief: |
+      $\mathcal E_{\mathrm c}=\frac{m^2c^3}{e\hbar}$，电子的约$1.32\times10^{18}\,\mathrm{V/m}$。静电场远弱于它时，真空造对的机会按指数变小。
+    definedIn: physics.quantum-field-theory.klein-paradox
+    anchor: def-schwinger-field
+  - id: physics.quantum-field-theory.natural-units
+    zh: |
+      自然单位
+    en: |
+      natural units
+    brief: |
+      取$\hbar=c=1$的单位制：质量、动量、能量同一种单位，长度、时间是能量的倒数。换回来用$\hbar c=197.327\,\mathrm{MeV\cdot fm}$。
+    definedIn: physics.quantum-field-theory.klein-paradox
+    anchor: def-natural-units

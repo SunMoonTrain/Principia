@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" width="640" height="310" font-size="14" fill="currentColor">
+  <!-- 能量 1 J = 50 px，零点在 y = 95。三角形：−2 → 195，+1 → 45。直线：∓√2 → 165.7、24.3，0 → 95。 -->
+  <g stroke="currentColor" fill="none">
+    <path d="M70 212L70 12"/><path d="M66 19L70 10L74 19"/>
+    <path d="M65 45L70 45M65 95L70 95M65 145L70 145M65 195L70 195"/>
+  </g>
+  <g text-anchor="end" font-size="12">
+    <text x="60" y="49">1</text><text x="60" y="99">0</text><text x="60" y="149">−1</text><text x="60" y="199">−2</text>
+  </g>
+  <text x="80" y="20" font-size="12">能量，以 J 为单位</text>
+  <path d="M70 95L610 95" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="3 4"/>
+  <g stroke="currentColor" stroke-width="2.5">
+    <path d="M170 45L220 45M240 45L290 45M195 195L265 195"/>
+    <path d="M430 24.3L500 24.3M430 95L500 95M430 165.7L500 165.7"/>
+  </g>
+  <g font-size="12">
+    <text x="300" y="49">J</text><text x="275" y="199">−2J</text>
+    <text x="510" y="28">√2 J</text><text x="510" y="90">0</text><text x="510" y="170">−√2 J</text>
+  </g>
+  <g stroke="var(--accent, #2563eb)" stroke-width="2.4" fill="var(--accent, #2563eb)">
+    <path d="M220 208L220 188" fill="none"/><path d="M216 190L220 180L224 190Z" stroke="none"/>
+    <path d="M240 182L240 202" fill="none"/><path d="M236 200L240 210L244 200Z" stroke="none"/>
+    <path d="M455 178.7L455 158.7" fill="none"/><path d="M451 160.7L455 150.7L459 160.7Z" stroke="none"/>
+    <path d="M475 152.7L475 172.7" fill="none"/><path d="M471 170.7L475 180.7L479 170.7Z" stroke="none"/>
+  </g>
+  <g stroke="currentColor" fill="none"><path d="M210 268L250 268L230 233.4Z"/><path d="M425 255L505 255"/></g>
+  <g><circle cx="210" cy="268" r="6"/><circle cx="250" cy="268" r="6"/><circle cx="230" cy="233.4" r="6"/><circle cx="425" cy="255" r="6"/><circle cx="465" cy="255" r="6"/><circle cx="505" cy="255" r="6"/></g>
+  <g text-anchor="middle"><text x="230" y="298">围成三角形，一共 −4J</text><text x="465" y="298">排成一条线，约 −2.83J</text></g>
+</svg>
