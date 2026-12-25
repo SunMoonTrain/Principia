@@ -221,3 +221,21 @@ glossary:
       $\lambda=\sqrt{\frac m{\mu_0n_{\mathrm s}e^2}}$。照伦敦方程，平行于表面的恒定磁场钻进厚的超导体，每深入$\lambda$变为$\frac1e$。
     definedIn: physics.condensed-matter.meissner-effect
     anchor: thm-penetration
+  - id: physics.condensed-matter.tight-binding-approximation
+    zh: |
+      紧束缚近似
+    en: |
+      tight-binding approximation
+    brief: |
+      每个原子只留一个状态，不同原子的互相正交，电子只能跳到最近的邻居，每跳一步的矩阵元是$-t$。$t$是跳动的能量，不是时间。
+    definedIn: physics.condensed-matter.tight-binding
+    anchor: def-tight-binding
+  - id: physics.condensed-matter.dirac-point
+    zh: |
+      狄拉克点
+    en: |
+      Dirac point
+    brief: |
+      二维晶体的$\vb k$空间里两个能带相碰的点，从它往哪个方向走，两带的能量差起初都和走开的距离成正比。
+    definedIn: physics.condensed-matter.tight-binding
+    anchor: def-dirac-point

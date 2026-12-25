@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 250" width="660" height="250" font-size="14" fill="currentColor">
+  <!-- 每支箭头长 90。第一支朝右，后两支的方向角：左幅 40、100 度，中幅 120、240 度，右幅 -120、-240 度（逆时针为正，纵轴向上）。 -->
+  <g fill="none" stroke="currentColor" stroke-width="2.200">
+    <path d="M60 185L150 185M142.1 180.7L150 185L142.1 189.3"/>
+    <path d="M150 185L218.9 127.1M210.1 128.9L218.9 127.1L215.7 135.5"/>
+    <path d="M218.9 127.1L203.3 38.5M200.4 47L203.3 38.5L208.9 45.5"/>
+    <path d="M300 185L390 185M382.1 180.7L390 185L382.1 189.3"/>
+    <path d="M390 185L345 107.1M345.2 116.1L345 107.1L352.7 111.7"/>
+    <path d="M345 107.1L300 185M307.7 180.3L300 185L300.2 176"/>
+    <path d="M500 107L590 107M582.1 102.7L590 107L582.1 111.3"/>
+    <path d="M590 107L545 184.9M552.7 180.3L545 184.9L545.2 175.9"/>
+    <path d="M545 184.9L500 107M500.2 116L500 107L507.7 111.7"/>
+  </g>
+  <path d="M60 185L203.3 38.5M194.7 41.1L203.3 38.5L200.9 47.2" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.200" stroke-dasharray="6 4"/>
+  <text x="113.7" y="105.8" font-style="italic" font-weight="bold" fill="var(--accent, #2563eb)">f</text>
+  <path d="M60 185h0M300 185h0M500 107h0" fill="none" stroke="var(--accent, #2563eb)" stroke-width="9" stroke-linecap="round"/>
+  <text x="105" y="205" text-anchor="middle">1</text>
+  <text x="345" y="205" text-anchor="middle">1</text>
+  <text x="545" y="97" text-anchor="middle">1</text>
+  <text x="125" y="238" text-anchor="middle">一般的 k，和不是 0</text>
+  <text x="345" y="238" text-anchor="middle">120°、240°，回到起点</text>
+  <text x="545" y="238" text-anchor="middle">−120°、−240°，也回到起点</text>
+</svg>
