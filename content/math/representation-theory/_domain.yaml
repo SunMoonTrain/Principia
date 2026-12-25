@@ -572,3 +572,48 @@ glossary:
       算子和有限群$G$的表示交换，某个特征值的全部特征向量连同$\vb 0$组成的表示却可约。重数比$G$逼出来的多，换更大的群看未必偶然。
     definedIn: math.representation-theory.projection-operators
     anchor: def-accidental-degeneracy
+  - id: math.representation-theory.point-group
+    zh: |
+      点群
+    en: |
+      point group
+    brief: |
+      把分子每个原子的平衡位置都送到同种原子平衡位置的三阶正交矩阵，全体组成的群。原点在质心，同种指元素和质量都相同。
+    definedIn: math.representation-theory.molecular-vibrations
+    anchor: def-point-group
+  - id: math.representation-theory.mulliken-symbol
+    zh: |
+      马利肯记号
+    en: |
+      Mulliken symbol
+    brief: |
+      点群的不可约表示的名字：1 维用$A$或$B$，2 维用$E$，3 维用$T$。点群里有反演时，反演下不变的加下标$g$，变号的加$u$。
+    definedIn: math.representation-theory.molecular-vibrations
+    anchor: def-mulliken-symbol
+  - id: math.representation-theory.infrared-active
+    zh: |
+      红外活性
+    en: |
+      infrared active
+    brief: |
+      孤立分子的一组简正模振动时，电偶极矩在位移的一次项上跟着变，就说它有红外活性。它能吸收同一频率的红外光。
+    definedIn: math.representation-theory.molecular-vibrations
+    anchor: def-infrared-active
+  - id: math.representation-theory.raman-active
+    zh: |
+      拉曼活性
+    en: |
+      Raman active
+    brief: |
+      孤立分子的一组简正模振动时，极化率在位移的一次项上跟着变，就说它有拉曼活性。散射光里会多出和入射光差这个频率的线。
+    definedIn: math.representation-theory.molecular-vibrations
+    anchor: def-raman-active
+  - id: math.representation-theory.mutual-exclusion-rule
+    zh: |
+      互斥规则
+    en: |
+      rule of mutual exclusion
+    brief: |
+      孤立的分子有反演中心时，没有一组简正模既有红外活性，又有拉曼活性。一组简正模也可以两样都没有。
+    definedIn: math.representation-theory.molecular-vibrations
+    anchor: thm-mutual-exclusion
