@@ -1094,3 +1094,21 @@ glossary:
       形如$2^{2^m}+1$的素数，$m$是非负整数。已知的只有 3、5、17、257、65537。
     definedIn: math.abstract-algebra.constructibility
     anchor: def-fermat-prime
+  - id: math.abstract-algebra.field-automorphism
+    zh: |
+      域的自同构
+    en: |
+      field automorphism
+    brief: |
+      域到它自己的环同构：一一对应，并且保持加法、乘法。例如$\Q(\sqrt2)$上把$a+b\sqrt2$送到$a-b\sqrt2$，$a$、$b$是有理数。
+    definedIn: math.abstract-algebra.galois-groups
+    anchor: def-field-automorphism
+  - id: math.abstract-algebra.galois-group
+    zh: |
+      伽罗瓦群
+    en: |
+      Galois group
+    brief: |
+      设$E/F$是域扩张。$E$的自同构里不动$F$的每个元素的，对复合组成的群，记作$\Gal(E/F)$。$E$是$f$的分裂域时，也叫$f$在$F$上的伽罗瓦群。
+    definedIn: math.abstract-algebra.galois-groups
+    anchor: def-galois-group
