@@ -671,3 +671,39 @@ glossary:
       $n$格的杨图里，一格的钩长是它自己、同一行右边、同一列下边一共的格数。$n!$除以全部钩长之积，得标准杨表的张数。
     definedIn: math.representation-theory.young-diagrams
     anchor: def-hook-length
+  - id: math.representation-theory.riemann-silberstein-vector
+    zh: |
+      黎曼-西尔伯斯坦矢量
+    en: |
+      Riemann–Silberstein vector
+    brief: |
+      由同一处、同一刻的电场和磁场合成的复矢量$\vb E+ic\vb B$。沿一根轴推进，它就像绕那根轴转了一个虚的角。
+    definedIn: math.representation-theory.lorentz-representations
+    anchor: def-riemann-silberstein
+  - id: math.representation-theory.complexification
+    zh: |
+      复化
+    en: |
+      complexification
+    brief: |
+      把实李代数的系数放宽到复数，由形如$X+iY$的式子组成的复李代数，括号照复数系数展开。$X$、$Y$取自原来的李代数。
+    definedIn: math.representation-theory.lorentz-representations
+    anchor: def-complexification
+  - id: math.representation-theory.weyl-spinor
+    zh: |
+      外尔旋量
+    en: |
+      Weyl spinor
+    brief: |
+      两个复分量的量。坐标照$A\in\SL(2,\C)$变时，右手的乘$A$，左手的乘$(A\HT)^{-1}$。只看空间转动，两种没有分别。
+    definedIn: math.representation-theory.lorentz-representations
+    anchor: def-weyl-spinor
+  - id: math.representation-theory.dirac-spinor
+    zh: |
+      狄拉克旋量
+    en: |
+      Dirac spinor
+    brief: |
+      一个左手外尔旋量和一个右手外尔旋量排成的四个复分量，记作$(\psi_L,\psi_R)$。它不是四维矢量。照镜子时，两份对调。
+    definedIn: math.representation-theory.lorentz-representations
+    anchor: def-dirac-spinor
