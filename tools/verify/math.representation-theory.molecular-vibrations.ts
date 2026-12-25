@@ -2,8 +2,9 @@
 // 只按题意计算，不读标准答案；比对在 lib.ts 的 runVerification 里做。
 // 单独运行：npx tsx tools/verify/math.representation-theory.molecular-vibrations.ts
 //
-// 办法：不用特征标。由原子的位置枚举对称操作，随便取一个势能的矩阵 K、一个电偶极矩的矩阵、一个极化率的矩阵，
+// 办法一，不用特征标。由原子的位置枚举对称操作，随便取一个势能的矩阵 K、一个电偶极矩的矩阵、一个极化率的矩阵，
 // 对全体操作求平均，得到合对称、别的都不特殊的一套。直接解小振动，数频率，再看每个频率的花样推不推得动两样东西。
+// 办法二，p1、p3 用。只数不挪的原子，写出振动的迹，再和写成矩阵元素的式子的几行不可约特征标做内积。
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
@@ -178,8 +179,31 @@ const ring = (n: number, r: number, kind: string, mass: number): Atom[] =>
 const six = (r: number): Atom[] => [0, 1, 2].flatMap((k) => [r, -r].map((s): Atom =>
   ({ kind: 'F', mass: 19, at: [0, 1, 2].map((x) => (x === k ? s : 0)) })));
 
+/** 办法二：rows 是几行不可约特征标，写成操作矩阵的函数；要把振动空间拆完。返回两边都允许、两边都禁止的份数和总份数。 */
+type Row = (r: Matrix) => number;
+const trace = (r: Matrix): number => r[0][0] + r[1][1] + r[2][2];
+const symmetricSquare: Row = (r) => (trace(r) ** 2 + trace(times(r, r))) / 2;
+
+function byCharacters(input: readonly Atom[], rows: readonly Row[]): { both: number; neither: number; total: number } {
+  const atoms = centred(input);
+  const ops = operations(atoms);
+  const mean = (u: Row, v: Row): number => Math.round((ops.reduce((s, r) => s + u(r) * v(r), 0) / ops.length) * 1e6) / 1e6;
+  const vibration: Row = (r) => {
+    const kept = (shuffle(atoms, r) ?? []).filter((t, j) => t === j).length;
+    return (kept - 1) * trace(r) - det3(r) * (trace(r) - (isLinear(atoms) ? r[2][2] : 0));
+  };
+  const parts = rows.map((row) => {
+    assert(mean(row, row) === 1, '办法二：这一行应当不可约');
+    return { copies: mean(row, vibration), ir: mean(row, trace) > 0, raman: mean(row, symmetricSquare) > 0 };
+  });
+  assert(parts.reduce((s, p) => s + p.copies ** 2, 0) === mean(vibration, vibration), '办法二：几行要把振动空间拆完');
+  const count = (ok: (p: (typeof parts)[number]) => boolean): number => parts.filter(ok).reduce((s, p) => s + p.copies, 0);
+  return { both: count((p) => p.ir && p.raman), neither: count((p) => !p.ir && !p.raman), total: count(() => true) };
+}
+
 const infrared = (s: readonly Line[]): number => s.filter((l) => l.infrared).length;
 const raman = (s: readonly Line[]): number => s.filter((l) => l.raman).length;
+const both = (s: readonly Line[]): number => s.filter((l) => l.infrared && l.raman).length;
 const folds = (s: readonly Line[]): string => s.map((l) => l.fold).sort().join();
 
 // 几个常见的分子，p2 拿来逐条试
@@ -192,20 +216,31 @@ const library: Record<string, Atom[]> = {
   六氟化硫: [atom('S', 32, 0, 0, 0), ...six(1.56)],
   苯: [...ring(6, 1.4, 'C', 12), ...ring(6, 2.48, 'H', 1)],
   正三角形: ring(3, 1, 'X', 16),
+  三个一样的排成直线: [atom('X', 16, 0, 0, 0), atom('X', 16, 0, 0, 1), atom('X', 16, 0, 0, -1)],
   正方形: ring(4, 1, 'X', 16),
   正五边形: ring(5, 1, 'X', 16),
   没有对称: [atom('A', 1, 0.1, 0.2, 0.3), atom('B', 2, 1.3, -0.4, 0.2), atom('C', 3, -0.5, 1.1, 0.7), atom('D', 4, 0.4, 0.3, -1.2)],
 };
 
 // ---------------------------------------------------------------------------
-// p1：N—O—N 一条直线
+// p1：认瓶子。二氧化碳红外最多几个频率；笑气排成 N—O—N、N—N—O 时两边都允许的各几个
 // ---------------------------------------------------------------------------
 function p1(): number[] {
-  const s = spectrum(generic([atom('O', 16, 0, 0, 0), atom('N', 14, 0, 0, 1.2), atom('N', 14, 0, 0, -1.2)]));
-  assert(folds(s) === '1,1,2', 'p1：题干说三个频率，弯曲是二重的');
-  const real = spectrum(generic([atom('N', 14, 0, 0, 0), atom('N', 14, 0, 0, 1.13), atom('O', 16, 0, 0, 2.32)]));
-  assert(infrared(real) === 3 && raman(real) === 3, 'p1：排成 N—N—O 时三个都许');
-  return [infrared(s), raman(s)];
+  const bottles = [[589, 1285, 2224], [667, 2349]];
+  const symmetric = [atom('O', 16, 0, 0, 0), atom('N', 14, 0, 0, 1.2), atom('N', 14, 0, 0, -1.2)];
+  const actual = [atom('N', 14, 0, 0, 0), atom('N', 14, 0, 0, 1.13), atom('O', 16, 0, 0, 2.32)];
+  const dioxide = spectrum(generic(library['二氧化碳']));
+  const [s, a] = [spectrum(generic(symmetric)), spectrum(generic(actual))];
+  for (const x of [dioxide, s, a]) assert(folds(x) === '1,1,2', 'p1：题干说三个频率，弯曲是二重的');
+  // 二氧化碳装不下的那一瓶是笑气，而且 N—O—N 也装不下，N—N—O 装得下
+  const laughing = bottles.map((b, i) => (b.length > infrared(dioxide) ? i + 1 : 0)).filter((i) => i > 0);
+  assert(laughing.length === 1, 'p1：恰好有一瓶不会是二氧化碳');
+  const seen = bottles[laughing[0] - 1].length;
+  assert(seen > infrared(s) && seen <= infrared(a), 'p1：甲瓶的三个频率排除 N—O—N，合得上 N—N—O');
+  const rows: Row[] = [() => 1, (r) => r[0][0] + r[1][1]];
+  const second = [byCharacters(symmetric, [...rows, (r) => r[2][2]]), byCharacters(actual, rows)];
+  assert(second[0].both === both(s) && second[1].both === both(a), 'p1：两种办法要一致');
+  return [laughing[0], both(s), both(a)];
 }
 
 // ---------------------------------------------------------------------------
@@ -216,29 +251,48 @@ function p2(): number[] {
     const m = generic(atoms);
     const lines = spectrum(m);
     const centre = m.ops.some((r) => r.every((row, i) => row.every((x, j) => Math.abs(x + (i === j ? 1 : 0)) < 1e-9)));
-    return { lines, centre, order: m.ops.length };
+    // 点群的大小；一条直线上的分子有无限多个操作
+    return { lines, centre, order: isLinear(m.atoms) ? Infinity : m.ops.length, formula: atoms.map((x) => x.kind).sort().join() };
   });
-  const both = (s: readonly Line[]): boolean => s.some((l) => l.infrared && l.raman);
   const holds = [
-    seen.every((m) => !both(m.lines) || !m.centre),
-    seen.every((m) => both(m.lines) || m.centre),
+    seen.every((m) => both(m.lines) === 0 || !m.centre),
+    seen.every((m) => both(m.lines) > 0 || m.centre),
     seen.every((m) => raman(m.lines) >= 1),
-    seen.every((m) => !m.lines.every((l) => l.infrared && l.raman) || m.order === 1),
+    seen.every((m) => seen.every((k) => m.formula !== k.formula || m.order <= k.order || infrared(m.lines) <= infrared(k.lines))),
     seen.every((m) => infrared(m.lines) <= raman(m.lines)),
   ];
   return holds.flatMap((ok, i) => (ok ? [i + 1] : []));
 }
 
 // ---------------------------------------------------------------------------
-// p3：平面正方形，氙在正中
+// p3：正四面体、正四棱锥（氙在顶上）、平面正方形，两边都允许的各几个；平面正方形两边都禁止的几个
 // ---------------------------------------------------------------------------
 function p3(): number[] {
-  const m = generic([atom('Xe', 131, 0, 0, 0), ...ring(4, 1.95, 'F', 19)]);
-  assert(m.ops.length === 16, 'p3：16 个操作');
-  const s = spectrum(m);
-  const tetra = spectrum(generic([atom('Xe', 131, 0, 0, 0), ...library['四氯化碳'].slice(1)]));
-  assert(infrared(tetra) === 2 && raman(tetra) === 4, 'p3：正四面体是 2 和 4，和六个数对不上');
-  return [infrared(s), raman(s), s.filter((l) => !l.infrared && !l.raman).length];
+  const xenon = atom('Xe', 131, 0, 0, 0);
+  const tetra = [xenon, ...library['四氯化碳'].slice(1)];
+  const pyramid = [{ ...xenon, at: [0, 0, 1.1] }, ...ring(4, 1.6, 'F', 19)];
+  const square = [xenon, ...ring(4, 1.95, 'F', 19)];
+  const lines = [tetra, pyramid, square].map((atoms, i) => {
+    const m = generic(atoms);
+    assert(m.ops.length === [24, 8, 16][i], 'p3：操作 24、8、16 个');
+    return spectrum(m);
+  });
+  assert(lines[1].length === 7 && infrared(lines[1]) === 4 && raman(lines[1]) === 7, 'p3：四棱锥 7 个频率，红外 4，拉曼全许');
+  assert(infrared(lines[2]) === 3 && raman(lines[2]) === 3, 'p3：平面正方形红外 3，拉曼 3');
+  // 不可约特征标写成矩阵元素的式子
+  const flat: Row = (r) => r[0][0] + r[1][1];
+  const saddle: Row = (r) => r[0][0] ** 2 - r[0][1] ** 2;
+  const up: Row = (r) => r[2][2];
+  const product = (...f: Row[]): Row => (r) => f.reduce((s, g) => s * g(r), 1);
+  const second = [
+    byCharacters(tetra, [() => 1, det3, trace, product(trace, det3), (r) => symmetricSquare(r) - 1 - trace(r)]),
+    byCharacters(pyramid, [() => 1, det3, saddle, product(saddle, det3), flat]),
+    byCharacters(square, [() => 1, det3, up, saddle, product(det3, up), product(det3, saddle), product(up, saddle), product(det3, up, saddle), flat, product(flat, det3)]),
+  ];
+  const neither = lines[2].filter((l) => !l.infrared && !l.raman).length;
+  second.forEach((x, i) => assert(x.both === both(lines[i]) && x.total === lines[i].length, 'p3：两种办法要一致'));
+  assert(second[2].neither === neither, 'p3：两边都禁止的，两种办法要一致');
+  return [...lines.map(both), neither];
 }
 
 // ---------------------------------------------------------------------------
@@ -258,9 +312,9 @@ function p4(): number[] {
 export const verification: Verification = {
   lesson: 'math.representation-theory.molecular-vibrations',
   notes: {
-    p1: '三个原子放在 z 轴上，绕轴每 1/12 圈一格取有限子群，随机取合对称的势能、电偶极矩、极化率，解小振动，数哪些频率推得动。同一办法算 N—N—O，三个都许。',
-    p2: '拿十一个分子逐条试。B 的反例是正五边形，D 的反例是水，E 的反例是二氧化碳。A、C 没有反例，另有证明：有反演时，电偶极矩变号、极化率不变号，一组花样不能两样都推动；全体原子照比例朝外挪总是不变的花样，极化率里也总有不变的一份。',
-    p3: '同一办法，平面正方形，16 个操作。正四面体得 2 和 4，和题面的六个数对不上。',
+    p1: '三个原子放在 z 轴上，绕轴每 1/12 圈一格取有限子群，随机取合对称的势能、电偶极矩、极化率，解小振动。二氧化碳红外最多两个，甲瓶三个，所以甲瓶是笑气；N—O—N 也最多两个，N—N—O 三个。再用特征标数一遍两边都允许的，一致。',
+    p2: '拿十二个分子逐条试。B 的反例是正五边形，D 的反例是三个一样的原子排成正三角形和直线，E 的反例是二氧化碳。A、C 没有反例，另有证明：有反演时，电偶极矩变号、极化率不变号，一组花样不能两样都推动；全体原子照比例朝外挪总是不变的花样，极化率里也总有不变的一份。',
+    p3: '三种形状各解一遍小振动，数两样都推得动的频率。再只数不挪的原子，写出振动的迹，和全部不可约特征标做内积，一致。',
     p4: '同一个随机的 K，铀的质量由 238 换成 235，各解一遍小振动，数挪了位置的频率。',
   },
   compute() {

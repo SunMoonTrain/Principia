@@ -5,15 +5,15 @@ title: |
 goal: |
   会由特征标数出对称的分子有几种简正频率、各几重，并判断哪些振动能在红外光谱、拉曼光谱里看到。
 prerequisites: [math.representation-theory.projection-operators, math.representation-theory.tensor-products, physics.analytical-mechanics.small-oscillations, physics.electromagnetism.polarization]
-minutes: 114
+minutes: 125
 summary: |
   像箭头那样变的振动才可能吸收红外，有反演中心时和拉曼互斥。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
 
-1990 年，克雷奇默（Wolfgang Krätschmer）、霍夫曼（Donald Huffman）和同事在氦气里烧石墨棒，得到一撮黑灰。拿红外光照它，显眼的吸收线只有四条。
+1990 年，克雷奇默（Wolfgang Krätschmer）、霍夫曼（Donald Huffman）和同事在氦气里把石墨棒加热到蒸发，得到一撮黑灰。拿红外光照它，显眼的吸收线只有四条。
 
 他们想知道，灰里有没有一种足球形的分子。它叫碳 60，由 60 个碳原子连成，独立的振动方式有 174 种。
 
@@ -90,6 +90,66 @@ $$
 \end{array}
 $$
 
+### 先数出三个频率
+
+九个坐标里，有的运动根本不拉伸什么。整个分子往三个方向平移，绕三根轴各转一点点，原子之间的距离都没有变。这六维不算振动，先减掉。
+
+平移的时候，三支箭头一模一样。动作只是把这支箭头转过来，所以这一份的迹就是$\tr R_g$。
+
+转动要留神。拿分子自己的那面镜子$\sigma_v'$来试。分子在自己的平面里转一点点，箭头都躺在镜面里，照了不变，出一个 1。
+
+绕$y$轴、绕$z$轴转，箭头都垂直于镜面，照了整个反向，各出一个$-1$。三个数加起来是$-1$，$\tr R_g$却是 1，差的正是$\det R_g$。另外三个动作照样试，转动这一份的迹也都是$\det(R_g)\tr R_g$。
+
+从总的迹里减去这两份：
+
+$$
+\begin{array}{lrrrr}
+&e&C_2&\sigma_v&\sigma_v'\\
+\text{位移表示的迹}&9&-1&1&3\\
+\text{平移}&3&-1&1&1\\
+\text{转动}&3&-1&-1&-1\\
+\text{剩下的}&3&1&1&3
+\end{array}
+$$
+
+九维去掉六维，剩三维。这三维再照对称拆开。
+
+$C_{2v}$的四个动作，做两次都复原，两两能换先后。所以:term[不可约表示]{id="math.representation-theory.irreducible-representation"}（irreducible representation）是四种 1 维的，格子里都是 1 或$-1$。右边一列写着，三支坐标箭头各照哪一行变：
+
+$$
+\begin{array}{lrrrrl}
+C_{2v}&e&C_2&\sigma_v&\sigma_v'&\\
+A_1&1&1&1&1&z\\
+A_2&1&1&-1&-1&\\
+B_1&1&-1&1&-1&x\\
+B_2&1&-1&-1&1&y\\
+\text{剩下的}&3&1&1&3&
+\end{array}
+$$
+
+最后一行和$A_1$做内积，得${\frac14(3+1+1+3)=2}$。和$B_2$做内积，得${\frac14(3-1-1+3)=1}$。另外两行都得 0。所以剩下的三维，是两份$A_1$加一份$B_2$。
+
+左边那些字母是化学家的叫法。
+
+::anchor{id="def-mulliken-symbol"}
+:term[点群]{id="math.representation-theory.point-group"}（point group）的不可约表示照这样起名，叫作:term[马利肯记号]{id="math.representation-theory.mulliken-symbol"}（Mulliken symbol）：维数是 1、2、3、4、5 的，依次用$A$或$B$、$E$、$T$、$G$、$H$。只有一根转得次数最多的轴时，绕它转最小的一格配 1 的叫$A$，配$-1$的叫$B$。点群里有反演时，反演配$I$的添下标$g$，配$-I$的添下标$u$。还分不开的，再用数字和撇号区分。
+
+读法：字母说维数，$g$、$u$说反演变不变号。两个字母取自德文的「偶」和「奇」。
+
+为什么另起一套名字：光谱表上一眼就要看出几重。$T$就是三重，$E$就是二重。
+
+边界情况：$A_1$、$A_{1g}$、$A_g$在各自的点群里，都是:term[平凡表示]{id="math.representation-theory.trivial-representation"}（trivial representation）。两种 1 维的互为共轭、又不是实的时，化学表把它们合写成一个$E$。有的书把$T$写成$F$。这里的$E$和单位矩阵无关。
+
+有的点群里，转一格还要接着照一次镜子才算对称。那时$A$、$B$看的是这一步，这里用不到。
+
+水剩下的三份都是 1 维的，一份给一个频率，一共三个。量出来，$A_1$的是 3657 和 1595，$B_2$的是 3756。单位是$\mathrm{cm^{-1}}$，数的是每厘米里有几个波长。它和频率成正比，谱线的位置都用它报。
+
+一个运动方程也没有解，个数就对上了。不过这样数，欠着三笔账，下面一笔一笔还：
+
+- 氢轻氧重，凭什么还能照对称拆？
+- 那六维凭什么减得干净？
+- 一份又为什么只给一个频率？
+
 ### 氢轻氧重，还分得开吗
 
 [弹簧上的小球](lesson:math.representation-theory.projection-operators#thm-symmetry-commutes)那里，每个球一样重，把矩阵$K$照对称切成小块就行。那里留了一件事：质量不全相同怎么办？
@@ -123,11 +183,9 @@ $M$是对角矩阵（diagonal matrix），每个原子的质量在上面写三�
 
 真的分子也这样。普通水里两种伸缩，两个氢出一样多的力。换了一个以后，一种几乎只有氢在动，另一种几乎只有氘在动。
 
-### 平移和转动不算振动
+### 那六维减得干净吗
 
-九个坐标里，有的运动根本不拉伸什么。整体平移，每个原子都是同一支箭头$\vb b$。整体转一点点，第$j$个原子的箭头是$\vb w\times\vb a_j$。
-
-这六维的运动没有回复力，要先拿走。剩下的是哪些？
+整体平移，每个原子都是同一支箭头$\vb b$。整体转一点点，第$j$个原子的箭头是$\vb w\times\vb a_j$。这六维的运动没有回复力。把它们拿走，剩下的是哪些？
 
 ::anchor{id="def-vibration-space"}
 设分子的原子不全在一条直线上，质心在原点。满足${\sum_jm_j\vb u_j=\vb 0}$和${\sum_jm_j\,\vb a_j\times\vb u_j=\vb 0}$的位移$\vb x$组成一个子空间，记作$W$，叫作分子的振动空间（space of vibrations）。
@@ -139,7 +197,7 @@ $M$是对角矩阵（diagonal matrix），每个原子的质量在上面写三�
 ::anchor{id="thm-vibration-character"}
 **定理**　设分子的原子不全在一条直线上，$G$是它的:term[点群]{id="math.representation-theory.point-group"}（point group）或点群的子群，势能在整体平移、整体转动下不变。则整体平移和转动的位移组成 6 维的:term[不变子空间]{id="math.representation-theory.invariant-subspace"}（invariant subspace），$K$在上面是零。振动空间$W$是$3N-6$维的不变子空间，和它合成整个空间，并且$M^{-1}K$把$W$送进$W$。$g$在$W$上的迹是${\chi_W(g)=(N_g-1)\tr R_g-\det(R_g)\tr R_g}$。
 
-读法：从位移表示的迹里，减去平移的一份$\tr R_g$，再减去转动的一份$\det(R_g)\tr R_g$。
+读法：从位移表示的迹里，减去平移的一份$\tr R_g$，再减去转动的一份$\det(R_g)\tr R_g$。水的$\chi_W$，就是前面表里「剩下的」那一行。
 
 :::proof
 **证明**：平移时每支箭头都是$\vb b$，$g$把它变成$R_g\vb b$。所以这一份的迹是$\tr R_g$。
@@ -179,40 +237,14 @@ $$
 
 后面的说法照旧，只有减去的转动那一份要改。$g$让这条线的两头各留原处时，记${\varepsilon=1}$，两头对调时记${\varepsilon=-1}$。转动那一份的迹就是${\det(R_g)(\tr R_g-\varepsilon)}$。
 
-水的$\chi_W$，照四个动作依次是${3,1,1,3}$。九维去掉六维，剩三维。
+原子少的直线分子，多半用不着这个公式。直接画出几种花样，看每个动作把它们变成什么，更快。第 1 题就可以这样做。
 
-### 有几种频率
+### 一份一个频率
 
-$C_{2v}$的四个动作，做两次都复原，两两能换先后。所以:term[不可约表示]{id="math.representation-theory.irreducible-representation"}（irreducible representation）是四种 1 维的，格子里都是 1 或$-1$。右边一列写着，三支坐标箭头各照哪一行变：
-
-$$
-\begin{array}{lrrrrl}
-C_{2v}&e&C_2&\sigma_v&\sigma_v'&\\
-A_1&1&1&1&1&z\\
-A_2&1&1&-1&-1&\\
-B_1&1&-1&1&-1&x\\
-B_2&1&-1&-1&1&y\\
-\chi_W&3&1&1&3&
-\end{array}
-$$
-
-最后一行和$A_1$做内积，得${\frac14(3+1+1+3)=2}$。和$B_2$做内积，得${\frac14(3-1-1+3)=1}$。另外两行都得 0。所以${W\cong2A_1\oplus B_2}$。
-
-左边那些字母是化学家的叫法。
-
-::anchor{id="def-mulliken-symbol"}
-点群的不可约表示照这样起名，叫作:term[马利肯记号]{id="math.representation-theory.mulliken-symbol"}（Mulliken symbol）：维数是 1、2、3、4、5 的，依次用$A$或$B$、$E$、$T$、$G$、$H$。只有一根转得次数最多的轴时，绕它转最小的一格配 1 的叫$A$，配$-1$的叫$B$。点群里有反演时，反演配$I$的添下标$g$，配$-I$的添下标$u$。还分不开的，再用数字和撇号区分。
-
-读法：字母说维数，$g$、$u$说反演变不变号。两个字母取自德文的「偶」和「奇」。
-
-为什么另起一套名字：光谱表上一眼就要看出几重。$T$就是三重，$E$就是二重。
-
-边界情况：$A_1$、$A_{1g}$、$A_g$在各自的点群里，都是:term[平凡表示]{id="math.representation-theory.trivial-representation"}（trivial representation）。两种 1 维的互为共轭、又不是实的时，化学表把它们合写成一个$E$。有的书把$T$写成$F$。这里的$E$和单位矩阵无关。
-
-份数怎样变成频率的个数？
+水的振动空间拆成三份，写作${W\cong2A_1\oplus B_2}$。一般的分子，份数怎样变成频率的个数？
 
 ::anchor{id="thm-frequency-count"}
-**定理**　设分子的原子不全在一条直线上，$G$是它的点群或点群的子群，势能在$G$、整体平移和整体转动下不变，$W$上的$\omega^2$都大于零，$V_i$是$G$的不可约表示，维数是$d_i$，在$W$里的:term[重数]{id="math.representation-theory.multiplicity"}（multiplicity）是$n_i$。则$W$拆得成不可约的:term[不变子空间]{id="math.representation-theory.invariant-subspace"}（invariant subspace），每一份里的全部位移以同一个频率振动。$V_i$给出$n_i$个频率，各占$d_i$维。所以不同的频率最多有$\sum_in_i$个。
+**定理**　设分子的原子不全在一条直线上，$G$是它的:term[点群]{id="math.representation-theory.point-group"}（point group）或点群的子群，势能在$G$、整体平移和整体转动下不变，$W$上的$\omega^2$都大于零，$V_i$是$G$的:term[不可约表示]{id="math.representation-theory.irreducible-representation"}（irreducible representation），维数是$d_i$，在$W$里的:term[重数]{id="math.representation-theory.multiplicity"}（multiplicity）是$n_i$。则$W$拆得成不可约的:term[不变子空间]{id="math.representation-theory.invariant-subspace"}（invariant subspace），每一份里的全部位移以同一个频率振动。$V_i$给出$n_i$个频率，各占$d_i$维。所以不同的频率最多有$\sum_in_i$个。
 
 读法：一种来了几份，就有几个频率。每一份是几维，那个频率就至少几重。
 
@@ -231,7 +263,7 @@ $H$是实对称矩阵，小矩阵也能对角化。每个特征向量（eigenvec
 
 $H$是实矩阵。把一组属于$V_i$的简正模取共轭，得到一组属于$V_i^*$的，$\omega^2$不变。这样的一对总是同频，只算一个。
 
-水的两份$A_1$、一份$B_2$，给出三个频率，都是单的。量出来，$A_1$的是 3657 和 1595，$B_2$的是 3756。单位是$\mathrm{cm^{-1}}$，数的是每厘米里有几个波长。它和频率成正比，谱线的位置都用它报。
+势能比质量更对称时，也会有躲不开的重合。只有个别原子换了同位素（isotope）的分子，常常这样，见第 5 题。
 
 ### 光推得动哪一种
 
@@ -255,7 +287,7 @@ $D$是$3\times3N$的矩阵。光对一种花样$\vb a$使多大的劲，看的�
 $D$可以很难算，要问电子怎样跟着原子走。可是对称已经管着它。把整个局面转一转，电偶极矩也跟着转，所以$D$是:term[交缠算子]{id="math.representation-theory.intertwiner"}（intertwining operator）。
 
 ::anchor{id="thm-infrared-selection"}
-**定理**　设$G$是分子的:term[点群]{id="math.representation-theory.point-group"}（point group）或它的有限子群，按矩阵作用在三维空间$\C^3$上。设整个局面被$g$搬动时，电偶极矩由$\vb p$变成$R_g\vb p$。则$D$是位移表示到$\C^3$的交缠算子。$V_i$是$G$的:term[不可约表示]{id="math.representation-theory.irreducible-representation"}（irreducible representation），${\langle\chi_i,\chi_{\C^3}\rangle=0}$时，属于$V_i$的简正模都没有红外活性。
+**定理**　设有限群$G$是分子的:term[点群]{id="math.representation-theory.point-group"}（point group）或者它的子群，按矩阵作用在三维空间$\C^3$上。设整个局面被$g$搬动时，电偶极矩由$\vb p$变成$R_g\vb p$。则$D$是位移表示到$\C^3$的交缠算子。$V_i$是$G$的:term[不可约表示]{id="math.representation-theory.irreducible-representation"}（irreducible representation），${\langle\chi_i,\chi_{\C^3}\rangle=0}$时，属于$V_i$的简正模都没有红外活性。
 
 读法：振动的花样得像空间里的箭头那样变，光才可能推得动它。
 
@@ -302,7 +334,7 @@ $$
 为什么要另起一条：红外看电荷自己怎样挪，拉曼看电荷被拉时有多软。两样东西照不同的册子变，所以看见的也不一样。
 
 ::anchor{id="thm-raman-selection"}
-**定理**　设$G$是分子的:term[点群]{id="math.representation-theory.point-group"}（point group）或它的有限子群。设整个局面被$g$搬动时，极化率由$\alpha$变成$R_g\alpha R_g\T$。则$\alpha_1$是位移表示到:term[对称平方]{id="math.representation-theory.symmetric-square"}（symmetric square）$\Sym^2\C^3$的:term[交缠算子]{id="math.representation-theory.intertwiner"}（intertwining operator）。:term[不可约表示]{id="math.representation-theory.irreducible-representation"}（irreducible representation）$V_i$满足${\langle\chi_i,\chi_{\Sym^2\C^3}\rangle=0}$时，属于$V_i$的简正模都没有拉曼活性。
+**定理**　设有限群$G$是分子的:term[点群]{id="math.representation-theory.point-group"}（point group）或者它的子群。设整个局面被$g$搬动时，极化率由$\alpha$变成$R_g\alpha R_g\T$。则$\alpha_1$是位移表示到:term[对称平方]{id="math.representation-theory.symmetric-square"}（symmetric square）$\Sym^2\C^3$的:term[交缠算子]{id="math.representation-theory.intertwiner"}（intertwining operator）。:term[不可约表示]{id="math.representation-theory.irreducible-representation"}（irreducible representation）$V_i$满足${\langle\chi_i,\chi_{\Sym^2\C^3}\rangle=0}$时，属于$V_i$的简正模都没有拉曼活性。
 
 读法：振动的花样得像两个方向的乘积那样变，才可能在散射光里露面。
 
@@ -323,7 +355,7 @@ $$
 箭头带一个方向，极化率带两个。把每个方向都反过来，正好分出高下。
 
 ::anchor{id="thm-mutual-exclusion"}
-**定理**　设$G$是分子的:term[点群]{id="math.representation-theory.point-group"}（point group）或它的有限子群，反演$-I$在$G$里。则对$G$的每个:term[不可约表示]{id="math.representation-theory.irreducible-representation"}（irreducible representation）$V_i$，$\langle\chi_i,\chi_{\C^3}\rangle$和$\langle\chi_i,\chi_{\Sym^2\C^3}\rangle$里至少有一个是 0。所以没有一组简正模同时有:term[红外活性]{id="math.representation-theory.infrared-active"}（infrared active）和:term[拉曼活性]{id="math.representation-theory.raman-active"}（Raman active）。这叫作:term[互斥规则]{id="math.representation-theory.mutual-exclusion-rule"}（rule of mutual exclusion）。
+**定理**　设有限群$G$是分子的:term[点群]{id="math.representation-theory.point-group"}（point group）或者它的子群，反演$-I$在$G$里。则对$G$的每个:term[不可约表示]{id="math.representation-theory.irreducible-representation"}（irreducible representation）$V_i$，$\langle\chi_i,\chi_{\C^3}\rangle$和$\langle\chi_i,\chi_{\Sym^2\C^3}\rangle$里至少有一个是 0。所以没有一组简正模同时有:term[红外活性]{id="math.representation-theory.infrared-active"}（infrared active）和:term[拉曼活性]{id="math.representation-theory.raman-active"}（Raman active）。这叫作:term[互斥规则]{id="math.representation-theory.mutual-exclusion-rule"}（rule of mutual exclusion）。
 
 读法：有反演中心的分子，一种花样最多在一张谱上露面。
 
@@ -337,19 +369,29 @@ $$
 
 边界情况：这一条只说不能两边都有，没有说总有一边看得见。带$u$的不一定像箭头，也可能两边都不许。
 
+有反演的群，拆$W$也省力。行列式是 1 的操作组成子群，记作$G^+$。它正好占一半，另一半就是它们各乘$-I$。
+
+$W$照反演分成两半，一半不变，一半变号。$-g$在前一半上和$g$一样，在后一半上差一个负号。所以$g$在两半上的迹依次是
+
+$$
+\tfrac12\bigl(\chi_W(g)+\chi_W(-g)\bigr),\qquad\tfrac12\bigl(\chi_W(g)-\chi_W(-g)\bigr).
+$$
+
+$-I$在每一半上只是乘一个数，所以每一半只要照$G^+$去拆。不变的一半和$\Sym^2\C^3$比，变号的一半和箭头比。第 3、4 题都用得上。
+
 ### 回到那四条线
 
-足球形的碳 60，:term[点群]{id="math.representation-theory.point-group"}（point group）叫$I_h$，有 120 个操作。174 维装在十种:term[不可约表示]{id="math.representation-theory.irreducible-representation"}（irreducible representation）里，像空间的箭头那样变的只有一种，记作$T_{1u}$，是 3 维的。数一数，它恰好来了四份，见第 5 题。
+足球形的碳 60，:term[点群]{id="math.representation-theory.point-group"}（point group）叫$I_h$，有 120 个操作。174 维装在十种:term[不可约表示]{id="math.representation-theory.irreducible-representation"}（irreducible representation）里，像空间的箭头那样变的只有一种，记作$T_{1u}$，是 3 维的。别的九种，红外一概看不见。$T_{1u}$来了几份，留给第 5 题去数。
 
-所以押「更像有」的对了。60 个碳要是乱连成一团，没有对称来禁止谁，谱上就该挤成一片。只有四条，说明里面的东西整齐得出奇。
+押「更像有」的对了。60 个碳要是乱连成一团，没有对称来禁止谁，谱上就该挤成一片。只有四条，说明里面的东西整齐得出奇。
 
-线的条数、位置，还有换成碳-13（carbon-13）烧出的灰里这些线怎样挪，让他们相信灰里真有碳 60。随后他们把它提出来，长成了晶体。
+线的条数、位置，还有换成碳-13（carbon-13）做出的灰里这些线怎样挪，让他们相信灰里真有碳 60。随后他们把它提出来，长成了晶体。
 
 不过光凭「四条」还不算证明。别的整齐的分子，也可以只许四条。条数能推翻一种形状，要认定一种，还得有别的证据。
 
 选择定则自己也有管不到的地方：
 
-- 它只算位移的一次项。二次项会带来很弱的线，比如两个频率之和。
+- 它只算位移的一次项。二次项会带来别的线，比如两个频率之和处，多半很弱。
 - 它说的是孤立的分子。在液体、晶体里，邻居会弄坏对称，禁止的线也可能淡淡地露出来。
 - 「不同频率的个数」要除去碰巧相等的。
 
@@ -367,7 +409,7 @@ $$
 
 ### 例 1　臭氧排成什么样
 
-臭氧（ozone）是三个一样的氧原子。1932 年，格哈德（S. L. Gerhard）和萨瑟兰（G. B. B. M. Sutherland）量了它的红外光谱。他们断定，它既不是直线，也不是正三角形。
+臭氧（ozone）是三个一样的氧原子。1932 年，格哈德（S. L. Gerhard）量了它的红外光谱。他断定，它既不是直线，也不是正三角形。
 
 今天量得的三个振动频率是 1103、701、1042，单位是$\mathrm{cm^{-1}}$，红外里都看得见。只凭「三个都看得见」，排得掉正三角形吗？
 
@@ -383,11 +425,15 @@ $$
 
 再加上对$xy$平面照镜子的$\sigma_h$。呼吸的位移全在平面里，$\sigma_h$留得住它。$z$方向的箭头却变号，平面里的箭头又被$r$转走。所以没有箭头被$r$和$\sigma_h$同时留住，呼吸不是红外允许的。
 
-另外两份互为共轭，由前面的边界情况，它们同频，是二重的。所以正三角形的臭氧一共只有两个频率，红外最多看见一个。量到的有三个，正三角形排掉了。
+记${\zeta=e^{2\pi i/3}}$。另外两份里，$r$依次乘$\zeta$和$\zeta^2$。这两个数互为共轭。把前一份的花样逐个数取共轭，就到了后一份。
 
-换成弯的，顶上一个，两边各一个，点群就和水一样，是$C_{2v}$。迹的算法只看哪个原子换了位子，所以也是${2A_1\oplus B_2}$，三个都允许。直线形也排得掉，办法见第 1 题。
+方程里的数都是实的，取了共轭频率不变。所以这两份同频，合成一个二重的频率。
 
-**白话**：三个频率，正三角形装不下，弯的正好。同样是三个氧，歪一点，藏着的那一个就露了出来。1932 年那篇文章的结论是对的，可是他们挑出来的三个频率，后来换掉了两个，张角也估得太小。
+于是正三角形的臭氧一共只有两个频率，红外最多看见一个。量到的有三个，正三角形排掉了。
+
+换成弯的，顶上一个，两边各一个，点群就和水一样，是$C_{2v}$。迹的算法只看哪个原子换了位子，所以也是${2A_1\oplus B_2}$，三个都允许。直线形要另算，留给第 1 题。
+
+**白话**：三个频率，正三角形装不下，弯的正好。同样是三个氧，歪一点，藏着的那一个就露了出来。1932 年那篇文章的结论是对的，可是他挑出来的三个频率，后来换掉了两个，张角也估得太小。
 
 ### 例 2　四氯化碳的四组线
 
@@ -418,7 +464,13 @@ $$
 \tfrac1{24}(27+6-3+0+18)=2 .
 $$
 
-余下两行得 0。用:term[马利肯记号]{id="math.representation-theory.mulliken-symbol"}（Mulliken symbol），
+余下两行是${1,-1,1,1,-1}$和${3,1,-1,0,-1}$，内积都是 0：
+
+$$
+\tfrac1{24}(9+6+3+0-18)=0,\qquad\tfrac1{24}(27-6-3+0-18)=0 .
+$$
+
+用:term[马利肯记号]{id="math.representation-theory.mulliken-symbol"}（Mulliken symbol），
 
 $$
 W\cong A_1\oplus E\oplus2T_2 .
@@ -449,6 +501,6 @@ $$
 
 ## 常见误区
 
-- 「没有电偶极矩的分子不吸收红外。」要看振动时变不变，不看静止时有没有。例 2 的四氯化碳静止时电偶极矩是零，红外照样允许两个频率。
+- 「没有电偶极矩的分子不吸收红外。」要看振动时变不变，不看静止时有没有。甲烷（methane）静止时电偶极矩是零，却是很强的温室气体。
 - 「允许的线一定看得见。」允许只是对称不拦着，强弱另算。臭氧的三个频率都允许，1103 那一条却比 1042 那一条弱得多。
-- 「分子越对称，看得见的线越多。」倒过来才对。同一套原子的位置，:term[点群]{id="math.representation-theory.point-group"}（point group）变大时，红外允许的频率只会变少或不变。
+- 「分子越对称，看得见的线越多。」要倒过来，还要加条件。把一个分子的原子稍稍挪一挪，:term[点群]{id="math.representation-theory.point-group"}（point group）里旧的操作都留着，又添了新的。这时红外允许的频率只会变少或不变，碰巧同频的不算。
