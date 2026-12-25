@@ -45,4 +45,49 @@ macros:
     ^{\mathsf{T}}
   \sgn: |
     \operatorname{sgn}
-glossary: []
+glossary:
+  - id: physics.condensed-matter.superconductivity
+    zh: |
+      超导
+    en: |
+      superconductivity
+    brief: |
+      材料冷到某一温度以下时的一种状态：直流电阻是 0，又有迈斯纳效应，把不太强的磁场赶出体外。只有前一条的叫理想导体。
+    definedIn: physics.condensed-matter.meissner-effect
+    anchor: def-superconductivity
+  - id: physics.condensed-matter.meissner-effect
+    zh: |
+      迈斯纳效应
+    en: |
+      Meissner effect
+    brief: |
+      外磁场不太强时，没有洞的一块材料变成超导体，就把磁场赶出体外，只留表面薄薄一层；先冷后加磁场，结果一样。
+    definedIn: physics.condensed-matter.meissner-effect
+    anchor: def-meissner-effect
+  - id: physics.condensed-matter.critical-field
+    zh: |
+      临界磁场
+    en: |
+      critical field
+    brief: |
+      顺着磁场放的超导长棒，外磁场加到这个大小，超导就忽然消失。它随温度升高而变小。只对磁场不会一条条钻进来的那一类说。
+    definedIn: physics.condensed-matter.meissner-effect
+    anchor: def-critical-field
+  - id: physics.condensed-matter.london-equation
+    zh: |
+      伦敦方程
+    en: |
+      London equation
+    brief: |
+      $\nabla\times\vb J=-\frac{n_{\mathrm s}e^2}m\vb B$，$n_{\mathrm s}$是每单位体积里参加超导的电子数。它是假设，适用于晶格不动、磁场不太强的超导体。
+    definedIn: physics.condensed-matter.meissner-effect
+    anchor: def-london-equation
+  - id: physics.condensed-matter.london-penetration-depth
+    zh: |
+      伦敦穿透深度
+    en: |
+      London penetration depth
+    brief: |
+      $\lambda=\sqrt{\frac m{\mu_0n_{\mathrm s}e^2}}$。照伦敦方程，平行于表面的恒定磁场钻进厚的超导体，每深入$\lambda$变为$\frac1e$。
+    definedIn: physics.condensed-matter.meissner-effect
+    anchor: thm-penetration
