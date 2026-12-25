@@ -5,10 +5,10 @@ title: |
 goal: |
   会构造$S_3$、$D_4$、$Q_8$、$A_4$、$S_4$的特征标表，并从表里读出群的中心、正规子群等信息。
 prerequisites: [math.representation-theory.regular-representation, math.abstract-algebra.permutation-parity]
-minutes: 85
+minutes: 92
 summary: |
-  有限群的特征标表读得出正规子群和中心，却认不准是哪个群。
-status: written
+  有限群的特征标表读得出正规子群和中心，却未必认得出是哪个群。
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -23,7 +23,7 @@ status: written
 
 ### 差一行的表
 
-拿骰子来说，不看点数。立方体有 24 个旋转，分成五类。前面几节陆续求出了四行不可约:term[特征标]{id="math.representation-theory.character"}（character），第五行只知道是 1 维的。
+拿骰子来说，不看点数。立方体有 24 个旋转，分成五类。不可约:term[特征标]{id="math.representation-theory.character"}（character）该有五行，[正交关系](lesson:math.representation-theory.orthogonality-relations)的两道例题求出了四行。第五行只知道是 1 维的，那是[平方和](lesson:math.representation-theory.regular-representation#thm-sum-of-squares)算出来的。
 
 先抄成一张表，缺的填未知数：
 
@@ -64,7 +64,7 @@ $$
 - 群能交换时，每个元素自成一类。$\Z_3$的表里有${\omega=e^{2\pi i/3}}$，可见格子里不一定是实数。
 
 ::anchor{id="thm-table-checks"}
-**定理**　设有限群$G$的共轭类是$C_1,\dots,C_r$，两两不等价的:term[不可约表示]{id="math.representation-theory.irreducible-representation"}（irreducible representation）的特征标是$\chi_1,\dots,\chi_s$，维数是$d_1,\dots,d_s$。则 (1) ${s=r}$，并且${d_1^2+\dots+d_r^2=\lvert G\rvert}$；(2) ${\sum_{j=1}^r\lvert C_j\rvert\,\overline{\chi_i(C_j)}\,\chi_k(C_j)}$在${i=k}$时是$\lvert G\rvert$，在${i\ne k}$时是 0；(3) ${\sum_{i=1}^r\overline{\chi_i(C_j)}\,\chi_i(C_k)}$在${j=k}$时是$\frac{\lvert G\rvert}{\lvert C_j\rvert}$，在${j\ne k}$时是 0；(4) $\chi_i(C_j)$是$d_i$个单位根（root of unity）之和，所以模不超过$d_i$。
+**定理**　设有限群$G$的共轭类是$C_1,\dots,C_r$，两两不等价的:term[不可约表示]{id="math.representation-theory.irreducible-representation"}（irreducible representation）全部列出，特征标是$\chi_1,\dots,\chi_s$，维数是$d_1,\dots,d_s$。则 (1) ${s=r}$，并且${d_1^2+\dots+d_r^2=\lvert G\rvert}$；(2) ${\sum_{j=1}^r\lvert C_j\rvert\,\overline{\chi_i(C_j)}\,\chi_k(C_j)}$在${i=k}$时是$\lvert G\rvert$，在${i\ne k}$时是 0；(3) ${\sum_{i=1}^r\overline{\chi_i(C_j)}\,\chi_i(C_k)}$在${j=k}$时是$\frac{\lvert G\rvert}{\lvert C_j\rvert}$，在${j\ne k}$时是 0；(4) $\chi_i(C_j)$是$d_i$个单位根（root of unity）之和，所以模不超过$d_i$。
 
 读法：表是方的，第一列的平方加起来是群的大小。横着乘要带上每类的个数，竖着乘不用带。
 
@@ -90,6 +90,8 @@ $$
 
 转$90^\circ$，对调了两根。绕棱中点轴翻半圈，也对调两根。绕体对角线转$120^\circ$，三根轮换一圈。所以每个旋转都给出三根轴的一种重排，也就是$S_3$的一个元素。
 
+接连转两次，重排也接连做两次，所以这是同态。六种重排都转得出来：三种对调，两种轮换，再加不动。
+
 再翻出[$S_3$的表](lesson:math.representation-theory.regular-representation)，三列依次是不动、对调、轮换：
 
 $$
@@ -111,7 +113,7 @@ $$
 \end{array}
 $$
 
-大表的前三行，是小表借给它的。
+大表的前三行，是小表借给它的。换一个群，要有什么才借得成？
 
 ::anchor{id="def-lift"}
 设${q:G\to H}$是群同态（group homomorphism），而且是满射（surjective）。$\rho$是$H$的表示。给$G$的每个元素$g$配上矩阵$\rho(q(g))$，得到$G$的一个表示，叫作$\rho$沿$q$的:term[提升]{id="math.representation-theory.lift"}（lift）。最常用的是$N$为$G$的正规子群（normal subgroup），$H$取商群（quotient group）$G/N$，$q$取[自然同态](lesson:math.abstract-algebra.normal-subgroups#def-natural-homomorphism)。
@@ -121,6 +123,8 @@ $$
 为什么这样做：小群的表好造。大群只要映得到小群上，就白得几行。
 
 边界情况：${N=G}$时，商群只有一个元素，白得的只有平凡那一行。${N=\{e\}}$时，小群就是大群，什么也没有省下。
+
+小群里拆不开的，借过来以后会不会就拆得开了？大群的哪些行是借来的，凭什么认？
 
 ::anchor{id="thm-lift"}
 **定理**　设$N$是群$G$的正规子群。(1) $G/N$的表示不可约，当且仅当它沿自然同态的提升不可约。两个表示:term[等价]{id="math.representation-theory.equivalent-representations"}（equivalent），当且仅当提升等价。(2) $G$的表示$\sigma$是$G/N$的某个表示的提升，当且仅当$N$的每个元素都配$I$。
@@ -141,13 +145,15 @@ $$
 所以$\rho$是$G/N$的表示，$\sigma$是它的提升。
 :::
 
-(1) 的道理只用到满射。所以立方体的旋转映到$S_3$上，提升来的三行也都不可约，两两不等价。
+(1) 的道理只用到自然同态是满射。立方体的旋转映到$S_3$，也是满射的同态，所以提升来的三行也都不可约，两两不等价。
 
 ### 1 维的有几行
 
-造表时，最先找的是 1 维的行。哪个商群专管它们？
+有人说，有个 12 个元素的群，1 维的有八行，2 维的有一行。平方和是${8+4=12}$，正好。真有这样的群吗？
 
 1 维:term[表示]{id="math.representation-theory.representation"}（representation）给元素配数，数相乘可以换次序。所以$aba^{-1}b^{-1}$配的数，总是一正一反全消掉，等于 1。[正则表示](lesson:math.representation-theory.regular-representation)第 5 题碰到过这种元素，叫换位子（commutator）。
+
+比如$D_4$里，${sr^{-1}s=r}$，所以${rsr^{-1}s^{-1}=r^2}$。转和翻换个次序，差出半圈。这半圈，1 维的行一概看不见。
 
 ::anchor{id="def-commutator-subgroup"}
 设$G$是群。有限个形如$aba^{-1}b^{-1}$的元素相乘，${a,b\in G}$，得到的全部元素，连同单位元，组成$G$的子群，叫作$G$的:term[换位子群]{id="math.representation-theory.commutator-subgroup"}（commutator subgroup），记作$G'$。
@@ -156,9 +162,9 @@ $$
 
 它确实是子群：$aba^{-1}b^{-1}$的逆是$bab^{-1}a^{-1}$，还是这个样子。为什么要连乘：有的群里，两个这样的元素相乘，就不再是这个样子，不连乘便不封闭。
 
-例子：$D_4$里有${sr^{-1}s=r}$，所以${rsr^{-1}s^{-1}=r^2}$。在$Q_8$里，${\mathbf i\,\mathbf j\,\mathbf i^{-1}\mathbf j^{-1}=\mathbf k\,\mathbf k=-1}$。
-
 边界情况：群能交换，当且仅当${G'=\{e\}}$。
+
+1 维的行，都看不见$G'$。要是$G'$正规，它们就全是从$G/G'$借来的。能借几行？
 
 ::anchor{id="thm-one-dimensional"}
 **定理**　设$G$是有限群。则$G'$是正规子群，$G/G'$是交换群。$G$的 1 维表示正好是$G/G'$的 1 维表示的:term[提升]{id="math.representation-theory.lift"}（lift），一共有$\frac{\lvert G\rvert}{\lvert G'\rvert}$种。
@@ -175,7 +181,13 @@ ${(ba)^{-1}ab=a^{-1}b^{-1}ab}$，在$G'$里。所以${abG'=baG'}$，$G/G'$是交
 [有限交换群有几个元素，就有几种 1 维表示](lesson:math.representation-theory.regular-representation#thm-abelian-count)。$G/G'$有$\frac{\lvert G\rvert}{\lvert G'\rvert}$个元素。
 :::
 
-拿$D_4$来试。$G'$里有$r^2$。商群$D_4/\{e,r^2\}$只有 4 个元素，一定交换，所以${G'=\{e,r^2\}}$，1 维的有${8\div2=4}$行。[群表示](lesson:math.representation-theory.representations)第 2 题一个一个试出来的，也是 4 种。
+开头那一问，答案是没有。1 维的有八行，8 就得整除 12。平方和查不出的毛病，这里查出来了。
+
+要用它，先得找出$G'$。有个省力的办法：设$N$正规，$G/N$交换。每个换位子在商群里成了单位元，也就是落进了$N$，所以${G'\subseteq N}$。
+
+拿$D_4$来试。$G'$里有$r^2$。商群$D_4/\{e,r^2\}$只有 4 个元素，一定交换，所以$G'$落在$\{e,r^2\}$里。两头一夹，${G'=\{e,r^2\}}$。
+
+所以 1 维的有${8\div2=4}$行。[群表示](lesson:math.representation-theory.representations)第 2 题一个一个试出来的，也是 4 种。
 
 ### 整行乘上几个负号
 
@@ -203,7 +215,7 @@ $\lambda(g)$不是 0。一个子空间被$\lambda(g)\rho(g)$留住，当且仅�
 
 边界情况：乘出来的可能还是自己。2 维那一行乘上去，没有变。所以在配$-1$的两列上，它非是 0 不可。
 
-那串正负号，有个更好认的来历。[特征标](lesson:math.representation-theory.characters)例 1 看过四条体对角线怎样换位。
+那串正负号，有个更好认的来历。[特征标](lesson:math.representation-theory.characters)例 1 看过四条体对角线怎样换位。四条线的重排有 24 种，旋转也有 24 个。是不是正好一个对一个？
 
 ::anchor{id="thm-cube-group"}
 **定理**　立方体的 24 个旋转组成的群，和$S_4$同构（isomorphic）。每个旋转对应它对四条体对角线的重排。
@@ -214,7 +226,11 @@ $\lambda(g)$不是 0。一个子空间被$\lambda(g)\rho(g)$留住，当且仅�
 **证明**：那道例题算出，四条体对角线上的:term[置换表示]{id="math.representation-theory.permutation-representation"}（permutation representation）是忠实的，四条都不动的只有不转。所以旋转到重排是单射的同态。两边都是 24 个元素，单射就是双射。
 :::
 
-那里还数了各类有几条不动，依次是 4、0、0、1、2。所以五类依次是单位元、四个轮换、两两对调、三个轮换、只对调两个。
+那里还看了各类怎样换位。不转的，四条都不动。绕面心轴转$90^\circ$，四条轮换一圈。转$180^\circ$，四条两两对调。
+
+绕体对角线转$120^\circ$，自己那条不动，另外三条轮换。绕棱中点轴转$180^\circ$，只对调两条。没有动的依次有 4、0、0、1、2 条，这就是置换表示的迹。
+
+缺的那一行，在四个轮换和只对调两个这两类上是$-1$，别处是 1。这两类重排，有什么是别的三类没有的？
 
 ::anchor{id="def-sign-representation"}
 设${n\ge2}$。给$S_n$的每个置换（permutation）$\sigma$配上它的[符号](lesson:math.abstract-algebra.permutation-parity#def-sign)$\sgn\sigma$，偶置换（even permutation）配 1，奇置换（odd permutation）配$-1$，得到的 1 维表示叫作$S_n$的:term[符号表示]{id="math.representation-theory.sign-representation"}（sign representation），也记作$\sgn$。
@@ -223,7 +239,7 @@ $\lambda(g)$不是 0。一个子空间被$\lambda(g)\rho(g)$留住，当且仅�
 
 边界情况：${n=1}$时没有对调可做，配出来的就是:term[平凡表示]{id="math.representation-theory.trivial-representation"}（trivial representation），所以不谈。
 
-四个轮换、只对调两个，都是奇置换。所以缺的那一行，正是符号表示。四条对角线的迹减去 1，得${3,-1,-1,0,1}$，这是$S_4$的:term[标准表示]{id="math.representation-theory.standard-representation"}（standard representation）。三维空间那一行，是它乘上符号。
+四个轮换、只对调两个，都是奇置换，另外三类都是偶置换。所以缺的那一行，正是符号表示。四条对角线的迹减去 1，得${3,-1,-1,0,1}$，这是$S_4$的:term[标准表示]{id="math.representation-theory.standard-representation"}（standard representation）。三维空间那一行，是它乘上符号。
 
 五行于是都有了来历，:term[特征标表]{id="math.representation-theory.character-table"}（character table）写成
 
@@ -326,7 +342,7 @@ $S_4$的:term[特征标表]{id="math.representation-theory.character-table"}（c
 
 桌上游戏有一种正四面体的骰子，四个面。它有 12 个旋转能转回原来的样子（不看点数）。
 
-（1）造出这个群的:term[特征标表]{id="math.representation-theory.character-table"}（character table）。（2）12 能被 6 整除。[陪集与拉格朗日定理](lesson:math.abstract-algebra.cosets-lagrange)说过，它却没有 6 个元素的子群，那里没有证。看着表，把它说明白。
+（1）造出这个群的:term[特征标表]{id="math.representation-theory.character-table"}（character table）。（2）12 能被 6 整除。[陪集与拉格朗日定理](lesson:math.abstract-algebra.cosets-lagrange)说过，它却没有 6 个元素的子群，证明留给了别的一节。看着表，把它说明白。
 
 **为什么想到这么做**：先认出是哪个群，再分类，就知道有几行。1 维的行从商群借，剩下的用平方和、列的正交补。至于子群，占一半的子群都正规，而正规子群是表里读得出的。
 
@@ -378,7 +394,9 @@ Q_8&1&-1&\pm\mathbf i&\pm\mathbf j&\pm\mathbf k
 \end{array}
 $$
 
-:term[换位子群]{id="math.representation-theory.commutator-subgroup"}（commutator subgroup）都是前两列。商群都有 4 个元素，而且每个元素做两次都回到单位元。所以 1 维的行里，格子都是 1 或$-1$。
+:term[换位子群]{id="math.representation-theory.commutator-subgroup"}（commutator subgroup）都是前两列。$D_4$的，讲解里算过。$Q_8$里，${\mathbf i\,\mathbf j\,\mathbf i^{-1}\mathbf j^{-1}=\mathbf k\,\mathbf k=-1}$，商群$Q_8/\{1,-1\}$也只有 4 个元素，一样夹得出来。
+
+两个商群里，每个元素做两次都回到单位元。所以 1 维的行里，格子都是 1 或$-1$。
 
 后三列里，第三个代表是前两个的积，在$Q_8$里就是${\mathbf k=\mathbf i\,\mathbf j}$。所以前两个任配正负号，第三个就定了，正好四行。
 
@@ -399,7 +417,7 @@ $$
 
 说得出的，两边自然相同。它们都有 8 个元素，中心都是前两列。中间三行各读出一个 4 个元素的正规子群，三个的交是前两列。再加上只有单位元的和全群，都恰好有六个正规子群。
 
-说不出的，是各元素做几次才复原。看$s$和$\mathbf j$，它们在同一列。2 维那一行都印着 0，矩阵却不同。
+说不出的，是这两个群里各元素做几次才复原。看$s$和$\mathbf j$，它们在同一列。2 维那一行都印着 0，矩阵却不同。
 
 $s$的特征值是 1 和$-1$，做两次得$I$。$\mathbf j$的是$\pm i$，做两次得$-I$。迹把两种情形印成了同一个 0。
 
@@ -414,13 +432,13 @@ $$
 
 这一行就把它们分开了。[正则表示](lesson:math.representation-theory.regular-representation)第 8 题只留两个字母，数出两边的对数不同，靠的也是这个差别。
 
-**白话**：表记住了群怎样分类、怎样一层层缩小，忘了一个元素自己连做几次会怎样。
+**白话**：这两张表记住了群怎样分类、怎样一层层缩小，却没有记住$s$和$\mathbf j$各要做几次才复原。
 
 把每一类的各次方落在哪里都添上，总该够了吧？1963 年，布劳尔（Richard Brauer）正是这样问的。第二年，戴德（Everett Dade）给出了反例：两个不同构的群，连添上的部分也完全一样。
 
 ## 常见误区
 
-- 「行数一样，各行的维数也一样，两张:term[特征标表]{id="math.representation-theory.character-table"}（character table）就一样。」不对。$\Z_4$和两个开关的群都是四行 1 维的。
+- 「行数一样，各行的维数也一样，两张:term[特征标表]{id="math.representation-theory.character-table"}（character table）就一样。」不对。拿$\Z_4$和[两个开关的群](lesson:math.representation-theory.schur-lemma#thm-bit-irreducibles)来看。后者的元素是 00、01、10、11，逐位照模 2 相加。
 
-  前一张里有$i$，它是[$[1]$配得到的一个数](lesson:math.representation-theory.schur-lemma#thm-cyclic-irreducibles)。后一张只有 1 和$-1$，因为每个状态加两次就回到原处。
+  两个群都是四行 1 维的。前一张里有$i$，它是[$[1]$配得到的一个数](lesson:math.representation-theory.schur-lemma#thm-cyclic-irreducibles)。后一张只有 1 和$-1$，因为每个状态加两次就回到原处。
 - 「每个正规子群，都能从某一行读出来。」要把几行合起来看。两个开关的群里，不平凡的三行各有两个状态配 1，没有一行只剩下 00。可是$\{00\}$当然是正规子群，它是两行的公共部分。

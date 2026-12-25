@@ -74,10 +74,9 @@ function derivedOrder(g: readonly Perm[], gens: readonly Perm[], n: number): num
 const centerOrder = (g: readonly Perm[]): number => g.filter((z) => g.every((x) => pkey(compose(x, z)) === pkey(compose(z, x)))).length;
 
 // ---------------------------------------------------------------------------
-// p1：把每一格的正负号翻一次，看哪一次能让表合得上
+// p1：表头没有印。把每一格的正负号翻一次，看哪一次能让表合得上，再读出那一列的类有几个元素
 // ---------------------------------------------------------------------------
 function p1(): number[] {
-  const sizes = [1, 1, 2, 2, 3, 3];
   const table = [
     [1, 1, 1, 1, 1, 1],
     [1, 1, 1, 1, -1, -1],
@@ -86,23 +85,37 @@ function p1(): number[] {
     [2, -2, 1, 1, 0, 0],
     [2, 2, -1, -1, 0, 0],
   ];
-  const order = sizes.reduce((s, x) => s + x, 0);
-  const rowsOk = (t: number[][]): boolean => t.every((r, i) => t.every((q, k) => r.reduce((s, x, j) => s + sizes[j] * x * q[j], 0) === (i === k ? order : 0)));
-  const colsOk = (t: number[][]): boolean => sizes.every((c, j) => sizes.every((_d, k) => t.reduce((s, r) => s + r[j] * r[k], 0) === (j === k ? order / c : 0)));
-  assert(!rowsOk(table), 'p1：印出来的表不该合得上');
+  // 办法一：只看列。两列相乘，不同的列要是 0。类的大小不用知道。
+  const dot = (t: number[][], j: number, k: number): number => t.reduce((s, r) => s + r[j] * r[k], 0);
+  const colsOk = (t: number[][]): boolean => t.every((_r, j) => t.every((_q, k) => j === k || dot(t, j, k) === 0));
+  // 办法二：只看行。类的大小当未知数，枚举加起来是 12、又整除 12、第一类是 1 的正整数组，要行行正交。
+  const order = table.reduce((s, r) => s + r[0] * r[0], 0);
+  const divisors = Array.from({ length: order }, (_, i) => i + 1).filter((d) => order % d === 0);
+  const sizeChoices: number[][] = [];
+  const extend = (head: number[], left: number): void => {
+    if (head.length === 6) { if (left === 0) sizeChoices.push(head); return; }
+    for (const d of divisors) if (d <= left) extend([...head, d], left - d);
+  };
+  extend([1], order - 1);
+  const rowsOk = (t: number[][], sizes: readonly number[]): boolean => t.every((r, i) => t.every((q, k) => r.reduce((s, x, j) => s + sizes[j] * x * q[j], 0) === (i === k ? order : 0)));
+  assert(!colsOk(table) && !sizeChoices.some((c) => rowsOk(table, c)), 'p1：印出来的表不该合得上');
   const hits: number[][] = [];
+  let recovered: number[] = [];
   for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) {
-    if (table[i][j] <= 0) continue; // 漏了负号，印着的是正数
+    if (table[i][j] <= 0 || j === 0) continue; // 漏了负号，印着的是正数；第一列是维数，不会是负数
     const t = table.map((r) => [...r]);
     t[i][j] = -t[i][j];
-    const ok = rowsOk(t);
-    assert(ok === colsOk(t), 'p1：横着查和竖着查应当一致');
-    if (ok) hits.push([i + 1, j + 1]);
+    const fits = sizeChoices.filter((c) => rowsOk(t, c));
+    assert(fits.length > 0 === colsOk(t), 'p1：横着查和竖着查应当一致');
+    if (fits.length === 0) continue;
+    assert(fits.length === 1 && fits[0][j] === order / dot(t, j, j), 'p1：类的大小两种算法应当一致，而且唯一');
+    hits.push([i + 1, j + 1, fits[0][j]]);
+    recovered = fits[0];
   }
   assert(hits.length === 1, 'p1：改法应当只有一处');
   // 真有这样的群：六边形的 12 个对称，类的大小正是 1、1、2、2、3、3
   const hex = group([[1, 2, 3, 4, 5, 0], [0, 5, 4, 3, 2, 1]], 6, 12);
-  assert(classSizes(hex).join() === sizes.join(), 'p1：六边形对称的类');
+  assert(classSizes(hex).join() === [...recovered].sort((a, b) => a - b).join(), 'p1：六边形对称的类');
   return hits[0];
 }
 
@@ -180,7 +193,11 @@ function p2(): number[] {
     if (n >= 4) assert(even.length / derivedOrder(even, threes, n) === abelianOrder(alternatingRelations(n), n - 2), `p2：A_${n} 两种算法不一致`);
   }
   assert(abelianOrder(alternatingRelations(4), 2) === 3, 'p2：四样东西应有三种');
-  return [abelianOrder(symmetricRelations(52), 51), abelianOrder(alternatingRelations(52), 50)];
+  // （3）头一次只剩一种的牌数；到 7 张为止，上面已用直接造群核对过
+  let first = 4;
+  while (abelianOrder(alternatingRelations(first), first - 2) !== 1) first++;
+  assert(first <= 7, 'p2：头一次只剩一种，应当落在直接造群核对过的范围里');
+  return [abelianOrder(symmetricRelations(52), 51), abelianOrder(alternatingRelations(52), 50), first];
 }
 
 // ---------------------------------------------------------------------------
@@ -215,49 +232,74 @@ function p3(): number[] {
 }
 
 // ---------------------------------------------------------------------------
-// p4：恰有三个共轭类的群
+// p4：42 个元素、四类的那张表。补第四行，再数有几个群
 // ---------------------------------------------------------------------------
 function p4(): number[] {
-  // 类方程除以群的大小：1 = 1/n + 1/b + 1/c，n 是群的大小，n≥b≥c≥1，b、c 整除 n。
-  // c≤3（否则三项都不到 1/3），c≥2；1/b ≥ (1−1/c)/2，所以 b≤4。
-  const orders: number[] = [];
-  for (let c = 2; c <= 3; c++) for (let b = c; b <= 4; b++) {
-    const rest = b * c - b - c; // 1/n = rest/(bc)
-    if (rest <= 0 || (b * c) % rest !== 0) continue;
-    const n = (b * c) / rest;
-    if (n >= b && n % b === 0 && n % c === 0) orders.push(n);
+  // 题面的前提：1 拆成四个单位分数，最大的分母是 42，只有 2、3、7、42 这一组取到
+  const splits: number[][] = [];
+  for (let a = 2; a <= 4; a++) for (let b = a; b <= 12; b++) for (let c = b; c <= 200; c++) {
+    const rest = a * b * c - b * c - a * c - a * b; // 1/n = rest/(abc)
+    if (rest > 0 && (a * b * c) % rest === 0 && (a * b * c) / rest >= c) splits.push([a, b, c, (a * b * c) / rest]);
   }
-  const top = Math.max(...orders);
-  assert(top <= 6, 'p4：候选的大小都不超过 6');
-  // 6 个元素以内的群都嵌得进 S_6，又都由两个元素生成。把 S_6 里两个元素生成的小子群全造出来。
-  const all = group([[1, 2, 3, 4, 5, 0], [1, 0, 2, 3, 4, 5]], 6, 720);
-  const ordOf = (g: Perm): number => {
-    let k = 1;
-    let x = g;
-    while (pkey(x) !== '0,1,2,3,4,5') { x = compose(g, x); k++; }
-    return k;
+  const top = Math.max(...splits.map((x) => x[3]));
+  assert(top === 42 && splits.filter((x) => x[3] === 42).map((x) => x.join()).join(';') === '2,3,7,42', 'p4：最大的分母');
+
+  const sizes = [1, 6, 14, 21];
+  const known = [[1, 1, 1, 1], [1, 1, 1, -1], [2, 2, -1, 0]];
+  // 办法一：整数枚举第四行，要和前三行垂直、自己和自己是 42、第一格是正的
+  const rows: number[][] = [];
+  for (let d = 1; d <= 6; d++) for (let x = -d; x <= d; x++) for (let y = -d; y <= d; y++) for (let z = -d; z <= d; z++) {
+    const r = [d, x, y, z];
+    const dot = (q: readonly number[]): number => r.reduce((s, v, j) => s + sizes[j] * v * q[j], 0);
+    if (known.every((q) => dot(q) === 0) && dot(r) === 42) rows.push(r);
+  }
+  assert(rows.length === 1, 'p4：第四行应当唯一');
+  // 办法二：竖着补
+  const d = Math.sqrt(42 - known.reduce((s, r) => s + r[0] * r[0], 0));
+  const byColumns = [d, ...[1, 2, 3].map((j) => -known.reduce((s, r) => s + r[0] * r[j], 0) / d + 0)];
+  assert(byColumns.join() === rows[0].join(), 'p4：横着补和竖着补应当一致');
+  const full = [...known, rows[0]];
+  assert(sizes.every((c, j) => sizes.every((_e, k) => full.reduce((s, r) => s + r[j] * r[k], 0) === (j === k ? 42 / c : 0))), 'p4：列的正交');
+
+  // 数群，办法一：42 个元素的群，西罗 7 子群只有一个（个数除以 7 余 1、又整除 6），
+  // 商群 6 个元素，和 7 互素，所以群是 Z_7 和 6 个元素的群 H 的半直积。
+  // H 是 Z_6 或 S_3，由乘 1..6 的同态给出。逐个造出来，数共轭类。
+  const h: Record<string, Perm[]> = {
+    Z6: group([[1, 2, 3, 4, 5, 0]], 6, 6),
+    S3: group([[1, 2, 0], [1, 0, 2]], 3, 6),
   };
-  const small = all.filter((g) => ordOf(g) <= 6);
-  const types = new Map<string, number>(); // 各元素的阶排成一串；6 个元素以内，它把同构类分得开
-  for (const a of small) for (const b of small) {
-    const g = closure([a, b], 6, 6);
-    if (g === null || classSizes(g).length !== 3) continue;
-    types.set(g.map(ordOf).sort((x, y) => x - y).join(), g.length);
+  let count = 0;
+  let made = 0;
+  for (const H of Object.values(h)) {
+    const index = new Map(H.map((x, i) => [pkey(x), i]));
+    const times = H.map((x) => H.map((y) => index.get(pkey(compose(x, y))) ?? -1));
+    for (let code = 0; code < 6 ** 6; code++) {
+      const act = H.map((_x, i) => (Math.floor(code / 6 ** i) % 6) + 1);
+      if (!times.every((row, i) => row.every((k, j) => act[k] === (act[i] * act[j]) % 7))) continue;
+      made++;
+      // 左乘给出 42 个点上的置换
+      const at = (n: number, k: number): number => n * 6 + k;
+      const left = (n: number, k: number): Perm => Array.from({ length: 42 }, (_, p) => at((n + act[k] * Math.floor(p / 6)) % 7, times[k][p % 6]));
+      const g: Perm[] = [];
+      for (let n = 0; n < 7; n++) for (let k = 0; k < 6; k++) g.push(left(n, k));
+      if (classSizes(g).length === 4) count++;
+    }
   }
-  const sizes = [...types.values()];
-  assert(sizes.every((n) => orders.includes(n)), 'p4：实际的群都在候选里');
-  // 两个群大小不同，表里第一列的平方和就不同，所以表也不同
-  assert(new Set(sizes).size === sizes.length, 'p4：各群大小不同');
-  return [Math.max(...sizes), sizes.length];
+  assert(made === 6 + 2, 'p4：到 Z_7 的乘法群的同态，Z_6 有 6 个，S_3 有 2 个');
+  // 数群，办法二：只看表。x 在第二类，和它能换先后的有 42/6 个；换位子群有 42/2 个，却该全和 x 能换先后。
+  const centralizer = 42 / sizes[1];
+  const derived = 42 / full.filter((r) => r[0] === 1).length;
+  assert((derived <= centralizer) === count > 0, 'p4：由表推和直接造群应当一致');
+  return [...rows[0], count];
 }
 
 export const verification: Verification = {
   lesson: 'math.representation-theory.character-tables',
   notes: {
-    p1: '印着正数的格子逐个翻成负数，横着、竖着各查一遍正交，只有一处改法合得上；另造六边形的 12 个对称，核对各类的个数。',
-    p2: '把 S_52、A_52 写成生成元和关系，每条关系变成一个整数方程，做整数消去，数出解的个数。3 到 7 张牌直接造群，用全群除以换位子群核对。',
+    p1: '印着正数的格子逐个翻成负数。竖着查列的正交，再把各类的大小当未知数枚举、横着查行的正交，只有一处改法合得上，那一列的类的大小两边算得一样。另造六边形的 12 个对称，核对各类的个数。',
+    p2: '把 S_52、A_52 写成生成元和关系，每条关系变成一个整数方程，做整数消去，数出解的个数。从 4 张起逐个加，找头一次只剩一种的牌数。3 到 7 张牌直接造群，用全群除以换位子群核对。',
     p3: '各类的大小当未知数枚举，用和平凡行垂直、自己乘自己两条，定出群的大小；再造出 21 个元素的群，直接数中心和换位子群。',
-    p4: '枚举 1=1/n+1/b+1/c 的正整数解，得候选的大小；再把 S_6 里两个元素生成的、不超过 6 个元素的子群全造出来，数恰有三类的有几种。',
+    p4: '整数枚举第四行，再用列的正交补一遍。42 个元素的群都是 Z_7 和 Z_6 或 S_3 的半直积，全造出来数共轭类，没有恰好四类的；另由表推换位子群和中心化子的大小，矛盾，两边一致。',
   },
   compute() {
     return {
