@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 420" width="660" height="420" font-size="15" fill="currentColor">
+  <!-- 上：九个组合。格子宽 110、高 40，从 (40, 24) 起 -->
+  <g stroke="none">
+    <path fill="var(--accent, #2563eb)" fill-opacity="0.28" d="M40 24h330v40h-330zM150 64h220v40h-220zM260 104h110v40h-110z"/>
+    <path fill="#eab308" fill-opacity="0.38" d="M40 64h110v80h-110zM150 104h110v40h-110z"/>
+  </g>
+  <path d="M40 24h330M40 64h330M40 104h330M40 144h330M40 24v120M150 24v120M260 24v120M370 24v120" stroke="currentColor" stroke-opacity="0.45" fill="none"/>
+  <g text-anchor="middle" font-size="14">
+    <text x="95" y="49">v₁w₁</text><text x="205" y="49">v₁w₂ + v₂w₁</text><text x="315" y="49">v₁w₃ + v₃w₁</text>
+    <text x="95" y="89">v₁w₂ − v₂w₁</text><text x="205" y="89">v₂w₂</text><text x="315" y="89">v₂w₃ + v₃w₂</text>
+    <text x="95" y="129">v₁w₃ − v₃w₁</text><text x="205" y="129">v₂w₃ − v₃w₂</text><text x="315" y="129">v₃w₃</text>
+  </g>
+  <g stroke="none">
+    <path fill="var(--accent, #2563eb)" fill-opacity="0.28" d="M400 44h18v18h-18z"/>
+    <path fill="#eab308" fill-opacity="0.38" d="M400 104h18v18h-18z"/>
+  </g>
+  <g font-size="14">
+    <text x="426" y="58">6 格，对调两支箭头不变</text>
+    <text x="426" y="118">3 格，对调两支箭头变号</text>
+  </g>
+
+  <!-- 下：五个 d 状态，中心 y=250，最长的花瓣 46 -->
+  <g stroke="currentColor" stroke-opacity="0.4" fill="none">
+    <path d="M20 250h112M76 194v112M146 250h112M202 194v112"/>
+    <path d="M294 250h112M350 194v112M414 250h112M470 194v112M534 250h112M590 194v112"/>
+  </g>
+  <g stroke="var(--accent, #2563eb)" fill="var(--accent, #2563eb)">
+    <g transform="translate(76 250)">
+      <path fill-opacity="0.6" d="M0 0L8 6.4L16.9 10.6L25.8 12.4L33.9 11.9L40.4 9.2L44.6 5L46 0L44.6 -5L40.4 -9.2L33.9 -11.9L25.8 -12.4L16.9 -10.6L8 -6.4z"/>
+      <path fill-opacity="0.6" d="M0 0L-8 -6.4L-16.9 -10.6L-25.8 -12.4L-33.9 -11.9L-40.4 -9.2L-44.6 -5L-46 0L-44.6 5L-40.4 9.2L-33.9 11.9L-25.8 12.4L-16.9 10.6L-8 6.4z"/>
+      <path fill-opacity="0.12" d="M0 0L6.4 -8L10.6 -16.9L12.4 -25.8L11.9 -33.9L9.2 -40.4L5 -44.6L0 -46L-5 -44.6L-9.2 -40.4L-11.9 -33.9L-12.4 -25.8L-10.6 -16.9L-6.4 -8z"/>
+      <path fill-opacity="0.12" d="M0 0L-6.4 8L-10.6 16.9L-12.4 25.8L-11.9 33.9L-9.2 40.4L-5 44.6L0 46L5 44.6L9.2 40.4L11.9 33.9L12.4 25.8L10.6 16.9L6.4 8z"/>
+    </g>
+    <g transform="translate(202 250)">
+      <path fill-opacity="0.6" d="M0 0L6 -5.4L10.7 -12.2L13.6 -20L14.4 -27.9L13.2 -35.1L10 -40.9L5.4 -44.7L0 -46L-5.4 -44.7L-10 -40.9L-13.2 -35.1L-14.4 -27.9L-13.6 -20L-10.7 -12.2L-6 -5.4z"/>
+      <path fill-opacity="0.6" d="M0 0L-6 5.4L-10.7 12.2L-13.6 20L-14.4 27.9L-13.2 35.1L-10 40.9L-5.4 44.7L0 46L5.4 44.7L10 40.9L13.2 35.1L14.4 27.9L13.6 20L10.7 12.2L6 5.4z"/>
+      <path fill-opacity="0.12" d="M0 0L6.7 3.6L13.1 5.1L18.3 4.6L21.8 2.7L23 0L21.8 -2.7L18.3 -4.6L13.1 -5.1L6.7 -3.6z"/>
+      <path fill-opacity="0.12" d="M0 0L-6.7 -3.6L-13.1 -5.1L-18.3 -4.6L-21.8 -2.7L-23 0L-21.8 2.7L-18.3 4.6L-13.1 5.1L-6.7 3.6z"/>
+    </g>
+  </g>
+  <g stroke="#16a34a" fill="#16a34a">
+    <g transform="translate(350 250)">
+      <path fill-opacity="0.6" d="M0 0L10.2 -1.1L19.5 -4.4L27.1 -9.5L32.4 -15.6L35.1 -22L35.1 -28L32.5 -32.5L28 -35.1L22 -35.1L15.6 -32.4L9.5 -27.1L4.4 -19.5L1.1 -10.2z"/>
+      <path fill-opacity="0.6" d="M0 0L-10.2 1.1L-19.5 4.4L-27.1 9.5L-32.4 15.6L-35.1 22L-35.1 28L-32.5 32.5L-28 35.1L-22 35.1L-15.6 32.4L-9.5 27.1L-4.4 19.5L-1.1 10.2z"/>
+      <path fill-opacity="0.12" d="M0 0L-1.1 -10.2L-4.4 -19.5L-9.5 -27.1L-15.6 -32.4L-22 -35.1L-28 -35.1L-32.5 -32.5L-35.1 -28L-35.1 -22L-32.4 -15.6L-27.1 -9.5L-19.5 -4.4L-10.2 -1.1z"/>
+      <path fill-opacity="0.12" d="M0 0L1.1 10.2L4.4 19.5L9.5 27.1L15.6 32.4L22 35.1L28 35.1L32.5 32.5L35.1 28L35.1 22L32.4 15.6L27.1 9.5L19.5 4.4L10.2 1.1z"/>
+    </g>
+    <g transform="translate(470 250)">
+      <path fill-opacity="0.6" d="M0 0L10.2 -1.1L19.5 -4.4L27.1 -9.5L32.4 -15.6L35.1 -22L35.1 -28L32.5 -32.5L28 -35.1L22 -35.1L15.6 -32.4L9.5 -27.1L4.4 -19.5L1.1 -10.2z"/>
+      <path fill-opacity="0.6" d="M0 0L-10.2 1.1L-19.5 4.4L-27.1 9.5L-32.4 15.6L-35.1 22L-35.1 28L-32.5 32.5L-28 35.1L-22 35.1L-15.6 32.4L-9.5 27.1L-4.4 19.5L-1.1 10.2z"/>
+      <path fill-opacity="0.12" d="M0 0L-1.1 -10.2L-4.4 -19.5L-9.5 -27.1L-15.6 -32.4L-22 -35.1L-28 -35.1L-32.5 -32.5L-35.1 -28L-35.1 -22L-32.4 -15.6L-27.1 -9.5L-19.5 -4.4L-10.2 -1.1z"/>
+      <path fill-opacity="0.12" d="M0 0L1.1 10.2L4.4 19.5L9.5 27.1L15.6 32.4L22 35.1L28 35.1L32.5 32.5L35.1 28L35.1 22L32.4 15.6L27.1 9.5L19.5 4.4L10.2 1.1z"/>
+    </g>
+    <g transform="translate(590 250)">
+      <path fill-opacity="0.6" d="M0 0L10.2 -1.1L19.5 -4.4L27.1 -9.5L32.4 -15.6L35.1 -22L35.1 -28L32.5 -32.5L28 -35.1L22 -35.1L15.6 -32.4L9.5 -27.1L4.4 -19.5L1.1 -10.2z"/>
+      <path fill-opacity="0.6" d="M0 0L-10.2 1.1L-19.5 4.4L-27.1 9.5L-32.4 15.6L-35.1 22L-35.1 28L-32.5 32.5L-28 35.1L-22 35.1L-15.6 32.4L-9.5 27.1L-4.4 19.5L-1.1 10.2z"/>
+      <path fill-opacity="0.12" d="M0 0L-1.1 -10.2L-4.4 -19.5L-9.5 -27.1L-15.6 -32.4L-22 -35.1L-28 -35.1L-32.5 -32.5L-35.1 -28L-35.1 -22L-32.4 -15.6L-27.1 -9.5L-19.5 -4.4L-10.2 -1.1z"/>
+      <path fill-opacity="0.12" d="M0 0L1.1 10.2L4.4 19.5L9.5 27.1L15.6 32.4L22 35.1L28 35.1L32.5 32.5L35.1 28L35.1 22L32.4 15.6L27.1 9.5L19.5 4.4L10.2 1.1z"/>
+    </g>
+  </g>
+  <g font-size="14" font-style="italic" text-anchor="middle">
+    <text x="76" y="188">y</text><text x="202" y="188">z</text><text x="350" y="188">y</text><text x="470" y="188">z</text><text x="590" y="188">z</text>
+    <text x="126" y="268">x</text><text x="252" y="268">x</text><text x="400" y="268">x</text><text x="520" y="268">y</text><text x="640" y="268">x</text>
+  </g>
+  <g font-size="15" text-anchor="middle">
+    <text x="76" y="332">x² − y²</text><text x="202" y="332">3z² − r²</text>
+    <text x="350" y="332">xy</text><text x="470" y="332">yz</text><text x="590" y="332">zx</text>
+  </g>
+  <path d="M30 346v8h218v-8M304 346v8h332v-8" stroke="currentColor" fill="none"/>
+  <g font-size="14" text-anchor="middle">
+    <text x="139" y="378">2 维的一份</text><text x="139" y="402">花瓣正对着坐标轴</text>
+    <text x="470" y="378">3 维的一份</text><text x="470" y="402">花瓣伸向两根轴的正中间</text>
+  </g>
+</svg>
