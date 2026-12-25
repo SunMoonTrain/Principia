@@ -354,7 +354,7 @@ $$
   电子要在钴离子之间搬动，就得有两个挤到同一个离子上，排斥能太大，它们就各待各的。「平均成一份固定的势能」，漏掉的正是这一点。1937 年，德布尔（Jan de Boer）和费尔韦（Evert Verwey）指出了这类氧化物的毛病。
 
   氧化钴冷到约$290\,\mathrm K$以下，相邻的磁矩一正一反地排好，一格会变大，数数的话要重说。可是更热、没有排好的时候，它照样绝缘。
-- **离子并没有钉住。** 热振动使电子一次次改变标号$k$，这就是电阻的来历。能带的图像还在，只是电子不能永远留在一个:term[布洛赫态]{id="physics.quantum-mechanics.bloch-state"}里。
+- **离子并没有钉住。** 热振动使电子一次次改变标号$k$，这就是电阻的来历，见[金属的电阻与准粒子](lesson:physics.condensed-matter.electrical-resistivity)。能带的图像还在，只是电子不能永远留在一个:term[布洛赫态]{id="physics.quantum-mechanics.bloch-state"}里。
 
 ## 几何图像
 

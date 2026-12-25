@@ -572,3 +572,102 @@ glossary:
       算子和有限群$G$的表示交换，某个特征值的全部特征向量连同$\vb 0$组成的表示却可约。重数比$G$逼出来的多，换更大的群看未必偶然。
     definedIn: math.representation-theory.projection-operators
     anchor: def-accidental-degeneracy
+  - id: math.representation-theory.point-group
+    zh: |
+      点群
+    en: |
+      point group
+    brief: |
+      把分子每个原子的平衡位置都送到同种原子平衡位置的三阶正交矩阵，全体组成的群。原点在质心，同种指元素和质量都相同。
+    definedIn: math.representation-theory.molecular-vibrations
+    anchor: def-point-group
+  - id: math.representation-theory.mulliken-symbol
+    zh: |
+      马利肯记号
+    en: |
+      Mulliken symbol
+    brief: |
+      点群的不可约表示的名字：1 维用$A$或$B$，2 维用$E$，3 维用$T$。点群里有反演时，反演下不变的加下标$g$，变号的加$u$。
+    definedIn: math.representation-theory.molecular-vibrations
+    anchor: def-mulliken-symbol
+  - id: math.representation-theory.infrared-active
+    zh: |
+      红外活性
+    en: |
+      infrared active
+    brief: |
+      孤立分子的一组简正模振动时，电偶极矩在位移的一次项上跟着变，就说它有红外活性。它能吸收同一频率的红外光。
+    definedIn: math.representation-theory.molecular-vibrations
+    anchor: def-infrared-active
+  - id: math.representation-theory.raman-active
+    zh: |
+      拉曼活性
+    en: |
+      Raman active
+    brief: |
+      孤立分子的一组简正模振动时，极化率在位移的一次项上跟着变，就说它有拉曼活性。散射光里会多出和入射光差这个频率的线。
+    definedIn: math.representation-theory.molecular-vibrations
+    anchor: def-raman-active
+  - id: math.representation-theory.mutual-exclusion-rule
+    zh: |
+      互斥规则
+    en: |
+      rule of mutual exclusion
+    brief: |
+      孤立的分子有反演中心时，没有一组简正模既有红外活性，又有拉曼活性。一组简正模也可以两样都没有。
+    definedIn: math.representation-theory.molecular-vibrations
+    anchor: thm-mutual-exclusion
+  - id: math.representation-theory.clebsch-gordan-decomposition
+    zh: |
+      克莱布什-戈尔丹分解
+    en: |
+      Clebsch–Gordan decomposition
+    brief: |
+      $\SU(2)$的$V_{j_1}\otimes V_{j_2}$等价于各$V_j$一份的直和，$j$从$\lvert j_1-j_2\rvert$隔 1 取到$j_1+j_2$。
+    definedIn: math.representation-theory.clebsch-gordan
+    anchor: thm-clebsch-gordan
+  - id: math.representation-theory.isospin
+    zh: |
+      同位旋
+    en: |
+      isospin
+    brief: |
+      把质子、中子看成一种粒子的两个状态，$\SU(2)$只搅动粒子的种类时，不可约表示$V_T$的编号$T$。它和空间的转动无关。
+    definedIn: math.representation-theory.clebsch-gordan
+    anchor: def-isospin
+  - id: math.representation-theory.partition
+    zh: |
+      分拆
+    en: |
+      partition
+    brief: |
+      把正整数$n$写成若干个正整数之和，不计次序，约定从大到小写。$n$的分拆有几个，$S_n$的不可约表示就有几种。
+    definedIn: math.representation-theory.young-diagrams
+    anchor: def-partition
+  - id: math.representation-theory.young-diagram
+    zh: |
+      杨图
+    en: |
+      Young diagram
+    brief: |
+      把$n$的分拆$(\lambda_1,\dots,\lambda_k)$画成$k$行格子，第$i$行$\lambda_i$格，左边对齐，长的在上。每个图配$S_n$的一种不可约表示。
+    definedIn: math.representation-theory.young-diagrams
+    anchor: def-young-diagram
+  - id: math.representation-theory.standard-young-tableau
+    zh: |
+      标准杨表
+    en: |
+      standard Young tableau
+    brief: |
+      在$n$格的杨图里填 1 到$n$，每个数用一次，每行从左到右变大，每列从上到下变大。张数等于这个图对应的表示的维数。
+    definedIn: math.representation-theory.young-diagrams
+    anchor: def-standard-tableau
+  - id: math.representation-theory.hook-length
+    zh: |
+      钩长
+    en: |
+      hook length
+    brief: |
+      $n$格的杨图里，一格的钩长是它自己、同一行右边、同一列下边一共的格数。$n!$除以全部钩长之积，得标准杨表的张数。
+    definedIn: math.representation-theory.young-diagrams
+    anchor: def-hook-length
