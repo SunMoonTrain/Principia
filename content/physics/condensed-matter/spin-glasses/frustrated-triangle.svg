@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" width="640" height="230" font-size="14" fill="currentColor">
+  <!-- 三幅的三角形全等：顶点 (cx, 40)、(cx-70, 161)、(cx+70, 161)，cx = 110、320、530。圆半径 17 -->
+  <g stroke-width="2.4" style="stroke: currentColor">
+    <line x1="101.5" y1="54.7" x2="48.5" y2="146.3" />
+    <line x1="118.5" y1="54.7" x2="171.5" y2="146.3" />
+    <line x1="311.5" y1="54.7" x2="258.5" y2="146.3" />
+    <line x1="267" y1="161" x2="373" y2="161" stroke-dasharray="7 5" />
+    <line x1="538.5" y1="54.7" x2="591.5" y2="146.3" />
+    <line x1="477" y1="161" x2="583" y2="161" stroke-dasharray="7 5" />
+  </g>
+  <g stroke-width="4.5" style="stroke: var(--accent, #2563eb)">
+    <line x1="57" y1="161" x2="163" y2="161" stroke-dasharray="7 5" />
+    <line x1="328.5" y1="54.7" x2="381.5" y2="146.3" />
+    <line x1="521.5" y1="54.7" x2="468.5" y2="146.3" />
+  </g>
+  <g fill="none" stroke-width="1.6" style="stroke: currentColor">
+    <circle cx="110" cy="40" r="17" />
+    <circle cx="40" cy="161" r="17" />
+    <circle cx="180" cy="161" r="17" />
+    <circle cx="320" cy="40" r="17" />
+    <circle cx="250" cy="161" r="17" />
+    <circle cx="390" cy="161" r="17" />
+    <circle cx="530" cy="40" r="17" />
+    <circle cx="460" cy="161" r="17" />
+    <circle cx="600" cy="161" r="17" />
+  </g>
+  <g stroke-width="2" fill="none" style="stroke: currentColor">
+    <path d="M110 50V30M105 36L110 30L115 36" />
+    <path d="M40 171V151M35 157L40 151L45 157" />
+    <path d="M180 171V151M175 157L180 151L185 157" />
+    <path d="M320 50V30M315 36L320 30L325 36" />
+    <path d="M250 171V151M245 157L250 151L255 157" />
+    <path d="M390 151V171M385 165L390 171L395 165" />
+    <path d="M530 50V30M525 36L530 30L535 36" />
+    <path d="M460 151V171M455 165L460 171L465 165" />
+    <path d="M600 171V151M595 157L600 151L605 157" />
+  </g>
+  <text x="110" y="212" text-anchor="middle">下边不满意</text>
+  <text x="320" y="212" text-anchor="middle">右边不满意</text>
+  <text x="530" y="212" text-anchor="middle">左边不满意</text>
+</svg>
