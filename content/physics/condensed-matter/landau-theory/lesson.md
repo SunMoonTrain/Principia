@@ -5,10 +5,10 @@ title: |
 goal: |
   会用序参量和对称性写出相变附近的自由能，判断相变是连续的还是跳变的，并求出关联长度。
 prerequisites: [physics.thermal-physics.ising-model, physics.thermal-physics.fluctuations, math.pde.greens-functions, math.pde.fourier-transform, math.calculus-of-variations.multivariable-functionals]
-minutes: 112
+minutes: 126
 summary: |
   照朗道理论，自由能有三次项，相变就跳；没有，才可能连续。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -27,7 +27,7 @@ status: written
 
 莱尼策尔的那一种，朝向还会沿着一个方向慢慢地扭过去，这里不管这一点。
 
-看上去浑，是因为各小片的朝向不同，光在里面到处被散开。变清以后，处处都一样，光就直着穿过去。
+看上去浑，多半是因为各小片的朝向不同，光在里面到处被散开。变清以后，处处都一样，光就直着穿过去。
 
 怎样用一个数说「大致一致」？取一条轴，一根棒和它的夹角是$\theta$。棒的两头不分，$\cos\theta$一半是正、一半是负，平均是 0，看不出什么。$\cos^2\theta$就看得出。
 
@@ -52,7 +52,11 @@ $\langle\ \rangle$是对许多分子求平均。拿三种样子试一试：
 ::anchor{id="def-order-parameter"}
 设相变（phase transition）的一侧更对称：有一种变换（翻转、转动、平移、对调等），这一侧的平衡态（equilibrium state）经过它不变，另一侧的平衡态经过它会变。如果一个宏观的量在这种变换下跟着变，在更对称的一侧平衡时是 0，在另一侧平衡时不是 0，就把它叫作这个相变的:term[序参量]{id="physics.condensed-matter.order-parameter"}（order parameter）。它可以是一个数，也可以是矢量、复数或者几个数。
 
-读法：序参量量的是，次序有多少。铁用平均自旋$m$。棒状分子的液晶用$s$，轴取在大多数棒朝着的方向。
+读法：序参量量的是，次序有多少。铁用平均自旋$m$。
+
+棒状分子的液晶，取定一条轴，就有一个$s$。把整瓶液体转一转，这个$s$会跟着变，热的一侧又是 0，所以合定义。只看一条轴还说不全：轴取得不巧，冷的一侧$s$也会碰巧是 0。要把各条轴的$s$合在一起，才说得全。
+
+轴正好取在大多数棒朝着的方向时，$s$最能说明排得多齐。后面说液晶的$s$，轴都这样取。
 
 为什么在更对称的一侧正好是 0，不是「很小」？因为状态经过变换不变，而量要变。全翻过来，$m$变成$-m$，状态又没有变，所以${m=-m}$，只能是 0。$s$也一样：哪条轴都不特别，每条轴的$s$都是 0。
 
@@ -139,7 +143,7 @@ $$
 
 $\frac12$次方和$a$、$c$是多少无关。所以照朗道理论，凡是能这样写$f$的相变，都按同样的次方变。这句话有多准，后面要和实验对。
 
-冷的一侧，外场拉得动多少？第 1 题用这个办法去认一张没有标签的图。
+冷的一侧，外场拉得动多少？第 1 题用这个办法，去认一页没有写明冷热的记录。
 
 ### 三次项逼出跳变
 
@@ -178,7 +182,7 @@ ${T>T_{\mathrm t}}$时，方括号总是正的，最低处只有${s=0}$。${T=T_
 
 读法：0 旁边还是一个谷的时候，远处的谷已经沉得和它一样低了。所以等不到 0 变成坡顶，状态就先跳过去。
 
-这是一级相变（first-order phase transition）。$s$跳了，熵也跟着跳，所以有潜热（latent heat）。莱尼策尔看到的「忽然变清」，不是他眼睛不够细，是对称性逼的。
+这是一级相变（first-order phase transition）。$s$跳了，熵也跟着跳，所以有潜热（latent heat）。莱尼策尔看到的「忽然变清」，不是他眼睛不够细。照朗道理论，那是对称性逼的。
 
 回头看，这里没有问分子有多长，也没有问它们怎样吸引。只问$s$和$-s$一不一样，就断定了变清时要跳。
 
@@ -186,8 +190,9 @@ ${T>T_{\mathrm t}}$时，方括号总是正的，最低处只有${s=0}$。${T=T_
 
 - ${b=0}$时，跳的一步缩成 0，回到连续的情形。对称性没有禁止三次项，它的系数也可能碰巧是 0，那要特意去调。
 - 反过来不成立。没有三次项，也可能跳变。钛酸钡（barium titanate）的电极化（polarization）向上、向下是等价的，可它在约$120\,^\circ\mathrm C$处跳变。1953 年默茨（Walter Merz）量出，它的四次项是负的，式子要留到六次才有下界。
-- 跳得大时，$s$已经不小，略去的五次、六次项说不定和留下的一样大。「一定跳」照样能信，$s_{\mathrm t}$、$T_{\mathrm t}$的式子就只是个大概。
-- 这条论证也有失手的时候，见第 8 题。
+- 跳得大时，$s$已经不小，略去的五次、六次项说不定和留下的一样大。这时$s_{\mathrm t}$、$T_{\mathrm t}$的式子就只是个大概。
+- 「一定跳」却照样能信。到了$T^*$，0 处的二次项是 0，三次项使$f$往$s$为正的一边下降。0 已经不是最低处，更高次的项改不了这一点。
+- 可是这条论证也有失手的时候，见第 8 题。
 
 ### 不一样齐，要花钱
 
@@ -206,7 +211,9 @@ ${T>T_{\mathrm t}}$时，方括号总是正的，最低处只有${s=0}$。${T=T_
 
 ### 推一下，传多远
 
-在一点上推一下:term[序参量]{id="physics.condensed-matter.order-parameter"}，旁边跟着动，传得到多远？先看${T>T_{\mathrm c}}$，$m$很小，四次项不计。
+流体靠近临界点，本来透明的一管会变得一片乳白，这叫临界乳光（critical opalescence）。光被散开，是因为密的、疏的地方一团一团。[涨落](lesson:physics.thermal-physics.fluctuations)那一节说，团大到能和光的波长相比就白了。团为什么会越长越大，那里只当作已知。
+
+一团能有多大？换一个好算的问法：在一点上推一下:term[序参量]{id="physics.condensed-matter.order-parameter"}，旁边跟着动，传得到多远？先看${T>T_{\mathrm c}}$，$m$很小，四次项不计。
 
 外场$h(\vb r)$随位置变，自由能添上$-\int hm\,\dd V$。要让总和最小，用[欧拉-拉格朗日方程](lesson:math.calculus-of-variations.multivariable-functionals#thm-el-2d)（Euler–Lagrange equation）。那里是两个自变量，三个时照样每个各出一项：
 
@@ -238,7 +245,9 @@ $$
 **定理**　设材料无限大，和温度为$T$的热库（heat reservoir）接触，${T>T_{\mathrm c}}$，没有外场。自由能是${\int\bigl[\frac a2(T-T_{\mathrm c})m^2+\frac g2|\nabla m|^2\bigr]\dd V}$，四次项不计，$a$、$g$是正的常数。那么相距$r$的两处，$r$比原子间距大得多时，${\langle m(\vb 0)m(\vb r)\rangle=\frac{\kB T}{4\pi g}\cdot\frac{e^{-r/\xi}}r}$，其中${\xi=\sqrt{\frac g{a(T-T_{\mathrm c})}}}$。
 
 :::proof
-**证明**：在原点推一下，自由能添上$-Hm(\vb 0)$。每一种分布$m(\vb r)$的份量是${w=e^{-(F-Hm(\vb 0))/\kB T}}$，所以
+**证明**：每一种分布$m(\vb r)$的自由能记作$F$，它已经把同一种分布里的许多微观态合在一起。所以这种分布出现的份量是$e^{-F/\kB T}$，[伊辛模型](lesson:physics.thermal-physics.ising-model#def-spontaneous-magnetization)那一节说$m$出现的机会时用过。
+
+在原点推一下，自由能添上$-Hm(\vb 0)$，份量变成${w=e^{-(F-Hm(\vb 0))/\kB T}}$。所以
 
 $$
 \langle m(\vb r)\rangle=\frac{\sum w\,m(\vb r)}{\sum w} .
@@ -257,7 +266,7 @@ $$
 
 读法：一处偏高，离它不到$\xi$的地方多半也偏高。离得比$\xi$远得多，两处就各晃各的。
 
-把它对整个空间加起来，得到${\frac{\kB T}g\,\xi^2=\frac{\kB T}{a(T-T_{\mathrm c})}}$，正好是$\kB T$乘上定理里的$\frac mh$。越容易推动，晃得越厉害，[涨落](lesson:physics.thermal-physics.fluctuations)第 6 题对体积说过同样的话。
+把它对整个空间加起来，得到${\frac{\kB T}g\,\xi^2=\frac{\kB T}{a(T-T_{\mathrm c})}}$，正好是$\kB T$乘上[弱外场的结论](lesson:physics.condensed-matter.landau-theory#thm-landau-continuous)里的$\frac mh$。越容易推动，晃得越厉害，[涨落](lesson:physics.thermal-physics.fluctuations)第 6 题对体积说过同样的话。
 
 ::anchor{id="def-correlation-length"}
 序参量在$\vb r$处偏离平均值$\delta m(\vb r)$。如果$r$很大时，相距$r$的两处的平均值$\langle\delta m(\vb 0)\,\delta m(\vb r)\rangle$大致按$e^{-r/\xi}$变小（前面可以带$r$的幂），就把$\xi$叫作:term[关联长度]{id="physics.condensed-matter.correlation-length"}（correlation length）。
@@ -266,31 +275,55 @@ $$
 
 为什么用偏离$\delta m$，不用$m$自己？冷透了的磁铁全朝上，隔多远都一致，可那是次序，不是起伏。减掉平均值，剩下的才是「谁跟着谁晃」。
 
-边界情况：在$T_{\mathrm c}$上，照朗道理论$\xi$是无穷大，这时起伏只像$\frac1r$那样变小，没有一个长度管得住它。离开$T_{\mathrm c}$，不论往热走还是往冷走，$\xi$都变短。
+边界情况：在$T_{\mathrm c}$上，照朗道理论$\xi$是无穷大，这时起伏只像$\frac1r$那样变小，没有一个长度管得住它。离开$T_{\mathrm c}$，只有朝上、朝下两种可挑的磁铁，不论往热走还是往冷走，$\xi$都变短。
+
+可以朝任何方向、各个方向能量又一样的，冷的一侧不同。慢慢转一个方向几乎不花能量，方向的起伏就传得很远。离$T_{\mathrm c}$再远，它也大致像$\frac1r$那样变小，没有一个有限的$\xi$。
+
+照朗道理论，大小的起伏另有一个有限的$\xi$。所以说这类材料冷的一侧的$\xi$，先要说清是哪一种起伏。这里只叙述，不推。
 
 ### 乳白色从哪里来
 
-[涨落](lesson:physics.thermal-physics.fluctuations)那一节留着一件事。二氧化碳靠近临界点，密的、疏的团越长越大，那里当作已知。现在说得出道理了。
+密的、疏的团为什么越长越大，现在说得出道理了。一团大约有$\xi$那么大。越靠近临界点，$\xi$的分母越小，团就越大。
 
 先补上怎样量$\xi$。把$m$的起伏拆成一道道波，波长是$\frac{2\pi}q$的那一种有多强，就是$\langle m(\vb 0)m(\vb r)\rangle$的[傅里叶变换](lesson:math.pde.fourier-transform#def-fourier-transform)（Fourier transform）。那一节只有一个自变量，它的频率变量碰巧也写成$\xi$，和这里的:term[关联长度]{id="physics.condensed-matter.correlation-length"}是两回事。
 
-三维时对整个空间积分，指数上换成$-i\vb q\cdot\vb r$。用球坐标（spherical coordinates），极轴取在$\vb q$的方向，先对角度积分：
+三维时对整个空间积分，指数上换成$-i\vb q\cdot\vb r$。用球坐标（spherical coordinates），极轴取在$\vb q$的方向，${\vb q\cdot\vb r=qr\cos\theta}$。先对角度积分，
 
 $$
-S(q)=\frac{\kB T}g\int_0^\infty e^{-r/\xi}\,\frac{\sin qr}q\,\dd r=\frac{\kB T}g\cdot\frac1{q^2+\xi^{-2}} .
+\int_0^\pi e^{-iqr\cos\theta}\,2\pi\sin\theta\,\dd\theta=4\pi\,\frac{\sin qr}{qr} .
+$$
+
+再乘上关联函数和$r^2\,\dd r$，记积分的结果是$S(q)$，
+
+$$
+S(q)=\frac{\kB T}g\int_0^\infty e^{-r/\xi}\,\frac{\sin qr}q\,\dd r .
+$$
+
+$\sin qr$是$e^{iqr}$的虚部。两个指数合在一起，积分得$\frac1{\xi^{-1}-iq}$，它的虚部是$\frac q{q^2+\xi^{-2}}$。所以
+
+$$
+S(q)=\frac{\kB T}g\cdot\frac1{q^2+\xi^{-2}} .
 $$
 
 光、中子射进去，偏转多大的角度，就对应多大的$q$。角度越大，$q$越大。散射（scattering）的强弱和$S(q)$成正比，这里当作已知。
 
-所以在几个角度上量光强，把倒数对$q^2$画出来，应当是一条直线。它和纵轴的交点给出$\xi$。1914 年，奥恩斯坦（Leonard Ornstein）和泽尼克（Frits Zernike）算临界点的散射，用的就是这个想法。
+所以在几个角度上量光强，把倒数对$q^2$画出来，应当是一条直线。它和纵轴的交点，除以它的斜率，就是$\xi^{-2}$。光强用什么单位量都不要紧，相除时约掉了。
 
-流体里，$m$换成密度和临界点的密度之差，$T$从高处靠近$T_{\mathrm c}$。$\xi$越长，$q$小的光越强，最多和$\xi^2$成正比。取${\xi=\xi_0\bigl(\frac{T_{\mathrm c}}{T-T_{\mathrm c}}\bigr)^\nu}$，$\xi_0$和分子差不多大，这里取$0.15\,\mathrm{nm}$。朗道理论的$\nu$是$\frac12$。
+1914 年，奥恩斯坦（Leonard Ornstein）和泽尼克（Frits Zernike）算临界点的散射，把各处之间的关联算了进去。上面这个式子就用他们的名字。画直线的做法是后来的事。
+
+流体里，$m$换成密度和临界点的密度之差，$T$从高处靠近$T_{\mathrm c}$。$\xi$越长，$q$小的光越强，最多和$\xi^2$成正比。取${\xi=\xi_0\bigl(\frac{T_{\mathrm c}}{T-T_{\mathrm c}}\bigr)^\nu}$，$\xi_0$和分子的大小同一个量级，这里取$0.15\,\mathrm{nm}$。朗道理论的$\nu$是$\frac12$。
 
 1971 年，卢纳切克（Joseph Lunacek）和坎内尔（David Cannell）用光散射量二氧化碳，${\nu=0.633}$，误差约$0.01$。它的临界温度是$304\,\mathrm K$。照这个数算：
 
-- 高出$1\,\mathrm K$，$\xi$约$6\,\mathrm{nm}$，是分子大小的三十几倍。朝前散射的光，是$\xi$只有分子那么大时的一千多倍。
-- 高出$0.03\,\mathrm K$，$\xi$约$50\,\mathrm{nm}$，大到能和光的波长相比。
+- 高出$1\,\mathrm K$，$\xi$约$5.6\,\mathrm{nm}$。这是$\xi_0$的三十几倍，朝前散射的光就是$\xi$只有$\xi_0$那么长时的一千多倍。
+- 高出$0.03\,\mathrm K$，$\xi$约$50\,\mathrm{nm}$。可见光的波长除以$2\pi$，约是六十到一百二十纳米，已经是同一个量级。
 - 照$\frac12$次方，要近到$0.003\,\mathrm K$才有$50\,\mathrm{nm}$。
+
+强了一千多倍，是不是就白了？还差得远。原来散掉的只是极小的一份。
+
+粗算一下（这里不推）。高出$1\,\mathrm K$时，一厘米厚的管子只散掉百分之几的光，看着仍然透明。高出$0.03\,\mathrm K$时，散掉的已经过半。再近一些，光出来以前要在里面散射许多次，管子才成了乳白。
+
+卢纳切克和坎内尔还看到，紧靠临界点时，光强并不完全合那条直线。偏得很小，第 3 题不计。
 
 所以不是里面多了什么东西。同样的分子，离临界点越近，牵着手一起晃的一团越大，光也就越难直着穿过去。朗道理论说对了为什么，长得多快却说慢了。
 
@@ -314,12 +347,18 @@ $$
 
 靠近$T_{\mathrm c}$，分母里的$\delta^2$变小，$\xi^3$变大。后者只按$\delta^{-3/2}$长，抵不过前者。所以越靠近，比值越大，起伏总有一天盖过次序自己。
 
-用热容的跳跃${\Delta C=\frac{a^2T_{\mathrm c}}{2c}}$换掉$\frac{a^2}c$，得到一条能拿实验数据去代的判据。
+$a$、$c$不好量，换成量得到的。热容的跳跃是${\Delta C=\frac{a^2T_{\mathrm c}}{2c}}$，所以${\frac c{a^2}=\frac{T_{\mathrm c}}{2\Delta C}}$。再写${\xi=\xi_0\sqrt{\frac{T_{\mathrm c}}\delta}}$，${\xi^3=\xi_0^3\bigl(\frac{T_{\mathrm c}}\delta\bigr)^{3/2}}$。代进去，
+
+$$
+\frac{\langle m^2\rangle}{m_0^2}\approx\frac{\kB}{2\Delta C\,\xi_0^3}\sqrt{\frac{T_{\mathrm c}}\delta} .
+$$
+
+要它远小于 1，把根号移到另一边，两边平方，就得到一条能拿实验数据去代的判据。
 
 ::anchor{id="thm-ginzburg-criterion"}
 **金兹堡判据（Ginzburg criterion）**　三维材料，:term[朗道自由能]{id="physics.condensed-matter.landau-free-energy"}里没有三次项，${c>0}$，${\xi=\xi_0\sqrt{T_{\mathrm c}/\delta}}$，$\delta$是离$T_{\mathrm c}$的温度差，$\Delta C$是朗道理论里单位体积热容的跳跃。那么粗略地说，${\frac\delta{T_{\mathrm c}}\gg\Bigl(\frac{\kB}{2\Delta C\,\xi_0^3}\Bigr)^2}$时，起伏才可以不计。这是量级的估计，前面的数字因子靠不住。
 
-读法：看边长为$\xi_0$的一小块里，热容一共跳了几个$\kB$。份数多，起伏平均掉了，朗道理论几乎处处能用。份数只有一两个，靠近$T_{\mathrm c}$就全是起伏。这样的估计，列瓦纽克（Arkady Levanyuk）1959 年、金兹堡（Vitaly Ginzburg）1960 年先后给出。
+读法：看边长为$\xi_0$的一小块里，热容一共跳了几个$\kB$。份数越多，起伏越能互相抵掉，朗道理论能用到离$T_{\mathrm c}$越近的地方。这样的估计，列瓦纽克（Arkady Levanyuk）1959 年、金兹堡（Vitaly Ginzburg）1960 年先后给出。
 
 边界情况：空间是$d$维时，体积换成$\xi^d$，比值按$\delta^{\frac d2-2}$变。维数大于 4，越靠近比值越小，朗道理论越准。
 
@@ -371,7 +410,7 @@ MBBA 是一种室温附近的棒状液晶分子。有人仔细量过它的两个
 
 变清以前，$s$约是 0.3。这么小的一份潜热，是真的在跳，还是杂质造成的？由$s$估一估，该有多少。
 
-**为什么想到这么做**：讲解已经说了，对称性放行三次项，一定跳。剩下的问题是跳的那一步值多少热。潜热等于温度乘熵的跳跃，而变清时乱掉的只是朝向。所以要算的是：让许多根棒的平均是$s$，熵要少多少。
+**为什么想到这么做**：讲解已经说了，对称性放行三次项，该跳。剩下的问题是跳的那一步值多少热。潜热等于温度乘熵的跳跃，而变清时乱掉的只是朝向。所以要算的是：让许多根棒的平均是$s$，熵要少多少。
 
 **推导**：先看一根朝向随便的棒，记${P=\frac{3\cos^2\theta-1}2}$。朝向均匀时，$\cos\theta$在$-1$到 1 之间均匀分布，记作$u$。$P$的平均是 0，方差（variance）是
 
@@ -381,7 +420,7 @@ $$
 
 $N$根棒各自随便朝，平均值$s$的方差就是$\frac1{5N}$。由[中心极限定理](lesson:math.probability.central-limit-theorem)（central limit theorem），$s$近似服从正态分布（normal distribution），概率密度和$e^{-\frac52Ns^2}$成正比。
 
-概率之比就是朝法多少之比，取对数乘$\kB$是熵差。所以平均是$s$时，每根棒的熵少了约$\frac52\kB s^2$。这一步只留到$s^2$，${s=0.3}$时误差不到一成。
+概率之比就是朝法多少之比，取对数乘$\kB$是熵差。所以平均是$s$时，每根棒的熵少了约$\frac52\kB s^2$。那条定理只管$s$很小的时候，$s$大了就是借用。这一步只留到$s^2$，${s=0.3}$时误差不到一成。
 
 变清时，这份熵还回来。每摩尔的潜热约是
 
@@ -423,6 +462,8 @@ $$
 m=m_0\tanh\frac x{\sqrt2\,\xi'} .
 $$
 
+代回去核对：$\tanh$的导数是${1-\tanh^2}$，所以${m'=\frac{m_0^2-m^2}{\sqrt2\,\xi'm_0}}$。而${\sqrt2\,\xi'm_0=\sqrt{\frac{2g}c}}$，两边平方，正好是上面的等式。
+
 所以液面不是一张没有厚度的皮，它大约有几个$\xi'$厚，按$\delta^{-1/2}$变厚。
 
 单位面积多出的自由能就是表面张力$\sigma$。由上面的等式，两项相等，合起来是$gm'^2$。把$m'\,\dd x$换成$\dd m$，
@@ -443,4 +484,4 @@ $m_0^3$和$\delta^{3/2}$成正比。$\delta$变成百分之一，张力就变成
 
 - 「对称破缺，就是规律不再对称了。」规律没有变。把冷下来的铁整个翻过来，得到的状态一样稳当。破掉的是那一个状态的对称，不是能量式子的对称。
 - 「没有三次项，相变就一定连续。」没有三次项，只是少了一个非跳不可的理由。四次项的系数是负的，照样会跳，钛酸钡就是这样。
-- 「:term[关联长度]{id="physics.condensed-matter.correlation-length"}就是排齐的一片有多大。」冷透的磁铁整块排齐，关联长度却很短，因为几乎没有起伏可言。它说的是起伏一起晃多远，不是次序铺多远。
+- 「:term[关联长度]{id="physics.condensed-matter.correlation-length"}就是排齐的一片有多大。」只能朝上、朝下的磁铁冷透了，整块排齐，关联长度却很短。一处偶然翻了，邻居马上把它拉回来，牵连不到远处。它说的是起伏一起晃多远，不是次序铺多远。
