@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" width="660" height="300" font-size="14" fill="currentColor">
+  <!-- 左：晶面 y = 110、180、250，间距 70，θ = 30°，射来的方向 (0.866, 向下 0.5)。
+       反射点 P (170, 110)、Q (170, 180)。粗线各长 70*sin30° = 35，端点 (139.7, 162.5)、(200.3, 162.5)。
+       右：两支波矢长 170，方向各偏 30°，夹角 60°；q 长 2*170*sin30° = 170，竖直。 -->
+  <g fill="none" stroke="currentColor" stroke-width="1.400" stroke-opacity="0.7">
+    <path d="M30 110H310M30 180H310M30 250H310"/>
+  </g>
+  <path d="M50 110h0M90 110h0M130 110h0M170 110h0M210 110h0M250 110h0M290 110h0M50 180h0M90 180h0M130 180h0M170 180h0M210 180h0M250 180h0M290 180h0M50 250h0M90 250h0M130 250h0M170 250h0M210 250h0M250 250h0M290 250h0" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+  <g fill="none" stroke="currentColor" stroke-width="1.800">
+    <path d="M40.100 35L170 110L299.900 35M288.900 35.600L299.900 35L293.900 44.300"/>
+    <path d="M22.800 95L170 180L317.200 95M306.200 95.600L317.200 95L311.200 104.300"/>
+  </g>
+  <path d="M170 110L139.700 162.500M170 110L200.300 162.500" fill="none" stroke="currentColor" stroke-width="1.200" stroke-dasharray="5 4"/>
+  <path d="M139.700 162.500L170 180L200.300 162.500" fill="none" stroke="var(--accent, #2563eb)" stroke-width="4.500"/>
+  <path d="M130 110A40 40 0 0 1 135.400 90" fill="none" stroke="currentColor" stroke-width="1.300"/>
+  <text x="112" y="104" font-style="italic">θ</text>
+  <text x="170" y="209" text-anchor="middle" fill="var(--accent, #2563eb)">两段粗线各长 <tspan font-style="italic">d</tspan> sin <tspan font-style="italic">θ</tspan></text>
+  <path d="M326 110V180M321 110H331M321 180H331" fill="none" stroke="currentColor" stroke-width="1.300"/>
+  <text x="336" y="150" font-style="italic">d</text>
+  <text x="170" y="285" text-anchor="middle">三层晶面</text>
+
+  <g fill="none" stroke="currentColor" stroke-width="2.200">
+    <path d="M420 150L565.500 234M555.200 233.800L565.500 234L560.200 225.200"/>
+    <path d="M420 150L565.500 66M555.200 66.200L565.500 66L560.200 74.800"/>
+  </g>
+  <path d="M567.200 235V68M562.200 77L567.200 68L572.200 77" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.600"/>
+  <path d="M454.600 130A40 40 0 0 1 454.600 170" fill="none" stroke="currentColor" stroke-width="1.300"/>
+  <text x="467" y="155">2<tspan font-style="italic">θ</tspan></text>
+  <text x="478" y="209" text-anchor="middle" font-weight="bold">k<tspan font-size="10" dy="4">0</tspan></text>
+  <text x="478" y="100" text-anchor="middle" font-weight="bold">k</text>
+  <text x="580" y="155" font-weight="bold" fill="var(--accent, #2563eb)">q</text>
+  <text x="500" y="285" text-anchor="middle">波矢的改变垂直于晶面</text>
+</svg>

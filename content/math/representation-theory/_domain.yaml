@@ -518,6 +518,33 @@ glossary:
       球面上的函数按$Y_l^m$展开，系数是$a_{lm}$时，$C_l=\frac1{2l+1}\sum_m\lvert a_{lm}\rvert^2$，它不随坐标轴的取法变。
     definedIn: math.representation-theory.spherical-harmonics-so3
     anchor: def-angular-power-spectrum
+  - id: math.representation-theory.tensor-product-representation
+    zh: |
+      表示的张量积
+    en: |
+      tensor product of representations
+    brief: |
+      同一个群的表示$V$、$W$，在$V\otimes W$上规定$g(\vb v\otimes\vb w)=g\vb v\otimes g\vb w$得到的表示，特征标是$\chi_V\chi_W$。
+    definedIn: math.representation-theory.tensor-products
+    anchor: def-tensor-representation
+  - id: math.representation-theory.symmetric-square
+    zh: |
+      对称平方
+    en: |
+      symmetric square
+    brief: |
+      表示$V$的$V\otimes V$里，对调两个因子以后不变的张量组成的子空间，记作$\Sym^2V$，在群的作用下不变。
+    definedIn: math.representation-theory.tensor-products
+    anchor: def-symmetric-square
+  - id: math.representation-theory.alternating-square
+    zh: |
+      反对称平方
+    en: |
+      alternating square
+    brief: |
+      至少 2 维的表示$V$的$V\otimes V$里，对调两个因子以后变号的张量组成的子空间，记作$\Lambda^2V$，在群的作用下不变。
+    definedIn: math.representation-theory.tensor-products
+    anchor: def-symmetric-square
   - id: math.representation-theory.isotypic-component
     zh: |
       同型分量
