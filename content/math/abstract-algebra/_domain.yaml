@@ -1058,3 +1058,21 @@ glossary:
       不是代数数的复数，非零的有理系数多项式都不以它为根。$e$和$\pi$都是。
     definedIn: math.abstract-algebra.field-extensions
     anchor: def-transcendental-number
+  - id: math.abstract-algebra.constructible-number
+    zh: |
+      可作图数
+    en: |
+      constructible number
+    brief: |
+      0，以及这样的实数$a$：从相距 1 的两点出发，只用直尺和圆规，有限步作得出相距$|a|$的两点。
+    definedIn: math.abstract-algebra.constructibility
+    anchor: def-constructible-number
+  - id: math.abstract-algebra.fermat-prime
+    zh: |
+      费马素数
+    en: |
+      Fermat prime
+    brief: |
+      形如$2^{2^m}+1$的素数，$m$是非负整数。已知的只有 3、5、17、257、65537。
+    definedIn: math.abstract-algebra.constructibility
+    anchor: def-fermat-prime
