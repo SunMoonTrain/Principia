@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 270" width="660" height="270" font-size="14" fill="currentColor">
+  <!-- 两幅同样大：左幅中心 (165,135)，右幅中心 (495,135)。±E 离中心 80，上下各让 24。 -->
+  <g fill="none" stroke="currentColor" stroke-width="1">
+    <path d="M165 50L165 215M161 58L165 50L169 58"/>
+    <path d="M495 50L495 215M491 58L495 50L499 58"/>
+  </g>
+  <g fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.6">
+    <path d="M30 135L300 135M120 129L130 135L120 141M290 129L300 135L290 141"/>
+    <path d="M360 135L630 135M450 129L460 135L450 141M620 129L630 135L620 141"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="2.4">
+    <path d="M79 153L91 165M91 153L79 165"/>
+    <path d="M239 153L251 165M251 153L239 165"/>
+    <path d="M409 105L421 117M421 105L409 117"/>
+    <path d="M569 153L581 165M581 153L569 165"/>
+  </g>
+  <text x="165" y="28" text-anchor="middle" font-size="16">推迟</text>
+  <text x="495" y="28" text-anchor="middle" font-size="16">编时（传播子）</text>
+  <text x="85" y="187" text-anchor="middle">−<tspan font-style="italic">E</tspan></text>
+  <text x="245" y="187" text-anchor="middle">+<tspan font-style="italic">E</tspan></text>
+  <text x="415" y="96" text-anchor="middle">−<tspan font-style="italic">E</tspan></text>
+  <text x="575" y="187" text-anchor="middle">+<tspan font-style="italic">E</tspan></text>
+  <text x="278" y="122" text-anchor="middle">实轴</text>
+  <text x="608" y="122" text-anchor="middle">实轴</text>
+  <text x="165" y="248" text-anchor="middle">敲了以后才动</text>
+  <text x="495" y="248" text-anchor="middle">总是先放后收</text>
+</svg>
