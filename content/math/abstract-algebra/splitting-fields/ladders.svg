@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 370" fill="currentColor" font-family="serif" font-size="17">
+  <g stroke="currentColor" stroke-width="1.5" fill="none">
+    <path d="M 60 250 L 60 192"/>
+    <path d="M 60 160 L 60 102"/>
+    <path d="M 270 250 L 270 192"/>
+    <path d="M 270 160 L 270 102"/>
+    <path d="M 420 250 L 420 192"/>
+    <path d="M 600 250 L 600 192"/>
+  </g>
+  <g stroke="var(--accent, #2563eb)" stroke-width="2.5" fill="none">
+    <path d="M 80 271 L 250 271"/>
+    <path d="M 98 177 L 232 177"/>
+    <path d="M 108 87 L 222 87"/>
+    <path d="M 440 271 L 580 271"/>
+    <path d="M 458 177 L 562 177"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="60" y="277">ℚ</text>
+    <text x="270" y="277">ℚ</text>
+    <text x="60" y="183">ℚ(α)</text>
+    <text x="270" y="183">ℚ(β)</text>
+    <text x="60" y="93">ℚ(α, ω)</text>
+    <text x="270" y="93">ℚ(β, ω)</text>
+    <text x="420" y="277">ℚ</text>
+    <text x="600" y="277">ℚ</text>
+    <text x="420" y="183">ℚ(α)</text>
+    <text x="600" y="183">ℚ(β)</text>
+  </g>
+  <g text-anchor="middle" font-size="15">
+    <text x="165" y="40" font-size="17">x³ − 2</text>
+    <text x="510" y="40" font-size="17">x³ − 3x + 1</text>
+    <text x="165" y="229">右边有 3 个根可对</text>
+    <text x="165" y="137">右边有 2 个根可对</text>
+    <text x="510" y="229">右边有 3 个根可对</text>
+    <text x="510" y="137">根已经齐了</text>
+    <text x="165" y="330" font-size="17">一共 3 × 2 = 6 种</text>
+    <text x="510" y="330" font-size="17">一共 3 种</text>
+  </g>
+</svg>
