@@ -5,10 +5,10 @@ title: |
 goal: |
   会分解正则表示，推出不可约表示维数的平方和等于群的阶、个数等于共轭类的个数。
 prerequisites: [math.representation-theory.orthogonality-relations]
-minutes: 90
+minutes: 94
 summary: |
   有限群的正则表示里，每种不可约表示各有维数那么多份。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -115,6 +115,12 @@ $$
 $$
 :::
 
+内积算出了$d_i$，为什么偏偏是它？设$T$是正则表示到$V_i$的:term[交缠算子]{id="math.representation-theory.intertwiner"}（intertwining operator）。$\vb e_g$就是$g\,\vb e_e$，所以${T\vb e_g=g\,(T\vb e_e)}$。单位元的那个基向量送到哪里，整个$T$就定了。
+
+反过来，在$V_i$里任挑一个向量$\vb v$，规定${T\vb e_g=g\vb v}$，得到的就是交缠算子。$\vb v$可以在$d_i$维里随便挑，所以这些算子组成$d_i$维的空间。
+
+由[舒尔引理](lesson:math.representation-theory.schur-lemma#thm-hom-dimension)，正则表示拆到底以后，和$V_i$等价的每一份各出 1 维，别的份只送得出零。算子有$d_i$维，份数就是$d_i$。
+
 拿$S_3$来试。见过三种：
 
 - :term[平凡表示]{id="math.representation-theory.trivial-representation"}（trivial representation）。
@@ -127,7 +133,7 @@ $$
 
 再看$D_4$，也就是八个洞上的八个数。四旋翼那里见过三种：上升、转向各占 1 维，倾斜是 2 维的，占 4 维。8 维还剩 2 维。
 
-没有见过的，要是有 2 维的，就又要占 4 维，放不下。所以还剩两种 1 维的。
+没有见过的，要是有 2 维以上的，至少又要占 4 维，放不下。所以还剩两种 1 维的。
 
 一种是旋转配 1、翻折配$-1$，它只问翻没翻面。另一种是它和「转向」逐个元素相乘，乘出来还保持乘法。
 
@@ -169,9 +175,11 @@ $\Z_6$和$S_3$同样是 6 个元素。一个有六种不可约表示，都是 1 
 
 ### 一整类一起加
 
-回到「总凑得满吗」。不可约特征标互相垂直，都在:term[类函数]{id="math.representation-theory.class-function"}（class function）的空间里。要说明它们凑得满，就要说明：没有哪个不为零的类函数，和它们全都垂直。
+回到「总凑得满吗」。不可约:term[特征标]{id="math.representation-theory.character"}（character）互相垂直，都在:term[类函数]{id="math.representation-theory.class-function"}（class function）的空间里。要说明它们凑得满，就要说明：没有哪个不为零的类函数，和它们全都垂直。
 
-拿到一个类函数，能用它做什么？它给每个元素配了一个数，同一类的数相同。那就把各元素的矩阵乘上这个数，加起来看看。
+假如有一个类函数$f$，和它们全都垂直。那么不管$\chi$是哪一个，${\sum_g\overline{f(g)}\chi(g)}$都是 0。这个和是一个矩阵的迹：每个$\rho(g)$乘上一个数$\overline{f(g)}$，再加起来。光知道迹是 0，还说不出矩阵是什么。
+
+那就去看这个矩阵自己。乘的数在同一类里相同，所以可以一类一类地加。
 
 先试最简单的，一整类各出一份。立方体绕三根面心轴转$90^\circ$，两个方向都算，一共 6 个。让它们都去转$x$轴上的箭头$(1,0,0)$。
 
@@ -180,7 +188,7 @@ $\Z_6$和$S_3$同样是 6 个元素。一个有六种不可约表示，都是 1 
 $y$轴、$z$轴上的箭头也一样。所以六个矩阵加起来是$2I$。六个转动各转各的，加在一起，却只是把空间整个放大一倍。
 
 ::anchor{id="thm-class-sum"}
-**定理**　设$G$是有限群，$V$是它的$d$维:term[不可约表示]{id="math.representation-theory.irreducible-representation"}（irreducible representation），:term[特征标]{id="math.representation-theory.character"}（character）是$\chi$，$f$是$G$上的类函数。则${\sum_{g\in G}f(g)\rho(g)=\lambda I}$，其中${\lambda=\frac1d\sum_{g\in G}f(g)\chi(g)}$。特别地，把一个共轭类$C$里的元素全加起来，${\sum_{g\in C}\rho(g)=\frac{\lvert C\rvert\,\chi(C)}dI}$。
+**定理**　设$G$是有限群，$V$是它的$d$维:term[不可约表示]{id="math.representation-theory.irreducible-representation"}（irreducible representation），特征标是$\chi$，$f$是$G$上的类函数。则${\sum_{g\in G}f(g)\rho(g)=\lambda I}$，其中${\lambda=\frac1d\sum_{g\in G}f(g)\chi(g)}$。特别地，把一个共轭类$C$里的元素全加起来，${\sum_{g\in C}\rho(g)=\frac{\lvert C\rvert\,\chi(C)}dI}$。
 
 读法：不可约的册子里，一整类的页加在一起，只剩下一个数。这个数由迹定。
 
@@ -204,21 +212,19 @@ $$
 
 「一整类」也去不掉。只转其中一个，箭头当然不会都放大同样的倍数。
 
-它还解释了弗罗贝尼乌斯 1896 年的规矩，见[特征标](lesson:math.representation-theory.characters)第 8 题。让$h$的各个共轭轮一遍，取平均，由这条定理得$\frac{\chi(h)}dI$。左边再乘$\rho(g)$，两边取迹，除以$d$，正是那条规矩。所以每个不可约特征标，除以维数以后都守规矩。
-
 ### 到底有几种
 
 ::anchor{id="thm-number-of-irreducibles"}
-**定理**　有限群$G$的两两不:term[等价]{id="math.representation-theory.equivalent-representations"}（equivalent）的:term[不可约表示]{id="math.representation-theory.irreducible-representation"}（irreducible representation），种数等于$G$的共轭类（conjugacy class）的个数。不可约特征标是:term[类函数]{id="math.representation-theory.class-function"}（class function）空间的一组正交规范基（orthonormal basis）。
+**定理**　有限群$G$的两两不:term[等价]{id="math.representation-theory.equivalent-representations"}（equivalent）的:term[不可约表示]{id="math.representation-theory.irreducible-representation"}（irreducible representation），种数等于$G$的共轭类（conjugacy class）的个数。不可约:term[特征标]{id="math.representation-theory.character"}（character）是:term[类函数]{id="math.representation-theory.class-function"}（class function）空间的一组正交规范基（orthonormal basis）。
 
 读法：动作分成几类，零件就有几种，一种不多，一种不少。
 
 :::proof
-**证明**：设类函数$f$和每个不可约:term[特征标]{id="math.representation-theory.character"}（character）$\chi_i$都垂直，也就是${\sum_g\overline{f(g)}\chi_i(g)=0}$。要证${f=0}$。
+**证明**：设类函数$f$和每个不可约特征标$\chi_i$都垂直，也就是${\sum_g\overline{f(g)}\chi_i(g)=0}$。要证${f=0}$。
 
 $\overline f$也是类函数。对:term[表示]{id="math.representation-theory.representation"}（representation）$V$，记${T_V=\sum_g\overline{f(g)}\rho(g)}$。由[一整类只剩一个数](lesson:math.representation-theory.regular-representation#thm-class-sum)，在每个$V_i$上，$T_{V_i}$是一个数的倍数。这个数是$\frac1{d_i}\sum_g\overline{f(g)}\chi_i(g)$，等于 0。
 
-每个表示都是不可约表示的直和，所以在每个表示上都有${T_V=0}$。用在:term[正则表示]{id="math.representation-theory.regular-representation"}（regular representation）的$\vb e_e$上：
+由[马施克定理](lesson:math.representation-theory.maschke-theorem#thm-maschke)，每个表示都是不可约表示的直和，所以在每个表示上都有${T_V=0}$。用在:term[正则表示]{id="math.representation-theory.regular-representation"}（regular representation）的$\vb e_e$上：
 
 $$
 \vb 0=\sum_{g\in G}\overline{f(g)}\,\rho(g)\vb e_e=\sum_{g\in G}\overline{f(g)}\,\vb e_g .
@@ -237,9 +243,60 @@ $\vb e_g$是基，所以每个$f(g)$都是 0。
 
 边界情况：定理说两边一样多，没有说哪一类配哪一种，见「常见误区」。
 
+一整类一起加，还补得上一笔旧账。弗罗贝尼乌斯 1896 年给特征标另立了规矩，[特征标](lesson:math.representation-theory.characters)第 8 题在$S_3$上试过。用今天的话写，就是让$h$的各个共轭都轮到，再取平均：
+
+$$
+\psi(g)\psi(h)=\frac1{\lvert G\rvert}\sum_{t\in G}\psi(g\,tht^{-1}).
+$$
+
+取${\psi=\frac{\chi_i}{d_i}}$来验。$t$跑遍全群时，$tht^{-1}$在$h$的共轭类里，每个元素各走到同样多次。所以由[一整类只剩一个数](lesson:math.representation-theory.regular-representation#thm-class-sum)，$\rho_i(tht^{-1})$的平均是$\frac{\chi_i(h)}{d_i}I$。
+
+两个相等的矩阵，都从左边乘上$\rho_i(g)$，取迹，再除以$d_i$，正是这条规矩。所以不管哪个有限群，每个不可约特征标除以维数以后，都守规矩。
+
+### 平方从哪里来
+
+现在回答戴德金的问题。
+
+::anchor{id="def-group-determinant"}
+设$G$是有限群，给每个元素$g$配一个变量$x_g$。第$g$行第$h$列填$x_{gh^{-1}}$，得到$\lvert G\rvert$阶方阵。它的行列式是这些变量的多项式，叫作$G$的:term[群行列式]{id="math.representation-theory.group-determinant"}（group determinant），记作$\Theta_G$。
+
+读法：把乘法表换成字母，再求行列式。
+
+为什么填$gh^{-1}$，不填$gh$：前者从左边去乘，正好把列的名字变成行的名字。这样一来，方阵就是${\sum_kx_k\rho_{\mathrm{reg}}(k)}$，每个元素按自己的字母出力。
+
+边界情况：元素排队的次序换一换，行和列跟着一起换，行列式不变。所以不用说明元素怎样排。
+
+::anchor{id="thm-group-determinant"}
+**定理**　设$G$是有限群，$\rho_1,\dots,\rho_r$是两两不:term[等价]{id="math.representation-theory.equivalent-representations"}（equivalent）的全部:term[不可约表示]{id="math.representation-theory.irreducible-representation"}（irreducible representation），维数是$d_1,\dots,d_r$。则${\Theta_G=\prod_{i=1}^r\Bigl[\det\Bigl(\sum_{g\in G}x_g\rho_i(g)\Bigr)\Bigr]^{d_i}}$。
+
+读法：每种不可约表示给出一个$d_i$次的因子，乘上$d_i$次。
+
+:::proof
+**证明**：换一组基，把:term[正则表示]{id="math.representation-theory.regular-representation"}（regular representation）写成分块对角的，$\rho_i$占$d_i$块。换基的矩阵和变量没有关系。所以${\sum_gx_g\rho_{\mathrm{reg}}(g)}$跟着变成分块对角的，每一块是某个${\sum_gx_g\rho_i(g)}$，出现$d_i$次。
+
+[换基不改变行列式](lesson:math.linear-algebra.diagonalization#thm-similar-charpoly)，分块对角矩阵的行列式又是各块的行列式相乘。
+:::
+
+$S_3$有三种，维数是 1、1、2。所以是两个一次式，再乘上一个二次式的平方。平方来自 2 维的那一种，它在正则表示里有两份。
+
+弗罗贝尼乌斯当年还没有:term[表示]{id="math.representation-theory.representation"}（representation）可用。他证明了每个因子的次数和它出现的次数相同。在整个分解里，他觉得这一点最惊人，也最难证。今天它只是「2 维的有两份」。
+
+这些因子还能不能再拆？不能，而且不同的$V_i$给出不同的因子。这是定理，这里不证。所以把群行列式分解开，有几个不同的因子，就有几个共轭类。
+
+弗罗贝尼乌斯还证明了维数的一条性质。
+
+::anchor{id="thm-dimension-divides"}
+**定理**　有限群$G$的不可约表示的维数，都整除$\lvert G\rvert$。
+
+读法：20 个元素的群，不会有 3 维的零件。光看平方和，9 比 20 小，还排除不了它。
+
+这是定理，这里不证。以后用到时会写明。
+
+边界情况：反过来不对。3 整除 6，$S_3$却没有 3 维的不可约表示，${3^2=9}$已经比 6 大。
+
 ### 竖着看，也垂直
 
-不可约特征标一行一个，共轭类一列一个，抄成的表就是方的。$S_3$有三类，对调有 3 个，轮换有 2 个：
+不可约:term[特征标]{id="math.representation-theory.character"}（character）一行一个，共轭类一列一个，抄成的表就是方的。$S_3$有三类，对调有 3 个，轮换有 2 个：
 
 $$
 \begin{array}{lrrr}
@@ -262,7 +319,7 @@ $$
 每一列和自己相乘，依次得 6、2、3。正是 6 除以这一类的个数。
 
 ::anchor{id="thm-column-orthogonality"}
-**定理**　设$\chi_1,\dots,\chi_r$是有限群$G$的全部不可约:term[特征标]{id="math.representation-theory.character"}（character），${g,h\in G}$。$g$、$h$共轭时，${\sum_{i=1}^r\overline{\chi_i(g)}\,\chi_i(h)=\frac{\lvert G\rvert}{\lvert\operatorname{Cl}(g)\rvert}}$，其中$\operatorname{Cl}(g)$是$g$的共轭类。不共轭时，这个和是 0。
+**定理**　设$\chi_1,\dots,\chi_r$是有限群$G$的全部不可约特征标，${g,h\in G}$。$g$、$h$共轭时，${\sum_{i=1}^r\overline{\chi_i(g)}\,\chi_i(h)=\frac{\lvert G\rvert}{\lvert\operatorname{Cl}(g)\rvert}}$，其中$\operatorname{Cl}(g)$是$g$的共轭类。不共轭时，这个和是 0。
 
 读法：表里不同的两列互相垂直。一列的长度的平方，是和$g$能换先后的元素个数。
 
@@ -310,50 +367,7 @@ ${j\ne k}$时它是 0。${j=k}$时它是 1，所以和是$\frac{\lvert G\rvert}{
 **证明**：由[格子的正交](lesson:math.representation-theory.orthogonality-relations#thm-matrix-orthogonality)，不同的格子互相垂直，每格和自己的内积是$\frac1{d_i}$。它们都不是零，所以线性无关。一共有${d_1^2+\dots+d_r^2=\lvert G\rvert}$个，而函数空间正好是$\lvert G\rvert$维的，所以是一组基。
 :::
 
-$\Z_n$的每个矩阵元都是$e^{2\pi ikj/n}$。所以一圈$n$个数，总能拆成$n$种转圈的波。这就是离散傅里叶变换（discrete Fourier transform），电脑处理声音时天天在用。
-
-不交换的群也能这样拆。[舒尔引理](lesson:math.representation-theory.schur-lemma)第 6 题，孔多塞（Marquis de Condorcet）的票有六种，票数是$S_3$上的一个函数。总票数占 1 维，绕着圈转的那份占 1 维，余下 4 维就是$V_{\mathrm{std}}$的四格。
-
-### 平方从哪里来
-
-现在回答戴德金的问题。
-
-::anchor{id="def-group-determinant"}
-设$G$是有限群，给每个元素$g$配一个变量$x_g$。第$g$行第$h$列填$x_{gh^{-1}}$，得到$\lvert G\rvert$阶方阵。它的行列式是这些变量的多项式，叫作$G$的:term[群行列式]{id="math.representation-theory.group-determinant"}（group determinant），记作$\Theta_G$。
-
-读法：把乘法表换成字母，再求行列式。
-
-为什么填$gh^{-1}$，不填$gh$：前者从左边去乘，正好把列的名字变成行的名字。这样一来，方阵就是${\sum_kx_k\rho_{\mathrm{reg}}(k)}$，每个元素按自己的字母出力。
-
-边界情况：元素排队的次序换一换，行和列跟着一起换，行列式不变。所以不用说明元素怎样排。
-
-::anchor{id="thm-group-determinant"}
-**定理**　设$G$是有限群，$\rho_1,\dots,\rho_r$是两两不:term[等价]{id="math.representation-theory.equivalent-representations"}（equivalent）的全部:term[不可约表示]{id="math.representation-theory.irreducible-representation"}（irreducible representation），维数是$d_1,\dots,d_r$。则${\Theta_G=\prod_{i=1}^r\Bigl[\det\Bigl(\sum_{g\in G}x_g\rho_i(g)\Bigr)\Bigr]^{d_i}}$。
-
-读法：每种不可约表示给出一个$d_i$次的因子，乘上$d_i$次。
-
-:::proof
-**证明**：换一组基，把:term[正则表示]{id="math.representation-theory.regular-representation"}（regular representation）写成分块对角的，$\rho_i$占$d_i$块。换基的矩阵和变量没有关系。所以${\sum_gx_g\rho_{\mathrm{reg}}(g)}$跟着变成分块对角的，每一块是某个${\sum_gx_g\rho_i(g)}$，出现$d_i$次。
-
-[换基不改变行列式](lesson:math.linear-algebra.diagonalization#thm-similar-charpoly)，分块对角矩阵的行列式又是各块的行列式相乘。
-:::
-
-$S_3$有三种，维数是 1、1、2。所以是两个一次式，再乘上一个二次式的平方。平方来自 2 维的那一种，它在正则表示里有两份。
-
-弗罗贝尼乌斯当年没有用矩阵。他证明了每个因子的次数和它出现的次数相同。在整个分解里，他觉得这一点最惊人，也最难证。今天它只是「2 维的有两份」。
-
-这些因子还能不能再拆？不能，而且不同的$V_i$给出不同的因子。这是定理，这里不证。所以把群行列式分解开，有几个不同的因子，就有几个共轭类。
-
-弗罗贝尼乌斯还证明了维数的一条性质。
-
-::anchor{id="thm-dimension-divides"}
-**定理**　有限群$G$的不可约表示的维数，都整除$\lvert G\rvert$。
-
-读法：20 个元素的群，不会有 3 维的零件。光看平方和，9 比 20 小，还排除不了它。
-
-这是定理，这里不证。以后用到时会写明。
-
-边界情况：反过来不对。3 整除 6，$S_3$却没有 3 维的不可约表示，${3^2=9}$已经比 6 大。
+$\Z_n$的每个矩阵元都是$e^{2\pi ikj/n}$。所以一圈$n$个数，总能拆成$n$种转圈的波。这就是离散傅里叶变换（discrete Fourier transform），电脑处理声音时天天在用。换成不交换的群，也照样拆得开。
 
 ## 几何图像
 
@@ -377,7 +391,7 @@ $$
 
 **为什么想到这么做**：硬算 720 项没有出路。三种:term[不可约表示]{id="math.representation-theory.irreducible-representation"}（irreducible representation）都认得，每种只要算一个小行列式。2 维的那种，挑一组让轮换变成对角矩阵的基，算起来最省。
 
-**推导**：平凡表示给出六个字母之和。符号表示里，轮换配 1，对调配$-1$。所以两个一次因子是
+**推导**：:term[平凡表示]{id="math.representation-theory.trivial-representation"}（trivial representation）给出六个字母之和。符号表示里，轮换配 1，对调配$-1$。所以两个一次因子是
 
 $$
 u+v,\quad u-v,\qquad u=x_1+x_2+x_3,\quad v=x_4+x_5+x_6 .
