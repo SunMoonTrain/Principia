@@ -5,10 +5,10 @@ title: |
 goal: |
   会求两个表示的张量积、对称平方和反对称平方的特征标，并把它们分解成不可约表示。
 prerequisites: [math.representation-theory.character-tables, math.linear-algebra.tensor-product]
-minutes: 91
+minutes: 97
 summary: |
   两个表示做张量积，特征标逐页相乘，再用内积数出各有几份。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -25,7 +25,9 @@ status: written
 
 压得很轻时，出多少电和用多大力成正比。先把两头各写成数。
 
-正电荷往哪边挪，是一个箭头$\vb P$，三个数。怎样压、怎样拧，用一个三阶对称矩阵$S$来记，六个数。对角线上的$S_{xx}$是沿$x$方向的拉或压，别处的$S_{xy}$是拧。这是理想化的模型，只管压得轻、处处一样压的时候。
+正电荷往哪边挪，是一个箭头$\vb P$，三个数。怎样压、怎样错开，用一个三阶对称矩阵$S$来记，六个数。对角线上的$S_{xx}$是沿$x$方向的拉或压。别处的$S_{xy}$是把一层推着错开，叫剪。
+
+这是理想化的模型，只管压得轻、处处一样压的时候。
 
 所以要找的是一条线性的规则，吃进$S$，吐出$\vb P$。把每个方向$\vb x$换成$R\vb x$。箭头变成$R\vb P$，对称矩阵变成$RSR\T$。
 
@@ -62,7 +64,7 @@ $$
 
 这样的算子有，而且只有一个。固定一个变量时，$\rho(g)\vb v\otimes\sigma(g)\vb w$对另一个变量是线性的，[双线性的映射恰好对应一个线性映射](lesson:math.linear-algebra.tensor-product#thm-universal)。
 
-它也守乘法。先做$h$再做$g$，两个因子各自都和直接做$gh$一样。每个张量都是若干个$\vb v\otimes\vb w$之和，所以在整个空间上都一样。
+它也守乘法。单位元在两边都什么也不做，所以配$I$。先做$h$再做$g$，两个因子各自都和直接做$gh$一样。每个张量都是若干个$\vb v\otimes\vb w$之和，所以在整个空间上都一样。
 
 为什么不能用别的配法：试试把两边的变化加起来，给$\vb v\otimes\vb w$配${\rho(g)\vb v\otimes\vb w+\vb v\otimes\sigma(g)\vb w}$。单位元配出来的，是把每个张量乘以 2。它不是$I$，就不是表示。
 
@@ -129,9 +131,7 @@ $$
 **证明**：由[马施克定理](lesson:math.representation-theory.maschke-theorem#thm-maschke)，$V_i\otimes V_j$拆成不可约的几份。由[重数的公式](lesson:math.representation-theory.orthogonality-relations#thm-multiplicity)，$V_k$的:term[重数]{id="math.representation-theory.multiplicity"}（multiplicity）是$\langle\chi_k,\chi_{V_i\otimes V_j}\rangle$。后一个特征标，[就是两个相乘](lesson:math.representation-theory.tensor-products#thm-tensor-character)。最后一式数的是维数。
 :::
 
-于是手里只要有一张:term[特征标表]{id="math.representation-theory.character-table"}（character table），所有的乘积都算得出来。
-
-边界情况：同一种可以出现好几份。$A_4$的 3 维那一行是$3,-1,0,0$，各类有$1,3,4,4$个。平方是$9,1,0,0$，和自己做内积，得
+边界情况：同一种可以出现好几份。$A_4$的:term[特征标表]{id="math.representation-theory.character-table"}（character table）里，3 维那一行是$3,-1,0,0$，各类有$1,3,4,4$个。平方是$9,1,0,0$，和自己做内积，得
 
 $$
 \tfrac1{12}\bigl(1\cdot3\cdot9+3\cdot(-1)\cdot1\bigr)=2 .
@@ -143,9 +143,15 @@ $$
 
 回到居里兄弟的晶体。压法照一本册子变，箭头照另一本。规则和晶体的每个对称都能换先后，这正是:term[交缠算子]{id="math.representation-theory.intertwiner"}（intertwining operator）。要量几个数，就是问这种算子组成几维的空间。
 
-[舒尔引理](lesson:math.representation-theory.schur-lemma#thm-hom-dimension)只管两头都不能再拆的情形。现在换一个看法，把规则自己也看成向量。
+能不能也只看迹？那得先把规则自己看成一本册子里的向量。
 
-[线性代数的张量积](lesson:math.linear-algebra.tensor-product)第 8 题说过，$V$到$W$的线性映射，和${W\otimes V^*}$的张量一一对应。$\vb w\otimes f$对应的映射，把$\vb v$送到$f(\vb v)\vb w$。
+拿平面来看，规则是一个$2\times2$的矩阵。记$f_1,f_2$是读出两个坐标的线性函数，$\vb e_1,\vb e_2$是两个坐标方向。矩阵只在第 1 行第 2 列有个 1 时，它读出$\vb v$的第二个坐标，乘上$\vb e_1$。把这条规则记作$\vb e_1\otimes f_2$，四格就是四个这样的张量：
+
+$$
+\begin{pmatrix}a&b\\c&d\end{pmatrix}\ \longleftrightarrow\ a\,\vb e_1\otimes f_1+b\,\vb e_1\otimes f_2+c\,\vb e_2\otimes f_1+d\,\vb e_2\otimes f_2 .
+$$
+
+一般的$V$、$W$也这样。$\vb w\otimes f$对应的映射，把$\vb v$送到$f(\vb v)\vb w$。[线性代数的张量积](lesson:math.linear-algebra.tensor-product)第 8 题说明了，$V$到$W$的线性映射和${W\otimes V^*}$的张量就这样一一对应。
 
 ::anchor{id="thm-hom-tensor"}
 **定理**　设$V$、$W$是群$G$的:term[表示]{id="math.representation-theory.representation"}，$\rho$、$\sigma$依次是它们的同态。(1) 在$V$到$W$的全体线性映射组成的空间$\Hom(V,W)$上，规定${g\cdot T=\sigma(g)\,T\,\rho(g)^{-1}}$，它成为$G$的表示，和${W\otimes V^*}$:term[等价]{id="math.representation-theory.equivalent-representations"}。(2) $T$是这个表示里的不动向量，当且仅当$T$是交缠算子。(3) $G$是有限群时，${\dim\Hom_G(V,W)=\langle\chi_V,\chi_W\rangle}$。
@@ -153,7 +159,7 @@ $$
 读法：守规矩的规则，就是谁也挪不动的张量。有几种，拿两列迹做一次内积就知道。
 
 :::proof
-**证明**：(1) $V^*$是:term[对偶表示]{id="math.representation-theory.dual-representation"}（dual representation）。它里面的线性函数$f$，被$g$变成$f\circ\rho(g)^{-1}$。向量和它一起变，算出的值就不变。
+**证明**：(1) $V^*$是:term[对偶表示]{id="math.representation-theory.dual-representation"}（dual representation）。[那里](lesson:math.representation-theory.characters#def-dual-representation)写的是系数怎样变。写成线性函数$f$，就是被$g$变成$f\circ\rho(g)^{-1}$。向量和它一起变，算出的值就不变。
 
 于是$g$把$\vb w\otimes f$变成$\sigma(g)\vb w\otimes(f\circ\rho(g)^{-1})$。它对应的映射，把$\vb v$送到
 
@@ -169,6 +175,8 @@ $$
 :::
 
 (3) 不要求:term[不可约]{id="math.representation-theory.irreducible-representation"}。所以晶体的那一问，等压法那一头的迹也算出来，做一次内积就行。
+
+反过来也可以问，乘积里什么时候有一个谁也挪不动的量？两本都不能再拆时，答案很干脆。
 
 ::anchor{id="thm-trivial-in-product"}
 **定理**　设$V$、$W$是有限群$G$的不可约表示。则$V\otimes W$里最多有一份:term[平凡表示]{id="math.representation-theory.trivial-representation"}，有一份当且仅当${W\cong V^*}$。
@@ -210,7 +218,7 @@ $$
 
 边界情况：${d=1}$时，$\Lambda^2V$里只有零向量，不算表示。${d\ge2}$时，两份都不是零，所以$V\otimes V$总是可约的。
 
-:term[特征标]{id="math.representation-theory.character"}怎样算？对调不是群里的动作，迹的乘法用不上，得再想一步。
+:term[特征标]{id="math.representation-theory.character"}怎样算？两份的迹加起来已经知道，是$\chi(g)^2$。还差一个差。而对调$\tau$恰好在前一份上乘 1，在后一份上乘$-1$，拿它就造得出这个差。
 
 ::anchor{id="thm-square-characters"}
 **定理**　设$V$是群$G$的表示，$G$可以有无限多个元素，$\chi$是$V$的特征标。则对每个${g\in G}$，$g$在$\Sym^2V$上的迹是$\frac12\bigl(\chi(g)^2+\chi(g^2)\bigr)$，在$\Lambda^2V$上的迹是$\frac12\bigl(\chi(g)^2-\chi(g^2)\bigr)$。
@@ -220,7 +228,7 @@ $$
 :::proof
 **证明**：取一组基$\vb b_1,\dots,\vb b_d$。记${A=\rho(g)}$，它的一格记作$a_{ki}$，先写行号，后写列号。${A\otimes A}$在两份上的迹，依次记作$p$和$q$。由迹相乘的定理，${p+q=\chi(g)^2}$。
 
-再看先做${A\otimes A}$、后做对调$\tau$。对调在前一份上是乘 1，在后一份上是乘$-1$，所以它的迹是$p-q$。
+再看先做${A\otimes A}$、后做对调$\tau$。前一份上乘了 1，后一份上乘了$-1$，所以合起来的迹是$p-q$。
 
 直接算这个迹。基向量$\vb b_i\otimes\vb b_j$变成
 
@@ -256,18 +264,22 @@ $$
 
 量子力学里也有这两份。两个一样的粒子，状态各在$V$里，合起来在$V\otimes V$里。
 
-对调不变的叫:term[玻色子]{id="physics.quantum-mechanics.boson"}（boson），只用前一份。对调变号的叫:term[费米子]{id="physics.quantum-mechanics.fermion"}（fermion），只用后一份。三个以上的粒子，除了这两种还有别的，见[对称群的表示与杨图](lesson:math.representation-theory.young-diagrams)。
+对调不变的叫:term[玻色子]{id="physics.quantum-mechanics.boson"}（boson），只用前一份。对调变号的叫:term[费米子]{id="physics.quantum-mechanics.fermion"}（fermion），只用后一份。
+
+$V$至少 2 维时，三个以上的$V$乘起来，空间里还有别的份。对调里面的因子，它们既不是处处不变，也不是处处变号，见[对称群的表示与杨图](lesson:math.representation-theory.young-diagrams)。粒子还是只有这两种。
 
 ### 要量几个数
 
-现在回答开头的问题。晶体的性质多半是一条线性规则，一头吃进箭头、压法这类量，另一头吐出一个。
+现在回答开头的问题。晶体在某个对称下和原来分不出，它的性质也就应当在这个对称下不变。这叫诺伊曼原理（Neumann's principle）。它是物理上的假设，不是定理，拿它来算的数都要靠实验验。
 
-晶体在某个对称下和原来分不出，它的性质也就应当在这个对称下不变。这叫诺伊曼原理（Neumann's principle）。它是物理上的假设，不是定理，拿它来算的数都要靠实验验。
+性质要是一条线性规则，要量的个数就是两头的迹做一次内积。食盐还可以更省。它有反演中心（inversion center），也就是把每个方向都反过来，和原来分不出。这时连内积也不用做，数一数奇偶就行。
 
 ::anchor{id="thm-invariant-tensors"}
 **定理**　设$G$是有限个三阶实正交矩阵组成的群，它作用在${V=\C^3}$上。设$A$是$V^{\otimes k}$的:term[不变子空间]{id="math.representation-theory.invariant-subspace"}（invariant subspace），$B$是$V^{\otimes l}$的不变子空间，都不是零空间。则$A$到$B$的线性规则里，和$G$的每个元素都能换先后的，组成$\langle\chi_A,\chi_B\rangle$维的空间。如果${-I\in G}$，而且$k+l$是奇数，这样的规则只有零。
 
-读法：要量几个数，就是两头的迹做一次内积。方向反过来就反过来的箭头，才算带一个方向。晶体有反演中心时，一共带奇数个方向的性质一概没有。
+读法：晶体有反演中心时，两头一共带奇数个方向的性质一概没有。
+
+方向的个数这样数。把每个方向都反过来，跟着反向的箭头算带一个方向，比如电荷挪动、热流。磁场不反向，它像叉积，算带两个。
 
 :::proof
 **证明**：前一半就是[交缠算子的维数公式](lesson:math.representation-theory.tensor-products#thm-hom-tensor)。
@@ -277,17 +289,17 @@ $$
 $k+l$是奇数时，${T=-T}$，${T=0}$。
 :::
 
-实验室里量的是实数，定理却在复数上数。两边的个数一样：条件是一组实系数的线性方程，它的解空间，用实数和用复数解，维数相同。
+实验室里量的是实数，定理却在复数上数。两边的个数一样。压法、箭头这些空间，都由实系数的向量张成。条件也是一组实系数的线性方程，用实数和用复数解，解空间的维数相同。
 
-现在每一样性质都是一次内积。
+拿三样来试。
 
 - 导热。温度往哪边降，是一个箭头，热流也是一个箭头。立方体的旋转下，要量的个数是$\langle\chi,\chi\rangle$，等于 1。[舒尔引理](lesson:math.representation-theory.schur-lemma)那一节说食盐导热只有一个数，说的就是它。
 - 压出电。压法带两个方向，箭头带一个，一共三个。食盐有反演中心，3 是奇数，所以是 0。
-- 水晶没有反演中心，内积不是 0。到底是几，见第 4 题。
+- 通上电变形。食盐也会变形一点点，变形和电场的平方成正比。电场的平方带两个方向，变形也带两个，一共四个，是偶数，奇偶这一条管不着它。
 
-只说$-I$不在$G$里，不等于压得出电，见第 7 题。反过来，算出来不是 0，也只说对称不禁止。这个数实际有多大，要去量，甚至可以小到量不出。
+开头还问，水晶要量几个数。没有对称帮忙时，六个数的压法配三个数的箭头，要量${6\times3=18}$个。对称放行的有几个，拿压法、箭头两行迹做一次内积就知道，见第 4 题。
 
-有反演中心的晶体，也不是跟电一点关系没有。通上电，食盐会变形一点点，变形和电场的平方成正比。电场的平方带两个方向，变形也带两个，一共四个，偶数不受限制。
+没有反演中心的晶体，是不是个个压得出电？见第 7 题。算出来的个数不是 0 时，这个数实际有多大，还要去量，甚至可以小到量不出。
 
 ### 从一本册子造出全部
 
@@ -301,12 +313,10 @@ $S_3$的$V_{\mathrm{std}}$乘两次，三种已经齐了。可是:term[符号表
 读法：一本册子只要分得清每个元素，反复自乘就造得出所有的册子。
 
 :::proof
-**证明思路**：忠实的册子里，[迹恰好等于维数的只有单位元](lesson:math.representation-theory.characters#thm-character-bound)。$V^{\otimes k}$的迹是$\chi_V^k$。把这些幂配上系数加起来，可以凑出一个只在单位元处不为 0 的函数。它和每个不可约特征标的内积都不是 0，所以每一种都得在某个幂里露面。
-
-写全的证明，连同最多要乘几次，见第 6 题。
+**证明思路**：忠实的册子里，[迹恰好等于维数的只有单位元](lesson:math.representation-theory.characters#thm-character-bound)。$V^{\otimes k}$的迹是$\chi_V^k$，由它数得出每种有几份。怎样由这两点推出每一种都会露面，连同最多要乘几次，见第 6 题。
 :::
 
-不同的不可约表示，可以在不同的$k$露面。定理没有说有一个$k$把它们一次装齐。
+不同的不可约表示，可以在不同的$k$露面。有没有一个$k$，把它们一次装齐？定理没有说，也在第 6 题里问。
 
 ## 几何图像
 
@@ -342,6 +352,8 @@ $$
 前一个是${\mathbf1\oplus V}$，后一个是符号的那一行$\sgn$。对称平方里恰好有一份$V$，所以只要量 1 个数。
 
 再写出来。两支箭头写成复数${z=x_1+iy_1}$，${w=x_2+iy_2}$，记${\omega=e^{2\pi i/3}}$。转动$r$把箭头乘以$\omega$，翻折$s$把箭头换成共轭，两支都一样。
+
+两支箭头各取一个，取不取共轭随意，乘出来只有$zw$、$\bar zw$和这两个的共轭。转动时每一个都只乘上一个数，要找的份就藏在里面。
 
 先看$\bar zw$。转动时$\bar\omega\omega$消掉，它不变。翻折时它变成自己的共轭，实部不变，虚部变号。所以
 

@@ -1,6 +1,6 @@
 // 独立验算 math.representation-theory.tensor-products 的 p1–p4（简单题、中等题）。
 // 只按题意计算，不读标准答案；比对在 lib.ts 的 runVerification 里做。
-// 讲解用特征标求平均，这里一概不用：只解线性方程、数本征值。
+// 讲解用特征标求平均。这里以解线性方程、数本征值为主；特征标的平均只当第二种办法来核对（p2、p3）。
 // 单独运行：npx tsx tools/verify/math.representation-theory.tensor-products.ts
 
 import { fileURLToPath } from 'node:url';
@@ -107,10 +107,17 @@ function p2(): number[] {
   assert(closure(gens, 48).length === 48, 'p2：立方体有 48 个对称');
   const electric = (g: Mat): Mat => g;
   const magnetic = (g: Mat): Mat => scale(det3(g), g);
-  const count = (rep: (g: Mat) => Mat): number => commonEigen(gens.map((g) => ({ m: rep(g), c: det3(g) }))).length;
-  const both = (a: (g: Mat) => Mat, b: (g: Mat) => Mat) => (g: Mat): Mat => kron(a(g), b(g));
-  assert(count(electric) === 0, 'p2：单靠电场也配不出');
-  return [count(magnetic), count(both(electric, electric)), count(both(magnetic, magnetic)), count(both(electric, magnetic))];
+  const group = closure(gens, 48);
+  const count = (...reps: readonly ((g: Mat) => Mat)[]): number => {
+    const rep = (g: Mat): Mat => reps.map((f) => f(g)).reduce(kron);
+    const copies = commonEigen(gens.map((g) => ({ m: rep(g), c: det3(g) }))).length;
+    // 第二种办法：48 个矩阵的迹乘以 det，求平均
+    const mean = group.reduce((t, g) => t + det3(g) * rep(g).reduce((u, row, i) => u + row[i], 0), 0) / group.length;
+    assert(Math.abs(mean - copies) < 1e-9, 'p2：解方程和求平均不一致');
+    return copies;
+  };
+  assert(count(electric) === 0 && count(magnetic) === 0, 'p2：只取一个场配不出');
+  return [count(electric, electric), count(magnetic, magnetic, magnetic), count(electric, electric, electric), count(electric, magnetic)];
 }
 
 // ---------------------------------------------------------------------------
@@ -177,10 +184,20 @@ function p3(): number[] {
   // l 次齐次多项式 = 第 l 组的 2l+1 个，加上 r² 乘 l−2 次的那些；r² 不受转动影响，所以相减就是第 l 组的级数
   const levels = (group: readonly Mat[]) => (l: number): number => levelsOfPolynomials(l, group) - (l >= 2 ? levelsOfPolynomials(l - 2, group) : 0);
   const byRotations = [0, 1, 2, 3, 4, 5].map(levels(rotations));
-  assert(byRotations.slice(0, 3).join() === '1,1,2', 'p3：头三组应是题面写的 1、1、2');
+  assert(byRotations.slice(0, 3).join() === '1,1,2', 'p3：头三组应是 1、1、2（第 2 组题面写了）');
   // 把照镜子的也算进去，立方体的 48 个对称，级数不变
   assert([0, 1, 2, 3, 4, 5].map(levels(closure([quarterZ, cycle, flip], 48))).join() === byRotations.join(), 'p3：加上照镜子的，级数不变');
-  return byRotations.slice(3);
+  const seventeen = levels(rotations)(17);
+  // 第二种办法：转 θ 的迹直接写成 Σ cos mθ（m 从 −l 到 l），和五种不可约表示的迹求内积，份数加起来
+  const classes: readonly (readonly [number, number])[] = [[1, 0], [6, 90], [3, 180], [8, 120], [6, 180]]; // 个数、转角
+  const irreducibles: Mat = [[1, 1, 1, 1, 1], [1, -1, 1, 1, -1], [2, 0, 2, -1, 0], [3, 1, -1, 0, -1], [3, -1, -1, 0, 1]];
+  const bySum = (l: number): number => irreducibles.reduce((total, row) => total + classes.reduce((t, [size, degrees], i) => {
+    let trace = 0;
+    for (let m = -l; m <= l; m++) trace += Math.cos((m * degrees * Math.PI) / 180);
+    return t + size * row[i] * trace;
+  }, 0) / 24, 0);
+  [...byRotations, seventeen].forEach((n, i) => assert(Math.abs(bySum(i === 6 ? 17 : i) - n) < 1e-9, 'p3：两种办法数的级数不一致'));
+  return [byRotations[3], byRotations[5], seventeen];
 }
 
 // ---------------------------------------------------------------------------
@@ -217,8 +234,8 @@ export const verification: Verification = {
   lesson: 'math.representation-theory.tensor-products',
   notes: {
     p1: '转 180° 是换位子，在每个 1 维表示里都是 1，在 V 里是 −1，所以只看因子个数的奇偶就定出份数。1 到 5 个因子时另把「和群交换的线性映射」当线性方程组解出来数维数，一致。',
-    p2: '造出 48 个矩阵，对三个生成元列出「照 det 变」的线性方程，直接数解空间的维数；没有用特征标。',
-    p3: '在 l 次齐次多项式上造一个随机的、照立方体对称的对称矩阵，数它有几个不同的本征值，减去 l−2 次的，就是第 l 组的级数。用 24 个旋转和 48 个对称各算一遍，头三组对得上题面的 1、1、2。',
+    p2: '造出 48 个矩阵，对三个生成元列出「照 det 变」的线性方程，直接数解空间的维数。另对 48 个矩阵求迹乘 det 的平均，一致。',
+    p3: '在 l 次齐次多项式上造一个随机的、照立方体对称的对称矩阵，数它有几个不同的本征值，减去 l−2 次的，就是第 l 组的级数，l = 17 也这样直接数。l 不超过 5 时用 24 个旋转和 48 个对称各算一遍。另由 Σ cos mθ 和五种不可约表示求内积，份数加起来一致。',
     p4: '27 个系数 d_ijk 上列出 j、k 对调和各对称操作的线性方程，数自由的数；再把解代进压法 I，数还剩几维。',
   },
   compute() {
