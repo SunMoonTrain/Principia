@@ -40,7 +40,7 @@ $\bar\sigma^\alpha$把两个左手的场拼成一个四维矢量，时间的一�
 ::anchor{id="def-fermi-constant"}
 μ 子变成电子和两个中微子，不计光子的修正和电子的质量，衰变率写成${\Gamma=\frac{G_F^2m_\mu^5}{192\pi^3}}$。式子里的$G_F$叫作:term[费米常数]{id="physics.quantum-field-theory.fermi-constant"}（Fermi constant），也就是上式里的$G_F$。由量到的寿命，把这两样修正也算进去，定出的是${1.1663788\times10^{-5}\,\mathrm{GeV^{-2}}}$。
 
-为什么拿 μ 子来定：这里面没有夸克（quark），光子的修正算得很准，寿命又量到了百万分之一。
+为什么拿 μ 子来定：这里面没有:term[夸克]{id="physics.quantum-field-theory.quark"}（quark），光子的修正算得很准，寿命又量到了百万分之一。
 
 读法：$G_F$带着单位，它自己不说弱作用是强是弱。要乘上能量的平方，才成一个数。在 1 吉电子伏，这个数只有十万分之一。
 
@@ -309,10 +309,10 @@ $W$、$Z$、顶夸克、底夸克（bottom quark）、τ 子（tau lepton）都�
 
 ### 一张表
 
-到这里都齐了，一张表就装得下。夸克也是左手的成对，右手的不成对。最轻的一对，是上夸克（up quark）和下夸克（down quark）。
+到这里都齐了，一张表就装得下。:term[夸克]{id="physics.quantum-field-theory.quark"}也是左手的成对，右手的不成对。最轻的一对，是上夸克（up quark）和下夸克（down quark）。
 
 ::anchor{id="def-standard-model"}
-规范场管三样东西：夸克的三种颜色、左手粒子的一对、弱超荷。物质是下表的五行，照样重复三代，再加一对:term[标量场]{id="physics.quantum-field-theory.scalar-field"}$\phi$，它在:term[真空]{id="physics.quantum-field-theory.vacuum"}里不是 0。这样一个理论叫作:term[标准模型]{id="physics.quantum-field-theory.standard-model"}（Standard Model）。
+规范场管三样东西：夸克的三种:term[颜色]{id="physics.quantum-field-theory.color-charge"}（color）、左手粒子的一对、弱超荷。物质是下表的五行，照样重复三代，再加一对:term[标量场]{id="physics.quantum-field-theory.scalar-field"}$\phi$，它在:term[真空]{id="physics.quantum-field-theory.vacuum"}里不是 0。这样一个理论叫作:term[标准模型]{id="physics.quantum-field-theory.standard-model"}（Standard Model）。
 
 | | 颜色 | $T_3$ | $Y$ | $Q$ |
 | --- | --- | --- | --- | --- |
