@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 366" width="660" height="366" font-size="14" fill="currentColor">
+  <!-- 纵轴 y=270-28·v，v 是能量平方减去 p_z 平方，以 qB 为单位 -->
+  <path d="M60 318L60 26M55.5 33L60 26L64.5 33" fill="none" stroke="currentColor" stroke-width="1.3"/>
+  <path d="M60 270L630 270M60 214L630 214M60 158L630 158M60 102L630 102M60 46L630 46" fill="none" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.3"/>
+  <path d="M54 298L60 298M54 270L60 270M54 214L60 214M54 158L60 158M54 102L60 102M54 46L60 46" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <text x="46" y="303" text-anchor="end">−1</text>
+  <text x="46" y="275" text-anchor="end">0</text>
+  <text x="46" y="219" text-anchor="end">2</text>
+  <text x="46" y="163" text-anchor="end">4</text>
+  <text x="46" y="107" text-anchor="end">6</text>
+  <text x="46" y="51" text-anchor="end">8</text>
+  <text x="20" y="18">能量的平方，去掉 p<tspan font-size="10" dy="4">z</tspan><tspan dy="-4"> 的一份，以 qB 为单位</tspan></text>
+  <rect x="90" y="46" width="80" height="224" fill="currentColor" fill-opacity="0.22"/>
+  <path d="M210 242L280 242M210 186L280 186M210 130L280 130M210 74L280 74" fill="none" stroke="currentColor" stroke-width="3"/>
+  <path d="M320 270L376 270M320 214L376 214M320 158L376 158M320 102L376 102M320 46L376 46" fill="none" stroke="currentColor" stroke-width="3"/>
+  <path d="M388 214L444 214M388 158L444 158M388 102L444 102M388 46L444 46" fill="none" stroke="currentColor" stroke-width="3"/>
+  <path d="M490 298L546 298" fill="none" stroke="var(--accent, #2563eb)" stroke-width="3.6"/>
+  <path d="M490 242L546 242M490 186L546 186M490 130L546 130M490 74L546 74" fill="none" stroke="currentColor" stroke-width="3"/>
+  <path d="M558 186L614 186M558 130L614 130M558 74L614 74" fill="none" stroke="currentColor" stroke-width="3"/>
+  <text x="130" y="336" text-anchor="middle">没有磁场</text>
+  <text x="245" y="336" text-anchor="middle">自旋 0</text>
+  <text x="348" y="336" text-anchor="middle">磁针顺</text>
+  <text x="416" y="336" text-anchor="middle">磁针逆</text>
+  <text x="382" y="358" text-anchor="middle">自旋 ½</text>
+  <text x="518" y="336" text-anchor="middle">磁针顺</text>
+  <text x="586" y="336" text-anchor="middle">磁针逆</text>
+  <text x="552" y="358" text-anchor="middle">自旋 1，没有质量</text>
+</svg>
