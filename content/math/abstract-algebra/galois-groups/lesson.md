@@ -267,7 +267,7 @@ $E$由有限个:term[代数元]{id="math.abstract-algebra.algebraic-element"}（
 「$E$是分裂域」去掉，也坏。$\Q(\sqrt[4]2)$里有$\pm\sqrt2$，两个都是${x^2-2}$的根。可是${\sqrt2=(\sqrt[4]2)^2}$，它的像也得是这个域里某个数的平方。域里全是实数，平方不会是$-\sqrt2$。
 
 ::anchor{id="def-transitive"}
-设$G$是$S_r$的:term[子群]{id="math.abstract-algebra.subgroup"}。若对$1,\dots,r$里的任意$i$、$j$，都有${\pi\in G}$使${\pi(i)=j}$，就说$G$是传递的（transitive）。
+设$G$是$S_r$的:term[子群]{id="math.abstract-algebra.subgroup"}。若对$1,\dots,r$里的任意$i$、$j$，都有${\pi\in G}$使${\pi(i)=j}$，就说$G$是:term[传递的]{id="math.abstract-algebra.transitive-subgroup"}（transitive）。
 
 定理里取${g=h=f}$，得到一句常用的话。**若$f$在$F$上不可约，它的:term[伽罗瓦群]{id="math.abstract-algebra.galois-group"}作为根的:term[置换]{id="math.abstract-algebra.permutation"}就是传递的。**
 
