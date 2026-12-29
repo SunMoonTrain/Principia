@@ -418,3 +418,30 @@ glossary:
       每一味夸克都有的三选一的内部状态，叫作红、绿、蓝，和看得见的颜色无关。强作用认它，光子不认它。
     definedIn: physics.quantum-field-theory.non-abelian-gauge-fields
     anchor: def-color-charge
+  - id: physics.quantum-field-theory.vacuum-polarization
+    zh: |
+      真空极化
+    en: |
+      vacuum polarization
+    brief: |
+      外加的电磁场使真空有了平均的极化，来自光子线上虚的正反粒子对。场弱时正比于总电场，它把电荷遮住一部分。
+    definedIn: physics.quantum-field-theory.vacuum-polarization
+    anchor: def-vacuum-polarization
+  - id: physics.quantum-field-theory.charge-renormalization
+    zh: |
+      电荷重整化
+    en: |
+      charge renormalization
+    brief: |
+      真空把式子里原来写的电荷遮住一部分。把两样并成量到的电荷，以后都用量到的那个写，免得同一份遮挡算两次。
+    definedIn: physics.quantum-field-theory.vacuum-polarization
+    anchor: def-charge-renormalization
+  - id: physics.quantum-field-theory.running-coupling
+    zh: |
+      跑动的耦合
+    en: |
+      running coupling
+    brief: |
+      说一种作用有多强的、没有单位的数，随测量它的能量而变，变得多快只由这类数自己决定。报它的值，要说明在哪个能量上量。
+    definedIn: physics.quantum-field-theory.vacuum-polarization
+    anchor: def-running-coupling
