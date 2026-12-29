@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 340" width="660" height="340" font-size="14" fill="currentColor">
+  <!-- 左：矩形圈，每格 34，宽 4 格，高 6 格 -->
+  <path d="M100 262L236 262L236 58L100 58Z" fill="var(--accent, #2563eb)" fill-opacity="0.14" stroke="none"/>
+  <path d="M66 262L270 262M66 228L270 228M66 194L270 194M66 160L270 160M66 126L270 126M66 92L270 92M66 58L270 58M66 279L66 41M100 279L100 41M134 279L134 41M168 279L168 41M202 279L202 41M236 279L236 41M270 279L270 41" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.5"/>
+  <path d="M100 262L236 262L236 58L100 58Z" fill="none" stroke="var(--accent, #2563eb)" stroke-width="3"/>
+  <path d="M178 255L190 262L178 269M229 150L236 138L243 150M158 51L146 58L158 65M93 170L100 182L107 170" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.4"/>
+  <path d="M34 262L34 58M29 67L34 58L39 67" fill="none" stroke="currentColor" stroke-width="1.3"/>
+  <text x="34" y="46" text-anchor="middle">虚时间</text>
+  <text x="20" y="164" text-anchor="middle" font-style="italic">t</text>
+  <text x="168" y="300" text-anchor="middle" font-style="italic">r</text>
+  <text x="100" y="300" text-anchor="middle">反夸克</text>
+  <text x="236" y="300" text-anchor="middle">夸克</text>
+  <text x="168" y="328" text-anchor="middle">威尔逊圈，围住 24 格</text>
+  <!-- 右：V(r) 示意。x=380+44r，y=236-48V；面积律 V=-0.5/r+0.75r，周长律 V=-0.5/r+1 -->
+  <path d="M380 300L380 40M375.5 48L380 40L384.5 48M380 262L630 262M622 257.5L630 262L622 266.5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+  <text x="380" y="28" text-anchor="middle" font-style="italic">V</text>
+  <text x="640" y="267" text-anchor="middle" font-style="italic">r</text>
+  <polyline points="394.7,290 400.1,272.0 408.8,249.1 417.5,233.5 426.2,221.1 434.9,210.3 443.6,200.6 452.3,191.5 461.0,182.8 469.6,174.4 478.3,166.3 487.0,158.3 495.7,150.4 504.4,142.7 513.1,135.0 521.8,127.4 530.5,119.9 539.2,112.4 547.9,105.0 556.5,97.5 565.2,90.1 573.9,82.8 582.6,75.4 591.3,68.1 600.0,60.8" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.6"/>
+  <polyline points="391.4,280.3 400.1,240.5 408.8,224.6 417.5,216.2 426.2,210.9 434.9,207.2 443.6,204.6 452.3,202.6 461.0,201.0 469.6,199.8 478.3,198.7 487.0,197.9 495.7,197.1 504.4,196.5 513.1,195.9 521.8,195.4 530.5,195.0 539.2,194.6 547.9,194.3 556.5,194.0 565.2,193.7 573.9,193.4 582.6,193.2 591.3,193.0 600.0,192.8" fill="none" stroke="currentColor" stroke-width="2" opacity="0.65"/>
+  <path d="M495.7 150.4C505 145 515 143 530 143L608 143" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="528" y="72" text-anchor="middle">面积律</text>
+  <text x="566" y="130">弦断了</text>
+  <text x="566" y="216">周长律</text>
+  <text x="505" y="328" text-anchor="middle">拉开它们要的能量（示意）</text>
+</svg>

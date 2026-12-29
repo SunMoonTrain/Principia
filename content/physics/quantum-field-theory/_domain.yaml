@@ -571,3 +571,30 @@ glossary:
       标出强作用的耦合在哪里长大的能量$\Lambda$，由任一能量上的$\alpha_s$算出，约零点一到零点三吉电子伏，准数随味数和约定变。
     definedIn: physics.quantum-field-theory.asymptotic-freedom
     anchor: def-qcd-scale
+  - id: physics.quantum-field-theory.lattice-gauge-theory
+    zh: |
+      格点规范场
+    en: |
+      lattice gauge theory
+    brief: |
+      把虚时间的时空换成格子，相邻两点的换算放在边上，每个方格绕一圈的乘积越接近 1，权重越大。耦合很强时也能算。
+    definedIn: physics.quantum-field-theory.quark-confinement
+    anchor: def-lattice-gauge-field
+  - id: physics.quantum-field-theory.wilson-loop
+    zh: |
+      威尔逊圈
+    en: |
+      Wilson loop
+    brief: |
+      沿闭合路线把各边的矩阵相乘再取迹。没有会动的夸克时，大矩形圈的平均怎样衰减，量出把一对不动的夸克拉开要多少能量。
+    definedIn: physics.quantum-field-theory.quark-confinement
+    anchor: def-wilson-loop
+  - id: physics.quantum-field-theory.confinement
+    zh: |
+      禁闭
+    en: |
+      confinement
+    brief: |
+      带颜色的粒子不能单独拿出来，跑到外面的总是整伙没有颜色的。数值计算支持它，从理论上还没有证明。
+    definedIn: physics.quantum-field-theory.quark-confinement
+    anchor: def-confinement
