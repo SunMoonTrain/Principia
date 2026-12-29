@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 325" width="640" height="325" font-size="14" fill="currentColor">
+  <!-- 左：圆心就是相碰的点 (165,165)，半径 88。右：圆心 (470,165)，相碰的点 (322,165)。
+       箭头的方向是从相碰的点量的方位角的一半，长 36。 -->
+  <path d="M35 165H292M284 160.500L292 165L284 169.500M165 285V35M160.500 43L165 35L169.500 43" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.45"/>
+  <path d="M308 165H624M616 160.500L624 165L616 169.500M322 285V35M317.500 43L322 35L326.500 43" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.45"/>
+  <circle cx="165" cy="165" r="88" fill="none" stroke="currentColor" stroke-width="1.400"/>
+  <circle cx="470" cy="165" r="88" fill="none" stroke="currentColor" stroke-width="1.400"/>
+  <circle cx="165" cy="165" r="5"/>
+  <circle cx="322" cy="165" r="5"/>
+  <path d="M253.0 165.0L281.0 165.0M227.2 102.8L253.1 92.1M165.0 77.0L184.8 57.2M102.8 102.8L113.5 76.9M77.0 165.0L77.0 137.0M102.8 227.2L92.1 201.4M165.0 253.0L145.2 233.2M227.2 227.2L201.4 216.5" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.400"/>
+  <path d="M289.0 165.0L281.0 169.2L281.0 160.8ZM260.5 89.0L254.7 95.9L251.5 88.2ZM190.5 51.5L187.8 60.2L181.8 54.2ZM116.6 69.5L117.4 78.5L109.6 75.3ZM77.0 129.0L81.2 137.0L72.8 137.0ZM89.0 194.0L95.9 199.7L88.2 203.0ZM139.5 227.5L148.2 230.2L142.2 236.2ZM194.0 213.4L203.0 212.6L199.7 220.4Z" fill="var(--accent, #2563eb)"/>
+  <path d="M253 165H225" fill="none" stroke="currentColor" stroke-width="2.400" stroke-dasharray="5 3"/>
+  <path d="M217 165L225 160.800L225 169.200Z"/>
+  <path d="M558.0 165.0L586.0 165.0M532.2 102.8L559.9 98.8M470.0 77.0L497.0 69.6M407.8 102.8L434.4 94.1M382.0 165.0L410.0 165.0M407.8 227.2L434.4 235.9M470.0 253.0L497.0 260.4M532.2 227.2L559.9 231.2" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.400"/>
+  <path d="M594.0 165.0L586.0 169.2L586.0 160.8ZM567.9 97.6L560.5 102.9L559.3 94.6ZM504.7 67.5L498.1 73.6L495.9 65.5ZM442.0 91.7L435.7 98.1L433.1 90.1ZM418.0 165.0L410.0 169.2L410.0 160.8ZM442.0 238.3L433.1 239.9L435.7 231.9ZM504.7 262.5L495.9 264.5L498.1 256.4ZM567.9 232.4L559.3 235.4L560.5 227.1Z" fill="var(--accent, #2563eb)"/>
+  <text x="120" y="188">相碰</text>
+  <text x="330" y="188">相碰</text>
+  <text x="280" y="187" font-style="italic">x</text>
+  <text x="148" y="45" font-style="italic">y</text>
+  <text x="612" y="187" font-style="italic">x</text>
+  <text x="332" y="45" font-style="italic">y</text>
+  <text x="165" y="312" text-anchor="middle">围住相碰的点：回来时指反</text>
+  <text x="470" y="312" text-anchor="middle">没有围住：回来时照旧</text>
+</svg>
