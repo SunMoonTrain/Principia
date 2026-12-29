@@ -272,3 +272,30 @@ glossary:
       合相对论、作用写在一点上、能量有底的量子场，正反互换、空间反射、时间反演一起做，规律不变。正反粒子因此一样重，寿命相同。
     definedIn: physics.quantum-field-theory.dirac-field
     anchor: thm-cpt
+  - id: physics.quantum-field-theory.time-ordering
+    zh: |
+      编时
+    en: |
+      time ordering
+    brief: |
+      把各带时刻的算符重排，时刻越晚越靠左，先发生的先作用。费米子的场每对调一次，多乘一个$-1$。
+    definedIn: physics.quantum-field-theory.decay-rates
+    anchor: def-time-ordering
+  - id: physics.quantum-field-theory.s-matrix
+    zh: |
+      散射矩阵
+    en: |
+      scattering matrix
+    brief: |
+      把碰以前很久和碰过以后很久的状态连起来的算符。它的矩阵元是由这样进来、变成那样出去的振幅，中间的经过不问。
+    definedIn: physics.quantum-field-theory.decay-rates
+    anchor: def-s-matrix
+  - id: physics.quantum-field-theory.invariant-phase-space
+    zh: |
+      不变相空间
+    en: |
+      Lorentz-invariant phase space
+    brief: |
+      四维动量守恒许可的末态有多少，每个粒子数$\frac{\mathrm d^3p}{(2\pi)^32E}$，换惯性系不变。乘上振幅的平方再积分，用来算衰变率。
+    definedIn: physics.quantum-field-theory.decay-rates
+    anchor: def-invariant-phase-space
