@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" font-size="14" fill="currentColor">
-  <!-- 能量 1m 是 40 像素，零点 y=170：+m 在 130，−m 在 210。左幅是真空，右幅的箭头从 −1.8m（y=242）到 +1.4m（y=114），长 3.2m。 -->
+  <!-- 能量 1m 是 40 像素，零点 y=170：+m 在 130，−m 在 210。左幅是真空，右幅的箭头从 −1.3m（y=222）到 +1.4m（y=114），长 2.7m。 -->
   <rect x="90" y="40" width="200" height="90" fill="currentColor" fill-opacity="0.07"/>
   <rect x="90" y="210" width="200" height="105" fill="var(--accent, #2563eb)" fill-opacity="0.16"/>
   <path d="M90 130L290 130M90 210L290 210" stroke="currentColor" stroke-width="1.4" fill="none"/>
@@ -60,7 +60,7 @@
     <circle cx="407" cy="222" r="5"/>
     <circle cx="428" cy="222" r="5"/>
     <circle cx="449" cy="222" r="5"/>
-    <circle cx="470" cy="222" r="5"/>
+    <circle cx="470" cy="222" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
     <circle cx="491" cy="222" r="5"/>
     <circle cx="512" cy="222" r="5"/>
     <circle cx="533" cy="222" r="5"/>
@@ -69,7 +69,7 @@
     <circle cx="407" cy="242" r="5"/>
     <circle cx="428" cy="242" r="5"/>
     <circle cx="449" cy="242" r="5"/>
-    <circle cx="470" cy="242" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <circle cx="470" cy="242" r="5"/>
     <circle cx="491" cy="242" r="5"/>
     <circle cx="512" cy="242" r="5"/>
     <circle cx="533" cy="242" r="5"/>
@@ -102,7 +102,7 @@
     <circle cx="533" cy="302" r="5"/>
     <circle cx="554" cy="302" r="5"/>
   </g>
-  <path d="M470 235L470 121M465 130L470 121L475 130" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  <path d="M470 215L470 121M465 130L470 121L475 130" fill="none" stroke="currentColor" stroke-width="1.8"/>
   <circle cx="470" cy="114" r="5" fill="var(--accent, #2563eb)"/>
   <text x="482" y="112">电子</text>
   <text x="478" y="193" font-size="13">光子</text>
@@ -114,6 +114,6 @@
   <text x="190" y="26" text-anchor="middle">真空</text>
   <text x="470" y="26" text-anchor="middle">一个电子，一个洞</text>
   <text x="190" y="90" text-anchor="middle">空着</text>
-  <text x="582" y="247">洞</text>
-  <path d="M578 242L480 242" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/>
+  <text x="428" y="200">洞</text>
+  <path d="M446 199L463 216" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/>
 </svg>

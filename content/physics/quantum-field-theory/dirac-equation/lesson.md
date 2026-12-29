@@ -5,15 +5,15 @@ title: |
 goal: |
   会用质量把左手、右手旋量连成狄拉克方程，由它推出磁矩的 2 倍和自旋-轨道耦合，并说明负能的解为什么丢不掉。
 prerequisites: [physics.quantum-field-theory.klein-paradox, math.representation-theory.lorentz-representations, physics.quantum-mechanics.fine-structure, physics.quantum-mechanics.aharonov-bohm, physics.quantum-mechanics.identical-particles]
-minutes: 101
+minutes: 106
 summary: |
   质量把左手、右手旋量连成一个方程，里面自带$g=2$和负能的解。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
 
-电子像一根小磁针。同样大小的角动量，自旋（spin）带来的磁矩是轨道运动的两倍。这个 2 是从实验里抄来的，[自旋那一节](lesson:physics.quantum-mechanics.spin#def-g-factor)没有说它从哪里来。
+电子像一根小磁针。同样大小的角动量，自旋（spin）带来的磁矩是轨道运动的两倍。这个 2 一直当作量出来的数用。[自旋那一节](lesson:physics.quantum-mechanics.spin#def-g-factor)只说它出自狄拉克的方程，没有推。
 
 1928 年，狄拉克（Paul Dirac）想要的是另一样东西：电子的相对论方程，对时间只求一次导数。磁矩他一个字也没有放进去。方程解出来，那个 2 就在里面。
 
@@ -35,7 +35,9 @@ $$
 
 前面的$i$是为了后面方便。两份各跑各的，都是没有质量的粒子。
 
-现在让它们来回倒换。朝右的不断变成朝左的，朝左的又不断变成朝右的：
+各跑各的，永远是光速。电子却跑不到光速，还能停下来。每一份都不肯慢，整体要慢，就得时时掉头。
+
+那就让它们来回倒换。朝右的不断变成朝左的，朝左的又不断变成朝右的：
 
 $$
 i\Bigl(\pdv{}t+\pdv{}x\Bigr)R=mL,\qquad i\Bigl(\pdv{}t-\pdv{}x\Bigr)L=mR .
@@ -94,15 +96,13 @@ $$
 
 结果照右手旋量变。左手的求一次导，成了右手的。
 
-所以${\bar D\psi_L=m\psi_L}$这样的方程写不得：左边是右手的，右边是左手的，换个惯性系就不成立。有没有别的求法？
+所以${\bar D\psi_L=m\psi_L}$这样的方程写不得：左边是右手的，右边是左手的，换个惯性系就不成立。
 
-求一次导，旋量就多乘了一个四维矢量，也就是$(\frac12,\frac12)$。照[两个编号的规矩](lesson:math.representation-theory.lorentz-representations#thm-ab-classification)去拆，
+换一种求法也不行。看[两个编号](lesson:math.representation-theory.lorentz-representations#def-ab-representation)就知道：求一次导，是给旋量多乘一个四维矢量$(\frac12,\frac12)$。左手的后一个编号是 0，乘过以后成了$\frac12$，不会再是左手的。
 
-$$
-(\tfrac12,\tfrac12)\otimes(\tfrac12,0)=(0,\tfrac12)\oplus(1,\tfrac12) .
-$$
+那么$\bar D\psi_L$该等于什么？解要能叠加，方程就得是线性的，右边只能是现成的一个右手旋量，乘上一个数。
 
-右手的一份两个数，就是$\bar D\psi_L$。另一份六个数。里面没有左手旋量。手里要是只有$\psi_L$，两个数的一份只好等于 0。
+手里只有$\psi_L$时，不求导就能造出来的右手旋量，要取共轭，见[那一节](lesson:math.representation-theory.lorentz-representations)第 7 题。取了共轭，电荷就反号，带电的电子用不上。右边没有东西可放，只好等于 0。
 
 ::anchor{id="def-weyl-equation"}
 记${\sigma^\mu=(1,\boldsymbol\sigma)}$，${\bar\sigma^\mu=(1,-\boldsymbol\sigma)}$，${\partial_\mu=(\pdv{}t,\nabla)}$，取${\hbar=c=1}$。左手旋量的方程${i\bar\sigma^\mu\partial_\mu\psi_L=0}$和右手旋量的方程${i\sigma^\mu\partial_\mu\psi_R=0}$，都叫作:term[外尔方程]{id="physics.quantum-field-theory.weyl-equation"}（Weyl equation）。
@@ -125,7 +125,7 @@ $$
 
 ### 质量是一根连线
 
-$\bar D\psi_L$是右手的，那就让它等于右手的一份，乘上一个数。$D\psi_R$是左手的，让它等于左手的一份，也乘上一个数。
+左右两份都用上，右边就有东西可放了。$\bar D\psi_L$是右手的，让它等于右手的一份，乘上一个数。$D\psi_R$是左手的，让它等于左手的一份，也乘上一个数。
 
 照镜子时左右对调，方程要保持原样，两个数就得相同。它的平方等于${E^2-|\vb p|^2}$，所以就是质量，记作$m$：
 
@@ -159,19 +159,7 @@ $$
 
 边界情况：${m=0}$时连线断开，回到两条:term[外尔方程]{id="physics.quantum-field-theory.weyl-equation"}，左右各走各的。
 
-$\gamma^\mu$有许多写法。满足上面那条式子的四阶矩阵，[彼此只差一次换基](lesson:math.representation-theory.regular-representation)，那一节第 6 题证过。
-
-（那里四个矩阵的平方都是$I$。这里后三个的平方是$-I$，各乘一个$i$就对上了。）换了写法，算出的能量和机会都一样。
-
-这个领域一律用上面这一种，叫作手征表示（chiral representation）。读别的书，先对这张表：
-
-| | 四个分量的次序 | $\gamma^0$ | $\gamma^j$ |
-| --- | --- | --- | --- |
-| 本站，佩斯金、施罗德（Peskin, Schroeder） | $(\psi_L,\psi_R)$ | $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ | $\begin{pmatrix}0&\sigma_j\\-\sigma_j&0\end{pmatrix}$ |
-| 赖德（Ryder） | $(\psi_R,\psi_L)$ | $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ | $\begin{pmatrix}0&-\sigma_j\\\sigma_j&0\end{pmatrix}$ |
-| 比约肯、德雷尔（Bjorken, Drell），叫作狄拉克表示 | ${\frac1{\sqrt2}(\psi_R+\psi_L,\ \psi_R-\psi_L)}$ | $\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ | $\begin{pmatrix}0&\sigma_j\\-\sigma_j&0\end{pmatrix}$ |
-
-三家的度规都是$(+,-,-,-)$。
+这个领域一律用上面这一种写法，叫作手征表示（chiral representation）。别的书换一种写法，能量和机会都一样，讲解末尾有一张对照的表。
 
 ### 四种解
 
@@ -196,7 +184,7 @@ $$
 
 常把$\psi^\dagger\gamma^0$记作$\bar\psi$。这样写，$\rho$和$\vb j$合成一个四维矢量${j^\mu=\bar\psi\gamma^\mu\psi}$。换个惯性系，$\rho$会变，因为同样的机会装进了缩短的长度里。
 
-不变的是${\bar\psi\psi=\psi_L^\dagger\psi_R+\psi_R^\dagger\psi_L}$。它一只脚踩在左手，一只脚踩在右手，[群表示论里](lesson:math.representation-theory.lorentz-representations)第 2 题算过。方程里的$m$就乘在它上面。
+不变的是${\bar\psi\psi=\psi_L^\dagger\psi_R+\psi_R^\dagger\psi_L}$。它一只脚踩在左手，一只脚踩在右手，[群表示论里](lesson:math.representation-theory.lorentz-representations)第 2 题算过。给方程左乘$\bar\psi$，$m$乘的正是它。
 
 动量$\vb p$取定，一共有几种解？记${E_p=\sqrt{|\vb p|^2+m^2}}$。静止的解一看就有，让它飞起来，就得到别的。
 
@@ -235,7 +223,7 @@ $$
 \Phi=\frac{\psi_R+\psi_L}{\sqrt2},\qquad\eta=\frac{\psi_R-\psi_L}{\sqrt2} .
 $$
 
-静止的正能电子只有$\Phi$，没有$\eta$。这就是上面表里的第三种写法。两条方程相加、相减，记${K=i\pdv{}t-q\varphi}$，得到
+静止的正能电子只有$\Phi$，没有$\eta$。两条方程相加、相减，记${K=i\pdv{}t-q\varphi}$，得到
 
 $$
 (K-m)\Phi=\boldsymbol\sigma\cdot\boldsymbol\pi\,\eta,\qquad(K+m)\eta=\boldsymbol\sigma\cdot\boldsymbol\pi\,\Phi .
@@ -250,7 +238,7 @@ $$
 它只有$\Phi$的$\frac v{2c}$上下，所以常把两份叫作大的分量和小的分量。代回第一条，$\Phi$就有了自己的方程。
 
 ::anchor{id="thm-dirac-moment"}
-**定理（磁矩）**　设电荷是$q$、质量是$m$的粒子在外加的电磁场里满足狄拉克方程（$\partial_\mu$换成${\partial_\mu+iqA_\mu}$）。又设粒子处在正能的一支，速率远小于光速，$|q\varphi|$远小于静能，场变化得缓。只留最低的一级，扣掉静能以后，大的两个分量$\Phi$满足${i\hbar\pdv\Phi t=\bigl[\frac{\boldsymbol\pi^2}{2m}+q\varphi-\frac{q\hbar}{2m}\boldsymbol\sigma\cdot\vb B\bigr]\Phi}$，${\boldsymbol\pi=-i\hbar\nabla-q\vb A}$。所以自旋${\hat{\vb S}=\frac\hbar2\boldsymbol\sigma}$带来的磁矩是${\hat{\boldsymbol\mu}=2\cdot\frac q{2m}\hat{\vb S}}$，g 因子（g-factor）是 2。
+**定理（磁矩）**　设电荷是$q$、质量是$m$的粒子在外加的电磁场里满足:term[狄拉克方程]{id="physics.quantum-field-theory.dirac-equation"}（$\partial_\mu$换成${\partial_\mu+iqA_\mu}$）。又设粒子处在正能的一支，速率远小于光速，$|q\varphi|$远小于静能，场变化得缓。只留最低的一级，扣掉静能以后，大的两个分量$\Phi$满足${i\hbar\pdv\Phi t=\bigl[\frac{\boldsymbol\pi^2}{2m}+q\varphi-\frac{q\hbar}{2m}\boldsymbol\sigma\cdot\vb B\bigr]\Phi}$，${\boldsymbol\pi=-i\hbar\nabla-q\vb A}$。所以自旋${\hat{\vb S}=\frac\hbar2\boldsymbol\sigma}$带来的磁矩是${\hat{\boldsymbol\mu}=2\cdot\frac q{2m}\hat{\vb S}}$，g 因子（g-factor）是 2。
 
 :::proof
 **证明**：先把$e^{-imt}$从两份里提出来，$K$就成了${m+K'}$。$K'$是动能那么大的量。
@@ -289,7 +277,7 @@ $$
 氢原子里，电子的速率约是光速的$\frac1{137}$。再多留一级，得到的修正是动能的万分之一上下，正好是[精细结构](lesson:physics.quantum-mechanics.fine-structure)那么大。
 
 ::anchor{id="thm-dirac-spin-orbit"}
-**定理（自旋-轨道耦合）**　设电子在静止的电场里，势能是中心对称的$V(r)$，没有磁场，速率远小于光速，$|V|$远小于静能。狄拉克方程展开到$\frac{v^2}{c^2}$，大的两个分量的能量里和自旋有关的只有一项：${\frac1{2m^2c^2}\,\frac1r\dv Vr\,\hat{\vb L}\cdot\hat{\vb S}}$。
+**定理（自旋-轨道耦合）**　设电子在静止的电场里，势能是中心对称的$V(r)$，没有磁场，速率远小于光速，$|V|$远小于静能。:term[狄拉克方程]{id="physics.quantum-field-theory.dirac-equation"}展开到$\frac{v^2}{c^2}$，大的两个分量的能量里和自旋有关的只有一项：${\frac1{2m^2c^2}\,\frac1r\dv Vr\,\hat{\vb L}\cdot\hat{\vb S}}$。
 
 :::proof
 **证明**：能量写成${m+\varepsilon}$，${\boldsymbol\pi=\vb p}$。这回不扔掉小的一份，${\eta=\frac1{2m+\varepsilon-V}\boldsymbol\sigma\cdot\vb p\,\Phi}$。分母展开到下一级，代进第一条：
@@ -323,13 +311,30 @@ $$
 
 边界情况：${V}$是常数时没有这一项。离核极近，$|V|$赶上了静能，展开也不能用。
 
-同一级里，不带自旋的还有两样，账也只差几步。照上面换成$\Psi$，再从左边乘上${1-\frac{\vb p^2}{8m^2}}$，不带自旋的部分剩下
+同一级里，不带自旋的还有两样，账也只差几步。把上面$\Phi$的方程里含$\varepsilon$的都移到左边，不带自旋的部分是
 
 $$
-\Bigl[\frac{\vb p^2}{2m}-\frac{\vb p^4}{8m^3}+V+\frac{\vb p\cdot V\vb p}{4m^2}-\frac{\vb p^2V+V\vb p^2}{8m^2}\Bigr]\Psi=\varepsilon\Psi .
+\varepsilon\Bigl(1+\frac{\vb p^2}{4m^2}\Bigr)\Phi=\Bigl[\frac{\vb p^2}{2m}+V+\frac{\vb p\cdot V\vb p}{4m^2}\Bigr]\Phi .
 $$
 
-第二项是动能的相对论修正。末尾两项要是能随便换次序，正好抵消。换不得，就多出一点：把求导写开，它们合起来是${\frac{\nabla^2V}{8m^2}}$。补回单位，是
+代进${\Phi=\bigl(1-\frac{\vb p^2}{8m^2}\bigr)\Psi}$，再从左边乘上${1-\frac{\vb p^2}{8m^2}}$。这样每一项的左右各多出一份$-\frac{\vb p^2}{8m^2}$，再高的级丢掉。
+
+左边多出的两份，正好消去$\varepsilon\frac{\vb p^2}{4m^2}$，只剩$\varepsilon\Psi$。右边的$\frac{\vb p^2}{2m}$，两份合成$-\frac{\vb p^4}{8m^3}$。$V$不能和$\vb p$换次序，两份分开写：
+
+$$
+\varepsilon\Psi=\Bigl[\frac{\vb p^2}{2m}-\frac{\vb p^4}{8m^3}+V+\frac{\vb p\cdot V\vb p}{4m^2}-\frac{\vb p^2V+V\vb p^2}{8m^2}\Bigr]\Psi .
+$$
+
+第二项是动能的相对论修正。末尾两项要是能随便换次序，正好抵消。换不得，就多出一点。${\vb p=-i\nabla}$，求导作用在乘积上，
+
+$$
+\begin{aligned}
+\vb p^2(V\Psi)&=V\vb p^2\Psi-2\nabla V\cdot\nabla\Psi-(\nabla^2V)\Psi,\\
+\vb p\cdot V\vb p\,\Psi&=V\vb p^2\Psi-\nabla V\cdot\nabla\Psi .
+\end{aligned}
+$$
+
+代进去，含$\nabla\Psi$的抵消，含$V\vb p^2\Psi$的也抵消，剩下${\frac{\nabla^2V}{8m^2}\Psi}$。补回单位，这一项是
 
 $$
 \frac{\hbar^2}{8m^2c^2}\nabla^2V .
@@ -380,6 +385,20 @@ $$
 
 不用海，照样说得清负能的解，也不必让:term[真空]{id="physics.quantum-field-theory.vacuum"}（vacuum）里挤满电子。那要把$\psi$当作场，照振子一份一份地数，见[狄拉克场](lesson:physics.quantum-field-theory.dirac-field)。那里还会看到，为什么电子非得一个状态只坐一个。
 
+### 读别的书，先对一张表
+
+:term[伽马矩阵]{id="physics.quantum-field-theory.gamma-matrices"}有许多写法。满足${\gamma^\mu\gamma^\nu+\gamma^\nu\gamma^\mu=2g^{\mu\nu}}$的四阶矩阵，[彼此只差一次换基](lesson:math.representation-theory.regular-representation)，那一节第 6 题证过。
+
+（那里四个矩阵的平方都是$I$。这里后三个的平方是$-I$，各乘一个$i$就对上了。）常见的有三种：
+
+| | 四个分量的次序 | $\gamma^0$ | $\gamma^j$ |
+| --- | --- | --- | --- |
+| 本站，佩斯金、施罗德（Peskin, Schroeder） | $(\psi_L,\psi_R)$ | $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ | $\begin{pmatrix}0&\sigma_j\\-\sigma_j&0\end{pmatrix}$ |
+| 赖德（Ryder） | $(\psi_R,\psi_L)$ | $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ | $\begin{pmatrix}0&-\sigma_j\\\sigma_j&0\end{pmatrix}$ |
+| 比约肯、德雷尔（Bjorken, Drell），叫作狄拉克表示 | ${\frac1{\sqrt2}(\psi_R+\psi_L,\ \psi_R-\psi_L)}$ | $\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ | $\begin{pmatrix}0&\sigma_j\\-\sigma_j&0\end{pmatrix}$ |
+
+三家的度规都是$(+,-,-,-)$。第三种的四个分量，就是算磁矩时用的$\Phi$和$\eta$。
+
 ## 几何图像
 
 :::anim{component="function-plot"}
@@ -411,7 +430,7 @@ $m$一不是 0，左右开始倒换，交叉处就断开，中间空出$2m$高�
 
 不管多快，矮的一条都不会是 0。有质量，连线就在，左右就分不干净。
 
-![两幅并排的能量图。每幅上面一块从正的静能往上，下面一块从负的静能往下，中间一段空着。左幅标着真空，下面一块排满圆点，上面空着。右幅下面一块少了一个圆点，换成一个空圈，标着洞。一条朝上的箭头从空圈伸到上面一块里的一个圆点，圆点标着电子，箭头旁写着光子](sea.svg)
+![两幅并排的能量图。每幅上面一块从正的静能往上，下面一块从负的静能往下，中间一段空着。左幅标着真空，下面一块排满圆点，上面空着。右幅下面一块的最上一排少了一个圆点，换成一个空圈，标着洞。一条朝上的箭头从空圈伸到上面一块里的一个圆点，圆点标着电子，箭头旁写着光子](sea.svg)
 
 圆点是电子。海其实没有底，图里只画了最上面几层。箭头的长短，就是光子付的能量，比中间空着的一段长。
 
@@ -444,19 +463,19 @@ $$
 
 所以一样大。1 特斯拉时都是$\hbar\omega_{\mathrm c}$，约$1.16\times10^{-4}\,\mathrm{eV}$，频率是$27.99\,\mathrm{GHz}$。
 
-**白话**：除了最低的一级，每一级都有两种状态，能量正好相同。一种转得慢，自旋朝上。一种转得快，自旋朝下。${g=2}$，才会对得这样齐。
+**白话**：不管圆心在哪里，除了最低的一级，每一级都有两种，能量正好相同。一种转得慢，自旋朝上。一种转得快，自旋朝下。${g=2}$，才会对得这样齐。
 
 真去量，翻身的频率是$28.02\,\mathrm{GHz}$，比转圈的高千分之一多。方程说应当一样，那么两个频率的差，量到的就全是那点零头。电子的磁矩能量得那样准，靠的就是这个办法。
 
 ### 例 2　磁星会不会撕开真空
 
-有一种中子星叫磁星（magnetar）。由自转变慢的快慢推算，SGR 1806−20 表面的磁场约有$8\times10^{10}\,\mathrm T$，是地磁场的一千多万亿倍。
+有一种中子星叫磁星（magnetar）。1998 年，由自转变慢的快慢推算，SGR 1806−20 表面的磁场约有$8\times10^{10}\,\mathrm T$，是地磁场的一千多万亿倍。
 
 电子磁矩顺着这样的磁场，能量降低${\mu_{\mathrm B}B}$，约$4.6\,\mathrm{MeV}$，是两份静能的四倍多。那么在这里造一对正负电子，是不是不但不花能量，还有得赚？
 
-**为什么想到这么做**：降低这么多，早就不是小修正了，不能用慢速的式子。回到没有展开的方程。磁场不做功，方程可以准确地平方。
+**为什么想到这么做**：降低这么多，早就不是小修正了，不能用慢速的式子。回到没有展开的方程。没有电场，$E$只是一个数，方程可以准确地平方。
 
-**推导**：没有电场，${\varphi=0}$，磁场不随时间变。能量是$E$时，$\Phi$、$\eta$的两条方程是
+**推导**：${\varphi=0}$，磁场不随时间变。能量是$E$时，$\Phi$、$\eta$的两条方程是
 
 $$
 (E-m)\Phi=\boldsymbol\sigma\cdot\boldsymbol\pi\,\eta,\qquad(E+m)\eta=\boldsymbol\sigma\cdot\boldsymbol\pi\,\Phi .
@@ -478,7 +497,7 @@ $$
 
 **白话**：没得赚。磁矩顺着磁场省下的能量，正好被另一笔抵掉。电子关在磁场里，最安静也得转一点，转的能量也随磁场涨。最低一级一直停在静能上，造一对还是要付两份静能。
 
-所以匀强的磁场和电场不同，再强也撕不开:term[真空]{id="physics.quantum-field-theory.vacuum"}。这里$g$取的是 2。电子和自己周围的场打交道，会把最低一级再挪一点。在这样的磁场里，那也不到静能的百分之几，不改变结论。
+所以匀强的磁场和电场不同，再强也撕不开:term[真空]{id="physics.quantum-field-theory.vacuum"}。这里$g$取的是 2。电子和自己周围的场打交道，会把最低一级再挪一点。在这样的磁场里，粗估那不到静能的百分之一，不改变结论。
 
 最低一级只有一种自旋，也只沿着磁场走。这件事后面还要用，见[手征反常](lesson:physics.quantum-field-theory.chiral-anomaly)。
 
