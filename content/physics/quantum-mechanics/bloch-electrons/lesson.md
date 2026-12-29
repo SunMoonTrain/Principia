@@ -148,6 +148,8 @@ $$
 
 力随地方、随时间慢慢地变时，$F$取波包所在的那一处、那一刻的。在磁场$\vb B$里，$F$取电子受的洛伦兹力（Lorentz force）$-e\vb v\times\vb B$。这两句当已知，要证得多做不少准备。磁场里电子怎样转圈，见[费米面与量子振荡](lesson:physics.condensed-matter.fermi-surfaces#thm-two-orbits)。
 
+二维、三维里，速度还可能多出[横着的一份](lesson:physics.condensed-matter.chern-insulators#thm-anomalous-velocity)。
+
 ### 有效质量
 
 两式合起来，就知道电子被推以后，速度怎样变。复合函数求导，
