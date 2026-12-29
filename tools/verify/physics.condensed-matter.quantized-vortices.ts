@@ -1,6 +1,6 @@
 // 独立验算 physics.condensed-matter.quantized-vortices 的 p1–p4（简单题、中等题）。
 // 不套讲解的公式：丝上的环量由一条拐弯的涡旋线直接积分出流速、再绕圈加起来；地球的环量沿着真的圈一小段一小段加；
-// 涡旋环由两条已知的式子连芯子的半径一起数值求解；薄膜一点一点加热，直到越过转变线。
+// 涡旋环由能量、速率两条已知的式子直接数值求解，不先消去半径；薄膜的直线由常量算出，原子一个个摆上去数。
 // 单独运行：npx tsx tools/verify/physics.condensed-matter.quantized-vortices.ts
 
 import { fileURLToPath } from 'node:url';
@@ -40,24 +40,24 @@ function aroundWire(a: number, z: number, n = 20_000): number {
   return sum;
 }
 
-/** 跟着地球转的方圈，边长 side，圈面的法线 normal 朝上或朝北，沿圈把 (Ω × r)·dl 加起来。 */
-function earthLoop(side: number, normal: 'up' | 'north'): number {
+/** 跟着地球转的方圈，边长 side，在北纬 lat 度。圈平放（azimuth 不给），或竖着、圈面的法线朝北偏东 azimuth 弧度。沿圈把 (Ω × r)·dl 加起来。 */
+function earthLoop(side: number, latDeg: number, azimuth?: number): number {
   const omega = 7.292e-5;
-  const lat = (38 * Math.PI) / 180;
+  const lat = (latDeg * Math.PI) / 180;
   // 当地的坐标：x 朝东，y 朝北，z 朝上
   const spin: Vec = [0, omega * Math.cos(lat), omega * Math.sin(lat)];
   const h = side / 2;
-  // 面对法线，逆时针走
-  const corners: Vec[] =
-    normal === 'up'
-      ? [[-h, -h, 0], [h, -h, 0], [h, h, 0], [-h, h, 0]]
-      : [[-h, 0, -h], [-h, 0, h], [h, 0, h], [h, 0, -h]];
+  // 圈面里的两个方向 p、q，p × q 是法线
+  const p: Vec = azimuth === undefined ? [1, 0, 0] : [-Math.cos(azimuth), Math.sin(azimuth), 0];
+  const q: Vec = azimuth === undefined ? [0, 1, 0] : [0, 0, 1];
+  const at = (a: number, b: number): Vec => [a * p[0] + b * q[0], a * p[1] + b * q[1], a * p[2] + b * q[2]];
+  const corners = [at(-h, -h), at(h, -h), at(h, h), at(-h, h)];
   let sum = 0;
-  corners.forEach((p, i) => {
-    const q = corners[(i + 1) % 4];
-    const mid: Vec = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2, (p[2] + q[2]) / 2];
+  corners.forEach((c, i) => {
+    const d = corners[(i + 1) % 4];
+    const mid: Vec = [(c[0] + d[0]) / 2, (c[1] + d[1]) / 2, (c[2] + d[2]) / 2];
     // Ω × r 沿直边线性变，取中点就精确；地心到圈心的一份绕一圈正好抵消，不写进去
-    sum += dot(cross(spin, mid), [q[0] - p[0], q[1] - p[1], q[2] - p[2]]);
+    sum += dot(cross(spin, mid), [d[0] - c[0], d[1] - c[1], d[2] - c[2]]);
   });
   return sum;
 }
@@ -69,23 +69,13 @@ const EV = 1.602e-19;
 const ringE = (kappa: number, R: number, a: number) => 0.5 * RHO * kappa ** 2 * R * (Math.log((8 * R) / a) - 7 / 4);
 const ringV = (kappa: number, R: number, a: number) => (kappa / (4 * Math.PI * R)) * (Math.log((8 * R) / a) - 1 / 4);
 
-/** 一片膜从冷慢慢加热，每步看超流部分还托不托得住那条线，返回散掉的温度和那时剩下的比例。 */
-function warmUp(sigma0: number): { T: number; left: number } {
-  const step = 1e-6;
-  for (let i = 1; ; i++) {
-    const T = i * step;
-    const left = 1 - (T / 2) ** 3;
-    if (sigma0 * left <= 3.49e-8 * T) return { T, left };
-  }
-}
-
 export const verification: Verification = {
   lesson: 'physics.condensed-matter.quantized-vortices',
   notes: {
-    p1: '一条涡旋沿丝上来、在半路离开丝：由线积分出流速，在不同高度、不同半径绕丝加一圈，只得 1 或 0；整根丝的平均是缠着的那段的比例',
-    p2: '在当地的坐标里写出 Ω × r，沿圈的四条边加起来，反求面积；竖起来的圈照样加一遍',
-    p3: '先由甲环的两个读数连同 a 一起数值求出 κ、R，再求收下 40 eV 的环有多大、多快，查题面给的两个 Λ 接得上',
-    p4: '一点一点加热，直到剩下的超流部分低于转变线',
+    p1: '一条涡旋沿丝上来、在半路离开丝：由线积分出流速，在不同高度、不同半径绕丝加一圈，只得 1 或 0；整根丝的平均是缠着的那段的比例；离开的地方挪一挪，看平均变不变',
+    p2: '在当地的坐标里写出 Ω × r，沿圈的四条边加起来，反求面积；竖着的圈转遍各个方向取最大，再试纬度',
+    p3: '（1）取定 Λ，试 κ，R 由能量定，再拿速率去对；（2）试 a，R 由能量定，再拿速率去对',
+    p4: '直线的斜率由玻尔兹曼常量和一份环量算；原子数由面密度算，在一块方膜上一格一个摆开，量间距',
   },
 
   compute() {
@@ -97,60 +87,72 @@ export const verification: Verification = {
     const heights = [-3, -1, -0.3, -0.1, 0.1, 0.3, 1, 3].map((z) => aroundWire(0.05, z));
     // 每一处的圈只有 1 或 0；离开的地方以下是 1，以上是 0
     const whole = heights.every((c, i) => Math.abs(c - (i < 4 ? 1 : 0)) < 1e-4);
-    check(whole, 'p1：每个圈的环量都是整数份');
-    const A = Math.abs(large / small - 0.1) < 0.05;
-    const B = Math.abs(small - 1) < 1e-4; // 丝占着芯子的位置，液体里没有芯子，绕一圈照样是一份
-    const C = !whole;
-    // 离开丝的地方由顶上移到六成高：平均由 1 连续变到 0.6，取定的一处（七成高）只见过 1 和 0
-    const seen = new Set<number>();
-    let average = 1;
-    for (let k = 0; k <= 40; k++) {
-      average = 1 - k / 100;
-      if (Math.abs(average - 0.7) > 1e-9) seen.add(Math.round(aroundWire(0.001, 0.7 - average) * 1e4) / 1e4);
-    }
-    agree(average, 0.6, 'p1：平均停在 0.6', 1e-9);
-    const D = [...seen].every((c) => Math.abs(c) < 1e-3 || Math.abs(c - 1) < 1e-3) && seen.size >= 2;
-    const h = 6.62607015e-34;
-    const E = h / (2 * 5.00823e-27) < h / 6.64648e-27;
+    const A = !whole;
+    /** 丝长 1，涡旋在高度 leave 处离开丝，沿丝取许多个圈求平均。leave 是 Infinity 表示缠满整根。 */
+    const reading = (leave: number, wire = 0.001): number => {
+      let s = 0;
+      for (let k = 0; k < 50; k++) s += leave === Infinity ? 1 : aroundWire(wire, (k + 0.5) / 50 - leave, 2000);
+      return s / 50;
+    };
+    agree(reading(0.6), 0.6, 'p1：缠住六成，平均是 0.6', 2e-3);
+    const B = Math.abs(reading(0.6) - 0.6) < 2e-3;
+    // 丝粗十倍，缠着的一段每个圈仍是一份
+    const C = Math.abs(aroundWire(1, -200) - aroundWire(0.1, -200)) > 0.01;
+    // 离开的地方挪一挪，中间的读数就变；缠满整根的没有离开的地方，读数不变
+    const D = [0.4, 0.5, 0.7].every((x) => Math.abs(reading(x) - 0.6) > 0.05) && reading(Infinity) === 1;
+    const E = Math.abs(aroundWire(0.001, 0.05 - 0.6) - 1) < 1e-3 && Math.abs(aroundWire(0.001, 0.95 - 0.6)) < 1e-3;
     const p1 = chosen([A, B, C, D, E]);
 
     // ---------- p2 ----------
     const quantum = 9.97e-8;
-    const side = bisectN((s) => earthLoop(s, 'up') - quantum, 1e-4, 1);
+    const side = bisectN((s) => earthLoop(s, 38) - quantum, 1e-4, 1);
     const area = side ** 2 * 1e4;
-    const upright = earthLoop(side, 'north') / quantum;
-    check(upright > 1, 'p2：竖起来反而多');
+    // 竖着的圈转一整圈，差得最多时和平放之比；试纬度，直到比值是 0.50
+    const most = (lat: number): number => {
+      let best = 0;
+      for (let k = 0; k < 720; k++) best = Math.max(best, Math.abs(earthLoop(0.03, lat, (k * Math.PI) / 360)));
+      return best;
+    };
+    const latitude = bisectN((lat) => most(lat) / earthLoop(0.03, lat) - 0.5, 1, 89);
+    agree(latitude, (Math.atan(2) * 180) / Math.PI, 'p2：转遍各个方向和反正切一致', 1e-6);
 
     // ---------- p3 ----------
-    // 甲的 Λ = 9.76 就是 a = 8R·e^{−9.76}；κ 试着取，R 由能量定，再拿速率去对
-    const radiusOf = (kappa: number, energy: number, a: (R: number) => number) =>
-      bisectN((R) => ringE(kappa, R, a(R)) - energy * EV, 1e-9, 1e-3);
-    const coreA = (R: number) => 8 * R * Math.exp(-9.76);
-    const speedA = (k: number) => {
-      const R = radiusOf(k, 10, coreA);
-      return ringV(k, R, coreA(R));
+    const radiusOf = (kappa: number, energy: number, a: (R: number) => number, lo = 1e-9) =>
+      bisectN((R) => ringE(kappa, R, a(R)) - energy * EV, lo, 1e-3, 100);
+    const guess = (lambda: number): number => {
+      const core = (R: number) => 8 * R * Math.exp(-lambda);
+      return bisectN((k) => {
+        const R = radiusOf(k, 10, core);
+        return ringV(k, R, core(R)) - 0.272;
+      }, 5e-8, 4e-7);
     };
-    const kappa = bisectN((k) => speedA(k) - 0.272, 5e-8, 2e-7);
-    const RA = radiusOf(kappa, 10, coreA);
-    const a = coreA(RA);
-    const RB = radiusOf(kappa, 40, () => a);
-    agree(Math.log((8 * RB) / a), 11.0, 'p3：乙的 Λ 和题面一致', 1e-3);
-    check(a > 1.2e-10 && a < 1.35e-10, 'p3：芯子约一个原子粗');
-    const coreB = (R: number) => 8 * R * Math.exp(-11);
-    const RB2 = radiusOf(kappa, 40, coreB);
-    const ratio = ringV(kappa, RB2, coreB(RB2)) / ringV(kappa, RA, a);
-    agree(ratio, ringV(kappa, RB, a) / 0.272, 'p3：不用题面的 Λ、连 a 一起算，比值一样', 2e-3);
+    const thickCore = guess(9);
+    const thinCore = guess(11);
+    check([thickCore, thinCore].every((k) => k < 1.2 * quantum), 'p3：两次都离两份很远');
+    const speedWith = (a: number, energy: number) => {
+      const R = radiusOf(quantum, energy, () => a, 5 * a);
+      return ringV(quantum, R, a);
+    };
+    const core = bisectN((a) => speedWith(a, 10) - 0.272, 1e-11, 1e-9);
+    const radius = radiusOf(quantum, 10, () => core, 5 * core);
+    agree(speedWith(core, 40), 0.0888, 'p3：同一个芯子，40 eV 的一只和题面一致', 1e-3);
 
     // ---------- p4 ----------
-    const thick = warmUp(6e-8);
-    const thin = warmUp(3e-8);
-    check(thin.left > thick.left, 'p4：薄的一片剩得多');
+    const slope = (8 * Math.PI * 1.380649e-23) / quantum ** 2;
+    const records = [[0.3, 1.05], [0.8, 2.05], [1.3, 5.6], [1.9, 6.7]];
+    const wrong = records.flatMap(([T, s], i) => (s * 1e-8 < slope * T ? [i + 1] : []));
+    check(wrong.length === 1, 'p4：只有一份在直线下面');
+    // 边长 1 微米的方膜上有多少个原子，一行摆多少个
+    const atoms = (1.05e-8 * 1e-12) / 6.646e-27;
+    let row = 0;
+    while ((row + 1) ** 2 <= atoms) row++;
+    const spacing = 1e4 / (row + (atoms - row ** 2) / (2 * row + 1));
 
     return {
       p1: { type: 'choice', value: p1 },
-      p2: { type: 'tuple', value: [area, upright] },
-      p3: { type: 'tuple', value: [ratio, kappa * 1e8] },
-      p4: { type: 'tuple', value: [thick.T, thick.left * 100, thin.left * 100] },
+      p2: { type: 'tuple', value: [area, latitude] },
+      p3: { type: 'tuple', value: [thickCore * 1e8, thinCore * 1e8, radius * 1e6, core * 1e10] },
+      p4: { type: 'tuple', value: [wrong[0], spacing] },
     };
   },
 };
