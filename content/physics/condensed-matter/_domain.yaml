@@ -374,3 +374,39 @@ glossary:
       很低的温度下，金属的磁性、电阻等随$\frac1B$等间隔地来回变，间隔由费米面垂直于磁场的极大、极小截面积定。
     definedIn: physics.condensed-matter.fermi-surfaces
     anchor: def-quantum-oscillations
+  - id: physics.condensed-matter.adiabatic-approximation
+    zh: |
+      绝热近似
+    en: |
+      adiabatic approximation
+    brief: |
+      哈密顿算符变得很慢、这一级不和别的级相碰时，把状态当作一直留在自己那一级里，只多出相位。和不传热的「绝热」是两回事。
+    definedIn: physics.condensed-matter.berry-phase
+    anchor: def-adiabatic-approximation
+  - id: physics.condensed-matter.berry-phase
+    zh: |
+      贝里相位
+    en: |
+      Berry phase
+    brief: |
+      哈密顿算符慢慢绕参数的一圈，不和别的级相碰的一级除了按能量和时间算的相位，还多带回的一份，只看路线，相差$2\pi$的整数倍不计。
+    definedIn: physics.condensed-matter.berry-phase
+    anchor: def-berry-phase
+  - id: physics.condensed-matter.berry-curvature
+    zh: |
+      贝里曲率
+    en: |
+      Berry curvature
+    brief: |
+      $\nabla\times(i\braket{u}{\nabla u})$，对参数求导，$\ket u$是不和别的级相碰的一级。绕极小的一圈，贝里相位等于它穿过这一圈的通量。
+    definedIn: physics.condensed-matter.berry-phase
+    anchor: def-berry-curvature
+  - id: physics.condensed-matter.chern-number
+    zh: |
+      陈数
+    en: |
+      Chern number
+    brief: |
+      某一级的贝里曲率在参数的闭曲面上的总和除以$2\pi$，这一级在面上处处不和别的级相碰。它总是整数，正负随法向。
+    definedIn: physics.condensed-matter.berry-phase
+    anchor: def-chern-number

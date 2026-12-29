@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 325" width="640" height="325" font-size="14" fill="currentColor">
+  <!-- 左：球心 (165,170)，半径 115，从高出赤道 20 度的地方看。纬线和轴夹 60 度，
+       投影是椭圆，中心 (165,115.97)，半轴 99.6、34.06，和球的轮廓在 (262.4,108.8)、(67.6,108.8) 相切。
+       右：从北极上空看赤道，圆心 (455,165)，半径 95。经度 φ 处的指针朝 -φ。 -->
+  <path d="M67.600 108.800A115 115 0 0 1 262.400 108.800A99.600 34.060 0 1 1 67.600 108.800Z" fill="var(--accent, #2563eb)" fill-opacity="0.18"/>
+  <circle cx="165" cy="170" r="115" fill="none" stroke="currentColor" stroke-width="1.400"/>
+  <path d="M262.400 108.800A99.600 34.060 0 1 1 67.600 108.800" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.200"/>
+  <path d="M262.400 108.800A99.600 34.060 0 0 0 67.600 108.800" fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.400" stroke-dasharray="4 4"/>
+  <path d="M174 150L162 144.500V155.500Z" fill="var(--accent, #2563eb)"/>
+  <path d="M165 170V62" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.6" stroke-dasharray="4 4"/>
+  <path d="M165 62V24M160.500 32L165 24L169.500 32" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.6"/>
+  <path d="M165 170L207.600 149M165 170L79.300 131.200" fill="none" stroke="currentColor" stroke-width="2"/>
+  <path d="M214.800 145.500L209.500 152.800L205.800 145.200ZM71.400 127.600L80.400 126.900L76.900 134.600Z"/>
+  <path d="M165 142A28 28 0 0 1 190.100 157.600" fill="none" stroke="currentColor" stroke-width="1"/>
+  <text x="174" y="138">60°</text>
+  <text x="96" y="104">面积 <tspan font-style="italic">S</tspan></text>
+  <circle cx="455" cy="165" r="95" fill="none" stroke="currentColor" stroke-width="1.400"/>
+  <g fill="var(--bg, #ffffff)" stroke="currentColor" stroke-width="1.200">
+    <circle cx="550" cy="165" r="19"/><circle cx="522.200" cy="97.800" r="19"/><circle cx="455" cy="70" r="19"/><circle cx="387.800" cy="97.800" r="19"/><circle cx="360" cy="165" r="19"/><circle cx="387.800" cy="232.200" r="19"/><circle cx="455" cy="260" r="19"/><circle cx="522.200" cy="232.200" r="19"/>
+  </g>
+  <path d="M550.0 165.0L558.0 165.0M522.2 97.8L527.8 103.5M455.0 70.0L455.0 78.0M387.8 97.8L382.2 103.5M360.0 165.0L352.0 165.0M387.8 232.2L382.2 226.5M455.0 260.0L455.0 252.0M522.2 232.2L527.8 226.5" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.200"/>
+  <path d="M566.0 165.0L558.0 169.2L558.0 160.8ZM533.5 109.1L524.9 106.5L530.8 100.5ZM455.0 86.0L450.8 78.0L459.2 78.0ZM376.5 109.1L379.2 100.5L385.1 106.5ZM344.0 165.0L352.0 160.8L352.0 169.2ZM376.5 220.9L385.1 223.5L379.2 229.5ZM455.0 244.0L459.2 252.0L450.8 252.0ZM533.5 220.9L530.8 229.5L524.9 223.5Z" fill="var(--accent, #2563eb)"/>
+  <path d="M500 165A45 45 0 0 0 455 120M463 115.500L455 120L463 124.500" fill="none" stroke="currentColor" stroke-width="1.200"/>
+  <text x="455" y="170" text-anchor="middle">往东</text>
+  <text x="165" y="312" text-anchor="middle">方向绕一圈，围出一块球冠</text>
+  <text x="455" y="312" text-anchor="middle">赤道上南北两边差的相位</text>
+</svg>
