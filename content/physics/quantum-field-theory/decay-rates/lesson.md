@@ -371,7 +371,7 @@ $\Gamma$正比于振幅的平方，也就是$G^2$，这是$-4$次方。$\Gamma$�
 
 ### 例 1　希格斯粒子和 τ 子有多亲
 
-希格斯粒子（Higgs boson）是什么，以后再讲。这里只当已知：它没有自旋，不带电，质量是$125.2\,\mathrm{GeV}$。它的场$h$每高一点，费米子的质量就按同样的比例多一点：$m$变成$m(1+\frac h{v_0})$。常数${v_0=246.2\,\mathrm{GeV}}$，是从别的实验知道的。
+:term[希格斯粒子]{id="physics.quantum-field-theory.higgs-boson"}（Higgs boson）是什么，见[自发对称破缺和希格斯机制](lesson:physics.quantum-field-theory.spontaneous-symmetry-breaking#def-higgs-boson)。这里只当已知：它没有自旋，不带电，质量是$125.2\,\mathrm{GeV}$。它的场$h$每高一点，费米子的质量就按同样的比例多一点：$m$变成$m(1+\frac h{v_0})$。常数${v_0=246.2\,\mathrm{GeV}}$，是从别的实验知道的。
 
 τ 子（tau lepton）是电子、μ 子之外的第三种带电轻子，质量是$1.777\,\mathrm{GeV}$。静止的希格斯粒子变成一对$\tau^+\tau^-$，$\Gamma$是多少？
 
