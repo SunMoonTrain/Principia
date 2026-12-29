@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" font-size="14" fill="currentColor">
+  <!-- 能量 10 MeV。横轴是推的那一份 V，从左 7.6 到右 0（单位 10^-12 eV），每单位 63.16 像素，V=0 在 x=560。
+       竖直方向每单位 34 像素，零在 y=300。两条实线 V/2 ± ½√((V−1.431)²+3.466²)，两条虚线 V−0.716 和 0.716。 -->
+  <path d="M80 390L575 390M567 386L575 390L567 394" stroke="currentColor" stroke-width="1.2" fill="none"/>
+  <path d="M80 390L80 24M76 32L80 24L84 32" stroke="currentColor" stroke-width="1.2" fill="none"/>
+  <g stroke="currentColor" stroke-width="1.3" stroke-dasharray="6 5" fill="none" opacity="0.7">
+    <path d="M80 65.9L560 324.3"/>
+    <path d="M80 275.7L560 275.7"/>
+  </g>
+  <path d="M80 50.5L104 62.6L128 74.5L152 86.3L176 98.1L200 109.6L224 121L248 132.2L272 143.1L296 153.7L320 164L344 173.9L368 183.4L392 192.3L416 200.6L440 208.2L464 215.2L488 221.5L512 227.1L536 232L560 236.3" stroke="var(--accent, #2563eb)" stroke-width="3" fill="none"/>
+  <path d="M80 291.1L104 292L128 292.9L152 294L176 295.2L200 296.6L224 298.1L248 299.9L272 301.9L296 304.1L320 306.8L344 309.8L368 313.3L392 317.3L416 321.9L440 327.2L464 333.1L488 339.7L512 347.1L536 355.1L560 363.7" stroke="var(--good, #16a34a)" stroke-width="3" fill="none"/>
+  <path d="M469.6 216.8L469.6 334.6" stroke="currentColor" stroke-width="1.2" fill="none"/>
+  <text x="96" y="30">能级</text>
+  <text x="568" y="240">ν₂</text>
+  <text x="568" y="368">ν₁</text>
+  <text x="200" y="164" text-anchor="end">电子中微子</text>
+  <text x="128" y="268">另外的那种</text>
+  <text x="476" y="318">最近</text>
+  <text x="80" y="410">太阳中心</text>
+  <text x="560" y="410" text-anchor="end">太阳外面</text>
+  <text x="320" y="410" text-anchor="middle">电子越来越稀</text>
+</svg>

@@ -122,7 +122,7 @@ $\lambda_{\mathrm C}=\frac h{m_{\mathrm e}c}=2.426\,310\,235\,38\times10^{-12}\,
 - 改变量至多是$2\lambda_{\mathrm C}$，约为可见光波长的十万分之一。
 - 可见光的光子约几$\mathrm{eV}$，和电子受的束缚差不多，电子不能看成自由的。
 
-光子的能量远小于$m_{\mathrm e}c^2$时，波长改变的比例很小，自由电子的散射就回到汤姆孙散射。[拉莫尔公式](lesson:physics.electromagnetism.larmor-formula)第 5 题算过它的[散射截面](lesson:physics.quantum-mechanics.cross-sections)（scattering cross section）：
+光子的能量远小于$m_{\mathrm e}c^2$时，波长改变的比例很小，自由电子的散射就[回到汤姆孙散射](lesson:physics.quantum-field-theory.pair-annihilation#thm-thomson)。[拉莫尔公式](lesson:physics.electromagnetism.larmor-formula)第 5 题算过它的[散射截面](lesson:physics.quantum-mechanics.cross-sections)（scattering cross section）：
 
 $$
 \frac{8\pi}3r_{\mathrm e}^2\approx6.65\times10^{-29}\,\mathrm{m^2},\qquad r_{\mathrm e}=\frac{e^2}{4\pi\varepsilon_0m_{\mathrm e}c^2}\approx2.818\times10^{-15}\,\mathrm m .

@@ -329,7 +329,7 @@ $W$、$Z$、顶夸克、底夸克（bottom quark）、τ 子（tau lepton）都�
 
 边界情况：要是真有右手的中微子，它三样都是 0。胶子、$W$、光子、$Z$，谁也碰不到它，所以表里少了它，这些实验也看不出来。
 
-为什么用「模型」这个谦虚的词：有 19 个数它自己说不出，要靠量。三个耦合，$v$和$\lambda$，九个费米子的质量，夸克三代之间混合的四个数，还有强作用的一个角。中微子的质量没有算在内。
+为什么用「模型」这个谦虚的词：有 19 个数它自己说不出，要靠量。三个耦合，$v$和$\lambda$，九个费米子的质量，夸克三代之间[混合的四个数](lesson:physics.quantum-field-theory.flavor-mixing#thm-phase-count)，还有强作用的一个角。中微子的质量没有算在内。
 
 它也不解释：引力在哪里，:term[暗物质]{id="physics.general-relativity.dark-matter"}（dark matter）是什么，为什么是三代。那些$Y$看着毫无章法，其实彼此牵得很紧，见[手征反常](lesson:physics.quantum-field-theory.chiral-anomaly)。
 

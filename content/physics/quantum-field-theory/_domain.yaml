@@ -445,6 +445,78 @@ glossary:
       颜色、左手粒子的成对、弱超荷三种规范场，加上三代夸克和轻子、一对标量场的理论，管强、弱、电磁三种作用，不含引力。
     definedIn: physics.quantum-field-theory.electroweak-theory
     anchor: def-standard-model
+  - id: physics.quantum-field-theory.crossing
+    zh: |
+      交叉对称
+    en: |
+      crossing symmetry
+    brief: |
+      把一个进来的粒子换成出去的反粒子，四维动量换成负的，树图的振幅式子照用。光撞电子、湮灭、造对因此只要算一次。
+    definedIn: physics.quantum-field-theory.pair-annihilation
+    anchor: thm-crossing
+  - id: physics.quantum-field-theory.thomson-cross-section
+    zh: |
+      汤姆孙截面
+    en: |
+      Thomson cross section
+    brief: |
+      光子能量远小于$mc^2$时，慢的自由电子散射光的总截面$\frac{8\pi}3\alpha^2(\frac\hbar{mc})^2$，约$0.665$靶，和光的颜色无关。
+    definedIn: physics.quantum-field-theory.pair-annihilation
+    anchor: thm-thomson
+  - id: physics.quantum-field-theory.pair-production
+    zh: |
+      对产生
+    en: |
+      pair production
+    brief: |
+      光子或别的能量变成一个粒子和它的反粒子。单独一个光子在真空里做不到，要有原子核或另一个光子帮着凑动量。
+    definedIn: physics.quantum-field-theory.pair-annihilation
+    anchor: def-pair-production
+  - id: physics.quantum-field-theory.vacuum-polarization
+    zh: |
+      真空极化
+    en: |
+      vacuum polarization
+    brief: |
+      外加的电磁场使真空有了平均的极化，来自光子线上虚的正反粒子对。场弱时正比于总电场，它把电荷遮住一部分。
+    definedIn: physics.quantum-field-theory.vacuum-polarization
+    anchor: def-vacuum-polarization
+  - id: physics.quantum-field-theory.charge-renormalization
+    zh: |
+      电荷重整化
+    en: |
+      charge renormalization
+    brief: |
+      真空把式子里原来写的电荷遮住一部分。把两样并成量到的电荷，以后的式子都用量到的那个写。
+    definedIn: physics.quantum-field-theory.vacuum-polarization
+    anchor: def-charge-renormalization
+  - id: physics.quantum-field-theory.running-coupling
+    zh: |
+      跑动的耦合
+    en: |
+      running coupling
+    brief: |
+      说一种作用有多强的、没有单位的数，随测量它的能量而变，变得多快只由这类数自己决定。报它的值，要说明在哪个能量上量。
+    definedIn: physics.quantum-field-theory.vacuum-polarization
+    anchor: def-running-coupling
+  - id: physics.quantum-field-theory.mixing-matrix
+    zh: |
+      混合矩阵
+    en: |
+      mixing matrix
+    brief: |
+      质量确定的一组粒子和被 W 配成对的一组之间差的酉矩阵，夸克、中微子各有一个。W 把谁变成谁，快慢里乘着对应一格模的平方。
+    definedIn: physics.quantum-field-theory.flavor-mixing
+    anchor: def-mixing-matrix
+  - id: physics.quantum-field-theory.cp-violation
+    zh: |
+      CP 破坏
+    en: |
+      CP violation
+    brief: |
+      把粒子都换成反粒子，再把空间左右、上下、前后都翻过来，规律变了样。1964 年在 K 介子的衰变里头一次看到。
+    definedIn: physics.quantum-field-theory.flavor-mixing
+    anchor: def-cp-violation
   - id: physics.quantum-field-theory.weak-isospin
     zh: |
       弱同位旋
