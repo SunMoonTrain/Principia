@@ -374,3 +374,57 @@ glossary:
       很低的温度下，金属的磁性、电阻等随$\frac1B$等间隔地来回变，间隔由费米面垂直于磁场的极大、极小截面积定。
     definedIn: physics.condensed-matter.fermi-surfaces
     anchor: def-quantum-oscillations
+  - id: physics.condensed-matter.critical-exponent
+    zh: |
+      临界指数
+    en: |
+      critical exponent
+    brief: |
+      $t$是离临界温度差几分之几，$t$趋于 0 时一个量$Q$大致像$t^x$那样变，$x$就是它的临界指数，即$\frac{\ln Q}{\ln t}$的极限。
+    definedIn: physics.condensed-matter.real-space-renormalization
+    anchor: def-critical-exponent
+  - id: physics.condensed-matter.percolation
+    zh: |
+      渗流
+    en: |
+      percolation
+    brief: |
+      格子上每个点各自以机会$p$是通的，相邻的通点算连着。$p$高过阈值，才有一个团伸到无穷远。也叫逾渗。
+    definedIn: physics.condensed-matter.real-space-renormalization
+    anchor: def-percolation
+  - id: physics.condensed-matter.renormalization-group
+    zh: |
+      重整化群
+    en: |
+      renormalization group
+    brief: |
+      把挨着的点并起来或抹掉一部分，改用更长的尺子，看描写系统的那几个数怎样变，再反复地做。
+    definedIn: physics.condensed-matter.real-space-renormalization
+    anchor: def-renormalization-group
+  - id: physics.condensed-matter.rg-fixed-point
+    zh: |
+      不动点
+    en: |
+      fixed point
+    brief: |
+      做一次重整化群变换以后一个也不变的那组数。在它上面，关联长度只能是 0 或者无穷大。
+    definedIn: physics.condensed-matter.real-space-renormalization
+    anchor: def-rg-fixed-point
+  - id: physics.condensed-matter.rg-flow
+    zh: |
+      重整化群的流
+    en: |
+      renormalization group flow
+    brief: |
+      反复做重整化群变换时，描写系统的那组数一步步的挪动。它随着看的尺度变大而走，不随时间走。
+    definedIn: physics.condensed-matter.real-space-renormalization
+    anchor: def-rg-flow
+  - id: physics.condensed-matter.universality
+    zh: |
+      普适性
+    en: |
+      universality
+    brief: |
+      微观上不同的系统，在连续相变附近有同样的一组临界指数。临界温度和式子前面的系数仍各不相同。
+    definedIn: physics.condensed-matter.real-space-renormalization
+    anchor: def-universality
