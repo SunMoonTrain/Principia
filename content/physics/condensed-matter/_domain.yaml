@@ -374,6 +374,233 @@ glossary:
       很低的温度下，金属的磁性、电阻等随$\frac1B$等间隔地来回变，间隔由费米面垂直于磁场的极大、极小截面积定。
     definedIn: physics.condensed-matter.fermi-surfaces
     anchor: def-quantum-oscillations
+  - id: physics.condensed-matter.fermi-level
+    zh: |
+      费米能级
+    en: |
+      Fermi level
+    brief: |
+      平衡态的半导体里电子的化学势，静电的势能算在内。能量正好等于它的状态，占着的机会是一半；它自己不必是哪个状态的能量。
+    definedIn: physics.condensed-matter.pn-junction
+    anchor: def-fermi-level
+  - id: physics.condensed-matter.doping
+    zh: |
+      掺杂
+    en: |
+      doping
+    brief: |
+      往半导体里掺进少量别的原子，来改变能跑的电子和空穴的多少。
+    definedIn: physics.condensed-matter.pn-junction
+    anchor: def-doping
+  - id: physics.condensed-matter.donor
+    zh: |
+      施主
+    en: |
+      donor
+    brief: |
+      半导体里能把一个电子送进上面空着的能带、自己变成正离子的杂质，例如硅里的磷。
+    definedIn: physics.condensed-matter.pn-junction
+    anchor: def-doping
+  - id: physics.condensed-matter.acceptor
+    zh: |
+      受主
+    en: |
+      acceptor
+    brief: |
+      半导体里能从占满的能带收下一个电子、留下一个空穴，自己变成负离子的杂质，例如硅里的硼。
+    definedIn: physics.condensed-matter.pn-junction
+    anchor: def-doping
+  - id: physics.condensed-matter.pn-junction
+    zh: |
+      pn 结
+    en: |
+      p–n junction
+    brief: |
+      同一块半导体里，空穴多的 p 型和电子多的 n 型相接的地方。它单向导电，也能把光和电互换。
+    definedIn: physics.condensed-matter.pn-junction
+    anchor: def-pn-junction
+  - id: physics.condensed-matter.depletion-region
+    zh: |
+      耗尽层
+    en: |
+      depletion region
+    brief: |
+      pn 结交界处两侧的薄层，能跑的电子和空穴几乎都走光了，只剩带电的施主和受主，里面有很强的电场。
+    definedIn: physics.condensed-matter.pn-junction
+    anchor: def-pn-junction
+  - id: physics.condensed-matter.field-effect-transistor
+    zh: |
+      场效应晶体管
+    en: |
+      field-effect transistor
+    abbr: |
+      FET
+    brief: |
+      用绝缘层上面一块金属（栅）的电压，控制半导体表面源、漏两处之间电流的器件。
+    definedIn: physics.condensed-matter.pn-junction
+    anchor: def-field-effect-transistor
+  - id: physics.condensed-matter.inversion-layer
+    zh: |
+      反型层
+    en: |
+      inversion layer
+    brief: |
+      外加电场在 p 型半导体表面聚起的薄薄一层电子，比深处的空穴还密；n 型表面聚起的空穴也算。
+    definedIn: physics.condensed-matter.pn-junction
+    anchor: def-inversion-layer
+  - id: physics.condensed-matter.critical-exponent
+    zh: |
+      临界指数
+    en: |
+      critical exponent
+    brief: |
+      $t$是离临界温度差几分之几，$t$趋于 0 时一个量$Q$大致像$t^x$那样变，$x$就是它的临界指数，即$\frac{\ln Q}{\ln t}$的极限。
+    definedIn: physics.condensed-matter.real-space-renormalization
+    anchor: def-critical-exponent
+  - id: physics.condensed-matter.percolation
+    zh: |
+      渗流
+    en: |
+      percolation
+    brief: |
+      格子上每个点各自以机会$p$是通的，相邻的通点算连着。$p$高过阈值，才有一个团伸到无穷远。也叫逾渗。
+    definedIn: physics.condensed-matter.real-space-renormalization
+    anchor: def-percolation
+  - id: physics.condensed-matter.renormalization-group
+    zh: |
+      重整化群
+    en: |
+      renormalization group
+    brief: |
+      把挨着的点并起来或抹掉一部分，改用更长的尺子，看描写系统的那几个数怎样变，再反复地做。
+    definedIn: physics.condensed-matter.real-space-renormalization
+    anchor: def-renormalization-group
+  - id: physics.condensed-matter.rg-fixed-point
+    zh: |
+      不动点
+    en: |
+      fixed point
+    brief: |
+      做一次重整化群变换以后一个也不变的那组数。在它上面，关联长度只能是 0 或者无穷大。
+    definedIn: physics.condensed-matter.real-space-renormalization
+    anchor: def-rg-fixed-point
+  - id: physics.condensed-matter.rg-flow
+    zh: |
+      重整化群的流
+    en: |
+      renormalization group flow
+    brief: |
+      反复做重整化群变换时，描写系统的那组数一步步的挪动。它随着看的尺度变大而走，不随时间走。
+    definedIn: physics.condensed-matter.real-space-renormalization
+    anchor: def-rg-flow
+  - id: physics.condensed-matter.universality
+    zh: |
+      普适性
+    en: |
+      universality
+    brief: |
+      微观上不同的系统，在连续相变附近有同样的一组临界指数。临界温度和式子前面的系数仍各不相同。
+    definedIn: physics.condensed-matter.real-space-renormalization
+    anchor: def-universality
+  - id: physics.condensed-matter.adiabatic-approximation
+    zh: |
+      绝热近似
+    en: |
+      adiabatic approximation
+    brief: |
+      哈密顿算符变得很慢、这一级不和别的级相碰时，把状态当作一直留在自己那一级里，只多出相位。和不传热的「绝热」是两回事。
+    definedIn: physics.condensed-matter.berry-phase
+    anchor: def-adiabatic-approximation
+  - id: physics.condensed-matter.berry-phase
+    zh: |
+      贝里相位
+    en: |
+      Berry phase
+    brief: |
+      哈密顿算符慢慢绕参数的一圈，不和别的级相碰的一级除了按能量和时间算的相位，还多带回的一份，只看路线，相差$2\pi$的整数倍不计。
+    definedIn: physics.condensed-matter.berry-phase
+    anchor: def-berry-phase
+  - id: physics.condensed-matter.berry-curvature
+    zh: |
+      贝里曲率
+    en: |
+      Berry curvature
+    brief: |
+      $\nabla\times(i\braket{u}{\nabla u})$，对参数求导，$\ket u$是不和别的级相碰的一级。绕极小的一圈，贝里相位等于它穿过这一圈的通量。
+    definedIn: physics.condensed-matter.berry-phase
+    anchor: def-berry-curvature
+  - id: physics.condensed-matter.chern-number
+    zh: |
+      陈数
+    en: |
+      Chern number
+    brief: |
+      某一级的贝里曲率在参数的闭曲面上的总和除以$2\pi$，这一级在面上处处不和别的级相碰。它总是整数，正负随法向。
+    definedIn: physics.condensed-matter.berry-phase
+    anchor: def-chern-number
+  - id: physics.condensed-matter.superfluidity
+    zh: |
+      超流
+    en: |
+      superfluidity
+    brief: |
+      流体里有一份，流得不太快时，穿过细缝、绕过障碍都没有阻力。液氦-4 冷到约$2.17\,\mathrm K$以下就这样。
+    definedIn: physics.condensed-matter.superfluidity
+    anchor: def-superfluidity
+  - id: physics.condensed-matter.two-fluid-model
+    zh: |
+      二流体模型
+    en: |
+      two-fluid model
+    brief: |
+      把流得不太快的超流液体看成混在一起的两份：超流部分没有黏性、不带熵，普通部分有黏性、带全部的熵。两份不是两堆原子。
+    definedIn: physics.condensed-matter.superfluidity
+    anchor: def-two-fluid-model
+  - id: physics.condensed-matter.landau-critical-velocity
+    zh: |
+      朗道临界速度
+    en: |
+      Landau critical velocity
+    brief: |
+      绝对零度的均匀液体里，元激发的能量和动量之比$\frac{\varepsilon(p)}p$的最小值（或下确界）。物体比它慢，就放不出这些元激发。
+    definedIn: physics.condensed-matter.superfluidity
+    anchor: thm-landau-criterion
+  - id: physics.condensed-matter.roton
+    zh: |
+      旋子
+    en: |
+      roton
+    brief: |
+      液氦-4 的激发谱上能量极小处附近的元激发，波长约$3.3\,\text{Å}$，不加压时能量折合约$8.6\,\mathrm K$。
+    definedIn: physics.condensed-matter.superfluidity
+    anchor: def-roton
+  - id: physics.condensed-matter.hubbard-model
+    zh: |
+      哈伯德模型
+    en: |
+      Hubbard model
+    brief: |
+      每格只留一个状态，电子只往隔壁跳，挤在同一格才互相排斥。只有两个量：跳动的能量$t$，挤一下多付的$U$。
+    definedIn: physics.condensed-matter.mott-insulators
+    anchor: def-hubbard-model
+  - id: physics.condensed-matter.mott-insulator
+    zh: |
+      莫特绝缘体
+    en: |
+      Mott insulator
+    brief: |
+      每格的粒子数是整数，不计排斥时该能流动，却因为挤进同一格太贵，粒子各守一格、冷的时候不流动的物质。
+    definedIn: physics.condensed-matter.mott-insulators
+    anchor: def-mott-insulator
+  - id: physics.condensed-matter.superexchange
+    zh: |
+      超交换
+    en: |
+      superexchange
+    brief: |
+      守在各自格子上的粒子，借道能量较高的、挤在一起的状态来回跳，由此产生的相邻自旋之间的等效作用。
+    definedIn: physics.condensed-matter.mott-insulators
+    anchor: def-superexchange
   - id: physics.condensed-matter.cooper-pair
     zh: |
       库珀对

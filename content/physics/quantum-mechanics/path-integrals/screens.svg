@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" width="640" height="250" font-size="14" fill="currentColor">
+  <!-- 三幅。左：一层板两条缝，两条路。中：两层板，每层五条缝，画出 25 条折线里的三条。右：没有板，时刻等分成六步，画三条折线。 -->
+  <g fill="none" stroke="currentColor" stroke-width="2.4">
+    <path d="M110 30L110 73M110 87L110 133M110 147L110 190"/>
+    <path d="M293 30L293 44M293 56L293 74M293 86L293 104M293 116L293 134M293 146L293 164M293 176L293 190"/>
+    <path d="M347 30L347 44M347 56L347 74M347 86L347 104M347 116L347 134M347 146L347 164M347 176L347 190"/>
+  </g>
+  <g fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.6">
+    <path d="M30 110L110 80L190 110M30 110L110 140L190 110"/>
+    <path d="M240 110L293 80L347 110L400 110M240 110L293 170L347 50L400 110M240 110L293 140L347 170L400 110"/>
+    <path d="M450 110L476 92L502 104L528 88L554 112L580 98L606 110"/>
+    <path d="M450 110L476 138L502 122L528 166L554 140L580 158L606 110"/>
+    <path d="M450 110L476 60L502 82L528 40L554 74L580 62L606 110"/>
+  </g>
+  <g>
+    <circle cx="30" cy="110" r="4"/><circle cx="190" cy="110" r="4"/>
+    <circle cx="240" cy="110" r="4"/><circle cx="400" cy="110" r="4"/>
+    <circle cx="450" cy="110" r="4"/><circle cx="606" cy="110" r="4"/>
+  </g>
+  <text x="110" y="222" text-anchor="middle">一层板，两条缝</text>
+  <text x="320" y="222" text-anchor="middle">两层板，各五条缝</text>
+  <text x="528" y="222" text-anchor="middle">处处是缝，没有板</text>
+</svg>
