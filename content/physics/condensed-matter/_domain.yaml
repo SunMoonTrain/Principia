@@ -843,6 +843,6 @@ glossary:
     en: |
       anyon
     brief: |
-      平面上的一种粒子。两个一样的隔得远远地对调一次，扣掉走路本来就有的相位，状态乘的数既不是 1 也不是$-1$。
+      平面上的一种粒子。两个一样的隔得远远地对调一次，扣掉走路本来就有的相位，状态既不是乘上 1，也不是乘上$-1$。
     definedIn: physics.condensed-matter.fractional-quantum-hall
     anchor: def-anyon

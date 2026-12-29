@@ -2,6 +2,7 @@
 // 第 2 题不靠代数恒等式：五个式子当成函数，用差商查有没有 x−iy，用真的对调查变号，把两个点一步步推近量概率的幂次。
 // 第 3 题让颗粒随机地漏过去，数固定时间里过去几颗，由起伏读出噪声，再和题面给的 S=2qI 对。
 // 第 4 题不先认定「差三分之一圈」：由两个读数各倒推两个可能的相位，看哪一种和 2π/3 的整数倍合得上。
+// 倒推 m 时用两种办法：读数换成角再看差；另把相位从 0 到 360 度扫一遍，看三个读数最近能凑到多近。
 // 单独运行：npx tsx tools/verify/physics.condensed-matter.fractional-quantum-hall.ts
 
 import { fileURLToPath } from 'node:url';
@@ -94,14 +95,14 @@ function measuredNoise(q: number, current: number): number {
 export const verification: Verification = {
   lesson: 'physics.condensed-matter.fractional-quantum-hall',
   notes: {
-    p1: '座位个数正比于磁场，电子个数不变，所以填充正比于磁场的倒数，全由纸上的 7 厘米、21 厘米、每特 1.5 厘米算出：33 个、10.5 厘米（左边）、23.3 特。',
+    p1: '座位个数正比于磁场，填充正比于磁场的倒数，只用纸上的 7 厘米、21 厘米：10.5 厘米（左边）、35 厘米。电荷三分之一的一种，另用真数（每平方米 1.23e15 个）数座位，21 厘米处正好 1 级，三种的电导加起来 1/3；经典的 ne/B 也给 1/3。',
     p2: '差商、真的对调、把两点推近量幂次（也试了三点之和正好是 0 的位置）。A 只有平方，D 含有 x−iy，E 对调不变号；B、C 三条都守。',
-    p3: '题面的 S 除以 2I。另让颗粒随机漏过去，由个数的方差读噪声，和 S=2qI 差不到 1%。第三次漏过去的只能是整个电子。0.33、0.20、3.2。',
-    p4: '0.94、−0.77 各倒推两个相位，只有相差约 120° 的一种合得上（另一种差 160°）。每多一个准空穴加 2π/3，一共 3 个数，没见过的是 0.983。五分之一时 5 个。',
+    p3: '照 2/5 的说法是 1.28e-29，读数除以 2I 是 0.200 e，掐断后是整个电子 3.2e-29。另让颗粒随机漏过去，由个数的方差读噪声，三种都和 S=2qI 差不到 1%。1.3、0.20、3.2。',
+    p4: '0.94、−0.77 各倒推两个相位，只有相差约 120° 的一种合得上（另一种差 160°）。每多一个准空穴加 2π/3，一共 3 个数，没见过的是 0.983。倒推：3、5、7 里只有 5 合得上，差不到 0.0002，另两个至少差 0.008，远大于读数的末位 0.0005。不限 3、5、7 的话 15 也合得上，所以题面写明范围。',
   },
   compute() {
     // ---------- p1 ----------
-    const [perTesla, full, bend] = [1.5, 7, 21];
+    const [full, bend] = [7, 21];
     const filling = (cm: number): number => full / cm;
     const place = (nu: number): number => {
       let [lo, hi] = [0.1, 1000];
@@ -112,8 +113,14 @@ export const verification: Verification = {
       }
       return (lo + hi) / 2;
     };
-    const p1 = [100 * filling(bend), place(2 / 3), place(1 / 5) / perTesla];
-    check(p1[1]! < bend && accepts(33, p1[0]!, 0.5) && accepts(10.5, p1[1]!, 0.05) && accepts(23.3, p1[2]!, 0.05), `p1：照题面的位数填，${p1.join('、')}`);
+    // 三种各带 e/3：取一个真的密度，按每份 h/q 一个座位去数，不用厘米的比
+    const [charge, planck, density] = [1.602177e-19, 6.62607e-34, 1.23e15];
+    const field = ((density * planck) / charge) * (bend / full);
+    const levels = density / (((charge / 3) * field) / planck);
+    const hall = 3 * levels * ((charge / 3) ** 2 / planck) / (charge ** 2 / planck);
+    agree((density * charge) / field / (charge ** 2 / planck), hall, 'p1：经典的 ne/B 和三种加起来', 1e-9);
+    const p1 = [place(2 / 3), place(1 / 5), levels, hall];
+    check(p1[0]! < bend && accepts(10.5, p1[0]!, 0, 1.5e-2) && accepts(35, p1[1]!, 0, 1.5e-2) && accepts(1, p1[2]!, 0, 1.5e-2) && accepts(0.33, p1[3]!, 0, 1.5e-2), `p1：${p1.join('、')}`);
 
     // ---------- p2 ----------
     const table = candidates.map(rules);
@@ -123,11 +130,12 @@ export const verification: Verification = {
 
     // ---------- p3 ----------
     const [e, current] = [1.602e-19, 100e-12];
-    const drops = [1.07e-29, 6.4e-30].map((s) => s / (2 * current) / e);
-    for (const q of [e / 3, e / 5, e]) agree(measuredNoise(q, current), 2 * q * current, 'p3：随机漏过去的噪声', 1e-2);
+    const doubted = (2 * 0.4 * e * current) / 1e-29;
+    const lump = 6.4e-30 / (2 * current) / e;
+    for (const q of [0.4 * e, lump * e, e]) agree(measuredNoise(q, current), 2 * q * current, 'p3：随机漏过去的噪声', 1e-2);
     const whole = (2 * e * current) / 1e-29;
-    check(accepts(0.33, drops[0]!, 0.005) && accepts(0.2, drops[1]!, 0.005) && accepts(3.2, whole, 0.05), `p3：${drops.join('、')}、${whole}`);
-    check(!accepts(0.2, 0.4, 0.005) && !accepts(3.2, 1.07, 0.05), 'p3：猜 2/5、猜照旧是三分之一，都判错');
+    check(accepts(1.3, doubted, 0, 2e-2) && accepts(0.2, lump, 0, 2e-2) && accepts(3.2, whole, 0, 2e-2), `p3：${doubted}、${lump}、${whole}`);
+    check(!accepts(lump, 0.4, 0, 2e-2) && !accepts(whole, 1.07, 0, 2e-2), 'p3：猜 2/5、猜照旧是三分之一，都判错');
 
     // ---------- p4 ----------
     const [top, bottom] = [1.1, 0.9];
@@ -153,13 +161,35 @@ export const verification: Verification = {
     const unseen = fitting.flatMap(([a, b]) => [a, b]).map((start) => Math.max(...values(start, 3).filter((g) => Math.abs(g - 1.094) > 0.002 && Math.abs(g - 0.923) > 0.002)));
     check(unseen.every((g) => Math.abs(g - 0.983) < 0.0005), `p4：从哪个读数起算都是 0.983，${unseen.join('、')}`);
     const missing = 3 * middle - 1.094 - 0.923; // 三个余弦加起来是 0
-    const states = [3, 5].map((m) => values(fitting[0]![0], m).length);
+    const states = values(fitting[0]![0], 3).length;
+
+    // 倒推 m。办法一：读数换成角，从头一个角起，看另两个是不是差 360/m 度的整数倍
+    const night = [1.095, 0.941, 1.0];
+    const gap = (m: number): number => {
+      const step = turn / m;
+      const off = (d: number): number => Math.abs(d / step - Math.round(d / step)) * (360 / m);
+      const start = angles(night[0]!)[0]!;
+      return Math.max(...night.slice(1).map((g) => Math.min(...angles(g).map((a) => off(a - start)))));
+    };
+    // 办法二：相位扫一圈，看最差的一个读数离得最近能有多近
+    const closest = (m: number): number => {
+      let best = Infinity;
+      for (let k = 0; k < 36000; k++) {
+        const levelsOf = Array.from({ length: m }, (_, j) => middle + swing * Math.cos((turn * k) / 36000 + (turn * j) / m));
+        best = Math.min(best, Math.max(...night.map((g) => Math.min(...levelsOf.map((x) => Math.abs(x - g))))));
+      }
+      return best;
+    };
+    const byAngle = [3, 5, 7].filter((m) => gap(m) < 1);
+    const byScan = [3, 5, 7].filter((m) => closest(m) < 0.0006);
+    check(byAngle.length === 1 && byScan.length === 1 && byAngle[0] === byScan[0], `p4：m 倒推出 ${byAngle.join('、')}；${byScan.join('、')}`);
+    check([3, 7].every((m) => closest(m) > 0.005 && gap(m) > 5), 'p4：3 和 7 差得远，读数的末位救不回来');
 
     return {
       p1: { type: 'tuple', value: p1 },
       p2: { type: 'choice', value: chosen(keeps) },
-      p3: { type: 'tuple', value: [...drops, whole] },
-      p4: { type: 'tuple', value: [states[0]!, missing, states[1]!] },
+      p3: { type: 'tuple', value: [doubted, lump, whole] },
+      p4: { type: 'tuple', value: [states, missing, byScan[0]!] },
     };
   },
 };
