@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-size="14" fill="currentColor">
+  <!-- 每级 E 是 40 像素，零点 y=180。左幅 b：180、140、100、60；c：180、220、260、300。右幅：180、140。 -->
+  <path d="M20 180L620 180" stroke="currentColor" stroke-width="1" stroke-dasharray="4 5" fill="none"/>
+  <text x="160" y="22" text-anchor="middle">对易关系</text>
+  <text x="490" y="22" text-anchor="middle">反对易关系，从真空算起</text>
+  <path d="M325 36L325 340" stroke="currentColor" stroke-opacity="0.35" stroke-width="1" fill="none"/>
+
+  <g stroke="currentColor" stroke-width="2.4" fill="none">
+    <path d="M60 180L120 180M60 140L120 140M60 100L120 100M60 60L120 60"/>
+  </g>
+  <path d="M90 54L90 36M85 42L90 34L95 42" stroke="currentColor" stroke-width="1.6" fill="none"/>
+  <text x="90" y="200" text-anchor="middle" font-style="italic">b</text>
+  <text x="50" y="65" text-anchor="end">3E</text>
+  <text x="50" y="105" text-anchor="end">2E</text>
+  <text x="50" y="145" text-anchor="end">E</text>
+  <text x="50" y="175" text-anchor="end">0</text>
+
+  <g stroke="var(--accent, #2563eb)" stroke-width="2.4" fill="none">
+    <path d="M190 180L250 180M190 220L250 220M190 260L250 260M190 300L250 300"/>
+    <path d="M220 306L220 324M215 318L220 326L225 318" stroke-width="1.6"/>
+  </g>
+  <text x="220" y="168" text-anchor="middle" font-style="italic">c</text>
+  <text x="260" y="225">−E</text>
+  <text x="260" y="265">−2E</text>
+  <text x="260" y="305">−3E</text>
+  <text x="220" y="346" text-anchor="middle">没有底</text>
+
+  <g stroke="currentColor" stroke-width="2.4" fill="none">
+    <path d="M400 180L460 180M400 140L460 140"/>
+  </g>
+  <text x="430" y="200" text-anchor="middle">0 份</text>
+  <text x="430" y="130" text-anchor="middle">1 份</text>
+  <text x="430" y="232" text-anchor="middle" font-style="italic">b</text>
+  <g stroke="var(--accent, #2563eb)" stroke-width="2.4" fill="none">
+    <path d="M530 180L590 180M530 140L590 140"/>
+  </g>
+  <text x="560" y="200" text-anchor="middle">0 份</text>
+  <text x="560" y="130" text-anchor="middle">1 份</text>
+  <text x="560" y="232" text-anchor="middle" font-style="italic">d</text>
+  <text x="390" y="145" text-anchor="end">E</text>
+  <text x="390" y="175" text-anchor="end">0</text>
+</svg>
