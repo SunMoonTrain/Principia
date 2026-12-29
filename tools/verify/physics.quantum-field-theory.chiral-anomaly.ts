@@ -1,8 +1,8 @@
 // 独立验算 physics.quantum-field-theory.chiral-anomaly 的 p1–p4（简单题、中等题）。
-// 第 1 题不用「宽度正比于 S²」：由拉格朗日量里的 c·π·E·B 逐个偏振求两光子的振幅，相加得宽度；u 的电荷用扫描加对分找，不解方程。
-// 第 2 题真的排座位：每种粒子占满一段整数，电场推一段时间，逐个数水面以上多了几个、水面以下空了几个。
-// 第 3 题（1）对分净电荷，让静电力等于引力；（3）把 δ 当成具体的小数，从三笔账反解每种粒子的荷，再把质子、中子、电子一个个加起来。
-// 第 4 题不套「三笔账」：每个外尔分量单列一行，把 Y、T₃、两个对易的颜色荷任取三个相乘、逐行相加（左手加、右手减），20 种组合全要是 0。
+// 第 1 题不用「宽度正比于 S²」：由拉格朗日量里的 c·π·E·B 逐个偏振求两光子的振幅，相加得宽度；质子中子、没有颜色的夸克都和它比；u 的电荷用扫描加对分找，不解方程，两个根从大到小。
+// 第 2 题真的排座位：每种粒子占满一段整数，电场推一段时间，逐个数水面以上多了几个、水面以下空了几个。第四种粒子的电荷在 0 到 30 里逐个试。电场换成朝左再数一遍，净数要变号。
+// 第 3 题（1）对分出「斥力正好等于引力」的净电荷，2e-18 和它之比的平方就是倍数，另把两个力各自算出来再除一遍；（3）把 δ 当成具体的小数，从三笔账反解每种粒子的荷，再把质子、中子、电子一个个加起来。
+// 第 4 题每个外尔分量单列一行，把 Y、T₃、两个对易的颜色荷任取三个相乘、逐行相加（左手加、右手减）；b 那一对的 Y 用对分找，再由 20 种组合全是 0 来验。
 // 单独运行：npx tsx tools/verify/physics.quantum-field-theory.chiral-anomaly.ts
 
 import { fileURLToPath } from 'node:url';
@@ -107,10 +107,10 @@ const one = (): Weyl[] => [...leptons(), ...quarks()];
 export const verification: Verification = {
   lesson: 'physics.quantum-field-theory.chiral-anomaly',
   notes: {
-    p1: '1/9、1、0。u 的另一种取法就是 0（d 是 −1）。(1) 填 1/3（忘了平方）、(2) 填 1 和 −1 都判错。',
-    p2: '5、2。先猜 7（3+4）时总电荷漏 9+16−49 = −24，判错；个数填 0 判错。',
-    p3: '0.900、2、0、−22。填 0.9 也判对；第（2）问只除以 18 得 4.4，除以 22 得 3.6，都判错；第四个数填 22、−40、0 都判错。',
-    p4: 'A、C、E。B 在 YT₃²、Y³ 上漏，D 在 YT₃²、Y³ 上漏；D 的颜色一笔反号以后照旧是平的。',
+    p1: '1、1/9、1、0。（1）第二个数填 1/3（忘了平方）判错；（2）两个数颠倒、填 0 和 −1（d 的电荷）都判错。',
+    p2: '5、2、0。先猜 7（3+4）时总电荷漏 9+16−49 = −24，判错；个数填 0、填 −2（电场朝左才是）都判错；第四种的电荷只有 0 合得上。',
+    p3: '4.93、2、0、−22。拿取整的 0.900 去除得 4.94，也判对；忘了平方得 2.22 判错。第（2）问只除以 18 得 4.4，除以 22 得 3.6，都判错；第四个数填 22、−40、0 都判错。',
+    p4: '0、1/6、2/3、−3。单身的 b 对 20 种组合一份也不添；配成对以后 20 种组合全平。（3）那时 YT₃²、Y³ 都不平。',
   },
   compute() {
     // p1
@@ -126,7 +126,8 @@ export const verification: Verification = {
     }
     check(roots.length === 2, 'p1：恰好两种取法');
     roots.sort((a, b) => b - a);
-    const zero = Math.abs(roots[1]!) < 1e-9 ? 0 : roots[1]!;
+    const [high, low] = roots.map((r) => (Math.abs(r) < 1e-9 ? 0 : r)) as [number, number];
+    const nucleon = pionWidth(1, 1, 0);
 
     // p2
     const balance = (x: number): number => 3 * above(1, 3) + 4 * above(1, 4) + x * above(-1, x);
@@ -134,11 +135,17 @@ export const verification: Verification = {
     check(fits.length === 1, 'p2：只有一个正整数合得上');
     const x = fits[0]!;
     const more = above(1, 3) + above(1, 4) + above(-1, x);
+    check(above(1, -3) + above(1, -4) + above(-1, -x) === -more, 'p2：电场朝左，净数变号');
+    const fourth = Array.from({ length: 31 }, (_, i) => i).filter((y) => balance(x) + y * above(-1, y) === 0);
+    check(fourth.length === 1, 'p2：第四种只有一种电荷合得上');
 
     // p3
     const e = 1.602e-19;
     const m = 1.674e-27;
     const push = bisect((d) => 8.988e9 * (d * 1e-18 * e) ** 2 - 6.674e-11 * m * m, 0, 100);
+    const q = 2e-18 * e;
+    const ratio = (8.988e9 * q * q) / (6.674e-11 * m * m);
+    agree((2 / push) ** 2, ratio, 'p3：两种算法的倍数', 1e-9);
     const each = bisect((d) => 18 * d + 22 * d - 80, 0, 100); // 以 10⁻²¹e 为单位
     // （3）中微子带 δ：Y_l = −½ + δ，Y_q 由第一笔账对分，右手的由质量条件跟着走
     const atoms = (delta: number): [number, number] => {
@@ -164,21 +171,30 @@ export const verification: Verification = {
 
     // p4
     check(leaks(one()).length === 0, 'p4：一代粒子自己平');
-    const electronFamily = leptons();
-    const lists = [
-      one().map((f) => ({ ...f, hand: -f.hand as 1 | -1 })),
-      [...one(), ...leptons(), ...field(1, -1 / 3, false, true), ...field(-1, -1 / 3, false, true)],
-      [...one(), ...field(1, -0.5, true, false), ...field(-1, -0.5, true, false)],
-      [...leptons(), ...quarks(-1)],
-      [...electronFamily, ...leptons(-1)],
-    ];
-    const flat = lists.flatMap((l, i) => (leaks(l).length === 0 ? [i + 1] : []));
+    const tau = leptons();
+    const loneB = [...field(1, -1 / 3, false, true), ...field(-1, -1 / 3, false, true)];
+    const cube = (l: Weyl[]): number => l.reduce((t, f) => t + f.hand * f.y ** 3, 0);
+    const pairSum = (l: Weyl[]): number => l.reduce((t, f) => t + f.hand * f.y * f.t3 * f.t3, 0) * 2;
+    check(leaks(loneB).length === 0, 'p4：单身的 b 什么也不添');
+    check(leaks([...tau, ...loneB]).length > 0, 'p4：τ 那一家的账没有还');
+    agree(pairSum([...tau, ...loneB]), -0.5, 'p4：第（1）笔差 −1/2');
+    agree(cube([...tau, ...loneB]), 0.75, 'p4：第（3）笔差 3/4');
+    // （2）b 的左手进了一对，Y 由第（1）笔对分；b 的 T₃ = −1/3 − Y 必须是 ±1/2，伙伴的电荷是 Y − T₃
+    const yb = bisect((y) => pairSum([...tau, ...field(1, y, true, true)]), -2, 2);
+    const t3b = -1 / 3 - yb;
+    agree(Math.abs(t3b), 0.5, 'p4：b 的弱同位旋是 ±1/2');
+    const partner = yb - t3b;
+    const whole = [...tau, ...field(1, yb, true, true), ...field(-1, -1 / 3, false, true), ...field(-1, partner, false, true)];
+    check(whole.length === 15 && leaks(whole).length === 0, 'p4：补齐以后全都平');
+    // （3）b 排在上面
+    const upside = [...tau, ...field(1, -1 / 3 - 0.5, true, true)];
+    const worse = pairSum(upside);
 
     return {
-      p1: { type: 'tuple', value: [bare / real, roots[0]!, zero] },
-      p2: { type: 'tuple', value: [x, more] },
-      p3: { type: 'tuple', value: [push, each, hydrogen, argon] },
-      p4: { type: 'choice', value: flat },
+      p1: { type: 'tuple', value: [nucleon / real, bare / real, high, low] },
+      p2: { type: 'tuple', value: [x, more, fourth[0]!] },
+      p3: { type: 'tuple', value: [ratio, each, hydrogen, argon] },
+      p4: { type: 'tuple', value: [cube(loneB), yb, partner, worse] },
     };
   },
 };
