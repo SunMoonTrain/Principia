@@ -628,3 +628,48 @@ glossary:
       BCS 理论里，从超导体最低的状态添出一个落单的电子，从费米能量算起，至少要的能量$\Delta$。拆开一对至少要$2\Delta$，有的书把后者叫能隙。
     definedIn: physics.condensed-matter.bcs-theory
     anchor: def-superconducting-gap
+  - id: physics.condensed-matter.heisenberg-model
+    zh: |
+      海森伯模型
+    en: |
+      Heisenberg model
+    brief: |
+      各守一格的自旋，只有相邻的互相作用，每对的能量是$\frac J{\hbar^2}\hat{\vb S}_i\cdot\hat{\vb S}_j$。本站取$J<0$是拉齐，$J>0$是相反。
+    definedIn: physics.condensed-matter.spin-waves
+    anchor: def-heisenberg-model
+  - id: physics.condensed-matter.spin-wave
+    zh: |
+      自旋波
+    en: |
+      spin wave
+    brief: |
+      自旋排好了次序的晶体里，各格的自旋稍稍偏离原来的朝向，偏离的步调逐格错开固定的相位，这样传开的波。
+    definedIn: physics.condensed-matter.spin-waves
+    anchor: def-spin-wave
+  - id: physics.condensed-matter.magnon
+    zh: |
+      磁振子
+    en: |
+      magnon
+    brief: |
+      自旋波的一份能量，大小是$\hbar\omega$，$\omega$是它的角频率。铁磁体里每添一个，沿排齐方向的总自旋少$\hbar$。个数随温度变。
+    definedIn: physics.condensed-matter.spin-waves
+    anchor: def-spin-wave
+  - id: physics.condensed-matter.antiferromagnetism
+    zh: |
+      反铁磁性
+    en: |
+      antiferromagnetism
+    brief: |
+      没有外磁场时，自旋自己排成整齐重复的花样，各种朝向互相抵消，整块的磁矩是 0。最简单的花样是相邻的一正一反。
+    definedIn: physics.condensed-matter.spin-waves
+    anchor: def-antiferromagnetism
+  - id: physics.condensed-matter.neel-temperature
+    zh: |
+      尼尔温度
+    en: |
+      Néel temperature
+    brief: |
+      反铁磁性的花样在加热时散掉的温度。氧化锰约是$118\,\mathrm K$。
+    definedIn: physics.condensed-matter.spin-waves
+    anchor: def-antiferromagnetism
