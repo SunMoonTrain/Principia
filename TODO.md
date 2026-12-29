@@ -48,7 +48,7 @@
 - 用户 2026-12-25 定的：「物理学可以加一加量子场论和凝聚态物理相关的内容」。
 - 决定稿 `docs/decisions/batch-36-quantum-field-theory.md`、`batch-37-condensed-matter.md`。用户 2026-12-25 答「照推荐全建」：量子场论 21 节，接在量子力学后面 2 节（`second-quantization`、`path-integrals`），凝聚态 24 节（含 `spin-glasses`），大纲当天落盘。从 `scalar-field-quantization` 起用自然单位。「黑洞会不会发光」这一批不加。
 - 凝聚态写完 19 节（前 8 节 2026-12-25，后 11 节 2026-12-29、30）：`crystal-diffraction`、`landau-theory`、`meissner-effect`、`phonons`、`tight-binding`、`spin-glasses`、`electrical-resistivity`、`fermi-surfaces`、`pn-junction`、`real-space-renormalization`、`berry-phase`、`superfluidity`、`mott-insulators`、`bcs-theory`、`anderson-localization`、`quantized-vortices`、`spin-waves`、`josephson-effect`、`integer-quantum-hall`。量子场论写完 10 节（算上接在量子力学后面的 `second-quantization`）：`second-quantization`、`klein-paradox`、`scalar-field-quantization`、`photon-field`、`casimir-effect`、`propagators`、`lamb-shift`、`dirac-equation`、`dirac-field`、`decay-rates`。2026-12-29 用户说「继续写」，`path-integrals`（量子力学）当天写完。在写：`feynman-diagrams`、`ginzburg-landau`、`non-abelian-gauge-fields`、`unconventional-superconductors`、`chern-insulators`、`fractional-quantum-hall`。
-- 用户 2026-12-29 问「流体动力学的内容有吗」，又说「还有连续介质力学 天体物理和宇宙学」。三份决定稿在起草：批次 38 连续介质力学（含流体）、39 天体物理、40 宇宙学（接广义相对论里已写的几节）。给用户过目、点头以前不建小节。
+- 用户 2026-12-29 问「流体动力学的内容有吗」，又说「还有连续介质力学 天体物理和宇宙学」。三份决定稿 2026-12-30 定稿，等用户定（撤不回的是小节 id）：批次 38 连续介质力学（含流体）27 节 54.2 小时、39 天体物理 24 节 48.0 小时、40 宇宙学 14 节 28.4 小时，合起来 65 节约 131 小时，各份的第 6 节写着要定什么。点头以前不建小节。推荐的写稿次序：先写完凝聚态、量子场论，再写连续介质，天体物理错开一两波跟上，宇宙学最后。
 
 ### 批次 33、34：抽象代数 23 节、群表示论 21 节（写完了）
 
