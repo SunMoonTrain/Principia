@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 250" width="660" height="250" font-size="14" fill="currentColor">
+  <!-- 四只摆，杆长都是 70。轴在 (90,100)、(250,100)、(410,100)、(570,100)。
+       力矩使摆逆时针偏（往右）。偏角 0、30°、90°。
+       30°：摆锤在 (250+35, 100+60.6)=(285,160.6)。90°：(480,100)。第四幅画整圈的轨迹，摆锤画在 135°：(570+49.5, 100-49.5)。 -->
+  <defs><marker id="jp-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0.8L7.4 4L0 7.2Z" fill="var(--accent, #2563eb)"/></marker></defs>
+  <path d="M250 100V175M410 100V175" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" stroke-opacity="0.6"/>
+  <path d="M90 100V170" fill="none" stroke="currentColor" stroke-width="2.4"/>
+  <path d="M250 100L285 160.6" fill="none" stroke="currentColor" stroke-width="2.4"/>
+  <path d="M410 100H480" fill="none" stroke="currentColor" stroke-width="2.4"/>
+  <path d="M570 100L619.5 50.5" fill="none" stroke="currentColor" stroke-width="2.4"/>
+  <circle cx="90" cy="170" r="9"/>
+  <circle cx="285" cy="160.6" r="9"/>
+  <circle cx="480" cy="100" r="9"/>
+  <circle cx="619.5" cy="50.5" r="9"/>
+  <circle cx="90" cy="100" r="3.5"/>
+  <circle cx="250" cy="100" r="3.5"/>
+  <circle cx="410" cy="100" r="3.5"/>
+  <circle cx="570" cy="100" r="3.5"/>
+  <!-- 偏角的弧：半径 40，从竖直向下到杆 -->
+  <path d="M250 140A40 40 0 0 0 270 134.6" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <text x="262" y="158" text-anchor="middle" font-size="12">30°</text>
+  <path d="M410 122A22 22 0 0 0 432 100" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <text x="444" y="138" text-anchor="middle">90°</text>
+  <!-- 力矩的箭头：绕轴逆时针，短的一半长、长的整段 -->
+  <!-- 半径 26。第二幅转过 70°，第三幅 140°，第四幅 170° -->
+  <path d="M275.600 95.500A26 26 0 0 0 254.500 74.400" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2" marker-end="url(#jp-a)"/>
+  <path d="M434.400 91.100A26 26 0 0 0 385.600 91.100" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2" marker-end="url(#jp-a)"/>
+  <path d="M595.900 97.700A26 26 0 0 0 544.900 106.700" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2" marker-end="url(#jp-a)"/>
+  <!-- 整圈的轨迹，逆时针：由摆锤 135° 处往上往左走，再绕回来 -->
+  <path d="M607 40.7A70 70 0 1 0 636.6 78.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 4"/>
+  <text x="90" y="22" text-anchor="middle">没有电流</text>
+  <text x="250" y="22" text-anchor="middle">临界电流的一半</text>
+  <text x="410" y="22" text-anchor="middle">正好是临界电流</text>
+  <text x="570" y="22" text-anchor="middle">再大一点</text>
+  <text x="90" y="212" text-anchor="middle">垂着</text>
+  <text x="250" y="212" text-anchor="middle">歪着停住</text>
+  <text x="410" y="212" text-anchor="middle">停在水平</text>
+  <text x="570" y="212" text-anchor="middle">一圈一圈转</text>
+  <text x="90" y="236" text-anchor="middle">电压是 0</text>
+  <text x="250" y="236" text-anchor="middle">电压是 0</text>
+  <text x="410" y="236" text-anchor="middle">电压是 0</text>
+  <text x="570" y="236" text-anchor="middle">有电压</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 290" width="620" height="290" font-size="14" fill="currentColor">
+  <!-- 格子的横坐标 x = 70 + 60i，i = 0…8。上排箭头 y 从 104 到 64；下排箭头从 (x, 240) 指向 (x + 13cos φ, 196 + 4.5sin φ)，φ = 45°·i -->
+  <text x="20" y="26">翻一个自旋</text>
+  <g fill="none" stroke-width="2.2" style="stroke: currentColor">
+    <path d="M70 104V64M65 73L70 64L75 73" />
+    <path d="M130 104V64M125 73L130 64L135 73" />
+    <path d="M190 104V64M185 73L190 64L195 73" />
+    <path d="M250 104V64M245 73L250 64L255 73" />
+    <path d="M370 104V64M365 73L370 64L375 73" />
+    <path d="M430 104V64M425 73L430 64L435 73" />
+    <path d="M490 104V64M485 73L490 64L495 73" />
+    <path d="M550 104V64M545 73L550 64L555 73" />
+  </g>
+  <path d="M310 64V104M305 95L310 104L315 95" fill="none" stroke-width="2.6" style="stroke: var(--accent, #2563eb)" />
+  <g fill="none" stroke-width="1.6" style="stroke: var(--accent, #2563eb)">
+    <path d="M303 54Q280 30 257 50M259 41L257 50L266 49" />
+    <path d="M317 54Q340 30 363 50M354 49L363 50L361 41" />
+  </g>
+  <text x="20" y="160">一列自旋波</text>
+  <g fill="none" stroke-width="1" style="stroke: var(--muted, #6b7280)">
+    <ellipse cx="70" cy="196" rx="13" ry="4.5" />
+    <ellipse cx="130" cy="196" rx="13" ry="4.5" />
+    <ellipse cx="190" cy="196" rx="13" ry="4.5" />
+    <ellipse cx="250" cy="196" rx="13" ry="4.5" />
+    <ellipse cx="310" cy="196" rx="13" ry="4.5" />
+    <ellipse cx="370" cy="196" rx="13" ry="4.5" />
+    <ellipse cx="430" cy="196" rx="13" ry="4.5" />
+    <ellipse cx="490" cy="196" rx="13" ry="4.5" />
+    <ellipse cx="550" cy="196" rx="13" ry="4.5" />
+  </g>
+  <g fill="none" stroke-width="2.2" style="stroke: var(--accent, #2563eb)">
+    <path d="M70 240L83 196M85.2 206L83 196L75.7 203.2" />
+    <path d="M130 240L139.2 199.2M142.1 209.1L139.2 199.2L132.3 206.9" />
+    <path d="M190 240L190 200.5M195 209.5L190 200.5L185 209.5" />
+    <path d="M250 240L240.8 199.2M247.7 206.9L240.8 199.2L237.9 209.1" />
+    <path d="M310 240L297 196M304.3 203.2L297 196L294.8 206" />
+    <path d="M370 240L360.8 192.8M367.4 200.7L360.8 192.8L357.6 202.6" />
+    <path d="M430 240L430 191.5M435 200.5L430 191.5L425 200.5" />
+    <path d="M490 240L499.2 192.8M502.4 202.6L499.2 192.8L492.6 200.7" />
+    <path d="M550 240L563 196M565.2 206L563 196L555.7 203.2" />
+  </g>
+  <path d="M70 250V258H550V250" fill="none" stroke-width="1.2" style="stroke: currentColor" />
+  <text x="310" y="278" text-anchor="middle">一个波长，8 格</text>
+</svg>

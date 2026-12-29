@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" width="660" height="300" font-size="14" fill="currentColor">
+  <!-- 动量箭头每 MeV 2 像素：μ 子 29.8 → 60，电子 69.8 → 140。自旋箭头一律 34。横条全长 120，填满的长度是左手一份占的比例：0.364 → 44。 -->
+  <text x="230" y="24" text-anchor="middle">运动（细箭头）和自旋（粗箭头）</text>
+  <text x="550" y="24" text-anchor="middle">左手一份占多少</text>
+
+  <!-- 上：μ 子 -->
+  <circle cx="230" cy="90" r="6" fill="currentColor"/>
+  <text x="230" y="72" text-anchor="middle">π⁻</text>
+  <path d="M240 90L300 90M292 85L300 90L292 95" stroke="currentColor" stroke-width="1.6" fill="none"/>
+  <path d="M220 90L160 90M168 85L160 90L168 95" stroke="currentColor" stroke-width="1.6" fill="none"/>
+  <text x="312" y="95">μ⁻</text>
+  <text x="148" y="95" text-anchor="end">反中微子</text>
+  <path d="M253 112L287 112M279 106L287 112L279 118" stroke="var(--accent, #2563eb)" stroke-width="3.2" fill="none"/>
+  <path d="M207 112L173 112M181 106L173 112L181 118" stroke="var(--accent, #2563eb)" stroke-width="3.2" fill="none"/>
+  <path d="M490 80L610 80L610 100L490 100Z" stroke="currentColor" stroke-width="1.4" fill="none"/>
+  <path d="M490 80L534 80L534 100L490 100Z" fill="var(--accent, #2563eb)" fill-opacity="0.6"/>
+  <text x="550" y="122" text-anchor="middle">36%</text>
+
+  <path d="M30 150L630 150" stroke="currentColor" stroke-opacity="0.3" stroke-width="1" fill="none"/>
+
+  <!-- 下：电子 -->
+  <circle cx="230" cy="210" r="6" fill="currentColor"/>
+  <text x="230" y="192" text-anchor="middle">π⁻</text>
+  <path d="M240 210L380 210M372 205L380 210L372 215" stroke="currentColor" stroke-width="1.6" fill="none"/>
+  <path d="M220 210L80 210M88 205L80 210L88 215" stroke="currentColor" stroke-width="1.6" fill="none"/>
+  <text x="392" y="215">e⁻</text>
+  <text x="80" y="192" text-anchor="middle">反中微子</text>
+  <path d="M293 232L327 232M319 226L327 232L319 238" stroke="var(--accent, #2563eb)" stroke-width="3.2" fill="none"/>
+  <path d="M167 232L133 232M141 226L133 232L141 238" stroke="var(--accent, #2563eb)" stroke-width="3.2" fill="none"/>
+  <path d="M490 200L610 200L610 220L490 220Z" stroke="currentColor" stroke-width="1.4" fill="none"/>
+  <text x="550" y="242" text-anchor="middle">十万分之 1.3</text>
+  <text x="550" y="264" text-anchor="middle">画不出来</text>
+</svg>
