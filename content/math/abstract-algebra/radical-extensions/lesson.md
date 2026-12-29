@@ -5,10 +5,10 @@ title: |
 goal: |
   会把根式求解写成一串根式扩张，用它看懂三次方程的求根公式，并证明根式可解的多项式的伽罗瓦群可解。
 prerequisites: [math.abstract-algebra.galois-correspondence, math.abstract-algebra.solvable-groups]
-minutes: 94
+minutes: 101
 summary: |
-  特征为 0 时，方程的根用根式写得出，它的伽罗瓦群就可解。
-status: written
+  特征为 0 时，方程的根全用根式写得出，它的伽罗瓦群就可解。
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -47,19 +47,29 @@ $$
 2\omega+\omega^2,\qquad 2\omega^2+\omega.
 $$
 
-一个三次方程，先开一次平方，再开一次立方，就解完了。换成一般的系数，照样走得通。
+一个三次方程，先开一次平方，再开一次立方，就解完了。
+
+换成一般的系数，照样走得通。${x^3+px+q=0}$配上展开式，要的是${3uv=-p}$、${u^3+v^3=-q}$。于是两个立方的和是$-q$，积是$-\frac{p^3}{27}$。它们是下面这个二次方程的两个根：
+
+$$
+t^2+qt-\frac{p^3}{27}=0.
+$$
+
+解它，两个根是${-\frac q2\pm s}$，$s$是$\frac{q^2}4+\frac{p^3}{27}$的平方根。开头的 8 和 1，就是${\frac92\pm\frac72}$。
 
 ::anchor{id="thm-cardano"}
 **定理（:term[卡尔达诺公式]{id="math.abstract-algebra.cardano-formula"}，Cardano's formula）**　设:term[域]{id="math.abstract-algebra.field"}$F$的:term[特征]{id="math.abstract-algebra.characteristic"}是$0$，${p,q\in F}$。在$F$的一个够大的扩张里，有满足${\omega^2+\omega+1=0}$的$\omega$，满足${s^2=\frac{q^2}4+\frac{p^3}{27}}$的$s$，以及满足${u^3=-\frac q2+s}$、${v^3=-\frac q2-s}$、${3uv=-p}$的$u$、$v$。取定这样的一组，则${x^3+px+q=(x-u-v)(x-\omega u-\omega^2v)(x-\omega^2u-\omega v)}$。
 
 :::proof
-**证明**：[多项式的根总能添得进来](lesson:math.abstract-algebra.splitting-fields#thm-adjoin-root)，所以$\omega$、$s$、$u$都取得到。再任取一个$v_0$，使${v_0^3=-\frac q2-s}$。算
+**证明**：[多项式的根总能添得进来](lesson:math.abstract-algebra.splitting-fields#thm-adjoin-root)，所以$\omega$、$s$、$u$都取得到。两个要开立方的数，积是
 
 $$
-(3uv_0)^3=27\Bigl(\frac{q^2}4-s^2\Bigr)=-p^3.
+\Bigl(-\frac q2+s\Bigr)\Bigl(-\frac q2-s\Bigr)=\frac{q^2}4-s^2=-\frac{p^3}{27}.
 $$
 
-${p=0}$时，${3uv_0=0}$，取${v=v_0}$就行。${p\ne0}$时，$3uv_0$和$-p$的立方相同，它们的商记作$w$，${w^3=1}$。$w$只能是 1、$\omega$或$\omega^2$。取${v=\frac{v_0}w}$，立方不变，积就对了。
+${u\ne0}$时，取${v=-\frac p{3u}}$，${3uv=-p}$就对了。它的立方是$-\frac{p^3}{27}$除以$u^3$，由上式，正是${-\frac q2-s}$。
+
+${u=0}$时，上式的左边是 0，所以${p=0}$。随便取一个$v$，使${v^3=-\frac q2-s}$，积都是 0，也对。
 
 再把右边乘开。用${\omega+\omega^2=-1}$，后两个因式的积是
 
@@ -88,7 +98,7 @@ $$
 
 公式写出来是一长串根号。要证明一件事，长串的式子不好用。把它拆开，看每一步手里有哪些数。
 
-从$F$起，先添$\omega$，再添$s$。最后添$u$。${p\ne0}$时$u$不是 0，${v=-\frac p{3u}}$跟着就有了：
+从$F$起，先添$\omega$，再添$s$。最后添$u$。${p\ne0}$时$u$不是 0，由它算得出$v$，不用另添：
 
 $$
 F\subseteq F(\omega)\subseteq F(\omega,s)\subseteq F(\omega,s,u).
@@ -110,7 +120,7 @@ $K/F$的斜杠还是「扩张」，不是商。
 
 为什么这样定义：四则运算在一个域里随便做，走不出去。走出去的那一步只有开方。所以一个式子写得再长，只要记下它开过哪些方。
 
-要证「写不出来」，就证哪一座这样的塔都装不下它的根。
+要证「写不出来」，就证哪一座这样的塔都装不下它的全部根。
 
 为什么只要根落在$K$里，不要求$K$恰好是:term[分裂域]{id="math.abstract-algebra.splitting-field"}？因为公式常常要借道外面的数。看${x^3-3x+1}$，它的分裂域是[$\Q(2\cos40^\circ)$，在$\Q$上是 3 次的](lesson:math.abstract-algebra.splitting-fields)，全是实数。
 
@@ -132,13 +142,23 @@ $K/F$的斜杠还是「扩张」，不是商。
 
 塔里的$s$是解方程时冒出来的。它和三个根是什么关系？
 
-三个根记作$\alpha$、$\beta$、$\gamma$，看它们的差乘起来：
+把$s$换成$-s$试试。$u$和$v$的立方对调，两个数也跟着对调。三个根是
+
+$$
+\alpha=u+v,\qquad \beta=\omega u+\omega^2v,\qquad \gamma=\omega^2u+\omega v.
+$$
+
+$\alpha$不动，$\beta$和$\gamma$换了位置。所以$s$变号，就是对调两个根。能不能直接用三个根，写出一个对调两个根就变号的式子？
+
+一个差${\beta-\gamma}$，对调$\beta$和$\gamma$就变号，对调别的根却不是。那就把三个差都乘上：
 
 $$
 \delta=(\alpha-\beta)(\beta-\gamma)(\gamma-\alpha).
 $$
 
-把三个根转一圈，三个因式换了次序，$\delta$不变。对调$\alpha$和$\beta$，得到${(\beta-\alpha)(\alpha-\gamma)(\gamma-\beta)=-\delta}$。所以六种换法里，三种不动$\delta$，三种把它变号。平方以后，六种都看不出来了。
+把三个根转一圈，三个因式换了次序，$\delta$不变。对调$\alpha$和$\beta$，得到${(\beta-\alpha)(\alpha-\gamma)(\gamma-\beta)=-\delta}$。对调另外两对，也是这样。
+
+所以六种换法里，三种不动$\delta$，三种把它变号。平方以后，六种都看不出来了。
 
 ::anchor{id="def-cubic-discriminant"}
 设$F$是:term[域]{id="math.abstract-algebra.field"}，${f\in F[x]}$是首一的三次多项式，在:term[分裂域]{id="math.abstract-algebra.splitting-field"}里的三个根是$\alpha$、$\beta$、$\gamma$（可以有相同的）。${\Delta=\bigl((\alpha-\beta)(\beta-\gamma)(\gamma-\alpha)\bigr)^2}$叫作三次多项式$f$的判别式（discriminant of a cubic polynomial）。
@@ -153,13 +173,7 @@ $$
 **定理**　设域$F$的:term[特征]{id="math.abstract-algebra.characteristic"}是$0$，${p,q\in F}$。则${x^3+px+q}$的判别式是${\Delta=-4p^3-27q^2}$。若$s$满足${s^2=\frac{q^2}4+\frac{p^3}{27}}$，则${\Delta=-108s^2}$。
 
 :::proof
-**证明**：照:term[卡尔达诺公式]{id="math.abstract-algebra.cardano-formula"}取$u$、$v$，三个根依次是
-
-$$
-\alpha=u+v,\qquad \beta=\omega u+\omega^2v,\qquad \gamma=\omega^2u+\omega v.
-$$
-
-两两相减，用${1+\omega=-\omega^2}$提出公因数：
+**证明**：照:term[卡尔达诺公式]{id="math.abstract-algebra.cardano-formula"}取$u$、$v$。三个根就是前面写的$\alpha$、$\beta$、$\gamma$。两两相减，用${1+\omega=-\omega^2}$提出公因数：
 
 $$
 \begin{aligned}
@@ -203,7 +217,9 @@ ${\Delta=\delta^2}$。$\delta$在$F$里，$\Delta$就是平方。反过来，设
 
 「不可约」要先查。${x^3-x}$的判别式是${4=2^2}$，三个根却都是有理数，:term[群]{id="math.abstract-algebra.group"}（group）里只有$e$。
 
-「在哪个域上」也要紧。${x^3-2}$的判别式是$-108$，在$\Q$里不是平方。所以群是$S_3$。底下换成$\Q(\omega)$，${-108=\bigl(6(\omega-\omega^2)\bigr)^2}$成了平方，群就只剩$A_3$。
+「在哪个域上」也要紧。${x^3-2}$的判别式是$-108$，在$\Q$里不是平方。所以群是$S_3$。底下换成$\Q(\omega)$，${-108=\bigl(6(\omega-\omega^2)\bigr)^2}$成了平方。
+
+3 次的根不在 2 次的$\Q(\omega)$里，所以${x^3-2}$在那里仍不可约，群只剩$A_3$。
 
 所以底下先有了$\omega$，后面的两步各管一层。添$s$，就是添$\delta$，对调做不到了。$S_3$变成$A_3$。再添$u$，三个根全有了，$A_3$变成$\{e\}$。
 
@@ -214,7 +230,7 @@ ${\Delta=\delta^2}$。$\delta$在$F$里，$\Delta$就是平方。反过来，设
 
 读法：根都是实数，公式却从复数里过。它比「多项式不可约」多一条，三个根还要都是实数。
 
-边界情况：${x^3-2}$也不可约，可它只有一个实根，不算。[复数与复平面](lesson:math.complex-analysis.complex-numbers)开头的${x^3=15x+4}$有三个实根，公式里也有负数的平方根。可它有一个根是 4，在$\Q$上拆得开，也不算。
+边界情况：${x^3-2}$也不可约，可它只有一个实根，不算。${x^3-x}$的三个根都是实数，可它在$\Q$上拆得开，也不算。
 
 例 2 就是一个。换个聪明的写法，能不能只用实数的根号？见第 6 题。
 
@@ -224,35 +240,37 @@ ${\Delta=\delta^2}$。$\delta$在$F$里，$\Delta$就是平方。反过来，设
 
 设${x^4+px^2+qx+r}$的系数在$F$里，四个根的和是 0。把四个根两两配成两对，有三种配法。每种配法里，两对的和互为相反数，平方以后是同一个数，记作$t$。
 
-四个根怎样换位置，三个$t$也只是互相换。所以以三个$t$为根的三次多项式，系数谁也挪不动，都在$F$里。先解这个三次方程，再给$t$开平方，得到一对根的和。然后解两个二次方程，四个根就都有了。
+取一个不是 0 的$t$，开平方，得到一对根的和，记作$m$。另一对的和是$-m$，多项式就拆成${(x^2-mx+k)(x^2+mx+l)}$。比较系数：
 
-用:term[群]{id="math.abstract-algebra.group"}的话说，这是[可解群](lesson:math.abstract-algebra.solvable-groups)里拆$S_4$的那一串，${S_4\supset A_4\supset V\supset\{e\}}$。$V$的四种换法不动任何一种配法。所以三个$t$只看得见$S_4/V$，也就是$S_3$。三次方程走前两层，最后的$V$留给二次方程。
+$$
+k+l=p+m^2,\qquad m(k-l)=q,\qquad kl=r.
+$$
 
-拿${g=x^4-4x+1}$来说，[尺规作图问题](lesson:math.abstract-algebra.constructibility)第 6 题已经求出了它的三次方程，是${t^3-4t-16=0}$。[伽罗瓦基本定理](lesson:math.abstract-algebra.galois-correspondence)第 5 题直接用过一件事：$g$的四个根，24 种换法全做得到。现在补上理由。
+前两条给出$k$和$l$。剩下两个二次方程，四个根就都有了。三个$t$都是 0 时，四个根都是 0，不用解。
+
+$t$自己从哪里来？${(k+l)^2-(k-l)^2=4kl}$。两边乘上$t$，也就是$m^2$，再把三条代进去。三个$t$都满足下面这个三次方程，系数都在$F$里：
+
+$$
+t^3+2pt^2+(p^2-4r)t-q^2=0.
+$$
+
+用:term[群]{id="math.abstract-algebra.group"}的话说，这是[可解群](lesson:math.abstract-algebra.solvable-groups)里拆$S_4$的那一串，${S_4\supset A_4\supset V\supset\{e\}}$。$V$的四种换法不动任何一种配法。所以三个$t$只看得见:term[商群]{id="math.abstract-algebra.quotient-group"}（quotient group）$S_4/V$，也就是$S_3$。三次方程走前两层，最后的$V$留给二次方程。
+
+拿${g=x^4-4x+1}$来说，三次方程是${t^3-4t-16=0}$。[伽罗瓦基本定理](lesson:math.abstract-algebra.galois-correspondence)第 5 题直接用过一件事：$g$的四个根，24 种换法全做得到。现在补上理由。
 
 :::proof
-**证明**：设$E$是$g$在$\Q$上的:term[分裂域]{id="math.abstract-algebra.splitting-field"}。它的群记作$G$，写成$S_4$的:term[子群]{id="math.abstract-algebra.subgroup"}。
+**证明**：$g$在$\Q$上的:term[伽罗瓦群]{id="math.abstract-algebra.galois-group"}记作$G$，写成$S_4$的:term[子群]{id="math.abstract-algebra.subgroup"}。[尺规作图问题](lesson:math.abstract-algebra.constructibility)第 6 题证过，$g$和${t^3-4t-16}$在$\Q$上都:term[不可约]{id="math.abstract-algebra.irreducible-polynomial"}。它们的根都在$g$的:term[分裂域]{id="math.abstract-algebra.splitting-field"}里，所以 4 和 3 都整除$|G|$。元素个数是 12 或 24。
 
-那道尺规题证过，$g$和${t^3-4t-16}$在$\Q$上都:term[不可约]{id="math.abstract-algebra.irreducible-polynomial"}。它们的根都在$E$里，所以 4 和 3 都整除$|G|$。$|G|$是 12 或 24。
+假如是 12。$G$的:term[指数]{id="math.abstract-algebra.index"}（index）是 2，在$S_4$里正规，商群能交换。[所以$G$含有$S_4$的换位子群](lesson:math.abstract-algebra.solvable-groups#thm-derived-subgroup)，那是$A_4$，也有 12 个元素。于是${G=A_4}$。
 
-两种情形，$G$的:term[指数]{id="math.abstract-algebra.index"}（index）都不超过 2，在$S_4$里正规，:term[商群]{id="math.abstract-algebra.quotient-group"}（quotient group）能交换。[所以$G$含有$S_4$的换位子群](lesson:math.abstract-algebra.solvable-groups#thm-derived-subgroup)，也就是$A_4$。
-
-假如${G=A_4}$。$V$不动三个$t$，$A_4/V$只有 3 个元素。所以$G$至多把三个$t$转圈，不会只对调两个。
-
-于是${t^3-4t-16}$的判别式是有理数的平方。可是它等于
-
-$$
--4\times(-4)^3-27\times16^2=256-6912=-6656,
-$$
-
-是负数，矛盾。所以${G=S_4}$。
+$A_4/V$只有 3 个元素，三个$t$至多转圈，它们的判别式就是有理数的平方。可是${-4\times(-4)^3-27\times16^2=-6656}$，是负数，矛盾。所以${G=S_4}$。
 :::
 
 ### 先添单位根
 
 三次、四次都是一层一层来的。能不能对任何一座塔说：每开一次方，:term[群]{id="math.abstract-algebra.group"}就掉一层，每层都能交换？
 
-直接说不行。$\Q(\sqrt[3]2)/\Q$开了一次立方，:term[自同构]{id="math.abstract-algebra.field-automorphism"}（automorphism）却只有$e$，看不见 3。三次公式里先添$\omega$，原来有大用处。底下有了$\omega$，$\sqrt[3]2$就有三个去处：
+直接说不行。$\Q(\sqrt[3]2)/\Q$开了一次立方，:term[自同构]{id="math.abstract-algebra.field-automorphism"}（automorphism）却只有$e$，从群里看不出开过立方。三次公式里先添$\omega$，原来有大用处。底下有了$\omega$，$\sqrt[3]2$就有三个去处：
 
 $$
 \sqrt[3]2,\qquad \omega\sqrt[3]2,\qquad \omega^2\sqrt[3]2.
@@ -260,7 +278,9 @@ $$
 
 接连做两次，$\omega$的指数相加。谁先谁后，加出来都一样。所以这一步能交换。
 
-一般地开$n$次方，要用的是$n$次单位根（root of unity）。只要一个$\zeta$，它的$n$次方是 1，比$n$小的正整数次方都不是 1。那么${1,\zeta,\dots,\zeta^{n-1}}$就两两不同，${x^n-1}$的根全在这里。这样的$\zeta$，在乘法里:term[阶]{id="math.abstract-algebra.element-order"}（order of an element）是$n$。
+一般地开$n$次方，要用的是${x^n-1}$的根。底下不在$\C$里时，它们也叫$n$次单位根（root of unity）。
+
+只要一个$\zeta$，它的$n$次方是 1，比$n$小的正整数次方都不是 1。那么${1,\zeta,\dots,\zeta^{n-1}}$就两两不同，${x^n-1}$的根全在这里。这样的$\zeta$，在乘法里:term[阶]{id="math.abstract-algebra.element-order"}（order of an element）是$n$。
 
 ::anchor{id="thm-cyclotomic-abelian"}
 **定理**　设:term[域]{id="math.abstract-algebra.field"}$F$的:term[特征]{id="math.abstract-algebra.characteristic"}是$0$，$n$是正整数。(1) 在${x^n-1}$在$F$上的:term[分裂域]{id="math.abstract-algebra.splitting-field"}里，有阶是$n$的$\zeta$。(2) 任取$F$的扩张里阶是$n$的$\zeta$，$F(\zeta)/F$是:term[伽罗瓦扩张]{id="math.abstract-algebra.galois-extension"}，它的:term[伽罗瓦群]{id="math.abstract-algebra.galois-group"}:term[同构]{id="math.abstract-algebra.isomorphism"}（isomorphism）于$\Z_n^\times$的一个:term[子群]{id="math.abstract-algebra.subgroup"}，是:term[阿贝尔群]{id="math.abstract-algebra.abelian-group"}（abelian group）。
@@ -286,6 +306,8 @@ $$
 为什么说「一个子群」：底下的域大了，有的换法就做不到。取${\zeta=e^{2\pi i/8}}$，它满足${x^4+1=0}$。在$\Q$上，$\zeta$有四个去处，是它的 1、3、5、7 次方。
 
 底下换成$\Q(i)$，${\zeta^2=i}$不许动。$\zeta^3$和$\zeta^7$的平方都是$-i$，不行了。只剩$\zeta$和$\zeta^5$。
+
+单位根有了，再开方呢？还是看那个数能去哪里。证法和上一条是一个样子，只是指数相乘换成了相加。
 
 ::anchor{id="thm-kummer-abelian"}
 **定理**　设域$F$的特征是$0$，$F$含有阶是$n$的$\zeta$。$a$在$F$的某个扩张里，${a^n\in F}$。则$F(a)/F$是伽罗瓦扩张，它的伽罗瓦群同构于$(\Z_n,+)$的一个子群，是阿贝尔群。
@@ -361,6 +383,20 @@ $$
 
 工具齐了。塔是:term[域]{id="math.abstract-algebra.field"}的一串，照:term[伽罗瓦对应]{id="math.abstract-algebra.galois-correspondence"}（Galois correspondence）翻译过去，就是:term[子群]{id="math.abstract-algebra.subgroup"}的一串。
 
+先拿$\sqrt[3]2$走一遍。先添$\omega$，再开立方，最上面已经是${x^3-2}$的:term[分裂域]{id="math.abstract-algebra.splitting-field"}，不用再补：
+
+$$
+\Q\subset\Q(\omega)\subset\Q(\omega,\sqrt[3]2).
+$$
+
+不动最下面$\Q$的换法有 6 种，是整个$S_3$。不动$\Q(\omega)$的有 3 种，是$A_3$。不动最上面那个域的，只有$e$。
+
+添$\omega$，6 种减到 3 种，掉下的一层是$S_3/A_3$，2 个元素。开立方，3 种减到 1 种，掉下的一层是$A_3$，3 个元素。两层都能交换，$S_3$就拆完了。
+
+要是一上来就开立方，不动$\Q(\sqrt[3]2)$的子群有 2 个元素，在$S_3$里不正规，说不上掉下哪一层。所以次序不能反。
+
+别的塔，补齐以后也这样一层一层走。
+
 ::anchor{id="thm-solvable-necessary"}
 **定理**　设域$F$的:term[特征]{id="math.abstract-algebra.characteristic"}是$0$，${f\in F[x]}$，${\deg f\ge1}$。若$f$在$F$上:term[根式可解]{id="math.abstract-algebra.solvable-by-radicals"}，则$f$在$F$上的:term[伽罗瓦群]{id="math.abstract-algebra.galois-group"}是:term[可解群]{id="math.abstract-algebra.solvable-group"}（solvable group）。
 
@@ -385,18 +421,20 @@ $$
 
 右边是阿贝尔群。所以从$\{e\}$到$G$的这一串，合乎可解群的定义，$G$可解。
 
-**回到$f$。** $f$的根全在$L$里。把它们添到$F$上，得到$f$的:term[分裂域]{id="math.abstract-algebra.splitting-field"}$E$。它在$L$里面，$E/F$也是伽罗瓦扩张。
+**回到$f$。** $f$的根全在$L$里。把它们添到$F$上，得到$f$的分裂域$E$。它在$L$里面，$E/F$也是伽罗瓦扩张。
 
 再用一次同一条定理，$\Gal(E/F)$:term[同构]{id="math.abstract-algebra.isomorphism"}于$G$的一个:term[商群]{id="math.abstract-algebra.quotient-group"}。[可解群的商群可解](lesson:math.abstract-algebra.solvable-groups#thm-solvable-sub-quotient)，所以$\Gal(E/F)$可解。
 :::
 
-读法：塔每开一次方，群至多掉一层，掉下的那层能交换。开到头，群就拆完了。拆不成这样的群，就没有这样的式子。
+读法：补齐的塔，每添一次，群至多掉一层，掉下的那层能交换。开到头，群就拆完了。拆不成这样的群，就没有这样的式子。
 
 开头那个问题，现在能证明，也能否定了。根号有无穷多种写法，试不完。群只有有限个元素，查得完。
 
 证明里绕的弯各有用处。先添单位根，是为了让每次开方都看得见换法。补齐，是为了让整座塔配得上一个群。最后取商群，是因为塔往往比$f$的分裂域大，多出来的要丢掉。
 
-拿刚才补齐的塔数一数。${\Q\subset\Q(\sqrt2)\subset\Q(\sqrt{1+\sqrt2})\subset L}$，这里${n=2}$，单位根$-1$本来就有。$\sqrt{1+\sqrt2}$在$\Q$上的四个像里有两个不是实数，$L$的最后一步是 2 次的。三步各 2 次，群的元素个数依次是 8、4、2、1，每层的商群都是 2 个元素。
+拿刚才补齐的塔数一数。${\Q\subset\Q(\sqrt2)\subset\Q(\sqrt{1+\sqrt2})\subset L}$，每步都开平方，取${n=2}$就够，不必照证明取积 4。单位根$-1$本来就有。
+
+$\sqrt{1+\sqrt2}$在$\Q$上的四个像里有两个不是实数，$L$的最后一步是 2 次的。三步各 2 次，群的元素个数依次是 8、4、2、1，每层的商群都是 2 个元素。
 
 「特征是 0」用在哪里？用在分裂域都是伽罗瓦扩张，也用在阶是$n$的单位根总找得到。别的特征要另说，这里不讲。
 
@@ -405,7 +443,7 @@ $$
 ::anchor{id="thm-galois-criterion"}
 **定理（伽罗瓦）**　设域$F$的特征是$0$，${f\in F[x]}$，${\deg f\ge1}$。则$f$在$F$上根式可解，当且仅当$f$在$F$上的伽罗瓦群可解。
 
-「仅当」就是上一条定理。「当」这一半是定理，这里不证。关键的一步放在第 5 题：底下有了$\omega$，群有 3 个元素，那个扩张就是开一次立方得到的。
+「仅当」就是[根式可解推出群可解](lesson:math.abstract-algebra.radical-extensions#thm-solvable-necessary)。「当」这一半是定理，这里不证。关键的一步放在第 5 题：底下有了$\omega$，群有 3 个元素，那个扩张就是开一次立方得到的。
 
 读法：能不能用根号解，只看群。
 
@@ -453,7 +491,7 @@ $$
 
 另外两个根是不是实数？${\Delta=-108s^2<0}$，而三个实根的判别式不会是负数。所以实数的答案只有这一个。
 
-**这意味着什么**：手里有公式，三十道题就是同一件事做三十遍。塔尔塔利亚赶在限期前几天自己找到了公式，据他说，两小时就把三十道全做完了。菲奥尔只押了这一种题，也就输在这里。
+**这意味着什么**：手里有公式，三十道题就是同一件事做三十遍。塔尔塔利亚赶在限期前几天自己找到了公式，据他说，两小时就把三十道全做完了。塔尔塔利亚出的题各式各样，菲奥尔只会这一种，没做出几道。
 
 ### 例 2　三个实根，公式却绕进复数
 
