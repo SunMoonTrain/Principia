@@ -5,10 +5,10 @@ title: |
 goal: |
   会把传播子写成对一切路径的求和，由它推出薛定谔方程和经典极限，并把虚时间的路径积分认作配分函数。
 prerequisites: [physics.quantum-mechanics.heisenberg-picture, physics.quantum-mechanics.wkb-approximation, physics.analytical-mechanics.hamiltons-principle, math.complex-analysis.jordan-lemma, physics.thermal-physics.boltzmann-distribution]
-minutes: 92
+minutes: 102
 summary: |
   每条折线贡献$e^{iS/\hbar}$，合起来是传播子；换成虚时间，得配分函数。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -62,10 +62,12 @@ $$
 
 真实的势能会变。可是一小步里，它来不及变多少。所以猜：历时$\varepsilon$的一小步，给出$Ae^{iS/\hbar}$，$A$是还没有定的数。这一步从$y$直着走到$x$，速度取$\frac{x-y}\varepsilon$，势能取落脚处的。
 
-$A$怎样定？拿平面波去试。没有势能时，它走一步该乘多少，我们早就知道。
+这个猜法很大胆。平面波里只有一种速度，一小步却要管从任何$y$到任何$x$，快的慢的都有。我们还猜它们共用同一个$A$，和$x-y$无关。对不对，得试一试。
+
+拿平面波去试。没有势能时，它走一步该乘多少，我们早就知道。一个$k$就把$A$定死了。换别的$k$还合不合用，就是对这个猜法的考验。
 
 ::anchor{id="thm-short-step"}
-**定理（一小步）**　设$V$是连续的实函数，$|V(x)|$不超过一个常数乘$1+x^2$，$\psi$任意次可导，它和各阶导数在远处都比$|x|$的任何负次方小得快。对${\varepsilon>0}$，记${S_\varepsilon(x,y)=\frac{m(x-y)^2}{2\varepsilon}-\varepsilon V(x)}$，${\psi_\varepsilon(x)=\int Ae^{iS_\varepsilon(x,y)/\hbar}\,\psi(y)\,\dd y}$。（1）${V=0}$时，要平面波$e^{ikx}$走一步正好乘上$e^{-i\hbar k^2\varepsilon/(2m)}$，$A$只能取${\sqrt{\frac m{2\pi\hbar\varepsilon}}\,e^{-i\pi/4}}$，它对每个实数$k$都合用。（2）取这个$A$，就有不随$x$、$\varepsilon$变的常数$C$，使${\bigl|\psi_\varepsilon-\bigl(\psi-\frac{i\varepsilon}\hbar\hat H\psi\bigr)\bigr|\le C\varepsilon^2}$处处成立，${\hat H\psi=-\frac{\hbar^2}{2m}\psi''+V\psi}$。
+**定理（一小步）**　设$V$是分段连续的实函数，$|V(x)|$不超过一个常数乘$1+x^2$，$\psi$任意次可导，它和各阶导数在远处都比$|x|$的任何负次方小得快。对${\varepsilon>0}$，记${S_\varepsilon(x,y)=\frac{m(x-y)^2}{2\varepsilon}-\varepsilon V(x)}$，${\psi_\varepsilon(x)=\int Ae^{iS_\varepsilon(x,y)/\hbar}\,\psi(y)\,\dd y}$。（1）${V=0}$时，要平面波$e^{ikx}$走一步正好乘上$e^{-i\hbar k^2\varepsilon/(2m)}$，$A$只能取${\sqrt{\frac m{2\pi\hbar\varepsilon}}\,e^{-i\pi/4}}$，它对每个实数$k$都合用。（2）取这个$A$，就有不随$x$、$\varepsilon$变的常数$C$，使${\bigl|\psi_\varepsilon-\bigl(\psi-\frac{i\varepsilon}\hbar\hat H\psi\bigr)\bigr|\le C\varepsilon^2}$处处成立，${\hat H\psi=-\frac{\hbar^2}{2m}\psi''+V\psi}$。
 
 约定${\frac1{\sqrt i}=e^{-i\pi/4}}$，这个常数就写成${A=\sqrt{\frac m{2\pi i\hbar\varepsilon}}}$。
 
@@ -105,8 +107,8 @@ $\psi$光滑，在远处又降得快，这个积分有限。
 
 边界情况有两个：
 
-- 势能有跳跃时，$\hat H\psi$也跳，上面的估计用不上。离跳跃处$\sqrt{\frac{\hbar\varepsilon}m}$以内，一步的误差是$\varepsilon$那么大。这一段很窄，把误差的平方沿直线积分再开方，只有$\varepsilon^{5/4}$的量级。步数正比于$\frac1\varepsilon$，全程加起来不超过$\varepsilon^{1/4}$的量级，仍趋于 0。
-- 没有磁场时，势能取来处的、落脚处的或者中点的，差别只在$\varepsilon$的更高次。有磁场时不能这样随便，矢势（vector potential）那一项要取中点，或者取两端的平均。
+- 势能有跳跃时，定理照样成立。可是和薛定谔方程真正的解比，跳跃附近窄窄的一段里，一步就差到$\varepsilon$的量级。一步步走完，步子越细，按平方积分的总误差仍趋于 0，这里不证。
+- 没有磁场、势能又光滑时，取来处的、落脚处的或者中点的，差别只在$\varepsilon$的更高次。有磁场时不能这样随便，:term[矢势]{id="physics.electromagnetism.vector-potential"}（vector potential）那一项要取中点，或者取两端的平均。
 
 ### 一步接一步
 
@@ -121,13 +123,13 @@ $$
 ::anchor{id="def-path-integral"}
 设$V(x)$是光滑的实函数，$V''$有界。把历时$t$切成$N$步，$S_N$是落脚在$x_0,x_1,\dots,x_N$的折线的作用量，${x_0=y}$，${x_N=x}$，${A=\sqrt{\frac m{2\pi i\hbar\varepsilon}}}$，${\varepsilon=\frac tN}$。把传播子写成${K(x,t;y)=\lim_{N\to\infty}A^N\int\!\cdots\!\int e^{iS_N/\hbar}\,\dd x_1\cdots\dd x_{N-1}}$，这种对一切折线的求和叫作:term[路径积分]{id="physics.quantum-mechanics.path-integral"}（path integral）。
 
-读法：从$y$到$x$的每条折线给一个复数，它的辐角是作用量除以$\hbar$，模对每条折线都一样。全部加起来，再让折线越来越细。
+读法：从$y$到$x$的每条折线给一个复数，模对每条折线都一样。除了大家共有的$A^N$，它的辐角是作用量除以$\hbar$。全部加起来，再让折线越来越细。
 
 为什么这样写：:term[算符]{id="physics.quantum-mechanics.operator"}（operator）不见了，只剩一个经典的数。没有哪条路因为古怪就少算一点，也没有人问粒子到底走了哪一条。
 
-边界情况：极限在不在，要分开说。拿能:term[归一化]{id="physics.quantum-mechanics.normalization"}的$\psi$来，一步一步地走，每步错$\varepsilon^2$的量级。步数是$\frac t\varepsilon$，所以总的误差是$\varepsilon$的量级。
+边界情况：极限在不在，要分开说。拿光滑、在远处又降得快的$\psi$来，一步一步地走，每步错$\varepsilon^2$的量级。步数是$\frac t\varepsilon$，所以总的误差是$\varepsilon$的量级。
 
-$N$趋于无穷大时，得到的:term[波函数]{id="physics.quantum-mechanics.wave-function"}趋于:term[薛定谔方程]{id="physics.quantum-mechanics.schrodinger-equation"}的解。在上面的条件下这是定理，这里不证。
+$N$趋于无穷大时，对每个能:term[归一化]{id="physics.quantum-mechanics.normalization"}的$\psi$，得到的:term[波函数]{id="physics.quantum-mechanics.wave-function"}都趋于:term[薛定谔方程]{id="physics.quantum-mechanics.schrodinger-equation"}的解。在上面的条件下这是定理，叫特罗特乘积公式（Trotter product formula），这里不证。
 
 「对一切路径积分」这句话却不能照字面当成普通的积分。$N$变大时，$A^N$的模趋于无穷大，全靠各条路互相抵消，才剩下一个有限的数。这一节始终用折线，步数有限，算完再让$N$变大。这是物理的办法。
 
@@ -166,14 +168,20 @@ $$
 
 这一族加起来，是$\int e^{2imu^2/(\hbar T)}\,\dd u$。把它想成许多支小箭头，每条路一支，首尾相接。
 
-$u$小时，箭头几乎朝一个方向，越接越远。$u$大了，方向变得越来越快，接着接着就绕起圈来，哪里也去不了。见下面的图。
+$u$小时，箭头几乎朝一个方向，越接越远。$u$大了，方向变得越来越快，接着接着就绕起圈来，哪里也去不了。
+
+![左右两幅。左幅是从 A 到 B 的一族路，横轴是时间，半途偏开的多少各不相同，中间七条是蓝色粗线，外面六条是灰色细线。右幅是许多支小箭头首尾相接连成的曲线，中间一段蓝色粗线弯成 S 形，从左下伸到右上，两头的灰色细线各自绕成一个越来越小的圈，一条虚线连着两个圈的中心](cancel.svg)
+
+左边是刚才那一族路，蓝的几条，相位和直走的差不超过$\pi$。右边把每条路的$e^{i\Delta S/\hbar}$画成一支小箭头，照偏开的多少依次接起来。
+
+蓝色一段对应左边蓝线所在的一束，它已经从一头走到了另一头。灰的部分只在两头打转。虚线是全部加起来的结果。
 
 所以要紧的只有中间一束，宽约$\sqrt{\frac{\hbar T}m}$。
 
 别的运动也是这个道理。[哈密顿原理](lesson:physics.analytical-mechanics.hamiltons-principle#def-hamiltons-principle)说，真实运动让作用量取驻值。在它附近稍稍偏开，作用量的一阶变化是 0，一束路步调一致。别处的路，稍稍一挪，作用量就变了许多个$\hbar$，和邻居互相抵消。
 
 ::anchor{id="thm-classical-limit"}
-**经典极限（classical limit）**　两端和历时取定，真实的路只有一条，附近各条路的作用量之差又比$\hbar$大得多时，:term[路径积分]{id="physics.quantum-mechanics.path-integral"}里没有被抵消的，主要是紧挨着真实的路的一束。别的都相同时，这一束的宽度正比于$\sqrt\hbar$。
+**经典极限（classical limit）**　两端和历时取定，真实的路只有一条，稍稍离开它，作用量就多出或者少掉许多个$\hbar$时，:term[路径积分]{id="physics.quantum-mechanics.path-integral"}里没有被抵消的，主要是紧挨着真实的路的一束。别的都相同时，这一束的宽度正比于$\sqrt\hbar$。
 
 这里只讲了思路，没有证明。完整的说法要用驻相法（method of stationary phase），那不在学过的内容里。
 
@@ -186,10 +194,12 @@ $u$小时，箭头几乎朝一个方向，越接越远。$u$大了，方向变�
 :term[自由粒子]{id="physics.quantum-mechanics.free-particle"}的指数上，正好是经典的作用量，一点不差。这不是碰巧。
 
 ::anchor{id="thm-quadratic-action"}
-**定理**　设$V(x)$是$x$的至多二次的实系数多项式。取定历时$t$，设任意两端$y$、$x$之间都恰有一条真实的路，作用量记作$S_{\mathrm{cl}}(x,t;y)$，切得足够细时，使$S_N$取驻值的折线也恰有一条。那么${K(x,t;y)=F(t)\,e^{iS_{\mathrm{cl}}(x,t;y)/\hbar}}$，$F(t)$和两端的位置无关。
+**定理**　设$V(x)$是$x$的至多二次的实系数多项式。取定历时$t$，设任意两端$y$、$x$之间都恰有一条真实的路，作用量记作$S_{\mathrm{cl}}(x,t;y)$。那么${K(x,t;y)=F(t)\,e^{iS_{\mathrm{cl}}(x,t;y)/\hbar}}$，$F(t)$和两端的位置无关。
 
 :::proof
-**证明**：$S_N$是$x_1,\dots,x_{N-1}$的二次多项式。设驻值处的折线是$\bar x_j$，写${x_j=\bar x_j+\eta_j}$。一次项是 0，所以
+**证明**：$S_N$是$x_1,\dots,x_{N-1}$的二次多项式。真实的路恰有一条，切得足够细时，使$S_N$取驻值的折线也恰有一条。因为折线满足的方程，正是运动方程一步一步的写法。步子越细，两者的解越靠近（细节略）。
+
+设驻值处的折线是$\bar x_j$，写${x_j=\bar x_j+\eta_j}$。一次项是 0，所以
 
 $$
 S_N[x]=S_N[\bar x]+Q_N(\eta) .
@@ -254,7 +264,7 @@ $$
 
 为什么要它：:term[路径积分]{id="physics.quantum-mechanics.path-integral"}里一圈圈转的数，变成正的、降得很快的数。积分好算了，也和热学接上了。
 
-边界情况：它是一种算法，不是有一只钟这样走。能这样换，要$V$不随时间变，而且不能一路低到$-\infty$，不然$e^{-E\tau/\hbar}$没有上限。温度$T$对应的是${\tau=\beta\hbar}$。室温下它只有$2.5\times10^{-14}\,\mathrm s$。
+边界情况：它是一种算法，不是有一只钟这样走。能这样换，要$V$不随时间变，而且粒子的能量要有下限，不然$e^{-E\tau/\hbar}$没有上限。温度$T$对应的是${\tau=\beta\hbar}$。室温下它只有$2.5\times10^{-14}\,\mathrm s$。
 
 一小步的因子怎样变？把$\varepsilon$换成$-i\varepsilon$，动能一项翻了号，
 
@@ -264,7 +274,15 @@ $$
 
 减号变成加号，方括号里成了动能加势能，乘上时间。
 
-再让终点就是起点，${x=y}$，对$x$积分。每个:term[归一化]{id="physics.quantum-mechanics.normalization"}的:term[定态]{id="physics.quantum-mechanics.stationary-state"}（stationary state）的$|\psi_n|^2$积分是 1，剩下的正是$\sum_ne^{-\beta E_n}$。
+热学要的是各级能量的玻尔兹曼因子加起来。它怎样从传播子里出来？设粒子的能量是一级一级的，$\psi_n$是:term[归一化]{id="physics.quantum-mechanics.normalization"}的:term[定态]{id="physics.quantum-mechanics.stationary-state"}（stationary state）。
+
+把开始的$\psi$照定态拆开，第$n$份的系数是$\int\psi_n^*(y)\,\psi(y,0)\,\dd y$。走过$t$，这一份乘上$e^{-iE_nt/\hbar}$。合起来，和[传播子的定义](lesson:physics.quantum-mechanics.path-integrals#def-kernel)一比，
+
+$$
+K(x,t;y)=\sum_n\psi_n(x)\,\psi_n^*(y)\,e^{-iE_nt/\hbar} .
+$$
+
+把$t$换成$-i\beta\hbar$，每一份就乘上$e^{-\beta E_n}$。再让终点就是起点，${x=y}$，出现的是$|\psi_n(x)|^2$。对$x$积分，每个都是 1，剩下的正是$\sum_ne^{-\beta E_n}$。
 
 ::anchor{id="thm-ring-of-beads"}
 **定理（一圈珠子）**　设$V(x)$是光滑的实函数，有下界，$V''$有界，粒子的:term[能级]{id="physics.quantum-mechanics.energy-level"}（energy level）是$E_n$，配分函数（partition function）${Z=\sum_ne^{-\beta E_n}}$有限。那么${Z=\lim_{N\to\infty}\bigl(\frac{mN}{2\pi\beta\hbar^2}\bigr)^{N/2}\int\!\cdots\!\int e^{-\beta U_N}\,\dd x_1\cdots\dd x_N}$，其中${U_N=\sum_{j=1}^N\bigl[\frac12\kappa_N(x_j-x_{j-1})^2+\frac1NV(x_j)\bigr]}$，${\kappa_N=\frac{mN}{\beta^2\hbar^2}}$，$x_0$就是$x_N$。
@@ -279,9 +297,17 @@ $$
 起点和终点是同一点，再对它积分，就是$U_N$的式子。极限为什么存在、为什么能和积分换次序，这里不证。
 :::
 
-读法：右边是$N$颗经典珠子的配分函数。它们排成一圈，挨着的两颗用弹簧连着，每颗只受到$\frac1N$的势能。一个量子粒子的热学，等于一圈经典珠子的热学。
+读法：右边是$N$颗经典珠子的配分函数。它们排成一圈，挨着的两颗用弹簧连着，每颗只受到$\frac1N$的势能。在每个温度上，一个量子粒子的配分函数，等于颗数趋于无穷多时这圈珠子的配分函数。
+
+别忘了弹簧的劲度$\kappa_N$里有$\beta$。换一个温度，就要换一副弹簧。拿一副不变的弹簧去算能量随温度怎样变，会算错。
 
 边界情况：只取一颗珠子，它和自己相连，弹簧没有伸长，式子就是经典的配分函数。量子的效应，全在弹簧里。
+
+![三幅并排的示意图。左幅是八颗珠子，挨着的两颗用弹簧连着，围成一圈。中幅是左右两圈，每圈六颗珠子，各自首尾相接的那根弹簧画成蓝色。右幅珠子的位置和中幅一样，蓝色的两根弹簧改接到对方的圈上，两圈连成一个大圈](beads.svg)
+
+左边是一个粒子的一圈。珠子本来只在直线上，画成散开的，便于看。中间是两个一样的原子，各成一圈。
+
+右边只改接了蓝色的两根弹簧，两圈就连成了一个大圈。原子一样时，这种接法也要算进去。这件事这里当已知，第 4 题要用。
 
 拿谐振子核对。记${b=\beta\hbar\omega}$。把${t=-i\beta\hbar}$代进[谐振子的传播子](lesson:physics.quantum-mechanics.path-integrals#thm-oscillator-kernel)，正弦成了$-i\sinh b$，余弦成了$\cosh b$。取${x=y}$，再对$x$做高斯积分（Gaussian integral）：
 
@@ -307,29 +333,31 @@ $$
 
 ### 隧穿：把势能翻过来
 
-粒子的能量低于垒顶时，没有哪条能量相同的真实的路穿得过去。换成:term[虚时间]{id="physics.quantum-mechanics.imaginary-time"}，就有了。
+粒子的能量$E$低于垒顶。经典的石子滚到半坡就退回来，能量只有这么多，就没有哪条真实的路穿得过去。那么在路径求和里，穿过去的那一份从哪里来？
 
-权重是$e^{-S_{\mathrm E}/\hbar}$，${S_{\mathrm E}=\int\bigl(\frac12m\dot x^2+V\bigr)\dd\tau}$。和普通的作用量比，$V$翻了号。所以让$S_{\mathrm E}$取驻值的，是粒子在势能$-V$里的经典运动。:term[势垒]{id="physics.quantum-mechanics.potential-barrier"}（potential barrier）翻过来是一个谷，它一路滚过去。
+换成:term[虚时间]{id="physics.quantum-mechanics.imaginary-time"}看。每条路的权重是$e^{-S_{\mathrm E}/\hbar}$，${S_{\mathrm E}=\int\bigl(\frac12m\dot x^2+V\bigr)\dd\tau}$。权重都是正的，最要紧的是$S_{\mathrm E}$最小的路。
 
-在垒里，能量$E$对应的这条路满足${\frac12m\dot x^2=V-E}$。代进去，
+和普通的作用量比，$V$翻了号。所以让$S_{\mathrm E}$取驻值的，是粒子在势能$-V$里的经典运动。:term[势垒]{id="physics.quantum-mechanics.potential-barrier"}（potential barrier）翻过来是一个谷，它一路滚过去。
+
+翻过来以后，守恒的是$\frac12m\dot x^2-V$，它等于$-E$。所以在垒里${\frac12m\dot x^2+V=m\dot x^2+E}$，而${m\dot x=\sqrt{2m(V-E)}}$。沿垒从一头积到另一头，历时$\tau$，
 
 $$
-S_{\mathrm E}=\int\sqrt{2m(V-E)}\,\dd x+E\tau .
+S_{\mathrm E}=\int m\dot x\,\dd x+E\tau=\int\sqrt{2m(V-E)}\,\dd x+E\tau .
 $$
 
-后一项只是能量$E$的状态本来就有的$e^{-E\tau/\hbar}$，除掉它。留下的因子是$e^{-\gamma}$，平方以后是$e^{-2\gamma}$，指数和[WKB 近似的](lesson:physics.quantum-mechanics.wkb-approximation#thm-wkb-tunneling)一样。这里只讲思路，指数前面的系数没有算。
+后一项里没有$V$，只有能量和历时。能量是$E$的状态，哪怕什么也没碰到，过了$\tau$也要乘上$e^{-E\tau/\hbar}$。要问的是垒那边的波是这边的几分之几，两边都有这一份，比的时候约掉了。
+
+留下的因子是$e^{-\gamma}$，${\gamma=\frac1\hbar\int\sqrt{2m(V-E)}\,\dd x}$。概率要平方，是$e^{-2\gamma}$，指数和[WKB 近似的](lesson:physics.quantum-mechanics.wkb-approximation#thm-wkb-tunneling)一样。
+
+拿数看一眼。电子碰上一道平顶的垒，垒顶比它的能量高$1\,\mathrm{eV}$，宽$0.5\,\mathrm{nm}$。这时${\gamma\approx2.6}$，$e^{-2\gamma}$约是千分之六。经典力学里，穿过去的概率是 0。
+
+这里只讲思路，指数前面的系数没有算。
 
 ## 几何图像
 
 ![三幅并排的示意图，每幅左右各有一个圆点。左幅中间是一层开了两条缝的板，两条折线各穿过一条缝。中幅有两层板，各开五条缝，画了三条折线，每条在每层板上穿过一条缝。右幅没有板，三条折线从左边的圆点弯弯曲曲走到右边的圆点](screens.svg)
 
 左边两条路，加两份。中间一共 25 条路，只画了三条。右边是:term[路径积分]{id="physics.quantum-mechanics.path-integral"}：每一刻的位置都可以是任何地方，折线多到数不清，仍旧一条加一份。右边横着的方向是时间，所以折线不往回走。
-
-![左右两幅。左幅是从 A 到 B 的一族路，横轴是时间，半途偏开的多少各不相同，中间七条是蓝色粗线，外面六条是灰色细线。右幅是许多支小箭头首尾相接连成的曲线，中间一段蓝色粗线从左下伸到右上，几乎是直的，两头的灰色细线各自绕成一个越来越小的圈，一条虚线连着两个圈的中心](cancel.svg)
-
-左边是正文里那一族路，蓝的几条，相位和直走的差不超过$\pi$。右边把每条路的$e^{i\Delta S/\hbar}$画成一支小箭头，照偏开的多少依次接起来。
-
-蓝色一段对应左边蓝线所在的一束，它已经从一头走到了另一头。灰的部分只在两头打转。虚线是全部加起来的结果。
 
 ## 例题
 
@@ -339,7 +367,7 @@ $$
 
 从平放转到直立，两路的相位差变了多少，条纹（fringes）移过几条？取${g=9.80\,\mathrm{m/s^2}}$，${m_{\mathrm n}=1.675\times10^{-27}\,\mathrm{kg}}$，${h=6.626\times10^{-34}\,\mathrm{J\cdot s}}$。
 
-**为什么想到这么做**：相位是作用量除以$\hbar$。重力很弱，本来该把真实的路重算一遍。可是真实的路让作用量取驻值，路稍稍弯一点，作用量不变到一阶。所以沿没有重力时的老路，把$-mgz$对时间积分就够了。
+**为什么想到这么做**：相位是作用量除以$\hbar$。重力很弱，本来该把真实的路重算一遍。可是真实的路让作用量取驻值，路稍稍弯一点，作用量只变一个二阶的小量。所以沿没有重力时的老路，把$-mgz$对时间积分就够了。
 
 **推导**：四边形的两条水平边长$\ell$，直立时高低差$H$，面积${A=H\ell}$。两条斜边，两路各走一条，走法相同，势能的贡献抵消。只有水平边不同。高的一路多出
 
@@ -355,7 +383,7 @@ $$
 
 代入，${\Delta\phi\approx59.8}$弧度，除以$2\pi$，约 9.5 条条纹。
 
-当年量到的是$54.3\pm2.0$弧度，小了约一成。主要的原因是仪器转动时，硅晶体被自己的重量压弯了一点点。后来的实验把这一份另外量出来扣掉，理论和实验只差约百分之一。
+当年量到的是$54.3\pm2.0$弧度，小了约一成。他们认为，主要的原因是仪器转动时，硅晶体被自己的重量压弯了一点点。后来的实验把这一份另外量出来扣掉，理论和实验只差约百分之一。
 
 白话：两路的高低只差几厘米，中子动能的变化不到百万分之一。它自己觉察不到，两路的步调却差出了将近十圈。
 
