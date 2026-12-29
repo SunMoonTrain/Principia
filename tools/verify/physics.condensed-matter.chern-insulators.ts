@@ -21,6 +21,13 @@ function currents(rxx: number, ryx: number): Point {
   const jy = -f / (rxx + f * ryx);
   return [(1 + ryx * jy) / rxx, jy];
 }
+/** 反过来：J = σE，电流只沿 x，求沿 x、y 的电场，也就是 ρxx 和 ρyx 的大小。 */
+function fields(sxx: number, sxy: number): Point {
+  // Jx = sxx Ex + sxy Ey = 1，Jy = −sxy Ex + sxx Ey = 0；高斯消去
+  const f = -sxy / sxx;
+  const ey = -f / (sxx - f * sxy);
+  return [(1 - sxy * ey) / sxx, ey];
+}
 
 // ---------- p2 ----------
 /** 实对称矩阵的本征值、本征矢（雅可比转动）。 */
@@ -262,15 +269,16 @@ const CRYSTALS: Crystal[] = [
  * 每条单行道：从哪个接点出来，依次走到哪里。缝上混匀，出来各有一半机会往两边。
  * 先求每个接点发出的电子落进各接点的份额，再由「小接点不进不出」解电势。
  */
-function halves(): number[] {
-  // 左半边 C = 1：样品在右手，顺时针；右半边反过来
+function halves(flipped: boolean): { seam: number; top: number; bottom: number; ends: number } {
+  // 左半边 C = 1：样品在右手，顺时针；右半边反过来。磁矩都翻过来时，上下对调
+  const [into, out] = flipped ? ['下', '上'] : ['上', '下'];
   const share = new Map<string, readonly (readonly [string, number])[]>([
-    ['左头', [['左上', 1]]],
-    ['左上', [['左下', 0.5], ['右下', 0.5]]], // 进缝，往下，混匀，再分到两边
-    ['左下', [['左头', 1]]],
-    ['右头', [['右上', 1]]],
-    ['右上', [['左下', 0.5], ['右下', 0.5]]],
-    ['右下', [['右头', 1]]],
+    ['左头', [[`左${into}`, 1]]],
+    [`左${into}`, [[`左${out}`, 0.5], [`右${out}`, 0.5]]], // 进缝，混匀，再分到两边
+    [`左${out}`, [['左头', 1]]],
+    ['右头', [[`右${into}`, 1]]],
+    [`右${into}`, [[`左${out}`, 0.5], [`右${out}`, 0.5]]],
+    [`右${out}`, [['右头', 1]]],
   ]);
   const names = [...share.keys()];
   // 左头 1、右头 0，小接点反复取成走进来的平均
@@ -284,38 +292,65 @@ function halves(): number[] {
   for (let step = 0; step < 100; step++) for (const n of names) if (!n.endsWith('头')) v.set(n, arriving(n));
   const current = v.get('左头')! - arriving('左头');
   agree(current, arriving('右头') - v.get('右头')!, 'p4：两头电流相等', 1e-12);
-  return [v.get('左上')! - v.get('右上')!, v.get('左下')! - v.get('右下')!, 1].map((x) => Math.abs(x / current));
+  const read = (a: string, b: string): number => Math.abs((v.get(a)! - v.get(b)!) / current);
+  return { seam: v.get(`左${out}`)!, top: read('左上', '右上'), bottom: read('左下', '右下'), ends: read('左头', '右头') };
 }
 
 export const verification: Verification = {
   lesson: 'physics.condensed-matter.chern-insulators',
   notes: {
-    p1: '由 E = ρJ 解电流。差千分之 9.5，σxx 是 0.097。第（3）问两个差的准确值之比是 56.3 万，用平方之比估是 56.8 万，填 56、57 都判对。把 σxx 直接填成 0.098 也在容差里，见审查报告。',
-    p2: '霍尔丹的格子长条，五段材料叠着放，数能量 0.05t 处各条缝上往右减往左。从上往下看圈的上半边，顺时针就是往右。得 1、−2、1；把「圆斑的边」猜成抵消（0）的判错。',
-    p3: '把五种晶体的原子、高低、磁矩摆出来，逐个试转动、镜子、上下翻、倒放和它们的搭配。A、D、E 都有一个动作逼着陈数反号，B、C 没有。B 另造一个模型（两种自旋各一份霍尔丹模型，质量是 Δ±h），陈数之和是 −1。C 若所有原子严格在一个平面里，上下翻再倒放就会把它逼成 0，题面「没有别的动作」把它排除了。',
-    p4: '缝上混匀后各有一半机会往两边，由份额解电势，得 2、0、2。',
+    p1: '由 E = ρJ 解电流：差千分之 9.51，σxx 是 0.0971。（3）由 J = σE 反解电场，ρyx = 1.00368，再代回去核。容差千分之 7：9.5、0.097、3.7 判对，把 σxx 当成 0.098、把差当成一成、把（3）的正负号弄反或者填 −3.5 都判错。',
+    p2: '霍尔丹的格子长条，几种材料叠着放，数能量 0.05t 处各条缝上往右减往左。从上往下看圈的上半边，顺时针就是往右。先这样量出每一种相邻的两块之间有几条、往哪边，再把五块的 243 种填法逐个试，只有两种合得上，头三块都是 1、−1、0，总和 −1 或 1。',
+    p3: '把五种晶体的原子、高低、磁矩摆出来，逐个试转动、镜子、上下翻、倒放和它们的搭配。A、D、E 都有一个动作逼着陈数反号，B、C 没有。B 另造一个模型（两种自旋各一份霍尔丹模型，质量是 Δ±h），陈数之和是 −1。C 若所有原子严格在一个平面里，上下翻再倒放就会把它逼成 0，题面写明原子高高低低，把它排除了。',
+    p4: '缝上混匀后各有一半机会往两边，由份额解电势。原来的摆法：缝出口 1/2，上边 2，下边 0，两头 2。磁矩都翻过来：上边 0，下边 2。',
   },
   compute() {
     // ---------- p1 ----------
-    const [now, later] = [currents(0.098, 1), currents(0.00013, 1)];
+    const now = currents(0.098, 1);
     const gap = 1000 * (1 - Math.abs(now[1]));
-    const byDifference = (1 - Math.abs(now[1])) / (1 - Math.abs(later[1])) / 1e4;
-    const bySquare = (0.098 / 0.00013) ** 2 / 1e4;
-    check(Math.abs(gap - 9.5) < 0.05 && Math.abs(now[0] - 0.097) < 5e-4, `p1：${gap}、${now[0]}`);
-    const tol = 2e-2;
-    check([9.5, 0.097, 56].every((x, i) => accepts([gap, now[0], byDifference][i]!, x, 1e-9, tol)) && accepts(byDifference, 57, 1e-9, tol) && !accepts(gap, 98, 1e-9, tol), 'p1：照两位有效数字填，判对；猜一成的判错');
-    check(Math.round(byDifference) === 56 && Math.round(bySquare) === 57, `p1（3）：两种读法 ${byDifference}、${bySquare} 万`);
+    const back = fields(0.096, 0.987);
+    const excess = 1000 * (Math.abs(back[1]) - 1);
+    const again = currents(back[0], Math.abs(back[1]));
+    check(Math.abs(again[0] - 0.096) < 1e-12 && Math.abs(Math.abs(again[1]) - 0.987) < 1e-12, `p1（3）：代回去 ${again}`);
+    const tol = 7e-3;
+    const want = [gap, now[0], excess];
+    check([9.5, 0.097, 3.7].every((x, i) => accepts(want[i]!, x, 1e-9, tol)), `p1：照两位有效数字填，判对 ${want}`);
+    check(!accepts(gap, 98, 1e-9, tol) && !accepts(now[0], 0.098, 1e-9, tol) && ![-3.7, -3.5, 3.5, 13].some((x) => accepts(excess, x, 1e-9, tol)), 'p1：常见错法判错');
 
     // ---------- p2 ----------
     const plus: Region = { stagger: 0, twist: 0.2 };
     const minus: Region = { stagger: 0, twist: -0.2 };
     const plain: Region = { stagger: 1.5, twist: 0 };
     [plus, minus, plain].forEach((r, i) => check(Math.abs(chern(r) - [1, -1, 0][i]!) < 1e-6, `p2：材料的陈数 ${chern(r)}`));
-    // 从下往上：坏掉的小块、圆斑、膜，再往上是真空。看的都是每一圈的上半边
-    const rows = 24;
-    const found = lanes(rows, (r) => (r < 7 ? plain : r < 16 ? minus : plus), [3, 11, 20], 0.05);
-    check(found[0] === 0, `p2：普通绝缘体的下边不留净的路 ${found}`);
-    const rings = [found[3]!, found[2]!, found[1]!];
+    // 每条长条从下往上三段，再往上是真空。看的是每一圈的上半边：下面一段是圈里，上面一段是圈外
+    const stuff = new Map<number, Region>([[1, plus], [0, plain], [-1, minus]]);
+    const ring = new Map<string, number>();
+    const learn = (inner: number | string, outer: number | string, n: number): void => {
+      const key = `${inner}|${outer}`;
+      check(ring.get(key) === undefined || ring.get(key) === n, `p2：${key} 两次数得不一样`);
+      ring.set(key, n);
+    };
+    for (const order of [[0, -1, 1], [0, 1, -1], [1, 0, -1], [-1, 0, 1]] as const) {
+      const found = lanes(24, (r) => stuff.get(order[r < 7 ? 0 : r < 16 ? 1 : 2])!, [3, 11, 20], 0.05);
+      if (order[0] === 0) learn(0, '外', -found[0]!);
+      learn(order[0], order[1], found[1]!);
+      learn(order[1], order[2], found[2]!);
+      learn(order[2], '外', found[3]!);
+    }
+    const seen = [1, 2, 1, 1, 2];
+    const three = [1, 0, -1];
+    const fits: { blocks: number[]; sum: number }[] = [];
+    for (let code = 0; code < 3 ** 5; code++) {
+      const blocks = seen.map((_, i) => three[Math.floor(code / 3 ** i) % 3]!);
+      // 隔着缝整数一样，净数是 0，和看见的不符
+      const turns = blocks.map((x, i) => (i > 0 && x === blocks[i - 1] ? 0 : ring.get(`${x}|${i === 0 ? '外' : blocks[i - 1]}`)!));
+      if (turns[0] === 1 && turns.every((n, i) => Math.abs(n) === seen[i])) fits.push({ blocks, sum: turns.reduce((x, y) => x + y, 0) });
+    }
+    const heads = new Set(fits.map(({ blocks }) => blocks.slice(0, 3).join()));
+    check(heads.size === 1, `p2：头三块定得死 ${[...heads].join('；')}`);
+    const sums = [...new Set(fits.map(({ sum }) => sum))].sort((x, y) => x - y);
+    check(sums.length === 2, `p2：总数 ${sums}`);
+    const rings = [...fits[0]!.blocks.slice(0, 3), fits.length, ...sums];
 
     // ---------- p3 ----------
     const free = CRYSTALS.map((c) => signs(c).every((s) => s === 1));
@@ -329,13 +364,14 @@ export const verification: Verification = {
     check(Math.abs(both[0]!) < 1e-6 && Math.abs(both[1]! + 1) < 1e-6, `p3：B 的模型 ${both}`);
 
     // ---------- p4 ----------
-    const readings = halves();
+    const [before, after] = [halves(false), halves(true)];
+    check(Math.abs(before.top - 2) < 1e-9 && Math.abs(before.bottom) < 1e-9, `p4：上边 2、下边 0，和题面量到的合 ${before.top}、${before.bottom}`);
 
     return {
-      p1: { type: 'tuple', value: [gap, now[0], byDifference] },
+      p1: { type: 'tuple', value: want },
       p2: { type: 'tuple', value: rings },
       p3: { type: 'choice', value: chosen(free) },
-      p4: { type: 'tuple', value: readings },
+      p4: { type: 'tuple', value: [before.seam, before.ends, after.top, after.bottom] },
     };
   },
 };

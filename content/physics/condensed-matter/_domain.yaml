@@ -771,7 +771,7 @@ glossary:
     en: |
       Hall resistance
     brief: |
-      二维的一层电子做成长条，通电流$I$，磁场垂直穿过，隔着长条在两条对边上量到的电压除以$I$。它和长条的宽窄无关。
+      二维的一层电子做成长条，通电流$I$，在磁场里或者材料有磁性时，隔着长条在两条对边上量到的电压除以$I$。它和长条的宽窄无关。
     definedIn: physics.condensed-matter.integer-quantum-hall
     anchor: def-hall-resistance
   - id: physics.condensed-matter.landau-level
