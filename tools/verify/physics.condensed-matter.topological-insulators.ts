@@ -1,6 +1,6 @@
 // 独立验算 physics.condensed-matter.topological-insulators 的 p1–p4（简单题、中等题）。
 // 不套讲解的「相邻两只接点之间一只电阻」：p1 把样品画在格子上，沿边界走一圈找出每条路从哪只接点到哪只接点，两个方向各放一条单行道，再数电子；
-// p2 把每样东西最低的几个状态摆出来，加随机的、守时间反演的势，看最低一级劈不劈得开；p3 直接算；p4 逐个试藏几只接点。
+// p2 把每样东西最低的几个状态摆出来，加随机的、守时间反演的势，看最低一级劈不劈得开；p3 用尺子一格一格试（温度从低往上扫、逐个 Z 连乘四次），再和一步算出的比；p4 逐个试藏几只接点。
 // 单独运行：npx tsx tools/verify/physics.condensed-matter.topological-insulators.ts
 
 import { fileURLToPath } from 'node:url';
@@ -191,7 +191,7 @@ export const verification: Verification = {
   notes: {
     p1: '样品画在格子上，沿边界走出每条路：没挖通的缝自己绕成一圈，碰不到接点；挖通 n 条得 2n+2 条路。每条路放两条方向相反的单行道，数电子得 12.9、6.45；第 12 条缝挖通才到 0.992 千欧，11 条是 1.075。',
     p2: '数电子：15、16、54、62、55。再把最低的一组状态摆出来，加 40 组随机的、守时间反演的势：A、E 的最低一级每次都是两重，B、C、D 每次都是单独一个。',
-    p3: '0.4896 开；两个估计差 4.90 倍和 42.2 倍。四次方：硅 1.25、锗 34、锡 204、铅 1472 meV，门槛 258.6 meV，锡只有 7.9 倍，差一点，轻的里头一个够的是铅。',
+    p3: '同一把尺子（热能不超过能隙的十分之一）：2.4 开的一条给 0.24，合题面；量到的给 0.04896 开。两个估计差 4.90 倍和 42.2 倍。四次方：硅 1.25、锗 34、锡 204、铅 1472 meV，300 开的门槛 258.6 meV，锡只有 7.9 倍，轻的里头一个够的是铅。铋 83 号给 1.545 电子伏，是量到的 0.8 的 1.93 倍。',
     p4: '上下各藏 0 到 60 只逐个试，四舍五入到 36.9 的只有 1 和 4 只，一共 5 只（10/7 份）。断一条，剩下的是 2 段 51.6 或 5 段 129。（3）沿边 N 段、各走一半电流，读数是 N/2，N=20/3，每段 3.0 微米。',
   },
   compute() {
@@ -221,7 +221,19 @@ export const verification: Verification = {
     const misses = [ratio(2.4, kelvin), ratio(1e-6, gap)];
     const family = [6, 14, 32, 50, 82];
     const enough = family.filter((z) => gap * (z / 6) ** 4 >= 10 * kB * 300);
-    const p3 = [kelvin, Math.min(...misses), enough[0]!];
+    // 尺子：最高能用到几开。一边直接除，一边从低往上扫，扫到热能超过十分之一为止
+    const warmest = (g: number): number => {
+      let step = 0;
+      while (10 * kB * (step + 1) * 1e-6 <= g) step++;
+      return step * 1e-6;
+    };
+    agree(warmest(2.4 * kB), 0.24, 'p3：凯恩和梅莱的 0.24 开', 1e-4);
+    agree(warmest(gap), kelvin / 10, 'p3：尺子', 1e-4);
+    // 四次方：从 6 号起一号一号往上乘 (Z+1)⁴/Z⁴
+    let climbed = gap;
+    for (let z = 6; z < 83; z++) climbed *= ((z + 1) / z) ** 4;
+    const p3 = [kelvin / 10, Math.min(...misses), enough[0]!, gap * (83 / 6) ** 4];
+    agree(climbed, p3[3]!, 'p3：铋', 1e-9);
 
     // ---------- p4 ----------
     const fits: [number, number][] = [];
@@ -243,7 +255,7 @@ export const verification: Verification = {
     // 照题面的位数填，判对；常见的错法判错
     const TOL = 6e-3;
     check([12.9, 6.45, 12].every((x, i) => accepts(p1[i]!, x, TOL)) && ![11, 13].some((x) => accepts(p1[2]!, x, TOL)), 'p1：判题');
-    check([0.49, 4.9, 82].every((x, i) => accepts(p3[i]!, x, TOL)) && !accepts(p3[1]!, 42, TOL), 'p3：判题');
+    check([0.049, 4.9, 82, 1.5].every((x, i) => accepts(p3[i]!, x, 3e-2)) && !accepts(p3[0]!, 0.49, 3e-2) && !accepts(p3[1]!, 42, 3e-2) && !accepts(p3[2]!, 50, 3e-2) && !accepts(p3[3]!, 0.8, 3e-2), 'p3：判题');
     check([5, 51.6, 129, 3.0].every((x, i) => accepts(p4[i]!, x, TOL)) && ![7, 4].some((x) => accepts(p4[0]!, x, TOL)) && ![6, 1.5, 3.3].some((x) => accepts(p4[3]!, x, TOL)), 'p4：判题');
 
     return {

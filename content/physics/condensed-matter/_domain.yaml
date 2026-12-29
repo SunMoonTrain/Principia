@@ -933,7 +933,7 @@ glossary:
     en: |
       time reversal
     brief: |
-      把运动像录像那样倒着放：位置不变，动量、角动量、自旋都反号，$i$换成$-i$。对电子做两遍，状态变号。
+      把运动像录像那样倒着放：位置不变，动量、角动量、自旋都反号，$i$换成$-i$。对一个电子做两遍，状态变号。
     definedIn: physics.condensed-matter.topological-insulators
     anchor: def-time-reversal
   - id: physics.condensed-matter.kramers-degeneracy
