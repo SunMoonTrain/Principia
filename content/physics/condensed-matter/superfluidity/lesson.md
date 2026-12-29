@@ -5,10 +5,10 @@ title: |
 goal: |
   会用朗道判据求出超流能跑多快，说明理想气体的凝聚为什么不是超流，并用两种流体解释喷泉效应。
 prerequisites: [physics.condensed-matter.phonons, physics.quantum-mechanics.second-quantization, physics.thermal-physics.bose-einstein-condensation]
-minutes: 108
+minutes: 119
 summary: |
   流得慢，放不出激发，就没有阻力；快到哪里为止，看激发谱。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -74,8 +74,10 @@ status: written
 
 边界情况：液体没有格子，平移多远都一样。所以这里的$\vb p$是真的动量，不像[晶体动量](lesson:physics.condensed-matter.phonons#def-crystal-momentum)那样可以差一个$\hbar\vb G$。
 
+同一个$p$要是有好几种激动，能量各不相同，后面的判据就拿最低的一种。没有最低的，就拿下确界（infimum）。
+
 ::anchor{id="thm-landau-criterion"}
-**定理（朗道判据，Landau criterion）**　均匀的液体处在绝对零度，整体不动，能收下能量的办法只有放出元激发，能量是$\varepsilon(p)$，${p>0}$。记$v_{\mathrm c}$为${\frac{\varepsilon(p)}p}$的最小值，取不到最小值时，取下确界（infimum）。那么物体以速率${V<v_{\mathrm c}}$穿过液体时，一个元激发也放不出，不会慢下来。$v_{\mathrm c}$叫作:term[朗道临界速度]{id="physics.condensed-matter.landau-critical-velocity"}（Landau critical velocity）。
+**定理（朗道判据，Landau criterion）**　均匀的液体处在绝对零度，整体不动，能收下能量的办法只有放出元激发，能量是$\varepsilon(p)$，${p>0}$。记$v_{\mathrm c}$为${\frac{\varepsilon(p)}p}$的最小值，取不到最小值时，取下确界。那么物体以速率${V<v_{\mathrm c}}$穿过液体时，一个元激发也放不出，不会慢下来。$v_{\mathrm c}$叫作:term[朗道临界速度]{id="physics.condensed-matter.landau-critical-velocity"}（Landau critical velocity）。
 
 :::proof
 **证明**：物体的质量是$M$，速度是$\vb V$。放出一个动量是$\vb p$的元激发，自己的动量变成${M\vb V-\vb p}$。它少掉的动能，要正好等于$\varepsilon(p)$：
@@ -86,7 +88,9 @@ $$
 
 ${\vb V\cdot\vb p\le Vp}$，所以${V\ge\frac{\varepsilon(p)}p+\frac p{2M}}$，比$v_{\mathrm c}$大。
 
-一次放出几个，也一样。总动量记作$\vb P$，能量之和不小于$v_{\mathrm c}$乘各份动量的大小之和，也就不小于$v_{\mathrm c}|\vb P|$。同样的算式给出${V>v_{\mathrm c}}$。
+一次放出几个，也一样。总动量记作$\vb P$，能量之和不小于$v_{\mathrm c}$乘各份动量的大小之和，也就不小于$v_{\mathrm c}|\vb P|$。${\vb P\ne0}$时，同样的算式给出${V>v_{\mathrm c}}$。
+
+${\vb P=0}$时，物体的动能没有变，拿不出能量。${v_{\mathrm c}>0}$时，各份的能量却都大于 0，账也做不平。${v_{\mathrm c}=0}$时，没有比它慢的物体，定理什么也没有说。
 :::
 
 读法：在$\varepsilon$对$p$的图上，从原点画一条斜率是$V$的直线。直线整条在曲线下面，物体就什么也放不出。慢慢抬高直线，头一次碰到曲线时的斜率，就是$v_{\mathrm c}$。
@@ -122,7 +126,9 @@ $p$取得多小都行，所以${v_{\mathrm c}=0}$。
 
 读法：上百万个原子共用一个函数，它自己就成了一种看得见的波。边界情况：这里说「几乎都」。液氦里只有约一成，下面的式子就不能照搬。
 
-设排斥只在碰到时才有，写作${U(\vb r-\vb r')=g\,\delta(\vb r-\vb r')}$，${g>0}$。原子的数密度是$n$时，每个原子因为旁边有别的原子，要多出能量$gn$。
+设排斥只在碰到时才有，写作${U(\vb r-\vb r')=g\,\delta(\vb r-\vb r')}$，${g>0}$。原子的数密度是$n$时，再添一个同样状态的原子，要多付能量$gn$。
+
+$gn$不是每个原子平均摊到的能量。两个原子之间的一份，只能算一次，摊下来每个原子是$\frac12gn$。
 
 $\phi$照什么方程变？[场算符的方程](lesson:physics.quantum-mechanics.second-quantization#thm-field-equation)只管没有作用的粒子。把[两体算符](lesson:physics.quantum-mechanics.second-quantization#thm-two-body-operator)也放进去，照同一个算法取对易子（commutator），多出一项：
 
@@ -157,10 +163,12 @@ $$
 \hbar\pdv at=-\frac{\hbar^2}{2m}\lap b,\qquad \hbar\pdv bt=\frac{\hbar^2}{2m}\lap a-2gna .
 $$
 
+$2gn$是这样来的。把$g|\phi|^2\phi$展开，实部的一次项是$3gna$。左边对$e^{-ignt/\hbar}$求导，也送来一份$gna$。两边相减，剩$2gna$。
+
 前一式说，流得不匀，密度就变。后一式说，密度不匀，又回过来推着流动变。两件事互相推，就振动起来。
 
 ::anchor{id="thm-bogoliubov-spectrum"}
-**定理（博戈留波夫谱，Bogoliubov spectrum）**　均匀、稀薄的玻色气体处在绝对零度，几乎全部凝聚。排斥很弱，只在碰到时才有，每个原子因此多出能量$gn$，${g>0}$。那么动量是${p=\hbar k}$的元激发，能量是${E=\sqrt{\varepsilon_k(\varepsilon_k+2gn)}}$，${\varepsilon_k=\frac{\hbar^2k^2}{2m}}$。它的:term[朗道临界速度]{id="physics.condensed-matter.landau-critical-velocity"}是${v_{\mathrm c}=\sqrt{\frac{gn}m}}$，正好等于长波的声速。
+**定理（博戈留波夫谱，Bogoliubov spectrum）**　均匀、稀薄的玻色气体处在绝对零度，几乎全部凝聚。排斥很弱，只在碰到时才有，再添一个原子因此要多付能量$gn$，${g>0}$。那么动量是${p=\hbar k}$的元激发，能量是${E=\sqrt{\varepsilon_k(\varepsilon_k+2gn)}}$，${\varepsilon_k=\frac{\hbar^2k^2}{2m}}$。它的:term[朗道临界速度]{id="physics.condensed-matter.landau-critical-velocity"}是${v_{\mathrm c}=\sqrt{\frac{gn}m}}$，正好等于长波的声速。
 
 :::proof
 **证明**：取波矢是$\vb k$的起伏，$\lap$就换成$-k^2$，两式成为
@@ -190,7 +198,7 @@ $$
 
 ### 换成算符，还是那两条方程
 
-上面把$\hat\psi$当成了数，能量按份收就没有来历。现在换成[产生、湮灭算符](lesson:physics.quantum-mechanics.second-quantization#def-creation-operator)，一对一对地算。
+绝对零度时，为什么还有原子不在最低的状态里？液氦里九成都不在。把$\hat\psi$当成一个数，看不出缘故，能量按份收也没有来历。两件事都要留着[产生、湮灭算符](lesson:physics.quantum-mechanics.second-quantization#def-creation-operator)来算。
 
 箱子体积是$V$，对边首尾相接，状态用波矢$\vb k$来编。碰一次，取走两个原子，再放回两个，总动量不变：
 
@@ -202,13 +210,29 @@ ${\vb k=0}$的状态里原子极多，个数记作$N_0$。照前面的理由，�
 
 四个算符里，至少两个要落在${\vb k=0}$上，这一项才大。留下来的有两类。
 
-一类是${\hat a_{\vb k}^\dagger\hat a_{\vb k}}$，有四种配法，每种$\frac{gn}2$，共$2gn$。可是原子总数固定，$\vb k$上多一个，凝聚体就少一个，省下$gn$。合起来多付$gn$。
+一类是${\hat a_{\vb k}^\dagger\hat a_{\vb k}}$，一个凝聚的原子和一个$\vb k$上的相碰，碰完还是这两样。取走时，$\vb k$上的那个可以排在前，也可以排在后。放回时也一样，二乘二是四种配法：
+
+$$
+\hat a_0^\dagger\hat a_{\vb k}^\dagger\hat a_{\vb k}\hat a_0,\quad\hat a_{\vb k}^\dagger\hat a_0^\dagger\hat a_{\vb k}\hat a_0,\quad\hat a_0^\dagger\hat a_{\vb k}^\dagger\hat a_0\hat a_{\vb k},\quad\hat a_{\vb k}^\dagger\hat a_0^\dagger\hat a_0\hat a_{\vb k} .
+$$
+
+每种的系数是${\frac{gN_0}{2V}\approx\frac{gn}2}$，共$2gn$。
+
+可是原子总数$N$固定，$\vb k$上多一个，凝聚体就少一个。四个算符都落在 0 上的那一项，也跟着变：
+
+$$
+\frac g{2V}N_0^2=\frac g{2V}\Bigl(N-\sum_{\vb k\ne0}\hat a_{\vb k}^\dagger\hat a_{\vb k}\Bigr)^2\approx\frac{gn}2N-gn\sum_{\vb k\ne0}\hat a_{\vb k}^\dagger\hat a_{\vb k} .
+$$
+
+这里省下$gn$。一增一减，合起来多付$gn$。
 
 另一类是两个凝聚的原子相碰，一个去$\vb k$，一个去$-\vb k$，或者倒过来。于是，除去一个常数，
 
 $$
 \hat H\approx\sum_{\vb k\ne0}\Bigl[(\varepsilon_k+gn)\hat a_{\vb k}^\dagger\hat a_{\vb k}+\frac{gn}2\bigl(\hat a_{\vb k}^\dagger\hat a_{-\vb k}^\dagger+\hat a_{-\vb k}\hat a_{\vb k}\bigr)\Bigr] .
 $$
+
+式子里有一次放两个的项。照[个数守恒的定理](lesson:physics.quantum-mechanics.second-quantization#thm-number-conservation)，取和放的个数不等，${\vb k\ne0}$的原子个数就不守恒。那两个原子是从凝聚体里来的。凝聚体已经当成了数，像一座取不完的仓库。
 
 取海森伯绘景（Heisenberg picture）。由${i\hbar\dv{}t\hat a_{\vb k}=\comm{\hat a_{\vb k}}{\hat H}}$，
 
@@ -224,6 +248,12 @@ $$
 
 拿$\hat X$当$2a$，拿另一个当$2ib$，正是上一小节的那两条。$\hat X$是密度的起伏，$\hat Y$是相位的起伏。
 
+两样互相推着变，像[谐振子](lesson:physics.quantum-mechanics.oscillator-ladder)的位置和动量。那里的升降算符，是先把两样各自缩放到一样大，再加起来。
+
+照样办。把$\hat X$乘上$\sqrt{\frac E{\varepsilon_k}}$，把$\hat Y$乘上它的倒数。${\varepsilon_k+2gn}$就是$\frac{E^2}{\varepsilon_k}$，所以两条方程的系数都成了$E$。
+
+加起来的那个算符，随时间只转相位。下面的$\frac12$，是为了让对易子正好是 1。
+
 ::anchor{id="thm-bogoliubov-transformation"}
 **定理（博戈留波夫变换，Bogoliubov transformation）**　设$\hat a_{\vb k}$是玻色子的湮灭算符，${gn>0}$，${\hat H=\sum_{\vb k\ne0}\hat h_{\vb k}}$，${\hat h_{\vb k}=(\varepsilon_k+gn)\hat a_{\vb k}^\dagger\hat a_{\vb k}+\frac{gn}2(\hat a_{\vb k}^\dagger\hat a_{-\vb k}^\dagger+\hat a_{-\vb k}\hat a_{\vb k})}$。记${\hat X=\hat a_{\vb k}+\hat a_{-\vb k}^\dagger}$，${\hat Y=\hat a_{\vb k}-\hat a_{-\vb k}^\dagger}$，规定${\hat\beta_{\vb k}=\frac12\sqrt{\frac E{\varepsilon_k}}\,\hat X+\frac12\sqrt{\frac{\varepsilon_k}E}\,\hat Y}$，$E$是博戈留波夫谱。那么$\hat\beta$满足玻色子的对易关系，而且${\hat H=\sum_{\vb k\ne0}E\,\hat\beta_{\vb k}^\dagger\hat\beta_{\vb k}}$加一个常数。
 
@@ -238,14 +268,16 @@ $$
 
 ${\comm{\hat\beta_{\vb k}}{\hat\beta_{\vb k}^\dagger}=u^2-w^2=1}$。$\hat\beta_{\vb k}$和$\hat\beta_{-\vb k}$的对易子是${uw-wu=0}$，波矢不相关的当然对易。
 
-所以${\hat H-\sum E\hat\beta^\dagger\hat\beta}$和每个$\hat\beta$、$\hat\beta^\dagger$都对易。原来的产生、湮灭算符可以由它们倒解出来，也就都和它对易。它又只含两个算符的乘积，所以只能是一个常数。
+所以${\hat H-\sum E\hat\beta^\dagger\hat\beta}$和每个$\hat\beta$、$\hat\beta^\dagger$都对易。原来的产生、湮灭算符可以由它们倒解出来，也就都和它对易。
+
+它只含两个算符的乘积。里面要是还剩一项，拿它和某个产生或湮灭算符取对易子，就会得出一个算符，不是 0。所以它只能是一个常数。
 :::
 
 读法：$\hat\beta^\dagger\hat\beta$的取值是${0,1,2,\dots}$，能量就是一份份的$E$。上一小节欠的一步补上了。
 
 $\hat\beta_{\vb k}^\dagger$是两种做法的叠加（superposition）：在$\vb k$上放一个原子，或者从$-\vb k$上取走一个。两种做法给液体添的动量都是$\hbar\vb k$。所以一个元激发不是一个原子，是许多原子合起来的一份动作。
 
-边界情况：能量最低的状态里，每个$\hat\beta_{\vb k}$都取不出东西，${\hat a_{\vb k}}$却不是。绝对零度时，也有原子被撞到别的状态里。稀薄的气体里通常只有百分之一上下，液氦里排斥太强，有九成左右。
+这一小节开头的问题，也有了答案。能量最低的状态里，每个$\hat\beta_{\vb k}$都取不出东西，$\hat a_{\vb k}$却取得出。两个凝聚的原子一碰，就有一对去了$\vb k$和$-\vb k$，绝对零度也拦不住。稀薄的气体里这样的原子通常不到百分之一，液氦里排斥太强，有九成左右。
 
 前面那个疙瘩就松开了。没有阻力的是整个液体，因为整个液体没有便宜的激发可放。落在最低状态的原子有几成，是另一笔账。
 
@@ -280,7 +312,7 @@ $$
 
 低于这条线，离子几乎不受拖，一路加速。越过它，阻力忽然出现。
 
-1985 年，他们冷到约$80\,\mathrm{mK}$，压强取 13 到 25 个大气压上下，由阻力倒推临界速度。结果和照旋子的坑算出来的差不到$1.5\%$。朗道的判据，等了四十四年，量准了。
+1985 年，他们冷到约$80\,\mathrm{mK}$，压强取 13 到 25 个大气压上下，由阻力倒推临界速度。结果和照旋子的坑算出来的差不到$1.5\%$，只是随压强变的快慢，量到的比算的陡一些。朗道的判据，等了四十四年，量准了。
 
 ### 普通的那一份是什么
 
@@ -290,9 +322,9 @@ $$
 
 细缝里，元激发撞在壁上，停住了。底子流得比$v_{\mathrm c}$慢，放不出新的元激发，就照样滑过去。
 
-也看得出为什么$1\,\mathrm K$时普通部分只剩$0.7\%$。一个:term[旋子]{id="physics.condensed-matter.roton"}要$8.6\,\mathrm K$，冷到这里已经很少。余下的:term[声子]{id="physics.condensed-matter.phonon"}个数按$T^3$减少，动量也小。
+也看得出为什么$1\,\mathrm K$时普通部分只剩$0.7\%$。一个:term[旋子]{id="physics.condensed-matter.roton"}要$8.6\,\mathrm K$，冷到这里已经很少。
 
-于是:term[二流体模型]{id="physics.condensed-matter.two-fluid-model"}有了来历。朗道由一条激发谱算出$\rho_{\mathrm n}$、熵和热容，互相对得上，这比单说「有两份」强得多。
+于是:term[二流体模型]{id="physics.condensed-matter.two-fluid-model"}有了来历。知道了激发谱，$\rho_{\mathrm n}$、熵和热容就都能由它算，不用一样一样另设。
 
 ### 热的一头压强高
 
@@ -328,7 +360,7 @@ $\mu$随温度和压强变。由${G=\mu N}$和[$G$的微分](lesson:physics.ther
 
 ### 这些结果管到哪里
 
-- 朗道判据只用能量和动量守恒，对哪种液体都行。靠不靠得住，看激发有没有漏算。
+- 朗道判据只用能量和动量守恒，绝对零度的均匀液体都能用。靠不靠得住，看收能量的办法有没有漏算。
 - 博戈留波夫谱只管稀薄、排斥很弱的气体，实验合得很好。液氦里它只剩大意：小动量的激发是声音。
 - 液氦-3 的原子是费米子，要冷到千分之几开才:term[超流]{id="physics.condensed-matter.superfluidity"}。原子得先结成对，和电子在:term[超导]{id="physics.condensed-matter.superconductivity"}体里的办法相近，见[库珀对与 BCS 理论](lesson:physics.condensed-matter.bcs-theory)。
 
@@ -357,7 +389,7 @@ sliders:
     step: 0.01
     default: 0.6
     label: |
-      每个原子的排斥能$gn$
+      再添一个原子要多付的能量$gn$
 :::
 
 横轴（图上写作 x）是动量，纵轴（图上写作 y）是能量，单位取得使单个原子的能量正好是$x^2$。直线从下面贴着曲线的开头，斜率就是临界速度。
@@ -368,7 +400,7 @@ sliders:
 
 ### 例 1　同一团原子，听它和踢它
 
-2002 年，以色列魏茨曼研究所的人用两束激光去碰一团凝聚的铷-87。每次给它一份选定的动量，再看它收下多少能量。团的中心，每个原子的排斥能$gn$折成频率是${\frac{gn}h=1.91\,\mathrm{kHz}}$。原子质量取$1.443\times10^{-25}\,\mathrm{kg}$，温度低得可以当成绝对零度。
+2002 年，以色列魏茨曼研究所的人用两束激光去碰一团凝聚的铷-87。每次给它一份选定的动量，再看它收下多少能量。在团的中心，再添一个原子要多付的能量$gn$，折成频率是${\frac{gn}h=1.91\,\mathrm{kHz}}$。原子质量取$1.443\times10^{-25}\,\mathrm{kg}$，温度低得可以当成绝对零度。
 
 （1）照均匀气体算，中心的临界速度是多少？
 
@@ -390,7 +422,7 @@ $$
 \sqrt{0.0638\times3.884}\,\mathrm{kHz}\approx0.498\,\mathrm{kHz},\qquad\sqrt{9.18\times13.00}\,\mathrm{kHz}\approx10.9\,\mathrm{kHz} .
 $$
 
-长的那种，照声音算是${\frac{v_{\mathrm c}}\lambda\approx0.494\,\mathrm{kHz}}$，几乎一样。照单个原子算只有$0.064\,\mathrm{kHz}$，差七倍多。它是声音。
+长的那种，照声音算是${\frac{v_{\mathrm c}}\lambda\approx0.494\,\mathrm{kHz}}$，几乎一样。照单个原子算只有$0.064\,\mathrm{kHz}$，声音的估计是它的近八倍。它是声音。
 
 短的那种，照单个原子算是$9.18\,\mathrm{kHz}$。再添上$gn$的一份，是$11.1\,\mathrm{kHz}$，只差百分之二。它是一个被踢出去的原子。
 
@@ -416,7 +448,13 @@ $$
 
 千分之一开，换来将近三厘米。
 
-（2）每穿过去一单位质量，带走熵$s_{\mathrm s}$，两边的内能除了$\mu$那一份，还各改变$Ts_{\mathrm s}$。流动停下的条件变成
+（2）这里的$\mu$按单位质量算。每穿过去一单位质量，带走熵$s_{\mathrm s}$。一边的内能少掉${\mu+Ts_{\mathrm s}}$，另一边多出同样写法的一份，$\mu$、$T$各取自己那边的。流动停下，两份相等：
+
+$$
+\Delta\mu+s_{\mathrm s}\,\Delta T=0 .
+$$
+
+喷泉效应的证明给出${\Delta\mu=-s\,\Delta T+\frac{\Delta P}\rho}$，代进去，
 
 $$
 -s\,\Delta T+\frac{\Delta P}\rho+s_{\mathrm s}\,\Delta T=0 ,
@@ -424,11 +462,11 @@ $$
 
 所以${\Delta P=\rho(s-s_{\mathrm s})\Delta T}$，液面差变小。
 
-$s$还能用另一种办法量：从最低的温度起，一点点加热，把热量除以温度加起来。两种办法给出同一个$s$，$s_{\mathrm s}$就是 0。后来的测量正是这样。一把尺子量高度，竟量出了一份液体没有熵。
+$s$还能用另一种办法量：从最低的温度起，一点点加热，把热量除以温度加起来。两种办法给出同一个$s$，在量得准的范围里，$s_{\mathrm s}$就是 0。后来的测量正是这样。一把尺子，加上一次量热，竟量出了一份液体没有熵。
 
 ## 常见误区
 
 - 「凝聚了，就是超流。」没有作用的气体在绝对零度全部凝聚，临界速度却是 0。要有排斥，小动量的激发才贵得起来。
 - 「液氦有一成原子凝聚，所以有一成是:term[超流]{id="physics.condensed-matter.superfluidity"}的。」两个比例说的不是一回事。接近绝对零度时，前者约一成，后者是全部。
 - 「$8.6\,\mathrm K$比$2.17\,\mathrm K$高，所以液氦里没有:term[旋子]{id="physics.condensed-matter.roton"}。」少，不等于没有。旋子的动量在一个球壳上，那里状态极多，$1\,\mathrm K$以上普通部分主要就是它。
-- 「超流的临界速度是一个定数。」同一种液体，管子粗细、障碍的样子、加不加压都会改它，因为先冒出来的激发不同。朗道的$58\,\mathrm{m/s}$是没有加压时旋子的那条线。
+- 「超流的临界速度是一个定数。」同一种液体，管子粗细、障碍的样子、加不加压都会改它，因为先冒出来的东西不同，有时是旋子，有时是涡旋。朗道的$58\,\mathrm{m/s}$是没有加压时旋子的那条线。
