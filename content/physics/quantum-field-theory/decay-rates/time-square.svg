@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" font-size="14" fill="currentColor">
+  <!-- 方块边长 200：左下角 (70,250)，右上角 (270,50)。横轴 t2，竖轴 t1。对角线以上 t1 > t2。 -->
+  <path d="M70 250L70 50L270 50Z" fill="var(--accent, #2563eb)" fill-opacity="0.18"/>
+  <path d="M70 50L270 50L270 250L70 250Z" stroke="currentColor" stroke-width="1.6" fill="none"/>
+  <path d="M70 250L270 50" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4" fill="none"/>
+  <text x="58" y="255" text-anchor="end">0</text>
+  <text x="58" y="55" text-anchor="end" font-style="italic">t</text>
+  <text x="270" y="272" text-anchor="middle" font-style="italic">t</text>
+  <text x="170" y="282" text-anchor="middle"><tspan font-style="italic">t</tspan>₂</text>
+  <text x="44" y="155" text-anchor="middle"><tspan font-style="italic">t</tspan>₁</text>
+  <text x="128" y="102" text-anchor="middle"><tspan font-style="italic">t</tspan>₁ 晚</text>
+  <text x="128" y="126" text-anchor="middle"><tspan font-style="italic">W</tspan>(<tspan font-style="italic">t</tspan>₁)<tspan font-style="italic">W</tspan>(<tspan font-style="italic">t</tspan>₂)</text>
+  <text x="214" y="196" text-anchor="middle"><tspan font-style="italic">t</tspan>₂ 晚</text>
+  <text x="214" y="220" text-anchor="middle"><tspan font-style="italic">W</tspan>(<tspan font-style="italic">t</tspan>₂)<tspan font-style="italic">W</tspan>(<tspan font-style="italic">t</tspan>₁)</text>
+
+  <path d="M370 90L596 90" stroke="currentColor" stroke-width="1.6" fill="none"/>
+  <path d="M588 85L598 90L588 95" stroke="currentColor" stroke-width="1.6" fill="none"/>
+  <text x="600" y="72" text-anchor="end">时间</text>
+  <circle cx="420" cy="90" r="5"/>
+  <circle cx="530" cy="90" r="5" fill="var(--accent, #2563eb)"/>
+  <text x="420" y="72" text-anchor="middle">先</text>
+  <text x="530" y="72" text-anchor="middle">后</text>
+  <path d="M530 100L436 196" stroke="var(--accent, #2563eb)" stroke-width="1.6" fill="none"/>
+  <path d="M420 100L514 196" stroke="currentColor" stroke-width="1.6" fill="none"/>
+  <text x="432" y="216" text-anchor="middle"><tspan font-style="italic">W</tspan>(后)</text>
+  <text x="518" y="216" text-anchor="middle"><tspan font-style="italic">W</tspan>(先)</text>
+</svg>
