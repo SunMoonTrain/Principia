@@ -514,6 +514,6 @@ glossary:
     en: |
       QCD scale
     brief: |
-      标出强作用的耦合在哪里长大的能量$\Lambda$，由任一能量上的$\alpha_s$算出，约零点一到零点三吉电子伏，准数随味数和约定变。
+      标出强作用的耦合在哪里长大的能量$\Lambda$，由任一能量上的$\alpha_s$算出，约零点一到零点四吉电子伏，准数随味数和约定变。
     definedIn: physics.quantum-field-theory.asymptotic-freedom
     anchor: def-qcd-scale
