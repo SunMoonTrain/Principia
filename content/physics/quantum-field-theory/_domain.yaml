@@ -308,3 +308,21 @@ glossary:
       四维动量守恒许可的末态有多少，每个粒子数$\frac{\mathrm d^3p}{(2\pi)^32E}$，换惯性系不变。乘上振幅的平方再积分，用来算衰变率。
     definedIn: physics.quantum-field-theory.decay-rates
     anchor: def-invariant-phase-space
+  - id: physics.quantum-field-theory.wick-theorem
+    zh: |
+      维克定理
+    en: |
+      Wick's theorem
+    brief: |
+      自由场的编时乘积在真空里的平均，等于把场两两配对，每对换成传播子，乘起来，再对一切配法求和。费米子的场每对调一次要变号。
+    definedIn: physics.quantum-field-theory.feynman-diagrams
+    anchor: thm-wick
+  - id: physics.quantum-field-theory.feynman-diagram
+    zh: |
+      费曼图
+    en: |
+      Feynman diagram
+    brief: |
+      编时级数里一种配法的图：点是一次作用，线是一对配上的场。照规则可由图写出它在振幅里的一份。线的弯直、点的先后没有意思。
+    definedIn: physics.quantum-field-theory.feynman-diagrams
+    anchor: def-feynman-diagram
