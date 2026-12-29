@@ -134,7 +134,7 @@ $$
 
 也就是${k_x\pm k_y=\pm\frac\pi a}$。四条直线围成一个斜放的正方形，角落顶在:term[布里渊区]{id="physics.condensed-matter.brillouin-zone"}四条边的正中间，见几何图像。两个余弦的和，等能线竟然是直的。
 
-这个形状很特别：对面的两条边整条平移，就能完全叠上。电子之间一有排斥，这样的金属最容易站不稳，莫特绝缘体和铜氧化物里都会再碰到它。
+这个形状很特别：对面的两条边整条平移，就能完全叠上。电子之间一有排斥，这样的金属最容易站不稳，莫特绝缘体和[铜氧化物](lesson:physics.condensed-matter.unconventional-superconductors)里都会再碰到它。
 
 再看角落${\bigl(\frac\pi a,0\bigr)}$。沿$k_x$走，能量在这里最高。沿$k_y$走，能量在这里最低。它是一个:term[鞍点]{id="math.vector-calculus.saddle-point"}（saddle point），两个方向的斜率都是 0。
 

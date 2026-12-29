@@ -189,6 +189,8 @@ $$
 
 边界情况：离费米面远了，寿命就不够长。电子之间要是有一点吸引，也会出事，它们会成对，变成:term[超导]{id="physics.condensed-matter.superconductivity"}（superconductivity）。
 
+铜氧化物里，准粒子还说不说得通，没有定，见[还没有答案的超导](lesson:physics.condensed-matter.unconventional-superconductors)。
+
 从这里起，说金属里的「电子」，指的都是准粒子。
 
 ### 互撞为什么几乎不算电阻
