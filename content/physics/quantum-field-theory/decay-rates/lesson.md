@@ -139,7 +139,7 @@ $$
 凡是作用写在一点上、处处相同的，都有这个因子。把它拿出去，剩下的才是要算的。
 
 ::anchor{id="def-invariant-amplitude"}
-单粒子态都乘$\sqrt{2E}$，$P_i$、$P_f$是始、末总的四维动量。写成${\mel f{(\hat S-1)}i=i(2\pi)^4\delta^4(P_i-P_f)\,\mathcal M}$，这样定出的$\mathcal M$叫作不变振幅（invariant amplitude）。
+单粒子态都乘$\sqrt{2E}$，$P_i$、$P_f$是始、末总的四维动量。写成${\mel f{(\hat S-1)}i=i(2\pi)^4\delta^4(P_i-P_f)\,\mathcal M}$，这样定出的$\mathcal M$叫作:term[不变振幅]{id="physics.quantum-field-theory.invariant-amplitude"}（invariant amplitude）。
 
 读法：除去「守恒」这件人人都有的事，$\mathcal M$说这一个过程自己有多容易。
 
@@ -209,7 +209,7 @@ $t$取多长？要长到峰里$|\mathcal M|^2$和末态的密度几乎不变，�
 放出的能量刚好是 0 时，粒子都得停在原地，没有别的分法，总的$\Phi_n$就缩成 0。
 
 ::anchor{id="thm-decay-rate"}
-**定理（衰变率）**　质量是$M$的粒子，作用很弱，只算到最低的一次，时间取在黄金规则的时间窗口里。它变成某一组$n$个互不相同的粒子，不变振幅是$\mathcal M$。粒子的能量是$E$时，单位时间里衰变的机会叫作衰变率（decay rate），是${\frac1{2E}\int|\mathcal M|^2\,\dd\Phi_n}$。粒子静止时，这个数记作${\Gamma=\frac1{2M}\int|\mathcal M|^2\,\dd\Phi_n}$。
+**定理（衰变率）**　质量是$M$的粒子，作用很弱，只算到最低的一次，时间取在黄金规则的时间窗口里。它变成某一组$n$个互不相同的粒子，:term[不变振幅]{id="physics.quantum-field-theory.invariant-amplitude"}是$\mathcal M$。粒子的能量是$E$时，单位时间里衰变的机会叫作衰变率（decay rate），是${\frac1{2E}\int|\mathcal M|^2\,\dd\Phi_n}$。粒子静止时，这个数记作${\Gamma=\frac1{2M}\int|\mathcal M|^2\,\dd\Phi_n}$。
 
 :::proof
 **证明**：在箱子里算，照上表第一列。始态和每个末态粒子各出一个$\frac1{\sqrt{2EV}}$，$\int\dd^3x$出一个$V$。所以动量对得上时，$\hat W$的矩阵元大小是
