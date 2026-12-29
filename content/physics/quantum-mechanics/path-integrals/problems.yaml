@@ -538,7 +538,7 @@
 
       所以在这个论证里，「只有两种」来自我们住在三维空间里。平面上还容许别的，1977 年的文章指出的就是这一点。
 
-      平面上$w$既不是$1$也不是$-1$的粒子，后来叫作任意子（anyon）。薄层里的电子合起来，能表现出这样的行为。那是分数量子霍尔效应（fractional quantum Hall effect）的事。
+      平面上$w$既不是$1$也不是$-1$的粒子，后来叫作:term[任意子]{id="physics.condensed-matter.anyon"}（anyon）。薄层里的电子合起来，能表现出这样的行为。那是[分数量子霍尔效应](lesson:physics.condensed-matter.fractional-quantum-hall)的事。
   reference: |
     （1）$w(m+n)=w(m)w(n)$，$w(n)=e^{in\theta}$，$\theta$以$2\pi$为周期。
 
