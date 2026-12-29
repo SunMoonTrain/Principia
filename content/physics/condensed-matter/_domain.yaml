@@ -691,3 +691,84 @@ glossary:
       二维超流薄膜失去超流的转变：冷时涡旋一正一反绑成对，热过转变点，成对的散开，单个的涡旋满膜跑。
     definedIn: physics.condensed-matter.quantized-vortices
     anchor: def-kt-transition
+  - id: physics.condensed-matter.gradient-term
+    zh: |
+      梯度项
+    en: |
+      gradient term
+    brief: |
+      序参量$m$随位置慢慢变时，单位体积的自由能要添上的$\frac g2|\nabla m|^2$，$g$是正的常数。坡越陡越贵。
+    definedIn: physics.condensed-matter.landau-theory
+    anchor: def-gradient-energy
+  - id: physics.condensed-matter.gl-free-energy
+    zh: |
+      金兹堡-朗道自由能
+    en: |
+      Ginzburg–Landau free energy
+    brief: |
+      离转变温度不远时，用复的序参量$\psi$和矢势写出的超导体的自由能：两项管对数，一项管不均匀和流动，一项是磁场的能量。
+    definedIn: physics.condensed-matter.ginzburg-landau
+    anchor: def-gl-free-energy
+  - id: physics.condensed-matter.superconducting-coherence-length
+    zh: |
+      超导相干长度
+    en: |
+      superconducting coherence length
+    brief: |
+      超导的序参量在某处被压到 0，往旁边走大约这么远才恢复。靠近转变温度时越来越长。不同于光的相干长度。
+    definedIn: physics.condensed-matter.ginzburg-landau
+    anchor: def-gl-coherence-length
+  - id: physics.condensed-matter.flux-vortex
+    zh: |
+      磁通涡旋
+    en: |
+      flux vortex
+    brief: |
+      超导体里的一根细线，线上没有电子对，绕它一圈相位转$N$整圈（$N\ne0$），电流绕着它转。单独一条带磁通量$|N|\frac h{2e}$。
+    definedIn: physics.condensed-matter.ginzburg-landau
+    anchor: def-flux-vortex
+  - id: physics.condensed-matter.type-i-superconductor
+    zh: |
+      第一类超导体
+    en: |
+      type-I superconductor
+    brief: |
+      正常和超导的交界要花能量的超导体。做成长棒顺着磁场放，磁场到临界值以前全挡在外面，然后一下子全进来。
+    definedIn: physics.condensed-matter.ginzburg-landau
+    anchor: def-type-ii
+  - id: physics.condensed-matter.type-ii-superconductor
+    zh: |
+      第二类超导体
+    en: |
+      type-II superconductor
+    brief: |
+      正常和超导的交界能省能量的超导体。磁场强到一定程度，就成一条条磁通涡旋进到里面，材料仍旧超导。
+    definedIn: physics.condensed-matter.ginzburg-landau
+    anchor: def-type-ii
+  - id: physics.condensed-matter.lower-critical-field
+    zh: |
+      下临界磁场
+    en: |
+      lower critical field
+    brief: |
+      第二类超导体的长棒顺着磁场放，没有杂质拦阻、达到平衡时，外磁场超过它，磁通涡旋才开始进来。
+    definedIn: physics.condensed-matter.ginzburg-landau
+    anchor: thm-lower-critical-field
+  - id: physics.condensed-matter.upper-critical-field
+    zh: |
+      上临界磁场
+    en: |
+      upper critical field
+    brief: |
+      第二类超导体里磁场强到这个大小，表面薄层以外超导全没有了。照金兹堡-朗道理论是$\frac{\Phi_0}{2\pi\xi^2}$，${\Phi_0=\frac h{2e}}$。
+    definedIn: physics.condensed-matter.ginzburg-landau
+    anchor: thm-upper-critical-field
+  - id: physics.condensed-matter.flux-pinning
+    zh: |
+      磁通钉扎
+    en: |
+      flux pinning
+    brief: |
+      材料里的缺陷把磁通涡旋拉住，电流不太大时涡旋不走，超导体在强磁场里才能没有电阻地带电流。
+    definedIn: physics.condensed-matter.ginzburg-landau
+    anchor: def-flux-pinning
