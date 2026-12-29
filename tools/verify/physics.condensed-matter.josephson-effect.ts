@@ -1,9 +1,10 @@
 // 独立验算 physics.condensed-matter.josephson-effect 的 p1–p4（简单题、中等题）。
 // 不套讲解的现成式子，各题另走一条路：
-// p1 真的去解带微波的结：dφ/dτ = i + a·sin(Ωτ) − s·sin φ，读长时间的平均电压，逐条判选项；
+// p1 真的去解带微波的结：dφ/dτ = i + a·sin(Ωτ) − s·sin φ，读长时间的平均电压，看结停得住的是哪几级；
+//    再拿停得住的级两两相减，凑四次变化，凑不出的那次就不是跳级。另用「一级 = hf/2e」直接相除核一遍；
 // p2 两条支路的正弦相加，对公共的相位逐点找最大，再由最高、最低反解两只结；
 // p3 不用「平方约等于两倍」，直接拿两个 α 的比算，电压由「第 n 级、频率、2e/h」算出两遍再相减；
-// p4 把结切成两万条窄条，逐条相加成一支箭头，取它的长短；第一个零点由扫描磁场找到。
+// p4 把结切成窄条，逐条相加，扫磁场（或扫宽度）找第一次加成 0 的地方；另用 h/2e ÷（宽 × 厚）核一遍。
 // 单独运行：npx tsx tools/verify/physics.condensed-matter.josephson-effect.ts
 
 import { fileURLToPath } from 'node:url';
@@ -66,43 +67,40 @@ const near = (x: number, a: number, rel: number): boolean => Math.abs(x - a) <= 
 export const verification: Verification = {
   lesson: 'physics.condensed-matter.josephson-effect',
   notes: {
-    p1: '解带微波的结：临界电流差 ±5%、微波的幅度改成 √2 倍，停在同一级时平均电压都不变；不同的结停在不同的级，总电压是整数份；一只跳级，总电压只差整整一份；频率偏亿分之一，总电压也只偏亿分之一。',
+    p1: '解带微波的结：换偏流、换临界电流，停得住的都是整数级，没有半级；四次变化依次是 +1、−2、半级、+3 级，第三次不可能，另外三次合起来 +2 级。',
     p2: '对公共的相位逐点找最大：2.50、1.50、2.92。当成两只一样的结、直接取平均 2.50 之类都不等于 2.92。',
     p3: '分裂变大 42 ppm；电压读数要改小 26 nV。漏平方得 21 和 −13，方向反得 +26。',
-    p4: '窄条逐条相加：第一个零点 2.585 高斯；0.50 高斯时大的那只只有小的 0.90 倍。只算一个 λ、按面积 25 倍都判错。',
+    p4: '窄条逐条相加：第一次降到 0 是 258.5 高斯、2.585 高斯、0.517 毫米。只算一半厚度、把高斯和特斯拉换错都判错。解答里 0.50 毫米和 0.10 毫米的比是 0.903。',
   },
   compute() {
     // ---------- p1 ----------
-    const omega = 1;
-    const amp = 1.5;
-    const bias = 1.0;
-    const base = meanStep(bias, amp, 1, omega);
-    check(Math.abs(base - 1) < 1e-6, 'p1：偏流 1.0 时停在第 1 级');
-    const spread = [0.95, 0.98, 1.02, 1.05].map((s) => meanStep(bias, amp, s, omega));
-    const A = spread.some((v) => Math.abs(v - 1) > 1e-6);
-    const power = meanStep(bias, amp * Math.SQRT2, 1, omega);
-    const C = Math.abs(power - 1) > 1e-6;
-    // 同一只结在不同的偏流下停在不同的级
-    const seen = new Set<number>();
-    for (let i = 0.9; i < 3.3; i += 0.04) {
-      const v = meanStep(i, 2.5, 1, omega);
-      if (Math.abs(v - Math.round(v)) < 1e-6) seen.add(Math.round(v));
+    // 临界电流不同的几只结，扫偏流，记下平均电压停得住（偏流挪一点也不变）的那些级
+    const held = new Set<number>();
+    for (const s of [0.9, 1, 1.1]) {
+      let last = NaN;
+      for (let i = 0; i < 3.4; i += 0.04) {
+        const v = meanStep(i, 2.5, s, 1);
+        if (Math.abs(v - last) < 1e-6) held.add(Math.round(v * 1e4) / 1e4);
+        last = v;
+      }
     }
-    check([1, 2, 3].every((n) => seen.has(n)), 'p1：换偏流，同一只结停得到第 1、2、3 级');
-    // 14 184 只，每只取第 4 或第 5 级，凑 10 V
-    const f = 75e9;
-    const K = 483597.848e9;
-    const one = f / K;
-    const units = Math.round(10 / one);
-    const five = units - 4 * 14184;
-    check(five > 0 && five < 14184, `p1：${units} 份由第 4、5 级凑得出（第 5 级的 ${five} 只）`);
-    const total = (four: number, fives: number, freq: number): number => ((4 * four + 5 * fives) * freq) / K;
-    const whole = (V: number): boolean => Math.abs(V / one - Math.round(V / one)) < 1e-6;
-    const B = whole(total(14184 - five, five, f));
-    const D = whole(total(14184 - five - 1, five + 1, f)) && total(14184 - five - 1, five + 1, f) !== total(14184 - five, five, f);
-    const off = Math.abs(total(14184 - five, five, f * (1 + 1e-8)) / total(14184 - five, five, f) - 1);
-    const E = off > 1e-5;
-    const p1 = [A, B, C, D, E].flatMap((ok, k) => (ok ? [k + 1] : []));
+    const levels = [...held];
+    check(levels.every(Number.isInteger) && [0, 1, 2, 3].every((n) => held.has(n)), `p1：停得住的级是 ${levels.join('、')}，没有半级`);
+    const jumps = new Set<number>();
+    for (const a of levels) for (const b of levels) jumps.add(a - b);
+    const seen = [155.1, -310.2, 77.5, 465.3];
+    const one = (75e9 / 483597.848e9) * 1e6; // 微伏
+    const found = seen.map((v) => [...jumps].find((n) => Math.abs(n * one - v) < 0.3));
+    const odd = found.flatMap((n, k) => (n === undefined ? [k + 1] : []));
+    check(odd.length === 1, 'p1：恰好有一次凑不出');
+    const sum = found.reduce<number>((acc, n) => acc + (n ?? 0), 0);
+    const quotients = seen.map((v) => v / one);
+    check(
+      quotients.every((q, k) => (Math.abs(q - Math.round(q)) < 0.01) === (k + 1 !== odd[0])),
+      'p1：直接相除，也只有这一次不是整数',
+    );
+    check(Math.abs((one * 1e-6) / 10 / 15.5e-6 - 1) < 1e-3, 'p1：跳一级，10 伏变百万分之十五点五');
+    const p1 = [odd[0]!, sum];
 
     // ---------- p2 ----------
     // 最高是步调相同，最低是相反：由最高 4、最低 1 反解大的那只
@@ -128,30 +126,35 @@ export const verification: Verification = {
     const d = 80e-9;
     const wS = 1e-4;
     const wL = 5e-4;
-    // 第一个零点：从 0 往上扫，找第一个谷底
-    let zero = 0;
-    for (let B0 = 0.05; B0 < 6; B0 += 0.005) {
-      if (strips(B0 * 1e-4, wS, d, flux) < 2e-3 * wS) {
-        zero = B0;
-        break;
-      }
-    }
-    const field = bisect((g) => {
-      // 正中对称时 Σcos 变号的地方就是零点
-      let sum = 0;
-      for (let k = 0; k < 20000; k++) sum += Math.cos((2 * Math.PI * g * 1e-4 * ((k + 0.5) / 20000 - 0.5) * wS * d) / flux);
-      return sum;
-    }, zero - 0.2, zero + 0.2);
-    // 面积等于宽乘宽：每条的电流还要乘另一条边
-    const ratio = (g: number, fl: number): number => (strips(g * 1e-4, wL, d, fl) * wL) / (strips(g * 1e-4, wS, d, fl) * wS);
-    check(Math.abs(ratio(1e-6, flux) - 25) < 1e-3, 'p4：没有磁场时是 25 倍');
-    const p4 = [field, ratio(0.5, flux)];
-    check(near(2.6, p4[0]!, 3.5e-2) && near(0.9, p4[1]!, 3.5e-2), 'p4：照两位有效数字填，判对');
-    check(near(ratio(0.5, 2.07e-15), p4[1]!, 3.5e-2) && near(ratio(0.5, 2.0678e-15), p4[1]!, 3.5e-2), 'p4：一份取 2.07 或 2.0678 也判对');
-    check(![25, 1, 5, 0.85, 0.18].some((x) => near(x, p4[1]!, 3.5e-2)), 'p4：常见的错答案判错');
+    /** 由小往大扫，找窄条第一次加成 0 的地方（正中对称，只剩余弦的和，看它变号）。 */
+    const firstZero = (phase: (x: number) => number, step: number): number => {
+      const n = 4000;
+      const sum = (x: number): number => {
+        let s = 0;
+        for (let k = 0; k < n; k++) s += Math.cos(phase(x) * ((k + 0.5) / n - 0.5));
+        return s / n;
+      };
+      let x = step;
+      while (sum(x) > 0) x += step;
+      return bisect(sum, x - step, x);
+    };
+    // 从结的一头到另一头，步调一共错开 2πBwd/(h/2e)
+    const across = (gauss: number, w: number, thick = d): number => (2 * Math.PI * gauss * 1e-4 * w * thick) / flux;
+    const p4 = [
+      firstZero((g) => across(g, 1e-6), 2),
+      firstZero((g) => across(g, wS), 0.02),
+      firstZero((mm) => across(0.5, mm * 1e-3), 0.004),
+    ];
+    const direct = [flux / (1e-6 * d) / 1e-4, flux / (wS * d) / 1e-4, (flux / (0.5e-4 * d)) * 1e3];
+    check(p4.every((x, k) => near(x, direct[k]!, 1e-5)), 'p4：和「一份 ÷（宽 × 厚）」一致');
+    check([260, 2.6, 0.52].every((x, k) => near(x, p4[k]!, 3e-2)), 'p4：照两位有效数字填，判对');
+    check(![517, 129, 0.026].some((x) => near(x, p4[0]!, 3e-2)) && ![1.03, 0.26, 0.1].some((x) => near(x, p4[2]!, 3e-2)), 'p4：厚度取错、单位换错都判错');
+    // 解答末尾的 0.90 倍：面积等于宽乘宽，每条的电流还要乘另一条边
+    const ratio = (g: number): number => (strips(g * 1e-4, wL, d, flux) * wL) / (strips(g * 1e-4, wS, d, flux) * wS);
+    check(Math.abs(ratio(1e-6) - 25) < 1e-3 && Math.abs(ratio(0.5) - 0.9) < 0.005, 'p4：没有磁场时 25 倍，地磁场里 0.90 倍');
 
     return {
-      p1: { type: 'choice', value: p1 },
+      p1: { type: 'tuple', value: p1 },
       p2: { type: 'tuple', value: p2 },
       p3: { type: 'tuple', value: p3 },
       p4: { type: 'tuple', value: p4 },

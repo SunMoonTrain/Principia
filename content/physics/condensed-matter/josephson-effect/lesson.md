@@ -5,10 +5,10 @@ title: |
 goal: |
   会推出两块超导体之间的电流由相位差决定、加上电压就来回振荡，并用它量电压、量磁场。
 prerequisites: [physics.condensed-matter.bcs-theory]
-minutes: 111
+minutes: 115
 summary: |
   弱连接的超导体之间，电流看相位差，相位差每秒转$\frac{2eV}h$圈。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -40,13 +40,13 @@ $$
 前一半每一页都一样，看不出来。后一半是：每往后翻一页，多转一个角${\theta_2-\theta_1}$。
 
 ::anchor{id="def-phase-difference"}
-两块超导体挨在一起，中间没有磁场。右边一块的相位减去左边一块的，${\varphi=\theta_2-\theta_1}$，叫作两块之间的相位差（phase difference）。两块各有确定的相位，说的就是账本停在许多页的叠加里，相邻两页的系数差一个因子$e^{i\varphi}$。
+两块超导体挨在一起，中间没有磁场。右边一块的相位减去左边一块的，${\varphi=\theta_2-\theta_1}$，叫作两块之间的相位差（phase difference）。两块各有确定的相位，说的就是账本停在很多很多页的叠加里：相邻两页的机会几乎一样，系数差一个因子$e^{i\varphi}$。
 
 读法：$\varphi$不说过去了几对，它说的是页和页之间的步调。
 
 边界情况：两块隔得很远，各自的对数都数清了，账本就停在一页上，$\varphi$谈不上是多少。[个数和相位](lesson:physics.condensed-matter.bcs-theory)要说准一个，就得放松另一个，那一节第 8 题讲过。两块之间有磁场时，定义还要补一项，后面再说。
 
-绝缘层很厚时，账本不会自己翻页。磨到一两纳米薄，一对电子就有机会[隧穿](lesson:physics.quantum-mechanics.tunneling)（tunneling）过去，翻到相邻的一页。这件事用一个矩阵元（matrix element）来记，写成$-\frac{E_J}2$，$E_J$是正的，单位是能量。
+绝缘层很厚时，账本不会自己翻页。做到一两纳米薄，一对电子就有机会[隧穿](lesson:physics.quantum-mechanics.tunneling)（tunneling）过去，翻到相邻的一页。这件事用一个矩阵元（matrix element）来记，写成$-\frac{E_J}2$，$E_J$是正的，单位是能量。
 
 它有多大，可以由 BCS 理论算，篇幅长，这里不推。结果当年连约瑟夫森自己也吃惊，第 7 题来谈。这里只借用两条：绝缘层每厚一点，它就小很多。相邻的两页，不论是哪两页，它都一样大。
 
@@ -73,7 +73,7 @@ $$
 ### 不加电压，也有电流
 
 ::anchor{id="thm-josephson-current"}
-**定理（约瑟夫森电流）**　设左右两块大的:term[超导体]{id="physics.condensed-matter.superconductivity"}隔着一层薄绝缘层，各有确定的相位，两边接着导线，中间没有磁场，温度是绝对零度。又设电子对一次过去一对，账本上相邻两页之间的矩阵元都是$-\frac{E_J}2$，多过去几对不另付能量。没有电压时，由右向左的电流是${I=I_{\mathrm c}\sin\varphi}$，其中${\varphi=\theta_2-\theta_1}$，${I_{\mathrm c}=\frac{2eE_J}\hbar}$。
+**定理（约瑟夫森电流）**　设左右两块大的:term[超导体]{id="physics.condensed-matter.superconductivity"}隔着一层薄绝缘层，各有确定的相位（账本铺得很开），两边接着导线，中间没有磁场，温度是绝对零度。又设电子对一次过去一对，账本上相邻两页之间的矩阵元都是$-\frac{E_J}2$，多过去几对不另付能量。没有电压时，由右向左的电流是${I=I_{\mathrm c}\sin\varphi}$，其中${\varphi=\theta_2-\theta_1}$，${I_{\mathrm c}=\frac{2eE_J}\hbar}$。
 
 :::proof
 **证明**：每相邻的两页都像上面的第 0、1 页，后一页从前一页得到的机会是每秒$\frac{E_J}\hbar|c_n||c_{n+1}|\sin\varphi$。
@@ -116,7 +116,7 @@ $$
 i\hbar\dv{c_n}t=-2eVn\,c_n-\frac{E_J}2\bigl(c_{n+1}+c_{n-1}\bigr) .
 $$
 
-照样取相邻两页差$e^{i\varphi}$的状态，让$\varphi$随时间变。再添一个各页共有的相位$\gamma(t)$，写成${c_n=a\,e^{in\varphi+i\gamma}}$。账本铺得很开，$a$当作和$n$无关。代进去，约掉$c_n$：
+照样取相邻两页差$e^{i\varphi}$的状态，让$\varphi$随时间变。再添一个各页共有的相位$\gamma(t)$，写成${c_n=a\,e^{in\varphi+i\gamma}}$。账本铺得很开，在中间的一大片里，$a$当作和$n$无关。代进去，约掉$c_n$：
 
 $$
 -\hbar n\dv\varphi t-\hbar\dv\gamma t=-2eVn-E_J\cos\varphi .
@@ -177,7 +177,7 @@ $$
 
 读法：步调一致，能量最低。错开就要付能量，像拧一根弹簧。转过半圈，又一点一点还回来。
 
-这份能量不大。临界电流是$1\,\mu\mathrm A$时，$\frac{E_J}{\kB}$约 24 开。只剩几十分之一微安时，热就能把$\varphi$摇得乱转，电流平均成了 0。
+这份能量不大。临界电流是$1\,\mu\mathrm A$时，$\frac{E_J}{\kB}$约 24 开。冷到一开上下，临界电流只剩几十分之一微安时，热就能把$\varphi$摇得乱转，电流平均成了 0。
 
 罗厄尔起先什么也没看见。安德森想到了这份能量，说结的电阻要做得小，$I_{\mathrm c}$才大，才压得住噪声。
 
@@ -214,24 +214,30 @@ $$
 
 真实的结，常是每秒几十亿次、上百亿次。外加电流越靠近$I_{\mathrm c}$，摆歪得越平，往回扳的劲越小，摆得就越慢。
 
-这只摆只有一个角度，却管着许多亿对电子。它自己守不守量子力学？冷下来，把结做得合适，就看得出来。
+这只摆只有一个角度，却管着许多亿对电子。它自己守不守量子力学？1984 年和 1985 年，伯克利的三个人回答了这个问题。2025 年的诺贝尔物理学奖给了他们，见第 5 题。
 
-它的能量也是一级一级的。余弦比抛物线平缓，坑里越往上，两级隔得越近。所以微波可以专挑最低的两级来用，:term[超导]{id="physics.condensed-matter.superconductivity"}的量子比特（qubit）就是这样做的。[定态微扰论](lesson:physics.quantum-mechanics.perturbation-theory)第 3 题里那个没有说来历的余弦，说的正是它。
-
-1984 年和 1985 年，伯克利的三个人还看见这只摆隧穿过了它自己的垒。2025 年的诺贝尔物理学奖给了他们，见第 5 题。
+照量子力学，它的能量也是一级一级的。余弦比抛物线平缓，坑里越往上，两级隔得越近。所以微波可以专挑最低的两级来用，:term[超导]{id="physics.condensed-matter.superconductivity"}的量子比特（qubit）就是这样做的。[定态微扰论](lesson:physics.quantum-mechanics.perturbation-theory)第 3 题里那个没有说来历的余弦，说的正是它。
 
 ### 磁场伸进来：两条缝和一条缝
 
-两块之间有磁场时，矢势（vector potential）$\vb A$不能不管。[换一个规范](lesson:physics.quantum-mechanics.aharonov-bohm#thm-gauge-covariance)（gauge），两边的相位各变各的，${\theta_2-\theta_1}$就变了。电流可不会跟着规范变。所以要补上一项。
+把两只一样的结并排接进一个:term[超导]{id="physics.condensed-matter.superconductivity"}的圈。电流由一头进来，分两路，各穿过一只结，再合起来。不加电压，能不能让两路正好抵消，一点电流也过不去？
+
+光做得到。[两条缝](lesson:physics.optics.two-beam-interference#thm-two-beam)后面有暗处，两路光都到了那里，步调正好相反。这里的两路也各有步调，就是两只结的$\varphi$。只要逼着它们错开半圈，两份电流就总是一来一去。
+
+拿什么去逼？[阿哈罗诺夫-玻姆效应](lesson:physics.quantum-mechanics.aharonov-bohm#def-aharonov-bohm-effect)里，绕过磁通量（magnetic flux）的两路，步调会错开。那么往圈里放磁通量试试。要算它错开多少，先得弄清一件事：有磁场时，相位差该怎样算。
+
+有磁场，就有矢势（vector potential）$\vb A$。[换一个规范](lesson:physics.quantum-mechanics.aharonov-bohm#thm-gauge-covariance)（gauge），$\vb A$加上$\nabla\chi$。一对的电荷是$-2e$，所以$\theta$减去$\frac{2e\chi}\hbar$。
+
+左右两处的$\chi$可以不一样，${\theta_2-\theta_1}$就少了${\frac{2e}\hbar(\chi_2-\chi_1)}$。电流是表上读得出的，不会跟着规范变。所以光有${\theta_2-\theta_1}$还不够，得补上一项，换规范时它正好多出这么多。
+
+$\vb A$由左边到右边的积分，换规范时多出${\chi_2-\chi_1}$。乘上$\frac{2e}\hbar$，就是要补的一项。
 
 ::anchor{id="def-gauge-invariant-phase"}
 有磁场时，结两边的相位差规定为${\varphi=\theta_2-\theta_1+\frac{2e}\hbar\int_1^2\vb A\cdot\dd\vb l}$，积分穿过弱的连接，由左边到右边。电流、能量、电压的三条式子里，$\varphi$都改用它。
 
-为什么这样补：一对的电荷是$-2e$。换规范时，矢势加上$\nabla\chi$，$\theta$就减去$\frac{2e\chi}\hbar$。两处的变化正好抵消，相位差不变。
-
 读法：两边的步调差，加上路上被矢势拨快的一份。没有磁场，可以取${\vb A=0}$，就回到原来的定义。
 
-[阿哈罗诺夫-玻姆效应](lesson:physics.quantum-mechanics.aharonov-bohm#def-aharonov-bohm-effect)里，绕过磁通量（magnetic flux）的两路，步调会错开。把两只结并排接进一个:term[超导]{id="physics.condensed-matter.superconductivity"}的圈，成对的电子也就有了两条路。
+现在可以算那只圈了。
 
 ![一只超导圈，左半是第一块超导体，右半是第二块，上下两处断口各有一只结，上面的叫结 a，下面的叫结 b。电流由右边进来，分两路穿过两只结，从左边出去。圈里有磁通量，背着读者。一条虚线走在金属深处，由左块经过结 a 到右块，再经过结 b 回到左块，绕圈一周，是顺时针的方向](loop.svg)
 
@@ -239,7 +245,7 @@ $$
 **定理（圈里的磁通量和两只结的相位差）**　设两块超导体由两只结$a$、$b$连成一圈，两块里各有一条路，沿途没有电流，把两只结连起来。磁通量$\Phi$穿过这一圈，正方向和「由左块经$a$到右块，再经$b$回左块」的绕向照右手定则。那么${\varphi_a-\varphi_b=2\pi\frac\Phi{\Phi_0}+2\pi k}$，$k$是整数，${\Phi_0=\frac h{2e}}$。
 
 :::proof
-**证明**：没有电流的地方，由[概率流的公式](lesson:physics.quantum-mechanics.aharonov-bohm#thm-charged-current)，${\hbar\nabla\theta=-2e\vb A}$。沿着圈走，把$\theta$的变化加起来。
+**证明**：把[概率流的公式](lesson:physics.quantum-mechanics.aharonov-bohm#thm-charged-current)里的电荷换成一对的$-2e$。没有电流的地方，它给出${\hbar\nabla\theta=-2e\vb A}$。沿着圈走，把$\theta$的变化加起来。
 
 过结$a$，$\theta$变${\varphi_a-\frac{2e}\hbar\int_a\vb A\cdot\dd\vb l}$。倒着过结$b$，变${-\varphi_b-\frac{2e}\hbar\int_b\vb A\cdot\dd\vb l}$，两个积分都顺着绕圈的方向。在两块里走，变$-\frac{2e}\hbar\int\vb A\cdot\dd\vb l$。
 
@@ -267,7 +273,7 @@ $$
 ::anchor{id="thm-two-junctions"}
 **定理（两只结并联）**　设圈里的磁通量$\Phi$由外面给定，圈里电流自己造的磁通量不计，两只结的临界电流都是$I_{\mathrm c}$，每只结都窄得自己里面的磁通量不计。那么整个圈不加电压时，过得了的最大电流是${2I_{\mathrm c}\left|\cos\frac{\pi\Phi}{\Phi_0}\right|}$。
 
-读法：$\Phi$是整份的$\Phi_0$，两路步调一致，电流相加。多出半份，两路正好相反，一点也过不去。这就是[两条缝](lesson:physics.optics.two-beam-interference#thm-two-beam)，只是走的不是光。
+读法：$\Phi$是整份的$\Phi_0$，两路步调一致，电流相加。多出半份，两路正好相反，一点也过不去。猜对了，和两条缝一个样，只是走的不是光。
 
 1964 年，福特汽车公司的实验室里，雅克勒维奇（Robert Jaklevic）、默瑟罗（James Mercereau）等四个人看到了这样的条纹。
 
@@ -278,7 +284,7 @@ $$
 
 边界情况：它只数得出磁通量变了多少份，说不出一共有多少份。圈也不必有两只结，只有一只的也做得成，要用交流电去读。
 
-有两条缝，就想到一条缝。把一只结自己也放进磁场。结的左右两块在这里是叠着的两片膜，磁场和膜面平行，和结的宽$w$垂直。
+要是手里只有一只结，没有圈呢？光只过一条缝，后面也有暗处。把这只结放进磁场。它的左右两块在这里是叠着的两片膜，磁场和膜面平行，和结的宽$w$垂直。
 
 结就是许多窄条并排，每一条是一只小结。隔得越远的两条，中间夹着的磁通量越多，步调错开得越多。
 
@@ -334,7 +340,7 @@ $$
 
 第 1 级有多宽，微波弱时可以手算。${e^{iz\sin2\pi ft}\approx1+iz\sin2\pi ft}$，两个系数的大小都是$\frac z2$。所以电流可以在$\pm\frac z2I_{\mathrm c}$之间变，电压一直是$\frac{hf}{2e}$。
 
-1963 年，夏皮罗（Sidney Shapiro）照着约瑟夫森论文里的说法，真的量到了这些台阶。约瑟夫森的两件预言，不到一年都有了着落。
+1963 年，夏皮罗（Sidney Shapiro）照着约瑟夫森论文里的说法，真的量到了这些台阶。约瑟夫森的两件预言，一年左右都有了着落。
 
 台阶的好处在于，电压变成了数数和量频率。频率是人量得最准的东西。1972 年，美国开始用它来保持伏特。2019 年起，$h$和$e$都规定了准确的值，
 
@@ -344,7 +350,7 @@ $$
 
 也就没有误差了。设想一只结照着$483\,597.848\ldots\,\mathrm{GHz}$，第 1 级的高度就是 1 伏。这已经是可见光的频率，真的做不到，所以要用许多只结、许多级来凑。
 
-式子里有什么，没有什么，值得再看一眼。第 1 题和第 8 题都从这里来。
+式子里有什么，没有什么，值得再看一眼。第 8 题从这里来。
 
 ## 几何图像
 
@@ -391,13 +397,17 @@ sliders:
       外加的电流，以$I_{\mathrm c}$为单位
 :::
 
-横轴是相位差，纵轴是能量，以$E_J$为单位。外加的电流像一直在推的力矩，把余弦的山坡整个推斜。电流小，坡上还有坑，相位差停在坑里，没有电压。到了 1，坑正好没有了，它就一路滑下去，电压不再是 0。
+横轴是相位差，纵轴是能量，以$E_J$为单位。外加的电流像一直在推的力矩，把余弦的山坡整个推斜。电流小，坡上还有坑，相位差停在坑里，没有电压。
+
+到了 1，坑正好没有了。再大一点，它就一路滑下去，电压不再是 0。
 
 ## 例题
 
-### 例 1　两只结听心跳
+### 例 1　听心跳
 
 1970 年，麻省理工学院的科恩（David Cohen）等人发表了一项测量。在一间挡住磁场的屋子里，他们用:term[超导量子干涉仪]{id="physics.condensed-matter.squid"}记下了心跳的磁场。心脏的磁场在胸口外面，最强约$10^{-10}\,\mathrm T$，是地磁场的几十万分之一。
+
+他们那只圈上只有一处结，要用交流电去读。下面换成讲解里的两只结来算，道理一样。
 
 设圈的面积是$1.0\,\mathrm{mm^2}$，两只结一样，圈自己的电流造的磁通量不计。心跳一下，最大电流变多少？圈里原来就有的磁通量，停在哪里更合适？
 
@@ -441,7 +451,7 @@ $$
 
 再看粗的表。第$n$级的电压是$20.2n$微伏，百分之一的误差是$0.202n$微伏。只要它不到半级，也就是${n<50}$，表就认得出是哪一级。
 
-认准是第 10 级以后，电压就是${10\times\frac{hf}{2e}}$，不再看表上的读数。频率量到亿分之一，电压也就准到亿分之一。
+认准是第 10 级以后，电压就是${10\times\frac{hf}{2e}}$，不再看表上的读数。频率量得有多准，电压就有多准。
 
 一只粗表加一只好钟，合成了一只好的电压表。表只管数到第几级，后面的位数全由钟给。
 
@@ -449,4 +459,3 @@ $$
 
 - 「圈是:term[超导]{id="physics.condensed-matter.superconductivity"}的，所以圈里的磁通量只能是$\frac h{2e}$的整数倍。」[磁通量量子化](lesson:physics.quantum-mechanics.aharonov-bohm#thm-flux-quantization)要求找得到一整圈，沿途没有电流，相位连得上。圈上有结，结两边的相位可以差一截，磁通量就不必是整份。
 - 「电流超过$I_{\mathrm c}$，超导就坏了，两片膜变回普通金属。」膜还是超导的。只是相位差停不住，转了起来，结上有了电压。要毁掉膜里的超导，电流通常得大得多。
-- 「没有电压也有电流，说明氧化层自己变成了超导体。」它里面没有吸引，$\Delta$是 0。它只是薄，两边的对伸得过来。

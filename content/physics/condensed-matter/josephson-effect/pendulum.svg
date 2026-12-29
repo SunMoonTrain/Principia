@@ -18,7 +18,7 @@
   <circle cx="570" cy="100" r="3.5"/>
   <!-- 偏角的弧：半径 40，从竖直向下到杆 -->
   <path d="M250 140A40 40 0 0 0 270 134.6" fill="none" stroke="currentColor" stroke-width="1.2"/>
-  <text x="257" y="190" text-anchor="middle">30°</text>
+  <text x="262" y="158" text-anchor="middle" font-size="12">30°</text>
   <path d="M410 122A22 22 0 0 0 432 100" fill="none" stroke="currentColor" stroke-width="1.2"/>
   <text x="444" y="138" text-anchor="middle">90°</text>
   <!-- 力矩的箭头：绕轴逆时针，短的一半长、长的整段 -->
