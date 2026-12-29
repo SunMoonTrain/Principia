@@ -499,3 +499,21 @@ glossary:
       说一种作用有多强的、没有单位的数，随测量它的能量而变，变得多快只由这类数自己决定。报它的值，要说明在哪个能量上量。
     definedIn: physics.quantum-field-theory.vacuum-polarization
     anchor: def-running-coupling
+  - id: physics.quantum-field-theory.asymptotic-freedom
+    zh: |
+      渐近自由
+    en: |
+      asymptotic freedom
+    brief: |
+      一种作用的耦合随能量升高越来越小，能量趋于无穷时趋于 0。强作用就是这样，因为胶子自己带颜色，自旋又是 1。
+    definedIn: physics.quantum-field-theory.asymptotic-freedom
+    anchor: def-asymptotic-freedom
+  - id: physics.quantum-field-theory.qcd-scale
+    zh: |
+      强作用的尺度
+    en: |
+      QCD scale
+    brief: |
+      标出强作用的耦合在哪里长大的能量$\Lambda$，由任一能量上的$\alpha_s$算出，约零点一到零点三吉电子伏，准数随味数和约定变。
+    definedIn: physics.quantum-field-theory.asymptotic-freedom
+    anchor: def-qcd-scale
