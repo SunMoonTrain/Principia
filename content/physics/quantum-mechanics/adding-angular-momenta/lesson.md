@@ -340,7 +340,7 @@ ${m=\pm\frac12}$的线上各有两个点，右边在同样的高度上也各有�
 
 电子和正电子的:term[自旋]{id="physics.quantum-mechanics.spin"}之间的作用，把能量最低的一级分成了两级。微波实验测得，两级相差$8.41\times10^{-4}\,\mathrm{eV}$，:term[三重态]{id="physics.quantum-mechanics.triplet-state"}（triplet state）高。
 
-下面几件事当已知。造出来时自旋是杂乱的，四个状态机会均等。:term[单态]{id="physics.quantum-mechanics.singlet-state"}（singlet state）湮灭时，能只放出两个:term[光子]{id="physics.quantum-mechanics.photon"}（photon）。三重态至少要放三个，多放一个要难得多。
+下面几件事当已知。造出来时自旋是杂乱的，四个状态机会均等。:term[单态]{id="physics.quantum-mechanics.singlet-state"}（singlet state）湮灭时，能只放出两个:term[光子]{id="physics.quantum-mechanics.photon"}（photon）。三重态[至少要放三个](lesson:physics.quantum-field-theory.dirac-field)，多放一个要难得多。
 
 （1）哪一种寿命是单态的？解释 1 比 3。
 

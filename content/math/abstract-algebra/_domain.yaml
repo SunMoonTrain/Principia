@@ -1220,3 +1220,12 @@ glossary:
       域$F$的特征是 0，$f\in F[x]$，次数不小于 1。$f$在$F$的某个根式扩张上分裂成一次因式之积，就说$f$在$F$上根式可解。
     definedIn: math.abstract-algebra.radical-extensions
     anchor: def-solvable-by-radicals
+  - id: math.abstract-algebra.transitive-subgroup
+    zh: |
+      传递子群
+    en: |
+      transitive subgroup
+    brief: |
+      对称群$S_n$的子群，对任意两个位置$i$、$j$，都有它的元素把$i$送到$j$。也说这个子群是传递的。
+    definedIn: math.abstract-algebra.galois-groups
+    anchor: def-transitive

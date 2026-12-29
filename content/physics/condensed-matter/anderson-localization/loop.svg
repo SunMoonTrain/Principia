@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 330" width="660" height="330" font-size="14" fill="currentColor">
+  <!-- 左：同一圈，里侧蓝线顺时针，外侧黑线逆时针，拐在同样的七个杂质上。右：细管子的壁，磁场沿轴穿过，两个方向各绕一圈。 -->
+  <defs><marker id="lo-a" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0.8L7.4 4L0 7.2Z" fill="var(--accent, #2563eb)"/></marker><marker id="lo-b" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0.8L7.4 4L0 7.2Z" fill="currentColor"/></marker></defs>
+  <path d="M158.2 243.0L112.9 210.9L75.0 149.5L98.7 83.3L164.9 57.0L231.2 81.3L250.0 149.5L202.3 200.8L158.2 243.0" fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.8"/>
+  <path d="M157.8 253.0L107.1 219.1L65.0 150.5L91.3 76.7L165.1 47.0L238.8 74.7L260.0 150.5L207.7 209.2L157.8 253.0" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M105.3 198.6L100.0 190.0" fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.800" marker-end="url(#lo-a)"/>
+  <path d="M73.4 164.2L79.3 173.8" fill="none" stroke="currentColor" stroke-width="1.800" marker-end="url(#lo-b)"/>
+  <path d="M112.0 78.0L121.2 74.4" fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.800" marker-end="url(#lo-a)"/>
+  <path d="M150.3 52.9L140.0 57.1" fill="none" stroke="currentColor" stroke-width="1.800" marker-end="url(#lo-b)"/>
+  <path d="M235.0 94.9L237.6 104.4" fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.800" marker-end="url(#lo-a)"/>
+  <path d="M255.7 135.4L252.8 124.8" fill="none" stroke="currentColor" stroke-width="1.800" marker-end="url(#lo-b)"/>
+  <circle cx="110" cy="215" r="3.500" fill="currentColor"/>
+  <circle cx="70" cy="150" r="3.500" fill="currentColor"/>
+  <circle cx="95" cy="80" r="3.500" fill="currentColor"/>
+  <circle cx="165" cy="52" r="3.500" fill="currentColor"/>
+  <circle cx="235" cy="78" r="3.500" fill="currentColor"/>
+  <circle cx="255" cy="150" r="3.500" fill="currentColor"/>
+  <circle cx="205" cy="205" r="3.500" fill="currentColor"/>
+  <circle cx="158" cy="248" r="6" fill="var(--bg, #fff)" stroke="currentColor" stroke-width="2"/>
+  <text x="158" y="278" text-anchor="middle">出发，也回到这里</text>
+  <text x="163" y="312" text-anchor="middle">同一圈，正着走，倒着走</text>
+  <path d="M410 80V240A60 16 0 0 0 530 240V80" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <ellipse cx="470" cy="80" rx="60" ry="16" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M448 82V30" fill="none" stroke="currentColor" stroke-width="1.500" marker-end="url(#lo-b)"/>
+  <path d="M470 82V30" fill="none" stroke="currentColor" stroke-width="1.500" marker-end="url(#lo-b)"/>
+  <path d="M492 82V30" fill="none" stroke="currentColor" stroke-width="1.500" marker-end="url(#lo-b)"/>
+  <text x="506" y="42">磁场</text>
+  <path d="M410 140A60 16 0 0 0 530 140" fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.8"/>
+  <path d="M410 140A60 16 0 0 1 530 140" fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <path d="M466 156h8" fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.8" marker-end="url(#lo-a)"/>
+  <path d="M410 180A60 16 0 0 0 530 180" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M410 180A60 16 0 0 1 530 180" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <path d="M474 196h-8" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#lo-b)"/>
+  <text x="544" y="145">往这边绕</text>
+  <text x="544" y="185">往那边绕</text>
+  <text x="470" y="312" text-anchor="middle">管壁上，圈都套着同一份磁通量</text>
+</svg>

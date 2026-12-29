@@ -15,7 +15,7 @@ status: reviewed
 
 $z^5+3z+1$有几个根落在单位圆盘${|z|<1}$里？
 
-解方程指望不上：一般的五次方程，没有只用四则运算和开方写成的求根公式。这是定理，这里不证。[辐角原理](lesson:math.complex-analysis.argument-principle)一节给过一个不解方程的办法，沿边界走一圈，跟踪:term[辐角]{id="math.complex-analysis.argument"}（argument）怎样变。可那要一段一段地估计。
+解方程指望不上：一般的五次方程，没有只用四则运算和开方写成的求根公式，见[五次方程没有求根公式](lesson:math.abstract-algebra.quintic)。[辐角原理](lesson:math.complex-analysis.argument-principle)一节给过一个不解方程的办法，沿边界走一圈，跟踪:term[辐角]{id="math.complex-analysis.argument"}（argument）怎样变。可那要一段一段地估计。
 
 看看单位圆周上三项的大小。$3z$的:term[模]{id="math.complex-analysis.modulus"}（modulus）是$3$，另外两项合起来${|z^5+1|\le2}$。只凭「$3$比$2$大」这一点，就能断定圆盘里恰好有一个根。凭什么？
 

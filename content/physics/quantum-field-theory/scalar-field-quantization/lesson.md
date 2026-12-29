@@ -636,7 +636,7 @@ $$
 
 $\pi^0$却轻了$4.59\,\mathrm{MeV}$，是带电的一对的百分之三。它不在那个圈里，没有哪条严格的对称叫它一样重。差得这样少，另有一个近似的对称在管，这里不讲。
 
-寿命相等，自由的场说不出，因为自由的粒子不衰变。那要靠[狄拉克场](lesson:physics.quantum-field-theory.dirac-field)那一节的 CPT 定理（CPT theorem）。
+寿命相等，自由的场说不出，因为自由的粒子不衰变。那要靠[狄拉克场](lesson:physics.quantum-field-theory.dirac-field)那一节的:term[CPT 定理]{id="physics.quantum-field-theory.cpt-theorem"}（CPT theorem）。
 
 ## 常见误区
 
