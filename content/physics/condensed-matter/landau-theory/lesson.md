@@ -201,7 +201,7 @@ ${T>T_{\mathrm t}}$时，方括号总是正的，最低处只有${s=0}$。${T=T_
 写成式子也只要问对称性。$m$随位置变得很慢，自由能就要添上含$\nabla m$的项。单独一个$\nabla m$是矢量，把整块材料转一转它就变了，不能进自由能。最低的一项是它的平方。
 
 ::anchor{id="def-gradient-energy"}
-序参量$m(\vb r)$随位置慢慢变时，给单位体积的自由能添上$\frac g2|\nabla m|^2$，$g$是正的常数，这一项叫作梯度项（gradient term）。总的自由能是泛函（functional）${F[m]=\int\bigl[f(T,m)+\frac g2|\nabla m|^2\bigr]\dd V}$。这里材料各个方向的性质当作一样。
+序参量$m(\vb r)$随位置慢慢变时，给单位体积的自由能添上$\frac g2|\nabla m|^2$，$g$是正的常数，这一项叫作:term[梯度项]{id="physics.condensed-matter.gradient-term"}（gradient term）。总的自由能是泛函（functional）${F[m]=\int\bigl[f(T,m)+\frac g2|\nabla m|^2\bigr]\dd V}$。这里材料各个方向的性质当作一样。
 
 读法：序参量的坡越陡，花的能量越多。
 
@@ -438,11 +438,11 @@ $$
 
 玻璃管里封着二氧化碳，下面是液，上面是气，平均密度正好是临界密度。慢慢加热到$31\,^\circ\mathrm C$，液面没有升到顶，也没有降到底，它就在原处变淡，不见了。
 
-把密度减去临界点的密度当作:term[序参量]{id="physics.condensed-matter.order-parameter"}$m$，照${f=f_0-\frac a2\delta m^2+\frac c4m^4}$加上梯度项来算，${\delta=T_{\mathrm c}-T}$。液面有多厚？表面张力（surface tension）怎样随$\delta$变？由低$10\,\mathrm K$加热到只低$0.1\,\mathrm K$，张力降到几分之一？
+把密度减去临界点的密度当作:term[序参量]{id="physics.condensed-matter.order-parameter"}$m$，照${f=f_0-\frac a2\delta m^2+\frac c4m^4}$加上:term[梯度项]{id="physics.condensed-matter.gradient-term"}来算，${\delta=T_{\mathrm c}-T}$。液面有多厚？表面张力（surface tension）怎样随$\delta$变？由低$10\,\mathrm K$加热到只低$0.1\,\mathrm K$，张力降到几分之一？
 
 **为什么想到这么做**：液体里${m=m_0}$，气体里${m=-m_0}$，${m_0=\sqrt{\frac{a\delta}c}}$，两边一样低。当中总得有一层从$-m_0$变到$m_0$。
 
-变得急，梯度项贵。变得慢，$m$在两谷之间停得久，也贵。最省的厚度，由两样折中定出来。
+变得急，:term[梯度项]{id="physics.condensed-matter.gradient-term"}贵。变得慢，$m$在两谷之间停得久，也贵。最省的厚度，由两样折中定出来。
 
 **推导**：$m$只随高度$x$变，从气体指向液体。欧拉-拉格朗日方程是
 
