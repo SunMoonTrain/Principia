@@ -553,3 +553,21 @@ glossary:
       经典理论里守恒的量，量子化以后不再守恒，除非赔上规范不变，换哪种处理无穷大的办法都救不回来。它不是算错。
     definedIn: physics.quantum-field-theory.chiral-anomaly
     anchor: def-anomaly
+  - id: physics.quantum-field-theory.asymptotic-freedom
+    zh: |
+      渐近自由
+    en: |
+      asymptotic freedom
+    brief: |
+      一种作用的耦合随能量升高越来越小，能量趋于无穷时趋于 0。强作用就是这样，因为胶子自己带颜色，自旋又是 1。
+    definedIn: physics.quantum-field-theory.asymptotic-freedom
+    anchor: def-asymptotic-freedom
+  - id: physics.quantum-field-theory.qcd-scale
+    zh: |
+      强作用的尺度
+    en: |
+      QCD scale
+    brief: |
+      标出强作用的耦合在哪里长大的能量$\Lambda$，由任一能量上的$\alpha_s$算出，约零点一到零点三吉电子伏，准数随味数和约定变。
+    definedIn: physics.quantum-field-theory.asymptotic-freedom
+    anchor: def-qcd-scale
