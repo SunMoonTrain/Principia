@@ -5,10 +5,10 @@ title: |
 goal: |
   会用两两配对算真空里场的乘积，由此写出费曼图的规则，并算两个粒子交换第三个粒子的散射。
 prerequisites: [physics.quantum-field-theory.decay-rates]
-minutes: 96
+minutes: 102
 summary: |
   场两两配对，每种配法画一张图，照图写出散射的振幅。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -25,7 +25,7 @@ status: written
 
 真的场在每个地方、每个时刻各有一个值。先把整个时空缩成一个点，场就只剩一个数$x$。
 
-场处在:term[真空]{id="physics.quantum-field-theory.vacuum"}（vacuum）里时，[每个振子的位置都散成一个钟形](lesson:physics.quantum-field-theory.scalar-field-quantization#def-field-vacuum)，也就是正态分布（normal distribution）。学它的样子，让$x$也按标准正态分布取值，平均写成$\expval{\cdots}$。真的场还自己和自己碰，就添一项四次的：
+场处在:term[真空]{id="physics.quantum-field-theory.vacuum"}（vacuum）里时，[每个振子的位置都散成一个钟形](lesson:physics.quantum-field-theory.scalar-field-quantization#def-field-vacuum)，也就是正态分布（normal distribution）。学它的样子，让$x$也按标准正态分布取值，平均写成$\expval{\cdots}$。有的场还自己和自己碰，就添一项四次的：
 
 $$
 Z(\lambda)=\Bigl\langle e^{-\lambda x^4/24}\Bigr\rangle=\frac1{\sqrt{2\pi}}\int_{-\infty}^\infty e^{-x^2/2-\lambda x^4/24}\,\dd x .
@@ -136,18 +136,28 @@ $$
 \mel0{\phi(x_1)\cdots\phi(x_n)}0=\sum_{j=2}^nD_{\mathrm F}(x_1-x_j)\,\bigl\langle\text{去掉第}1\text{、第}j\text{个，剩下的}\bigr\rangle .
 $$
 
-第一个场挑一个去握手，剩下的照旧。对$n$归纳就得到结论，${n=1}$时是 0。
+第一个场挑一个去握手，剩下的照旧。一直减下去就得到结论。最后剩一个场，是 0。一个不剩，是${\braket{0}{0}=1}$。
 :::
 
 读法：和一个点的场论是同一句话。只是那里每握一次手值 1，这里值$D_{\mathrm F}$，看两个人隔多远。
 
 边界情况：它靠的是自由的场只含产生、湮灭算符的一次式，状态又是真空。有作用的场没有这条，所以才要展开。
 
-另外三种场，证明一字不改：
+同一个点上的场，时刻相同，定理没有管。自己和自己握，得到的是挂在一个点上的圈，像前面的「8」字。它归有圈的图，这一节要算的图里碰不到。
+
+另外三种情形，证明一字不改：
 
 - 几种场混在一起，不同种的配不上，因为它们的真空平均是 0。
 - 复的$\chi$只和$\chi^\dagger$配。${\mel0{T\chi\chi}0=0}$，电荷不守恒。
-- 头尾有粒子时，粒子也算一只手。${\ket{\vb p}=\sqrt{2E}\,a_{\vb p}^\dagger\ket0}$放在最右边，它也是产生算符的一次式。进来的$p$和$x$处的场握手，得$e^{-ip\cdot x}$。出去的得$e^{+ip\cdot x}$。
+- 头尾有粒子时，粒子也算一只手。
+
+第三种要算一次。进来的粒子是${\ket{\vb p}=\sqrt{2E_p}\,a_{\vb p}^\dagger\ket0}$，它也是产生算符的一次式，放在最右边。它和$x$处的场握手，值多少？场里湮灭的一半是${\phi^+(x)=\int\frac{\dd^3k}{(2\pi)^3}\frac1{\sqrt{2E_k}}\,a_{\vb k}\,e^{-ik\cdot x}}$，所以
+
+$$
+\mel0{\phi(x)}{\vb p}=\int\frac{\dd^3k}{(2\pi)^3}\sqrt{\frac{E_p}{E_k}}\;e^{-ik\cdot x}\,\mel0{a_{\vb k}a_{\vb p}^\dagger}0=e^{-ip\cdot x} .
+$$
+
+最后一步，$\mel0{a_{\vb k}a_{\vb p}^\dagger}0$就是对易子${(2\pi)^3\delta^3(\vb k-\vb p)}$。它让两个动量相等。出去的粒子放在最左边，取复共轭，得$e^{+ip\cdot x}$。
 
 费米子的场也有这条定理，只是每对调一次要变号，用到时再说。
 
@@ -206,11 +216,11 @@ $$
 ::anchor{id="def-feynman-diagram"}
 把:term[编时]{id="physics.quantum-field-theory.time-ordering"}级数的一项里的一种配法画出来：每个作用的时空点画一个点，每一对画一条线，进来、出去的粒子各画一条伸到外面的线。给点换名字以后一样的，只画一张。这样的图叫作:term[费曼图]{id="physics.quantum-field-theory.feynman-diagram"}（Feynman diagram）。没有圈的叫作树图（tree diagram）。
 
-读法：图不是照片，只管谁和谁连着。线画弯画直，点画高画低，都不改变它代表的那个数。
+读法：图只管谁和谁连着。线画弯画直，点画高画低，都不改变它代表的那个数。
 
 为什么画图：配法多得数不过来，图替我们分好了类，又直接写得出式子。
 
-边界情况：图不必连成一片。连不到外面的那几块，照[前面的定理](lesson:physics.quantum-field-theory.feynman-diagrams#thm-vacuum-cancel)约掉。
+边界情况：图不必连成一片。连不到外面的那几块，在时空里也约得掉，办法和[前面的定理](lesson:physics.quantum-field-theory.feynman-diagrams#thm-vacuum-cancel)一样，也要除以一个数。它是:term[散射矩阵]{id="physics.quantum-field-theory.s-matrix"}（scattering matrix）$S$在头尾都没有粒子时的振幅$\mel0S0$。
 
 ::anchor{id="thm-feynman-rules"}
 **定理（这个小世界的规则）**　作用是${W=g\int\phi\chi^\dagger\chi\,\dd^3x}$。只取连成一片、外线上不另挂圈的图，$i\mathcal M$是它们的和；算到有圈的阶时，外线的归一化还要另外修正。每张图这样写：每个点乘$-ig$，四维动量在每个点上守恒；每条中间的线，动量是$q$，$\phi$乘${\frac i{q^2-M^2+i\varepsilon}}$，$\chi$乘${\frac i{q^2-m^2+i\varepsilon}}$；外线乘 1；守恒定不下来的动量$k$，每个添一个${\int\frac{\dd^4k}{(2\pi)^4}}$。
@@ -223,9 +233,9 @@ $$
 会不会换了名字，配法却没有变，于是多除了？这个世界里不会。每个点上的三只手各不相同，从一条外线出发，照着线一个点一个点走过去，每个点是谁都定死了。
 :::
 
-读法：看着图，从一头走到另一头，碰见什么就乘什么。
+读法：看着图，从一头走到另一头，碰见什么就乘什么。外线上挂圈，比如一条$\chi$外线半路放出一个$\phi$，又自己收回来。这一节不算这种图。
 
-费曼一个晚上做完的事，就是这样：画图，照图写式子，再积分。
+费曼一个晚上做完的事，就是这样：画图，照图写式子，再积分。快在哪里，第 1 题去数。
 
 先拿旧账试一试。$\phi$衰变成$\chi\bar\chi$，图上只有一个点，没有中间的线，${i\mathcal M=-ig}$。所以${\mathcal M=-g}$，和衰变率那一节一样。
 
@@ -239,22 +249,22 @@ $$
 
 没有碰时空积分，也没有数配法，看图就写完了。分母里换成了$m$，因为中间跑的是$\chi$。
 
-「作用弱」是什么意思，也说清楚。$g$在这里的单位和能量一样，单说$g$小没有意义，要拿它和质量比。
+只画头几张，要作用弱。$g$的单位和能量一样，得拿它和质量比。
 
-每多碰两次，就多出两个$g$。单位要配平，所以多乘的是$\frac{g^2}{16\pi m^2}$这一类的数。粒子很慢、$\phi$又很轻时，还要再乘上约$\frac mM$，例 1 会算到。合起来比 1 小得多，才能只画头几张。
+每多碰两次，多乘的是$\frac{g^2}{16\pi m^2}$这一类的数。粒子很慢、$\phi$又很轻时，还要再乘上约$\frac mM$，例 1 会算到。合起来比 1 小得多才行。
 
 边界情况有三个：
 
 - 一点上几只手是一样的，像前面的$x^4$，还要除以图的对称的重数。
-- 有圈的图里，有动量定不下来，要从负无穷积到正无穷，常常发散。怎样对付，见[圈图、重整化和跑动的电荷](lesson:physics.quantum-field-theory.vacuum-polarization)。外线上挂的圈，改的是粒子的质量和归一化，也归那里。
-- [传播子那一节](lesson:physics.quantum-field-theory.propagators#thm-static-source)的源写成$+j\phi$，每头乘$+ig$。那是写在拉格朗日密度里的，这里写的是能量，正负号相反。两头相乘，一样。
+- 有圈的图，动量要从负无穷积到正无穷，常常发散。它们和外线上挂的圈，都归[圈图、重整化和跑动的电荷](lesson:physics.quantum-field-theory.vacuum-polarization)。
+- [传播子那一节](lesson:physics.quantum-field-theory.propagators#thm-static-source)的线每头乘$+ig$，因为那里的$+j\phi$写在拉格朗日密度里，和能量差一个负号。两头相乘，一样。
 
 ### 三个数，三种交换
 
 ::anchor{id="def-mandelstam"}
 两个粒子变成两个，四维动量依次是$p_1$、$p_2$进，$p_3$、$p_4$出。${s=(p_1+p_2)^2}$，${t=(p_1-p_3)^2}$，${u=(p_1-p_4)^2}$，这三个数叫作曼德尔施塔姆变量（Mandelstam variables）。
 
-读法：$s$是总能量的平方（在总动量是 0 的参考系里）。$t$、$u$是分别照两种认法，粒子的动量改了多少。
+读法：$s$是总能量的平方（在总动量是 0 的参考系里）。$t$、$u$是照两种认法，粒子的四维动量改变多少，再平方。
 
 为什么用它们：换惯性系都不变，中间那条线的分母正好由它们来写。边界情况：$t$不是时间，$u$不是速度。
 
@@ -272,11 +282,11 @@ $$
 \mathcal M(\chi\bar\chi\to\chi\bar\chi)=\frac{g^2}{M^2-t}+\frac{g^2}{M^2-s} .
 $$
 
-$t$是$\chi$的动量改了多少。没有$u$的一项，因为$\chi$和$\bar\chi$分得清。
+$t$是$\chi$的四维动量改变多少，再平方。为什么没有$u$的一项？要有它，就得有一个点，进来的是$\chi$，出去的是$\bar\chi$。那里电荷对不上，$\phi$又不带电，补不了这个差。
 
 ### 慢下来，就是汤川势
 
-$\chi$走得很慢时，这些图说的是什么？把两个$\chi$当成分得清的，只留$t$那张。${t=-|\vb q|^2}$，$\vb q$是动量的改变，
+$\chi$走得很慢时，这些图说的是什么？把两个$\chi$当成分得清的两种粒子，在点上又不换身份，就只有$t$那张。${t=-|\vb q|^2}$，$\vb q$是动量的改变，
 
 $$
 \mathcal M=\frac{g^2}{|\vb q|^2+M^2} .
@@ -391,21 +401,23 @@ $$
 \sigma\approx8\pi\times(2.43\,\mathrm{fm})^2\approx149\,\mathrm{fm^2}\approx1.5\,\mathrm b .
 $$
 
-（3）看玻恩级数的第二项。很慢时，折转两次和折转一次之比是
+（3）看玻恩级数的第二项。多折转一次，多乘一个$\tilde U$，再除以始末的能量减去中途的能量。
+
+很慢时，始末的能量当作 0。中途两个粒子各带动量$k$，能量一共是${2\cdot\frac{k^2}{2m}=\frac{k^2}m}$。所以折转两次和折转一次之比是
 
 $$
 \frac{\int\frac{\dd^3k}{(2\pi)^3}\,\tilde U(k)\,\frac{-m}{k^2}\,\tilde U(k)}{\tilde U(0)}=\frac{mC}{2M} .
 $$
 
-这里$\frac{k^2}m$是两个粒子中途的能量，${\tilde U(k)=-\frac{4\pi C}{k^2+M^2}}$，用到${\int_0^\infty\frac{\dd k}{(k^2+M^2)^2}=\frac\pi{4M^3}}$。代数，得$0.85$。
+这里${\tilde U(k)=-\frac{4\pi C}{k^2+M^2}}$，用到${\int_0^\infty\frac{\dd k}{(k^2+M^2)^2}=\frac\pi{4M^3}}$。代数，得$0.85$。
 
-**白话**：添上的一份，差不多和头一份一样大，没有理由指望后面的就小。所以$1.5\,\mathrm b$连量级都靠不住。真的慢中子打质子，量到约$20\,\mathrm b$。
+**白话**：添上的一份，差不多和头一份一样大，没有理由指望后面的就小。所以$1.5\,\mathrm b$连量级都靠不住。真的慢中子打质子，量到约$20\,\mathrm b$。中子和质子分得清，照这个模型又不换身份，只有$t$一张图，还要再减一半，差得更远。
 
 图没有画错，是$C$不够小。带电粒子之间，这个位置上站的是$\frac1{137}$。只要跑得不太慢，每多换一次就小两个数量级左右，画两张就准得多。图好不好用，看作用强不强。
 
 ### 例 2　把能量扫过一个峰
 
-1962 到 1963 年，布鲁克黑文的气泡室里成对地飞出$K^+$、$K^-$。把每一对的能量、动量合起来算不变质量，在$1020\,\mathrm{MeV}$附近挤出一个窄峰，后来叫 φ 介子。
+1962 到 1963 年，布鲁克黑文的气泡室里成对地飞出 K 介子和反 K 介子。把每一对的能量、动量合起来算不变质量，在$1020\,\mathrm{MeV}$附近挤出一个窄峰，后来叫 φ 介子。
 
 用小世界模仿它，让$\chi$代表$K^+$，${m=493.7\,\mathrm{MeV}}$。$\phi$的质量取${M=1019.5\,\mathrm{MeV}}$。真的 φ 介子自旋是 1，这里当作 0，并且只许它变成$\chi\bar\chi$，宽度取量到的${\Gamma=4.25\,\mathrm{MeV}}$。
 
@@ -439,7 +451,7 @@ $g$和$\Gamma$全约掉了，只剩下动量。代数：${p=\frac12\sqrt{M^2-4m^
 
 ## 常见误区
 
-- 「:term[维克定理]{id="physics.quantum-field-theory.wick-theorem"}对什么场都成立。」它要自由的场，要:term[编时]{id="physics.quantum-field-theory.time-ordering"}，要:term[真空]{id="physics.quantum-field-theory.vacuum"}。有作用的场不能直接两两配对，得先展开成自由场的乘积，再一项一项地配。
-- 「两张图是两种可能，各算机会，再相加。」末态一样，分不出走的哪一张，振幅先相加，再平方。交叉的那一项可以很大，几何图像里两条线差的就是它。
+- 「:term[维克定理]{id="physics.quantum-field-theory.wick-theorem"}对什么场都成立。」它要自由的场，要:term[真空]{id="physics.quantum-field-theory.vacuum"}。每一对写成$D_{\mathrm F}$，还要:term[编时]{id="physics.quantum-field-theory.time-ordering"}。有作用的场不能直接两两配对，得先展开成自由场的乘积，再一项一项地配。
+- 「两张图是两种可能，各算机会，再相加。」末态一样时，振幅先相加，再平方，不是机会相加。交叉的那一项可以很大，几何图像里两条线差的就是它。
 - 「有了规则，多画几张就能要多准有多准。」$g$大，多一阶不见得更准，例 1 就是。$g$小，也有一个尽头，见第 5 题。
 - 「${\frac i{q^2-M^2}}$分母会是 0，所以截面会是无穷大。」那是漏了$\phi$会衰变。补上宽度，峰就有顶。
