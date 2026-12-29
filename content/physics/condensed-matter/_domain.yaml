@@ -927,3 +927,30 @@ glossary:
       不加外磁场，靠材料自己的磁性，二维样品的霍尔电阻就停在$\frac h{\nu e^2}$，$\nu$是正整数，纵向电阻同时小到量不出。
     definedIn: physics.condensed-matter.chern-insulators
     anchor: def-qah
+  - id: physics.condensed-matter.time-reversal
+    zh: |
+      时间反演
+    en: |
+      time reversal
+    brief: |
+      把运动像录像那样倒着放：位置不变，动量、角动量、自旋都反号，$i$换成$-i$。对电子做两遍，状态变号。
+    definedIn: physics.condensed-matter.topological-insulators
+    anchor: def-time-reversal
+  - id: physics.condensed-matter.kramers-degeneracy
+    zh: |
+      克拉默斯简并
+    en: |
+      Kramers degeneracy
+    brief: |
+      电子的个数是奇数、时间反演又是对称性时，每个束缚的能级至少两重。只靠电场分不开它们，加磁场才行。
+    definedIn: physics.condensed-matter.topological-insulators
+    anchor: thm-kramers
+  - id: physics.condensed-matter.topological-insulator
+    zh: |
+      拓扑绝缘体
+    en: |
+      topological insulator
+    brief: |
+      守着时间反演的绝缘体，边上或表面上却总有状态从下面一带连到上面一带。时间反演还在、里面的能隙不关，就去不掉。
+    definedIn: physics.condensed-matter.topological-insulators
+    anchor: def-topological-insulator
