@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 270" width="600" height="270" font-size="14" fill="currentColor">
+  <!-- 圈：外框 x 170 到 430、y 45 到 225，金属宽 40。断口在 x=295 到 305，上面是结 a，下面是结 b。
+       左边是第一块，右边是第二块。虚线走在金属正中：上边 y=65，下边 y=205，左边 x=190，右边 x=410。绕向顺时针。 -->
+  <defs>
+    <marker id="jl-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0.8L7.4 4L0 7.2Z" fill="var(--accent, #2563eb)"/></marker>
+    <marker id="jl-b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0.8L7.4 4L0 7.2Z" fill="currentColor"/></marker>
+  </defs>
+  <path d="M295 45H170V120H100V150H170V225H295V185H210V85H295Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.4"/>
+  <path d="M305 45H430V120H500V150H430V225H305V185H390V85H305Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.4"/>
+  <!-- 绝缘层 -->
+  <rect x="296.500" y="45" width="7" height="40" fill="currentColor"/>
+  <rect x="296.500" y="185" width="7" height="40" fill="currentColor"/>
+  <!-- 绕圈的路，顺时针 -->
+  <path d="M190 135V65H406" fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.800" stroke-dasharray="6 4" marker-end="url(#jl-a)"/>
+  <path d="M410 69V205H194" fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.800" stroke-dasharray="6 4" marker-end="url(#jl-a)"/>
+  <path d="M190 201V141" fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.800" stroke-dasharray="6 4"/>
+  <!-- 电流 -->
+  <path d="M575 135H512" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#jl-b)"/>
+  <path d="M90 135H28" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#jl-b)"/>
+  <text x="543" y="122" text-anchor="middle">电流</text>
+  <text x="60" y="122" text-anchor="middle">电流</text>
+  <text x="300" y="34" text-anchor="middle">结 a</text>
+  <text x="300" y="246" text-anchor="middle">结 b</text>
+  <text x="135" y="180" text-anchor="middle">第一块</text>
+  <text x="465" y="180" text-anchor="middle">第二块</text>
+  <!-- 磁通量：背着读者 -->
+  <circle cx="300" cy="125" r="11" fill="none" stroke="currentColor" stroke-width="1.400"/>
+  <path d="M292.200 117.200L307.800 132.800M307.800 117.200L292.200 132.800" fill="none" stroke="currentColor" stroke-width="1.400"/>
+  <text x="300" y="160" text-anchor="middle">磁通量背着读者</text>
+</svg>
