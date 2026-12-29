@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 330" width="660" height="330" font-size="14" fill="currentColor">
+  <!-- 左：座位 k 的峰在半径 sqrt(2k) 个磁长，1 个磁长 = 27 像素。右：相距 r 的概率密度 r^(2m+1) exp(-r^2/4)，已归一化。 -->
+  <circle cx="150" cy="165" r="38.2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+  <circle cx="150" cy="165" r="54" fill="none" stroke="currentColor" stroke-width="1.1"/>
+  <circle cx="150" cy="165" r="66.1" fill="none" stroke="currentColor" stroke-width="1.1"/>
+  <circle cx="150" cy="165" r="76.4" fill="none" stroke="currentColor" stroke-width="1.1"/>
+  <circle cx="150" cy="165" r="85.4" fill="none" stroke="currentColor" stroke-width="1.1"/>
+  <circle cx="150" cy="165" r="93.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+  <circle cx="150" cy="165" r="101" fill="none" stroke="currentColor" stroke-width="1.1"/>
+  <circle cx="150" cy="165" r="108" fill="none" stroke="currentColor" stroke-width="1.1"/>
+  <circle cx="150" cy="165" r="114.6" fill="none" stroke="currentColor" stroke-width="1.1"/>
+  <circle cx="150" cy="165" r="3.5"/>
+  <text x="150" y="22" text-anchor="middle">一圈一个座位，从 0 号数到 9 号</text>
+  <path d="M150 296h27M150 292v8M177 292v8" stroke="currentColor" stroke-width="1.3" fill="none"/>
+  <text x="185" y="301">1 个磁长</text>
+  <path d="M340 50V270H640" fill="none" stroke="currentColor" stroke-width="1.3"/>
+  <path d="M340 270v5" stroke="currentColor" stroke-width="1.2"/>
+  <text x="340" y="291" text-anchor="middle">0</text>
+  <path d="M408 270v5" stroke="currentColor" stroke-width="1.2"/>
+  <text x="408" y="291" text-anchor="middle">2</text>
+  <path d="M476 270v5" stroke="currentColor" stroke-width="1.2"/>
+  <text x="476" y="291" text-anchor="middle">4</text>
+  <path d="M544 270v5" stroke="currentColor" stroke-width="1.2"/>
+  <text x="544" y="291" text-anchor="middle">6</text>
+  <path d="M612 270v5" stroke="currentColor" stroke-width="1.2"/>
+  <text x="612" y="291" text-anchor="middle">8</text>
+  <text x="476" y="314" text-anchor="middle">两个电子相距几个磁长</text>
+  <text x="334" y="40">落在这个距离附近的概率</text>
+  <path d="M340 270L343.4 269.9L346.8 269.5L350.2 268.4L353.6 266.3L357 263L360.4 258.2L363.8 251.8L367.2 243.8L370.6 234.3L374 223.3L377.4 211L380.8 197.7L384.2 183.6L387.6 169.1L391 154.6L394.4 140.4L397.8 126.9L401.2 114.3L404.6 103.1L408 93.4L411.4 85.5L414.8 79.5L418.2 75.5L421.6 73.5L425 73.5L428.4 75.4L431.8 79.1L435.2 84.5L438.6 91.3L442 99.3L445.4 108.3L448.8 118L452.2 128.3L455.6 138.9L459 149.7L462.4 160.4L465.8 170.8L469.2 180.9L472.6 190.6L476 199.7L479.4 208.1L482.8 216L486.2 223.1L489.6 229.6L493 235.4L496.4 240.6L499.8 245.1L503.2 249.1L506.6 252.5L510 255.5L513.4 258.1L516.8 260.2L520.2 262L523.6 263.6L527 264.8L530.4 265.9L533.8 266.7L537.2 267.4L540.6 268L544 268.4L547.4 268.8L550.8 269L554.2 269.3L557.6 269.4L561 269.6L564.4 269.7L567.8 269.8L571.2 269.8L574.6 269.9L578 269.9L581.4 269.9L584.8 269.9L588.2 270L591.6 270L595 270L598.4 270L601.8 270L605.2 270L608.6 270L612 270L615.4 270L618.8 270L622.2 270L625.6 270L629 270L632.4 270" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M340 270L343.4 270L346.8 270L350.2 270L353.6 270L357 270L360.4 270L363.8 270L367.2 269.9L370.6 269.8L374 269.5L377.4 269.1L380.8 268.4L384.2 267.4L387.6 266L391 263.9L394.4 261.2L397.8 257.5L401.2 253L404.6 247.3L408 240.6L411.4 232.6L414.8 223.5L418.2 213.3L421.6 202.1L425 190L428.4 177.4L431.8 164.3L435.2 151.2L438.6 138.3L442 125.9L445.4 114.4L448.8 104L452.2 95L455.6 87.6L459 81.9L462.4 78.2L465.8 76.4L469.2 76.6L472.6 78.6L476 82.4L479.4 87.9L482.8 94.9L486.2 103L489.6 112.2L493 122.2L496.4 132.7L499.8 143.5L503.2 154.4L506.6 165.2L510 175.7L513.4 185.9L516.8 195.5L520.2 204.5L523.6 212.9L527 220.6L530.4 227.5L533.8 233.7L537.2 239.3L540.6 244.2L544 248.4L547.4 252.1L550.8 255.2L554.2 257.9L557.6 260.2L561 262.1L564.4 263.6L567.8 264.9L571.2 266L574.6 266.8L578 267.5L581.4 268.1L584.8 268.5L588.2 268.9L591.6 269.1L595 269.3L598.4 269.5L601.8 269.6L605.2 269.7L608.6 269.8L612 269.9L615.4 269.9L618.8 269.9L622.2 269.9L625.6 270L629 270L632.4 270" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.6"/>
+  <text x="409.3" y="64.2" text-anchor="middle">一次</text>
+  <text x="485.2" y="67.2" text-anchor="middle" fill="var(--accent, #2563eb)">三次</text>
+</svg>
