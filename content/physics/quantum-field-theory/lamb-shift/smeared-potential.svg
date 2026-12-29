@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 330" width="660" height="330" font-size="14" fill="currentColor">
+  <!-- 横轴 x = 80 + 1.6·(r/fm)；纵向 y = 40 + 3.5·(势能的深度/keV)。灰线：−1440/r；蓝线：位置按方均根 72.8 fm 的高斯分布抹匀以后，−(1440/r)·erf(r/(√2·42.0))。 -->
+  <path d="M80 40L600 40" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <path d="M592 35.5L602 40L592 44.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <path d="M80 40L80 276" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <path d="M75.5 268L80 278L84.5 268" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <g fill="none" stroke="currentColor" stroke-width="1.2">
+    <path d="M240 34L240 40"/>
+    <path d="M400 34L400 40"/>
+    <path d="M560 34L560 40"/>
+    <path d="M74 110L80 110"/>
+    <path d="M74 180L80 180"/>
+    <path d="M74 250L80 250"/>
+  </g>
+  <path d="M115.2 269.1L118.4 250.0L121.6 233.8L128.0 208.0L134.4 188.2L140.8 172.6L147.2 160.0L153.6 149.6L160.0 140.8L166.4 133.3L172.8 126.9L179.2 121.3L198.4 108.1L217.6 98.6L236.8 91.4L256.0 85.8L275.2 81.3L294.4 77.6L313.6 74.5L332.8 71.9L352.0 69.6L371.2 67.7L390.4 66.0L409.6 64.5L428.8 63.1L448.0 61.9L467.2 60.8L486.4 59.8L505.6 58.9L524.8 58.1L544.0 57.4" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/>
+  <path d="M80.0 135.7L99.2 134.4L118.4 130.7L137.6 125.2L156.8 118.4L176.0 111.1L195.2 103.9L214.4 97.3L233.6 91.3L252.8 86.2L272.0 81.8L291.2 78.1L310.4 75.0L329.6 72.3L348.8 70.0L368.0 68.0L387.2 66.2L406.4 64.7L425.6 63.3L444.8 62.1L464.0 61.0L483.2 60.0L502.4 59.1L521.6 58.3L544.0 57.4" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.6"/>
+  <path d="M80 300L196.5 300" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <path d="M80 295L80 305M196.5 295L196.5 305" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <text x="206" y="305">电子抖动的幅度，约 73 fm</text>
+  <text x="220" y="26">100 fm</text>
+  <text x="380" y="26">200 fm</text>
+  <text x="540" y="26">300 fm</text>
+  <text x="14" y="115">−20 keV</text>
+  <text x="14" y="185">−40 keV</text>
+  <text x="14" y="255">−60 keV</text>
+  <text x="150" y="215">虚线：一点上的势能</text>
+  <text x="232" y="140" fill="var(--accent, #2563eb)">实线：抖动抹匀以后，坑底变浅了</text>
+  <text x="372" y="100">两条在远处合在一起</text>
+  <text x="560" y="66" font-style="italic">r</text>
+</svg>

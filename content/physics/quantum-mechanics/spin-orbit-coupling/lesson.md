@@ -89,7 +89,7 @@ $$
 
 托马斯（Llewellyn Thomas）1926 年算出了这一半。这是相对论的结论，这里不证，推导见[洛伦兹群](lesson:math.representation-theory.lorentz-group#thm-thomas-rate)。
 
-它也不是为了对上实验凑出来的。狄拉克（Paul Dirac）1928 年写出了电子的相对论方程。由那个方程，不用另外考虑这件事，直接就得到带$\frac12$的式子。
+它也不是为了对上实验凑出来的。狄拉克（Paul Dirac）1928 年写出了电子的相对论方程。由[那个方程](lesson:physics.quantum-field-theory.dirac-equation#thm-dirac-spin-orbit)，不用另外考虑这件事，直接就得到带$\frac12$的式子。
 
 ::anchor{id="def-spin-orbit"}
 设一个电子在:term[中心势]{id="physics.quantum-mechanics.central-potential"}（central potential）$V(r)$里运动，$V$来自电场，速率比光速低得多，力心当作不动，电子的 g 因子取 2，$\hat{\vb L}$是它对力心的轨道角动量（orbital angular momentum），$\hat{\vb S}$是它的自旋。:term[哈密顿算符]{id="physics.quantum-mechanics.hamiltonian-operator"}（Hamiltonian operator）里的${\hat H_{\mathrm{SO}}=\frac1{2m_{\mathrm e}^2c^2}\,\frac1r\dv Vr\,\hat{\vb L}\cdot\hat{\vb S}}$这一项，叫作:term[自旋-轨道耦合]{id="physics.quantum-mechanics.spin-orbit-coupling"}（spin–orbit coupling）。

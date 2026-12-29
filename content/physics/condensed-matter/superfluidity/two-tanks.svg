@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" width="640" height="310" font-size="14" fill="currentColor">
+  <!-- 左冷右热，底下用细粉塞子连着。液面高低只示意，不按比例。 -->
+  <g fill="var(--accent, #2563eb)" fill-opacity="0.18">
+    <path d="M100 170H250V240H390V100H540V280H100Z"/>
+  </g>
+  <path d="M100 50V280H540V50M250 50V240H390V50" fill="none" stroke="currentColor" stroke-width="2"/>
+  <path d="M100 170H250M390 100H540" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2"/>
+  <rect x="285" y="241" width="70" height="38" fill="currentColor" fill-opacity="0.300"/>
+  <path d="M289 249h0M303 249h0M317 249h0M331 249h0M345 249h0M296 260h0M310 260h0M324 260h0M338 260h0M289 271h0M303 271h0M317 271h0M331 271h0M345 271h0" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+  <path d="M250 170H385" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+  <path d="M370 164V106M366 112L370 104L374 112M366 160L370 168L374 160" fill="none" stroke="currentColor" stroke-width="1.300"/>
+  <path d="M200 260H274M264 254L275 260L264 266" fill="none" stroke="var(--good, #15803d)" stroke-width="2.200"/>
+  <path d="M365 260H440M430 254L441 260L430 266" fill="none" stroke="var(--good, #15803d)" stroke-width="2.200"/>
+  <text x="175" y="222" text-anchor="middle">冷一点</text>
+  <text x="465" y="182" text-anchor="middle">热一点</text>
+  <text x="320" y="228" text-anchor="middle">细粉塞子</text>
+  <text x="362" y="141" text-anchor="end">高出一截</text>
+  <text x="320" y="302" text-anchor="middle">刚加热时，超流部分往热的一边流</text>
+</svg>
