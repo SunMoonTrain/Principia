@@ -360,7 +360,7 @@ $$
 
 再往上的一个:term[能级]{id="physics.quantum-mechanics.energy-level"}（energy level）要高出约$5\,\mathrm{eV}$。高出的这一份是:term[电离能]{id="physics.quantum-mechanics.ionization-energy"}（ionization energy）$6.80\,\mathrm{eV}$的四分之三，见[原子光谱与玻尔模型](lesson:physics.quantum-mechanics.bohr-model)第 6 题。单态和三重态只差$8.41\times10^{-4}\,\mathrm{eV}$，还不到$5\,\mathrm{eV}$的万分之二。所以把两个自旋之间的作用当作很小的一项来算，站得住。
 
-三重态高，所以$A$是正的。它不全来自两根磁针，还有一份和湮灭有关，这里不讲。两级只有一个差，总能归到一个$A$里。
+三重态高，所以$A$是正的。它不全来自两根磁针，还有一份和[湮灭](lesson:physics.quantum-field-theory.pair-annihilation#thm-bound-annihilation)有关，这里不讲。两级只有一个差，总能归到一个$A$里。
 
 （3）${\ket{\uparrow\downarrow}=\frac1{\sqrt2}(\ket{1,0}+\ket{0,0})}$，两项的概率各是$\frac12$。没有磁场时，单态和三重态的能量各自确定。放着不管，一份不会变成另一份，这里当已知。所以约一半很快放出两个光子不见了，剩下的一半是三重态。
 
