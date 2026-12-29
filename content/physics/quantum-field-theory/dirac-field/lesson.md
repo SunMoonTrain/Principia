@@ -317,7 +317,7 @@ $$
 不能一种粒子一种粒子地去算，得找一条管住一切作用的道理。它来自三种「照镜子」：
 
 - 空间反射（parity），记作 P：把左右、上下、前后都翻过来，$\vb x$换成$-\vb x$。动量反向，自旋不反。
-- 时间反演（time reversal），记作 T：把影片倒着放。动量和自旋都反向。
+- :term[时间反演]{id="physics.condensed-matter.time-reversal"}（time reversal），记作 T：把影片倒着放。动量和自旋都反向。
 - 正反互换，记作 C：粒子换成反粒子，反粒子换成粒子。
 
 前两种动的是时空。第三种要另外写明。[狄拉克方程](lesson:physics.quantum-field-theory.dirac-equation#thm-dirac-moment)里，电荷从${\partial_\mu+iqA_\mu}$进来。取一次复共轭，$i$变号，正好像把$q$反了号。
