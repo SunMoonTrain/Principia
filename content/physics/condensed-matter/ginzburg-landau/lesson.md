@@ -5,10 +5,10 @@ title: |
 goal: |
   会用复的序参量推出超导的两个长度，由此分出两类超导体，并求磁通涡旋的磁通和上临界磁场。
 prerequisites: [physics.condensed-matter.meissner-effect, physics.condensed-matter.quantized-vortices]
-minutes: 110
+minutes: 117
 summary: |
   ${\lambda>\frac\xi{\sqrt2}}$时，磁场成一条条涡旋钻进超导体，每条带$\frac h{2e}$。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -28,7 +28,7 @@ status: written
 - 掺 0.8% 的铊，和纯铅一样。磁场全挡在外面，加到某一处，一下子全进来。
 - 掺 2.5% 的铊，约$2\,\mathrm K$。加到七百多高斯，磁场开始进来。再加，进来得越来越多。到一千一百多高斯，才全进来，:term[超导]{id="physics.condensed-matter.superconductivity"}也才没有了。
 
-掺得越多，开始得越早，结束得越晚。[临界磁场](lesson:physics.condensed-matter.meissner-effect#def-critical-field)（critical field）不再是一个数，裂成了两个。
+掺到三成为止，掺得越多，开始得越早，结束得越晚。[临界磁场](lesson:physics.condensed-matter.meissner-effect#def-critical-field)（critical field）不再是一个数，裂成了两个。
 
 当时许多人说，合金里不匀，像一块海绵，磁场先漏进坏的地方。朗道（Lev Landau）也这样看。1937 年 8 月，舒布尼科夫因捏造的罪名被捕，11 月被枪决。这篇论文，此后二十来年几乎没有人接着做。
 
@@ -75,9 +75,13 @@ $$
 
 ### 先用在一片薄膜上
 
-先挑一个$\psi$处处一样的例子，不用解方程。薄膜厚$d$，比磁场钻进的深度$\lambda$小得多。磁场$B$顺着膜面，几乎全穿过去。
+先不解方程，挑一个$\psi$处处一样的例子，看「对数也能变」这一条单独能改掉什么。开头那根线里，磁场早就进来了，薄膜也是这样。
 
-坐标$x$从膜的正中量起，矢势取${A=Bx}$，沿着膜面。$\psi$取实数，处处一样。这时:term[梯度项]{id="physics.condensed-matter.gradient-term"}里只剩$\frac{q^2A^2}{2m^*}|\psi|^2$。$x^2$在膜里的平均是$\frac{d^2}{12}$，所以每单位体积是
+薄膜厚$d$，比磁场钻进的深度$\lambda$小得多。磁场$B$顺着膜面，几乎全穿过去。膜又薄到$\psi$在里面来不及变，这要$d$比后面说的相干长度$\xi$也小。
+
+坐标$x$从膜的正中量起，矢势取${A=Bx}$，沿着膜面，$\psi$取实数。为什么这样取：$\psi$是实数时，电流密度和$-A$成正比，左右两半正好相反。膜没有接电源，总的电流就该是 0。
+
+这时:term[梯度项]{id="physics.condensed-matter.gradient-term"}里只剩$\frac{q^2A^2}{2m^*}|\psi|^2$。$x^2$在膜里的平均是$\frac{d^2}{12}$，所以每单位体积是
 
 $$
 \Bigl(-|\alpha|+\frac{q^2B^2d^2}{24m^*}\Bigr)|\psi|^2+\frac\beta2|\psi|^4 .
@@ -101,7 +105,9 @@ $$
 
 ### 哪一个$\psi$最省
 
-不均匀时，$\psi$、$\vb A$都是位置的函数。总的自由能$F$是把那四项对体积积分。平衡时，$F$对任何微小的改动都不再变小。
+薄膜里$\psi$处处一样，比一比就知道取多大。:term[超导]{id="physics.condensed-matter.superconductivity"}和正常挨在一起时，想知道的是：由没有到长满，电子对要走多远？磁场由强到没有，又要走多远？这就得找出$\psi$、$\vb A$随位置变化的方程。
+
+找的办法还是比谁最省。总的自由能$F$，是把那四项对体积积分。平衡时，$F$对任何微小的改动都不再变小。
 
 办法和[欧拉-拉格朗日方程](lesson:math.calculus-of-variations.multivariable-functionals#thm-el-2d)（Euler–Lagrange equation）一样。把函数改一点，看$F$变多少，写成「改动量乘一个系数」的积分。这个系数处处得是 0。书上把它记作$\frac{\delta F}{\delta\psi}$，叫泛函导数（functional derivative）。
 
@@ -147,7 +153,9 @@ $$
 ::anchor{id="def-gl-coherence-length"}
 在$T_{\mathrm c}$以下，由:term[金兹堡-朗道自由能]{id="physics.condensed-matter.gl-free-energy"}的系数算出的长度${\xi=\frac\hbar{\sqrt{2m^*|\alpha|}}}$，叫作:term[超导相干长度]{id="physics.condensed-matter.superconducting-coherence-length"}（superconducting coherence length）。
 
-读法：在某处把$\psi$压到 0，往旁边走一两个$\xi$，它就差不多恢复了。为什么是这个组合：变得急，第三项贵。变得慢，压低的地方宽，第一项吃亏。两样折中就是$\xi$。
+读法：在某处把$\psi$压到 0，往旁边走两三个$\xi$，它就差不多恢复了。前面的薄膜要比$\xi$薄，$\psi$才能当作处处一样。
+
+为什么是这个组合：变得急，第三项贵。变得慢，压低的地方宽，第一项吃亏。两样折中就是$\xi$。
 
 边界情况：靠近$T_{\mathrm c}$时$\alpha$趋于 0，$\xi$越来越长。[库珀对与 BCS 理论](lesson:physics.condensed-matter.bcs-theory)例 1 里的$\xi_0$是一对电子有多大，和这里的$\xi$不是同一个。干净的材料离$T_{\mathrm c}$很远时，两者才差不多。
 
@@ -168,7 +176,13 @@ $$
 
 三个量里知道两个，第三个就有了。
 
-$\kappa$是多少，各家的表出入不小，只看量级。纯铝约 0.03，纯铅零点几，铌约 1，铌钛是几十。掺进杂质，电子走不了多远就撞，$\xi$变短，$\lambda$变长，$\kappa$就大了。铅里掺铊，变的就是它。
+$\kappa$是多少，各家的表出入不小，只看量级：
+
+| | 纯铝 | 纯铅 | 铌 | 铌钛 |
+| --- | --- | --- | --- | --- |
+| $\kappa$ | 约 0.03 | 零点几 | 约 1 | 几十 |
+
+掺进杂质，电子走不了多远就撞，$\xi$变短，$\lambda$变长，$\kappa$就大了。铅里掺铊，变的就是它。
 
 ### 交界要花钱，还是赚钱
 
@@ -192,11 +206,15 @@ $$
 **定理（交界的能量）**　设外磁场等于$B_{\mathrm c}$，平的交界一侧深处是正常态，一侧深处是超导态，磁场和交界平行，按:term[金兹堡-朗道自由能]{id="physics.condensed-matter.gl-free-energy"}算，连电源做的功一起计。每单位面积的交界多出的能量记作$\sigma$。那么${\lambda\ll\xi}$时，${\sigma\approx\frac{4\sqrt2}3\,\xi\cdot\frac{B_{\mathrm c}^2}{2\mu_0}}$，是正的。不论$\kappa$多大，都有${\sigma\le\bigl(\frac{4\sqrt2}3\xi-\lambda\bigr)\frac{B_{\mathrm c}^2}{2\mu_0}}$，所以${\kappa>\frac{4\sqrt2}3\approx1.9}$时，$\sigma$一定是负的。
 
 :::proof
-**证明**：能量都以$\frac{B_{\mathrm c}^2}{2\mu_0}$为单位，${\psi=\psi_0f}$，矢势沿着交界。利用${|\alpha||\psi_0|^2=\frac{B_{\mathrm c}^2}{\mu_0}}$，每单位体积多出的是
+**证明**：能量都以$\frac{B_{\mathrm c}^2}{2\mu_0}$为单位，${\psi=\psi_0f}$，矢势沿着交界。
+
+先换系数。由${|\psi_0|^2=\frac{|\alpha|}\beta}$，$|\alpha||\psi_0|^2$等于$\frac{\alpha^2}\beta$。它是$\frac{\alpha^2}{2\beta}$的两倍，也就是$\frac{B_{\mathrm c}^2}{\mu_0}$。于是每单位体积多出的是
 
 $$
 -2f^2+f^4+2\xi^2f'^2+\frac{A^2}{\lambda^2B_{\mathrm c}^2}f^2+\Bigl(1-\frac B{B_{\mathrm c}}\Bigr)^2 .
 $$
+
+头两项是变成超导省下的，第三项是对数在变，第四项是流动，最后一项是赶走磁场。
 
 **先看$\lambda\ll\xi$。** 磁场钻进的一层略去不计。${x<0}$处没有电子对，磁场是$B_{\mathrm c}$，多出的是 0。${x>0}$处磁场和矢势都是 0，剩下${(1-f^2)^2+2\xi^2f'^2}$。
 
@@ -232,11 +250,11 @@ $\sigma$以$\frac{B_{\mathrm c}^2}{2\mu_0}$为单位，就是一个长度。数�
 绕着一缕磁场走一圈，$\psi$的相位得接得上。[磁通量量子化](lesson:physics.quantum-mechanics.aharonov-bohm#thm-flux-quantization)（flux quantization）说，这一缕至少是一份$\Phi_0$，不能再切。
 
 ::anchor{id="def-flux-vortex"}
-:term[超导体]{id="physics.condensed-matter.superconductivity"}里有一根细线，线上${\psi=0}$，绕它一圈，$\psi$的相位转$N$整圈，$N$是不为 0 的整数，电流绕着线转，离线远得多的地方电流趋于 0。这叫作一条:term[磁通涡旋]{id="physics.condensed-matter.flux-vortex"}（flux vortex），也叫阿布里科索夫涡旋（Abrikosov vortex）。线周围$|\psi|$明显变小的一圈是它的芯子（vortex core），半径约是$\xi$。
+:term[超导体]{id="physics.condensed-matter.superconductivity"}里有一根细线，线上${\psi=0}$，绕它一圈，$\psi$的相位转$N$整圈，$N$是不为 0 的整数，电流绕着线转。旁边没有别的涡旋时，离线远得多的地方电流趋于 0。这叫作一条:term[磁通涡旋]{id="physics.condensed-matter.flux-vortex"}（flux vortex），也叫阿布里科索夫涡旋（Abrikosov vortex）。线周围$|\psi|$明显变小的一圈是它的芯子（vortex core），半径约是$\xi$。
 
 读法：一根正常的细芯，外面裹着一圈圈转的电子对，像一只极细的螺线管（solenoid），把磁场拢在中间。
 
-为什么线上$\psi$得是 0：绕它一圈，相位转了整圈。圈收成一点时，相位没有一个说得清的值，$\psi$是 0 才不矛盾。算下来，紧靠着线，$|\psi|$和离线的距离$r$成正比。
+为什么线上$\psi$得是 0：绕它一圈，相位转了整圈。圈收成一点时，相位没有一个说得清的值，$\psi$是 0 才不矛盾。算下来，相位转一整圈时，紧靠着线，$|\psi|$和离线的距离$r$成正比。
 
 边界情况：[量子涡旋](lesson:physics.condensed-matter.quantized-vortices#def-quantized-vortex)（quantized vortex）是它不带电的亲戚。那里处处不打转，这里有磁场的地方，流动是打转的。
 
@@ -274,7 +292,7 @@ $$
 
 液氦那一节说过，涡旋的$\ln\frac Ra$一路铺到桶边，带了电就另有一套。就是这一套：流动只铺到$\lambda$，样品再大，一条涡旋也不会更贵。
 
-能量和$N^2$成正比，这一点没有变。所以$\kappa$大时，两份的涡旋会散成两条一份的。
+$\kappa$大时，能量大致还是和$N^2$成正比，所以两份的涡旋会散成两条一份的。
 
 什么时候第一条进得来？多一条，自由能多$\varepsilon$，电源多出力$\frac{B_0}{\mu_0}\Phi_0$。后者大过前者，就划算了。
 
@@ -334,15 +352,19 @@ $$
 B_{\mathrm c1}\approx\frac{\ln\kappa+0.5}{\sqrt2\,\kappa}B_{\mathrm c}\approx260\ \text{高斯} .
 $$
 
-量到的是 280，差不到一成，一个数也没有调。$\kappa$不算很大，温度离$T_{\mathrm c}$也不近，合得这样好，有几分运气。
+量到的是 280，差不到一成，一个数也没有调。差的这一点，是$\ln\kappa+0.5$在$\kappa$不大时偏低。把一条涡旋的两条方程直接用数值解出来，是 283。不过图上读数有几十高斯的出入，温度离$T_{\mathrm c}$也不近，合得这样好，有几分运气。
 
 ### 排成格子，一动就发热
 
-混合态里，里外的磁场差不多时，每平方米有${n_{\mathrm v}=\frac B{\Phi_0}}$条:term[磁通涡旋]{id="physics.condensed-matter.flux-vortex"}。转向都一样，互相推开，就排成整齐的格子。
+混合态里，里外的磁场差不多时，每平方米有${n_{\mathrm v}=\frac B{\Phi_0}}$条:term[磁通涡旋]{id="physics.condensed-matter.flux-vortex"}，转向都一样。
 
-1957 年，阿布里科索夫（Alexei Abrikosov）发表了这个格子。他拿自己的曲线和舒布尼科夫的合金去比，合得很好。十年以后，有人把极细的铁粒撒在:term[超导体]{id="physics.condensed-matter.superconductivity"}表面，铁粒聚在涡旋露头的地方，拍出了照片。格子是什么样，见第 3 题。
+$\kappa$大时，两条凑得越近，就越像一条两份的。流动叠成两倍，动能是一条的 4 倍，分开待着只要 2 倍。所以它们互相推开，排成整齐的格子。
+
+1957 年，阿布里科索夫（Alexei Abrikosov）发表了涡旋排成格子的理论。他拿自己的曲线和舒布尼科夫的合金去比，合得很好。十年以后，有人把极细的铁粒撒在:term[超导体]{id="physics.condensed-matter.superconductivity"}表面，铁粒聚在涡旋露头的地方，拍出了照片。格子是什么样，见第 3 题。
 
 现在给它通电。电流和磁场垂直，密度是$J$。每单位体积受力$JB$，摊给$n_{\mathrm v}$条，每条每单位长度受力$J\Phi_0$，横着推。
+
+推的是涡旋，不是直接推晶格。晶格里要是有东西拉住涡旋，力再由它传给晶格。
 
 没有东西拉住它，涡旋就横着走。[量子涡旋与二维的相变](lesson:physics.condensed-matter.quantized-vortices)的图里说过，一条涡旋从一边穿到另一边，两头的相位差就少一整圈。流动便慢一点。要维持电流，就得有电压去补，于是发热。
 
@@ -371,7 +393,7 @@ $$
 
 ![左右两幅磁场对温度的示意图。左幅标着第一类，一条曲线由纵轴上的 Bc 往右下落到横轴，曲线下面磁场全挡在外，上面是正常态。右幅标着第二类，有上下两条实线和中间一条虚线，都落到横轴的同一点。最下一条的下面磁场全挡在外，上下两条实线之间涡旋一条条进来，最上一条的上面是正常态](fields.svg)
 
-右幅取${\kappa=2}$，虚线是$B_{\mathrm c}$。两块材料的$B_{\mathrm c}$一样，:term[超导]{id="physics.condensed-matter.superconductivity"}省下的能量就一样。:term[第二类超导体]{id="physics.condensed-matter.type-ii-superconductor"}没有更大的本钱，它把一次的垮掉，摊成了由下到上的一大段。
+右幅取${\kappa=2}$，虚线是$B_{\mathrm c}$。两块材料的$B_{\mathrm c}$一样，:term[超导]{id="physics.condensed-matter.superconductivity"}省下的能量就一样。:term[第二类超导体]{id="physics.condensed-matter.type-ii-superconductor"}凭什么撑到高得多的磁场，见第 4 题。
 
 ## 例题
 
@@ -399,11 +421,11 @@ $$
 
 （3）${B_{\mathrm c}=\frac{\Phi_0}{2\sqrt2\,\pi\lambda\xi}\approx0.24\,\mathrm T}$。
 
-所以铌钛开始放磁场进来，比铅还早得多，铅要到$80\,\mathrm{mT}$。照能量算，它本该在$0.24\,\mathrm T$垮掉，结果撑到 60 倍的磁场。它靠的不是挡得住，是放得巧。
+所以铌钛开始放磁场进来，比铅还早得多，铅要到$80\,\mathrm{mT}$。照能量算，它本该在$0.24\,\mathrm T$垮掉，结果撑到 60 倍的磁场。能量就这么多，怎么撑得到？见第 4 题。
 
 $\xi$约合十几个原子那么宽。芯子细，磁场就能从许多细缝里过去，缝与缝之间还是:term[超导]{id="physics.condensed-matter.superconductivity"}。
 
-这是用$T_{\mathrm c}$附近的式子去算绝对零度，数只当量级看。要当真的，是三个磁场差着几十倍。
+这是用$T_{\mathrm c}$附近的式子去算绝对零度，数只当量级看。要当真的，是三个磁场一个比一个大十几倍、几十倍。
 
 ### 例 2　8.33 特时线里是什么样
 
@@ -431,6 +453,6 @@ $$
 
 ## 常见误区
 
-- 「:term[第二类超导体]{id="physics.condensed-matter.type-ii-superconductor"}更能挡磁场。」它开始放磁场进来的界限，常比铅的:term[临界磁场]{id="physics.condensed-matter.critical-field"}（critical field）还低。撑得久，是因为肯放一部分。
+- 「:term[第二类超导体]{id="physics.condensed-matter.type-ii-superconductor"}更能挡磁场。」它开始放磁场进来的界限，常比铅的:term[临界磁场]{id="physics.condensed-matter.critical-field"}（critical field）还低。例 1 里的铌钛就是这样，它却比铅撑得久得多。
 - 「磁场在混合态里只待在芯子里，芯子外面没有磁场。」芯子约宽$\xi$，磁场约宽$\lambda$。$\kappa$是几十时，磁场大半在芯子外面。
 - 「:term[上临界磁场]{id="physics.condensed-matter.upper-critical-field"}高，就带得动大电流。」$B_{\mathrm c2}$说的是$\psi$什么时候没有。涡旋没有钉住，$B_{\mathrm c2}$再高，一通电流也发热。

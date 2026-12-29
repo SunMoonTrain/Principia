@@ -1,5 +1,5 @@
 // 独立验算 physics.condensed-matter.ginzburg-landau 的 p1–p4（简单题、中等题）。
-// 不套讲解的公式：单条涡旋由金兹堡-朗道方程的径向形式直接数值求解，在解上逐条判选项；膜条由「正方形里正好一份」二分；
+// 不套讲解的公式：单条涡旋由金兹堡-朗道方程的径向形式直接数值求解，在解上逐条判选项；整片的膜一小格一小格地攒磁通量、攒够一份记一条，膜条由「正方形里正好一份」二分；
 // 格子的求和由最低朗道能级的波函数在一格里直接求平均来对照；磁化曲线下的面积一小段一小段加，再反求掉到几成。
 // 单独运行：npx tsx tools/verify/physics.condensed-matter.ginzburg-landau.ts
 
@@ -115,8 +115,8 @@ export const verification: Verification = {
   lesson: 'physics.condensed-matter.ginzburg-landau',
   notes: {
     p1: 'κ = 30 的单条涡旋由径向的两条方程数值求解，看电流、速度、磁场往中心怎样变；再硬规定 |ψ| 不变，格点往里伸，看中心的磁场停不停',
-    p2: '正方形里的磁通量减去一份，对磁场、对宽度各二分一次',
-    p3: '两个求和直接加；另由最低朗道能级的波函数在一格里求 |ψ|⁴ 与 |ψ|² 的平均，得同样两个数',
+    p2: '整片：一小格一小格地加磁通量，每攒够一份记一条，零头照比例算；条：正方形里的磁通量减去一份，对宽度二分',
+    p3: '两个求和直接加；另由最低朗道能级的波函数在一格里求 |ψ|⁴ 与 |ψ|² 的平均，得同样两个数；磁矩之比用波函数那一路的平均再算一次',
     p4: '磁矩对外磁场一小段一小段加，先反求垮掉的磁场换成能量之比，再二分掉到几成时面积和纯铅相等',
   },
 
@@ -140,16 +140,27 @@ export const verification: Verification = {
     const D = c2 - c1 > 1e-3 && Math.abs((c3 - c2) / (c2 - c1) - 1) < 0.02;
     const [s1, s2] = [1e-2, 1e-3].map((rMin) => vortex(kappa, false, rMin).b[1]);
     agree(s1, s2, 'p1：|ψ| 能变时，中心的磁场停得住', 1e-2);
-    // 大圈上没有电流：相位转的角度 = 圈里的磁通量（以一份为单位）× 2π
-    const far = at(10 * kappa);
-    const turns = 1 - v.p[far] + v.r[far] * speed(far);
-    check(current(far) < 1e-6, 'p1：远处没有电流');
-    const E = Math.abs(turns) < 1e-3;
+    // 每单位体积里流动的动能，正比于 |ψ|² v²：越靠近中心，它停在一个有限的数上
+    const kinetic = (i: number) => (v.f[i] * speed(i)) ** 2;
+    const [k1, k2, k3] = [0.2, 0.02, 0.002].map((x) => kinetic(at(x)));
+    agree(k3, k2, 'p1：流动的动能在中心停得住', 1e-2);
+    const E = k3 > 2 * k2 && k2 > 2 * k1;
     const p1 = chosen([A, B, C, D, E]);
 
     // ---------- p2 ----------
     const quantum = 2.07e-15;
-    const field = bisectN((B) => B * 1e-12 * 0.01 ** 2 - quantum, 1e-3, 1e4, 100);
+    // 1 nT，1 厘米见方：分成 1000 × 1000 格，攒够一份就记一条
+    const cell = 1e-9 * (0.01 / 1000) ** 2;
+    let count = 0;
+    let left = 0;
+    for (let i = 0; i < 1_000_000; i++) {
+      left += cell;
+      if (left >= quantum) {
+        left -= quantum;
+        count += 1;
+      }
+    }
+    const vortices = count + left / quantum;
     const width = bisectN((w) => 50e-6 * (w * 1e-6) ** 2 - quantum, 1e-3, 1e4, 100);
 
     // ---------- p3 ----------
@@ -161,19 +172,25 @@ export const verification: Verification = {
         triangle += Math.exp(((-2 * Math.PI) / Math.sqrt(3)) * (m * m + m * n + n * n));
       }
     }
-    agree(latticeRatio(Math.sqrt(2 * Math.PI), { re: 1, im: 0 }), square, 'p3：方格子和波函数直接求平均一致', 1e-6);
-    agree(latticeRatio(Math.sqrt(Math.sqrt(3) * Math.PI), { re: 0, im: 1 }), triangle, 'p3：三角格子和波函数直接求平均一致', 1e-6);
+    const squareWave = latticeRatio(Math.sqrt(2 * Math.PI), { re: 1, im: 0 });
+    const triangleWave = latticeRatio(Math.sqrt(Math.sqrt(3) * Math.PI), { re: 0, im: 1 });
+    agree(squareWave, square, 'p3：方格子和波函数直接求平均一致', 1e-6);
+    agree(triangleWave, triangle, 'p3：三角格子和波函数直接求平均一致', 1e-6);
+    // 磁矩和 b 成反比，大的比小的，就是大的 b 比小的 b
+    const moments = Math.max(square, triangle) / Math.min(square, triangle);
+    agree(squareWave / triangleWave, moments, 'p3：磁矩之比两种算法一致', 1e-6);
+    check(Math.abs(1.1595 - triangle) > 5e-5, 'p3：只加一圈的 1.1595 落在容差外');
 
     // ---------- p4 ----------
-    const [first, last, lead] = [360, 3700, 770];
+    const [first, last, lead] = [360, 3480, 770];
     const pure = area((B) => B, [0, lead]);
     const ratio = area((B) => B, [0, last]) / pure;
     const kept = bisectN((x) => area((B) => (B < first ? B : (x * first * (last - B)) / (last - first)), [0, first, last], 2000) - pure, 0, 1);
 
     return {
       p1: { type: 'choice', value: p1 },
-      p2: { type: 'tuple', value: [field, width] },
-      p3: { type: 'tuple', value: [square, triangle] },
+      p2: { type: 'tuple', value: [vortices, width] },
+      p3: { type: 'tuple', value: [square, triangle, moments] },
       p4: { type: 'tuple', value: [ratio, kept * 100] },
     };
   },
