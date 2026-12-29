@@ -5,10 +5,10 @@ title: |
 goal: |
   会把同一张树图转个身，算光子撞电子的截面、正负电子湮灭的快慢和电子偶素的寿命，并说明光在什么条件下能变成一对电子。
 prerequisites: [physics.quantum-field-theory.qed-processes, physics.quantum-mechanics.compton-scattering]
-minutes: 90
+minutes: 98
 summary: |
   一张图转三个身：光撞电子、一对变成光、光变成一对。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -17,7 +17,7 @@ status: written
 
 可是太阳光的光谱里有几百条细细的暗线，在这圈光里，它们差不多全不见了。
 
-光是从太阳来的。有谁在半路上把它转送到我们眼前，颜色一点没有偏，却顺手把暗线抹掉了。先猜一猜：是谁，怎么抹的？
+光是从太阳来的。有谁在半路上把它转送到我们眼前，颜色看不出有偏，却顺手把暗线抹掉了。先猜一猜：是谁，怎么抹的？
 
 ## 讲解
 
@@ -60,11 +60,25 @@ $$
 
 为什么值得单独说：算一次，得到三个过程。[μ 子对](lesson:physics.quantum-field-theory.qed-processes#thm-muon-pair)的那张图也能转，转过来就是电子撞 μ 子。
 
-边界情况：照用的是式子，不是数。散射里${p\cdot k>0}$，转过去以后这个位置是负的。两个过程不会用到同一组动量，所以机会并不相等。
+边界情况：照用的是式子，不是数。散射里${p\cdot k>0}$，转成湮灭以后，这个位置上是负的。式子一样，代进去的数不一样，所以两边的机会并不相等。
 
-### 两种偏振加起来
+### 漏画一张会怎样
 
-不管偏振时，要对它求和。光子只有两种偏振，都垂直于$\vb k$。换一个惯性系，「垂直」就变了样，写起来很难看。有一个省事的换法。
+两张图只差一个先后。嫌麻烦，只画先吞后吐的那一张，行不行？
+
+有一个查法。$\varepsilon$加上一份$k$，就是一次规范变换（gauge transformation）。电场和磁场都没有动，答案当然不许动。振幅对$\varepsilon$是一次的，所以把$\varepsilon$整个换成$k$，振幅该是 0。
+
+拿进来的光子试，$a$换成$\gamma\cdot k$。
+
+第一项里，写${\gamma\cdot k=\bigl(\gamma\cdot(p+k)-m\bigr)-(\gamma\cdot p-m)}$。后一个括号碰到$u(\vb p)$得 0，这是:term[狄拉克方程]{id="physics.quantum-field-theory.dirac-equation"}（Dirac equation）。前一个和分子相乘，是${(p+k)^2-m^2}$，和分母约掉。这一项只剩${\bar u(\vb p')\,a'\,u(\vb p)}$。
+
+第二项从左边做，${p-k'=p'-k}$，同样约掉，剩下的是${-\bar u(\vb p')\,a'\,u(\vb p)}$。两项加起来，正好是 0。
+
+一张图自己不行，两张一起才行。漏画一张，这一条就破了，换个惯性系答案也会变。
+
+这一条还顺手省下一件麻烦事。不管偏振时，要对它求和。
+
+光子只有两种偏振，都垂直于$\vb k$。换一个惯性系，「垂直」就变了样，写起来很难看。有了上面这一条，可以换一种写法。
 
 ::anchor{id="thm-polarization-sum"}
 **定理（偏振求和）**　振幅写成${\mathcal M=\varepsilon_\mu^*\mathcal M^\mu}$，$k$是这个光子的四维动量，${k^2=0}$。如果${k_\mu\mathcal M^\mu=0}$，那么对两种横的偏振求和，${\sum|\mathcal M|^2=-g_{\mu\nu}\mathcal M^\mu\mathcal M^{\nu*}}$。
@@ -81,17 +95,7 @@ $$
 
 读法：时间的一份和纵的一份正好抵消，所以可以放心地四个分量一起加。
 
-条件成立吗？它说的是：把$\varepsilon$换成$k$，振幅该是 0。拿进来的光子试，$a$换成$\gamma\cdot k$。
-
-第一项里，写${\gamma\cdot k=\bigl(\gamma\cdot(p+k)-m\bigr)-(\gamma\cdot p-m)}$。后一个括号碰到$u(\vb p)$得 0，这是:term[狄拉克方程]{id="physics.quantum-field-theory.dirac-equation"}（Dirac equation）。前一个和分子相乘，是${(p+k)^2-m^2}$，和分母约掉。这一项只剩${\bar u(\vb p')\,a'\,u(\vb p)}$。
-
-第二项从左边做，${p-k'=p'-k}$，同样约掉，剩下的是${-\bar u(\vb p')\,a'\,u(\vb p)}$。两项加起来，正好是 0。
-
-一张图自己不行，两张一起才行。这也有道理。$\varepsilon$加上一份$k$，就是一次规范变换（gauge transformation）。电场和磁场都没有动，答案当然不许动。
-
-漏画一张，这一条就破了，换个惯性系答案也会变。
-
-边界情况：上面没有用到$\varepsilon'$是横的。所以两个光子可以先后都这样换。
+边界情况：条件就是刚才查过的那一条，查的时候没有用到$\varepsilon'$是横的。所以两个光子可以先后都这样换。下面算能量高的光子时，用的就是它。
 
 ### 慢光撞上慢电子
 
@@ -128,7 +132,7 @@ $$
 
 读法：每个电子好像一个小靶子，只有约$10^{-24}$平方厘米大，红光蓝光看它一样大。
 
-这和经典的算法[一字不差](lesson:physics.electromagnetism.larmor-formula)。补回单位，$\alpha\frac\hbar{mc}$里的$\hbar$约掉了，剩下的就是经典电子半径。光慢的时候，一个个光子去撞，和电子跟着电场晃，说的是一回事。
+这和经典的算法一字不差，见[拉莫尔公式](lesson:physics.electromagnetism.larmor-formula)第 5 题。补回单位，$\alpha\frac\hbar{mc}$里的$\hbar$约掉了，剩下的就是经典电子半径。光慢的时候，一个个光子去撞，和电子跟着电场晃，说的是一回事。
 
 开头的问题，答案出来了一半。转送光的是日冕里的自由电子。红光蓝光它一样送，所以送出来的还是太阳光的样子。
 
@@ -148,11 +152,13 @@ $$
 
 这里不推。办法全有了：两张图的和平方，用$-g_{\mu\nu}$对偏振求和，用迹对自旋求和。迹里最多有八个$\gamma$，要写满两页，没有新的想法。
 
-读法：括号外的$\bigl(\frac{\omega'}\omega\bigr)^2$专罚弹得远的光子，丢的能量越多，机会越小。所以能量一高，光子多半只擦个边，继续往前。
+读法：括号外的$\bigl(\frac{\omega'}\omega\bigr)^2$专罚拐弯大的光子，丢的能量越多，机会越小。所以能量一高，光子多半只擦个边，继续往前。
 
-边界情况：${\omega\ll m}$时${\omega'=\omega}$，方括号是${2-\sin^2\theta=1+\cos^2\theta}$，回到:term[汤姆孙截面]{id="physics.quantum-field-theory.thomson-cross-section"}（Thomson cross section）。能量升到${\omega=m}$，总截面只剩$\sigma_{\mathrm T}$的$0.43$倍，再高还要少。
+后面那个圆括号，可以拆成${1+\cos^2\theta}$和${\frac{\omega'}\omega+\frac\omega{\omega'}-2}$。前一份是慢光的老样子。后一份从来不是负的，光子丢了能量才有。
 
-1928 年，克莱因（Oskar Klein）和仁科芳雄拿刚出炉的:term[狄拉克方程]{id="physics.quantum-field-theory.dirac-equation"}算出了它。那时他们还把光当作经典的波。
+边界情况：${\omega\ll m}$时${\omega'=\omega}$，后一份是 0，只剩${1+\cos^2\theta}$，回到:term[汤姆孙截面]{id="physics.quantum-field-theory.thomson-cross-section"}（Thomson cross section）。能量升到${\omega=m}$，总截面只剩$\sigma_{\mathrm T}$的$0.43$倍，再高还要少。
+
+1928 年，克莱因（Oskar Klein）和仁科芳雄（Yoshio Nishina）拿刚出炉的:term[狄拉克方程]{id="physics.quantum-field-theory.dirac-equation"}算出了它。那时他们还把光当作经典的波。
 
 ### 转过来，一对变成光
 
@@ -173,10 +179,12 @@ $$
 散射里留下来的$\gamma^0$那一项，这回是 0。它凑成一个数乘$\bar vu$，静止时${\bar vu=0}$。活下来的是另一项，$\vb n\cdot\boldsymbol\gamma$的那一项。
 
 ::anchor{id="thm-slow-annihilation"}
-**定理（慢速湮灭）**　自由的电子和正电子，相对速率${v\ll1}$，变成两个光子，只算树图。振幅的大小是${2e^2\,|\vb n\cdot(\boldsymbol\varepsilon_1^*\times\boldsymbol\varepsilon_2^*)|\,|\eta^\dagger\xi|}$。于是$\sigma v$是常数：自旋处在单态（singlet state）时是$\frac{4\pi\alpha^2}{m^2}$，处在三重态（triplet state）时是 0，不挑自旋时平均是$\frac{\pi\alpha^2}{m^2}$，补回单位是${\pi\alpha^2\bigl(\frac\hbar{mc}\bigr)^2c}$。
+**定理（慢速湮灭）**　自由的电子和正电子，相对速率${v\ll1}$，但${v\gg\alpha}$，两者的吸引可以略去，变成两个光子，只算树图。$\vb n$是一个光子的方向，$\xi$、$\eta$记电子、正电子的自旋，长度是 1。振幅的大小是${2e^2\,|\vb n\cdot(\boldsymbol\varepsilon_1^*\times\boldsymbol\varepsilon_2^*)|\,|\eta^\dagger\xi|}$。于是$\sigma v$是常数：自旋处在单态（singlet state）时是$\frac{4\pi\alpha^2}{m^2}$，处在三重态（triplet state）时是 0，不挑自旋时平均是$\frac{\pi\alpha^2}{m^2}$，补回单位是${\pi\alpha^2\bigl(\frac\hbar{mc}\bigr)^2c}$。
 
 :::proof
-**证明**：记${N=\vb n\cdot\boldsymbol\gamma}$。${\gamma\cdot k_1=m(\gamma^0-N)}$，${\gamma\cdot k_2=m(\gamma^0+N)}$。$\gamma^0$的一项已经说过是 0。
+**证明**：分三步走。先把一串矩阵收成一个，再夹上两个自旋，最后数偏振和方向。
+
+第一步，矩阵。记${N=\vb n\cdot\boldsymbol\gamma}$。${\gamma\cdot k_1=m(\gamma^0-N)}$，${\gamma\cdot k_2=m(\gamma^0+N)}$。$\gamma^0$的一项已经说过是 0。
 
 两个偏振都垂直于$\vb n$，所以$N$和两个$a$都反对易。剩下的是
 
@@ -184,21 +192,25 @@ $$
 m\,(-a_2Na_1+a_1Na_2)=m\,N(a_2a_1-a_1a_2) .
 $$
 
-把${a_j=-\boldsymbol\varepsilon_j^*\cdot\boldsymbol\gamma}$写成泡利矩阵，${a_2a_1-a_1a_2=2i\,\boldsymbol\sigma\cdot(\boldsymbol\varepsilon_1^*\times\boldsymbol\varepsilon_2^*)}$，左手、右手两块一样。叉积顺着$\vb n$，记${c=\vb n\cdot(\boldsymbol\varepsilon_1^*\times\boldsymbol\varepsilon_2^*)}$，它就是$2ic\,\boldsymbol\sigma\cdot\vb n$。
+把${a_j=-\boldsymbol\varepsilon_j^*\cdot\boldsymbol\gamma}$写成泡利矩阵，${a_2a_1-a_1a_2=2i\,\boldsymbol\sigma\cdot(\boldsymbol\varepsilon_1^*\times\boldsymbol\varepsilon_2^*)}$，左手、右手两块一样。叉积顺着$\vb n$，记${\kappa=\vb n\cdot(\boldsymbol\varepsilon_1^*\times\boldsymbol\varepsilon_2^*)}$，它就是$2i\kappa\,\boldsymbol\sigma\cdot\vb n$。
 
-$N$里也有一个$\boldsymbol\sigma\cdot\vb n$，两个相乘是 1。静止时${u=\sqrt m\,(\xi,\xi)}$，${v=\sqrt m\,(\eta,-\eta)}$，直接乘，
+第二步，自旋。$N$里也有一个$\boldsymbol\sigma\cdot\vb n$，两个相乘是 1。静止时${u=\sqrt m\,(\xi,\xi)}$，${v=\sqrt m\,(\eta,-\eta)}$，直接乘，
 
 $$
 \bar v\begin{pmatrix}0&1\\-1&0\end{pmatrix}u=-2m\,\eta^\dagger\xi .
 $$
 
-三个因子乘起来，大小是${\frac{e^2}{2m^2}\cdot m\cdot2|c|\cdot2m|\eta^\dagger\xi|}$，就是定理里的振幅。
+三个因子乘起来，大小是${\frac{e^2}{2m^2}\cdot m\cdot2|\kappa|\cdot2m|\eta^\dagger\xi|}$，就是定理里的振幅。
 
-自旋：[$\eta$的编号](lesson:physics.quantum-field-theory.dirac-field#thm-dirac-quanta)是反着的。电子朝上、正电子朝下，$\eta^\dagger\xi$是$-1$。电子朝下、正电子朝上，是$+1$。两个朝同一边，是 0。
+剩下数$\eta^\dagger\xi$。[$\eta$的编号](lesson:physics.quantum-field-theory.dirac-field#thm-dirac-quanta)是反着的：正电子朝上，$\eta$写成朝下的那一个。
+
+所以电子朝上、正电子朝下，$\eta^\dagger\xi$是$-1$。电子朝下、正电子朝上，是$+1$。两个朝同一边，是 0。
 
 单态是前两种相减，除以$\sqrt2$，得$-\sqrt2$。相加的一种得 0。所以三重态的三种都是 0。
 
-单态的${|\mathcal M|^2=8e^4c^2}$。每个光子取两种互相垂直的偏振，四种搭配里，$c^2$有两种是 1，两种是 0，加起来是$16e^4$。
+第三步，偏振。单态的${|\mathcal M|^2=8e^4\kappa^2}$。每个光子要么朝$x$振动，要么朝$y$，一共四种搭配。
+
+两个朝同一边，叉积是 0。一个朝$x$、一个朝$y$，${\kappa^2=1}$，这样的有两种。加起来是$16e^4$。
 
 截面：${s=4m^2}$，${p_f=m}$，${p_i=\frac{mv}2}$。对全部方向积分，两个光子一样，再除以 2：
 
@@ -211,7 +223,9 @@ $$
 
 读法：自旋一正一反还不够，要正好拼成单态，才放得出两个光子。
 
-这还了一笔账。变成一个光子时，自旋要朝同一边，[量子电动力学的树图](lesson:physics.quantum-field-theory.qed-processes)的误区里说过。变成两个，规矩整个倒了过来。三重态不行，[电荷共轭](lesson:physics.quantum-field-theory.dirac-field#def-charge-conjugation)（charge conjugation）早已说过，这里是直接算出来的。
+这还了一笔账。[量子电动力学的树图](lesson:physics.quantum-field-theory.qed-processes)的误区里说过，飞得快的一对变成一个光子，自旋要朝同一边。慢的一对要变成一个，也得是三重态。
+
+变成两个，规矩整个倒了过来，只许单态。三重态不行，[电荷共轭](lesson:physics.quantum-field-theory.dirac-field#def-charge-conjugation)（charge conjugation）早已说过，这里是直接算出来的。
 
 再看偏振。散射里是$\boldsymbol\varepsilon'^*\cdot\boldsymbol\varepsilon$，平行最好。湮灭里是叉积，两个光子的线偏振要互相垂直，平行的一次也没有。同一张图，转个身，点乘成了叉乘。
 
@@ -259,7 +273,9 @@ $$
 
 边界情况：同向飞的，${\theta=0}$，能量再高也不行。换一个追着它们跑的参考系，两个都可以变得要多弱有多弱。
 
-够了门槛，机会有多大？还是那张图，还是$\frac{\alpha^2}{m^2}$的大小。刚过门槛时没有路可走，截面是 0。最大的地方约是$\sigma_{\mathrm T}$的四分之一，再往上又小下去（只叙述）。
+够了门槛，机会有多大？还是那张图，还是$\frac{\alpha^2}{m^2}$的大小。刚过门槛时有多大，留给第 5 题。迎头撞时，最大的地方约是$\sigma_{\mathrm T}$的四分之一，能量再高又小下去（只叙述）。
+
+光从四面八方来，要取平均。同向飞的追不上，迎头来的碰得最勤，所以每个方向按$1-\cos\theta$的份量去算。单取能量最合适的光，平均下来约是$\sigma_{\mathrm T}$的五分之一，也就是$1.4\times10^{-25}$平方厘米。
 
 一个光子单独行吗？不行。它的四维动量平方是 0，凑不出$4m^2$。要有别人来接动量，常见的是旁边的原子核。
 
@@ -312,7 +328,7 @@ $$
 \frac{\omega'-\omega}\omega\approx\vb v\cdot(\vb n'-\vb n) .
 $$
 
-从地球看太阳的边上，光差不多拐了直角，${|\vb n'-\vb n|=\sqrt2}$。
+从地球看太阳的边上，光差不多拐了直角，${|\vb n'-\vb n|=\sqrt2}$。真的日冕里，光从太阳的各处来，拐多少的都有。这里取直角作代表，只求大小。
 
 再看一大群。温度$T$时，速度沿任何一个方向的分量，平方的平均是$\frac{k_{\mathrm B}T}m$，见[能量均分定理](lesson:physics.thermal-physics.equipartition)。补回$c$，波长抹开的大小（标准差）是
 
@@ -328,7 +344,7 @@ $$
 
 这么快，要一百多万开。太阳表面只有六千开，外面怎么会更热？他没有往高温上说。
 
-又过了十来年，人们从日冕的几条亮线里，认出了缺掉十来个电子的铁离子。这才信了那里真有这么热。它为什么这么热，至今没有完全说清。
+又过了十来年，人们从日冕的几条亮线里，认出了缺掉十来个电子的铁离子。头一条还是格罗特里安自己在 1939 年认的。这才信了那里真有这么热。它为什么这么热，至今没有完全说清。
 
 ### 例 2　电子偶素的八十亿分之一秒
 
@@ -336,7 +352,7 @@ $$
 
 **为什么想到这么做**：绑着的一对，只要知道两个粒子叠在一处的机会。这和氢原子里电子落在质子上的机会一样算，只是要换质量。
 
-**推导**：氢原子的基态，${|\psi(0)|^2=\frac1{\pi a^3}}$，${a=\frac1{\alpha m}}$。电子偶素里两个一样重，[折合质量](lesson:physics.newtonian-mechanics.two-body-problem)（reduced mass）是$\frac m2$，${a=\frac2{\alpha m}}$，大了一倍。所以
+**推导**：氢原子的基态，${|\psi(0)|^2=\frac1{\pi r_0^3}}$，$r_0$是原子的大小，${r_0=\frac1{\alpha m}}$。电子偶素里两个一样重，[折合质量](lesson:physics.newtonian-mechanics.two-body-problem)（reduced mass）是$\frac m2$，$r_0$就换成$\frac2{\alpha m}$，大了一倍。所以
 
 $$
 |\psi(0)|^2=\frac{\alpha^3m^3}{8\pi},\qquad \Gamma=\frac{4\pi\alpha^2}{m^2}\cdot\frac{\alpha^3m^3}{8\pi}=\frac12\alpha^5m .
@@ -358,7 +374,7 @@ $$
 
 ## 常见误区
 
-- 「先吞后吐占几成，先吐后吞占几成，可以分开算。」分不开。偏振加上一份$k$，电场、磁场没有动，两张图各自的份额却变了。只有加起来的和才有意思。
+- 「先吞后吐占几成，先吐后吞占几成，可以分开算。」分不开。偏振加上一份$k$，电场、磁场没有动，两张图各自的份额却变了。有意思的是加起来的和，第 6 题问正能、负能各出几成，也得先把偏振的写法说定。
 - 「正电子越慢，截面越大，趋于无穷大，所以一停下来就没了。」每秒的机会是$n\sigma v$，这个数是有限的。慢的截面大，碰面却少，两样抵消，所以还要等上一阵。
 - 「两个光子的能量加起来够$1.022\,\mathrm{MeV}$，就能变成一对。」还要看方向。两个$0.6\,\mathrm{MeV}$的光子成$60^\circ$角飞来，加起来够。可是${E_1E_2(1-\cos\theta)}$只有$0.18\,\mathrm{MeV^2}$，门槛要$0.52\,\mathrm{MeV^2}$。
 - 「汤姆孙散射是经典的，康普顿散射是量子的，是两种不同的过程。」是同一个振幅。${\omega\ll m}$时光子丢的能量太少，看不出来，才像是经典的。

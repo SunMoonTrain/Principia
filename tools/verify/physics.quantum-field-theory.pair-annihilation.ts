@@ -2,7 +2,8 @@
 // 先只读题干算完，再和 problems.yaml 比对。
 // 第 1 题把两个光子一步一步走到探测器，二分出早 200 皮秒的地方；穿出的机会一层一层乘。
 // 第 2 题照题意「每立方厘米有多少个电子、各挡多少」数；汤姆孙的截面写成 e、m 的式子，再让 ne、e/m 不动，只换 e。
-// 第 3 题的 0.1255 靶不套克莱因-仁科公式：四阶矩阵把两张图照规则写出来，自旋、偏振逐个加，对方向积分；两份多出来的由两栏解联立方程。
+// 第 3 题两份多出来的由两栏解联立方程，再代到铝；另用扫描的办法重做一遍：猜铅里造对占多少，剩下归光电，直到锡对上。
+// 解答里的 0.1255 靶不套克莱因-仁科公式：四阶矩阵把两张图照规则写出来，自旋、偏振逐个加，对方向积分。
 // 第 4 题真的给两个盒子画直线，外推到表面积除以体积是 0 的地方。
 // 单独运行：npx tsx tools/verify/physics.quantum-field-theory.pair-annihilation.ts
 
@@ -86,7 +87,7 @@ export const verification: Verification = {
   notes: {
     p1: '二分「左边早 200 皮秒」的地方；两个光子各走各的，每毫米留下一点，乘到出皮肤',
     p2: '每厘米散开的份额除以每立方厘米的分子、再除以截面；第二问换 e、守住 ne 和 e/m',
-    p3: '两栏多出的份额解二元一次方程；0.1255 靶另用四阶矩阵逐个偏振重算',
+    p3: '两栏多出的份额解二元一次方程，代到铝；又猜铅里造对的份额，二分到锡对上，再推铝。0.1255 靶另用四阶矩阵逐个偏振重算',
     p4: '两点连直线，读表面积除以体积是 0 的地方',
   },
   compute() {
@@ -111,14 +112,22 @@ export const verification: Verification = {
     // ---------- p3 ----------
     const radius = 2.8179403; // 费米
     const barn = scattering(2.6 / 0.51099895) * radius ** 2 * 0.01;
-    agree(barn, 0.1255, 'p3：题面给的每个电子 0.1255 靶', 1e-3);
+    agree(barn, 0.1255, 'p3：解答里的每个电子 0.1255 靶', 1e-3);
     agree((scattering(1e-3) * radius ** 2) / 100, 0.6652, '慢光回到 0.665 靶', 3e-3);
     const nuclear = 100 * ((13 + (27 - 13)) / 13 - 1);
     const tin = 0.279 / 0.231 - 1;
     const lead = 0.478 / 0.338 - 1;
     const [pair, inner4] = solveLinear([[50, 50 ** 4], [82, 82 ** 4]], [tin, lead]);
     agree(82 * pair! + 82 ** 4 * inner4!, lead, 'p3：两份加起来是铅多出的', 1e-9);
-    const p3 = [nuclear, 100 * 82 * pair!, 82 * 0.1255 * 82 * pair!];
+    const aluminium = 13 * pair! + 13 ** 4 * inner4!;
+    // 另一种办法：每换一种金属，两份各自一步步缩，不解方程
+    const shrink = (share: number, z: number) => (share * z) / 82 + (lead - share) * (z / 82) * (z / 82) * (z / 82) * (z / 82);
+    const share = bisectN((x: number) => shrink(x, 50) - tin, 0, lead, 80);
+    agree(share, 82 * pair!, 'p3：造对的一份两种算法', 1e-9);
+    agree(shrink(share, 13), aluminium, 'p3：铝的两种算法', 1e-9);
+    agree(82 * 0.1255 * share, 3.3, 'p3：解答里一个铅原子造对的 3.3 靶', 1e-2);
+    agree(0.1026 / 0.0973 - 1, 0.054, 'p3：表里铝多出的 5.4%', 1e-2);
+    const p3 = [nuclear, 100 * 82 * pair!, 100 * aluminium];
 
     // ---------- p4 ----------
     const truth = 7.04;
