@@ -446,7 +446,7 @@ $\pi$介子的质量约$138\,\mathrm{MeV}$，力程约$1.4\,\mathrm{fm}$。弱�
 
 反过来用更有意思。量一量力在哪里开始走样，就知道有没有一种没见过的粒子，不必真的把它打出来。
 
-边界情况：这要求传力的粒子能单独走远。传强作用的胶子（gluon）就不能。它没有质量，力却伸不出核子。道理不在这里，见[格点上的场和夸克禁闭](lesson:physics.quantum-field-theory.quark-confinement)。
+边界情况：这要求传力的粒子能单独走远。传强作用的:term[胶子]{id="physics.quantum-field-theory.gluon"}（gluon）就不能。它没有质量，力却伸不出核子。道理不在这里，见[格点上的场和夸克禁闭](lesson:physics.quantum-field-theory.quark-confinement)。
 
 ## 几何图像
 

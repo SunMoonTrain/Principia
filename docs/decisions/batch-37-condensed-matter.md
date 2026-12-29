@@ -27,6 +27,9 @@
 
 写到后面几节时已经变了的（2026-12-25 记）：
 
+- `chern-insulators` 已写完（6329 字、122 分钟）：锚点 `thm-seam-state`、`thm-anomalous-velocity`、`thm-tknn`、`thm-half-integer`、`thm-haldane-model`、`def-chern-insulator`、`def-qah`、`thm-seam-lanes`（只管净条数）。约定 $\vb J=C\frac{e^2}h\uv z\times\vb E$，沿缝走，整数大的一边在右手；霍尔丹模型第二近写 $-t_2$、沿六边形逆时针乘 $e^{i\phi}$，低带在 $0<\phi<\pi$ 是 $+1$。倒放、左右照镜子、绕平面里的轴翻面各使陈数变一次号，在第 3 题。第 8 题说过两个角的路「难撞回来，不是不能」，时间反演护着的由 `topological-insulators` 说清差在哪里。`hall-resistance` 的简介改成管得到不加磁场的情形。用掉了 2013 年的读数、圆膜的五圈缝、霍尔丹的两份磁场、东京的磁针尖、聚乙炔、赤道波、斯密特之争和铁的 751、双层石墨烯的缝、苏黎世摇的激光。
+- `unconventional-superconductors` 已写完（6467 字、125 分钟）：锚点 `thm-repulsive-pairing`、`def-d-wave`、`thm-junction-sign`、`thm-half-flux`、`def-pseudogap`、`def-moire`。「d 波超导」「莫尔花样」进术语表。一圈里只有一只弱结时，才有「$2\pi LI_{\mathrm c}/\Phi_0$ 大于 1 才自己有磁通」的门槛（2、10、50 时 0.30、0.45、0.49 份）；三只一样的结没有门槛，是 0.19、0.38、0.47 份。现状写到 2026 年 12 月底，会过时的在讲解第一小节、验消息那一段和第 8 题。用掉了三晶环、转角石墨烯数电子、2023 年的铅磷灰石、热到 1000 开的电阻、三块费米面、减背景之争、1987 年的五种猜法、镧钪氢的几次说法。
+- `ginzburg-landau` 已写完（6084 字、117 分钟，正好压线，再动字要重数）：锚点 `def-gl-free-energy`、`thm-gl-equations`、`def-gl-coherence-length`、`def-gl-parameter`（$\kappa=\lambda/\xi$）、`thm-wall-energy`、`def-flux-vortex`、`def-type-ii`、`thm-vortex-flux`（$\Phi_0=\frac h{2e}$，量子霍尔几节的一份是 $\frac he$，要写全）、`thm-lower-critical-field`、`thm-upper-critical-field`、`def-flux-pinning`。「梯度项」进了术语表，定义在 `landau-theory` 的 `def-gradient-energy`。涡旋横穿一次出多少电压没有推；高温超导体里涡旋格子会化开，只说「那要另讲」。用掉了朗道不信涡旋、芯片怕冻进涡旋、阿布里科索夫挑反格子、舒布尼科夫的铅铊合金、利特尔和帕克斯的锡管、$\kappa=\frac1{\sqrt2}$ 的配方、铌三锡和铌钛线、金兹堡和朗道争有效电荷。
 - `integer-quantum-hall` 已写完（5863 字、113 分钟）：锚点 `def-hall-resistance`、`def-landau-level`、`def-filling-factor`、`thm-clean-line`（连电子之间的作用也管，分数的平台一样要靠杂质）、`def-localized-extended`、`def-quantum-hall-effect`、`def-edge-state`、`thm-contact-rule`（只管单行道；$V_{j-1}$ 是电子来的上一站，磁场朝着我们时上边往右）、`thm-laughlin-pump`（费米能那里全是局域态）、`thm-both-zero`。没有出现陈数，只说正负号照约定。能量最低的状态不止一个才留得出分数的余地，只说了没有证。第 8 题提示说过晶格里可以有送电子方向相反的扩展态。用掉了改题目的论文、室温的比赛、动剪刀的长条、德拉哈耶的导线、1992 年的圆环、液氦膜看发热、1978 年的图、扩展态往上跑。
 - `spin-waves` 已写完（5598 字、108 分钟）：锚点 `def-heisenberg-model`、`thm-fully-aligned`、`thm-one-magnon`、`def-spin-wave`、`thm-bloch-law`、`def-antiferromagnetism`、`thm-antiferromagnetic-wave`、`thm-magnetic-scattering`。反铁磁性、尼尔温度、海森伯模型、磁振子进了表。戈德斯通定理只叙述了，写了「铁磁体一种波、反铁磁体两种」，为什么总在一起留给量子场论的 `spontaneous-symmetry-breaking`。用掉了氧化锰和氧化亚铁的新线、布洛赫的墙、贝特的一对和慕尼黑的两道波前、霍尔丹退稿、尼尔和朗道、明斯特的磁振子凝聚、氧化铕、两根芯子浸液氮。
 - `josephson-effect` 已写完（5959 字、115 分钟）：锚点 `def-phase-difference`、`thm-josephson-current`、`def-josephson-junction`、`thm-josephson-voltage`、`def-josephson-effect`、`thm-josephson-energy`、`def-gauge-invariant-phase`、`thm-loop-phase`、`thm-two-junctions`、`def-squid`、`thm-one-junction`、`thm-shapiro-steps`。电流用 $\theta_2-\theta_1$，由右向左为正；有磁场时的相位差是 $\theta_2-\theta_1+\frac{2e}\hbar\int\vb A\cdot\dd\vb l$。第 6 题（2）说过正中间是低谷就一定有的地方反着流，`unconventional-superconductors` 回指。下面 3.16 节点子 4 的「平方」是皮帕德的，不是巴丁的；例 2 的 9.3 吉赫没有来源，查到的是 9.75。用掉了吉埃弗的短路、1967 年的精细结构常数、10 伏的芯片、心跳、巴丁和皮帕德、伯克利的结、戴恩斯和富尔顿。
@@ -1013,7 +1016,7 @@ SI，$\hbar$、$c$、$\kB$ 全写，不用自然单位（量子场论那边用�
 
 ### 8.2 近几年的结果，2026 年 12 月 25 日查到的现状
 
-- **镧钪氢 $298$ 开**：2025 年 10 月的预印本。$298$ 是起始温度，各样品 $271$ 到 $298$ 开，$195$ 到 $266$ 吉帕。2026 年 5 月另一组的预印本（arXiv:2605.29985）说在 $250$ 到 $280$ 吉帕没有做出来，$245$ 到 $300$ 开没有一点超导的样子。**没有独立证实。**
+- **镧钪氢 $298$ 开**：2025 年 10 月的预印本。$298$ 是起始温度，各样品 $271$ 到 $298$ 开，$195$ 到 $266$ 吉帕。2026 年 5 月另一组的预印本（arXiv:2605.29985）说在 $250$ 到 $280$ 吉帕没有做出来，$245$ 到 $300$ 开没有一点超导的样子。**当时没有独立证实；2026 年 12 月 16 日《自然》登出三篇，起始都在 $270$ 开上下，见 `unconventional-superconductors` 第 8 题。**
 - **汞系铜氧化物常压 $151$ 开**：2026 年 3 月，arXiv:2603.12437，加压后急冷留住；《物理世界》说已登在《美国科学院院刊》。原来的常压纪录约 $133$ 开。没有查到别的组重复。
 - **镍氧化物薄膜常压约 $63$ 开**：2025 年 12 月的预印本（arXiv:2512.04708），是起始温度，不是零电阻的温度。
 - **两篇撤稿**：碳硫氢 2022 年 9 月 26 日由 *Nature* 撤回；掺氮的镥氢 2023 年撤回，十一位作者里八位要求撤。

@@ -295,7 +295,7 @@
 - id: p8
   tier: thinking
   statement: |
-    知道了一个随机变量的全部各阶:term[矩]{id="math.probability.moment"}，它的分布就定下来了吗？1894 年，斯蒂尔切斯（Stieltjes）在研究连分数（continued fraction）的长文里提出了这类矩问题（moment problem）。他给出过各阶矩全都相同、分布却不同的例子（暂找不到来源）。
+    知道了一个随机变量的全部各阶:term[矩]{id="math.probability.moment"}，它的分布就定下来了吗？1894 年，斯蒂尔杰斯（Stieltjes）在研究连分数（continued fraction）的长文里提出了这类矩问题（moment problem）。他给出过各阶矩全都相同、分布却不同的例子（暂找不到来源）。
 
     下面看一个这样的例子。设$Z$服从标准正态分布，${W=e^Z}$。$W$的分布叫作对数正态分布（log-normal distribution）。
 

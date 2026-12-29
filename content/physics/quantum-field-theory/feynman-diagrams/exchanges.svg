@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 230" width="680" height="230" font-size="15" fill="currentColor">
+  <!-- 左进右出。实线是 χ，箭头跟着电荷走；虚线是 φ。 -->
+  <g stroke="currentColor" stroke-width="1.8" fill="none">
+    <!-- t -->
+    <path d="M32 50L110 66L188 50"/>
+    <path d="M32 150L110 134L188 150"/>
+    <!-- u -->
+    <path d="M262 50L340 66L418 150"/>
+    <path d="M262 150L340 134L418 50"/>
+    <!-- s -->
+    <path d="M492 50L540 100L492 150"/>
+    <path d="M648 50L600 100L648 150"/>
+  </g>
+  <g stroke="var(--accent, #2563eb)" stroke-width="2" stroke-dasharray="6 4" fill="none">
+    <path d="M110 66L110 134"/>
+    <path d="M340 66L340 134"/>
+    <path d="M540 100L600 100"/>
+  </g>
+  <!-- 箭头：中点处的小三角，尖朝电荷走的方向 -->
+  <g>
+    <path d="M-6 -5L6 0L-6 5Z" transform="translate(71 58) rotate(11.6)"/>
+    <path d="M-6 -5L6 0L-6 5Z" transform="translate(149 58) rotate(-11.6)"/>
+    <path d="M-6 -5L6 0L-6 5Z" transform="translate(71 142) rotate(-11.6)"/>
+    <path d="M-6 -5L6 0L-6 5Z" transform="translate(149 142) rotate(11.6)"/>
+    <path d="M-6 -5L6 0L-6 5Z" transform="translate(301 58) rotate(11.6)"/>
+    <path d="M-6 -5L6 0L-6 5Z" transform="translate(394.8 125) rotate(47.1)"/>
+    <path d="M-6 -5L6 0L-6 5Z" transform="translate(301 142) rotate(-11.6)"/>
+    <path d="M-6 -5L6 0L-6 5Z" transform="translate(394.8 75) rotate(-47.1)"/>
+    <path d="M-6 -5L6 0L-6 5Z" transform="translate(516 75) rotate(46.2)"/>
+    <path d="M-6 -5L6 0L-6 5Z" transform="translate(516 125) rotate(133.8)"/>
+    <path d="M-6 -5L6 0L-6 5Z" transform="translate(624 75) rotate(-46.2)"/>
+    <path d="M-6 -5L6 0L-6 5Z" transform="translate(624 125) rotate(-133.8)"/>
+  </g>
+  <g>
+    <circle cx="110" cy="66" r="4"/>
+    <circle cx="110" cy="134" r="4"/>
+    <circle cx="340" cy="66" r="4"/>
+    <circle cx="340" cy="134" r="4"/>
+    <circle cx="540" cy="100" r="4"/>
+    <circle cx="600" cy="100" r="4"/>
+  </g>
+  <g>
+    <text x="28" y="38" text-anchor="middle"><tspan font-style="italic">p</tspan>₁</text>
+    <text x="28" y="172" text-anchor="middle"><tspan font-style="italic">p</tspan>₂</text>
+    <text x="192" y="38" text-anchor="middle"><tspan font-style="italic">p</tspan>₃</text>
+    <text x="192" y="172" text-anchor="middle"><tspan font-style="italic">p</tspan>₄</text>
+    <text x="258" y="38" text-anchor="middle"><tspan font-style="italic">p</tspan>₁</text>
+    <text x="258" y="172" text-anchor="middle"><tspan font-style="italic">p</tspan>₂</text>
+    <text x="422" y="38" text-anchor="middle"><tspan font-style="italic">p</tspan>₃</text>
+    <text x="422" y="172" text-anchor="middle"><tspan font-style="italic">p</tspan>₄</text>
+    <text x="488" y="38" text-anchor="middle" font-style="italic">χ</text>
+    <text x="488" y="172" text-anchor="middle">反<tspan font-style="italic" dx="2">χ</tspan></text>
+    <text x="652" y="38" text-anchor="middle" font-style="italic">χ</text>
+    <text x="652" y="172" text-anchor="middle">反<tspan font-style="italic" dx="2">χ</tspan></text>
+    <text x="110" y="212" text-anchor="middle" font-style="italic">t</text>
+    <text x="340" y="212" text-anchor="middle" font-style="italic">u</text>
+    <text x="570" y="212" text-anchor="middle" font-style="italic">s</text>
+  </g>
+</svg>

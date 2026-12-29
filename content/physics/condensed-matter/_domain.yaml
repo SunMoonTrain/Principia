@@ -771,7 +771,7 @@ glossary:
     en: |
       Hall resistance
     brief: |
-      二维的一层电子做成长条，通电流$I$，磁场垂直穿过，隔着长条在两条对边上量到的电压除以$I$。它和长条的宽窄无关。
+      二维的一层电子做成长条，通电流$I$，在磁场里或者材料有磁性时，隔着长条在两条对边上量到的电压除以$I$。它和长条的宽窄无关。
     definedIn: physics.condensed-matter.integer-quantum-hall
     anchor: def-hall-resistance
   - id: physics.condensed-matter.landau-level
@@ -810,6 +810,123 @@ glossary:
       二维样品边上、费米能那里、能沿着边走的状态。强磁场下，一条边上只往一个方向走。
     definedIn: physics.condensed-matter.integer-quantum-hall
     anchor: def-edge-state
+  - id: physics.condensed-matter.gradient-term
+    zh: |
+      梯度项
+    en: |
+      gradient term
+    brief: |
+      序参量$m$随位置慢慢变时，单位体积的自由能要添上的$\frac g2|\nabla m|^2$，$g$是正的常数。坡越陡越贵。
+    definedIn: physics.condensed-matter.landau-theory
+    anchor: def-gradient-energy
+  - id: physics.condensed-matter.gl-free-energy
+    zh: |
+      金兹堡-朗道自由能
+    en: |
+      Ginzburg–Landau free energy
+    brief: |
+      离转变温度不远时，用复的序参量$\psi$和矢势写出的超导体的自由能：两项管对数，一项管不均匀和流动，一项是磁场的能量。
+    definedIn: physics.condensed-matter.ginzburg-landau
+    anchor: def-gl-free-energy
+  - id: physics.condensed-matter.superconducting-coherence-length
+    zh: |
+      超导相干长度
+    en: |
+      superconducting coherence length
+    brief: |
+      超导的序参量在某处被压到 0，往旁边走大约这么远才恢复。靠近转变温度时越来越长。不同于光的相干长度。
+    definedIn: physics.condensed-matter.ginzburg-landau
+    anchor: def-gl-coherence-length
+  - id: physics.condensed-matter.flux-vortex
+    zh: |
+      磁通涡旋
+    en: |
+      flux vortex
+    brief: |
+      超导体里的一根细线，线上没有电子对，绕它一圈相位转$N$整圈（$N\ne0$），电流绕着它转。单独一条带磁通量$|N|\frac h{2e}$。
+    definedIn: physics.condensed-matter.ginzburg-landau
+    anchor: def-flux-vortex
+  - id: physics.condensed-matter.type-i-superconductor
+    zh: |
+      第一类超导体
+    en: |
+      type-I superconductor
+    brief: |
+      正常和超导的交界要花能量的超导体。做成长棒顺着磁场放，磁场到临界值以前全挡在外面，然后一下子全进来。
+    definedIn: physics.condensed-matter.ginzburg-landau
+    anchor: def-type-ii
+  - id: physics.condensed-matter.type-ii-superconductor
+    zh: |
+      第二类超导体
+    en: |
+      type-II superconductor
+    brief: |
+      正常和超导的交界能省能量的超导体。磁场强到一定程度，就成一条条磁通涡旋进到里面，材料仍旧超导。
+    definedIn: physics.condensed-matter.ginzburg-landau
+    anchor: def-type-ii
+  - id: physics.condensed-matter.lower-critical-field
+    zh: |
+      下临界磁场
+    en: |
+      lower critical field
+    brief: |
+      第二类超导体的长棒顺着磁场放，没有杂质拦阻、达到平衡时，外磁场超过它，磁通涡旋才开始进来。
+    definedIn: physics.condensed-matter.ginzburg-landau
+    anchor: thm-lower-critical-field
+  - id: physics.condensed-matter.upper-critical-field
+    zh: |
+      上临界磁场
+    en: |
+      upper critical field
+    brief: |
+      第二类超导体里磁场强到这个大小，表面薄层以外超导全没有了。照金兹堡-朗道理论是$\frac{\Phi_0}{2\pi\xi^2}$，${\Phi_0=\frac h{2e}}$。
+    definedIn: physics.condensed-matter.ginzburg-landau
+    anchor: thm-upper-critical-field
+  - id: physics.condensed-matter.flux-pinning
+    zh: |
+      磁通钉扎
+    en: |
+      flux pinning
+    brief: |
+      材料里的缺陷把磁通涡旋拉住，电流不太大时涡旋不走，超导体在强磁场里才能没有电阻地带电流。
+    definedIn: physics.condensed-matter.ginzburg-landau
+    anchor: def-flux-pinning
+  - id: physics.condensed-matter.d-wave-superconductivity
+    zh: |
+      $d$波超导
+    en: |
+      d-wave superconductivity
+    brief: |
+      方格子上能隙随方向变、转$90^\circ$正好变号的超导，如$\frac{\Delta_0}2(\cos k_xa-\cos k_ya)$。两个电子的自旋合成 0。
+    definedIn: physics.condensed-matter.unconventional-superconductors
+    anchor: def-d-wave
+  - id: physics.condensed-matter.moire-pattern
+    zh: |
+      莫尔花样
+    en: |
+      moiré pattern
+    brief: |
+      两张同样的格子相对转开一个小角$\theta$，对齐的地方排成的大花样，相邻两处相隔$\frac a{2\sin(\theta/2)}$，$a$是原来最短的格矢长。
+    definedIn: physics.condensed-matter.unconventional-superconductors
+    anchor: def-moire
+  - id: physics.condensed-matter.chern-insulator
+    zh: |
+      陈绝缘体
+    en: |
+      Chern insulator
+    brief: |
+      不加外磁场，费米能在能隙里，填满的各带的陈数加起来不是 0 的二维绝缘体。里面不导电，边上总有去不掉的通路。
+    definedIn: physics.condensed-matter.chern-insulators
+    anchor: def-chern-insulator
+  - id: physics.condensed-matter.quantum-anomalous-hall-effect
+    zh: |
+      量子反常霍尔效应
+    en: |
+      quantum anomalous Hall effect
+    brief: |
+      不加外磁场，靠材料自己的磁性，二维样品的霍尔电阻就停在$\frac h{\nu e^2}$，$\nu$是正整数，纵向电阻同时小到量不出。
+    definedIn: physics.condensed-matter.chern-insulators
+    anchor: def-qah
   - id: physics.condensed-matter.fractional-quantum-hall-effect
     zh: |
       分数量子霍尔效应
