@@ -281,7 +281,7 @@ $D$是整环，所以${r\cdot1=0}$或${s\cdot1=0}$。可是$n$已经是最小的
 
 读法：整环里一个个加$1$，要么永远回不到$0$，要么第一次回到$0$恰好用了素数个。:term[域]{id="math.abstract-algebra.field"}是整环，当然也这样。
 
-元素有限的环，特征不会是$0$。把$1$一直加下去，得到的和里总有两个相同，相减就得$0$。所以有限域的特征总是素数。
+元素有限的环，特征不会是$0$。把$1$一直加下去，得到的和里总有两个相同，相减就得$0$。所以:term[有限域]{id="math.abstract-algebra.finite-field"}（finite field）的特征总是素数。
 
 边界情况：反过来不对。${\Z_2\times\Z_2}$的特征是$2$，它却有:term[零因子]{id="math.abstract-algebra.zero-divisor"}。
 

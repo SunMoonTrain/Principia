@@ -235,7 +235,7 @@
 - id: p8
   tier: thinking
   statement: |
-    化学家把分子的对称操作组成的群叫作点群（point group）。有 4 个对称操作的点群有好几种名字，例如
+    化学家把分子的对称操作组成的群叫作:term[点群]{id="math.representation-theory.point-group"}（point group）。有 4 个对称操作的点群有好几种名字，例如
 
     $$
     C_4,\qquad C_{2v},\qquad C_{2h},\qquad D_2.

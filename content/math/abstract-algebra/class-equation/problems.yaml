@@ -308,7 +308,7 @@
       24=1+3+6+6+8.
       $$
 
-      化学里立方体的旋转组成的点群（point group）记作$O$，特征标表的表头列的正是这五类。所以「同一种」指共轭类：转$90^\circ$要做 4 次才回原样，转$180^\circ$做 2 次就回，不是同一种转动。
+      化学里立方体的旋转组成的:term[点群]{id="math.representation-theory.point-group"}（point group）记作$O$，特征标表的表头列的正是这五类。所以「同一种」指共轭类：转$90^\circ$要做 4 次才回原样，转$180^\circ$做 2 次就回，不是同一种转动。
 
       它和讲解里$S_4$的类方程一样，这不是巧合。立方体的旋转挪动 4 条体对角线，这个群和$S_4$:term[同构]{id="math.abstract-algebra.isomorphism"}（isomorphism），这里不证。
   reference: |
