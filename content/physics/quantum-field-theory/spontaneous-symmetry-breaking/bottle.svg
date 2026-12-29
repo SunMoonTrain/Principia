@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" width="640" height="280" font-size="14" fill="currentColor">
+  <!-- 左幅：圆心 (150,150)，半径 80 表示 v。右幅：原点 x=470，80 表示 v，谷底 y=225，坡顶高 90；曲线 y=225-90(u²-1)²，u=φ1/v。 -->
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <path d="M40 150L300 150M293 146L300 150L293 154"/>
+    <path d="M150 260L150 34M146 41L150 34L154 41"/>
+  </g>
+  <circle cx="150" cy="150" r="80" stroke="var(--accent, #2563eb)" stroke-width="2.4" fill="none"/>
+  <circle cx="150" cy="150" r="3"/>
+  <text x="142" y="142" text-anchor="end">坡顶</text>
+  <text x="304" y="155" font-style="italic">φ<tspan font-size="10" dy="4">1</tspan></text>
+  <text x="158" y="40" font-style="italic">φ<tspan font-size="10" dy="4">2</tspan></text>
+  <text x="84" y="250" text-anchor="middle">谷底</text>
+  <circle cx="230" cy="150" r="5.5"/>
+  <text x="238" y="174">真空</text>
+  <path d="M238 144L276 144M268 139L276 144L268 149" stroke="#dc2626" stroke-width="2.4" fill="none"/>
+  <text x="252" y="136"><tspan font-style="italic">h</tspan>，要爬坡</text>
+  <path d="M242.7 125.2A96 96 0 0 0 214.2 78.7M223.4 80.2L214.2 78.7L216.9 87.6" stroke="#16a34a" stroke-width="2.4" fill="none"/>
+  <text x="230" y="76"><tspan font-style="italic">θ</tspan>，不费力</text>
+
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <path d="M345 225L606 225M599 221L606 225L599 229"/>
+    <path d="M470 232L470 34M466 41L470 34L474 41"/>
+    <path d="M390 221L390 229M550 221L550 229"/>
+  </g>
+  <path d="M359.6 151.4L364.4 175.4L369.2 193.9L374.0 207.6L378.8 216.9L383.6 222.5L388.4 224.9L393.2 224.4L398.0 221.8L402.8 217.2L407.6 211.2L412.4 204.1L417.2 196.3L422.0 188.1L426.8 179.8L431.6 171.7L436.4 164.0L441.2 156.8L446.0 150.5L450.8 145.1L455.6 140.7L460.4 137.6L465.2 135.6L470.0 135.0L474.8 135.6L479.6 137.6L484.4 140.7L489.2 145.1L494.0 150.5L498.8 156.8L503.6 164.0L508.4 171.7L513.2 179.8L518.0 188.1L522.8 196.3L527.6 204.1L532.4 211.2L537.2 217.2L542.0 221.8L546.8 224.4L551.6 224.9L556.4 222.5L561.2 216.9L566.0 207.6L570.8 193.9L575.6 175.4L580.4 151.4" stroke="var(--accent, #2563eb)" stroke-width="2.4" fill="none"/>
+  <circle cx="550" cy="225" r="5.5"/>
+  <text x="390" y="247" text-anchor="middle">−<tspan font-style="italic">v</tspan></text>
+  <text x="550" y="247" text-anchor="middle" font-style="italic">v</text>
+  <text x="610" y="230" font-style="italic">φ<tspan font-size="10" dy="4">1</tspan></text>
+  <text x="478" y="44" font-style="italic">V</text>
+  <text x="478" y="122">高 <tspan font-style="italic">λv</tspan><tspan font-size="10" dy="-5">4</tspan><tspan dy="5"> / 4</tspan></text>
+</svg>
