@@ -538,3 +538,48 @@ glossary:
       某一级的贝里曲率在参数的闭曲面上的总和除以$2\pi$，这一级在面上处处不和别的级相碰。它总是整数，正负随法向。
     definedIn: physics.condensed-matter.berry-phase
     anchor: def-chern-number
+  - id: physics.condensed-matter.localization-length
+    zh: |
+      局域化长度
+    en: |
+      localization length
+    brief: |
+      波在不吸收的无序样品里传不远时，典型的透射系数随厚度$L$按$e^{-L/\xi}$变小，$\xi$就是它。有的书按振幅定，数差 2 倍。
+    definedIn: physics.condensed-matter.anderson-localization
+    anchor: def-localization-length
+  - id: physics.condensed-matter.anderson-localization
+    zh: |
+      安德森局域化
+    en: |
+      Anderson localization
+    brief: |
+      介质里有不随时间变的无序，没有吸收，波被反复散射，各条路互相干涉，结果只能待在有限大的一块地方。
+    definedIn: physics.condensed-matter.anderson-localization
+    anchor: def-anderson-localization
+  - id: physics.condensed-matter.phase-coherence-length
+    zh: |
+      相位相干长度
+    en: |
+      phase coherence length
+    brief: |
+      电子从一处出发，经过的各条路还能互相干涉的最远距离。碰到不动的杂质不缩短它，碰到声子和别的电子才缩短。
+    definedIn: physics.condensed-matter.anderson-localization
+    anchor: def-phase-coherence-length
+  - id: physics.condensed-matter.landauer-formula
+    zh: |
+      兰道尔公式
+    en: |
+      Landauer formula
+    brief: |
+      一条通道接在两个大的接触之间，绝对零度，电压很小，不计电子的相互作用，路上不丢相位时，电导是$\frac{e^2}hT$，$T$是透射系数。
+    definedIn: physics.condensed-matter.anderson-localization
+    anchor: thm-landauer
+  - id: physics.condensed-matter.weak-localization
+    zh: |
+      弱局域化
+    en: |
+      weak localization
+    brief: |
+      无序很弱、没有磁场时，同一圈正着走和倒着走步调一致，电子回到原处的机会翻倍，电导因此变小一点。
+    definedIn: physics.condensed-matter.anderson-localization
+    anchor: def-weak-localization
