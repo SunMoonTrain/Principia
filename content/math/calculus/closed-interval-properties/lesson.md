@@ -129,7 +129,7 @@ status: reviewed
 
 说明方程${x^5-3x+1=0}$至少有三个实根。
 
-**为什么想到这么做**：一般的五次方程没有求根公式，这里只看函数值的正负。${f(x)=x^5-3x+1}$是多项式，处处:term[连续]{id="math.calculus.continuous"}。找到几个两端异号的区间，每个区间里就有一个根。
+**为什么想到这么做**：一般的五次方程[没有求根公式](lesson:math.abstract-algebra.quintic)，这里只看函数值的正负。${f(x)=x^5-3x+1}$是多项式，处处:term[连续]{id="math.calculus.continuous"}。找到几个两端异号的区间，每个区间里就有一个根。
 
 **推导**：算出几个整数处的值：
 

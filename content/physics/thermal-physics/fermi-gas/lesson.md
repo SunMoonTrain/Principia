@@ -59,7 +59,7 @@ status: reviewed
 
 - 能量正好等于$\varepsilon_{\mathrm F}$的状态可能有好几个，没有全占满。这时最低的填法不止一种，$\varepsilon_{\mathrm F}$却仍是同一个数。
 - 温度不是 0 时，没有这样一条整齐的界线。$\varepsilon_{\mathrm F}$照旧指整个系统能量最低时的那个数，不随温度变。
-- 它和:term[化学势]{id="physics.thermal-physics.chemical-potential"}（chemical potential）$\mu$不是一回事。取定$\mu$、让$T$趋于 0，占据数（occupation number）[成了一级台阶](lesson:physics.thermal-physics.quantum-statistics)，台阶就在$\mu$处。盒子很大时，相邻的能级（energy level）挨得极近，所以$T$趋于 0 时$\mu$趋于$\varepsilon_{\mathrm F}$，差的可以不计。有的书把随温度变的$\mu$叫作费米能级（Fermi level），读到时要分清。
+- 它和:term[化学势]{id="physics.thermal-physics.chemical-potential"}（chemical potential）$\mu$不是一回事。取定$\mu$、让$T$趋于 0，占据数（occupation number）[成了一级台阶](lesson:physics.thermal-physics.quantum-statistics)，台阶就在$\mu$处。盒子很大时，相邻的能级（energy level）挨得极近，所以$T$趋于 0 时$\mu$趋于$\varepsilon_{\mathrm F}$，差的可以不计。有的书把随温度变的$\mu$叫作:term[费米能级]{id="physics.condensed-matter.fermi-level"}（Fermi level），读到时要分清。
 
 ### 水面有多高
 

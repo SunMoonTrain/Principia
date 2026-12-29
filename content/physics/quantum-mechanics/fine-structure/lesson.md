@@ -144,12 +144,12 @@ ${l=0}$时，$\hat{\vb L}\cdot\hat{\vb S}$总读到 0。照截平的式子算，
 
 ### 原点近旁的一份
 
-狄拉克（Paul Dirac）1928 年写出了电子的相对论方程，叫作狄拉克方程（Dirac equation）。把它按$\frac vc$展开，到二次方为止，$\hat H_0$后面跟着三项。头两项就是上面两样。第三项是新的。
+狄拉克（Paul Dirac）1928 年写出了电子的相对论方程，叫作:term[狄拉克方程]{id="physics.quantum-field-theory.dirac-equation"}（Dirac equation）。把它按$\frac vc$展开，到二次方为止，$\hat H_0$后面跟着三项。头两项就是上面两样。第三项是新的。
 
 ::anchor{id="thm-darwin-term"}
 **定理（达尔文项）**　设氢原子的原子核是不动的点电荷，电子的速率比光速低得多。狄拉克方程展开到$\frac{v^2}{c^2}$，除了动能的$-\frac{\hat p^4}{8m_{\mathrm e}^3c^2}$和:term[自旋-轨道耦合]{id="physics.quantum-mechanics.spin-orbit-coupling"}（spin–orbit coupling），还有一项，叫作达尔文项（Darwin term）。它在:term[归一化]{id="physics.quantum-mechanics.normalization"}（normalization）的状态$\psi$里的平均是${\frac{\hbar^2e^2}{8m_{\mathrm e}^2c^2\varepsilon_0}|\psi(0)|^2}$。对$\hat H_0$的:term[定态]{id="physics.quantum-mechanics.stationary-state"}（stationary state），${l\ge1}$时它是 0，${l=0}$时它是${\frac{2nE_n^2}{m_{\mathrm e}c^2}=\frac{\alpha^2}n|E_n|}$。
 
-这一项的式子是相对论的结论，这里不证。它和自旋-轨道耦合里的因子$\frac12$来历相同，都由狄拉克方程一起给出。
+这一项的式子是相对论的结论，这里不证，推导见[狄拉克方程](lesson:physics.quantum-field-theory.dirac-equation#thm-dirac-spin-orbit)。它和自旋-轨道耦合里的因子$\frac12$来历相同，都由狄拉克方程一起给出。
 
 后半句可以核对。${l\ge1}$时，[${\psi(0)=0}$](lesson:physics.quantum-mechanics.hydrogen-wavefunctions#thm-inside-nucleus)，所以是 0。${l=0}$时，[自旋-轨道耦合](lesson:physics.quantum-mechanics.spin-orbit-coupling)第 5 题（4）求出过${|\psi(0)|^2=\frac1{\pi n^3a_0^3}}$。用${\frac{e^2}{\varepsilon_0}=4\pi\alpha\hbar c}$和${\frac\hbar{m_{\mathrm e}c}=\alpha a_0}$，
 
@@ -293,7 +293,7 @@ $$
 
 读法：没有光的地方，电磁场也在微微起伏，电子躲不开它。
 
-为什么单独起名：它不在上面三项里，也不在狄拉克方程里。要算它，得用量子电动力学（quantum electrodynamics），这里不讲。
+为什么单独起名：它不在上面三项里，也不在狄拉克方程里。要算它，得用量子电动力学（quantum electrodynamics），见[兰姆移位](lesson:physics.quantum-field-theory.lamb-shift)。
 
 边界情况：它也不只在 2s 上。1s 的更大，别的状态也有一点，${l=0}$的最明显。
 

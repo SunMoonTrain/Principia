@@ -1193,3 +1193,39 @@ glossary:
       设$E/F$是伽罗瓦扩张。它的中间域和$\Gal(E/F)$的子群一一对应，包含关系颠倒；子群的指数等于中间域在$F$上的次数。
     definedIn: math.abstract-algebra.galois-correspondence
     anchor: thm-galois-correspondence
+  - id: math.abstract-algebra.cardano-formula
+    zh: |
+      卡尔达诺公式
+    en: |
+      Cardano's formula
+    brief: |
+      特征是 0 时，$x^3+px+q$的根是$u+v$，其中$u^3$、$v^3$是$t^2+qt-\frac{p^3}{27}$的两个根，并且$3uv=-p$。
+    definedIn: math.abstract-algebra.radical-extensions
+    anchor: thm-cardano
+  - id: math.abstract-algebra.radical-extension
+    zh: |
+      根式扩张
+    en: |
+      radical extension
+    brief: |
+      特征是 0 的域扩张$K/F$，从$F$起有限步得到$K$，每步添一个数，它的某个正整数次方已经在前一步的域里。
+    definedIn: math.abstract-algebra.radical-extensions
+    anchor: def-radical-extension
+  - id: math.abstract-algebra.solvable-by-radicals
+    zh: |
+      根式可解
+    en: |
+      solvable by radicals
+    brief: |
+      域$F$的特征是 0，$f\in F[x]$，次数不小于 1。$f$在$F$的某个根式扩张上分裂成一次因式之积，就说$f$在$F$上根式可解。
+    definedIn: math.abstract-algebra.radical-extensions
+    anchor: def-solvable-by-radicals
+  - id: math.abstract-algebra.transitive-subgroup
+    zh: |
+      传递子群
+    en: |
+      transitive subgroup
+    brief: |
+      对称群$S_n$的子群，对任意两个位置$i$、$j$，都有它的元素把$i$送到$j$。也说这个子群是传递的。
+    definedIn: math.abstract-algebra.galois-groups
+    anchor: def-transitive
