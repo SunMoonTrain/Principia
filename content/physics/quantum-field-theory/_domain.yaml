@@ -191,6 +191,15 @@ glossary:
       两处相隔类空，光也来不及到，那么两处各自量得到的量互相对易，谁也不影响谁。它不排除两处的读数有关联。
     definedIn: physics.quantum-field-theory.propagators
     anchor: def-microcausality
+  - id: physics.quantum-field-theory.mass-renormalization
+    zh: |
+      质量重整化
+    en: |
+      mass renormalization
+    brief: |
+      粒子和场不断来往，好像多了一份质量。把它和式子里原来写的质量并成量到的质量，以后都用量到的那个写，免得同一份算两次。
+    definedIn: physics.quantum-field-theory.lamb-shift
+    anchor: def-mass-renormalization
   - id: physics.quantum-field-theory.weyl-equation
     zh: |
       外尔方程
