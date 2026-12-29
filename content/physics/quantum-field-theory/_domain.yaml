@@ -433,7 +433,7 @@ glossary:
     en: |
       charge renormalization
     brief: |
-      真空把式子里原来写的电荷遮住一部分。把两样并成量到的电荷，以后都用量到的那个写，免得同一份遮挡算两次。
+      真空把式子里原来写的电荷遮住一部分。把两样并成量到的电荷，以后的式子都用量到的那个写。
     definedIn: physics.quantum-field-theory.vacuum-polarization
     anchor: def-charge-renormalization
   - id: physics.quantum-field-theory.running-coupling

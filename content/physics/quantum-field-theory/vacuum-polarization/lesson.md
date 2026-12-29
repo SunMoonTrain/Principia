@@ -5,15 +5,15 @@ title: |
 goal: |
   会由正负粒子对的产生率算出真空极化，用一次测量把无穷大换掉，并说明电荷为什么随距离变。
 prerequisites: [physics.quantum-field-theory.qed-processes, physics.quantum-field-theory.lamb-shift, math.complex-analysis.cauchy-principal-value, physics.electromagnetism.dispersion]
-minutes: 101
+minutes: 107
 summary: |
   真空像介质，遮住一部分电荷。离得越近，看到的电荷越大。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
 
-电子带多少电荷，手册上写得极准。折成没有单位的数，就是精细结构常数（fine-structure constant），${\alpha=\frac1{137.036}}$，后面还有好几位。
+电子带多少电荷，手册上写得极准。折成没有单位的数，就是精细结构常数（fine-structure constant），${\alpha=\frac1{137.036}}$，后面还有好几位。它正比于电荷的平方。
 
 可是正负电子在$91\,\mathrm{GeV}$上对撞时，用这个数去算，就和实验合不上。要用约$\frac1{129}$才行，像是电荷变大了一点。
 
@@ -56,7 +56,7 @@ $e_0$是式子里原来写的电荷，叫作裸电荷（bare charge）。先把�
 
 为什么$\chi$只看$q^2$：真空在哪个惯性系里看都一样。四维动量的四个分量换个参考系就变，不变的只有$q^2$。
 
-边界情况：场强接近:term[临界电场]{id="physics.quantum-field-theory.schwinger-field"}（Schwinger critical field），每米约$10^{18}$伏时，就不再成正比。原子里的场远比它弱。
+边界情况：场强接近:term[临界电场]{id="physics.quantum-field-theory.schwinger-field"}（Schwinger critical field），每米约$10^{18}$伏时，就不再成正比。氢原子里，电子平时待的地方，场还不到它的百万分之一。
 
 同一个$\chi$有两段，两段各管一件事：
 
@@ -77,13 +77,11 @@ $$
 \frac{e_0^2\mathcal E^2}{4\omega^2}\sum_{\text{自旋}}\int\bigl|\bar u(\vb k)\,\vb n\cdot\boldsymbol\gamma\,v(-\vb k)\bigr|^2\dd\Phi_2 .
 $$
 
-进来的是外加的场，不是粒子，所以没有$\frac1{2M}$那个因子。
+进来的是外加的场，不是粒子，所以没有$\frac1{2M}$那个因子。剩下的两样，算 μ 子对时都有了，照抄过来。
 
-自旋的和，算 μ 子对时已经有了：出去的一对给出${4\bigl[k_{1\mu}k_{2\nu}+k_{2\mu}k_{1\nu}-g_{\mu\nu}(k_1\cdot k_2+m^2)\bigr]}$。这里${k_1\cdot k_2+m^2=\frac s2}$，沿$\vb n$取，是${4\bigl[\frac s2-2(\vb n\cdot\vb k)^2\bigr]}$。
+自旋的和是${4\bigl[k_{1\mu}k_{2\nu}+k_{2\mu}k_{1\nu}-g_{\mu\nu}(k_1\cdot k_2+m^2)\bigr]}$。这里${k_1\cdot k_2+m^2=\frac s2}$，沿$\vb n$取，是${4\bigl[\frac s2-2(\vb n\cdot\vb k)^2\bigr]}$。
 
-对方向平均，$(\vb n\cdot\vb k)^2$换成${\frac13|\vb k|^2=\frac{s-4m^2}{12}}$，得$\frac{4s}3\bigl(1+\frac{2m^2}s\bigr)$。
-
-两体的末态总共有${\frac{|\vb k|}{4\pi\sqrt s}=\frac1{8\pi}\sqrt{1-\frac{4m^2}s}}$。乘起来，
+对方向平均，$(\vb n\cdot\vb k)^2$换成${\frac13|\vb k|^2=\frac{s-4m^2}{12}}$，得$\frac{4s}3\bigl(1+\frac{2m^2}s\bigr)$。两体的末态总共有${\frac{|\vb k|}{4\pi\sqrt s}=\frac1{8\pi}\sqrt{1-\frac{4m^2}s}}$。乘起来，
 
 $$
 \frac{e_0^2\mathcal E^2}{4s}\cdot\frac{4s}3\cdot\frac1{8\pi}\,R(s)=\frac{\alpha_0}6\,\mathcal E^2R(s) .
@@ -91,14 +89,14 @@ $$
 
 第二步，算能量。每对带走$\omega$，电场每秒在单位体积里丢掉${\frac{\alpha_0}6\omega\mathcal E^2R}$。
 
-另一边，${P=\Re(\chi\mathcal Ee^{-i\omega t})}$。电场对它做功的功率，平均是${\overline{\mathcal E\cos\omega t\,\dot P}=\frac12\omega\mathcal E^2\Im\chi}$。两边相等，就得到结论。能量不够一对时，造不出来，两边都是 0。
+另一边，${P=\Re(\chi\mathcal Ee^{-i\omega t})}$，电场对它做功的功率，平均是${\overline{\mathcal E\cos\omega t\,\dot P}=\frac12\omega\mathcal E^2\Im\chi}$。两边相等，就得到结论。能量不够一对时，造不出来，两边都是 0。
 :::
 
 读法：$R(s)$正是[μ 子对截面](lesson:physics.quantum-field-theory.qed-processes#thm-muon-pair)里带质量的那个因子。造得出多少，真空就吃掉多少。
 
 拿电子代几个数，门槛是$1.022\,\mathrm{MeV}$。频率到$1.1\,\mathrm{MeV}$，$R$已有$0.53$。到$1.5\,\mathrm{MeV}$是$0.90$，到$3\,\mathrm{MeV}$几乎就是 1。
 
-再往上，$\Im\chi$停在$\frac{\alpha_0}3$，约$0.0024$。电场振一个来回，只丢掉约百分之一点五的能量。真空对高频的场，是一层极淡的灰。
+再往上，$\Im\chi$停在$\frac{\alpha_0}3$，约$0.0024$。电场振一个来回，只丢掉约百分之一点五的能量。对这样处处一样、只随时间振的场，真空是一层极淡的灰。
 
 虚部是正的，表示吸收。[介质的色散](lesson:physics.electromagnetism.dispersion#thm-oscillator-model)里时间因子写$e^{i\omega t}$，正负号正好相反，吸收时虚部是负的。
 
@@ -116,7 +114,15 @@ $$
 
 中间一行不可能发生。怎样补救？再添一份波，把闪光以前多出来的正好抵掉。中间一行前后对称，所以这份波在闪光以后就把起伏正好加倍，成了最下面一行。
 
-添的这一份，前后正好反号，由正弦拼成。镜片很薄时，它不改变各种频率被吃掉多少，只把它们的相位错开一点，这就是折射。所以吃掉多少一定，错开多少也跟着定了，没有挑选的余地。
+添的这一份，前后正好反号，由正弦拼成。它会不会又多吃掉一点能量？闪光到的那一刻，每种频率都正在峰上，都是余弦。添上一小份正弦，
+
+$$
+\cos\omega t+\epsilon\sin\omega t\approx\cos(\omega t-\epsilon) .
+$$
+
+峰的高矮几乎没有变，只差$\epsilon^2$那么大，变的是峰到来的时刻。光带多少能量，只看高矮。所以镜片很薄时，正弦的一份不吃能量，只把相位错开一点，这就是折射。
+
+吃掉多少一定，错开多少也跟着定了，没有挑选的余地。
 
 写成式子。$t$时刻的极化，只由$t$以前的电场决定，所以
 
@@ -129,6 +135,8 @@ $\kappa(t)$是电场闪一下以后，过了$t$还剩多少极化。$\omega$取�
 换成${s=\omega^2}$。上半平面铺满整个平面，只缺正的实轴。:term[真空]{id="physics.quantum-field-theory.vacuum"}在${0<s<4m^2}$这一段不吸收，$\chi$是实数，两边接得起来。真正的割线（branch cut）从$4m^2$才开始。
 
 $\chi$作为$q^2$的函数，正是这样处处全纯，只差这一条割线。割线上下两沿的值互为共轭。这在场论里可以证明，这里当已知。
+
+这一步跨得不小。闪光说的是随时间变的场，库仑力要的却是不随时间变、只随位置变的场。能跨过去，靠的是$\chi$只认$q^2$一个数。${q^2>0}$和${q^2=-Q^2}$是同一个函数在正、负实轴上的两段，右边割线上的虚部定了，左边的值也就定了，至多差一个常数。
 
 ::anchor{id="thm-subtracted-dispersion"}
 **定理（由虚部定出整个函数）**　${s_0>0}$，$f$在复平面去掉实轴上${[s_0,\infty)}$以后全纯，${f(\bar z)=\overline{f(z)}}$，在割线上沿连续地延到边上，边上的虚部记作$\Im f(s)$，并且${|z|\to\infty}$时$\frac{f(z)}z$一致地趋于 0。那么对割线外的$z$，${f(z)-f(0)=\frac z\pi\int_{s_0}^\infty\frac{\Im f(s)}{s\,(s-z)}\,\dd s}$。
@@ -149,7 +157,9 @@ $$
 f(z)-f(0)=\frac{Az}{s_1(s_1-z)}=\frac A{s_1-z}-\frac A{s_1} .
 $$
 
-把$z$、$s_1$换成两个频率的平方，得到的$\frac A{\omega_0^2-\omega^2}$，正是阻尼很小的振子模型。那里要先设想电子拴在弹簧上，再解运动方程。这里只问了吃掉哪一条，别处的响应就全出来了，低频时大，高频时反号。
+把$z$看成频率的平方$\omega^2$，$s_1$也一样。频率极高时，电子跟不上，介质没有响应，所以${f(0)=\frac A{s_1}}$，两边的常数正好对消。$s_1$写成$\omega_0^2$，剩下的$\frac A{\omega_0^2-\omega^2}$，正是阻尼很小的振子模型。
+
+那里要先设想电子拴在弹簧上，再解运动方程。这里只问了吃掉哪一条，别处的响应就全出来了：低频时同号，越靠近$\omega_0$越大，过了$\omega_0$反号。
 
 真空没有弹簧可以设想，可是它吃掉多少已经算好了。
 
@@ -176,11 +186,11 @@ $$
 
 为什么要这样做：$e_0$和$\chi(0)$从来不单独露面。没有人能把真空搬走，再量一次电荷。
 
-边界情况：只计电子，$\Lambda$停在$1000\,\mathrm{GeV}$。$\chi(0)$才约$0.02$。这时什么也不发散，这一步照样得做。不然，同一份遮挡就算了两次。
+边界情况：只计电子，$\Lambda$停在$1000\,\mathrm{GeV}$。$\chi(0)$才约$0.02$，什么也不发散。这时还要不要减，留给第 2 题。
 
 被遮住的那些电荷到哪里去了？想一想很大一块玻璃，正中间放一个正电荷。它跟前聚起一层负的，把它遮住一部分。玻璃没有多出电荷，少掉的正电荷被推到了玻璃的外表面上。
 
-真空没有外表面，那一份就推到了无穷远。所以离开几百飞米以后，不管再走多远，看到的都是遮过的$e$。
+真空没有外表面，那一份就推到了无穷远，怎样走也追不上它。
 
 还是那张三行的表：
 
@@ -193,7 +203,7 @@ $$
 现在减。对$\chi$用上面的定理，取${z=-Q^2}$。
 
 ::anchor{id="thm-effective-charge"}
-**定理（随距离变的电荷）**　真空里只有一种带电的粒子，自旋$\frac12$，质量$m$，远处量到的电荷是$\pm e$。两个静止的点电荷交换大小为$Q$的动量，只计光子线上的圈，可以一个接一个，圈里不再添光子。那么它们的作用就像$\alpha$换成了${\alpha(Q)=\frac\alpha{1-\Delta\alpha(Q)}}$，${\Delta\alpha(Q)=\frac{\alpha}{3\pi}\,Q^2\int_{4m^2}^\infty\frac{R(s)\,\dd s}{s\,(s+Q^2)}}$。有几种粒子，各自的$\Delta\alpha$相加，每种乘上电荷平方（以$e^2$为单位）和:term[颜色]{id="physics.quantum-field-theory.color-charge"}（color）的种数。
+**定理（随距离变的电荷）**　真空里只有一种带电的粒子，自旋$\frac12$，质量$m$，远处量到的电荷是$\pm e$。两个静止的点电荷交换大小为$Q$的动量，只计光子线上的圈，可以一个接一个，圈里不再添光子。那么它们的作用就像$\alpha$换成了${\alpha(Q)=\frac\alpha{1-\Delta\alpha(Q)}}$，${\Delta\alpha(Q)=\frac{\alpha}{3\pi}\,Q^2\int_{4m^2}^\infty\frac{R(s)\,\dd s}{s\,(s+Q^2)}}$。有几种粒子，各自的$\Delta\alpha$相加，每种乘上电荷平方（以$e^2$为单位）和:term[颜色]{id="physics.quantum-field-theory.color-charge"}（color）的种数，:term[夸克]{id="physics.quantum-field-theory.quark"}（quark）这样算时要当作自由粒子。
 
 :::proof
 **证明**：真空的吸收代进减过一次的式子，
@@ -213,7 +223,7 @@ $$
 几种粒子的虚部相加，所以$\Delta\alpha$也相加。
 :::
 
-读法：$e_0$没有了，$\chi(0)$没有了，积分也收敛了。$\Delta\alpha$是正的，交换的动量越大，也就是钻得越近，看到的电荷越大。
+读法：$e_0$没有了，$\chi(0)$没有了，积分也收敛了。$\Delta\alpha$是正的，交换的动量越大，也就是钻得越近，看到的电荷越大。别忘了$\alpha$是电荷的平方，它大$1\%$，电荷只大约$0.5\%$。
 
 整节只要反复问一句：这个式子里，哪些是量得到的？只剩量得到的，无穷大就没有了藏身的地方。
 
@@ -242,11 +252,15 @@ $$
 
 $\delta$函数是远看的样子。真的多出来的吸引，铺在约$\frac1m$这么宽的地方，也就是[约化康普顿波长](lesson:physics.quantum-field-theory.klein-paradox#def-reduced-compton-wavelength)（reduced Compton wavelength），386 飞米。氢原子比它大一百多倍，看着就是一个尖。
 
-这一份在[兰姆移位的账](lesson:physics.quantum-field-theory.lamb-shift)里有一行，负的。今天那个移动量到了几千赫，少了这一行，理论早就对不上了。
+这一份在[兰姆移位的账](lesson:physics.quantum-field-theory.lamb-shift)里有一行，负的。今天那个移动量得准到几千赫，少了这一行，理论早就对不上了。
 
 ### 再近：电荷跑起来
 
-再看$Q$远大于$m$。还是令${x=\frac{4m^2}s}$，再记${\delta=\frac{4m^2}{Q^2}}$，积分变成
+再看$Q$远大于$m$，先猜样子。$s$远小于$Q^2$时，被积的函数约是$\frac1s$，能量每升 10 倍，添的差不多一样多。过了$Q^2$，它很快就没有了。
+
+所以从$4m^2$数到$Q^2$，约是$\ln\frac{Q^2}{4m^2}$，下面再定一个常数就行。
+
+还是令${x=\frac{4m^2}s}$，再记${\delta=\frac{4m^2}{Q^2}}$，积分变成
 
 $$
 Q^2\int_{4m^2}^\infty\frac{R\,\dd s}{s(s+Q^2)}=\int_0^1\frac{\sqrt{1-x}\,(1+\frac x2)}{x+\delta}\,\dd x\approx\ln\frac1\delta+\int_0^1\frac{\sqrt{1-x}\,(1+\frac x2)-1}x\,\dd x .
@@ -271,6 +285,8 @@ $$
 
 对撞机上，正负电子并成一个光子，${q^2=+s}$，落在割线上。${s\gg m_f^2}$时，实部仍是这个式子，$Q^2$换成$s$就行。另外还有一个小小的虚部，就是真的造出粒子对的那一份。
 
+钻得越近电荷越大，说的是${q^2<0}$的一边。${q^2>0}$、还不到门槛时，圈的一份正负号相反，$\frac1\alpha$反而比$137.036$高一点。
+
 再看两个都很高的能量。式子相减，$m_f$和远处量到的$\alpha$全消掉了：
 
 $$
@@ -290,23 +306,19 @@ $$
 
 凝聚态里，把看东西的尺度一步步放大，写出参数怎样变，叫:term[重整化群]{id="physics.condensed-matter.renormalization-group"}（renormalization group）。那和这里是同一种做法。[自发对称破缺](lesson:physics.quantum-field-theory.spontaneous-symmetry-breaking)第 8 题里希格斯场的$\lambda$随能量变，也是在跑。
 
-真的有人在高处量过。1997 年，日本的 TOPAZ 组比了两种造 μ 子对的过程，得到总能量$57.77\,\mathrm{GeV}$处${\frac1\alpha=128.5\pm1.8\pm0.7}$。它不是 137。
+真的有人在高处量过。日本的 TOPAZ 组比了两种造 μ 子对的过程，1997 年公布，总能量$57.77\,\mathrm{GeV}$处${\frac1\alpha=128.5\pm1.8\pm0.7}$。它不是 137。
 
 ### 另外两种圈
 
-还有两笔旧账。[维克定理和费曼图](lesson:physics.quantum-field-theory.feynman-diagrams)那一节，把不稳定的粒子的线写成${\frac i{s-M^2+iM\Gamma}}$，说宽度$\Gamma$藏在线上鼓出的圈里。它怎么藏的？
+还有两笔旧账。[维克定理和费曼图](lesson:physics.quantum-field-theory.feynman-diagrams)那一节，把不稳定的$\phi$的线写成${\frac i{s-M^2+iM\Gamma}}$，说宽度$\Gamma$藏在线上鼓出的圈里。和光子一样，圈的虚部只数真的造得出来的一对。对停着的$\phi$，「造出一对」就是衰变。
 
-那条$\phi$线上，鼓出一圈$\chi$。和光子一样，圈的虚部只数真的造得出来的一对。对停着的$\phi$，「造出一对」就是衰变。
+停着的$\phi$，振幅按$e^{-iMt-\Gamma t/2}$变，好像能量是${M-\frac{i\Gamma}2}$。平方一下，丢掉$\Gamma^2$，${s\approx M^2-iM\Gamma}$。这正是分母的根，所以圈的虚部给出的就是$M\Gamma$。
 
-停着的$\phi$，振幅按$e^{-iMt-\Gamma t/2}$变，好像能量是${M-\frac{i\Gamma}2}$。平方一下，${s\approx M^2-iM\Gamma}$，丢掉的是$\Gamma^2$。这正是分母的根，所以圈的虚部给出的就是$M\Gamma$。
+另一笔是[规则](lesson:physics.quantum-field-theory.qed-processes#thm-qed-rules)里撇开不画的图，外线上挂着圈，像上面中间那张。它改质量，兰姆移位那里减过了。它还改归一化：「一个电子」的状态里，有一小份是电子加一个光子。只剩电子自己的机会就不到 1，外线要乘上这个修正。
 
-另一笔是[规则](lesson:physics.quantum-field-theory.qed-processes#thm-qed-rules)里撇开不画的图：外线上挂着圈，像上面中间那张。它管两件事。一件是质量，兰姆移位那里减过了。
+右边那张图，光子跨过一个点，又改了点上的数。这一份和归一化的一份，对电荷的改动正好互相抵消。这是沃德（John Ward）1950 年的定理，这里不证。所以电荷的改动只来自光子线上的圈。
 
-一件是归一化。「一个电子」的状态里，有一小份是电子加一个光子。只剩电子自己的机会就不到 1，外线要乘上这个修正。右边那张图里，光子跨过一个点，又改了点上的数。
-
-这两份对电荷的改动正好互相抵消。这是沃德（John Ward）1950 年的定理，这里不证。所以电荷的改动只来自光子线上的圈。它认光子，不认是谁在放光子，谁的电荷都按同一个倍数变。
-
-跨过点的圈抵消得不全干净，电荷改完以后，还留下一点磁矩，见[反常磁矩](lesson:physics.quantum-field-theory.anomalous-moment)。
+跨过点的圈还留下一点磁矩，见[反常磁矩](lesson:physics.quantum-field-theory.anomalous-moment)。
 
 ## 几何图像
 
@@ -322,14 +334,14 @@ $\frac1\alpha$随能量往下走。虚线是只有电子的:term[真空]{id="phy
 
 $Z$粒子的质量是$91.19\,\mathrm{GeV}$。求${s=(91.19\,\mathrm{GeV})^2}$处的$\frac1\alpha$。电子、μ 子、τ 子的质量是$0.511$、$105.7$、$1777\,\mathrm{MeV}$。
 
-**为什么想到这么做**：轻子的一份，公式现成。:term[夸克]{id="physics.quantum-field-theory.quark"}（quark）不行，它们关在强子里，公式里的质量没处去量。
+**为什么想到这么做**：轻子的一份，公式现成。:term[夸克]{id="physics.quantum-field-theory.quark"}不行，它们关在强子里，公式里的质量没处去量。
 
 好在减过一次的式子不问质量，只问$R(s)$。它是造出这种粒子的截面和$\frac{4\pi\alpha^2}{3s}$之比，对强子，正好就是[数颜色](lesson:physics.quantum-field-theory.qed-processes#thm-r-ratio)时量的那个$R$。算不准的东西，换成量到的。
 
 **推导**：轻子。这里${q^2=+s}$在割线上，取主值。照上面同样换元，$\delta$变成负的，实部仍是${\ln\frac s{m^2}-\frac53}$，差的只有$\frac{m^2}s$这么小。三种轻子加起来，
 
 $$
-22.52+11.85+6.21=40.58,\qquad 40.58\times\frac\alpha{3\pi}=40.58\times7.743\times10^{-4}=0.0314 .
+22.52+11.85+6.21=40.58,\qquad 40.58\times\frac\alpha{3\pi}=40.58\times7.743\times10^{-4}=0.03142 .
 $$
 
 电子最轻，占了一多半。
@@ -344,10 +356,12 @@ $$
 
 合计$25.7$，乘$7.743\times10^{-4}$是$0.0199$。加上低处的，约$0.025$。
 
-台阶没有计:term[胶子]{id="physics.quantum-field-theory.gluon"}（gluon）添的近一成，也没有计几个窄峰。老老实实把量到的$R$一段段积进去，是$0.0276$，误差约$0.0001$。于是
+这个数偏小。台阶没有计:term[胶子]{id="physics.quantum-field-theory.gluon"}（gluon）添的近一成，也没有计几个窄峰，补上哪一样都会变大。所以不用台阶，老老实实把量到的$R$一段段积进去。
+
+各家的汇总在$0.0275$到$0.0277$之间，这里取$0.0276$。于是
 
 $$
-\frac1{\alpha(s)}=137.036\times(1-0.0314-0.0276)\approx128.9 .
+\frac1{\alpha(s)}=137.036\times(1-0.03142-0.0276)\approx128.9 .
 $$
 
 **白话**：电荷的平方大了约百分之六，一半靠轻子，一半靠夸克。[弱作用和标准模型](lesson:physics.quantum-field-theory.electroweak-theory)那一节用的$\frac1{128.9}$，来历就在这里。
@@ -376,7 +390,7 @@ $\rho$说轨道摊得多开。轨道比云大得多时，$Q$还没有长到$m$�
 
 **白话**：普通的氢里，:term[真空极化]{id="physics.quantum-field-theory.vacuum-polarization"}是个小配角。到了 μ 子氢，它一家就占了几乎全部，把 2s 按到了 2p 底下。[兰姆移位](lesson:physics.quantum-field-theory.lamb-shift)第 2 题说，真的 μ 子氢里还有一份大得多的效应，说的就是它，方向还正好相反。
 
-2010 年，一个国际小组在瑞士用激光把 2s 的 μ 子打上 2p，那条线在$0.2063\,\mathrm{eV}$。自旋的分裂、质子的大小各改动千分之几电子伏，大头就是这一节的式子。真空会被拉歪，在这里一眼就看得出来。
+一个国际小组在瑞士用激光把 2s 的 μ 子打上 2p，2010 年公布，那条线在$0.2063\,\mathrm{eV}$。自旋的分裂、质子的大小各改动千分之几电子伏，大头就是这一节的式子。:term[真空]{id="physics.quantum-field-theory.vacuum"}会被拉歪，在这里一眼就看得出来。
 
 ## 常见误区
 
