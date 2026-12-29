@@ -574,3 +574,21 @@ glossary:
       液氦-4 的激发谱上能量极小处附近的元激发，波长约$3.3\,\text{Å}$，不加压时能量折合约$8.6\,\mathrm K$。
     definedIn: physics.condensed-matter.superfluidity
     anchor: def-roton
+  - id: physics.condensed-matter.quantized-vortex
+    zh: |
+      量子涡旋
+    en: |
+      quantized vortex
+    brief: |
+      超流体里绕着一根细线的流动，线外处处不打转，绕线一圈的环量是$\frac hm$的整数倍。$m$是一个原子的质量，结成对的是一对的质量。
+    definedIn: physics.condensed-matter.quantized-vortices
+    anchor: def-quantized-vortex
+  - id: physics.condensed-matter.kosterlitz-thouless-transition
+    zh: |
+      科斯特利茨-索利斯转变
+    en: |
+      Kosterlitz–Thouless transition
+    brief: |
+      二维超流薄膜失去超流的转变：冷时涡旋一正一反绑成对，热过转变点，成对的散开，单个的涡旋满膜跑。
+    definedIn: physics.condensed-matter.quantized-vortices
+    anchor: def-kt-transition
