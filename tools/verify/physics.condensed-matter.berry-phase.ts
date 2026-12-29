@@ -1,5 +1,5 @@
 // 独立验算 physics.condensed-matter.berry-phase 的 p1–p4（简单题、中等题）。
-// 不套讲解的面积公式：p1 把偏振片逐片乘出来，p2 造实对称矩阵逐圈数记号，p3 逐步解中子的薛定谔方程，p4 沿光纤一小步一小步地搬偏振方向。
+// 不套讲解的面积公式：p1 把偏振片逐片乘出来，p2 造实对称矩阵逐圈数记号，p3 逐步解中子的薛定谔方程，再由论文图上的点反推中子转了几圈，p4 沿光纤一小步一小步地搬偏振方向。
 // 单独运行：npx tsx tools/verify/physics.condensed-matter.berry-phase.ts
 
 import { fileURLToPath } from 'node:url';
@@ -109,6 +109,22 @@ function cap(ratio: number): number {
   return area;
 }
 
+/** 磁场扭一整圈（左手螺旋，B_z = 0 时左右一样），横场自己够自旋进动 turns 圈：比按能量算的少转多少度。 */
+function shortfall(turns: number, ratio = 0): number {
+  const size = Math.hypot(1, ratio);
+  // 直接看自旋怎样转：一步步解方程得到末态的变换，转回跟着磁场的架子，读有效的转动次数
+  const steps = 20000;
+  const field = (s: number): Vec => [Math.cos(TAU * s), -Math.sin(TAU * s), ratio];
+  const up = travel([[1, 0], [0, 0]], field, turns, steps);
+  // 磁场回到原处时，架子转了一整圈，变换多一个 −1；实部就是 −cos(πM)
+  const cosine = -up[0][0];
+  const guess = Math.hypot(turns * ratio + 1, turns); // 只用来挑反余弦的哪一支
+  const base = Math.acos(Math.max(-1, Math.min(1, cosine))) / Math.PI;
+  const branch = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].flatMap((k) => [2 * k + base, 2 * k - base]);
+  const total = branch.reduce((a, b) => (Math.abs(b - guess) < Math.abs(a - guess) ? b : a));
+  return 360 * (turns * size - (total - 1));
+}
+
 // ---------- p4 ----------
 /** 光的方向绕轴一圈、和轴夹角的余弦是 p：每一小步让偏振跟着光的方向作同一个小转动，走完量它转了多少（弧度，−π 到 π）。 */
 function carried(p: number): number {
@@ -134,7 +150,7 @@ export const verification: Verification = {
   notes: {
     p1: '不用球面上的面积：把每一片偏振片写成投影，振幅逐片乘起来，读最后的相位。（1）水平、45°、圆、水平是 π/4；换另一种圆偏振大小一样。（2）水平、60°、120°、水平是 cos60°·cos60°·cos120° = −1/8，相位 π。常见的错：忘了取一半得 0.5、2，都判错。',
     p2: '造一个 2×2 实对称矩阵，上面一级的正负号六个点随手定，64 种全试：围住相碰的点时，负数总是奇数个；没围住时总是偶数个。表里负数的个数是 3、6、1、0、2，所以 A、C。',
-    p3: '照螺旋的磁场逐步解薛定谔方程，两级各走一遍，相位相减再扣掉按能量算的一份。B_z/B_1 取 0.75、1.5、3，β 的大小和把帽子切成细条加出来的面积逐一相等，斜率 1。0.75 时外推到无限慢是 144°。常见的错：斜率 1/2 得 72°，判错。',
+    p3: '（1）照螺旋的磁场逐步解薛定谔方程，两级各走一遍，相位相减再扣掉按能量算的一份，外推到无限慢。B_z/B_1 取 0、0.5、0.8、1.1、1.3 里除 0 以外的四个，β 的大小和把帽子切成细条加出来的面积逐一相等，斜率 1。填 0.5 判错。（2）不用题面给的式子：解方程得到末态的变换，读出实际转了几圈，再二分找出少转 325° 时该转几圈，得 5.09。题面的式子另外对过。拿 N = 5 算另外四点，和表里的 175、120、75、45 差在各自一份误差上下。',
     p4: '不用「转角等于面积」：让偏振沿光纤一小步一小步地跟着光的方向转，走完量它转了多少。p 从 0 到 1 扫一遍，和出发时垂直的有两处，p = 0.25、0.75。',
   },
   compute() {
@@ -161,11 +177,19 @@ export const verification: Verification = {
     // ---------- p3 ----------
     // 误差和 1/圈数 成正比，走 200 圈、400 圈两次，外推到无限慢
     const slow = (ratio: number) => 2 * extraTurn(ratio, 400) - extraTurn(ratio, 200);
-    const ratios = [0.75, 1.5, 3];
-    const beta = ratios.map((r) => Math.abs(slow(r)));
+    const ratios = [0.5, 0.8, 1.1, 1.3];
+    const folded = (deg: number) => Math.min(Math.abs(deg), 360 - Math.abs(deg));
     const area = ratios.map((r) => (cap(r) * 180) / Math.PI);
-    const slope = (beta[0] - beta[2]) / (area[0] - area[2]);
-    ratios.forEach((r, i) => agree(beta[i], area[i], `p3：B_z/B_1 = ${r}`, 0.05));
+    // S 超过半圈时，折到 −180° 到 180° 的相位差是 360° − S，比较时两边一样折
+    ratios.forEach((r, i) => agree(folded(slow(r)), folded(area[i]), `p3：B_z/B_1 = ${r}`, 0.05));
+    const slope = (folded(slow(0.8)) - folded(slow(1.3))) / (area[1] - area[3]);
+    [199, 135, 94, 75].forEach((s, i) => check(Math.abs(area[i] - s) < 0.5, 'p3：表里的 S 取整对得上'));
+    for (const n of [1, 3, 5, 8]) agree(shortfall(n) / 360, n - (Math.sqrt(n * n + 1) - 1), 'p3：题面给的准确解', 1e-5);
+    const spins = bisectN((n) => shortfall(n) - 325, 2, 9, 40);
+    // 同一个横场下，N = 5 应当说得通另外四点
+    const measured = [175, 120, 75, 45];
+    const error = [10, 10, 15, 20];
+    ratios.forEach((r, i) => check(Math.abs(shortfall(5, r) - measured[i]) < 1.2 * error[i], 'p3：N = 5 和另外四点相符'));
 
     // ---------- p4 ----------
     const dark: number[] = [];
@@ -183,7 +207,7 @@ export const verification: Verification = {
     return {
       p1: { type: 'tuple', value: [first, second] },
       p2: { type: 'choice', value: p2 },
-      p3: { type: 'tuple', value: [Math.round(slope * 1e4) / 1e4, Math.round(beta[0] * 10) / 10] },
+      p3: { type: 'tuple', value: [Math.round(slope * 1e4) / 1e4, Math.round(spins)] },
       p4: { type: 'tuple', value: [dark.length, Math.round(dark[dark.length - 1] * 1e6) / 1e6] },
     };
   },

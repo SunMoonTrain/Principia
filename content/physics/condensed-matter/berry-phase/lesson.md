@@ -5,17 +5,17 @@ title: |
 goal: |
   会求一个状态慢慢绕一圈带回来的相位，用球面上的面积算自旋的情形，并证明整个闭曲面上的总和是整数。
 prerequisites: [physics.quantum-mechanics.aharonov-bohm, physics.quantum-mechanics.spin-precession, physics.quantum-mechanics.time-dependent-perturbation]
-minutes: 109
+minutes: 117
 summary: |
   慢慢绕一圈多出的相位只看路线；铺满闭曲面总和是$2\pi$的整数倍。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
 
 磁场斜着指向上方，慢慢兜一圈，画出一个圆锥，又回到原处，一丝不差。一个中子（neutron）的自旋（spin）一路跟着磁场的方向，也回到了原处。可是它的状态上多了一个相位（phase）。
 
-按能量和时间算得出来的那一份，扣掉。还剩一份，和走得多慢无关，和磁场多强也无关。1928 年就有人碰到过它，说它可以约掉，不用管。
+按能量和时间算得出来的那一份，扣掉。还剩一份，只要走得够慢，再慢多少、磁场多强，它都一样。1928 年就有人碰到过它，说它可以约掉，不用管。
 
 1984 年，贝里（Michael Berry）算了一下，约不掉。这一份从哪里来，记下的又是什么？
 
@@ -68,6 +68,8 @@ $\hat H$完全回到了原样，状态却乘上了$-1$。中途没有哪一步�
 
 把$\hat H$随时间变的那几个量排成一个矢量$\vb R$，叫作参数。它可以是磁场的三个分量，也可以是上面的$x$、$y$。每一刻，$\hat H(\vb R)$有自己的一套本征态$\ket n$，能量是$E_n$。
 
+先说结论。两级的能量差，对应一个角频率$\frac{|E_n-E_k|}\hbar$。$\hat H$变得比它慢得多，又不合着它的步调来回抖，状态就几乎都留在原来那一级。下面把漏掉多少估出来。
+
 开始时在$\ket n$，漏到另一级$\ket k$去的有多少？先看每一刻的本征态自己变得多快。把${\hat H\ket n=E_n\ket n}$对$t$求导，再用$\bra k$去乘，得到
 
 $$
@@ -80,13 +82,13 @@ $$
 \dv{c_k}t=-\sum_mc_m\,e^{\frac i\hbar\int(E_k-E_m)\dd t}\,\braket{k}{\dot m} .
 $$
 
-照[含时微扰论](lesson:physics.quantum-mechanics.time-dependent-perturbation#thm-coefficient-equations)的办法只留一阶：右边只留${m=n}$一项，$c_n$的大小当作 1。指数以$\frac{E_k-E_n}\hbar$的角频率转，乘在前面的量几乎不变。积出来就是除以这个角频率，再乘一个不超过 2 的数：
+照[含时微扰论](lesson:physics.quantum-mechanics.time-dependent-perturbation#thm-coefficient-equations)的办法只留一阶：右边只留${m=n}$一项，$c_n$的大小当作 1。指数以$\frac{E_k-E_n}\hbar$的角频率转。设乘在前面的量在它转一圈的工夫里几乎不变，也不来回抖。积出来就是除以这个角频率，再乘一个不超过 2 的数：
 
 $$
 |c_k|\lesssim\frac{2\hbar\,\Bigl|\mel{k}{\dv{\hat H}t}{n}\Bigr|}{(E_n-E_k)^2} .
 $$
 
-右边比 1 小得多，才叫慢。两级隔得越开，同样的变化就越算得上慢。这是只留一阶的估计，漏掉的概率就按它的平方算。
+右边比 1 小得多，才谈得上慢。两级隔得越开，同样的变化就越算得上慢。这是只留一阶的估计，漏掉的概率就按它的平方算。
 
 ::anchor{id="thm-adiabatic"}
 **定理（绝热定理，adiabatic theorem）**　设状态空间是有限维的，$\hat H$沿参数空间里一条固定的光滑路线变，走完要时间$T$，快慢的安排只随$T$整个拉长。这一级没有简并（degeneracy），一路上和别的级至少隔开一个固定的宽度。开始时状态在这一级，那么$T$越来越大时，中途任何时候离开这一级的概率都趋于 0。
@@ -94,11 +96,13 @@ $$
 这是定理，这里不证，上面的估计说了它为什么对。1928 年，玻恩（Max Born）和福克（Vladimir Fock）给出过证明。
 
 ::anchor{id="def-adiabatic-approximation"}
-$\hat H$变得很慢时，把状态当作一直留在自己那一级里，只多出相位，叫作:term[绝热近似]{id="physics.condensed-matter.adiabatic-approximation"}（adiabatic approximation）。慢是说，$\hat H$在$\frac\hbar{|E_n-E_k|}$这么长的时间里几乎不变，对别的每一级$k$都这样。
+$\hat H$变得很慢时，把状态当作一直留在自己那一级里，只多出相位，叫作:term[绝热近似]{id="physics.condensed-matter.adiabatic-approximation"}（adiabatic approximation）。慢是说，对别的每一级$k$，上面估计式的右边都比 1 小得多。$\hat H$的变化也要比角频率$\frac{|E_n-E_k|}\hbar$慢得多，不合着它的步调来回抖。
 
 为什么要它：$\hat H$随时间变时，一般解不出来。变得慢，就只剩一个相位要算。
 
-边界情况：两级要是在路上碰了，再慢也不算慢，这个近似就不能用。热学里的绝热说的是不传热，和这里是两回事。
+边界情况：两级要是在路上碰了，再慢也不算慢，这个近似就不能用。[拉比公式](lesson:physics.quantum-mechanics.time-dependent-perturbation#thm-rabi)里的外力可以很弱，$\hat H$一直只变一点点。步调对上了，日子久了照样整个搬到另一级，也不算慢。
+
+热学里的绝热说的是不传热，和这里是两回事。
 
 ### 走完一圈，还多一份
 
@@ -116,7 +120,7 @@ $$
 \dv{c_n}t=-\braket{u}{\dot u}\,c_n-\sum_{m\ne n}(\cdots)c_m .
 $$
 
-后一堆里，$c_m$和$\braket{n}{\dot m}$都和$\frac1T$同阶。从头加到$T$，总共也只有$\frac1T$的量级，可以丢掉。
+后一堆里，把$\braket{n}{\dot m}$的大小从头加到$T$，总量只看路线，不随$T$变大。乘在上面的$c_m$，由绝热定理，处处趋于 0。所以这一堆加起来也趋于 0，可以丢掉。
 
 由${\braket uu=1}$求导，得${2\Re\braket{u}{\dot u}=0}$。它的实部是 0，乘上$i$就是实数。于是${c_n=e^{i\gamma(t)}}$，${\dv\gamma t=i\braket{u}{\dot u}}$。
 
@@ -136,7 +140,7 @@ $$
 
 ### 为什么约不掉
 
-本征态乘上一个相位，还是本征态。所以挑$\ket u$时，每一点都可以再乘一个$e^{i\alpha(\vb R)}$，$\alpha$是实数，随便定。1928 年的说法就靠这一点：总可以挑一个$\alpha$，让多出来的相位消失。
+本征态乘上一个相位，还是本征态。所以挑$\ket u$时，每一点都可以再乘一个$e^{i\alpha(\vb R)}$，$\alpha$是实数，随便定。1928 年，福克的说法就靠这一点：总可以挑一个$\alpha$，让多出来的相位消失。
 
 把${i\braket{u}{\nabla u}}$记作$\boldsymbol{\mathcal A}$。换成${\ket{u'}=e^{i\alpha}\ket u}$，求导时多出一项，于是
 
@@ -171,7 +175,7 @@ $\boldsymbol{\mathcal A}$随挑法变，像矢势。矢势沿一圈的积分，�
 
 边界情况：实对称矩阵的$\ket u$可以挑成实的，$\boldsymbol{\mathcal A}$是 0，曲率处处是 0。箭头照样会指反，因为圈里有一点两级相碰，曲率在那里没有意义。
 
-曲率还有一个不用对状态求导的算法。
+照定义算，要对$\ket u$求导。可是电脑在每一点上单独算出本征态，相位是随手给的，没法求导。下面这条式子只要矩阵元：每个状态都成对出现，一次在左，一次在右，随手给的相位就抵消了。
 
 ::anchor{id="thm-curvature-formula"}
 **定理（用矩阵元算曲率）**　设状态空间是有限维的，$\hat H(\vb R)$光滑，$\ket n$这一级在$\vb R$处不和别的级相碰，$\ket m$、$E_m$是这一点的正交规范的本征态和能量。那么${\Omega_z=-2\,\Im\sum_{m\ne n}\frac{\mel{n}{\partial_x\hat H}{m}\mel{m}{\partial_y\hat H}{n}}{(E_n-E_m)^2}}$，$\partial_x$、$\partial_y$是对参数求偏导，另两个分量由$x$、$y$、$z$轮换得到。
@@ -191,14 +195,16 @@ $$
 读法：别的级凑得近的地方，曲率往往大。分母是能量差的平方，分子不变时，差减到一半，那一项就大到 4 倍。
 
 ::anchor{id="thm-patch-phase"}
-**定理（一圈和一片）**　设$\Sigma$是参数空间里一片有界的光滑曲面，边界是一条闭曲线$\ell$，$\ell$的绕向和法向$\uv n$照右手定则。某一级在整个$\Sigma$上，连同边界，不和别的级相碰。那么${e^{i\gamma(\ell)}=\exp\Bigl(i\iint_\Sigma\boldsymbol\Omega\cdot\uv n\,\dd a\Bigr)}$。
+**定理（一圈和一片）**　设状态空间是有限维的，$\hat H$随参数光滑地变。$\Sigma$是参数空间里一片有界的光滑曲面，边界是一条闭曲线$\ell$，$\ell$的绕向和法向$\uv n$照右手定则。某一级在整个$\Sigma$上，连同边界，不和别的级相碰。那么${e^{i\gamma(\ell)}=\exp\Bigl(i\iint_\Sigma\boldsymbol\Omega\cdot\uv n\,\dd a\Bigr)}$。
 
 :::proof
-**证明**：在一小片上，光滑的$\ket u$总挑得出来：取定一个状态，投影到各点的这一级上，再归一化。这样的小片上，[斯托克斯公式](lesson:math.vector-calculus.stokes-theorem)（Stokes' theorem）给出${\oint\boldsymbol{\mathcal A}\cdot\dd\vb R=\iint\boldsymbol\Omega\cdot\uv n\,\dd a}$。
+**证明**：在一小片上，光滑的$\ket u$总挑得出来。不和别的级相碰时，投影到这一级的算符也随参数光滑地变，这一条当已知用。取片里某一点的本征态，投影到各点的这一级上。小片够小，投影过去就都不是 0，再归一化就行。
 
-用一张网把$\Sigma$剪成许多这样的小片。各片的$\ket u$是各挑各的，边上未必一致。
+这样的小片上，[斯托克斯公式](lesson:math.vector-calculus.stokes-theorem)（Stokes' theorem）给出${\oint\boldsymbol{\mathcal A}\cdot\dd\vb R=\iint\boldsymbol\Omega\cdot\uv n\,\dd a}$。
 
-另外单在网线上挑一次：每个结点挑定一个状态，每条线上让相位均匀地接过去。照它算每一小片的边界，和这一片自己的挑法只差$2\pi$的整数倍，前面证过。
+用一张网把$\Sigma$剪成许多这样的小片。各片的$\ket u$是各挑各的，在公共的边上对不上，直接相加抵消不掉。
+
+所以另外单在网线上挑一次，让相邻的两片用同一份：每个结点挑定一个状态，每条线上让相位均匀地接过去。照它算每一小片的边界，和这一片自己的挑法只差$2\pi$的整数倍，前面证过。
 
 把各片加起来。里面的每条线，两边的小片各走一次，方向相反，抵消了。只剩外边界$\ell$。所以总通量和$\gamma(\ell)$只差$2\pi$的整数倍。
 :::
@@ -230,7 +236,7 @@ $$
 
 读法：不看磁场多强，也不看多快，只看磁场的方向在球面上围出多大一块，取一半。这块面积就是磁场的箭头张出的立体角（solid angle）。
 
-$S$有两种读法：圈里那一块，或者圈外那一块反过来绕。两者差$4\pi$，一半差$2\pi$，不碍事。要是没有这个$\frac12$，而是$\frac13$，两种读法就要打架了。
+$S$有两种读法：圈里那一块，或者圈外那一块反过来绕。两者差$4\pi$，一半差$2\pi$，不碍事。
 
 箭头指反，也在里面了。开头那个实对称矩阵是${x\hat\sigma_z+y\hat\sigma_x}$，少了$\hat\sigma_y$一份，$\vb R$困在过原点的一个平面里。绕原点一圈，正好围出半个球面，${S=\pm2\pi}$，${e^{i\gamma}=-1}$。
 
@@ -240,19 +246,13 @@ $S$有两种读法：圈里那一块，或者圈外那一块反过来绕。两�
 
 **阿哈罗诺夫-玻姆也是一例。** 电荷$q$关在一只小盒子里，盒心在$\vb R$，盒里没有磁场。盒子绕着一根细磁通管慢慢搬一圈。由[局部的相位](lesson:physics.quantum-mechanics.aharonov-bohm#thm-local-phase)，盒里的状态是${e^{\frac{iq}\hbar\int_{\vb R}^{\vb r}\vb A\cdot\dd\vb l}\,w(\vb r-\vb R)}$，$w$取实数值。
 
-对$\vb R$求导，指数给出$-\frac{iq}\hbar\vb A(\vb R)$。$w$那一份，平均以后是 0，因为$w$归一化而且是实的。所以${\boldsymbol{\mathcal A}=\frac q\hbar\vb A(\vb R)}$，绕一圈${\gamma=\frac{q\Phi}\hbar}$，和[那条定理](lesson:physics.quantum-mechanics.aharonov-bohm#thm-ab-phase)一样，正负号也对得上。
+对$\vb R$求导，指数给出$-\frac{iq}\hbar\vb A(\vb R)$。$w$是实的，它那一份是${-\int w\nabla w\,\dd^3r}$，也就是把$-\frac12w^2$的梯度积满整个盒子。盒壁上波函数是 0，所以这一份是 0。
 
-**旁白：石墨烯的那个负号。** 石墨烯（graphene）的两带在[狄拉克点](lesson:physics.condensed-matter.tight-binding#def-dirac-point)相碰。把波矢从$\vb K$量起，记作$\vb q$。
+剩下${\boldsymbol{\mathcal A}=\frac q\hbar\vb A(\vb R)}$，绕一圈${\gamma=\frac{q\Phi}\hbar}$，和[那条定理](lesson:physics.quantum-mechanics.aharonov-bohm#thm-ab-phase)一样，正负号也对得上。
 
-$\vb K$附近，矩阵的对角是 0，右上角正比于${q_x+iq_y}$。把一个固定的相位并进基里，它就是${\hbar v(q_x\hat\sigma_x-q_y\hat\sigma_y)}$。
+**旁白：石墨烯的那个负号。** 石墨烯（graphene）的两带在[狄拉克点](lesson:physics.condensed-matter.tight-binding#def-dirac-point)相碰。那一点附近，矩阵里只有两份泡利矩阵，$\vb R$又困在过原点的一个平面里。
 
-所以$\vb R$在一个平面里。$\vb q$绕$\vb K$逆时针走一圈，$\vb R$顺时针走一圈。它仍旧围出半个球面，状态多一个$-1$。[费米面与量子振荡](lesson:physics.condensed-matter.fermi-surfaces)第 4 题欠的负号，就是它。
-
-那里的常数，是$\frac12$减去沿轨道绕向的贝里相位除以$2\pi$，再去掉整数。贝里相位取$\pi$，正好是 0。
-
-以后要给它加上一份$\hat\sigma_z$，正负号这样定。在$\vb K$，$\vb q$和$\vb R$的绕向相反，曲率的正负就和上面的定理反过来。在$-\vb K$，绕向相同，不反。
-
-[昂萨格的量子条件](lesson:physics.condensed-matter.fermi-surfaces#thm-onsager)为什么要晶体有中心对称、自己没有磁性，也清楚了。两样都有时，不和别的带相碰的地方，曲率处处是 0。去掉一样，曲率就可以不是 0，带回的相位随圈变，常数也就不必是$\frac12$。这时还有一份来自电子自己的磁矩，这里不讲。
+电子绕它一圈，围出半个球面，状态多一个$-1$。[费米面与量子振荡](lesson:physics.condensed-matter.fermi-surfaces)第 4 题欠的负号，就是它。
 
 手臂兜一圈、手掌转了向，是它的亲戚，见[李代数与指数映射](lesson:math.representation-theory.lie-algebras)的开头。那里转的是一支箭，叫[平行移动](lesson:math.differential-geometry.covariant-derivative)（parallel transport）。这里转的是复数的相位。
 
@@ -291,6 +291,18 @@ $\vb K$附近，矩阵的对角是 0，右上角正比于${q_x+iq_y}$。把一�
 边界情况：$C$是 0，不等于曲率处处是 0，只是正负抵消。$C$不是 0，就别想在整个$\Sigma$上挑出一个处处单值、光滑的$\ket u$，因为那样的话，总和一步就算得 0。法向反过来取，$C$变号，所以正负号要连着法向说。
 
 [能带中的电子与有效质量](lesson:physics.quantum-mechanics.bloch-electrons)说过，晶体里电子的状态可以选得随$k$光滑地变。在一条线上，这总做得到。在一整张闭曲面上，就不一定了。
+
+### 记两笔正负号的账
+
+主线到这里已经走完。这两笔账后面的节要用，用到时再回来查也行。
+
+**许可面积里的常数。** [昂萨格的量子条件](lesson:physics.condensed-matter.fermi-surfaces#thm-onsager)里的$\frac12$，一般要换成$\frac12$减去:term[贝里相位]{id="physics.condensed-matter.berry-phase"}除以$2\pi$，再去掉整数。磁场朝着自己，贝里相位一律按逆时针绕算，不管电子往哪边绕。石墨烯取$\pi$，常数正好是 0。
+
+那条定理为什么要晶体有中心对称、自己没有磁性，也清楚了。两样都有时，不和别的带相碰的地方，曲率处处是 0（自旋不计，这里不证）。去掉一样，曲率就可以不是 0，带回的相位随圈变，常数也就不必是$\frac12$。这时还有一份来自电子自己的磁矩，这里不讲。
+
+**石墨烯的绕向。** 把波矢从$\vb K$量起，记作$\vb q$。$\vb K$附近，矩阵的对角是 0，右上角正比于${q_x+iq_y}$。把一个固定的相位并进基里，它就是${\hbar v(q_x\hat\sigma_x-q_y\hat\sigma_y)}$。
+
+所以$\vb q$逆时针走一圈，$\vb R$顺时针走一圈。以后再给它加上一份$\hat\sigma_z$，曲率当作$\vb q$的函数来写，正负就和自旋$\frac12$的定理反过来。在$-\vb K$，两边绕向相同，不反。
 
 ## 几何图像
 
@@ -342,7 +354,7 @@ $$
 
 要是慢 10 倍，$N$约 292，误差也小到约十分之一，只差$0.2^\circ$。反过来，磁场弱到一毫秒里只够自旋进动 2 圈，准确的数就是$-136^\circ$，还漏掉一成多。面积公式这时不能用了。
 
-开头说剩下的一份和快慢无关，说准了是：慢到够用以后，再慢，它不变。每一圈进动只要三十几微秒，所以一毫秒对中子已经是很长的时间。
+慢到够用以后，再慢，它不变，开头说的就是这个。每一圈进动只要三十几微秒，所以一毫秒对中子已经是很长的时间。
 
 ### 例 2　把相碰的点搬出去
 
