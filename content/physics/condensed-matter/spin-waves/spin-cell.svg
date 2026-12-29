@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 230" width="660" height="230" font-size="14" fill="currentColor">
+  <!-- 左：格子 x = 30 + 36i，i = 0…7。右：q 轴，380 是 0，每 π/a 占 55 -->
+  <text x="24" y="28">原子</text>
+  <g>
+    <circle cx="30" cy="56" r="6" />
+    <circle cx="66" cy="56" r="6" />
+    <circle cx="102" cy="56" r="6" />
+    <circle cx="138" cy="56" r="6" />
+    <circle cx="174" cy="56" r="6" />
+    <circle cx="210" cy="56" r="6" />
+    <circle cx="246" cy="56" r="6" />
+    <circle cx="282" cy="56" r="6" />
+  </g>
+  <path d="M30 70V76H66V70" fill="none" stroke-width="1.2" style="stroke: currentColor" />
+  <text x="48" y="92" text-anchor="middle" font-style="italic">a</text>
+  <text x="24" y="124">自旋</text>
+  <g>
+    <circle cx="30" cy="156" r="4" />
+    <circle cx="66" cy="156" r="4" />
+    <circle cx="102" cy="156" r="4" />
+    <circle cx="138" cy="156" r="4" />
+    <circle cx="174" cy="156" r="4" />
+    <circle cx="210" cy="156" r="4" />
+    <circle cx="246" cy="156" r="4" />
+    <circle cx="282" cy="156" r="4" />
+  </g>
+  <g fill="none" stroke-width="2.2" style="stroke: var(--accent, #2563eb)">
+    <path d="M30 174V138M25 147L30 138L35 147" />
+    <path d="M102 174V138M97 147L102 138L107 147" />
+    <path d="M174 174V138M169 147L174 138L179 147" />
+    <path d="M246 174V138M241 147L246 138L251 147" />
+  </g>
+  <g fill="none" stroke-width="2.2" style="stroke: currentColor">
+    <path d="M66 138V174M61 165L66 174L71 165" />
+    <path d="M138 138V174M133 165L138 174L143 165" />
+    <path d="M210 138V174M205 165L210 174L215 165" />
+    <path d="M282 138V174M277 165L282 174L287 165" />
+  </g>
+  <path d="M30 182V188H102V182" fill="none" stroke-width="1.2" style="stroke: currentColor" />
+  <text x="66" y="205" text-anchor="middle">2<tspan font-style="italic">a</tspan></text>
+  <text x="380" y="28">原来的亮处</text>
+  <g fill="none" style="stroke: currentColor">
+    <path d="M368 84H624M617 79L624 84L617 89" stroke-width="1.4" />
+    <path d="M380 84V44M490 84V44M600 84V44" stroke-width="3" />
+    <path d="M368 176H624M617 171L624 176L617 181" stroke-width="1.4" />
+    <path d="M380 176V136M490 176V136M600 176V136" stroke-width="3" />
+  </g>
+  <path d="M435 176V136M545 176V136" fill="none" stroke-width="3" style="stroke: var(--accent, #2563eb)" />
+  <text x="380" y="124">冷下来以后</text>
+  <g text-anchor="middle" font-size="13">
+    <text x="380" y="101">0</text>
+    <text x="490" y="101">2π/<tspan font-style="italic">a</tspan></text>
+    <text x="600" y="101">4π/<tspan font-style="italic">a</tspan></text>
+    <text x="380" y="193">0</text>
+    <text x="435" y="193">π/<tspan font-style="italic">a</tspan></text>
+    <text x="490" y="193">2π/<tspan font-style="italic">a</tspan></text>
+    <text x="545" y="193">3π/<tspan font-style="italic">a</tspan></text>
+    <text x="600" y="193">4π/<tspan font-style="italic">a</tspan></text>
+    <text x="640" y="88" font-style="italic">q</text>
+    <text x="640" y="180" font-style="italic">q</text>
+  </g>
+</svg>
