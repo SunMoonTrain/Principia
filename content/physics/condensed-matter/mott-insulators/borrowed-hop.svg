@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 230" width="660" height="230" font-size="14" fill="currentColor">
+  <!-- 每对两格，格子 46×46，间隔 4。三对的左上角 x = 120、310、500。上行 y = 20，下行 y = 140 -->
+  <g fill="none" stroke-width="1.6" style="stroke: currentColor">
+    <rect x="120" y="20" width="46" height="46" rx="4" />
+    <rect x="170" y="20" width="46" height="46" rx="4" />
+    <rect x="310" y="20" width="46" height="46" rx="4" />
+    <rect x="360" y="20" width="46" height="46" rx="4" />
+    <rect x="500" y="20" width="46" height="46" rx="4" />
+    <rect x="550" y="20" width="46" height="46" rx="4" />
+    <rect x="120" y="140" width="46" height="46" rx="4" />
+    <rect x="170" y="140" width="46" height="46" rx="4" />
+  </g>
+  <g fill="none" stroke-width="1.6" stroke-dasharray="5 4" style="stroke: currentColor">
+    <rect x="310" y="140" width="46" height="46" rx="4" />
+    <rect x="360" y="140" width="46" height="46" rx="4" />
+  </g>
+  <!-- 朝上的箭头 -->
+  <g fill="none" stroke-width="2.4" style="stroke: var(--accent, #2563eb)">
+    <path d="M143 58V28M137 35L143 28L149 35" />
+    <path d="M374 58V28M368 35L374 28L380 35" />
+    <path d="M573 58V28M567 35L573 28L579 35" />
+    <path d="M143 178V148M137 155L143 148L149 155" />
+    <path d="M193 178V148M187 155L193 148L199 155" />
+    <path d="M374 178V148M368 155L374 148L380 155" stroke-dasharray="4 3" />
+    <path d="M392 178V148M386 155L392 148L398 155" stroke-dasharray="4 3" />
+  </g>
+  <!-- 朝下的箭头 -->
+  <g fill="none" stroke-width="2.4" style="stroke: currentColor">
+    <path d="M193 28V58M187 51L193 58L199 51" />
+    <path d="M392 28V58M386 51L392 58L398 51" />
+    <path d="M523 28V58M517 51L523 58L529 51" />
+  </g>
+  <!-- 过程的箭头 -->
+  <g fill="none" stroke-width="1.6" style="stroke: currentColor">
+    <path d="M232 43H294M287 37L294 43L287 49" />
+    <path d="M422 43H484M477 37L484 43L477 49" />
+    <path d="M232 163H294M287 157L294 163L287 169" />
+  </g>
+  <path d="M253 153L273 173M273 153L253 173" fill="none" stroke-width="2.6" style="stroke: var(--accent, #2563eb)" />
+  <text x="24" y="48">自旋相反</text>
+  <text x="24" y="168">自旋相同</text>
+  <g text-anchor="middle">
+    <text x="168" y="92">能量 0</text>
+    <text x="358" y="92">能量 <tspan font-style="italic">U</tspan></text>
+    <text x="548" y="92">能量 0</text>
+    <text x="168" y="212">能量 0</text>
+  </g>
+  <text x="422" y="168">放不下</text>
+</svg>
