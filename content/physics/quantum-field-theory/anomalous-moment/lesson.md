@@ -32,7 +32,7 @@ $\alpha$是电荷的平方，说的是电子和光碰得多勤。身边一束光
 
 为什么单独拿出来：那个 2 [已经有了来历](lesson:physics.quantum-field-theory.dirac-equation#thm-dirac-moment)。剩下的$a$，才说得出电子周围还发生着什么。
 
-边界情况：质子的$a$是 1.79，比 1 还大。它是一团:term[夸克]{id="physics.quantum-field-theory.quark"}（quark），不能当作一个点，这一节的算法管不到它。「反常」两个字也和反常色散（anomalous dispersion）、:term[反常塞曼效应]{id="physics.quantum-mechanics.zeeman-effect"}（anomalous Zeeman effect）无关。
+边界情况：质子的$a$是 1.79，比 1 还大。它是一团:term[夸克]{id="physics.quantum-field-theory.quark"}（quark），不能当作一个点，这一节的算法管不到它。它的名字，和量子化带来的:term[反常]{id="physics.quantum-field-theory.anomaly"}（anomaly）、反常色散（anomalous dispersion）、:term[反常塞曼效应]{id="physics.quantum-mechanics.zeeman-effect"}（anomalous Zeeman effect）都无关。
 
 1947 年底，哥伦比亚大学的库施（Polykarp Kusch）和弗利（Henry Foley）比较镓原子两个能级的磁性，看见了电子自己的零头。第二年他们又拿钠和铟来比，几组合起来是${a=0.00119\pm0.00005}$。
 
