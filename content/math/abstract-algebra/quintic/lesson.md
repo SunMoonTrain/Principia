@@ -5,10 +5,10 @@ title: |
 goal: |
   会证明一些五次多项式的伽罗瓦群是$S_5$，由此说明五次和更高次的方程没有求根公式，并举出仍然解得出的五次方程。
 prerequisites: [math.abstract-algebra.radical-extensions]
-minutes: 84
+minutes: 90
 summary: |
   有的五次方程，根连一个也不能用根式写出，所以没有求根公式。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -16,7 +16,7 @@ status: written
 方程${x^5-4x+2=0}$有三个实根。中间的一个是
 
 $$
-0.5084994847\dots
+0.5084994846\dots
 $$
 
 想要多少位小数，都算得出来。
@@ -31,17 +31,7 @@ $$
 
 ### 一个反例就够
 
-二次方程的公式，中学就背过。三次的见[卡尔达诺公式](lesson:math.abstract-algebra.radical-extensions#thm-cardano)。
-
-四次的也有。没有三次项时，四个根的和是 0。[根式扩张](lesson:math.abstract-algebra.radical-extensions)那一节把四个根两两配对，得到一个三次方程，三个根是$t_1$、$t_2$、$t_3$。
-
-取定一个根$\alpha$，它和另外三个根各加一次，得到三个和。三个和正好是$t_1$、$t_2$、$t_3$开平方，取合适的正负号。三个和加起来是$2\alpha$，所以
-
-$$
-\alpha=\tfrac12\bigl(\sqrt{t_1}+\sqrt{t_2}+\sqrt{t_3}\bigr).
-$$
-
-再把$t_1,t_2,t_3$用三次的公式写开，就是一个长长的式子。
+二次方程的公式，中学就背过。三次的见[卡尔达诺公式](lesson:math.abstract-algebra.radical-extensions#thm-cardano)。四次的也有，照[根式扩张](lesson:math.abstract-algebra.radical-extensions)那一节的办法，先解一个三次方程，再开几次平方。
 
 这几个公式有一个共同的毛病：开方有好几个值。平方根有两个，立方根有三个。取得不对，得到的可以不是根。所以先要说清，公式到底答应了什么。
 
@@ -58,7 +48,7 @@ $$
 
 公式要管住每一个$n$次方程。所以要推翻它，**一个**方程就够：只要它有一个根，怎样开方都写不出来。
 
-「写不出来」也要说准。式子一步一步算，四则运算走不出手里的:term[域]{id="math.abstract-algebra.field"}，开一次方添进一个数。算到头，走过的正是一串:term[根式扩张]{id="math.abstract-algebra.radical-extension"}（radical extension）。
+「写不出来」也要说准。式子一步一步算，四则运算走不出手里的:term[域]{id="math.abstract-algebra.field"}，开一次方添进一个数。算到头，走过的一串域合起来，正是一个:term[根式扩张]{id="math.abstract-algebra.radical-extension"}（radical extension）。
 
 ::anchor{id="def-radical-expression"}
 设域$F$的特征是$0$，$\alpha$在$F$的某个扩张里。若有$F$的一个根式扩张含有$\alpha$，就说$\alpha$在$F$上能用根式写出（expressible by radicals）。
@@ -111,9 +101,7 @@ $$
 
 所以 3 也有一个能单独对调的伴。别的根也一样，谁都不落单。
 
-把能单独对调的两个根连一条线。要是 1 和 2 连着，2 和 3 也连着，1 和 3 就一定连着，因为${(2\ 3)(1\ 2)(2\ 3)=(1\ 3)}$。于是根分成几堆，一堆里两两都有线，堆与堆之间没有线。
-
-$G$把堆搬成堆，又能把一个根送到任何地方。所以每堆一样大。
+把能单独对调的两个根连一条线。线不会乱连：根总是分成几堆，一堆里两两都有线，堆与堆之间没有线，每堆还一样大。为什么一定是这样，留到定理的证明里说。先看它有多厉害。
 
 五个根，分成一样大的几堆，每堆至少两个。怎么分？
 
@@ -164,7 +152,13 @@ $$
 
 :term[传递]{id="math.abstract-algebra.transitive-subgroup"}好办，:term[不可约]{id="math.abstract-algebra.irreducible-polynomial"}就有。单独对调两个根的:term[自同构]{id="math.abstract-algebra.field-automorphism"}（automorphism）到哪里去找？
 
-现成就有一个：取共轭复数（complex conjugate）。它不动实数，把不是实数的根两两对调。假如不是实数的根恰好有两个，它就是一次:term[对换]{id="math.abstract-algebra.transposition"}。
+先看${y=x^5-4x+2}$的曲线，在下图的左边。它穿过横轴只有三次，根却该有五个。另外两个去哪里了？它们之间又有什么关系？
+
+![左右两幅。左边是曲线 y 等于 x 的五次方减 4x 加 2，和横轴有三个交点，交点处画着圆点，下面写着曲线穿过横轴三次。右边是复平面，实轴上有三个圆点，位置和左边一样。实轴上方、下方各有一个圆点，都在虚轴左边一点，离实轴一样远。这两点之间画着一条向左弯的双箭头，下面写着复平面上五个根都在](five-roots.svg)
+
+它们不在实轴上。右边把五个根画进复平面，另外两个一上一下，隔着实轴相对，互为共轭复数（complex conjugate）。
+
+所以现成就有一次对调：取共轭复数。它不动实数，把不是实数的根两两对调。假如不是实数的根恰好有两个，它就是一次:term[对换]{id="math.abstract-algebra.transposition"}。
 
 ::anchor{id="thm-two-nonreal-roots"}
 **定理**　设$p$是素数，${f\in\Q[x]}$是$p$次的，在$\Q$上不可约。若$f$在$\C$里有$p$个根，恰有两个不是实数，则$f$在$\Q$上的:term[伽罗瓦群]{id="math.abstract-algebra.galois-group"}是$S_p$。
@@ -218,7 +212,7 @@ $$
 假如有一个根写得出。$f$不可约，[写得出一个就写得出全部](lesson:math.abstract-algebra.quintic#thm-one-root-all-roots)，$f$就根式可解，矛盾。
 :::
 
-读法：0.5084994847…… 就是写不出的那种数。不是没有人想到，是不存在这样的式子。
+读法：0.5084994846…… 就是写不出的那种数。不是没有人想到，是不存在这样的式子。
 
 小数和这件事不相干。每一位小数都能算，靠的是零点定理：在两端异号的区间里一直对半分。根式写不写得出，它一句也没有说。
 
@@ -230,9 +224,17 @@ $$
 
 $\delta^2$谁也挪不动，是有理数。所以开一次平方就得到$\delta$。添上它，不动$\delta$的换法只剩:term[偶置换]{id="math.abstract-algebra.even-permutation"}（even permutation）。120 种减到 60 种，$S_5$变成了$A_5$。
 
-三次方程的第一步也是这样，6 种减到 3 种。备好三次单位根，再开一次立方，3 种减到 1 种，就解完了。
+三次方程的第一步常常也是这样，6 种减到 3 种。备好三次单位根（root of unity），再开一次立方，3 种减到 1 种，就解完了。
 
-五次方程的第二步呢？补齐的塔里，每添一个数，:term[群]{id="math.abstract-algebra.group"}要么不变，要么缩成一个:term[正规子群]{id="math.abstract-algebra.normal-subgroup"}（normal subgroup），掉下的一层能交换。
+五次方程的第二步呢？先说清楚，减少的是哪一个:term[群]{id="math.abstract-algebra.group"}。每走一步，手里的:term[域]{id="math.abstract-algebra.field"}大一些。
+
+不动手里每个数的换法才算数，看它们怎样换这五个根。这就是$f$在手里那个域上的:term[伽罗瓦群]{id="math.abstract-algebra.galois-group"}。
+
+照[补齐的定理](lesson:math.abstract-algebra.radical-extensions#thm-radical-galois-closure)，不妨先添够单位根，再一次次开方，塔顶也补成:term[伽罗瓦扩张]{id="math.abstract-algebra.galois-extension"}。这时每一步自己都是伽罗瓦扩张，它的群能交换。
+
+看塔顶那个域的换法。[因为这一步是伽罗瓦扩张](lesson:math.abstract-algebra.galois-correspondence#thm-normal-intermediate)，不动新域的换法在不动旧域的换法里正规。掉下的一层就是这一步的群。只看它们怎样动这五个根，正规的还是正规，能交换的还是能交换。
+
+所以每走一步，$f$的群要么不变，要么缩成一个:term[正规子群]{id="math.abstract-algebra.normal-subgroup"}（normal subgroup），掉下的一层能交换。这和[根式可解推出群可解](lesson:math.abstract-algebra.radical-extensions#thm-solvable-necessary)的证明是同一条路。
 
 所以要在$A_5$里找一个小一些的正规子群，使:term[商群]{id="math.abstract-algebra.quotient-group"}（quotient group）能交换。[没有这样的子群](lesson:math.abstract-algebra.solvable-groups#thm-an-perfect)：商群要能交换，正规子群就得包含:term[换位子群]{id="math.abstract-algebra.commutator-subgroup"}（commutator subgroup）。$A_5$的换位子群却是整个$A_5$，小一些的都不合格。
 
@@ -281,15 +283,19 @@ $$
 
 ### 从拉格朗日到伽罗瓦
 
-拉格朗日（Joseph-Louis Lagrange）1770 年起，逐个查三次、四次的解法。他看出它们都靠根的:term[置换]{id="math.abstract-algebra.permutation"}（permutation），同样的办法到五次就不灵。
+1799 年就有人发表了证明，说五次方程没有公式。可是拿一个具体的方程去问，例如${x^5-4x+2=0}$，那份证明答不上来。还缺什么？
 
-鲁菲尼（Paolo Ruffini）1799 年发表了一个很长的证明，说五次的公式不存在。同时代的人大多没有被说服，里面确有一处没有证，见第 7 题。
+线索早就有了。拉格朗日（Joseph-Louis Lagrange）1770 年起，逐个查三次、四次的解法。他看出它们都靠根的:term[置换]{id="math.abstract-algebra.permutation"}（permutation），同样的办法到五次就不灵。
 
-1824 年，阿贝尔（Niels Henrik Abel）自己出钱印了一份证明。为了省纸，压到只有六页。两年以后他又发表了详细的写法。
+1799 年的证明是鲁菲尼（Paolo Ruffini）的，很长，同时代的人大多没有被说服。里面确有漏洞，要紧的一处见第 7 题。
 
-阿贝尔证的是没有统一的公式。哪一个方程写得出、哪一个写不出，由伽罗瓦（Évariste Galois）给出判据。他的论文 1831 年被巴黎科学院退回，第二年他去世，1846 年才由刘维尔（Joseph Liouville）登出来。
+1824 年，阿贝尔（Niels Henrik Abel）自己出钱印了一份证明。为了省印费，压到只有六页。两年以后他又发表了详细的写法。
 
-能够指着${x^5-4x+2}$说「就是它，写不出」，靠的是伽罗瓦的办法。
+他们两个人证的，都是没有统一的公式。单独一个方程写不写得出，这样的证明不管。会不会每个方程各有各的写法？
+
+补上这一块的是伽罗瓦（Évariste Galois）。他不问所有方程，只看眼前这一个方程的群。他的论文 1831 年被巴黎科学院退回，第二年他去世，1846 年才由刘维尔（Joseph Liouville）登出来。
+
+这一节能够指着${x^5-4x+2}$说「就是它，写不出」，靠的是伽罗瓦的办法。
 
 ## 几何图像
 
@@ -312,17 +318,21 @@ sliders:
       常数项$c$
 :::
 
-拖动常数项$c$，曲线只是整条上下平移。$c$取 0 到 3，它都穿过横轴三次，样子几乎一样。
+拖动常数项$c$，曲线只是整条上下平移。$c$取 0 到 3，它都穿过横轴三次。
+
+${c=3}$时右边两个交点快要碰头，图上像只碰了一下。算一算就知道没有碰上：$x$取 0.95 时，函数值约是$-0.026$，还在横轴下面。
 
 可是${c=0}$时，方程拆成${x(x^2-2)(x^2+2)=0}$，根都写得出。${c=3}$时 1 是根，剩下一个四次方程，也都写得出。夹在中间的 1 和 2 却写不出。
 
-${c=2}$就是讲解里的那个。${c=1}$时，模 2 以后它是${(x+1)(x^4+x^3+x^2+x+1)}$。后一个因式在$\Z_2$里没有根，也不是${x^2+x+1}$的平方，所以拆不开。
+${c=2}$就是讲解里的那个。${c=1}$时，模 2 以后它是${(x+1)(x^4+x^3+x^2+x+1)}$。
+
+后一个因式在$\Z_2$里没有根。$\Z_2$上没有根的二次式只有${x^2+x+1}$，它的平方是${x^4+x^2+1}$，不是后一个因式。所以后一个因式拆不开。
 
 原来的多项式要是拆得开，就只能拆出一次因式。可是$\pm1$都不是它的根，它没有有理根。所以它:term[不可约]{id="math.abstract-algebra.irreducible-polynomial"}，后两步和讲解一样。
 
 $c$到 4，右边两个交点碰头以后消失了，只剩一个实根。这时不是实数的根有四个，取共轭复数一次换两对，讲解的办法用不上。用不上不等于写得出，要另外去查。
 
-曲线看得出有几个实根，看不出拆不拆得开。两样都查了，才能照讲解的办法定下:term[伽罗瓦群]{id="math.abstract-algebra.galois-group"}。
+曲线大致看得出有几个实根，拿不准就算几个值。它看不出拆不拆得开。两样都查了，才能照讲解的办法定下:term[伽罗瓦群]{id="math.abstract-algebra.galois-group"}。
 
 ## 例题
 
@@ -354,7 +364,7 @@ $$
 
 小数照样算得出。0 和 1 之间的根是${x\approx0.60833}$，于是${r\approx0.644}$，年收益率约 64.4%。
 
-另一个正根约是 1.5778，对应${r\approx-0.366}$。两个都让收支相抵。最后要倒贴一笔钱的项目，就会这样冒出不止一个收益率。微软的说明里也写着，这时只给出先找到的那个。
+另一个正根约是 1.5778，对应${r\approx-0.366}$。两个都让收支相抵。最后要倒贴一笔钱的项目，有时就会这样冒出不止一个收益率。微软的说明里也写着，这时只给出先找到的那个。
 
 **这意味着什么**：软件去猜，不是偷懒。五年期的收益率，一般没有公式可套，只能逼近。逼近不难，几步就准到用不完的位数。
 
@@ -397,7 +407,7 @@ $$
 u\eta^k+\frac{\eta^{-k}}u,\qquad k=0,1,2,3,4.
 $$
 
-它们各不相同，因为${u>1}$，五个点落在一个椭圆上，转角各差$72^\circ$。
+它们各不相同。第$k$个根的实部是${\bigl(u+\frac1u\bigr)\cos(72^\circ k)}$，虚部是${\bigl(u-\frac1u\bigr)\sin(72^\circ k)}$。${u>1}$，两个系数都不是 0，所以不同的$k$给出不同的点。
 
 **这意味着什么**：都是五次，都拆不开，它和${x^5-4x+2}$的结局却相反。这个方程只要开一次平方、一次五次方，再加上五次单位根。它的:term[伽罗瓦群]{id="math.abstract-algebra.galois-group"}因此:term[可解]{id="math.abstract-algebra.solvable-group"}，不会是有 120 个元素的$S_5$。
 

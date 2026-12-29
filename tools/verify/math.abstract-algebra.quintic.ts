@@ -8,9 +8,14 @@
 //    其余三个：找出次数不超过 4 的整系数因式，或者平移以后只剩两项。
 // p2 （1）同样分解模 p：有 7 次因式，说明传递；有「一个 2 次，其余都是奇数次」，取奇数次幂得到对换，所以是 S₇。
 //    （2）把 S₇ 的 5040 个置换全列出来，对每一组已知的根数「一个也不动它们的」换法，只剩 1 个才算够。
+//    （3）不动五个实根的换法若有 g 种，剩下的根在它们生成的域上的扩张是 g 次的；g = 2，开一次平方恰好够。
+//        另一条路：由五个实根的数值算出二次因式，一次求根公式得到的两个数代回原多项式。
 // p3 左边的系数用 2 sin 的倍角递推造出来（整数），和题面给的几项对；
 //    再按角度密集取点数变号。方程是 45 次的，数出的实根恰好 45 个，说明没有漏；再数其中正的。
+//    （2）把每一种「先后次序」都试一遍：从 2 sin 12° 起，每步真的去解三次或五次方程（取离零最近的根），
+//        只有两个三次、一个五次走得到 2 sin(12°/45)，它确实是 45 次方程的根。
 // p4 y 用二分法解，再把 1 到 100 的整数 a、b 全试一遍，看哪一对写出的数等于 y。
+//    （2）实根取点数变号；有理根用整系数方程的有理根定理把候选全试一遍，再和数值实根对。
 //
 // 另外核讲解、例题（checkLesson）和各题解答、难题、思考题（checkOtherNumbers）里的数，不对时直接抛错。
 
@@ -169,7 +174,7 @@ function shiftedPure(f: Poly): boolean {
 
 function formulaFails(): number[] {
   const options: Poly[] = [
-    [1, 1, 1, 1, 1, 1],
+    [1, 0, 0, 0, -5, 3],
     [1, 0, 0, 0, -8, 2],
     [1, 0, 0, 0, 1, 1],
     [1, 5, 10, 10, 5, 3],
@@ -194,7 +199,7 @@ function permutations(n: number): number[][] {
   if (n === 0) return [[]];
   return permutations(n - 1).flatMap((p) => range(n).map((i) => [...p.slice(0, i), n - 1, ...p.slice(i)]));
 }
-function septic(): [number, number] {
+function septic(): [number, number, number] {
   const f: Poly = [1, 0, 2, 0, -376, 0, 1408, -2];
   check(realRoots((x) => evalPoly(f, x), -30, 30).length === 5, 'p2：恰有五个实根');
   const types = cycleTypes(f, 2000);
@@ -211,7 +216,19 @@ function septic(): [number, number] {
   check(need !== undefined, 'p2：总有够用的个数');
   // 五个实根够不够：任何五个都不够
   check(!subsets.filter((s) => s.length === 5).some(enough), 'p2：知道五个，哪五个都不够');
-  return [group.length, need as number];
+  // （3）编号 0 到 4 是实根：不动它们的换法有几种
+  const fixing = group.filter((s) => range(5).every((i) => s[i] === i)).length;
+  const squareRoots = Math.log2(fixing);
+  check(Number.isInteger(squareRoots), 'p2（3）：扩张的次数是 2 的幂');
+  const known = realRoots((x) => evalPoly(f, x), -30, 30);
+  const s = known.reduce((a, b) => a + b, 0);
+  const q = known.reduce((a, b) => a * b, 1);
+  // 剩下两根的和是 −s，积是 2 ÷ q：z² + sz + 2/q，虚根，代回原多项式得 0
+  const disc = s * s - 8 / q;
+  check(disc < 0, 'p2（3）：剩下两根不是实数');
+  const z: C = [-s / 2, Math.sqrt(-disc) / 2];
+  check(Math.hypot(...f.reduce<C>((a, c) => add(mul(a, z), [c, 0]), [0, 0])) < 1e-4, 'p2（3）：代回');
+  return [group.length, need as number, squareRoots];
 }
 
 // ---------------------------------------------------------------------------
@@ -231,7 +248,7 @@ function sinePolynomial(k: number): bigint[] {
   }
   return cur;
 }
-function vanRoomen(): number {
+function vanRoomen(): [number, number, number] {
   const c = sinePolynomial(45);
   const given: [number, bigint][] = [
     [1, 45n],
@@ -251,14 +268,28 @@ function vanRoomen(): number {
   const f = (t: number): number => 2 * Math.sin(45 * t) - A;
   const roots = realRoots(f, -Math.PI / 2, Math.PI / 2, 200_000).map((t) => 2 * Math.sin(t));
   check(roots.length === 45, 'p3：实根一共 45 个');
-  return roots.filter((x) => x > 0).length;
+  // （2）每步解 3x − x³ = c 或 5x − 5x³ + x⁵ = c，取离 0 最近的根（左边在 0 附近递增）
+  const goal = 2 * Math.sin(Math.PI / 15 / 45);
+  const step = { 3: (x: number) => 3 * x - x ** 3, 5: (x: number) => 5 * x - 5 * x ** 3 + x ** 5 };
+  const ways = new Set<string>();
+  const walk = (c: number, cubic: number, quintic: number): void => {
+    if (Math.abs(c - goal) < 1e-12) ways.add(`${cubic},${quintic}`);
+    if (cubic + quintic === 5) return;
+    walk(bisect((x) => step[3](x) - c, 0, 0.5), cubic + 1, quintic);
+    walk(bisect((x) => step[5](x) - c, 0, 0.5), cubic, quintic + 1);
+  };
+  walk(A, 0, 0);
+  check(ways.size === 1, 'p3（2）：只有一种个数走得到');
+  check(roots.some((x) => Math.abs(x - goal) < 1e-9), 'p3（2）：走到的确实是一个根');
+  const [cubic, quintic] = ([...ways][0] ?? '').split(',').map(Number) as [number, number];
+  return [roots.filter((x) => x > 0).length, cubic, quintic];
 }
 
 // ---------------------------------------------------------------------------
 // p4
 // ---------------------------------------------------------------------------
 
-function deMoivre(): [number, number] {
+function deMoivre(): [number, number, number, number] {
   const y = bisect((t) => 5 * t + 20 * t ** 3 + 16 * t ** 5 - 4, 0, 1);
   const root5 = (t: number): number => Math.sign(t) * Math.abs(t) ** 0.2;
   const hits: [number, number][] = [];
@@ -268,7 +299,16 @@ function deMoivre(): [number, number] {
       if (Math.abs(v - y) < 1e-10) hits.push([a, b]);
     }
   check(hits.length === 1, 'p4：只有一对');
-  return hits[0] as [number, number];
+  // （2）1024 y⁵ − 1280 y³ + 320 y − 61 = 0
+  const g: Poly = [1024, 0, -1280, 0, 320, -61];
+  const real = realRoots((t) => evalPoly(g, t), -5, 5);
+  const rational = [1, 61].flatMap((n) => range(11).flatMap((k) => [n / 2 ** k, -n / 2 ** k])).filter((r) => evalPoly(g, r) === 0);
+  check(rational.length === 1 && real.some((t) => Math.abs(t - at(rational, 0)) < 1e-9), 'p4（2）：恰有一个有理根');
+  // 另一条路：y = cos θ，cos 5θ = 61/64，五个 θ 给出同样的五个数
+  const cosines = range(5).map((k) => Math.cos((Math.acos(61 / 64) + 2 * Math.PI * k) / 5)).sort((x, y) => x - y);
+  check(cosines.every((c, i) => Math.abs(c - at(real, i)) < 1e-9), 'p4（2）：五个余弦');
+  const [a, b] = hits[0] as [number, number];
+  return [a, b, real.length, at(rational, 0)];
 }
 
 // ---------------------------------------------------------------------------
@@ -338,6 +378,14 @@ function checkOtherNumbers(): void {
   check(682 ** 2 + 1 === 5 * 305 ** 2 && 5 * 2 + 20 * 8 + 16 * 32 === 682, 'p4：682');
   const s5 = Math.sqrt(5);
   check(near((2 + s5) ** 5, 682 + 305 * s5, 1e-9), 'p4：(2 + √5)⁵');
+  check(near(1364 ** 0.2, 4.236, 5e-4) && near(1364 ** -0.2, 0.236, 5e-4), 'p4：682 的对数算法');
+  const fifth = power([0.25, Math.sqrt(15) / 4], 5);
+  check(near(fifth[0], 61 / 64, 1e-12) && near(fifth[1], Math.sqrt(375) / 64, 1e-12), 'p4：(1 + √−15)/4 的五次方');
+  const deg = Math.PI / 180;
+  check(near(Math.asin(61 / 64) / deg, 72 + 23 / 60, 1 / 60) && near(Math.sin((14 + 28 / 60) * deg), 0.24981, 1e-5), 'p4：正弦表');
+  // p1 选项 A：没有有理根，恰有三个实根，却拆得开
+  const trap: Poly = [1, 0, 0, 0, -5, 3];
+  check([1, -1, 3, -3].every((x) => evalPoly(trap, x) !== 0) && countReal(trap) === 3 && smallFactor(trap), 'p1：选项 A');
   // p5（1）和（2）的造法：p = 5、7、11、13，m 取使 2m 超过平方和的最小偶数
   for (const p of [5, 7, 11, 13]) {
     const evens = range(p - 2).map((i) => 2 * i - (p - 3));
@@ -350,11 +398,21 @@ function checkOtherNumbers(): void {
     check(realRoots((x) => g(x) - 2, -30, 30).length === p - 2, 'p5：恰有 p − 2 个实根');
     if (p === 7) check(m === 22 && range(5).every((x) => g(x) - 2 === evalPoly([1, 0, 2, 0, -376, 0, 1408, -2], x)), 'p5（1）');
   }
-  // p6（4）（5）
-  const cosines: Poly = [1, 1, -4, -3, 3, 1];
-  check(countReal(cosines) === 5 && !isS5(cosines) && cycleTypes(cosines).has('5'), 'p6：余弦的五次方程');
+  // p5（3）f(xᵏ) 合艾森斯坦判别法，次数取遍 5 以上有不小于 5 的素因数的数；剩下的只含 2 和 3
+  const missing = range(30).filter((n) => n >= 5 && !primes(n).some((p) => p >= 5 && n % p === 0));
+  check(missing.join() === '6,8,9,12,16,18,24,27', 'p5（3）：造不出的次数');
+  // p6（2）（3）
+  const five: Poly = [1, 0, -10, 0, 20, -10];
+  check(countReal(five) === 5 && cycleTypes(five).has('5') && !isS5(five), 'p6：五个实根的那个');
+  const at5 = [-3, -2.2, -2, 0, 1, 2, 3].map((x) => evalPoly(five, x));
+  check(at5.every((v, i) => near(v, at([-43, 0.94, -2, -10, 1, -18, 23], i), 0.005)), 'p6：七个值');
+  for (const k of range(5)) {
+    // w = 5 + √−7，|w| = √32，u 取五次根，x = u + 2/u = 2 Re u
+    const x = 2 * Math.SQRT2 * Math.cos((Math.atan2(Math.sqrt(7), 5) + 2 * Math.PI * k) / 5);
+    check(near(evalPoly(five, x), 0, 1e-9), 'p6：x = u + 2/u');
+  }
   check(countReal([1, 0, 0, 0, 0, -7]) === 1 && !isS5([1, 0, 0, 0, 0, -7]), 'p6：x⁵ − 7');
-  check(countReal([1, 0, 0, 0, -1, -1]) === 1 && isS5([1, 0, 0, 0, -1, -1]), 'p6：x⁵ − x − 1');
+  check(cycleTypes([1, 0, 0, 0, 0, -7]).has('5'), 'p6：x⁵ − 7 不可约');
   // p7（1）（2）：u³ = −3 + √−18，v = 3 ÷ u
   const r = Math.hypot(3, Math.sqrt(18)) ** (1 / 3);
   const t = Math.atan2(Math.sqrt(18), -3) / 3;
@@ -369,7 +427,26 @@ function checkOtherNumbers(): void {
   const back2 = add(a, add(mul(w, b), mul(w2, c)));
   check(near(back2[0], 3 * v[0], 1e-12) && near(back2[1], 3 * v[1], 1e-12), 'p7：3v');
   check(near(power(u, 3)[0], -3, 1e-12) && near(power(u, 3)[1] ** 2, 18, 1e-9), 'p7：u³');
-  // p8（4）
+  const cube = (x: C): C => power(x, 3);
+  const root18 = add(cube(back), mul([-1, 0], cube(back2)));
+  check(near(root18[0], 0, 1e-9) && near((root18[1] / 54) ** 2, 18, 1e-9), 'p7（2）：√−18');
+  check(near(2 * Math.cos(Math.PI / 6), Math.sqrt(3), 1e-12), 'p7（3）：√3');
+  // p8（2）反复把 x 换成 (x⁵ + 2)/4：用 60 位定点整数走 20 步，看误差每步缩成几分之一
+  const unit = 10n ** 60n;
+  const r60 = BigInt(middleRootDigits(60));
+  let xs = unit / 2n;
+  const ratios: number[] = [];
+  for (let i = 0; i < 20; i++) {
+    const next = (xs ** 5n / unit ** 4n + 2n * unit) / 4n;
+    if (i === 0) check(near(Number(next) / 1e60, 0.50781, 5e-6), 'p8：第一步');
+    if (i === 1) check(near(Number(next) / 1e60, 0.50844, 5e-6), 'p8：第二步');
+    ratios.push(Number(r60 - next) / Number(r60 - xs));
+    xs = next;
+  }
+  const ratio = at(ratios, 19);
+  check(ratios.every((v) => v > 0) && near(1 / ratio, 12, 0.05), 'p8：每步缩成十二分之一，总在根的下方');
+  check(near(-10_000 / Math.log10(ratio), 9300, 50), 'p8：约九千三百步');
+  // p8（3）
   const z = bisect((x) => x ** 5 - x + Math.SQRT2 / 4, 0, 0.6);
   check(near(z, 0.359563, 5e-7) && near(z * Math.SQRT2, 0.508499, 5e-7), 'p8：新键');
 }
@@ -378,9 +455,9 @@ export const verification: Verification = {
   lesson: 'math.abstract-algebra.quintic',
   notes: {
     p1: '把五个多项式模 400 以内的素数分解，从因式的次数看群里有没有 5 阶元、6 阶元；其余的直接找出整系数因式或平移成两项。',
-    p2: '模素数分解看出群是 S₇；再列出 5040 个置换，数固定住已知根的有几个。',
-    p3: '45 次多项式由倍角递推造出，按角度取点数变号，全部 45 个实根里数正的。',
-    p4: '二分法求 y，1 到 100 的整数 a、b 全试一遍。',
+    p2: '模素数分解看出群是 S₇；再列出 5040 个置换，数固定住已知根的有几个；第三个数由不动五个实根的换法有几种得出，并用数值代回核。',
+    p3: '45 次多项式由倍角递推造出，按角度取点数变号，全部 45 个实根里数正的；再从右边的数起，一步步真的解三次、五次方程，看几个走得到。',
+    p4: '二分法求 y，1 到 100 的整数 a、b 全试一遍；变号的方程取点数实根，有理根的候选全试。',
   },
   compute() {
     checkLesson();
@@ -388,7 +465,7 @@ export const verification: Verification = {
     return {
       p1: { type: 'choice', value: formulaFails() },
       p2: { type: 'tuple', value: septic() },
-      p3: { type: 'number', value: vanRoomen() },
+      p3: { type: 'tuple', value: vanRoomen() },
       p4: { type: 'tuple', value: deMoivre() },
     };
   },
