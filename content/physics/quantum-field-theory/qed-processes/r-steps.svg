@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 340" width="660" height="340" font-size="14" fill="currentColor">
+  <!-- 横轴对数：x = 80 + 540·ln(E/2)/ln25。纵轴：y = 280 − 48R。 -->
+  <path d="M80 280L632 280M80 280L80 28" stroke="currentColor" stroke-width="1.4" fill="none"/>
+  <path d="M80 280L80 285M148 280L148 285M233.7 280L233.7 285M350 280L350 285M466.3 280L466.3 285M534.3 280L534.3 285M620 280L620 285" stroke="currentColor" stroke-width="1.4" fill="none"/>
+  <path d="M75 280L80 280M75 232L80 232M75 184L80 184M75 136L80 136M75 88L80 88M75 40L80 40" stroke="currentColor" stroke-width="1.4" fill="none"/>
+  <text x="80" y="302" text-anchor="middle">2</text>
+  <text x="148" y="302" text-anchor="middle">3</text>
+  <text x="233.7" y="302" text-anchor="middle">5</text>
+  <text x="350" y="302" text-anchor="middle">10</text>
+  <text x="466.3" y="302" text-anchor="middle">20</text>
+  <text x="534.3" y="302" text-anchor="middle">30</text>
+  <text x="620" y="302" text-anchor="middle">50</text>
+  <text x="350" y="328" text-anchor="middle">总能量（GeV，刻度按倍数排）</text>
+  <text x="68" y="285" text-anchor="end">0</text>
+  <text x="68" y="237" text-anchor="end">1</text>
+  <text x="68" y="189" text-anchor="end">2</text>
+  <text x="68" y="141" text-anchor="end">3</text>
+  <text x="68" y="93" text-anchor="end">4</text>
+  <text x="68" y="45" text-anchor="end">5</text>
+  <text x="34" y="165" text-anchor="middle" font-style="italic">R</text>
+
+  <!-- 三种颜色：2、10/3、11/3 -->
+  <path d="M80 184L184.6 184L184.6 120L359.1 120L359.1 104L620 104" stroke="currentColor" stroke-width="2" fill="none"/>
+  <!-- 没有颜色：2/3、10/9、11/9 -->
+  <path d="M80 248L184.6 248L184.6 226.7L359.1 226.7L359.1 221.3L620 221.3" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 5" fill="none"/>
+  <text x="430" y="126">三种颜色</text>
+  <text x="430" y="244">没有颜色</text>
+
+  <!-- 北京谱仪 2022 -->
+  <g stroke="var(--accent, #2563eb)" stroke-width="1.6" fill="none">
+    <path d="M98.4 168.4L98.4 172.1M136.4 170.1L136.4 175.5M152.4 168.5L152.4 172.9M173.9 165.3L173.9 171.3"/>
+    <path d="M289.3 104L289.3 110.7M320.4 105.1L320.4 111.6M340.2 107.9L340.2 115.2M358.8 103.6L358.8 111.6"/>
+    <path d="M581.7 81.8L608.9 81.8M595.3 74.1L595.3 89.4"/>
+  </g>
+  <g fill="var(--accent, #2563eb)">
+    <circle cx="98.4" cy="170.3" r="3.6"/>
+    <circle cx="136.4" cy="172.8" r="3.6"/>
+    <circle cx="152.4" cy="170.7" r="3.6"/>
+    <circle cx="173.9" cy="168.3" r="3.6"/>
+    <circle cx="289.3" cy="107.3" r="3.6"/>
+    <circle cx="320.4" cy="108.4" r="3.6"/>
+    <circle cx="340.2" cy="111.5" r="3.6"/>
+    <circle cx="358.8" cy="107.6" r="3.6"/>
+    <circle cx="595.3" cy="81.8" r="3.6"/>
+  </g>
+  <text x="92" y="154">北京谱仪</text>
+  <text x="322" y="90" text-anchor="middle">CLEO</text>
+  <text x="595" y="64" text-anchor="middle">JADE</text>
+</svg>
