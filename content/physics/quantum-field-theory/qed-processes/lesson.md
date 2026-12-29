@@ -5,10 +5,10 @@ title: |
 goal: |
   会读出量子电动力学的规则，用迹算正负电子变成 μ 子对的截面，并由此数出夸克有几种颜色。
 prerequisites: [physics.quantum-field-theory.feynman-diagrams, physics.quantum-field-theory.photon-field]
-minutes: 98
+minutes: 109
 summary: |
   算准正负电子变 μ 子对的截面，拿它当尺子，数出夸克的颜色。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -21,11 +21,19 @@ status: written
 
 ## 讲解
 
+### 只有一张图
+
+强子先放一边，看最干净的一件事：正电子和电子变成一对 μ 子。μ 子和电子的电荷相同，质量是$105.7\,\mathrm{MeV}$，约是电子的 207 倍。
+
+画图。电子和 μ 子是两种场，光在一个点上只碰其中一种。所以进来的两条线只能先并到一个点上，变成光子，再分成 μ 子对。最低一次，只有一张图。
+
+这张图有两个点，四条外面的线，一条中间的线。[费曼图的规则](lesson:physics.quantum-field-theory.feynman-diagrams#thm-feynman-rules)说，看着图从头乘到尾，就是振幅。可是那些规则是给一个小世界写的，那里的粒子没有自旋。
+
+换成真的电子和光，还缺三样东西：点上乘什么，外面的线乘什么，中间的线乘什么。一样一样去要。
+
 ### 电子和光，在一点上碰头
 
 用:term[自然单位]{id="physics.quantum-field-theory.natural-units"}（natural units），电磁学取${\varepsilon_0=1}$，所以${\alpha=\frac{e^2}{4\pi}\approx\frac1{137}}$，$e$是正的。场算符不戴帽子。
-
-[费曼图的规则](lesson:physics.quantum-field-theory.feynman-diagrams#thm-feynman-rules)是给一个小世界写的，那里的粒子没有自旋。换成真的电子和光，要重问三件事：点上乘什么，外面的线乘什么，中间的线乘什么。
 
 先看点。电磁场进:term[狄拉克方程]{id="physics.quantum-field-theory.dirac-equation"}（Dirac equation）的办法，是把$\partial_\mu$换成[$\partial_\mu+iqA_\mu$](lesson:physics.quantum-field-theory.dirac-equation#thm-dirac-moment)。解出对时间的导数，右边就多了一份：
 
@@ -59,7 +67,7 @@ $$
 
 ### 光子的线
 
-中间的光子线麻烦一些。[光子那一节](lesson:physics.quantum-field-theory.photon-field#def-photon-mode)取的是库仑规范（Coulomb gauge），只有两种横的偏振（polarization）会振动。$A^0$不振动，它被电荷死死定住，当场就给出库仑的能量。
+只剩中间那条光子线了，它麻烦一些。[光子那一节](lesson:physics.quantum-field-theory.photon-field#def-photon-mode)取的是库仑规范（Coulomb gauge），只有两种横的偏振（polarization）会振动。$A^0$不振动，它被电荷死死定住，当场就给出库仑的能量。
 
 所以两股电流之间有两份来往，要加起来。
 
@@ -90,36 +98,29 @@ $-g_{\mu\nu}$的正负号也说得通。三个空间的分量，线是$+\frac i{
 
 边界情况：电流守恒这一条，树图里的外线自己保证。拿下面要用的$\bar v\gamma^\mu u$来看，${k=p_1+p_2}$。由:term[狄拉克方程]{id="physics.quantum-field-theory.dirac-equation"}，${\gamma^\mu p_{1\mu}u=mu}$，${\bar v\gamma^\mu p_{2\mu}=-m\bar v}$，加起来正好是 0。
 
+### 规则齐了，写那张图
+
+三样都有了，收成两张卡片。
+
 ::anchor{id="thm-qed-rules"}
-**定理（:term[量子电动力学]{id="physics.quantum-field-theory.quantum-electrodynamics"}的规则）**　作用是${W=\sum q\int\bar\psi\gamma^\mu\psi A_\mu\,\dd^3x}$，只取连成一片、外线上不另挂圈的图，$i\mathcal M$是它们的和。每个点乘$-iq\gamma^\mu$，四维动量在点上守恒。光子线乘${\frac{-ig_{\mu\nu}}{k^2+i\varepsilon}}$，带电粒子的线乘${\frac{i(\gamma^\mu p_\mu+m)}{p^2-m^2+i\varepsilon}}$，$p$顺着箭头。守恒定不下来的动量，照旧各添一个${\int\frac{\dd^4k}{(2\pi)^4}}$。
+**定理（:term[量子电动力学]{id="physics.quantum-field-theory.quantum-electrodynamics"}的规则）**　作用是${W=\sum q\int\bar\psi\gamma^\mu\psi A_\mu\,\dd^3x}$，只取连成一片、外线上不另挂圈的图，$i\mathcal M$是它们连同正负号的和，算到有圈的阶时，外线的归一化还要另外修正。每个点乘$-iq\gamma^\mu$，四维动量在点上守恒。光子线乘${\frac{-ig_{\mu\nu}}{k^2+i\varepsilon}}$，带电粒子的线乘${\frac{i(\gamma^\mu p_\mu+m)}{p^2-m^2+i\varepsilon}}$，$p$顺着箭头。守恒定不下来的动量，照旧各添一个${\int\frac{\dd^4k}{(2\pi)^4}}$。
 
 ::anchor{id="thm-qed-external-lines"}
-**定理（外线）**　量子电动力学的图里，进来的粒子乘$u$，出去的乘$\bar u$。进来的:term[反粒子]{id="physics.quantum-field-theory.antiparticle"}（antiparticle）乘$\bar v$，出去的乘$v$。光子乘偏振矢量，出去的取共轭。沿着一条带箭头的线，从箭头的末端倒着写矩阵。
-
-::anchor{id="thm-fermion-signs"}
-**定理（费米子的正负号）**　量子电动力学的两张图，只差对调两条同种费米子的外线时，相差一个负号。每个闭合的费米子圈再乘$-1$，圈上的矩阵取迹（trace），也就是对角线上的数加起来。
+**定理（外线）**　量子电动力学的图里，进来的粒子乘$u$，出去的乘$\bar u$。进来的:term[反粒子]{id="physics.quantum-field-theory.antiparticle"}（antiparticle）乘$\bar v$，出去的乘$v$。光子乘偏振矢量，出去的取共轭。沿着一条带箭头的线写矩阵，从箭头指着的那一头写起，逆着箭头一路写回去。
 
 :::proof
-**证明思路**：点和外线上面读过了。带电粒子的线，要$\psi$和$\bar\psi$的:term[编时]{id="physics.quantum-field-theory.time-ordering"}（time ordering）平均。粒子的一份是[$(i\gamma^\mu\partial_\mu+m)D(x)$](lesson:physics.quantum-field-theory.dirac-field#thm-dirac-microcausality)。
+**证明思路**：点、外线、光子线，上面都读过了。带电粒子的线，是$\psi$和$\bar\psi$的:term[编时]{id="physics.quantum-field-theory.time-ordering"}（time ordering）平均。$\psi$的时刻较晚时，它是[$(i\gamma^\mu\partial_\mu+m)D(x)$](lesson:physics.quantum-field-theory.dirac-field#thm-dirac-microcausality)。
 
-$\bar\psi$在后的时候，编时添一个负号，反粒子的一份成了${+(i\gamma^\mu\partial_\mu+m)D(-x)}$。两份合成${(i\gamma^\mu\partial_\mu+m)D_{\mathrm F}(x)}$，动量里就是那个式子。
-
-费米子的:term[维克定理]{id="physics.quantum-field-theory.wick-theorem"}（Wick's theorem）每对调一次变号。对调两条外线，正好多对调一次。圈上的线首尾相接，要把最前面的$\psi$搬到最后面，跨过奇数个场，所以有$-1$。
+$\bar\psi$的时刻较晚时，编时添一个负号，反粒子的一份成了${+(i\gamma^\mu\partial_\mu+m)D(-x)}$。两份合成${(i\gamma^\mu\partial_\mu+m)D_{\mathrm F}(x)}$，动量里就是那个式子。
 :::
 
-读法：和小世界一样，看图写式子。多出来的是矩阵和正负号，矩阵要顺着线倒着写。
+读法：和小世界一样，看图写式子。多出来的只是矩阵，它们逆着箭头写。
 
-为什么要管正负号：只有一张图时，它改不了机会。两张图相加时，加和减就是两个答案。两个电子互相弹开，就有这样的两张。
+多换一个光子，多两个点，机会里多乘约$\frac{\alpha}\pi$，千分之几。能量比电子的:term[静能]{id="physics.special-relativity.rest-energy"}（rest energy）高得多时，常常还要乘上一个对数，会到百分之几。所以只画头几张图就很准。
 
-多换一个光子，多两个点，机会里多乘约$\frac{\alpha}\pi$，千分之几。所以只画头几张图就很准。
+回到那张图。记电子、正电子的四维动量是$p_1$、$p_2$。出去的 μ 子带负电的是$k_1$，带正电的是$k_2$。
 
-### 只有一张图
-
-正电子和电子变成一对 μ 子。μ 子和电子的电荷相同，质量是$105.7\,\mathrm{MeV}$，约是电子的 207 倍。
-
-画图。电子和 μ 子是两种场，一个点上不会进来一个电子、出去一个 μ 子。所以进来的两条线只能先并到一个点上，变成光子，再分成 μ 子对。只有一张图。
-
-记电子、正电子的四维动量是$p_1$、$p_2$。出去的 μ 子带负电的是$k_1$，带正电的是$k_2$。总能量的平方是${s=(p_1+p_2)^2}$，见[三个数](lesson:physics.quantum-field-theory.feynman-diagrams#def-mandelstam)那里，它正是光子线的$k^2$。照规则写，
+总能量的平方是${s=(p_1+p_2)^2}$，见[三个数](lesson:physics.quantum-field-theory.feynman-diagrams#def-mandelstam)那里，它正是光子线的$k^2$。照规则写，
 
 $$
 i\mathcal M=\bigl[\bar v(\vb p_2)\,ie\gamma^\mu u(\vb p_1)\bigr]\frac{-ig_{\mu\nu}}s\bigl[\bar u(\vb k_1)\,ie\gamma^\nu v(\vb k_2)\bigr] .
@@ -133,13 +134,28 @@ $$
 
 两个方括号，一个管进来的一对，一个管出去的一对，中间一个光子。
 
+规则里还差一条正负号。这一节只有一张图，用不到它，后面的节要用，先记在这里。
+
+::anchor{id="thm-fermion-signs"}
+**定理（费米子的正负号）**　量子电动力学的两张图，只差对调两条同种费米子的外线时，相差一个负号。进来的反粒子和出去的粒子，也算同种。每个闭合的费米子圈再乘$-1$，圈上的矩阵取迹（trace），也就是对角线上的数加起来。
+
+:::proof
+**证明思路**：费米子的:term[维克定理]{id="physics.quantum-field-theory.wick-theorem"}（Wick's theorem）每对调一次变号。对调两条外线，正好多对调一次。
+
+圈上的线首尾相接，场的次序是${\bar\psi\psi\,\bar\psi\psi\cdots}$。要把最前面的$\bar\psi$搬到最后面，才配得成一对对的$\psi\bar\psi$。它跨过奇数个场，所以有$-1$。
+:::
+
+读法：只有一张图时，它改不了机会。两张图相加时，加和减就是两个答案，两个电子互相弹开就有这样的两张。圈的$-1$，见[圈图、重整化和跑动的电荷](lesson:physics.quantum-field-theory.vacuum-polarization)。
+
 ### 先猜角分布
 
 先不急着算。能量很高，电子、μ 子都快得像没有质量。只看自旋和角动量，就猜得出 μ 子爱往哪边飞。
 
 没有质量时，左手和右手[各走各的](lesson:physics.quantum-field-theory.dirac-equation#def-weyl-equation)。流也是各自一份，${\bar\psi\gamma^\mu\psi}$里没有左手配右手的项。
 
-先看右手的一份。它取走的电子，自旋顺着运动。它取走的正电子呢？[π 介子那里](lesson:physics.quantum-field-theory.decay-rates)见过，左手场的:term[反粒子]{id="physics.quantum-field-theory.antiparticle"}自旋顺着运动，所以右手场的逆着运动。
+先看右手的一份。它取走的电子，自旋顺着运动。
+
+它取走的正电子呢？[π 介子那里](lesson:physics.quantum-field-theory.decay-rates#thm-helicity-suppression)见过，左手场的反中微子，自旋顺着运动。把左右对调，右手场的:term[反粒子]{id="physics.quantum-field-theory.antiparticle"}就逆着运动。
 
 电子朝右飞，自旋朝右。正电子朝左飞，自旋逆着它，也朝右。两份$\frac12$加起来，沿束流的角动量是$+1$。换成左手的一份，是$-1$。
 
@@ -155,7 +171,9 @@ $$
 :::proof
 **证明**：光子线的四维动量是${(\sqrt s,\vb 0)}$。电流守恒说${\sqrt s\,J^0=0}$，只剩三个空间分量，转动时像一个矢量，所以角动量是 1。
 
-角动量是 1、沿束流是$+1$的状态，可以当成[两个自旋$\frac12$都朝着束流](lesson:physics.quantum-mechanics.adding-angular-momenta#thm-singlet-triplet)。转$\theta$以后去读，[每个朝新方向的振幅](lesson:physics.quantum-mechanics.spin#thm-spin-direction)是$\cos\frac\theta2$，朝反方向的是$\sin\frac\theta2$。
+现在要把它换个方向去读。转动时怎样变，只看角动量是几、沿轴是几，不管它由什么拼成。所以挑一个最好算的来代替。[两个自旋$\frac12$都朝着束流](lesson:physics.quantum-mechanics.adding-angular-momenta#thm-singlet-triplet)，合起来角动量也是 1，沿束流也是$+1$。
+
+转$\theta$以后去读，[每个朝新方向的振幅](lesson:physics.quantum-mechanics.spin#thm-spin-direction)是$\cos\frac\theta2$，朝反方向的是$\sin\frac\theta2$。
 
 两个都要对上，所以是乘积：
 
@@ -163,7 +181,11 @@ $$
 \cos^2\frac\theta2=\frac{1+\cos\theta}2,\qquad\sin^2\frac\theta2=\frac{1-\cos\theta}2 .
 $$
 
-左右对调，就是照镜子，电磁作用不认左右，所以系数相同。四种平方加起来，是${2(1+\cos\theta)^2+2(1-\cos\theta)^2=4(1+\cos^2\theta)}$。
+前面的系数呢？电磁作用不认左右，而且两个点各自不认，可以各照各的镜子。
+
+单看右边那个点，光子变成右手的一对，照镜子就是变成左手的一对，大小相同。左边的点也一样。所以四种的系数相同。
+
+四种平方加起来，是${2(1+\cos\theta)^2+2(1-\cos\theta)^2=4(1+\cos^2\theta)}$。
 :::
 
 读法：电子的自旋往哪边，出来的就尽量往哪边。右手的电子爱变成往前飞的右手$\mu^-$，正后方一个也没有。
@@ -241,16 +263,31 @@ $$
 
 ### 把 μ 子对算出来
 
-电子的质量可以丢。丢掉的相对大小是$\frac{m_e^2}s$，能量有几个$\mathrm{GeV}$时，不到千万分之一。μ 子的质量$m$留着。用三条迹，两个方括号是
+电子的质量可以丢。丢掉的相对大小是$\frac{m_e^2}s$，能量有几个$\mathrm{GeV}$时，不到千万分之一。μ 子的质量$m$留着。
+
+进来的一对，记作$L^{\mu\nu}$。里面有四个:term[伽马矩阵]{id="physics.quantum-field-theory.gamma-matrices"}，用四个的那条迹：
 
 $$
 \begin{aligned}
-L^{\mu\nu}&=4\bigl[p_1^\mu p_2^\nu+p_2^\mu p_1^\nu-g^{\mu\nu}\,p_1\cdot p_2\bigr],\\
-N_{\mu\nu}&=4\bigl[k_{1\mu}k_{2\nu}+k_{2\mu}k_{1\nu}-g_{\mu\nu}(k_1\cdot k_2+m^2)\bigr] .
+L^{\mu\nu}&=p_{2\alpha}\,p_{1\beta}\,\tr(\gamma^\alpha\gamma^\mu\gamma^\beta\gamma^\nu)\\
+&=4\,p_{2\alpha}\,p_{1\beta}\bigl(g^{\alpha\mu}g^{\beta\nu}-g^{\alpha\beta}g^{\mu\nu}+g^{\alpha\nu}g^{\mu\beta}\bigr)\\
+&=4\bigl[p_2^\mu p_1^\nu+p_1^\mu p_2^\nu-g^{\mu\nu}\,p_1\cdot p_2\bigr] .
 \end{aligned}
 $$
 
-$m^2$那一项来自两个质量相乘，它们一正一负。两样乘在一起，指标配上。注意${g^{\mu\nu}g_{\mu\nu}=4}$，带$g$的几项大半抵消：
+出去的一对照样算，只多一项。两个质量一正一负，相乘是$-m^2$，再乘两个的那条迹：
+
+$$
+N_{\mu\nu}=4\bigl[k_{1\mu}k_{2\nu}+k_{2\mu}k_{1\nu}-g_{\mu\nu}(k_1\cdot k_2+m^2)\bigr] .
+$$
+
+两样乘在一起，指标配上。前面的${4\times4}$先放一边，记${A=p_1\cdot p_2}$，${B=k_1\cdot k_2}$。不含$g$的几项，给出${2(p_1\cdot k_1)(p_2\cdot k_2)+2(p_1\cdot k_2)(p_2\cdot k_1)}$。含$g$的有三项：
+
+- 进来的一对出$g$，出去的一对出头两项，得$-2AB$。
+- 反过来，进来的出头两项，出去的出$g$，得$-2A(B+m^2)$。
+- 两边都出$g$，${g^{\mu\nu}g_{\mu\nu}=4}$，得$+4A(B+m^2)$。
+
+加起来，$AB$全抵消，只剩$2Am^2$。所以
 
 $$
 L^{\mu\nu}N_{\mu\nu}=32\bigl[(p_1\cdot k_1)(p_2\cdot k_2)+(p_1\cdot k_2)(p_2\cdot k_1)+m^2\,p_1\cdot p_2\bigr] .
@@ -304,8 +341,10 @@ $$
 
 正负电子变成一对夸克，还是那张图。夸克也是自旋$\frac12$，只是电荷不同。第二个点上的$-e$换成${Q_fe}$，下标说的是哪一味。
 
+只换这一个数，是有前提的：夸克要像 μ 子一样，是一个点。它要是一小团，点上的数就会随能量变。μ 子自己是不是一个点，第 8 题去查。
+
 ::anchor{id="thm-r-ratio"}
-**定理（数颜色）**　正负电子对撞，只算一个光子的树图，略去夸克的质量和:term[胶子]{id="physics.quantum-field-theory.gluon"}（gluon）的作用，总能量避开各味的门槛和共振的峰。设每一味有$N_{\mathrm c}$种颜色，电荷都是$Q_fe$，造出的夸克对总会变成强子。那么变成强子的截面和${\frac{4\pi\alpha^2}{3s}}$之比是${R=N_{\mathrm c}\sum_fQ_f^2}$，对造得出来的各味求和。
+**定理（数颜色）**　正负电子对撞，只算一个光子的树图，夸克当作一个点，略去它的质量和:term[胶子]{id="physics.quantum-field-theory.gluon"}（gluon）的作用，总能量避开各味的门槛和共振的峰。设每一味有$N_{\mathrm c}$种颜色，电荷都是$Q_fe$，造出的夸克对总会变成强子。那么变成强子的截面和${\frac{4\pi\alpha^2}{3s}}$之比是${R=N_{\mathrm c}\sum_fQ_f^2}$，对造得出来的各味求和。
 
 :::proof
 **证明**：一味、一种颜色的夸克对，振幅是 μ 子对的$-Q_f$倍，截面是$Q_f^2$倍。味不同、颜色不同，是不同的末态，机会相加。光子不认颜色，每种颜色给出一样多，所以乘$N_{\mathrm c}$。
@@ -327,7 +366,7 @@ $\alpha_s$说强作用有多强，好比电磁的$\alpha$。$3\,\mathrm{GeV}$处
 
 ![横轴是总能量，从 2 到 50 吉电子伏，刻度按倍数排。纵轴是 R，从 0 到 5。实线是三种颜色的三级台阶，高 2、3.33、3.67，在 3.7 和 10.6 处升高。虚线是没有颜色的台阶，高 0.67、1.11、1.22。北京谱仪的四个点在 2.2 到 2.35 之间，CLEO 的四个点在 3.5 到 3.6 之间，JADE 的一条横杠在 4.13，都靠近实线、略高一些](r-steps.svg)
 
-$R$量了半个世纪，这里只挑了三家。实线是三种:term[颜色]{id="physics.quantum-field-theory.color-charge"}的树图，虚线是没有颜色的。点都比实线高一点，CLEO 最后的一点紧挨着第三级台阶，还没有跨上去。
+$R$量了半个世纪，这里只挑了三家。实线是三种:term[颜色]{id="physics.quantum-field-theory.color-charge"}的树图，虚线是没有颜色的。点都比实线高一点，CLEO 最后的一点紧挨着第三级台阶，还没有跨上去。竖线是误差，北京谱仪和 CLEO 的差不多都被圆点盖住了。
 
 3.7 到 5 之间量到的$R$忽高忽低，那里的点没有画。几处极窄的峰也没有画。
 
@@ -401,7 +440,7 @@ $$
 \frac{2.28}{2/3}=3.42,\qquad\frac{3.58}{10/9}=3.22,\qquad\frac{4.13}{11/9}=3.38 .
 $$
 
-三个数都比 3 大一成上下，正是:term[胶子]{id="physics.quantum-field-theory.gluon"}那一项该有的方向和大小。$3\,\mathrm{GeV}$处多一成，$8\,\mathrm{GeV}$处$\alpha_s$小了，就只多百分之几。40 GeV 以上又多一些，那里$Z$粒子已经掺进来几个百分点。
+三个数都比 3 大一成上下。拿:term[胶子]{id="physics.quantum-field-theory.gluon"}那一项来比，方向对，大小也差不多。$3\,\mathrm{GeV}$处多一成，$8\,\mathrm{GeV}$处$\alpha_s$小了，就只多百分之几。40 GeV 以上又多一些，那里$Z$粒子已经掺进来几个百分点。
 
 扣掉这些，三级台阶给出同一个 3。2 和 4 都差得太远。
 
@@ -409,7 +448,9 @@ $$
 
 不过还没有完全了结。北京谱仪在 3.4 到 3.6 GeV 之间的平均，比理论高了 2.7 个标准差，要等更准的测量。
 
-更低的能量上争得更凶。2023 年，新西伯利亚的 CMD-3 量「变成一对 π 介子」这一路，比从前各家都高。[μ 子磁矩](lesson:physics.quantum-field-theory.anomalous-moment)的理论值正靠着它，到 2026 年底还没有理清。
+更低的能量上争得更凶。2023 年，新西伯利亚的 CMD-3 量「变成一对 π 介子」这一路，比从前各家都高。
+
+[μ 子磁矩](lesson:physics.quantum-field-theory.anomalous-moment)的理论值，从前要靠这样的数。各家对不上，2025 年的理论汇总里，这一份就改用计算机直接从强作用的理论算出的结果。为什么对不上，到 2026 年底还没有理清。
 
 ## 常见误区
 

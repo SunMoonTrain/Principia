@@ -1,7 +1,8 @@
 // 独立验算 physics.quantum-field-theory.qed-processes 的 p1–p4（简单题、中等题）。
 // 不套讲解里的迹、cosθ/2 和 √(1−4m²/s)(1+2m²/s)：把四条外线的平面波照手征的写法写成四个复分量，
 // 两股流各算四个分量，缩在一起得 𝓜，平方，自旋想怎么排就怎么排，最后对方向做数值积分。电子的质量取 0，μ 子的质量照实放。
-// 第 1 题一味一味地加电荷的平方；第 2 题 D 项逐条线配对找树图；第 3 题的加权平均由「χ² 最小」二分得到；第 4 题两种分布各自先归一成一个事例，再对份额二分。
+// 第 1 题（2）拿同一套分量把末态的质量放进去；第 2 题每一条都拿逐个自旋的分量算；第 3 题的加权平均由「χ² 最小」二分得到；
+// 第 4 题不用题面给的 cos2φ 式子：两束各按 (1±P)/2 混着朝上、朝下，自旋 ½ 用分量，自旋 0 用流点乘动量，绕一圈找最多、最少；份额由两种分布各自先归一成一个事例，再二分。
 // 单独运行：npx tsx tools/verify/physics.quantum-field-theory.qed-processes.ts
 
 import { fileURLToPath } from 'node:url';
@@ -110,14 +111,25 @@ function overSphere(f: (theta: number, phi: number) => number, from = -1, to = 1
 const total = (es: readonly Spin[], ps: readonly Spin[], mass: number) =>
   Math.sqrt(1 - mass ** 2) * overSphere((t, f) => rate(es, ps, t, f, mass));
 
-/** 只含进来的、出去的轻子，点上不换身份：一条线从进来的一头通到出去的一头，两头的种类要一样。数得出几种连法。 */
-function pairings(incoming: readonly string[], outgoing: readonly string[]): number {
-  if (incoming.length === 0) return 1;
-  const [first, ...rest] = incoming;
-  return outgoing.reduce(
-    (count, kind, k) => count + (kind === first ? pairings(rest, outgoing.filter((_, j) => j !== k)) : 0),
-    0,
-  );
+/** 末态换成两个没有自旋的带电粒子：点上只剩 k₁−k₂，|𝓜|² 正比于流点乘飞行方向的平方。 */
+function squareScalar(e: Spin, p: Spin, theta: number, phi: number): number {
+  const n = direction(theta, phi);
+  const beam = current(antiparticle(1, 1, minus(Z), up(...flip(p))), particle(1, 1, Z, up(...e)));
+  return size2(n.reduce<C>((sum, x, k) => plus(sum, scale(x, beam[k + 1]!)), [0, 0]));
+}
+/** 储存环：y 朝上，x–z 是环的平面。一束多半朝上，一束多半朝下，齐的程度都是 P。 */
+function ring(f: (e: Spin, p: Spin, phi: number) => number, polar: number, steps = 360): number[] {
+  const y: Spin = [Math.PI / 2, Math.PI / 2];
+  const mix = [
+    [y, (1 + polar) / 2],
+    [flip(y), (1 - polar) / 2],
+  ] as const;
+  return Array.from({ length: steps }, (_, k) => {
+    const phi = (2 * Math.PI * k) / steps;
+    let sum = 0;
+    for (const [p, a] of mix) for (const [e, b] of mix) sum += a * b * f(flip(e), p, phi);
+    return sum;
+  });
 }
 
 const UP = 2 / 3;
@@ -143,59 +155,78 @@ function slope(spinless: number): number {
 export const verification: Verification = {
   lesson: 'physics.quantum-field-theory.qed-processes',
   notes: {
-    p1: '一味一味加电荷的平方，六种得 5；添上 4/3 以后是 5.333，比 4.13 高 7.5 个标准差；46.8 对半分是 23.4。常见的错：第（2）问忘了颜色只添 4/9 得 2.0，拿 5 去减得 5.4，把 4.0 按 5∶11/3 放大得 8.3，都判错。',
-    p2: '四条外线的分量逐个自旋乘出来：A 两者一样；B 转一圈时数从 1−sin²θ 摆到 1+sin²θ；C 是高能时的 97.4%；D 没有一种连法；E 是 7。选 A、C、E。',
-    p3: '两个点各高 2.636、2.625；χ² 最小的平均是 5.317±0.906，离 2 是 3.7，离 13/3 是 1.1。常见的错：不加权平均得 3.7（5.55±0.97 差 3.66），也判对；只添 c 夸克不添 τ 得 2.2，判错。',
-    p4: '14.8；两种分布先各归一成一个事例，二分得 5.82%、9.29%。常见的错：不归一、直接照 1±cos²θ 加，得 11.0%、17.0%，判错。',
+    p1: '13.5、27、49.1、23.4。（2）由四条外线的分量放进末态的质量、对方向积分得到。常见的错：只留根号得 34.1，只留括号得 144，都判错。',
+    p2: '四条外线的分量逐个自旋乘出来：A 两者一样；B 只挑电子、μ⁻ 的自旋不挑，前后之比是 1；C 正好 2 倍；D 是 1.36 倍，不是 1.6；E 是 7。选 A、C、E。',
+    p3: 'χ² 最小的平均是 5.317±0.906，离 2 是 3.66，离 10/3 是 2.19，离 13/3 是 1.09。常见的错：不加权平均得 3.66、2.28、1.25，后两个判错。',
+    p4: '自旋 ½ 转一圈是 2.70 倍，最多在环的平面里；自旋 0 也是 2.70 倍，最多在上下，差 90°；份额 5.82%。常见的错：把 P² 当成 P 再平方得 1.54，不归一得 11.0，都判错。',
   },
   compute() {
     // ---------- p1 ----------
-    const six = [UP, UP, UP, DOWN, DOWN, DOWN];
-    const p1 = [ratio(six), (4.0 + ratio([UP]) - 4.13) / 0.16, 46.8 / 2];
+    const pattern = [0.5, 1.5, 4.5];
+    const step = pattern[2]! / pattern[1]!;
+    agree(step, pattern[1]! / pattern[0]!, 'p1：后一个是前一个的三倍', 1e-12);
+    const guess = pattern[2]! * step;
+    const opened = total(BEAM, BEAM, 22 / (46.8 / 2)) / total(BEAM, BEAM, 0);
+    const p1 = [guess, 2 * guess, 100 * opened, 46.8 / 2];
 
     // ---------- p2 ----------
     const plain = total(BEAM, BEAM, 0);
     agree(plain, (16 * Math.PI) / 3, 'p2：不管自旋时方向积分是 16π/3', 1e-6);
     const along = total([[0, 0]], BEAM, 0);
-    // B：电子的自旋沿 x 的正向，正电子的沿 x 的正向或反向，都绕着束流转一圈看
-    const spread = ([0, Math.PI] as const).map((f) => {
-      const ring = Array.from({ length: 72 }, (_, k) =>
-        rate([[Math.PI / 2, 0]], [[Math.PI / 2, f]], 1.2, (2 * Math.PI * k) / 72, 0),
-      );
-      return Math.max(...ring) / Math.min(...ring);
-    });
-    const threshold = total(BEAM, BEAM, 0.5) / plain;
-    agree(threshold, Math.sqrt(0.75) * 1.125, 'p2：带质量的因子', 1e-5);
+    // B：μ⁻ 的两种自旋都收，前半边比后半边
+    const half = (from: number, to: number) => overSphere((t, f) => rate([[0, 0]], BEAM, t, f, 0), from, to);
+    const both = half(0, 1) / half(-1, 0);
+    // C、D：正电子朝 −z 飞；自旋朝 +z 是逆着自己的运动，朝 −z 是顺着
+    const against = total([[0, 0]], [[0, 0]], 0) / plain;
+    // D：两束都是五个里四个朝 +z、一个朝 −z，二十五种搭配逐个算，再取平均
+    const mostly: readonly Spin[] = [[0, 0], [0, 0], [0, 0], [0, 0], flip([0, 0])];
+    const eighty = total(mostly, mostly, 0) / plain;
+    agree(eighty, 1.36, 'p2：都只调好八成时是 1.36 倍', 1e-9);
     // E：飞出去的 μ⁻ 也顺着自己的运动，前半边比后半边
     const forward = (t: number, f: number) =>
       BEAM.reduce((s, p) => s + either(t, f).reduce((u, b) => u + square([0, 0], p, [t, f], b, t, f, 0), 0), 0);
     const seven = overSphere(forward, 0, 1) / overSphere(forward, -1, 0);
     const truth = [
       Math.abs(along / plain - 1) < 1e-9,
-      spread.every((r) => r < 1 + 1e-9),
-      threshold > 0.95,
-      pairings(['e', 'e'], ['μ', 'μ']) > 0,
+      both > 1 + 1e-6,
+      Math.abs(against - 2) < 1e-9,
+      Math.abs(eighty - 1.6) < 0.05,
       Math.abs(seven - 7) < 1e-4,
     ];
-    check(pairings(['e', 'e'], ['e', 'e']) === 2, 'p2：两个电子散射有两种连法');
     const p2 = truth.flatMap((t, i) => (t ? [i + 1] : []));
 
     // ---------- p3 ----------
     const points = [[4.9, 1.1], [6.2, 1.6]] as const;
     const old = ratio([UP, DOWN, DOWN]);
     const each = points.map(([r, s]) => (r - old) / s);
-    check(each.every((x) => x.toFixed(1) === '2.6'), 'p3：两个答案保留一位小数后相同');
+    check(each.every((x) => x.toFixed(1) === '2.6'), 'p3：题面说两个点各高出 2.6 个');
     const pull = (x: number) => points.reduce((s, [r, w]) => s + (r - x) / w ** 2, 0);
     const mean = bisectN(pull, 0, 10, 200);
     // 误差：χ² 比最小值多 1 的地方
     const chi2 = (x: number) => points.reduce((s, [r, w]) => s + ((r - x) / w) ** 2, 0);
     const sigma = bisectN((d) => chi2(mean + d) - chi2(mean) - 1, 0, 10, 200);
-    const now = ratio([UP, DOWN, DOWN, UP]) + ratio([1], 1);
-    const p3 = [each[0]!, (mean - old) / sigma, (mean - now) / sigma];
+    const charm = ratio([UP, DOWN, DOWN, UP]);
+    const now = charm + ratio([1], 1);
+    const p3 = [old, charm, now].map((r) => (mean - r) / sigma);
 
     // ---------- p4 ----------
     const share = (a: number) => 100 * bisectN((x) => slope(x) - a, 0, 1, 60);
-    const p4 = [(0.78 + 1) / 0.12, share(0.78), share(0.66)];
+    const side = Math.PI / 2;
+    const rings = [
+      ring((e, p, f) => rate([e], [p], side, f, 0), Math.sqrt(0.46)),
+      ring((e, p, f) => squareScalar(e, p, side, f), Math.sqrt(0.46)),
+    ];
+    const [spin, none] = rings.map((r) => Math.max(...r) / Math.min(...r));
+    agree(spin!, none!, 'p4：两种自旋的倍数一样', 1e-9);
+    // 最多的方向，角度归到 0 到 180 度，步子是 1 度
+    const [peak, other] = rings.map((r) => r.indexOf(Math.max(...r.slice(0, 180))));
+    check(peak === 0 || peak === 180, 'p4：自旋 ½ 的最多在环的平面里');
+    const apart = Math.abs(peak! - other!) % 180;
+    // 不在正侧面时，也合题面给的式子
+    const tilted = ring((e, p, f) => rate([e], [p], 1.1, f, 0), Math.sqrt(0.46));
+    const formula = (f: number) => 1 + Math.cos(1.1) ** 2 + 0.46 * Math.sin(1.1) ** 2 * Math.cos(2 * f);
+    agree(tilted[40]! / tilted[0]!, formula((40 * Math.PI) / 180) / formula(0), 'p4：题面的式子', 1e-9);
+    const p4 = [spin!, Math.min(apart, 180 - apart), share(0.78)];
 
     return {
       p1: { type: 'tuple', value: p1 },
