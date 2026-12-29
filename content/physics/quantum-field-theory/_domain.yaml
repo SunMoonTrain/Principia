@@ -499,6 +499,69 @@ glossary:
       说一种作用有多强的、没有单位的数，随测量它的能量而变，变得多快只由这类数自己决定。报它的值，要说明在哪个能量上量。
     definedIn: physics.quantum-field-theory.vacuum-polarization
     anchor: def-running-coupling
+  - id: physics.quantum-field-theory.mixing-matrix
+    zh: |
+      混合矩阵
+    en: |
+      mixing matrix
+    brief: |
+      质量确定的一组粒子和被 W 配成对的一组之间差的酉矩阵，夸克、中微子各有一个。W 把谁变成谁，快慢里乘着对应一格模的平方。
+    definedIn: physics.quantum-field-theory.flavor-mixing
+    anchor: def-mixing-matrix
+  - id: physics.quantum-field-theory.cp-violation
+    zh: |
+      CP 破坏
+    en: |
+      CP violation
+    brief: |
+      把粒子都换成反粒子，再把空间左右、上下、前后都翻过来，规律变了样。1964 年在 K 介子的衰变里头一次看到。
+    definedIn: physics.quantum-field-theory.flavor-mixing
+    anchor: def-cp-violation
+  - id: physics.quantum-field-theory.weak-isospin
+    zh: |
+      弱同位旋
+    en: |
+      weak isospin
+    brief: |
+      W 场认的荷$T_3$。成对的场上面一个是$+\frac12$，下面一个是$-\frac12$，不成对的是 0。已知的物质粒子里，只有左手的成对。
+    definedIn: physics.quantum-field-theory.electroweak-theory
+    anchor: def-weak-charges
+  - id: physics.quantum-field-theory.weak-hypercharge
+    zh: |
+      弱超荷
+    en: |
+      weak hypercharge
+    brief: |
+      电荷（以$e$为单位）减去弱同位旋$T_3$，${Y=Q-T_3}$，连着规范场$B$。左手、右手的份数不一样。不少书的$Y$是这里的 2 倍。
+    definedIn: physics.quantum-field-theory.electroweak-theory
+    anchor: def-weak-charges
+  - id: physics.quantum-field-theory.chirality
+    zh: |
+      手征
+    en: |
+      chirality
+    brief: |
+      旋量场是左手还是右手的一份。没有质量时，右手场的粒子自旋顺着动量，左手场的逆着，反粒子倒过来。有质量的粒子两份都有。
+    definedIn: physics.quantum-field-theory.chiral-anomaly
+    anchor: def-chirality
+  - id: physics.quantum-field-theory.anomaly
+    zh: |
+      反常
+    en: |
+      anomaly
+    brief: |
+      经典理论里守恒的量，量子化以后不再守恒，除非赔上规范不变，换哪种处理无穷大的办法都救不回来。它不是算错。
+    definedIn: physics.quantum-field-theory.chiral-anomaly
+    anchor: def-anomaly
+  - id: physics.quantum-field-theory.anomalous-magnetic-moment
+    zh: |
+      反常磁矩
+    en: |
+      anomalous magnetic moment
+    brief: |
+      带电的自旋$\frac12$粒子，磁矩比狄拉克方程给的${g=2}$多出的比例${a=\frac{g-2}2}$。电子的约是$0.00116$，来自它和自己周围的场打交道。
+    definedIn: physics.quantum-field-theory.anomalous-moment
+    anchor: def-anomalous-magnetic-moment
   - id: physics.quantum-field-theory.asymptotic-freedom
     zh: |
       渐近自由

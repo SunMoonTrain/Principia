@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 275" width="620" height="275" font-size="15" fill="currentColor">
+  <!-- 左：外场推一下的点；右：一条光子线跨过这个点 -->
+  <path d="M60 230L150 90L240 230" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  <path d="M150 30 Q142.0 35.0 150.0 40.0 Q158.0 45.0 150.0 50.0 Q142.0 55.0 150.0 60.0 Q158.0 65.0 150.0 70.0 Q142.0 75.0 150.0 80.0 Q158.0 85.0 150.0 90.0" fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.8"/>
+  <path d="M108.8 154.1L107.0 164.8L100.2 160.4Z"/>
+  <path d="M198.7 165.7L189.3 160.4L196.1 156.0Z"/>
+  <circle cx="150" cy="90" r="3.6"/>
+  <text x="164" y="52" font-style="italic">q</text>
+  <text x="82" y="152" font-style="italic">p</text>
+  <text x="208" y="152"><tspan font-style="italic">p</tspan>′</text>
+  <text x="98" y="262">只有一个点</text>
+  <path d="M380 230L470 90L560 230" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  <path d="M470 30 Q462.0 35.0 470.0 40.0 Q478.0 45.0 470.0 50.0 Q462.0 55.0 470.0 60.0 Q478.0 65.0 470.0 70.0 Q462.0 75.0 470.0 80.0 Q478.0 85.0 470.0 90.0" fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.8"/>
+  <path d="M418.6 170 Q423.7 178.0 428.9 170.0 Q434.0 162.0 439.2 170.0 Q444.3 178.0 449.4 170.0 Q454.6 162.0 459.7 170.0 Q464.9 178.0 470.0 170.0 Q475.1 162.0 480.3 170.0 Q485.4 178.0 490.6 170.0 Q495.7 162.0 500.8 170.0 Q506.0 178.0 511.1 170.0 Q516.3 162.0 521.4 170.0" fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.8"/>
+  <path d="M449.4 122.0L447.6 132.7L440.8 128.3Z"/>
+  <path d="M499.3 135.6L489.9 130.3L496.7 125.9Z"/>
+  <path d="M403.1 194.1L401.3 204.8L394.5 200.4Z"/>
+  <path d="M545.6 207.6L536.2 202.3L543.0 197.9Z"/>
+  <circle cx="470" cy="90" r="3.6"/>
+  <circle cx="418.6" cy="170" r="3.6"/>
+  <circle cx="521.4" cy="170" r="3.6"/>
+  <text x="484" y="52" font-style="italic">q</text>
+  <text x="376" y="196" font-style="italic">p</text>
+  <text x="554" y="196"><tspan font-style="italic">p</tspan>′</text>
+  <text x="398" y="124"><tspan font-style="italic">p</tspan> − <tspan font-style="italic">k</tspan></text>
+  <text x="505" y="124"><tspan font-style="italic">p</tspan>′ − <tspan font-style="italic">k</tspan></text>
+  <text x="466" y="196" font-style="italic">k</text>
+  <text x="396" y="262">一个光子跨过这个点</text>
+</svg>
