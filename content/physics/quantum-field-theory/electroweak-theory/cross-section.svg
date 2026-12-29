@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-size="14" fill="currentColor">
+  <!-- 横轴 log10 E：x=80+190(log10 E-1)。纵轴 log10 σ（皮靶）：y=300-40 log10 σ。
+       费米 σ=2G²s/π：10 GeV 处 y=278.9，5000 GeV 处 y=63.0。上限 4π/s：70.0 GeV 处 y=60，5000 GeV 处 y=208.3。交点 617 GeV (420.2,135.6)。 -->
+  <g stroke="var(--muted, #9ca3af)" stroke-width="0.6" fill="none" opacity="0.6">
+    <path d="M80 260L593 260M80 220L593 220M80 180L593 180M80 140L593 140M80 100L593 100M80 60L593 60"/>
+    <path d="M270 300L270 60M460 300L460 60"/>
+  </g>
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <path d="M80 300L614 300M606 296L614 300L606 304"/>
+    <path d="M80 300L80 44M76 52L80 44L84 52"/>
+    <path d="M80 300L80 305M270 300L270 305M460 300L460 305"/>
+  </g>
+  <path d="M240.5 60L592.8 208.3" stroke="var(--muted, #6b7280)" stroke-width="2.4" stroke-dasharray="7 5" fill="none"/>
+  <path d="M80 278.9L592.8 63" stroke="#dc2626" stroke-width="2.4" fill="none"/>
+  <path d="M80 279.1L94.2 273.3L108.5 267.4L122.7 261.6L137 255.9L151.2 250.3L165.5 244.9L179.7 239.7L194 234.7L208.2 230.1L222.5 225.8L236.7 222L251 218.7L265.2 215.9L279.5 213.7L293.7 211.9L308 210.5L322.3 209.4L336.5 208.6L350.8 208L365 207.6L379.3 207.3L393.5 207L422 206.8L464.8 206.6L593 206.5" stroke="var(--accent, #2563eb)" stroke-width="2.4" fill="none"/>
+  <circle cx="420.2" cy="135.6" r="5.5"/>
+  <text x="420" y="120" text-anchor="middle">617</text>
+  <text x="204" y="213" text-anchor="end">费米的式子</text>
+  <text x="156" y="82">上限</text>
+  <path d="M188 77L268 72" stroke="currentColor" stroke-width="0.8" fill="none"/>
+  <text x="330" y="236">中间换一个 W</text>
+  <g text-anchor="end">
+    <text x="72" y="305">1</text>
+    <text x="72" y="225">100</text>
+    <text x="72" y="145">一万</text>
+    <text x="72" y="65">一百万</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="80" y="322">10</text>
+    <text x="270" y="322">100</text>
+    <text x="460" y="322">1000</text>
+    <text x="336" y="348">质心能量（吉电子伏）</text>
+  </g>
+  <text x="80" y="30">截面（皮靶）</text>
+</svg>

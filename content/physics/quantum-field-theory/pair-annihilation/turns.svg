@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 270" width="670" height="270" font-size="14" fill="currentColor">
+  <!-- 时间从左往右。直线是电子的线，箭头跟着粒子数走；波浪线是光子。 -->
+  <!-- 左：散射 -->
+  <path d="M24 200L76 125L148 125L200 200" stroke="currentColor" stroke-width="1.8" fill="none"/>
+  <polygon points="52.8,158.4 50.8,169.1 43.5,164.1"/>
+  <polygon points="117,125 107,129.4 107,120.6"/>
+  <polygon points="176.8,166.6 167.5,160.9 174.8,155.9"/>
+  <path d="M24 50Q17.9 62.2 31.4 60.7Q45 59.2 38.9 71.4Q32.7 83.6 46.3 82.1Q59.9 80.7 53.7 92.9Q47.6 105.1 61.1 103.6Q74.7 102.1 68.6 114.3Q62.4 126.5 76 125" stroke="var(--accent, #2563eb)" stroke-width="1.6" fill="none"/>
+  <path d="M148 125Q161.6 126.5 155.4 114.3Q149.3 102.1 162.9 103.6Q176.4 105.1 170.3 92.9Q164.1 80.7 177.7 82.1Q191.3 83.6 185.1 71.4Q179 59.2 192.6 60.7Q206.1 62.2 200 50" stroke="var(--accent, #2563eb)" stroke-width="1.6" fill="none"/>
+  <circle cx="76" cy="125" r="4"/>
+  <circle cx="148" cy="125" r="4"/>
+  <text x="24" y="220" text-anchor="middle">e⁻</text>
+  <text x="200" y="220" text-anchor="middle">e⁻</text>
+  <text x="24" y="38" text-anchor="middle">光子</text>
+  <text x="200" y="38" text-anchor="middle">光子</text>
+  <text x="112" y="256" text-anchor="middle">光子撞电子</text>
+  <!-- 中：湮灭 -->
+  <path d="M257 50L335 85L335 165L257 200" stroke="currentColor" stroke-width="1.8" fill="none"/>
+  <polygon points="300.6,69.5 289.6,69.5 293.2,61.4"/>
+  <polygon points="335,130 330.6,120 339.4,120"/>
+  <polygon points="291.4,184.5 298.8,176.4 302.4,184.5"/>
+  <path d="M335 85Q345.5 93.4 346.1 80Q346.8 66.6 357.3 75Q367.8 83.4 368.4 70Q369.1 56.6 379.6 65Q390.1 73.4 390.7 60Q391.4 46.6 401.9 55Q412.3 63.4 413 50" stroke="var(--accent, #2563eb)" stroke-width="1.6" fill="none"/>
+  <path d="M335 165Q335.7 178.4 346.1 170Q356.6 161.6 357.3 175Q357.9 188.4 368.4 180Q378.9 171.6 379.6 185Q380.2 198.4 390.7 190Q401.2 181.6 401.9 195Q402.5 208.4 413 200" stroke="var(--accent, #2563eb)" stroke-width="1.6" fill="none"/>
+  <circle cx="335" cy="85" r="4"/>
+  <circle cx="335" cy="165" r="4"/>
+  <text x="257" y="38" text-anchor="middle">e⁻</text>
+  <text x="257" y="220" text-anchor="middle">e⁺</text>
+  <text x="413" y="38" text-anchor="middle">光子</text>
+  <text x="413" y="220" text-anchor="middle">光子</text>
+  <text x="335" y="256" text-anchor="middle">一对变成光</text>
+  <!-- 右：造对 -->
+  <path d="M636 200L558 165L558 85L636 50" stroke="currentColor" stroke-width="1.8" fill="none"/>
+  <polygon points="592.4,180.5 603.4,180.5 599.8,188.6"/>
+  <polygon points="558,120 562.4,130 553.6,130"/>
+  <polygon points="601.6,65.5 594.2,73.6 590.6,65.5"/>
+  <path d="M480 50Q480.7 63.4 491.1 55Q501.6 46.6 502.3 60Q502.9 73.4 513.4 65Q523.9 56.6 524.6 70Q525.2 83.4 535.7 75Q546.2 66.6 546.9 80Q547.5 93.4 558 85" stroke="var(--accent, #2563eb)" stroke-width="1.6" fill="none"/>
+  <path d="M480 200Q490.5 208.4 491.1 195Q491.8 181.6 502.3 190Q512.8 198.4 513.4 185Q514.1 171.6 524.6 180Q535.1 188.4 535.7 175Q536.4 161.6 546.9 170Q557.3 178.4 558 165" stroke="var(--accent, #2563eb)" stroke-width="1.6" fill="none"/>
+  <circle cx="558" cy="165" r="4"/>
+  <circle cx="558" cy="85" r="4"/>
+  <text x="480" y="38" text-anchor="middle">光子</text>
+  <text x="480" y="220" text-anchor="middle">光子</text>
+  <text x="636" y="38" text-anchor="middle">e⁻</text>
+  <text x="636" y="220" text-anchor="middle">e⁺</text>
+  <text x="558" y="256" text-anchor="middle">光变成一对</text>
+  <path d="M228 30L228 230M446 30L446 230" stroke="currentColor" stroke-opacity="0.3" stroke-width="1" fill="none"/>
+</svg>
