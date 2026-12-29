@@ -240,7 +240,7 @@ $F$里还有两个$A$相乘的一份，也要变分。两个$A$各变一次，�
 
 读法：右边第一份是质子、中子，或者别的带荷的东西。第二份是场自己。把物质全拿走，第二份还在。
 
-边界情况：$A$很弱时，第二份是两个小量相乘，可以不管，每个$a$各是一种光。所以头一步常把它们当几种光来算，后面算夸克之间的力就是这样。
+边界情况：$A$很弱时，第二份是两个小量相乘，可以不管，每个$a$各是一种光。所以头一步常把它们当几种光来算，后面算:term[夸克]{id="physics.quantum-field-theory.quark"}（quark）之间的力就是这样。
 
 ### 把一个分量当成磁场
 
@@ -331,7 +331,7 @@ $$
 它真正的用处在更里面一层。
 
 ::anchor{id="def-color-charge"}
-每一味夸克（quark）都有三种状态，叫作红、绿、蓝，写成一列$(\psi_{\mathrm r},\psi_{\mathrm g},\psi_{\mathrm b})$。这种三选一的内部状态叫作颜色（color）。几个夸克、反夸克合起来的状态，要是用任何一个行列式为 1 的三阶酉矩阵去换颜色都不变，就说它没有颜色，也叫色单态（color singlet）。
+每一味:term[夸克]{id="physics.quantum-field-theory.quark"}（quark）都有三种状态，叫作红、绿、蓝，写成一列$(\psi_{\mathrm r},\psi_{\mathrm g},\psi_{\mathrm b})$。这种三选一的内部状态叫作:term[颜色]{id="physics.quantum-field-theory.color-charge"}（color）。几个夸克、反夸克合起来的状态，要是用任何一个行列式为 1 的三阶酉矩阵去换颜色都不变，就说它没有颜色，也叫色单态（color singlet）。
 
 读法：和看得见的颜色没有关系，只是三个名字。
 
@@ -400,7 +400,7 @@ $$
 
 （照粒子数据组 2024 年的值，修正都已算上。）
 
-两者之比是$0.974$，差不到$3\%$。μ 子是一个点，质子里却塞满了夸克和:term[胶子]{id="physics.quantum-field-theory.gluon"}。凭什么这样接近？
+两者之比是$0.974$，差不到$3\%$。μ 子是一个点，质子里却塞满了:term[夸克]{id="physics.quantum-field-theory.quark"}和:term[胶子]{id="physics.quantum-field-theory.gluon"}。凭什么这样接近？
 
 第 5 题去找道理。剩下的一点点差，第 5 题末尾再问。
 
@@ -420,7 +420,7 @@ $$
 
 ![三幅并排的小图。第一幅，一条电子线从左到右，当中往上放出一条波浪线，标着光子，不带电。第二幅，红夸克的线从左边走到当中，红色拐到上面，绿色从上面下来，接着往右走，标着绿夸克，上面并排的红绿两条合起来标着胶子。第三幅，三对并排的线从中心朝上、左下、右下伸出，每一对标着胶子，相邻两对共用一种颜色，三种颜色是红、绿、蓝](color-flow.svg)
 
-箭头是颜色走的方向。第二、三幅里，一种颜色画成一条线，走到哪里都不断。
+箭头是:term[颜色]{id="physics.quantum-field-theory.color-charge"}走的方向。第二、三幅里，一种颜色画成一条线，走到哪里都不断。
 
 :term[胶子]{id="physics.quantum-field-theory.gluon"}要画两条，一条是颜色，一条倒着走，算反颜色。带着两条线，三个胶子就接得起来。光子一条也没有。
 
@@ -464,9 +464,9 @@ $$
 
 ### 例 2　夸克为什么两个一伙、三个一伙
 
-介子（meson）是一个夸克配一个反夸克，质子是三个夸克。照交换一个:term[胶子]{id="physics.quantum-field-theory.gluon"}来算：
+介子（meson）是一个:term[夸克]{id="physics.quantum-field-theory.quark"}配一个反夸克，质子是三个夸克。照交换一个:term[胶子]{id="physics.quantum-field-theory.gluon"}来算：
 
-（1）一个夸克和一个反夸克，颜色怎样配才相吸，怎样配相斥？
+（1）一个夸克和一个反夸克，:term[颜色]{id="physics.quantum-field-theory.color-charge"}怎样配才相吸，怎样配相斥？
 
 （2）质子里的两个夸克，彼此是推还是拉？
 
@@ -503,5 +503,5 @@ $$
 ## 常见误区
 
 - 「规范变换把一种状态变成另一种一样好的状态。」各处改约定，世界什么也没有发生，换的只是写法。真的转动能让一根磁针转过去，它不能。
-- 「:term[胶子]{id="physics.quantum-field-theory.gluon"}的颜色，就像夸克那样，是红、绿、蓝里的一种。」它带一份颜色和一份反颜色。独立的有 8 种，不是 3 种。
+- 「:term[胶子]{id="physics.quantum-field-theory.gluon"}的:term[颜色]{id="physics.quantum-field-theory.color-charge"}，就像:term[夸克]{id="physics.quantum-field-theory.quark"}那样，是红、绿、蓝里的一种。」它带一份颜色和一份反颜色。独立的有 8 种，不是 3 种。
 - 「多出来的$ig[A_\mu,A_\nu]$，说的是质子、中子怎样互相作用。」把物质全拿走，这一项还在。它说的是场自己和自己打交道。

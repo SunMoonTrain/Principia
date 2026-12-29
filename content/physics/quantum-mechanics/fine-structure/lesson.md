@@ -293,7 +293,7 @@ $$
 
 读法：没有光的地方，电磁场也在微微起伏，电子躲不开它。
 
-为什么单独起名：它不在上面三项里，也不在狄拉克方程里。要算它，得用量子电动力学（quantum electrodynamics），见[兰姆移位](lesson:physics.quantum-field-theory.lamb-shift)。
+为什么单独起名：它不在上面三项里，也不在狄拉克方程里。要算它，得用:term[量子电动力学]{id="physics.quantum-field-theory.quantum-electrodynamics"}（quantum electrodynamics），见[兰姆移位](lesson:physics.quantum-field-theory.lamb-shift)。
 
 边界情况：它也不只在 2s 上。1s 的更大，别的状态也有一点，${l=0}$的最明显。
 

@@ -607,7 +607,7 @@ $\pi$介子（pion）没有自旋，有三种：
 | 电荷 | $+1$ | 0 | $-1$ |
 | 质量（$\mathrm{MeV}$） | 139.57 | 134.98 | 139.57 |
 
-$\pi$介子里面还有夸克。这里只看波长比它的大小长得多的情形，把它当作没有内部结构的粒子。
+$\pi$介子里面还有:term[夸克]{id="physics.quantum-field-theory.quark"}（quark）。这里只看波长比它的大小长得多的情形，把它当作没有内部结构的粒子。
 
 （1）要几个实:term[标量场]{id="physics.quantum-field-theory.scalar-field"}才装得下？
 

@@ -279,7 +279,7 @@ $L_z$读到$m\hbar$时，磁矩沿同一根轴的分量是$-m\mu_{\mathrm B}$。
 
 于是电子自旋的$\mu_z$，读数是${\mp\frac12g_{\mathrm e}\mu_{\mathrm B}\approx\mp1.001\,\mu_{\mathrm B}}$。角动量只有半份，比值却加倍，乘起来差不多正好一个玻尔磁子。负号照旧：自旋朝上，磁矩朝下。所以磁场指着$z$轴的正方向时，自旋朝上的银原子偏向磁场弱的一边。
 
-2 从哪里来？狄拉克（Paul Dirac）的相对论方程，也就是:term[狄拉克方程]{id="physics.quantum-field-theory.dirac-equation"}（Dirac equation），[自然给出 2](lesson:physics.quantum-field-theory.dirac-equation#thm-dirac-moment)。零头 0.0023，由量子电动力学（quantum electrodynamics）算出。这里都不讲，当作量出来的数。
+2 从哪里来？狄拉克（Paul Dirac）的相对论方程，也就是:term[狄拉克方程]{id="physics.quantum-field-theory.dirac-equation"}（Dirac equation），[自然给出 2](lesson:physics.quantum-field-theory.dirac-equation#thm-dirac-moment)。零头 0.0023，由:term[量子电动力学]{id="physics.quantum-field-theory.quantum-electrodynamics"}（quantum electrodynamics）算出。这里都不讲，当作量出来的数。
 
 边界情况：有的书把负号并进 g 因子里，写${g_{\mathrm e}\approx-2.0023}$。看式子前面有没有负号，就知道用的是哪一种。
 
