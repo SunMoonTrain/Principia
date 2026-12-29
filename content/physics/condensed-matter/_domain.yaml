@@ -810,3 +810,21 @@ glossary:
       二维样品边上、费米能那里、能沿着边走的状态。强磁场下，一条边上只往一个方向走。
     definedIn: physics.condensed-matter.integer-quantum-hall
     anchor: def-edge-state
+  - id: physics.condensed-matter.chern-insulator
+    zh: |
+      陈绝缘体
+    en: |
+      Chern insulator
+    brief: |
+      不加外磁场，费米能在能隙里，填满的各带的陈数加起来不是 0 的二维绝缘体。里面不导电，边上总有去不掉的通路。
+    definedIn: physics.condensed-matter.chern-insulators
+    anchor: def-chern-insulator
+  - id: physics.condensed-matter.quantum-anomalous-hall-effect
+    zh: |
+      量子反常霍尔效应
+    en: |
+      quantum anomalous Hall effect
+    brief: |
+      不加外磁场，靠材料自己的磁性，二维样品的霍尔电阻就停在$\frac h{\nu e^2}$，$\nu$是正整数，纵向电阻同时小到量不出。
+    definedIn: physics.condensed-matter.chern-insulators
+    anchor: def-qah
