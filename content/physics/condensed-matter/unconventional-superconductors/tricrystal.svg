@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 360" width="620" height="360" font-size="14" fill="currentColor">
+  <!-- 交会点 (190,190)，三条晶界朝 90、210、330 度，长 150。右上一块 a 轴 0 度，左上一块 30 度，下面一块 60 度。
+       四瓣沿 a 轴的两瓣涂实（正），沿 b 轴的两瓣空心（负）。屏幕上逆时针转 30 度写成 rotate(-30)。小环半径 52。 -->
+  <defs>
+    <g id="us-clover">
+      <path d="M0 0C9 -13 30 -13 30 0C30 13 9 13 0 0Z" fill="var(--accent, #2563eb)" stroke="var(--accent, #2563eb)" stroke-width="1.400"/>
+      <path d="M0 0C-9 -13 -30 -13 -30 0C-30 13 -9 13 0 0Z" fill="var(--accent, #2563eb)" stroke="var(--accent, #2563eb)" stroke-width="1.400"/>
+      <path d="M0 0C-13 -9 -13 -30 0 -30C13 -30 13 -9 0 0Z" fill="none" stroke="currentColor" stroke-width="1.400"/>
+      <path d="M0 0C-13 9 -13 30 0 30C13 30 13 9 0 0Z" fill="none" stroke="currentColor" stroke-width="1.400"/>
+    </g>
+  </defs>
+  <circle cx="190" cy="190" r="150" fill="currentColor" fill-opacity="0.050" stroke="currentColor" stroke-width="1.200"/>
+  <path d="M190 190V40M190 190L60.100 265M190 190L319.900 265" fill="none" stroke="currentColor" stroke-width="1.800"/>
+  <circle cx="190" cy="190" r="52" fill="none" stroke="currentColor" stroke-width="7" stroke-opacity="0.450"/>
+  <use href="#us-clover" transform="translate(278 139)"/>
+  <use href="#us-clover" transform="translate(102 139) rotate(-30)"/>
+  <use href="#us-clover" transform="translate(190 291) rotate(-60)"/>
+  <!-- 过晶界处两边的号 -->
+  <g text-anchor="middle" font-size="17">
+    <text x="178" y="92">+</text>
+    <text x="202" y="92">+</text>
+    <text x="97" y="233">−</text>
+    <text x="109" y="254">−</text>
+    <text x="283" y="233">−</text>
+    <text x="271" y="254">+</text>
+  </g>
+  <text x="190" y="30" text-anchor="middle">正对正</text>
+  <text x="36" y="290" text-anchor="middle">负对负</text>
+  <text x="345" y="290" text-anchor="middle">正对负</text>
+  <!-- 图例 -->
+  <path d="M430 110C439 97 460 97 460 110C460 123 439 123 430 110Z" fill="var(--accent, #2563eb)" stroke="var(--accent, #2563eb)" stroke-width="1.400"/>
+  <text x="474" y="115">能隙是正的瓣</text>
+  <path d="M430 145C439 132 460 132 460 145C460 158 439 158 430 145Z" fill="none" stroke="currentColor" stroke-width="1.400"/>
+  <text x="474" y="150">能隙是负的瓣</text>
+  <path d="M430 180H460" stroke="currentColor" stroke-width="1.800"/>
+  <text x="474" y="185">晶界</text>
+  <path d="M430 215H460" stroke="currentColor" stroke-width="7" stroke-opacity="0.450"/>
+  <text x="474" y="220">小环</text>
+  <text x="430" y="255">晶界旁的号，是两边的瓣</text>
+  <text x="430" y="277">垂直指向晶界的一个</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 320" width="620" height="320" font-size="14" fill="currentColor">
+  <!-- 横轴 x = 70 + 1500 p，p 从 0 到 0.34；底 y=265。纵轴只是示意。
+       反铁磁：p=0 到 0.02，x 70 到 100。超导：p=0.05、0.16、0.27，x 145、310、475。赝能隙的虚线到 p=0.19，x 355。 -->
+  <path d="M70 60C86 62 98 150 100 265H70Z" fill="currentColor" fill-opacity="0.160" stroke="currentColor" stroke-width="1.400"/>
+  <path d="M145 265C200 145 260 130 310 130C360 130 420 145 475 265Z" fill="var(--accent, #2563eb)" fill-opacity="0.220" stroke="var(--accent, #2563eb)" stroke-width="2"/>
+  <path d="M118 62L355 200" fill="none" stroke="currentColor" stroke-width="1.600" stroke-dasharray="6 5"/>
+  <path d="M70 265H590M70 265V30" fill="none" stroke="currentColor" stroke-width="1.600"/>
+  <path d="M583 261L590 265L583 269M66 37L70 30L74 37" fill="none" stroke="currentColor" stroke-width="1.400"/>
+  <g stroke="currentColor" stroke-width="1.200">
+    <path d="M145 265V271M310 265V271M475 265V271"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="145" y="288">0.05</text>
+    <text x="310" y="288">0.16</text>
+    <text x="475" y="288">0.27</text>
+    <text x="70" y="288">0</text>
+    <text x="330" y="311">每个铜平均空出几个电子</text>
+    <text x="310" y="215" fill="var(--accent, #2563eb)">超导</text>
+    <text x="136" y="140">赝能隙</text>
+    <text x="345" y="80">电阻正比于温度</text>
+    <text x="525" y="150">平常的金属</text>
+  </g>
+  <text x="84" y="50">反铁磁</text>
+  <text x="26" y="28">温度</text>
+</svg>
