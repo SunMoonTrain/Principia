@@ -538,3 +538,138 @@ glossary:
       某一级的贝里曲率在参数的闭曲面上的总和除以$2\pi$，这一级在面上处处不和别的级相碰。它总是整数，正负随法向。
     definedIn: physics.condensed-matter.berry-phase
     anchor: def-chern-number
+  - id: physics.condensed-matter.superfluidity
+    zh: |
+      超流
+    en: |
+      superfluidity
+    brief: |
+      流体里有一份，流得不太快时，穿过细缝、绕过障碍都没有阻力。液氦-4 冷到约$2.17\,\mathrm K$以下就这样。
+    definedIn: physics.condensed-matter.superfluidity
+    anchor: def-superfluidity
+  - id: physics.condensed-matter.two-fluid-model
+    zh: |
+      二流体模型
+    en: |
+      two-fluid model
+    brief: |
+      把流得不太快的超流液体看成混在一起的两份：超流部分没有黏性、不带熵，普通部分有黏性、带全部的熵。两份不是两堆原子。
+    definedIn: physics.condensed-matter.superfluidity
+    anchor: def-two-fluid-model
+  - id: physics.condensed-matter.landau-critical-velocity
+    zh: |
+      朗道临界速度
+    en: |
+      Landau critical velocity
+    brief: |
+      绝对零度的均匀液体里，元激发的能量和动量之比$\frac{\varepsilon(p)}p$的最小值（或下确界）。物体比它慢，就放不出这些元激发。
+    definedIn: physics.condensed-matter.superfluidity
+    anchor: thm-landau-criterion
+  - id: physics.condensed-matter.roton
+    zh: |
+      旋子
+    en: |
+      roton
+    brief: |
+      液氦-4 的激发谱上能量极小处附近的元激发，波长约$3.3\,\text{Å}$，不加压时能量折合约$8.6\,\mathrm K$。
+    definedIn: physics.condensed-matter.superfluidity
+    anchor: def-roton
+  - id: physics.condensed-matter.hubbard-model
+    zh: |
+      哈伯德模型
+    en: |
+      Hubbard model
+    brief: |
+      每格只留一个状态，电子只往隔壁跳，挤在同一格才互相排斥。只有两个量：跳动的能量$t$，挤一下多付的$U$。
+    definedIn: physics.condensed-matter.mott-insulators
+    anchor: def-hubbard-model
+  - id: physics.condensed-matter.mott-insulator
+    zh: |
+      莫特绝缘体
+    en: |
+      Mott insulator
+    brief: |
+      每格的粒子数是整数，不计排斥时该能流动，却因为挤进同一格太贵，粒子各守一格、冷的时候不流动的物质。
+    definedIn: physics.condensed-matter.mott-insulators
+    anchor: def-mott-insulator
+  - id: physics.condensed-matter.superexchange
+    zh: |
+      超交换
+    en: |
+      superexchange
+    brief: |
+      守在各自格子上的粒子，借道能量较高的、挤在一起的状态来回跳，由此产生的相邻自旋之间的等效作用。
+    definedIn: physics.condensed-matter.mott-insulators
+    anchor: def-superexchange
+  - id: physics.condensed-matter.cooper-pair
+    zh: |
+      库珀对
+    en: |
+      Cooper pair
+    brief: |
+      金属冷到超导时，费米面附近的电子靠一点吸引两个两个地结合成的对，电荷是$-2e$。最常见的一种，动量相反，自旋也相反。
+    definedIn: physics.condensed-matter.bcs-theory
+    anchor: def-cooper-pair
+  - id: physics.condensed-matter.bcs-theory
+    zh: |
+      BCS 理论
+    en: |
+      BCS theory
+    brief: |
+      1957 年提出的超导理论：电子靠晶格的振动得到一点吸引，结成库珀对，所有的对共用一个状态，由此推出超导的各种性质。
+    definedIn: physics.condensed-matter.bcs-theory
+    anchor: def-bcs-theory
+  - id: physics.condensed-matter.superconducting-gap
+    zh: |
+      超导能隙
+    en: |
+      superconducting gap
+    brief: |
+      BCS 理论里，从超导体最低的状态添出一个落单的电子，从费米能量算起，至少要的能量$\Delta$。拆开一对至少要$2\Delta$，有的书把后者叫能隙。
+    definedIn: physics.condensed-matter.bcs-theory
+    anchor: def-superconducting-gap
+  - id: physics.condensed-matter.localization-length
+    zh: |
+      局域化长度
+    en: |
+      localization length
+    brief: |
+      波在不吸收的无序样品里传不远时，典型的透射系数随厚度$L$按$e^{-L/\xi}$变小，$\xi$就是它。有的书按振幅定，数差 2 倍。
+    definedIn: physics.condensed-matter.anderson-localization
+    anchor: def-localization-length
+  - id: physics.condensed-matter.anderson-localization
+    zh: |
+      安德森局域化
+    en: |
+      Anderson localization
+    brief: |
+      介质里有不随时间变的无序，没有吸收，波被反复散射，各条路互相干涉，结果只能待在有限大的一块地方。
+    definedIn: physics.condensed-matter.anderson-localization
+    anchor: def-anderson-localization
+  - id: physics.condensed-matter.phase-coherence-length
+    zh: |
+      相位相干长度
+    en: |
+      phase coherence length
+    brief: |
+      电子从一处出发，经过的各条路还能互相干涉的最远距离。碰到状态不变的杂质，步调还连得上。碰到声子、别的电子这类会变的才丢。
+    definedIn: physics.condensed-matter.anderson-localization
+    anchor: def-phase-coherence-length
+  - id: physics.condensed-matter.landauer-formula
+    zh: |
+      兰道尔公式
+    en: |
+      Landauer formula
+    brief: |
+      一条通道接在两个大的接触之间，绝对零度，电压很小，不计电子的相互作用，路上不丢相位时，电导是$\frac{e^2}hT$，$T$是透射系数。
+    definedIn: physics.condensed-matter.anderson-localization
+    anchor: thm-landauer
+  - id: physics.condensed-matter.weak-localization
+    zh: |
+      弱局域化
+    en: |
+      weak localization
+    brief: |
+      无序很弱，没有磁场和自旋-轨道耦合时，同一圈正着走和倒着走步调一致，电子回到原处的机会翻倍，电导因此变小一点。
+    definedIn: physics.condensed-matter.anderson-localization
+    anchor: def-weak-localization

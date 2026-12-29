@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-size="14" fill="currentColor">
+  <!-- 横轴 q = p/ħ（每埃），x = 70 + 216.667 q。纵轴 E/kB（开），y = 350 - 20 E。
+       实线取自 Donnelly 和 Barenghi 1998 年整理的表 13.3（饱和蒸气压）。
+       虚线是自由氦原子 ħ²q²/2m = 6.06 q² 开。
+       两条直线过原点：声速 238 m/s 合 18.18 开·埃；切线 57.7 m/s 合 4.409 开·埃，切点 q = 1.98。 -->
+  <g fill="none" stroke="currentColor" stroke-width="0.800" stroke-opacity="0.25">
+    <path d="M70 270H590M70 190H590M70 110H590"/>
+  </g>
+  <path d="M70 30V350H600" fill="none" stroke="currentColor" stroke-width="1.400"/>
+  <path d="M286.7 350v5M503.3 350v5" fill="none" stroke="currentColor" stroke-width="1.400"/>
+  <path d="M70 350L247.3 52" fill="none" stroke="currentColor" stroke-width="1.200"/>
+  <path d="M70 350L579.2 142.8" fill="none" stroke="var(--good, #15803d)" stroke-width="2"/>
+  <path d="M70.0 350.0L91.7 348.8L113.3 345.2L135.0 339.1L156.7 330.6L178.3 319.7L200.0 306.4L221.7 290.6L243.3 272.4L265.0 251.8L286.7 228.8L308.3 203.3L330.0 175.5L351.7 145.2L373.3 112.4L395.0 77.3L416.7 39.7" fill="none" stroke="currentColor" stroke-width="1.500" stroke-dasharray="6 4"/>
+  <path d="M70.0 350.0L80.8 333.9L91.7 315.1L113.3 274.6L135.0 235.0L156.7 198.0L178.3 165.0L200.0 137.2L221.7 114.7L243.3 97.3L265.0 85.0L286.7 77.6L308.3 74.9L330.0 76.7L351.7 82.8L373.3 93.2L395.0 107.6L416.7 126.0L438.3 147.0L449.2 157.1L460.0 165.9L470.8 172.7L481.7 176.7L492.5 177.1L503.3 173.3L514.2 164.6L525.0 151.2L535.8 134.3L546.7 115.2L557.5 95.0L568.3 74.9" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.500"/>
+  <circle cx="499.4" cy="175.200" r="4.500"/>
+  <text x="60" y="355" text-anchor="end">0</text>
+  <text x="60" y="275" text-anchor="end">4</text>
+  <text x="60" y="195" text-anchor="end">8</text>
+  <text x="60" y="115" text-anchor="end">12</text>
+  <text x="70" y="20">能量，折合成多少开</text>
+  <text x="70" y="373" text-anchor="middle">0</text>
+  <text x="286.7" y="373" text-anchor="middle">1</text>
+  <text x="503.3" y="373" text-anchor="middle">2</text>
+  <text x="395" y="392" text-anchor="middle">动量除以 ħ，单位是每埃</text>
+  <text x="222" y="60" text-anchor="end">声速，每秒 238 米</text>
+  <text x="312" y="62" text-anchor="middle">液氦-4</text>
+  <text x="428" y="52">一个单独的氦原子</text>
+  <text x="508" y="203" text-anchor="middle">旋子</text>
+  <text x="400" y="248">切线，每秒约 58 米</text>
+</svg>

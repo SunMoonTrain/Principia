@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 340" width="660" height="340" font-size="14" fill="currentColor">
+  <!-- 同一架梯子画两遍。第 n 级的能量是 (n/1.5)^(2/3) 个单位，n 从 1 到 51，一个单位 22 像素，零点在 y=300。
+       三维盒子里，能量不到 ε 的状态个数正比于 ε^(3/2)，每一级代表一样多的状态。
+       涂色的一层都宽 1.5 个单位（33 像素）。左：从 0 起，y 从 300 到 267，里面是第 1、2 级。
+       右：从费米能 9 个单位起，y 从 102 到 69，里面是第 41 到 51 级，共 11 级。第 1 到 40 级占满。 -->
+  <defs><marker id="ld-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0.8L7.4 4L0 7.2Z" fill="currentColor"/></marker></defs>
+  <rect x="90" y="267" width="160" height="33" fill="var(--accent, #2563eb)" fill-opacity="0.22"/>
+  <rect x="390" y="69" width="160" height="33" fill="var(--accent, #2563eb)" fill-opacity="0.22"/>
+  <rect x="390" y="102" width="160" height="198" fill="currentColor" fill-opacity="0.16"/>
+  <path d="M90 265.1H250M90 257.7H250M90 250.9H250M90 244.6H250M90 238.6H250M90 232.8H250M90 227.4H250M90 222.1H250M90 217H250M90 212H250M90 207.2H250M90 202.5H250M90 197.9H250M90 193.4H250M90 189H250M90 184.7H250M90 180.5H250M90 176.3H250M90 172.2H250M90 168.2H250M90 164.2H250M90 160.3H250M90 156.5H250M90 152.7H250M90 148.9H250M90 145.2H250M90 141.5H250M90 137.9H250M90 134.3H250M90 130.8H250M90 127.3H250M90 123.8H250M90 120.4H250M90 117H250M90 113.6H250M90 110.2H250M90 106.9H250M90 103.6H250M90 100.4H250M90 97.1H250M90 93.9H250M90 90.8H250M90 87.6H250M90 84.5H250M90 81.3H250M90 78.3H250M90 75.2H250M90 72.1H250M90 69.1H250" fill="none" stroke="currentColor" stroke-width="0.700" stroke-opacity="0.55"/>
+  <path d="M390 283.2H550M390 273.3H550M390 265.1H550M390 257.7H550M390 250.9H550M390 244.6H550M390 238.6H550M390 232.8H550M390 227.4H550M390 222.1H550M390 217H550M390 212H550M390 207.2H550M390 202.5H550M390 197.9H550M390 193.4H550M390 189H550M390 184.7H550M390 180.5H550M390 176.3H550M390 172.2H550M390 168.2H550M390 164.2H550M390 160.3H550M390 156.5H550M390 152.7H550M390 148.9H550M390 145.2H550M390 141.5H550M390 137.9H550M390 134.3H550M390 130.8H550M390 127.3H550M390 123.8H550M390 120.4H550M390 117H550M390 113.6H550M390 110.2H550M390 106.9H550M390 103.6H550" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.800"/>
+  <path d="M90 283.2H250M90 273.3H250" fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.300"/>
+  <path d="M390 100.4H550M390 97.1H550M390 93.9H550M390 90.8H550M390 87.6H550M390 84.5H550M390 81.3H550M390 78.3H550M390 75.2H550M390 72.1H550M390 69.1H550" fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.300"/>
+  <circle cx="150" cy="283.2" r="4.500"/>
+  <circle cx="190" cy="283.2" r="4.500"/>
+  <circle cx="450" cy="100.4" r="4.500"/>
+  <circle cx="490" cy="100.4" r="4.500"/>
+  <path d="M60 300V60" fill="none" stroke="currentColor" stroke-width="1.400" marker-end="url(#ld-a)"/>
+  <text x="60" y="48" text-anchor="middle">能量</text>
+  <text x="170" y="40" text-anchor="middle">空盒子</text>
+  <text x="470" y="40" text-anchor="middle">铺着费米海</text>
+  <text x="260" y="289">层里 2 级</text>
+  <text x="260" y="180">全空着</text>
+  <text x="560" y="91">层里 11 级</text>
+  <text x="560" y="210">占满了</text>
+  <text x="380" y="107" text-anchor="end">费米能</text>
+  <text x="330" y="328" text-anchor="middle">两边是同一架梯子，涂色的一层一样宽</text>
+</svg>

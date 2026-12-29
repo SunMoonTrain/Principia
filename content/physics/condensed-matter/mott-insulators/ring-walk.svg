@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 160" width="660" height="160" font-size="16" fill="currentColor">
+  <!-- 五幅全等：每格边长 40，格间留 4，整幅宽 84。左上角 x = 24、156、288、420、552，y = 20 -->
+  <g fill="none" stroke-width="1.6" style="stroke: currentColor">
+    <rect x="68" y="20" width="40" height="40" rx="4" />
+    <rect x="24" y="64" width="40" height="40" rx="4" />
+    <rect x="68" y="64" width="40" height="40" rx="4" />
+    <rect x="156" y="20" width="40" height="40" rx="4" />
+    <rect x="156" y="64" width="40" height="40" rx="4" />
+    <rect x="200" y="64" width="40" height="40" rx="4" />
+    <rect x="288" y="20" width="40" height="40" rx="4" />
+    <rect x="332" y="20" width="40" height="40" rx="4" />
+    <rect x="288" y="64" width="40" height="40" rx="4" />
+    <rect x="420" y="20" width="40" height="40" rx="4" />
+    <rect x="464" y="20" width="40" height="40" rx="4" />
+    <rect x="464" y="64" width="40" height="40" rx="4" />
+    <rect x="596" y="20" width="40" height="40" rx="4" />
+    <rect x="552" y="64" width="40" height="40" rx="4" />
+    <rect x="596" y="64" width="40" height="40" rx="4" />
+  </g>
+  <g fill="none" stroke-width="2.2" stroke-dasharray="5 4" style="stroke: var(--accent, #2563eb)">
+    <rect x="24" y="20" width="40" height="40" rx="4" />
+    <rect x="200" y="20" width="40" height="40" rx="4" />
+    <rect x="332" y="64" width="40" height="40" rx="4" />
+    <rect x="420" y="64" width="40" height="40" rx="4" />
+    <rect x="552" y="20" width="40" height="40" rx="4" />
+  </g>
+  <g text-anchor="middle">
+    <text x="88" y="46">甲</text>
+    <text x="88" y="90">乙</text>
+    <text x="44" y="90">丙</text>
+    <text x="176" y="46">甲</text>
+    <text x="220" y="90">乙</text>
+    <text x="176" y="90">丙</text>
+    <text x="308" y="46">甲</text>
+    <text x="352" y="46">乙</text>
+    <text x="308" y="90">丙</text>
+    <text x="440" y="46">甲</text>
+    <text x="484" y="46">乙</text>
+    <text x="484" y="90">丙</text>
+    <text x="616" y="46">乙</text>
+    <text x="616" y="90">丙</text>
+    <text x="572" y="90">甲</text>
+  </g>
+  <g fill="none" stroke-width="1.6" style="stroke: currentColor">
+    <path d="M120 62H144M138 57L144 62L138 67" />
+    <path d="M252 62H276M270 57L276 62L270 67" />
+    <path d="M384 62H408M402 57L408 62L402 67" />
+    <path d="M516 62H540M534 57L540 62L534 67" />
+  </g>
+  <g text-anchor="middle" font-size="14">
+    <text x="66" y="136">开始</text>
+    <text x="198" y="136">挪一步</text>
+    <text x="330" y="136">挪两步</text>
+    <text x="462" y="136">挪三步</text>
+    <text x="594" y="136">挪四步</text>
+  </g>
+</svg>

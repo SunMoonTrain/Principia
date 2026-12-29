@@ -389,7 +389,7 @@ $$
 
 ### 例 2　一个氦原子有多大一圈
 
-液氦在$2.17\,\mathrm K$变成超流体（superfluid），流动时没有阻力。这时氦原子的:term[热波长]{id="physics.thermal-physics.thermal-wavelength"}（thermal wavelength）${\lambda=\frac h{\sqrt{2\pi m\kB T}}}$约是$5.9\,\text{Å}$，比相邻原子的间距$3.6\,\text{Å}$还长。
+液氦在$2.17\,\mathrm K$变成:term[超流体]{id="physics.condensed-matter.superfluidity"}（superfluid），流动时没有阻力。这时氦原子的:term[热波长]{id="physics.thermal-physics.thermal-wavelength"}（thermal wavelength）${\lambda=\frac h{\sqrt{2\pi m\kB T}}}$约是$5.9\,\text{Å}$，比相邻原子的间距$3.6\,\text{Å}$还长。
 
 常听到一种说法：这时原子的波彼此重叠了。用一圈珠子看看，一个原子占的地方到底多大。
 
