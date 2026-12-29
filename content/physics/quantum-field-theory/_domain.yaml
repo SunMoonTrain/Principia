@@ -445,3 +445,39 @@ glossary:
       颜色、左手粒子的成对、弱超荷三种规范场，加上三代夸克和轻子、一对标量场的理论，管强、弱、电磁三种作用，不含引力。
     definedIn: physics.quantum-field-theory.electroweak-theory
     anchor: def-standard-model
+  - id: physics.quantum-field-theory.weak-isospin
+    zh: |
+      弱同位旋
+    en: |
+      weak isospin
+    brief: |
+      W 场认的荷$T_3$。成对的场上面一个是$+\frac12$，下面一个是$-\frac12$，不成对的是 0。已知的物质粒子里，只有左手的成对。
+    definedIn: physics.quantum-field-theory.electroweak-theory
+    anchor: def-weak-charges
+  - id: physics.quantum-field-theory.weak-hypercharge
+    zh: |
+      弱超荷
+    en: |
+      weak hypercharge
+    brief: |
+      电荷（以$e$为单位）减去弱同位旋$T_3$，${Y=Q-T_3}$，连着规范场$B$。左手、右手的份数不一样。不少书的$Y$是这里的 2 倍。
+    definedIn: physics.quantum-field-theory.electroweak-theory
+    anchor: def-weak-charges
+  - id: physics.quantum-field-theory.chirality
+    zh: |
+      手征
+    en: |
+      chirality
+    brief: |
+      旋量场是左手还是右手的一份。没有质量时，右手场的粒子自旋顺着动量，左手场的逆着，反粒子倒过来。有质量的粒子两份都有。
+    definedIn: physics.quantum-field-theory.chiral-anomaly
+    anchor: def-chirality
+  - id: physics.quantum-field-theory.anomaly
+    zh: |
+      反常
+    en: |
+      anomaly
+    brief: |
+      经典理论里守恒的量，量子化以后不再守恒，除非赔上规范不变，换哪种处理无穷大的办法都救不回来。它不是算错。
+    definedIn: physics.quantum-field-theory.chiral-anomaly
+    anchor: def-anomaly
