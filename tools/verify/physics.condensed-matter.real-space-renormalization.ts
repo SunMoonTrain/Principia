@@ -47,9 +47,9 @@ function iterate(size: number, open: (c: boolean[]) => boolean, p: number, n: nu
 }
 
 // ---------- p1 ----------
-/** 真的撒 3ⁿ 个点，一层一层并到一点，数最后是通的占几成。 */
-function simulateFilter(p: number, n: number, trials: number, random: () => number): number {
-  let leaks = 0;
+/** 一粒炭有 3ⁿ 个孔。真的撒点，一层一层并到一点，数最后是通的（钻得透）占几成。 */
+function simulateGrain(p: number, n: number, trials: number, random: () => number): number {
+  let through = 0;
   for (let t = 0; t < trials; t++) {
     let layer = Array.from({ length: 3 ** n }, () => random() < p);
     while (layer.length > 1) {
@@ -57,39 +57,42 @@ function simulateFilter(p: number, n: number, trials: number, random: () => numb
       for (let i = 0; i < layer.length; i += 3) next.push(triangle(layer.slice(i, i + 3)));
       layer = next;
     }
-    if (layer[0]) leaks++;
+    if (layer[0]) through++;
   }
-  return leaks / trials;
+  return through / trials;
 }
 
 function solveP1(): number[] {
-  const leak = (p: number, n: number): number => iterate(3, triangle, p, n);
+  /** 有 3ⁿ 个孔的一粒炭，气体钻得透的机会。 */
+  const reach = (p: number, n: number): number => iterate(3, triangle, p, n);
   const random = generator(1);
   for (const [p, n] of [
     [0.49, 3],
     [0.52, 5],
     [0.4, 4],
   ]) {
-    const seen = simulateFilter(p, n, 20000, random);
-    check(Math.abs(seen - leak(p, n)) < 0.015, `p1 撒点 p=${p}、并 ${n} 次：${seen} 和 ${leak(p, n)}`);
+    const seen = simulateGrain(p, n, 20000, random);
+    check(Math.abs(seen - reach(p, n)) < 0.015, `p1 撒点 p=${p}、并 ${n} 次：${seen} 和 ${reach(p, n)}`);
   }
 
-  /** 从 1 点磨到 3^24 点，每磨细一次都变小（或都变大）。 */
-  const always = (p: number, smaller: boolean): boolean => {
-    for (let n = 0; n < 24; n++) {
-      const [now, finer] = [leak(p, n), leak(p, n + 1)];
-      // 走到头以后，双精度里两边都是 1 或都是 0（下溢），看不出大小，按走到的那一头判
-      if (now === finer) {
-        check(now === 0 || now === 1, 'p1 不动时应当已经到头');
-        return smaller ? now === 0 : now === 1;
+  /** 从 3^24 个孔起，每敲小一级（孔数变成三分之一），钻得透的机会是不是都变大。 */
+  const crushingHelps = (p: number): boolean => {
+    for (let n = 24; n > 0; n--) {
+      const [big, small] = [reach(p, n), reach(p, n - 1)];
+      // 孔很多时，双精度里两边都是 1 或都是 0（下溢），看不出大小，按走到的那一头判：
+      // 都是 0 说明孔越多越小，敲小有利；都是 1 则相反
+      if (big === small) {
+        check(big === 0 || big === 1, 'p1 不动时应当已经到头');
+        if (big === 1) return false;
+        continue;
       }
-      if (smaller ? finer >= now : finer <= now) return false;
+      if (small <= big) return false;
     }
     return true;
   };
   // 不靠反复并：0 到 ½ 之间并一次总变小，½ 到 1 之间总变大
   for (let i = 1; i < 1000; i++) {
-    if (i !== 500) check(leak(i / 1000, 1) < i / 1000 === (i < 500), `p1 p=${i / 1000} 并一次的方向`);
+    if (i !== 500) check(reach(i / 1000, 1) < i / 1000 === (i < 500), `p1 p=${i / 1000} 并一次的方向`);
   }
   // 几十亿个：20 亿到 90 亿，3^19 约 11.6 亿，3^20 约 34.9 亿，3^21 约 104.6 亿。三种都试，结论要一样。
   const billions = [19, 20, 21];
@@ -99,11 +102,11 @@ function solveP1(): number[] {
     return verdicts[0];
   };
   const verdicts = [
-    always(0.49, true),
-    always(0.52, true),
-    onBillions((n) => leak(0.51, n) - leak(0.49, n) > leak(0.49, n) - leak(0.3, n)),
-    leak(0.49, 1) <= leak(0.51, 1) / 2,
-    onBillions((n) => Math.abs(leak(0.4, n) - 0.4) < 0.1),
+    crushingHelps(0.49),
+    crushingHelps(0.52),
+    onBillions((n) => reach(0.51, n) - reach(0.49, n) > reach(0.9, n) - reach(0.51, n)),
+    reach(0.51, 1) >= 1.5 * reach(0.49, 1),
+    onBillions((n) => Math.abs(reach(0.4, n) - 0.4) < 0.1),
   ];
   return verdicts.flatMap((v, i) => (v ? [i + 1] : []));
 }
@@ -122,9 +125,19 @@ function solveP2(): [number, number] {
   check(near(beta, Math.log(d2 / d1) / Math.log(t2 / t1), 1e-12), 'p2 和直接取对数一致');
   // 题面的两处密度差是照 (7/2)(1 − T/Tc)^(1/3) 算出来的
   check((3.5 * t1 ** (1 / 3)).toPrecision(3) === '0.754' && (3.5 * t2 ** (1 / 3)).toPrecision(3) === '1.62', 'p2 题面的数和古根海姆的式子对得上');
-  // 平方根律的系数由 1% 处定出来，再代 10%
-  const factor = d1 / Math.sqrt(t1);
-  return [beta, factor * Math.sqrt(t2)];
+  // 平均值照 1 + (3/4)(1 − T/Tc)，10% 处是 1.075；照读到的密度差，气体的密度是正的
+  const mean = 1.075;
+  check(near(1 + 0.75 * t2, mean, 1e-12) && mean - d2 / 2 > 0.2, 'p2 平均值和古根海姆的式子对得上，照量到的数气体密度为正');
+  // 平方根律：密度差的平方和 t 成正比，由 1% 处一步步加到 10%
+  let squared = d1 * d1;
+  for (let k = 2; k <= 10; k++) squared += d1 * d1;
+  // 液、气的密度由平均值 1.075 和密度差两个方程解出
+  const difference = Math.sqrt(squared);
+  const liquid = mean + difference / 2;
+  const gas = 2 * mean - liquid;
+  check(near(gas, mean - (d1 / Math.sqrt(t1)) * Math.sqrt(t2) / 2, 1e-12), 'p2 两种算法得同一个气体密度');
+  check(gas < 0, 'p2 照辩护人的办法，气体密度是负的');
+  return [beta, gas];
 }
 
 // ---------- p3 ----------
@@ -184,8 +197,8 @@ function solveP4(): [number, number, number] {
 export const verification: Verification = {
   lesson: 'physics.condensed-matter.real-space-renormalization',
   notes: {
-    p1: '三点的 8 种排法逐种数，得并一次的机会；再真的撒 3ⁿ 个点并到底核对。磨细从 1 点试到 3²⁴ 点，几十亿取 3¹⁹ 到 3²¹，结论都一样。',
-    p2: '对次方二分，使两处密度差对上；平方根律的系数由 1% 处定。另核题面两个数和古根海姆的 (7/2)(1−T/Tc)^(1/3) 相符。',
+    p1: '三点的 8 种排法逐种数，得并一次的机会；再真的撒 3ⁿ 个点并到底核对。敲小从 3²⁴ 个孔一级级试到 1 个，几十亿取 3¹⁹ 到 3²¹，结论都一样。',
+    p2: '对次方二分，使两处密度差对上；平方根律用「密度差的平方和 t 成正比」逐份加，再和系数由 1% 处定的算法对。另核题面的数和古根海姆的 (7/2)(1−T/Tc)^(1/3)、1+(3/4)(1−T/Tc) 相符。',
     p3: '2 乘 2 的 16 种排法逐种数，二分找不动的机会；指数由离开 10⁻⁷ 后并 12 次走远的倍数量出，和封闭式对到五位。',
     p4: '深度由每厘米低多少直接除；极限由「深 ξ 的罐子上下差」等于 δ 二分求出，没有解幂方程。',
   },
