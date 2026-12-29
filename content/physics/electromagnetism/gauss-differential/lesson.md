@@ -187,7 +187,7 @@ $$
 
 ### 例 2　由电场的形状看出两层电荷
 
-二极管里 pn 结（p–n junction）附近的:term[电场]{id="physics.electromagnetism.electric-field"}，大致是这样的形状。电场只有$x$分量，只依赖于$x$：
+二极管里:term[pn 结]{id="physics.condensed-matter.pn-junction"}（p–n junction）附近的:term[电场]{id="physics.electromagnetism.electric-field"}，大致是这样的形状。电场只有$x$分量，只依赖于$x$：
 
 - ${|x|<w}$时，${E_x=-E_0\Bigl(1-\frac{|x|}{w}\Bigr)}$，${E_0>0}$。
 - ${|x|\ge w}$时，${E_x=0}$。

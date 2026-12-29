@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 36 680 244" width="680" height="244" fill="currentColor" font-size="14">
+  <!-- 左：剖面 -->
+  <g fill="none" stroke="currentColor" stroke-width="1.6">
+    <rect x="30" y="110" width="290" height="130"/>
+    <rect x="30" y="110" width="75" height="44"/>
+    <rect x="245" y="110" width="75" height="44"/>
+    <rect x="105" y="98" width="140" height="12"/>
+    <rect x="105" y="70" width="140" height="28"/>
+    <path d="M175 70 L175 48"/>
+    <path d="M67 110 L67 88"/>
+    <path d="M283 110 L283 88"/>
+  </g>
+  <rect x="105" y="98" width="140" height="12" opacity="0.18"/>
+  <path d="M105 114 L245 114" fill="none" stroke="var(--accent, #2563eb)" stroke-width="5"/>
+  <g text-anchor="middle">
+    <text x="175" y="89">栅</text>
+    <text x="67" y="137">源 n</text>
+    <text x="283" y="137">漏 n</text>
+    <text x="175" y="142">反型层</text>
+    <text x="175" y="205">p 型硅</text>
+    <text x="50" y="62">氧化层</text>
+    <text x="175" y="264">剖面</text>
+    <text x="520" y="264">从源到漏，电子的能量</text>
+  </g>
+  <path d="M74 62 L98 68 L112 103" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.7"/>
+  <!-- 右：坝 -->
+  <path d="M380 200 L446 200 C460 200 462 80 480 80 L556 80 C574 80 572 228 590 228 L660 228" fill="none" stroke="currentColor" stroke-width="2"/>
+  <path d="M446 200 C460 200 462 182 480 182 L556 182 C574 182 572 228 590 228" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2" stroke-dasharray="6 4"/>
+  <g>
+    <circle cx="386" cy="193" r="3"/><circle cx="398" cy="193" r="3"/><circle cx="410" cy="193" r="3"/><circle cx="422" cy="193" r="3"/><circle cx="434" cy="193" r="3"/>
+    <circle cx="392" cy="180" r="3"/><circle cx="410" cy="180" r="3"/><circle cx="428" cy="180" r="3"/>
+    <circle cx="401" cy="166" r="3"/><circle cx="421" cy="166" r="3"/>
+    <circle cx="411" cy="150" r="3"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="518" y="70">关</text>
+    <text x="518" y="173">开</text>
+    <text x="412" y="222">源</text>
+    <text x="628" y="219">漏</text>
+  </g>
+</svg>
