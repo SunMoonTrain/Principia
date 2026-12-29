@@ -628,6 +628,69 @@ glossary:
       BCS 理论里，从超导体最低的状态添出一个落单的电子，从费米能量算起，至少要的能量$\Delta$。拆开一对至少要$2\Delta$，有的书把后者叫能隙。
     definedIn: physics.condensed-matter.bcs-theory
     anchor: def-superconducting-gap
+  - id: physics.condensed-matter.localization-length
+    zh: |
+      局域化长度
+    en: |
+      localization length
+    brief: |
+      波在不吸收的无序样品里传不远时，典型的透射系数随厚度$L$按$e^{-L/\xi}$变小，$\xi$就是它。有的书按振幅定，数差 2 倍。
+    definedIn: physics.condensed-matter.anderson-localization
+    anchor: def-localization-length
+  - id: physics.condensed-matter.anderson-localization
+    zh: |
+      安德森局域化
+    en: |
+      Anderson localization
+    brief: |
+      介质里有不随时间变的无序，没有吸收，波被反复散射，各条路互相干涉，结果只能待在有限大的一块地方。
+    definedIn: physics.condensed-matter.anderson-localization
+    anchor: def-anderson-localization
+  - id: physics.condensed-matter.phase-coherence-length
+    zh: |
+      相位相干长度
+    en: |
+      phase coherence length
+    brief: |
+      电子从一处出发，经过的各条路还能互相干涉的最远距离。碰到状态不变的杂质，步调还连得上。碰到声子、别的电子这类会变的才丢。
+    definedIn: physics.condensed-matter.anderson-localization
+    anchor: def-phase-coherence-length
+  - id: physics.condensed-matter.landauer-formula
+    zh: |
+      兰道尔公式
+    en: |
+      Landauer formula
+    brief: |
+      一条通道接在两个大的接触之间，绝对零度，电压很小，不计电子的相互作用，路上不丢相位时，电导是$\frac{e^2}hT$，$T$是透射系数。
+    definedIn: physics.condensed-matter.anderson-localization
+    anchor: thm-landauer
+  - id: physics.condensed-matter.weak-localization
+    zh: |
+      弱局域化
+    en: |
+      weak localization
+    brief: |
+      无序很弱，没有磁场和自旋-轨道耦合时，同一圈正着走和倒着走步调一致，电子回到原处的机会翻倍，电导因此变小一点。
+    definedIn: physics.condensed-matter.anderson-localization
+    anchor: def-weak-localization
+  - id: physics.condensed-matter.quantized-vortex
+    zh: |
+      量子涡旋
+    en: |
+      quantized vortex
+    brief: |
+      超流体里绕着一根细线的流动，线外处处不打转，绕线一圈的环量是$\frac hm$的整数倍。$m$是一个原子的质量，结成对的是一对的质量。
+    definedIn: physics.condensed-matter.quantized-vortices
+    anchor: def-quantized-vortex
+  - id: physics.condensed-matter.kosterlitz-thouless-transition
+    zh: |
+      科斯特利茨-索利斯转变
+    en: |
+      Kosterlitz–Thouless transition
+    brief: |
+      二维超流薄膜失去超流的转变：冷时涡旋一正一反绑成对，热过转变点，成对的散开，单个的涡旋满膜跑。
+    definedIn: physics.condensed-matter.quantized-vortices
+    anchor: def-kt-transition
   - id: physics.condensed-matter.heisenberg-model
     zh: |
       海森伯模型

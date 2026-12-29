@@ -236,3 +236,39 @@ glossary:
       假设真空里电子的负能状态一个一个全坐满，这一整片负能电子就是它。空出一个位子，看上去像一个带正电的粒子。
     definedIn: physics.quantum-field-theory.dirac-equation
     anchor: def-dirac-sea
+  - id: physics.quantum-field-theory.dirac-field
+    zh: |
+      狄拉克场
+    en: |
+      Dirac field
+    brief: |
+      满足狄拉克方程的四分量量子场，同一时刻取反对易关系。它的量子是自旋$\frac12$的粒子和反粒子，能量都是正的。
+    definedIn: physics.quantum-field-theory.dirac-field
+    anchor: def-dirac-field
+  - id: physics.quantum-field-theory.spin-statistics-theorem
+    zh: |
+      自旋统计定理
+    en: |
+      spin–statistics theorem
+    brief: |
+      三维空间里，合相对论、能量有底、机会不为负、光锥外互不影响的量子场：自旋是整数的粒子是玻色子，整数加一半的是费米子。
+    definedIn: physics.quantum-field-theory.dirac-field
+    anchor: thm-spin-statistics
+  - id: physics.quantum-field-theory.charge-conjugation
+    zh: |
+      电荷共轭
+    en: |
+      charge conjugation
+    brief: |
+      把每个粒子换成它的反粒子，动量和自旋不动，记作 C。电磁作用这样换过以后不变，弱作用不然。
+    definedIn: physics.quantum-field-theory.dirac-field
+    anchor: def-charge-conjugation
+  - id: physics.quantum-field-theory.cpt-theorem
+    zh: |
+      CPT 定理
+    en: |
+      CPT theorem
+    brief: |
+      合相对论、作用写在一点上、能量有底的量子场，正反互换、空间反射、时间反演一起做，规律不变。正反粒子因此一样重，寿命相同。
+    definedIn: physics.quantum-field-theory.dirac-field
+    anchor: thm-cpt
