@@ -374,3 +374,30 @@ glossary:
       很低的温度下，金属的磁性、电阻等随$\frac1B$等间隔地来回变，间隔由费米面垂直于磁场的极大、极小截面积定。
     definedIn: physics.condensed-matter.fermi-surfaces
     anchor: def-quantum-oscillations
+  - id: physics.condensed-matter.cooper-pair
+    zh: |
+      库珀对
+    en: |
+      Cooper pair
+    brief: |
+      金属冷到超导时，费米面附近的电子靠一点吸引两个两个地结合成的对，电荷是$-2e$。最常见的一种，动量相反，自旋也相反。
+    definedIn: physics.condensed-matter.bcs-theory
+    anchor: def-cooper-pair
+  - id: physics.condensed-matter.bcs-theory
+    zh: |
+      BCS 理论
+    en: |
+      BCS theory
+    brief: |
+      1957 年提出的超导理论：电子靠晶格的振动得到一点吸引，结成库珀对，所有的对共用一个状态，由此推出超导的各种性质。
+    definedIn: physics.condensed-matter.bcs-theory
+    anchor: def-bcs-theory
+  - id: physics.condensed-matter.superconducting-gap
+    zh: |
+      超导能隙
+    en: |
+      superconducting gap
+    brief: |
+      BCS 理论里，从超导体最低的状态添出一个落单的电子，至少要的能量$\Delta$。拆开一对至少要$2\Delta$，有的书把后者叫能隙。
+    definedIn: physics.condensed-matter.bcs-theory
+    anchor: def-superconducting-gap
