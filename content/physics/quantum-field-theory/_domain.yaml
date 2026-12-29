@@ -389,3 +389,30 @@ glossary:
       真空里处处不是 0 的那个场，大小偏离真空值的起伏的量子，没有自旋。2012 年找到一种，质量约$125\,\mathrm{GeV}$。
     definedIn: physics.quantum-field-theory.spontaneous-symmetry-breaking
     anchor: def-higgs-boson
+  - id: physics.quantum-field-theory.fermi-constant
+    zh: |
+      费米常数
+    en: |
+      Fermi constant
+    brief: |
+      由 μ 子的寿命定出的弱作用常数$G_F$，约$1.166\times10^{-5}\,\mathrm{GeV^{-2}}$。能量远低于 W 的质量时，弱作用的快慢正比于它的平方。
+    definedIn: physics.quantum-field-theory.electroweak-theory
+    anchor: def-fermi-constant
+  - id: physics.quantum-field-theory.weak-mixing-angle
+    zh: |
+      弱混合角
+    en: |
+      weak mixing angle
+    brief: |
+      由${\tan\theta_W=\frac{g'}g}$定的角，$g$、$g'$是弱同位旋、弱超荷的耦合。它说光子和 Z 怎样由两种场混出来，${\sin^2\theta_W\approx0.231}$，要靠量。
+    definedIn: physics.quantum-field-theory.electroweak-theory
+    anchor: def-weak-mixing-angle
+  - id: physics.quantum-field-theory.standard-model
+    zh: |
+      标准模型
+    en: |
+      Standard Model
+    brief: |
+      颜色、左手粒子的成对、弱超荷三种规范场，加上三代夸克和轻子、一对标量场的理论，管强、弱、电磁三种作用，不含引力。
+    definedIn: physics.quantum-field-theory.electroweak-theory
+    anchor: def-standard-model

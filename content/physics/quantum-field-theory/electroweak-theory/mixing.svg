@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" width="600" height="340" font-size="14" fill="currentColor">
+  <!-- 原点 (250,190)。角 28.74°：cos=0.8768，sin=0.4808。Z 朝 (cos,-sin)，A 朝 (sin,cos)（B 轴朝上）。箭头长 130。
+       灰线平行于 A，沿 Z 方向每隔 36 画一条，半长 100。 -->
+  <g stroke="var(--muted, #9ca3af)" stroke-width="1" fill="none" opacity="0.8">
+    <path d="M201.9 277.7L298.1 102.3"/>
+    <path d="M233.5 295L329.7 119.6"/>
+    <path d="M265.1 312.3L361.3 136.9"/>
+    <path d="M296.7 329.6L392.9 154.2"/>
+    <path d="M170.3 260.4L266.5 85"/>
+    <path d="M138.7 243.1L234.9 67.7"/>
+    <path d="M107.1 225.8L203.3 50.4"/>
+  </g>
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <path d="M70 190L460 190M452 186L460 190L452 194"/>
+    <path d="M250 330L250 24M246 32L250 24L254 32"/>
+  </g>
+  <path d="M250 190L364 252.5M352 251.9L364 252.5L356.8 243" stroke="var(--accent, #2563eb)" stroke-width="3" fill="none"/>
+  <path d="M250 190L312.5 76M311.9 88L312.5 76L303 83.2" stroke="var(--good, #16a34a)" stroke-width="3" fill="none"/>
+  <path d="M300 190A50 50 0 0 1 293.8 214" stroke="currentColor" stroke-width="1.2" fill="none"/>
+  <path d="M250 140A50 50 0 0 1 274 146.2" stroke="currentColor" stroke-width="1.2" fill="none"/>
+  <text x="466" y="195">W³</text>
+  <text x="236" y="36" text-anchor="end">B</text>
+  <text x="372" y="262">Z</text>
+  <text x="320" y="72">A，光子</text>
+  <text x="418" y="220">两个角都是 28.7°</text>
+</svg>
