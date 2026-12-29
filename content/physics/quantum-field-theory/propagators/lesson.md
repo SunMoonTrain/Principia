@@ -213,7 +213,7 @@ ${t<0}$往上合拢，圈住另一个，得${\frac{e^{i\omega_0t}}{2\omega_0}}$�
 场是许多只振子，每个动量一只，频率是$E_p$。照抄就行。
 
 ::anchor{id="def-propagator"}
-自由的实:term[标量场]{id="physics.quantum-field-theory.scalar-field"}，${D_{\mathrm F}(x)=\mel0{T\hat\phi(x)\hat\phi(0)}0}$叫作它的:term[传播子]{id="physics.quantum-field-theory.propagator"}（propagator），也叫费曼传播子。$T$是编时（time ordering）：两个算符里，时刻晚的写在左边。复的场，第二个换成$\hat\phi^\dagger(0)$。
+自由的实:term[标量场]{id="physics.quantum-field-theory.scalar-field"}，${D_{\mathrm F}(x)=\mel0{T\hat\phi(x)\hat\phi(0)}0}$叫作它的:term[传播子]{id="physics.quantum-field-theory.propagator"}（propagator），也叫费曼传播子。$T$是:term[编时]{id="physics.quantum-field-theory.time-ordering"}（time ordering）：两个算符里，时刻晚的写在左边。复的场，第二个换成$\hat\phi^\dagger(0)$。
 
 读法：不管哪一头先，总是先放后收。
 

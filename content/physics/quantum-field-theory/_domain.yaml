@@ -236,3 +236,75 @@ glossary:
       假设真空里电子的负能状态一个一个全坐满，这一整片负能电子就是它。空出一个位子，看上去像一个带正电的粒子。
     definedIn: physics.quantum-field-theory.dirac-equation
     anchor: def-dirac-sea
+  - id: physics.quantum-field-theory.dirac-field
+    zh: |
+      狄拉克场
+    en: |
+      Dirac field
+    brief: |
+      满足狄拉克方程的四分量量子场，同一时刻取反对易关系。它的量子是自旋$\frac12$的粒子和反粒子，能量都是正的。
+    definedIn: physics.quantum-field-theory.dirac-field
+    anchor: def-dirac-field
+  - id: physics.quantum-field-theory.spin-statistics-theorem
+    zh: |
+      自旋统计定理
+    en: |
+      spin–statistics theorem
+    brief: |
+      三维空间里，合相对论、能量有底、机会不为负、光锥外互不影响的量子场：自旋是整数的粒子是玻色子，整数加一半的是费米子。
+    definedIn: physics.quantum-field-theory.dirac-field
+    anchor: thm-spin-statistics
+  - id: physics.quantum-field-theory.charge-conjugation
+    zh: |
+      电荷共轭
+    en: |
+      charge conjugation
+    brief: |
+      把每个粒子换成它的反粒子，动量和自旋不动，记作 C。电磁作用这样换过以后不变，弱作用不然。
+    definedIn: physics.quantum-field-theory.dirac-field
+    anchor: def-charge-conjugation
+  - id: physics.quantum-field-theory.cpt-theorem
+    zh: |
+      CPT 定理
+    en: |
+      CPT theorem
+    brief: |
+      合相对论、作用写在一点上、能量有底的量子场，正反互换、空间反射、时间反演一起做，规律不变。正反粒子因此一样重，寿命相同。
+    definedIn: physics.quantum-field-theory.dirac-field
+    anchor: thm-cpt
+  - id: physics.quantum-field-theory.time-ordering
+    zh: |
+      编时
+    en: |
+      time ordering
+    brief: |
+      把各带时刻的算符重排，时刻越晚越靠左，先发生的先作用。费米子的场每对调一次，多乘一个$-1$。
+    definedIn: physics.quantum-field-theory.decay-rates
+    anchor: def-time-ordering
+  - id: physics.quantum-field-theory.s-matrix
+    zh: |
+      散射矩阵
+    en: |
+      scattering matrix
+    brief: |
+      把碰以前很久和碰过以后很久的状态连起来的算符。它的矩阵元是由这样进来、变成那样出去的振幅，中间的经过不问。
+    definedIn: physics.quantum-field-theory.decay-rates
+    anchor: def-s-matrix
+  - id: physics.quantum-field-theory.invariant-amplitude
+    zh: |
+      不变振幅
+    en: |
+      invariant amplitude
+    brief: |
+      散射矩阵减去 1，再拿走$i(2\pi)^4$和管四维动量守恒的$\delta$函数，剩下的那个数。单粒子态乘了$\sqrt{2E}$，所以换惯性系不变。
+    definedIn: physics.quantum-field-theory.decay-rates
+    anchor: def-invariant-amplitude
+  - id: physics.quantum-field-theory.invariant-phase-space
+    zh: |
+      不变相空间
+    en: |
+      Lorentz-invariant phase space
+    brief: |
+      四维动量守恒许可的末态有多少，每个粒子数$\frac{\mathrm d^3p}{(2\pi)^32E}$，换惯性系不变。乘上振幅的平方再积分，用来算衰变率。
+    definedIn: physics.quantum-field-theory.decay-rates
+    anchor: def-invariant-phase-space

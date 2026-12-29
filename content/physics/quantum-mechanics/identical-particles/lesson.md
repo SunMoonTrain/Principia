@@ -100,7 +100,7 @@ $$
 ::anchor{id="def-spin-statistics"}
 由相对论的量子场论（quantum field theory）可以证明：自旋是整数的粒子是玻色子，自旋是整数加一半的粒子是费米子。这条定理叫作自旋统计定理（spin–statistics theorem）。
 
-至今见过的粒子都合这一条。1940 年，泡利（Wolfgang Pauli）给出了证明。这里不证，要用的理论还没有讲。
+至今见过的粒子都合这一条。1940 年，泡利（Wolfgang Pauli）给出了证明。这里不证。自旋 0 和$\frac12$的两种，见[狄拉克场](lesson:physics.quantum-field-theory.dirac-field#thm-spin-statistics)。
 
 原子、原子核由更小的粒子组成。把两个原子整个对调，就是把里面的粒子一对一对地对调，每对调一对费米子，变一次号。所以里面的费米子一共有偶数个，原子是玻色子。一共有奇数个，原子是费米子。
 

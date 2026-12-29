@@ -149,7 +149,7 @@ $$
 为什么单独起名：它比顺磁性强得太多。铁磁化到饱和时，${M\approx1.7\times10^6\,\mathrm{A/m}}$，大约是上面铝的十万倍。这就是磁铁吸得起铁钉、吸不动铜片和木块的原因。铜和木头是抗磁的，只受到极弱的推力。
 
 ::anchor{id="def-exchange-interaction"}
-让相邻磁矩排齐的，不是它们之间的磁力（那太弱了），而是量子力学的:term[交换作用]{id="physics.electromagnetism.exchange-interaction"}（exchange interaction）。
+[让相邻磁矩排齐的](lesson:physics.condensed-matter.spin-waves)，不是它们之间的磁力（那太弱了），而是量子力学的:term[交换作用]{id="physics.electromagnetism.exchange-interaction"}（exchange interaction）。
 
 既然自发排齐，为什么铁钉平常不是磁铁？1907 年，外斯（Pierre Weiss）提出：没有磁化的铁分成许多磁畴，方向各不相同，平均起来抵消。后来知道，加上磁场时，顺着磁场的磁畴长大，别的磁畴转向。
 

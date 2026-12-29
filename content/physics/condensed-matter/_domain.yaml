@@ -673,6 +673,98 @@ glossary:
       无序很弱，没有磁场和自旋-轨道耦合时，同一圈正着走和倒着走步调一致，电子回到原处的机会翻倍，电导因此变小一点。
     definedIn: physics.condensed-matter.anderson-localization
     anchor: def-weak-localization
+  - id: physics.condensed-matter.quantized-vortex
+    zh: |
+      量子涡旋
+    en: |
+      quantized vortex
+    brief: |
+      超流体里绕着一根细线的流动，线外处处不打转，绕线一圈的环量是$\frac hm$的整数倍。$m$是一个原子的质量，结成对的是一对的质量。
+    definedIn: physics.condensed-matter.quantized-vortices
+    anchor: def-quantized-vortex
+  - id: physics.condensed-matter.kosterlitz-thouless-transition
+    zh: |
+      科斯特利茨-索利斯转变
+    en: |
+      Kosterlitz–Thouless transition
+    brief: |
+      二维超流薄膜失去超流的转变：冷时涡旋一正一反绑成对，热过转变点，成对的散开，单个的涡旋满膜跑。
+    definedIn: physics.condensed-matter.quantized-vortices
+    anchor: def-kt-transition
+  - id: physics.condensed-matter.heisenberg-model
+    zh: |
+      海森伯模型
+    en: |
+      Heisenberg model
+    brief: |
+      各守一格的自旋，只有相邻的互相作用，每对的能量是$\frac J{\hbar^2}\hat{\vb S}_i\cdot\hat{\vb S}_j$。本站取$J<0$是拉齐，$J>0$是相反。
+    definedIn: physics.condensed-matter.spin-waves
+    anchor: def-heisenberg-model
+  - id: physics.condensed-matter.spin-wave
+    zh: |
+      自旋波
+    en: |
+      spin wave
+    brief: |
+      自旋排好了次序的晶体里，各格的自旋稍稍偏离原来的朝向，偏离的步调逐格错开固定的相位，这样传开的波。
+    definedIn: physics.condensed-matter.spin-waves
+    anchor: def-spin-wave
+  - id: physics.condensed-matter.magnon
+    zh: |
+      磁振子
+    en: |
+      magnon
+    brief: |
+      自旋波的一份能量，大小是$\hbar\omega$，$\omega$是它的角频率。铁磁体里每添一个，沿排齐方向的总自旋少$\hbar$。个数随温度变。
+    definedIn: physics.condensed-matter.spin-waves
+    anchor: def-spin-wave
+  - id: physics.condensed-matter.antiferromagnetism
+    zh: |
+      反铁磁性
+    en: |
+      antiferromagnetism
+    brief: |
+      没有外磁场时，自旋自己排成整齐重复的花样，各种朝向互相抵消，整块的磁矩是 0。最简单的花样是相邻的一正一反。
+    definedIn: physics.condensed-matter.spin-waves
+    anchor: def-antiferromagnetism
+  - id: physics.condensed-matter.neel-temperature
+    zh: |
+      尼尔温度
+    en: |
+      Néel temperature
+    brief: |
+      反铁磁性的花样在加热时散掉的温度。氧化锰约是$118\,\mathrm K$。
+    definedIn: physics.condensed-matter.spin-waves
+    anchor: def-antiferromagnetism
+  - id: physics.condensed-matter.josephson-junction
+    zh: |
+      约瑟夫森结
+    en: |
+      Josephson junction
+    brief: |
+      两块超导体之间隔着一小段弱的连接，如薄绝缘层。成对的电子过得去，不加电压时的电流由两边的相位差定。
+    definedIn: physics.condensed-matter.josephson-effect
+    anchor: def-josephson-junction
+  - id: physics.condensed-matter.josephson-effect
+    zh: |
+      约瑟夫森效应
+    en: |
+      Josephson effect
+    brief: |
+      两块弱连接的超导体之间，不加电压也有由相位差定的电流。加上恒定电压$V$，成对的电子给出频率为$\frac{2eV}h$的交流。
+    definedIn: physics.condensed-matter.josephson-effect
+    anchor: def-josephson-effect
+  - id: physics.condensed-matter.squid
+    zh: |
+      超导量子干涉仪
+    en: |
+      superconducting quantum interference device
+    abbr: |
+      SQUID
+    brief: |
+      接着约瑟夫森结的超导圈，用来量磁通量：过得了的电流或结上的电压，随穿过圈的磁通量变，每多$\frac h{2e}$重复一次。
+    definedIn: physics.condensed-matter.josephson-effect
+    anchor: def-squid
   - id: physics.condensed-matter.hall-resistance
     zh: |
       霍尔电阻
