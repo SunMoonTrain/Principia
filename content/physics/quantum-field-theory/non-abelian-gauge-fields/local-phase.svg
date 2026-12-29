@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 250" width="660" height="250" font-size="14" fill="currentColor">
+  <!-- 圆心 x=150+66i，半径 24，箭头总长 36，过圆心。下一行顺时针转 0、20、50、90、70、40、40、10 度。 -->
+  <text x="8" y="66">大家用</text>
+  <text x="8" y="88">一个约定</text>
+  <text x="8" y="195">各处各定</text>
+  <text x="8" y="236">差多少</text>
+  <g stroke="currentColor" stroke-width="1.8" fill="none">
+    <circle cx="150" cy="70" r="24" stroke-width="1.2"/><path d="M150 88L150 52M155 60L150 52L145 60"/>
+    <circle cx="216" cy="70" r="24" stroke-width="1.2"/><path d="M216 88L216 52M221 60L216 52L211 60"/>
+    <circle cx="282" cy="70" r="24" stroke-width="1.2"/><path d="M282 88L282 52M287 60L282 52L277 60"/>
+    <circle cx="348" cy="70" r="24" stroke-width="1.2"/><path d="M348 88L348 52M353 60L348 52L343 60"/>
+    <circle cx="414" cy="70" r="24" stroke-width="1.2"/><path d="M414 88L414 52M419 60L414 52L409 60"/>
+    <circle cx="480" cy="70" r="24" stroke-width="1.2"/><path d="M480 88L480 52M485 60L480 52L475 60"/>
+    <circle cx="546" cy="70" r="24" stroke-width="1.2"/><path d="M546 88L546 52M551 60L546 52L541 60"/>
+    <circle cx="612" cy="70" r="24" stroke-width="1.2"/><path d="M612 88L612 52M617 60L612 52L607 60"/>
+  </g>
+  <g stroke="var(--accent, #2563eb)" stroke-width="2.2" fill="none">
+    <circle cx="150" cy="190" r="24" stroke-width="1.2"/><path d="M150 208L150 172M155 180L150 172L145 180"/>
+    <circle cx="216" cy="190" r="24" stroke-width="1.2"/><path d="M209.8 206.9L222.2 173.1M224.1 182.3L222.2 173.1L214.7 178.9"/>
+    <circle cx="282" cy="190" r="24" stroke-width="1.2"/><path d="M268.2 201.6L295.8 178.4M292.9 187.4L295.8 178.4L286.4 179.7"/>
+    <circle cx="348" cy="190" r="24" stroke-width="1.2"/><path d="M330 190L366 190M358 195L366 190L358 185"/>
+    <circle cx="414" cy="190" r="24" stroke-width="1.2"/><path d="M397.1 196.2L430.9 183.8M425.1 191.3L430.9 183.8L421.7 181.9"/>
+    <circle cx="480" cy="190" r="24" stroke-width="1.2"/><path d="M468.4 203.8L491.6 176.2M490.3 185.6L491.6 176.2L482.6 179.1"/>
+    <circle cx="546" cy="190" r="24" stroke-width="1.2"/><path d="M534.4 203.8L557.6 176.2M556.3 185.6L557.6 176.2L548.6 179.1"/>
+    <circle cx="612" cy="190" r="24" stroke-width="1.2"/><path d="M608.9 207.7L615.1 172.3M618.7 181L615.1 172.3L608.8 179.3"/>
+  </g>
+  <text x="183" y="236" text-anchor="middle">+20°</text>
+  <text x="249" y="236" text-anchor="middle">+30°</text>
+  <text x="315" y="236" text-anchor="middle">+40°</text>
+  <text x="381" y="236" text-anchor="middle">−20°</text>
+  <text x="447" y="236" text-anchor="middle">−30°</text>
+  <text x="513" y="236" text-anchor="middle">0°</text>
+  <text x="579" y="236" text-anchor="middle">−30°</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 250" width="660" height="250" font-size="14" fill="currentColor">
+  <!-- 三幅，中心 x=110、330、550。一个胶子画成相距 10 的两条线，箭头是颜色走的方向。 -->
+  <g stroke="currentColor" stroke-width="2" fill="none">
+    <path d="M20 195L110 155L200 195"/>
+    <path d="M66.5 179.2L72 171.9L62.9 171M153.9 179.4L163 178.6L157.5 171.2"/>
+    <path d="M110 155Q120 148 110 140Q100 132 110 125Q120 118 110 110Q100 102 110 95Q120 88 110 80Q100 72 110 65Q120 58 110 50"/>
+  </g>
+  <text x="110" y="36" text-anchor="middle">光子，不带电</text>
+  <text x="20" y="215">电子</text>
+  <text x="200" y="215" text-anchor="end">电子</text>
+
+  <g stroke="#dc2626" stroke-width="2.4" fill="none">
+    <path d="M240 195L325 155L325 50"/>
+    <path d="M284.7 179L290 171.5L280.9 170.8M321 88L325 80L329 88"/>
+    <path d="M555 50L555 127.1L621.8 165.7"/>
+    <path d="M551 92L555 100L559 92M585.1 149.1L594 149.6L589.1 142.1"/>
+  </g>
+  <g stroke="#16a34a" stroke-width="2.4" fill="none">
+    <path d="M335 50L335 155L420 195"/>
+    <path d="M331 112L335 120L339 112M375.9 179.2L385 178.5L379.7 171"/>
+    <path d="M478.2 165.7L545 127.1L545 50"/>
+    <path d="M541 78L545 70L549 78M486.3 165.7L491.2 158.2L482.3 158.7"/>
+  </g>
+  <g stroke="var(--accent, #2563eb)" stroke-width="2.4" fill="none">
+    <path d="M616.8 174.3L550 135.8L483.2 174.3"/>
+    <path d="M615.3 168.8L606.4 168.3L611.3 175.8M511.3 162.8L502.4 163.3L507.3 155.8"/>
+  </g>
+  <text x="330" y="36" text-anchor="middle">胶子</text>
+  <text x="240" y="215">红夸克</text>
+  <text x="420" y="215" text-anchor="end">绿夸克</text>
+  <text x="298" y="108">红</text>
+  <text x="348" y="108">绿</text>
+  <text x="550" y="36" text-anchor="middle">胶子</text>
+  <text x="482" y="200" text-anchor="middle">胶子</text>
+  <text x="618" y="200" text-anchor="middle">胶子</text>
+  <text x="572" y="108">红</text>
+  <text x="514" y="108">绿</text>
+  <text x="550" y="168" text-anchor="middle">蓝</text>
+  <text x="110" y="242" text-anchor="middle">电子放出光子</text>
+  <text x="330" y="242" text-anchor="middle">夸克放出胶子</text>
+  <text x="550" y="242" text-anchor="middle">三个胶子碰在一点</text>
+</svg>

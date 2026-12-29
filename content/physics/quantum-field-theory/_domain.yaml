@@ -272,3 +272,39 @@ glossary:
       合相对论、作用写在一点上、能量有底的量子场，正反互换、空间反射、时间反演一起做，规律不变。正反粒子因此一样重，寿命相同。
     definedIn: physics.quantum-field-theory.dirac-field
     anchor: thm-cpt
+  - id: physics.quantum-field-theory.gauge-principle
+    zh: |
+      规范原理
+    en: |
+      gauge principle
+    brief: |
+      要求一种本来处处转得一样多的对称，可以在每一处、每一刻各转各的，规律仍不变。电子的相位照这样要求，就得添上电磁场。
+    definedIn: physics.quantum-field-theory.non-abelian-gauge-fields
+    anchor: def-gauge-principle
+  - id: physics.quantum-field-theory.covariant-derivative
+    zh: |
+      协变导数
+    en: |
+      covariant derivative
+    brief: |
+      规范场论里的$D_\mu$：普通导数添上规范场的一项，例如$\partial_\mu+iqA_\mu$。各处改约定时，$D_\mu\psi$和$\psi$变得一样。
+    definedIn: physics.quantum-field-theory.non-abelian-gauge-fields
+    anchor: def-gauge-principle
+  - id: physics.quantum-field-theory.yang-mills-field
+    zh: |
+      杨-米尔斯场
+    en: |
+      Yang–Mills field
+    brief: |
+      约定用行列式为 1 的$n$阶酉矩阵（$n\ge2$）来改的规范场。场强多出$ig[A_\mu,A_\nu]$，所以没有物质时，它也是自己的源。
+    definedIn: physics.quantum-field-theory.non-abelian-gauge-fields
+    anchor: def-yang-mills-field
+  - id: physics.quantum-field-theory.gluon
+    zh: |
+      胶子
+    en: |
+      gluon
+    brief: |
+      夸克的三种颜色各处各定，带出的杨-米尔斯场的量子，自旋是 1，独立的有 8 种。它自己带颜色，会放出别的胶子。
+    definedIn: physics.quantum-field-theory.non-abelian-gauge-fields
+    anchor: def-gluon
