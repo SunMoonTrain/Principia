@@ -1,9 +1,12 @@
 // 独立验算 physics.quantum-field-theory.spontaneous-symmetry-breaking 的 p1–p4（简单题、中等题）。
 // 第 1 题不数「动得了谷底的转法」：把三支箭头的三种转法写成矩阵，直接排出规范场的质量平方矩阵，
 //   再排出标量场在谷底的二阶导数矩阵，数本征值是 0 的有几个；第二个标量场的势里放一项 (Φ·Χ)²，让两支箭头不共线。
-// 第 2 题在两边各用数值找最低点、数值求二阶导数，不用「√2 倍」；
+// 第 2 题（1）给势能添上偏爱平面的一项，数值找最低点、数值求二阶导数，数本征值是 0 的有几个；
+//   再换一种办法：逐一试三种转法，先看哪几种不改动势能，再看其中哪几种挪得动最低点。
+//   （2）在两边各用数值找最低点、数值求二阶导数，不用「√2 倍」；再沿径向扫一遍势能，由谷底附近的小振动周期核一次。
 // 第 3 题先由 π 定比例系数，再对分解出奇异夸克的质量，η 按三种夸克的机会取平均；
 // 第 4 题把墙的剖面 h(x) 用龙格–库塔法解出来，梯度能和势能沿 x 直接积分，不用面密度的公式。
+//   前两问取对数、四舍五入到整数。再用张力的式子 ∫√(2V)dh 数值积分核一次。
 //   第 (3) 问不用「正比于 v 的立方」：每个 v 重新解一次墙，对分到墙和物质一样重。
 // 单独运行：npx tsx tools/verify/physics.quantum-field-theory.spontaneous-symmetry-breaking.ts
 
@@ -104,9 +107,49 @@ function countParticles(V: (f: Vec) => number, start: Vec): [number, number, num
   return [heavy, 3 - heavy, low.length - flat];
 }
 
+/** 晶体的势能：a/2 Φ² + c/4 Φ⁴，再加 d/2 Φ₃²（d > 0 时偏爱 1、2 轴的平面）。 */
+const crystal = (a: number, c: number, d: number) => (f: Vec): number =>
+  (a / 2) * dot(f, f) + (c / 4) * dot(f, f) ** 2 + (d / 2) * f[2]! ** 2;
+
+/** 偏爱一个平面时从 0 起步的波有几种：一次数二阶导数矩阵里的 0，一次数「不改动势能、又挪得动最低点」的转法。 */
+function softModes(a: number, c: number, d: number): { flat: number; broken: number } {
+  const V = crystal(a, c, d);
+  const low = minimum(V, [0.3, 0.5, 0.2]);
+  const flat = eigenvalues(hessian(V, low)).filter((v) => Math.abs(v) < 1e-3).length;
+  const samples: Vec[] = [[0.3, 0.7, -0.4], [1.1, -0.2, 0.6], [-0.5, 0.9, 1.3]];
+  const kept = turns.filter((t) =>
+    samples.every((f) => {
+      const s = 1e-4;
+      const move = apply(t, f);
+      const up = V(f.map((v, i) => v + s * move[i]!));
+      const down = V(f.map((v, i) => v - s * move[i]!));
+      return Math.abs(up - down) / (2 * s) < 1e-6;
+    }),
+  );
+  const broken = kept.filter((t) => Math.sqrt(dot(apply(t, low), apply(t, low))) > 1e-3).length;
+  return { flat, broken };
+}
+
+/** 沿径向放手小振一回，由四分之一周期得角频率，也就是造一份的能量。 */
+function radialFrequency(a: number, c: number): number {
+  const force = (r: number): number => -(a * r + c * r ** 3);
+  const bottom = Math.sqrt(-a / c);
+  let r = bottom * 1.0005;
+  let p = 0;
+  let t = 0;
+  const dt = 1e-4;
+  while (r > bottom) {
+    p += (dt / 2) * force(r);
+    r += dt * p;
+    p += (dt / 2) * force(r);
+    t += dt;
+  }
+  return Math.PI / 2 / (t - (bottom - r) / Math.abs(p));
+}
+
 /** V = a/2 Φ² + c/4 Φ⁴ 的三种波起步的能量（质量），由数值最低点和数值二阶导数得。 */
 function gaps(a: number, c: number): Vec {
-  const V = (f: Vec): number => (a / 2) * dot(f, f) + (c / 4) * dot(f, f) ** 2;
+  const V = crystal(a, c, 0);
   const low = minimum(V, [0.3, 0.5, 0.2]);
   return eigenvalues(hessian(V, low)).map((v) => Math.sqrt(Math.max(0, v)));
 }
@@ -158,9 +201,9 @@ export const verification: Verification = {
   lesson: 'physics.quantum-field-theory.spontaneous-symmetry-breaking',
   notes: {
     p1: '一支箭头：规范场的质量平方矩阵有两个不是 0、一个是 0；两支不共线的箭头：三个都不是 0，标量场 6 个方向里 3 个平、3 个有坡。两支共线时仍剩一种没有质量，所以「不在一条直线上」这个条件少不得。',
-    p2: '压过头以后两种从 0 起步，剩下一种 0.9192 meV。照题面填 0.92 判对；填 0.65（一样大）、0.46（÷√2）、1.30（×2）判错。',
+    p2: '偏爱一个平面时，压过头以后只有一种从 0 起步；不计偏爱时最重的一种 0.9192 meV。照题面填 1、0.92 判对；头一个数填 2（当成球面）判错，第二个数填 0.65（一样大）、0.46（÷√2）、1.30（×2）判错。',
     p3: '26.0 和 567 MeV。照题面填判对。用带电的 π 会得 24.2，不取平方得 6.3，η 当成纯奇异偶素得 688，都判错。',
-    p4: 'A4 纸那么大的墙约 1.44×10¹⁰ 千克，合 2.4 座金字塔；横切可见宇宙的墙是物质的 1.55×10¹¹ 倍；v 至多约 46 MeV。照题面填 2.4、1.5 或 1.6、46 判对。墙的一半能量落在约质子直径千分之一的厚度里，说「千分之几」是量级。',
+    p4: 'A4 纸那么大的墙 1.44×10¹⁰ 千克，对数 10.16，取 10；横切可见宇宙的墙是物质的 1.55×10¹¹ 倍，对数 11.19，取 11；v 至多约 46 MeV。照题面填 10、11、46 判对，前两个差 1 就判错。填对数本身（10.2、11.2）也判对。墙的一半能量落在约质子直径千分之一的厚度里，说「千分之几」是量级。',
   },
   compute() {
     // p1
@@ -182,7 +225,10 @@ export const verification: Verification = {
     const after = gaps(-(0.65 ** 2), strength);
     const again = gaps(-(0.65 ** 2), 2.3);
     agree(after[2]!, again[2]!, 'p2：和 c 无关', 1e-4);
-    const zero = after.filter((v) => v < 0.02).length;
+    agree(radialFrequency(-(0.65 ** 2), strength), after[2]!, 'p2：径向小振动的频率就是最重一种的能量', 1e-3);
+    const soft = softModes(-(0.65 ** 2), strength, 0.79 ** 2 - 0.65 ** 2);
+    check(soft.flat === soft.broken, 'p2：数二阶导数和数转法，得数一样');
+    check(softModes(-(0.65 ** 2), strength, 0).flat === 2, 'p2：不偏爱平面时才是两种');
 
     // p3：m² = B(m₁ + m₂)。上、下的平均取作 1
     const B = 134.98 ** 2 / 2;
@@ -205,7 +251,14 @@ export const verification: Verification = {
     const perArea = (density: number): number => (density * kg) / metre ** 2;
     const widthInProtons = (higgs.width * metre) / 1.68e-15;
     check(widthInProtons > 5e-4 && widthInProtons < 9e-3, 'p4：墙厚是质子的千分之几');
-    const sheets = (perArea(higgs.density) * 0.21 * 0.297) / 6.0e9;
+    const sheet = perArea(higgs.density) * 0.21 * 0.297;
+    let tension = 0;
+    const cells = 20000;
+    for (let i = 0; i < cells; i++) {
+      const h = -v + ((i + 0.5) * 2 * v) / cells;
+      tension += Math.sqrt((lambda / 2) * (h * h - v * v) ** 2) * ((2 * v) / cells);
+    }
+    agree(tension, higgs.density, 'p4：∫√(2V)dh 和沿 x 积分的能量一样', 1e-3);
     const disc = Math.PI * 4.4e26 ** 2;
     const ratio = (perArea(higgs.density) * disc) / 9.1e53;
     let small = 1e-3;
@@ -219,9 +272,9 @@ export const verification: Verification = {
 
     return {
       p1: { type: 'tuple', value: [one[0], one[1], two[1], two[2]] },
-      p2: { type: 'tuple', value: [zero, after[2]!] },
+      p2: { type: 'tuple', value: [soft.flat, after[2]!] },
       p3: { type: 'tuple', value: [strange, eta] },
-      p4: { type: 'tuple', value: [sheets, ratio / 1e11, top] },
+      p4: { type: 'tuple', value: [Math.round(Math.log10(sheet)), Math.round(Math.log10(ratio)), top] },
     };
   },
 };
