@@ -134,10 +134,10 @@ const accepts = (x: number, a: number, rel: number, abs: number) => Math.abs(x -
 export const verification: Verification = {
   lesson: 'physics.condensed-matter.mott-insulators',
   notes: {
-    p1: '5 格 5 个玻色子的一排，126 种摆法全列。慢慢加深再放浅，正中亮斑的亮度由 4.7 降到 0.9 又回到 4.7；加深以前先把各格的相位打乱，加深再放浅，只到 1.4，回不来，所以 A 对不上。深格子里加斜坡，相邻两格的高低差等于 U 时才搅得动，0.25、0.75、1.25、1.5 倍处都不到它的十分之一，所以 E 对不上。B、D 只说格子的性质，C 是他自己的说法，都不冲突。',
-    p2: '两格的矩阵求出不平行和平行差多少，t 按 r 的 -n 次方变，逐个 n 试，只有 n = 5 给出体积的 -10/3 次方。边长乘 0.98，1.2239，填 1.22。把 2% 当成体积得 1.07，只算 r 的 -5 次方得 1.11，都判错；按一次近似得 1.20，也判错。',
+    p1: '5 格 5 个玻色子的一排，126 种摆法全列。慢慢加深再放浅，正中亮斑的亮度由 4.7 降到 0.9 又回到 4.7；加深以前先把各格的相位打乱，加深再放浅，只到 1.4，回不来，所以 A 对不上。深格子里加斜坡，相邻两格的高低差等于 U 时才搅得动，0.25、0.75、1.25、1.5 倍处都不到它的十分之一，所以 E 对不上。B、D 只说格子的性质；C 说打乱的那一团加深后模糊、放浅也不回来，正是质疑预言的样子，都不冲突。',
+    p2: '两格的矩阵求出不平行和平行差多少，t 按 r 的 -n 次方变，逐个 n 试，只有 n = 5 给出体积的 -10/3 次方。每条边压短多少，拿两格的矩阵二分，让差变成 293/118 倍，得 8.69%；直接解体积的幂律也是它。填 8.7。答成体积的 23.9、只算 r 的 -5 次方得 16.6、按一次近似得 14.8、用对数近似得 9.1，都判错。远一成，跳动由矩阵的差开平方，62.1%，填 62.1；答成 J 的 38.6 判错。',
     p3: '两格两个电子的 6 种摆法全列，对角化后数同一格的机会，再二分求 t。0.971、0.433、12.5。漏掉两条路的 2 倍（把 16 写成 4）得 0.248、0.866、25，都判错。',
-    p4: '一个原子的能量把 k 逐点扫，两个相加，最高 12、4；相隔 r 的方程在 r 从 -60 到 60 上对角化，最高的一个是 5，波越远越小。5 > 4，散不了。只算一个原子得 6、2，判错。',
+    p4: '一个原子的能量把 k 逐点扫，两个相加，最高 12、4；相隔 r 的方程在 r 从 -60 到 60 上对角化，最高的一个是 5，波越远越小。5 > 4，散不了。直线上的门槛：格子取到相隔 2000，U 取 3、1、0.5、0.2、0.1，最高的一个都高过 4；U = 0 时不高过。把 E² 对 U² 外推到 E = 4，落在 U = 0。所以门槛是 0。只算一个原子得 6、2，猜门槛是 4，都判错。解答里两个原子在同一格的机会，由本征矢和能量随 U 的变化两头算，U = 3 时 0.6，U = 1 时 0.2425，都合 U/E。',
   },
   compute() {
     // ---------- p1 ----------
@@ -161,7 +161,6 @@ export const verification: Verification = {
     }
     console.log(`    p1 亮斑：浅 ${spot(start).toFixed(2)}，深 ${spot(deep).toFixed(2)}，放浅 ${spot(back).toFixed(2)}；打乱后深 ${mixedDeep.toFixed(2)}，放浅 ${mixedBack.toFixed(2)}`);
     const returns = spot(back) > 0.95 * spot(start) && spot(deep) < 0.4 * spot(start);
-    check(mixedBack < 0.6 * spot(start), 'p1：打乱了的放浅也回不来');
     // 斜坡：从深格子的最低态出发，走一段时间，看排斥能加了多少份 U
     const rest = ground(hopB, repB);
     const stirred = (ratio: number) => {
@@ -176,7 +175,8 @@ export const verification: Verification = {
     const response = [0.25, 0.75, 1, 1.25, 1.5].map(stirred);
     console.log(`    p1 斜坡取 U 的 0.25、0.75、1、1.25、1.5 倍，搅动 ${response.map((x) => x.toFixed(3)).join('、')}`);
     const picky = response.every((x, i) => i === 2 || x < 0.1 * response[2]);
-    const p1 = chosen([returns, false, mixedDeep > 0.6 * spot(start), false, picky]);
+    // C 只在打乱的那一团没有模糊，或者放浅又亮回来时，才和质疑冲突
+    const p1 = chosen([returns, false, mixedDeep > 0.6 * spot(start) || mixedBack > 0.6 * spot(start), false, picky]);
 
     // ---------- p2 ----------
     const split = (r: number, n: number) => {
@@ -185,8 +185,14 @@ export const verification: Verification = {
     };
     const powers = Array.from({ length: 12 }, (_x, i) => i + 1).filter((n) => Math.abs(Math.log(split(0.99, n) / split(1.01, n)) / Math.log((0.99 / 1.01) ** 3) + 10 / 3) < 1e-3);
     check(powers.length === 1, 'p2：只有一个整数 n 合得上');
-    const hotter = (0.98 ** 3) ** (-10 / 3);
-    agree(split(0.98, powers[0]) / split(1, powers[0]), hotter, 'p2：两种算法一致', 1e-4);
+    // 边长乘 x，差要变成 293/118 倍：矩阵二分，和体积的幂律直接解
+    const shorter = solve((x) => split(1, powers[0]) - (118 / 293) * split(x, powers[0]), 0.5, 1);
+    const squeeze = 100 * (1 - Math.cbrt((293 / 118) ** (-3 / 10)));
+    agree(100 * (1 - shorter), squeeze, 'p2：两种算法一致', 1e-4);
+    const farther = 100 * 1.1 ** -powers[0];
+    agree(100 * Math.sqrt(split(1.1, powers[0]) / split(1, powers[0])), farther, 'p2：远一成，跳动剩几成', 1e-4);
+    check(accepts(8.7, squeeze, 1e-3, 0.05) && accepts(62.1, farther, 1e-3, 0.05), 'p2：照题面的位数填');
+    check([23.9, 16.6, 14.8, 9.1].every((x) => !accepts(x, squeeze, 1e-3, 0.05)) && !accepts(38.6, farther, 1e-3, 0.05), 'p2：常见的错判错');
 
     // ---------- p3 ----------
     const quarter = solve((t) => together(t, 1) - 0.25, 0.01, 5);
@@ -204,11 +210,41 @@ export const verification: Verification = {
     const wave = vectors[last].map(Math.abs);
     check(values[last - 1] < 2 * top && wave[R] > wave[R + 1] && wave[R + 1] > wave[R + 5], 'p4：只有一个状态在散开的能量之上，离得越远越小');
 
+    // 门槛：U 越来越小，拆不开的状态一直都在。铺开的长度约 4/U 格，格子要取得比它长得多
+    const highest = (U: number, L: number) => {
+      // 相隔 r 和 -r 一样，只留 r ≥ 0，对角化三对角矩阵：数本征值个数再二分
+      const above = (E: number) => {
+        let count = 0;
+        let d = 1;
+        for (let r = L; r >= 0; r--) {
+          const off = r === L ? 0 : r === 0 ? 8 : 4;
+          d = (r === 0 ? U : 0) - E - off / d;
+          if (d > 0) count++;
+        }
+        return count;
+      };
+      return solve((E) => (above(E) > 0 ? -1 : 1), 0, 20);
+    };
+    const small = [3, 1, 0.5, 0.2, 0.1];
+    const energies = small.map((U) => highest(U, 2000));
+    console.log(`    p4 直线上 U 取 ${small.join('、')}，最高的能量 ${energies.map((e) => e.toFixed(5)).join('、')}；U 取 0 时 ${highest(0, 2000).toFixed(5)}`);
+    check(energies.every((e, i) => e > 2 * top && Math.abs(e - Math.hypot(small[i], 4)) < 1e-6) && highest(0, 2000) <= 2 * top, 'p4：直线上只要 U > 0 就有拆不开的状态');
+    // 门槛：拿最小的两个 U 作 E² 对 U² 的直线，外推到 E = 4，看 U² 落在哪里
+    const [u, v] = [small[4] ** 2, small[3] ** 2];
+    const [p, q] = [energies[4] ** 2 - 16, energies[3] ** 2 - 16];
+    const crossing = u - (p * (v - u)) / (q - p);
+    check(Math.abs(crossing) < 1e-5, 'p4：外推的门槛是 0');
+    const threshold = Math.round(Math.sqrt(Math.abs(crossing)) * 100) / 100;
+    // 解答里的机会 U/E：一头读本征矢正中那一份的平方，一头看能量随 U 变得多快（正是同一格的机会）
+    const inside = (U: number) => (highest(U + 1e-3, 2000) - highest(U - 1e-3, 2000)) / 2e-3;
+    console.log(`    p4 同一格的机会：U 取 3 时 ${(wave[R] ** 2).toFixed(4)}、${inside(3).toFixed(4)}，U 取 1 时 ${inside(1).toFixed(4)}`);
+    check(Math.abs(wave[R] ** 2 - 0.6) < 1e-6 && Math.abs(inside(3) - 0.6) < 1e-4 && Math.abs(inside(1) - 1 / energies[1]) < 1e-4, 'p4：落在粘着的状态里的机会是 U/E');
+
     return {
       p1: { type: 'choice', value: p1 },
-      p2: { type: 'tuple', value: [hotter, powers[0]] },
+      p2: { type: 'tuple', value: [squeeze, powers[0], farther] },
       p3: { type: 'tuple', value: [rare, quarter, nearly] },
-      p4: { type: 'tuple', value: [3 * 2 * top, 2 * top, values[last]] },
+      p4: { type: 'tuple', value: [3 * 2 * top, 2 * top, values[last], threshold] },
     };
   },
 };
