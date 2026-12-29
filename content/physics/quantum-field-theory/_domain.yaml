@@ -445,3 +445,21 @@ glossary:
       颜色、左手粒子的成对、弱超荷三种规范场，加上三代夸克和轻子、一对标量场的理论，管强、弱、电磁三种作用，不含引力。
     definedIn: physics.quantum-field-theory.electroweak-theory
     anchor: def-standard-model
+  - id: physics.quantum-field-theory.mixing-matrix
+    zh: |
+      混合矩阵
+    en: |
+      mixing matrix
+    brief: |
+      质量确定的一组粒子和被 W 配成对的一组之间差的酉矩阵，夸克、中微子各有一个。W 把谁变成谁，快慢里乘着对应一格模的平方。
+    definedIn: physics.quantum-field-theory.flavor-mixing
+    anchor: def-mixing-matrix
+  - id: physics.quantum-field-theory.cp-violation
+    zh: |
+      CP 破坏
+    en: |
+      CP violation
+    brief: |
+      把粒子都换成反粒子，再把空间左右、上下、前后都翻过来，规律变了样。1964 年在 K 介子的衰变里头一次看到。
+    definedIn: physics.quantum-field-theory.flavor-mixing
+    anchor: def-cp-violation
