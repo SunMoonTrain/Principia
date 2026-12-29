@@ -74,10 +74,10 @@ function meanExact(R: number, sheets: number): number {
 export const verification: Verification = {
   lesson: 'physics.condensed-matter.anderson-localization',
   notes: {
-    p1: '（1）题面的 0.046 和 1.0% 两种起点各算一遍，都是 10%。猜「拿走一半，透过一半」会得 2%、50%，判错。（2）每张让光少掉的份额里扣掉吃掉的 0.27%，剩下的是两个面弹回的 4.2%；一百张的厚度一层层吃过去，再扣掉两个面。73%。把 0.046 全当作弹回，或直接用一百张的吸收 76%，前一个取两位仍是 73%，后一个判错。',
-    p2: '每片写成 2×2 的复矩阵相乘。A：镜子放在 0、20、40 张之后，对空隙的相位取平均，ln T 的平均一样。B：每层折射率、厚薄都乱取的 200 摞，从左从右照，相差在舍入误差以内。C：120 张的平均用不抽样的准数，1.03%，是 0.45% 的两倍多；60 张准数 6.71%。D：两摞各取三种内部排法，把当中空隙扫一圈，最大的透射是 1。E：取三条形状不同、都在门槛处为 0 且单调上升的 β，从门槛以下出发放大十倍，g 都变小。所以 B、D。',
-    p3: '（1）半径 0.5 微米的圆里磁通从 0 加到半个 h/e，两条绕行方向相反的路相位差走完一整圈，二分出磁场，2.63 mT。按一整个 h/e 算得 5.27，拿直径当半径得 0.658，都判错。（2）5000 个随机相位的摆动相加，对相位取方均根再除以 5000 个圈的总电阻，1.41%。当成除以 5000 得 0.02，判错。',
-    p4: '（1）一片片乘，对每个空隙的相位逐点取平均，3.7%。按光线来回弹算得 22.5%，判错。（2）每添一片都把空隙扫一圈取最小的透射：7 片 5.8%，8 片 3.2%，所以 8 片。照（1）没有舍入的 3.74% 比，也是 8 片。',
+    p1: '（1）设 50 张透过 x，两个 50 张乱叠，对数相加得 1.0%，二分出 x = 10%；由他们论文里的 0.046 另算一遍，也是 10%。猜「拿走一半，光加倍」得 2%，或 50%，判错。（2）单张少掉的 4.5% 里扣掉吃掉的 0.27%，剩下的是两个面弹回的；一百张的厚度一层层吃过去，再扣掉两个面。73%。只算吸收得 76%，判错。',
+    p2: '每片写成 2×2 的复矩阵相乘。A：随手叠 10 张、60 张，随手抽走一张，约 39%、43% 的机会反而变暗；两张调到最合时透过 100%，抽走一张剩 92%。B：每层折射率、厚薄都乱取的 200 摞，从左从右照，相差在舍入误差以内。C：120 张的平均用不抽样的准数，1.03%，是 0.45% 的两倍多；60 张准数 6.71%。D：两摞各取三种内部排法，把当中空隙扫一圈，最大的透射是 1。E：取三条形状不同、都在门槛处为 0 且单调上升的 β，从门槛以下出发放大十倍，g 都变小。所以 B、D。',
+    p3: '（1）半径 0.5 微米的圆里把 2.6 毫特一圈圈积出磁通量；单个电子绕一圈多出的相位除以 2π，就是 h/e 的几倍，0.49。拿直径当半径得 1.97，按 h/2e 数得 0.99，都判错。断案另查：正着、倒着两路拨开的相位除以 2π 约是 1，单个电子就够。（2）5000 个随机相位的摆动相加，对相位取方均根再除以 5000 个圈的总电阻，1.41%。当成除以 5000 得 0.02，判错。',
+    p4: '（1）每添一片都把空隙扫一圈取最小的透射：7 片 5.8%，8 片 3.2%，所以 8 片。题面的 3.7% 由 37 片一片片乘、对每个空隙的相位逐点取平均，3.74%，照它比也是 8 片。（2）8 片同样逐点取平均，49.1%。按光线来回弹算得 57%，拿排齐的 3.2% 填，都判错。',
   },
   compute() {
     // ---------- 工具先对一遍 ----------
@@ -89,9 +89,12 @@ export const verification: Verification = {
     const pile = (R: number, n: number): M2 => chain(Array.from({ length: n }, () => [gap(2 * Math.PI * random()), sheet(R)]).flat());
 
     // ---------- p1 ----------
-    const half = 100 * Math.exp(-0.046) ** 50;
-    agree(half, 100 * Math.sqrt(0.01), 'p1（1）：由 1.0% 开方也一样', 5e-3);
-    const lost = 1 - Math.exp(-0.046); // 一张让光少掉的份额
+    // 两个 50 张之间的空隙乱取，对数相加：找单独一半透过多少，合起来的 ln T 平均正好是 ln 0.01
+    const meanLog = (a: number, b: number): number => circleMean((phi) => Math.log((a * b) / (1 + (1 - a) * (1 - b) - 2 * Math.sqrt((1 - a) * (1 - b)) * Math.cos(phi))));
+    const half = 100 * bisectN((x) => meanLog(x, x) - Math.log(0.01), 0.01, 0.9, 80);
+    agree(half, 100 * Math.exp(-0.046) ** 50, 'p1（1）：由论文里的 0.046 算也一样', 5e-3);
+    const lost = 1 - 0.955; // 一张让光少掉的份额
+    agree(0.955, Math.exp(-0.046), 'p1：单张的数', 1e-3);
     const bounced = 1 - (1 - lost) / (1 - 0.0027); // 扣掉吃掉的，剩下是弹回的
     let block = 100 * (1 - bounced);
     for (let i = 0; i < 100; i++) block *= 1 - 0.0027;
@@ -99,20 +102,25 @@ export const verification: Verification = {
     check(accepts(block, 73, 0.5) && !accepts(block, 76, 0.5) && !accepts(block, 95, 0.5), 'p1（2）：照两位有效数字填');
 
     // ---------- p2 ----------
-    // A：前 k 张、镜子、后 40−k 张。空隙的相位逐个取平均：只有相邻两段之间的相位进得来，一段段接。
-    const joined = (a: number, b: number): number => circleMean((phi) => Math.log((a * b) / (1 + (1 - a) * (1 - b) - 2 * Math.sqrt((1 - a) * (1 - b)) * Math.cos(phi))));
-    agree(joined(0.01, 0.6), Math.log(0.006), 'p2 A：接一次', 1e-9);
-    const typical = (k: number): number => {
-      let s = 0;
-      const stacks = 4000;
-      for (let i = 0; i < stacks; i++) {
-        const parts = Array.from({ length: 41 }, (_, j) => [gap(2 * Math.PI * random()), sheet(j === k ? 0.99 : 0.08)]).flat();
-        s += Math.log(fromRight(chain(parts)));
+    // A：随手叠一摞，随手抽走一张，剩下的位置不动
+    const darker = (n: number): number => {
+      let worse = 0;
+      const trials = 20000;
+      for (let i = 0; i < trials; i++) {
+        const gaps = Array.from({ length: n }, () => 2 * Math.PI * random());
+        const taken = Math.floor(random() * n);
+        const full = chain(gaps.flatMap((g) => [gap(g), sheet(0.08)]));
+        const less = chain(gaps.flatMap((g, j) => (j === taken ? [gap(g)] : [gap(g), sheet(0.08)])));
+        if (fromRight(less) < fromRight(full)) worse += 1;
       }
-      return s / stacks;
+      return worse / trials;
     };
-    const mirrorAt = [0, 20, 40].map(typical);
-    const samePlace = mirrorAt.every((x) => Math.abs(x - (Math.log(0.01) + 40 * Math.log(0.92))) < 0.2);
+    const [ten, sixtyLess] = [darker(10), darker(60)];
+    check(ten > 0.35 && ten < 0.45 && sixtyLess > 0.35 && sixtyLess < 0.48, `p2 A：抽走一张反而变暗的机会 ${ten.toFixed(3)}、${sixtyLess.toFixed(3)}`);
+    let bestPair = 0;
+    for (let i = 0; i < 3600; i++) bestPair = Math.max(bestPair, fromRight(chain([sheet(0.08), gap((Math.PI * i) / 3600), sheet(0.08)])));
+    agree(bestPair, 1, 'p2 A：两张调到最合', 1e-5);
+    const alwaysBrighter = ten === 0 && bestPair <= 0.92;
     // B
     let worst = 0;
     for (let i = 0; i < 200; i++) {
@@ -153,14 +161,16 @@ export const verification: Verification = {
     });
     const alwaysGrows = grown.every((g) => g > 0.9);
     check(grown.every((g) => g < 0.9), `p2 E：放大十倍以后 ${grown.map((g) => g.toFixed(3)).join('、')}`);
-    const p2 = chosen([!samePlace, bothWays, squared, open, alwaysGrows]);
+    const p2 = chosen([alwaysBrighter, bothWays, squared, open, alwaysGrows]);
 
     // ---------- p3 ----------
     const [h, e] = [6.626e-34, 1.602e-19];
     const flux = (B: number): number => integrate((r) => 2 * Math.PI * r * B, 0, 0.5e-6, 4, 8);
-    // 顺着绕多出相位 eΦ/ħ，倒着绕少掉同样多；两条路相差一整圈时又同相
-    const apart = (B: number): number => 2 * ((2 * Math.PI * e * flux(B)) / h);
-    const field = 1e3 * bisectN((B) => apart(B) - 2 * Math.PI, 0, 0.1, 80);
+    const swing = 2.6e-3; // 题面设的一个来回
+    const once = (2 * Math.PI * e * flux(swing)) / h; // 单个电子绕一整圈多出的相位
+    const share1 = once / (2 * Math.PI); // 占 h/e 的几倍
+    // 断案：正着、倒着两路拨开的相位，约是一整圈，单个电子就够
+    check(Math.abs((2 * once) / (2 * Math.PI) - 1) < 0.02, 'p3：两路正好又合上');
     const rings = 5000;
     let square = 0;
     const trials = 400;
@@ -172,13 +182,14 @@ export const verification: Verification = {
     // 相位独立时交叉项平均为 0，准数是 1/√5000；抽样只用来对一对
     const share = 100 * Math.sqrt((rings * 0.5) / rings ** 2 / 0.5);
     agree(100 * Math.sqrt(square), share, 'p3（2）：抽样', 0.15);
-    check(accepts(field, 2.63, 0.005) && !accepts(field, 5.27, 0.005) && !accepts(field, 0.658, 0.005), 'p3（1）：照三位有效数字填');
-    check(accepts(share, 1.41, 0.005) && !accepts(share, 0.02, 0.005), 'p3（2）：照三位有效数字填');
+    check(accepts(share1, 0.49, 0.01) && accepts(share1, 0.5, 0.01) && !accepts(share1, 1.97, 0.01) && !accepts(share1, 0.99, 0.01), 'p3（1）：照两位小数填');
+    check(accepts(share, 1.41, 0.01) && !accepts(share, 0.02, 0.01), 'p3（2）：照两位小数填');
 
     // ---------- p4 ----------
-    let logs = 0;
-    for (let i = 0; i < 37; i++) logs += circleMean((phi) => Math.log(0.915 / (1 + 0.3 * 0.085 - 2 * Math.sqrt(0.3 * 0.085) * Math.cos(phi)))); // 前面已弹回 0.3 时，添一片
-    const fish = 100 * Math.exp(logs);
+    // 前面已弹回 0.3 时，添一片
+    const oneMore = circleMean((phi) => Math.log(0.915 / (1 + 0.3 * 0.085 - 2 * Math.sqrt(0.3 * 0.085) * Math.cos(phi))));
+    const messy = (n: number): number => 100 * Math.exp(Array.from({ length: n }, () => oneMore).reduce((a, b) => a + b, 0));
+    agree(messy(37), 3.7, 'p4：题面的 3.7%', 0.02);
     let tuned = 1;
     let sheets = 0;
     const history: number[] = [];
@@ -198,14 +209,18 @@ export const verification: Verification = {
       sheets += 1;
       history.push(best);
     }
-    check(history[6]! > 0.0374 && history[7]! < 0.037, `p4（2）：逐片 ${history.map((t) => (100 * t).toFixed(1)).join('、')}`);
-    check(accepts(fish, 3.7, 0.05) && !accepts(fish, 22.5, 0.05), 'p4（1）：照两位有效数字填');
+    check(history[6]! > 0.0374 && history[7]! < 0.037, `p4（1）：逐片 ${history.map((t) => (100 * t).toFixed(1)).join('、')}`);
+    const shuffled = messy(sheets);
+    let sampledLog = 0;
+    for (let i = 0; i < 20000; i++) sampledLog += Math.log(fromRight(pile(0.085, sheets))) / 20000;
+    agree(100 * Math.exp(sampledLog), shuffled, 'p4（2）：抽样', 2e-2);
+    check(accepts(shuffled, 49, 0.5) && !accepts(shuffled, 57, 0.5) && !accepts(shuffled, 3.2, 0.5), 'p4（2）：照两位有效数字填');
 
     return {
       p1: { type: 'tuple', value: [half, block] },
       p2: { type: 'choice', value: p2 },
-      p3: { type: 'tuple', value: [field, share] },
-      p4: { type: 'tuple', value: [fish, sheets] },
+      p3: { type: 'tuple', value: [share1, share] },
+      p4: { type: 'tuple', value: [sheets, shuffled] },
     };
   },
 };

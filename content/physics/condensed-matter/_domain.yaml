@@ -562,7 +562,7 @@ glossary:
     en: |
       phase coherence length
     brief: |
-      电子从一处出发，经过的各条路还能互相干涉的最远距离。碰到不动的杂质不缩短它，碰到声子和别的电子才缩短。
+      电子从一处出发，经过的各条路还能互相干涉的最远距离。碰到状态不变的杂质，步调还连得上。碰到声子、别的电子这类会变的才丢。
     definedIn: physics.condensed-matter.anderson-localization
     anchor: def-phase-coherence-length
   - id: physics.condensed-matter.landauer-formula
@@ -580,6 +580,6 @@ glossary:
     en: |
       weak localization
     brief: |
-      无序很弱、没有磁场时，同一圈正着走和倒着走步调一致，电子回到原处的机会翻倍，电导因此变小一点。
+      无序很弱，没有磁场和自旋-轨道耦合时，同一圈正着走和倒着走步调一致，电子回到原处的机会翻倍，电导因此变小一点。
     definedIn: physics.condensed-matter.anderson-localization
     anchor: def-weak-localization
