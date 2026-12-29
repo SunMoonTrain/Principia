@@ -374,3 +374,39 @@ glossary:
       很低的温度下，金属的磁性、电阻等随$\frac1B$等间隔地来回变，间隔由费米面垂直于磁场的极大、极小截面积定。
     definedIn: physics.condensed-matter.fermi-surfaces
     anchor: def-quantum-oscillations
+  - id: physics.condensed-matter.superfluidity
+    zh: |
+      超流
+    en: |
+      superfluidity
+    brief: |
+      流体里有一份，流得不太快时，穿过细缝、绕过障碍都没有阻力。液氦-4 冷到约$2.17\,\mathrm K$以下就这样。
+    definedIn: physics.condensed-matter.superfluidity
+    anchor: def-superfluidity
+  - id: physics.condensed-matter.two-fluid-model
+    zh: |
+      二流体模型
+    en: |
+      two-fluid model
+    brief: |
+      把流得不太快的超流液体看成混在一起的两份：超流部分没有黏性、不带熵，普通部分有黏性、带全部的熵。两份不是两堆原子。
+    definedIn: physics.condensed-matter.superfluidity
+    anchor: def-two-fluid-model
+  - id: physics.condensed-matter.landau-critical-velocity
+    zh: |
+      朗道临界速度
+    en: |
+      Landau critical velocity
+    brief: |
+      绝对零度的均匀液体里，元激发的能量和动量之比$\frac{\varepsilon(p)}p$的最小值（或下确界）。物体比它慢，就放不出这些元激发。
+    definedIn: physics.condensed-matter.superfluidity
+    anchor: thm-landau-criterion
+  - id: physics.condensed-matter.roton
+    zh: |
+      旋子
+    en: |
+      roton
+    brief: |
+      液氦-4 的激发谱上能量极小处附近的元激发，波长约$3.3\,\text{Å}$，不加压时能量折合约$8.6\,\mathrm K$。
+    definedIn: physics.condensed-matter.superfluidity
+    anchor: def-roton
