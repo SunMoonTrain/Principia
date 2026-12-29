@@ -1,6 +1,6 @@
 // 独立验算 physics.quantum-field-theory.lamb-shift 的 p1–p4（简单题、中等题）。
 // 不引讲解的贝特式子：把「没有拴住的一份」减去「拴住的一份」对光子能量逐段积分，再对电子的各级求和。
-// 氢的各级用拉盖尔基（束缚态和连续态一起离散化）对角化得到，权重的总和、平均激发能都由它算出，再拿来判第 2 题的 A、C、D。
+// 氢的各级用拉盖尔基（束缚态和连续态一起离散化）对角化得到，权重的总和、平均激发能都由它算出，再拿来判第 2 题的 A、C、D（D 另要 2p 到 s、d 各级）。
 // 第 1 题的 7.65 照题面当已知，只算「能级差都乘 Z²」以后变成多少；第 3、4 题由每一档光子出的一份逐档加起来。
 // 单独运行：npx tsx tools/verify/physics.quantum-field-theory.lamb-shift.ts
 
@@ -120,6 +120,22 @@ function transitions(s: Radial, p: Radial, which: number): { gap: number; streng
   });
 }
 
+/** 2p 到各个 s 态、d 态：能级差和 |p|² 的权重（末态的 m 都加起来，2p 的三个 m 结果相同）。 */
+function fromP(p: Radial, s: Radial, d: Radial, which: number): { gap: number; strength: number }[] {
+  const link = (to: Radial, share: number, slope: number): { gap: number; strength: number }[] =>
+    to.energies.map((energy, j) => {
+      let element = 0;
+      for (let i = 0; i < GRID; i++) element += weights[i] * to.u[j][i] * (p.du[which][i] + (slope * p.u[which][i]) / nodes[i]);
+      return { gap: energy - p.energies[which], strength: share * element ** 2 };
+    });
+  return [...link(s, 1 / 3, 1), ...link(d, 2 / 3, -2)];
+}
+
+/** 还没有减质量时的移动，单位同 shift：−(2α³/3π) Σ|p|²·∫k dk/(Δ+k)，积分就是 K 减去剩下的一份。 */
+function unsubtracted(list: { gap: number; strength: number }[], cutoff: number): number {
+  return -((2 * ALPHA ** 3) / (3 * Math.PI)) * list.reduce((sum, t) => sum + t.strength * (cutoff - survived(t.gap, cutoff)), 0);
+}
+
 /** 一档档光子加起来：没有拴住的一份减去拴住的一份，积到 cutoff。分母经过 0 时取对称的值。 */
 function survived(gap: number, cutoff: number): number {
   if (gap === 0) return 0;
@@ -137,9 +153,9 @@ function shift(list: { gap: number; strength: number }[], cutoff: number, mass =
 export const verification: Verification = {
   lesson: 'physics.quantum-field-theory.lamb-shift',
   notes: {
-    p1: '能级差都乘 Z²，逐档积分的对数就少 ln Z²，前面乘 Z⁴；He⁺ 是 13.1 倍，对数减到 0 的 Z 是 45.8。照题面填 13.1、46 判对。错法：直接答 16 倍判错；把 ln Z² 写成 ln Z 得 14.6 倍、2101，判错。',
-    p2: '对角化求出氢的各级，A 两种电荷的势能一样，移动不变；B 碗形势能前六级由升降算符的矩阵元算，移动相等且为正；C 质量 207 倍、K 也跟着 207 倍，移动 207 倍；D 是 7.8 倍，不是 4 倍；E 动量是 0，矩阵元都是 0，一点也不动。',
-    p3: '每一档光子出 3α/2π·dk/k，积到普朗克能量得 17.96%；反过来二分得 10^130.3 电子伏。照题面填 18、130 判对。把自然对数当成常用对数得 7.8%，判错。',
+    p1: '能级差都乘 Z²，逐档积分的对数就少 ln Z²，前面乘 Z⁴；He⁺ 是 13.1 倍，铀是 −1.305×10⁷ 倍，对数减到 0 的 Z 是 45.8（解答里的 46）。照题面填 13.1、−1.3 判对。错法：直接答 16 倍、7.2 判错；把 ln Z² 写成 ln Z 得 14.6 倍、+2.9，判错。',
+    p2: '对角化求出氢的各级，A 两种电荷的势能一样，移动不变；B 碗形势能前六级由升降算符的矩阵元算，移动相等且为正；C 质量 207 倍、K 也跟着 207 倍，移动 207 倍；D 不减质量，K 从静能的 1 倍加到 1000 倍，2s、2p 各自照 K 涨，两级之差只照对数变，1s、2s 之差照 K 涨，平均动能另由径向函数直接积分核对；E 动量是 0，矩阵元都是 0，一点也不动。',
+    p3: '每一档光子出 3α/2π·dk/k，积到普朗克能量得 17.96%；反过来二分得 10^130.3 电子伏。照平方涨的错式子，把每一档的份 3α/π·k dk 从 0 积起，二分得 8.66 兆电子伏。照题面填 18、8.7、130 判对。把自然对数当成常用对数得 7.8%，忘了开平方得 146.6，都判错。',
     p4: '系数由逐档积分得 135.6 兆赫，六分之一是 22.6 兆赫，移动是 1073.6 兆赫。两个距离是 2.2 和 2.3（先取整成 1074 再减，得 2.4）。',
   },
   compute() {
@@ -159,7 +175,8 @@ export const verification: Verification = {
     agree(survived(typical, REST) / typical, decades(1), 'p1：两端截断的式子和逐档积分', 1e-3);
     const move = (Z: number): number => Z ** 4 * decades(Z);
     const helium = move(2) / move(1);
-    const zero = bisectN(move, 2, 200);
+    const uranium = move(92) / move(1) / 1e7;
+    agree(bisectN(move, 2, 200), 46, 'p1：对数减到 0 的 Z（解答）', 5e-3);
 
     // p2
     const claims: boolean[] = [];
@@ -185,10 +202,22 @@ export const verification: Verification = {
     const M = 207;
     const heavy = shift(from2s.map((t) => ({ gap: t.gap * M, strength: t.strength * M ** 2 })), REST * M, M);
     claims.push(Math.abs(heavy / s2 / M - 1) < 1e-3);
-    // D
-    const ratio = s1 / s2;
-    check(ratio > 7 && ratio < 8.5, `1s 和 2s 的移动之比约是 7.8，算得 ${ratio}`);
-    claims.push(Math.abs(ratio - 4) < 0.5);
+    // D：不减质量。照 K 直线涨的部分，用 K 加到 1000 倍前后的变化除以 K 的变化来量
+    const hydrogenD = radial(1, 2, 40, 1);
+    const from2p = fromP(hydrogenP, hydrogenS, hydrogenD, 0);
+    const u = hydrogenP.u[0];
+    const du = hydrogenP.du[0];
+    const direct = nodes.reduce((sum, r, i) => sum + weights[i] * (du[i] ** 2 + (2 * u[i] ** 2) / r ** 2), 0);
+    agree(from2p.reduce((sum, t) => sum + t.strength, 0), direct, '2p 的 ⟨p²⟩：插入定态和直接积分', 2e-3);
+    agree(direct, kinetic, '2s 和 2p 的 ⟨p²⟩ 相同', 2e-3);
+    const slope = (list: { gap: number; strength: number }[]): number =>
+      (unsubtracted(list, 1000 * REST) - unsubtracted(list, REST)) / (999 * REST);
+    const [k1, k2, kp] = [slope(from1s), slope(from2s), slope(from2p)];
+    check(k2 < 0 && Math.abs((k1 - k2) / k2) > 1, '没有减时，各级自己照 K 往下掉，1s、2s 之差也照 K 涨');
+    claims.push(Math.abs((k2 - kp) / k2) < 3e-3);
+    const p2p = shift(from2p, REST) * 6.579684e9;
+    check(p2p > 3 && p2p < 5, `照贝特的式子，2p 升约 4 兆赫，算得 ${p2p}`);
+    check(s1 / s2 > 7 && s1 / s2 < 8.5, '1s 和 2s 的移动之比约是 7.8');
     // E：没有拴住、动量是 p 时，没有减的一份是 −(2α/3πm²)p²K；p = 0 时是 0
     const free = (p: number): number => -((2 * ALPHA ** 3) / (3 * Math.PI)) * p ** 2 * REST;
     claims.push(free(0) < 0);
@@ -196,6 +225,9 @@ export const verification: Verification = {
     // p3
     const portion = (K: number): number => integrate(() => 3 / (2 * Math.PI * 137), 0, Math.log(K / 5.11e5));
     const planck = portion(1.22e28) * 100;
+    // 错的式子（平方）：一小段 dk 里出的一份是 (3α/π)·k dk/(mc²)²，从 0 积起，单位兆电子伏
+    const wrongLaw = (K: number): number => integrate((k) => (3 * k) / (Math.PI * 137 * 0.511 ** 2), 0, K);
+    const squared = bisectN((K) => wrongLaw(K) - 1, 0.1, 1000);
     const full = bisectN((x) => ((x * Math.LN10 - Math.log(5.11e5)) * 3) / (2 * Math.PI * 137) - 1, 10, 1000);
 
     // p4：对数每多 1，移动多多少兆赫（n = 2，用 |ψ(0)|² = 1/8π 的权重总和 2π|ψ(0)|² = 1/4）
@@ -208,9 +240,9 @@ export const verification: Verification = {
     const p4 = [wrong, (1062 - 1051) / 5, (wrong - 1062) / 5];
 
     return {
-      p1: { type: 'tuple', value: [helium, zero] },
+      p1: { type: 'tuple', value: [helium, uranium] },
       p2: { type: 'choice', value: claims.flatMap((ok, i) => (ok ? [i + 1] : [])) },
-      p3: { type: 'tuple', value: [planck, full] },
+      p3: { type: 'tuple', value: [planck, squared, full] },
       p4: { type: 'tuple', value: p4 },
     };
   },
