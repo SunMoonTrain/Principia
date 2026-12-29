@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 190" width="660" height="190" font-size="14" fill="currentColor">
+  <!-- 三种连法。圆点是 x⁴，每个点伸出四条线。 -->
+  <g stroke="currentColor" stroke-width="1.8" fill="none">
+    <!-- 9 种：每个点上下各一个圈 -->
+    <circle cx="70" cy="61" r="19"/>
+    <circle cx="70" cy="99" r="19"/>
+    <circle cx="150" cy="61" r="19"/>
+    <circle cx="150" cy="99" r="19"/>
+    <!-- 72 种：两端各一个圈，中间两条 -->
+    <circle cx="265" cy="80" r="19"/>
+    <circle cx="395" cy="80" r="19"/>
+    <path d="M284 80C304 44 356 44 376 80"/>
+    <path d="M284 80C304 116 356 116 376 80"/>
+    <!-- 24 种：四条 -->
+    <path d="M500 80C518 22 602 22 620 80"/>
+    <path d="M500 80C530 56 590 56 620 80"/>
+    <path d="M500 80C530 104 590 104 620 80"/>
+    <path d="M500 80C518 138 602 138 620 80"/>
+  </g>
+  <g fill="var(--accent, #2563eb)">
+    <circle cx="70" cy="80" r="5"/>
+    <circle cx="150" cy="80" r="5"/>
+    <circle cx="284" cy="80" r="5"/>
+    <circle cx="376" cy="80" r="5"/>
+    <circle cx="500" cy="80" r="5"/>
+    <circle cx="620" cy="80" r="5"/>
+  </g>
+  <text x="110" y="164" text-anchor="middle">9 种</text>
+  <text x="330" y="164" text-anchor="middle">72 种</text>
+  <text x="560" y="164" text-anchor="middle">24 种</text>
+</svg>

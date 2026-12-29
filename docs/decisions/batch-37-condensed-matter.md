@@ -27,6 +27,8 @@
 
 写到后面几节时已经变了的（2026-12-25 记）：
 
+- `fractional-quantum-hall` 已写完（6407 字、124 分钟）：锚点 `def-fractional-quantum-hall-effect`、`def-magnetic-length`、`thm-lowest-level`、`thm-two-electrons`、`def-laughlin-wave-function`、`thm-one-third-filling`、`thm-fractional-charge`、`def-quasihole`、`thm-braiding-phase`（平均个数是没有这个准空穴时的）、`def-anyon`。译名全站用「劳克林」。磁场取背着我们，只出现 $x+iy$，和 `integer-quantum-hall` 的图相反，正文写明了。准空穴和准电子成对地造，花能量的是准电子那一头。不加磁场的分数平台只叙述，没有起名。用掉了两根手指和「夸克」、噪声读电荷、石墨烯干涉仪自己跳、只罚一次方的排斥、Tao 和索利斯被放弃的图、贾因绑两份磁通量、普渡的条纹。
+- `chern-insulators` 已写完（6329 字、122 分钟）：锚点 `thm-seam-state`、`thm-anomalous-velocity`、`thm-tknn`、`thm-half-integer`、`thm-haldane-model`、`def-chern-insulator`、`def-qah`、`thm-seam-lanes`（只管净条数）。约定 $\vb J=C\frac{e^2}h\uv z\times\vb E$，沿缝走，整数大的一边在右手；霍尔丹模型第二近写 $-t_2$、沿六边形逆时针乘 $e^{i\phi}$，低带在 $0<\phi<\pi$ 是 $+1$。倒放、左右照镜子、绕平面里的轴翻面各使陈数变一次号，在第 3 题。第 8 题说过两个角的路「难撞回来，不是不能」，时间反演护着的由 `topological-insulators` 说清差在哪里。`hall-resistance` 的简介改成管得到不加磁场的情形。用掉了 2013 年的读数、圆膜的五圈缝、霍尔丹的两份磁场、东京的磁针尖、聚乙炔、赤道波、斯密特之争和铁的 751、双层石墨烯的缝、苏黎世摇的激光。
 - `unconventional-superconductors` 已写完（6467 字、125 分钟）：锚点 `thm-repulsive-pairing`、`def-d-wave`、`thm-junction-sign`、`thm-half-flux`、`def-pseudogap`、`def-moire`。「d 波超导」「莫尔花样」进术语表。一圈里只有一只弱结时，才有「$2\pi LI_{\mathrm c}/\Phi_0$ 大于 1 才自己有磁通」的门槛（2、10、50 时 0.30、0.45、0.49 份）；三只一样的结没有门槛，是 0.19、0.38、0.47 份。现状写到 2026 年 12 月底，会过时的在讲解第一小节、验消息那一段和第 8 题。用掉了三晶环、转角石墨烯数电子、2023 年的铅磷灰石、热到 1000 开的电阻、三块费米面、减背景之争、1987 年的五种猜法、镧钪氢的几次说法。
 - `ginzburg-landau` 已写完（6084 字、117 分钟，正好压线，再动字要重数）：锚点 `def-gl-free-energy`、`thm-gl-equations`、`def-gl-coherence-length`、`def-gl-parameter`（$\kappa=\lambda/\xi$）、`thm-wall-energy`、`def-flux-vortex`、`def-type-ii`、`thm-vortex-flux`（$\Phi_0=\frac h{2e}$，量子霍尔几节的一份是 $\frac he$，要写全）、`thm-lower-critical-field`、`thm-upper-critical-field`、`def-flux-pinning`。「梯度项」进了术语表，定义在 `landau-theory` 的 `def-gradient-energy`。涡旋横穿一次出多少电压没有推；高温超导体里涡旋格子会化开，只说「那要另讲」。用掉了朗道不信涡旋、芯片怕冻进涡旋、阿布里科索夫挑反格子、舒布尼科夫的铅铊合金、利特尔和帕克斯的锡管、$\kappa=\frac1{\sqrt2}$ 的配方、铌三锡和铌钛线、金兹堡和朗道争有效电荷。
 - `integer-quantum-hall` 已写完（5863 字、113 分钟）：锚点 `def-hall-resistance`、`def-landau-level`、`def-filling-factor`、`thm-clean-line`（连电子之间的作用也管，分数的平台一样要靠杂质）、`def-localized-extended`、`def-quantum-hall-effect`、`def-edge-state`、`thm-contact-rule`（只管单行道；$V_{j-1}$ 是电子来的上一站，磁场朝着我们时上边往右）、`thm-laughlin-pump`（费米能那里全是局域态）、`thm-both-zero`。没有出现陈数，只说正负号照约定。能量最低的状态不止一个才留得出分数的余地，只说了没有证。第 8 题提示说过晶格里可以有送电子方向相反的扩展态。用掉了改题目的论文、室温的比赛、动剪刀的长条、德拉哈耶的导线、1992 年的圆环、液氦膜看发热、1978 年的图、扩展态往上跑。
@@ -127,7 +129,7 @@
 | 19 | 五 | `berry-phase` | 贝里相位与陈数 | 37 | 120 | 1 | 贝里相位；陈数 |
 | 20 | 五 | `chern-insulators` | 陈绝缘体与量子反常霍尔效应 | 43 | 120 | 6 | 陈绝缘体 |
 | 21 | 五 | `topological-insulators` | 时间反演与拓扑绝缘体 | 44 | 110 | 7 | 克拉默斯简并；拓扑绝缘体 |
-| 22 | 五 | `fractional-quantum-hall` | 分数量子霍尔效应 | 43 | 125 | 6 | 拉夫林波函数；任意子 |
+| 22 | 五 | `fractional-quantum-hall` | 分数量子霍尔效应 | 43 | 125 | 6 | 劳克林波函数；任意子 |
 | 23 | 六 | `unconventional-superconductors` | 还没有答案的超导 | 42 | 120 | 5 | $d$ 波配对 |
 
 别的词（弛豫时间近似、马西森定则、第二声之类）只加锚点，不当新概念讲。`landau-theory`、`real-space-renormalization` 的概念最多：前一节的「对称破缺」只用三句话带出，后一节的「渗流」是例子，「有关、无关」只加锚点。
@@ -212,7 +214,7 @@
 | `berry-phase` | 会求一个状态慢慢绕一圈带回来的相位，用球面上的面积算自旋的情形，并证明整个闭曲面上的总和是整数。 | `qm.aharonov-bohm`、`qm.spin-precession`、`qm.time-dependent-perturbation` |
 | `chern-insulators` | 会由能带的贝里曲率求霍尔电导，说明能隙不关、整数就不变，并由此推出两块不同的绝缘体交界处为什么一定导电。 | 新 `integer-quantum-hall`、`berry-phase`、`tight-binding` |
 | `topological-insulators` | 会用时间反演说明能级为什么成对、边上的电子为什么撞不回头，并由边上状态的对数是奇是偶，判断一块绝缘体的边导不导电。 | 新 `chern-insulators`；`qm.spin-orbit-coupling` |
-| `fractional-quantum-hall` | 会写出拉夫林波函数并数出它占满三分之一，推出三分之一的电荷和交换一圈的相位，并说明实验怎样看见它们。 | 新 `integer-quantum-hall`、`berry-phase` |
+| `fractional-quantum-hall` | 会写出劳克林波函数并数出它占满三分之一，推出三分之一的电荷和交换一圈的相位，并说明实验怎样看见它们。 | 新 `integer-quantum-hall`、`berry-phase` |
 | `unconventional-superconductors` | 会说出铜氧化物里哪些事已经定了、哪些还在争，用相位的实验判断配对的样子，并会查一条「室温超导」的消息缺了哪几样证据。 | 新 `mott-insulators`、`josephson-effect`、`electrical-resistivity` |
 
 ### 2.2 试算
@@ -697,7 +699,7 @@
   5. 一个绕另一个一圈，多出的相位是 $\frac{2\pi}m$。用贝里相位、数圈里少了多少电子 **【全】**。二维里绕一圈不等于没绕，所以不必是玻色子或费米子。
   6. 实验：1997 年由噪声量到 $\frac e3$；2020 年量到 $\frac{2\pi}3$〔搜〕。
   7. 不加磁场的版本：2023 年转角的二碲化钼，2024 年五层石墨烯〔搜〕。填 $\frac52$ 的那一个、非阿贝尔的，到 2026 年 12 月还没有查到公认的编织实验。**【叙述】**，写稿时重核。
-- **例题**：例 1 三个电子的拉夫林波函数，展开看每个电子怎样看别人。例 2 $15\,\mathrm T$ 下，排斥约 $200$ 开、能级的空档约 $300$ 开〔算〕，为什么还能只看最低一级。
+- **例题**：例 1 三个电子的劳克林波函数，展开看每个电子怎样看别人。例 2 $15\,\mathrm T$ 下，排斥约 $200$ 开、能级的空档约 $300$ 开〔算〕，为什么还能只看最低一级。
 - **量到的数**：$\frac e3$，由噪声。
 - **题目点子**：
   1. ◇ 中 **听雨点有多大。** 雨打在铁皮上，听声音知道雨点大小。电流也一样：噪声 ${S=2qI}$。1997 年两个组就这样量〔搜〕。通 $100\,\mathrm{pA}$，噪声是 ${1.07\times10^{-29}\,\mathrm{A^2/Hz}}$（设的数），每一滴带多少电？$\frac e3$〔算〕。为什么一定要弱弱地漏过去，不能正常地流？
@@ -871,7 +873,7 @@ SI，$\hbar$、$c$、$\kB$ 全写，不用自然单位（量子场论那边用�
 | `berry-phase` | 贝里相位 Berry phase、贝里曲率 Berry curvature、陈数 Chern number |
 | `chern-insulators` | 陈绝缘体 Chern insulator、量子反常霍尔效应 quantum anomalous Hall effect |
 | `topological-insulators` | 时间反演 time reversal、克拉默斯简并 Kramers degeneracy、拓扑绝缘体 topological insulator |
-| `fractional-quantum-hall` | 拉夫林波函数 Laughlin wave function、任意子 anyon |
+| `fractional-quantum-hall` | 劳克林波函数 Laughlin wave function、任意子 anyon |
 | `unconventional-superconductors` | $d$ 波超导 d-wave superconductivity、莫尔花样 moiré pattern |
 
 和旧词撞、要按意思分开标的：`physics.quantum-mechanics.penetration-depth`（隧穿的）和伦敦穿透深度；`physics.optics.coherence-length`（光的）和超导相干长度；`physics.quantum-mechanics.screening`（原子里的）和托马斯-费米屏蔽；`physics.quantum-mechanics.band-gap` 和超导能隙；`physics.electromagnetism.cyclotron-frequency` 已进表，这里只引；热学的「绝热」（不传热）和 `berry-phase` 的「绝热」（慢慢变）不是一回事，正文写一句。「不动点」在别的领域若已进表，也分开。

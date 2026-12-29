@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 330" width="660" height="330" font-size="14" fill="currentColor">
+  <!-- 1 个磁长 = 11 像素。圈的半径 sqrt(72)=8.49 个磁长，圈里平均 12 个电子。蓝底是匀匀的电子，空心圆是准空穴，直径约 3 个磁长。 -->
+  <defs><marker id="br-a" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0.8L7.4 4L0 7.2Z" fill="currentColor"/></marker></defs>
+  <rect x="25" y="40" width="280" height="230" fill="var(--accent, #2563eb)" fill-opacity="0.16"/>
+  <circle cx="165" cy="155" r="93.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <path d="M211.7 74.2L203 69.7" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#br-a)"/>
+  <circle cx="258.3" cy="155" r="16" fill="var(--bg, #ffffff)" stroke="currentColor" stroke-width="1.5"/>
+  <text x="165" y="160" text-anchor="middle">平均 12 个电子</text>
+  <text x="165" y="28" text-anchor="middle">圈里只有电子</text>
+  <text x="165" y="300" text-anchor="middle">带回 12 圈</text>
+  <rect x="355" y="40" width="280" height="230" fill="var(--accent, #2563eb)" fill-opacity="0.16"/>
+  <circle cx="495" cy="155" r="93.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <path d="M541.7 74.2L533 69.7" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#br-a)"/>
+  <circle cx="588.3" cy="155" r="16" fill="var(--bg, #ffffff)" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="495" cy="155" r="16" fill="var(--bg, #ffffff)" stroke="currentColor" stroke-width="1.5"/>
+  <text x="495" y="193" text-anchor="middle">电子少三分之一个</text>
+  <text x="495" y="28" text-anchor="middle">圈里另有一个准空穴</text>
+  <text x="495" y="300" text-anchor="middle">带回的少三分之一圈</text>
+</svg>

@@ -771,7 +771,7 @@ glossary:
     en: |
       Hall resistance
     brief: |
-      二维的一层电子做成长条，通电流$I$，磁场垂直穿过，隔着长条在两条对边上量到的电压除以$I$。它和长条的宽窄无关。
+      二维的一层电子做成长条，通电流$I$，在磁场里或者材料有磁性时，隔着长条在两条对边上量到的电压除以$I$。它和长条的宽窄无关。
     definedIn: physics.condensed-matter.integer-quantum-hall
     anchor: def-hall-resistance
   - id: physics.condensed-matter.landau-level
@@ -909,3 +909,57 @@ glossary:
       两张同样的格子相对转开一个小角$\theta$，对齐的地方排成的大花样，相邻两处相隔$\frac a{2\sin(\theta/2)}$，$a$是原来最短的格矢长。
     definedIn: physics.condensed-matter.unconventional-superconductors
     anchor: def-moire
+  - id: physics.condensed-matter.chern-insulator
+    zh: |
+      陈绝缘体
+    en: |
+      Chern insulator
+    brief: |
+      不加外磁场，费米能在能隙里，填满的各带的陈数加起来不是 0 的二维绝缘体。里面不导电，边上总有去不掉的通路。
+    definedIn: physics.condensed-matter.chern-insulators
+    anchor: def-chern-insulator
+  - id: physics.condensed-matter.quantum-anomalous-hall-effect
+    zh: |
+      量子反常霍尔效应
+    en: |
+      quantum anomalous Hall effect
+    brief: |
+      不加外磁场，靠材料自己的磁性，二维样品的霍尔电阻就停在$\frac h{\nu e^2}$，$\nu$是正整数，纵向电阻同时小到量不出。
+    definedIn: physics.condensed-matter.chern-insulators
+    anchor: def-qah
+  - id: physics.condensed-matter.fractional-quantum-hall-effect
+    zh: |
+      分数量子霍尔效应
+    en: |
+      fractional quantum Hall effect
+    brief: |
+      很冷的二维电子在强磁场里，霍尔电阻在一段范围内停在$\frac h{\nu e^2}$，$\nu$是分数，不是整数。空档来自电子之间的排斥。
+    definedIn: physics.condensed-matter.fractional-quantum-hall
+    anchor: def-fractional-quantum-hall-effect
+  - id: physics.condensed-matter.laughlin-wave-function
+    zh: |
+      劳克林波函数
+    en: |
+      Laughlin wave function
+    brief: |
+      最低一级里自旋相同的电子的一种状态：对每一对乘一个$(z_i-z_j)^m$，再乘公共的指数，$m$是正奇数。电子很多时填满$\frac1m$。
+    definedIn: physics.condensed-matter.fractional-quantum-hall
+    anchor: def-laughlin-wave-function
+  - id: physics.condensed-matter.quasihole
+    zh: |
+      准空穴
+    en: |
+      quasihole
+    brief: |
+      填$\frac1m$的二维电子液体里的一个缺口，铺开几个磁长。它比四周少$\frac1m$个电子，等于带电$+\frac em$。
+    definedIn: physics.condensed-matter.fractional-quantum-hall
+    anchor: def-quasihole
+  - id: physics.condensed-matter.anyon
+    zh: |
+      任意子
+    en: |
+      anyon
+    brief: |
+      平面上的一种粒子。两个一样的隔得远远地对调一次，扣掉走路本来就有的相位，状态既不是乘上 1，也不是乘上$-1$。
+    definedIn: physics.condensed-matter.fractional-quantum-hall
+    anchor: def-anyon
