@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 220" width="660" height="220" font-size="14" fill="currentColor">
+  <!-- 五列，中心 x=110、230、350、470、590；箭头长都是 60。上面的是运动方向，下面的是自旋方向。 -->
+  <text x="110" y="24" text-anchor="middle">原来</text>
+  <text x="230" y="24" text-anchor="middle">C</text>
+  <text x="350" y="24" text-anchor="middle">P</text>
+  <text x="470" y="24" text-anchor="middle">T</text>
+  <text x="590" y="24" text-anchor="middle">CPT</text>
+  <text x="8" y="65">运动</text>
+  <text x="8" y="185">自旋</text>
+
+  <g stroke="currentColor" stroke-width="1.6" fill="none">
+    <circle cx="110" cy="120" r="24"/>
+    <circle cx="350" cy="120" r="24"/>
+    <circle cx="470" cy="120" r="24"/>
+    <path d="M80 60L140 60M131 54L140 60L131 66"/>
+    <path d="M200 60L260 60M251 54L260 60L251 66"/>
+    <path d="M380 60L320 60M329 54L320 60L329 66"/>
+    <path d="M500 60L440 60M449 54L440 60L449 66"/>
+    <path d="M560 60L620 60M611 54L620 60L611 66"/>
+  </g>
+  <g stroke="var(--accent, #2563eb)" stroke-width="2.4" fill="none">
+    <circle cx="230" cy="120" r="24"/>
+    <circle cx="590" cy="120" r="24"/>
+  </g>
+  <g stroke="var(--good, #15803d)" stroke-width="3" fill="none">
+    <path d="M80 180L140 180M130 173L140 180L130 187"/>
+    <path d="M200 180L260 180M250 173L260 180L250 187"/>
+    <path d="M320 180L380 180M370 173L380 180L370 187"/>
+    <path d="M500 180L440 180M450 173L440 180L450 187"/>
+    <path d="M620 180L560 180M570 173L560 180L570 187"/>
+  </g>
+  <text x="110" y="125" text-anchor="middle">电子</text>
+  <text x="350" y="125" text-anchor="middle">电子</text>
+  <text x="470" y="125" text-anchor="middle">电子</text>
+  <text x="230" y="125" text-anchor="middle" font-size="13">正电子</text>
+  <text x="590" y="125" text-anchor="middle" font-size="13">正电子</text>
+</svg>
