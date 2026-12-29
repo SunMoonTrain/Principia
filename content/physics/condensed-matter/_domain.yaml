@@ -765,3 +765,21 @@ glossary:
       接着约瑟夫森结的超导圈，用来量磁通量：过得了的电流或结上的电压，随穿过圈的磁通量变，每多$\frac h{2e}$重复一次。
     definedIn: physics.condensed-matter.josephson-effect
     anchor: def-squid
+  - id: physics.condensed-matter.d-wave-superconductivity
+    zh: |
+      $d$波超导
+    en: |
+      d-wave superconductivity
+    brief: |
+      方格子上能隙随方向变、转$90^\circ$正好变号的超导，如$\frac{\Delta_0}2(\cos k_xa-\cos k_ya)$。两个电子的自旋合成 0。
+    definedIn: physics.condensed-matter.unconventional-superconductors
+    anchor: def-d-wave
+  - id: physics.condensed-matter.moire-pattern
+    zh: |
+      莫尔花样
+    en: |
+      moiré pattern
+    brief: |
+      两张同样的格子相对转开一个小角$\theta$，对齐的地方排成的大花样，相邻两处相隔$\frac a{2\sin(\theta/2)}$，$a$是原来最短的格矢长。
+    definedIn: physics.condensed-matter.unconventional-superconductors
+    anchor: def-moire
