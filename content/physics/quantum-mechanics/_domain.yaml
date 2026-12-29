@@ -1919,3 +1919,21 @@ glossary:
       用占据数写许多全同粒子的状态，用产生、湮灭算符写物理量的一套写法。它没有量子化两遍，粒子数能变时也写得下去。
     definedIn: physics.quantum-mechanics.second-quantization
     anchor: def-second-quantization
+  - id: physics.quantum-mechanics.path-integral
+    zh: |
+      路径积分
+    en: |
+      path integral
+    brief: |
+      把传播子写成对两端固定的一切折线求和：每条贡献一个模相同、辐角是$\frac S\hbar$的复数，$S$是它的作用量，再让折线越切越细。
+    definedIn: physics.quantum-mechanics.path-integrals
+    anchor: def-path-integral
+  - id: physics.quantum-mechanics.imaginary-time
+    zh: |
+      虚时间
+    en: |
+      imaginary time
+    brief: |
+      把演化里的$t$换成$-i\tau$时的正实数$\tau$。因子$e^{-iEt/\hbar}$变成$e^{-E\tau/\hbar}$，取$\tau=\frac\hbar{\kB T}$就是玻尔兹曼因子。
+    definedIn: physics.quantum-mechanics.path-integrals
+    anchor: def-imaginary-time
