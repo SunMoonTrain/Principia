@@ -1,9 +1,10 @@
 // 独立验算 physics.quantum-field-theory.electroweak-theory 的 p1–p4（简单题、中等题）。
 // 第 1 题不用「G_F 只看 v」：由 g、g′、v 排出四种规范粒子的质量平方矩阵，数值求本征值得 m_W，
 //   再由交换一个很重的 W 的振幅 g²/m_W² 得反应率；乙的世界里反解混合角使 e 不变。
-//   太阳的半径用对分从「放热 = 漏光」解出来，不用 1/7 次方。
-// 第 2 题沿混合角扫描，每个角由 e 定 g、g′，对角化质量矩阵，找 W、Z 各自的最小值。
-// 第 3 题（2）（3）不用加权平均的公式：数值找让 χ² 最小的那个值，由 χ² 升高 1 得误差，χ² 的最小值开方得倍数。
+//   太阳的半径用对分从「放热 = 漏光」解出来，不用 1/7 次方；表面温度再用对分从「漏光不变」解出来。
+// 第 2 题沿混合角扫描，每个角由 e 定 g、g′，对角化质量矩阵；数出 Z 不到 80 的角占多少，再用对分定两头，不用反正弦。
+// 第 3 题（2）不用加权平均的公式：数值找让 χ² 最小的那个值，由 χ² 升高 1 得误差，χ² 的最小值开方得倍数。
+//   （3）从自旋 1 的矩阵和真空 (0, u, 0) 算三重态给 W、Z 添的质量平方，再对分 u，不用开方的公式。
 // 第 4 题用四维动量：对分反中微子的能量，使总的不变质量等于 W 的质量；再由 W 自己的速度和时间变慢算路程。
 // 单独运行：npx tsx tools/verify/physics.quantum-field-theory.electroweak-theory.ts
 
@@ -56,9 +57,9 @@ function lowest(f: (x: number) => number, lo: number, hi: number): number {
 export const verification: Verification = {
   lesson: 'physics.quantum-field-theory.electroweak-theory',
   notes: {
-    p1: '16、1、1.486。乙的世界里 sinθ_W 从 0.481 变成 0.962，还不到 1，所以办得到；g 减得再多一点（到 0.48 倍以下）e 就保不住了。照题面填 1.49 判对；第一个数填 4（只算 G_F）、第二个填 1/16 判错；第三个数把 7 次方写成 4 次方得 2。',
-    p2: '37.28、74.56、52.72 GeV。W 的下界取不到（那要 θ_W = π/2，g′ 无穷大），Z 的取得到（θ_W = 45°）。',
-    p3: '5.843、28.51、34.81。',
+    p1: '16、1、0.6730、4735。乙的世界里 sinθ_W 从 0.481 变成 0.962，还不到 1，所以办得到；g 减得再多一点（到 0.48 倍以下）e 就保不住了。照题面填 0.673、4730 判对；第一个数填 4（只算 G_F）、第二个填 1/16 判错；第三个数填 1.49（半径）判错；当成每立方米的热、又多乘体积，得 0.5，错。',
+    p2: '21.25 度（34.375 到 55.625）。填 21.2、21.3 都判对；只量到 45 度的一半 10.6 判错。Z 最轻 74.56，28.7 度那里（sin² = 0.2312）是 88.43，和题解一致。',
+    p3: '5.843、34.81、5.176。第三个数忘了 4 倍（把 4u² 当 u²）得 10.35，错。',
     p4: '0.2388（10¹² eV）、80.24 GeV、7.224（10⁻¹² m）。第三个数若不用 6.3×10¹⁵ eV、改由 80.4 GeV 反推共振能量，得 7.253。',
   },
   compute() {
@@ -81,13 +82,22 @@ export const verification: Verification = {
     agree(masses(g, gp, v / 2).w, masses(g, gp, v).w / 2, 'p1：甲的 W 减半', 1e-9);
     const second = speed(g / 2, newGp, v) / now;
     const radius = bisect((r) => first * r ** -3 * (1 / r) ** 4 - 1, 0.1, 10);
+    const surface = bisect((t) => radius ** 2 * (t / 5772) ** 4 - 1, 1000, 10000);
 
     // p2
     const at = (theta: number): { w: number; z: number } => masses(e / Math.sin(theta), e / Math.cos(theta), v);
     const right = Math.PI / 2;
-    const wLeast = at(right - 1e-7).w;
-    for (let i = 1; i < 2000; i++) check(at((right * i) / 2000).w > wLeast, 'p2：W 总比下界重');
     const best = lowest((t) => at(t).z, 0.05, right - 0.05);
+    agree(at(best).z, e * v, 'p2：Z 最轻是 ev', 1e-9);
+    check(Math.abs(at(best).z - 74.56) < 0.005, 'p2：Z 最轻 74.56');
+    const from = bisect((t) => at(t).z - 80, 0.05, best);
+    const to = bisect((t) => at(t).z - 80, best, right - 0.05);
+    const width = ((to - from) * 180) / Math.PI;
+    let light = 0;
+    const steps = 90000;
+    for (let i = 0; i < steps; i++) if (at((right * (i + 0.5)) / steps).z < 80) light++;
+    check(Math.abs((light / steps) * 90 - width) < 0.003, 'p2：逐个角数出来的宽度一样');
+    check(Math.abs(at(Math.asin(sin)).z - 88.43) < 0.01, 'p2：老天挑的角，Z 约 88.4');
 
     // p3
     const data: [number, number][] = [[80433.5, 9.4], [80362.5, 7.7]];
@@ -96,6 +106,20 @@ export const verification: Verification = {
     const least = chi(mean);
     const spread = bisect((x) => chi(mean + x) - least - 1, 0, 100);
     const apart = Math.sqrt(least);
+    // 三重态：T₁、T₂、T₃ 作用在 (0, u, 0) 上，实标量场的质量项是 ½|gW^aT_a φ|²，质量平方是 g²|T_a φ|²
+    const r = Math.SQRT1_2;
+    const generators = [
+      [[0, r, 0], [r, 0, r], [0, r, 0]],
+      [[0, -r, 0], [r, 0, -r], [0, r, 0]], // T₂ 差一个 i，不改模
+      [[1, 0, 0], [0, 0, 0], [0, 0, -1]],
+    ];
+    const extra = (u: number): number[] =>
+      generators.map((t) => t.reduce((sum, row) => sum + (row[1]! * u) ** 2, 0));
+    check(extra(1)[2] === 0, 'p3：三重态不给 W³ 添重，所以 Z 不变');
+    agree(extra(1)[0]!, extra(1)[1]!, 'p3：W¹、W² 添得一样多', 1e-12);
+    const coupling = (2 * 80.3625) / v;
+    const heavier = (u: number): number => Math.sqrt(masses(coupling, 0.35, v).w ** 2 + coupling ** 2 * extra(u)[0]!);
+    const vev = bisect((u) => heavier(u) - 80.4335, 0, 50);
 
     // p4，单位 GeV
     const me = 0.511e-3;
@@ -114,9 +138,9 @@ export const verification: Verification = {
     check(Math.abs(path2 / path - 1) < 5e-3, 'p4：两种取法差不到千分之五');
 
     return {
-      p1: { type: 'tuple', value: [first, second, radius] },
-      p2: { type: 'tuple', value: [wLeast, at(best).z, at(best).w] },
-      p3: { type: 'tuple', value: [apart, mean - 80362.5, spread * apart] },
+      p1: { type: 'tuple', value: [first, second, 1 / radius, surface] },
+      p2: { type: 'number', value: width },
+      p3: { type: 'tuple', value: [apart, spread * apart, vev] },
       p4: { type: 'tuple', value: [kaon * 1e9 / 1e12, w, path] },
     };
   },
