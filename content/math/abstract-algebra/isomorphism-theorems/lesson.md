@@ -160,7 +160,7 @@ $$
 
 ${\psi(r)=1}$当且仅当$\log_2r$是整数，即${r=2^k}$。所以核是$\langle2\rangle$。单位圆上的$e^{i\theta}$等于$\psi\bigl(2^{\theta/2\pi}\bigr)$，所以$\psi$是满射。由:term[同态基本定理]{id="math.abstract-algebra.first-isomorphism-theorem"}，${\R_{>0}/\langle2\rangle\cong S^1}$。
 
-升一个八度，$\psi$转一整圈；升半个八度，转半圈。取定 A4 作起点，每个音对应它和 A4 的频率之比。一个音名，就是同一个:term[陪集]{id="math.abstract-algebra.coset"}里的全部音，它们对着圆上的同一点。
+升一个八度，$\psi$转一整圈。升半个八度，转半圈。取定 A4 作起点，每个音对应它和 A4 的频率之比。一个音名，就是同一个:term[陪集]{id="math.abstract-algebra.coset"}里的全部音，它们对着圆上的同一点。
 
 十二平均律（twelve-tone equal temperament）的半音（semitone）是$2^{1/12}$，$\psi$把它转$30^\circ$。12 个音名正是上面${n=12}$时的 12 个点。[循环群的子群](lesson:math.abstract-algebra.cyclic-groups)把它们排在钟面上。
 

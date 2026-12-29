@@ -300,7 +300,7 @@ $\Phi$增加一份$\frac h{|q|}$，每个$n$都改由旁边的一个接替，整
 
 上面的$\Phi$由外面给定。换成超导的环，事情倒了过来。
 
-超导的机理这里不讲，只借用四条已知的事实：
+超导的机理这里不讲，只借用四条已知的事实，来历见[库珀对与 BCS 理论](lesson:physics.condensed-matter.bcs-theory)：
 
 - 导电的电子成对，每对的电荷是$-2e$。
 - 所有的对共用同一个:term[波函数]{id="physics.quantum-mechanics.wave-function"}。

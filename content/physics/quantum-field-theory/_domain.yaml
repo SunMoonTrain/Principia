@@ -191,3 +191,48 @@ glossary:
       两处相隔类空，光也来不及到，那么两处各自量得到的量互相对易，谁也不影响谁。它不排除两处的读数有关联。
     definedIn: physics.quantum-field-theory.propagators
     anchor: def-microcausality
+  - id: physics.quantum-field-theory.mass-renormalization
+    zh: |
+      质量重整化
+    en: |
+      mass renormalization
+    brief: |
+      粒子和场不断来往，好像多了一份质量。把它和式子里原来写的质量并成量到的质量，以后都用量到的那个写，免得同一份算两次。
+    definedIn: physics.quantum-field-theory.lamb-shift
+    anchor: def-mass-renormalization
+  - id: physics.quantum-field-theory.weyl-equation
+    zh: |
+      外尔方程
+    en: |
+      Weyl equation
+    brief: |
+      没有质量的两分量旋量的方程，左手、右手各一条。能量为正时，左手的自旋逆着动量，右手的顺着动量，都以光速飞。
+    definedIn: physics.quantum-field-theory.dirac-equation
+    anchor: def-weyl-equation
+  - id: physics.quantum-field-theory.dirac-equation
+    zh: |
+      狄拉克方程
+    en: |
+      Dirac equation
+    brief: |
+      自旋$\frac12$的粒子的相对论方程，对时间只求一次导，质量把左手、右手旋量连起来。自由时是$(i\gamma^\mu\partial_\mu-m)\psi=0$。
+    definedIn: physics.quantum-field-theory.dirac-equation
+    anchor: def-dirac-equation
+  - id: physics.quantum-field-theory.gamma-matrices
+    zh: |
+      伽马矩阵
+    en: |
+      gamma matrices
+    brief: |
+      狄拉克方程里的四个四阶矩阵$\gamma^\mu$，满足$\gamma^\mu\gamma^\nu+\gamma^\nu\gamma^\mu=2g^{\mu\nu}$。写法不止一种，彼此只差换基。
+    definedIn: physics.quantum-field-theory.dirac-equation
+    anchor: def-dirac-equation
+  - id: physics.quantum-field-theory.dirac-sea
+    zh: |
+      狄拉克海
+    en: |
+      Dirac sea
+    brief: |
+      假设真空里电子的负能状态一个一个全坐满，这一整片负能电子就是它。空出一个位子，看上去像一个带正电的粒子。
+    definedIn: physics.quantum-field-theory.dirac-equation
+    anchor: def-dirac-sea

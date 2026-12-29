@@ -215,7 +215,7 @@ $$
 
 边界情况：墙里外的势能差不到$2mc^2$时，不论$E$取多少，都没有这件事。
 
-回到电子。它有自旋，要用狄拉克方程（Dirac equation），推导放在[狄拉克方程](lesson:physics.quantum-field-theory.dirac-equation)那一节，这里只写结论。
+回到电子。它有自旋，要用:term[狄拉克方程]{id="physics.quantum-field-theory.dirac-equation"}（Dirac equation），推导放在[狄拉克方程](lesson:physics.quantum-field-theory.dirac-equation)那一节，这里只写结论。
 
 | | 没有自旋的粒子 | 电子 |
 | --- | --- | --- |
