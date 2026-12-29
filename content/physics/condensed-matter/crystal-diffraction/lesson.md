@@ -270,7 +270,7 @@ $$
 
 $f_j$是多少，要看拿什么去照。X 射线看电子，$f_j$是这个原子的电子数密度的傅里叶变换。${|\vb G|}$很小时它就是电子数，$|\vb G|$变大时慢慢变小，因为原子不是一个点。
 
-中子看原子核。核比中子的波长小得多，$f_j$是一个不随方向变的数，叫作:term[散射长度]{id="physics.quantum-mechanics.scattering-length"}（scattering length）。各种核的散射长度大小不一，和电子数没有关系。有磁性的原子还要另算。
+中子看原子核。核比中子的波长小得多，$f_j$是一个不随方向变的数，叫作:term[散射长度]{id="physics.quantum-mechanics.scattering-length"}（scattering length）。各种核的散射长度大小不一，和电子数没有关系。有磁性的原子[还要另算](lesson:physics.condensed-matter.spin-waves#thm-magnetic-scattering)。
 
 边界情况：换一个格点作起点，$S$只乘上一个长为 1 的复数，$|S|^2$不变。把一格取大一倍也可以，多出来的倒格矢上，$S$会自己变成 0。
 
