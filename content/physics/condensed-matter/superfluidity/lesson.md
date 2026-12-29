@@ -306,7 +306,7 @@ $$
 
 可是平常的液氦远到不了。在细管子里，多半每秒几厘米到几米，阻力就回来了。判据错了吗？
 
-没有错。判据的前提是「只有元激发」，液氦却还会冒出一整条涡旋（vortex）。它的能量和动量之比小得多，所以先冒出来，见[量子涡旋与二维的相变](lesson:physics.condensed-matter.quantized-vortices)。
+没有错。判据的前提是「只有元激发」，液氦却还会冒出一整条:term[涡旋]{id="physics.condensed-matter.quantized-vortex"}（vortex）。它的能量和动量之比小得多，所以先冒出来，见[量子涡旋与二维的相变](lesson:physics.condensed-matter.quantized-vortices)。
 
 要看见旋子的那条线，得叫涡旋来不及冒出来。兰开斯特大学的麦克林托克（Peter McClintock）等人把液氦加压，让一个带负电的离子在里面跑。离子极小，电场又推得急，在这样的压强下，它跑到旋子的那条线，涡旋还没有长成。
 
