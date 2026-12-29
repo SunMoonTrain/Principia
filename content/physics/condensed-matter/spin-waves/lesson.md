@@ -5,10 +5,10 @@ title: |
 goal: |
   会求海森伯模型里翻转一个自旋的能量，由自旋波推出低温磁化的二分之三次方律，并说明反铁磁怎样被中子看见。
 prerequisites: [physics.condensed-matter.mott-insulators, physics.thermal-physics.bose-einstein-condensation, physics.thermal-physics.ising-model]
-minutes: 102
+minutes: 108
 summary: |
   翻转摊成波，波长越长越省能量，所以磁铁稍热就少掉一点。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -37,7 +37,7 @@ status: written
 边界情况有三条：
 
 - [伊辛模型](lesson:physics.thermal-physics.ising-model#def-ising-model)的$J$前面是负号，${J>0}$是拉齐，和这里正好相反。那里的自旋又只许朝上朝下，这里哪个方向都行。这一点差别，后面处处要紧。
-- 它是模型。氧化锰、氧化铕（europium monoxide）这类绝缘的晶体，磁矩（magnetic dipole moment）守在离子上，它很合用。铁、镍的电子到处跑，它只抓住一部分。
+- 它是模型。氧化锰、氧化铕（europium monoxide）这类绝缘的晶体，磁矩（magnetic dipole moment）守在离子上，它很合用。铁、镍的电子到处跑，它只抓住一部分。真的晶体里，隔得远一点的也会互相作用，那就每一圈邻居各配一个$J$，例 1 和第 3 题会碰到。
 - 真的晶体总有点偏爱某几个朝向，磁矩之间还有磁力。这两样通常比$|J|$小得多，先略去，用到时再请回来。
 
 1928 年，海森伯（Werner Heisenberg）用交换能解释了铁为什么有磁性。磁学里说过，[让相邻磁矩排齐的不是磁力](lesson:physics.electromagnetism.magnetization#def-exchange-interaction)，指的就是这件事。
@@ -131,9 +131,9 @@ $$
 \hbar\omega\approx Dk^2,\qquad D=|J|Sa^2 .
 $$
 
-三维里碰巧也一样。简单立方有 6 个邻居，相隔$a$。:term[体心立方]{id="physics.condensed-matter.body-centered-cubic"}（body-centered cubic）有 8 个，相隔$\frac{\sqrt3}2a$。:term[面心立方]{id="physics.condensed-matter.face-centered-cubic"}（face-centered cubic）有 12 个，相隔$\frac a{\sqrt2}$，$a$都取立方体的边长。
+三维里碰巧也一样。简单立方、:term[体心立方]{id="physics.condensed-matter.body-centered-cubic"}（body-centered cubic）、:term[面心立方]{id="physics.condensed-matter.face-centered-cubic"}（face-centered cubic），$a$都取立方体的边长。邻居依次有 6、8、12 个，相隔$a$、$\frac{\sqrt3}2a$、$\frac a{\sqrt2}$。
 
-个数乘距离的平方，三种都是$6a^2$。邻居又均匀地朝着各个方向，$(\vb k\cdot\boldsymbol\delta)^2$加起来就是$\frac{k^2}3$乘这个数。所以三种格子的$D$都是$|J|Sa^2$。
+个数乘距离的平方，三种都是$6a^2$。邻居又朝各个方向摆得匀称，$(\vb k\cdot\boldsymbol\delta)^2$加起来就是$\frac{k^2}3$乘这个数。所以$D$都是$|J|Sa^2$。
 
 $D$说的是把次序慢慢拧弯有多费劲。中子能直接量它，例 1 要用。
 
@@ -151,7 +151,7 @@ $D$说的是把次序慢慢拧弯有多费劲。中子能直接量它，例 1 �
 
 一点热就能放出长波的:term[磁振子]{id="physics.condensed-matter.magnon"}。温度是$T$时有多少个？每个带走一份$\hbar$，数出个数，就知道磁性少了几成。
 
-先看数法。同一个波矢的磁振子可以有许多个，只要总数比格数少得多。它们是玻色子（boson），合[玻色-爱因斯坦分布](lesson:physics.thermal-physics.quantum-statistics#thm-bose-einstein)（Bose–Einstein distribution）。
+先看数法。两格各降一级，先降哪一格，得到的都是同一个状态，也不变号。同一个波矢的磁振子又可以有许多个，只要总数比格数少得多。所以它们照玻色子（boson）来数，合[玻色-爱因斯坦分布](lesson:physics.thermal-physics.quantum-statistics#thm-bose-einstein)（Bose–Einstein distribution）。
 
 化学势（chemical potential）取多少？原子的个数是定死的，磁振子不是，它可以凭热冒出来，也可以消掉。平衡时，个数自己调到自由能（free energy）最小的地方。[自由能对个数的导数就是化学势](lesson:physics.thermal-physics.chemical-potential#thm-mu-free-energy)，所以它是 0。
 
@@ -187,13 +187,15 @@ $$
 - 波长短一些，$\hbar\omega$就不再是抛物线，下一项按$T^{5/2}$走。
 - 磁振子会相撞。1956 年，戴森（Freeman Dyson）算出，这要到$T^4$才露面，比前一样小得多。
 
-拿镍来说，由$77\,\mathrm K$的千分之五照$T^{3/2}$往上推，室温该少不到四个百分点，量到的约是六个。镍的电子又会跑，它们自己也添一份。
+镍的电子又会跑，它们自己也添一份。所以镍到了室温，少掉的比这个式子说的还要多。
 
-最后问一句维数。长波一头，每个状态里的个数约是$\frac{\kB T}{Dk^2}$。三维里这样的$\vb k$很少，加得起来。二维、一维就加不起来，越往长波越多，没有个头。
+最后问一句维数。长波一头，每个状态里的个数约是$\frac{\kB T}{Dk^2}$。长短在$k$到${k+\dd k}$之间的波矢，三维里的个数正比于$k^2\,\dd k$，正好抵掉分母，加得起来。二维只有$k\,\dd k$，一维只有$\dd k$，越往长波加得越多，没有个头。
 
-所以各个方向一视同仁的薄片和链，只要${T>0}$，这样算下去就没有排齐可言。真有磁性的薄片，得靠晶体偏爱的朝向撑着。
+拿只有一层原子的薄片和单独一条链来说，各个方向一视同仁，又只有近处互相作用。只要${T>0}$，这样算下去就没有排齐可言。真有磁性的单层，靠的是模型里略去的东西，例如晶体偏爱的朝向。
 
 ### 一正一反
+
+开头那几条新线还没有着落。氧化锰冷下来，自旋排的是另一类花样。
 
 现在看${J>0}$。相邻的要反着来，方格子上黑格朝上、白格朝下，看着就很好。
 
@@ -224,9 +226,15 @@ $$
 :::proof
 **证明**：把横向的偏离写成一个复数，$x$分量加$i$乘$y$分量。朝上的格记作$a_n$，朝下的记作$b_n$。
 
-先盯住一个朝上的格。左右两个邻居的$z$分量合起来是$-2\hbar S$，它绕着这个方向打转，歪得越多，尖端走得越快，这给出$2a_n$一项。两个邻居自己也歪了一点，又从旁边推它一下，这给出$b_{n-1}$和$b_{n+1}$两项。
+先盯住一格。左右两个邻居的自旋加起来，记作$\vb C$，运动方程是${\hbar^2\dv{\vb S}t=J\,\vb C\times\vb S}$。记${S_+=S_x+iS_y}$，${C_+=C_x+iC_y}$。把叉积的两个横向分量照样合起来，得到
 
-写成式子，只留一次的项，
+$$
+\hbar^2\dv{S_+}t=iJ\bigl(C_zS_+-S_zC_+\bigr) .
+$$
+
+朝上的格，${S_z=\hbar S}$，${C_z=-2\hbar S}$，差的都是偏离的平方。代进去，两项同号。第一项是它自己歪了，绕着邻居转，给出$2a_n$。第二项是邻居歪了，从旁边推它，给出$b_{n-1}$和$b_{n+1}$。
+
+所以只留一次的项，
 
 $$
 \begin{aligned}
@@ -235,13 +243,19 @@ $$
 \end{aligned}
 $$
 
-朝下的格，$z$分量全反过来，所以整个变号。取${a_n=A\,e^{i(kna-\omega t)}}$，${b_n=B\,e^{i(kna-\omega t)}}$，代进去，
+朝下的格，$S_z$和$C_z$都反过来，所以整个变号。取${a_n=A\,e^{i(kna-\omega t)}}$，${b_n=B\,e^{i(kna-\omega t)}}$，代进去，
 
 $$
 (\hbar\omega-2JS)A=2JS\cos ka\;B,\qquad(\hbar\omega+2JS)B=-2JS\cos ka\;A .
 $$
 
-两式相乘，约去$AB$，得${(\hbar\omega)^2=4J^2S^2(1-\cos^2ka)}$。
+要有不全是 0 的$A$、$B$，两个方程的系数行列式必须是 0，
+
+$$
+(\hbar\omega)^2-4J^2S^2=-4J^2S^2\cos^2ka .
+$$
+
+移项，${(\hbar\omega)^2=4J^2S^2\sin^2ka}$。
 :::
 
 读法：长波时${\hbar\omega\approx2JSa|k|}$，是一条直线，和声音一样。铁磁体是抛物线。波长都加倍，铁磁体的能量变成四分之一，反铁磁体的变成一半。
@@ -251,6 +265,12 @@ $$
 误差多大？同一套算法用到铁磁体上，给出的正好是前面准确的式子。用到一正一反上就只是近似，自旋越小越差。
 
 最坏的是$\frac12$的链。照 1962 年的准确结果，长波的斜率是这里的$\frac\pi2$倍。邻居多、自旋大时好得多。
+
+一条链上还有更根本的麻烦。一正一反不是定态，所以冷到绝对零度，自旋也还在抖。细算下去，长波一头的抖动按$\frac1{|k|}$往上涨，这里不推。
+
+平面和立体的格子，波矢的个数压得住它。一条链上$\dd k$压不住，加起来又没有个头。所以单独一条各个方向一视同仁的链，绝对零度也排不住一正一反。
+
+拿链来推，是因为它的式子最短。这套算法要用到立体的晶体上才放心。
 
 ### 中子看得见自旋的格子
 
@@ -285,7 +305,7 @@ X 射线主要看电子有多少，朝上朝下的离子一样多，它就看不
 
 这些线弱不弱？一点也不弱。自旋横对着$\vb q$、偏转角不大时，一个玻尔磁子（Bohr magneton）的散射振幅大小约$2.7\,\mathrm{fm}$。锰离子有 5 个，约$13\,\mathrm{fm}$，是锰的原子核的三倍多。
 
-1949 年 10 月，橡树岭的沙尔（Clifford Shull）和斯马特（Samuel Smart）发表了氧化锰的照片。离尼尔提出这种排法，已经过了 17 年。尼尔得了 1970 年的诺贝尔物理学奖，沙尔等到 1994 年。
+1949 年 10 月，橡树岭国家实验室的沙尔（Clifford Shull）和海军军械实验室的斯马特（Samuel Smart）发表了氧化锰的照片。离尼尔提出这种排法，已经过了 17 年。尼尔得了 1970 年的诺贝尔物理学奖，沙尔等到 1994 年。
 
 :term[自旋波]{id="physics.condensed-matter.spin-wave"}也这样看。中子放出一个:term[磁振子]{id="physics.condensed-matter.magnon"}，丢掉的能量是$\hbar\omega$，波矢的改变离亮处正好差一个$\vb k$。量:term[声子]{id="physics.condensed-matter.phonon"}（phonon）用的也是这个办法，见[晶格振动与声子](lesson:physics.condensed-matter.phonons#thm-one-phonon)。
 
@@ -348,7 +368,7 @@ $$
 
 第（1）问也有一点毛病。隔得远一些的 6 个邻居其实也出了力，约占$D$的六分之一。把它们分开算，平均场给$84\,\mathrm K$，还是高出两成。
 
-一条在几开时量的曲线，就把七十开上下的事猜到了八九不离十。磁铁冷的时候怎样抖，和热的时候怎样散，是同一个$J$管着。
+一条在几开时量的曲线，就把七十开上下的事猜到了只差三成。磁铁冷的时候怎样抖，和热的时候怎样散，是同一个$J$管着。
 
 ### 例 2　不用磁铁量磁性
 
@@ -376,13 +396,13 @@ $$
 c\approx2.612\times1.07\times10^{-29}\times(2.44\times10^{15})^{3/2}\,\mathrm{K^{-3/2}}\approx3.4\times10^{-6}\,\mathrm{K^{-3/2}} .
 $$
 
-磁强计量到的，有一组人给的正是$3.4\times10^{-6}$。别人的数从三点几到四点四不等，因为各家扣掉别的影响的办法不同。这个$D$又是在室温量的，冷下去还会大一点。
+1963 年，有一组人在 4 到 140 开之间量铁，得到的正是$(3.4\pm0.2)\times10^{-6}$。别太当真：这个$D$不是在极冷时量的。冷下去它还会大一点，算出来的$c$就会小一点。
 
 中子数的是一粒一粒的能量，磁强计称的是一整块铁。推导时没有用到铁的$J$，也没有用到自旋守不守格子，只用了「长波是抛物线，每份带走$\hbar$」。所以电子到处跑的铁也服它。
 
 ## 常见误区
 
 - **「一个:term[磁振子]{id="physics.condensed-matter.magnon"}就是一个翻下去的自旋。」** 翻在一处的状态不是定态，它马上往两边散开。一个磁振子让所有的自旋一起偏一点点，合起来正好少一份$\hbar$。
-- **「翻一个自旋要花好几百开，冷到几十开就没有自旋会翻。」** 那是守在一格里翻的价钱。摊成长波，价钱要多低有多低。再冷的磁铁，也总差一点点才排满。
+- **「翻一个自旋要花好几百开，冷到几十开就没有自旋会翻。」** 那是守在一格里翻的价钱。摊成长波，价钱几乎可以低到 0。所以冷到几十开，照样有一点点没有排满。
 - **「:term[反铁磁性]{id="physics.condensed-matter.antiferromagnetism"}就是没有磁性。」** 整块的磁矩是 0，每个离子的磁矩还在，而且站得很齐。中子照得出它们的花样。
 - **「$J$是正的，所以是铁磁。」** 要看$J$前面写的是什么号，每一对数了一次还是两次。不同的书约定不同，查文献的数以前先看哈密顿量怎样写。
