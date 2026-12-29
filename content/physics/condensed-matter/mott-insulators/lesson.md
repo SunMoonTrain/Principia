@@ -183,7 +183,7 @@ $m$是跳了一次以后的状态。跳第二次，要回到每格一个，只�
 
 只有两格时，一对单态就到底了。格子一多就为难：每个自旋有好几个邻居，却只能和一个结成单态。方格子上的结果是一正一反地排开，黑格朝上，白格朝下。
 
-这样的次序是反铁磁的（antiferromagnetic）。它怎样抖动，见[海森伯模型与自旋波](lesson:physics.condensed-matter.spin-waves)。
+这样的次序是:term[反铁磁的]{id="physics.condensed-matter.antiferromagnetism"}（antiferromagnetic）。它怎样抖动，见[海森伯模型与自旋波](lesson:physics.condensed-matter.spin-waves)。
 
 ### 空出一格，就全排齐了
 

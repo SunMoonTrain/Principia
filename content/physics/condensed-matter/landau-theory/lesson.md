@@ -97,7 +97,7 @@ $$
 
 一开始的模型里有邻居数$z$、有耦合$J$。到了这里，它们全缩进了一个$T_{\mathrm c}$。样子也很简单：只有偶次项，$m^2$前面的系数在$T_{\mathrm c}$处变号。
 
-顺便说一句正负号。伊辛模型的能量写成$-J\sum s_is_j$，${J>0}$是拉齐。本领域讲海森伯模型（Heisenberg model）时，$J$前面是正号，${J>0}$反而要相邻的反着排。看到$J$，先看它前面的正负号。
+顺便说一句正负号。伊辛模型的能量写成$-J\sum s_is_j$，${J>0}$是拉齐。本领域讲:term[海森伯模型]{id="physics.condensed-matter.heisenberg-model"}（Heisenberg model）时，$J$前面是正号，${J>0}$反而要相邻的反着排。看到$J$，先看它前面的正负号。
 
 1937 年，朗道（Lev Landau）把这件事倒过来问。不知道邻居有几个，也不知道力从哪里来，能不能直接把这个式子写出来？他说能，只要两条：自由能随次序光滑地变，自由能守对称性。
 
@@ -201,7 +201,7 @@ ${T>T_{\mathrm t}}$时，方括号总是正的，最低处只有${s=0}$。${T=T_
 写成式子也只要问对称性。$m$随位置变得很慢，自由能就要添上含$\nabla m$的项。单独一个$\nabla m$是矢量，把整块材料转一转它就变了，不能进自由能。最低的一项是它的平方。
 
 ::anchor{id="def-gradient-energy"}
-序参量$m(\vb r)$随位置慢慢变时，给单位体积的自由能添上$\frac g2|\nabla m|^2$，$g$是正的常数，这一项叫作梯度项（gradient term）。总的自由能是泛函（functional）${F[m]=\int\bigl[f(T,m)+\frac g2|\nabla m|^2\bigr]\dd V}$。这里材料各个方向的性质当作一样。
+序参量$m(\vb r)$随位置慢慢变时，给单位体积的自由能添上$\frac g2|\nabla m|^2$，$g$是正的常数，这一项叫作:term[梯度项]{id="physics.condensed-matter.gradient-term"}（gradient term）。总的自由能是泛函（functional）${F[m]=\int\bigl[f(T,m)+\frac g2|\nabla m|^2\bigr]\dd V}$。这里材料各个方向的性质当作一样。
 
 读法：序参量的坡越陡，花的能量越多。
 
@@ -438,7 +438,7 @@ $$
 
 玻璃管里封着二氧化碳，下面是液，上面是气，平均密度正好是临界密度。慢慢加热到$31\,^\circ\mathrm C$，液面没有升到顶，也没有降到底，它就在原处变淡，不见了。
 
-把密度减去临界点的密度当作:term[序参量]{id="physics.condensed-matter.order-parameter"}$m$，照${f=f_0-\frac a2\delta m^2+\frac c4m^4}$加上梯度项来算，${\delta=T_{\mathrm c}-T}$。液面有多厚？表面张力（surface tension）怎样随$\delta$变？由低$10\,\mathrm K$加热到只低$0.1\,\mathrm K$，张力降到几分之一？
+把密度减去临界点的密度当作:term[序参量]{id="physics.condensed-matter.order-parameter"}$m$，照${f=f_0-\frac a2\delta m^2+\frac c4m^4}$加上:term[梯度项]{id="physics.condensed-matter.gradient-term"}来算，${\delta=T_{\mathrm c}-T}$。液面有多厚？表面张力（surface tension）怎样随$\delta$变？由低$10\,\mathrm K$加热到只低$0.1\,\mathrm K$，张力降到几分之一？
 
 **为什么想到这么做**：液体里${m=m_0}$，气体里${m=-m_0}$，${m_0=\sqrt{\frac{a\delta}c}}$，两边一样低。当中总得有一层从$-m_0$变到$m_0$。
 

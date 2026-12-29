@@ -691,3 +691,221 @@ glossary:
       二维超流薄膜失去超流的转变：冷时涡旋一正一反绑成对，热过转变点，成对的散开，单个的涡旋满膜跑。
     definedIn: physics.condensed-matter.quantized-vortices
     anchor: def-kt-transition
+  - id: physics.condensed-matter.heisenberg-model
+    zh: |
+      海森伯模型
+    en: |
+      Heisenberg model
+    brief: |
+      各守一格的自旋，只有相邻的互相作用，每对的能量是$\frac J{\hbar^2}\hat{\vb S}_i\cdot\hat{\vb S}_j$。本站取$J<0$是拉齐，$J>0$是相反。
+    definedIn: physics.condensed-matter.spin-waves
+    anchor: def-heisenberg-model
+  - id: physics.condensed-matter.spin-wave
+    zh: |
+      自旋波
+    en: |
+      spin wave
+    brief: |
+      自旋排好了次序的晶体里，各格的自旋稍稍偏离原来的朝向，偏离的步调逐格错开固定的相位，这样传开的波。
+    definedIn: physics.condensed-matter.spin-waves
+    anchor: def-spin-wave
+  - id: physics.condensed-matter.magnon
+    zh: |
+      磁振子
+    en: |
+      magnon
+    brief: |
+      自旋波的一份能量，大小是$\hbar\omega$，$\omega$是它的角频率。铁磁体里每添一个，沿排齐方向的总自旋少$\hbar$。个数随温度变。
+    definedIn: physics.condensed-matter.spin-waves
+    anchor: def-spin-wave
+  - id: physics.condensed-matter.antiferromagnetism
+    zh: |
+      反铁磁性
+    en: |
+      antiferromagnetism
+    brief: |
+      没有外磁场时，自旋自己排成整齐重复的花样，各种朝向互相抵消，整块的磁矩是 0。最简单的花样是相邻的一正一反。
+    definedIn: physics.condensed-matter.spin-waves
+    anchor: def-antiferromagnetism
+  - id: physics.condensed-matter.neel-temperature
+    zh: |
+      尼尔温度
+    en: |
+      Néel temperature
+    brief: |
+      反铁磁性的花样在加热时散掉的温度。氧化锰约是$118\,\mathrm K$。
+    definedIn: physics.condensed-matter.spin-waves
+    anchor: def-antiferromagnetism
+  - id: physics.condensed-matter.josephson-junction
+    zh: |
+      约瑟夫森结
+    en: |
+      Josephson junction
+    brief: |
+      两块超导体之间隔着一小段弱的连接，如薄绝缘层。成对的电子过得去，不加电压时的电流由两边的相位差定。
+    definedIn: physics.condensed-matter.josephson-effect
+    anchor: def-josephson-junction
+  - id: physics.condensed-matter.josephson-effect
+    zh: |
+      约瑟夫森效应
+    en: |
+      Josephson effect
+    brief: |
+      两块弱连接的超导体之间，不加电压也有由相位差定的电流。加上恒定电压$V$，成对的电子给出频率为$\frac{2eV}h$的交流。
+    definedIn: physics.condensed-matter.josephson-effect
+    anchor: def-josephson-effect
+  - id: physics.condensed-matter.squid
+    zh: |
+      超导量子干涉仪
+    en: |
+      superconducting quantum interference device
+    abbr: |
+      SQUID
+    brief: |
+      接着约瑟夫森结的超导圈，用来量磁通量：过得了的电流或结上的电压，随穿过圈的磁通量变，每多$\frac h{2e}$重复一次。
+    definedIn: physics.condensed-matter.josephson-effect
+    anchor: def-squid
+  - id: physics.condensed-matter.hall-resistance
+    zh: |
+      霍尔电阻
+    en: |
+      Hall resistance
+    brief: |
+      二维的一层电子做成长条，通电流$I$，磁场垂直穿过，隔着长条在两条对边上量到的电压除以$I$。它和长条的宽窄无关。
+    definedIn: physics.condensed-matter.integer-quantum-hall
+    anchor: def-hall-resistance
+  - id: physics.condensed-matter.landau-level
+    zh: |
+      朗道能级
+    en: |
+      Landau level
+    brief: |
+      磁场$B$垂直穿过二维电子时的能级，不计杂质和相互作用。能量是$\hbar\frac{eB}m\bigl(N+\frac12\bigr)$，每种自旋每单位面积装$\frac{eB}h$个。
+    definedIn: physics.condensed-matter.integer-quantum-hall
+    anchor: def-landau-level
+  - id: physics.condensed-matter.filling-factor
+    zh: |
+      填充因子
+    en: |
+      filling factor
+    brief: |
+      ${\nu=\frac{nh}{eB}}$，$n$是二维电子的数密度，$B$是磁场。它说电子要坐满几级朗道能级，一种自旋算一级，不必是整数。
+    definedIn: physics.condensed-matter.integer-quantum-hall
+    anchor: def-filling-factor
+  - id: physics.condensed-matter.quantum-hall-effect
+    zh: |
+      整数量子霍尔效应
+    en: |
+      integer quantum Hall effect
+    brief: |
+      很冷的二维电子在强磁场里，霍尔电阻在一段段范围内停在$\frac h{\nu e^2}$，$\nu$是正整数，顺着电流的电阻同时小到量不出。
+    definedIn: physics.condensed-matter.integer-quantum-hall
+    anchor: def-quantum-hall-effect
+  - id: physics.condensed-matter.edge-state
+    zh: |
+      边缘态
+    en: |
+      edge state
+    brief: |
+      二维样品边上、费米能那里、能沿着边走的状态。强磁场下，一条边上只往一个方向走。
+    definedIn: physics.condensed-matter.integer-quantum-hall
+    anchor: def-edge-state
+  - id: physics.condensed-matter.gradient-term
+    zh: |
+      梯度项
+    en: |
+      gradient term
+    brief: |
+      序参量$m$随位置慢慢变时，单位体积的自由能要添上的$\frac g2|\nabla m|^2$，$g$是正的常数。坡越陡越贵。
+    definedIn: physics.condensed-matter.landau-theory
+    anchor: def-gradient-energy
+  - id: physics.condensed-matter.gl-free-energy
+    zh: |
+      金兹堡-朗道自由能
+    en: |
+      Ginzburg–Landau free energy
+    brief: |
+      离转变温度不远时，用复的序参量$\psi$和矢势写出的超导体的自由能：两项管对数，一项管不均匀和流动，一项是磁场的能量。
+    definedIn: physics.condensed-matter.ginzburg-landau
+    anchor: def-gl-free-energy
+  - id: physics.condensed-matter.superconducting-coherence-length
+    zh: |
+      超导相干长度
+    en: |
+      superconducting coherence length
+    brief: |
+      超导的序参量在某处被压到 0，往旁边走大约这么远才恢复。靠近转变温度时越来越长。不同于光的相干长度。
+    definedIn: physics.condensed-matter.ginzburg-landau
+    anchor: def-gl-coherence-length
+  - id: physics.condensed-matter.flux-vortex
+    zh: |
+      磁通涡旋
+    en: |
+      flux vortex
+    brief: |
+      超导体里的一根细线，线上没有电子对，绕它一圈相位转$N$整圈（$N\ne0$），电流绕着它转。单独一条带磁通量$|N|\frac h{2e}$。
+    definedIn: physics.condensed-matter.ginzburg-landau
+    anchor: def-flux-vortex
+  - id: physics.condensed-matter.type-i-superconductor
+    zh: |
+      第一类超导体
+    en: |
+      type-I superconductor
+    brief: |
+      正常和超导的交界要花能量的超导体。做成长棒顺着磁场放，磁场到临界值以前全挡在外面，然后一下子全进来。
+    definedIn: physics.condensed-matter.ginzburg-landau
+    anchor: def-type-ii
+  - id: physics.condensed-matter.type-ii-superconductor
+    zh: |
+      第二类超导体
+    en: |
+      type-II superconductor
+    brief: |
+      正常和超导的交界能省能量的超导体。磁场强到一定程度，就成一条条磁通涡旋进到里面，材料仍旧超导。
+    definedIn: physics.condensed-matter.ginzburg-landau
+    anchor: def-type-ii
+  - id: physics.condensed-matter.lower-critical-field
+    zh: |
+      下临界磁场
+    en: |
+      lower critical field
+    brief: |
+      第二类超导体的长棒顺着磁场放，没有杂质拦阻、达到平衡时，外磁场超过它，磁通涡旋才开始进来。
+    definedIn: physics.condensed-matter.ginzburg-landau
+    anchor: thm-lower-critical-field
+  - id: physics.condensed-matter.upper-critical-field
+    zh: |
+      上临界磁场
+    en: |
+      upper critical field
+    brief: |
+      第二类超导体里磁场强到这个大小，表面薄层以外超导全没有了。照金兹堡-朗道理论是$\frac{\Phi_0}{2\pi\xi^2}$，${\Phi_0=\frac h{2e}}$。
+    definedIn: physics.condensed-matter.ginzburg-landau
+    anchor: thm-upper-critical-field
+  - id: physics.condensed-matter.flux-pinning
+    zh: |
+      磁通钉扎
+    en: |
+      flux pinning
+    brief: |
+      材料里的缺陷把磁通涡旋拉住，电流不太大时涡旋不走，超导体在强磁场里才能没有电阻地带电流。
+    definedIn: physics.condensed-matter.ginzburg-landau
+    anchor: def-flux-pinning
+  - id: physics.condensed-matter.d-wave-superconductivity
+    zh: |
+      $d$波超导
+    en: |
+      d-wave superconductivity
+    brief: |
+      方格子上能隙随方向变、转$90^\circ$正好变号的超导，如$\frac{\Delta_0}2(\cos k_xa-\cos k_ya)$。两个电子的自旋合成 0。
+    definedIn: physics.condensed-matter.unconventional-superconductors
+    anchor: def-d-wave
+  - id: physics.condensed-matter.moire-pattern
+    zh: |
+      莫尔花样
+    en: |
+      moiré pattern
+    brief: |
+      两张同样的格子相对转开一个小角$\theta$，对齐的地方排成的大花样，相邻两处相隔$\frac a{2\sin(\theta/2)}$，$a$是原来最短的格矢长。
+    definedIn: physics.condensed-matter.unconventional-superconductors
+    anchor: def-moire
