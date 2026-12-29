@@ -398,6 +398,6 @@ glossary:
     en: |
       superconducting gap
     brief: |
-      BCS 理论里，从超导体最低的状态添出一个落单的电子，至少要的能量$\Delta$。拆开一对至少要$2\Delta$，有的书把后者叫能隙。
+      BCS 理论里，从超导体最低的状态添出一个落单的电子，从费米能量算起，至少要的能量$\Delta$。拆开一对至少要$2\Delta$，有的书把后者叫能隙。
     definedIn: physics.condensed-matter.bcs-theory
     anchor: def-superconducting-gap

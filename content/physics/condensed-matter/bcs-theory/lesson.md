@@ -5,15 +5,15 @@ title: |
 goal: |
   会证明费米海上两个电子只要有一点吸引就会成对，由 BCS 状态求出能隙和转变温度，并说明实验怎样看见能隙。
 prerequisites: [physics.condensed-matter.meissner-effect, physics.condensed-matter.phonons, physics.quantum-mechanics.second-quantization, physics.thermal-physics.fermi-gas, physics.quantum-mechanics.variational-method, physics.quantum-mechanics.tunneling]
-minutes: 106
+minutes: 117
 summary: |
   吸引弱时，拆开一对最少要$2\Delta$，绝对零度时约是$3.53\,\kB T_{\mathrm c}$。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
 
-1950 年，美国有两组人把汞的同位素（isotope）分开，一份一份地量。原子核重一点的那一份，要冷得更低一点，电阻（resistance）才消失。
+1950 年，美国有两组人拿到几份汞，同位素（isotope）的多少各不一样，一份一份地量。原子核重一点的那一份，要冷得更低一点，才变成:term[超导体]{id="physics.condensed-matter.superconductivity"}（superconductor），没有电阻（resistance）。
 
 几份汞里的电子一模一样，原子的排法也一样。变的只有原子核的重量，核又只在格点附近抖动，哪里也不去。
 
@@ -82,13 +82,13 @@ $$
 2\epsilon_{\vb k}\,g_{\vb k}-V\sum_{\vb k'}g_{\vb k'}=E\,g_{\vb k} .
 $$
 
-右边的求和和$\vb k$无关。所以$g_{\vb k}$正比于$\frac1{2\epsilon_{\vb k}-E}$。代回去，两边约掉同一个数：
+式中的求和和$\vb k$无关。它要是 0，$E$就等于某个$2\epsilon_{\vb k}$，不会低于 0。现在找${E<0}$的解，所以它不是 0，$g_{\vb k}$正比于$\frac1{2\epsilon_{\vb k}-E}$。代回去，两边约掉同一个数：
 
 $$
 1=V\sum_{\vb k}\frac1{2\epsilon_{\vb k}-E} .
 $$
 
-找${E<0}$的解，写${E=-|E|}$。状态很密，求和换成积分：
+写${E=-|E|}$。状态很密，求和换成积分：
 
 $$
 1=N(0)V\int_0^{\hbar\omega_{\mathrm D}}\frac{\dd\epsilon}{2\epsilon+|E|}=\frac{N(0)V}2\ln\frac{2\hbar\omega_{\mathrm D}+|E|}{|E|} .
@@ -134,7 +134,7 @@ $$
 
 一大块:term[超导体]{id="physics.condensed-matter.superconductivity"}里，随手划出一块来，也是这样。[个数不同的状态](lesson:physics.quantum-mechanics.second-quantization#def-fock-space)本来就可以叠加，用产生算符（creation operator）写起来很方便。
 
-不放心总数乱跑，可以查一查它的起伏。和总数比，起伏小得看不见，第 8 题来算。真要把总数固定下来，也做得到，式子难写得多。块很大时，算出的能量没有分别。
+不放心总数乱跑，可以查一查它的起伏。和总数比，起伏小得看不见。这样写是为了好算，总数能不能真的定死，是另一个问题。两件事都放在第 8 题。
 
 ### 一对一对地问
 
@@ -151,11 +151,15 @@ ${\ket{\mathrm{BCS}}=\prod_{\vb k}\bigl(u_{\vb k}+v_{\vb k}\,\hat c^\dagger_{\vb
 
 能量也按格来写，$u$、$v$先都取实数。坐着一对，要付$2\epsilon_{\vb k}$。吸引做的事，是把一对从一格搬到另一格。
 
-搬以前，$\vb l$格有，$\vb k$格空。搬以后倒过来。所以搬这一次，四个系数都要乘上：
+搬以前，$\vb l$格有，$\vb k$格空，这两格在 BCS 状态里的系数是$v_{\vb l}u_{\vb k}$。搬以后倒过来，系数是$u_{\vb l}v_{\vb k}$。
+
+矩阵元$-V$连着搬以前和搬以后。算平均值，两头的系数都要乘上，四个数就都在里面。别的格没有动，各给一个 1：
 
 $$
 W=2\sum_{\vb k}\epsilon_{\vb k}v_{\vb k}^2-V\sum_{\vb k\ne\vb l}u_{\vb k}v_{\vb k}\,u_{\vb l}v_{\vb l} .
 $$
+
+前一项有个 2，因为一对有两个电子。后一项没有 2，因为搬过去和搬回来是两回事，求和里本来就各算了一次。
 
 $W$是能量减去$\varepsilon_{\mathrm F}$乘电子数，这样电子数多一点少一点，都不占便宜。
 
@@ -163,29 +167,47 @@ $W$是能量减去$\varepsilon_{\mathrm F}$乘电子数，这样电子数多一�
 
 可是要变成这样，海面以上就得坐上一点，海面以下就得空出一点。这样合不合算，每一格歪多少最好，要算一笔账。
 
+算以前先画个样子。把每一格想成一支箭头，朝上是空，朝下是有，从朝上起歪了$\theta_{\vb k}$角。写成式子，就是
+
+$$
+u_{\vb k}=\cos\frac{\theta_{\vb k}}2,\qquad v_{\vb k}=\sin\frac{\theta_{\vb k}}2 .
+$$
+
+箭头竖直的一份是${\cos\theta_{\vb k}=u_{\vb k}^2-v_{\vb k}^2}$，水平的一份是${\sin\theta_{\vb k}=2u_{\vb k}v_{\vb k}}$。动能要海面以上的箭头朝上，海面以下的朝下。吸引要大家都往水平里倒。
+
 ::anchor{id="thm-gap-equation"}
 **定理（能隙方程，gap equation）**　设能量只有动能和成对的吸引，把一对电子由一格搬到另一格的矩阵元，在${|\epsilon|<\hbar\omega_{\mathrm D}}$的一层里都是$-V$，${V>0}$，在别处是 0，层里一种自旋的态密度都是$N(0)$，金属块很大。在全部 BCS 状态里，$W$最低的那些，在层里满足${|v_{\vb k}|^2=\frac12\Bigl(1-\frac{\epsilon_{\vb k}}{E_{\vb k}}\Bigr)}$，${E_{\vb k}=\sqrt{\epsilon_{\vb k}^2+\Delta^2}}$，${\Delta>0}$由${1=N(0)V\int_0^{\hbar\omega_{\mathrm D}}\frac{\dd\epsilon}{\sqrt{\epsilon^2+\Delta^2}}}$定。${N(0)V\ll1}$时，${\Delta\approx2\hbar\omega_{\mathrm D}\,e^{-1/N(0)V}}$，它比费米海低${\frac12N(0)\Delta^2}$。
 
 :::proof
-**证明**：各格的$uv$相位都相同时，吸引那一项最低，所以取实数就够了。写${u_{\vb k}=\cos\frac{\theta_{\vb k}}2}$，${v_{\vb k}=\sin\frac{\theta_{\vb k}}2}$，那么
+**证明**：各格的$uv$相位都相同时，吸引那一项最低，所以取实数就够了。换成箭头歪的角度，
 
 $$
 W=\sum_{\vb k}\epsilon_{\vb k}(1-\cos\theta_{\vb k})-\frac V4\Bigl(\sum_{\vb k}\sin\theta_{\vb k}\Bigr)^2 .
 $$
 
-这里把${\vb k=\vb l}$的项也添了进去。它只占格数分之一，块很大时不计。记${\Delta=V\sum_{\vb k}u_{\vb k}v_{\vb k}=\frac V2\sum_{\vb k}\sin\theta_{\vb k}}$。对$\theta_{\vb k}$求导，令它等于 0：
+这里把${\vb k=\vb l}$的项也添了进去。它只占格数分之一，块很大时不计。
+
+记${\Delta=V\sum_{\vb k}u_{\vb k}v_{\vb k}=\frac V2\sum_{\vb k}\sin\theta_{\vb k}}$。各个$\theta_{\vb k}$一起反号，$W$不变，所以取${\Delta\ge0}$。对$\theta_{\vb k}$求导，令它等于 0：
 
 $$
 \epsilon_{\vb k}\sin\theta_{\vb k}=\Delta\cos\theta_{\vb k} .
 $$
 
-取能量低的一支，${\cos\theta_{\vb k}=\frac{\epsilon_{\vb k}}{E_{\vb k}}}$，${\sin\theta_{\vb k}=\frac\Delta{E_{\vb k}}}$。前一个给出$|v_{\vb k}|^2$，后一个代回$\Delta$的定义：
+这个方程有两支，箭头顺着水平是$\Delta$、竖直是$\epsilon_{\vb k}$的那个方向，或者背着它。取哪一支？把$\Delta$停在这时的值，记
+
+$$
+W_\Delta=\sum_{\vb k}\bigl[\epsilon_{\vb k}(1-\cos\theta_{\vb k})-\Delta\sin\theta_{\vb k}\bigr]+\frac{\Delta^2}V .
+$$
+
+$W_\Delta-W$是一个平方。所以不管箭头怎样转，${W\le W_\Delta}$，还没有转时两者相等。要是有一格背着，把它转到顺着，$W_\Delta$变低，$W$只会跟着更低。
+
+所以最低的状态里，每一格都顺着：${\cos\theta_{\vb k}=\frac{\epsilon_{\vb k}}{E_{\vb k}}}$，${\sin\theta_{\vb k}=\frac\Delta{E_{\vb k}}}$。前一个给出$|v_{\vb k}|^2$，后一个代回$\Delta$的定义：
 
 $$
 \Delta=\frac V2\sum_{\vb k}\frac\Delta{E_{\vb k}} .
 $$
 
-$\Delta$不是 0 时约掉它。海面上下对称，求和换成积分，就是定理里的方程。积分是${\operatorname{arsinh}\frac{\hbar\omega_{\mathrm D}}\Delta}$，所以${\Delta=\frac{\hbar\omega_{\mathrm D}}{\sinh(1/N(0)V)}}$，$N(0)V$很小时就是那个指数。
+$\Delta$不是 0 时约掉它。海面上下对称，求和换成积分，就是定理里的方程。积分随$\Delta$变大而变小，所以大于 0 的解只有一个。积分是${\operatorname{arsinh}\frac{\hbar\omega_{\mathrm D}}\Delta}$，所以${\Delta=\frac{\hbar\omega_{\mathrm D}}{\sinh(1/N(0)V)}}$，$N(0)V$很小时就是那个指数。
 
 再比能量。BCS 状态里，一格的$\epsilon$项是${\epsilon-\frac{\epsilon^2}E}$，费米海里是${\epsilon-|\epsilon|}$。相减，每格多出${|\epsilon|-\frac{\epsilon^2}E}$。吸引那一项是$-\frac{\Delta^2}V$，其中的$\frac1V$用能隙方程换掉。
 
@@ -198,14 +220,14 @@ $$
 ${\Delta=0}$也是一个解，就是费米海。它的能量高一些。
 :::
 
-读法：把每一格想成一支箭头，朝上是空，朝下是有，从朝上起歪了$\theta_{\vb k}$角。它顺着一个「磁场」站好，竖直的一份由自己的$\epsilon$给，水平的一份$\Delta$由别的格一起给。别的格越歪，$\Delta$越大，自己也就越歪。
+读法：每支箭头都像小磁针，顺着一个「磁场」站好。竖直的一份由自己的$\epsilon$给，水平的一份$\Delta$由别的格一起给。别的格越歪，$\Delta$越大，自己也就越歪。
 
 挑几格看看，$\epsilon$以$\Delta$为单位：
 
-| $\epsilon$ | $-3$ | $-0.75$ | $0$ | $0.75$ | $3$ |
+| $\epsilon$ | $-2.4$ | $-0.75$ | $0$ | $0.75$ | $2.4$ |
 | --- | --- | --- | --- | --- | --- |
-| 有一对的机会$v^2$ | 0.97 | 0.80 | 0.50 | 0.20 | 0.03 |
-| 出力的大小$uv$ | 0.16 | 0.40 | 0.50 | 0.40 | 0.16 |
+| 有一对的机会$v^2$ | 0.96 | 0.80 | 0.50 | 0.20 | 0.04 |
+| 出力的大小$uv$ | 0.19 | 0.40 | 0.50 | 0.40 | 0.19 |
 
 正在海面上的一格最拿不定主意，出力也最大。深处的几乎总是有，高处的几乎总是空，力气都小。
 
@@ -251,9 +273,13 @@ $$
 
 落单的这些激发也叫:term[准粒子]{id="physics.condensed-matter.quasiparticle"}（quasiparticle）。[金属的电阻与准粒子](lesson:physics.condensed-matter.electrical-resistivity)里，准粒子的能量从费米能量起。这里的$E_{\vb k}$从整块:term[超导体]{id="physics.condensed-matter.superconductivity"}最低的那个状态量起，在费米面上也不是 0。
 
-有了$2\Delta$，[电阻为什么是 0](lesson:physics.quantum-mechanics.bloch-electrons)也说得清了。让每一对的总动量都是同样的一小份，整块就带着电流。普通金属里，杂质一次挡下一个电子，电流一点一点地漏掉。
+[能带中的电子与有效质量](lesson:physics.quantum-mechanics.bloch-electrons)第 8 题问过，超导是不是碰撞越来越少的尽头。有了$2\Delta$，电阻为什么是 0，说得出大概了。
 
-这里要挡下一个，先得拆开一对，付出$2\Delta$。电流不太大时，挡下它省出来的能量抵不上这一笔，杂质就无从下手。
+让每一对的总动量都是同样的一小份，整块就带着电流。普通金属里，杂质一次挡下一个电子，电流一点一点地漏掉。这里要挡下一个，先得拆开一对，付出$2\Delta$。
+
+省得回来吗？拿铝来算，每平方毫米走$100\,\mathrm A$，全部电子每秒只挪三毫米多。把一个电子从最前头挡到最后头，最多省下约$8\times10^{-8}\,\mathrm{eV}$。拆一对却要$3.6\times10^{-4}\,\mathrm{eV}$，是它的四千多倍，杂质拆不动。
+
+不拆，把一对整个挡到别的动量上去，行不行？那一对就和大家的步子不合，别的对搬不进来，它也搬不出去，成对省下的那一份就丢了。所以要停就得大家一起停，一两个杂质办不到。
 
 温度不是 0 时，已经有一些电子落单，它们照样会撞。可是成对的那些不停，电流由它们带着走，电阻还是 0。
 
@@ -268,7 +294,16 @@ $$
 | $-\vb k\downarrow$落单 | $E$ | $x$ | 不出力 |
 | 两样激发都有 | $2E$ | $x^2$ | 倒着出力 |
 
-第四种仍是「有」和「空」的叠加，只是和最低的那个正交，$uv$反了号。平均下来，这一格的力气打了折扣：
+第四种仍是「有」和「空」的叠加。把两种并排写出来，$\ket0$在这里只说这一格空着：
+
+$$
+\begin{aligned}
+\text{最低的状态：}&\quad\bigl(u+v\,\hat c^\dagger_{\vb k\uparrow}\hat c^\dagger_{-\vb k\downarrow}\bigr)\ket0,\\
+\text{两样激发都有：}&\quad\bigl(-v+u\,\hat c^\dagger_{\vb k\uparrow}\hat c^\dagger_{-\vb k\downarrow}\bigr)\ket0 .
+\end{aligned}
+$$
+
+两者正交。出力看两个系数的乘积，前一个是$uv$，后一个是$-uv$，大小一样，方向倒了过来。平均下来，这一格的力气打了折扣：
 
 $$
 \frac{1-x^2}{(1+x)^2}=\frac{1-x}{1+x}=\tanh\frac E{2\kB T} .
@@ -295,38 +330,40 @@ $$
 
 读法：$\omega_{\mathrm D}$、$N(0)$、$V$，每种金属各不相同，算准哪一个都难。可是把两个量到的数相除，它们全没有了。
 
-和实验对一对，看$2\Delta$是$\kB T_{\mathrm c}$的几倍。纯铝量到 3.4，锡量到 3.5。式子里一个可调的数也没有。铅、汞的吸引不算弱，对得就差些，铅的在第 3 题。
+和实验对一对，看$2\Delta$是$\kB T_{\mathrm c}$的几倍。纯铝量到 3.4，锡量到 3.5 到 3.7。式子里一个可调的数也没有。铅、汞的吸引不算弱，对得就差些，铅是 4.4。
 
 开头的问题也有了答案。$T_{\mathrm c}$正比于$\omega_{\mathrm D}$。离子之间的弹簧不变，质量$M$变大，$\omega_{\mathrm D}$就照$M^{-1/2}$变小。
 
 原子核不带电流，它管的是电子之间的那点吸引。核越重，晶格越迟钝，吸引管得到的那一层就越薄。
 
-其实 1922 年，昂内斯和蒂恩（Willem Tuyn）就拿两种来历的铅比过，铀矿里的铅轻一点。他们没有看出差别。1951 年有人回头估算，照平方根的规律，该差约$0.025$开，当年的温度计多半分不出来。
+其实 1922 年，昂内斯（Heike Kamerlingh Onnes）和蒂恩（Willem Tuyn）就拿两种来历的铅比过，铀矿里的铅轻一点。他们没有看出差别。1951 年有人回头估算，照平方根的规律，只该差约$0.025$开。
 
 边界情况：平方根的规律，靠的是$N(0)V$不随质量变。真的金属里，剩下的排斥也和$\omega_{\mathrm D}$有关，指数就会偏离$\frac12$。钌的几乎是 0。
 
 ### 欠着的四件事
 
-[超导环](lesson:physics.quantum-mechanics.aharonov-bohm#thm-flux-quantization)那里借过四条事实，[迈斯纳效应与伦敦方程](lesson:physics.condensed-matter.meissner-effect)又留下一个「刚」字。现在一条一条对。
+[超导环](lesson:physics.quantum-mechanics.aharonov-bohm#thm-flux-quantization)那里借过四条事实，[迈斯纳效应与伦敦方程](lesson:physics.condensed-matter.meissner-effect)又留下一个「刚」字。现在对一对。
 
-- 电子成对。吸引再弱，海面上也会成对。每对的电荷是$-2e$，磁通量就是$\frac h{2e}$一份。
-- 所有的对共用一个波函数。每一格的「有」和「空」之间，可以差一个相位$\varphi$，把$v_{\vb k}$换成$e^{i\varphi}v_{\vb k}$就是。各格的$\varphi$要是不一样，$\sum uv$里就互相抵消，$\Delta$变小。所以大家都用同一个$\varphi$，它就是那个共用的波函数的相位。
+- 电子成对。每对的电荷是$-2e$，磁通量就是$\frac h{2e}$一份。
+- 所有的对共用一个波函数。每一格的「有」和「空」之间可以差一个相位，把$v_{\vb k}$换成$e^{i\varphi}v_{\vb k}$就是。各格的$\varphi$不一样，出的力就互相抵消，$\Delta$变小。所以大家都用同一个$\varphi$，它就是共用的波函数的相位。
 - 电流正比于概率流。$\varphi$随地方慢慢变，就是每一对都带着同样的一份动量，电流照电荷$-2e$的粒子去算。
-- 磁场只进表面。这一条要问波函数为什么「刚」。
+- 磁场只进表面。这一条靠的是「刚」。
 
 ::anchor{id="def-rigidity"}
 磁场想改动波函数，得把别的状态掺进来。照:term[BCS 理论]{id="physics.condensed-matter.bcs-theory"}，绝对零度时，别的状态至少高出$2\Delta$。磁场又弱、又变得缓，掺进来的就少得可以不计，波函数几乎原样不动，这就是「刚」（rigidity）。
 
-普通金属里，能量差要多小有多小，随便一推就掺进来一堆。它们给出的电流，正好把挡磁场的那一份抵消，磁场就进去了。两边各有多少，要用微扰一项项加，这里只叙述，不推。
+波函数不动，表面就起一层电流，把磁场挡住，:term[伦敦方程]{id="physics.condensed-matter.london-equation"}（London equation）说的就是这件事。普通金属的电子也有这样一份电流，磁场却照样进去。因为那里的状态一个挨着一个，随便一推就掺进来一堆，它们另给出一份反着的电流。
 
-接近$T_{\mathrm c}$时，落单的越来越多，它们不刚。:term[伦敦方程]{id="physics.condensed-matter.london-equation"}（London equation）里的$n_{\mathrm s}$跟着变小，磁场就钻得越来越深。
+两份几乎抵消，剩下的一点点挡不住磁场。各有多少，要用微扰一项项加，篇幅很长，这里只叙述，不推。
+
+接近$T_{\mathrm c}$时，落单的越来越多，它们不刚。伦敦方程里的$n_{\mathrm s}$跟着变小，磁场就钻得越来越深。
 
 四条里还剩一点没有用上。一块:term[超导体]{id="physics.condensed-matter.superconductivity"}有自己的$\varphi$，两块挨在一起，两个$\varphi$不一样时会怎样？见[约瑟夫森效应](lesson:physics.condensed-matter.josephson-effect)。
 
 ## 几何图像
 
 :::anim{component="function-plot"}
-range: { x: [-5, 5], y: [-0.05, 1.1] }
+range: { x: [-3.5, 3.5], y: [-0.05, 1.1] }
 functions:
   - expr: "(1 - x/sqrt(x^2 + 0.00001))/2"
     label: |
@@ -365,7 +402,7 @@ functions:
 
 **为什么想到这么做**：一对电子由许多格拼成，要紧的是离:term[费米面]{id="physics.condensed-matter.fermi-surface"}约$\Delta$以内的那些。能量的范围窄，波矢（wave vector）的范围就窄。范围窄的波拼出来的波包（wave packet）很宽，所以大小可以由$\Delta$倒推。
 
-**推导**：由${2\Delta=3.53\,\kB T_{\mathrm c}}$，铝的${\Delta\approx0.18\,\mathrm{meV}}$。
+**推导**：由${2\Delta=3.53\,\kB T_{\mathrm c}}$，铝的${\Delta\approx0.18\,\mathrm{meV}}$。铝的$T_{\mathrm c}$，各家的表不全一样。这一节都取$1.18\,\mathrm K$，和[序参量与朗道理论](lesson:physics.condensed-matter.landau-theory)第 4 题是同一个数。[迈斯纳效应与伦敦方程](lesson:physics.condensed-matter.meissner-effect)的表里是$1.14\,\mathrm K$，换成它，下面的数只变百分之三四。
 
 能量宽$\Delta$，波矢约宽$\frac\Delta{\hbar v_{\mathrm F}}$，所以大小约是$\frac{\hbar v_{\mathrm F}}\Delta$。书上习惯再除以$\pi$：
 
@@ -373,7 +410,7 @@ $$
 \xi_0=\frac{\hbar v_{\mathrm F}}{\pi\Delta}=\frac{6.58\times10^{-16}\times2.03\times10^6}{\pi\times1.79\times10^{-4}}\,\mathrm m\approx2.4\,\mu\mathrm m .
 $$
 
-铝里的电子，由热容看，约比自由电子重一半，速率就要小一些，这样算出约$1.6\,\mu\mathrm m$。取个整数，$2\,\mu\mathrm m$，将近一万个原子排成一行。
+铝里的电子，由热容看，约比自由电子重一半，速率就要小一些，这样算出约$1.6\,\mu\mathrm m$。取个整数，$2\,\mu\mathrm m$，约七千个原子排成一行。
 
 再数对。每立方米、每电子伏，一种自旋的状态有
 
@@ -411,7 +448,7 @@ $$
 
 热起来，$\Delta$变小，界线往低频挪，到$T_{\mathrm c}$挪到 0。这时已经有落单的电子，它们不用拆对，低频的也收得下一点。所以界线以下的吸收不再是 0。
 
-后来对纯铝量得更细，各个方向平均，$2\Delta$约是$3.43\,\kB T_{\mathrm c}$，合$84\,\mathrm{GHz}$，和算的只差百分之三。
+后来有人换一条路，由纯铝的:term[临界磁场]{id="physics.condensed-matter.critical-field"}（critical field）随温度怎样变来推。各个方向平均，$2\Delta$约是$3.43\,\kB T_{\mathrm c}$，合$84\,\mathrm{GHz}$，和算的只差百分之三。
 
 无线电波段的光，每个光子只有可见光的几千分之一那么大的能量。拆开一对，这就够了。
 
