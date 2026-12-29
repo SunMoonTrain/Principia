@@ -429,7 +429,7 @@
 - id: p8
   tier: thinking
   statement: |
-    把标准模型一路算到极高处，希格斯场的势能约是$\frac\lambda4h^4$，$\lambda$却会慢慢变小。到了${3\times10^{17}\,\mathrm{GeV}}$上下，$\lambda$约是$-0.0138$，成了负的。那边比我们这里低。我们的真空也许只是一个浅谷，迟早要隧穿出去。
+    把:term[标准模型]{id="physics.quantum-field-theory.standard-model"}一路算到极高处，希格斯场的势能约是$\frac\lambda4h^4$，$\lambda$却会慢慢变小。到了${3\times10^{17}\,\mathrm{GeV}}$上下，$\lambda$约是$-0.0138$，成了负的。那边比我们这里低。我们的真空也许只是一个浅谷，迟早要隧穿出去。
 
     每单位体积、单位时间翻出去的机会记作${\Gamma=Ae^{-S}}$，${S=\frac{8\pi^2}{3|\lambda|}}$，$A$是要另算的一个数。寿命取作$\Gamma^{-1/4}$。这些当已知。
 
