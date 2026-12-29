@@ -344,3 +344,30 @@ glossary:
       夸克的三种颜色各处各定，带出的杨-米尔斯场的量子，自旋是 1，独立的有 8 种。它自己带颜色，会放出别的胶子。
     definedIn: physics.quantum-field-theory.non-abelian-gauge-fields
     anchor: def-gluon
+  - id: physics.quantum-field-theory.goldstone-boson
+    zh: |
+      戈德斯通粒子
+    en: |
+      Goldstone boson
+    brief: |
+      连续的对称自发破缺，又没有规范场管着它时，沿着谷底挪动的那种场的量子，没有质量。对称本来就差一点点，它就有一点质量。
+    definedIn: physics.quantum-field-theory.spontaneous-symmetry-breaking
+    anchor: def-goldstone-boson
+  - id: physics.quantum-field-theory.higgs-mechanism
+    zh: |
+      希格斯机制
+    en: |
+      Higgs mechanism
+    brief: |
+      守规范原理的对称，被真空里处处不是 0 的场挑破。沿谷底挪动的自由度并进规范场，规范场的量子有了质量，多一种偏振。
+    definedIn: physics.quantum-field-theory.spontaneous-symmetry-breaking
+    anchor: def-higgs-mechanism
+  - id: physics.quantum-field-theory.higgs-boson
+    zh: |
+      希格斯粒子
+    en: |
+      Higgs boson
+    brief: |
+      真空里处处不是 0 的那个场，大小偏离真空值的起伏的量子，没有自旋。2012 年找到一种，质量约$125\,\mathrm{GeV}$。
+    definedIn: physics.quantum-field-theory.spontaneous-symmetry-breaking
+    anchor: def-higgs-boson
