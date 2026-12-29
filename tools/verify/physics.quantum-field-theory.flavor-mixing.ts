@@ -3,8 +3,9 @@
 //   （2）用整数做减法，不经过浮点数的相消。
 // 第 2 题不用讲解的乘四格：给每个世界造具体的酉矩阵（验过 VV† = 1），沿一棵生成树逐个改夸克的相位，
 //   把能改成正数的格子都改成正数，剩下的格子还有虚部才算 CP 破坏；再拿所有「两行两列」的四格乘积对一遍。
-// 第 3 题（1）用四维动量求固有时间，按剩十分之一算一格来数；（3）从（2）的快慢倒推混进去的振幅。
-// 第 4 题把三个反应写成「电子型、另两种」的线性方程组，两两联立，不套差值的公式。
+// 第 3 题（1）用四维动量求固有时间，按剩十分之一算一格来数；（3）不套 E²：矢量场的势在 K 自己的参考系里
+//   放大 E/m 倍，拿两能级矩阵直接求出混进去的 K₁，再比两束的快慢。
+// 第 4 题把几个反应写成「电子型、另两种」的线性方程组来解，误差由把差挪动一格误差重解得到，不套差值的公式。
 // 单独运行：npx tsx tools/verify/physics.quantum-field-theory.flavor-mixing.ts
 
 import { fileURLToPath } from 'node:url';
@@ -121,8 +122,8 @@ export const verification: Verification = {
   notes: {
     p1: '6.609、16.52、0.9162，照两位填 6.6、17、0.92（第二个填 16.5 也判）。常见的错：忘了平方、用 1 减余弦得 3.4；第二个只减 |V_ud|² 得 520；第三个拿 |V_ub| 本身去比得 236，都判错。（小角近似 0.26² 得 6.8，在容差里，不算错。）',
     p2: '五个世界各造了具体的酉矩阵，沿生成树抹相位，和两行两列的乘积对得上，选 A、C。',
-    p3: '127.4、5.067、2.251，照题面填 127、5.1、2.3。常见的错：忘了时间变慢得 281 上下；用 e 的次方得 293；第三个不开方得 0.0051。',
-    p4: '3.33、4.0909、0.34578，照三位填 3.33、4.09、0.346。',
+    p3: '127.4、5.067、78.5，照题面填 127、5.1、79（填 78 也判对）。常见的错：忘了时间变慢得 281 上下；用 e 的次方得 293；第三个把动量当能量得 94.6，忘了平方得 8.9，都判错。10.7 当动量算是 78.7，不影响。',
+    p4: '5.4513、1.1039、0.34578，照题面填 5.45、1.1、0.346。常见的错：总数只加 0.57 得 2.32，忘了加电子型得 3.70，误差不放大填 0.17，都判错。',
   },
   compute() {
     // ---------- p1 ----------
@@ -163,22 +164,44 @@ export const verification: Verification = {
     const long = 0.002 / 5.12e-8;
     const short = 0.69 / 8.95e-11;
     const ratio = long / short;
-    // 长命的归一后含 K₁ 的机会 |ε|²/(1+|ε|²)，短命的（K₁ + εK₂）含 1/(1+|ε|²)；对分使两者之比等于量到的快慢之比
-    const epsilon = bisectN((x) => (x * x) / (1 + x * x) / (1 / (1 + x * x)) - ratio, 0, 1, 200);
+    // 长程场在实验室里给 K⁰、反 K⁰ 一对相反的势 ±u。K 自己的参考系里是 ±uγ，在 K₁、K₂ 的一组里就是对角线外的一格。
+    // 对角线上两种差 Δm 和半个宽度。返回长命的本征态里 K₁ 对 K₂ 的机会之比。取 u 使普林斯顿那一束正好是量到的快慢之比。
+    const admixture = (total: number, u: number): number => {
+      const off = (u * total) / mass;
+      // 以短命的宽度为单位：K₂ 比 K₁ 重 0.47，K₁ 多出 −i/2。解 (0.47 + i/2)x = off·(1 − x²)，迭代
+      let x: Complex = [0, 0];
+      const gap: Complex = [0.47, 0.5];
+      for (let i = 0; i < 60; i++) {
+        const right: Complex = mul([off, 0], [1 - (x[0] ** 2 - x[1] ** 2), -2 * x[0] * x[1]]);
+        const n = gap[0] ** 2 + gap[1] ** 2;
+        x = mul(right, [gap[0] / n, -gap[1] / n]);
+      }
+      return x[0] ** 2 + x[1] ** 2;
+    };
+    const strength = bisectN((u) => admixture(energy, u) - ratio, 0, 0.01, 200);
+    const actual = admixture(10.7, strength) / admixture(energy, strength);
+    // 正比于平方是场很弱时的说法：取场弱到千分之一再比，和真的强弱算出来的只差万分之一以内
+    const faster = admixture(10.7, strength / 1000) / admixture(energy, strength / 1000);
+    agree(actual, faster, 'p3：真的强弱下也几乎正比于平方', 1e-4);
 
     // ---------- p4 ----------
     const solve = (a: number[], b: number[]): [number, number] => {
       const det = a[0]! * b[1]! - a[1]! * b[0]!;
       return [(a[2]! * b[1]! - a[1]! * b[2]!) / det, (a[0]! * b[2]! - a[2]! * b[0]!) / det];
     };
+    const total = (scatter: number): number => {
+      const [e, x] = solve([1, 0, 1.75], [1, 0.154, scatter]);
+      return e + x;
+    };
+    const predicted = total(2.32);
+    const spread = (total(2.32 + 0.17) - total(2.32 - 0.17)) / 2;
     const [electron, others] = solve([1, 0, 1.76], [1, 1, 5.09]);
-    const [, again] = solve([1, 0, 1.76], [1, 0.154, 2.39]);
 
     return {
       p1: { type: 'tuple', value: [less, gapTenThousandths, percent] },
       p2: { type: 'choice', value: chosen },
-      p3: { type: 'tuple', value: [powers, ratio * 1e6, epsilon * 1e3] },
-      p4: { type: 'tuple', value: [others, again, electron / (electron + others)] },
+      p3: { type: 'tuple', value: [powers, ratio * 1e6, faster] },
+      p4: { type: 'tuple', value: [predicted, spread, electron / (electron + others)] },
     };
   },
 };
