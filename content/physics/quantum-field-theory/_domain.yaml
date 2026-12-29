@@ -499,3 +499,12 @@ glossary:
       说一种作用有多强的、没有单位的数，随测量它的能量而变，变得多快只由这类数自己决定。报它的值，要说明在哪个能量上量。
     definedIn: physics.quantum-field-theory.vacuum-polarization
     anchor: def-running-coupling
+  - id: physics.quantum-field-theory.anomalous-magnetic-moment
+    zh: |
+      反常磁矩
+    en: |
+      anomalous magnetic moment
+    brief: |
+      带电的自旋$\frac12$粒子，磁矩比狄拉克方程给的${g=2}$多出的比例${a=\frac{g-2}2}$。电子的约是$0.00116$，来自它和自己周围的场打交道。
+    definedIn: physics.quantum-field-theory.anomalous-moment
+    anchor: def-anomalous-magnetic-moment
