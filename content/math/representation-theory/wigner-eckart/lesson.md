@@ -323,7 +323,7 @@ ${m=\pm1}$时，${3z^2-r^2}$的平均是正的，电荷沿$z$轴拉长。${m=0}$
 
 中子不带电，却是一块小磁铁。以核磁子（nuclear magneton）为单位，质子的磁矩（magnetic moment）是 2.793，中子的是$-1.913$，两者之比是$-0.685$。不带电的凭什么有磁矩，又凭什么约是三分之二？
 
-1964 年，夸克（quark）刚提出来，贝格（Mirza Bég）、本杰明·李（Benjamin Lee）和派斯（Abraham Pais）就由对称算出了这个比。下面照夸克的说法重走一遍。
+1964 年，:term[夸克]{id="physics.quantum-field-theory.quark"}（quark）刚提出来，贝格（Mirza Bég）、本杰明·李（Benjamin Lee）和派斯（Abraham Pais）就由对称算出了这个比。下面照夸克的说法重走一遍。
 
 质子是两个 u、一个 d，中子反过来。夸克的自旋都是$\frac12$，设它们没有轨道角动量。同种的两个夸克自旋合成 1，这里当已知。
 

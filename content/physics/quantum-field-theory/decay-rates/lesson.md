@@ -109,7 +109,7 @@ $T$就是一句吩咐：哪个时刻晚，哪个写在左边。[传播子那一�
 
 $\hat W$在不同时刻都对易时，$T$可以丢掉，那就是普通的指数。
 
-:term[量子场]{id="physics.quantum-field-theory.quantum-field"}（quantum field）的状态有无穷多，上面那个收敛的理由用不上。这里把它当作按$g$的次数一级一级往下算的办法，算到哪一级准，由$g$有多小定。这个级数叫戴森级数（Dyson series），戴森（Freeman Dyson）1949 年拿它把量子电动力学理了一遍。
+:term[量子场]{id="physics.quantum-field-theory.quantum-field"}（quantum field）的状态有无穷多，上面那个收敛的理由用不上。这里把它当作按$g$的次数一级一级往下算的办法，算到哪一级准，由$g$有多小定。这个级数叫戴森级数（Dyson series），戴森（Freeman Dyson）1949 年拿它把:term[量子电动力学]{id="physics.quantum-field-theory.quantum-electrodynamics"}（quantum electrodynamics）理了一遍。
 
 实验里没有人盯着碰的那一刻。粒子从很远的地方来，跑到很远的地方去，只有头尾两次看得见。
 
@@ -395,7 +395,7 @@ $$
 
 ${y=0.00722}$，${\beta^3=0.9988}$，得${\Gamma=2.6\times10^{-4}\,\mathrm{GeV}=0.26\,\mathrm{MeV}}$。
 
-理论算出它全部的$\Gamma$加起来约是$4.1\,\mathrm{MeV}$，所以约百分之六变成 τ 子。变成夸克（quark）的要再乘 3，因为每种夸克有三份，后面有一节专门去数。
+理论算出它全部的$\Gamma$加起来约是$4.1\,\mathrm{MeV}$，所以约百分之六变成 τ 子。变成:term[夸克]{id="physics.quantum-field-theory.quark"}（quark）的要再乘 3，因为每种夸克有三份，[量子电动力学的树图](lesson:physics.quantum-field-theory.qed-processes#thm-r-ratio)去数。
 
 **白话**：希格斯粒子跟谁亲近，看谁重。对撞机上量到的次数，和这个数相差在一成左右，误差也约一成。
 

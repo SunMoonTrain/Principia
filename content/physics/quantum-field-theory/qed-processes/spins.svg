@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" width="660" height="300" font-size="14" fill="currentColor">
+  <!-- 左：费曼图。箭头跟着粒子数走，时间从左往右。 -->
+  <path d="M40 70L110 150L40 230" stroke="currentColor" stroke-width="1.6" fill="none"/>
+  <path d="M280 70L210 150L280 230" stroke="currentColor" stroke-width="1.6" fill="none"/>
+  <path d="M110 150q6.25 -12 12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+  <!-- e⁻ 进：箭头朝点；e⁺ 进：箭头离开点 -->
+  <polygon points="80,115.7 70.5,111.6 76.9,106"/>
+  <polygon points="70,195.7 79.5,191.6 73.1,186" />
+  <polygon points="250,104.3 240.5,108.4 246.9,114"/>
+  <polygon points="240,184.3 249.5,188.4 243.1,194"/>
+  <circle cx="110" cy="150" r="4"/>
+  <circle cx="210" cy="150" r="4"/>
+  <text x="34" y="58" text-anchor="middle">e⁻</text>
+  <text x="34" y="252" text-anchor="middle">e⁺</text>
+  <text x="286" y="58" text-anchor="middle">μ⁻</text>
+  <text x="286" y="252" text-anchor="middle">μ⁺</text>
+  <text x="160" y="130" text-anchor="middle">光子</text>
+
+  <path d="M330 30L330 270" stroke="currentColor" stroke-opacity="0.3" stroke-width="1" fill="none"/>
+
+  <!-- 右：碰撞的样子。正中 (500,150)，μ⁻ 和束流成 60 度，方向 (0.5,−0.866)。 -->
+  <circle cx="500" cy="150" r="4"/>
+  <path d="M370 150L488 150M480 145L488 150L480 155" stroke="currentColor" stroke-width="1.6" fill="none"/>
+  <path d="M630 150L512 150M520 145L512 150L520 155" stroke="currentColor" stroke-width="1.6" fill="none"/>
+  <path d="M506 139.6L560 46.1M560.3 55.5L560 46.1L551.7 50.5" stroke="currentColor" stroke-width="1.6" fill="none"/>
+  <path d="M494 160.4L440 253.9M439.7 244.5L440 253.9L448.3 249.5" stroke="currentColor" stroke-width="1.6" fill="none"/>
+  <text x="362" y="155" text-anchor="end">e⁻</text>
+  <text x="638" y="155">e⁺</text>
+  <text x="566" y="38" text-anchor="middle">μ⁻</text>
+  <text x="432" y="272" text-anchor="middle">μ⁺</text>
+  <!-- 自旋：粗箭头，长 34 -->
+  <g stroke="var(--accent, #2563eb)" stroke-width="3.2" fill="none">
+    <path d="M400 172L434 172M426 166L434 172L426 178"/>
+    <path d="M572 172L606 172M598 166L606 172L598 178"/>
+    <path d="M506.5 97.7L523.5 68.3M524.7 78.2L523.5 68.3L514.3 72.2"/>
+    <path d="M481.5 231.7L498.5 202.3M499.7 212.2L498.5 202.3L489.3 206.2"/>
+  </g>
+  <!-- 夹角 -->
+  <path d="M530 150A30 30 0 0 0 515 124" stroke="currentColor" stroke-width="1.2" fill="none"/>
+  <text x="540" y="134" font-style="italic">θ</text>
+</svg>

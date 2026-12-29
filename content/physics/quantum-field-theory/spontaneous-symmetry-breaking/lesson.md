@@ -316,7 +316,7 @@ $$
 
 泡利 1954 年问，这个场的质量是多少。现在答得出一半。规范粒子可以有质量，规范原理一个字也不用改，质量从真空里来。弱作用走的就是这条路，怎样走见[弱作用和标准模型](lesson:physics.quantum-field-theory.electroweak-theory)。
 
-另一半是:term[胶子]{id="physics.quantum-field-theory.gluon"}（gluon）。强作用的那片真空没有挑破颜色，胶子没有质量，它们是被关住的。
+另一半是:term[胶子]{id="physics.quantum-field-theory.gluon"}（gluon）。强作用的那片真空没有挑破:term[颜色]{id="physics.quantum-field-theory.color-charge"}（color），胶子没有质量，它们是被关住的。
 
 ### 超导体里早就有，2012 年才在真空里找到
 
@@ -380,7 +380,7 @@ $$
 
 **白话**：$\pi$介子轻，因为它本来该是 0。真空的谷底稍稍歪了一点，它才有了一点质量。和歪的程度成正比的，是质量的平方，不是质量。
 
-拿也由上、下夸克和反夸克做成、自旋是 1 的介子 ρ 来比，它约$775\,\mathrm{MeV}$。质量的平方之比是${(\frac{138}{775})^2\approx3\%}$。照这把尺子，真空只歪了一点点。
+拿也由上、下:term[夸克]{id="physics.quantum-field-theory.quark"}（quark）和反夸克做成、自旋是 1 的介子 ρ 来比，它约$775\,\mathrm{MeV}$。质量的平方之比是${(\frac{138}{775})^2\approx3\%}$。照这把尺子，真空只歪了一点点。
 
 歪的那一点从哪里来？今天知道，来自上、下两种夸克（quark）自己小小的质量。这个模型不管$\pi$里面有夸克，只用在波长比$\pi$大得多的地方。
 
@@ -414,5 +414,5 @@ $$
 
 - 「:term[希格斯粒子]{id="physics.quantum-field-theory.higgs-boson"}给了别的粒子质量。」给质量的是:term[真空]{id="physics.quantum-field-theory.vacuum"}里处处都有的$v$。希格斯粒子是$v$的晃动，造出来不到$10^{-21}$秒就没有了。
 - 「希格斯场像糖浆，粒子穿过时被拖住，所以有质量。」糖浆会让东西越走越慢，最后停下。真空不会，有质量的粒子不受力时照样匀速飞。
-- 「我的体重是希格斯场给的。」质子里两个上夸克、一个下夸克，自己的质量加起来约$9\,\mathrm{MeV}$，质子却有$938\,\mathrm{MeV}$。大头来自强作用，见[格点上的场和夸克禁闭](lesson:physics.quantum-field-theory.quark-confinement)。
+- 「我的体重是希格斯场给的。」质子里两个上:term[夸克]{id="physics.quantum-field-theory.quark"}、一个下夸克，自己的质量加起来约$9\,\mathrm{MeV}$，质子却有$938\,\mathrm{MeV}$。大头来自强作用，见[格点上的场和夸克禁闭](lesson:physics.quantum-field-theory.quark-confinement)。
 - 「真空挑了一边，:term[规范原理]{id="physics.quantum-field-theory.gauge-principle"}就坏了。」$\mathcal L$里每一处照样可以各定约定，一条也没有少。平常说「规范对称破了」，这一节也说「挑破」，意思只是那片场在真空里不是 0。改约定的自由没有丢，变的是粒子的单子。

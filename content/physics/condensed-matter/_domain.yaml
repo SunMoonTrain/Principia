@@ -963,3 +963,30 @@ glossary:
       平面上的一种粒子。两个一样的隔得远远地对调一次，扣掉走路本来就有的相位，状态既不是乘上 1，也不是乘上$-1$。
     definedIn: physics.condensed-matter.fractional-quantum-hall
     anchor: def-anyon
+  - id: physics.condensed-matter.time-reversal
+    zh: |
+      时间反演
+    en: |
+      time reversal
+    brief: |
+      把运动像录像那样倒着放：位置不变，动量、角动量、自旋都反号，$i$换成$-i$。对一个电子做两遍，状态变号。
+    definedIn: physics.condensed-matter.topological-insulators
+    anchor: def-time-reversal
+  - id: physics.condensed-matter.kramers-degeneracy
+    zh: |
+      克拉默斯简并
+    en: |
+      Kramers degeneracy
+    brief: |
+      电子的个数是奇数、时间反演又是对称性时，每个束缚的能级至少两重。只靠电场分不开它们，加磁场才行。
+    definedIn: physics.condensed-matter.topological-insulators
+    anchor: thm-kramers
+  - id: physics.condensed-matter.topological-insulator
+    zh: |
+      拓扑绝缘体
+    en: |
+      topological insulator
+    brief: |
+      守着时间反演的绝缘体，边上或表面上却总有状态从下面一带连到上面一带。时间反演还在、里面的能隙不关，就去不掉。
+    definedIn: physics.condensed-matter.topological-insulators
+    anchor: def-topological-insulator

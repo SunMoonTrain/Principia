@@ -389,6 +389,35 @@ glossary:
       真空里处处不是 0 的那个场，大小偏离真空值的起伏的量子，没有自旋。2012 年找到一种，质量约$125\,\mathrm{GeV}$。
     definedIn: physics.quantum-field-theory.spontaneous-symmetry-breaking
     anchor: def-higgs-boson
+  - id: physics.quantum-field-theory.quantum-electrodynamics
+    zh: |
+      量子电动力学
+    en: |
+      quantum electrodynamics
+    abbr: |
+      QED
+    brief: |
+      带电的狄拉克场和电磁场的量子理论，两者只照「电流乘电磁势」碰头：费曼图的每个点乘$-iq\gamma^\mu$，$q$是粒子的电荷。
+    definedIn: physics.quantum-field-theory.qed-processes
+    anchor: def-quantum-electrodynamics
+  - id: physics.quantum-field-theory.quark
+    zh: |
+      夸克
+    en: |
+      quark
+    brief: |
+      自旋$\frac12$、受强作用的一类粒子，已知六味，电荷是$\frac23e$或$-\frac13e$。质子是两个 u、一个 d。没有人见过单独一个。
+    definedIn: physics.quantum-field-theory.qed-processes
+    anchor: def-quark
+  - id: physics.quantum-field-theory.color-charge
+    zh: |
+      颜色
+    en: |
+      color
+    brief: |
+      每一味夸克都有的三选一的内部状态，叫作红、绿、蓝，和看得见的颜色无关。强作用认它，光子不认它。
+    definedIn: physics.quantum-field-theory.non-abelian-gauge-fields
+    anchor: def-color-charge
   - id: physics.quantum-field-theory.fermi-constant
     zh: |
       费米常数
