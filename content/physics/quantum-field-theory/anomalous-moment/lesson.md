@@ -5,10 +5,10 @@ title: |
 goal: |
   会算出电子磁矩的第一级修正，说明高阶怎样排、实验怎样对，并讲清 μ 子那场二十年的争论现在到了哪里。
 prerequisites: [physics.quantum-field-theory.vacuum-polarization]
-minutes: 99
+minutes: 105
 summary: |
-  电子放出光子再收回，磁矩就比$g=2$多出约$\frac\alpha{2\pi}$。
-status: written
+  电子放出光子再收回，磁矩就大一点，多出的比例约是$\frac\alpha{2\pi}$。
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -34,7 +34,9 @@ $\alpha$是电荷的平方，说的是电子和光碰得多勤。身边一束光
 
 边界情况：质子的$a$是 1.79，比 1 还大。它是一团:term[夸克]{id="physics.quantum-field-theory.quark"}（quark），不能当作一个点，这一节的算法管不到它。「反常」两个字也和反常色散（anomalous dispersion）、:term[反常塞曼效应]{id="physics.quantum-mechanics.zeeman-effect"}（anomalous Zeeman effect）无关。
 
-1947 年，哥伦比亚大学的库施（Polykarp Kusch）和弗利（Henry Foley）比较原子里两种能级的磁性，得到${a=0.00119\pm0.00005}$。那时量的是整个$g$。零头只有它的千分之一，误差却全压在零头上。
+1947 年底，哥伦比亚大学的库施（Polykarp Kusch）和弗利（Henry Foley）比较镓原子两个能级的磁性，看见了电子自己的零头。第二年他们又拿钠和铟来比，几组合起来是${a=0.00119\pm0.00005}$。
+
+那时量的是整个$g$。零头只有它的千分之一，误差却全压在零头上。
 
 有更好的办法。电子在磁场里转圈，自旋也绕着磁场转。[狄拉克方程那一节](lesson:physics.quantum-field-theory.dirac-equation)例 1 说过，$g$要是正好等于 2，两样就一样快。
 
@@ -70,7 +72,9 @@ $$
 :::proof
 **证明**：先看样子。带着指标$\mu$的，只能是一个$\gamma^\mu$，或者某一个动量。
 
-别的:term[伽马矩阵]{id="physics.quantum-field-theory.gamma-matrices"}（gamma matrices）都要和动量配成$\gamma\cdot p$、$\gamma\cdot p'$。把它们一步步挪到两头，碰上旋量，:term[狄拉克方程]{id="physics.quantum-field-theory.dirac-equation"}说${\gamma\cdot p\,u=mu}$，${\bar u'\,\gamma\cdot p'=m\bar u'}$，就变成了数。
+别的:term[伽马矩阵]{id="physics.quantum-field-theory.gamma-matrices"}（gamma matrices），有的两两配成一对，照后面第一步的办法收掉。其余的都和动量配成$\gamma\cdot p$、$\gamma\cdot p'$。把它们一步步挪到两头，碰上旋量，:term[狄拉克方程]{id="physics.quantum-field-theory.dirac-equation"}说${\gamma\cdot p\,u=mu}$，${\bar u'\,\gamma\cdot p'=m\bar u'}$，就变成了数。
+
+相互作用左右对称，图里只有$\gamma$和动量，没有分得清左右的东西。乘来乘去，用对易的规矩化简，不会多出别的样子。
 
 所以只剩三样：$\gamma^\mu$、$(p+p')^\mu$、$q^\mu$。前面的系数是数，只能看$q^2$，因为两个动量自己的平方都定死了，是$m^2$。
 
@@ -80,7 +84,7 @@ $$
 \bar u'(\gamma\cdot p'-\gamma\cdot p)u=(m-m)\,\bar u'u=0,\qquad q\cdot(p+p')=p'^2-p^2=0 .
 $$
 
-第三样给出$q^2$，它的系数就只好是 0。剩下两个系数，换个写法就是$F_1$、$F_2$。
+第三样给出$q^2$，不是 0，它的系数就只好是 0。${q^2=0}$处，由连续得到。剩下两个系数，换个写法就是$F_1$、$F_2$。
 
 再读磁矩。电子慢时，照[平面波的写法](lesson:physics.quantum-field-theory.dirac-equation#thm-dirac-plane-waves)，$u$的左右两份约是${\sqrt m\,(1\mp\frac{\boldsymbol\sigma\cdot\vb p}{2m})\,\xi}$。直接乘，只留动量的一次项，
 
@@ -94,7 +98,13 @@ $$
 \bar u'\gamma^iu=\xi'^\dagger\bigl[(\vb p+\vb p')_i-i(\vb q\times\boldsymbol\sigma)_i\bigr]\xi .
 $$
 
-头一项和自旋无关，是电子走动的电流。第二项呢？场是$\vb Ae^{i\vb q\cdot\vb x}$时，${\vb B=i\vb q\times\vb A}$。它点乘$\vb A$，正好是$\boldsymbol\sigma\cdot\vb B$，这就是小磁针。
+头一项和自旋无关，是电子走动的电流。第二项呢？场是$\vb Ae^{i\vb q\cdot\vb x}$时，${\vb B=i\vb q\times\vb A}$。把第二项点乘$\vb A$，三个矢量换一次次序，多一个负号：
+
+$$
+-i(\vb q\times\boldsymbol\sigma)\cdot\vb A=i(\vb q\times\vb A)\cdot\boldsymbol\sigma=\boldsymbol\sigma\cdot\vb B .
+$$
+
+这就是小磁针。
 
 所以小磁针有多大，由$\gamma^\mu$的系数${F_1+F_2}$定。$\frac{(p+p')^\mu}{2m}$那一样，在这一级里不带自旋。
 
@@ -155,7 +165,7 @@ $F_2$没有单位，图里又只有一种质量，所以答案里连$m$也不会
 
 麻烦也看得见。$k$很大时，分子像$k^2$，分母像$k^6$。$\dd^4k$带来$k^3\dd k$，合起来是$\frac{\dd k}k$，对数发散。先不慌，看看是谁在发散。
 
-下面分四步，每步先说扔掉什么。想先看个大概的，只读每一步的头一段。
+下面分四步，每步先说扔掉什么。想先看个大概的，只读每一步的开头。
 
 ### 第一步　只留要的那一样
 
@@ -228,7 +238,7 @@ $$
 r^2-m^2=k^2-2p\cdot k,\qquad r'^2-m^2=k^2-2p'\cdot k,\qquad k^2 .
 $$
 
-依次配上三个份额，加起来是${k^2-2k\cdot(xp+yp')}$。配方，令${\ell=k-xp-yp'}$，就只剩${\ell^2-\Delta}$，
+依次配上三个份额：$x$、$y$归电子的两段，$z$归光子。加起来是${k^2-2k\cdot(xp+yp')}$。配方，令${\ell=k-xp-yp'}$，就只剩${\ell^2-\Delta}$，
 
 $$
 \Delta=(xp+yp')^2=(1-z)^2m^2-xy\,q^2 .
@@ -244,6 +254,8 @@ $$
 
 ### 第三步　让两头的旋量替我们算
 
+先看清要去哪里：把夹在旋量中间的一整串矩阵，变成一个数乘$(p+p')^\mu$。那个数会是$2z(1-z)m$。
+
 **扔掉**：仍是正比于$\gamma^\mu$的项，还有$x$、$y$对调时反号的部分。为什么扔得掉？${\Delta}$里$x$、$y$的地位相同，反号的部分积出来是 0。磁场变化得缓，最后把$q^2$也取作 0。
 
 去掉$\ell$以后，两个动量是
@@ -252,7 +264,7 @@ $$
 r=(1-x)p-yp',\qquad r'=(1-y)p'-xp .
 $$
 
-它们夹在旋量中间。左端的$\gamma\cdot p'$、右端的$\gamma\cdot p$都能换成$m$，一大串矩阵就这样一个个变成数。
+左端的$\gamma\cdot p'$、右端的$\gamma\cdot p$都能换成$m$，矩阵就这样一个个变成数。
 
 :::proof
 **证明**：$\gamma\cdot r$紧挨着左边的$\bar u'$。把里面的$p$写成${p'-q}$。这样除了$q$，别的都够得着$\bar u'$，能换成$m$。
@@ -273,7 +285,16 @@ $$
 \end{aligned}
 $$
 
-三个$\gamma$相乘的那一项乘开，正比于$\gamma^\mu$的都扔掉，剩下
+现在把${(\gamma\cdot r)\gamma^\mu(\gamma\cdot r')}$乘开，一共四项。两头都取$zm$的，两头都取$\gamma\cdot q$的，都正比于$\gamma^\mu$，扔掉。剩下两个交叉项：
+
+$$
+\begin{aligned}
+zm\,(1-y)\;\gamma^\mu\,\gamma\cdot q&\simeq2zm\,(1-y)\,p'^\mu,\\
+-zm\,(1-x)\;\gamma\cdot q\,\gamma^\mu&\simeq2zm\,(1-x)\,p^\mu .
+\end{aligned}
+$$
+
+第二行里两个负号碰在一起，成了正的。加起来，
 
 $$
 (\gamma\cdot r)\gamma^\mu(\gamma\cdot r')\simeq2zm\bigl[(1-y)\,p'^\mu+(1-x)\,p^\mu\bigr] .
@@ -346,13 +367,15 @@ $F_1$是发散的，$F_2$从头到尾有限。这不是运气。
 
 $F_1(0)$说的是电荷。这张图里发散的一份，由外线上挂的圈正好抵掉，[圈图那一节](lesson:physics.quantum-field-theory.vacuum-polarization)引过沃德的定理。剩下的改动只来自光子线，由:term[电荷重整化]{id="physics.quantum-field-theory.charge-renormalization"}（charge renormalization）并进量到的$e$。
 
-$F_2$却没有地方可以并。原来的理论只有$\gamma^\mu$一种点，没有给电子另写一项天生的零头，也就没有哪个量到的数能替它收下无穷大。它要是发散，理论就没有救了。
+$F_2$却没有地方可以并。原来的理论只有$\gamma^\mu$一种点，没有给电子另写一项天生的零头，也就没有哪个量到的数能替它收下无穷大。它要是发散，就只好另添一个要靠实验去定的数，理论也就算不出磁矩了。
 
 它有限，理论才说得出一个可以被实验驳倒的数。墓碑上刻它，不算过分。
 
 有没有不用算的办法，一眼看出它是正的？[兰姆移位](lesson:physics.quantum-field-theory.lamb-shift)里有一幅现成的画：:term[真空]{id="physics.quantum-field-theory.vacuum"}（vacuum）里的场推着电子抖。照样想，抖动的磁场晃着自旋，磁针不能老指着一个方向，平均下来该短一点。
 
-这样得到的是负数，方向错了。韦尔顿（Theodore Welton）的这幅画讲得通兰姆移位，拿来讲磁矩，正负号就反了。画里的电子是慢的，这里出力的动量却和$m$差不多大，见「几何图像」。画能帮人想，不能替人算。
+这样得到的是负数，方向错了。韦尔顿（Theodore Welton）的这幅画讲得通兰姆移位，拿来讲磁矩，正负号就反了。它只算了真空的场怎样晃电子，漏了电子自己的场怎样拖住电子。
+
+有人只用慢电子，把两样都算过。自己的场把转圈拖慢了，对自旋的拖累小得多。$a$比的正是这两个频率，所以是正的（只叙述）。画能帮人想，不能替人算。
 
 ### 氢原子也收到一份
 
@@ -382,13 +405,11 @@ $$
 | 4 | 891 | $-1.9122$ |
 | 5 | 12672 | 约$5.9$ |
 
-图越来越多，系数却没有跟着疯长，因为有正有负，大半抵消了。这些都只叙述。第 2 项算错过一回，见第 5 题。第 4 项到 2017 年算到了一千多位。
+图越来越多，系数却没有跟着疯长，因为有正有负，大半抵消了。这些都只叙述。第 2 项有一段故事，见第 5 题。
 
-圈里还套着小圈，小圈自己会发散。它们照旧并进$e$和$m$，并完以后，每个系数都是有限的。这是重整化真正的考试，这里也不证。
+圈里还套着小圈，小圈自己会发散。它们照旧并进$e$和$m$，并完以后，每个系数都是有限的。这是重整化真正的考试，这里也不证。再加上重粒子的几份，合起来约$4\times10^{-12}$，理论就齐了。
 
-再加上重粒子的几份，合起来约$4\times10^{-12}$，理论就齐了。
-
-不过理论要先有$\alpha$才算得出数，而$\alpha$是量来的。要考理论，就不能用电子磁矩自己定的$\alpha$，得另找一个。
+可是拿什么去考它？理论要先有$\alpha$才算得出数，而$\alpha$是量来的。用电子磁矩自己定的$\alpha$，等于自己给自己打分，得另找一个。
 
 最准的办法是看原子往后退。原子吃掉一个光子，得到动量$\hbar k$，后退的速度是$\frac{\hbar k}M$，量它就定出$\frac hM$。氢的谱线又把${\alpha^2m_ec}$和$h$牢牢拴在一起：里德伯常量（Rydberg constant）是${R_\infty=\frac{\alpha^2m_ec}{2h}}$。两样一合，
 
@@ -396,21 +417,19 @@ $$
 \alpha^2=\frac{2R_\infty}c\cdot\frac M{m_e}\cdot\frac hM .
 $$
 
-$R_\infty$和质量之比都量得更准，难处只在后退的速度。这里没有用到一张圈图。
+$R_\infty$和质量之比都量得更准，难处只在后退的速度。那两样里也用到了圈图，不过只当很小的改正，早已算得比这里需要的准得多。这样定$\alpha$，没有拿阱里量到的那个$a$当输入，所以它可以当裁判。
 
 用这样的$\alpha$去算，整个$\frac g2$和实验合到一万亿分之一上下，小数点后十一二位都对得上。物理学里很少有数验得这样细。
 
-这么好的级数，也[多半是发散的](lesson:physics.quantum-mechanics.perturbation-theory)，见微扰论第 7 题。在一个点的玩具里，[费曼图那一节](lesson:physics.quantum-field-theory.feynman-diagrams)第 5 题证过它一定发散。
-
-那种级数的各项先变小，到很高的阶才开始变大。现在只算到第 5 项，每一项都还不到前一项的百分之一，离变坏还远。
+这么好的级数，也[多半是发散的](lesson:physics.quantum-mechanics.perturbation-theory)，见微扰论第 7 题，还有[费曼图那一节](lesson:physics.quantum-field-theory.feynman-diagrams)第 5 题的玩具。那种级数的各项先变小，到很高的阶才开始变大。现在每一项都还不到前一项的百分之一，离变坏还远。
 
 ### 重一点的电子：μ 子
 
 μ 子（muon）和电子只差质量，是电子的 206.8 倍。第一项里没有质量，所以两个一样，也是$\frac\alpha{2\pi}$。
 
-从第二项起就不同了。μ 子跨过去的那条光子线，半路会鼓出电子圈。μ 子重，圈上的动量也大，照[跑动的$\alpha$](lesson:physics.quantum-field-theory.vacuum-polarization#thm-log-running)，它看到的电荷大一点。它的:term[反常磁矩]{id="physics.quantum-field-theory.anomalous-magnetic-moment"}因此比电子的大千分之五。
+从第二项起就不同了，光子线半路会鼓出电子圈。μ 子重，圈上的动量也大，照[跑动的$\alpha$](lesson:physics.quantum-field-theory.vacuum-polarization#thm-log-running)，它看到的电荷大一点。它的:term[反常磁矩]{id="physics.quantum-field-theory.anomalous-magnetic-moment"}因此比电子的大千分之五。
 
-不认识的重粒子更要紧。圈里要是跑着很重的粒子，质量是$M$，它的一份通常正比于$\frac{m^2}{M^2}$。
+不认识的重粒子更要紧。图里要是跑着很重的粒子，质量是$M$，它的一份通常正比于$\frac{m^2}{M^2}$。第 6 题会拿一种粒子推出它。
 
 所以同一种粒子，在 μ 子上留下的是电子上的${206.8^2\approx4.3}$万倍。μ 子平均只活两微秒，量起来差得多，可是这四万倍值得。
 
@@ -419,25 +438,25 @@ $R_\infty$和质量之比都量得更准，难处只在后退的速度。这里�
 - 从对撞数据算。光子线上鼓出的强子圈，[由它吃掉多少来定](lesson:physics.quantum-field-theory.vacuum-polarization#thm-subtracted-dispersion)。把量到的正负电子变强子的截面积进去就行。能量低的一头最要紧，七成多来自「变成一对 π 介子」。
 - 把时空切成格点（lattice），用计算机直接从强作用的理论算。
 
-2001 年起，美国布鲁克海文的实验一直比理论高。2021 年，费米实验室的结果和它合起来，高出$251(59)\times10^{-11}$，是 4.2 个标准差。那时通行的理论值，这一份用的是第一种算法。许多人盼着，这是新粒子。
+2001 年起，美国布鲁克海文的实验一直比理论高。2021 年，费米实验室的结果和它合起来，高出$251(59)\times10^{-11}$，是 4.2 个标准差。许多人盼着，这是新粒子。
 
-[自旋的进动](lesson:physics.quantum-mechanics.spin-precession)第 8 题讲过那个大圆环怎样量，也问过对不上时有哪几种可能。后来的事，正好拿来对照。
+[自旋的进动](lesson:physics.quantum-mechanics.spin-precession)第 8 题讲过那个大圆环怎样量，也问过对不上时有哪几种可能。四年以后，这个差几乎没有了。挪的是哪一边？
 
-实验先收了尾。费米实验室 2025 年公布最后一批数据，世界平均是
+不是实验。费米实验室 2025 年公布最后一批数据，世界平均是
 
 $$
 a_\mu=116\,592\,071.5(14.5)\times10^{-11} .
 $$
 
-它和 2021 年的几乎一样，只是误差小了近三分之二。
+它和 2021 年的几乎一样，只是误差小了近三分之二，准到约一千万分之一。
 
-理论却挪了。2023 年，新西伯利亚的 CMD-3 量 π 对，[比从前各家都高](lesson:physics.quantum-field-theory.qed-processes)，照它算出的理论值也高。各家数据彼此对不上，合不成一个数。几个小组用格点算出的，又偏在高的一边，互相也合得来。
+挪的是理论里强子那一份，2021 年用的是第一种算法。2023 年，新西伯利亚的 CMD-3 又量 π 对，[比从前各家都高](lesson:physics.quantum-field-theory.qed-processes)，照它算出的理论值也高。几家的数据合不成一个数了。几个小组用格点算的，也偏在高的一边，互相又合得来。
 
-理论家 2025 年的汇总于是改用格点的结果，给出$116\,592\,033(62)\times10^{-11}$。和实验只差$38(63)\times10^{-11}$，不到一个标准差。
+2025 年的汇总于是改用格点，给出$116\,592\,033(62)\times10^{-11}$。和实验只差$38(63)\times10^{-11}$，不到一个标准差。
+
+对撞的数据还没有摆平。2026 年 11 月，巴巴尔组（BaBar）换了分辨 π 和 μ 的办法，又报了一次新的数。它和从前各家怎样合到一起，还在看。
 
 所以到 2026 年底，能说的是：没有看到新粒子的迹象。至于各家的对撞数据为什么合不拢，还没有定论。
-
-实验准到了一千万分之一，理论的误差是它的四倍。下一步要等理论。
 
 ## 几何图像
 
@@ -507,7 +526,7 @@ $$
 
 再代一次，是$0.00232285$，已经不大动了。于是${\frac1\alpha=\frac1{\pi x}=137.034}$。
 
-**白话**：第一项对到千分之一点五，加一项就对到十万分之二。五项和重粒子的几份全用上，2023 年的数给出${\frac1\alpha=137.035\,999\,166(15)}$，是今天定$\alpha$最准的办法之一。
+**白话**：第一项对到千分之一点五，加一项就对到十万分之一点三。五项和重粒子的几份全用上，2023 年的数给出${\frac1\alpha=137.035\,999\,166(15)}$，是今天定$\alpha$最准的办法之一。
 
 一只阱、一个电子，不用高能对撞，也不用一克样品，就称出了电磁作用有多强。
 
