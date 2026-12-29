@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 360" width="660" height="360" fill="currentColor" font-size="14">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+
+  <text x="180" y="24" text-anchor="middle">不换伴</text>
+  <path d="M60 50 H300 V92 C230 104 130 104 60 92 Z" fill-opacity="0.18"/>
+  <path d="M60 300 H300 V252 C230 240 130 240 60 252 Z" fill-opacity="0.18"/>
+  <path d="M60 310 V40" stroke="currentColor" fill="none" stroke-width="1.2" marker-end="url(#a)"/>
+  <path d="M60 310 H300 V50" stroke="currentColor" fill="none" stroke-width="1.2"/>
+  <path d="M60 195 C120 130 230 115 300 150" stroke="var(--accent, #2563eb)" fill="none" stroke-width="2.6"/>
+  <path d="M60 195 C130 232 240 215 300 150" stroke="var(--accent, #2563eb)" fill="none" stroke-width="2.6"/>
+  <circle cx="60" cy="195" r="5"/>
+  <circle cx="300" cy="150" r="5"/>
+  <text x="180" y="78" text-anchor="middle">上面一带</text>
+  <text x="180" y="280" text-anchor="middle">下面一带</text>
+  <text x="60" y="330" text-anchor="middle" font-style="italic">k <tspan font-style="normal">= 0</tspan></text>
+  <text x="300" y="330" text-anchor="middle" font-style="italic">k <tspan font-style="normal">= π/</tspan>a</text>
+  <text x="24" y="170" text-anchor="middle">能</text>
+  <text x="24" y="188" text-anchor="middle">量</text>
+
+  <text x="490" y="24" text-anchor="middle">换伴</text>
+  <path d="M370 50 H610 V92 C540 104 440 104 370 92 Z" fill-opacity="0.18"/>
+  <path d="M370 300 H610 V252 C540 240 440 240 370 252 Z" fill-opacity="0.18"/>
+  <path d="M370 310 V40" stroke="currentColor" fill="none" stroke-width="1.2" marker-end="url(#a)"/>
+  <path d="M370 310 H610 V50" stroke="currentColor" fill="none" stroke-width="1.2"/>
+  <path d="M370 175 C430 140 520 90 610 66" stroke="var(--accent, #2563eb)" fill="none" stroke-width="2.6"/>
+  <path d="M370 175 C430 210 520 260 610 284" stroke="var(--accent, #2563eb)" fill="none" stroke-width="2.6"/>
+  <circle cx="370" cy="175" r="5"/>
+  <circle cx="610" cy="66" r="5"/>
+  <circle cx="610" cy="284" r="5"/>
+  <text x="440" y="78" text-anchor="middle">上面一带</text>
+  <text x="440" y="280" text-anchor="middle">下面一带</text>
+  <text x="370" y="330" text-anchor="middle" font-style="italic">k <tspan font-style="normal">= 0</tspan></text>
+  <text x="610" y="330" text-anchor="middle" font-style="italic">k <tspan font-style="normal">= π/</tspan>a</text>
+</svg>

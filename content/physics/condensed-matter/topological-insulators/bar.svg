@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" fill="currentColor" font-size="14">
+  <defs>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent, #2563eb)"/></marker>
+    <marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect x="120" y="70" width="400" height="160" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <rect x="60" y="70" width="60" height="160" fill-opacity="0.22" stroke="currentColor" stroke-width="1.2"/>
+  <rect x="520" y="70" width="60" height="160" fill-opacity="0.22" stroke="currentColor" stroke-width="1.2"/>
+  <text x="90" y="146" text-anchor="middle">左头</text>
+  <text x="90" y="166" text-anchor="middle">接点</text>
+  <text x="550" y="146" text-anchor="middle">右头</text>
+  <text x="550" y="166" text-anchor="middle">接点</text>
+
+  <path d="M126 82 H290 C300 82 302 104 320 104 C338 104 340 82 350 82 H512" stroke="var(--accent, #2563eb)" fill="none" stroke-width="2.4" marker-end="url(#b)"/>
+  <circle cx="320" cy="86" r="6"/>
+  <path d="M514 116 H128" stroke="currentColor" fill="none" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#c)"/>
+  <path d="M514 218 H128" stroke="var(--accent, #2563eb)" fill="none" stroke-width="2.4" marker-end="url(#b)"/>
+  <path d="M126 196 H512" stroke="currentColor" fill="none" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#c)"/>
+
+  <text x="320" y="56" text-anchor="middle">不带磁性的杂质</text>
+  <text x="320" y="161" text-anchor="middle">里面绝缘</text>
+  <path d="M130 270 H180" stroke="var(--accent, #2563eb)" fill="none" stroke-width="2.4"/>
+  <text x="190" y="275">自旋朝上的路</text>
+  <path d="M340 270 H390" stroke="currentColor" fill="none" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="400" y="275">自旋朝下的路</text>
+</svg>

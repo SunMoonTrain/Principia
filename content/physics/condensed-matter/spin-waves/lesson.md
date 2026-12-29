@@ -143,7 +143,7 @@ $D$说的是把次序慢慢拧弯有多费劲。中子能直接量它，例 1 �
 
 这是一条很一般的规律。模型朝哪个方向都一样，状态却挑了一个方向，这是:term[自发对称破缺]{id="physics.condensed-matter.spontaneous-symmetry-breaking"}（spontaneous symmetry breaking）。被破坏的对称是连续的、作用又只管近处时，就一定有一种波，波长越长，能量越趋于 0。
 
-这叫戈德斯通定理（Goldstone's theorem），这里不证，见[自发对称破缺和希格斯机制](lesson:physics.quantum-field-theory.spontaneous-symmetry-breaking)。[序参量与朗道理论](lesson:physics.condensed-matter.landau-theory#def-correlation-length)里提过它的另一面。能朝任何方向的次序，冷下来以后，方向的起伏没有有限的:term[关联长度]{id="physics.condensed-matter.correlation-length"}（correlation length），隔得多远都还有一点牵连。
+这叫戈德斯通定理（Goldstone's theorem），这里不证，见[自发对称破缺和希格斯机制](lesson:physics.quantum-field-theory.spontaneous-symmetry-breaking#thm-goldstone)。[序参量与朗道理论](lesson:physics.condensed-matter.landau-theory#def-correlation-length)里提过它的另一面。能朝任何方向的次序，冷下来以后，方向的起伏没有有限的:term[关联长度]{id="physics.condensed-matter.correlation-length"}（correlation length），隔得多远都还有一点牵连。
 
 边界情况：真晶体偏爱某个朝向，或者加上磁场，整体转一下也要花钱。这时$\hbar\omega$从一个不大的数起步，不从 0 起步。
 
