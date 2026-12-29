@@ -251,7 +251,7 @@ glossary:
     en: |
       spin–statistics theorem
     brief: |
-      三维空间里，合相对论、能量有底、光锥外互不影响的量子场：自旋是整数的粒子是玻色子，整数加一半的是费米子。
+      三维空间里，合相对论、能量有底、机会不为负、光锥外互不影响的量子场：自旋是整数的粒子是玻色子，整数加一半的是费米子。
     definedIn: physics.quantum-field-theory.dirac-field
     anchor: thm-spin-statistics
   - id: physics.quantum-field-theory.charge-conjugation

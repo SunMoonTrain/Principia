@@ -1,7 +1,7 @@
 // 独立验算 physics.quantum-field-theory.dirac-field 的 p1–p4（简单题、中等题）。
-// 第 1 题不背「正负二分之一」：玻色子的一份由 (x² + p²)/2 的截断矩阵求最低的对角元，费米子的一份由四个状态上的反对易矩阵求 a†a − bb† 在没有粒子时的值，再按种数加。
-// 第 2 题不背 (−1)^(l+s)：把夸克反夸克的两体状态写成「位置 × 自旋 × 谁是粒子」的数组，直接交换正反、再用反对易把次序换回来，读出整体乘的数。
-// 第 3 题逐日累加；第 4 题由「力平衡、角动量是 nħ」解出轨道，不用题面给的两个比例式。
+// 第 1 题不背「正负二分之一」：玻色子的一份由 (x² + p²)/2 的截断矩阵求最低的对角元，费米子的一份由四个状态上的反对易矩阵求 a†a − bb† 在没有粒子时的值，再把每一种粒子逐个列出来加，一种一种地添伙伴，直到合计是 0。
+// 第 2 题不背 (−1)^(l+s)：把夸克反夸克的两体状态写成「位置 × 自旋 × 谁是粒子」的数组，直接交换正反、再用反对易把次序换回来，读出整体乘的数；中间一站逐个候选去试两步都通不通。
+// 第 3 题逐日累加；第 4 题由「力平衡、角动量是 nħ」解出轨道，不用题面给的两个比例式；第（3）问把反质子的质量改掉，整个重算一遍再相减。
 // 单独运行：npx tsx tools/verify/physics.quantum-field-theory.dirac-field.ts
 
 import { fileURLToPath } from 'node:url';
@@ -43,8 +43,10 @@ function fermionFloor(): number {
 function chargeParity(l: number, s: number): number {
   const root = Math.SQRT1_2;
   const spin: Matrix = s === 0 ? [[0, root], [-root, 0]] : [[0, root], [root, 0]];
-  const space = (x: number, y: number, z: number) =>
-    l === 0 ? Math.exp(-(x * x + y * y + z * z)) : z * Math.exp(-(x * x + y * y + z * z));
+  const space = (x: number, y: number, z: number) => {
+    const angular = [1, z, 2 * z * z - x * x - y * y][l]!;
+    return angular * Math.exp(-(x * x + y * y + z * z));
+  };
   let ratio = NaN;
   for (const [x, y, z] of [[0.3, 0.2, 0.7], [-0.4, 0.9, -0.5], [0.1, -0.6, 0.4]] as const)
     for (const i of [0, 1])
@@ -68,31 +70,49 @@ function orbit(n: number, mu: number, charge: number): { r: number; energy: numb
 export const verification: Verification = {
   lesson: 'physics.quantum-field-theory.dirac-field',
   notes: {
-    p1: '玻色子每种 +½、费米子每种 −½，都由矩阵算出；只有光子、电子得 −1，全算上 28 种对 90 种得 −31。常见的错：漏了二分之一得 −2、−62，费米子也当正的得 3、59，exact 都会判错。',
-    p2: '电荷共轭由交换正反粒子、再把反对易的次序换回来直接读出：ψ′、h_c、J/ψ 是 −1，χ_c、η_c 是 +1；放一个光子要变号，选 A、C、E。漏掉反对易那个负号时五个数全反过来，选的还是 A、C、E。',
+    p1: '玻色子每种 +½、费米子每种 −½，都由矩阵算出；只有光子、电子时差玻色子 2 种，今天的名单 28 种对 90 种，差 62 种。常见的错：正负号反了得 −2、−62，夸克漏了正反得 26，漏了颜色得 14，exact 都会判错。',
+    p2: '电荷共轭由交换正反粒子、再把反对易的次序换回来直接读出；ψ′ 和 J/ψ 都是 −1，一步不许；两步都要变号，候选里只有 (1,1) 和 (0,0) 是 +1，选 B、E。漏掉反对易那个负号时每个数都反过来，选的还是 B、E。',
     p3: '两个电子已在 1s 时少挡一份，低 0.56 keV；34 天进来 1.83×10²⁷ 个电子，被抓 3.3×10³² 次，乘机会得 5.6×10⁶ 条。常见的错：漏负号、把 k 取成 0 和 1 得 −0.58、十次抓一次当成每次都抓得 56。',
-    p4: '折合质量 1466.8 m_e，轨道一样大时 n = 38.3；39 跳到 38 放 2.02 eV，合 613.5 nm，三位有效数字填 614。常见的错：不用折合质量得 43、490 nm，核电荷取 2 得 443 nm，核电荷取 1 得 1770 nm。',
+    p4: '折合质量 1466.8 m_e，轨道一样大时 n = 38.3；39 跳到 38 放 2.02 eV，合 613.5 nm，三位有效数字填 614。反质子重千分之一，波长短 0.490 nm。常见的错：不用折合质量得 43、490 nm，核电荷取 2 得 443 nm，核电荷取 1 得 1770 nm；（3）忘了核在动得 −0.61，正负号反了得 +0.49。',
   },
   compute() {
     // ---------- p1 ----------
     const [boson, fermion] = [bosonFloor(), fermionFloor()];
-    const p1 = [2 * boson + 4 * fermion, (2 + 16 + 9 + 1) * boson + (72 + 12 + 6) * fermion].map(Math.round);
-    check(2 * boson + 4 * fermion === p1[0], 'p1：合计是整数');
-    // 种数由来：夸克 6 味 × 3 色 × 自旋 2 × 正反 2，带电轻子 3 × 2 × 2，中微子 3 × 2，胶子 8 × 2，W± 和 Z 各 3
-    check(6 * 3 * 2 * 2 === 72 && 3 * 2 * 2 === 12 && 3 * 2 === 6 && 8 * 2 === 16 && 3 * 3 === 9, 'p1：种数');
+    // 每一种粒子一项，逐个列出：[是不是玻色子]
+    const list = (kinds: [boolean, ...number[]][]) =>
+      kinds.flatMap(([isBoson, ...factors]) => Array.from({ length: factors.reduce((s, x) => s * x, 1) }, () => isBoson));
+    const missing = (all: boolean[]): number => {
+      let sum = all.reduce((s, isBoson) => s + (isBoson ? boson : fermion), 0);
+      let added = 0;
+      while (Math.abs(sum) > 1e-9 && Math.abs(added) < 1000) {
+        const addBoson = sum < 0;
+        sum += addBoson ? boson : fermion;
+        added += addBoson ? 1 : -1;
+      }
+      return added;
+    };
+    const early = list([[true, 2], [false, 2, 2]]);
+    const today = list([
+      [true, 2], // 光子
+      [true, 8, 2], // 胶子
+      [true, 3, 3], // W⁺、W⁻、Z，各三种偏振
+      [true, 1], // 希格斯粒子
+      [false, 3, 2, 2], // 带电轻子
+      [false, 3, 2], // 中微子
+      [false, 6, 3, 2, 2], // 夸克：味、颜色、自旋、正反
+    ]);
+    check(today.filter((x) => x).length === 28 && today.filter((x) => !x).length === 90, 'p1：28 种对 90 种');
+    const p1 = [missing(early), missing(today)];
 
     // ---------- p2 ----------
-    const states = { psi2: [0, 1], hc: [1, 0], chi: [1, 1], jpsi: [0, 1], etac: [0, 0] } as const;
-    const c = (k: keyof typeof states) => chargeParity(states[k][0], states[k][1]);
-    const jumps: [keyof typeof states, keyof typeof states][] = [
-      ['psi2', 'chi'],
-      ['psi2', 'jpsi'],
-      ['jpsi', 'etac'],
-      ['hc', 'jpsi'],
-      ['chi', 'jpsi'],
-    ];
     const photon = -1; // 电荷全反号，电磁场跟着反号
-    const p2 = jumps.flatMap(([from, to], i) => (c(from) === photon * c(to) ? [i + 1] : []));
+    const allowed = (from: readonly [number, number], to: readonly [number, number]) =>
+      chargeParity(...from) === photon * chargeParity(...to);
+    const heavy = [0, 1] as const;
+    const light = [0, 1] as const;
+    check(!allowed(heavy, light), 'p2：一步到不许');
+    const stops = [[2, 1], [1, 1], [1, 0], [0, 1], [0, 0]] as const;
+    const p2 = stops.flatMap((stop, i) => (allowed(heavy, stop) && allowed(stop, light) ? [i + 1] : []));
 
     // ---------- p3 ----------
     const line = (sitting: number) => 0.0102 * (29 - sitting) ** 2;
@@ -106,7 +126,9 @@ export const verification: Verification = {
     const n = bisectN((x) => orbit(x, mu, 1.7).r - electron, 1, 200);
     agree(n ** 2, mu, 'p4：n² 就是折合质量之比', 1e-6);
     const quantum = (orbit(39, mu, 1.7).energy - orbit(38, mu, 1.7).energy) * 2 * 13.6;
-    const p4 = [Math.round(n), 1240 / quantum];
+    const heavier = 1 / (1 / (1836 * 1.001) + 1 / 7294);
+    const shifted = (orbit(39, heavier, 1.7).energy - orbit(38, heavier, 1.7).energy) * 2 * 13.6;
+    const p4 = [Math.round(n), 1240 / quantum, 1240 / shifted - 1240 / quantum];
 
     return {
       p1: { type: 'tuple', value: p1 },

@@ -5,10 +5,10 @@ title: |
 goal: |
   会把狄拉克场量子化，说明为什么只能用反对易关系，得出反粒子和泡利不相容原理，并说出自旋统计定理和 CPT 定理的内容。
 prerequisites: [physics.quantum-field-theory.dirac-equation, physics.quantum-field-theory.propagators]
-minutes: 112
+minutes: 119
 summary: |
   要能量有底、因果不破，狄拉克场只能用反对易关系。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -21,63 +21,27 @@ status: written
 
 ## 讲解
 
-### 负能的那一半，先换个写法
+### 先看一个静止的模式
 
 :term[狄拉克方程]{id="physics.quantum-field-theory.dirac-equation"}（Dirac equation）给每个动量[两族平面波](lesson:physics.quantum-field-theory.dirac-equation#thm-dirac-plane-waves)。负能的那一族，只好靠一片填满的海来安顿。这一节不用海，把$\psi$当作场，照:term[标量场]{id="physics.quantum-field-theory.scalar-field"}（scalar field）的[办法](lesson:physics.quantum-field-theory.scalar-field-quantization)一份一份地数。
 
-仍用:term[自然单位]{id="physics.quantum-field-theory.natural-units"}（natural units），${\hbar=c=1}$。先交代一处改写。那里负能的一族记作动量$\vb p$，跟着时间因子$e^{+iE_pt}$。
+仍用:term[自然单位]{id="physics.quantum-field-theory.natural-units"}（natural units），${\hbar=c=1}$。先挑最简单的：电子静止，自旋（spin）朝上。这样的解有两个，能量是$m$和$-m$。
 
-少掉一个动量是$\vb p$的负能电子，总动量变了$-\vb p$。以后要数的是「少掉的」，所以从头就把动量反个号，写成
-
-$$
-e^{+i(E_pt-\vb p\cdot\vb x)}\,v(\vb p),\qquad
-v(\vb p)=\begin{pmatrix}\sqrt{E_p-\boldsymbol\sigma\cdot\vb p}\;\eta\\-\sqrt{E_p+\boldsymbol\sigma\cdot\vb p}\;\eta\end{pmatrix} .
-$$
-
-正能的照旧，是${e^{-i(E_pt-\vb p\cdot\vb x)}\,u(\vb p)}$，
+[二次量子化](lesson:physics.quantum-mechanics.second-quantization#def-field-operator)（second quantization）的办法，是给每个单粒子状态配一个湮灭算符（annihilation operator）。正能的叫$\hat b$，负能的先叫$\hat c$。总能量就是每个状态的能量，乘上里面坐着几个，再加起来：
 
 $$
-u(\vb p)=\begin{pmatrix}\sqrt{E_p-\boldsymbol\sigma\cdot\vb p}\;\xi\\\sqrt{E_p+\boldsymbol\sigma\cdot\vb p}\;\xi\end{pmatrix} .
-$$
-
-$\xi$、$\eta$是两个分量的常矢量，长度是 1。每个动量各有两种，用$s$编号，写作$\uparrow$、$\downarrow$：
-
-$$
-\xi_\uparrow=\begin{pmatrix}1\\0\end{pmatrix},\quad\xi_\downarrow=\begin{pmatrix}0\\1\end{pmatrix},\qquad
-\eta_\uparrow=\begin{pmatrix}0\\1\end{pmatrix},\quad\eta_\downarrow=\begin{pmatrix}-1\\0\end{pmatrix} .
-$$
-
-$\eta$的次序是反的：少掉一个朝下的，自旋（spin）就多出一份朝上的。这样编号，后面就不用再换。
-
-放进边长$L$、对边首尾相接的箱子，${V=L^3}$。乘上$\frac1{\sqrt{2E_pV}}$以后，这些平面波个个长度是 1，两两正交。任何一个$\psi$都拼得出来。
-
-现在做[二次量子化](lesson:physics.quantum-mechanics.second-quantization#def-field-operator)（second quantization）做过的事：每个单粒子状态配一个湮灭算符（annihilation operator）。正能的叫$\hat b$，负能的先叫$\hat c$：
-
-$$
-\hat\psi=\sum_{\vb p,s}\frac1{\sqrt{2E_pV}}\bigl(\hat b_{\vb ps}\,u_s\,e^{-iE_pt+i\vb p\cdot\vb x}+\hat c_{\vb ps}\,v_s\,e^{iE_pt-i\vb p\cdot\vb x}\bigr) .
-$$
-
-总能量也照那一节写：把单个粒子的能量夹在$\hat\psi^\dagger$和$\hat\psi$当中，再积分。每个平面波的能量是确定的，$E_p$或者$-E_p$，所以
-
-$$
-\hat H=\sum_{\vb p,s}E_p\bigl(\hat b_{\vb ps}^\dagger\hat b_{\vb ps}-\hat c_{\vb ps}^\dagger\hat c_{\vb ps}\bigr) .
+\hat H=m\,(\hat b^\dagger\hat b-\hat c^\dagger\hat c) .
 $$
 
 到这里，还没有说$\hat b$、$\hat c$对调次序会怎样。电子要归哪一类，就看这一步。
 
 ### 照标量场的办法，塌了
 
-只留一个静止的、自旋朝上的模式，手算一遍。这时${E_p=m}$，
-
-$$
-\hat H=m\,(\hat b^\dagger\hat b-\hat c^\dagger\hat c) .
-$$
-
 照:term[标量场]{id="physics.quantum-field-theory.scalar-field"}的办法，用对易关系（commutation relation）${\comm{\hat b}{\hat b^\dagger}=1}$，${\comm{\hat c}{\hat c^\dagger}=1}$。那么$\hat b^\dagger\hat b$和$\hat c^\dagger\hat c$各是一架梯子，读数是${0,1,2,\dots}$，没有上限。
 
 $\hat b$的梯子每上一级，能量多一个$m$。$\hat c$的梯子每上一级，能量反而少一个$m$。放一百份，是$-100m$。再放，再少。
 
-电子会放光，放一次，能量就低一些。下面没有底，就永远停不下来，原子一眨眼就没了。
+原子里的电子会放光，放一次，能量就低一些。下面没有底，就永远停不下来，原子一眨眼就没了。
 
 会不会是记号没有选好？把$\hat c$和$\hat c^\dagger$的名字对调试试。
 
@@ -116,7 +80,45 @@ $$
 
 刚才的对易关系也许可改名，改完负号仍在。差别就在换次序时那个正负号。
 
-把所有的模式合起来，写成场的话：
+### 把全部模式写出来
+
+静止的一个救了回来。动起来的照办，只是要先把平面波写好。[狄拉克方程那一节](lesson:physics.quantum-field-theory.dirac-equation#thm-dirac-plane-waves)里，负能的一族记作动量$\vb p$，跟着时间因子$e^{+iE_pt}$。这里改一处。
+
+少掉一个动量是$\vb p$的负能电子，总动量变了$-\vb p$。以后要数的是「少掉的」，所以从头就把动量反个号，写成
+
+$$
+e^{+i(E_pt-\vb p\cdot\vb x)}\,v(\vb p),\qquad
+v(\vb p)=\begin{pmatrix}\sqrt{E_p-\boldsymbol\sigma\cdot\vb p}\;\eta\\-\sqrt{E_p+\boldsymbol\sigma\cdot\vb p}\;\eta\end{pmatrix} .
+$$
+
+正能的照旧，是${e^{-i(E_pt-\vb p\cdot\vb x)}\,u(\vb p)}$，
+
+$$
+u(\vb p)=\begin{pmatrix}\sqrt{E_p-\boldsymbol\sigma\cdot\vb p}\;\xi\\\sqrt{E_p+\boldsymbol\sigma\cdot\vb p}\;\xi\end{pmatrix} .
+$$
+
+$\xi$、$\eta$是两个分量的常矢量，长度是 1。每个动量各有两种，用$s$编号，写作$\uparrow$、$\downarrow$：
+
+$$
+\xi_\uparrow=\begin{pmatrix}1\\0\end{pmatrix},\quad\xi_\downarrow=\begin{pmatrix}0\\1\end{pmatrix},\qquad
+\eta_\uparrow=\begin{pmatrix}0\\1\end{pmatrix},\quad\eta_\downarrow=\begin{pmatrix}-1\\0\end{pmatrix} .
+$$
+
+$\eta$的次序是反的：少掉一个朝下的，自旋就多出一份朝上的。这样编号，后面就不用再换。
+
+放进边长$L$、对边首尾相接的箱子，${V=L^3}$。乘上$\frac1{\sqrt{2E_pV}}$以后，这些平面波个个长度是 1，两两正交。任何一个$\psi$都拼得出来。每个平面波仍配一个湮灭算符：
+
+$$
+\hat\psi=\sum_{\vb p,s}\frac1{\sqrt{2E_pV}}\bigl(\hat b_{\vb ps}\,u_s\,e^{-iE_pt+i\vb p\cdot\vb x}+\hat c_{\vb ps}\,v_s\,e^{iE_pt-i\vb p\cdot\vb x}\bigr) .
+$$
+
+总能量是把单个粒子的能量夹在$\hat\psi^\dagger$和$\hat\psi$当中，再积分。每个平面波的能量是确定的，$E_p$或者$-E_p$，所以
+
+$$
+\hat H=\sum_{\vb p,s}E_p\bigl(\hat b_{\vb ps}^\dagger\hat b_{\vb ps}-\hat c_{\vb ps}^\dagger\hat c_{\vb ps}\bigr) .
+$$
+
+每个模式都用刚才的反对易关系，再改名${\hat d=\hat c^\dagger}$。写成场的话：
 
 ::anchor{id="def-dirac-field"}
 每一点有四个分量$\hat\psi_a(\vb x,t)$，满足:term[狄拉克方程]{id="physics.quantum-field-theory.dirac-equation"}（Dirac equation），同一时刻满足${\{\hat\psi_a(\vb x),\hat\psi_b^\dagger(\vb y)\}=\delta_{ab}\,\delta^3(\vb x-\vb y)}$、${\{\hat\psi_a(\vb x),\hat\psi_b(\vb y)\}=0}$的:term[量子场]{id="physics.quantum-field-theory.quantum-field"}（quantum field），叫作:term[狄拉克场]{id="physics.quantum-field-theory.dirac-field"}（Dirac field）。不受别的作用时，说它是自由的。
@@ -125,7 +127,7 @@ $$
 
 为什么这样定：$\hat\psi^\dagger(\vb y)$在$\vb y$这一点添一个。$\hat\psi(\vb x)$在$\vb x$这一点取一个。[费米子的场算符](lesson:physics.quantum-mechanics.second-quantization#def-field-operator)（field operator）本来就满足这两条，这里只是把负能的状态也算了进去。
 
-边界情况：$\hat\psi$不是厄米的，一处的$\hat\psi$不是可以去量的量。量得到的，像能量、电荷，都由成对的$\hat\psi$拼出来。
+边界情况：能量、电荷这些量，都由成对的$\hat\psi$拼出来。单独一个$\hat\psi$量不量得到，留给第 8 题。
 
 再看荷。[守恒流](lesson:physics.quantum-field-theory.dirac-equation#thm-dirac-squares)的密度是$\psi^\dagger\psi$，写成算符时，两个因子谁先谁后，式子自己没有说。前后各取一半：
 
@@ -181,7 +183,7 @@ $\hat d_{\vb ps}^\dagger\ket0$是什么？逐项读定理：
 
 还剩一个常数，每个$\vb p$、$s$有一份$-E_p$。[复标量场](lesson:physics.quantum-field-theory.scalar-field-quantization#thm-charge-counting)每个波矢剩的是$+\omega_k$。那里两架梯子各剩$+\frac12\omega_k$，这里两架各剩$-\frac12E_p$，正负号相反。
 
-照旧从真空算起，把它减掉。减掉的合起来有多大，第 1 题去数。
+照旧从真空算起，把它减掉。一正一负，两类粒子剩下的能不能自己抵消，第 1 题去数。
 
 箱子放大，和标量场一样，把$\sqrt V$并进算符：
 
@@ -198,7 +200,7 @@ $\hat d_{\vb ps}^\dagger\ket0$是什么？逐项读定理：
 
 能量有底了。还有一关，叫:term[微观因果]{id="physics.quantum-field-theory.microcausality"}（microcausality）：两处相隔类空（spacelike），量得到的东西[必须对易](lesson:physics.quantum-field-theory.propagators#def-microcausality)。
 
-:term[标量场]{id="physics.quantum-field-theory.scalar-field"}是靠$D(x)$和$D(-x)$在光锥（light cone）外抵消过的关。${D(x)=\int\frac{\dd^3p}{(2\pi)^32E_p}e^{-ip\cdot x}}$，前一份是粒子走的，后一份是:term[反粒子]{id="physics.quantum-field-theory.antiparticle"}走的。
+:term[标量场]{id="physics.quantum-field-theory.scalar-field"}是靠$D(x)$和$D(-x)$在:term[光锥]{id="physics.special-relativity.light-cone"}（light cone）外抵消过的关。${D(x)=\int\frac{\dd^3p}{(2\pi)^32E_p}e^{-ip\cdot x}}$，前一份是粒子走的，后一份是:term[反粒子]{id="physics.quantum-field-theory.antiparticle"}走的。
 
 :term[狄拉克场]{id="physics.quantum-field-theory.dirac-field"}多了旋量，要先把两种自旋加起来。记${\bar\psi=\psi^\dagger\gamma^0}$，${\gamma^\mu p_\mu=\gamma^0E_p-\boldsymbol\gamma\cdot\vb p}$，$\gamma^\mu$是:term[伽马矩阵]{id="physics.quantum-field-theory.gamma-matrices"}（gamma matrices）。
 
@@ -250,7 +252,7 @@ $$
 :::proof
 **证明**：$\hat a$的一份给出$D(x)$。$\hat b$的一份是${\{\hat b^\dagger,\hat b\}}$，次序对调不变号，给出$+D(-x)$。相隔类空时${D(x)=D(-x)}$，它[是正数](lesson:physics.quantum-field-theory.propagators#thm-spacelike-decay)，所以和是$2D(x)$。
 
-再看成对的。四个算符有恒等式
+再看成对的。要算的是对易子，手里现成的却只有反对易子。所以把前者拆成后者，四个算符有恒等式
 
 $$
 \comm{AB}{CD}=A\{B,C\}D-AC\{B,D\}+\{A,C\}DB-C\{A,D\}B ,
@@ -274,7 +276,7 @@ $$
 | 标量场，自旋 0 | ${D(x)-D(-x)=0}$ | ${D(x)+D(-x)\ne0}$ |
 | :term[狄拉克场]{id="physics.quantum-field-theory.dirac-field"}，自旋$\frac12$ | ${(i\gamma^\mu\partial_\mu+m)\bigl(D(x)+D(-x)\bigr)\ne0}$ | ${(i\gamma^\mu\partial_\mu+m)\bigl(D(x)-D(-x)\bigr)=0}$ |
 
-正反两种粒子的两份，在光锥外必须抵消。标量场要一个负号，对易关系正好给一个。狄拉克场因为求了一次导，已经带着一个，只能用不再添负号的反对易关系。
+正反两种粒子的两份，在:term[光锥]{id="physics.special-relativity.light-cone"}外必须抵消。标量场要一个负号，对易关系正好给一个。狄拉克场因为求了一次导，已经带着一个，只能用不再添负号的反对易关系。
 
 ### 自旋统计定理
 
@@ -300,17 +302,19 @@ $$
 
 一般的自旋也这样配对。自旋是整数加一半时，能量、动量总出现奇数次，两份之间就差一个负号。自旋是整数时出现偶数次，没有这个负号。
 
-这也还了[全同粒子那一节](lesson:physics.quantum-mechanics.identical-particles#def-spin-statistics)的账。那里把「总变号或者总不变号」当作假设，把电子归进哪一类交给实验。现在归类不用再问，要问的是上面几条前提对不对。
+光子的自旋是 1，可以当例子。它的电场正比于$\omega$，有两种:term[偏振]{id="physics.electromagnetism.wave-polarization"}（polarization），都垂直于$\vb k$。拿电场的第$i$个分量和第$j$个分量配对，两种偏振加起来，正比于${\omega^2\delta_{ij}-k_ik_j}$。每一项里，能量、动量都出现两次，换成求导，两个负号抵消了。
 
-为什么要相对论：反粒子的一份、光锥，都是相对论带来的。单看薛定谔方程（Schrödinger equation），两种关系都说得通。所以量子力学里它只能是假设。
+这也还了[全同粒子那一节](lesson:physics.quantum-mechanics.identical-particles#def-spin-statistics)的账。那里把总是变号、总是不变号两种当作假设，把电子归进哪一类交给实验。现在归类不用再问实验，由自旋就定了。
 
-边界情况：「只有两种关系」是这里挑定的范围，不是推出来的。只在一个平面里动的东西，对调还可以有别的样子，[阿哈罗诺夫-玻姆效应](lesson:physics.quantum-mechanics.aharonov-bohm)的办法就能造出来。
+为什么要相对论：反粒子的一份、:term[光锥]{id="physics.special-relativity.light-cone"}，都是相对论带来的。单看薛定谔方程（Schrödinger equation），两种关系都说得通。所以量子力学里它只能是假设。
+
+边界情况：「只有两种关系」是这里挑定的范围，不是推出来的。只在一个平面里动的东西，对调还可以有别的样子，见[路径积分](lesson:physics.quantum-mechanics.path-integrals)第 8 题。
 
 ### 三面镜子
 
-粒子和:term[反粒子]{id="physics.quantum-field-theory.antiparticle"}一样重，这在自由的场里已经看到。真的粒子有作用，会衰变。那时还一样吗？要用对称性来回答。
+凭什么说:term[反粒子]{id="physics.quantum-field-theory.antiparticle"}和粒子一样重，连寿命也一样？自由的场里，一样重是看得见的，因为方程里只有一个质量。可是自由的粒子不会衰变，谈不上寿命。真的粒子有作用，会衰变，那时谁来担保？
 
-有三种「照镜子」：
+不能一种粒子一种粒子地去算，得找一条管住一切作用的道理。它来自三种「照镜子」：
 
 - 空间反射（parity），记作 P：把左右、上下、前后都翻过来，$\vb x$换成$-\vb x$。动量反向，自旋不反。
 - 时间反演（time reversal），记作 T：把影片倒着放。动量和自旋都反向。
@@ -318,12 +322,16 @@ $$
 
 前两种动的是时空。第三种要另外写明。[狄拉克方程](lesson:physics.quantum-field-theory.dirac-equation#thm-dirac-moment)里，电荷从${\partial_\mu+iqA_\mu}$进来。取一次复共轭，$i$变号，正好像把$q$反了号。
 
+可是泡利矩阵也跟着取了共轭，方程走了样。取${\varepsilon=\begin{pmatrix}0&1\\-1&0\end{pmatrix}}$，直接乘就知道${\varepsilon\sigma_j^*\varepsilon^{-1}=-\sigma_j}$。用它左右一夹，泡利矩阵回来了，还多一个负号。
+
+左手的方程就成了右手的，右手的成了左手的。所以取共轭、乘$\varepsilon$以后，左右两份还得对调。
+
 ::anchor{id="def-charge-conjugation"}
 记${\varepsilon=\begin{pmatrix}0&1\\-1&0\end{pmatrix}}$，${\psi^*}$是各分量取共轭（算符取共轭转置，不排成行）。把${\psi=(\psi_L,\psi_R)}$换成${\psi^{\mathrm c}=(-\varepsilon\psi_R^*,\ \varepsilon\psi_L^*)}$，叫作:term[电荷共轭]{id="physics.quantum-field-theory.charge-conjugation"}（charge conjugation）。对自由的:term[狄拉克场]{id="physics.quantum-field-theory.dirac-field"}，它就是把$\hat b_{\vb ps}$和$\hat d_{\vb ps}$对调：动量、自旋不动，每个粒子换成它的反粒子。
 
 读法：每个电子换成一样飞、一样转的正电子，每个正电子换成电子。
 
-为什么是这个式子：矩阵$\varepsilon$夹一下，${\varepsilon\sigma_j^*\varepsilon^{-1}=-\sigma_j}$，左手的方程就成了右手的。所以$\psi^{\mathrm c}$的方程和$\psi$的一样，只是电荷反了号，质量不动。直接代平面波，${u_s(\vb p)}$变成的正是$v_s(\vb p)$，编号$\eta_s$就是为此挑的。
+为什么是这个式子：照上面的三步做，$\psi^{\mathrm c}$的方程和$\psi$的一样，只是电荷反了号。上半多出的负号，是为了让质量$m$不变号。直接代平面波，${u_s(\vb p)}$变成的正是$v_s(\vb p)$，编号$\eta_s$就是为此挑的。
 
 边界情况：不带电的粒子也可以有反粒子，中子就是。换过来以后是不是自己，要看有没有别的荷，见第 6 题。
 
@@ -368,7 +376,7 @@ $$
 
 可是质子带正电，反质子带负电，关它们的电压得反过来，仪器就不是原来的仪器了。他们改用负氢离子$\mathrm{H^-}$（negative hydrogen ion）：一个质子，外加两个电子。
 
-（1）磁场取$1.945\,\mathrm T$，反质子每秒转多少圈？
+（1）他们的磁场是$1.945\,\mathrm T$，反质子每秒转多少圈？
 
 （2）假如反质子和质子分毫不差，反质子的频率该是$\mathrm{H^-}$的几倍？算到小数点后第十一位。
 
@@ -386,7 +394,7 @@ $$
 
 （2）用质子的质量作单位，$m_e$是${\frac1{1836.152673}}$，两个电子是$0.00108923404$。
 
-只加这一份还不行。电子粘在质子上，放掉了结合能，质量就轻一点。头一个放掉$13.60\,\mathrm{eV}$，第二个放掉$0.75\,\mathrm{eV}$，和质子的静能$938.3\,\mathrm{MeV}$相比，是
+只加这一份还不行。电子粘在质子上，放掉了:term[结合能]{id="physics.special-relativity.binding-energy"}（binding energy），质量就轻一点。头一个放掉$13.60\,\mathrm{eV}$，第二个放掉$0.75\,\mathrm{eV}$，和质子的:term[静能]{id="physics.special-relativity.rest-energy"}（rest energy）$938.3\,\mathrm{MeV}$相比，是
 
 $$
 \frac{13.60+0.75}{9.383\times10^8}\approx1.53\times10^{-8} .
@@ -416,17 +424,17 @@ $$
 
 **推导**：先看光子。电荷全部反号，电流就反号，它产生的电磁场也反号。所以一个光子照过去，得$-1$。$n$个是$(-1)^n$。
 
-再看电子偶素。取总动量是 0，状态写成
+再看电子偶素。取总动量是 0。这里自旋的编号写作$r$、$r'$，$s$留给总自旋。状态写成
 
 $$
-\sum f(\vb p)\,\chi_{ss'}\,\hat b_{\vb ps}^\dagger\,\hat d_{-\vb ps'}^\dagger\ket0 .
+\sum f(\vb p)\,\chi_{rr'}\,\hat b_{\vb pr}^\dagger\,\hat d_{-\vb pr'}^\dagger\ket0 .
 $$
 
-照 C，$\hat b$和$\hat d$对调，成了$\hat d_{\vb ps}^\dagger\hat b_{-\vb ps'}^\dagger$。要变回原来的样子，得做三件事，每件带一个正负号：
+照 C，$\hat b$和$\hat d$对调，成了$\hat d_{\vb pr}^\dagger\hat b_{-\vb pr'}^\dagger$。要变回原来的样子，得做三件事，每件带一个正负号：
 
 - 两个算符换次序，反对易，得$-1$。
 - $\vb p$改叫$-\vb p$，两个粒子的位置对调。轨道角动量（orbital angular momentum）是$l$时，得$(-1)^l$。
-- $s$和$s'$对调。三重态对称，得$+1$。单态反对称，得$-1$。总自旋记作$s$，合起来写成$(-1)^{s+1}$，${s=0}$或 1。
+- $r$和$r'$对调。三重态对称，得$+1$。单态反对称，得$-1$。总自旋$s$是 0 或 1，合起来写成$(-1)^{s+1}$。
 
 三个乘起来，是
 
@@ -445,5 +453,5 @@ $$
 ## 常见误区
 
 - 「$\hat\psi$的$e^{+iE_pt}$那一半，说的是能量为负的粒子。」它带着$\hat d^\dagger$，说的是造出一个:term[反粒子]{id="physics.quantum-field-theory.antiparticle"}，要付$+E_p$。没有哪个状态的能量比:term[真空]{id="physics.quantum-field-theory.vacuum"}（vacuum）低。
-- 「单个$\hat\psi$在光锥外不对易，电子就能比光先送到信。」它在那里是反对易的，自己也不是量得到的东西。量得到的都成对，成对的在光锥外对易。
+- 「单个$\hat\psi$在:term[光锥]{id="physics.special-relativity.light-cone"}外不对易，电子就能比光先送到信。」它在那里是反对易的。要送信，那一头得量得出差别，能去量的能量、电荷这些都成对，成对的在光锥外对易。
 - 「CPT 定理保证正反物质样样对称。」它要三面镜子一起照，只保证质量、总的寿命这些量相同。同一条衰变的路，正反粒子走的机会可以不同，实验里真的看到过。
