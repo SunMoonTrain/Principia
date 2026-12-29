@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380" font-size="14" fill="currentColor">
+  <!-- 底边长 360，对应 1。底边左端 (110,190)，右端 (470,190)。顶点 (0.144, ±0.388)：x=110+51.7=161.7，y=190∓139.8。 -->
+  <path d="M110 190L161.7 50.2L470 190Z" fill="var(--accent, #2563eb)" fill-opacity="0.14" stroke="none"/>
+  <path d="M110 190L161.7 329.8L470 190Z" fill="var(--good, #16a34a)" fill-opacity="0.14" stroke="none"/>
+  <path d="M110 190L161.7 50.2L470 190" stroke="var(--accent, #2563eb)" stroke-width="2.5" fill="none"/>
+  <path d="M110 190L161.7 329.8L470 190" stroke="var(--good, #16a34a)" stroke-width="2.5" fill="none"/>
+  <path d="M110 190L470 190" stroke="currentColor" stroke-width="2" fill="none"/>
+  <path d="M400 190A70 70 0 0 1 406.3 161.1" stroke="currentColor" stroke-width="1.2" fill="none"/>
+  <path d="M400 190A70 70 0 0 0 406.3 218.9" stroke="currentColor" stroke-width="1.2" fill="none"/>
+  <text x="388" y="181" text-anchor="end">β</text>
+  <text x="388" y="209" text-anchor="end">β</text>
+  <text x="122" y="118" text-anchor="end">0.41</text>
+  <text x="328" y="108">0.94</text>
+  <text x="250" y="184">1</text>
+  <text x="180" y="40">夸克的三角形</text>
+  <text x="180" y="352">反夸克的三角形</text>
+</svg>

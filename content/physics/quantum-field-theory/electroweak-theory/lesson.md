@@ -156,7 +156,7 @@ $$
 1961 年，格拉肖（Sheldon Glashow）再添一种最简单的规范场$B_\mu$。它像光那样只改相位，另有自己的耦合$g'$。每种粒子对它带几份，配得使电荷正好对。
 
 ::anchor{id="def-weak-charges"}
-成对的场（左手的粒子，还有后面要添的标量），上面一个的弱同位旋（weak isospin）${T_3=\frac12}$，下面一个${T_3=-\frac12}$，不成对的是 0。以$e$为单位的电荷记作$Q$，${Y=Q-T_3}$叫作弱超荷（weak hypercharge）。:term[协变导数]{id="physics.quantum-field-theory.covariant-derivative"}（covariant derivative）是${D_\mu=\partial_\mu+igW^a_\mu\frac{\sigma_a}2+ig'YB_\mu}$，不成对的没有中间一项。
+成对的场（左手的粒子，还有后面要添的标量），上面一个的:term[弱同位旋]{id="physics.quantum-field-theory.weak-isospin"}（weak isospin）${T_3=\frac12}$，下面一个${T_3=-\frac12}$，不成对的是 0。以$e$为单位的电荷记作$Q$，${Y=Q-T_3}$叫作:term[弱超荷]{id="physics.quantum-field-theory.weak-hypercharge"}（weak hypercharge）。:term[协变导数]{id="physics.quantum-field-theory.covariant-derivative"}（covariant derivative）是${D_\mu=\partial_\mu+igW^a_\mu\frac{\sigma_a}2+ig'YB_\mu}$，不成对的没有中间一项。
 
 读法：$T_3$和$Y$各是一种荷，电荷是它们的和。左手的中微子和电子都是${Y=-\frac12}$，右手的电子是${Y=-1}$。
 
@@ -312,7 +312,7 @@ $W$、$Z$、顶夸克、底夸克（bottom quark）、τ 子（tau lepton）都�
 到这里都齐了，一张表就装得下。:term[夸克]{id="physics.quantum-field-theory.quark"}也是左手的成对，右手的不成对。最轻的一对，是上夸克（up quark）和下夸克（down quark）。
 
 ::anchor{id="def-standard-model"}
-规范场管三样东西：夸克的三种:term[颜色]{id="physics.quantum-field-theory.color-charge"}（color）、左手粒子的一对、弱超荷。物质是下表的五行，照样重复三代，再加一对:term[标量场]{id="physics.quantum-field-theory.scalar-field"}$\phi$，它在:term[真空]{id="physics.quantum-field-theory.vacuum"}里不是 0。这样一个理论叫作:term[标准模型]{id="physics.quantum-field-theory.standard-model"}（Standard Model）。
+规范场管三样东西：夸克的三种:term[颜色]{id="physics.quantum-field-theory.color-charge"}（color）、左手粒子的一对、:term[弱超荷]{id="physics.quantum-field-theory.weak-hypercharge"}。物质是下表的五行，照样重复三代，再加一对:term[标量场]{id="physics.quantum-field-theory.scalar-field"}$\phi$，它在:term[真空]{id="physics.quantum-field-theory.vacuum"}里不是 0。这样一个理论叫作:term[标准模型]{id="physics.quantum-field-theory.standard-model"}（Standard Model）。
 
 | | 颜色 | $T_3$ | $Y$ | $Q$ |
 | --- | --- | --- | --- | --- |
@@ -329,7 +329,7 @@ $W$、$Z$、顶夸克、底夸克（bottom quark）、τ 子（tau lepton）都�
 
 边界情况：要是真有右手的中微子，它三样都是 0。胶子、$W$、光子、$Z$，谁也碰不到它，所以表里少了它，这些实验也看不出来。
 
-为什么用「模型」这个谦虚的词：有 19 个数它自己说不出，要靠量。三个耦合，$v$和$\lambda$，九个费米子的质量，夸克三代之间混合的四个数，还有强作用的一个角。中微子的质量没有算在内。
+为什么用「模型」这个谦虚的词：有 19 个数它自己说不出，要靠量。三个耦合，$v$和$\lambda$，九个费米子的质量，夸克三代之间[混合的四个数](lesson:physics.quantum-field-theory.flavor-mixing#thm-phase-count)，还有强作用的一个角。中微子的质量没有算在内。
 
 它也不解释：引力在哪里，:term[暗物质]{id="physics.general-relativity.dark-matter"}（dark matter）是什么，为什么是三代。那些$Y$看着毫无章法，其实彼此牵得很紧，见[手征反常](lesson:physics.quantum-field-theory.chiral-anomaly)。
 
