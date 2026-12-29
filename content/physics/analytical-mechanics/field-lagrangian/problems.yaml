@@ -445,6 +445,8 @@
 
       就是光速。取合适的规范，变分得到的方程正是波速为$c$的波动方程。
 
+      这个密度为什么是这个样子，有电荷时又怎样写，见[规范原理和杨-米尔斯场](lesson:physics.quantum-field-theory.non-abelian-gauge-fields#thm-maxwell-forced)。
+
       弦和光，写成拉格朗日密度，是同一个样子。量子场论（quantum field theory）里的各种场，也从这样的密度出发。
   reference: |
     （1）坐标是每一点的势$\varphi,\vb{A}$。

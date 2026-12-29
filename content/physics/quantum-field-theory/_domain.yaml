@@ -308,3 +308,57 @@ glossary:
       四维动量守恒许可的末态有多少，每个粒子数$\frac{\mathrm d^3p}{(2\pi)^32E}$，换惯性系不变。乘上振幅的平方再积分，用来算衰变率。
     definedIn: physics.quantum-field-theory.decay-rates
     anchor: def-invariant-phase-space
+  - id: physics.quantum-field-theory.gauge-principle
+    zh: |
+      规范原理
+    en: |
+      gauge principle
+    brief: |
+      要求一种本来处处转得一样多的对称，可以在每一处、每一刻各转各的，规律仍不变。电子的相位照这样要求，就得添上电磁场。
+    definedIn: physics.quantum-field-theory.non-abelian-gauge-fields
+    anchor: def-gauge-principle
+  - id: physics.quantum-field-theory.covariant-derivative
+    zh: |
+      协变导数
+    en: |
+      covariant derivative
+    brief: |
+      规范场论里的$D_\mu$：普通导数添上规范场的一项，例如$\partial_\mu+iqA_\mu$。各处改约定时，$D_\mu\psi$和$\psi$变得一样。
+    definedIn: physics.quantum-field-theory.non-abelian-gauge-fields
+    anchor: def-gauge-principle
+  - id: physics.quantum-field-theory.yang-mills-field
+    zh: |
+      杨-米尔斯场
+    en: |
+      Yang–Mills field
+    brief: |
+      约定用行列式为 1 的$n$阶酉矩阵（$n\ge2$）来改的规范场。场强多出$ig[A_\mu,A_\nu]$，所以没有物质时，它也是自己的源。
+    definedIn: physics.quantum-field-theory.non-abelian-gauge-fields
+    anchor: def-yang-mills-field
+  - id: physics.quantum-field-theory.gluon
+    zh: |
+      胶子
+    en: |
+      gluon
+    brief: |
+      夸克的三种颜色各处各定，带出的杨-米尔斯场的量子，自旋是 1，独立的有 8 种。它自己带颜色，会放出别的胶子。
+    definedIn: physics.quantum-field-theory.non-abelian-gauge-fields
+    anchor: def-gluon
+  - id: physics.quantum-field-theory.wick-theorem
+    zh: |
+      维克定理
+    en: |
+      Wick's theorem
+    brief: |
+      自由场的编时乘积在真空里的平均，等于把场两两配对，每对换成传播子，乘起来，再对一切配法求和。费米子的场每对调一次要变号。
+    definedIn: physics.quantum-field-theory.feynman-diagrams
+    anchor: thm-wick
+  - id: physics.quantum-field-theory.feynman-diagram
+    zh: |
+      费曼图
+    en: |
+      Feynman diagram
+    brief: |
+      编时级数里一种配法的图：点是一次作用，线是一对配上的场。照规则可由图写出它在振幅里的一份。线的弯直、点的先后没有意思。
+    definedIn: physics.quantum-field-theory.feynman-diagrams
+    anchor: def-feynman-diagram
