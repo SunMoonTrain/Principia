@@ -281,7 +281,7 @@ $$
 
 :term[质光关系]{id="physics.astrophysics.mass-luminosity-relation"}两头都有尽头。太轻的星，缩到最后中心也热不到能烧氢，点不着，见[恒星里的核反应](lesson:physics.astrophysics.stellar-fusion)。
 
-太重的星，光压不再能略去，光多得要把外层吹走，见[辐射压强与最重的星](lesson:physics.astrophysics.eddington-limit)。
+太重的星，光压不再能略去，光多得要把外层吹走，见[辐射压强与最重的星](lesson:physics.astrophysics.eddington-limit#def-eddington-limit)。
 
 ## 几何图像
 

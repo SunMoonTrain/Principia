@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 330" width="600" height="330" font-size="14" fill="currentColor">
+  <line x1="70" y1="260" x2="540" y2="260" stroke="currentColor" stroke-width="1.2"/>
+  <path d="M550 260L539 255L539 265Z"/>
+  <line x1="70" y1="310" x2="70" y2="26" stroke="currentColor" stroke-width="1.2"/>
+  <path d="M70 16L65 27L75 27Z"/>
+  <text x="82" y="26">能量</text>
+  <text x="560" y="265" font-style="italic">a</text>
+  <path d="M70 260L478 48.8" fill="none" stroke="#d97706" stroke-width="2.5"/>
+  <path d="M70 260L78.5 259.9L87 259.6L95.5 259L104 258.2L112.5 257.3L121 256L129.5 254.6L138 253L146.5 251.1L155 249L163.5 246.7L172 244.2L180.5 241.4L189 238.4L197.5 235.3L206 231.8L214.5 228.2L223 224.4L231.5 220.3L240 216L248.5 211.5L257 206.8L265.5 201.8L274 196.6L282.5 191.3L291 185.6L299.5 179.8L308 173.8L316.5 167.5L325 161L333.5 154.3L342 147.4L350.5 140.2L359 132.8L367.5 125.3L376 117.4L384.5 109.4L393 101.2L401.5 92.7L410 84L418.5 75.1L427 66L435.5 56.6L444 47L452.5 37.3L461 27.2" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.5"/>
+  <path d="M70 260L78.5 255.7L87 251.6L95.5 247.8L104 244.2L112.5 240.8L121 237.6L129.5 234.6L138 231.8L146.5 229.3L155 227L163.5 224.9L172 223L180.5 221.4L189 220L197.5 218.8L206 217.8L214.5 217L223 216.4L231.5 216.1L240 216L248.5 216.1L257 216.4L265.5 217L274 217.8L282.5 218.8L291 220L299.5 221.4L308 223L316.5 224.9L325 227L333.5 229.3L342 231.8L350.5 234.6L359 237.6L367.5 240.8L376 244.2L384.5 247.8L393 251.6L401.5 255.7L410 260L418.5 264.5L427 269.2L435.5 274.2L444 279.4L452.5 284.8L461 290.4L469.5 296.2" fill="none" stroke="currentColor" stroke-width="4"/>
+  <line x1="240" y1="260" x2="240" y2="216" stroke="var(--muted, #6b7280)" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <line x1="410" y1="260" x2="410" y2="84" stroke="var(--muted, #6b7280)" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="240" y="280" text-anchor="middle"><tspan font-style="italic">a</tspan><tspan font-size="10" dy="4">c</tspan></text>
+  <text x="398" y="282" text-anchor="middle">2<tspan font-style="italic">a</tspan><tspan font-size="10" dy="4">c</tspan></text>
+  <text x="250" y="130" text-anchor="end" fill="#d97706">新表面要付的</text>
+  <text x="330" y="200" fill="var(--accent, #2563eb)">松开省下的</text>
+  <text x="252" y="243">净账</text>
+</svg>

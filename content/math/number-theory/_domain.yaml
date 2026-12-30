@@ -337,3 +337,12 @@ glossary:
       求$\sum_{n\le x}(f*g)(n)$的办法：数对$ab\le x$按$a\le u$和$b\le v$各加一次（$uv=x$），再减去重复的部分。
     definedIn: math.number-theory.partial-summation
     anchor: thm-hyperbola-method
+  - id: math.number-theory.hensels-lemma
+    zh: |
+      亨泽尔引理
+    en: |
+      Hensel's lemma
+    brief: |
+      $f$是整系数多项式，$p$是素数。$f(a)$是$p$的倍数、$f'(a)$不是时，对每个正整数$k$，$f(x)\equiv0\pmod{p^k}$恰有一个满足$x\equiv a\pmod p$的解（模$p^k$同余算同一个）。
+    definedIn: math.number-theory.polynomial-congruences
+    anchor: thm-hensel-simple

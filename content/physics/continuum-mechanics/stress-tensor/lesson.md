@@ -364,7 +364,7 @@ $$
 
 2016 年登出的一项实验，用:term[偏振光]{id="physics.electromagnetism.wave-polarization"}（polarized light）穿过玻璃泪，量出头的表面压着 400 到 700 兆帕。普通的窗玻璃，拉到几十兆帕就会裂。
 
-玻璃怕拉，毛病多半出在表面。那里总有看不见的小划痕，一拉就张开，见[裂纹为什么会自己长](lesson:physics.continuum-mechanics.griffith-cracks)。锤子砸头，也会在表面拉出一点力来，可是要先把几百兆帕的压抵掉，才轮得到张开划痕。所以头砸不碎。
+玻璃怕拉，毛病多半出在表面。那里总有看不见的小划痕，一拉就张开，见[裂纹为什么会自己长](lesson:physics.continuum-mechanics.griffith-cracks#thm-griffith)。锤子砸头，也会在表面拉出一点力来，可是要先把几百兆帕的压抵掉，才轮得到张开划痕。所以头砸不碎。
 
 尾巴很细，一掐，断口就通到了受拉的里面。里面处处绷着，裂口一开，两边马上往后缩，把裂口扯得更长。高速照相量到，裂纹从尾往头跑，每秒 1450 到 1900 米。
 
