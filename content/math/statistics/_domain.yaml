@@ -206,3 +206,32 @@ glossary:
       两种说法都写死时，把另一种说法对原假设的似然比够大的数据划进拒绝的一边。冤枉不比它多的规矩里，它放过的概率最小。
     definedIn: math.statistics.hypothesis-tests
     anchor: thm-neyman-pearson
+  - id: math.statistics.optional-stopping
+    zh: |
+      可选停止
+    en: |
+      optional stopping
+    brief: |
+      看着已经到手的数据，再决定停下还是接着收。照固定人数算的$p$值，这时管不住冤枉的机会。
+    definedIn: math.statistics.sequential-testing
+    anchor: def-optional-stopping
+  - id: math.statistics.villes-inequality
+    zh: |
+      维尔不等式
+    en: |
+      Ville's inequality
+    brief: |
+      公平的赌局里，本钱从 1 起、不会是负的。对每个${c>1}$，它曾经涨到$c$或更多的概率不超过$\frac1c$，看多少次都一样。
+    definedIn: math.statistics.sequential-testing
+    anchor: thm-ville
+  - id: math.statistics.sequential-probability-ratio-test
+    zh: |
+      序贯概率比检验
+    en: |
+      sequential probability ratio test
+    abbr: |
+      SPRT
+    brief: |
+      两种说法都写死，数据独立同分布。每来一个数就乘上它的似然比，到上面的线就拒绝原假设，到下面的线就不拒绝，中间就再要一个。
+    definedIn: math.statistics.sequential-testing
+    anchor: def-sprt
