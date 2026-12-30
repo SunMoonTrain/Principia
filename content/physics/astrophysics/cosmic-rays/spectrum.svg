@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 460" fill="currentColor" font-family="sans-serif">
+<line x1="80" y1="402" x2="620" y2="402" stroke="currentColor"/>
+<line x1="80" y1="22" x2="80" y2="402" stroke="currentColor"/>
+<line x1="80" y1="402" x2="80" y2="408" stroke="currentColor"/><text x="80" y="426" text-anchor="middle" font-size="13">10<tspan dy="-5" font-size="10">11</tspan></text>
+<line x1="134" y1="402" x2="134" y2="406" stroke="currentColor"/>
+<line x1="188" y1="402" x2="188" y2="408" stroke="currentColor"/><text x="188" y="426" text-anchor="middle" font-size="13">10<tspan dy="-5" font-size="10">13</tspan></text>
+<line x1="242" y1="402" x2="242" y2="406" stroke="currentColor"/>
+<line x1="296" y1="402" x2="296" y2="408" stroke="currentColor"/><text x="296" y="426" text-anchor="middle" font-size="13">10<tspan dy="-5" font-size="10">15</tspan></text>
+<line x1="350" y1="402" x2="350" y2="406" stroke="currentColor"/>
+<line x1="404" y1="402" x2="404" y2="408" stroke="currentColor"/><text x="404" y="426" text-anchor="middle" font-size="13">10<tspan dy="-5" font-size="10">17</tspan></text>
+<line x1="458" y1="402" x2="458" y2="406" stroke="currentColor"/>
+<line x1="512" y1="402" x2="512" y2="408" stroke="currentColor"/><text x="512" y="426" text-anchor="middle" font-size="13">10<tspan dy="-5" font-size="10">19</tspan></text>
+<line x1="566" y1="402" x2="566" y2="406" stroke="currentColor"/>
+<line x1="620" y1="402" x2="620" y2="408" stroke="currentColor"/><text x="620" y="426" text-anchor="middle" font-size="13">10<tspan dy="-5" font-size="10">21</tspan></text>
+<line x1="74" y1="30" x2="80" y2="30" stroke="currentColor"/><text x="70" y="35" text-anchor="end" font-size="13">1</text>
+<line x1="74" y1="66" x2="80" y2="66" stroke="currentColor"/>
+<line x1="74" y1="102" x2="80" y2="102" stroke="currentColor"/><text x="70" y="107" text-anchor="end" font-size="13">10<tspan dy="-5" font-size="10">−6</tspan></text>
+<line x1="74" y1="138" x2="80" y2="138" stroke="currentColor"/>
+<line x1="74" y1="174" x2="80" y2="174" stroke="currentColor"/><text x="70" y="179" text-anchor="end" font-size="13">10<tspan dy="-5" font-size="10">−12</tspan></text>
+<line x1="74" y1="210" x2="80" y2="210" stroke="currentColor"/>
+<line x1="74" y1="246" x2="80" y2="246" stroke="currentColor"/><text x="70" y="251" text-anchor="end" font-size="13">10<tspan dy="-5" font-size="10">−18</tspan></text>
+<line x1="74" y1="282" x2="80" y2="282" stroke="currentColor"/>
+<line x1="74" y1="318" x2="80" y2="318" stroke="currentColor"/><text x="70" y="323" text-anchor="end" font-size="13">10<tspan dy="-5" font-size="10">−24</tspan></text>
+<line x1="74" y1="354" x2="80" y2="354" stroke="currentColor"/>
+<line x1="74" y1="390" x2="80" y2="390" stroke="currentColor"/><text x="70" y="395" text-anchor="end" font-size="13">10<tspan dy="-5" font-size="10">−30</tspan></text>
+<text x="350" y="450" text-anchor="middle" font-size="14">能量（电子伏）</text>
+<text x="94" y="368" font-size="13">纵轴：每一份能量里的个数，</text>
+<text x="94" y="390" font-size="13">能量最左端处算作 1</text>
+<line x1="321.8" y1="175.1" x2="582.2" y2="331.3" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.3" opacity="0.75"/>
+<polyline points="80,30 321.8,175.1 495.7,294.9 518.2,307.4 547.8,327.5 582.2,366.5" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.4"/>
+<circle cx="321.8" cy="175.1" r="4"/>
+<text x="330" y="166" font-size="14">膝</text>
+<circle cx="495.7" cy="294.9" r="4"/>
+<text x="486" y="312" text-anchor="end" font-size="14">踝</text>
+<text x="216" y="95" font-size="14">斜率 −2.7</text>
+<text x="538" y="360" text-anchor="end" font-size="14">陡降</text>
+<line x1="593.3" y1="222" x2="593.3" y2="402" stroke="var(--good, #15803d)" stroke-width="1.6" stroke-dasharray="2 4"/>
+<text x="593.3" y="212" text-anchor="middle" font-size="14">1991 年的粒子</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" width="680" height="330" font-size="14" fill="currentColor">
+  <!-- 上幅 y = 95，下幅 y = 250。甲的方框 x 40–230，虚线框 x 330–450，乙的方框 x 560–640。 -->
+  <text x="40" y="24" fill="var(--accent, #2563eb)">送一个</text>
+  <g fill="none" stroke="currentColor" stroke-width="1.6">
+    <path d="M40 55H230V135H40Z"/>
+    <path d="M560 55H640V135H560Z"/>
+    <path d="M230 95H552"/>
+    <path d="M542 89L553 95L542 101"/>
+    <circle cx="95" cy="108" r="13"/>
+    <circle cx="130" cy="108" r="13"/>
+  </g>
+  <path d="M330 60H450V130H330Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 5"/>
+  <circle cx="280" cy="95" r="6" fill="var(--accent, #2563eb)"/>
+  <g text-anchor="middle">
+    <text x="60" y="80">甲</text>
+    <text x="140" y="80">两枚硬币</text>
+    <text x="280" y="76">一个光子</text>
+    <text x="390" y="50">偷听的人</text>
+    <text x="600" y="100">乙</text>
+  </g>
+
+  <text x="40" y="180" fill="var(--accent, #2563eb)">留一半</text>
+  <g fill="none" stroke="currentColor" stroke-width="1.6">
+    <path d="M40 205H230V300H40Z"/>
+    <path d="M560 210H640V290H560Z"/>
+    <path d="M206 250H552"/>
+    <path d="M542 244L553 250L542 256"/>
+    <path d="M106 250Q113 238 120 250T134 250T148 250T162 250T176 250T190 250" stroke="var(--accent, #2563eb)"/>
+  </g>
+  <path d="M330 215H450V285H330Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 5"/>
+  <circle cx="98" cy="250" r="6" fill="var(--accent, #2563eb)"/>
+  <circle cx="198" cy="250" r="6" fill="var(--accent, #2563eb)"/>
+  <g text-anchor="middle">
+    <text x="60" y="228">甲</text>
+    <text x="148" y="230">一对</text>
+    <text x="98" y="284">自己测</text>
+    <text x="390" y="205">偷听的人</text>
+    <text x="600" y="255">乙</text>
+  </g>
+</svg>
