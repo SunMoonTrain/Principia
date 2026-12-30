@@ -93,3 +93,30 @@ glossary:
       几份样品同时定形，开头女儿的同位素比相同，以后不进不出。母亲、女儿各比上女儿的一种稳定同位素，点连成直线，斜率只看年纪。
     definedIn: physics.nuclear-particle-physics.decay-chains
     anchor: def-isochron
+  - id: physics.nuclear-particle-physics.saturation-density
+    zh: |
+      饱和密度
+    en: |
+      saturation density
+    brief: |
+      够重的原子核，除去糊开的边，中间每立方飞米约有 0.16 个质子和中子，各种核差不多都一样。多塞几个，核只会长大，不会更密。
+    definedIn: physics.nuclear-particle-physics.nuclear-density
+    anchor: def-saturation-density
+  - id: physics.nuclear-particle-physics.muonic-atom
+    zh: |
+      μ 子原子
+    en: |
+      muonic atom
+    brief: |
+      一个电子换成 μ 子的原子。μ 子重 207 倍，轨道按同样的倍数缩小，所以能级对核的大小灵敏得多。
+    definedIn: physics.nuclear-particle-physics.nuclear-density
+    anchor: def-muonic-atom
+  - id: physics.nuclear-particle-physics.neutron-skin
+    zh: |
+      中子皮
+    en: |
+      neutron skin
+    brief: |
+      一个原子核里，中子的方均根半径减去质子的，这个差叫中子皮的厚度，不算核子自己的大小。铅-208 约零点几飞米。
+    definedIn: physics.nuclear-particle-physics.nuclear-density
+    anchor: def-neutron-skin
