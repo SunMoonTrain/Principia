@@ -21,4 +21,40 @@ macros:
     \operatorname{Re}
   \Im: |
     \operatorname{Im}
-glossary: []
+glossary:
+  - id: math.number-theory.primitive-pythagorean-triple
+    zh: |
+      本原勾股数
+    en: |
+      primitive Pythagorean triple
+    brief: |
+      满足$a^2+b^2=c^2$、并且$a$与$b$互素的一组正整数$a,b,c$，例如 3、4、5。
+    definedIn: math.number-theory.rational-points
+    anchor: def-primitive-triple
+  - id: math.number-theory.rational-point
+    zh: |
+      有理点
+    en: |
+      rational point
+    brief: |
+      坐标都是有理数的点。曲线上的有理点，就是曲线的方程的一组有理数解。
+    definedIn: math.number-theory.rational-points
+    anchor: def-rational-point
+  - id: math.number-theory.infinite-descent
+    zh: |
+      无穷递降
+    en: |
+      infinite descent
+    brief: |
+      证明没有正整数解的办法：给每个解配一个正整数当大小，证明由每个解都造得出更小的解。
+    definedIn: math.number-theory.rational-points
+    anchor: thm-infinite-descent
+  - id: math.number-theory.fermats-last-theorem
+    zh: |
+      费马大定理
+    en: |
+      Fermat's Last Theorem
+    brief: |
+      整数$n\ge3$时，方程$x^n+y^n=z^n$没有正整数解。怀尔斯 1995 年发表证明。
+    definedIn: math.number-theory.rational-points
+    anchor: thm-fermat-last
