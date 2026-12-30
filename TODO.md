@@ -1,6 +1,6 @@
 # 待办
 
-截至 2026-12-30，现有大纲的 777 节全部写完（批次 33、34、36、37 都写完了）；批次 35 数论暂时不写，批次 38–40 用户当天批了，在写。`docs/plan.md` 仍是唯一依据。这里把散在各批记录里、还没做的事集中列出来，每条注明记在 `plan.md` 哪一行。行号是当天的行号；文件改过以后，按原话找。后四段每条末尾的「记在」后面是 plan.md 的行号，同一条记了几处的都列出，括号里是批次或章节。文件路径从仓库根起；`小节:行号` 指那一节的 `lesson.md`，`小节#锚点` 指那一节的锚点，单写的 `:行号`、`#锚点` 指前面刚提到的那个文件或小节。不在仓库里的材料写「备份目录」下的路径，备份目录指 `~/.claude/projects/-Users-sunmoontrain-Principia/c208bdf3-d0ba-40c6-b884-1564d13ba51b/work/`。当天「接下来的批次」以后的四段共 195 条：原有问题 65 条，写代码的待办 23 条，以后写到时做 96 条，待定的决定 11 条。同一天稍后做了模型测试，写回 `plan.md` 以后「待定的决定」多了 1 条（共 196 条、12 条）；2026-12-13 把模型测试的 `bayes` 并进来，这 1 条又去掉了，「原有问题」多了 2 条（现在共 197 条：原有问题 67 条，写代码的待办 23 条，以后写到时做 96 条，待定的决定 11 条），`plan.md` 的行号也变了：这里记的行号，原来在 286 到 338 行的加 19，340 到 2903 行的加 21，2905 到 2921 行的加 26，2922 行以后的加 29；285 行以前的不变。2026-12-13 `plan.md` 又加了批次 28 起用的两段提示词模板：照上面算完以后，落在 3145 到 3179 行的再加 34，3180 行以后的再加 59。
+截至 2026-12-30，现有大纲的 777 节全部写完（批次 33、34、36、37 都写完了）；批次 38–40 用户当天批了，在写；批次 35 数论、41 数理统计、42 原子核与粒子物理、43 量子信息 2026-12-30 也批了，104 节大纲建好了。`docs/plan.md` 仍是唯一依据。这里把散在各批记录里、还没做的事集中列出来，每条注明记在 `plan.md` 哪一行。行号是当天的行号；文件改过以后，按原话找。后四段每条末尾的「记在」后面是 plan.md 的行号，同一条记了几处的都列出，括号里是批次或章节。文件路径从仓库根起；`小节:行号` 指那一节的 `lesson.md`，`小节#锚点` 指那一节的锚点，单写的 `:行号`、`#锚点` 指前面刚提到的那个文件或小节。不在仓库里的材料写「备份目录」下的路径，备份目录指 `~/.claude/projects/-Users-sunmoontrain-Principia/c208bdf3-d0ba-40c6-b884-1564d13ba51b/work/`。当天「接下来的批次」以后的四段共 195 条：原有问题 65 条，写代码的待办 23 条，以后写到时做 96 条，待定的决定 11 条。同一天稍后做了模型测试，写回 `plan.md` 以后「待定的决定」多了 1 条（共 196 条、12 条）；2026-12-13 把模型测试的 `bayes` 并进来，这 1 条又去掉了，「原有问题」多了 2 条（现在共 197 条：原有问题 67 条，写代码的待办 23 条，以后写到时做 96 条，待定的决定 11 条），`plan.md` 的行号也变了：这里记的行号，原来在 286 到 338 行的加 19，340 到 2903 行的加 21，2905 到 2921 行的加 26，2922 行以后的加 29；285 行以前的不变。2026-12-13 `plan.md` 又加了批次 28 起用的两段提示词模板：照上面算完以后，落在 3145 到 3179 行的再加 34，3180 行以后的再加 59。
 
 ## 接下来的批次
 
@@ -35,14 +35,16 @@
 - 篇幅的线是 130 分钟（你 2026-12-23 定的）：过了才问拆不拆。过线而你定了留着的：`radiative-transitions` 135、`stokes-on-manifolds` 136。贴着线的：`black-holes` 6758 字、`kerr-black-holes` 6759 字，再加一两个字就要重数。
 - 全站还剩抽象代数、群表示论，见下面批次 33、34。
 
-### 批次 35：新领域「数论」（清单做好了，暂时不写）
+### 批次 35：新领域「数论」（批了，和 41、42、43 穿插着写）
 
-- 用户 2026-12-25 说：「额度不太够用了 先记着 等我额度刷新了我让你干」，又说「数论暂时不写 其他继续」。**等用户说开始再动**。清单 35 节、约 65 小时，还没有点头：小节 id 撤不回，开写以前先问两件（`docs/decisions/batch-35-number-theory.md` 第 6 节）：35 节建不建；机器核过、没有人读懂的结果当定理用还是当猜想写。AI 成果的状态每天在变，开写时照 `docs/briefs/number-theory-ai-sources.md` 重核一遍。
+- **2026-12-30 用户说「都照推荐建」**：51 节全建（主稿 35 节、补稿算术几何 16 节），大纲当天落盘。先写主稿 7 波，补稿接在后面。机器核过、还没有人读懂的结果当定理用，每次写明。写稿当天照 `docs/briefs/number-theory-ai-sources.md` 重核一遍 AI 成果的状态。下面几条是以前的记录。
+
+- 用户 2026-12-25 说：「额度不太够用了 先记着 等我额度刷新了我让你干」，又说「数论暂时不写 其他继续」。清单 35 节、约 65 小时。2026-12-30 已经放行，见上一条。
 
 - 用户 2026-12-25 定的：「加这两节 可以再加数论篇章 讲一讲初等数论 解析数论 以及这半年来 ai 在数论上的巨大成就」，随后又说「还有朗道西格尔零点猜想 据说被压缩到了三页证明 解析数论的入门习题的级别」。「这两节」是连分数与最佳逼近、循环连分数与佩尔方程，原来打算分放数学分析、抽象代数，有了新领域就都放数论。
 - 先联网核实 AI 的成果，再出小节清单 `docs/decisions/batch-35-number-theory.md` 给用户过目；小节 id 撤不回，用户点头才建。
 - 黎曼猜想等的地位有变，全站说「至今没有解决」的旧句子核实以后要改。
-- 用户 2026-12-30 说：「数论部分 加算术几何的内容」。归在 `math.number-theory` 里，先出一份清单（曲线上的有理点、p 进数、椭圆曲线、模形式、费马大定理怎样证的一类），给用户过目；没有说开写，点头以前不建小节。
+- 用户 2026-12-30 说：「数论部分 加算术几何的内容」。归在 `math.number-theory` 里。补稿 `docs/decisions/batch-35-arithmetic-geometry.md` 当天定稿：16 节、1842 分钟、约 30.7 小时，加主稿的 35 节共 51 节、约 96 小时。用户当天定了：全建，接在主稿后面。BSD 首项系数那条的核查还在变，写稿当天先看来源登记 1.18。
 
 ### 批次 36、37：新领域「量子场论」「凝聚态物理」（写完了）
 
@@ -51,11 +53,11 @@
 - 凝聚态 24 节全写完了（前 8 节 2026-12-25，后 16 节 2026-12-29、30）：`crystal-diffraction`、`landau-theory`、`meissner-effect`、`phonons`、`tight-binding`、`spin-glasses`、`electrical-resistivity`、`fermi-surfaces`、`pn-junction`、`real-space-renormalization`、`berry-phase`、`superfluidity`、`mott-insulators`、`bcs-theory`、`anderson-localization`、`quantized-vortices`、`spin-waves`、`josephson-effect`、`integer-quantum-hall`、`ginzburg-landau`、`unconventional-superconductors`、`chern-insulators`、`fractional-quantum-hall`、`topological-insulators`。量子场论 21 节也全写完了，连同接在量子力学后面的 `second-quantization`：`second-quantization`、`klein-paradox`、`scalar-field-quantization`、`photon-field`、`casimir-effect`、`propagators`、`lamb-shift`、`dirac-equation`、`dirac-field`、`decay-rates`、`non-abelian-gauge-fields`、`feynman-diagrams`、`spontaneous-symmetry-breaking`、`qed-processes`、`electroweak-theory`、`pair-annihilation`、`vacuum-polarization`、`flavor-mixing`、`chiral-anomaly`、`anomalous-moment`、`asymptotic-freedom`、`quark-confinement`。2026-12-29 用户说「继续写」，`path-integrals`（量子力学）当天写完。2026-12-30 两个领域都写完。
 ### 批次 38、39、40：新领域「连续介质与流体力学」「天体物理」「宇宙学」（在写）
 
-- 用户 2026-12-29 问「流体动力学的内容有吗」，又说「还有连续介质力学 天体物理和宇宙学」。三份决定稿 2026-12-30 定稿，用户当天答「照推荐全建」，大纲当天落盘，全站 842 节：批次 38 连续介质力学（含流体）27 节 54.2 小时、39 天体物理 24 节 48.0 小时、40 宇宙学 14 节 28.4 小时，合起来 65 节约 131 小时。固体和流体放在一个领域，两节系外行星放在天体物理。写完的：连续介质 `material-derivative`、`surface-tension`，天体物理 `virial-theorem`、`exoplanet-transits`。在写：连续介质 `stress-tensor`，天体物理 `stellar-distances`、`neutron-stars`、`roche-lobes`、`stellar-fusion`、`jeans-instability`、`cluster-relaxation`、`gamma-ray-bursts`。写稿次序：先写连续介质，天体物理错开一两波跟上，宇宙学最后。
+- 用户 2026-12-29 问「流体动力学的内容有吗」，又说「还有连续介质力学 天体物理和宇宙学」。三份决定稿 2026-12-30 定稿，用户当天答「照推荐全建」，大纲当天落盘，全站 842 节：批次 38 连续介质力学（含流体）27 节 54.2 小时、39 天体物理 24 节 48.0 小时、40 宇宙学 14 节 28.4 小时，合起来 65 节约 131 小时。固体和流体放在一个领域，两节系外行星放在天体物理。写完的：连续介质 `material-derivative`、`surface-tension`、`stress-tensor`，天体物理 `virial-theorem`、`exoplanet-transits`、`stellar-distances`、`neutron-stars`、`roche-lobes`。在写：连续介质 `elastic-constants`、`momentum-flux`，天体物理 `stellar-fusion`、`jeans-instability`、`cluster-relaxation`、`gamma-ray-bursts`、`stellar-spectra`、`accretion-disks`、`galaxy-rotation`、`pulsars`。`gr.black-holes` 说天鹅座 X-1「约有二十个太阳重」，2025 年有人改成约十四个，等 `accretion-disks` 写完一起改。写稿次序：先写连续介质，天体物理错开一两波跟上，宇宙学最后。
 
-### 批次 41、42、43：数理统计、原子核与粒子物理、量子信息（在出清单）
+### 批次 41、42、43：数理统计、原子核与粒子物理、量子信息（批了，在写）
 
-- 用户 2026-12-30 问「现在数学 和 物理内容 还有什么缺失吗」，得知最缺这三块以后说「出三份清单」。清单写在 `docs/decisions/batch-41-statistics.md`、`batch-42-nuclear-particle.md`、`batch-43-quantum-information.md`，核过再给用户过目；领域和小节 id 撤不回，点头以前不建。
+- 用户 2026-12-30 问「现在数学 和 物理内容 还有什么缺失吗」，得知最缺这三块以后说「出三份清单」。清单写在 `docs/decisions/batch-41-statistics.md`、`batch-42-nuclear-particle.md`、`batch-43-quantum-information.md`，2026-12-30 定稿：数理统计 18 节 34.8 小时、原子核与粒子物理 21 节 41.4 小时、量子信息 14 节 28.3 小时，合起来 53 节约 104 小时。用户 2026-12-30 过目后说「都照推荐建」：53 节全建，原子核和粒子放一个领域，大纲当天落盘，全站 946 节。在写：数理统计第一波 `selection-bias`、`estimators`、`hypothesis-tests`。写稿次序：数理统计第一波先插进来，量子信息前两波穿插着写，原子核与粒子分三截，会过时的最后写。
 - 同一次查到、还没有排的（按关键词搜过全站）：测度论与泛函分析、图论与组合、数理逻辑（哥德尔、图灵机）、数值计算（快速傅里叶变换、数值积分、大型方程组）、代数拓扑的同调；非平衡统计（玻尔兹曼方程、涨落定理）、原子分子与量子光学、等离子体、软物质。几节就能补的：霍金辐射、非欧几何、黎曼映射与黎曼面、随机过程（鞅、伊藤积分）。
 
 ### 批次 33、34：抽象代数 23 节、群表示论 21 节（写完了）

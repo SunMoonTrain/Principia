@@ -192,7 +192,7 @@ $\ell$再往上增大，它就连续地增大，要多大有多大。所以$r_+$
 
 边界情况：
 
-- 天体比$\frac{6GM}{c^2}$大，外面就没有这一条。:term[白矮星]{id="physics.thermal-physics.white-dwarf"}（white dwarf）、太阳都是这样。中子星（neutron star）差不多就在边上。$1.4$个太阳那么重的，算出来是$12.4$千米，星自己的半径约$12$千米。
+- 天体比$\frac{6GM}{c^2}$大，外面就没有这一条。:term[白矮星]{id="physics.thermal-physics.white-dwarf"}（white dwarf）、太阳都是这样。:term[中子星]{id="physics.astrophysics.neutron-star"}（neutron star）差不多就在边上。$1.4$个太阳那么重的，算出来是$12.4$千米，星自己的半径约$12$千米。
 - 黑洞转动时，:term[度规]{id="physics.general-relativity.spacetime-metric"}（metric）不是史瓦西的，这个半径要重算，见[旋转黑洞](lesson:physics.general-relativity.kerr-black-holes)。
 
 ### 圆轨道上的快慢
@@ -241,7 +241,7 @@ $$
 
 边界情况：
 
-- 一颗彗星直着撞上中子星，也算。落下的不必是气体，也不必有盘。
+- 一颗彗星直着撞上:term[中子星]{id="physics.astrophysics.neutron-star"}，也算。落下的不必是气体，也不必有盘。
 - 从旁边掠过又飞走的，不算。
 - 两颗差不多重的星撞成一颗，不算，那叫:term[并合]{id="physics.general-relativity.merger"}（merger）。
 - 定义里没有说一定发光。不声不响地掉进去，也算。

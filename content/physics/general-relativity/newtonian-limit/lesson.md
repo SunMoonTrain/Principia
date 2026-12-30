@@ -47,7 +47,7 @@ status: reviewed
 边界情况：
 
 - 说的是取得到这样的坐标。平直的平面换成极坐标（polar coordinates），${g_{\varphi\varphi}=-\rho^2}$，和$-1$可以差得很远。那只是坐标没有取好，不是引力强。
-- 中子星（neutron star）的表面，$h_{00}$的大小有十分之几。只留一次项，误差就不小了。
+- :term[中子星]{id="physics.astrophysics.neutron-star"}（neutron star）的表面，$h_{00}$的大小有十分之几。只留一次项，误差就不小了。
 
 要得到牛顿引力，光有弱场还不够，还要两个条件。
 
@@ -144,7 +144,7 @@ $$
 
 为什么这样定：牛顿引力在太阳系里经受了两百多年的检验。新的理论在这些条件下，只能和它差一点点。条件不满足的地方，才可以差得很多。这个极限也是一道考题，:term[场方程]{id="physics.general-relativity.einstein-field-equations"}（field equations）里的系数以后就靠它定下来。
 
-反例：擦过太阳边的光，场很弱，也不随时间变，可是光不慢。中子星表面的石头可以很慢，场却不弱。这两处都不在牛顿极限里。
+反例：擦过太阳边的光，场很弱，也不随时间变，可是光不慢。:term[中子星]{id="physics.astrophysics.neutron-star"}表面的石头可以很慢，场却不弱。这两处都不在牛顿极限里。
 
 物质里的粒子也要慢，这一条管的是产生引力的一边。前面推落体的式子时，没有用到它。粒子要是快得接近光速，场仍可以很弱。可是只凭牛顿引力里的密度，就算不准它们产生的引力，见[爱因斯坦场方程](lesson:physics.general-relativity.einstein-field-equations)。
 
@@ -160,7 +160,7 @@ $$
 | 地球的轨道上，只算太阳 | $9.9\times10^{-9}$ |
 | 太阳表面 | $2.1\times10^{-6}$ |
 | 白矮星（white dwarf）天狼星 B（Sirius B）的表面 | $2.7\times10^{-4}$ |
-| 一颗典型的中子星表面 | $0.17$ |
+| 一颗典型的:term[中子星]{id="physics.astrophysics.neutron-star"}表面 | $0.17$ |
 
 末两行是[引力红移](lesson:physics.general-relativity.gravitational-redshift)第 8 题估算的。太阳系里没有哪一处的场算得上强，牛顿引力在这里用着这样准，原因就在于此。
 
