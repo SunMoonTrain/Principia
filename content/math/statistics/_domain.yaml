@@ -23,4 +23,67 @@ macros:
     \mathbf{#1}
   \T: |
     ^{\mathsf{T}}
-glossary: []
+glossary:
+  - id: math.statistics.null-hypothesis
+    zh: |
+      原假设
+    en: |
+      null hypothesis
+    brief: |
+      检验时拿数据去为难的那个说法。它要说得够死，死到能算出各种结果的概率。
+    definedIn: math.statistics.hypothesis-tests
+    anchor: def-null-hypothesis
+  - id: math.statistics.p-value
+    zh: |
+      $p$值
+    en: |
+      p-value
+    brief: |
+      设原假设成立，得到眼前这个结果、或者至少同样不利于它的结果的概率。怎样算不利，要事先定好。
+    definedIn: math.statistics.hypothesis-tests
+    anchor: def-p-value
+  - id: math.statistics.significance-level
+    zh: |
+      显著性水平
+    en: |
+      significance level
+    brief: |
+      看数据以前定下的一条线$\alpha$：$p$值不超过它就拒绝原假设。原假设成立时，拒绝的概率不超过$\alpha$。
+    definedIn: math.statistics.hypothesis-tests
+    anchor: def-significance-level
+  - id: math.statistics.type-i-and-type-ii-errors
+    zh: |
+      第一类错误和第二类错误
+    en: |
+      type I and type II errors
+    brief: |
+      原假设成立却拒绝了它，是第一类错误；它不成立却没有拒绝，是第二类错误。
+    definedIn: math.statistics.hypothesis-tests
+    anchor: def-two-errors
+  - id: math.statistics.power
+    zh: |
+      功效
+    en: |
+      power
+    brief: |
+      原假设不成立、真相是某个写死的别的说法时，照规矩拒绝原假设的概率。换一个真相，它就不同。
+    definedIn: math.statistics.hypothesis-tests
+    anchor: def-power
+  - id: math.statistics.likelihood-ratio
+    zh: |
+      似然比
+    en: |
+      likelihood ratio
+    brief: |
+      两种说法都写死时，同一份数据在一种说法下的概率（连续时用密度），除以在另一种说法下的。
+    definedIn: math.statistics.hypothesis-tests
+    anchor: def-likelihood-ratio
+  - id: math.statistics.neyman-pearson-lemma
+    zh: |
+      奈曼-皮尔逊引理
+    en: |
+      Neyman–Pearson lemma
+    brief: |
+      两种说法都写死时，把似然比够大的数据划进拒绝的一边。冤枉的概率不超过它的规矩里，它放过的概率最小。
+    definedIn: math.statistics.hypothesis-tests
+    anchor: thm-neyman-pearson
