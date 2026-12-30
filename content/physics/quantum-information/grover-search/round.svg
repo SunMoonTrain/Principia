@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260" font-size="16" fill="currentColor">
+  <!-- 三根线 y=70、140、210。方块 44：H 70–114，黑箱 146–210（高 48–232），H 242–286，R 318–368（高 48–162），H 400–444，测量 500–544。虚线在 130、226、302、384、472。 -->
+  <g fill="none" stroke="currentColor" stroke-width="1.6">
+    <path d="M56 70H70M114 70H146M210 70H242M286 70H318M368 70H400M444 70H500"/>
+    <path d="M56 140H70M114 140H146M210 140H242M286 140H318M368 140H400M444 140H500"/>
+    <path d="M56 210H146M210 210H590"/>
+    <path d="M544 67H590M544 73H590M544 137H590M544 143H590"/>
+    <path d="M70 48H114V92H70ZM70 118H114V162H70ZM146 48H210V232H146ZM242 48H286V92H242ZM242 118H286V162H242ZM318 48H368V162H318ZM400 48H444V92H400ZM400 118H444V162H400ZM500 48H544V92H500ZM500 118H544V162H500Z"/>
+    <path d="M508 80A14 14 0 0 1 536 80M522 80L532 58M508 150A14 14 0 0 1 536 150M522 150L532 128"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4" stroke-opacity="0.6">
+    <path d="M130 38V178M226 38V178M302 38V178M384 38V178M472 38V178"/>
+  </g>
+  <g fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.6">
+    <path d="M242 172V182H444V172"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="32" y="75">|0⟩</text>
+    <text x="32" y="145">|0⟩</text>
+    <text x="32" y="215">|−⟩</text>
+    <text x="92" y="76" font-style="italic">H</text>
+    <text x="92" y="146" font-style="italic">H</text>
+    <text x="264" y="76" font-style="italic">H</text>
+    <text x="264" y="146" font-style="italic">H</text>
+    <text x="422" y="76" font-style="italic">H</text>
+    <text x="422" y="146" font-style="italic">H</text>
+    <text x="343" y="111" font-style="italic">R</text>
+    <text x="178" y="146"><tspan font-style="italic">O</tspan><tspan font-style="italic" font-size="12" dy="4">f</tspan></text>
+    <text x="130" y="28">1</text>
+    <text x="226" y="28">2</text>
+    <text x="302" y="28">3</text>
+    <text x="384" y="28">4</text>
+    <text x="472" y="28">5</text>
+    <text x="343" y="201" font-size="14" fill="var(--accent, #2563eb)">绕平均数翻</text>
+  </g>
+</svg>
