@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 306" width="660" height="306" font-size="14" fill="currentColor">
+  <path d="M200 30L200 130L199.9 132.8L199.8 135.6L199.5 138.4L199.1 141.2L198.6 143.9L198 146.6L197.3 149.3L196.4 152L195.5 154.7L194.5 157.3L193.3 159.8L192.1 162.3L190.7 164.8L189.3 167.2L187.8 169.5L186.1 171.8L184.4 174L182.6 176.2L180.7 178.2L178.8 180.2L176.7 182.1L174.6 183.9L172.4 185.7L170.2 187.3L108.7 230.4L117.3 242.6L178.8 199.6L181.5 197.6L184.2 195.5L186.7 193.3L189.2 191L191.6 188.6L193.9 186L196.1 183.4L198.2 180.8L200.2 178L202 175.1L203.8 172.2L205.4 169.2L206.9 166.2L208.3 163.1L209.6 159.9L210.7 156.7L211.7 153.5L212.6 150.2L213.3 146.9L213.9 143.5L214.4 140.2L214.7 136.8L214.9 133.4L215 130L215 30Z" fill="var(--accent, #2563eb)" stroke="none" stroke-width="0" fill-opacity="0.18"/>
+  <path d="M200 30L200 130L199.9 132.8L199.8 135.6L199.5 138.4L199.1 141.2L198.6 143.9L198 146.6L197.3 149.3L196.4 152L195.5 154.7L194.5 157.3L193.3 159.8L192.1 162.3L190.7 164.8L189.3 167.2L187.8 169.5L186.1 171.8L184.4 174L182.6 176.2L180.7 178.2L178.8 180.2L176.7 182.1L174.6 183.9L172.4 185.7L170.2 187.3L108.7 230.4" fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.6"/>
+  <path d="M215 30L215 130L214.9 133.4L214.7 136.8L214.4 140.2L213.9 143.5L213.3 146.9L212.6 150.2L211.7 153.5L210.7 156.7L209.6 159.9L208.3 163.1L206.9 166.2L205.4 169.2L203.8 172.2L202 175.1L200.2 178L198.2 180.8L196.1 183.4L193.9 186L191.6 188.6L189.2 191L186.7 193.3L184.2 195.5L181.5 197.6L178.8 199.6L117.3 242.6" fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.6"/>
+  <path d="M163 72.8L166.9 75.3L170.6 78L174.2 81L177.5 84.2L180.6 87.6L183.4 91.2L186 95L188.3 99L190.3 103.2L192 107.4L193.4 111.8L194.6 116.3L195.4 120.8L195.8 125.4L196 130L195.8 134.6L195.4 139.2L194.6 143.7L193.4 148.2L192 152.6L190.3 156.8L188.3 161L186 165L183.4 168.8L180.6 172.4L177.5 175.8L174.2 179L170.6 182L166.9 184.7L163 187.2L158.9 189.3L154.7 191.2L150.4 192.8L146 194L141.5 195L136.9 195.6L132.3 196L127.7 196L123.1 195.6L118.5 195" fill="none" stroke="currentColor" stroke-width="6"/>
+  <line x1="207.5" y1="42" x2="207.5" y2="70" stroke="var(--accent, #2563eb)" stroke-width="2"/>
+  <path d="M207.5 78L203.5 69L211.6 69Z" fill="var(--accent, #2563eb)"/>
+  <line x1="152.9" y1="208.5" x2="125.7" y2="227.6" stroke="var(--accent, #2563eb)" stroke-width="2"/>
+  <path d="M119.2 232.2L124.2 223.7L128.9 230.4Z" fill="var(--accent, #2563eb)"/>
+  <line x1="108" y1="130" x2="168" y2="130" stroke="#d97706" stroke-width="3"/>
+  <path d="M176 130L167 134.1L167 126Z" fill="#d97706"/>
+  <text x="104" y="116" text-anchor="middle">勺子被</text>
+  <text x="104" y="156" text-anchor="middle">推向水</text>
+  <text x="232" y="60" text-anchor="start">水柱</text>
+  <line x1="222" y1="136" x2="250" y2="136" stroke="var(--muted, #6b7280)" stroke-width="1.2"/>
+  <text x="254" y="141" text-anchor="start">外侧：大气压</text>
+  <line x1="207" y1="154" x2="250" y2="172" stroke="var(--muted, #6b7280)" stroke-width="1.2"/>
+  <text x="254" y="178" text-anchor="start">里侧：低</text>
+  <text x="170" y="292" text-anchor="middle">勺背旁边拐弯的水</text>
+  <circle cx="505" cy="140" r="36" fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.8"/>
+  <path d="M500 104L511 99.1L511 109Z" fill="var(--accent, #2563eb)"/>
+  <path d="M510 176L499 181L499 171.1Z" fill="var(--accent, #2563eb)"/>
+  <circle cx="505" cy="140" r="66" fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.8"/>
+  <path d="M500 74L511 69.1L511 79Z" fill="var(--accent, #2563eb)"/>
+  <path d="M510 206L499 211L499 201.1Z" fill="var(--accent, #2563eb)"/>
+  <circle cx="505" cy="140" r="100" fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.8"/>
+  <path d="M500 40L511 35.1L511 45Z" fill="var(--accent, #2563eb)"/>
+  <path d="M510 240L499 245L499 235.1Z" fill="var(--accent, #2563eb)"/>
+  <text x="505" y="145" text-anchor="middle">低</text>
+  <text x="627" y="145" text-anchor="middle">高</text>
+  <line x1="602" y1="140" x2="555" y2="140" stroke="#d97706" stroke-width="3"/>
+  <path d="M547 140L556 136L556 144.1Z" fill="#d97706"/>
+  <text x="505" y="270" text-anchor="middle">从上往下看的龙卷风</text>
+  <text x="505" y="292" text-anchor="middle">橙色箭头：推着空气拐弯</text>
+</svg>
