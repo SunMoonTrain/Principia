@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 270" width="660" height="270" font-size="14" fill="currentColor">
+  <path d="M40 202L290 202L294.6 204.1L299.2 203.2L303.8 199L308.3 192.6L312.9 185.5L317.5 179.1L322.1 173.9L326.7 169.1L331.3 163.6L335.8 156.5L340.4 147.9L345 138.5L349.6 129.2L354.2 121.1L358.8 114.1L363.3 107.9L367.9 101.9L372.5 95.8L377.1 89.8L381.7 84.3L386.3 80L390.8 77.1L395.4 75.4L400 74.9L620 74.9L620 232L40 232Z" fill="var(--accent, #2563eb)" stroke="none" stroke-width="0" fill-opacity="0.14"/>
+  <path d="M40 202L290 202L294.6 204.1L299.2 203.2L303.8 199L308.3 192.6L312.9 185.5L317.5 179.1L322.1 173.9L326.7 169.1L331.3 163.6L335.8 156.5L340.4 147.9L345 138.5L349.6 129.2L354.2 121.1L358.8 114.1L363.3 107.9L367.9 101.9L372.5 95.8L377.1 89.8L381.7 84.3L386.3 80L390.8 77.1L395.4 75.4L400 74.9L620 74.9" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.2"/>
+  <line x1="20" y1="232" x2="640" y2="232" stroke="currentColor" stroke-width="3"/>
+  <path d="M363 176A13 13 0 1 0 350 189" fill="none" stroke="var(--muted, #6b7280)" stroke-width="1.6"/>
+  <path d="M355 189L347 192.6L347 185.4Z" fill="var(--muted, #6b7280)"/>
+  <path d="M402 140A16 16 0 1 0 386 156" fill="none" stroke="var(--muted, #6b7280)" stroke-width="1.6"/>
+  <path d="M391 156L383 159.6L383 152.4Z" fill="var(--muted, #6b7280)"/>
+  <path d="M406 188A14 14 0 1 0 392 202" fill="none" stroke="var(--muted, #6b7280)" stroke-width="1.6"/>
+  <path d="M397 202L389 205.6L389 198.4Z" fill="var(--muted, #6b7280)"/>
+  <path d="M434 108A10 10 0 1 0 424 118" fill="none" stroke="var(--muted, #6b7280)" stroke-width="1.6"/>
+  <path d="M429 118L421 121.6L421 114.4Z" fill="var(--muted, #6b7280)"/>
+  <path d="M170 46H520V230H170Z" fill="none" stroke="var(--muted, #6b7280)" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="345" y="38" text-anchor="middle">框</text>
+  <path d="M170 202L155 230H170Z" fill="#d97706" stroke="#d97706" stroke-width="1.8" fill-opacity="0.3"/>
+  <path d="M520 74.92000000000002L598.5 230H520Z" fill="#d97706" stroke="#d97706" stroke-width="1.8" fill-opacity="0.3"/>
+  <line x1="190" y1="217" x2="262" y2="217" stroke="currentColor" stroke-width="2.6"/>
+  <path d="M270 217L261 221.1L261 213Z" fill="currentColor"/>
+  <line x1="486" y1="176" x2="493" y2="176" stroke="currentColor" stroke-width="2.6"/>
+  <path d="M501.3 176L492.3 180.1L492.3 172Z" fill="currentColor"/>
+  <text x="230" y="188" text-anchor="middle">每秒 4 米</text>
+  <text x="462" y="154" text-anchor="middle">每秒 0.76 米</text>
+  <text x="100" y="188" text-anchor="middle">水深 <tspan font-style="italic">h</tspan><tspan font-size="10" dy="4">1</tspan></text>
+  <text x="596" y="64" text-anchor="middle">水深 <tspan font-style="italic">h</tspan><tspan font-size="10" dy="4">2</tspan></text>
+  <text x="135" y="256" text-anchor="middle">压强</text>
+  <text x="560" y="256" text-anchor="middle">压强</text>
+  <text x="345" y="256" text-anchor="middle">水流从左往右</text>
+</svg>

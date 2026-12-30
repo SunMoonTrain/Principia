@@ -204,6 +204,98 @@ glossary:
       只靠自身引力聚拢的天体，离伙伴近到这个距离以内就被潮汐扯散；系数随它是松石堆还是液体、自转不自转而不同。
     definedIn: physics.astrophysics.roche-lobes
     anchor: def-roche-limit
+  - id: physics.astrophysics.s-factor
+    zh: |
+      S 因子
+    en: |
+      astrophysical S-factor
+    brief: |
+      两个带电的核低能反应时，截面乘上能量，再除去穿过静电的墙的机会，剩下的部分。它多半随能量变得很慢，要靠实验量。
+    definedIn: physics.astrophysics.stellar-fusion
+    anchor: def-s-factor
+  - id: physics.astrophysics.gamow-peak
+    zh: |
+      伽莫夫峰
+    en: |
+      Gamow peak
+    brief: |
+      热气体里两种带电的核反应时，反应按相对运动的能量排开成的峰。能量低的穿不过静电的墙，能量高的太少，峰在中间。
+    definedIn: physics.astrophysics.stellar-fusion
+    anchor: def-gamow-peak
+  - id: physics.astrophysics.proton-proton-chain
+    zh: |
+      质子-质子链
+    en: |
+      proton–proton chain
+    brief: |
+      从两个质子直接相碰开始，一步步把四个质子并成一个氦核的一串反应。太阳的光绝大部分来自它。
+    definedIn: physics.astrophysics.stellar-fusion
+    anchor: def-pp-chain
+  - id: physics.astrophysics.cno-cycle
+    zh: |
+      碳氮氧循环
+    en: |
+      CNO cycle
+    brief: |
+      碳核先后抓四个质子，中间有两次质子变成中子，最后吐出一个氦核，自己又变回碳。碳、氮、氧只当媒人，总数不减少。
+    definedIn: physics.astrophysics.stellar-fusion
+    anchor: def-cno-cycle
+  - id: physics.astrophysics.jeans-length
+    zh: |
+      金斯长度
+    en: |
+      Jeans length
+    brief: |
+      ${\lambda_{\mathrm J}=c_{\mathrm s}\sqrt{\frac\pi{G\rho}}}$。均匀的静止气体里，比它长的起伏会被自己的引力越聚越密，比它短的只像声音那样来回。
+    definedIn: physics.astrophysics.jeans-instability
+    anchor: def-jeans-length
+  - id: physics.astrophysics.jeans-mass
+    zh: |
+      金斯质量
+    en: |
+      Jeans mass
+    brief: |
+      均匀气体里，直径等于金斯长度的一个球的质量。比它重得多的一团气体，压强挡不住自己的引力。
+    definedIn: physics.astrophysics.jeans-instability
+    anchor: def-jeans-mass
+  - id: physics.astrophysics.free-fall-time
+    zh: |
+      自由落体时间
+    en: |
+      free-fall time
+    brief: |
+      均匀的球没有压强、从静止开始往里落，落到中心用的时间${\sqrt{\frac{3\pi}{32G\rho}}}$。只看密度，和大小无关。
+    definedIn: physics.astrophysics.jeans-instability
+    anchor: thm-free-fall-time
+  - id: physics.astrophysics.two-body-relaxation
+    zh: |
+      两体弛豫
+    en: |
+      two-body relaxation
+    brief: |
+      靠引力聚着的一群质点，一次次从彼此旁边经过，互相轻拽，慢慢忘掉原来的速度、交换能量。质点越多，通常越慢。
+    definedIn: physics.astrophysics.cluster-relaxation
+    anchor: def-two-body-relaxation
+  - id: physics.astrophysics.gravothermal-catastrophe
+    zh: |
+      引力热灾变
+    en: |
+      gravothermal catastrophe
+    brief: |
+      靠引力聚着的一团，中间丢了热反而更热，外面热容大、追不上，于是热越流越急，中间越缩越密，停不下来。
+    definedIn: physics.astrophysics.cluster-relaxation
+    anchor: def-gravothermal-catastrophe
+  - id: physics.astrophysics.gamma-ray-burst
+    zh: |
+      伽马射线暴
+    en: |
+      gamma-ray burst
+    abbr: |
+      GRB
+    brief: |
+      天上忽然射来的一阵伽马射线，多半几秒钟就没了，同一个源没有见过第二次。光来自遥远星系里以接近光速喷出的气体。
+    definedIn: physics.astrophysics.gamma-ray-bursts
+    anchor: def-gamma-ray-burst
   - id: physics.astrophysics.x-ray-binary
     zh: |
       X 射线双星
