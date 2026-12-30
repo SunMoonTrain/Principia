@@ -374,6 +374,42 @@ glossary:
       两种说法都写死，数据独立同分布。每来一个数就乘上它的似然比，到上面的线就拒绝原假设，到下面的线就不拒绝，中间就再要一个。
     definedIn: math.statistics.sequential-testing
     anchor: def-sprt
+  - id: math.statistics.chi-squared-distribution
+    zh: |
+      卡方分布
+    en: |
+      chi-squared distribution
+    brief: |
+      $m$个相互独立、都服从标准正态的量，各自平方再相加，和的分布。期望是$m$，方差是$2m$。
+    definedIn: math.statistics.student-t
+    anchor: def-chi-squared
+  - id: math.statistics.degrees-of-freedom
+    zh: |
+      自由度
+    en: |
+      degrees of freedom
+    brief: |
+      卡方分布里相加的独立的平方有几个。$t$分布的自由度，就是它分母里那个卡方分布的。
+    definedIn: math.statistics.student-t
+    anchor: def-chi-squared
+  - id: math.statistics.t-distribution
+    zh: |
+      $t$分布
+    en: |
+      Student's t-distribution
+    brief: |
+      $\frac Z{\sqrt{K/m}}$的分布，$Z$是标准正态，$K$是自由度$m$的卡方，两者独立。比正态的尾巴厚，$m$越大越接近正态。
+    definedIn: math.statistics.student-t
+    anchor: def-t-distribution
+  - id: math.statistics.t-test
+    zh: |
+      $t$检验
+    en: |
+      t-test
+    brief: |
+      读数独立、服从同一个正态分布而$\sigma$未知时，把$\frac{\bar X-\mu_0}{s/\sqrt n}$和自由度${n-1}$的$t$分布比，检验平均是不是$\mu_0$。
+    definedIn: math.statistics.student-t
+    anchor: def-t-test
   - id: math.statistics.randomized-controlled-trial
     zh: |
       随机对照试验
