@@ -301,7 +301,7 @@
 
       （4）每立方米的个数变成$10^{26}$，${\frac{x^2}{1-x}\approx3.38\times10^{-6}}$，${x\approx0.0018}$，不到千分之二。气体压紧，每个电子的格子就少，能量吃的亏补不回来，电子和质子又结合成原子。
 
-      所以电离多少，不只看温度，也看疏密。同样的温度，稀薄的大气电离得多。
+      所以电离多少，不只看温度，也看疏密。同样的温度，稀薄的大气电离得多。拿它去读星光，见[光谱、温度与赫罗图](lesson:physics.astrophysics.stellar-spectra#thm-saha)。
   reference: |
     （1）$\mu=-\kB T\ln\frac{w}{n\lambda^3}+E_0$，$w$：电子 2、质子 2、原子 4，$E_0$：0、0、$-I$。得 $\frac{n_{\mathrm e}n_{\mathrm p}}{n_{\mathrm H}}=\left(\frac{\lambda_{\mathrm{th,H}}}{\lambda_{\mathrm{th,p}}\lambda_{\mathrm{th,e}}}\right)^3e^{-I/\kB T}$，质量比 1.000545，略去的误差约 $0.08\%$。玻尔兹曼分布一节例 1 里基态的简并度记 2，没有计质子的自旋；两边都不计质子的自旋，结果一样。
 

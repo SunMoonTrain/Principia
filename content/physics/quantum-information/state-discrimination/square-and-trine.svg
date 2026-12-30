@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 370" width="680" height="370" font-size="14" fill="currentColor">
+  <!-- 布洛赫球过 x 轴、z 轴的截面，角都是球上的角。半径 120。
+       左：圆心 (170, 190)。四个圆点在 45°、135°、225°、315°，坐标差 120/√2 = 84.85。
+       右：圆心 (510, 190)。甲 (0,1) 在 (510, 70)；乙从最上端往右转 120°，(510+103.92, 190+60)；丙往左转 120°，(510-103.92, 190+60)。
+       空心圆圈在正对面：不是甲 (510, 310)，不是乙 (406.08, 130)，不是丙 (613.92, 130)。 -->
+  <g fill="none" stroke="currentColor" stroke-width="1.5">
+    <circle cx="170" cy="190" r="120"/>
+    <circle cx="510" cy="190" r="120"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.45">
+    <path d="M36 190H304M170 324V56"/>
+    <path d="M376 190H644M510 324V56"/>
+  </g>
+  <path d="M254.85 105.15H85.15V274.85H254.85Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <g stroke="var(--accent, #2563eb)" stroke-width="3" fill="none">
+    <path d="M170 98V282M78 190H262"/>
+  </g>
+  <g fill="var(--accent, #2563eb)">
+    <path d="M170 86L164.5 99H175.5ZM170 294L164.5 281H175.5ZM66 190L79 184.5V195.5ZM274 190L261 184.5V195.5Z"/>
+    <text x="178" y="141">问第一条</text>
+    <text x="180" y="212">问第二条</text>
+  </g>
+  <g>
+    <circle cx="254.85" cy="105.15" r="5.5"/>
+    <circle cx="85.15" cy="105.15" r="5.5"/>
+    <circle cx="254.85" cy="274.85" r="5.5"/>
+    <circle cx="85.15" cy="274.85" r="5.5"/>
+  </g>
+  <text x="264" y="99">00</text>
+  <text x="76" y="99" text-anchor="end">01</text>
+  <text x="264" y="292">10</text>
+  <text x="76" y="292" text-anchor="end">11</text>
+
+  <g fill="none" stroke="currentColor" stroke-width="1.2">
+    <path d="M510 190V70M510 190L613.92 250M510 190L406.08 250"/>
+  </g>
+  <g>
+    <circle cx="510" cy="70" r="5.5"/>
+    <circle cx="613.92" cy="250" r="5.5"/>
+    <circle cx="406.08" cy="250" r="5.5"/>
+  </g>
+  <g fill="var(--bg, #ffffff)" stroke="currentColor" stroke-width="1.8">
+    <circle cx="510" cy="310" r="5.5"/>
+    <circle cx="406.08" cy="130" r="5.5"/>
+    <circle cx="613.92" cy="130" r="5.5"/>
+  </g>
+  <text x="522" y="62">甲</text>
+  <text x="625" y="262">乙</text>
+  <text x="395" y="262" text-anchor="end">丙</text>
+  <text x="522" y="330">不是甲</text>
+  <text x="396" y="123" text-anchor="end">不是乙</text>
+  <text x="624" y="123">不是丙</text>
+
+  <g text-anchor="middle">
+    <text x="170" y="46" font-style="italic">z</text>
+    <text x="510" y="46" font-style="italic">z</text>
+  </g>
+  <text x="310" y="195" font-style="italic">x</text>
+  <text x="650" y="195" font-style="italic">x</text>
+  <text x="160" y="63" text-anchor="end">|0⟩</text>
+  <text x="160" y="330" text-anchor="end">|1⟩</text>
+  <text x="500" y="63" text-anchor="end">|0⟩</text>
+  <text x="500" y="330" text-anchor="end">|1⟩</text>
+  <text x="170" y="358" text-anchor="middle">两条消息，选一条来读</text>
+  <text x="510" y="358" text-anchor="middle">例 2 的三种状态</text>
+</svg>
