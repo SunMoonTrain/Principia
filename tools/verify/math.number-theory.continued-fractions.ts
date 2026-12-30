@@ -40,11 +40,12 @@ export const verification: Verification = {
     p3:
       '照题面 α = 0.58496250 算 |nα − m|，n 从 1 起逐个试，记下每次刷新纪录的 n。' +
       '「色育」的次数不照纪录猜，而是从 177147 出发真的一次次乘 2/3 或 4/3（收在 177147 的一半和它自己之间），' +
-      '找前 60 次里和 176776 相差不到 5 的那一次（不取整算到底是 176777.48，京房逐次取整，差 1 多）；它确实刷新纪录，下一个刷新纪录的就是第二个数。另用双精度的 log₂(3/2) 重算一遍。',
+      '找前 60 次里和 176776 相差不到 5 的那一次（不取整算到底是 176777.48，书里差 1 多，多半是途中取整带来的）；它确实刷新纪录，下一个刷新纪录的就是第二个数，并确认它不超过 359（三百六十律连黄钟在内，共推 359 次）。另用双精度的 log₂(3/2) 重算一遍。',
     p4:
       '零头 = 365.24219/29.530589 − 12，化成整数的比。周期 n 从 1 到 390，每个 n 试离得最近的两个闰月数，' +
       '用整数交叉相乘比误差，取误差最小的一个，并确认它比 144/391 更近。' +
-      '次小的误差（353 年 130 闰）约是它的两倍。',
+      '次小的误差（353 年 130 闰）约是它的两倍。' +
+      '前两个数（多少年差一天）用两种办法：每年多补的月数乘月长再取倒数；n 年和 12n + m 个月各多少天，直接相减，再用 n 去除。两法要一致，四舍五入成整数。',
   },
   compute() {
     // p1
@@ -93,6 +94,7 @@ export const verification: Verification = {
     const at = rec.indexOf(seYu);
     const next = rec[at + 1];
     if (at < 0 || next === undefined) throw new Error('p3：律数 176776 那一次没有刷新纪录');
+    if (next > 359) throw new Error('p3：下一次纪录不在三百六十律里');
 
     // p4：零头 = (36524219·10 − 12·29530589)/29530589
     const den = 29530589n;
@@ -115,11 +117,20 @@ export const verification: Verification = {
     }
     if (gap(bestM, bestN) * 391n >= gap(144n, 391n) * bestN) throw new Error('p4：没有比 144/391 更近的');
 
+    // 多少年差一天：办法一按每年差的月数，办法二按整个周期的天数（单位都是百万分之一天）
+    const yearsPerDay = (m: number, n: number): number => {
+      const byRate = 1 / (Math.abs(m / n - (365.24219 / 29.530589 - 12)) * 29.530589);
+      const cycle = n * 365242190 - (12 * n + m) * 29530589;
+      const byCycle = (n * 1e6) / Math.abs(cycle);
+      if (Math.abs(byRate - byCycle) > 1e-3) throw new Error('p4：两种办法算的年数不一致');
+      return Math.round(byCycle);
+    };
+
     return {
       p1: { type: 'tuple', value: found.map(Number) },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'tuple', value: [seYu, next] },
-      p4: { type: 'tuple', value: [Number(bestN), Number(bestM)] },
+      p4: { type: 'tuple', value: [yearsPerDay(7, 19), yearsPerDay(144, 391), Number(bestN), Number(bestM)] },
     };
   },
 };
