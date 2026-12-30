@@ -208,7 +208,7 @@ $T^{ij}$为什么又叫应力？在静止的物质里取垂直于$x^j$轴的一�
 ### 理想流体
 
 ::anchor{id="def-perfect-fluid"}
-如果一团连续介质（continuous medium）在每一点的局部静止系（local rest frame，那一点动量密度为零的:term[惯性系]{id="physics.special-relativity.inertial-frame"}）里，:term[能量-动量张量]{id="physics.special-relativity.stress-energy-tensor"}都是$\mathrm{diag}(\varepsilon,p,p,p)$，就叫作:term[理想流体]{id="physics.special-relativity.perfect-fluid"}（perfect fluid）。$\varepsilon$是局部静止系里的能量密度，包括粒子静止时的能量$mc^2$，$p$是压强。
+如果一团:term[连续介质]{id="physics.continuum-mechanics.continuum"}（continuum）在每一点的局部静止系（local rest frame，那一点动量密度为零的:term[惯性系]{id="physics.special-relativity.inertial-frame"}）里，:term[能量-动量张量]{id="physics.special-relativity.stress-energy-tensor"}都是$\mathrm{diag}(\varepsilon,p,p,p)$，就叫作:term[理想流体]{id="physics.special-relativity.perfect-fluid"}（perfect fluid）。$\varepsilon$是局部静止系里的能量密度，包括粒子静止时的能量$mc^2$，$p$是压强。
 
 读法：跟着流体走，只看得到两个数。一个是每立方米有多少能量，一个是朝各个方向一样大的压强。
 

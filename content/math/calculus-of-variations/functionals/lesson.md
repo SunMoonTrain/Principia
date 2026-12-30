@@ -58,7 +58,7 @@ $$
 A[y]=2\pi\int_{-a}^{a}y\sqrt{1+y'^2}\,\dd x ,\qquad y(\pm a)=R .
 $$
 
-表面张力（surface tension）让肥皂膜收缩。不计重力，它会停在面积比附近的形状都小的形状上。
+:term[表面张力]{id="physics.continuum-mechanics.surface-tension"}（surface tension）让肥皂膜收缩。不计重力，它会停在面积比附近的形状都小的形状上。
 
 ### 泛函
 

@@ -140,7 +140,7 @@ $$
 
 读法：边框不动，把曲面稍微推一推，面积在一阶上不变。
 
-为什么这样定义：它是面积的:term[第一变分]{id="math.calculus-of-variations.first-variation"}（first variation）为零的条件。铁丝框上的肥皂膜在表面张力（surface tension）作用下，就停在这样的曲面上。
+为什么这样定义：它是面积的:term[第一变分]{id="math.calculus-of-variations.first-variation"}（first variation）为零的条件。铁丝框上的肥皂膜在:term[表面张力]{id="physics.continuum-mechanics.surface-tension"}（surface tension）作用下，就停在这样的曲面上。
 
 边界情况：平面${u=ax+by+c}$的二阶导数全为零，是极小曲面。坡度很小时${W\approx1}$，方程近似为:term[拉普拉斯方程]{id="math.pde.laplace-equation"}，绷得很平的肥皂膜和薄膜满足同一个方程。
 

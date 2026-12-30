@@ -438,7 +438,7 @@ $$
 
 玻璃管里封着二氧化碳，下面是液，上面是气，平均密度正好是临界密度。慢慢加热到$31\,^\circ\mathrm C$，液面没有升到顶，也没有降到底，它就在原处变淡，不见了。
 
-把密度减去临界点的密度当作:term[序参量]{id="physics.condensed-matter.order-parameter"}$m$，照${f=f_0-\frac a2\delta m^2+\frac c4m^4}$加上:term[梯度项]{id="physics.condensed-matter.gradient-term"}来算，${\delta=T_{\mathrm c}-T}$。液面有多厚？表面张力（surface tension）怎样随$\delta$变？由低$10\,\mathrm K$加热到只低$0.1\,\mathrm K$，张力降到几分之一？
+把密度减去临界点的密度当作:term[序参量]{id="physics.condensed-matter.order-parameter"}$m$，照${f=f_0-\frac a2\delta m^2+\frac c4m^4}$加上:term[梯度项]{id="physics.condensed-matter.gradient-term"}来算，${\delta=T_{\mathrm c}-T}$。液面有多厚？:term[表面张力]{id="physics.continuum-mechanics.surface-tension"}（surface tension）怎样随$\delta$变？由低$10\,\mathrm K$加热到只低$0.1\,\mathrm K$，张力降到几分之一？
 
 **为什么想到这么做**：液体里${m=m_0}$，气体里${m=-m_0}$，${m_0=\sqrt{\frac{a\delta}c}}$，两边一样低。当中总得有一层从$-m_0$变到$m_0$。
 
