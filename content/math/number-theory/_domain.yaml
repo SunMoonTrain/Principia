@@ -343,6 +343,6 @@ glossary:
     en: |
       Hensel's lemma
     brief: |
-      $f$是整系数多项式，$p$是素数。$f(a)$是$p$的倍数、$f'(a)$不是时，对每个正整数$k$，$f(x)\equiv0\pmod{p^k}$恰有一个满足$x\equiv a\pmod p$的解。
+      $f$是整系数多项式，$p$是素数。$f(a)$是$p$的倍数、$f'(a)$不是时，对每个正整数$k$，$f(x)\equiv0\pmod{p^k}$恰有一个满足$x\equiv a\pmod p$的解（模$p^k$同余算同一个）。
     definedIn: math.number-theory.polynomial-congruences
     anchor: thm-hensel-simple
