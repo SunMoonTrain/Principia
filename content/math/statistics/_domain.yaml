@@ -206,3 +206,39 @@ glossary:
       两种说法都写死时，把另一种说法对原假设的似然比够大的数据划进拒绝的一边。冤枉不比它多的规矩里，它放过的概率最小。
     definedIn: math.statistics.hypothesis-tests
     anchor: thm-neyman-pearson
+  - id: math.statistics.simpsons-paradox
+    zh: |
+      辛普森悖论
+    en: |
+      Simpson's paradox
+    brief: |
+      分组以后，每一组里都是同一群高；合在一起，却变成另一群高，或者看不出差别。毛病出在两群人在各组里占的比例不同。
+    definedIn: math.statistics.confounding
+    anchor: def-simpsons-paradox
+  - id: math.statistics.confounding
+    zh: |
+      混杂
+    en: |
+      confounding
+    brief: |
+      真受到某种对待的人和全体本来就不一样，就算人人都受它，平均的结果也不同。多半因为两边有共同的原因。
+    definedIn: math.statistics.confounding
+    anchor: def-confounding
+  - id: math.statistics.collider
+    zh: |
+      对撞变量
+    en: |
+      collider
+    brief: |
+      两个量共同的结果，两支箭头都指向它。照它分组，或者只看其中一组，一般会在两个原因之间造出本来没有的关系。
+    definedIn: math.statistics.confounding
+    anchor: def-collider
+  - id: math.statistics.cornfields-inequality
+    zh: |
+      康菲尔德不等式
+    en: |
+      Cornfield's inequality
+    brief: |
+      出事的机会若只看一个有或没有的藏着的因素，要冒充$r$倍的风险（${r>1}$），它在两群人里的比例之比也至少是$r$。
+    definedIn: math.statistics.confounding
+    anchor: thm-cornfield
