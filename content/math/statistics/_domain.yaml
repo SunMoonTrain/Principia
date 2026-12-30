@@ -206,3 +206,39 @@ glossary:
       两种说法都写死时，把另一种说法对原假设的似然比够大的数据划进拒绝的一边。冤枉不比它多的规矩里，它放过的概率最小。
     definedIn: math.statistics.hypothesis-tests
     anchor: thm-neyman-pearson
+  - id: math.statistics.confidence-interval
+    zh: |
+      置信区间
+    en: |
+      confidence interval
+    brief: |
+      由数据算出的区间：不论参数是哪个允许的值，套住它的概率都不低于说好的数，如 95%。随机的是区间，不是参数。
+    definedIn: math.statistics.confidence-intervals
+    anchor: def-confidence-interval
+  - id: math.statistics.coverage-probability
+    zh: |
+      覆盖率
+    en: |
+      coverage probability
+    brief: |
+      参数取某个值时，由数据算出的区间套住它的概率。参数换一个值，它可能不同，也不一定等于招牌上写的 95%。
+    definedIn: math.statistics.confidence-intervals
+    anchor: def-coverage
+  - id: math.statistics.convergence-in-distribution
+    zh: |
+      依分布收敛
+    en: |
+      convergence in distribution
+    brief: |
+      对每个实数$x$，$P(Z_n\le x)$都趋于$F(x)$，就说$Z_n$依分布收敛到分布函数是$F$的分布。这里只讲$F$处处连续的情形。
+    definedIn: math.statistics.confidence-intervals
+    anchor: def-convergence-in-distribution
+  - id: math.statistics.slutsky-theorem
+    zh: |
+      斯卢茨基引理
+    en: |
+      Slutsky's theorem
+    brief: |
+      $Z_n$依分布收敛到分布函数连续的某个分布，$A_n$依概率收敛到 1，则$A_nZ_n$依分布收敛到同一个分布。
+    definedIn: math.statistics.confidence-intervals
+    anchor: thm-slutsky
