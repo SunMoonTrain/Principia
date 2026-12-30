@@ -19,4 +19,40 @@ macros:
     \nabla^2
   \kB: |
     k_{\mathrm{B}}
-glossary: []
+glossary:
+  - id: physics.astrophysics.lagrange-point
+    zh: |
+      拉格朗日点
+    en: |
+      Lagrange point
+    brief: |
+      跟着圆轨道上的双星一起转的参考系里，引力和离心力正好抵消的点，一共五个：三个在两星的连线上，两个和两星排成等边三角形。
+    definedIn: physics.astrophysics.roche-lobes
+    anchor: def-lagrange-point
+  - id: physics.astrophysics.roche-lobe
+    zh: |
+      洛希瓣
+    en: |
+      Roche lobe
+    brief: |
+      圆轨道的双星里，过两星之间那个拉格朗日点的等势面在一颗星周围围出的区域；跟着一起转的气体漫出这里，就流向另一颗星。
+    definedIn: physics.astrophysics.roche-lobes
+    anchor: def-roche-lobe
+  - id: physics.astrophysics.tidal-locking
+    zh: |
+      潮汐锁定
+    en: |
+      tidal locking
+    brief: |
+      潮汐把一个天体的自转磨到和公转一样快，它总拿同一面对着伙伴。月亮对着地球就是这样。
+    definedIn: physics.astrophysics.roche-lobes
+    anchor: def-tidal-locking
+  - id: physics.astrophysics.roche-limit
+    zh: |
+      洛希极限
+    en: |
+      Roche limit
+    brief: |
+      只靠自身引力聚拢的天体，离伙伴近到这个距离以内就被潮汐扯散；系数随它是松石堆还是液体、自转不自转而不同。
+    definedIn: physics.astrophysics.roche-lobes
+    anchor: def-roche-limit

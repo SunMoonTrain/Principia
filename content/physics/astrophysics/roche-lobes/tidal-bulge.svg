@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" width="640" height="280" font-size="14" fill="currentColor">
+  <!-- 左：潮汐加速度。右：鼓包被自转带到月亮前面。大小、角度都夸大了。 -->
+  <circle cx="135" cy="140" r="52" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <circle cx="135" cy="140" r="3"/>
+  <path d="M 187.0 140.0 L 228.0 140.0" stroke="var(--accent, #2563eb)" stroke-width="2" fill="none"/>
+  <path d="M 235.0 140.0 L 228.0 143.6 L 228.0 136.4 Z" fill="var(--accent, #2563eb)"/>
+  <path d="M 171.8 103.2 L 199.4 117.1" stroke="var(--accent, #2563eb)" stroke-width="2" fill="none"/>
+  <path d="M 205.7 120.2 L 197.8 120.3 L 201.1 113.9 Z" fill="var(--accent, #2563eb)"/>
+  <path d="M 135.0 88.0 L 135.0 105.0" stroke="var(--accent, #2563eb)" stroke-width="2" fill="none"/>
+  <path d="M 135.0 112.0 L 131.4 105.0 L 138.6 105.0 Z" fill="var(--accent, #2563eb)"/>
+  <path d="M 98.2 103.2 L 70.6 117.1" stroke="var(--accent, #2563eb)" stroke-width="2" fill="none"/>
+  <path d="M 64.3 120.2 L 68.9 113.9 L 72.2 120.3 Z" fill="var(--accent, #2563eb)"/>
+  <path d="M 83.0 140.0 L 42.0 140.0" stroke="var(--accent, #2563eb)" stroke-width="2" fill="none"/>
+  <path d="M 35.0 140.0 L 42.0 136.4 L 42.0 143.6 Z" fill="var(--accent, #2563eb)"/>
+  <path d="M 98.2 176.8 L 70.6 162.9" stroke="var(--accent, #2563eb)" stroke-width="2" fill="none"/>
+  <path d="M 64.3 159.8 L 72.2 159.7 L 68.9 166.1 Z" fill="var(--accent, #2563eb)"/>
+  <path d="M 135.0 192.0 L 135.0 175.0" stroke="var(--accent, #2563eb)" stroke-width="2" fill="none"/>
+  <path d="M 135.0 168.0 L 138.6 175.0 L 131.4 175.0 Z" fill="var(--accent, #2563eb)"/>
+  <path d="M 171.8 176.8 L 199.4 162.9" stroke="var(--accent, #2563eb)" stroke-width="2" fill="none"/>
+  <path d="M 205.7 159.8 L 201.1 166.1 L 197.8 159.7 Z" fill="var(--accent, #2563eb)"/>
+  <text x="135" y="24" text-anchor="middle" >减去地心的那一份以后</text>
+  <text x="135" y="262" text-anchor="middle" >月亮在右边，很远</text>
+  <ellipse cx="375" cy="140" rx="62" ry="46" transform="rotate(-25 375 140)" fill="var(--accent, #2563eb)" fill-opacity="0.15" stroke="currentColor" stroke-width="1.6"/>
+  <circle cx="375" cy="140" r="3"/>
+  <circle cx="590" cy="140" r="9" fill="var(--muted, #6b7280)" stroke="currentColor"/>
+  <path d="M 381 140 H 578" stroke="var(--muted, #6b7280)" stroke-width="1" stroke-dasharray="4 4" fill="none"/>
+  <path d="M 431.2 113.8 L 483.5 122.4" stroke="var(--good, #059669)" stroke-width="2.4" fill="none"/>
+  <path d="M 490.4 123.6 L 482.9 126.0 L 484.1 118.9 Z" fill="var(--good, #059669)"/>
+  <path d="M 318.8 166.2 L 345.7 163.6" stroke="var(--good, #059669)" stroke-width="2.4" fill="none"/>
+  <path d="M 352.7 162.9 L 346.0 167.2 L 345.3 160.0 Z" fill="var(--good, #059669)"/>
+  <path d="M 590.0 128.0 L 590.0 85.0" stroke="var(--warn, #a8661a)" stroke-width="2.4" fill="none"/>
+  <path d="M 590.0 78.0 L 593.6 85.0 L 586.4 85.0 Z" fill="var(--warn, #a8661a)"/>
+  <path d="M 396.2 60.8 A 82 82 0 0 0 328.0 72.8" fill="none" stroke="currentColor" stroke-width="2"/>
+  <path d="M 328.0 72.8 L 326.3 74.0" stroke="currentColor" stroke-width="2" fill="none"/>
+  <path d="M 320.6 78.0 L 324.3 71.0 L 328.4 76.9 Z" fill="currentColor"/>
+  <text x="375" y="40" text-anchor="middle" >自转快</text>
+  <text x="451.1910827962723" y="99.79766777207664" text-anchor="start" >近的一头</text>
+  <text x="310.8089172037277" y="204.20233222792336" text-anchor="middle" >远的一头</text>
+  <text x="590" y="170" text-anchor="middle" >月亮</text>
+  <text x="582" y="92" text-anchor="end" >往前拉</text>
+  <text x="445" y="262" text-anchor="middle" >鼓起的一头被自转带到前面</text>
+</svg>
