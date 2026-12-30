@@ -82,3 +82,48 @@ glossary:
       一团总由同样那些流体组成时，$f$的总量的变化率，等于$\pdv ft$在里面的积分，加上$f\vb v$穿出边界的通量。要求$f$、$\vb v$光滑。
     definedIn: physics.continuum-mechanics.material-derivative
     anchor: thm-reynolds-transport
+  - id: physics.continuum-mechanics.traction
+    zh: |
+      应力矢量
+    en: |
+      traction
+    brief: |
+      过物体里一点取一个小切口，法向量$\vb n$指着的那一侧，对另一侧每单位面积的作用力，记作$\vb t(\vb n)$。
+    definedIn: physics.continuum-mechanics.stress-tensor
+    anchor: def-traction
+  - id: physics.continuum-mechanics.normal-stress
+    zh: |
+      正应力
+    en: |
+      normal stress
+    brief: |
+      切口上每单位面积的力，沿切口法向的分量。拉为正，压为负。
+    definedIn: physics.continuum-mechanics.stress-tensor
+    anchor: def-normal-shear
+  - id: physics.continuum-mechanics.shear-stress
+    zh: |
+      切应力
+    en: |
+      shear stress
+    brief: |
+      切口上每单位面积的力，顺着切口的那一部分，想让两边沿切口错开。静止的流体里没有它。
+    definedIn: physics.continuum-mechanics.stress-tensor
+    anchor: def-normal-shear
+  - id: physics.continuum-mechanics.stress-tensor
+    zh: |
+      应力张量
+    en: |
+      stress tensor
+    brief: |
+      一点的矩阵$\sigma$：法向量是$\vb n$的切口上，每单位面积的力是$\sigma\vb n$，拉为正。没有外来的力偶直接拧物质时，它对称。
+    definedIn: physics.continuum-mechanics.stress-tensor
+    anchor: def-stress-tensor
+  - id: physics.continuum-mechanics.principal-stress
+    zh: |
+      主应力
+    en: |
+      principal stress
+    brief: |
+      对称的应力张量的三个特征值。垂直于三个主方向的切口上只有正应力，没有切应力，正应力就是它们。
+    definedIn: physics.continuum-mechanics.stress-tensor
+    anchor: thm-principal-stress
