@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 350" width="660" height="350" font-size="14" fill="currentColor">
+  <rect x="36.8" y="40" width="215.1" height="16" rx="3" style="fill: var(--accent, #2563eb)" opacity="0.85" />
+  <text x="70.0" y="34.0" text-anchor="start" >视差</text>
+  <rect x="156.8" y="90" width="332.4" height="16" rx="3" style="fill: var(--accent, #2563eb)" opacity="0.85" />
+  <text x="156.8" y="84.0" text-anchor="start" >造父变星</text>
+  <rect x="251.9" y="140" width="228.4" height="16" rx="3" style="fill: var(--accent, #2563eb)" opacity="0.55" />
+  <text x="271.0" y="134.0" text-anchor="start" >红巨星</text>
+  <rect x="438.8" y="190" width="159.9" height="16" rx="3" style="fill: var(--accent, #2563eb)" opacity="0.85" />
+  <text x="470.0" y="184.0" text-anchor="start" >Ia 型超新星</text>
+  <line x1="30.0" y1="240.0" x2="630.0" y2="240.0" style="stroke: currentColor" stroke-width="1.2" />
+  <line x1="30.0" y1="240.0" x2="30.0" y2="245.0" style="stroke: currentColor" stroke-width="1.2" />
+  <text x="30.0" y="262.0" text-anchor="middle" font-size="13">1</text>
+  <line x1="90.0" y1="240.0" x2="90.0" y2="245.0" style="stroke: currentColor" stroke-width="1.2" />
+  <text x="90.0" y="262.0" text-anchor="middle" font-size="13">10</text>
+  <line x1="150.0" y1="240.0" x2="150.0" y2="245.0" style="stroke: currentColor" stroke-width="1.2" />
+  <text x="150.0" y="262.0" text-anchor="middle" font-size="13">100</text>
+  <line x1="210.0" y1="240.0" x2="210.0" y2="245.0" style="stroke: currentColor" stroke-width="1.2" />
+  <text x="210.0" y="262.0" text-anchor="middle" font-size="13">1千</text>
+  <line x1="270.0" y1="240.0" x2="270.0" y2="245.0" style="stroke: currentColor" stroke-width="1.2" />
+  <text x="270.0" y="262.0" text-anchor="middle" font-size="13">1万</text>
+  <line x1="330.0" y1="240.0" x2="330.0" y2="245.0" style="stroke: currentColor" stroke-width="1.2" />
+  <text x="330.0" y="262.0" text-anchor="middle" font-size="13">10万</text>
+  <line x1="390.0" y1="240.0" x2="390.0" y2="245.0" style="stroke: currentColor" stroke-width="1.2" />
+  <text x="390.0" y="262.0" text-anchor="middle" font-size="13">100万</text>
+  <line x1="450.0" y1="240.0" x2="450.0" y2="245.0" style="stroke: currentColor" stroke-width="1.2" />
+  <text x="450.0" y="262.0" text-anchor="middle" font-size="13">1千万</text>
+  <line x1="510.0" y1="240.0" x2="510.0" y2="245.0" style="stroke: currentColor" stroke-width="1.2" />
+  <text x="510.0" y="262.0" text-anchor="middle" font-size="13">1亿</text>
+  <line x1="570.0" y1="240.0" x2="570.0" y2="245.0" style="stroke: currentColor" stroke-width="1.2" />
+  <text x="570.0" y="262.0" text-anchor="middle" font-size="13">10亿</text>
+  <line x1="630.0" y1="240.0" x2="630.0" y2="245.0" style="stroke: currentColor" stroke-width="1.2" />
+  <text x="630.0" y="262.0" text-anchor="middle" font-size="13">100亿</text>
+  <line x1="62.6" y1="30.0" x2="62.6" y2="240.0" style="stroke: var(--muted, #6b7280)" stroke-width="1" stroke-dasharray="3 4" />
+  <line x1="62.6" y1="268.0" x2="62.6" y2="279.0" style="stroke: var(--muted, #6b7280)" stroke-width="1" />
+  <text x="62.6" y="292.0" text-anchor="middle" font-size="13">天鹅座 61</text>
+  <line x1="264.8" y1="30.0" x2="264.8" y2="240.0" style="stroke: var(--muted, #6b7280)" stroke-width="1" stroke-dasharray="3 4" />
+  <line x1="264.8" y1="268.0" x2="264.8" y2="279.0" style="stroke: var(--muted, #6b7280)" stroke-width="1" />
+  <text x="264.8" y="292.0" text-anchor="middle" font-size="13">银河系中心</text>
+  <line x1="317.7" y1="30.0" x2="317.7" y2="240.0" style="stroke: var(--muted, #6b7280)" stroke-width="1" stroke-dasharray="3 4" />
+  <line x1="317.7" y1="268.0" x2="317.7" y2="303.0" style="stroke: var(--muted, #6b7280)" stroke-width="1" />
+  <text x="317.7" y="316.0" text-anchor="middle" font-size="13">小麦云</text>
+  <line x1="382.9" y1="30.0" x2="382.9" y2="240.0" style="stroke: var(--muted, #6b7280)" stroke-width="1" stroke-dasharray="3 4" />
+  <line x1="382.9" y1="268.0" x2="382.9" y2="279.0" style="stroke: var(--muted, #6b7280)" stroke-width="1" />
+  <text x="382.9" y="292.0" text-anchor="middle" font-size="13">仙女座</text>
+  <line x1="463.0" y1="30.0" x2="463.0" y2="240.0" style="stroke: var(--muted, #6b7280)" stroke-width="1" stroke-dasharray="3 4" />
+  <line x1="463.0" y1="268.0" x2="463.0" y2="279.0" style="stroke: var(--muted, #6b7280)" stroke-width="1" />
+  <text x="463.0" y="292.0" text-anchor="middle" font-size="13">室女座星系团</text>
+  <text x="330.0" y="340.0" text-anchor="middle" >离我们多远（秒差距），每格是十倍</text>
+</svg>
