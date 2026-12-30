@@ -148,6 +148,8 @@
 
     粒子数据组没有把 CDF 算进平均。他们算过，全放在一起，合得拢的机会只有$0.06\%$。去掉它，是$96.9\%$。这不等于说 CDF 错了，到 2026 年底还没有人指出它错在哪一步。
 
+    放大误差的老规矩凭什么，见[误差怎样传、怎样合](lesson:math.statistics.measurement-errors#def-scale-factor)。
+
 - id: p4
   tier: medium
   statement: |

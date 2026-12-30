@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 370" width="620" height="370" font-size="14" fill="currentColor">
+  <g style="stroke: var(--muted, #6b7280)" stroke-width="0.8" opacity="0.5">
+    <line x1="70" y1="218" x2="580" y2="218" />
+    <line x1="70" y1="126" x2="580" y2="126" />
+  </g>
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <line x1="70" y1="40" x2="70" y2="310" />
+    <line x1="70" y1="310" x2="580" y2="310" />
+    <line x1="220" y1="310" x2="220" y2="316" />
+    <line x1="370" y1="310" x2="370" y2="316" />
+    <line x1="520" y1="310" x2="520" y2="316" />
+  </g>
+  <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4" d="M 70.0 285.0 L 130.0 283.6 L 190.0 281.8 L 250.0 279.6 L 310.0 276.6 L 370.0 272.1 L 400.0 268.9 L 430.0 264.5 L 460.0 258.0 L 475.0 253.2 L 490.0 246.6 L 502.0 239.0 L 511.0 230.7 L 520.0 218.2 L 526.0 204.9 L 530.5 189.4 L 535.0 162.7 L 538.0 128.5 L 540.1 79.3" />
+  <path fill="none" style="stroke: var(--accent, #2563eb)" stroke-width="2.4" d="M 70.0 285.0 L 100.0 284.3 L 130.0 283.6 L 160.0 282.7 L 190.0 281.8 L 220.0 280.8 L 250.0 279.6 L 280.0 278.2 L 310.0 276.6 L 340.0 274.6 L 370.0 272.1 L 400.0 268.9 L 430.0 264.5 L 460.0 257.9 L 467.5 255.7 L 475.0 253.1 L 482.5 250.1 L 490.0 246.5 L 497.5 241.9 L 505.0 236.1 L 512.5 228.2 L 520.0 216.5 L 521.5 213.3 L 523.0 209.8 L 524.5 205.6 L 526.0 200.8 L 527.5 195.1 L 529.0 188.2 L 530.5 180.1 L 532.0 170.6 L 533.5 160.1 L 535.0 149.4 L 536.5 140.4 L 538.0 135.3 L 539.5 136.1 L 541.0 143.9 L 542.5 159.4 L 544.0 181.9 L 545.5 207.8 L 547.0 233.5 L 548.5 256.7 L 550.0 275.8 L 551.5 289.6 L 553.0 298.7 L 554.5 304.2 L 556.0 307.3 L 557.5 308.8 L 560.5 309.8 L 580 310" />
+  <text x="526" y="66" text-anchor="end">单独一个质子（虚线）：还往上去</text>
+  <text x="522" y="150" text-anchor="end" style="fill: var(--accent, #2563eb)">一整束的平均（实线）</text>
+  <text x="62" y="315" text-anchor="end">0</text>
+  <text x="62" y="223" text-anchor="end">20</text>
+  <text x="62" y="131" text-anchor="end">40</text>
+  <text x="70" y="334" text-anchor="middle">0</text>
+  <text x="220" y="334" text-anchor="middle">5</text>
+  <text x="370" y="334" text-anchor="middle">10</text>
+  <text x="520" y="334" text-anchor="middle">15</text>
+  <text x="580" y="358" text-anchor="end">水里走的深度（厘米）</text>
+  <text x="40" y="24">每厘米丢的兆电子伏</text>
+</svg>

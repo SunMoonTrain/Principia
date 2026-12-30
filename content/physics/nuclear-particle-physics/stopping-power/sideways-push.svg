@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" width="640" height="330" font-size="14" fill="currentColor">
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <line x1="40" y1="138" x2="600" y2="138" stroke-dasharray="6 5" />
+  </g>
+  <g style="stroke: var(--muted, #6b7280)" stroke-width="1.4" fill="none">
+    <line x1="80" y1="58" x2="560" y2="58" />
+    <line x1="80" y1="218" x2="560" y2="218" />
+    <ellipse cx="80" cy="138" rx="16" ry="80" />
+    <ellipse cx="560" cy="138" rx="16" ry="80" />
+  </g>
+  <g style="stroke: var(--accent, #2563eb)" stroke-width="1.6">
+    <line x1="300" y1="150" x2="300" y2="230" />
+    <line x1="300" y1="126" x2="300" y2="46" />
+    <line x1="307.7" y1="147.2" x2="376" y2="229.2" />
+    <line x1="292.3" y1="147.2" x2="224" y2="229.2" />
+    <line x1="307.7" y1="128.8" x2="376" y2="46.8" />
+    <line x1="292.3" y1="128.8" x2="224" y2="46.8" />
+  </g>
+  <g style="fill: var(--accent, #2563eb)">
+    <path d="M 300 238 l -4 -9 l 8 0 z M 300 38 l -4 9 l 8 0 z" />
+    <path d="M 381.1 235.4 l -8.8 -4.4 l 6.2 -5.1 z M 218.9 235.4 l 8.8 -4.4 l -6.2 -5.1 z" />
+    <path d="M 381.1 40.6 l -8.8 4.4 l 6.2 5.1 z M 218.9 40.6 l 8.8 4.4 l -6.2 5.1 z" />
+  </g>
+  <circle cx="300" cy="138" r="10" />
+  <line x1="420" y1="138" x2="488" y2="138" stroke="currentColor" stroke-width="2.2" />
+  <path d="M 498 138 l -11 -5 l 0 10 z" />
+  <text x="452" y="128">速度 v</text>
+  <text x="132" y="128">电荷 ze</text>
+  <circle cx="420" cy="218" r="5" style="fill: var(--bg, #ffffff)" stroke="currentColor" stroke-width="1.6" />
+  <line x1="420" y1="211" x2="420" y2="180" stroke="currentColor" stroke-width="2.2" />
+  <path d="M 420 170 l -5 11 l 10 0 z" />
+  <text x="431" y="186">一推</text>
+  <text x="408" y="244">不动的电子</text>
+  <line x1="180" y1="141" x2="180" y2="215" stroke="currentColor" stroke-width="1.2" />
+  <text x="188" y="184">b</text>
+  <text x="56" y="28">想出来的圆筒，半径 b</text>
+  <text x="80" y="278">穿出圆筒侧面的电场，一共只看里面有多少电荷。</text>
+  <text x="80" y="304">粒子飞过去，电子等于把侧面从头到尾量了一遍。</text>
+</svg>
