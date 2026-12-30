@@ -38,18 +38,37 @@ function p1(): Computed {
   check(size(second) < 40 * 40, 'p1：找的范围不够大');
   // 这两个短向量织得出原来的网：面积相同
   check(Math.abs(first[0] * second[1] - first[1] * second[0]) === Math.abs(det), 'p1：短的两个织不出同一张网');
-  return { type: 'tuple', value: [size(first), size(second)] };
+  // 第二条在第一条的逆时针一侧时（公开的两条也是），型是 (10,2,17)，不是它的镜像
+  const side = Math.sign(first[0] * second[1] - first[1] * second[0]);
+  const middle = 2 * side * (first[0] * second[0] + first[1] * second[1]);
+  check(det > 0 && [size(first), middle, size(second)].join() === '10,2,17', 'p1：简化型');
+  // 暗号：网上的点逐个量到 (30,39) 的距离；再照短边取整，两种办法要一致，照公开的长边取整要错
+  const gap = ([s, t]: [number, number]): number => (s - 30) ** 2 + (t - 39) ** 2;
+  const near = [...net].sort((p, q) => gap(p) - gap(q));
+  check(gap(near[0]!) === 2 && gap(near[1]!) > 2, 'p1：最近的点不唯一');
+  const rounded = (g: readonly [number, number], h: readonly [number, number]): string => {
+    const d = g[0] * h[1] - g[1] * h[0];
+    const [i, j] = [Math.round((30 * h[1] - 39 * h[0]) / d), Math.round((g[0] * 39 - g[1] * 30) / d)];
+    return [i * g[0] + j * h[0], i * g[1] + j * h[1]].join();
+  };
+  check(rounded(first, second) === near[0]!.join() && rounded(u, v) === '27,35', 'p1：取整');
+  return { type: 'tuple', value: [size(first), size(second), ...near[0]!] };
 }
 
 function p2(): Computed {
-  const written = (p: number): number => [1, 2, 3].filter((n) => isSquarePlus(p, n)).length;
-  const primes = Array.from({ length: 1000 }, (_, n) => n).filter(isPrime);
-  return { type: 'tuple', value: [primes.find((p) => written(p) === 3)!, primes.find((p) => written(p) === 0)!] };
+  const written = (p: number): string => [1, 3, 2].map((n) => (isSquarePlus(p, n) ? '有' : '无')).join('');
+  const primes = Array.from({ length: 1000 }, (_, n) => n).filter((n) => n > 3 && isPrime(n));
+  check(new Set(primes.slice(0, 7).map(written)).size === 7 && primes[6] === 23, 'p2：前七个素数有重样');
+  const eighth = primes.find((p) => written(p) === '有有有')!;
+  // 另一种办法：除以 24 余 1 的第一个素数
+  check(eighth === primes.find((p) => p % 24 === 1), 'p2：和余数的办法不一致');
+  check(new Set(primes.map((p) => `${p % 24}${written(p)}`)).size === 8, 'p2：余数和情形不是一一对应');
+  return { type: 'number', value: eighth };
 }
 
 function p3(): Computed {
   // 十万以内的素数逐个试写；同一个余数里既有写得成的、又有写不成的，这个 n 就不行
-  const good = [11, 14, 17, 20, 37].map((n) => {
+  const good = [17, 11, 20, 14, 37].map((n) => {
     const seen = new Map<number, boolean>();
     for (let p = 3; p < 100000; p += 2) {
       if (n % p === 0 || !isPrime(p)) continue;
@@ -72,7 +91,9 @@ function p4(): Computed {
   while (3 * (a + 1) ** 2 <= size) a++;
   let k = 0;
   while (2 * k + 1 <= a) k++;
-  return { type: 'number', value: k };
+  let q = 2;
+  while ((110 + A) % q !== 0) q++;
+  return { type: 'tuple', value: [k, q] };
 }
 
 // ---------------------------------------------------------------------------
@@ -125,6 +146,8 @@ function checkLesson(): void {
       }
   check([-12, -20, -23, -27, -47, -163].map(classNumber).join() === '1,2,3,1,5,1', '讲解、例题里的类数不对');
   check(reducedForms(-12).length === 2 && reducedForms(-27).length === 2, '-12、-27 的简化型不对');
+  // 3、5、7 没有判别式 -163 的型取得到
+  check([3, 5, 7].every((p) => reducedForms(-163).every((f) => pairs(f, p) === 0)), '-163 取到了 3、5、7');
   // 四条规律，和 x²+5y²、2x²+2xy+3y²
   for (const p of smallPrimes) {
     check(pairs([1, 0, 1], p) > 0 === (p === 2 || p % 4 === 1), `x²+y²：${p}`);
@@ -153,6 +176,15 @@ function checkLesson(): void {
 
 function checkHarderProblems(): void {
   check(844537 === 23 * 36719, 'p4：n=10 的分解不对');
+  const lucky: number[] = [];
+  for (let A = 43; A <= 3e6; A += 2) {
+    let n = 0;
+    while (n < 10 && isPrime(n * n + n + A)) n++;
+    if (n === 10) lucky.push(A);
+  }
+  check(lucky.join() === '844427', 'p4：连着十个素数的 A 不对');
+  check(!isSquarePlus(89, 11) && 89 % 44 === 1, 'p3：89');
+  check(11 % 5 === 41 % 5 && isSquarePlus(41, 5) && !isSquarePlus(11, 5), 'p3：题干的 11 和 41');
   // p5：k 个除以 20 余 3、7 的素数相乘
   const odd = smallPrimes.filter((p) => p < 110 && [3, 7].includes(p % 20));
   for (const p of odd)
@@ -162,10 +194,17 @@ function checkHarderProblems(): void {
     }
   check(!isSquarePlus(221, 5), 'p5：221');
   // p6：2n²+A 在 n 从 0 到 A-1 全是素数，恰好是简化型只有两个的时候
-  for (const A of [3, 5, 7, 11, 13, 29]) {
-    const all = Array.from({ length: A }, (_, n) => 2 * n * n + A).every(isPrime);
-    check(all === ![7, 13].includes(A) && all === (reducedForms(-8 * A).length === 2), `p6：A=${A}`);
+  const fine: number[] = [];
+  for (let A = 3; A < 3000; A += 2) {
+    if (!isPrime(A)) continue;
+    let all = true;
+    for (let n = 0; all && n < A; n++) all = isPrime(2 * n * n + A);
+    check(all === (reducedForms(-8 * A).length === 2), `p6：A=${A}`);
+    if (all) fine.push(A);
   }
+  check(fine.join() === '3,5,11,29', 'p6：行的 A 不对');
+  const has = (D: number, f: Form): boolean => reducedForms(D).some((g) => g.join() === f.join());
+  check(has(-56, [3, -2, 5]) && has(-104, [3, -2, 9]) && has(-104, [5, 4, 6]), 'p6：7、13 多出来的型');
   check(smallPrimes.filter((p) => p > 2 && p < 41 && reducedForms(-232).some((f) => pairs(f, p) > 0)).join() === '29,31,37', 'p6：（1）');
   // p7：写法只有一种，要除 590 个素数，余数筛完剩 10 个
   const N = 18518809;
@@ -174,7 +213,7 @@ function checkHarderProblems(): void {
   check(isPrime(N) && Array.from({ length: 4304 }, (_, n) => n).filter(isPrime).length === 590, 'p7：590');
   const survives = (y: number): boolean =>
     [5, 9, 13, 16, 17, 19].every((m) => Array.from({ length: m }, (_, x) => (x * x) % m).includes((N - 1848 * y * y) % m));
-  check(ys.filter(survives).length === 10, 'p7：余数筛');
+  check(ys.filter(survives).join() === '5,9,26,39,46,56,69,84,86,100', 'p7：余数筛');
   // p8：表里三行，和 2Σχ(d)
   const chi = (d: number): number => {
     let value = 1;
@@ -194,10 +233,10 @@ function checkHarderProblems(): void {
 export const verification: Verification = {
   lesson: 'math.number-theory.binary-quadratic-forms',
   notes: {
-    p1: '平面上的整点逐个解系数，留下网上的点，照长度排，直接挑出最短的和不平行的里最短的。',
-    p2: '1000 以内的素数逐个试三种写法。',
+    p1: '平面上的整点逐个解系数，留下网上的点，照长度排，直接挑出最短的和不平行的里最短的。原来的点逐个量距离，再照短边取整对一遍。',
+    p2: '1000 以内的素数逐个试三种写法，再和除以 24 余 1 的第一个素数对。',
     p3: '十万以内的素数逐个试写不写得成，看同一个余数里有没有两种结果。',
-    p4: '照定义逐个加大 a，看 3a² 不超过 4A-1 最大到几，再数不超过它的正奇数。',
+    p4: '照定义逐个加大 a，看 3a² 不超过 4A-1 最大到几，再数不超过它的正奇数。最小素因数从 2 起逐个除。',
   },
   compute() {
     checkLesson();
