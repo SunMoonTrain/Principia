@@ -209,7 +209,7 @@ $z$很小时，三个数都约是$\frac{cz}{H_0}$，不必分。
 一盏灯每秒发出的能量是知道的，看上去越暗，就离得越远。平直、不变的空间里，距离$D$处的球面有$4\pi D^2$大，光平摊在上面。把这条关系倒过来，就可以当距离的定义。
 
 ::anchor{id="def-luminosity-distance"}
-设光源朝各个方向发光一样强，光在路上不被吸收、不被散射。跟着光源的人量到，它每单位时间发出的能量是$L$，叫作光度（luminosity）。我们收到的:term[能流]{id="physics.oscillations-waves.energy-flux"}（energy flux）是$F$，也就是每单位时间、每单位正对着光的面积收到的能量，两者都把各种波长全算上。则${D_L=\sqrt{\frac L{4\pi F}}}$叫作它的:term[光度距离]{id="physics.general-relativity.luminosity-distance"}（luminosity distance）。
+设光源朝各个方向发光一样强，光在路上不被吸收、不被散射。跟着光源的人量到，它每单位时间发出的能量是$L$，叫作:term[光度]{id="physics.astrophysics.luminosity"}（luminosity）。我们收到的:term[能流]{id="physics.oscillations-waves.energy-flux"}（energy flux）是$F$，也就是每单位时间、每单位正对着光的面积收到的能量，两者都把各种波长全算上。则${D_L=\sqrt{\frac L{4\pi F}}}$叫作它的:term[光度距离]{id="physics.general-relativity.luminosity-distance"}（luminosity distance）。
 
 读法：它有多暗，就像放在平直、不变的空间里$D_L$那么远处一样暗。
 
@@ -275,7 +275,7 @@ $z$变大时，$r$越来越大，除数${1+z}$也越来越大。谁长得快，�
 | 今天的固有距离 | 沿途共动的人同时接力 | 今天 | $\chi$ |
 | 发光时的固有距离 | 沿途共动的人同时接力 | 发光时 | $\frac\chi{1+z}$ |
 | 光走的时间乘$c$ | 两头各看一次:term[宇宙时]{id="physics.general-relativity.cosmic-time"} | 从发光到今天 | 夹在上面两个之间 |
-| 光度距离 | 我们量能流，光度要另外知道 | 今天收到时 | $(1+z)\,\chi$ |
+| 光度距离 | 我们量能流，:term[光度]{id="physics.astrophysics.luminosity"}要另外知道 | 今天收到时 | $(1+z)\,\chi$ |
 | 角直径距离 | 我们量张角，大小要另外知道 | 今天收到时 | $\frac\chi{1+z}$ |
 
 前三种里，前两种谁也没法真去量，第三种要先知道$a(t)$才算得出。真能量的是后两种，再由它们反推$a(t)$。
@@ -328,7 +328,7 @@ $r$和$\chi$只差$k\chi^3$量级的一项，这里不用管。乘上${1+z}$，$
 
 例 1 的宇宙一直在减速，${q_0=\frac12}$，系数是$\frac14$。它的线照样向上弯，见几何图像第二张图里「光度距离」那一条。
 
-这就给出一个办法：找许多光度相同的灯，量它们的$z$和亮度，看线弯了多少。再和${q_0=0}$的那条比，是高还是低。用什么灯、看到了什么，见[宇宙的膨胀历史](lesson:physics.general-relativity.cosmic-expansion-history)。
+这就给出一个办法：找许多:term[光度]{id="physics.astrophysics.luminosity"}相同的灯，量它们的$z$和亮度，看线弯了多少。再和${q_0=0}$的那条比，是高还是低。用什么灯、看到了什么，见[宇宙的膨胀历史](lesson:physics.general-relativity.cosmic-expansion-history)。
 
 边界情况：$z$到了$1$，这个式子就不准了。下面例 1 的宇宙里，它在${z=0.1}$处只偏千分之一，在${z=1}$处偏了约百分之七。这时要回到积分去算。
 

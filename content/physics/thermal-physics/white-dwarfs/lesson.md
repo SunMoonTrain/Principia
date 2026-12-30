@@ -46,7 +46,7 @@ $$
 
 - 「白」不是条件。最早认出的几颗又白又热，才有了这个名字。冷得久的，颜色可以发黄、发红。
 - 木星和褐矮星（brown dwarf）里，电子的简并压也出一份力。它们不是恒星烧完以后留下的，不算白矮星。
-- 比它密得多的中子星（neutron star）也不算，那里主要不靠电子。
+- 比它密得多的:term[中子星]{id="physics.astrophysics.neutron-star"}（neutron star）也不算，那里主要不靠电子。
 
 ### 热得发白，电子却是冷的
 
@@ -270,9 +270,9 @@ $$
 
 密度再高，电子的能量够大，就会被压进原子核，和质子（proton）变成中子（neutron）。电子少了，撑的力气也少了，星塌得更快。塌到原子核挨着原子核，中子自己的:term[简并压]{id="physics.thermal-physics.degeneracy-pressure"}，再加上核力（nuclear force），可能把它挡住。
 
-这样留下的是中子星，质量和太阳差不多，半径只有十来千米。那里的引力强到牛顿的式子要改，这一节的办法只给得出量级。
+这样留下的是:term[中子星]{id="physics.astrophysics.neutron-star"}，质量和太阳差不多，半径只有十来千米。那里的引力强到牛顿的式子要改，这一节的办法只给得出量级。
 
-中子星也有质量的上限，约是太阳的两倍多一点。再重，就没有已知的东西撑得住，见[视界与黑洞](lesson:physics.general-relativity.black-holes)。
+中子星也有[质量的上限](lesson:physics.astrophysics.neutron-stars#thm-neutron-star-limit)，约是太阳的两倍多一点。再重，就没有已知的东西撑得住，见[视界与黑洞](lesson:physics.general-relativity.black-holes)。
 
 ## 几何图像
 
