@@ -346,3 +346,21 @@ glossary:
       $f$是整系数多项式，$p$是素数。$f(a)$是$p$的倍数、$f'(a)$不是时，对每个正整数$k$，$f(x)\equiv0\pmod{p^k}$恰有一个满足$x\equiv a\pmod p$的解（模$p^k$同余算同一个）。
     definedIn: math.number-theory.polynomial-congruences
     anchor: thm-hensel-simple
+  - id: math.number-theory.primitive-root
+    zh: |
+      原根
+    en: |
+      primitive root
+    brief: |
+      设整数$g$与正整数$n$互素。与$n$互素的每个整数，都和$g$的某个非负整数次幂模$n$同余，$g$就是模$n$的原根。例如 3 是模 7 的原根。
+    definedIn: math.number-theory.primitive-roots
+    anchor: def-primitive-root
+  - id: math.number-theory.discrete-logarithm
+    zh: |
+      指标
+    en: |
+      index, discrete logarithm
+    brief: |
+      $g$是模$n$的原根，$a$与$n$互素。满足$g^y\equiv a\pmod n$、$0\le y<\varphi(n)$的整数$y$，叫$a$的指标，也叫离散对数。
+    definedIn: math.number-theory.primitive-roots
+    anchor: def-index
