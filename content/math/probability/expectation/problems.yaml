@@ -501,6 +501,8 @@
       $$
 
       快的那一段只占三分之一的时间，却占了一半的路程，所以对路程平均的大。
+
+      被看见的机会和数值有关，平均就偏。一般的式子见[抽样：谁被看见了](lesson:math.statistics.selection-bias#thm-seen-mean)。
   reference: |
     （1）$\frac{5\times5+15\times15}{20}=12.5$分钟。
 
