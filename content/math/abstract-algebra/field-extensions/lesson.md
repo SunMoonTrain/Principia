@@ -351,7 +351,7 @@ $$
 
 超越数呢？那道题说过，代数数排得成一列，实数排不成，所以超越数一定有。可它没有指出一个来。怎样真的写出一个，见第 5 题。
 
-名气最大的两个都是超越数。$e$由埃尔米特（Charles Hermite）1873 年证出，$\pi$由林德曼（Ferdinand von Lindemann）1882 年证出。这是定理，这里不证。
+名气最大的两个都是超越数。$e$由埃尔米特（Charles Hermite）1873 年证出，$\pi$由林德曼（Ferdinand von Lindemann）1882 年证出。前一个的证明见[无理数与超越数](lesson:math.number-theory.transcendental-numbers#thm-e-transcendental)，后一个这里不证。
 
 开头的问题就有了答案。${\sqrt2+\sqrt3}$是代数数，满足一个四次方程。$\pi$是超越数，多少次的有理系数方程也不满足。所以两个数不会相等，用不着比小数。
 

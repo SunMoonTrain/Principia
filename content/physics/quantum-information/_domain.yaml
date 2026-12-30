@@ -213,7 +213,7 @@ glossary:
     en: |
       phase kickback
     brief: |
-      接答案的线备在${\ket-=\frac1{\sqrt2}(\ket0-\ket1)}$里，黑箱对它动手，它不变，$\ket x$那一项却多出因子$(-1)^{f(x)}$。
+      被管着的门作用在它自己的本征态上，本征态不变，本征值成了控制线上$\ket1$那一项前面的相位。黑箱的下面备在$\ket-$里是特例。
     definedIn: physics.quantum-information.phase-kickback
     anchor: def-phase-kickback
   - id: physics.quantum-information.hadamard-transform

@@ -103,7 +103,7 @@ $$
 - 上面只放一个$x$，负号是整个状态的，谁也看不出。得放进叠加，各项的符号才比得出来。
 - 下面备在$\ket+$里，就是刚才说的白问。箱子不管做没做，出来的都一样。
 
-这个名字，这里只给下面备在$\ket-$里的:term[黑箱]{id="physics.quantum-information.oracle"}用。以后还有更一般的。下面备在某个门的本征态里，由上面管着做这个门，相位照样落到上面，见[量子傅里叶变换与相位估计](lesson:physics.quantum-information.phase-estimation)。
+这个名字，这里只给下面备在$\ket-$里的:term[黑箱]{id="physics.quantum-information.oracle"}用。以后还有更一般的。下面备在某个门的本征态里，由上面管着做这个门，相位照样落到上面，见[量子傅里叶变换与相位估计](lesson:physics.quantum-information.phase-estimation#thm-eigenphase-kickback)。
 
 拿硬币丙来写全。它的黑箱是:term[受控非门]{id="physics.quantum-information.controlled-not"}，上面备$\ket+$，下面备$\ket-$，四个系数是
 

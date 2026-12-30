@@ -157,7 +157,7 @@
 - id: p4
   tier: medium
   statement: |
-    深水里波长不太短的水波，色散关系是${\omega=\sqrt{gk}}$。推导要用流体力学，这里当作已知。${g=9.8\,\mathrm{m/s^2}}$是重力加速度，和$v_{\mathrm g}$的下标无关。
+    深水里波长不太短的水波，色散关系是${\omega=\sqrt{gk}}$。推导要用流体力学，见[水波的快慢](lesson:physics.continuum-mechanics.water-waves#thm-water-dispersion)，这里当作已知。${g=9.8\,\mathrm{m/s^2}}$是重力加速度，和$v_{\mathrm g}$的下标无关。
 
     远处的一场风暴同时激起各种周期的长浪（swell），每种周期的浪以它的群速度传来。海岸上先测到周期$18\,\mathrm s$的长浪，$10\,\mathrm h$以后测到的是周期$15\,\mathrm s$的。求风暴到海岸的距离，以$\mathrm{km}$为单位，结果保留三位有效数字。
   answer:

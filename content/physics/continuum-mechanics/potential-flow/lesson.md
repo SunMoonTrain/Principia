@@ -81,7 +81,7 @@ $$
 
 边界情况：
 
-- 有水面时，水面的高低也是边界，它自己会一起一伏地变。水波记得从前的事，见[水波的快慢](lesson:physics.continuum-mechanics.water-waves)。
+- 有水面时，水面的高低也是边界，它自己会一起一伏地变。水波记得从前的事，见[水波的快慢](lesson:physics.continuum-mechanics.water-waves#thm-water-dispersion)。
 - 真的水能压缩一点，远处的水要等声音传到才知道固体动了。固体比声音慢得多、又看得不太远时，这一点延迟可以略去。
 
 ### 刚打开的阀门

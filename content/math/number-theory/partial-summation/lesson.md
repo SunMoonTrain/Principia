@@ -447,9 +447,9 @@ $$
 (\ln x)^{\ln2-\varepsilon}<\tau(n)<(\ln x)^{\ln2+\varepsilon},
 $$
 
-除去的那部分所占的比例，在${x\to\infty}$时趋于 0。这是定理，这里不证。
+除去的那部分所占的比例，在${x\to\infty}$时趋于 0。证明见[梅滕斯定理](lesson:math.number-theory.mertens-theorems#thm-typical-divisors)。
 
-$\ln2$从哪里来？典型的数，素因数大约有$\ln\ln x$个，[梅滕斯定理](lesson:math.number-theory.mertens-theorems)那一节会证同一类的结论。每多一个，因数的个数大约翻一番。翻$\ln\ln x$番，就是
+$\ln2$从哪里来？典型的数，素因数大约有$\ln\ln x$个，[梅滕斯定理](lesson:math.number-theory.mertens-theorems#thm-hardy-ramanujan)那一节证了同一类的结论。每多一个，因数的个数大约翻一番。翻$\ln\ln x$番，就是
 
 $$
 2^{\ln\ln x}=(\ln x)^{\ln2}.

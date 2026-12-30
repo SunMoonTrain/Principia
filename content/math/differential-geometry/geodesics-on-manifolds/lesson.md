@@ -21,7 +21,7 @@ status: reviewed
 
 ### 用时最短的路
 
-海啸（tsunami）的波长常有一二百千米，比海深大得多。这样的波叫浅水波，波速近似是$\sqrt{g_0h}$。$h$是当地的水深，$g_0$是重力加速度，带下标是因为$g$要留给:term[度规]{id="math.differential-geometry.pseudo-riemannian-metric"}（metric tensor）。这是流体力学的结论，这里当已知。
+海啸（tsunami）的波长常有一二百千米，比海深大得多。这样的波叫浅水波，波速近似是$\sqrt{g_0h}$。$h$是当地的水深，$g_0$是重力加速度，带下标是因为$g$要留给:term[度规]{id="math.differential-geometry.pseudo-riemannian-metric"}（metric tensor）。这里当已知，推导见[水波的快慢](lesson:physics.continuum-mechanics.water-waves#thm-deep-shallow-speed)。
 
 它略去了波长带来的差别。波长$200$千米、水深$4$千米时，误差不到千分之三。到了岸边，浪高和水深差不多，这个式子就不准了。
 

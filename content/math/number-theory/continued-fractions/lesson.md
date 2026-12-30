@@ -276,7 +276,7 @@ $$
 
 这一节说一个分数的误差，都指它和原来的数相差的绝对值。
 
-$\pi$是无理数，[无理数与超越数](lesson:math.number-theory.transcendental-numbers)会证，这里先用。它的:term[连分数]{id="math.number-theory.continued-fraction"}是
+$\pi$是无理数，[无理数与超越数](lesson:math.number-theory.transcendental-numbers#thm-pi-irrational)会证，这里先用。它的:term[连分数]{id="math.number-theory.continued-fraction"}是
 
 $$
 \pi=[3;7,15,1,292,1,1,1,2,\dots].
@@ -472,7 +472,7 @@ $\alpha$是有理数时，这条判据仍然对，渐近分数照末项至少是
 
 开头那一问就有了答案。$\pi$有无穷多个。$\frac12$一共只有 3 个：$\frac01$、$\frac11$和它自己。
 
-这给了一个认出无理数的办法：这样的分数有无穷多个，就一定是无理数。[无理数与超越数](lesson:math.number-theory.transcendental-numbers)用同一个道理，证明$e$和$\pi$是无理数。
+这给了一个认出无理数的办法：这样的分数有无穷多个，就一定是无理数。[无理数与超越数](lesson:math.number-theory.transcendental-numbers#thm-irrationality-criterion)用同一个道理，证明$e$和$\pi$是无理数。
 
 最后看两个有名的数。欧拉（Leonhard Euler）在 1737 年写过
 
@@ -480,7 +480,7 @@ $$
 e=[2;1,2,1,1,4,1,1,6,1,1,8,\dots],
 $$
 
-往后是$1,1$和一个个偶数，规律一直成立，证明也在[无理数与超越数](lesson:math.number-theory.transcendental-numbers)里。$\pi$的:term[部分商]{id="math.number-theory.partial-quotient"}写到今天，没有人看出规律。
+往后是$1,1$和一个个偶数，规律一直成立，证明也在[无理数与超越数](lesson:math.number-theory.transcendental-numbers#thm-e-continued-fraction)里。$\pi$的:term[部分商]{id="math.number-theory.partial-quotient"}写到今天，没有人看出规律。
 
 ## 几何图像
 

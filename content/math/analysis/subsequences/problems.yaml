@@ -312,7 +312,7 @@
       |q\pi-p|<\frac1Q .
       $$
 
-      所以${|\sin p|<\frac1Q}$。$\pi$是无理数（这里不证），所以$|q\pi-p|$总大于$0$。
+      所以${|\sin p|<\frac1Q}$。$\pi$是无理数（证明见[无理数与超越数](lesson:math.number-theory.transcendental-numbers#thm-pi-irrational)），所以$|q\pi-p|$总大于$0$。
 
       已经找到有限多个$p$时，把$Q$取得足够大，使$\frac1Q$比它们对应的这些差都小。这样得到的差是新的。$\pi$的不同倍数至少相隔$\pi$，不会都离同一个整数不到 1。所以一个$p$配不了两个$q$，差是新的，$p$也就是新的。
 
