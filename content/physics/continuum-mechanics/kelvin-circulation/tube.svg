@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" width="640" height="330" font-size="14" fill="currentColor">
+  <path d="M130 160L130 250A50 12 0 0 0 230 250L230 160Z" fill="var(--accent, #2563eb)" fill-opacity="0.13"/>
+  <ellipse cx="180" cy="160" rx="50" ry="12" fill="var(--accent, #2563eb)" fill-opacity="0.13" stroke="var(--accent, #2563eb)" stroke-width="1.8"/>
+  <path d="M130 160L130 250A50 12 0 0 0 230 250L230 160" fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.8"/>
+  <line x1="180" y1="160" x2="180" y2="124" stroke="#d97706" stroke-width="3"/>
+  <path d="M180 114L175 125L185 125Z" fill="#d97706"/>
+  <path d="M130 205A50 12 0 0 0 180 217" fill="none" stroke="currentColor" stroke-width="2.2"/>
+  <path d="M190 217L179 212L179 222Z" fill="currentColor"/>
+  <path d="M424.6 70L424.6 250A35.4 8.5 0 0 0 495.4 250L495.4 70Z" fill="var(--accent, #2563eb)" fill-opacity="0.13"/>
+  <ellipse cx="460" cy="70" rx="35.4" ry="8.5" fill="var(--accent, #2563eb)" fill-opacity="0.13" stroke="var(--accent, #2563eb)" stroke-width="1.8"/>
+  <path d="M424.6 70L424.6 250A35.4 8.5 0 0 0 495.4 250L495.4 70" fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.8"/>
+  <line x1="460" y1="70" x2="460" y2="24" stroke="#d97706" stroke-width="3"/>
+  <path d="M460 14L455 25L465 25Z" fill="#d97706"/>
+  <path d="M424.6 140A35.4 8.5 0 0 0 460 148.5" fill="none" stroke="currentColor" stroke-width="2.2"/>
+  <path d="M470 148.5L459 143.5L459 153.5Z" fill="currentColor"/>
+  <path d="M424.6 180A35.4 8.5 0 0 0 460 188.5" fill="none" stroke="currentColor" stroke-width="2.2"/>
+  <path d="M470 188.5L459 183.5L459 193.5Z" fill="currentColor"/>
+  <line x1="275" y1="190" x2="360" y2="190" stroke="var(--muted, #6b7280)" stroke-width="2"/>
+  <path d="M370 190L359 185L359 195Z" fill="var(--muted, #6b7280)"/>
+  <text x="322" y="178" text-anchor="middle">拉长一倍</text>
+  <text x="180" y="290" text-anchor="middle">长 90，半径 50</text>
+  <text x="180" y="314" text-anchor="middle">转一圈的时间</text>
+  <text x="460" y="290" text-anchor="middle">长 180，半径 35.4</text>
+  <text x="460" y="314" text-anchor="middle">同样的时间转两圈</text>
+</svg>
