@@ -29,8 +29,8 @@ function distinctPowers(k: number, p: number): boolean {
 }
 
 function p1(): Computed {
-  const primes: bigint[] = [2n ** 64n - 2n ** 32n + 1n, 2n ** 31n - 1n];
-  if (primes[0]! - 1n !== 2n ** 32n * 3n * 5n * 17n * 257n * 65537n) throw new Error('p1：题面的分解不对');
+  const p = 2n ** 64n - 2n ** 32n + 1n;
+  if (p - 1n !== 2n ** 32n * 3n * 5n * 17n * 257n * 65537n) throw new Error('p1：题面的分解不对');
   // 小素数上全部试一遍：k 次方各不相同，恰好在 k 和 p−1 互素的时候
   for (const p of [2, 3, 5, 7, 11, 13, 31, 41, 61, 71, 101, 211]) {
     for (let k = 1; k <= 12; k++) {
@@ -39,7 +39,7 @@ function p1(): Computed {
       }
     }
   }
-  const smallest = primes.map((p) => {
+  const smallest = (): number => {
     for (let k = 2n; ; k++) {
       if (gcd(k, p - 1n) === 1n) {
         // 够用的一面：有 u 使 ku ≡ 1（模 p−1），开得回来，拿一批 x 当真来回一趟
@@ -61,8 +61,33 @@ function p1(): Computed {
       }
       if (!clash) throw new Error(`p1：k=${k} 没找到撞在一起的两个数`);
     }
-  });
-  return { type: 'tuple', value: smallest };
+  };
+  // 第（2）问，小素数上：5 整除 q−1 时，把 1 到 q−1 的 5 次方全算一遍，每个数恰好另有 4 个同伴
+  for (const q of [11, 31, 41, 61, 71, 101, 131, 151, 181, 191, 211]) {
+    const count = new Map<bigint, number>();
+    for (let x = 1; x < q; x++) {
+      const y = power(BigInt(x), 5n, BigInt(q));
+      count.set(y, (count.get(y) ?? 0) + 1);
+    }
+    if ([...count.values()].some((c) => c !== 5)) throw new Error(`p1：q=${q} 时不是五个一堆`);
+  }
+  // 大素数上：当真找出 w^5 = 1 而 w 不是 1 的数，x 乘 w 的各次幂就是同伴；5 次多项式至多 5 个根，不会更多
+  let w = 1n;
+  for (let a = 2n; w === 1n; a++) w = power(a, (p - 1n) / 5n, p);
+  const mates = new Set<number>();
+  for (let x = 1n; x <= 200n; x++) {
+    const target = power(x, 5n, p);
+    const same = new Set<bigint>();
+    for (let y = (x * w) % p; y !== x; y = (y * w) % p) {
+      if (power(y, 5n, p) !== target) throw new Error('p1：同伴的 5 次方对不上');
+      same.add(y);
+    }
+    mates.add(same.size);
+  }
+  if (mates.size !== 1) throw new Error('p1：同伴的个数不一致');
+  // 题面说 5 次方在 2^31−1 上合适：5 除不尽 p−1
+  if (gcd(5n, 2n ** 31n - 2n) !== 1n) throw new Error('p1：2^31−1 上 5 次方不合适');
+  return { type: 'tuple', value: [smallest(), [...mates][0]!] };
 }
 
 /** 1/n 的循环节：长除法的余数从 1 出发，走到又是 1 为止（n 和 10 互素）。 */
@@ -79,8 +104,15 @@ function period(n: number): number {
 function p2(): Computed {
   if (period(7) !== 6 || period(49) !== 42 || period(343) !== 294) throw new Error('p2：题面 7 的三个数不对');
   if (period(487) !== 486) throw new Error('p2：题面 487 的循环节不对');
-  const big = 10n ** 486n - 1n;
-  if (big % 487n ** 2n !== 0n || big % 487n ** 3n === 0n) throw new Error('p2：题面 10^486−1 的倍数关系不对');
+  // 题面：486 位循环节当成整数，是 487 的倍数，除出来的商不再是。循环节用长除法一位位写出来
+  let r = 1;
+  let digits = '';
+  for (let i = 0; i < 486; i++) {
+    digits += Math.floor((r * 10) / 487);
+    r = (r * 10) % 487;
+  }
+  const block = BigInt(digits);
+  if (block % 487n !== 0n || (block / 487n) % 487n === 0n) throw new Error('p2：题面循环节的倍数关系不对');
   return { type: 'tuple', value: [period(487 ** 2), period(487 ** 3)] };
 }
 
@@ -156,8 +188,8 @@ function p4(): Computed {
 export const verification: Verification = {
   lesson: 'math.number-theory.primitive-roots',
   notes: {
-    p1: '十二个小素数上把 0 到 p−1 的 k 次方全部算一遍，核「互素才各不相同」；两个大素数从 k=2 起逐个试：不行的当真找出一个不是 1、k 次方却是 1 的数，行的拿 300 个数当真开回来。',
-    p2: '按长除法的余数一步一步走到重复，走了 486 步和 236682 步；题面里 7、49、343 的三个位数和 10^486−1 的倍数关系也核了。',
+    p1: '十二个小素数上把 0 到 p−1 的 k 次方全部算一遍，核「互素才各不相同」；大素数从 k=2 起逐个试：不行的当真找出一个不是 1、k 次方却是 1 的数，行的拿 300 个数当真开回来。第（2）问在 11 个小素数上把 5 次方全算一遍，个个是五个一堆；大素数上拿 200 个 x 当真找出同伴，5 次多项式至多 5 个根，不会更多。',
+    p2: '按长除法的余数一步一步走到重复，走了 486 步和 236682 步；题面里 7、49、343 的三个位数也核了；486 位循环节由长除法写出来，当成整数除以 487 两次，核了倍数关系。',
     p3: '把图平移每一种横竖格数，逐点数重合，取最多的一次；只平移、不绕回来。',
     p4: '位数从 2 往上加，每种位数把末位 1 到 9 全试，找到以后当真搬一次末位核对；六位以内另外逐个数试过。2 倍的确实是 18 位。',
   },

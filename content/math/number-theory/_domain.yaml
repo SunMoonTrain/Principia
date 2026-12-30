@@ -388,6 +388,6 @@ glossary:
     en: |
       index, discrete logarithm
     brief: |
-      $g$是模$n$的原根，$a$与$n$互素。满足$g^y\equiv a\pmod n$、$0\le y<\varphi(n)$的整数$y$，叫$a$的指标，也叫离散对数。
+      $g$是模$n$的原根，$a$与$n$互素。满足$g^y\equiv a\pmod n$、$0\le y<\varphi(n)$的整数$y$，叫$a$以$g$为底的指标，也叫离散对数。
     definedIn: math.number-theory.primitive-roots
     anchor: def-index
