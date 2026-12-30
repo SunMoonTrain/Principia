@@ -478,3 +478,30 @@ glossary:
       ${R_{\mathrm m}=\mu_0\sigma vL}$，$\sigma$是电导率，$v$、$L$是流速和尺寸。远大于 1 时，磁场近似冻在流体里。
     definedIn: physics.continuum-mechanics.frozen-flux
     anchor: def-magnetic-reynolds-number
+  - id: physics.continuum-mechanics.point-explosion
+    zh: |
+      点爆炸
+    en: |
+      point explosion
+    brief: |
+      一份能量在极短的时间里放进极小的一处，四周是均匀、静止的气体。它是理想化，不管放出能量的东西原来有多大。
+    definedIn: physics.continuum-mechanics.blast-waves
+    anchor: def-point-explosion
+  - id: physics.continuum-mechanics.blast-wave
+    zh: |
+      爆炸波
+    en: |
+      blast wave
+    brief: |
+      爆炸往外推出的激波，连同它里面被带动的气体。
+    definedIn: physics.continuum-mechanics.blast-waves
+    anchor: def-point-explosion
+  - id: physics.continuum-mechanics.self-similar-solution
+    zh: |
+      自相似解
+    en: |
+      self-similar solution
+    brief: |
+      每个量在任何时刻沿位置画出来都是同一条曲线，只是横着、竖着各乘一个随时间变的倍数，这样的解。
+    definedIn: physics.continuum-mechanics.blast-waves
+    anchor: def-self-similar
