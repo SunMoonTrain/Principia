@@ -233,7 +233,7 @@ $$
 
 可是盘为什么会乱？光是里快外慢还不够。照平常的流体算，轻轻推一下，它又会回到原处。这个难处放了近二十年。
 
-1991 年，巴尔布斯（Steven Balbus）和霍利（John Hawley）找到了理由：磁场（magnetic field）。盘里的气体很热，导电。导电极好时，[磁力线冻在气里](lesson:physics.continuum-mechanics.frozen-flux)，这一句当已知。两小团气要是穿在同一根磁力线上，就一直穿在上面，线像绷紧的弦。
+1991 年，巴尔布斯（Steven Balbus）和霍利（John Hawley）找到了理由：磁场（magnetic field）。盘里的气体很热，导电。导电极好时，[磁力线冻在气里](lesson:physics.continuum-mechanics.frozen-flux#thm-frozen-field-line)，这一句当已知。两小团气要是穿在同一根磁力线上，就一直穿在上面，线像绷紧的弦。
 
 一团靠里，一团靠外，里面的转得快，跑到了前头。弦被拉长，往回拉。
 

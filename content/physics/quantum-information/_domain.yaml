@@ -189,3 +189,39 @@ glossary:
       裁判照公开的比例给互不通气的几个人各出一题，各人从有限多种答案里挑一个，再照公开的规则判输赢。
     definedIn: physics.quantum-information.magic-square-game
     anchor: def-nonlocal-game
+  - id: physics.quantum-information.oracle
+    zh: |
+      黑箱
+    en: |
+      oracle
+    brief: |
+      把$\ket x\ket y$变成$\ket x\ket{y\oplus f(x)}$、按线性推广的门，只许使用，不许拆开看。$\oplus$是逐位相加看奇偶。
+    definedIn: physics.quantum-information.phase-kickback
+    anchor: def-oracle
+  - id: physics.quantum-information.query-complexity
+    zh: |
+      询问次数
+    en: |
+      query complexity
+    brief: |
+      只许靠黑箱去了解$f$，答错的机会不超过事先说定的数，最省的办法碰上最难办的$f$时，要用几次黑箱。
+    definedIn: physics.quantum-information.phase-kickback
+    anchor: def-query-complexity
+  - id: physics.quantum-information.phase-kickback
+    zh: |
+      相位反踢
+    en: |
+      phase kickback
+    brief: |
+      接答案的线备在${\ket-=\frac1{\sqrt2}(\ket0-\ket1)}$里，黑箱对它动手，它不变，$\ket x$那一项却多出因子$(-1)^{f(x)}$。
+    definedIn: physics.quantum-information.phase-kickback
+    anchor: def-phase-kickback
+  - id: physics.quantum-information.hadamard-transform
+    zh: |
+      阿达马变换
+    en: |
+      Hadamard transform
+    brief: |
+      几个量子比特，每一个上各做一次阿达马门$H$，合起来的一步。它把$\ket x$变成各个$\ket y$同样大小的叠加，符号是$(-1)^{x\cdot y}$。
+    definedIn: physics.quantum-information.phase-kickback
+    anchor: def-hadamard-transform
