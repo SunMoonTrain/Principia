@@ -281,7 +281,7 @@ $t$和$t\oplus s$总是一起露馅，算作一对，错的一共不到$2^{n-1}$
 
 次数由$2^{n/2}$降到$n$上下。这道题是西蒙（Daniel Simon）想出来的。据肖尔（Peter Shor）听来的说法，他本来想证明的正好相反，量子计算机不比普通的强。稿子投给一个会议，还被退了回来。
 
-肖尔正是那个会议的评审之一。他知道有一道破得了密码的难题也和周期有关系，叫作离散对数（discrete logarithm），就顺着西蒙的办法去想。1994 年 4 月，他做成了这一道。就在他去讲它的那个星期里，又找到了怎样拆开大整数，见[后面那一节](lesson:physics.quantum-information.shor-algorithm)。
+肖尔正是那个会议的评审之一。他知道有一道破得了密码的难题也和周期有关系，叫作:term[离散对数]{id="math.number-theory.discrete-logarithm"}（discrete logarithm），就顺着西蒙的办法去想。1994 年 4 月，他做成了这一道。就在他去讲它的那个星期里，又找到了怎样拆开大整数，见[后面那一节](lesson:physics.quantum-information.shor-algorithm)。
 
 ### 箱子里的草稿
 

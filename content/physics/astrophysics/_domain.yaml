@@ -557,3 +557,30 @@ glossary:
       靠自己的引力聚着、处在流体静力平衡的球，里面处处有${p=K\rho^\gamma}$，$K$、$\gamma$整个球里各是同一个数。
     definedIn: physics.astrophysics.eddington-limit
     anchor: def-polytrope
+  - id: physics.astrophysics.red-giant
+    zh: |
+      红巨星
+    en: |
+      red giant
+    brief: |
+      中间的氢烧完以后，外层胀到原来的好几倍到几百倍、表面凉到五千开上下或更低的恒星。又大又红，是老了的样子。
+    definedIn: physics.astrophysics.stellar-evolution
+    anchor: def-red-giant
+  - id: physics.astrophysics.helium-flash
+    zh: |
+      氦闪
+    en: |
+      helium flash
+    brief: |
+      恒星的氦核靠电子的简并压撑着，这时氦点着，热了不胀，越烧越快，猛烧一阵。约半个到两个太阳重的星才有，外面几乎看不出。
+    definedIn: physics.astrophysics.stellar-evolution
+    anchor: def-helium-flash
+  - id: physics.astrophysics.planetary-nebula
+    zh: |
+      行星状星云
+    en: |
+      planetary nebula
+    brief: |
+      老年恒星吹散的外壳，被中间滚烫的核照得发光。和行星没有关系，几万年就散得看不见。
+    definedIn: physics.astrophysics.stellar-evolution
+    anchor: def-planetary-nebula

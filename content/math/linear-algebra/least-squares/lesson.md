@@ -114,7 +114,7 @@ $$
 \begin{pmatrix}m&\sum t_i\\\sum t_i&\sum t_i^2\end{pmatrix}\begin{pmatrix}c_0\\c_1\end{pmatrix}=\begin{pmatrix}\sum y_i\\\sum t_iy_i\end{pmatrix}.
 $$
 
-$t_i$不全相同时，$A$的两列:term[线性无关]{id="math.linear-algebra.linearly-independent"}，所以拟合直线只有一条。残差之和有什么特点，拟合直线一定经过哪一点，见第 5 题。
+$t_i$不全相同时，$A$的两列:term[线性无关]{id="math.linear-algebra.linearly-independent"}，所以拟合直线只有一条。斜率有多准，见[回归](lesson:math.statistics.linear-regression#thm-slope-error)。残差之和有什么特点，拟合直线一定经过哪一点，见第 5 题。
 
 边界情况：所有$t_i$都相同时，两列成比例，数据只定得下直线在这一个$t$处的高度。过同一点的直线斜率随便取，都一样好，所以定义里把这种情形排除了。
 
