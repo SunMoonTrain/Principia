@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 372" width="640" height="372" font-size="14" fill="currentColor">
+  <!-- 横轴：R/R内 的对数，1 到 1000，每十倍 140 像素。纵轴：T 的对数，1e3 到 1e8，每十倍 56 像素。 -->
+  <rect x="90" y="30" width="420" height="112" fill="var(--accent, #2563eb)" fill-opacity="0.10"/>
+  <rect x="90" y="261" width="420" height="15.3" fill="var(--warn, #a8661a)" fill-opacity="0.22"/>
+  <path d="M 90 86 H 510 M 90 142 H 510 M 90 198 H 510 M 90 254 H 510 M 230 30 V 310 M 370 30 V 310" stroke="currentColor" stroke-opacity="0.2" stroke-width="1" fill="none"/>
+  <rect x="90" y="30" width="420" height="280" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <path d="M90.0 115.0 L90.1 106.6 L90.3 101.1 L90.6 97.0 L91.2 93.0 L92.4 89.2 L94.7 85.9 L98.5 83.5 L103.6 82.3 L108.7 82.0 L118.6 82.6 L129.0 84.1 L140.6 86.3 L156.8 89.8 L174.3 94.1 L198.9 100.4 L230.0 108.9 L272.1 120.7 L327.9 136.8 L370.0 149.2 L412.1 161.7 L454.3 174.2 L488.3 184.3 L510.0 190.8" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.6"/>
+  <path d="M90.0 142.0 L90.1 133.6 L90.3 128.1 L90.6 124.0 L91.2 120.0 L92.4 116.2 L94.7 112.9 L98.5 110.5 L103.6 109.3 L108.7 109.0 L118.6 109.6 L129.0 111.1 L140.6 113.3 L156.8 116.8 L174.3 121.0 L198.9 127.4 L230.0 135.9 L272.1 147.7 L327.9 163.8 L370.0 176.2 L412.1 188.6 L454.3 201.1 L488.3 211.3 L510.0 217.7" fill="none" stroke="var(--good, #059669)" stroke-width="2.6"/>
+  <path d="M90.0 240.0 L90.1 231.6 L90.3 226.1 L90.6 222.0 L91.2 218.0 L92.4 214.2 L94.7 210.9 L98.5 208.5 L103.6 207.3 L108.7 207.0 L118.6 207.6 L129.0 209.1 L140.6 211.3 L156.8 214.8 L174.3 219.0 L198.9 225.4 L230.0 233.9 L272.1 245.7 L327.9 261.8 L370.0 274.2 L412.1 286.6 L454.3 299.1 L488.3 309.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="7 4"/>
+  <text x="250" y="70" text-anchor="start">中子星</text>
+  <path d="M 246 72 L 212 101" stroke="currentColor" stroke-width="1" fill="none"/>
+  <text x="98" y="176" text-anchor="start">10 个太阳重的黑洞</text>
+  <path d="M 178 158 L 194 130" stroke="currentColor" stroke-width="1" fill="none"/>
+  <text x="96" y="298" text-anchor="start">一亿个太阳重的黑洞</text>
+  <path d="M 186 281 L 216 234" stroke="currentColor" stroke-width="1" fill="none"/>
+  <text x="520" y="82" text-anchor="start">最亮的是</text>
+  <text x="520" y="104" text-anchor="start">X 射线</text>
+  <text x="520" y="273" text-anchor="start">最亮的是可见光</text>
+  <text x="82" y="35" text-anchor="end">一亿</text>
+  <text x="82" y="91" text-anchor="end">一千万</text>
+  <text x="82" y="147" text-anchor="end">一百万</text>
+  <text x="82" y="203" text-anchor="end">十万</text>
+  <text x="82" y="259" text-anchor="end">一万</text>
+  <text x="82" y="315" text-anchor="end">一千</text>
+  <text x="90" y="330" text-anchor="middle">1</text>
+  <text x="230" y="330" text-anchor="middle">10</text>
+  <text x="370" y="330" text-anchor="middle">100</text>
+  <text x="510" y="330" text-anchor="middle">1000</text>
+  <text x="300" y="356" text-anchor="middle">离中心多远（内边是 1）</text>
+  <text x="82" y="16" text-anchor="end">温度（开）</text>
+</svg>
