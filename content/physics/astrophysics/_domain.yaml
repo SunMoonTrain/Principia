@@ -296,6 +296,114 @@ glossary:
       天上忽然射来的一阵伽马射线，多半几秒钟就没了，同一个源没有见过第二次。光来自遥远星系里以接近光速喷出的气体。
     definedIn: physics.astrophysics.gamma-ray-bursts
     anchor: def-gamma-ray-burst
+  - id: physics.astrophysics.saha-equation
+    zh: |
+      萨哈方程
+    en: |
+      Saha equation
+    brief: |
+      稀薄气体处在平衡时，一种元素多丢一个电子的和没有多丢的，个数之比由温度、电子有多稀、电离能和内部的状态数定。
+    definedIn: physics.astrophysics.stellar-spectra
+    anchor: thm-saha
+  - id: physics.astrophysics.spectral-type
+    zh: |
+      光谱型
+    en: |
+      spectral type
+    brief: |
+      照暗线的样子给恒星分的类：O、B、A、F、G、K、M，每类再分 0 到 9。这个次序大致就是由热到冷，太阳是 G2。
+    definedIn: physics.astrophysics.stellar-spectra
+    anchor: def-spectral-type
+  - id: physics.astrophysics.giant-star
+    zh: |
+      巨星
+    en: |
+      giant star
+    brief: |
+      比光谱型相同的普通恒星大得多、亮得多的星，外层也稀得多。没有这样胀大的普通恒星叫矮星，太阳就算矮星。
+    definedIn: physics.astrophysics.stellar-spectra
+    anchor: def-giant-star
+  - id: physics.astrophysics.spectroscopic-parallax
+    zh: |
+      光谱视差
+    en: |
+      spectroscopic parallax
+    brief: |
+      由光谱认出恒星是哪一类，照同类的星估出光度，再由看上去多亮算出距离。名字里有视差，其实没有量角度。
+    definedIn: physics.astrophysics.stellar-spectra
+    anchor: def-spectroscopic-parallax
+  - id: physics.astrophysics.effective-temperature
+    zh: |
+      有效温度
+    en: |
+      effective temperature
+    brief: |
+      和恒星一样大的黑体，要有同样的光度，该有的温度。它是折算出来的一个数，太阳的是$5772$开。
+    definedIn: physics.astrophysics.stellar-spectra
+    anchor: def-effective-temperature
+  - id: physics.astrophysics.hertzsprung-russell-diagram
+    zh: |
+      赫罗图
+    en: |
+      Hertzsprung–Russell diagram
+    brief: |
+      每颗恒星画成一个点，横着是有效温度，左边热，竖着是光度，上面亮，都按倍数刻。同样大小的星落在一条斜线上。
+    definedIn: physics.astrophysics.stellar-spectra
+    anchor: def-hr-diagram
+  - id: physics.astrophysics.main-sequence
+    zh: |
+      主序
+    en: |
+      main sequence
+    brief: |
+      赫罗图上从左上（热而亮）到右下（冷而暗）的一条带子，大多数恒星在上面，太阳也在。
+    definedIn: physics.astrophysics.stellar-spectra
+    anchor: def-main-sequence
+  - id: physics.astrophysics.red-dwarf
+    zh: |
+      红矮星
+    en: |
+      red dwarf
+    brief: |
+      主序上比太阳小得多、又红又暗的恒星，光谱型大多是 M。离太阳最近的比邻星就是一颗。
+    definedIn: physics.astrophysics.stellar-spectra
+    anchor: def-red-dwarf
+  - id: physics.astrophysics.rotation-curve
+    zh: |
+      转动曲线
+    en: |
+      rotation curve
+    brief: |
+      盘状星系里，气体和恒星绕中心转圈的平均速率随半径变化的曲线。气体近乎走圆轨道时，照球对称可由它估出里面的质量。
+    definedIn: physics.astrophysics.galaxy-rotation
+    anchor: def-rotation-curve
+  - id: physics.astrophysics.velocity-dispersion
+    zh: |
+      速度弥散
+    en: |
+      velocity dispersion
+    brief: |
+      一群天体沿视线方向的速度，各自减去这一群的平均速度，再求的方均根，常记作$\sigma$。它说的是这一群有多乱。
+    definedIn: physics.astrophysics.galaxy-rotation
+    anchor: def-velocity-dispersion
+  - id: physics.astrophysics.x-ray-binary
+    zh: |
+      X 射线双星
+    en: |
+      X-ray binary
+    brief: |
+      一颗恒星和一颗中子星或黑洞互相绕着转，恒星的气体落向那颗小而密的，落下时放出的能量有一大份成了 X 射线。
+    definedIn: physics.astrophysics.accretion-disks
+    anchor: def-x-ray-binary
+  - id: physics.astrophysics.accretion-disk
+    zh: |
+      吸积盘
+    en: |
+      accretion disk
+    brief: |
+      绕着一个天体转的扁平的盘。每圈的气体差不多沿圆轨道转，慢慢往里挪，落向中心，角动量则往外送，一路放出能量。
+    definedIn: physics.astrophysics.accretion-disks
+    anchor: def-accretion-disk
   - id: physics.astrophysics.pulsar
     zh: |
       脉冲星
