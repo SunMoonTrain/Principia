@@ -1,6 +1,6 @@
 // 独立验算 physics.quantum-field-theory.quark-confinement 的 p1–p4（简单题、中等题）。
 // 不引讲解的面积律和转着的弦的公式：小格子把 24 条边的全部放法枚举一遍，大格子由每条边的奇偶数出方格，
-// 弦按一小截一小截的能量、角动量数值积分，倒推张力和长度。
+// 弦按一小截一小截的能量、角动量数值积分，倒推张力；再在取定的张力下，由弦长正着算出两个粒子的质量，看平方差对不对得上。
 // 单独运行：npx tsx tools/verify/physics.quantum-field-theory.quark-confinement.ts
 
 import { fileURLToPath } from 'node:url';
@@ -84,16 +84,22 @@ const HBARC = 0.1973;
 export const verification: Verification = {
   lesson: 'physics.quantum-field-theory.quark-confinement',
   notes: {
-    p1: '10¹² 吉电子伏是 160.2 焦，除以 0.98 牛得 163.5 米；除以 0.14 得 7.14 万亿个。题面说保留三位，填 163、164（差一位）、7.14 都应当判对。',
+    p1: '6×10²⁰ 焦除以每飞米 1 吉电子伏，得 0.396 光年；换一条路，弦的拉力是 1.602×10⁵ 牛，能量除以拉力得路程，一样。氢：按原子个数，4.60 亿吨；按每千克氢要多少焦，一样。题面说保留两位，填 0.40、0.4、4.6 都应当判对。',
     p2: '取圈宽 r，令 t 很大，看每多一步 t 多出多少，再让 r 到一百万。A、D 每步多出 0，C 停在 100，B、E 一直涨。D 在 r = t 时像周长，r 取定时 t 再长也不多出来，V = 0。',
-    p3: '弦切成小截数值积分，角动量对质量平方的斜率由两端点定，倒推张力 0.879 吉电子伏每飞米，14.4 吨；由质量量出长度 1.42 飞米。要是把自旋 4 直接当弦的角动量，长度是 1.51，四舍五入是 1.5，和 1.4 分在两边。',
+    p3: '弦切成小截数值积分，角动量对质量平方的斜率由两点定，倒推张力。1962 年图上的一对 0.7835 吉电子伏每飞米，12.81 吨；ρ 一串 0.8789，14.37 吨。要是把 1680 写成 1688，得 13.0，判错。不取两点之差、拿自旋 5/2 那一点直接除得 14.9，也判错。',
     p4: '3×3 格子的 2²⁴ 种放法全枚举，嵌套的圈平均正好是夹在中间的方格数次方；30×30 的格子上数方格：36 格对 100 格，比值 0.9^−64 = 848；挪 5 格时又是 100 格。',
   },
   compute() {
     // p1
-    const joule = 1e12 * GEV;
-    const height = joule / (0.1 * G);
-    const pions = 1e12 / 0.14 / 1e12;
+    const joule = 6e20;
+    const LY = 9.46e15;
+    const EV = GEV / 1e9;
+    const stretch = ((joule / GEV) * 1e-15) / LY;
+    agree(stretch, joule / (GEV / 1e-15) / LY, '拉开多远：能量除以拉力', 1e-12);
+    const hydrogen = ((joule / (13.6 * EV)) * 1.67e-27) / 1e11;
+    const perKilogram = (13.6 * EV) / 1.67e-27; // 每千克氢要的焦耳
+    agree(hydrogen, joule / perKilogram / 1e3 / 1e8, '拆开多少氢：按每千克算', 1e-12);
+    check(Math.abs(0.4 - stretch) < 0.02 * stretch && Math.abs(4.6 - hydrogen) < 0.02 * hydrogen, '照题面位数填判对');
 
     // p2：r 取定，t 很大时每多一步多出多少
     const worlds: ((r: number, t: number) => number)[] = [
@@ -112,13 +118,22 @@ export const verification: Verification = {
     const m1 = integrate(() => 1, 0, half, 8); // ∫dv/√(1−v²)，两半合起来乘 2R = 1
     const j1 = 2 * 0.25 * integrate((th) => Math.sin(th) ** 2, 0, half, 40);
     // M = σL·m1，J = σL²·j1/ħc，斜率 J/M² = j1/(m1²σ ħc)
-    const slope = (4 - 1) / (1.967 ** 2 - 0.775 ** 2);
-    const sigma = j1 / (m1 * m1 * slope * HBARC);
-    agree(sigma, 0.879, '张力（吉电子伏每飞米）', 1e-3);
-    const tonnes = (sigma * GEV) / 1e-15 / G / 1000;
-    const length = 1.967 / (sigma * m1);
-    const byspin = Math.sqrt((4 * HBARC) / (sigma * j1));
-    agree(byspin, 1.512, '拿自旋 4 直接当弦的角动量', 2e-3);
+    const tension = (low: [number, number], high: [number, number]): number => {
+      const slope = (high[0] - low[0]) / (high[1] ** 2 - low[1] ** 2);
+      return j1 / (m1 * m1 * slope * HBARC);
+    };
+    const tonnesOf = (sigma: number): number => (sigma * GEV) / 1e-15 / G / 1000;
+    const early = tension([0.5, 0.938], [2.5, 1.68]);
+    const later = tension([1, 0.775], [4, 1.967]);
+    agree(early, 0.7835, '1962 年图上一对的张力（吉电子伏每飞米）', 1e-3);
+    agree(later, 0.8789, 'ρ 一串的张力（吉电子伏每飞米）', 1e-3);
+    // 倒过来：取这个张力，正着算同一根弦角动量多出 ΔJ 时质量平方多出多少
+    const massSquared = (sigma: number, spin: number): number => {
+      const length = Math.sqrt((spin * HBARC) / (sigma * j1));
+      return (sigma * length * m1) ** 2;
+    };
+    agree(massSquared(early, 7) - massSquared(early, 5), 1.68 ** 2 - 0.938 ** 2, '1962 年一对的平方差', 1e-9);
+    agree(massSquared(later, 8) - massSquared(later, 5), 1.967 ** 2 - 0.775 ** 2, 'ρ 一串的平方差', 1e-9);
 
     // p4
     const beta = 0.7;
@@ -142,9 +157,9 @@ export const verification: Verification = {
     check(same.length === 1, `只有一个挪法：${same.join('、')}`);
 
     return {
-      p1: { type: 'tuple', value: [height, pions] },
+      p1: { type: 'tuple', value: [stretch, hydrogen] },
       p2: { type: 'choice', value: grows.flatMap((ok, i) => (ok ? [i + 1] : [])) },
-      p3: { type: 'tuple', value: [tonnes, length] },
+      p3: { type: 'tuple', value: [tonnesOf(early), tonnesOf(later)] },
       p4: { type: 'tuple', value: [ratio, same[0]] },
     };
   },

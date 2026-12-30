@@ -5,10 +5,10 @@ title: |
 goal: |
   会把场的路径积分放到格点上，用强耦合展开算出威尔逊圈的面积律，并说明质子的质量是怎样算出来的。
 prerequisites: [physics.quantum-field-theory.asymptotic-freedom, physics.quantum-mechanics.path-integrals, physics.thermal-physics.ising-model]
-minutes: 123
+minutes: 130
 summary: |
   格点上，圈的平均要是照面积衰减，钉住的一对夸克就拉不开。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -31,7 +31,9 @@ $$
 
 同一篇论文里还有五颗，烧制时垫的是铌片，不是钨片。那五颗都接近 0。1981 年，他们又报告了一批，还是有的带$\frac13$。
 
-别的组换了铁、铌、陨石、油滴去量，一个也没有看到。这批读数至今没有弄懂，也没有多少人相信了。这笔账该怎么算，见第 7 题。
+别的组用铁、铌、陨石、油滴去量，大多没有看到。一组的油滴里冒出过一滴。换了办法、多看几倍的油，它没有再来。
+
+1988 年，斯坦福的组自己找到了一种磁的干扰，最大约能冒充三分之一份电荷。先前的读数是不是全由它来，当时说不准。今天没有多少人相信这批读数了。这笔账该怎么算，见第 7 题。
 
 所以要解释的是一件没有发生的事。:term[渐近自由]{id="physics.quantum-field-theory.asymptotic-freedom"}（asymptotic freedom）说，质子里的:term[夸克]{id="physics.quantum-field-theory.quark"}凑近了几乎自由。那为什么用多大的力，也撞不出一个来？
 
@@ -45,13 +47,17 @@ $$
 
 搬的办法，[路径积分](lesson:physics.quantum-mechanics.path-integrals#thm-ring-of-beads)（path integral）那一节已经备好了。一个量子粒子的配分函数（partition function），等于一圈珠子的。虚时间（imaginary time）切成一步一步，每一步一颗珠子。
 
-场呢？[场的量子化](lesson:physics.quantum-field-theory.scalar-field-quantization#def-quantum-field)说过，空间每一点都有一个数在动。先把空间换成格子，每个格点上就是一个「粒子」，它的坐标是那里的$\phi$。每个粒子各绕一圈，相邻的彼此牵着。
+场呢？[场的量子化](lesson:physics.quantum-field-theory.scalar-field-quantization#def-quantum-field)说过，空间每一点都有一个数在动。先把空间换成格子，每个格点上就是一个「粒子」，它的坐标是那里的$\phi$。每个粒子各绕一圈。
+
+结果先说：合起来是一个四维的晶格，每点一个数，邻居互相拉齐。
 
 ::anchor{id="thm-field-ring"}
-**定理（场也是一圈）**　自由的实:term[标量场]{id="physics.quantum-field-theory.scalar-field"}（scalar field），质量${m>0}$。空间换成对边相接的立方格子，步长$a$，每个格点$x$上${\hat H}$的一份是${a^3\bigl[\frac12\hat\pi_x^2+\frac1{2a^2}\sum_i(\hat\phi_{x+i}-\hat\phi_x)^2+\frac12m^2\hat\phi_x^2\bigr]}$，$i$取三个方向，${[\hat\phi_x,\hat\pi_y]=\frac i{a^3}\delta_{xy}}$。把虚时间$\frac1{\kB T}$切成$N$步，每步$\varepsilon$，首尾相接，那么${\tr e^{-\hat H/\kB T}}$就是$C\int e^{-S}\prod\dd\phi$在$N$趋于无穷时的极限，系数$C$和$\phi$无关。$S$是对全部格点和全部时刻求和，每一份是${\frac{a^3}{2\varepsilon}(\phi_{\text{下一刻}}-\phi)^2+\varepsilon a^3\bigl[\frac1{2a^2}\sum_i(\phi_{x+i}-\phi_x)^2+\frac12m^2\phi_x^2\bigr]}$。
+**定理（场也是一圈）**　自由的实:term[标量场]{id="physics.quantum-field-theory.scalar-field"}（scalar field），质量${m>0}$。空间换成对边相接的立方格子，步长$a$，梯度换成相邻两点的差除以$a$。把虚时间$\frac1{\kB T}$切成$N$步，每步$\varepsilon$，首尾相接，那么${\tr e^{-\hat H/\kB T}}$就是$C\int e^{-S}\prod\dd\phi$在$N$趋于无穷时的极限，$C$和$\phi$无关。$S$对全部格点、全部时刻求和，每一份是${\frac{a^3}{2\varepsilon}(\phi_{\text{下一刻}}-\phi)^2+\varepsilon a^3\bigl[\frac1{2a^2}\sum_i(\phi_{x+i}-\phi_x)^2+\frac12m^2\phi_x^2\bigr]}$，$i$取三个方向。
 
 :::proof
-**证明**：记${\hat p_x=a^3\hat\pi_x}$，它和$\hat\phi_x$照${[\hat\phi_x,\hat p_x]=i}$配成一对。动能一项成了$\frac{\hat p_x^2}{2a^3}$。所以每个格点是一个质量为$a^3$的粒子，其余的项是势能，它是坐标的二次式，不会低于 0。
+**证明**：能量写到格子上，格点$x$的一份是${a^3\bigl[\frac12\hat\pi_x^2+\frac1{2a^2}\sum_i(\hat\phi_{x+i}-\hat\phi_x)^2+\frac12m^2\hat\phi_x^2\bigr]}$，${[\hat\phi_x,\hat\pi_y]=\frac i{a^3}\delta_{xy}}$。
+
+记${\hat p_x=a^3\hat\pi_x}$，它和$\hat\phi_x$照${[\hat\phi_x,\hat p_x]=i}$配成一对。动能一项成了$\frac{\hat p_x^2}{2a^3}$。所以每个格点是一个质量为$a^3$的粒子，其余的项是势能，它是坐标的二次式，不会低于 0。
 
 一圈珠子的推导，对许多个坐标照样走。走一小步时，动能是一个坐标一项，彼此不相干，各得一个高斯因子$e^{-\frac{a^3}{2\varepsilon}(\Delta\phi)^2}$，乘起来。势能取落脚处的值，给出$e^{-\varepsilon V}$。
 
@@ -64,9 +70,9 @@ $$
 S=\sum_n\Bigl[\frac12\sum_{\mu=1}^4(\chi_{n+\mu}-\chi_n)^2+\frac12(ma)^2\chi_n^2\Bigr] .
 $$
 
-时间和空间，从式子上再也分不出来。右边是一个四维晶格的统计力学，每点一个数，邻居互相拉齐。场的量子起伏，成了那里的热起伏。
+时间和空间，从式子上再也分不出来。右边正是一个四维晶格的统计力学。场的量子起伏，成了那里的热起伏。
 
-步子没有趋于 0，所以这一步有误差。$a$越小误差越小，算完要让$a$趋于 0。
+步子没有趋于 0，所以这一步有误差，算完要让$a$趋于 0。
 
 有一处要当心。一圈珠子的弹簧随温度变，这里也一样，步长早已藏进了$\chi$和$ma$。换一个$a$，就换了一个四维的系统。
 
@@ -76,7 +82,9 @@ $$
 
 搬过去以后，一个数也不认识了。粒子的质量到哪里去找？
 
-先要一个算平均的工具。
+[传播子那一节](lesson:physics.quantum-field-theory.propagators#thm-spacelike-decay)给过线索：两处的场相乘再平均，隔得远时大致照$e^{-mr}$变小。粒子越重，掉得越快。在格子上看它掉得多快，就称出了质量。
+
+先要一个算这种平均的工具。
 
 ::anchor{id="thm-gaussian-source"}
 **定理（带源的高斯积分）**　设$A$是$n$阶正定的实对称矩阵，$J$是任意$n$个实数排成的列，积分都取遍全部实数。那么$\int e^{-\frac12x\T Ax+J\T x}\,\dd^nx$是${J=0}$时的$e^{\frac12J\T A^{-1}J}$倍。照权重$e^{-\frac12x\T Ax}$求平均，${\expval{x_ix_j}=(A^{-1})_{ij}}$。
@@ -89,7 +97,7 @@ $$
 
 读法：两处的值有多少关联，看矩阵的逆。
 
-拿来用。把同一时刻各格点的$\chi$加起来，空间方向的差全抵消，只剩时间方向的一条链。它的矩阵，对角线上是$2+(ma)^2$，相邻的两格是$-1$，别处是 0。
+把同一时刻各格点的$\chi$加起来，空间方向的差全抵消，只剩时间方向的一条链。它的矩阵，对角线上是$2+(ma)^2$，相邻的两格是$-1$，别处是 0。
 
 逆也看得出来。取${G_j=G_0\lambda^{|j|}}$，${j\ne0}$的每一行要得 0，就要${\lambda+\frac1\lambda=2+(ma)^2}$。设${ma=0.5}$，解出${\lambda=0.6096}$。
 
@@ -148,7 +156,7 @@ $$
 读法：绕最小的一圈，约定销不掉的那一点差别，就是场强。二次的那一项不用谁去添，矩阵乘不得次序，它自己就来了。
 
 ::anchor{id="def-lattice-gauge-field"}
-四维格子，对边相接，步长$a$，每条边上放一个行列式为 1 的$\mathcal N$阶酉矩阵（${\mathcal N\ge2}$），反向的边用逆矩阵。每一种放法的权重是$e^{-S}$，${S=\beta\sum_\square\bigl(1-\frac1{\mathcal N}\Re\tr U_\square\bigr)}$，每个方格算一次，${\beta=\frac{2\mathcal N}{g^2}}$。边上换成别的一族可以相乘、求逆的东西，照样写。这叫作:term[格点规范场]{id="physics.quantum-field-theory.lattice-gauge-theory"}（lattice gauge theory）。
+四维格子，对边相接，步长$a$，每条边上放一个行列式为 1 的$\mathcal N$阶酉矩阵（${\mathcal N\ge2}$），反向的边用逆矩阵。各边的矩阵先均匀地取（整个乘上一个固定的矩阵，机会不变），再给每一种放法配上权重$e^{-S}$，${S=\beta\sum_\square\bigl(1-\frac1{\mathcal N}\Re\tr U_\square\bigr)}$，每个方格算一次，${\beta=\frac{2\mathcal N}{g^2}}$。边上换成别的一族可以相乘、求逆的东西，照样写。这叫作:term[格点规范场]{id="physics.quantum-field-theory.lattice-gauge-theory"}（lattice gauge theory）。
 
 为什么这样定$\beta$：场很平缓时，由上面的定理，${1-\frac1{\mathcal N}\Re\tr U_\square\approx\frac{g^2a^4}{2\mathcal N}\tr F_{\mu\nu}^2}$。乘上$\beta$，对方格求和，就成了$\int\frac12\sum_{\mu,\nu}\tr F_{\mu\nu}^2\,\dd^4x$。这正是杨-米尔斯场的作用量换到虚时间的样子。
 
@@ -169,7 +177,7 @@ $$
 ::anchor{id="def-wilson-loop"}
 在:term[格点规范场]{id="physics.quantum-field-theory.lattice-gauge-theory"}里取一条首尾相接的闭合路线$C$，把沿途各边的$U$依次相乘，取迹，除以$\mathcal N$，叫作:term[威尔逊圈]{id="physics.quantum-field-theory.wilson-loop"}（Wilson loop），记作$W(C)$。
 
-读法：派一个不动的夸克绕一圈，回来时颜色还认得出几分。一点没变，得 1。各种放法里转得五花八门，平均起来就接近 0。
+读法：派一个很重的夸克，在时空里沿这一圈走回原处，颜色还认得出几分。一点没变，得 1。各种放法里转得五花八门，平均起来就接近 0。
 
 为什么要一整圈：单独一条边的矩阵，换个约定就变，平均不出有意义的东西。首尾接上，约定才全部销掉。
 
@@ -179,7 +187,7 @@ $$
 **定理（圈量出拉开的能量）**　夸克和反夸克钉住不动，除它们以外没有会动的夸克。取空间边长$r$、虚时间边长$t$的矩形圈，格子和虚时间的圈都无穷大，:term[真空]{id="physics.quantum-field-theory.vacuum"}只有一个，中间状态的能级一级一级地分开。$V(r)$是相距$r$的这一对在场时，规范场最低的能量，减去真空的。沿直线造出的状态里含有最低的一级时，只要$t$很大，就有${\expval{W}\approx c\,e^{-V(r)t}}$，${c>0}$和$t$无关。
 
 :::proof
-**证明**：改约定不影响$W$。挑一套约定，使沿虚时间的边全是 1，从早到晚一步一步改过去就行。这时矩形的两条竖边不出力，$W$只剩头尾两条横边，
+**证明**：改约定不影响$W$。从圈的头一刻起，一刻一刻地挑各格点的$V$，就能使这段时间里沿虚时间的边全是 1。这时矩形的两条竖边不出力，$W$只剩头尾两条横边，
 
 $$
 W=\frac1{\mathcal N}\sum_{a,b}\bigl(M_{ab}(t)\bigr)^*M_{ab}(0) ,
@@ -189,10 +197,12 @@ $M$是同一时刻，沿一条长$r$的直线，各边矩阵的乘积。
 
 每个$(a,b)$，都是衰减定理里前后放上$\hat O$和$\hat O^\dagger$的样子。所以平均是许多项$|\cdots|^2e^{-(E_n-E_0)t}$之和，系数都不是负的。
 
-中间是哪些状态？在直线的一头改约定，$\hat M\ket0$就乘上那里的$V$，在另一头乘上$V^{-1}$。这正是一头放着夸克、一头放着反夸克的样子。所以$E_n$是有这一对在场时的能量，$t$很大时最低的一级留下。
+中间是哪些状态？先看只有一格宽的圈，$M$就是一条横边的$U$。左端改约定，$U$变成$VU$，和放在那里的夸克一样。右端改约定，$U$变成$UV^{-1}$，和放在那里的反夸克一样。
+
+宽$r$时，一串$U$相乘，当中的$V$两两消掉，只剩两头。真空不随约定变，所以$\hat M\ket0$就是一头放着夸克、一头放着反夸克的样子。$E_n$是有这一对在场时的能量，$t$很大时最低的一级留下。
 :::
 
-（这里把虚时间走一格写成$e^{-a\hat H}$。上面的$S$确实给得出这样一个$\hat H$，这一点当已知。）
+（这里把虚时间走一格写成$e^{-a\hat H}$。上面的$S$给得出这样一个$\hat H$，当已知。）
 
 于是一个能量，变成了一个平均值。$-\frac1t\ln\expval W$随$r$怎样涨，就是拉开它们要花多少能量。
 
@@ -249,10 +259,14 @@ ${V=\sigma r}$，$\sigma$等于$\frac{\ln\coth\beta}{a^2}$。它是一根弦，�
 :::proof
 **证明思路**：照样乘开。分子里留得下来的，是拿圈当边界的一张张面，几格的面就给出$\tanh\beta$的几次方。平铺的那张最小，正好$A$格，只有一张。别的面更大，封闭的面更高次，$\beta$小时都不要紧。
 
-$\SU(3)$时，把$e^{-S}$展开，每格拉下一个$\frac\beta6\tr U_\square$，或者它的共轭。对一条边上的一切矩阵求平均，单独一个$U$得 0，$U$配上自己的共轭得$\frac13$。于是圈里还是要一格一格铺满。细数那些$\frac13$，每格合起来多乘一个$\frac13$，得$\frac\beta{18}$。
+$\SU(3)$时，把$e^{-S}$展开，每格拉下一个$\frac\beta6\tr U_\square$，或者它的共轭。对一条边上的一切矩阵求平均，单独一个$U$得 0，$U$配上自己的共轭得$\frac13$。于是圈里还是要一格一格铺满。
+
+每条边给一个$\frac13$，每个格点的:term[颜色]{id="physics.quantum-field-theory.color-charge"}求和给一个 3，圈前面还有一个$\frac13$。一格有 4 条边、4 个格点，合起来是$\frac13$。并排两格有 7 条边、6 个格点，合起来是$\frac19$。每多铺一格，边总比格点多添一条，所以再乘一个$\frac13$，得$\frac\beta{18}$。
 :::
 
 读法：耦合强时，:term[夸克]{id="physics.quantum-field-theory.quark"}之间最省事的办法，是一格挨一格地铺成一条带子。带子的一个横截面，就是一根弦。
+
+定理只管取定的圈。$\beta$小于某个数时，平面的矩形圈不论多大都照面积衰减，这也证明过（奥斯特瓦尔德和塞勒，1978 年），这里不证。
 
 场线为什么不像电那样散开？铺得宽，就要多铺格子，每多一格都要付钱。
 
@@ -274,29 +288,29 @@ $\SU(3)$时，把$e^{-S}$展开，每格拉下一个$\frac\beta6\tr U_\square$�
 
 算出来，不等于证明了。步长真的取到 0，得到的四维理论存不存在？2000 年，克雷研究所悬赏一百万美元，要人给出证明。还要证明，除了:term[真空]{id="physics.quantum-field-theory.vacuum"}，能量至少高出一个大于 0 的量，叫质量间隙（mass gap）。
 
-2026 年秋天，有人公布了一份由人工智能写出、由计算机逐步核对的证明。格罗斯领头的工作组验看后认为，它证出了「存在」这一半。
+2026 年秋天，有人公布了一份由人工智能写出、由计算机逐步核对的证明。格罗斯领头的工作组验看后认为，它证出了「存在」这一半。得到的理论是不是只有一个，还没有说清。
 
 质量间隙不在那份证明里，至今没有人证出来。夸克关得住，也还没有证明。
 
 ### 泡利那一问的另一半答案
 
-质量间隙，正好回答了泡利的问题。
-
 [杨-米尔斯场](lesson:physics.quantum-field-theory.non-abelian-gauge-fields)的式子里没有质量项。泡利一听就问，这样的粒子怎么没有人见过。弱作用的答案是，它们从:term[真空]{id="physics.quantum-field-theory.vacuum"}里得了质量。
 
 强作用的答案是，式子里的场和跑得出来的粒子，根本不是同一批东西。:term[胶子]{id="physics.quantum-field-theory.gluon"}（gluon）自己带着:term[颜色]{id="physics.quantum-field-theory.color-charge"}，和:term[夸克]{id="physics.quantum-field-theory.quark"}一样要成伙。只有胶子的世界里，能单独跑的是几个胶子抱成的一团，叫胶球（glueball）。
 
-格子上照「衰减的快慢」去称，最轻的胶球约重$1.7\,\mathrm{GeV}$。式子里没有一个带质量的数，出来的粒子却个个有重量。
+格子上照「衰减的快慢」去称，最轻的胶球约重$1.7\,\mathrm{GeV}$。式子里没有一个带质量的数，出来的粒子却个个有重量。这就是上面说的质量间隙。
+
+### 核力为什么走不远
 
 [传播子那一节](lesson:physics.quantum-field-theory.propagators#thm-static-source)说，没有质量的粒子传的力伸得远。那要传力的粒子自己能走远。
 
-两个核子都没有颜色，它们之间来往的，也得是没有颜色的整伙。最轻的一伙是 π 介子（pion），$140\,\mathrm{MeV}$，伸出去约$1.4\,\mathrm{fm}$。所以胶子没有质量，核力却走不出几飞米。
+两个核子都没有:term[颜色]{id="physics.quantum-field-theory.color-charge"}，它们之间来往的，也得是没有颜色的整伙。最轻的一伙是 π 介子（pion），$140\,\mathrm{MeV}$，伸出去约$1.4\,\mathrm{fm}$。:term[胶子]{id="physics.quantum-field-theory.gluon"}没有质量，核力却走不出几飞米。
 
 ### 弦的两件事：会断，会转
 
 真实的世界里有会动的:term[夸克]{id="physics.quantum-field-theory.quark"}，而且很轻。弦拉长到某个地步，花掉的能量够造一对新的夸克，当中就断开，新来的两个各配一头。
 
-[束缚态那一节](lesson:physics.quantum-mechanics.bound-states)第 7 题看过一对粲夸克这样分手。2005 年，有人在格子上看见了它，断处在相距约$1.25\,\mathrm{fm}$的地方。那里的轻夸克取得比真的重一些。
+[束缚态那一节](lesson:physics.quantum-mechanics.bound-states)第 7 题看过一对粲夸克这样分手。2005 年，有人在格子上看见了它，断处在相距约$1.25\,\mathrm{fm}$的地方。那里的轻夸克取得差不多和 s 夸克一样重，换成真的，会断得更早一点。
 
 一断，$V(r)$就不再涨，很大的圈就回到周长律。照上面定义的第二句，这叫关不住。可是飞出来的两团，都没有:term[颜色]{id="physics.quantum-field-theory.color-charge"}，单个的夸克照样一个也没有。
 
@@ -351,7 +365,7 @@ $$
 
 前一个误差来自抽样，后一个来自外推等。量到的，质子和中子平均是$939\,\mathrm{MeV}$。
 
-[渐近自由](lesson:physics.quantum-field-theory.asymptotic-freedom#def-qcd-scale)说，你的体重主要是关在里面的能量。这句话现在有了凭据：放进去的夸克只重几兆电子伏，算出来的核子重九百多。
+[渐近自由](lesson:physics.quantum-field-theory.asymptotic-freedom#def-qcd-scale)说，你的体重主要是关在里面的能量。这句话现在有了凭据：核子里的 u、d 夸克只重几兆电子伏，算出来的核子重九百多。
 
 2015 年，他们把 u 和 d 分开，又放进电磁场，算出中子比质子重$1.51\pm0.16\pm0.23\,\mathrm{MeV}$。量到的是$1.293$。这个千分之一点几的差，是两样东西抢出来的，见第 8 题。
 
@@ -392,7 +406,7 @@ $$
 
 （3）头一项给出${\sigma a^2=\ln\frac{18}\beta=\ln3=1.10}$。量到的是${0.2189^2=0.048}$，差二十多倍。
 
-**白话**：弦在，$g$又随步长照渐近自由的样子变弱，两件事在同一个理论里都对。差的两成，是因为只算了一圈，格子也还不够细。
+**白话**：弦在，$g$又随步长照渐近自由的样子变弱，两件事在同一个理论里都对。差的两成，主要是格子还不够细，格子上的这个$g$也还不够小。单单再添一圈，并不会更近。
 
 强耦合的式子在这里已经完全不能用。它给出了弦的样子，给不出真实的弦有多紧。
 
@@ -400,9 +414,9 @@ $$
 
 1965 年，欧洲核子中心的哈格多恩（Rolf Hagedorn）数强子的种类。质量越往上，种类多得像指数那样涨。他推出一个怪结论：温度有上限，约$160\,\mathrm{MeV}$，加再多的热，也只是造出更多种粒子。
 
-用弦看看这个上限从哪里来。粗估里把弦当作格子上的一条折线，每走${a=0.28\,\mathrm{fm}}$可以拐一次弯。六个方向里不许立刻回头，所以每次有${z=5}$个方向可走。
+用弦看看这个上限从哪里来。粗估里把弦当作格子上的一条折线，每走${a=0.25\,\mathrm{fm}}$可以拐一次弯。六个方向里不许立刻回头，所以每次有${z=5}$个方向可走。
 
-弦张力取${\sigma=0.9\,\mathrm{GeV/fm}}$，长度随它自己定。在什么温度上，再长也不花钱？
+弦张力取个整数，${\sigma=1\,\mathrm{GeV/fm}}$，长度随它自己定。在什么温度上，再长也不花钱？
 
 **为什么想到这么做**：能量嫌弦长，走法的多少却喜欢它长。两样都正比于长度，谁赢就不看长度，只看温度。伊辛模型第 6 题里的墙，也是这样比的。
 
@@ -415,16 +429,16 @@ $$
 温度低，括号是正的，弦越短越好。温度到了
 
 $$
-\kB T=\frac{\sigma a}{\ln z}=\frac{0.9\times0.28}{\ln5}\,\mathrm{GeV}\approx0.16\,\mathrm{GeV} ,
+\kB T=\frac{\sigma a}{\ln z}=\frac{1\times0.25}{\ln5}\,\mathrm{GeV}\approx0.16\,\mathrm{GeV} ,
 $$
 
 括号变成 0。弦长到多长都一样，它不再拴着谁。
 
-**白话**：约$160\,\mathrm{MeV}$，合一万八千亿开。这不是温度的顶，是弦的顶。再热，:term[夸克]{id="physics.quantum-field-theory.quark"}和:term[胶子]{id="physics.quantum-field-theory.gluon"}（gluon）就散成一锅。
+**白话**：约$160\,\mathrm{MeV}$，合一万八千亿开。这不是温度的顶，是弦的顶。再热，:term[夸克]{id="physics.quantum-field-theory.quark"}和:term[胶子]{id="physics.quantum-field-theory.gluon"}就散成一锅。
 
 1975 年，卡比博（Nicola Cabibbo）和帕里西（Giorgio Parisi）指出了这种读法。对撞机里把重原子核撞在一起，造出的就是这一锅。
 
-$a$和$z$是粗估里自己挑的，挑得对得上才取这两个数，只有量级可信。认真的格点计算，放进真实的夸克，2019 年给出$156.5\pm1.5\,\mathrm{MeV}$。变化是平缓的，没有潜热，也说不出一个准确的点。
+$a$和$z$是为了对得上才挑的，只有量级可信。认真的格点计算，放进真实的夸克，2019 年给出$156.5\pm1.5\,\mathrm{MeV}$。变化是平缓的，没有潜热，也说不出一个准确的点。
 
 ## 常见误区
 
