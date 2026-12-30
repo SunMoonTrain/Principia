@@ -200,7 +200,7 @@
 - id: p7
   tier: thinking
   statement: |
-    1809 年，高斯（Gauss）在讨论怎样由观测定出行星轨道的书里，用:term[正态分布]{id="math.probability.normal-distribution"}描述观测的误差。他的出发点大意是：同一个量测了许多次，测得值的算术平均最可能是真值。由此他推出，误差的密度只能是正态分布的（推导这里不讲）。
+    1809 年，高斯（Gauss）在讨论怎样由观测定出行星轨道的书里，用:term[正态分布]{id="math.probability.normal-distribution"}描述观测的误差。他的出发点大意是：同一个量测了许多次，测得值的算术平均最可能是真值。由此他推出，误差的密度只能是正态分布的（推导见[极大似然](lesson:math.statistics.maximum-likelihood#thm-gauss-mean)）。
 
     （1）设误差服从$N(0,\sigma^2)$，各次测量独立地重复。照这个模型，一次误差的绝对值超过$3\sigma$、超过$4\sigma$的概率各约是多少？测$1000$次，超过$4\sigma$的平均有几次？给$\Phi(3)\approx0.99865$，$1-\Phi(4)\approx3.17\times10^{-5}$。
 
