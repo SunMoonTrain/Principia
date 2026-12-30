@@ -29,4 +29,67 @@ macros:
     \left\langle #1\middle| #2\middle| #3\right\rangle
   \SU: |
     \mathrm{SU}
-glossary: []
+glossary:
+  - id: physics.nuclear-particle-physics.mass-number
+    zh: |
+      质量数
+    en: |
+      mass number
+    brief: |
+      一个原子核里质子和中子一共有几个。铀-238 的质量数是 238，其中 92 个是质子。
+    definedIn: physics.nuclear-particle-physics.decay-chains
+    anchor: def-isotope
+  - id: physics.nuclear-particle-physics.isotope
+    zh: |
+      同位素
+    en: |
+      isotope
+    brief: |
+      质子一样多、中子不一样多的几种原子。它们是同一种元素，化学性质几乎一样，稳不稳却可以差得很远。
+    definedIn: physics.nuclear-particle-physics.decay-chains
+    anchor: def-isotope
+  - id: physics.nuclear-particle-physics.decay-constant
+    zh: |
+      衰变常数
+    en: |
+      decay constant
+    brief: |
+      一个不稳的核在单位时间里衰变的机会（时间取得很短时），记作$\lambda$，和它活了多久无关。它等于$\ln2$除以半衰期。
+    definedIn: physics.nuclear-particle-physics.decay-chains
+    anchor: def-activity
+  - id: physics.nuclear-particle-physics.activity
+    zh: |
+      活度
+    en: |
+      activity
+    brief: |
+      一堆放射性的核平均每秒衰变几个，等于衰变常数乘以个数，即$\lambda N$。单位是贝可，1 贝可是每秒 1 个。
+    definedIn: physics.nuclear-particle-physics.decay-chains
+    anchor: def-activity
+  - id: physics.nuclear-particle-physics.decay-chain
+    zh: |
+      衰变链
+    en: |
+      decay chain
+    brief: |
+      一种不稳的核衰变成另一种，那一种又衰变下去，直到稳定为止，这样排成的一串核。
+    definedIn: physics.nuclear-particle-physics.decay-chains
+    anchor: def-decay-chain
+  - id: physics.nuclear-particle-physics.secular-equilibrium
+    zh: |
+      长期平衡
+    en: |
+      secular equilibrium
+    brief: |
+      衰变链头一环比后面每一环都长寿得多，链又没有断过，等得够久以后，各个不稳的环的活度差不多都相等。
+    definedIn: physics.nuclear-particle-physics.decay-chains
+    anchor: def-secular-equilibrium
+  - id: physics.nuclear-particle-physics.isochron
+    zh: |
+      等时线
+    en: |
+      isochron
+    brief: |
+      几份样品同时定形，开头女儿的同位素比相同，以后不进不出。母亲、女儿各比上女儿的一种稳定同位素，点连成直线，斜率只看年纪。
+    definedIn: physics.nuclear-particle-physics.decay-chains
+    anchor: def-isochron
