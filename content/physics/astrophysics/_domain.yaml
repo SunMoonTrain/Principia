@@ -74,3 +74,30 @@ glossary:
       质量和木星差不多、绕恒星一圈不到十天的气体行星。离恒星极近，所以很热。
     definedIn: physics.astrophysics.exoplanet-transits
     anchor: def-hot-jupiter
+  - id: physics.astrophysics.jeans-length
+    zh: |
+      金斯长度
+    en: |
+      Jeans length
+    brief: |
+      ${\lambda_{\mathrm J}=c_{\mathrm s}\sqrt{\frac\pi{G\rho}}}$。均匀的静止气体里，比它长的起伏会被自己的引力越聚越密，比它短的只像声音那样来回。
+    definedIn: physics.astrophysics.jeans-instability
+    anchor: def-jeans-length
+  - id: physics.astrophysics.jeans-mass
+    zh: |
+      金斯质量
+    en: |
+      Jeans mass
+    brief: |
+      均匀气体里，直径等于金斯长度的一个球的质量。比它重得多的一团气体，压强挡不住自己的引力。
+    definedIn: physics.astrophysics.jeans-instability
+    anchor: def-jeans-mass
+  - id: physics.astrophysics.free-fall-time
+    zh: |
+      自由落体时间
+    en: |
+      free-fall time
+    brief: |
+      均匀的球没有压强、从静止开始往里落，落到中心用的时间${\sqrt{\frac{3\pi}{32G\rho}}}$。只看密度，和大小无关。
+    definedIn: physics.astrophysics.jeans-instability
+    anchor: thm-free-fall-time
