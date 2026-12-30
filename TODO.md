@@ -42,7 +42,7 @@
 - 用户 2026-12-25 定的：「加这两节 可以再加数论篇章 讲一讲初等数论 解析数论 以及这半年来 ai 在数论上的巨大成就」，随后又说「还有朗道西格尔零点猜想 据说被压缩到了三页证明 解析数论的入门习题的级别」。「这两节」是连分数与最佳逼近、循环连分数与佩尔方程，原来打算分放数学分析、抽象代数，有了新领域就都放数论。
 - 先联网核实 AI 的成果，再出小节清单 `docs/decisions/batch-35-number-theory.md` 给用户过目；小节 id 撤不回，用户点头才建。
 - 黎曼猜想等的地位有变，全站说「至今没有解决」的旧句子核实以后要改。
-- 用户 2026-12-30 说：「数论部分 加算术几何的内容」。归在 `math.number-theory` 里，先出一份清单（曲线上的有理点、p 进数、椭圆曲线、模形式、费马大定理怎样证的一类），给用户过目；没有说开写，点头以前不建小节。
+- 用户 2026-12-30 说：「数论部分 加算术几何的内容」。归在 `math.number-theory` 里。补稿 `docs/decisions/batch-35-arithmetic-geometry.md` 当天定稿：16 节、1842 分钟、约 30.7 小时，加主稿的 35 节共 51 节、约 96 小时。等用户定：16 节全建还是少建，先写主稿还是先写费马那条路，什么时候开写；主稿第 6 节的两件也还没有答。点头以前不建小节。BSD 首项系数那条的核查还在变，写稿当天先看来源登记 1.18。
 
 ### 批次 36、37：新领域「量子场论」「凝聚态物理」（写完了）
 
@@ -51,7 +51,7 @@
 - 凝聚态 24 节全写完了（前 8 节 2026-12-25，后 16 节 2026-12-29、30）：`crystal-diffraction`、`landau-theory`、`meissner-effect`、`phonons`、`tight-binding`、`spin-glasses`、`electrical-resistivity`、`fermi-surfaces`、`pn-junction`、`real-space-renormalization`、`berry-phase`、`superfluidity`、`mott-insulators`、`bcs-theory`、`anderson-localization`、`quantized-vortices`、`spin-waves`、`josephson-effect`、`integer-quantum-hall`、`ginzburg-landau`、`unconventional-superconductors`、`chern-insulators`、`fractional-quantum-hall`、`topological-insulators`。量子场论 21 节也全写完了，连同接在量子力学后面的 `second-quantization`：`second-quantization`、`klein-paradox`、`scalar-field-quantization`、`photon-field`、`casimir-effect`、`propagators`、`lamb-shift`、`dirac-equation`、`dirac-field`、`decay-rates`、`non-abelian-gauge-fields`、`feynman-diagrams`、`spontaneous-symmetry-breaking`、`qed-processes`、`electroweak-theory`、`pair-annihilation`、`vacuum-polarization`、`flavor-mixing`、`chiral-anomaly`、`anomalous-moment`、`asymptotic-freedom`、`quark-confinement`。2026-12-29 用户说「继续写」，`path-integrals`（量子力学）当天写完。2026-12-30 两个领域都写完。
 ### 批次 38、39、40：新领域「连续介质与流体力学」「天体物理」「宇宙学」（在写）
 
-- 用户 2026-12-29 问「流体动力学的内容有吗」，又说「还有连续介质力学 天体物理和宇宙学」。三份决定稿 2026-12-30 定稿，用户当天答「照推荐全建」，大纲当天落盘，全站 842 节：批次 38 连续介质力学（含流体）27 节 54.2 小时、39 天体物理 24 节 48.0 小时、40 宇宙学 14 节 28.4 小时，合起来 65 节约 131 小时。固体和流体放在一个领域，两节系外行星放在天体物理。写完的：连续介质 `material-derivative`、`surface-tension`，天体物理 `virial-theorem`、`exoplanet-transits`。在写：连续介质 `stress-tensor`，天体物理 `stellar-distances`、`neutron-stars`、`roche-lobes`、`stellar-fusion`、`jeans-instability`、`cluster-relaxation`、`gamma-ray-bursts`。写稿次序：先写连续介质，天体物理错开一两波跟上，宇宙学最后。
+- 用户 2026-12-29 问「流体动力学的内容有吗」，又说「还有连续介质力学 天体物理和宇宙学」。三份决定稿 2026-12-30 定稿，用户当天答「照推荐全建」，大纲当天落盘，全站 842 节：批次 38 连续介质力学（含流体）27 节 54.2 小时、39 天体物理 24 节 48.0 小时、40 宇宙学 14 节 28.4 小时，合起来 65 节约 131 小时。固体和流体放在一个领域，两节系外行星放在天体物理。写完的：连续介质 `material-derivative`、`surface-tension`、`stress-tensor`，天体物理 `virial-theorem`、`exoplanet-transits`、`stellar-distances`、`neutron-stars`、`roche-lobes`。在写：连续介质 `elastic-constants`、`momentum-flux`，天体物理 `stellar-fusion`、`jeans-instability`、`cluster-relaxation`、`gamma-ray-bursts`、`stellar-spectra`、`accretion-disks`、`galaxy-rotation`、`pulsars`。`gr.black-holes` 说天鹅座 X-1「约有二十个太阳重」，2025 年有人改成约十四个，等 `accretion-disks` 写完一起改。写稿次序：先写连续介质，天体物理错开一两波跟上，宇宙学最后。
 
 ### 批次 41、42、43：数理统计、原子核与粒子物理、量子信息（在出清单）
 
