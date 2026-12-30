@@ -5,10 +5,10 @@ title: |
 goal: |
   会由双星称出恒星的质量，不问靠什么发光就推出越重的星亮得越多，并由此算出各种恒星能活多久。
 prerequisites: [physics.astrophysics.radiative-transfer, physics.special-relativity.mass-energy, physics.oscillations-waves.doppler-effect]
-minutes: 90
+minutes: 93
 summary: |
   主序上越重的星亮得越多，多得比质量快，所以活得越短。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -21,13 +21,11 @@ status: written
 
 ### 先把星称出来
 
-一颗孤零零的星，没有办法直接称。要称，得有一对。
+爱丁顿的曲线，横轴是多重，纵轴是多亮。没有质量，就连横轴也没有，所以先得把星称出来。可是一颗孤零零的星，没有办法直接称。要称，得有一对。
 
 御夫座 β（β Aurigae）看上去是一颗星。1889 年，莫里（Antonia Maury）在哈佛看它的光谱（spectrum），发现有的暗线一会儿是一条，一会儿成了两条。这是两颗星互相绕着转：一颗朝我们来，一颗离我们去。
 
-[多普勒效应](lesson:physics.oscillations-waves.doppler-effect#thm-doppler)（Doppler effect）把速度写在波长里。光源的速率$v$比光速$c$小得多时，波长挪动的比例就是$\frac vc$。钙有一条暗线在$393.4$纳米。这颗星分得最开时，两条差约$0.29$纳米，合每秒$219$千米。
-
-把两条线的位置一天天记下来，就得到两条起伏的曲线。一颗快到顶，另一颗正好到底，$3.96$天重复一次。
+[多普勒效应](lesson:physics.oscillations-waves.doppler-effect#thm-doppler)（Doppler effect）把速度写在波长里。光源的速率$v$比光速$c$小得多时，波长挪动的比例就是$\frac vc$。钙在$393.4$纳米的暗线，分得最开时两条差约$0.29$纳米，合每秒$219$千米。一天天记下来，是两条起伏的曲线，$3.96$天重复一次。
 
 ::anchor{id="thm-binary-masses"}
 **定理（双星称重）**　两颗星只受彼此的引力，轨道是圆，速率比光速小得多。周期（period）是$P$，视线和轨道面的垂线夹角是$i$，${0<i\le90^\circ}$。扣掉整对星的速度以后，两颗星沿视线的速率最大各是$K_1$、$K_2$。那么${\frac{M_1}{M_2}=\frac{K_2}{K_1}}$，${M_1+M_2=\frac{P(K_1+K_2)^3}{2\pi G\sin^3i}}$。
@@ -90,7 +88,7 @@ $$
 ::anchor{id="def-mass-luminosity-relation"}
 :term[主序]{id="physics.astrophysics.main-sequence"}（main sequence）上的恒星，质量越大，光度越大，光度由质量大致就定了，这叫作:term[质光关系]{id="physics.astrophysics.mass-luminosity-relation"}（mass–luminosity relation）。太阳附近，光度约和质量的 4 到 5 次方成正比。
 
-读法：重一倍，不是亮一倍，是亮二十倍上下。
+读法：重一倍，亮度不是两倍，是二十倍上下。
 
 边界情况：说的是主序。:term[白矮星]{id="physics.thermal-physics.white-dwarf"}（white dwarf）、老了以后胀大的星，不照这条线走。同样重的主序星，成分不同、年纪不同，亮度也会差出几成到一两倍。
 
@@ -104,9 +102,11 @@ $$
 
 先做一个设想的实验。把太阳均匀地压小，每一层的半径都减半，再等它自己撑稳。它靠理想气体（ideal gas）的压强撑着，$\kappa$当作不变。
 
-- 温度：半径减半，引力更紧，气体要热到两倍才撑得住，见[气体星的平均温度](lesson:physics.astrophysics.virial-theorem#thm-mean-temperature)。
+那条式子用话说是这样：看每立方米的光能往外降得多急，乘上球面积，除以每米路上挡光的东西。每秒漏出的光，就和它成正比。下面一样一样数。
+
+- 温度：半径减半，引力更紧，气体要热到两倍才撑得住，见[气体星的平均温度](lesson:physics.astrophysics.virial-theorem#thm-mean-temperature)。那里算的是处处一样密的球，可是同一个形状均匀压小，倍数一样。
 - 光：每立方米的光能和温度的四次方成正比，成了$16$倍。这使它更亮。
-- 路程：从里到外只剩一半，冷热差摊在一半的路上，光漏得更急，又是$2$倍。
+- 路程：从里到外只剩一半，光能的差摊在一半的路上，降得更急，又是$2$倍。
 - 气体：同样多的气体挤进八分之一的体积，每米路上挡光的东西成了$8$倍，只漏$\frac18$。
 - 门：球面积只剩$\frac14$。
 
@@ -127,11 +127,11 @@ $$
 ::anchor{id="def-homologous-stars"}
 两颗球对称的星，从中心数起，装进同样几成质量的那一层，半径也总是各自总半径的同样几成，就说它们同形状（homologous）。
 
-读法：一颗是另一颗按比例放大、再换掉每一处的密度得来的。例如两颗星都是中间一半的质量挤在四分之一的半径里。
+读法：一颗是另一颗按比例放大或缩小，再把每一处的密度都乘上同一个数得来的。例如两颗星都是中间一半的质量挤在四分之一的半径里。
 
 为什么这样定义：同形状时，对应的两层，密度之比处处一样，就等于平均密度之比。于是一层一层的细节全都不必知道，它们在两颗星里是同一个数。
 
-边界情况：这是理想化。真的恒星只大致如此，重的星中间翻滚，轻的星外面翻滚，摆法就不全一样。中间挤成一团的老星和主序星，差得很远。
+边界情况：这是理想化。真的恒星只大致如此，重的星中间翻滚，轻的星外面翻滚，摆法就不全一样。中间挤成一团的老星和:term[主序]{id="physics.astrophysics.main-sequence"}星，差得很远。
 
 ::anchor{id="thm-mass-luminosity"}
 **定理（光度由质量定）**　一批同形状的恒星，处在:term[流体静力平衡]{id="physics.astrophysics.hydrostatic-equilibrium"}（hydrostatic equilibrium），表面的压强是零，靠理想气体的压强撑着，光压不计。热全靠光往外送，合:term[辐射扩散]{id="physics.astrophysics.radiative-diffusion"}（radiative diffusion）的条件。每颗星里，粒子的平均质量$\bar m$和:term[不透明度]{id="physics.astrophysics.opacity"}$\kappa$处处一样，各颗星之间可以不同。那么总质量$M$的星，光度${L\propto\frac{\bar m^4M^3}\kappa}$，半径不出现。
@@ -151,10 +151,10 @@ $$
 T\propto\frac{G\bar mM}{\kB R} .
 $$
 
-第三步，漏光。由[亮度由漏光定](lesson:physics.astrophysics.radiative-transfer#thm-leak-luminosity)，每秒穿过这一层的能量是${\frac{16\pi ac}3\cdot\frac{r^2T^3}{\kappa\rho}\bigl|\dv Tr\bigr|}$，$a$是黑体辐射的光能常量。温度的变化率正比于$\frac TR$，代进去，
+第三步，漏光。由[亮度由漏光定](lesson:physics.astrophysics.radiative-transfer#thm-leak-luminosity)，每秒穿过这一层的能量是${\frac{16\pi ac}3\cdot\frac{r^2T^3}{\kappa\rho}\bigl|\dv Tr\bigr|}$，$a$是黑体辐射的光能常量。温度的变化率正比于$\frac TR$，和前面的$T^3$乘起来是${T^3\cdot\frac TR=\frac{T^4}R}$。半径的平方正比于$R^2$，密度正比于$\frac M{R^3}$，代进去，
 
 $$
-L\propto\frac{ac}\kappa\cdot\frac{R^2\,T^4}{\rho R}\propto\frac{ac}\kappa\cdot\frac{R^4T^4}M .
+L\propto\frac{ac}\kappa\cdot\frac{R^2}\rho\cdot\frac{T^4}R\propto\frac{ac}\kappa\cdot\frac{R^4T^4}M .
 $$
 
 第二步说$RT$和$\bar mM$成正比，所以$R^4T^4$里已经没有半径：
@@ -163,7 +163,7 @@ $$
 L\propto\frac{ac}\kappa\Bigl(\frac{G\bar m}{\kB}\Bigr)^4M^3 .
 $$
 
-取的那一层在炉子外面时，穿过它的就是整颗星的光度。
+取哪一层都行，倍数一样。那就取在炉子外面：再往外不添热，穿过这一层的就是整颗星的光度。炉子里怎样烧，一句也没有用到。
 :::
 
 读法：拿一样大的两颗星比。重一倍，里面就得热一倍才撑得住，光能就多到十六倍。气体也多一倍，只漏一半。合起来是八倍。
@@ -193,13 +193,13 @@ $$
 
 它凭什么自己走过去？放的热一时多于漏的光，得了能量的气体星反而胀开、变凉，见[越丢越热](lesson:physics.astrophysics.virial-theorem#thm-negative-heat-capacity)。
 
-再试重的星。${n=20}$时，${R\propto M^{19/23}}$。天狼星该是太阳的$1.82$倍大，量到的是$1.71$倍。角宿一该是$7.5$倍，量到的也是$7.5$倍，误差约半倍。
+再试重的星。${n=20}$时，${R\propto M^{19/23}}$。天狼星该是太阳的$1.82$倍大，量到的是$1.71$倍。角宿一该是$7.5$倍，量到的也是约$7.5$倍，上下差$0.5$。
 
-后一个这样巧，多少有运气。太阳和它们烧法不同，角宿一又已经不年轻了，拿太阳当标准本来就只是大约。
+后一个这样巧，多少有运气：太阳和它们烧法不同，角宿一又已经不年轻了。
 
 中心的温度呢？${T\propto\frac MR\propto M^{4/23}}$。重到十倍，中心只热到一倍半。
 
-边界情况：炉子还没有点着的星，不合「补得上」这一条。它的亮度照样由保温层定，只是没有哪个半径停得住，一直往小里缩，直到点着为止。
+边界情况：炉子还没有点着的星，不合「补得上」这一条。它的亮度照样由保温层定，只是没有哪个半径停得住，一直往小里缩。够重的缩到点着为止，太轻的见讲解末尾。
 
 于是:term[主序]{id="physics.astrophysics.main-sequence"}为什么是一条线，也有了着落。成分一样时，质量定了:term[光度]{id="physics.astrophysics.luminosity"}，又定了半径，两样一起定了表面多热。每个质量，在:term[赫罗图]{id="physics.astrophysics.hertzsprung-russell-diagram"}（Hertzsprung–Russell diagram）上只有一个位置。
 
@@ -238,7 +238,7 @@ $$
 
 五车二是一颗胀得很大的星，气体很稀，当作理想气体没有人反对。太阳比水还密，克鲁格 60 更密，谁都不信它们还能算理想气体。
 
-气体压得太紧就压不动了，里面不必那么热，也就不该那么亮。照当时的想法，太阳该比曲线暗三四个:term[星等]{id="physics.astrophysics.magnitude"}（magnitude），只有它的十几分之一到四十分之一。所以 1924 年初把它们画上去时，谁都以为这几颗是不该拿来比的星。
+气体压得太紧就压不动了，里面不必那么热，也就不该那么亮。当年讲恒星的一生，靠的正是这个想法：星缩到太密，就越缩越暗。照它说，太阳该比曲线暗三四个:term[星等]{id="physics.astrophysics.magnitude"}（magnitude），只有它的十几分之一到四十分之一。所以 1924 年初把它们画上去时，谁都以为这几颗是不该拿来比的星。
 
 结果太阳和克鲁格 60 都落在线上。这说明它们里面仍旧是理想气体。原子的电子给撞掉了，剩下的小得多，离挤满还远得很，见[维里定理与恒星的负热容](lesson:physics.astrophysics.virial-theorem)第 6 题。
 
@@ -249,7 +249,7 @@ $$
 四个氢核并成一个氦核，质量少掉千分之七。由[质能关系](lesson:physics.special-relativity.mass-energy#thm-mass-energy)，每千克氢放出${0.0071c^2\approx6.4\times10^{14}}$焦。
 
 ::anchor{id="thm-stellar-lifetime"}
-**定理（能亮多久）**　一颗恒星质量是$M$，刚开始烧氢时，氢占质量的$X$。它一共烧得到全部质量的几成，记作$q$。每千克氢放出$\eta$，这段时间里的平均光度是$L$，光全靠烧氢供给。那么它靠氢能亮${t=\frac{qX\eta M}L}$。
+**定理（能亮多久）**　一颗恒星质量是$M$，刚开始烧氢时，氢占质量的$X$。它一共烧得到全部质量的几成，记作$q$。每千克氢放出$\eta$，这段时间里的平均:term[光度]{id="physics.astrophysics.luminosity"}是$L$，光全靠烧氢供给。那么它靠氢能亮${t=\frac{qX\eta M}L}$。
 
 读法：燃料除以开销。两颗星的$q$、$X$大致一样时，能亮多久就看$\frac ML$。
 
@@ -271,7 +271,7 @@ $$
 | 天狼星 | 约$8$亿年 |
 | 角宿一 | 约$560$万年 |
 
-宇宙今年一百三十八亿岁。所以和 B 一样重、成分也像太阳的星，至今没有一颗老死。天狼星那样重的主序星，天上看见的都是后来才生的。
+宇宙今年一百三十八亿岁。所以和 B 一样重、成分也像太阳的星，至今没有一颗老死。天狼星那样重的:term[主序]{id="physics.astrophysics.main-sequence"}星，天上看见的都是后来才生的。
 
 这个比法只准到几倍。细算的模型说，角宿一已经约$1250$万岁，比它「该有」的寿命还长。一个原因是，重的星中间在翻滚，搅得开，烧得到的不止一成。
 
@@ -279,7 +279,7 @@ $$
 
 ### 两头到哪里为止
 
-质光关系两头都有尽头。太轻的星，缩到最后中心也热不到能烧氢，点不着，见[恒星里的核反应](lesson:physics.astrophysics.stellar-fusion)。
+:term[质光关系]{id="physics.astrophysics.mass-luminosity-relation"}两头都有尽头。太轻的星，缩到最后中心也热不到能烧氢，点不着，见[恒星里的核反应](lesson:physics.astrophysics.stellar-fusion)。
 
 太重的星，光压不再能略去，光多得要把外层吹走，见[辐射压强与最重的星](lesson:physics.astrophysics.eddington-limit)。
 
@@ -317,7 +317,7 @@ $$
 
 2007 年由卫星测的光得到，两颗的半径是$2.76$和$2.57$个太阳。两颗中心在天上最近时，看上去隔着${a\cos i\approx4.0}$个太阳半径，小于半径之和$5.3$，大于两者之差。所以挡得住，又挡不全。
 
-**白话**：八十多光年外的两颗星，连望远镜也分不开，一条会分开的暗线加上一点点变暗，就称到了百分之一。
+**白话**：八十多光年外的两颗星，单独一架望远镜分不开。一条会分开的暗线加上一点点变暗，就称到了百分之一。
 
 ### 例 2　由太阳估天狼星
 
@@ -337,12 +337,14 @@ $$
 \frac L{L_\odot}=\frac{2.063^{5.5}}{\sqrt{1.71}}\approx41 .
 $$
 
-量到的$24.7$夹在中间。差的那几倍，是保温层的厚薄。天狼星比太阳稀，也热，$\kappa$只有太阳的三分之一上下，${\frac{8.8}{24.7}\approx0.36}$。可是里面还有自由电子那一份，不会照克拉默斯定律一直降下去。
+量到的$24.7$夹在中间。差的那几倍，是保温层的厚薄。
 
-**白话**：只知道多重、多大，就把亮度估到了两倍以内。天狼星比太阳亮二十几倍，不是它的燃料特别，多半是它更热，裹得又薄。
+天狼星比太阳稀，也热，$\kappa$该小一些。照同形状倒推，约是太阳的${\frac{8.8}{24.7}\approx0.36}$倍。可是里面还有自由电子那一份，不会照克拉默斯定律一直降下去。
+
+**白话**：只知道多重、多大，就把亮度夹在了$9$和$41$之间，量到的正在里面。天狼星比太阳亮二十几倍，不是它的燃料特别，多半是它更热，裹得又薄。
 
 ## 常见误区
 
 - 「知道了质量，就知道亮度，天上的星都一样。」天狼星的伴星和太阳差不多重，亮度只有太阳的约四十分之一。它是:term[白矮星]{id="physics.thermal-physics.white-dwarf"}（white dwarf），不靠热的气体撑着，定理里理想气体的一条就断了。
-- 「既然半径从式子里消掉了，一颗星多大都行。」半径不影响漏多少光，可是影响炉子烧多快。太大了，中心凉，补不上，它就接着缩。停得下来的半径只有一个。
-- 「重的星燃料多，所以活得久。」燃料多一倍，开销却多到十几倍。燃料按 1 次方涨，光度按 3 次方以上涨，越重反而越短命。
+- 「既然半径从式子里消掉了，一颗星多大都行。」半径不影响漏多少光，可是影响炉子烧多快。太大了，中心凉，补不上，它就接着缩。点得着的星，停得下来的半径只有一个。
+- 「重的星燃料多，所以活得久。」燃料多一倍，开销却多到约二十倍。燃料按 1 次方涨，:term[光度]{id="physics.astrophysics.luminosity"}按约 3 次方到 5 次方涨，越重反而越短命。
