@@ -93,9 +93,9 @@ function run(alpha: number, from: number, to: number, b0: number): number {
 export const verification: Verification = {
   lesson: 'physics.quantum-field-theory.asymptotic-freedom',
   notes: {
-    p1: '由零点能直接求和读出每种自旋的系数，凑成 b₀，第一个使 b₀ ≤ 0 的味数是 17，所以最多 16 味。16 味时 b₀ = 1/3，距离是 10^51.71 米，填 52。把 ln 当 lg、忘了 2π 都离得很远。',
-    p2: 'A 自旋 0 的系数是正的，胶子的两种投影里也各有这一份，只是小；B 磁针一份减半以后直接求和，系数是 −4/3，仍是负的；C 电子去掉磁针是 −2/3（带着费米子的负号），带上磁针变 +4/3，磁针那一份的大小是绕圈的 3 倍，不弱；D 味数 0 时 b₀ = 11，比 23/3、7 都大，逐步积分到 1000、10000 吉电子伏都更小；E 力 α_s/r²，近 10 倍时 α_s 减不到四分之一，力大几十倍。',
-    p3: 'F² 直接代。N 由二分求 F²(Q²/N²) = 0.9，得 14.53，取整数 15、写两位有效数字 15 都一样。漏掉「平方」（只用 F）得 7.6、44，判错；用 F ≥ 0.9 得 10。',
+    p1: '由零点能直接求和读出每种自旋的系数，凑成 b₀，第一个使 b₀ ≤ 0 的味数是 17，所以最多 16 味。16 味时 b₀ = 1/3，距离是 10^51.71 米，填 52。题面写明 x 是指数四舍五入（5×10³ 算 4），填 51 是读错了题。把 ln 当 lg、忘了 2π 都离得很远。',
+    p2: 'A 把夸克换成没有自旋的粒子，直接求和的系数之比是 1/4，份数的平方和不变；B 磁针一份减半以后直接求和，系数是 −4/3，仍是负的；C 自旋 3/2、投影 ±3/2、g 因子 2，直接求和得 +52/3，是遮挡，不带费米子的负号才是 −52/3；D 味数 0 时 b₀ = 11，比 23/3、7 都大，逐步积分到 1000、10000 吉电子伏都更小；E 力 α_s/r²，近 10 倍时 α_s 减不到四分之一，力大几十倍。',
+    p3: 'F² 直接代。N 用二分求 F²(1/N²)/F²(4/N²) = 0.073/0.050，得 6.417；另把 4·[ln(1+4u) − ln(1+u)] = ln 1.46（u 是 1/(0.71N²)）逐次代入，得同一个数。照题面填 6.4 判对。直接拿「三成」（比值取 0.7）去算得 6.63，填 6.6 也判对。两个读数各差半成时 N 在 6.0 到 6.9 之间。漏掉「平方」（只用 F）得 7.6、44，判错；把 0.050/0.073 当作 4 处的 F²（不和 1 处比）得 7.5，判错。',
     p4: '三味的强弱由五味经 b、c 两个质量逐步走下来，再推回 Λ₃ 的相对变化。α_s 大 1% 时：取无穷小的比例是 5.92，照整整 1% 算 ln 是 5.86、质量变大 6.03%。照题面两位有效数字，5.9 和 6.0 都应当判对。第二问 1.7。用五味的 b₀ 得 6.9，判错。',
   },
   compute() {
@@ -128,34 +128,42 @@ export const verification: Verification = {
 
     // p2
     const weak = kappa([1, -1], false, 1);
-    const bare = kappa([0.5, -0.5], true, 0);
+    const high = kappa([1.5, -1.5], true, 2);
     const claims = [
-      // A：绕圈的一份（磁针关掉）在胶子身上是 0
-      Math.abs(kappa([1, -1], false, 0)) < 1e-2,
+      // A：换成没有自旋的粒子，仍旧遮挡，剩四分之一（份数的平方和两边一样）
+      zero > 0 && Math.abs(zero / half - 1 / 4) < 5e-3,
       // B：g 因子是 1，变成正的
       weak > 0,
-      // C：总和是遮挡；磁针的一份比绕圈的大；去掉费米子的负号就助威
-      half > 0 && Math.abs(half - bare) > Math.abs(bare) && -half < 0,
+      // C：自旋 3/2 助威，还比胶子狠
+      high < one,
       // D：没有夸克，往高能走降得更快
       [1000, 10000].every((q) => run(0.118, 91.19, q, b0(0)) < run(0.118, 91.19, q, b0(6))),
       // E：近了力反而小
       [2, 10, 100].every((k) => run(0.118, 91.19, 91.19 * k, b0(6)) * k * k < 0.118),
     ];
     agree(weak, -4 / 3, 'g 因子是 1 的胶子', 3e-2);
-    // 审查报告里建议的 C 项（设想电子的 g 因子是 1）：绕圈压过磁针，乘上费米子的负号，成了助威
-    agree(kappa([0.5, -0.5], true, 1), -1 / 6, 'g 因子是 1 的电子', 5e-2);
+    agree(high, 52 / 3, 'g 因子是 2、投影 ±3/2 的自旋 3/2', 3e-2);
 
     // p3
     const form = (q2: number): number => (1 + q2 / 0.71) ** -2;
     const fall = form(1) ** 2 / form(4) ** 2;
     const depth = 1 / form(4) ** 2;
     let low = 1;
-    let high = 1000;
-    while (high - low > 1e-10) {
-      const mid = (low + high) / 2;
-      if (form(4 / mid ** 2) ** 2 < 0.9) low = mid;
-      else high = mid;
+    let wide = 1000;
+    const drop = 0.073 / 0.05;
+    while (wide - low > 1e-10) {
+      const mid = (low + wide) / 2;
+      if ((form(1 / mid ** 2) / form(4 / mid ** 2)) ** 2 > drop) low = mid;
+      else wide = mid;
     }
+    // 另一种算法：4[ln(1+4u) − ln(1+u)] = ln(drop)，u = 1/(0.71N²)，把高次项移到右边逐次代入
+    let u = 0;
+    for (let i = 0; i < 200; i++) u = (Math.log(drop) / 4 - (Math.log1p(4 * u) - Math.log1p(u) - 3 * u)) / 3;
+    agree(1 / Math.sqrt(0.71 * u), wide, 'p3：逐次代入', 1e-8);
+    // 直接拿「三成」去算：填 6.6 要判对
+    const root = 0.7 ** -0.25;
+    const rough = Math.sqrt((4 - root) / (0.71 * (root - 1)));
+    check(rough.toFixed(1) === '6.6' && 6.6 / wide - 1 < 0.04, `p3：拿三成算 ${rough}`);
 
     // p4：由五味走到三味
     const lambda3 = (start: number): number => {
@@ -173,7 +181,7 @@ export const verification: Verification = {
     return {
       p1: { type: 'tuple', value: [flavours, Math.round(x)] },
       p2: { type: 'choice', value: claims.flatMap((ok, i) => (ok ? [i + 1] : [])) },
-      p3: { type: 'tuple', value: [fall, depth, high] },
+      p3: { type: 'tuple', value: [fall, depth, wide] },
       p4: { type: 'tuple', value: [gain, 10 / gain] },
     };
   },

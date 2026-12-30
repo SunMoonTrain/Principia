@@ -5,10 +5,10 @@ title: |
 goal: |
   会把真空当作磁介质算出耦合随能量变的快慢，说明自旋 1 的粒子为什么使耦合变弱，并由一个测得的耦合算出强作用的尺度。
 prerequisites: [physics.quantum-field-theory.non-abelian-gauge-fields, physics.quantum-field-theory.vacuum-polarization, math.analysis.euler-maclaurin]
-minutes: 99
+minutes: 107
 summary: |
   胶子像小磁针，使真空顺磁，强作用越近越弱，由此定出一个能量。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -43,12 +43,14 @@ status: written
 
 把:term[真空]{id="physics.quantum-field-theory.vacuum"}当作这样的介质，光速仍是 1，在哪个惯性系里都一样。所以${\varepsilon\mu_{\mathrm m}=1}$。
 
+后面要给真空加上磁场，那时各个惯性系不再平等，这一条还能用吗？能。$\varepsilon$和$\mu_{\mathrm m}$说的是场很弱时的头一份响应，它们是没有场的真空自己的性质。
+
 于是电和磁成了一件事的两面：
 
 - 遮挡电荷，${\varepsilon>1}$，就有${\mu_{\mathrm m}<1}$。真空是抗磁（diamagnetic）的。
 - 替电荷助威，${\varepsilon<1}$，就有${\mu_{\mathrm m}>1}$。真空是[顺磁](lesson:physics.electromagnetism.magnetization#def-para-dia)（paramagnetic）的。
 
-磁的一边好算，因为匀强的磁场不造粒子，真空安安静静地待着。只要问它的能量。
+磁的一边好算，因为匀强的磁场对电荷不做功，不会像电场那样把粒子对拉出来。（有一种粒子例外，到时候再说。）只要问真空的能量。
 
 介质里，磁场的能量密度是$\frac{B^2}{2\mu_{\mathrm m}}$。加上磁场以后，真空的能量要是多出一点，它就抗磁。要是少一点，它就顺磁。
 
@@ -85,29 +87,31 @@ $$
 
 设有一种自旋 0 的粒子，电荷的大小是$q$，磁场$B$沿$z$方向。沿着磁场，它照样自由地走。横着的一份，能量的平方里原来有$p_\perp^2$，现在换成${(2n+1)qB}$，${n=0,1,2,\dots}$。
 
+这是怎么来的？:term[克莱因-戈尔登方程]{id="physics.quantum-field-theory.klein-gordon-equation"}（Klein–Gordon equation）里，动量的平方换成$(\vb p-q\vb A)^2$。它正是薛定谔方程里动能的$2m$倍。朗道的能级${(n+\frac12)\frac{qB}m}$乘上$2m$，就是这个。
+
 [磁场里的能级](lesson:physics.quantum-mechanics.aharonov-bohm)第 6 题数过，每一级在单位面积里有$\frac{qB}{2\pi}$个状态。
 
 没有磁场时，单位面积里有$\frac{\dd^2p_\perp}{(2\pi)^2}$个，合$\frac{\dd(p_\perp^2)}{4\pi}$个。$p_\perp^2$每一段长$2qB$，里面正好也是$\frac{qB}{2\pi}$个。
 
 所以磁场没有添状态，也没有减。它把每一格里散开的状态，全堆到了格子正中。这就是上面的第一种取法，步长是$2qB$。
 
-接着给每个状态标价。粒子和:term[反粒子]{id="physics.quantum-field-theory.antiparticle"}（antiparticle）各有$\frac12\omega$，合起来是一个$\omega$。横的一份取定为$x$，沿$z$方向加起来，
+接着给每个状态标价。粒子和:term[反粒子]{id="physics.quantum-field-theory.antiparticle"}（antiparticle）各有$\frac12\omega$，合起来是一个$\omega$。横的一份记作$x$，那么${\omega=\sqrt{p_z^2+x}}$。
+
+取定$x$，把沿磁场的各种动量加起来，得到一个函数$F(x)$，它就是试手时的$f$。上面两个修正都只看起点的斜率，所以要的只有$F'(0)$一个数。
+
+可是$\omega$越高越大，全加起来没有尽头，得先说定数哪些。耦合本来就要说明是在哪个能量上量的。那就只问：能量从$\mu$到$\Lambda$这一段的模式，出了多少力？
+
+于是给$\omega$乘上一个开关$h(\omega)$，只放这一段的模式进来：
 
 $$
-F(x)=\int_{-\infty}^\infty\frac{\dd p_z}{2\pi}\,\omega\,h(\omega),\qquad\omega=\sqrt{p_z^2+x} .
+F(x)=\int_{-\infty}^\infty\frac{\dd p_z}{2\pi}\,\omega\,h(\omega),\qquad h(\omega)=w\Bigl(\frac\omega\Lambda\Bigr)-w\Bigl(\frac\omega\mu\Bigr) .
 $$
 
-$h(\omega)$是一个开关，只放能量在$\mu$和$\Lambda$之间的模式进来。它在$\mu$附近平滑地打开，在$\Lambda$附近平滑地关上，两头的形状一样，只差尺子：
+$w$是光滑的函数，在 0 附近恒等于 1，在远处很快降到 0。所以开关在$\mu$附近平滑地打开，在$\Lambda$附近平滑地关上，两头的形状一样，只差尺子。要平滑，是因为一刀切断的函数，不合欧拉-麦克劳林公式的条件。
 
-$$
-h(\omega)=w\Bigl(\frac\omega\Lambda\Bigr)-w\Bigl(\frac\omega\mu\Bigr) .
-$$
+粒子的质量要是比$\mu$小得多，就可以不管，式子里没有写它。磁场也取得弱，$qB$远小于$\mu^2$。
 
-$w$是光滑的函数，在 0 附近恒等于 1，在远处很快降到 0。
-
-为什么这样数：耦合本来就要说明是在哪个能量上量的。那就先问从$\mu$到$\Lambda$这一段的模式出了多少力。粒子的质量要是比$\mu$小得多，就可以不管，式子里没有写它。磁场也取得弱，$qB$远小于$\mu^2$。
-
-要的只有$F$在起点的斜率。把${\omega h(\omega)}$看成$\omega^2$的函数，记作$H(\omega^2)$。对$x$求导，再令${y=p_z^2}$，分部积分一次，端点处$H$都是 0：
+现在求斜率。把${\omega h(\omega)}$看成$\omega^2$的函数，记作$H(\omega^2)$。对$x$求导，再令${y=p_z^2}$，分部积分一次，端点处$H$都是 0：
 
 $$
 F'(0)=\frac1{2\pi}\int_0^\infty\frac{H'(y)}{\sqrt y}\,\dd y=\frac1{4\pi}\int_0^\infty\frac{H(y)}{y^{3/2}}\,\dd y=\frac1{2\pi}\int_0^\infty\frac{h(\omega)}\omega\,\dd\omega .
@@ -131,7 +135,7 @@ $$
 
 ### 自旋 ½：和量过的对一对
 
-自旋$\frac12$的粒子还是一根小磁针。[狄拉克方程那一节](lesson:physics.quantum-field-theory.dirac-equation#thm-dirac-moment)得出，它的 g 因子是 2。[同一节的例 2](lesson:physics.quantum-field-theory.dirac-equation)又给出它在磁场里的能级，磁针顺着磁场的降一个$qB$，逆着的升一个$qB$。
+自旋$\frac12$的粒子还是一根小磁针。[狄拉克方程那一节](lesson:physics.quantum-field-theory.dirac-equation#thm-dirac-moment)得出，它的 g 因子（g-factor）是 2。[同一节的例 2](lesson:physics.quantum-field-theory.dirac-equation)又给出它在磁场里的能级，磁针顺着磁场的降一个$qB$，逆着的升一个$qB$。
 
 于是${(2n+1)qB}$变成了${2nqB}$和${(2n+2)qB}$。原来堆在格子正中的，一半挪到左边，一半挪到右边。最左的一级只有磁针顺着的那一半，别的位置两样都有。这正是第二种取法。
 
@@ -169,7 +173,11 @@ $$
 2qB\sum_nF\bigl((2n+1)qB-2sqB\bigr)=\int_{-2sqB}^\infty F\,\dd x+\frac{(qB)^2}6F'(0)+\cdots
 $$
 
-积分的起点挪了，多出一小条，它是${2sqB\,F(0)-2s^2(qB)^2F'(0)}$。
+积分的起点从 0 挪到了$-2sqB$，多出一小条。在这一条上${F(x)=F(0)+xF'(0)+\cdots}$，所以
+
+$$
+\int_{-2sqB}^0F\,\dd x=2sqB\,F(0)-2s^2(qB)^2F'(0)+\cdots
+$$
 
 把$s$和$-s$加在一起，头一项抵消。所以平均到每个$s$，和比积分多
 
@@ -221,7 +229,7 @@ $$
 
 这是:term[跑动的耦合]{id="physics.quantum-field-theory.running-coupling"}（running coupling）。换一种量法，例如照交换的动量来定，$\frac1\alpha$会差一个常数，一圈的快慢不变。拿电子查，${\kappa=\frac43}$给出${\mu\dv\alpha\mu=\frac{2\alpha^2}{3\pi}}$，和[圈图那一节](lesson:physics.quantum-field-theory.vacuum-polarization#thm-log-running)的一字不差。
 
-凝聚态的[重整化群](lesson:physics.condensed-matter.real-space-renormalization)把尺度越放越大，这里是往高能走，越看越细。两边的箭头相反。
+凝聚态的:term[重整化群]{id="physics.condensed-matter.renormalization-group"}（renormalization group）把尺度越放越大，见[那一节](lesson:physics.condensed-matter.real-space-renormalization)。这里是往高能走，越看越细，两边的箭头相反。
 
 ### 胶子：不遮挡，反而助威
 
@@ -229,9 +237,19 @@ $$
 
 数哪几种投影？这要当心。和那里一样，把带荷的一种记作$W_\mu$，它有四个分量。空间的三个，$s$是$1,0,-1$，时间的一个不受磁针影响，也当作${s=0}$。
 
-可是真的偏振只有两种。约定${\mathcal D_\mu W^\mu=0}$去掉一个${s=0}$的。守住这个约定，还能再改一点，把$W_\mu$添上$\mathcal D_\mu\eta$，只要${\mathcal D_\mu\mathcal D^\mu\eta=0}$。这又去掉一个，它的能级也和自旋 0 的一样。
+四个分量里有多余的，要去掉两份。第一份由约定${\mathcal D_\mu W^\mu=0}$去掉。凭什么去掉的恰好是一个${s=0}$的？
 
-所以两个${s=0}$的全抵消了，只剩${s=\pm1}$。没有质量的粒子本来就只有这两种转法，光子也是。
+磁场匀强时，对那条定理证明里的最后一个方程再取一次$\mathcal D_\nu$。换次序添出来的项，正好和磁针的一项消掉，剩下
+
+$$
+\mathcal D_\nu\mathcal D^\nu(\mathcal D_\mu W^\mu)=0 .
+$$
+
+$\mathcal D_\mu W^\mu$满足的，正是自旋 0 的方程。要求它是 0，去掉的就是一整套自旋 0 的能级，一级不多，一级不少。
+
+第二份是约定里剩下的自由。把$W_\mu$添上$\mathcal D_\mu\eta$，物理不变。只要${\mathcal D_\mu\mathcal D^\mu\eta=0}$，刚才的约定也还守得住。$\eta$满足的又是自旋 0 的方程，这一整套也不算数。
+
+所以两个${s=0}$的全抵消了，只剩${s=\pm1}$。要是忘了抵消，四个分量全数，会得到${\frac13(-11-11+1+1)=-\frac{20}3}$，不对。个数可以拿光来核：没有质量的自旋 1 粒子，偏振只有两种，不是四种。
 
 画:term[费曼图]{id="physics.quantum-field-theory.feynman-diagram"}（Feynman diagram）来算时，这份扣除要另请一种假想的场来做，叫作鬼场（ghost field）。它没有自旋，圈上却照费米子的样子带负号，而且从不出现在外线上。这里只说有这件事，不推。
 
@@ -277,7 +295,9 @@ $$
 
 边界情况：它只减小得像对数的倒数。从 91 吉电子伏到 7000 吉电子伏，$\alpha_s$才从$0.118$降到约$0.075$。
 
-朗道漏了什么，现在看得清了。他的算式没有错，错在推广到一切场论。世上还有自旋 1、自己又带着所传的那种荷的粒子，它的磁针压过了绕圈。光子不带电，所以电磁里看不到这件事。
+朗道漏了什么，现在看得清了。他的算式没有错，错在推广到一切场论。世上还有自旋 1、自己又带着所传的那种荷的粒子，它的磁针压过了绕圈。
+
+光子自己不带电。带电的、自旋 1 的基本粒子，那时一种也没有找到，所以电磁里没有露出马脚。
 
 1973 年，格罗斯（David Gross）和维尔切克（Frank Wilczek）写明了这件事。同一期杂志上，波利策（David Politzer）也写了。三人得了 2004 年的诺贝尔奖。在他们以前，有人碰见过这个负号，见第 5 题。
 
@@ -286,7 +306,7 @@ $$
 倒过来，往低能走，$\alpha_s$越来越大。[跑动的定理](lesson:physics.quantum-field-theory.asymptotic-freedom#thm-qcd-running)可以写成${\dv{(1/\alpha_s)}{\ln\mu}=\frac{b_0}{2\pi}}$，所以$\frac1{\alpha_s}$对$\ln\mu$是一条直线。直线总要碰到 0。
 
 ::anchor{id="def-qcd-scale"}
-只算一圈，味数不变时，把强作用的跑动写成${\alpha_s(Q)=\frac{2\pi}{b_0\ln(Q/\Lambda)}}$。这里的能量$\Lambda$叫作:term[强作用的尺度]{id="physics.quantum-field-theory.qcd-scale"}（QCD scale）。由任何一个能量$Q$上的$\alpha_s$都能算出它，${\Lambda=Q\,e^{-2\pi/(b_0\alpha_s(Q))}}$，得数相同。
+只算一圈，味数不变、$b_0$是正的，把强作用的跑动写成${\alpha_s(Q)=\frac{2\pi}{b_0\ln(Q/\Lambda)}}$。这里的能量$\Lambda$叫作:term[强作用的尺度]{id="physics.quantum-field-theory.qcd-scale"}（QCD scale）。由任何一个能量$Q$上的$\alpha_s$都能算出它，${\Lambda=Q\,e^{-2\pi/(b_0\alpha_s(Q))}}$，得数相同。
 
 读法：整条曲线只剩一个数要量，这个数是能量。
 
@@ -304,7 +324,7 @@ $$
 
 往下跨过一味夸克的质量，它就不再出力，$b_0$要换，$\Lambda$也跟着换，好让$\alpha_s$两边接得上。换到三味，$\Lambda$约是$0.14$吉电子伏。
 
-它的准数要看算到几圈、$\alpha_s$照哪种约定定义。2026 年发表的一个格点计算，照通行的约定算到更多圈，得到三味的$\Lambda$是${344\pm8}$兆电子伏。
+它的准数要看算到几圈、$\alpha_s$照哪种约定定义。2026 年发表的一个格点计算，照通行的约定算到更多圈，得到三味的$\Lambda$是${344\pm9}$兆电子伏。
 
 $e^{-2\pi/(b_0\alpha_s)}$这个样子见过。[克莱因佯谬](lesson:physics.quantum-field-theory.klein-paradox#thm-pair-exponent)里，弱电场造粒子对的机会也是「一除以小数」放在指数上。$\alpha_s$很小时它小得出奇，可是照$\alpha_s$的幂展开，每一项的系数都是 0。一阶一阶地加，永远加不出$\Lambda$。
 
@@ -312,7 +332,7 @@ $e^{-2\pi/(b_0\alpha_s)}$这个样子见过。[克莱因佯谬](lesson:physics.q
 
 重的几味:term[夸克]{id="physics.quantum-field-theory.quark"}几乎不出力，s 夸克也先放下。再把 u、d 夸克的质量当作 0，强作用里就只剩一个能量$\Lambda$。质子的质量只能是$\Lambda$乘一个没有单位的数。
 
-真的质子重 938 兆电子伏。两个 u、一个 d 合起来只有约 9 兆电子伏，占百分之一。这两味的质量真要变成 0，质子也只轻百分之五六。
+真的质子重 938 兆电子伏。两个 u、一个 d 合起来只有约 9 兆电子伏，占百分之一。这两味的质量真要变成 0，质子大约也只轻百分之五到七。
 
 所以那五十九公斤，主要是关在质子、中子里的能量。夸克跑动要能量，:term[胶子]{id="physics.quantum-field-theory.gluon"}的场也带着能量。照${E=mc^2}$，能量上了秤就是质量。
 
@@ -320,13 +340,15 @@ $e^{-2\pi/(b_0\alpha_s)}$这个样子见过。[克莱因佯谬](lesson:physics.q
 
 ## 几何图像
 
-![横轴是能量，从 1 到 10000 吉电子伏，每格 10 倍。纵轴是强作用的耦合，从 0 到 0.4。蓝色的曲线从左上往右下降，先陡后缓，1.5 吉电子伏处约 0.3，100 吉电子伏处约 0.12，7000 吉电子伏处约 0.075。八个圆点带着误差线：1.78 处 0.33，在曲线上方，7.5 和 9.46 处约 0.19，略高于曲线，91 处在曲线上，433 到 2081 之间有四个，都贴着曲线](alpha-s.svg)
+![横轴是能量，从 1 到 10000 吉电子伏，每格 10 倍。纵轴是强作用的耦合，从 0 到 0.4。蓝色的曲线从左上往右下降，先陡后缓，1.5 吉电子伏处约 0.3，100 吉电子伏处约 0.12，7000 吉电子伏处约 0.075。八个圆点带着误差线：1.78 处 0.33，在曲线上方，7.5 处约 0.19，9.46 处约 0.18，都略高于曲线，91 处在曲线上，433 到 2081 之间有四个，都贴着曲线](alpha-s.svg)
 
 蓝线只由${\alpha_s(91.19\,\mathrm{GeV})=0.118}$一个数和$b_0$画出，跨过 b、t :term[夸克]{id="physics.quantum-field-theory.quark"}的质量时换味数。左边四个圆点取自 2009 年的一份汇总，右边四个是 CMS 组 2024 年由质子对撞的喷注（jet）定出的。
 
-低能一头，圆点比蓝线高，因为只算了一圈。算到更多圈，差别就合上了。照粒子数据组 2025 年的汇总，${\alpha_s(M_Z)=0.1180\pm0.0009}$，$M_Z$是$Z$粒子的质量，量过的能量已经到了 7000 吉电子伏。上面说的那个格点计算给出${0.1187\pm0.0006}$，两边合得上。
+低能一头，圆点比蓝线高，因为只算了一圈。算到更多圈，差别就合上了。照粒子数据组 2025 年的汇总，${\alpha_s(M_Z)=0.1180\pm0.0009}$，$M_Z$是$Z$粒子的质量，量过的能量已经到了 7000 吉电子伏。上面说的那个格点计算给出${0.1188\pm0.0006}$，两边合得上。
 
-:term[胶子]{id="physics.quantum-field-theory.gluon"}带不带:term[颜色]{id="physics.quantum-field-theory.color-charge"}，也有人直接量过。正负电子撞出四股喷注时，各股之间的角度认得出胶子放胶子。定理里的 11 其实是$\frac{11}3$乘颜色的种数 3，由四股喷注等数据定出的这个 3 是${2.89\pm0.21}$。胶子要是像光子一样不带荷，它该是 0。
+:term[胶子]{id="physics.quantum-field-theory.gluon"}带不带:term[颜色]{id="physics.quantum-field-theory.color-charge"}，也有人专门量过。定理里的 11 其实是$\frac{11}3$乘颜色的种数 3。正负电子撞出的喷注有多少、排成什么样子、随能量怎样变，都和这个 3 有关。把它当作未知数，拿这些数据一起去定，得到${2.89\pm0.21}$。
+
+胶子要是像光子一样不带荷，这个数该是 0。
 
 ## 例题
 
