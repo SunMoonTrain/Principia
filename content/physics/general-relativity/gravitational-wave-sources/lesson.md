@@ -13,7 +13,7 @@ status: reviewed
 
 ## 这一节要回答的问题
 
-1974 年，赫尔斯（Russell Hulse）和泰勒（Joseph Taylor）发现了一对互相绕着转的:term[中子星]{id="physics.astrophysics.neutron-star"}（neutron star）。其中一颗是脉冲星（pulsar），脉冲准得像钟，把轨道的样子一点一点报告过来。它们每 7 小时 45 分绕一圈。
+1974 年，赫尔斯（Russell Hulse）和泰勒（Joseph Taylor）发现了一对互相绕着转的:term[中子星]{id="physics.astrophysics.neutron-star"}（neutron star）。其中一颗是:term[脉冲星]{id="physics.astrophysics.pulsar"}（pulsar），脉冲准得像钟，把轨道的样子一点一点报告过来。它们每 7 小时 45 分绕一圈。
 
 往后几十年，绕一圈的时间一直在变短，轨道每年缩小约$3.5$米。周围没有什么东西拖住它们。轨道的能量去了哪里？
 
@@ -448,7 +448,7 @@ $$
 \frac{|\dot T|\,t^2}{2T}\approx39\ \mathrm s .
 $$
 
-每年$76$微秒，听着小得没法量。可是三万多圈攒下来，就是大半分钟，脉冲星的脉冲又能定到远比这细的时刻。
+每年$76$微秒，听着小得没法量。可是三万多圈攒下来，就是大半分钟，:term[脉冲星]{id="physics.astrophysics.pulsar"}的脉冲又能定到远比这细的时刻。
 
 实际就是这样量的。量到的周期变化，先要扣掉一小份。这对星和太阳都绕着银河系转，加速度不同，周期就看着在变，约占百分之一。
 
