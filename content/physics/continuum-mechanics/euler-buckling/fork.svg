@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 320" width="620" height="320" font-size="14" fill="currentColor">
+  <line x1="70" y1="24" x2="70" y2="276" stroke="currentColor" stroke-width="1.2"/>
+  <line x1="70" y1="276" x2="530" y2="276" stroke="currentColor" stroke-width="1.2"/>
+  <g stroke="currentColor" stroke-width="1.2">
+    <line x1="64" y1="70" x2="70" y2="70"/><line x1="64" y1="150" x2="70" y2="150"/><line x1="64" y1="230" x2="70" y2="230"/>
+    <line x1="270" y1="276" x2="270" y2="282"/><line x1="470" y1="276" x2="470" y2="282"/>
+  </g>
+  <g text-anchor="end">
+    <text x="58" y="75">10%</text><text x="58" y="155">0</text><text x="58" y="235">10%</text>
+  </g>
+  <text x="70" y="298" text-anchor="middle">0</text>
+  <text x="270" y="298" text-anchor="middle">0.5</text>
+  <text x="470" y="298" text-anchor="middle">1</text>
+  <text x="530" y="314" text-anchor="end">压力是临界载荷的几倍</text>
+  <text x="80" y="20">正中间偏出多少（占杆长）</text>
+  <line x1="70" y1="150" x2="470" y2="150" stroke="var(--accent, #2563eb)" stroke-width="3"/>
+  <line x1="470" y1="150" x2="530" y2="150" stroke="var(--accent, #2563eb)" stroke-width="2.4" stroke-dasharray="6 5"/>
+  <g fill="none" stroke="var(--accent, #2563eb)" stroke-width="3">
+    <path d="M470 150L470 144L470.1 138L470.2 132L470.4 126L470.7 120L471 114L471.4 108L471.8 102L472.2 96L472.8 90L473.4 84L474 78L474.7 72L475.4 66L476.2 60L477.1 54L478 48L479 42L480 36L481.1 30"/>
+    <path d="M470 150L470 156L470.1 162L470.2 168L470.4 174L470.7 180L471 186L471.4 192L471.8 198L472.2 204L472.8 210L473.4 216L474 222L474.7 228L475.4 234L476.2 240L477.1 246L478 252L479 258L480 264L481.1 270"/>
+  </g>
+  <g fill="none" stroke="#d97706" stroke-width="2.4">
+    <path d="M70 142L104.5 141.2L136.1 140.4L164.9 139.5L191.3 138.5L215.4 137.4L237.4 136.2L257.5 135L275.9 133.5L292.7 132L308.1 130.3L322.1 128.4L335 126.4L346.8 124.1L357.5 121.7L367.4 119L376.5 116.1L384.8 112.9L392.4 109.4L399.5 105.5L406 101.3L412 96.7L417.7 91.7L422.9 86.2L427.9 80.2L432.6 73.6L437.1 66.4L441.5 58.5L445.7 49.8L450 40.4L454.4 30"/>
+    <path d="M70 126L90.9 124.7L110.8 123.3L129.6 121.8L147.5 120.3L164.4 118.6L180.5 116.9L195.7 115.1L210.2 113.1L223.9 111.1L236.9 109L249.3 106.7L261 104.3L272.2 101.8L282.8 99.1L292.9 96.3L302.5 93.4L311.6 90.3L320.3 87L328.6 83.5L336.6 79.8L344.1 76L351.4 71.9L358.3 67.6L365 63L371.4 58.2L377.6 53.2L383.6 47.8L389.5 42.2L395.1 36.3L400.7 30"/>
+  </g>
+  <text x="170" y="96" fill="#d97706">原来歪 3%</text>
+  <text x="377" y="109" text-anchor="end" fill="#d97706">原来歪 1%</text>
+  <text x="250" y="176" text-anchor="middle" fill="var(--accent, #2563eb)">笔直的杆</text>
+  <text x="492" y="60" fill="var(--accent, #2563eb)">弯向一边</text>
+  <text x="492" y="246" fill="var(--accent, #2563eb)">弯向另一边</text>
+</svg>

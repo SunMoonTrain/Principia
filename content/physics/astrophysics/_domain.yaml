@@ -467,6 +467,24 @@ glossary:
       恒星深处，光走一小步就给挡一次，能量由热处慢慢渗向冷处。气体越不透明，同样的冷热差渗出的越少。
     definedIn: physics.astrophysics.radiative-transfer
     anchor: thm-radiative-diffusion
+  - id: physics.astrophysics.eclipsing-binary
+    zh: |
+      食双星
+    en: |
+      eclipsing binary
+    brief: |
+      两颗星互相绕着转，从地球看去轮流挡住对方，亮度按时暗下去。配上谱线的速度，能称出质量，也能量出大小。
+    definedIn: physics.astrophysics.mass-luminosity
+    anchor: def-eclipsing-binary
+  - id: physics.astrophysics.mass-luminosity-relation
+    zh: |
+      质光关系
+    en: |
+      mass–luminosity relation
+    brief: |
+      主序上的恒星质量越大，光度越大。太阳附近，光度约和质量的 4 到 5 次方成正比。白矮星、老了胀大的星不在此列。
+    definedIn: physics.astrophysics.mass-luminosity
+    anchor: def-mass-luminosity-relation
   - id: physics.astrophysics.cosmic-rays
     zh: |
       宇宙线
