@@ -342,6 +342,6 @@ glossary:
     en: |
       winner's curse
     brief: |
-      读数超过一条线才登出来，登出来的读数平均起来就比真的差别大。小试验里往往偏得厉害。
+      读数的期望就是真的差别，可是超过一条线的才登出来。有的过不了线时，登出来的平均起来就比真的差别大。
     definedIn: math.statistics.multiple-comparisons
     anchor: def-winners-curse
