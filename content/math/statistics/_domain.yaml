@@ -206,3 +206,41 @@ glossary:
       两种说法都写死时，把另一种说法对原假设的似然比够大的数据划进拒绝的一边。冤枉不比它多的规矩里，它放过的概率最小。
     definedIn: math.statistics.hypothesis-tests
     anchor: thm-neyman-pearson
+  - id: math.statistics.likelihood-function
+    zh: |
+      似然函数
+    en: |
+      likelihood function
+    brief: |
+      把看见的数据固定住，它出现的概率（连续时用密度）当作参数的函数来看，简称似然。它不是参数的概率，只拿来互相比。
+    definedIn: math.statistics.maximum-likelihood
+    anchor: def-likelihood-function
+  - id: math.statistics.maximum-likelihood-estimate
+    zh: |
+      极大似然估计
+    en: |
+      maximum likelihood estimate
+    abbr: |
+      MLE
+    brief: |
+      在允许的范围里使似然最大的参数，也指这样估的算法。最大值可能不止一处，也可能没有。它不一定不偏。
+    definedIn: math.statistics.maximum-likelihood
+    anchor: def-maximum-likelihood-estimate
+  - id: math.statistics.log-likelihood
+    zh: |
+      对数似然
+    en: |
+      log-likelihood
+    brief: |
+      似然的自然对数，似然大于 0 的地方才有。读数独立时，它是各个读数的概率（或密度）的对数之和。
+    definedIn: math.statistics.maximum-likelihood
+    anchor: def-log-likelihood
+  - id: math.statistics.censored-data
+    zh: |
+      删失数据
+    en: |
+      censored data
+    brief: |
+      只知道结果超过某个数、不知道确切是多少的数据，严格说是右删失。例如停止观察时还没有坏的灯。
+    definedIn: math.statistics.maximum-likelihood
+    anchor: def-censored-data
