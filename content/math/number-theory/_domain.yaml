@@ -75,7 +75,7 @@ glossary:
     brief: |
       $\mu(1)=1$；$n$是$k$个不同素数之积时，$\mu(n)=(-1)^k$；$n$能被某个素数的平方整除时，$\mu(n)=0$。
     definedIn: math.number-theory.arithmetic-functions
-    anchor: def-mobius-function
+    anchor: def-mobius
   - id: math.number-theory.mobius-inversion
     zh: |
       莫比乌斯反演
@@ -93,4 +93,4 @@ glossary:
     brief: |
       $\Lambda(n)$：$n=p^k$（$p$是素数，$k$是正整数）时取$\ln p$，别的正整数处取 0。它对$n$的因数求和是$\ln n$。
     definedIn: math.number-theory.arithmetic-functions
-    anchor: def-mangoldt-function
+    anchor: def-mangoldt

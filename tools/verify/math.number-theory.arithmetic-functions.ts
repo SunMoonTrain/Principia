@@ -2,9 +2,9 @@
 // 只按题意计算，不读标准答案；比对在 lib.ts 的 runVerification 里做。
 // 单独运行：npx tsx tools/verify/math.number-theory.arithmetic-functions.ts
 //
-// p1 把 1184 的真因数逐个试除加起来，再从得到的数加回去，看回不回得到 1184。
-// p2 五个选项各乘上 5040，逐个试除数因数。
-// p3 真的把 n! 乘出来（大整数），数末尾的零，n 一直取到零的个数过 100。
+// p1 从 12496 起，逐个试除求真因数之和，一直换到它重新出现；再用素因数分解的公式重走一遍。
+// p2 两个户数各逐个试除数因数；再由素因数分解里的次数算一遍。
+// p3 从 8121 起逐个乘上去，把乘进来的 5 一个个数；再真的把 n! 乘出来（大整数），数末尾的零。
 // p4 从 2 号柜起逐个定：前面叫谁已经定了，k 号柜此刻是开是关就知道，k 号学生叫不叫没有选择余地；
 //    100 以内、叫的人编号都不超过 100，所以解恰好一个。再照名单真拨一遍柜门。
 //
@@ -28,33 +28,77 @@ const divisors = (n: number): number[] => {
 };
 const sum = (a: number[]): number => a.reduce((s, x) => s + x, 0);
 
-/** p1：真因数之和，再验证是一对。 */
-function partner(n: number): number {
-  const m = sum(divisors(n)) - n;
-  check(m !== n && sum(divisors(m)) - m === n, `p1：${n} 和 ${m} 不是一对`);
-  return m;
+/** 素因数分解：[素数, 次数]。 */
+function factorize(n: number): [number, number][] {
+  const out: [number, number][] = [];
+  let m = n;
+  for (let p = 2; p * p <= m; p++) {
+    let a = 0;
+    for (; m % p === 0; m /= p) a++;
+    if (a) out.push([p, a]);
+  }
+  if (m > 1) out.push([m, 1]);
+  return out;
+}
+const sigmaByFactors = (n: number): number =>
+  factorize(n).reduce((s, [p, a]) => (s * (p ** (a + 1) - 1)) / (p - 1), 1);
+const tauByFactors = (n: number): number => factorize(n).reduce((s, [, a]) => s * (a + 1), 1);
+
+/** p1：不断换成真因数之和，回到出发的数为止，返回一路上的数（末尾就是出发的数）。 */
+function aliquotCycle(start: number, sigmaOf: (n: number) => number): number[] {
+  const path = [start];
+  do {
+    const n = path[path.length - 1] as number;
+    path.push(sigmaOf(n) - n);
+    check(path.length < 100, 'p1：走了 100 步还没有回来');
+  } while (path[path.length - 1] !== start);
+  return path;
+}
+function returnTime(start: number): number {
+  const path = aliquotCycle(start, (n) => sum(divisors(n)));
+  check(path.join() === aliquotCycle(start, sigmaByFactors).join(), 'p1：两种算法不一样');
+  return path.length - 1;
 }
 
-/** p2：乘哪一个因数最多，返回第几项（从 1 起）；并列就报错。 */
-function bestFactor(base: number, factors: number[]): number {
-  const counts = factors.map((k) => divisors(base * k).length);
-  const top = Math.max(...counts);
-  check(counts.filter((c) => c === top).length === 1, 'p2：最多的不止一个');
-  return counts.indexOf(top) + 1;
+/** p2：因数的个数，两种算法。 */
+function countDivisors(n: number): number {
+  const count = divisors(n).length;
+  check(count === tauByFactors(n), 'p2：两种算法不一样');
+  return count;
 }
 
-/** p3：0 到 limit 里，哪些数不是任何 n! 末尾零的个数。 */
+/** p3：末尾的零第一次不少于 target 个时的 n 和零的个数。start! 的末尾有 have 个零。 */
+function firstWithZeros(start: number, have: number, target: number): [number, number] {
+  let [n, zeros] = [start, have];
+  while (zeros < target) {
+    n++;
+    for (let m = n; m % 5 === 0; m /= 5) zeros++;
+  }
+  return [n, zeros];
+}
+const trailingZeros = (s: string): number => s.length - s.replace(/0+$/, '').length;
+/** 0 到 limit 里，哪些数不是任何 n! 末尾零的个数。 */
 function missedZeros(limit: number): number[] {
   const seen = new Set<number>();
   let factorial = 1n;
   for (let n = 1n; ; n++) {
-    const digits = factorial.toString();
-    const zeros = digits.length - digits.replace(/0+$/, '').length;
+    const zeros = trailingZeros(factorial.toString());
     if (zeros > limit) break;
     seen.add(zeros);
     factorial *= n;
   }
   return Array.from({ length: limit + 1 }, (_, k) => k).filter((k) => !seen.has(k));
+}
+/** 把 8125! 真的乘出来，核 8120! 到 8125! 末尾零的个数。 */
+function checkBigFactorials(): void {
+  let factorial = 1n;
+  for (let n = 1; n <= 8125; n++) {
+    factorial *= BigInt(n);
+    if (n >= 8119) {
+      const expected = n === 8119 ? 2025 : n === 8125 ? 2030 : 2026;
+      check(trailingZeros(factorial.toString()) === expected, `p3：${n}! 末尾的零`);
+    }
+  }
 }
 
 /** p4：只留 1 号开着，逐个柜子推出该叫谁。 */
@@ -136,6 +180,11 @@ function checkLesson(): void {
     check(sigma(a) === a + b && sigma(b) === a + b, '亲和数');
   }
   check(9 * 2 ** 5 - 1 === 287 && !isPrime(287), '例 1：n = 3');
+  const small = Array.from({ length: 2500 }, (_, i) => i + 2).filter((n) => {
+    const m = sigma(n) - n;
+    return m > n && sigma(m) - m === n;
+  });
+  check(small.join() === '220,1184' && sigma(1184) - 1184 === 1210, '例 1：第二小的一对');
   // 例 2：4 个字母、长 6 的词逐个转，数转得出六个不同词的；三个字母的密码本真造出一本 20 个词的
   let free = 0;
   for (let w = 0; w < 4 ** 6; w++) {
@@ -171,7 +220,11 @@ const carries = (a: number, b: number, p: number): number => {
 };
 
 function checkOtherNumbers(): void {
+  check(aliquotCycle(14316, sigmaByFactors).length === 29, 'p1：14316 那一圈有 28 步');
   check(sigma(5040) === 19344 && tau(5040) === 60 && 11 * 458 === 5038, 'p2');
+  check([3, 4, 5, 6, 7, 8, 9, 10, 12].every((k) => 5038 % k !== 0), 'p2：5038 除不尽的');
+  checkBigFactorials();
+  check(missedZeros(100).length === 19, 'p3：0 到 100 里跳过 19 个');
   check([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12].every((k) => 5040 % k === 0) && 5040 % 11 !== 0, 'p2：1 到 12');
   // p5
   for (const p of [2, 3, 5, 7])
@@ -185,7 +238,7 @@ function checkOtherNumbers(): void {
   check((758).toString(3) === '1001002', 'p5：758');
   const c = (p: number): number => Math.log((p + 1) / 2) / Math.log(p);
   const exponent = c(3) + c(5) + c(7) - 2;
-  check(exponent.toFixed(3) === '0.026' && exponent + c(11) - 1 < 0, 'p5：指数');
+  check(exponent.toFixed(3) === '0.026' && (exponent + c(11) - 1).toFixed(2) === '-0.23', 'p5：指数');
   // p6
   const cubeSum = (p: number): bigint => BigInt(1 + p) * BigInt(1 + p * p);
   const product = [2, 3, 5, 13, 41, 47].map(cubeSum).reduce((a, b) => a * b, 1n);
@@ -195,6 +248,26 @@ function checkOtherNumbers(): void {
       const root = BigInt(Math.round(Math.sqrt(Number(cubeSum(p)))));
       check((root * root === cubeSum(p)) === (p === 7), 'p6：底数是素数的只有 7');
     }
+  const cubeIsGood = (n: number): boolean => {
+    let s = 1n;
+    for (const [p, a] of factorize(n)) {
+      let share = 1n;
+      for (let i = 0; i < 3 * a; i++) share = share * BigInt(p) + 1n;
+      s *= share;
+    }
+    let r = BigInt(Math.floor(Math.sqrt(Number(s))));
+    while (r * r > s) r--;
+    while ((r + 1n) * (r + 1n) <= s) r++;
+    return r * r === s;
+  };
+  check([7, 751530, 4730879, 5260710, 7 * 4730879, 37200735, 7 * 37200735].every(cubeIsGood), 'p6：合格的底数');
+  check(17 * 31 * 47 * 191 === 4730879 && !cubeIsGood(751530 * 4730879), 'p6：751530 和 4730879 不能相乘');
+  const sixth = [0, 1, 2, 3, 4, 5, 6].reduce((s, i) => s + 47 ** i, 0);
+  check(sixth === 11013546097 && 104945 ** 2 < sixth && sixth < 104946 ** 2, 'p6：47 的六次方那一份');
+  const lastDigits = [0, 1, 2, 3, 4, 5, 6].map((i) => 47 ** i % 10);
+  check(lastDigits.join() === '1,7,9,3,1,7,9' && sum(lastDigits) === 37 && sixth % 10 === 7, 'p6：七项的末位');
+  const squareEnds = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((x) => (x * x) % 10));
+  check([...squareEnds].sort().join() === '0,1,4,5,6,9', 'p6：平方数的末位');
   // p7
   const d = 9 * 49 * 121 * 169 * 22021;
   check(d === 198585576189 && 13 * 57 * 133 * 183 * 22022 === 2 * d && 19 * 19 * 61 === 22021, 'p7');
@@ -208,18 +281,18 @@ function checkOtherNumbers(): void {
 export const verification: Verification = {
   lesson: 'math.number-theory.arithmetic-functions',
   notes: {
-    p1: '试除求真因数之和，来回各算一次。',
-    p2: '五个户数逐个试除数因数。',
-    p3: '用大整数把 n! 乘出来，数末尾的零。',
+    p1: '试除求真因数之和，一直换到 12496 重新出现；另用分解的公式重走。',
+    p2: '两个户数逐个试除数因数；另由次数算。',
+    p3: '从 8120! 的 2026 个零起逐个乘，数新添的 5；另用大整数把 8125! 乘出来，数末尾的零。',
     p4: '从小到大逐柜推出该不该叫，再真拨一遍。',
   },
   compute() {
     checkLesson();
     checkOtherNumbers();
     return {
-      p1: { type: 'number', value: partner(1184) },
-      p2: { type: 'choice', value: [bestFactor(5040, [9, 10, 11, 12, 16])] },
-      p3: { type: 'number', value: missedZeros(100).length },
+      p1: { type: 'number', value: returnTime(12496) },
+      p2: { type: 'tuple', value: [countDivisors(5040 - 2), countDivisors(5040 * 11)] },
+      p3: { type: 'tuple', value: firstWithZeros(8120, 2026, 2027) },
       p4: { type: 'number', value: callList(100).length },
     };
   },
