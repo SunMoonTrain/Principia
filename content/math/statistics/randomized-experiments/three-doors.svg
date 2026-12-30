@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" width="680" height="260" font-size="15" fill="currentColor">
+  <!-- 一个试验从左到右的流程：愿意参加的人、抽签、治和不治、比结果。带圈的 1、2、3 是三道门。 -->
+  <defs>
+    <marker id="flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="currentColor" />
+    </marker>
+  </defs>
+  <g fill="none" stroke="currentColor" stroke-width="1.6">
+    <rect x="16" y="108" width="124" height="44" rx="6" />
+    <path d="M278 88 L328 130 L278 172 L228 130 z" />
+    <rect x="388" y="28" width="84" height="44" rx="6" />
+    <rect x="388" y="188" width="84" height="44" rx="6" />
+    <rect x="554" y="108" width="112" height="44" rx="6" />
+    <line x1="140" y1="130" x2="226" y2="130" marker-end="url(#flow)" />
+    <line x1="303" y1="109" x2="386" y2="58" marker-end="url(#flow)" />
+    <line x1="303" y1="151" x2="386" y2="202" marker-end="url(#flow)" />
+    <line x1="472" y1="50" x2="576" y2="106" marker-end="url(#flow)" />
+    <line x1="472" y1="210" x2="576" y2="154" marker-end="url(#flow)" />
+  </g>
+  <g text-anchor="middle">
+    <text x="78" y="135">愿意参加的人</text>
+    <text x="278" y="135">抽签</text>
+    <text x="430" y="55">治</text>
+    <text x="430" y="215">不治</text>
+    <text x="610" y="135">比两组的结果</text>
+  </g>
+  <g fill="none" stroke-width="2" style="stroke: var(--accent, #2563eb)">
+    <circle cx="183" cy="102" r="12" />
+    <circle cx="430" cy="116" r="12" />
+    <circle cx="514" cy="116" r="12" />
+  </g>
+  <g text-anchor="middle" style="fill: var(--accent, #2563eb)">
+    <text x="183" y="107">1</text>
+    <text x="183" y="80">谁进来</text>
+    <text x="430" y="121">2</text>
+    <text x="430" y="150">谁知道</text>
+    <text x="514" y="121">3</text>
+    <text x="514" y="150">谁退出</text>
+  </g>
+</svg>
