@@ -72,7 +72,7 @@ $$
 
 开头的第一个问题，这里就有了答案。一层被压紧，压强升高，就去推旁边的一层，旁边的又被压紧，再推下一层。这样推着就能传下去，不需要绳子去拉。
 
-不计黏性的流体对接触面只能垂直地推。两层横着错开时，没有力把它们拉回来，所以其中的声音只能是纵波。固体里还能传:term[横波]{id="physics.oscillations-waves.transverse-wave"}（transverse wave）。
+不计黏性的流体对接触面只能垂直地推。两层横着错开时，没有力把它们拉回来，所以其中的声音只能是纵波。固体里还能传:term[横波]{id="physics.oscillations-waves.transverse-wave"}（transverse wave），见[弹性波与地核](lesson:physics.continuum-mechanics.elastic-waves#def-p-s-waves)。
 
 边界情况：振幅很大时，波形越传越陡，最后出现压强的突变（见[非线性一阶方程与激波](lesson:math.pde.burgers-shocks)）。三维的情形见[平面波与球面波](lesson:physics.oscillations-waves.waves-in-3d)。
 

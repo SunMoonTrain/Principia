@@ -70,7 +70,7 @@ $$
 \Bigl|\int_{-\infty}^{+\infty}f^*g\,\dd x\Bigr|^2\le\int_{-\infty}^{+\infty}|f|^2\,\dd x\cdot\int_{-\infty}^{+\infty}|g|^2\,\dd x .
 $$
 
-边界情况：再放宽一些，例外的点可以有无穷多个。有的函数在每个有理点上都不是 0，平方以后，:term[黎曼积分]{id="math.analysis.riemann-integral"}（Riemann integral）照样等于 0。这时要说「几乎处处」（almost everywhere）是 0。意思是，不为 0 的点可以用一列区间盖住，区间的总长要多小有多小。
+边界情况：再放宽一些，例外的点可以有无穷多个。有的函数在每个:term[有理点]{id="math.number-theory.rational-point"}（rational point）上都不是 0，平方以后，:term[黎曼积分]{id="math.analysis.riemann-integral"}（Riemann integral）照样等于 0。这时要说「几乎处处」（almost everywhere）是 0。意思是，不为 0 的点可以用一列区间盖住，区间的总长要多小有多小。
 
 ### 希尔伯特空间
 

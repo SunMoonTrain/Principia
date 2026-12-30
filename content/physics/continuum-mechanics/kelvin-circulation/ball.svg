@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 322" width="660" height="322" font-size="14" fill="currentColor">
+  <circle cx="165" cy="150" r="60" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.4"/>
+  <path d="M495 90A60 60 0 0 0 495 210Z" fill="currentColor" fill-opacity="0.05"/>
+  <path d="M495 90A60 60 0 0 1 495 210Z" fill="currentColor" fill-opacity="0.3"/>
+  <circle cx="495" cy="150" r="60" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <g stroke="var(--accent, #2563eb)" stroke-width="2">
+    <line x1="255" y1="150" x2="238" y2="150"/>
+    <line x1="75" y1="150" x2="92" y2="150"/>
+    <line x1="165" y1="254" x2="165" y2="223"/>
+    <line x1="165" y1="71" x2="165" y2="78"/>
+    <line x1="235.7" y1="220.7" x2="216.6" y2="201.6"/>
+    <line x1="94.3" y1="220.7" x2="113.4" y2="201.6"/>
+    <line x1="221.6" y1="93.4" x2="216.6" y2="98.4"/>
+    <line x1="108.4" y1="93.4" x2="113.4" y2="98.4"/>
+    <line x1="585" y1="150" x2="568" y2="150"/>
+    <line x1="405" y1="150" x2="422" y2="150"/>
+    <line x1="495" y1="254" x2="495" y2="223"/>
+    <line x1="495" y1="71" x2="495" y2="78"/>
+    <line x1="565.7" y1="220.7" x2="546.6" y2="201.6"/>
+    <line x1="424.3" y1="220.7" x2="443.4" y2="201.6"/>
+    <line x1="551.6" y1="93.4" x2="546.6" y2="98.4"/>
+    <line x1="438.4" y1="93.4" x2="443.4" y2="98.4"/>
+  </g>
+  <g fill="var(--accent, #2563eb)">
+    <path d="M229 150L239 146L239 154Z"/>
+    <path d="M101 150L91 146L91 154Z"/>
+    <path d="M165 214L161 224L169 224Z"/>
+    <path d="M165 87L161 77L169 77Z"/>
+    <path d="M210.3 195.3L219.4 198.8L213.8 204.4Z"/>
+    <path d="M119.7 195.3L110.6 198.8L116.2 204.4Z"/>
+    <path d="M210.3 104.7L219.4 101.2L213.8 95.6Z"/>
+    <path d="M119.7 104.7L110.6 101.2L116.2 95.6Z"/>
+    <path d="M559 150L569 146L569 154Z"/>
+    <path d="M431 150L421 146L421 154Z"/>
+    <path d="M495 214L491 224L499 224Z"/>
+    <path d="M495 87L491 77L499 77Z"/>
+    <path d="M540.3 195.3L549.4 198.8L543.8 204.4Z"/>
+    <path d="M449.7 195.3L440.6 198.8L446.2 204.4Z"/>
+    <path d="M540.3 104.7L549.4 101.2L543.8 95.6Z"/>
+    <path d="M449.7 104.7L440.6 101.2L446.2 95.6Z"/>
+  </g>
+  <line x1="165" y1="150" x2="165" y2="182" stroke="#d97706" stroke-width="3"/>
+  <path d="M165 191L160 181L170 181Z" fill="#d97706"/>
+  <circle cx="165" cy="150" r="4.5" fill="#d97706"/>
+  <text x="174" y="172">重力</text>
+  <line x1="513" y1="150" x2="513" y2="182" stroke="#d97706" stroke-width="3"/>
+  <path d="M513 191L508 181L518 181Z" fill="#d97706"/>
+  <circle cx="513" cy="150" r="4.5" fill="#d97706"/>
+  <circle cx="495" cy="150" r="3" fill="currentColor"/>
+  <text x="489" y="140" text-anchor="end">球心</text>
+  <text x="522" y="172">重力</text>
+  <text x="165" y="282" text-anchor="middle">处处一样重</text>
+  <text x="165" y="306" text-anchor="middle">谁也拧不动它</text>
+  <text x="495" y="282" text-anchor="middle">右半边重</text>
+  <text x="495" y="306" text-anchor="middle">顺时针拧起来</text>
+</svg>
