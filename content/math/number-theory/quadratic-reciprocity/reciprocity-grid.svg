@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 470" width="660" height="470" font-size="14" fill="currentColor">
+  <!-- 第 i 行、第 j 列的格子左上角 (130 + 30j, 80 + 30i)，行、列的素数依次是 5 13 17 29 37 41 3 7 11 19 23 31；涂色表示行的素数是模列的素数的平方 -->
+  <path d="M224 84h22v22h-22zM284 84h22v22h-22zM374 84h22v22h-22zM404 84h22v22h-22zM464 84h22v22h-22zM194 114h22v22h-22zM224 114h22v22h-22zM314 114h22v22h-22zM434 114h22v22h-22zM164 144h22v22h-22zM404 144h22v22h-22zM134 174h22v22h-22zM164 174h22v22h-22zM344 174h22v22h-22zM434 174h22v22h-22zM284 204h22v22h-22zM314 204h22v22h-22zM344 204h22v22h-22zM374 204h22v22h-22zM134 234h22v22h-22zM254 234h22v22h-22zM434 234h22v22h-22zM464 234h22v22h-22zM164 264h22v22h-22zM254 264h22v22h-22zM374 264h22v22h-22zM434 264h22v22h-22zM224 294h22v22h-22zM254 294h22v22h-22zM314 294h22v22h-22zM404 294h22v22h-22zM464 294h22v22h-22zM134 324h22v22h-22zM254 324h22v22h-22zM344 324h22v22h-22zM404 324h22v22h-22zM134 354h22v22h-22zM194 354h22v22h-22zM314 354h22v22h-22zM464 354h22v22h-22zM164 384h22v22h-22zM224 384h22v22h-22zM284 384h22v22h-22zM344 384h22v22h-22zM374 384h22v22h-22zM404 384h22v22h-22zM134 414h22v22h-22zM284 414h22v22h-22zM314 414h22v22h-22zM374 414h22v22h-22zM434 414h22v22h-22z" fill="var(--accent, #2563eb)" stroke="none" />
+  <path d="M139 95h12M169 125h12M199 155h12M229 185h12M259 215h12M289 245h12M319 275h12M349 305h12M379 335h12M409 365h12M439 395h12M469 425h12" fill="none" stroke="currentColor" stroke-width="1.4" />
+  <path d="M160 80v360M190 80v360M220 80v360M250 80v360M280 80v360M340 80v360M370 80v360M400 80v360M430 80v360M460 80v360M130 110h360M130 140h360M130 170h360M130 200h360M130 230h360M130 290h360M130 320h360M130 350h360M130 380h360M130 410h360" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.45" />
+  <path d="M130 80h360v360h-360zM310 80v360M130 260h360" fill="none" stroke="currentColor" stroke-width="2" />
+  <g text-anchor="middle">
+    <text x="145" y="70">5</text><text x="175" y="70">13</text><text x="205" y="70">17</text><text x="235" y="70">29</text><text x="265" y="70">37</text><text x="295" y="70">41</text><text x="325" y="70">3</text><text x="355" y="70">7</text><text x="385" y="70">11</text><text x="415" y="70">19</text><text x="445" y="70">23</text><text x="475" y="70">31</text>
+    <text x="220" y="42">除以 4 余 1</text><text x="400" y="42">除以 4 余 3</text>
+  </g>
+  <g text-anchor="end">
+    <text x="118" y="100">5</text><text x="118" y="130">13</text><text x="118" y="160">17</text><text x="118" y="190">29</text><text x="118" y="220">37</text><text x="118" y="250">41</text><text x="118" y="280">3</text><text x="118" y="310">7</text><text x="118" y="340">11</text><text x="118" y="370">19</text><text x="118" y="400">23</text><text x="118" y="430">31</text>
+    <text x="92" y="175">除以 4 余 1</text><text x="92" y="355">除以 4 余 3</text>
+  </g>
+  <text x="506" y="165">上面两块和左下块：</text>
+  <text x="506" y="189">沿对角线对折，重合</text>
+  <text x="506" y="345">右下这一块：</text>
+  <text x="506" y="369">对折以后正好相反</text>
+</svg>

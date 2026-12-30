@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" font-size="14" fill="currentColor">
+  <!-- 左图：Z1 在 150 + 48 z1，Z2 在 165 − 48 z2。点 (0.6, 2.2)，垂足 (1.4, 1.4)，距离 1.131。 -->
+  <line x1="36" y1="165" x2="286" y2="165" stroke="currentColor" stroke-opacity="0.6"/>
+  <line x1="150" y1="290" x2="150" y2="36" stroke="currentColor" stroke-opacity="0.6"/>
+  <line x1="39.6" y1="275.4" x2="270" y2="45" stroke="currentColor" stroke-width="1.6"/>
+  <line x1="150" y1="165" x2="217.2" y2="97.8" stroke="currentColor" stroke-width="4" stroke-opacity="0.55"/>
+  <line x1="178.8" y1="59.4" x2="217.2" y2="97.8" style="stroke: var(--accent, #2563eb)" stroke-width="3"/>
+  <path d="M208.7 89.3 L217.2 80.8 L225.7 89.3" fill="none" stroke="currentColor"/>
+  <circle cx="178.8" cy="59.4" r="4.5"/>
+  <circle cx="217.2" cy="97.8" r="3.5"/>
+  <text x="202" y="70">s</text>
+  <text x="196" y="146">平均的 √2 倍</text>
+  <text x="180" y="44" text-anchor="middle">两个数</text>
+  <text x="290" y="184" text-anchor="end">第一个</text>
+  <text x="142" y="48" text-anchor="end">第二个</text>
+  <text x="30" y="300">两个数相等的线</text>
+  <!-- 右图：圆心 (480, 165)，半径 120。浅灰扇形半角 27.03°（乘 1.96），强调色扇形半角 4.50°（乘 12.706）。 -->
+  <circle cx="480" cy="165" r="40" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+  <circle cx="480" cy="165" r="80" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+  <circle cx="480" cy="165" r="120" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+  <path d="M480 165 L594.1 128 A120 120 0 0 0 517 50.9 Z M480 165 L365.9 202 A120 120 0 0 0 443 279.1 Z" fill="currentColor" fill-opacity="0.18"/>
+  <path d="M480 165 L571.2 87.1 A120 120 0 0 0 557.9 73.8 Z M480 165 L388.8 242.9 A120 120 0 0 0 402.1 256.2 Z" style="fill: var(--accent, #2563eb)" fill-opacity="0.85"/>
+  <line x1="395.1" y1="249.9" x2="564.9" y2="80.1" stroke="currentColor" stroke-width="1.2"/>
+  <text x="480" y="310" text-anchor="middle">落在整个宽尖角里：乘 1.96 时落空</text>
+  <text x="480" y="332" text-anchor="middle">落在中间窄尖角里：乘 12.7 时落空</text>
+</svg>
