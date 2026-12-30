@@ -1,6 +1,6 @@
 # 待办
 
-截至 2026-12-30，现有大纲的 777 节全部写完（批次 33、34、36、37 都写完了）；批次 35 数论暂时不写，批次 38–40 等用户定。`docs/plan.md` 仍是唯一依据。这里把散在各批记录里、还没做的事集中列出来，每条注明记在 `plan.md` 哪一行。行号是当天的行号；文件改过以后，按原话找。后四段每条末尾的「记在」后面是 plan.md 的行号，同一条记了几处的都列出，括号里是批次或章节。文件路径从仓库根起；`小节:行号` 指那一节的 `lesson.md`，`小节#锚点` 指那一节的锚点，单写的 `:行号`、`#锚点` 指前面刚提到的那个文件或小节。不在仓库里的材料写「备份目录」下的路径，备份目录指 `~/.claude/projects/-Users-sunmoontrain-Principia/c208bdf3-d0ba-40c6-b884-1564d13ba51b/work/`。当天「接下来的批次」以后的四段共 195 条：原有问题 65 条，写代码的待办 23 条，以后写到时做 96 条，待定的决定 11 条。同一天稍后做了模型测试，写回 `plan.md` 以后「待定的决定」多了 1 条（共 196 条、12 条）；2026-12-13 把模型测试的 `bayes` 并进来，这 1 条又去掉了，「原有问题」多了 2 条（现在共 197 条：原有问题 67 条，写代码的待办 23 条，以后写到时做 96 条，待定的决定 11 条），`plan.md` 的行号也变了：这里记的行号，原来在 286 到 338 行的加 19，340 到 2903 行的加 21，2905 到 2921 行的加 26，2922 行以后的加 29；285 行以前的不变。2026-12-13 `plan.md` 又加了批次 28 起用的两段提示词模板：照上面算完以后，落在 3145 到 3179 行的再加 34，3180 行以后的再加 59。
+截至 2026-12-30，现有大纲的 777 节全部写完（批次 33、34、36、37 都写完了）；批次 35 数论暂时不写，批次 38–40 用户当天批了，在写。`docs/plan.md` 仍是唯一依据。这里把散在各批记录里、还没做的事集中列出来，每条注明记在 `plan.md` 哪一行。行号是当天的行号；文件改过以后，按原话找。后四段每条末尾的「记在」后面是 plan.md 的行号，同一条记了几处的都列出，括号里是批次或章节。文件路径从仓库根起；`小节:行号` 指那一节的 `lesson.md`，`小节#锚点` 指那一节的锚点，单写的 `:行号`、`#锚点` 指前面刚提到的那个文件或小节。不在仓库里的材料写「备份目录」下的路径，备份目录指 `~/.claude/projects/-Users-sunmoontrain-Principia/c208bdf3-d0ba-40c6-b884-1564d13ba51b/work/`。当天「接下来的批次」以后的四段共 195 条：原有问题 65 条，写代码的待办 23 条，以后写到时做 96 条，待定的决定 11 条。同一天稍后做了模型测试，写回 `plan.md` 以后「待定的决定」多了 1 条（共 196 条、12 条）；2026-12-13 把模型测试的 `bayes` 并进来，这 1 条又去掉了，「原有问题」多了 2 条（现在共 197 条：原有问题 67 条，写代码的待办 23 条，以后写到时做 96 条，待定的决定 11 条），`plan.md` 的行号也变了：这里记的行号，原来在 286 到 338 行的加 19，340 到 2903 行的加 21，2905 到 2921 行的加 26，2922 行以后的加 29；285 行以前的不变。2026-12-13 `plan.md` 又加了批次 28 起用的两段提示词模板：照上面算完以后，落在 3145 到 3179 行的再加 34，3180 行以后的再加 59。
 
 ## 接下来的批次
 
@@ -48,7 +48,9 @@
 - 用户 2026-12-25 定的：「物理学可以加一加量子场论和凝聚态物理相关的内容」。
 - 决定稿 `docs/decisions/batch-36-quantum-field-theory.md`、`batch-37-condensed-matter.md`。用户 2026-12-25 答「照推荐全建」：量子场论 21 节，接在量子力学后面 2 节（`second-quantization`、`path-integrals`），凝聚态 24 节（含 `spin-glasses`），大纲当天落盘。从 `scalar-field-quantization` 起用自然单位。「黑洞会不会发光」这一批不加。
 - 凝聚态 24 节全写完了（前 8 节 2026-12-25，后 16 节 2026-12-29、30）：`crystal-diffraction`、`landau-theory`、`meissner-effect`、`phonons`、`tight-binding`、`spin-glasses`、`electrical-resistivity`、`fermi-surfaces`、`pn-junction`、`real-space-renormalization`、`berry-phase`、`superfluidity`、`mott-insulators`、`bcs-theory`、`anderson-localization`、`quantized-vortices`、`spin-waves`、`josephson-effect`、`integer-quantum-hall`、`ginzburg-landau`、`unconventional-superconductors`、`chern-insulators`、`fractional-quantum-hall`、`topological-insulators`。量子场论 21 节也全写完了，连同接在量子力学后面的 `second-quantization`：`second-quantization`、`klein-paradox`、`scalar-field-quantization`、`photon-field`、`casimir-effect`、`propagators`、`lamb-shift`、`dirac-equation`、`dirac-field`、`decay-rates`、`non-abelian-gauge-fields`、`feynman-diagrams`、`spontaneous-symmetry-breaking`、`qed-processes`、`electroweak-theory`、`pair-annihilation`、`vacuum-polarization`、`flavor-mixing`、`chiral-anomaly`、`anomalous-moment`、`asymptotic-freedom`、`quark-confinement`。2026-12-29 用户说「继续写」，`path-integrals`（量子力学）当天写完。2026-12-30 两个领域都写完。
-- 用户 2026-12-29 问「流体动力学的内容有吗」，又说「还有连续介质力学 天体物理和宇宙学」。三份决定稿 2026-12-30 定稿，等用户定（撤不回的是小节 id）：批次 38 连续介质力学（含流体）27 节 54.2 小时、39 天体物理 24 节 48.0 小时、40 宇宙学 14 节 28.4 小时，合起来 65 节约 131 小时，各份的第 6 节写着要定什么。点头以前不建小节。推荐的写稿次序：先写连续介质，天体物理错开一两波跟上，宇宙学最后。
+### 批次 38、39、40：新领域「连续介质与流体力学」「天体物理」「宇宙学」（在写）
+
+- 用户 2026-12-29 问「流体动力学的内容有吗」，又说「还有连续介质力学 天体物理和宇宙学」。三份决定稿 2026-12-30 定稿，用户当天答「照推荐全建」，大纲当天落盘，全站 842 节：批次 38 连续介质力学（含流体）27 节 54.2 小时、39 天体物理 24 节 48.0 小时、40 宇宙学 14 节 28.4 小时，合起来 65 节约 131 小时。固体和流体放在一个领域，两节系外行星放在天体物理。写稿次序：先写连续介质，天体物理错开一两波跟上，宇宙学最后。
 
 ### 批次 33、34：抽象代数 23 节、群表示论 21 节（写完了）
 
