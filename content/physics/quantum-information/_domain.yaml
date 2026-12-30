@@ -225,6 +225,55 @@ glossary:
       几个量子比特，每一个上各做一次阿达马门$H$，合起来的一步。它把$\ket x$变成各个$\ket y$同样大小的叠加，符号是$(-1)^{x\cdot y}$。
     definedIn: physics.quantum-information.phase-kickback
     anchor: def-hadamard-transform
+  - id: physics.quantum-information.one-time-pad
+    zh: |
+      一次一密
+    en: |
+      one-time pad
+    brief: |
+      密钥和信一样长、各种串机会均等、和信的内容无关，两者逐位相加得密文，每把密钥只用一次的加密办法。
+    definedIn: physics.quantum-information.quantum-key-distribution
+    anchor: def-one-time-pad
+  - id: physics.quantum-information.quantum-key-distribution
+    zh: |
+      量子密钥分发
+    en: |
+      quantum key distribution
+    abbr: |
+      QKD
+    brief: |
+      两人借量子系统和一条旁人改不了的普通线路，造出一串相同的随机位，并由核对时出的错估计旁人至多知道多少。
+    definedIn: physics.quantum-information.quantum-key-distribution
+    anchor: def-qkd
+  - id: physics.quantum-information.quantum-bit-error-rate
+    zh: |
+      量子误码率
+    en: |
+      quantum bit error rate
+    abbr: |
+      QBER
+    brief: |
+      量子密钥分发里，两边用的组相同、留下来的位中，收到的和送出的不一样的占几成。没有人偷听时，一般也不是 0。
+    definedIn: physics.quantum-information.quantum-key-distribution
+    anchor: def-qber
+  - id: physics.quantum-information.privacy-amplification
+    zh: |
+      保密放大
+    en: |
+      privacy amplification
+    brief: |
+      旁人知道一部分的一串位，两边用公开挑定的随机算法压成较短的一串，使旁人对它几乎一无所知。
+    definedIn: physics.quantum-information.quantum-key-distribution
+    anchor: def-privacy-amplification
+  - id: physics.quantum-information.decoy-state
+    zh: |
+      诱骗态
+    en: |
+      decoy state
+    brief: |
+      随机混进密钥信号里、平均光子数不同的脉冲，专供比较各收到几成，看单个光子的有没有被人挑着扣下。
+    definedIn: physics.quantum-information.quantum-key-distribution
+    anchor: def-decoy-state
   - id: physics.quantum-information.schmidt-decomposition
     zh: |
       施密特分解

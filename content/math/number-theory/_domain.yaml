@@ -301,3 +301,39 @@ glossary:
       对正整数$k$，问最少几个非负整数的$k$次方之和，就凑得出每个正整数。这个最小的个数记作$g(k)$。也叫华林问题。
     definedIn: math.number-theory.sums-of-squares
     anchor: def-waring-g
+  - id: math.number-theory.big-o-notation
+    zh: |
+      大$O$记号
+    en: |
+      big O notation
+    brief: |
+      $f(x)=O(g(x))$，也写作$f(x)\ll g(x)$：有常数$C$，使指明的范围里（没指明就是$x$充分大时）总有$|f(x)|\le Cg(x)$，其中$g(x)\ge0$。
+    definedIn: math.number-theory.partial-summation
+    anchor: def-big-o
+  - id: math.number-theory.asymptotically-equal
+    zh: |
+      渐近相等
+    en: |
+      asymptotically equal
+    brief: |
+      $x\to\infty$时$\frac{f(x)}{g(x)}\to1$，记作$f\sim g$。说的是比值，两边的差不一定小。
+    definedIn: math.number-theory.partial-summation
+    anchor: def-asymptotic
+  - id: math.number-theory.summation-by-parts
+    zh: |
+      分部求和
+    en: |
+      summation by parts
+    brief: |
+      用累计和$A(n)=a_1+\cdots+a_n$改算$\sum_{n\le N}a_nf(n)$：它等于$A(N)f(N)$减去全体$A(n)(f(n+1)-f(n))$，$1\le n<N$。
+    definedIn: math.number-theory.partial-summation
+    anchor: thm-summation-by-parts
+  - id: math.number-theory.hyperbola-method
+    zh: |
+      双曲线法
+    en: |
+      hyperbola method
+    brief: |
+      求$\sum_{n\le x}(f*g)(n)$的办法：数对$ab\le x$按$a\le u$和$b\le v$各加一次（$uv=x$），再减去重复的部分。
+    definedIn: math.number-theory.partial-summation
+    anchor: thm-hyperbola-method
