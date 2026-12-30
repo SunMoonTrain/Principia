@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 330" width="660" height="330" font-size="16" fill="currentColor">
+  <!-- 两根线 y=70、140。H 118–162，黑箱 262–342（高 48–162），H 442–486，测量 548–592。虚线在 92、212、392、517。
+       下面两列是第 2、3 处的四个系数，行距 26，y=224、250、276、302。 -->
+  <g fill="none" stroke="currentColor" stroke-width="1.6">
+    <path d="M62 70H118M162 70H262M342 70H442M486 70H548"/>
+    <path d="M62 140H118M162 140H262M342 140H622"/>
+    <path d="M592 67H622M592 73H622"/>
+    <path d="M118 48H162V92H118ZM118 118H162V162H118ZM262 48H342V162H262ZM442 48H486V92H442ZM548 48H592V92H548Z"/>
+    <path d="M556 80A14 14 0 0 1 584 80M570 80L580 58"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4" stroke-opacity="0.6">
+    <path d="M92 34V176M212 34V176M392 34V176M517 34V176"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="40" y="75">|0⟩</text>
+    <text x="40" y="145">|1⟩</text>
+    <text x="140" y="76" font-style="italic">H</text>
+    <text x="140" y="146" font-style="italic">H</text>
+    <text x="464" y="76" font-style="italic">H</text>
+    <text x="302" y="111"><tspan font-style="italic">O</tspan><tspan font-style="italic" font-size="12" dy="4">f</tspan></text>
+    <text x="92" y="26">1</text>
+    <text x="212" y="26">2</text>
+    <text x="392" y="26">3</text>
+    <text x="517" y="26">4</text>
+  </g>
+  <g font-size="14">
+    <text x="302" y="198" text-anchor="middle">箱子只翻下面</text>
+    <text x="174" y="229" text-anchor="middle">|00⟩</text>
+    <text x="174" y="255" text-anchor="middle">|01⟩</text>
+    <text x="174" y="281" text-anchor="middle">|10⟩</text>
+    <text x="174" y="307" text-anchor="middle">|11⟩</text>
+    <text x="430" y="229" text-anchor="middle">|00⟩</text>
+    <text x="430" y="255" text-anchor="middle">|01⟩</text>
+    <text x="430" y="281" text-anchor="middle">|10⟩</text>
+    <text x="430" y="307" text-anchor="middle">|11⟩</text>
+  </g>
+  <g font-size="18" text-anchor="middle">
+    <text x="212" y="230">+</text>
+    <text x="212" y="256">−</text>
+    <text x="212" y="282">+</text>
+    <text x="212" y="308">−</text>
+    <text x="392" y="230">+</text>
+    <text x="392" y="256">−</text>
+  </g>
+  <g font-size="18" text-anchor="middle" fill="var(--accent, #2563eb)" font-weight="bold">
+    <text x="392" y="282">−</text>
+    <text x="392" y="308">+</text>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7">
+    <path d="M232 224H372M232 250H372"/>
+  </g>
+  <g fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.6">
+    <path d="M232 276L372 302M232 302L372 276"/>
+  </g>
+  <g font-size="14" text-anchor="middle">
+    <text x="545" y="260">上面从 + 变成 −</text>
+    <text x="545" y="284">再过 <tspan font-style="italic">H</tspan>，读到 1</text>
+    <text x="80" y="260">真硬币</text>
+    <text x="80" y="284"><tspan font-style="italic">f</tspan><tspan dx="2">(</tspan><tspan font-style="italic">x</tspan><tspan dx="1">) = </tspan><tspan font-style="italic">x</tspan></text>
+  </g>
+</svg>
