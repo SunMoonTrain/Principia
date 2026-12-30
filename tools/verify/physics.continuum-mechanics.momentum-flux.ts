@@ -1,6 +1,6 @@
 // 独立验算 physics.continuum-mechanics.momentum-flux 的 p1–p4（简单题、中等题）。
 // 不引讲解的弯曲流线、动量账、风车上限的式子：斜风里的球由三个力平不平、空气往哪边拨来判；
-// 泥流横着切成窄条，一条一条地加水面抬高多少，再试流速；关阀门的管子当成一串用弹簧连着的小水块，撞上阀门后一步一步地算；
+// 泥流横着切成窄条，一条一条地加水面抬高多少，再试流速，然后让一团泥沿坡一步一步往上滑，看停在多高；关阀门的管子当成一串用弹簧连着的小水块，撞上阀门后一步一步地算；
 // 直升机由「每秒推下去多少动量」「每秒给空气多少动能」两件事试出面积。p2、p3、p4 各用第二种办法再算一遍。
 // 单独运行：npx tsx tools/verify/physics.continuum-mechanics.momentum-flux.ts
 
@@ -41,21 +41,24 @@ function ball(): number[] {
   if (parts.every((p) => p.across > 0)) choices.push(3);
   if (residual.every((r) => r < 1e-2)) choices.push(4);
 
-  // E：贴着球面拐弯的一层。圆心在球那边，越靠外压强越高，从外面的屋内压强往里减
-  const surfacePressure = (radius: number, thickness: number, speed: number): number => {
-    let p = 0; // 相对外面不动的空气
-    const strips = 2000;
-    for (let i = 0; i < strips; i++) {
-      const r = radius + thickness * (1 - (i + 0.5) / strips);
-      p -= ((1.2 * speed ** 2) / r) * (thickness / strips);
+  // E：每个倾角下，在顺风、横风两份的格子里找让球停住的一组，再合成一个力，看几个倾角的合力是不是同一个
+  const holding = tilts.map((a) => {
+    let best = { miss: Infinity, x: 0, y: 0 };
+    for (let i = 0; i <= 1000; i++) {
+      for (let j = 0; j <= 1000; j++) {
+        const x = (i * Math.cos(a) - j * Math.sin(a)) / 1000;
+        const y = (i * Math.sin(a) + j * Math.cos(a)) / 1000;
+        const miss = Math.hypot(x, y - 1);
+        if (miss < best.miss) best = { miss, x, y };
+      }
     }
-    return p;
-  };
-  if ([0.002, 0.005, 0.01].every((d) => surfacePressure(0.02, d, 10) > 0)) choices.push(5);
+    return best;
+  });
+  if (holding.every((h) => h.miss < 2e-3 && Math.hypot(h.x - holding[0].x, h.y - holding[0].y) < 4e-3)) choices.push(5);
   return choices;
 }
 
-/** 泥流过弯：横着谷切成窄条，每条水面的坡度，等于「往弯里拉的加速度」比 g；抬高的总数正好是 12 米。 */
+/** 泥流过弯：横着谷切成窄条，每条水面的坡度，等于「往弯里拉的加速度」比 g；抬高的总数正好是 12 米。再求迎面冲坡爬多高（米）。 */
 function mudflow(): number {
   const rise = (v: number, radiusAt: (y: number) => number): number => {
     const strips = 4000;
@@ -78,7 +81,25 @@ function mudflow(): number {
   // 半径不当成处处 200 米，差别应当很小
   const varying = rootsOf((u) => rise(u, (r) => r) - 12, 1, 100)[0];
   check(Math.abs(varying - v) / v < 0.005, '泥流：半径取常数的误差不到千分之五');
-  return v;
+  // 冲坡：一团泥以 v 滑上没有摩擦的斜坡，一小步一小步地算，坡陡坡缓、g 大 g 小都试
+  const climb = (g: number, slope: number): number => {
+    // 弯道上的坡度也用同一个 g：每条水面抬高 v²/(rg) 乘宽
+    let speed = rootsOf((u) => ((u * u) / 200 / g) * 40 - 12, 0.01, 200)[0];
+    const dt = 1e-4;
+    let height = 0;
+    while (speed > 0) {
+      const next = speed - g * Math.sin(slope) * dt;
+      height += ((speed + next) / 2) * Math.sin(slope) * dt;
+      speed = next;
+    }
+    return height;
+  };
+  const heights = [climb(G, 0.3), climb(G, 1), climb(1.62, 0.6)];
+  // 第二种办法：每千克泥的动能全换成重力势能
+  const top = (0.5 * v * v) / G;
+  for (const h of heights) agree(h, top, '泥流：沿坡一步一步滑，和动能换高度', 1e-3);
+  check(top > 25, '泥流：高过 25 米，那户人家躲不过');
+  return top;
 }
 
 /** 水锤：一串小水块用硬弹簧连着，以每秒 1 米一起往阀门撞。弹簧的硬度由「消息每秒走 1280 米」定，量阀门受的力。单位：大气压。 */
@@ -137,14 +158,15 @@ function helicopter(): number {
   const jump = 0.5 * rho * far * far;
   agree(area, weight / jump, '直升机：盘两面的压强差乘面积等于重量', 1e-6);
   check(power(area * 1.1) < 750 && power(area * 0.9) > 750, '直升机：面积越大越省力');
+  check(Math.abs(power(1280) - 800) < 5, '直升机：1280 平方米要约 800 瓦');
   return area;
 }
 
-const verification: Verification = {
+export const verification: Verification = {
   lesson: 'physics.continuum-mechanics.momentum-flux',
   notes: {
-    p1: 'A、B 看直的气带横着有没有压强差；C、D 在风斜 30、50、70、85 度时看球的力平不平；E 在贴球拐弯的一层里从外往里减压强，层厚取 2、5、10 毫米',
-    p2: '谷切成 4000 条，一条一条加水面抬高，试流速；另用一根横着的泥柱的牛顿第二定律',
+    p1: 'A、B 看直的气带横着有没有压强差；C、D 在风斜 30、50、70、85 度时看球的力平不平；E 在每个倾角下找出让球停住的两份力，看合力是不是同一个',
+    p2: '谷切成 4000 条，一条一条加水面抬高，试流速，另用一根横着的泥柱核；再让泥沿没有摩擦的坡一步一步滑到停，坡度、g 各换几个，另用动能换高度',
     p3: '1200 块小水块用弹簧连着撞阀门，量阀门受的平均力；另数一秒钟停下来多少水',
     p4: '给定面积试气流速度，再试面积让功率正好 750 瓦；另用盘两面的压强差',
   },
@@ -157,8 +179,6 @@ const verification: Verification = {
     };
   },
 };
-
-export default verification;
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   process.exitCode = runVerification(verification) ? 0 : 1;

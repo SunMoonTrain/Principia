@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 300" width="620" height="300" font-size="14" fill="currentColor">
+  <path d="M354.1 137A46 46 0 0 0 265.9 137H146V85H120V163H265.9A46 46 0 0 0 354.1 163H474V215H500V137Z" fill="var(--accent, #2563eb)" stroke="none" fill-opacity="0.14"/>
+  <path d="M146 85V137H265.9A46 46 0 0 1 354.1 137H500V215" fill="none" stroke="currentColor" stroke-width="3"/>
+  <path d="M120 85V163H265.9A46 46 0 0 0 354.1 163H474V215" fill="none" stroke="currentColor" stroke-width="3"/>
+  <circle cx="310" cy="150" r="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <circle cx="310" cy="150" r="2.5"/>
+  <text x="133" y="72" text-anchor="middle">管口</text>
+  <text x="516" y="212" text-anchor="start">管口</text>
+  <text x="414" y="124" text-anchor="middle">臂</text>
+  <text x="206" y="124" text-anchor="middle">臂</text>
+  <text x="510" y="136" text-anchor="start">拐角</text>
+  <text x="110" y="172" text-anchor="end">拐角</text>
+  <text x="310" y="90" text-anchor="middle">空腔</text>
+  <line x1="300" y1="160" x2="248" y2="212" stroke="var(--muted, #6b7280)" stroke-width="1.2"/>
+  <text x="240" y="228" text-anchor="end">转轴处的管子，水从这里进出</text>
+  <line x1="310" y1="206" x2="310" y2="262" stroke="var(--muted, #6b7280)" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="487" y1="222" x2="487" y2="262" stroke="var(--muted, #6b7280)" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="318" y1="254" x2="479" y2="254" stroke="var(--muted, #6b7280)" stroke-width="1.6"/>
+  <path d="M310 254L319 250V258Z" fill="var(--muted, #6b7280)"/>
+  <path d="M487 254L478 250V258Z" fill="var(--muted, #6b7280)"/>
+  <text x="398" y="246" text-anchor="middle" font-style="italic">R</text>
+  <text x="310" y="288" text-anchor="middle">从上往下看</text>
+</svg>
