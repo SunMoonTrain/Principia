@@ -97,3 +97,95 @@ glossary:
       消息编进$d$维的系统，收的人手里没有和它纠缠的东西时，读出的信息量的一个上限，它不超过$\log_2d$比特。
     definedIn: physics.quantum-information.state-discrimination
     anchor: thm-holevo-bound
+  - id: physics.quantum-information.quantum-gate
+    zh: |
+      量子门
+    en: |
+      quantum gate
+    brief: |
+      对几个量子比特做的一步操作，其间没有测量，也不和外面别的东西互相作用，写成一个酉矩阵。每个量子门都倒得回去。
+    definedIn: physics.quantum-information.quantum-circuits
+    anchor: def-quantum-gate
+  - id: physics.quantum-information.quantum-circuit
+    zh: |
+      量子线路
+    en: |
+      quantum circuit
+    brief: |
+      每个量子比特画一根横线，从左往右照先后次序画上门和测量，这样的图和它说的操作。
+    definedIn: physics.quantum-information.quantum-circuits
+    anchor: def-quantum-circuit
+  - id: physics.quantum-information.controlled-not
+    zh: |
+      受控非门
+    en: |
+      controlled-NOT gate
+    abbr: |
+      CNOT
+    brief: |
+      两个量子比特上的门：控制是$\ket1$就把目标的$\ket0$、$\ket1$对调，是$\ket0$就不动，放进叠加时按线性推广。
+    definedIn: physics.quantum-information.quantum-circuits
+    anchor: def-controlled-not
+  - id: physics.quantum-information.bell-state
+    zh: |
+      贝尔态
+    en: |
+      Bell state
+    brief: |
+      两个量子比特的四个状态$\frac1{\sqrt2}(\ket{00}\pm\ket{11})$、$\frac1{\sqrt2}(\ket{01}\pm\ket{10})$，两两正交，单看一半都是$\frac12$。
+    definedIn: physics.quantum-information.quantum-circuits
+    anchor: def-bell-states
+  - id: physics.quantum-information.superdense-coding
+    zh: |
+      超密编码
+    en: |
+      superdense coding
+    brief: |
+      两人事先分好一对纠缠的量子比特，一人只动自己的那个，再寄给对方，就送到两个比特。
+    definedIn: physics.quantum-information.quantum-circuits
+    anchor: def-superdense-coding
+  - id: physics.quantum-information.quantum-teleportation
+    zh: |
+      量子隐形传态
+    en: |
+      quantum teleportation
+    brief: |
+      用掉一对事先分好的纠缠的量子比特，再传两个比特的读数，把一个量子比特的状态送到另一处。原来那里不再有这个状态。
+    definedIn: physics.quantum-information.quantum-circuits
+    anchor: def-teleportation
+  - id: physics.quantum-information.magic-square-game
+    zh: |
+      幻方游戏
+    en: |
+      magic square game
+    brief: |
+      甲填三乘三表的一行，乘积是 1。乙填一列，乘积是$-1$。两人互不通气，交叉的一格填得一样才算过关。
+    definedIn: physics.quantum-information.magic-square-game
+    anchor: def-magic-square-game
+  - id: physics.quantum-information.ghz-state
+    zh: |
+      GHZ 态
+    en: |
+      GHZ state
+    brief: |
+      三个量子比特合起来的状态${\frac1{\sqrt2}(\ket{000}+\ket{111})}$，得名于格林伯格、霍恩、蔡林格。
+    definedIn: physics.quantum-information.magic-square-game
+    anchor: def-ghz-state
+  - id: physics.quantum-information.contextuality
+    zh: |
+      语境性
+    en: |
+      contextuality
+    brief: |
+      没法给一批量事先各配一个值，使能一起测的量之间必定成立的关系都满足，而每个值又不随和谁一起测而变。
+    definedIn: physics.quantum-information.magic-square-game
+    anchor: def-contextuality
+  - id: physics.quantum-information.nonlocal-game
+    zh: |
+      非局域游戏
+    en: |
+      nonlocal game
+    brief: |
+      裁判照公开的比例给互不通气的几个人各出一题，各人从有限多种答案里挑一个，再照公开的规则判输赢。
+    definedIn: physics.quantum-information.magic-square-game
+    anchor: def-nonlocal-game
