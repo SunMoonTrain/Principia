@@ -157,3 +157,30 @@ glossary:
       整数$n\ge3$时，方程$x^n+y^n=z^n$没有正整数解。怀尔斯 1995 年发表证明。
     definedIn: math.number-theory.rational-points
     anchor: thm-fermat-last
+  - id: math.number-theory.elliptic-curve
+    zh: |
+      椭圆曲线
+    en: |
+      elliptic curve
+    brief: |
+      曲线$y^2=x^3+ax+b$添上无穷远点$O$，要求$4a^3+27b^2\ne0$，也就是右边没有重根。它不是椭圆。
+    definedIn: math.number-theory.elliptic-curves
+    anchor: def-elliptic-curve
+  - id: math.number-theory.congruent-number
+    zh: |
+      同余数
+    en: |
+      congruent number
+    brief: |
+      能当直角三角形面积的正整数，三角形的三条边长都要是有理数。例如 5 和 6。和同余没有关系。
+    definedIn: math.number-theory.elliptic-curves
+    anchor: def-congruent-number
+  - id: math.number-theory.elliptic-curve-rank
+    zh: |
+      椭圆曲线的秩
+    en: |
+      rank of an elliptic curve
+    brief: |
+      椭圆曲线上互相独立的有理点最多能取多少个。秩是 0，恰好就是有理点只有有限个。
+    definedIn: math.number-theory.elliptic-curves
+    anchor: def-rank
