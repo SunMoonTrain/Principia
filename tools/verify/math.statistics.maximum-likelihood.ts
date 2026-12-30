@@ -45,38 +45,44 @@ const judgedRight = (x: number, a: number, abs = 1e-9, rel = 1e-3): boolean => M
 export const verification: Verification = {
   lesson: 'math.statistics.maximum-likelihood',
   notes: {
-    p1: '把五管的概率连乘，在每 100 毫升 0 到 60 个之间直接找最高点，得 9.163、16.094；和 −10·ln(清的占几成) 一致。照「三个变六个」填 6、8 判错，漏乘 10 判错',
-    p2: '只有一只亮着的灯：似然 e^(−T/θ) 在 θ=10^3 到 10^12 小时上一路变大，没有最高点（A 对、B 错）；添一只 1000 小时坏掉的，最高点在 100.1 万小时（C 对）；似然之比 1.6487，换成概率要先有先验，取两种先验算出两个不同的比（D 错）；「听说的」那只是一大批里最久的一只，混进样本以后平均估高（E 错）',
+    p1: '把五管的概率连乘，在每 100 毫升 0 到 60 个之间直接找最高点，得 9.163、16.094；和 −10·ln(不冒气的占几成) 一致。照「三个变六个」填 6、8 判错，漏乘 10 判错。五管全冒气时似然一路变大，没有最高点',
+    p2: '只有一只亮着的灯：似然 e^(−T/θ) 在 θ=10^3 到 10^12 小时上一路变大，没有最高点（A 对）；θ=100 万和 10 万小时的似然差 e^9≈8103 倍，不是一样说得过去（B 错）；添一只 1000 小时坏掉的，最高点在 100.1 万小时（C 对）；改成 10 小时坏掉，最高点在 100.001 万小时，不是 1 万（D 错）；「听说的」那只是一大批里最久的一只，混进样本以后平均估高（E 错）',
     p3: '头十周、十周以后各一个快慢，写出 21 个孩子的整批似然，两个旋钮各自找最高点：38、42.25；只拿复发的九个是 109/9。整段合起来 359/9≈39.9。漏掉没复发的、把第 10 周那个算到后一段，都判错',
-    p4: 'A 占 46.4%、B 占 10.2%，相乘 4.73%；一对基因时用二分法由 O=46.4%、O+A=89.8% 倒推三种写法，再加配合表，AB 占 2.79%，同时核对 B 型算出 8.29%（实际 7.2%）。似然比用取好小数的 2.8%、4.7% 算，6.08；用不取整的算是 6.45，取整同为 6',
+    p4: 'A 占 46.4%、B 占 10.2%，相乘 4.73%；一对基因时用二分法由 O=46.4%、O+A=89.8% 倒推三种写法，再加配合表，AB 占 2.79%，同一组比例算出的 B 型是 7.41%（验出来 7.2%）。似然比用取好小数的 2.8%、4.7% 算，6.08；用不取整的算是 6.45，取整同为 6',
   },
   compute() {
     // ---- p1 ----
-    const tubes = (turbid: number): number =>
+    const tubes = (gassy: number): number =>
       argmax((x) => {
         const clear = Math.exp(-x / 10); // 10 毫升里平均 x/10 个，一个也没有的概率
-        return turbid * Math.log(1 - clear) + (5 - turbid) * Math.log(clear);
+        return gassy * Math.log(1 - clear) + (5 - gassy) * Math.log(clear);
       }, 1e-6, 60);
-    // 清的占几成 = e^(−x/10)，由二分法倒推；和直接找的最高点对过再用
+    // 不冒气的占几成 = e^(−x/10)，由二分法倒推；和直接找的最高点对过再用
     const three = solve((x) => -Math.exp(-x / 10), -2 / 5, 0, 60);
     const four = solve((x) => -Math.exp(-x / 10), -1 / 5, 0, 60);
     if (Math.abs(tubes(3) - three) > 1e-4 || Math.abs(tubes(4) - four) > 1e-4) throw new Error(`p1：${tubes(3)}、${tubes(4)}`);
     if (!judgedRight(9.2, three, 0.05) || !judgedRight(16.1, four, 0.05)) throw new Error('p1：照题面填会判错');
     if (judgedRight(6, three, 0.05) || judgedRight(8, four, 0.05)) throw new Error('p1：三个变六个会判对');
 
+    for (let c = 1; c < 200; c++) if (!((1 - Math.exp(-(c + 1) / 10)) ** 5 > (1 - Math.exp(-c / 10)) ** 5)) throw new Error('p1：五管全冒气时似然应一路变大');
+
     // ---- p2 ----
     const T = 1e6;
     const alone = (theta: number): number => -T / theta;
     let rising = true;
     for (let e = 3; e < 12; e += 0.01) if (!(alone(10 ** (e + 0.01)) > alone(10 ** e))) rising = false;
-    const peakAtT = !rising;
-    const pair = argmax((u) => -(T + 1000) / Math.exp(u) - u, Math.log(1e3), Math.log(1e9));
-    const pairTheta = Math.exp(pair);
-    const ratio = Math.exp(alone(2e6) - alone(1e6));
-    if (Math.abs(ratio - 1.65) > 0.005) throw new Error(`p2：似然之比 ${ratio}`);
-    // 似然之比要当概率之比，得对每种先验都成立；换一种先验就不成立
-    const posteriorRatio = (priorRatio: number): number => ratio * priorRatio;
-    const dHolds = [1, 0.5].every((w) => Math.abs(posteriorRatio(w) - ratio) < 1e-9);
+    // 「一样说得过去」：两种说法的似然应当差不多，拿差不到一倍当界
+    const apart = Math.exp(alone(1e6) - alone(1e5));
+    if (Math.abs(apart / 8000 - 1) > 0.05) throw new Error(`p2：似然之比 ${apart}`);
+    const saysNothing = apart < 2;
+    // 添一只 t 小时坏掉的：一只乘「活过 T」，一只乘密度，直接找最高点，再和「总时间 ÷ 1」对
+    const withBroken = (t: number): number => {
+      const theta = Math.exp(argmax((u) => -(T + t) / Math.exp(u) - u, Math.log(1e3), Math.log(1e9)));
+      if (Math.abs(theta / (T + t) - 1) > 1e-4) throw new Error(`p2：最高点 ${theta}`);
+      return theta;
+    };
+    const cHolds = Math.abs(withBroken(1000) / 1e6 - 1) < 0.01;
+    const dHolds = Math.abs(withBroken(10) / 1e4 - 1) < 0.5;
     // 听说的那只是 m 只里最久的，期望是平均寿命的 1+1/2+…+1/m 倍；和 5 只随手买的合起来求平均
     const heard = (m: number): number => {
       let h = 0;
@@ -84,7 +90,7 @@ export const verification: Verification = {
       return (h + 5) / 6;
     };
     const eHolds = [10, 1000, 100000].every((m) => Math.abs(heard(m) - 1) < 0.05);
-    const truth = [rising, peakAtT, Math.abs(pairTheta / 1e6 - 1) < 0.01, dHolds, eHolds];
+    const truth = [rising, saysNothing, cHolds, dHolds, eHolds];
     const chosen = truth.flatMap((ok, i) => (ok ? [i + 1] : []));
 
     // ---- p3 ----
