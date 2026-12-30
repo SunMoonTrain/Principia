@@ -1,10 +1,12 @@
 // 独立验算 math.number-theory.periodic-continued-fractions 的 p1–p4（简单题、中等题）。
 // 只按题意计算，不读标准答案；比对在 lib.ts 的 runVerification 里做。
-// 不套讲解的定理：佩尔方程的解一律逐个 y 试，门牌逐条街试，小数位用大整数开方算。
+// 每道题用两种不同的办法算，两种结果不一样就抛错。
 // 单独运行：npx tsx tools/verify/math.number-theory.periodic-continued-fractions.ts
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
+
+type Pair = [bigint, bigint];
 
 /** 整数平方根，向下取整（牛顿法）。 */
 function isqrt(n: bigint): bigint {
@@ -17,23 +19,44 @@ function isqrt(n: bigint): bigint {
   }
 }
 
-/** x² − d·y² = 1 的正整数解，y 从 1 试到 limit，从小到大排。数都小于 2^53。 */
-function pellByTrial(d: number, limit: number): [number, number][] {
-  const out: [number, number][] = [];
-  for (let y = 1; y <= limit; y++) {
-    const target = d * y * y + 1;
-    if (!Number.isSafeInteger(target)) throw new Error('逐个试的数超出安全整数');
-    const x = Math.round(Math.sqrt(target));
-    if (x * x === target) out.push([x, y]);
-  }
-  return out;
+function gcd(a: bigint, b: bigint): bigint {
+  return b === 0n ? a : gcd(b, a % b);
 }
 
-/** 由部分商从最里层往外收，算 [a0; a1, …] 的近似值，用来核题面给的展开式。 */
-function valueOf(head: number, period: readonly number[]): number {
-  let v = Infinity;
-  for (let r = 0; r < 8; r++) for (const a of [...period].reverse()) v = a + 1 / v;
-  return head + 1 / v;
+function must(ok: boolean, message: string): void {
+  if (!ok) throw new Error(message);
+}
+
+/** 只用整数展开 √d，走完一个循环节：部分商和各个渐近分数（不含末项 2a₀ 之后的）。 */
+function expandSqrt(d: bigint): { head: bigint; period: bigint[]; convergents: Pair[] } {
+  const head = isqrt(d);
+  let m = 0n;
+  let q = 1n;
+  let a = head;
+  let before: Pair = [1n, 0n];
+  let now: Pair = [head, 1n];
+  const period: bigint[] = [];
+  const convergents: Pair[] = [];
+  do {
+    convergents.push(now);
+    m = a * q - m;
+    q = (d - m * m) / q;
+    a = (head + m) / q;
+    period.push(a);
+    [before, now] = [now, [a * now[0] + before[0], a * now[1] + before[1]]];
+  } while (q !== 1n);
+  return { head, period, convergents };
+}
+
+/** p1 第二问：分母 1 到 limit 逐个试，找比 √3 小、离 √3 最近的分数。比较只用整数。 */
+function closestBelowSqrt3(limit: bigint): Pair {
+  let best: Pair = [1n, 1n];
+  for (let y = 1n; y <= limit; y++) {
+    const x = isqrt(3n * y * y);
+    if (x * best[1] > best[0] * y) best = [x, y];
+  }
+  const g = gcd(best[0], best[1]);
+  return [best[0] / g, best[1] / g];
 }
 
 /** 门牌依次是 label(1), label(2), … 的一侧，50 到 500 家，左右两边和相等的 [门牌, 家数]。 */
@@ -51,69 +74,120 @@ function balancedHouses(label: (i: number) => number): [number, number][] {
   return out;
 }
 
-/** (8 + 3√7)^n 的小数点后开头接连有几个 9。 */
-function leadingNines(n: number): number {
-  // 直接展开成 a + b√7，再把 b√7 = √(7b²) 算到小数点后 60 位
-  let a = 1n;
-  let b = 0n;
-  for (let i = 0; i < n; i++) [a, b] = [8n * a + 21n * b, 3n * a + 8n * b];
-  const scale = 10n ** 60n;
-  const fraction = (a * scale + isqrt(7n * b * b * scale * scale)) % scale;
-  return (/^9*/.exec(fraction.toString().padStart(60, '0')) ?? [''])[0].length;
+/** (a + b√d)^n 展开成 x + y√d。 */
+function power(a: bigint, b: bigint, d: bigint, n: number): Pair {
+  let x = 1n;
+  let y = 0n;
+  for (let i = 0; i < n; i++) [x, y] = [a * x + d * b * y, b * x + a * y];
+  return [x, y];
+}
+
+const SCALE = 10n ** 60n;
+
+/** 办法一：x + y√d 算到小数点后 60 位（乘 10^60 的整数，√ 直接对 d·y² 开方）。 */
+function viaExpansion([x, y]: Pair, d: bigint): bigint {
+  return x * SCALE + isqrt(d * y * y * SCALE * SCALE);
+}
+
+/** 办法二：先把 √d 算到小数点后 120 位，再做 n 次定点乘法，最后截到 60 位。 */
+function viaProduct(a: bigint, b: bigint, d: bigint, n: number): bigint {
+  const fine = SCALE * SCALE;
+  const base = a * fine + b * isqrt(d * fine * fine);
+  let v = fine;
+  for (let i = 0; i < n; i++) v = (v * base) / fine;
+  return v / SCALE;
+}
+
+/** 十位屏幕上看到的是整数 shown 吗：四舍五入到十位有效数字以后，正好是它。 */
+function screenShows(v: bigint, shown: bigint): boolean {
+  const decimals = 10n - BigInt(shown.toString().length);
+  const unit = SCALE / 10n ** decimals;
+  return (v + unit / 2n) / unit === shown * 10n ** decimals;
+}
+
+function truth(a: bigint, b: bigint, d: bigint, n: number): bigint {
+  const one = viaExpansion(power(a, b, d, n), d);
+  const two = viaProduct(a, b, d, n);
+  const gap = one > two ? one - two : two - one;
+  must(gap < SCALE / 10n ** 40n, 'p4：两种办法算的小数对不上');
+  return one;
 }
 
 export const verification: Verification = {
   lesson: 'math.number-theory.periodic-continued-fractions',
   notes: {
-    p1: '第一个数直接代入；第二个数让 y 从 1 试到 780，数 x² − 3y² = 1 的解，看 (1351, 780) 排第几。顺带核题面的两个不等号。',
+    p1:
+      '第一个数直接代入。第二问让分母从 1 试到 780，只用整数比大小；' +
+      '再从 1/1 起一次次乘 2 + √3，取分母不超过 780 的最后一个，两边一致。',
     p2:
-      '五个 d 各让 y 从 1 起逐个试，试到第一组解为止（不用连分数），比最小的 y。' +
-      '题面给的五个展开式另从最里层往外收，和 √d 比，确认没有抄错。',
-    p3: '50 到 500 家的街逐条试，每条街逐家累加左右两边，确认两问都恰好只有一组。',
-    p4: '展开成 a + b√7，把 √(7b²) 用大整数开方算到小数点后 60 位，数开头的 9；并核题面给的十位整数。',
+      '第一问用大整数直接乘出来，再由循环节的项数的奇偶核一遍；题面的展开式和渐近分数由整数算法重算。' +
+      '第二问的 y 一边由两个数平方得来，一边由走两个循环节的渐近分数得来，数位数。',
+    p3: '50 到 500 家的街逐条试，每条街逐家累加左右两边；再由 √2 的渐近分数读一遍，两边一致。',
+    p4:
+      '真值一边展开成 x + y√d 再开方，一边用定点小数逐次相乘，都到小数点后 60 位；' +
+      '数 9，和屏幕上的整数比大小，并核题面给的三个整数是十位屏幕上的样子。',
   },
   compute() {
     // p1
-    if (!(265 * 265 < 3 * 153 * 153 && 1351 * 1351 > 3 * 780 * 780)) throw new Error('p1：题面的不等号不对');
-    const threes = pellByTrial(3, 780);
-    const rank = threes.findIndex(([x, y]) => x === 1351 && y === 780) + 1;
-    if (rank === 0) throw new Error('p1：(1351, 780) 不是解');
+    must(265 * 265 < 3 * 153 * 153 && 1351 * 1351 > 3 * 780 * 780, 'p1：题面的不等号不对');
+    must(1351 * 1351 - 3 * 780 * 780 === 1, 'p1：题面说上界得 1，不对');
+    const below = closestBelowSqrt3(780n);
+    let step: Pair = [1n, 1n];
+    for (;;) {
+      const next: Pair = [2n * step[0] + 3n * step[1], step[0] + 2n * step[1]];
+      if (next[1] > 780n) break;
+      step = next;
+    }
+    must(step[0] === below[0] && step[1] === below[1], 'p1：两种办法找到的分数不一样');
+    const lower = 265 * 265 - 3 * 153 * 153;
+    must(below[0] ** 2n - 3n * below[1] ** 2n === BigInt(lower), 'p1：题面说两个得数一样，不对');
 
     // p2
-    const options: { d: number; head: number; period: number[] }[] = [
-      { d: 124, head: 11, period: [7, 2, 1, 1, 1, 3, 1, 4, 1, 3, 1, 1, 1, 2, 7, 22] },
-      { d: 118, head: 10, period: [1, 6, 3, 2, 10, 2, 3, 6, 1, 20] },
-      { d: 116, head: 10, period: [1, 3, 2, 1, 4, 1, 2, 3, 1, 20] },
-      { d: 114, head: 10, period: [1, 2, 10, 2, 1, 20] },
-      { d: 106, head: 10, period: [3, 2, 1, 1, 1, 1, 2, 3, 20] },
-    ];
-    const smallest = options.map(({ d, head, period }) => {
-      if (Math.abs(valueOf(head, period) - Math.sqrt(d)) > 1e-13) throw new Error(`p2：√${d} 的展开式不对`);
-      for (let limit = 1000; limit <= 8_000_000; limit *= 20) {
-        const first = pellByTrial(d, limit)[0];
-        if (first !== undefined) return first[1];
-      }
-      throw new Error(`p2：d = ${d} 没有试到解`);
-    });
-    const largest = smallest.indexOf(Math.max(...smallest)) + 1;
+    const s = 126862368n;
+    const t = 7170685n;
+    const printed = [1, 2, 4, 11, 1, 1, 3, 2, 2, 3, 1, 1, 11, 4, 2, 1, 34];
+    const { head, period, convergents } = expandSqrt(313n);
+    must(head === 17n && period.join() === printed.join(), 'p2：题面的展开式不对');
+    const last = convergents[convergents.length - 1];
+    must(last !== undefined && last[0] === s && last[1] === t, 'p2：题面的渐近分数不对');
+    const norm = s * s - 313n * t * t;
+    must(norm === (printed.length % 2 === 0 ? 1n : -1n), 'p2：和周期的奇偶对不上');
+    // 再走一遍循环节，读出头一个值是 1 的渐近分数
+    let before: Pair = [1n, 0n];
+    let now: Pair = [17n, 1n];
+    for (let i = 0; now[0] * now[0] - 313n * now[1] * now[1] !== 1n; i++) {
+      const a = BigInt(printed[i % printed.length] ?? 0);
+      [before, now] = [now, [a * now[0] + before[0], a * now[1] + before[1]]];
+    }
+    must(now[1] === 2n * s * t, 'p2：两种办法算的 y 不一样');
 
     // p3
     const plain = balancedHouses((i) => i);
     const odd = balancedHouses((i) => 2 * i - 1);
-    if (plain.length !== 1 || odd.length !== 1) throw new Error('p3：不是恰好一组');
+    must(plain.length === 1 && odd.length === 1, 'p3：不是恰好一组');
+    const read: { plain: [number, number][]; odd: [number, number][] } = { plain: [], odd: [] };
+    for (let p = 1, q = 1; q < 2000; [p, q] = [p + 2 * q, p + q]) {
+      if (p * p - 2 * q * q === 1) {
+        const n = (p - 1) / 2;
+        if (n >= 50 && n <= 500) read.plain.push([q / 2, n]);
+      } else if (q >= 50 && q <= 500) read.odd.push([p, q]);
+    }
+    must(JSON.stringify([plain, odd]) === JSON.stringify([read.plain, read.odd]), 'p3：和渐近分数读出的不一样');
 
     // p4
-    let a = 1n;
-    let b = 0n;
-    for (let i = 0; i < 8; i++) [a, b] = [8n * a + 21n * b, 3n * a + 8n * b];
-    // 屏幕显示十位：四舍五入到整数
-    if ((2n * a + isqrt(28n * b * b) + 1n) / 2n !== 4162056194n) throw new Error('p4：题面的十位整数不对');
+    const eighth = truth(8n, 3n, 7n, 8);
+    const ninth = truth(3n, 1n, 10n, 9);
+    const tenth = truth(3n, 1n, 10n, 10);
+    must(screenShows(eighth, 4162056194n), 'p4：第一个十位整数不对');
+    must(screenShows(ninth, 12813606n) && screenShows(tenth, 78960998n), 'p4：后两个整数不对');
+    const nines = (/^9*/.exec((eighth % SCALE).toString().padStart(60, '0')) ?? [''])[0].length;
+    const side = (v: bigint, shown: bigint): number => (v > shown * SCALE ? 1 : -1);
 
     return {
-      p1: { type: 'tuple', value: [265 * 265 - 3 * 153 * 153, rank] },
-      p2: { type: 'choice', value: [largest] },
+      p1: { type: 'tuple', value: [lower, Number(below[0]), Number(below[1])] },
+      p2: { type: 'tuple', value: [Number(norm), (2n * s * t).toString().length] },
       p3: { type: 'tuple', value: [...plain.flat(), ...odd.flat()] },
-      p4: { type: 'tuple', value: [leadingNines(8), leadingNines(20)] },
+      p4: { type: 'tuple', value: [nines, side(ninth, 12813606n), side(tenth, 78960998n)] },
     };
   },
 };
