@@ -15,7 +15,7 @@ status: reviewed
 
 英仙座的大陵五（Algol）是挨得很近的一对星，2.87 天互相绕一圈。重的那颗有 3.2 个太阳重，正当年。轻的那颗只有 0.7 个太阳重，却已经老了，胀得比重的那颗还大。
 
-可是越重的星老得越快（这一句当已知，理由见[质光关系与恒星的寿命](lesson:physics.astrophysics.mass-luminosity)）。两颗星又是一同出生的。该先老的那颗，怎么反倒年轻？
+可是越重的星老得越快（这一句当已知，理由见[质光关系与恒星的寿命](lesson:physics.astrophysics.mass-luminosity#thm-stellar-lifetime)）。两颗星又是一同出生的。该先老的那颗，怎么反倒年轻？
 
 ## 讲解
 

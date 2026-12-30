@@ -256,6 +256,33 @@ glossary:
       椭圆曲线上互相独立的有理点最多能取多少个。秩是 0，恰好就是有理点只有有限个。
     definedIn: math.number-theory.elliptic-curves
     anchor: def-rank
+  - id: math.number-theory.quadratic-reciprocity
+    zh: |
+      二次互反律
+    en: |
+      quadratic reciprocity
+    brief: |
+      $p$、$q$是不同的奇素数。都除以 4 余 3 时，$\left(\frac pq\right)$和$\left(\frac qp\right)$相反；其余情形两个相等。
+    definedIn: math.number-theory.quadratic-reciprocity
+    anchor: thm-quadratic-reciprocity
+  - id: math.number-theory.jacobi-symbol
+    zh: |
+      雅可比符号
+    en: |
+      Jacobi symbol
+    brief: |
+      $n$是正奇数，$\left(\frac an\right)$是$n$的各素因数（重复的重复算）的勒让德符号之积。$n$是合数时，等于$1$不保证$a$是平方。
+    definedIn: math.number-theory.quadratic-reciprocity
+    anchor: def-jacobi-symbol
+  - id: math.number-theory.kronecker-symbol
+    zh: |
+      克罗内克符号
+    en: |
+      Kronecker symbol
+    brief: |
+      $D$除以 4 余 0 或 1，不是平方数。$\left(\frac Dn\right)$把勒让德符号按$n$的素因数乘起来，在 2 处另有规定，只看$n$除以$|D|$的余数。
+    definedIn: math.number-theory.quadratic-reciprocity
+    anchor: def-discriminant-symbol
   - id: math.number-theory.four-square-theorem
     zh: |
       四平方和定理

@@ -249,7 +249,7 @@ $$
 
 证明只要一步：[辐射扩散](lesson:physics.astrophysics.radiative-transfer#thm-radiative-diffusion)的$F$乘上球面$4\pi r^2$。
 
-读法：炉子管补，保温层管漏。这一刻漏多少，只问保温层。炉子补得不够，漏的不会马上变少，是星自己慢慢变。例 1 就这样估太阳的:term[光度]{id="physics.astrophysics.luminosity"}（luminosity），[质光关系与恒星的寿命](lesson:physics.astrophysics.mass-luminosity)从这里往下接。
+读法：炉子管补，保温层管漏。这一刻漏多少，只问保温层。炉子补得不够，漏的不会马上变少，是星自己慢慢变。例 1 就这样估太阳的:term[光度]{id="physics.astrophysics.luminosity"}（luminosity），[质光关系与恒星的寿命](lesson:physics.astrophysics.mass-luminosity#thm-mass-luminosity)从这里往下接。
 
 ### 太阳熄了火，多久才暗
 

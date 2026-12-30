@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 440" width="660" height="440" font-size="15" fill="currentColor">
+  <!-- 格点 (k, j) 画在 (60 + 100k, 380 − 100j)，横竖同一比例；长方形的右上角是 (11/2, 7/2)，在 (610, 30) -->
+  <path d="M60 30H610V380H60Z" fill="none" stroke="currentColor" stroke-width="1.6" />
+  <path d="M60 380L610 30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="7 5" />
+  <g fill="var(--accent, #2563eb)" stroke="none">
+    <circle cx="260" cy="280" r="5" /><circle cx="360" cy="280" r="5" /><circle cx="460" cy="280" r="5" /><circle cx="560" cy="280" r="5" />
+    <circle cx="460" cy="180" r="5" /><circle cx="560" cy="180" r="5" /><circle cx="560" cy="80" r="5" />
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.8">
+    <circle cx="160" cy="280" r="5" /><circle cx="160" cy="180" r="5" /><circle cx="260" cy="180" r="5" /><circle cx="360" cy="180" r="5" />
+    <circle cx="160" cy="80" r="5" /><circle cx="260" cy="80" r="5" /><circle cx="360" cy="80" r="5" /><circle cx="460" cy="80" r="5" />
+  </g>
+  <g text-anchor="middle">
+    <text x="160" y="402">1</text><text x="260" y="402">2</text><text x="360" y="402">3</text><text x="460" y="402">4</text><text x="560" y="402">5</text>
+    <text x="42" y="285">1</text><text x="42" y="185">2</text><text x="42" y="85">3</text><text x="42" y="402">0</text>
+    <text x="210" y="135">上方 8 个</text>
+    <text x="330" y="430">长 5.5，宽 3.5，对角线的斜率是 7/11</text>
+  </g>
+  <text x="510" y="335" text-anchor="middle" fill="var(--accent, #2563eb)" font-weight="bold">下方 7 个</text>
+</svg>
