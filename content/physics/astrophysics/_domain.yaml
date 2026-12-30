@@ -503,3 +503,21 @@ glossary:
       带电粒子在运动的磁场之间反复弹来弹去，平均每次多得一份和自己能量成正比的能量。来回穿过激波就是一种。
     definedIn: physics.astrophysics.cosmic-rays
     anchor: def-fermi-acceleration
+  - id: physics.astrophysics.eddington-limit
+    zh: |
+      爱丁顿极限
+    en: |
+      Eddington limit
+    brief: |
+      光朝四面八方均匀流出时，推力正好抵住引力的光度，${L=\frac{4\pi cGM}\kappa}$，和半径无关。$\kappa$是外层每千克气体挡光的面积。
+    definedIn: physics.astrophysics.eddington-limit
+    anchor: def-eddington-limit
+  - id: physics.astrophysics.polytrope
+    zh: |
+      多方球
+    en: |
+      polytrope
+    brief: |
+      靠自己的引力聚着、处在流体静力平衡的球，里面处处有${p=K\rho^\gamma}$，$K$、$\gamma$整个球里各是同一个数。
+    definedIn: physics.astrophysics.eddington-limit
+    anchor: def-polytrope
