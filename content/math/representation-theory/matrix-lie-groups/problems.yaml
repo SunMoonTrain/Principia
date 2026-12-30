@@ -35,7 +35,7 @@
 
       选项 D 不是。转 22 弧度，比三圈半只多约 0.009 弧度。转 355 弧度，比 56 圈半只多约 0.00003 弧度。这两个数来自$\frac{22}7$和$\frac{355}{113}$，都是$\pi$的渐近分数（convergent）。
 
-      渐近分数$\frac pq$越往后，$p$和$q\pi$越接近，见[子列与致密性定理](lesson:math.analysis.subsequences)第 8 题。分母$q$是奇数的有无穷多个，因为相邻两个的分母不会都是偶数，这里不证。依次取这些$p$，转$p$弧度就收敛到转半圈。
+      渐近分数$\frac pq$越往后，$p$和$q\pi$越接近，见[子列与致密性定理](lesson:math.analysis.subsequences)第 8 题。分母$q$是奇数的有无穷多个，因为相邻两个的分母不会都是偶数，见[连分数与最佳逼近](lesson:math.number-theory.continued-fractions#thm-convergent-lowest-terms)。依次取这些$p$，转$p$弧度就收敛到转半圈。
 
       转半圈的矩阵可逆，却不在里面。整数弧度要是恰好转到半圈，这个整数就是$\pi$的奇数倍，$\pi$就成了有理数。
 

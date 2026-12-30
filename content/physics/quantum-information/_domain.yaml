@@ -31,4 +31,69 @@ macros:
     \operatorname{Re}
   \Im: |
     \operatorname{Im}
-glossary: []
+glossary:
+  - id: physics.quantum-information.chsh-game
+    zh: |
+      贝尔游戏
+    en: |
+      CHSH game
+    brief: |
+      两人互不通气，等可能地各收到 0 或 1，各答 0 或 1。两张都是 1 时要答得不同，否则要答得相同，才算赢。
+    definedIn: physics.quantum-information.chsh-game
+    anchor: def-bell-game
+  - id: physics.quantum-information.tsirelson-bound
+    zh: |
+      齐列尔松界
+    en: |
+      Tsirelson bound
+    brief: |
+      两人各测自己手里的量子系统、互不通气时，贝尔游戏赢的概率的上限$\cos^2\frac\pi8\approx0.854$，相当于${|\mathcal S|\le2\sqrt2}$。
+    definedIn: physics.quantum-information.chsh-game
+    anchor: thm-tsirelson-bound
+  - id: physics.quantum-information.device-independence
+    zh: |
+      器件无关
+    en: |
+      device independence
+    brief: |
+      只由贝尔游戏这类测试的成绩推出结论，不用知道仪器怎样造。仍要认定答题时不通气、仪器事先不知道题目，通常还认定量子力学对。
+    definedIn: physics.quantum-information.chsh-game
+    anchor: def-device-independence
+  - id: physics.quantum-information.qubit
+    zh: |
+      量子比特
+    en: |
+      qubit
+    brief: |
+      拿来存信息的两能级系统，取定两个正交的状态记作$\ket0$、$\ket1$。它的纯态是两者的叠加，不止 0 和 1 两种。
+    definedIn: physics.quantum-information.state-discrimination
+    anchor: def-qubit
+  - id: physics.quantum-information.generalized-measurement
+    zh: |
+      广义测量
+    en: |
+      generalized measurement
+    abbr: |
+      POVM
+    brief: |
+      每种读数配一个厄米算符$\hat E_k$，本征值都不是负数，加起来是 1，读到它的概率是$\tr(\hat\rho\hat E_k)$。
+    definedIn: physics.quantum-information.state-discrimination
+    anchor: def-generalized-measurement
+  - id: physics.quantum-information.random-access-code
+    zh: |
+      随机存取码
+    en: |
+      random access code
+    brief: |
+      把几条一位的消息编进装不下它们的系统，收的人任选一条来读，不管选哪条，读对的机会都超过一半的编法。
+    definedIn: physics.quantum-information.state-discrimination
+    anchor: def-random-access-code
+  - id: physics.quantum-information.holevo-bound
+    zh: |
+      霍列沃界
+    en: |
+      Holevo bound
+    brief: |
+      消息编进$d$维的系统，收的人手里没有和它纠缠的东西时，读出的信息量的一个上限，它不超过$\log_2d$比特。
+    definedIn: physics.quantum-information.state-discrimination
+    anchor: thm-holevo-bound
