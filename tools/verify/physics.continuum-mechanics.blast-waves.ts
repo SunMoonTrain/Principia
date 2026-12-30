@@ -184,7 +184,7 @@ export const verification: Verification = {
       p1: { type: 'tuple', value: bubble(0.4) },
       p2: { type: 'choice', value: plot() },
       p3: { type: 'tuple', value: beirut(0.851) },
-      p4: { type: 'number', value: (b.alpha / a.alpha) * 1.68 },
+      p4: { type: 'number', value: (b.alpha / a.alpha) * 16800 },
     };
   },
 };
