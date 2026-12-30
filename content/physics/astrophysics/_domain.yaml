@@ -204,3 +204,30 @@ glossary:
       只靠自身引力聚拢的天体，离伙伴近到这个距离以内就被潮汐扯散；系数随它是松石堆还是液体、自转不自转而不同。
     definedIn: physics.astrophysics.roche-lobes
     anchor: def-roche-limit
+  - id: physics.astrophysics.pulsar
+    zh: |
+      脉冲星
+    en: |
+      pulsar
+    brief: |
+      转动的中子星，射出的光束像灯塔一样，每转一圈扫过观察者。收到的脉冲按自转周期重复，准得像钟。
+    definedIn: physics.astrophysics.pulsars
+    anchor: def-pulsar
+  - id: physics.astrophysics.magnetic-dipole-braking
+    zh: |
+      磁偶极减速
+    en: |
+      magnetic dipole braking
+    brief: |
+      磁轴和转轴不对齐的星，像转动的磁铁一样发电磁波，丢掉转动能，越转越慢。由周期和它变长的快慢，可以估出磁场。
+    definedIn: physics.astrophysics.pulsars
+    anchor: thm-magnetic-dipole-braking
+  - id: physics.astrophysics.characteristic-age
+    zh: |
+      特征年龄
+    en: |
+      characteristic age
+    brief: |
+      脉冲星的周期除以每秒变长多少的两倍，$\frac P{2\dot P}$。照磁偶极减速，又出生时转得快得多，它才约等于真年龄。
+    definedIn: physics.astrophysics.pulsars
+    anchor: thm-characteristic-age
