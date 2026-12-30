@@ -56,13 +56,6 @@ function momentOf(period: number, rate: number, inertia: number): number {
   return Math.exp(root((l) => grow(Math.exp(l)) - rate, Math.log(1e10), Math.log(1e40)));
 }
 
-/** 每秒丢掉的转动能：直接拿转动能隔一小段时间相减。 */
-function loss(period: number, rate: number, inertia: number): number {
-  const energy = (t: number): number => (inertia / 2) * ((2 * Math.PI) / (period + rate * t)) ** 2;
-  const h = (period / rate) * 1e-5;
-  return (energy(-h) - energy(h)) / (2 * h);
-}
-
 /** 从极快的初始周期转 age 秒，今天每秒丢 power 瓦，求今天的周期。 */
 function supply(power: number, inertia: number, age: number, birth: number): number {
   const today = (m: number): { period: number; out: number } => {
@@ -82,10 +75,12 @@ export const verification: Verification = {
   notes: {
     p1: '（2）把行星放在圆轨道上，直接用两个时刻的视向速度相减，以加速度正对着我们的那一刻为中点，二分找速度差等于（1）的时间长度；没有用匀加速近似。',
     p2:
-      'A：同一组到达时刻配三个距离，由时刻拟合周期和变慢的快慢，再二分求磁矩，结果和距离无关；B：在四对不同的周期上比转动能的减少；' +
-      'C：比赤道上的向心加速度和重力加速度；D：照磁偶极逐步积分；E：出生时约 3.1 毫秒的一颗，转 100 亿年后是 4 毫秒，特征年龄 250 亿年。',
-    p3: '不用 P²=2PṖt：从极快的初始周期逐步积分 913 年，二分找今天每秒丢 1.3×10³¹ 瓦的磁矩，读今天的周期；各换两个初始周期核对结果不变。',
-    p4: '先由今天的周期和变慢的快慢二分出磁矩，再把减速方程往回积分 1900 年。特征年龄用「一直往回积分到周期趋于 0 要多久」核对。',
+      'A：同一组到达时刻配三个距离，由时刻拟合周期和变慢的快慢，再二分求磁矩，结果和距离无关；' +
+      'B：由牛顿引力放好圆轨道，二分找早晚 1 毫秒的行星质量，两个周期各找一次再比；' +
+      'C：照磁偶极逐步积分六十天，看周期长了多少，和论文周期的误差比；D：照磁偶极逐步积分；' +
+      'E：磁矩取蟹状星云那颗的千分之一，二分找每秒丢的转动能相同的周期，再核对赤道上的东西不飞走（甩扁按通行的拟合式算）。',
+    p3: '不用 P²=2PṖt：从极快的初始周期逐步积分 913 年，（1）（2）二分找今天每秒丢 1.3×10³¹ 瓦的磁矩，读今天的周期；（3）二分找 913 年后正好是 33.1 毫秒的磁矩，再拿它今天的支出去除。各换两个初始周期核对结果不变。',
+    p4: '先由今天的周期和变慢的快慢二分出磁矩，再把减速方程往回积分 1630 年。特征年龄用「一直往回积分到周期趋于 0 要多久」核对。星等由亮度算：先换成亮度，乘上尘埃留下的一份，再换回星等。',
   },
   compute() {
     const year = 3.156e7;
@@ -113,18 +108,38 @@ export const verification: Verification = {
     };
     const fields = [0, 1e10, 1e12].map(fieldFrom);
     const optA = fields.every((b) => Math.abs(b / fields[0] - 1) < 0.05);
-    const dot = 36e-9 / 86400;
-    const pairs: [number, number][] = [[0.0333, 0.2], [0.1, 0.11], [1, 5], [0.005, 0.5]];
-    const optB = pairs.every(([a, b]) => Math.abs(loss(a, dot, I) / loss(b, dot, I) - 1) < 1e-3);
-    const earth = 6.37e6;
-    const optC = (2 * Math.PI * 10) ** 2 * earth <= (G * SUN) / earth ** 2;
+    // B：脉冲星 1.4 个太阳，圆轨道，早晚的半幅是脉冲星自己的圆半径除以光速
+    const star = 1.4 * SUN;
+    const planet = (period: number): number => {
+      const swing = (m: number): number => {
+        const w = (2 * Math.PI) / period;
+        const gap = root((a) => w * w * a - (G * (star + m)) / a ** 2, 1e8, 1e14, 200);
+        return ((m / (star + m)) * gap) / C;
+      };
+      return Math.exp(root((x) => swing(Math.exp(x)) - 1e-3, Math.log(1e20), Math.log(1e30)));
+    };
+    const heavy = planet(10 * year) / planet(year);
+    check(Math.abs(heavy * 10 ** (2 / 3) - 1) < 1e-3, 'p2 B 十年一圈的约是五分之一重');
+    const optB = heavy > 1;
+    // C：六十天里长多少；论文里周期的误差是 2×10⁻⁶ 秒，几周里稳到两千万分之一
+    const grown = evolve(1.3373, I, momentOf(1.3373, 1.35e-15, I), 60 * 86400) - 1.3373;
+    check(Math.abs(grown / 7e-9 - 1) < 0.05, 'p2 C 两个月约长 7 纳秒');
+    const optC = grown > Math.min(2e-6, 1.3373 / 2e7); // 该看得出却没有看出，才说明不靠转动
     const doubled = [[0.0334, 4.2e-13], [1.337, 1.35e-15]].map(([p, d]) => evolve(p, I, momentOf(p, d, I), p / d) / p);
     check(doubled.every((k) => Math.abs(k - Math.sqrt(3)) < 1e-4), 'p2 D 实际变成根号 3 倍');
     const optD = doubled.every((k) => Math.abs(k - 2) < 1e-3);
-    // E：毫秒级的一颗星，今天特征年龄 250 亿年；往回积分 100 亿年看出生周期
-    const [pe, ageE] = [0.004, 25e9 * year];
-    const born = evolve(pe, I, momentOf(pe, pe / (2 * ageE), I), -10e9 * year);
-    const optE = born > 0 && born < pe && born / pe > 0.7;
+    // E：磁场是千分之一，周期多短才丢得一样多；转散的下限取甩扁以后的
+    const crab = momentOf(0.03339, 4.21e-13, I);
+    const spend = (p: number, m: number): number => {
+      const w = (2 * Math.PI) / p;
+      return -I * w * brake(w, I, m);
+    };
+    const fast = root((p) => spend(0.03339, crab) - spend(p, crab / 1000), 1e-4, 0.03339);
+    // 拟合式的系数有 1.08、1.04 两种取法；题面没有限定星多重，2 个太阳重的取紧的一种也过得去
+    const limit = (mass: number, coef: number): number => 1 / (1000 * coef * Math.sqrt(mass) * 1.2 ** -1.5);
+    const burst = limit(1.4, 1.08);
+    check(fast > limit(2, 1.04), 'p2 E 重一点的星余地更大');
+    const optE = fast > burst;
     const p2 = [optA, optB, optC, optD, optE].flatMap((ok, i) => (ok ? [i + 1] : []));
 
     // p3
@@ -134,16 +149,23 @@ export const verification: Verification = {
     check(Math.abs(supply(light, 1e38, age, 3e-4) / ns - 1) < 1e-4, 'p3 中子星：初始周期取多小不影响');
     const wd = supply(light, 1e43, age, 0.03);
     check(Math.abs(supply(light, 1e43, age, 0.1) / wd - 1) < 1e-4, 'p3 白矮星：初始周期取多小不影响');
-    const p3 = [ns * 1e3, wd];
+    const share = (birth: number): number => {
+      const m = Math.exp(root((x) => evolve(birth, I, Math.exp(x), age) - 0.0331, Math.log(1e20), Math.log(1e36), 60));
+      const w = (2 * Math.PI) / 0.0331;
+      return light / (-I * w * brake(w, I, m));
+    };
+    check(Math.abs(share(1e-5) / share(3e-5) - 1) < 1e-3, 'p3 占几成：初始周期取多小不影响');
+    const p3 = [ns * 1e3, wd, share(1e-5)];
 
     // p4
     const [pg, dg] = [0.06468, 4.4e-14];
     const mg = momentOf(pg, dg, I);
     // 往回积分，直到周期只剩今天的千分之一
     const tau = -root((t) => evolve(pg, I, mg, t) - pg / 1000, (-pg / (2 * dg)) * (1 - 1e-9), 0, 60);
-    const p4 = [tau / year / 1e4, evolve(pg, I, mg, -1900 * year) * 1e3];
+    const bright = 100 ** (4.5 / 5) * 100 ** (-16 / 5); // 和 0 等星比
+    const p4 = [tau / year / 1e4, evolve(pg, I, mg, -1630 * year) * 1e3, -2.5 * Math.log10(bright)];
 
-    if (process.env.PSR_DEBUG) console.log({ p1, p2, fields, doubled, born, p3, p4, raw: evolve(pg, I, mg, -1900 * year) });
+    if (process.env.PSR_DEBUG) console.log({ p1, p2, fields, heavy, grown, doubled, fast, burst, p3, p4 });
     return {
       p1: { type: 'tuple', value: p1 },
       p2: { type: 'choice', value: p2 },
