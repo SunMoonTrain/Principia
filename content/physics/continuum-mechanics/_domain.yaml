@@ -262,3 +262,39 @@ glossary:
       ${\mathrm{Fr}=\frac v{\sqrt{gh}}}$，$v$是流速，$h$是水深。讲船时把水深换成船长。没有单位，比较惯性和重力。
     definedIn: physics.continuum-mechanics.momentum-flux
     anchor: def-froude-number
+  - id: physics.continuum-mechanics.neutral-surface
+    zh: |
+      中性层
+    en: |
+      neutral surface
+    brief: |
+      梁弯了以后，长短不变的那一层。它外侧的各层伸长，里侧的缩短，伸缩的比例和离它的距离成正比。
+    definedIn: physics.continuum-mechanics.beam-bending
+    anchor: def-neutral-surface
+  - id: physics.continuum-mechanics.bending-moment
+    zh: |
+      弯矩
+    en: |
+      bending moment
+    brief: |
+      把梁横着切开，切口两边互相作用的力，对切口里垂直于弯曲平面的轴的力矩。它说在这里掰梁的劲有多大。
+    definedIn: physics.continuum-mechanics.beam-bending
+    anchor: def-bending-moment
+  - id: physics.continuum-mechanics.second-moment-of-area
+    zh: |
+      截面二次矩
+    en: |
+      second moment of area
+    brief: |
+      ${I=\iint z^2\,\dd A}$，$z$是截面上各小块面积离过形心的一根轴的距离。料离轴越远，它越大。
+    definedIn: physics.continuum-mechanics.beam-bending
+    anchor: def-second-moment
+  - id: physics.continuum-mechanics.flexural-rigidity
+    zh: |
+      抗弯刚度
+    en: |
+      flexural rigidity
+    brief: |
+      杨氏模量乘截面二次矩，$EI$。细长的梁弯成半径$R$，要的弯矩是$\frac{EI}R$。
+    definedIn: physics.continuum-mechanics.beam-bending
+    anchor: thm-moment-curvature
