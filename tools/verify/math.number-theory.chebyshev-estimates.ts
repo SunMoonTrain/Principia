@@ -2,7 +2,8 @@
 // 只按题意计算，不读标准答案；比对在 lib.ts 的 runVerification 里做。
 // 单独运行：npx tsx tools/verify/math.number-theory.chebyshev-estimates.ts
 //
-// p1 筛出不超过 9562633 的全部素数，把常用对数加起来，得真的位数；另核只有一个选项落在讲解的上下界之间。
+// p1 头一位从 1 到 9 逐个试：照题意只用讲解的上下界和「x 是素数」，看剩下几个；
+//    再不用上下界，把素数的常用对数真的加起来，看哪一个的位数正好是 4151498。
 // p2 对每个整数 x 数大于 x/2、不超过 x 的素数，找最后一个不够的 x。
 // p3 逐个写出 1! 到 100! 的素因数次数，只看奇偶；划掉的一个从 1 到 100 逐个试。
 // p4 对每一对挨着的号码，求其余 298 个数的最小公倍数，看这两个数是不是都不整除它。
@@ -61,25 +62,36 @@ function factor(n: number): Map<number, number> {
   return out;
 }
 
-/** p1：正确选项。 */
-function primorial(): number {
-  const x = 9562633;
-  const options = [637491, 1893020, 4151498, 6970413, 9562633];
-  // 加 1 不会添一位：乘积以 0 结尾
+/** p1：盖住头一位的 x。两种办法，结果要一样。 */
+function smudged(): number {
+  const digits = 4151498;
+  const tail = 562633;
+  const candidates = range(9).map((d) => d * 1_000_000 + tail);
+  // 一：乘积不小于 10^(digits−1) − 1、小于 10^digits，和讲解的上下界比；再要求 x 是素数
+  const byBounds = candidates.filter((x) => {
+    const high = x * Math.log10(4);
+    const low = ((x - 2) * Math.LN2 - Math.log(x) - Math.sqrt(x) * Math.log(x)) / Math.LN10;
+    return high > digits - 1 && low < digits;
+  });
+  check(byBounds.map((x) => Math.floor(x / 1e6)).join() === '7,8,9', 'p1：上下界剩下的头一位');
+  const left = byBounds.filter(isPrime);
+  // 二：直接求和。乘积以 0 结尾，加 1 不会添一位
   let sum = 0;
   let carry = 0;
-  for (const p of upTo(x)) {
+  const lengths = new Map<number, number>();
+  for (const p of upTo(9_562_633)) {
     const y = Math.log10(p) - carry;
     const t = sum + y;
     carry = t - sum - y;
     sum = t;
+    if (p % 1_000_000 === tail) {
+      check(sum % 1 > 0.01 && sum % 1 < 0.99, 'p1：对数离整数太近');
+      lengths.set(p, Math.floor(sum) + 1);
+    }
   }
-  const digits = Math.floor(sum) + 1;
-  check(isPrime(x) && sum % 1 > 0.01 && sum % 1 < 0.99, 'p1：对数离整数太近');
-  const low = ((x - 2) * Math.LN2 - Math.log(x) - Math.sqrt(x) * Math.log(x)) / Math.LN10;
-  const inside = options.filter((d) => d > low && d - 1 < x * Math.log10(4));
-  check(inside.length === 1 && inside[0] === digits, 'p1：上下界之间的选项');
-  return options.indexOf(digits) + 1;
+  const bySum = [...lengths].filter(([, d]) => d === digits).map(([x]) => x);
+  check(left.length === 1 && bySum.length === 1 && left[0] === bySum[0], 'p1：两种办法不一致');
+  return left[0] as number;
 }
 
 /** p2：至少有 k 个素数的起点，k = 1, …, 7。 */
@@ -218,8 +230,15 @@ function checkLesson(): void {
 // ---------------------------------------------------------------------------
 
 function checkOtherNumbers(): void {
-  check(pi(9562633) === 637491, 'p1：选项 A');
+  check(7562633 === 13 * 581741 && [...'8562633'].reduce((a, c) => a + Number(c), 0) === 33, 'p1：两个合数');
+  check(Math.round((0.602 * 6562633) / 1e4) === 395 && Math.round((4151498 * Math.LN10) / 1e4) === 956, 'p1：万位');
+  const size = 9562633;
+  const least = ((size - 2) * Math.LN2 - Math.log(size) - Math.sqrt(size) * Math.log(size)) / Math.LN10;
+  check(Math.round(least / 1e4) === 286 && Math.round((0.301 * size) / 1e4) === 288, 'p1：下界');
   check(starts().join() === '2,11,17,29,41,47,59', 'p2：题面的表');
+  const some = (x: number): number => pi(x) - pi(x / 2);
+  check([41, 43, 46, 47, 53, 58, 59, 61, 62, 67].map(some).join() === '5,6,5,6,7,6,7,8,7,8', 'p2：解答的表');
+  check(range(20000).every((x) => x < 70 || some(x) >= 7), 'p2：70 以后');
   // p5：c 只取 0 和 1，1 到 6 之间是 1；U 的主项
   const c = (y: number): number =>
     Math.floor(y) - Math.floor(y / 2) - Math.floor(y / 3) - Math.floor(y / 5) + Math.floor(y / 30);
@@ -237,14 +256,32 @@ function checkOtherNumbers(): void {
     check(U <= psi(x) + 1e-6 && U >= psi(x) - psi(x / 6) - 1e-6, `p5：夹住 U，x = ${x}`);
     check(Math.abs(U - A * x) <= 5 * Math.log(x), `p5：U 的主项，x = ${x}`);
   }
-  // p6：1 到 10 的配法种数；1 到 2n 照归纳的办法配
+  // p6：1 到 24 的配法种数；1 到 8 围成一圈的围法（不算转圈、翻面）
+  const seen = new Map<string, number>();
   const pairings = (left: number[]): number => {
     const top = left.at(-1);
     if (top === undefined) return 1;
+    const key = left.join();
+    const known = seen.get(key);
+    if (known !== undefined) return known;
     const rest = left.slice(0, -1);
-    return rest.filter((b) => isPrime(top + b)).reduce((s, b) => s + pairings(rest.filter((v) => v !== b)), 0);
+    const total = rest.filter((b) => isPrime(top + b)).reduce((s, b) => s + pairings(rest.filter((v) => v !== b)), 0);
+    seen.set(key, total);
+    return total;
   };
-  check(pairings(range(10)) === 26, 'p6：配法种数');
+  check(pairings(range(24)) === 423884, 'p6：配法种数');
+  check(!isPrime(25) && isPrime(29) && isPrime(5) && [11, 23].every(isPrime), 'p6：用到的素数');
+  const rings: string[] = [];
+  const grow = (ring: number[]): void => {
+    const last = ring.at(-1) as number;
+    if (ring.length === 8) {
+      if (isPrime(last + 1) && (ring[1] as number) < last) rings.push(ring.join());
+      return;
+    }
+    for (const v of range(8)) if (!ring.includes(v) && isPrime(last + v)) grow([...ring, v]);
+  };
+  grow([1]);
+  check(rings.join(' ') === '1,2,3,8,5,6,7,4 1,2,5,8,3,4,7,6', 'p6（5）：围法');
   for (let m = 1; m <= 3000; m++) {
     const top = m % 2 === 0 ? m : m + 1;
     check(top + 1 > m && 2 * top - 1 < 2 * m + 2, `p6（3）：和的范围，m = ${m}`);
@@ -257,6 +294,8 @@ function checkOtherNumbers(): void {
     most = Math.max(most, Math.abs(x * (1 - x) * (1 - 2 * x)));
   }
   check(most.toFixed(4) === '0.0962', 'p7：最大值');
+  // m = 1：积分 1/3 − 1/2 + 1/5 = 1/30，1 到 5 的最小公倍数是 60
+  check(60 / 3 - 60 / 2 + 60 / 5 === 2 && Math.round(Math.exp(psi(5))) === 60, 'p7：m = 1');
   let L = 1n;
   for (const p of upTo(101)) for (let q = p; q <= 101; q *= p) L *= BigInt(p);
   const beta = 101n * binomial(100, 50);
@@ -277,7 +316,7 @@ function checkOtherNumbers(): void {
 export const verification: Verification = {
   lesson: 'math.number-theory.chebyshev-estimates',
   notes: {
-    p1: '筛出全部素数，常用对数相加，得真的位数；另核五个选项里只有它落在上下界之间。',
+    p1: '头一位从 1 到 9 试，用上下界和素数两条筛；另把素数的常用对数真的加起来，看谁正好 4151498 位。',
     p2: '逐个数到两万，找最后一个不够 6 个、7 个的 x。',
     p3: '逐个阶乘写出素因数次数的奇偶；划掉哪一个从 1 到 100 逐个试。',
     p4: '对每一对挨着的号码求其余各数的最小公倍数。',
@@ -288,7 +327,7 @@ export const verification: Verification = {
     const [pair, ...rest] = liars(300);
     check(pair !== undefined && rest.length === 0, 'p4：不止一对');
     return {
-      p1: { type: 'choice', value: [primorial()] },
+      p1: { type: 'number', value: smudged() },
       p2: { type: 'tuple', value: starts().slice(5) },
       p3: { type: 'tuple', value: factorials() },
       p4: { type: 'tuple', value: pair as [number, number] },
