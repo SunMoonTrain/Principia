@@ -283,3 +283,21 @@ glossary:
       $D$除以 4 余 0 或 1，不是平方数。$\left(\frac Dn\right)$把勒让德符号按$n$的素因数乘起来，在 2 处另有规定，只看$n$除以$|D|$的余数。
     definedIn: math.number-theory.quadratic-reciprocity
     anchor: def-discriminant-symbol
+  - id: math.number-theory.four-square-theorem
+    zh: |
+      四平方和定理
+    en: |
+      four-square theorem
+    brief: |
+      每个正整数都是四个整数的平方和，其中的整数可以是 0。拉格朗日 1770 年证明。
+    definedIn: math.number-theory.sums-of-squares
+    anchor: thm-lagrange-four-squares
+  - id: math.number-theory.warings-problem
+    zh: |
+      沃林问题
+    en: |
+      Waring's problem
+    brief: |
+      对正整数$k$，问最少几个非负整数的$k$次方之和，就凑得出每个正整数。这个最小的个数记作$g(k)$。也叫华林问题。
+    definedIn: math.number-theory.sums-of-squares
+    anchor: def-waring-g
