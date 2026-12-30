@@ -1,0 +1,34 @@
+id: physics.quantum-information
+title: |
+  量子信息
+proofPolicy: sketch
+macros:
+  \ket: |
+    \left|#1\right\rangle
+  \bra: |
+    \left\langle #1\right|
+  \braket: |
+    \left\langle #1\middle| #2\right\rangle
+  \mel: |
+    \left\langle #1\middle| #2\middle| #3\right\rangle
+  \expval: |
+    \left\langle #1\right\rangle
+  \comm: |
+    \left[#1,#2\right]
+  \tr: |
+    \operatorname{tr}
+  \dd: |
+    \mathop{}\!\mathrm{d}
+  \vb: |
+    \mathbf{#1}
+  \uv: |
+    \hat{\mathbf{#1}}
+  \C: |
+    \mathbb{C}
+  \Z: |
+    \mathbb{Z}
+  \Re: |
+    \operatorname{Re}
+  \Im: |
+    \operatorname{Im}
+glossary: []
