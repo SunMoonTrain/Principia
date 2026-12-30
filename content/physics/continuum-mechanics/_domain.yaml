@@ -262,3 +262,30 @@ glossary:
       ${\mathrm{Fr}=\frac v{\sqrt{gh}}}$，$v$是流速，$h$是水深。讲船时把水深换成船长。没有单位，比较惯性和重力。
     definedIn: physics.continuum-mechanics.momentum-flux
     anchor: def-froude-number
+  - id: physics.continuum-mechanics.p-wave
+    zh: |
+      P 波
+    en: |
+      P wave
+    brief: |
+      没有方向的固体里，每一点顺着传播方向振动的弹性波，波速$\sqrt{\frac{\lambda+2\mu}\rho}$。同一种固体里比 S 波快。流体里就是声波。
+    definedIn: physics.continuum-mechanics.elastic-waves
+    anchor: def-p-s-waves
+  - id: physics.continuum-mechanics.s-wave
+    zh: |
+      S 波
+    en: |
+      S wave
+    brief: |
+      没有方向的固体里，每一点垂直于传播方向振动的弹性波，波速$\sqrt{\frac\mu\rho}$，$\mu$是剪切模量。流体里传不了。
+    definedIn: physics.continuum-mechanics.elastic-waves
+    anchor: def-p-s-waves
+  - id: physics.continuum-mechanics.shadow-zone
+    zh: |
+      影区
+    en: |
+      shadow zone
+    brief: |
+      地核使直接来的 P 波（或 S 波）几乎收不到的那一段震中距。震中距是从地心看，震中和台站之间张开的角。
+    definedIn: physics.continuum-mechanics.elastic-waves
+    anchor: def-shadow-zone
