@@ -373,3 +373,48 @@ glossary:
       对每个正整数$n$，都有素数$p$满足$n<p\le2n$。这是定理，切比雪夫最先证明。
     definedIn: math.number-theory.chebyshev-estimates
     anchor: thm-bertrand
+  - id: math.number-theory.irrationality-exponent
+    zh: |
+      无理指数
+    en: |
+      irrationality exponent
+    brief: |
+      有无穷多个不同的分数$\frac pq$满足$|\alpha-\frac pq|<\frac1{q^s}$，这样的$s$的上确界，记作$\mu(\alpha)$。有理数是 1，无理数至少是 2。
+    definedIn: math.number-theory.transcendental-numbers
+    anchor: def-irrationality-exponent
+  - id: math.number-theory.algebraic-number
+    zh: |
+      代数数
+    en: |
+      algebraic number
+    brief: |
+      满足某个整系数方程$c_0+c_1x+\cdots+c_mx^m=0$的复数，系数不全为 0。例如有理数和$\sqrt2$。
+    definedIn: math.number-theory.transcendental-numbers
+    anchor: def-algebraic-number
+  - id: math.number-theory.transcendental-number
+    zh: |
+      超越数
+    en: |
+      transcendental number
+    brief: |
+      不是代数数的复数：系数不全为 0 的整系数多项式，没有一个以它为根。例如$e$和$\pi$。
+    definedIn: math.number-theory.transcendental-numbers
+    anchor: def-algebraic-number
+  - id: math.number-theory.lindemann-weierstrass-theorem
+    zh: |
+      林德曼-魏尔斯特拉斯定理
+    en: |
+      Lindemann–Weierstrass theorem
+    brief: |
+      $\alpha_1,\dots,\alpha_n$是互不相同的代数数、$\beta_1,\dots,\beta_n$是非零代数数时，$\beta_1e^{\alpha_1}+\cdots+\beta_ne^{\alpha_n}\ne0$。
+    definedIn: math.number-theory.transcendental-numbers
+    anchor: thm-lindemann-weierstrass
+  - id: math.number-theory.gelfond-schneider-theorem
+    zh: |
+      格尔丰德-施奈德定理
+    en: |
+      Gelfond–Schneider theorem
+    brief: |
+      $\alpha,\beta$是实的代数数，$\alpha>0$，$\alpha\ne1$，$\beta$是无理数时，$\alpha^\beta$是超越数。例如$2^{\sqrt2}$。
+    definedIn: math.number-theory.transcendental-numbers
+    anchor: thm-gelfond-schneider
