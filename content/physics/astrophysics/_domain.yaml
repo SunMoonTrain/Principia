@@ -19,4 +19,24 @@ macros:
     \nabla^2
   \kB: |
     k_{\mathrm{B}}
-glossary: []
+glossary:
+  - id: physics.astrophysics.neutron-star
+    zh: |
+      中子星
+    en: |
+      neutron star
+    brief: |
+      主要由中子组成的星，靠中子的简并压和核力撑住自己的重量。质量多在太阳的一到两倍多，半径十来千米。
+    definedIn: physics.astrophysics.neutron-stars
+    anchor: def-neutron-star
+  - id: physics.astrophysics.tov-equation
+    zh: |
+      托尔曼-奥本海默-沃尔科夫方程
+    en: |
+      Tolman–Oppenheimer–Volkoff equation
+    abbr: |
+      TOV
+    brief: |
+      静止、球对称的理想流体星体里，压强怎样随半径变的方程，由广义相对论得出。引力弱、压强小时回到牛顿力学的平衡。
+    definedIn: physics.astrophysics.neutron-stars
+    anchor: thm-tov
