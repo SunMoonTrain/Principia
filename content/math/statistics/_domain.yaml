@@ -425,7 +425,7 @@ glossary:
     en: |
       systematic error
     brief: |
-      各次都一样、或照同一个方式偏的那一份误差。重复多少次也不会互相抵消，几家共用一把尺子时也有。
+      各次都一样、或照同一个方式偏的那一份误差。重复多少次也不会互相抵消。几家共用一把歪尺子，就都带着它。
     definedIn: math.statistics.measurement-errors
     anchor: def-systematic-error
   - id: math.statistics.blind-analysis

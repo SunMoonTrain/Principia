@@ -2,8 +2,9 @@
 // 只按题意计算，不读标准答案；比对在 lib.ts 的 runVerification 里做。
 // 第 1 题：把式子当黑箱，误差用两边各挪一点的差商量出来；再造一堆带噪声的角度，看半径散得多开。
 // 第 2 题：四种称法真的称很多回，数每件误差的标准差和两个误差的相关系数，逐条判选项。
-// 第 3 题：和直接加；最好的权不用公式，在 0 到 1 之间三分地找让方差最小的那一个。
-// 第 4 题：混进去的份数用二分法解「平均分子量之比等于重量之比」；误差由模拟的散布量出来，再用差商核。
+// 第 3 题：和直接加；多出多少，把每个数的每一位数字都换一遍，看哪些和取整后得 5.48；差的误差由模拟量出来，再用两个方差相加核。
+//   解答里的 5.47：最好的权不用公式，在 0 到 1 之间三分地找让方差最小的那一个。
+// 第 4 题：混进去的份数用二分法解「平均分子量之比等于重量之比」；差的误差、份额的误差都由模拟的散布量出来，再用平方相加、差商核。
 // 单独运行：npx tsx tools/verify/math.statistics.measurement-errors.ts
 
 import { fileURLToPath } from 'node:url';
@@ -60,10 +61,10 @@ const judgedRight = (x: number, a: number, abs: number, rel: number): boolean =>
 export const verification: Verification = {
   lesson: 'math.statistics.measurement-errors',
   notes: {
-    p1: '差商得 5.88%、10.2 角秒；带噪声的角度模拟十万次，半径的散布约 5.9%；看小 8% 时偏大 18.1%。漏乘 2 的 2.9、20，照斜率的 16，偏小的 15 都判错',
-    p2: '四种称法各称四十万回：分开称 1、1；甲加乙和甲减乙 0.71、0.71，相关系数是 0；甲加乙再单称甲 1、1.41。只有 C 对',
-    p3: '真的和 31.87，平均 5.312；照 5.48 倒推的和是 32.88，多 1.01；最好的权用三分法找，合成 5.466。没改错的 5.48、直接平均的 5.40、29 个数一视同仁的 5.45、照误差的倒数（不平方）加权的 5.44 都判错',
-    p4: '二分法得 1.137%，用没有取整的 2.31017 得 1.133%，都是 1.1；误差模拟得万分之 3.2。只算一堆的误差得 3.0 或 1.0，直接相加得 4.1，都判错',
+    p1: '差商得 10.2 角秒、5.88%；带噪声的角度模拟十万次，半径的散布约 5.9%；看小 8% 时偏大 18.1%。漏乘 2 的 20、2.9，照斜率的 16，偏小的 15 都判错',
+    p2: '四种称法各称四十万回：分开称 1、1；甲加乙和甲减乙 0.71、0.71，相关系数是 0；甲加乙再单称甲 1、1.41。B 说和差两次称出的误差是 1.41，不对。只有 C 对',
+    p3: '真的和 31.87，平均 5.312；照 5.48 倒推的和是 32.88，多 1.01。六个数各换一位数字，平均取整成 5.48 的，和都是 32.87，正好多 1；两个平均之差除以它的误差，公式和模拟都得 1.35，填 1.4。误差直接相加的 1.1、拿 5.48 相减的 0 都判错',
+    p4: '两堆之差是误差的 35.4 倍，误差直接相加的 28、只看一堆的 37 都判错；二分法得 1.137%，用没有取整的 2.31017 得 1.133%，都是 1.1；误差模拟得万分之 3.2。只算一堆的误差得 3.0 或 1.0，直接相加得 4.1，都判错',
   },
   compute() {
     const rnd = generator(20261230);
@@ -104,7 +105,7 @@ export const verification: Verification = {
     const is = (x: number, y: number): boolean => Math.abs(x - y) < 0.01;
     const claims = [
       both.a > 1.01 && both.b > 1.01, // A：说放在一起称，每件的误差会超过 1。甲加乙、甲减乙就是反例
-      is(both.a, 1) && is(both.b, 1),
+      is(both.a, 1.41) && is(both.b, 1.41),
       is(both.a, 0.71) && is(both.b, 0.71) && is(both.r, 0),
       is(both.a, 0.71) && is(both.b, 0.71) && !is(both.r, 0),
       is(mixed.a, 0.71) && is(mixed.b, 0.71),
@@ -122,6 +123,22 @@ export const verification: Verification = {
     const spread = (w: number): number => (w * 0.12) ** 2 + ((1 - w) * 0.04) ** 2;
     const w = lowest(spread, 0, 1);
     const joined = w * mean(thin) + (1 - w) * 5.483;
+    // 六个数各换一位数字，平均四舍五入成 5.48 的，和只能是多 1
+    const slips = new Set<number>();
+    for (const [i, x] of thin.entries()) {
+      const digits = x.toFixed(2);
+      for (const at of [0, 2, 3])
+        for (let d = 0; d < 10; d++) {
+          const read = Number(digits.slice(0, at) + d + digits.slice(at + 1));
+          const total = thin.reduce((s, y, j) => s + (j === i ? read : y), 0);
+          if (read !== x && (total / 6).toFixed(2) === '5.48') slips.add(Math.round(100 * (total - sum)) / 100);
+        }
+    }
+    if (slips.size !== 1 || !slips.has(1)) throw new Error(`p3：看错一位能多出的不止一种（${[...slips]}）`);
+    const apartBy = (5.483 - mean(thin)) / sd(Array.from({ length: 400_000 }, () => 0.04 * gauss() - 0.12 * gauss()));
+    const apartExact = (5.483 - mean(thin)) / Math.hypot(0.12, 0.04);
+    near('p3 差的误差', apartBy, apartExact, 0.01);
+    near('p3 解答里的 5.47', joined, 5.47, 0.005);
     // 题面「误差约是 0.12」：由六个数自己核
     const se = Math.sqrt((cov(thin, thin) * 6) / 5 / 6);
     near('p3 细丝的误差', se, 0.12, 0.005);
@@ -131,6 +148,9 @@ export const verification: Verification = {
     const percent = 100 * share(2.3102, 2.299);
     const raw = 100 * share(mean([2.3103, 2.31, 2.3102]), mean([2.3001, 2.299, 2.2987, 2.2985, 2.2987]));
     if (raw.toFixed(1) !== percent.toFixed(1)) throw new Error(`p4：取整前后不一致（${raw}、${percent}）`);
+    const gap = (2.3102 - 2.299) / sd(Array.from({ length: 400_000 }, () => 0.0001 * gauss() - 0.0003 * gauss()));
+    const gapExact = (2.3102 - 2.299) / Math.hypot(0.0001, 0.0003);
+    near('p4 两堆差几倍', gap, gapExact, 0.2);
     const tried = Array.from({ length: 60_000 }, () => share(2.3102 + 0.0001 * gauss(), 2.299 + 0.0003 * gauss()));
     const exactly =
       1e4 * Math.hypot(carried((x) => share(x, 2.299), 2.3102, 0.0001), carried((x) => share(2.3102, x), 2.299, 0.0003));
@@ -138,26 +158,27 @@ export const verification: Verification = {
 
     // 各行依次是：照题面位数填的数、算出的数、题目的容差（绝对、相对）、该判错的数
     const checks: [string, number, number, [number, number], number[]][] = [
-      ['p1 一', 5.9, first, [1e-9, 0.025], [2.9, 11.8, 5.7]],
-      ['p1 二', 10, seconds, [1e-9, 0.025], [20, 5, 34]],
+      ['p1 一', 10, seconds, [1e-9, 0.025], [20, 5, 34]],
+      ['p1 二', 5.9, first, [1e-9, 0.025], [2.9, 11.8, 5.7]],
       ['p1 三', 18, bent, [1e-9, 0.025], [16, 15, 8, 9]],
-      ['p3 一', 5.31, mean(thin), [0.006, 1e-3], [5.48, 5.32, 5.3]],
-      ['p3 二', 1, Math.round(over), [0.006, 1e-3], [2, 6]],
-      ['p3 三', 5.47, joined, [0.006, 1e-3], [5.48, 5.4, 5.45, 5.44, 5.33]],
-      ['p4 一', 1.1, percent, [1e-9, 0.04], [0.5, 0.8, 1.2, 1.6]],
-      ['p4 二', 3.2, exactly, [1e-9, 0.04], [3, 1, 4.1, 1.4]],
+      ['p3 一', 5.31, mean(thin), [0.05, 1e-3], [5.48, 5.4, 5.47]],
+      ['p3 二', 1, Math.round(over), [0.05, 1e-3], [2, 6, 0.17, 0.1]],
+      ['p3 三', 1.4, apartExact, [0.05, 1e-3], [1.1, 0, 0.2, 4.3, 1.5]],
+      ['p4 一', 35, gapExact, [1e-9, 0.04], [28, 37.3, 112, 11]],
+      ['p4 二', 1.1, percent, [1e-9, 0.04], [0.5, 0.8, 1.2, 1.6]],
+      ['p4 三', 3.2, exactly, [1e-9, 0.04], [3, 1, 4.1, 1.4]],
     ];
     for (const [name, good, value, [abs, rel], wrong] of checks) {
       if (!judgedRight(good, value, abs, rel)) throw new Error(`${name}：照题面位数填 ${good} 会判错（${value}）`);
       for (const x of wrong) if (judgedRight(x, value, abs, rel)) throw new Error(`${name}：错答案 ${x} 会判对`);
     }
-    if (process.env.SHOW) console.log({ first, seconds, bent, apart, both, mixed, sum, over, w, joined, se, percent, raw, exactly, sim: 1e4 * sd(tried) });
+    if (process.env.SHOW) console.log({ slips, apartBy, apartExact, gap, gapExact, first, seconds, bent, apart, both, mixed, sum, over, w, joined, se, percent, raw, exactly, sim: 1e4 * sd(tried) });
 
     return {
-      p1: { type: 'tuple', value: [first, seconds, bent] },
+      p1: { type: 'tuple', value: [seconds, first, bent] },
       p2: { type: 'choice', value: right },
-      p3: { type: 'tuple', value: [mean(thin), Math.round(over), joined] },
-      p4: { type: 'tuple', value: [percent, exactly] },
+      p3: { type: 'tuple', value: [mean(thin), Math.round(over), apartExact] },
+      p4: { type: 'tuple', value: [gapExact, percent, exactly] },
     };
   },
 };
