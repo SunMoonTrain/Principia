@@ -290,7 +290,7 @@
   statement: |
     吹肥皂泡时，泡里的气压比外面高一点。物理上，肥皂膜有里外两层液面。
 
-    由杨-拉普拉斯公式（Young–Laplace equation），膜两侧的压强差是${\Delta p=4\gamma|H|}$。这里$\gamma$是肥皂水的表面张力（surface tension）系数。这是物理的结论，这里当作已知。
+    由[杨-拉普拉斯公式](lesson:physics.continuum-mechanics.surface-tension#thm-young-laplace)（Young–Laplace equation），膜两侧的压强差是${\Delta p=4\gamma|H|}$。这里$\gamma$是肥皂水的表面张力（surface tension）系数。这是物理的结论，这里当作已知。
 
     （1）半径为$R$的球形肥皂泡，$\Delta p$是多少？大泡和小泡，哪个里面的气压高？
 

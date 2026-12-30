@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" font-size="14" fill="currentColor">
+  <!-- 能量的账，1 份 = 50 像素，零线在 y=120。收缩前：动能 +1，引力势能 -2，总能量 -1。半径缩到三分之二：动能 +1.5，引力势能 -3，总能量 -1.5。 -->
+  <line x1="40" y1="120" x2="600" y2="120" stroke="currentColor" stroke-width="1.2"/>
+  <text x="34" y="125" text-anchor="end">0</text>
+
+  <text x="150" y="17" text-anchor="middle">收缩前，半径 1</text>
+  <rect x="65" y="70" width="44" height="50" fill="var(--accent, #2563eb)" fill-opacity="0.75"/>
+  <text x="87" y="62" text-anchor="middle">+1</text>
+  <text x="87" y="140" text-anchor="middle">动能</text>
+  <rect x="128" y="120" width="44" height="100" fill="var(--good, #15803d)" fill-opacity="0.75"/>
+  <text x="150" y="112" text-anchor="middle">势能</text>
+  <text x="150" y="238" text-anchor="middle">−2</text>
+  <rect x="191" y="120" width="44" height="50" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <text x="213" y="112" text-anchor="middle">总和</text>
+  <text x="213" y="188" text-anchor="middle">−1</text>
+
+  <line x1="272" y1="200" x2="360" y2="200" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M 370 200 L 359 194.5 L 359 205.5 Z"/>
+  <text x="321" y="188" text-anchor="middle">发光带走 0.5</text>
+
+  <text x="490" y="17" text-anchor="middle">收缩后，半径 2/3</text>
+  <rect x="405" y="45" width="44" height="75" fill="var(--accent, #2563eb)" fill-opacity="0.75"/>
+  <text x="427" y="40" text-anchor="middle">+1.5</text>
+  <text x="427" y="140" text-anchor="middle">动能</text>
+  <rect x="468" y="120" width="44" height="150" fill="var(--good, #15803d)" fill-opacity="0.75"/>
+  <text x="490" y="112" text-anchor="middle">势能</text>
+  <text x="490" y="288" text-anchor="middle">−3</text>
+  <rect x="531" y="120" width="44" height="75" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <text x="553" y="112" text-anchor="middle">总和</text>
+  <text x="553" y="213" text-anchor="middle">−1.5</text>
+
+  <text x="320" y="322" text-anchor="middle">势能低了 1 份：一半变成气体的动能，一半变成光</text>
+</svg>

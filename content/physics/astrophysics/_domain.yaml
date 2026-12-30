@@ -20,6 +20,134 @@ macros:
   \kB: |
     k_{\mathrm{B}}
 glossary:
+  - id: physics.astrophysics.hydrostatic-equilibrium
+    zh: |
+      流体静力平衡
+    en: |
+      hydrostatic equilibrium
+    brief: |
+      流体处处静止，每一处的压强差都正好抵住引力。静止的恒星里，越往里压强越大，就是为了托住外面各层。
+    definedIn: physics.astrophysics.virial-theorem
+    anchor: def-hydrostatic-equilibrium
+  - id: physics.astrophysics.virial-theorem
+    zh: |
+      维里定理
+    en: |
+      virial theorem
+    brief: |
+      只靠彼此的牛顿引力聚着、长期不散也不塌的一团，速度远小于光速时，平均说来动能的两倍等于引力势能的大小。
+    definedIn: physics.astrophysics.virial-theorem
+    anchor: thm-virial-particles
+  - id: physics.astrophysics.negative-heat-capacity
+    zh: |
+      负热容
+    en: |
+      negative heat capacity
+    brief: |
+      系统丢掉能量，温度反而升高。只靠自己的热撑住引力的气体星就这样：它丢了能量就收缩，变得更热。
+    definedIn: physics.astrophysics.virial-theorem
+    anchor: def-negative-heat-capacity
+  - id: physics.astrophysics.exoplanet
+    zh: |
+      系外行星
+    en: |
+      exoplanet
+    brief: |
+      绕着太阳以外的恒星转的行星。绝大多数看不见，只能由恒星的变化推出来。
+    definedIn: physics.astrophysics.exoplanet-transits
+    anchor: def-exoplanet
+  - id: physics.astrophysics.transit
+    zh: |
+      凌星
+    en: |
+      transit
+    brief: |
+      从观察者看去，一个小的天体从恒星的圆面前经过，遮住一小部分光。看不看得见，由观察者站在哪里定。
+    definedIn: physics.astrophysics.exoplanet-transits
+    anchor: def-transit
+  - id: physics.astrophysics.hot-jupiter
+    zh: |
+      热木星
+    en: |
+      hot Jupiter
+    brief: |
+      质量和木星差不多、绕恒星一圈不到十天的气体行星。离恒星极近，所以很热。
+    definedIn: physics.astrophysics.exoplanet-transits
+    anchor: def-hot-jupiter
+  - id: physics.astrophysics.parallax
+    zh: |
+      视差
+    en: |
+      parallax
+    brief: |
+      从恒星看过来，和视线垂直的一个日地距离张的角。星越远它越小；一年里星来回一共晃两倍视差。
+    definedIn: physics.astrophysics.stellar-distances
+    anchor: def-parallax
+  - id: physics.astrophysics.parsec
+    zh: |
+      秒差距
+    en: |
+      parsec
+    abbr: |
+      pc
+    brief: |
+      视差正好是一角秒的距离，约$3.26$光年，合$3.086\times10^{16}$米。视差是$p$角秒的恒星，远$\frac1p$秒差距。
+    definedIn: physics.astrophysics.stellar-distances
+    anchor: def-parsec
+  - id: physics.astrophysics.luminosity
+    zh: |
+      光度
+    en: |
+      luminosity
+    brief: |
+      光源每单位时间朝四面八方一共放出的光的能量，单位是瓦。它和谁在看、隔多远没有关系。太阳的约是$3.8\times10^{26}$瓦。
+    definedIn: physics.astrophysics.stellar-distances
+    anchor: def-luminosity
+  - id: physics.astrophysics.magnitude
+    zh: |
+      星等
+    en: |
+      magnitude
+    brief: |
+      天文学表示亮暗的数，越大越暗。每差 5 等，能流正好差 100 倍；差$\Delta m$等，差$10^{0.4\Delta m}$倍。
+    definedIn: physics.astrophysics.stellar-distances
+    anchor: def-magnitude
+  - id: physics.astrophysics.cepheid-variable
+    zh: |
+      造父变星
+    en: |
+      Cepheid variable
+    brief: |
+      自己一胀一缩，亮暗按固定周期反复变化的又大又亮的恒星，周期约一天到一百多天。同一种里，周期越长，光度越大。
+    definedIn: physics.astrophysics.stellar-distances
+    anchor: def-cepheid-variable
+  - id: physics.astrophysics.period-luminosity-relation
+    zh: |
+      周光关系
+    en: |
+      period–luminosity relation
+    brief: |
+      由观测得到的规律：同一种造父变星，周期越长，平均的光度越大。看周期就大致知道它本来多亮，再量能流，就知道它多远。
+    definedIn: physics.astrophysics.stellar-distances
+    anchor: def-period-luminosity-relation
+  - id: physics.astrophysics.distance-ladder
+    zh: |
+      距离阶梯
+    en: |
+      cosmic distance ladder
+    brief: |
+      先用几何办法定出近处一类灯的光度，再由它们的距离定出更亮的一类灯，一级一级往外量。底下一级的错会传到上面每一级。
+    definedIn: physics.astrophysics.stellar-distances
+    anchor: def-distance-ladder
+  - id: physics.astrophysics.interstellar-extinction
+    zh: |
+      星际消光
+    en: |
+      interstellar extinction
+    brief: |
+      星光在路上被星际尘埃吸收、散射，看上去变暗。蓝光被挡得比红光多，所以星还会变红。不扣掉它，由亮暗定的距离就太远。
+    definedIn: physics.astrophysics.stellar-distances
+    anchor: def-extinction
   - id: physics.astrophysics.neutron-star
     zh: |
       中子星

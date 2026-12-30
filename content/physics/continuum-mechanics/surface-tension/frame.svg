@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 240" width="600" height="240" font-size="14" fill="currentColor">
+  <!-- U 形框开口朝右，滑丝竖直，滑丝长 L = 140 像素（两条边之间），拉开 60 像素。 -->
+  <rect x="110" y="50" width="220" height="140" fill="var(--accent, #2563eb)" fill-opacity="0.18"/>
+  <rect x="330" y="50" width="60" height="140" fill="var(--accent, #2563eb)" fill-opacity="0.38"/>
+  <path fill="none" stroke="currentColor" stroke-width="3" d="M470 50H110V190H470"/>
+  <path fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5" d="M330 42V198"/>
+  <path fill="none" stroke="currentColor" stroke-width="4" d="M390 42V198"/>
+  <path fill="none" stroke="currentColor" stroke-width="2" d="M390 120H465M456 114.500L465 120L456 125.500"/>
+  <text x="474" y="125"><tspan font-style="italic">F</tspan>，手往外拉</text>
+  <path fill="none" stroke="currentColor" stroke-width="1.200" d="M80 50V190M74 50H86M74 190H86"/>
+  <text x="58" y="125" font-style="italic">L</text>
+  <path fill="none" stroke="currentColor" stroke-width="1.200" d="M330 212H390M330 206V218M390 206V218"/>
+  <text x="360" y="234" text-anchor="middle">Δ<tspan font-style="italic">x</tspan></text>
+  <text x="220" y="125" text-anchor="middle">肥皂膜，正反两面</text>
+</svg>
