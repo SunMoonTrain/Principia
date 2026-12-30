@@ -1,6 +1,6 @@
 // 独立验算 physics.astrophysics.radiative-transfer 的 p1–p4（简单题、中等题）。
 // 不套讲解的 e^{-τ}、「看到光学深度是 1 的地方」「源函数是光学深度的一次式」现成结论：
-// 雾由一颗颗雾滴挡掉几成连乘；亮线暗线由光一小段一小段穿过去、边走边丢边添，逐步积分；
+// 水由一颗颗水滴挡掉几成连乘；亮线暗线由光一小段一小段穿过去、边走边丢边添，逐步积分；
 // 圆面边上的暗由沿视线积分出来，靠光送热的温度分布由朝上朝下两股光的方程组逐步积分；
 // 云由两股光在薄层里的收支解出，再用蒙特卡罗让一个个光子在云里弹。
 // 单独运行：npx tsx tools/verify/physics.astrophysics.radiative-transfer.ts
@@ -99,17 +99,18 @@ function photons(tau: number, g: number, n: number, seed: number): number {
 export const verification: Verification = {
   lesson: 'physics.astrophysics.radiative-transfer',
   notes: {
-    p1: '雾滴数由 200 克水除以一滴的质量，一滴挡掉车那一面的几成，连乘（取对数）。常见错法：忘了体积里的三分之四（0.27%）、用整个球面当挡光面积（1.9e-6%）、答成挡住的 98.8%，都分得开',
+    p1: '水滴数由 200 克水除以一滴的质量，一滴挡掉车那一面的几成，连乘（取对数）。容差取 2.2%：1.2 判对，第二个数填 100（当作一点没挡）判错。常见错法：忘了体积里的三分之四（第一个数得 0.27）、答成挡住的 98.8、2.2，都分得开',
     p2: '光沿视线逐步积分。A：没有月亮时这一层发的光照样有；B：它每立方米发出的光只看自己的温度、密度；C：月亮盖住底下以后，这一层不管沿哪个方向看、有多厚（τ 取 5 到 500），亮度都不超过平时暗线正中的亮度；D：九成七；E：两层一样热，线的颜色和旁边一样亮，线没有了',
-    p3: '沿视线把源函数逐步加起来。靠光：两股光的方程逐步积分得源函数；靠翻滚：T ∝ p^{1/4}，源函数正比于 τ。常见错法：把 0.98 当成 cosθ 得 0.99、0.98，cosθ=1−0.98 得 0.35、0.02，用后来的 (2+3cosθ)/5 得 0.52，都分得开',
-    p4: '两股光的收支按层累加；另用蒙特卡罗核（各向同性 τ=40 放 40 万个光子，前倾 0.85、τ=40 放 10 万个），真的弹法和近似差不到百分之三。常见错法：e^{-τ} 得 0，τ 分之一得 2.5、17，用 1/(1+τ) 得 2.4、14，漏掉边界上的 1 得 3.3、22，都分得开',
+    p3: '沿视线把源函数逐步加起来。靠光：两股光的方程逐步积分得源函数；靠翻滚：T ∝ p^{1/4}，源函数正比于 τ。（2）照这样积出的两条曲线，用二分法找差到 0.10 的地方，再查差从中间到边上一直变大。常见错法：（1）把 0.98 当成 cosθ 得 0.98，cosθ=1−0.98 得 0.02；（2）答成 cosθ 得 0.70（差 2%，判错），用后来的 (2+3cosθ)/5 得 0.66，都分得开',
+    p4: '两股光的收支按层累加；（2）用二分法找漏下一成的厚度，再除以 0.15。另用蒙特卡罗核（各向同性 τ=40 放 40 万个光子，前倾 0.85、τ=80 放 5 万个），真的弹法和近似差不到百分之四。常见错法：（1）e^{-τ} 得 0，τ 分之一得 2.5，用 1/(1+τ) 得 2.4，漏掉边界上的 1 得 3.3（差 3%，判错）；（2）忘了除以 0.15 得 12，漏掉边界上的 1 得 89，都分得开',
   },
 
   compute() {
     // ---------- p1 ----------
-    const r = 5e-6;
-    const drops = 0.2 / 1000 / ((4 / 3) * Math.PI * r ** 3);
-    const left = 100 * Math.exp(drops * Math.log1p((-Math.PI * r * r) / (4.5 * 1.5)));
+    const left = [5e-6, 1e-3].map((r) => {
+      const drops = 0.2 / 1000 / ((4 / 3) * Math.PI * r ** 3);
+      return 100 * Math.exp(drops * Math.log1p((-Math.PI * r * r) / (4.5 * 1.5)));
+    });
 
     // ---------- p2 ----------
     const hot = 1;
@@ -133,19 +134,37 @@ export const verification: Verification = {
     const light = twoStream(40, 40_000);
     agree(light(3) / light(0), 7, 'p3：两股光给出的源函数是 1+2τ', 1e-6);
     const churn = (tau: number): number => (tau ** ((4 / 3 - 1) / (4 / 3))) ** 4;
-    const pair = [light, churn].map((S) => disk(S, 0.98) / disk(S, 0));
+    const gap = (at: number): number => disk(light, at) / disk(light, 0) - disk(churn, at) / disk(churn, 0);
+    const gaps = [0, 0.2, 0.4, 0.6, 0.8, 0.9, 0.98].map(gap);
+    check(
+      gaps.every((g, i) => i === 0 || g > gaps[i - 1]),
+      'p3：越靠边，两种说法差得越多',
+    );
+    let [near, far] = [0, 0.98];
+    for (let i = 0; i < 40; i++) {
+      const mid = (near + far) / 2;
+      if (gap(mid) < 0.1) near = mid;
+      else far = mid;
+    }
+    const pair = [disk(churn, 0.98) / disk(churn, 0), far];
 
     // ---------- p4 ----------
     const isotropic = cloud(40);
-    const forward = cloud(40 * 0.15);
+    let [thin, thick] = [0, 100];
+    for (let i = 0; i < 50; i++) {
+      const mid = (thin + thick) / 2;
+      if (cloud(mid) > 0.1) thin = mid;
+      else thick = mid;
+    }
+    const real = thick / 0.15;
     agree(photons(40, 0, 400_000, 20261230), isotropic, 'p4：各向同性的弹法', 0.04);
-    agree(photons(40, 0.85, 100_000, 20261231), forward, 'p4：多半往前弹', 0.04);
+    agree(photons(real, 0.85, 50_000, 20261231), 0.1, 'p4：多半往前弹', 0.04);
 
     return {
-      p1: { type: 'number', value: left },
+      p1: { type: 'tuple', value: left },
       p2: { type: 'choice', value: chosen(verdict) },
       p3: { type: 'tuple', value: pair },
-      p4: { type: 'tuple', value: [100 * isotropic, 100 * forward] },
+      p4: { type: 'tuple', value: [100 * isotropic, real] },
     };
   },
 };
