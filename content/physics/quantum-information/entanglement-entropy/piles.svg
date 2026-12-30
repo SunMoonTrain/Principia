@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" font-size="16" fill="currentColor">
+  <!-- 五列，中心 x=80、200、320、440、560；格子 84×30，底边 y=250 -->
+  <g fill="var(--accent, #2563eb)" fill-opacity="0.12" stroke="var(--accent, #2563eb)" stroke-width="1.4">
+  <rect x="38" y="220" width="84" height="30" rx="4"/>
+  <rect x="158" y="106" width="84" height="30" rx="4"/>
+  <rect x="158" y="144" width="84" height="30" rx="4"/>
+  <rect x="158" y="182" width="84" height="30" rx="4"/>
+  <rect x="158" y="220" width="84" height="30" rx="4"/>
+  <rect x="278" y="30" width="84" height="30" rx="4"/>
+  <rect x="278" y="68" width="84" height="30" rx="4"/>
+  <rect x="278" y="106" width="84" height="30" rx="4"/>
+  <rect x="278" y="144" width="84" height="30" rx="4"/>
+  <rect x="278" y="182" width="84" height="30" rx="4"/>
+  <rect x="278" y="220" width="84" height="30" rx="4"/>
+  <rect x="398" y="106" width="84" height="30" rx="4"/>
+  <rect x="398" y="144" width="84" height="30" rx="4"/>
+  <rect x="398" y="182" width="84" height="30" rx="4"/>
+  <rect x="398" y="220" width="84" height="30" rx="4"/>
+  <rect x="518" y="220" width="84" height="30" rx="4"/>
+  </g>
+  <path d="M24 256H616" stroke="currentColor" stroke-width="1.4"/>
+  <g text-anchor="middle" letter-spacing="1">
+    <text x="80" y="241">0000</text>
+    <text x="200" y="127">0001</text>
+    <text x="200" y="165">0010</text>
+    <text x="200" y="203">0100</text>
+    <text x="200" y="241">1000</text>
+    <text x="320" y="51">0011</text>
+    <text x="320" y="89">0101</text>
+    <text x="320" y="127">0110</text>
+    <text x="320" y="165">1001</text>
+    <text x="320" y="203">1010</text>
+    <text x="320" y="241">1100</text>
+    <text x="440" y="127">0111</text>
+    <text x="440" y="165">1011</text>
+    <text x="440" y="203">1101</text>
+    <text x="440" y="241">1110</text>
+    <text x="560" y="241">1111</text>
+  </g>
+  <g text-anchor="middle" font-size="15">
+    <text x="80" y="282">0 个 1</text>
+    <text x="200" y="282">1 个 1</text>
+    <text x="320" y="282">2 个 1</text>
+    <text x="440" y="282">3 个 1</text>
+    <text x="560" y="282">4 个 1</text>
+  </g>
+</svg>

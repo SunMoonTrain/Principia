@@ -52,7 +52,7 @@ $$
 \int_0^1 4p^3(1-p)\,\dd p=1-\frac45=\frac15 ,
 $$
 
-不是 1。要说「$p$落在哪一段的机会有多大」，得先把$p$也当成随机的，那是[贝叶斯推断](lesson:math.statistics.bayesian-inference)的做法。这一节里，$p$是一个固定的数，只是你不知道。
+不是 1。要说「$p$落在哪一段的机会有多大」，得先把$p$也当成随机的，那是[贝叶斯推断](lesson:math.statistics.bayesian-inference#def-posterior-distribution)的做法。这一节里，$p$是一个固定的数，只是你不知道。
 
 似然的大小本身也说明不了什么，有用的是比值。${p=0.7}$时，这份数据出现的机会约是${p=0.5}$时的 1.6 倍。
 

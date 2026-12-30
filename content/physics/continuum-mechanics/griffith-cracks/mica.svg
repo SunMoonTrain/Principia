@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 270" width="620" height="270" font-size="14" fill="currentColor">
+  <path d="M50 150L560 150L560 215L50 215Z" fill="var(--muted, #6b7280)" fill-opacity="0.22" stroke="currentColor" stroke-width="1.4"/>
+  <path d="M50 134L60 134L70 134L80 134L90 134L100 134L110 134L120 134L130 134L140 134L150 134L160 134L170 134L180 133.9L190 133.5L200 132.9L210 132.1L220 131L230 129.7L240 128.3L250 126.6L260 124.8L270 122.8L280 120.7L290 118.4L300 115.9L310 113.3L320 110.6L330 107.8L340 104.9L350 101.9L360 98.7L370 95.6L380 92.3L390 89L400 85.7L410 82.3L420 78.9L430 75.4L440 72L450 68.6L460 65.1L470 61.7L480 58.2L490 54.8L500 51.3L500 67.3L490 70.8L480 74.2L470 77.7L460 81.1L450 84.6L440 88L430 91.4L420 94.9L410 98.3L400 101.7L390 105L380 108.3L370 111.6L360 114.7L350 117.9L340 120.9L330 123.8L320 126.6L310 129.3L300 131.9L290 134.4L280 136.7L270 138.8L260 140.8L250 142.6L240 144.3L230 145.7L220 147L210 148.1L200 148.9L190 149.5L180 149.9L170 150L160 150L150 150L140 150L130 150L120 150L110 150L100 150L90 150L80 150L70 150L60 150L50 150Z" fill="var(--accent, #2563eb)" fill-opacity="0.3" stroke="var(--accent, #2563eb)" stroke-width="1.6"/>
+  <path d="M440 88L590 88L590 150L440 150Z" fill="#d97706" fill-opacity="0.35" stroke="#d97706" stroke-width="1.6"/>
+  <text x="535" y="124" text-anchor="middle">楔子</text>
+  <circle cx="170" cy="150" r="4.5"/>
+  <text x="170" y="172" text-anchor="middle">尖头</text>
+  <line x1="170" y1="190" x2="440" y2="190" stroke="currentColor" stroke-width="1.2"/>
+  <line x1="170" y1="184" x2="170" y2="196" stroke="currentColor" stroke-width="1.2"/>
+  <line x1="440" y1="184" x2="440" y2="196" stroke="currentColor" stroke-width="1.2"/>
+  <text x="305" y="207" text-anchor="middle" font-style="italic">a</text>
+  <line x1="426" y1="150" x2="426" y2="92.8" stroke="currentColor" stroke-width="1.2"/>
+  <text x="408" y="130" text-anchor="middle" font-style="italic">δ</text>
+  <line x1="42" y1="134" x2="42" y2="150" stroke="currentColor" stroke-width="1.2"/>
+  <line x1="37" y1="134" x2="47" y2="134" stroke="currentColor" stroke-width="1.2"/>
+  <line x1="37" y1="150" x2="47" y2="150" stroke="currentColor" stroke-width="1.2"/>
+  <text x="26" y="147" text-anchor="middle" font-style="italic">h</text>
+  <text x="180" y="100" text-anchor="middle" fill="var(--accent, #2563eb)">掀起的薄片</text>
+  <text x="305" y="240" text-anchor="middle">下面很厚，几乎不弯</text>
+</svg>

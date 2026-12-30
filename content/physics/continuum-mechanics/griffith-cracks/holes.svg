@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 270" width="620" height="270" font-size="14" fill="currentColor">
+  <rect x="30" y="50" width="160" height="150" fill="var(--muted, #6b7280)" fill-opacity="0.2" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="60" y1="42" x2="60" y2="20" stroke="var(--accent, #2563eb)" stroke-width="2.2"/>
+  <path d="M60 12L55 22L65 22Z" fill="var(--accent, #2563eb)"/>
+  <line x1="60" y1="208" x2="60" y2="230" stroke="var(--accent, #2563eb)" stroke-width="2.2"/>
+  <path d="M60 238L55 228L65 228Z" fill="var(--accent, #2563eb)"/>
+  <line x1="110" y1="42" x2="110" y2="20" stroke="var(--accent, #2563eb)" stroke-width="2.2"/>
+  <path d="M110 12L105 22L115 22Z" fill="var(--accent, #2563eb)"/>
+  <line x1="110" y1="208" x2="110" y2="230" stroke="var(--accent, #2563eb)" stroke-width="2.2"/>
+  <path d="M110 238L105 228L115 228Z" fill="var(--accent, #2563eb)"/>
+  <line x1="160" y1="42" x2="160" y2="20" stroke="var(--accent, #2563eb)" stroke-width="2.2"/>
+  <path d="M160 12L155 22L165 22Z" fill="var(--accent, #2563eb)"/>
+  <line x1="160" y1="208" x2="160" y2="230" stroke="var(--accent, #2563eb)" stroke-width="2.2"/>
+  <path d="M160 238L155 228L165 228Z" fill="var(--accent, #2563eb)"/>
+  <circle cx="110" cy="125" r="32" fill="var(--bg, #ffffff)" stroke="currentColor" stroke-width="1.6"/>
+  <circle cx="78" cy="125" r="5" fill="#d97706"/>
+  <circle cx="142" cy="125" r="5" fill="#d97706"/>
+  <text x="110" y="262" text-anchor="middle">3 倍</text>
+  <rect x="230" y="50" width="160" height="150" fill="var(--muted, #6b7280)" fill-opacity="0.2" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="260" y1="42" x2="260" y2="20" stroke="var(--accent, #2563eb)" stroke-width="2.2"/>
+  <path d="M260 12L255 22L265 22Z" fill="var(--accent, #2563eb)"/>
+  <line x1="260" y1="208" x2="260" y2="230" stroke="var(--accent, #2563eb)" stroke-width="2.2"/>
+  <path d="M260 238L255 228L265 228Z" fill="var(--accent, #2563eb)"/>
+  <line x1="310" y1="42" x2="310" y2="20" stroke="var(--accent, #2563eb)" stroke-width="2.2"/>
+  <path d="M310 12L305 22L315 22Z" fill="var(--accent, #2563eb)"/>
+  <line x1="310" y1="208" x2="310" y2="230" stroke="var(--accent, #2563eb)" stroke-width="2.2"/>
+  <path d="M310 238L305 228L315 228Z" fill="var(--accent, #2563eb)"/>
+  <line x1="360" y1="42" x2="360" y2="20" stroke="var(--accent, #2563eb)" stroke-width="2.2"/>
+  <path d="M360 12L355 22L365 22Z" fill="var(--accent, #2563eb)"/>
+  <line x1="360" y1="208" x2="360" y2="230" stroke="var(--accent, #2563eb)" stroke-width="2.2"/>
+  <path d="M360 238L355 228L365 228Z" fill="var(--accent, #2563eb)"/>
+  <ellipse cx="310" cy="125" rx="32" ry="8" fill="var(--bg, #ffffff)" stroke="currentColor" stroke-width="1.6"/>
+  <circle cx="278" cy="125" r="5" fill="#d97706"/>
+  <circle cx="342" cy="125" r="5" fill="#d97706"/>
+  <text x="310" y="262" text-anchor="middle">9 倍</text>
+  <rect x="430" y="50" width="160" height="150" fill="var(--muted, #6b7280)" fill-opacity="0.2" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="460" y1="42" x2="460" y2="20" stroke="var(--accent, #2563eb)" stroke-width="2.2"/>
+  <path d="M460 12L455 22L465 22Z" fill="var(--accent, #2563eb)"/>
+  <line x1="460" y1="208" x2="460" y2="230" stroke="var(--accent, #2563eb)" stroke-width="2.2"/>
+  <path d="M460 238L455 228L465 228Z" fill="var(--accent, #2563eb)"/>
+  <line x1="510" y1="42" x2="510" y2="20" stroke="var(--accent, #2563eb)" stroke-width="2.2"/>
+  <path d="M510 12L505 22L515 22Z" fill="var(--accent, #2563eb)"/>
+  <line x1="510" y1="208" x2="510" y2="230" stroke="var(--accent, #2563eb)" stroke-width="2.2"/>
+  <path d="M510 238L505 228L515 228Z" fill="var(--accent, #2563eb)"/>
+  <line x1="560" y1="42" x2="560" y2="20" stroke="var(--accent, #2563eb)" stroke-width="2.2"/>
+  <path d="M560 12L555 22L565 22Z" fill="var(--accent, #2563eb)"/>
+  <line x1="560" y1="208" x2="560" y2="230" stroke="var(--accent, #2563eb)" stroke-width="2.2"/>
+  <path d="M560 238L555 228L565 228Z" fill="var(--accent, #2563eb)"/>
+  <line x1="478" y1="125" x2="542" y2="125" stroke="currentColor" stroke-width="1.8"/>
+  <circle cx="478" cy="125" r="5" fill="#d97706"/>
+  <circle cx="542" cy="125" r="5" fill="#d97706"/>
+  <text x="510" y="262" text-anchor="middle">算出来是无穷大</text>
+</svg>
