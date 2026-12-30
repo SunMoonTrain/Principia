@@ -19,4 +19,31 @@ macros:
     \nabla^2
   \kB: |
     k_{\mathrm{B}}
-glossary: []
+glossary:
+  - id: physics.astrophysics.exoplanet
+    zh: |
+      系外行星
+    en: |
+      exoplanet
+    brief: |
+      绕着太阳以外的恒星转的行星。绝大多数看不见，只能由恒星的变化推出来。
+    definedIn: physics.astrophysics.exoplanet-transits
+    anchor: def-exoplanet
+  - id: physics.astrophysics.transit
+    zh: |
+      凌星
+    en: |
+      transit
+    brief: |
+      从观察者看去，一个小的天体从恒星的圆面前经过，遮住一小部分光。看不看得见，由观察者站在哪里定。
+    definedIn: physics.astrophysics.exoplanet-transits
+    anchor: def-transit
+  - id: physics.astrophysics.hot-jupiter
+    zh: |
+      热木星
+    en: |
+      hot Jupiter
+    brief: |
+      质量和木星差不多、绕恒星一圈不到十天的气体行星。离恒星极近，所以很热。
+    definedIn: physics.astrophysics.exoplanet-transits
+    anchor: def-hot-jupiter
