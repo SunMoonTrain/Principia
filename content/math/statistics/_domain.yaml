@@ -86,7 +86,7 @@ glossary:
     en: |
       standard error
     brief: |
-      估计量的标准差；式子里有未知参数时用估计值代替，算出的数也这样叫。它不含偏。平均数的标准误差是$\frac\sigma{\sqrt n}$。
+      估计量的标准差；有未知参数时用估计值代替，算出的也这样叫。不含偏。$n$个独立、标准差都是$\sigma$的读数，平均数的是$\frac\sigma{\sqrt n}$。
     definedIn: math.statistics.estimators
     anchor: def-standard-error
   - id: math.statistics.sample-variance

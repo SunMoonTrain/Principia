@@ -1,6 +1,6 @@
 // 独立验算 math.statistics.estimators 的 p1–p4（简单题、中等题）。
 // 只按题意计算，不读标准答案；比对在 lib.ts 的 runVerification 里做。
-// 第 1 题：在一个只数定总数的小世界里照题意走一遍，反推总数。第 2 题：五种改法各取几个 N，把全部取法数一遍，用整数算平均。
+// 第 1 题：在一个只数定总数的小世界里照题意走一遍，反推总数；第二年的平均另由二项分布求和核对。第 2 题：五种改法各取几个 N，把全部取法数一遍，用整数算平均，再按最大号分类加权算一遍。
 // 第 3 题：不用线性近似，直接对二项分布求和，得 B·n/X 的方差，核对线性近似；正态尾巴自己积分。第 4 题：由二项分布的概率直接求和。
 // 单独运行：npx tsx tools/verify/math.statistics.estimators.ts
 
@@ -59,8 +59,8 @@ const judgedRight = (x: number, a: number, abs = 1e-9, rel = 1e-3): boolean => M
 export const verification: Verification = {
   lesson: 'math.statistics.estimators',
   notes: {
-    p1: '寄回 600 个环：估计值 = 5000÷(600/500 万)；一半没寄，打下的带环鸭子是 1200 只，真正的只数 = 5000÷(1200/500 万)。估多了。颠倒次序、把真数算成两倍的都判错',
-    p2: '五种改法各取 N=8、12、16、20，数全部取法，用整数比较 5·(最大号之和) 和 4·(N+1)·(取法数)；只有 C 四个 N 都相等。A 多 1250，B 平均是 2N−1/4，D 平均是 3N/4，E 平均小于 5N/8',
+    p1: '寄回 600 个环：估计值 = 5000÷(600/500 万)；一半没寄，打下的带环鸭子是 1200 只，真正的只数 = 5000÷(1200/500 万)。估多了。第二年 5 万只、寄回仍是一半：比例还是 12%，再对二项(50000, 0.12) 求 5 万×500 万÷X 的期望，得 4167.28，取整一样。以为套得多就准、第三空填 2083 的判错',
+    p2: '五种改法各取 N=8、12、16、20，数全部取法，用整数比较 5·(最大号之和) 和 4·(N+1)·(取法数)；四个 N 都是 B、C 报得比 N 少，D 正好相等，A、E 多。N=100 时五个平均是 1350、75、49.806、100、199.75，两种算法一致',
     p3: 'B~二项(N,p)、X~二项(n,p) 独立，B·n/X 的方差由 X 的分布直接求和，得 10.7553 万，和线性近似的 10.7549 万只差十万分之四；尾巴自己积分，再和题面给的三个值核对；漏掉全国那一项得 4.81、66 万倍，漏掉 1−p 得 4.57、20 万倍，都判错',
     p4: 'P(是)=1/2+p/2；估计值的方差由二项(1000, 0.62) 直接求和；直接问的人数 = p(1−p)/标准误差²。忘了乘 2 的 1.53、把 620 当成作弊的 62% 都判错',
   },
@@ -77,10 +77,19 @@ export const verification: Verification = {
     if (!judgedRight(4167, lincoln, 1) || !judgedRight(2083, truth, 1)) throw new Error('p1：照题面取整会判错');
     if (judgedRight(Math.round(truth), lincoln, 0.5) || judgedRight(lincoln * 2, truth, 0.5)) throw new Error('p1：错答案会判对');
 
+    const ringed2 = 50_000;
+    const back2 = (ringed2 * ((returned * 2) / ringed)) / 2;
+    const second = ringed2 / (back2 / shot) / 1e4;
+    let mean2 = 0;
+    for (const { k, q } of binomialWindow(ringed2, back2 / ringed2)) mean2 += (q * ringed2 * shot) / k / 1e4;
+    if (Math.round(mean2) !== 4167 || Math.round(second) !== 4167) throw new Error(`p1：第二年的平均 ${mean2}`);
+    if (judgedRight(2083, second, 1)) throw new Error('p1：以为套得多就准会判对');
+
     // ---- p2 ----
     const schemes: ((N: number) => number[])[] = [
       (N) => range(N).map((x) => 1000 + x),
-      (N) => range(N).map((x) => 2 * x - 1),
+      (N) => range((3 * N) / 4),
+      (N) => [...range(N / 2), ...range(N / 2)],
       (N) => {
         // 打乱：第 i 辆出厂的发到 perm[i]。缴获的是「车」，看见的是号码
         const g = range(N);
@@ -91,16 +100,32 @@ export const verification: Verification = {
         }
         return g;
       },
-      (N) => range((3 * N) / 4),
-      (N) => [...range(N / 2), ...range(N / 2)],
+      (N) => range(N).map((x) => 2 * x - 1),
     ];
     const chosen: number[] = [];
     schemes.forEach((make, i) => {
-      const unbiased = [8, 12, 16, 20].every((N) => {
+      const sign = [8, 12, 16, 20].map((N) => {
         const { sum, count } = sumOfMax(make(N));
-        return 5 * sum === 4 * (N + 1) * count;
+        return Math.sign(5 * sum - 4 * (N + 1) * count); // 平均报的数和 N 比
       });
-      if (unbiased) chosen.push(i + 1);
+      if (sign.some((x) => x !== sign[0])) throw new Error(`p2：第 ${i + 1} 项随 N 变`);
+      if (sign[0] < 0) chosen.push(i + 1);
+    });
+    // 解答里 N=100 的表：全部取法数一遍，再把号码排好、按最大的一个分类加权算一遍
+    const table = [1350, 75, 49.8061543, 100, 199.75];
+    schemes.forEach((make, i) => {
+      const labels = make(100);
+      const { sum, count } = sumOfMax(labels);
+      const brute = (1.25 * sum) / count - 1;
+      const sorted = [...labels].sort((x, y) => x - y);
+      let s = 0;
+      let c = 0;
+      for (let j = 3; j < sorted.length; j++) {
+        const w = (j * (j - 1) * (j - 2)) / 6;
+        s += w * sorted[j];
+        c += w;
+      }
+      if (c !== count || Math.abs((1.25 * s) / c - 1 - brute) > 1e-9 || Math.abs(brute - table[i]) > 1e-6) throw new Error(`p2：N=100 第 ${i + 1} 项 ${brute}`);
     });
 
     // ---- p3 ----
@@ -153,8 +178,12 @@ export const verification: Verification = {
 
     if (!judgedRight(3.07, 100 * se4, 1e-9, 0.005) || !judgedRight(194, direct, 1e-9, 0.005)) throw new Error('p4：照题面填会判错');
     if (judgedRight(500, direct, 1e-9, 0.005)) throw new Error('p4：猜 500 会判对');
+    // 解答末尾的反转：反面一律答「不是」，答「是」的机会是 0.12，估计值是比例的两倍
+    let v = 0;
+    for (const { k, q } of binomialWindow(1000, guilty / 2, 30)) v += q * ((2 * k) / 1000 - guilty) ** 2;
+    if ((100 * Math.sqrt(v)).toFixed(2) !== '2.06' || Math.round((guilty * (1 - guilty)) / v) !== 432) throw new Error('p4：反转的两个数不对');
     return {
-      p1: { type: 'tuple', value: [lincoln, truth] },
+      p1: { type: 'tuple', value: [lincoln, truth, second] },
       p2: { type: 'choice', value: chosen },
       p3: { type: 'tuple', value: [se / 1e4, oddsDirect] },
       p4: { type: 'tuple', value: [100 * guilty, 100 * se4, direct] },
