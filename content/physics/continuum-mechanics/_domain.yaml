@@ -325,6 +325,78 @@ glossary:
       管子最细处已到当地的声速，上游不变时，再降低下游的压强，每秒流过的质量也不增加。
     definedIn: physics.continuum-mechanics.laval-nozzle
     anchor: def-choked-flow
+  - id: physics.continuum-mechanics.neutral-surface
+    zh: |
+      中性层
+    en: |
+      neutral surface
+    brief: |
+      梁弯了以后，长短不变的那一层。它外侧的各层伸长，里侧的缩短，伸缩的比例和离它的距离成正比。
+    definedIn: physics.continuum-mechanics.beam-bending
+    anchor: def-neutral-surface
+  - id: physics.continuum-mechanics.bending-moment
+    zh: |
+      弯矩
+    en: |
+      bending moment
+    brief: |
+      把梁横着切开，切口两边互相作用的力，对切口里垂直于弯曲平面的轴的力矩。它说在这里掰梁的劲有多大。
+    definedIn: physics.continuum-mechanics.beam-bending
+    anchor: def-bending-moment
+  - id: physics.continuum-mechanics.second-moment-of-area
+    zh: |
+      截面二次矩
+    en: |
+      second moment of area
+    brief: |
+      ${I=\iint z^2\,\dd A}$，$z$是截面上各小块面积离过形心的一根轴的距离。料离轴越远，它越大。
+    definedIn: physics.continuum-mechanics.beam-bending
+    anchor: def-second-moment
+  - id: physics.continuum-mechanics.flexural-rigidity
+    zh: |
+      抗弯刚度
+    en: |
+      flexural rigidity
+    brief: |
+      杨氏模量乘截面二次矩，$EI$。细长的梁弯成半径$R$，要的弯矩是$\frac{EI}R$。
+    definedIn: physics.continuum-mechanics.beam-bending
+    anchor: thm-moment-curvature
+  - id: physics.continuum-mechanics.vorticity
+    zh: |
+      涡量
+    en: |
+      vorticity
+    brief: |
+      流速的旋度，${\boldsymbol\omega=\curl\vb v}$，$\vb v$是流速。方向是流体小块自转的转轴，大小是自转角速度的两倍。
+    definedIn: physics.continuum-mechanics.kelvin-circulation
+    anchor: def-vorticity
+  - id: physics.continuum-mechanics.vortex-line
+    zh: |
+      涡线
+    en: |
+      vortex line
+    brief: |
+      某一时刻，处处和当时的涡量相切的曲线，涡量是零的点不算。它顺着流体小块自转的轴走。
+    definedIn: physics.continuum-mechanics.kelvin-circulation
+    anchor: def-vortex-line
+  - id: physics.continuum-mechanics.vortex-tube
+    zh: |
+      涡管
+    en: |
+      vortex tube
+    brief: |
+      穿过一个小圈的全部涡线合成的管子。绕管壁一圈的环量叫作它的强度，沿着管子处处一样。
+    definedIn: physics.continuum-mechanics.kelvin-circulation
+    anchor: def-vortex-tube
+  - id: physics.continuum-mechanics.kelvin-circulation-theorem
+    zh: |
+      开尔文环量定理
+    en: |
+      Kelvin's circulation theorem
+    brief: |
+      惯性系里，流体没有黏性、密度只由压强定、体积力有势时，始终由同样的流体组成的闭曲线，环量不随时间变。
+    definedIn: physics.continuum-mechanics.kelvin-circulation
+    anchor: thm-kelvin
   - id: physics.continuum-mechanics.shock-wave
     zh: |
       激波
