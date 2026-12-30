@@ -503,3 +503,39 @@ glossary:
       带电粒子在运动的磁场之间反复弹来弹去，平均每次多得一份和自己能量成正比的能量。来回穿过激波就是一种。
     definedIn: physics.astrophysics.cosmic-rays
     anchor: def-fermi-acceleration
+  - id: physics.astrophysics.schwarzschild-criterion
+    zh: |
+      史瓦西判据
+    en: |
+      Schwarzschild criterion
+    brief: |
+      成分均匀、光压不计的气体静着时，四周往上冷得比绝热上升的气团还快，就会翻滚，冷得慢就站得稳。气团每米冷$\frac g{c_p}$。
+    definedIn: physics.astrophysics.stellar-convection
+    anchor: thm-schwarzschild-criterion
+  - id: physics.astrophysics.convection-zone
+    zh: |
+      对流区
+    en: |
+      convection zone
+    brief: |
+      恒星里，热主要靠气体翻滚着往外送的一层。太阳的在外面三成，重的星在中间，很小的主序星从里到外都是。
+    definedIn: physics.astrophysics.stellar-convection
+    anchor: def-convection-zone
+  - id: physics.astrophysics.granule
+    zh: |
+      米粒
+    en: |
+      granule
+    brief: |
+      日面上一千千米上下宽的亮块，四周围着暗边。它是下面顶上来的一股热气，散了热再从边上沉下去，只活几分钟。
+    definedIn: physics.astrophysics.stellar-convection
+    anchor: def-granule
+  - id: physics.astrophysics.sunspot
+    zh: |
+      黑子
+    en: |
+      sunspot
+    brief: |
+      日面上比四周暗的一块。那里的磁场强，气体翻滚不开，上来的热少，所以比四周凉，看上去就黑。
+    definedIn: physics.astrophysics.stellar-convection
+    anchor: def-sunspot
