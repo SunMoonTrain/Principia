@@ -274,3 +274,21 @@ glossary:
       随机混进密钥信号里、平均光子数不同的脉冲，专供比较各收到几成，看单个光子的有没有被人挑着扣下。
     definedIn: physics.quantum-information.quantum-key-distribution
     anchor: def-decoy-state
+  - id: physics.quantum-information.grover-algorithm
+    zh: |
+      格罗弗算法
+    en: |
+      Grover's algorithm
+    brief: |
+      从各编号系数一样的状态出发，轮流用黑箱给要找的反号、绕平均数翻。只有一个要找、$N$很大时，约做$\frac\pi4\sqrt N$轮就几乎一定找到。
+    definedIn: physics.quantum-information.grover-search
+    anchor: def-grover-algorithm
+  - id: physics.quantum-information.amplitude-amplification
+    zh: |
+      振幅放大
+    en: |
+      amplitude amplification
+    brief: |
+      一个没有中途测量的办法，成功的机会是$p$，黑箱认得出成功。轮流用黑箱反号、绕起点翻，约$\frac\pi4\frac1{\sqrt p}$轮就几乎一定成功（$p$很小时）。
+    definedIn: physics.quantum-information.grover-search
+    anchor: def-amplitude-amplification
