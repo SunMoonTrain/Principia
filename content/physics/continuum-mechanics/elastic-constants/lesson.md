@@ -5,10 +5,10 @@ title: |
 goal: |
   会由位移求应变，证明没有方向的材料只要两个弹性常数，并在几种常用的常数之间换算。
 prerequisites: [physics.continuum-mechanics.stress-tensor]
-minutes: 109
+minutes: 119
 summary: |
   小形变、没有方向的材料只要两个弹性常数：$K$管大小，$\mu$管样子。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -26,7 +26,7 @@ status: written
 换一根 4 米长的，同样粗，同样挂，下移$2.5$毫米。每一米钢丝都照样伸长，所以总数翻倍。要说钢这种东西，就不该问伸长多少毫米，该问伸长了几分之几：
 
 $$
-\frac{1.25\,\text{毫米}}{2000\,\text{毫米}}=6.2\times10^{-4} .
+\frac{1.25\,\text{毫米}}{2000\,\text{毫米}}=6.25\times10^{-4} .
 $$
 
 换一根粗的也一样。截面积变为两倍，伸长就减半。要紧的不是多少牛，是每平方米多少牛，也就是:term[正应力]{id="physics.continuum-mechanics.normal-stress"}（normal stress）：
@@ -87,7 +87,11 @@ $$
 
 这一节里的$e$是一张表，不是自然对数的底。广义相对论讲:term[引力波]{id="physics.general-relativity.gravitational-wave"}（gravitational wave）时，也有一个词叫:term[应变]{id="physics.general-relativity.gravitational-wave-strain"}。那里说的是空间里的距离在变，和这里材料的应变是两回事。
 
-为什么可以丢掉反对称的一份，对称的六个数又各说什么，由下面这条定理回答。
+丢掉的反对称一份，真的只是转吗？先拿果冻对一次。它的这一份，第一行第二格是$0.005$，第二行第一格是$-0.005$，别的是零。拿它去乘 10 厘米长的底边，右端往下挪$0.05$厘米，正是顺时针转了$0.005$弧度。
+
+转动可以记成一个矢量$\boldsymbol\omega$，方向沿转轴，照右手螺旋取，长短是转过的角。这里它朝着$z$轴的负方向，${\omega_z=-0.005}$。再算位移的[旋度](lesson:math.vector-calculus.curl-divergence#def-curl)（curl），$z$分量是${0-0.01=-0.01}$，正好是它的两倍。
+
+所以在果冻里，$\boldsymbol\omega$是旋度的一半。一般的位移也是这样。对称的六个数又各说什么，一起由下面这条定理回答。
 
 ::anchor{id="thm-strain-meaning"}
 **定理（应变的意思）**　设位移场有连续的偏导数，各个偏导数都远小于 1，只保留它们的一次项。则在每一点附近，很短的一段$\delta\vb l$变成${\delta\vb l+e\,\delta\vb l+\boldsymbol\omega\times\delta\vb l}$，其中${\boldsymbol\omega=\frac12\curl\boldsymbol\xi}$，最后一项是转过一个小角，不改变长度和夹角。沿单位向量$\vb n$的小段，伸长的比例是${\vb n\cdot e\,\vb n}$。原来互相垂直的两个方向$\vb m$、$\vb n$，夹角变成${\frac\pi2-2\,\vb m\cdot e\,\vb n}$。
@@ -101,7 +105,7 @@ $$
 
 这里用了[局部线性近似](lesson:math.vector-calculus.jacobian#thm-local-linear)，差的一点比$|\delta\vb l|$更小。
 
-先看反对称的一份。它对角线上是零，左下和右上互为相反数，只有三个独立的数。照[旋度](lesson:math.vector-calculus.curl-divergence#def-curl)（curl）的定义写开，三个数正是$\boldsymbol\omega$的分量，这一份乘$\delta\vb l$就是${\boldsymbol\omega\times\delta\vb l}$。
+先看反对称的一份。它对角线上是零，左下和右上互为相反数，只有三个独立的数。照旋度的定义写开，三个数正是$\boldsymbol\omega$的分量，这一份乘$\delta\vb l$就是${\boldsymbol\omega\times\delta\vb l}$。
 
 它和$\delta\vb l$垂直。由勾股定理，长度的平方只多出${|\boldsymbol\omega\times\delta\vb l|^2}$，是二次项，丢掉。每一段都绕同一根轴转过同一个小角$|\boldsymbol\omega|$，所以夹角也不变。
 
@@ -136,7 +140,9 @@ $e$和$\sigma$一样是对称矩阵，所以[谱定理](lesson:math.linear-algeb
 **定理（体积的变化）**　设位移场有连续的偏导数，各个偏导数都远小于 1，只保留它们的一次项。则一小块物质体积变大的比例，是应变张量的迹（trace）${\operatorname{tr}e=e_{xx}+e_{yy}+e_{zz}=\divg\boldsymbol\xi}$。
 
 :::proof
-**证明**：从旧位置到新位置，雅可比矩阵是${I+J}$，体积变为$\det(I+J)$倍。展开行列式，用到对角线以外的项至少要用两个，都是二次项。一次项只来自对角线，是${1+\operatorname{tr}J}$。$J$和$e$的对角线相同。
+**证明**：从旧位置到新位置，雅可比矩阵是${I+J}$。由[雅可比行列式](lesson:math.vector-calculus.change-of-variables#def-jacobian-determinant)（Jacobian determinant），体积变为$\det(I+J)$倍。
+
+展开行列式，用到对角线以外的项至少要用两个，都是二次项。一次项只来自对角线，是${1+\operatorname{tr}J}$。$J$和$e$的对角线相同。
 :::
 
 读法：长、宽、高各伸长万分之一，体积就大万分之三。算法和[小块体积的变化率](lesson:physics.continuum-mechanics.material-derivative#thm-volume-rate)那里一样，只是那里看每秒，这里看前后。
@@ -158,13 +164,19 @@ $e$有六个独立的数，$\sigma$也有六个。最一般的一次式，要${6
 
 为什么用两边乘$Q$的写法：新表的一格是${\vb e_i'\cdot e\,\vb e_j'}$，照上面那条定理，它说的就是沿新轴的伸长和歪角。把${\vb e_j'=Q\vb e_j}$代进去，得到$Q\T eQ$。应力也一样。
 
+照镜子会不会比转一转多要求了什么？不会。照一面镜子，等于绕垂直于镜面的轴转半圈，再把三根轴全部反向。全部反向时${Q=-I}$，两张表一格也不变。
+
 边界情况：一块普通的钢，是许多小晶粒朝四面八方乱着长成的。每一粒自己有方向，合起来看不出方向。轧过的钢板、抽过的铜丝，晶粒被捋顺了，就有了一点方向。
 
 ::anchor{id="thm-two-constants"}
 **定理（两个常数）**　设形变很小，应力是应变的一次式，没有应变时没有应力，材料没有方向。则有两个常数$\lambda$、$\mu$，使得对每个应变都有${\sigma=\lambda(\operatorname{tr}e)I+2\mu e}$，即${\sigma_{ij}=\lambda e_{kk}\delta_{ij}+2\mu e_{ij}}$。这里$e_{kk}$是${e_{11}+e_{22}+e_{33}}$的简写，$\delta_{ij}$在${i=j}$时是 1，别的是 0。这两个数叫作:term[拉梅常数]{id="physics.continuum-mechanics.lame-constants"}（Lamé constants）。
 
 :::proof
-**证明**：第一步，应变是对角的，应力也是对角的。设$e$不在对角线上的格子全是零，对角线上依次是$e_1,e_2,e_3$。对着垂直于$x$轴的镜子照一照，取
+**证明**：先挑好算的应变。前面说过，每一点总有三个互相垂直的方向，沿着它们只有伸缩，直角不歪。坐标轴先站到这三个方向上，应变就是对角的。坐标轴不在这三个方向上时，留到第三步。
+
+第一步，应变是对角的，应力也是对角的。这时三根轴各伸各的，左右两边一模一样。要是冒出一个偏左的:term[切应力]{id="physics.continuum-mechanics.shear-stress"}（shear stress），凭什么偏左，不偏右？照一照镜子就知道。
+
+设$e$不在对角线上的格子全是零，对角线上依次是$e_1,e_2,e_3$。对着垂直于$x$轴的镜子照一照，取
 
 $$
 M=\begin{pmatrix}-1&0&0\\0&1&0\\0&0&1\end{pmatrix} .
@@ -217,24 +229,36 @@ $\lambda$、$\mu$是推出来的，不好直接量。实验室里顺手的是三
 **搓歪。** 果冻那样的形变，迹是零，对角线以外的一格是${\sigma_{xy}=2\mu e_{xy}}$，而$2e_{xy}$就是直角歪掉的角。
 
 ::anchor{id="def-shear-modulus"}
-没有方向的材料，形变很小时，:term[切应力]{id="physics.continuum-mechanics.shear-stress"}（shear stress）$\sigma_{xy}$除以直角歪掉的角度$2e_{xy}$，叫作它的:term[剪切模量]{id="physics.continuum-mechanics.shear-modulus"}（shear modulus），它就是第二个拉梅常数$\mu$。
+没有方向的材料，形变很小时，:term[切应力]{id="physics.continuum-mechanics.shear-stress"}$\sigma_{xy}$除以直角歪掉的角度$2e_{xy}$，叫作它的:term[剪切模量]{id="physics.continuum-mechanics.shear-modulus"}（shear modulus），它就是第二个:term[拉梅常数]{id="physics.continuum-mechanics.lame-constants"}$\mu$。
 
 读法：它抵抗的是走样。大小没有变，只有样子在变。静止的水不抵抗走样，相当于${\mu=0}$，定理就剩下${\sigma=-pI}$。
 
-**拉长。** 拉一根杆，它既要胀大一点，又要走样，两样都得付账。所以$E$和$\nu$，由上面两个数合起来定。
+**拉长。** 拉一根杆，四周空着，应力只有顺着杆的一格$\sigma$。把对角线上的三格拆成两份：
+
+$$
+(\sigma,\,0,\,0)=\Bigl(\frac\sigma3,\,\frac\sigma3,\,\frac\sigma3\Bigr)+\Bigl(\frac{2\sigma}3,\,-\frac\sigma3,\,-\frac\sigma3\Bigr) .
+$$
+
+前一份四面一样地拉，只胀大，不走样。它相当于${p=-\frac\sigma3}$，体积大$\frac\sigma{3K}$，每个方向伸长$\frac\sigma{9K}$。
+
+后一份的三格加起来是零。把定理里三条对角的式子相加，得${3K\operatorname{tr}e=0}$，所以体积不变，只走样。这时应力就是$2\mu$乘伸长。顺着杆伸长$\frac\sigma{3\mu}$，横着的两个方向各缩$\frac\sigma{6\mu}$。
+
+应力是应变的一次式，两份伸长可以相加：
+
+$$
+\frac\sigma E=\frac\sigma{9K}+\frac\sigma{3\mu},\qquad\text{也就是}\qquad\frac1E=\frac1{9K}+\frac1{3\mu} .
+$$
+
+拉长一根杆，一份是撑大它，一份是让它走样。哪一样容易，就主要靠哪一样。横着的两份也相加，就得到$\nu$。
 
 ::anchor{id="thm-moduli"}
 **定理（四个常数，两个说了算）**　设材料没有方向，形变很小，应力是应变的一次式，${K>0}$，${\mu>0}$。则${E=\frac{9K\mu}{3K+\mu}}$，${\nu=\frac{3K-2\mu}{2(3K+\mu)}}$。反过来，${K=\frac E{3(1-2\nu)}}$，${\mu=\frac E{2(1+\nu)}}$。
 
 :::proof
-**证明**：沿$x$轴拉，四周空着，应力只有${\sigma_1=\sigma}$，${\sigma_2=\sigma_3=0}$。
-
-把定理里的三条对角的式子相加，左边是$\sigma$，右边是${(3\lambda+2\mu)\operatorname{tr}e=3K\operatorname{tr}e}$。所以${\operatorname{tr}e=\frac\sigma{3K}}$。
-
-代回第一条、第二条，用${\lambda=K-\frac23\mu}$：
+**证明**：上面把单拉的应力拆成两份，每一份的伸长都由两个常数的定理算出。$K$、$\mu$都不是零，除得下去。顺着杆的伸长记作$e_1$，横着的记作$e_2$，两份相加再通分：
 
 $$
-e_1=\frac{\sigma-\lambda\operatorname{tr}e}{2\mu}=\frac{3K+\mu}{9K\mu}\,\sigma,\qquad e_2=-\frac{\lambda\operatorname{tr}e}{2\mu}=-\frac{3K-2\mu}{18K\mu}\,\sigma .
+e_1=\frac\sigma{9K}+\frac\sigma{3\mu}=\frac{3K+\mu}{9K\mu}\,\sigma,\qquad e_2=\frac\sigma{9K}-\frac\sigma{6\mu}=-\frac{3K-2\mu}{18K\mu}\,\sigma .
 $$
 
 由定义，${E=\frac\sigma{e_1}}$，${\nu=-\frac{e_2}{e_1}}$，就得到前两条。由它们算出
@@ -246,15 +270,7 @@ $$
 拿$E$去除，就是后两条。
 :::
 
-读法：第一条倒过来写更清楚，
-
-$$
-\frac1E=\frac1{9K}+\frac1{3\mu} .
-$$
-
-拉长一根杆，一份是撑大它，一份是让它走样，两份伸长加起来。哪一样容易，就主要靠哪一样。
-
-前两个量到了，后两个就不用再量，反过来也一样。拿钢来验。
+读法：四个常数里，前两个量到了，后两个就不用再量，反过来也一样。拿钢来验。
 
 手册上常见的一组值是${K=160}$吉帕，${\mu=79.3}$吉帕，1 吉帕是十亿帕。前一个靠四面加压来量，后一个靠扭一根圆杆来量。谁也没有去拉它，却算得出拉的结果：
 
@@ -321,12 +337,14 @@ $$
 
 读法：要是哪种形变存的能量是负的，材料自己变成那个样子反而放出能量。它会一路变下去，不会好好地待在那里。
 
-- 靠近$\frac12$，是$K$比$\mu$大得多。样子容易变，大小很难变。橡皮就是这样，离$\frac12$只差万分之几。
-- 软木约为零，竖着压，横着几乎不鼓。
+几种材料落在哪里：
+
+- 泊松比靠近$\frac12$，是$K$比$\mu$大得多。样子容易变，大小很难变。橡皮就是这样，离$\frac12$只差万分之几。
+- 软木的约为零，竖着压，横着几乎不鼓。
 - 玻璃约$0.22$，钢约$0.29$。
 - 范围里还有负数。一拉反而变粗的东西，能量并不禁止。第 7 题来找它。
 
-当年的人不知道这个范围有多宽。1848 年，韦特海姆（Guillaume Wertheim）量了五种玻璃、三种黄铜，得到的都在三分之一左右。他就主张，所有的材料都是三分之一。
+泊松比是不是对所有材料都一样，当年吵过。1848 年，韦特海姆（Guillaume Wertheim）量了五种玻璃、三种黄铜，得到的都在三分之一左右。他就主张，所有的材料都是三分之一。
 
 今天量，玻璃多半在$0.2$到$0.25$之间，他量高了。更要紧的是，这个公共的数本来就没有。
 
@@ -334,13 +352,15 @@ $$
 
 ### 小到什么程度才算小
 
-全节都写「很小」。有三件事要分别看。
+把一块钢原样转过$1^\circ$，它一点没有变形。照应变的式子算，却凭空冒出$-1.5\times10^{-4}$的伸长，已经是钢能承受的十分之一上下。
 
+全节都写「很小」。有三件事要分别看，头一件最容易漏。
+
+- **转过的角。** 应变的式子只留了一次项，所以要求$\boldsymbol\omega$也很小。伸缩很小，不等于转角很小。
 - **应力和应变还成不成正比。** 普通的钢拉长千分之一二，就开始回不到原样了。玻璃差不多到千分之一就裂，多半先从表面的小划痕开始。橡皮能拉长几倍，但是拉到百分之几十，就已经明显不成正比。
 - **丢掉的二次项。** 应变是千分之一时，丢掉的是百万分之一，相对的误差约千分之一。果冻推歪百分之一，误差约百分之一。
-- **转过的角。** 应变的式子要求$\boldsymbol\omega$也很小。东西原样转过$1^\circ$，照式子就会凭空算出$-1.5\times10^{-4}$的伸长，已经是钢能承受的十分之一上下。
 
-第三件最容易漏。一根薄薄的长钢尺，可以弯得两头碰头。里面每一处的伸缩仍然只有千分之几，可是各处转过的角很大。
+转角大、伸缩小的东西，手边就有。一根薄薄的长钢尺，可以弯得两头碰头。里面每一处的伸缩仍然只有千分之几，可是各处转过的角很大。
 
 这时候的办法是跟着尺子走，每一小段各取自己的坐标轴。[梁的弯曲与扭转](lesson:physics.continuum-mechanics.beam-bending)就这样做。
 
@@ -374,7 +394,7 @@ $$
 
 所以开头的答案是变大。细下去的那一点，只抵掉了一半多。原子被拉开以后，旁边的并没有完全挤过来补上，钢丝的密度小了万分之四。
 
-误差有多大：丢掉的二次项和$\varepsilon^2$同量级，是百万分之一。更大的误差在$\nu$，它换一种钢就能差上几个百分点。
+误差有多大：丢掉的二次项和$\varepsilon^2$同量级，是百万分之一。更大的误差在$\nu$，换一种钢，结果就能差到一成。
 
 ### 例 2　不留缝的铁轨
 

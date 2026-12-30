@@ -1,5 +1,5 @@
 // 独立验算 physics.continuum-mechanics.elastic-constants 的 p1–p4（简单题、中等题）。
-// 不套讲解里 E、ν、K、μ 之间的换算：钢棒当成一串小重物和弹簧，数一个波走多快；玻璃管里的水按体积守恒把水面解出来；
+// 不套讲解里 E、ν、K、μ 之间的换算：钢棒、云杉棒各当成一串小重物和弹簧，数一个波走多快，再直接让两根棒赛跑；玻璃管里的水按体积守恒把水面解出来；
 // 易拉罐用两根弹簧条「一头拉、旁边缩」的叠加，一个一个地试泊松比；橡皮直接写出形变的能量，让侧面自己找能量最低的鼓法。
 // 单独运行：npx tsx tools/verify/physics.continuum-mechanics.elastic-constants.ts
 
@@ -20,6 +20,26 @@ function chainSpeed(modulus: number, density: number): number {
   const force = spring * (shape(middle + 1) - 2 * shape(middle) + shape(middle - 1));
   const omega = Math.sqrt(-force / (mass * shape(middle)));
   return (omega / (2 * Math.PI)) * 2;
+}
+
+/** 赛跑：1 米长的一串重物，一头忽然推一下，一步一步往前算，看远处一点动到推动量的一半要多久（秒）。 */
+function raceTime(modulus: number, density: number): number {
+  const n = 2000;
+  const dx = 1 / n;
+  const ratio = modulus / density / dx ** 2;
+  // 步长照弹簧和重物自己的快慢取，不用声速的式子
+  const dt = 0.5 / Math.sqrt(ratio);
+  const u = new Float64Array(n + 1);
+  const v = new Float64Array(n + 1);
+  u[0] = 1; // 左头推开一格就按住不放，右头还没有动静
+  const mark = n / 2;
+  let time = 0;
+  while ((u[mark] ?? 0) < 0.5 && time < 1) {
+    for (let i = 1; i < n; i++) v[i] = (v[i] ?? 0) + dt * ratio * ((u[i + 1] ?? 0) - 2 * (u[i] ?? 0) + (u[i - 1] ?? 0));
+    for (let i = 1; i < n; i++) u[i] = (u[i] ?? 0) + dt * (v[i] ?? 0);
+    time += dt;
+  }
+  return time;
 }
 
 /** 玻璃管（截面 tube）里有体积 water 的水，一根丝从管底穿出水面。丝被拉长 strain 以后水面多高。 */
@@ -110,7 +130,7 @@ function rubberPads(): number[] {
 export const verification: Verification = {
   lesson: 'physics.continuum-mechanics.elastic-constants',
   notes: {
-    p1: '换两种「钢」（密度不同，柱高一样），各当成一串重物和弹簧，数出的波速一样，也和真钢的 200 吉帕、7850 千克每立方米合得上',
+    p1: '换两种「钢」（密度不同，柱高一样），各当成一串重物和弹簧，数出的波速一样，也和真钢的 200 吉帕、7850 千克每立方米合得上；云杉棒照样数，两个波速相除。另让两根棒赛跑，一头推一下，数推动走到半路的时间，时间之比也一样',
     p2: '管里的水体积不变，泊松比取 0.02 到 0.49 之间八个值，逐个解出水面；另算整根丝的体积是变大还是变小',
     p3: '剖开罐子定两个方向的拉力，泊松比用二分法试到两片读数之比是 5，再定压强',
     p4: '写出能量，让侧面取能量最低的鼓法；横着推时放开三个方向的长短去试，能量也不会更低，所以钢板拦不住什么',
@@ -121,10 +141,13 @@ export const verification: Verification = {
     const [speed = NaN, other = NaN] = speeds;
     agree(speed, other, '密度换一个，波速不变', 1e-9);
     agree(speed, Math.sqrt(200e9 / 7850), '真钢的数', 0.01);
-    // 弹簧链是离散的，波长 2 米时比连续的棒慢不到千万分之二，照 (kΔx)²/24 补回去
-    const exact = speed * (1 + (Math.PI / 2000) ** 2 / 24);
+    // 两根棒切成一样多段，离散带来的误差一样，相除时抵消
+    const spruce = chainSpeed(11e9, 430) / speed;
+    const race = raceTime(7850 * 9.8 * height, 7850) / raceTime(11e9, 430);
+    agree(spruce, race, '赛跑的时间之比', 2e-3);
+    check(race > 0.95 && race < 1.05, '差不多同时到');
     return {
-      p1: { type: 'number', value: exact / 1000 },
+      p1: { type: 'number', value: spruce },
       p2: { type: 'choice', value: brassWire() },
       p3: { type: 'tuple', value: openCan() },
       p4: { type: 'tuple', value: rubberPads() },
