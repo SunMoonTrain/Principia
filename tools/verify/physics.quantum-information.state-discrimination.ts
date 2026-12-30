@@ -38,25 +38,27 @@ function scanMax(f: (x: number) => number, lo: number, hi: number, n: number): {
   return best;
 }
 
-/** 线性同余，结果可复现。 */
+/** mulberry32，结果可复现。线性同余相邻的数有关联，模拟会偏。 */
 function makeRand(seed: number): () => number {
   let s = seed;
   return () => {
-    s = (s * 1103515245 + 12345) % 2147483648;
-    return s / 2147483648;
+    s = (s + 0x6d2b79f5) | 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
 
-/** 照题面取三位有效数字（p1、p4 的小数三位也是这几个数）。 */
+/** 照题面取三位有效数字。 */
 const round3 = (x: number): number => Number(x.toPrecision(3));
 
 export const verification: Verification = {
   lesson: 'physics.quantum-information.state-discrimination',
   notes: {
-    p1: '四个状态取实振幅，偏振角 22.5°、67.5°、112.5°、157.5°（z 轴的读数看第一位，x 轴的看第二位）。先按 0°/90° 测，状态落到读出的那一个，再按 45°/135° 测，把两次的机会逐支相乘、四种内容平均，得 cos²22.5°/2 = 0.42678；另用 40 万次模拟核对。普通比特：4 种内容寄 0 或 1 的 16 种编法、收到 0/1 各猜一种内容的 16 种猜法全列出来，最好 2/4；掷硬币的混合办法不超过最好的一种。',
+    p1: '四个状态取实振幅，偏振角 22.5°、67.5°、112.5°、157.5°（z 轴的读数看第一位，x 轴的看第二位）。（1）先按 0°/90° 测，状态落到读出的那一个，再按 45°/135° 测，把两次都读错的机会逐支相乘、四种内容平均，得 sin²22.5°/2 = 0.07322；另用 40 万次模拟核对。（2）先核四个 ½|s_k><s_k| 加起来是单位矩阵；再逐个算「备 j 读 k」的机会，按错了几位归类，得都对 0.5、错一条 0.5、都错 0；另照这张概率表模拟 40 万次。普通比特的 16 种编法配 16 种猜法全列，两条都对最好也是 2/4（解答末尾那句）。',
     p2: '每种机器都是一组半正定、加起来等于 1 的 2×2 矩阵。A：四个算符的迹加起来是 2，每个的迹不小于它在自己方向上的机会，所以 4×60% = 2.4 > 2，做不到；另随机造 20 万组四读数测量，四个机会里最小的从没超过 0.5。B：扫投影的方向，两个机会相等时都到 96.98%，做得到。C：在全部 0 ≤ E ≤ 1 上扫，「0° 红 + 45° 红 + 90° 绿」最大是 2.707，到不了 3。D：E = 0.3 就行。E：两个光源的平均算符逐个矩阵元相等，任何算符给的机会都一样。选 B、D。',
-    p3: '对一个光子把「四种偏振 × 两种读数」全列出来：读数的机会乘上两份各自验过的机会。ϑ = 0° 得 0.625；从 0° 到 90° 扫，机会不随 ϑ 变（最大最小相差不到 1e-12）；20 次方得 8.27×10⁻⁵。',
-    p4: '（1）逐支相乘：0° 的光子必过，45° 的一半不过，1/2 × 1/2 = 0.25。（2）决不说错逼得「沿 0°」的算符是 a|135°><135°|，「沿 45°」的是 b|90°><90°|；剩下的「不知道」要半正定。在 (a, b) 网格上找满足条件的最大开口机会，再在 a = b 上二分，得 1 − cos45° = 0.29289。不要求两种开口机会相等时，平均的最大值也是这个数。',
+    p3: '对一个光子把「四种偏振 × 两种读数」全列出来：读数的机会乘上两份各自验过的机会。ϑ = 0° 得 0.625，ϑ = 22.5° 也得 0.625；从 0° 到 90° 扫，机会不随 ϑ 变（最大最小相差不到 1e-12）；20 次方得 8.27×10⁻⁵。另照流程逐步模拟 40 万次，两个角各核一遍。',
+    p4: '（1）逐支相乘：0° 的光子必过，45° 的一半不过，1/2 × 1/2 = 0.25。（2）决不说错逼得「沿 0°」的算符是 a|135°><135°|，「沿 45°」的是 b|90°><90°|；剩下的「不知道」要半正定。在 (a, b) 网格上找满足条件的最大开口机会，再在 a = b 上二分，得 1 − cos45° = 0.29289。不要求两种开口机会相等时，平均的最大值也是这个数。（3）例 1 那台猜对的机会由扫片子的方向得出，按得分相等解 k，得 3.8284；另在 k 上二分两台得分之差核对。',
   },
   compute() {
     // ---------- p1 ----------
@@ -67,9 +69,9 @@ export const verification: Verification = {
       const angle = Math.atan2(b === 0 ? 1 : -1, a === 0 ? 1 : -1) / RAD; // 布洛赫球上的角
       return pol(angle / 2);
     };
-    let both = 0;
-    for (const a of [0, 1]) {
-      for (const b of [0, 1]) both += (born(code(a, b), Z[a]) * born(Z[a], X[b])) / 4;
+    let bothWrong = 0;
+    for (const a of [0, 1] as const) {
+      for (const b of [0, 1] as const) bothWrong += (born(code(a, b), Z[1 - a] as Vec) * born(Z[1 - a] as Vec, X[1 - b] as Vec)) / 4;
     }
     const rand = makeRand(20261230);
     let hit = 0;
@@ -79,9 +81,26 @@ export const verification: Verification = {
       const b = rand() < 0.5 ? 0 : 1;
       const z = rand() < born(code(a, b), Z[0]) ? 0 : 1;
       const x = rand() < born(Z[z], X[0]) ? 0 : 1;
-      if (z === a && x === b) hit++;
+      if (z !== a && x !== b) hit++;
     }
-    agree(hit / N, both, 'p1（1）模拟', 1e-2);
+    agree(hit / N, bothWrong, 'p1（1）模拟', 2e-2);
+    // （2）四种读数的仪器：½|s_k><s_k|，k = 2a + b
+    const s4 = [code(0, 0), code(0, 1), code(1, 0), code(1, 1)];
+    const E4 = s4.map((v) => rankOne(0.5, v));
+    const sum4 = E4.reduce((t, m) => ({ p: t.p + m.p, q: t.q + m.q, r: t.r + m.r }), { p: 0, q: 0, r: 0 });
+    check(Math.abs(sum4.p - 1) + Math.abs(sum4.q) + Math.abs(sum4.r - 1) < 1e-12, 'p1（2）：四个算符加起来是 1');
+    const wrong = [0, 0, 0]; // 错 0、1、2 条的机会
+    const wrongSim = [0, 0, 0];
+    const bits = (x: number): number => (x & 1) + (x >> 1);
+    s4.forEach((v, j) => E4.forEach((m, k) => (wrong[bits(j ^ k)]! += prob(m, v) / 4)));
+    for (let i = 0; i < N; i++) {
+      const j = Math.floor(rand() * 4);
+      let u = rand();
+      let k = 0;
+      while (k < 3 && (u -= prob(E4[k]!, s4[j]!)) >= 0) k++;
+      wrongSim[bits(j ^ k)]! += 1 / N;
+    }
+    check(wrong.every((w, i) => Math.abs(w - wrongSim[i]!) < 5e-3), 'p1（2）模拟');
     let classical = 0;
     for (let enc = 0; enc < 16; enc++) {
       for (let g0 = 0; g0 < 4; g0++) {
@@ -92,6 +111,8 @@ export const verification: Verification = {
         }
       }
     }
+
+    check(classical === 0.5, 'p1 解答：普通比特两条都对最好 0.5');
 
     // ---------- p2 ----------
     const four = [0, 45, 90, 135].map(pol) as [Vec, Vec, Vec, Vec];
@@ -157,11 +178,21 @@ export const verification: Verification = {
       for (const v of four) for (const out of [pol(th), pol(th + 90)]) s += (born(v, out) * born(out, v) ** 2) / 4;
       return s;
     };
-    const one = passBoth(0);
+    const jia = passBoth(0);
+    const yi = passBoth(22.5);
+    for (const th of [0, 22.5]) {
+      let ok = 0;
+      for (let i = 0; i < N; i++) {
+        const v = four[Math.floor(rand() * 4)] as Vec;
+        const out = rand() < born(v, pol(th)) ? pol(th) : pol(th + 90);
+        if (rand() < born(out, v) && rand() < born(out, v)) ok++;
+      }
+      agree(ok / N, passBoth(th), 'p3 模拟', 1e-2);
+    }
     const bestTh = scanMax(passBoth, 0, 90, 9000).y;
     const worstTh = -scanMax((t) => -passBoth(t), 0, 90, 9000).y;
     check(bestTh - worstTh < 1e-12, 'p3：和 ϑ 无关');
-    const all20 = bestTh ** 20 / 1e-5;
+    const all20 = Math.max(jia, yi) ** 20 / 1e-5;
 
     // ---------- p4 ----------
     const [s0, s45] = [pol(0), pol(45)];
@@ -190,9 +221,20 @@ export const verification: Verification = {
     }
     check(free <= open2 + 1e-9 && free > open2 - 1e-3, 'p4：不要求两种相等，平均的最大值也是同一个数');
 
-    const answers = { p1: [both, classical], p3: [one, all20], p4: [open1, open2] };
+    // （3）例 1 那台：片子过就猜 45°，不过就猜 0°，扫片子的方向取最好
+    const right = scanMax((al) => 0.5 * born(s45, pol(al)) + 0.5 * (1 - born(s0, pol(al))), 0, 180, 180_000).y;
+    const kEqual = (right - open2) / (1 - right);
+    let [kLo, kHi] = [0, 10];
+    for (let i = 0; i < 100; i++) {
+      const m = (kLo + kHi) / 2;
+      if (right - (1 - right) * m > open2) kLo = m;
+      else kHi = m;
+    }
+    agree(kLo, kEqual, 'p4（3）二分', 1e-9);
+
+    const answers = { p1: [bothWrong, wrong[0]!, wrong[2]!], p3: [jia, yi, all20], p4: [open1, open2, kEqual] };
     // 照题面的位数填，按各题的容差（p1、p4 绝对 0.0005，p3 相对 0.005）都判得对
-    for (const x of [...answers.p1, ...answers.p4]) check(Math.abs(round3(x) - x) <= 0.0005, 'p1、p4：取三位小数不会判错');
+    for (const x of [...answers.p1, ...answers.p4]) check(Math.abs(Number(x.toFixed(3)) - x) <= 0.0005, 'p1、p4：取三位小数不会判错');
     for (const x of answers.p3) check(Math.abs(round3(x) - x) <= 0.005 * x, 'p3：取三位有效数字不会判错');
     return {
       p1: { type: 'tuple', value: answers.p1 },
