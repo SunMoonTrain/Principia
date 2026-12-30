@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 380" width="660" height="380" font-size="13" fill="currentColor">
+  <!-- 横：X = 70 + 220(u - 0.6)，u = ln ln x；纵：Y = 310 - 100(v - 0.8) -->
+  <path d="M70 40V310H620" fill="none" stroke="currentColor" stroke-width="1.6" />
+  <g stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" fill="none" opacity="0.45">
+    <path d="M70 290H620" /><path d="M70 190H620" /><path d="M70 90H620" />
+  </g>
+  <g stroke="currentColor" stroke-width="1.4">
+    <path d="M121.5 310V316" /><path d="M274 310V316" /><path d="M363.2 310V316" /><path d="M426.5 310V316" /><path d="M475.6 310V316" /><path d="M515.7 310V316" /><path d="M549.6 310V316" /><path d="M579 310V316" />
+  </g>
+  <path d="M70 303.9L598 63.9" fill="none" stroke="currentColor" stroke-width="1.6" />
+  <g fill="var(--accent, #2563eb)">
+    <circle cx="121.5" cy="272.4" r="5" /><circle cx="274" cy="209.7" r="5" /><circle cx="363.2" cy="170.2" r="5" /><circle cx="426.5" cy="141.7" r="5" /><circle cx="475.6" cy="119.5" r="5" /><circle cx="515.7" cy="101.3" r="5" /><circle cx="549.6" cy="85.9" r="5" /><circle cx="579" cy="72.5" r="5" />
+  </g>
+  <g text-anchor="end">
+    <text x="60" y="294.5">1</text><text x="60" y="194.5">2</text><text x="60" y="94.5">3</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="121.5" y="333">10</text><text x="274" y="333">100</text><text x="363.2" y="333">一千</text><text x="426.5" y="333">一万</text><text x="475.6" y="333">十万</text><text x="515.7" y="350">百万</text><text x="549.6" y="333">千万</text><text x="582" y="350">一亿</text>
+  </g>
+  <text x="70" y="26">不超过 x 的素数，倒数之和</text>
+  <text x="340" y="372" text-anchor="middle">x（照 ln ln x 的大小排开）</text>
+  <circle cx="330" cy="250" r="5" fill="var(--accent, #2563eb)" /><text x="344" y="254.5">真的加出来的和</text>
+  <path d="M318 276H336" stroke="currentColor" stroke-width="1.6" /><text x="344" y="280.5">ln ln x + 0.2615</text>
+</svg>

@@ -253,7 +253,7 @@ $$
 
 读法：燃料除以开销。两颗星的$q$、$X$大致一样时，能亮多久就看$\frac ML$。
 
-边界情况：说的只是烧氢的一段。氢烧完以后还有别的可烧，那是[恒星的老年](lesson:physics.astrophysics.stellar-evolution)的事。烧别的给得少，星又亮得多，那一段短得多。
+边界情况：说的只是烧氢的一段。氢烧完以后还有别的可烧，那是[恒星的老年](lesson:physics.astrophysics.stellar-evolution#thm-stage-time)的事。烧别的给得少，星又亮得多，那一段短得多。
 
 太阳只有中间约一成烧得到，外面的不够热，也搅不进来。取${q=0.1}$，${X=0.70}$，光度取今天的，
 
