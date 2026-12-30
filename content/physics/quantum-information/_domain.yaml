@@ -274,3 +274,39 @@ glossary:
       随机混进密钥信号里、平均光子数不同的脉冲，专供比较各收到几成，看单个光子的有没有被人挑着扣下。
     definedIn: physics.quantum-information.quantum-key-distribution
     anchor: def-decoy-state
+  - id: physics.quantum-information.schmidt-decomposition
+    zh: |
+      施密特分解
+    en: |
+      Schmidt decomposition
+    brief: |
+      两个有限维系统合起来的纯态写成$\sum_i\sqrt{\lambda_i}\ket{a_i}\ket{b_i}$，两边各自两两正交，长度是 1。$\lambda_i$是正数，加起来是 1。
+    definedIn: physics.quantum-information.entanglement-entropy
+    anchor: thm-schmidt-decomposition
+  - id: physics.quantum-information.entanglement-entropy
+    zh: |
+      纠缠熵
+    en: |
+      entanglement entropy
+    brief: |
+      两个系统合起来是纯态时，一半的密度算符的熵$-\sum_i\lambda_i\log_2\lambda_i$，$\lambda_i$是它的本征值。看哪一半都一样。
+    definedIn: physics.quantum-information.entanglement-entropy
+    anchor: def-entanglement-entropy
+  - id: physics.quantum-information.ebit
+    zh: |
+      纠缠比特
+    en: |
+      ebit
+    brief: |
+      纠缠的单位，两人各拿一半的一对贝尔态算一份。
+    definedIn: physics.quantum-information.entanglement-entropy
+    anchor: def-ebit
+  - id: physics.quantum-information.entanglement-concentration
+    zh: |
+      纠缠浓缩
+    en: |
+      entanglement concentration
+    brief: |
+      两人只各自动手、打电话，把许多对没有配匀的纯态，换成少一些的贝尔态。
+    definedIn: physics.quantum-information.entanglement-entropy
+    anchor: def-entanglement-concentration

@@ -280,7 +280,7 @@ $$
 
 :term[白矮星]{id="physics.thermal-physics.white-dwarf"}的半径怎样随质量变。虚线把电子一直当作慢的，多重都有半径。另两条线用了相对论的能量，到了:term[钱德拉塞卡极限]{id="physics.thermal-physics.chandrasekhar-limit"}就落到 0。
 
-绿线不假定密度均匀，由里往外一层一层地要求压强托住上面的重量，用电脑算出来。两个圆点是真的白矮星，质量和半径都量过。
+绿线不假定密度均匀，由里往外一层一层地要求压强托住上面的重量，用电脑算出来，上限那一点怎样算见[辐射压强与最重的星](lesson:physics.astrophysics.eddington-limit#thm-polytrope-mass)。两个圆点是真的白矮星，质量和半径都量过。
 
 :::anim{component="function-plot"}
 range: { x: [0.8, 14], y: [-1.2, 0.3] }

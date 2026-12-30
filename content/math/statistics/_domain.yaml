@@ -475,3 +475,39 @@ glossary:
       从$n$个独立同分布的读数里有放回地抽$n$个，重算要的数，做许多遍，拿这些结果的标准差当误差。
     definedIn: math.statistics.measurement-errors
     anchor: def-bootstrap
+  - id: math.statistics.prior-distribution
+    zh: |
+      先验分布
+    en: |
+      prior distribution
+    brief: |
+      把参数当作随机变量，看这批数据以前它的分布。说的是你在看数据以前的把握，简称先验。
+    definedIn: math.statistics.bayesian-inference
+    anchor: def-posterior-distribution
+  - id: math.statistics.posterior-distribution
+    zh: |
+      后验分布
+    en: |
+      posterior distribution
+    brief: |
+      把参数当作随机变量，看见数据以后它的条件分布，简称后验。它的密度正比于先验密度乘似然。
+    definedIn: math.statistics.bayesian-inference
+    anchor: def-posterior-distribution
+  - id: math.statistics.beta-distribution
+    zh: |
+      贝塔分布
+    en: |
+      beta distribution
+    brief: |
+      ${\mathrm{Beta}(a,b)}$：在 0 到 1 之间，密度正比于${\theta^{a-1}(1-\theta)^{b-1}}$的分布，${a,b>0}$。期望是$\frac a{a+b}$。
+    definedIn: math.statistics.bayesian-inference
+    anchor: def-beta-distribution
+  - id: math.statistics.credible-interval
+    zh: |
+      可信区间
+    en: |
+      credible interval
+    brief: |
+      看见数据以后，后验分布给参数落在里面的概率是说好的数（如 95%）的区间。随机的是参数，区间跟着先验变。
+    definedIn: math.statistics.bayesian-inference
+    anchor: def-credible-interval
