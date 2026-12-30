@@ -229,7 +229,7 @@ $$
 
 所以没有一种:term[局域隐变量]{id="physics.quantum-mechanics.local-hidden-variables"}理论，能对每一对方向都给出$-\cos\theta$。这个结论叫贝尔定理（Bell's theorem）。不是还没有人想到，是不会有。
 
-换个状态、换四个方向，还能再大吗？在量子力学里，不论两边处在什么状态、测哪些读数是$\pm1$的量，$|\mathcal S|$都不超过$2\sqrt2$。它是齐列尔松（Boris Tsirelson）1980 年证的，这是定理，这里不证。证明要估计几个:term[算符]{id="physics.quantum-mechanics.operator"}（operator）的乘积能有多大，后面用不到。
+换个状态、换四个方向，还能再大吗？在量子力学里，不论两边处在什么状态、测哪些读数是$\pm1$的量，$|\mathcal S|$都不超过$2\sqrt2$。这叫:term[齐列尔松界]{id="physics.quantum-information.tsirelson-bound"}（Tsirelson bound），是齐列尔松（Boris Tsirelson）1980 年证的，证明见[贝尔游戏：最多能赢几成](lesson:physics.quantum-information.chsh-game#thm-tsirelson-bound)。
 
 边界情况：减号要减在夹${135^\circ}$的那一对上。还是这四个方向，要是改成减$E(\uv a,\uv b)$，别的三项都加，得到的就是 0。方向和减号，得一起配好。
 
