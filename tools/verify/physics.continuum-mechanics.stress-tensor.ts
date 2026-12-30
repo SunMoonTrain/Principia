@@ -31,9 +31,13 @@ function deepSea(): number[] {
   const rho = 1030;
   const g = 9.8;
   const p = 1.1e8;
-  // A：四面八方一样压，哪个斜面上都没有错开的力；各向同性的实心橡皮三个方向的缩短也就一样
-  const inner = largestSlip(p, p);
-  if (inner < 1e-6 * p) chosen.push(1);
+  // A：杯壁里外都是同样的水，半个杯子的平衡给出沿壁的压力也是 p，哪个斜面上都没有错开的力，三个方向就一样地缩。
+  // 对照：杯子要是封着口、里面留一个大气压，壁里就错得很厉害，样子保不住
+  const cupWall = (pIn: number): number => (p * 0.04 ** 2 - pIn * 0.037 ** 2) / (0.04 ** 2 - 0.037 ** 2);
+  const soaked = largestSlip(cupWall(p), p);
+  const sealed = largestSlip(cupWall(1e5), 1e5);
+  check(sealed > p, '里面留着空气的杯子，壁里错开的力超过一千个大气压');
+  if (soaked < 1e-6 * p) chosen.push(1);
   // B：靠一层硬皮顶住：半径 10 厘米、皮厚 1 厘米，皮要受的力由半个球的平衡定；最强的皮革、骨头也就 1e8 帕上下
   const hoop = (p * Math.PI * 0.1 ** 2) / (Math.PI * (0.1 ** 2 - 0.09 ** 2));
   check(hoop > 5e8, '硬皮要受的力远超过骨头的强度');
@@ -42,10 +46,11 @@ function deepSea(): number[] {
   const [outer, inside] = [1.09, 0.97];
   const along = (p * outer ** 2 - 1e5 * inside ** 2) / (outer ** 2 - inside ** 2);
   if (largestSlip(along, 1e5) < 1e-3 * p) chosen.push(3);
-  // D：静止的水里取一个小三角柱，水平、竖直两边压得不等，斜边上就要有错开的力；水静止时没有
-  const uneven = largestSlip(p, 0.9 * p);
-  check(uneven > 0.04 * p, '横竖压得不等，斜面上就要有错开的力，静止的水给不出');
-  if (uneven < 1) chosen.push(4);
+  // D：里外一样大时，半个身子的平衡要皮出多大的力？是零，用不着里面多顶一把；里面大出百分之一，皮反而要去兜住
+  const skin = (excess: number): number => (excess * Math.PI * 0.05 ** 2) / (2 * Math.PI * 0.05 * 0.001);
+  const needsExcess = Math.abs(skin(0)) > 1;
+  check(skin(0.01 * p) > 2e7, '里面大出百分之一，1 毫米厚的皮要受几十兆帕的拉');
+  if (needsExcess) chosen.push(4);
   // E：漂在海底时，压强随深度的增加正好托住自己的重量，处处四面一样压；平放在甲板上，底面受自重，侧面没有东西顶着
   const height = 0.05;
   const onDeck = largestSlip(rho * g * height, 0);
@@ -63,6 +68,19 @@ function scarf(sigma: number, run: number): number[] {
   const acrossJoint = pull * (1 / area);
   agree(Math.hypot(alongJoint, acrossJoint), pull, '两份合起来是原来的拉力', 1e-12);
   return [acrossJoint / area, alongJoint / area];
+}
+
+/** 斜口由陡到平一点一点放长，找最后一个撑不住的地方，再二分。holds 说这个长度撑不撑得住。 */
+function shortestSafe(holds: (run: number) => boolean): number {
+  let bad = 0;
+  for (let run = 0; run <= 40; run += 0.01) if (!holds(run)) bad = run;
+  let good = bad + 0.01;
+  for (let i = 0; i < 60; i++) {
+    const mid = (bad + good) / 2;
+    if (holds(mid)) good = mid;
+    else bad = mid;
+  }
+  return good;
 }
 
 /** 一薄层一薄层地往上加麦子。返回底上的压强，长度以米、压强以「麦子一米高的重」作单位。 */
@@ -95,19 +113,25 @@ function weakest(friction: number): { angle: number; load: number } {
   return best;
 }
 
-const verification: Verification = {
+export const verification: Verification = {
   lesson: 'physics.continuum-mechanics.stress-tensor',
   notes: {
     p1: 'A、D 切下一角看斜面上有没有错开的力；B、C 用半个球的平衡算皮、壳要受多大的力；E 比较甲板上（侧面没有东西顶着）和漂着时错开的力',
-    p2: '数胶缝有多大一片，把拉力沿缝、垂直缝分开，各除以这一片的面积',
-    p3: '一薄层一薄层地加麦子；同一段程序先用小木箱试，40 公斤、192 公斤时秤上约 30 公斤、60 公斤',
+    p2: '数胶缝有多大一片，把拉力沿缝、垂直缝分开，各除以这一片的面积；斜口一点一点放长，看从哪里起一直撑得住，再和解二次不等式的根比',
+    p3: '一薄层一薄层地加麦子；小木箱 40 公斤、192 公斤时和扬森量到的 30、60 公斤比，再和手解的式子比',
     p4: '斜面的角度每 0.001 度试一个，找最先错开的；有摩擦、没有摩擦各找一次',
   },
   compute() {
-    const joint = scarf(29, 12);
+    const noPeel = shortestSafe((run) => scarf(60, run)[0] <= 5);
+    const both = shortestSafe((run) => scarf(60, run)[0] <= 5 && scarf(60, run)[1] <= 10);
+    agree(noPeel, Math.sqrt(60 / 5 - 1), '只防扯开：1 + x² = 12', 1e-9);
+    agree(both, (6 + Math.sqrt(36 - 4)) / 2, '两样都防：x² − 6x + 1 = 0 的大根', 1e-9);
+    // 只防错开时，很陡的斜口也行，可是扯开防不住
+    check(scarf(60, 0.1)[1] < 10 && scarf(60, 0.1)[0] > 5, '很陡的斜口不错开，却会扯开');
 
-    // 小木箱：麦子一立方米取 790 公斤，看秤上的数对不对得上
-    const box = (mass: number): number => silo(0.4, mass / (790 * 0.16), 0.2) * 790 * 0.16;
+    // 小木箱：麦子一立方米 800 公斤，看秤上的数对不对得上
+    const box = (mass: number): number => silo(0.4, mass / (800 * 0.16), 0.2) * 800 * 0.16;
+    agree(box(192), 64 * (1 - Math.exp(-3)), '小木箱 192 公斤和手解的式子', 1e-8);
     agree(box(40), 30, '小木箱 40 公斤', 0.03);
     agree(box(192), 60, '小木箱 192 公斤', 0.03);
     const [half, full] = [silo(4, 12.5, 0.2), silo(4, 25, 0.2)];
@@ -120,14 +144,12 @@ const verification: Verification = {
 
     return {
       p1: { type: 'choice', value: deepSea() },
-      p2: { type: 'tuple', value: joint },
-      p3: { type: 'tuple', value: [(full / half - 1) * 100, (full / 25) * 100] },
+      p2: { type: 'tuple', value: [noPeel, both] },
+      p3: { type: 'tuple', value: [box(192), (full / half - 1) * 100, (full / 25) * 100] },
       p4: { type: 'tuple', value: [Math.atan(2) / deg, smooth.load > 0 ? brick.load / smooth.load : NaN] },
     };
   },
 };
-
-export default verification;
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   process.exitCode = runVerification(verification) ? 0 : 1;

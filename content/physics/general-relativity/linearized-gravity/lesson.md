@@ -44,7 +44,7 @@ status: reviewed
 
 边界情况：
 
-- 中子星（neutron star）表面，$|h_{\mu\nu}|$有十分之几，只能粗估。
+- :term[中子星]{id="physics.astrophysics.neutron-star"}（neutron star）表面，$|h_{\mu\nu}|$有十分之几，只能粗估。
 - 任何时空里，只取一小块，总能使$h_{\mu\nu}$很小，用那里的:term[局部惯性系]{id="physics.general-relativity.local-inertial-frame"}（local inertial frame）就行。所以在足够小的一块里，哪里都可以用这些式子，:term[黑洞]{id="physics.general-relativity.black-hole"}（black hole）旁边也行。
 - 用这些式子，由一个天体的物质算出它周围的场，一小块就不够了。这时要一套坐标，既盖住天体、又盖住远处，$h_{\mu\nu}$还处处很小。天体是黑洞时，取不到这样的坐标。
 

@@ -109,7 +109,7 @@ function fallout(): number {
   return apart;
 }
 
-const verification: Verification = {
+export const verification: Verification = {
   lesson: 'physics.continuum-mechanics.material-derivative',
   notes: {
     p1: '48 个半小时，每个半小时 1000 下，一下一下加 3.9 克',
@@ -126,8 +126,6 @@ const verification: Verification = {
     };
   },
 };
-
-export default verification;
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   process.exitCode = runVerification(verification) ? 0 : 1;
