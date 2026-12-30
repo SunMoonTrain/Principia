@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 550" width="600" height="550" font-size="15" fill="currentColor">
+  <!-- 格点 (a, b) 画在 (60 + 24a, 500 − 24b)，横竖同一比例；曲线 ab = 20 从 a = 1 画到 a = 20 -->
+  <path d="M60 6V500H574" fill="none" stroke="currentColor" stroke-width="1.6" />
+  <path d="M60 500L252 308" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="7 5" />
+  <path d="M167.3 500V392.7H60" fill="none" stroke="currentColor" stroke-width="1.2" />
+  <path d="M84.0 20.0L85.2 43.4L86.5 65.6L87.9 86.8L89.3 106.9L90.8 126.0L92.4 144.3L94.0 161.6L95.8 178.1L97.6 193.7L99.5 208.7L101.6 222.8L103.7 236.3L105.9 249.2L108.3 261.4L110.8 273.0L113.4 284.1L116.1 294.6L119.0 304.6L122.0 314.1L125.1 323.2L128.5 331.8L132.0 340.0L135.7 347.8L139.5 355.2L143.6 362.2L147.9 368.9L152.4 375.3L157.1 381.4L162.1 387.2L167.3 392.7L172.8 397.9L178.6 402.9L184.7 407.6L191.1 412.1L197.8 416.4L204.8 420.5L212.2 424.3L220.0 428.0L228.2 431.5L236.8 434.9L245.9 438.0L255.4 441.0L265.4 443.9L275.9 446.6L287.0 449.2L298.6 451.7L310.8 454.1L323.7 456.3L337.2 458.4L351.3 460.5L366.3 462.4L381.9 464.2L398.4 466.0L415.7 467.6L434.0 469.2L453.1 470.7L473.2 472.1L494.4 473.5L516.6 474.8L540.0 476.0" fill="none" stroke="currentColor" stroke-width="1.6" />
+  <g fill="var(--bg, #ffffff)" stroke="currentColor" stroke-width="1.8">
+    <circle cx="84" cy="476" r="5" /><circle cx="84" cy="452" r="5" /><circle cx="84" cy="428" r="5" /><circle cx="84" cy="404" r="5" />
+    <circle cx="108" cy="476" r="5" /><circle cx="108" cy="452" r="5" /><circle cx="108" cy="428" r="5" /><circle cx="108" cy="404" r="5" />
+    <circle cx="132" cy="476" r="5" /><circle cx="132" cy="452" r="5" /><circle cx="132" cy="428" r="5" /><circle cx="132" cy="404" r="5" />
+    <circle cx="156" cy="476" r="5" /><circle cx="156" cy="452" r="5" /><circle cx="156" cy="428" r="5" /><circle cx="156" cy="404" r="5" />
+  </g>
+  <g fill="var(--accent, #2563eb)" stroke="none">
+    <circle cx="84" cy="380" r="5" /><circle cx="84" cy="356" r="5" /><circle cx="84" cy="332" r="5" /><circle cx="84" cy="308" r="5" /><circle cx="84" cy="284" r="5" /><circle cx="84" cy="260" r="5" /><circle cx="84" cy="236" r="5" /><circle cx="84" cy="212" r="5" />
+    <circle cx="84" cy="188" r="5" /><circle cx="84" cy="164" r="5" /><circle cx="84" cy="140" r="5" /><circle cx="84" cy="116" r="5" /><circle cx="84" cy="92" r="5" /><circle cx="84" cy="68" r="5" /><circle cx="84" cy="44" r="5" /><circle cx="84" cy="20" r="5" />
+    <circle cx="108" cy="380" r="5" /><circle cx="108" cy="356" r="5" /><circle cx="108" cy="332" r="5" /><circle cx="108" cy="308" r="5" /><circle cx="108" cy="284" r="5" /><circle cx="108" cy="260" r="5" />
+    <circle cx="132" cy="380" r="5" /><circle cx="132" cy="356" r="5" />
+    <circle cx="156" cy="380" r="5" />
+  </g>
+  <g stroke="none">
+    <circle cx="180" cy="476" r="5" /><circle cx="180" cy="452" r="5" /><circle cx="180" cy="428" r="5" /><circle cx="180" cy="404" r="5" />
+    <circle cx="204" cy="476" r="5" /><circle cx="204" cy="452" r="5" /><circle cx="204" cy="428" r="5" />
+    <circle cx="228" cy="476" r="5" /><circle cx="228" cy="452" r="5" /><circle cx="252" cy="476" r="5" /><circle cx="252" cy="452" r="5" />
+    <circle cx="276" cy="476" r="5" /><circle cx="276" cy="452" r="5" /><circle cx="300" cy="476" r="5" /><circle cx="300" cy="452" r="5" />
+    <circle cx="324" cy="476" r="5" /><circle cx="348" cy="476" r="5" /><circle cx="372" cy="476" r="5" /><circle cx="396" cy="476" r="5" /><circle cx="420" cy="476" r="5" />
+    <circle cx="444" cy="476" r="5" /><circle cx="468" cy="476" r="5" /><circle cx="492" cy="476" r="5" /><circle cx="516" cy="476" r="5" /><circle cx="540" cy="476" r="5" />
+  </g>
+  <g text-anchor="middle">
+    <text x="60" y="520">0</text><text x="180" y="520">5</text><text x="300" y="520">10</text><text x="420" y="520">15</text><text x="540" y="520">20</text>
+    <text x="40" y="385">5</text><text x="40" y="265">10</text><text x="40" y="145">15</text><text x="40" y="25">20</text>
+    <text x="568" y="520" font-style="italic">a</text><text x="40" y="60" font-style="italic">b</text>
+  </g>
+  <text x="112" y="150">曲线 ab = 20</text>
+  <text x="258" y="304">对角线 b = a</text>
+  <text x="150" y="250" fill="var(--accent, #2563eb)" font-weight="bold">左边竖着数：再添 25 个</text>
+  <text x="300" y="420" font-weight="bold">下面横着数：也添 25 个</text>
+  <text x="60" y="543">角上空心的 4 × 4 = 16 个，两边都数到</text>
+</svg>

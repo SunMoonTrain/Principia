@@ -93,6 +93,33 @@ glossary:
       几份样品同时定形，开头女儿的同位素比相同，以后不进不出。母亲、女儿各比上女儿的一种稳定同位素，点连成直线，斜率只看年纪。
     definedIn: physics.nuclear-particle-physics.decay-chains
     anchor: def-isochron
+  - id: physics.nuclear-particle-physics.stopping-power
+    zh: |
+      阻止本领
+    en: |
+      stopping power
+    brief: |
+      某种带电粒子以给定的速度穿过一种物质，平均每走单位长度丢掉的动能。再除以密度，叫质量阻止本领。
+    definedIn: physics.nuclear-particle-physics.stopping-power
+    anchor: def-stopping-power
+  - id: physics.nuclear-particle-physics.range
+    zh: |
+      射程
+    en: |
+      range
+    brief: |
+      同一种带电粒子、同样的入射动能，在一种物质里从入射到停下平均走的路程。
+    definedIn: physics.nuclear-particle-physics.stopping-power
+    anchor: def-range
+  - id: physics.nuclear-particle-physics.bragg-peak
+    zh: |
+      布拉格峰
+    en: |
+      Bragg peak
+    brief: |
+      重的带电粒子在快停下的地方，单位长度上丢的能量猛地升高，过了终点几乎落到零。这个末端的尖峰就是它。
+    definedIn: physics.nuclear-particle-physics.stopping-power
+    anchor: def-bragg-peak
   - id: physics.nuclear-particle-physics.saturation-density
     zh: |
       饱和密度

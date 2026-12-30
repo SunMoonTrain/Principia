@@ -398,7 +398,7 @@ $$
 
 ### 例 2　把激光调暗，够不够
 
-量子密钥分发（quantum key distribution）要求一个脉冲只带一个光子。带了两个，偷听的人就能扣下一个，不留痕迹。实际做的时候，早年常常是把激光调暗，平均每个脉冲只有$0.1$个光子。
+:term[量子密钥分发]{id="physics.quantum-information.quantum-key-distribution"}（quantum key distribution）要求一个脉冲只带一个光子。带了两个，偷听的人就能扣下一个，不留痕迹（怎样防，见[量子密钥分发](lesson:physics.quantum-information.quantum-key-distribution#def-decoy-state)）。实际做的时候，早年常常是把激光调暗，平均每个脉冲只有$0.1$个光子。
 
 （1）不空的脉冲里，有几成带着两个以上？（2）调到平均$0.01$个，好多少，代价是什么？（3）换成单个原子放出的光子呢？脉冲当作:term[相干态]{id="physics.quantum-field-theory.coherent-state"}。
 

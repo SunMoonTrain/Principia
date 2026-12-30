@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-size="14" fill="currentColor">
+  <line x1="70" y1="290" x2="622" y2="290" stroke="currentColor" stroke-width="1.2"/>
+  <line x1="70" y1="290" x2="70" y2="46" stroke="currentColor" stroke-width="1.2"/>
+
+  <line x1="64" y1="60" x2="70" y2="60" stroke="currentColor" stroke-width="1.2"/>
+  <line x1="64" y1="175" x2="70" y2="175" stroke="currentColor" stroke-width="1.2"/>
+  <line x1="310" y1="290" x2="310" y2="296" stroke="currentColor" stroke-width="1.2"/>
+  <line x1="550" y1="290" x2="550" y2="296" stroke="currentColor" stroke-width="1.2"/>
+  <text x="58" y="65" text-anchor="end">1</text>
+  <text x="58" y="180" text-anchor="end">0.5</text>
+  <text x="58" y="295" text-anchor="end">0</text>
+  <text x="20" y="32">是边上的几倍</text>
+  <text x="70" y="313" text-anchor="middle">爆心</text>
+  <text x="310" y="313" text-anchor="middle">半路</text>
+  <text x="550" y="313" text-anchor="middle">激波</text>
+  <text x="310" y="342" text-anchor="middle">离爆心的距离</text>
+
+  <path d="M70 290L262 289.9L310 289.6L358 288.4L406 284.9L425.2 282.1L444.4 277.9L463.6 271.3L482.8 260.8L502 242.8L511.6 228.7L521.2 208.7L530.8 179.4L535.6 159.4L540.4 134.1L545.2 101.9L550 60L550 251.7L614 251.7" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.4"/>
+  <path d="M70 205.9L262 205.9L310 205.8L358 205.4L406 203.6L425.2 201.8L444.4 199L463.6 194.3L482.8 186.6L502 173.2L511.6 163L521.2 149.1L530.8 129.7L535.6 117L540.4 101.7L545.2 83.1L550 60" fill="none" stroke="var(--warn, #c2410c)" stroke-width="2.4"/>
+  <line x1="529.9" y1="290" x2="529.9" y2="46" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4"/>
+
+  <text x="180" y="196">压强</text>
+  <text x="180" y="280">密度</text>
+  <text x="520" y="64" text-anchor="end">虚线右边：一半的空气</text>
+  <text x="560" y="242">没扫到</text>
+</svg>
