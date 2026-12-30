@@ -104,7 +104,7 @@ $$
 
 读法：方程里没有压强。涡量变多少，只看${\boldsymbol\omega}$自己和它周围的流速。${\boldsymbol\omega=\vb0}$的小块，右边是零，涡量没有来头。
 
-证明中间的${\pdv{\boldsymbol\omega}t=\curl(\vb v\times\boldsymbol\omega)}$，是同一个定理的另一种写法。[磁力线](lesson:physics.continuum-mechanics.frozen-flux)那一节会再遇到它。
+证明中间的${\pdv{\boldsymbol\omega}t=\curl(\vb v\times\boldsymbol\omega)}$，是同一个定理的另一种写法。[磁力线](lesson:physics.continuum-mechanics.frozen-flux#thm-induction-equation)那一节会再遇到它。
 
 ### 涡线跟着墨线走
 
