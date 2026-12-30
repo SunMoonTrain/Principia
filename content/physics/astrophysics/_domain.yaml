@@ -467,3 +467,21 @@ glossary:
       恒星深处，光走一小步就给挡一次，能量由热处慢慢渗向冷处。气体越不透明，同样的冷热差渗出的越少。
     definedIn: physics.astrophysics.radiative-transfer
     anchor: thm-radiative-diffusion
+  - id: physics.astrophysics.cosmic-rays
+    zh: |
+      宇宙线
+    en: |
+      cosmic rays
+    brief: |
+      从太空飞来、打在地球大气顶上的高能带电粒子，也叫宇宙射线。多数是质子，也有更重的原子核和电子。
+    definedIn: physics.astrophysics.cosmic-rays
+    anchor: def-cosmic-rays
+  - id: physics.astrophysics.fermi-acceleration
+    zh: |
+      费米加速
+    en: |
+      Fermi acceleration
+    brief: |
+      带电粒子在运动的磁场之间反复弹来弹去，平均每次多得一份和自己能量成正比的能量。来回穿过激波就是一种。
+    definedIn: physics.astrophysics.cosmic-rays
+    anchor: def-fermi-acceleration
