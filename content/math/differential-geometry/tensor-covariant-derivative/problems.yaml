@@ -137,7 +137,7 @@
 
     沿管轴也可能有应力。它给小块钢料的力顺着管轴，不进截面里的平衡，这里不用管。
 
-    钢管静止，重力不计，截面里平衡的条件是${\nabla_iT^{ij}=0}$。$\nabla$是平面平常的度量的列维-奇维塔联络（Levi-Civita connection）。由弹性力学（theory of elasticity）算得，当作已知：
+    钢管静止，重力不计，截面里平衡的条件是${\nabla_iT^{ij}=0}$。$\nabla$是平面平常的度量的列维-奇维塔联络（Levi-Civita connection）。由弹性力学（theory of elasticity）算得，当作已知，来历见[应变与两个弹性常数](lesson:physics.continuum-mechanics.elastic-constants)第 6 题：
 
     $$
     \sigma_\rho=50\Bigl(1-\frac4{\rho^2}\Bigr)\ \text{MPa}.
