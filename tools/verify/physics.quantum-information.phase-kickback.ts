@@ -11,9 +11,6 @@ type State = number[]; // 这几道题里振幅都是实数
 
 const h = Math.SQRT1_2;
 const zero: State = [1, 0];
-const one: State = [0, 1];
-const plus: State = [h, h];
-const minus: State = [h, -h];
 
 const wires = (s: State): number => Math.round(Math.log2(s.length));
 /** 第 q 根线（0 是最上面的，对应编号里最高的一位）在编号 i 里的那一位。 */
@@ -104,9 +101,9 @@ export const verification: Verification = {
   lesson: 'physics.quantum-information.phase-kickback',
   notes: {
     p1: '四个箱子逐个跑：上面 |0> 过 H，下面 |0>，过箱子，两根都过 H，取振幅平方。01 只在两个估计一样时出现（一半），11 只在不一样时出现（一半），00 两种情形各一半，10 从不出现，得 B、D、A、C。',
-    p2: '五种备法、两种消息，过一次受控非门（甲控制），再照选项的轴测甲，看两种消息下的读数是不是确定而且不同。A、B、C、D 都读不准，只有 E 次次对。',
+    p2: '四种动手的办法、四对消息，从 Φ+ 出发，动手、过一次受控非门（甲控制）、甲沿 x 轴、乙沿 z 轴测，看两人的读数是不是次次等于对方的消息，只有甲 X 乙 Z 办得到，所以「都办不到」不对。另一条路：不碰状态矢量，只数读数翻几次（X 翻乙的，Z 翻甲的），和模拟逐条比对。',
     p3: '31 个非零的 s 逐个试，恰好和一遍配成单数、和另外五遍配成双数的只有一个；去掉那一遍，剩下五遍的秩是 4，s 也由它们单独定下。',
-    p4: '（1）两批各 2¹⁴、2¹⁵ 个，用集合去重直接数，再在 2 到 11 位上照同样的分法核对每个非零的 s 都拆得成一批一个；（2）2、3 位时穷举全部线性箱子和全部随机应变的问法，最少是 2、3 次；29 位时随机挑 28 个问题，造出答案全同而 s 不同的两个箱子，所以 28 次不够，问 29 个单独一位的够；（3）一组读数全和 s 配成双数，要让非零的 s 只剩一个，秩得是 28，每遍至多加一。小的位数穷举核对。',
+    p4: '（1）第六个编号逐个试 16 种，看没有碰上时还剩几种 s 说得通，只有 1111 剩不到两种；另一条路把前五个轮不到的 s 直接列出来，要求第六个和前五个相加恰好补齐。五个编号的 4368 种挑法全试，至少还剩 5 种；（2）2、3 位时穷举全部线性箱子和全部随机应变的问法，最少是 2、3 次；29 位时随机挑 28 个问题，造出答案全同而 s 不同的两个箱子，所以 28 次不够，问 29 个单独一位的够；（3）一组读数全和 s 配成双数，要让非零的 s 只剩一个，秩得是 28，每遍至多加一。小的位数穷举核对。',
   },
   compute() {
     const rand = makeRand(20261230);
@@ -137,24 +134,25 @@ export const verification: Verification = {
     agree(chance.different[0] as number, 0.5, 'p1：不一样时一半没有答案');
 
     // ---------- p2 ----------
-    const recipes: { a: State; b: [State, State]; axis: 'x' | 'z' }[] = [
-      { a: zero, b: [zero, one], axis: 'z' },
-      { a: zero, b: [plus, minus], axis: 'z' },
-      { a: plus, b: [zero, one], axis: 'x' },
-      { a: plus, b: [plus, minus], axis: 'z' },
-      { a: plus, b: [plus, minus], axis: 'x' },
-    ];
-    const p2 = chosen(
-      recipes.map(({ a, b, axis }) => {
-        const readsOne = b.map((msg) => {
-          const s = cnot(0, 1, tensor(a, msg));
-          const t = axis === 'x' ? hadamard(0, s) : s;
-          return (t[2] as number) ** 2 + (t[3] as number) ** 2;
-        }) as [number, number];
-        // 猜中的机会是 (1 + |差|)/2，次次对要求差是 1
-        return Math.abs(Math.abs(readsOne[0] - readsOne[1]) - 1) < tiny;
+    const same = (s: State): State => s;
+    const flip = (q: number) => (s: State): State => s.map((_, i) => s[i ^ (1 << (1 - q))] as number);
+    const sign = (q: number) => (s: State): State => s.map((a, i) => (bitOf(i, q, 2) === 1 ? -a : a));
+    const phiPlus: State = [h, 0, 0, h];
+    const moves: ['X' | 'Z', 'X' | 'Z'][] = [['Z', 'X'], ['X', 'X'], ['Z', 'Z'], ['X', 'Z']]; // 选项 B、C、D、E：甲做的，乙做的
+    const act = (m: 'X' | 'Z', q: number) => (m === 'X' ? flip(q) : sign(q));
+    const works = moves.map(([ma, mb]) =>
+      [0, 1, 2, 3].every((msg) => {
+        const [a, b] = [msg >> 1, msg & 1];
+        const ready = (b ? act(mb, 1) : same)((a ? act(ma, 0) : same)(phiPlus));
+        const out = hadamard(0, cnot(0, 1, ready)); // 甲沿 x 轴测，等于先过 H 再沿 z 轴测
+        const read = out.findIndex((v) => Math.abs(v * v - 1) < tiny);
+        check(read >= 0, 'p2：读数次次确定');
+        const flips = (m: 'X' | 'Z') => ((ma === m ? a : 0) + (mb === m ? b : 0)) % 2;
+        check(read >> 1 === flips('Z') && (read & 1) === flips('X'), 'p2：和数翻几次的结果一致');
+        return read >> 1 === b && (read & 1) === a;
       }),
     );
+    const p2 = chosen([works.every((w) => !w), ...works]);
 
     // ---------- p3 ----------
     const runs = ['10111', '10010', '11011', '01010', '01011', '10101'].map((t) => parseInt(t, 2));
@@ -170,21 +168,38 @@ export const verification: Verification = {
     check(rank(runs) === 5, 'p3：六遍合起来只剩全 0');
 
     // ---------- p4 ----------
-    const asked = new Set<number>();
-    for (let i = 0; i < 1 << 14; i++) asked.add(i * 2 ** 15);
-    for (let i = 0; i < 1 << 15; i++) asked.add(i);
-    for (let k = 0; k < 200_000; k++) {
-      const s = 1 + Math.floor(rand() * (2 ** 29 - 1));
-      const low = s % 2 ** 15;
-      check(asked.has(low) && asked.has(s - low), 'p4（1）：s 拆成一批一个');
-    }
+    /** 问过这些编号、一对也没有碰上时，还说得通的非零的 s。 */
+    const left = (qs: number[]): number[] => {
+      const met = new Set(qs.flatMap((u) => qs.map((v) => u ^ v)));
+      return Array.from({ length: 15 }, (_, k) => k + 1).filter((s) => !met.has(s));
+    };
+    const picked = [0b0000, 0b0001, 0b0010, 0b0100, 0b1000];
+    const sixths = Array.from({ length: 16 }, (_, x) => x).filter((x) => left([...picked, x]).length <= 1);
+    const missing = left(picked);
+    const fills = Array.from({ length: 16 }, (_, x) => x).filter((x) => missing.every((s) => picked.some((q) => (q ^ x) === s)));
+    check(sixths.length === 1 && fills.length === 1 && sixths[0] === fills[0], 'p4（1）：第六个只有一种挑法');
+    let sets = 0;
+    const anyFive = (qs: number[], from: number): void => {
+      if (qs.length === 5) {
+        sets++;
+        check(left(qs).length >= 5, 'p4（1）：五个怎样挑都至少剩 5 种');
+        return;
+      }
+      for (let x = from; x < 16; x++) anyFive([...qs, x], x + 1);
+    };
+    anyFive([], 0);
+    check(sets === 4368, 'p4（1）：五个的挑法数全了');
+    // 解答里的 29 位单子：直接数，并在 2 到 11 位上照同样的分法核对
+    const list = new Set<number>();
+    for (let i = 0; i < 1 << 14; i++) list.add(i * 2 ** 15);
+    for (let i = 0; i < 1 << 15; i++) list.add(i);
+    check(list.size === 49151, 'p4 解答：单子上的个数');
     for (let n = 2; n <= 11; n++) {
       const cut = Math.ceil(n / 2);
       const small = new Set<number>();
       for (let i = 0; i < 1 << (n - cut); i++) small.add(i << cut);
       for (let i = 0; i < 1 << cut; i++) small.add(i);
-      check(small.size === 2 ** (n - cut) + 2 ** cut - 1, 'p4（1）：小的位数上的个数');
-      for (let s = 1; s < 1 << n; s++) check([...small].some((a) => small.has(a ^ s)), 'p4（1）：小的位数上每个 s 都碰得上');
+      for (let s = 1; s < 1 << n; s++) check([...small].some((a) => small.has(a ^ s)), 'p4 解答：小的位数上每个 s 都碰得上');
     }
 
     for (const n of [2, 3]) {
@@ -247,7 +262,7 @@ export const verification: Verification = {
       p1: { type: 'sequence', value: p1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'tuple', value: [wrong + 1, ...secret.toString(2).padStart(5, '0').split('').map(Number)] },
-      p4: { type: 'tuple', value: [asked.size, n, n - 1] },
+      p4: { type: 'tuple', value: [...(sixths[0] as number).toString(2).padStart(4, '0').split('').map(Number), n, n - 1] },
     };
   },
 };
