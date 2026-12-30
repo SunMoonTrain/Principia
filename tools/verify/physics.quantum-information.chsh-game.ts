@@ -1,7 +1,7 @@
 // 独立验算 physics.quantum-information.chsh-game 的 p1–p4（简单题、中等题）。
 // 不套讲解的 cos²(θ/2) 和「3/4」：约定逐张数（两人各自的每一张对照表都试），量子的赢面用单态的四维态矢量投影出来，乙的读数当场反过来。
-// p2 随机搜索量子能赢到多少，再看哪一条越过它；p3 从随机的十个方向出发逐个调方向，爬到最高；
-// p4 的 S 从原始计数加，猜中的机会在两比特纯态和甲的两个方向上搜索最大值，不套讲解的式子。
+// p1 第（3）问在四种纸条的各种比例上搜索；p2 随机搜索量子能赢到多少，再看哪一条越过它；p3 从随机的十个方向出发逐个调方向，爬到最高；
+// p4 的 S 从原始计数加，猜中的机会在两比特纯态和甲的两个方向上搜索最大值，不套讲解的式子；第（3）问由位数定出状态，再搜它最多能到的 S。
 // 单独运行：npx tsx tools/verify/physics.quantum-information.chsh-game.ts
 
 import { fileURLToPath } from 'node:url';
@@ -92,15 +92,28 @@ const chshQuestions = (w: number[]): Question[] =>
 export const verification: Verification = {
   lesson: 'physics.quantum-information.chsh-game',
   notes: {
-    p1: '16 种对照表全数：0.9 和 0.8。',
-    p2: '平均分四种纸条时，随机起步爬坡最高 0.85355，对应 |S| = 2.82843。只有 C 的 87.5% 越过，超出约 4 倍误差；D 离 2.82843 还差约 1.6 倍误差；E 换成 S 是 2.074。',
-    p3: '1024 种对照表全数：0.9；十个方向爬坡，每种问法都离最好差 18.0°，赢 0.97553，写 0.976。半角漏掉（cos²18° = 0.905）、第二空填 36 都判错。',
-    p4: 'S = 2.4145，写 2.41；猜中机会最大 0.8683，0.2038 位，写 0.20；0.5621 ÷ 0.2038 = 2.76，写 2.8。三空的容差都是 2%：照题面的位数填判对，由 2.41 往下算也对。最后一个关联漏了负号、把赢的比例当成猜中的机会，都判错。',
+    p1: '16 种对照表全数：0.9 和 0.8。四种纸条的比例按百分之一一格全试，最好的约定赢得最少的那一格只有一个，四种各 0.25，赢 0.75。',
+    p2: '平均分四种纸条时，随机起步爬坡最高 0.85355，对应 |S| = 2.82843。只有 C 的 3.00 越过，超出约 5.7 倍误差；D 离 2.82843 还差约 1.6 倍误差；E 换成 S 是 2.074。',
+    p3: '1024 种对照表全数：0.9；十个方向爬坡，每种问法都离最好差 18.0°，赢 0.97553，写 0.976。方向不限在一个平面里再爬一遍，也不更高。末尾不判分的一问：小圈（3、5、7 个区）全数和爬坡都合 1 − 1/2n 和 cos²(π/4n)，101 个区是 0.99505 和 0.99994。半角漏掉（cos²18° = 0.905）、第二空填 36 都判错。',
+    p4: 'S = 2.4145，写 2.41；猜中机会最大 0.8683，0.2038 位，写 0.20；42/3016 位对应 S = 2.0377，写 2.04。三空的容差都是 0.006：照题面的位数填判对，由 2.41 往下算也对。最后一个关联漏了负号、把赢的比例当成猜中的机会、第三空填 2 或把 42 位当成一局的，都判错。',
   },
   compute() {
     // ---------- p1 ----------
     const hardFew = classical(chshQuestions([0.3, 0.3, 0.3, 0.1]), 2, 2);
     const hardMany = classical(chshQuestions([0.2, 0.2, 0.2, 0.4]), 2, 2);
+
+    // 比例按 0.01 一格全试，找最好的约定赢得最少的比例
+    let lowest = 1;
+    let hardest: number[][] = [];
+    for (let i = 0; i <= 100; i++)
+      for (let j = 0; i + j <= 100; j++)
+        for (let k = 0; i + j + k <= 100; k++) {
+          const w = [i, j, k, 100 - i - j - k];
+          const v = Math.round(classical(chshQuestions(w), 2, 2));
+          if (v < lowest * 100) [lowest, hardest] = [v / 100, [w]];
+          else if (v === Math.round(lowest * 100)) hardest.push(w);
+        }
+    check(hardest.length === 1 && lowest === 0.75, 'p1：最狠的比例只有一种，赢 0.75');
 
     // ---------- p2 ----------
     const top = quantum(chshQuestions([0.25, 0.25, 0.25, 0.25]), 2, 2, 40).value;
@@ -117,9 +130,9 @@ export const verification: Verification = {
     }
     const topS = 8 * top - 4;
     const over = [
-      false, // 没有越过贝尔不等式，量子力学允许
+      1.73 - 2 * 0.1 > topS,
       2.697 - 2 * 0.015 > topS,
-      0.875 - 2 * 0.005 > top,
+      3.0 - 2 * 0.03 > topS,
       2.82759 - 2 * 0.00051 > topS,
       0.7593 - 2 * 0.0004 > top,
     ];
@@ -137,6 +150,36 @@ export const verification: Verification = {
       return q.equal ? between : 180 - between;
     });
     check(gaps.every((g) => Math.abs(g - gaps[0]!) < 1e-4), 'p3：最好的摆法里十种问法差得一样多');
+
+    // 不限在一个平面里：赢面对每个方向是一次的，轮流把方向取成最好的那一个
+    const cycle = (n: number): Question[] => Array.from({ length: n }, (_, i) => i).flatMap((i) => [
+      { x: i, y: i, equal: true, weight: 1 / (2 * n) },
+      { x: i, y: (i + 1) % n, equal: false, weight: 1 / (2 * n) },
+    ]);
+    const space = (qs: Question[], n: number, starts: number): number => {
+      let best = 0;
+      for (let k = 0; k < starts; k++) {
+        const A = Array.from({ length: n }, dir);
+        const B = Array.from({ length: n }, dir);
+        for (let round = 0; round < 3000; round++) {
+          for (const [own, other, me, you] of [[A, B, 'x', 'y'], [B, A, 'y', 'x']] as const)
+            for (let i = 0; i < n; i++) {
+              const v: V3 = [0, 0, 0];
+              for (const q of qs) if (q[me] === i) for (let c = 0; c < 3; c++) v[c]! += (q.equal ? 1 : -1) * other[q[you]]![c]!;
+              const len = Math.hypot(...v);
+              if (len > 1e-12) own[i] = [v[0] / len, v[1] / len, v[2] / len];
+            }
+        }
+        const w = qs.reduce((s, q) => s + q.weight * (q.equal ? same(A[q.x]!, B[q.y]!) : 1 - same(A[q.x]!, B[q.y]!)), 0);
+        if (w > best) best = w;
+      }
+      return best;
+    };
+    check(Math.abs(space(five, 5, 20) - q5.value) < 1e-6, 'p3：不限平面也不更高');
+    for (const n of [3, 5, 7]) {
+      check(Math.abs(classical(cycle(n), n, n) - (1 - 1 / (2 * n))) < 1e-12, 'p3：单数个区，不用量子');
+      check(Math.abs(space(cycle(n), n, 20) - Math.cos(Math.PI / (4 * n)) ** 2) < 1e-6, 'p3：单数个区，用单态');
+    }
 
     // ---------- p4 ----------
     const table = [[752, 588], [751, 607], [707, 574], [806, 157]] as const;
@@ -176,26 +219,40 @@ export const verification: Verification = {
     }
     const guess = (1 + lean) / 2;
     const bits = -Math.log2(guess);
-    const shannon = -guess * Math.log2(guess) - (1 - guess) * Math.log2(1 - guess);
+    // 第（3）问：每局 42/3016 位，猜中的机会定出状态（一半的布洛赫矢量多长），再在甲的两个方向上搜这个状态最多能到的 S
+    const share = 42 / 3016;
+    const t42 = Math.acos(2 * 2 ** -share - 1) / 2;
+    let asIf = 0;
+    let at = [0, 0];
+    for (let zoom = 0, h = Math.PI; zoom < 24; zoom++, h *= 0.5) {
+      let next = at;
+      for (let i = -24; i <= 24; i++)
+        for (let j = -24; j <= 24; j++) {
+          const [u, v] = [at[0]! + (h * i) / 24, at[1]! + (h * j) / 24];
+          const x = bestS(t42, u, v);
+          if (x > asIf) [asIf, next] = [x, [u, v]];
+        }
+      at = next;
+    }
     check(Math.abs(guess - (0.5 + 0.5 * Math.sqrt(2 - (S * S) / 4))) < 1e-7, 'p4：搜索到的最大值和讲解的式子一致');
 
-    // 容差：p3 是 abs 6e-4（默认的 rel 1e-3 仍在），p4 是 rel 2e-2。几空都对才算对
+    // 容差：p3 是 abs 6e-4（默认的 rel 1e-3 仍在），p4 是 abs 6e-3。几空都对才算对
     const ok = (abs: number, rel: number, x: number[], a: number[]): boolean => x.every((v, i) => Math.abs(v - a[i]!) <= Math.max(abs, rel * Math.abs(a[i]!)));
     const a3 = [cheat, gaps[0]!, q5.value];
     check(ok(6e-4, 1e-3, [0.9, 18, 0.976], a3), 'p3：照题面的位数填判对');
     check(![[0.9, 18, Math.cos(Math.PI / 10) ** 2], [0.9, 36, 0.976], [0.8, 18, 0.976]].some((x) => ok(6e-4, 1e-3, x, a3)), 'p3：常见的错答案判错');
-    const a4 = [S, bits, shannon / bits];
-    check(ok(1e-9, 2e-2, [2.41, 0.2, 2.8], a4), 'p4：照题面的位数填判对');
+    const a4 = [S, bits, asIf];
+    check(ok(6e-3, 1e-3, [2.41, 0.2, 2.04], a4), 'p4：照题面的位数填判对');
     const from241 = 0.5 + 0.5 * Math.sqrt(2 - 2.41 ** 2 / 4);
-    check(Math.abs(-Math.log2(from241) - bits) <= 2e-2 * bits, 'p4：由 2.41 往下算也判对');
+    check(Math.abs(-Math.log2(from241) - bits) <= 6e-3, 'p4：由 2.41 往下算也判对');
     const w = 0.5 + S / 8;
-    check(![[E[0]! + E[1]! + E[2]! + E[3]!, 0.2, 2.8], [2.41, -Math.log2(w), 2.8], [2.41, 0.2, 0.56]].some((x) => ok(1e-9, 2e-2, x, a4)), 'p4：常见的错答案判错');
+    check(![[E[0]! + E[1]! + E[2]! + E[3]!, 0.2, 2.04], [2.41, -Math.log2(w), 2.04], [2.41, 0.2, 2], [2.41, 0.2, 2.41], [2.41, 0.2, 2.83]].some((x) => ok(6e-3, 1e-3, x, a4)), 'p4：常见的错答案判错');
 
     return {
-      p1: { type: 'tuple', value: [hardFew, hardMany] },
+      p1: { type: 'tuple', value: [hardFew, hardMany, hardest[0]![3]! / 100] },
       p2: { type: 'choice', value: chosen(over) },
       p3: { type: 'tuple', value: [cheat, gaps[0]!, q5.value] },
-      p4: { type: 'tuple', value: [S, bits, shannon / bits] },
+      p4: { type: 'tuple', value: [S, bits, asIf] },
     };
   },
 };
