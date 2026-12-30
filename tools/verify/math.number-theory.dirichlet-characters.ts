@@ -90,29 +90,30 @@ function conductor(c: Character): number {
 }
 
 function p1(): Computed {
-  // 题面的级数：正负号两个两个地换，8 个数重复一次
-  const sign = [0, 1, 0, 1, 0, -1, 0, -1];
-  // 不靠定理：真的一个一个素数划。系数表里 1/n 的系数，乘上 1/p 再加或减，看 p 的倍数能不能消光
-  const N = 30000;
-  let row = Array.from({ length: N + 1 }, (_, n) => sign[n % 8]!);
-  const denominators: number[] = [];
-  for (let p = 3; p <= 23; p++) {
-    if (!isPrime(p)) continue;
-    const fits = [1, -1].filter((s) => {
-      for (let m = 1; p * m <= N; m++) if (row[p * m]! - s * row[m]! !== 0) return false;
-      return true;
-    });
-    check(fits.length === 1, `p1：划 ${p} 时不是恰有一种办法`);
-    const s = fits[0]!;
-    row = row.map((x, n) => (n % p === 0 && n > 0 ? 0 : x));
-    denominators.push(p - s);
+  // 题面印的乘积：奇素数和它的分母
+  const printed: [number, number][] = [[3, 2], [5, 6], [7, 8], [11, 10], [13, 14], [17, 16], [19, 18], [23, 24]];
+  const asked = [9, 15, 21, 25, 33, 35];
+  // 办法一：把每个因子 p/(p∓1) 摊成 1 ± 1/p + 1/p² ± …，真的一个一个乘开，读 1/n 的系数（n 不超过 28 只含这些素数）
+  const N = 35;
+  let row = Array.from({ length: N + 1 }, (_, n) => (n === 1 ? 1 : 0));
+  for (const [p, below] of printed) {
+    const next = [...row];
+    for (let e = p, c = p - below; e <= N; e *= p, c *= p - below)
+      for (let m = 1; m * e <= N; m++) next[m * e]! += c * row[m]!;
+    row = next;
   }
-  check(denominators.slice(0, 3).join() === '2,6,8', 'p1：题面露出的三个分母对不上');
-  // 乘积真的靠近 π/(2√2)
+  // 办法二：牛顿信里的正负号，两个两个地换，8 个数重复一次
+  const newton = [0, 1, 0, 1, 0, -1, 0, -1];
+  for (let n = 1; n <= 28; n++) check(row[n] === newton[n % 8], `p1：1/${n} 的系数对不上`);
+  check(asked.every((n) => row[n] === newton[n % 8]), 'p1：问的六项两种办法对不上');
+  // 乘积、级数都真的靠近 π/(2√2)
   let product = 1;
-  for (let p = 3; p < 2_000_000; p += 2) if (isPrime(p)) product *= p / (p - sign[p % 8]!);
-  check(Math.abs(product - Math.PI / (2 * Math.SQRT2)) < 5e-4, `p1：乘积是 ${product}`);
-  return { type: 'tuple', value: denominators.slice(3) };
+  for (let p = 3; p < 2_000_000; p += 2) if (isPrime(p)) product *= p / (p - newton[p % 8]!);
+  let sum = 0;
+  for (let n = 1; n <= 8_000_000; n++) sum += newton[n % 8]! / n;
+  const target = Math.PI / (2 * Math.SQRT2);
+  check(Math.abs(product - target) < 5e-4 && Math.abs(sum - target) < 1e-6, `p1：乘积 ${product}、级数 ${sum}`);
+  return { type: 'tuple', value: asked.map((n) => row[n]!) };
 }
 
 function p2(): Computed {
@@ -138,36 +139,70 @@ function p2(): Computed {
     ),
   );
   check(byDefinition.join() === bySearch.join(), 'p2：两种办法对不上');
+  // 办法三：照题面真的划。素数从小到大，第二行乘 1/p 以后加、减或者不用动，看 p 的倍数能不能消光
+  const byStriking = rows.map(({ every, signs }) => {
+    let row = Array.from({ length: 2001 }, (_, n) => signs[n % every]!);
+    for (let p = 2; p < 50; p++) {
+      if (!isPrime(p)) continue;
+      const fits = [1, -1, 0].some((s) => row.every((_, m) => m === 0 || p * m > 2000 || row[p * m] === s * row[m]!));
+      if (!fits) return false;
+      row = row.map((x, n) => (n % p === 0 ? 0 : x));
+    }
+    return true;
+  });
+  check(byDefinition.join() === byStriking.join(), 'p2：真的划一遍，对不上');
   return { type: 'choice', value: byDefinition.flatMap((ok, i) => (ok ? [i + 1] : [])) };
 }
 
 function p3(): Computed {
-  const all = allCharacters(13);
-  check(all.length === 12, 'p3：模 13 不是 12 个');
-  const quarter = (t: number, full: number): number => {
-    check((4 * t) % full === 0, 'p3：χ(7) 不在四个方向上');
-    return (4 * t) / full;
+  /** 每一堆看清的格子：办法一直接比特征标，办法二看乘来乘去走不走得遍。 */
+  const seen = (q: number): { cells: number[]; enough: boolean }[] => {
+    const units = unitsOf(q);
+    const all = allCharacters(q);
+    check(all.length === units.length, `p3：模 ${q} 的个数不对`);
+    return Array.from({ length: 1 << units.length }, (_, mask) => {
+      const cells = units.filter((_u, i) => (mask >> i) & 1);
+      // 不管写的是什么都补得全：没有两张不同的表在这几格上一样
+      const enough = new Set(all.map((c) => cells.map((a) => at(c, a)).join())).size === all.length;
+      const reach = new Set([1]);
+      for (const h of reach) for (const a of cells) reach.add((h * a) % q);
+      check(enough === (reach.size === units.length), `p3：模 ${q}，${cells.join()} 两种办法对不上`);
+      return { cells, enough };
+    });
   };
-  const fit = all.filter((c) => 4 * at(c, 2)! === c.full);
-  check(fit.length === 1, 'p3：χ(2)=i 的不是恰有一个');
-  const turn = quarter(at(fit[0]!, 7)!, fit[0]!.full);
-  const [x, y] = [[1, 0], [0, 1], [-1, 0], [0, -1]][turn]!;
-  // 哪一格能定下整张表：12 个特征标在那一格两两不同
-  const cells = unitsOf(13).filter((a) => new Set(all.map((c) => at(c, a))).size === all.length);
-  // 不管写的是什么都定得下，和「有一种写法定得下」在这里是同一批格子
-  const lucky = unitsOf(13).filter((a) =>
-    all.some((c) => all.filter((d) => at(d, a) === at(c, a)).length === 1),
-  );
-  check(cells.join() === lucky.join() && cells.join() === '2,6,7,11', `p3：格子是 ${cells.join()}`);
-  return { type: 'tuple', value: [x!, y!, cells.length] };
+  const thirteen = seen(13);
+  const single = thirteen.filter((x) => x.cells.length === 1 && x.enough).map((x) => x.cells[0]!);
+  check(single.join() === '2,6,7,11', `p3：格子是 ${single.join()}`);
+  const stuck = Math.max(...thirteen.filter((x) => !x.enough).map((x) => x.cells.length));
+  const worst = thirteen.filter((x) => !x.enough && x.cells.length === stuck).map((x) => x.cells.join());
+  check(worst.join(';') === '1,3,4,9,10,12', `p3：补不全的 6 格是 ${worst.join(';')}`);
+  const least = Math.min(...seen(24).filter((x) => x.enough).map((x) => x.cells.length));
+  return { type: 'tuple', value: [single.length, stuck, least] };
 }
 
 function p4(): Computed {
+  // 2521：真的找一个走得遍的数，给它标 1 或 -1，得到全部实特征标
+  const p = 2521;
+  check(isPrime(p) && !isPrime(2520), 'p4：2521、2520 的素合不对');
+  let g = 1;
+  let powers: number[] = [];
+  while (powers.length !== p - 1) {
+    g++;
+    powers = [1];
+    for (let x = g; x !== 1; x = (x * g) % p) powers.push(x);
+  }
+  const tables = new Set([1, -1].map((v) => powers.map((_, i) => v ** (i % 2)).join()));
   const all = allCharacters(2520);
   check(all.length === 576, 'p4：不是 576 个');
   const second = all.filter((c) => isReal(c) && !isPrincipal(c));
   const conductors = second.map(conductor);
-  return { type: 'tuple', value: [second.length, Math.max(...conductors)] };
+  // 另一种数法：实特征标的个数，等于互素的类数除以平方的类数
+  const realCount = (q: number): number => {
+    const units = unitsOf(q);
+    return units.length / new Set(units.map((a) => (a * a) % q)).size;
+  };
+  check(realCount(p) === tables.size && realCount(2520) === second.length + 1, 'p4：两种数法对不上');
+  return { type: 'tuple', value: [tables.size - 1, second.length, Math.max(...conductors)] };
 }
 
 // ---------------------------------------------------------------------------
@@ -288,6 +323,8 @@ function checkLesson(): void {
   const sums = [-4, 8, -8].map((D) => primes.reduce((s, p) => s + kronecker(D, p), 0));
   check(primes.length === 24 && sums.join() === '-2,-2,0', `例 1：${sums.join()}`);
   check(primes.filter((p) => p % 8 === 3).join() === '3,11,19,43,59,67,83', '例 1：名单不对');
+  // 实的本原那条证明里的 D=12：65 和 7
+  check(kronecker(12, 65) === -1 && kronecker(12, 7) === -1, 'D=12 走一遍：65、7 不对');
   // 模 12 改过的、模 9 的例子
   check([1, 5, 7, 11].map((n) => kronecker(12, n)).join() === '1,-1,-1,1', 'χ_12 不对');
   check(!isFundamental(-12) && !isFundamental(20) && isFundamental(12), '基本判别式的例子不对');
@@ -306,8 +343,9 @@ function checkProblems(): void {
   const signs = [0, 1, 1, -1, 1, -1, -1];
   for (let n = 1; n <= 7_000_000; n++) sum += signs[n % 7]! / n;
   check(near(sum, Math.PI / Math.sqrt(7), 1e-6) && sum.toFixed(4) === '1.1874', 'p2：和不对');
-  // 第 3 题解答：3 那一格写着 1 时有 4 个
-  check(allCharacters(13).filter((c) => at(c, 3) === 0).length === 4, 'p3：不是 4 个');
+  // 第 3 题解答：2 处转四分之一圈的，7 处转四分之三圈
+  const quarter = allCharacters(13).filter((c) => 4 * at(c, 2)! === c.full);
+  check(quarter.length === 1 && 4 * at(quarter[0]!, 7)! === 3 * quarter[0]!.full, 'p3：χ(7) 不是 -i');
   // 第 5 题：高斯和，含换成 k 次方
   for (let p = 3; p < 60; p += 2) {
     if (!isPrime(p)) continue;
@@ -333,6 +371,12 @@ function checkProblems(): void {
   let half = 0;
   for (let n = 1; n <= LIMIT; n += 2) half += f[n]! / n;
   check(near(half, Math.PI / 2, 5e-3), `p6：和是 ${half}`);
+  // 第 6 题（3）：模 2520、导子是 4 的特征标只有一个，最小周期是 420
+  const four = allCharacters(2520).filter((c) => conductor(c) === 4);
+  check(four.length === 1, 'p6：导子是 4 的不是恰有一个');
+  let period = 1;
+  while (four[0]!.turns.some((t, n) => t !== at(four[0]!, n + period))) period++;
+  check(period === 420, `p6：最小周期是 ${period}`);
   // 第 7 题（1）：去掉 3 的倍数以后按原次序加；（3）去掉几串以后按原次序加，仍是 ln2
   let kept = 0;
   let logSum = 0;
@@ -362,10 +406,10 @@ function checkProblems(): void {
 export const verification: Verification = {
   lesson: 'math.number-theory.dirichlet-characters',
   notes: {
-    p1: '系数表上真的一个一个素数划，看加还是减才消得光；乘积另外乘到两百万以内，和 π/(2√2) 对。',
-    p2: '先逐对查能不能乘，再把题面间隔的 1 到 6 倍当模，造出全部特征标，看有没有一张和它处处相同。',
-    p3: '造出模 13 的全部 12 个，挑出在 2 处转四分之一圈的那个；再逐格看 12 个标的数是不是两两不同。',
-    p4: '造出模 2520 的全部 576 个，数实的、不是主的；导子逐个因数照「除以 d 同余就标得一样」试出来。',
+    p1: '把题面八个因子摊成几何级数真的乘开，读 1/n 的系数；和牛顿信里的正负号逐项比，乘积、级数都和 π/(2√2) 对。',
+    p2: '逐对查能不能乘；再把间隔的 1 到 6 倍当模，在全部特征标里找；再照题面一个一个素数真的划，看消不消得光。',
+    p3: '模 13、模 24 的每一堆格子都试：直接看有没有两张表在这几格上一样，再看这几格乘来乘去走不走得遍，两种办法逐堆相同。',
+    p4: '2520 造出全部 576 个来数，导子逐个因数试；2521 找一个走得遍的数标 1 或 -1；个数另用互素的类数除以平方的类数核。',
   },
   compute() {
     checkTheorems();

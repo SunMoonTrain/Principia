@@ -397,7 +397,7 @@ glossary:
     en: |
       conductor
     brief: |
-      模$q$的特征标$\chi$的导子，是$q$的因数$d$里最小的一个，使和$q$互素、除以$d$余 1 的数都标 1。
+      模$q$的特征标$\chi$的导子，是$q$的因数$d$里最小的一个，使和$q$互素、又满足$n\equiv1\pmod d$的$n$都标 1。
     definedIn: math.number-theory.dirichlet-characters
     anchor: def-conductor
   - id: math.number-theory.primitive-character
