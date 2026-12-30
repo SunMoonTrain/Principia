@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" font-size="14" fill="currentColor">
+  <!-- 横轴是位置，竖轴是 ct，两轴同一个比例。源以 0.8c 往右走：横走 120，竖升 150。光线是 45 度。第一下在 (180,330) 发出，第二下在 (300,180) 发出，我们在 x = 430，先后在 y = 80、50 收到。 -->
+  <line x1="60" y1="350" x2="554" y2="350" stroke="currentColor" stroke-width="1.4"/>
+  <path d="M 562 350 L 551 345.5 L 551 354.5 Z"/>
+  <text x="556" y="371" text-anchor="middle">位置</text>
+  <line x1="60" y1="350" x2="60" y2="28" stroke="currentColor" stroke-width="1.4"/>
+  <path d="M 60 20 L 55.5 31 L 64.5 31 Z"/>
+  <text x="50" y="30" text-anchor="end" font-style="italic">ct</text>
+
+  <!-- 我们 -->
+  <line x1="430" y1="350" x2="430" y2="24" stroke="currentColor" stroke-width="2"/>
+  <text x="430" y="371" text-anchor="middle">我们</text>
+
+  <!-- 源 -->
+  <line x1="180" y1="330" x2="324" y2="150" stroke="var(--good, #15803d)" stroke-width="2.4"/>
+  <text x="196" y="350" dy="-6" fill="var(--good, #15803d)">源，速率是光速的 0.8 倍</text>
+
+  <!-- 光 -->
+  <line x1="180" y1="330" x2="430" y2="80" stroke="var(--accent, #2563eb)" stroke-width="2"/>
+  <line x1="300" y1="180" x2="430" y2="50" stroke="var(--accent, #2563eb)" stroke-width="2"/>
+  <circle cx="180" cy="330" r="4"/>
+  <circle cx="300" cy="180" r="4"/>
+  <circle cx="430" cy="80" r="4"/>
+  <circle cx="430" cy="50" r="4"/>
+  <text x="352" y="180" fill="var(--accent, #2563eb)">第一下</text>
+  <text x="318" y="104" fill="var(--accent, #2563eb)" text-anchor="end">第二下</text>
+
+  <!-- 间隔 -->
+  <line x1="150" y1="330" x2="150" y2="180" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="144" y1="330" x2="156" y2="330" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="144" y1="180" x2="156" y2="180" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="160" y1="180" x2="292" y2="180" stroke="var(--muted, #6b7280)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="140" y="252" text-anchor="end">发出</text>
+  <text x="140" y="272" text-anchor="end">隔 5 份</text>
+  <line x1="452" y1="80" x2="452" y2="50" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="446" y1="80" x2="458" y2="80" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="446" y1="50" x2="458" y2="50" stroke="currentColor" stroke-width="1.4"/>
+  <text x="466" y="70">收到隔 1 份</text>
+</svg>

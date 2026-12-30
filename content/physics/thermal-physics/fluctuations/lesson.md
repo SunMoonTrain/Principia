@@ -5,7 +5,7 @@ title: |
 goal: |
   会由配分函数求能量的涨落，并说明为什么大系统的相对涨落很小。
 prerequisites: [physics.thermal-physics.partition-function, physics.thermal-physics.phase-transitions]
-minutes: 80
+minutes: 81
 summary: |
   和热库接触的系统${\sigma_E^2=\kB T^2C_V}$，大系统的相对涨落通常和$\frac1{\sqrt N}$成正比。
 status: reviewed
@@ -105,6 +105,8 @@ $$
 有的东西却是:term[负热容]{id="physics.astrophysics.negative-heat-capacity"}（negative heat capacity）。像太阳这样靠炽热的气体撑住自己的恒星，总能量少了就收缩，[里面反而更热](lesson:physics.astrophysics.virial-theorem#thm-negative-heat-capacity)。[玻尔兹曼熵与统计温度](lesson:physics.thermal-physics.statistical-entropy)第 4 题的:term[黑洞]{id="physics.general-relativity.black-hole"}（black hole）也这样，越吸收能量越冷。这和${C_V\ge0}$矛盾吗？
 
 不矛盾，它们不能和大热库稳定地接触。设想一颗这样的恒星和热库温度一样。它碰巧多得一点能量，就变冷一点，热库便接着给它能量，它更冷。碰巧少一点，就一路丢下去。
+
+几十万颗星挤成的星团真的会这样，越丢越热，见[星团怎样老去](lesson:physics.astrophysics.cluster-relaxation#def-gravothermal-catastrophe)。
 
 它停不在平衡态，也就不合玻尔兹曼分布，能量涨落那条定理的条件不满足。
 

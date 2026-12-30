@@ -170,7 +170,7 @@ sliders:
 
 横轴是核子数$A$（对数刻度），纵轴是平均每个核子的:term[结合能]{id="physics.special-relativity.binding-energy"}。放出能量的反应，是朝曲线的高处走：
 
-- 很轻的核聚成较重的核，叫聚变（fusion）。
+- 很轻的核聚成较重的核，叫聚变（fusion）。太阳就靠它发光，见[恒星里的核反应](lesson:physics.astrophysics.stellar-fusion)。
 - 很重的核分成两个中等的核，叫裂变（fission）。
 
 产物结合得更紧，质量之和更小，多出的能量就放出来了。为什么可以这样算，见第 6 题。
