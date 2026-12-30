@@ -34,7 +34,7 @@ glossary:
     en: |
       continuum
     brief: |
-      取得出一种小格，装着极多分子，又比各处情况明显变化的距离小得多，于是每个位置都能配上一个密度、一个流速的物质。
+      取得出一种小格，装着极多分子，在气体里还比平均自由程大得多，又比情况明显变化的距离小得多，各处就能配上密度、流速的物质。
     definedIn: physics.continuum-mechanics.material-derivative
     anchor: def-continuum
   - id: physics.continuum-mechanics.material-derivative
