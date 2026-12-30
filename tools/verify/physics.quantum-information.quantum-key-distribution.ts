@@ -66,12 +66,12 @@ function kept(lambda: number[]): { rate: number; qz: number; qx: number } {
   return { rate: hidden - (entropy(joint) - entropy(bob)), qz: p(0, 1) + p(1, 0), qx: cross(1, -1) + cross(-1, 1) };
 }
 /** 两组错误率取定，扫两组都错的那一种占几成，取留下最少的。 */
-function worst(qz: number, qx: number): number {
+function worst(qz: number, qx: number, steps = 4000): number {
   const lo = Math.max(0, qz + qx - 1);
   const hi = Math.min(qz, qx);
   let least = Infinity;
-  for (let k = 0; k <= 4000; k++) {
-    const both = lo + ((hi - lo) * k) / 4000;
+  for (let k = 0; k <= steps; k++) {
+    const both = lo + ((hi - lo) * k) / steps;
     const r = kept([1 - qz - qx + both, qx - both, qz - both, both].map((v) => Math.max(0, v)));
     check(Math.abs(r.qz - qz) < 1e-9 && Math.abs(r.qx - qx) < 1e-9, 'p2：两组错误率和题面一致');
     least = Math.min(least, r.rate);
@@ -95,9 +95,9 @@ export const verification: Verification = {
   lesson: 'physics.quantum-information.quantum-key-distribution',
   notes: {
     p1: '（1）十段一百公里逐段乘百分之一，每个到得了的机会 1e-20，平均要放 1e20 个，除以每秒 1e10 个、再除以一年的秒数，得 316.9 年。（2）每个只走 500 公里，机会 1e-10，每秒 1e10 个，平均等 1 秒。照题面三位有效数字填进去判对。',
-    p2: '不套讲解的式子：对四种贝尔态的混合写出她手里的密度算符，雅可比法求本征值，算甲的位对她还剩的不确定减去改错的花费；两组错误率取定后，扫「两组都错」占的份额 4001 个值，取最小。五天依次 0.515、0、0.205、−0.021、−0.098，留得下的是 A、C。',
+    p2: '不套讲解的式子：对四种贝尔态的混合写出她手里的密度算符，雅可比法求本征值，算甲的位对她还剩的不确定减去改错的花费；两组错误率取定后，扫「两组都错」占的份额 4001 个值，取最小。四天依次 0.515、0、0.205、−0.021，平均都过 11%、都作废，丢错的是第一、第三天。E：平均不过 11% 的成绩单，用同一个办法粗扫一遍，再直接用两项熵细扫一遍，最少的在两组都是 11% 处，还剩 0.00017，没有一张是一位也不剩的。选 A、C。',
     p3: '两封密文相减，密钥消掉，剩下两个首都名字逐个字母的差。把欧洲各国首都六个字母的英文名两两相减全试，只有 MOSCOW、LONDON 对得上，次序也定下。反推密钥 QXJZLB，第三封是 REPEAT。',
-    p4: '（1）75×60 把，每把 16 字节，72.0 kB。（2）1.6e10 位除以 576000 位，27778 位，即 2.78 万位。（3）1.6e10 位除以每夜 2.7e6 位，5926 夜，除以 365 得 16.2 年。',
+    p4: '（1）一夜 2.7e6 位，占整场 1.6e10 位的几分之几，乘 4500 秒，0.759 秒。（2）42720 位，一秒一秒攒，4.75 秒。（3）每秒的视频位数除以 128，27778 位，即 2.78 万位。',
   },
   compute() {
     // ---------- p1 ----------
@@ -109,11 +109,26 @@ export const verification: Verification = {
     const seconds = 1 / half / 1e10;
 
     // ---------- p2 ----------
-    const days: [number, number][] = [[0.96, 0.96], [0, 0.5], [0, 0.24], [0.09, 0.14], [0.05, 0.25]];
+    const days: [number, number][] = [[0.96, 0.96], [0, 0.5], [0, 0.24], [0.09, 0.14]];
     const left = days.map(([qz, qx]) => worst(qz, qx));
     check(Math.abs(left[1] as number) < 1e-9, 'p2：第二天恰好一点不剩');
     // 两组对调，结论不变
     days.forEach(([qz, qx], i) => agree(worst(qx, qz), left[i] as number, 'p2：两组对调'));
+    // 乙的规矩：平均过 11% 就作废
+    const dropped = days.map(([qz, qx]) => (qz + qx) / 2 > 0.11);
+    const wronglyDropped = left.map((r, i) => dropped[i] === true && r > 1e-9);
+    // E：规矩留下来的成绩单里，有没有一位也不剩的。先用密度算符粗扫，再用两项熵细扫
+    let leastKept = Infinity;
+    for (let a = 0; a <= 22; a++) for (let b = 0; a + b <= 22; b++) leastKept = Math.min(leastKept, worst(a / 100, b / 100, 100));
+    let leastFine = Infinity;
+    for (let a = 0; a <= 2200; a++) {
+      for (let b = 0; a + b <= 2200; b++) {
+        const [x, y] = [a / 10000, b / 10000];
+        leastFine = Math.min(leastFine, 1 - entropy([x, 1 - x]) - entropy([y, 1 - y]));
+      }
+    }
+    agree(leastKept, leastFine, 'p2：两种扫法最少的一样');
+    const keepsEmpty = leastKept <= 0;
 
     // ---------- p3 ----------
     const [first, second, third] = ['CLBBZX', 'BLWCZO', 'HBYDLU'] as [string, string, string];
@@ -125,14 +140,21 @@ export const verification: Verification = {
     check(key === minus(second, b), 'p3：两封反推出同一页密钥');
 
     // ---------- p4 ----------
-    const keyBits = 75 * 60 * 128;
     const videoBits = 2e9 * 8;
+    const night = 300 * 9000;
+    let gathered = 0;
+    let wait = 0;
+    while (gathered + 9000 <= 5340 * 8) {
+      gathered += 9000;
+      wait += 1;
+    }
+    wait += (5340 * 8 - gathered) / 9000;
 
     return {
       p1: { type: 'tuple', value: [years, seconds] },
-      p2: { type: 'choice', value: chosen(left.map((r) => r > 1e-9)) },
+      p2: { type: 'choice', value: chosen([...wronglyDropped, keepsEmpty]) },
       p3: { type: 'sequence', value: [...minus(third, key)] },
-      p4: { type: 'tuple', value: [keyBits / 8 / 1000, videoBits / keyBits / 1e4, videoBits / (300 * 9000) / 365] },
+      p4: { type: 'tuple', value: [(night / videoBits) * 75 * 60, wait, videoBits / (75 * 60) / 128 / 1e4] },
     };
   },
 };
