@@ -81,7 +81,7 @@ glossary:
     en: |
       secular equilibrium
     brief: |
-      衰变链头一环比后面每一环都长寿得多，链又没有断过，等得够久以后，各个不稳的环的活度差不多都相等。
+      衰变链头一环比后面每一环都长寿得多，链又没有断过，等得够久以后，除了岔路上的，各个不稳的环活度差不多都相等。
     definedIn: physics.nuclear-particle-physics.decay-chains
     anchor: def-secular-equilibrium
   - id: physics.nuclear-particle-physics.isochron
