@@ -11,6 +11,11 @@
 - 数和史实的来源：〔算〕用 node 算过；〔原〕起草、核稿或定稿时打开原文、原始网页读到，写「摘要」的只读了摘要页；〔搜〕只看到搜索给的摘要；〔记〕自己记得，没有核到，不当定论。写稿时〔搜〕〔记〕都要再核。
 - 层级是页面上的「第 N 层」，用只读脚本照全站现在的文件头试算，落盘时以构建为准。
 
+写到后面几节时已经变了的（压过后面的正文）：
+
+- `chsh-game` 已写完（6096 字、118 分钟）：锚点 `def-bell-game`、`thm-classical-three-quarters`、`thm-tsirelson-bound`、`thm-angle-bound`、`def-nonlocal-box`、`def-guessing-probability`、`thm-guess-bound`、`def-device-independence`、`def-min-entropy`。先约定乙把自己的读数反过来报，关联是 $+\cos\theta$，和 `qm.entanglement` 差一个负号。最小熵只加了锚点，`quantum-key-distribution` 要是当名词用再进表。用掉了 Debian 的 32767 把钥匙、录好的带子、「打一个字的电话」、日程的单双，`magic-square-game` 避开。3.3 要改：日程那题「要一天一天对」少了「只许甲往乙说」；2010 年那次每局约 0.204 位、共约 615 位；「量子力学为什么不更厉害」是 1995 年问的。
+- `state-discrimination` 已写完（6760 字、130 分钟，在上限，再加字要先减字）：锚点 `def-qubit`、`def-plus-minus`、`thm-helstrom`、`def-ancilla`、`thm-ancilla`、`def-generalized-measurement`、`thm-naimark`、`thm-dimension-bound`、`def-information-gained`、`thm-holevo-bound`、`thm-classical-random-access`、`def-random-access-code`、`thm-quantum-random-access`。约定：先写系统，后写帮手。引 `#thm-dimension-bound`、`#thm-holevo-bound` 要带条件「收的人手里没有和它纠缠着的东西」，`quantum-circuits` 的超密编码从这里接；X、Y、Z 没有起名，那一节第一次用时说明就是泡利矩阵。3.1 要改：霍列沃的界和「猜中的机会」那条互相推不出，不是「更强」；两条选一条的上限漏了「事先没有分过纠缠的粒子」；93.3% 只是商量一次的最好结果；一个角约存九位，两个角合起来十七八位。
+
 ## 0. 一页摘要
 
 - **14 节，约 1695 分钟，28 小时。** 每节 115 到 128 分钟，分 6 波写。第 39 到 44 层，全站最深（第 47 层）不变。前置全是已经写成的小节，不用等别的清单。

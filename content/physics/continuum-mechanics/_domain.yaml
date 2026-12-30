@@ -262,6 +262,105 @@ glossary:
       ${\mathrm{Fr}=\frac v{\sqrt{gh}}}$，$v$是流速，$h$是水深。讲船时把水深换成船长。没有单位，比较惯性和重力。
     definedIn: physics.continuum-mechanics.momentum-flux
     anchor: def-froude-number
+  - id: physics.continuum-mechanics.p-wave
+    zh: |
+      P 波
+    en: |
+      P wave
+    brief: |
+      没有方向的固体里，每一点顺着传播方向振动的弹性波，波速$\sqrt{\frac{\lambda+2\mu}\rho}$。同一种固体里比 S 波快。流体里就是声波。
+    definedIn: physics.continuum-mechanics.elastic-waves
+    anchor: def-p-s-waves
+  - id: physics.continuum-mechanics.s-wave
+    zh: |
+      S 波
+    en: |
+      S wave
+    brief: |
+      没有方向的固体里，每一点垂直于传播方向振动的弹性波，波速$\sqrt{\frac\mu\rho}$，$\mu$是剪切模量。流体里传不了。
+    definedIn: physics.continuum-mechanics.elastic-waves
+    anchor: def-p-s-waves
+  - id: physics.continuum-mechanics.shadow-zone
+    zh: |
+      影区
+    en: |
+      shadow zone
+    brief: |
+      地核使直接来的 P 波（或 S 波）几乎收不到的那一段震中距。震中距是从地心看，震中和台站之间张开的角。
+    definedIn: physics.continuum-mechanics.elastic-waves
+    anchor: def-shadow-zone
+  - id: physics.continuum-mechanics.stagnation-temperature
+    zh: |
+      滞止温度
+    en: |
+      stagnation temperature
+    brief: |
+      设想把流着的理想气体准静态、绝热地停下来，停住时的温度$T_0$。比热容不变时，${T_0=T+\frac{v^2}{2c_p}}$。
+    definedIn: physics.continuum-mechanics.laval-nozzle
+    anchor: def-stagnation-temperature
+  - id: physics.continuum-mechanics.mach-number
+    zh: |
+      马赫数
+    en: |
+      Mach number
+    brief: |
+      流体在一点的流速，和同一点的声速之比${M=\frac vc}$。比 1 大，就是比当地的声音快。
+    definedIn: physics.continuum-mechanics.laval-nozzle
+    anchor: def-mach-number
+  - id: physics.continuum-mechanics.laval-nozzle
+    zh: |
+      拉瓦尔喷管
+    en: |
+      de Laval nozzle
+    brief: |
+      先收细、再放粗的管子。两头的压强差够大时，气体在最细处达到声速，在放粗的一段超过声速。
+    definedIn: physics.continuum-mechanics.laval-nozzle
+    anchor: def-laval-nozzle
+  - id: physics.continuum-mechanics.choked-flow
+    zh: |
+      壅塞
+    en: |
+      choked flow
+    brief: |
+      管子最细处已到当地的声速，上游不变时，再降低下游的压强，每秒流过的质量也不增加。
+    definedIn: physics.continuum-mechanics.laval-nozzle
+    anchor: def-choked-flow
+  - id: physics.continuum-mechanics.neutral-surface
+    zh: |
+      中性层
+    en: |
+      neutral surface
+    brief: |
+      梁弯了以后，长短不变的那一层。它外侧的各层伸长，里侧的缩短，伸缩的比例和离它的距离成正比。
+    definedIn: physics.continuum-mechanics.beam-bending
+    anchor: def-neutral-surface
+  - id: physics.continuum-mechanics.bending-moment
+    zh: |
+      弯矩
+    en: |
+      bending moment
+    brief: |
+      把梁横着切开，切口两边互相作用的力，对切口里垂直于弯曲平面的轴的力矩。它说在这里掰梁的劲有多大。
+    definedIn: physics.continuum-mechanics.beam-bending
+    anchor: def-bending-moment
+  - id: physics.continuum-mechanics.second-moment-of-area
+    zh: |
+      截面二次矩
+    en: |
+      second moment of area
+    brief: |
+      ${I=\iint z^2\,\dd A}$，$z$是截面上各小块面积离过形心的一根轴的距离。料离轴越远，它越大。
+    definedIn: physics.continuum-mechanics.beam-bending
+    anchor: def-second-moment
+  - id: physics.continuum-mechanics.flexural-rigidity
+    zh: |
+      抗弯刚度
+    en: |
+      flexural rigidity
+    brief: |
+      杨氏模量乘截面二次矩，$EI$。细长的梁弯成半径$R$，要的弯矩是$\frac{EI}R$。
+    definedIn: physics.continuum-mechanics.beam-bending
+    anchor: thm-moment-curvature
   - id: physics.continuum-mechanics.vorticity
     zh: |
       涡量

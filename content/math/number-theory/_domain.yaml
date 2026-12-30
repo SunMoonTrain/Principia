@@ -21,4 +21,139 @@ macros:
     \operatorname{Re}
   \Im: |
     \operatorname{Im}
-glossary: []
+glossary:
+  - id: math.number-theory.continued-fraction
+    zh: |
+      连分数
+    en: |
+      continued fraction
+    brief: |
+      把一个数写成整数加倒数，倒数的分母又是整数加倒数，一层层写下去，记作$[a_0;a_1,a_2,\dots]$。$a_0$是整数，从$a_1$起是正整数。
+    definedIn: math.number-theory.continued-fractions
+    anchor: def-continued-fraction
+  - id: math.number-theory.partial-quotient
+    zh: |
+      部分商
+    en: |
+      partial quotient
+    brief: |
+      连分数$[a_0;a_1,a_2,\dots]$里的各个整数$a_k$。从$a_1$起都是正整数。
+    definedIn: math.number-theory.continued-fractions
+    anchor: def-continued-fraction
+  - id: math.number-theory.convergent
+    zh: |
+      渐近分数
+    en: |
+      convergent
+    brief: |
+      连分数截到第$k$个部分商为止得到的分数$\frac{p_k}{q_k}=[a_0;a_1,\dots,a_k]$，$k=0,1,2,\dots$。
+    definedIn: math.number-theory.continued-fractions
+    anchor: def-convergent
+  - id: math.number-theory.legendre-formula
+    zh: |
+      勒让德公式
+    en: |
+      Legendre's formula
+    brief: |
+      $p$是素数、$n$是正整数时，$n!$含$p$的次数等于$\left\lfloor\frac n{p^i}\right\rfloor$之和，$i$取遍$1,2,3,\dots$。
+    definedIn: math.number-theory.arithmetic-functions
+    anchor: thm-legendre-formula
+  - id: math.number-theory.arithmetic-function
+    zh: |
+      算术函数
+    en: |
+      arithmetic function
+    brief: |
+      定义在正整数上、取值是复数的函数，也叫数论函数。例如因数的个数$\tau(n)$、因数之和$\sigma(n)$。
+    definedIn: math.number-theory.arithmetic-functions
+    anchor: def-arithmetic-function
+  - id: math.number-theory.multiplicative-function
+    zh: |
+      积性函数
+    en: |
+      multiplicative function
+    brief: |
+      满足$f(1)=1$，并且$m$、$n$互素时$f(mn)=f(m)f(n)$的算术函数。它由在素数的幂处的值定下来。
+    definedIn: math.number-theory.arithmetic-functions
+    anchor: def-multiplicative-function
+  - id: math.number-theory.perfect-number
+    zh: |
+      完全数
+    en: |
+      perfect number
+    brief: |
+      除自己以外的正因数加起来恰好等于自己的正整数，也就是$\sigma(n)=2n$，$\sigma(n)$是全部正因数之和。例如 6 和 28。
+    definedIn: math.number-theory.arithmetic-functions
+    anchor: def-perfect-number
+  - id: math.number-theory.dirichlet-convolution
+    zh: |
+      狄利克雷卷积
+    en: |
+      Dirichlet convolution
+    brief: |
+      两个算术函数$f$、$g$的卷积$f*g$，在$n$处的值是$\sum_{d\mid n}f(d)g\left(\frac nd\right)$，$d$取遍$n$的正因数。
+    definedIn: math.number-theory.arithmetic-functions
+    anchor: def-dirichlet-convolution
+  - id: math.number-theory.mobius-function
+    zh: |
+      莫比乌斯函数
+    en: |
+      Möbius function
+    brief: |
+      $\mu(1)=1$；$n$是$k$个不同素数之积时，$\mu(n)=(-1)^k$；$n$能被某个素数的平方整除时，$\mu(n)=0$。
+    definedIn: math.number-theory.arithmetic-functions
+    anchor: def-mobius
+  - id: math.number-theory.mobius-inversion
+    zh: |
+      莫比乌斯反演
+    en: |
+      Möbius inversion
+    brief: |
+      对每个正整数$n$有$g(n)=\sum_{d\mid n}f(d)$，当且仅当对每个$n$有$f(n)=\sum_{d\mid n}\mu(d)g\left(\frac nd\right)$。
+    definedIn: math.number-theory.arithmetic-functions
+    anchor: thm-mobius-inversion
+  - id: math.number-theory.von-mangoldt-function
+    zh: |
+      冯·曼戈尔特函数
+    en: |
+      von Mangoldt function
+    brief: |
+      $\Lambda(n)$：$n=p^k$（$p$是素数，$k$是正整数）时取$\ln p$，别的正整数处取 0。它对$n$的因数求和是$\ln n$。
+    definedIn: math.number-theory.arithmetic-functions
+    anchor: def-mangoldt
+  - id: math.number-theory.primitive-pythagorean-triple
+    zh: |
+      本原勾股数
+    en: |
+      primitive Pythagorean triple
+    brief: |
+      满足$a^2+b^2=c^2$、并且$a$与$b$互素的一组正整数$a,b,c$，例如 3、4、5。
+    definedIn: math.number-theory.rational-points
+    anchor: def-primitive-triple
+  - id: math.number-theory.rational-point
+    zh: |
+      有理点
+    en: |
+      rational point
+    brief: |
+      坐标都是有理数的点。曲线上的有理点，就是曲线的方程的一组有理数解。
+    definedIn: math.number-theory.rational-points
+    anchor: def-rational-point
+  - id: math.number-theory.infinite-descent
+    zh: |
+      无穷递降
+    en: |
+      infinite descent
+    brief: |
+      证明没有正整数解的办法：给每个解配一个正整数当大小，证明由每个解都造得出更小的解。
+    definedIn: math.number-theory.rational-points
+    anchor: thm-infinite-descent
+  - id: math.number-theory.fermats-last-theorem
+    zh: |
+      费马大定理
+    en: |
+      Fermat's Last Theorem
+    brief: |
+      整数$n\ge3$时，方程$x^n+y^n=z^n$没有正整数解。怀尔斯 1995 年发表证明。
+    definedIn: math.number-theory.rational-points
+    anchor: thm-fermat-last
