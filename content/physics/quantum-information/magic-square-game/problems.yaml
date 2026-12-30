@@ -32,7 +32,7 @@
 
       （3）${w^{59}=\frac12}$，${w=2^{-1/59}\approx0.988}$。
   solution: |
-    （1）${\bigl(\frac89\bigr)^n\le\frac1{1000}}$，${n\ge\frac{\ln1000}{\ln\frac98}\approx58.6}$，要 59 局。换成三个人的 GHZ 游戏，混的人每局最多过四分之三，25 局就够。
+    （1）${\bigl(\frac89\bigr)^n\le\frac1{1000}}$，${n\ge\frac{\ln1000}{\ln\frac98}\approx58.6}$，要 59 局。这和[置信区间到底保证什么](lesson:math.statistics.confidence-intervals#thm-rule-of-three)里「一次也没看到」是同一笔账。换成三个人的 GHZ 游戏，混的人每局最多过四分之三，25 局就够。
 
     （2）${\frac{1009610}{1075930}\approx0.93836}$，连乘 59 次约是 0.023。一百回里约有九十八回考不过。
 

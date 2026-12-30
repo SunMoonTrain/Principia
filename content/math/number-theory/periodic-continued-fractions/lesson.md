@@ -5,7 +5,7 @@ title: |
 goal: |
   会证明连分数循环当且仅当这个数是整系数二次方程的无理根，并用它求出佩尔方程的全部正整数解。
 prerequisites: [math.number-theory.continued-fractions]
-minutes: 90
+minutes: 91
 summary: |
   二次无理数的连分数必循环；正整数$d$非平方数时$x^2-dy^2=1$必有正整数解。
 status: reviewed
@@ -449,7 +449,7 @@ ${d=2}$时，[欧几里得整环](lesson:math.abstract-algebra.euclidean-domains
 仍像那里一样算，只是${A-B\sqrt d=-\frac1w}$。所以${2A=w-\frac1w}$，${2B\sqrt d=w+\frac1w}$，都是正数。这是$-1$的一组正整数解，比$(s,t)$还小，矛盾。所以${\varepsilon=\eta^2}$。
 :::
 
-例如${d=10}$，周期是$1$，${3^2-10\times1^2=-1}$。平方得${(3+\sqrt{10})^2=19+6\sqrt{10}}$，正好${19^2-10\times6^2=1}$。${d=7}$的周期是$4$，所以${x^2-7y^2=-1}$一组解也没有。
+例如${d=10}$，周期是$1$，${3^2-10\times1^2=-1}$。平方得${(3+\sqrt{10})^2=19+6\sqrt{10}}$，正好${19^2-10\times6^2=1}$。${d=7}$的周期是$4$，所以${x^2-7y^2=-1}$一组解也没有。看余数也行：$d$只要有一个除以 4 余 3 的素因数，$-1$就不是模它的平方，见[二次剩余](lesson:math.number-theory.quadratic-residues#thm-minus-one-residue)。
 
 ## 几何图像
 
