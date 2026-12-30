@@ -15,7 +15,7 @@
   <line x1="30" y1="60" x2="30" y2="150" stroke="currentColor" stroke-width="1.2"/>
   <line x1="25" y1="60" x2="35" y2="60" stroke="currentColor" stroke-width="1.2"/>
   <line x1="25" y1="150" x2="35" y2="150" stroke="currentColor" stroke-width="1.2"/>
-  <text x="56" y="112">2 千帕</text>
+  <text x="42" y="112">每秒 4.8 米</text>
 
   <line x1="50" y1="182" x2="110" y2="182" stroke="currentColor" stroke-width="1.6"/>
   <line x1="50" y1="177" x2="50" y2="187" stroke="currentColor" stroke-width="1.6"/>

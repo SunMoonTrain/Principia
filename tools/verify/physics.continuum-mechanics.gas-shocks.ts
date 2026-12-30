@@ -142,36 +142,46 @@ function piston(gamma: number, rho0: number, p0: number, push: number, n = 600):
   return { rho: rho / count, p: p / count, speed: (marks[1][1] - marks[0][1]) / (marks[1][0] - marks[0][0]) };
 }
 
-/** 子弹每秒 300 米，在五种气体里哪些快过声音。 */
+/** 每秒 240 米的子弹本来没有弧线；五种只改一样的办法，哪些让子弹快过声音。 */
 function bullet(): number[] {
-  const gases = [
-    { gamma: 1.3, molar: 0.044, t: 293.15, p: 101325 },
-    { gamma: 1.4, molar: 0.029, t: 293.15, p: 101325 },
-    { gamma: 1.4, molar: 0.029, t: 203.15, p: 101325 },
-    { gamma: 1.4, molar: 0.029, t: 293.15, p: 3 * 101325 },
-    { gamma: 1.67, molar: 0.004, t: 293.15, p: 101325 },
+  const air = { gamma: 1.4, molar: 0.029, t: 293.15, p: 101325, v: 240 };
+  const ways = [
+    { ...air, gamma: 1.67, molar: 0.131 },
+    { ...air, gamma: 1.3, molar: 0.044 },
+    { ...air, v: 440 },
+    { ...air, t: 203.15 },
+    { ...air, p: 10132.5 },
   ];
-  const mach = gases.map((g) => 300 / sound(g.gamma, g.p, (g.p * g.molar) / (R * g.t)));
-  // 离 1 倍至少差百分之四，题面的数取两位、三位都不改判断
-  check(mach.every((m) => Math.abs(m - 1) > 0.04), '子弹：五种气体离声速都不太近');
+  const machOf = (g: typeof air): number => g.v / sound(g.gamma, g.p, (g.p * g.molar) / (R * g.t));
+  check(machOf(air) < 1, '子弹：原来那样没有弧线');
+  const mach = ways.map(machOf);
+  // 离 1 倍至少差百分之十，题面的数取两位、三位都不改判断
+  check(mach.every((m) => Math.abs(m - 1) > 0.1), '子弹：五种办法离声速都不太近');
   return mach.flatMap((m, i) => (m > 1 ? [i + 1] : []));
 }
 
-/** 两道激波，每道把密度变成 3 倍。 */
-function twoPushes(): number {
+/** 压到 5 倍密：一道激波，和两道、每道 √5 倍。 */
+function twoPushes(): number[] {
   const gamma = 1.4;
-  const first = tune({ rho: 1, p: 1, u: 0 }, gamma, (s) => s.rho, 3);
-  const second = tune({ rho: 3, p: first.after.p, u: 0 }, gamma, (s) => s.rho, 9);
+  const s = Math.sqrt(5);
+  const whole = tune({ rho: 1, p: 1, u: 0 }, gamma, (a) => a.rho, 5);
+  const first = tune({ rho: 1, p: 1, u: 0 }, gamma, (a) => a.rho, s);
+  const second = tune({ rho: s, p: first.after.p, u: 0 }, gamma, (a) => a.rho, 5);
+  // 第二道在第一道波后的空气里跑得比第一道还快，追得上，所以题面限定「还没有追上」
+  check(first.speed - first.after.u + second.speed > first.speed, '两下：第二道比第一道快');
   // 薄片法：活塞的速度取「激波的速度减去跟着激波看的流速」，量密度、压强
+  const once = piston(gamma, 1, 1, whole.speed - whole.after.u);
+  agree(once.rho, 5, '一下：薄片法的密度', 0.015);
+  agree(once.p, whole.after.p, '一下：薄片法的压强', 0.015);
   const one = piston(gamma, 1, 1, first.speed - first.after.u);
-  agree(one.rho, 3, '两下：第一道，薄片法的密度', 0.01);
+  agree(one.rho, s, '两下：第一道，薄片法的密度', 0.01);
   agree(one.p, first.after.p, '两下：第一道，薄片法的压强', 0.01);
   const two = piston(gamma, one.rho, one.p, second.speed - second.after.u);
-  agree(two.rho, 9, '两下：第二道，薄片法的密度', 0.015);
+  agree(two.rho, 5, '两下：第二道，薄片法的密度', 0.015);
   agree(two.p, second.after.p, '两下：第二道，薄片法的压强', 0.015);
-  // 常见的错答案都要离得开：慢慢压 9^1.4，一步的式子硬代 9 是负的，17/3 加倍
-  check(Math.abs(9 ** gamma - second.after.p) > 5, '两下：慢慢压到九分之一的压强离得开');
-  return second.after.p;
+  // 常见的错答案要离得开：慢慢压 5^1.4 约 9.52
+  check(Math.abs(5 ** gamma - second.after.p) > 1, '两下：慢慢压到 5 倍密的压强离得开');
+  return [whole.after.p, second.after.p];
 }
 
 /** 车里雅宾斯克：跟在激波后面的风，激波比声音快多少。 */
@@ -205,21 +215,21 @@ function brake(mach: number, gamma: number, steps = 20000): number {
   return p;
 }
 
-/** 克罗斯菲尔德：真的 2.005 倍，表照「没有激波」换算。 */
-function gauge(): number {
+/** 真的是 real 倍声速，表照「没有激波」换算，读多少。 */
+function gauge(real: number): number {
   const gamma = 1.4;
-  const after = behind({ rho: gamma, p: 1, u: 2.005 }, gamma);
+  const after = behind({ rho: gamma, p: 1, u: real }, gamma);
   const mach = after.u / sound(gamma, after.p, after.rho);
   const inside = after.p * brake(mach, gamma);
   let lo = 1;
-  let hi = 2.005;
+  let hi = real;
   for (let i = 0; i < 40; i++) {
     const mid = (lo + hi) / 2;
     if (brake(mid, gamma) < inside) lo = mid;
     else hi = mid;
   }
   // 第二种办法：能量账给出停下来的温度（激波前后一样），熵的增加给出压强打的折扣
-  const hot = 1 + ((gamma - 1) / 2) * 2.005 ** 2;
+  const hot = 1 + ((gamma - 1) / 2) * real ** 2;
   const tRatio = after.p / (after.rho / gamma);
   const ds = (gamma / (gamma - 1)) * Math.log(tRatio) - Math.log(after.p);
   agree(hot ** (gamma / (gamma - 1)) * Math.exp(-ds), inside, '空速管：两种办法算管口里的压强', 1e-6);
@@ -229,7 +239,7 @@ function gauge(): number {
 export const verification: Verification = {
   lesson: 'physics.continuum-mechanics.gas-shocks',
   notes: {
-    p1: '声速由绝热压一点点时压强差除以密度差算出，看每秒 300 米快不快得过',
+    p1: '声速由绝热压一点点时压强差除以密度差算出，看五种办法里子弹快不快得过',
     p2: '只写质量、动量、能量三本账，对分出激波后的状态；另把气柱切成薄片按牛顿定律推，量密度和压强',
     p3: '同一套三本账，对分到压强多出 3.2 千帕；另用薄片法量激波的速度和压强',
     p4: '三本账过激波，再一小步一小步停下来，反过来对分表的读数；另由熵增算管口的压强',
@@ -237,9 +247,9 @@ export const verification: Verification = {
   compute() {
     return {
       p1: { type: 'choice', value: bullet() },
-      p2: { type: 'number', value: twoPushes() },
+      p2: { type: 'tuple', value: twoPushes() },
       p3: { type: 'tuple', value: chelyabinsk() },
-      p4: { type: 'number', value: gauge() },
+      p4: { type: 'tuple', value: [gauge(2.005), gauge(2.44)] },
     };
   },
 };
