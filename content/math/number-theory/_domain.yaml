@@ -337,6 +337,42 @@ glossary:
       求$\sum_{n\le x}(f*g)(n)$的办法：数对$ab\le x$按$a\le u$和$b\le v$各加一次（$uv=x$），再减去重复的部分。
     definedIn: math.number-theory.partial-summation
     anchor: thm-hyperbola-method
+  - id: math.number-theory.hensels-lemma
+    zh: |
+      亨泽尔引理
+    en: |
+      Hensel's lemma
+    brief: |
+      $f$是整系数多项式，$p$是素数。$f(a)$是$p$的倍数、$f'(a)$不是时，对每个正整数$k$，$f(x)\equiv0\pmod{p^k}$恰有一个满足$x\equiv a\pmod p$的解（模$p^k$同余算同一个）。
+    definedIn: math.number-theory.polynomial-congruences
+    anchor: thm-hensel-simple
+  - id: math.number-theory.prime-counting-function
+    zh: |
+      素数计数函数
+    en: |
+      prime-counting function
+    brief: |
+      $\pi(x)$是不超过实数$x$的素数的个数，例如$\pi(10)=4$。和圆周率无关。
+    definedIn: math.number-theory.chebyshev-estimates
+    anchor: def-prime-counting
+  - id: math.number-theory.chebyshev-function
+    zh: |
+      切比雪夫函数
+    en: |
+      Chebyshev function
+    brief: |
+      $\theta(x)$是不超过$x$的素数$p$的$\ln p$之和。$\psi(x)$连素数的幂也算：不超过$x$的每个$p^k$（$k\ge1$）各出一个$\ln p$。
+    definedIn: math.number-theory.chebyshev-estimates
+    anchor: def-chebyshev-functions
+  - id: math.number-theory.bertrands-postulate
+    zh: |
+      伯特兰公设
+    en: |
+      Bertrand's postulate
+    brief: |
+      对每个正整数$n$，都有素数$p$满足$n<p\le2n$。这是定理，切比雪夫最先证明。
+    definedIn: math.number-theory.chebyshev-estimates
+    anchor: thm-bertrand
   - id: math.number-theory.binary-quadratic-form
     zh: |
       二元二次型
