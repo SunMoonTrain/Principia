@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" width="600" height="440" font-size="16" fill="currentColor">
+  <!-- 中心 (300, 230)，外圈半径 175，内圈半径 175 × 0.381966 = 66.84。外圈的角从正上方起每隔 72 度。
+       外：上 (300, 55)，右上 (466.4, 175.9)，右下 (402.9, 371.6)，左下 (197.1, 371.6)，左上 (133.6, 175.9)。
+       内：横线上 (260.7, 175.9)、(339.3, 175.9)；右 (363.6, 250.7)；下 (300, 296.8)；左 (236.4, 250.7)。 -->
+  <path d="M133.6 175.9L466.4 175.9" fill="none" stroke="var(--accent, #2563eb)" stroke-width="3" stroke-dasharray="9 5"/>
+  <path d="M300 55L402.9 371.6M300 55L197.1 371.6M466.4 175.9L197.1 371.6M133.6 175.9L402.9 371.6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <g>
+    <circle cx="300" cy="55" r="6"/>
+    <circle cx="402.9" cy="371.6" r="6"/>
+    <circle cx="197.1" cy="371.6" r="6"/>
+    <circle cx="363.6" cy="250.7" r="6"/>
+    <circle cx="300" cy="296.8" r="6"/>
+    <circle cx="236.4" cy="250.7" r="6"/>
+  </g>
+  <g fill="var(--bg, #ffffff)" stroke="var(--accent, #2563eb)" stroke-width="2.5">
+    <circle cx="133.6" cy="175.9" r="7"/>
+    <circle cx="260.7" cy="175.9" r="7"/>
+    <circle cx="339.3" cy="175.9" r="7"/>
+    <circle cx="466.4" cy="175.9" r="7"/>
+  </g>
+  <text x="300" y="36" text-anchor="middle">X11</text>
+  <text x="418" y="388">11X</text>
+  <text x="182" y="388" text-anchor="end">11Y</text>
+  <text x="380" y="262">1X1</text>
+  <text x="300" y="330" text-anchor="middle">Y11</text>
+  <text x="220" y="262" text-anchor="end">1Y1</text>
+  <text x="118" y="181" text-anchor="end">P</text>
+  <text x="240" y="160" text-anchor="end">Q</text>
+  <text x="360" y="160">R</text>
+  <text x="482" y="181">S</text>
+</svg>

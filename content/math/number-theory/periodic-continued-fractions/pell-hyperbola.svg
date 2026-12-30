@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 490" width="640" height="490" fill="currentColor" font-family="sans-serif" font-size="14">
+<g stroke="currentColor" stroke-width="1"><line x1="70" y1="452" x2="612" y2="452"/><line x1="70" y1="452" x2="70" y2="24"/></g>
+<g opacity="0.45">
+<circle cx="70" cy="452" r="2"/><circle cx="70" cy="406" r="2"/><circle cx="70" cy="360" r="2"/><circle cx="70" cy="314" r="2"/><circle cx="70" cy="268" r="2"/><circle cx="70" cy="222" r="2"/><circle cx="70" cy="176" r="2"/><circle cx="70" cy="130" r="2"/><circle cx="70" cy="84" r="2"/><circle cx="70" cy="38" r="2"/>
+<circle cx="225" cy="452" r="2"/><circle cx="225" cy="406" r="2"/><circle cx="225" cy="360" r="2"/><circle cx="225" cy="314" r="2"/><circle cx="225" cy="268" r="2"/><circle cx="225" cy="222" r="2"/><circle cx="225" cy="176" r="2"/><circle cx="225" cy="130" r="2"/><circle cx="225" cy="84" r="2"/><circle cx="225" cy="38" r="2"/>
+<circle cx="380" cy="452" r="2"/><circle cx="380" cy="406" r="2"/><circle cx="380" cy="360" r="2"/><circle cx="380" cy="314" r="2"/><circle cx="380" cy="268" r="2"/><circle cx="380" cy="222" r="2"/><circle cx="380" cy="176" r="2"/><circle cx="380" cy="130" r="2"/><circle cx="380" cy="84" r="2"/><circle cx="380" cy="38" r="2"/>
+<circle cx="535" cy="452" r="2"/><circle cx="535" cy="406" r="2"/><circle cx="535" cy="360" r="2"/><circle cx="535" cy="314" r="2"/><circle cx="535" cy="268" r="2"/><circle cx="535" cy="222" r="2"/><circle cx="535" cy="176" r="2"/><circle cx="535" cy="130" r="2"/><circle cx="535" cy="84" r="2"/><circle cx="535" cy="38" r="2"/>
+</g>
+<path d="M70 452 L597 38.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="6 4"/>
+<path d="M70.0 386.9 L83.2 386.1 L96.3 383.7 L109.5 379.9 L122.7 374.9 L135.9 368.9 L149.1 362.1 L162.2 354.7 L175.4 346.7 L188.6 338.4 L201.8 329.8 L214.9 320.9 L228.1 311.8 L241.3 302.6 L254.4 293.2 L267.6 283.7 L280.8 274.2 L294.0 264.5 L307.1 254.8 L320.3 245.0 L333.5 235.1 L346.7 225.2 L359.8 215.3 L373.0 205.3 L386.2 195.3 L399.4 185.3 L412.6 175.3 L425.7 165.2 L438.9 155.1 L452.1 145.0 L465.3 134.9 L478.4 124.8 L491.6 114.6 L504.8 104.5 L517.9 94.3 L531.1 84.1 L544.3 73.9 L557.5 63.8 L570.6 53.5 L583.8 43.3 L597.0 33.1" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+<path d="M171.5 452.0 L171.7 446.2 L172.5 440.4 L173.9 434.6 L175.7 428.7 L178.1 422.7 L181.0 416.6 L184.5 410.3 L188.5 404.0 L193.0 397.4 L198.1 390.7 L203.7 383.7 L209.8 376.5 L216.4 369.1 L223.6 361.5 L231.3 353.5 L239.6 345.3 L248.3 336.9 L257.6 328.1 L267.5 319.0 L277.9 309.6 L288.8 299.8 L300.2 289.8 L312.2 279.4 L324.7 268.6 L337.7 257.5 L351.3 246.0 L365.4 234.2 L380.0 222.0 L395.1 209.5 L410.8 196.5 L427.1 183.2 L443.8 169.5 L461.1 155.4 L478.9 141.0 L497.3 126.1 L516.1 110.9 L535.6 95.2 L555.5 79.2 L576.0 62.8 L597.0 45.9" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+<path d="M70.0 406.0 L83.2 404.9 L96.3 401.6 L109.5 396.5 L122.7 390.1 L135.9 382.8 L149.1 374.7 L162.2 366.2 L175.4 357.3 L188.6 348.2 L201.8 338.8 L214.9 329.3 L228.1 319.6 L241.3 309.9 L254.4 300.0 L267.6 290.2 L280.8 280.2 L294.0 270.2 L307.1 260.2 L320.3 250.1 L333.5 240.1 L346.7 229.9 L359.8 219.8 L373.0 209.7 L386.2 199.5 L399.4 189.3 L412.6 179.1 L425.7 168.9 L438.9 158.7 L452.1 148.5 L465.3 138.3 L478.4 128.0 L491.6 117.8 L504.8 107.5 L517.9 97.3 L531.1 87.0 L544.3 76.8 L557.5 66.5 L570.6 56.2 L583.8 45.9 L597.0 35.7" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.4"/>
+<circle cx="225" cy="360" r="5"/>
+<circle cx="225" cy="314" r="5"/>
+<circle cx="380" cy="222" r="5"/>
+<circle cx="535" cy="84" r="6.5" fill="var(--accent, #2563eb)"/>
+<text x="240" y="376" text-anchor="start">2/1，值是 −3</text>
+<text x="212" y="302" text-anchor="end">3/1，值是 2</text>
+<text x="395" y="238" text-anchor="start">5/2，值是 −3</text>
+<text x="521" y="72" text-anchor="end" fill="var(--accent, #2563eb)" font-weight="bold">8/3，值是 1</text>
+<text x="225" y="471" text-anchor="middle">1</text>
+<text x="380" y="471" text-anchor="middle">2</text>
+<text x="535" y="471" text-anchor="middle">3</text>
+<text x="60" y="411" text-anchor="end">1</text>
+<text x="60" y="365" text-anchor="end">2</text>
+<text x="60" y="319" text-anchor="end">3</text>
+<text x="60" y="273" text-anchor="end">4</text>
+<text x="60" y="227" text-anchor="end">5</text>
+<text x="60" y="181" text-anchor="end">6</text>
+<text x="60" y="135" text-anchor="end">7</text>
+<text x="60" y="89" text-anchor="end">8</text>
+<text x="60" y="43" text-anchor="end">9</text>
+<text x="60" y="471" text-anchor="end">0</text>
+<text x="620" y="457" text-anchor="start" font-style="italic">y</text>
+<text x="70" y="16" text-anchor="middle" font-style="italic">x</text>
+</svg>

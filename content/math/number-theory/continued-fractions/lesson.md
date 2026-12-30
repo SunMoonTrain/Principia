@@ -268,7 +268,7 @@ $$
 证明里的$\alpha_k$以后还要用，给它一个名字。
 
 ::anchor{id="def-complete-quotient"}
-设$\alpha$是无理数，$\alpha=[a_0;a_1,a_2,\dots]$。去掉前$k$项剩下的$\alpha_k=[a_k;a_{k+1},a_{k+2},\dots]$，叫作$\alpha$的第$k$个完全商（complete quotient）。
+设$\alpha$是无理数，$\alpha=[a_0;a_1,a_2,\dots]$。去掉前$k$项剩下的$\alpha_k=[a_k;a_{k+1},a_{k+2},\dots]$，叫作$\alpha$的第$k$个:term[完全商]{id="math.number-theory.complete-quotient"}（complete quotient）。
 
 为什么要它：$a_k$只是整数部分，$\alpha_k$把后面的零头都带着，所以$\alpha=[a_0;a_1,\dots,a_k,\alpha_{k+1}]$是等式，不是近似。边界情况：$\alpha_0$就是$\alpha$自己。无理数的完全商总不是整数，所以$a_k<\alpha_k<a_k+1$。
 
@@ -287,7 +287,7 @@ $$
 看着这串:term[部分商]{id="math.number-theory.partial-quotient"}，能不能不算小数，就说出停在哪里最划算？
 
 ::anchor{id="thm-convergent-error"}
-**定理（渐近分数的误差）**　设$\alpha$是无理数，$\frac{p_k}{q_k}$是它的第$k$个渐近分数，$k\ge0$。则$\alpha-\frac{p_k}{q_k}=\frac{(-1)^k}{q_k(\alpha_{k+1}q_k+q_{k-1})}$，这里$\alpha_{k+1}$是第$k+1$个完全商。于是$\frac1{q_k(q_k+q_{k+1})}<\left|\alpha-\frac{p_k}{q_k}\right|<\frac1{q_kq_{k+1}}$。
+**定理（渐近分数的误差）**　设$\alpha$是无理数，$\frac{p_k}{q_k}$是它的第$k$个渐近分数，$k\ge0$。则$\alpha-\frac{p_k}{q_k}=\frac{(-1)^k}{q_k(\alpha_{k+1}q_k+q_{k-1})}$，这里$\alpha_{k+1}$是第$k+1$个:term[完全商]{id="math.number-theory.complete-quotient"}。于是$\frac1{q_k(q_k+q_{k+1})}<\left|\alpha-\frac{p_k}{q_k}\right|<\frac1{q_kq_{k+1}}$。
 
 读法：编号是偶数的渐近分数偏小，编号是奇数的偏大。误差的大小，由自己的分母和下一个分母决定。
 
@@ -556,7 +556,7 @@ $$
 
 分子、分母都是斐波那契数列（Fibonacci sequence）里相邻的数。
 
-再看误差。每个完全商都还是$x$，由误差定理的等式，
+再看误差。每个:term[完全商]{id="math.number-theory.complete-quotient"}都还是$x$，由误差定理的等式，
 
 $$
 q_k^2\left|x-\frac{p_k}{q_k}\right|=\frac1{x+\frac{q_{k-1}}{q_k}}.

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 170" width="640" height="170" font-size="16" fill="currentColor">
+  <!-- 一根线 y=70。方块 44×44：H 150–194，T 280–324，H 410–454，测量 520–564。虚线在 110、237、367、487。 -->
+  <g fill="none" stroke="currentColor" stroke-width="1.6">
+    <path d="M70 70H150M194 70H280M324 70H410M454 70H520"/>
+    <path d="M564 67H606M564 73H606"/>
+    <path d="M150 48H194V92H150ZM280 48H324V92H280ZM410 48H454V92H410ZM520 48H564V92H520Z"/>
+    <path d="M528 80A14 14 0 0 1 556 80M542 80L552 58"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4" stroke-opacity="0.6">
+    <path d="M110 32V104M237 32V104M367 32V104M487 32V104"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="46" y="75">|0⟩</text>
+    <text x="172" y="76" font-style="italic">H</text>
+    <text x="302" y="76" font-style="italic">T</text>
+    <text x="432" y="76" font-style="italic">H</text>
+    <text x="110" y="24">1</text>
+    <text x="237" y="24">2</text>
+    <text x="367" y="24">3</text>
+    <text x="487" y="24">4</text>
+  </g>
+  <g fill="var(--accent, #2563eb)" stroke="none">
+    <path d="M110 129.2H472V130.8H110Z"/>
+    <path d="M486 130L470 124.5V135.5Z"/>
+    <text x="298" y="154" font-size="14" text-anchor="middle">时间</text>
+  </g>
+</svg>
