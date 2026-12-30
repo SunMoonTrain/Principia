@@ -314,7 +314,7 @@ $$
 
 电子要另说。它太轻，跟电子撞起来是半斤对八两，路线也不直。跑得快时，它还会一边拐弯一边放光，那才是它丢能量的大头。
 
-γ 光子不带电，更没有擦身而过的一推。这两样走的是另一条路，见[簇射与探测器](lesson:physics.nuclear-particle-physics.particle-showers)。
+γ 光子不带电，更没有擦身而过的一推。这两样走的是另一条路，见[簇射与探测器](lesson:physics.nuclear-particle-physics.particle-showers#def-radiation-length)。
 
 ## 几何图像
 

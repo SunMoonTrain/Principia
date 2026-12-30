@@ -174,6 +174,51 @@ glossary:
       用体积、表面、库仑、不对称、成对五项估算原子核的结合能。各项的样子是想出来的，系数由量到的质量配出。很轻的核不可靠。
     definedIn: physics.nuclear-particle-physics.liquid-drop-model
     anchor: def-semi-empirical-mass-formula
+  - id: physics.nuclear-particle-physics.radiation-length
+    zh: |
+      辐射长度
+    en: |
+      radiation length
+    brief: |
+      高能电子穿过一种物质，只算拐弯放光丢掉的能量，平均剩下原来的$\frac1e$时走过的路程，记作$X_0$。
+    definedIn: physics.nuclear-particle-physics.particle-showers
+    anchor: def-radiation-length
+  - id: physics.nuclear-particle-physics.critical-energy
+    zh: |
+      临界能量
+    en: |
+      critical energy
+    brief: |
+      在一种物质里，电子放光丢能和擦边丢能一样快时，它的能量，记作$E_{\mathrm c}$。高于它，主要靠放光丢。
+    definedIn: physics.nuclear-particle-physics.particle-showers
+    anchor: def-critical-energy
+  - id: physics.nuclear-particle-physics.particle-shower
+    zh: |
+      簇射
+    en: |
+      particle shower
+    brief: |
+      一个高能粒子在物质里变成几个，每个又变成几个，一级一级分下去，成了一起往前冲的一大群。
+    definedIn: physics.nuclear-particle-physics.particle-showers
+    anchor: def-particle-shower
+  - id: physics.nuclear-particle-physics.calorimeter
+    zh: |
+      量能器
+    en: |
+      calorimeter
+    brief: |
+      让粒子在一块够厚的东西里变成簇射、全部停下，把沿路的光或者电荷收起来，由总量定出它有多少能量的探测器。
+    definedIn: physics.nuclear-particle-physics.particle-showers
+    anchor: def-calorimeter
+  - id: physics.nuclear-particle-physics.cherenkov-radiation
+    zh: |
+      切伦科夫辐射
+    en: |
+      Cherenkov radiation
+    brief: |
+      带电粒子穿过透明的物质，跑得比光在其中的速度$\frac cn$还快时，沿路放出的光。光和粒子的方向成一个定角。
+    definedIn: physics.nuclear-particle-physics.particle-showers
+    anchor: def-cherenkov-radiation
   - id: physics.nuclear-particle-physics.valley-of-stability
     zh: |
       稳定谷

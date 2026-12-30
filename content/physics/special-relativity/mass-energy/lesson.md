@@ -5,7 +5,7 @@ title: |
 goal: |
   会区分静能、动能和总能量，并用质量亏损计算核反应放出的能量。
 prerequisites: [physics.special-relativity.four-momentum]
-minutes: 49
+minutes: 50
 summary: |
   静止的物体也有能量$mc^2$；内能改变$\Delta E$，质量就改变$\Delta E/c^2$。
 status: reviewed

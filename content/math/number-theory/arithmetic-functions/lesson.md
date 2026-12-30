@@ -459,7 +459,7 @@ $$
 \ln(n!)=\sum_{d=1}^n\left\lfloor\frac nd\right\rfloor\Lambda(d).
 $$
 
-左边和素数没有关系，大小很好估计。右边只有素数的幂在出钱。所以从左边的大小，就能反过来问素数有多少，这是[素数有多少：切比雪夫估计](lesson:math.number-theory.chebyshev-estimates)要做的事。
+左边和素数没有关系，大小很好估计。右边只有素数的幂在出钱。所以从左边的大小，就能反过来问素数有多少，这是[素数有多少：切比雪夫估计](lesson:math.number-theory.chebyshev-estimates#thm-chebyshev-bounds)要做的事。
 
 ## 几何图像
 
