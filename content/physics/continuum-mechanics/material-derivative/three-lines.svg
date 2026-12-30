@@ -7,6 +7,8 @@
   <path d="M210 120L202 123.6L202 116.4Z" fill="var(--muted, #6b7280)"/>
   <line x1="40" y1="170" x2="203.6" y2="170" stroke="var(--muted, #6b7280)" stroke-width="1"/>
   <path d="M210 170L202 173.6L202 166.4Z" fill="var(--muted, #6b7280)"/>
+  <line x1="40" y1="280" x2="203.6" y2="280" stroke="var(--muted, #6b7280)" stroke-width="1"/>
+  <path d="M210 280L202 283.6L202 276.4Z" fill="var(--muted, #6b7280)"/>
   <line x1="60" y1="280" x2="180" y2="280" stroke="var(--accent, #2563eb)" stroke-width="7" stroke-opacity="0.35" stroke-linecap="round"/>
   <line x1="60" y1="280" x2="180" y2="280" stroke="var(--warn, #a8661a)" stroke-width="2" stroke-dasharray="6 4"/>
   <circle cx="180" cy="280" r="5" fill="var(--warn, #a8661a)"/>

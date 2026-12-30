@@ -100,7 +100,7 @@ $z_0-z$就是深度$h$，移项就是第二个式子。
 边界情况有两种：
 
 - 装着两种不相混合的液体时，液面一般不一样高（第 3 题）。
-- 管子很细时，还有表面张力（surface tension）的影响，细玻璃管里的水面会高出一截。
+- 管子很细时，还有:term[表面张力]{id="physics.continuum-mechanics.surface-tension"}（surface tension）的影响，[细玻璃管里的水面会高出一截](lesson:physics.continuum-mechanics.surface-tension#thm-jurin)。
 
 ### 帕斯卡原理与大气压
 
