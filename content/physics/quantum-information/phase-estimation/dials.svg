@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 230" width="660" height="230" font-size="14" fill="currentColor">
+  <!-- 四只表盘，圆心 x=90、250、410、570，y=96，半径 54，针长 46。φ=11/16。
+       针停在 11/16、3/8、3/4、1/2 圈处，从正上方顺时针量：dx=46 sin2πθ，dy=-46 cos2πθ。左半边涂浅色。 -->
+  <g fill="currentColor" fill-opacity="0.12" stroke="none">
+    <path d="M90 42A54 54 0 0 0 90 150ZM250 42A54 54 0 0 0 250 150ZM410 42A54 54 0 0 0 410 150ZM570 42A54 54 0 0 0 570 150Z"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.6">
+    <circle cx="90" cy="96" r="54"/>
+    <circle cx="250" cy="96" r="54"/>
+    <circle cx="410" cy="96" r="54"/>
+    <circle cx="570" cy="96" r="54"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4" stroke-opacity="0.6">
+    <path d="M90 42V150M250 42V150M410 42V150M570 42V150"/>
+  </g>
+  <g fill="none" stroke="var(--accent, #2563eb)" stroke-width="3" stroke-linecap="round">
+    <path d="M90 96L47.5 113.6M250 96L282.5 128.5M410 96L364 96M570 96L570 142"/>
+  </g>
+  <g fill="var(--accent, #2563eb)" stroke="none">
+    <circle cx="90" cy="96" r="4.5"/>
+    <circle cx="250" cy="96" r="4.5"/>
+    <circle cx="410" cy="96" r="4.5"/>
+    <circle cx="570" cy="96" r="4.5"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="90" y="26">走 1 步</text>
+    <text x="250" y="26">走 2 步</text>
+    <text x="410" y="26">走 4 步</text>
+    <text x="570" y="26">走 8 步</text>
+    <text x="90" y="178">在左边</text>
+    <text x="250" y="178">在右边</text>
+    <text x="410" y="178">在左边</text>
+    <text x="570" y="178">正下方，算左边</text>
+  </g>
+  <g font-size="20" text-anchor="middle" fill="var(--accent, #2563eb)">
+    <text x="90" y="210">1</text>
+    <text x="250" y="210">0</text>
+    <text x="410" y="210">1</text>
+    <text x="570" y="210">1</text>
+  </g>
+</svg>

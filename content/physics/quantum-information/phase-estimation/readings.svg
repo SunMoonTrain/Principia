@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 260" width="620" height="260" font-size="14" fill="currentColor">
+  <!-- 八根条，中心 x=80+66k，k=0..7，宽 34，底线 y=210。高 = 机会 × 280：
+       .0216→6.0，.0518→14.5，.5775→161.7，.2593→72.6，.0409→11.5，.0194→5.4，.0145→4.1，.0150→4.2。
+       真值 2.4 格在 x=80+66×2.4=238.4。 -->
+  <g fill="currentColor" fill-opacity="0.35" stroke="none">
+    <path d="M63 204H97V210H63ZM129 195.5H163V210H129ZM327 198.5H361V210H327ZM393 204.6H427V210H393ZM459 205.9H493V210H459ZM525 205.8H559V210H525Z"/>
+  </g>
+  <g fill="var(--accent, #2563eb)" stroke="none">
+    <path d="M195 48.3H229V210H195ZM261 137.4H295V210H261Z"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.6">
+    <path d="M44 210H578"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 4">
+    <path d="M238.4 30V210"/>
+  </g>
+  <text x="248" y="38">真值 2400 赫</text>
+  <g text-anchor="middle">
+    <text x="80" y="196">2.2%</text>
+    <text x="146" y="187">5.2%</text>
+    <text x="206" y="40">57.8%</text>
+    <text x="280" y="130">25.9%</text>
+    <text x="344" y="190">4.1%</text>
+    <text x="410" y="196">1.9%</text>
+    <text x="476" y="197">1.4%</text>
+    <text x="542" y="197">1.5%</text>
+    <text x="80" y="230">0</text>
+    <text x="146" y="230">1000</text>
+    <text x="212" y="230">2000</text>
+    <text x="278" y="230">3000</text>
+    <text x="344" y="230">4000</text>
+    <text x="410" y="230">5000</text>
+    <text x="476" y="230">6000</text>
+    <text x="542" y="230">7000</text>
+    <text x="311" y="252">读数换成的频率（赫）</text>
+  </g>
+</svg>

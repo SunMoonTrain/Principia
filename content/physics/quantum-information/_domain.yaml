@@ -328,3 +328,23 @@ glossary:
       一个没有中途测量的办法，成功的机会是$p$，黑箱认得出成功。轮流用黑箱反号、绕起点翻，约$\frac\pi4\frac1{\sqrt p}$轮就几乎一定成功（$p$很小时）。
     definedIn: physics.quantum-information.grover-search
     anchor: def-amplitude-amplification
+  - id: physics.quantum-information.quantum-fourier-transform
+    zh: |
+      量子傅里叶变换
+    en: |
+      quantum Fourier transform
+    abbr: |
+      QFT
+    brief: |
+      $n$个量子比特上的门，把$\ket y$变成$\frac1{\sqrt N}\sum_xe^{2\pi ixy/N}\ket x$，$N=2^n$，按线性推广。各项大小一样，$y$写在相位里。
+    definedIn: physics.quantum-information.phase-estimation
+    anchor: def-quantum-fourier-transform
+  - id: physics.quantum-information.phase-estimation
+    zh: |
+      相位估计
+    en: |
+      phase estimation
+    brief: |
+      由$n$根控制线管着连做许多次的门$U$，再倒着做量子傅里叶变换去测，由读数估计$U$的本征值$e^{2\pi i\varphi}$里的$\varphi$。
+    definedIn: physics.quantum-information.phase-estimation
+    anchor: def-phase-estimation

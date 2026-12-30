@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" width="680" height="330" font-size="16" fill="currentColor">
+  <!-- 四根线：控制线 y=80、150、220，最下面 y=290。方块 40×40。
+       H 60–100；受控 U⁴ x=130（110–150），U² x=182（162–202），U x=234（214–254）。竖虚线 x=272。
+       H 290–330（第一根）；拨 −1/4：控制第一根 x=362，方块在第二根 342–382；H 394–434（第二根）；
+       拨 −1/8：控制第一根 x=466，方块在第三根 446–486；拨 −1/4：控制第二根 x=510，方块在第三根 490–530；H 538–578（第三根）；测量 590–630。 -->
+  <g fill="none" stroke="currentColor" stroke-width="1.6">
+    <path d="M42 80H60M100 80H290M330 80H590"/>
+    <path d="M42 150H60M100 150H342M382 150H394M434 150H590"/>
+    <path d="M42 220H60M100 220H446M486 220H490M530 220H538M578 220H590"/>
+    <path d="M42 290H110M150 290H162M202 290H214M254 290H640"/>
+    <path d="M60 60H100V100H60ZM60 130H100V170H60ZM60 200H100V240H60Z"/>
+    <path d="M110 270H150V310H110ZM162 270H202V310H162ZM214 270H254V310H214Z"/>
+    <path d="M130 80V270M182 150V270M234 220V270"/>
+    <path d="M290 60H330V100H290ZM342 130H382V170H342ZM394 130H434V170H394ZM446 200H486V240H446ZM490 200H530V240H490ZM538 200H578V240H538Z"/>
+    <path d="M362 80V130M466 80V200M510 150V200"/>
+    <path d="M590 60H630V100H590ZM590 130H630V170H590ZM590 200H630V240H590Z"/>
+    <path d="M597 89A13 13 0 0 1 623 89M610 89L619 69M597 159A13 13 0 0 1 623 159M610 159L619 139M597 229A13 13 0 0 1 623 229M610 229L619 209"/>
+    <path d="M630 77H646M630 83H646M630 147H646M630 153H646M630 217H646M630 223H646"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4" stroke-opacity="0.6">
+    <path d="M272 44V312"/>
+  </g>
+  <g>
+    <circle cx="130" cy="80" r="5.5"/>
+    <circle cx="182" cy="150" r="5.5"/>
+    <circle cx="234" cy="220" r="5.5"/>
+    <circle cx="362" cy="80" r="5.5"/>
+    <circle cx="466" cy="80" r="5.5"/>
+    <circle cx="510" cy="150" r="5.5"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="24" y="85">|0⟩</text>
+    <text x="24" y="155">|0⟩</text>
+    <text x="24" y="225">|0⟩</text>
+    <text x="24" y="295">|<tspan font-style="italic">u</tspan>⟩</text>
+    <text x="654" y="295">|<tspan font-style="italic">u</tspan>⟩</text>
+    <text x="80" y="86" font-style="italic">H</text>
+    <text x="80" y="156" font-style="italic">H</text>
+    <text x="80" y="226" font-style="italic">H</text>
+    <text x="130" y="296" font-style="italic">U<tspan font-size="11" dy="-6" font-style="normal">4</tspan></text>
+    <text x="182" y="296" font-style="italic">U<tspan font-size="11" dy="-6" font-style="normal">2</tspan></text>
+    <text x="234" y="296" font-style="italic">U</text>
+    <text x="310" y="86" font-style="italic">H</text>
+    <text x="414" y="156" font-style="italic">H</text>
+    <text x="558" y="226" font-style="italic">H</text>
+    <text x="661" y="85"><tspan font-style="italic">φ</tspan><tspan font-size="11" dy="4">3</tspan></text>
+    <text x="661" y="155"><tspan font-style="italic">φ</tspan><tspan font-size="11" dy="4">2</tspan></text>
+    <text x="661" y="225"><tspan font-style="italic">φ</tspan><tspan font-size="11" dy="4">1</tspan></text>
+  </g>
+  <g font-size="13" text-anchor="middle">
+    <text x="362" y="155">−1/4</text>
+    <text x="466" y="225">−1/8</text>
+    <text x="510" y="225">−1/4</text>
+  </g>
+  <g font-size="14" text-anchor="middle" fill="var(--accent, #2563eb)">
+    <text x="160" y="34">各走几步</text>
+    <text x="434" y="34">从末位起，知道一位就往回拨</text>
+  </g>
+</svg>
