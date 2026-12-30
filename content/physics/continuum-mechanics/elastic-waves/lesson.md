@@ -5,10 +5,10 @@ title: |
 goal: |
   会由弹性常数求纵波、横波的速度，由两种波到达的时间差定出震中，并由地震波的影区估出地核有多大。
 prerequisites: [physics.continuum-mechanics.elastic-constants, physics.oscillations-waves.waves-in-3d, physics.optics.reflection-refraction]
-minutes: 102
+minutes: 111
 summary: |
   固体里纵波快、横波慢。由时间差定震中，由影子量地核。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -66,7 +66,7 @@ $$
 上面让每一层整齐地动。地震从一点往四面八方传，不会这样规矩。要一条不挑样子的方程。
 
 ::anchor{id="thm-elastic-wave-equation"}
-**定理（弹性波的方程）**　设固体处处一样、没有方向，密度是$\rho$，:term[拉梅常数]{id="physics.continuum-mechanics.lame-constants"}（Lamé constants）是$\lambda$、$\mu$。它原来静止，$\boldsymbol\xi(\vb r,t)$是离开原来位置的位移，有连续的二阶偏导数。设:term[应变]{id="physics.continuum-mechanics.strain-tensor"}很小，各点的速度远小于波速，多出来的:term[应力]{id="physics.continuum-mechanics.stress-tensor"}是应变的一次式，体积力只有重力并且不变，只保留$\boldsymbol\xi$的一次项。则${\rho\pdv{^2\boldsymbol\xi}{t^2}=(\lambda+\mu)\nabla(\divg\boldsymbol\xi)+\mu\lap\boldsymbol\xi}$。
+**定理（弹性波的方程）**　设固体处处一样、没有方向，密度是$\rho$，:term[拉梅常数]{id="physics.continuum-mechanics.lame-constants"}（Lamé constants）是$\lambda$、$\mu$。它原来静止，$\boldsymbol\xi(\vb r,t)$是离开原来位置的位移，有连续的二阶偏导数。设:term[应变]{id="physics.continuum-mechanics.strain-tensor"}很小，各点的速度远小于波速，多出来的:term[应力]{id="physics.continuum-mechanics.stress-tensor"}是应变的一次式，体积力只有重力，每立方米的重量当作不变，只保留$\boldsymbol\xi$的一次项。则${\rho\pdv{^2\boldsymbol\xi}{t^2}=(\lambda+\mu)\nabla(\divg\boldsymbol\xi)+\mu\lap\boldsymbol\xi}$。
 
 :::proof
 **证明**：从[连续介质的运动方程](lesson:physics.continuum-mechanics.stress-tensor#thm-equation-of-motion)出发，${\rho\frac{\mathrm D\vb v}{\mathrm Dt}=\divg\sigma+\rho\vb g}$。没有波的时候，原来的应力正好抵住重力。两种情形相减，重力消掉，$\sigma$只剩下多出来的那一份。
@@ -84,7 +84,13 @@ $$
 
 读法：一块料加速，靠两种回弹。一种看各处胀缩得不一样，一种看它和四周的平均差多少。
 
+拿钢块对一下。位移只有$x$方向，只随$x$变，右边就是${(\lambda+\mu)\pdv{^2f}{x^2}+\mu\pdv{^2f}{x^2}}$，正是前面的那一条。
+
 丢掉的有多小：$(\vb v\cdot\nabla)\vb v$和留下的加速度相比，大约是地面的速度比波速。很强的地震，地面每秒动 1 米，波每秒走 3 公里，只差几千分之一。
+
+还丢了一样。一处胀开，那里每立方米就轻一点，重力没有完全抵消。这一份和留下的相比，约是$\frac g{\omega v}$，$\omega$是角频率，$v$是波速。
+
+1 秒抖一次的波，只有万分之三。几分钟才抖一次的，就要另外算上。
 
 边界情况：地球不是处处一样的，越往下越硬。只要在一个波长里$\lambda$、$\mu$、$\rho$几乎不变，每一小片上还能照这条方程算。碰到突然变样的界面，就要另外接起来。
 
@@ -126,7 +132,7 @@ $\vb A$不垂直于$\vb k$时，右边不是零，而且沿着$\vb k$。左边�
 
 边界情况：流体的${\mu=0}$。S 波不走，P 波的速度剩下$\sqrt{\frac K\rho}$，就是普通的声音。[声波](lesson:physics.oscillations-waves.sound-waves)那一节说过固体里还能传横波，那句话在这里算出来了。
 
-真的波不是平面波，也不是一个频率。下面这条说明，两种速度照样各管一份。
+地震从一点往外传，不是平面波，也不是一个频率。凭什么远处看见的是一先一后两阵，不是糊成一片？
 
 ::anchor{id="thm-div-curl-waves"}
 **定理（胀缩和转动各跑各的）**　设$\boldsymbol\xi$满足弹性波的方程，有连续的三阶偏导数。则体积胀缩的比例$\divg\boldsymbol\xi$满足波速为$\sqrt{\frac{\lambda+2\mu}\rho}$的波动方程，旋度（curl）$\curl\boldsymbol\xi$的每个分量满足波速为$\sqrt{\frac\mu\rho}$的波动方程。
@@ -137,7 +143,9 @@ $\vb A$不垂直于$\vb k$时，右边不是零，而且沿着$\vb k$。左边�
 再取旋度。[梯度的旋度是零](lesson:math.vector-calculus.vector-identities#thm-two-zeros)，右边只剩$\mu\lap(\curl\boldsymbol\xi)$。
 :::
 
-读法：断层猛地一错，周围又挤又拧。挤的一份先跑到远处，拧的一份跟在后面。
+读法：断层猛地一错，周围又挤又拧，前头的石头被推，后头的被拉。胀缩的一份先跑到远处，拧的一份跟在后面。
+
+会不会有一种固体，拧的一份反而先到？
 
 ::anchor{id="thm-p-first"}
 **定理（P 波总是先到）**　没有方向的固体，只要${K>0}$，${\mu>0}$，就有${\frac{v_{\mathrm P}}{v_{\mathrm S}}=\sqrt{\frac K\mu+\frac43}>\sqrt{\frac43}\approx1.15}$。
@@ -148,14 +156,21 @@ $\vb A$不垂直于$\vb k$时，右边不是零，而且沿着$\vb k$。左边�
 
 地震仪上先来一阵小抖动，过一会儿来一阵大的。两阵之间差的时间，就能当尺子。
 
-震源（focus）是地震开始的地方，它正上方的地面叫作震中（epicenter）。震中离台站$D$。:term[P 波]{id="physics.continuum-mechanics.p-wave"}要走$\frac D{v_{\mathrm P}}$，:term[S 波]{id="physics.continuum-mechanics.s-wave"}要走$\frac D{v_{\mathrm S}}$。两个时间一减，就能解出$D$。
+::anchor{id="def-epicenter"}
+地震开始的地方叫作震源（focus），它正上方的地面叫作震中（epicenter）。
+
+读法：震源在地下，震中在地图上。人在地面上，先定得出的是震中。
+
+边界情况：大地震的断层能一路裂开几百公里。震中只标最先裂开的那一处，不一定是晃得最凶的地方。
+
+设震中离台站$D$。:term[P 波]{id="physics.continuum-mechanics.p-wave"}要走$\frac D{v_{\mathrm P}}$，:term[S 波]{id="physics.continuum-mechanics.s-wave"}要走$\frac D{v_{\mathrm S}}$。两个时间一减，就能解出$D$。
 
 ::anchor{id="thm-sp-distance"}
 **定理（时间差定远近）**　设震源就在地面附近，两种波沿同一条直路走到台站，一路上的速度各是常数$v_{\mathrm P}$、$v_{\mathrm S}$，${v_{\mathrm P}>v_{\mathrm S}}$。S 波比 P 波晚到$\Delta t$，则震中离台站${D=\frac{v_{\mathrm P}v_{\mathrm S}}{v_{\mathrm P}-v_{\mathrm S}}\,\Delta t}$。
 
 读法：晚到的秒数，乘一个只由石头定的数，就是远近。
 
-地壳里的石头，每秒大约是 6 公里和$3.5$公里，乘的数是每秒$8.4$公里。日本的大森房吉由许多次地震的记录归纳出一条：秒数乘$7.42$，就是公里数。他说一千公里以内都能用。两个数差得不多，各地的石头本来就不一样。
+地壳（crust）里的石头，每秒大约是 6 公里和$3.5$公里，乘的数是每秒$8.4$公里。日本的大森房吉由许多次地震的记录归纳出一条：秒数乘$7.42$，就是公里数。他说一千公里以内都能用。两个数差得不多，各地的石头本来就不一样。
 
 不必知道地震几点钟发生，也不必和别的台站对表。自己一只钟，掐两个时刻就够了。
 
@@ -194,7 +209,7 @@ $\vb A$不垂直于$\vb k$时，右边不是零，而且沿着$\vb k$。左边�
 
 ### 地核的影子
 
-现在让波穿过整个地球。先定一把尺：远的地震，不说公里，说角度。
+现在让波穿过整个地球，连中间的地核（core）也穿过去。先定一把尺：远的地震，不说公里，说角度。
 
 ::anchor{id="def-shadow-zone"}
 从地心看，震中和台站之间张开的角，叫作震中距（epicentral distance）。地核使得没有反射过、没有变过种类的:term[P 波]{id="physics.continuum-mechanics.p-wave"}（或:term[S 波]{id="physics.continuum-mechanics.s-wave"}）几乎收不到的那一段震中距，叫作这种波的:term[影区]{id="physics.continuum-mechanics.shadow-zone"}（shadow zone）。
@@ -214,13 +229,17 @@ $\vb A$不垂直于$\vb k$时，右边不是零，而且沿着$\vb k$。左边�
 
 地核半径 3480 公里，地球半径 6371 公里，比是$0.546$，${\Delta=114^\circ}$。比$114^\circ$远的地方，直线都要穿过地核。
 
-S 波到了这里就断了。它是搓着走的，外核一搓就流，搓不动，[简谐波](lesson:physics.oscillations-waves.harmonic-waves)第 8 题由此推出外核是液体。所以 S 波的影子一直黑到正对面。
+S 波到了这里就断了。它是搓着走的，外核（outer core），也就是地核靠外的一大层，一搓就流，不会弹回来。[简谐波](lesson:physics.oscillations-waves.harmonic-waves)第 8 题由此推出外核是液体。所以 S 波的影子一直黑到正对面。
 
 P 波不一样，液体也传 P 波。它进得去，也出得来，怎么还会有影子？
 
-因为它在边上拐了弯。地幔底部，P 波每秒走$13.7$公里。进了地核，忽然只有$8.1$公里。钻进去的波更贴近法线，出来时再拐一次，都朝背面偏。
+因为它在边上拐了弯。包着地核的石头叫地幔（mantle），在它的底部，P 波每秒走$13.7$公里。进了地核，忽然只有$8.1$公里。钻进去的波更贴近法线，出来时再拐一次，都朝背面偏。
 
-左右只差一点点的两条射线，一条擦边过去，一条擦边进去，出来就分得很开。中间那一片没有射线到，就是影子。
+左右只差一点点的两条射线，一条擦边过去，一条擦边进去，出来就分得很开。分得多开，拿一个粗模型算：外面每秒 10 公里，地核里每秒 8 公里，波都走直线。
+
+擦边过去的，落在$114^\circ$。擦边进去的，入射角几乎是$90^\circ$，折射角满足${\sin\theta=\frac8{10}}$，约$53^\circ$。它在核里是一条弦，和两头的半径各成$53^\circ$。从地心看，它在核里还要再跨过${180^\circ-2\times53^\circ=74^\circ}$。
+
+一共跨过约$188^\circ$，已经绕过了正对面。瞄得再往里一些，落点就往回退，最近退到$155^\circ$，然后掉头，又往正对面去。$114^\circ$到$155^\circ$没有射线到，就是影子。
 
 一颗透明的玻璃珠也这样。放在太阳底下，中间聚出一个亮点，四周一圈却是暗的。玻璃没有挡光，是把光折走了。
 
@@ -230,7 +249,7 @@ P 波不一样，液体也传 P 波。它进得去，也出得来，怎么还会
 
 - $114^\circ$：波走直线，由弦的几何算出来。
 - $98^\circ$：波走弯路。拿 1981 年的一张标准波速表，叫初步参考地球模型（Preliminary Reference Earth Model，PREM），一层一层地算，P 波在这里正好擦过地核。S 波的是$103^\circ$。
-- 约$104^\circ$：书上常写的影子边，P 波的影子常写成$104^\circ$到$140^\circ$。它是照记录说的。波会绕着地核的边溜过去一点，越远越弱，所以记录上没有一刀切的边。
+- 约$104^\circ$：书上常写的影子边，P 波的影子常写成$104^\circ$到$140^\circ$。波会绕着地核的边溜过去一点，越远越弱，所以记录上没有一刀切的边，这两个数都只是大约。远边照上面的波速表算是$145^\circ$，和$140^\circ$也差几度。
 
 ### 从地面往回推
 
@@ -238,7 +257,7 @@ P 波不一样，液体也传 P 波。它进得去，也出得来，怎么还会
 
 先用直线推。影子从$104^\circ$起，${r_{\mathrm c}=R\cos52^\circ=0.616R}$，约 3920 公里。今天的数是 3480 公里。只凭一个角、一条弦，差了一成多。
 
-差在哪里也说得出。直线钻得不够深，要把它挡在$104^\circ$，只好把地核想大一点。用射线真正开始擦边的$98^\circ$去推，反而更大，约 4160 公里。所以这点差不是量角的毛病，是把弯路当成了直路。
+差在哪里也说得出。直线钻得不够深，要把它挡在$104^\circ$，只好把地核想大一点。用射线真正开始擦边的$98^\circ$去推，反而更大，约 4180 公里。所以这点差不是量角的毛病，是把弯路当成了直路。
 
 要更准，就把各个距离上的走时排成表，由表倒推每一层的波速，射线怎样弯也就定了。古登堡（Beno Gutenberg）1914 年这样得到地核在 2900 公里深处，和今天的 2890 公里只差 10 公里。
 
@@ -246,9 +265,9 @@ P 波不一样，液体也传 P 波。它进得去，也出得来，怎么还会
 
 所以谁也没有下去。地震把整个地球敲响，人只在地面上听。
 
-地核里面还有一层。1936 年，丹麦的莱曼（Inge Lehmann）在:term[影区]{id="physics.continuum-mechanics.shadow-zone"}里看见了本来不该有的 P 波。她由此说，地核里面还有一个小核，波在那里跑得更快。
+地核里面还有一层。:term[影区]{id="physics.continuum-mechanics.shadow-zone"}里有些 P 波，强得说不过去。1936 年，丹麦的莱曼（Inge Lehmann）说，这是因为地核里面还有一个小核，波在那里跑得更快。
 
-它今天叫内核，半径约 1220 公里。她凭的是什么，那些波又说不出什么，留给第 8 题。
+它今天叫内核（inner core），半径约 1220 公里。她凭的是什么，那些波又说不出什么，留给第 8 题。
 
 同样的办法用在别处，见[阻尼振动](lesson:physics.oscillations-waves.damped-oscillations)第 5 题的月震，[费马原理](lesson:physics.optics.fermat-principle)第 3 题的地壳的底。
 
@@ -261,11 +280,13 @@ P 波不一样，液体也传 P 波。它进得去，也出得来，怎么还会
 
 读法：它只占表面下大约一个波长厚的一层，再往下就几乎不动了。
 
-为什么值得单独起名：无边无际的固体里，平面波只有:term[P 波]{id="physics.continuum-mechanics.p-wave"}、:term[S 波]{id="physics.continuum-mechanics.s-wave"}两种。有了一个空着的表面，才多出这一种。1885 年，瑞利（Lord Rayleigh）由上面的方程算出了它，在石头里比 S 波略慢一点。第 6 题来推。
+为什么值得单独起名：无边无际的固体里，平面波只有:term[P 波]{id="physics.continuum-mechanics.p-wave"}、:term[S 波]{id="physics.continuum-mechanics.s-wave"}两种。有了一个空着的表面，才多出这一种。1885 年，瑞利（Lord Rayleigh）由上面的方程算出了它。第 6 题来推。
 
 边界情况：流体的:term[剪切模量]{id="physics.continuum-mechanics.shear-modulus"}是零，这种波就没有了。水面上的长浪靠重力压平，不是它。
 
 它为什么走得远还那么大？P 波、S 波往整个地下摊开，摊在球面上。瑞利波只在表面一层里摊开，摊在一个圈上，自然弱得慢。瑞利在那篇论文的末尾就猜，它在地震里大概很要紧，因为越远它越占上风。
+
+贴着地面走的不止它一种。上面的石头软、下面的硬，就还会有一种只横着晃的，勒夫波（Love wave），这里不推。
 
 毁房子的是哪一种，要看远近。离断层近的地方，最凶的往往是 S 波，它横着晃，房子最怕横着晃。离得远，或者底下是厚厚的软土，贴着地面走的波就占上风。它们晃得慢，高楼最容易跟着晃起来。
 
@@ -323,7 +344,7 @@ P 波走到甲，用了${\frac{210}{6.0}=35}$秒。地震是 8 点 10 分整发�
 
 这几步都对。毛病在前提。照今天的波速表，直接穿过地幔的:term[P 波]{id="physics.continuum-mechanics.p-wave"}到$98^\circ$为止，:term[S 波]{id="physics.continuum-mechanics.s-wave"}到$103^\circ$为止。在$120^\circ$收到的，不管是哪一种，都已经不是没碰过核的波了。
 
-绕路的办法很多：贴着核边溜过去的，穿过核、半路变过种类的。它们混在记录里，他没有办法分出来，那时一共只有十几次地震可以用。
+绕路的办法很多：贴着核边溜过去的，穿过核、半路变过种类的。奥尔德姆自己也写道，$120^\circ$处第二种波的时间不太牢靠。那一带的记录，多半开头就记晚了，他把开头的那一下当作第二种波。那时一共只有十几次地震可以用。
 
 拿对的前提，照他的步子再走一遍。没碰过核的波最远到$98^\circ$，核就不超过${R\cos49^\circ=0.66R}$。这句话是对的，$0.546$确实在它下面。
 

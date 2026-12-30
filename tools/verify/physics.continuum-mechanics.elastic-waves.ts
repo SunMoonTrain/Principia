@@ -39,16 +39,29 @@ function speeds(bulk: number, rigidity: number, density: number): [number, numbe
   return [Math.sqrt(stiffness(bulk, rigidity, heading, heading) / density), Math.sqrt(stiffness(bulk, rigidity, heading, sideways) / density)];
 }
 
-function poissonDelay(): number {
+function poissonDelay(): number[] {
   // 两个拉梅常数都取 30 吉帕：体积模量是 λ 加三分之二个 μ
   const [first, second] = speeds(30e9 + 20e9, 30e9, 2700);
   const path = 13.1 * 60 * first;
-  return path / second / 60;
+  const delay = path / second / 60;
+  // 反过来：剪切模量固定，两头夹着试另一个拉梅常数，直到两种波走同一条路的时间之比和记录一样
+  const ratio = (lame: number): number => {
+    const [push, shear] = speeds(lame * 30e9 + 20e9, 30e9, 2700);
+    return push / shear;
+  };
+  let [low, high] = [0, 10];
+  check(ratio(low) < 23.6 / 13.1 && ratio(high) > 23.6 / 13.1, '答案夹在中间');
+  for (let i = 0; i < 80; i++) {
+    const middle = (low + high) / 2;
+    if (ratio(middle) < 23.6 / 13.1) low = middle;
+    else high = middle;
+  }
+  return [delay, (low + high) / 2];
 }
 
 function liver(): number[] {
   const [soft, hard] = [speeds(2.5e9, 1.7e3, 1060), speeds(2.5e9, 6.8e3, 1060)];
-  return [(hard[0] - soft[0]) * 1000, hard[1] - soft[1]];
+  return [((hard[0] - soft[0]) / soft[0]) * 100, ((hard[1] - soft[1]) / soft[1]) * 100];
 }
 
 function biot(): number[] {
@@ -146,8 +159,8 @@ function golitsyn(): number[] {
 export const verification: Verification = {
   lesson: 'physics.continuum-mechanics.elastic-waves',
   notes: {
-    p1: '体积模量、剪切模量写成应变到应力的表，沿一个斜方向放平面波，由应力的差求两种波各要多快；同一段路，第一种走 13.1 分钟，数第二种',
-    p2: '同一张表换两种肝的数，两种波各算一遍相减',
+    p1: '体积模量、剪切模量写成应变到应力的表，沿一个斜方向放平面波，由应力的差求两种波各要多快；同一段路，第一种走 13.1 分钟，数第二种；再固定剪切模量，对另一个常数二分，直到时间之比是 23.6 比 13.1',
+    p2: '同一张表换两种肝的数，两种波各算一遍，相减再除以原来的波速',
     p3: '「走多久」和「表错开多少」各试一千多个、六千个值，找两个读数都对得上的一对',
     p4: '震中八个方位、推和拉、七种入射角、三种泊松比，解出自由地面的头一下，留下和记录一样的；断层的推拉用一对剪切力偶试一圈台站；S 波取在竖直面里晃的一种，看地面顺不顺着来的方向动；遮掉上下一路，数剩几个方位',
   },
@@ -156,7 +169,7 @@ export const verification: Verification = {
     agree(first ** 2 * 2700, 90e9, '两个常数都是 30 吉帕时，顺着走的模量是 90 吉帕', 1e-9);
     agree(second ** 2 * 2700, 30e9, '横着搓的模量', 1e-9);
     return {
-      p1: { type: 'number', value: poissonDelay() },
+      p1: { type: 'tuple', value: poissonDelay() },
       p2: { type: 'tuple', value: liver() },
       p3: { type: 'tuple', value: biot() },
       p4: { type: 'choice', value: golitsyn() },
