@@ -121,31 +121,65 @@ function trunk(height: number, share: number): number {
   });
 }
 
+/** 高是极限高度四分之一的小树，高和粗乘同一个倍数，放大到几倍站不住：直接二分倍数，不用高和粗的幂次。 */
 function trees(): number {
-  const ratios = [1, 0.25].map((share) => trunk(2, share) / trunk(1, share));
-  const [ratio = NaN, other = NaN] = ratios;
-  agree(ratio, other, '占极限高度几成不影响', 1e-6);
-  return ratio;
+  const factors = [1, 7].map((height) => {
+    const d = trunk(height, 0.25);
+    return edge(1, 1000, (k) => {
+      const weight = (Math.PI * (k * d) ** 2) / 4;
+      return stands({ length: k * height, stiffness: roundStiffness(k * d), bottom: 'clamp', top: 'free', weight }, 0);
+    });
+  });
+  const [factor = NaN, other = NaN] = factors;
+  agree(factor, other, '小树本来多高不影响', 1e-6);
+  // 另一条路：隔两倍量一次极限高度，看它按几次方长，再推到余量用完
+  const tallest = (d: number): number => {
+    const weight = (Math.PI * d * d) / 4;
+    return edge(1e-3, 1e4, (length) =>
+      stands({ length, stiffness: roundStiffness(d), bottom: 'clamp', top: 'free', weight }, 0),
+    );
+  };
+  const power = Math.log(tallest(2) / tallest(1)) / Math.log(2);
+  agree(4 ** (1 / (1 - power)), factor, '由幂次推', 1e-5);
+  return Math.round(factor * 1e6) / 1e6;
 }
 
-/** 六根木条：把每根的重量用离散的杆换算成抗弯刚度，不合群的一根是压碎的；再找压弯和压碎一样重的长度。 */
+/** 两人的木条：长的三根用离散的杆各换算成抗弯刚度取平均，再看 20 厘米、两头夹死的那根先弯还是先碎。 */
 function strips(): number {
-  const data: readonly (readonly [number, number])[] = [
-    [10, 150],
-    [20, 90],
+  const crush = [150, 150, 150].reduce((a, b) => a + b) / 3;
+  const short = [5, 8, 12];
+  const long: readonly (readonly [number, number])[] = [
     [30, 40],
-    [40, 22.5],
-    [50, 14.4],
+    [45, 17.8],
     [60, 10],
   ];
   const unit = (length: number): Rod => ({ length, stiffness: 1, bottom: 'pin', top: 'pin' });
-  const implied = data.map(([length, weight]) => weight / critical(unit(length)));
-  const typical = [...implied].sort((a, b) => a - b)[3]!;
-  const odd = data.filter((_, i) => Math.abs(implied[i]! / typical - 1) > 1e-6);
-  check(odd.length === 1, '只有一根不合群');
-  const [length, crush] = odd[0]!;
-  check(crush < typical * critical(unit(length)), '不合群的一根比压弯要的轻，是压碎的');
-  return edge(1, 60, (l) => typical * critical(unit(l)) > crush);
+  const implied = long.map(([length, weight]) => weight / critical(unit(length)));
+  for (const value of implied) agree(value, implied[0]!, '三根长木条是同一种料', 2e-3);
+  const typical = implied.reduce((a, b) => a + b) / implied.length;
+  for (const length of short) check(typical * critical(unit(length)) > crush, `${length} 厘米的先碎`);
+  for (const [length, weight] of long) check(weight < crush, `${length} 厘米的先弯`);
+  const hinged = typical * critical(unit(20));
+  const bends = typical * critical({ ...unit(20), bottom: 'clamp', top: 'clamp' });
+  check(hinged < crush, '两头能转的 20 厘米先弯');
+  // 另一条路：不管杆，只在对数坐标里给三根长木条拟合一条直线；夹死两头当作短了一半，读 10 厘米处
+  const xs = long.map(([length]) => Math.log(length));
+  const ys = long.map(([, weight]) => Math.log(weight));
+  const mean = (v: readonly number[]): number => v.reduce((a, b) => a + b) / v.length;
+  const slope =
+    xs.reduce((sum, x, i) => sum + (x - mean(xs)) * (ys[i]! - mean(ys)), 0) /
+    xs.reduce((sum, x) => sum + (x - mean(xs)) ** 2, 0);
+  agree(slope, -2, '和长的平方成反比', 1e-3);
+  const line = (length: number): number => Math.exp(mean(ys) + slope * (Math.log(length) - mean(xs)));
+  agree(line(20), hinged, '两头能转的 20 厘米', 3e-3);
+  agree(line(10), bends, '夹死两头等于短一半', 5e-3);
+  // 解答里的两个分界：15.5 和 31 厘米
+  const border = (end: End): number =>
+    edge(1, 60, (length) => typical * critical({ ...unit(length), bottom: end, top: end }) > crush);
+  agree(border('pin'), 15.5, '能转的分界', 3e-3);
+  agree(border('clamp'), 31, '夹死的分界', 5e-3);
+  check(Math.min(line(10), crush) === Math.min(bends, crush), '两条路选的是同一种垮法');
+  return Math.min(bends, crush);
 }
 
 /** 本来歪成半个正弦拱的杆，压力是临界的 share 倍时中间偏出多少（原来歪 1）：解节点的平衡方程。 */
@@ -184,8 +218,8 @@ export const verification: Verification = {
   lesson: 'physics.continuum-mechanics.euler-buckling',
   notes: {
     p1: '杆换成 80 节直的短节加弹簧，能量刚要不正定的力当作临界载荷；中点挡住、下端夹死、直径 1.2 倍、两根各弯各的分别算，取最大的一个',
-    p2: '同一串短节，顶上不压，只压自重；二分法找高 1 和高 2 的圆杆各要多粗，占极限高度的比例取 1 和 0.25 各算一遍',
-    p3: '六根的重量各换算成抗弯刚度，找出不合群的一根，再二分法找压弯和压碎一样重的长度',
+    p2: '同一串短节，顶上不压，只压自重；先找高是极限四分之一的圆杆多粗，再把高和粗一起放大，二分法找刚站不住的倍数（高 1 和高 7 各算一遍）；另由极限高度随粗细长的幂次推一遍',
+    p3: '三根长木条的重量各换算成抗弯刚度，短节模型里把 20 厘米的两头夹死，找压弯要的力，和 150 千克取小的；另在对数坐标里拟合直线，夹死两头当作短了一半，读 10 厘米处，同样取小的；分界 15.5 和 31 厘米也核了',
     p4: '本来歪成正弦拱的一串短节，解节点的平衡方程得中间偏出多少；二分法找压力添 5% 时偏出正好变成 3 倍的那个压力',
   },
   compute() {
