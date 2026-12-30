@@ -20,6 +20,7 @@
   <circle cx="480" cy="165" r="120" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
   <path d="M480 165 L594.1 128 A120 120 0 0 0 517 50.9 Z M480 165 L365.9 202 A120 120 0 0 0 443 279.1 Z" fill="currentColor" fill-opacity="0.18"/>
   <path d="M480 165 L571.2 87.1 A120 120 0 0 0 557.9 73.8 Z M480 165 L388.8 242.9 A120 120 0 0 0 402.1 256.2 Z" style="fill: var(--accent, #2563eb)" fill-opacity="0.85"/>
+  <line x1="395.1" y1="249.9" x2="564.9" y2="80.1" stroke="currentColor" stroke-width="1.2"/>
   <text x="480" y="310" text-anchor="middle">落在整个宽尖角里：乘 1.96 时落空</text>
   <text x="480" y="332" text-anchor="middle">落在中间窄尖角里：乘 12.7 时落空</text>
 </svg>
