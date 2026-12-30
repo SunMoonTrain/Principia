@@ -13,6 +13,11 @@
 
 **用户答复（2026-12-30）**：「照推荐全建」。27 节照第 1 节全建，固体和流体放在一个领域，显示「连续介质与流体力学」。大纲当天落盘，和另两份一起全站 842 节，前置不缺、不多余，没有环，层级和 1.1 的表全对得上，已写小节的层级不变。宏比 2.1 多抄了复分析的 `\Re`、`\Im`，给 `airfoil-lift` 用。下面「等用户过目」「要用户定」的话是答复以前写的。
 
+写到后面几节时已经变了的（压过后面的正文）：
+
+- `material-derivative` 已写完（6190 字、120 分钟）：锚点 `def-continuum`、`def-fluid-parcel`、`def-eulerian`、`def-lagrangian`、`def-material-derivative`、`thm-acceleration`、`def-streamline`、`def-pathline`、`def-streakline`、`thm-material-line`（短墨线的方程）、`thm-volume-rate`、`thm-mass-conservation`、`def-incompressible-flow`、`thm-reynolds-transport`、`thm-transport-per-mass`。后面各节统一说「流体小块」「站着看」「跟着走」，物质导数写分数形式。「连续介质」「雷诺输运定理」也进了表，它们管固体也管流体。固定的框和跟着走的一团差一个穿过边界的通量，已经写在那里。3.1 要改：垃圾带的水是同一深度处处一样快地往下沉，不是走到中间才沉；铆钉那一条不能拿 14 厘米去比飞船船头；哈维的半盎司合约 746 公斤一天。用掉了哈维的账、富兰克林的月食和暴风雨、福什马克鞋底的灰、垃圾带、哈马的烟、赫拉克利特、基勒和土星环。
+- `surface-tension` 已写完（6019 字、116 分钟）：锚点 `def-surface-tension`、`thm-young-laplace`、`def-contact-angle`、`thm-young`、`def-meniscus`、`thm-jurin`、`def-capillary-length`、`thm-plateau-rayleigh`、`def-marangoni`。goal 改成「并证明长水柱站不住」，因为证不到「一定断成珠子」。3.13 要改：普拉托是把油柱放在酒精和水的混合液里，读到的是 3.13 到 3.18 之间；富兰克林的信写于 1773 年、1774 年发表。`stokes-flow` 题 4 用同样两片玻璃（直径 10 厘米、缝 2 微米），写明整个泡在水里。用掉了霍尔丹的苍蝇、胡椒粉和洗洁精、蜘蛛丝上的珠子和肺里的气道、朱兰的倒 U 管、1712 年的玻璃尖缝。
+
 ## 0. 一页摘要
 
 - **27 节，约 3249 分钟，54.2 小时。** 每节 105 到 128 分钟，分 8 波写。第 18 到 26 层，全站最深不变。

@@ -20,6 +20,60 @@ macros:
   \kB: |
     k_{\mathrm{B}}
 glossary:
+  - id: physics.astrophysics.hydrostatic-equilibrium
+    zh: |
+      流体静力平衡
+    en: |
+      hydrostatic equilibrium
+    brief: |
+      流体处处静止，每一处的压强差都正好抵住引力。静止的恒星里，越往里压强越大，就是为了托住外面各层。
+    definedIn: physics.astrophysics.virial-theorem
+    anchor: def-hydrostatic-equilibrium
+  - id: physics.astrophysics.virial-theorem
+    zh: |
+      维里定理
+    en: |
+      virial theorem
+    brief: |
+      只靠彼此的牛顿引力聚着、长期不散也不塌的一团，速度远小于光速时，平均说来动能的两倍等于引力势能的大小。
+    definedIn: physics.astrophysics.virial-theorem
+    anchor: thm-virial-particles
+  - id: physics.astrophysics.negative-heat-capacity
+    zh: |
+      负热容
+    en: |
+      negative heat capacity
+    brief: |
+      系统丢掉能量，温度反而升高。只靠自己的热撑住引力的气体星就这样：它丢了能量就收缩，变得更热。
+    definedIn: physics.astrophysics.virial-theorem
+    anchor: def-negative-heat-capacity
+  - id: physics.astrophysics.exoplanet
+    zh: |
+      系外行星
+    en: |
+      exoplanet
+    brief: |
+      绕着太阳以外的恒星转的行星。绝大多数看不见，只能由恒星的变化推出来。
+    definedIn: physics.astrophysics.exoplanet-transits
+    anchor: def-exoplanet
+  - id: physics.astrophysics.transit
+    zh: |
+      凌星
+    en: |
+      transit
+    brief: |
+      从观察者看去，一个小的天体从恒星的圆面前经过，遮住一小部分光。看不看得见，由观察者站在哪里定。
+    definedIn: physics.astrophysics.exoplanet-transits
+    anchor: def-transit
+  - id: physics.astrophysics.hot-jupiter
+    zh: |
+      热木星
+    en: |
+      hot Jupiter
+    brief: |
+      质量和木星差不多、绕恒星一圈不到十天的气体行星。离恒星极近，所以很热。
+    definedIn: physics.astrophysics.exoplanet-transits
+    anchor: def-hot-jupiter
   - id: physics.astrophysics.parallax
     zh: |
       视差

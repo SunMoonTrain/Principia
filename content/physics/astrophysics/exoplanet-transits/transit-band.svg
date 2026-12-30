@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" width="640" height="280" font-size="14" fill="currentColor">
+  <path d="M 310 140 L 600.5 65.0 L 600.5 215.0 Z" style="fill: var(--accent, #2563eb); fill-opacity: 0.14" />
+  <line x1="160.0" y1="178.7" x2="600.5" y2="65.0" style="stroke: var(--accent, #2563eb)" stroke-width="1.4" />
+  <line x1="160.0" y1="101.3" x2="600.5" y2="215.0" style="stroke: var(--accent, #2563eb)" stroke-width="1.4" />
+  <line x1="150" y1="140" x2="600.5" y2="140" style="stroke: var(--muted, #6b7280)" stroke-width="1.1" stroke-dasharray="5 4" />
+  <circle cx="150" cy="140" r="40" style="stroke: var(--muted, #6b7280)" fill="none" stroke-width="1.8" />
+  <circle cx="310" cy="140" r="6" style="fill: var(--good, #059669)" />
+  <line x1="150" y1="140" x2="117.6" y2="116.5" style="stroke: currentColor" stroke-width="1.4" />
+  <text x="128" y="118" text-anchor="middle" font-style="italic" dx="8">R</text>
+  <text x="150" y="206" text-anchor="middle">恒星</text>
+  <text x="310" y="106" text-anchor="middle" style="fill: var(--good, #059669)">行星</text>
+  <line x1="150" y1="228" x2="310" y2="228" style="stroke: currentColor" stroke-width="1.2" />
+  <line x1="150" y1="223" x2="150" y2="233" style="stroke: currentColor" stroke-width="1.2" />
+  <line x1="310" y1="223" x2="310" y2="233" style="stroke: currentColor" stroke-width="1.2" />
+  <text x="230" y="250" text-anchor="middle" font-style="italic">a</text>
+  <path d="M 420 140 A 110 110 0 0 0 416.5 112.5" style="stroke: currentColor" fill="none" stroke-width="1.4" />
+  <text x="434" y="131" font-style="italic">θ</text>
+  <text x="515" y="126" text-anchor="middle">站在这里的人</text>
+  <text x="515" y="162" text-anchor="middle">看得见它挡住恒星</text>
+  <text x="590.4737509655563" y="49.0" text-anchor="end">站在这上面的看不见</text>
+  <text x="590.4737509655563" y="241.0" text-anchor="end">站在这下面的看不见</text>
+</svg>

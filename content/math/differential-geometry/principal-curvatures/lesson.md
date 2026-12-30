@@ -97,7 +97,7 @@ ${K\ne0}$时，$|K|$是球面像（spherical image）和曲面的面积之比的
 
 边界情况：${K=0}$不说明曲面是平的。圆柱面沿母线（generatrix）不弯，有一个主曲率是$0$，$K$就是$0$。${H=0}$也不说明平，薯片中心两个主曲率是$-1$和$1$。
 
-旁白：物理里的杨-拉普拉斯公式（Young–Laplace equation）说，里外气压相同的肥皂膜处处${H=0}$。这是物理的结论，这里只当已知。开头两环之间的膜就是这样：朝轴凹进去多少，绕着轴就朝外鼓多少。${H=0}$的曲面就是变分法里的:term[极小曲面]{id="math.calculus-of-variations.minimal-surface"}（minimal surface），这里不证。
+旁白：物理里的:term[杨-拉普拉斯公式]{id="physics.continuum-mechanics.young-laplace-equation"}（Young–Laplace equation）说，里外气压相同的肥皂膜处处${H=0}$。这是物理的结论，这里只当已知。开头两环之间的膜就是这样：朝轴凹进去多少，绕着轴就朝外鼓多少。${H=0}$的曲面就是变分法里的:term[极小曲面]{id="math.calculus-of-variations.minimal-surface"}（minimal surface），这里不证。
 
 ## 几何图像
 
