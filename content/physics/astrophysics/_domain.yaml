@@ -74,3 +74,14 @@ glossary:
       质量和木星差不多、绕恒星一圈不到十天的气体行星。离恒星极近，所以很热。
     definedIn: physics.astrophysics.exoplanet-transits
     anchor: def-hot-jupiter
+  - id: physics.astrophysics.gamma-ray-burst
+    zh: |
+      伽马射线暴
+    en: |
+      gamma-ray burst
+    abbr: |
+      GRB
+    brief: |
+      天上忽然射来的一阵伽马射线，多半几秒钟就没了，同一个源没有见过第二次。光来自遥远星系里以接近光速喷出的气体。
+    definedIn: physics.astrophysics.gamma-ray-bursts
+    anchor: def-gamma-ray-burst
