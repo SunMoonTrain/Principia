@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 210" width="640" height="210" font-size="14" fill="currentColor">
+  <text x="133" y="26" text-anchor="middle">刚进洞口</text>
+  <text x="333" y="26" text-anchor="middle">走了 2.5 公里</text>
+  <text x="533" y="26" text-anchor="middle">走了 5.1 公里</text>
+
+  <line x1="50" y1="150" x2="216" y2="150" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+  <line x1="250" y1="150" x2="416" y2="150" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+  <line x1="450" y1="150" x2="616" y2="150" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+
+  <path d="M50 60L98 60L200 150L216 150" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.4"/>
+  <path d="M250 60L348 60L400 150L416 150" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.4"/>
+  <path d="M450 60L600 60L600 150L616 150" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.4"/>
+  <line x1="600" y1="60" x2="600" y2="150" stroke="var(--warn, #c2410c)" stroke-width="3"/>
+
+  <line x1="30" y1="60" x2="30" y2="150" stroke="currentColor" stroke-width="1.2"/>
+  <line x1="25" y1="60" x2="35" y2="60" stroke="currentColor" stroke-width="1.2"/>
+  <line x1="25" y1="150" x2="35" y2="150" stroke="currentColor" stroke-width="1.2"/>
+  <text x="42" y="112">每秒 4.8 米</text>
+
+  <line x1="50" y1="182" x2="110" y2="182" stroke="currentColor" stroke-width="1.6"/>
+  <line x1="50" y1="177" x2="50" y2="187" stroke="currentColor" stroke-width="1.6"/>
+  <line x1="110" y1="177" x2="110" y2="187" stroke="currentColor" stroke-width="1.6"/>
+  <text x="118" y="187">50 米</text>
+  <line x1="540" y1="182" x2="592" y2="182" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M600 182L590 177L590 187Z"/>
+  <text x="532" y="187" text-anchor="end">波往这边走</text>
+</svg>
