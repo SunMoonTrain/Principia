@@ -31,4 +31,31 @@ macros:
     \operatorname{Re}
   \Im: |
     \operatorname{Im}
-glossary: []
+glossary:
+  - id: physics.quantum-information.chsh-game
+    zh: |
+      贝尔游戏
+    en: |
+      CHSH game
+    brief: |
+      两人互不通气，等可能地各收到 0 或 1，各答 0 或 1。两张都是 1 时要答得不同，否则要答得相同，才算赢。
+    definedIn: physics.quantum-information.chsh-game
+    anchor: def-bell-game
+  - id: physics.quantum-information.tsirelson-bound
+    zh: |
+      齐列尔松界
+    en: |
+      Tsirelson bound
+    brief: |
+      两人各测自己手里的量子系统、互不通气时，贝尔游戏赢的概率的上限$\cos^2\frac\pi8\approx0.854$，相当于${|\mathcal S|\le2\sqrt2}$。
+    definedIn: physics.quantum-information.chsh-game
+    anchor: thm-tsirelson-bound
+  - id: physics.quantum-information.device-independence
+    zh: |
+      器件无关
+    en: |
+      device independence
+    brief: |
+      只由贝尔游戏这类测试的成绩推出结论，不用知道仪器怎样造。仍要认定量子力学对、答题时不通气、仪器事先不知道题目。
+    definedIn: physics.quantum-information.chsh-game
+    anchor: def-device-independence
