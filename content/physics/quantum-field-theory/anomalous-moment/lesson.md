@@ -436,7 +436,7 @@ $R_\infty$和质量之比都量得更准，难处只在后退的速度。那两�
 麻烦也出在这里。π 介子这类强子（hadron），也照$\frac{m^2}{M^2}$出力，约占 μ 子零头的十万分之六。:term[夸克]{id="physics.quantum-field-theory.quark"}关在里面，没法一张一张画图。算法有两种：
 
 - 从对撞数据算。光子线上鼓出的强子圈，[由它吃掉多少来定](lesson:physics.quantum-field-theory.vacuum-polarization#thm-subtracted-dispersion)。把量到的正负电子变强子的截面积进去就行。能量低的一头最要紧，七成多来自「变成一对 π 介子」。
-- 把时空切成格点（lattice），用计算机直接从强作用的理论算。
+- [把时空切成格点](lesson:physics.quantum-field-theory.quark-confinement)（lattice），用计算机直接从强作用的理论算。
 
 2001 年起，美国布鲁克海文的实验一直比理论高。2021 年，费米实验室的结果和它合起来，高出$251(59)\times10^{-11}$，是 4.2 个标准差。许多人盼着，这是新粒子。
 

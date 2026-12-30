@@ -309,7 +309,7 @@ $$
 
 这个结论有许多计算和实验支持，还没有对一切模型都证过。边界情况：普适的是指数，不是每一个数。$T_{\mathrm c}$是多少，$t^\beta$前面的系数是多少，仍旧各是各的。
 
-并块的想法，卡达诺夫 1966 年就提了出来。1971 年，威尔逊（Kenneth Wilson）把它变成一套能一步步算下去的办法。1972 年，他和费希尔（Michael Fisher）写了一篇短文，题目叫《3.99 维里的临界指数》。
+并块的想法，卡达诺夫 1966 年就提了出来。1971 年，威尔逊（Kenneth Wilson）把它变成一套能一步步算下去的办法。1972 年，他和费希尔（Michael Fisher）写了一篇短文，题目叫《3.99 维里的临界指数》。1973 年，他又[把强作用搬上格子](lesson:physics.quantum-field-theory.quark-confinement)。
 
 维数一旦可以写进式子，就不必是整数。照[金兹堡判据](lesson:physics.condensed-matter.landau-theory#thm-ginzburg-criterion)的算法，维数大于 4 时，越靠近临界点，起伏越不要紧。那里朗道理论的指数是对的，他们就从四维往下只走一点点。
 
