@@ -3,9 +3,11 @@
 // 单独运行：npx tsx tools/verify/math.number-theory.partial-summation.ts
 //
 // p1 主项直接代入；真数用逐对求最大公因数，数分母 2 到 1000 的既约真分数，顺带核「不超过 1/2 的有 152096 个」。
-// p2 一天一天、一只一只地数铃声；再用 19 次除法的办法算一遍。
-// p3 C、D 由条件推得出（两个前缀和相减）；A、B、E 各找一个满足同一条件的函数，让结论不成立。
-//    数值上把 τ 筛到二百万，看条件里的常数有界、改造过的函数仍然有界、五个结论各自成不成立。
+// p2 （1）一天一天、一只一只地数铃声；再用 19 次除法的办法算一遍。
+//    （2）由平均数的公式解出天数；再从头一天起真的逐日累计，找平均数头一回到 12 的那天。两样都留两位有效数字。
+// p3 A 由反证推得出：每个 n 都至多 ln n + 1 时，总和比公式少 (2γ − 1)x。C、D 由两个前缀和相减。
+//    B、E 各找一个取正整数值（B 的头一项是 0）、满足同一条件的函数，让结论不成立。
+//    数值上算到二百万，看条件里的常数有界、改造过的函数仍然有界。
 // p4 反解 6/π² = k/250；第（2）问 k 从 1 到 250 逐个试。
 //
 // 另外核讲解、例题（checkLesson）和解答、难题、思考题（checkOtherNumbers）里的数，不对时直接抛错。
@@ -45,6 +47,21 @@ function rings(days: number): number {
   return byDay;
 }
 
+/** p2（2）：住多少年，平均每天才响 target 次，留两位有效数字。 */
+function yearsUntil(target: number): number {
+  const twoDigits = (days: number): number => Number((days / 365).toPrecision(2));
+  const byFormula = Math.exp(target - (2 * GAMMA - 1));
+  const tau = tauTable(200000);
+  let s = 0;
+  let day = 0;
+  do s += tau[++day] as number;
+  while (s < target * day);
+  // 解答里的两个数：公式给出约 13.95 万天；真的数，是住满 382 年又 10 天
+  check(Math.round(byFormula / 100) === 1395 && day === 382 * 365 + 10, 'p2：天数');
+  check(twoDigits(byFormula) === twoDigits(day), 'p2：公式和真的数不一样');
+  return twoDigits(day);
+}
+
 /** τ(1), …, τ(limit)，下标从 0 起，第 0 个是 0。 */
 function tauTable(limit: number): Float64Array {
   const t = new Float64Array(limit + 1);
@@ -82,19 +99,25 @@ function derivable(): number[] {
   for (const x of [1e2, 1e4, 1e6]) for (let n = x; n <= x + x ** 0.4; n++) bumped[n] = (bumped[n] as number) + x ** 0.1;
   check(worst(bumped) < 3, 'p3：改造以后条件仍然成立');
   const out: number[] = [];
-  // A：素数处永远是 2。B：τ(n)/ln n 沿前若干个素数的乘积无界增大。
-  let last = 0;
-  for (let n = limit; n > limit - 100; n--) last = Math.max(last, tau[n] === 2 ? 1 : 0);
-  check(last === 1, 'p3：两百万附近有素数');
-  const ratios: number[] = [];
-  let primorial = 1;
-  let count = 1;
-  for (const p of [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37]) {
-    primorial *= p;
-    count *= 2;
-    ratios.push(count / Math.log(primorial));
+  // A：假如从头起每个 n 都至多 ln n + 1，总和离公式就差出 (2γ − 1)x，除以 √x 没有上界。
+  let most = 0;
+  const gaps: number[] = [];
+  let above = 0;
+  for (let n = 1; n <= limit; n++) {
+    most += Math.log(n) + 1;
+    if ((tau[n] as number) > Math.log(n) + 1) above++;
+    if ([2e2, 2e4, 2e6].includes(n)) gaps.push((main(n) - most) / n);
   }
-  check(ratios.slice(2).every((r, i) => r > (ratios[i + 1] as number)) && (ratios.at(-1) as number) > 100, 'p3：B 不成立');
+  check(Math.abs((gaps.at(-1) as number) - (2 * GAMMA - 1)) < 1e-4 && above > limit / 10, 'p3：A');
+  out.push(1);
+  // B：g(n) = ⌊S(n)⌋ − ⌊S(n − 1)⌋，S 是主项。满足同一条件，却没有一处低于 (ln n)/2。
+  const smooth = new Float64Array(limit + 1);
+  for (let n = 1; n <= limit; n++) smooth[n] = Math.floor(main(n)) - (n > 1 ? Math.floor(main(n - 1)) : 0);
+  check(worst(smooth) <= 1 && smooth.every((g, n) => n === 0 || g >= Math.log(n) / 2), 'p3：B 的反例');
+  // E 的反例照解答的写法再造一个：n = 4^k 处添 2^k，添的总数不超过 2√x
+  const spiked = tau.slice();
+  for (let k = 0; 4 ** k <= limit; k++) spiked[4 ** k] = (spiked[4 ** k] as number) + 2 ** k;
+  check(worst(spiked) < 3.2, 'p3：E 的反例仍然满足条件');
   // C：f(n) = S(n) − S(n − 1) = O(ln n) + O(√n)。D：√x·ln x + O(√x) 除以 √x·ln x。
   let c = 0;
   for (let n = 1; n <= limit; n++) c = Math.max(c, (bumped[n] as number) / Math.sqrt(n));
@@ -183,19 +206,12 @@ function checkLesson(): void {
   // 240 个因数是最多的，可是这样的数有五个，720720 是其中最小的
   const champions = range(million).filter((n) => tau[n] === largest);
   check(largest === 240 && champions.join() === '720720,831600,942480,982800,997920', '例 1：因数最多的');
-  // 惠更斯的表
-  const age = [3, 11, 21, 31, 41, 51, 61, 71, 81];
-  const died = [36, 24, 15, 9, 6, 4, 3, 2, 1];
-  const cumulative = died.map((_, i) => add(died.slice(0, i + 1)));
-  check(cumulative.join() === '36,60,75,84,90,94,97,99,100', '累计死去的人数');
-  const byPerson = add(age.map((a, i) => a * (died[i] as number)));
-  const deducted = add(age.slice(1).map((a, i) => (a - (age[i] as number)) * (cumulative[i] as number)));
-  check(byPerson === 1822 && deducted === 6278 && 8100 - deducted === byPerson, '两种加法');
-  // 同一封信里 26 岁的一行：还活着的 25 人，平均还能活 19 年零 4 个月（审查报告建议换成这一行）
+  // 惠更斯的信里 26 岁的一行：还活着的 25 人，平均还能活 19 年零 4 个月
   const left = [9, 6, 4, 3, 2, 1];
   const years = add(left.map((d, i) => d * (5 + 10 * i)));
   const gone = left.map((_, i) => add(left.slice(0, i + 1)));
-  check(gone.join() === '9,15,19,22,24,25' && years === 485 && 25 * 55 - 10 * add(gone.slice(0, 5)) === years, '26 岁的一行');
+  check(gone.join() === '9,15,19,22,24,25' && years === 485 && 10 * add(gone.slice(0, 5)) === 890 && 25 * 55 - 890 === years, '26 岁的一行');
+  check((Math.log(million) ** Math.LN2).toFixed(1) === '6.2', '典型的因数个数');
   // 倒数之和、对数之和，x 也取整数右边一点和左边一点
   let h = 0;
   let logs = 0;
@@ -269,6 +285,9 @@ function checkOtherNumbers(): void {
     worstM = Math.max(worstM, Math.abs(m));
   }
   check(plus === 304069 && minus === 303857 && worstM === 1, 'p5');
+  let fractions = 0;
+  for (let d = 1; d <= million; d++) fractions += (million % d) / d;
+  near(fractions / million, 1 - GAMMA, 2e-4, 'p5：μ 换成 1，零头之和');
   // p6
   const remainders = (n: number, from = 1): number => {
     let r = 0;
@@ -280,6 +299,18 @@ function checkOtherNumbers(): void {
   near(remainders(million) / million ** 2, c, 2e-6, 'p6：极限');
   near(remainders(million, million / 2 + 1) / million ** 2, 1 / 8, 1e-5, 'p6：大的一半');
   near(1 / 16 / (1 / 4 - c), 0.862, 5e-4, 'p6：占了几成');
+  near(1 / 4 / c, 1.4, 0.01, 'p6：估多了四成');
+  // R 不动的地方恰是 2 的幂，减少 1 的地方恰是完全数（到三千）
+  const same: number[] = [];
+  const less: number[] = [];
+  for (let n = 2, before = remainders(1); n <= 3000; n++) {
+    const now = remainders(n);
+    if (now === before) same.push(n);
+    if (now === before - 1) less.push(n);
+    before = now;
+  }
+  check(same.join() === '2,4,8,16,32,64,128,256,512,1024,2048' && less.join() === '6,28,496', 'p6：不动和减少 1');
+  check([15, 16, 31, 32, 5, 6, 27, 28].map((n) => remainders(n)).join() === '36,36,167,167,4,3,125,124', 'p6：举的例子');
   // p7：Δ 在整数处的值
   const tau = tauTable(1e7);
   let s = 0;
@@ -298,6 +329,17 @@ function checkOtherNumbers(): void {
   check([...at.values()].map((d) => d.toFixed(1)).join() === '12.0,92.1,128.4', 'p7：三个数');
   check([...at].map(([x, d]) => (Math.log(d) / Math.log(x)).toFixed(3)).join() === '0.180,0.327,0.351', 'p7：三个指数');
   check(rows.join() === '8.8/35.5,15.0/85.2,26.1/169.2,45.9/296.6', `p7：表 ${rows.join()}`);
+  // 克拉默 1922：平均误差和 N^{1/4} 的比趋于 √(ζ(3/2)⁴ / (6π²ζ(3)))，约 0.809；在 10^7 处是 0.816
+  let zeta32 = 2 / Math.sqrt(1e6 + 0.5);
+  let zeta3 = 0;
+  for (let n = 1e6; n >= 1; n--) {
+    zeta32 += n ** -1.5;
+    zeta3 += n ** -3;
+  }
+  check(Math.sqrt(zeta32 ** 4 / (6 * Math.PI ** 2 * zeta3)).toFixed(3) === '0.809', 'p7：克拉默的常数');
+  check((Math.sqrt(squares / 1e7) / 1e7 ** 0.25).toFixed(3) === '0.816', 'p7：平均误差和 N^{1/4} 的比');
+  const slopes = [35.5, 85.2, 169.2].map((e, i) => Math.log10(([85.2, 169.2, 296.6][i] as number) / e).toFixed(2));
+  check(slopes.join() === '0.38,0.30,0.24', 'p7：最大误差一格一格的指数');
   check((131 / 416).toFixed(4) === '0.3149' && (295 / 949).toFixed(4) === '0.3109', 'p7：纪录');
   // p8
   let first = 0;
@@ -317,8 +359,8 @@ export const verification: Verification = {
   lesson: 'math.number-theory.partial-summation',
   notes: {
     p1: '主项代入 1000；真数逐对求最大公因数来数。',
-    p2: '逐日逐只数铃声；另用 19 次除法。',
-    p3: 'C、D 由两个前缀和相减推出；A、B、E 各给出满足条件的反例。',
+    p2: '（1）逐日逐只数铃声；另用 19 次除法。（2）公式反解；另逐日累计到平均数头一回满 12。',
+    p3: 'A 反证，C、D 由两个前缀和相减推出；B、E 各给出满足条件的反例。',
     p4: '反解比例；对数从 1 到 250 逐个试。',
   },
   compute() {
@@ -326,7 +368,7 @@ export const verification: Verification = {
     checkOtherNumbers();
     return {
       p1: { type: 'tuple', value: goodwyn(1000) },
-      p2: { type: 'number', value: rings(365) },
+      p2: { type: 'tuple', value: [rings(365), yearsUntil(12)] },
       p3: { type: 'choice', value: derivable() },
       p4: { type: 'tuple', value: chartres() },
     };
