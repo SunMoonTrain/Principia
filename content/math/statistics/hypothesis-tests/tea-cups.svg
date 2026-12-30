@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 262" width="640" height="262" font-size="14" fill="currentColor">
+  <!-- 先奶的四杯在八个位置里的 70 种排法，一种一个圆点，按和她挑的四杯重了几杯分成五行：1、16、36、16、1。横向间距 12，行距 36。 -->
+  <text x="20" y="26">她挑的四杯里，对了几杯</text>
+  <text x="620" y="26" text-anchor="end">排法的种数</text>
+  <g>
+    <text x="20" y="65">对 4 杯</text>
+    <text x="20" y="101">对 3 杯</text>
+    <text x="20" y="137">对 2 杯</text>
+    <text x="20" y="173">对 1 杯</text>
+    <text x="20" y="209">对 0 杯</text>
+  </g>
+  <g text-anchor="end">
+    <text x="620" y="65">1</text>
+    <text x="620" y="101">16</text>
+    <text x="620" y="137">36</text>
+    <text x="620" y="173">16</text>
+    <text x="620" y="209">1</text>
+  </g>
+  <g style="fill: var(--accent, #2563eb)">
+    <circle cx="110" cy="60" r="4.5"/>
+  </g>
+  <g>
+    <circle cx="110" cy="96" r="4"/><circle cx="122" cy="96" r="4"/><circle cx="134" cy="96" r="4"/><circle cx="146" cy="96" r="4"/><circle cx="158" cy="96" r="4"/><circle cx="170" cy="96" r="4"/><circle cx="182" cy="96" r="4"/><circle cx="194" cy="96" r="4"/><circle cx="206" cy="96" r="4"/><circle cx="218" cy="96" r="4"/><circle cx="230" cy="96" r="4"/><circle cx="242" cy="96" r="4"/><circle cx="254" cy="96" r="4"/><circle cx="266" cy="96" r="4"/><circle cx="278" cy="96" r="4"/><circle cx="290" cy="96" r="4"/>
+    <circle cx="110" cy="132" r="4"/><circle cx="122" cy="132" r="4"/><circle cx="134" cy="132" r="4"/><circle cx="146" cy="132" r="4"/><circle cx="158" cy="132" r="4"/><circle cx="170" cy="132" r="4"/><circle cx="182" cy="132" r="4"/><circle cx="194" cy="132" r="4"/><circle cx="206" cy="132" r="4"/><circle cx="218" cy="132" r="4"/><circle cx="230" cy="132" r="4"/><circle cx="242" cy="132" r="4"/><circle cx="254" cy="132" r="4"/><circle cx="266" cy="132" r="4"/><circle cx="278" cy="132" r="4"/><circle cx="290" cy="132" r="4"/><circle cx="302" cy="132" r="4"/><circle cx="314" cy="132" r="4"/><circle cx="326" cy="132" r="4"/><circle cx="338" cy="132" r="4"/><circle cx="350" cy="132" r="4"/><circle cx="362" cy="132" r="4"/><circle cx="374" cy="132" r="4"/><circle cx="386" cy="132" r="4"/><circle cx="398" cy="132" r="4"/><circle cx="410" cy="132" r="4"/><circle cx="422" cy="132" r="4"/><circle cx="434" cy="132" r="4"/><circle cx="446" cy="132" r="4"/><circle cx="458" cy="132" r="4"/><circle cx="470" cy="132" r="4"/><circle cx="482" cy="132" r="4"/><circle cx="494" cy="132" r="4"/><circle cx="506" cy="132" r="4"/><circle cx="518" cy="132" r="4"/><circle cx="530" cy="132" r="4"/>
+    <circle cx="110" cy="168" r="4"/><circle cx="122" cy="168" r="4"/><circle cx="134" cy="168" r="4"/><circle cx="146" cy="168" r="4"/><circle cx="158" cy="168" r="4"/><circle cx="170" cy="168" r="4"/><circle cx="182" cy="168" r="4"/><circle cx="194" cy="168" r="4"/><circle cx="206" cy="168" r="4"/><circle cx="218" cy="168" r="4"/><circle cx="230" cy="168" r="4"/><circle cx="242" cy="168" r="4"/><circle cx="254" cy="168" r="4"/><circle cx="266" cy="168" r="4"/><circle cx="278" cy="168" r="4"/><circle cx="290" cy="168" r="4"/>
+    <circle cx="110" cy="204" r="4"/>
+  </g>
+  <text x="20" y="246">一共 70 种排法。次序真正打乱、她又在瞎猜时，每个圆点的机会都是七十分之一。</text>
+</svg>
