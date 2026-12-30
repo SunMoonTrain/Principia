@@ -43,6 +43,23 @@ function throwDiscs(n: number, r: number, times: number): number {
   return hits / times;
 }
 
+/**
+ * 一个原子照直穿过一层随机撒着原子的气，数中心线扫到几个靶子，重复 times 次取平均。
+ * 靶子是截面积 area 的小圆，气每单位体积 n 个，厚 depth；只在一根比靶子宽的方管里撒。
+ */
+function throughGas(n: number, depth: number, area: number, times: number): number {
+  const rnd = random(19510413);
+  const side = 4 * Math.sqrt(area);
+  const count = Math.round(n * side * side * depth);
+  let hits = 0;
+  for (let k = 0; k < times; k++)
+    for (let i = 0; i < count; i++) {
+      const [x, y] = [(rnd() - 0.5) * side, (rnd() - 0.5) * side];
+      if (Math.PI * (x * x + y * y) < area) hits++;
+    }
+  return hits / times;
+}
+
 type Fate = 'level' | 'colder' | 'hotter';
 
 /**
@@ -128,9 +145,9 @@ function closest(mass: number, v: number, b: number, r: number): number {
 export const verification: Verification = {
   lesson: 'physics.astrophysics.cluster-relaxation',
   notes: {
-    p1: '两个单位圆面各撒 300 颗半径 0.002 的星，正面叠过去数撞上的对数，600 次平均；和「对数 × 两星面积比」相符以后，按同一比例换到题面的数。',
+    p1: '两个单位圆面各撒 300 颗半径 0.002 的星，正面叠过去数撞上的对数，600 次平均；和「对数 × 两星面积比」相符以后，按同一比例换到题面的数。原子穿过气层：在薄一万倍的气里随机撒原子数中了几个靶子，再按厚度换回去。',
     p2: '两只箱子一步步走，里面热容取 −1、−3，外面取 1.2、2、10 倍；送的能量取三种大小。另外拿外面热容小于里面的一组作对照（会停下来），确认「大过」这个条件用得上。',
-    p3: '起初的能量不变、维里平衡定大小，弛豫时间按星数乘来回一趟算，用掉的时间辛普森求和；步数加倍，结果不变。',
+    p3: '起初的能量不变、维里平衡定大小，弛豫时间按星数乘来回一趟算，用掉的时间辛普森求和；步数加倍，结果不变。再用小步直接走一遍连续漏的方程，相符。',
     p4: '两颗太阳的相对轨道数值积分，二分出最近距离正好两倍半径的横向距离，截面不用现成的公式；对数按「每颗每年撞几次 × 颗数 ÷ 2」。',
   },
   compute() {
@@ -138,7 +155,12 @@ export const verification: Verification = {
     const thrown = throwDiscs(300, 0.002, 600);
     const share = 4 * 0.002 ** 2;
     check(Math.abs(thrown / (300 * 300 * share) - 1) < 0.05, 'p1 撞上的对数是对数乘 (2r/R)²');
-    const p1 = 1e11 * 1e11 * 4 * (R_SUN / 3e20) ** 2;
+    const pairs = 1e11 * 1e11 * 4 * (R_SUN / 3e20) ** 2;
+    // 每立方厘米 1 个，即每立方米 1e6 个；气层取原来的万分之一，平均该中 100 个
+    const thin = throughGas(1e6, 1e19 / 1e4, 1e-19, 200);
+    const atom = (1e19 * 1e-19) / 1e-6; // 扫过的体积 ÷ 每个原子占的体积
+    check(Math.abs((thin * 1e4) / atom - 1) < 0.03, 'p1 原子撞的次数');
+    const p1 = [pairs, atom / 1e4];
 
     // p2
     let allRun = true;
@@ -157,7 +179,18 @@ export const verification: Verification = {
     const full = leak(0, 2000);
     check(Math.abs(leak(0, 4000).time / full.time - 1) < 1e-8, 'p3 步数够多');
     const p3 = [quarter.relax, (full.time * 4e7) / 1e8];
-    // 另一种读法：每过整整一个弛豫时间，一次漏掉 1%。得 11.57，和标准答案差 1.2%，看题面、容差容不容得下
+    // 再用小步直接走一遍连续漏的方程，和上面的积分对
+    let [left, clock] = [1, 0];
+    while (left > 1e-3) {
+      const dt = 1e-4 * leak(left, 2).relax;
+      const mid = left - (0.01 * left * dt) / (2 * leak(left, 2).relax);
+      left -= (0.01 * mid * dt) / leak(mid, 2).relax;
+      clock += dt;
+    }
+    check(Math.abs(clock / full.time - 1) < 1e-3, 'p3 两种算法一致');
+    // 剩 100 颗时还剩的日子占全程多少，等于（1）的答案（题面不计分的一句）
+    check(Math.abs((full.time - quarter.time) / full.time - quarter.relax) < 1e-6, 'p3 剩下的日子');
+    // 题面写明是连续漏。一批一批地漏（每过整整一个弛豫时间，一次漏掉 1%）得 11.57，在容差里也判对
     const jumps = 0.4 / (1 - 0.99 ** 3.5);
     check(jumps > 11.5 && jumps < 11.6, "p3（2）一批一批漏的读法约 11.57");
 
@@ -176,7 +209,7 @@ export const verification: Verification = {
 
     if (process.env.VT_DEBUG) console.log({ p1, thrown, p3, p4, focus: (lo / (2 * R_SUN)) ** 2, members, mass });
     return {
-      p1: { type: 'number', value: p1 },
+      p1: { type: 'tuple', value: p1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'tuple', value: p3 },
       p4: { type: 'tuple', value: p4 },
