@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 296" width="640" height="296" font-size="14" fill="currentColor">
+  <!-- 107 人里抽 55 人用药，死去的 18 人里有 k 个落在用药组的分法所占的比例，k 从 0 到 18。柱心 x = 70 + 29k，底线 y = 230，1% 高 8.5 像素。 -->
+  <text x="20" y="22">占所有分法的百分之几</text>
+  <g fill="none" stroke="currentColor" stroke-width="1.4">
+    <path d="M50 40 L50 230 L612 230" />
+    <path d="M45 187.5 L50 187.5 M45 145 L50 145 M45 102.5 L50 102.5 M45 60 L50 60" />
+  </g>
+  <g text-anchor="end">
+    <text x="40" y="235">0</text>
+    <text x="40" y="150">10</text>
+    <text x="40" y="65">20</text>
+  </g>
+  <g fill-opacity="0.35">
+    <rect x="205" y="213.8" width="20" height="16.2" />
+    <rect x="234" y="186.2" width="20" height="43.8" />
+    <rect x="263" y="140.2" width="20" height="89.8" />
+    <rect x="292" y="88.9" width="20" height="141.1" />
+    <rect x="321" y="58.7" width="20" height="171.3" />
+    <rect x="350" y="68.8" width="20" height="161.2" />
+    <rect x="379" y="112.8" width="20" height="117.2" />
+    <rect x="408" y="164.6" width="20" height="65.4" />
+    <rect x="437" y="202.4" width="20" height="27.6" />
+    <rect x="466" y="221.4" width="20" height="8.6" />
+    <rect x="495" y="228.1" width="20" height="1.9" />
+    <rect x="524" y="229.7" width="20" height="0.3" />
+  </g>
+  <g style="fill: var(--accent, #2563eb)">
+    <rect x="118" y="229.9" width="20" height="0.1" />
+    <rect x="147" y="229.1" width="20" height="0.9" />
+    <rect x="176" y="225.6" width="20" height="4.4" />
+    <text x="120" y="174" text-anchor="middle">真的抽到这里</text>
+  </g>
+  <path d="M150 182 L180 218" fill="none" stroke-width="1.6" style="stroke: var(--accent, #2563eb)" />
+  <g text-anchor="middle">
+    <text x="70" y="250">0</text>
+    <text x="128" y="250">2</text>
+    <text x="186" y="250" style="fill: var(--accent, #2563eb)">4</text>
+    <text x="244" y="250">6</text>
+    <text x="302" y="250">8</text>
+    <text x="360" y="250">10</text>
+    <text x="418" y="250">12</text>
+    <text x="476" y="250">14</text>
+    <text x="534" y="250">16</text>
+    <text x="592" y="250">18</text>
+    <text x="331" y="278">18 个死去的人里，分在用药组的有几个</text>
+  </g>
+</svg>
