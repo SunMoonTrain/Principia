@@ -1,7 +1,7 @@
 // 独立验算 physics.astrophysics.stellar-spectra 的 p1–p4（简单题、中等题）。
 // 不套讲解的「光度等于半径平方乘温度四次方」「两种粒子个数之比」现成式子：光度由普朗克谱数值积分得到，再二分半径；
 // 电离平衡由各种粒子的平动态数目加电荷守恒之外给定的电子压强逐级算；氦的份额用逐态相加的配分函数，二分温度；
-// 看得见的星由蒙特卡罗撒点计数，再和体积之比对。
+// 挡光由光一小段一小段穿过去逐步积分；看得见的星由蒙特卡罗撒点计数，再和体积之比对。
 // 单独运行：npx tsx tools/verify/physics.astrophysics.stellar-spectra.ts
 
 import { fileURLToPath } from 'node:url';
@@ -33,15 +33,22 @@ const CaI: Levels = [[0, 1], [1.89, 9], [2.52, 15], [2.71, 5], [2.93, 3], [3.91,
 const CaII: Levels = [[0, 2], [1.697, 10], [3.142, 6], [6.47, 2], [7.05, 10]];
 const CaIII: Levels = [[0, 1]];
 
-/** 电子压强 Pe、温度 T 下，处在最低能级上的一次电离钙占全部钙的几成。 */
-function groundCaPlus(T: number, Pe: number): number {
+/** 电子压强 Pe、温度 T 下，钙没有丢、丢一个、丢两个电子的各占几成。 */
+function calcium(T: number, Pe: number): [number, number, number] {
   const ne = Pe / (kB * T);
   const perElectron = (2 * ((2 * Math.PI * me * kB * T) / h ** 2) ** 1.5) / ne;
   const boltz = (E: number) => Math.exp((-E * eV) / (kB * T));
   const w0 = z(CaI, T);
   const w1 = z(CaII, T) * perElectron * boltz(6.11);
   const w2 = z(CaIII, T) * perElectron ** 2 * boltz(6.11 + 11.87);
-  return 2 * ((perElectron * boltz(6.11)) / (w0 + w1 + w2));
+  const all = w0 + w1 + w2;
+  return [w0 / all, w1 / all, w2 / all];
+}
+
+/** 由最低能级往上跳、吸收波长 nm（纳米）的光，是哪一种钙办得到的：0 是完整的，1 是丢了一个电子的。 */
+function whoAbsorbs(nm: number): number[] {
+  const E = (h * c) / (nm * 1e-9) / eV;
+  return [CaI, CaII].flatMap((levels, i) => (levels.some(([e]) => e > 0 && Math.abs(e - E) < 0.03) ? [i] : []));
 }
 
 /** 确定的伪随机数，结果可重复。 */
@@ -68,9 +75,9 @@ export const verification: Verification = {
   lesson: 'physics.astrophysics.stellar-spectra',
   notes: {
     p1: '黑体表面放出的能量由普朗克谱积分，二分半径使总光度是太阳的 0.0135 倍。（1）3100 开；（2）17200 开，再乘 109。常见错法：温度的倍数忘了平方得 0.22、4.2，忘给光度开方得 0.047、0.17，把温度之比倒过来得 0.034、112，都分得开',
-    p2: '钙的三种状态（中性、丢一个、丢两个）逐级按平衡算，各取最低几组能级；每个选项改一样，看处在最低能级上的一次电离钙变成原来的几倍，线粗按吸收者个数的平方根算（上面那层气的总量照题意不变）。A、B 不碰恒星，份额不变。电子压强没给，取 0.15、0.5、1.5、5、15 帕各算一遍，结论一样：只有 E 使线细掉一半以上',
-    p3: '（1）基态 1 种、激发能级 9 种状态，逐态加起来归一，取倒数；（2）二分温度使占比为 5.0e-9。常见错法：漏掉 9 得 16.3 和 12700 上下，分得开；把占比当成和基态之比，差在 1e-8 量级',
-    p4: '（1）能流和 17 秒差距处的太阳一样，二分距离；（2）两种星各在自己的立方体里撒 40 万点数落在看得见的范围里的，换成体积相除，再和逐壳积分的精确值对。常见错法：按平方得 1.2e10、按光度之比得 1.1e5、把倍数的开方当答案 332，都分得开',
+    p2: '两条线各属于哪一种钙，由波长换成能量去对能级表：422.7 纳米只合完整的钙，393.4 纳米只合丢了一个电子的钙，所以 B、C 错。钙的三种状态逐级按平衡算，各取最低几组能级；太阳 5772 开、白的星 12000 开，电子的压强取 0.15 到 15 帕五个值，结论一样：太阳上丢一个的占九成七以上，白的星上丢两个的占九成九以上。钙一样多，K 线的吸收者也少到百分之二以下，所以 A 的「只是因为钙少」错，D 方向反了',
+    p3: '九个状态逐个加出够格的占几成，光一小段一小段穿过气体，逐步积分；第（2）问二分温度，使剩下的光是 0.9。常见错法：漏掉 9 得 1.0 和 8660，分得开；把 e^{-τ} 当成 1-τ 得 8020，照题面的位数一样，算对',
+    p4: '（1）能流和 17 秒差距处的太阳一样，二分距离；（2）0.54 小于 1.3，一颗也没有；（3）两种星各在自己的立方体里撒 40 万点，数落在看得见的范围里的，换成体积相除，再和逐壳积分的精确值对。分步舍入得 3580 到 3700，都判对。常见错法：按光度之比得 11 万倍（填 11）、按平方得 1.2e6，都分得开',
   },
 
   compute() {
@@ -81,24 +88,44 @@ export const verification: Verification = {
     agree(planckFlux(5772) / 5.670374419e-8 / 5772 ** 4, 1, 'p1：普朗克谱积分等于斯特藩-玻尔兹曼', 1e-6);
 
     // ---------- p2 ----------
-    const ratios = [0.15, 0.5, 1.5, 5, 15].map((Pe) => {
-      const now = groundCaPlus(5772, Pe);
-      return [1, 1, groundCaPlus(5772, 10 * Pe) / now, groundCaPlus(5000, Pe) / now, groundCaPlus(12000, Pe) / now];
+    check(whoAbsorbs(422.67).join() === '0' && whoAbsorbs(393.37).join() === '1', 'p2：蓝线属于完整的钙，K 线属于丢了一个电子的钙');
+    const most = (parts: number[]): number => parts.indexOf(Math.max(...parts));
+    const verdicts = [0.15, 0.5, 1.5, 5, 15].map((Pe) => {
+      const sun = calcium(5772, Pe);
+      const white = calcium(12000, Pe);
+      if (process.argv.includes('--show')) console.log(Pe, sun, white);
+      const sameCalciumThinner = white[1] / sun[1] < 0.02; // 钙一样多，吸收者也少得多
+      return [
+        !sameCalciumThinner,
+        whoAbsorbs(393.37).length === 0,
+        whoAbsorbs(422.67)[0] === whoAbsorbs(393.37)[0],
+        most(sun) === 1 && most(white) === 0,
+        most(sun) === 1 && most(white) === 2,
+      ];
     });
-    if (process.argv.includes('--show')) console.log(ratios);
-    const thinner = [0, 1, 2, 3, 4].map((i) => {
-      const verdicts = ratios.map((r) => Math.sqrt(r[i]) < 0.5);
-      check(verdicts.every((v) => v === verdicts[0]), `p2：第 ${i + 1} 项的结论不靠电子压强取多少`);
-      return verdicts[0];
-    });
+    check(verdicts.every((v) => v.join() === verdicts[0].join()), 'p2：结论不靠电子压强取多少');
 
     // ---------- p3 ----------
     const k = 8.617e-5;
     const helium: Levels = [[0, 1], ...Array.from({ length: 9 }, (): [number, number] => [20.96, 1])];
-    const small = (T: number): number => (z(helium, T, k) - 1) / z(helium, T, k);
-    const oneIn = 1 / ((9 * Math.exp(-20.96 / (k * 5800))) / z(helium, 5800, k)) / 1e17;
-    const hot = bisectN((T) => small(T) - 5.0e-9, 5000, 30000, 100);
-    check(small(hot * 1.01) > small(hot), 'p3：温度越高占比越大，二分的方向对');
+    const able = (T: number): number => helium.slice(1).reduce((s, [E, g]) => s + g * Math.exp(-E / (k * T)), 0) / z(helium, T, k);
+    const lost = (T: number): number => {
+      // 走过整层气体的一小段 dx，剩下的光里又被挡掉 tau·dx：dD/dx = tau(1 - D)，四阶龙格-库塔走 200 步
+      const tau = 1.5e27 * able(T) * 1.1e-16;
+      const rate = (D: number): number => tau * (1 - D);
+      const dx = 1 / 200;
+      let D = 0;
+      for (let i = 0; i < 200; i++) {
+        const a = rate(D);
+        const b = rate(D + (a * dx) / 2);
+        const e = rate(D + (b * dx) / 2);
+        D += (dx / 6) * (a + 2 * b + 2 * e + rate(D + e * dx));
+      }
+      return D;
+    };
+    const blocked = 1e7 * lost(5800);
+    const hot = bisectN((T) => lost(T) - 0.1, 5000, 10000, 100);
+    check(lost(hot * 1.01) > lost(hot), 'p3：温度越高挡得越多，二分的方向对');
 
     // ---------- p4 ----------
     const faintest = 1 / 17 ** 2;
@@ -106,14 +133,15 @@ export const verification: Verification = {
     const near = reach(1e-3);
     const far = reach(110);
     const shells = (R: number): number => integrate((r) => 4 * Math.PI * r * r, 0, R);
-    const times = shells(far) / shells(near) / 1e7;
-    agree(visibleVolume(110, faintest, 1.1 * far) / visibleVolume(1e-3, faintest, 1.1 * near) / 1e7, times, 'p4：撒点计数', 1e-2);
+    const times = shells(far) / shells(near) / 1e4;
+    const seen = near < 1.3 ? 0 : NaN;
+    agree(visibleVolume(110, faintest, 1.1 * far) / visibleVolume(1e-3, faintest, 1.1 * near) / 1e4, times, 'p4：撒点计数', 1e-2);
 
     return {
       p1: { type: 'tuple', value: [red, white] },
-      p2: { type: 'choice', value: chosen(thinner) },
-      p3: { type: 'tuple', value: [oneIn, hot] },
-      p4: { type: 'tuple', value: [near, times] },
+      p2: { type: 'choice', value: chosen(verdicts[0]) },
+      p3: { type: 'tuple', value: [blocked, hot] },
+      p4: { type: 'tuple', value: [near, seen, times] },
     };
   },
 };

@@ -320,7 +320,7 @@ glossary:
     en: |
       giant star
     brief: |
-      比光谱型相同的普通恒星大得多、亮得多的星，外层也稀得多。没有这样胀大的叫矮星，太阳就算矮星。
+      比光谱型相同的普通恒星大得多、亮得多的星，外层也稀得多。没有这样胀大的普通恒星叫矮星，太阳就算矮星。
     definedIn: physics.astrophysics.stellar-spectra
     anchor: def-giant-star
   - id: physics.astrophysics.spectroscopic-parallax
@@ -347,7 +347,7 @@ glossary:
     en: |
       Hertzsprung–Russell diagram
     brief: |
-      每颗恒星画成一个点，横着是有效温度，左边热，竖着是光度，上面亮。同样大小的星落在同一条斜线上。
+      每颗恒星画成一个点，横着是有效温度，左边热，竖着是光度，上面亮，都按倍数刻。同样大小的星落在一条斜线上。
     definedIn: physics.astrophysics.stellar-spectra
     anchor: def-hr-diagram
   - id: physics.astrophysics.main-sequence
