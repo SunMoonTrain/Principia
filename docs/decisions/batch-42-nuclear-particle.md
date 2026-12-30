@@ -11,6 +11,10 @@
 - 数和史实的来源：〔算〕用 node 算过；〔原〕打开原文或原单位的网页读到；〔搜〕只看到搜索给的摘要；〔记〕自己记得，没有核到。写稿时〔搜〕〔记〕都要再核。没有标的核质量、半衰期、能级是通行表里的数，凭记忆写，写稿时照表再抄一遍。
 - 层级是页面上的「第 N 层」，用只读脚本照全站现在 842 节的文件头试算，落盘时以构建为准。
 
+写到后面几节时已经变了的（压过后面的正文）：
+
+- `decay-chains` 已写完（6009 字、116 分钟）：锚点 `def-isotope`、`def-activity`、`def-decay-chain`、`thm-two-links`、`thm-in-step`、`def-secular-equilibrium`、`thm-isochron`、`def-isochron`、`thm-lead-isochron`。同位素、质量数、活度、衰变常数在这里进表，别的领域提到「同位素」「质量数」的旧小节有二十几节，收尾时照规矩 C 一起补标。`radiation-dose` 接 `#def-activity`、`#thm-two-links`；`reactor-kinetics` 接 `#thm-in-step` 和「有洞的桶」；`beta-spectrum` 写成后回这里给「β 衰变」补标，这里没有提中微子；`valley-of-stability` 别重问铋-209 和失踪的第四家；`neutron-capture` 留着用铀的两种同位素之比往回推年纪。第 1 题答案是 A、E。3.4 要改：卖掉的那幅是《以马忤斯的门徒》；维苏威的石头里困住的气不是空气（306.9 倍，不是 295.5）。
+
 ## 0. 一页摘要
 
 - **21 节，约 2484 分钟，41.4 小时。** 每节 112 到 124 分钟。第 16 到 42 层，全站最深不变。
