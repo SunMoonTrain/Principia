@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 306" width="640" height="306" font-size="14" fill="currentColor">
+  <text x="44" y="24">推之前</text>
+  <line x1="44" y1="36" x2="600" y2="36" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="44" y1="92" x2="600" y2="92" stroke="currentColor" stroke-width="1.4"/>
+  <rect x="32" y="37" width="12" height="54" fill="currentColor" opacity="0.55"/>
+  <path d="M55 47h0.01M55 61h0.01M55 75h0.01M77 52h0.01M77 66h0.01M77 80h0.01M99.1 47h0.01M99.1 61h0.01M99.1 75h0.01M121.1 52h0.01M121.1 66h0.01M121.1 80h0.01M143.1 47h0.01M143.1 61h0.01M143.1 75h0.01M165.2 52h0.01M165.2 66h0.01M165.2 80h0.01M187.2 47h0.01M187.2 61h0.01M187.2 75h0.01M209.2 52h0.01M209.2 66h0.01M209.2 80h0.01M231.3 47h0.01M231.3 61h0.01M231.3 75h0.01M253.3 52h0.01M253.3 66h0.01M253.3 80h0.01M275.3 47h0.01M275.3 61h0.01M275.3 75h0.01M297.4 52h0.01M297.4 66h0.01M297.4 80h0.01M319.4 47h0.01M319.4 61h0.01M319.4 75h0.01M341.4 52h0.01M341.4 66h0.01M341.4 80h0.01M363.5 47h0.01M363.5 61h0.01M363.5 75h0.01M385.5 52h0.01M385.5 66h0.01M385.5 80h0.01M407.5 47h0.01M407.5 61h0.01M407.5 75h0.01M429.6 52h0.01M429.6 66h0.01M429.6 80h0.01M451.6 47h0.01M451.6 61h0.01M451.6 75h0.01M473.6 52h0.01M473.6 66h0.01M473.6 80h0.01M495.7 47h0.01M495.7 61h0.01M495.7 75h0.01M517.7 52h0.01M517.7 66h0.01M517.7 80h0.01M539.7 47h0.01M539.7 61h0.01M539.7 75h0.01M561.8 52h0.01M561.8 66h0.01M561.8 80h0.01M583.8 47h0.01M583.8 61h0.01M583.8 75h0.01" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.75"/>
+
+  <text x="44" y="116">1 秒以后</text>
+  <line x1="152" y1="112" x2="169" y2="112" stroke="currentColor" stroke-width="2"/>
+  <path d="M174 112L166 107.5L166 116.5Z"/>
+  <text x="181" y="117">活塞 100</text>
+  <text x="478" y="117" text-anchor="end" style="fill:var(--warn, #c2410c)">激波 408</text>
+  <line x1="485" y1="112" x2="570" y2="112" stroke="var(--warn, #c2410c)" stroke-width="2"/>
+  <path d="M575 112L567 107.5L567 116.5Z" style="fill:var(--warn, #c2410c)"/>
+  <line x1="44" y1="126" x2="600" y2="126" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="44" y1="182" x2="600" y2="182" stroke="currentColor" stroke-width="1.4"/>
+  <rect x="140" y="127" width="12" height="54" fill="currentColor" opacity="0.55"/>
+  <line x1="485" y1="120" x2="485" y2="188" stroke="var(--warn, #c2410c)" stroke-width="2.4"/>
+  <path d="M160.3 137h0.01M160.3 151h0.01M160.3 165h0.01M177 142h0.01M177 156h0.01M177 170h0.01M193.6 137h0.01M193.6 151h0.01M193.6 165h0.01M210.2 142h0.01M210.2 156h0.01M210.2 170h0.01M226.9 137h0.01M226.9 151h0.01M226.9 165h0.01M243.5 142h0.01M243.5 156h0.01M243.5 170h0.01M260.1 137h0.01M260.1 151h0.01M260.1 165h0.01M276.8 142h0.01M276.8 156h0.01M276.8 170h0.01M293.4 137h0.01M293.4 151h0.01M293.4 165h0.01M310 142h0.01M310 156h0.01M310 170h0.01M326.7 137h0.01M326.7 151h0.01M326.7 165h0.01M343.3 142h0.01M343.3 156h0.01M343.3 170h0.01M359.9 137h0.01M359.9 151h0.01M359.9 165h0.01M376.6 142h0.01M376.6 156h0.01M376.6 170h0.01M393.2 137h0.01M393.2 151h0.01M393.2 165h0.01M409.9 142h0.01M409.9 156h0.01M409.9 170h0.01M426.5 137h0.01M426.5 151h0.01M426.5 165h0.01M443.1 142h0.01M443.1 156h0.01M443.1 170h0.01M459.8 137h0.01M459.8 151h0.01M459.8 165h0.01M476.4 142h0.01M476.4 156h0.01M476.4 170h0.01M495.7 137h0.01M495.7 151h0.01M495.7 165h0.01M517.7 142h0.01M517.7 156h0.01M517.7 170h0.01M539.7 137h0.01M539.7 151h0.01M539.7 165h0.01M561.8 142h0.01M561.8 156h0.01M561.8 170h0.01M583.8 137h0.01M583.8 151h0.01M583.8 165h0.01" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.75"/>
+
+  <text x="44" y="216">跟着激波看</text>
+  <line x1="44" y1="230" x2="600" y2="230" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="44" y1="286" x2="600" y2="286" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="485" y1="224" x2="485" y2="292" stroke="var(--warn, #c2410c)" stroke-width="2.4"/>
+  <line x1="587" y1="265" x2="502" y2="265" stroke="var(--accent, #2563eb)" stroke-width="2.4"/>
+  <path d="M497 265L505 260.5L505 269.5Z" style="fill:var(--accent, #2563eb)"/>
+  <text x="542" y="253" text-anchor="middle" style="fill:var(--accent, #2563eb)">进来 408</text>
+  <line x1="473" y1="265" x2="410" y2="265" stroke="var(--accent, #2563eb)" stroke-width="2.4"/>
+  <path d="M405 265L413 260.5L413 269.5Z" style="fill:var(--accent, #2563eb)"/>
+  <text x="439" y="253" text-anchor="middle" style="fill:var(--accent, #2563eb)">出去 308</text>
+</svg>
