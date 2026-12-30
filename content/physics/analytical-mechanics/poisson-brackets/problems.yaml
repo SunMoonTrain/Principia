@@ -56,6 +56,8 @@
 
     强弱相同、自转方向相反时，${\Gamma_1+\Gamma_2=0}$，没有重心，两个漩涡就并排笔直往前走。把盘子竖着插进平静的水里，往前推一下再提出来，水面上留下的一对漩涡就是这样走的。
 
+    这两条直漩涡怎样互相推着走，见[涡量与开尔文环量定理](lesson:physics.continuum-mechanics.kelvin-circulation#thm-vortex-pair)。
+
 - id: p2
   tier: easy
   statement: |
