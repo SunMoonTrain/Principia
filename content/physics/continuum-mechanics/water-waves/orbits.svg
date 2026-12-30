@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" width="660" height="300" font-size="14" fill="currentColor">
+  <path d="M30 94.0L37 93.8L44 93.3L51 92.5L58 91.3L65 89.9L72 88.2L79 86.4L86 84.3L93 82.2L100 80.0L107 77.8L114 75.7L121 73.6L128 71.8L135 70.1L142 68.7L149 67.5L156 66.7L163 66.2L170 66.0L177 66.2L184 66.7L191 67.5L198 68.7L205 70.1L212 71.8L219 73.6L226 75.7L233 77.8L240 80.0L247 82.2L254 84.3L261 86.4L268 88.2L275 89.9L282 91.3L289 92.5L296 93.3L303 93.8L310 94.0" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  <line x1="200" y1="36" x2="238" y2="36" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M246 36L237 40.5L237 31.5Z"/>
+  <text x="192" y="41" text-anchor="end">浪往这边走</text>
+  <g fill="none" stroke="var(--accent, #2563eb)" stroke-width="2">
+    <circle cx="170" cy="80" r="14"/>
+    <circle cx="170" cy="115" r="6.4"/>
+    <circle cx="170" cy="150" r="2.9"/>
+    <circle cx="170" cy="220" r="0.6"/>
+  </g>
+  <path d="M178 66L169 70.5L169 61.5Z" fill="var(--accent, #2563eb)"/>
+  <path d="M175 108.6L168.5 112L168.5 105.2Z" fill="var(--accent, #2563eb)"/>
+  <line x1="60" y1="80" x2="60" y2="220" stroke="currentColor" stroke-width="1.2"/>
+  <line x1="55" y1="80" x2="65" y2="80" stroke="currentColor" stroke-width="1.2"/>
+  <line x1="55" y1="220" x2="65" y2="220" stroke="currentColor" stroke-width="1.2"/>
+  <text x="70" y="155">半个波长</text>
+  <text x="170" y="272" text-anchor="middle">深水：水底在画面以下很远</text>
+  <line x1="370" y1="80" x2="630" y2="80" stroke="currentColor" stroke-width="1.2" stroke-dasharray="6 5"/>
+  <line x1="370" y1="220" x2="630" y2="220" stroke="currentColor" stroke-width="3"/>
+  <line x1="530" y1="36" x2="568" y2="36" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M576 36L567 40.5L567 31.5Z"/>
+  <text x="522" y="41" text-anchor="end">浪往这边走</text>
+  <g fill="none" stroke="var(--accent, #2563eb)" stroke-width="2">
+    <ellipse cx="500" cy="80" rx="34.3" ry="10"/>
+    <ellipse cx="500" cy="126.7" rx="33.5" ry="6.6"/>
+    <ellipse cx="500" cy="173.3" rx="33" ry="3.3"/>
+  </g>
+  <line x1="467.2" y1="217" x2="532.8" y2="217" stroke="var(--accent, #2563eb)" stroke-width="2.4"/>
+  <path d="M508 70L499 74.5L499 65.5Z" fill="var(--accent, #2563eb)"/>
+  <path d="M507 120.1L499 124L499 116.2Z" fill="var(--accent, #2563eb)"/>
+  <path d="M506 170L499 173L499 167Z" fill="var(--accent, #2563eb)"/>
+  <text x="500" y="244" text-anchor="middle">水底</text>
+  <text x="500" y="272" text-anchor="middle">浅水：波长是水深的二十来倍</text>
+</svg>
