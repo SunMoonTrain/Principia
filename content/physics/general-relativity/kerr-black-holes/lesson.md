@@ -116,7 +116,7 @@ $$
 
 轴的转动有两份来历。单是地球的质量，就使飞行的陀螺偏转，这叫作测地效应（geodetic effect），它在轨道面里偏。地球的自转再添上:term[拖曳]{id="physics.general-relativity.frame-dragging"}的一份，偏的方向和轨道面垂直，所以分得开。
 
-2011 年公布了结果，单位是毫角秒每年，$\pm$后面是标准误差：
+2011 年公布了结果，单位是毫角秒每年，$\pm$后面是:term[标准误差]{id="math.statistics.standard-error"}（standard error）：
 
 | | 广义相对论的预言 | 量到的 |
 | --- | --- | --- |
@@ -427,7 +427,7 @@ $$
 
 那一节的两道题现在接得上。第 1 题说，电影里的行星要钟慢上几万倍，黑洞就得转得几乎到极限。那时稳定的圆轨道能挨到:term[视界]{id="physics.general-relativity.event-horizon"}近旁，钟才慢得下来。
 
-第 4 题的 X 射线双星，每秒闪$450$次，黑洞取$6.3$个太阳重。不转动时，最内稳定圆轨道上每秒只有$349$圈，不够快。赤道面上顺着转的自由圆轨道，由$r$的测地线方程解得
+第 4 题的:term[X 射线双星]{id="physics.astrophysics.x-ray-binary"}（X-ray binary），每秒闪$450$次，黑洞取$6.3$个太阳重。不转动时，最内稳定圆轨道上每秒只有$349$圈，不够快。赤道面上顺着转的自由圆轨道，由$r$的测地线方程解得
 
 $$
 \dv\varphi t=\frac{c\sqrt{r_{\mathrm g}}}{r^{3/2}+a\sqrt{r_{\mathrm g}}} .
