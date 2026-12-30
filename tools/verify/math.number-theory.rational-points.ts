@@ -2,12 +2,14 @@
 // 只按题意计算，不读标准答案；比对在 lib.ts 的 runVerification 里做。
 // 单独运行：npx tsx tools/verify/math.number-theory.rational-points.ts
 //
-// p1 用大整数把两边的 44 位数算出来再除以 4，不用「奇数的平方余 1」。题面说的位数、前十位、末位一并核。
+// p1 两种办法：一是用大整数算出两边的 44 位数，逐个除以 3 到 10；二是逐次相乘、每次只留余数。
+//    题面说的位数、前十位，提示里算的末位，一并核。
 // p2 不套勾股数的公式：斜行从小到大，逐个找整数的南行、东行，看路程之比是不是 9 比 5。
+//    第二问把这组的南行、东行对调，直接约分；另用 (m + n) : (m − n) 再算一遍。
 //    原题的 7 比 3 用同一个函数算，放大到南行 10 步，和书上的答案对。
-// p3 有解的三个直接搜出一组解。没有解的两个，在一个范围里搜不到只是旁证，另有证明：
+// p3 有解的三个直接搜出一组解，解答里写的几组解另用大整数代进去。没有解的两个，搜不到只是旁证，另有证明：
 //    A 是 x⁴ + y⁴ = (z³)²，C 是 (x³)⁴ + (y²)⁴ = (z⁵)²，x⁴ + y⁴ = z² 没有正整数解。
-// p4 两种办法：一是照题面只看各位数字之和；二是把每个数字插进每个位置，用大整数试勾股定理。
+// p4 两种办法：一是只看各位数字之和；二是把每个数字插进每个位置，用大整数试勾股定理。
 //
 // 另外核讲解、例题（checkLesson）和难题、思考题（checkHardProblems）里的数，不对时直接抛错。
 
@@ -39,6 +41,20 @@ const isPower = (n: number, k: number): boolean => Math.round(n ** (1 / k)) ** k
 const digitSum = (n: bigint): number => [...String(n)].reduce((s, d) => s + Number(d), 0);
 
 // ---------------------------------------------------------------------------
+// p1
+// ---------------------------------------------------------------------------
+
+/** 1998 年那个式子两边除以 d 的余数：逐次相乘，每次只留余数。 */
+function sidesModulo(d: number): [number, number] {
+  const twelfth = (n: number): number => {
+    let r = 1;
+    for (let k = 0; k < 12; k++) r = (r * (n % d)) % d;
+    return r;
+  };
+  return [(twelfth(3987) + twelfth(4365)) % d, twelfth(4472)];
+}
+
+// ---------------------------------------------------------------------------
 // p2
 // ---------------------------------------------------------------------------
 
@@ -68,16 +84,12 @@ function solvable(): boolean[] {
     const root = squareRoot(n);
     return root !== null && isPower(Number(root), 5);
   };
-  const cubes = (): boolean => {
-    for (let x = 1; x <= 12; x++) if (pairs(12, (y, z) => isPower(x ** 3 + y ** 3 + z ** 3, 3))) return true;
-    return false;
-  };
   return [
     pairs(400, (x, y) => isPower(x ** 4 + y ** 4, 6)),
     pairs(400, (x, y) => isPower(x ** 4 + y ** 4, 3)),
     pairs(40, (x, y) => isTenth(BigInt(x) ** 12n + BigInt(y) ** 8n)),
-    pairs(20, (x, y) => isPower(x ** 3 + y ** 3, 2)),
-    cubes(),
+    pairs(20, (x, y) => isPower(x ** 3 + y ** 3, 4)),
+    pairs(20, (x, y) => isPower(x ** 3 + y ** 3, 5)),
   ];
 }
 
@@ -142,8 +154,12 @@ function checkLesson(): void {
       check((x * x + y * y) % 3n !== 0n || squareRoot((x * x + y * y) / 3n) === null, 'a² + b² = 3c²');
     }
 
+  // 圆 x² + y² = 3 上试的三个横坐标：y² 的分子不是平方数
+  for (const [x, d, rest] of [[1, 1, 2], [3, 2, 3], [8, 5, 11]] as [number, number, number][])
+    check(3 * d * d - x * x === rest && !isPower(rest, 2), '半径 √3 的圆');
+
   // 例 1：过 (0, −4) 的直线
-  for (const [t, x, y] of [[2, 16 / 5, 12 / 5], [4, 32 / 17, 60 / 17]] as [number, number, number][]) {
+  for (const [t, x, y] of [[2, 16 / 5, 12 / 5], [3, 12 / 5, 16 / 5], [4, 32 / 17, 60 / 17]] as [number, number, number][]) {
     check(Math.abs((8 * t) / (1 + t * t) - x) < 1e-12 && Math.abs(t * x - 4 - y) < 1e-12, '例 1：交点');
     check(Math.abs(x * x + y * y - 16) < 1e-12, '例 1：在圆上');
   }
@@ -216,6 +232,17 @@ function checkHardProblems(): void {
     }
   }
 
+  // p7（4）：转 n 次以后分母是 5 的 n 次方；连转 12 次差多少
+  check(String(5n ** 1430n).length === 1000 && String(5n ** 1431n).length === 1001, 'p7：位数');
+  check((360 - 12 * angle).toFixed(3) === '0.118' && (12 * angle).toFixed(3) === '359.882', 'p7：一圈');
+  const other = (2 * Math.atan(41 / 153) * 180) / Math.PI;
+  check((12 * other - 360).toFixed(3) === '0.032', 'p7：41/153');
+  // 前 11 次转到的点，纵坐标变号以后再转一次，恰好回到 (1, 0)
+  let [px, py] = [1n, 0n];
+  for (let k = 0; k < 11; k++) [px, py] = [2911n * px - 1680n * py, 1680n * px + 2911n * py];
+  check(px * px + py * py === 3361n ** 22n && gcd(px, 3361n) === 1n, 'p7：最后一步');
+  check(String(3361n ** 11n).length === 39, 'p7：39 位');
+
   // p8：f(3/2 + h) 的展开在五个点上对一遍，四次式就相等
   const sixteenF = (h: number): number => {
     const x = 1.5 + h;
@@ -224,8 +251,15 @@ function checkHardProblems(): void {
   for (const h of [-2, -1, 0, 1, 2]) {
     check(sixteenF(h) === 16 * h ** 4 + 160 * h ** 3 + 408 * h ** 2 + 296 * h + 1, 'p8：展开');
     check((1 + 148 * h - 4 * h * h) ** 2 - sixteenF(h) === 21488 * h ** 2 - 1344 * h ** 3, 'p8：消项');
+    check((1 + 148 * h + 4 * h * h) ** 2 - sixteenF(h) === 21504 * h ** 2 + 1024 * h ** 3, 'p8：q 取 4，消项');
   }
   check(21488 * 84 === 1343 * 1344 && 3 * 42 + 1343 === 1469, 'p8：h 和 x');
+  // q 取 4：h = −21，x = −39/2，有一条直角边是负的
+  check(21504 === 21 * 1024 && 1.5 - 21 === -39 / 2, 'p8：q 取 4 的 h 和 x');
+  const [m4, n4] = [39n ** 2n - 2n ** 2n, 2n * 39n * -2n];
+  check(m4 === 1517n && n4 === -156n, 'p8：q 取 4 的 m、n');
+  check(m4 * m4 - n4 * n4 === 2276953n && 2n * m4 * n4 === -473304n && m4 * m4 + n4 * n4 === 1525n ** 2n, 'p8：q 取 4 的三边');
+  check(2276953n - 473304n === 1343n ** 2n, 'p8：q 取 4 的两边之和');
   const [m, n] = [1469n ** 2n - 84n ** 2n, 2n * 1469n * 84n];
   check(m === 2150905n && n === 246792n, 'p8：m、n');
   check(m * m - n * n === 4565486027761n && 2n * m * n === LEG && m * m + n * n === HYPOTENUSE, 'p8：三边');
@@ -247,9 +281,9 @@ function checkHardProblems(): void {
 export const verification: Verification = {
   lesson: 'math.number-theory.rational-points',
   notes: {
-    p1: '用大整数算出两边的 44 位数，直接除以 4；位数、前十位、末位也核过',
-    p2: '斜行从小到大逐个找整数的三段路，比 9 比 5 的第一组；7 比 3 的一组和书上的答案对过',
-    p3: 'B、D、E 搜出了解；A、C 在小范围里没有，另由 x⁴ + y⁴ = z² 没有正整数解推出（见文件开头）',
+    p1: '一是用大整数算出两边的 44 位数，逐个除以 3 到 10，二是只留余数逐次相乘；位数、前十位、末位也核过',
+    p2: '斜行从小到大逐个找整数的三段路，比 9 比 5 的第一组，对调两条直角边再约分；7 比 3 的一组和书上的答案对过',
+    p3: 'B、D、E 搜出了解，解答里的几组解也代过；A、C 在小范围里没有，另由 x⁴ + y⁴ = z² 没有正整数解推出（见文件开头）',
     p4: '一是只看除以 9 的余数，二是逐个位置插数字试勾股定理，得数相同',
   },
   compute() {
@@ -265,10 +299,23 @@ export const verification: Verification = {
     const gap = Number(left - right);
     check(gap.toExponential(1) === '1.2e+33' && Math.round(Number(right) / gap / 1e10) === 5, 'p1：相差');
 
+    const divisors = [3, 4, 5, 6, 7, 8, 9, 10];
+    const blind = divisors.filter((d) => left % BigInt(d) === right % BigInt(d));
+    const table = divisors.map(sidesModulo);
+    check(table.every(([l, r], k) => BigInt(l) === left % BigInt(divisors[k] ?? 1) && BigInt(r) === right % BigInt(divisors[k] ?? 1)), 'p1：两种办法');
+    check(table.map(String).join(' ') === '0,1 2,0 1,1 0,4 2,1 2,0 0,1 6,6', 'p1：余数表');
+
     const old = shortestWalk(7, 3);
     check(old.join() === '20,21,29' && (21 * 10) / 20 === 10.5 && (29 * 10) / 20 === 14.5, 'p2：原题');
     const walk = shortestWalk(9, 5);
+    const [south, east, slant] = walk;
+    const common = Number(gcd(BigInt(east + slant), BigInt(south)));
+    const swapped: [number, number] = [(east + slant) / common, south / common];
+    check(swapped[0] * (9 - 5) === swapped[1] * (9 + 5), 'p2：对调以后');
 
+    // 解答里的几组解
+    for (const [x, a, y, b, z, c] of [[4, 4, 4, 4, 8, 3], [2, 3, 2, 3, 2, 4], [9, 3, 18, 3, 9, 4], [8, 3, 8, 3, 4, 5], [3, 3, 6, 3, 3, 5]] as [number, number, number, number, number, number][])
+      check(x ** a + y ** b === z ** c, 'p3：解答里的解');
     const p3 = solvable().flatMap((yes, k) => (yes ? [] : [k + 1]));
 
     const byNines = digitsByNines();
@@ -276,8 +323,8 @@ export const verification: Verification = {
     check(squareRoot(HYPOTENUSE) === 2165017n && squareRoot(4565486027761n + LEG) === 2372159n, 'p4：平方数');
 
     return {
-      p1: { type: 'tuple', value: [Number(left % 4n), Number(right % 4n)] },
-      p2: { type: 'number', value: walk[2] },
+      p1: { type: 'tuple', value: blind },
+      p2: { type: 'tuple', value: [slant, ...swapped] },
       p3: { type: 'choice', value: p3 },
       p4: { type: 'number', value: byNines[0] ?? Number.NaN },
     };
