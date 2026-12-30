@@ -74,3 +74,21 @@ glossary:
       质量和木星差不多、绕恒星一圈不到十天的气体行星。离恒星极近，所以很热。
     definedIn: physics.astrophysics.exoplanet-transits
     anchor: def-hot-jupiter
+  - id: physics.astrophysics.two-body-relaxation
+    zh: |
+      两体弛豫
+    en: |
+      two-body relaxation
+    brief: |
+      靠引力聚着的一群质点，一次次从彼此旁边经过，互相轻拽，慢慢忘掉原来的速度、交换能量。质点越多，通常越慢。
+    definedIn: physics.astrophysics.cluster-relaxation
+    anchor: def-two-body-relaxation
+  - id: physics.astrophysics.gravothermal-catastrophe
+    zh: |
+      引力热灾变
+    en: |
+      gravothermal catastrophe
+    brief: |
+      靠引力聚着的一团，中间丢了热反而更热，外面热容大、追不上，于是热越流越急，中间越缩越密，停不下来。
+    definedIn: physics.astrophysics.cluster-relaxation
+    anchor: def-gravothermal-catastrophe
