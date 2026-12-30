@@ -439,3 +439,39 @@ glossary:
       受试的人、照看他的人和判定结果的人，都不知道他分到哪一组。
     definedIn: math.statistics.randomized-experiments
     anchor: def-double-blinding
+  - id: math.statistics.propagation-of-uncertainty
+    zh: |
+      误差传递
+    en: |
+      propagation of uncertainty
+    brief: |
+      由量到的数的误差，求出由它们算得的量的误差。误差小时，各乘自己的斜率，不相关的就平方相加再开方。
+    definedIn: math.statistics.measurement-errors
+    anchor: def-propagation
+  - id: math.statistics.systematic-error
+    zh: |
+      系统误差
+    en: |
+      systematic error
+    brief: |
+      各次都一样、或照同一个方式偏的那一份误差。重复多少次也不会互相抵消。几家共用一把歪尺子，就都带着它。
+    definedIn: math.statistics.measurement-errors
+    anchor: def-systematic-error
+  - id: math.statistics.blind-analysis
+    zh: |
+      盲分析
+    en: |
+      blind analysis
+    brief: |
+      分析的步骤、数据的取舍全部定好以前，不让做分析的人看见最后的结果。
+    definedIn: math.statistics.measurement-errors
+    anchor: def-blind-analysis
+  - id: math.statistics.bootstrap
+    zh: |
+      自助法
+    en: |
+      bootstrap
+    brief: |
+      从$n$个独立同分布的读数里有放回地抽$n$个，重算要的数，做许多遍，拿这些结果的标准差当误差。
+    definedIn: math.statistics.measurement-errors
+    anchor: def-bootstrap
