@@ -204,3 +204,21 @@ glossary:
       只靠自身引力聚拢的天体，离伙伴近到这个距离以内就被潮汐扯散；系数随它是松石堆还是液体、自转不自转而不同。
     definedIn: physics.astrophysics.roche-lobes
     anchor: def-roche-limit
+  - id: physics.astrophysics.rotation-curve
+    zh: |
+      转动曲线
+    en: |
+      rotation curve
+    brief: |
+      盘状星系里，气体和恒星绕中心转圈的平均速率随半径变化的曲线。气体近乎走圆轨道时，由它能称出里面有多少质量。
+    definedIn: physics.astrophysics.galaxy-rotation
+    anchor: def-rotation-curve
+  - id: physics.astrophysics.velocity-dispersion
+    zh: |
+      速度弥散
+    en: |
+      velocity dispersion
+    brief: |
+      一群天体沿视线方向的速度，各自减去这一群的平均速度，再求的方均根，常记作$\sigma$。它说的是这一群有多乱。
+    definedIn: physics.astrophysics.galaxy-rotation
+    anchor: def-velocity-dispersion
