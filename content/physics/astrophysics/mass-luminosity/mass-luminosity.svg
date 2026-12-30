@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 460" width="600" height="460" font-size="14" fill="currentColor">
+  <!-- 横：x = 250 + 170 lg(质量)。纵：y = 250 − 38 lg(光度)。虚线是三次方，穿过太阳 -->
+  <g stroke="var(--muted, #6b7280)" stroke-width="1">
+    <line x1="60" y1="420" x2="500" y2="420"/>
+    <line x1="60" y1="60" x2="60" y2="420"/>
+    <g stroke-opacity="0.35">
+      <line x1="60" y1="402" x2="500" y2="402"/>
+      <line x1="60" y1="326" x2="500" y2="326"/>
+      <line x1="60" y1="250" x2="500" y2="250"/>
+      <line x1="60" y1="174" x2="500" y2="174"/>
+      <line x1="60" y1="98" x2="500" y2="98"/>
+      <line x1="80" y1="60" x2="80" y2="420"/>
+      <line x1="250" y1="60" x2="250" y2="420"/>
+      <line x1="420" y1="60" x2="420" y2="420"/>
+    </g>
+  </g>
+  <text x="12" y="40">光度（太阳为 1）</text>
+  <g text-anchor="end">
+    <text x="52" y="407">0.0001</text>
+    <text x="52" y="331">0.01</text>
+    <text x="52" y="255">1</text>
+    <text x="52" y="179">100</text>
+    <text x="52" y="103">10000</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="80" y="440">0.1</text>
+    <text x="250" y="440">1</text>
+    <text x="420" y="440">10</text>
+  </g>
+  <text x="456" y="440">质量（太阳为 1）</text>
+  <line x1="72.2" y1="369.2" x2="471.2" y2="101.7" stroke="currentColor" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="456" y="130">三次方</text>
+  <line x1="243" y1="261.5" x2="303.5" y2="197.1" stroke="var(--accent, #2563eb)" stroke-width="2.5"/>
+  <g fill="var(--accent, #2563eb)">
+    <circle cx="94.7" cy="356.8" r="5"/>
+    <circle cx="243" cy="261.5" r="5"/>
+    <circle cx="255.6" cy="243.2" r="5"/>
+    <circle cx="303.5" cy="197.1" r="5"/>
+    <circle cx="429.9" cy="86.1" r="5"/>
+  </g>
+  <circle cx="250" cy="250" r="4" fill="var(--bg, #ffffff)" stroke="currentColor" stroke-width="1.8"/>
+  <text x="106" y="376">比邻星</text>
+  <text x="256" y="284">半人马座 α 的 B</text>
+  <text x="264" y="262">太阳</text>
+  <text x="246" y="236" text-anchor="end">半人马座 α 的 A</text>
+  <text x="294" y="192" text-anchor="end">天狼星</text>
+  <text x="420" y="80" text-anchor="end">角宿一</text>
+</svg>
