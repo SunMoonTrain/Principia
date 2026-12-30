@@ -23,4 +23,40 @@ macros:
     \mathbf{#1}
   \T: |
     ^{\mathsf{T}}
-glossary: []
+glossary:
+  - id: math.statistics.simple-random-sampling
+    zh: |
+      简单随机抽样
+    en: |
+      simple random sampling
+    brief: |
+      从$N$个人里抽$n$个不同的人，每一组$n$个人被抽到的机会都相等。
+    definedIn: math.statistics.selection-bias
+    anchor: def-simple-random-sampling
+  - id: math.statistics.selection-bias
+    zh: |
+      选择偏差
+    en: |
+      selection bias
+    brief: |
+      被看见的人的平均和全体的平均之差，不算随机的起伏。被看见的机会和数值相关时就有，看见的人再多也不会消掉。
+    definedIn: math.statistics.selection-bias
+    anchor: def-selection-bias
+  - id: math.statistics.effective-sample-size
+    zh: |
+      有效样本量
+    en: |
+      effective sample size
+    brief: |
+      一份偏的名单，错得和简单随机抽样抽多少个人一样多。它约等于全体的方差除以名单误差的平方，误差是 0 时不算。
+    definedIn: math.statistics.selection-bias
+    anchor: def-effective-sample-size
+  - id: math.statistics.malmquist-bias
+    zh: |
+      马尔姆奎斯特偏差
+    en: |
+      Malmquist bias
+    brief: |
+      同类天体亮得不一样，又只看得见看上去够亮的，这时本来就亮的在更远处也看得见，看见的平均就比真平均更亮。
+    definedIn: math.statistics.selection-bias
+    anchor: def-malmquist-bias
