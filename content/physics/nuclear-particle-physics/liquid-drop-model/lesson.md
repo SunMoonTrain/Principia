@@ -189,7 +189,7 @@ $$
 
 为什么除以$\sqrt A$？这也是配出来的：核越大，一高一低差得越小，这个样子配得还行。
 
-凭什么差额要罚，凭什么成双有赏？这里只认账，道理在[稳定谷](lesson:physics.nuclear-particle-physics.valley-of-stability)一节，那一节还没有写。
+凭什么差额要罚，凭什么成双有赏？这里只认账，道理在[稳定谷](lesson:physics.nuclear-particle-physics.valley-of-stability#def-asymmetry-energy)一节。
 
 ### 五笔账写成一个式子
 
@@ -270,7 +270,7 @@ $$
 
 再往重，钍、铀又低了六到八兆。从头看到尾，差数像一道道波浪。
 
-为什么偏偏是这几个数，[幻数以后](lesson:physics.nuclear-particle-physics.nuclear-shells)一节接着说，那一节也还没有写。
+为什么偏偏是这几个数，[幻数以后](lesson:physics.nuclear-particle-physics.nuclear-shells)一节接着说，那一节还没有写。
 
 ## 几何图像
 

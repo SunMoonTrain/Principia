@@ -219,3 +219,39 @@ glossary:
       带电粒子穿过透明的物质，跑得比光在其中的速度$\frac cn$还快时，沿路放出的光。光和粒子的方向成一个定角。
     definedIn: physics.nuclear-particle-physics.particle-showers
     anchor: def-cherenkov-radiation
+  - id: physics.nuclear-particle-physics.valley-of-stability
+    zh: |
+      稳定谷
+    en: |
+      valley of stability
+    brief: |
+      核子总数相同的原子里，总有最轻的一处。按质子数、中子数画成图，这些最轻的连成一条弯弯的窄带。谷底的重核仍可能放 α 粒子。
+    definedIn: physics.nuclear-particle-physics.valley-of-stability
+    anchor: def-valley-of-stability
+  - id: physics.nuclear-particle-physics.asymmetry-energy
+    zh: |
+      不对称能
+    en: |
+      asymmetry energy
+    brief: |
+      核子总数取定，中子和质子不一样多时，除去库仑力和成对的影响，核多出的能量。谷底附近大致正比于两者之差的平方。
+    definedIn: physics.nuclear-particle-physics.valley-of-stability
+    anchor: def-asymmetry-energy
+  - id: physics.nuclear-particle-physics.double-beta-decay
+    zh: |
+      双 β 衰变
+    en: |
+      double beta decay
+    brief: |
+      一个核一次把两个中子变成质子，放出两个电子，通常还有两个反中微子，不在中间那种核停留。半衰期都在约$10^{18}$年以上。
+    definedIn: physics.nuclear-particle-physics.valley-of-stability
+    anchor: def-double-beta-decay
+  - id: physics.nuclear-particle-physics.drip-line
+    zh: |
+      滴线
+    en: |
+      drip line
+    brief: |
+      质子数取定，还装得下的中子有个上限，再多就会自己掉出来。各种元素的这道边连成中子滴线。质子太多的一侧也有一条。
+    definedIn: physics.nuclear-particle-physics.valley-of-stability
+    anchor: def-drip-line

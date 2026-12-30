@@ -288,7 +288,7 @@
 
     （3）$([-1],[1])$、$([1],[-1])$是两个 2 阶元。有限循环群至多一个 2 阶子群，故至多一个 2 阶元。另一种做法：$\varphi(a)$、$\varphi(b)$都是偶数，每个元素的阶整除$\operatorname{lcm}(\varphi(a),\varphi(b))$，它小于$\varphi(a)\varphi(b)$，也算对。但$\varphi(a)$是偶数要有理由：$[-1]$的阶 2 整除群的阶。
 
-    高斯的完整结论：$n$是$1,2,4,p^k,2p^k$（$p$奇素数）时循环，别的不循环。$8,16,32,\dots$不循环，但写不成这里的$ab$，这一问没有管到。
+    高斯的完整结论：$n$是$1,2,4,p^k,2p^k$（$p$奇素数）时循环，别的不循环。$8,16,32,\dots$不循环，但写不成这里的$ab$，这一问没有管到。全部证明见[原根与指标](lesson:math.number-theory.primitive-roots#thm-primitive-root-classification)。
 
 - id: p7
   tier: thinking
