@@ -172,3 +172,48 @@ glossary:
       对称的应力张量的三个特征值。垂直于三个主方向的切口上只有正应力，没有切应力，正应力就是它们。
     definedIn: physics.continuum-mechanics.stress-tensor
     anchor: thm-principal-stress
+  - id: physics.continuum-mechanics.euler-equation
+    zh: |
+      欧拉方程
+    en: |
+      Euler equation
+    brief: |
+      没有黏性、只受压强和重力的流体的运动方程，${\rho\frac{\mathrm D\vb v}{\mathrm Dt}=-\nabla p+\rho\vb g}$。流体能不能压缩都成立。
+    definedIn: physics.continuum-mechanics.momentum-flux
+    anchor: thm-euler-equation
+  - id: physics.continuum-mechanics.control-volume
+    zh: |
+      控制体积
+    en: |
+      control volume
+    brief: |
+      在空间里圈出的一块区域，流体可以穿过它的边界。它是一个地方，不是一团跟着走的流体。
+    definedIn: physics.continuum-mechanics.momentum-flux
+    anchor: def-control-volume
+  - id: physics.continuum-mechanics.momentum-flux
+    zh: |
+      动量流
+    en: |
+      momentum flux
+    brief: |
+      没有黏性的流体里，每秒每平方米穿过一个面的动量，${\Pi=\rho\vb v\vb v+pI}$：流体带过去的一份，加上压强推过去的一份。
+    definedIn: physics.continuum-mechanics.momentum-flux
+    anchor: def-momentum-flux
+  - id: physics.continuum-mechanics.hydraulic-jump
+    zh: |
+      水跃
+    en: |
+      hydraulic jump
+    brief: |
+      水面敞开的水流，在很短的一段路里由浅而急变成深而缓的突变，机械能在里面少掉一部分。
+    definedIn: physics.continuum-mechanics.momentum-flux
+    anchor: def-hydraulic-jump
+  - id: physics.continuum-mechanics.froude-number
+    zh: |
+      弗劳德数
+    en: |
+      Froude number
+    brief: |
+      ${\mathrm{Fr}=\frac v{\sqrt{gh}}}$，$v$是流速，$h$是水深。讲船时把水深换成船长。没有单位，比较惯性和重力。
+    definedIn: physics.continuum-mechanics.momentum-flux
+    anchor: def-froude-number
