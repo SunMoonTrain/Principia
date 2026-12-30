@@ -21,4 +21,31 @@ macros:
     \operatorname{Re}
   \Im: |
     \operatorname{Im}
-glossary: []
+glossary:
+  - id: math.number-theory.continued-fraction
+    zh: |
+      连分数
+    en: |
+      continued fraction
+    brief: |
+      把一个数写成整数加倒数，倒数的分母又是整数加倒数，一层层写下去，记作$[a_0;a_1,a_2,\dots]$。$a_0$是整数，从$a_1$起是正整数。
+    definedIn: math.number-theory.continued-fractions
+    anchor: def-continued-fraction
+  - id: math.number-theory.partial-quotient
+    zh: |
+      部分商
+    en: |
+      partial quotient
+    brief: |
+      连分数$[a_0;a_1,a_2,\dots]$里的各个整数$a_k$。从$a_1$起都是正整数。
+    definedIn: math.number-theory.continued-fractions
+    anchor: def-continued-fraction
+  - id: math.number-theory.convergent
+    zh: |
+      渐近分数
+    en: |
+      convergent
+    brief: |
+      连分数截到第$k$个部分商为止得到的分数$\frac{p_k}{q_k}=[a_0;a_1,\dots,a_k]$，$k=0,1,2,\dots$。
+    definedIn: math.number-theory.continued-fractions
+    anchor: def-convergent

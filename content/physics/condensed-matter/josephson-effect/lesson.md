@@ -216,7 +216,7 @@ $$
 
 这只摆只有一个角度，却管着许多亿对电子。它自己守不守量子力学？1984 年和 1985 年，伯克利的三个人回答了这个问题。2025 年的诺贝尔物理学奖给了他们，见第 5 题。
 
-照量子力学，它的能量也是一级一级的。余弦比抛物线平缓，坑里越往上，两级隔得越近。所以微波可以专挑最低的两级来用，:term[超导]{id="physics.condensed-matter.superconductivity"}的量子比特（qubit）就是这样做的。[定态微扰论](lesson:physics.quantum-mechanics.perturbation-theory)第 3 题里那个没有说来历的余弦，说的正是它。
+照量子力学，它的能量也是一级一级的。余弦比抛物线平缓，坑里越往上，两级隔得越近。所以微波可以专挑最低的两级来用，:term[超导]{id="physics.condensed-matter.superconductivity"}的:term[量子比特]{id="physics.quantum-information.qubit"}（qubit）就是这样做的。[定态微扰论](lesson:physics.quantum-mechanics.perturbation-theory)第 3 题里那个没有说来历的余弦，说的正是它。
 
 ### 磁场伸进来：两条缝和一条缝
 
