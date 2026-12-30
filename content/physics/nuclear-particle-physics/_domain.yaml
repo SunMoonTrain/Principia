@@ -120,6 +120,33 @@ glossary:
       重的带电粒子在快停下的地方，单位长度上丢的能量猛地升高，过了终点几乎落到零。这个末端的尖峰就是它。
     definedIn: physics.nuclear-particle-physics.stopping-power
     anchor: def-bragg-peak
+  - id: physics.nuclear-particle-physics.saturation-density
+    zh: |
+      饱和密度
+    en: |
+      saturation density
+    brief: |
+      够重的原子核，除去糊开的边，中间每立方飞米约有 0.16 个质子和中子，各种核差不多都一样。多塞几个，核只会长大，不会更密。
+    definedIn: physics.nuclear-particle-physics.nuclear-density
+    anchor: def-saturation-density
+  - id: physics.nuclear-particle-physics.muonic-atom
+    zh: |
+      μ 子原子
+    en: |
+      muonic atom
+    brief: |
+      一个电子换成 μ 子的原子。μ 子的质量约是电子的 207 倍，轨道半径约是电子的$\frac1{200}$，所以能级对核的大小灵敏得多。
+    definedIn: physics.nuclear-particle-physics.nuclear-density
+    anchor: def-muonic-atom
+  - id: physics.nuclear-particle-physics.neutron-skin
+    zh: |
+      中子皮
+    en: |
+      neutron skin
+    brief: |
+      一个原子核里，中子的方均根半径减去质子的，这个差叫中子皮的厚度，不算核子自己的大小。铅-208 约零点几飞米。
+    definedIn: physics.nuclear-particle-physics.nuclear-density
+    anchor: def-neutron-skin
   - id: physics.nuclear-particle-physics.radiation-length
     zh: |
       辐射长度
