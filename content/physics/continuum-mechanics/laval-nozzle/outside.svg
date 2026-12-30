@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 350" width="620" height="350" font-size="14" fill="currentColor">
+  <line x1="60" y1="310" x2="500" y2="310" stroke="currentColor" stroke-width="1.2"/>
+  <line x1="60" y1="310" x2="60" y2="22" stroke="currentColor" stroke-width="1.2"/>
+  <line x1="55" y1="310" x2="60" y2="310" stroke="currentColor" stroke-width="1.2"/>
+  <text x="51" y="315" text-anchor="end">0</text>
+  <line x1="55" y1="170" x2="60" y2="170" stroke="currentColor" stroke-width="1.2"/>
+  <text x="51" y="175" text-anchor="end">0.5</text>
+  <line x1="55" y1="30" x2="60" y2="30" stroke="currentColor" stroke-width="1.2"/>
+  <text x="51" y="35" text-anchor="end">1</text>
+  <line x1="200" y1="28" x2="200" y2="310" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.55"/>
+  <line x1="500" y1="28" x2="500" y2="310" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.55"/>
+  <path d="M60 35.5L80 35.9L100 37.1L120 39.6L140 44.3L150 47.9L160 52.6L170 58.1L180 63.7L190 68.3L200 70.1L210 69.9L220 69.4L230 68.7L240 67.6L250 66.4L260 65L280 62L300 58.8L320 55.8L340 53.1L360 50.8L380 48.8L400 47.3L420 46L440 45.1L460 44.5L480 44.1L500 44" fill="none" stroke="currentColor" stroke-width="2" opacity="0.6"/>
+  <path d="M200 162.1L210 154.4L220 146.9L230 139.5L240 132.3L250 125.5L260 118.9L280 106.9L300 96.6L320 87.8L340 80.6L360 74.7L380 69.9L400 66.2L420 63.4L440 61.3L460 59.9L480 59.1L500 58.8" fill="none" stroke="var(--good, #15803d)" stroke-width="2"/>
+  <path d="M60 41L80 41.7L100 44.1L120 49.3L140 59.5L150 67.8L160 79.2L170 94.3L180 113.5L190 136.6L200 162.1L210 169.7L220 177.4L230 184.8L240 192.1L250 199.2L260 205.9L280 218.3L300 229.2L320 238.5L340 246.3L360 252.7L380 257.9L400 262L420 265.2L440 267.6L460 269.2L480 270.1L500 270.4" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2"/>
+  <path d="M349.2 249.4L349.2 126.2L360 121.6L380 114.8L400 109.8L420 106L440 103.3L460 101.4L480 100.3L500 100" fill="none" stroke="var(--warn, #c2410c)" stroke-width="2.4"/>
+  <circle cx="200" cy="162.1" r="4" fill="var(--accent, #2563eb)"/>
+  <text x="191" y="180" text-anchor="end">0.528</text>
+  <text x="341" y="190" text-anchor="end" style="fill:var(--warn, #c2410c)">激波</text>
+  <text x="508" y="43">外面 0.95</text>
+  <text x="508" y="66" style="fill:var(--good, #15803d)">外面 0.90</text>
+  <text x="508" y="105" style="fill:var(--warn, #c2410c)">外面 0.75</text>
+  <text x="508" y="275" style="fill:var(--accent, #2563eb)">外面低过 0.59</text>
+  <text x="68" y="17">压强÷瓶里的压强</text>
+  <text x="200" y="332" text-anchor="middle">喉口</text>
+  <text x="500" y="332" text-anchor="middle">出口</text>
+</svg>
