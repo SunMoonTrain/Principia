@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 410" width="660" height="410" font-size="14" fill="currentColor">
+  <!-- 横轴：投 A 系的占几成，0 在 x=90，100% 在 x=570，每 1% 是 4.8 像素。纵轴：合起来的录取率，0 在 y=340，100% 在 y=40，每 1% 是 3 像素。
+       男生的线 (0, 5.90%) 到 (100%, 62.06%)，女生的线 (0, 7.04%) 到 (100%, 82.41%)。男生的点 (68.86%, 44.57%)，女生的点 (24.05%, 25.17%)。 -->
+  <g stroke="currentColor" stroke-width="1.4" fill="none">
+    <line x1="90" y1="40" x2="90" y2="340" />
+    <line x1="90" y1="340" x2="570" y2="340" />
+  </g>
+  <g stroke="currentColor" stroke-width="1" opacity="0.25">
+    <line x1="90" y1="190" x2="570" y2="190" />
+    <line x1="90" y1="40" x2="570" y2="40" />
+  </g>
+  <g stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.7">
+    <line x1="205.4" y1="264.5" x2="205.4" y2="340" />
+    <line x1="420.5" y1="206.3" x2="420.5" y2="340" />
+  </g>
+  <line x1="90" y1="318.9" x2="570" y2="92.8" stroke-width="2.4" style="stroke: var(--accent, #2563eb)" />
+  <line x1="90" y1="322.3" x2="570" y2="153.8" stroke-width="2.4" style="stroke: var(--good, #16a34a)" />
+  <circle cx="205.4" cy="264.5" r="6" style="fill: var(--accent, #2563eb)" />
+  <circle cx="420.5" cy="206.3" r="6" style="fill: var(--good, #16a34a)" />
+  <g text-anchor="end">
+    <text x="82" y="345">0</text>
+    <text x="82" y="195">50%</text>
+    <text x="82" y="45">100%</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="90" y="362">0</text>
+    <text x="205" y="362">24%</text>
+    <text x="420" y="362">69%</text>
+    <text x="570" y="362">100%</text>
+    <text x="330" y="392">申请人里，投 A 系的占几成（其余投 F 系）</text>
+  </g>
+  <text x="90" y="24" text-anchor="middle">合起来的录取率</text>
+  <text x="190" y="248" text-anchor="end">女生 25%</text>
+  <text x="434" y="228">男生 45%</text>
+  <text x="578" y="97">女生 82%</text>
+  <text x="578" y="159">男生 62%</text>
+</svg>
