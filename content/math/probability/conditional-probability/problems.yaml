@@ -474,7 +474,7 @@
 
       （4）合在一起的数字，把病情轻重和用了哪种疗法混在一起了。乙治的多是轻症，本来就容易治好。要比疗法，得在病情相同的病人里比，也就是比条件概率。这里两种病情下都是甲高。
 
-      分开看和合起来看结论相反，这叫辛普森悖论（Simpson's paradox）。
+      分开看和合起来看结论相反，这叫:term[辛普森悖论]{id="math.statistics.simpsons-paradox"}（Simpson's paradox）。真的例子见[混杂：相关为什么不是因果](lesson:math.statistics.confounding)。
   reference: |
     （1）轻症$0.9$对$0.8$，重症$0.5$对$0.4$，都是甲高；合起来$0.58$对$0.72$，乙高。
 
