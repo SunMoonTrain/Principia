@@ -74,3 +74,39 @@ glossary:
       质量和木星差不多、绕恒星一圈不到十天的气体行星。离恒星极近，所以很热。
     definedIn: physics.astrophysics.exoplanet-transits
     anchor: def-hot-jupiter
+  - id: physics.astrophysics.s-factor
+    zh: |
+      S 因子
+    en: |
+      astrophysical S-factor
+    brief: |
+      两个带电的核低能反应时，截面乘上能量，再除去穿过静电的墙的机会，剩下的部分。它多半随能量变得很慢，要靠实验量。
+    definedIn: physics.astrophysics.stellar-fusion
+    anchor: def-s-factor
+  - id: physics.astrophysics.gamow-peak
+    zh: |
+      伽莫夫峰
+    en: |
+      Gamow peak
+    brief: |
+      热气体里两种带电的核反应时，反应按相对运动的能量排开成的峰。能量低的穿不过静电的墙，能量高的太少，峰在中间。
+    definedIn: physics.astrophysics.stellar-fusion
+    anchor: def-gamow-peak
+  - id: physics.astrophysics.proton-proton-chain
+    zh: |
+      质子-质子链
+    en: |
+      proton–proton chain
+    brief: |
+      从两个质子直接相碰开始，一步步把四个质子并成一个氦核的一串反应。太阳的光绝大部分来自它。
+    definedIn: physics.astrophysics.stellar-fusion
+    anchor: def-pp-chain
+  - id: physics.astrophysics.cno-cycle
+    zh: |
+      碳氮氧循环
+    en: |
+      CNO cycle
+    brief: |
+      碳核先后抓四个质子，中间有两次质子变成中子，最后吐出一个氦核，自己又变回碳。碳、氮、氧只当媒人，总数不减少。
+    definedIn: physics.astrophysics.stellar-fusion
+    anchor: def-cno-cycle
