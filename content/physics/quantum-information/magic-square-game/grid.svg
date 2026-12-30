@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 330" width="660" height="330" font-size="14" fill="currentColor">
+  <!-- 左：表，格宽 80、高 56，左上角 (30, 60)，占 x 30–270、y 60–228。第三行、第三列用强调色描边，交叉格填淡色。
+       右：两对粒子。甲在 x = 470，乙在 x = 610，第一对 y = 105，第二对 y = 185。 -->
+  <rect x="190" y="172" width="80" height="56" fill="var(--accent, #2563eb)" fill-opacity="0.18"/>
+  <g fill="none" stroke="currentColor" stroke-width="1">
+    <path d="M30 60L270 60M30 116L270 116M30 172L270 172M30 228L270 228"/>
+    <path d="M30 60L30 228M110 60L110 228M190 60L190 228M270 60L270 228"/>
+  </g>
+  <path d="M30 172L270 172L270 228L30 228Z" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.5"/>
+  <path d="M190 60L270 60L270 228L190 228Z" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.5" stroke-dasharray="7 4"/>
+  <g text-anchor="middle" font-size="18">
+    <text x="70" y="94">−Z1</text>
+    <text x="150" y="94">−1Z</text>
+    <text x="230" y="94">ZZ</text>
+    <text x="70" y="150">1X</text>
+    <text x="150" y="150">X1</text>
+    <text x="230" y="150">XX</text>
+    <text x="70" y="206">ZX</text>
+    <text x="150" y="206">XZ</text>
+    <text x="230" y="206">YY</text>
+  </g>
+  <!-- 行、列的箭头 -->
+  <g fill="none" stroke="currentColor" stroke-width="1.5">
+    <path d="M280 88L306 88M299 84L306 88L299 92"/>
+    <path d="M280 144L306 144M299 140L306 144L299 148"/>
+    <path d="M280 200L306 200M299 196L306 200L299 204"/>
+    <path d="M70 238L70 264M66 257L70 264L74 257"/>
+    <path d="M150 238L150 264M146 257L150 264L154 257"/>
+    <path d="M230 238L230 264M226 257L230 264L234 257"/>
+  </g>
+  <text x="318" y="93">1</text>
+  <text x="318" y="149">1</text>
+  <text x="318" y="205">1</text>
+  <g text-anchor="middle">
+    <text x="70" y="284">−1</text>
+    <text x="150" y="284">−1</text>
+    <text x="230" y="284">−1</text>
+    <text x="150" y="40">每行乘起来是 1，每列乘起来是 −1</text>
+    <text x="150" y="316">实线框是甲的一行，虚线框是乙的一列</text>
+  </g>
+  <!-- 两对粒子 -->
+  <g fill="none" stroke="currentColor" stroke-width="1">
+    <path d="M430 60L510 60L510 228L430 228Z"/>
+    <path d="M570 60L650 60L650 228L570 228Z"/>
+  </g>
+  <path d="M478 105L602 105M478 185L602 185" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2"/>
+  <circle cx="470" cy="105" r="7"/>
+  <circle cx="610" cy="105" r="7"/>
+  <circle cx="470" cy="185" r="7"/>
+  <circle cx="610" cy="185" r="7"/>
+  <g text-anchor="middle">
+    <text x="470" y="48">甲的房间</text>
+    <text x="610" y="48">乙的房间</text>
+    <text x="540" y="96">第一对</text>
+    <text x="540" y="176">第二对</text>
+    <text x="540" y="260">前一个字母管第一对里自己的那个</text>
+    <text x="540" y="284">后一个字母管第二对里自己的那个</text>
+  </g>
+</svg>

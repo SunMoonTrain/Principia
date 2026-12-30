@@ -397,6 +397,33 @@ glossary:
       惯性系里，流体没有黏性、密度只由压强定、体积力有势时，始终由同样的流体组成的闭曲线，环量不随时间变。
     definedIn: physics.continuum-mechanics.kelvin-circulation
     anchor: thm-kelvin
+  - id: physics.continuum-mechanics.shock-wave
+    zh: |
+      激波
+    en: |
+      shock wave
+    brief: |
+      气体不断穿过的很薄的一层，没有化学反应和外来的热。穿过以后，密度、压强、温度、流速一下子变成另一组值。
+    definedIn: physics.continuum-mechanics.gas-shocks
+    anchor: def-shock-wave
+  - id: physics.continuum-mechanics.normal-shock
+    zh: |
+      正激波
+    en: |
+      normal shock
+    brief: |
+      跟着它看，气流垂直地穿过去的激波。
+    definedIn: physics.continuum-mechanics.gas-shocks
+    anchor: def-shock-wave
+  - id: physics.continuum-mechanics.shock-jump-relations
+    zh: |
+      激波的跳跃关系
+    en: |
+      Rankine–Hugoniot relations
+    brief: |
+      由质量、动量、能量三笔账得到的正激波两侧密度、压强、温度的倍数。$\gamma$不变的理想气体，只看$\gamma$和扑来的马赫数。
+    definedIn: physics.continuum-mechanics.gas-shocks
+    anchor: thm-shock-jump
   - id: physics.continuum-mechanics.frozen-in-flux
     zh: |
       磁冻结

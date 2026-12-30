@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 510" width="680" height="510" font-size="16" fill="currentColor">
+  <!-- 上幅：线 y=110（甲）、180（乙）。X 130–174，Z 216–260，虚线 x=318，受控非门 x=390，H 428–472，测量 520–564。
+       下幅：线 y=320（psi）、385（甲的一半）、470（乙的一半）。受控非门 x=170，H 208–252，测量 292–336，X 392–436，Z 496–540。横虚线 y=428。 -->
+  <g fill="none" stroke="currentColor" stroke-width="1.6">
+    <path d="M88 110H130M174 110H216M260 110H428M472 110H520M88 180H520"/>
+    <path d="M82 102Q72 102 72 114V136Q72 145 63 145Q72 145 72 154V176Q72 188 82 188"/>
+    <path d="M130 88H174V132H130ZM216 88H260V132H216ZM428 88H472V132H428ZM520 88H564V132H520ZM520 158H564V202H520Z"/>
+    <path d="M149 60V88M155 60V88M235 60V88M241 60V88"/>
+    <path d="M390 110V193M377 180H403"/>
+    <circle cx="390" cy="180" r="13"/>
+    <path d="M528 120A14 14 0 0 1 556 120M542 120L552 98M528 190A14 14 0 0 1 556 190M542 190L552 168"/>
+    <path d="M564 107H602M564 113H602M564 177H602M564 183H602"/>
+
+    <path d="M88 320H208M252 320H292M88 385H292M88 470H392M436 470H496M540 470H602"/>
+    <path d="M82 377Q72 377 72 389V418Q72 427 63 427Q72 427 72 436V466Q72 478 82 478"/>
+    <path d="M208 298H252V342H208ZM292 298H336V342H292ZM292 363H336V407H292ZM392 448H436V492H392ZM496 448H540V492H496Z"/>
+    <path d="M170 320V398M157 385H183"/>
+    <circle cx="170" cy="385" r="13"/>
+    <path d="M300 330A14 14 0 0 1 328 330M314 330L324 308M300 395A14 14 0 0 1 328 395M314 395L324 373"/>
+    <path d="M336 317H521V448M336 323H515V448M336 382H417V448M336 388H411V448"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="6 5" stroke-opacity="0.7">
+    <path d="M318 46V206M100 428H640"/>
+  </g>
+  <circle cx="390" cy="110" r="5.5"/>
+  <circle cx="170" cy="320" r="5.5"/>
+  <g text-anchor="middle">
+    <text x="152" y="116" font-style="italic">X</text>
+    <text x="238" y="116" font-style="italic">Z</text>
+    <text x="450" y="116" font-style="italic">H</text>
+    <text x="152" y="52" font-style="italic">b</text>
+    <text x="238" y="52" font-style="italic">a</text>
+    <text x="616" y="115" font-style="italic">a</text>
+    <text x="616" y="185" font-style="italic">b</text>
+    <text x="38" y="150">|Φ⁺⟩</text>
+    <text x="38" y="432">|Φ⁺⟩</text>
+    <text x="66" y="325">|<tspan font-style="italic">ψ</tspan>⟩</text>
+    <text x="230" y="326" font-style="italic">H</text>
+    <text x="414" y="476" font-style="italic">X</text>
+    <text x="518" y="476" font-style="italic">Z</text>
+    <text x="624" y="475">|<tspan font-style="italic">ψ</tspan>⟩</text>
+    <text x="372" y="310"><tspan font-style="italic">m</tspan>₁</text>
+    <text x="372" y="374"><tspan font-style="italic">m</tspan>₂</text>
+  </g>
+  <g font-size="14">
+    <text x="20" y="24" fill="var(--accent, #2563eb)">超密编码</text>
+    <text x="20" y="272" fill="var(--accent, #2563eb)">隐形传态</text>
+    <text x="296" y="62" text-anchor="end">甲</text>
+    <text x="340" y="62">乙</text>
+    <text x="318" y="36" text-anchor="middle">寄过去</text>
+    <text x="600" y="418">甲</text>
+    <text x="600" y="449">乙</text>
+    <text x="534" y="418">打电话</text>
+  </g>
+</svg>

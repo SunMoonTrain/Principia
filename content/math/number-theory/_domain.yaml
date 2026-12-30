@@ -157,3 +157,102 @@ glossary:
       整数$n\ge3$时，方程$x^n+y^n=z^n$没有正整数解。怀尔斯 1995 年发表证明。
     definedIn: math.number-theory.rational-points
     anchor: thm-fermat-last
+  - id: math.number-theory.quadratic-residue
+    zh: |
+      二次剩余
+    en: |
+      quadratic residue
+    brief: |
+      设$p$是奇素数，不整除整数$a$。有整数$x$使$x^2\equiv a\pmod p$时，$a$是模$p$的二次剩余；没有就是非剩余。
+    definedIn: math.number-theory.quadratic-residues
+    anchor: def-quadratic-residue
+  - id: math.number-theory.euler-criterion
+    zh: |
+      欧拉判别法
+    en: |
+      Euler's criterion
+    brief: |
+      设$p$是奇素数，不整除整数$a$。$a$是模$p$的平方时$a^{\frac{p-1}2}\equiv1$，不是时$\equiv-1\pmod p$。
+    definedIn: math.number-theory.quadratic-residues
+    anchor: thm-euler-criterion
+  - id: math.number-theory.legendre-symbol
+    zh: |
+      勒让德符号
+    en: |
+      Legendre symbol
+    brief: |
+      $p$是奇素数。$a$是模$p$的二次剩余时$\left(\frac ap\right)=1$，非剩余时是$-1$，$p$整除$a$时是$0$。不是分数。
+    definedIn: math.number-theory.quadratic-residues
+    anchor: def-legendre-symbol
+  - id: math.number-theory.gauss-lemma-residues
+    zh: |
+      高斯引理
+    en: |
+      Gauss's lemma
+    brief: |
+      $p$是奇素数，不整除$a$。$a,2a,\dots,\frac{p-1}2a$除以$p$的余数里，大于$\frac p2$的有$m$个，则$\left(\frac ap\right)=(-1)^m$。
+    definedIn: math.number-theory.quadratic-residues
+    anchor: thm-gauss-lemma
+  - id: math.number-theory.complete-quotient
+    zh: |
+      完全商
+    en: |
+      complete quotient
+    brief: |
+      无理数的连分数$[a_0;a_1,a_2,\dots]$去掉前$k$项，剩下的$\alpha_k=[a_k;a_{k+1},\dots]$，叫第$k$个完全商。
+    definedIn: math.number-theory.continued-fractions
+    anchor: def-complete-quotient
+  - id: math.number-theory.periodic-continued-fraction
+    zh: |
+      循环连分数
+    en: |
+      periodic continued fraction
+    brief: |
+      从某一项起，部分商一段一段重复下去的无限连分数，例如$\sqrt7=[2;\overline{1,1,1,4}]$。
+    definedIn: math.number-theory.periodic-continued-fractions
+    anchor: def-periodic-cf
+  - id: math.number-theory.pell-equation
+    zh: |
+      佩尔方程
+    en: |
+      Pell equation
+    brief: |
+      求整数$x,y$使$x^2-dy^2=1$的方程，$d$是正整数，不是平方数。
+    definedIn: math.number-theory.periodic-continued-fractions
+    anchor: def-pell
+  - id: math.number-theory.fundamental-solution
+    zh: |
+      基本解
+    en: |
+      fundamental solution
+    brief: |
+      佩尔方程$x^2-dy^2=1$的正整数解里$x$最小的一组，$d$是正整数，不是平方数。这一组的$y$也最小。
+    definedIn: math.number-theory.periodic-continued-fractions
+    anchor: def-fundamental-solution
+  - id: math.number-theory.elliptic-curve
+    zh: |
+      椭圆曲线
+    en: |
+      elliptic curve
+    brief: |
+      曲线$y^2=x^3+ax+b$添上无穷远点$O$，要求$4a^3+27b^2\ne0$，也就是右边没有重根。它不是椭圆。
+    definedIn: math.number-theory.elliptic-curves
+    anchor: def-elliptic-curve
+  - id: math.number-theory.congruent-number
+    zh: |
+      同余数
+    en: |
+      congruent number
+    brief: |
+      能当直角三角形面积的正整数，三角形的三条边长都要是有理数。例如 5 和 6。和同余没有关系。
+    definedIn: math.number-theory.elliptic-curves
+    anchor: def-congruent-number
+  - id: math.number-theory.elliptic-curve-rank
+    zh: |
+      椭圆曲线的秩
+    en: |
+      rank of an elliptic curve
+    brief: |
+      椭圆曲线上互相独立的有理点最多能取多少个。秩是 0，恰好就是有理点只有有限个。
+    definedIn: math.number-theory.elliptic-curves
+    anchor: def-rank

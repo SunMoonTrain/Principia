@@ -237,7 +237,7 @@
 - id: p6
   tier: hard
   statement: |
-    1993 年，本内特（Charles Bennett）等六人提出一种办法：不把一个光子送过去，只把它的状态送过去。这叫量子隐形传态（quantum teleportation）。1997 年，因斯布鲁克的一个实验组用光子做到了。
+    1993 年，本内特（Charles Bennett）等六人提出一种办法：不把一个光子送过去，只把它的状态送过去。这叫:term[量子隐形传态]{id="physics.quantum-information.quantum-teleportation"}（quantum teleportation）。1997 年，因斯布鲁克的一个实验组用光子做到了。
 
     光子 1 处在归一化的状态${\alpha\ket x+\beta\ket y}$里，$\alpha$、$\beta$谁也不知道。另外备好一对光子 2、3，处在${\frac1{\sqrt2}(\ket{xx}+\ket{yy})}$里。光子 3 在远处。
 
