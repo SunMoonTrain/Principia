@@ -1,5 +1,5 @@
 // 独立验算 physics.astrophysics.exoplanet-transits 的 p1–p4（简单题、中等题）。
-// 不套讲解的公式：朝向随机的两道题在球面上均匀撒点，直接看投影碰没碰上圆面；第七颗的周期把 1 到 3 的
+// 不套讲解的公式：密度之比倒着求，由两个球的大小数被遮住的份额；朝向随机的两道题在球面上均匀撒点，直接看投影碰没碰上圆面；第七颗的周期把 1 到 3 的
 // 整数对全部列出来，逐段对那张旧观测的表。
 // 单独运行：npx tsx tools/verify/physics.astrophysics.exoplanet-transits.ts
 
@@ -38,17 +38,41 @@ function closest(u: V3, tilt: number, a: number, steps: number): number {
 export const verification: Verification = {
   lesson: 'physics.astrophysics.exoplanet-transits',
   notes: {
-    p1: '面积比 1/50 定出半径比，再由体积比、密度比定出质量比；把算出的质量代回去，面积比正好回到 1/50。约 14.8 个木星。',
-    p2: '球面上均匀取 4 万个方向，逐个让行星沿轨道走一圈，数中心压上圆面的份额，和 R/a = 1/10.4 对；再乘 34000 × 1/100。按中心压上圆面算是 32.7；行星半径取恒星的十分之一、擦边也算时约 36。',
+    p1: '一边用比值直接算。另一边倒着来：设行星的密度是恒星的 x 倍，由两个质量各自求出球的半径，把圆面切成六千条数被遮住的份额，对 x 二分到份额正好 1.08%。两边都约 0.96，一位小数是 1.0。论文自己的半径比 0.1039 也给 0.96。',
+    p2: '球面上均匀取 4 万个方向，逐个让行星沿轨道走一圈，数中心压上圆面的份额，和 R/a = 1/10.4 对；再乘 34000 × 1/100 × 1/2，约 16.3。忘了认得出的一半会得 33，判错。',
     p3: '球面上均匀取 2000 万个方向，直接数看得见地球凌星的人里也看得见木星凌星的份额，约 0.025，即四十分之一；五个选项里只有 C 在两成以内。',
     p4: '1 到 3 的整数对全部列出，第七颗有六个可能的周期；逐段查旧观测，五个的某个整数倍落在盯着的时间里，剩下 (1,1) 的 18.77 天。前四组也用穷举认出，次序是 (2,3)、(1,2)、(2,3)、(1,2)。',
   },
   compute() {
     // p1
-    const rRatio = Math.sqrt(1 / 50);
-    const p1 = 1047 * 5 * rRatio ** 3;
-    agree(((p1 / 1047 / 5) ** (1 / 3)) ** 2, 1 / 50, 'p1 代回面积比', 1e-12);
-    check(p1.toPrecision(2) === '15', 'p1 两位有效数字是 15');
+    const mPlanet = 1.39; // 以木星的质量为单位
+    const mStar = 1.23 * 1047;
+    const p1 = mPlanet / mStar / Math.sqrt(0.0108) ** 3;
+    // 倒着来：给定密度之比，由质量求两个球的半径，再把圆面切成细条，数被遮住的份额
+    const radius = (m: number, density: number): number => ((3 * m) / (4 * Math.PI * density)) ** (1 / 3);
+    const covered = (x: number): number => {
+      const r = radius(mPlanet, x) / radius(mStar, 1);
+      const n = 6000;
+      let star = 0;
+      let dark = 0;
+      for (let i = 0; i < n; i++) {
+        const y = (2 * i + 1) / n - 1;
+        // 每一条的半长
+        star += Math.sqrt(1 - y * y);
+        if (Math.abs(y) < r) dark += Math.sqrt(r * r - y * y);
+      }
+      return dark / star;
+    };
+    let low = 0.2;
+    let high = 5;
+    for (let k = 0; k < 50; k++) {
+      const mid = (low + high) / 2;
+      if (covered(mid) > 0.0108) low = mid;
+      else high = mid;
+    }
+    agree(low, p1, 'p1 倒着求密度之比', 1e-3);
+    check(p1.toFixed(1) === '1.0', 'p1 一位小数是 1.0');
+    check(Math.abs(1.39 / 1047 / 1.228 / 0.1039 ** 3 - p1) < 0.01, 'p1 用论文的半径比');
 
     // p2
     const a2 = 10.4;
@@ -56,8 +80,9 @@ export const verification: Verification = {
     const n2 = 40_000;
     for (const u of sphere(n2)) if (closest(u, 0, a2, 720) < 1) hit++;
     check(Math.abs(hit / n2 - 1 / a2) < 1e-3, `p2 撒点得到的机会 ${hit / n2}`);
-    const p2 = (34000 * 0.01) / a2;
-    check(p2.toPrecision(2) === '33', 'p2 两位有效数字是 33');
+    const p2 = (34000 * 0.01) / a2 / 2;
+    check(Math.abs(34000 * 0.01 * 0.5 * (hit / n2) - p2) < 0.2, 'p2 用撒点的机会再算');
+    check(p2.toPrecision(2) === '16', 'p2 两位有效数字是 16');
 
     // p3：方向 u 看得见凌星，等于 u 和轨道平面的夹角的正弦小于 R/a
     const tilt = 1.3 * deg;
