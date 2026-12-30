@@ -337,3 +337,39 @@ glossary:
       求$\sum_{n\le x}(f*g)(n)$的办法：数对$ab\le x$按$a\le u$和$b\le v$各加一次（$uv=x$），再减去重复的部分。
     definedIn: math.number-theory.partial-summation
     anchor: thm-hyperbola-method
+  - id: math.number-theory.dirichlet-character
+    zh: |
+      狄利克雷特征标
+    en: |
+      Dirichlet character
+    brief: |
+      模$q$的特征标给每个整数标一个复数：只看除以$q$的余数，保持乘法，和$q$不互素的标 0，互素的标的不是 0。
+    definedIn: math.number-theory.dirichlet-characters
+    anchor: def-dirichlet-character
+  - id: math.number-theory.principal-character
+    zh: |
+      主特征标
+    en: |
+      principal character
+    brief: |
+      模$q$的主特征标$\chi_0$：和$q$互素的整数标 1，其余标 0。
+    definedIn: math.number-theory.dirichlet-characters
+    anchor: def-principal-character
+  - id: math.number-theory.character-conductor
+    zh: |
+      导子
+    en: |
+      conductor
+    brief: |
+      模$q$的特征标$\chi$的导子，是$q$的因数$d$里最小的一个，使和$q$互素、除以$d$余 1 的数都标 1。
+    definedIn: math.number-theory.dirichlet-characters
+    anchor: def-conductor
+  - id: math.number-theory.primitive-character
+    zh: |
+      本原特征标
+    en: |
+      primitive character
+    brief: |
+      导子恰好等于模数$q$的狄利克雷特征标：不能由模更小的特征标多标几个 0 得来。
+    definedIn: math.number-theory.dirichlet-characters
+    anchor: def-primitive-character
