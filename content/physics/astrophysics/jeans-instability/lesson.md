@@ -42,7 +42,7 @@ status: reviewed
 - 压强（pressure）跟着高了$1\%$，气体要往外冲。理想气体（ideal gas）有${p=\rho\frac{\kB T}{\bar m}}$，$\kB$是玻尔兹曼常量（Boltzmann constant）。每千克受的推力，约是$\frac{\kB T}{\bar m}$的$1\%$除以$L$。
 - 这一段多了$1\%$的质量，对两边的气体拉得更紧。把它看成一块平板，每平方米多出$0.01\rho L$。照[带电平面的电场](lesson:physics.electromagnetism.gauss-applications#thm-planar)换成引力，多出的引力约是$2\pi G$乘这个数，$G$是引力常量（gravitational constant）。
 
-天上的距离用米写太长，换两个单位。日地距离（astronomical unit，AU）是$1.496\times10^{11}\,\mathrm m$。秒差距（parsec，pc）是$3.086\times10^{16}\,\mathrm m$，约合$20.6$万个日地距离。离太阳最近的恒星有$1.3$个秒差距远。
+天上的距离用米写太长，换两个单位。日地距离（astronomical unit，AU）是$1.496\times10^{11}\,\mathrm m$。:term[秒差距]{id="physics.astrophysics.parsec"}（parsec，pc）是$3.086\times10^{16}\,\mathrm m$，约合$20.6$万个日地距离。离太阳最近的恒星有$1.3$个秒差距远。
 
 代数进去，$\frac{\kB T}{\bar m}$约是$3.57\times10^4\,\mathrm{m^2/s^2}$。
 

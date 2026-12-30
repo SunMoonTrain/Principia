@@ -38,7 +38,7 @@ status: reviewed
 
 为什么这样定义：起名的时候，谁也不知道是什么东西在闪。所以只说收到了什么，不说来历。
 
-边界情况：有几个源也射来伽马射线，隔几天、几年又来一阵。后来知道，那是银河系里和近旁的中子星（neutron star），不算在内。中子星是比太阳还重、直径只有二十多千米的星，见[中子星有多大、多重](lesson:physics.astrophysics.neutron-stars)。
+边界情况：有几个源也射来伽马射线，隔几天、几年又来一阵。后来知道，那是银河系里和近旁的:term[中子星]{id="physics.astrophysics.neutron-star"}（neutron star），不算在内。中子星是比太阳还重、直径只有二十多千米的星，见[中子星有多大、多重](lesson:physics.astrophysics.neutron-stars)。
 
 麻烦在方向。普通的镜子、透镜聚不起伽马射线，单单一块晶体也说不出光从哪边来。早先靠几颗卫星收到的先后来定，见第 1 题。后来在一颗卫星的八个角上各装一块，比谁收得多，准到几度。
 
@@ -108,7 +108,7 @@ $$
 
 第三样里没有一堵墙。暗的变少，是因为定理的两条条件坏了：空间不膨胀，闪多少次不随时间变。远处的光被宇宙的膨胀拉红，又来得稀，所以比平方反比算的更暗（[光度距离和红移](lesson:physics.general-relativity.cosmological-redshift#thm-luminosity-distance)）。宇宙年轻时，每年闪多少次也和今天不同。
 
-1991 年以前，大多数人信的不是这三样，而是银河系的盘里的中子星。照这个说法，BATSE 本来该看到什么，见第 2 题。
+1991 年以前，大多数人信的不是这三样，而是银河系的盘里的:term[中子星]{id="physics.astrophysics.neutron-star"}。照这个说法，BATSE 本来该看到什么，见第 2 题。
 
 1995 年 4 月 22 日，在华盛顿的一座博物馆里，两位天文学家当众辩论。兰姆（Donald Lamb）说在银河系的大晕里，帕琴斯基（Bohdan Paczyński）说在宇宙深处。
 
@@ -259,7 +259,7 @@ $E_1$、$E_2$是我们量到的能量。一个高能光子要找搭档，搭档�
 什么东西死的时候，会这样冲出来？BATSE 收到的暴，时间长短分成两堆，大约以两秒为界。
 
 - 长的，来自很重的恒星塌缩。1998 年 4 月 25 日的一次，方向和时间都对着一颗超新星（supernova），也就是一颗炸开的星。那次的暴太弱，有人不信。2003 年 3 月 29 日又来一次，余辉暗下去以后，露出了一样的超新星光谱。
-- 短的，来自两颗中子星相撞。它们的余辉太弱，到 2005 年才头一次找准了地方。2017 年 8 月 17 日，:term[引力波]{id="physics.general-relativity.gravitational-wave"}（gravitational wave）和伽马射线从同一处来，这件事才坐实。
+- 短的，来自两颗:term[中子星]{id="physics.astrophysics.neutron-star"}相撞。它们的余辉太弱，到 2005 年才头一次找准了地方。2017 年 8 月 17 日，:term[引力波]{id="physics.general-relativity.gravitational-wave"}（gravitational wave）和伽马射线从同一处来，这件事才坐实。
 
 这里只说结论，不推。恒星怎样塌缩，见[核坍缩超新星与 1987A 的中微子](lesson:physics.astrophysics.core-collapse-supernovae)。
 
@@ -341,7 +341,7 @@ $$
 
 ### 例 2　看上去四倍光速
 
-2017 年 8 月 17 日，两颗中子星相撞，来了一次短暴。第$75$天到第$230$天，射电望远镜看着喷出来的一点在天上挪了$2.7$毫角秒。它离我们约$41$百万秒差距。${1\text{ 毫角秒}\approx4.85\times10^{-9}}$弧度，${1\text{ 百万秒差距}=3.086\times10^{22}\,\mathrm m}$。
+2017 年 8 月 17 日，两颗:term[中子星]{id="physics.astrophysics.neutron-star"}相撞，来了一次短暴。第$75$天到第$230$天，射电望远镜看着喷出来的一点在天上挪了$2.7$毫角秒。它离我们约$41$百万:term[秒差距]{id="physics.astrophysics.parsec"}（parsec）。${1\text{ 毫角秒}\approx4.85\times10^{-9}}$弧度，${1\text{ 百万秒差距}=3.086\times10^{22}\,\mathrm m}$。
 
 它横着跑得有多快？真的速率至少多大？喷的方向离我们的视线最多偏多少度？
 

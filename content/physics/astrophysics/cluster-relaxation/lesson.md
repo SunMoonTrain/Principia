@@ -30,7 +30,7 @@ status: reviewed
 ::anchor{id="def-star-cluster"}
 一群差不多同时生出来的星，靠彼此的引力（gravitation）聚成一团，叫作星团（star cluster）。几百到几千颗松松地聚着的，叫疏散星团（open cluster），昴星团（Pleiades）就是。几十万颗挤成一个球的，叫球状星团（globular cluster），杜鹃座 47 就是。
 
-星的远近常用秒差距（parsec）作单位，记作$\mathrm{pc}$，${1\,\mathrm{pc}=3.086\times10^{16}\,\mathrm m}$，约$3.26$光年。杜鹃座 47 的正中心，每立方秒差距约有七万五千颗星。太阳附近，同样大的地方只有零点一颗上下。
+星的远近常用:term[秒差距]{id="physics.astrophysics.parsec"}（parsec）作单位，记作$\mathrm{pc}$，${1\,\mathrm{pc}=3.086\times10^{16}\,\mathrm m}$，约$3.26$光年。杜鹃座 47 的正中心，每立方秒差距约有七万五千颗星。太阳附近，同样大的地方只有零点一颗上下。
 
 在那里，相邻两颗平均隔着$7\times10^{14}\,\mathrm m$。乒乓球挪近了许多，可还是隔着二十来千米。这样飞，多久才撞得上？
 
@@ -336,7 +336,7 @@ $$
 
 杜鹃座 47 重$8.53\times10^5$个太阳，约有$1.5\times10^6$颗星，平均一颗约半个多太阳重。:term[维里定理]{id="physics.astrophysics.virial-theorem"}里的半径取$14\,\mathrm{pc}$：包着一半质量的球半径约$6.4\,\mathrm{pc}$，这个半径通常是它的两倍多。它约一百二十亿岁。
 
-正中心每立方秒差距有$7.5\times10^4$颗，挤着的一块半径约$0.61\,\mathrm{pc}$。那里的星平均重一些，取$0.7$个太阳，速率约$20.6\,\mathrm{km/s}$。
+正中心每立方:term[秒差距]{id="physics.astrophysics.parsec"}有$7.5\times10^4$颗，挤着的一块半径约$0.61\,\mathrm{pc}$。那里的星平均重一些，取$0.7$个太阳，速率约$20.6\,\mathrm{km/s}$。
 
 整团忘掉自己一遍要多久？中心呢？
 
