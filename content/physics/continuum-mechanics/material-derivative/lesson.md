@@ -152,7 +152,7 @@ $f$也可以是矢量，三个分量各算各的。最要紧的是速度自己�
 
 ### 水里的一小段墨线
 
-以后会遇到两样看不见的线，[涡线](lesson:physics.continuum-mechanics.kelvin-circulation#def-vortex-line)（vortex line）和[磁力线](lesson:physics.continuum-mechanics.frozen-flux)（magnetic field line）。在各自的条件下，它们都跟着流体走，被拉长、扭歪，和水里的一段墨线一样。所以先把看得见的墨线弄明白。
+以后会遇到两样看不见的线，[涡线](lesson:physics.continuum-mechanics.kelvin-circulation#def-vortex-line)（vortex line）和[磁力线](lesson:physics.continuum-mechanics.frozen-flux#thm-frozen-field-line)（magnetic field line）。在各自的条件下，它们都跟着流体走，被拉长、扭歪，和水里的一段墨线一样。所以先把看得见的墨线弄明白。
 
 在浅水里画一小段墨线，横着流向。靠底的水慢，靠面的水快。上头跑到前面去，墨线就斜了，也长了。它变得多快，只看两头的速度差多少。
 

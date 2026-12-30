@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 370" width="640" height="370" font-size="14" fill="currentColor">
+  <circle cx="160" cy="160" r="90" fill="var(--accent, #2563eb)" fill-opacity="0.13" stroke="var(--accent, #2563eb)" stroke-width="1.8"/>
+  <circle cx="470" cy="160" r="45" fill="var(--accent, #2563eb)" fill-opacity="0.26" stroke="var(--accent, #2563eb)" stroke-width="1.8"/>
+  <g fill="none" stroke="currentColor" stroke-width="1.6">
+    <path d="M100 300L100 20"/>
+    <path d="M130 300L130 20"/>
+    <path d="M160 300L160 20"/>
+    <path d="M190 300L190 20"/>
+    <path d="M220 300L220 20"/>
+    <path d="M410 300C410 245 440 245 440 200L440 120C440 75 410 75 410 20"/>
+    <path d="M440 300C440 245 455 245 455 200L455 120C455 75 440 75 440 20"/>
+    <path d="M470 300L470 20"/>
+    <path d="M500 300C500 245 485 245 485 200L485 120C485 75 500 75 500 20"/>
+    <path d="M530 300C530 245 500 245 500 200L500 120C500 75 530 75 530 20"/>
+  </g>
+  <g fill="currentColor">
+    <path d="M100 14L95 25L105 25Z"/>
+    <path d="M130 14L125 25L135 25Z"/>
+    <path d="M160 14L155 25L165 25Z"/>
+    <path d="M190 14L185 25L195 25Z"/>
+    <path d="M220 14L215 25L225 25Z"/>
+    <path d="M410 14L405 25L415 25Z"/>
+    <path d="M440 14L435 25L445 25Z"/>
+    <path d="M470 14L465 25L475 25Z"/>
+    <path d="M500 14L495 25L505 25Z"/>
+    <path d="M530 14L525 25L535 25Z"/>
+  </g>
+  <g fill="#d97706">
+    <circle cx="130" cy="120" r="5.5"/>
+    <circle cx="130" cy="200" r="5.5"/>
+    <circle cx="455" cy="140" r="5.5"/>
+    <circle cx="455" cy="180" r="5.5"/>
+  </g>
+  <line x1="280" y1="160" x2="350" y2="160" stroke="var(--muted, #6b7280)" stroke-width="2"/>
+  <path d="M360 160L349 155L349 165Z" fill="var(--muted, #6b7280)"/>
+  <text x="318" y="146" text-anchor="middle">缩到一半</text>
+  <text x="160" y="332" text-anchor="middle">半径 90，两圆点相距 80</text>
+  <text x="470" y="332" text-anchor="middle">半径 45，两圆点相距 40</text>
+  <text x="470" y="356" text-anchor="middle">磁场变为 4 倍</text>
+</svg>
