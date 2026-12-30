@@ -206,3 +206,32 @@ glossary:
       两种说法都写死时，把另一种说法对原假设的似然比够大的数据划进拒绝的一边。冤枉不比它多的规矩里，它放过的概率最小。
     definedIn: math.statistics.hypothesis-tests
     anchor: thm-neyman-pearson
+  - id: math.statistics.bonferroni-correction
+    zh: |
+      邦费罗尼校正
+    en: |
+      Bonferroni correction
+    brief: |
+      查$m$处时，$p$值不超过$\frac\alpha m$的才报出来。这样至少冤枉一处的概率不超过$\alpha$，各处相不相干都成立。
+    definedIn: math.statistics.multiple-comparisons
+    anchor: thm-bonferroni
+  - id: math.statistics.false-discovery-rate
+    zh: |
+      错误发现率
+    en: |
+      false discovery rate
+    abbr: |
+      FDR
+    brief: |
+      报出来的各处里，其实没有事的占几成，这个比例的期望；一处也没有报出时，比例算作 0。
+    definedIn: math.statistics.multiple-comparisons
+    anchor: def-false-discovery-rate
+  - id: math.statistics.winners-curse
+    zh: |
+      赢家的诅咒
+    en: |
+      winner's curse
+    brief: |
+      读数超过一条线才登出来，登出来的读数平均起来就比真的差别大。小试验里往往偏得厉害。
+    definedIn: math.statistics.multiple-comparisons
+    anchor: def-winners-curse
