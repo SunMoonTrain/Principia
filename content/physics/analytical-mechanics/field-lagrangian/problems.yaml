@@ -220,7 +220,7 @@
 - id: p5
   tier: hard
   statement: |
-    细梁（beam）弯曲时，自己会反抗。它的横向振动，拉格朗日密度是${\mathcal L=\frac12\mu y_t^2-\frac12EIy_{xx}^2}$。$EI$是正的常数，叫抗弯刚度（flexural rigidity）。势能和弯曲程度$y_{xx}$有关。
+    细梁（beam）弯曲时，自己会反抗。它的横向振动，拉格朗日密度是${\mathcal L=\frac12\mu y_t^2-\frac12EIy_{xx}^2}$。$EI$是正的常数，叫:term[抗弯刚度]{id="physics.continuum-mechanics.flexural-rigidity"}（flexural rigidity）。势能和弯曲程度$y_{xx}$有关。
 
     （1）仿照讲解里的证明，推出含二阶导数的场的欧拉-拉格朗日方程
 
