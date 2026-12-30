@@ -60,17 +60,33 @@ function transform(w: Wave, sign: 1 | -1): Wave {
   return out;
 }
 const chances = (w: Wave): number[] => Array.from(w.re, (a, i) => a * a + (w.im[i] as number) ** 2);
-/** 两种读数的分布重叠多少：0 是一次就分得清，大于 0 就有时分不清。 */
-const overlap = (p: readonly number[], q: readonly number[]): number => p.reduce((t, x, i) => t + Math.min(x, q[i] as number), 0);
-const tone = (n: number, k: number, x: number): readonly [number, number] => [Math.cos((TAU * ((k * x) % n)) / n), Math.sin((TAU * ((k * x) % n)) / n)];
+/** STO-3G 的 1s 波函数里，单个氢原子的能量，单位是哈特里。 */
+function sto3gHydrogen(): number {
+  const terms = [
+    [3.425250914, 0.1543289673],
+    [0.6239137298, 0.5353281423],
+    [0.168855404, 0.4446345422],
+  ] as const;
+  let norm = 0;
+  let energy = 0;
+  for (const [a, c] of terms) {
+    for (const [b, d] of terms) {
+      const w = c * d * ((4 * a * b) / Math.PI ** 2) ** 0.75;
+      const overlap = (Math.PI / (a + b)) ** 1.5;
+      norm += w * overlap;
+      energy += w * (((3 * a * b) / (a + b)) * overlap - (2 * Math.PI) / (a + b));
+    }
+  }
+  return energy / norm;
+}
 
 export const verification: Verification = {
   lesson: 'physics.quantum-information.phase-estimation',
   notes: {
-    p1: '（1）20 位照二进制换成整数除以 2^20，在 (-2π, 0) 里逐点扫 e^{-iE}，找和 e^{2πiφ} 对得上的 E，只有一个。（2）拿找到的 E 走 4 步长的时间，去掉整圈。（3）两个放出的能量相减，除以一格。',
-    p2: 'B：8192 个系数照定义逐项变换，k 取 0、1、4095、5000、8191，读到 k 的机会都是 1；另在 64 个编号上把 k 全试。A、C、D、E 在 64 个编号上各举一对要分清的情形，算两种读数分布的重叠：A 两段频谱不同的录音，C 三七开和七三开，D 挪 0 格和挪 9 格（两个读数的联合分布一模一样），E 测过以后倒着变换，和原来的波形比内积。',
-    p3: '一圈分成 6400 格，逐点看四只表的读数说不说得通（取格子的中点，避开端点），连成段取中点。丢一只的四种情形全做，只有一种剩两段。另把真值在（1）那一段里走一遍，确认四只表的读数都差得不超过 1/8 圈。',
-    p4: '控制线两种、下面两种本征态，四个系数逐步做：备 |+>、受控的 U 做 2^(k-1) 次、照已读的位往回拨、H、测。读完一位以后，或者留着剩下的状态，或者换一份新的。四种读数的机会全列出，核对加起来是 1。',
+    p1: '（1）20 位照二进制换成整数除以 2^20，在 (-2π, 0) 里逐点扫 e^{-iE}，找和 e^{2πiφ} 对得上的 E，只有一个。（2）拿找到的 E 走 4 步长的时间，去掉整圈。（3）分子的能量加上放出的能量。另一条路：由 20 位、键长 1.3886 和论文的 0.20399 细算模型的两个原子，再拿 STO-3G 的三个高斯函数算单个氢原子的能量；真的原子是 -1/2 哈特里一个。',
+    p2: '8192 个随手编的实数采样（低音重），照五种办法各改一次，照定义逐项变换，比改前改后每个读数的机会。只有每隔一个变号那种不同，而且正好是编号整体挪了 4096。另在 64 个编号上换五段随机的实数采样再比一遍。',
+    p3: '一圈分成 6400 格，逐点看四只表的读数说不说得通（取格子的中点，避开端点），连成段取中点、量长短。丢一只的四种情形全做：丢第一只剩两段，丢第二、第三只还是原来那一段，丢第四只宽到 2 倍。另把第二、第三只一起丢，剩 17/32 和 21/32 两段。',
+    p4: '控制线两种、下面两种本征态，四个系数逐步做：备 |+>、受控的 U 做 2^(k-1) 次、照已读的位往回拨、H、测。读完一位以后，或者留着剩下的状态，或者换一份新的。全部读数的机会都列出，核对加起来是 1。另用每一位的机会直接平均、逐位相乘再算一遍。',
   },
   compute() {
     // ---------- p1 ----------
@@ -87,67 +103,69 @@ export const verification: Verification = {
     check(found.length === 1, 'p1（1）：这一圈里只有一个能量');
     const energy = found[0] as number;
     const four = mod1((-energy * 4) / TAU);
-    const grid = (0.20399 - 0.17448) / (TAU / 2 ** 20) / 1000;
+    const model = -1.137 + 0.204;
+    const real = -1.174 + 0.174;
+    agree(-(TAU * phi) + 1 / 1.3886 + 0.20399, model, 'p1（3）：由论文的 20 位和键长细算', 5e-4);
+    agree(2 * sto3gHydrogen(), model, 'p1（3）：单个氢原子照同一种波函数算', 5e-4);
+    agree(real, 2 * -0.5, 'p1（3）：真的氢原子一个是 -1/2', 1e-12);
 
     // ---------- p2 ----------
-    for (const k of [0, 1, 4095, 5000, 8191]) agree(chances(transform(wave(8192, (x) => tone(8192, k, x)), -1))[k] as number, 1, `p2 B：k = ${k}`, 1e-9);
-    const n = 64;
-    const good: boolean[] = [];
-    // A：两段频谱不同的录音，一次读数分不分得清
-    const tape = (a: number): Wave => wave(n, (x) => [Math.cos((TAU * 3 * x) / n) + a * Math.cos((TAU * 7 * x) / n), 0]);
-    good.push(overlap(chances(transform(tape(1), 1)), chances(transform(tape(0.3), 1))) < 1e-9);
-    good.push(Array.from({ length: n }, (_, k) => chances(transform(wave(n, (x) => tone(n, k, x)), -1))[k] as number).every((p) => p > 1 - 1e-9));
-    // C：两个频率，三七开和七三开
-    const mix = (p: number): Wave =>
-      wave(n, (x) => {
-        const [a, b] = tone(n, 5, x);
-        const [c, d] = tone(n, 20, x);
-        return [Math.sqrt(p) * a + Math.sqrt(1 - p) * c, Math.sqrt(p) * b + Math.sqrt(1 - p) * d];
-      });
-    good.push(overlap(chances(transform(mix(0.3), -1)), chances(transform(mix(0.7), -1))) < 1e-9);
-    // D：同一段波形挪几格，读数的分布不变；两次测量互不相干，联合分布就是乘积
-    const shape = (x: number): number => Math.exp(-(((x % n) - 20) ** 2) / 30) + 0.4 * Math.cos(x % n) ** 3;
-    const moved = (m: number): number[] => chances(transform(wave(n, (x) => [shape((x - m + n) % n), 0]), 1));
-    moved(9).forEach((p, y) => agree(p, moved(0)[y] as number, 'p2 D：挪过以后每个读数的机会不变', 1e-9));
-    good.push(false);
-    // E：读到 y 以后只剩一个编号，倒着变换回去的状态和原来的波形比
-    const before = wave(n, (x) => [shape(x), 0]);
-    const after = Array.from({ length: n }, (_, y) => transform(wave(n, (x) => [x === y ? 1 : 0, 0]), -1));
-    const same = after.map((w) => (w.re.reduce((t, a, x) => t + a * (before.re[x] as number), 0)) ** 2 + (w.im.reduce((t, a, x) => t + a * (before.re[x] as number), 0)) ** 2);
-    good.push(Math.max(...same) > 1 - 1e-9);
-    check(good.filter(Boolean).length === 1, 'p2：恰好一件办得成');
-    check((13 * 14) / 2 === 91, 'p2：题面的 91 个门');
+    const edits: ((a: readonly number[]) => number[])[] = [
+      (a) => [...a].reverse(),
+      (a) => a.map((v, x) => (x % 2 === 0 ? v : -v)),
+      (a) => [...a.slice(a.length / 2), ...a.slice(0, a.length / 2)],
+      (a) => a.map((v) => -v),
+      (a) => a.map((_, x) => a[(x - 300 + 300 * a.length) % a.length] as number),
+    ];
+    const chart = (a: readonly number[]): number[] => chances(transform(wave(a.length, (x) => [a[x] as number, 0]), 1));
+    const tape = Array.from({ length: 8192 }, (_, x) => Math.exp(-(((x - 2500) / 900) ** 2)) * Math.cos((TAU * 210 * x) / 8192) + 0.6 * (x > 5000 ? 1 : 0) * Math.sin((TAU * 377.3 * x) / 8192) + 0.05 * Math.sin(x * x));
+    const visible = (a: readonly number[]): boolean[] => {
+      const p = chart(a);
+      return edits.map((edit) => chart(edit(a)).some((v, y) => Math.abs(v - (p[y] as number)) > 1e-7));
+    };
+    const good = visible(tape);
+    check(good.filter(Boolean).length === 1, 'p2：恰好一种看得出');
+    const flipped = chart((edits[1] as (a: readonly number[]) => number[])(tape));
+    chart(tape).forEach((v, y) => agree(flipped[(y + 4096) % 8192] as number, v, 'p2 B：编号整体挪了 4096', 1e-9));
+    for (let seed = 1; seed <= 5; seed++) {
+      const small = Array.from({ length: 64 }, (_, x) => mod1(Math.sin(seed * 91.7 + x * 12.9898) * 43758.5453) - 0.5);
+      check(visible(small).every((v, i) => v === good[i]), 'p2：换一段采样，结论一样');
+    }
 
     // ---------- p3 ----------
     const dials = [5 / 8, 3 / 8, 5 / 8, 2 / 8];
     const cells = 6400;
-    const pieces = (kept: readonly number[]): number[] => {
+    const pieces = (kept: readonly number[]): { mid: number; width: number }[] => {
       const ok = Array.from({ length: cells }, (_, i) => kept.every((d) => ring(((i + 0.5) / cells) * 2 ** d, dials[d] as number) <= 1 / 8));
-      const mids: number[] = [];
+      const mids: { mid: number; width: number }[] = [];
       for (let i = 0; i < cells; i++) {
         if (!ok[i] || ok[(i + cells - 1) % cells]) continue;
         let j = i;
         while (ok[(j + 1) % cells]) j++;
-        mids.push(mod1((i + j + 1) / 2 / cells));
-        agree((j - i + 1) / cells <= 1 / 4 ? 1 : 0, 1, 'p3：段长不超过四分之一圈');
+        mids.push({ mid: mod1((i + j + 1) / 2 / cells), width: (j - i + 1) / cells });
       }
       return mids;
     };
     const all = pieces([0, 1, 2, 3]);
     check(all.length === 1, 'p3（1）：四只合起来只剩一段');
-    const centre = all[0] as number;
+    const { mid: centre, width } = all[0] as { mid: number; width: number };
+    agree(width, 1 / 32, 'p3（1）：误差 1/64 圈', 1e-9);
     for (let t = -1; t <= 1; t += 0.25) check(dials.every((r, d) => ring((centre + t / 64) * 2 ** d, r) <= 1 / 8 + 1e-9), 'p3（1）：正负 1/64 圈以内都说得通');
     const lost = [0, 1, 2, 3].map((gone) => pieces([0, 1, 2, 3].filter((d) => d !== gone)));
-    const two = lost.map((m, i) => (m.length === 2 ? i + 1 : 0)).filter((i) => i > 0);
-    check(two.length === 1 && lost.every((m) => m.length <= 2), 'p3（2）：只有丢一只会剩两段');
-    const which = two[0] as number;
-    const other = (lost[which - 1] as number[]).filter((m) => ring(m, centre) > 0.01);
-    check(other.length === 1, 'p3（3）：另一段只有一个');
+    const same = lost.map((m, i) => (m.length === 1 && Math.abs((m[0] as { width: number }).width - width) < 1e-9 ? i + 1 : 0)).filter((i) => i > 0);
+    check(same.length === 2, 'p3（2）：恰好两只');
+    check((lost[3] as unknown[]).length === 1, 'p3（3）：丢了第四只还是一段');
+    const wider = Math.round(((lost[3] as { width: number }[])[0] as { width: number }).width / width * 1e6) / 1e6;
+    const first = (lost[0] as { mid: number }[]).map((m) => m.mid).sort((a, b) => a - b);
+    check(first.length === 2, 'p3：丢了第一只剩两段');
+    agree(first[0] as number, 5 / 32, 'p3：冒出来的另一段', 1e-9);
+    const both = pieces([0, 3]).map((m) => m.mid).sort((a, b) => a - b);
+    check(both.length === 2, 'p3：中间两只一起丢，剩两段');
+    agree(both[0] as number, 17 / 32, 'p3：中间两只一起丢，多出来的一段', 1e-9);
 
     // ---------- p4 ----------
-    const phases = [1 / 4, 1 / 2];
     /** 下面两个系数是 c，走 power 步、往回拨 back 圈、H、测：给出两种读数的机会和剩下的系数。 */
-    const ask = (c: readonly (readonly [number, number])[], power: number, back: number): { p: number; left: [number, number][] }[] =>
+    const ask = (phases: readonly number[], c: readonly (readonly [number, number])[], power: number, back: number): { p: number; left: [number, number][] }[] =>
       [1, -1].map((sign) => {
         const left = c.map(([a, b], j): [number, number] => {
           const turn = TAU * ((phases[j] as number) * power - back);
@@ -162,27 +180,55 @@ export const verification: Verification = {
       [Math.SQRT1_2, 0],
       [Math.SQRT1_2, 0],
     ];
-    /** 键是头一位乘 2 加末位。 */
-    const table = (renew: boolean): number[] => {
-      const out = [0, 0, 0, 0];
-      ask(fresh, 2, 0).forEach((last, bit2) => {
-        ask(renew ? fresh : last.left, 1, bit2 / 4).forEach((first, bit1) => {
-          out[2 * bit1 + bit2] = (out[2 * bit1 + bit2] as number) + last.p * first.p;
-        });
-      });
+    /** 键是读到的整数，末位在个位。 */
+    const table = (n: number, marks: readonly [number, number], renew: boolean): number[] => {
+      const phases = marks.map((m) => m / 2 ** n);
+      let rows: { y: number; p: number; left: readonly (readonly [number, number])[] }[] = [{ y: 0, p: 1, left: fresh }];
+      for (let k = n; k >= 1; k--) {
+        rows = rows.flatMap((row) =>
+          ask(phases, renew ? fresh : row.left, 2 ** (k - 1), row.y / 2 ** (n - k + 1)).map(({ p, left }, bit) => ({ y: row.y + bit * 2 ** (n - k), p: row.p * p, left })),
+        );
+      }
+      const out = Array.from({ length: 2 ** n }, () => 0);
+      for (const row of rows) out[row.y] = (out[row.y] as number) + row.p;
       agree(out.reduce((t, x) => t + x, 0), 1, 'p4：机会加起来是 1');
       return out;
     };
-    const kept = table(false) as [number, number, number, number];
-    const renewed = table(true) as [number, number, number, number];
-    agree(kept[1], 0.5, 'p4：不丢时读到 0.01');
-    agree(kept[2], 0.5, 'p4：不丢时读到 0.10');
+    const stray = (n: number, marks: readonly [number, number], renew: boolean): number => {
+      const all = table(n, marks, renew);
+      return 1 - (all[marks[0]] as number) - (all[marks[1]] as number);
+    };
+    /** 另一条路：每换一份，读到这一位的机会是两个本征态各自机会的平均，逐位相乘。 */
+    const direct = (n: number, marks: readonly [number, number]): number =>
+      1 -
+      marks.reduce((sum, y) => {
+        let chance = 1;
+        for (let k = n; k >= 1; k--) {
+          const want = (y % 2 ** (n - k + 1)) / 2 ** (n - k + 1);
+          chance *= marks.reduce((t, m) => t + Math.cos(Math.PI * ((m / 2 ** n) * 2 ** (k - 1) - want)) ** 2, 0) / 2;
+        }
+        return sum + chance;
+      }, 0);
+    const kept = Math.round(stray(2, [1, 2], false) * 1e12) / 1e12;
+    const near = stray(3, [3, 4], true);
+    agree(near, direct(3, [3, 4]), 'p4（3）：两条路');
+    agree(stray(2, [1, 2], true), direct(2, [1, 2]), 'p4（2）：两条路');
+    agree(stray(6, [21, 42], true), 0.89, 'p4 解答：六位的 0.010101 和 0.101010', 5e-3);
+    agree(stray(3, [0, 1], true), near, 'p4 解答：0.000 和 0.001 一样大');
+    check(near > stray(2, [1, 2], true), 'p4（3）：挨得更近，拼错的反而多');
+    check(Math.abs(stray(3, [1, 5], true)) < 1e-12 && Math.abs(direct(3, [1, 5])) < 1e-12, 'p4 解答：0.001 和 0.101 不会拼错');
+    // 六位的全部各对：机会只看隔多远，隔半圈的是 0。
+    const apart = Array.from({ length: 64 }, (_, d) => (d === 0 ? 0 : stray(6, [0, d], true)));
+    for (let a = 0; a < 64; a++) {
+      for (let b = 0; b < 64; b++) if (a !== b) check(Math.abs(direct(6, [a, b]) - (apart[(b - a + 64) % 64] as number)) < 1e-9, 'p4 解答：只看隔多远');
+    }
+    check(Math.abs(apart[32] as number) < 1e-12, 'p4 解答：隔半圈不会拼错');
 
     return {
-      p1: { type: 'tuple', value: [energy, four, grid] },
+      p1: { type: 'tuple', value: [energy, four, model, real] },
       p2: { type: 'choice', value: [good.indexOf(true) + 1] },
-      p3: { type: 'tuple', value: [centre, which, other[0] as number] },
-      p4: { type: 'tuple', value: [Math.round((kept[0] + kept[3]) * 1e12) / 1e12, renewed[1], renewed[0] + renewed[3]] },
+      p3: { type: 'tuple', value: [centre, same[0] as number, same[1] as number, wider] },
+      p4: { type: 'tuple', value: [kept, stray(2, [1, 2], true), near] },
     };
   },
 };
