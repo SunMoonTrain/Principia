@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 410" width="660" height="410" font-size="15" fill="currentColor">
+  <!-- 每个箭头长 30。上四行的箭头中点在格子中心；最下一行首尾相接，余 4 的一列把来回四步上下错开 14 -->
+  <g text-anchor="middle">
+    <text x="190" y="36">余 1</text><text x="320" y="36">余 2</text><text x="450" y="36">余 3</text><text x="580" y="36">余 4</text>
+  </g>
+  <g>
+    <text x="20" y="80">2 标 1</text><text x="20" y="142">2 标 <tspan font-style="italic">i</tspan></text><text x="20" y="204">2 标 −1</text><text x="20" y="266">2 标 −<tspan font-style="italic">i</tspan></text>
+    <text x="20" y="360">首尾相接</text>
+  </g>
+  <path d="M20 304H640" fill="none" stroke="currentColor" stroke-width="1" opacity="0.5" />
+  <g fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M175 75L197 75" /><path d="M205 75L197 70.5L197 79.5Z" fill="currentColor" stroke="none" />
+    <path d="M305 75L327 75" /><path d="M335 75L327 70.5L327 79.5Z" fill="currentColor" stroke="none" />
+    <path d="M435 75L457 75" /><path d="M465 75L457 70.5L457 79.5Z" fill="currentColor" stroke="none" />
+    <path d="M565 75L587 75" /><path d="M595 75L587 70.5L587 79.5Z" fill="currentColor" stroke="none" />
+    <path d="M175 137L197 137" /><path d="M205 137L197 132.5L197 141.5Z" fill="currentColor" stroke="none" />
+    <path d="M320 152L320 130" /><path d="M320 122L324.5 130L315.5 130Z" fill="currentColor" stroke="none" />
+    <path d="M450 122L450 144" /><path d="M450 152L445.5 144L454.5 144Z" fill="currentColor" stroke="none" />
+    <path d="M595 137L573 137" /><path d="M565 137L573 141.5L573 132.5Z" fill="currentColor" stroke="none" />
+    <path d="M175 199L197 199" /><path d="M205 199L197 194.5L197 203.5Z" fill="currentColor" stroke="none" />
+    <path d="M335 199L313 199" /><path d="M305 199L313 203.5L313 194.5Z" fill="currentColor" stroke="none" />
+    <path d="M465 199L443 199" /><path d="M435 199L443 203.5L443 194.5Z" fill="currentColor" stroke="none" />
+    <path d="M565 199L587 199" /><path d="M595 199L587 194.5L587 203.5Z" fill="currentColor" stroke="none" />
+    <path d="M175 261L197 261" /><path d="M205 261L197 256.5L197 265.5Z" fill="currentColor" stroke="none" />
+    <path d="M320 246L320 268" /><path d="M320 276L315.5 268L324.5 268Z" fill="currentColor" stroke="none" />
+    <path d="M450 276L450 254" /><path d="M450 246L454.5 254L445.5 254Z" fill="currentColor" stroke="none" />
+    <path d="M595 261L573 261" /><path d="M565 261L573 265.5L573 256.5Z" fill="currentColor" stroke="none" />
+  </g>
+  <g fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.4">
+    <path d="M130 355L152 355" /><path d="M160 355L152 350.5L152 359.5Z" fill="var(--accent, #2563eb)" stroke="none" />
+    <path d="M160 355L182 355" /><path d="M190 355L182 350.5L182 359.5Z" fill="var(--accent, #2563eb)" stroke="none" />
+    <path d="M190 355L212 355" /><path d="M220 355L212 350.5L212 359.5Z" fill="var(--accent, #2563eb)" stroke="none" />
+    <path d="M220 355L242 355" /><path d="M250 355L242 350.5L242 359.5Z" fill="var(--accent, #2563eb)" stroke="none" />
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M305 370L327 370" /><path d="M335 370L327 365.5L327 374.5Z" fill="currentColor" stroke="none" />
+    <path d="M335 370L335 348" /><path d="M335 340L339.5 348L330.5 348Z" fill="currentColor" stroke="none" />
+    <path d="M335 340L313 340" /><path d="M305 340L313 344.5L313 335.5Z" fill="currentColor" stroke="none" />
+    <path d="M305 340L305 362" /><path d="M305 370L300.5 362L309.5 362Z" fill="currentColor" stroke="none" />
+    <path d="M435 340L457 340" /><path d="M465 340L457 335.5L457 344.5Z" fill="currentColor" stroke="none" />
+    <path d="M465 340L465 362" /><path d="M465 370L460.5 362L469.5 362Z" fill="currentColor" stroke="none" />
+    <path d="M465 370L443 370" /><path d="M435 370L443 374.5L443 365.5Z" fill="currentColor" stroke="none" />
+    <path d="M435 370L435 348" /><path d="M435 340L439.5 348L430.5 348Z" fill="currentColor" stroke="none" />
+    <path d="M565 334L587 334" /><path d="M595 334L587 329.5L587 338.5Z" fill="currentColor" stroke="none" />
+    <path d="M595 348L573 348" /><path d="M565 348L573 352.5L573 343.5Z" fill="currentColor" stroke="none" />
+    <path d="M565 362L587 362" /><path d="M595 362L587 357.5L587 366.5Z" fill="currentColor" stroke="none" />
+    <path d="M595 376L573 376" /><path d="M565 376L573 380.5L573 371.5Z" fill="currentColor" stroke="none" />
+  </g>
+  <g text-anchor="middle">
+    <text x="190" y="401" fill="var(--accent, #2563eb)">和是 4</text><text x="320" y="401">和是 0</text><text x="450" y="401">和是 0</text><text x="580" y="401">和是 0</text>
+  </g>
+</svg>
