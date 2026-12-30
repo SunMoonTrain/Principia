@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" width="640" height="350" font-size="14" fill="currentColor">
+  <!-- 横轴：期望 m 在 60 + 54m 处。纵轴：对数似然减去山顶，v 在 60 − 70v 处，底在 −3。实线 4 ln(m/4) − (m − 4)，点线 −(m − 4)²/8。 -->
+  <path d="M60 200 L64.8 193.9 L69.5 188 L74.3 182.1 L79 176.4 L83.8 170.9 L88.5 165.5 L93.3 160.2 L98 155.1 L102.8 150 L107.5 145.2 L112.3 140.4 L117 135.8 L121.8 131.4 L126.5 127 L131.3 122.8 L136 118.8 L140.8 114.9 L145.5 111.1 L150.3 107.4 L155 103.9 L159.8 100.5 L164.5 97.3 L169.3 94.2 L174 91.2 L178.8 88.4 L183.6 85.6 L188.3 83.1 L193.1 80.6 L197.8 78.3 L202.6 76.2 L207.3 74.2 L212.1 72.3 L216.8 70.5 L221.6 68.9 L226.3 67.4 L231.1 66.1 L235.8 64.8 L240.6 63.8 L245.3 62.8 L250.1 62 L254.8 61.3 L259.6 60.8 L264.3 60.4 L269.1 60.1 L273.8 60 L278.6 60 L283.3 60.2 L288.1 60.4 L292.8 60.9 L297.6 61.4 L302.4 62.1 L307.1 62.9 L311.9 63.9 L316.6 64.9 L321.4 66.2 L326.1 67.5 L330.9 69 L335.6 70.7 L340.4 72.4 L345.1 74.3 L349.9 76.4 L354.6 78.5 L359.4 80.9 L364.1 83.3 L368.9 85.9 L373.6 88.6 L378.4 91.5 L383.1 94.4 L387.9 97.6 L392.6 100.8 L397.4 104.2 L402.1 107.7 L406.9 111.4 L411.6 115.2 L416.4 119.1 L421.2 123.2 L425.9 127.4 L430.7 131.8 L435.4 136.3 L440.2 140.9 L444.9 145.6 L449.7 150.5 L454.4 155.5 L459.2 160.7 L463.9 166 L468.7 171.4 L473.4 177 L478.2 182.7 L482.9 188.5 L487.7 194.5 L492.4 200.6 L497.2 206.8 L501.9 213.2 L506.7 219.7 L511.4 226.3 L516.2 233.1 L520.9 240 L525.7 247.1 L530.4 254.3 L535.2 261.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="2 4"/>
+  <path d="M106.6 270 L111.5 248.2 L116.4 228.9 L121.4 211.9 L126.3 196.6 L131.2 182.9 L136.2 170.6 L141.1 159.4 L146 149.2 L151 140 L155.9 131.6 L160.9 124 L165.8 117 L170.7 110.6 L175.7 104.8 L180.6 99.5 L185.5 94.7 L190.5 90.3 L195.4 86.3 L200.3 82.7 L205.3 79.4 L210.2 76.4 L215.1 73.8 L220.1 71.4 L225 69.3 L229.9 67.4 L234.9 65.8 L239.8 64.4 L244.7 63.3 L249.7 62.3 L254.6 61.5 L259.5 60.9 L264.5 60.4 L269.4 60.1 L274.3 60 L279.3 60 L284.2 60.2 L289.1 60.5 L294.1 60.9 L299 61.5 L303.9 62.2 L308.9 62.9 L313.8 63.8 L318.7 64.9 L323.7 66 L328.6 67.2 L333.6 68.5 L338.5 69.9 L343.4 71.3 L348.4 72.9 L353.3 74.5 L358.2 76.3 L363.2 78.1 L368.1 79.9 L373 81.9 L378 83.9 L382.9 86 L387.8 88.1 L392.8 90.4 L397.7 92.6 L402.6 95 L407.6 97.4 L412.5 99.8 L417.4 102.3 L422.4 104.9 L427.3 107.5 L432.2 110.1 L437.2 112.8 L442.1 115.6 L447 118.4 L452 121.3 L456.9 124.2 L461.8 127.1 L466.8 130.1 L471.7 133.1 L476.6 136.1 L481.6 139.2 L486.5 142.4 L491.4 145.6 L496.4 148.8 L501.3 152 L506.2 155.3 L511.2 158.6 L516.1 162 L521.1 165.4 L526 168.8 L530.9 172.2 L535.9 175.7 L540.8 179.2 L545.7 182.7 L550.7 186.3 L555.6 189.9 L560.5 193.5 L565.5 197.2 L570.4 200.8 L575.3 204.6 L580.3 208.3 L585.2 212 L590.1 215.8 L595.1 219.6 L600 223.4" fill="none" style="stroke: var(--accent, #2563eb)" stroke-width="2.5" stroke-linejoin="round"/>
+  <line x1="60" y1="95" x2="600" y2="95" stroke="currentColor" stroke-width="1.2" stroke-dasharray="7 4"/>
+  <line x1="60" y1="270" x2="610" y2="270" stroke="currentColor" stroke-width="1.2"/>
+  <line x1="60" y1="50" x2="60" y2="270" stroke="currentColor" stroke-width="1.2"/>
+  <line x1="185.2" y1="95" x2="185.2" y2="270" stroke="currentColor" stroke-width="1" stroke-opacity="0.6"/>
+  <circle cx="185.2" cy="95" r="4.5" style="fill: var(--accent, #2563eb)"/>
+  <text x="185.2" y="310" text-anchor="middle" style="fill: var(--accent, #2563eb)">2.3</text>
+  <line x1="402.7" y1="95" x2="402.7" y2="270" stroke="currentColor" stroke-width="1" stroke-opacity="0.6"/>
+  <circle cx="402.7" cy="95" r="4.5" style="fill: var(--accent, #2563eb)"/>
+  <text x="402.7" y="310" text-anchor="middle" style="fill: var(--accent, #2563eb)">6.3</text>
+  <line x1="60" y1="270" x2="60" y2="275" stroke="currentColor"/>
+  <text x="60" y="290" text-anchor="middle">0</text>
+  <line x1="168" y1="270" x2="168" y2="275" stroke="currentColor"/>
+  <text x="168" y="290" text-anchor="middle">2</text>
+  <line x1="276" y1="270" x2="276" y2="275" stroke="currentColor"/>
+  <text x="276" y="290" text-anchor="middle">4</text>
+  <line x1="384" y1="270" x2="384" y2="275" stroke="currentColor"/>
+  <text x="384" y="290" text-anchor="middle">6</text>
+  <line x1="492" y1="270" x2="492" y2="275" stroke="currentColor"/>
+  <text x="492" y="290" text-anchor="middle">8</text>
+  <line x1="600" y1="270" x2="600" y2="275" stroke="currentColor"/>
+  <text x="600" y="290" text-anchor="middle">10</text>
+  <line x1="55" y1="60" x2="60" y2="60" stroke="currentColor"/>
+  <text x="48" y="65" text-anchor="end">0</text>
+  <line x1="55" y1="130" x2="60" y2="130" stroke="currentColor"/>
+  <text x="48" y="135" text-anchor="end">−1</text>
+  <line x1="55" y1="200" x2="60" y2="200" stroke="currentColor"/>
+  <text x="48" y="205" text-anchor="end">−2</text>
+  <line x1="55" y1="270" x2="60" y2="270" stroke="currentColor"/>
+  <text x="48" y="275" text-anchor="end">−3</text>
+  <text x="48" y="100" text-anchor="end">−1/2</text>
+  <circle cx="276" cy="60" r="3.5"/>
+  <text x="276" y="45" text-anchor="middle">山顶在 4</text>
+  <text x="551.4" y="142" text-anchor="middle">数到 4 个</text>
+  <text x="452" y="232" text-anchor="middle">正态时</text>
+  <text x="330" y="335" text-anchor="middle">探测器计数的期望</text>
+  <text x="20" y="25">对数似然（山顶算作 0）</text>
+</svg>
