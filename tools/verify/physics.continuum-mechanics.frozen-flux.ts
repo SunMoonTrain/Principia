@@ -1,7 +1,7 @@
 // 独立验算 physics.continuum-mechanics.frozen-flux 的 p1–p4（简单题、中等题）。
 // 不引讲解的公式：皮带真的画成一条闭合的折线，照题面翻、叠，数它朝同一头穿过合成那一股的截面几次；
 // 彗尾：一根根磁场线画成一串气体小块，让风带着走，中间的慢、两边的快，再沿飞船的路把磁场从小块的间隔里读出来；
-// 地核：不用题面给的时间，从磁场散开的方程自己找最慢的那一种，另让一个真的分布一步步散，看它最后按多快变弱；
+// 地核：不用讲解给的时间，从磁场散开的方程自己找最慢的那一种，另让一个真的分布一步步散，看它最后按多快变弱；
 // 磁层的边：磁场的推力用「把一片磁场压薄一点要做多少功」和「壳上电流受的力」两种办法算，边用逐步逼近找。
 // 单独运行：npx tsx tools/verify/physics.continuum-mechanics.frozen-flux.ts
 
@@ -51,14 +51,18 @@ function zeldovich(): number[] {
   // 长 1、粗 1 的一圈。拉长一倍、体积不变，截面减半；两股并起来又是长 1、粗 1
   const flux = strandsAfterFold(true);
   check(flux === 2, '皮带：8 字叠起来两股同向');
-  let field = 1e-12;
+  let field = 1e-24;
   let rounds = 0;
-  while (field <= 1e-4) {
+  let years = 0;
+  while (field < 5e-10) {
     field = (field * 1 * flux) / 1;
     rounds++;
+    years += 2.5;
   }
-  check(field / 2 < 0.7e-4, '皮带：少做一遍离 1e-4 还差得远');
-  return [rounds, Math.abs(strandsAfterFold(false))];
+  check(field / 2 < 0.6 * 5e-10, '皮带：少做一遍离 5e-10 还差得远');
+  check(rounds === Math.ceil(Math.log2(5e-10 / 1e-24)), '皮带：取对数算的遍数一样');
+  check(years < 138, '皮带：来得及');
+  return [rounds, years, Math.abs(strandsAfterFold(false))];
 }
 
 /** 彗尾。x 顺风，y 是远处磁场的方向，彗星在原点。返回说得通的选项。 */
@@ -165,19 +169,36 @@ function spreadRate(): number {
 function core(): number[] {
   const mode = slowestMode();
   agree(mode, Math.PI, '地核：最慢一种的 kR', 1e-4);
-  check(Math.abs(spreadRate() / (mode * mode) - 1) < 0.01, '地核：一步步散，最后也按这个快慢');
-  const weaker = (sigma: number, years: number): number => {
-    const spread = (MU0 * sigma * 3.48e6 ** 2) / Math.PI ** 2;
-    return 100 * (1 - Math.exp((-years * 3.156e7) / spread));
+  const measured = spreadRate();
+  check(Math.abs(measured / (mode * mode) - 1) < 0.01, '地核：一步步散，最后也按这个快慢');
+
+  // 往回推：不取对数，一年一年往回乘，每年的倍数由「1400 年正好减半」二分出来
+  const grown = (perYear: number, years: number): number => {
+    let b = 1;
+    for (let i = 0; i < years; i++) b *= perYear;
+    return b;
   };
-  const loss = weaker(1e6, 175);
-  // 三句话逐条试：换大电导率看差距变大还是变小；看每 175 年弱的比例是不是越来越大
-  const ok: number[] = [];
-  if (Math.abs(weaker(1e7, 175) - 9) < Math.abs(loss - 9)) ok.push(1);
-  const later = 100 * (1 - (100 - weaker(1e6, 175175)) / (100 - weaker(1e6, 175000)));
-  if (later > loss * 1.001) ok.push(3);
-  check(ok.length === 0 && 9 / loss > 20, '地核：第 1、3 句都说不通，差了二十几倍');
-  return [loss, 2];
+  const perYear = rootsOf((g) => grown(g, 1400) - 2, 1.0001, 1.001, 50)[0];
+  const back = grown(perYear, 10000);
+
+  // 电导率：试一个值，看 1400 年后剩多少，找正好剩一半的那个。最慢一种的快慢用上面打靶得的
+  const left = (sigma: number, radius: number): number => Math.exp((-(mode ** 2) * 1400 * 3.156e7) / (MU0 * sigma * radius ** 2));
+  const sigma = rootsOf((s) => left(s, 3.48e6) - 0.5, 1e3, 1e6, 4000)[0];
+  check(Math.abs((Math.LN2 * MU0 * sigma * 3.48e6 ** 2) / measured / (1400 * 3.156e7) - 1) < 0.01, '地核：用一步步散出来的快慢倒推，电导率一样');
+  check(1e6 / sigma > 20 && 1e6 / sigma < 30, '地核：实际的电导率是它的二十几倍');
+
+  // 三句话逐条试，别的两句当真，看要把这一句改多少才说得通
+  const bad: number[] = [];
+  // 1：1835 年到 1965 年他用的数据，头 8.558，尾 8.013
+  if (Math.abs(grown(1 / perYear, 130) / (8.013 / 8.558) - 1) > 0.02) bad.push(1);
+  // 2：电导率取实际的，不动的铁水 1400 年后剩下的远不止一半
+  if (left(1e6, 3.48e6) > 0.9) bad.push(2);
+  // 3：要靠改半径凑成一半，半径得小到不足五分之一，地震波量到的差不了这么多；所以错的不会是它
+  const fake = rootsOf((r) => left(1e6, r) - 0.5, 1e5, 3.48e6, 400)[0];
+  if (Math.abs(fake / 3.48e6 - 1) < 0.05) bad.push(3);
+  check(bad.join() === '2', '地核：站不住的只有第 2 句');
+  check(grown(perYear, 2000) > 1.8 * 1.4, '地核：照他的说法，两千年前也比陶器记下的强得多');
+  return [back, sigma / 1e4, bad[0]];
 }
 
 /** 磁层的边（以地球半径计）。 */
@@ -198,20 +219,25 @@ function magnetopause(): number[] {
   // 每秒撞到一平方米上的质子，各交出自己的全部动量
   const wind = (perCc: number, v: number): number => perCc * 1e6 * v * (1.67e-27 * v);
   const edge = rootsOf((x) => Math.log(byWork(edgeField(x)) / wind(5, 4e5)), 1, 60, 200)[0];
-  const need = rootsOf((n) => Math.log(byCurrent(edgeField(6.6)) / wind(n, 7e5)), 0.1, 1e4, 400)[0];
+  // 要把边压到 x，风压得是平常的几倍：把每立方厘米的质子数一直加上去，看加到几倍
+  const times = (x: number): number =>
+    Math.exp(rootsOf((s) => Math.log(byCurrent(edgeField(x)) / wind(5 * Math.exp(s), 4e5)), -5, 20, 400)[0]);
+  agree(times(6.6), (edge / 6.6) ** 6, '磁层：和六次方对得上', 1e-4);
+  // 解答里的旁证：风速每秒 700 公里，每立方厘米 23 个质子
+  check(Math.abs(wind(23, 7e5) / wind(5, 4e5) / times(6.6) - 1) < 0.03, '磁层：23 个质子、700 公里合 14 倍');
   // 常见的错：忘了边上的 2 倍，两问都该落在容差外
   const forgot = rootsOf((x) => Math.log(byWork(edgeField(x) / 2) / wind(5, 4e5)), 1, 60, 200)[0];
   check(Math.abs(forgot / edge - 1) > 0.15, '磁层：忘了 2 倍会被判错');
-  return [edge, need];
+  return [edge, times(6.6), times(1) / 1e6];
 }
 
 export const verification: Verification = {
   lesson: 'physics.continuum-mechanics.frozen-flux',
   notes: {
-    p1: '皮带画成 1440 点的闭合折线，照题面翻、叠，数同向穿过截面的净次数；再一遍遍乘',
+    p1: '皮带画成 1440 点的闭合折线，照题面翻、叠，数同向穿过截面的净次数；再一遍遍乘，另取对数核遍数',
     p2: '一根根磁场线画成气体小块，中间慢、两边快，从到达的先后读出磁场的方向；三种慢法各试一遍',
-    p3: '从散开的方程打靶求最慢一种，另把一个分布一步步散到底；第二个数逐句试',
-    p4: '推力用压薄一片磁场做的功、壳上电流受的力各算一遍，边和密度用求根找',
+    p3: '一年一年往回乘；从散开的方程打靶求最慢一种，另把一个分布一步步散到底，电导率由「正好剩一半」求根；三句话逐句试',
+    p4: '推力用压薄一片磁场做的功、壳上电流受的力各算一遍，边和风压的倍数用求根找',
   },
   compute() {
     return {
