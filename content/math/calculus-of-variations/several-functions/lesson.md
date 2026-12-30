@@ -52,7 +52,7 @@ $F$不含某个$y_k$时，对应的方程积分一次，就是${F_{y_k'}=C}$。�
 
 ### 含二阶导数
 
-开头的细木条弯得越厉害，储存的能量越多。弯得不厉害时，能量近似正比于$\int y''^2\,\dd x$。弹性梁（elastic beam）也是这样。
+开头的细木条弯得越厉害，储存的能量越多。弯得不厉害时，能量近似正比于$\int y''^2\,\dd x$。弹性梁（elastic beam）也是这样，见[梁的弯曲与扭转](lesson:physics.continuum-mechanics.beam-bending#thm-bending-energy)。
 
 这类:term[泛函]{id="math.calculus-of-variations.functional"}写成${J[y]=\int_a^bF(x,y,y',y'')\,\dd x}$。比较的函数，两端的$y$给定，两端的斜率$y'$也给定。所以变动$\eta$在两端满足${\eta=\eta'=0}$，并且要有连续的二阶导数。比较两个函数的远近时，也要算上二阶导数的差。
 

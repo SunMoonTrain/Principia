@@ -180,5 +180,5 @@ $$
 ## 常见误区
 
 - 「:term[可积]{id="math.analysis.riemann-integral"}的函数一定:term[连续]{id="math.analysis.continuous-function"}。」不对：例 1 在$0$处不连续，例 2 有无穷多个间断点，两个都可积。
-- 「间断点有无穷多个，就一定不可积。」不对，例 2 就是反例。连每个有理点都是间断点的函数，也可能可积，见第 6 题的托梅函数（Thomae's function）。
+- 「间断点有无穷多个，就一定不可积。」不对，例 2 就是反例。连每个:term[有理点]{id="math.number-theory.rational-point"}（rational point）都是间断点的函数，也可能可积，见第 6 题的托梅函数（Thomae's function）。
 - 「可积，就要能把每一段上的振幅都压小。」不对：例 1 里含$0$的那一段，不管取得多短，振幅总是$2$。要压小的是各段振幅乘段长的总和，见:term[可积准则]{id="math.analysis.integrability-criterion"}。
