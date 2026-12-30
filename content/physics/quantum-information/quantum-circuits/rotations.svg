@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 350" width="680" height="350" font-size="15" fill="currentColor">
   <!-- 左：xz 截面，圆心 (175,180)，半径 110。H 的轴沿 45°：(1,-1)/√2，端点取到半径 135。虚线连 (175,70)-(285,180) 和 (175,290)-(65,180)，都和轴垂直。
-       右：赤道，圆心 (505,180)，半径 110，x 向右，y 向上。45° 在 (582.78,102.22)，90° 在 (505,70)，180° 在 (395,180)。 -->
+       右：赤道，圆心 (505,180)，半径 110，x 向右，y 向上。45° 在 (582.78,102.22)，90° 在 (505,70)，180° 在 (395,180)。
+       三支箭头的尖依次在半径 90 的 45°、半径 62 的 90°、半径 34 的 180° 处，弧线退回一个箭头的长度（12）。 -->
   <g fill="none" stroke="currentColor" stroke-width="1.5">
     <circle cx="175" cy="180" r="110"/>
     <circle cx="505" cy="180" r="110"/>
@@ -24,14 +25,14 @@
     <circle cx="395" cy="180" r="5"/>
   </g>
   <g fill="none" stroke="var(--accent, #2563eb)" stroke-width="2">
-    <path d="M595 180A90 90 0 0 0 568.64 116.36"/>
-    <path d="M567 180A62 62 0 0 0 505 118"/>
-    <path d="M539 180A34 34 0 0 0 471 180"/>
+    <path d="M595 180A90 90 0 0 0 576.53 125.39"/>
+    <path d="M567 180A62 62 0 0 0 516.93 119.16"/>
+    <path d="M539 180A34 34 0 0 0 473.1 168.25"/>
   </g>
   <g fill="var(--accent, #2563eb)">
-    <path d="M562.7 110.4L574.5 115L567.4 122.1Z"/>
-    <path d="M496 118L508 113V123Z"/>
-    <path d="M471 189L466 177H476Z"/>
+    <path d="M568.64 116.36L580.3 122.1L572.76 128.68Z"/>
+    <path d="M505 118L517.41 114.18L516.45 124.14Z"/>
+    <path d="M471 180L468.18 167.37L478.02 169.13Z"/>
     <text x="258" y="70" text-anchor="middle"><tspan font-style="italic">H</tspan> 的轴</text>
     <text x="580" y="156" text-anchor="middle" font-style="italic">T</text>
     <text x="541" y="118" text-anchor="middle" font-style="italic">S</text>
