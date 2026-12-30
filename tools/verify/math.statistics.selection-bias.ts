@@ -47,73 +47,94 @@ function p1Sequential(): number {
   return inverse;
 }
 
-// ---- p2：登记处的名单 ----
+// ---- p2：每一万人写错几个，才让名单里八成是假的 ----
+// 一个一个试：每一万人写错 k 个时，逐批（一万人一批，共一百批）数出名单上的真、假，找出假的正好占八成的 k。
 
-interface Roll {
-  real: number;
-  fake: number;
-}
-
-/** 一年满某岁的 people 人，其中 real 人将来真活到高龄；每 oneIn 人平均写错一个。 */
-function roll(people: number, real: number, oneIn: number): Roll {
-  return { real, fake: people / oneIn };
-}
-
-const fakeShare = (r: Roll): number => r.fake / (r.real + r.fake);
-
-function p2(): number[] {
-  const base = roll(1_000_000, 100, 1000);
-  const tenCountries: Roll = { real: 0, fake: 0 };
-  for (let i = 0; i < 10; i++) {
-    tenCountries.real += base.real;
-    tenCountries.fake += base.fake;
+function p2Scan(): number {
+  const found: number[] = [];
+  for (let k = 0; k <= 200; k++) {
+    const real = 100;
+    let listed = real;
+    for (let batch = 0; batch < 100; batch++) listed += k;
+    // 去掉写错的，记录少掉 (listed − real)/listed；用整数比较，不用浮点
+    if (10 * (listed - real) === 8 * listed) found.push(k);
   }
-  const careful = roll(1_000_000, 100, 10_000);
-  const centenarians = roll(1_000_000, 100_000, 1000);
-  log.push(
-    `p2 假的占：原题 ${fakeShare(base).toFixed(4)}，十国合并 ${fakeShare(tenCountries).toFixed(4)}，` +
-      `仔细十倍 ${fakeShare(careful).toFixed(4)}，百岁 ${fakeShare(centenarians).toFixed(4)}`,
-  );
-  // 写错的人里也有将来真满 110 岁的，平均一年 0.1 人，不影响下面任何一条。
-  const truth = [
-    fakeShare(base) < 0.5, // A：绝大多数是真的
-    Math.abs(fakeShare(base) - 10 / 11) < 0.005, // B：十一个里十个假
-    fakeShare(tenCountries) < fakeShare(base) - 1e-12, // C：合并以后假的占比变小
-    Math.abs(fakeShare(careful) - 0.5) < 0.05, // D：约一半
-    fakeShare(centenarians) > 0.5, // E：假的仍占大半
-  ];
-  return truth.flatMap((t, i) => (t ? [i + 1] : []));
+  if (found.length !== 1) throw new Error(`p2 有 ${found.length} 个解`);
+  return found[0]!;
 }
 
-// ---- p3：1990 年普查，黑人占比的有效样本量 ----
-// 普查的比例和真的比例差 d；简单随机抽 n 个，比例的均方误差是 P(1−P)/n·(N−n)/(N−1)。令它等于 d²，解 n。
+/** 另一种算法：看见的分布 = 真的分布 × 被看见的机会，由贝叶斯公式解出写错的机会。 */
+function p2Bayes(): number {
+  const share110 = 100 / 1_000_000; // 每年新满 110 的和新满 90 的人数之比
+  // share110·1 / (share110·1 + 1·w) = 0.2
+  const w = (share110 * (1 - 0.2)) / 0.2;
+  return w * 10_000;
+}
 
-function p3(): number {
-  const counted = 248_709_873;
-  const countedBlack = 29_986_060;
-  const total = counted + 4_000_000;
-  const P = (countedBlack + 1_400_000) / total;
-  const p = countedBlack / counted;
-  const withReplacement = (P * (1 - P)) / (p - P) ** 2;
-  // 不放回：P(1−P)(N−n) = d²·n·(N−1)
-  const v = P * (1 - P);
-  const without = (v * total) / ((p - P) ** 2 * (total - 1) + v);
-  near(without, withReplacement, 1e-3, 'p3 放回和不放回');
-  // 题面要中间留六位小数
-  const p6 = Math.round(p * 1e6) / 1e6;
-  const P6 = Math.round(P * 1e6) / 1e6;
-  const rounded = (P6 * (1 - P6)) / (p6 - P6) ** 2;
-  near(rounded, withReplacement, 1e-3, 'p3 六位小数');
-  log.push(`p3 普查 ${p6}，重查 ${P6}，n = ${withReplacement.toFixed(1)}；六位小数算 ${rounded.toFixed(1)}`);
-  // 对两位有效数字的输入有多敏感：400 万、140 万各改半个末位
-  const sens: number[] = [];
-  for (const a of [3.95e6, 4.05e6])
-    for (const b of [1.35e6, 1.45e6]) {
-      const Q = (countedBlack + b) / (counted + a);
-      sens.push((Q * (1 - Q)) / (p - Q) ** 2);
+// ---- p3：旱前旱后的地雀 ----
+// 旱前 N(9.4, 1.08)，活下来的机会正比于 e^{cx}。在格点上把密度乘 e^{cx}，二分找出使平均厚 0.58 的 c，再求相差 3 毫米的机会之比。
+
+function p3Shift(c: number): number {
+  const mean = 9.4;
+  const variance = 1.08;
+  let num = 0;
+  let den = 0;
+  for (let i = -8000; i <= 8000; i++) {
+    const x = mean + i / 1000;
+    const d = Math.exp(-((x - mean) ** 2) / (2 * variance) + c * (x - mean));
+    num += (x - mean) * d;
+    den += d;
+  }
+  return num / den;
+}
+
+function p3Bisect(): number {
+  let lo = 0;
+  let hi = 2;
+  for (let i = 0; i < 60; i++) {
+    const mid = (lo + hi) / 2;
+    if (p3Shift(mid) < 0.58) lo = mid;
+    else hi = mid;
+  }
+  return Math.exp(((lo + hi) / 2) * (11.5 - 8.5));
+}
+
+/** 另一种算法：逐只撒鸟，照 e^{cx} 决定死活，看活下来的平均厚了多少；c 取二分的结果时应当是 0.58。 */
+function p3Simulate(ratio: number, birds: number): number {
+  const c = Math.log(ratio) / 3;
+  const u = rng(1977);
+  const top = 9.4 + 7 * Math.sqrt(1.08); // 几乎不会超过，机会在这里取 1
+  let sum = 0;
+  let count = 0;
+  for (let i = 0; i < birds; i++) {
+    const x = 9.4 + Math.sqrt(1.08) * Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+    if (u() < Math.exp(c * (x - top))) {
+      sum += x;
+      count++;
     }
-  log.push(`p3 输入各差半个末位时 n 在 ${Math.min(...sens).toFixed(0)} 到 ${Math.max(...sens).toFixed(0)} 之间`);
-  return withReplacement / 1000;
+  }
+  return sum / count - 9.4;
+}
+
+/** 题面的 0.58、1.08 由每毫米一档的记录算出：旱前 751 只，活下来 90 只。 */
+function p3Table(): void {
+  const before = [21, 34, 186, 294, 186, 30];
+  const after = [1, 2, 10, 25, 43, 9];
+  const mid = [6.5, 7.5, 8.5, 9.5, 10.5, 11.5];
+  const stat = (n: number[]): { total: number; mean: number; variance: number } => {
+    const total = n.reduce((s, v) => s + v, 0);
+    const mean = n.reduce((s, v, i) => s + v * mid[i]!, 0) / total;
+    return { total, mean, variance: n.reduce((s, v, i) => s + v * (mid[i]! - mean) ** 2, 0) / total };
+  };
+  const b = stat(before);
+  const a = stat(after);
+  if (b.total !== 751 || a.total !== 90) throw new Error('p3 只数对不上');
+  near(a.mean - b.mean, 0.58, 0.01, 'p3 平均差');
+  near(b.variance, 1.08, 0.01, 'p3 方差');
+  const actual = after[5]! / before[5]! / (after[2]! / before[2]!);
+  log.push(
+    `p3 记录：旱前平均 ${b.mean.toFixed(3)}、方差 ${b.variance.toFixed(3)}，活下来平均 ${a.mean.toFixed(3)}、方差 ${a.variance.toFixed(3)}；最厚一档和 8 毫米一档的存活率之比 ${actual.toFixed(2)}`,
+  );
 }
 
 // ---- p4：出生人数按 e^{0.03t} 涨，寿命是期望 38 的指数分布，今年死者的平均年龄 ----
@@ -157,9 +178,10 @@ export const verification: Verification = {
     p1:
       '23 次飞行按冷热编号，枚举全部 C(23,7) = 245157 个 7 元子集，数含有最冷四次的 969 个，245157/969 = 253；' +
       '再用「四次依次落进 7 个位置」(23·22·21·20)/(7·6·5·4) 核对。没出事的都不低于 66 度，所以最冷的四次就是 53、57、58、63。',
-    p2: '逐条照平均数算名单：真的每年 100 人；假的是人数除以「多少人里错一个」。五个选项各用算出的占比判。',
+    p2:
+      '每一万人写错的个数从 0 试到 200，整数比较，只有 4 使假的正好占八成；再由「真的分布乘被看见的机会」解出写错的机会，乘一万。',
     p3:
-      '有放回的均方误差 P(1−P)/n 等于普查比例的误差平方，解出 n；不放回的式子、中间留六位小数的算法各算一遍，三个数都舍入成 8.2 千。',
+      '格点上把 N(9.4, 1.08) 的密度乘 e^{cx}，二分找出平均厚 0.58 的 c，求相差 3 毫米的机会之比；再撒 3000 万只鸟照这个 c 定死活，活下来的平均厚约 0.58。题面的 0.58、1.08 另由旱前 751 只、旱后 90 只的分档记录核对。',
     p4:
       '死亡年龄的密度正比于 e^{−0.03a}·e^{−a/38}/38，辛普森法积分求平均；再随机造 400 万人（出生时刻按 e^{0.03t}，寿命指数），挑死在同一个十年里的算平均年龄。增长率取接近 0 时回到 38。',
   },
@@ -169,8 +191,15 @@ export const verification: Verification = {
     near(p1Sequential(), e.all / e.fav, 1e-12, 'p1 两种算法');
     log.push(`p1 = ${e.fav}/${e.all} = 1/${e.all / e.fav}`);
 
-    const p2v = p2();
-    const p3v = p3();
+    const p2v = p2Scan();
+    near(p2Bayes(), p2v, 1e-9, 'p2 两种算法');
+    log.push(`p2 每一万人写错 ${p2v} 个`);
+
+    p3Table();
+    const p3v = p3Bisect();
+    const moved = p3Simulate(p3v, 30_000_000);
+    near(moved, 0.58, 0.02, 'p3 模拟');
+    log.push(`p3 之比 ${p3v.toFixed(5)}，模拟里平均厚了 ${moved.toFixed(3)}`);
 
     const p4v = p4Integral(0.03);
     near(p4Integral(1e-9), 38, 1e-6, 'p4 不增长时');
@@ -181,7 +210,7 @@ export const verification: Verification = {
     for (const line of log) console.log(`    ${line}`);
     return {
       p1: { type: 'number', value: Math.round(e.all / e.fav) },
-      p2: { type: 'choice', value: p2v },
+      p2: { type: 'number', value: p2v },
       p3: { type: 'number', value: p3v },
       p4: { type: 'number', value: p4v },
     };
