@@ -1,7 +1,7 @@
 // 「二次互反律」简单题、中等题的独立验算。
 // 不用互反律、克罗内克符号：谁是平方，一律把平方逐个列出来看；谁是素因数，真的去分解。
-// 斐波那契数一步一步加，另用翻倍公式和大整数再算一遍；盖牌把合规的 e 全部试过。
-// 另外核讲解、例题（checkLesson）和第 6、7、8 题（checkThinkingProblems）里的数，不对时直接抛错。第 5 题报告建议换掉，没有写。
+// 斐波那契数一步一步加只留余数，另用大整数真的算出来再除；盖牌把合规的 e 全部试过。
+// 另外核讲解、例题（checkLesson）和第 3 题解答、第 5 到 8 题（checkSolutions、checkThinkingProblems）里的数，不对时直接抛错。
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Computed, type Verification } from './lib.ts';
@@ -68,8 +68,15 @@ function p2(): Computed {
   const sort = (xs: Iterable<number>): number[] => [...xs].sort((x, y) => x - y);
   check(sort(seen).join() === sort(good).join(), 'p2：两种算法对不上');
   check(good.length === 6, `p2：不是六种：${good.join('、')}`);
-  const hidden = sort(good).filter((r) => ![1, 5, 9, 25].includes(r));
-  check(hidden.length === 2, 'p2：露出来的四格不对');
+  const hidden = sort(good).filter((r) => ![1, 5].includes(r));
+  check(hidden.length === 4, 'p2：露出来的两格不对');
+  // 解答的说法：从 5 起一路乘 5，正负不计，依次得 25、13、9、11、1
+  const chain = [5];
+  for (let k = 0; k < 5; k++) {
+    const r = (chain.at(-1)! * 5) % 56;
+    chain.push(Math.min(r, 56 - r));
+  }
+  check(chain.join() === '5,25,13,9,11,1', 'p2：一路乘 5 的次序不对');
   return { type: 'tuple', value: hidden };
 }
 
@@ -80,28 +87,45 @@ function fibonacciByAdding(n: number, m: number): number {
   return a;
 }
 
-/** F_n 除以 m 的余数：翻倍公式，大整数。 */
-function fibonacciByDoubling(n: number, m: number): number {
-  const M = BigInt(m);
-  let [a, b] = [0n, 1n];
-  for (const bit of n.toString(2)) {
-    const [even, odd] = [(a * (2n * b - a + M)) % M, (a * a + b * b) % M];
-    [a, b] = bit === '0' ? [even, odd] : [odd, (even + odd) % M];
-  }
-  return Number(a);
-}
+/** 第 3 题的查法：末位 1、9 看第 n-1 个，末位 3、7 看第 n+1 个。 */
+const testedIndex = (n: number): number => ([1, 9].includes(n % 10) ? n - 1 : n + 1);
 
 function p3(): Computed {
-  const golden = Math.log10((1 + Math.sqrt(5)) / 2);
-  const digits = (n: number): number => Math.floor(n * golden - Math.log10(5) / 2) + 1;
-  check(digits(1000003) === 208988 && Math.floor(digits(1000039) / 1e4) === 20, 'p3：题面的位数不对');
-  const value = [1000003, 1000039].map((p) => {
-    check(isPrime(p), `p3：${p} 不是素数`);
-    const r = fibonacciByAdding(p, p);
-    check(r === fibonacciByDoubling(p, p), 'p3：两种算法对不上');
-    return r;
-  });
-  return { type: 'tuple', value };
+  const candidates = [57, 133, 323, 377, 403];
+  check(candidates.every((n) => !isPrime(n)), 'p3：五个数不全是合数');
+  // 办法一：一步一步加，只留除以 n 的余数
+  const byRemainder = candidates.filter((n) => fibonacciByAdding(testedIndex(n), n) === 0);
+  // 办法二：真的把那个斐波那契数算出来（大整数），再除
+  const exact = [0n, 1n];
+  while (exact.length < 500) exact.push(exact.at(-1)! + exact.at(-2)!);
+  const byDivision = candidates.filter((n) => exact[testedIndex(n)]! % BigInt(n) === 0n);
+  check(byRemainder.join() === byDivision.join(), 'p3：两种算法对不上');
+  check(byRemainder.length === 2, `p3：蒙混过关的有 ${byRemainder.length} 个`);
+  return { type: 'tuple', value: byRemainder };
+}
+
+/** 第 3 题提示、解答里的数。 */
+function checkSolutions(): void {
+  const exact = [0n, 1n];
+  while (exact.length < 200) exact.push(exact.at(-1)! + exact.at(-2)!);
+  check(exact[18] === 2584n && 2584 === 8 * 17 * 19 && exact[14] === 377n && 377 === 13 * 29, 'p3：开头两个数不对');
+  for (const [q, gap] of [[3, 4], [7, 8], [13, 7]] as const)
+    for (let k = 1; k <= 200; k++)
+      check((fibonacciByAdding(k, q) === 0) === (k % gap === 0), `p3：除以 ${q} 的间隔不对`);
+  const fooled: number[] = [];
+  for (let n = 3; n < 2000; n += 2)
+    if (n % 5 !== 0 && !isPrime(n) && fibonacciByAdding(testedIndex(n), n) === 0) fooled.push(n);
+  check(fooled.join() === '323,377,1891', `p3：两千以内是 ${fooled.join()}`);
+  check(fibonacciByAdding(323, 323) === 1 && fibonacciByAdding(377, 377) === 233, 'p3：换一种查法的余数不对');
+  // F_{2p} 个个混得过去：n-1 或 n+1 是 2p 的倍数
+  for (let p = 7; p < 95; p += 2) {
+    if (!isPrime(p)) continue;
+    const n = exact[2 * p]!;
+    const last = Number(n % 10n);
+    check([1, 3, 7, 9].includes(last) && [1, 9].includes(last) === [1, 9].includes(p % 10), `p3：F_${2 * p} 的末位不对`);
+    check(([1, 9].includes(last) ? n - 1n : n + 1n) % BigInt(2 * p) === 0n, `p3：F_${2 * p} 混不过去`);
+    check(n % exact[p]! === 0n && exact[p]! > 1n && exact[p]! < n, `p3：F_${2 * p} 不是合数`);
+  }
 }
 
 function p4(): Computed {
@@ -181,12 +205,29 @@ function checkLesson(): void {
           check(a === u && b === mod(legendre(d, p) * v, p), `共轭：p=${p}、d=${d}`);
         }
   // 例 1
-  check(legendre(5, 10007) === -1 && 901 * 901 - 1234 === 81 * 10007, '例 1 不对');
+  check(legendre(5, 10007) === -1 && 762 * 762 - 238 === 58 * 10007, '例 1 不对');
+  // 2 处标几：7 和 2 除以 5 同余，19 和 2 除以 17 同余
+  check(legendre(5, 7) === -1 && legendre(17, 19) === 1, '2 处的规定不对');
+  // 第（四）条的 k = 65
+  check(kronecker(12, 65) === -1 && 65 % 32 === 1 && 65 % 3 === 2, 'D=12 的例子不对');
 }
 
 function checkThinkingProblems(): void {
-  // p6：p = 41 的两个数；小的帮手总有；P 里的 2 不比 Q 里的少
-  const twos = (n: number): number => (n % 2 === 0 ? 1 + twos(n / 2) : 0);
+  // p5：重排以后颠倒几对，和雅可比符号对得上
+  const inversions = (row: number[]): number =>
+    row.reduce((s, x, i) => s + row.slice(i + 1).filter((y) => y < x).length, 0);
+  const shuffled = (n: number, a: number): number =>
+    inversions(Array.from({ length: n }, (_, k) => (a * k) % n));
+  check([shuffled(7, 2), shuffled(7, 3), shuffled(15, 2), shuffled(15, 7)].join() === '6,9,28,63', 'p5：对数不对');
+  for (let n = 3; n < 80; n += 2)
+    for (let a = 1; a < n; a++)
+      if (gcd(a, n) === 1) check((shuffled(n, a) % 2 === 0 ? 1 : -1) === kronecker(a, n), `p5：n=${n}、a=${a}`);
+  for (const [p, q] of [[3, 5], [5, 3], [5, 7], [7, 11]] as const) {
+    const collected = Array.from({ length: p * q }, (_, t) => (t % p) * q + Math.floor(t / p));
+    check(inversions(collected) === (p * (p - 1) * q * (q - 1)) / 4, `p5：${p} 行 ${q} 列不对`);
+  }
+  // p6：p = 41 的两个数；小的帮手总有；p 是模 r 的平方时（含 r = 2），P 里的 r 不比 Q 里的少
+  const times = (n: number, r: number): number => (n % r === 0 ? 1 + times(n / r, r) : 0);
   for (let p = 17; p < 5000; p += 8) {
     if (!isPrime(p)) continue;
     const m = Math.floor(Math.sqrt(p));
@@ -197,8 +238,11 @@ function checkThinkingProblems(): void {
       check(product(factors) === 94720000 && product(upTo) === 6227020800, 'p6：41 的数不对');
     }
     check(upTo.some((r) => r > 2 && isPrime(r) && legendre(p, r) === -1), `p6：${p} 没有帮手`);
-    const count = (xs: number[]): number => xs.reduce((s, x) => s + twos(x), 0);
-    check(count(factors) >= count(upTo), `p6：${p} 的 2 不够`);
+    for (const r of upTo) {
+      if (!isPrime(r) || (r > 2 && legendre(p, r) !== 1)) continue;
+      const count = (xs: number[]): number => xs.reduce((s, x) => s + times(x, r), 0);
+      check(count(factors) >= count(upTo), `p6：${p} 里的 ${r} 不够`);
+    }
   }
   // p7：数列和两个分解
   const last = 23725150497407n;
@@ -221,11 +265,12 @@ export const verification: Verification = {
   notes: {
     p1: '把 1000003 以内的平方全部列出，看六张牌谁在里面；再反过来逐张看对手压不压得住，两头一致。',
     p2: '造出十几万个 a²-14b² 真的分解，收集素因数除以 56 的余数；再把 20000 以内的素数逐个列平方，看 14 在不在里面。',
-    p3: '从 F_1、F_2 一步一步加到第一百多万个，每步只留余数；再用翻倍公式和大整数算一遍。题面的位数一起核。',
+    p3: '照题面的查法逐个查：一遍只留余数一步一步加，一遍把那个斐波那契数用大整数真的算出来再除。两千以内的骗子、解答里的余数一起核。',
     p4: '和 1438 互素的 e 全部试过，看哪张牌盖得出 365；再只看平方不平方挑一遍，结果相同。',
   },
   compute() {
     checkLesson();
+    checkSolutions();
     checkThinkingProblems();
     return { p1: p1(), p2: p2(), p3: p3(), p4: p4() };
   },
