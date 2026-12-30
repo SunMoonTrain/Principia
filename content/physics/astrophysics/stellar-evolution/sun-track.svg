@@ -28,7 +28,7 @@
   <g fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.4" stroke-linejoin="round">
     <path d="M471.9 222.9 L471.3 214.8 L474.7 207.2 L487.9 205.5 L496 200 L499.5 177.1 L510 141.6 L529.4 103.9 L556.5 77.7 L574.9 66" marker-end="url(#go)"/>
     <path d="M574.9 66 L500 143" stroke-dasharray="6 5"/>
-    <path d="M498.5 146.8 L495 128 L508 100 L532 74 L560 52 Q568 46 552 46 L466.9 50 L311.4 53 L169.5 55 Q100 56 88 78 Q84 96 103.5 123.4 L169.5 177.1 L259.1 241 L348.6 300.5 L400.9 332.5" marker-end="url(#go)"/>
+    <path d="M498.5 146.8 L495 128 L508 100 L532 74 L560 52 Q568 46 552 46 L466.9 50 L311.4 53 L169.5 55 Q100 56 88 78 Q80 112 103.5 151.7 L174.8 202 L259.1 258.7 L400.9 351.3" marker-end="url(#go)"/>
   </g>
   <circle cx="471.9" cy="222.9" r="5.5"/>
   <text x="462" y="244" text-anchor="end">今天的太阳</text>
@@ -37,5 +37,5 @@
   <circle cx="498.5" cy="146.8" r="5"/>
   <text x="484" y="152" text-anchor="end">安静地烧氦</text>
   <text x="300" y="78" text-anchor="middle">吹散外壳，露出中间的核</text>
-  <text x="246" y="262" text-anchor="end">白矮星，慢慢变凉</text>
+  <text x="225" y="282" text-anchor="end">白矮星，慢慢变凉</text>
 </svg>
