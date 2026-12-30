@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380" font-size="14" fill="currentColor">
+  <!-- 管子内半径 r = 60 像素，接触角 40 度，R = 60/cos40 = 78.3 像素。圆心 (260, 72)，液面最低点 y = 150.3，
+       贴壁处 y = 72 + 50.3 = 122.3。管外水面 y = 300，h = 149.7 像素。 -->
+  <path fill="var(--accent, #2563eb)" fill-opacity="0.18" d="M40 300H190V350H200V122.300A78.300 78.300 0 0 0 320 122.300V350H330V300H440V370H40Z"/>
+  <path fill="none" stroke="var(--accent, #2563eb)" stroke-width="2" d="M40 300H190M330 300H440M200 122.300A78.300 78.300 0 0 0 320 122.300"/>
+  <g fill="var(--muted, #888)" fill-opacity="0.45" stroke="currentColor" stroke-width="1.200">
+    <rect x="190" y="40" width="10" height="310"/>
+    <rect x="320" y="40" width="10" height="310"/>
+  </g>
+  <circle cx="260" cy="72" r="3"/>
+  <path fill="none" stroke="currentColor" stroke-width="1.400" d="M260 72L320 122.300"/>
+  <text x="294" y="90" font-style="italic">R</text>
+  <path fill="none" stroke="currentColor" stroke-width="1.200" d="M260 225H320M260 219V231M320 219V231"/>
+  <text x="290" y="215" text-anchor="middle" font-style="italic">r</text>
+  <path fill="none" stroke="currentColor" stroke-width="1.400" stroke-dasharray="4 4" d="M320 122.300L281.500 168.300"/>
+  <path fill="none" stroke="currentColor" stroke-width="1.400" d="M320 156.300A34 34 0 0 1 298.200 148.400"/>
+  <text x="299" y="172" font-style="italic">θ</text>
+  <path fill="none" stroke="currentColor" stroke-width="1.200" d="M150 150.300V300M144 150.300H188M144 300H156"/>
+  <text x="130" y="230" font-style="italic">h</text>
+  <text x="350" y="78">液面上方：大气压</text>
+  <text x="350" y="172">液面下方：压强低一截</text>
+  <text x="350" y="288">管外的水面</text>
+</svg>

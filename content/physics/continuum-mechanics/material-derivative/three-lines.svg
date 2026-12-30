@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" width="640" height="350" font-size="14" fill="currentColor">
+  <circle cx="60" cy="280" r="8" fill="var(--muted, #6b7280)"/>
+  <text x="60" y="306" text-anchor="middle">烟囱</text>
+  <line x1="40" y1="70" x2="203.6" y2="70" stroke="var(--muted, #6b7280)" stroke-width="1"/>
+  <path d="M210 70L202 73.6L202 66.4Z" fill="var(--muted, #6b7280)"/>
+  <line x1="40" y1="120" x2="203.6" y2="120" stroke="var(--muted, #6b7280)" stroke-width="1"/>
+  <path d="M210 120L202 123.6L202 116.4Z" fill="var(--muted, #6b7280)"/>
+  <line x1="40" y1="170" x2="203.6" y2="170" stroke="var(--muted, #6b7280)" stroke-width="1"/>
+  <path d="M210 170L202 173.6L202 166.4Z" fill="var(--muted, #6b7280)"/>
+  <line x1="40" y1="280" x2="203.6" y2="280" stroke="var(--muted, #6b7280)" stroke-width="1"/>
+  <path d="M210 280L202 283.6L202 276.4Z" fill="var(--muted, #6b7280)"/>
+  <line x1="60" y1="280" x2="180" y2="280" stroke="var(--accent, #2563eb)" stroke-width="7" stroke-opacity="0.35" stroke-linecap="round"/>
+  <line x1="60" y1="280" x2="180" y2="280" stroke="var(--warn, #a8661a)" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="180" cy="280" r="5" fill="var(--warn, #a8661a)"/>
+  <text x="125" y="250" text-anchor="middle">三条线叠在一起</text>
+  <text x="125" y="338" text-anchor="middle">第 1 小时末，风一直往东</text>
+  <circle cx="360" cy="280" r="8" fill="var(--muted, #6b7280)"/>
+  <text x="360" y="306" text-anchor="middle">烟囱</text>
+  <line x1="330" y1="270" x2="330" y2="81.4" stroke="var(--muted, #6b7280)" stroke-width="1"/>
+  <path d="M330 75L333.6 83L326.4 83Z" fill="var(--muted, #6b7280)"/>
+  <line x1="420" y1="270" x2="420" y2="81.4" stroke="var(--muted, #6b7280)" stroke-width="1"/>
+  <path d="M420 75L423.6 83L416.4 83Z" fill="var(--muted, #6b7280)"/>
+  <line x1="600" y1="270" x2="600" y2="81.4" stroke="var(--muted, #6b7280)" stroke-width="1"/>
+  <path d="M600 75L603.6 83L596.4 83Z" fill="var(--muted, #6b7280)"/>
+  <path d="M360 280V160H480" fill="none" stroke="var(--accent, #2563eb)" stroke-width="7" stroke-opacity="0.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M360 280H480V160" fill="none" stroke="var(--warn, #a8661a)" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="480" cy="160" r="5" fill="var(--warn, #a8661a)"/>
+  <text x="494" y="150" >第一口烟</text>
+  <text x="370" y="146" fill="var(--accent, #2563eb)">脉线</text>
+  <text x="472" y="230" fill="var(--warn, #a8661a)" text-anchor="end">迹线</text>
+  <text x="592" y="130" text-anchor="end" fill="var(--muted, #6b7280)">流线</text>
+  <text x="435" y="338" text-anchor="middle">第 2 小时末，风已改往北</text>
+  <line x1="298" y1="60" x2="298" y2="33.6" stroke="currentColor" stroke-width="1.3"/>
+  <path d="M298 28L301.1 35L294.9 35Z" fill="currentColor"/>
+  <text x="298" y="22" text-anchor="middle">北</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" width="600" height="340" font-size="14" fill="currentColor">
+  <!-- 细腿内宽 10 像素（x 150 到 160），粗腿内宽 28 像素（x 330 到 358）。弯头最高处 y = 80，粗腿的口 y = 190，
+       盆里的水面 y = 250，细腿的口 y = 296。整根管子灌满水，不画水最后停在哪里。 -->
+  <path fill="var(--accent, #2563eb)" fill-opacity="0.18" d="M62 250H148V296H162V250H448V318H62Z"/>
+  <path fill="none" stroke="var(--accent, #2563eb)" stroke-width="2" d="M62 250H148M162 250H448"/>
+  <path fill="none" stroke="currentColor" stroke-width="3" d="M60 212V320H450V212"/>
+  <path fill="var(--accent, #2563eb)" fill-opacity="0.34" d="M150 296V110A30 30 0 0 1 180 80H328A30 30 0 0 1 358 110V190H330V110A20 20 0 0 0 310 90H180A20 20 0 0 0 160 110V296Z"/>
+  <path fill="none" stroke="currentColor" stroke-width="2" d="M149 296V110A31 31 0 0 1 180 79H328A31 31 0 0 1 359 110V190M161 296V110A19 19 0 0 1 180 91H310A19 19 0 0 1 329 110V190"/>
+  <text x="245" y="64" text-anchor="middle">弯头</text>
+  <text x="136" y="170" text-anchor="end">细腿</text>
+  <text x="372" y="140">粗腿</text>
+  <text x="372" y="196">粗腿的口，悬在空中</text>
+  <text x="462" y="255">盆里的水面</text>
+  <text x="250" y="292" text-anchor="middle">水盆</text>
+</svg>
