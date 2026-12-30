@@ -253,7 +253,7 @@ $p$值容易被倒过来念。照定义，它从头到尾只说一件事：假�
 
 这两三个全对的人，每人手里的:term[$p$值]{id="math.statistics.p-value"}都是七十分之一。可是他们当中，多半是瞎猜的。
 
-眼前这位是不是瞎猜，还要看这样夸口的人里几个真行。$p$值里没有这个数。补上它的办法见[全概率公式与贝叶斯公式](lesson:math.probability.bayes)和[贝叶斯推断](lesson:math.statistics.bayesian-inference)。
+眼前这位是不是瞎猜，还要看这样夸口的人里几个真行。$p$值里没有这个数。补上它的办法见[全概率公式与贝叶斯公式](lesson:math.probability.bayes)和[贝叶斯推断](lesson:math.statistics.bayesian-inference#thm-posterior)。
 
 **它不是差别的大小。** 由:term[功效]{id="math.statistics.power"}的式子，人数添到一百倍，差别只有十分之一，也一样过线。$p$值很小，可能是差别大，也可能只是人多。所以报$p$值时，要把差别本身也报出来。
 
