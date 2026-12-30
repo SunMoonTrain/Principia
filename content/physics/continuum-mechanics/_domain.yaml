@@ -286,7 +286,7 @@ glossary:
     en: |
       de Laval nozzle
     brief: |
-      先收细、再放粗的管子。气体在最细处达到声速，在放粗的一段超过声速。
+      先收细、再放粗的管子。两头的压强差够大时，气体在最细处达到声速，在放粗的一段超过声速。
     definedIn: physics.continuum-mechanics.laval-nozzle
     anchor: def-laval-nozzle
   - id: physics.continuum-mechanics.choked-flow

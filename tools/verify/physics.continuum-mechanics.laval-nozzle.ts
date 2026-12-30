@@ -1,8 +1,9 @@
 // 独立验算 physics.continuum-mechanics.laval-nozzle 的 p1–p4（简单题、中等题）。
-// 不引讲解的「面积和流速」式子，也不引堵住时流量的式子：跟着一小团气，压强一点一点降，
-// 每一步用「压强差推快它」和「绝热时密度怎样跟着变」算出流速、密度，流量由「密度乘流速」逐点比大小得到。
-// p1 另用随时间推进的一维气流（把管子切成小格，记每格的质量、动量、能量）核堵没堵住、接喇叭口多不多漏；
-// p2 另由「气体推活塞做的功加内能」算；p3 另用黄金分割找最大；p4 用动能差和「力乘路程」各算一遍。
+// 不引讲解的「截面和速度」式子，也不引堵住时流量的式子：跟着一小团气，一点一点走，
+// 每一步用「压强差推快它」和「绝热时密度怎样跟着变」算出流速、密度，截面由「密度乘流速乘截面不变」倒推。
+// p1 另把五种管子各给一条粗细曲线，逐格由质量和能量两本账解流速，看哪一种能一路变慢、慢过声速；
+// p2 另由「洞口流量到顶处」的内能账算；p3 另用随时间推进的一维气流算外面是 0.05 倍时真正的流量；
+// p4 用动能差和「力乘路程」各算一遍。
 // 单独运行：npx tsx tools/verify/physics.continuum-mechanics.laval-nozzle.ts
 
 import { fileURLToPath } from 'node:url';
@@ -16,9 +17,6 @@ interface Gas {
   /** 摩尔质量，千克每摩尔。 */
   molar: number;
 }
-const AIR: Gas = { gamma: 1.4, molar: 0.02896 };
-const HELIUM: Gas = { gamma: 1.67, molar: 0.0040026 };
-
 /**
  * 一小团气从几乎不动的大容器（压强 p0、温度 t0）出发，压强降到 pEnd。
  * 每一小步 d(u²/2) = −dp/ρ，dρ/ρ = dp/(γp)，用中点法推进；步子按 ln p 等分。
@@ -45,9 +43,77 @@ function follow(gas: Gas, p0: number, t0: number, pEnd: number, steps = 40000): 
   return { u: Math.sqrt(2 * half), end, most, at };
 }
 
-/** 孔是全程最细的一处：气从舱压一路降到外压，沿途每平方米要过得去的质量不能超过最大的那个数。 */
-function leak(gas: Gas, p0: number, t0: number, outside: number): number {
-  return follow(gas, p0, t0, outside).most;
+/**
+ * 协和的进气道：空气以两倍声速进来，一路减到半倍声速。返回第几种管子。
+ * 选项：1 一路收细，2 一路放粗，3 先收后放，4 先放后收，5 粗细不变。
+ */
+function intake(): number {
+  // 办法一：流速一点一点减，压强、密度跟着变，截面倒推，看它怎样变
+  const gamma = 1.4;
+  let rho = 1;
+  let p = 1 / gamma; // 声速是 1
+  let u = 2;
+  const steps = 200000;
+  const du = 1.6 / steps;
+  const turns: number[] = [];
+  let area = 1 / (rho * u);
+  let soundAtTurn = 0;
+  while (u / Math.sqrt((gamma * p) / rho) > 0.5) {
+    const dp = rho * u * du;
+    const rhoMid = rho * (1 + dp / (2 * gamma * p));
+    p += rhoMid * (u - du / 2) * du;
+    rho *= 1 + ((rhoMid / rho) * dp) / (gamma * (p - dp / 2));
+    u -= du;
+    const next = 1 / (rho * u);
+    const way = Math.sign(next - area);
+    if (way !== turns[turns.length - 1]) {
+      if (turns.length > 0) soundAtTurn = u / Math.sqrt((gamma * p) / rho);
+      turns.push(way);
+    }
+    area = next;
+  }
+  check(turns.length === 2 && turns[0] === -1 && turns[1] === 1, '进气道：一路变慢时，截面先变小后变大');
+  agree(soundAtTurn, 1, '进气道：最细处正好是声速', 1e-3);
+
+  // 办法二：五种管子各给一条粗细曲线，逐格解流速（总能量、流量都不变），从快的一支进来，碰到声速才能换到慢的一支
+  const t0 = 1 + 0.2 * 4; // 进口温度取 1、声速取 1
+  const flowOf = (v: number): number => ((t0 - 0.2 * v * v) ** 2.5) * v;
+  const sonic = Math.sqrt(t0 / 1.2);
+  const inFlow = flowOf(2);
+  const throat = inFlow / flowOf(sonic); // 最细能细到进口的几成
+  const shapes: ((x: number) => number)[] = [
+    (x) => 1 - (1 - throat) * x,
+    (x) => 1 + x,
+    (x) => throat + (1 - throat) * (2 * x - 1) ** 2,
+    (x) => 1 + 4 * x * (1 - x),
+    () => 1,
+  ];
+  const works = shapes.flatMap((shape, k) => {
+    let fast = true;
+    let last = 2;
+    const n = 2000;
+    for (let i = 1; i <= n; i++) {
+      const need = inFlow / shape(i / n);
+      if (need > flowOf(sonic) * (1 - 1e-12)) {
+        fast = false;
+        last = sonic;
+        continue;
+      }
+      let lo: number = fast ? sonic : 0;
+      let hi: number = fast ? Math.sqrt(t0 / 0.2) : sonic;
+      for (let j = 0; j < 80; j++) {
+        const mid: number = (lo + hi) / 2;
+        if (flowOf(mid) > need === fast) lo = mid;
+        else hi = mid;
+      }
+      const v = (lo + hi) / 2;
+      if (v > last + 1e-9) return []; // 半路变快了
+      last = v;
+    }
+    return last < 0.99 * sonic ? [k + 1] : [];
+  });
+  check(works.length === 1, '进气道：五种管子里只有一种能一路变慢、慢过声速');
+  return works[0];
 }
 
 /**
@@ -109,53 +175,36 @@ function tube(gamma: number, outside: number, exit: number): number {
   return out;
 }
 
-/** 客机舱壁上的小孔：五项改动逐项算新的流量，挑出变多的。压强用大气压，温度用开。 */
-function cabin(): number[] {
-  const atm = 101325;
-  const out = 0.22 * atm;
-  const base = leak(AIR, 0.75 * atm, 293.15, out);
-  // 原来堵没堵住：流量的最大值在外压以上就到了
-  check(follow(AIR, 0.75 * atm, 293.15, out).at > out * 1.5, '小孔：还没降到外面的压强，流量已经到顶');
-  const helium = leak(HELIUM, 0.75 * atm, 293.15, out);
-  // 接喇叭口：口上可以比外面还低，再在喇叭里升回去。让气一直降到几乎真空，看喉口最多过多少
-  const horn = leak(AIR, 0.75 * atm, 293.15, 1e-6 * atm);
-  const pumped = leak(AIR, 1 * atm, 293.15, out);
-  const cold = leak(AIR, 0.75 * atm, 263.15, out);
-  const hot = leak(AIR, 0.75 * atm, 313.15, out);
-  // 第二种办法：随时间推进。外压 0.22/0.75，喇叭放到 1.05、1.4、2 倍，流量都该是同一个数
-  const scale = (0.75 * atm) / Math.sqrt((R * 293.15) / AIR.molar);
-  for (const exit of [1.05, 1.4, 2]) agree(tube(1.4, 0.22 / 0.75, exit) * scale, base, `小孔：随时间推进，喇叭放到 ${exit} 倍`, 0.02);
-  // 对照：外面只比里面低一点（没堵住）时，喇叭口确实会让流量变多，说明上面这套算法看得出差别
-  check(tube(1.4, 0.93, 1.4) > 1.2 * tube(1.4, 0.93, 1.02), '小孔：没堵住时接喇叭口会多漏');
-  return [helium, horn, pumped, cold, hot].flatMap((m, i) => (m > base * (1 + 1e-6) ? [i + 1] : []));
-}
-
-/** 帕潘：外面的压强、密度都取 1。他的数是把密度当不变，压强差全用来推快；照今天算，一直降到压强几乎是零。 */
+/** 帕潘：外面的压强、密度都取 1。他的数把密度当不变；今天算洞口：流量到顶的地方有多快。 */
 function papin(): number {
-  // 密度不变：一小步一小步地加 dp/ρ
-  let half = 0;
-  for (let i = 0; i < 1000; i++) half += 1 / 1000;
-  const his = Math.sqrt(2 * half);
-  // 可以压缩：∫dp/ρ，ρ = p^(1/γ)。令 p = s^7，被积函数光滑，用中点法
-  const n = 200000;
-  let work = 0;
-  for (let i = 0; i < n; i++) {
-    const s = (i + 0.5) / n;
-    work += (7 * s ** 6) / (s ** 7) ** (1 / 1.4) / n;
+  const his = Math.sqrt(2);
+  const run = follow({ gamma: 1.4, molar: 1 }, 1, 1 / R, 1e-3, 400000);
+  const mouth = follow({ gamma: 1.4, molar: 1 }, 1, 1 / R, run.at, 200000).u;
+  // 第二种办法：每公斤气的内能是 2.5p/ρ，加上推动的功 p/ρ。洞口上流速等于声速，逐次对分找那里的温度
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 60; i++) {
+    const t = (lo + hi) / 2;
+    if (2 * 3.5 * (1 - t) > 1.4 * t) lo = t;
+    else hi = t;
   }
-  const ratio = Math.sqrt(2 * work) / his;
-  // 第二种办法：每公斤气带着内能 2.5p/ρ，后面的气又推它做功 p/ρ，最后全变成动能
-  const degrees = 2 / (1.4 - 1); // 每个分子平均摊到几份 kT/2
-  agree(ratio, Math.sqrt(2 * (degrees / 2 + 1)) / Math.sqrt(2), '帕潘：内能加推动的功', 1e-6);
-  check(Math.abs((45 * 29 * 0.3048) - 397.8) < 0.1, '帕潘：45 乘 29 是 1305 英尺，合 398 米');
-  return ratio;
+  agree(mouth, Math.sqrt(1.4 * lo), '帕潘：流量到顶处和流速等于声速处', 1e-4);
+  check(Math.abs(45 * 29 * 0.3048 - 397.8) < 0.1, '帕潘：45 乘 29 是 1305 英尺，合 398 米');
+  // 解答里的另一条正路：由 32 英尺水柱和 1/840 直接算洞口的速度，除以 398，也要落在容差（1%）里
+  const direct = Math.sqrt((1.4 * lo) * 9.8 * 32 * 0.3048 * 840);
+  agree(direct, 306, '帕潘：由水柱直接算洞口的速度', 1e-3);
+  agree(direct / 398, Math.sqrt(1.4 * lo) / his, '帕潘：由水柱直接算，除以 398', 1e-2);
+  // 解答里的尽头：压强趋于零时约 1.87 倍
+  agree(Math.sqrt(2 * 3.5) / his, 1.87, '帕潘：尽头的速度', 2e-3);
+  return Math.sqrt(1.4 * lo) / his;
 }
 
-/** 圣维南、旺策尔：f(x) = x^(1/γ) √(1 − x^((γ−1)/γ))，求 f(0.05) 和最大值的比。 */
+/** 圣维南、旺策尔：f(x) = x^(1/γ) √(1 − x^((γ−1)/γ))，外面是 0.05 倍时，真的流量是 f(0.05) 的几倍。 */
 function orifice(): number {
   const flowAt = (x: number): number => follow({ gamma: 1.4, molar: 1 }, 1, 1 / R, x, 200000).end;
   const run = follow({ gamma: 1.4, molar: 1 }, 1, 1 / R, 0.05, 200000);
-  const ratio = run.end / run.most;
+  // 孔是最细的地方：沿途每平方米要过得去的质量，不能超过最大的那个数
+  const ratio = run.most / run.end;
   // 第二种办法：直接代题面的式子，黄金分割找最大
   const f = (x: number): number => x ** (1 / 1.4) * Math.sqrt(1 - x ** (0.4 / 1.4));
   let a = 0.01;
@@ -167,9 +216,11 @@ function orifice(): number {
     if (f(c) > f(d)) b = d;
     else a = c;
   }
-  agree(ratio, f(0.05) / f((a + b) / 2), '小孔流量：一步一步降压和题面的式子', 1e-7);
+  agree(ratio, f((a + b) / 2) / f(0.05), '小孔流量：一步一步降压和题面的式子', 1e-7);
+  // 不假定孔口上是多少：把管子切成小格随时间推进，外面 0.05 倍，看真的流出多少
+  agree(tube(1.4, 0.05, 1.05) / run.end, ratio, '小孔流量：随时间推进', 0.02);
   check(flowAt(1e-6) < 1e-3 * run.most, '小孔流量：照这个式子，对着真空几乎不漏');
-  return f(0.05) / f((a + b) / 2);
+  return f((a + b) / 2) / f(0.05);
 }
 
 /** 拉瓦尔的轮子：汽相对叶片原速弹回。每公斤汽交出的功，用动能差；另用力乘路程核。 */
@@ -206,14 +257,14 @@ function wheel(): number {
 export const verification: Verification = {
   lesson: 'physics.continuum-mechanics.laval-nozzle',
   notes: {
-    p1: '跟着一团气降压，逐点比「密度 × 流速」，五项改动各算一遍；另把管子切成 160 格随时间推进，喇叭放到 1.05、1.4、2 倍核 B',
-    p2: '对 dp/ρ 数值积分到压强为零，和密度不变时的比；另用内能加推动的功',
-    p3: '一步一步降压得到流量曲线，取 0.05 处和最大处；另直接代题面的式子，黄金分割找最大',
+    p1: '流速一点一点减，截面由质量守恒倒推，看先变小还是先变大；另把五种管子逐格解流速，看哪一种能一路变慢、慢过声速',
+    p2: '一步一步降压，找流量到顶处的流速；另由内能加推动的功，对分找流速等于声速处',
+    p3: '一步一步降压得到流量曲线，最大处除以 0.05 处；另代题面的式子黄金分割找最大，再用随时间推进的气流核真的流量',
     p4: '动能差；另用硬弹簧把汽弹回来，数力乘叶片走过的路',
   },
   compute() {
     return {
-      p1: { type: 'choice', value: cabin() },
+      p1: { type: 'choice', value: [intake()] },
       p2: { type: 'number', value: papin() },
       p3: { type: 'number', value: orifice() },
       p4: { type: 'number', value: wheel() },
