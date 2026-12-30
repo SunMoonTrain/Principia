@@ -57,7 +57,7 @@
 
 ### 批次 41、42、43：数理统计、原子核与粒子物理、量子信息（批了，在写）
 
-- 用户 2026-12-30 问「现在数学 和 物理内容 还有什么缺失吗」，得知最缺这三块以后说「出三份清单」。清单写在 `docs/decisions/batch-41-statistics.md`、`batch-42-nuclear-particle.md`、`batch-43-quantum-information.md`，2026-12-30 定稿：数理统计 18 节 34.8 小时、原子核与粒子物理 21 节 41.4 小时、量子信息 14 节 28.3 小时，合起来 53 节约 104 小时。用户 2026-12-30 过目后说「都照推荐建」：53 节全建，原子核和粒子放一个领域，大纲当天落盘，全站 946 节。在写：数理统计第一波 `selection-bias`、`estimators`、`hypothesis-tests`，量子信息第一波 `chsh-game`、`state-discrimination`；数论先写 `continued-fractions`、`rational-points`、`arithmetic-functions`。写稿次序：数理统计第一波先插进来，量子信息前两波穿插着写，原子核与粒子分三截，会过时的最后写。
+- 用户 2026-12-30 问「现在数学 和 物理内容 还有什么缺失吗」，得知最缺这三块以后说「出三份清单」。清单写在 `docs/decisions/batch-41-statistics.md`、`batch-42-nuclear-particle.md`、`batch-43-quantum-information.md`，2026-12-30 定稿：数理统计 18 节 34.8 小时、原子核与粒子物理 21 节 41.4 小时、量子信息 14 节 28.3 小时，合起来 53 节约 104 小时。用户 2026-12-30 过目后说「都照推荐建」：53 节全建，原子核和粒子放一个领域，大纲当天落盘，全站 946 节。写完的：数理统计 `selection-bias`、`estimators`、`hypothesis-tests`。在写：量子信息第一波 `chsh-game`、`state-discrimination`；数论先写 `continued-fractions`、`rational-points`、`arithmetic-functions`。写稿次序：数理统计第一波先插进来，量子信息前两波穿插着写，原子核与粒子分三截，会过时的最后写。
 - 同一次查到、还没有排的（按关键词搜过全站）：测度论与泛函分析、图论与组合、数理逻辑（哥德尔、图灵机）、数值计算（快速傅里叶变换、数值积分、大型方程组）、代数拓扑的同调；非平衡统计（玻尔兹曼方程、涨落定理）、原子分子与量子光学、等离子体、软物质。几节就能补的：霍金辐射、非欧几何、黎曼映射与黎曼面、随机过程（鞅、伊藤积分）。
 
 ### 批次 33、34：抽象代数 23 节、群表示论 21 节（写完了）
