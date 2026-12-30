@@ -30,7 +30,7 @@ glossary:
     en: |
       null hypothesis
     brief: |
-      检验时拿数据去为难的那个说法。它要说得够死，死到能算出各种结果的概率。
+      检验时拿数据去为难的那个说法。它要说得够死，死到能算出结果这么不利的机会，至少近似算得出。
     definedIn: math.statistics.hypothesis-tests
     anchor: def-null-hypothesis
   - id: math.statistics.p-value
@@ -84,6 +84,6 @@ glossary:
     en: |
       Neyman–Pearson lemma
     brief: |
-      两种说法都写死时，把似然比够大的数据划进拒绝的一边。冤枉的概率不超过它的规矩里，它放过的概率最小。
+      两种说法都写死时，把另一种说法对原假设的似然比够大的数据划进拒绝的一边。冤枉不比它多的规矩里，它放过的概率最小。
     definedIn: math.statistics.hypothesis-tests
     anchor: thm-neyman-pearson
