@@ -116,7 +116,7 @@ $$
 
 轴的转动有两份来历。单是地球的质量，就使飞行的陀螺偏转，这叫作测地效应（geodetic effect），它在轨道面里偏。地球的自转再添上:term[拖曳]{id="physics.general-relativity.frame-dragging"}的一份，偏的方向和轨道面垂直，所以分得开。
 
-2011 年公布了结果，单位是毫角秒每年，$\pm$后面是标准误差：
+2011 年公布了结果，单位是毫角秒每年，$\pm$后面是:term[标准误差]{id="math.statistics.standard-error"}（standard error）：
 
 | | 广义相对论的预言 | 量到的 |
 | --- | --- | --- |

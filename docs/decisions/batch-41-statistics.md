@@ -11,6 +11,12 @@
 - 数和史实的来源：〔算〕用 node 算过；〔原〕用网页工具打开了那一页；〔搜〕只看到搜索给的摘要；〔记〕凭记忆，没有核到。写稿时〔搜〕〔记〕都要再核，〔记〕不当定论写。
 - 层级是页面上的「第 N 层」，用只读脚本照全站现在 842 节的文件头试算，落盘时以构建为准。
 
+写到后面几节时已经变了的（压过后面的正文）：
+
+- `selection-bias` 已写完（4967 字、96 分钟）：锚点 `def-simple-random-sampling`、`thm-srs-variance`、`def-unbiased`、`def-selection-bias`、`thm-seen-mean`、`def-survivorship-bias`、`thm-three-factors`、`def-effective-sample-size`、`thm-normal-tilt`、`def-malmquist-bias`、`thm-weighting`。「不偏」在 `#def-unbiased` 说全。加权成立的条件（同一群里数值和被看见不相关）在 `#thm-weighting`，`confounding`、`randomized-experiments` 引它；幸存者偏差没有进表。物理要引「挑亮的看，平均就偏」，链 `#thm-normal-tilt` 或 `#def-malmquist-bias`。这一节没有选择题。第 3 题换成了加拉帕戈斯的地雀，第 4 题是查德威克的死者平均年龄。3.1 要改：反对「出生证一发、110 岁就少」的那篇文章只替蓝区辩护；马尔姆奎斯特最早一篇是 1920 年；一千人的那一家差 4.2 个百分点，只是在自己的误差里。
+- `estimators` 已写完（4575 字、88 分钟）：锚点 `def-statistic`、`def-estimator`、`def-bias`、`def-mse`、`thm-mse-decomposition`、`def-standard-error`、`def-sample-variance`、`thm-sample-variance-unbiased`、`thm-hockey-stick`、`thm-serial-maximum`、`thm-serial-mean`、`def-consistent`、`thm-consistency-criterion`。正文一律说「不偏」，标 `math.statistics.unbiased-estimator`；「偏差」在概率论里指离期望多远，别拿它单独指 bias。标准误差在这里立项，`student-t` 不必再立。`fisher-information`、`bayesian-inference` 引坦克时，总数记 N、缴获数记 k、最大号记 M。相邻差和手表的心率变异性用掉了。3.2 要改：高尔顿登出来的 1207、1198 是誊错的，手稿是 1208、1197，展览会在 1906 年；莎士比亚数的是「种」不是「个」。
+- `hypothesis-tests` 已写完（5260 字、102 分钟）：锚点 `def-null-hypothesis`、`def-p-value`、`def-significance-level`、`def-two-errors`、`def-power`、`thm-sample-size`、`def-likelihood-ratio`、`thm-neyman-pearson`、`thm-one-sided`。似然比在这里起名进表，次序是第二种说法除以原假设，后面几节直接引。p 值写成 $p$值。`radiation-dose` 要样本量引 `#thm-sample-size`。用掉了 1716 年的金币箱、1552 年前后的长骰子。误区里说过「先看数据往哪头偏再只算那一头，冤枉约 10%」，`multiple-comparisons`、`sequential-testing` 从这里接。3.6 要改：去看那栋楼是 1960 年，1966 年是书出版；皮尔斯有两栋楼、两个距离。
+
 ## 0. 一页摘要
 
 - **18 节，约 2086 分钟，34.8 小时，分 5 波写。** 每节 108 到 124 分钟。前置全是写好的概率论、线性代数，点头就能开写。
