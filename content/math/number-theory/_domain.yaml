@@ -373,6 +373,42 @@ glossary:
       对每个正整数$n$，都有素数$p$满足$n<p\le2n$。这是定理，切比雪夫最先证明。
     definedIn: math.number-theory.chebyshev-estimates
     anchor: thm-bertrand
+  - id: math.number-theory.binary-quadratic-form
+    zh: |
+      二元二次型
+    en: |
+      binary quadratic form
+    brief: |
+      系数$a,b,c$是整数的式子$ax^2+bxy+cy^2$，$x,y$取整数，记作$(a,b,c)$。判别式是$b^2-4ac$。
+    definedIn: math.number-theory.binary-quadratic-forms
+    anchor: def-binary-form
+  - id: math.number-theory.reduced-form
+    zh: |
+      简化型
+    en: |
+      reduced form
+    brief: |
+      满足$|b|\le a\le c$的正定二元二次型$(a,b,c)$；$|b|=a$或$a=c$时还要$b\ge0$。每个正定型恰好等价于一个简化型。
+    definedIn: math.number-theory.binary-quadratic-forms
+    anchor: def-reduced-form
+  - id: math.number-theory.class-number
+    zh: |
+      类数
+    en: |
+      class number
+    brief: |
+      判别式$D<0$的正定二元二次型里，系数没有大于 1 的公因数的，按等价分成几类，这个个数就是类数，记作$h(D)$。
+    definedIn: math.number-theory.binary-quadratic-forms
+    anchor: def-class-number
+  - id: math.number-theory.fundamental-discriminant
+    zh: |
+      基本判别式
+    en: |
+      fundamental discriminant
+    brief: |
+      除以 4 余 0 或 1、不是平方数的整数$D$，并且没有大于 1 的整数$k$使$\frac D{k^2}$还是除以 4 余 0 或 1 的整数。
+    definedIn: math.number-theory.binary-quadratic-forms
+    anchor: def-fundamental-discriminant
   - id: math.number-theory.dirichlet-character
     zh: |
       狄利克雷特征标
