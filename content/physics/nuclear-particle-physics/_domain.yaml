@@ -147,3 +147,30 @@ glossary:
       一个原子核里，中子的方均根半径减去质子的，这个差叫中子皮的厚度，不算核子自己的大小。铅-208 约零点几飞米。
     definedIn: physics.nuclear-particle-physics.nuclear-density
     anchor: def-neutron-skin
+  - id: physics.nuclear-particle-physics.nuclear-force-saturation
+    zh: |
+      核力的饱和性
+    en: |
+      saturation of nuclear forces
+    brief: |
+      够重的核里，一个核子只被身边有数的几个明显拉住，再添核子也分不到更多吸引。结合能大致跟着核子数走，不跟着它的平方走。
+    definedIn: physics.nuclear-particle-physics.liquid-drop-model
+    anchor: def-nuclear-force-saturation
+  - id: physics.nuclear-particle-physics.liquid-drop-model
+    zh: |
+      液滴模型
+    en: |
+      liquid-drop model
+    brief: |
+      把原子核当成处处一样密、只拉紧邻、均匀带电的一小团，只用体积、表面和电荷算能量。它是模型，不管核子一个个在做什么。
+    definedIn: physics.nuclear-particle-physics.liquid-drop-model
+    anchor: def-liquid-drop-model
+  - id: physics.nuclear-particle-physics.semi-empirical-mass-formula
+    zh: |
+      半经验质量公式
+    en: |
+      semi-empirical mass formula
+    brief: |
+      用体积、表面、库仑、不对称、成对五项估算原子核的结合能。各项的样子是想出来的，系数由量到的质量配出。很轻的核不可靠。
+    definedIn: physics.nuclear-particle-physics.liquid-drop-model
+    anchor: def-semi-empirical-mass-formula
