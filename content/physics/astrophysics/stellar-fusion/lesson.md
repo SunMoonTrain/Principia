@@ -269,7 +269,7 @@ $$
 
 边界情况：这靠的是压强跟着温度走。中心挤得极密的星，靠电子的:term[简并压]{id="physics.thermal-physics.degeneracy-pressure"}（degeneracy pressure）撑着，压强几乎不看温度。那里着了火，热了也不胀，就凉不下来，越烧越旺。这一句当已知，见[白矮星](lesson:physics.thermal-physics.white-dwarfs)第 7 题。
 
-[恒星的老年](lesson:physics.astrophysics.stellar-evolution)里的氦闪（helium flash），就是这样来的。
+[恒星的老年](lesson:physics.astrophysics.stellar-evolution#def-helium-flash)里的:term[氦闪]{id="physics.astrophysics.helium-flash"}（helium flash），就是这样来的。
 
 太阳里的气体，自己也没有调火的本事。设想舀出一桶来，关进一个不漏热、也不会胀的罐子。放出的热只能拿来升温，它一开头就越烧越快。本事在外面那一层可以被顶起来的重量。
 
