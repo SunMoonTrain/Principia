@@ -124,7 +124,7 @@
 ## 检查
 
 - `npm run content`：0 个错误。`npm run check -- <小节 id>`：没有新的 ✗。
-- `npx tsx tools/verify/<小节 id>.ts`：一致。`npm run verify` 不认小节 id，总是把全站跑一遍，要十来分钟，不要跑，并回以后统一跑。
+- `npm run verify -- <小节 id>`：一致。不跑全站，合并前统一跑。
 - `npm run build`，再 `npm run check:page -- <小节 id>`（一次只收一个 id）：没有毛病。出题会话不用跑这一条，定稿时跑。
 - `git status --short progress/` 是空的。
 
