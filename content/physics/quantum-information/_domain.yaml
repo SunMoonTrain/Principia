@@ -56,7 +56,7 @@ glossary:
     en: |
       device independence
     brief: |
-      只由贝尔游戏这类测试的成绩推出结论，不用知道仪器怎样造。仍要认定量子力学对、答题时不通气、仪器事先不知道题目。
+      只由贝尔游戏这类测试的成绩推出结论，不用知道仪器怎样造。仍要认定答题时不通气、仪器事先不知道题目，通常还认定量子力学对。
     definedIn: physics.quantum-information.chsh-game
     anchor: def-device-independence
   - id: physics.quantum-information.qubit
