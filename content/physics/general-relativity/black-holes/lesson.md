@@ -391,7 +391,7 @@ $$
 
 到这里都是从:term[度规]{id="physics.general-relativity.spacetime-metric"}推出来的。天上有没有东西，真的缩到了$r_{\mathrm s}$以内？
 
-先看有没有东西挡得住。冷的星靠电子撑着时，质量有[上限](lesson:physics.thermal-physics.white-dwarfs#thm-chandrasekhar)，约是太阳的$1.4$倍。中子星（neutron star）也有，约是两倍多一点，这里不推。再重，就没有已知的东西撑得住。
+先看有没有东西挡得住。冷的星靠电子撑着时，质量有[上限](lesson:physics.thermal-physics.white-dwarfs#thm-chandrasekhar)，约是太阳的$1.4$倍。:term[中子星]{id="physics.astrophysics.neutron-star"}（neutron star）也有，[约是两倍多一点](lesson:physics.astrophysics.neutron-stars#thm-neutron-star-limit)，这里不推。再重，就没有已知的东西撑得住。
 
 1935 年，爱丁顿（Arthur Eddington）当笑话说过，这样的星会一直缩到连光也出不来。1939 年，奥本海默（J. Robert Oppenheimer）和学生斯奈德（Hartland Snyder）把这件事算了出来。
 
