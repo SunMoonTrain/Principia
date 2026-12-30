@@ -302,7 +302,7 @@ glossary:
     en: |
       rotation curve
     brief: |
-      盘状星系里，气体和恒星绕中心转圈的平均速率随半径变化的曲线。气体近乎走圆轨道时，由它能称出里面有多少质量。
+      盘状星系里，气体和恒星绕中心转圈的平均速率随半径变化的曲线。气体近乎走圆轨道时，照球对称可由它估出里面的质量。
     definedIn: physics.astrophysics.galaxy-rotation
     anchor: def-rotation-curve
   - id: physics.astrophysics.velocity-dispersion
