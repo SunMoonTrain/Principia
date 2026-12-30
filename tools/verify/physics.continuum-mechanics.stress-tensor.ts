@@ -113,7 +113,7 @@ function weakest(friction: number): { angle: number; load: number } {
   return best;
 }
 
-const verification: Verification = {
+export const verification: Verification = {
   lesson: 'physics.continuum-mechanics.stress-tensor',
   notes: {
     p1: 'A、D 切下一角看斜面上有没有错开的力；B、C 用半个球的平衡算皮、壳要受多大的力；E 比较甲板上（侧面没有东西顶着）和漂着时错开的力',
@@ -150,8 +150,6 @@ const verification: Verification = {
     };
   },
 };
-
-export default verification;
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   process.exitCode = runVerification(verification) ? 0 : 1;
