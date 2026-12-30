@@ -1,7 +1,7 @@
 // 独立验算 physics.continuum-mechanics.water-waves 的 p1–p4（简单题、中等题）。
 // 波的快慢不套讲解的色散关系：给定水面的形状，水按最省动能的办法流，
 // 数值积分出一个波长里的动能、势能（重力和水面的能量），由两份能量相等定出角频率。
-// p2 直接叠出一群波，在照片上数浪头，在浮标那里数起伏；p3 二分船身的位置；p4 逐米累加走时。
+// p2 直接叠出一群波，在照片上数浪头，在浮标那里数起伏；p3 二分船身的位置；p4 逐米累加走时，第一问再二分水深。
 // 单独运行：npx tsx tools/verify/physics.continuum-mechanics.water-waves.ts
 
 import { fileURLToPath } from 'node:url';
@@ -82,10 +82,10 @@ function bobs(law: (k: number) => number, crests: number): number {
 export const verification: Verification = {
   lesson: 'physics.continuum-mechanics.water-waves',
   notes: {
-    p1: '角频率由动能、势能相等定，势能里水面的一份照「多拉出来的面积乘 γ」数值积分。后面的波 3.6 厘米，每秒 0.273 米；在短的一边二分出同样快的一种，0.817 厘米，两位有效数字 0.82。',
+    p1: '容差 0.02：照 1.7 厘米取整算得 0.80 也判对。角频率由动能、势能相等定，势能里水面的一份照「多拉出来的面积乘 γ」数值积分。后面的波 3.6 厘米，每秒 0.262 米；在短的一边二分出同样快的一种，0.817 厘米，两位有效数字 0.82。',
     p2: '叠 401 列波成一群，照片上正好 8 个浪头，再在一处数上下几次。深水 17（八个是照片数的两倍，多出的一次是群走过时略散开），浅水 8，三四毫米的细纹 6。次数差一以内当作一样。选项 C 换长一倍的波：深水没有自己的尺度，次数不变。',
     p3: '（1）浪高七倍的波长，由能量法的角频率得周期 12.35 秒。（2）波长 341.6 米，二分船头搭在水面上的水平位置，倾角 11°50′，浪高 32.0 米。',
-    p4: '两段逐米累加走时：62.0 分钟、77.2 分钟。',
+    p4: '（1）二分水深，使逐米累加的走时正好 73 分钟，110.3 米。（2）两段逐米累加走时，78.0 分钟。国际保护委员会的表是全长 72.3 公里、西段 23.3 公里；照表上的数算是 111.2 米、78.5 分钟，容差 1 都收得进。',
   },
   compute() {
     // ---------- p1 ----------
@@ -93,6 +93,7 @@ export const verification: Verification = {
     const front = bisect((l) => speed(l, 1, gamma) - rear, 0.003, 0.015);
     agree(rear ** 2, (g * 0.036) / (2 * Math.PI) + (gamma * 2 * Math.PI) / (rho * 0.036), 'p1 和色散关系一致', 1e-4);
     check(sig(front * 100, 2) === 0.82, 'p1 照题面取两位');
+    check(Math.abs(1.7 ** 2 / 3.6 - front * 100) < 0.02, 'p1 照 1.7 厘米取整算也判对');
 
     // ---------- p2 ----------
     const deep = bobs((k) => Math.sqrt(k), 8);
@@ -129,14 +130,18 @@ export const verification: Verification = {
     check(sig(least, 3) === 12.4 && sig(height, 2) === 32, 'p3 照题面的位数');
 
     // ---------- p4 ----------
-    const march = (depth: (x: number) => number): number => {
+    const march = (depth: (x: number) => number, length = 72000): number => {
       let t = 0;
-      for (let x = 0.5; x < 72000; x++) t += 1 / Math.sqrt(g * depth(x));
+      for (let x = 0.5; x < length; x++) t += 1 / Math.sqrt(g * depth(x));
       return (2 * t) / 60;
     };
-    const flat = march(() => 153);
-    const two = march((x) => (x < 20000 ? 37 : 172));
-    check(Math.round(flat) === 62 && Math.round(two) === 77, 'p4 照题面取整');
+    const deepAs = (length: number): number => bisect((h) => march(() => h, length) - 73, 50, 300);
+    const flat = deepAs(72000);
+    const two = march((x) => (x < 23000 ? 41 : 172));
+    check(Math.round(flat) === 110 && Math.round(two) === 78, 'p4 照题面取整');
+    const twoTable = march((x) => (x < 23300 ? 41 : 172), 72300);
+    check(Math.abs(deepAs(72300) - flat) < 1 && Math.abs(twoTable - two) < 1, 'p4 照原表的长度也判对');
+    check(Math.round(march(() => 153)) === 62, 'p4 用平均深度算，一趟 62 分钟');
 
     return {
       p1: { type: 'number', value: front * 100 },
