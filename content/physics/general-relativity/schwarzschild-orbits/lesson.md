@@ -233,7 +233,7 @@ $$
 ### 往里落，放出多少能量
 
 ::anchor{id="def-accretion"}
-气体、尘埃、彗星这类零散的物质受天体的引力，落到天体上，或者落进:term[黑洞]{id="physics.general-relativity.black-hole"}，使它的质量增加，这个过程叫作:term[吸积]{id="physics.general-relativity.accretion"}（accretion）。落下的气体常常先绕着中心排成一个扁平的盘，叫作吸积盘（accretion disk）。
+气体、尘埃、彗星这类零散的物质受天体的引力，落到天体上，或者落进:term[黑洞]{id="physics.general-relativity.black-hole"}，使它的质量增加，这个过程叫作:term[吸积]{id="physics.general-relativity.accretion"}（accretion）。落下的气体常常先绕着中心排成一个扁平的盘，叫作:term[吸积盘]{id="physics.astrophysics.accretion-disk"}（accretion disk）。
 
 读法：天体用引力把四周的东西收进来。
 

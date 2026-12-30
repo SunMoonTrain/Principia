@@ -24,6 +24,125 @@ macros:
   \T: |
     ^{\mathsf{T}}
 glossary:
+  - id: math.statistics.simple-random-sampling
+    zh: |
+      简单随机抽样
+    en: |
+      simple random sampling
+    brief: |
+      从$N$个人里抽$n$个不同的人，每一组$n$个人被抽到的机会都相等。
+    definedIn: math.statistics.selection-bias
+    anchor: def-simple-random-sampling
+  - id: math.statistics.selection-bias
+    zh: |
+      选择偏差
+    en: |
+      selection bias
+    brief: |
+      被看见的人的平均和全体的平均之差，不算随机的起伏。被看见的机会和数值相关时就有，看见的人再多也不会消掉。
+    definedIn: math.statistics.selection-bias
+    anchor: def-selection-bias
+  - id: math.statistics.effective-sample-size
+    zh: |
+      有效样本量
+    en: |
+      effective sample size
+    brief: |
+      一份偏的名单，错得和简单随机抽样抽多少个人一样多。它约等于全体的方差除以名单误差的平方，误差是 0 时不算。
+    definedIn: math.statistics.selection-bias
+    anchor: def-effective-sample-size
+  - id: math.statistics.malmquist-bias
+    zh: |
+      马尔姆奎斯特偏差
+    en: |
+      Malmquist bias
+    brief: |
+      同类天体亮得不一样，又只看得见看上去够亮的，这时本来就亮的在更远处也看得见，看见的平均就比真平均更亮。
+    definedIn: math.statistics.selection-bias
+    anchor: def-malmquist-bias
+  - id: math.statistics.statistic
+    zh: |
+      统计量
+    en: |
+      statistic
+    brief: |
+      只由数据算得出来、算的时候用不到未知参数的量，例如平均数、最大的数。它是随机变量。
+    definedIn: math.statistics.estimators
+    anchor: def-statistic
+  - id: math.statistics.estimator
+    zh: |
+      估计量
+    en: |
+      estimator
+    brief: |
+      拿来猜未知参数$\theta$的统计量，常写成$\hat\theta$。它是算法，是随机变量；代进这一次的数据，得到的是估计值。
+    definedIn: math.statistics.estimators
+    anchor: def-estimator
+  - id: math.statistics.estimate
+    zh: |
+      估计值
+    en: |
+      estimate
+    brief: |
+      把这一次的数据代进估计量，算出的那个数。换一批数据，估计量不变，估计值会变。
+    definedIn: math.statistics.estimators
+    anchor: def-estimator
+  - id: math.statistics.bias
+    zh: |
+      估计量的偏
+    en: |
+      bias
+    brief: |
+      估计量的期望减去参数的真值，即$\E(\hat\theta)-\theta$，简称「偏」，书上多写「偏差」。它可能随$\theta$变。
+    definedIn: math.statistics.estimators
+    anchor: def-bias
+  - id: math.statistics.unbiased-estimator
+    zh: |
+      无偏估计
+    en: |
+      unbiased estimator
+    brief: |
+      不论参数$\theta$是哪一个允许的值，期望都等于$\theta$的估计量，也说它「不偏」。说的是长远的平均，不是这一次的答案。
+    definedIn: math.statistics.estimators
+    anchor: def-bias
+  - id: math.statistics.mean-squared-error
+    zh: |
+      均方误差
+    en: |
+      mean squared error
+    abbr: |
+      MSE
+    brief: |
+      估计量离真值的距离的平方的期望，$\E\bigl((\hat\theta-\theta)^2\bigr)$，等于偏的平方加方差。
+    definedIn: math.statistics.estimators
+    anchor: def-mse
+  - id: math.statistics.standard-error
+    zh: |
+      标准误差
+    en: |
+      standard error
+    brief: |
+      估计量的标准差；有未知参数时用估计值代替，算出的也这样叫。不含偏。$n$个独立、标准差都是$\sigma$的读数，平均数的是$\frac\sigma{\sqrt n}$。
+    definedIn: math.statistics.estimators
+    anchor: def-standard-error
+  - id: math.statistics.sample-variance
+    zh: |
+      样本方差
+    en: |
+      sample variance
+    brief: |
+      $s^2=\frac1{n-1}\sum(X_i-\bar X)^2$，${n\ge2}$。数据独立同分布、有方差$\sigma^2$时，它的期望是$\sigma^2$。
+    definedIn: math.statistics.estimators
+    anchor: def-sample-variance
+  - id: math.statistics.consistent-estimator
+    zh: |
+      相合估计
+    en: |
+      consistent estimator
+    brief: |
+      不论参数$\theta$是哪一个允许的值，数据的个数趋于无穷时都依概率收敛到$\theta$的估计量，也说它「相合」。
+    definedIn: math.statistics.estimators
+    anchor: def-consistent
   - id: math.statistics.null-hypothesis
     zh: |
       原假设
