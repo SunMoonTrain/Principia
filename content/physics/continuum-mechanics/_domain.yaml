@@ -604,3 +604,39 @@ glossary:
       固体在没有黏性、密度均匀、原来静止、四周空旷的流体里匀速平动，流体贴着它不脱开，就没有阻力。真的流体却有。
     definedIn: physics.continuum-mechanics.potential-flow
     anchor: thm-dalembert
+  - id: physics.continuum-mechanics.deep-water-wave
+    zh: |
+      深水波
+    en: |
+      deep-water wave
+    brief: |
+      水深超过半个波长的水波。起伏小、表面张力不计时，波长是$\lambda$，波速约$\sqrt{\frac{g\lambda}{2\pi}}$，越长越快，和水深无关。
+    definedIn: physics.continuum-mechanics.water-waves
+    anchor: def-deep-shallow
+  - id: physics.continuum-mechanics.shallow-water-wave
+    zh: |
+      浅水波
+    en: |
+      shallow-water wave
+    brief: |
+      水深不到波长二十分之一的水波。起伏比水深小得多、表面张力不计时，波速约$\sqrt{gh}$，$h$是水深，不论长短一样快。
+    definedIn: physics.continuum-mechanics.water-waves
+    anchor: def-deep-shallow
+  - id: physics.continuum-mechanics.capillary-wave
+    zh: |
+      毛细波
+    en: |
+      capillary wave
+    brief: |
+      水面上主要靠表面张力拉平的短波。在深水上，对水约是波长 1.7 厘米以下的波，越短越快。
+    definedIn: physics.continuum-mechanics.water-waves
+    anchor: def-capillary-wave
+  - id: physics.continuum-mechanics.stokes-drift
+    zh: |
+      斯托克斯漂移
+    en: |
+      Stokes drift
+    brief: |
+      水波经过时，水面附近的小块每转一圈都往波走的方向多挪一点，这样攒出来的慢慢往前走。
+    definedIn: physics.continuum-mechanics.water-waves
+    anchor: def-stokes-drift

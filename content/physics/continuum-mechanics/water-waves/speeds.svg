@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 400" width="670" height="400" font-size="14" fill="currentColor">
+  <g stroke="currentColor" stroke-width="1" stroke-opacity="0.18">
+    <line x1="75" y1="260" x2="615" y2="260"/>
+    <line x1="75" y1="190" x2="615" y2="190"/>
+    <line x1="75" y1="120" x2="615" y2="120"/>
+    <line x1="75" y1="50" x2="615" y2="50"/>
+    <line x1="255" y1="50" x2="255" y2="330"/>
+    <line x1="435" y1="50" x2="435" y2="330"/>
+    <line x1="615" y1="50" x2="615" y2="330"/>
+  </g>
+  <path d="M75 50L75 330L615 330" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <g stroke="currentColor" stroke-width="1.2">
+    <line x1="75" y1="330" x2="75" y2="337"/>
+    <line x1="135" y1="330" x2="135" y2="337"/>
+    <line x1="195" y1="330" x2="195" y2="337"/>
+    <line x1="255" y1="330" x2="255" y2="337"/>
+    <line x1="315" y1="330" x2="315" y2="337"/>
+    <line x1="375" y1="330" x2="375" y2="337"/>
+    <line x1="435" y1="330" x2="435" y2="337"/>
+    <line x1="495" y1="330" x2="495" y2="337"/>
+    <line x1="555" y1="330" x2="555" y2="337"/>
+    <line x1="615" y1="330" x2="615" y2="337"/>
+  </g>
+  <text x="75" y="355" text-anchor="middle">1 毫米</text>
+  <text x="255" y="355" text-anchor="middle">1 米</text>
+  <text x="435" y="355" text-anchor="middle">1 千米</text>
+  <text x="615" y="355" text-anchor="middle">1000 千米</text>
+  <text x="345" y="383" text-anchor="middle">波长</text>
+  <text x="66" y="335" text-anchor="end">0.1</text>
+  <text x="66" y="265" text-anchor="end">1</text>
+  <text x="66" y="195" text-anchor="end">10</text>
+  <text x="66" y="125" text-anchor="end">100</text>
+  <text x="66" y="55" text-anchor="end">1000</text>
+  <text x="20" y="28">波速（米每秒）</text>
+  <path d="M315.0 218.2L327.0 211.3L339.0 204.4L351.0 198.5L363.0 194.4L375.0 192.1L387.0 191.1L399.0 190.6L411.0 190.4L423.0 190.4L435.0 190.3L615.0 190.3" fill="none" stroke="#d97706" stroke-width="2.4"/>
+  <path d="M75.0 271.8L81.0 275.3L87.0 278.7L93.0 282.1L99.0 285.5L105.0 288.8L111.0 292.0L117.0 295.1L123.0 297.9L129.0 300.4L135.0 302.4L141.0 303.8L147.0 304.5L153.0 304.3L159.0 303.4L165.0 301.8L171.0 299.7L177.0 297.1L183.0 294.2L189.0 291.1L255.0 253.2L315.0 218.2L327.0 211.2L339.0 204.2L351.0 197.2L363.0 190.2L375.0 183.2L387.0 176.2L399.0 169.2L411.0 162.2L423.0 155.2L435.0 148.2L447.0 141.2L459.0 134.2L471.0 127.2L483.0 120.3L495.0 113.4L507.0 107.5L519.0 103.4L531.0 101.1L543.0 100.0L555.0 99.6L567.0 99.4L579.0 99.3L591.0 99.3L603.0 99.2L615.0 99.2" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.4"/>
+  <circle cx="149.1" cy="304.5" r="4.5"/>
+  <line x1="158" y1="306" x2="260" y2="310" stroke="currentColor" stroke-width="1"/>
+  <text x="266" y="316">最慢，每秒 23 厘米</text>
+  <circle cx="577.6" cy="99.2" r="4.5"/>
+  <text x="577" y="86" text-anchor="middle">海啸</text>
+  <text x="365" y="110" text-anchor="middle">水深 4000 米</text>
+  <line x1="410" y1="112" x2="447" y2="133" stroke="currentColor" stroke-width="1"/>
+  <text x="530" y="212" text-anchor="middle">水深 10 米</text>
+</svg>

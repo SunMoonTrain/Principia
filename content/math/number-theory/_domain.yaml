@@ -373,3 +373,156 @@ glossary:
       对每个正整数$n$，都有素数$p$满足$n<p\le2n$。这是定理，切比雪夫最先证明。
     definedIn: math.number-theory.chebyshev-estimates
     anchor: thm-bertrand
+  - id: math.number-theory.binary-quadratic-form
+    zh: |
+      二元二次型
+    en: |
+      binary quadratic form
+    brief: |
+      系数$a,b,c$是整数的式子$ax^2+bxy+cy^2$，$x,y$取整数，记作$(a,b,c)$。判别式是$b^2-4ac$。
+    definedIn: math.number-theory.binary-quadratic-forms
+    anchor: def-binary-form
+  - id: math.number-theory.reduced-form
+    zh: |
+      简化型
+    en: |
+      reduced form
+    brief: |
+      满足$|b|\le a\le c$的正定二元二次型$(a,b,c)$；$|b|=a$或$a=c$时还要$b\ge0$。每个正定型恰好等价于一个简化型。
+    definedIn: math.number-theory.binary-quadratic-forms
+    anchor: def-reduced-form
+  - id: math.number-theory.class-number
+    zh: |
+      类数
+    en: |
+      class number
+    brief: |
+      判别式$D<0$的正定二元二次型里，系数没有大于 1 的公因数的，按等价分成几类，这个个数就是类数，记作$h(D)$。
+    definedIn: math.number-theory.binary-quadratic-forms
+    anchor: def-class-number
+  - id: math.number-theory.fundamental-discriminant
+    zh: |
+      基本判别式
+    en: |
+      fundamental discriminant
+    brief: |
+      除以 4 余 0 或 1、不是平方数的整数$D$，并且没有大于 1 的整数$k$使$\frac D{k^2}$还是除以 4 余 0 或 1 的整数。
+    definedIn: math.number-theory.binary-quadratic-forms
+    anchor: def-fundamental-discriminant
+  - id: math.number-theory.dirichlet-character
+    zh: |
+      狄利克雷特征标
+    en: |
+      Dirichlet character
+    brief: |
+      模$q$的特征标给每个整数标一个复数：只看除以$q$的余数，保持乘法，和$q$不互素的标 0，互素的标的不是 0。
+    definedIn: math.number-theory.dirichlet-characters
+    anchor: def-dirichlet-character
+  - id: math.number-theory.principal-character
+    zh: |
+      主特征标
+    en: |
+      principal character
+    brief: |
+      模$q$的主特征标$\chi_0$：和$q$互素的整数标 1，其余标 0。
+    definedIn: math.number-theory.dirichlet-characters
+    anchor: def-principal-character
+  - id: math.number-theory.character-conductor
+    zh: |
+      导子
+    en: |
+      conductor
+    brief: |
+      模$q$的特征标$\chi$的导子，是$q$的因数$d$里最小的一个，使和$q$互素、又满足$n\equiv1\pmod d$的$n$都标 1。
+    definedIn: math.number-theory.dirichlet-characters
+    anchor: def-conductor
+  - id: math.number-theory.primitive-character
+    zh: |
+      本原特征标
+    en: |
+      primitive character
+    brief: |
+      导子恰好等于模数$q$的狄利克雷特征标：不能由模更小的特征标多标几个 0 得来。
+    definedIn: math.number-theory.dirichlet-characters
+    anchor: def-primitive-character
+  - id: math.number-theory.primitive-root
+    zh: |
+      原根
+    en: |
+      primitive root
+    brief: |
+      设整数$g$与正整数$n$互素。与$n$互素的每个整数，都和$g$的某个非负整数次幂模$n$同余，$g$就是模$n$的原根。例如 3 是模 7 的原根。
+    definedIn: math.number-theory.primitive-roots
+    anchor: def-primitive-root
+  - id: math.number-theory.discrete-logarithm
+    zh: |
+      指标
+    en: |
+      index, discrete logarithm
+    brief: |
+      $g$是模$n$的原根，$a$与$n$互素。满足$g^y\equiv a\pmod n$、$0\le y<\varphi(n)$的整数$y$，叫$a$以$g$为底的指标，也叫离散对数。
+    definedIn: math.number-theory.primitive-roots
+    anchor: def-index
+  - id: math.number-theory.mertens-constant
+    zh: |
+      梅滕斯常数
+    en: |
+      Meissel–Mertens constant
+    brief: |
+      不超过$x$的素数的倒数之和，减去$\ln\ln x$，在$x\to\infty$时的极限。记作$M$，约是$0.2615$。
+    definedIn: math.number-theory.mertens-theorems
+    anchor: thm-mertens-second
+  - id: math.number-theory.mertens-theorems
+    zh: |
+      梅滕斯定理
+    en: |
+      Mertens' theorems
+    brief: |
+      对不超过$x$的素数$p$，$\frac{\ln p}p$之和是$\ln x+O(1)$，$\frac1p$之和是$\ln\ln x+M+O\left(\frac1{\ln x}\right)$，$1-\frac1p$之积$\sim\frac{e^{-\gamma}}{\ln x}$。$M$、$\gamma$是常数。
+    definedIn: math.number-theory.mertens-theorems
+    anchor: def-mertens-theorems
+  - id: math.number-theory.irrationality-exponent
+    zh: |
+      无理指数
+    en: |
+      irrationality exponent
+    brief: |
+      有无穷多个不同的分数$\frac pq$满足$|\alpha-\frac pq|<\frac1{q^s}$，这样的$s$的上确界，记作$\mu(\alpha)$。有理数是 1，无理数至少是 2。
+    definedIn: math.number-theory.transcendental-numbers
+    anchor: def-irrationality-exponent
+  - id: math.number-theory.algebraic-number
+    zh: |
+      代数数
+    en: |
+      algebraic number
+    brief: |
+      满足某个整系数方程$c_0+c_1x+\cdots+c_mx^m=0$的复数，系数不全为 0。例如有理数和$\sqrt2$。
+    definedIn: math.number-theory.transcendental-numbers
+    anchor: def-algebraic-number
+  - id: math.number-theory.transcendental-number
+    zh: |
+      超越数
+    en: |
+      transcendental number
+    brief: |
+      不是代数数的复数：系数不全为 0 的整系数多项式，没有一个以它为根。例如$e$和$\pi$。
+    definedIn: math.number-theory.transcendental-numbers
+    anchor: def-algebraic-number
+  - id: math.number-theory.lindemann-weierstrass-theorem
+    zh: |
+      林德曼-魏尔斯特拉斯定理
+    en: |
+      Lindemann–Weierstrass theorem
+    brief: |
+      $\alpha_1,\dots,\alpha_n$是互不相同的代数数、$\beta_1,\dots,\beta_n$是非零代数数时，$\beta_1e^{\alpha_1}+\cdots+\beta_ne^{\alpha_n}\ne0$。
+    definedIn: math.number-theory.transcendental-numbers
+    anchor: thm-lindemann-weierstrass
+  - id: math.number-theory.gelfond-schneider-theorem
+    zh: |
+      格尔丰德-施奈德定理
+    en: |
+      Gelfond–Schneider theorem
+    brief: |
+      $\alpha,\beta$是实的代数数，$\alpha>0$，$\alpha\ne1$，$\beta$是无理数时，$\alpha^\beta$是超越数。例如$2^{\sqrt2}$。
+    definedIn: math.number-theory.transcendental-numbers
+    anchor: thm-gelfond-schneider
