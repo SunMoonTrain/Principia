@@ -7,7 +7,8 @@
 // p2 不用弦的公式：把曲线上的点写成 a/c、b/c，在分母不超过 12 的范围里穷举 a³ + b³ = 1729c³，
 //    再挑出和 (1, 12)、(9, 10) 在一条直线上的。
 // p3 k 从 −20 到 20 逐个代，看约掉一个 y 以后常数项是不是 0，再在分母不超过 60 的正有理数里穷举 y。
-// p4 k、d 都从 1 到 58 穷举，两条同余式一起成立的只留一组。另造一条模 71 的真曲线，把两份签名从头签一遍。
+// p4 三份文件两两配对，k、d 都从 1 到 58 穷举；r 不同的不配，留下两条同余式都成立的，再看 kG 的横坐标是不是 r。
+//    另一条路：在同一条模 47 的真曲线上，用 k = 19、33、19 和 d = 23 把三份签名从头签一遍，和题面逐个对。
 //
 // 另外核讲解、例题（checkLesson）和难题、思考题（checkHardProblems）里的数，全部用大整数的分数算，不对时直接抛错。
 
@@ -243,6 +244,14 @@ function checkLesson(): void {
     exponent--;
   }
 
+  // 四颗种子
+  const W: Point = [q(-3), q(9)];
+  const seeds = [[0, 0], [6, 0], [-6, 0]].map(([x, y]) => show(add(e, W, [q(x ?? 0), q(y ?? 0)])));
+  check(seeds.join(' ') === '(12, 36) (-2, -8) (18, -72)', `种子 ${seeds.join(' ')}`);
+  const twiceW = add(e, W, W);
+  check(show(twiceW) === '(25/4, -35/8)' && show(add(e, twiceW, [q(6), q(0)])) === '(294, 5040)', '种子：24 层');
+  check(triangle(six, W).join() === '3,4,5', '种子：3、4、5');
+
   // 157
   const [u, v] = [q(411340519227716149383203n, 21666555693714761309610n), q(6803298487826435051217540n, 411340519227716149383203n)];
   const w2 = sq(u).add(sq(v));
@@ -276,8 +285,8 @@ function checkLesson(): void {
 // 难题、思考题
 // ---------------------------------------------------------------------------
 
-/** 过 x³ + y³ = 9 上两点的直线（同一点画切线）的第三个交点：直接解参数的三次方程，不用题里的公式。 */
-function thirdOnNine(p: readonly [Q, Q], r: readonly [Q, Q]): [Q, Q] {
+/** 过 x³ + y³ = total 上两点的直线（同一点画切线）的第三个交点：直接解参数的三次方程，不用题里的公式。 */
+function thirdOnNine(p: readonly [Q, Q], r: readonly [Q, Q], total = 9): [Q, Q] {
   const same = p[0].eq(r[0]) && p[1].eq(r[1]);
   const [dx, dy] = same ? [sq(p[1]), sq(p[0]).neg()] : [r[0].sub(p[0]), r[1].sub(p[1])];
   // 参数 t：t³ 和 t² 的系数给出三个根的和；已知的根是 0、0 或 0、1
@@ -285,11 +294,23 @@ function thirdOnNine(p: readonly [Q, Q], r: readonly [Q, Q]): [Q, Q] {
   const second = q(3).mul(p[0].mul(sq(dx)).add(p[1].mul(sq(dy))));
   const t = second.neg().div(top).sub(q(same ? 0 : 1));
   const out: [Q, Q] = [p[0].add(t.mul(dx)), p[1].add(t.mul(dy))];
-  check(cube(out[0]).add(cube(out[1])).eq(q(9)), '药瓶：在曲线上');
+  check(cube(out[0]).add(cube(out[1])).eq(q(total)), '第三个交点不在曲线上');
   return out;
 }
 
 function checkHardProblems(): void {
+  // p2 解答末尾：1729 写成两个正分数的立方和
+  const ten: [Q, Q] = [q(9), q(10)];
+  const far = thirdOnNine(ten, ten, 1729);
+  const positive = thirdOnNine(far, [q(1), q(12)], 1729);
+  check(far.join() === '-24561/271,24580/271' && positive.join() === '2879081/240681,622072/240681', 'p2：正数的写法');
+  check(positive.map((x) => x.toNumber().toFixed(3)).join() === '11.962,2.585', 'p2：近似值');
+
+  // p3 不计分的一问：x = 3y + 1
+  const y0 = q(-28, 27);
+  const x0 = q(3).mul(y0).add(q(1));
+  check(y0.mul(q(6).sub(y0)).eq(cube(x0).sub(x0)), 'p3：从 2y + 1 起');
+
   // p5
   const tangent = (p: readonly [Q, Q]): [Q, Q] => thirdOnNine(p, p);
   const [A, B] = [tangent([q(2), q(1)]), tangent(tangent([q(2), q(1)]))];
@@ -301,37 +322,58 @@ function checkHardProblems(): void {
   }
   const C = tangent(B);
   check(C.join() === '487267171714352336560/609623835676137297449,1243617733990094836481/609623835676137297449', 'p5：第三次');
-  check(String(C[0].d).length === 21, 'p5：21 位');
+  const under = 90391n * (188479n ** 3n + 36520n ** 3n);
+  check(C[0].d === under && C[1].d === under && String(under).length === 21, 'p5：21 位，没有公因数');
   check(thirdOnNine(A, B).join() === A.join(), 'p5：不对调就回到 A');
   const swapped: [Q, Q] = [B[1], B[0]];
   const dudeney = thirdOnNine(A, swapped);
   check(dudeney.join() === '415280564497/348671682660,676702467503/348671682660', 'p5：杜德尼');
-  check(q(258260, 90391).eq(A[0]) && q(-219521, 90391).eq(A[1]) && 188479 - 258260 === -69781 && -36520 + 219521 === 183001, 'p5：通分');
-  check(A[0].add(q(107500247219n, 49810240380n).mul(q(-69781, 90391))).eq(dudeney[0]), 'p5：u');
+  // 照提示写的六位小数用计算器走一遍
+  const [dx, dy] = [2.085152 - 2.857143, -0.404023 + 2.428571];
+  const top = dx ** 3 + dy ** 3;
+  const second = 3 * (2.857143 * dx * dx - 2.428571 * dy * dy);
+  const u = -second / top - 1;
+  check(Math.abs(top - 7.83813) < 2e-5 && Math.abs(second + 24.7544) < 1e-4 && u.toFixed(4) === '2.1582', `p5：小数 ${top} ${second} ${u}`);
+  check((2.857143 + u * dx).toFixed(3) === '1.191' && (-2.428571 + u * dy).toFixed(3) === '1.941', 'p5：三位小数');
   const phial = dudeney.map((x) => x.toNumber().toFixed(3)).join();
   check(phial === '1.191,1.941', `p5：近似值 ${phial}`);
 
   // p6
-  check(triangle(q(6), [q(18), q(72)]).join() === '4,3,5' && triangle(q(6), [q(294), q(5040)]).join() === '120/7,7/10,1201/70', 'p6（1）');
+  const six = q(6);
+  const pile = short(-36, 0);
   const layer = (a: Q, b: Q, c: Q): Q => {
     const n = a.add(c).sub(b).div(q(2).mul(b));
-    check(pyramid(n).eq(sq(a.add(c).div(sq(b)))), 'p6（2）');
+    check(pyramid(n).eq(sq(a.add(c).div(sq(b)))), 'p6（1）：不是平方');
     return n;
   };
-  check(layer(q(4), q(3), q(5)).eq(q(1)) && layer(q(3), q(4), q(5)).eq(q(1, 2)), 'p6：1 层');
+  check(layer(q(4), q(3), q(5)).eq(q(1)) && layer(q(3), q(4), q(5)).eq(q(1, 2)), 'p6（1）：1 层');
+  check(layer(q(120, 7), q(7, 10), q(1201, 70)).eq(q(24)), 'p6（1）：24 层');
   let [a, b, c]: [Q, Q, Q] = [q(4), q(3), q(5)];
-  const found: string[] = [];
-  for (let step = 1; step <= 4; step++) {
-    const gap = sq(a).sub(sq(b));
-    const next: [Q, Q, Q] = [q(24).mul(c).div(gap), gap.div(q(2).mul(c)), sq(sq(c)).add(q(576)).div(q(2).mul(c).mul(gap))];
-    check(sq(next[0]).add(sq(next[1])).eq(sq(next[2])) && next[0].mul(next[1]).eq(q(12)), 'p6：新三角形');
-    const n = layer(next[0], next[1], next[2]);
-    check(n.eq(q(24).div(sq(a.sub(b)))), 'p6（3）');
-    check(layer(next[1], next[0], next[2]).eq(sq(a.sub(b)).div(q(48))), 'p6：换另一条直角边');
-    found.push(String(n));
-    [a, b, c] = next[0].sub(next[1]).n > 0n ? next : [next[1], next[0], next[2]];
+  const found: Q[] = [];
+  for (let step = 1; step <= 5; step++) {
+    // triangle 给出的第一条边就是 |x² − 36|/|y|，当新的 b
+    const p: Point = [sq(c.div(q(2))), c.mul(sq(a).sub(sq(b))).div(q(8))];
+    check(onCurve(pile, p), 'p6：点');
+    const [b1, a1, c1] = triangle(six, p);
+    const n = layer(a1, b1, c1);
+    check(n.eq(q(24).div(sq(a.sub(b)))), 'p6（2）');
+    // N 层对应横坐标 12N + 6：走一步是取两倍，再加 (6, 0)
+    const old = layer(a, b, c);
+    const [x, y] = [q(12).mul(old).add(q(6)), q(72).mul(a.add(c).div(sq(b)))];
+    const moved = add(pile, add(pile, [x, y], [x, y]), [q(6), q(0)]);
+    check(moved !== null && moved[0].eq(q(12).mul(n).add(q(6))), 'p6（2）：取两倍，再加 (6, 0)');
+    found.push(n);
+    [a, b, c] = [a1, b1, c1];
   }
-  check(found[0] === '24' && found[1] === '117600/1324801' && 1151 ** 2 === 1324801, `p6（4）${found.join(' ')}`);
+  check(String(found[0]) === '24' && String(found[1]) === '117600/1324801' && 1151 ** 2 === 1324801, 'p6（3）');
+  check(found[1]?.toNumber().toFixed(3) === '0.089', 'p6（3）：近似值');
+  check(layer(q(7, 10), q(120, 7), q(1201, 70)).eq(q(1, 48)), 'p6（4）：换另一条直角边');
+  check(found.map((n) => String(n.d).length).join() === '1,7,25,98,396', 'p6（4）：分母的位数');
+  // 路外的三角形：由 (−3, 9) 的 3 倍给出
+  const W: Point = [q(-3), q(9)];
+  const [b3, a3, c3] = triangle(six, add(pile, add(pile, W, W), W));
+  check([b3, a3, c3].join() === '4653/851,3404/1551,7776485/1319901', 'p6（4）：路外的三角形');
+  check(c3.n % 2n === 1n && c3.d % 2n === 1n && String(layer(b3, a3, c3)) === '2209/1058', 'p6（4）：路外的层数');
 
   // p7：只连线、画切线，不翻
   const reach = 60;
@@ -350,6 +392,11 @@ function checkHardProblems(): void {
   const alone = closure([1]);
   for (let k = -reach; k <= reach; k++) check(alone.has(k) === (mod(k, 3) === 1), `p7（2）：${k}`);
   for (const seeds of [[1, 0], [1, -1], [1, 2]]) check(closure(seeds).size === 2 * reach + 1, `p7（3）：${seeds.join()}`);
+  // （4）只有 (2, 1) 时没有 6；多给 mP，除以 3 不余 1 的都行。再在 x³ + y³ = 9 上真的画那四笔
+  check(!alone.has(6) && alone.has(-8), 'p7（4）：6P');
+  for (let m = -6; m <= 6; m++) check(closure([1, m]).has(6) === (mod(m, 3) !== 1), `p7（4）：多给 ${m}P`);
+  const back = tangent([q(1), q(2)]);
+  check(thirdOnNine(tangent([q(2), q(1)]), tangent(back)).join() === dudeney.join(), 'p7（4）：四笔');
 
   // p8
   const fruit: Cubic = { a2: q(109), a4: q(224), a6: q(0) };
@@ -360,6 +407,14 @@ function checkHardProblems(): void {
     return [q(-28n * (x + y + 2n * z), under), q(364n * (x - y), under)];
   };
   check(onCurve(fruit, start) && show(image(4n, 11n, -1n)) === '(-4, -28)', 'p8：P');
+  // 反解：三个数恰好是 a、b、c 各乘 728/(6a + 6b − c)
+  for (const [s, t, r] of [[4n, 11n, -1n], [3n, 5n, 7n], [1n, 1n, 2n], [-2n, 9n, 4n]] as const) {
+    const p = image(s, t, r);
+    if (p === null) throw new Error('p8');
+    const scale = q(728n, 6n * (s + t) - r);
+    const back8 = [q(56).sub(p[0]).add(p[1]), q(56).sub(p[0]).sub(p[1]), q(-12).mul(p[0]).sub(q(56))];
+    check(back8.join() === [s, t, r].map((m) => scale.mul(q(m))).join(), 'p8：反解');
+  }
   let kP: Point = null;
   const digits: number[] = [];
   const firstPositive: number[] = [];
@@ -392,7 +447,7 @@ export const verification: Verification = {
     p1: '五个数逐个找有理数 s（分母到 60），B、C、D、E 各找到一组；A 找不到，另由 1 不是同余数证（见文件开头）',
     p2: '分母不超过 12 的有理点穷举，挑出和两个已知点共线的，只有一个',
     p3: 'k 从 −20 到 20 逐个看约掉一个 y 以后的常数项，只有一个 k 是 0；再在正有理数里穷举 y，代回原式',
-    p4: 'k、d 从 1 到 58 穷举，恰好一组；另在模 71、59 个点的真曲线上照这组数签名，r、s 都对得上',
+    p4: '三份两两配对，k、d 从 1 到 58 穷举，r 不同的配不上，恰好剩一组；另在模 47、59 个点的真曲线上用 k = 19、33、19 重签三份，都对得上',
   },
   compute() {
     checkLesson();
@@ -425,17 +480,34 @@ export const verification: Verification = {
 
     // p4
     const n = 59;
-    const keys: number[][] = [];
-    for (let k = 1; k < n; k++)
-      for (let d = 1; d < n; d++)
-        if (mod(26 * k - 31 - 15 * d, n) === 0 && mod(13 * k - 20 - 15 * d, n) === 0) keys.push([k, d]);
-    check(keys.length === 1, 'p4：不止一组');
-    const [k4, d4] = keys[0] as [number, number];
-    check(pointsMod(1, 1, 71).length === 59, 'p4：曲线的点数');
-    let kG: ModPoint = null;
-    for (let i = 0; i < k4; i++) kG = addMod(1, 71, kG, [0, 1]);
-    check(kG !== null && kG[0] % n === 15, 'p4：r');
-    for (const [h, s] of [[31, 26], [20, 13]] as const) check(mod(inverse(k4, n) * (h + 15 * d4), n) === s, 'p4：s');
+    const files = [[15, 31, 26], [45, 7, 28], [15, 20, 13]] as const;
+    check(pointsMod(4, 32, 47).length === n, 'p4：曲线的点数');
+    const multiples: ModPoint[] = [null];
+    for (let k = 1; k <= n; k++) multiples.push(addMod(4, 47, multiples[k - 1] ?? null, [42, 13]));
+    check(multiples[n] === null, 'p4：nG = O');
+    const rOf = (k: number): number => (multiples[k]?.[0] ?? Number.NaN) % n;
+    const signs = ([r, h, s]: readonly [number, number, number], k: number, d: number): boolean => mod(s * k - h - r * d, n) === 0;
+    // 只用两条同余式解 r 相同的一对。sign = 1：两份的 k 相同；sign = −1：两份的 k 正好相反
+    const solve = (sign: 1 | -1): number[][] => {
+      const keys: number[][] = [];
+      for (const [i, j] of [[0, 1], [0, 2], [1, 2]] as const)
+        for (let k = 1; k < n; k++)
+          for (let d = 1; d < n; d++)
+            if (files[i][0] === files[j][0] && signs(files[i], k, d) && signs(files[j], mod(sign * k, n), d)) keys.push([i, j, k, d]);
+      return keys;
+    };
+    const same = solve(1);
+    check(same.length === 1 && same[0]?.slice(0, 2).join() === '0,2', 'p4：不止一组');
+    const [k4, d4] = same[0]?.slice(2) as [number, number];
+    check(rOf(k4) === 15, 'p4：kG 的横坐标');
+    // 解答末尾：k 正好相反时的另一组，由公开的 dG、或者 kG 的横坐标排除
+    check(solve(-1).map((x) => x.join()).join(' ') === '0,2,26,43', 'p4：k 相反');
+    check(String(multiples[23]) !== String(multiples[43]) && rOf(26) !== 15, 'p4：分得出');
+    // 从头签一遍
+    for (const [m, k] of [19, 33, 19].entries()) {
+      const [r, h, s] = files[m] as readonly [number, number, number];
+      check(rOf(k) === r && mod(inverse(k, n) * (h + r * d4), n) === s, `p4：第 ${m + 1} 份`);
+    }
 
     return {
       p1: { type: 'choice', value: p1 },
