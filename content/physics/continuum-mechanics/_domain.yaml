@@ -262,3 +262,39 @@ glossary:
       ${\mathrm{Fr}=\frac v{\sqrt{gh}}}$，$v$是流速，$h$是水深。讲船时把水深换成船长。没有单位，比较惯性和重力。
     definedIn: physics.continuum-mechanics.momentum-flux
     anchor: def-froude-number
+  - id: physics.continuum-mechanics.stagnation-temperature
+    zh: |
+      滞止温度
+    en: |
+      stagnation temperature
+    brief: |
+      设想把流着的理想气体准静态、绝热地停下来，停住时的温度$T_0$。比热容不变时，${T_0=T+\frac{v^2}{2c_p}}$。
+    definedIn: physics.continuum-mechanics.laval-nozzle
+    anchor: def-stagnation-temperature
+  - id: physics.continuum-mechanics.mach-number
+    zh: |
+      马赫数
+    en: |
+      Mach number
+    brief: |
+      流体在一点的流速，和同一点的声速之比${M=\frac vc}$。比 1 大，就是比当地的声音快。
+    definedIn: physics.continuum-mechanics.laval-nozzle
+    anchor: def-mach-number
+  - id: physics.continuum-mechanics.laval-nozzle
+    zh: |
+      拉瓦尔喷管
+    en: |
+      de Laval nozzle
+    brief: |
+      先收细、再放粗的管子。气体在最细处达到声速，在放粗的一段超过声速。
+    definedIn: physics.continuum-mechanics.laval-nozzle
+    anchor: def-laval-nozzle
+  - id: physics.continuum-mechanics.choked-flow
+    zh: |
+      壅塞
+    en: |
+      choked flow
+    brief: |
+      管子最细处已到当地的声速，上游不变时，再降低下游的压强，每秒流过的质量也不增加。
+    definedIn: physics.continuum-mechanics.laval-nozzle
+    anchor: def-choked-flow
