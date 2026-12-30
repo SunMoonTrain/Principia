@@ -478,3 +478,21 @@ glossary:
       ${R_{\mathrm m}=\mu_0\sigma vL}$，$\sigma$是电导率，$v$、$L$是流速和尺寸。远大于 1 时，磁场近似冻在流体里。
     definedIn: physics.continuum-mechanics.frozen-flux
     anchor: def-magnetic-reynolds-number
+  - id: physics.continuum-mechanics.critical-load
+    zh: |
+      临界载荷
+    en: |
+      critical load
+    brief: |
+      均匀的直杆两头正着受压，头一次能稍稍弯着平衡的压力。细长、两头能转时是$\frac{\pi^2EI}{L^2}$，$EI$是抗弯刚度，$L$是长。
+    definedIn: physics.continuum-mechanics.euler-buckling
+    anchor: def-critical-load
+  - id: physics.continuum-mechanics.buckling
+    zh: |
+      压杆失稳
+    en: |
+      buckling
+    brief: |
+      细长的直杆顺着长受压，压力超过临界载荷后，直着的平衡不再稳定，杆往旁边弯出去。料不必先压坏。
+    definedIn: physics.continuum-mechanics.euler-buckling
+    anchor: def-buckling
