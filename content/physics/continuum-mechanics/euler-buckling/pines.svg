@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 310" width="600" height="310" font-size="14" fill="currentColor">
+  <line x1="60" y1="250" x2="560" y2="250" stroke="currentColor" stroke-width="1.6"/>
+  <g fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.6">
+    <rect x="139" y="114" width="22" height="136"/>
+    <path d="M300 65L299.3 65.7L298.6 67.9L297.9 71.5L297.3 76.5L296.6 83L295.9 91L295.2 100.4L294.5 111.2L293.8 123.5L293.1 137.3L292.4 152.4L291.8 169.1L291.1 187.1L290.4 206.6L289.7 227.6L289 250L311 250L310.3 227.6L309.6 206.6L308.9 187.1L308.3 169.1L307.6 152.4L306.9 137.3L306.2 123.5L305.5 111.2L304.8 100.4L304.1 91L303.4 83L302.8 76.5L302.1 71.5L301.4 67.9L300.7 65.7L300 65Z"/>
+    <polygon points="450,36 439,250 461,250"/>
+  </g>
+  <line x1="60" y1="48.8" x2="560" y2="48.8" stroke="#d97706" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="66" y="40" fill="#d97706">格林希尔：300 英尺，91 米</text>
+  <g text-anchor="middle">
+    <text x="150" y="272">上下一样粗</text>
+    <text x="300" y="272">抛物面</text>
+    <text x="450" y="272">圆锥</text>
+    <text x="150" y="296">62 米</text>
+    <text x="300" y="296">84 米</text>
+    <text x="450" y="296">97 米</text>
+  </g>
+</svg>

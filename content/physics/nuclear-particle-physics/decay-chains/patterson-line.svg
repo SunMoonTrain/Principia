@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" width="640" height="430" font-size="14" fill="currentColor">
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <line x1="80" y1="30" x2="80" y2="370" />
+    <line x1="80" y1="370" x2="628" y2="370" />
+    <line x1="75" y1="290" x2="80" y2="290" />
+    <line x1="75" y1="210" x2="80" y2="210" />
+    <line x1="75" y1="130" x2="80" y2="130" />
+    <line x1="75" y1="50" x2="80" y2="50" />
+    <line x1="170" y1="370" x2="170" y2="375" />
+    <line x1="260" y1="370" x2="260" y2="375" />
+    <line x1="350" y1="370" x2="350" y2="375" />
+    <line x1="440" y1="370" x2="440" y2="375" />
+    <line x1="530" y1="370" x2="530" y2="375" />
+    <line x1="620" y1="370" x2="620" y2="375" />
+  </g>
+  <g text-anchor="end">
+    <text x="70" y="375">0</text>
+    <text x="70" y="295">10</text>
+    <text x="70" y="215">20</text>
+    <text x="70" y="135">30</text>
+    <text x="70" y="55">40</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="80" y="392">0</text>
+    <text x="170" y="392">10</text>
+    <text x="260" y="392">20</text>
+    <text x="350" y="392">30</text>
+    <text x="440" y="392">40</text>
+    <text x="530" y="392">50</text>
+    <text x="620" y="392">60</text>
+  </g>
+  <text x="628" y="416" text-anchor="end">铅-206 ÷ 铅-204</text>
+  <text x="90" y="40">铅-207 ÷ 铅-204</text>
+  <line x1="125" y1="310.4" x2="602" y2="54.9" style="stroke: var(--accent, #2563eb)" stroke-width="2" />
+  <g>
+    <circle cx="165.1" cy="287.3" r="4" />
+    <circle cx="166" cy="287" r="4" />
+    <circle cx="253.4" cy="242.4" r="4" />
+    <circle cx="255.3" cy="243.9" r="4" />
+    <circle cx="532.5" cy="91.1" r="4" />
+  </g>
+  <text x="172" y="312">两块铁陨石</text>
+  <text x="242" y="230" text-anchor="end">两块石陨石</text>
+  <text x="520" y="84" text-anchor="end">新拉雷多</text>
+  <rect x="380" y="200" width="240" height="140" fill="none" style="stroke: var(--muted, #6b7280)" stroke-width="1.2" />
+  <line x1="380" y1="318.3" x2="620" y2="212.8" style="stroke: var(--accent, #2563eb)" stroke-width="2" />
+  <circle cx="503.2" cy="275.8" r="4.5" />
+  <circle cx="536.8" cy="298" r="4.5" />
+  <circle cx="460" cy="293.3" r="4.5" stroke="currentColor" stroke-width="1.6" style="fill: var(--bg, #ffffff)" />
+  <text x="390" y="221">放大：横坐标 19 附近</text>
+  <text x="460" y="318" text-anchor="middle">海底的泥</text>
+  <text x="513" y="280">福里斯特城</text>
+  <text x="546" y="304">莫多克</text>
+  <g font-size="12" text-anchor="middle">
+    <text x="380" y="355">18.5</text>
+    <text x="460" y="355">19</text>
+    <text x="540" y="355">19.5</text>
+    <text x="614" y="355">20</text>
+  </g>
+  <g font-size="12" text-anchor="end">
+    <text x="374" y="332">15.5</text>
+    <text x="374" y="274">16</text>
+    <text x="374" y="216">16.5</text>
+  </g>
+</svg>
