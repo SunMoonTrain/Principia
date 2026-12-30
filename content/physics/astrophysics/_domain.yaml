@@ -431,3 +431,39 @@ glossary:
       脉冲星的周期除以每秒变长多少的两倍，$\frac P{2\dot P}$。照磁偶极减速，又出生时转得快得多，它才约等于真年龄。
     definedIn: physics.astrophysics.pulsars
     anchor: thm-characteristic-age
+  - id: physics.astrophysics.optical-depth
+    zh: |
+      光学深度
+    en: |
+      optical depth
+    brief: |
+      光子沿一条直路穿过一段东西，平均要撞上几次，记作$\tau$，散射和吸收都算。靶子杂乱时，直着穿过去的占$e^{-\tau}$。
+    definedIn: physics.astrophysics.radiative-transfer
+    anchor: def-optical-depth
+  - id: physics.astrophysics.opacity
+    zh: |
+      不透明度
+    en: |
+      opacity
+    brief: |
+      一千克气体一共挡得住多大面积的光，记作$\kappa$，随颜色、温度、密度变。乘上沿路每平方米横截面里的千克数，就是光学深度。
+    definedIn: physics.astrophysics.radiative-transfer
+    anchor: def-opacity
+  - id: physics.astrophysics.limb-darkening
+    zh: |
+      临边昏暗
+    en: |
+      limb darkening
+    brief: |
+      恒星的圆面中间亮、越靠边越暗。斜着看，视线够到的那一层更浅。外层越往外越冷时，更浅就更暗。
+    definedIn: physics.astrophysics.radiative-transfer
+    anchor: def-limb-darkening
+  - id: physics.astrophysics.radiative-diffusion
+    zh: |
+      辐射扩散
+    en: |
+      radiative diffusion
+    brief: |
+      恒星深处，光走一小步就给挡一次，能量由热处慢慢渗向冷处。气体越不透明，同样的冷热差渗出的越少。
+    definedIn: physics.astrophysics.radiative-transfer
+    anchor: thm-radiative-diffusion
