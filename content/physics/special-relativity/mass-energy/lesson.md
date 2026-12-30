@@ -115,7 +115,7 @@ $$
 B=\sum m_ic^2-Mc^2 .
 $$
 
-要比较不同的核结合得多紧，就把它平均到每个核子上（binding energy per nucleon）。这个量是$\frac BA$，$A$是核子数。它在铁、镍附近最大，见几何图像。
+要比较不同的核结合得多紧，就把它平均到每个核子上（binding energy per nucleon）。这个量是$\frac BA$，$A$是核子数。它在铁、镍附近最大，见几何图像。为什么偏偏是那里，见[称一称原子核](lesson:physics.nuclear-particle-physics.liquid-drop-model#thm-tightest-nucleus)。
 
 边界情况：原子、分子也有结合能。把氢原子拆成质子和电子，要$13.6\,\mathrm{eV}$，只占它的质量对应能量的$10^{-8}$量级。所以化学反应也改变质量，只是改变得太少，天平称不出来。
 
