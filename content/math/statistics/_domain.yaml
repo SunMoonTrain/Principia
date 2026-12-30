@@ -511,3 +511,39 @@ glossary:
       看见数据以后，后验分布给参数落在里面的概率是说好的数（如 95%）的区间。随机的是参数，区间跟着先验变。
     definedIn: math.statistics.bayesian-inference
     anchor: def-credible-interval
+  - id: math.statistics.linear-model
+    zh: |
+      线性模型
+    en: |
+      linear model
+    brief: |
+      读数是已知的数的一次式加误差，一次式的系数不知道。误差的期望都是 0，方差都相同，两两不相关。
+    definedIn: math.statistics.linear-regression
+    anchor: def-linear-model
+  - id: math.statistics.gauss-markov-theorem
+    zh: |
+      高斯-马尔可夫定理
+    en: |
+      Gauss–Markov theorem
+    brief: |
+      线性模型里系数定得下来时，在读数的加权和里、只看不偏的，最小二乘使每个系数的方差最小。不要求误差是正态。
+    definedIn: math.statistics.linear-regression
+    anchor: thm-gauss-markov
+  - id: math.statistics.prediction-interval
+    zh: |
+      预测区间
+    en: |
+      prediction interval
+    brief: |
+      由旧数据算出的区间，旧数据和新读数一起重来，新读数落进去的概率是说好的数，如 95%。它把新读数自己的抖动也算在内。
+    definedIn: math.statistics.linear-regression
+    anchor: def-prediction-interval
+  - id: math.statistics.extrapolation
+    zh: |
+      外推
+    en: |
+      extrapolation
+    brief: |
+      在量过的横坐标的范围以外，仍旧用拟合出的式子去算。式子到那里还成不成立，数据没有说。
+    definedIn: math.statistics.linear-regression
+    anchor: def-extrapolation

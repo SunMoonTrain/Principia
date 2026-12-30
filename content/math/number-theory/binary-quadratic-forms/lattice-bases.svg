@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 345" width="650" height="345" font-size="14" fill="currentColor">
+  <!-- 网由 (√2, 0) 和 (√2/2, √(5/2)) 织成，1 个单位长画 56 像素，原点画在 (50, 300)。
+       长的一对是 (2,1) 和 (3,2)，长度的平方 15、42；短的一对是 (1,0) 和 (0,1)，长度的平方 2、3 -->
+  <path d="M50 300L248 211.5L564.8 34.4L366.8 122.9Z" fill="var(--accent, #2563eb)" fill-opacity="0.12" stroke="var(--accent, #2563eb)" stroke-width="1.2" stroke-dasharray="6 4" />
+  <path d="M366.8 300L446 300L485.6 211.5L406.4 211.5Z" fill="var(--good, #15803d)" fill-opacity="0.16" stroke="var(--good, #15803d)" stroke-width="1.2" stroke-dasharray="6 4" />
+  <g stroke="none">
+    <circle cx="50" cy="300" r="3.5" /><circle cx="129.2" cy="300" r="3.5" /><circle cx="208.4" cy="300" r="3.5" /><circle cx="287.6" cy="300" r="3.5" /><circle cx="366.8" cy="300" r="3.5" /><circle cx="446" cy="300" r="3.5" /><circle cx="525.2" cy="300" r="3.5" /><circle cx="604.4" cy="300" r="3.5" />
+    <circle cx="89.6" cy="211.5" r="3.5" /><circle cx="168.8" cy="211.5" r="3.5" /><circle cx="248" cy="211.5" r="3.5" /><circle cx="327.2" cy="211.5" r="3.5" /><circle cx="406.4" cy="211.5" r="3.5" /><circle cx="485.6" cy="211.5" r="3.5" /><circle cx="564.8" cy="211.5" r="3.5" />
+    <circle cx="50" cy="122.9" r="3.5" /><circle cx="129.2" cy="122.9" r="3.5" /><circle cx="208.4" cy="122.9" r="3.5" /><circle cx="287.6" cy="122.9" r="3.5" /><circle cx="366.8" cy="122.9" r="3.5" /><circle cx="446" cy="122.9" r="3.5" /><circle cx="525.2" cy="122.9" r="3.5" /><circle cx="604.4" cy="122.9" r="3.5" />
+    <circle cx="89.6" cy="34.4" r="3.5" /><circle cx="168.8" cy="34.4" r="3.5" /><circle cx="248" cy="34.4" r="3.5" /><circle cx="327.2" cy="34.4" r="3.5" /><circle cx="406.4" cy="34.4" r="3.5" /><circle cx="485.6" cy="34.4" r="3.5" /><circle cx="564.8" cy="34.4" r="3.5" />
+  </g>
+  <g fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M50 300L244.3 213.1M233.2 211.8L244.3 213.1L237.3 221.9" />
+    <path d="M50 300L363.3 124.9M352.1 124.8L363.3 124.9L357.5 134.4" />
+  </g>
+  <g fill="none" stroke="var(--good, #15803d)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M366.8 300L442 300M432 294.5L442 300L432 305.5" />
+    <path d="M366.8 300L404.8 215.1M395.7 221.9L404.8 215.1L405.7 226.4" />
+  </g>
+  <g text-anchor="middle" fill="var(--accent, #2563eb)">
+    <text x="200" y="276">长度平方 15</text>
+    <text x="176" y="185">长度平方 42</text>
+  </g>
+  <g fill="var(--good, #15803d)">
+    <text x="406" y="324" text-anchor="middle">长度平方 2</text>
+    <text x="376" y="250" text-anchor="end">长度平方 3</text>
+  </g>
+</svg>

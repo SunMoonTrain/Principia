@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 430" width="660" height="430" font-size="14" fill="currentColor">
+  <!-- 横轴：x = 80 + 500·(lg 30000 − lg T)/lg 10；纵轴：y = 360 − 53.33·(lg L + 2) -->
+  <path d="M70 30 L70 366 L600 366" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <g stroke="currentColor" stroke-width="1.4">
+    <path d="M65 40 H70 M65 146.7 H70 M65 253.3 H70 M65 360 H70"/>
+    <path d="M80 366 V371 M168 366 V371 M318.6 366 V371 M429.5 366 V371 M517.5 366 V371 M580 366 V371"/>
+  </g>
+  <g text-anchor="end">
+    <text x="60" y="45">10000</text>
+    <text x="60" y="151.7">100</text>
+    <text x="60" y="258.3">1</text>
+    <text x="60" y="365">0.01</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="80" y="388">30000</text>
+    <text x="168" y="388">20000</text>
+    <text x="318.6" y="388">10000</text>
+    <text x="429.5" y="388">6000</text>
+    <text x="517.5" y="388">4000</text>
+    <text x="580" y="388">3000</text>
+    <text x="335" y="414">有效温度（开），越往左越热</text>
+  </g>
+  <text x="70" y="20" text-anchor="middle">光度（太阳）</text>
+  <!-- 主序 -->
+  <path d="M552.8 355.8 L528.7 327.9 L492 294.4 L452.4 267.2 L440.6 258.5 L415.5 231.2 L341.4 186.4 L275.4 150.4 L202.1 106.8 L157.5 78.5 L116.1 52.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <!-- 钟面刻度 -->
+  <g stroke="currentColor" stroke-width="1.8">
+    <path d="M112 46 L120.2 59.2 M198 100.2 L206.2 113.4 M337.3 179.9 L345.5 192.9 M434.9 253.3 L446.3 263.7"/>
+  </g>
+  <g text-anchor="end">
+    <text x="190" y="136">5 个太阳重：</text>
+    <text x="176" y="158">1 亿年</text>
+    <text x="326" y="212">2 个太阳重：12 亿年</text>
+    <text x="422" y="281">1 个太阳重：116 亿年</text>
+  </g>
+  <text x="136" y="50">10 个太阳重：2400 万年</text>
+  <!-- 昴星团的断口：5 到 6 个太阳重之间 -->
+  <circle cx="186.2" cy="96.7" r="5.5" fill="var(--accent, #2563eb)"/>
+  <text x="200" y="88">昴星团的断口</text>
+  <!-- 杜鹃座 47 -->
+  <path d="M552.8 355.8 L528.7 327.9 L492 294.4 L452.4 267.2 L436.8 253.3 L429.5 240 Q428 232 436 230 L448.4 226.4 L464.8 220 L473.5 205.2 L487.2 167.9 L506.9 130.6 L528.7 95.8 L546.5 75.1" fill="none" stroke="var(--accent, #2563eb)" stroke-width="3.2" stroke-linejoin="round" stroke-opacity="0.85"/>
+  <circle cx="429.5" cy="238.5" r="5.5" fill="var(--accent, #2563eb)"/>
+  <text x="478" y="236">杜鹃座 47</text>
+  <text x="478" y="258">的断口在这个圆点</text>
+  <text x="500" y="66" text-anchor="middle">红巨星</text>
+</svg>
