@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 290" width="660" height="290" font-size="15" fill="currentColor">
+  <!-- 三幅箭头图，每幅宽 220。X 在左，Y 在右，圆的半径 17。前两幅 Z 在上，第三幅 Z 在下。虚线是要问的那支箭头。 -->
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" style="fill: var(--accent, #2563eb)" />
+    </marker>
+    <marker id="tip2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="currentColor" />
+    </marker>
+  </defs>
+  <g fill="none" stroke="currentColor" stroke-width="1.6">
+    <circle cx="45" cy="170" r="17" />
+    <circle cx="175" cy="170" r="17" />
+    <circle cx="110" cy="80" r="17" />
+    <circle cx="265" cy="170" r="17" />
+    <circle cx="395" cy="170" r="17" />
+    <circle cx="330" cy="80" r="17" />
+    <circle cx="485" cy="110" r="17" />
+    <circle cx="615" cy="110" r="17" />
+    <circle cx="550" cy="200" r="17" />
+  </g>
+  <g fill="none" stroke-width="2.4" style="stroke: var(--accent, #2563eb)">
+    <line x1="99" y1="95" x2="57" y2="153" marker-end="url(#tip)" />
+    <line x1="121" y1="95" x2="163" y2="153" marker-end="url(#tip)" />
+    <line x1="276" y1="155" x2="318" y2="97" marker-end="url(#tip)" />
+    <line x1="341" y1="95" x2="383" y2="153" marker-end="url(#tip)" />
+    <line x1="496" y1="125" x2="538" y2="183" marker-end="url(#tip)" />
+    <line x1="604" y1="125" x2="562" y2="183" marker-end="url(#tip)" />
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4">
+    <line x1="65" y1="170" x2="154" y2="170" marker-end="url(#tip2)" />
+    <line x1="285" y1="170" x2="374" y2="170" marker-end="url(#tip2)" />
+    <line x1="505" y1="110" x2="594" y2="110" marker-end="url(#tip2)" />
+  </g>
+  <g text-anchor="middle" font-style="italic" font-size="17">
+    <text x="45" y="176">X</text>
+    <text x="175" y="176">Y</text>
+    <text x="110" y="86">Z</text>
+    <text x="265" y="176">X</text>
+    <text x="395" y="176">Y</text>
+    <text x="330" y="86">Z</text>
+    <text x="485" y="116">X</text>
+    <text x="615" y="116">Y</text>
+    <text x="550" y="206">Z</text>
+  </g>
+  <g text-anchor="middle" font-size="13">
+    <text x="110" y="192">要问的</text>
+    <text x="330" y="192">要问的</text>
+    <text x="550" y="98">要问的</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="110" y="24">共同的原因</text>
+    <text x="330" y="24">中间的一环</text>
+    <text x="550" y="24">共同的结果</text>
+    <text x="110" y="48">火的大小</text>
+    <text x="330" y="48">身体里的碘</text>
+    <text x="550" y="48">店还开着</text>
+  </g>
+  <g text-anchor="middle" font-size="17" font-weight="600">
+    <text x="110" y="262">要分</text>
+    <text x="330" y="262">不分</text>
+    <text x="550" y="262">别分</text>
+  </g>
+</svg>

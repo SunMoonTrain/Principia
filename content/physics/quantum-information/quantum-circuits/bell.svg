@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 210" width="680" height="210" font-size="16" fill="currentColor">
+  <!-- 两根线 y=80、150。左幅：H 88–132，受控非门 x=180，右端括号 x=232。右幅：左端括号 x=420，受控非门 x=460，H 492–536，测量 566–610。 -->
+  <g fill="none" stroke="currentColor" stroke-width="1.6">
+    <path d="M58 80H88M132 80H222M58 150H222"/>
+    <path d="M88 58H132V102H88Z"/>
+    <path d="M180 80V163M167 150H193"/>
+    <circle cx="180" cy="150" r="13"/>
+    <path d="M228 72Q238 72 238 84V106Q238 115 247 115Q238 115 238 124V146Q238 158 228 158"/>
+
+    <path d="M428 80H492M536 80H566M428 150H566"/>
+    <path d="M422 72Q412 72 412 84V106Q412 115 403 115Q412 115 412 124V146Q412 158 422 158"/>
+    <path d="M460 80V163M447 150H473"/>
+    <circle cx="460" cy="150" r="13"/>
+    <path d="M492 58H536V102H492ZM566 58H610V102H566ZM566 128H610V172H566Z"/>
+    <path d="M574 90A14 14 0 0 1 602 90M588 90L598 68M574 160A14 14 0 0 1 602 160M588 160L598 138"/>
+    <path d="M610 77H640M610 83H640M610 147H640M610 153H640"/>
+  </g>
+  <circle cx="180" cy="80" r="5.5"/>
+  <circle cx="460" cy="80" r="5.5"/>
+  <g text-anchor="middle">
+    <text x="36" y="85">|<tspan font-style="italic">a</tspan>⟩</text>
+    <text x="36" y="155">|<tspan font-style="italic">b</tspan>⟩</text>
+    <text x="110" y="86" font-style="italic">H</text>
+    <text x="514" y="86" font-style="italic">H</text>
+    <text x="654" y="85" font-style="italic">a</text>
+    <text x="654" y="155" font-style="italic">b</text>
+  </g>
+  <g font-size="14" text-anchor="middle">
+    <text x="277" y="120">贝尔态</text>
+    <text x="374" y="120">贝尔态</text>
+    <text x="150" y="26">造</text>
+    <text x="510" y="26">认</text>
+  </g>
+</svg>
