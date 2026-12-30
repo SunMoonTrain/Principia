@@ -390,7 +390,7 @@
 
       所以错在「没有纠缠」只说了状态，没有说测法。状态是分开准备的，好的问法却要两份一起回答。要是测的时候没有毁掉它们，读完，两份就处在纠缠的$\ket{w_k}$里了。
 
-      1993 年的隐形传态（quantum teleportation），就是顺着这个问题想到的，佩雷斯和伍特斯都是作者。
+      1993 年的:term[量子隐形传态]{id="physics.quantum-information.quantum-teleportation"}（quantum teleportation），就是顺着这个问题想到的，佩雷斯和伍特斯都是作者。
   reference: |
     （1）$\frac12+\frac{\sqrt3}4=0.9330$。要说明排除以后两种仍各一半。
 

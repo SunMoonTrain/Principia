@@ -295,7 +295,7 @@
     （4）部分商里有无穷多个不是$1$的数，长远看能不能和黄金比打平？证明：它的得分有无穷多次低于$0.38$。
   hints:
     - |
-      误差定理的等式给出，编号$k$的得分等于$\frac1{\alpha_{k+1}+\rho_k}$，$\alpha_{k+1}$是完全商（complete quotient）。
+      误差定理的等式给出，编号$k$的得分等于$\frac1{\alpha_{k+1}+\rho_k}$，$\alpha_{k+1}$是:term[完全商]{id="math.number-theory.complete-quotient"}（complete quotient）。
 
       （1）相邻两个渐近分数一个偏大、一个偏小。它们的误差加起来是多少？
 
