@@ -397,3 +397,57 @@ glossary:
       惯性系里，流体没有黏性、密度只由压强定、体积力有势时，始终由同样的流体组成的闭曲线，环量不随时间变。
     definedIn: physics.continuum-mechanics.kelvin-circulation
     anchor: thm-kelvin
+  - id: physics.continuum-mechanics.frozen-in-flux
+    zh: |
+      磁冻结
+    en: |
+      frozen-in flux
+    brief: |
+      流体的电阻不计、流速比光慢得多时，跟着流体走的闭圈，磁通量不变，同一根磁场线上的流体一直在同一根线上。
+    definedIn: physics.continuum-mechanics.frozen-flux
+    anchor: thm-frozen-flux
+  - id: physics.continuum-mechanics.magnetic-pressure
+    zh: |
+      磁压强
+    en: |
+      magnetic pressure
+    brief: |
+      ${\frac{B^2}{2\mu_0}}$，$B$是当地的磁场。它从磁场强的地方往弱的地方推导电的流体，处处均匀时不推。
+    definedIn: physics.continuum-mechanics.frozen-flux
+    anchor: def-magnetic-pressure
+  - id: physics.continuum-mechanics.magnetic-tension
+    zh: |
+      磁张力
+    en: |
+      magnetic tension
+    brief: |
+      磁场线沿自己方向的拉力，每平方米截面$\frac{B^2}{\mu_0}$，$B$是当地的磁场。线弯了，它把线往直里拉。
+    definedIn: physics.continuum-mechanics.frozen-flux
+    anchor: def-magnetic-tension
+  - id: physics.continuum-mechanics.alfven-wave
+    zh: |
+      阿尔文波
+    en: |
+      Alfvén wave
+    brief: |
+      导电极好的流体里，磁场线带着流体横着晃，像弦一样顺着磁场传的波。磁张力当拉力，流体当重量。
+    definedIn: physics.continuum-mechanics.frozen-flux
+    anchor: thm-alfven-wave
+  - id: physics.continuum-mechanics.alfven-speed
+    zh: |
+      阿尔文速度
+    en: |
+      Alfvén speed
+    brief: |
+      ${v_{\mathrm A}=\frac B{\sqrt{\mu_0\rho}}}$，$B$是当地的磁场，$\rho$是流体的密度。它比光慢得多时，就是阿尔文波顺着磁场跑的速度。
+    definedIn: physics.continuum-mechanics.frozen-flux
+    anchor: def-alfven-speed
+  - id: physics.continuum-mechanics.magnetic-reynolds-number
+    zh: |
+      磁雷诺数
+    en: |
+      magnetic Reynolds number
+    brief: |
+      ${R_{\mathrm m}=\mu_0\sigma vL}$，$\sigma$是电导率，$v$、$L$是流速和尺寸。远大于 1 时，磁场近似冻在流体里。
+    definedIn: physics.continuum-mechanics.frozen-flux
+    anchor: def-magnetic-reynolds-number
