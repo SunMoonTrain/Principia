@@ -156,7 +156,7 @@ $r_{\mathrm s}$由什么定？到很远处去看，那里场弱，慢的东西�
 | --- | --- | --- | --- |
 | 地球 | $5.97\times10^{24}$千克 | $8.87$毫米 | $6371$千米 |
 | 太阳 | $1.99\times10^{30}$千克 | $2.95$千米 | $6.96\times10^5$千米 |
-| 一颗中子星（neutron star） | $1.4M_\odot$ | $4.14$千米 | 约$12$千米 |
+| 一颗:term[中子星]{id="physics.astrophysics.neutron-star"}（neutron star） | $1.4M_\odot$ | $4.14$千米 | 约$12$千米 |
 | 银河系中心的:term[黑洞]{id="physics.general-relativity.black-hole"}（black hole） | $4.3\times10^6M_\odot$ | $0.085$天文单位 | |
 | 星系 M87 中心的黑洞 | $6.5\times10^9M_\odot$ | $128$天文单位 | |
 
@@ -361,7 +361,7 @@ ${\theta=\frac\pi2}$满足它。配上另外三个方程在赤道面里的解，
 
 ### 例 1　那颗中子星的谱线
 
-[引力红移](lesson:physics.general-relativity.gravitational-redshift)第 8 题估过一颗中子星：质量$2.8\times10^{30}$千克，半径$12$千米。那里说，一阶的式子只能估个大概。现在算准。
+[引力红移](lesson:physics.general-relativity.gravitational-redshift)第 8 题估过一颗:term[中子星]{id="physics.astrophysics.neutron-star"}：质量$2.8\times10^{30}$千克，半径$12$千米。那里说，一阶的式子只能估个大概。现在算准。
 
 常数照那里，${G=6.67\times10^{-11}\,\mathrm{N\,m^2/kg^2}}$，${c=3.00\times10^8\,\mathrm{m/s}}$。星不转动，半径当作:term[面积半径]{id="physics.general-relativity.areal-radius"}。
 
@@ -402,7 +402,7 @@ $$
 
 ### 例 2　只在外面，也知道空间弯了
 
-1900 年，史瓦西还没有广义相对论可用，就问过一个问题：我们周围的空间一定是平的吗？他拿恒星的视差（parallax）去量，只能说，要是弯，也弯得极轻。设想把他送到一颗$1.4M_\odot$的中子星旁边。
+1900 年，史瓦西还没有广义相对论可用，就问过一个问题：我们周围的空间一定是平的吗？他拿恒星的:term[视差]{id="physics.astrophysics.parallax"}（parallax）去量，只能说，要是弯，也弯得极轻。设想把他送到一颗$1.4M_\odot$的:term[中子星]{id="physics.astrophysics.neutron-star"}旁边。
 
 绕着星有两圈环形的脚手架，都不转动。用尺铺过去，里圈的周长是${2\pi\times12}$千米，贴着星面，外圈是${2\pi\times24}$千米。取${\frac{GM_\odot}{c^2}=1.477}$千米。
 
@@ -439,5 +439,5 @@ $$
 - 「太阳变成:term[黑洞]{id="physics.general-relativity.black-hole"}，引力就变强了。」同一个$r$处，$\frac{r_{\mathrm s}}r$一点没有变。变的是可以走得更近。
 
   从前走到$69.6$万千米就碰上太阳表面，再往里，头顶上的那些层不再往下拉。塌了以后，走到哪里，全部的质量都还在脚下，离中心越近引力就越强。
-- 「$M$就是组成星体的原子，一个个称好加起来。」把原子拆开，摆到极远处，加起来比$M$大。它们聚成星的时候放出过能量，那份能量带着质量走掉了。单算引力束缚的这一份，太阳只有百万分之几，中子星却有一成上下。
+- 「$M$就是组成星体的原子，一个个称好加起来。」把原子拆开，摆到极远处，加起来比$M$大。它们聚成星的时候放出过能量，那份能量带着质量走掉了。单算引力束缚的这一份，太阳只有百万分之几，:term[中子星]{id="physics.astrophysics.neutron-star"}却有一成上下。
 - 「:term[引力场]{id="physics.general-relativity.gravitational-field"}（gravitational field）里的尺子会缩短，所以沿半径量出来才更长。」尺没有变。拿尺去量当地的原子，或者用当地的钟量光走过一把尺的时间，结果和远处一样。是两层球面之间，本来就放得下更多的尺。

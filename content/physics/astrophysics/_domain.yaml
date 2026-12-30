@@ -74,6 +74,199 @@ glossary:
       质量和木星差不多、绕恒星一圈不到十天的气体行星。离恒星极近，所以很热。
     definedIn: physics.astrophysics.exoplanet-transits
     anchor: def-hot-jupiter
+  - id: physics.astrophysics.parallax
+    zh: |
+      视差
+    en: |
+      parallax
+    brief: |
+      从恒星看过来，和视线垂直的一个日地距离张的角。星越远它越小；一年里星来回一共晃两倍视差。
+    definedIn: physics.astrophysics.stellar-distances
+    anchor: def-parallax
+  - id: physics.astrophysics.parsec
+    zh: |
+      秒差距
+    en: |
+      parsec
+    abbr: |
+      pc
+    brief: |
+      视差正好是一角秒的距离，约$3.26$光年，合$3.086\times10^{16}$米。视差是$p$角秒的恒星，远$\frac1p$秒差距。
+    definedIn: physics.astrophysics.stellar-distances
+    anchor: def-parsec
+  - id: physics.astrophysics.luminosity
+    zh: |
+      光度
+    en: |
+      luminosity
+    brief: |
+      光源每单位时间朝四面八方一共放出的光的能量，单位是瓦。它和谁在看、隔多远没有关系。太阳的约是$3.8\times10^{26}$瓦。
+    definedIn: physics.astrophysics.stellar-distances
+    anchor: def-luminosity
+  - id: physics.astrophysics.magnitude
+    zh: |
+      星等
+    en: |
+      magnitude
+    brief: |
+      天文学表示亮暗的数，越大越暗。每差 5 等，能流正好差 100 倍；差$\Delta m$等，差$10^{0.4\Delta m}$倍。
+    definedIn: physics.astrophysics.stellar-distances
+    anchor: def-magnitude
+  - id: physics.astrophysics.cepheid-variable
+    zh: |
+      造父变星
+    en: |
+      Cepheid variable
+    brief: |
+      自己一胀一缩，亮暗按固定周期反复变化的又大又亮的恒星，周期约一天到一百多天。同一种里，周期越长，光度越大。
+    definedIn: physics.astrophysics.stellar-distances
+    anchor: def-cepheid-variable
+  - id: physics.astrophysics.period-luminosity-relation
+    zh: |
+      周光关系
+    en: |
+      period–luminosity relation
+    brief: |
+      由观测得到的规律：同一种造父变星，周期越长，平均的光度越大。看周期就大致知道它本来多亮，再量能流，就知道它多远。
+    definedIn: physics.astrophysics.stellar-distances
+    anchor: def-period-luminosity-relation
+  - id: physics.astrophysics.distance-ladder
+    zh: |
+      距离阶梯
+    en: |
+      cosmic distance ladder
+    brief: |
+      先用几何办法定出近处一类灯的光度，再由它们的距离定出更亮的一类灯，一级一级往外量。底下一级的错会传到上面每一级。
+    definedIn: physics.astrophysics.stellar-distances
+    anchor: def-distance-ladder
+  - id: physics.astrophysics.interstellar-extinction
+    zh: |
+      星际消光
+    en: |
+      interstellar extinction
+    brief: |
+      星光在路上被星际尘埃吸收、散射，看上去变暗。蓝光被挡得比红光多，所以星还会变红。不扣掉它，由亮暗定的距离就太远。
+    definedIn: physics.astrophysics.stellar-distances
+    anchor: def-extinction
+  - id: physics.astrophysics.neutron-star
+    zh: |
+      中子星
+    en: |
+      neutron star
+    brief: |
+      主要由中子组成的星，靠中子的简并压和核力撑住自己的重量。质量多在太阳的一到两倍多，半径十来千米。
+    definedIn: physics.astrophysics.neutron-stars
+    anchor: def-neutron-star
+  - id: physics.astrophysics.tov-equation
+    zh: |
+      托尔曼-奥本海默-沃尔科夫方程
+    en: |
+      Tolman–Oppenheimer–Volkoff equation
+    abbr: |
+      TOV
+    brief: |
+      静止、球对称的理想流体星体里，压强怎样随半径变的方程，由广义相对论得出。引力弱、压强小时回到牛顿力学的平衡。
+    definedIn: physics.astrophysics.neutron-stars
+    anchor: thm-tov
+  - id: physics.astrophysics.lagrange-point
+    zh: |
+      拉格朗日点
+    en: |
+      Lagrange point
+    brief: |
+      跟着圆轨道上的双星一起转的参考系里，引力和离心力正好抵消的点，一共五个：三个在两星的连线上，两个和两星排成等边三角形。
+    definedIn: physics.astrophysics.roche-lobes
+    anchor: def-lagrange-point
+  - id: physics.astrophysics.roche-lobe
+    zh: |
+      洛希瓣
+    en: |
+      Roche lobe
+    brief: |
+      圆轨道的双星里，过两星之间那个拉格朗日点的等势面在一颗星周围围出的区域；跟着一起转的气体漫出这里，就流向另一颗星。
+    definedIn: physics.astrophysics.roche-lobes
+    anchor: def-roche-lobe
+  - id: physics.astrophysics.tidal-locking
+    zh: |
+      潮汐锁定
+    en: |
+      tidal locking
+    brief: |
+      潮汐把一个天体的自转磨到和公转一样快，它总拿同一面对着伙伴。月亮对着地球就是这样。
+    definedIn: physics.astrophysics.roche-lobes
+    anchor: def-tidal-locking
+  - id: physics.astrophysics.roche-limit
+    zh: |
+      洛希极限
+    en: |
+      Roche limit
+    brief: |
+      只靠自身引力聚拢的天体，离伙伴近到这个距离以内就被潮汐扯散；系数随它是松石堆还是液体、自转不自转而不同。
+    definedIn: physics.astrophysics.roche-lobes
+    anchor: def-roche-limit
+  - id: physics.astrophysics.s-factor
+    zh: |
+      S 因子
+    en: |
+      astrophysical S-factor
+    brief: |
+      两个带电的核低能反应时，截面乘上能量，再除去穿过静电的墙的机会，剩下的部分。它多半随能量变得很慢，要靠实验量。
+    definedIn: physics.astrophysics.stellar-fusion
+    anchor: def-s-factor
+  - id: physics.astrophysics.gamow-peak
+    zh: |
+      伽莫夫峰
+    en: |
+      Gamow peak
+    brief: |
+      热气体里两种带电的核反应时，反应按相对运动的能量排开成的峰。能量低的穿不过静电的墙，能量高的太少，峰在中间。
+    definedIn: physics.astrophysics.stellar-fusion
+    anchor: def-gamow-peak
+  - id: physics.astrophysics.proton-proton-chain
+    zh: |
+      质子-质子链
+    en: |
+      proton–proton chain
+    brief: |
+      从两个质子直接相碰开始，一步步把四个质子并成一个氦核的一串反应。太阳的光绝大部分来自它。
+    definedIn: physics.astrophysics.stellar-fusion
+    anchor: def-pp-chain
+  - id: physics.astrophysics.cno-cycle
+    zh: |
+      碳氮氧循环
+    en: |
+      CNO cycle
+    brief: |
+      碳核先后抓四个质子，中间有两次质子变成中子，最后吐出一个氦核，自己又变回碳。碳、氮、氧只当媒人，总数不减少。
+    definedIn: physics.astrophysics.stellar-fusion
+    anchor: def-cno-cycle
+  - id: physics.astrophysics.jeans-length
+    zh: |
+      金斯长度
+    en: |
+      Jeans length
+    brief: |
+      ${\lambda_{\mathrm J}=c_{\mathrm s}\sqrt{\frac\pi{G\rho}}}$。均匀的静止气体里，比它长的起伏会被自己的引力越聚越密，比它短的只像声音那样来回。
+    definedIn: physics.astrophysics.jeans-instability
+    anchor: def-jeans-length
+  - id: physics.astrophysics.jeans-mass
+    zh: |
+      金斯质量
+    en: |
+      Jeans mass
+    brief: |
+      均匀气体里，直径等于金斯长度的一个球的质量。比它重得多的一团气体，压强挡不住自己的引力。
+    definedIn: physics.astrophysics.jeans-instability
+    anchor: def-jeans-mass
+  - id: physics.astrophysics.free-fall-time
+    zh: |
+      自由落体时间
+    en: |
+      free-fall time
+    brief: |
+      均匀的球没有压强、从静止开始往里落，落到中心用的时间${\sqrt{\frac{3\pi}{32G\rho}}}$。只看密度，和大小无关。
+    definedIn: physics.astrophysics.jeans-instability
+    anchor: thm-free-fall-time
   - id: physics.astrophysics.two-body-relaxation
     zh: |
       两体弛豫

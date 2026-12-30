@@ -1,0 +1,24 @@
+id: math.number-theory
+title: |
+  数论
+proofPolicy: full
+macros:
+  \R: |
+    \mathbb{R}
+  \Q: |
+    \mathbb{Q}
+  \Z: |
+    \mathbb{Z}
+  \N: |
+    \mathbb{N}
+  \C: |
+    \mathbb{C}
+  \dd: |
+    \mathop{}\!\mathrm{d}
+  \dv: |
+    \frac{\mathrm{d} #1}{\mathrm{d} #2}
+  \Re: |
+    \operatorname{Re}
+  \Im: |
+    \operatorname{Im}
+glossary: []

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" font-size="14" fill="currentColor">
+  <polygon points="230,80 410,80 410,260 230,260" fill="currentColor" fill-opacity="0.07" stroke="currentColor"/>
+  <line x1="466.6" y1="23.4" x2="415.7" y2="74.3" stroke="currentColor" stroke-width="3"/>
+  <path d="M410 80L413.5 70.8L419.2 76.5Z" fill="currentColor"/>
+  <line x1="173.4" y1="316.6" x2="224.3" y2="265.7" stroke="currentColor" stroke-width="3"/>
+  <path d="M230 260L226.5 269.2L220.8 263.5Z" fill="currentColor"/>
+  <line x1="201.7" y1="51.7" x2="224.3" y2="74.3" stroke="currentColor" stroke-width="3"/>
+  <path d="M230 80L220.8 76.5L226.5 70.8Z" fill="currentColor"/>
+  <line x1="438.3" y1="288.3" x2="415.7" y2="265.7" stroke="currentColor" stroke-width="3"/>
+  <path d="M410 260L419.2 263.5L413.5 269.2Z" fill="currentColor"/>
+  <line x1="320" y1="70" x2="320" y2="270" stroke="currentColor" stroke-width="2.5"/>
+  <line x1="345" y1="140" x2="345" y2="197" stroke="var(--accent, #2563eb)" stroke-width="3"/>
+  <path d="M345 205L340.9 196L349.1 196Z" fill="var(--accent, #2563eb)"/>
+  <line x1="295" y1="205" x2="295" y2="148" stroke="var(--accent, #2563eb)" stroke-width="3"/>
+  <path d="M295 140L299.1 149L290.9 149Z" fill="var(--accent, #2563eb)"/>
+  <text x="320" y="60" text-anchor="middle">断层</text>
+  <text x="478" y="28" text-anchor="start">120</text>
+  <text x="162" y="324" text-anchor="end">120</text>
+  <text x="192" y="50" text-anchor="end">60</text>
+  <text x="448" y="300" text-anchor="start">60</text>
+  <line x1="80" y1="120" x2="80" y2="68" stroke="var(--muted, #6b7280)" stroke-width="2"/>
+  <path d="M80 60L84 69L76 69Z" fill="var(--muted, #6b7280)"/>
+  <text x="80" y="50" text-anchor="middle">北</text>
+  <text x="262" y="176" text-anchor="middle">西边</text>
+  <text x="378" y="176" text-anchor="middle">东边</text>
+</svg>
