@@ -114,7 +114,7 @@ docs/
 | `npm run build` | 编译内容，构建网站到 `dist/` |
 | `npm run content` | 只编译、校验内容；`npm run content:watch` 监听 `content/` 自动重编 |
 | `npm run listings -- [范围…]` | 检查 Rust、TypeScript、Python 清单，显示输出和出错行；范围写学科、领域或小节 id，省略时检查全部 |
-| `npm run verify` | 跑 `tools/verify/` 下的全部验算脚本，和标准答案比对 |
+| `npm run verify -- [小节 id…]` | 跑 `tools/verify/` 下的验算脚本，和标准答案比对；不写 id 就是全站，合并前跑。平时用 `npm run verify -- --since <提交>`，只算从那个提交到现在改过题目或验算脚本的小节 |
 | `npm run statements -- [范围…] [--tier easy,medium]` | 只导出题干；范围写学科、领域或小节的 id，不写就是全部 |
 | `npm run migrate` | 题换过以后运行一次：先列出会动哪些旧记录，不改文件；关掉网站后加 `-- --apply` 才真的归档到 `progress/retired/`，不删除 |
 | `npm run check -- <小节 id>` | 写稿、审查时一次查完一节：汉字数和 `minutes`、句长、每句公式个数、每段句数、术语漏标、文件头和题目的硬规矩；有不合规矩的项退出码是 1 |
