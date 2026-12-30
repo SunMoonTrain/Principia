@@ -14,6 +14,14 @@
 
 **用户答复（2026-12-30）**：「照推荐全建」。24 节照第 1 节全建，两节系外行星放在天体物理。大纲当天落盘，层级和 1.1 的表全对得上。下面「请用户过目」「要用户定」的话是答复以前写的。
 
+写到后面几节时已经变了的（压过后面的正文）：
+
+- `virial-theorem` 已写完（5989 字、116 分钟）：锚点 `def-hydrostatic-equilibrium`、`thm-hydrostatic`、`thm-central-pressure`、`thm-virial-particles`（质点版：只受彼此的牛顿引力、位置和速度一直有界、对很长时间平均，速度从质心量）、`thm-virial-gas`（带表面压强一项）、`thm-virial-ideal-gas`、`thm-mean-temperature`、`thm-negative-heat-capacity`、`def-negative-heat-capacity`、`thm-four-thirds`、`thm-pulsation-period`。称重的式子在 `thm-virial-particles` 后面一段。3.3 要改：1979 年说的 2 角秒是横的直径，竖的约 1 角秒，8.2 的「两处不一」销账；莱恩 1870 年的论文没有明写那条规律；3.3 和 3.10 的 156 万开照 135 微赫是 155 万，`solar-neutrinos` 写时重算。用掉了米拉、仙王座 δ、爱丁顿的钟、莱恩和纽康、开尔文 1862 年、把木星点着、蟹状星云照式子算出九亿个太阳。
+- `stellar-distances` 已写完（6753 字、130 分钟，在上限）：锚点 `def-parallax`、`def-parsec`、`def-luminosity`、`def-magnitude`、`def-absolute-magnitude`（没进表）、`def-cepheid-variable`、`def-period-luminosity-relation`、`def-distance-ladder`、`def-ladder-table`（四行表，宇宙学引这个）、`thm-ladder-errors`、`def-extinction`。2026 年 4 月合起来的哈勃常数 73.5±0.8、另一组红巨星的 72.1 到 73.3 没有写进来，`expansion-tensions` 要写，数和来源在审查报告第 7 节。3.1 要改：贝塞尔两颗比较星的时节是一月初、七月初和四月中、十月中；巴德 1952 年的说法是两种造父变星合用一条线、亮的那一种光度定低了；盖亚的误差取 0.02 到 0.03 毫角秒。1885 年仙女座那颗在第 8 题用掉。
+- `neutron-stars` 已写完（5184 字、100 分钟）：锚点 `thm-neutron-star-limit`（条件：不转、冷透，$4.6\times10^{17}$ 千克每立方米以下的压强已知，再往上压强不减、声速不超过光速）等。「托尔曼-奥本海默-沃尔科夫方程」进了表。3.14 要改：朗道的能量账自己也错了，放能系数大了五千多倍，不是「养得起却站不住」；他的文章 1937 年 11 月寄出、1938 年 2 月登出；巴德和茨维基是 1933 年 12 月会上说的。第 4 题用掉 J1614−2230 的脉冲早晚，第 7 题由放出的能量倒推半径，`pulsars`、`core-collapse-supernovae` 别再问。
+- `roche-lobes` 已写完（6489 字、125 分钟）：锚点 `def-roche-potential`、`def-lagrange-point`、`def-roche-lobe`、`thm-roche-lobe-size`、`thm-mean-density`、`thm-mass-transfer`、`def-tidal-locking`、`def-roche-limit`。「洛希极限」也进了表。大陵五的气流直接撞上重星、不成盘，接气的那颗很小时才绕成盘，`accretion-disks` 从这里接。3.16 要改：火卫一每年落约 3.8 厘米、还剩约三千八百万年，不是 1.8 厘米、八千万年。大陵五两次变暗的深浅留给 `mass-luminosity`。
+- `exoplanet-transits` 已写完（5618 字、109 分钟）：锚点 `def-exoplanet`、`def-transit`、`thm-transit-depth`、`thm-transit-probability`、`thm-transit-density`、`def-hot-jupiter`、`def-occurrence-rate`、`def-ttv`。「热木星」也进了表。3.23 要改：热木星约每 100 颗星一颗，不是「不到一颗」。`stellar-spectra` 的怪行星题可以反过来指本节第 7 题。用掉了斯特鲁维 1952 年和 OGLE-TR-56b、哈勃盯杜鹃座 47、第七颗行星、假行星、1769 年的格林和赫尔、沃克和仙王座 γ、格雷收回的文章。
+
 ## 0. 一页摘要
 
 - **24 节，约 2882 分钟，48.0 小时。** 每节 108 到 128 分钟，分 7 波写。第 18 到 42 层。

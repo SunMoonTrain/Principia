@@ -13,7 +13,7 @@ status: reviewed
 
 ## 这一节要回答的问题
 
-1974 年，赫尔斯（Russell Hulse）和泰勒（Joseph Taylor）发现了一对互相绕着转的中子星（neutron star）。其中一颗是脉冲星（pulsar），脉冲准得像钟，把轨道的样子一点一点报告过来。它们每 7 小时 45 分绕一圈。
+1974 年，赫尔斯（Russell Hulse）和泰勒（Joseph Taylor）发现了一对互相绕着转的:term[中子星]{id="physics.astrophysics.neutron-star"}（neutron star）。其中一颗是脉冲星（pulsar），脉冲准得像钟，把轨道的样子一点一点报告过来。它们每 7 小时 45 分绕一圈。
 
 往后几十年，绕一圈的时间一直在变短，轨道每年缩小约$3.5$米。周围没有什么东西拖住它们。轨道的能量去了哪里？
 
@@ -146,7 +146,7 @@ ${\partial_\mu T^{\mu\nu}=0}$里是平常的偏导数。[线性化引力](lesson
 
 于是对双星分两头走。轨道怎样走，由牛顿引力另外给出。波有多强，再由这条轨道的$\ddot I_{ij}$算。
 
-中子星、:term[黑洞]{id="physics.general-relativity.black-hole"}（black hole）自己跟前的引力并不弱。可是只要两个天体隔得比自己的大小远得多，走得又慢，结论照样成立。$m$取由轨道量出的质量。这也是定理，这里不证。
+:term[中子星]{id="physics.astrophysics.neutron-star"}、:term[黑洞]{id="physics.general-relativity.black-hole"}（black hole）自己跟前的引力并不弱。可是只要两个天体隔得比自己的大小远得多，走得又慢，结论照样成立。$m$取由轨道量出的质量。这也是定理，这里不证。
 
 ### 哪一份先不为零
 
@@ -298,7 +298,7 @@ $E$减少，$a$就变小，$\Omega$反而变大。双星丢了能量，不是越
 什么样的双星才缩得快？功率按$\frac1{a^5}$变，得靠得很近才行。太阳那样的恒星，自己就有一百多万千米宽，靠到那么近，早就碰上了。
 
 ::anchor{id="def-compact-binary"}
-两个致密的天体，也就是:term[白矮星]{id="physics.thermal-physics.white-dwarf"}（white dwarf）、中子星或者:term[黑洞]{id="physics.general-relativity.black-hole"}，靠彼此的引力互相绕转，这样的一对叫作致密双星（compact binary）。
+两个致密的天体，也就是:term[白矮星]{id="physics.thermal-physics.white-dwarf"}（white dwarf）、:term[中子星]{id="physics.astrophysics.neutron-star"}或者:term[黑洞]{id="physics.general-relativity.black-hole"}，靠彼此的引力互相绕转，这样的一对叫作致密双星（compact binary）。
 
 读法：个头小，分量重，能贴得很近还没有碰上。
 
@@ -502,7 +502,7 @@ $$
 
 合起来七十个太阳那么重的两个东西，相距只有三百五十千米，还在一圈圈地转。这已是最后几圈，牛顿引力只能算个大概，这个间距也就只是粗估。
 
-(3) 白矮星和地球差不多大，恒星更大，早就碰上了。中子星够小，可是最重也只有两三个太阳，凑不出$\mathcal M$是$30$，除非另一个重得出奇。
+(3) 白矮星和地球差不多大，恒星更大，早就碰上了。:term[中子星]{id="physics.astrophysics.neutron-star"}够小，可是最重也只有两三个太阳，凑不出$\mathcal M$是$30$，除非另一个重得出奇。
 
 真要这样凑，拿$3$个太阳的中子星算，另一个得有约$950$个太阳重。它只能是黑洞，光它自己的边界，半径就有约$2800$千米。照上面的式子，频率到$150$赫时两者只该相距约$830$千米。中子星早就掉进去了，频率到不了这么高。
 

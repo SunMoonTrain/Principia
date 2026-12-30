@@ -252,7 +252,7 @@ $g^{ij}$可逆，可以去掉。${\frac{\partial_jg_{00}}{2g_{00}}=\partial_j\ln
 
 照:term[等效原理]{id="physics.general-relativity.equivalence-principle"}（equivalence principle），把流体托在地面上，和在火箭里推着它加速，是一回事。推起来多费的力，称起来就是多出的重量。
 
-平时察觉不到。地面空气的压强是$10^5$帕，$\rho c^2$却有$10^{17}$焦每立方米，压强那一份只有一万亿分之一。光里不同，压强是能量密度的三分之一。中子星（neutron star）里，压强也可以有能量密度的十分之几。
+平时察觉不到。地面空气的压强是$10^5$帕，$\rho c^2$却有$10^{17}$焦每立方米，压强那一份只有一万亿分之一。光里不同，压强是能量密度的三分之一。:term[中子星]{id="physics.astrophysics.neutron-star"}（neutron star）里，压强也可以有能量密度的十分之几。
 
 边界情况：
 
@@ -351,7 +351,7 @@ $$
 
 (2) :term[温度]{id="physics.thermal-physics.temperature"}（temperature）怎样变？热辐射的能量密度和温度的四次方成正比，这里当已知，见[光子气体与斯特藩-玻尔兹曼定律](lesson:physics.thermal-physics.photon-gas#thm-radiation-energy)。
 
-(3) 地面上每低$1$千米，差多少？一颗中子星的表面${g_{00}=0.655}$，那里和极远处比呢？
+(3) 地面上每低$1$千米，差多少？一颗:term[中子星]{id="physics.astrophysics.neutron-star"}的表面${g_{00}=0.655}$，那里和极远处比呢？
 
 **为什么想到这么做**：静止的流体，压强怎样随高度变，由平衡的定理定死。光的压强又由能量密度定，所以方程里只剩一个未知的量，可以积分出来。
 
