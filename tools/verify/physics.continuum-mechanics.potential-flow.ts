@@ -98,11 +98,54 @@ const dragged = -overSphere((t) => unit.phi(Math.sin(t), Math.cos(t)) * Math.cos
 agree((2 * energy(unit)) / BALL, dragged, '球：由水的动能算和由球面压强算一致', 2e-3);
 
 function ivory(): number {
-  // 球重 20，同体积的水重 17，g 取 1。试加速度：重力减浮力减去水顶它的力，正好等于球自己的惯性
-  const a = rootsOf((x) => 20 - 17 - 17 * dragged * x - 20 * x, 0, 1, 50)[0];
-  // 只扣浮力、把带动的水当成一整份，都要和它分得开
-  check(Math.abs(a - 0.15) > 0.01 && Math.abs(a - 3 / 37) > 0.01, '象牙球：常见错答分得开');
-  return a;
+  // 水的密度取 1，球的密度 ball。受力对加速度是一次式，取两点定出根：重力减浮力，减去水顶它的力，等于球自己的惯性
+  const ratioWith = (carried: number, ball: number): number => {
+    const left = (x: number): number => ball - 1 - carried * x - ball * x;
+    const real = left(0) / (left(0) - left(1));
+    return (ball - 1) / ball / real;
+  };
+  // 带动多少水，由球面压强和由水的动能各得一份
+  const byForce = (ball: number): number => ratioWith(dragged, ball);
+  const byEnergy = (ball: number): number => ratioWith((2 * energy(unit)) / BALL, ball);
+  const balls = [1.001, 1.01, 20 / 17, 1.9, 7.8, 19.3];
+  balls.slice(1).forEach((b, i) => check(byForce(b) < byForce(balls[i]), '沉得下去的球：越重，错得越少'));
+  agree(byForce(20 / 17), 1.425, '象牙球是 1.425 倍', 1e-6);
+  // 球只比水重一点点：两个密度往 1 外推
+  const top = 2 * byForce(1.0001) - byForce(1.0002);
+  agree(2 * byEnergy(1.0001) - byEnergy(1.0002), top, '上限：由动能算和由压强算一致', 2e-3);
+  check(balls.every((b) => byForce(b) < top), '到不了上限');
+  check(byForce(1.2 / 1000) > 400, '浮得起来的球没有这个上限');
+  return top;
+}
+
+/** 球沿轴从 0 走到 far（先加速后减速），一瞬间停住，再用另一种快慢退回来。跟着一小块水走，给出 [球在远端时, 退回以后] 的位置。 */
+function thereAndBack(s0: number, z0: number): [number, number][] {
+  const far = 4;
+  let [s, z] = [s0, z0];
+  const leg = (from: number, to: number, seconds: number, shape: (u: number) => number, slope: (u: number) => number, steps: number): void => {
+    const h = seconds / steps;
+    const rate = (t: number, a: number, b: number): [number, number] => {
+      const u = t / seconds;
+      const speed = ((to - from) * slope(u)) / seconds;
+      const [us, uz] = unit.vel(a, b - (from + (to - from) * shape(u)));
+      return [speed * us, speed * uz];
+    };
+    for (let i = 0; i < steps; i++) {
+      const t = i * h;
+      const a = rate(t, s, z);
+      const b = rate(t + h / 2, s + (h / 2) * a[0], z + (h / 2) * a[1]);
+      const c = rate(t + h / 2, s + (h / 2) * b[0], z + (h / 2) * b[1]);
+      const d = rate(t + h, s + h * c[0], z + h * c[1]);
+      s += (h / 6) * (a[0] + 2 * b[0] + 2 * c[0] + d[0]);
+      z += (h / 6) * (a[1] + 2 * b[1] + 2 * c[1] + d[1]);
+    }
+  };
+  // 去：从静止越走越快，到头时还有速度，一瞬间停住
+  leg(0, far, 1, (u) => u * u, (u) => 2 * u, 300);
+  const out: [number, number] = [s, z];
+  // 回：匀速，慢二十倍
+  leg(far, 0, 20, (u) => u, () => 1, 250);
+  return [out, [s, z]];
 }
 
 function stopped(): number[] {
@@ -111,12 +154,19 @@ function stopped(): number[] {
   const rest = [1, 1.5, 3, 10].every((r) => [0.2, 1, 2].every((t) => Math.hypot(...still.vel(r * Math.sin(t), r * Math.cos(t))) < 1e-9));
   if (rest) choices.push(1);
   if (!rest) choices.push(2);
-  // C：匀速时把球面压强沿前进方向加起来；前半边和后半边也各看一眼
-  const push = overSphere((t) => -pressure(unit, 1, t) * Math.cos(t));
-  const lopsided = [0.1, 0.5, 1].some((t) => Math.abs(pressure(unit, 1, t) - pressure(unit, 1, Math.PI - t)) > 1e-3);
-  if (Math.abs(push) > 1e-3 || lopsided) choices.push(3);
-  const ratio = energy(around(2)) / energy(unit);
-  if (Math.abs(ratio - 2) < 0.01) choices.push(4);
+  // C：一瞬间掉头，水的动能不变；球面压强给水的冲量，等于附加质量乘速度的变化。看要不要为水多给
+  const reversed = around(-1);
+  const swap = overSphere((t) => -(reversed.phi(Math.sin(t), Math.cos(t)) - unit.phi(Math.sin(t), Math.cos(t))) * Math.cos(t)) / BALL;
+  agree(energy(reversed), energy(unit), '掉头：水的动能不变', 1e-6);
+  agree(Math.abs(swap), 2 * dragged, '掉头：要给两份', 1e-6);
+  if (Math.abs(swap) < 1e-3) choices.push(3);
+  // D：几小块水跟着走完来回
+  const back = [[1.3, 1], [0.8, 2.5], [1.05, 0.2], [2, 3]].every(([s, z]) => {
+    const [out, home] = thereAndBack(s, z);
+    check(Math.hypot(out[0] - s, out[1] - z) > 0.01, '来回：去的时候水确实挪了');
+    return Math.hypot(home[0] - s, home[1] - z) < 1e-4;
+  });
+  if (back) choices.push(4);
   // E：停住时水给球面的冲量，和球自己的动量加起来；球和水一样密
   if ((1 + dragged) / 1 > 1.01) choices.push(5);
   return choices;
@@ -152,25 +202,26 @@ function dayOf(ball: number, air: number, k: number): number {
 }
 
 function bessel(): number {
-  const late = (k: number): number => dayOf(8400, 1.2, k) - dayOf(1900, 1.2, k);
-  // 相差的秒数对 k 几乎是一条直线：先割线，再核
-  let [a, b] = [0, 2];
-  let [fa, fb] = [late(a) - 41.2, late(b) - 41.2];
-  for (let i = 0; i < 4 && Math.abs(fb) > 1e-7; i++) {
-    const c = b - (fb * (b - a)) / (fb - fa);
-    [a, fa, b, fb] = [b, fb, c, late(c) - 41.2];
-  }
-  // 第二种办法：直接用题面给的正比式，不做近似
-  const slow = (ball: number, k: number): number => 86400 * Math.sqrt((ball - 1.2) / (ball + k * 1.2));
-  const direct = rootsOf((k) => slow(8400, k) - slow(1900, k) - 41.2, 0, 3, 60)[0];
-  agree(b, direct, '摆：一步步积分和正比式一致', 1e-4);
-  check(Math.round(direct * 100) === 95, '摆：不作近似，两位有效数字也是 0.95');
-  // 标准答案用的是空气很稀时的近似：空气密度和秒数一起缩小一万倍，看 k 趋于多少
-  const thin = 1e-4;
-  const lag = (ball: number, k: number): number => 86400 * Math.sqrt((ball - 1.2 * thin) / (ball + k * 1.2 * thin));
-  const limit = rootsOf((k) => (lag(8400, k) - lag(1900, k)) / thin - 41.2, 0, 3, 60)[0];
-  check(Math.abs(late(0) - 41.2) > 15, '摆：只扣浮力解释不了');
-  return limit;
+  // 空气多密、带动多少都不知道：每猜一个空气密度，就由相差 41.2 秒定出 k，再把黄铜球放进真空
+  const gain = (air: number, day: (ball: number, air: number, k: number) => number, scale = 1): [number, number] => {
+    const late = (k: number): number => (day(8400, air, k) - day(1900, air, k)) / scale;
+    let [a, b] = [0, 2];
+    let [fa, fb] = [late(a) - 41.2, late(b) - 41.2];
+    for (let i = 0; i < 5 && Math.abs(fb) > 1e-7; i++) {
+      const c = b - (fb * (b - a)) / (fb - fa);
+      [a, fa, b, fb] = [b, fb, c, late(c) - 41.2];
+    }
+    return [(day(8400, 0, 0) - day(8400, air, b)) / scale, b];
+  };
+  // 一种办法照运动方程积分，一种直接用题面给的正比式，都不作近似
+  const direct = (ball: number, air: number, k: number): number => 86400 * Math.sqrt((ball - air) / (ball + k * air));
+  const [slow, k] = gain(1.2, dayOf);
+  agree(slow, gain(1.2, direct)[0], '摆：一步步积分和正比式一致', 1e-4);
+  check(Math.round(k * 100) === 95, '摆：空气取 1.2，倒推 k 约 0.95');
+  for (const air of [0.6, 1, 1.3]) agree(gain(air, direct)[0], (41.2 * 1900) / 6500, '摆：空气多密都约掉', 1e-3);
+  check(Math.abs(dayOf(8400, 0, 0) - dayOf(8400, 1.2, 0) - 6.17) < 0.02, '摆：只扣浮力是 6.2 秒');
+  // 标准答案是空气很稀时的极限：空气密度和秒数一起缩小
+  return gain(1.2e-4, direct, 1e-4)[0];
 }
 
 function eye(): number {
@@ -188,9 +239,9 @@ function eye(): number {
 export const verification: Verification = {
   lesson: 'physics.continuum-mechanics.potential-flow',
   notes: {
-    p1: '球里埋二十圈源，按球面上的法向流速定强度，球面压强加起来得带动的水；另由球外水的动能核。再由受力试出加速度',
-    p2: '同一个数值流场：球速取 0、1、2，看水停没停、压强前后对不对称、动能几倍、刹车冲量是真空里的几倍',
-    p3: '两颗球的摆各用四阶龙格-库塔积出周期，割线法试 k；另由题面的正比式不作近似解一次（0.9521）；填的是空气很稀时的极限值',
+    p1: '球里埋二十圈源定出流场，带动的水由球面压强和由水的动能各算一次；试了几种密度的球，再往「只比水重一点点」外推',
+    p2: '同一个数值流场：看水停没停；掉头前后由球面上的速度势算冲量；跟着四小块水走完一个来回（去和回的快慢不同）；刹车冲量和真空里比',
+    p3: '两颗球的摆各用四阶龙格-库塔积出周期，由相差的秒数定带动的空气，再放进真空；另由题面的正比式不作近似解一次（12.05）；换几个空气密度，相差不到千分之一；填的是空气很稀时的极限值',
     p4: '同一个数值流场，跟着球看，沿球面找压强等于远处压强的角度；球速加倍再找一次',
   },
   compute() {
