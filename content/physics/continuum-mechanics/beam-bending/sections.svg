@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" width="640" height="230" font-size="14" fill="currentColor">
+  <line x1="20" y1="85" x2="620" y2="85" stroke="var(--muted, #6b7280)" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <rect x="65" y="60" width="50" height="50" fill="var(--accent, #2563eb)" fill-opacity="0.35" stroke="currentColor" stroke-width="1.6"/>
+  <rect x="227.5" y="35" width="25" height="100" fill="var(--accent, #2563eb)" fill-opacity="0.35" stroke="currentColor" stroke-width="1.6"/>
+  <path fill-rule="evenodd" d="M343 85A47 47 0 0 1 437 85A47 47 0 0 1 343 85ZM352.4 85A37.6 37.6 0 0 0 427.6 85A37.6 37.6 0 0 0 352.4 85Z" fill="var(--accent, #2563eb)" fill-opacity="0.35" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M512.5 22.5H587.5V35H553.1V135H587.5V147.5H512.5V135H546.9V35H512.5Z" fill="var(--accent, #2563eb)" fill-opacity="0.35" stroke="currentColor" stroke-width="1.6"/>
+  <text x="90" y="178" text-anchor="middle">方条</text>
+  <text x="240" y="178" text-anchor="middle">立着的板</text>
+  <text x="390" y="178" text-anchor="middle">圆管</text>
+  <text x="550" y="178" text-anchor="middle">工字</text>
+  <text x="90" y="206" text-anchor="middle" font-size="16">1</text>
+  <text x="240" y="206" text-anchor="middle" font-size="16">4</text>
+  <text x="390" y="206" text-anchor="middle" font-size="16">4.4</text>
+  <text x="550" y="206" text-anchor="middle" font-size="16">12.4</text>
+</svg>

@@ -237,7 +237,7 @@
 
       （2）记${f=h\sin\frac x\ell}$、${\rho=R+f}$、${\varphi=\frac yR}$。新曲面是${\vb s=(x,\ \rho\sin\varphi,\ \rho\cos\varphi-R)}$。波峰处${f'=0}$，$\vb s_x$、$\vb s_y$互相垂直。
 
-      （3）按弹性力学的薄板模型，弯曲的难度和厚度的立方成正比。拉伸的难度只和厚度成正比。
+      （3）按弹性力学的薄板模型，弯曲的难度和厚度的立方成正比，道理和[梁的弯曲与扭转](lesson:physics.continuum-mechanics.beam-bending#thm-section-table)里的梁一样。拉伸的难度只和厚度成正比。
     - |
       （1）${\vb r_{xx}=\bigl(0,0,-\frac h{\ell^2}\bigr)}$，所以${L=-\frac h{\ell^2}}$，${M=N=0}$。主曲率是$-\frac h{\ell^2}$和零，主方向沿$x$轴和$y$轴。所以${K=0}$，波峰往下拱，沿波纹却是直的。
 
