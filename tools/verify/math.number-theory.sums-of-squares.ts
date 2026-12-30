@@ -2,13 +2,14 @@
 // 只按题意计算，不读标准答案；比对在 lib.ts 的 runVerification 里做。
 // 单独运行：npx tsx tools/verify/math.number-theory.sums-of-squares.ts
 //
-// p1 两种办法：一是从 1 往上逐个数求最少个数（动态规划，用到的五次方不事先限定）；
-//    二是按 243 用几个、32 用几个全部列出来取最小。陈景润的 37、223 要 37 个，在 3000 以内另核。
-// p2 不套 4^a(8b+7)：直接搜 3a+1 是不是三个整数的平方和。漏掉的数，再用分母 1 到 60 的分数去凑，也凑不出。
-//    题面当已知的那一条（是三平方和就分得成），a 小于 9 的每一个都搜出一组真的分法，丢番图排除的 2 除外。
-// p3 把 x、y、z、w 全部试一遍，看 5000 以内漏哪些数。对的四组只试到 5000，不算证明；
-//    题面说恰好一组错、漏的数比 20 小，这就够定下来。
-// p4 两种办法：一是对 x、y、z、w 直接四重循环；二是先列不计次序的写法，再排次序。
+// p1 两种办法：一是从 1 往上逐个数求最少个数（动态规划，用到的四次方不事先限定）；
+//    二是按 81 用几个、16 用几个全部列出来取最小。解答里「三十万以内」的两句话也重算。
+// p2 两种办法：一是直接搜 3a+1 是不是三个整数的平方和，去掉丢番图、巴歇排除的，取最小；
+//    二是把 4^k(8b+7) 从小到大列出来，倒推 a。漏掉的数再用分母 1 到 60 的分数去凑，也凑不出。
+//    题面当已知的那一条（是三平方和就分得成），a 小于 37 的每一个都搜出一组真的分法。
+// p3 两种办法：一是把 x、y、z、w 全部试一遍，看 5000 以内漏哪些数；二是先列三项的缺口，再看缺口补不补得上。
+//    系数 6 到 10 的五组只试到 5000，不算证明；题面说恰好一组漏、只漏一个，这就够定下来。
+// p4 两种办法：一是对正负整数直接循环，看哪个平方数碰不到；二是由恒等式，看 1505 − s² 是不是三个整数的平方和。
 //
 // 另外核讲解、例题、图（checkLesson）和难题、思考题（checkHardProblems）里的数，不对时直接抛错。
 
@@ -61,11 +62,11 @@ const brackets = ([a, b, c, d]: Four, [x, y, z, w]: Four): Four => [
 // p1
 // ---------------------------------------------------------------------------
 
-function fifthPowersByList(n: number): number {
+/** 只用 big、middle 和 1 去凑 n，最少几个。 */
+function byList(n: number, big: number, middle: number): number {
   let best = Infinity;
-  for (let big = 0; 243 * big <= n; big++)
-    for (let middle = 0; 243 * big + 32 * middle <= n; middle++)
-      best = Math.min(best, big + middle + (n - 243 * big - 32 * middle));
+  for (let i = 0; big * i <= n; i++)
+    for (let j = 0; big * i + middle * j <= n; j++) best = Math.min(best, i + j + (n - big * i - middle * j));
   return best;
 }
 
@@ -150,15 +151,6 @@ function shapes(n: number): Four[] {
   return out.reverse();
 }
 
-function orders(v: readonly number[]): number[][] {
-  if (v.length === 0) return [[]];
-  const seen = new Map<string, number[]>();
-  v.forEach((first, k) => {
-    for (const rest of orders(v.filter((_, j) => j !== k))) seen.set([first, ...rest].join(), [first, ...rest]);
-  });
-  return [...seen.values()];
-}
-
 const mixed = (v: readonly number[]): number => (v[0] ?? 0) + 3 * (v[1] ?? 0) + 5 * (v[2] ?? 0);
 
 // ---------------------------------------------------------------------------
@@ -234,6 +226,10 @@ function checkLesson(): void {
   // 例 2
   check(norm([4, 2, 2, 1]) === 25 && mod(-1, 7) === 4 + 1 + 1, '例 2');
 
+  // 下降的引理前面的小例子
+  check(norm([4, 2, 1, 0]) === 21 && brackets([4, 2, 1, 0], [1, -1, 1, 0]).join() === '3,-6,3,3' && norm([1, 2, 1, 1]) === 7, '21');
+  check(squares[240] === 4 && 240 === 16 * 15, '240');
+
   // 三角形数
   const triangular = (t: number): number => (t * (t + 1)) / 2;
   check(triangular(63) === 2016 && triangular(4) === 10, '2026');
@@ -249,7 +245,7 @@ function checkLesson(): void {
     for (let d = 1; d <= n; d++) if (n % d === 0 && d % 4 !== 0) sum += d;
     check(count === 8 * sum, `雅可比：${n}`);
     if (n === 7) check(count === 64, '雅可比：64');
-    if (n === 8) check(count === 24, '雅可比：24');
+    if (n === 8 || n === 16) check(count === 24, '雅可比：2 的幂是 24');
   }
 
   // 沃林问题的下界
@@ -280,7 +276,13 @@ function checkHardProblems(): void {
   check(Math.max(...Array.from({ length: 81 }, (_, n) => Math.floor(n / 16) + (n % 16))) === 19, 'p5：80 以内');
   check(Math.max(...fewestPowers(4, 20000)) === 19, 'p5：19');
 
-  // p6
+  // 只改零头：四次方数除以 6 的余数里没有 2 和 5
+  check([0, 1, 2, 3, 4, 5].map((x) => x ** 4 % 6).join() === '0,1,4,3,4,1', 'p5：余数');
+
+  // p6：全是奇数又没有 1 的写法，最小的 n 是 4
+  const oddNoOne = (n: number): boolean => shapes(8 * n + 4).some((v) => v.every((x) => x % 2 === 1 && x > 1));
+  check([0, 1, 2, 3, 4].map(oddNoOne).join() === 'false,false,false,false,true', 'p6：最小的 n');
+  check(norm([5, 3, 3, 3]) === 52, 'p6：52');
   for (const v of [[2, 2, 2, 0], [3, 1, 1, 1]]) check(norm(v) === 12, 'p6：12');
   for (const v of [[3, 3, 3, 3], [5, 3, 1, 1]]) check(norm(v) === 36, 'p6：36');
   check(shapes(28).join(' ') === '5,1,1,1 4,2,2,2 3,3,3,1', 'p6：28');
@@ -305,12 +307,25 @@ function checkHardProblems(): void {
           steps++;
         }
   check(steps > 300, 'p7：试过的点');
+  // 四个坐标都是 1/2：取原点停在分母 2，取 (1,0,0,0) 一步到整数点。直线 Y + λ(P − Y)，λ = (|Y|² − 1) / A
+  for (const [Y, end] of [[[0, 0, 0, 0], '-0.5,-0.5,-0.5,-0.5'], [[1, 0, 0, 0], '1,0,0,0']] as [number[], string][]) {
+    const step = Y.map((v) => 0.5 - v);
+    check(Y.map((v, k) => v + ((norm(Y) - 1) / norm(step)) * (step[k] ?? 0)).join() === end, 'p7（3）');
+  }
 
   // p8
   const wronged = Array.from({ length: 400 }, (_, x) => x).filter((x) => !threeSquares(x));
   check((wronged[0] ?? 0) + 18 === 25, 'p8（1）');
-  for (let x = 0; x <= 3000; x++) check(threeSquares(4 * x + 1), 'p8（2）');
-  check(!threeSquares(2 * 3 + 1), 'p8（2）：2x + 1');
+  for (let x = 0; x <= 3000; x++) check(threeSquares(4 * x + 1) && threeSquares(4 * x + 2), 'p8（2）');
+  // kx + r 等于三个平方数之和，恰好在 x ≥ 0 时成立的 k、r；负的 x 也查
+  const exact: string[] = [];
+  for (let k = 1; k <= 4; k++)
+    for (let r = 1; r <= 60; r++) {
+      let ok = true;
+      for (let x = -80; x <= 80 && ok; x++) ok = (k * x + r >= 0 && threeSquares(k * x + r)) === x >= 0;
+      if (ok) exact.push(`${k},${r}`);
+    }
+  check(exact.join(' ') === '4,1 4,2', 'p8（2）：k 最小是 4');
   const twoSquares = (n: number): boolean => {
     for (let x = 0; x * x <= n; x++) if (isSquare(n - x * x)) return true;
     return false;
@@ -329,52 +344,69 @@ function checkHardProblems(): void {
 export const verification: Verification = {
   lesson: 'math.number-theory.sums-of-squares',
   notes: {
-    p1: '一是从 1 往上逐个数求最少个数，二是按 243、32 各用几个全部列出；223 要 37 个、3000 以内没有超过 37 个的也核过',
-    p2: '直接搜三个整数的平方和，没有套公式；a 小于 9 的除 2 以外都搜出了真的分法，9 用分母 60 以内的分数也凑不出',
-    p3: 'x、y、z、w 全部试，看 5000 以内漏哪些数；只有 1,2,5,5 漏，漏的只有 15',
-    p4: '四重循环直接搜，再用「先列写法、后排次序」对一遍；提示里列的取值也逐个核过',
+    p1: '一是从 1 往上逐个数求最少个数，二是按 81、16 各用几个全部列出；三十万以内要 19 个四次方的数、要 32 个五次方的数也核过',
+    p2: '一是直接搜三个整数的平方和再去掉两人排除的，二是由 4^k(8b+7) 倒推；a 小于 37 该分得成的都搜出了真的分法，37 用分母 60 以内的分数也凑不出',
+    p3: '一是 x、y、z、w 全部试到 5000，二是看三项的缺口补不补得上；只有系数 5 漏，漏的只有 15',
+    p4: '一是正负整数全部试，二是看 1505 − s² 是不是三个整数的平方和；都只有 25 碰不到',
   },
   compute() {
     checkLesson();
     checkHardProblems();
 
-    const fifths = fewestPowers(5, 3000);
-    check(fifths[223] === 37 && Math.max(...fifths) === 37, 'p1：37');
-    check(fifths[466] === fifthPowersByList(466) && fifthPowersByList(223) + 1 === 38, 'p1：两种办法');
+    // p1
+    const fourths = fewestPowers(4, 300000);
+    check(fourths.flatMap((c, n) => (c === 19 ? [n] : [])).join() === '79,159,239,319,399,479,559', 'p1：要 19 个的');
+    check(fourths.every((c) => c <= 19), 'p1：19 个够');
+    check(fourths[160] === byList(160, 81, 16) && byList(79, 81, 16) + 1 === 20, 'p1：两种办法');
+    const fifths = fewestPowers(5, 300000);
+    check(fifths[223] === 37 && fifths[466] === 32 && byList(466, 243, 32) === 32, 'p1：五次方');
+    check(fifths.every((c, n) => n <= 243 || c < 32 || n === 466), 'p1：比 243 大的');
 
-    const fails = Array.from({ length: 100 }, (_, k) => k + 1).filter((a) => !threeSquares(3 * a + 1));
-    const overlooked = fails.filter((a) => a % 8 !== 2);
-    check(fails.filter((a) => a % 8 === 2).length === 13 && overlooked.join() === '9,37,41,73', 'p2：漏掉的');
-    check(overlooked.find((a) => a % 32 !== 9) === 37, 'p2：巴歇又漏的');
-    const answer = overlooked[0] ?? Number.NaN;
+    // p2
+    const fails = Array.from({ length: 400 }, (_, k) => k + 1).filter((a) => !threeSquares(3 * a + 1));
+    const missedByBoth = fails.filter((a) => a % 8 !== 2 && a % 32 !== 9);
+    const answer = missedByBoth[0] ?? Number.NaN;
+    const layered = [2, 3, 4].flatMap((k) => Array.from({ length: 6 }, (_, b) => (4 ** k * (8 * b + 7) - 1) / 3)).filter(Number.isInteger);
+    check(Math.min(...layered) === answer && missedByBoth.includes(149), 'p2：两种办法');
+    for (let a = 1; a <= 400; a++) if (a % 8 === 2 || a % 32 === 9) check(fails.includes(a), `p2：${a} 确实分不成`);
     for (let d = 1; d <= 60; d++) check(!threeSquares((3 * answer + 1) * d * d), 'p2：用分数也不行');
-    for (let a = 1; a < answer; a++) check(a === 2 || split(a, 400) !== null, `p2：${a} 分得成`);
+    for (let a = 1; a < answer; a++) check(fails.includes(a) || split(a, 400) !== null, `p2：${a} 分得成`);
 
-    const forms: Four[] = [[1, 1, 1, 7], [1, 1, 2, 14], [1, 2, 4, 14], [1, 2, 5, 5], [1, 2, 5, 10]];
-    const gaps = forms.map((form) => missed(form, 5000));
-    check(gaps.map(String).join('|') === '|||15|', 'p3：漏的数');
+    // p3
+    const last = [5, 6, 7, 8, 9, 10];
+    const gaps = last.map((d) => missed([1, 2, 5, d], 5000));
+    check(gaps.map(String).join('|') === '15|||||', 'p3：漏的数');
+    const holes = missed([1, 2, 5, 5000], 600).filter((n) => n < 600);
+    check(holes.slice(0, 6).join() === '10,15,35,40,60,65', 'p3：三项的缺口');
+    const unfilled = last.flatMap((d) =>
+      holes.filter((n) => ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10].some((w) => n - d * w * w >= 0 && !holes.includes(n - d * w * w))).map((n) => [d, n]),
+    );
+    check(unfilled.join('|') === '5,15', 'p3：两种办法');
+    check(missed([1, 2, 5, 11], 600)[0] === 10, 'p3：不能超过 10');
     const list = universalForms();
-    check(list.length === 54 && forms.every((form) => list.includes(form.join()) === (form.join() !== '1,2,5,5')), 'p3：54 组');
-    check([6, 7, 8, 9, 10].every((d) => list.includes(`1,2,5,${d}`)), 'p3：换掉一个 5');
-    const absent = (b: number): string =>
-      Array.from({ length: 20 }, (_, k) => k + 1).filter((n) => ![0, 1, 2, 3, 4].some((y) => isSquare(n - b * y * y))).join();
-    check(absent(1) === '3,6,7,11,12,14,15,19' && absent(2) === '5,7,10,13,14,15,20', 'p3：缺口');
+    check(list.length === 54 && last.every((d) => list.includes(`1,2,5,${d}`) === (d !== 5)), 'p3：54 组');
+    const absent = Array.from({ length: 20 }, (_, k) => k + 1).filter((n) => ![0, 1, 2, 3].some((y) => isSquare(n - 2 * y * y)));
+    check(absent.join() === '5,7,10,13,14,15,20', 'p3：两项的缺口');
 
-    const found = oneThreeFive(43);
-    const listed = shapes(43);
-    check(listed.join(' ') === '5,4,1,1 5,3,3,0 4,3,3,3', 'p4：三种写法');
-    const values = listed.map((v) => [...new Set(orders(v).map(mixed))].sort((a, b) => a - b).join());
-    check(values[0] === '12,13,18,21,22,24,28,29,32,36,38', 'p4：5、4、1、1');
-    check(values[1] === '12,14,18,20,24,28,29,30,33,34,37' && values[2] === '27,28,30,32', 'p4：另两种');
-    const again = listed.flatMap((v) => orders(v).filter((o) => isSquare(mixed(o))));
-    check(found.length === 1 && again.join(' ') === found.join(' '), 'p4：两种办法');
-    for (let n = 0; n <= 300; n++) check(oneThreeFive(n).length > 0, `1-3-5：${n}`);
+    // p4
+    const candidates = [0, 1, 4, 9, 16, 25, 36];
+    const reached = new Set<number>();
+    for (let x = -6; x <= 6; x++)
+      for (let y = -6; y <= 6; y++)
+        for (let z = -6; z <= 6; z++) if (isSquare(43 - norm([x, y, z]))) reached.add(mixed([x, y, z]));
+    check(Math.max(...reached) === 38, 'p4：38');
+    const never = candidates.filter((s) => !reached.has(s));
+    check(candidates.filter((s) => !threeSquares(35 * 43 - s * s)).join() === never.join(), 'p4：两种办法');
+    check(candidates.map((s) => 1505 - s * s).join() === '1505,1504,1489,1424,1249,880,209', 'p4：表');
+    const samples: [number, Four][] = [[0, [0, 5, -3, 3]], [1, [-5, -3, 3, 0]], [4, [-5, 3, 0, 3]], [9, [3, -3, 3, 4]], [16, [-4, 5, 1, 1]], [36, [1, 5, 4, 1]]];
+    for (const [s, v] of samples) check(norm(v) === 43 && mixed(v) === s, `p4：${s}`);
+    check(oneThreeFive(43).join('|') === '1,5,4,1', 'p4：原来的猜想');
 
     return {
-      p1: { type: 'number', value: fifths[466] ?? Number.NaN },
+      p1: { type: 'number', value: fourths[160] ?? Number.NaN },
       p2: { type: 'number', value: answer },
-      p3: { type: 'choice', value: gaps.flatMap((g, k) => (g.length > 0 ? [k + 1] : [])) },
-      p4: { type: 'tuple', value: found[0] ?? [] },
+      p3: { type: 'tuple', value: gaps.flatMap((g, k) => g.flatMap((n) => [last[k] ?? 0, n])) },
+      p4: { type: 'number', value: never.length === 1 ? (never[0] ?? Number.NaN) : Number.NaN },
     };
   },
 };
