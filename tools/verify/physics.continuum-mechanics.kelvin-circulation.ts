@@ -1,8 +1,9 @@
 // 独立验算 physics.continuum-mechanics.kelvin-circulation 的 p1–p4（简单题、中等题）。
-// 不引讲解的环量定理和现成的公式：水涡芯外的快慢，由「两根小木条钉成的十字平均不转」一层一层往里推；
+// 不引讲解的环量定理和现成的公式：小纸片转多快，撒一圈硬草逐根看转速再平均，另外真的让一小圈水点漂一小会儿，拟合出转角；
 // 勺子的漩涡，把几种候选的芯子各当成一条线，用毕奥-萨伐尔的积分算出流场，沿小圈量环量，看说不说得通；
 // 两只烟圈用细圈的互相带动一步一步算（椭圆积分直接数值求），另用两对直涡旋再算一遍；
-// 风暴把一圈空气从外往里一步一步拉，只加地球转动的偏转力，再试出起点的半径。
+// 风暴把一圈空气从外往里一步一步拉，只加地球转动的偏转力，再试出起点的半径；
+// 那一圈原来的环量，把圆盘切成小格，各按自己的纬度加一遍，另沿圆周走一圈再算一遍。
 // 单独运行：npx tsx tools/verify/physics.continuum-mechanics.kelvin-circulation.ts
 
 import { fileURLToPath } from 'node:url';
@@ -11,29 +12,39 @@ import { agree, check } from './physics.newtonian-mechanics._nm.ts';
 
 type Vec = [number, number, number];
 
-/** 达·芬奇的水涡：外面一片走完一圈，里面一片走几圈。 */
-function leaves(): number {
-  // 十字的横臂跟着 v/r 转，竖臂跟着 dv/dr 转，平均不转就是两样相加为零；从 10 厘米一小层一小层推到 2 厘米
-  const steps = 20000;
-  const h = (2 - 10) / steps;
-  let r = 10;
-  let v = 1;
-  for (let i = 0; i < steps; i++) {
-    const mid = v + (h / 2) * (-v / r);
-    v += h * (-mid / (r + h / 2));
-    r += h;
-  }
-  agree(v, 5, '水涡：里面的速度是外面的几倍', 1e-6);
-  // 照这两个速度各自一小步一小步地绕，数圈
-  const lapsOf = (speed: number, radius: number, time: number): number => {
-    let angle = 0;
-    const n = 1000;
-    for (let i = 0; i < n; i++) angle += ((speed / radius) * time) / n;
-    return angle / (2 * Math.PI);
+/** 贝特朗的流动 (x+y, −y)：原点处小圆纸片每秒转多少弧度（逆时针为正）。 */
+function straws(): number {
+  const flow = (x: number, y: number): [number, number] => [x + y, -y];
+  // 一根沿角度 t 的硬草：草尖处的水速，垂直于草的一份就是它的转速
+  const turn = (t: number): number => {
+    const [u, v] = flow(Math.cos(t), Math.sin(t));
+    return -u * Math.sin(t) + v * Math.cos(t);
   };
-  const time = (2 * Math.PI * 10) / 1;
-  agree(lapsOf(1, 10, time), 1, '水涡：外面一片正好一圈', 1e-9);
-  return Math.round(lapsOf(v, 2, time) * 1e6) / 1e6;
+  check(Math.abs(turn(0)) < 1e-12, '细草：沿 (1,0) 的不转');
+  check(Math.abs(turn(Math.atan2(-2, 1))) < 1e-12, '细草：沿 (1,−2) 的不转');
+  const n = 3600;
+  let mean = 0;
+  let clockwise = 0;
+  for (let i = 0; i < n; i++) {
+    const w = turn((Math.PI * (i + 0.5)) / n);
+    mean += w / n;
+    if (w < 0) clockwise += 180 / n;
+  }
+  check(Math.abs(clockwise - 117) < 1, '细草：顺时针转的占 117 度');
+  // 第二种办法：一圈水点真的漂一小会儿，找最贴合的整体转角
+  const dt = 1e-6;
+  let dot = 0;
+  let cross = 0;
+  for (let i = 0; i < 360; i++) {
+    const a = (2 * Math.PI * i) / 360;
+    const [x, y] = [Math.cos(a), Math.sin(a)];
+    const [u, v] = flow(x, y);
+    const [X, Y] = [x + u * dt, y + v * dt];
+    dot += x * X + y * Y;
+    cross += x * Y - y * X;
+  }
+  agree(Math.atan2(cross, dot) / dt, mean, '细草：一圈水点的转角', 1e-4);
+  return Math.round(mean * 1e9) / 1e9;
 }
 
 /** 一条折线芯子（强度 1）在 at 处带出的速度，中点法。芯子略微加粗，免得除以零。 */
@@ -88,8 +99,10 @@ function spoon(): number[] {
   if (ok(stub, -3.5)) choices.push(2);
   if (ok(skin, -0.15)) choices.push(3);
   if (ok(bow, -0.05)) choices.push(4);
-  // E 也要池底的水绕着转，和「5 厘米以下的小圈环量是零」相抵
-  if (!deepIsStill(bow)) choices.push(5);
+  // E：芯子越往下越弱，到 100 厘米处正好没有。用十段套在一起、各占十分之一的短芯子代替
+  const fading = Array.from({ length: 10 }, (_, i) => straight(5, -10 * (i + 1), 10 * (i + 1), 400 * (i + 1)));
+  const faded = (z: number, r: number): number => fading.reduce((s, l) => s + around(l, [5, 0, z], r) / 10, 0);
+  if (Math.abs(faded(-8, 1)) < 0.03 && Math.abs(faded(-30, 1)) < 0.03) choices.push(5);
 
   check(consistent(toBottom, -1) && !deepIsStill(toBottom), '勺子：通到池底的芯子只坏在底下的水不该转');
   const right = around(bow[0], [5, 0, 0], 0.5);
@@ -172,7 +185,8 @@ function smokeRings(): number[] {
   const choices: number[] = [];
   const again = (w: typeof thin): boolean => w.passes >= 4 && w.gapMax < 3;
   if ([thin, lines].every((w) => again(w) && w.shrank && w.faster)) choices.push(1);
-  if (thin.passes === 1 && !thin.shrank) choices.push(2);
+  // B：穿过一次，从此跑在前头不回头
+  if (thin.passes === 1 && lines.passes === 1) choices.push(2);
   if (thin.passes === 0 && thin.gapMax < 1.01) choices.push(3);
   if (thin.passes === 0 && thin.gapMax > 3) choices.push(4);
   if (thin.passes === 0 && thin.gapMax <= 3 && thin.gapMax >= 1.01) choices.push(5);
@@ -180,7 +194,7 @@ function smokeRings(): number[] {
 }
 
 /** 风暴「画眉」：一圈空气从半径 start 慢慢拉到 30 公里，风速从零长到多少。单位公里。 */
-function vamei(): number {
+function vamei(): number[] {
   const spin = 7.29e-5 * Math.sin((1.4 * Math.PI) / 180);
   const windAt = (start: number): number => {
     // 往里走的速度取每秒 1 米（多快不影响结果）；对数均匀地分步
@@ -209,23 +223,64 @@ function vamei(): number {
   // 中心离赤道多远（公里）
   const toEquator = (6371 * 1.4 * Math.PI) / 180;
   check(toEquator > 150 && toEquator < 160 && start / 1000 > 4 * toEquator, '风暴：算出来的圈远远越过赤道');
-  return start / 1000;
+  // 那一圈原来的环量：每一小格按自己的纬度给转动，和「处处按圆心的纬度」相比
+  const earth = 6.371e6;
+  const lat0 = (1.4 * Math.PI) / 180;
+  const n = 800;
+  let sum = 0;
+  let count = 0;
+  let south = 0;
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j < n; j++) {
+      const x = ((2 * (i + 0.5)) / n - 1) * start;
+      const y = ((2 * (j + 0.5)) / n - 1) * start;
+      if (x * x + y * y > start * start) continue;
+      sum += Math.sin(lat0 + y / earth);
+      count++;
+      if (lat0 + y / earth < 0) south++;
+    }
+  }
+  const kept = sum / count / Math.sin(lat0);
+  check(Math.abs(south / count - 0.36) < 0.01, '风暴：那一圈有 0.36 伸进南半球');
+  // 第二种办法：真的球面上沿圆周走一圈，地面自己的速度 Ω×r 逐段加起来，除以按圆心纬度算的一份
+  const theta = start / earth;
+  const m = 20000;
+  let line = 0;
+  const at = (k: number): Vec => {
+    const a = (2 * Math.PI * k) / m;
+    const [c, s] = [Math.cos(theta), Math.sin(theta)];
+    // 圆心方向、往北、往东三个单位向量拼出来
+    const [up, north, east] = [c, s * Math.sin(a), s * Math.cos(a)];
+    return [
+      earth * (up * Math.cos(lat0) - north * Math.sin(lat0)),
+      earth * east,
+      earth * (up * Math.sin(lat0) + north * Math.cos(lat0)),
+    ];
+  };
+  for (let k = 0; k < m; k++) {
+    const [p, q] = [at(k), at(k + 1)];
+    line += ((p[0] + q[0]) / 2) * (q[1] - p[1]) - ((p[1] + q[1]) / 2) * (q[0] - p[0]);
+  }
+  const onSphere = line / (2 * Math.sin(lat0) * Math.PI * start * start);
+  check(Math.abs(onSphere - kept) < 0.01, '风暴：沿圆周算和切小格算一致');
+  const verdict = kept > 0.95 && onSphere > 0.95 ? 3 : kept < 0.5 ? 2 : 1;
+  return [start / 1000, verdict];
 }
 
 export const verification: Verification = {
   lesson: 'physics.continuum-mechanics.kelvin-circulation',
   notes: {
-    p1: '由十字平均不转，从 10 厘米分 20000 层推到 2 厘米，得两处的速度，再各自数圈',
+    p1: '3600 根各个方向的硬草，逐根算转速再平均；另让一圈水点漂一小会儿，找最贴合的转角',
     p2: '五种样子各画成一条芯子，用毕奥-萨伐尔的积分算流场，量小圈的环量：大小圈该一样，5 厘米以下该是零',
     p3: '细圈（芯子取半径的 0.05）隔一个半径，互相带动用整圈的积分，算到穿过四次；另用两对直涡旋再算一遍',
-    p4: '一圈空气从外往里分 4000 步拉，只加偏转力，试起点；另用不跟着地球转的角动量',
+    p4: '一圈空气从外往里分 4000 步拉，只加偏转力，试起点；另用不跟着地球转的角动量。第二个数：圆盘切小格按各自纬度加，另在球面上沿圆周走一圈',
   },
   compute() {
     return {
-      p1: { type: 'number', value: leaves() },
+      p1: { type: 'number', value: straws() },
       p2: { type: 'choice', value: spoon() },
       p3: { type: 'choice', value: smokeRings() },
-      p4: { type: 'number', value: vamei() },
+      p4: { type: 'tuple', value: vamei() },
     };
   },
 };

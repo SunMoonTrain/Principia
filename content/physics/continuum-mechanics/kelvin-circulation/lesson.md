@@ -5,10 +5,10 @@ title: |
 goal: |
   会证明没有黏性时环量跟着流体走，用它解释漩涡为什么拉长就转快，并说明涡量从哪里来。
 prerequisites: [physics.continuum-mechanics.momentum-flux, math.vector-calculus.vector-identities, math.vector-calculus.stokes-theorem, physics.newtonian-mechanics.earth-rotation]
-minutes: 118
+minutes: 122
 summary: |
   没有黏性、密度只由压强定、外力有势时，环量跟着流体走。
-status: written
+status: reviewed
 ---
 
 ## 这一节要回答的问题
@@ -17,7 +17,7 @@ status: written
 
 这是 1867 年 1 月，在爱丁堡的一间教室里。泰特（Peter Guthrie Tait）用两只装满烟的箱子，喷给开尔文（Lord Kelvin，那时还叫威廉·汤姆孙）看。开尔文回去就写了一篇文章，说原子大概就是这样的圈。
 
-烟圈不过是一团打转的空气。他凭什么相信，这样的圈可以永远不坏？
+撞上以后怎样弹开，这一节不算，只问它们为什么没散。烟圈不过是一团打转的空气，他凭什么相信，这样的圈可以永远不坏？
 
 ## 讲解
 
@@ -36,13 +36,13 @@ status: written
 
 沿半径的那根，外头比里头慢，外头就落在后面。它每秒逆时针转$\dv vr$，这个数是负的。
 
-纸片本身的快慢是两根的平均。取${v=\frac kr}$，$k$是常数，
+两根互相垂直，纸片本身的快慢就是它们的平均。取${v=\frac kr}$，$k$是常数，
 
 $$
 \frac12\Bigl(\frac vr+\dv vr\Bigr)=\frac12\Bigl(\frac k{r^2}-\frac k{r^2}\Bigr)=0 .
 $$
 
-两根一正一负，正好抵消。纸片绕着塞孔兜圈，箭头却始终指着同一个方向，像摩天轮的座舱。
+两根一正一负，正好抵消。纸片绕着塞孔兜圈，箭头却始终指着同一个方向。（[散度与旋度](lesson:math.vector-calculus.curl-divergence)第 6 题算过同样两种水。）
 
 水桶里${v=\Omega r}$，两根都是$\Omega$，平均还是$\Omega$。转速在这一节里一律写$\Omega$，下面要把$\boldsymbol\omega$留给另一个量。
 
@@ -57,7 +57,7 @@ $$
 
 边界情况：流线弯不弯，说明不了有没有涡量。直直的河里，中间快、岸边慢，纸片会被搓着转，涡量不是零。塞孔外面的水在兜圈，涡量却是零。
 
-平面流动里，[隔壁流线](lesson:physics.continuum-mechanics.momentum-flux#thm-across-streamlines)那里的${\pdv vn+\frac vR}$就是涡量，${\frac vR}$来自顺着流线的一根，$\pdv vn$来自横着的一根。它是零，隔壁的流线才能互相比。那里留下一个问题：它会不会自己冒出来？
+平面流动里，[隔壁流线](lesson:physics.continuum-mechanics.momentum-flux#thm-across-streamlines)那里的${\pdv vn+\frac vR}$，大小就是涡量的大小，水逆时针兜圈时正负号也一样。${\frac vR}$来自顺着流线的一根，$\pdv vn$来自横着的一根。加起来是零，隔壁的流线才能互相比。那里留下一个问题：它会不会自己冒出来？
 
 ### 压强拧不动一个小球
 
@@ -72,47 +72,39 @@ $$
 同一个道理，换成方程再说一遍，得到的比「转不起来」多。
 
 ::anchor{id="thm-vorticity-equation"}
-**定理（涡量的方程，vorticity equation）**　在惯性系里，设流体没有黏性，密度处处一样，体积力只有重力，重力加速度处处是$\vb g$，$\vb v$、$p$有连续的二阶偏导数，质量守恒。则${\frac{\mathrm D\boldsymbol\omega}{\mathrm Dt}=(\boldsymbol\omega\cdot\nabla)\vb v}$。
+**定理（:term[涡量]{id="physics.continuum-mechanics.vorticity"}的方程，vorticity equation）**　在惯性系里，设流体没有黏性，密度处处一样，体积力只有重力，重力加速度处处是$\vb g$，$\vb v$、$p$有连续的二阶偏导数，质量守恒。则${\frac{\mathrm D\boldsymbol\omega}{\mathrm Dt}=(\boldsymbol\omega\cdot\nabla)\vb v}$。
 
 :::proof
-**证明**：先看加速度${\vb a=\frac{\mathrm D\vb v}{\mathrm Dt}}$的旋度。由:term[欧拉方程]{id="physics.continuum-mechanics.euler-equation"}（Euler equation），密度是常数，
+**证明**：先把加速度换个写法。逐个分量展开就能验证${(\vb v\cdot\nabla)\vb v=\nabla\frac{v^2}2-\vb v\times\boldsymbol\omega}$。密度是常数，:term[欧拉方程]{id="physics.continuum-mechanics.euler-equation"}（Euler equation）就成了
 
 $$
-\vb a=-\frac1\rho\nabla p+\vb g=-\nabla\Bigl(\frac p\rho+gz\Bigr) ,
+\pdv{\vb v}t-\vb v\times\boldsymbol\omega=-\nabla\Bigl(\frac{v^2}2+\frac p\rho+gz\Bigr) ,
 $$
 
-$z$是高度。右边是梯度，[梯度的旋度是零](lesson:math.vector-calculus.vector-identities#thm-two-zeros)，所以${\curl\vb a=\vb0}$。压强就这样不见了。
-
-再把$\curl\vb a$直接展开。它的$x$分量是${\pdv{a_z}y-\pdv{a_y}z}$。其中${a_z=\pdv{v_z}t+\vb v\cdot\nabla v_z}$，$a_y$同理。求导时，$\vb v$和$\nabla v_z$各轮到一次：
+$z$是高度。右边是梯度，[梯度的旋度是零](lesson:math.vector-calculus.vector-identities#thm-two-zeros)。两边取旋度，压强就不见了：
 
 $$
-(\curl\vb a)_x=\frac{\mathrm D\omega_x}{\mathrm Dt}+\pdv{\vb v}y\cdot\nabla v_z-\pdv{\vb v}z\cdot\nabla v_y .
+\pdv{\boldsymbol\omega}t=\curl(\vb v\times\boldsymbol\omega) .
 $$
 
-后两项各有三个乘积。${\omega_x=\pdv{v_z}y-\pdv{v_y}z}$，归拢起来，
+再展开右边。只看$x$分量，它是
 
 $$
-\pdv{v_x}y\pdv{v_z}x-\pdv{v_x}z\pdv{v_y}x+\omega_x\Bigl(\pdv{v_y}y+\pdv{v_z}z\Bigr) .
+\pdv{}y(v_x\omega_y-v_y\omega_x)-\pdv{}z(v_z\omega_x-v_x\omega_z) .
 $$
 
-另一边，把$\omega_y$、$\omega_z$代进去，两个相同的乘积消掉，
+每个乘积里，两个因子轮流求导。旋度的散度是零，所以${\pdv{\omega_y}y+\pdv{\omega_z}z=-\pdv{\omega_x}x}$。归拢起来，对任何速度场都有
 
 $$
-(\boldsymbol\omega\cdot\nabla)v_x=\omega_x\pdv{v_x}x-\pdv{v_z}x\pdv{v_x}y+\pdv{v_y}x\pdv{v_x}z .
+\bigl[\curl(\vb v\times\boldsymbol\omega)\bigr]_x=(\boldsymbol\omega\cdot\nabla)v_x-\vb v\cdot\nabla\omega_x-\omega_x\,\divg\vb v .
 $$
 
-两式相加，正好是${\omega_x\,\divg\vb v}$。所以对任何速度场都有
-
-$$
-\curl\vb a=\frac{\mathrm D\boldsymbol\omega}{\mathrm Dt}-(\boldsymbol\omega\cdot\nabla)\vb v+\boldsymbol\omega\,\divg\vb v .
-$$
-
-密度处处一样，质量守恒，就有${\divg\vb v=0}$。左边是零，移项就是定理。
+另外两个分量同理。密度处处一样，质量守恒，就有${\divg\vb v=0}$，最后一项没有了。中间一项移到左边，和$\pdv{\boldsymbol\omega}t$合成$\frac{\mathrm D\boldsymbol\omega}{\mathrm Dt}$，就是定理。
 :::
 
 读法：方程里没有压强。涡量变多少，只看${\boldsymbol\omega}$自己和它周围的流速。${\boldsymbol\omega=\vb0}$的小块，右边是零，涡量没有来头。
 
-这个方程还有一种写法，[磁力线](lesson:physics.continuum-mechanics.frozen-flux)那一节会遇到。逐个分量展开就能验证${(\vb v\cdot\nabla)\vb v=\nabla\frac{v^2}2-\vb v\times\boldsymbol\omega}$。两边取旋度，同一个定理就写成${\pdv{\boldsymbol\omega}t=\curl(\vb v\times\boldsymbol\omega)}$。
+证明中间的${\pdv{\boldsymbol\omega}t=\curl(\vb v\times\boldsymbol\omega)}$，是同一个定理的另一种写法。[磁力线](lesson:physics.continuum-mechanics.frozen-flux)那一节会再遇到它。
 
 ### 涡线跟着墨线走
 
@@ -125,7 +117,7 @@ ${(\boldsymbol\omega\cdot\nabla)\vb v}$这个样子见过。[短墨线的方程]
 
 现在做一件事。在涡线上取很短的一段，顺着它画一段墨线，${\delta\vb l=\varepsilon\boldsymbol\omega}$，$\varepsilon$是一个很小的常数。以后，墨线跟着流体走，这个小块的涡量也在变。两样满足同一个方程，开头又相等。
 
-这个方程右边是$\delta\vb l$的一次式。开头给定，以后就只有一个解，见[解的存在唯一性](lesson:math.ode.existence-uniqueness#thm-systems)，这里不证。所以${\delta\vb l=\varepsilon\boldsymbol\omega}$一直成立。
+这个方程右边是$\delta\vb l$的一次式，系数沿路连续。开头给定，以后就只有一个解，见[解的存在唯一性](lesson:math.ode.existence-uniqueness#thm-systems)，这里不证。所以${\delta\vb l=\varepsilon\boldsymbol\omega}$一直成立。
 
 ::anchor{id="thm-frozen-vortex-line"}
 **定理（涡线跟着流体走）**　条件同涡量的方程：没有黏性，密度处处一样，体积力只有重力。则这一刻在同一条涡线上的流体小块，以后一直在同一条涡线上。顺着涡线取的一小段流体，长度变为几倍，那里涡量的大小就变为几倍。
@@ -136,11 +128,15 @@ ${(\boldsymbol\omega\cdot\nabla)\vb v}$这个样子见过。[短墨线的方程]
 
 没有东西拧它，角动量（angular momentum）不变。角动量里有离轴距离的平方，平方减半，转速就加倍。收拢手臂的人转得快，也是这个道理。
 
-边界情况：能压缩、密度只由压强定时，结论要改一处。由质量守恒，${\frac{\mathrm D}{\mathrm Dt}\frac1\rho=\frac{\divg\vb v}\rho}$，和上面证明里的一般式子合起来，$\frac{\boldsymbol\omega}\rho$满足墨线的方程。跟着流体走的仍然是涡线，按长度变的换成了$\frac\omega\rho$。
+边界情况：能压缩、密度只由压强定时，结论要改一处。这时${\frac1\rho\nabla p}$仍是一个梯度，理由见下面正压的定义，所以${\pdv{\boldsymbol\omega}t=\curl(\vb v\times\boldsymbol\omega)}$照样成立。只是展开以后，$-\boldsymbol\omega\,\divg\vb v$一项还在。
+
+由质量守恒，${\frac{\mathrm D}{\mathrm Dt}\frac1\rho=\frac{\divg\vb v}\rho}$。两样合起来，$\frac{\boldsymbol\omega}\rho$满足墨线的方程。跟着流体走的仍然是涡线，按长度变的换成了$\frac\omega\rho$。
 
 ### 圈一圈水，跟着它走
 
-一小块一小块地看，要用偏导数。换一种看法，圈一圈流体，沿着圈走一遍，看总共打了多少转。
+刚才的定理要密度处处一样。高处的空气比低处稀，就不满足。换一种看法，这一条可以放宽。
+
+不看一小块一小块了，圈一圈流体，沿着圈走一遍，看总共打了多少转。
 
 ::anchor{id="def-material-circuit"}
 流体里的一条闭曲线，始终由同样那些流体小块组成，跟着它们一起移动、变形，就叫作一个流体圈（material circuit）。某一时刻流速沿它走一圈的积分${\Gamma=\oint\vb v\cdot\dd\vb l}$，是它在那一刻的环量（circulation）。
@@ -207,15 +203,17 @@ $$
 亥姆霍兹（Hermann von Helmholtz）比开尔文早。1858 年他就看出，没有黏性的水里，漩涡有三条脾气。他是一小块一小块地看出来的。开尔文 1869 年发表的定理，只用圈就把它们全推了出来。
 
 ::anchor{id="def-vortex-tube"}
-某一时刻，在:term[涡量]{id="physics.continuum-mechanics.vorticity"}不是零的地方取一个小圈，让涡线都从圈里穿过去，不贴着圈面。这些涡线合成一根管子，叫作:term[涡管]{id="physics.continuum-mechanics.vortex-tube"}（vortex tube）。绕着管壁套一圈的环量，叫作涡管的强度。
+某一时刻，在:term[涡量]{id="physics.continuum-mechanics.vorticity"}不是零的地方取一个小圈，让:term[涡线]{id="physics.continuum-mechanics.vortex-line"}都从圈里穿过去，不贴着圈面。这些涡线合成一根管子，叫作:term[涡管]{id="physics.continuum-mechanics.vortex-tube"}（vortex tube）。绕着管壁套一圈的环量，叫作涡管的强度。
 
 读法：一捆涡线扎在一起。管子细到各处涡量差不多时，强度约是涡量乘截面积。
 
+有了圈，三个问题可以一起答。从来没转过的水，会不会自己转起来？漩涡走远以后，里面还是原来那些水吗？管子会不会越走越弱，或者断成两截？
+
 ::anchor{id="thm-helmholtz"}
-**定理（亥姆霍兹的三条，Helmholtz's theorems）**　条件同开尔文环量定理：没有黏性，密度只由压强定，体积力有势。则（1）一团流体，某一刻处处没有涡量，以后也处处没有；（2）这一刻的涡管，以后一直是涡管，里面还是同样的流体；（3）涡管的强度，沿着管子处处一样，也不随时间变。
+**定理（亥姆霍兹的三条，Helmholtz's theorems）**　条件同:term[开尔文环量定理]{id="physics.continuum-mechanics.kelvin-circulation-theorem"}：没有黏性，密度只由压强定，体积力有势。则（1）一团流体，某一刻处处没有涡量，以后也处处没有；（2）这一刻的涡管，以后一直是涡管，里面还是同样的流体；（3）涡管的强度，沿着管子处处一样，也不随时间变。
 
 :::proof
-**证明**：第一条。那团流体里，每个可以缩成一点的小流体圈，环量都是零。由:term[开尔文环量定理]{id="physics.continuum-mechanics.kelvin-circulation-theorem"}，以后还是零。任取一点，绕它的小圈无论朝哪个方向摆，单位面积的环量都是零，涡量就是零。
+**证明**：第一条。那团流体里，每个可以缩成一点的小流体圈，环量都是零。由开尔文环量定理，以后还是零。任取一点，绕它的小圈无论朝哪个方向摆，单位面积的环量都是零，涡量就是零。
 
 第二条。在管壁上画小圈，不绕过管子。涡量贴着管壁，穿过小圈的通量是零，环量就是零。以后还是零，所以涡量仍然贴着那张由同样流体组成的壁。
 
@@ -224,11 +222,13 @@ $$
 
 读法：漩涡不是一个地方，是一团认得出的流体。这团流体走到哪里，漩涡跟到哪里。
 
-第三条的前一半不需要三个条件。强度沿管子处处一样，管子就不能在流体中间忽然断掉。它要么伸到流体的边上，要么首尾相接，烟圈就是后一种。也有的涡线在里面一直绕下去，不闭合，也不断头。
+第三条的前一半不需要三个条件。强度沿管子处处一样，管子就不能在流体中间忽然断掉。它常常伸到流体的边上，或者首尾相接，烟圈就是后一种。也有的涡线在里面一直绕下去，不闭合，也不断头。
 
-再看拉长。一段细管，长$\ell$，截面积$A$，密度处处一样。跟着流体走，体积$A\ell$不变，强度$\omega A$也不变。两样一除，$\frac\omega\ell$不变，又回到「拉长一倍，快一倍」。
+再看拉长。一段细管，长$\ell$，截面积$A$，没有黏性，密度处处一样，外力只有重力。跟着流体走，体积$A\ell$不变，强度$\omega A$也不变。两样一除，$\frac\omega\ell$不变，又回到「拉长一倍，快一倍」。
 
-龙卷风大致就是这笔账。雷暴底下，一大团空气本来慢慢地转，上升的气流把它往上抽，抽成又细又长的一根。设一圈空气半径 3 公里，沿圈每秒走 1 米。缩到半径 50 米，周长只剩六十分之一，环量不变，就要每秒走 60 米。
+龙卷风大致就是这笔账。雷暴底下，一大团空气本来慢慢地转，上升的气流把它往上抽，抽成又细又长的一根。
+
+设一圈空气半径 3 公里，沿圈每秒走 1 米。缩到半径 50 米，周长只剩六十分之一。黏性不计，密度当作只由压强定，环量就不变，这一圈要每秒走 60 米。
 
 这里略去了地面的摩擦，也没有说那慢慢的转动从哪里来。真的龙卷风，多半是高处的风比低处快，先有了横躺着的涡量，再被上升的气流抬得竖起来。
 
@@ -237,7 +237,7 @@ $$
 浴缸里的漩涡，芯子很细，:term[涡量]{id="physics.continuum-mechanics.vorticity"}几乎全挤在芯子里。把它想成一根直线。
 
 ::anchor{id="def-line-vortex"}
-一根无限长的直涡管，细到粗细可以不计，强度是$\Gamma$，叫作一条直涡旋（line vortex）。四周空旷，除它以外没有涡量，也没有别的流动时，离它$r$处的流速绕着它转，大小是${v=\frac\Gamma{2\pi r}}$。
+一根无限长的直:term[涡管]{id="physics.continuum-mechanics.vortex-tube"}，细到粗细可以不计，强度是$\Gamma$，叫作一条直涡旋（line vortex）。四周空旷，除它以外没有涡量，也没有别的流动时，离它$r$处的流速绕着它转，大小是${v=\frac\Gamma{2\pi r}}$。
 
 读法：外面每个套着它的圈，环量都是$\Gamma$。圆周长$2\pi r$，除一下就是流速。这正是开头塞孔外面的那种水。
 
@@ -258,7 +258,7 @@ $$
 
 这组方程在[泊松括号](lesson:physics.analytical-mechanics.poisson-brackets)第 1 题里当已知用过，来历就在这里。
 
-墙边只有一条漩涡时，它会不会动？设它离一面平墙$h$远，和墙平行。水不能穿过墙，贴着墙的流速只能沿着墙。
+墙边只有一条漩涡时，它会不会动？设它离一面平墙$h$远，和墙平行。没有黏性，密度处处一样，外力有势，也没有别的流动。水不能穿过墙，贴着墙的流速只能沿着墙。
 
 办法是假装墙不在，在墙的另一侧$h$远处，放一条转向相反的镜像（image）。墙上每一点到两条一样远。两份流速垂直于墙的分量，大小相等，方向相反，抵消了，正合墙的要求。
 
@@ -274,7 +274,7 @@ $$
 
 读法：强度一样时，圈越小走得越快。
 
-液氦里也有漩涡，环量还是一份一份的，不能随便取，见[量子涡旋](lesson:physics.condensed-matter.quantized-vortices)。这里的水和空气，环量想是多少就是多少。
+液氦里的漩涡另有一条规矩，来自量子力学，见[量子涡旋](lesson:physics.condensed-matter.quantized-vortices)。
 
 ### 那么漩涡从哪里来
 
@@ -290,7 +290,7 @@ $$
 
 **密度不只由压强定。** 回到那个小球，这回左半边是热空气，右半边是冷空气。压强的合力仍然过球心，重心却偏到了右边。重力往下拽着右边，球就顺时针转起来。
 
-换成式子，对${-\frac1\rho\nabla p}$取旋度，不再是零：
+换成式子，对${-\frac1\rho\nabla p}$取旋度。把$\frac1\rho$当作一个函数，[乘积求旋度](lesson:math.vector-calculus.vector-identities#thm-product-rules)分两项。一项是$\frac1\rho$乘梯度的旋度，等于零。剩下${-\nabla\frac1\rho\times\nabla p}$，而${\nabla\frac1\rho=-\frac1{\rho^2}\nabla\rho}$，所以
 
 $$
 \curl\Bigl(-\frac1\rho\nabla p\Bigr)=\frac1{\rho^2}\nabla\rho\times\nabla p .
@@ -368,8 +368,6 @@ $$
 
 算的和量的对得上。不过这里没有计桶底的摩擦，也没有管孔口附近的水怎样往下拐。合得这么好，有几分运气。要紧的是量级：一天半才转一圈的水，收拢以后真能几秒一圈。
 
-家里的浴缸呢？水里剩下的一点转动，只要比一天半一圈快，就轮不到地球说了算。
-
 ### 例 2　海风
 
 晴天的下午，海边吹起从海上来的风。设陆上的空气比海上的热 10 度。热的一层从地面往上，直到气压是 900 百帕的地方，约一公里高。
@@ -400,7 +398,7 @@ $$
 
 真的海风只有每秒几米。没有计入的，头一样是地面的摩擦。再有，凉空气涌到陆上，温差就小了。吹久了，地球的转动还会把它推歪。
 
-这个算法不必解出每一处的风。陆上海上各有一只温度计，就知道风往哪边起、起得有多急。夜里陆地比海凉，$T_1-T_2$变号，风就倒过来，从陆吹向海。
+这个算法不必解出每一处的风。陆上海上各有一只温度计，就知道风往哪边起。再知道热的一层有多高、圈有多长，就估得出起得有多急。夜里陆地比海凉，$T_1-T_2$变号，风就倒过来，从陆吹向海。
 
 ![竖直的剖面，左边是陆地，右边是海。三条虚线是气压相等的线，最下面 1000 百帕是平的，950 和 900 百帕左高右低。一个蓝色的圈，下边沿 1000 百帕，上边沿 900 百帕，左右两边竖直。箭头顺时针：陆上往上，高处往海上，海上往下，地面往陆上。陆上写着「热，轻」，海上写着「凉，重」。](sea-breeze.svg)
 
@@ -409,6 +407,6 @@ $$
 ## 常见误区
 
 - 「水绕着中心转圈，就有:term[涡量]{id="physics.continuum-mechanics.vorticity"}。」涡量说的是小块自己转不转。塞孔外面的水兜着圈，小纸片的箭头却不变方向，那里涡量是零。
-- 「涡量就是小块自转的角速度。」差两倍。桶里的水每秒转$\Omega$弧度，涡量是$2\Omega$。例 1 里要是把塞孔边的涡量当成转速，就会说 1.7 秒一圈。
+- 「涡量就是小块自转的角速度。」桶里的水每秒转$\Omega$弧度，涡量是$2\Omega$，差两倍。例 1 里，放水以前整桶水跟着地面转，从地球外面看，竖直的涡量是$2\Omega'$。要是把它当成转速，就会说地面不到 18 小时转一圈，其实要 35.5 小时。
 - 「环量不变，说的是站在一个地方画的圈。」圈要跟着流体走。盯着塞孔上方固定的一个圈，外面带着转动的水不断收进来，那里的环量一直在变。
-- 「在赤道上走几步，水的转向就会变。」有人在肯尼亚的赤道边对着游客表演，一边逆时针，一边顺时针。离赤道 20 米，跟着地球的那一份要 870 年才转一圈。盆里的转向是倒水时给的，往盆的哪一侧倒，水就往哪边转。
+- 「在赤道上走几步，水的转向就会变。」肯尼亚的赤道边有人这样演给游客看。离赤道 20 米，跟着地球的那一份要 870 年才转一圈。盆里的转向是人给的：水往盆的一侧倒，或者端着盆转个身再放下。
