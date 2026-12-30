@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 310" width="660" height="310" font-size="14" fill="currentColor">
+  <rect x="40" y="250" width="290" height="8" fill="#d97706" fill-opacity="0.6"/>
+  <rect x="330" y="250" width="290" height="8" fill="var(--accent, #2563eb)" fill-opacity="0.6"/>
+  <g stroke="var(--muted, #6b7280)" stroke-width="1.6" stroke-dasharray="6 4">
+    <line x1="40" y1="91.5" x2="620" y2="132.5"/>
+    <line x1="40" y1="160.8" x2="620" y2="181.2"/>
+    <line x1="40" y1="230" x2="620" y2="230"/>
+  </g>
+  <path d="M500 230L160 230L160 100L500 124Z" fill="none" stroke="var(--accent, #2563eb)" stroke-width="3"/>
+  <g fill="var(--accent, #2563eb)">
+    <path d="M322 230L335 224L335 236Z"/>
+    <path d="M160 140L154 153L166 153Z"/>
+    <path d="M336.5 112.5L323.1 117.5L323.9 105.6Z"/>
+    <path d="M500 208L494 195L506 195Z"/>
+  </g>
+  <text x="618" y="122" text-anchor="end">900 百帕</text>
+  <text x="618" y="172" text-anchor="end">950 百帕</text>
+  <text x="618" y="221" text-anchor="end">1000 百帕</text>
+  <text x="180" y="206">热，轻</text>
+  <text x="482" y="206" text-anchor="end">凉，重</text>
+  <text x="185" y="284" text-anchor="middle">陆地</text>
+  <text x="475" y="284" text-anchor="middle">海</text>
+</svg>
