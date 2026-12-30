@@ -228,7 +228,7 @@ $$
 
 所以太阳上下的星最陡。再重的星，里面热得电子全撞下来，$\kappa$降到只剩自由电子的一份，不再变，曲线就慢慢平下来。从天狼星到角宿一，次方是$3.9$。
 
-比邻星到 B 只有$2.9$，又是另一回事。那样小的星从里到外都在翻滚，热不全靠光送，这一节的式子管不到它，见[恒星里的对流](lesson:physics.astrophysics.stellar-convection)。
+比邻星到 B 只有$2.9$，又是另一回事。那样小的星从里到外都在翻滚，热不全靠光送，这一节的式子管不到它，见[恒星里的对流](lesson:physics.astrophysics.stellar-convection#def-convection-zone)。
 
 ### 不该拿来比的星，也落在线上
 
