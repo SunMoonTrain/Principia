@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" width="680" height="420" font-size="14" fill="currentColor">
+  <!-- 格点 (q, p) 画在 px = 50 + 80q，py = 380 − 110p；直线 y = (√2 − 1)x -->
+  <!-- 坐标轴 -->
+  <g stroke="currentColor" stroke-width="1" fill="none">
+    <line x1="50" y1="380" x2="660" y2="380" />
+    <line x1="50" y1="380" x2="50" y2="20" />
+  </g>
+  <g fill="currentColor" text-anchor="middle">
+    <text x="50" y="402">0</text>
+    <text x="130" y="402">1</text>
+    <text x="210" y="402">2</text>
+    <text x="290" y="402">3</text>
+    <text x="370" y="402">4</text>
+    <text x="450" y="402">5</text>
+    <text x="530" y="402">6</text>
+    <text x="610" y="402">7</text>
+    <text x="650" y="402" font-style="italic">q</text>
+  </g>
+  <g fill="currentColor" text-anchor="end">
+    <text x="38" y="275">1</text>
+    <text x="38" y="165">2</text>
+    <text x="38" y="55">3</text>
+    <text x="38" y="25" font-style="italic">p</text>
+  </g>
+  <!-- 格点 -->
+  <g fill="currentColor" opacity="0.55">
+    <circle cx="210" cy="380" r="2.6" /><circle cx="290" cy="380" r="2.6" /><circle cx="370" cy="380" r="2.6" /><circle cx="450" cy="380" r="2.6" /><circle cx="530" cy="380" r="2.6" /><circle cx="610" cy="380" r="2.6" />
+    <circle cx="370" cy="270" r="2.6" /><circle cx="450" cy="270" r="2.6" /><circle cx="530" cy="270" r="2.6" /><circle cx="610" cy="270" r="2.6" />
+    <circle cx="50" cy="160" r="2.6" /><circle cx="130" cy="160" r="2.6" /><circle cx="210" cy="160" r="2.6" /><circle cx="290" cy="160" r="2.6" /><circle cx="370" cy="160" r="2.6" /><circle cx="530" cy="160" r="2.6" /><circle cx="610" cy="160" r="2.6" />
+    <circle cx="50" cy="50" r="2.6" /><circle cx="130" cy="50" r="2.6" /><circle cx="210" cy="50" r="2.6" /><circle cx="290" cy="50" r="2.6" /><circle cx="370" cy="50" r="2.6" /><circle cx="450" cy="50" r="2.6" /><circle cx="530" cy="50" r="2.6" />
+  </g>
+  <!-- 直线 y = αx：x = 7.5 时 y = 3.10660 -->
+  <line x1="50" y1="380" x2="650" y2="38.27" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 4" />
+  <!-- 下方的折线 (1,0)-(3,1)-(5,2)，再朝 (17,7) 方向伸到 x = 7.5 -->
+  <polyline points="130,380 290,270 450,160 650,45.42" fill="none" stroke-width="2.4" style="stroke: var(--accent, #2563eb)" />
+  <!-- 上方的折线 (0,1)-(1,1)-(2,1)-(7,3)，再伸到 x = 7.5 -->
+  <polyline points="50,270 130,270 210,270 610,50 650,28" fill="none" stroke-width="2.4" style="stroke: var(--good, #15803d)" />
+  <!-- 不转弯的中间分数 -->
+  <g style="fill: var(--good, #15803d)">
+    <circle cx="50" cy="270" r="3.6" /><circle cx="130" cy="270" r="3.6" /><circle cx="610" cy="50" r="3.6" />
+    <circle cx="210" cy="270" r="6.5" />
+  </g>
+  <g style="fill: var(--accent, #2563eb)">
+    <circle cx="290" cy="270" r="3.6" />
+    <circle cx="130" cy="380" r="6.5" /><circle cx="450" cy="160" r="6.5" />
+  </g>
+  <!-- 标注 -->
+  <g fill="currentColor">
+    <text x="118" y="373" text-anchor="end">0/1</text>
+    <text x="196" y="252" text-anchor="end">1/2</text>
+    <text x="464" y="180">2/5</text>
+    <text x="72" y="328"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">αx</tspan></text>
+  </g>
+</svg>
