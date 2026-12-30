@@ -1,7 +1,7 @@
 // 独立验算 physics.astrophysics.neutron-stars 的 p1–p4（简单题、中等题）。
 // 只按题意计算，不读标准答案；比对在 lib.ts 的 runVerification 里做。
 // 单独运行：npx tsx tools/verify/physics.astrophysics.neutron-stars.ts
-// 设 NS_DEBUG=1 时另外打印讲解里各个数的重算结果（自由中子气的表、逐处加修正、硬模型、严格的可见面积）。
+// 设 NS_DEBUG=1 时另外打印讲解里各个数的重算结果（自由中子气的表、逐处加修正、硬模型）。
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
@@ -132,10 +132,10 @@ function radiusAt(list: Star[], mass: number): number | null {
   return null;
 }
 
-/** 从星面掠着表面发出的光最后偏到离正面多少弧度（史瓦西度规里直接积分）。u 是 r_s/R。 */
-function grazing(u: number): number {
-  const b2 = 1 / (1 - u); // (b/R)²
-  const n = 200000;
+/** 从星面和竖直方向成 alpha 角发出的光，最后偏到离正面多少弧度（史瓦西度规里直接积分）。u 是 r_s/R。 */
+function bending(alpha: number, u: number): number {
+  const b2 = Math.sin(alpha) ** 2 / (1 - u); // (b/R)²
+  const n = 20000;
   let sum = 0;
   for (let i = 0; i < n; i++) {
     const t = (i + 0.5) / n;
@@ -143,6 +143,15 @@ function grazing(u: number): number {
     sum += (Math.sqrt(b2) * 2 * t) / Math.sqrt(1 - b2 * y * y * (1 - u * y)) / n;
   }
   return sum;
+}
+
+/** 一小块往各个方向一样亮的热斑，在 psi（弧度）处的亮度，正对着时取 1。看不见时是 0。 */
+function spot(psi: number, u: number): number {
+  if (psi >= bending(Math.PI / 2, u)) return 0;
+  const alpha = (t: number): number => root((a) => bending(a, u) - t, 1e-9, Math.PI / 2, 45);
+  const h = 1e-3;
+  const slope = (Math.cos(alpha(psi + h)) - Math.cos(alpha(psi - h))) / (Math.cos(psi + h) - Math.cos(psi - h));
+  return (Math.cos(alpha(psi)) * slope) / (1 - u);
 }
 
 function debug(): void {
@@ -172,29 +181,36 @@ export const verification: Verification = {
   lesson: 'physics.astrophysics.neutron-stars',
   notes: {
     p1:
-      '照题面给的近似算；另外在史瓦西度规里把掠射光线积分到无穷远，得到严格的可见面积 93.8%（近似给 99.1%），并核对 r_s 趋于 0 时回到一半。',
+      '把两块热斑当作星面上相反的两个点，绕一根轴转，由坐标算 cosψ，再照题面的式子相加；另外在史瓦西度规里追光线，' +
+      '算出不用近似的亮度，（1）是 1.004 倍，总亮度前后最多差约百分之六，并核对不弯时回到 cosψ。',
     p2:
       '用平衡方程积分出七条真的曲线当「理论」（自由中子气，和在 2.7、4.6、8×10¹⁷ kg/m³ 以上接一段硬物质的几种），按「最高点不到称到的质量就删」逐项判；' +
-      'C 另找两种最高点同为 2.3 而半径不同的；D 用最高点 2.3 的理论当反例；E 自由中子气删掉它的是 2.0，添一颗 0.6 的仍在。',
+      'C 另找两种最高点同为 2.3 而半径不同的；D 找一种 1.4 个太阳处半径超过 10 千米、最高点却比那颗星重的理论当反例；E 轮流把剩下的每一种当成真的，量 1.4 个太阳处的半径，看最高点最高的那种会不会被删。',
     p3: '引力势能一层层加，动能由费米动量另算，和「放出的是引力势能的一半」相比；第二问用二分法找。',
-    p4: '两颗星绕质心转，由受力算角速度，用二分法找让光程时间差等于 11.291 秒的中子星质量。',
+    p4: '两颗星绕质心转，由受力算角速度，用二分法找让光程时间差等于 11.291 秒的中子星质量；第二问把中子星定在 0.71，同一段程序改找伴星的质量。',
   },
   compute() {
     // p1
     const u = (2 * 1.477 * 2.08) / 12.4;
-    check(u < 0.5, 'p1 满足 R > 2r_s');
-    const p1 = 100 / (2 * (1 - u));
-    const exact = 50 * (1 - Math.cos(grazing(u)));
-    check(Math.abs(grazing(1e-9) - Math.PI / 2) < 1e-3, 'p1 没有引力时看得见一半');
-    check(Math.abs(exact - 93.82) < 0.05, 'p1 严格的可见面积约 93.8%');
+    const deg = Math.PI / 180;
+    // 视线沿 x 轴；两块斑是 ±(cos t, sin t)
+    const both = (t: number, uu: number): number =>
+      [1, -1].reduce((sum, sign) => sum + Math.max(0, uu + (1 - uu) * sign * Math.cos(t * deg)), 0);
+    const p1 = [both(80, u) / both(60, u), both(80, 0) / both(60, 0)];
+    const real = (t: number, uu: number): number => spot(t * deg, uu) + spot((180 - t) * deg, uu);
+    check(Math.abs(spot(60 * deg, 1e-9) - 0.5) < 1e-3, 'p1 光线不弯时亮度就是 cosψ');
+    const exact = real(80, u) / real(60, u);
+    check(Math.abs(exact - 1.004) < 5e-4, 'p1 追光线算出 1.004');
+    const swing = Array.from({ length: 45 }, (_, i) => real(2 * i + 1.5, u));
+    check(Math.abs(Math.min(...swing) / Math.max(...swing) - 0.94) < 0.01, 'p1 总亮度前后最多差约百分之六');
 
     // p2
-    const heavy = 2.0;
+    const heavy = 1.97;
     const alive = (list: Star[], masses: number[]): boolean => masses.every((m) => m <= peak(list));
     const free = curve(matter());
     // 给定接口密度，调 slope 使最高点等于 want
     const tuned = (rho0: number, want: number): Star[] => curve(matter(rho0, root((s) => peak(curve(matter(rho0, s))) - want, 0.12, 1, 14)));
-    const soft = tuned(4.6e17, 1.7);
+    const soft = tuned(4.6e17, 0.9 * heavy);
     const big = tuned(2.7e17, 2.3);
     const small = tuned(8e17, 2.3);
     const theories = [free, soft, big, small, ...[1 / 3, 0.5, 1].map((s) => curve(matter(4.6e17, s + 1e-3)))];
@@ -207,8 +223,17 @@ export const verification: Verification = {
     if (rBig === null || rSmall === null) throw new Error('p2 C 的两条曲线都该经过 1.4');
     check(Math.abs(peak(big) - peak(small)) < 0.01 && rBig - rSmall > 2, 'p2 C 最高点相同、半径不同的两种理论真的有');
     const optC = [0.6, 1.4, 2.0, 2.29, 2.35].every((m) => alive(big, [m]) === alive(small, [m]));
-    const optD = left.every((t) => peak(t) <= heavy);
-    const optE = alive(free, [heavy, 0.6]);
+    const tooBig = theories.filter((t) => (radiusAt(t, 1.4) ?? 0) > 10);
+    check(tooBig.length > 0, 'p2 D 有半径给大了的理论');
+    const optD = tooBig.every((t) => peak(t) < heavy);
+    // E：轮流把每一种剩下的理论当成真的，量 1.4 个太阳的星的半径（差 0.3 千米以内算对得上），看最高点最高的那种是不是总能留下
+    const highest = left.reduce((a, b) => (peak(b) > peak(a) ? b : a));
+    const optE = left.every((truth) => {
+      const seen = radiusAt(truth, 1.4);
+      const said = radiusAt(highest, 1.4);
+      if (seen === null || said === null) throw new Error('p2 E 剩下的曲线都该经过 1.4');
+      return alive(highest, [heavy, 1.4]) && Math.abs(seen - said) < 0.3;
+    });
     const p2 = [optA, optB, optC, optD, optE].flatMap((v, i) => (v ? [i + 1] : []));
 
     // p3
@@ -232,22 +257,22 @@ export const verification: Verification = {
     // p4
     const [grav, c, sun] = [6.674e-11, 2.998e8, 1.989e30];
     const omega = (2 * Math.PI) / (8.6866 * 86400);
-    const delay = (m1: number): number => {
-      const total = (m1 + 0.5) * sun;
+    const delay = (m1: number, m2: number): number => {
+      const total = (m1 + m2) * sun;
       const apart = root((d) => omega ** 2 * d - (grav * total) / d ** 2, 1e6, 1e13, 100);
-      return (apart * 0.5) / (m1 + 0.5) / c;
+      return (apart * m2) / (m1 + m2) / c;
     };
-    const p4 = root((m1) => 11.291 - delay(m1), 0.1, 20);
+    const p4 = [root((m1) => 11.291 - delay(m1, 0.5), 0.1, 20), root((m2) => delay(0.71, m2) - 11.291, 0.01, 5)];
 
     if (process.env.NS_DEBUG) {
       console.log({ p1, exact, rBig, rSmall, peaks: theories.map(peak), p2, p3, p4 });
       debug();
     }
     return {
-      p1: { type: 'number', value: p1 },
+      p1: { type: 'tuple', value: p1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'tuple', value: p3 },
-      p4: { type: 'number', value: p4 },
+      p4: { type: 'tuple', value: p4 },
     };
   },
 };
