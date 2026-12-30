@@ -13,6 +13,7 @@
 
 写到后面几节时已经变了的（压过后面的正文）：
 
+- `stopping-power` 已写完（6039 字、117 分钟）：锚点 `thm-sideways-impulse`、`thm-ring-sum`、`def-stopping-power`、`def-range`、`def-bragg-peak`、`thm-straggling`、`thm-range-scaling`。`particle-showers` 从「电子和光走另一条路」接，眼睛里的闪光是不是切伦科夫光留给它；`radiation-dose` 接 `#def-range`、`#def-bragg-peak`，这里没有定义剂量；`controlled-fusion` 引 `#thm-ring-sum`（比原子里的电子慢时贝特的式子不能用）。云母的圈是第 4 题，第一次称 μ 子是第 5 题，`superheavy-elements`、`strange-particles` 引用时照这两个题号。「射程」和抛体的射程、力的射程不是一回事，补标时别混。第 1 题答案是 B、D、E。3.1 要改：射程 3.6、6.6 厘米，起伏 0.8%。
 - `decay-chains` 已写完（6009 字、116 分钟）：锚点 `def-isotope`、`def-activity`、`def-decay-chain`、`thm-two-links`、`thm-in-step`、`def-secular-equilibrium`、`thm-isochron`、`def-isochron`、`thm-lead-isochron`。同位素、质量数、活度、衰变常数在这里进表，别的领域提到「同位素」「质量数」的旧小节有二十几节，收尾时照规矩 C 一起补标。`radiation-dose` 接 `#def-activity`、`#thm-two-links`；`reactor-kinetics` 接 `#thm-in-step` 和「有洞的桶」；`beta-spectrum` 写成后回这里给「β 衰变」补标，这里没有提中微子；`valley-of-stability` 别重问铋-209 和失踪的第四家；`neutron-capture` 留着用铀的两种同位素之比往回推年纪。第 1 题答案是 A、E。3.4 要改：卖掉的那幅是《以马忤斯的门徒》；维苏威的石头里困住的气不是空气（306.9 倍，不是 295.5）。
 
 ## 0. 一页摘要
