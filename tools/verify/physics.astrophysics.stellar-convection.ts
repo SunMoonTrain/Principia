@@ -1,14 +1,14 @@
 // 独立验算 physics.astrophysics.stellar-convection 的 p1–p4（简单题、中等题）。
 // 不套讲解的现成式子：
-// 云底由一团气一小步一小步往上托，凉到露点为止；
-// 山顶为什么冷，拿一段照实际斜率搭出来的大气，把气团从山顶往下、从山脚往上真的走一遍，逐句对选项；
-// 黑子的坑由外面的气压一层层往下加，加到等于磁场的压强为止；
-// 米粒的蓝移由日面上许多小块逐块取速度、亮度再加起来。
+// 云底由一团气一小步一小步往上托，凉到露点为止；反着问的一半，把云底的水珠一步步往下带，沿路回暖；
+// 山顶的冷空气一米一米往下搬，另拿一段真的大气逐米做功走一遍对照；
+// 太阳里的洞由表面往里一层层加温度，光再由普朗克曲线下的面积相比；
+// 米粒把日面切成许多小块，亮度用二分法配到正好少掉那一截。
 // 单独运行：npx tsx tools/verify/physics.astrophysics.stellar-convection.ts
 
 import { fileURLToPath } from 'node:url';
 import { runVerification, type Verification } from './lib.ts';
-import { agree, chosen } from './physics.newtonian-mechanics._nm.ts';
+import { agree } from './physics.newtonian-mechanics._nm.ts';
 
 /** 一团气每步升 step，自己凉 dry·step、露点降 dew·step，走到两者相等。返回走了多高。 */
 function cloudBase(air: number, point: number, dry: number, dew: number, step: number): number {
@@ -54,69 +54,85 @@ function carry(air: { p: number[]; T: number[] }, from: number, to: number): num
 export const verification: Verification = {
   lesson: 'physics.astrophysics.stellar-convection',
   notes: {
-    p1: '气团一码一码、一米一米往上托，凉到露点为止。常见错法：不管露点也在降，得 1317、1020；两个数相加，得 1097、862；忘了换成米得 1800，都分得开。',
-    p2: '照每千米凉 6.5 度搭 4000 米大气，气团逐米做功走一遍：从山顶沉下来，走到半路和到底都比四周热；从山脚升上去，一点热不漏也比山顶还冷。A 的反例是里外一样热的大气：高处同样稀，一点不冷。E 用平均斜率：没有雪的同高度自由大气一样冷。',
-    p3: '外面的气压逐米往下加，加到等于磁场的压强为止。常见错法：按十倍变算得 66；忘了 2，得 6.0、250，都分得开。用取整后的 3.0 算得 153.8，也舍到 150。',
-    p4: '日面切成许多小块逐块加。常见错法：降的气也用每秒 1.8 千米，得 144；不看亮暗，得 0；都分得开；暗处取 1/1.2 而不由平均反推，得 297，只差百分之一，舍到 300 会判对，不要紧。第（2）问加错方向得 928。',
+    p1: '第（1）问气团一码一码往上托，凉到露点为止。第（2）问从 2000 米的云底一米一米往下走，气温、露点各自回暖，走到地面，气温得 30 度时露点是几度。常见错法：（1）不管露点也在降，得 1317；忘了换成米，得 1800。（2）只用 9.8，得 10.4；把 1.8 加上去，得 6.8，都分得开。',
+    p2: '气团和四周各自一米一米走。另用真的气体常数搭一段大气，把气团从 4800 米逐米做功搬到山脚，得约 32 度，和题里取每千米 9.8 度的 31 度差一度，因为 9.8 是取整过的、又不计气团和四周的温差。常见错法：搬下来也按 6.5 算，得 15；从 15 度起往上加，得 62，都分得开。',
+    p3: '由表面往里，一段一段加每一段该热的度数，不用积好的式子；光由普朗克曲线下的面积相比，不用四次方。常见错法：按离表面的深浅直接写成一次式，得 5.08 万、5870，也判对，差在百分之四以内；漏掉五分之二，得 12.8 万、23.8 万；把半径比拿反，得负数。',
+    p4: '日面切成十万小块逐块加，升的亮度用二分法配到平均正好每秒 293 米朝我们来。用取整过的 1.5 算得 1.207，也判对。常见错法：降的气也用每秒 1.8 千米，得 1.8、1.29；拿 340 当少掉的一截，得 1.23，照题面写成两位也是 1.2，分不开，不要紧；答升的是降的几倍，得 1.43，这两样分得开。',
   },
 
   compute() {
     // ---------- p1 ----------
     const espy = cloudBase(86, 68, 1.25 / 100, 0.25 / 100, 1) * 0.9144;
-    const today = cloudBase(30, 20, 9.8 / 1000, 1.8 / 1000, 1);
+    // 在云底两者相等；往下走到地面，各自回暖多少，反推地面的差
+    let warmAir = 0;
+    let warmDew = 0;
+    for (let z = 2000; z > 0; z--) {
+      warmAir += 9.8 / 1000;
+      warmDew += 1.8 / 1000;
+    }
+    const cloud = 30 - warmAir;
+    const dewPoint = cloud + warmDew;
 
     // ---------- p2 ----------
-    const top = 4000;
+    const top = 4800;
+    let around = 15;
+    for (let z = 0; z < top; z++) around -= 6.5 / 1000;
+    let parcel = around;
+    for (let z = top; z > 0; z--) parcel += 9.8 / 1000;
     const real = atmosphere(0.0065, top);
-    const even = atmosphere(0, top);
-    const sinkHalf = carry(real, top, top / 2) - real.T[top / 2];
-    const sinkFoot = carry(real, top, 0) - real.T[0];
-    const rise = carry(real, 0, top) - real.T[top];
-    agree((288 - carry(real, 0, 1000)) / 1000, 0.0098, 'p2：干空气自己每千米凉 9.8 度', 0.03);
-    const claims = [
-      even.p[top] / even.T[top] < 0.7 * (even.p[0] / even.T[0]) && even.T[top] < even.T[0], // A：稀了就冷？里外一样热的大气是反例
-      rise < 0 && sinkHalf > 0 && sinkFoot > 0, // B
-      rise > 0, // C：要是不漏热，到山顶就该比四周热？
-      sinkHalf < 0, // D：山顶的冷空气往下掉，得一直比四周冷
-      real.T[top] > real.T[0] - 1, // E：没有雪的自由大气，同样高处和山脚一样热？
-    ];
+    agree(carry(real, top, 0) - 273.15, parcel, 'p2：逐米做功搬下山', 0.06);
 
     // ---------- p3 ----------
-    const magnetic = 0.3 ** 2 / (2 * 1.257e-6);
-    let outside = 1.2e4;
-    let depth = 0;
-    while (outside < magnetic) {
-      // 往下一米，压强多出的一份按这一米中间的压强算
-      const next = (outside * (1 + 0.5 / 140_000)) / (1 - 0.5 / 140_000);
-      depth += next < magnetic ? 1 : (magnetic - outside) / (next - outside);
-      outside = next;
+    // 每往里一段，热 (2/5)·(Gm̄M/kR)·R·dr/r²，取段中点
+    const R = 6.96e5;
+    const steps = 64_000;
+    const dr = 6400 / steps;
+    let bottom = 0;
+    for (let i = 0; i < steps; i++) {
+      const r = R - (i + 0.5) * dr;
+      bottom += (0.4 * 1.38e7 * R * dr) / (r * r);
     }
+    /** 黑体每平方米发的光，差一个两边相同的倍数：对频率加 ν³/(e^{hν/kT}−1)。 */
+    const glow = (T: number): number => {
+      const h = 4.799243e-11; // h/k，开·秒
+      const dv = 2e11;
+      const last = (40 * T) / h;
+      let sum = 0;
+      for (let v = dv / 2; v < last; v += dv) sum += (v ** 3 / Math.expm1((h * v) / T)) * dv;
+      return sum;
+    };
 
     // ---------- p4 ----------
     const patches = 100_000;
     const up = 0.45 * patches;
-    let mass = 0; // 一样密，升的每秒过去多少，降的也得多少
-    let bright = 0;
-    let shift = 0;
-    for (let i = 0; i < up; i++) {
-      mass += 1800;
-      bright += 1.2;
-      shift += 1.2 * 1800;
-    }
     const down = patches - up;
+    let mass = 0; // 一样密，升的每秒过去多少，降的也得多少
+    for (let i = 0; i < up; i++) mass += 1.8;
     const sink = mass / down;
-    const dim = (patches - bright) / down;
-    for (let i = 0; i < down; i++) {
-      bright += dim;
-      shift -= dim * sink;
+    const toward = (b: number): number => {
+      const dim = (patches - up * b) / down;
+      let light = 0;
+      let shift = 0;
+      for (let i = 0; i < patches; i++) {
+        const lamp = i < up ? b : dim;
+        light += lamp;
+        shift += lamp * (i < up ? 1.8 : -sink);
+      }
+      return shift / light;
+    };
+    let lo = 1;
+    let hi = 2;
+    for (let i = 0; i < 40; i++) {
+      const mid = (lo + hi) / 2;
+      if (toward(mid) < 0.633 - 0.34) lo = mid;
+      else hi = mid;
     }
-    const toward = shift / bright;
 
     return {
-      p1: { type: 'tuple', value: [espy, today] },
-      p2: { type: 'choice', value: chosen(claims) },
-      p3: { type: 'tuple', value: [magnetic / 1.2e4, depth / 1000] },
-      p4: { type: 'tuple', value: [toward, 633 - toward] },
+      p1: { type: 'tuple', value: [espy, dewPoint] },
+      p2: { type: 'tuple', value: [around, parcel] },
+      p3: { type: 'tuple', value: [bottom, glow(bottom) / glow(5800)] },
+      p4: { type: 'tuple', value: [sink, (lo + hi) / 2] },
     };
   },
 };
