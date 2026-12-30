@@ -14,6 +14,11 @@
 
 **用户答复（2026-12-30）**：「照推荐全建」。24 节照第 1 节全建，两节系外行星放在天体物理。大纲当天落盘，层级和 1.1 的表全对得上。下面「请用户过目」「要用户定」的话是答复以前写的。
 
+写到后面几节时已经变了的（压过后面的正文）：
+
+- `virial-theorem` 已写完（5989 字、116 分钟）：锚点 `def-hydrostatic-equilibrium`、`thm-hydrostatic`、`thm-central-pressure`、`thm-virial-particles`（质点版：只受彼此的牛顿引力、位置和速度一直有界、对很长时间平均，速度从质心量）、`thm-virial-gas`（带表面压强一项）、`thm-virial-ideal-gas`、`thm-mean-temperature`、`thm-negative-heat-capacity`、`def-negative-heat-capacity`、`thm-four-thirds`、`thm-pulsation-period`。称重的式子在 `thm-virial-particles` 后面一段。3.3 要改：1979 年说的 2 角秒是横的直径，竖的约 1 角秒，8.2 的「两处不一」销账；莱恩 1870 年的论文没有明写那条规律；3.3 和 3.10 的 156 万开照 135 微赫是 155 万，`solar-neutrinos` 写时重算。用掉了米拉、仙王座 δ、爱丁顿的钟、莱恩和纽康、开尔文 1862 年、把木星点着、蟹状星云照式子算出九亿个太阳。
+- `exoplanet-transits` 已写完（5618 字、109 分钟）：锚点 `def-exoplanet`、`def-transit`、`thm-transit-depth`、`thm-transit-probability`、`thm-transit-density`、`def-hot-jupiter`、`def-occurrence-rate`、`def-ttv`。「热木星」也进了表。3.23 要改：热木星约每 100 颗星一颗，不是「不到一颗」。`stellar-spectra` 的怪行星题可以反过来指本节第 7 题。用掉了斯特鲁维 1952 年和 OGLE-TR-56b、哈勃盯杜鹃座 47、第七颗行星、假行星、1769 年的格林和赫尔、沃克和仙王座 γ、格雷收回的文章。
+
 ## 0. 一页摘要
 
 - **24 节，约 2882 分钟，48.0 小时。** 每节 108 到 128 分钟，分 7 波写。第 18 到 42 层。

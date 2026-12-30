@@ -27,4 +27,103 @@ macros:
     ^{\mathsf{T}}
   \kB: |
     k_{\mathrm{B}}
-glossary: []
+glossary:
+  - id: physics.continuum-mechanics.continuum
+    zh: |
+      连续介质
+    en: |
+      continuum
+    brief: |
+      取得出一种小格，装着极多分子，在气体里还比平均自由程大得多，又比情况明显变化的距离小得多，各处就能配上密度、流速的物质。
+    definedIn: physics.continuum-mechanics.material-derivative
+    anchor: def-continuum
+  - id: physics.continuum-mechanics.material-derivative
+    zh: |
+      物质导数
+    en: |
+      material derivative
+    brief: |
+      跟着流体小块走看到的变化率，${\frac{\mathrm Df}{\mathrm Dt}=\pdv ft+\vb v\cdot\nabla f}$，$\vb v$是流速。
+    definedIn: physics.continuum-mechanics.material-derivative
+    anchor: def-material-derivative
+  - id: physics.continuum-mechanics.pathline
+    zh: |
+      迹线
+    en: |
+      pathline
+    brief: |
+      一个流体小块在一段时间里走过的路。流动随时间变时，一般和流线、脉线都不同。
+    definedIn: physics.continuum-mechanics.material-derivative
+    anchor: def-pathline
+  - id: physics.continuum-mechanics.streakline
+    zh: |
+      脉线
+    en: |
+      streakline
+    brief: |
+      某一刻，把先后经过同一个固定点的流体小块连起来的曲线。烟囱冒出的一条烟就是它。
+    definedIn: physics.continuum-mechanics.material-derivative
+    anchor: def-streakline
+  - id: physics.continuum-mechanics.incompressible-flow
+    zh: |
+      不可压缩流动
+    en: |
+      incompressible flow
+    brief: |
+      跟着每个流体小块走，密度都不变的流动。质量守恒时等于说处处${\divg\vb v=0}$，$\vb v$是流速。各处的密度可以不相等。
+    definedIn: physics.continuum-mechanics.material-derivative
+    anchor: def-incompressible-flow
+  - id: physics.continuum-mechanics.reynolds-transport-theorem
+    zh: |
+      雷诺输运定理
+    en: |
+      Reynolds transport theorem
+    brief: |
+      一团总由同样那些流体组成时，$f$的总量的变化率，等于$\pdv ft$在里面的积分，加上$f\vb v$穿出边界的通量。要求$f$、$\vb v$光滑。
+    definedIn: physics.continuum-mechanics.material-derivative
+    anchor: thm-reynolds-transport
+  - id: physics.continuum-mechanics.surface-tension
+    zh: |
+      表面张力
+    en: |
+      surface tension
+    brief: |
+      温度不变时，把液面慢慢摊大，每多一平方米要做的功。它也是液面对每米边线的拉力，记作$\gamma$。
+    definedIn: physics.continuum-mechanics.surface-tension
+    anchor: def-surface-tension
+  - id: physics.continuum-mechanics.young-laplace-equation
+    zh: |
+      杨-拉普拉斯公式
+    en: |
+      Young–Laplace equation
+    brief: |
+      表面张力$\gamma$处处一样的静止液面，里面比外面的压强高$\gamma(\frac1{R_1}+\frac1{R_2})$。主方向上的半径，圆心在里面的取正。
+    definedIn: physics.continuum-mechanics.surface-tension
+    anchor: thm-young-laplace
+  - id: physics.continuum-mechanics.contact-angle
+    zh: |
+      接触角
+    en: |
+      contact angle
+    brief: |
+      液面碰到固体的地方，从液体里面量，液面和固体表面的夹角。角越小，液体越爱贴着这种固体。
+    definedIn: physics.continuum-mechanics.surface-tension
+    anchor: def-contact-angle
+  - id: physics.continuum-mechanics.capillary-length
+    zh: |
+      毛细长度
+    en: |
+      capillary length
+    brief: |
+      $\sqrt{\frac\gamma{\rho g}}$，$\rho$是液体的密度，水约 2.7 毫米。比它小得多的液面由表面张力定形状，大得多的由重力压平。
+    definedIn: physics.continuum-mechanics.surface-tension
+    anchor: def-capillary-length
+  - id: physics.continuum-mechanics.plateau-rayleigh-instability
+    zh: |
+      普拉托-瑞利失稳
+    en: |
+      Plateau–Rayleigh instability
+    brief: |
+      不计重力的长液柱上，绕轴对称的小起伏只要波长超过液柱的圆周长，就使表面积变小，会自己长大。
+    definedIn: physics.continuum-mechanics.surface-tension
+    anchor: thm-plateau-rayleigh
