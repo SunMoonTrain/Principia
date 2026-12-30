@@ -1,7 +1,7 @@
 // 独立验算 math.statistics.confounding 的 p1–p4（简单题、中等题）。
 // 只按题意计算，不读标准答案；比对在 lib.ts 的 runVerification 里做。
 // 第 1 题：照份额加权算一遍，再按人头造一群船员、逐个数一遍。第 2 题：把题面里的事写成表，逐条问「轮着收」加这件事挡不挡得住。
-// 第 3 题：把两群孩子里父母近视的比例从 0 到 1 全扫一遍，找最大的倍数。第 4 题：按水源分组、照全城人口合起来，再按人头换一种次序算；另把几种常见的错法各算一遍。
+// 第 3 题：把两群孩子里父母近视的比例从 0 到 1 全扫一遍，找最大的倍数。第 4 题：按地势分组、照全城住低处住高处的人口合起来，再把人按原来的格子重新加权算一遍；另把几种常见的错法各算一遍。
 // 单独运行：npx tsx tools/verify/math.statistics.confounding.ts
 
 import { fileURLToPath } from 'node:url';
@@ -18,17 +18,17 @@ interface Claim {
   from: 'mother' | 'ward';
   /** 产房里的东西在两间里是不是一样；说的是产妇时不用 */
   sameInBoth?: boolean;
-  /** 产房里的东西在哪一间更重 */
-  worseIn?: 1 | 2;
+  /** 产房里的东西在哪一间更重；不知道哪一种更害人，写 'unknown' */
+  worseIn?: 1 | 2 | 'unknown';
 }
 
 export const verification: Verification = {
   lesson: 'math.statistics.confounding',
   notes: {
     p1: '船员男 192/862、女 20/23，照三等舱 510 男、196 女加权，得 40.23%；另按 706 个人逐个加。不调（24）、只把男女对半（55）、照总人数反着加都判错',
-    p2: '两间死亡率 9.92%、3.88%，一诊室高。瘴气、生孩子凶险两间一样，解释不了差别；太挤的方向反了；身子弱由日子摊平；只有铃声在一诊室更重，挡不掉。只有 E',
+    p2: '两间死亡率 9.92%、3.88%，一诊室高。瘴气两间一样，解释不了差别；太挤的方向反了（二诊室常满床）；身子弱由轮着收摊平；姿势、铃声两间不同，又没有数据说哪一样害人，挡不掉。D、E',
     p3: '父母不近视 225/1625、近视 546/1848；两群里父母近视的比例各从 0 扫到 1，最大的倍数在一群全近视、一群全不近视时取到，2.134 倍。5.5 倍、两组优势比 2.6 倍都判错',
-    p4: '低处 92.0、高处 40.2，粗的倍数 2.29；照全城 62.1 万、165.8 万合起来 70.9 对 54.9，得 1.291。照低处人口（1.21）、照高处人口（1.40）、两组对半（1.23）都不该判对',
+    p4: '河水 114.8、别处 41.5，粗的倍数 2.77；照全城低处 93.6 万、高处 134.3 万合起来 106.6 对 44.6，得 2.391。照喝河水的人（2.17）、照喝别处水的人（2.49）的地势份额、两档对半（2.35）、不分组（2.8）、按水源分组的 1.3 取一位小数都判错；题面引的 2.8、2.3、1.3 也各核一遍',
   },
   compute() {
     // ---- p1 ----
@@ -50,16 +50,16 @@ export const verification: Verification = {
     const mortality = [1989 / 20042, 691 / 17791];
     if (!(mortality[0] > mortality[1])) throw new Error('p2：一诊室应该更高');
     const claims: Claim[] = [
-      { from: 'ward', sameInBoth: true }, // 瘴气：紧挨着，一年到头都收人
-      { from: 'ward', sameInBoth: false, worseIn: 2 }, // 太挤：二诊室更挤
+      { from: 'ward', sameInBoth: true }, // 瘴气：两间紧挨着
+      { from: 'ward', sameInBoth: false, worseIn: 2 }, // 太挤：二诊室常常满床
       { from: 'mother' }, // 产妇自己身子弱
-      { from: 'ward', sameInBoth: true }, // 生孩子本来就凶险
+      { from: 'ward', sameInBoth: false, worseIn: 'unknown' }, // 姿势：一诊室仰着，二诊室侧着
       { from: 'ward', sameInBoth: false, worseIn: 1 }, // 铃声：只在一诊室
     ];
-    // 轮着收：产妇身上的东西两间一样多。产房里的东西要解释「一诊室高」，就得两间不同，而且一诊室更重
-    const survives = (c: Claim): boolean => c.from === 'ward' && c.sameInBoth === false && c.worseIn === 1;
+    // 轮着收：产妇身上的东西两间一样多。产房里的东西要解释「一诊室高」，就得两间不同，而且不是二诊室更重
+    const survives = (c: Claim): boolean => c.from === 'ward' && c.sameInBoth === false && c.worseIn !== 2;
     const left = claims.flatMap((c, i) => (survives(c) ? [i + 1] : []));
-    if (left.length !== 1) throw new Error(`p2：剩下 ${left.length} 条`);
+    if (left.length !== 2) throw new Error(`p2：剩下 ${left.length} 条`);
 
     // ---- p3 ----
     const none = 225 / 1625;
@@ -82,19 +82,34 @@ export const verification: Verification = {
       low: { city: { pop: 57.3, rate: 116 }, other: { pop: 36.3, rate: 54 } },
       high: { city: { pop: 4.8, rate: 100 }, other: { pop: 129.5, rate: 38 } },
     };
-    const crudeRate = (r: typeof table.low): number => (r.city.pop * r.city.rate + r.other.pop * r.other.rate) / (r.city.pop + r.other.pop);
-    const crudeRatio = crudeRate(table.low) / crudeRate(table.high);
-    if (crudeRatio.toFixed(1) !== '2.3') throw new Error(`p4：不分水源的倍数是 ${crudeRatio}`);
-    const merged = (r: typeof table.low, wCity: number, wOther: number): number => (r.city.rate * wCity + r.other.rate * wOther) / (wCity + wOther);
-    const ratio = (wCity: number, wOther: number): number => merged(table.low, wCity, wOther) / merged(table.high, wCity, wOther);
-    const wCity = table.low.city.pop + table.high.city.pop;
-    const wOther = table.low.other.pop + table.high.other.pop;
-    const p4 = ratio(wCity, wOther);
-    // 换一种次序：全城的人都住低处、都住高处，各死多少人
-    const deaths = (r: typeof table.low): number => wCity * r.city.rate + wOther * r.other.rate;
-    if (!near(deaths(table.low) / deaths(table.high), p4)) throw new Error('p4：两种算法不合');
-    if (!judgedRight(1.3, p4, 0.05)) throw new Error('p4：照题面取整会判错');
-    const wrongs = { 照低处人口: ratio(57.3, 36.3), 照高处人口: ratio(4.8, 129.5), 两组对半: ratio(1, 1), 不分组: crudeRatio };
+    type Water = 'city' | 'other';
+    type Level = 'low' | 'high';
+    const waters: Water[] = ['city', 'other'];
+    const levels: Level[] = ['low', 'high'];
+    const sum = (xs: number[]): number => xs.reduce((s, x) => s + x, 0);
+    // 题面引的三个倍数：不分地势 2.8，不分水源 2.3，按水源分组以后地势只剩 1.3
+    const crudeWater = (w: Water): number => sum(levels.map((l) => table[l][w].pop * table[l][w].rate)) / sum(levels.map((l) => table[l][w].pop));
+    const crudeLevel = (l: Level): number => sum(waters.map((w) => table[l][w].pop * table[l][w].rate)) / sum(waters.map((w) => table[l][w].pop));
+    const crudeRatio = crudeWater('city') / crudeWater('other');
+    if (crudeRatio.toFixed(1) !== '2.8') throw new Error(`p4：不分地势的倍数是 ${crudeRatio}`);
+    if ((crudeLevel('low') / crudeLevel('high')).toFixed(1) !== '2.3') throw new Error('p4：不分水源的倍数不是 2.3');
+    const popWater = (w: Water): number => sum(levels.map((l) => table[l][w].pop));
+    const byWater = (l: Level): number => sum(waters.map((w) => popWater(w) * table[l][w].rate));
+    const levelRatio = byWater('low') / byWater('high');
+    if (levelRatio.toFixed(1) !== '1.3') throw new Error(`p4：按水源分组以后地势的倍数是 ${levelRatio}`);
+    // 按地势分组，照给定的低处、高处份额合起来
+    const ratio = (wLow: number, wHigh: number): number =>
+      (table.low.city.rate * wLow + table.high.city.rate * wHigh) / (table.low.other.rate * wLow + table.high.other.rate * wHigh);
+    const popLevel = (l: Level): number => sum(waters.map((w) => table[l][w].pop));
+    const p4 = ratio(popLevel('low'), popLevel('high'));
+    // 换一种办法：每一格的人乘上「这一档地势里喝这种水的占几成」的倒数，再直接比两种水的死亡率
+    const reweighted = (w: Water): number => {
+      const cells = levels.map((l) => ({ weight: table[l][w].pop / (table[l][w].pop / popLevel(l)), rate: table[l][w].rate }));
+      return sum(cells.map((c) => c.weight * c.rate)) / sum(cells.map((c) => c.weight));
+    };
+    if (!near(reweighted('city') / reweighted('other'), p4)) throw new Error('p4：两种算法不合');
+    if (!judgedRight(2.4, p4, 0.05)) throw new Error('p4：照题面取整会判错');
+    const wrongs = { 照喝河水的人: ratio(57.3, 4.8), 照喝别处水的人: ratio(36.3, 129.5), 两档对半: ratio(1, 1), 不分组: crudeRatio, 按水源分组: levelRatio };
     for (const [name, wrong] of Object.entries(wrongs)) if (judgedRight(Number(wrong.toFixed(1)), p4, 0.05)) throw new Error(`p4：${name} ${wrong} 会判对`);
 
     return {
