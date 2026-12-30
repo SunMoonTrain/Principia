@@ -68,7 +68,7 @@ status: reviewed
 头一种，拿气球、卫星带一只小探测器上去就接得住。末一种怎么办？拿地球的大气当探测器。
 
 ::anchor{id="def-air-shower"}
-一个高能粒子撞碎空气里的原子核，碎片带着能量往前飞，又撞碎别的。这样一级一级分下去，变成同时落下的一大片粒子，叫作空气簇射（air shower）。
+一个高能粒子撞碎空气里的原子核，碎片带着能量往前飞，又撞碎别的。这样一级一级分下去，变成同时落下的一大片粒子，叫作空气簇射（air shower）。能量大十倍，它只钻得深一点，道理见[簇射与探测器](lesson:physics.nuclear-particle-physics.particle-showers#thm-shower-maximum)。
 
 读法：一块石头砸下去，溅起一大片。看溅起多少，就知道石头多重。
 

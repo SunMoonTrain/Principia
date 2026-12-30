@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 350" width="660" height="350" font-size="14" fill="currentColor">
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <line x1="50" y1="280" x2="310" y2="280" />
+    <line x1="50" y1="280" x2="50" y2="50" />
+    <line x1="50" y1="280" x2="50" y2="286" />
+    <line x1="134" y1="280" x2="134" y2="286" />
+    <line x1="218" y1="280" x2="218" y2="286" />
+    <line x1="302" y1="280" x2="302" y2="286" />
+    <line x1="44" y1="200" x2="50" y2="200" />
+    <line x1="44" y1="120" x2="50" y2="120" />
+  </g>
+  <text x="50" y="303" text-anchor="middle">0</text>
+  <text x="134" y="303" text-anchor="middle">20</text>
+  <text x="218" y="303" text-anchor="middle">40</text>
+  <text x="302" y="303" text-anchor="middle">60</text>
+  <text x="40" y="205" text-anchor="end">10</text>
+  <text x="40" y="125" text-anchor="end">20</text>
+  <text x="180" y="332" text-anchor="middle">厚度（克每平方厘米）</text>
+  <path d="M 50 251.2 C 51.9 242 57.4 215.2 61.3 196 C 65.3 176.8 69.9 152.4 73.9 136 C 78 119.6 81.6 107.5 85.7 97.6 C 89.8 87.7 92.8 81.5 98.3 76.8 C 104.5 71.8 113 69.4 121.4 69.4 C 130 69.4 136.5 73.5 147.9 80.8 C 160.8 88.7 180.3 106.3 196.6 116.8 C 212.9 127.3 229.4 135.5 245.7 144 C 262 152.5 286.3 164 294.4 168" stroke-width="2" fill="none" style="stroke: var(--accent, #2563eb)" />
+  <path d="M 50 251.2 C 53 243.7 62 220.1 68.1 206.4 C 74.1 192.7 77.4 181.3 86.1 168.8 C 94.8 156.3 108.7 140.3 120.1 131.2 C 131.6 122.1 143.7 118 155 114.4 C 166.3 110.8 175.9 108.9 187.8 109.6 C 199.7 110.3 220 116.9 226.4 118.4" stroke-width="2" fill="none" style="stroke: var(--good, #15803d)" stroke-dasharray="7 4" />
+  <circle cx="50" cy="256" r="4" style="fill: var(--accent, #2563eb)" />
+  <circle cx="61.3" cy="200.8" r="4" style="fill: var(--accent, #2563eb)" />
+  <circle cx="73.9" cy="136.8" r="4" style="fill: var(--accent, #2563eb)" />
+  <circle cx="98.3" cy="75.2" r="4" style="fill: var(--accent, #2563eb)" />
+  <circle cx="147.9" cy="80" r="4" style="fill: var(--accent, #2563eb)" />
+  <circle cx="196.6" cy="117.6" r="4" style="fill: var(--accent, #2563eb)" />
+  <circle cx="245.7" cy="139.2" r="4" style="fill: var(--accent, #2563eb)" />
+  <circle cx="294.4" cy="170.4" r="4" style="fill: var(--accent, #2563eb)" />
+  <rect x="46" y="252" width="8" height="8" style="fill: var(--good, #15803d)" />
+  <rect x="64.1" y="204" width="8" height="8" style="fill: var(--good, #15803d)" />
+  <rect x="82.1" y="159.2" width="8" height="8" style="fill: var(--good, #15803d)" />
+  <rect x="116.1" y="126.4" width="8" height="8" style="fill: var(--good, #15803d)" />
+  <rect x="151" y="116" width="8" height="8" style="fill: var(--good, #15803d)" />
+  <rect x="187.1" y="101.6" width="8" height="8" style="fill: var(--good, #15803d)" />
+  <rect x="222.4" y="117.6" width="8" height="8" style="fill: var(--good, #15803d)" />
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <line x1="380" y1="280" x2="640" y2="280" />
+    <line x1="380" y1="280" x2="380" y2="50" />
+    <line x1="380" y1="280" x2="380" y2="286" />
+    <line x1="434" y1="280" x2="434" y2="286" />
+    <line x1="488" y1="280" x2="488" y2="286" />
+    <line x1="542" y1="280" x2="542" y2="286" />
+    <line x1="596" y1="280" x2="596" y2="286" />
+    <line x1="374" y1="200" x2="380" y2="200" />
+    <line x1="374" y1="120" x2="380" y2="120" />
+  </g>
+  <text x="380" y="303" text-anchor="middle">0</text>
+  <text x="434" y="303" text-anchor="middle">2</text>
+  <text x="488" y="303" text-anchor="middle">4</text>
+  <text x="542" y="303" text-anchor="middle">6</text>
+  <text x="596" y="303" text-anchor="middle">8</text>
+  <text x="370" y="205" text-anchor="end">10</text>
+  <text x="370" y="125" text-anchor="end">20</text>
+  <text x="510" y="332" text-anchor="middle">厚度（辐射长度）</text>
+  <path d="M 380 251.2 C 381.9 242 387.4 215.2 391.4 196 C 395.5 176.8 400.1 152.4 404.2 136 C 408.3 119.6 411.9 107.5 416 97.6 C 420.1 87.7 423.2 81.5 428.7 76.8 C 435 71.8 443.6 69.4 452.1 69.4 C 460.7 69.4 467.3 73.5 478.8 80.8 C 491.8 88.7 511.5 106.3 527.9 116.8 C 544.4 127.3 561.1 135.5 577.5 144 C 594 152.5 618.5 164 626.7 168" stroke-width="2" fill="none" style="stroke: var(--accent, #2563eb)" />
+  <path d="M 380 251.2 C 381.4 243.7 385.6 220.1 388.4 206.4 C 391.2 192.7 392.7 181.3 396.8 168.8 C 400.8 156.3 407.2 140.3 412.6 131.2 C 417.9 122.1 423.5 118 428.8 114.4 C 434 110.8 438.5 108.9 444 109.6 C 449.5 110.3 458.9 116.9 461.9 118.4" stroke-width="2" fill="none" style="stroke: var(--good, #15803d)" stroke-dasharray="7 4" />
+  <circle cx="380" cy="256" r="4" style="fill: var(--accent, #2563eb)" />
+  <circle cx="391.4" cy="200.8" r="4" style="fill: var(--accent, #2563eb)" />
+  <circle cx="404.2" cy="136.8" r="4" style="fill: var(--accent, #2563eb)" />
+  <circle cx="428.7" cy="75.2" r="4" style="fill: var(--accent, #2563eb)" />
+  <circle cx="478.8" cy="80" r="4" style="fill: var(--accent, #2563eb)" />
+  <circle cx="527.9" cy="117.6" r="4" style="fill: var(--accent, #2563eb)" />
+  <circle cx="577.5" cy="139.2" r="4" style="fill: var(--accent, #2563eb)" />
+  <circle cx="626.7" cy="170.4" r="4" style="fill: var(--accent, #2563eb)" />
+  <rect x="376" y="252" width="8" height="8" style="fill: var(--good, #15803d)" />
+  <rect x="384.4" y="204" width="8" height="8" style="fill: var(--good, #15803d)" />
+  <rect x="392.8" y="159.2" width="8" height="8" style="fill: var(--good, #15803d)" />
+  <rect x="408.6" y="126.4" width="8" height="8" style="fill: var(--good, #15803d)" />
+  <rect x="424.8" y="116" width="8" height="8" style="fill: var(--good, #15803d)" />
+  <rect x="441.5" y="101.6" width="8" height="8" style="fill: var(--good, #15803d)" />
+  <rect x="457.9" y="117.6" width="8" height="8" style="fill: var(--good, #15803d)" />
+  <text x="14" y="34">同时响的次数</text>
+  <text x="150" y="62">铅</text>
+  <text x="232" y="98">铁</text>
+  <text x="482" y="62">铅</text>
+  <text x="418" y="155">铁</text>
+</svg>
