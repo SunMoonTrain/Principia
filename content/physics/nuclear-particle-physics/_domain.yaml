@@ -108,7 +108,7 @@ glossary:
     en: |
       muonic atom
     brief: |
-      一个电子换成 μ 子的原子。μ 子重 207 倍，轨道按同样的倍数缩小，所以能级对核的大小灵敏得多。
+      一个电子换成 μ 子的原子。μ 子的质量约是电子的 207 倍，轨道半径约是电子的$\frac1{200}$，所以能级对核的大小灵敏得多。
     definedIn: physics.nuclear-particle-physics.nuclear-density
     anchor: def-muonic-atom
   - id: physics.nuclear-particle-physics.neutron-skin
