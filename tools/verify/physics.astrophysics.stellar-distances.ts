@@ -53,25 +53,28 @@ function steepness(points: { P: number; m: number }[]): number {
 export const verification: Verification = {
   lesson: 'physics.astrophysics.stellar-distances',
   notes: {
-    p1: '取横着的底边 42.1 个日地距离，两头看同一颗星的方向用 atan2 相减，二分距离使方向差 32.4 角秒，再除以一秒差距。常见错法：用 47 得 1.45，用倒数 1/32.4 得 0.0309，把 32.4 当成来回的全长得 2.60，容差都分得开',
-    p2: '同一盏灯，看上去 22.4 等和 23.9 等各由球面上的能流二分出距离，相除；速率不变，年龄跟着距离放大同样倍数。常见错法：1.5 等直接当 1.5 倍、忘开方 3.98 倍、方向反了 0.50 倍，都分得开',
+    p1: '（1）取横着的底边 42.0 个日地距离，两头看同一颗星的方向用 atan2 相减，二分距离使方向差 32.4 角秒，再除以一秒差距。（2）星放在这个距离上，二分底边使方向差正好 1 角分。常见错法：用 47 得 1.45 和 87，用倒数 1/32.4 得 0.0309，把 32.4 当成来回的全长得 2.60，容差都分得开',
+    p2: '同一盏灯，看上去 22.4 等和 23.9 等各由球面上的能流二分出距离，相除；速率不变，年龄跟着距离放大同样倍数；（3）造父变星的能流不变，二分出放在哈勃的距离上要多大的光度才有同样的能流，再和真的光度相除。常见错法：1.5 等直接当 1.5 倍、忘开方 3.98 倍、方向反了 0.50 倍、（3）漏了平方 0.50，都分得开',
     p3: '（1）把星放在使来回晃动正好 1 角分的距离上，量 1 角分的圆面有多宽；星更远，晃得更小，直径还要更大，所以是下限。（2）把太阳直径的星放到圆面正好 1 角分的距离上，用坐标算地球在轨道两头看它的方向差。常见错法（底边只取一个日地距离）得 107.5 和 1.79，分得开',
-    p4: '拿莱维特的二十五颗：各项照选项改最亮、最暗，重取平均、重新拟合。A、C、E 的斜率一点不变；B 只变百分之一以下（见脚本）；D 用三种「越暗亮得越多」的改法，斜率都明显变小',
+    p4: '拿莱维特的二十五颗：各项照选项改最亮、最暗，重取平均、重新拟合。A、B、C、E 的斜率一点不变；D 给每颗的能流都加同一份底光（抵得上 16 到 19 等的星，各试一次），斜率都变小',
   },
 
   compute() {
     // ---------- p1 ----------
-    const inAu = bisectN((d) => swing(42.1, d) - 32.4 * arcsec, 1e3, 1e8, 100);
-    const p1 = agree(inAu / pcInAu, 42.1 / 32.4, 'p1：小角近似', 1e-7);
+    const inAu = bisectN((d) => swing(42.0, d) - 32.4 * arcsec, 1e3, 1e8, 100);
+    const p1 = agree(inAu / pcInAu, 42.0 / 32.4, 'p1：小角近似', 1e-7);
+    const needed = agree(bisectN((b) => swing(b, inAu) - deg / 60, 1, 1e4, 100), 60 * p1, 'p1（2）：底边和角成正比', 1e-6);
     check(Math.abs(47 / 32.4 / p1 - 1) > 0.1, 'p1：错用斜着的 47，差得远');
 
     // ---------- p2 ----------
     const ratio = distanceOf(1, 23.9) / distanceOf(1, 22.4);
     const age = 20 * ratio;
     check(ratio > 1, 'p2：更暗就更远');
-    // 灯的光度被当成了真的几分之一：能流不变，光度按倍数改，距离按同样的倍数改回来
-    const wrongL = 1 / ratio ** 2;
-    agree(distanceOf(wrongL, 23.9) * ratio, distanceOf(1, 23.9), 'p2：光度标低，距离就偏近', 1e-9);
+    // 造父变星的能流不变。真的距离取 1、真的光度取 1，二分出放在哈勃的距离上要多大的光度才有同样的能流
+    const seen = 1 / (4 * Math.PI);
+    const near = 1 / ratio;
+    const fraction = bisectN((L) => L / (4 * Math.PI * near * near) - seen, 1e-3, 1e3, 100);
+    agree(fraction, fluxOf(1.5), 'p2（3）：和 1.5 等合的倍数一样', 1e-9);
     check(age > 35, 'p2：改过以后，宇宙比地球老');
 
     // ---------- p3 ----------
@@ -96,36 +99,24 @@ export const verification: Verification = {
     const raw = fit((m) => m);
     agree(raw, 2.03, 'p4：原来的斜率', 0.003);
     const dust = fit((m) => magOf(0.7 * fluxOf(m)));
-    // 邻星和「它自己的平均」一样亮：平均取星等的平均、能流的平均，各算一次
-    const twin = fit((m, mean) => magOf(fluxOf(m) + fluxOf(mean)));
-    const twinFlux = steepness(leavitt.map(([P, hi, lo]) => {
-      const f = (fluxOf(hi) + fluxOf(lo)) / 2;
-      return { P, m: (magOf(fluxOf(hi) + f) + magOf(fluxOf(lo) + f)) / 2 };
-    }));
-    // 平均若照能流取，邻星正好使能流加倍，斜率一点不变
-    const meanFlux = steepness(leavitt.map(([P, hi, lo]) => ({ P, m: magOf((fluxOf(hi) + fluxOf(lo)) / 2) })));
-    const meanFluxTwin = steepness(leavitt.map(([P, hi, lo]) => ({ P, m: magOf(fluxOf(hi) + fluxOf(lo)) })));
-    agree(meanFluxTwin, meanFlux, 'p4B：平均照能流取，斜率不变', 1e-9);
+    const twin = fit((m) => magOf(2 * fluxOf(m)));
     const hours = fit((m) => m, 24);
-    // 越暗的星读得越亮：从 12 等起每暗一等多亮 5%、10%，或者照平方加
-    const film = [
-      fit((m) => m - 0.05 * (m - 11)),
-      fit((m) => m - 0.1 * (m - 11)),
-      fit((m) => m - 0.02 * (m - 11) ** 2),
-    ];
+    // 每颗都多算进同样一份能流，抵得上一颗 16、17、18、19 等的星
+    const film = [16, 17, 18, 19].map((g) => fit((m) => magOf(fluxOf(m) + fluxOf(g))));
     const zero = fit((m) => m - 0.4);
     const moved = (s: number) => Math.abs(s - raw) > 0.03;
-    if (process.argv.includes('--show')) console.log({ raw, dust, twin, twinFlux, hours, film, zero });
+    if (process.argv.includes('--show')) console.log({ raw, dust, twin, hours, film, zero });
     check(film.every((s) => s < raw), 'p4D：都偏小，和题面说的方向一致');
     agree(dust, raw, 'p4A', 1e-9);
     agree(hours, raw, 'p4C', 1e-9);
     agree(zero, raw, 'p4E', 1e-9);
-    check(!moved(twinFlux), 'p4B：两种取法都几乎不变');
+    agree(twin, raw, 'p4B', 1e-9);
+    check(Math.abs(magOf(fluxOf(12) + fluxOf(17)) - 12) < 0.02 && Math.abs(fluxOf(17) / fluxOf(16) - 0.4) < 0.01, 'p4：解答里的百分之一和四成');
     const p4 = chosen([moved(dust), moved(twin), moved(hours), film.every(moved), moved(zero)]);
 
     return {
-      p1: { type: 'number', value: p1 },
-      p2: { type: 'tuple', value: [ratio, age] },
+      p1: { type: 'tuple', value: [p1, needed] },
+      p2: { type: 'tuple', value: [ratio, age, fraction] },
       p3: { type: 'tuple', value: [least, degrees] },
       p4: { type: 'choice', value: p4 },
     };

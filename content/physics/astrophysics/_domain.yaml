@@ -91,6 +91,6 @@ glossary:
     en: |
       interstellar extinction
     brief: |
-      星光在路上被星际尘埃吸收、散射，看上去变暗。蓝光被挡得比红光多，所以星还会变红。不扣掉它，距离就估得太远。
+      星光在路上被星际尘埃吸收、散射，看上去变暗。蓝光被挡得比红光多，所以星还会变红。不扣掉它，由亮暗定的距离就太远。
     definedIn: physics.astrophysics.stellar-distances
     anchor: def-extinction
