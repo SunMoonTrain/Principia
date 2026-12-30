@@ -264,7 +264,7 @@ $h!$和$p$互素，可以约去，得${a^h\equiv(-1)^m\pmod p}$。由欧拉判�
 
 边界情况：${a=1}$时，余数就是 1 到$h$，没有一个过半，${m=0}$。${a=-1}$时，余数全都过半，${m=h}$，又得到${\left(\frac{-1}p\right)=(-1)^{\frac{p-1}2}}$。
 
-高斯在 1808 年的一篇论文里用它证明二次互反律。代数里还有一条同名的[高斯引理](lesson:math.abstract-algebra.irreducibility#thm-gauss-lemma)，说的是整系数多项式的乘积。两条只是名字一样，讲的不是一回事。
+高斯在 1808 年的一篇论文里用它证明:term[二次互反律]{id="math.number-theory.quadratic-reciprocity"}（quadratic reciprocity）。代数里还有一条同名的[高斯引理](lesson:math.abstract-algebra.irreducibility#thm-gauss-lemma)，说的是整系数多项式的乘积。两条只是名字一样，讲的不是一回事。
 
 ### 2 什么时候是平方
 
