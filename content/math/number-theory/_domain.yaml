@@ -229,3 +229,30 @@ glossary:
       佩尔方程$x^2-dy^2=1$的正整数解里$x$最小的一组，$d$是正整数，不是平方数。这一组的$y$也最小。
     definedIn: math.number-theory.periodic-continued-fractions
     anchor: def-fundamental-solution
+  - id: math.number-theory.elliptic-curve
+    zh: |
+      椭圆曲线
+    en: |
+      elliptic curve
+    brief: |
+      曲线$y^2=x^3+ax+b$添上无穷远点$O$，要求$4a^3+27b^2\ne0$，也就是右边没有重根。它不是椭圆。
+    definedIn: math.number-theory.elliptic-curves
+    anchor: def-elliptic-curve
+  - id: math.number-theory.congruent-number
+    zh: |
+      同余数
+    en: |
+      congruent number
+    brief: |
+      能当直角三角形面积的正整数，三角形的三条边长都要是有理数。例如 5 和 6。和同余没有关系。
+    definedIn: math.number-theory.elliptic-curves
+    anchor: def-congruent-number
+  - id: math.number-theory.elliptic-curve-rank
+    zh: |
+      椭圆曲线的秩
+    en: |
+      rank of an elliptic curve
+    brief: |
+      椭圆曲线上互相独立的有理点最多能取多少个。秩是 0，恰好就是有理点只有有限个。
+    definedIn: math.number-theory.elliptic-curves
+    anchor: def-rank
