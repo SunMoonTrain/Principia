@@ -565,6 +565,6 @@ glossary:
     en: |
       Griffith criterion
     brief: |
-      很尖的裂纹要自己往前走，能量释放率必须不小于断裂能。到手的不够付，它就不走。
+      很尖的裂纹停着，载荷又不来回变，它要自己起步，能量释放率必须不小于断裂能。
     definedIn: physics.continuum-mechanics.griffith-cracks
     anchor: thm-griffith-criterion

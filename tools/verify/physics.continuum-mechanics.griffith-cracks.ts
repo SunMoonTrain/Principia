@@ -1,8 +1,8 @@
 // 独立验算 physics.continuum-mechanics.griffith-cracks 的 p1–p4（简单题、中等题）。
-// 不套讲解里的 πσ²a/E、4σa/E 和 √(2Eγ/πa)：
+// 不套讲解里的 1+2√(a/ρ)、πσ²a/E、4σa/E 和 √(2Eγ/πa)：
 // 裂纹切成许多小段，每段张开多少由「裂开的两面上不受力」这一组方程解出来（一段均匀张开的缝在旁边造成的应力是已知的弹性解），
 // 放出的能量由张开的面积算，再让裂纹长一点点、比前后两次的能量，得到走一平方米到手多少。
-// 揭胶带看拉着的那一头在平面上走了多远；水和空气一小步一小步地胀。
+// 椭圆孔尖端的应力由孔边不受力解复势得到。揭胶带看拉着的那一头在平面上走了多远；水和空气一小步一小步地胀。
 // 单独运行：npx tsx tools/verify/physics.continuum-mechanics.griffith-cracks.ts
 
 import { fileURLToPath } from 'node:url';
@@ -40,45 +40,51 @@ function critical(stress: number, price: number, guess: number): number {
   return Math.exp(logged);
 }
 
-/** 裂纹正前方离尖头 distance 处的应力（全长 1，远处 1）。 */
-function ahead(distance: number): number {
-  const n = 400;
-  const half = 1 / n / 2;
-  return opening(1, n).reduce((sum, d, j) => {
-    const x = 0.5 + distance - ((2 * j + 1) * half - 0.5);
-    return sum - (d * (1 / (x + half) - 1 / (x - half))) / (4 * Math.PI);
-  }, 1);
+/**
+ * 椭圆孔尖端的应力（远处竖着拉，应力 1）。横着的半长 a，尖端曲率半径 rho。
+ * 把孔外面的平面映到单位圆外面：z = R(ζ + m/ζ)。两个复势的系数当未知数，由「孔边不受力」解出来，不用现成的倍数公式。
+ */
+function tipStress(a: number, rho: number): number {
+  const b = Math.sqrt(a * rho); // 椭圆尖端的曲率半径是 b²/a
+  const m = (a - b) / (a + b); // R 取 1
+  const terms = 6;
+  const points = 60;
+  // φ = ζ/4 + Σ p_n ζ^-n，z'ψ = ζ/2 + q_0 + Σ q_n ζ^-n；孔边：φ·conj(z') + z·conj(φ') + conj(z'ψ) = K·conj(z')
+  const count = 2 * terms + 2;
+  const rows: number[][] = [];
+  const rhs: number[] = [];
+  for (let k = 0; k < points; k++) {
+    const t = (2 * Math.PI * (k + 0.5)) / points;
+    // 单位圆上 ζ^n = cos nt + i sin nt；下面按实部、虚部各列一条
+    for (const wave of [Math.cos, Math.sin]) {
+      const at = (n: number): number => wave(n * t);
+      const row = new Array<number>(count).fill(0);
+      for (let n = 1; n <= terms; n++) {
+        // p_n ζ^-n · (1 - mζ²) + (ζ + m/ζ) · (-n p_n ζ^{n+1})
+        row[n - 1] = at(-n) - m * at(2 - n) - n * (at(n + 2) + m * at(n));
+        row[terms + n - 1] = at(n);
+      }
+      row[2 * terms] = at(0);
+      row[2 * terms + 1] = -(at(0) - m * at(2));
+      rows.push(row);
+      // 已知的部分：ζ/4·(1 - mζ²) + (ζ + m/ζ)/4 + ζ^-1/2
+      rhs.push(-((at(1) - m * at(3)) / 4 + (at(1) + m * at(-1)) / 4 + at(-1) / 2));
+    }
+  }
+  const normal = Array.from({ length: count }, (_, i) =>
+    Array.from({ length: count }, (_unused, j) => rows.reduce((sum, r) => sum + r[i] * r[j], 0) + (i === j ? 1e-12 : 0)),
+  );
+  const x = solveLinear(normal, Array.from({ length: count }, (_, i) => rows.reduce((sum, r, k) => sum + r[i] * rhs[k], 0)));
+  const residual = Math.max(...rows.map((r, k) => Math.abs(r.reduce((sum, c, i) => sum + c * x[i], 0) - rhs[k])));
+  check(residual < 1e-6, '孔边不受力');
+  // 孔边沿着边的应力是 4Re(φ'/z')，尖端在 ζ = 1
+  const slope = 0.25 - x.slice(0, terms).reduce((sum, p, i) => sum + (i + 1) * p, 0);
+  return (4 * slope) / (1 - m);
 }
 
-function bell(): number[] {
-  const price = gain(1, 1); // 全长 1、应力 1 正好跑得动
-  const chosen: number[] = [];
-
-  // A：长不变、尖头照旧。缝宽没有进这笔账（多挖掉一点料，板只会更软），要的拉力不会变大
-  const needed = bisectN((s) => gain(1, s) - price, 0.5, 2, 40);
-  if (needed > 1.02) chosen.push(1);
-
-  // B：尖头前面越近应力越大，没有上限；圆孔边上是有限的数（扁孔两头的圆越大越小，取半径是半长的 1%、10%）
-  const near = [0.04, 0.01].map(ahead);
-  check(near[1] > 1.6 * near[0], '离尖头越近越大');
-  const edge = (radius: number): number => 1 + 2 * Math.sqrt(0.5 / radius);
-  if (edge(0.005) > edge(0.05) && Number.isFinite(edge(0.005))) chosen.push(2);
-
-  // C：从前没事只说明从前不够付。取从前是八成的裂纹，长一倍就够了
-  const before = gain(0.8, 1) < price;
-  const after = gain(1.6, 1) < price;
-  if (!before || after) chosen.push(3);
-
-  // D：应力减半，容得下的全长变成几倍
-  const longer = critical(0.5, price, 2);
-  agree(longer, 4, '应力减半', 2e-3);
-  if (Math.abs(longer - 4) < 0.05) chosen.push(4);
-
-  // E：壁厚 t，到手和要付的都乘 t
-  const thick = (t: number): number =>
-    bisectN((s) => gain(Math.exp(s), 1) * t - price * t, Math.log(0.3), Math.log(5), 40);
-  if (Math.abs(Math.exp(thick(2)) / Math.exp(thick(1)) - 2) < 0.05) chosen.push(5);
-  return chosen;
+function bell(): number {
+  agree(tipStress(1, 1), 3, '圆孔', 1e-6);
+  return tipStress(24.5 / 2, 0.5 / 2);
 }
 
 /** 裂口从 0 走到 1，胶带揭开的一头被拉着往 angle 方向走，手沿自己的方向走了多远。 */
@@ -98,41 +104,45 @@ function tape(): number {
   return paid / handTravel(0);
 }
 
-/** 泡上全长 0.54 英寸、482 磅每平方英寸，定出要付的数，再算棒（微米）、丝（纳米）里的全长。 */
+/** 泡上全长 0.54 英寸、482 磅每平方英寸，定出要付的数，再算棒（微米）、丝（纳米）里的全长，和棒里那条是细丝直径的几倍。 */
 function hidden(): number[] {
   const price = gain(0.54, 482);
   const rod = critical(24900, price, 2e-4);
   const fibre = critical(491000, price, 5e-7);
-  return [rod * 25.4e3, fibre * 25.4e6];
+  return [rod * 25.4e3, fibre * 25.4e6, rod / 0.00013];
 }
 
-/** 水一小步一小步地降压，胀出多少升；空气一小步一小步地胀，剩百分之几。 */
+/** 水、空气从 1.56 个大气压一小步一小步地松回 1 个大气压，把高出来的压强乘每一小步胀出的体积加起来：焦、兆焦。 */
 function tank(): number[] {
-  const atmosphere = 1.013e5;
+  const outside = 1.013e5;
   const steps = 200000;
-  let water = 100;
-  // 体积模量照定义用原来的体积；按每一步当时的体积算只差十万分之一
-  for (let i = 0; i < steps; i++) water += (100 * ((0.56 * atmosphere) / steps)) / 2.2e9;
-
-  let pressure = 1.56;
+  const drop = (0.56 * outside) / steps;
+  let water = 0;
+  let air = 0;
+  let volume = 100;
+  let pressure = 1.56 * outside;
   for (let i = 0; i < steps; i++) {
-    const volume = 100 + (i + 0.5) / steps;
-    pressure -= (pressure / volume) * (1 / steps); // 冷热不变，压强乘体积不变
+    const excess = pressure - drop / 2 - outside;
+    water += excess * ((100 * drop) / 2.2e9); // 压强掉 drop，水胀出这么多
+    const next = (volume * pressure) / (pressure - drop); // 冷热不变，压强乘体积不变
+    air += excess * (next - volume);
+    volume = next;
+    pressure -= drop;
   }
-  return [(water - 100) * 1000, ((pressure - 1) / 0.56) * 100];
+  return [water, air / 1e6];
 }
 
 export const verification: Verification = {
   lesson: 'physics.continuum-mechanics.griffith-cracks',
   notes: {
-    p1: '裂纹切成 80、160 小段解张开的样子，由前后两次的能量得到手的数，逐项判：缝宽、应力减半、长一倍、厚一倍；B 另比尖头前越近越大的应力和扁孔边有限的应力',
+    p1: '椭圆孔外面映到单位圆外面，由孔边不受力解出两个复势的系数，再求尖端的应力；同一套先算圆孔得 3',
     p2: '量拉着的一头在自己拉的方向上走了多远：垂直时走 1，翻过来走 2，付的一样',
-    p3: '用同一套小段解法，由泡的一组数定出要付的数，再用二分法找棒、丝里刚好跑得动的全长',
-    p4: '水按体积模量分二十万步降压；空气按压强乘体积不变分二十万步胀开',
+    p3: '裂纹切成小段解出张开的样子，由泡的一组数定出要付的数，再用二分法找棒、丝里刚好跑得动的全长',
+    p4: '压强分二十万步降下来，每步把高出来的压强乘胀出的体积加起来；水按体积模量，空气按压强乘体积不变',
   },
   compute() {
     return {
-      p1: { type: 'choice', value: bell() },
+      p1: { type: 'number', value: bell() },
       p2: { type: 'number', value: tape() },
       p3: { type: 'tuple', value: hidden() },
       p4: { type: 'tuple', value: tank() },
