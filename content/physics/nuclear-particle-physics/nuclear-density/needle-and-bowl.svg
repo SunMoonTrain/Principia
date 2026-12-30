@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 380" width="660" height="380" font-size="14" fill="currentColor">
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <line x1="70" y1="50" x2="70" y2="338" />
+    <line x1="70" y1="50" x2="362" y2="50" />
+    <line x1="65" y1="120" x2="70" y2="120" />
+    <line x1="65" y1="190" x2="70" y2="190" />
+    <line x1="65" y1="260" x2="70" y2="260" />
+    <line x1="65" y1="330" x2="70" y2="330" />
+    <line x1="170" y1="45" x2="170" y2="50" />
+    <line x1="270" y1="45" x2="270" y2="50" />
+  </g>
+  <polyline fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="6 5" points="129.0,330.2 134.0,308.3 139.0,289.6 144.0,273.4 149.0,259.3 154.0,246.8 159.0,235.7 164.0,225.9 169.0,217.0 174.0,209.0 179.0,201.7 184.0,195.0 189.0,188.9 194.0,183.3 204.0,173.4 212.2,166.3" />
+  <polyline fill="none" style="stroke: var(--accent, #2563eb)" stroke-width="2.6" points="70.0,224.4 80.0,224.1 90.0,223.2 100.0,221.8 110.0,219.8 120.0,217.2 130.0,214.0 140.0,210.3 150.0,206.0 160.0,201.1 170.0,195.6 180.0,189.6 190.0,183.0 200.0,175.8 210.0,168.0 220.0,160.2 230.0,153.3 240.0,147.2 250.0,141.8 260.0,137.0 270.0,132.7 280.0,128.7 290.0,125.1 300.0,121.9 310.0,118.9 320.0,116.1 330.0,113.6 340.0,111.2 350.0,109.0" />
+  <text x="58" y="55" text-anchor="end">0</text>
+  <text x="58" y="125" text-anchor="end">−10</text>
+  <text x="58" y="195" text-anchor="end">−20</text>
+  <text x="58" y="265" text-anchor="end">−30</text>
+  <text x="58" y="335" text-anchor="end">−40</text>
+  <text x="170" y="38" text-anchor="middle">5</text>
+  <text x="270" y="38" text-anchor="middle">10</text>
+  <text x="216" y="18" text-anchor="middle">到中心的距离（飞米）</text>
+  <text x="20" y="364">势能（兆电子伏）</text>
+  <text x="152" y="306">一个点：针</text>
+  <text x="80" y="250" style="fill: var(--accent, #2563eb)">球：碗</text>
+  <g stroke="currentColor" stroke-width="2">
+    <line x1="410" y1="83.1" x2="490" y2="83.1" />
+    <line x1="410" y1="182.4" x2="490" y2="182.4" />
+  </g>
+  <g style="stroke: var(--accent, #2563eb)" stroke-width="2.6">
+    <line x1="530" y1="81.7" x2="610" y2="81.7" />
+    <line x1="530" y1="122.9" x2="610" y2="122.9" />
+  </g>
+  <g stroke="currentColor" stroke-width="1.4">
+    <line x1="450" y1="86" x2="450" y2="174" />
+    <line x1="570" y1="84" x2="570" y2="114" />
+  </g>
+  <path d="M 450 181 l -4.5 -9 h 9 z M 570 121 l -4.5 -9 h 9 z" />
+  <text x="450" y="38" text-anchor="middle">一个点</text>
+  <text x="570" y="38" text-anchor="middle" style="fill: var(--accent, #2563eb)">半径 7.1 的球</text>
+  <text x="450" y="74" text-anchor="middle">2p −4.7</text>
+  <text x="570" y="74" text-anchor="middle">2p −4.5</text>
+  <text x="450" y="203" text-anchor="middle">1s −18.9</text>
+  <text x="570" y="144" text-anchor="middle">1s −10.4</text>
+  <text x="460" y="135">14.2</text>
+  <text x="580" y="106">5.9</text>
+</svg>

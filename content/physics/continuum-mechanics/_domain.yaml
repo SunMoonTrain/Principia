@@ -523,3 +523,48 @@ glossary:
       每个量在任何时刻沿位置画出来都是同一条曲线，只是横着、竖着各乘一个随时间变的倍数，这样的解。
     definedIn: physics.continuum-mechanics.blast-waves
     anchor: def-self-similar
+  - id: physics.continuum-mechanics.surface-energy
+    zh: |
+      表面能
+    en: |
+      surface energy
+    brief: |
+      冷热不变，慢慢把固体沿一个面分开，每露出一平方米新表面最少要付的能量，记作$\gamma$。裂开一平方米露出两个面，付$2\gamma$。
+    definedIn: physics.continuum-mechanics.griffith-cracks
+    anchor: def-surface-energy
+  - id: physics.continuum-mechanics.stress-concentration
+    zh: |
+      应力集中
+    en: |
+      stress concentration
+    brief: |
+      受力的物体里，孔、缺口、裂纹的边上，应力比远处高得多。横在拉力上的椭圆孔，越长越尖，高得越多。
+    definedIn: physics.continuum-mechanics.griffith-cracks
+    anchor: def-stress-concentration
+  - id: physics.continuum-mechanics.energy-release-rate
+    zh: |
+      能量释放率
+    en: |
+      strain energy release rate
+    brief: |
+      裂纹每多裂开一平方米，物体的弹性能加上载荷的势能一共减少多少，记作$G$。是每平方米，不是每秒。
+    definedIn: physics.continuum-mechanics.griffith-cracks
+    anchor: def-energy-release-rate
+  - id: physics.continuum-mechanics.fracture-energy
+    zh: |
+      断裂能
+    en: |
+      fracture energy
+    brief: |
+      裂纹每裂开一平方米实际要付的能量，记作$G_{\mathrm c}$。最少是表面能的两倍，钢要付的比这大得多。
+    definedIn: physics.continuum-mechanics.griffith-cracks
+    anchor: def-fracture-energy
+  - id: physics.continuum-mechanics.griffith-criterion
+    zh: |
+      格里菲斯判据
+    en: |
+      Griffith criterion
+    brief: |
+      很尖的裂纹停着，载荷又不来回变，它要自己起步，能量释放率必须不小于断裂能。
+    definedIn: physics.continuum-mechanics.griffith-cracks
+    anchor: thm-griffith-criterion
