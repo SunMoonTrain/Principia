@@ -523,3 +523,84 @@ glossary:
       每个量在任何时刻沿位置画出来都是同一条曲线，只是横着、竖着各乘一个随时间变的倍数，这样的解。
     definedIn: physics.continuum-mechanics.blast-waves
     anchor: def-self-similar
+  - id: physics.continuum-mechanics.surface-energy
+    zh: |
+      表面能
+    en: |
+      surface energy
+    brief: |
+      冷热不变，慢慢把固体沿一个面分开，每露出一平方米新表面最少要付的能量，记作$\gamma$。裂开一平方米露出两个面，付$2\gamma$。
+    definedIn: physics.continuum-mechanics.griffith-cracks
+    anchor: def-surface-energy
+  - id: physics.continuum-mechanics.stress-concentration
+    zh: |
+      应力集中
+    en: |
+      stress concentration
+    brief: |
+      受力的物体里，孔、缺口、裂纹的边上，应力比远处高得多。横在拉力上的椭圆孔，越长越尖，高得越多。
+    definedIn: physics.continuum-mechanics.griffith-cracks
+    anchor: def-stress-concentration
+  - id: physics.continuum-mechanics.energy-release-rate
+    zh: |
+      能量释放率
+    en: |
+      strain energy release rate
+    brief: |
+      裂纹每多裂开一平方米，物体的弹性能加上载荷的势能一共减少多少，记作$G$。是每平方米，不是每秒。
+    definedIn: physics.continuum-mechanics.griffith-cracks
+    anchor: def-energy-release-rate
+  - id: physics.continuum-mechanics.fracture-energy
+    zh: |
+      断裂能
+    en: |
+      fracture energy
+    brief: |
+      裂纹每裂开一平方米实际要付的能量，记作$G_{\mathrm c}$。最少是表面能的两倍，钢要付的比这大得多。
+    definedIn: physics.continuum-mechanics.griffith-cracks
+    anchor: def-fracture-energy
+  - id: physics.continuum-mechanics.griffith-criterion
+    zh: |
+      格里菲斯判据
+    en: |
+      Griffith criterion
+    brief: |
+      很尖的裂纹停着，载荷又不来回变，它要自己起步，能量释放率必须不小于断裂能。
+    definedIn: physics.continuum-mechanics.griffith-cracks
+    anchor: thm-griffith-criterion
+  - id: physics.continuum-mechanics.velocity-potential
+    zh: |
+      速度势
+    en: |
+      velocity potential
+    brief: |
+      在流体占着的整块区域里，梯度处处等于流速的函数$\varphi$，${\vb v=\nabla\varphi}$。加上一个只随时间变的数，流速不变。
+    definedIn: physics.continuum-mechanics.potential-flow
+    anchor: def-velocity-potential
+  - id: physics.continuum-mechanics.potential-flow
+    zh: |
+      势流
+    en: |
+      potential flow
+    brief: |
+      在流体占着的整块区域里，流速写得成一个函数的梯度的流动。没有黏性、密度处处一样、外力有势的流体，从静止开始流就是这样。
+    definedIn: physics.continuum-mechanics.potential-flow
+    anchor: def-velocity-potential
+  - id: physics.continuum-mechanics.added-mass
+    zh: |
+      附加质量
+    en: |
+      added mass
+    brief: |
+      没有黏性、密度均匀、原来静止的无边流体里，固体以速率$U$平动，流体的动能是$\frac12m'U^2$，$m'$就是它。它随方向变。
+    definedIn: physics.continuum-mechanics.potential-flow
+    anchor: def-added-mass
+  - id: physics.continuum-mechanics.dalemberts-paradox
+    zh: |
+      达朗贝尔佯谬
+    en: |
+      d'Alembert's paradox
+    brief: |
+      固体在没有黏性、密度均匀、原来静止、四周空旷的流体里匀速平动，流体贴着它不脱开，就没有阻力。真的流体却有。
+    definedIn: physics.continuum-mechanics.potential-flow
+    anchor: thm-dalembert

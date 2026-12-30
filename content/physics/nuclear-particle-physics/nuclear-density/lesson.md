@@ -173,7 +173,7 @@ $$
 
 读法：多塞核子，核就长大，不会更密。体积跟着个数走，所以中间那个球的半径正比于$A^{1/3}$。
 
-为什么叫「饱和」：盐水咸到一个程度，再加盐也不会更咸。这里也有一个加不上去的数。原因要问核子之间怎样互相拉，见[液滴公式](lesson:physics.nuclear-particle-physics.liquid-drop-model)一节。
+为什么叫「饱和」：盐水咸到一个程度，再加盐也不会更咸。这里也有一个加不上去的数。原因要问核子之间怎样互相拉，见[液滴公式](lesson:physics.nuclear-particle-physics.liquid-drop-model#def-nuclear-force-saturation)一节。
 
 为什么要单给它起名：它不是哪一个核的脾气，是这种物质的脾气，和水的密度是一类东西。后面算核的质量，算:term[中子星]{id="physics.astrophysics.neutron-star"}（neutron star），都从它出发。
 

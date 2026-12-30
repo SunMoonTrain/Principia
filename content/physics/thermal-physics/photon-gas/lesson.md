@@ -147,7 +147,7 @@ $$
 
 读法：光子气体的压强是每单位体积能量的三分之一，只看温度。
 
-屋里$300\,\mathrm K$，压强约是$2.0\times10^{-6}\,\mathrm{Pa}$，谁也感觉不到。要热到约$1.4\times10^5\,\mathrm K$，才有一个大气压。质量很大的恒星里，它却可以和气体的压强差不多。
+屋里$300\,\mathrm K$，压强约是$2.0\times10^{-6}\,\mathrm{Pa}$，谁也感觉不到。要热到约$1.4\times10^5\,\mathrm K$，才有一个大气压。质量很大的恒星里，它却可以和气体的压强差不多，见[辐射压强与最重的星](lesson:physics.astrophysics.eddington-limit#thm-light-share)。
 
 三分之一有一个简单的来历。让光和腔壁不交换:term[热量]{id="physics.thermal-physics.heat"}（heat），空腔每边慢慢拉长千分之一，每个模式的波长也拉长千分之一。里面的份数不变，每份能量就少千分之一，$U$也少千分之一。体积多了千分之三，少掉的能量正是推壁做的功$p\,\Delta V$，所以${p=\frac U{3V}}$。
 

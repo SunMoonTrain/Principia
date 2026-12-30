@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 290" width="660" height="290" font-size="13" fill="currentColor">
+  <!-- 数 v 画在 x = 40 + 5.8v；深色带是 100/p 的整数部分为奇数的地方，带子只画到 10 -->
+  <g fill="var(--accent, #2563eb)" fill-opacity="0.16" stroke="none">
+    <rect x="330" y="96" width="290" height="112" />
+    <rect x="185" y="96" width="48.3" height="112" />
+    <rect x="136.7" y="96" width="19.3" height="112" />
+    <rect x="112.5" y="96" width="10.4" height="112" />
+    <rect x="98" y="96" width="6.4" height="112" />
+  </g>
+  <g stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" fill="none">
+    <path d="M330 72V208" /><path d="M233.3 72V208" /><path d="M185 72V208" /><path d="M156 72V104" /><path d="M136.7 72V104" />
+  </g>
+  <path d="M40 152H632" fill="none" stroke="currentColor" stroke-width="1.6" />
+  <g stroke="currentColor" stroke-width="1.6">
+    <path d="M40 146V158" /><path d="M156 146V158" /><path d="M272 146V158" /><path d="M388 146V158" /><path d="M504 146V158" /><path d="M620 146V158" />
+  </g>
+  <g fill="var(--accent, #2563eb)" stroke="none">
+    <circle cx="51.6" cy="152" r="5" /><circle cx="57.4" cy="152" r="5" /><circle cx="103.8" cy="152" r="5" /><circle cx="115.4" cy="152" r="5" /><circle cx="138.6" cy="152" r="5" /><circle cx="150.2" cy="152" r="5" /><circle cx="208.2" cy="152" r="5" /><circle cx="219.8" cy="152" r="5" /><circle cx="347.4" cy="152" r="5" /><circle cx="382.2" cy="152" r="5" /><circle cx="393.8" cy="152" r="5" /><circle cx="428.6" cy="152" r="5" /><circle cx="451.8" cy="152" r="5" /><circle cx="463.4" cy="152" r="5" /><circle cx="498.2" cy="152" r="5" /><circle cx="521.4" cy="152" r="5" /><circle cx="556.2" cy="152" r="5" /><circle cx="602.6" cy="152" r="5" />
+  </g>
+  <g fill="var(--bg, #ffffff)" stroke="currentColor" stroke-width="1.8">
+    <circle cx="69" cy="152" r="5" /><circle cx="80.6" cy="152" r="5" /><circle cx="173.4" cy="152" r="5" /><circle cx="254.6" cy="152" r="5" /><circle cx="277.8" cy="152" r="5" /><circle cx="289.4" cy="152" r="5" /><circle cx="312.6" cy="152" r="5" />
+  </g>
+  <g text-anchor="middle">
+    <text x="49" y="138">2</text><text x="59" y="120">3</text><text x="103.8" y="138">11</text><text x="115.4" y="120">13</text><text x="138.6" y="138">17</text><text x="150.2" y="120">19</text><text x="208.2" y="138">29</text><text x="219.8" y="120">31</text><text x="347.4" y="138">53</text><text x="382.2" y="120">59</text><text x="393.8" y="138">61</text><text x="428.6" y="120">67</text><text x="451.8" y="138">71</text><text x="463.4" y="120">73</text><text x="498.2" y="138">79</text><text x="521.4" y="120">83</text><text x="556.2" y="138">89</text><text x="602.6" y="120">97</text>
+    <text x="69" y="178">5</text><text x="80.6" y="196">7</text><text x="173.4" y="178">23</text><text x="254.6" y="196">37</text><text x="277.8" y="178">41</text><text x="289.4" y="196">43</text><text x="312.6" y="178">47</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="475" y="84">1</text><text x="281.6" y="84">2</text><text x="209.2" y="84">3</text><text x="170.5" y="84">4</text><text x="146.4" y="84">5</text>
+  </g>
+  <text x="330" y="60" text-anchor="middle">100 除以这一段里的数，商的整数部分</text>
+  <g text-anchor="middle">
+    <text x="40" y="230">0</text><text x="156" y="230">20</text><text x="272" y="230">40</text><text x="388" y="230">60</text><text x="504" y="230">80</text><text x="620" y="230">100</text>
+  </g>
+  <circle cx="120" cy="263" r="5" fill="var(--accent, #2563eb)" /><text x="133" y="268">整除 100 选 50 的个数</text>
+  <circle cx="370" cy="263" r="5" fill="var(--bg, #ffffff)" stroke="currentColor" stroke-width="1.8" /><text x="383" y="268">不整除它</text>
+</svg>
