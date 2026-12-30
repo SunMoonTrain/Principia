@@ -1,9 +1,9 @@
 // 独立验算 math.statistics.linear-regression 的 p1–p4（简单题、中等题）。
 // 只按题意计算，不读标准答案；比对在 lib.ts 的 runVerification 里做。
 // 第 1 题：直接写过两点的直线，误差一个一个量地传；另造二十万次带误差的长度去数散布。
-// 第 2 题：用真的二十三届成绩（男子，1928–2024）照五种做法各拟合一遍，看印出的标准误差变小没有；「有没有多知道」另判：
-//   原样抄两遍没有新数据，删点只是丢掉数据，补六届是真的新数据。
-// 第 3 题：由福布斯的 17 对数从头拟合，再和只用题面给的几个和算的对。第 4 题：把每次的横坐标真的列出来算 S，次数一次一次加上去试。
+// 第 2 题：用真的二十三届成绩（男子，1928–2024）照五种做法各拟合一遍，看印出的标准误差变小没有；
+//   「真变准还是假变准」另造几千回误差独立、一样大的成绩，把印出的标准误差和斜率真正的散布比，印得明显偏小的算假的。
+// 第 3 题：由福布斯的 17 对数从头拟合，再和只用题面给的几个数算的对。第 4 题：把每次的横坐标真的列出来算 S，次数一次一次加上去试；丁的六种放法逐个算方差，再造带误差的读数去数散布。
 // 单独运行：npx tsx tools/verify/math.statistics.linear-regression.ts
 
 import { fileURLToPath } from 'node:url';
@@ -65,9 +65,9 @@ export const verification: Verification = {
   lesson: 'math.statistics.linear-regression',
   notes: {
     p1: '斜率 242/176 = 1.375：一百万年前约 137.6 万英里，706.4 年后剩 1.75 英里；误差照两个长度各自的份量（5682 和 −5681）合成，是自己的 2.92%，造二十万次带误差的长度也是这个数。他自己说的 742 年判错',
-    p2: '真的二十三届成绩：抄两遍、补六届、删三届印出的都变小；减 1928 不变；换毫秒变大一千倍。补六届是真的新数据，不算',
-    p3: '由 17 对原始数据从头拟合：汽化热 41.71，放回第 12 点变 0.21；第 1 点抬高 0.0324 变 1.06。用题面给的四舍五入的数算，两位小数都一样',
-    p4: '横坐标一个个列出来算 S：等距的从 28 次起不比甲差，27 次还差；丙是甲的 1.29 倍',
+    p2: '真的二十三届成绩：五种做法印出的标准误差都变小（0.69、0.90、0.64、0.67、0.81 倍）。造几千回成绩去比，只有补六届印出的和斜率真正的散布相符，另四种都印小了',
+    p3: '由 17 对原始数据从头拟合：放回第 12 点，汽化热变 0.21，标准误差成 3.35 倍；第 1 点抬高 0.0324 变 1.06。用题面给的四舍五入的数算，两位小数都一样',
+    p4: '横坐标一个个列出来算 S：等距的从 28 次起不比甲差，27 次还差；丙是甲的 1.29 倍；丁把正中间放 2 到 10 次逐个试，6 次方差最小',
   },
   compute() {
     // ---- p1 ----
@@ -94,16 +94,48 @@ export const verification: Verification = {
     if (late.length !== 23 || MEN.length !== 29) throw new Error('p2：届数不对');
     const run = (d: [number, number][]): Fit => fit(d.map((p) => p[0]), d.map((p) => p[1]));
     const base = run(late);
-    const far = [...late.keys()].sort((i, j) => Math.abs(base.residuals[j]) - Math.abs(base.residuals[i])).slice(0, 3);
-    const ways: { se: number; learned: boolean }[] = [
-      { se: run([...late, ...late]).se, learned: false },
-      { se: run(late.map(([t, y]) => [t - 1928, y])).se, learned: false },
-      { se: run(late.map(([t, y]) => [t, 1000 * y])).se, learned: false },
-      { se: run(MEN).se, learned: true },
-      { se: run(late.filter((_, i) => !far.includes(i))).se, learned: false },
+    type Row = [number, number];
+    const furthest = (d: Row[]): number[] => {
+      const r = run(d).residuals;
+      return [...d.keys()].sort((i, j) => Math.abs(r[j]) - Math.abs(r[i])).slice(0, 3);
+    };
+    const early = MEN.filter(([t]) => t < 1928);
+    /** 五种做法：二十三届、早先的六届，变成拿去拟合的点。 */
+    const ways: ((d: Row[], six: Row[]) => Row[])[] = [
+      (d) => [...d, ...d],
+      (d) => {
+        const g = run(d);
+        return [...d, ...[1940, 1944].map((t): Row => [t, g.intercept + g.slope * t])];
+      },
+      (d) => d.slice(1, -1).map(([t], i): Row => [t, (d[i][1] + d[i + 1][1] + d[i + 2][1]) / 3]),
+      (d, six) => [...six, ...d],
+      (d) => {
+        const out = furthest(d);
+        return d.filter((_, i) => !out.includes(i));
+      },
     ];
-    const picked = ways.flatMap((w, i) => (w.se < base.se * (1 - 1e-6) && !w.learned ? [i + 1] : []));
-    if (!(ways[3].se < base.se)) throw new Error('p2：补六届以后标准误差没有变小，题意要重看');
+    const printed = ways.map((w) => run(w(late, early)).se);
+    // 真的线取拟合出的那条，误差独立、一样大。印出的方差平均起来，和斜率真正的方差比。
+    const rounds = 20_000;
+    const slopes: number[][] = ways.map(() => []);
+    const variances = ways.map(() => 0);
+    const fake = (d: Row[]): Row[] => d.map(([t]) => [t, base.intercept + base.slope * t + 0.1375 * gauss()]);
+    for (let k = 0; k < rounds; k++) {
+      const d = fake(late);
+      const six = fake(early);
+      ways.forEach((w, i) => {
+        const g = run(w(d, six));
+        slopes[i].push(g.slope);
+        variances[i] += g.se ** 2 / rounds;
+      });
+    }
+    const honesty = ways.map((_, i) => Math.sqrt(variances[i] / (sumSq(slopes[i]) / rounds)));
+    const picked = ways.flatMap((_, i) => (printed[i] < base.se * (1 - 1e-6) && honesty[i] < 0.95 ? [i + 1] : []));
+    if (Math.abs(honesty[3] - 1) > 0.03) throw new Error(`p2：补六届应当是老实的（${honesty[3]}）`);
+    // 解答里写的数
+    const smooth = Math.sqrt(sumSq(slopes[2]) / rounds) / (0.1375 / Math.sqrt(base.S));
+    if (printed.map((v) => v.toFixed(5)).join() !== '0.00070,0.00091,0.00065,0.00068,0.00082' || base.se.toFixed(5) !== '0.00102') throw new Error(`p2：解答里的数不对（${printed}）`);
+    if (Math.abs(smooth - 1.07) > 0.02) throw new Error(`p2：平均以后真正的散布不是 1.07 倍（${smooth}）`);
 
     // ---- p3 ----
     const x = FORBES.map(([f]) => 1000 / (((f - 32) * 5) / 9 + 273.15));
@@ -111,7 +143,7 @@ export const verification: Verification = {
     const without = (a: number[]): number[] => a.filter((_, i) => i !== 11);
     const clean = fit(without(x), without(y));
     const all = fit(x, y);
-    const heat = -8.314 * clean.slope;
+    const blow = all.se / clean.se;
     const shift = 8.314 * Math.abs(all.slope - clean.slope);
     const online = clean.intercept + clean.slope * x[11];
     const lift = y.map((v, i) => (i === 11 ? online : i === 0 ? v + 0.0324 : v));
@@ -119,7 +151,10 @@ export const verification: Verification = {
     const shift1 = 8.314 * Math.abs(fit(x, lift).slope - fit(x, settled).slope);
     // 题面给的数
     const facts: [string, number, string, number][] = [
-      ['斜率', clean.slope, '-5.017', 3],
+      ['汽化热', -8.314 * clean.slope, '41.71', 2],
+      ['17 点的 s', all.se * Math.sqrt(all.S), '0.00846', 5],
+      ['16 点的 s', clean.se * Math.sqrt(clean.S), '0.00252', 5],
+      ['16 点的 S', clean.S, '0.008829', 6],
       ['第 12 点高出', y[11] - online, '0.0324', 4],
       ['横坐标平均', mean(x), '2.7167', 4],
       ['S', all.S, '0.008880', 6],
@@ -129,8 +164,8 @@ export const verification: Verification = {
     for (const [name, v, text, d] of facts) if (v.toFixed(d) !== text) throw new Error(`p3：题面的${name}不对（${v}）`);
     if (Math.max(...x) !== x[1]) throw new Error('p3：最冷的是哪一点要重看');
     const S = 0.00888;
-    const byFacts = [8.314 * 5.017, (8.314 * (2.7167 - 2.7097) * 0.0324) / S, (8.314 * (2.7516 - 2.7167) * 0.0324) / S];
-    [heat, shift, shift1].forEach((v, i) => {
+    const byFacts = [(8.314 * (2.7167 - 2.7097) * 0.0324) / S, 0.00846 / Math.sqrt(S) / (0.00252 / Math.sqrt(0.008829)), (8.314 * (2.7516 - 2.7167) * 0.0324) / S];
+    [shift, blow, shift1].forEach((v, i) => {
       if (v.toFixed(2) !== byFacts[i].toFixed(2)) throw new Error(`p3：第 ${i + 1} 个数，原始数据和题面的数算出来不同（${v}、${byFacts[i]}）`);
     });
 
@@ -143,28 +178,40 @@ export const verification: Verification = {
     for (let m = n; m < 400; m++) if (sumSq(even(m)) < target) throw new Error('p4：次数再多反而不够');
     const ratio = Math.sqrt(target / sumSq([0, 0, 0, 0.5, 0.5, 0.5, 0.5, 1, 1, 1]));
 
+    // 丁：两头各 k 次，正中间 12 − 2k 次。逐个算方差，再造带误差的读数核一遍。
+    const mids = [1, 2, 3, 4, 5].map((k) => {
+      const m = 12 - 2 * k;
+      const exact = 1 / m + 2 * (1 / k) * 0.25;
+      const avg = (c: number): number => mean(Array.from({ length: c }, gauss));
+      const diffs = Array.from({ length: 60_000 }, () => avg(m) - (avg(k) + avg(k)) / 2);
+      if (Math.abs(sumSq(diffs) / diffs.length / exact - 1) > 0.03) throw new Error('p4：丁的方差，模拟和算的不同');
+      return { m, exact };
+    });
+    const middle = mids.reduce((a, b) => (b.exact < a.exact ? b : a)).m;
+
     // 照题面位数填要判对，常见的错答案要判错。
     const checks: [string, number, number, number, number[]][] = [
       ['p1 一', 138, past / 1e4, 0.5, [130, 137]],
       ['p1 二', 706, left, 0.5, [742, 708]],
       ['p1 三', 3, 100 * share, 0.5, [2, 4]],
-      ['p3 一', 41.71, byFacts[0], 0.005, [41.5]],
-      ['p3 二', 0.21, byFacts[1], 0.005, [0.03, 1.06, 0.23]],
-      ['p3 三', 1.06, byFacts[2], 0.005, [0.21, 0.13]],
+      ['p3 一', 0.21, byFacts[0], 0.0061, [0.03, 1.06, 0.23]],
+      ['p3 二', 3.35, byFacts[1], 0.0061, [3.36, 3.3, 3, 11.2]],
+      ['p3 三', 1.06, byFacts[2], 0.0061, [0.21, 0.13, 1.08]],
       ['p4 一', 28, n, 0, [27, 29, 30, 20, 10]],
       ['p4 二', 1.29, ratio, 0.005, [1.67, 1, 1.25]],
+      ['p4 三', 6, middle, 0, [3, 4, 8, 0]],
     ];
     for (const [name, right, value, abs, wrong] of checks) {
       if (!judgedRight(right, value, abs)) throw new Error(`${name}：照题面位数填 ${right} 会判错（${value}）`);
       for (const w of wrong) if (judgedRight(w, value, abs)) throw new Error(`${name}：错答案 ${w} 会判对`);
     }
-    if (process.env.SHOW) console.log({ past, left, share, spread, base: base.se, ways, far: far.map((i) => late[i]), heat, shift, shift1, byFacts, n, ratio });
+    if (process.env.SHOW) console.log({ past, left, share, spread, base: base.se, printed, honesty, smooth, far: furthest(late).map((i) => late[i]), shift, blow, shift1, byFacts, n, ratio, mids });
 
     return {
       p1: { type: 'tuple', value: [past / 1e4, left, 100 * share] },
       p2: { type: 'choice', value: picked },
       p3: { type: 'tuple', value: byFacts },
-      p4: { type: 'tuple', value: [n, ratio] },
+      p4: { type: 'tuple', value: [n, ratio, middle] },
     };
   },
 };
