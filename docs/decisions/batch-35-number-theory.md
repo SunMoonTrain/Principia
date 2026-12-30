@@ -44,6 +44,10 @@
 
 - 抽象代数 `finite-fields` 已写完，用掉了两处题材。第 5 题把高斯数素数（给恩克的信）和他数不可约多项式放在一起比；第 6 题用了高斯日记的最后一条，证了 $p$ 除以 4 余 3 的情形，第 3 级提示末尾写出了余 1 的式子和 $p=5,13,17,29$ 时的点数 4、4、12、36（不算无穷远的 4 个点）。所以 `stepanov-method` 的开头和 `prime-number-theorem` 的开头要回指它，数换开：前者别再数 $p=13$、$29$。
 
+写到后面几节时已经变了的（压过后面的正文）：
+
+- `continued-fractions` 已写完（5241 字、101 分钟）：锚点 `def-continued-fraction`、`thm-finite-cf`、`def-convergent`、`thm-convergent-recursion`、`thm-convergent-determinant`、`thm-convergent-lowest-terms`、`thm-fraction-gap`、`thm-infinite-cf`、`def-complete-quotient`、`thm-convergent-error`、`def-best-approximation`、`thm-best-approximation`、`thm-best-are-convergents`、`thm-legendre-criterion`、`thm-dirichlet-approximation`。勒让德判据照无理数陈述，有理数的情形在边界情况里有短证明，`integer-factorization` 要用时看一眼。完全商只有锚点，`periodic-continued-fractions` 要是当名词用，进表并回来补标。它先用了「$\pi$ 是无理数」，`transcendental-numbers` 要兑现。例 1 没有用音阶（会说掉第 3 题）。4.3 要改：`matrix-lie-groups` 第 1 题链的是 `#thm-convergent-lowest-terms`，两处旧欠账都已回填。
+
 ## 0. 一页摘要
 
 - **35 节，3905 分钟，约 65 小时，分 7 波写，每波 5 节。** 每节 90 到 125 分钟，没有一节估过 130。历史题的点子一共 126 个，每节至少 3 个。

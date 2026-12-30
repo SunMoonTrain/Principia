@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 370" width="640" height="370" font-size="14" fill="currentColor">
+  <!-- 横轴 w：0.75 在 x = 90，cos²(π/8) = 0.85355 在 x = 570，1 份 0.01 约 46.35。
+       竖轴 p：0.5 在 y = 300，1 在 y = 60，0.1 是 48。曲线 p = (1 + sqrt(2 − S²/4))/2，S = 8w − 4。 -->
+  <g fill="none" stroke="currentColor" stroke-width="1">
+    <path d="M90 40L90 300L610 300"/>
+    <path d="M84 60L90 60M84 108L90 108M84 156L90 156M84 204L90 204M84 252L90 252M84 300L90 300"/>
+    <path d="M90 300L90 306M321.8 300L321.8 306M570 300L570 306"/>
+  </g>
+  <path d="M90.0 60.0L108.8 64.0L127.7 68.1L146.4 72.3L165.1 76.6L183.6 81.1L202.1 85.7L220.3 90.4L238.3 95.3L256.1 100.2L273.7 105.3L291.0 110.6L307.9 115.9L324.5 121.3L340.8 126.9L356.7 132.6L372.1 138.3L387.2 144.2L401.7 150.2L415.8 156.3L429.4 162.5L442.5 168.7L455.0 175.1L467.0 181.5L478.3 188.1L489.1 194.7L499.3 201.4L508.8 208.1L517.7 214.9L525.9 221.8L533.5 228.7L540.3 235.7L546.5 242.7L552.0 249.8L556.7 256.9L560.8 264.0L564.1 271.2L566.7 278.4L568.5 285.6L569.6 292.8L570.0 300.0" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.5"/>
+  <circle cx="90" cy="60" r="4.5" fill="var(--accent, #2563eb)"/>
+  <circle cx="570" cy="300" r="4.5" fill="var(--accent, #2563eb)"/>
+  <g text-anchor="end">
+    <text x="78" y="65">1</text>
+    <text x="78" y="113">0.9</text>
+    <text x="78" y="161">0.8</text>
+    <text x="78" y="209">0.7</text>
+    <text x="78" y="257">0.6</text>
+    <text x="78" y="305">0.5</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="90" y="324">0.75</text>
+    <text x="321.8" y="324">0.80</text>
+    <text x="570" y="324">0.854</text>
+    <text x="330" y="354">赢的比例</text>
+  </g>
+  <text x="90" y="26" text-anchor="middle">猜中的机会，上限</text>
+  <text x="112" y="54">也许早就知道</text>
+  <text x="546" y="290" text-anchor="end">只能瞎猜</text>
+</svg>
