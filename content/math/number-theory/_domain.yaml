@@ -49,3 +49,39 @@ glossary:
       连分数截到第$k$个部分商为止得到的分数$\frac{p_k}{q_k}=[a_0;a_1,\dots,a_k]$，$k=0,1,2,\dots$。
     definedIn: math.number-theory.continued-fractions
     anchor: def-convergent
+  - id: math.number-theory.complete-quotient
+    zh: |
+      完全商
+    en: |
+      complete quotient
+    brief: |
+      无理数的连分数$[a_0;a_1,a_2,\dots]$去掉前$k$项，剩下的$\alpha_k=[a_k;a_{k+1},\dots]$，叫第$k$个完全商。
+    definedIn: math.number-theory.continued-fractions
+    anchor: def-complete-quotient
+  - id: math.number-theory.periodic-continued-fraction
+    zh: |
+      循环连分数
+    en: |
+      periodic continued fraction
+    brief: |
+      从某一项起，部分商一段一段重复下去的无限连分数，例如$\sqrt7=[2;\overline{1,1,1,4}]$。
+    definedIn: math.number-theory.periodic-continued-fractions
+    anchor: def-periodic-cf
+  - id: math.number-theory.pell-equation
+    zh: |
+      佩尔方程
+    en: |
+      Pell equation
+    brief: |
+      求整数$x,y$使$x^2-dy^2=1$的方程，$d$是正整数，不是平方数。
+    definedIn: math.number-theory.periodic-continued-fractions
+    anchor: def-pell
+  - id: math.number-theory.fundamental-solution
+    zh: |
+      基本解
+    en: |
+      fundamental solution
+    brief: |
+      佩尔方程$x^2-dy^2=1$的正整数解里$x$最小的一组，$d$是正整数，不是平方数。这一组的$y$也最小。
+    definedIn: math.number-theory.periodic-continued-fractions
+    anchor: def-fundamental-solution
