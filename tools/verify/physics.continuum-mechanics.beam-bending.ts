@@ -1,6 +1,6 @@
 // 独立验算 physics.continuum-mechanics.beam-bending 的 p1–p4（简单题、中等题）。
 // 不套讲解里 I、截面模量、πμR⁴/2L、qL⁴/8EI 这些式子：截面一律切成许多小条，中性层用二分法按「净力为零」找，
-// 弯矩是各小条的力乘力臂加起来；纸伸出多长，从自由的一头往里一步一步积出垂下的距离，再用二分法找长度。
+// 弯矩是各小条的力乘力臂加起来；纸要折多高，由夹死的一头一步一步往外积出垂下的距离，再用二分法找。
 // 单独运行：npx tsx tools/verify/physics.continuum-mechanics.beam-bending.ts
 
 import { fileURLToPath } from 'node:url';
@@ -80,6 +80,34 @@ function twist(radius: number): number {
   return sum;
 }
 
+/** 吊着转动惯量 1 的圆柱，拧开 1 放手，一步一步走，摆 swings 下（一去、一回各算一下）用多久。 */
+function swinging(stiffness: number, swings: number): number {
+  const step = 1e-3 / Math.sqrt(stiffness);
+  let angle = 1;
+  let speed = 0;
+  let time = 0;
+  for (let done = 0; done < swings; ) {
+    const before = speed;
+    const half = speed - (stiffness * angle * step) / 2;
+    angle += half * step;
+    speed = half - (stiffness * angle * step) / 2;
+    time += step;
+    // 速度变号就是到了一头，停的那一刻用直线插出来
+    if (before !== 0 && before * speed <= 0) {
+      done++;
+      if (done === swings) time -= (step * speed) / (speed - before);
+    }
+  }
+  return time;
+}
+
+/** 库仑的两根铁丝：由重量定半径，细的摆 20 下是 120 秒，问粗的。 */
+function coulomb(): number {
+  const [thin, thick] = [Math.sqrt(5), Math.sqrt(14)];
+  const scale = 120 / swinging(twist(thin), 20);
+  return scale * swinging(twist(thick), 20);
+}
+
 /** 圆杆或圆管切成水平的小条；靠近上下两头切得密一些，管子的空心当成面积为负的小条。 */
 function round(outer: number, inner: number): Strip[] {
   const n = 2000;
@@ -134,10 +162,12 @@ function sag(stiffness: number, length: number): number {
   return drop;
 }
 
-function paper(): number[] {
-  const [thick, rise] = [0.1, 20];
+/** 折起多高，整张纸全伸出去才和平着伸 5 厘米垂得一样多。长度单位毫米。 */
+function paper(): number {
+  const thick = 0.1;
+  const [short, long] = [50, 297];
   // 纸宽应当约掉，换两个宽试一试
-  const ratios = [210, 297].map((width) => {
+  const heights = [210, 297].map((width) => {
     const flat = breaking(
       Array.from({ length: 4000 }, (_, i) => ({
         z: ((i + 0.5) / 4000 - 0.5) * thick,
@@ -145,48 +175,44 @@ function paper(): number[] {
         pulls: true,
       })),
     ).stiffness;
-    // 照题面当成没有厚度的斜线；连厚度那一份也算进去，只差几万分之一
-    const line = breaking(folded(width, thick, rise, 1)).stiffness / flat;
-    agree(breaking(folded(width, thick, rise, 20)).stiffness / flat, line, '算上纸厚', 1e-4);
-    return line;
+    const target = sag(1, short);
+    let low = 0.1;
+    let high = 50;
+    for (let i = 0; i < 40; i++) {
+      const middle = (low + high) / 2;
+      // 照题面当成没有厚度的斜线
+      const ratio = breaking(folded(width, thick, middle, 1)).stiffness / flat;
+      if (sag(ratio, long) > target) low = middle;
+      else high = middle;
+    }
+    const height = (low + high) / 2;
+    const line = breaking(folded(width, thick, height, 1)).stiffness;
+    agree(breaking(folded(width, thick, height, 20)).stiffness / line, 1, '算上纸厚', 2e-3);
+    return height;
   });
-  const [ratio = NaN, other = NaN] = ratios;
-  agree(ratio, other, '纸宽约掉', 1e-4);
-  const target = sag(1, 1);
-  let low = 1;
-  let high = 100;
-  for (let i = 0; i < 60; i++) {
-    const middle = (low + high) / 2;
-    if (sag(ratio, middle) < target) low = middle;
-    else high = middle;
-  }
-  return [ratio, (low + high) / 2];
+  const [height = NaN, other = NaN] = heights;
+  agree(height, other, '纸宽约掉', 1e-4);
+  return height;
 }
 
 export const verification: Verification = {
   lesson: 'physics.continuum-mechanics.beam-bending',
   notes: {
     p1: '木条切成 4000 条，楔子只能受压不能受拉，用二分法找净力为零的中性层；锯在上面塞楔子、锯在下面塞楔子、锯了不塞，各算折断的弯矩，再逐项对选项',
-    p2: '由扛一样重定出两根丝的粗细，再把圆截面切成小方块，数拧过单位角的力矩',
+    p2: '由重量定出两根铁丝的半径，把圆截面切成小方块，数拧过单位角的力矩，再让圆柱一步一步摆 20 下，按细的 120 秒定比例',
     p3: '空心、实心都切成水平小条，最外层应力一样大时的弯矩之比；一样重定内径',
-    p4: '沿两条斜边和厚度把纸切成小块，直接加出抗弯刚度，换两种纸宽，也算过连纸厚在内的，都一样；长度由逐步积分的垂下距离用二分法反推',
+    p4: '沿两条斜边把纸切成小块，直接加出抗弯刚度，垂下的距离逐步积分；用二分法找折起多高时，伸出 297 毫米和平着伸 50 毫米垂得一样多。换过两种纸宽，也算过连纸厚在内的',
   },
   compute() {
-    const strong = 3;
-    const metal = 1;
-    const quartz = metal / Math.sqrt(strong); // 截面积和能扛的应力成反比
-    const wires = twist(quartz) / twist(metal);
-
     const inner = Math.sqrt(10 ** 2 - 5 ** 2); // 面积和半径 5 的实心圆一样
     const rods = rodBreaks(10, inner) / rodBreaks(5, 0);
     check(rods > 2, '比伽利略说的大');
 
-    const [stiff = NaN, long = NaN] = paper();
     return {
       p1: { type: 'choice', value: willow() },
-      p2: { type: 'number', value: wires },
+      p2: { type: 'number', value: coulomb() },
       p3: { type: 'number', value: rods },
-      p4: { type: 'tuple', value: [stiff, long] },
+      p4: { type: 'number', value: paper() },
     };
   },
 };
