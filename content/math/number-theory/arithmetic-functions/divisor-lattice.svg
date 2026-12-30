@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="currentColor" font-family="serif" font-size="16">
+  <g stroke="currentColor" stroke-width="1.2" fill="none" opacity="0.55">
+    <line x1="90" y1="330" x2="390" y2="330"/>
+    <line x1="90" y1="180" x2="390" y2="180"/>
+    <line x1="90" y1="330" x2="90" y2="180"/>
+    <line x1="240" y1="330" x2="240" y2="180"/>
+    <line x1="390" y1="330" x2="390" y2="180"/>
+    <line x1="165" y1="260" x2="465" y2="260"/>
+    <line x1="165" y1="110" x2="465" y2="110"/>
+    <line x1="165" y1="260" x2="165" y2="110"/>
+    <line x1="315" y1="260" x2="315" y2="110"/>
+    <line x1="465" y1="260" x2="465" y2="110"/>
+    <line x1="390" y1="330" x2="465" y2="260"/>
+    <line x1="390" y1="180" x2="465" y2="110"/>
+  </g>
+  <g stroke="var(--accent, #2563eb)" stroke-width="4" fill="none">
+    <line x1="90" y1="330" x2="165" y2="260"/>
+    <line x1="240" y1="330" x2="315" y2="260"/>
+    <line x1="90" y1="180" x2="165" y2="110"/>
+    <line x1="240" y1="180" x2="315" y2="110"/>
+  </g>
+  <g fill="var(--accent, #2563eb)" stroke="var(--accent, #2563eb)" stroke-width="2">
+    <circle cx="90" cy="330" r="17"/>
+    <circle cx="240" cy="180" r="17"/>
+    <circle cx="315" cy="260" r="17"/>
+    <circle cx="165" cy="110" r="17"/>
+  </g>
+  <g fill="var(--bg, #ffffff)" stroke="var(--accent, #2563eb)" stroke-width="2">
+    <circle cx="240" cy="330" r="17"/>
+    <circle cx="90" cy="180" r="17"/>
+    <circle cx="165" cy="260" r="17"/>
+    <circle cx="315" cy="110" r="17"/>
+  </g>
+  <g fill="var(--bg, #ffffff)" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3">
+    <circle cx="390" cy="330" r="17"/>
+    <circle cx="390" cy="180" r="17"/>
+    <circle cx="465" cy="260" r="17"/>
+    <circle cx="465" cy="110" r="17"/>
+  </g>
+  <g text-anchor="middle" fill="var(--bg, #ffffff)">
+    <text x="90" y="335">+1</text>
+    <text x="240" y="185">+1</text>
+    <text x="315" y="265">+1</text>
+    <text x="165" y="115">+1</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="240" y="335">−1</text>
+    <text x="90" y="185">−1</text>
+    <text x="165" y="265">−1</text>
+    <text x="315" y="115">−1</text>
+    <text x="390" y="335">0</text>
+    <text x="390" y="185">0</text>
+    <text x="465" y="265">0</text>
+    <text x="465" y="115">0</text>
+  </g>
+  <g text-anchor="end" font-size="18" font-weight="bold">
+    <text x="73" y="312">1</text>
+    <text x="223" y="312">2</text>
+    <text x="373" y="312">4</text>
+    <text x="73" y="162">3</text>
+    <text x="223" y="162">6</text>
+    <text x="373" y="162">12</text>
+    <text x="148" y="242">5</text>
+    <text x="298" y="242">10</text>
+    <text x="448" y="242">20</text>
+    <text x="148" y="92">15</text>
+    <text x="298" y="92">30</text>
+    <text x="448" y="92">60</text>
+  </g>
+  <g stroke="currentColor" stroke-width="1.5" fill="none">
+    <line x1="530" y1="330" x2="584" y2="330"/>
+    <line x1="530" y1="330" x2="530" y2="276"/>
+    <line x1="530" y1="330" x2="566" y2="296.4"/>
+  </g>
+  <polygon points="592,330 582,325 582,335"/>
+  <polygon points="530,268 525,278 535,278"/>
+  <polygon points="572,290.8 561.2,293.9 568.1,301.3"/>
+  <text x="578" y="354">乘 2</text>
+  <text x="514" y="258">乘 3</text>
+  <text x="578" y="290">乘 5</text>
+</svg>
