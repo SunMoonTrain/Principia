@@ -56,9 +56,9 @@ export const verification: Verification = {
   lesson: 'physics.nuclear-particle-physics.liquid-drop-model',
   notes: {
     p1: '五种关法各把 Z 扫到 6000、A 扫到 1e12，找最后一个拢得住的 Z；1000 号元素再单独找最小的 A',
-    p2: '球切 20 万层薄壳，数离球面不到 1.84 飞米的份额；表面那一笔全部摊给这一层，除以 a_V',
+    p2: '球切 20 万层薄壳，数离球面不到 1.93 飞米的份额；表面那一笔全部摊给这一层，除以 a_V',
     p3: '质子、中子各半，逐个累加重量；结合能由「重量等于 0.999A、1.001A」二分；铅-208 逐个累加',
-    p4: '两边各写成 1736 个散件的质量减结合能，相减；散件里质子带着电子，中子贵 0.78',
+    p4: '两边各写成 1736 个散件的质量减结合能，相减；散件里质子带着电子，用题面的氢原子、中子质量',
   },
   compute() {
     // ---------- p1 ----------
@@ -99,8 +99,10 @@ export const verification: Verification = {
       for (let i = 0; i < layers; i++) sum += (from + ((i + 0.5) * (to - from)) / layers) ** 2 * ((to - from) / layers);
       return sum;
     };
-    const outer = cells(R - 1.84, R) / cells(0, R);
-    agree(share(R, 1.84), outer, 'p2：两种切法', 1e-4);
+    // 题干说小格是把球的体积分给 208 个核子得来的
+    agree(Math.cbrt(((4 * Math.PI) / 3) * R ** 3 / 208), 1.93, 'p2：小格的边长', 5e-3);
+    const outer = cells(R - 1.93, R) / cells(0, R);
+    agree(share(R, 1.93), outer, 'p2：两种切法', 1e-4);
     const lost = (18.3 * Math.cbrt(208) ** 2) / (outer * 208) / 15.8;
 
     // ---------- p3 ----------
@@ -117,10 +119,10 @@ export const verification: Verification = {
     check(Math.round(82 * 1.0081 + 126 * 1.009 - (208 * 488) / UNIT) === Math.round(lead), 'p3：铅按 82、126 算也一样');
 
     // ---------- p4 ----------
-    /** 一堆原子的质量，以氢原子的质量为零点：中子每个贵 0.78，再减去结合能。 */
-    const mass = (atoms: number, z: number, m: number, b: number): number => atoms * ((m - z) * 0.78 - b);
-    const more = 28 * 545.26 - 31 * 492.26;
-    const released = mass(31, 26, 56, 492.26) - mass(28, 28, 62, 545.26);
+    /** 一堆原子的质量：散件加起来，再减去结合能。 */
+    const mass = (atoms: number, z: number, m: number, b: number): number => atoms * (z * 938.783 + (m - z) * 939.565 - b);
+    const more = 28 * 545.262 - 31 * 492.26;
+    const released = mass(31, 26, 56, 492.26) - mass(28, 28, 62, 545.262);
     check(31 * 56 === 28 * 62, 'p4：两边核子一样多');
     // AME2020 的原子质量（单位 u）直接减，符号和大小都对得上
     const direct = (31 * 55.934935537 - 28 * 61.928344753) * 931.494;
