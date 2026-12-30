@@ -326,7 +326,7 @@ ${g_1-g_0}$是正的，所以${p_1-r\,p_0\ge0}$。
 ::anchor{id="def-natural-experiment"}
 分组不是研究的人动手做的，可是谁分到哪一组，和他本来会怎样几乎没有关系，这样的情形叫作**自然实验**（natural experiment）。
 
-边界情况：「几乎没有关系」要靠讲道理、查细节，数据自己证明不了。能自己动手时，更稳当的办法是抽签分组，见[随机化试验](lesson:math.statistics.randomized-experiments)。
+边界情况：「几乎没有关系」要靠讲道理、查细节，数据自己证明不了。能自己动手时，更稳当的办法是抽签分组，见[随机化试验](lesson:math.statistics.randomized-experiments#def-randomized-controlled-trial)。
 
 ### 希尔的几条线索
 

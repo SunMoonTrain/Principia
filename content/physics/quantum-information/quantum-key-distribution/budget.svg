@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 345" width="680" height="345" font-size="14" fill="currentColor">
+  <!-- 横轴 Q：x = 80 + 45 × (Q 的百分数)。竖轴：y = 290 − 250 v。上曲线 1 − h(Q)，下曲线 1 − 2h(Q)，在 Q = 11.0%（x = 575）到 0。 -->
+  <path d="M80.0 40.0L80.9 41.4L82.3 43.1L84.5 45.7L89.0 50.4L95.8 56.8L102.5 62.7L113.8 71.9L125.0 80.4L147.5 96.2L170.0 110.7L192.5 124.3L215.0 137.2L237.5 149.4L260.0 161.1L305.0 183.2L350.0 203.7L395.0 223.0L440.0 241.1L485.0 258.2L530.0 274.5L575.0 290.0L80 290Z" fill="var(--accent, #2563eb)" fill-opacity="0.18"/>
+  <path d="M80 30V290H640" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <path d="M74 40H80M74 165H80M80 290V296M305 290V296M575 290V296" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <path d="M80 40H620" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 5" stroke-opacity="0.6"/>
+  <path d="M80.0 40.0L80.9 40.7L82.3 41.6L84.5 42.9L89.0 45.2L95.8 48.4L102.5 51.4L113.8 55.9L125.0 60.2L147.5 68.1L170.0 75.4L192.5 82.2L215.0 88.6L237.5 94.7L260.0 100.6L305.0 111.6L350.0 121.9L395.0 131.5L440.0 140.5L485.0 149.1L530.0 157.2L575.0 165.0L620.0 172.3" fill="none" stroke="currentColor" stroke-width="2"/>
+  <path d="M80.0 40.0L80.9 41.4L82.3 43.1L84.5 45.7L89.0 50.4L95.8 56.8L102.5 62.7L113.8 71.9L125.0 80.4L147.5 96.2L170.0 110.7L192.5 124.3L215.0 137.2L237.5 149.4L260.0 161.1L305.0 183.2L350.0 203.7L395.0 223.0L440.0 241.1L485.0 258.2L530.0 274.5L575.0 290.0" fill="none" stroke="var(--accent, #2563eb)" stroke-width="2.5"/>
+  <circle cx="575" cy="290" r="5" fill="var(--accent, #2563eb)"/>
+  <g text-anchor="end">
+    <text x="66" y="45">1</text>
+    <text x="66" y="170">0.5</text>
+    <text x="66" y="295">0</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="80" y="315">0</text>
+    <text x="305" y="315">5%</text>
+    <text x="575" y="315">11.0%</text>
+    <text x="440" y="336">误码率 <tspan font-style="italic">Q</tspan></text>
+    <text x="470" y="92">改错时说掉的</text>
+    <text x="440" y="196">洗掉的</text>
+    <text x="190" y="225" fill="var(--accent, #2563eb)">剩下的密钥</text>
+  </g>
+  <text x="20" y="20">筛过的一位，分给谁</text>
+</svg>

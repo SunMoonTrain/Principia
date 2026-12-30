@@ -485,6 +485,24 @@ glossary:
       主序上的恒星质量越大，光度越大。太阳附近，光度约和质量的 4 到 5 次方成正比。白矮星、老了胀大的星不在此列。
     definedIn: physics.astrophysics.mass-luminosity
     anchor: def-mass-luminosity-relation
+  - id: physics.astrophysics.cosmic-rays
+    zh: |
+      宇宙线
+    en: |
+      cosmic rays
+    brief: |
+      从太空飞来、打在地球大气顶上的高能带电粒子，也叫宇宙射线。多数是质子，也有更重的原子核和电子。
+    definedIn: physics.astrophysics.cosmic-rays
+    anchor: def-cosmic-rays
+  - id: physics.astrophysics.fermi-acceleration
+    zh: |
+      费米加速
+    en: |
+      Fermi acceleration
+    brief: |
+      带电粒子在运动的磁场之间反复弹来弹去，平均每次多得一份和自己能量成正比的能量。来回穿过激波就是一种。
+    definedIn: physics.astrophysics.cosmic-rays
+    anchor: def-fermi-acceleration
   - id: physics.astrophysics.schwarzschild-criterion
     zh: |
       史瓦西判据

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 440" width="620" height="440" font-size="14" fill="currentColor">
+  <!-- 1 到 64 排成八行八列。格子宽 60、高 42，左上角在 (70, 56)。
+       按最少要用几个正的平方数涂色：1 个不涂，2 个浅，3 个深一些，4 个实心 -->
+  <path style="fill: var(--accent, #2563eb)" opacity="0.1" d="M130 56h60v42h-60z M310 56h60v42h-60z M490 56h60v42h-60z M130 98h60v42h-60z M310 98h60v42h-60z M70 140h60v42h-60z M130 140h60v42h-60z M250 140h60v42h-60z M130 182h60v42h-60z M310 182h60v42h-60z M490 182h60v42h-60z M130 224h60v42h-60z M310 224h60v42h-60z M490 224h60v42h-60z M70 266h60v42h-60z M310 266h60v42h-60z M130 308h60v42h-60z M250 308h60v42h-60z M310 308h60v42h-60z M130 350h60v42h-60z M310 350h60v42h-60z" />
+  <path style="fill: var(--accent, #2563eb)" opacity="0.34" d="M190 56h60v42h-60z M370 56h60v42h-60z M190 98h60v42h-60z M250 98h60v42h-60z M370 98h60v42h-60z M190 140h60v42h-60z M310 140h60v42h-60z M370 140h60v42h-60z M490 140h60v42h-60z M190 182h60v42h-60z M370 182h60v42h-60z M70 224h60v42h-60z M190 224h60v42h-60z M370 224h60v42h-60z M130 266h60v42h-60z M190 266h60v42h-60z M250 266h60v42h-60z M370 266h60v42h-60z M490 266h60v42h-60z M190 308h60v42h-60z M370 308h60v42h-60z M490 308h60v42h-60z M70 350h60v42h-60z M190 350h60v42h-60z M370 350h60v42h-60z" />
+  <path style="fill: var(--accent, #2563eb)" d="M430 56h60v42h-60z M430 98h60v42h-60z M430 140h60v42h-60z M250 182h60v42h-60z M430 182h60v42h-60z M430 224h60v42h-60z M430 266h60v42h-60z M430 308h60v42h-60z M250 350h60v42h-60z M430 350h60v42h-60z" />
+  <!-- 格线 -->
+  <path fill="none" stroke="currentColor" stroke-width="1" opacity="0.5" d="M70 56h480 M70 98h480 M70 140h480 M70 182h480 M70 224h480 M70 266h480 M70 308h480 M70 350h480 M70 392h480 M70 56v336 M130 56v336 M190 56v336 M250 56v336 M310 56v336 M370 56v336 M430 56v336 M490 56v336 M550 56v336" />
+  <!-- 列头：除以 8 的余数 -->
+  <text x="310" y="20" text-anchor="middle">除以 8 的余数</text>
+  <g text-anchor="middle">
+    <text x="100" y="46">1</text>
+    <text x="160" y="46">2</text>
+    <text x="220" y="46">3</text>
+    <text x="280" y="46">4</text>
+    <text x="340" y="46">5</text>
+    <text x="400" y="46">6</text>
+    <text x="460" y="46">7</text>
+    <text x="520" y="46">0</text>
+  </g>
+  <!-- 用不着四个的数 -->
+  <g text-anchor="middle">
+    <text y="82"><tspan x="100">1</tspan><tspan x="160">2</tspan><tspan x="220">3</tspan><tspan x="280">4</tspan><tspan x="340">5</tspan><tspan x="400">6</tspan><tspan x="520">8</tspan></text>
+    <text y="124"><tspan x="100">9</tspan><tspan x="160">10</tspan><tspan x="220">11</tspan><tspan x="280">12</tspan><tspan x="340">13</tspan><tspan x="400">14</tspan><tspan x="520">16</tspan></text>
+    <text y="166"><tspan x="100">17</tspan><tspan x="160">18</tspan><tspan x="220">19</tspan><tspan x="280">20</tspan><tspan x="340">21</tspan><tspan x="400">22</tspan><tspan x="520">24</tspan></text>
+    <text y="208"><tspan x="100">25</tspan><tspan x="160">26</tspan><tspan x="220">27</tspan><tspan x="340">29</tspan><tspan x="400">30</tspan><tspan x="520">32</tspan></text>
+    <text y="250"><tspan x="100">33</tspan><tspan x="160">34</tspan><tspan x="220">35</tspan><tspan x="280">36</tspan><tspan x="340">37</tspan><tspan x="400">38</tspan><tspan x="520">40</tspan></text>
+    <text y="292"><tspan x="100">41</tspan><tspan x="160">42</tspan><tspan x="220">43</tspan><tspan x="280">44</tspan><tspan x="340">45</tspan><tspan x="400">46</tspan><tspan x="520">48</tspan></text>
+    <text y="334"><tspan x="100">49</tspan><tspan x="160">50</tspan><tspan x="220">51</tspan><tspan x="280">52</tspan><tspan x="340">53</tspan><tspan x="400">54</tspan><tspan x="520">56</tspan></text>
+    <text y="376"><tspan x="100">57</tspan><tspan x="160">58</tspan><tspan x="220">59</tspan><tspan x="340">61</tspan><tspan x="400">62</tspan><tspan x="520">64</tspan></text>
+  </g>
+  <!-- 要四个的数，写在实心格里 -->
+  <g text-anchor="middle" font-weight="bold" style="fill: var(--bg, #ffffff)">
+    <text x="460" y="82">7</text>
+    <text x="460" y="124">15</text>
+    <text x="460" y="166">23</text>
+    <text x="280" y="208">28</text>
+    <text x="460" y="208">31</text>
+    <text x="460" y="250">39</text>
+    <text x="460" y="292">47</text>
+    <text x="460" y="334">55</text>
+    <text x="280" y="376">60</text>
+    <text x="460" y="376">63</text>
+  </g>
+  <!-- 图例 -->
+  <g>
+    <rect x="70" y="408" width="24" height="18" fill="none" stroke="currentColor" stroke-width="1" />
+    <text x="100" y="422">1 个平方数</text>
+    <rect x="200" y="408" width="24" height="18" style="fill: var(--accent, #2563eb)" fill-opacity="0.1" stroke="currentColor" stroke-width="1" />
+    <text x="230" y="422">2 个</text>
+    <rect x="310" y="408" width="24" height="18" style="fill: var(--accent, #2563eb)" fill-opacity="0.34" stroke="currentColor" stroke-width="1" />
+    <text x="340" y="422">3 个</text>
+    <rect x="420" y="408" width="24" height="18" style="fill: var(--accent, #2563eb)" stroke="currentColor" stroke-width="1" />
+    <text x="450" y="422">4 个</text>
+  </g>
+</svg>

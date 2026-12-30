@@ -410,3 +410,68 @@ glossary:
       读数独立、服从同一个正态分布而$\sigma$未知时，把$\frac{\bar X-\mu_0}{s/\sqrt n}$和自由度${n-1}$的$t$分布比，检验平均是不是$\mu_0$。
     definedIn: math.statistics.student-t
     anchor: def-t-test
+  - id: math.statistics.randomized-controlled-trial
+    zh: |
+      随机对照试验
+    en: |
+      randomized controlled trial
+    abbr: |
+      RCT
+    brief: |
+      把参加的人用抽签分成几组，各组受不同的对待，其中有一组作对照，再比各组的结果。谁分到哪组，由和人无关的签来定。
+    definedIn: math.statistics.randomized-experiments
+    anchor: def-randomized-controlled-trial
+  - id: math.statistics.permutation-test
+    zh: |
+      置换检验
+    en: |
+      permutation test
+    brief: |
+      设对待对每个人都没有用，结果就固定在各人身上。把允许的分法排一遍，至少像眼前这么不利的占几成，就是$p$值。
+    definedIn: math.statistics.randomized-experiments
+    anchor: def-permutation-test
+  - id: math.statistics.double-blinding
+    zh: |
+      双盲
+    en: |
+      double blinding
+    brief: |
+      受试的人、照看他的人和判定结果的人，都不知道他分到哪一组。
+    definedIn: math.statistics.randomized-experiments
+    anchor: def-double-blinding
+  - id: math.statistics.propagation-of-uncertainty
+    zh: |
+      误差传递
+    en: |
+      propagation of uncertainty
+    brief: |
+      由量到的数的误差，求出由它们算得的量的误差。误差小时，各乘自己的斜率，不相关的就平方相加再开方。
+    definedIn: math.statistics.measurement-errors
+    anchor: def-propagation
+  - id: math.statistics.systematic-error
+    zh: |
+      系统误差
+    en: |
+      systematic error
+    brief: |
+      各次都一样、或照同一个方式偏的那一份误差。重复多少次也不会互相抵消。几家共用一把歪尺子，就都带着它。
+    definedIn: math.statistics.measurement-errors
+    anchor: def-systematic-error
+  - id: math.statistics.blind-analysis
+    zh: |
+      盲分析
+    en: |
+      blind analysis
+    brief: |
+      分析的步骤、数据的取舍全部定好以前，不让做分析的人看见最后的结果。
+    definedIn: math.statistics.measurement-errors
+    anchor: def-blind-analysis
+  - id: math.statistics.bootstrap
+    zh: |
+      自助法
+    en: |
+      bootstrap
+    brief: |
+      从$n$个独立同分布的读数里有放回地抽$n$个，重算要的数，做许多遍，拿这些结果的标准差当误差。
+    definedIn: math.statistics.measurement-errors
+    anchor: def-bootstrap
