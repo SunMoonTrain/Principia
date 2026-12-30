@@ -164,7 +164,7 @@ $$
 
 读法：括号里处处是零，隔壁的流线就可以互相比。不是零，就不能。跟着水桶转的水，${v=\Omega R}$，括号里是$2\Omega$，越往外$H$越大。龙卷风的外圈，$v$和$R$成反比，括号里是零。
 
-括号里的数，说的是流体小块自己打转的快慢。它会不会自己冒出来，留给[涡量](lesson:physics.continuum-mechanics.kelvin-circulation)（vorticity）一节。
+括号里的数，说的是流体小块自己打转的快慢。它会不会自己冒出来，留给[涡量](lesson:physics.continuum-mechanics.kelvin-circulation#def-vorticity)（vorticity）一节。
 
 ### 圈一块不动的地方
 
