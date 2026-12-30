@@ -99,8 +99,8 @@ export const verification: Verification = {
   lesson: 'physics.astrophysics.jeans-instability',
   notes: {
     p1: '推、拉由切成 4000 片的正弦起伏数值加出来，对波长二分；球的质量由体积直接算。',
-    p2: '五个选项各改密度、温度、大小，重算临界波长，和新的大小比；B 照单原子气体绝热压缩。γ 取 7/5 时 B 仍不塌。',
-    p3: '对温度二分，求 2003 年量到的质量、半径正好在门槛上；塌缩时间由最外一层的运动积分。',
+    p2: '大小、密度照题面改好，对温度的倍数二分，求数值加出来的临界波长正好等于新直径的那一个。绝热升到的温度由 dT/T = −(γ−1)dV/V 一小步一小步积出，核对两次都超过门槛、压得狠的超得多；γ 取 7/5 时两次也都不塌。',
+    p3: '对温度二分，求 2003 年量到的质量、半径正好在门槛上；距离的倍数是把半径、质量照 n、n² 放大后在 16 K 下对 n 再二分，不用「门槛和 n 成正比」。解答里的 14 万年由最外一层的运动积分核对。',
     p4: '每秒要散的热由均匀球的引力势能除以数值积分的塌缩时间得到。题面给的 2.1 个木星重当作 10 K、发光不打折时的门槛，对温度和发光的份额各二分一次。不用 2.1、从常量一路算的结果见 JI_DEBUG。',
   },
   compute() {
@@ -108,35 +108,49 @@ export const verification: Verification = {
 
     // p1
     const air = critical(1.2, 343);
-    const p1 = [air / 1e7, ((1.2 * ballVolume(air / 2)) / 5.972e24) * 100];
-    check(air / 1e7 > 1.27 && p1[1] < 100, 'p1 比地球宽，比地球轻');
+    const p1 = [air / 1e7, (1.2 * ballVolume(air / 2)) / 5.972e24];
+    check(air / 1e7 > 1.27 && p1[1] < 1, 'p1 比地球宽，比地球轻');
 
-    // p2：一开始密度 1、温度 1、大小等于临界波长
+    // p2：一开始密度 1、温度 1、大小等于临界波长；直径变成 size 倍，质量不变
     const start = critical(1, 1);
-    const collapses = (rho: number, temp: number, size: number): boolean => size * start > critical(rho, Math.sqrt(temp)) * (1 + 1e-6);
-    const hot = (gamma: number): number => 8 ** (gamma - 1);
-    check(!collapses(8, hot(7 / 5), 0.5), 'p2 B 换成双原子气体也不塌');
-    const options = [
-      collapses(8, 1, 0.5),
-      collapses(8, hot(5 / 3), 0.5),
-      collapses(1 / 8, 1, 2),
-      collapses(1 / 2, 1, 1),
-      collapses(1, 2, 1),
-    ];
-    const p2 = options.flatMap((v, i) => (v ? [i + 1] : []));
+    /** 直径除以临界波长，大于 1 就塌。 */
+    const ratio = (temp: number, size: number): number => (size * start) / critical(size ** -3, Math.sqrt(temp));
+    const p2 = [0.5, 0.1].map((size) => solve((temp) => ratio(temp, size) - 1, 1e-2, 1e4));
+    // 门槛以下塌，以上不塌
+    check([0.5, 0.1].every((size, i) => ratio(p2[i] * 0.99, size) > 1 && ratio(p2[i] * 1.01, size) < 1), 'p2 温度低于门槛才塌');
+    /** 热一点不散，体积从 1 压到 size³，温度升到几倍：dT/T = −(γ−1)dV/V，中点法。 */
+    const heated = (size: number, gamma: number, n = 20000): number => {
+      const h = (1 - size ** 3) / n;
+      let temp = 1;
+      for (let i = 0; i < n; i++) {
+        const v = 1 - i * h;
+        const half = temp * (1 + ((gamma - 1) * h) / 2 / v);
+        temp += (half * (gamma - 1) * h) / (v - h / 2);
+      }
+      return temp;
+    };
+    const [mild, hard] = [heated(0.5, 5 / 3), heated(0.1, 5 / 3)];
+    check(Math.abs(mild / 4 - 1) < 1e-3 && Math.abs(hard / 100 - 1) < 1e-3, 'p2 解答里绝热升到 4 倍和 100 倍');
+    check(mild > p2[0] && hard / p2[1] > mild / p2[0], 'p2 两次都不塌，压得狠的超得更多');
+    check(heated(0.5, 7 / 5) > p2[0] && heated(0.1, 7 / 5) > p2[1], 'p2 换成双原子气体也都不塌');
 
     // p3
     const mass = 1.6 * M_SUN;
     const radius = 1.5e15;
     const rho = mass / ballVolume(radius);
-    const p3 = [solve((t) => critical(rho, cold(t)) - 2 * radius, 1, 1000), collapse(mass, radius) / YEAR / 1e4];
+    const threshold = solve((t) => critical(rho, cold(t)) - 2 * radius, 1, 1000);
+    // 距离变成 n 倍：半径 n 倍、质量 n² 倍，温度取定 16 K，对 n 二分
+    const far = solve((n) => critical((mass * n ** 2) / ballVolume(radius * n), cold(16)) - 2 * radius * n, 0.1, 100);
+    const p3 = [threshold, far];
+    check(threshold > 10.5 && threshold < 16, 'p3 门槛在两次量到的温度之间');
+    check(Math.round(collapse(mass, radius) / YEAR / 1e4) === 14, 'p3 解答里的塌缩时间约 14 万年');
 
     // p4
     const small = 2.1 * M_JUP;
     const big = 7 * M_JUP;
     const base = load(small, 10, 1);
     check(Math.abs(base - 1) < 0.1, 'p4 10 K 时 2.1 个木星重大致就在门槛上');
-    const p4 = [solve((t) => load(big, t, 1) - base, 1, 1e5), solve((e) => load(big, 10, e) - base, 1e-6, 1) * 100];
+    const p4 = [solve((t) => load(big, t, 1) - base, 1, 1e5) / 10, solve((e) => load(big, 10, e) - base, 1e-6, 1) * 100];
 
     if (process.env.JI_DEBUG) {
       const direct = {
@@ -148,7 +162,7 @@ export const verification: Verification = {
     }
     return {
       p1: { type: 'tuple', value: p1 },
-      p2: { type: 'choice', value: p2 },
+      p2: { type: 'tuple', value: p2 },
       p3: { type: 'tuple', value: p3 },
       p4: { type: 'tuple', value: p4 },
     };
