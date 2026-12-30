@@ -1,0 +1,26 @@
+id: math.statistics
+title: |
+  数理统计
+proofPolicy: sketch
+macros:
+  \R: |
+    \mathbb{R}
+  \N: |
+    \mathbb{N}
+  \E: |
+    \operatorname{E}
+  \Var: |
+    \operatorname{Var}
+  \Cov: |
+    \operatorname{Cov}
+  \dd: |
+    \mathop{}\!\mathrm{d}
+  \dv: |
+    \frac{\mathrm{d} #1}{\mathrm{d} #2}
+  \pdv: |
+    \frac{\partial #1}{\partial #2}
+  \vb: |
+    \mathbf{#1}
+  \T: |
+    ^{\mathsf{T}}
+glossary: []
