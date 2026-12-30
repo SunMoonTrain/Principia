@@ -523,3 +523,39 @@ glossary:
       每个量在任何时刻沿位置画出来都是同一条曲线，只是横着、竖着各乘一个随时间变的倍数，这样的解。
     definedIn: physics.continuum-mechanics.blast-waves
     anchor: def-self-similar
+  - id: physics.continuum-mechanics.velocity-potential
+    zh: |
+      速度势
+    en: |
+      velocity potential
+    brief: |
+      在流体占着的整块区域里，梯度处处等于流速的函数$\varphi$，${\vb v=\nabla\varphi}$。加上一个只随时间变的数，流速不变。
+    definedIn: physics.continuum-mechanics.potential-flow
+    anchor: def-velocity-potential
+  - id: physics.continuum-mechanics.potential-flow
+    zh: |
+      势流
+    en: |
+      potential flow
+    brief: |
+      在流体占着的整块区域里，流速写得成一个函数的梯度的流动。没有黏性、密度处处一样、外力有势的流体，从静止开始流就是这样。
+    definedIn: physics.continuum-mechanics.potential-flow
+    anchor: def-velocity-potential
+  - id: physics.continuum-mechanics.added-mass
+    zh: |
+      附加质量
+    en: |
+      added mass
+    brief: |
+      没有黏性、密度均匀、原来静止的无边流体里，固体以速率$U$平动，流体的动能是$\frac12m'U^2$，$m'$就是它。它随方向变。
+    definedIn: physics.continuum-mechanics.potential-flow
+    anchor: def-added-mass
+  - id: physics.continuum-mechanics.dalemberts-paradox
+    zh: |
+      达朗贝尔佯谬
+    en: |
+      d'Alembert's paradox
+    brief: |
+      固体在没有黏性、密度均匀、原来静止、四周空旷的流体里匀速平动，流体贴着它不脱开，就没有阻力。真的流体却有。
+    definedIn: physics.continuum-mechanics.potential-flow
+    anchor: thm-dalembert
