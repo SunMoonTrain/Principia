@@ -113,10 +113,10 @@ function repair(weights: Record<string, number>): { keep: number; like: number }
 export const verification: Verification = {
   lesson: 'physics.quantum-information.entanglement-entropy',
   notes: {
-    p1: '把题面的状态写成 5×5 的系数表，对右边求部分迹，数值求本征值。另由四个玻色子全在同一个单粒子状态里、每个落在左边的机会是一半，重新乘出五个系数，和题面一致。',
+    p1: '（1）四格各记 0、1、2 个，|11⟩|11⟩ 写成 9×9 的系数表求部分迹。（2）（3）把题面的状态写成 5×5 的系数表，对右边求部分迹，数值求本征值。另由四个玻色子全在同一个单粒子状态里、每个落在左边的机会是一半，重新乘出五个系数，和题面一致。',
     p2: '纯态的四样照甲、乙的分法求约化密度算符，不是 0 的本征值多于一个才有货：给得出一套做法（投到前两根施密特轴再配匀，机会大于 0），只有一个本征值就是直积态，永远造不出。硬币那一样照定义就是可分的，部分转置也没有负数。',
-    p3: '（1）把长的一项乘上 t 磨到和短的一样，直接加长度的平方，再乘 100。（2）（3）用大整数算组合数，找不超过它的最大的 2 的幂；从 0 起逐个试 k。表里的八个数也逐个核过。',
-    p4: '两对的 16×16 密度矩阵，逐格做两个受控非门，投到读数相同的两支，再对第二对求部分迹，直接读机会和像的程度。另用「四种贝尔态配四种，逐格数」的账核对。',
+    p3: '（1）把长的一项乘上 t 磨到和短的一样，直接加长度的平方，再乘 100。（2）（3）用大整数算组合数，找不超过它的最大的 2 的幂；从 0 起逐个试 k。甲的平均另用二项分布逐项相加核过。表里的十二个组合数、十二个累计的机会，解答里的 0.46、1.4%、42.7 和两个标准差，也逐个核过。',
+    p4: '两对的 16×16 密度矩阵，逐格做两个受控非门，投到读数相同的两支，再对第二对求部分迹，直接读机会和像的程度。另用「四种贝尔态配四种，逐格数」的账核对。（3）照题面掺 Ψ-。（4）全是 Φ-，另把每个量子比特各作用一次 H，核对回到 0.9。',
   },
   compute() {
     // ---------- p1 ----------
@@ -125,7 +125,11 @@ export const verification: Verification = {
     amp.forEach((x, k) => agree(x * x, Number(choose(4, k)) / 16, 'p1：四个玻色子都在同一个对半分的状态里'));
     const left = reduced(psi, 5);
     agree(trace(left), 1, 'p1：归一');
-    const p1 = [purity(left), bits(eigenvalues(left))];
+    const pinned = Array.from({ length: 81 }, (_, i) => (i === (1 * 3 + 1) * 9 + (1 * 3 + 1) ? 1 : 0));
+    // 真的抛四枚硬币：五种情形掺在一起，整体的纯度和一半的一样（题末不判分的一问）
+    const tossed = mixed(amp.map((x, k) => ({ p: x * x, psi: Array.from({ length: 25 }, (_, i) => (i === k * 5 + 4 - k ? 1 : 0)) })));
+    agree(purity(tossed), purity(left), 'p1：抛硬币时整体也一样乱');
+    const p1 = [purity(reduced(pinned, 9)), purity(left), bits(eigenvalues(left))];
 
     // ---------- p2 ----------
     const s50 = Math.sqrt(50);
@@ -148,7 +152,7 @@ export const verification: Verification = {
 
     // ---------- p3 ----------
     const n = 100;
-    const small = 0.2; // 次品里小的那一项
+    const small = 0.1; // 次品里小的那一项
     const filter = (big: number, small: number): number => {
       const t = Math.sqrt(small / big);
       const [x, y] = [Math.sqrt(big) * t, Math.sqrt(small)];
@@ -163,26 +167,65 @@ export const verification: Verification = {
     };
     const chance = (k: number): number => 2 ** (log2C(n, k) + k * Math.log2(small) + (n - k) * Math.log2(1 - small));
     const likely = Array.from({ length: n + 1 }, (_, k) => k).reduce((a, k) => (chance(k) > chance(a) ? k : a), 0);
-    check(likely === 20, 'p3：最可能读到 20');
+    check(likely === 10, 'p3：最可能读到 10');
     let least = 0;
     while (pairs(least) < Math.round(one)) least++;
-    const table: [number, number][] = [[7, 1.6e10], [8, 1.86e11], [9, 1.9e12], [10, 1.73e13], [16, 1.35e18], [18, 3.07e19], [20, 5.36e20], [22, 7.33e21]];
-    for (const [k, x] of table) check(Number(choose(n, k)).toPrecision(3) === x.toPrecision(3), `p3：表里 k=${k}`);
+    const singly = Array.from({ length: n + 1 }, (_, k) => k * 2 ** (log2C(n, k) + k * Math.log2(2 * small) + (n - k) * Math.log2(1 - 2 * small)));
+    agree(singly.reduce((t, x) => t + x, 0), one, 'p3：甲的平均，照二项分布逐项加');
+    const table: [number, number, string][] = [
+      [1, 100, '0.0003'], [2, 4950, '0.0019'], [3, 1.62e5, '0.0078'], [4, 3.92e6, '0.024'], [5, 7.53e7, '0.058'], [6, 1.19e9, '0.117'],
+      [7, 1.6e10, '0.206'], [8, 1.86e11, '0.321'], [9, 1.9e12, '0.451'], [10, 1.73e13, '0.583'], [11, 1.42e14, '0.703'], [12, 1.05e15, '0.802'],
+    ];
+    for (const [k, x, less] of table) {
+      if (k === 2) check(Number(choose(n, k)) === x, 'p3：表里 k=2');
+      else check(Number(choose(n, k)).toPrecision(3) === x.toPrecision(3), `p3：表里 k=${k}`);
+      const upTo = Array.from({ length: k + 1 }, (_, m) => chance(m)).reduce((t, y) => t + y, 0);
+      check(upTo.toFixed((less.split('.')[1] as string).length) === less, `p3：表里读到 ${k} 个或更少的机会`);
+    }
     // 表里的三位有效数字够不够定出答案
-    check(Math.floor(Math.log2(5.36e20)) === pairs(20) && 1.9e12 > 2 ** 40 && 1.86e11 < 2 ** 40, 'p3：照表里的数也得同样的整数');
+    check(Math.floor(Math.log2(1.73e13)) === pairs(likely) && 3.92e6 > 2 ** 20 && 1.62e5 < 2 ** 20, 'p3：照表里的数也得同样的整数');
+    // 读得太多也会输，机会可以不计
+    let most = n;
+    while (pairs(most) < Math.round(one)) most--;
+    check(most === 96 && Array.from({ length: n - most }, (_, m) => chance(most + 1 + m)).reduce((t, y) => t + y, 0) < 1e-80, 'p3：高的一头可以不计');
+    // 解答里顺带说的两个机会：甲自己不到 20 对，两人真的比一回时乙少于甲
+    const single = (j: number): number => 2 ** (log2C(n, j) + j * Math.log2(2 * small) + (n - j) * Math.log2(1 - 2 * small));
+    const below = (m: number): number => Array.from({ length: m }, (_, j) => single(j)).reduce((t, y) => t + y, 0);
+    check(below(Math.round(one)).toFixed(2) === '0.46', 'p3：甲自己不到平均数的机会');
+    check((1 - below(Math.round(one) + 1)).toFixed(2) === '0.44', 'p3：甲多过平均数的机会，和不到的差不多');
+    check(Math.log2(Number(choose(n, likely))).toFixed(2) === '43.98' && Math.log2(1.73e13).toFixed(2) === '43.98', 'p3：读到 10 时的对数');
+    const behind = Array.from({ length: n + 1 }, (_, k) => chance(k) * (1 - below(pairs(k) + 1))).reduce((t, y) => t + y, 0);
+    check(behind.toFixed(3) === '0.014', 'p3：真的比一回，乙少于甲的机会');
+    // 解答末尾说的上下摆动：两人换到的对数，平均和标准差
+    const spread = (got: (i: number) => number, p: (i: number) => number): { mean: number; sd: number } => {
+      const all = Array.from({ length: n + 1 }, (_, i) => i);
+      const mean = all.reduce((t, i) => t + got(i) * p(i), 0);
+      return { mean, sd: Math.sqrt(all.reduce((t, i) => t + (got(i) - mean) ** 2 * p(i), 0)) };
+    };
+    agree(spread((j) => j, single).sd, 4, 'p3：甲的标准差');
+    const swing = spread(pairs, chance);
+    check(swing.mean.toFixed(1) === '42.7' && swing.sd.toFixed(0) === '9', 'p3：乙的平均和标准差');
     const p3 = [Math.round(one), pairs(likely), least];
 
     // ---------- p4 ----------
     const mixedAll = repair({ 'Φ+': 0.75, 'Φ-': 1 / 12, 'Ψ+': 1 / 12, 'Ψ-': 1 / 12 });
-    const oneKind = repair({ 'Φ+': 0.75, 'Ψ+': 0.25 });
+    const oneKind = repair({ 'Φ+': 0.75, 'Ψ-': 0.25 });
+    const signOnly = repair({ 'Φ+': 0.75, 'Φ-': 0.25 });
     const f = 0.75;
     const g = (1 - f) / 3;
     agree(mixedAll.keep, (f + g) ** 2 + (2 * g) ** 2, 'p4：数贝尔态的账');
     agree(mixedAll.like, (f * f + g * g) / mixedAll.keep, 'p4：数贝尔态的账');
     agree(repair({ 'Φ+': 1 }).like, 1, 'p4：好的配好的，还是好的');
-    agree(repair({ 'Φ+': 0.75, 'Ψ-': 0.25 }).like, oneKind.like, 'p4（3）：换成全错成 Ψ-，结果一样');
-    check(repair({ 'Φ+': 0.75, 'Φ-': 0.25 }).like < 0.75, 'p4：全错成 Φ- 时，照这个做法反而更坏');
-    const p4 = [mixedAll.keep, mixedAll.like, oneKind.like];
+    agree(repair({ 'Φ+': 0.75, 'Ψ+': 0.25 }).like, oneKind.like, 'p4（3）：换成全错成 Ψ+，结果一样');
+    agree(signOnly.keep, 1, 'p4（4）：次次都留下');
+    agree(signOnly.like, 0.75 ** 2 + 0.25 ** 2, 'p4（4）：数符号的账');
+    // 每个量子比特各做一次 H：Φ+ 不变，Φ- 变成 Ψ+
+    const hadamard = (psi: number[]): number[] =>
+      psi.map((_, i) => psi.reduce((t, y, k) => t + (y * ((((i & k) >> 1) ^ (i & k & 1)) === 1 ? -1 : 1)) / 2, 0));
+    const same = (x: number[], y: number[]): boolean => x.every((v, i) => Math.abs(v - (y[i] as number)) < 1e-12);
+    check(same(hadamard(bell['Φ+'] as number[]), bell['Φ+'] as number[]) && same(hadamard(bell['Φ-'] as number[]), bell['Ψ+'] as number[]), 'p4（4）：先做 H 救得回来');
+    agree(repair({ 'Φ+': 0.77, 'Ψ-': 0.23 }).like, 0.77 ** 2 / (0.77 ** 2 + 0.23 ** 2), 'p4（3）：0.77 给出约 0.918');
+    const p4 = [mixedAll.keep, mixedAll.like, oneKind.like, signOnly.like];
 
     for (const x of [...p1, ...p4]) check(Math.abs(Number(x.toFixed(3)) - x) <= 0.0005, 'p1、p4：取三位小数不会判错');
     return {
