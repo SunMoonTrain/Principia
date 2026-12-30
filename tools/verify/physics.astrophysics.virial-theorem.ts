@@ -130,12 +130,14 @@ function keplerRatio(e: number): number {
 export const verification: Verification = {
   lesson: 'physics.astrophysics.virial-theorem',
   notes: {
-    p1: '均匀单原子气体球的胀缩方程各自积分出两颗星的周期，只取两者之比乘 5.37 天；γ 换成 1.4、1.5 再算，比值不变。',
+    p1: '对米拉的半径二分：均匀单原子气体球的胀缩方程各自积分出两颗星的周期，两者之比等于 332/5.366 时停；γ 换成 1.4 再算，半径不变。',
     p2:
-      'A 匀速散开的一团，动能远大于引力势能的大小；B 直接积分离心率 0.967 的椭圆轨道一整圈；C 总能量加一份，解出新的半径，平均温度降低；' +
+      'A 题面的数算出约 8.8 亿个太阳，而真的几个太阳重的气体，动能远大于引力势能的大小，是散开的；B 直接积分离心率 0.967 的椭圆轨道一整圈；' +
+      'C 半径压小百分之一后由静止放手，逐步积分运动方程，看是往外弹还是往里塌，γ 取 5/3 时弹回作对照；' +
       'D 铁核、岩石地幔两层密度的球逐层积压强，另用均匀、中心很密两种分布核对；E 照式子估出约四万开，和地球里面的几百到六千开比。',
     p3: '总能量由逐层积分得到，对半径求数值导数。',
-    p4: '一年里半径缩短多少由总能量的数值导数得到，周期随半径怎样变由积分胀缩方程得到，指数取 1.5 时和数值差在 1e-5 以内才采用。',
+    p4: '（1）一年里半径缩短多少由总能量的数值导数得到，周期随半径怎样变由积分胀缩方程得到，指数取 1.5 时和数值差在 1e-5 以内才采用。' +
+      '（2）对圈数的快慢 1/P(t) 做数值积分，求早到一天的时刻；把周期变短的快慢和要早到的时间一起缩小，外推到变化很小的极限。另外一圈一圈数，和它差不到百分之一。',
   },
   compute() {
     check(Math.abs(BALL.gravity - 0.6) < 1e-6, '均匀球引力势能的系数 3/5');
@@ -143,28 +145,43 @@ export const verification: Verification = {
 
     // p1
     const rDelta = 44 * R_SUN;
-    const rMira = 370 * R_SUN;
-    const ratio = (gamma: number): number => period(M_SUN, rMira, gamma) / period(5 * M_SUN, rDelta, gamma);
-    const p1 = 5.37 * ratio(5 / 3);
-    check([1.4, 1.5].every((g) => Math.abs((5.37 * ratio(g)) / p1 - 1) < 1e-6), 'p1 比值和绝热指数无关');
+    const want = 332 / 5.366;
+    const mira = (gamma: number): number => {
+      const base = period(5 * M_SUN, rDelta, gamma);
+      let [a, b] = [100 * R_SUN, 1500 * R_SUN];
+      for (let i = 0; i < 45; i++) {
+        const m = (a + b) / 2;
+        if (period(M_SUN, m, gamma) / base < want) a = m;
+        else b = m;
+      }
+      return a / R_SUN;
+    };
+    const p1 = mira(5 / 3);
+    check(Math.abs(mira(1.4) / p1 - 1) < 1e-6, 'p1 半径和绝热指数无关');
+    const au = (p1 * R_SUN) / 1.496e11;
+    check(au > 1.67 && au < 4.9, 'p1 火星在里面（连远日点），木星在外面');
 
     // p2
-    // A：蟹状星云，取几个太阳质量、1500 千米每秒、半径 1.7 秒差距
+    // A：蟹状星云，1500 千米每秒、5.5 光年；真的气体取 5 个太阳质量
+    const crabR = 5.5 * 9.461e15;
+    const crabM = (1.5e6 ** 2 * crabR) / G / M_SUN;
+    check(crabM > 8.5e8 && crabM < 9e8, 'p2 A 将近九亿个太阳');
     const crabK = 0.5 * 5 * M_SUN * 1.5e6 ** 2;
-    const crabU = (0.6 * G * (5 * M_SUN) ** 2) / (1.7 * 3.086e16);
+    const crabU = (0.6 * G * (5 * M_SUN) ** 2) / crabR;
     const optA = Math.abs((2 * crabK) / crabU - 1) < 0.5;
     check(crabK / crabU > 1e3, 'p2 A 干净地错');
     const optB = Math.abs(keplerRatio(0.967) - 1) < 1e-5;
-    // C：总能量抬高百分之一，解出新的平衡半径；平均温度正比于压强的积分
-    const before = total(M_SUN, R_SUN);
-    let [lo, hi] = [0.5 * R_SUN, 2 * R_SUN];
-    for (let i = 0; i < 80; i++) {
-      const m = (lo + hi) / 2;
-      if (total(M_SUN, m) < before + 0.01 * Math.abs(before)) lo = m;
-      else hi = m;
-    }
-    const heat = (r: number): number => BALL.pressure / r;
-    const optC = heat(lo) > heat(R_SUN);
+    // C：每层压小百分之一，由静止放手，走一小段看往哪边（正号是往外）
+    const bounce = (gamma: number): boolean => {
+      let [x, v] = [0.99, 0];
+      for (let i = 0; i < 2000; i++) {
+        v += (x ** (2 - 3 * gamma) - x ** -2) * 1e-3;
+        x += v * 1e-3;
+      }
+      return x > 0.99;
+    };
+    check(bounce(5 / 3), 'p2 C 单原子气体会弹回来');
+    const optC = bounce(1.3);
     const earthLike: Density = (s) => (s < 0.546 ? 11 : 4.45);
     const peaked: Density = (s) => 1 / (0.01 + s ** 2);
     const optD = [earthLike, flat, peaked].every((shape) => {
@@ -179,23 +196,52 @@ export const verification: Verification = {
     // p3
     const century = 100 * YEAR;
     const need = ((shrink(M_SUN, R_SUN, L_SUN) * century) / R_SUN) * 1919;
-    const p3 = [need, 2 / need];
+    const p3 = [2 / need, need];
 
     // p4
     const mass = 5 * M_SUN;
     const lost = (shrink(mass, rDelta, 2000 * L_SUN) * YEAR) / rDelta;
     const slope = Math.log(period(mass, rDelta * 1.001) / period(mass, rDelta * 0.999)) / Math.log(1.001 / 0.999);
     check(Math.abs(slope - 1.5) < 1e-5, '周期按半径的 3/2 次方变');
-    const p4 = 5.366 * 86400 * 1.5 * lost;
-    const finite = 5.366 * 86400 * (1 - (1 - lost) ** 1.5);
-    check(Math.abs(finite / p4 - 1) < 1e-3, '缩一年真的短多少，和按快慢算的差不到千分之一');
+    const old = 5.366 * 86400;
+    const perYear = old * 1.5 * lost;
+    const finite = old * (1 - (1 - lost) ** 1.5);
+    check(Math.abs(finite / perYear - 1) < 1e-3, '缩一年真的短多少，和按快慢算的差不到千分之一');
+    // 早到 day·s 秒要多少年，周期每秒短 rate·s 秒；s 趋于 0 就是变化很小的极限
+    const rate = perYear / YEAR;
+    const early = (t: number, s: number): number => {
+      const n = 200;
+      const h = t / n;
+      let sum = 0;
+      for (let i = 0; i <= n; i++) sum += (i === 0 || i === n ? 1 : i % 2 ? 4 : 2) * ((rate * s * i * h) / (old - rate * s * i * h));
+      return (sum * h) / 3;
+    };
+    const lead = (s: number): number => {
+      let [a, b] = [0, 20 * YEAR];
+      for (let i = 0; i < 60; i++) {
+        const m = (a + b) / 2;
+        if (early(m, s) < 86400 * s) a = m;
+        else b = m;
+      }
+      return a / YEAR;
+    };
+    const years = 2 * lead(0.01) - lead(0.02);
+    let [clock, table, turns] = [0, 0, 0];
+    while (table - clock < 86400) {
+      clock += old - rate * clock;
+      table += old;
+      turns++;
+    }
+    check(Math.abs(clock / YEAR / years - 1) < 0.01, 'p4（2）一圈一圈数和积分相符');
+    check(turns > 200 && turns < 220, 'p4（2）约两百多圈');
+    const p4 = [perYear, years];
 
-    if (process.env.VT_DEBUG) console.log({ BALL, p1, guess, crab: crabK / crabU, p3, p4, finite, slope, days: period(5 * M_SUN, rDelta) / 86400 });
+    if (process.env.VT_DEBUG) console.log({ BALL, p1, au, crabM, guess, crab: crabK / crabU, p3, p4, finite, slope, days: period(5 * M_SUN, rDelta) / 86400 });
     return {
       p1: { type: 'number', value: p1 },
       p2: { type: 'choice', value: p2 },
       p3: { type: 'tuple', value: p3 },
-      p4: { type: 'number', value: p4 },
+      p4: { type: 'tuple', value: p4 },
     };
   },
 };
