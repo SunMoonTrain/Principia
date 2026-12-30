@@ -172,3 +172,93 @@ glossary:
       对称的应力张量的三个特征值。垂直于三个主方向的切口上只有正应力，没有切应力，正应力就是它们。
     definedIn: physics.continuum-mechanics.stress-tensor
     anchor: thm-principal-stress
+  - id: physics.continuum-mechanics.strain-tensor
+    zh: |
+      应变张量
+    en: |
+      strain tensor
+    brief: |
+      小形变时位移导数的对称部分，${e_{ij}=\frac12(\pdv{\xi_i}{x_j}+\pdv{\xi_j}{x_i})}$，$\boldsymbol\xi$是位移。对角的是伸长的比例，不对角的是直角歪掉的一半。
+    definedIn: physics.continuum-mechanics.elastic-constants
+    anchor: def-strain
+  - id: physics.continuum-mechanics.youngs-modulus
+    zh: |
+      杨氏模量
+    en: |
+      Young's modulus
+    brief: |
+      形变很小时，沿一根均匀的直杆拉，四周空着，每平方米的拉力除以伸长的比例，记作$E$。钢约 2000 亿帕。
+    definedIn: physics.continuum-mechanics.elastic-constants
+    anchor: def-young-poisson
+  - id: physics.continuum-mechanics.poissons-ratio
+    zh: |
+      泊松比
+    en: |
+      Poisson's ratio
+    brief: |
+      形变很小时，沿一根均匀的直杆拉，四周空着，横着缩细的比例除以伸长的比例，记作$\nu$。钢约$0.29$。
+    definedIn: physics.continuum-mechanics.elastic-constants
+    anchor: def-young-poisson
+  - id: physics.continuum-mechanics.shear-modulus
+    zh: |
+      剪切模量
+    en: |
+      shear modulus
+    brief: |
+      没有方向的材料，形变很小时，切应力除以直角歪掉的角度，记作$\mu$。它说这种材料多难走样。
+    definedIn: physics.continuum-mechanics.elastic-constants
+    anchor: def-shear-modulus
+  - id: physics.continuum-mechanics.lame-constants
+    zh: |
+      拉梅常数
+    en: |
+      Lamé constants
+    brief: |
+      没有方向的材料，形变很小、应力是应变$e$的一次式时，应力是${\lambda(\operatorname{tr}e)I+2\mu e}$，里面的$\lambda$和$\mu$。$\mu$就是剪切模量。
+    definedIn: physics.continuum-mechanics.elastic-constants
+    anchor: thm-two-constants
+  - id: physics.continuum-mechanics.euler-equation
+    zh: |
+      欧拉方程
+    en: |
+      Euler equation
+    brief: |
+      没有黏性、只受压强和重力的流体的运动方程，${\rho\frac{\mathrm D\vb v}{\mathrm Dt}=-\nabla p+\rho\vb g}$。流体能不能压缩都成立。
+    definedIn: physics.continuum-mechanics.momentum-flux
+    anchor: thm-euler-equation
+  - id: physics.continuum-mechanics.control-volume
+    zh: |
+      控制体积
+    en: |
+      control volume
+    brief: |
+      在空间里圈出的一块区域，流体可以穿过它的边界。它是一个地方，不是一团跟着走的流体。
+    definedIn: physics.continuum-mechanics.momentum-flux
+    anchor: def-control-volume
+  - id: physics.continuum-mechanics.momentum-flux
+    zh: |
+      动量流
+    en: |
+      momentum flux
+    brief: |
+      没有黏性的流体里，每秒每平方米穿过一个面的动量，${\Pi=\rho\vb v\vb v+pI}$：流体带过去的一份，加上压强推过去的一份。
+    definedIn: physics.continuum-mechanics.momentum-flux
+    anchor: def-momentum-flux
+  - id: physics.continuum-mechanics.hydraulic-jump
+    zh: |
+      水跃
+    en: |
+      hydraulic jump
+    brief: |
+      水面敞开的水流，在很短的一段路里由浅而急变成深而缓的突变，机械能在里面少掉一部分。
+    definedIn: physics.continuum-mechanics.momentum-flux
+    anchor: def-hydraulic-jump
+  - id: physics.continuum-mechanics.froude-number
+    zh: |
+      弗劳德数
+    en: |
+      Froude number
+    brief: |
+      ${\mathrm{Fr}=\frac v{\sqrt{gh}}}$，$v$是流速，$h$是水深。讲船时把水深换成船长。没有单位，比较惯性和重力。
+    definedIn: physics.continuum-mechanics.momentum-flux
+    anchor: def-froude-number
