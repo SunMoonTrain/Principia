@@ -373,3 +373,21 @@ glossary:
       对每个正整数$n$，都有素数$p$满足$n<p\le2n$。这是定理，切比雪夫最先证明。
     definedIn: math.number-theory.chebyshev-estimates
     anchor: thm-bertrand
+  - id: math.number-theory.mertens-constant
+    zh: |
+      梅滕斯常数
+    en: |
+      Meissel–Mertens constant
+    brief: |
+      不超过$x$的素数的倒数之和，减去$\ln\ln x$，在$x\to\infty$时的极限。记作$M$，约是$0.2615$。
+    definedIn: math.number-theory.mertens-theorems
+    anchor: thm-mertens-second
+  - id: math.number-theory.mertens-theorems
+    zh: |
+      梅滕斯定理
+    en: |
+      Mertens' theorems
+    brief: |
+      对不超过$x$的素数$p$，$\frac{\ln p}p$之和是$\ln x+O(1)$，$\frac1p$之和是$\ln\ln x+M+O\left(\frac1{\ln x}\right)$，$1-\frac1p$之积$\sim\frac{e^{-\gamma}}{\ln x}$。$M$、$\gamma$是常数。
+    definedIn: math.number-theory.mertens-theorems
+    anchor: def-mertens-theorems
