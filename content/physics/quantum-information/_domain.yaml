@@ -97,3 +97,39 @@ glossary:
       消息编进$d$维的系统，收的人手里没有和它纠缠的东西时，读出的信息量的一个上限，它不超过$\log_2d$比特。
     definedIn: physics.quantum-information.state-discrimination
     anchor: thm-holevo-bound
+  - id: physics.quantum-information.magic-square-game
+    zh: |
+      幻方游戏
+    en: |
+      magic square game
+    brief: |
+      甲填三乘三表的一行，乘积是 1。乙填一列，乘积是$-1$。两人互不通气，交叉的一格填得一样才算过关。
+    definedIn: physics.quantum-information.magic-square-game
+    anchor: def-magic-square-game
+  - id: physics.quantum-information.ghz-state
+    zh: |
+      GHZ 态
+    en: |
+      GHZ state
+    brief: |
+      三个量子比特合起来的状态${\frac1{\sqrt2}(\ket{000}+\ket{111})}$，得名于格林伯格、霍恩、蔡林格。
+    definedIn: physics.quantum-information.magic-square-game
+    anchor: def-ghz-state
+  - id: physics.quantum-information.contextuality
+    zh: |
+      语境性
+    en: |
+      contextuality
+    brief: |
+      没法给一批量事先各配一个值，使能一起测的量之间必定成立的关系都满足，而每个值又不随和谁一起测而变。
+    definedIn: physics.quantum-information.magic-square-game
+    anchor: def-contextuality
+  - id: physics.quantum-information.nonlocal-game
+    zh: |
+      非局域游戏
+    en: |
+      nonlocal game
+    brief: |
+      裁判照公开的比例给互不通气的几个人各出一题，各人从有限多种答案里挑一个，再照公开的规则判输赢。
+    definedIn: physics.quantum-information.magic-square-game
+    anchor: def-nonlocal-game
