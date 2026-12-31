@@ -108,8 +108,8 @@ code {
   z-index: 20;
   padding: 10px max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left));
   background: color-mix(in srgb, var(--bg) 86%, transparent);
+  /* 只写标准写法：再手写一行 -webkit- 的话，打包压缩时会把标准的那行丢掉。带前缀的由打包工具补 */
   backdrop-filter: saturate(1.4) blur(10px);
-  -webkit-backdrop-filter: saturate(1.4) blur(10px);
   border-bottom: 1px solid var(--border);
   line-height: 1.4;
 }
@@ -482,7 +482,6 @@ code {
     max-height: calc(100vh - 53px);
     overflow-y: auto;
     padding: 30px 4px 32px 0;
-    scrollbar-width: thin;
   }
 
   .lesson .section-nav {
@@ -665,6 +664,84 @@ code {
   white-space: nowrap;
 }
 
+/* 更宽的屏：三栏，左边同领域的小节、中间正文、右边本节目录，两边各自固定、各自滚动。
+   .lesson-sidebar 自己不占格子，里面的两个 nav 直接当左右两栏 */
+@media (min-width: 1480px) {
+  .lesson-layout {
+    grid-template-columns: 272px 760px 296px;
+    gap: 48px;
+    max-width: none;
+    padding: 0;
+  }
+
+  .app:has(.lesson-layout) .topbar-inner {
+    max-width: 1424px;
+  }
+
+  .lesson {
+    grid-area: 1 / 2;
+  }
+
+  .lesson-sidebar {
+    display: contents;
+  }
+
+  .lesson-sidebar .toc {
+    grid-area: 1 / 3;
+    position: sticky;
+    top: 53px;
+    align-self: start;
+    max-height: calc(100vh - 53px);
+    margin: 0;
+    overflow-y: auto;
+    padding: 30px 4px 32px 0;
+  }
+
+  .lesson-sidebar .toc-lessons {
+    grid-area: 1 / 1;
+  }
+
+  /* 右栏放得下，长标题换行，不省略 */
+  .toc-label {
+    overflow: visible;
+    white-space: normal;
+  }
+}
+
+/* 目录栏的滚动条：细、暗，鼠标移进这一栏才变亮。两栏时滚的是 .lesson-sidebar，三栏时是里面的 .toc。
+   颜色要经变量换：直接写 :hover::-webkit-scrollbar-thumb 的话，Chrome 算出了新颜色却不重画滚动条 */
+.lesson-sidebar,
+.lesson-sidebar .toc {
+  --toc-thumb: color-mix(in srgb, var(--muted) 45%, var(--bg));
+}
+
+.lesson-sidebar:hover,
+.lesson-sidebar .toc:hover {
+  --toc-thumb: var(--muted);
+}
+
+:is(.lesson-sidebar, .lesson-sidebar .toc)::-webkit-scrollbar {
+  width: 6px;
+}
+
+:is(.lesson-sidebar, .lesson-sidebar .toc)::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+:is(.lesson-sidebar, .lesson-sidebar .toc)::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: var(--toc-thumb);
+}
+
+/* Firefox 没有 ::-webkit-scrollbar */
+@supports not selector(::-webkit-scrollbar) {
+  .lesson-sidebar,
+  .lesson-sidebar .toc {
+    scrollbar-width: thin;
+    scrollbar-color: var(--toc-thumb) transparent;
+  }
+}
+
 .lesson-head {
   margin-bottom: 18px;
 }
@@ -711,7 +788,6 @@ code {
   overflow-x: auto;
   background: color-mix(in srgb, var(--bg) 97%, transparent);
   backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid transparent;
   scrollbar-width: none;
   line-height: 1.4;

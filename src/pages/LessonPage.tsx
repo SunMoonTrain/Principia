@@ -1,6 +1,6 @@
 // 小节页：按固定顺序显示 7 个必选部分（根节点没有前置回顾）和可选的常见误区，
 // 见 docs/plan.md「每节固定结构与写作规范」。前置回顾、一句话总结、8 道题由数据自动生成。
-// 宽屏时左侧有目录栏，窄屏（iPad 竖屏）改成顶部的一行目录。
+// 宽屏时左侧有目录栏（更宽时分到正文两边），窄屏（iPad 竖屏）改成顶部的一行目录。
 
 import { useEffect, useLayoutEffect, type ReactNode } from 'react';
 import { Link, useLocation, useParams } from 'react-router';

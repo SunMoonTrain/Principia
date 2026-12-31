@@ -1,7 +1,8 @@
-// 小节页左侧的目录栏（宽屏才显示）：上面是这一节的目录，跟着滚动高亮当前位置；下面是同一领域的所有小节。
+// 小节页的目录栏（宽屏才显示）：这一节的目录，跟着滚动高亮当前位置；同一领域的所有小节。
+// 两栏时都在左侧，目录在上、小节在下；更宽的屏是三栏，小节在正文左边、目录在右边（见 global.css）。
 
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router';
 import type { GraphLesson, Rich as RichValue, Tier } from '../../shared/content-types';
 import { lessonPath } from '../../shared/ids';
 import { useContent } from '../content/ContentContext';
@@ -16,19 +17,44 @@ export interface OutlineItem {
   tier?: Tier;
 }
 
-/** 当前读到哪一项：顶端已经越过阅读线（视口上方 140px）的最后一项。 */
+/** 阅读线在视口高度的这个比例处。 */
+const READING_LINE = 0.3;
+/** 跳转后页面停住这么久（毫秒），才算滚到位。 */
+const SETTLE_MS = 300;
+
+/**
+ * 当前读到哪一项：顶端已经越过阅读线的最后一项。
+ * 点目录跳转后，被点的标题停在页面顶端，后面一两项可能也在阅读线以上（页尾的几项则可能根本滚不到顶端），
+ * 所以跳转后先固定高亮被点的那一项，等读者自己再滚动，才重新按阅读线算。
+ */
 function useActiveId(ids: string[]): string | null {
   const [active, setActive] = useState<string | null>(null);
+  const location = useLocation();
   const key = ids.join('|');
   useEffect(() => {
     let frame = 0;
+    let timer = 0;
+    const hash = decodeURIComponent(location.hash.replace(/^#/, ''));
+    let pinned: string | null = ids.includes(hash) ? hash : null;
+    /** 跳转滚到位时，被点的那一项离视口顶端多远；还在滚时是 null。 */
+    let settledTop: number | null = null;
+    const topOf = (id: string): number | null => document.getElementById(id)?.getBoundingClientRect().top ?? null;
+    const settle = (): void => {
+      if (pinned) settledTop = topOf(pinned);
+    };
     const update = (): void => {
       frame = 0;
+      if (pinned && settledTop !== null && Math.abs((topOf(pinned) ?? Infinity) - settledTop) > 4) pinned = null;
+      if (pinned) {
+        setActive(pinned);
+        return;
+      }
+      const line = window.innerHeight * READING_LINE;
       let current: string | null = ids[0] ?? null;
       for (const id of ids) {
-        const el = document.getElementById(id);
-        if (!el) continue;
-        if (el.getBoundingClientRect().top <= 140) current = id;
+        const top = topOf(id);
+        if (top === null) continue;
+        if (top <= line) current = id;
         else break;
       }
       // 滚到底时最后一项可能永远到不了阅读线
@@ -38,21 +64,45 @@ function useActiveId(ids: string[]): string | null {
     const schedule = (): void => {
       if (!frame) frame = requestAnimationFrame(update);
     };
+    const onScroll = (): void => {
+      if (pinned && settledTop === null) {
+        window.clearTimeout(timer);
+        timer = window.setTimeout(settle, SETTLE_MS);
+      }
+      schedule();
+    };
     update();
-    window.addEventListener('scroll', schedule, { passive: true });
+    if (pinned) timer = window.setTimeout(settle, SETTLE_MS);
+    window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', schedule);
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', schedule);
+      window.clearTimeout(timer);
+      window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', schedule);
     };
-    // ids 的内容由 key 代表，只在目录变了时重新订阅
-  }, [key]);
+    // ids 的内容由 key 代表，只在目录变了、或又跳转了一次（同一项点两次也算）时重新订阅
+  }, [key, location.key]);
   return active;
+}
+
+/** 进入小节时，把小节列表滚到当前小节居中。只动列表自己的 scrollTop（scrollIntoView 会带动整页）；两栏时列表自己不滚，这里不起作用。 */
+function useCenterCurrent(lessonId: string) {
+  const ref = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const list = ref.current;
+    const current = list?.querySelector('.toc-lesson-current');
+    if (!list || !current) return;
+    const box = list.getBoundingClientRect();
+    const item = current.getBoundingClientRect();
+    list.scrollTop += item.top + item.height / 2 - (box.top + list.clientHeight / 2);
+  }, [lessonId]);
+  return ref;
 }
 
 export function LessonSidebar({ lesson, outline }: { lesson: GraphLesson; outline: OutlineItem[] }) {
   const { graph, domains } = useContent();
+  const lessonsRef = useCenterCurrent(lesson.id);
   const active = useActiveId(outline.map((item) => item.id));
   // 读到某道题时，列表里高亮它所在的「8 道题」
   let activeInList: string | null = null;
@@ -100,7 +150,7 @@ export function LessonSidebar({ lesson, outline }: { lesson: GraphLesson; outlin
           </ol>
         </nav>
       )}
-      <nav className="toc toc-lessons" aria-label="同领域的小节">
+      <nav ref={lessonsRef} className="toc toc-lessons" aria-label="同领域的小节">
         <div className="toc-title">
           <Rich value={domain?.title} inert /> · {siblings.length} 节
         </div>
