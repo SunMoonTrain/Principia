@@ -1,4 +1,10 @@
 # 每节的学习状态。网站写入，你点「存档」时提交；格式见 docs/plan.md「进度存储」。
+math.abstract-algebra.homomorphisms:
+  startedAt: 2026-12-31T12:24:07+08:00
+math.abstract-algebra.maximal-ideals:
+  startedAt: 2026-12-31T13:00:23+08:00
+math.abstract-algebra.quintic:
+  startedAt: 2026-12-31T12:31:53+08:00
 math.analysis.completeness:
   startedAt: 2026-11-08T17:13:36+08:00
 math.analysis.trig-construction:
